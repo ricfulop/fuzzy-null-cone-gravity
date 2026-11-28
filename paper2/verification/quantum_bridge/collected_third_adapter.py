@@ -12,6 +12,12 @@ therefore belong inside the tracked runner. Import and factory creation do
 not perform them. Moment quadrature starts only when the returned provider
 is queried by the subsequent inverse solve.
 
+The optional typed accepted-query replay attaches only after fresh collection,
+all source-continuation identities and all four lazy provider checks. It
+imports complete accepted parent moments, never fields or partial queries.
+Imported logical coverage and historical work remain separate from new work;
+the cold resource preflight takes no deduction for imported queries.
+
 Preflight counts cold collected callbacks from their actual signed maps.
 It separates persistent scalar constants, cumulative allocations, charged
 interval operations, output values and the existing Gaussian U0 engine.
@@ -183,7 +189,8 @@ class _FamilyView:
 
 
 class _Factory:
-    def __init__(self, collection_caps, simpson_options, identity_radii, identity_tolerance, provenance):
+    def __init__(self, collection_caps, simpson_options, identity_radii, identity_tolerance, provenance,
+                 replay=None, scientific_config=None):
         if not isinstance(collection_caps, Mapping) or not isinstance(simpson_options, Mapping):
             raise TypeError("collection_caps and simpson_options must be explicit mappings")
         required = {"allowed_moment_radii", "upper", "panels", "absolute_tolerance",
@@ -216,6 +223,18 @@ class _Factory:
         if not isfinite(self.tolerance) or self.tolerance <= 0:
             raise ValueError("identity tolerance must be positive and finite")
         self.provenance = _detached({} if provenance is None else provenance)
+        if replay is None:
+            if scientific_config is not None:
+                raise ValueError("scientific_config is supplied only with accepted-query replay")
+            self.scientific_config = None
+        else:
+            from collected_moment_replay import AcceptedMomentReplay
+            if not isinstance(replay, AcceptedMomentReplay):
+                raise TypeError("replay must be a validated AcceptedMomentReplay")
+            if not isinstance(scientific_config, Mapping):
+                raise TypeError("accepted-query replay requires the full scientific_config mapping")
+            self.scientific_config = _detached(scientific_config)
+        self.replay = replay
         self.called = False
         self.phase = "unattached"
         self.progress = self.collection = self.budget = None
@@ -468,6 +487,10 @@ class _Factory:
                 "Public order2 source calls are cached only at the declared moment radii; extra numerical moment radii are rejected.",
                 "No cache reuse, first-field uncertainty reduction, numerical accuracy, CPU time or peak-memory bound is inferred.",
                 "Shared counters include previous work; further unrelated work can consume the remaining margin."]}
+        if self.replay is not None:
+            result["accepted_query_reuse"] = {
+                "requested": True, "import_deduction_used": False,
+                "scope": "full cold-work upper retained, including queries proposed for typed import"}
         self.records.setdefault("preflights", []).append(_detached(result))
         self.emit("collected_third_preflight", preflight_result=result)
         if not result["passed"]:
@@ -531,11 +554,14 @@ class _Factory:
         self.event_summary("identity_checks_complete")
 
     def _attach(self, nominal, inherited):
-        from collected_simpson_reference import CollectedSimpsonExteriorTail
+        if self.replay is None:
+            from collected_simpson_reference import CollectedSimpsonExteriorTail as Provider
+        else:
+            from collected_moment_replay import ReplayedCollectedSimpsonExteriorTail as Provider
         before = self.collection.statistics()["work"]
         numerical_keys = ("point_evaluations", "interval_operations", "u0_queries")
         for name in FAMILIES:
-            provider = CollectedSimpsonExteriorTail(_FamilyView(self, self.collection.family(name)), nominal[name],
+            provider = Provider(_FamilyView(self, self.collection.family(name)), nominal[name],
                 coefficient_error_envelopes=inherited[name],
                 source_provenance={"family": name, "same_computed_first_fields": True,
                     "same_exact_third_expression_closure": True, "no_target_substitution": True,
@@ -563,6 +589,57 @@ class _Factory:
             "inherited_envelopes": provider.envelope_records(inherited=True)}
             for name, provider in self.providers.items()}
         self.emit("collected_third_lazy_providers", provider_result=self.records["provider_declarations"])
+
+    def _replay_numerical_work(self):
+        """Snapshot counters only; typed import must not perform numerical work."""
+        return _detached({
+            "collection": self.collection.statistics()["work"],
+            "first_pg_sources": {name: source.statistics() for name, source in self.raw.items()},
+            "shared": self.budget.snapshot(), "adapter_work": self.adapter_work,
+            "source_callback_requests": self.requests,
+            "providers": {name: {key: provider.statistics()[key]
+                for key in ("simpson_work", "bound_work")}
+                for name, provider in self.providers.items()}})
+
+    def _import_replay(self):
+        """Attach the five typed, complete queries after every fresh input gate."""
+        before = self._replay_numerical_work()
+        try:
+            result = self.replay.attach(self.providers,
+                collection_snapshot=self.collection.snapshot(),
+                catalogue=self.records["catalogue"],
+                scientific_config=self.scientific_config,
+                progress=self.progress)
+            expected_counts = {"imported_queries": 5, "imported_moment_records": 1576,
+                               "newly_computed_queries": 0, "source_or_quadrature_calls": 0}
+            if not isinstance(result, Mapping) or result.get("passed") is not True or any(
+                    type(result.get(key)) is not int or result[key] != count
+                    for key, count in expected_counts.items()):
+                raise ValueError("accepted-query import did not return its complete typed five-query contract")
+            if result.get("historical_work_not_charged") is not True:
+                raise ValueError("accepted-query import must keep historical work separate")
+            if before != self._replay_numerical_work():
+                raise RuntimeError("accepted-query import performed or charged new numerical work")
+            record = _detached({**result, "adapter_numerical_work_unchanged": True,
+                                "cold_preflight_import_deduction_used": False})
+            self.records["accepted_moment_replay"] = record
+            self.emit("collected_third_moment_replay_imported", replay_result=record,
+                row={"name": "typed accepted parent moment query import", "passed": True,
+                     "acceptance_required": True, **expected_counts,
+                     "scope": "saved parent moments bound to fresh exact inputs; no new quadrature or response acceptance"})
+        except Exception as exc:
+            failure = {"exception": type(exc).__name__, "message": str(exc),
+                       "complete_query_import_required": True}
+            self.records["accepted_moment_replay_failure"] = failure
+            try:
+                self.emit("collected_third_moment_replay_failed", replay_failure=failure,
+                    row={"name": "typed accepted parent moment query import", "passed": False,
+                         "acceptance_required": True, "scope": "typed complete-query import only"})
+            except Exception:
+                # A checkpoint/time cap must not replace the original import
+                # rejection; the factory failure retains the partial record.
+                pass
+            raise
 
     def __call__(self, *, expressions, first_diagnostics, first_pg_sources,
                  coefficient_anchor_records, source_modes, radius_exact,
@@ -627,6 +704,9 @@ class _Factory:
             self.preflight(include_identity=False)
             self.phase = "lazy_provider_construction"
             self._attach(nominal, inherited)
+            if self.replay is not None:
+                self.phase = "typed_accepted_query_import"
+                self._import_replay()
             self.phase = "ready_for_source_specs"
             self.records["passed"] = True
             self.event_summary("adapter_complete")
@@ -653,7 +733,7 @@ class _Factory:
 
 def make_collected_third_factory(*, collection_caps, simpson_options,
                                  identity_radii=(4, 5), identity_tolerance=1e-10,
-                                 provenance=None):
+                                 provenance=None, replay=None, scientific_config=None):
     """Return the single-use optional prepare_third_sources exterior_factory.
 
     collection_caps is the complete explicit collector resource declaration.
@@ -668,6 +748,17 @@ def make_collected_third_factory(*, collection_caps, simpson_options,
     records. records['passed'] covers completed structural, cold-resource and
     source-identity checks, not later moments, responses or mixed H6 accuracy.
     Every inherited coefficient bound stays separate from nominal acceptance.
+
+    replay optionally supplies a validated AcceptedMomentReplay, with the full
+    scientific_config mapping. The typed replay validates the complete input
+    binding and numerical dependencies after all fresh source identities and
+    lazy provider checks, then atomically imports only five complete accepted
+    parent queries. No fields, partial sums or prior work charges are imported.
+    records['accepted_moment_replay'] reports that distinct import; provider
+    statistics separate logical imported coverage from new numerical work.
+    The full cold resource plan remains conservative without import deductions.
+    With replay=None, scientific_config must be None and the original provider
+    route is used without importing the replay module.
     """
     return _Factory(collection_caps, simpson_options, identity_radii,
-                    identity_tolerance, provenance)
+                    identity_tolerance, provenance, replay, scientific_config)
