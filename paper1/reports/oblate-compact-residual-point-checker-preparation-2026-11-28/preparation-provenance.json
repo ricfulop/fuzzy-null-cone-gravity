@@ -1,0 +1,57 @@
+{
+  "state": "reviewed preparation; scientific controls and point residual remain unexecuted",
+  "source_base": "a15cfd87d6add0c71228e1d541e3b7a3a1ec7a79",
+  "method_id": "n3_odd_compact_residual_point_v1",
+  "source_sha256": {
+    "run_bounded.py": "bb3a3e76e37ad01a5fc17f37cc27ebb6153a2368aa4c9171a2e5e2e1aef11768",
+    "test_run_bounded.py": "0fb87a7b211bd8cff42e6eb63eb44b670c0f9d2482c1ca6386a3bafb3ebc3bd5",
+    "run.sh": "2cc808b4cb031280dfb83112bb04bf52791e37a61087deabeaab13794e4846d9",
+    "README.md": "6eb5214292217a0895fd9e1e818298222285486dfba5d375cf210ebc8181552b",
+    "run-config.json": "2e534cc2d23667840b09a4bd7738718081efcac7326f9fdea3c3eb72e32cf793",
+    "view.xml": "e05f18af225b9dbb1f18820485f6d3fd2142a895c17a8bc55bbb909e13026076",
+    "view-config.json": "c91a2732b306cf45282537db86fb6a68e0b52f428614be43f3021970eeefe63b",
+    "check_compact_residual.py": "38e24371672aaa7ea79dd29967e06c761d12c3e80e880aec8e15b19fc17dc6b6"
+  },
+  "dependencies": {
+    "odd_helper": {
+      "path": "verification/oblate_odd_lapse_sign_20261128/check_odd_lapse.py",
+      "commit": "a15cfd87d6add0c71228e1d541e3b7a3a1ec7a79",
+      "sha256": "ae6e806cfce2aaf0811b85b14929c3886f1cd74f752deface86c4fce0b9ed31f"
+    },
+    "shift_helper": {
+      "path": "verification/oblate_shift_complement_20261128/check_shift_complement.py",
+      "commit": "a15cfd87d6add0c71228e1d541e3b7a3a1ec7a79",
+      "sha256": "d81ad66f224bec9d2301c749c9c2041f72664c159a89e4fb663b87e06caba4c3"
+    },
+    "odd_lapse_pass": {
+      "path": "reports/oblate-odd-lapse-sign-pass-2026-11-28/README.md",
+      "commit": "a15cfd87d6add0c71228e1d541e3b7a3a1ec7a79",
+      "sha256": "a45ba434e17e275a0dfd97cc8cbefd5219b6665b7ccecf7d9a613a61333a4769"
+    },
+    "compact_source": {
+      "path": "reports/oblate-compact-source-compatibility-preparation-2026-11-28/README.md",
+      "commit": "a15cfd87d6add0c71228e1d541e3b7a3a1ec7a79",
+      "sha256": "fe77943ac631124597fb53776e47f969d36a05f57d2f79c1255196e8c8d098e0"
+    },
+    "first_tangency": {
+      "path": "reports/oblate-odd-dirichlet-first-tangency-preparation-2026-11-28/README.md",
+      "commit": "a15cfd87d6add0c71228e1d541e3b7a3a1ec7a79",
+      "sha256": "74edde7f50a9f0c7b5d6d295ff3a07b9bd7af84e02e90208f52c09f8daf85732"
+    }
+  },
+  "mathematical_contract_sha256": "d2231050b67063a490058c0da27a86dfc4a537fe48c6765a018e2c031355bb0b",
+  "infrastructure_review": "msg_2c6aa0be",
+  "independent_scientific_review": "msg_2079170e",
+  "root_runner_validation_sha256": "078c882060311477d83574610f15886483b219b89c49e64e4ba9149b0f34373c",
+  "scientific_controls_prepared": 8,
+  "scientific_controls_executed": false,
+  "scientific_invocations": 0,
+  "runtime_measured": false,
+  "scope": {
+    "point_residual_nonzero_certified": false,
+    "automatic_compatibility_established": false,
+    "invariant_domain_established": false,
+    "final_Dirac_classification_established": false,
+    "physical_DOF_count_established": false
+  }
+}

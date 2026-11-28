@@ -1,0 +1,47 @@
+{
+  "memory_bytes": 2147483648,
+  "threads": 1,
+  "approval_cutoff_utc": "2026-11-28T16:29:00+00:00",
+  "python_version": "3.12",
+  "sympy_version": "1.14.0",
+  "wall_seconds": 300,
+  "method_id": "n3_odd_compact_residual_point_v1",
+  "dependencies": {
+    "odd_helper": {
+      "path": "verification/oblate_odd_lapse_sign_20261128/check_odd_lapse.py",
+      "commit": "a15cfd87d6add0c71228e1d541e3b7a3a1ec7a79",
+      "sha256": "ae6e806cfce2aaf0811b85b14929c3886f1cd74f752deface86c4fce0b9ed31f"
+    },
+    "shift_helper": {
+      "path": "verification/oblate_shift_complement_20261128/check_shift_complement.py",
+      "commit": "a15cfd87d6add0c71228e1d541e3b7a3a1ec7a79",
+      "sha256": "d81ad66f224bec9d2301c749c9c2041f72664c159a89e4fb663b87e06caba4c3"
+    },
+    "odd_lapse_pass": {
+      "path": "reports/oblate-odd-lapse-sign-pass-2026-11-28/README.md",
+      "commit": "a15cfd87d6add0c71228e1d541e3b7a3a1ec7a79",
+      "sha256": "a45ba434e17e275a0dfd97cc8cbefd5219b6665b7ccecf7d9a613a61333a4769"
+    },
+    "compact_source": {
+      "path": "reports/oblate-compact-source-compatibility-preparation-2026-11-28/README.md",
+      "commit": "a15cfd87d6add0c71228e1d541e3b7a3a1ec7a79",
+      "sha256": "fe77943ac631124597fb53776e47f969d36a05f57d2f79c1255196e8c8d098e0"
+    },
+    "first_tangency": {
+      "path": "reports/oblate-odd-dirichlet-first-tangency-preparation-2026-11-28/README.md",
+      "commit": "a15cfd87d6add0c71228e1d541e3b7a3a1ec7a79",
+      "sha256": "74edde7f50a9f0c7b5d6d295ff3a07b9bd7af84e02e90208f52c09f8daf85732"
+    }
+  },
+  "moment_terms": 24,
+  "point": {
+    "N": 3,
+    "m": 0,
+    "ell": 1,
+    "r": "3/2",
+    "epsilon": "1/100",
+    "delta": "1/225",
+    "a": "1/15"
+  },
+  "entry_rounding_bits": 128
+}

@@ -1,0 +1,11 @@
+# Compact residual point checker preparation
+
+This package preserves the first implementation of the single-radius residual test at original $N=3$, $m=0$, $\ell=1$, $r=3/2$, $\epsilon=1/100$. A strict interval of either sign for $\Delta_\lambda$ would prove that compact source compatibility is a nontrivial condition. The scientific controls and point calculation have not run. Independent static scientific and infrastructure reviews are accepted.
+
+The [mathematical contract](../oblate-compact-residual-point-preparation-2026-11-28/README.md) gives the geometry and proof obligations. Eight local source snapshots and five pinned dependencies reproduce the source surface. The supervisor authenticates those bytes, dispatches one isolated Python 3.12 / SymPy 1.14.0 child, and rechecks both source copies. Limits are 300 seconds and 2 GiB sampled child process-group RSS, with one thread and the recorded approval cutoff. The RSS threshold is sampled, not an operating-system hard cap.
+
+Starting from the exported angular specifications, the supervisor independently reconstructs the 24-term alternating moment bounds, angular values and first jets, both inverse products, both validated solve corrections, Schur data, physical amplitudes and the final interval. Deriving the geometric specifications remains the authenticated scientific source's obligation. Either strict residual sign passes. Six unresolved outcomes preserve the corresponding evidence prefix, return zero with acceptance zero, and retain a null sign. A positive Schur interval, malformed evidence, or operational error fails validation. Terminal telemetry follows the marker binding execution and metrics.
+
+The [author validation](runner-validation.json) records 39 mocked tests passed in 1.046 seconds. The [root validation](root-runner-validation.json) independently records 39 mocked tests passed in 1.126 seconds. Both shell syntax checks passed. These are stdlib synthetic tests; they did not import scientific modules or invoke the scientific child. Scientific runtime is unmeasured.
+
+See [provenance](preparation-provenance.json) for exact hashes and review status. No invariant domain, later evolution, final Dirac classification or physical degree count follows from this preparation.
