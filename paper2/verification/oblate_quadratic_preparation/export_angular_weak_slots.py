@@ -48,6 +48,7 @@ COMPACT_PROFILE_R2_PROBE_RESULT_NAME = "compact-profile-r2-probe-checks.json"
 M1_HALF_ROOT_ARITHMETIC_PROBE_RESULT_NAME = "m1-half-root-arithmetic-probe-checks.json"
 M2_RATIONAL_ARITHMETIC_PROBE_RESULT_NAME = "m2-rational-arithmetic-probe-checks.json"
 M2_REALFIELD_PHASE_PROBE_RESULT_NAME = "m2-realfield-phase-probe-checks.json"
+M2_SINGLE_SNAPSHOT_RESULT_NAME = "m2-single-snapshot-checks.json"
 PROGRESS_NAME = "angular-weak-slot-progress.jsonl"
 CHECKPOINT_NAME = "angular-weak-slot-checkpoint.json"
 DENOMINATOR_CACHE: set[tuple[sp.Rational, ...]] = set()
@@ -61,6 +62,13 @@ M2_REALFIELD_PHASE_BLOCKS = (
     "lapse_radial_flux",
 )
 M2_REALFIELD_PHASE_STEPS = 16
+M2_SINGLE_SNAPSHOT_SLOT_FAMILIES = (
+    "potential_density",
+    "lapse_density",
+    "potential_radial_flux",
+    "lapse_radial_flux",
+)
+M2_SINGLE_SNAPSHOT_RECONSTRUCTIONS = 16
 
 
 class RegularityError(ValueError):
@@ -1571,6 +1579,17 @@ def realfield_runtime_plan(pair_count: int = M2_REALFIELD_PHASE_STEPS) -> list[d
         {"phase": "setup", "of": 1, "unit": "environment"},
         {"phase": "controls", "of": CONTROL_BATCHES, "unit": "batches"},
         {"phase": "realfield", "of": pair_count, "unit": "block/family pairs"},
+        {"phase": "export", "of": 1, "unit": "checker result"},
+    ]
+
+
+def m2_single_snapshot_runtime_plan() -> list[dict[str, Any]]:
+    return [
+        {"phase": "setup", "of": 1, "unit": "environment"},
+        {"phase": "controls", "of": CONTROL_BATCHES, "unit": "batches"},
+        {"phase": "slots", "of": len(M2_SINGLE_SNAPSHOT_SLOT_FAMILIES), "unit": "raw slot families"},
+        {"phase": "realfield", "of": M2_REALFIELD_PHASE_STEPS, "unit": "block/family pairs"},
+        {"phase": "reconstruction", "of": M2_SINGLE_SNAPSHOT_RECONSTRUCTIONS, "unit": "family comparisons"},
         {"phase": "export", "of": 1, "unit": "checker result"},
     ]
 
@@ -3132,20 +3151,7 @@ def verify_m2_rational_arithmetic_probe(output_dir: Path | None) -> dict[str, An
     return result
 
 
-def verify_m2_realfield_phase_probe(output_dir: Path | None) -> dict[str, Any]:
-    started = now()
-    if output_dir is not None:
-        output_dir.mkdir(parents=True, exist_ok=True)
-        (output_dir / PROGRESS_NAME).write_text("")
-
-    write_progress(output_dir, {
-        "phase": "setup",
-        "step": 1,
-        "of": 1,
-        "unit": "environment",
-        "plan": realfield_runtime_plan(M2_REALFIELD_PHASE_STEPS),
-        "mode": "m2-realfield-phase-probe",
-    })
+def run_standard_controls(output_dir: Path | None, started: float) -> dict[str, Any]:
     write_progress(output_dir, {
         "phase": "controls",
         "step": 0,
@@ -3171,7 +3177,14 @@ def verify_m2_realfield_phase_probe(output_dir: Path | None) -> dict[str, Any]:
             "unit": "batches",
             "m": {"completed_control_batches": index},
         })
+    return controls
 
+
+def evaluate_m2_realfield_core(
+    output_dir: Path | None,
+    started: float,
+    controls: dict[str, Any],
+) -> dict[str, Any]:
     m = 2
     r_value = sp.Rational(3, 2)
     write_progress(output_dir, {
@@ -3627,6 +3640,48 @@ def verify_m2_realfield_phase_probe(output_dir: Path | None) -> dict[str, Any]:
         "dependencies": {"numpy": np.__version__, "sympy": sp.__version__},
         "elapsed_seconds": now() - started,
     }
+    return {
+        "phase_result": result,
+        "complex_family_matrices": complex_matrices,
+        "profile_vectors": {
+            "left": [
+                {"values": left_families[family][1], "derivatives": left_families[family][2]}
+                for family in range(2)
+            ],
+            "right": [
+                {"values": right_families[family][1], "derivatives": right_families[family][2]}
+                for family in range(2)
+            ],
+            "lapse": [
+                {"values": lapse_families[family][1], "derivatives": lapse_families[family][2]}
+                for family in range(2)
+            ],
+        },
+        "labels": {
+            "spatial": [label_tuple(label) for label in data["spatial_labels"]],
+            "lapse": [label_tuple(label) for label in data["lapse_labels"]],
+        },
+    }
+
+
+def verify_m2_realfield_phase_probe(output_dir: Path | None) -> dict[str, Any]:
+    started = now()
+    if output_dir is not None:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        (output_dir / PROGRESS_NAME).write_text("")
+
+    write_progress(output_dir, {
+        "phase": "setup",
+        "step": 1,
+        "of": 1,
+        "unit": "environment",
+        "plan": realfield_runtime_plan(M2_REALFIELD_PHASE_STEPS),
+        "mode": "m2-realfield-phase-probe",
+    })
+    controls = run_standard_controls(output_dir, started)
+
+    core = evaluate_m2_realfield_core(output_dir, started, controls)
+    result = core["phase_result"]
     if output_dir is not None:
         write_progress(output_dir, {
             "phase": "export",
@@ -3647,6 +3702,407 @@ def verify_m2_realfield_phase_probe(output_dir: Path | None) -> dict[str, Any]:
         })
     print("PASS m2-realfield-phase-probe", flush=True)
     return result
+
+
+def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
+    started = now()
+    if output_dir is not None:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        (output_dir / PROGRESS_NAME).write_text("")
+
+    write_progress(output_dir, {
+        "phase": "setup",
+        "step": 1,
+        "of": 1,
+        "unit": "environment",
+        "plan": m2_single_snapshot_runtime_plan(),
+        "mode": "m2-single-snapshot-probe",
+    })
+    controls = run_standard_controls(output_dir, started)
+
+    m = 2
+    r_value = sp.Rational(3, 2)
+    data = kinematics.sector(L_CUTOFF, m)
+    expected_spatial_labels = [
+        ("lambda", 2, 2),
+        ("X", 2, 2),
+        ("V_polar", 2, 2),
+        ("V_axial", 2, 2),
+        ("C_polar", 2, 2),
+        ("C_axial", 2, 2),
+    ]
+    if data["spatial_labels"] != expected_spatial_labels:
+        raise AssertionError(f"m=2 spatial label sequence changed: {data['spatial_labels']}")
+    if data["lapse_labels"] != [("a", 2, 2)]:
+        raise AssertionError(f"m=2 lapse labels changed: {data['lapse_labels']}")
+    nq = len(data["spatial_labels"])
+    na = len(data["lapse_labels"])
+    if len(data["spatial_tangents"]) != 6:
+        raise AssertionError("m=2 snapshot expected six spatial tangents")
+    if nq != 6 or na != 1:
+        raise AssertionError(f"m=2 snapshot expected nq=6, na=1; got {nq}, {na}")
+
+    substitutions = {data["r"]: r_value, data["epsilon"]: EPSILON_VALUE}
+    evaluator = FixedChartEvaluator(data["x"], substitutions)
+    write_progress(output_dir, {
+        "phase": "slots",
+        "step": 0,
+        "of": len(M2_SINGLE_SNAPSHOT_SLOT_FAMILIES),
+        "unit": "raw slot families",
+        "m": {
+            "completed_slot_families": 0,
+            "max_scaled_refinement_error": 0.0,
+        },
+    })
+
+    tick = substage("build_symbolic_slots", "start", None, m=m, r=str(r_value))
+    density_slots, flux_slots = fixed_density_and_flux_slots(data, substitutions)
+    substage("build_symbolic_slots", "done", tick, m=m, r=str(r_value))
+
+    def check_slot_dimensions(name: str, matrices: dict[str, sp.Matrix], rows: int) -> None:
+        if set(matrices) != set(SLOTS):
+            raise AssertionError(f"{name} slot keys changed: {sorted(matrices)}")
+        for key in SLOTS:
+            if matrices[key].shape != (rows, nq):
+                raise AssertionError(
+                    f"{name} slot {key} expected shape {(rows, nq)}, got {matrices[key].shape}"
+                )
+
+    check_slot_dimensions("potential_density", density_slots["potential"], nq)
+    check_slot_dimensions("lapse_density", density_slots["lapse"], na)
+    check_slot_dimensions("potential_radial_flux", flux_slots["potential"], nq)
+    check_slot_dimensions("lapse_radial_flux", flux_slots["lapse"], na)
+
+    slot_results: dict[str, dict[str, dict[str, Any]]] = {}
+    slot_specs = (
+        ("potential_density", density_slots["potential"]),
+        ("lapse_density", density_slots["lapse"]),
+        ("potential_radial_flux", flux_slots["potential"]),
+        ("lapse_radial_flux", flux_slots["lapse"]),
+    )
+    completed_slots = 0
+    max_scaled = 0.0
+    for name, matrices in slot_specs:
+        slot_tick = substage("evaluate_slot_family", "start", None, family=name)
+        slot_results[name] = evaluate_slot_family(evaluator, matrices)
+        substage("evaluate_slot_family", "done", slot_tick, family=name)
+        completed_slots += 1
+        max_scaled = max(
+            max_scaled,
+            max(payload["max_scaled_48_96"] for payload in slot_results[name].values()),
+        )
+        write_checkpoint(output_dir, started, f"slots_{name}", {
+            "family": name,
+            "completed_slot_families": completed_slots,
+            "max_scaled_refinement_error": max_scaled,
+        })
+        if output_dir is not None:
+            safe_write_json(output_dir / f"m2-single-slots-{name}.json", {
+                "mode": "m2-single-snapshot-probe",
+                "diagnostic_only": True,
+                "partial": True,
+                "angular_snapshot": False,
+                "snapshot_file_written": False,
+                "six_snapshot_export_performed": False,
+                "raw_slot_family_export_performed": True,
+                "family": name,
+                "slot_keys": list(SLOTS),
+                "spatial_labels": [label_tuple(label) for label in data["spatial_labels"]],
+                "lapse_labels": [label_tuple(label) for label in data["lapse_labels"]],
+                "matrix_shape": [na if name.startswith("lapse_") else nq, nq],
+                "quadrature_orders": list(QUADRATURE_ORDERS),
+                "source_sha256": source_sha256(),
+                "m": m,
+                "r": str(r_value),
+                "epsilon": str(EPSILON_VALUE),
+                "slots": slot_results[name],
+                "completed_slot_families": completed_slots,
+                "max_scaled_refinement_error": max_scaled,
+            })
+        write_progress(output_dir, {
+            "phase": "slots",
+            "step": completed_slots,
+            "of": len(M2_SINGLE_SNAPSHOT_SLOT_FAMILIES),
+            "unit": "raw slot families",
+            "m": {
+                "completed_slot_families": completed_slots,
+                "max_scaled_refinement_error": max_scaled,
+            },
+        })
+
+    potential_density96 = raw_order96(slot_results["potential_density"])
+    lapse_density96 = raw_order96(slot_results["lapse_density"])
+    potential_flux96 = raw_order96(slot_results["potential_radial_flux"])
+    lapse_flux96 = raw_order96(slot_results["lapse_radial_flux"])
+    flux_structural_zeros = structural_zero_residuals(potential_flux96, lapse_flux96)
+    hermiticity = hermiticity_residuals(potential_density96)
+
+    phase_started = now()
+    core = evaluate_m2_realfield_core(output_dir, phase_started, controls)
+    phase_result = core["phase_result"]
+    max_scaled = max(max_scaled, phase_result["max_scaled_refinement_error"])
+    family_matrices = core["complex_family_matrices"]
+    profile_vectors = core["profile_vectors"]
+    if core["labels"]["spatial"] != [label_tuple(label) for label in data["spatial_labels"]]:
+        raise AssertionError("m=2 phase core spatial labels no longer match raw slots")
+    if core["labels"]["lapse"] != [label_tuple(label) for label in data["lapse_labels"]]:
+        raise AssertionError("m=2 phase core lapse labels no longer match raw slots")
+    if (
+        len(profile_vectors["left"]) != 2
+        or len(profile_vectors["right"]) != 2
+        or len(profile_vectors["lapse"]) != 2
+    ):
+        raise AssertionError("m=2 phase core returned the wrong family count")
+    for side, size in (("left", nq), ("right", nq), ("lapse", na)):
+        for family in profile_vectors[side]:
+            if len(family["values"]) != size or len(family["derivatives"]) != size:
+                raise AssertionError(f"m=2 {side} profile value/derivative vector length changed")
+    if set(family_matrices) != set(M2_REALFIELD_PHASE_BLOCKS):
+        raise AssertionError("m=2 phase core returned the wrong complex matrix blocks")
+    for block, matrix in family_matrices.items():
+        if matrix.shape != (2, 2):
+            raise AssertionError(f"m=2 phase matrix {block} expected shape (2,2)")
+
+    write_progress(output_dir, {
+        "phase": "reconstruction",
+        "step": 0,
+        "of": M2_SINGLE_SNAPSHOT_RECONSTRUCTIONS,
+        "unit": "family comparisons",
+        "m": {
+            "completed_reconstruction_checks": 0,
+            "max_scaled_refinement_error": max_scaled,
+        },
+    })
+    raw_families = {
+        "potential_density": potential_density96,
+        "potential_radial_flux": potential_flux96,
+        "lapse_density": lapse_density96,
+        "lapse_radial_flux": lapse_flux96,
+    }
+    reconstruction_errors: dict[str, list[float]] = {
+        block: [] for block in M2_REALFIELD_PHASE_BLOCKS
+    }
+    reconstruction_results = []
+    completed_reconstructions = 0
+    max_scaled_reconstruction = 0.0
+    for block in M2_REALFIELD_PHASE_BLOCKS:
+        for lf in range(2):
+            for rf in range(2):
+                left_family = (
+                    profile_vectors["lapse"][lf]
+                    if block.startswith("lapse_")
+                    else profile_vectors["left"][lf]
+                )
+                right_family = profile_vectors["right"][rf]
+                if block.startswith("lapse_"):
+                    expected = combine_lapse_matrices(
+                        raw_families[block],
+                        left_family["values"],
+                        left_family["derivatives"],
+                        right_family["values"],
+                        right_family["derivatives"],
+                    )
+                else:
+                    expected = combine_slot_matrices(
+                        raw_families[block],
+                        left_family["values"],
+                        left_family["derivatives"],
+                        right_family["values"],
+                        right_family["derivatives"],
+                    )
+                actual = family_matrices[block][lf, rf]
+                error = assert_close(
+                    actual,
+                    expected,
+                    f"m2 snapshot {block} reconstruction {(lf, rf)}",
+                )
+                max_scaled_reconstruction = max(max_scaled_reconstruction, error)
+                reconstruction_errors[block].append(error)
+                completed_reconstructions += 1
+                reconstruction_results.append({
+                    "block": block,
+                    "lf": lf,
+                    "rf": rf,
+                    "direct_value": cscalar(actual),
+                    "raw_slot_value": cscalar(expected),
+                    "scaled_error": error,
+                })
+                write_progress(output_dir, {
+                    "phase": "reconstruction",
+                    "step": completed_reconstructions,
+                    "of": M2_SINGLE_SNAPSHOT_RECONSTRUCTIONS,
+                    "unit": "family comparisons",
+                    "m": {
+                        "completed_reconstruction_checks": completed_reconstructions,
+                        "max_scaled_refinement_error": max_scaled,
+                        "max_scaled_reconstruction_error": max_scaled_reconstruction,
+                    },
+                })
+
+    if completed_slots != len(M2_SINGLE_SNAPSHOT_SLOT_FAMILIES):
+        raise AssertionError(f"expected 4 completed slot families, got {completed_slots}")
+    if completed_reconstructions != M2_SINGLE_SNAPSHOT_RECONSTRUCTIONS:
+        raise AssertionError(
+            f"expected 16 completed reconstruction checks, got {completed_reconstructions}"
+        )
+
+    realified_matrices = {
+        "potential_density": {
+            key: real_matrix_to_json(realify_rectangular(value, m))
+            for key, value in potential_density96.items()
+        },
+        "lapse_density": {
+            key: real_matrix_to_json(realify_rectangular(value, m))
+            for key, value in lapse_density96.items()
+        },
+        "potential_radial_flux": {
+            key: real_matrix_to_json(realify_rectangular(value, m))
+            for key, value in potential_flux96.items()
+        },
+        "lapse_radial_flux": {
+            key: real_matrix_to_json(realify_rectangular(value, m))
+            for key, value in lapse_flux96.items()
+        },
+    }
+    case = {
+        "mode": "m2-single-snapshot-probe",
+        "diagnostic_only": True,
+        "angular_snapshot": True,
+        "single_snapshot": True,
+        "raw_slot_export_performed": True,
+        "compact_actual_profile_oracle": True,
+        "old_uncompacted_realfield_oracle": False,
+        "six_snapshot_export_performed": False,
+        "half_root_component_helper_used": False,
+        "radial_projection": False,
+        "boundary_domain_selected": False,
+        "finite_assembly": False,
+        "kernel_preservation": False,
+        "operator_spectrum": False,
+        "m": m,
+        "r": str(r_value),
+        "epsilon": str(EPSILON_VALUE),
+        "spatial_labels": [label_tuple(label) for label in data["spatial_labels"]],
+        "lapse_labels": [label_tuple(label) for label in data["lapse_labels"]],
+        "real_spatial_labels": real_labels(data["spatial_labels"], m),
+        "real_lapse_labels": real_labels(data["lapse_labels"], m),
+        "all_pairs": True,
+        "quadrature_orders": list(QUADRATURE_ORDERS),
+        "nq": nq,
+        "na": na,
+        "raw_slot_entry_count": 4 * (2 * nq * nq + 2 * na * nq),
+        "real_block_shapes": {"potential": [2 * nq, 2 * nq], "lapse": [2 * na, 2 * nq]},
+        "all_final_integrands_finite": True,
+        "max_scaled_refinement_error": max_scaled,
+        "max_scaled_reconstruction_error": max_scaled_reconstruction,
+        "positive_sine_realification": "[[Re H, Im H], [-Im H, Re H]]",
+        "phase_count": 4,
+        "equivalent_uniform_phi_nodes": 4 * m,
+        "potential_density": slot_results["potential_density"],
+        "lapse_density": slot_results["lapse_density"],
+        "potential_radial_flux": slot_results["potential_radial_flux"],
+        "lapse_radial_flux": slot_results["lapse_radial_flux"],
+        "realified_matrices": realified_matrices,
+        "potential_hermiticity": hermiticity,
+        "structural_zero_flux_slots": flux_structural_zeros,
+        "pointwise_realfield_phase_oracle": phase_result,
+        "direct_raw_slot_reconstruction": {
+            block: {
+                "combinations": len(errors),
+                "max_scaled_error": max(errors),
+            }
+            for block, errors in reconstruction_errors.items()
+        },
+        "direct_raw_slot_reconstruction_entries": reconstruction_results,
+        "slot_convention": "ab: radial derivative order a on conjugated left profile, b on right",
+        "formal_slot_mapping": {"P": "11", "Q": "01", "R": "10", "S": "00"},
+        "profile_vectors": {
+            side: [
+                {
+                    "values": [cscalar(value) for value in family["values"]],
+                    "derivatives": [cscalar(value) for value in family["derivatives"]],
+                }
+                for family in families
+            ]
+            for side, families in profile_vectors.items()
+        },
+        "source_sha256": source_sha256(),
+        "python": platform.python_version(),
+        "dependencies": {"numpy": np.__version__, "sympy": sp.__version__},
+        "elapsed_seconds": now() - started,
+    }
+    if output_dir is not None:
+        safe_write_json(output_dir / "m2-single-snapshot-m2-r3_2.json", case)
+        write_progress(output_dir, {
+            "phase": "reconstruction",
+            "step": M2_SINGLE_SNAPSHOT_RECONSTRUCTIONS,
+            "of": M2_SINGLE_SNAPSHOT_RECONSTRUCTIONS,
+            "unit": "family comparisons",
+            "m": {
+                "completed_reconstruction_checks": completed_reconstructions,
+                "completed_snapshots": 1,
+                "max_scaled_refinement_error": max_scaled,
+            },
+        })
+    result = {
+        "status": "passed",
+        "mode": "m2-single-snapshot-probe",
+        "scope": "single m=2,r=3/2 raw-slot snapshot with pointwise realfield phase oracle",
+        "diagnostic_snapshots": True,
+        "angular_snapshot": True,
+        "single_snapshot": True,
+        "compact_actual_profile_oracle": True,
+        "m_values": [m],
+        "r_values": [str(r_value)],
+        "epsilon": str(EPSILON_VALUE),
+        "raw_slot_export_performed": True,
+        "pointwise_realfield_phase_oracle": True,
+        "old_uncompacted_realfield_oracle": False,
+        "six_snapshot_export_performed": False,
+        "full_six_snapshots_performed": False,
+        "finite_assembly": False,
+        "radial_projection": False,
+        "boundary_domain_selected": False,
+        "kernel_preservation": False,
+        "operator_spectrum": False,
+        "half_root_component_helper_used": False,
+        "m_gt_0_radical_compaction": False,
+        "controls": controls,
+        "cases": [case],
+        "completed_slot_families": completed_slots,
+        "completed_realfield_family_pairs": phase_result["realfield_pairs"],
+        "pointwise_identity_count": phase_result["pointwise_cross_product_identities"],
+        "completed_reconstruction_checks": completed_reconstructions,
+        "completed_snapshots": 1,
+        "max_scaled_refinement_error": max_scaled,
+        "max_scaled_reconstruction_error": max_scaled_reconstruction,
+        "source_sha256": source_sha256(),
+        "python": platform.python_version(),
+        "dependencies": {"numpy": np.__version__, "sympy": sp.__version__},
+        "elapsed_seconds": now() - started,
+    }
+    if output_dir is not None:
+        write_progress(output_dir, {
+            "phase": "export",
+            "step": 0,
+            "of": 1,
+            "unit": "checker result",
+        })
+        safe_write_json(output_dir / M2_SINGLE_SNAPSHOT_RESULT_NAME, result)
+        write_progress(output_dir, {
+            "phase": "export",
+            "step": 1,
+            "of": 1,
+            "unit": "checker result",
+            "m": {
+                "m2_single_snapshot_passed": 1,
+                "completed_snapshots": 1,
+                "elapsed_seconds": now() - started,
+            },
+        })
+    print("PASS m2-single-snapshot-probe", flush=True)
+    return result
+
 
 
 def mode_cases(mode: str) -> list[tuple[int, sp.Rational]]:
@@ -3889,6 +4345,7 @@ def parse_args() -> argparse.Namespace:
             "m1-half-root-arithmetic-probe",
             "m2-rational-arithmetic-probe",
             "m2-realfield-phase-probe",
+            "m2-single-snapshot-probe",
         ),
         default="full",
     )
@@ -3905,6 +4362,8 @@ def main() -> None:
         verify_m2_rational_arithmetic_probe(args.output_dir)
     elif args.mode == "m2-realfield-phase-probe":
         verify_m2_realfield_phase_probe(args.output_dir)
+    elif args.mode == "m2-single-snapshot-probe":
+        verify_m2_single_snapshot_probe(args.output_dir)
     else:
         verify_export(args.output_dir, args.mode)
 

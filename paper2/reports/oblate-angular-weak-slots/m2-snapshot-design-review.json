@@ -1,0 +1,68 @@
+{
+  "status": "independent_source_review_go",
+  "scientific_execution_performed": false,
+  "author_freeze_ref": "msg_796ee49e",
+  "author_design_review_ref": "msg_2c4ec03b",
+  "independent_design_review_ref": "msg_e215eca3",
+  "independent_wrapper_review_ref": "msg_70955388",
+  "independent_source_review_ref": "msg_1b3fa64e",
+  "final_byteset_reconciliation_ref": "msg_4645e72e",
+  "parent_result_review_ref": "msg_033aa233",
+  "parent_archive_review_ref": "msg_9b817520",
+  "source_sha256": {
+    "export_angular_weak_slots.py": "9b59ea16aa4d4da8764d8e4a0e7285813d4f7b0bd63bfc387771ebedc5488497",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "4855a0d9fffbc0e909b6fea31cea9be85b3f08da1930604ff34a2603131a3764",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b",
+    "test_weak_supervisor.py": "43865db06b2b93852343b1bafd561e8e7db7b065336a54bfb30780a100500f6d"
+  },
+  "fixed_scope": {
+    "L": 2,
+    "m": 2,
+    "r": "3/2",
+    "epsilon": "1/4",
+    "spatial_labels": 6,
+    "lapse_labels": 1,
+    "profile_families_per_side": 2,
+    "raw_slot_entries": 336,
+    "raw_slot_keys": [
+      "00",
+      "01",
+      "10",
+      "11"
+    ],
+    "component_equalities": 1212,
+    "guarded_complex_profile_terms": 336,
+    "pointwise_identities": 64,
+    "imaginary_zero_checks": 64,
+    "reconstruction_checks": 16,
+    "snapshots": 1
+  },
+  "preserved": [
+    "Accepted controls and phase body AST after mechanical extraction",
+    "Independent raw derivative slots and independent actual-profile density/flux path",
+    "Strict final scalar rationality and denominator-root guards",
+    "24/48/96 ladders; original reconstruction, Hermiticity, structural-zero and realfield tolerances",
+    "Actual nonzero imaginary-function wrong-sign control",
+    "All pre-existing scientific helper ASTs; physics/helper/shim/test bytes",
+    "300-second wall, sampled 2-GiB RSS, 15:00 UTC cutoff"
+  ],
+  "guardrails": [
+    "All native value/derivative vector lengths and labels checked",
+    "Four direct complex family matrices must have shape 2x2",
+    "Raw partials explicitly scoped and hashed",
+    "Counts validated before one case write; aggregate before final pass metric",
+    "Phase-only flags remain nested",
+    "Quadrature refinement and reconstruction errors remain separate"
+  ],
+  "not_claimed": [
+    "Six-snapshot export",
+    "m=1 snapshots or half-root real-field integration",
+    "m=2,r=2 snapshot",
+    "Radial projection/operator or boundary domain",
+    "Finite K/E/D, kernel preservation or spectrum",
+    "Admissible seed, nonlinear consistency or regulator equivalence"
+  ]
+}
