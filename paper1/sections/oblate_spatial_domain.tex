@@ -86,7 +86,48 @@ The lapse area trace alone leaves a nonzero flux even on retained metric tests. 
 \end{equation}
 with indices raised by $\gamma$. For $f=(r-1)^2$ and $g=(r-1)^2(r-2)$ the Wronskian vanishes at $1$ and equals one at $2$, giving a strictly negative integrated flux. This example concerns unconstrained metric tests of the individual Green form. A common invariant domain still requires compatible traces for the composed operators and their preservation along the bulk constrained flow. The physical null-boundary problem and final Dirac classification remain open.
 
+\begin{proposition}[Reduced odd lapse on the fixed shell]
+\label{prop:oblate_odd_lapse}
+On the original static $N=3$ oblate background with $\epsilon=1/100$ and $1\le r\le2$, take real lapse tests $F(r)x$ and $H(r)x$ in the $\ell=1$, $m=0$ channel. The reduced compact-test bracket has the form
+\begin{align}
+ \mathcal B_{\rm odd}(F,H)
+ &=\int_1^2 k(r)(rF'-F)(rH'-H)\,dr,\nonumber\\
+ k(r)&=-\frac{\delta^2}{8r^2}g(\delta)>0,
+ \qquad \delta=\epsilon/r^2 .
+\end{align}
+Its Dirichlet extension has a unique smooth solution for each prescribed smooth radial source.
+\end{proposition}
+
+\begin{proof}
+The Hessian of the Cartesian coordinate $rx$ vanishes. In the coframe $(dr,r\,dx,r\,d\phi)$ let $E$ have entries $E_{rx}=E_{xr}=1$ and all others zero. The product rule for $\nabla^2(Fx)$ gives a retained $rr$ term $xF''$ and the term $(rF'-F)(D_{b_1}+E)/(2r^2)$, where $D_{b_1}$ is the normalized Lie column of the shift $b_1=x$. Projection off the retained and shift columns removes the $rr$ term and $D_{b_1}$. The retained polar vector column is $(1+\delta x^2)E$, so the remaining mixed column is represented by $\delta C$, with $C=-x^2 E$.
+
+Let $\Gamma_5$ be the normalized odd DeWitt Gram of the three retained columns $(\lambda_1,X_1,V_{{\rm p},1})$ and the two scaled shift columns $(b_1,\omega_{{\rm p},1})$ defined by the subtraction above. Appending $C$ gives $\Gamma_6$, with mixed column $h$ and diagonal entry $c$. Its Schur complement $g=c-h^{\mathsf T}\Gamma_5^{-1}h$ pairs the projected column with itself in the DeWitt form. The radial density $r^2$ and the bracket factor $-1/2$ give the stated $k$.
+
+The certificate passed eight control groups and enclosed both Grams on 30 shared cells covering $\sqrt\delta\in[1/20,1/10]$. The strict midpoint Neumann bound above holds on each cell for both sizes. Exact rational congruences on the first cell give inertias (positive, negative) of $(4,1)$ and $(4,2)$. The bound keeps the segment from each midpoint to the true Gram nonsingular, and continuity preserves inertia across the shell. Schur additivity therefore gives $g<0$ throughout.
+
+For $F=ry$ one has $rF'-F=r^2y'$. Since $r^4k$ is smooth and strictly positive on the closed shell, the Dirichlet form is coercive by Poincar\'e's inequality. For a source $b(r)$ paired with $F$ against $dr$, its equation is
+\begin{equation}
+ -(r^4 k y')'=rb,\qquad y(1)=y(2)=0 .
+\end{equation}
+Integration gives $r^4ky'=c_0-B(r)$, where $B(r)=\int_1^r t b(t)\,dt$. The two endpoint values fix $c_0$ uniquely since $\int_1^2 (r^4k)^{-1}dr>0$. This also gives the smooth Dirichlet lapse-rate solution for a prescribed smooth source in this channel.
+\end{proof}
+
+The original momentum trace imposes a further test. At either endpoint impose full metric Dirichlet values $q=0$, Dirichlet value $\alpha=0$ for the lapse coefficient perturbation, and the free-shift annihilator $Bp=(p_\lambda,p_V)=0$ in canonical dual coordinates. Put $d\mu=(1-x^2)\,dx$ on $[0,1]$ and $I_j=\int_0^1(1+\delta x^2)^{-j}d\mu$. With the increasing-$r$ derivative at both ends, the linearized Gauss--Codazzi projections reduce the two odd rows of $B\dot p=0$ to
+\begin{equation}
+ \rho\,\alpha_1'=X_1'\frac{I_1}{I_2},\qquad
+ X_1'\left(\frac{I_1^2}{I_2}-I_0\right)=0 .
+\end{equation}
+Since $(1+\delta x^2)^{-1}$ is nonconstant on the support of $d\mu$, strict Cauchy--Schwarz gives $I_1^2<I_0 I_2$. Thus these two momentum rows hold exactly when $X_1'=\alpha_1'=0$, separately at each end.
+
+For the reduced lapse solution $F=\alpha_1$, zero endpoint slopes require $c_0=B(1)=B(2)=0$. Together with its Dirichlet values this is equivalent to the two source conditions
+\begin{equation}
+ \int_1^2 rb(r)\,dr=0,\qquad
+ \int_1^2 \frac{B(r)}{r^4k(r)}\,dr=0 .
+\end{equation}
+Constrained bulk data may satisfy both. A counterexample would require the same admissible datum to admit bulk-compatible multipliers and to violate an endpoint condition for every such choice. Preservation of a common invariant domain, the final Dirac classification and the physical degree count remain open.
+
 \begingroup\small\raggedright
 The analytic proofs are preserved in \path{reports/oblate-spatial-gram-regularity-2026-11-28/} and \path{reports/oblate-shift-adjoint-traces-2026-11-28/}.\par
 The fixed-shell certificate is archived in \path{reports/oblate-shift-complement-pass-2026-11-28/}. Equations (1)--(3) of \path{reports/oblate-curvature-hessian-}\allowbreak\path{boundary-preparation-2026-11-28/README.md} give the direct Green current and its derivation.\par
+The odd lapse certificate is archived in \path{reports/oblate-odd-lapse-sign-}\allowbreak\path{pass-2026-11-28/}. Its derivation and the momentum trace calculation are in \path{reports/oblate-odd-lapse-sign-}\allowbreak\path{preparation-2026-11-28/} and \path{reports/oblate-constrained-trace-}\allowbreak\path{preservation-preparation-2026-11-28/}.\par
 \endgroup

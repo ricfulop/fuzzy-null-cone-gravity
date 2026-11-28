@@ -21,6 +21,8 @@ The [atlas and domain manuscript checkpoint](reports/oblate-atlas-domain-manuscr
 
 The [fixed-shell and boundary manuscript checkpoint](reports/oblate-shift-boundary-manuscript-integration-2026-11-28/README.md) incorporates the accepted $N=3$ shift-complement inverse and the reviewed curvature-Hessian boundary form in both current PDFs. It preserves the earlier rank proposition, spatial Gram proof and local-obstruction argument; common-domain preservation and the final constraint classification remain open.
 
+The [odd-lapse manuscript checkpoint](reports/oblate-odd-lapse-manuscript-integration-2026-11-28/README.md) adds the accepted fixed-shell positive reduced odd lapse form, its Dirichlet inverse and the original endpoint source-compatibility conditions to both layouts. Full metric and lapse Dirichlet values are explicit in the momentum-trace statement. A common invariant canonical domain and final Dirac classification remain open.
+
 ## Implemented action and clock repairs
 
 The current draft includes citation PR #5 and replaces the failed Appendix A action with an explicit Einstein--Hilbert angular Galerkin **bulk** construction. All metric components are varied before null gauge fixing; exact spherical and quadratic checks and a finite-amplitude nonspherical check are supplied. This reconstruction uses pointwise products of harmonic symbols and is distinct from the archived fuzzy-product simulation model. Finite-rank constraint closure, null-boundary quantization, and equivalence of the models remain open.
