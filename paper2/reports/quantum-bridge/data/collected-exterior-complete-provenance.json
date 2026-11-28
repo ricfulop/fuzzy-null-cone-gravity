@@ -1,0 +1,416 @@
+{
+  "run": "6c244a50-c041-4976-b5c5-0dd2ecd9821d",
+  "experiment": "23aa56f3-782d-4d27-a73b-d23fae429d89",
+  "source_commit": "15c768a3e26d418c85be58a00ee3993d656406bf",
+  "reviewed_commit": "99d92a659fa093ebb2235ad18eb1cc4c6290667b",
+  "configuration": {
+    "calculation": "collected_exterior_feasibility",
+    "authorization_deadline_utc": "2026-11-28T16:29:00Z",
+    "wall_limit_seconds": 1800,
+    "memory_limit_bytes": 8589934592,
+    "max_checkpoint_bytes": 268435456,
+    "reference_sha256": "e9a9b7b9ea68fc2a9212c3f16245ee48c6604f5d9b53abbdac8f3e886e0940cd",
+    "radius": "4",
+    "upper": "12",
+    "absolute_tolerance": "1e-8",
+    "relative_tolerance": "1e-8",
+    "arithmetic_reserves": "1e-10",
+    "prior_moment_enclosures": null,
+    "panel_counts": [
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "bounding_panels": 128,
+    "rules": [
+      "midpoint",
+      "simpson"
+    ],
+    "mills_orders": [
+      0,
+      4,
+      8
+    ],
+    "precision": 64,
+    "shared_work_caps": {
+      "max_fd_unknowns": 1,
+      "max_point_evaluations": 1,
+      "max_exact_products": 120000000,
+      "max_stored_values": 5000000,
+      "max_cartesian_calls": 1,
+      "max_projection_products": 1
+    },
+    "source_algebra_caps": {
+      "max_products": 100000000,
+      "max_terms": 100000,
+      "max_cached_couplings": 4096,
+      "max_ell": 16
+    },
+    "collection_caps": {
+      "max_exact_operations": 5000000,
+      "max_interval_operations": 1000000,
+      "max_stored_terms": 1000000,
+      "max_terms_per_map": 100000,
+      "max_cached_radii": 32,
+      "max_point_evaluations": 64,
+      "precision": 64,
+      "max_derivative_order": 4,
+      "max_abs_power": 256,
+      "max_coefficient_bits": 16384
+    },
+    "feasibility_caps": {
+      "max_exact_operations": 5000000,
+      "max_envelope_term_visits": 5000000,
+      "max_live_terms": 100000,
+      "max_abs_power": 256,
+      "max_power_span": 512,
+      "max_mills_order": 16,
+      "max_bounding_panels": 256,
+      "max_panels": 4096,
+      "max_modes": 1000,
+      "max_coefficient_bits": 16384
+    },
+    "pg_source_caps": {
+      "precision": 64,
+      "max_products": 5000000,
+      "max_terms": 100000,
+      "max_moment_steps": 1,
+      "max_series_terms": 2048,
+      "max_point_evaluations": 1
+    },
+    "control_max_exact_operations": 1000000,
+    "production_source_point_queries_required": 0,
+    "production_inverse_solves_required": 0
+  },
+  "source_hashes": {
+    "collected_exterior_check.py": "a62a75ee2e072100efafe67a413ed1a3a7fe15b68a304d0c8b1852aa33d78508",
+    "collected_exterior_controls.py": "56ed8bfcf60119590b5feddceaa1d549d97e3f699667389f4ee510fd2fccaf7c",
+    "collected_third_exterior.py": "4c0ad4e6f375df15ef06045ac26b86a3ad1823461b98af4c271a2970a42e58fc",
+    "collected_exterior_feasibility.py": "1a775ef579569f0a888cb8fbc90afd3e85570a5cfca38fddd3900a020052279c",
+    "collected_exterior_first_reference.json": "e9a9b7b9ea68fc2a9212c3f16245ee48c6604f5d9b53abbdac8f3e886e0940cd",
+    "spherical_origin_reference.py": "ac7322527d5b4d51861d22e89fc04c87ad509a6078f49192005e7eac09ead441",
+    "gaussian_radial_reference.py": "873a6327fda07d9f8b829e20f53c4f437cb9716b070dad2b6db716844d69f1ef",
+    "spherical_york_reference.py": "366580b9321461ace0ce613f185e06b39ad615cd0698f544ca8cc745ed40b1eb",
+    "spherical_green_reference.py": "daecd88439af4a41734c968c77ab842f04a1bc58d07742cec7f29626b572fc2e",
+    "solid_harmonic_reference.py": "756d1bfd162af2faed2fa71166e5e335f1fc8f06db645d1c3d4bfd51d9b04722",
+    "kelvin_exterior_reference.py": "5d995c6bdcded5b0d5e1920427596a20cbc756068427c4184395261be8594175",
+    "localized_exterior_reference.py": "ea21df71b375b8e17957a107df5ede7035251a7998f63ea1bbd9fd95702421eb",
+    "higher_local_geometry.py": "beb2b9a7c00f414d675719f690929a6364025e2ad201adf421aef7631c47075a",
+    "reduced_gaunt_exact.py": "7eeac1165a7fccc10d17a5b414d0ca1e91ae2be14a106a731f713e857ec004b4",
+    "reduced_gaunt_vertices.py": "cd768efe6797f9aed892a41700e50fc55ea048d46a9694be9a373741653d5758",
+    "york_operator_fields.py": "b622d7996c197a28c46085ceb0f980cdb4fe3d8a5339354155abbfc8b7f463d1",
+    "run.py": "fb19630bf04916e7a9e631cdd57a201e6e6ca81fcd6e3e1384c2145759943fc9"
+  },
+  "status": "Complete bound-budget assessment; no declared schedule proved sufficient",
+  "assessment_complete": true,
+  "all_moments_feasible": false,
+  "counts": {
+    "control_groups": 8,
+    "required_completed": 23,
+    "required_failed": 0,
+    "moment_budgets_completed": 1324
+  },
+  "wall_seconds": 58.343713083071634,
+  "peak_rss_bytes": 847314944,
+  "files": {
+    "collected-exterior-complete-results.json": {
+      "bytes": 93064746,
+      "sha256": "5246b438ea131fd104c47a41d27bf110419beed8ea0ba1d8ad3e1d65ff847466",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/local-runs/6c244a50-c041-4976-b5c5-0dd2ecd9821d/repo/paper2/verification/quantum_bridge/output/collected_exterior_results.json",
+      "durable_path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/paper2-quantum-bridge/collected-exterior-complete-results.json",
+      "repository_gzip": {
+        "path": "paper2/reports/quantum-bridge/data/collected-exterior-complete-results.json.gz",
+        "bytes": 3279782,
+        "sha256": "f150aa971044e84a253522abd158bb4d9a43357da2d6b7d606f51112d60c7031",
+        "decompression_sha256_verified": true,
+        "gzip_mtime": 0
+      }
+    },
+    "collected-exterior-complete-checkpoints.jsonl": {
+      "bytes": 120498496,
+      "sha256": "aeb689e010762939f7e7c5ec19ebafddb76f204bafa35e639bcbd7352fc68d93",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/local-runs/6c244a50-c041-4976-b5c5-0dd2ecd9821d/repo/paper2/verification/quantum_bridge/output/collected_exterior_checkpoints.jsonl",
+      "durable_path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/paper2-quantum-bridge/collected-exterior-complete-checkpoints.jsonl",
+      "repository_gzip": {
+        "path": "paper2/reports/quantum-bridge/data/collected-exterior-complete-checkpoints.jsonl.gz",
+        "bytes": 6224608,
+        "sha256": "6d065bfa86f2a31b4253c961e652a353a48b000e07475e8262d38553b7570e6a",
+        "decompression_sha256_verified": true,
+        "gzip_mtime": 0
+      }
+    },
+    "collected-exterior-complete.log": {
+      "bytes": 122561760,
+      "sha256": "bdb807eb0e5123642b585106e7e7ee5be8051ccf38c9d59cfaa161ac74dfcd8f",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/run-logs/6c244a50-c041-4976-b5c5-0dd2ecd9821d.log",
+      "durable_path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/paper2-quantum-bridge/collected-exterior-complete.log"
+    }
+  },
+  "checkpoint_count": 13882,
+  "checkpoint_objects_equal_to_log": true,
+  "source_hashes_match_snapshot_and_commit": true,
+  "all_1056_prior_moments_identical": true,
+  "collected_sources_identical_to_initial": true,
+  "family_summary": [
+    {
+      "family": "F3",
+      "complete_coverage": true,
+      "status": "unresolved",
+      "moment_status_counts": {
+        "feasible": 251,
+        "unresolved": 1
+      },
+      "feasible_common_schedules": []
+    },
+    {
+      "family": "r0",
+      "complete_coverage": true,
+      "status": "feasible",
+      "moment_status_counts": {
+        "feasible": 368
+      },
+      "feasible_common_schedules": [
+        {
+          "rule": "simpson",
+          "panels": 4096,
+          "predicted_nodes_per_family": 8193,
+          "required_moments": 368,
+          "mills_selection": "minimum recorded total per moment at this rule and panel count"
+        }
+      ]
+    },
+    {
+      "family": "r1",
+      "complete_coverage": true,
+      "status": "unresolved",
+      "moment_status_counts": {
+        "feasible": 366,
+        "unresolved": 2
+      },
+      "feasible_common_schedules": []
+    },
+    {
+      "family": "r2",
+      "complete_coverage": true,
+      "status": "unresolved",
+      "moment_status_counts": {
+        "feasible": 335,
+        "unresolved": 1
+      },
+      "feasible_common_schedules": []
+    }
+  ],
+  "unresolved_moments": [
+    {
+      "family": "F3",
+      "mode": [
+        6,
+        0
+      ],
+      "moment": "T1",
+      "minimum_recorded_candidate": {
+        "rule": "simpson",
+        "panels": 4096,
+        "mills_retained_terms": 4,
+        "remainder_bound": {
+          "decimal": "1.904169025527315484139756985132542880745886057847498156004813172E-8",
+          "upper_float": 1.9041690255273158e-08,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "tail_bound": {
+          "decimal": "5.645384285631752056541128389174450534748567931987411586959149956E-22",
+          "upper_float": 5.645384285631753e-22,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "arithmetic_reserve": {
+          "decimal": "1E-10",
+          "upper_float": 1e-10,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "total_budget": {
+          "decimal": "1.914169025527371937982613302653108292029777802352845641684133047E-8",
+          "upper_float": 1.914169025527372e-08,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "allowance_lower_decimal": "1E-8",
+        "status": "unresolved"
+      }
+    },
+    {
+      "family": "r1",
+      "mode": [
+        4,
+        0
+      ],
+      "moment": "T1",
+      "minimum_recorded_candidate": {
+        "rule": "simpson",
+        "panels": 4096,
+        "mills_retained_terms": 8,
+        "remainder_bound": {
+          "decimal": "2.357568076841642126220722132509102697510172631546865238058476500E-8",
+          "upper_float": 2.3575680768416424e-08,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "tail_bound": {
+          "decimal": "6.699528654712739293895015592864697456408679600873304128809789038E-21",
+          "upper_float": 6.69952865471274e-21,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "arithmetic_reserve": {
+          "decimal": "1E-10",
+          "upper_float": 1e-10,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "total_budget": {
+          "decimal": "2.367568076842312079086193406438492199069459101292506106018563831E-8",
+          "upper_float": 2.3675680768423122e-08,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "allowance_lower_decimal": "1E-8",
+        "status": "unresolved"
+      }
+    },
+    {
+      "family": "r1",
+      "mode": [
+        6,
+        0
+      ],
+      "moment": "T1",
+      "minimum_recorded_candidate": {
+        "rule": "simpson",
+        "panels": 4096,
+        "mills_retained_terms": 4,
+        "remainder_bound": {
+          "decimal": "2.322350196514616766296259456232248967399291995381191160379795185E-8",
+          "upper_float": 2.322350196514617e-08,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "tail_bound": {
+          "decimal": "1.533501008800269128580997705663777465594786676750500966455582206E-22",
+          "upper_float": 1.5335010088002692e-22,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "arithmetic_reserve": {
+          "decimal": "1E-10",
+          "upper_float": 1e-10,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "total_budget": {
+          "decimal": "2.332350196514632101306347458923534777376348633155847108246562691E-8",
+          "upper_float": 2.3323501965146322e-08,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "allowance_lower_decimal": "1E-8",
+        "status": "unresolved"
+      }
+    },
+    {
+      "family": "r2",
+      "mode": [
+        4,
+        -1
+      ],
+      "moment": "T1",
+      "minimum_recorded_candidate": {
+        "rule": "simpson",
+        "panels": 4096,
+        "mills_retained_terms": 8,
+        "remainder_bound": {
+          "decimal": "1.409332667340308443557274421563843391814865785526774844816997661E-8",
+          "upper_float": 1.4093326673403085e-08,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "tail_bound": {
+          "decimal": "3.372384403565905003016914092086478512591816916716912500473851309E-21",
+          "upper_float": 3.372384403565905e-21,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "arithmetic_reserve": {
+          "decimal": "1E-10",
+          "upper_float": 1e-10,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "total_budget": {
+          "decimal": "1.419332667340645681997631012064145083224074433378034026508669353E-8",
+          "upper_float": 1.4193326673406458e-08,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "allowance_lower_decimal": "1E-8",
+        "status": "unresolved"
+      }
+    }
+  ],
+  "feasibility_work": {
+    "exact_operations": 226109,
+    "envelope_term_visits": 2363095,
+    "decimal_operations": 10427677,
+    "derivative_requests": 3972,
+    "inherited_metadata_requests": 331,
+    "cache_hits": 9248,
+    "cache_misses": 2668,
+    "completed_moments": 1324,
+    "candidate_budgets": 71496,
+    "live_terms": 0,
+    "peak_live_terms": 839,
+    "limits": {
+      "max_exact_operations": 5000000,
+      "max_envelope_term_visits": 5000000,
+      "max_live_terms": 100000,
+      "max_abs_power": 256,
+      "max_power_span": 512,
+      "max_mills_order": 16,
+      "max_bounding_panels": 256,
+      "max_panels": 4096,
+      "max_modes": 1000,
+      "max_coefficient_bits": 16384
+    },
+    "field_calls": 0,
+    "source_point_calls": 0,
+    "inverse_calls": 0,
+    "quadrature_integrand_evaluations": 0,
+    "decimal_operations_separately_capped": false,
+    "decimal_counter_scope": "directed bound-arithmetic helper calls, not CPU FLOPs or every Python operation",
+    "decimal_work_boundary": "term/exact work limits, explicit finite schedule/partition ceilings, and the caller's tracked wall/memory limits",
+    "work_units": "coefficient merges/products; positive-envelope term visits; Decimal operations"
+  },
+  "arithmetic_reserve_verified": false,
+  "full_provider_acceptance_established": false,
+  "independent_mixed_functional_validation": false,
+  "four_point_evaluated": false,
+  "archival_note": "Raw bytes retained as durable artifacts. Repository JSON and JSONL stored in deterministic gzip to keep individual files below hosting limits; decompressed size and SHA256 match original bytes exactly.",
+  "report_copies": {
+    "repository": {
+      "path": "paper2/reports/quantum-bridge/collected-exterior-complete-result.md",
+      "sha256": "e8859035aa09fa0c2c8792d62efcbceaf7b27900c6d1d30ac8287a50e3e00c35"
+    },
+    "durable": {
+      "path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/paper2-quantum-bridge/collected-exterior-complete-result.md",
+      "sha256": "ea7c84ba35468dd4eee264aaad3d03722aca6db74a2e171d532559d87e78660f"
+    },
+    "difference": "relative data/ prefix only; same mathematical prose"
+  }
+}
