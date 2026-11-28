@@ -1,6 +1,8 @@
 # Explicit original-recursion u3/W2 pilot
 
-**Prospective protocol; numerical execution is pending.** This child builds
+**Initial protocol, frozen in source `6d0b850`; the [first attempt](third-response-initial-result.md)
+stopped at its exact-algebra cap.** A [prospective resource revision](third-response-operation-budget.md)
+preserves these scientific settings. This child builds
 on the [accepted noncompact first responses](noncompact-first-response-results.md).
 Its question is whether the computed independent first fields can feed the
 original third-order sources and explicit second responses within declared
