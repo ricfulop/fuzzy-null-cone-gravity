@@ -175,9 +175,53 @@ At $r=1$ the odd momentum rows require $X'(1)=\alpha_1'(1)=0$. Since $X'(1)=A\ne
 
 Stronger trace conditions can exclude this datum. Existence of a common strong generator domain, propagation through later consistency equations, nonlinear stabilization, the final Dirac classification and the physical degree count remain open.
 
+Compactly supported metric data have $X'=0$ at both ends. For these data the remaining slope condition concerns the lapse determined by the bulk equations. Write $\mathcal Q_c$ for the space of smooth compact odd polar configurations on $(1,2)$ satisfying $Lq=0$ on the fixed shell of Proposition~\ref{prop:oblate_odd_lapse}. Allowing $\lambda_1=u$ adds $\beta_\lambda u$ to the scalar-row coefficient $B_q$ above, with
+\begin{equation}
+ \beta_\lambda=-\left\langle r\rho x^2
+ \left(\frac{\epsilon d}{\Sigma^2}+\frac{2}{\Sigma}\right)\right\rangle .
+\end{equation}
+Integrating the scalar row gives $B_q=(aX)'-aX/r+C_0/r$. Compact support forces $C_0=0$. Since $\beta_V>0$, two arbitrary profiles $u,X\in C_c^\infty(1,2)$ parametrize all of $\mathcal Q_c$ via
+\begin{align}
+ q(u,X)&=(u,X,V_{{\rm p},1}),\nonumber\\
+ V_{{\rm p},1}&=\frac{(aX)'-aX/r-\beta_\lambda u-\beta_X X}{\beta_V}.
+\end{align}
+For each such $q$ define the compact lapse source $b_q=-LK_{\rm eff}V''q$, paired against $F$ with measure $dr$, and set
+\begin{align}
+ P(r)&=r^4k(r), & I_q(r)&=\int_1^r t b_q(t)\,dt,\nonumber\\
+ M_1(q)&=I_q(2), & M_2(q)&=\int_1^2\frac{I_q(r)}{P(r)}\,dr .
+\end{align}
+
+\begin{proposition}[Codimension one for compact odd data]
+\label{prop:oblate_compact_odd_compatibility}
+Take $q\in\mathcal Q_c$, initial $p=0$, and endpoint values $q=0$, $Bp=0$, $\alpha=0$ at both ends. The configurations for which the bulk-compatible odd Dirichlet lapse is compact form the infinite-dimensional subspace $\ker M_2$ of algebraic codimension one in $\mathcal Q_c$. On this subspace the canonical velocity can be chosen compact at that instant. Outside it the odd momentum-trace condition $B\dot p=0$ fails at both ends for every bulk-compatible Dirichlet choice.
+\end{proposition}
+
+\begin{proof}
+The affine Cartesian function $rx$ has zero Hessian, so $M_1(q)=-L_{rx}K_{\rm eff}V''q=0$. Here one can cut off $r$ outside a neighborhood of the compact support of $K_{\rm eff}V''q$. With $\alpha_1=ry$, the Dirichlet solution above satisfies
+\begin{equation}
+ P y'=c_0-I_q,\qquad c_0=\frac{M_2(q)}{\int_1^2 P^{-1}\,dr}.
+\end{equation}
+Thus $I_q$ vanishes in both endpoint collars. There $P y'=c_0$, and the zero endpoint values make $\alpha_1$ compact exactly when $M_2(q)=0$. For $p=0$ and $u^k=0$ one has $\dot q=0$. The same Dirichlet solution gives $\dot{\mathcal T}_f=0$ for all compact tests, with the other kernel rows decoupled as above. If $M_2(q)=0$, locality makes $\dot p=-V''q-L^*\alpha$ compact. Otherwise the increasing-$r$ slopes $\alpha_1'(r_i)=r_i c_0/P(r_i)$ are nonzero at both endpoints $r_i$. Since $X'=0$ there, the two odd momentum rows cannot both hold at either end. The odd projection of the Dirichlet solution is unique.
+
+To see that $M_2$ is nonzero even on the slice $X=0$, put
+\begin{align}
+ F_*(r)&=r\int_1^r P(t)^{-1}\,dt,\nonumber\\
+ w&=V''K_{\rm eff}L^*(F_*x),\nonumber\\
+ R_\lambda&=w_\lambda-\frac{\beta_\lambda}{\beta_V}w_V .
+\end{align}
+Integration by parts gives $M_2(q)=-\int_1^2 F_* b_q\,dr=\langle w,q\rangle$. The endpoint term vanishes since $I_q(1)=I_q(2)=0$, and compact support of $q$ and its local images justifies the formal adjoint moves. Taking $X=0$ then gives $M_2(q(u,0))=\int_1^2 R_\lambda u\,dr$.
+
+At $r=3/2$, the point certificate encloses $\Delta_\lambda=\beta_Vw_\lambda-\beta_\lambda w_V$ strictly between $-5.292$ and $-5.291$. Let $C_\perp$ be the component of $C$ DeWitt-orthogonal to the five tensor columns whose Gram matrix is $\Gamma_5$. The metric representative of $K_{\rm eff}L^*(F_*x)$ in the normalized coframe is $4C_\perp/(\epsilon g)$ up to Lie variations, whose linearized Einstein tensor vanishes on the flat background. Enclosing the Gram solve and its first derivative gives the fixed-$\epsilon$ radial jet after the coordinate coframe factors are restored. The normal-normal and radial-angular Einstein rows then give $w_\lambda,w_V$.
+
+By smoothness and $\beta_V>0$, $R_\lambda=\Delta_\lambda/\beta_V<0$ on an interior neighborhood of $3/2$. Choose a nonzero nonnegative smooth bump $u$ supported there. Then $V_{{\rm p},1}=-\beta_\lambda u/\beta_V$ and $M_2(q(u,0))<0$. Thus $M_2$ is a nonzero real linear functional on $\mathcal Q_c$, which is isomorphic to $C_c^\infty(1,2)^2$. Its kernel has codimension one and is infinite dimensional.
+\end{proof}
+
+This codimension concerns instantaneous compatibility at zero initial momentum. Preservation of the kernel under subsequent evolution and existence of a stronger common generator domain remain open.
+
 \begingroup\small\raggedright
 The analytic proofs are preserved in \path{reports/oblate-spatial-gram-regularity-2026-11-28/} and \path{reports/oblate-shift-adjoint-traces-2026-11-28/}.\par
 The fixed-shell certificate is archived in \path{reports/oblate-shift-complement-pass-2026-11-28/}. Equations (1)--(3) of \path{reports/oblate-curvature-hessian-}\allowbreak\path{boundary-preparation-2026-11-28/README.md} give the direct Green current and its derivation.\par
 The odd lapse certificate is archived in \path{reports/oblate-odd-lapse-sign-}\allowbreak\path{pass-2026-11-28/}. Its derivation and the momentum trace calculation are in \path{reports/oblate-odd-lapse-sign-}\allowbreak\path{preparation-2026-11-28/} and \path{reports/oblate-constrained-trace-}\allowbreak\path{preservation-preparation-2026-11-28/}.\par
 The shell profile and compact-bulk argument are given in \path{reports/oblate-odd-dirichlet-}\allowbreak\path{first-tangency-preparation-2026-11-28/}.\par
+The \href{reports/oblate-compact-source-compatibility-preparation-2026-11-28/README.md}{compact-source analysis}, \href{reports/oblate-compact-residual-point-preparation-2026-11-28/README.md}{point-certificate derivation}, and \href{reports/oblate-compact-residual-point-pass-2026-11-28/README.md}{archived point certificate} give the residual formulas and exact rational enclosure.\par
 \endgroup

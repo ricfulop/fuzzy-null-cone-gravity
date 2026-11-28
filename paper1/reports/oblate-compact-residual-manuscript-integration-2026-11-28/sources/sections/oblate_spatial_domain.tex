@@ -1,0 +1,227 @@
+\subsection{Fixed-shell inverses and endpoint Green forms}
+\label{sec:oblate_spatial_domain}
+
+The fixed deformation used in the local obstruction can also be placed inside an explicit spatial Legendre neighborhood. This supplies one prerequisite for canonical domain questions, without changing the sufficiently-small-deformation hypothesis of Proposition~\ref{prop:oblate_rank}.
+
+\begin{proposition}[Uniform spatial Gram regularity]
+\label{prop:oblate_spatial_gram}
+For any fixed $N\ge3$ with the scalar cutoff of Eq.~\eqref{eq:reconstruction_map}, the original spatial Gram matrix $W_\epsilon=T_\epsilon^*G_\epsilon T_\epsilon$ is invertible on the static oblate background whenever $0\le\epsilon/r^2\le1/100$. Let $H_0$ be the positive round tensor Gram matrix in the same coefficient coordinates. Then
+\begin{equation}
+ \left\|\bigl(H_0^{-1/2}W_\epsilon H_0^{-1/2}\bigr)^{-1}\right\|\le\frac87.
+\end{equation}
+In particular this holds uniformly on $[1,2]$ at $\epsilon=1/100$. The bound concerns the round-normalized matrix, not raw Euclidean coefficient norms.
+\end{proposition}
+
+\begin{proof}
+Work at each fixed $r$ in round orthonormal components, with positive tensor inner product
+\begin{equation}
+ (U,V)_0=\frac1{4\pi}\int r^2\,dx\,d\phi\,\overline U_{ij}V_{ij},
+ \qquad H_0=T_0^*(\cdot,\cdot)_0T_0.
+\end{equation}
+The round retained space $S_0=\operatorname{im}T_0$ is invariant under the DeWitt operator $D(U)=U-\operatorname{tr}(U)I$: the radial scalar and angular trace have the same harmonic cutoff, while the mixed and angular tracefree components have zero trace. The eigenvalues of $D$ are $1$ and $-2$, so its restriction $D_0$ to $S_0$ has $\|D_0^{-1}\|=1$. This uses invariance of the retained space, rather than positivity of the indefinite DeWitt form.
+
+Put $\delta=\epsilon/r^2$ and let the deformed metric in this frame be
+\begin{equation}
+ M=\operatorname{diag}\left(
+ \frac{1+\delta x^2}{1+\delta},\,1+\delta x^2,\,1+\delta\right).
+\end{equation}
+Its eigenvalues lie in $[(1+\delta)^{-1},1+\delta]$, and the density ratio is $s=1+\delta x^2$. The actual embedding changes only the mixed tensor components, by factors $1+\delta x^2$ and $1+\delta$. Denote this diagonal map by $F$. The contraction map $L(U)=M^{-1/2}F(U)M^{-1/2}$ then has
+\begin{equation}
+ \|L-I\|\le\eta=(1+\delta)^2-1,\qquad \|L\|\le1+\eta.
+\end{equation}
+Since $\|D\|=2$, the deformed form satisfies
+\begin{align}
+ \|sL^*DL-D\|
+ &\le2\delta(1+\eta)^2+2\eta(2+\eta)\nonumber\\
+ &\le\frac{9781}{80000}<\frac18
+ \quad(0\le\delta\le1/100).
+\end{align}
+The estimate extends to the coordinate poles by smoothness. Integration in the positive round norm and orthogonal compression to $S_0$ preserve the bound. The Neumann criterion about $D_0$ gives the displayed inverse estimate. Analyticity of the angular integrals gives an analytic inverse on an open neighborhood of the compact shell.
+\end{proof}
+
+At $N=3$ and $\epsilon=1/100$, the shift complement $A_R(r)$ is also invertible throughout $1\le r\le2$. To see how the certificate gives this result, write $T$ for the retained spatial columns and $D_R$ for the selected shift columns in each magnetic block. Their augmented DeWitt Gram matrix has spatial block $W=T^*GT$, mixed block $H=T^*G D_R$, and shift block $F=D_R^*G D_R$. Its Schur complement satisfies
+\begin{equation}
+ F-H^*W^{-1}H=-2A_R
+\end{equation}
+in the unit-radius normalization. The physical radial rescaling is an invertible congruence with a positive density factor. For the interval calculation one subtracts from $D_R$ the finite tangents $TC_0$ with the round shift coefficients $C_0$, then divides those columns by $\delta=\epsilon/r^2>0$. This basis change preserves nonsingularity.
+
+For $m=0,1,2$ the resulting augmented matrices have sizes $16,14,9$. The certificate covers $a=\sqrt{\delta}\in[1/20,1/10]$ independently in each block with $181,57,13$ cells, respectively (251 in total). On each cell exact angular moment bounds enclose the matrix in $\mathcal A$. Its rational midpoint $Q$ is invertible, and the recorded rational bounds give
+\begin{equation}
+ \max_i\sum_j\sup\bigl|(I-Q^{-1}\mathcal A)_{ij}\bigr|<1 .
+\end{equation}
+Thus every augmented matrix on the shell is nonsingular. Proposition~\ref{prop:oblate_spatial_gram} and the Schur identity give the claimed inverse. The selected dimensions $4,4,3$ give real rank $4+2(4)+2(3)=18$. The seven exact tangent directions then give nullity seven in the full 25-dimensional shift block. The residual bounds apply in the tested basis and supply no numerical bound on the physical $\|A_R^{-1}\|$. This fixed-shell result leaves the hypotheses of Proposition~\ref{prop:oblate_rank} unchanged.
+
+The shift Green form can now be interpreted for arbitrary canonical coefficient momenta at this background. Write $c=W_\epsilon^{-1}p$, $P_p=T_\epsilon c$, and $\vartheta(P)=\gamma^{AB}P_{AB}$. For a shift descriptor $s=(b,\omega)$, where $\omega$ is the angular shift coefficient, $v_s=(b/\lambda)\partial_r+\omega^A\partial_A$. The normalized integration by parts is
+\begin{align}
+ G(P,\mathcal L_v\sigma)
+ &=-\frac1{2\pi}\int v_j\nabla_iM^{ij}(P)\,dV
+   +\mathfrak b_J(P,s),\nonumber\\
+ M^{ij}(P)&=P^{ij}-\sigma^{ij}\operatorname{tr}_\sigma P,\nonumber\\
+ \mathfrak b_J(P,s)
+ &=\frac1{2\pi}\left[\rho\int
+ \bigl(-b\,\vartheta(P)+P_{rB}\omega^B\bigr)dx\,d\phi\right]_{1}^{2}.
+\end{align}
+Indeed $M^{rr}=-\vartheta(P)/\lambda$, $M^{rA}=\gamma^{AB}P_{rB}/\lambda$, and $n_r dA=\pm\Sigma\,dx\,d\phi$. The radial component $P_{rr}$ cancels. Only endpoint values of the descriptor enter this boundary term, even though $J_s$ contains radial derivatives.
+
+For independently free retained $b$ and $\omega$ at each end, its annihilator is exactly
+\begin{equation}
+ c_V=0,\qquad \Pi_{N-1}\vartheta(T_\epsilon c)=0,
+\end{equation}
+where $\Pi_{N-1}$ is the round scalar projector. The mixed component is $P_{rA}=\gamma_{AB}c_V^B$; testing with $\omega=c_V$ and using positivity of $\gamma$ proves the first condition. Testing with every retained scalar proves the second. In particular these conditions apply to the dual vector $c$, not directly to the components of $p$.
+
+They concern the individual shift adjoint. The lapse area trace acts on a metric variation, whereas the trace above acts on a momentum-dual tensor. The pure kinetic velocity satisfies $T_\epsilon(2W_\epsilon^{-1}p)=2P_p$, but the full eliminated velocity also contains shift terms.
+
+For the unit-lapse curvature potential $-(4\pi)^{-1}\int R\,dV$, let $V''$ denote its formal bulk Euler Hessian on coefficient variations $u,v$. Write $U=T_\epsilon u$ and $Z=T_\epsilon v$ for their covariant metric variations. On the flat spatial background the direct Green current $H^i(U,Z)$ has divergence $2(U^{ij}\delta G_{ij}[Z]-Z^{ij}\delta G_{ij}[U])$, where $\delta G$ is the linearized spatial Einstein tensor. With the outer endpoint taken positively, integration gives
+\begin{align}
+ &\langle u,V''v\rangle_{\rm bulk}-\langle v,V''u\rangle_{\rm bulk}
+ \nonumber\\
+ &\qquad=\frac{1}{8\pi}
+ \left[\int_{S^2}\Sigma\,H^r(U,Z)\,dx\,d\phi\right]_{1}^{2}.
+\end{align}
+Each term of the direct current pairs one metric value with a first derivative of the other variation. Thus $U=Z=0$ at both endpoints suffices, with both normal derivatives free.
+
+The lapse area trace alone leaves a nonzero flux even on retained metric tests. Take only angular components $U_{AB}=f C_{AB}$ and $Z_{AB}=g C_{AB}$, with $C=C_{{\rm axial},2,0}$. This harmonic is off-diagonal in the oblate chart, so both $\gamma$-traces vanish pointwise. The radial current is
+\begin{equation}
+ H^r=-\lambda^{-1}(fg'-gf')\,C^{AB}C_{AB},
+\end{equation}
+with indices raised by $\gamma$. For $f=(r-1)^2$ and $g=(r-1)^2(r-2)$ the Wronskian vanishes at $1$ and equals one at $2$, giving a strictly negative integrated flux. This example concerns unconstrained metric tests of the individual Green form. A common invariant domain still requires compatible traces for the composed operators and their preservation along the bulk constrained flow. The physical null-boundary problem and final Dirac classification remain open.
+
+\begin{proposition}[Reduced odd lapse on the fixed shell]
+\label{prop:oblate_odd_lapse}
+On the original static $N=3$ oblate background with $\epsilon=1/100$ and $1\le r\le2$, take real lapse tests $F(r)x$ and $H(r)x$ in the $\ell=1$, $m=0$ channel. The reduced compact-test bracket has the form
+\begin{align}
+ \mathcal B_{\rm odd}(F,H)
+ &=\int_1^2 k(r)(rF'-F)(rH'-H)\,dr,\nonumber\\
+ k(r)&=-\frac{\delta^2}{8r^2}g(\delta)>0,
+ \qquad \delta=\epsilon/r^2 .
+\end{align}
+Its Dirichlet extension has a unique smooth solution for each prescribed smooth radial source.
+\end{proposition}
+
+\begin{proof}
+The Hessian of the Cartesian coordinate $rx$ vanishes. In the coframe $(dr,r\,dx,r\,d\phi)$ let $E$ have entries $E_{rx}=E_{xr}=1$ and all others zero. The product rule for $\nabla^2(Fx)$ gives a retained $rr$ term $xF''$ and the term $(rF'-F)(D_{b_1}+E)/(2r^2)$, where $D_{b_1}$ is the normalized Lie column of the shift $b_1=x$. Projection off the retained and shift columns removes the $rr$ term and $D_{b_1}$. The retained polar vector column is $(1+\delta x^2)E$, so the remaining mixed column is represented by $\delta C$, with $C=-x^2 E$.
+
+Let $\Gamma_5$ be the normalized odd DeWitt Gram of the three retained columns $(\lambda_1,X_1,V_{{\rm p},1})$ and the two scaled shift columns $(b_1,\omega_{{\rm p},1})$ defined by the subtraction above. Appending $C$ gives $\Gamma_6$, with mixed column $h$ and diagonal entry $c$. Its Schur complement $g=c-h^{\mathsf T}\Gamma_5^{-1}h$ pairs the projected column with itself in the DeWitt form. The radial density $r^2$ and the bracket factor $-1/2$ give the stated $k$.
+
+The certificate passed eight control groups and enclosed both Grams on 30 shared cells covering $\sqrt\delta\in[1/20,1/10]$. The strict midpoint Neumann bound above holds on each cell for both sizes. Exact rational congruences on the first cell give inertias (positive, negative) of $(4,1)$ and $(4,2)$. The bound keeps the segment from each midpoint to the true Gram nonsingular, and continuity preserves inertia across the shell. Schur additivity therefore gives $g<0$ throughout.
+
+For $F=ry$ one has $rF'-F=r^2y'$. Since $r^4k$ is smooth and strictly positive on the closed shell, the Dirichlet form is coercive by Poincar\'e's inequality. For a source $b(r)$ paired with $F$ against $dr$, its equation is
+\begin{equation}
+ -(r^4 k y')'=rb,\qquad y(1)=y(2)=0 .
+\end{equation}
+Integration gives $r^4ky'=c_0-B(r)$, where $B(r)=\int_1^r t b(t)\,dt$. The two endpoint values fix $c_0$ uniquely since $\int_1^2 (r^4k)^{-1}dr>0$. This also gives the smooth Dirichlet lapse-rate solution for a prescribed smooth source in this channel.
+\end{proof}
+
+The original momentum trace imposes a further test. At either endpoint impose full metric Dirichlet values $q=0$, Dirichlet value $\alpha=0$ for the lapse coefficient perturbation, and the free-shift annihilator $Bp=(p_\lambda,p_V)=0$ in canonical dual coordinates. Put $d\mu=(1-x^2)\,dx$ on $[0,1]$ and $I_j=\int_0^1(1+\delta x^2)^{-j}d\mu$. With the increasing-$r$ derivative at both ends, the linearized Gauss--Codazzi projections reduce the two odd rows of $B\dot p=0$ to
+\begin{equation}
+ \rho\,\alpha_1'=X_1'\frac{I_1}{I_2},\qquad
+ X_1'\left(\frac{I_1^2}{I_2}-I_0\right)=0 .
+\end{equation}
+Since $(1+\delta x^2)^{-1}$ is nonconstant on the support of $d\mu$, strict Cauchy--Schwarz gives $I_1^2<I_0 I_2$. Thus these two momentum rows hold exactly when $X_1'=\alpha_1'=0$, separately at each end.
+
+For the reduced lapse solution $F=\alpha_1$, zero endpoint slopes require $c_0=B(1)=B(2)=0$. Together with its Dirichlet values this is equivalent to the two source conditions
+\begin{equation}
+ \int_1^2 rb(r)\,dr=0,\qquad
+ \int_1^2 \frac{B(r)}{r^4k(r)}\,dr=0 .
+\end{equation}
+Constrained bulk data may satisfy both. A counterexample would require the same admissible datum to admit bulk-compatible multipliers and to violate an endpoint condition for every such choice. Preservation of a common invariant domain, the final Dirac classification and the physical degree count remain open.
+
+For the linearized Hamiltonian equations, write $T=T_\epsilon$, $W=W_\epsilon$, and let $\Pi$ be the $G$-orthogonal projector onto $\operatorname{im}T$. The retained shift map $J_s$ is defined by $TJ_s=\Pi\mathcal L_{v_s}\sigma$. Write $J_R$ for its restriction to the shift complement and $J_k$ for its columns along the kernel of the shift Hessian. All adjoints below are formal adjoints on smooth compact radial tests. Eliminating the complementary shift gives the kinetic operator and the smeared lapse tertiary
+\begin{align}
+ K_{\rm eff}&=2W^{-1}-J_R A_R^{-1}J_R^*,\nonumber\\
+ \mathcal T_f(p)&=L_f K_{\rm eff}p .
+\end{align}
+With $u^k$ the remaining null-shift coordinates, the equations are
+\begin{equation}
+ \dot q=K_{\rm eff}p+J_k u^k,\qquad
+ \dot p=-V''q-L^*\alpha .
+\end{equation}
+
+\begin{proposition}[Failure of first tangency for the value traces]
+\label{prop:oblate_odd_first_tangency}
+On the shell of Proposition~\ref{prop:oblate_odd_lapse}, impose $q=0$, $Bp=(p_\lambda,p_V)=0$ and $\alpha=0$ at both ends. There are smooth odd polar data satisfying these traces for which the bulk constraints and their instantaneous consistency equations through $\dot{\mathcal T}=0$ admit a smooth Dirichlet lapse, yet every such lapse gives $B\dot p\ne0$ at the inner end. Here the bulk equations are tested against compact radial smears.
+\end{proposition}
+
+\begin{proof}
+Take $(\lambda_1,X_1,V_{{\rm p},1})=(0,X,V)$ and write $\langle u\rangle=\tfrac12\int_{-1}^1u(x)\,dx$, $d=1-x^2$. Pairing the Hessian of $Fx$ above with $Tq$ gives the coefficients
+\begin{align}
+ a&=-\left\langle x^2(1+\rho/\Sigma)\right\rangle,\nonumber\\
+ \beta_X&=\left\langle rx^2
+ \left(\frac{\rho}{\Sigma^2}-\frac{2}{\Sigma}-\frac1\rho\right)\right\rangle,\nonumber\\
+ \beta_V&=\left\langle\frac{2r^2\rho d}{\Sigma}\right\rangle .
+\end{align}
+With $B_q=\beta_X X+\beta_V V$, the scalar row in this sector is
+\begin{equation}
+ Lq=\tfrac12\big[(aX)''-B_q'-B_q/r\big].
+\end{equation}
+Indeed $L_{Fx}q=\tfrac12G(\nabla^2(Fx),Tq)$ pairs $aX$ with $F''$ and $B_q$ with $F'-F/r$ under the common factor $\tfrac12$. Compact testing gives the displayed row.
+
+Fix $A\ne0$ and set
+\begin{align}
+ X(r)&=(r-1)(2-r)\big[A+\eta(r-1)\big],\nonumber\\
+ \eta&=-A\left(1+\frac{a(1)}{2a(2)}\right),\qquad C_0=-a(1)A,\nonumber\\
+ V(r)&=\frac{(aX)'-aX/r+C_0/r-\beta_X X}{\beta_V}.
+\end{align}
+Since $a<0$ and $\beta_V>0$, these profiles are smooth throughout the shell. By construction $B_q'+B_q/r=(aX)''$, so $Lq=0$. The cubic vanishes at both ends and has $X'(1)=A$ and $2a(2)X'(2)=a(1)A$. These identities make the numerator of $V$ vanish at both ends as well.
+
+Choose $p=0$ and zero kernel shift $u$. The complementary shift $s_R[p]$ vanishes, so $\dot q=0$ and the metric trace is preserved at this instant. Both $J_k^*p$ and $\mathcal T(p)$ vanish. The remaining compact lapse equation is
+\begin{equation}
+ L_f K_{\rm eff}L^*\alpha=-L_f K_{\rm eff}V''q .
+\end{equation}
+The local differential expressions have smooth coefficients on the closed shell, so moving derivatives off the compact test $f$ gives a smooth radial source. Proposition~\ref{prop:oblate_odd_lapse} supplies a smooth odd Dirichlet lapse for this same $q$. For each compact $f$, multiplying $\alpha$ by a smooth compact cutoff equal to one near its support leaves both pairings unchanged. Thus the reduced solution satisfies the compact equation through $\dot{\mathcal T}_f=0$. The odd polar sector has no kernel shift, and symmetry decouples the other kernel rows. Differentiating $s_R[p]=-A_R^{-1}J_R^*p$ fixes the complementary shift rate.
+
+At $r=1$ the odd momentum rows require $X'(1)=\alpha_1'(1)=0$. Since $X'(1)=A\ne0$, every Dirichlet lapse fails first tangency there, including the bulk-compatible solution.
+\end{proof}
+
+Stronger trace conditions can exclude this datum. Existence of a common strong generator domain, propagation through later consistency equations, nonlinear stabilization, the final Dirac classification and the physical degree count remain open.
+
+Compactly supported metric data have $X'=0$ at both ends. For these data the remaining slope condition concerns the lapse determined by the bulk equations. Write $\mathcal Q_c$ for the space of smooth compact odd polar configurations on $(1,2)$ satisfying $Lq=0$ on the fixed shell of Proposition~\ref{prop:oblate_odd_lapse}. Allowing $\lambda_1=u$ adds $\beta_\lambda u$ to the scalar-row coefficient $B_q$ above, with
+\begin{equation}
+ \beta_\lambda=-\left\langle r\rho x^2
+ \left(\frac{\epsilon d}{\Sigma^2}+\frac{2}{\Sigma}\right)\right\rangle .
+\end{equation}
+Integrating the scalar row gives $B_q=(aX)'-aX/r+C_0/r$. Compact support forces $C_0=0$. Since $\beta_V>0$, two arbitrary profiles $u,X\in C_c^\infty(1,2)$ parametrize all of $\mathcal Q_c$ via
+\begin{align}
+ q(u,X)&=(u,X,V_{{\rm p},1}),\nonumber\\
+ V_{{\rm p},1}&=\frac{(aX)'-aX/r-\beta_\lambda u-\beta_X X}{\beta_V}.
+\end{align}
+For each such $q$ define the compact lapse source $b_q=-LK_{\rm eff}V''q$, paired against $F$ with measure $dr$, and set
+\begin{align}
+ P(r)&=r^4k(r), & I_q(r)&=\int_1^r t b_q(t)\,dt,\nonumber\\
+ M_1(q)&=I_q(2), & M_2(q)&=\int_1^2\frac{I_q(r)}{P(r)}\,dr .
+\end{align}
+
+\begin{proposition}[Codimension one for compact odd data]
+\label{prop:oblate_compact_odd_compatibility}
+Take $q\in\mathcal Q_c$, initial $p=0$, and endpoint values $q=0$, $Bp=0$, $\alpha=0$ at both ends. The configurations for which the bulk-compatible odd Dirichlet lapse is compact form the infinite-dimensional subspace $\ker M_2$ of algebraic codimension one in $\mathcal Q_c$. On this subspace the canonical velocity can be chosen compact at that instant. Outside it the odd momentum-trace condition $B\dot p=0$ fails at both ends for every bulk-compatible Dirichlet choice.
+\end{proposition}
+
+\begin{proof}
+The affine Cartesian function $rx$ has zero Hessian, so $M_1(q)=-L_{rx}K_{\rm eff}V''q=0$. Here one can cut off $r$ outside a neighborhood of the compact support of $K_{\rm eff}V''q$. With $\alpha_1=ry$, the Dirichlet solution above satisfies
+\begin{equation}
+ P y'=c_0-I_q,\qquad c_0=\frac{M_2(q)}{\int_1^2 P^{-1}\,dr}.
+\end{equation}
+Thus $I_q$ vanishes in both endpoint collars. There $P y'=c_0$, and the zero endpoint values make $\alpha_1$ compact exactly when $M_2(q)=0$. For $p=0$ and $u^k=0$ one has $\dot q=0$. The same Dirichlet solution gives $\dot{\mathcal T}_f=0$ for all compact tests, with the other kernel rows decoupled as above. If $M_2(q)=0$, locality makes $\dot p=-V''q-L^*\alpha$ compact. Otherwise the increasing-$r$ slopes $\alpha_1'(r_i)=r_i c_0/P(r_i)$ are nonzero at both endpoints $r_i$. Since $X'=0$ there, the two odd momentum rows cannot both hold at either end. The odd projection of the Dirichlet solution is unique.
+
+To see that $M_2$ is nonzero even on the slice $X=0$, put
+\begin{align}
+ F_*(r)&=r\int_1^r P(t)^{-1}\,dt,\nonumber\\
+ w&=V''K_{\rm eff}L^*(F_*x),\nonumber\\
+ R_\lambda&=w_\lambda-\frac{\beta_\lambda}{\beta_V}w_V .
+\end{align}
+Integration by parts gives $M_2(q)=-\int_1^2 F_* b_q\,dr=\langle w,q\rangle$. The endpoint term vanishes since $I_q(1)=I_q(2)=0$, and compact support of $q$ and its local images justifies the formal adjoint moves. Taking $X=0$ then gives $M_2(q(u,0))=\int_1^2 R_\lambda u\,dr$.
+
+At $r=3/2$, the point certificate encloses $\Delta_\lambda=\beta_Vw_\lambda-\beta_\lambda w_V$ strictly between $-5.292$ and $-5.291$. Let $C_\perp$ be the component of $C$ DeWitt-orthogonal to the five tensor columns whose Gram matrix is $\Gamma_5$. The metric representative of $K_{\rm eff}L^*(F_*x)$ in the normalized coframe is $4C_\perp/(\epsilon g)$ up to Lie variations, whose linearized Einstein tensor vanishes on the flat background. Enclosing the Gram solve and its first derivative gives the fixed-$\epsilon$ radial jet after the coordinate coframe factors are restored. The normal-normal and radial-angular Einstein rows then give $w_\lambda,w_V$.
+
+By smoothness and $\beta_V>0$, $R_\lambda=\Delta_\lambda/\beta_V<0$ on an interior neighborhood of $3/2$. Choose a nonzero nonnegative smooth bump $u$ supported there. Then $V_{{\rm p},1}=-\beta_\lambda u/\beta_V$ and $M_2(q(u,0))<0$. Thus $M_2$ is a nonzero real linear functional on $\mathcal Q_c$, which is isomorphic to $C_c^\infty(1,2)^2$. Its kernel has codimension one and is infinite dimensional.
+\end{proof}
+
+This codimension concerns instantaneous compatibility at zero initial momentum. Preservation of the kernel under subsequent evolution and existence of a stronger common generator domain remain open.
+
+\begingroup\small\raggedright
+The analytic proofs are preserved in \path{reports/oblate-spatial-gram-regularity-2026-11-28/} and \path{reports/oblate-shift-adjoint-traces-2026-11-28/}.\par
+The fixed-shell certificate is archived in \path{reports/oblate-shift-complement-pass-2026-11-28/}. Equations (1)--(3) of \path{reports/oblate-curvature-hessian-}\allowbreak\path{boundary-preparation-2026-11-28/README.md} give the direct Green current and its derivation.\par
+The odd lapse certificate is archived in \path{reports/oblate-odd-lapse-sign-}\allowbreak\path{pass-2026-11-28/}. Its derivation and the momentum trace calculation are in \path{reports/oblate-odd-lapse-sign-}\allowbreak\path{preparation-2026-11-28/} and \path{reports/oblate-constrained-trace-}\allowbreak\path{preservation-preparation-2026-11-28/}.\par
+The shell profile and compact-bulk argument are given in \path{reports/oblate-odd-dirichlet-}\allowbreak\path{first-tangency-preparation-2026-11-28/}.\par
+The \href{reports/oblate-compact-source-compatibility-preparation-2026-11-28/README.md}{compact-source analysis}, \href{reports/oblate-compact-residual-point-preparation-2026-11-28/README.md}{point-certificate derivation}, and \href{reports/oblate-compact-residual-point-pass-2026-11-28/README.md}{archived point certificate} give the residual formulas and exact rational enclosure.\par
+\endgroup
