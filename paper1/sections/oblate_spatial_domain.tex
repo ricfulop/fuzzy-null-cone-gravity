@@ -1,4 +1,4 @@
-\subsection{Spatial regularity and explicit shift endpoint traces}
+\subsection{Fixed-shell inverses and endpoint Green forms}
 \label{sec:oblate_spatial_domain}
 
 The fixed deformation used in the local obstruction can also be placed inside an explicit spatial Legendre neighborhood. This supplies one prerequisite for canonical domain questions, without changing the sufficiently-small-deformation hypothesis of Proposition~\ref{prop:oblate_rank}.
@@ -39,6 +39,18 @@ Since $\|D\|=2$, the deformed form satisfies
 The estimate extends to the coordinate poles by smoothness. Integration in the positive round norm and orthogonal compression to $S_0$ preserve the bound. The Neumann criterion about $D_0$ gives the displayed inverse estimate. Analyticity of the angular integrals gives an analytic inverse on an open neighborhood of the compact shell.
 \end{proof}
 
+At $N=3$ and $\epsilon=1/100$, the shift complement $A_R(r)$ is also invertible throughout $1\le r\le2$. To see how the certificate gives this result, write $T$ for the retained spatial columns and $D_R$ for the selected shift columns in each magnetic block. Their augmented DeWitt Gram matrix has spatial block $W=T^*GT$, mixed block $H=T^*G D_R$, and shift block $F=D_R^*G D_R$. Its Schur complement satisfies
+\begin{equation}
+ F-H^*W^{-1}H=-2A_R
+\end{equation}
+in the unit-radius normalization. The physical radial rescaling is an invertible congruence with a positive density factor. For the interval calculation one subtracts from $D_R$ the finite tangents $TC_0$ with the round shift coefficients $C_0$, then divides those columns by $\delta=\epsilon/r^2>0$. This basis change preserves nonsingularity.
+
+For $m=0,1,2$ the resulting augmented matrices have sizes $16,14,9$. The certificate covers $a=\sqrt{\delta}\in[1/20,1/10]$ independently in each block with $181,57,13$ cells, respectively (251 in total). On each cell exact angular moment bounds enclose the matrix in $\mathcal A$. Its rational midpoint $Q$ is invertible, and the recorded rational bounds give
+\begin{equation}
+ \max_i\sum_j\sup\bigl|(I-Q^{-1}\mathcal A)_{ij}\bigr|<1 .
+\end{equation}
+Thus every augmented matrix on the shell is nonsingular. Proposition~\ref{prop:oblate_spatial_gram} and the Schur identity give the claimed inverse. The selected dimensions $4,4,3$ give real rank $4+2(4)+2(3)=18$. The seven exact tangent directions then give nullity seven in the full 25-dimensional shift block. The residual bounds apply in the tested basis and supply no numerical bound on the physical $\|A_R^{-1}\|$. This fixed-shell result leaves the hypotheses of Proposition~\ref{prop:oblate_rank} unchanged.
+
 The shift Green form can now be interpreted for arbitrary canonical coefficient momenta at this background. Write $c=W_\epsilon^{-1}p$, $P_p=T_\epsilon c$, and $\vartheta(P)=\gamma^{AB}P_{AB}$. For a shift descriptor $s=(b,\omega)$, where $\omega$ is the angular shift coefficient, $v_s=(b/\lambda)\partial_r+\omega^A\partial_A$. The normalized integration by parts is
 \begin{align}
  G(P,\mathcal L_v\sigma)
@@ -57,8 +69,24 @@ For independently free retained $b$ and $\omega$ at each end, its annihilator is
 \end{equation}
 where $\Pi_{N-1}$ is the round scalar projector. The mixed component is $P_{rA}=\gamma_{AB}c_V^B$; testing with $\omega=c_V$ and using positivity of $\gamma$ proves the first condition. Testing with every retained scalar proves the second. In particular these conditions apply to the dual vector $c$, not directly to the components of $p$.
 
-They concern the individual shift adjoint. The lapse area trace acts on a metric variation, whereas the trace above acts on a momentum-dual tensor. The pure kinetic velocity satisfies $T_\epsilon(2W_\epsilon^{-1}p)=2P_p$, but the full eliminated velocity also contains shift terms. A fixed-deformation inverse for the shift complement, the curvature-Hessian boundary concomitant, and preservation of the joint traces on bulk-compatible constrained data remain necessary for a common canonical domain. No physical null boundary or final Dirac count follows from these trace formulas.
+They concern the individual shift adjoint. The lapse area trace acts on a metric variation, whereas the trace above acts on a momentum-dual tensor. The pure kinetic velocity satisfies $T_\epsilon(2W_\epsilon^{-1}p)=2P_p$, but the full eliminated velocity also contains shift terms.
+
+For the unit-lapse curvature potential $-(4\pi)^{-1}\int R\,dV$, let $V''$ denote its formal bulk Euler Hessian on coefficient variations $u,v$. Write $U=T_\epsilon u$ and $Z=T_\epsilon v$ for their covariant metric variations. On the flat spatial background the direct Green current $H^i(U,Z)$ has divergence $2(U^{ij}\delta G_{ij}[Z]-Z^{ij}\delta G_{ij}[U])$, where $\delta G$ is the linearized spatial Einstein tensor. With the outer endpoint taken positively, integration gives
+\begin{align}
+ &\langle u,V''v\rangle_{\rm bulk}-\langle v,V''u\rangle_{\rm bulk}
+ \nonumber\\
+ &\qquad=\frac{1}{8\pi}
+ \left[\int_{S^2}\Sigma\,H^r(U,Z)\,dx\,d\phi\right]_{1}^{2}.
+\end{align}
+Each term of the direct current pairs one metric value with a first derivative of the other variation. Thus $U=Z=0$ at both endpoints suffices, with both normal derivatives free.
+
+The lapse area trace alone leaves a nonzero flux even on retained metric tests. Take only angular components $U_{AB}=f C_{AB}$ and $Z_{AB}=g C_{AB}$, with $C=C_{{\rm axial},2,0}$. This harmonic is off-diagonal in the oblate chart, so both $\gamma$-traces vanish pointwise. The radial current is
+\begin{equation}
+ H^r=-\lambda^{-1}(fg'-gf')\,C^{AB}C_{AB},
+\end{equation}
+with indices raised by $\gamma$. For $f=(r-1)^2$ and $g=(r-1)^2(r-2)$ the Wronskian vanishes at $1$ and equals one at $2$, giving a strictly negative integrated flux. This example concerns unconstrained metric tests of the individual Green form. A common invariant domain still requires compatible traces for the composed operators and their preservation along the bulk constrained flow. The physical null-boundary problem and final Dirac classification remain open.
 
 \begingroup\small\raggedright
 The analytic proofs are preserved in \path{reports/oblate-spatial-gram-regularity-2026-11-28/} and \path{reports/oblate-shift-adjoint-traces-2026-11-28/}.\par
+The fixed-shell certificate is archived in \path{reports/oblate-shift-complement-pass-2026-11-28/}. Equations (1)--(3) of \path{reports/oblate-curvature-hessian-}\allowbreak\path{boundary-preparation-2026-11-28/README.md} give the direct Green current and its derivation.\par
 \endgroup
