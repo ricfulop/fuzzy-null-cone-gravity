@@ -241,6 +241,123 @@ def _validate_qq_i_rational(value: sp.Expr, x: sp.Symbol) -> None:
         raise RegularityError(f"component has zero denominator: {value}")
 
 
+def _strict_qq_rational_parts(value: sp.Expr, x: sp.Symbol) -> tuple[sp.Poly, sp.Poly]:
+    if value.has(sp.Float, sp.nan, sp.zoo, sp.oo, -sp.oo):
+        raise RegularityError(f"nonexact or nonfinite normalized scalar: {value}")
+    if value.free_symbols - {x}:
+        raise RegularityError(
+            "unsupported normalized scalar symbols: "
+            f"{sorted(str(s) for s in value.free_symbols - {x})}"
+        )
+    for term in sp.preorder_traversal(value):
+        if isinstance(term, sp.Function):
+            raise RegularityError(f"unsupported normalized scalar function: {term}")
+        if term.is_Pow and term.exp.is_Rational and not term.exp.is_Integer:
+            raise RegularityError(f"unsupported normalized scalar radical: {term}")
+    numerator, denominator = sp.fraction(sp.together(value))
+    try:
+        numerator_poly = sp.Poly(numerator, x, domain=sp.QQ)
+        denominator_poly = sp.Poly(denominator, x, domain=sp.QQ)
+    except Exception as exc:
+        raise RegularityError(
+            f"normalized scalar is not rational over QQ[x]: {value}"
+        ) from exc
+    if denominator_poly.is_zero:
+        raise RegularityError(f"normalized scalar has zero denominator: {value}")
+    return numerator_poly, denominator_poly
+
+
+def exact_qq_cross_product_identity(
+    left: sp.Expr,
+    right: sp.Expr,
+    x: sp.Symbol,
+) -> dict[str, Any]:
+    left_numerator, left_denominator = _strict_qq_rational_parts(left, x)
+    right_numerator, right_denominator = _strict_qq_rational_parts(right, x)
+    cross = (
+        left_numerator * right_denominator
+        - right_numerator * left_denominator
+    )
+    if not cross.is_zero:
+        raise AssertionError(
+            f"normalized QQ[x] cross-product identity failed: {cross.as_expr()}"
+        )
+    def degree(poly: sp.Poly) -> int | None:
+        return None if poly.is_zero else int(poly.degree())
+
+    return {
+        "zero": True,
+        "left_numerator_degree": degree(left_numerator),
+        "left_denominator_degree": degree(left_denominator),
+        "right_numerator_degree": degree(right_numerator),
+        "right_denominator_degree": degree(right_denominator),
+    }
+
+
+def verify_normalized_cross_product_controls(x: sp.Symbol) -> dict[str, Any]:
+    def assert_complex_pair_equal(left: sp.Expr, right: sp.Expr) -> None:
+        exact_qq_cross_product_identity(
+            sp.expand(left.coeff(sp.I, 0)),
+            sp.expand(right.coeff(sp.I, 0)),
+            x,
+        )
+        exact_qq_cross_product_identity(
+            sp.expand(left.coeff(sp.I, 1)),
+            sp.expand(right.coeff(sp.I, 1)),
+            x,
+        )
+
+    positives = {
+        "real_rational": (
+            1 / (x**2 + 2),
+            (x + 3) / (x**3 + 3 * x**2 + 2 * x + 6),
+        ),
+        "imaginary_rational": (
+            sp.I / (x + 2),
+            sp.I * (x + 3) / (x**2 + 5 * x + 6),
+        ),
+    }
+    for label, (left, right) in positives.items():
+        assert_complex_pair_equal(left, right)
+
+    exact_nonzero = {
+        "tiny_real_offset": (1 / (x**2 + 2), 1 / (x**2 + 2) + sp.Rational(1, 10**30)),
+        "tiny_imaginary_offset": (
+            sp.I / (x + 2),
+            sp.I / (x + 2) + sp.I * sp.Rational(1, 10**30),
+        ),
+        "imaginary_signflip": (sp.I / (x + 2), -sp.I / (x + 2)),
+    }
+    for label, (left, right) in exact_nonzero.items():
+        try:
+            assert_complex_pair_equal(left, right)
+        except AssertionError:
+            continue
+        raise AssertionError(f"normalized cross-product hid nonzero control {label}")
+
+    rejects = {
+        "zero_denominator": sp.Mul(
+            1,
+            sp.Pow(sp.S.Zero, -1, evaluate=False),
+            evaluate=False,
+        ),
+        "float": sp.Float("0.1") * x,
+        "pi_coefficient": sp.pi * x,
+        "function": sp.sin(x),
+    }
+    for label, value in rejects.items():
+        try:
+            exact_qq_cross_product_identity(value, value, x)
+        except RegularityError:
+            continue
+        raise AssertionError(f"normalized cross-product accepted {label}")
+    return {
+        "positive_controls": list(positives),
+        "exact_nonzero_controls": list(exact_nonzero),
+        "rejected_controls": list(rejects),
+    }
+
+
 def compact_component(value: sp.Expr, x: sp.Symbol) -> sp.Expr:
     if value.has(sp.Float, sp.nan, sp.zoo, sp.oo, -sp.oo):
         raise RegularityError(f"nonexact or nonfinite component: {value}")
@@ -1119,6 +1236,7 @@ def verify_rational_guard_controls(x: sp.Symbol) -> dict[str, Any]:
 def verify_legendre_norms(
     include_component_compaction: bool = False,
     include_half_root_component_compaction: bool = False,
+    include_normalized_cross_product_controls: bool = False,
 ) -> dict[str, Any]:
     x = sp.Symbol("x", real=True)
     regularity = verify_rational_guard_controls(x)
@@ -1156,6 +1274,10 @@ def verify_legendre_norms(
 
         result["half_root_component_compaction_controls"] = (
             half_root_compaction.verify_half_root_component_controls(x)
+        )
+    if include_normalized_cross_product_controls:
+        result["normalized_cross_product_controls"] = (
+            verify_normalized_cross_product_controls(x)
         )
     return result
 
@@ -1745,12 +1867,16 @@ def evaluate_case(
 def timed_quadrature_ladder(
     evaluator: TimedChartEvaluator,
     value: sp.Expr,
+    normal_forms: dict[str, sp.Expr] | None = None,
 ) -> tuple[dict[str, Any], float, str | None, dict[str, float]]:
     orders: dict[int, complex] = {}
     timings: dict[str, float] = {}
     exact_nonzero = None
     for order in QUADRATURE_ORDERS:
         orders[order], order_timings, real, imag = evaluator.timed_integrate(value, order)
+        if order == QUADRATURE_ORDERS[0] and normal_forms is not None:
+            normal_forms["real"] = real
+            normal_forms["imag"] = imag
         if exact_nonzero is None:
             if real != 0:
                 exact_nonzero = str(real)
@@ -1925,6 +2051,7 @@ def evaluate_arithmetic_pair(
     *,
     pair_total: int = ARITHMETIC_PROBE_PAIRS,
     pair_file_prefix: str = "profile-arithmetic-pair",
+    exact_identity_method: str = "subtracted_density",
 ) -> tuple[dict[str, Any], float]:
     pair_started = now()
     write_progress(output_dir, {
@@ -1963,8 +2090,12 @@ def evaluate_arithmetic_pair(
         {},
         {"arm": "raw", "right_index": right_index},
     )
+    raw_normal_forms: dict[str, sp.Expr] = {}
+    capture_normal_forms = exact_identity_method == "normalized_cross_product"
     raw_payload, raw_scaled, raw_nonzero, _ = timed_quadrature_ladder(
-        raw_evaluator, raw_density
+        raw_evaluator,
+        raw_density,
+        raw_normal_forms if capture_normal_forms else None,
     )
     reset_compact = reset_denominator_cache()
     compact_evaluator = TimedChartEvaluator(
@@ -1972,16 +2103,46 @@ def evaluate_arithmetic_pair(
         {},
         {"arm": "compact", "right_index": right_index},
     )
+    compact_normal_forms: dict[str, sp.Expr] = {}
     compact_payload, compact_scaled, compact_nonzero, _ = timed_quadrature_ladder(
-        compact_evaluator, compact_density
+        compact_evaluator,
+        compact_density,
+        compact_normal_forms if capture_normal_forms else None,
     )
 
-    exact_tick = substage("exact_density_difference", "start", None, right_index=right_index)
-    exact_cache: dict[str, sp.Expr] = {}
-    exact_difference = clean_expr(raw_density - compact_density, x, exact_cache)
-    if exact_difference != 0:
-        raise AssertionError(f"raw compact density mismatch at right_index={right_index}")
-    substage("exact_density_difference", "done", exact_tick, right_index=right_index)
+    exact_tick = substage(
+        "exact_density_difference", "start", None,
+        right_index=right_index, method=exact_identity_method,
+    )
+    if exact_identity_method == "subtracted_density":
+        exact_cache: dict[str, sp.Expr] = {}
+        exact_difference = clean_expr(raw_density - compact_density, x, exact_cache)
+        if exact_difference != 0:
+            raise AssertionError(f"raw compact density mismatch at right_index={right_index}")
+        exact_identity = {
+            "method": exact_identity_method,
+            "raw_minus_compact_zero": True,
+        }
+    elif exact_identity_method == "normalized_cross_product":
+        real_identity = exact_qq_cross_product_identity(
+            raw_normal_forms["real"], compact_normal_forms["real"], x
+        )
+        imag_identity = exact_qq_cross_product_identity(
+            raw_normal_forms["imag"], compact_normal_forms["imag"], x
+        )
+        exact_identity = {
+            "method": exact_identity_method,
+            "raw_real_minus_compact_real_zero": real_identity["zero"],
+            "raw_imag_minus_compact_imag_zero": imag_identity["zero"],
+            "real_normal_form_degrees": real_identity,
+            "imag_normal_form_degrees": imag_identity,
+        }
+    else:
+        raise ValueError(f"unsupported exact identity method: {exact_identity_method}")
+    substage(
+        "exact_density_difference", "done", exact_tick,
+        right_index=right_index, method=exact_identity_method,
+    )
 
     for order in QUADRATURE_ORDERS:
         raw_value = complex(*raw_payload["values"][str(order)])
@@ -2000,6 +2161,7 @@ def evaluate_arithmetic_pair(
         "raw_density_construct_seconds": raw_construct_seconds,
         "compact_density_construct_seconds": compact_construct_seconds,
         "exact_raw_minus_compact_zero": True,
+        "exact_identity": exact_identity,
         "raw_nonzero": raw_nonzero is not None,
         "compact_nonzero": compact_nonzero is not None,
         "raw_nonzero_witness": raw_nonzero,
@@ -2245,7 +2407,7 @@ def verify_m1_half_root_arithmetic_probe(output_dir: Path | None) -> dict[str, A
     })
     controls: dict[str, Any] = {}
     control_steps: tuple[tuple[str, Callable[[], dict[str, Any]]], ...] = (
-        ("legendre_norms", lambda: verify_legendre_norms(True, True)),
+        ("legendre_norms", lambda: verify_legendre_norms(True, True, True)),
         ("round_weak_anchor", verify_manual_round_anchor),
         ("manufactured_realification", verify_realification_controls),
     )
@@ -2365,6 +2527,7 @@ def verify_m1_half_root_arithmetic_probe(output_dir: Path | None) -> dict[str, A
             pair_metadata,
             pair_total=M1_HALF_ROOT_ARITHMETIC_PROBE_PAIRS,
             pair_file_prefix="m1-half-root-arithmetic-pair",
+            exact_identity_method="normalized_cross_product",
         )
         pairs.append(pair)
         max_scaled = max(max_scaled, scaled)
@@ -2388,6 +2551,7 @@ def verify_m1_half_root_arithmetic_probe(output_dir: Path | None) -> dict[str, A
         "status": "passed",
         "mode": "m1-half-root-arithmetic-probe",
         "scope": "m=1 single-row half-root component arithmetic diagnostic",
+        "exact_identity_method": "normalized_cross_product",
         "diagnostic_only": True,
         "row_arithmetic_comparison_only": True,
         "angular_snapshot": False,
