@@ -1,0 +1,112 @@
+{
+  "events": [
+    {
+      "log_line": 5,
+      "kind": "SUBSTAGE",
+      "event": "legendre_norms start",
+      "payload": {
+        "elapsed_seconds": null
+      }
+    },
+    {
+      "log_line": 6,
+      "kind": "SUBSTAGE",
+      "event": "legendre_norms done",
+      "payload": {
+        "elapsed_seconds": 0.17619962501339614
+      }
+    },
+    {
+      "log_line": 8,
+      "kind": "SUBSTAGE",
+      "event": "round_weak_anchor start",
+      "payload": {
+        "elapsed_seconds": null
+      }
+    },
+    {
+      "log_line": 9,
+      "kind": "SUBSTAGE",
+      "event": "round_weak_anchor done",
+      "payload": {
+        "elapsed_seconds": 0.02906354097649455
+      }
+    },
+    {
+      "log_line": 11,
+      "kind": "SUBSTAGE",
+      "event": "manufactured_realification start",
+      "payload": {
+        "elapsed_seconds": null
+      }
+    },
+    {
+      "log_line": 12,
+      "kind": "SUBSTAGE",
+      "event": "manufactured_realification done",
+      "payload": {
+        "elapsed_seconds": 0.0002899579703807831
+      }
+    },
+    {
+      "log_line": 15,
+      "kind": "SUBSTAGE",
+      "event": "build_symbolic_slots start",
+      "payload": {
+        "elapsed_seconds": null,
+        "m": 2,
+        "r": "3/2"
+      }
+    },
+    {
+      "log_line": 16,
+      "kind": "SUBSTAGE",
+      "event": "build_symbolic_slots done",
+      "payload": {
+        "elapsed_seconds": 0.38905487512238324,
+        "m": 2,
+        "r": "3/2"
+      }
+    },
+    {
+      "log_line": 17,
+      "kind": "SUBSTAGE",
+      "event": "evaluate_slot_family start",
+      "payload": {
+        "elapsed_seconds": null,
+        "family": "potential_density"
+      }
+    },
+    {
+      "log_line": 18,
+      "kind": "STAGE",
+      "event": "integrate_slot",
+      "payload": {
+        "cols": 6,
+        "rows": 6,
+        "slot": "00"
+      }
+    },
+    {
+      "log_line": 19,
+      "kind": "STAGE",
+      "event": "integrate_slot",
+      "payload": {
+        "cols": 6,
+        "rows": 6,
+        "slot": "01"
+      }
+    },
+    {
+      "log_line": 20,
+      "kind": "STAGE",
+      "event": "integrate_slot",
+      "payload": {
+        "cols": 6,
+        "rows": 6,
+        "slot": "10"
+      }
+    }
+  ],
+  "warning": "Only completed substage timings are measured. Per-entry/order and slot elapsed timings were not emitted by this source."
+}

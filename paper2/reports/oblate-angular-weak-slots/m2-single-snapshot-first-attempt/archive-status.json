@@ -1,0 +1,65 @@
+{
+  "status": "incomplete_wall_budget_no_snapshot_result",
+  "run_id": "6cd93770-95f4-4e9e-ae25-19c52d3bd0d4",
+  "source_commit": "a577b1e49f98e33a74921fb7fd1e1c519cc87891",
+  "mode": "m2-single-snapshot-probe",
+  "supervisor_elapsed_seconds": 300.368554542074,
+  "child_return_code": 143,
+  "stop_reason": "wall_budget",
+  "peak_sampled_group_rss_bytes": 218644480,
+  "peak_sampled_group_rss_MiB": 208.515625,
+  "resource_sample_count": 1017,
+  "peak_sample": {
+    "elapsed_seconds": 299.8736206670292,
+    "rss_bytes": 218644480,
+    "members": [
+      {
+        "pid": 55621,
+        "rss_bytes": 31424512
+      },
+      {
+        "pid": 55673,
+        "rss_bytes": 187219968
+      }
+    ]
+  },
+  "completed_control_batches": 3,
+  "completed_slot_families": 0,
+  "last_started_family": "potential_density",
+  "slot_start_events": [
+    "00",
+    "01",
+    "10"
+  ],
+  "last_started_slot": "10",
+  "precise_entry_and_quadrature_order_unknown": true,
+  "raw_slot_partial_count": 0,
+  "phase_partial_count": 0,
+  "phase_core_reached": false,
+  "reconstruction_reached": false,
+  "final_result_present": false,
+  "case_file_present": false,
+  "snapshot_pass_signal_present": false,
+  "initial_refinement_zero_is_not_a_measured_error": true,
+  "checkpoint_stage": "control_manufactured_realification",
+  "checkpoint_status": "running",
+  "raw_log_bytes": 6926,
+  "raw_log_lines": 21,
+  "raw_log_execution_final_count": 1,
+  "source_hashes_verified_against_run_and_git": true,
+  "process_group": 55621,
+  "final_cleanup_empty": true,
+  "independent_process_group_empty": true,
+  "independent_group_check_utc": "2026-11-28T12:08:50.520261+00:00",
+  "review_flag_id": "f7e465c7d",
+  "review_flag_resolution": "kept_after_confirming_terminal_wall_stop",
+  "source_sha256": {
+    "export_angular_weak_slots.py": "9b59ea16aa4d4da8764d8e4a0e7285813d4f7b0bd63bfc387771ebedc5488497",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "4855a0d9fffbc0e909b6fea31cea9be85b3f08da1930604ff34a2603131a3764",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b"
+  },
+  "scope": "Incomplete original metric-coefficient Galerkin m2,r3/2 raw-slot snapshot; no phase or reconstruction result from this attempt."
+}

@@ -81,3 +81,7 @@ Two fixed-radius matrices are diagnostic snapshots, not coefficient functions ov
 Later radial work must explicitly choose the projection order and test-space inclusions described in [canonical assembly](../oblate-quadratic-preparation/canonical-assembly.md) and [boundary/domain preparation](../oblate-quadratic-preparation/boundary-domain.md). A passing angular snapshot diagnostic alone will not settle those choices.
 
 The user’s latest clarification holds only journal submission/publication pending a supported joint story. Normal reviewed GitHub backups, PRs and merges continue through the coordinating owner. Earlier archived workflow notes are historical and remain unchanged. These original-regulator checks do not establish equivalence with the reduction-first Gaunt candidate.
+
+## First m=2 snapshot attempt
+
+The [first single m=2, r=3/2 snapshot attempt](m2-single-snapshot-first-attempt/README.md), run `6cd93770-95f4-4e9e-ae25-19c52d3bd0d4` from `a577b1e49f98e33a74921fb7fd1e1c519cc87891`, stopped at the 300-second wall budget during potential-density slot `10`. Peak sampled memory was 218,644,480 bytes. No complete raw family, phase/reconstruction result or snapshot was saved. The unchanged accepted m=2 phase diagnostic remains separate; the timeout archive preserves all original evidence. A reviewed synthetic-slot component-normalization repair is preparation only until its own complete result is audited.

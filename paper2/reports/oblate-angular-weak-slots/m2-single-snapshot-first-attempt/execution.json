@@ -1,0 +1,79 @@
+{
+  "started_utc": "2026-11-28T11:58:49.880249+00:00",
+  "approval_message": "msg_908bb84e",
+  "approval_chat_id": "chat_e153f02b-3354-4b06-b0bb-9425b37b9f7f",
+  "approval_quote": "you dont need to ask me for approval till 10am",
+  "approval_basis": "standing_until_local_deadline",
+  "standing_window_message": "msg_908bb84e",
+  "standing_window_quote": "you dont need to ask me for approval till 10am",
+  "approval_timezone": "America/New_York",
+  "approval_end_utc": "2026-11-28T15:00:00+00:00",
+  "wall_budget_seconds": 300,
+  "sampled_group_rss_budget_bytes": 2147483648,
+  "memory_budget_is_hard_limit": false,
+  "command": [
+    "/Users/ricfulop/.local/bin/uv",
+    "run",
+    "--isolated",
+    "--no-project",
+    "--python",
+    "3.12",
+    "--with",
+    "numpy==2.3.5",
+    "--with",
+    "sympy==1.14.0",
+    "python",
+    "-u",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/6cd93770-95f4-4e9e-ae25-19c52d3bd0d4/repo/paper2/verification/oblate_quadratic_preparation/export_angular_weak_slots.py",
+    "--output-dir",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/6cd93770-95f4-4e9e-ae25-19c52d3bd0d4/repo/paper2/reports/oblate-angular-weak-slots/m2-single-snapshot-runtime",
+    "--mode",
+    "m2-single-snapshot-probe"
+  ],
+  "cwd": "/Users/ricfulop/.local/share/openresearch/local-runs/6cd93770-95f4-4e9e-ae25-19c52d3bd0d4/repo/paper2",
+  "source_sha256": {
+    "export_angular_weak_slots.py": "9b59ea16aa4d4da8764d8e4a0e7285813d4f7b0bd63bfc387771ebedc5488497",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "4855a0d9fffbc0e909b6fea31cea9be85b3f08da1930604ff34a2603131a3764",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b"
+  },
+  "source_commit": "a577b1e49f98e33a74921fb7fd1e1c519cc87891",
+  "run_id": "6cd93770-95f4-4e9e-ae25-19c52d3bd0d4",
+  "supervisor_python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "source_equations_changed_by_supervisor": false,
+  "status": "failed",
+  "checker_mode": "m2-single-snapshot-probe",
+  "process_group": 55621,
+  "ended_utc": "2026-11-28T12:03:50.258651+00:00",
+  "elapsed_seconds": 300.368554542074,
+  "child_return_code": 143,
+  "stop_reason": "wall_budget",
+  "peak_sampled_group_rss_bytes": 218644480,
+  "sample_count": 1017,
+  "cleanup_events": [
+    {
+      "action": "signal",
+      "signal": 15,
+      "status": "sent"
+    },
+    {
+      "action": "probe",
+      "status": "permission_error_live",
+      "errno": 1,
+      "message": "[Errno 1] Operation not permitted",
+      "members": [
+        {
+          "pid": 55621,
+          "rss_bytes": 31506432
+        }
+      ]
+    },
+    {
+      "action": "final_disposition",
+      "status": "empty",
+      "members": []
+    }
+  ]
+}
