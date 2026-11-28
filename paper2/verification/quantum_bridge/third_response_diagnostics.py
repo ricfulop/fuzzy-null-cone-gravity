@@ -251,7 +251,10 @@ def raw_grid_pde(field, tolerance, work):
     """Independent fourth-order stencil on raw FD unknowns, away from joins."""
     grid = field.grid
     rows = []
-    indices = sorted({round(f*grid.intervals) for f in (.19, .29, .39, .57, .71, .83)})
+    # Preserve the six original N=128 physical probe radii on dyadic refinements.
+    if grid.intervals % 128:
+        raise ValueError("Raw-grid comparison requires a multiple of the original 128 intervals")
+    indices = [i*(grid.intervals//128) for i in (24, 37, 50, 73, 91, 106)]
     patch = max(row.radius for row in field.spec.origin_series.values())
     indices = [i for i in indices if 2 <= i <= grid.intervals-2 and grid.radii[i] > patch+2*grid.h
                and all(abs(grid.radii[i]-r) > 2*grid.h for r in grid.breakpoints)]
@@ -260,16 +263,28 @@ def raw_grid_pde(field, tolerance, work):
     for mode, values in field.base.values.items():
         ell, m = mode
         for i in indices:
-            work.charge(24)
+            work.charge(48)  # independent five-point test plus native three-point diagnostic
             r, h = grid.radii[i], grid.h
             first = (values[i-2]-8*values[i-1]+8*values[i+1]-values[i+2])/(12*h)
             second = (-values[i-2]+16*values[i-1]-30*values[i]+16*values[i+1]-values[i+2])/(12*h*h)
             source = field.spec.samples[mode][i]
             residual = fsum((second, 2*first/r, -ell*(ell+1)*values[i]/(r*r), field.alpha*source))
             scaled = abs(residual)/max(1.0, abs(field.alpha*source))
+            native = fsum(((1/h**2-1/(r*h))*values[i-1],
+                          (-2/h**2-ell*(ell+1)/r**2)*values[i],
+                          (1/h**2+1/(r*h))*values[i+1], field.alpha*source))
             rows.append({"mode": mode, "index": i, "radius": r, "raw_value": values[i],
-                         "source": source, "residual": _finite(residual), "scaled_error": _finite(scaled)})
+                         "source": source, "residual": _finite(residual), "scaled_error": _finite(scaled),
+                         "stencil_indices": list(range(i-2, i+3)),
+                         "stencil_raw_values": [_finite(values[j]) for j in range(i-2, i+3)],
+                         "first_derivative": _finite(first), "second_derivative": _finite(second),
+                         "native_three_point_residual": _finite(native),
+                         "native_three_point_scaled_error": _finite(abs(native)/max(1.0, abs(field.alpha*source)))})
     maximum = max(row["scaled_error"] for row in rows)
     return {"rows": rows, "maximum": maximum, "tolerance": tolerance, "passed": maximum <= tolerance,
+            "grid_intervals": grid.intervals, "grid_spacing": grid.h, "inverse_alpha": field.alpha,
+            "native_three_point_maximum": max(row["native_three_point_scaled_error"] for row in rows),
+            "native_three_point_is_diagnostic_only": True,
+            "probe_radius_fractions_of_outer_radius": ["3/16", "37/128", "25/64", "73/128", "91/128", "53/64"],
             "raw_base_unknowns": True, "ODE_generated_derivatives_used": False,
             "explicit_correction_is_harmonic_inside_R": True, "convergence_established": False}

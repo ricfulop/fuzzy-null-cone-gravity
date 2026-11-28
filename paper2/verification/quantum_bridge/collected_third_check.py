@@ -99,6 +99,7 @@ def _inspect_completed(state):
 
 def main(config):
     _settings(config)
+    report(m={"collected_accepted_parent_queries": 0})
     options = dict(config["collected_simpson"])
     options["allowed_moment_radii"] = tuple(F(r) for r in options["allowed_moment_radii"])
     options["upper"] = F(options["upper"])

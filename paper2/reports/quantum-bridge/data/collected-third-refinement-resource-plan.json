@@ -1,0 +1,83 @@
+{
+  "scope": "Static loop-count and persisted-data resource plan; no scientific evaluation",
+  "parent_run": "469b40c7-ff18-4f4d-82fd-4fbada6d1dfa",
+  "parent_source_commit": "69fe68829245205c92de1a2dac3978af4d97d4e3",
+  "source_intervals": 256,
+  "first_intervals": 1024,
+  "source_shells": 259,
+  "origin_regularizations": 33,
+  "second_york_shells": 258,
+  "projection_products": {
+    "source_formula": "(16*259+4*33+8)*450*225",
+    "source": 433755000,
+    "first": 16809984,
+    "second_york_formula": "2*256*512*258",
+    "second_york": 67633152,
+    "total": 518198136,
+    "ceiling": 600000000,
+    "headroom": 81801864
+  },
+  "fd_unknowns": {
+    "first_and_fixed": 69700,
+    "second": 142892,
+    "total": 212592,
+    "ceiling": 500000
+  },
+  "oracle": {
+    "source_points": 116550,
+    "source_terms": 126107100,
+    "unchanged_setup_terms": 56607,
+    "through_second_solves_terms": 126163707,
+    "ten_later_probe_terms": 10820,
+    "through_probes_terms": 126174527,
+    "ceiling": 200000000
+  },
+  "shared_points_conservative": {
+    "completed_parent": 440315,
+    "additional_source": 172800,
+    "additional_york": 65536,
+    "entire_cold_collector_plan_counted_again": 131096,
+    "later_probes": 50,
+    "upper": 809797,
+    "ceiling": 1000000,
+    "qualification": "Deliberately double-counts already completed anchor callback points; excludes unplanned operations"
+  },
+  "cartesian_calls_through_probes": {
+    "upper": 1373188,
+    "ceiling": 3000000
+  },
+  "storage_partial": {
+    "completed_parent": 15795781,
+    "additional_grid": 290304,
+    "entire_cold_callback_plan_counted_again": 29311492,
+    "sum": 45397577,
+    "ceiling": 60000000,
+    "qualification": "Later small maps/records remain separately charged; this is not a complete retained-byte or all-allocation certificate"
+  },
+  "raw_probe_indices": [
+    48,
+    74,
+    100,
+    146,
+    182,
+    212
+  ],
+  "raw_probe_radii": [
+    0.75,
+    1.15625,
+    1.5625,
+    2.28125,
+    2.84375,
+    3.3125
+  ],
+  "raw_probe_rows_if_retained_mode_counts_unchanged": 3336,
+  "diagnostic_charge_per_row": 48,
+  "diagnostic_charge_increase": 80064,
+  "wall_limit_seconds": 1800,
+  "memory_limit_bytes": 8589934592,
+  "parent_wall_seconds": 1159.7326681250706,
+  "full_runtime_established": false,
+  "convergence_established": false,
+  "all_numerical_tolerances_unchanged": true,
+  "cache_size_unchanged": 32
+}
