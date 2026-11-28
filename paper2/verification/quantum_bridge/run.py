@@ -306,6 +306,10 @@ def numerical_case(L, ell, config):
 def main():
     start = time.monotonic()
     config = json.loads((ROOT / "config.json").read_text())
+    if config["calculation"] == "collected_exterior_feasibility":
+        from collected_exterior_check import main as collected_main
+        collected_main(config)
+        return
     if config["calculation"] == "original_third_response_pilot":
         from third_response_check import main as third_main
         third_main(config)

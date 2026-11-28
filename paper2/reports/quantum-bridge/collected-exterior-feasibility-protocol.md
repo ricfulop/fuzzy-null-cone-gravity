@@ -97,9 +97,13 @@ acceptance or permission to claim a completed corrected field.
 
 ## Evidence, resource and scope requirements
 
-Inline exact controls cover scalar and auxiliary remainder normalization,
+Inline controls cover scalar and auxiliary remainder normalization,
 all three Cartesian-to-H dipole signs, weighted derivatives, signed Mills
 remainder treatment, panel constants and rejection/completeness semantics.
+Coefficient-map and polynomial-quadrature fixtures use exact rational
+comparisons. Directed positive Gaussian-majorant arithmetic is compared
+with independent closed 96-digit intervals and a declared 1e-55 relative
+comparison allowance; this does not alter the production moment gate.
 Exactly eight completed control groups are required. Production coverage
 requires the full family set F3/r0/r1/r2 and the exact archived mode lists,
 not merely a successful subset. Forwarded fixture assessments cannot add to
