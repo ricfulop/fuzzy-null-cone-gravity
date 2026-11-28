@@ -618,11 +618,14 @@ def _origin_shell(polynomials, radius, engine):
 
 
 class _Preparation:
-    def __init__(self, grid, angular, oracle, fields, pg, degree, bands, tail_options, budget, progress):
+    def __init__(self, grid, angular, oracle, fields, pg, degree, bands, tail_options, budget, progress,
+                 exterior_factory=None):
         self.grid, self.angular, self.oracle = grid, angular, oracle
         self.fields, self.pg = MappingProxyType(dict(fields)), MappingProxyType(dict(pg))
         self.degree, self.bands = degree, dict(bands)
         self.budget, self.progress = budget, progress
+        self.exterior_factory = exterior_factory
+        self.external_bundle = None
         self.settings, self.provider_options = _assembly_settings(tail_options)
         self.phase = "validation"
         self.records = {"passed": False, "scope": "original F3/r source assembly; u3/W2/H6 unevaluated",
@@ -651,14 +654,19 @@ class _Preparation:
 
     def work(self):
         raw_sources = getattr(self, "raw_sources", {})
-        return {"shared": self.budget.snapshot(), "algebra": self.algebra.statistics(),
+        result = {"shared": self.budget.snapshot(), "algebra": self.algebra.statistics(),
                 "oracle": self.oracle.statistics(),
                 "first_PG_sources": {name: source.statistics() for name, source in raw_sources.items()},
                 "exterior": None if self.exterior is None else self.exterior.statistics()}
+        if self.external_bundle is not None:
+            result["external_provider_factory"] = self.external_bundle["work_statistics"]()
+        return result
 
     def validate(self):
         if self.progress is not None and not callable(self.progress):
             raise TypeError("progress must be callable")
+        if self.exterior_factory is not None and not callable(self.exterior_factory):
+            raise TypeError("exterior_factory must be callable or None")
         if set(self.bands) != {"F3", "r", "guard"}:
             raise ValueError("source_bands must declare F3,r,guard")
         for name, value in self.bands.items():
@@ -919,7 +927,52 @@ class _Preparation:
             self.check(name+" exterior right trace", residual, self.settings["reconstruction_tolerance"], radius=self.grid.radius,
                        right_oracle_coefficients=raw[name], exterior_coefficients=restored)
 
+    def external_providers(self):
+        """One optional factory call, after all legacy source/trace gates.
+
+        Only public first-field diagnostics and the existing exact closure
+        are supplied. No inverse or second closure is constructed here.
+        Validate the complete provider set before constructing any specs.
+        """
+        self.phase = "external_provider_factory"
+        bundle = self.exterior_factory(
+            expressions=self.expressions,
+            first_diagnostics={"u": self.fields["u"].diagnostics(),
+                               "W1": self.fields["W1"].diagnostics()},
+            first_pg_sources=MappingProxyType(dict(self.raw_sources)),
+            coefficient_anchor_records=self.exterior.anchor_records,
+            source_modes=MappingProxyType(dict(self.modes)), radius_exact=self.radius,
+            legacy_source_jets=self.exterior.evaluate, budget=self.budget,
+            progress=self.progress)
+        if not isinstance(bundle, Mapping) or not {"providers", "records", "work_statistics"} <= set(bundle):
+            raise TypeError("exterior factory must return providers, records, and work_statistics")
+        if not callable(bundle["work_statistics"]):
+            raise TypeError("factory work_statistics must be callable")
+        if not isinstance(bundle["records"], Mapping) or bundle["records"].get("passed") is not True:
+            raise ValueError("exterior factory must complete its structural and identity gates before attachment")
+        providers = bundle["providers"]
+        if not isinstance(providers, Mapping) or set(providers) != set(self.sources):
+            raise ValueError("factory must return all four source-family providers")
+        methods = ("outside_response_regular_jet", "origin_shift", "algebraic_response_terms",
+                   "response_error_bounds", "remainder_response_regular_jet",
+                   "response_remainder_derivative", "source_regular_jet", "weighted_outer_bounds",
+                   "provenance", "envelope_records")
+        for name, provider in providers.items():
+            if (not isinstance(provider.radius_exact, F) or provider.radius_exact != self.radius
+                    or _real(provider.radius, "factory provider radius", True) != self.grid.radius):
+                raise ValueError("factory provider has the wrong exact exterior anchor")
+            if tuple(provider.mode_keys) != tuple(self.modes[name]):
+                raise ValueError("factory provider must retain the complete ordered source mode set")
+            if any(not callable(getattr(provider, method, None)) for method in methods):
+                raise TypeError("factory provider lacks the complete residual protocol")
+        self.external_bundle = bundle
+        self.records["external_provider_factory"] = _json(bundle["records"])
+        self.emit("third_sources_external_providers", factory_result=self.records["external_provider_factory"],
+                  work=self.work())
+        return dict(providers)
+
     def specs(self):
+        supplied = None if self.exterior_factory is None else self.external_providers()
         self.phase = "source_spec_attachment"
         specs, providers = {}, {}
         for name in self.sources:
@@ -932,9 +985,14 @@ class _Preparation:
             provenance = {"family": name, "original_recursion": True, "computed_first_fields_central": True,
                           "source_units": "r^l F_lm(r^2) H_lm(n)", "core_FD_interpolation_bound_available": False,
                           "origin_coefficients_fitted": False, "error_ledgers_separate": True}
-            provider = LocalizedExteriorTail(self.radius, modes, self.exterior.callback(name, modes), envelopes,
-                coefficient_error_envelopes=inherited, source_provenance=provenance,
-                progress=callback, **self.provider_options)
+            if supplied is None:
+                provider = LocalizedExteriorTail(self.radius, modes, self.exterior.callback(name, modes), envelopes,
+                    coefficient_error_envelopes=inherited, source_provenance=provenance,
+                    progress=callback, **self.provider_options)
+            else:
+                provider = supplied[name]
+                provenance = {**provenance, "external_provider_factory": True,
+                              "legacy_exterior_used_for_source_checks_only": True}
             outer = provider.weighted_outer_bounds()
             origins = {mode: OriginSeries(float(self.patch), self.origins[name][mode]["coefficients_float"],
                                           self.origins[name][mode]["error_bounds_float"]) for mode in modes}
@@ -975,6 +1033,8 @@ class _Preparation:
             "raw_oracle_arithmetic_error_certified": False,
             "structural_tolerance_is_not_an_energy_error_bound": True,
             "u3_W2_or_H6_numerically_evaluated": False}
+        if self.exterior_factory is not None:
+            self.records["errors"]["tail"] = "external provider nominal quadrature/evaluation errors and inherited matched-coefficient bounds are separate"
         self.records["work"] = self.work()
         records = _json(self.records)
         self.emit("third_sources_completed", source_result=records)
@@ -987,7 +1047,8 @@ class _Preparation:
 
 
 def prepare_third_sources(grid, angular, *, oracle, first_fields, first_pg_sources,
-                          origin_degree, source_bands, tail_options, budget, progress=None):
+                          origin_degree, source_bands, tail_options, budget, progress=None,
+                          exterior_factory=None):
     """Prepare actual u3/W2 sources without solving either inverse.
 
     first_fields={'u': ScalarField, 'v': ScalarField, 'W1': YorkField}; v is
@@ -1008,11 +1069,19 @@ def prepare_third_sources(grid, angular, *, oracle, first_fields, first_pg_sourc
     partial records and provenance then raise; no partial specs are returned.
     point_sources(point,*,side=None) always calls the original oracle on the
     computed first fields and requires a side at patch/joins/R.
+
+    Optional exterior_factory is called exactly once after the legacy shell
+    and R-trace gates, before any source spec is attached. It receives the
+    same expressions/LinearFields, public first diagnostics and original PG
+    sources, complete coefficient-anchor records, source modes/exact radius,
+    the legacy continuation callable for explicit comparisons, shared budget
+    and progress callback. Its four lazy providers replace only the moment
+    backend. A None factory preserves the archived default path.
     """
     preparation = None
     try:
         preparation = _Preparation(grid, angular, oracle, first_fields, first_pg_sources,
-                                   origin_degree, source_bands, tail_options, budget, progress)
+                                   origin_degree, source_bands, tail_options, budget, progress, exterior_factory)
         return preparation.run()
     except Exception as exc:
         failure = {"passed": False, "phase": "configuration" if preparation is None else preparation.phase,

@@ -1,0 +1,91 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "checks"
+    },
+    {
+      "phase": "unreduced_algebra",
+      "of": 18,
+      "unit": "controls"
+    },
+    {
+      "phase": "localized_controls",
+      "of": 6,
+      "unit": "controls"
+    },
+    {
+      "phase": "transfer_controls",
+      "of": 5,
+      "unit": "controls"
+    },
+    {
+      "phase": "collected_controls",
+      "of": 8,
+      "unit": "controls"
+    },
+    {
+      "phase": "simpson_controls",
+      "of": 6,
+      "unit": "controls"
+    },
+    {
+      "phase": "geometry_and_oracle",
+      "of": 1,
+      "unit": "directions"
+    },
+    {
+      "phase": "point_controls",
+      "of": 30,
+      "unit": "controls"
+    },
+    {
+      "phase": "first_responses",
+      "of": 3,
+      "unit": "fields"
+    },
+    {
+      "phase": "first_reproduction",
+      "of": 11,
+      "unit": "points"
+    },
+    {
+      "phase": "third_source_assembly",
+      "of": 131,
+      "unit": "shells"
+    },
+    {
+      "phase": "third_responses",
+      "of": 2,
+      "unit": "fields"
+    },
+    {
+      "phase": "raw_grid_diagnostics",
+      "of": 5,
+      "unit": "fields"
+    },
+    {
+      "phase": "response_error_diagnostics",
+      "of": 10,
+      "unit": "points"
+    },
+    {
+      "phase": "final_checks",
+      "of": 1,
+      "unit": "reports"
+    }
+  ],
+  "brief": {
+    "question": "Can actual enclosed collected-Simpson exterior moments complete the original single-grid u3/W2 chain and its declared partial diagnostics?",
+    "healthy": "All18 algebra,6 localized,5 transfer,8 collected,6 Simpson and30 point groups pass. Source131 shells preserve closure. Eight parent moment queries cover2648 exact family/mode/radius/moment keys with actual arithmetic reserve verified; inverses and propagated partial gates complete. Actual integration runtime is unmeasured.",
+    "noise": "Named expected rejections are synthetic controls. Regular collector node events aggregate every256 calls, while all cap/failure/identity and completed-query evidence remains. No training is performed.",
+    "worth_a_flag": "An unexpected traceback, nonfinite value, missing support, failed arithmetic reserve or propagated bound, or exhausted finite cap. Source closure and actual Simpson stages can be long; absolute deadline,1800s and8GiB still apply.",
+    "from_parent": "The complete parent assessed1324 prospective budgets without integrating. Four unresolved4096 bounds admit8192 candidates by a reviewed fixed-cell inequality. This child evaluates actual moments and reconnects the original field chain.",
+    "decided": "Fixed first1024/source128 grids,R4,patch.5. Exact moment endpoints4/5,upper12,8192 Simpson panels,128 bounding cells,Mills0/4/8. Unchanged1e-8 moment and1e-10 arithmetic gates. No adaptive tolerance relaxation. One grid and partial bounds do not establish core accuracy,convergence or H6."
+  },
+  "watch": {
+    "minGapS": 120,
+    "maxGapS": 600
+  }
+}

@@ -1,0 +1,10 @@
+<signal name="third_all_declared_passed" label="Declared response gates" labels='{"0":"failed or incomplete","1":"passed; refinement pending"}' better="higher" />
+<signal name="third_required_completed" label="Required reported checks" as="compact" better="higher" />
+<signal name="third_required_failed" label="Required failures" as="compact" better="lower" />
+<signal name="collected_accepted_parent_queries" label="Accepted parent queries of 8" as="compact" better="higher" />
+<view headline="third_all_declared_passed collected_accepted_parent_queries third_required_completed">
+  <stats of="third_all_declared_passed collected_accepted_parent_queries third_required_failed" />
+  <chart y="collected_accepted_parent_queries" ghost="false" />
+  <chart y="third_required_completed" ghost="false" />
+  <text>Actual enclosed Simpson moments feed the original single-grid u3/W2 chain. Parent-moment acceptance and propagated partial bounds are separate gates. Core FD accuracy, convergence, u4, H6 and four-graviton amplitudes remain unresolved.</text>
+</view>
