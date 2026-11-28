@@ -14,6 +14,7 @@ forwarded with the current control name. Expected rejections are named rows.
 
 from collections.abc import Mapping
 from contextlib import contextmanager
+from copy import deepcopy
 from decimal import Decimal, localcontext, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_EVEN
 from fractions import Fraction as F
 from math import comb
@@ -267,7 +268,7 @@ class _Controls:
                 "collection_statistics": [row.statistics() for row in self.collections],
                 "source_algebra_statistics": [row.statistics() for row in self.algebras],
                 "private_feasibility_work": [row.snapshot() for row in self.private_work],
-                "public_feasibility_work": self.assessment_work,
+                "public_feasibility_work": deepcopy(self.assessment_work),
                 "forbidden_evaluator_calls": self.forbidden_evaluator_calls,
                 "expected_rejections": self.expected_rejections, "detail_rows": self.level_count,
                 "Decimal_work": "counted in subsystem records; finite fixture loops, no standalone Decimal cap",

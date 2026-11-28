@@ -1,6 +1,8 @@
 # Collected exterior source and rigorous budget feasibility
 
-Status: preparation; no numerical acceptance is claimed. This follows the
+Historical prelaunch protocol. The [initial result](collected-exterior-initial-result.md)
+preserves a work-cap interruption after partial assessment; no provider or
+field acceptance is claimed. This follows the
 [preserved third-response retry](third-response-budget-retry-result.md), which
 completed structural source assembly but could not accept its first exterior
 moment query. The old midpoint/envelope obstruction rules out resolving that
