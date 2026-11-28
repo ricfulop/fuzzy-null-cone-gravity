@@ -218,10 +218,65 @@ By smoothness and $\beta_V>0$, $R_\lambda=\Delta_\lambda/\beta_V<0$ on an interi
 
 This codimension concerns instantaneous compatibility at zero initial momentum. Preservation of the kernel under subsequent evolution and existence of a stronger common generator domain remain open.
 
+To test successive time derivatives of the traces, put $H=V''$, $K=K_{\rm eff}$ and $\mathcal B=LKL^*$. Let $D$ be the smooth scalar Dirichlet inverse of $\mathcal B$ in the odd channel, with the radial argument of $L^*$ multiplying $x$. Eliminating the lapse gives
+\begin{align*}
+ \alpha[q]&=-DLKHq, & \mathcal A&=H-L^*DLKH,\\
+ \dot p&=-\mathcal A q, & \ddot q&=-\mathcal E q,\qquad \mathcal E=K\mathcal A .
+\end{align*}
+Since $\mathcal B D=1$, $LK\mathcal A=L\mathcal E=0$ on interior tests. Write $\mu=M_2$. For an open interval $J\subseteq(1,2)$ let $E_0(J)=\{q\in\mathcal Q_c:\operatorname{supp}q\Subset J\}$, where $\Subset$ denotes compact containment. Define the successive conditions in order by
+\begin{equation*}
+ E_{j+1}(J)=\{q\in E_j(J):\mu(\mathcal E^j q)=0\}.
+\end{equation*}
+
+\begin{proposition}[Finite time jets and a second independent condition]
+\label{prop:oblate_compact_odd_time_jets}
+On the fixed odd shell of Proposition~\ref{prop:oblate_compact_odd_compatibility}, take $p_0=0$ and the same endpoint traces. For each nonempty $J$ and finite $n\ge1$, $E_n(J)$ is infinite dimensional and has algebraic codimension at most $n$ in $E_0(J)$. Its data give formal canonical time derivatives through order $2n$ and lapse derivatives through order $2n-1$, all compactly supported in $J$.
+If $3/2\in J$, the second condition has codimension one in $E_1(J)$, so $E_2(J)$ has codimension exactly two in $E_0(J)$. This includes the full space $\mathcal Q_c$ for $J=(1,2)$. For every $q_0\in E_1(J)\setminus E_2(J)$, the third time derivative of the momentum violates the odd momentum trace at both endpoints.
+\end{proposition}
+
+\begin{proof}
+For $v\in E_0(J)$ with $\mu(v)=0$, the Dirichlet lapse $\alpha[v]$ has zero value and slope at both ends. Its source is supported in a compact subinterval of $J$. Uniqueness for the homogeneous scalar equation on each outer collar makes $\alpha[v]$ vanish there. Locality of $H,L^*,K$ then gives $\mathcal A v$ compactly supported in $J$ and $\mathcal E v\in E_0(J)$. Induction makes $\mathcal E^j q$ a compact constrained argument of $\mu$ at each step. Each step thus costs at most one linear condition, and the two free profiles $u,X\in C_c^\infty(J)$ make $E_0(J)$ infinite dimensional.
+
+At $p_0=0$ the formal time derivatives at the initial instant satisfy
+\begin{align*}
+ q^{(2j)}&=(-1)^j\mathcal E^j q_0,\\
+ p^{(2j+1)}&=(-1)^{j+1}\mathcal A\mathcal E^j q_0,\\
+ \alpha^{(2j)}&=(-1)^j\alpha[\mathcal E^j q_0].
+\end{align*}
+The odd configuration and lapse derivatives and the even momentum derivatives vanish. The first $n$ conditions give compact support through the stated orders, including $q^{(2n)}$ by one last application of $K$.
+
+For the second condition write $w_0=w$ from the preceding proof. Set $\chi_D=DLKw_0$, $w_1=HK(w_0-L^*\chi_D)$ and $\nu(q)=\langle w_1,q\rangle$. On $E_1(J)$, both $q$ and $\alpha[q]$ are compact. Moving the formal adjoints in $\langle w_0,\mathcal E q\rangle$ gives $\langle HKw_0,q\rangle+\langle LKw_0,\alpha[q]\rangle$. In the second term $\mathcal B\chi_D=LKw_0$ and $\mathcal B\alpha[q]=-LKHq$, so $\mu(\mathcal E q)=\nu(q)$ on $E_1(J)$.
+
+The point certificate evaluates a local representative $\widetilde w_1=w_1+c w_0$. To describe it, restore the physical tensor $z_0$ from $\widehat z_0=4C_\perp/(\epsilon g)$ and form the full linearized Einstein tensor $G_0=\delta G[z_0]$. Its DeWitt dual in three dimensions is $F_0=G_0-\tfrac12\sigma\operatorname{tr}_\sigma G_0$. Let $\Pi_j$ be the DeWitt projection onto the span of the $j$ tensor columns whose Gram matrix is $\Gamma_j$, for $j=5,6$. The flat linearized Bianchi identity and the shift identity $A_R=-n_R^*G n_R/2$ give $TKw_0=2\Pi_5F_0$ modulo metric Lie variations, where $n_R$ is the component of the complementary shift Lie variation orthogonal to the retained metric tensors. In the normalized coframe, the component of $\nabla^2(\chi_D x)$ orthogonal to the five-column span is $b C_\perp$, with $b=\delta(r\chi_D'-\chi_D)/(2r^2)$. Let $t=G_\delta(C_\perp,\widehat F_0)$ in the normalized angular DeWitt pairing. The scalar equation gives
+\begin{equation*}
+ \int (rf'-f)\,\delta(gb-2t)\,dr=0
+\end{equation*}
+for compact $f$. Hence $r^2\delta(gb-2t)$ is constant. Since $r^2\delta=\epsilon$, the Hessian adds the sixth projection $2(t/g)C_\perp$ up to a constant multiple of $\widehat z_0$. Indeed $TKL^*\chi_D$ is the negative projected Hessian modulo Lie variations. The retained Einstein covector of the tensor restored from $2\Pi_6\widehat F_0$ therefore gives $\widetilde w_1$ with a single constant $c$.
+
+For $v_0=w_0$, $v_1=\widetilde w_1$ put $\Delta_i=\beta_V(v_i)_\lambda-\beta_\lambda(v_i)_V$ and $R_i=\Delta_i/\beta_V$. Adding $c w_0$ leaves the Wronskian unchanged. At $r_0=3/2$ its certified enclosure gives
+\begin{align*}
+ \Omega&=\Delta_0\Delta_1'-\Delta_0'\Delta_1,\\
+ 266.855&<\Omega(r_0)<266.856 .
+\end{align*}
+Here primes denote increasing-$r$ derivatives at fixed $\epsilon$. Five validated Taylor solves for $z_0$ and three for the second projection give the two residual jets. The frozen checker derives the differentiated angular integrands from the full Einstein variation. The archived rational coefficients and moment bounds permit exact interval replay through the displayed enclosure.
+
+Take $r_0\in J$ for the codimension count. Since $\Delta_0(r_0)<0$ and $\beta_V>0$, there is a neighborhood of $r_0$ in $J$ on which $R_0<0$ and $h=R_1/R_0$ has $h'=\Omega/\Delta_0^2>0$. Choose nonnegative smooth bumps $\phi_L,\phi_R$ there with disjoint, left-to-right supports and normalize each by $\int(-R_0)\phi_i\,dr=1$. For $q=q(\phi_L-\phi_R,0)$ the two contributions to $\mu(q)$ cancel. On this kernel $\nu(q)=\langle\widetilde w_1,q\rangle$ equals the right weighted average of $h$ minus the left, which is strictly positive. Hence $\nu$ cuts $E_1(J)$ by exactly one condition. Either bump alone shows that $\mu$ cuts $E_0(J)$ by one.
+
+Finally, for $q_0\in E_1(J)\setminus E_2(J)$ put $v=\mathcal E q_0$. Its affine source moment vanishes and $\mu(v)\ne0$. Applying the Dirichlet slope formula to $\alpha^{(2)}=-\alpha[v]$ gives at $r_i=1,2$
+\begin{equation*}
+ \partial_r\alpha^{(2)}(r_i)
+ =-\frac{r_i\,\mu(v)}{P(r_i)\int_1^2 P^{-1}\,dr}\ne0 .
+\end{equation*}
+The acceleration $q^{(2)}=-v$ is compact, so its $X$ slope vanishes at both ends. The differentiated odd momentum rows therefore give $Bp^{(3)}(r_i)\ne0$ at each end.
+\end{proof}
+
+The data realizing a prescribed finite order may depend on that order. Nontriviality of $\bigcap_n E_n(J)$, existence of a common invariant domain and well-posed evolution remain open.
+
 \begingroup\small\raggedright
 The analytic proofs are preserved in \path{reports/oblate-spatial-gram-regularity-2026-11-28/} and \path{reports/oblate-shift-adjoint-traces-2026-11-28/}.\par
 The fixed-shell certificate is archived in \path{reports/oblate-shift-complement-pass-2026-11-28/}. Equations (1)--(3) of \path{reports/oblate-curvature-hessian-}\allowbreak\path{boundary-preparation-2026-11-28/README.md} give the direct Green current and its derivation.\par
 The odd lapse certificate is archived in \path{reports/oblate-odd-lapse-sign-}\allowbreak\path{pass-2026-11-28/}. Its derivation and the momentum trace calculation are in \path{reports/oblate-odd-lapse-sign-}\allowbreak\path{preparation-2026-11-28/} and \path{reports/oblate-constrained-trace-}\allowbreak\path{preservation-preparation-2026-11-28/}.\par
 The shell profile and compact-bulk argument are given in \path{reports/oblate-odd-dirichlet-}\allowbreak\path{first-tangency-preparation-2026-11-28/}.\par
 The \href{reports/oblate-compact-source-compatibility-preparation-2026-11-28/README.md}{compact-source analysis}, \href{reports/oblate-compact-residual-point-preparation-2026-11-28/README.md}{point-certificate derivation}, and \href{reports/oblate-compact-residual-point-pass-2026-11-28/README.md}{archived point certificate} give the residual formulas and exact rational enclosure.\par
+The \href{reports/oblate-compact-time-jet-preparation-2026-11-28/README.md}{finite time-jet derivation}, \href{reports/oblate-compact-second-condition-preparation-2026-11-28/README.md}{local projection argument}, and \href{reports/oblate-compact-second-condition-pass-2026-11-28/README.md}{Wronskian certificate} give the support recursion, the six-column reduction and the exact point enclosure.\par
 \endgroup
