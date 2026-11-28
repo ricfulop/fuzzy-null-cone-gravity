@@ -1,0 +1,70 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "unit": "environment",
+      "of": 1
+    },
+    {
+      "phase": "input_verification",
+      "unit": "input",
+      "of": 1
+    },
+    {
+      "phase": "manufactured_controls",
+      "unit": "control",
+      "of": 1
+    },
+    {
+      "phase": "primitive_kernels",
+      "unit": "entry",
+      "of": 1
+    },
+    {
+      "phase": "field_jets",
+      "unit": "jet",
+      "of": 1
+    },
+    {
+      "phase": "local_operators",
+      "unit": "operator",
+      "of": 1
+    },
+    {
+      "phase": "residual_witness",
+      "unit": "solve",
+      "of": 1
+    },
+    {
+      "phase": "graph_coefficients",
+      "unit": "graph",
+      "of": 1
+    },
+    {
+      "phase": "defect_probes",
+      "unit": "probe",
+      "of": 1
+    },
+    {
+      "phase": "final_export",
+      "unit": "file",
+      "of": 1
+    },
+    {
+      "phase": "complete",
+      "unit": "certificate",
+      "of": 1
+    }
+  ],
+  "brief": {
+    "question": "Is a coefficient of the graph defect nonzero at the fixed formal pair?",
+    "healthy": "The first nonzero index is meaningful only after all twelve coefficients replay exactly.",
+    "worth_a_flag": "A singular formal specialization or twelve zeros leaves this graph test unresolved.",
+    "decided": "Preparation config disables dispatch. Prospective budget is 300 seconds total.",
+    "noise": "Either scientific outcome requires authenticated terminal evidence."
+  },
+  "watch": {
+    "minGapS": 60,
+    "maxGapS": 180
+  }
+}

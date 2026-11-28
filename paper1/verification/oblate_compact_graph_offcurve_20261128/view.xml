@@ -1,0 +1,7 @@
+<signal name="graph_nonidentity_certified" label="Graph nonidentity" digits="0" labels='{"0":"unaccepted","1":"certified"}' />
+<signal name="scientific_unresolved" label="Scientific status" digits="0" labels='{"0":"resolved","1":"unresolved"}' />
+<signal name="manufactured_case_count" label="Control groups" digits="0" />
+<view headline="graph_nonidentity_certified scientific_unresolved">
+  <stats of="manufactured_case_count" />
+  <text>One regular formal witness can reject this graph. Twelve zeros or a singular formal specialization leave the test unresolved.</text>
+</view>

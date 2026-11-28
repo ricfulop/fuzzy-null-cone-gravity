@@ -1,0 +1,157 @@
+{
+  "purpose": "Stdlib synthetic replay and lifecycle validation. Runtime and process dispatch are mocked. No scientific inputs are evaluated.",
+  "attempts": [
+    {
+      "utc": "2026-11-28T16:39:44.470636+00:00",
+      "python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+      "sources_sha256": {
+        "run_bounded.py": "6af7fd88e548083339a28985dd2e7497bb8b43aa7523435a13c124aa44b604b4",
+        "test_run_bounded.py": "932e0621e7667c2bea4f526371ea9ee64d19a2dce3b82d22f2a9cb4b35f4e803",
+        "run-config.json": "93b1bbd638edc1ad4837030cdb7c68e49e750b4a73e8e893a00998381f73edc9",
+        "run.sh": "41ad990daf9864296836143723a24b1429017dbe1a861b6b2f88530ebde6ea5a",
+        "view-config.json": "a0a41b7b4edc21b891ca70aaa69284ff2b45d1a287d1024bd8a56d7fff9efb56",
+        "view.xml": "616ee266f0b32bbd221574927c24566c43da9a61b37ca2f342025c9c7edd7786"
+      },
+      "commands": [
+        {
+          "argv": [
+            "sh",
+            "-n",
+            "run.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.00862308288924396,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+            "-B",
+            "-m",
+            "unittest",
+            "-v",
+            "test_run_bounded"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.9625364171806723,
+          "stdout": "",
+          "stderr": "test_arithmetic_caps (test_run_bounded.ArithmeticTests.test_arithmetic_caps) ... ok\ntest_bivariate_reconstruction (test_run_bounded.ArithmeticTests.test_bivariate_reconstruction) ... ok\ntest_depth_and_quoted_delimiters (test_run_bounded.ArithmeticTests.test_depth_and_quoted_delimiters) ... ok\ntest_hex_encoding (test_run_bounded.ArithmeticTests.test_hex_encoding) ... ok\ntest_pivot_row_swap (test_run_bounded.ArithmeticTests.test_pivot_row_swap) ... ok\ntest_raw_common_factor_allowed (test_run_bounded.ArithmeticTests.test_raw_common_factor_allowed) ... ok\ntest_reject_redundant_angular_factor (test_run_bounded.ArithmeticTests.test_reject_redundant_angular_factor) ... ok\ntest_repeated_and_non_exact_json (test_run_bounded.ArithmeticTests.test_repeated_and_non_exact_json) ... ok\ntest_tau_derivation_and_moment (test_run_bounded.ArithmeticTests.test_tau_derivation_and_moment) ... ok\ntest_underflow (test_run_bounded.ArithmeticTests.test_underflow) ... ok\ntest_univariate_removable_divisor (test_run_bounded.ArithmeticTests.test_univariate_removable_divisor) ... ok\ntest_wrong_principal_radial_row (test_run_bounded.ArithmeticTests.test_wrong_principal_radial_row) ... ok\ntest_bad_phase_sequences (test_run_bounded.CertificateTests.test_bad_phase_sequences) ... ok\ntest_boolean_and_scope_types (test_run_bounded.CertificateTests.test_boolean_and_scope_types) ... ok\ntest_complete_zero_dense (test_run_bounded.CertificateTests.test_complete_zero_dense) ... ok\ntest_corrupted_angular_jet (test_run_bounded.CertificateTests.test_corrupted_angular_jet) ... ok\ntest_corrupted_probe_or_first_index (test_run_bounded.CertificateTests.test_corrupted_probe_or_first_index) ... ok\ntest_false_singularity_and_suffix (test_run_bounded.CertificateTests.test_false_singularity_and_suffix) ... ok\ntest_first_term_pole (test_run_bounded.CertificateTests.test_first_term_pole) ... ok\ntest_regular_nonzero_dense (test_run_bounded.CertificateTests.test_regular_nonzero_dense) ... ok\ntest_singular_gram (test_run_bounded.CertificateTests.test_singular_gram) ... ok\ntest_singular_graph (test_run_bounded.CertificateTests.test_singular_graph) ... ok\ntest_unavailable_evidence (test_run_bounded.CertificateTests.test_unavailable_evidence) ... ok\ntest_aggregate_rss_limit (test_run_bounded.LifecycleTests.test_aggregate_rss_limit) ... ok\ntest_config_has_no_authorization (test_run_bounded.LifecycleTests.test_config_has_no_authorization) ... ok\ntest_expired_replay_and_publication (test_run_bounded.LifecycleTests.test_expired_replay_and_publication) ... ok\ntest_group_needed_cleanup_is_operational (test_run_bounded.LifecycleTests.test_group_needed_cleanup_is_operational) ... ok\ntest_late_dispatch (test_run_bounded.LifecycleTests.test_late_dispatch) ... ok\ntest_log_and_certificate_caps (test_run_bounded.LifecycleTests.test_log_and_certificate_caps) ... ok\ntest_marker_before_acceptance (test_run_bounded.LifecycleTests.test_marker_before_acceptance) ... ok\ntest_marker_failure_suppresses_acceptance (test_run_bounded.LifecycleTests.test_marker_failure_suppresses_acceptance) ... ok\ntest_mocked_one_child_and_empty_group (test_run_bounded.LifecycleTests.test_mocked_one_child_and_empty_group) ... ok\ntest_mocked_valid_snapshot (test_run_bounded.LifecycleTests.test_mocked_valid_snapshot) ... ok\ntest_modified_checkout_config (test_run_bounded.LifecycleTests.test_modified_checkout_config) ... ok\ntest_null_guard_precedes_snapshot_launch_or_runtime (test_run_bounded.LifecycleTests.test_null_guard_precedes_snapshot_launch_or_runtime) ... ok\ntest_relay_refuses_spurious_headline (test_run_bounded.LifecycleTests.test_relay_refuses_spurious_headline) ... ok\ntest_snapshot_rejects_mismatch_and_no_overwrite (test_run_bounded.LifecycleTests.test_snapshot_rejects_mismatch_and_no_overwrite) ... ok\ntest_view_phases_and_fixed_shell_entry (test_run_bounded.LifecycleTests.test_view_phases_and_fixed_shell_entry) ... ok\n\n----------------------------------------------------------------------\nRan 38 tests in 1.743s\n\nOK\n"
+        }
+      ],
+      "count": 38,
+      "passed": true,
+      "static_hygiene": "AST parse, JSON parse, final newline and trailing whitespace passed"
+    },
+    {
+      "utc": "2026-11-28T16:42:31.898297+00:00",
+      "python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+      "sources_sha256": {
+        "run_bounded.py": "fa9300b4c93e1118787e3dd26aaa870101fdae7002b94ae9275674da10e7d2c3",
+        "test_run_bounded.py": "4328cebd7b145680cb7da9af916e4a40d4626577e3a34ed088bd3625c12f8791",
+        "run-config.json": "93b1bbd638edc1ad4837030cdb7c68e49e750b4a73e8e893a00998381f73edc9",
+        "run.sh": "41ad990daf9864296836143723a24b1429017dbe1a861b6b2f88530ebde6ea5a",
+        "view-config.json": "a0a41b7b4edc21b891ca70aaa69284ff2b45d1a287d1024bd8a56d7fff9efb56",
+        "view.xml": "616ee266f0b32bbd221574927c24566c43da9a61b37ca2f342025c9c7edd7786"
+      },
+      "commands": [
+        {
+          "argv": [
+            "sh",
+            "-n",
+            "run.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.009551666909828782,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+            "-B",
+            "-m",
+            "unittest",
+            "-v",
+            "test_run_bounded"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.805285041918978,
+          "stdout": "",
+          "stderr": "test_arithmetic_caps (test_run_bounded.ArithmeticTests.test_arithmetic_caps) ... ok\ntest_bivariate_reconstruction (test_run_bounded.ArithmeticTests.test_bivariate_reconstruction) ... ok\ntest_depth_and_quoted_delimiters (test_run_bounded.ArithmeticTests.test_depth_and_quoted_delimiters) ... ok\ntest_hex_encoding (test_run_bounded.ArithmeticTests.test_hex_encoding) ... ok\ntest_pivot_row_swap (test_run_bounded.ArithmeticTests.test_pivot_row_swap) ... ok\ntest_raw_common_factor_allowed (test_run_bounded.ArithmeticTests.test_raw_common_factor_allowed) ... ok\ntest_reject_redundant_angular_factor (test_run_bounded.ArithmeticTests.test_reject_redundant_angular_factor) ... ok\ntest_repeated_and_non_exact_json (test_run_bounded.ArithmeticTests.test_repeated_and_non_exact_json) ... ok\ntest_tau_derivation_and_moment (test_run_bounded.ArithmeticTests.test_tau_derivation_and_moment) ... ok\ntest_underflow (test_run_bounded.ArithmeticTests.test_underflow) ... ok\ntest_univariate_removable_divisor (test_run_bounded.ArithmeticTests.test_univariate_removable_divisor) ... ok\ntest_wrong_principal_radial_row (test_run_bounded.ArithmeticTests.test_wrong_principal_radial_row) ... ok\ntest_bad_phase_sequences (test_run_bounded.CertificateTests.test_bad_phase_sequences) ... ok\ntest_boolean_and_scope_types (test_run_bounded.CertificateTests.test_boolean_and_scope_types) ... ok\ntest_complete_zero_dense (test_run_bounded.CertificateTests.test_complete_zero_dense) ... ok\ntest_corrupted_angular_jet (test_run_bounded.CertificateTests.test_corrupted_angular_jet) ... ok\ntest_corrupted_probe_or_first_index (test_run_bounded.CertificateTests.test_corrupted_probe_or_first_index) ... ok\ntest_false_singularity_and_suffix (test_run_bounded.CertificateTests.test_false_singularity_and_suffix) ... ok\ntest_first_singular_physical_matrix (test_run_bounded.CertificateTests.test_first_singular_physical_matrix) ... ok\ntest_first_term_pole (test_run_bounded.CertificateTests.test_first_term_pole) ... ok\ntest_reconstruction_precedes_formal_division (test_run_bounded.CertificateTests.test_reconstruction_precedes_formal_division) ... ok\ntest_regular_nonzero_dense (test_run_bounded.CertificateTests.test_regular_nonzero_dense) ... ok\ntest_scalar_guard_after_matrices (test_run_bounded.CertificateTests.test_scalar_guard_after_matrices) ... ok\ntest_singular_gram (test_run_bounded.CertificateTests.test_singular_gram) ... ok\ntest_singular_graph (test_run_bounded.CertificateTests.test_singular_graph) ... ok\ntest_structural_adjoint_defect (test_run_bounded.CertificateTests.test_structural_adjoint_defect) ... ok\ntest_unavailable_evidence (test_run_bounded.CertificateTests.test_unavailable_evidence) ... ok\ntest_aggregate_child_and_supervisor_rss (test_run_bounded.LifecycleTests.test_aggregate_child_and_supervisor_rss) ... ok\ntest_aggregate_rss_limit (test_run_bounded.LifecycleTests.test_aggregate_rss_limit) ... ok\ntest_config_has_no_authorization (test_run_bounded.LifecycleTests.test_config_has_no_authorization) ... ok\ntest_expired_replay_and_publication (test_run_bounded.LifecycleTests.test_expired_replay_and_publication) ... ok\ntest_group_needed_cleanup_is_operational (test_run_bounded.LifecycleTests.test_group_needed_cleanup_is_operational) ... ok\ntest_late_dispatch (test_run_bounded.LifecycleTests.test_late_dispatch) ... ok\ntest_log_and_certificate_caps (test_run_bounded.LifecycleTests.test_log_and_certificate_caps) ... ok\ntest_marker_before_acceptance (test_run_bounded.LifecycleTests.test_marker_before_acceptance) ... ok\ntest_marker_failure_suppresses_acceptance (test_run_bounded.LifecycleTests.test_marker_failure_suppresses_acceptance) ... ok\ntest_mocked_one_child_and_empty_group (test_run_bounded.LifecycleTests.test_mocked_one_child_and_empty_group) ... ok\ntest_mocked_valid_snapshot (test_run_bounded.LifecycleTests.test_mocked_valid_snapshot) ... ok\ntest_modified_checkout_config (test_run_bounded.LifecycleTests.test_modified_checkout_config) ... ok\ntest_null_guard_precedes_snapshot_launch_or_runtime (test_run_bounded.LifecycleTests.test_null_guard_precedes_snapshot_launch_or_runtime) ... ok\ntest_relay_refuses_spurious_headline (test_run_bounded.LifecycleTests.test_relay_refuses_spurious_headline) ... ok\ntest_snapshot_rejects_mismatch_and_no_overwrite (test_run_bounded.LifecycleTests.test_snapshot_rejects_mismatch_and_no_overwrite) ... ok\ntest_unknown_initial_probe_still_cleans (test_run_bounded.LifecycleTests.test_unknown_initial_probe_still_cleans) ... ok\ntest_view_phases_and_fixed_shell_entry (test_run_bounded.LifecycleTests.test_view_phases_and_fixed_shell_entry) ... ok\n\n----------------------------------------------------------------------\nRan 44 tests in 1.669s\n\nOK\n"
+        }
+      ],
+      "count": 44,
+      "passed": true,
+      "static_hygiene": "AST parse, JSON parse, final newline and trailing whitespace passed"
+    }
+  ],
+  "runner_sources_sha256": {
+    "run_bounded.py": "fa9300b4c93e1118787e3dd26aaa870101fdae7002b94ae9275674da10e7d2c3",
+    "test_run_bounded.py": "4328cebd7b145680cb7da9af916e4a40d4626577e3a34ed088bd3625c12f8791",
+    "run-config.json": "93b1bbd638edc1ad4837030cdb7c68e49e750b4a73e8e893a00998381f73edc9",
+    "run.sh": "41ad990daf9864296836143723a24b1429017dbe1a861b6b2f88530ebde6ea5a",
+    "view-config.json": "a0a41b7b4edc21b891ca70aaa69284ff2b45d1a287d1024bd8a56d7fff9efb56",
+    "view.xml": "616ee266f0b32bbd221574927c24566c43da9a61b37ca2f342025c9c7edd7786"
+  },
+  "source_pins_verified": {
+    "shift_helper": {
+      "path": "verification/oblate_shift_complement_20261128/check_shift_complement.py",
+      "commit": "fbd43c264d2c7dad7acd1b5335e7305c990ee0ea",
+      "sha256": "d81ad66f224bec9d2301c749c9c2041f72664c159a89e4fb663b87e06caba4c3"
+    },
+    "odd_helper": {
+      "path": "verification/oblate_odd_lapse_sign_20261128/check_odd_lapse.py",
+      "commit": "fbd43c264d2c7dad7acd1b5335e7305c990ee0ea",
+      "sha256": "ae6e806cfce2aaf0811b85b14929c3886f1cd74f752deface86c4fce0b9ed31f"
+    },
+    "second_helper": {
+      "path": "verification/oblate_compact_second_condition_20261128/check_second_condition.py",
+      "commit": "fbd43c264d2c7dad7acd1b5335e7305c990ee0ea",
+      "sha256": "bd04c86ef5645a8d421506111a1511c110bb59b2834224a49bb6ca8b4f84a4d9"
+    },
+    "graph_method": {
+      "path": "reports/oblate-compact-graph-identity-preparation-2026-11-28/README.md",
+      "commit": "fbd43c264d2c7dad7acd1b5335e7305c990ee0ea",
+      "sha256": "160e75c0db4bedd15d63507faed4022ecb7909afc29d7120d8b2a7cbf38c111b"
+    },
+    "local_projection": {
+      "path": "reports/oblate-local-constraint-projection-2026-11-28/README.md",
+      "commit": "fbd43c264d2c7dad7acd1b5335e7305c990ee0ea",
+      "sha256": "6625bda7f897730a1f7c39ca413105e460ba69a758d83acdcc99d7a563d2fd98"
+    },
+    "compact_source": {
+      "path": "reports/oblate-compact-source-compatibility-preparation-2026-11-28/README.md",
+      "commit": "fbd43c264d2c7dad7acd1b5335e7305c990ee0ea",
+      "sha256": "fe77943ac631124597fb53776e47f969d36a05f57d2f79c1255196e8c8d098e0"
+    },
+    "second_method": {
+      "path": "reports/oblate-compact-second-condition-preparation-2026-11-28/README.md",
+      "commit": "fbd43c264d2c7dad7acd1b5335e7305c990ee0ea",
+      "sha256": "f8ba2ea5b8b37d79b5fb04ce866cc852652cf9939ecc7adf5d05306e1b6bd2bf"
+    },
+    "second_pass": {
+      "path": "reports/oblate-compact-second-condition-pass-2026-11-28/README.md",
+      "commit": "fbd43c264d2c7dad7acd1b5335e7305c990ee0ea",
+      "sha256": "81cce6c95cb052b5ab5b40b6f32151c20ef8913f3ce9b2c3667b45c90fdd741c"
+    },
+    "shift_method": {
+      "path": "reports/oblate-shift-complement-preparation-2026-11-28/README.md",
+      "commit": "fbd43c264d2c7dad7acd1b5335e7305c990ee0ea",
+      "sha256": "82db1d4721dadfdffeea15ea8e0177d0a484963c23aa5ae685e734a09173f8b2"
+    },
+    "shift_pass": {
+      "path": "reports/oblate-shift-complement-pass-2026-11-28/README.md",
+      "commit": "fbd43c264d2c7dad7acd1b5335e7305c990ee0ea",
+      "sha256": "870463e76de3fff5b9833582d73cad1d17b51c2bad716028484df1494d366d44"
+    },
+    "odd_pass": {
+      "path": "reports/oblate-odd-lapse-sign-pass-2026-11-28/README.md",
+      "commit": "fbd43c264d2c7dad7acd1b5335e7305c990ee0ea",
+      "sha256": "a45ba434e17e275a0dfd97cc8cbefd5219b6665b7ccecf7d9a613a61333a4769"
+    }
+  },
+  "scientific_invocations": 0,
+  "scientific_module_imports": 0,
+  "tracked_runs": 0
+}
