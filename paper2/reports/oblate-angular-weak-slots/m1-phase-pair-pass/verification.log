@@ -1,0 +1,712 @@
+::orx:: {"phase": "setup", "step": 0, "of": 1, "unit": "environment"}
+EXECUTION {"started_utc": "2026-11-28T13:15:48.486079+00:00", "approval_message": "msg_908bb84e", "approval_chat_id": "chat_e153f02b-3354-4b06-b0bb-9425b37b9f7f", "approval_quote": "you dont need to ask me for approval till 10am", "approval_basis": "standing_until_local_deadline", "standing_window_message": "msg_908bb84e", "standing_window_quote": "you dont need to ask me for approval till 10am", "approval_timezone": "America/New_York", "approval_end_utc": "2026-11-28T15:00:00+00:00", "wall_budget_seconds": 300, "sampled_group_rss_budget_bytes": 2147483648, "memory_budget_is_hard_limit": false, "command": ["/Users/ricfulop/.local/bin/uv", "run", "--isolated", "--no-project", "--python", "3.12", "--with", "numpy==2.3.5", "--with", "sympy==1.14.0", "python", "-u", "/Users/ricfulop/.local/share/openresearch/local-runs/35dbcde3-458c-4104-a278-03f4232110ac/repo/paper2/verification/oblate_quadratic_preparation/export_angular_weak_slots.py", "--output-dir", "/Users/ricfulop/.local/share/openresearch/local-runs/35dbcde3-458c-4104-a278-03f4232110ac/repo/paper2/reports/oblate-angular-weak-slots/m1-half-root-phase-pair-runtime", "--mode", "m1-half-root-phase-pair-probe"], "cwd": "/Users/ricfulop/.local/share/openresearch/local-runs/35dbcde3-458c-4104-a278-03f4232110ac/repo/paper2", "source_sha256": {"export_angular_weak_slots.py": "14a8c8b3b0c6e61e2de9e71058193b9a17d4453e19a9e6765f3ae25a6069b55c", "chart_component_compaction.py": "d2fb8d607ce75fd7185219fa1841e898dd27b4737eb494f26b14f78e0c19dbb1", "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148", "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08", "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501", "supervise_weak_validation.py": "cb10ed25bf04ea6da3897765bd930efca8a8fcd3438a8b792a4e42356a4487bf", "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b"}, "source_commit": "acdc32f9e912c8c03e1ae3959b3bb0a646950116", "run_id": "35dbcde3-458c-4104-a278-03f4232110ac", "supervisor_python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]", "source_equations_changed_by_supervisor": false, "status": "prepared_to_launch", "checker_mode": "m1-half-root-phase-pair-probe"}
+::orx:: {"mode": "m1-half-root-phase-pair-probe", "of": 1, "phase": "setup", "plan": [{"of": 1, "phase": "setup", "unit": "environment"}, {"of": 3, "phase": "controls", "unit": "batches"}, {"of": 4, "phase": "realfield", "unit": "block/family pairs"}, {"of": 1, "phase": "export", "unit": "checker result"}], "step": 1, "unit": "environment"}
+::orx:: {"m": {"completed_control_batches": 0}, "of": 3, "phase": "controls", "step": 0, "unit": "batches"}
+SUBSTAGE legendre_norms start {"elapsed_seconds": null}
+SUBSTAGE legendre_norms done {"elapsed_seconds": 0.5421876250766218}
+::orx:: {"m": {"completed_control_batches": 1}, "of": 3, "phase": "controls", "step": 1, "unit": "batches"}
+SUBSTAGE round_weak_anchor start {"elapsed_seconds": null}
+SUBSTAGE round_weak_anchor done {"elapsed_seconds": 0.0327394581399858}
+::orx:: {"m": {"completed_control_batches": 2}, "of": 3, "phase": "controls", "step": 2, "unit": "batches"}
+SUBSTAGE manufactured_realification start {"elapsed_seconds": null}
+SUBSTAGE manufactured_realification done {"elapsed_seconds": 0.0003551251720637083}
+::orx:: {"m": {"completed_control_batches": 3}, "of": 3, "phase": "controls", "step": 3, "unit": "batches"}
+::orx:: {"m": {"completed_realfield_family_pairs": 0, "max_scaled_refinement_error": 0.0, "pointwise_identity_count": 0}, "of": 4, "phase": "realfield", "step": 0, "unit": "block/family pairs"}
+SUBSTAGE build_per_column_profiles start {"elapsed_seconds": null, "lf": 0, "m": 1, "rf": 0}
+SUBSTAGE build_per_column_profiles done {"elapsed_seconds": 0.42116033285856247, "lf": 0, "m": 1, "rf": 0}
+SUBSTAGE build_dense_profiles start {"elapsed_seconds": null, "lf": 0, "m": 1, "rf": 0}
+SUBSTAGE build_dense_profiles done {"elapsed_seconds": 0.20242624985985458, "lf": 0, "m": 1, "rf": 0}
+SUBSTAGE compact_half_root_phase_pair start {"elapsed_seconds": null, "m": 1}
+SUBSTAGE compact_half_root_profile_jets start {"elapsed_seconds": null, "jets": 10, "side": "left"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 0, "side": "left"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.1064827919472009, "index": 0, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 0, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.09727987484075129, "index": 0, "side": "left"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 1, "side": "left"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.13618566608056426, "index": 1, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 1, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.11056395899504423, "index": 1, "side": "left"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 2, "side": "left"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.23025983409024775, "index": 2, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 2, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.12263854197226465, "index": 2, "side": "left"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 3, "side": "left"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.2066760421730578, "index": 3, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 3, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.10689558298327029, "index": 3, "side": "left"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 4, "side": "left"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.08179974998347461, "index": 4, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 4, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.08939937502145767, "index": 4, "side": "left"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 5, "side": "left"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.13622545800171793, "index": 5, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 5, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.11434645811095834, "index": 5, "side": "left"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 6, "side": "left"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.28072104090824723, "index": 6, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 6, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.14695775019936264, "index": 6, "side": "left"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 7, "side": "left"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.30927208391949534, "index": 7, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 7, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.14379383390769362, "index": 7, "side": "left"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 8, "side": "left"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.5329717078711838, "index": 8, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 8, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.37655525002628565, "index": 8, "side": "left"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 9, "side": "left"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.5151894581504166, "index": 9, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 9, "side": "left"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.2993039581924677, "index": 9, "side": "left"}
+SUBSTAGE compact_half_root_profile_jets done {"elapsed_seconds": 4.147207249887288, "equality_checks": 430, "jets": 10, "side": "left"}
+SUBSTAGE compact_half_root_profile_jets start {"elapsed_seconds": null, "jets": 10, "side": "right"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 0, "side": "right"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.09443795797415078, "index": 0, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 0, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.09612050000578165, "index": 0, "side": "right"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 1, "side": "right"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.13906045886687934, "index": 1, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 1, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.12250024988316, "index": 1, "side": "right"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 2, "side": "right"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.24897258379496634, "index": 2, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 2, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.1290825419127941, "index": 2, "side": "right"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 3, "side": "right"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.23949583410285413, "index": 3, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 3, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.12303408305160701, "index": 3, "side": "right"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 4, "side": "right"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.11822487507015467, "index": 4, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 4, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.12385629117488861, "index": 4, "side": "right"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 5, "side": "right"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.19270933303050697, "index": 5, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 5, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.18328520888462663, "index": 5, "side": "right"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 6, "side": "right"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.44200333300977945, "index": 6, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 6, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.25042833387851715, "index": 6, "side": "right"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 7, "side": "right"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.5332289580255747, "index": 7, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 7, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.2066098339855671, "index": 7, "side": "right"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 8, "side": "right"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.52083700010553, "index": 8, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 8, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.32586279208771884, "index": 8, "side": "right"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 9, "side": "right"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 0.5081229999195784, "index": 9, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 9, "side": "right"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 0.30071804113686085, "index": 9, "side": "right"}
+SUBSTAGE compact_half_root_profile_jets done {"elapsed_seconds": 4.903106874786317, "equality_checks": 430, "jets": 10, "side": "right"}
+SUBSTAGE compact_half_root_lapse_profiles start {"elapsed_seconds": null, "profiles": 2, "side": "lapse"}
+SUBSTAGE compact_half_root_lapse_profile start {"elapsed_seconds": null, "index": 0, "side": "lapse"}
+SUBSTAGE compact_half_root_lapse_profile done {"elapsed_seconds": 0.028997999848797917, "index": 0, "side": "lapse"}
+SUBSTAGE compact_half_root_lapse_profile start {"elapsed_seconds": null, "index": 1, "side": "lapse"}
+SUBSTAGE compact_half_root_lapse_profile done {"elapsed_seconds": 0.004781166790053248, "index": 1, "side": "lapse"}
+SUBSTAGE compact_half_root_lapse_profiles done {"elapsed_seconds": 0.03846795787103474, "equality_checks": 4, "profiles": 2, "side": "lapse"}
+SUBSTAGE compact_half_root_profile_jets start {"elapsed_seconds": null, "jets": 1, "side": "dense_left"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 0, "side": "dense_left"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 2.25816045794636, "index": 0, "side": "dense_left"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 0, "side": "dense_left"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 1.2438071670476347, "index": 0, "side": "dense_left"}
+SUBSTAGE compact_half_root_profile_jets done {"elapsed_seconds": 3.50213066698052, "equality_checks": 43, "jets": 1, "side": "dense_left"}
+SUBSTAGE compact_half_root_profile_jets start {"elapsed_seconds": null, "jets": 1, "side": "dense_right"}
+SUBSTAGE compact_half_root_jet start {"elapsed_seconds": null, "index": 0, "side": "dense_right"}
+SUBSTAGE compact_half_root_jet done {"elapsed_seconds": 2.964817041065544, "index": 0, "side": "dense_right"}
+SUBSTAGE compact_half_root_jet_equality start {"elapsed_seconds": null, "index": 0, "side": "dense_right"}
+SUBSTAGE compact_half_root_jet_equality done {"elapsed_seconds": 1.835685124853626, "index": 0, "side": "dense_right"}
+SUBSTAGE compact_half_root_profile_jets done {"elapsed_seconds": 4.80073079187423, "equality_checks": 43, "jets": 1, "side": "dense_right"}
+SUBSTAGE compact_half_root_lapse_profiles start {"elapsed_seconds": null, "profiles": 1, "side": "dense_lapse"}
+SUBSTAGE compact_half_root_lapse_profile start {"elapsed_seconds": null, "index": 0, "side": "dense_lapse"}
+SUBSTAGE compact_half_root_lapse_profile done {"elapsed_seconds": 0.011499583022668958, "index": 0, "side": "dense_lapse"}
+SUBSTAGE compact_half_root_lapse_profiles done {"elapsed_seconds": 0.017757249996066093, "equality_checks": 2, "profiles": 1, "side": "dense_lapse"}
+SUBSTAGE compact_half_root_phase_pair done {"dense_equality_checks": 88, "elapsed_seconds": 17.40972908399999, "per_column_equality_checks": 864}
+SUBSTAGE rationalize_half_root_dense_phase_pair start {"elapsed_seconds": null, "m": 1}
+SUBSTAGE rationalize_half_root_dense_jets start {"elapsed_seconds": null, "jets": 1, "side": "dense_left"}
+SUBSTAGE rationalize_half_root_dense_jet start {"elapsed_seconds": null, "index": 0, "side": "dense_left"}
+SUBSTAGE rationalize_half_root_dense_jet done {"elapsed_seconds": 3.2228825828060508, "index": 0, "side": "dense_left"}
+SUBSTAGE rationalize_half_root_dense_jet_equality start {"elapsed_seconds": null, "index": 0, "side": "dense_left"}
+SUBSTAGE rationalize_half_root_dense_jet_equality done {"elapsed_seconds": 0.3032116671092808, "index": 0, "side": "dense_left"}
+SUBSTAGE rationalize_half_root_dense_jets done {"elapsed_seconds": 3.5263038331177086, "equality_checks": 43, "jets": 1, "side": "dense_left"}
+SUBSTAGE rationalize_half_root_dense_jets start {"elapsed_seconds": null, "jets": 1, "side": "dense_right"}
+SUBSTAGE rationalize_half_root_dense_jet start {"elapsed_seconds": null, "index": 0, "side": "dense_right"}
+SUBSTAGE rationalize_half_root_dense_jet done {"elapsed_seconds": 4.527577791828662, "index": 0, "side": "dense_right"}
+SUBSTAGE rationalize_half_root_dense_jet_equality start {"elapsed_seconds": null, "index": 0, "side": "dense_right"}
+SUBSTAGE rationalize_half_root_dense_jet_equality done {"elapsed_seconds": 0.4644518750719726, "index": 0, "side": "dense_right"}
+SUBSTAGE rationalize_half_root_dense_jets done {"elapsed_seconds": 4.994580625090748, "equality_checks": 43, "jets": 1, "side": "dense_right"}
+SUBSTAGE rationalize_half_root_dense_lapse start {"elapsed_seconds": null, "profiles": 1}
+SUBSTAGE rationalize_half_root_dense_lapse_profile start {"elapsed_seconds": null, "index": 0}
+SUBSTAGE rationalize_half_root_dense_lapse_profile done {"elapsed_seconds": 0.01386550022289157, "index": 0}
+SUBSTAGE rationalize_half_root_dense_lapse done {"elapsed_seconds": 0.01610354194417596, "equality_checks": 2, "profiles": 1}
+SUBSTAGE rationalize_half_root_dense_phase_pair done {"dense_rationalization_checks": 88, "elapsed_seconds": 8.537187875015661, "method": "QQ(I)(x) coefficients over real QQ[x] denominators"}
+SUBSTAGE realfield_block_family start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0}
+SUBSTAGE complex_pair_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "terms": 100}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 0}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.16127191693522036, "lf": 0, "rf": 0, "term_index": 0}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 1}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.19575937488116324, "lf": 0, "rf": 0, "term_index": 1}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 2}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.14861745783127844, "lf": 0, "rf": 0, "term_index": 2}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 3}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.11291758413426578, "lf": 0, "rf": 0, "term_index": 3}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 4}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.1706875420641154, "lf": 0, "rf": 0, "term_index": 4}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 5}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.20920808287337422, "lf": 0, "rf": 0, "term_index": 5}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 6}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.14851104095578194, "lf": 0, "rf": 0, "term_index": 6}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 7}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.15703716687858105, "lf": 0, "rf": 0, "term_index": 7}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 8}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.1965438339393586, "lf": 0, "rf": 0, "term_index": 8}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 9}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.2059908751398325, "lf": 0, "rf": 0, "term_index": 9}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 10}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.1961924999486655, "lf": 0, "rf": 0, "term_index": 10}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 11}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.5210622500162572, "lf": 0, "rf": 0, "term_index": 11}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 12}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.33238074998371303, "lf": 0, "rf": 0, "term_index": 12}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 13}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.2593055828474462, "lf": 0, "rf": 0, "term_index": 13}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 14}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.19329329184256494, "lf": 0, "rf": 0, "term_index": 14}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 15}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.5296826669946313, "lf": 0, "rf": 0, "term_index": 15}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 16}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.3109678749460727, "lf": 0, "rf": 0, "term_index": 16}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 17}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.30469666700810194, "lf": 0, "rf": 0, "term_index": 17}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 18}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.7238022920209914, "lf": 0, "rf": 0, "term_index": 18}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 19}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.7194679998792708, "lf": 0, "rf": 0, "term_index": 19}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 20}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.14452349999919534, "lf": 0, "rf": 0, "term_index": 20}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 21}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.28373820800334215, "lf": 0, "rf": 0, "term_index": 21}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 22}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.4205237498972565, "lf": 0, "rf": 0, "term_index": 22}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 23}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.33912483300082386, "lf": 0, "rf": 0, "term_index": 23}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 24}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.1863235840573907, "lf": 0, "rf": 0, "term_index": 24}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 25}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.3379000418353826, "lf": 0, "rf": 0, "term_index": 25}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 26}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.44680183310993016, "lf": 0, "rf": 0, "term_index": 26}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 27}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.45856674993410707, "lf": 0, "rf": 0, "term_index": 27}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 28}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.3420304998289794, "lf": 0, "rf": 0, "term_index": 28}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 29}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.33003008319064975, "lf": 0, "rf": 0, "term_index": 29}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 30}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.10041433293372393, "lf": 0, "rf": 0, "term_index": 30}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 31}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.25052654184401035, "lf": 0, "rf": 0, "term_index": 31}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 32}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.39103820780292153, "lf": 0, "rf": 0, "term_index": 32}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 33}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.3188570828642696, "lf": 0, "rf": 0, "term_index": 33}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 34}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.10741512500680983, "lf": 0, "rf": 0, "term_index": 34}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 35}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.2535017910413444, "lf": 0, "rf": 0, "term_index": 35}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 36}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.38349633291363716, "lf": 0, "rf": 0, "term_index": 36}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 37}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.32752170809544623, "lf": 0, "rf": 0, "term_index": 37}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 38}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.2852710001170635, "lf": 0, "rf": 0, "term_index": 38}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 39}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.2998404160607606, "lf": 0, "rf": 0, "term_index": 39}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 40}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.1704242918640375, "lf": 0, "rf": 0, "term_index": 40}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 41}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.22647416591644287, "lf": 0, "rf": 0, "term_index": 41}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 42}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.13426041696220636, "lf": 0, "rf": 0, "term_index": 42}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 43}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.09400275000371039, "lf": 0, "rf": 0, "term_index": 43}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 44}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.1781286250334233, "lf": 0, "rf": 0, "term_index": 44}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 45}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.3653337908908725, "lf": 0, "rf": 0, "term_index": 45}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 46}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.15550791611894965, "lf": 0, "rf": 0, "term_index": 46}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 47}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.14746950007975101, "lf": 0, "rf": 0, "term_index": 47}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 48}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.2335730828344822, "lf": 0, "rf": 0, "term_index": 48}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 49}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.19126474997028708, "lf": 0, "rf": 0, "term_index": 49}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 50}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.1918190831784159, "lf": 0, "rf": 0, "term_index": 50}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 51}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.5149490421172231, "lf": 0, "rf": 0, "term_index": 51}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 52}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.30565254110842943, "lf": 0, "rf": 0, "term_index": 52}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 53}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.23937658313661814, "lf": 0, "rf": 0, "term_index": 53}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 54}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.18269458296708763, "lf": 0, "rf": 0, "term_index": 54}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 55}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.503226000117138, "lf": 0, "rf": 0, "term_index": 55}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 56}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.3043589589651674, "lf": 0, "rf": 0, "term_index": 56}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 57}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.39422300015576184, "lf": 0, "rf": 0, "term_index": 57}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 58}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.6871606670320034, "lf": 0, "rf": 0, "term_index": 58}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 59}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.6459253330249339, "lf": 0, "rf": 0, "term_index": 59}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 60}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.16270900005474687, "lf": 0, "rf": 0, "term_index": 60}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 61}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.3317972500808537, "lf": 0, "rf": 0, "term_index": 61}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 62}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.46086458303034306, "lf": 0, "rf": 0, "term_index": 62}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 63}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.39089883398264647, "lf": 0, "rf": 0, "term_index": 63}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 64}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.16247362503781915, "lf": 0, "rf": 0, "term_index": 64}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 65}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.34315650002099574, "lf": 0, "rf": 0, "term_index": 65}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 66}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.4554729589726776, "lf": 0, "rf": 0, "term_index": 66}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 67}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.47929283301346004, "lf": 0, "rf": 0, "term_index": 67}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 68}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.42284354101866484, "lf": 0, "rf": 0, "term_index": 68}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 69}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.31893483409658074, "lf": 0, "rf": 0, "term_index": 69}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 70}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.153522124979645, "lf": 0, "rf": 0, "term_index": 70}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 71}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.3002871659118682, "lf": 0, "rf": 0, "term_index": 71}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 72}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.4305248751770705, "lf": 0, "rf": 0, "term_index": 72}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 73}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.3066454578656703, "lf": 0, "rf": 0, "term_index": 73}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 74}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.16790783288888633, "lf": 0, "rf": 0, "term_index": 74}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 75}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.3164271251298487, "lf": 0, "rf": 0, "term_index": 75}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 76}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.49446158297359943, "lf": 0, "rf": 0, "term_index": 76}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 77}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.4411170838866383, "lf": 0, "rf": 0, "term_index": 77}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 78}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.35207220795564353, "lf": 0, "rf": 0, "term_index": 78}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 79}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.323330958141014, "lf": 0, "rf": 0, "term_index": 79}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 80}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.1870180838741362, "lf": 0, "rf": 0, "term_index": 80}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 81}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.684922541026026, "lf": 0, "rf": 0, "term_index": 81}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 82}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.3524797910358757, "lf": 0, "rf": 0, "term_index": 82}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 83}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.27473825006745756, "lf": 0, "rf": 0, "term_index": 83}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 84}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.19118079193867743, "lf": 0, "rf": 0, "term_index": 84}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 85}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.7030109579209238, "lf": 0, "rf": 0, "term_index": 85}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 86}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.3485716669820249, "lf": 0, "rf": 0, "term_index": 86}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 87}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.36158687504939735, "lf": 0, "rf": 0, "term_index": 87}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 88}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 1.0828616248909384, "lf": 0, "rf": 0, "term_index": 88}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 89}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 1.0518099588807672, "lf": 0, "rf": 0, "term_index": 89}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 90}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.19264875003136694, "lf": 0, "rf": 0, "term_index": 90}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 91}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.7071760830003768, "lf": 0, "rf": 0, "term_index": 91}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 92}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.33616474992595613, "lf": 0, "rf": 0, "term_index": 92}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 93}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.24645070801489055, "lf": 0, "rf": 0, "term_index": 93}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 94}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.1845987499691546, "lf": 0, "rf": 0, "term_index": 94}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 95}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.7587100001983345, "lf": 0, "rf": 0, "term_index": 95}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 96}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.33421729202382267, "lf": 0, "rf": 0, "term_index": 96}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 97}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.30844166688621044, "lf": 0, "rf": 0, "term_index": 97}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 98}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 1.0623949998989701, "lf": 0, "rf": 0, "term_index": 98}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 99}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_density", "elapsed_seconds": 0.9427210411522537, "lf": 0, "rf": 0, "term_index": 99}
+SUBSTAGE complex_pair_normalize done {"block": "potential_density", "elapsed_seconds": 35.05888816714287, "lf": 0, "rf": 0, "terms": 100}
+SUBSTAGE realfield_channel start {"block": "potential_density", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize start {"block": "potential_density", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize done {"block": "potential_density", "elapsed_seconds": 7.516759499907494, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel done {"block": "potential_density", "elapsed_seconds": 7.722499167080969, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel start {"block": "potential_density", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize start {"block": "potential_density", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize done {"block": "potential_density", "elapsed_seconds": 5.586615749867633, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel done {"block": "potential_density", "elapsed_seconds": 5.922496374929324, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel start {"block": "potential_density", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize start {"block": "potential_density", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize done {"block": "potential_density", "elapsed_seconds": 5.321304624900222, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel done {"block": "potential_density", "elapsed_seconds": 5.465989499818534, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel start {"block": "potential_density", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize start {"block": "potential_density", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize done {"block": "potential_density", "elapsed_seconds": 2.3612685420084745, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel done {"block": "potential_density", "elapsed_seconds": 2.423708542017266, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+::orx:: {"m": {"completed_realfield_family_pairs": 1, "max_scaled_refinement_error": 2.267042543959872e-13, "pointwise_identity_count": 4}, "of": 4, "phase": "realfield", "step": 1, "unit": "block/family pairs"}
+SUBSTAGE realfield_block_family done {"block": "potential_density", "completed": 1, "elapsed_seconds": 57.05026995902881, "lf": 0, "rf": 0}
+SUBSTAGE realfield_block_family start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0}
+SUBSTAGE complex_pair_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "terms": 100}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 0}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.027658083010464907, "lf": 0, "rf": 0, "term_index": 0}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 1}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.019904667045921087, "lf": 0, "rf": 0, "term_index": 1}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 2}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.015209833858534694, "lf": 0, "rf": 0, "term_index": 2}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 3}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.012178333941847086, "lf": 0, "rf": 0, "term_index": 3}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 4}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.02581862499937415, "lf": 0, "rf": 0, "term_index": 4}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 5}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.022130291908979416, "lf": 0, "rf": 0, "term_index": 5}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 6}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.013673749985173345, "lf": 0, "rf": 0, "term_index": 6}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 7}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.013368541840463877, "lf": 0, "rf": 0, "term_index": 7}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 8}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.01995999994687736, "lf": 0, "rf": 0, "term_index": 8}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 9}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.02313945791684091, "lf": 0, "rf": 0, "term_index": 9}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 10}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.012612750055268407, "lf": 0, "rf": 0, "term_index": 10}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 11}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.06298070796765387, "lf": 0, "rf": 0, "term_index": 11}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 12}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.026999790919944644, "lf": 0, "rf": 0, "term_index": 12}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 13}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.023429749999195337, "lf": 0, "rf": 0, "term_index": 13}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 14}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.013213541824370623, "lf": 0, "rf": 0, "term_index": 14}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 15}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.0642936669755727, "lf": 0, "rf": 0, "term_index": 15}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 16}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.028696333058178425, "lf": 0, "rf": 0, "term_index": 16}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 17}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.027445916086435318, "lf": 0, "rf": 0, "term_index": 17}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 18}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.07240791688673198, "lf": 0, "rf": 0, "term_index": 18}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 19}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.06834725011140108, "lf": 0, "rf": 0, "term_index": 19}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 20}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.04087508306838572, "lf": 0, "rf": 0, "term_index": 20}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 21}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.09023158391937613, "lf": 0, "rf": 0, "term_index": 21}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 22}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.04727420909330249, "lf": 0, "rf": 0, "term_index": 22}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 23}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.05222725006751716, "lf": 0, "rf": 0, "term_index": 23}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 24}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.040264165960252285, "lf": 0, "rf": 0, "term_index": 24}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 25}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.08658424997702241, "lf": 0, "rf": 0, "term_index": 25}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 26}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.047525000059977174, "lf": 0, "rf": 0, "term_index": 26}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 27}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.05506104207597673, "lf": 0, "rf": 0, "term_index": 27}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 28}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.10889041679911315, "lf": 0, "rf": 0, "term_index": 28}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 29}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.10757008311338723, "lf": 0, "rf": 0, "term_index": 29}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 30}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.04444408300332725, "lf": 0, "rf": 0, "term_index": 30}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 31}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.08639954193495214, "lf": 0, "rf": 0, "term_index": 31}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 32}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.04890733282081783, "lf": 0, "rf": 0, "term_index": 32}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 33}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.044301124988123775, "lf": 0, "rf": 0, "term_index": 33}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 34}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.044030374847352505, "lf": 0, "rf": 0, "term_index": 34}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 35}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.09577787504531443, "lf": 0, "rf": 0, "term_index": 35}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 36}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.05019924999214709, "lf": 0, "rf": 0, "term_index": 36}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 37}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.0499317089561373, "lf": 0, "rf": 0, "term_index": 37}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 38}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.20543112489394844, "lf": 0, "rf": 0, "term_index": 38}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 39}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.09402362490072846, "lf": 0, "rf": 0, "term_index": 39}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 40}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.02998220780864358, "lf": 0, "rf": 0, "term_index": 40}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 41}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.020899916999042034, "lf": 0, "rf": 0, "term_index": 41}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 42}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.015161332907155156, "lf": 0, "rf": 0, "term_index": 42}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 43}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.005074542015790939, "lf": 0, "rf": 0, "term_index": 43}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 44}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.025712207891047, "lf": 0, "rf": 0, "term_index": 44}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 45}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.022107041906565428, "lf": 0, "rf": 0, "term_index": 45}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 46}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.01343579194508493, "lf": 0, "rf": 0, "term_index": 46}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 47}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.012957749888300896, "lf": 0, "rf": 0, "term_index": 47}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 48}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.020089833065867424, "lf": 0, "rf": 0, "term_index": 48}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 49}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.028017542092129588, "lf": 0, "rf": 0, "term_index": 49}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 50}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.01308641699142754, "lf": 0, "rf": 0, "term_index": 50}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 51}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.06607395899482071, "lf": 0, "rf": 0, "term_index": 51}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 52}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.027062791166827083, "lf": 0, "rf": 0, "term_index": 52}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 53}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.024175290949642658, "lf": 0, "rf": 0, "term_index": 53}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 54}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.013345082988962531, "lf": 0, "rf": 0, "term_index": 54}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 55}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.06275845784693956, "lf": 0, "rf": 0, "term_index": 55}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 56}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.026024416089057922, "lf": 0, "rf": 0, "term_index": 56}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 57}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.022743457928299904, "lf": 0, "rf": 0, "term_index": 57}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 58}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.060399957932531834, "lf": 0, "rf": 0, "term_index": 58}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 59}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.06621866696514189, "lf": 0, "rf": 0, "term_index": 59}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 60}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.04557295795530081, "lf": 0, "rf": 0, "term_index": 60}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 61}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.09524341719225049, "lf": 0, "rf": 0, "term_index": 61}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 62}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.054057084023952484, "lf": 0, "rf": 0, "term_index": 62}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 63}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.05379325011745095, "lf": 0, "rf": 0, "term_index": 63}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 64}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.046016416978091, "lf": 0, "rf": 0, "term_index": 64}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 65}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.10011983383446932, "lf": 0, "rf": 0, "term_index": 65}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 66}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.05423279106616974, "lf": 0, "rf": 0, "term_index": 66}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 67}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.0589407910592854, "lf": 0, "rf": 0, "term_index": 67}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 68}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.11316958395764232, "lf": 0, "rf": 0, "term_index": 68}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 69}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.10821095807477832, "lf": 0, "rf": 0, "term_index": 69}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 70}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.0466286251321435, "lf": 0, "rf": 0, "term_index": 70}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 71}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.09711412503384054, "lf": 0, "rf": 0, "term_index": 71}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 72}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.05302637512795627, "lf": 0, "rf": 0, "term_index": 72}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 73}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.045521333115175366, "lf": 0, "rf": 0, "term_index": 73}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 74}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.04583600000478327, "lf": 0, "rf": 0, "term_index": 74}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 75}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.11243779095821083, "lf": 0, "rf": 0, "term_index": 75}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 76}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.05882629193365574, "lf": 0, "rf": 0, "term_index": 76}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 77}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.055807042168453336, "lf": 0, "rf": 0, "term_index": 77}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 78}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.13222587504424155, "lf": 0, "rf": 0, "term_index": 78}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 79}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.11957024992443621, "lf": 0, "rf": 0, "term_index": 79}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 80}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.014185457956045866, "lf": 0, "rf": 0, "term_index": 80}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 81}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.06984845804981887, "lf": 0, "rf": 0, "term_index": 81}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 82}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.031006624922156334, "lf": 0, "rf": 0, "term_index": 82}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 83}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.028079999843612313, "lf": 0, "rf": 0, "term_index": 83}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 84}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.013282791944220662, "lf": 0, "rf": 0, "term_index": 84}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 85}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.0639672081451863, "lf": 0, "rf": 0, "term_index": 85}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 86}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.031282000010833144, "lf": 0, "rf": 0, "term_index": 86}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 87}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.032378041883930564, "lf": 0, "rf": 0, "term_index": 87}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 88}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.08304962492547929, "lf": 0, "rf": 0, "term_index": 88}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 89}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.08694904204457998, "lf": 0, "rf": 0, "term_index": 89}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 90}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.014156999997794628, "lf": 0, "rf": 0, "term_index": 90}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 91}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.06754391710273921, "lf": 0, "rf": 0, "term_index": 91}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 92}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.0345511669293046, "lf": 0, "rf": 0, "term_index": 92}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 93}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.023724291939288378, "lf": 0, "rf": 0, "term_index": 93}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 94}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.014838333940133452, "lf": 0, "rf": 0, "term_index": 94}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 95}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.07056833291426301, "lf": 0, "rf": 0, "term_index": 95}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 96}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.03259262512437999, "lf": 0, "rf": 0, "term_index": 96}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 97}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.028077791910618544, "lf": 0, "rf": 0, "term_index": 97}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 98}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.09200345794670284, "lf": 0, "rf": 0, "term_index": 98}
+SUBSTAGE complex_pair_term_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 99}
+SUBSTAGE complex_pair_term_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.08268441702239215, "lf": 0, "rf": 0, "term_index": 99}
+SUBSTAGE complex_pair_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 5.276023667072877, "lf": 0, "rf": 0, "terms": 100}
+SUBSTAGE realfield_channel start {"block": "potential_radial_flux", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 1.0366121248807758, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel done {"block": "potential_radial_flux", "elapsed_seconds": 1.1016641668975353, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel start {"block": "potential_radial_flux", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 1.0657618751283735, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel done {"block": "potential_radial_flux", "elapsed_seconds": 1.099029375007376, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel start {"block": "potential_radial_flux", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.9442954170517623, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel done {"block": "potential_radial_flux", "elapsed_seconds": 0.9972906250040978, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel start {"block": "potential_radial_flux", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize start {"block": "potential_radial_flux", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize done {"block": "potential_radial_flux", "elapsed_seconds": 0.6996522091794759, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel done {"block": "potential_radial_flux", "elapsed_seconds": 0.7341774578671902, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+::orx:: {"m": {"completed_realfield_family_pairs": 2, "max_scaled_refinement_error": 2.267042543959872e-13, "pointwise_identity_count": 8}, "of": 4, "phase": "realfield", "step": 2, "unit": "block/family pairs"}
+SUBSTAGE realfield_block_family done {"block": "potential_radial_flux", "completed": 2, "elapsed_seconds": 9.347474625101313, "lf": 0, "rf": 0}
+SUBSTAGE realfield_block_family start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0}
+SUBSTAGE complex_pair_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "terms": 20}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 0}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.03749212482944131, "lf": 0, "rf": 0, "term_index": 0}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 1}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.03898191708140075, "lf": 0, "rf": 0, "term_index": 1}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 2}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.022072124993428588, "lf": 0, "rf": 0, "term_index": 2}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 3}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.021643459098413587, "lf": 0, "rf": 0, "term_index": 3}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 4}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.03562716604210436, "lf": 0, "rf": 0, "term_index": 4}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 5}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.046158333076164126, "lf": 0, "rf": 0, "term_index": 5}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 6}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.02178249997086823, "lf": 0, "rf": 0, "term_index": 6}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 7}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.023231082828715444, "lf": 0, "rf": 0, "term_index": 7}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 8}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.04849462513811886, "lf": 0, "rf": 0, "term_index": 8}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 9}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.04860179196111858, "lf": 0, "rf": 0, "term_index": 9}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 10}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.04232812486588955, "lf": 0, "rf": 0, "term_index": 10}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 11}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.04689541622065008, "lf": 0, "rf": 0, "term_index": 11}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 12}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.027047374984249473, "lf": 0, "rf": 0, "term_index": 12}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 13}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.02651650016196072, "lf": 0, "rf": 0, "term_index": 13}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 14}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.04283970803953707, "lf": 0, "rf": 0, "term_index": 14}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 15}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.05085516604594886, "lf": 0, "rf": 0, "term_index": 15}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 16}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.027971334056928754, "lf": 0, "rf": 0, "term_index": 16}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 17}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.02940550004132092, "lf": 0, "rf": 0, "term_index": 17}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 18}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.05634600017219782, "lf": 0, "rf": 0, "term_index": 18}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_density", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 19}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_density", "elapsed_seconds": 0.05704724998213351, "lf": 0, "rf": 0, "term_index": 19}
+SUBSTAGE complex_pair_normalize done {"block": "lapse_density", "elapsed_seconds": 0.8129155000206083, "lf": 0, "rf": 0, "terms": 20}
+SUBSTAGE realfield_channel start {"block": "lapse_density", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize start {"block": "lapse_density", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize done {"block": "lapse_density", "elapsed_seconds": 0.1219662909861654, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel done {"block": "lapse_density", "elapsed_seconds": 0.176724832970649, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel start {"block": "lapse_density", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize start {"block": "lapse_density", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize done {"block": "lapse_density", "elapsed_seconds": 0.12141370796598494, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel done {"block": "lapse_density", "elapsed_seconds": 0.14823579089716077, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel start {"block": "lapse_density", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize start {"block": "lapse_density", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize done {"block": "lapse_density", "elapsed_seconds": 0.1071469159796834, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel done {"block": "lapse_density", "elapsed_seconds": 0.1427103749010712, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel start {"block": "lapse_density", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize start {"block": "lapse_density", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize done {"block": "lapse_density", "elapsed_seconds": 0.09172120806761086, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel done {"block": "lapse_density", "elapsed_seconds": 0.1184049581643194, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+::orx:: {"m": {"completed_realfield_family_pairs": 3, "max_scaled_refinement_error": 2.461364445593972e-13, "pointwise_identity_count": 12}, "of": 4, "phase": "realfield", "step": 3, "unit": "block/family pairs"}
+SUBSTAGE realfield_block_family done {"block": "lapse_density", "completed": 3, "elapsed_seconds": 1.4349332919809967, "lf": 0, "rf": 0}
+SUBSTAGE realfield_block_family start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0}
+SUBSTAGE complex_pair_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "terms": 20}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 0}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.008671666961163282, "lf": 0, "rf": 0, "term_index": 0}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 1}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.012462249957025051, "lf": 0, "rf": 0, "term_index": 1}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 2}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.0039488328620791435, "lf": 0, "rf": 0, "term_index": 2}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 3}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.0030411670450121164, "lf": 0, "rf": 0, "term_index": 3}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 4}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.008913458790630102, "lf": 0, "rf": 0, "term_index": 4}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 5}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.014550708932802081, "lf": 0, "rf": 0, "term_index": 5}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 6}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.003915125038474798, "lf": 0, "rf": 0, "term_index": 6}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 7}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.0035295828711241484, "lf": 0, "rf": 0, "term_index": 7}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 8}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.012252166867256165, "lf": 0, "rf": 0, "term_index": 8}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 9}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.014016874833032489, "lf": 0, "rf": 0, "term_index": 9}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 10}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.008308124961331487, "lf": 0, "rf": 0, "term_index": 10}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 11}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.012281749863177538, "lf": 0, "rf": 0, "term_index": 11}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 12}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.004368166904896498, "lf": 0, "rf": 0, "term_index": 12}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 13}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.003373916959390044, "lf": 0, "rf": 0, "term_index": 13}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 14}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.007967542158439755, "lf": 0, "rf": 0, "term_index": 14}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 15}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.012386833084747195, "lf": 0, "rf": 0, "term_index": 15}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 16}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.0038440830539911985, "lf": 0, "rf": 0, "term_index": 16}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 17}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.0035695000551640987, "lf": 0, "rf": 0, "term_index": 17}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 18}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.010768042178824544, "lf": 0, "rf": 0, "term_index": 18}
+SUBSTAGE complex_pair_term_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "lf": 0, "rf": 0, "term_index": 19}
+SUBSTAGE complex_pair_term_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.012613374972715974, "lf": 0, "rf": 0, "term_index": 19}
+SUBSTAGE complex_pair_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.21260737511329353, "lf": 0, "rf": 0, "terms": 20}
+SUBSTAGE realfield_channel start {"block": "lapse_radial_flux", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.03218824998475611, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel done {"block": "lapse_radial_flux", "elapsed_seconds": 0.05104387481696904, "left_component": 0, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel start {"block": "lapse_radial_flux", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.025312541984021664, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel done {"block": "lapse_radial_flux", "elapsed_seconds": 0.043139166897162795, "left_component": 0, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel start {"block": "lapse_radial_flux", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.024081291863694787, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel done {"block": "lapse_radial_flux", "elapsed_seconds": 0.0496823329012841, "left_component": 1, "lf": 0, "rf": 0, "right_component": 0}
+SUBSTAGE realfield_channel start {"block": "lapse_radial_flux", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize start {"block": "lapse_radial_flux", "elapsed_seconds": null, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel_normalize done {"block": "lapse_radial_flux", "elapsed_seconds": 0.02349108294583857, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+SUBSTAGE realfield_channel done {"block": "lapse_radial_flux", "elapsed_seconds": 0.0390369170345366, "left_component": 1, "lf": 0, "rf": 0, "right_component": 1}
+::orx:: {"m": {"completed_realfield_family_pairs": 4, "max_scaled_refinement_error": 2.461364445593972e-13, "pointwise_identity_count": 16}, "of": 4, "phase": "realfield", "step": 4, "unit": "block/family pairs"}
+SUBSTAGE realfield_block_family done {"block": "lapse_radial_flux", "completed": 4, "elapsed_seconds": 0.4257369169499725, "lf": 0, "rf": 0}
+::orx:: {"of": 1, "phase": "export", "step": 0, "unit": "checker result"}
+::orx:: {"m": {"elapsed_seconds": 95.49838525010273, "m1_half_root_phase_pair_probe_passed": 1}, "of": 1, "phase": "export", "step": 1, "unit": "checker result"}
+PASS m1-half-root-phase-pair-probe
+EXECUTION_FINAL {"started_utc": "2026-11-28T13:15:48.486079+00:00", "approval_message": "msg_908bb84e", "approval_chat_id": "chat_e153f02b-3354-4b06-b0bb-9425b37b9f7f", "approval_quote": "you dont need to ask me for approval till 10am", "approval_basis": "standing_until_local_deadline", "standing_window_message": "msg_908bb84e", "standing_window_quote": "you dont need to ask me for approval till 10am", "approval_timezone": "America/New_York", "approval_end_utc": "2026-11-28T15:00:00+00:00", "wall_budget_seconds": 300, "sampled_group_rss_budget_bytes": 2147483648, "memory_budget_is_hard_limit": false, "command": ["/Users/ricfulop/.local/bin/uv", "run", "--isolated", "--no-project", "--python", "3.12", "--with", "numpy==2.3.5", "--with", "sympy==1.14.0", "python", "-u", "/Users/ricfulop/.local/share/openresearch/local-runs/35dbcde3-458c-4104-a278-03f4232110ac/repo/paper2/verification/oblate_quadratic_preparation/export_angular_weak_slots.py", "--output-dir", "/Users/ricfulop/.local/share/openresearch/local-runs/35dbcde3-458c-4104-a278-03f4232110ac/repo/paper2/reports/oblate-angular-weak-slots/m1-half-root-phase-pair-runtime", "--mode", "m1-half-root-phase-pair-probe"], "cwd": "/Users/ricfulop/.local/share/openresearch/local-runs/35dbcde3-458c-4104-a278-03f4232110ac/repo/paper2", "source_sha256": {"export_angular_weak_slots.py": "14a8c8b3b0c6e61e2de9e71058193b9a17d4453e19a9e6765f3ae25a6069b55c", "chart_component_compaction.py": "d2fb8d607ce75fd7185219fa1841e898dd27b4737eb494f26b14f78e0c19dbb1", "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148", "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08", "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501", "supervise_weak_validation.py": "cb10ed25bf04ea6da3897765bd930efca8a8fcd3438a8b792a4e42356a4487bf", "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b"}, "source_commit": "acdc32f9e912c8c03e1ae3959b3bb0a646950116", "run_id": "35dbcde3-458c-4104-a278-03f4232110ac", "supervisor_python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]", "source_equations_changed_by_supervisor": false, "status": "child_exit_zero", "checker_mode": "m1-half-root-phase-pair-probe", "process_group": 43189, "ended_utc": "2026-11-28T13:17:25.373574+00:00", "elapsed_seconds": 96.87460600002669, "child_return_code": 0, "stop_reason": null, "peak_sampled_group_rss_bytes": 215072768, "sample_count": 329, "cleanup_events": [{"action": "final_disposition", "status": "empty", "members": []}]}
