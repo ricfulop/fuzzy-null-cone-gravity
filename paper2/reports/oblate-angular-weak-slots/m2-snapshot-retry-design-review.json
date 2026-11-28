@@ -1,0 +1,72 @@
+{
+  "experiment_id": "d42977d4-658e-4790-bf13-d501c48374c5",
+  "mode": "m2-single-snapshot-probe",
+  "failed_run_id": "6cd93770-95f4-4e9e-ae25-19c52d3bd0d4",
+  "failed_source_commit": "a577b1e49f98e33a74921fb7fd1e1c519cc87891",
+  "failed_archive_commit": "5d0685e68447ca22f210a03addace7c3e04e74d3",
+  "accepted_phase_archive_commit": "999de480d8f2ab490247520affcc987e611b085c",
+  "source_sha256": {
+    "export_angular_weak_slots.py": "c654095fb51db897f39a5f07801bbe345c124b512b336876e53f7a6f72f804f1",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "4855a0d9fffbc0e909b6fea31cea9be85b3f08da1930604ff34a2603131a3764",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b",
+    "test_weak_supervisor.py": "43865db06b2b93852343b1bafd561e8e7db7b065336a54bfb30780a100500f6d"
+  },
+  "scientific_execution_performed": false,
+  "status": "independent_source_review_go",
+  "author_freeze_ref": "msg_5065eac4",
+  "author_diagnosis_design_ref": "msg_cd51ada6",
+  "independent_design_and_archive_review_ref": "msg_bf542c8c",
+  "independent_final_source_review_ref": "msg_7faf22d9",
+  "fixed_scope": {
+    "L": 2,
+    "m": 2,
+    "r": "3/2",
+    "epsilon": "1/4",
+    "spatial_labels": 6,
+    "lapse_labels": 1,
+    "raw_slot_keys": [
+      "00",
+      "01",
+      "10",
+      "11"
+    ],
+    "raw_slot_entries": 336,
+    "slot_matrices": 16,
+    "synthetic_slot_component_equalities": 516,
+    "phase_component_equalities": 1212,
+    "total_component_equalities": 1728,
+    "guarded_complex_profile_terms": 336,
+    "pointwise_identities": 64,
+    "imaginary_zero_checks": 64,
+    "reconstruction_checks": 16,
+    "snapshots": 1
+  },
+  "preserved": [
+    "Synthetic value/derivative jets constructed and differentiated before exact fixed substitution",
+    "Default raw slot path unchanged for previous modes",
+    "Lapse harmonics untouched",
+    "Exact component equality before unchanged density/flux contractions",
+    "Independent actual-profile phase core unchanged",
+    "Strict final scalar guards, 24/48/96 ladder and all numerical tolerances unchanged",
+    "300-second wall and 2-GiB sampled RSS; cutoff 15:00 UTC"
+  ],
+  "guardrails": [
+    "516 synthetic component equalities before assembly",
+    "Each slot matrix saved after all orders and refinement gate",
+    "Per-slot partial cannot claim complete family or snapshot",
+    "Global completed_slot_matrices advances 1..16; family counter 0..4",
+    "Counts 516+1212=1728, 16 matrices and 16 reconstruction checks required before case write",
+    "Pass signal only after case and final result writes"
+  ],
+  "not_claimed": [
+    "Measured retry runtime or speedup",
+    "Six-snapshot export",
+    "m=1 snapshots or m=2,r=2 snapshot",
+    "Radial projection or boundary domain",
+    "Finite K/E/D, kernel preservation or spectrum",
+    "Admissible seed, nonlinear consistency or regulator equivalence"
+  ]
+}

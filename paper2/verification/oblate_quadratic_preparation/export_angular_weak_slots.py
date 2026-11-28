@@ -69,6 +69,8 @@ M2_SINGLE_SNAPSHOT_SLOT_FAMILIES = (
     "lapse_radial_flux",
 )
 M2_SINGLE_SNAPSHOT_RECONSTRUCTIONS = 16
+M2_SINGLE_SNAPSHOT_SYNTHETIC_SLOT_JETS = 12
+M2_SINGLE_SNAPSHOT_SYNTHETIC_SLOT_EQUALITIES = 516
 
 
 class RegularityError(ValueError):
@@ -661,6 +663,9 @@ def fixed_metric_data(
 def fixed_density_and_flux_slots(
     data: dict[str, Any],
     substitutions: dict[sp.Symbol, sp.Rational],
+    *,
+    compact_synthetic_jets: bool = False,
+    compaction_metadata: dict[str, Any] | None = None,
 ) -> tuple[dict[str, dict[str, sp.Matrix]], dict[str, dict[str, sp.Matrix]]]:
     gamma = weak.connection(data)
     tensors = data["spatial_tangents"]
@@ -675,6 +680,67 @@ def fixed_density_and_flux_slots(
             for tensor in tensors
         ],
     }
+    if compact_synthetic_jets:
+        slot_jet_count = 2 * len(tensors)
+        if (
+            data["m"] != 2
+            or len(tensors) != 6
+            or slot_jet_count != M2_SINGLE_SNAPSHOT_SYNTHETIC_SLOT_JETS
+        ):
+            raise AssertionError("synthetic slot compaction is scoped to fixed m=2,nq=6")
+        tick = substage(
+            "compact_synthetic_slot_jets",
+            "start",
+            None,
+            m=data["m"],
+            radial_slots=2,
+            slot_jets=slot_jet_count,
+        )
+        equality_cache: dict[str, sp.Expr] = {}
+        equality_checks = 0
+        compacted_jets: dict[int, list[dict[str, Any]]] = {0: [], 1: []}
+        for slot in (0, 1):
+            for index, jet in enumerate(jets[slot]):
+                assert_jet_shape(jet, f"synthetic_slot_{slot}_{index}_raw")
+                compacted = compact_jet(jet, data["x"])
+                equality_checks += assert_compacted_jet_equal(
+                    jet,
+                    compacted,
+                    data["x"],
+                    equality_cache,
+                )
+                compacted_jets[slot].append(compacted)
+        if equality_checks != M2_SINGLE_SNAPSHOT_SYNTHETIC_SLOT_EQUALITIES:
+            raise AssertionError(
+                "synthetic slot compaction expected "
+                f"{M2_SINGLE_SNAPSHOT_SYNTHETIC_SLOT_EQUALITIES} checks, "
+                f"got {equality_checks}"
+            )
+        jets = compacted_jets
+        if compaction_metadata is not None:
+            compaction_metadata.update({
+                "synthetic_spatial_slot_compaction": "QQ(I)(x)",
+                "synthetic_slot_jets": slot_jet_count,
+                "synthetic_slot_equalities": equality_checks,
+                "expected_synthetic_slot_equalities": (
+                    M2_SINGLE_SNAPSHOT_SYNTHETIC_SLOT_EQUALITIES
+                ),
+                "component_poles_allowed": True,
+                "final_scalar_regularity_guard": (
+                    "post-cancel assembled scalar entries have no denominator roots "
+                    "on -1<=x<=1"
+                ),
+                "lapse_harmonics_compacted": False,
+            })
+        substage(
+            "compact_synthetic_slot_jets",
+            "done",
+            tick,
+            m=data["m"],
+            radial_slots=2,
+            slot_jets=slot_jet_count,
+            equality_checks=equality_checks,
+        )
     harmonics = [
         kinematics.harmonic_amplitudes(ell, data["m"], data["x"])[0]
         for _, ell, _ in data["lapse_labels"]
@@ -1174,6 +1240,189 @@ def evaluate_slot_family(
             "regularity_guard": "post-cancel assembled scalar entries have no denominator roots on -1<=x<=1",
         }
     return evaluated
+
+
+def integrate_snapshot_slot_matrix(
+    evaluator: FixedChartEvaluator,
+    matrix: sp.Matrix,
+    order: int,
+    *,
+    family: str,
+    slot: str,
+) -> np.ndarray:
+    output = np.zeros(matrix.shape, dtype=np.complex128)
+    for row in range(matrix.rows):
+        row_tick = substage(
+            "integrate_snapshot_slot_row",
+            "start",
+            None,
+            family=family,
+            slot=slot,
+            order=order,
+            row=row,
+            cols=matrix.cols,
+        )
+        for col in range(matrix.cols):
+            entry_tick = substage(
+                "integrate_snapshot_slot_entry",
+                "start",
+                None,
+                family=family,
+                slot=slot,
+                order=order,
+                row=row,
+                col=col,
+            )
+            output[row, col] = evaluator.integrate(matrix[row, col], order)
+            substage(
+                "integrate_snapshot_slot_entry",
+                "done",
+                entry_tick,
+                family=family,
+                slot=slot,
+                order=order,
+                row=row,
+                col=col,
+            )
+        substage(
+            "integrate_snapshot_slot_row",
+            "done",
+            row_tick,
+            family=family,
+            slot=slot,
+            order=order,
+            row=row,
+            cols=matrix.cols,
+        )
+    return output
+
+
+def evaluate_snapshot_slot_family(
+    evaluator: FixedChartEvaluator,
+    matrices: dict[str, sp.Matrix],
+    *,
+    family: str,
+    output_dir: Path | None,
+    started: float,
+    partial_metadata: dict[str, Any],
+    completed_slot_families: int,
+    prior_max_scaled: float,
+) -> tuple[dict[str, dict[str, Any]], float, int]:
+    if not 0 <= completed_slot_families < len(M2_SINGLE_SNAPSHOT_SLOT_FAMILIES):
+        raise AssertionError("invalid completed synthetic-slot family count")
+    evaluated: dict[str, dict[str, Any]] = {}
+    completed_slot_matrices = 0
+    family_max_scaled = 0.0
+    for key in SLOTS:
+        slot_tick = substage(
+            "integrate_snapshot_slot",
+            "start",
+            None,
+            family=family,
+            slot=key,
+            rows=matrices[key].rows,
+            cols=matrices[key].cols,
+        )
+        stage(
+            "integrate_slot",
+            family=family,
+            slot=key,
+            rows=matrices[key].rows,
+            cols=matrices[key].cols,
+        )
+        orders = {}
+        for order in QUADRATURE_ORDERS:
+            order_tick = substage(
+                "integrate_snapshot_slot_order",
+                "start",
+                None,
+                family=family,
+                slot=key,
+                order=order,
+                rows=matrices[key].rows,
+                cols=matrices[key].cols,
+            )
+            orders[order] = integrate_snapshot_slot_matrix(
+                evaluator,
+                matrices[key],
+                order,
+                family=family,
+                slot=key,
+            )
+            substage(
+                "integrate_snapshot_slot_order",
+                "done",
+                order_tick,
+                family=family,
+                slot=key,
+                order=order,
+                rows=matrices[key].rows,
+                cols=matrices[key].cols,
+            )
+        err24_48 = float(np.max(np.abs(orders[48] - orders[24])))
+        err48_96 = float(np.max(np.abs(orders[96] - orders[48])))
+        scale = np.maximum(1.0, np.maximum(np.abs(orders[48]), np.abs(orders[96])))
+        scaled = float(np.max(np.abs(orders[96] - orders[48]) / scale))
+        ratio = None if err24_48 == 0.0 else err48_96 / err24_48
+        if scaled > REFINEMENT_RTOL:
+            raise AssertionError(f"quadrature refinement failed for slot {key}: {scaled}")
+        evaluated[key] = {
+            "order_96": matrix_to_json(orders[96]),
+            "max_abs_24_48": err24_48,
+            "max_abs_48_96": err48_96,
+            "max_abs_48_96_over_24_48": ratio,
+            "max_abs_error_nonincreasing": err48_96 <= err24_48,
+            "max_scaled_48_96": scaled,
+            "all_final_integrands_finite": True,
+            "regularity_guard": "post-cancel assembled scalar entries have no denominator roots on -1<=x<=1",
+        }
+        completed_slot_matrices += 1
+        family_max_scaled = max(family_max_scaled, scaled)
+        if output_dir is not None:
+            safe_write_json(output_dir / f"m2-single-slot-{family}-{key}.json", {
+                **partial_metadata,
+                "partial_kind": "slot_matrix",
+                "raw_slot_family_export_performed": False,
+                "expected_family_slot_keys": list(SLOTS),
+                "slot_keys": [key],
+                "family": family,
+                "slot": key,
+                "slots": {key: evaluated[key]},
+                "completed_slot_matrices": len(SLOTS) * completed_slot_families + completed_slot_matrices,
+                "family_completed_slot_matrices": completed_slot_matrices,
+                "completed_slot_families": completed_slot_families,
+                "max_scaled_refinement_error": max(prior_max_scaled, family_max_scaled),
+            })
+            write_checkpoint(output_dir, started, f"slots_{family}_{key}", {
+                "family": family,
+                "slot": key,
+                "completed_slot_matrices": len(SLOTS) * completed_slot_families + completed_slot_matrices,
+                "family_completed_slot_matrices": completed_slot_matrices,
+                "completed_slot_families": completed_slot_families,
+                "max_scaled_refinement_error": max(prior_max_scaled, family_max_scaled),
+            })
+        write_progress(output_dir, {
+            "phase": "slots",
+            "step": completed_slot_families,
+            "of": len(M2_SINGLE_SNAPSHOT_SLOT_FAMILIES),
+            "unit": "raw slot families",
+            "m": {
+                "completed_slot_families": completed_slot_families,
+                "completed_slot_matrices": len(SLOTS) * completed_slot_families + completed_slot_matrices,
+                "max_scaled_refinement_error": max(prior_max_scaled, family_max_scaled),
+            },
+        })
+        substage(
+            "integrate_snapshot_slot",
+            "done",
+            slot_tick,
+            family=family,
+            slot=key,
+            rows=matrices[key].rows,
+            cols=matrices[key].cols,
+        )
+    return evaluated, family_max_scaled, completed_slot_matrices
+
 
 
 def raw_order96(evaluated: dict[str, dict[str, Any]]) -> dict[str, np.ndarray]:
@@ -3751,13 +4000,25 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
         "unit": "raw slot families",
         "m": {
             "completed_slot_families": 0,
+            "completed_slot_matrices": 0,
             "max_scaled_refinement_error": 0.0,
         },
     })
 
+    synthetic_compaction: dict[str, Any] = {}
     tick = substage("build_symbolic_slots", "start", None, m=m, r=str(r_value))
-    density_slots, flux_slots = fixed_density_and_flux_slots(data, substitutions)
+    density_slots, flux_slots = fixed_density_and_flux_slots(
+        data,
+        substitutions,
+        compact_synthetic_jets=True,
+        compaction_metadata=synthetic_compaction,
+    )
     substage("build_symbolic_slots", "done", tick, m=m, r=str(r_value))
+    if (
+        synthetic_compaction.get("synthetic_slot_equalities")
+        != M2_SINGLE_SNAPSHOT_SYNTHETIC_SLOT_EQUALITIES
+    ):
+        raise AssertionError(f"synthetic slot compaction failed: {synthetic_compaction}")
 
     def check_slot_dimensions(name: str, matrices: dict[str, sp.Matrix], rows: int) -> None:
         if set(matrices) != set(SLOTS):
@@ -3781,41 +4042,58 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
         ("lapse_radial_flux", flux_slots["lapse"]),
     )
     completed_slots = 0
+    completed_slot_matrices = 0
     max_scaled = 0.0
     for name, matrices in slot_specs:
         slot_tick = substage("evaluate_slot_family", "start", None, family=name)
-        slot_results[name] = evaluate_slot_family(evaluator, matrices)
+        partial_metadata = {
+            "mode": "m2-single-snapshot-probe",
+            "diagnostic_only": True,
+            "partial": True,
+            "angular_snapshot": False,
+            "snapshot_file_written": False,
+            "six_snapshot_export_performed": False,
+            "raw_slot_family_export_performed": True,
+            "slot_keys": list(SLOTS),
+            "spatial_labels": [label_tuple(label) for label in data["spatial_labels"]],
+            "lapse_labels": [label_tuple(label) for label in data["lapse_labels"]],
+            "matrix_shape": [na if name.startswith("lapse_") else nq, nq],
+            "quadrature_orders": list(QUADRATURE_ORDERS),
+            "synthetic_slot_compaction": synthetic_compaction,
+            "source_sha256": source_sha256(),
+            "m": m,
+            "r": str(r_value),
+            "epsilon": str(EPSILON_VALUE),
+        }
+        slot_results[name], family_max_scaled, family_completed = (
+            evaluate_snapshot_slot_family(
+                evaluator,
+                matrices,
+                family=name,
+                output_dir=output_dir,
+                started=started,
+                partial_metadata=partial_metadata,
+                completed_slot_families=completed_slots,
+                prior_max_scaled=max_scaled,
+            )
+        )
         substage("evaluate_slot_family", "done", slot_tick, family=name)
         completed_slots += 1
-        max_scaled = max(
-            max_scaled,
-            max(payload["max_scaled_48_96"] for payload in slot_results[name].values()),
-        )
+        completed_slot_matrices += family_completed
+        max_scaled = max(max_scaled, family_max_scaled)
         write_checkpoint(output_dir, started, f"slots_{name}", {
             "family": name,
             "completed_slot_families": completed_slots,
+            "completed_slot_matrices": completed_slot_matrices,
             "max_scaled_refinement_error": max_scaled,
         })
         if output_dir is not None:
             safe_write_json(output_dir / f"m2-single-slots-{name}.json", {
-                "mode": "m2-single-snapshot-probe",
-                "diagnostic_only": True,
-                "partial": True,
-                "angular_snapshot": False,
-                "snapshot_file_written": False,
-                "six_snapshot_export_performed": False,
-                "raw_slot_family_export_performed": True,
+                **partial_metadata,
+                "partial_kind": "slot_family",
                 "family": name,
-                "slot_keys": list(SLOTS),
-                "spatial_labels": [label_tuple(label) for label in data["spatial_labels"]],
-                "lapse_labels": [label_tuple(label) for label in data["lapse_labels"]],
-                "matrix_shape": [na if name.startswith("lapse_") else nq, nq],
-                "quadrature_orders": list(QUADRATURE_ORDERS),
-                "source_sha256": source_sha256(),
-                "m": m,
-                "r": str(r_value),
-                "epsilon": str(EPSILON_VALUE),
                 "slots": slot_results[name],
+                "completed_slot_matrices": completed_slot_matrices,
                 "completed_slot_families": completed_slots,
                 "max_scaled_refinement_error": max_scaled,
             })
@@ -3826,6 +4104,7 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
             "unit": "raw slot families",
             "m": {
                 "completed_slot_families": completed_slots,
+                "completed_slot_matrices": completed_slot_matrices,
                 "max_scaled_refinement_error": max_scaled,
             },
         })
@@ -3941,6 +4220,12 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
 
     if completed_slots != len(M2_SINGLE_SNAPSHOT_SLOT_FAMILIES):
         raise AssertionError(f"expected 4 completed slot families, got {completed_slots}")
+    if completed_slot_matrices != len(SLOTS) * len(M2_SINGLE_SNAPSHOT_SLOT_FAMILIES):
+        raise AssertionError(f"expected 16 completed slot matrices, got {completed_slot_matrices}")
+    if phase_result["total_equality_checks"] != 1212:
+        raise AssertionError("phase-core component equality count changed")
+    if synthetic_compaction["synthetic_slot_equalities"] + phase_result["total_equality_checks"] != 1728:
+        raise AssertionError("expected 1728 total component equalities")
     if completed_reconstructions != M2_SINGLE_SNAPSHOT_RECONSTRUCTIONS:
         raise AssertionError(
             f"expected 16 completed reconstruction checks, got {completed_reconstructions}"
@@ -3991,6 +4276,14 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
         "nq": nq,
         "na": na,
         "raw_slot_entry_count": 4 * (2 * nq * nq + 2 * na * nq),
+        "completed_slot_matrices": completed_slot_matrices,
+        "synthetic_slot_compaction": synthetic_compaction,
+        "synthetic_slot_equality_checks": synthetic_compaction["synthetic_slot_equalities"],
+        "phase_equality_checks": phase_result["total_equality_checks"],
+        "total_equality_checks": (
+            synthetic_compaction["synthetic_slot_equalities"]
+            + phase_result["total_equality_checks"]
+        ),
         "real_block_shapes": {"potential": [2 * nq, 2 * nq], "lapse": [2 * na, 2 * nq]},
         "all_final_integrands_finite": True,
         "max_scaled_refinement_error": max_scaled,
@@ -4070,10 +4363,18 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
         "controls": controls,
         "cases": [case],
         "completed_slot_families": completed_slots,
+        "completed_slot_matrices": completed_slot_matrices,
         "completed_realfield_family_pairs": phase_result["realfield_pairs"],
         "pointwise_identity_count": phase_result["pointwise_cross_product_identities"],
         "completed_reconstruction_checks": completed_reconstructions,
         "completed_snapshots": 1,
+        "synthetic_slot_compaction": synthetic_compaction,
+        "synthetic_slot_equality_checks": synthetic_compaction["synthetic_slot_equalities"],
+        "phase_equality_checks": phase_result["total_equality_checks"],
+        "total_equality_checks": (
+            synthetic_compaction["synthetic_slot_equalities"]
+            + phase_result["total_equality_checks"]
+        ),
         "max_scaled_refinement_error": max_scaled,
         "max_scaled_reconstruction_error": max_scaled_reconstruction,
         "source_sha256": source_sha256(),
@@ -4102,6 +4403,7 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
         })
     print("PASS m2-single-snapshot-probe", flush=True)
     return result
+
 
 
 
