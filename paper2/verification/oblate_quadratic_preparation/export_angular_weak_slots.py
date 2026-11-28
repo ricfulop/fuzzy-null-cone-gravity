@@ -1507,6 +1507,7 @@ def verify_legendre_norms(
     include_component_compaction: bool = False,
     include_half_root_component_compaction: bool = False,
     include_normalized_cross_product_controls: bool = False,
+    include_dense_half_root_rationalization: bool = False,
 ) -> dict[str, Any]:
     x = sp.Symbol("x", real=True)
     regularity = verify_rational_guard_controls(x)
@@ -1548,6 +1549,10 @@ def verify_legendre_norms(
     if include_normalized_cross_product_controls:
         result["normalized_cross_product_controls"] = (
             verify_normalized_cross_product_controls(x)
+        )
+    if include_dense_half_root_rationalization:
+        result["dense_half_root_rationalization_controls"] = (
+            verify_dense_half_root_rationalization_controls(x)
         )
     return result
 
@@ -1860,6 +1865,337 @@ def normalized_scalar_parts(
     real = clean_expr(raw_real, x, cache)
     imag = clean_expr(raw_imag, x, cache)
     return real, imag
+
+
+def _strict_qq_i_polynomial_parts(
+    expression: sp.Expr,
+    x: sp.Symbol,
+    label: str,
+) -> tuple[sp.Expr, sp.Expr]:
+    field = sp.QQ.algebraic_field(sp.I)
+    expanded = sp.expand(expression)
+    try:
+        sp.Poly(expanded, x, domain=field)
+    except Exception as exc:  # noqa: BLE001 - keep chart failures typed.
+        raise RegularityError(f"{label} is not a polynomial over QQ(I)[x]") from exc
+
+    real = expanded.coeff(sp.I, 0)
+    imag = expanded.coeff(sp.I, 1)
+    residual = sp.expand(expanded - real - sp.I * imag)
+    if residual != 0:
+        raise RegularityError(f"{label} is not linear over QQ[I]: {residual}")
+
+    try:
+        sp.Poly(real, x, domain=sp.QQ)
+        sp.Poly(imag, x, domain=sp.QQ)
+    except Exception as exc:  # noqa: BLE001 - keep chart failures typed.
+        raise RegularityError(f"{label} coefficients are not in QQ") from exc
+    return real, imag
+
+
+def gaussian_rationalize_coefficient(value: sp.Expr, x: sp.Symbol) -> sp.Expr:
+    value = sp.sympify(value)
+    if value.has(sp.Float, sp.nan, sp.zoo, sp.oo, -sp.oo, sp.Abs):
+        raise RegularityError("nonexact, nonfinite or unsupported Gaussian coefficient")
+    if value.free_symbols - {x}:
+        raise RegularityError("extra symbols in Gaussian coefficient")
+    for term in sp.preorder_traversal(value):
+        if isinstance(term, sp.Function):
+            raise RegularityError("unsupported function in Gaussian coefficient")
+        if term.is_Pow and term.exp.is_Rational and not term.exp.is_Integer:
+            raise RegularityError("unsupported radical in Gaussian coefficient")
+    try:
+        numerator, denominator = sp.fraction(sp.together(value))
+    except Exception as exc:  # noqa: BLE001 - keep chart failures typed.
+        raise RegularityError("could not reduce QQ(I)(x) component coefficient") from exc
+
+    numerator_real, numerator_imag = _strict_qq_i_polynomial_parts(
+        numerator, x, "gaussian numerator"
+    )
+    denominator_real, denominator_imag = _strict_qq_i_polynomial_parts(
+        denominator, x, "gaussian denominator"
+    )
+    real_denominator = sp.expand(denominator_real**2 + denominator_imag**2)
+    if real_denominator == 0:
+        raise RegularityError("zero gaussian denominator norm")
+    try:
+        sp.Poly(real_denominator, x, domain=sp.QQ)
+    except Exception as exc:  # noqa: BLE001 - keep chart failures typed.
+        raise RegularityError("gaussian denominator norm is not in QQ[x]") from exc
+
+    real_numerator = sp.expand(
+        numerator_real * denominator_real + numerator_imag * denominator_imag
+    )
+    imag_numerator = sp.expand(
+        numerator_imag * denominator_real - numerator_real * denominator_imag
+    )
+    try:
+        sp.Poly(real_numerator, x, domain=sp.QQ)
+        sp.Poly(imag_numerator, x, domain=sp.QQ)
+    except Exception as exc:  # noqa: BLE001 - keep chart failures typed.
+        raise RegularityError("rationalized numerator is not in QQ[x]") from exc
+
+    # Cancel the two QQ(x) channels separately; never cancel their Gaussian sum.
+    real = sp.cancel(real_numerator / real_denominator)
+    imag = sp.cancel(imag_numerator / real_denominator)
+    _strict_qq_rational_parts(real, x)
+    _strict_qq_rational_parts(imag, x)
+    return real + sp.I * imag
+
+
+def rationalize_half_root_gaussian_denominators(value: sp.Expr, x: sp.Symbol) -> sp.Expr:
+    import chart_component_compaction as half_root_compaction
+
+    rational, half_root = half_root_compaction.split_half_root_coefficients(value, x)
+    return (
+        gaussian_rationalize_coefficient(rational, x)
+        + sp.sqrt(1 - x**2) * gaussian_rationalize_coefficient(half_root, x)
+    )
+
+
+def rationalize_half_root_jet(jet: dict[str, Any], x: sp.Symbol) -> dict[str, Any]:
+    return {
+        "h": jet["h"].applyfunc(
+            lambda value: rationalize_half_root_gaussian_denominators(value, x)
+        ),
+        "nabla": [
+            nabla_a.applyfunc(
+                lambda value: rationalize_half_root_gaussian_denominators(value, x)
+            )
+            for nabla_a in jet["nabla"]
+        ],
+        "trace": rationalize_half_root_gaussian_denominators(jet["trace"], x),
+        "trace_gradient": [
+            rationalize_half_root_gaussian_denominators(value, x)
+            for value in jet["trace_gradient"]
+        ],
+        "divergence_lower": [
+            rationalize_half_root_gaussian_denominators(value, x)
+            for value in jet["divergence_lower"]
+        ],
+    }
+
+
+def rationalize_half_root_dense_jets(
+    raw_jets: list[dict[str, Any]],
+    x: sp.Symbol,
+    side: str,
+) -> tuple[list[dict[str, Any]], int]:
+    tick = substage(
+        "rationalize_half_root_dense_jets",
+        "start",
+        None,
+        side=side,
+        jets=len(raw_jets),
+    )
+    rationalized = []
+    equality_checks = 0
+    for index, jet in enumerate(raw_jets):
+        rationalize_tick = substage(
+            "rationalize_half_root_dense_jet",
+            "start",
+            None,
+            side=side,
+            index=index,
+        )
+        rationalized_jet = rationalize_half_root_jet(jet, x)
+        substage(
+            "rationalize_half_root_dense_jet",
+            "done",
+            rationalize_tick,
+            side=side,
+            index=index,
+        )
+        equality_tick = substage(
+            "rationalize_half_root_dense_jet_equality",
+            "start",
+            None,
+            side=side,
+            index=index,
+        )
+        equality_checks += assert_half_root_compacted_jet_equal(
+            jet, rationalized_jet, x
+        )
+        substage(
+            "rationalize_half_root_dense_jet_equality",
+            "done",
+            equality_tick,
+            side=side,
+            index=index,
+        )
+        assert_jet_shape(rationalized_jet, f"{side}_rationalized[{index}]")
+        rationalized.append(rationalized_jet)
+
+    substage(
+        "rationalize_half_root_dense_jets",
+        "done",
+        tick,
+        side=side,
+        equality_checks=equality_checks,
+        jets=len(raw_jets),
+    )
+    return rationalized, equality_checks
+
+
+def rationalize_half_root_dense_lapse_profiles(
+    profiles: list[tuple[sp.Expr, sp.Expr]],
+    x: sp.Symbol,
+) -> tuple[list[tuple[sp.Expr, sp.Expr]], int]:
+    import chart_component_compaction as half_root_compaction
+
+    tick = substage(
+        "rationalize_half_root_dense_lapse",
+        "start",
+        None,
+        profiles=len(profiles),
+    )
+    rationalized = []
+    equality_checks = 0
+    for index, (scalar, scalar_r) in enumerate(profiles):
+        profile_tick = substage(
+            "rationalize_half_root_dense_lapse_profile",
+            "start",
+            None,
+            index=index,
+        )
+        rationalized_scalar = rationalize_half_root_gaussian_denominators(scalar, x)
+        rationalized_scalar_r = rationalize_half_root_gaussian_denominators(scalar_r, x)
+        substage(
+            "rationalize_half_root_dense_lapse_profile",
+            "done",
+            profile_tick,
+            index=index,
+        )
+        if not half_root_compaction.exact_equal(
+            scalar, rationalized_scalar, x
+        ):
+            raise AssertionError("rationalized half-root lapse scalar changed")
+        if not half_root_compaction.exact_equal(
+            scalar_r, rationalized_scalar_r, x
+        ):
+            raise AssertionError(
+                "rationalized half-root lapse radial derivative changed"
+            )
+        equality_checks += 2
+        rationalized.append((rationalized_scalar, rationalized_scalar_r))
+
+    substage(
+        "rationalize_half_root_dense_lapse",
+        "done",
+        tick,
+        equality_checks=equality_checks,
+        profiles=len(profiles),
+    )
+    return rationalized, equality_checks
+
+
+def verify_dense_half_root_rationalization_controls(x: sp.Symbol) -> dict[str, Any]:
+    import chart_component_compaction as half_root_compaction
+
+    d = 1 - x**2
+    positives = {
+        "gaussian_denominator": (
+            1 / (1 + sp.I * x),
+            (1 - sp.I * x) / (1 + x**2),
+        ),
+        "nontrivial_gaussian_denominator": (
+            (x + sp.I) / (x**2 + 2 * sp.I * x + 2),
+            (
+                (x + sp.I)
+                * (x**2 - 2 * sp.I * x + 2)
+                / ((x**2 + 2) ** 2 + 4 * x**2)
+            ),
+        ),
+        "half_root_gaussian_denominator": (
+            sp.sqrt(d) / (1 + sp.I * x),
+            sp.sqrt(d) * (1 - sp.I * x) / (1 + x**2),
+        ),
+        "rational_plus_half_root": (
+            1 / (x + sp.I) + sp.sqrt(d) * (x + 2 * sp.I) / (x**2 + sp.I),
+            (x - sp.I) / (x**2 + 1)
+            + sp.sqrt(d)
+            * (x + 2 * sp.I) * (x**2 - sp.I) / (x**4 + 1),
+        ),
+        "endpoint_pole_allowed": (
+            1 / ((1 - x) * (1 + sp.I * x)),
+            (1 - sp.I * x) / ((1 - x) * (1 + x**2)),
+        ),
+    }
+    real_denominator_controls = {}
+    for label, (value, expected) in positives.items():
+        rationalized = rationalize_half_root_gaussian_denominators(value, x)
+        if not half_root_compaction.exact_equal(value, rationalized, x):
+            raise AssertionError(f"dense half-root rationalization changed {label}")
+        if not half_root_compaction.exact_equal(expected, rationalized, x):
+            raise AssertionError(
+                f"dense half-root rationalization missed expected form: {label}"
+            )
+        # Inspect the returned syntax directly. Re-splitting with the half-root
+        # helper cancels Gaussian coefficients and can restore complex factors.
+        denominators = []
+        for power in rationalized.atoms(sp.Pow):
+            if power.exp.is_negative:
+                denominator_poly = sp.Poly(power.base, x, domain=sp.QQ)
+                if denominator_poly.is_zero:
+                    raise AssertionError(f"{label} retained a zero denominator")
+                denominators.append(str(power.base))
+        real_denominator_controls[label] = sorted(denominators)
+
+    projected = chart_real(gaussian_rationalize_coefficient(1 / (1 + sp.I * x), x))
+    projected_real, projected_imag = normalized_scalar_parts(projected, x, {})
+    exact_qq_cross_product_identity(projected_real, 1 / (1 + x**2), x)
+    exact_qq_cross_product_identity(projected_imag, sp.S.Zero, x)
+
+    exact_nonzero = {
+        "tiny_rational_offset": sp.Rational(1, 10**30),
+        "tiny_half_root_offset": sp.sqrt(d) * sp.Rational(1, 10**30),
+        "imaginary_sign_flip": sp.I / (1 + sp.I * x) + sp.I / (1 - sp.I * x),
+    }
+    for label, value in exact_nonzero.items():
+        rationalized = rationalize_half_root_gaussian_denominators(value, x)
+        if half_root_compaction.exact_equal(rationalized, 0, x):
+            raise AssertionError(
+                f"dense half-root rationalization hid nonzero {label}"
+            )
+
+    rejects = {
+        "unsupported_sqrt_x2": sp.sqrt(x**2),
+        "unsupported_sqrt_1_minus_x": sp.sqrt(1 - x),
+        "mixed_root_denominator": 1 / (1 + sp.sqrt(d)),
+        "unsupported_float": sp.Float("0.1") / (1 + sp.I * x),
+        "unsupported_pi": sp.pi / (1 + sp.I * x),
+        "unsupported_function": sp.sin(x),
+        "unsupported_abs": sp.Abs(x),
+        "extra_symbol": sp.Symbol("dense_extra") / (1 + sp.I * x),
+        "nonfinite_nan": sp.nan,
+        "nonfinite_infinity": sp.oo,
+        "zero_gaussian_denominator": sp.Mul(
+            1,
+            sp.Pow((1 + sp.I * x) - (1 + sp.I * x), -1, evaluate=False),
+            evaluate=False,
+        ),
+    }
+    for label, value in rejects.items():
+        try:
+            rationalize_half_root_gaussian_denominators(value, x)
+        except (RegularityError, half_root_compaction.UnsupportedChartComponent):
+            continue
+        raise AssertionError(
+            f"dense half-root rationalization accepted negative control: {label}"
+        )
+
+    return {
+        "positive_controls": list(positives),
+        "real_denominator_controls": real_denominator_controls,
+        "rationalized_projection_passes_unchanged_scalar_split": True,
+        "exact_nonzero_controls": list(exact_nonzero),
+        "rejected_controls": list(rejects),
+        "component_endpoint_poles_allowed": True,
+        "method": (
+            "split A+sqrt(1-x**2)B, rationalize QQ(I)(x) coefficients with "
+            "Dr**2+Di**2, then recombine without global radical cancel"
+        ),
+    }
 
 
 def integrate_normalized_parts(
@@ -3282,7 +3618,7 @@ def verify_m1_half_root_phase_pair_probe(output_dir: Path | None) -> dict[str, A
     })
     controls: dict[str, Any] = {}
     control_steps: tuple[tuple[str, Callable[[], dict[str, Any]]], ...] = (
-        ("legendre_norms", lambda: verify_legendre_norms(True, True, True)),
+        ("legendre_norms", lambda: verify_legendre_norms(True, True, True, True)),
         ("round_weak_anchor", verify_manual_round_anchor),
         ("manufactured_realification", verify_realification_controls),
     )
@@ -3421,6 +3757,36 @@ def verify_m1_half_root_phase_pair_probe(output_dir: Path | None) -> dict[str, A
         compaction_tick,
         per_column_equality_checks=per_column_equality_checks,
         dense_equality_checks=dense_equality_checks,
+    )
+
+    rationalize_tick = substage(
+        "rationalize_half_root_dense_phase_pair", "start", None, m=m
+    )
+    dense_left_jets, dense_left_rationalized_checks = (
+        rationalize_half_root_dense_jets(dense_left_jets, x, "dense_left")
+    )
+    dense_right_jets, dense_right_rationalized_checks = (
+        rationalize_half_root_dense_jets(dense_right_jets, x, "dense_right")
+    )
+    dense_lapse_profiles, dense_lapse_rationalized_checks = (
+        rationalize_half_root_dense_lapse_profiles(dense_lapse_profiles, x)
+    )
+    dense_rationalization_checks = (
+        dense_left_rationalized_checks
+        + dense_right_rationalized_checks
+        + dense_lapse_rationalized_checks
+    )
+    if dense_rationalization_checks != 88:
+        raise AssertionError(
+            "m=1 expected 88 dense gaussian rationalization checks, "
+            f"got {dense_rationalization_checks}"
+        )
+    substage(
+        "rationalize_half_root_dense_phase_pair",
+        "done",
+        rationalize_tick,
+        dense_rationalization_checks=dense_rationalization_checks,
+        method="QQ(I)(x) coefficients over real QQ[x] denominators",
     )
 
     block_specs: tuple[tuple[str, str, Callable[..., sp.Expr], int], ...] = (
@@ -3617,6 +3983,10 @@ def verify_m1_half_root_phase_pair_probe(output_dir: Path | None) -> dict[str, A
             "real_channel_imaginary_zero_checks": 4,
             "per_column_equality_checks": per_column_equality_checks,
             "dense_equality_checks": dense_equality_checks,
+            "dense_gaussian_rationalization_checks": dense_rationalization_checks,
+            "dense_gaussian_rationalization": (
+                "QQ(I)(x) coefficients rewritten over real QQ[x] denominators"
+            ),
             "imaginary_function_witness_seen_so_far": imaginary_witness,
             "wrong_sign_rejected_so_far": wrong_sign_rejected,
             "max_numeric_scaled_error": max(numeric_errors),
@@ -3712,8 +4082,16 @@ def verify_m1_half_root_phase_pair_probe(output_dir: Path | None) -> dict[str, A
         "real_channel_imaginary_zero_checks": exact_zero_imaginary_checks,
         "per_column_equality_checks": per_column_equality_checks,
         "dense_equality_checks": dense_equality_checks,
-        "total_equality_checks": per_column_equality_checks + dense_equality_checks,
+        "dense_gaussian_rationalization_checks": dense_rationalization_checks,
+        "total_equality_checks": (
+            per_column_equality_checks
+            + dense_equality_checks
+            + dense_rationalization_checks
+        ),
         "component_compaction": "A + sqrt(1-x**2) B over QQ(I)(x)",
+        "dense_gaussian_rationalization": (
+            "QQ(I)(x) coefficients rewritten over real QQ[x] denominators"
+        ),
         "half_root_component_helper_used": True,
         "global_radical_cancel_after_recombine": False,
         "final_scalar_regularity_guard": "existing FixedChartEvaluator/clean_expr path",
