@@ -1,0 +1,36 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "controls",
+      "of": 3,
+      "unit": "batches"
+    },
+    {
+      "phase": "realfield",
+      "of": 12,
+      "unit": "block/family pairs"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "checker result"
+    }
+  ],
+  "brief": {
+    "question": "Do the three remaining m1 actual-profile family pairs satisfy pointwise positive-sine phase identities in all four density/flux blocks?",
+    "healthy": "Fixed L2,m1,r3/2,epsilon1/4,nq10,na2; only pairs(0,1),(1,0),(1,1). All2080 component identities,720 guarded terms,12 completed block/family pairs,48 pointwise plus48 reality identities,12 complex+48 real ladders,actual nonzero imaginary-function wrong-sign rejection; final m1_half_root_phase_remaining_probe_passed=1.",
+    "noise": "Half-root compaction and scalar normalization can be lengthy. Read side/family/term/channel breadcrumbs. Zero initial refinement is unmeasured. A saved block partial is not aggregate success. Matrix residuals may be numerical zero while exact identities are separately proved.",
+    "worth_a_flag": "Traceback, typed half-root/Gaussian/scalar rejection, family/count/radius drift, failed exact or quadrature gate, absent actual witness, or wall/RSS stop. Expected prep counts1728+176+176=2080. Long normalization alone is not a failure; cap may bind near the last pair.",
+    "from_parent": "Accepted family00 run35dbcde3 took96.875s supervised,215072768B RSS; component prep about26s and blocks68.25s. This child builds two families once and evaluates only three new pairs. Extrapolation258-262s is uncertain and leaves limited headroom under300s.",
+    "decided": "One local CPU run with unchanged300s/2GiB sampled RSS/15:00UTC cutoff, isolated pins and numerical gates. No parent-partial reuse, slots, snapshot, full2x2 invocation, m1r2 or radial/operator claim. Accepted parent is frozen."
+  },
+  "watch": {
+    "minGapS": 120,
+    "maxGapS": 180
+  }
+}

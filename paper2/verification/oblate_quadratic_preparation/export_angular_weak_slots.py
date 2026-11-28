@@ -47,6 +47,9 @@ COMPACT_PROFILE_PROBE_RESULT_NAME = "compact-profile-probe-checks.json"
 COMPACT_PROFILE_R2_PROBE_RESULT_NAME = "compact-profile-r2-probe-checks.json"
 M1_HALF_ROOT_ARITHMETIC_PROBE_RESULT_NAME = "m1-half-root-arithmetic-probe-checks.json"
 M1_HALF_ROOT_PHASE_PAIR_PROBE_RESULT_NAME = "m1-half-root-phase-pair-checks.json"
+M1_HALF_ROOT_PHASE_REMAINING_PROBE_RESULT_NAME = (
+    "m1-half-root-phase-remaining-checks.json"
+)
 M2_RATIONAL_ARITHMETIC_PROBE_RESULT_NAME = "m2-rational-arithmetic-probe-checks.json"
 M2_REALFIELD_PHASE_PROBE_RESULT_NAME = "m2-realfield-phase-probe-checks.json"
 M2_SINGLE_SNAPSHOT_RESULT_NAME = "m2-single-snapshot-checks.json"
@@ -65,6 +68,7 @@ M2_REALFIELD_PHASE_BLOCKS = (
 )
 M2_REALFIELD_PHASE_STEPS = 16
 M1_HALF_ROOT_PHASE_PAIR_STEPS = 4
+M1_HALF_ROOT_PHASE_REMAINING_STEPS = 12
 M2_SINGLE_SNAPSHOT_SLOT_FAMILIES = (
     "potential_density",
     "lapse_density",
@@ -4129,6 +4133,614 @@ def verify_m1_half_root_phase_pair_probe(output_dir: Path | None) -> dict[str, A
     return result
 
 
+
+def verify_m1_half_root_phase_remaining_probe(output_dir: Path | None) -> dict[str, Any]:
+    started = now()
+    if output_dir is not None:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        (output_dir / PROGRESS_NAME).write_text("")
+
+    mode = "m1-half-root-phase-remaining-probe"
+    write_progress(output_dir, {
+        "phase": "setup",
+        "step": 1,
+        "of": 1,
+        "unit": "environment",
+        "plan": realfield_runtime_plan(M1_HALF_ROOT_PHASE_REMAINING_STEPS),
+        "mode": mode,
+    })
+    write_progress(output_dir, {
+        "phase": "controls",
+        "step": 0,
+        "of": CONTROL_BATCHES,
+        "unit": "batches",
+        "m": {"completed_control_batches": 0},
+    })
+    controls: dict[str, Any] = {}
+    control_steps: tuple[tuple[str, Callable[[], dict[str, Any]]], ...] = (
+        ("legendre_norms", lambda: verify_legendre_norms(True, True, True, True)),
+        ("round_weak_anchor", verify_manual_round_anchor),
+        ("manufactured_realification", verify_realification_controls),
+    )
+    for index, (name, control) in enumerate(control_steps, start=1):
+        tick = substage(name, "start")
+        controls[name] = control()
+        substage(name, "done", tick)
+        write_checkpoint(output_dir, started, f"control_{name}", controls[name])
+        write_progress(output_dir, {
+            "phase": "controls",
+            "step": index,
+            "of": CONTROL_BATCHES,
+            "unit": "batches",
+            "m": {"completed_control_batches": index},
+        })
+
+    m = 1
+    r_value = sp.Rational(3, 2)
+    family_pairs = [(0, 1), (1, 0), (1, 1)]
+    if family_pairs != [(0, 1), (1, 0), (1, 1)]:
+        raise AssertionError(f"unexpected m=1 remaining family pairs: {family_pairs}")
+    data = kinematics.sector(L_CUTOFF, m)
+    expected_spatial_labels = [
+        ("lambda", 1, 1),
+        ("X", 1, 1),
+        ("V_polar", 1, 1),
+        ("V_axial", 1, 1),
+        ("lambda", 2, 1),
+        ("X", 2, 1),
+        ("V_polar", 2, 1),
+        ("V_axial", 2, 1),
+        ("C_polar", 2, 1),
+        ("C_axial", 2, 1),
+    ]
+    expected_lapse_labels = [("a", 1, 1), ("a", 2, 1)]
+    if data["spatial_labels"] != expected_spatial_labels:
+        raise AssertionError(f"m=1 spatial label sequence changed: {data['spatial_labels']}")
+    if data["lapse_labels"] != expected_lapse_labels:
+        raise AssertionError(f"m=1 lapse label sequence changed: {data['lapse_labels']}")
+    nq = len(data["spatial_labels"])
+    na = len(data["lapse_labels"])
+    if len(data["spatial_tangents"]) != 10 or nq != 10 or na != 2:
+        raise AssertionError(f"m=1 phase expected nq=10, na=2; got {nq}, {na}")
+
+    x = data["x"]
+    substitutions = {data["r"]: r_value, data["epsilon"]: EPSILON_VALUE}
+    fixed_data = fixed_metric_data(data, substitutions)
+    evaluator = FixedChartEvaluator(x, {})
+    gamma = weak.connection(data)
+    left_coeffs = [sp.Rational(index + 1, 13) for index in range(nq)]
+    right_coeffs = [sp.Rational(2 * index + 3, 17) for index in range(nq)]
+    lapse_coeffs = [sp.Rational(3 * index + 1, 19) for index in range(na)]
+    profile_spans = profile_span_determinants(data, substitutions)
+
+    write_progress(output_dir, {
+        "phase": "realfield",
+        "step": 0,
+        "of": M1_HALF_ROOT_PHASE_REMAINING_STEPS,
+        "unit": "block/family pairs",
+        "m": {
+            "completed_realfield_family_pairs": 0,
+            "pointwise_identity_count": 0,
+            "max_scaled_refinement_error": 0.0,
+        },
+    })
+
+    families = (0, 1)
+    build_tick = substage(
+        "build_per_column_profiles",
+        "start",
+        None,
+        m=m,
+        family_pairs=family_pairs,
+    )
+    left_family_raw = [
+        fixed_profile_spatial_jets(
+            data, left_coeffs, "left", family, gamma, substitutions
+        )
+        for family in families
+    ]
+    right_family_raw = [
+        fixed_profile_spatial_jets(
+            data, right_coeffs, "right", family, gamma, substitutions
+        )
+        for family in families
+    ]
+    lapse_family_raw = [
+        fixed_profile_lapse_profiles(data, lapse_coeffs, family, substitutions)
+        for family in families
+    ]
+    substage("build_per_column_profiles", "done", build_tick, m=m, family_pairs=family_pairs)
+
+    for family in families:
+        for side, jets in (
+            (f"m1_left_per_column_raw[{family}]", left_family_raw[family][0]),
+            (f"m1_right_per_column_raw[{family}]", right_family_raw[family][0]),
+        ):
+            if len(jets) != nq:
+                raise AssertionError(f"{side} expected {nq} jets, got {len(jets)}")
+            for index, jet in enumerate(jets):
+                assert_jet_shape(jet, f"{side}[{index}]")
+        if len(lapse_family_raw[family][0]) != na:
+            raise AssertionError(
+                f"m1 lapse family {family} expected {na} rows"
+            )
+
+    build_tick = substage(
+        "build_dense_profiles",
+        "start",
+        None,
+        m=m,
+        family_pairs=family_pairs,
+    )
+    dense_left_raw = [
+        fixed_dense_spatial_jet(
+            data, left_coeffs, "left", family, gamma, substitutions
+        )
+        for family in families
+    ]
+    dense_right_raw = [
+        fixed_dense_spatial_jet(
+            data, right_coeffs, "right", family, gamma, substitutions
+        )
+        for family in families
+    ]
+    dense_lapse_raw = [
+        fixed_dense_lapse_profile(data, lapse_coeffs, family, substitutions)
+        for family in families
+    ]
+    substage("build_dense_profiles", "done", build_tick, m=m, family_pairs=family_pairs)
+    for family in families:
+        assert_jet_shape(dense_left_raw[family][0], f"m1_dense_left_raw[{family}]")
+        assert_jet_shape(dense_right_raw[family][0], f"m1_dense_right_raw[{family}]")
+
+    compaction_tick = substage("compact_half_root_phase_pair", "start", None, m=m)
+    left_jets = []
+    right_jets = []
+    lapse_profiles = []
+    left_checks = 0
+    right_checks = 0
+    lapse_checks = 0
+    for family in families:
+        compact_left, checks = compact_half_root_jet_list(
+            left_family_raw[family][0], x, f"left{family}"
+        )
+        left_jets.append(compact_left)
+        left_checks += checks
+        compact_right, checks = compact_half_root_jet_list(
+            right_family_raw[family][0], x, f"right{family}"
+        )
+        right_jets.append(compact_right)
+        right_checks += checks
+        compact_lapse, checks = compact_half_root_lapse_profiles(
+            lapse_family_raw[family][0], x, f"lapse{family}"
+        )
+        lapse_profiles.append(compact_lapse)
+        lapse_checks += checks
+    dense_left_jets, dense_left_checks = compact_half_root_jet_list(
+        [dense_left_raw[family][0] for family in families], x, "dense_left"
+    )
+    dense_right_jets, dense_right_checks = compact_half_root_jet_list(
+        [dense_right_raw[family][0] for family in families], x, "dense_right"
+    )
+    dense_lapse_profiles, dense_lapse_checks = compact_half_root_lapse_profiles(
+        [dense_lapse_raw[family][:2] for family in families], x, "dense_lapse"
+    )
+    per_column_equality_checks = left_checks + right_checks + lapse_checks
+    dense_equality_checks = (
+        dense_left_checks + dense_right_checks + dense_lapse_checks
+    )
+    if per_column_equality_checks != 1728:
+        raise AssertionError(
+            "m=1 expected 1728 per-column equality checks, "
+            f"got {per_column_equality_checks}"
+        )
+    if dense_equality_checks != 176:
+        raise AssertionError(
+            f"m=1 expected 176 dense equality checks, got {dense_equality_checks}"
+        )
+    substage(
+        "compact_half_root_phase_pair",
+        "done",
+        compaction_tick,
+        per_column_equality_checks=per_column_equality_checks,
+        dense_equality_checks=dense_equality_checks,
+    )
+
+    rationalize_tick = substage(
+        "rationalize_half_root_dense_phase_pair", "start", None, m=m
+    )
+    dense_left_jets, dense_left_rationalized_checks = (
+        rationalize_half_root_dense_jets(dense_left_jets, x, "dense_left")
+    )
+    dense_right_jets, dense_right_rationalized_checks = (
+        rationalize_half_root_dense_jets(dense_right_jets, x, "dense_right")
+    )
+    dense_lapse_profiles, dense_lapse_rationalized_checks = (
+        rationalize_half_root_dense_lapse_profiles(dense_lapse_profiles, x)
+    )
+    dense_rationalization_checks = (
+        dense_left_rationalized_checks
+        + dense_right_rationalized_checks
+        + dense_lapse_rationalized_checks
+    )
+    if dense_rationalization_checks != 176:
+        raise AssertionError(
+            "m=1 expected 176 dense gaussian rationalization checks, "
+            f"got {dense_rationalization_checks}"
+        )
+    substage(
+        "rationalize_half_root_dense_phase_pair",
+        "done",
+        rationalize_tick,
+        dense_rationalization_checks=dense_rationalization_checks,
+        method="QQ(I)(x) coefficients over real QQ[x] denominators",
+    )
+
+    block_specs: tuple[tuple[str, str, Callable[..., sp.Expr], int], ...] = (
+        ("potential_density", "spatial", weak.potential_density, nq * nq),
+        ("potential_radial_flux", "spatial", weak.potential_boundary_flux, nq * nq),
+        ("lapse_density", "lapse", lapse_density_for_scalar, na * nq),
+        ("lapse_radial_flux", "lapse", lapse_flux_for_scalar, na * nq),
+    )
+
+    completed = 0
+    guarded_complex_terms = 0
+    pointwise_identities = 0
+    exact_zero_imaginary_checks = 0
+    max_scaled = 0.0
+    imaginary_witness: dict[str, Any] | None = None
+    wrong_sign_rejected = False
+    block_results = []
+    matrix_errors: dict[str, float] = {}
+
+    for lf, rf in family_pairs:
+        for block, kind, density, expected_terms in block_specs:
+            pair_tick = substage(
+                "realfield_block_family",
+                "start",
+                None,
+                block=block,
+                lf=lf,
+                rf=rf,
+            )
+            if kind == "spatial":
+                terms = potential_pair_terms(
+                    left_jets[lf], right_jets[rf], fixed_data, density
+                )
+                dense_left = dense_left_jets[lf]
+                dense_right = dense_right_jets[rf]
+                dense_lapse = (sp.S.Zero, sp.S.Zero)
+            else:
+                terms = lapse_pair_terms(
+                    lapse_profiles[lf], right_jets[rf], fixed_data, density, block
+                )
+                dense_left = {}
+                dense_right = dense_right_jets[rf]
+                dense_lapse = dense_lapse_profiles[lf]
+            if len(terms) != expected_terms:
+                raise AssertionError(
+                    f"m=1 {block} expected {expected_terms} terms, got {len(terms)}"
+                )
+
+            complex_real, complex_imag, normalize_payload = sum_complex_pair_terms(
+                terms, x, block, lf, rf
+            )
+            guarded_complex_terms += normalize_payload["guarded_terms"]
+            complex_ladder, complex_scaled = ladder_for_normalized_parts(
+                evaluator, complex_real, complex_imag
+            )
+            complex_value = complex(*complex_ladder["values"]["96"])
+            max_scaled = max(max_scaled, complex_scaled)
+
+            real_entries: dict[str, Any] = {}
+            real_numeric = np.zeros((2, 2), dtype=np.complex128)
+            for left_component in range(2):
+                for right_component in range(2):
+                    channel_tick = substage(
+                        "realfield_channel",
+                        "start",
+                        None,
+                        block=block,
+                        lf=lf,
+                        rf=rf,
+                        left_component=left_component,
+                        right_component=right_component,
+                    )
+                    averaged_density = real_phase_average_density(
+                        block,
+                        fixed_data,
+                        dense_left,
+                        dense_right,
+                        dense_lapse,
+                        left_component,
+                        right_component,
+                    )
+                    normalization_tick = substage(
+                        "realfield_channel_normalize",
+                        "start",
+                        None,
+                        block=block,
+                        lf=lf,
+                        rf=rf,
+                        left_component=left_component,
+                        right_component=right_component,
+                    )
+                    real_cache: dict[str, sp.Expr] = {}
+                    real_part, imag_part = normalized_scalar_parts(
+                        averaged_density, x, real_cache
+                    )
+                    substage(
+                        "realfield_channel_normalize",
+                        "done",
+                        normalization_tick,
+                        block=block,
+                        lf=lf,
+                        rf=rf,
+                        left_component=left_component,
+                        right_component=right_component,
+                    )
+                    exact_qq_cross_product_identity(imag_part, sp.S.Zero, x)
+                    exact_zero_imaginary_checks += 1
+
+                    expected_name, expected = rectangular_expected(
+                        complex_real, complex_imag, left_component, right_component
+                    )
+                    identity = exact_qq_cross_product_identity(real_part, expected, x)
+                    pointwise_identities += 1
+                    if (
+                        imaginary_witness is None
+                        and expected_name != "real"
+                        and expected != 0
+                    ):
+                        imaginary_witness = {
+                            "block": block,
+                            "lf": lf,
+                            "rf": rf,
+                            "left_component": left_component,
+                            "right_component": right_component,
+                            "expected": expected_name,
+                            "witness": str(expected),
+                        }
+                        try:
+                            exact_qq_cross_product_identity(real_part, -expected, x)
+                        except AssertionError:
+                            wrong_sign_rejected = True
+                        else:
+                            raise AssertionError(
+                                "m=1 half-root realfield wrong-sign control did not fail"
+                            )
+
+                    real_ladder, real_scaled = ladder_for_normalized_parts(
+                        evaluator, real_part, imag_part
+                    )
+                    real_value = complex(*real_ladder["values"]["96"])
+                    real_numeric[left_component, right_component] = real_value
+                    max_scaled = max(max_scaled, real_scaled)
+                    key = f"{left_component}{right_component}"
+                    real_entries[key] = {
+                        "expected": expected_name,
+                        "identity": identity,
+                        "imaginary_part_zero": True,
+                        "quadrature": real_ladder,
+                        "max_scaled_refinement_error": real_scaled,
+                    }
+                    substage(
+                        "realfield_channel",
+                        "done",
+                        channel_tick,
+                        block=block,
+                        lf=lf,
+                        rf=rf,
+                        left_component=left_component,
+                        right_component=right_component,
+                    )
+
+            target = np.array(
+                [
+                    [complex_value.real, complex_value.imag],
+                    [-complex_value.imag, complex_value.real],
+                ],
+                dtype=np.complex128,
+            )
+            numeric_errors = [
+                assert_close(
+                    real_numeric[left_component, right_component],
+                    target[left_component, right_component],
+                    f"m1 half-root realfield {block} {(lf, rf)} "
+                    f"{left_component}{right_component}",
+                )
+                for left_component in range(2)
+                for right_component in range(2)
+            ]
+            matrix_key = f"{block}_lf{lf}_rf{rf}"
+            matrix_errors[matrix_key] = float(np.max(np.abs(real_numeric - target)))
+            if matrix_errors[matrix_key] > 1e-9:
+                raise AssertionError(
+                    f"m1 realfield matrix mismatch {matrix_key}: "
+                    f"{matrix_errors[matrix_key]}"
+                )
+
+            pair_result = {
+                "mode": mode,
+                "m": m,
+                "r": str(r_value),
+                "epsilon": str(EPSILON_VALUE),
+                "block": block,
+                "lf": lf,
+                "rf": rf,
+                "diagnostic_only": True,
+                "angular_snapshot": False,
+                "raw_slot_export_performed": False,
+                "snapshot_file_written": False,
+                "full_m1_phase_performed": False,
+                "already_accepted_family_pairs": [[0, 0]],
+                "family_pairs": [[lf, rf]],
+                "requested_family_pairs": [list(pair) for pair in family_pairs],
+                "half_root_component_helper_used": True,
+                "component_compaction": "A + sqrt(1-x**2) B over QQ(I)(x)",
+                "component_poles_allowed": True,
+                "source_sha256": source_sha256(include_half_root_component=True),
+                "phase_count": 4,
+                "equivalent_uniform_phi_nodes": 4 * m,
+                "complex_guarded_terms": normalize_payload["guarded_terms"],
+                "complex_normalization": normalize_payload,
+                "complex_quadrature": complex_ladder,
+                "complex_value_order96": cscalar(complex_value),
+                "real_entries": real_entries,
+                "pointwise_identity_count": 4,
+                "real_channel_imaginary_zero_checks": 4,
+                "per_column_equality_checks": per_column_equality_checks,
+                "dense_equality_checks": dense_equality_checks,
+                "dense_gaussian_rationalization_checks": dense_rationalization_checks,
+                "dense_gaussian_rationalization": (
+                    "QQ(I)(x) coefficients rewritten over real QQ[x] denominators"
+                ),
+                "imaginary_function_witness_seen_so_far": imaginary_witness,
+                "wrong_sign_rejected_so_far": wrong_sign_rejected,
+                "max_numeric_scaled_error": max(numeric_errors),
+                "elapsed_seconds": now() - pair_tick,
+            }
+            if output_dir is not None:
+                safe_write_json(
+                    output_dir / f"m1-half-root-realfield-{block}-lf{lf}-rf{rf}.json",
+                    pair_result,
+                )
+                write_checkpoint(
+                    output_dir,
+                    started,
+                    f"m1_half_root_realfield_{block}_lf{lf}_rf{rf}",
+                    pair_result,
+                )
+            block_results.append(pair_result)
+            completed += 1
+            write_progress(output_dir, {
+                "phase": "realfield",
+                "step": completed,
+                "of": M1_HALF_ROOT_PHASE_REMAINING_STEPS,
+                "unit": "block/family pairs",
+                "m": {
+                    "completed_realfield_family_pairs": completed,
+                    "pointwise_identity_count": pointwise_identities,
+                    "max_scaled_refinement_error": max_scaled,
+                },
+            })
+            substage(
+                "realfield_block_family",
+                "done",
+                pair_tick,
+                block=block,
+                lf=lf,
+                rf=rf,
+                completed=completed,
+            )
+
+    if completed != M1_HALF_ROOT_PHASE_REMAINING_STEPS:
+        raise AssertionError(f"expected 12 completed block/family pairs, got {completed}")
+    if guarded_complex_terms != 720:
+        raise AssertionError(f"expected 720 guarded complex terms, got {guarded_complex_terms}")
+    if pointwise_identities != 48:
+        raise AssertionError(f"expected 48 pointwise identities, got {pointwise_identities}")
+    if exact_zero_imaginary_checks != 48:
+        raise AssertionError(
+            "expected 48 real-channel imaginary zero checks, "
+            f"got {exact_zero_imaginary_checks}"
+        )
+    if not wrong_sign_rejected or imaginary_witness is None:
+        raise AssertionError("m=1 half-root realfield did not reject a nonzero imaginary wrong sign")
+
+    result = {
+        "status": "passed",
+        "mode": mode,
+        "scope": "m=1 remaining-family half-root positive-sine phase diagnostic",
+        "diagnostic_only": True,
+        "row_arithmetic_comparison_only": False,
+        "angular_snapshot": False,
+        "raw_slot_export_performed": False,
+        "full_slots_built": False,
+        "snapshot_file_written": False,
+        "six_snapshot_export_performed": False,
+        "production_path_compaction": False,
+        "production_compaction_integrated": False,
+        "actual_realfield_oracle_performed": True,
+        "full_m1_phase_performed": False,
+        "already_accepted_family_pairs": [[0, 0]],
+        "synthetic_slot_compaction_performed": False,
+        "raw_slot_reconstruction_performed": False,
+        "radial_projection": False,
+        "finite_assembly": False,
+        "boundary_domain_selected": False,
+        "kernel_preservation": False,
+        "operator_spectrum": False,
+        "component_poles_allowed": True,
+        "L": L_CUTOFF,
+        "m_values": [m],
+        "r_values": [str(r_value)],
+        "m": m,
+        "r": str(r_value),
+        "epsilon": str(EPSILON_VALUE),
+        "family_pairs": [list(pair) for pair in family_pairs],
+        "nq": nq,
+        "na": na,
+        "spatial_labels": [label_tuple(label) for label in data["spatial_labels"]],
+        "lapse_labels": [label_tuple(label) for label in data["lapse_labels"]],
+        "blocks": list(M2_REALFIELD_PHASE_BLOCKS),
+        "phase_count": 4,
+        "equivalent_uniform_phi_nodes": 4 * m,
+        "realfield_pairs": M1_HALF_ROOT_PHASE_REMAINING_STEPS,
+        "guarded_complex_terms": guarded_complex_terms,
+        "complex_ladders": M1_HALF_ROOT_PHASE_REMAINING_STEPS,
+        "real_ladders": 48,
+        "pointwise_cross_product_identities": pointwise_identities,
+        "real_channel_imaginary_zero_checks": exact_zero_imaginary_checks,
+        "per_column_equality_checks": per_column_equality_checks,
+        "dense_equality_checks": dense_equality_checks,
+        "dense_gaussian_rationalization_checks": dense_rationalization_checks,
+        "total_equality_checks": (
+            per_column_equality_checks
+            + dense_equality_checks
+            + dense_rationalization_checks
+        ),
+        "component_compaction": "A + sqrt(1-x**2) B over QQ(I)(x)",
+        "dense_gaussian_rationalization": (
+            "QQ(I)(x) coefficients rewritten over real QQ[x] denominators"
+        ),
+        "half_root_component_helper_used": True,
+        "global_radical_cancel_after_recombine": False,
+        "final_scalar_regularity_guard": "existing FixedChartEvaluator/clean_expr path",
+        "imaginary_function_witness": imaginary_witness,
+        "wrong_sign_rejected": wrong_sign_rejected,
+        "max_scaled_refinement_error": max_scaled,
+        "matrix_max_abs_errors": matrix_errors,
+        "profile_span_determinants": profile_spans,
+        "controls": controls,
+        "block_family_results": block_results,
+        "source_sha256": source_sha256(include_half_root_component=True),
+        "python": platform.python_version(),
+        "dependencies": {"numpy": np.__version__, "sympy": sp.__version__},
+        "elapsed_seconds": now() - started,
+    }
+    if output_dir is not None:
+        write_progress(output_dir, {
+            "phase": "export",
+            "step": 0,
+            "of": 1,
+            "unit": "checker result",
+        })
+        safe_write_json(output_dir / M1_HALF_ROOT_PHASE_REMAINING_PROBE_RESULT_NAME, result)
+        write_progress(output_dir, {
+            "phase": "export",
+            "step": 1,
+            "of": 1,
+            "unit": "checker result",
+            "m": {
+                "m1_half_root_phase_remaining_probe_passed": 1,
+                "elapsed_seconds": now() - started,
+            },
+        })
+    print("PASS m1-half-root-phase-remaining-probe", flush=True)
+    return result
+
+
 def verify_m2_rational_arithmetic_probe(output_dir: Path | None) -> dict[str, Any]:
     started = now()
     if output_dir is not None:
@@ -5706,6 +6318,7 @@ def parse_args() -> argparse.Namespace:
             "compact-profile-r2-probe",
             "m1-half-root-arithmetic-probe",
             "m1-half-root-phase-pair-probe",
+            "m1-half-root-phase-remaining-probe",
             "m2-rational-arithmetic-probe",
             "m2-realfield-phase-probe",
             "m2-single-snapshot-probe",
@@ -5724,6 +6337,8 @@ def main() -> None:
         verify_m1_half_root_arithmetic_probe(args.output_dir)
     elif args.mode == "m1-half-root-phase-pair-probe":
         verify_m1_half_root_phase_pair_probe(args.output_dir)
+    elif args.mode == "m1-half-root-phase-remaining-probe":
+        verify_m1_half_root_phase_remaining_probe(args.output_dir)
     elif args.mode == "m2-rational-arithmetic-probe":
         verify_m2_rational_arithmetic_probe(args.output_dir)
     elif args.mode == "m2-realfield-phase-probe":

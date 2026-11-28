@@ -1,0 +1,106 @@
+{
+  "status": "static_preflight_passed_scientific_execution_not_performed",
+  "experiment_id": "1321f7a3-a879-4e72-bb89-560854a09e0c",
+  "mode": "m1-half-root-phase-remaining-probe",
+  "accepted_parent_source": "acdc32f9e912c8c03e1ae3959b3bb0a646950116",
+  "accepted_archive_commit": "6079bb629aa3d2082c283068921b4e12e2a5ba78",
+  "source_sha256": {
+    "export_angular_weak_slots.py": "15c805c72a0e58b2a80874731dd94174f6aff0a4479d3760c7b6041bc4e65970",
+    "chart_component_compaction.py": "d2fb8d607ce75fd7185219fa1841e898dd27b4737eb494f26b14f78e0c19dbb1",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "84fd7444476293f5bad1fe406e9a904d3cabf9fa9ac726840850a061dad47c62",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b",
+    "test_weak_supervisor.py": "43865db06b2b93852343b1bafd561e8e7db7b065336a54bfb30780a100500f6d"
+  },
+  "exporter_ast_delta": {
+    "added": [
+      "verify_m1_half_root_phase_remaining_probe"
+    ],
+    "removed": [],
+    "changed": [
+      "main",
+      "parse_args"
+    ],
+    "sha256": "15c805c72a0e58b2a80874731dd94174f6aff0a4479d3760c7b6041bc4e65970"
+  },
+  "protected_source_bytes_unchanged": true,
+  "accepted_family00_verifier_ast_unchanged": true,
+  "all_existing_scientific_helpers_and_modes_ast_unchanged": true,
+  "supervisor_delta": [
+    "mode",
+    "output_directory",
+    "preparation_comment"
+  ],
+  "static_checks": [
+    "AST parse of seven Python files",
+    "in-memory bytecode compile without imports",
+    "plan JSON parse and1/3/12/1 counts",
+    "view XML parse",
+    "git diff --check"
+  ],
+  "mocked_standard_library_supervisor_tests": {
+    "count": 9,
+    "passed": 9,
+    "fresh_run": true,
+    "scientific_child_launched": false
+  },
+  "expected": {
+    "m": 1,
+    "r": "3/2",
+    "epsilon": "1/4",
+    "family_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "already_accepted_family_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "per_column_equality_checks": 1728,
+    "dense_equality_checks": 176,
+    "dense_gaussian_rationalization_checks": 176,
+    "total_equality_checks": 2080,
+    "guarded_complex_terms": 720,
+    "pointwise_identities": 48,
+    "reality_identities": 48,
+    "complex_ladders": 12,
+    "real_ladders": 48,
+    "completed_block_family_pairs": 12
+  },
+  "plan_counts": [
+    1,
+    3,
+    12,
+    1
+  ],
+  "runtime_estimates": {
+    "decomposed_parent_extrapolation_seconds": [
+      258,
+      262
+    ],
+    "stage_scaled_card_seconds_approx": 288,
+    "measured_child_runtime": false,
+    "cap_may_bind": true
+  },
+  "wall_budget_seconds": 300,
+  "sampled_group_rss_budget_bytes": 2147483648,
+  "approval_end_utc": "2026-11-28T15:00:00+00:00",
+  "scientific_execution_performed": false,
+  "raw_slot_export_performed": false,
+  "snapshot_file_written": false,
+  "full_m1_phase_performed": false
+}
