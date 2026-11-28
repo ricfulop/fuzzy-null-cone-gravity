@@ -1,0 +1,34 @@
+{
+  "state": "mathematical method accepted; scientific evaluation unexecuted",
+  "reviewed_sha256": {
+    "README.md": "45c814d6484f40457013951133b8255d5d42805ec814c8814738471661877343",
+    "provenance.json": "35aa48acd67a1ed84d3fb9df00a4e70845cc6e11a3409f11f466680bfaa17256"
+  },
+  "independent_reviews": [
+    {
+      "chat": "chat_a5b5e2ce-57b2-4a0e-a165-c2a67a997cb1",
+      "message": "msg_6f2cd6c3",
+      "outcome": "GO on corrected mathematical method and hashes"
+    },
+    {
+      "chat": "chat_2f3d47b3-1e7e-ace4-7757-6f7fc7900d9d",
+      "message": "msg_88d2bd0c",
+      "outcome": "GO on corrected method and frozen scientific source"
+    }
+  ],
+  "packaging_changes": [
+    {
+      "file": "README.md",
+      "before": "**Analytical method preparation; independent written review pending.**",
+      "after": "**Independently reviewed analytical method preparation.**"
+    },
+    {
+      "file": "provenance.json",
+      "field": "status",
+      "before": "analytical_method_preparation_independent_written_review_pending",
+      "after": "analytical_method_preparation_independent_written_reviews_accepted"
+    }
+  ],
+  "equations_changed_by_packaging": false,
+  "scientific_invocations": 0
+}

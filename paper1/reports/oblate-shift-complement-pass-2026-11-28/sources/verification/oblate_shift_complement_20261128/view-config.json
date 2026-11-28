@@ -1,0 +1,75 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "input_verification",
+      "of": 1,
+      "unit": "input"
+    },
+    {
+      "phase": "block_catalog",
+      "of": 1,
+      "unit": "block"
+    },
+    {
+      "phase": "radial_scaling_and_columns",
+      "of": 1,
+      "unit": "block"
+    },
+    {
+      "phase": "integrand_normalization",
+      "of": 1,
+      "unit": "entry"
+    },
+    {
+      "phase": "congruence_and_leading_controls",
+      "of": 1,
+      "unit": "control"
+    },
+    {
+      "phase": "interval_cover",
+      "of": 1,
+      "unit": "cell"
+    },
+    {
+      "phase": "manufactured_controls",
+      "of": 1,
+      "unit": "control"
+    },
+    {
+      "phase": "moment_controls",
+      "of": 1,
+      "unit": "control"
+    },
+    {
+      "phase": "manufactured_controls",
+      "of": 1,
+      "unit": "control"
+    },
+    {
+      "phase": "final_export",
+      "of": 1,
+      "unit": "file"
+    },
+    {
+      "phase": "complete",
+      "of": 1,
+      "unit": "certificate"
+    }
+  ],
+  "brief": {
+    "question": "Is the N=3 shift complement invertible throughout the fixed oblate shell?",
+    "healthy": "Each magnetic block covers the full interval with strict inverse-residual bounds. After the three moment controls, the checker returns to manufactured_controls for the large rational round trip, then reports the total of 16 cases before export.",
+    "worth_a_flag": "A partial cover, structural failure, resource stop or missing authenticated terminal records.",
+    "decided": "One bounded local invocation with 900 seconds and 2 GiB sampled group RSS.",
+    "noise": "A completed inconclusive search leaves fixed-shell regularity open."
+  },
+  "watch": {
+    "minGapS": 60,
+    "maxGapS": 180
+  }
+}

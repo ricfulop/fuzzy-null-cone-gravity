@@ -1,0 +1,8 @@
+<signal name="point_residual_nonzero_certified" label="Point certificate" digits="0" labels='{"0":"unaccepted","1":"accepted"}' />
+<signal name="scientific_unresolved" label="Point status" digits="0" labels='{"0":"resolved","1":"unresolved"}' />
+<signal name="delta_lambda_sign" label="Residual sign" digits="0" />
+<signal name="manufactured_case_count" label="Control groups" digits="0" />
+<view headline="point_residual_nonzero_certified scientific_unresolved delta_lambda_sign">
+  <stats of="manufactured_case_count" />
+  <text>A clean unresolved outcome exits zero with certificate acceptance zero.</text>
+</view>

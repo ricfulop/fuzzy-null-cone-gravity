@@ -1,0 +1,101 @@
+{
+  "archival_checks": {
+    "all_child_records_match_engine_in_order_byte_for_byte": true,
+    "before_after_snapshot_maps_identical": true,
+    "child_progress_records": 17,
+    "engine_progress_records": 19,
+    "git_snapshot_count": 12,
+    "historical_dependency_count": 4,
+    "moment_integrands_or_interval_bounds_independently_recomputed_during_archiving": false,
+    "scientific_invocations_during_archiving": 0,
+    "terminal_marker_hashes_match": true
+  },
+  "certificate": {
+    "bytes": 1052521,
+    "path": "outputs/odd-lapse-certificate.json",
+    "sha256": "06874495508074860febfe2ebc101ba4e3ac8c912940e0ea1696a8d112e012ac",
+    "storage": "original JSON bytes"
+  },
+  "framework_elapsed_ms": 5509,
+  "framework_elapsed_source": "coordinator terminal report",
+  "lifecycle": {
+    "cleanup_errors": [],
+    "elapsed_seconds": 3.7745855001267046,
+    "exit_code": 0,
+    "group_disposition": {
+      "probe": "ESRCH",
+      "status": "empty"
+    },
+    "memory_bytes": 2147483648,
+    "received_signals": [],
+    "relay_errors": [],
+    "rss_sample_count": 12,
+    "sampled_max_rss_bytes": 104873984,
+    "scientific_invocations": 1,
+    "wall_seconds": 300
+  },
+  "method_id": "n3_odd_lapse_gram_inertia_v1",
+  "reported_result": {
+    "anchor_inertias": {
+      "gram5": {
+        "negative": 1,
+        "positive": 4,
+        "zero": 0
+      },
+      "gram6": {
+        "negative": 2,
+        "positive": 4,
+        "zero": 0
+      }
+    },
+    "control_groups": [
+      "hessian_cartesian_affine_zero",
+      "hessian_profile_factor_and_radial_scaling",
+      "five_column_reference_and_scaled_extra",
+      "mixed_gram_anchors",
+      "leading_schur_minus_64_over_525",
+      "rational_inertia_congruence",
+      "neumann_negative_controls",
+      "moment_and_large_rational_controls"
+    ],
+    "positive_bracket_certified": true,
+    "schur_sign": -1,
+    "scope": {
+      "common_invariant_domain_established": false,
+      "final_Dirac_classification_established": false,
+      "odd_sector_only": true,
+      "original_endpoint_traces_established": false,
+      "physical_DOF_count_established": false,
+      "physical_inverse_norm_bound_established": false
+    },
+    "shared_cells": 30,
+    "signed_dirichlet_inverse_certified": true
+  },
+  "review_references": {
+    "independent_evidence": "msg_c124bbec",
+    "scientific_provenance": "msg_5f2f1912"
+  },
+  "root_audit_sha256": "45c0a0cd90f93dd5a9ab5f42b0e6a13a86c7bd2f049b49b64d70d9588794f937",
+  "run_id": "1b70e176-1fea-49fe-acf5-4fa7486f08dd",
+  "scientific_review": "accepted after two independent source/result audits and exact stored-matrix replay",
+  "sector": {
+    "N": 3,
+    "a_range": [
+      "1/20",
+      "1/10"
+    ],
+    "delta_range": [
+      "1/400",
+      "1/100"
+    ],
+    "ell": 1,
+    "epsilon": "1/100",
+    "m": 0,
+    "r_shell": [
+      "1",
+      "2"
+    ]
+  },
+  "source_commit": "cb0f04a0a4ade28b8d5237a89c191abba9f3a6f3",
+  "supervisor_status": "passed"
+}

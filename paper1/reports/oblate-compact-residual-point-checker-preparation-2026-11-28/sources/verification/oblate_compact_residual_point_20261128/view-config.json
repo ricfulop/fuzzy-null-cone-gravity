@@ -1,0 +1,65 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "input_verification",
+      "of": 1,
+      "unit": "input"
+    },
+    {
+      "phase": "gram_specs",
+      "of": 1,
+      "unit": "entry"
+    },
+    {
+      "phase": "curvature_specs",
+      "of": 1,
+      "unit": "entry"
+    },
+    {
+      "phase": "manufactured_controls",
+      "of": 1,
+      "unit": "control"
+    },
+    {
+      "phase": "moment_enclosures",
+      "of": 1,
+      "unit": "moment"
+    },
+    {
+      "phase": "validated_solves",
+      "of": 1,
+      "unit": "solve"
+    },
+    {
+      "phase": "residual_evaluation",
+      "of": 1,
+      "unit": "point"
+    },
+    {
+      "phase": "final_export",
+      "of": 1,
+      "unit": "file"
+    },
+    {
+      "phase": "complete",
+      "of": 1,
+      "unit": "certificate"
+    }
+  ],
+  "brief": {
+    "question": "Does the compact-source residual at r=3/2 exclude zero?",
+    "healthy": "A strict point enclosure of either sign, backed by the Gram inverse, two validated solves and eight control groups.",
+    "worth_a_flag": "A point interval containing zero, an inconclusive intermediate bound, or an operational failure.",
+    "decided": "One local single-thread invocation at fixed radius, 300 seconds and 2 GiB sampled process-group RSS.",
+    "noise": "A clean unresolved outcome skips unavailable phases and exits zero. Acceptance zero and the unresolved flag identify that outcome."
+  },
+  "watch": {
+    "minGapS": 60,
+    "maxGapS": 180
+  }
+}

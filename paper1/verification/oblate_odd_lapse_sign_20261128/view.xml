@@ -1,0 +1,9 @@
+<signal name="odd_lapse_certificate_passed" label="Sign certificate" digits="0" labels='{"0":"unaccepted","1":"accepted"}' />
+<signal name="scientific_unresolved" label="Bounded search" digits="0" labels='{"0":"resolved","1":"unresolved"}' />
+<signal name="schur_sign" label="Schur sign" digits="0" />
+<signal name="covered_cell_count" label="Certified cells" digits="0" />
+<signal name="manufactured_case_count" label="Control groups" digits="0" />
+<view headline="odd_lapse_certificate_passed scientific_unresolved schur_sign">
+  <stats of="covered_cell_count manufactured_case_count" />
+  <text>A clean unresolved search exits zero with certificate acceptance zero.</text>
+</view>

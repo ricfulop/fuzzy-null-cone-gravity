@@ -1,0 +1,72 @@
+{
+  "state": "independently reviewed analytical derivation; constrained shell calculation remains unexecuted",
+  "reviewed_sha256": {
+    "README.md": "79fb51ca60fac124e075a513ecbd5b9dc58ac858ec7dc35ce910b8bdb80d8552",
+    "provenance.json": "37b65c3b43cfec2739df44fbf9f4961d3549e0a94079bb1358783becb3f2b13d"
+  },
+  "review_references": {
+    "initial_contract": "msg_80837ccd",
+    "instantaneous_scope_correction": "msg_bed81eee",
+    "odd_sector_independent_derivation": [
+      "msg_7c4dfcf8",
+      "msg_6e78e41b"
+    ],
+    "final_source_and_scope": "msg_e16bb809"
+  },
+  "root_static_validation": {
+    "source_commit": "63113f46f0990c48e54b53e8d3060ac084194cd9",
+    "source_pins_verified_against_git_and_owning_files": 11,
+    "local_markdown_targets_exist": true,
+    "json_parses": true,
+    "ascii_and_no_trailing_whitespace": true,
+    "local_markdown_targets_exist_in_repo_and_durable_mirror": true
+  },
+  "accepted_statement": "Given full metric Dirichlet values, Dirichlet lapse values alpha=0, and the free-shift momentum annihilator, the two odd axisymmetric polar momentum-preservation rows at N=3 and positive oblateness are equivalent to X1_prime = lapse_coefficient1_prime = 0 at each endpoint.",
+  "scope": {
+    "boundary_condition_derived_by_hand": true,
+    "nonzero_constrained_shell_witness_supplied": false,
+    "metric_velocity_compatibility_proved": false,
+    "bulk_lapse_rate_solvability_proved": false,
+    "common_invariant_domain_established": false,
+    "physical_null_boundary_selected": false,
+    "final_dirac_classification_established": false,
+    "physical_degree_count_established": false,
+    "scientific_invocations": 0,
+    "scientific_modules_imported": false,
+    "manuscript_or_pdf_changed": false
+  },
+  "packaged_readme_sha256": "928ef450ccf993b98656596d9874d5cbfc6eaef848e3200ff4a3adcc98507435",
+  "post_review_link_changes": {
+    "../../sections/oblate_spatial_domain.tex": "../oblate-shift-boundary-manuscript-integration-2026-11-28/sources/sections/oblate_spatial_domain.tex",
+    "../oblate-lapse-consistency-2026-11-27/README.md": "sources/lapse-consistency.md"
+  },
+  "reversing_link_changes_reproduces_reviewed_readme_sha256": false,
+  "source_snapshot": {
+    "path": "paper1/reports/oblate-lapse-consistency-2026-11-27/README.md",
+    "commit": "63113f46f0990c48e54b53e8d3060ac084194cd9",
+    "snapshot": "sources/lapse-consistency.md",
+    "sha256": "63026f0684f5dca32e8e349a15a2e98289d7126fdc9998e25bb1391f85330129"
+  },
+  "hypothesis_visibility_followup": {
+    "parent_commit": "73b3f744fffb5d978cee5b641dac3388a73705e0",
+    "change": "State the existing Dirichlet lapse hypothesis alpha=0 explicitly in standalone summaries; no algebra or scientific source changed.",
+    "readme_replacements": [
+      {
+        "before": "full metric Dirichlet values and the free-shift momentum annihilator imply",
+        "after": "full metric Dirichlet values, Dirichlet lapse values $\\alpha=0$, and the free-shift momentum annihilator imply"
+      },
+      {
+        "before": "given the stated value traces.",
+        "after": "given full metric Dirichlet values $q=0$ and Dirichlet lapse values $\\alpha=0$."
+      },
+      {
+        "before": "which in the odd sector require $X_1'=\\alpha_1'=0$.",
+        "after": "which under full metric Dirichlet values and Dirichlet lapse values $\\alpha=0$ require $X_1'=\\alpha_1'=0$ in the odd sector."
+      }
+    ],
+    "reversing_followup_and_link_changes_reproduces_reviewed_readme_sha256": true,
+    "historical_review_hashes_preserved": true,
+    "narrow_review_pending": false,
+    "narrow_review_reference": "msg_731f5a2e"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "unit": "environment",
+      "of": 1
+    },
+    {
+      "phase": "input_verification",
+      "unit": "input",
+      "of": 1
+    },
+    {
+      "phase": "gram_jets",
+      "unit": "entry",
+      "of": 1
+    },
+    {
+      "phase": "einstein_stencils",
+      "unit": "entry",
+      "of": 1
+    },
+    {
+      "phase": "manufactured_controls",
+      "unit": "control",
+      "of": 1
+    },
+    {
+      "phase": "moment_enclosures",
+      "unit": "moment",
+      "of": 1
+    },
+    {
+      "phase": "first_projection",
+      "unit": "solve",
+      "of": 1
+    },
+    {
+      "phase": "first_curvature",
+      "unit": "point",
+      "of": 1
+    },
+    {
+      "phase": "second_projection",
+      "unit": "solve",
+      "of": 1
+    },
+    {
+      "phase": "wronskian",
+      "unit": "point",
+      "of": 1
+    },
+    {
+      "phase": "final_export",
+      "unit": "file",
+      "of": 1
+    },
+    {
+      "phase": "complete",
+      "unit": "certificate",
+      "of": 1
+    }
+  ],
+  "brief": {
+    "question": "Does the Wronskian at r=3/2 certify independence of the second compact compatibility condition?",
+    "healthy": "Either strict Wronskian sign after eight projected Taylor solves and agreement with the first residual enclosure.",
+    "worth_a_flag": "A zero-containing Wronskian, an inconclusive intermediate enclosure, or a contradiction of the first residual bound.",
+    "decided": "One local single-thread child with a 300-second wall limit and a 2 GiB sampled process-group RSS threshold.",
+    "noise": "A clean unresolved outcome skips subsequent calculation phases and exits zero. Read the certificate acceptance and unresolved signals together."
+  },
+  "watch": {
+    "minGapS": 60,
+    "maxGapS": 180
+  }
+}

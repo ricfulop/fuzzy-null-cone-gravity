@@ -1,0 +1,56 @@
+{
+  "state": "reviewed preparation; scientific controls and shell sign remain unexecuted",
+  "source_base": "73b3f744fffb5d978cee5b641dac3388a73705e0",
+  "method_id": "n3_odd_lapse_gram_inertia_v1",
+  "source_sha256": {
+    "check_odd_lapse.py": "ae6e806cfce2aaf0811b85b14929c3886f1cd74f752deface86c4fce0b9ed31f",
+    "README.md": "96c3b05dc0814cbf0afa99f2ad71ac839b0faddf46d02f703b21a347d0e8658a",
+    "run_bounded.py": "d0ade401a2dee34bff0590938cd447d98165df74d389bfafd832d27c4cf9e763",
+    "test_run_bounded.py": "d717bb6a7853087be1d176a2507fa392cbdf5aa2903798b1ec84cdae6f3e3100",
+    "run.sh": "d374411cb5e9f294053d56bdfbef7455f1798540ec835d98945ec4cf3c235b55",
+    "run-config.json": "75ab8f80d870e51ff102ea6ac6998c8b68371d056956222d6f2b30b042bc0a6d",
+    "view-config.json": "f5afd064dcc706f2e053a4d2dda3ed42ca3a1a5b922693d69be7e1ae070921fd",
+    "view.xml": "dd4169d45d1f99c431e58adadc05793a136cd9f8052345299908c2d62702557a"
+  },
+  "dependencies": {
+    "shift_helper": {
+      "path": "verification/oblate_shift_complement_20261128/check_shift_complement.py",
+      "commit": "a4fc1ecaf90ad73a1d93ed052c9f935c41c473ff",
+      "sha256": "d81ad66f224bec9d2301c749c9c2041f72664c159a89e4fb663b87e06caba4c3"
+    },
+    "spatial_gram_W": {
+      "path": "reports/oblate-spatial-gram-regularity-2026-11-28/README.md",
+      "commit": "73b3f744fffb5d978cee5b641dac3388a73705e0",
+      "sha256": "3a8a6750d998f08727c77d85cc21345c8df6be86369299b158311b35f29f9450"
+    },
+    "shift_complement_A_R": {
+      "path": "reports/oblate-shift-complement-pass-2026-11-28/README.md",
+      "commit": "73b3f744fffb5d978cee5b641dac3388a73705e0",
+      "sha256": "870463e76de3fff5b9833582d73cad1d17b51c2bad716028484df1494d366d44"
+    },
+    "lapse_leading": {
+      "path": "reports/oblate-lapse-consistency-2026-11-27/lapse-leading.json",
+      "commit": "73b3f744fffb5d978cee5b641dac3388a73705e0",
+      "sha256": "cfe77bfe504506c8198ff977689cb7c253de644a9fd58e5408a1f4a61e86359e"
+    }
+  },
+  "mathematical_contract_sha256": "2ef9e8dc0b24d86968a6b19352f0f88620a875dd4ecb75467510766d3b6bacfe",
+  "mathematical_contract_review": "msg_95ed347c",
+  "runner_interface_review": "reported static GO by runner author at check_odd_lapse.py ae6e806c and run_bounded.py d0ade401",
+  "scientific_controls_prepared": 8,
+  "scientific_controls_executed": false,
+  "scientific_invocations": 0,
+  "runtime_measured": false,
+  "scope": {
+    "finite_shell_schur_sign_established": false,
+    "fixed_shell_odd_lapse_inverse_established": false,
+    "original_endpoint_traces_established": false,
+    "common_invariant_domain_established": false,
+    "final_Dirac_classification_established": false,
+    "physical_DOF_count_established": false,
+    "physical_inverse_norm_bound_established": false,
+    "manuscript_or_pdf_changed": false
+  },
+  "independent_scientific_review": "msg_53b2c29b",
+  "independent_infrastructure_review": "msg_432cda95"
+}

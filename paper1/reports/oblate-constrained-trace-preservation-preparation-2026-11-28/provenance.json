@@ -1,0 +1,43 @@
+{
+  "state": "analytical derivation with exact odd-sector momentum endpoint condition; constrained shell test unexecuted",
+  "source_commit": "63113f46f0990c48e54b53e8d3060ac084194cd9",
+  "source_sha256": {
+    "paper1/reports/oblate-common-domain-preparation-2026-11-28/README.md": "fa659f17f3ba9a8dce1ff0d2201cb5418fa2a10faeb64251ebcc20f690d3bc7d",
+    "paper1/reports/oblate-constraint-stabilization-preparation-2026-11-28/README.md": "2b61103f2a519eaab7e378f61dada8708b904ed309bdf45b37178422fcf2684b",
+    "paper1/reports/oblate-curvature-hessian-boundary-preparation-2026-11-28/README.md": "4777fcea1894112ceadcfe7a3c909a2cd81c059d6effa4f90ce7396533a42a5e",
+    "paper1/reports/oblate-lapse-consistency-2026-11-27/README.md": "63026f0684f5dca32e8e349a15a2e98289d7126fdc9998e25bb1391f85330129",
+    "paper1/reports/oblate-linearized-domain-compatibility-preparation-2026-11-28/README.md": "76dc1eec9afccb81fa9c980333253988c6c2d137a5ade299ed783e685e159f10",
+    "paper1/reports/oblate-shift-adjoint-traces-2026-11-28/README.md": "732e63cbb57663027eb431ef7f3e9a6a593abdf0b105fde432a3437d8b0df705",
+    "paper1/reports/oblate-shift-complement-pass-2026-11-28/README.md": "870463e76de3fff5b9833582d73cad1d17b51c2bad716028484df1494d366d44",
+    "paper1/reports/oblate-shift-complement-preparation-2026-11-28/README.md": "82db1d4721dadfdffeea15ea8e0177d0a484963c23aa5ae685e734a09173f8b2",
+    "paper1/sections/canonical_oblate.tex": "f7a5ac43ec4748c65d36d666e88925839f267659c18dd169064c3e437f3676ae",
+    "paper1/sections/oblate_spatial_domain.tex": "353567892aff1695b668b34d17ccb929fbe540235467d75df2e38c8a424a2e3a",
+    "paper1/verification/oblate_shift_complement_20261128/check_shift_complement.py": "d81ad66f224bec9d2301c749c9c2041f72664c159a89e4fb663b87e06caba4c3"
+  },
+  "model": "original metric-coefficient Galerkin bulk action; static linearization",
+  "sector": {
+    "N": 3,
+    "epsilon": "1/100",
+    "r_shell": [
+      "1",
+      "2"
+    ],
+    "first_block": "m=0, polar, equatorially odd",
+    "kernel_coordinate_block": "m=0, polar, equatorially even"
+  },
+  "status": {
+    "endpoint_equations_derived": true,
+    "bulk_coefficient_blocks_assembled": false,
+    "admissible_nonzero_shell_witness_supplied": false,
+    "trace_preservation_established": false,
+    "endpoint_obstruction_established": false,
+    "common_invariant_domain_established": false,
+    "physical_boundary_domain_selected": false,
+    "scientific_modules_imported": false,
+    "scientific_invocations": 0,
+    "odd_sector_momentum_rows_derived": true,
+    "odd_sector_momentum_rows_iff_zero_X1_and_lapse_slopes": true,
+    "constrained_shell_test_executed": false
+  },
+  "method": "canonical Green-form traces, endpoint Gauss-Codazzi identities, strict weighted Cauchy-Schwarz"
+}

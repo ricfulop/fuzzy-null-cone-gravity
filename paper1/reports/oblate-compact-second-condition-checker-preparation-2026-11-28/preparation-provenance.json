@@ -1,0 +1,75 @@
+{
+  "state": "reviewed preparation; scientific controls and point Wronskian unexecuted",
+  "source_base": "8d4b6f8d89f6b4a490697ce5266a9f44aeffb7a2",
+  "method_id": "n3_odd_compact_second_condition_wronskian_v1",
+  "source_sha256": {
+    "check_second_condition.py": "bd04c86ef5645a8d421506111a1511c110bb59b2834224a49bb6ca8b4f84a4d9",
+    "run_bounded.py": "9e53095c1808e4a899e76cc112abfb326a0254d0d15bf2628d6289289f80c5c1",
+    "test_run_bounded.py": "0ab90f6a9ac25d9fbe9943426639bc1f2fc5c18f59f1c90c97b8ad90fdebee8f",
+    "run-config.json": "b072efb2a97ff4d7a845cfdc7d0d97419c3c479b6822a726a8f51351b07dac0b",
+    "run.sh": "06f1c5a562f1ed79369a2ad691cd4e297e847491d1cffff7f3165f971f299d8f",
+    "view-config.json": "eb16db98c9700d556b81337cc77c66d099c427ec1b5e226820297fd1125a6df7",
+    "view.xml": "2d153fdf14cc5904d3f95e8dd530a6986dae1f8fe70f6d6e5216426d085f9680",
+    "README.md": "43c4241c6a09d989f14274437c24aa1d5582aee0d2aa607c1a59b13fd6c01344"
+  },
+  "dependencies": {
+    "shift_helper": {
+      "path": "verification/oblate_shift_complement_20261128/check_shift_complement.py",
+      "commit": "8d4b6f8d89f6b4a490697ce5266a9f44aeffb7a2",
+      "sha256": "d81ad66f224bec9d2301c749c9c2041f72664c159a89e4fb663b87e06caba4c3"
+    },
+    "odd_helper": {
+      "path": "verification/oblate_odd_lapse_sign_20261128/check_odd_lapse.py",
+      "commit": "8d4b6f8d89f6b4a490697ce5266a9f44aeffb7a2",
+      "sha256": "ae6e806cfce2aaf0811b85b14929c3886f1cd74f752deface86c4fce0b9ed31f"
+    },
+    "point_helper": {
+      "path": "verification/oblate_compact_residual_point_20261128/check_compact_residual.py",
+      "commit": "8d4b6f8d89f6b4a490697ce5266a9f44aeffb7a2",
+      "sha256": "38e24371672aaa7ea79dd29967e06c761d12c3e80e880aec8e15b19fc17dc6b6"
+    },
+    "point_pass": {
+      "path": "reports/oblate-compact-residual-point-pass-2026-11-28/README.md",
+      "commit": "8d4b6f8d89f6b4a490697ce5266a9f44aeffb7a2",
+      "sha256": "1220f66dfa2a7f85c7a620662e422a4f1a81732af60f0de1a49eb14ec200c888"
+    },
+    "time_jet": {
+      "path": "reports/oblate-compact-time-jet-preparation-2026-11-28/README.md",
+      "commit": "8d4b6f8d89f6b4a490697ce5266a9f44aeffb7a2",
+      "sha256": "565f7a164e46d95187d3f85d4bcfef322d328a28984a182c1f976fe37a766f7d"
+    },
+    "compact_source": {
+      "path": "reports/oblate-compact-source-compatibility-preparation-2026-11-28/README.md",
+      "commit": "8d4b6f8d89f6b4a490697ce5266a9f44aeffb7a2",
+      "sha256": "fe77943ac631124597fb53776e47f969d36a05f57d2f79c1255196e8c8d098e0"
+    }
+  },
+  "mathematical_contract_sha256": "f8ba2ea5b8b37d79b5fb04ce866cc852652cf9939ecc7adf5d05306e1b6bd2bf",
+  "independent_infrastructure_review": {
+    "chat": "chat_83b7b932-1532-c48c-2387-ddf128d0dde1",
+    "status": "GO at exact frozen runner/tests/config and checker bd04c86e",
+    "mode": "source/hash inspection only"
+  },
+  "independent_scientific_review": {
+    "chat": "chat_2f3d47b3-1e7e-ace4-7757-6f7fc7900d9d",
+    "message": "msg_88d2bd0c",
+    "status": "GO at checker bd04c86e",
+    "README_wording_followup": "msg_73721140"
+  },
+  "root_source_review": "hand/source inspection GO; full source path and phase lifecycle inspected",
+  "author_validation_sha256": "c019f479d85ce56b68d0ade2779efeee8da7a1e971e99a06e0bd77f51f58244b",
+  "root_validation_sha256": "e1a24a906c098435308c68dd0cc419c525502fba9aab7bf9ed59c74b2ddcd3ae",
+  "source_freeze_followup_sha256": "d85308bb88ba99ca29ea1525d0266aabae03f1a84787ce740443be632a55be79",
+  "scientific_controls_prepared": 8,
+  "scientific_controls_executed": false,
+  "scientific_invocations": 0,
+  "runtime_measured": false,
+  "scope": {
+    "second_condition_independence_certified": false,
+    "nonzero_all_orders_data_established": false,
+    "invariant_domain_established": false,
+    "well_posed_evolution_established": false,
+    "final_Dirac_classification_established": false,
+    "physical_DOF_count_established": false
+  }
+}

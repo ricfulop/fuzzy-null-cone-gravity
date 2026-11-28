@@ -1,0 +1,43 @@
+{
+  "report": "oblate-linearized-domain-compatibility-preparation-2026-11-28",
+  "state": "analytical_preparation_only",
+  "source_commit": "cae4d6104c1d7e3b65693331787a2c3d75eae674",
+  "no_scientific_imports": true,
+  "no_scientific_execution": true,
+  "no_experiment_launch": true,
+  "owned_outputs": [
+    "paper1/reports/oblate-linearized-domain-compatibility-preparation-2026-11-28/README.md",
+    "paper1/reports/oblate-linearized-domain-compatibility-preparation-2026-11-28/provenance.json"
+  ],
+  "scope_flags": {
+    "preparation_only": true,
+    "common_domain_established": false,
+    "physical_null_boundary_established": false,
+    "linearized_trace_preservation_established": false,
+    "nonlinear_constraint_stratum_classified": false,
+    "final_dirac_classification_established": false,
+    "physical_degree_count_established": false
+  },
+  "owning_source_hashes": {
+    "paper1/sections/nonlinear_action.tex@cae4d61": "0d3b1c9d4ab83ab98de8b05d76334cef30545ccbf82ed6ae03dbec3861024673",
+    "paper1/sections/canonical_oblate.tex@cae4d61": "f7a5ac43ec4748c65d36d666e88925839f267659c18dd169064c3e437f3676ae",
+    "paper1/verification/oblate_constraint_rank_20261127/all_modes.py@cae4d61": "b85292607bc615bfceddd703b74f941166645120d90814c93298940b12478117",
+    "paper1/verification/oblate_constraint_rank_20261127/lapse_prolongation.py@cae4d61": "675c8eefdf768d023d8750d968622b431f2b6dd22dfedcb750b0410e075541a2"
+  },
+  "report_hashes_read": {
+    "paper1/reports/canonical-analysis-2026-11-27/README.md": "4207ab0b985cd00561c142930d885ee1d8d5a419bc093a3ddfbfa088eafa4db6",
+    "paper1/reports/oblate-constraint-rank-2026-11-27/README.md": "c4ca97eb70a6e9f78d2eb174b28621e165f8fd2c158bf4011efb8bf6fd4e69f5",
+    "paper1/reports/oblate-lapse-consistency-2026-11-27/README.md": "63026f0684f5dca32e8e349a15a2e98289d7126fdc9998e25bb1391f85330129",
+    "paper1/reports/oblate-constraint-stabilization-preparation-2026-11-28/README.md": "2b61103f2a519eaab7e378f61dada8708b904ed309bdf45b37178422fcf2684b",
+    "paper1/reports/oblate-common-domain-preparation-2026-11-28/README.md": "fa659f17f3ba9a8dce1ff0d2201cb5418fa2a10faeb64251ebcc20f690d3bc7d",
+    "paper1/reports/oblate-lapse-endpoint-pass-2026-11-28/README.md": "d655f45f783b2520f1fe921142e5927386d045d7be8550e78dda6e6fe7057d91"
+  },
+  "derived_obligations": [
+    "expand the J/J* Green form in retained coefficient variables",
+    "expand the unit-lapse V'' boundary concomitant for null shift descriptors",
+    "certify spatial Gram regularity before using arbitrary canonical momenta at epsilon=1/100",
+    "certify complement regularity before using K_eff at epsilon=1/100",
+    "impose bulk lapse consistency before treating endpoint trace failure as a boundary obstruction",
+    "test preservation of candidate endpoint traces on admissible constrained linearized data"
+  ]
+}

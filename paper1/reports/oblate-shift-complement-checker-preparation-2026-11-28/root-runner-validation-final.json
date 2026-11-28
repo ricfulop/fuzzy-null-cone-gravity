@@ -1,0 +1,31 @@
+{
+  "cwd": "paper1/verification/oblate_shift_complement_20261128",
+  "python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "argv": [
+    "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+    "-B",
+    "-W",
+    "error::ResourceWarning",
+    "-m",
+    "unittest",
+    "-v",
+    "test_run_bounded.py"
+  ],
+  "stdout": "",
+  "stderr": "test_expired_window_cannot_dispatch (test_run_bounded.DispatchTests.test_expired_window_cannot_dispatch) ... ok\ntest_missing_identity_cannot_dispatch (test_run_bounded.DispatchTests.test_missing_identity_cannot_dispatch) ... ok\ntest_modified_historical_input_cannot_dispatch (test_run_bounded.DispatchTests.test_modified_historical_input_cannot_dispatch) ... ok\ntest_modified_source_cannot_dispatch (test_run_bounded.DispatchTests.test_modified_source_cannot_dispatch) ... ok\ntest_only_snapshot_bytes_dispatched_and_fresh_directory_required (test_run_bounded.DispatchTests.test_only_snapshot_bytes_dispatched_and_fresh_directory_required) ... ok\ntest_popen_reads_only_snapshot_relative_inputs (test_run_bounded.DispatchTests.test_popen_reads_only_snapshot_relative_inputs) ... ok\ntest_report_mismatch_cannot_dispatch (test_run_bounded.DispatchTests.test_report_mismatch_cannot_dispatch) ... ok\ntest_console_backpressure_preserves_archived_log (test_run_bounded.EvidenceTests.test_console_backpressure_preserves_archived_log) ... ok\ntest_empty_rss_sample_set_is_unknown (test_run_bounded.EvidenceTests.test_empty_rss_sample_set_is_unknown) ... ok\ntest_existing_terminal_json_is_preserved (test_run_bounded.EvidenceTests.test_existing_terminal_json_is_preserved) ... ok\ntest_failed_execution_write_cannot_commit_pass_metrics (test_run_bounded.EvidenceTests.test_failed_execution_write_cannot_commit_pass_metrics) ... ok\ntest_huge_rational_and_malformed_wire_text (test_run_bounded.EvidenceTests.test_huge_rational_and_malformed_wire_text) ... ok\ntest_inconclusive_denominator_power (test_run_bounded.EvidenceTests.test_inconclusive_denominator_power) ... ok\ntest_inconclusive_export_is_retained_without_pass (test_run_bounded.EvidenceTests.test_inconclusive_export_is_retained_without_pass) ... ok\ntest_malformed_certificates (test_run_bounded.EvidenceTests.test_malformed_certificates) ... ok\ntest_normal_exit_eperm_empty_and_exact_raw_log (test_run_bounded.EvidenceTests.test_normal_exit_eperm_empty_and_exact_raw_log) ... ok\ntest_pass_metrics_follow_authenticated_terminal_records (test_run_bounded.EvidenceTests.test_pass_metrics_follow_authenticated_terminal_records) ... ok\ntest_resource_stop_keeps_sample_and_fails (test_run_bounded.EvidenceTests.test_resource_stop_keeps_sample_and_fails) ... ok\ntest_sampling_timeout_is_capped_by_remaining_budget (test_run_bounded.EvidenceTests.test_sampling_timeout_is_capped_by_remaining_budget) ... ok\ntest_signal_after_terminal_boundary_is_outside_the_decision (test_run_bounded.EvidenceTests.test_signal_after_terminal_boundary_is_outside_the_decision) ... ok\ntest_signal_before_spawn (test_run_bounded.EvidenceTests.test_signal_before_spawn) ... ok\ntest_signal_during_certificate_validation_still_fails (test_run_bounded.EvidenceTests.test_signal_during_certificate_validation_still_fails) ... ok\ntest_signal_during_spawn_still_cleans_child_and_drains_log (test_run_bounded.EvidenceTests.test_signal_during_spawn_still_cleans_child_and_drains_log) ... ok\ntest_stalled_relay_join_is_bounded_and_fails_closed (test_run_bounded.EvidenceTests.test_stalled_relay_join_is_bounded_and_fails_closed) ... ok\ntest_terminal_marker_authenticates_both_records (test_run_bounded.EvidenceTests.test_terminal_marker_authenticates_both_records) ... ok\ntest_timeout_preserves_measured_sample_when_cleanup_raises (test_run_bounded.EvidenceTests.test_timeout_preserves_measured_sample_when_cleanup_raises) ... ok\ntest_timeout_with_eperm_after_term_keeps_both_records (test_run_bounded.EvidenceTests.test_timeout_with_eperm_after_term_keeps_both_records) ... ok\ntest_zero_child_exit_with_unknown_group_is_failure (test_run_bounded.EvidenceTests.test_zero_child_exit_with_unknown_group_is_failure) ... ok\ntest_zero_exit_observed_after_deadline_fails (test_run_bounded.EvidenceTests.test_zero_exit_observed_after_deadline_fails) ... ok\ntest_zero_exit_without_certificate_fails (test_run_bounded.EvidenceTests.test_zero_exit_without_certificate_fails) ... ok\ntest_permission_denied_requires_a_readable_process_table (test_run_bounded.GroupProbeTests.test_permission_denied_requires_a_readable_process_table) ... ok\ntest_stubborn_descendant_escalated_after_launcher_exit (test_run_bounded.GroupProbeTests.test_stubborn_descendant_escalated_after_launcher_exit) ... ok\n\n----------------------------------------------------------------------\nRan 32 tests in 0.794s\n\nOK\n",
+  "exit_code": 0,
+  "process_elapsed_seconds": 0.9708671669941396,
+  "sources_sha256": {
+    "check_shift_complement.py": "d81ad66f224bec9d2301c749c9c2041f72664c159a89e4fb663b87e06caba4c3",
+    "run_bounded.py": "bc90bec340b87135f4cc6e58ce34bce75c377e03064178c4da8c3e4d5723edc7",
+    "test_run_bounded.py": "e7fb7a074745c9e32339fd4f440e0a61dfe652fb5b38fb808560727fabae518a",
+    "run.sh": "d0de4702edbbb3ad05d7d9206b46ed4864802829d5061381cd367afbc5d33de4",
+    "README.md": "5fe631578c08e44789966c62d16fab4e70ef703e4d3a06ad1a83fb660a4eaee7",
+    "run-config.json": "083d60c5780ff67d6659ca55407f02c3eecaf61714f2fe81ce793f2fbe4f1ffa",
+    "view.xml": "5825cca8ced0c7dc5150521d040d62ff28891aa425ce0b79740237bdf6da7690",
+    "view-config.json": "04641c2fb92df332b165072983ba39c249e2e271ae77ac41dc0923336ad8a212"
+  },
+  "AST_JSON_XML_parse_passed": true,
+  "scientific_invocations": 0,
+  "scientific_modules_imported": false
+}

@@ -1,0 +1,86 @@
+{
+  "run_id": "ad98cd8e-b973-43be-acb3-801fa9a400d5",
+  "source_commit": "a4fc1ecaf90ad73a1d93ed052c9f935c41c473ff",
+  "source_repository": "/Users/ricfulop/OpenResearch/fuzzy-null-cone-gravity",
+  "wall_seconds": 900,
+  "memory_bytes": 2147483648,
+  "approval_cutoff_utc": "2026-11-28T16:29:00+00:00",
+  "environment_overrides": {
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONOPTIMIZE": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "supervisor_python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "scientific_invocations": 0,
+  "remote_jobs": 0,
+  "GPU_jobs": 0,
+  "rss_measurement": "sampled child process-group RSS; not a hard OS cap",
+  "start_utc": "2026-11-28T11:19:31.920027+00:00",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "source_sha256_before": {
+    "verification/oblate_shift_complement_20261128/run_bounded.py": "bc90bec340b87135f4cc6e58ce34bce75c377e03064178c4da8c3e4d5723edc7",
+    "verification/oblate_shift_complement_20261128/test_run_bounded.py": "e7fb7a074745c9e32339fd4f440e0a61dfe652fb5b38fb808560727fabae518a",
+    "verification/oblate_shift_complement_20261128/run.sh": "d0de4702edbbb3ad05d7d9206b46ed4864802829d5061381cd367afbc5d33de4",
+    "verification/oblate_shift_complement_20261128/check_shift_complement.py": "d81ad66f224bec9d2301c749c9c2041f72664c159a89e4fb663b87e06caba4c3",
+    "verification/oblate_shift_complement_20261128/run-config.json": "083d60c5780ff67d6659ca55407f02c3eecaf61714f2fe81ce793f2fbe4f1ffa",
+    "verification/oblate_shift_complement_20261128/view-config.json": "04641c2fb92df332b165072983ba39c249e2e271ae77ac41dc0923336ad8a212",
+    "verification/oblate_shift_complement_20261128/view.xml": "5825cca8ced0c7dc5150521d040d62ff28891aa425ce0b79740237bdf6da7690",
+    "verification/oblate_shift_complement_20261128/README.md": "5fe631578c08e44789966c62d16fab4e70ef703e4d3a06ad1a83fb660a4eaee7",
+    "reports/oblate-constraint-rank-2026-11-27/exact-leading.json": "16887b6865371e7f14e223ac474f3cc68f87fb7c48881524857ee2fb6a6981f3",
+    "reports/oblate-constraint-rank-2026-11-27/exact-kernel.json": "6f736ed1d89cccab83c1d843ba5bbc409403af778f3b255d09268d544189c384",
+    "reports/oblate-spatial-gram-regularity-2026-11-28/README.md": "3a8a6750d998f08727c77d85cc21345c8df6be86369299b158311b35f29f9450"
+  },
+  "configuration": {
+    "memory_bytes": 2147483648,
+    "threads": 1,
+    "approval_cutoff_utc": "2026-11-28T16:29:00+00:00",
+    "python_version": "3.12",
+    "sympy_version": "1.14.0",
+    "wall_seconds": 900,
+    "inputs": {
+      "exact_leading": {
+        "path": "reports/oblate-constraint-rank-2026-11-27/exact-leading.json",
+        "sha256": "16887b6865371e7f14e223ac474f3cc68f87fb7c48881524857ee2fb6a6981f3"
+      },
+      "exact_kernel": {
+        "path": "reports/oblate-constraint-rank-2026-11-27/exact-kernel.json",
+        "sha256": "6f736ed1d89cccab83c1d843ba5bbc409403af778f3b255d09268d544189c384"
+      }
+    },
+    "dependencies": {
+      "spatial_gram_W_report_sha256": "3a8a6750d998f08727c77d85cc21345c8df6be86369299b158311b35f29f9450",
+      "spatial_gram_W_commit": "ccc882e170c2088bc0ebbe8bb582bcaba8de2756"
+    },
+    "max_bisection_depth": 16,
+    "max_cells_per_block": 256,
+    "max_moment_terms": 24
+  },
+  "checker_input_sha256": {
+    "exact_leading": "16887b6865371e7f14e223ac474f3cc68f87fb7c48881524857ee2fb6a6981f3",
+    "exact_kernel": "6f736ed1d89cccab83c1d843ba5bbc409403af778f3b255d09268d544189c384",
+    "config": "083d60c5780ff67d6659ca55407f02c3eecaf61714f2fe81ce793f2fbe4f1ffa"
+  },
+  "child_cwd": "/Users/ricfulop/.local/share/openresearch/local-runs/ad98cd8e-b973-43be-acb3-801fa9a400d5/repo/paper1/run-output/ad98cd8e-b973-43be-acb3-801fa9a400d5/sources",
+  "command": [
+    "uv",
+    "run",
+    "--isolated",
+    "--no-project",
+    "--python",
+    "3.12",
+    "--with",
+    "sympy==1.14.0",
+    "python",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/ad98cd8e-b973-43be-acb3-801fa9a400d5/repo/paper1/run-output/ad98cd8e-b973-43be-acb3-801fa9a400d5/sources/verification/oblate_shift_complement_20261128/check_shift_complement.py",
+    "--config",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/ad98cd8e-b973-43be-acb3-801fa9a400d5/repo/paper1/run-output/ad98cd8e-b973-43be-acb3-801fa9a400d5/sources/verification/oblate_shift_complement_20261128/run-config.json",
+    "--output",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/ad98cd8e-b973-43be-acb3-801fa9a400d5/repo/paper1/run-output/ad98cd8e-b973-43be-acb3-801fa9a400d5/outputs/shift-complement-certificate.json"
+  ]
+}

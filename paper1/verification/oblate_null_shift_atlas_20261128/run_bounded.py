@@ -214,12 +214,15 @@ VECTORS = ("V_polar", "V_axial", "W_polar", "W_axial")
 TENSORS = ("C_polar", "C_axial")
 CHECKS = ("affine_retained_with_independent_slope", "rotation_discarded_zero",
           "full_coefficient_reconstruction", "metric_chain_rule", "fourier_reality",
-          "axisymmetric_eight_rows", "transverse_scalar_phases", "odd_coordinate_leg_normalization")
+          "axisymmetric_eight_rows", "transverse_scalar_phases", "transverse_tensor_phases",
+          "odd_coordinate_leg_normalization")
 SCOPE = ("admissible_seed_supplied", "euler_residual_evaluated",
          "nonlinear_compatibility_evaluated", "dirac_classification_established")
 TIMERS = {f"{kind}_{axis}" for kind in ("rotation", "null_shift") for axis in AXES}
 MUTATIONS = ("round_trace_from_axial_tensor_defect_rejected", "missing_temporal_W_row_rejected",
              "transverse_y_phase_defect_rejected")
+NORMALIZATION_CHECKS = ("imaginary_zero_removed", "imaginary_nonzero_rejected",
+                        "y_raising_gamma_checked", "y_raising_projection_and_reconstruction_checked")
 
 
 def labels(lower, upper):
@@ -337,6 +340,8 @@ def read_certificate(path, expected_hashes):
     same([final["coefficient_column_count"], final["discarded_row_count"], final["generator_count"]],
          [78,160,3], "Wrong final dimensions")
     same(final["checks"], dict.fromkeys(CHECKS, True), "Incomplete final checks")
+    same(final["normalization_controls"], dict.fromkeys(NORMALIZATION_CHECKS, True),
+         "Incomplete exact complex normalization controls")
     same(final["scope"], dict.fromkeys(SCOPE, False), "Unexpected scientific scope")
     members = path.parent/"atlas-columns"
     require(members.is_dir() and not members.is_symlink(), "Expected checkpoint directory")

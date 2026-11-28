@@ -1,0 +1,9 @@
+# Fixed-shell shift-complement checker
+
+This directory prepares one local calculation of the original coefficient-Galerkin shift complement at N=3 and ε=1/100 on the closed radial shell [1,2]. The three augmented magnetic blocks have dimensions 16, 14, and 9. The accepted spatial Gram proof supplies the separate inverse of W. The method and physical rescaling are specified in the [mathematical contract](../../reports/oblate-shift-complement-preparation-2026-11-28/README.md).
+
+The supervisor dispatches the checker with its committed configuration and two historical JSON references from an authenticated copy of the Paper I tree. It verifies both JSON pins and the spatial Gram report against revision ccc882e170c2088bc0ebbe8bb582bcaba8de2756. Python 3.12 and SymPy 1.14.0 run with one thread, a 900-second child budget and a 2 GiB sampled process-group RSS threshold. The cutoff is 16:29 UTC on 28 November 2026.
+
+A pass requires a gap-free cover of the full parameter interval in each block, strict rational residual bounds below one, the recorded midpoint and inverse evidence, and all 16 named checker controls. The supervisor validates the saved evidence structure, cell geometry and row bounds. The child performs the matrix and moment calculations. An inconclusive bounded search retains the child export and its reason, reports zero acceptance, and ends the tracked verification unsuccessfully. The terminal marker authenticates the execution and metrics records before the supervisor publishes acceptance.
+
+The mocked supervisor suite uses synthetic records and child processes replaced by mocks. Scientific runtime and the fixed-shell result await a tracked invocation. A successful invocation would establish algebraic invertibility on this fixed background. The nonlinear function-space inverse, a common invariant boundary domain, final constraint classification and degree count remain open.

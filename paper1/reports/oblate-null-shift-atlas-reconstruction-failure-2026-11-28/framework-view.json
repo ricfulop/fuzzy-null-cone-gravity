@@ -1,0 +1,95 @@
+{
+  "brief": {
+    "decided": "One bounded local child with 900 seconds and a 2 GiB sampled group RSS threshold. Runtime is unmeasured.",
+    "healthy": "Each completed column publishes three sparse Cartesian maps after reconstruction and rotation checks.",
+    "noise": "Partial column counts track progress. Acceptance follows validation of the complete bundle. The calculation supplies coefficient tests only.",
+    "question": "Do the exact all-magnetic N=3 discarded coefficient maps reconstruct and pass the independent controls?",
+    "worth_a_flag": "An incomplete bundle, budget stop, failed control, or mismatched catalog or checkpoint."
+  },
+  "etag": "\"31eb12f8e60ee804\"",
+  "fromExperimentId": "839249c9-ee8f-403e-b129-0c8316431162",
+  "isDefault": false,
+  "markup": "<signal name=\"atlas_bundle_passed\" label=\"Complete atlas accepted\" digits=\"0\" labels='{\"0\":\"unaccepted\",\"1\":\"passed\"}' />\n<signal name=\"checkpoint_column_count\" label=\"Published input columns\" digits=\"0\" />\n<signal name=\"independent_control_count\" label=\"Independent checks passed\" digits=\"0\" />\n<signal name=\"nonzero_entry_count\" label=\"Discarded coefficients across three maps\" digits=\"0\" />\n<view headline=\"atlas_bundle_passed checkpoint_column_count\">\n  <stats of=\"independent_control_count nonzero_entry_count\" />\n  <text>Complete coverage requires all 78 input columns and the 160-row output catalog. Partial columns are diagnostic.</text>\n</view>\n",
+  "patterns": [],
+  "plan": [
+    {
+      "of": 1,
+      "phase": "setup",
+      "unit": "environment"
+    },
+    {
+      "of": 1,
+      "phase": "catalog",
+      "unit": "catalog"
+    },
+    {
+      "of": 1,
+      "phase": "affine_background",
+      "unit": "check"
+    },
+    {
+      "of": 78,
+      "phase": "atlas_columns",
+      "unit": "column"
+    },
+    {
+      "of": 1,
+      "phase": "independent_controls",
+      "unit": "check"
+    },
+    {
+      "of": 1,
+      "phase": "final_export",
+      "unit": "bundle"
+    },
+    {
+      "of": 1,
+      "phase": "complete",
+      "unit": "certificate"
+    }
+  ],
+  "rules": [],
+  "tree": {
+    "blocks": [
+      {
+        "stats": [
+          "independent_control_count",
+          "nonzero_entry_count"
+        ]
+      },
+      {
+        "text": "Complete coverage requires all 78 input columns and the 160-row output catalog. Partial columns are diagnostic."
+      }
+    ],
+    "headline": [
+      "atlas_bundle_passed",
+      "checkpoint_column_count"
+    ],
+    "signals": {
+      "atlas_bundle_passed": {
+        "digits": 0,
+        "label": "Complete atlas accepted",
+        "labels": {
+          "0": "unaccepted",
+          "1": "passed"
+        }
+      },
+      "checkpoint_column_count": {
+        "digits": 0,
+        "label": "Published input columns"
+      },
+      "independent_control_count": {
+        "digits": 0,
+        "label": "Independent checks passed"
+      },
+      "nonzero_entry_count": {
+        "digits": 0,
+        "label": "Discarded coefficients across three maps"
+      }
+    }
+  },
+  "watch": {
+    "maxGapS": 240,
+    "minGapS": 90
+  }
+}
