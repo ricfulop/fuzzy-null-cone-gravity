@@ -1,0 +1,198 @@
+{
+  "run": "733638d0-8380-4093-bdb5-31eab44e9524",
+  "experiment": "369f751f-f58e-4d93-8891-0b03f2e05bf4",
+  "source_commit": "6d0b850bc8094120d1a698470d62e504675db831",
+  "configuration": {
+    "calculation": "original_third_response_pilot",
+    "authorization_deadline_utc": "2026-11-28T16:29:00Z",
+    "wall_limit_seconds": 1800,
+    "memory_limit_bytes": 8589934592,
+    "max_checkpoint_bytes": 536870912,
+    "max_diagnostic_operations": 50000000,
+    "shared_work_caps": {
+      "max_fd_unknowns": 500000,
+      "max_point_evaluations": 1000000,
+      "max_exact_products": 20000000,
+      "max_stored_values": 5000000,
+      "max_cartesian_calls": 3000000,
+      "max_projection_products": 300000000
+    },
+    "radius": 4,
+    "origin_radius": 0.5,
+    "first_intervals": 1024,
+    "source_intervals": 128,
+    "origin_degree": 24,
+    "first_sphere": [
+      8,
+      16
+    ],
+    "source_sphere": [
+      15,
+      30
+    ],
+    "second_sphere": [
+      16,
+      32
+    ],
+    "source_bands": {
+      "F3": 12,
+      "r": 13,
+      "guard": 14
+    },
+    "second_h_lmax": 14,
+    "second_guard_lmax": 15,
+    "first_value_tolerance": 0.0003,
+    "first_component_tolerance": 0.003,
+    "reproduction_tolerance": 1e-12,
+    "support_tolerance": 1e-10,
+    "raw_pde_tolerance": 0.003,
+    "nominal_bound_atol": 1e-06,
+    "nominal_bound_rtol": 1e-06,
+    "inherited_bound_atol": 0.003,
+    "inherited_bound_rtol": 0.003,
+    "oracle_caps": {
+      "max_terms": 1000000,
+      "max_degree": 64,
+      "max_compile_products": 20000000,
+      "max_point_evaluations": 1000000,
+      "max_term_evaluations": 200000000
+    },
+    "first_provider_options": {
+      "precision": 64,
+      "max_products": 5000000,
+      "max_terms": 100000,
+      "max_moment_steps": 2000000,
+      "max_series_terms": 2048,
+      "max_point_evaluations": 300000
+    },
+    "point_control_points": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0.2,
+        -0.15,
+        0.1
+      ],
+      [
+        0.7,
+        -0.3,
+        0.2
+      ]
+    ],
+    "point_control_tolerance": 2e-10,
+    "point_control_precision": 80,
+    "point_control_max_reference_monomials": 20000000,
+    "unreduced_algebra_scaled_tolerance": 2e-12,
+    "diagnostic_control_max_operations": 1000000,
+    "localized_control_precision": 64,
+    "localized_control_callback_precision": 96,
+    "localized_control_radius": 4,
+    "localized_control_absolute_tolerance": "1e-6",
+    "localized_control_relative_tolerance": "1e-4",
+    "localized_control_initial_panels": 16,
+    "localized_control_max_panels": 1024,
+    "localized_control_max_tail_steps": 32,
+    "localized_control_max_evaluation_points": 20000,
+    "localized_control_max_cached_radii": 16,
+    "localized_control_max_envelope_terms": 2000,
+    "localized_control_max_envelope_work": 1000000,
+    "localized_control_max_angular_products": 100000,
+    "localized_control_max_channels": 1000,
+    "localized_control_max_total_callback_points": 50000,
+    "localized_control_max_provider_objects": 32,
+    "tail_options": {
+      "provider": {
+        "absolute_tolerance": "1e-8",
+        "relative_tolerance": "1e-8",
+        "precision": 64,
+        "initial_panels": 16,
+        "max_panels": 4096,
+        "max_tail_steps": 64,
+        "max_evaluation_points": 100000,
+        "max_cached_radii": 32,
+        "max_envelope_terms": 10000,
+        "max_envelope_work": 2000000,
+        "max_angular_products": 1000000,
+        "max_channels": 10000
+      },
+      "assembly": {
+        "support_tolerance": 1e-10,
+        "reconstruction_tolerance": 1e-10,
+        "origin_projection_tolerance": 1e-10,
+        "precision": 64,
+        "max_terms": 100000,
+        "max_products": 10000000,
+        "max_cached_couplings": 4096,
+        "max_cached_radii": 32,
+        "max_source_points": 1000000,
+        "max_origin_degree": 32
+      }
+    }
+  },
+  "counts": {
+    "required_completed": 258,
+    "required_failed": 0,
+    "algebra_groups": 18,
+    "localized_groups": 6,
+    "diagnostic_groups": 5,
+    "point_groups": 30,
+    "source_shells": 0
+  },
+  "wall_seconds": 64.94834945793264,
+  "peak_rss_bytes": 99155968,
+  "status": "failed: ValueError: Exact harmonic algebra exceeds max_products",
+  "failed_phase": "third_source_assembly",
+  "files": {
+    "third-response-initial-results.json": {
+      "bytes": 2586999,
+      "sha256": "d39a2323ad9af2f8e6c4efd7314475b826bb8b5b91b90961e5db171a67c1c486",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/local-runs/733638d0-8380-4093-bdb5-31eab44e9524/repo/paper2/verification/quantum_bridge/output/third_response_results.json"
+    },
+    "third-response-initial-checkpoints.jsonl": {
+      "bytes": 2754299,
+      "sha256": "db3c3e21ac2b5ffebaf3e9085f0bf639fa822a882315ac09bf612e7197f23565",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/local-runs/733638d0-8380-4093-bdb5-31eab44e9524/repo/paper2/verification/quantum_bridge/output/third_response_checkpoints.jsonl"
+    },
+    "third-response-initial.log": {
+      "bytes": 2797937,
+      "sha256": "ca46de5caa0f3ca37ecf837f7311907c08abaf3b43c21ee24b799f6d8af3dc83",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/run-logs/733638d0-8380-4093-bdb5-31eab44e9524.log"
+    }
+  },
+  "source_hashes": {
+    "third_response_check.py": "dd510e67f1f5db3468490ab88d392218950af3665ea7421e14745b396d75c3cd",
+    "third_response_diagnostics.py": "ac5c621ca08e200e1822f616a5208c8013132fa890bdd4bcd79ad01ba6513754",
+    "third_response_diagnostic_controls.py": "9f787cb0c9cfc293739c7aa95a051b27882e143881dca89225b382e1bed53bd5",
+    "sixth_reference_points.py": "17d0771f908f8e679df71bc3896ef98b525bdad2882ae28dc99f96473fa4848a",
+    "sixth_reference_point_controls.py": "9321d9d93aeaf9df569df34a543b0d71c7533a3809de8d4cc571c3029058d728",
+    "sixth_unreduced_algebra.py": "233fb101ba5e10fff711b65194221536911507ab325b8b9a0e73624993942dcd",
+    "sixth_unreduced_controls.py": "bbdea52a26bf9f826eab1e6854b3c0676caf1d895e929fe4ec2831987f5fc97c",
+    "spherical_origin_reference.py": "ac7322527d5b4d51861d22e89fc04c87ad509a6078f49192005e7eac09ead441",
+    "unreduced_third_sources.py": "8cdd27a1b4aab5a4b525dfd9654905884c568aebd7e9639813696e6143278dd3",
+    "localized_exterior_reference.py": "ea21df71b375b8e17957a107df5ede7035251a7998f63ea1bbd9fd95702421eb",
+    "localized_exterior_controls.py": "6ae2076de26b2ba5db2af7672e01f44a6a20d94861ab42f249d95e8f2f86b601",
+    "gaussian_radial_reference.py": "873a6327fda07d9f8b829e20f53c4f437cb9716b070dad2b6db716844d69f1ef",
+    "spherical_york_reference.py": "366580b9321461ace0ce613f185e06b39ad615cd0698f544ca8cc745ed40b1eb",
+    "spherical_green_reference.py": "daecd88439af4a41734c968c77ab842f04a1bc58d07742cec7f29626b572fc2e",
+    "solid_harmonic_reference.py": "756d1bfd162af2faed2fa71166e5e335f1fc8f06db645d1c3d4bfd51d9b04722",
+    "kelvin_exterior_reference.py": "5d995c6bdcded5b0d5e1920427596a20cbc756068427c4184395261be8594175",
+    "higher_local_geometry.py": "beb2b9a7c00f414d675719f690929a6364025e2ad201adf421aef7631c47075a",
+    "reduced_gaunt_exact.py": "7eeac1165a7fccc10d17a5b414d0ca1e91ae2be14a106a731f713e857ec004b4",
+    "reduced_gaunt_vertices.py": "cd768efe6797f9aed892a41700e50fc55ea048d46a9694be9a373741653d5758",
+    "york_operator_fields.py": "b622d7996c197a28c46085ceb0f980cdb4fe3d8a5339354155abbfc8b7f463d1",
+    "run.py": "f3db279aadb932283b8adc1329760b1d8f9bd718566bee4d98b8a432e3beafa8",
+    "third_response_first_reference.json": "f8f97e778d2caecce417a6e1cc55a1f122abb1894b425ed545c719dacb4c37cb"
+  },
+  "checkpoint_count": 663,
+  "recorded_ledger_hash_verified": true,
+  "checkpoint_objects_equal_to_log": true,
+  "log_checkpoint_count": 663,
+  "accuracy_certified": false,
+  "independent_mixed_functional_validation": false,
+  "scope": "Preserved operation-cap interruption before any third-source shells or second-response solves",
+  "configuration_matches_log_header": true,
+  "source_hashes_match_pinned_commit_blobs": true
+}

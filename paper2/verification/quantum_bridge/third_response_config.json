@@ -1,0 +1,130 @@
+{
+  "calculation": "original_third_response_pilot",
+  "authorization_deadline_utc": "2026-11-28T16:29:00Z",
+  "wall_limit_seconds": 1800,
+  "memory_limit_bytes": 8589934592,
+  "max_checkpoint_bytes": 536870912,
+  "max_diagnostic_operations": 50000000,
+  "shared_work_caps": {
+    "max_fd_unknowns": 500000,
+    "max_point_evaluations": 1000000,
+    "max_exact_products": 120000000,
+    "max_stored_values": 5000000,
+    "max_cartesian_calls": 3000000,
+    "max_projection_products": 300000000
+  },
+  "radius": 4,
+  "origin_radius": 0.5,
+  "first_intervals": 1024,
+  "source_intervals": 128,
+  "origin_degree": 24,
+  "first_sphere": [
+    8,
+    16
+  ],
+  "source_sphere": [
+    15,
+    30
+  ],
+  "second_sphere": [
+    16,
+    32
+  ],
+  "source_bands": {
+    "F3": 12,
+    "r": 13,
+    "guard": 14
+  },
+  "second_h_lmax": 14,
+  "second_guard_lmax": 15,
+  "first_value_tolerance": 0.0003,
+  "first_component_tolerance": 0.003,
+  "reproduction_tolerance": 1e-12,
+  "support_tolerance": 1e-10,
+  "raw_pde_tolerance": 0.003,
+  "nominal_bound_atol": 1e-06,
+  "nominal_bound_rtol": 1e-06,
+  "inherited_bound_atol": 0.003,
+  "inherited_bound_rtol": 0.003,
+  "oracle_caps": {
+    "max_terms": 1000000,
+    "max_degree": 64,
+    "max_compile_products": 20000000,
+    "max_point_evaluations": 1000000,
+    "max_term_evaluations": 200000000
+  },
+  "first_provider_options": {
+    "precision": 64,
+    "max_products": 5000000,
+    "max_terms": 100000,
+    "max_moment_steps": 2000000,
+    "max_series_terms": 2048,
+    "max_point_evaluations": 300000
+  },
+  "point_control_points": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0.2,
+      -0.15,
+      0.1
+    ],
+    [
+      0.7,
+      -0.3,
+      0.2
+    ]
+  ],
+  "point_control_tolerance": 2e-10,
+  "point_control_precision": 80,
+  "point_control_max_reference_monomials": 20000000,
+  "unreduced_algebra_scaled_tolerance": 2e-12,
+  "diagnostic_control_max_operations": 1000000,
+  "localized_control_precision": 64,
+  "localized_control_callback_precision": 96,
+  "localized_control_radius": 4,
+  "localized_control_absolute_tolerance": "1e-6",
+  "localized_control_relative_tolerance": "1e-4",
+  "localized_control_initial_panels": 16,
+  "localized_control_max_panels": 1024,
+  "localized_control_max_tail_steps": 32,
+  "localized_control_max_evaluation_points": 20000,
+  "localized_control_max_cached_radii": 16,
+  "localized_control_max_envelope_terms": 2000,
+  "localized_control_max_envelope_work": 1000000,
+  "localized_control_max_angular_products": 100000,
+  "localized_control_max_channels": 1000,
+  "localized_control_max_total_callback_points": 50000,
+  "localized_control_max_provider_objects": 32,
+  "tail_options": {
+    "provider": {
+      "absolute_tolerance": "1e-8",
+      "relative_tolerance": "1e-8",
+      "precision": 64,
+      "initial_panels": 16,
+      "max_panels": 4096,
+      "max_tail_steps": 64,
+      "max_evaluation_points": 100000,
+      "max_cached_radii": 32,
+      "max_envelope_terms": 10000,
+      "max_envelope_work": 2000000,
+      "max_angular_products": 1000000,
+      "max_channels": 10000
+    },
+    "assembly": {
+      "support_tolerance": 1e-10,
+      "reconstruction_tolerance": 1e-10,
+      "origin_projection_tolerance": 1e-10,
+      "precision": 64,
+      "max_terms": 100000,
+      "max_products": 100000000,
+      "max_cached_couplings": 4096,
+      "max_cached_radii": 32,
+      "max_source_points": 1000000,
+      "max_origin_degree": 32
+    }
+  }
+}

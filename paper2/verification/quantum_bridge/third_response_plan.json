@@ -1,0 +1,81 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "checks"
+    },
+    {
+      "phase": "unreduced_algebra",
+      "of": 18,
+      "unit": "controls"
+    },
+    {
+      "phase": "localized_controls",
+      "of": 6,
+      "unit": "controls"
+    },
+    {
+      "phase": "transfer_controls",
+      "of": 5,
+      "unit": "controls"
+    },
+    {
+      "phase": "geometry_and_oracle",
+      "of": 1,
+      "unit": "directions"
+    },
+    {
+      "phase": "point_controls",
+      "of": 30,
+      "unit": "controls"
+    },
+    {
+      "phase": "first_responses",
+      "of": 3,
+      "unit": "fields"
+    },
+    {
+      "phase": "first_reproduction",
+      "of": 11,
+      "unit": "points"
+    },
+    {
+      "phase": "third_source_assembly",
+      "of": 131,
+      "unit": "shells"
+    },
+    {
+      "phase": "third_responses",
+      "of": 2,
+      "unit": "fields"
+    },
+    {
+      "phase": "raw_grid_diagnostics",
+      "of": 5,
+      "unit": "fields"
+    },
+    {
+      "phase": "response_error_diagnostics",
+      "of": 10,
+      "unit": "points"
+    },
+    {
+      "phase": "final_checks",
+      "of": 1,
+      "unit": "reports"
+    }
+  ],
+  "brief": {
+    "question": "Can computed first fields feed the original third sources and explicit u3/W2 inverses under fixed bounded work and partial diagnostic gates?",
+    "healthy": "All18 algebra,6localized,5transfer,30point groups pass; first fields reproduce archived samples; source131shells preserve exact closure; explicit inverses and declared partial gates complete. New workload time is unmeasured.",
+    "noise": "Provider events marked expected_rejection=true are deliberate synthetic rejection controls. Rejected intermediate midpoint levels are refinements until a final accuracy/work exception occurs. No training is performed.",
+    "worth_a_flag": "Unexpected traceback, nonfinite value, missing source component, rejected exact support, or exhausted work/accuracy cap. A long exact operator-closure stage is possible but the wall limit remains1800s.",
+    "from_parent": "Parent established noncompact primitives and first responses atR4, not u3/W2. Child adds explicit original third sources and responses.",
+    "decided": "Firstgrid1024, secondgrid128, R4, patch.5. One second grid does not establish convergence. Partial errors exclude full coreFD. No settings relax during the run."
+  },
+  "watch": {
+    "minGapS": 120,
+    "maxGapS": 600
+  }
+}

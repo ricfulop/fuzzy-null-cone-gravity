@@ -1,0 +1,156 @@
+{
+  "schema": "collected_exterior_support_only_work_plan_v1",
+  "source_run": "2f2b96d3-8793-4338-bae5-2ccc226a4330",
+  "source_commit": "7d86ecdc00039bda74a01a302e18e6ea01095113",
+  "source_result_path": "/Users/ricfulop/.local/share/openresearch/local-runs/2f2b96d3-8793-4338-bae5-2ccc226a4330/repo/paper2/verification/quantum_bridge/output/collected_exterior_results.json",
+  "source_result_sha256": "9fb539d8f89161ba027c99d8f6c3f5f2058c94c10b327627d4a1beca7a568ae1",
+  "source_record": "collected_sources.families[family].coefficients[mode].{A,E,U}[*].power",
+  "derivation_kind": "metadata-only integer exponent-set propagation; exact coefficients neither parsed nor evaluated",
+  "scientific_project_functions_called": false,
+  "source_field_inverse_or_integrand_calls": 0,
+  "schedule": {
+    "families": [
+      "F3",
+      "r0",
+      "r1",
+      "r2"
+    ],
+    "total_modes": 331,
+    "moments_per_mode": [
+      "B",
+      "C",
+      "T",
+      "T1"
+    ],
+    "weights_by_ell": [
+      "1",
+      "3",
+      "2*ell+2",
+      "2*ell+4"
+    ],
+    "moment_count": 1324,
+    "bounding_cells": 128,
+    "weighted_derivative_orders": [
+      0,
+      2,
+      4
+    ],
+    "rules": [
+      "midpoint",
+      "simpson"
+    ],
+    "mills_retained_terms": [
+      0,
+      4,
+      8
+    ],
+    "panel_counts": [
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "requested_envelope_batches": 11916,
+    "candidate_budgets": 71496,
+    "derivative_requests": 3972
+  },
+  "support_rules": {
+    "basis": "A(r)*exp(-r^2/2)+E(r)*exp(-3*r^2/2)+U(r)*exp(-r^2/2)*U0(r), U0(r)=integral_r^infinity exp(-s^2) ds",
+    "initial": "Read complete A/E/U power sets for every stored mode; verify coefficient-row keys equal declared mode_keys.",
+    "weight": "Replace each exponent p by p+k BEFORE the radial-derivative recurrence.",
+    "polynomial_derivative": "D(S)={p-1: p in S and p != 0}",
+    "radial_step_A": "D(A) union {p+1: p in A}",
+    "radial_step_E": "D(E) union {p+1: p in E} union U",
+    "radial_step_U": "D(U) union {p+1: p in U}",
+    "Mills_envelope": "{(1/2,p):p in A} union {(3/2,p):p in E} union {(3/2,p-2*j-1):p in U, j=0,...,n}",
+    "Mills_remainder": "n counts retained terms; j=n includes the remainder power. Coefficients and signed cancellations can remove support but cannot add outside these sets.",
+    "panel_cost": "For orders 2 and 4, sum 128*len(envelope_support) for each moment and n=0,4,8, assuming every envelope cache lookup misses.",
+    "tail_cost": "For order 0, sum len(envelope_support) for each moment and n=0,4,8, assuming every tail-envelope lookup misses.",
+    "schedule_reuse": "Tail envelopes are built once per moment; each derivative envelope is built once per rule/Mills pair and its cell bounds are reused for all nine panel counts. There is no panel-count multiplier in the term-visit cost.",
+    "recurrence_cache": "Gaussian tail recurrence cache is never evicted. For each rate beta that occurs, charge max(2,1+maximum_order0_envelope_power)."
+  },
+  "family_subtotals": [
+    {
+      "family": "F3",
+      "modes": 63,
+      "moments": 252,
+      "panel_term_visits_upper": 930048,
+      "tail_term_visits_upper": 2364
+    },
+    {
+      "family": "r0",
+      "modes": 92,
+      "moments": 368,
+      "panel_term_visits_upper": 1114368,
+      "tail_term_visits_upper": 2748
+    },
+    {
+      "family": "r1",
+      "modes": 92,
+      "moments": 368,
+      "panel_term_visits_upper": 1324800,
+      "tail_term_visits_upper": 3456
+    },
+    {
+      "family": "r2",
+      "modes": 84,
+      "moments": 336,
+      "panel_term_visits_upper": 935808,
+      "tail_term_visits_upper": 2340
+    }
+  ],
+  "upper_bound": {
+    "panel_term_visits": 4305024,
+    "tail_term_visits": 10908,
+    "Gaussian_recurrence_slots": 35,
+    "total_envelope_term_visits": 4315967,
+    "Gaussian_tail_maximum_powers": {
+      "1/2": 11,
+      "3/2": 22
+    },
+    "Gaussian_tail_slots_by_rate": {
+      "1/2": 12,
+      "3/2": 23
+    },
+    "maximum_envelope_support_terms": 32,
+    "envelope_power_range": [
+      -33,
+      26
+    ]
+  },
+  "unfinished_suffix": {
+    "moments": 268,
+    "includes_partial_moment_repeated_fully": true,
+    "panel_term_visits_upper": 787968,
+    "tail_term_visits_upper": 1968,
+    "cold_Gaussian_recurrence_slots_upper": 35,
+    "cold_suffix_upper": 789971,
+    "recorded_completed_term_visits": 1999762,
+    "abstract_continuation_upper": 2789733,
+    "qualification": "No resume implementation is asserted. A from-scratch retry uses the full 4315967 bound."
+  },
+  "limits_of_claim": [
+    "This is a sufficient upper bound for the envelope_term_visits counter under the stated existing schedule and implementation, not the minimum needed cap.",
+    "Exact cancellations and cache reuse can reduce the actual count. No performance prediction is made.",
+    "The result does not prove sufficiency of exact-operation, storage, coefficient-bit, wall-time, memory or checkpoint limits.",
+    "It does not change gates, tolerances, coefficients, modes, panel counts or bounding cells.",
+    "Coverage completion is distinct from feasible budgets: the three already completed unresolved moments remain unresolved under unchanged candidates.",
+    "No numerical integral centers, new source points, physical fields or sampled physical accuracy were evaluated.",
+    "Arithmetic reserves and inherited coefficient/core FD uncertainties remain separately unverified."
+  ],
+  "independent_review": [
+    {
+      "reviewer": "chat_33b43f4d-b00b-30a9-fa5e-9ca8c8a0088c",
+      "scope": "static recurrence, Mills inclusion, cache logic and subtotal arithmetic; conditional on extracted support sets"
+    },
+    {
+      "reviewer": "chat_75c8a4e0-1219-ff1f-949e-a9709559f346",
+      "scope": "independent standard-library exponent-set recount reproduced all 331 modes and exact bound; no coefficient parsing or project function calls"
+    }
+  ]
+}
