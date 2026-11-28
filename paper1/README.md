@@ -27,6 +27,8 @@ The [first-tangency manuscript checkpoint](reports/oblate-first-tangency-manuscr
 
 The [compact-compatibility manuscript checkpoint](reports/oblate-compact-residual-manuscript-integration-2026-11-28/README.md) incorporates the full compact odd scalar-row parametrization and the accepted negative residual point certificate into both layouts. The remaining compact-source condition has codimension exactly one at zero initial momentum. The proof distinguishes compact instantaneous compatibility from preservation under later evolution; a common invariant domain and final Dirac/physical degree counting remain open.
 
+The [finite-time-jet analysis](reports/oblate-compact-time-jet-preparation-2026-11-28/README.md) derives an infinite-dimensional family of compact odd configurations for every prescribed finite time order at zero initial momentum. At most one additional scalar condition is imposed at each even step. The first new test controls the second lapse derivative and third momentum derivative; its independence is unevaluated. Nonzero all-orders data, a well-posed evolution and a common invariant domain remain open.
+
 ## Implemented action and clock repairs
 
 The current draft includes citation PR #5 and replaces the failed Appendix A action with an explicit Einstein--Hilbert angular Galerkin **bulk** construction. All metric components are varied before null gauge fixing; exact spherical and quadratic checks and a finite-amplitude nonspherical check are supplied. This reconstruction uses pointwise products of harmonic symbols and is distinct from the archived fuzzy-product simulation model. Finite-rank constraint closure, null-boundary quantization, and equivalence of the models remain open.
