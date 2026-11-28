@@ -44,6 +44,7 @@ RESULT_NAME = "angular-weak-slot-checks.json"
 PROBE_RESULT_NAME = "direct-profile-probe-checks.json"
 ARITHMETIC_PROBE_RESULT_NAME = "profile-arithmetic-probe-checks.json"
 COMPACT_PROFILE_PROBE_RESULT_NAME = "compact-profile-probe-checks.json"
+COMPACT_PROFILE_R2_PROBE_RESULT_NAME = "compact-profile-r2-probe-checks.json"
 PROGRESS_NAME = "angular-weak-slot-progress.jsonl"
 CHECKPOINT_NAME = "angular-weak-slot-checkpoint.json"
 DENOMINATOR_CACHE: set[tuple[sp.Rational, ...]] = set()
@@ -2095,6 +2096,8 @@ def mode_cases(mode: str) -> list[tuple[int, sp.Rational]]:
         return [(m, r_value) for m in M_VALUES for r_value in R_VALUES]
     if mode in ("direct-profile-probe", "compact-profile-probe"):
         return [(0, sp.Rational(3, 2))]
+    if mode == "compact-profile-r2-probe":
+        return [(0, sp.Rational(2, 1))]
     raise ValueError(f"unsupported mode: {mode}")
 
 
@@ -2111,6 +2114,9 @@ def verify_export(output_dir: Path | None, mode: str = "full") -> dict[str, Any]
     elif mode == "compact-profile-probe":
         result_name = COMPACT_PROFILE_PROBE_RESULT_NAME
         pass_metric = "compact_profile_probe_passed"
+    elif mode == "compact-profile-r2-probe":
+        result_name = COMPACT_PROFILE_R2_PROBE_RESULT_NAME
+        pass_metric = "compact_profile_r2_probe_passed"
     else:
         result_name = PROBE_RESULT_NAME
         pass_metric = "direct_profile_probe_passed"
@@ -2132,7 +2138,12 @@ def verify_export(output_dir: Path | None, mode: str = "full") -> dict[str, Any]
 
     controls: dict[str, Any] = {}
     control_steps: tuple[tuple[str, Callable[[], dict[str, Any]]], ...] = (
-        ("legendre_norms", lambda: verify_legendre_norms(mode == "compact-profile-probe")),
+        (
+            "legendre_norms",
+            lambda: verify_legendre_norms(
+                mode in ("compact-profile-probe", "compact-profile-r2-probe")
+            ),
+        ),
         ("round_weak_anchor", verify_manual_round_anchor),
         ("manufactured_realification", verify_realification_controls),
     )
@@ -2165,7 +2176,7 @@ def verify_export(output_dir: Path | None, mode: str = "full") -> dict[str, Any]
     })
     for m, r_value in cases_to_run:
         stage("angular_case", m=m, r=str(r_value))
-        compact_profiles = mode == "compact-profile-probe"
+        compact_profiles = mode in ("compact-profile-probe", "compact-profile-r2-probe")
         case = evaluate_case(m, r_value, compact_actual_profiles=compact_profiles)
         if output_dir is not None:
             snapshot_prefix = (
@@ -2210,6 +2221,8 @@ def verify_export(output_dir: Path | None, mode: str = "full") -> dict[str, Any]
             if mode == "full"
             else "first-case compact actual-profile diagnostic snapshot"
             if mode == "compact-profile-probe"
+            else "second-radius compact actual-profile diagnostic snapshot"
+            if mode == "compact-profile-r2-probe"
             else "first-case direct-profile diagnostic snapshot"
         ),
         "kind": "angular_snapshot",
@@ -2218,11 +2231,13 @@ def verify_export(output_dir: Path | None, mode: str = "full") -> dict[str, Any]
         "L": L_CUTOFF,
         "m_values": list(dict.fromkeys(m for m, _ in cases_to_run)),
         "r_values": list(dict.fromkeys(str(r_value) for _, r_value in cases_to_run)),
+        "single_snapshot": mode != "full",
         "first_case_only": mode in ("direct-profile-probe", "compact-profile-probe"),
+        "second_radius_only": mode == "compact-profile-r2-probe",
         "full_mode_unchanged": True,
         "raw_slot_export_unchanged": True,
         "m_gt_0_radical_compaction": False,
-        "compact_actual_profile_oracle": mode == "compact-profile-probe",
+        "compact_actual_profile_oracle": compact_profiles,
         "full_six_snapshots_performed": mode == "full",
         "six_snapshot_export_performed": mode == "full",
         "epsilon": str(EPSILON_VALUE),
@@ -2312,6 +2327,7 @@ def parse_args() -> argparse.Namespace:
             "direct-profile-probe",
             "profile-arithmetic-probe",
             "compact-profile-probe",
+            "compact-profile-r2-probe",
         ),
         default="full",
     )

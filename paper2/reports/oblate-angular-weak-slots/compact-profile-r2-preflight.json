@@ -1,0 +1,69 @@
+{
+  "status": "static_preflight_passed_scientific_execution_not_performed",
+  "created_utc": "2026-11-28T10:19:29.070925+00:00",
+  "parent_source_commit": "7d4b90ced87473ae3124878a75a74cef012e0562",
+  "parent_run": "47d66179-da34-4f4e-809e-2eb2d7f19c96",
+  "parent_accepted_archive_commit": "4ee9f4102c2e0193d2463f960ea8efd93945e1e7",
+  "experiment_id": "cf683dd5-f532-4dff-be6f-256e4ea147f6",
+  "mode": "compact-profile-r2-probe",
+  "static_python": "3.13.7",
+  "source_sha256": {
+    "export_angular_weak_slots.py": "d28a7a2bce886fb8027507e58fbc40dfcb3eff5550d032de447a1d23df7a4d63",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "f698503dbb5273d2c645807390ee1b45c2b8e2878dfd9eba201e30f2ec9f6166",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b",
+    "test_weak_supervisor.py": "43865db06b2b93852343b1bafd561e8e7db7b065336a54bfb30780a100500f6d"
+  },
+  "ast_and_compile_without_import": true,
+  "json_and_xml_parse": true,
+  "changed_exporter_functions": [
+    "mode_cases",
+    "verify_export",
+    "parse_args"
+  ],
+  "arithmetic_and_formula_helpers_AST_identical_to_parent": true,
+  "unchanged_files_from_parent": [
+    "weak_forms.py",
+    "potential_hessian.py",
+    "kinematic_blocks.py",
+    "run_weak_validation.sh",
+    "test_weak_supervisor.py",
+    "verify_weak_forms.py"
+  ],
+  "mocked_supervisor_tests_passed": 9,
+  "source_author_freeze": "msg_232e9312",
+  "scientific_execution_performed": false,
+  "approval": {
+    "ref": "msg_908bb84e",
+    "quote": "you dont need to ask me for approval till 10am",
+    "timezone": "America/New_York",
+    "deadline_utc": "2026-11-28T15:00:00+00:00"
+  },
+  "bounds": {
+    "wall_seconds": 300,
+    "sampled_group_rss_bytes": 2147483648,
+    "memory_is_hard_limit": false,
+    "local_scientific_processes": 1
+  },
+  "expected_case": {
+    "L": 2,
+    "m": 0,
+    "r": "2",
+    "epsilon": "1/4",
+    "spatial_equalities": 2064,
+    "lapse_equalities": 12,
+    "reconstruction_comparisons": 16
+  },
+  "scope": {
+    "single_snapshot": true,
+    "second_radius_only": true,
+    "six_snapshot_export_performed": false,
+    "radial_projection_performed": false,
+    "domain_selected": false,
+    "finite_KED_performed": false,
+    "operator_spectrum_performed": false
+  },
+  "independent_source_review": "msg_4595530f"
+}

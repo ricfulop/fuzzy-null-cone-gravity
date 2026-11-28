@@ -76,4 +76,4 @@ Two fixed-radius matrices are diagnostic snapshots, not coefficient functions ov
 
 Later radial work must explicitly choose the projection order and test-space inclusions described in [canonical assembly](../oblate-quadratic-preparation/canonical-assembly.md) and [boundary/domain preparation](../oblate-quadratic-preparation/boundary-domain.md). A passing angular snapshot diagnostic alone will not settle those choices.
 
-Reviewed work may be backed up to GitHub under the user’s explicit clarification; manuscript release/submission remains held pending a supported joint story. These original-regulator checks do not establish equivalence with the reduction-first Gaunt candidate.
+The user’s latest clarification holds only journal submission/publication pending a supported joint story. Normal reviewed GitHub backups, PRs and merges continue through the coordinating owner. Earlier archived workflow notes are historical and remain unchanged. These original-regulator checks do not establish equivalence with the reduction-first Gaunt candidate.
