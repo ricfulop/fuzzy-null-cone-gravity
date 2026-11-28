@@ -1,0 +1,60 @@
+{
+  "state": "reviewed mathematical contract; checker and controls unexecuted",
+  "source_commit": "ccc882e170c2088bc0ebbe8bb582bcaba8de2756",
+  "source_sha256": {
+    "paper1/verification/oblate_constraint_rank_20261127/all_modes.py": "b85292607bc615bfceddd703b74f941166645120d90814c93298940b12478117",
+    "paper1/reports/oblate-constraint-rank-2026-11-27/README.md": "c4ca97eb70a6e9f78d2eb174b28621e165f8fd2c158bf4011efb8bf6fd4e69f5",
+    "paper1/reports/oblate-constraint-rank-2026-11-27/exact-leading.json": "16887b6865371e7f14e223ac474f3cc68f87fb7c48881524857ee2fb6a6981f3",
+    "paper1/reports/oblate-constraint-rank-2026-11-27/exact-kernel.json": "6f736ed1d89cccab83c1d843ba5bbc409403af778f3b255d09268d544189c384",
+    "paper1/reports/oblate-spatial-gram-regularity-2026-11-28/README.md": "3a8a6750d998f08727c77d85cc21345c8df6be86369299b158311b35f29f9450",
+    "paper1/reports/oblate-linearized-domain-compatibility-preparation-2026-11-28/README.md": "76dc1eec9afccb81fa9c980333253988c6c2d137a5ade299ed783e685e159f10"
+  },
+  "method": "n3_shift_augmented_gram_moment_neumann_v1",
+  "N": 3,
+  "fixed_epsilon": "1/100",
+  "r_interval": [
+    "1",
+    "2"
+  ],
+  "a_interval": [
+    "1/20",
+    "1/10"
+  ],
+  "magnetic_blocks": [
+    {
+      "m": 0,
+      "spatial_dimension": 12,
+      "complement_dimension": 4,
+      "augmented_dimension": 16
+    },
+    {
+      "m": 1,
+      "spatial_dimension": 10,
+      "complement_dimension": 4,
+      "augmented_dimension": 14
+    },
+    {
+      "m": 2,
+      "spatial_dimension": 6,
+      "complement_dimension": 3,
+      "augmented_dimension": 9
+    }
+  ],
+  "scientific_invocations": 0,
+  "scientific_modules_imported": false,
+  "scientific_controls_executed": false,
+  "resource_limits": {
+    "wall_seconds": 900,
+    "sampled_process_group_rss_bytes": 2147483648,
+    "threads": 1,
+    "approval_cutoff_utc": "2026-11-28T16:29:00+00:00"
+  },
+  "scope": {
+    "fixed_shell_shift_complement_certified": false,
+    "nonlinear_operator_isomorphism_established": false,
+    "common_invariant_domain_established": false,
+    "final_dirac_classification_established": false,
+    "physical_DOF_count_established": false
+  },
+  "contract_review": "msg_b18d31e6"
+}
