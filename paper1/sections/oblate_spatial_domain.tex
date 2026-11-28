@@ -1,0 +1,64 @@
+\subsection{Spatial regularity and explicit shift endpoint traces}
+\label{sec:oblate_spatial_domain}
+
+The fixed deformation used in the local obstruction can also be placed inside an explicit spatial Legendre neighborhood. This supplies one prerequisite for canonical domain questions, without changing the sufficiently-small-deformation hypothesis of Proposition~\ref{prop:oblate_rank}.
+
+\begin{proposition}[Uniform spatial Gram regularity]
+\label{prop:oblate_spatial_gram}
+For any fixed $N\ge3$ with the scalar cutoff of Eq.~\eqref{eq:reconstruction_map}, the original spatial Gram matrix $W_\epsilon=T_\epsilon^*G_\epsilon T_\epsilon$ is invertible on the static oblate background whenever $0\le\epsilon/r^2\le1/100$. Let $H_0$ be the positive round tensor Gram matrix in the same coefficient coordinates. Then
+\begin{equation}
+ \left\|\bigl(H_0^{-1/2}W_\epsilon H_0^{-1/2}\bigr)^{-1}\right\|\le\frac87.
+\end{equation}
+In particular this holds uniformly on $[1,2]$ at $\epsilon=1/100$. The bound concerns the round-normalized matrix, not raw Euclidean coefficient norms.
+\end{proposition}
+
+\begin{proof}
+Work at each fixed $r$ in round orthonormal components, with positive tensor inner product
+\begin{equation}
+ (U,V)_0=\frac1{4\pi}\int r^2\,dx\,d\phi\,\overline U_{ij}V_{ij},
+ \qquad H_0=T_0^*(\cdot,\cdot)_0T_0.
+\end{equation}
+The round retained space $S_0=\operatorname{im}T_0$ is invariant under the DeWitt operator $D(U)=U-\operatorname{tr}(U)I$: the radial scalar and angular trace have the same harmonic cutoff, while the mixed and angular tracefree components have zero trace. The eigenvalues of $D$ are $1$ and $-2$, so its restriction $D_0$ to $S_0$ has $\|D_0^{-1}\|=1$. This uses invariance of the retained space, rather than positivity of the indefinite DeWitt form.
+
+Put $\delta=\epsilon/r^2$ and let the deformed metric in this frame be
+\begin{equation}
+ M=\operatorname{diag}\left(
+ \frac{1+\delta x^2}{1+\delta},\,1+\delta x^2,\,1+\delta\right).
+\end{equation}
+Its eigenvalues lie in $[(1+\delta)^{-1},1+\delta]$, and the density ratio is $s=1+\delta x^2$. The actual embedding changes only the mixed tensor components, by factors $1+\delta x^2$ and $1+\delta$. Denote this diagonal map by $F$. The contraction map $L(U)=M^{-1/2}F(U)M^{-1/2}$ then has
+\begin{equation}
+ \|L-I\|\le\eta=(1+\delta)^2-1,\qquad \|L\|\le1+\eta.
+\end{equation}
+Since $\|D\|=2$, the deformed form satisfies
+\begin{align}
+ \|sL^*DL-D\|
+ &\le2\delta(1+\eta)^2+2\eta(2+\eta)\nonumber\\
+ &\le\frac{9781}{80000}<\frac18
+ \quad(0\le\delta\le1/100).
+\end{align}
+The estimate extends to the coordinate poles by smoothness. Integration in the positive round norm and orthogonal compression to $S_0$ preserve the bound. The Neumann criterion about $D_0$ gives the displayed inverse estimate. Analyticity of the angular integrals gives an analytic inverse on an open neighborhood of the compact shell.
+\end{proof}
+
+The shift Green form can now be interpreted for arbitrary canonical coefficient momenta at this background. Write $c=W_\epsilon^{-1}p$, $P_p=T_\epsilon c$, and $\vartheta(P)=\gamma^{AB}P_{AB}$. For a shift descriptor $s=(b,\omega)$, where $\omega$ is the angular shift coefficient, $v_s=(b/\lambda)\partial_r+\omega^A\partial_A$. The normalized integration by parts is
+\begin{align}
+ G(P,\mathcal L_v\sigma)
+ &=-\frac1{2\pi}\int v_j\nabla_iM^{ij}(P)\,dV
+   +\mathfrak b_J(P,s),\nonumber\\
+ M^{ij}(P)&=P^{ij}-\sigma^{ij}\operatorname{tr}_\sigma P,\nonumber\\
+ \mathfrak b_J(P,s)
+ &=\frac1{2\pi}\left[\rho\int
+ \bigl(-b\,\vartheta(P)+P_{rB}\omega^B\bigr)dx\,d\phi\right]_{1}^{2}.
+\end{align}
+Indeed $M^{rr}=-\vartheta(P)/\lambda$, $M^{rA}=\gamma^{AB}P_{rB}/\lambda$, and $n_r dA=\pm\Sigma\,dx\,d\phi$. The radial component $P_{rr}$ cancels. Only endpoint values of the descriptor enter this boundary term, even though $J_s$ contains radial derivatives.
+
+For independently free retained $b$ and $\omega$ at each end, its annihilator is exactly
+\begin{equation}
+ c_V=0,\qquad \Pi_{N-1}\vartheta(T_\epsilon c)=0,
+\end{equation}
+where $\Pi_{N-1}$ is the round scalar projector. The mixed component is $P_{rA}=\gamma_{AB}c_V^B$; testing with $\omega=c_V$ and using positivity of $\gamma$ proves the first condition. Testing with every retained scalar proves the second. In particular these conditions apply to the dual vector $c$, not directly to the components of $p$.
+
+They concern the individual shift adjoint. The lapse area trace acts on a metric variation, whereas the trace above acts on a momentum-dual tensor. The pure kinetic velocity satisfies $T_\epsilon(2W_\epsilon^{-1}p)=2P_p$, but the full eliminated velocity also contains shift terms. A fixed-deformation inverse for the shift complement, the curvature-Hessian boundary concomitant, and preservation of the joint traces on bulk-compatible constrained data remain necessary for a common canonical domain. No physical null boundary or final Dirac count follows from these trace formulas.
+
+\begingroup\small\raggedright
+The analytic proofs are preserved in \path{reports/oblate-spatial-gram-regularity-2026-11-28/} and \path{reports/oblate-shift-adjoint-traces-2026-11-28/}.\par
+\endgroup

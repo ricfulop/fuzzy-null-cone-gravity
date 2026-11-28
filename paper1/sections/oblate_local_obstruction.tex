@@ -79,3 +79,30 @@ The exact input matrices, rational interval endpoints, 20 manufactured controls,
 \endgroup
 
 This result concerns the specified spacetime tangent $e+g_f$. It neither excludes the exact oblate background nor proves an obstruction for $e$ alone or for every representative obtained by adding linearized gauge directions. It supplies no global radial boundary realization, $N=4$ counterpart, final nonlinear Dirac classification, or physical degree-of-freedom count. The eight free initial coordinates above belong to a certified forward stationary family, not a physical mode count.
+
+\paragraph{Transverse specified tangents.}
+The same polar germ also gives two transverse examples at this fixed deformation. Set $K_z=\partial_\phi$, $\kappa=q(K_z,\cdot)=d\,d\phi$, and let $h$ be $n_x=\sqrt d\cos\phi$, $n_y=\sqrt d\sin\phi$, or $n_z=x$. The coordinate leg $g_h=F_{fhK_z}(c_0)$ has
+\begin{align}
+ (g_h)_\gamma&=\rho f\bigl(d_Sh\otimes\kappa+\kappa\otimes d_Sh\bigr),\nonumber\\
+ (g_h)_V&=f'hK_z,
+\end{align}
+with the other coefficients zero; $d_S$ denotes angular differentiation. Products of the degree-one one-forms $d_Sh$ and $\kappa$, and of $h$ with the degree-one vector $K_z$, have degree at most two. Thus $g_h$ and $F_{w_*hK_z}(c_0)$ are retained, and the unrestricted linearized residual of $g_h$ vanishes.
+
+For a transverse $h$, the azimuthal average of the angular block of $DF_{w_*hK_z}(c_0)g_h$ is $\rho w_*f\operatorname{diag}(x^2,d^2)$. Its discarded axisymmetric coefficients are
+\begin{equation}
+ (X_4,C_{\mathrm p,4})=\rho w_*f\,(-4/35,\,2/105).
+\end{equation}
+The residual of $e$ is axisymmetric, so it annihilates the remaining magnetic components and the $m=\pm1$ self term $Q_cDF_{w_*hK_z}e$. Consequently, with the same compact profiles as above,
+\begin{align}
+ B_{w_*n_xK_z}[e+g_{n_x}]
+ &=B_{w_*n_yK_z}[e+g_{n_y}]\nonumber\\
+ &=-\tfrac12 B_{w_*n_zK_z}[e+g_{n_z}].
+\end{align}
+Each is nonzero on the chosen overlap, so the same Noether expansion excludes each specified mixed tangent. The two transverse examples are related by axial rotation; this gives no count of independent constraints.
+
+The full coefficient-map check covers all 78 retained $N=3$ input columns for the three descriptors $n_iK_z$, with 160 possible discarded degree-three/four labels per map. It exports 459 nonzero rational-complex entries, checks full angular and differentiated four-metric reconstruction, and finds zero discarded parts in all 234 rotation-control columns. Seven independent control groups pass. This atlas supplies the coefficient tests in Eq.~\eqref{eq:oblate_quadratic_compatibility}; the general Euler pairing on admissible histories is a separate calculation.
+
+\begingroup\small\raggedright
+\def\UrlBreaks{\do\/\do-}
+The atlas and the analytic transverse derivation are archived in \path{reports/oblate-null-shift-atlas-pass-2026-11-28/} and \path{reports/oblate-transverse-mixed-tangent-preparation-2026-11-28/}.\par
+\endgroup

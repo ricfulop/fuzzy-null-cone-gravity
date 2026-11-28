@@ -17,6 +17,8 @@ The review incorporates the Open Research follow-up at `d288b95712c735c2ef1c3df2
 
 The [canonical manuscript integration](reports/canonical-manuscript-integration-2026-11-28/README.md) brings the certified oblate primary/secondary ranks and linearized lapse results into both current layouts. The [direct stationary-germ certificate](reports/oblate-stationary-state-germ-pass-2026-11-28/README.md) now supplies a responding local linearized solution at $N=3$, $\epsilon=1/100$. Its separate Noether linkage gives a local nonlinear obstruction for a specified mixed tangent, included in both layouts. A global radial boundary domain and final Dirac classification remain open.
 
+The [atlas and domain manuscript checkpoint](reports/oblate-atlas-domain-manuscript-integration-2026-11-28/README.md) adds the transverse examples, coefficient-atlas evidence, uniform spatial Gram bound and explicit shift endpoint traces to both layouts. The original primary/secondary rank hypothesis and local-obstruction proof are preserved. The fixed-shell shift complement and common invariant domain remain open.
+
 ## Implemented action and clock repairs
 
 The current draft includes citation PR #5 and replaces the failed Appendix A action with an explicit Einstein--Hilbert angular Galerkin **bulk** construction. All metric components are varied before null gauge fixing; exact spherical and quadratic checks and a finite-amplitude nonspherical check are supplied. This reconstruction uses pointwise products of harmonic symbols and is distinct from the archived fuzzy-product simulation model. Finite-rank constraint closure, null-boundary quantization, and equivalence of the models remain open.
