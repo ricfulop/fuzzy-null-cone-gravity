@@ -1,0 +1,446 @@
+{
+  "source_commit": "a0fb6bf4e1a573853ee30d903a0e9a4474ec4166",
+  "configuration": {
+    "calculation": "original_third_response_pilot",
+    "authorization_deadline_utc": "2026-11-28T16:29:00Z",
+    "wall_limit_seconds": 1800,
+    "memory_limit_bytes": 8589934592,
+    "max_checkpoint_bytes": 536870912,
+    "max_diagnostic_operations": 50000000,
+    "shared_work_caps": {
+      "max_fd_unknowns": 500000,
+      "max_point_evaluations": 1000000,
+      "max_exact_products": 120000000,
+      "max_stored_values": 5000000,
+      "max_cartesian_calls": 3000000,
+      "max_projection_products": 300000000
+    },
+    "radius": 4,
+    "origin_radius": 0.5,
+    "first_intervals": 1024,
+    "source_intervals": 128,
+    "origin_degree": 24,
+    "first_sphere": [
+      8,
+      16
+    ],
+    "source_sphere": [
+      15,
+      30
+    ],
+    "second_sphere": [
+      16,
+      32
+    ],
+    "source_bands": {
+      "F3": 12,
+      "r": 13,
+      "guard": 14
+    },
+    "second_h_lmax": 14,
+    "second_guard_lmax": 15,
+    "first_value_tolerance": 0.0003,
+    "first_component_tolerance": 0.003,
+    "reproduction_tolerance": 1e-12,
+    "support_tolerance": 1e-10,
+    "raw_pde_tolerance": 0.003,
+    "nominal_bound_atol": 1e-06,
+    "nominal_bound_rtol": 1e-06,
+    "inherited_bound_atol": 0.003,
+    "inherited_bound_rtol": 0.003,
+    "oracle_caps": {
+      "max_terms": 1000000,
+      "max_degree": 64,
+      "max_compile_products": 20000000,
+      "max_point_evaluations": 1000000,
+      "max_term_evaluations": 200000000
+    },
+    "first_provider_options": {
+      "precision": 64,
+      "max_products": 5000000,
+      "max_terms": 100000,
+      "max_moment_steps": 2000000,
+      "max_series_terms": 2048,
+      "max_point_evaluations": 300000
+    },
+    "point_control_points": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0.2,
+        -0.15,
+        0.1
+      ],
+      [
+        0.7,
+        -0.3,
+        0.2
+      ]
+    ],
+    "point_control_tolerance": 2e-10,
+    "point_control_precision": 80,
+    "point_control_max_reference_monomials": 20000000,
+    "unreduced_algebra_scaled_tolerance": 2e-12,
+    "diagnostic_control_max_operations": 1000000,
+    "localized_control_precision": 64,
+    "localized_control_callback_precision": 96,
+    "localized_control_radius": 4,
+    "localized_control_absolute_tolerance": "1e-6",
+    "localized_control_relative_tolerance": "1e-4",
+    "localized_control_initial_panels": 16,
+    "localized_control_max_panels": 1024,
+    "localized_control_max_tail_steps": 32,
+    "localized_control_max_evaluation_points": 20000,
+    "localized_control_max_cached_radii": 16,
+    "localized_control_max_envelope_terms": 2000,
+    "localized_control_max_envelope_work": 1000000,
+    "localized_control_max_angular_products": 100000,
+    "localized_control_max_channels": 1000,
+    "localized_control_max_total_callback_points": 50000,
+    "localized_control_max_provider_objects": 32,
+    "tail_options": {
+      "provider": {
+        "absolute_tolerance": "1e-8",
+        "relative_tolerance": "1e-8",
+        "precision": 64,
+        "initial_panels": 16,
+        "max_panels": 4096,
+        "max_tail_steps": 64,
+        "max_evaluation_points": 100000,
+        "max_cached_radii": 32,
+        "max_envelope_terms": 10000,
+        "max_envelope_work": 2000000,
+        "max_angular_products": 1000000,
+        "max_channels": 10000
+      },
+      "assembly": {
+        "support_tolerance": 1e-10,
+        "reconstruction_tolerance": 1e-10,
+        "origin_projection_tolerance": 1e-10,
+        "precision": 64,
+        "max_terms": 100000,
+        "max_products": 100000000,
+        "max_cached_couplings": 4096,
+        "max_cached_radii": 32,
+        "max_source_points": 1000000,
+        "max_origin_degree": 32
+      }
+    }
+  },
+  "counts": {
+    "required_completed": 1910,
+    "required_failed": 0,
+    "algebra_groups": 18,
+    "localized_groups": 6,
+    "diagnostic_groups": 5,
+    "point_groups": 30,
+    "source_shells": 131
+  },
+  "wall_seconds": 550.5384584579151,
+  "peak_rss_bytes": 414711808,
+  "status": "failed: RuntimeError: source-algebra product cap exceeded",
+  "failed_phase": "third_responses",
+  "source_hashes": {
+    "third_response_check.py": "dd510e67f1f5db3468490ab88d392218950af3665ea7421e14745b396d75c3cd",
+    "third_response_diagnostics.py": "ac5c621ca08e200e1822f616a5208c8013132fa890bdd4bcd79ad01ba6513754",
+    "third_response_diagnostic_controls.py": "9f787cb0c9cfc293739c7aa95a051b27882e143881dca89225b382e1bed53bd5",
+    "sixth_reference_points.py": "17d0771f908f8e679df71bc3896ef98b525bdad2882ae28dc99f96473fa4848a",
+    "sixth_reference_point_controls.py": "9321d9d93aeaf9df569df34a543b0d71c7533a3809de8d4cc571c3029058d728",
+    "sixth_unreduced_algebra.py": "233fb101ba5e10fff711b65194221536911507ab325b8b9a0e73624993942dcd",
+    "sixth_unreduced_controls.py": "bbdea52a26bf9f826eab1e6854b3c0676caf1d895e929fe4ec2831987f5fc97c",
+    "spherical_origin_reference.py": "ac7322527d5b4d51861d22e89fc04c87ad509a6078f49192005e7eac09ead441",
+    "unreduced_third_sources.py": "8cdd27a1b4aab5a4b525dfd9654905884c568aebd7e9639813696e6143278dd3",
+    "localized_exterior_reference.py": "ea21df71b375b8e17957a107df5ede7035251a7998f63ea1bbd9fd95702421eb",
+    "localized_exterior_controls.py": "6ae2076de26b2ba5db2af7672e01f44a6a20d94861ab42f249d95e8f2f86b601",
+    "gaussian_radial_reference.py": "873a6327fda07d9f8b829e20f53c4f437cb9716b070dad2b6db716844d69f1ef",
+    "spherical_york_reference.py": "366580b9321461ace0ce613f185e06b39ad615cd0698f544ca8cc745ed40b1eb",
+    "spherical_green_reference.py": "daecd88439af4a41734c968c77ab842f04a1bc58d07742cec7f29626b572fc2e",
+    "solid_harmonic_reference.py": "756d1bfd162af2faed2fa71166e5e335f1fc8f06db645d1c3d4bfd51d9b04722",
+    "kelvin_exterior_reference.py": "5d995c6bdcded5b0d5e1920427596a20cbc756068427c4184395261be8594175",
+    "higher_local_geometry.py": "beb2b9a7c00f414d675719f690929a6364025e2ad201adf421aef7631c47075a",
+    "reduced_gaunt_exact.py": "7eeac1165a7fccc10d17a5b414d0ca1e91ae2be14a106a731f713e857ec004b4",
+    "reduced_gaunt_vertices.py": "cd768efe6797f9aed892a41700e50fc55ea048d46a9694be9a373741653d5758",
+    "york_operator_fields.py": "b622d7996c197a28c46085ceb0f980cdb4fe3d8a5339354155abbfc8b7f463d1",
+    "run.py": "f3db279aadb932283b8adc1329760b1d8f9bd718566bee4d98b8a432e3beafa8",
+    "third_response_first_reference.json": "f8f97e778d2caecce417a6e1cc55a1f122abb1894b425ed545c719dacb4c37cb"
+  },
+  "accuracy_certified": false,
+  "second_response_convergence_established": false,
+  "independent_mixed_functional_validation": false,
+  "four_point_evaluated": false,
+  "run": "d49d48f4-e78d-4f9a-9c6e-31222b445e3d",
+  "experiment": "369f751f-f58e-4d93-8891-0b03f2e05bf4",
+  "files": {
+    "third-response-budget-retry-results.json": {
+      "bytes": 44720630,
+      "sha256": "e396f6084042032d92a44c297636a21bfcbb6193b8b3837e18187f5017508d29",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/local-runs/d49d48f4-e78d-4f9a-9c6e-31222b445e3d/repo/paper2/verification/quantum_bridge/output/third_response_results.json"
+    },
+    "third-response-budget-retry-checkpoints.jsonl": {
+      "bytes": 27384768,
+      "sha256": "10e8470ff821afa90b71f7dfcd7dc535c8f735b0dd593d1b2158e95e328e942b",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/local-runs/d49d48f4-e78d-4f9a-9c6e-31222b445e3d/repo/paper2/verification/quantum_bridge/output/third_response_checkpoints.jsonl"
+    },
+    "third-response-budget-retry.log": {
+      "bytes": 27437794,
+      "sha256": "2d66fb26e9fb39178eefbe00f1c3ffc5b9ff7f4bad79ced1767555754a7b9bc4",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/run-logs/d49d48f4-e78d-4f9a-9c6e-31222b445e3d.log"
+    }
+  },
+  "checkpoint_count": 888,
+  "recorded_ledger_hash_verified": true,
+  "checkpoint_objects_equal_to_log": true,
+  "log_checkpoint_count": 888,
+  "configuration_matches_log_header": true,
+  "source_hashes_match_pinned_commit_blobs": true,
+  "source_hashes_identical_to_initial": true,
+  "configuration_changes_from_initial": [
+    {
+      "key": "shared_work_caps.max_exact_products",
+      "before": 20000000,
+      "after": 120000000
+    },
+    {
+      "key": "tail_options.assembly.max_products",
+      "before": 10000000,
+      "after": 100000000
+    }
+  ],
+  "completed_primitive_suites_identical_to_initial": true,
+  "scope": "Completed structural third-source assembly; corrected u3 and W2 remain incomplete after local interval-expression work cap",
+  "source_support": {
+    "F3": {
+      "expression_terms": 869,
+      "maximum_expression_ell": 7,
+      "maximum_primitive_derivative": 2,
+      "source_band": 12,
+      "mode_count": 63
+    },
+    "r0": {
+      "expression_terms": 2713,
+      "maximum_expression_ell": 9,
+      "maximum_primitive_derivative": 3,
+      "source_band": 13,
+      "mode_count": 92
+    },
+    "r1": {
+      "expression_terms": 2996,
+      "maximum_expression_ell": 9,
+      "maximum_primitive_derivative": 3,
+      "source_band": 13,
+      "mode_count": 92
+    },
+    "r2": {
+      "expression_terms": 1724,
+      "maximum_expression_ell": 9,
+      "maximum_primitive_derivative": 3,
+      "source_band": 13,
+      "mode_count": 84
+    }
+  },
+  "source_assembly": {
+    "passed": true,
+    "checks": 1652,
+    "failed_checks": 0,
+    "algebra_units_at_completion": 21854109,
+    "algebra_units_at_failure": 100000000,
+    "added_algebra_units": 78145891
+  },
+  "work": {
+    "counts": {
+      "fd_unknowns": 77827,
+      "point_evaluations": 308464,
+      "exact_products": 100111503,
+      "stored_values": 1189726,
+      "cartesian_calls": 688800,
+      "projection_products": 236724984
+    },
+    "limits": {
+      "fd_unknowns": 500000,
+      "point_evaluations": 1000000,
+      "exact_products": 120000000,
+      "stored_values": 5000000,
+      "cartesian_calls": 3000000,
+      "projection_products": 300000000
+    },
+    "provider_calls": 28212,
+    "exact_derivative_work_includes_upper_reservations": true,
+    "provider_internal_work_not_inferred": true
+  },
+  "source_work": {
+    "shared": {
+      "counts": {
+        "fd_unknowns": 77827,
+        "point_evaluations": 308464,
+        "exact_products": 100111503,
+        "stored_values": 1189726,
+        "cartesian_calls": 688800,
+        "projection_products": 236724984
+      },
+      "limits": {
+        "fd_unknowns": 500000,
+        "point_evaluations": 1000000,
+        "exact_products": 120000000,
+        "stored_values": 5000000,
+        "cartesian_calls": 3000000,
+        "projection_products": 300000000
+      },
+      "provider_calls": 28212,
+      "exact_derivative_work_includes_upper_reservations": true,
+      "provider_internal_work_not_inferred": true
+    },
+    "algebra": {
+      "products": 100000000,
+      "stored_term_allocations": 849857,
+      "cached_couplings": 2758,
+      "max_products": 100000000,
+      "max_terms": 100000,
+      "max_cached_couplings": 4096,
+      "max_ell": 16,
+      "radial_arrays_not_cartesian_reconstruction": true,
+      "work_units": "exact coefficient operations, Fischer scatters, and charged Decimal expression operations"
+    },
+    "oracle": {
+      "caps": {
+        "terms": 1000000,
+        "degree": 64,
+        "compile_products": 20000000,
+        "point_evaluations": 1000000,
+        "term_evaluations": 200000000
+      },
+      "work": {
+        "compile_products": 13672,
+        "stored_terms": 3691,
+        "point_evaluations": 58968,
+        "term_evaluations": 63840507
+      },
+      "unique_polynomials": 190,
+      "evaluation_plans": {
+        "3": {
+          "order": 3,
+          "point_evaluations": 1,
+          "term_evaluations": 1082,
+          "unique_polynomials": 112,
+          "maximum_coordinate_powers": [
+            12,
+            11,
+            8
+          ],
+          "physical_fields_evaluated": false
+        },
+        "4": {
+          "order": 4,
+          "point_evaluations": 1,
+          "term_evaluations": 3023,
+          "unique_polynomials": 186,
+          "maximum_coordinate_powers": [
+            14,
+            14,
+            8
+          ],
+          "physical_fields_evaluated": false
+        },
+        "6": {
+          "order": 6,
+          "point_evaluations": 1,
+          "term_evaluations": 3691,
+          "unique_polynomials": 190,
+          "maximum_coordinate_powers": [
+            24,
+            24,
+            12
+          ],
+          "physical_fields_evaluated": false
+        }
+      },
+      "coefficient_arithmetic": "exact compilation, binary64 physical evaluation",
+      "work_units": "coefficient visits/derivative upper bounds and evaluated monomial terms",
+      "geometry_recomputed": false,
+      "inverse_fields_constructed": false,
+      "accuracy_certified": false
+    },
+    "first_PG_sources": {
+      "u": {
+        "exact_products_counted": 6464,
+        "max_products": 5000000,
+        "max_terms": 100000,
+        "numerical_work": {
+          "precision": 64,
+          "moment_steps": 39853,
+          "max_moment_steps": 2000000,
+          "point_evaluations": 3908,
+          "max_point_evaluations": 300000,
+          "max_series_terms": 2048,
+          "cached_radii": 256,
+          "max_cached_radii": 256,
+          "max_z": "10000",
+          "central_float_underflows_recorded": 0
+        }
+      },
+      "V0": {
+        "exact_products_counted": 3509,
+        "max_products": 5000000,
+        "max_terms": 100000,
+        "numerical_work": {
+          "precision": 64,
+          "moment_steps": 39853,
+          "max_moment_steps": 2000000,
+          "point_evaluations": 7524,
+          "max_point_evaluations": 300000,
+          "max_series_terms": 2048,
+          "cached_radii": 256,
+          "max_cached_radii": 256,
+          "max_z": "10000",
+          "central_float_underflows_recorded": 0
+        }
+      },
+      "V1": {
+        "exact_products_counted": 7352,
+        "max_products": 5000000,
+        "max_terms": 100000,
+        "numerical_work": {
+          "precision": 64,
+          "moment_steps": 39853,
+          "max_moment_steps": 2000000,
+          "point_evaluations": 12945,
+          "max_point_evaluations": 300000,
+          "max_series_terms": 2048,
+          "cached_radii": 256,
+          "max_cached_radii": 256,
+          "max_z": "10000",
+          "central_float_underflows_recorded": 0
+        }
+      },
+      "V2": {
+        "exact_products_counted": 3453,
+        "max_products": 5000000,
+        "max_terms": 100000,
+        "numerical_work": {
+          "precision": 64,
+          "moment_steps": 39853,
+          "max_moment_steps": 2000000,
+          "point_evaluations": 5962,
+          "max_point_evaluations": 300000,
+          "max_series_terms": 2048,
+          "cached_radii": 256,
+          "max_cached_radii": 256,
+          "max_z": "10000",
+          "central_float_underflows_recorded": 0
+        }
+      }
+    },
+    "exterior": {
+      "radius_exact": "4",
+      "evaluated_radii": 253,
+      "cached_radii": 32,
+      "decimal_operations": 78641857,
+      "primitive_regular_derivatives_through": 5,
+      "exact_radius_input": true,
+      "coefficient_errors_separate": true,
+      "core_FD_interpolation_error_certified": false
+    }
+  }
+}

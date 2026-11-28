@@ -1,0 +1,21 @@
+{
+  "plan": [
+    {"phase": "setup", "of": 1, "unit": "checks"},
+    {"phase": "inline_controls", "of": 8, "unit": "groups"},
+    {"phase": "coefficient_catalog", "of": 1, "unit": "catalogues"},
+    {"phase": "exact_geometry", "of": 1, "unit": "directions"},
+    {"phase": "exact_source_closure", "of": 1, "unit": "closures"},
+    {"phase": "collected_exterior", "of": 1, "unit": "collections"},
+    {"phase": "enclosure_feasibility", "of": 1324, "unit": "moments"},
+    {"phase": "export", "of": 1, "unit": "reports"}
+  ],
+  "brief": {
+    "question": "Can exact signed collection and midpoint or Simpson bounds fit the original exterior moment accuracy gates using only archived first-field coefficients?",
+    "healthy": "Eight inline control groups pass. Archived source mode and term counts reproduce, with all 331 retained modes present. Each completed one of 1324 mode/moment assessments reports conditional bounds; no source point or inverse is evaluated.",
+    "noise": "Expected rejection fixtures carry expected_rejection=true. Unresolved candidate budgets are normal: rules, panel counts and Mills orders are compared before a common schedule is chosen. A complete assessment may honestly find no sufficient schedule.",
+    "worth_a_flag": "An unexpected traceback, nonfinite bound, source identity mismatch, nonzero inverse/source-point counter, or exhausted exact/envelope/storage cap. Two million envelope visits are a bounded pilot allowance, not a predicted sufficient total.",
+    "from_parent": "The parent completed source assembly but accepted no exterior moment. Its unchanged midpoint envelope rule was analytically proved unable to meet the gate by 4096 panels. This child changes the exact collection and certified bound method, while retaining all computed coefficients and accuracy targets.",
+    "decided": "Matching R=4, bound cutoff U=12, panels16..4096, 128 bounding cells, Mills0/4/8, atol=rtol=1e-8 and prospective arithmetic reserve1e-10. Feasible budgets do not certify future arithmetic, corrected u3/W2, H6 or four-point amplitudes. No settings change during execution."
+  },
+  "watch": {"minGapS": 120, "maxGapS": 600}
+}

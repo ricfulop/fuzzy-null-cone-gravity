@@ -1,0 +1,85 @@
+{
+  "calculation": "collected_exterior_feasibility",
+  "authorization_deadline_utc": "2026-11-28T16:29:00Z",
+  "wall_limit_seconds": 1800,
+  "memory_limit_bytes": 8589934592,
+  "max_checkpoint_bytes": 268435456,
+  "reference_sha256": "e9a9b7b9ea68fc2a9212c3f16245ee48c6604f5d9b53abbdac8f3e886e0940cd",
+  "radius": "4",
+  "upper": "12",
+  "absolute_tolerance": "1e-8",
+  "relative_tolerance": "1e-8",
+  "arithmetic_reserves": "1e-10",
+  "prior_moment_enclosures": null,
+  "panel_counts": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "bounding_panels": 128,
+  "rules": [
+    "midpoint",
+    "simpson"
+  ],
+  "mills_orders": [
+    0,
+    4,
+    8
+  ],
+  "precision": 64,
+  "shared_work_caps": {
+    "max_fd_unknowns": 1,
+    "max_point_evaluations": 1,
+    "max_exact_products": 120000000,
+    "max_stored_values": 5000000,
+    "max_cartesian_calls": 1,
+    "max_projection_products": 1
+  },
+  "source_algebra_caps": {
+    "max_products": 100000000,
+    "max_terms": 100000,
+    "max_cached_couplings": 4096,
+    "max_ell": 16
+  },
+  "collection_caps": {
+    "max_exact_operations": 5000000,
+    "max_interval_operations": 1000000,
+    "max_stored_terms": 1000000,
+    "max_terms_per_map": 100000,
+    "max_cached_radii": 32,
+    "max_point_evaluations": 64,
+    "precision": 64,
+    "max_derivative_order": 4,
+    "max_abs_power": 256,
+    "max_coefficient_bits": 16384
+  },
+  "feasibility_caps": {
+    "max_exact_operations": 5000000,
+    "max_envelope_term_visits": 2000000,
+    "max_live_terms": 100000,
+    "max_abs_power": 256,
+    "max_power_span": 512,
+    "max_mills_order": 16,
+    "max_bounding_panels": 256,
+    "max_panels": 4096,
+    "max_modes": 1000,
+    "max_coefficient_bits": 16384
+  },
+  "pg_source_caps": {
+    "precision": 64,
+    "max_products": 5000000,
+    "max_terms": 100000,
+    "max_moment_steps": 1,
+    "max_series_terms": 2048,
+    "max_point_evaluations": 1
+  },
+  "control_max_exact_operations": 1000000,
+  "production_source_point_queries_required": 0,
+  "production_inverse_solves_required": 0
+}

@@ -1,5 +1,11 @@
 # Prospective operation-budget repair for the third-response pilot
 
+Historical plan: the [completed retry](third-response-budget-retry-result.md)
+passed structural source assembly but stopped during the first exterior
+correction. Its saved envelopes also establish a midpoint-acceptance
+obstruction at the panel cap. The allowances below are not a demonstrated
+sufficient budget.
+
 The [initial attempt](third-response-initial-result.md) exhausted its local
 exact-algebra allowance before source shells or second responses were
 constructed. Its completed control evidence and failed source snapshot remain
@@ -60,5 +66,6 @@ amplitude, or the physical large-N/corner-state claims.
 The source owner's read-only assessment favors this resource-only retry over
 an eager projector rewrite. A selected-channel Fischer implementation could
 reduce work, but would need its own exact reconstruction and accounting
-validation. Status: prepared for final configuration review; no repeat result
-exists.
+validation. Original prelaunch status: prepared for final configuration
+review; no repeat result existed at that point. The completed outcome is
+linked in the historical-plan notice above.
