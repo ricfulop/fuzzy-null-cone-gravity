@@ -1,0 +1,36 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "controls",
+      "of": 3,
+      "unit": "batches"
+    },
+    {
+      "phase": "arithmetic",
+      "of": 6,
+      "unit": "pairs"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "checker result"
+    }
+  ],
+  "brief": {
+    "question": "Do actual-profile m=2 C_polar_2_2 densities retain exact scalar equality after rational component compaction for all six right columns?",
+    "healthy": "Three control batches, 301 exact component identities, six pair partials with independently normalized raw/compact 24/48/96 ladders and exact real/imaginary cross-products, then m2_rational_arithmetic_probe_passed=1 after result write.",
+    "noise": "Symbolic normalization can spend tens of seconds inside one raw pair. SUBSTAGE start/done lines name the active arm, right_index and order. Step advances only when a complete pair is written. Refinement values are scaled indicators, not rigorous error bounds.",
+    "worth_a_flag": "Assertion/RegularityError/traceback, wrong mode or label/count, nonfinite data, component equality count other than301, final-scalar endpoint pole, or resource termination. Do not call a row identity an angular snapshot.",
+    "from_parent": "Parent m1 completed ten pairs and473 component identities in223.739s supervised. This child uses the accepted normalized cross-product proof but checks a distinct m2 rational six-column sector. Pair counts and refinement magnitudes are not score improvements across different sectors.",
+    "decided": "Fixed300-second local wall cap and2GiB sampled RSS, unchanged numerical tolerances. Only original metric-coefficient regulator. No slots, snapshot, actual real-field oracle or radial/domain/operator conclusion. No half-root helper for this mode."
+  },
+  "watch": {
+    "minGapS": 120,
+    "maxGapS": 180
+  }
+}

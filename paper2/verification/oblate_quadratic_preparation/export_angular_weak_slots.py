@@ -46,11 +46,13 @@ ARITHMETIC_PROBE_RESULT_NAME = "profile-arithmetic-probe-checks.json"
 COMPACT_PROFILE_PROBE_RESULT_NAME = "compact-profile-probe-checks.json"
 COMPACT_PROFILE_R2_PROBE_RESULT_NAME = "compact-profile-r2-probe-checks.json"
 M1_HALF_ROOT_ARITHMETIC_PROBE_RESULT_NAME = "m1-half-root-arithmetic-probe-checks.json"
+M2_RATIONAL_ARITHMETIC_PROBE_RESULT_NAME = "m2-rational-arithmetic-probe-checks.json"
 PROGRESS_NAME = "angular-weak-slot-progress.jsonl"
 CHECKPOINT_NAME = "angular-weak-slot-checkpoint.json"
 DENOMINATOR_CACHE: set[tuple[sp.Rational, ...]] = set()
 ARITHMETIC_PROBE_PAIRS = 12
 M1_HALF_ROOT_ARITHMETIC_PROBE_PAIRS = 10
+M2_RATIONAL_ARITHMETIC_PROBE_PAIRS = 6
 
 
 class RegularityError(ValueError):
@@ -2618,6 +2620,245 @@ def verify_m1_half_root_arithmetic_probe(output_dir: Path | None) -> dict[str, A
     return result
 
 
+def verify_m2_rational_arithmetic_probe(output_dir: Path | None) -> dict[str, Any]:
+    started = now()
+    if output_dir is not None:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        (output_dir / PROGRESS_NAME).write_text("")
+
+    write_progress(output_dir, {
+        "phase": "setup",
+        "step": 1,
+        "of": 1,
+        "unit": "environment",
+        "plan": arithmetic_runtime_plan(M2_RATIONAL_ARITHMETIC_PROBE_PAIRS),
+        "mode": "m2-rational-arithmetic-probe",
+    })
+    write_progress(output_dir, {
+        "phase": "controls",
+        "step": 0,
+        "of": CONTROL_BATCHES,
+        "unit": "batches",
+        "m": {"completed_control_batches": 0},
+    })
+    controls: dict[str, Any] = {}
+    control_steps: tuple[tuple[str, Callable[[], dict[str, Any]]], ...] = (
+        ("legendre_norms", lambda: verify_legendre_norms(True, False, True)),
+        ("round_weak_anchor", verify_manual_round_anchor),
+        ("manufactured_realification", verify_realification_controls),
+    )
+    for index, (name, control) in enumerate(control_steps, start=1):
+        tick = substage(name, "start")
+        controls[name] = control()
+        substage(name, "done", tick)
+        write_checkpoint(output_dir, started, f"control_{name}", controls[name])
+        write_progress(output_dir, {
+            "phase": "controls",
+            "step": index,
+            "of": CONTROL_BATCHES,
+            "unit": "batches",
+            "m": {"completed_control_batches": index},
+        })
+
+    m = 2
+    r_value = sp.Rational(3, 2)
+    lf = rf = 0
+    left_index = 4
+    pairs = []
+    max_scaled = 0.0
+    nonzero_witnesses = []
+    write_progress(output_dir, {
+        "phase": "arithmetic",
+        "step": 0,
+        "of": M2_RATIONAL_ARITHMETIC_PROBE_PAIRS,
+        "unit": "pairs",
+        "m": {"completed_arithmetic_pairs": 0, "max_scaled_refinement_error": max_scaled},
+    })
+
+    data = kinematics.sector(L_CUTOFF, m)
+    expected_spatial_labels = [
+        ("lambda", 2, 2),
+        ("X", 2, 2),
+        ("V_polar", 2, 2),
+        ("V_axial", 2, 2),
+        ("C_polar", 2, 2),
+        ("C_axial", 2, 2),
+    ]
+    if data["spatial_labels"] != expected_spatial_labels:
+        raise AssertionError(f"m=2 spatial label sequence changed: {data['spatial_labels']}")
+    if len(data["spatial_tangents"]) != M2_RATIONAL_ARITHMETIC_PROBE_PAIRS:
+        raise AssertionError(
+            "m=2 probe expected 6 spatial tangents, "
+            f"got {len(data['spatial_tangents'])}"
+        )
+    if data["spatial_labels"][left_index] != ("C_polar", 2, 2):
+        raise AssertionError(
+            f"m=2 probe left index changed: {data['spatial_labels'][left_index]}"
+        )
+
+    x = data["x"]
+    substitutions = {data["r"]: r_value, data["epsilon"]: EPSILON_VALUE}
+    fixed_data = fixed_metric_data(data, substitutions)
+    gamma = weak.connection(data)
+    left_coeff = sp.Rational(left_index + 1, 13)
+    right_coeffs = [sp.Rational(2 * index + 3, 17) for index in range(len(data["spatial_labels"]))]
+
+    build_tick = substage("arithmetic_build_jets", "start", None, m=m)
+    left_raw = fixed_single_profile_spatial_jet(
+        data, left_coeff, "left", lf, left_index, gamma, substitutions
+    )
+    right_raw = [
+        fixed_single_profile_spatial_jet(
+            data, coefficient, "right", rf, right_index, gamma, substitutions
+        )
+        for right_index, coefficient in enumerate(right_coeffs)
+    ]
+    substage("arithmetic_build_jets", "done", build_tick, m=m, jets=1 + len(right_raw))
+    assert_jet_shape(left_raw, "m2_left_raw")
+    for right_index, jet in enumerate(right_raw):
+        assert_jet_shape(jet, f"m2_right_raw[{right_index}]")
+
+    compaction_tick = substage("compact_m2_profile_jets", "start", None, m=m)
+    left_compact, right_compact, equality_checks = compact_profile_jets(
+        left_raw, right_raw, x
+    )
+    substage(
+        "compact_m2_profile_jets",
+        "done",
+        compaction_tick,
+        m=m,
+        equality_checks=equality_checks,
+        jets=1 + len(right_raw),
+    )
+    expected_equality_checks = (1 + M2_RATIONAL_ARITHMETIC_PROBE_PAIRS) * 43
+    if equality_checks != expected_equality_checks:
+        raise AssertionError(
+            f"m=2 rational expected {expected_equality_checks} equality checks, "
+            f"got {equality_checks}"
+        )
+    assert_jet_shape(left_compact, "m2_left_compact")
+    for right_index, jet in enumerate(right_compact):
+        assert_jet_shape(jet, f"m2_right_compact[{right_index}]")
+
+    for right_index, right in enumerate(right_raw):
+        pair_metadata = {
+            "m": m,
+            "r": str(r_value),
+            "epsilon": str(EPSILON_VALUE),
+            "lf": lf,
+            "rf": rf,
+            "left_index": left_index,
+            "left_label": label_tuple(data["spatial_labels"][left_index]),
+            "left_coefficient": str(left_coeff),
+            "left_profile": str(polynomial_profile(data["r"], left_index, "left", lf)),
+            "right_label": label_tuple(data["spatial_labels"][right_index]),
+            "right_coefficient": str(right_coeffs[right_index]),
+            "right_profile": str(polynomial_profile(data["r"], right_index, "right", rf)),
+            "component_field": "QQ(I)(x)",
+        }
+        pair, scaled = evaluate_arithmetic_pair(
+            output_dir,
+            fixed_data,
+            x,
+            left_raw,
+            left_compact,
+            right,
+            right_compact[right_index],
+            right_index,
+            pair_metadata,
+            pair_total=M2_RATIONAL_ARITHMETIC_PROBE_PAIRS,
+            pair_file_prefix="m2-rational-arithmetic-pair",
+            exact_identity_method="normalized_cross_product",
+        )
+        pairs.append(pair)
+        max_scaled = max(max_scaled, scaled)
+        if pair["raw_nonzero"]:
+            nonzero_witnesses.append(right_index)
+        write_checkpoint(output_dir, started, f"m2_arithmetic_right_{right_index}", pair)
+        write_progress(output_dir, {
+            "phase": "arithmetic",
+            "step": right_index + 1,
+            "of": M2_RATIONAL_ARITHMETIC_PROBE_PAIRS,
+            "unit": "pairs",
+            "m": {
+                "completed_arithmetic_pairs": right_index + 1,
+                "max_scaled_refinement_error": max_scaled,
+            },
+        })
+    if not nonzero_witnesses:
+        raise AssertionError("m=2 rational arithmetic probe saw only zero raw densities")
+
+    result = {
+        "status": "passed",
+        "mode": "m2-rational-arithmetic-probe",
+        "scope": "m=2 single-row rational component arithmetic diagnostic",
+        "exact_identity_method": "normalized_cross_product",
+        "diagnostic_only": True,
+        "row_arithmetic_comparison_only": True,
+        "angular_snapshot": False,
+        "full_slots_built": False,
+        "snapshot_file_written": False,
+        "six_snapshot_export_performed": False,
+        "production_path_compaction": False,
+        "production_compaction_integrated": False,
+        "actual_realfield_oracle_performed": False,
+        "full_snapshot_performed": False,
+        "m_values": [m],
+        "r_values": [str(r_value)],
+        "m": m,
+        "r": str(r_value),
+        "epsilon": str(EPSILON_VALUE),
+        "lf": lf,
+        "rf": rf,
+        "left_index": left_index,
+        "right_terms": M2_RATIONAL_ARITHMETIC_PROBE_PAIRS,
+        "right_indices": list(range(M2_RATIONAL_ARITHMETIC_PROBE_PAIRS)),
+        "left_label": label_tuple(data["spatial_labels"][left_index]),
+        "right_labels": [label_tuple(label) for label in data["spatial_labels"]],
+        "left_coefficient": str(left_coeff),
+        "right_coefficients": [str(coefficient) for coefficient in right_coeffs],
+        "left_profile": str(polynomial_profile(data["r"], left_index, "left", lf)),
+        "right_profiles": [
+            str(polynomial_profile(data["r"], right_index, "right", rf))
+            for right_index in range(M2_RATIONAL_ARITHMETIC_PROBE_PAIRS)
+        ],
+        "component_equality_checks": equality_checks,
+        "expected_component_equality_checks": expected_equality_checks,
+        "component_endpoint_poles_allowed": True,
+        "component_compaction": "QQ(I)(x)",
+        "half_root_component_helper_used": False,
+        "final_scalar_regularity_guard": "existing FixedChartEvaluator/clean_expr path",
+        "nonzero_witness_right_indices": nonzero_witnesses,
+        "pairs": pairs,
+        "max_scaled_refinement_error": max_scaled,
+        "controls": controls,
+        "source_sha256": source_sha256(),
+        "python": platform.python_version(),
+        "dependencies": {"numpy": np.__version__, "sympy": sp.__version__},
+        "elapsed_seconds": now() - started,
+    }
+    if output_dir is not None:
+        write_progress(output_dir, {
+            "phase": "export",
+            "step": 0,
+            "of": 1,
+            "unit": "checker result",
+        })
+        safe_write_json(output_dir / M2_RATIONAL_ARITHMETIC_PROBE_RESULT_NAME, result)
+        write_progress(output_dir, {
+            "phase": "export",
+            "step": 1,
+            "of": 1,
+            "unit": "checker result",
+            "m": {
+                "m2_rational_arithmetic_probe_passed": 1,
+                "elapsed_seconds": now() - started,
+            },
+        })
+    print("PASS m2-rational-arithmetic-probe", flush=True)
+    return result
+
+
 def mode_cases(mode: str) -> list[tuple[int, sp.Rational]]:
     if mode == "full":
         return [(m, r_value) for m in M_VALUES for r_value in R_VALUES]
@@ -2856,6 +3097,7 @@ def parse_args() -> argparse.Namespace:
             "compact-profile-probe",
             "compact-profile-r2-probe",
             "m1-half-root-arithmetic-probe",
+            "m2-rational-arithmetic-probe",
         ),
         default="full",
     )
@@ -2868,6 +3110,8 @@ def main() -> None:
         verify_profile_arithmetic_probe(args.output_dir)
     elif args.mode == "m1-half-root-arithmetic-probe":
         verify_m1_half_root_arithmetic_probe(args.output_dir)
+    elif args.mode == "m2-rational-arithmetic-probe":
+        verify_m2_rational_arithmetic_probe(args.output_dir)
     else:
         verify_export(args.output_dir, args.mode)
 
