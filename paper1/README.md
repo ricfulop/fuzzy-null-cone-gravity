@@ -23,6 +23,8 @@ The [fixed-shell and boundary manuscript checkpoint](reports/oblate-shift-bounda
 
 The [odd-lapse manuscript checkpoint](reports/oblate-odd-lapse-manuscript-integration-2026-11-28/README.md) adds the accepted fixed-shell positive reduced odd lapse form, its Dirichlet inverse and the original endpoint source-compatibility conditions to both layouts. Full metric and lapse Dirichlet values are explicit in the momentum-trace statement. A common invariant canonical domain and final Dirac classification remain open.
 
+The [first-tangency manuscript checkpoint](reports/oblate-first-tangency-manuscript-integration-2026-11-28/README.md) includes the explicit smooth shell witness and its same-data compact-bulk consistency proof in both layouts. It shows that full metric Dirichlet values, free-shift momentum traces and Dirichlet lapse values do not suffice for first tangency. It leaves stronger boundary domains, subsequent evolution and the final constraint classification open.
+
 ## Implemented action and clock repairs
 
 The current draft includes citation PR #5 and replaces the failed Appendix A action with an explicit Einstein--Hilbert angular Galerkin **bulk** construction. All metric components are varied before null gauge fixing; exact spherical and quadratic checks and a finite-amplitude nonspherical check are supplied. This reconstruction uses pointwise products of harmonic symbols and is distinct from the archived fuzzy-product simulation model. Finite-rank constraint closure, null-boundary quantization, and equivalence of the models remain open.
