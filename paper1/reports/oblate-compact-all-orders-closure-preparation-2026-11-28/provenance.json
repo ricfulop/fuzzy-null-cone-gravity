@@ -1,0 +1,94 @@
+{
+  "status": "independent_mathematical_review_accepted",
+  "base_commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+  "setting": {
+    "model": "original_static_linearized_oblate_shell",
+    "N": 3,
+    "m": 0,
+    "ell": 1,
+    "sector": "equatorially_odd_polar",
+    "epsilon": "1/100",
+    "r_shell": [
+      "1",
+      "2"
+    ],
+    "initial_momentum_zero": true,
+    "support_interval": "nonempty connected open J contained in (1,2), including J=(1,2)"
+  },
+  "source_pins": [
+    {
+      "path": "paper1/sections/oblate_spatial_domain.tex",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "8ba834d0477b6a0278f92c4c5e0303c565bae6e787d0ed8bc573a0f81f4d62f7"
+    },
+    {
+      "path": "paper1/reports/oblate-compact-time-jet-preparation-2026-11-28/README.md",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "565f7a164e46d95187d3f85d4bcfef322d328a28984a182c1f976fe37a766f7d"
+    },
+    {
+      "path": "paper1/reports/oblate-compact-source-compatibility-preparation-2026-11-28/README.md",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "fe77943ac631124597fb53776e47f969d36a05f57d2f79c1255196e8c8d098e0"
+    },
+    {
+      "path": "paper1/reports/oblate-compact-second-condition-preparation-2026-11-28/README.md",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "f8ba2ea5b8b37d79b5fb04ce866cc852652cf9939ecc7adf5d05306e1b6bd2bf"
+    },
+    {
+      "path": "paper1/reports/oblate-compact-second-condition-pass-2026-11-28/README.md",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "81cce6c95cb052b5ab5b40b6f32151c20ef8913f3ce9b2c3667b45c90fdd741c"
+    },
+    {
+      "path": "paper1/reports/oblate-odd-lapse-sign-preparation-2026-11-28/README.md",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "2ef9e8dc0b24d86968a6b19352f0f88620a875dd4ecb75467510766d3b6bacfe"
+    },
+    {
+      "path": "paper1/reports/oblate-odd-lapse-sign-pass-2026-11-28/README.md",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "a45ba434e17e275a0dfd97cc8cbefd5219b6665b7ccecf7d9a613a61333a4769"
+    },
+    {
+      "path": "paper1/reports/oblate-curvature-hessian-boundary-preparation-2026-11-28/README.md",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "4777fcea1894112ceadcfe7a3c909a2cd81c059d6effa4f90ce7396533a42a5e"
+    },
+    {
+      "path": "paper1/reports/oblate-shift-complement-pass-2026-11-28/README.md",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "870463e76de3fff5b9833582d73cad1d17b51c2bad716028484df1494d366d44"
+    },
+    {
+      "path": "paper1/reports/oblate-spatial-gram-regularity-2026-11-28/README.md",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "3a8a6750d998f08727c77d85cc21345c8df6be86369299b158311b35f29f9450"
+    }
+  ],
+  "derived_statements": [
+    "The full physical linearized Einstein tensor defines a retained covector w[z]. The local update is the restored tensor with normalized components 2 Pi6 Fhat[z].",
+    "Relative to the Dirichlet witness map, each update adds one spatially constant multiple of w0, yielding a unit lower-triangular relation at finite order.",
+    "The compact adjoint identity on E1 identifies the local pairings with the ordered tests on their successive domains.",
+    "A constant linear relation for both components of the next residual pair throughout J is equivalent to equality of successive ordered spaces.",
+    "One such equality implies invariance under the formal configuration acceleration and finite-codimension infinite-dimensional all-orders formal data supported in J."
+  ],
+  "open_obligation": "No interval identity of residual pairs has been tested. Without finite stabilization, nontriviality of the intersection is undecided.",
+  "scope": {
+    "finite_closure_verified_on_any_interval": false,
+    "nonzero_all_orders_data_established": false,
+    "jet_convergence_established": false,
+    "common_invariant_Hamiltonian_domain_established": false,
+    "well_posed_evolution_established": false,
+    "nonlinear_stabilization_established": false,
+    "final_Dirac_classification_established": false,
+    "physical_DOF_count_established": false
+  },
+  "operations": [
+    "hand_derivation",
+    "read_frozen_sources",
+    "stdlib_hash_JSON_and_static_hygiene"
+  ],
+  "new_scientific_invocations": 0
+}
