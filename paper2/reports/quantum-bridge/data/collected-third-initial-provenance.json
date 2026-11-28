@@ -1,0 +1,437 @@
+{
+  "source_commit": "69fe68829245205c92de1a2dac3978af4d97d4e3",
+  "configuration": {
+    "calculation": "collected_third_response_pilot",
+    "authorization_deadline_utc": "2026-11-28T16:29:00Z",
+    "wall_limit_seconds": 1800,
+    "memory_limit_bytes": 8589934592,
+    "max_checkpoint_bytes": 536870912,
+    "max_diagnostic_operations": 50000000,
+    "shared_work_caps": {
+      "max_fd_unknowns": 500000,
+      "max_point_evaluations": 1000000,
+      "max_exact_products": 420000000,
+      "max_stored_values": 60000000,
+      "max_cartesian_calls": 3000000,
+      "max_projection_products": 300000000
+    },
+    "radius": 4,
+    "origin_radius": 0.5,
+    "first_intervals": 1024,
+    "source_intervals": 128,
+    "origin_degree": 24,
+    "first_sphere": [
+      8,
+      16
+    ],
+    "source_sphere": [
+      15,
+      30
+    ],
+    "second_sphere": [
+      16,
+      32
+    ],
+    "source_bands": {
+      "F3": 12,
+      "r": 13,
+      "guard": 14
+    },
+    "second_h_lmax": 14,
+    "second_guard_lmax": 15,
+    "first_value_tolerance": 0.0003,
+    "first_component_tolerance": 0.003,
+    "reproduction_tolerance": 1e-12,
+    "support_tolerance": 1e-10,
+    "raw_pde_tolerance": 0.003,
+    "nominal_bound_atol": 1e-06,
+    "nominal_bound_rtol": 1e-06,
+    "inherited_bound_atol": 0.003,
+    "inherited_bound_rtol": 0.003,
+    "oracle_caps": {
+      "max_terms": 1000000,
+      "max_degree": 64,
+      "max_compile_products": 20000000,
+      "max_point_evaluations": 1000000,
+      "max_term_evaluations": 200000000
+    },
+    "first_provider_options": {
+      "precision": 64,
+      "max_products": 5000000,
+      "max_terms": 100000,
+      "max_moment_steps": 300000000,
+      "max_series_terms": 2048,
+      "max_point_evaluations": 300000
+    },
+    "point_control_points": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0.2,
+        -0.15,
+        0.1
+      ],
+      [
+        0.7,
+        -0.3,
+        0.2
+      ]
+    ],
+    "point_control_tolerance": 2e-10,
+    "point_control_precision": 80,
+    "point_control_max_reference_monomials": 20000000,
+    "unreduced_algebra_scaled_tolerance": 2e-12,
+    "diagnostic_control_max_operations": 1000000,
+    "localized_control_precision": 64,
+    "localized_control_callback_precision": 96,
+    "localized_control_radius": 4,
+    "localized_control_absolute_tolerance": "1e-6",
+    "localized_control_relative_tolerance": "1e-4",
+    "localized_control_initial_panels": 16,
+    "localized_control_max_panels": 1024,
+    "localized_control_max_tail_steps": 32,
+    "localized_control_max_evaluation_points": 20000,
+    "localized_control_max_cached_radii": 16,
+    "localized_control_max_envelope_terms": 2000,
+    "localized_control_max_envelope_work": 1000000,
+    "localized_control_max_angular_products": 100000,
+    "localized_control_max_channels": 1000,
+    "localized_control_max_total_callback_points": 50000,
+    "localized_control_max_provider_objects": 32,
+    "tail_options": {
+      "provider": {
+        "absolute_tolerance": "1e-8",
+        "relative_tolerance": "1e-8",
+        "precision": 64,
+        "initial_panels": 16,
+        "max_panels": 4096,
+        "max_tail_steps": 64,
+        "max_evaluation_points": 100000,
+        "max_cached_radii": 32,
+        "max_envelope_terms": 10000,
+        "max_envelope_work": 2000000,
+        "max_angular_products": 1000000,
+        "max_channels": 10000
+      },
+      "assembly": {
+        "support_tolerance": 1e-10,
+        "reconstruction_tolerance": 1e-10,
+        "origin_projection_tolerance": 1e-10,
+        "precision": 64,
+        "max_terms": 100000,
+        "max_products": 100000000,
+        "max_cached_couplings": 4096,
+        "max_cached_radii": 32,
+        "max_source_points": 1000000,
+        "max_origin_degree": 32
+      }
+    },
+    "control_max_exact_operations": 1000000,
+    "collected_identity_radii": [
+      "4",
+      "5"
+    ],
+    "collected_identity_tolerance": 1e-10,
+    "collected_collection_caps": {
+      "max_exact_operations": 5000000,
+      "max_interval_operations": 300000000,
+      "max_stored_terms": 40000000,
+      "max_terms_per_map": 1000000,
+      "max_cached_radii": 32,
+      "max_point_evaluations": 200000,
+      "precision": 64,
+      "max_derivative_order": 4,
+      "max_abs_power": 256,
+      "max_coefficient_bits": 16384
+    },
+    "collected_simpson": {
+      "allowed_moment_radii": [
+        "4",
+        "5"
+      ],
+      "upper": "12",
+      "panels": 8192,
+      "absolute_tolerance": "1e-8",
+      "relative_tolerance": "1e-8",
+      "arithmetic_reserves": "1e-10",
+      "bounding_panels": 128,
+      "mills_orders": [
+        0,
+        4,
+        8
+      ],
+      "precision": 64,
+      "caps": {
+        "max_moment_queries": 2,
+        "max_quadrature_nodes": 40000,
+        "max_callback_calls": 45000,
+        "max_interval_operations": 500000000,
+        "max_moment_records": 2048
+      },
+      "bounds_caps": {
+        "max_exact_operations": 5000000,
+        "max_envelope_term_visits": 5000000,
+        "max_live_terms": 100000,
+        "max_abs_power": 256,
+        "max_power_span": 512,
+        "max_mills_order": 16,
+        "max_bounding_panels": 256,
+        "max_panels": 4096,
+        "max_modes": 1000,
+        "max_coefficient_bits": 16384
+      },
+      "provider_caps": {
+        "max_evaluation_points": 45000,
+        "max_cached_radii": 32,
+        "max_envelope_terms": 10000,
+        "max_envelope_work": 2000000,
+        "max_angular_products": 1000000,
+        "max_channels": 10000
+      }
+    },
+    "simpson_control_precision": 64,
+    "simpson_control_reference_precision": 96,
+    "simpson_control_panels": 8192,
+    "simpson_control_absolute_tolerance": "1e-8",
+    "simpson_control_relative_tolerance": "1e-8",
+    "simpson_control_arithmetic_reserves": "1e-10",
+    "simpson_control_max_provider_objects": 24,
+    "simpson_control_max_callback_points": 50000,
+    "simpson_control_max_interval_operations": 50000000,
+    "simpson_control_max_bound_visits": 250000,
+    "simpson_control_max_bound_exact_operations": 2000000,
+    "simpson_control_max_reference_operations": 20000000,
+    "simpson_control_max_reference_sources": 8,
+    "simpson_control_max_reference_moment_steps": 250000,
+    "simpson_control_max_reference_points": 5000,
+    "simpson_control_max_reference_exact_products": 500000,
+    "simpson_control_max_exact_operations": 1000000,
+    "simpson_control_max_detail_rows": 5000
+  },
+  "source_hashes": {
+    "third_response_check.py": "30d10908ec1938a21d6e37cb3bfcb69aa4589ae27f8dbaf6a92b8cbb16ea8895",
+    "third_response_diagnostics.py": "ac5c621ca08e200e1822f616a5208c8013132fa890bdd4bcd79ad01ba6513754",
+    "third_response_diagnostic_controls.py": "9f787cb0c9cfc293739c7aa95a051b27882e143881dca89225b382e1bed53bd5",
+    "sixth_reference_points.py": "17d0771f908f8e679df71bc3896ef98b525bdad2882ae28dc99f96473fa4848a",
+    "sixth_reference_point_controls.py": "9321d9d93aeaf9df569df34a543b0d71c7533a3809de8d4cc571c3029058d728",
+    "sixth_unreduced_algebra.py": "233fb101ba5e10fff711b65194221536911507ab325b8b9a0e73624993942dcd",
+    "sixth_unreduced_controls.py": "bbdea52a26bf9f826eab1e6854b3c0676caf1d895e929fe4ec2831987f5fc97c",
+    "spherical_origin_reference.py": "ac7322527d5b4d51861d22e89fc04c87ad509a6078f49192005e7eac09ead441",
+    "unreduced_third_sources.py": "707c54189b294846a8b29d98f2a1015c4a1d58819a9a3beb4f3146c6d787f755",
+    "localized_exterior_reference.py": "ea21df71b375b8e17957a107df5ede7035251a7998f63ea1bbd9fd95702421eb",
+    "localized_exterior_controls.py": "6ae2076de26b2ba5db2af7672e01f44a6a20d94861ab42f249d95e8f2f86b601",
+    "gaussian_radial_reference.py": "873a6327fda07d9f8b829e20f53c4f437cb9716b070dad2b6db716844d69f1ef",
+    "spherical_york_reference.py": "366580b9321461ace0ce613f185e06b39ad615cd0698f544ca8cc745ed40b1eb",
+    "spherical_green_reference.py": "daecd88439af4a41734c968c77ab842f04a1bc58d07742cec7f29626b572fc2e",
+    "solid_harmonic_reference.py": "756d1bfd162af2faed2fa71166e5e335f1fc8f06db645d1c3d4bfd51d9b04722",
+    "kelvin_exterior_reference.py": "5d995c6bdcded5b0d5e1920427596a20cbc756068427c4184395261be8594175",
+    "higher_local_geometry.py": "beb2b9a7c00f414d675719f690929a6364025e2ad201adf421aef7631c47075a",
+    "reduced_gaunt_exact.py": "7eeac1165a7fccc10d17a5b414d0ca1e91ae2be14a106a731f713e857ec004b4",
+    "reduced_gaunt_vertices.py": "cd768efe6797f9aed892a41700e50fc55ea048d46a9694be9a373741653d5758",
+    "york_operator_fields.py": "b622d7996c197a28c46085ceb0f980cdb4fe3d8a5339354155abbfc8b7f463d1",
+    "run.py": "9a223b73cb1c4e7386f6a01117ababf3588adf9f36353269ec2eb68c815aa22a",
+    "third_response_first_reference.json": "f8f97e778d2caecce417a6e1cc55a1f122abb1894b425ed545c719dacb4c37cb",
+    "collected_third_check.py": "44ab2075003f96ff8afd1e7560fb54b0348fce56fdf4c7a87ee57ba86a1547a2",
+    "collected_third_adapter.py": "d48b7da3634a0fe8b6c8e21e11eef4c38f7f9971192d5b409df310fb911640fa",
+    "collected_simpson_reference.py": "50c0f33c4511737d5b52148e9a7ef23cc4c0959e0b51a981e10f2585f73556e2",
+    "collected_simpson_controls.py": "0707cebde529ca1bbda9dee3f218a7aea5f7e02af0620a31e02be57601e546e4",
+    "collected_third_exterior.py": "4c0ad4e6f375df15ef06045ac26b86a3ad1823461b98af4c271a2970a42e58fc",
+    "collected_exterior_feasibility.py": "1a775ef579569f0a888cb8fbc90afd3e85570a5cfca38fddd3900a020052279c",
+    "collected_exterior_controls.py": "56ed8bfcf60119590b5feddceaa1d549d97e3f699667389f4ee510fd2fccaf7c",
+    "collected_third_config.json": "4372d911307a7e7aa46c21cc45bff0453cdcc5d1c1818aeb1a060e3241aa3538"
+  },
+  "status": "failed: AssertionError: Single-grid independent stencil gate failed; complete prior events retained",
+  "counts": {
+    "required_completed": 1941,
+    "required_failed": 1,
+    "algebra_groups": 18,
+    "localized_groups": 6,
+    "diagnostic_groups": 5,
+    "point_groups": 30,
+    "source_shells": 131,
+    "collected_controls_groups": 8,
+    "simpson_controls_groups": 6
+  },
+  "wall_seconds": 1159.7326681250706,
+  "peak_rss_bytes": 580190208,
+  "failed_phase": "raw_grid_diagnostics",
+  "passed": false,
+  "accuracy_certified": false,
+  "second_response_convergence_established": false,
+  "independent_mixed_functional_validation": false,
+  "four_point_evaluated": false,
+  "work": {
+    "counts": {
+      "fd_unknowns": 141424,
+      "point_evaluations": 440315,
+      "exact_products": 83425710,
+      "stored_values": 15795781,
+      "cartesian_calls": 888480,
+      "projection_products": 270803704
+    },
+    "limits": {
+      "fd_unknowns": 500000,
+      "point_evaluations": 1000000,
+      "exact_products": 420000000,
+      "stored_values": 60000000,
+      "cartesian_calls": 3000000,
+      "projection_products": 300000000
+    },
+    "provider_calls": 50411,
+    "exact_derivative_work_includes_upper_reservations": true,
+    "provider_internal_work_not_inferred": true
+  },
+  "run": "469b40c7-ff18-4f4d-82fd-4fbada6d1dfa",
+  "experiment": "db353f50-6e8e-48bc-a1dd-34ccbec49a4c",
+  "reviewed_commit": "d3e94205304cc8e4276dccbf7a92adc70e48df73",
+  "files": {
+    "collected-third-initial-results.json": {
+      "bytes": 54309210,
+      "sha256": "6b28d3e606228c9ff48c3c5106f559e0eca35019d572e94c547ec450139d4c69",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/local-runs/469b40c7-ff18-4f4d-82fd-4fbada6d1dfa/repo/paper2/verification/quantum_bridge/output/third_response_results.json",
+      "durable_path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/paper2-quantum-bridge/collected-third-initial-results.json",
+      "repository_gzip": {
+        "path": "paper2/reports/quantum-bridge/data/collected-third-initial-results.json.gz",
+        "bytes": 4065187,
+        "sha256": "2213fdfc86194cc6c518737d450756606ae257bd06d1ef9331a7ca6962f9aff9",
+        "decompression_sha256_verified": true,
+        "gzip_mtime": 0
+      }
+    },
+    "collected-third-initial-checkpoints.jsonl": {
+      "bytes": 54423031,
+      "sha256": "fb2c3c435c3c799c480b03a878059d4973b2f5fd3d5b66783716269509d8e7ab",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/local-runs/469b40c7-ff18-4f4d-82fd-4fbada6d1dfa/repo/paper2/verification/quantum_bridge/output/third_response_checkpoints.jsonl",
+      "durable_path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/paper2-quantum-bridge/collected-third-initial-checkpoints.jsonl",
+      "repository_gzip": {
+        "path": "paper2/reports/quantum-bridge/data/collected-third-initial-checkpoints.jsonl.gz",
+        "bytes": 7644747,
+        "sha256": "6e175e9c70d626e3c7c9daec0fa48d263b61ace981165ac85aef0bab03981140",
+        "decompression_sha256_verified": true,
+        "gzip_mtime": 0
+      }
+    },
+    "collected-third-initial.log": {
+      "bytes": 54642359,
+      "sha256": "a7ba370026c2887a8a1214be7e1e0775371ba66d82209d01ff159411d8fa387c",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/run-logs/469b40c7-ff18-4f4d-82fd-4fbada6d1dfa.log",
+      "durable_path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/paper2-quantum-bridge/collected-third-initial.log"
+    }
+  },
+  "checkpoint_ledger": {
+    "path": "third_response_checkpoints.jsonl",
+    "events": 11871,
+    "bytes": 54423031,
+    "sha256": "fb2c3c435c3c799c480b03a878059d4973b2f5fd3d5b66783716269509d8e7ab",
+    "complete_events_flushed_before_continuing": true
+  },
+  "audit_status": "independent terminal provenance, source/control and nominal-moment audits clear; raw u3 PDE gate failed",
+  "archival_note": "Raw terminal bytes preserved as durable artifacts; repository result and JSONL use deterministic gzip with identical decompressed bytes.",
+  "report_copies": {
+    "repository": {
+      "path": "paper2/reports/quantum-bridge/collected-third-initial-result.md",
+      "sha256": "85c45a67fa5324a2a11c481aea13acf08ced8680499215a3fc9aba93b4b49a3e"
+    },
+    "durable": {
+      "path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/paper2-quantum-bridge/collected-third-initial-result.md",
+      "sha256": "882f6e8052ae9ebffb0b06fb86514c728bc884f1ab18c8814352a4bf49d2be86"
+    }
+  },
+  "report_copy_difference": "relative data/ prefix only",
+  "checkpoint_payloads_byte_equal_to_log": true,
+  "source_hashes_match_snapshot_and_commit": true,
+  "completed_control_groups_equal_to_events": 73,
+  "saved_check_objects_equal_to_events": 204,
+  "accepted_parent_queries": 4,
+  "accepted_parent_moments": 1324,
+  "completed_query_radii": [
+    "4"
+  ],
+  "radius5_moment_attempts": 0,
+  "propagated_response_gates_reached": false,
+  "final_2648_record_gate_reached": false,
+  "raw_pde_sample_rows": 3336,
+  "raw_pde_failed_samples": 2,
+  "raw_pde_fields": [
+    {
+      "name": "raw_PDE_u3",
+      "acceptance_required": true,
+      "maximum": 0.0049072004107376666,
+      "tolerance": 0.003,
+      "raw_base_unknowns": true,
+      "ODE_generated_derivatives_used": false,
+      "explicit_correction_is_harmonic_inside_R": true,
+      "convergence_established": false,
+      "units": "Delta base + alpha stored source",
+      "role": "single-grid residual diagnostic",
+      "passed": false
+    },
+    {
+      "name": "raw_PDE_V2_0",
+      "acceptance_required": true,
+      "maximum": 0.000955684542858386,
+      "tolerance": 0.003,
+      "raw_base_unknowns": true,
+      "ODE_generated_derivatives_used": false,
+      "explicit_correction_is_harmonic_inside_R": true,
+      "convergence_established": false,
+      "units": "Delta base + alpha stored source",
+      "role": "single-grid residual diagnostic",
+      "passed": true
+    },
+    {
+      "name": "raw_PDE_V2_1",
+      "acceptance_required": true,
+      "maximum": 0.001741504697846599,
+      "tolerance": 0.003,
+      "raw_base_unknowns": true,
+      "ODE_generated_derivatives_used": false,
+      "explicit_correction_is_harmonic_inside_R": true,
+      "convergence_established": false,
+      "units": "Delta base + alpha stored source",
+      "role": "single-grid residual diagnostic",
+      "passed": true
+    },
+    {
+      "name": "raw_PDE_V2_2",
+      "acceptance_required": true,
+      "maximum": 0.0010897558539657826,
+      "tolerance": 0.003,
+      "raw_base_unknowns": true,
+      "ODE_generated_derivatives_used": false,
+      "explicit_correction_is_harmonic_inside_R": true,
+      "convergence_established": false,
+      "units": "Delta base + alpha stored source",
+      "role": "single-grid residual diagnostic",
+      "passed": true
+    },
+    {
+      "name": "raw_PDE_chi2",
+      "acceptance_required": true,
+      "maximum": 0.0006076388364797631,
+      "tolerance": 0.003,
+      "raw_base_unknowns": true,
+      "ODE_generated_derivatives_used": false,
+      "explicit_correction_is_harmonic_inside_R": true,
+      "convergence_established": false,
+      "units": "Delta base + alpha stored source",
+      "role": "single-grid residual diagnostic",
+      "passed": true
+    }
+  ],
+  "nominal_moment_audit": {
+    "candidate_bounds_reconciled": 3972,
+    "maximum_absolute_error_bound": 1.4736191226571487e-09,
+    "maximum_error_allowance_ratio": 0.003924997877823729,
+    "maximum_actual_arithmetic_bound": 1.3907462442289986e-13,
+    "maximum_arithmetic_reserve_ratio": 0.0013907462442289986,
+    "quadrature_nodes": 65540,
+    "provider_callbacks": 65544,
+    "adapter_callbacks_including_identities": 65552,
+    "quadrature_interval_helpers": 57034694,
+    "provider_interval_helpers_total": 58084470
+  }
+}

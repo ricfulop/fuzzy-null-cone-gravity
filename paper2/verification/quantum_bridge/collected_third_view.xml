@@ -2,9 +2,10 @@
 <signal name="third_required_completed" label="Required reported checks" as="compact" better="higher" />
 <signal name="third_required_failed" label="Required failures" as="compact" better="lower" />
 <signal name="collected_accepted_parent_queries" label="Accepted parent queries of 8" as="compact" better="higher" />
+<signal name="third_raw_pde_u3" label="u3 independent residual (limit 0.003)" better="lower" digits="7" />
 <view headline="third_all_declared_passed collected_accepted_parent_queries third_required_completed">
-  <stats of="third_all_declared_passed collected_accepted_parent_queries third_required_failed" />
+  <stats of="third_all_declared_passed collected_accepted_parent_queries third_raw_pde_u3 third_required_failed" />
   <chart y="collected_accepted_parent_queries" ghost="false" />
   <chart y="third_required_completed" ghost="false" />
-  <text>Actual enclosed Simpson moments feed the original single-grid u3/W2 chain. Parent-moment acceptance and propagated partial bounds are separate gates. Core FD accuracy, convergence, u4, H6 and four-graviton amplitudes remain unresolved.</text>
+  <text>The source/response grid is refined to256 intervals, with the first grid fixed at1024 and all tolerances unchanged. Parent-query count starts at0 and advances only on complete accepted production queries. The u3 independent residual must be at most0.003. Later propagated partial bounds remain separate gates. The1800-second ceiling remains; full runtime and convergence are not established. Core FD accuracy, u4, H6 and four-graviton amplitudes remain unresolved.</text>
 </view>
