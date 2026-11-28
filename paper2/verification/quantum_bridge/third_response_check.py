@@ -85,8 +85,8 @@ def _poly_record(poly):
     return [{"powers": list(p), "coefficient": str(c)} for p, c in sorted(poly.items())]
 
 
-def _settings(config):
-    if config.get("calculation") != "original_third_response_pilot":
+def _settings(config, expected_calculation="original_third_response_pilot"):
+    if config.get("calculation") != expected_calculation:
         raise ValueError("Unexpected third-response calculation selector")
     fixed = {"radius": 4, "origin_radius": .5, "first_intervals": 1024,
              "source_intervals": 128, "origin_degree": 24,
@@ -113,7 +113,18 @@ def _settings(config):
     return fixed
 
 
-def main(config):
+def main(config, *, expected_calculation="original_third_response_pilot",
+         exterior_factory=None, additional_controls=(), additional_source_files=(),
+         progress_observer=None, additional_final_checks=()):
+    """Run the original chain, with explicit optional exterior/control hooks.
+
+    Each additional control is (phase_name, group_count, runner, completion_stage).
+    Its completed groups enter the same required-check ledger as legacy controls.
+    The optional observer receives a detached serialized snapshot and the active
+    phase after the durable event is written; it must not perform scientific work.
+    Final hooks inspect retained metadata only and return concrete required rows.
+    Default arguments retain the original source and inverse route.
+    """
     started = time.monotonic()
     output = ROOT/"output/third_response_results.json"
     events_path = ROOT/"output/third_response_checkpoints.jsonl"
@@ -126,6 +137,7 @@ def main(config):
               "scope": "Single-grid original u3/W2 execution and partial diagnostics for the fixed ten-mode reduction-first candidate"}
     counts = {"required_completed": 0, "required_failed": 0, "algebra_groups": 0,
               "localized_groups": 0, "diagnostic_groups": 0, "point_groups": 0, "source_shells": 0}
+    extra_stages = {}
     phase, memory_cap, ledger_bytes, event_count = "preparing", None, 0, 0
     ledger_hash = hashlib.sha256()
     old_handler = signal.getsignal(signal.SIGALRM)
@@ -176,6 +188,8 @@ def main(config):
                       "localized_control_completed": "localized_groups",
                       "diagnostic_control_completed": "diagnostic_groups",
                       "point_control_complete": "point_groups"}
+            groups.update({stage: counter for stage, (owner, counter) in extra_stages.items()
+                           if owner == phase})
             if stage in groups:
                 counts[groups[stage]] += 1
                 report(step=counts[groups[stage]])
@@ -191,6 +205,8 @@ def main(config):
             if row is not None and "passed" in row:
                 report(m={"third_required_completed": counts["required_completed"],
                           "third_required_failed": counts["required_failed"]})
+            if progress_observer is not None:
+                progress_observer(json.loads(line), phase)
             rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
             rss_bytes = int(rss if sys.platform == "darwin" else 1024*rss)
             if memory_cap is not None and rss_bytes > memory_cap:
@@ -212,7 +228,40 @@ def main(config):
             raise TimeoutError("Declared third-response wall-clock limit reached")
 
         try:
-            _settings(config)
+            _settings(config, expected_calculation)
+            if exterior_factory is not None and not callable(exterior_factory):
+                raise TypeError("exterior_factory must be callable")
+            if progress_observer is not None and not callable(progress_observer):
+                raise TypeError("progress_observer must be callable")
+            if (not isinstance(additional_final_checks, (tuple, list)) or
+                len(additional_final_checks) > 4 or any(not callable(hook) for hook in additional_final_checks)):
+                raise ValueError("At most four metadata-only final hooks are permitted")
+            if not isinstance(additional_controls, (tuple, list)) or len(additional_controls) > 4:
+                raise ValueError("At most four explicit additional control suites are permitted")
+            reserved_phases = {"unreduced_algebra", "localized_controls", "transfer_controls",
+                               "geometry_and_oracle", "point_controls", "first_responses",
+                               "first_reproduction", "third_source_assembly", "third_responses",
+                               "raw_grid_diagnostics", "response_error_diagnostics", "final_checks"}
+            reserved_stages = {"unreduced_algebra_control_complete", "localized_control_completed",
+                               "diagnostic_control_completed", "point_control_complete"}
+            for item in additional_controls:
+                if not isinstance(item, (tuple, list)) or len(item) != 4:
+                    raise ValueError("Additional controls require phase,count,runner,completion_stage")
+                name, total, runner, completion = item
+                if (not isinstance(name, str) or not name or name in reserved_phases or
+                    not isinstance(completion, str) or not completion or completion in reserved_stages or
+                    completion in extra_stages or type(total) is not int or total <= 0 or not callable(runner)):
+                    raise ValueError("Invalid or duplicate additional control declaration")
+                reserved_phases.add(name)
+                counter = name+"_groups"
+                if counter in counts:
+                    raise ValueError("Additional control counter collides with an existing counter")
+                counts[counter] = 0
+                extra_stages[completion] = (name, counter)
+            if (not isinstance(additional_source_files, (tuple, list)) or len(additional_source_files) > 32 or
+                any(not isinstance(name, str) or not name or Path(name).name != name
+                    for name in additional_source_files)):
+                raise ValueError("Additional source pins must be at most 32 local filenames")
             memory_cap = config["memory_limit_bytes"]
             deadline = datetime.fromisoformat(config["authorization_deadline_utc"].replace("Z", "+00:00"))
             wall = min(int(config["wall_limit_seconds"]-(time.monotonic()-started)),
@@ -227,7 +276,18 @@ def main(config):
                 raise ValueError("Pinned first-response comparison fixture changed")
             reference = json.loads(reference_bytes)
             result["reference_provenance"] = {k: reference[k] for k in ("source_run", "source_commit", "parent_result_sha256")}
-            result["source_hashes"] = {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in SOURCE_FILES}
+            source_files = tuple(dict.fromkeys(SOURCE_FILES+tuple(additional_source_files)))
+            result["source_hashes"] = {name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in source_files}
+            if (exterior_factory is not None or additional_controls or additional_source_files or
+                progress_observer is not None or additional_final_checks or
+                expected_calculation != "original_third_response_pilot"):
+                result["extensions"] = {"exterior_factory_supplied": exterior_factory is not None,
+                    "progress_observer_supplied": progress_observer is not None,
+                    "expected_calculation": expected_calculation,
+                    "metadata_final_hook_count": len(additional_final_checks),
+                    "additional_controls": [{"phase": name, "required_groups": total, "completion_stage": stage}
+                        for name, total, _, stage in additional_controls],
+                    "additional_source_files": list(additional_source_files)}
             result["effective_wall_limit_seconds"] = wall
             budget = WorkBudget(**config["shared_work_caps"])
             diagnostic_work = DiagnosticWork(config["max_diagnostic_operations"])
@@ -242,6 +302,13 @@ def main(config):
                 report(phase=phase, step=0, of=total, unit="controls")
                 result["suites"][phase] = runner(config, progress)
                 gate(result["suites"][phase]["passed"] and counts[counter] == total, phase+" failed")
+
+            for name, total, runner, completion in additional_controls:
+                phase = name
+                report(phase=phase, step=0, of=total, unit="controls")
+                result["suites"][phase] = runner(config, progress)
+                gate(result["suites"][phase]["passed"] and counts[extra_stages[completion][1]] == total,
+                     phase+" failed")
 
             phase = "geometry_and_oracle"
             report(phase=phase, step=0, of=1, unit="directions")
@@ -330,7 +397,8 @@ def main(config):
             prep = prepare_third_sources(source_grid, angular, oracle=oracle, first_fields=first,
                 first_pg_sources={"u": pg["u"], "v": pg["v"], "b1": tuple(pg["b1_"+str(i)] for i in range(3))},
                 origin_degree=24, source_bands=config["source_bands"], tail_options=config["tail_options"],
-                budget=budget, progress=progress)
+                budget=budget, progress=progress,
+                **({"exterior_factory": exterior_factory} if exterior_factory is not None else {}))
             result["third_sources"] = prep["records"]
             gate(prep["passed"] and prep["records"]["passed"] and counts["source_shells"] == 131,
                  "Third-source structural assembly failed")
@@ -428,6 +496,21 @@ def main(config):
             result["diagnostic_work"] = diagnostic_work.snapshot()
             result["provider_statistics"] = {name: source.statistics() for name, source in pg.items()}
             result["localized_provider_statistics"] = {name: provider.statistics() for name, provider in prep["providers"].items()}
+            final_row_count = 0
+            for hook in additional_final_checks:
+                final_rows = hook()
+                if (not isinstance(final_rows, (tuple, list)) or not final_rows or
+                    final_row_count+len(final_rows) > 16):
+                    raise ValueError("Metadata final hooks require at most sixteen concrete rows in total")
+                for final_row in final_rows:
+                    if (not isinstance(final_row, dict) or not isinstance(final_row.get("name"), str) or
+                        not final_row["name"] or type(final_row.get("passed")) is not bool):
+                        raise ValueError("Metadata final rows require a name and a boolean passed value")
+                    final_row = json.loads(json.dumps(final_row, allow_nan=False))
+                    details = {k: v for k, v in final_row.items() if k not in ("name", "passed", "acceptance_required")}
+                    passed = row(final_row["name"], passed=final_row["passed"], **details)
+                    final_row_count += 1
+                    gate(passed, final_row["name"]+" failed")
             gate(counts["required_failed"] == 0 and all(x["passed"] for x in result["suites"].values()),
                  "Required pilot aggregation failed")
             result["passed"] = True

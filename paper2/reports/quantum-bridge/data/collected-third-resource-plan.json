@@ -1,0 +1,282 @@
+{
+  "source_run": "6c244a50-c041-4976-b5c5-0dd2ecd9821d",
+  "source_commit": "15c768a3e26d418c85be58a00ee3993d656406bf",
+  "source_result_sha256": "5246b438ea131fd104c47a41d27bf110419beed8ea0ba1d8ad3e1d65ff847466",
+  "method": "saved map lengths and integer power supports only; no coefficient values or project functions evaluated",
+  "schedule": {
+    "radii": [
+      4,
+      5
+    ],
+    "upper": 12,
+    "panels": 8192,
+    "nodes_per_query": 16385,
+    "queries_per_family": 2,
+    "quadrature_order": 0
+  },
+  "families": {
+    "F3": {
+      "modes": 63,
+      "coefficient_term_count": 186,
+      "nonempty_bins": {
+        "A": 36,
+        "E": 7,
+        "U": 7
+      },
+      "powers": [
+        -15,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "power_interval_operations": 93,
+      "interval_per_cold_node": 577,
+      "stored_per_cold_node": 180,
+      "nodes": 32770,
+      "interval_work": 18908290,
+      "stored_work": 5898600
+    },
+    "r0": {
+      "modes": 92,
+      "coefficient_term_count": 227,
+      "nonempty_bins": {
+        "A": 51,
+        "E": 3,
+        "U": 3
+      },
+      "powers": [
+        -19,
+        -17,
+        -15,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "power_interval_operations": 108,
+      "interval_per_cold_node": 684,
+      "stored_per_cold_node": 242,
+      "nodes": 32770,
+      "interval_work": 22414680,
+      "stored_work": 7930340
+    },
+    "r1": {
+      "modes": 92,
+      "coefficient_term_count": 282,
+      "nonempty_bins": {
+        "A": 51,
+        "E": 7,
+        "U": 7
+      },
+      "powers": [
+        -19,
+        -17,
+        -15,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "power_interval_operations": 116,
+      "interval_per_cold_node": 822,
+      "stored_per_cold_node": 246,
+      "nodes": 32770,
+      "interval_work": 26936940,
+      "stored_work": 8061420
+    },
+    "r2": {
+      "modes": 84,
+      "coefficient_term_count": 193,
+      "nonempty_bins": {
+        "A": 41,
+        "E": 3,
+        "U": 3
+      },
+      "powers": [
+        -19,
+        -17,
+        -15,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "power_interval_operations": 108,
+      "interval_per_cold_node": 596,
+      "stored_per_cold_node": 226,
+      "nodes": 32770,
+      "interval_work": 19530920,
+      "stored_work": 7406020
+    }
+  },
+  "totals": {
+    "quadrature_nodes": 131080,
+    "output_values_and_errors": 21693740,
+    "coefficient_constant_slots_upper": 888,
+    "constant_map_slots_upper": 394130,
+    "collector_interval_operations_upper": 87791720,
+    "collector_stored_allocations_upper": 29298160,
+    "external_U0_series_steps_upper": 268451840
+  },
+  "limitations": [
+    "Quadrature-callback plan only; compilation, public order2 queries, first fields, numerical-provider accumulation and bound arithmetic are excluded.",
+    "All radius-cache misses assumed; exact scalar constants remain cached globally as in the pinned collector.",
+    "External U0 series upper uses the hard2048-step guard per query and excludes one-time pi/previous first-field work.",
+    "No runtime, moment acceptance, whole-field error or H6 result is inferred.",
+    "Live collected support must be recounted before production quadrature."
+  ],
+  "separate_provider_quadrature_plan": {
+    "method": "integer loop counts from the new provider plan, independent of collector counters",
+    "formula": "Q*[144*M+(2*N+1)*(8*M+sum_k(8+2*(popcount(k)+floor_log2(k))))]",
+    "families": {
+      "F3": {
+        "modes": 63,
+        "weight_powers": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18
+        ],
+        "factor_helpers_per_node": 176,
+        "planned_quadrature_interval_helpers": 22301744
+      },
+      "r0": {
+        "modes": 92,
+        "weight_powers": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22
+        ],
+        "factor_helpers_per_node": 218,
+        "planned_quadrature_interval_helpers": 31289076
+      },
+      "r1": {
+        "modes": 92,
+        "weight_powers": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22
+        ],
+        "factor_helpers_per_node": 218,
+        "planned_quadrature_interval_helpers": 31289076
+      },
+      "r2": {
+        "modes": 84,
+        "weight_powers": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22
+        ],
+        "factor_helpers_per_node": 218,
+        "planned_quadrature_interval_helpers": 29189492
+      }
+    },
+    "total_quadrature_interval_helpers": 114069388,
+    "public_response_and_derivative_helpers_included": false,
+    "shared_collector_exact_counter_charged": false
+  }
+}
