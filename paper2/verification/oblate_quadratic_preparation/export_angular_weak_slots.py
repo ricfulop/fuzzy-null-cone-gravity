@@ -49,6 +49,7 @@ M1_HALF_ROOT_ARITHMETIC_PROBE_RESULT_NAME = "m1-half-root-arithmetic-probe-check
 M2_RATIONAL_ARITHMETIC_PROBE_RESULT_NAME = "m2-rational-arithmetic-probe-checks.json"
 M2_REALFIELD_PHASE_PROBE_RESULT_NAME = "m2-realfield-phase-probe-checks.json"
 M2_SINGLE_SNAPSHOT_RESULT_NAME = "m2-single-snapshot-checks.json"
+M2_SINGLE_R2_SNAPSHOT_RESULT_NAME = "m2-single-r2-snapshot-checks.json"
 PROGRESS_NAME = "angular-weak-slot-progress.jsonl"
 CHECKPOINT_NAME = "angular-weak-slot-checkpoint.json"
 DENOMINATOR_CACHE: set[tuple[sp.Rational, ...]] = set()
@@ -3433,9 +3434,11 @@ def evaluate_m2_realfield_core(
     output_dir: Path | None,
     started: float,
     controls: dict[str, Any],
+    r_value: sp.Rational = sp.Rational(3, 2),
 ) -> dict[str, Any]:
     m = 2
-    r_value = sp.Rational(3, 2)
+    if not isinstance(r_value, sp.Rational) or r_value not in (sp.Rational(3, 2), sp.Rational(2, 1)):
+        raise AssertionError(f"m=2 realfield core supports only r=3/2 or r=2, got {r_value}")
     write_progress(output_dir, {
         "phase": "realfield",
         "step": 0,
@@ -3953,24 +3956,24 @@ def verify_m2_realfield_phase_probe(output_dir: Path | None) -> dict[str, Any]:
     return result
 
 
-def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
-    started = now()
-    if output_dir is not None:
-        output_dir.mkdir(parents=True, exist_ok=True)
-        (output_dir / PROGRESS_NAME).write_text("")
-
-    write_progress(output_dir, {
-        "phase": "setup",
-        "step": 1,
-        "of": 1,
-        "unit": "environment",
-        "plan": m2_single_snapshot_runtime_plan(),
-        "mode": "m2-single-snapshot-probe",
-    })
-    controls = run_standard_controls(output_dir, started)
-
+def evaluate_m2_single_snapshot_core(
+    output_dir: Path | None,
+    started: float,
+    controls: dict[str, Any],
+    *,
+    r_value: sp.Rational,
+    mode: str,
+    case_filename: str,
+) -> dict[str, Any]:
     m = 2
-    r_value = sp.Rational(3, 2)
+    if not isinstance(r_value, sp.Rational) or r_value not in (sp.Rational(3, 2), sp.Rational(2, 1)):
+        raise AssertionError(f"m=2 snapshot core supports only r=3/2 or r=2, got {r_value}")
+    expected_mode_case = {
+        sp.Rational(3, 2): ("m2-single-snapshot-probe", "m2-single-snapshot-m2-r3_2.json"),
+        sp.Rational(2, 1): ("m2-single-r2-snapshot-probe", "m2-single-snapshot-m2-r2.json"),
+    }[r_value]
+    if (mode, case_filename) != expected_mode_case:
+        raise AssertionError("m=2 snapshot radius, mode and case filename must agree")
     data = kinematics.sector(L_CUTOFF, m)
     expected_spatial_labels = [
         ("lambda", 2, 2),
@@ -4047,7 +4050,7 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
     for name, matrices in slot_specs:
         slot_tick = substage("evaluate_slot_family", "start", None, family=name)
         partial_metadata = {
-            "mode": "m2-single-snapshot-probe",
+            "mode": mode,
             "diagnostic_only": True,
             "partial": True,
             "angular_snapshot": False,
@@ -4117,7 +4120,9 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
     hermiticity = hermiticity_residuals(potential_density96)
 
     phase_started = now()
-    core = evaluate_m2_realfield_core(output_dir, phase_started, controls)
+    core = evaluate_m2_realfield_core(
+        output_dir, phase_started, controls, r_value=r_value
+    )
     phase_result = core["phase_result"]
     max_scaled = max(max_scaled, phase_result["max_scaled_refinement_error"])
     family_matrices = core["complex_family_matrices"]
@@ -4250,15 +4255,17 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
         },
     }
     case = {
-        "mode": "m2-single-snapshot-probe",
+        "mode": mode,
         "diagnostic_only": True,
         "angular_snapshot": True,
         "single_snapshot": True,
+        "second_radius_only": r_value == sp.Rational(2, 1),
         "raw_slot_export_performed": True,
         "compact_actual_profile_oracle": True,
         "old_uncompacted_realfield_oracle": False,
         "six_snapshot_export_performed": False,
         "half_root_component_helper_used": False,
+        "m1_half_root_phase_performed": False,
         "radial_projection": False,
         "boundary_domain_selected": False,
         "finite_assembly": False,
@@ -4325,7 +4332,7 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
         "elapsed_seconds": now() - started,
     }
     if output_dir is not None:
-        safe_write_json(output_dir / "m2-single-snapshot-m2-r3_2.json", case)
+        safe_write_json(output_dir / case_filename, case)
         write_progress(output_dir, {
             "phase": "reconstruction",
             "step": M2_SINGLE_SNAPSHOT_RECONSTRUCTIONS,
@@ -4339,11 +4346,15 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
         })
     result = {
         "status": "passed",
-        "mode": "m2-single-snapshot-probe",
-        "scope": "single m=2,r=3/2 raw-slot snapshot with pointwise realfield phase oracle",
+        "mode": mode,
+        "scope": (
+            f"single m=2,r={r_value} raw-slot snapshot "
+            "with pointwise realfield phase oracle"
+        ),
         "diagnostic_snapshots": True,
         "angular_snapshot": True,
         "single_snapshot": True,
+        "second_radius_only": r_value == sp.Rational(2, 1),
         "compact_actual_profile_oracle": True,
         "m_values": [m],
         "r_values": [str(r_value)],
@@ -4359,6 +4370,7 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
         "kernel_preservation": False,
         "operator_spectrum": False,
         "half_root_component_helper_used": False,
+        "m1_half_root_phase_performed": False,
         "m_gt_0_radical_compaction": False,
         "controls": controls,
         "cases": [case],
@@ -4382,6 +4394,18 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
         "dependencies": {"numpy": np.__version__, "sympy": sp.__version__},
         "elapsed_seconds": now() - started,
     }
+    return result
+
+
+def finish_m2_single_snapshot_probe(
+    output_dir: Path | None,
+    started: float,
+    result: dict[str, Any],
+    *,
+    result_name: str,
+    pass_metric: str,
+    mode: str,
+) -> None:
     if output_dir is not None:
         write_progress(output_dir, {
             "phase": "export",
@@ -4389,19 +4413,88 @@ def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
             "of": 1,
             "unit": "checker result",
         })
-        safe_write_json(output_dir / M2_SINGLE_SNAPSHOT_RESULT_NAME, result)
+        safe_write_json(output_dir / result_name, result)
         write_progress(output_dir, {
             "phase": "export",
             "step": 1,
             "of": 1,
             "unit": "checker result",
             "m": {
-                "m2_single_snapshot_passed": 1,
+                pass_metric: 1,
                 "completed_snapshots": 1,
                 "elapsed_seconds": now() - started,
             },
         })
-    print("PASS m2-single-snapshot-probe", flush=True)
+    print(f"PASS {mode}", flush=True)
+
+
+def verify_m2_single_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
+    started = now()
+    if output_dir is not None:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        (output_dir / PROGRESS_NAME).write_text("")
+
+    mode = "m2-single-snapshot-probe"
+    write_progress(output_dir, {
+        "phase": "setup",
+        "step": 1,
+        "of": 1,
+        "unit": "environment",
+        "plan": m2_single_snapshot_runtime_plan(),
+        "mode": mode,
+    })
+    controls = run_standard_controls(output_dir, started)
+    result = evaluate_m2_single_snapshot_core(
+        output_dir,
+        started,
+        controls,
+        r_value=sp.Rational(3, 2),
+        mode=mode,
+        case_filename="m2-single-snapshot-m2-r3_2.json",
+    )
+    finish_m2_single_snapshot_probe(
+        output_dir,
+        started,
+        result,
+        result_name=M2_SINGLE_SNAPSHOT_RESULT_NAME,
+        pass_metric="m2_single_snapshot_passed",
+        mode=mode,
+    )
+    return result
+
+
+def verify_m2_single_r2_snapshot_probe(output_dir: Path | None) -> dict[str, Any]:
+    started = now()
+    if output_dir is not None:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        (output_dir / PROGRESS_NAME).write_text("")
+
+    mode = "m2-single-r2-snapshot-probe"
+    write_progress(output_dir, {
+        "phase": "setup",
+        "step": 1,
+        "of": 1,
+        "unit": "environment",
+        "plan": m2_single_snapshot_runtime_plan(),
+        "mode": mode,
+    })
+    controls = run_standard_controls(output_dir, started)
+    result = evaluate_m2_single_snapshot_core(
+        output_dir,
+        started,
+        controls,
+        r_value=sp.Rational(2, 1),
+        mode=mode,
+        case_filename="m2-single-snapshot-m2-r2.json",
+    )
+    finish_m2_single_snapshot_probe(
+        output_dir,
+        started,
+        result,
+        result_name=M2_SINGLE_R2_SNAPSHOT_RESULT_NAME,
+        pass_metric="m2_single_r2_snapshot_passed",
+        mode=mode,
+    )
     return result
 
 
@@ -4648,6 +4741,7 @@ def parse_args() -> argparse.Namespace:
             "m2-rational-arithmetic-probe",
             "m2-realfield-phase-probe",
             "m2-single-snapshot-probe",
+            "m2-single-r2-snapshot-probe",
         ),
         default="full",
     )
@@ -4666,6 +4760,8 @@ def main() -> None:
         verify_m2_realfield_phase_probe(args.output_dir)
     elif args.mode == "m2-single-snapshot-probe":
         verify_m2_single_snapshot_probe(args.output_dir)
+    elif args.mode == "m2-single-r2-snapshot-probe":
+        verify_m2_single_r2_snapshot_probe(args.output_dir)
     else:
         verify_export(args.output_dir, args.mode)
 

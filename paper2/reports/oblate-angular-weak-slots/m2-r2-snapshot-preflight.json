@@ -1,0 +1,99 @@
+{
+  "experiment_id": "2ffffc0c-e033-40c5-b7e8-7464e4fed089",
+  "parent_experiment_id": "d42977d4-658e-4790-bf13-d501c48374c5",
+  "parent_source_commit": "ee640a8711ef20ac7a30facd27416b4e6a1fd7a8",
+  "accepted_parent_archive_commit": "bd4b4684a29128aa0ff377760d812d83a61cf02a",
+  "mode": "m2-single-r2-snapshot-probe",
+  "source_sha256": {
+    "export_angular_weak_slots.py": "028042fa67fcb85c01aec86e1eeff7c2f2161496aeb0834680b8667b51aa9db7",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "f7e0dff0f59df540dd15af2bc71006b30cdc789191e64f52065adec7927f5eec",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b",
+    "test_weak_supervisor.py": "43865db06b2b93852343b1bafd561e8e7db7b065336a54bfb30780a100500f6d"
+  },
+  "scientific_execution_performed": false,
+  "status": "static_preflight_passed_scientific_execution_not_performed",
+  "checked_utc": "2026-11-28T12:39:10.238087+00:00",
+  "ast_and_compile_without_import": true,
+  "json_and_xml_parse": true,
+  "git_diff_check": true,
+  "nine_mocked_stdlib_supervisor_tests_passed": true,
+  "mocked_test_command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s verification/oblate_quadratic_preparation -p test_weak_supervisor.py",
+  "mocked_test_working_directory": "paper2",
+  "mocked_test_elapsed_seconds": 0.002,
+  "changed_existing_exporter_functions": [
+    "evaluate_m2_realfield_core",
+    "verify_m2_single_snapshot_probe",
+    "parse_args",
+    "main"
+  ],
+  "new_exporter_functions": [
+    "evaluate_m2_single_snapshot_core",
+    "finish_m2_single_snapshot_probe",
+    "verify_m2_single_r2_snapshot_probe"
+  ],
+  "phase_core_body_ast_identical_except_fixed_radius_parameter_guard": true,
+  "snapshot_core_ast_identical_after_parameter_and_metadata_restoration": true,
+  "export_write_then_success_ast_identical": true,
+  "all_other_existing_function_and_class_asts_identical": true,
+  "physics_half_root_helper_shim_test_bytes_unchanged": true,
+  "wrapper_delta_exactly_mode_output_and_comment": true,
+  "exact_rational_radius_and_mode_case_alignment_guards": true,
+  "expected_synthetic_slot_equalities": 516,
+  "expected_phase_component_equalities": 1212,
+  "expected_total_component_equalities": 1728,
+  "expected_raw_slot_entries": 336,
+  "expected_slot_families": 4,
+  "expected_slot_matrices": 16,
+  "expected_guarded_complex_profile_terms": 336,
+  "expected_complex_profile_ladders": 16,
+  "expected_real_profile_ladders": 64,
+  "expected_pointwise_real_channel_identities": 64,
+  "expected_real_channel_imaginary_zero_checks": 64,
+  "expected_reconstruction_checks": 16,
+  "planned_snapshot_count": 1,
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "controls",
+      "of": 3,
+      "unit": "batches"
+    },
+    {
+      "phase": "slots",
+      "of": 4,
+      "unit": "raw slot families"
+    },
+    {
+      "phase": "realfield",
+      "of": 16,
+      "unit": "block/family pairs"
+    },
+    {
+      "phase": "reconstruction",
+      "of": 16,
+      "unit": "family comparisons"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "checker result"
+    }
+  ],
+  "wall_budget_seconds": 300,
+  "sampled_group_rss_budget_bytes": 2147483648,
+  "memory_budget_is_hard_limit": false,
+  "approval_quote": "you dont need to ask me for approval till 10am",
+  "approval_ref": "msg_908bb84e",
+  "approval_chat_id": "chat_e153f02b-3354-4b06-b0bb-9425b37b9f7f",
+  "approval_end_utc": "2026-11-28T15:00:00+00:00",
+  "duration_estimate": "At least147seconds from local parent stage timings; controls and reconstruction untimed. New fixed-radius algebra may change duration. Completion within300-second cap is not promised.",
+  "parent_partials_reused": false,
+  "half_root_component_helper_used": false
+}

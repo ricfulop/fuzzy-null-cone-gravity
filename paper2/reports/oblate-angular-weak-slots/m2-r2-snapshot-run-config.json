@@ -1,0 +1,46 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "controls",
+      "of": 3,
+      "unit": "batches"
+    },
+    {
+      "phase": "slots",
+      "of": 4,
+      "unit": "raw slot families"
+    },
+    {
+      "phase": "realfield",
+      "of": 16,
+      "unit": "block/family pairs"
+    },
+    {
+      "phase": "reconstruction",
+      "of": 16,
+      "unit": "family comparisons"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "checker result"
+    }
+  ],
+  "brief": {
+    "question": "Does the accepted m=2 angular snapshot interface also pass at the second fixed radius r=2, with all representation, phase, reconstruction and regularity gates unchanged?",
+    "healthy": "Fixed L=2,m=2,r=2,epsilon=1/4. Three controls,516 synthetic component identities,4 slot families/16 matrices,1212 actual-profile identities,16 phase pairs with64 pointwise and64 reality checks,16 reconstructions,one snapshot and m2_single_r2_snapshot_passed=1.",
+    "noise": "Symbolic work emits entry/row/order/slot timing. completed_slot_matrices advances before a full family. A partial is not a snapshot pass. Odd imaginary functions can integrate nearly to zero; exact pointwise wrong-sign rejection is mandatory. Initial zero errors are unmeasured.",
+    "worth_a_flag": "Traceback/assertion/regularity/nonfinite failure; wrong radius or label/shape alignment; failed Hermiticity, flux-zero, pointwise sign, refinement or reconstruction gate; resource termination. The new radius must be2 throughout.",
+    "from_parent": "Accepted m=2,r=3/2 snapshot ec785ffe took145.654526750s supervised with229801984B RSS. All16 matrices and16 reconstructions passed. Radius2 timing and values are unknown; no parent partial is reused.",
+    "decided": "Only fixed radius changes scientifically. Same local CPU,300s wall,2GiB sampled RSS,15:00UTC cutoff; exact rational radius restricted to3/2 or2 inside shared m2 cores. New default-off mode has distinct aggregate/case/pass names. No m1 half-root phase, six-snapshot, radial/domain/KED/spectrum claim."
+  },
+  "watch": {
+    "minGapS": 120,
+    "maxGapS": 180
+  }
+}

@@ -1,0 +1,16 @@
+<signal name="m2_single_r2_snapshot_passed" label="m=2 second-radius snapshot passed" labels='{"1":"passed","0":"not passed"}' />
+<signal name="completed_control_batches" label="Control batches" digits="0" />
+<signal name="completed_slot_families" label="Raw slot families out of four" digits="0" />
+<signal name="completed_slot_matrices" label="Completed derivative-slot matrices out of sixteen" digits="0" />
+<signal name="completed_realfield_family_pairs" label="Phase family pairs out of sixteen" digits="0" />
+<signal name="pointwise_identity_count" label="Exact real-channel identities" digits="0" />
+<signal name="completed_reconstruction_checks" label="Reconstruction checks out of sixteen" digits="0" />
+<signal name="completed_snapshots" label="Completed snapshots out of one" digits="0" />
+<signal name="max_scaled_refinement_error" label="48/96 refinement indicator" digits="12" better="lower" />
+<signal name="max_scaled_reconstruction_error" label="Raw-slot reconstruction error" digits="12" better="lower" />
+<signal name="elapsed_seconds" label="Checker runtime" unit="s" as="duration" />
+<view headline="m2_single_r2_snapshot_passed completed_realfield_family_pairs completed_slot_matrices completed_slot_families">
+  <stats of="completed_slot_families completed_slot_matrices completed_realfield_family_pairs completed_reconstruction_checks completed_snapshots max_scaled_refinement_error max_scaled_reconstruction_error" />
+  <chart y="completed_realfield_family_pairs" phase="realfield" ghost="false" title="Sixteen actual-profile phase comparisons" />
+  <text>One m=2,r=2 angular snapshot: exactly component-normalized synthetic derivative slots, actual-profile reconstruction and pointwise real-field phase checks. No radial operator or boundary-domain claim. Limits: 300 s and sampled 2 GiB.</text>
+</view>
