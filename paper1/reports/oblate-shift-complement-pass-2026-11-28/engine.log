@@ -1,0 +1,21 @@
+::orx:: {"phase": "setup", "step": 1, "of": 1, "unit": "environment"}
+::orx:: {"elapsed_seconds": 1e-06, "m": {}, "of": 1, "phase": "input_verification", "state": "begin", "step": 0, "unit": "input"}
+::orx:: {"elapsed_seconds": 0.001859, "m": {"dependency_count": 1, "pinned_input_count": 2}, "of": 1, "phase": "input_verification", "state": "end", "step": 1, "unit": "input"}
+::orx:: {"elapsed_seconds": 0.001888, "m": {}, "of": 1, "phase": "block_catalog", "state": "begin", "step": 0, "unit": "block"}
+::orx:: {"elapsed_seconds": 0.072157, "m": {"block_count": 3, "total_nonnegative_m_augmented_dim": 39, "total_nonnegative_m_selected_rank": 11, "total_nonnegative_m_tangent_dim": 28, "total_real_multiplicity_augmented_dim": 62, "total_real_multiplicity_selected_rank": 18, "total_real_multiplicity_tangent_dim": 44}, "of": 1, "phase": "block_catalog", "state": "end", "step": 1, "unit": "block"}
+::orx:: {"elapsed_seconds": 0.072192, "m": {}, "of": 1, "phase": "radial_scaling_and_columns", "state": "begin", "step": 0, "unit": "block"}
+::orx:: {"elapsed_seconds": 0.528423, "m": {"delta_scaled_column_count": 11}, "of": 1, "phase": "radial_scaling_and_columns", "state": "end", "step": 1, "unit": "block"}
+::orx:: {"elapsed_seconds": 0.528451, "m": {}, "of": 1, "phase": "integrand_normalization", "state": "begin", "step": 0, "unit": "entry"}
+::orx:: {"elapsed_seconds": 25.629673, "m": {"max_denominator_power": 2, "normalized_entry_count": 533}, "of": 1, "phase": "integrand_normalization", "state": "end", "step": 1, "unit": "entry"}
+::orx:: {"elapsed_seconds": 25.629711, "m": {}, "of": 1, "phase": "congruence_and_leading_controls", "state": "begin", "step": 0, "unit": "control"}
+::orx:: {"elapsed_seconds": 25.825063, "m": {"kernel_block_count": 3, "leading_block_count": 3}, "of": 1, "phase": "congruence_and_leading_controls", "state": "end", "step": 1, "unit": "control"}
+::orx:: {"elapsed_seconds": 25.825086, "m": {}, "of": 1, "phase": "interval_cover", "state": "begin", "step": 0, "unit": "cell"}
+::orx:: {"elapsed_seconds": 327.850599, "m": {"covered_cell_count": 251}, "of": 1, "phase": "interval_cover", "state": "end", "step": 1, "unit": "cell"}
+::orx:: {"elapsed_seconds": 327.850643, "m": {}, "of": 1, "phase": "manufactured_controls", "state": "begin", "step": 0, "unit": "control"}
+::orx:: {"elapsed_seconds": 328.254109, "m": {}, "of": 1, "phase": "moment_controls", "state": "begin", "step": 0, "unit": "control"}
+::orx:: {"elapsed_seconds": 328.25432, "m": {"moment_control_count": 3}, "of": 1, "phase": "moment_controls", "state": "end", "step": 1, "unit": "control"}
+::orx:: {"elapsed_seconds": 328.256532, "m": {"manufactured_case_count": 16}, "of": 1, "phase": "manufactured_controls", "state": "end", "step": 1, "unit": "control"}
+::orx:: {"elapsed_seconds": 328.257132, "m": {}, "of": 1, "phase": "final_export", "state": "begin", "step": 0, "unit": "file"}
+::orx:: {"elapsed_seconds": 328.492443, "m": {}, "of": 1, "output_sha256": "c3db8bb6cfb2fe47cdfa00a12850504482161e16cdcee88c327b00bcc962dc7e", "phase": "final_export", "state": "end", "step": 1, "unit": "file"}
+::orx:: {"phase": "complete", "step": 1, "of": 1, "unit": "certificate", "m": {"shift_complement_certificate_passed": 1, "scientific_invocations": 1, "covered_cell_count": 251, "block_count": 3, "manufactured_case_count": 16}}
+Saved execution evidence: /Users/ricfulop/.local/share/openresearch/local-runs/ad98cd8e-b973-43be-acb3-801fa9a400d5/repo/paper1/run-output/ad98cd8e-b973-43be-acb3-801fa9a400d5
