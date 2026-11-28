@@ -1,0 +1,157 @@
+{
+  "mode": "m1-half-root-phase-remaining-probe",
+  "status": "accepted_remaining_three_m1_half_root_phase_pairs",
+  "L": 2,
+  "m": 1,
+  "r": "3/2",
+  "epsilon": "1/4",
+  "nq": 10,
+  "na": 2,
+  "family_pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "already_accepted_family_pairs": [
+    [
+      0,
+      0
+    ]
+  ],
+  "phase_count": 4,
+  "equivalent_uniform_phi_nodes": 4,
+  "per_column_equality_checks": 1728,
+  "dense_equality_checks": 176,
+  "dense_gaussian_rationalization_checks": 176,
+  "total_equality_checks": 2080,
+  "guarded_complex_terms": 720,
+  "pointwise_cross_product_identities": 48,
+  "real_channel_imaginary_zero_checks": 48,
+  "complex_ladders": 12,
+  "real_ladders": 48,
+  "realfield_pairs": 12,
+  "wrong_sign_rejected": true,
+  "actual_realfield_oracle_performed": true,
+  "run_id": "61d3c897-8e47-43a8-a690-2ebcb004dc4c",
+  "experiment_id": "1321f7a3-a879-4e72-bb89-560854a09e0c",
+  "source_commit": "23a6a61901e5a7b0b6d4d9a9f5e1311c69268de9",
+  "source_sha256": {
+    "export_angular_weak_slots.py": "15c805c72a0e58b2a80874731dd94174f6aff0a4479d3760c7b6041bc4e65970",
+    "chart_component_compaction.py": "d2fb8d607ce75fd7185219fa1841e898dd27b4737eb494f26b14f78e0c19dbb1",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "84fd7444476293f5bad1fe406e9a904d3cabf9fa9ac726840850a061dad47c62",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b"
+  },
+  "parent_archive_commit": "6079bb629aa3d2082c283068921b4e12e2a5ba78",
+  "source_review_ref": "msg_95889c6c",
+  "preparation_review_ref": "msg_2d7f0ec5",
+  "result_construction_elapsed_seconds": 265.37139425007626,
+  "checker_export_elapsed_seconds": 265.376485374989,
+  "supervisor_elapsed_seconds": 266.8398611249868,
+  "peak_sampled_group_rss_bytes": 228360192,
+  "peak_sampled_group_rss_MiB": 217.78125,
+  "resource_sample_count": 904,
+  "peak_resource_sample": {
+    "elapsed_seconds": 266.21084312489256,
+    "rss_bytes": 228360192,
+    "members": [
+      {
+        "pid": 61283,
+        "rss_bytes": 31014912
+      },
+      {
+        "pid": 61285,
+        "rss_bytes": 197345280
+      }
+    ]
+  },
+  "process_group": 61283,
+  "final_cleanup_empty": true,
+  "independent_process_group_empty": true,
+  "independent_process_check_utc": "2026-11-28T13:41:14.948097+00:00",
+  "max_scaled_refinement_error": 5.135891711915974e-13,
+  "matrix_max_abs_errors": {
+    "lapse_density_lf0_rf1": 0.0,
+    "lapse_density_lf1_rf0": 0.0,
+    "lapse_density_lf1_rf1": 0.0,
+    "lapse_radial_flux_lf0_rf1": 0.0,
+    "lapse_radial_flux_lf1_rf0": 0.0,
+    "lapse_radial_flux_lf1_rf1": 0.0,
+    "potential_density_lf0_rf1": 0.0,
+    "potential_density_lf1_rf0": 0.0,
+    "potential_density_lf1_rf1": 0.0,
+    "potential_radial_flux_lf0_rf1": 0.0,
+    "potential_radial_flux_lf1_rf0": 0.0,
+    "potential_radial_flux_lf1_rf1": 0.0
+  },
+  "imaginary_function_witness": {
+    "block": "potential_density",
+    "expected": "imag",
+    "left_component": 0,
+    "lf": 0,
+    "rf": 1,
+    "right_component": 1,
+    "witness": "(-546789576150*x**9 - 611684469357*x**8 - 141996228431830*x**7 - 34266669821982*x**6 - 2444911764528810*x**5 - 587152790798412*x**4 - 10230736909269290*x**3 - 2826899921204802*x**2 + 5558020164046080*x + 1029574901894553)/(12252240000*x**6 + 330810480000*x**4 + 2977294320000*x**2 + 8931882960000)"
+  },
+  "imaginary_witness_exact_value_at_x0": "961321103543/8339760000",
+  "imaginary_witness_integral96": 5.725610772562459,
+  "raw_log_bytes": 278570,
+  "raw_log_lines": 1950,
+  "progress_records": 20,
+  "parsed_timing_events": 1926,
+  "all_60_saved_ladder_diagnostics_recomputed_stdlib": true,
+  "all_12_partial_aggregate_embeddings_exact": true,
+  "all_12_realification_matrices_recomputed_stdlib_at_all_3_orders": true,
+  "ladders_with_larger_48_96_absolute_difference": 60,
+  "source_bytes_match_run_and_git": true,
+  "runtime_record_count": 17,
+  "checkpoint_status_is_historical_last_block": "running",
+  "terminal_authority": "execution.json and EXECUTION_FINAL",
+  "review_flag": {
+    "id": "fd57cdf09",
+    "state": "kept",
+    "reason": "Flagged channel advanced; all 12 blocks and export subsequently passed, exit 0, no stop, empty process group. Block-level counters omit healthy per-term and per-channel work."
+  },
+  "scope": {
+    "scope": "m=1 remaining-family half-root positive-sine phase diagnostic",
+    "family_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "angular_snapshot": false,
+    "full_m1_phase_performed": false,
+    "full_slots_built": false,
+    "six_snapshot_export_performed": false,
+    "snapshot_file_written": false,
+    "raw_slot_export_performed": false,
+    "raw_slot_reconstruction_performed": false,
+    "synthetic_slot_compaction_performed": false,
+    "production_compaction_integrated": false,
+    "radial_projection": false,
+    "boundary_domain_selected": false,
+    "finite_assembly": false,
+    "kernel_preservation": false,
+    "operator_spectrum": false
+  }
+}

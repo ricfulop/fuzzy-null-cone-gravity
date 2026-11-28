@@ -1,0 +1,36 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "controls",
+      "of": 3,
+      "unit": "batches"
+    },
+    {
+      "phase": "arithmetic",
+      "of": 10,
+      "unit": "pairs"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "checker result"
+    }
+  ],
+  "brief": {
+    "question": "Does exact component compaction in the supported half-root chart algebra preserve the actual-profile m=1 polar-tensor row against all ten right columns, while final equal-m scalar densities remain rational and regular?",
+    "healthy": "Setup 1, controls 3, arithmetic 10, export 1. Fixed L=2, m=1, r=3/2, epsilon=1/4, left C_polar ell=2 index 8, families 0/0. Require 473 component identities and ten exact raw-versus-compact density identities. Raw and compact densities independently pass strict normalization and 24/48/96 quadrature at unchanged 2e-10 scaled gates. Exact equality uses QQ[x] numerator cross-products of their real/imaginary normal forms. At least one nonzero witness is required; the final pass metric follows result JSON write.",
+    "noise": "Raw symbolic normalization can take tens of seconds per pair; substage logs show where it is working. Shared-process timings are diagnostic. Coordinate poles are allowed in individual components, while final scalar poles remain forbidden. This is a ten-pair row diagnostic, with no angular snapshot or actual real-field oracle. Runtime is unknown despite the intended reduction of duplicate symbolic work.",
+    "worth_a_flag": "Unsupported actual half-root component, dropped formal-root remainder, wrong branch/sign or nonzero control passing as zero, mismatched component/density, missing nonzero witness, invalid numerical value, failed final scalar pole/refinement gate, time/RSS stop, missing partial/final JSON or cleanup failure.",
+    "from_parent": "The prior run on this node passed all 473 component identities and nine of ten pairs, then reached the 300-second wall cap during the last raw normalization. It spent 94.27 seconds rebuilding exact pre-normalized density differences for the nine completed pairs. This retry compares the already independently guarded rational normal forms exactly. No partial is resumed. The physics, component helper, raw/compact quadrature paths, caps and tolerances are unchanged.",
+    "decided": "The directly read user instruction permits bounded local follow-ons until 10am America/New_York on November 28, 2026 (15:00 UTC), ref msg_908bb84e. One local process, 300-second wall cap, 2-GiB sampled RSS. No physics/helper replacement in old modes and no radial/domain/KED/kernel/spectrum/seed/nonlinear conclusion. Mixed radical denominators remain intentionally unsupported. Any pass is the fixed row only."
+  },
+  "watch": {
+    "minGapS": 60,
+    "maxGapS": 180
+  }
+}

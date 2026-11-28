@@ -1,0 +1,46 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "controls",
+      "of": 3,
+      "unit": "batches"
+    },
+    {
+      "phase": "slots",
+      "of": 4,
+      "unit": "raw slot families"
+    },
+    {
+      "phase": "realfield",
+      "of": 16,
+      "unit": "block/family pairs"
+    },
+    {
+      "phase": "reconstruction",
+      "of": 16,
+      "unit": "family comparisons"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "checker result"
+    }
+  ],
+  "brief": {
+    "question": "Does one raw m=2, r=3/2 four-slot angular snapshot reconstruct the independently tested actual-profile phase matrices?",
+    "healthy": "Three controls; four raw density/flux slot families with shape, regularity and refinement gates; Hermiticity and flux structural zeros; the 1,212-component, 64-pointwise-identity and 64-reality-check phase core once; 16 raw-slot reconstruction gates; one snapshot and final JSON write; m2_single_snapshot_passed=1.",
+    "noise": "Symbolic slot normalization can take tens of seconds per family. STAGE integrate_slot and SUBSTAGE lines identify work. Completed raw blocks and phase families are partial evidence. Odd imaginary densities can integrate to nearly zero; pointwise sign identities remain mandatory.",
+    "worth_a_flag": "Traceback, assertion, regularity or nonfinite failure; wrong m/r/labels/shapes; missing native-vector alignment; failed Hermiticity, structural-zero or reconstruction check; resource termination. Do not infer a snapshot pass from phase partials.",
+    "from_parent": "The accepted phase diagnostic took 113.591 s and 220,774,400 B, with all 16 family, 64 pointwise and 64 reality checks. Added raw-slot work is unmeasured; no speed comparison is claimed.",
+    "decided": "One local process, 300 s wall, 2 GiB sampled RSS, 15:00 UTC cutoff. Fixed original metric-coefficient regulator. One snapshot only; no half-root helper, radial/domain/finite-KED/kernel/rank/spectrum/nonlinear claim."
+  },
+  "watch": {
+    "minGapS": 120,
+    "maxGapS": 180
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "angular_measure": "dx/2",
+  "compact": {
+    "max_abs_24_48": 1.5608170239936586e-18,
+    "max_abs_48_96": 2.6591308977293176e-18,
+    "max_scaled_48_96": 2.6591308977293176e-18,
+    "timings": {
+      "24": 1.354107583174482,
+      "24_cancel_qq_root_guard_seconds": 1.2645951670128852,
+      "24_expand_split_seconds": 0.08721429202705622,
+      "24_fixed_substitution_seconds": 1.750001683831215e-05,
+      "24_lambdify_seconds": 0.0019092920701950788,
+      "24_legendre_nodes_seconds": 0.0003090000245720148,
+      "24_quadrature_evaluation_seconds": 6.233202293515205e-05,
+      "48": 0.024201793828979135,
+      "48_cancel_qq_root_guard_seconds": 0.023614041972905397,
+      "48_expand_split_seconds": 4.458939656615257e-06,
+      "48_fixed_substitution_seconds": 1.1167023330926895e-05,
+      "48_lambdify_seconds": 8.328352123498917e-07,
+      "48_legendre_nodes_seconds": 0.0005260840989649296,
+      "48_quadrature_evaluation_seconds": 4.520895890891552e-05,
+      "96": 0.024121124064549804,
+      "96_cancel_qq_root_guard_seconds": 0.02299512503668666,
+      "96_expand_split_seconds": 5.00003807246685e-06,
+      "96_fixed_substitution_seconds": 1.3415934517979622e-05,
+      "96_lambdify_seconds": 1.125037670135498e-06,
+      "96_legendre_nodes_seconds": 0.0010574159678071737,
+      "96_quadrature_evaluation_seconds": 4.9042049795389175e-05
+    },
+    "values": {
+      "24": [
+        6.166399856011306e-19,
+        0.0
+      ],
+      "48": [
+        -9.44177038392528e-19,
+        0.0
+      ],
+      "96": [
+        1.7149538593367897e-18,
+        0.0
+      ]
+    }
+  },
+  "compact_density_construct_seconds": 0.0042264999356120825,
+  "compact_nonzero": true,
+  "compact_nonzero_witness": "(-34909137*x**9 - 968604012*x**7 - 5430190392*x**5 + 13905829368*x**3 - 7472125827*x)/(17017000*x**6 + 459459000*x**4 + 4135131000*x**2 + 12405393000)",
+  "component_field": "QQ(I)(x, sqrt(1-x**2))",
+  "denominator_cache_reset_before_compact": 2,
+  "denominator_cache_reset_before_raw": 2,
+  "diagnostic_only": true,
+  "diagnostic_timing_only": true,
+  "elapsed_seconds": 30.8830161660444,
+  "epsilon": "1/4",
+  "exact_raw_minus_compact_zero": true,
+  "left_coefficient": "9/13",
+  "left_index": 8,
+  "left_label": "C_polar_2_1",
+  "left_profile": "r**2 + 9*r/7 + 3/5",
+  "lf": 0,
+  "m": 1,
+  "quadrature_orders": [
+    24,
+    48,
+    96
+  ],
+  "r": "3/2",
+  "raw": {
+    "max_abs_24_48": 1.5608170239936586e-18,
+    "max_abs_48_96": 2.6591308977293176e-18,
+    "max_scaled_48_96": 2.6591308977293176e-18,
+    "timings": {
+      "24": 16.577535666991025,
+      "24_cancel_qq_root_guard_seconds": 13.299498291919008,
+      "24_expand_split_seconds": 3.2759209158830345,
+      "24_fixed_substitution_seconds": 1.1584023013710976e-05,
+      "24_lambdify_seconds": 0.0017245830968022346,
+      "24_legendre_nodes_seconds": 0.0003087921068072319,
+      "24_quadrature_evaluation_seconds": 7.149996235966682e-05,
+      "48": 1.0514223750215024,
+      "48_cancel_qq_root_guard_seconds": 1.0508327500429004,
+      "48_expand_split_seconds": 5.500158295035362e-06,
+      "48_fixed_substitution_seconds": 1.2208940461277962e-05,
+      "48_lambdify_seconds": 1.125037670135498e-06,
+      "48_legendre_nodes_seconds": 0.0005244999192655087,
+      "48_quadrature_evaluation_seconds": 4.629092290997505e-05,
+      "96": 1.0813206667080522,
+      "96_cancel_qq_root_guard_seconds": 1.0801549169700593,
+      "96_expand_split_seconds": 5.541834980249405e-06,
+      "96_fixed_substitution_seconds": 1.5624798834323883e-05,
+      "96_lambdify_seconds": 9.580980986356735e-07,
+      "96_legendre_nodes_seconds": 0.0010738749988377094,
+      "96_quadrature_evaluation_seconds": 6.975000724196434e-05
+    },
+    "values": {
+      "24": [
+        6.166399856011306e-19,
+        0.0
+      ],
+      "48": [
+        -9.44177038392528e-19,
+        0.0
+      ],
+      "96": [
+        1.7149538593367897e-18,
+        0.0
+      ]
+    }
+  },
+  "raw_compact_rtol": 2e-10,
+  "raw_density_construct_seconds": 0.0037907909136265516,
+  "raw_nonzero": true,
+  "raw_nonzero_witness": "(-34909137*x**9 - 968604012*x**7 - 5430190392*x**5 + 13905829368*x**3 - 7472125827*x)/(17017000*x**6 + 459459000*x**4 + 4135131000*x**2 + 12405393000)",
+  "refinement_rtol": 2e-10,
+  "rf": 0,
+  "right_coefficient": "5/17",
+  "right_index": 1,
+  "right_label": "X_1_1",
+  "right_profile": "r**3 - 2*r/11 + 4/9",
+  "snapshot": false
+}

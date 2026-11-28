@@ -1,0 +1,63 @@
+{
+  "started_utc": "2026-11-28T13:32:49.149888+00:00",
+  "approval_message": "msg_908bb84e",
+  "approval_chat_id": "chat_e153f02b-3354-4b06-b0bb-9425b37b9f7f",
+  "approval_quote": "you dont need to ask me for approval till 10am",
+  "approval_basis": "standing_until_local_deadline",
+  "standing_window_message": "msg_908bb84e",
+  "standing_window_quote": "you dont need to ask me for approval till 10am",
+  "approval_timezone": "America/New_York",
+  "approval_end_utc": "2026-11-28T15:00:00+00:00",
+  "wall_budget_seconds": 300,
+  "sampled_group_rss_budget_bytes": 2147483648,
+  "memory_budget_is_hard_limit": false,
+  "command": [
+    "/Users/ricfulop/.local/bin/uv",
+    "run",
+    "--isolated",
+    "--no-project",
+    "--python",
+    "3.12",
+    "--with",
+    "numpy==2.3.5",
+    "--with",
+    "sympy==1.14.0",
+    "python",
+    "-u",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/61d3c897-8e47-43a8-a690-2ebcb004dc4c/repo/paper2/verification/oblate_quadratic_preparation/export_angular_weak_slots.py",
+    "--output-dir",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/61d3c897-8e47-43a8-a690-2ebcb004dc4c/repo/paper2/reports/oblate-angular-weak-slots/m1-half-root-phase-remaining-runtime",
+    "--mode",
+    "m1-half-root-phase-remaining-probe"
+  ],
+  "cwd": "/Users/ricfulop/.local/share/openresearch/local-runs/61d3c897-8e47-43a8-a690-2ebcb004dc4c/repo/paper2",
+  "source_sha256": {
+    "export_angular_weak_slots.py": "15c805c72a0e58b2a80874731dd94174f6aff0a4479d3760c7b6041bc4e65970",
+    "chart_component_compaction.py": "d2fb8d607ce75fd7185219fa1841e898dd27b4737eb494f26b14f78e0c19dbb1",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "84fd7444476293f5bad1fe406e9a904d3cabf9fa9ac726840850a061dad47c62",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b"
+  },
+  "source_commit": "23a6a61901e5a7b0b6d4d9a9f5e1311c69268de9",
+  "run_id": "61d3c897-8e47-43a8-a690-2ebcb004dc4c",
+  "supervisor_python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "source_equations_changed_by_supervisor": false,
+  "status": "child_exit_zero",
+  "checker_mode": "m1-half-root-phase-remaining-probe",
+  "process_group": 61283,
+  "ended_utc": "2026-11-28T13:37:16.004031+00:00",
+  "elapsed_seconds": 266.8398611249868,
+  "child_return_code": 0,
+  "stop_reason": null,
+  "peak_sampled_group_rss_bytes": 228360192,
+  "sample_count": 904,
+  "cleanup_events": [
+    {
+      "action": "final_disposition",
+      "status": "empty",
+      "members": []
+    }
+  ]
+}

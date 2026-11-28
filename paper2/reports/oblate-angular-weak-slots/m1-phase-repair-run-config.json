@@ -1,0 +1,36 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "controls",
+      "of": 3,
+      "unit": "batches"
+    },
+    {
+      "phase": "realfield",
+      "of": 4,
+      "unit": "block/family pairs"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "checker result"
+    }
+  ],
+  "brief": {
+    "question": "Do m1 half-root actual profiles in family pair0,0 satisfy pointwise positive-sine phase identities in all four density/flux blocks?",
+    "healthy": "Fixed L2,m1,r3/2,epsilon1/4,lf=rf0,nq10,na2. Three control batches; original952 half-root component equalities plus88 dense Gaussian-denominator rewrite equalities,1040 total;240 guarded complex terms;4 completed blocks;16 pointwise and16 reality proofs;4 complex plus16 real ladders;actual imaginary-function wrong-sign rejection;final m1_half_root_phase_pair_probe_passed=1.",
+    "noise": "Exact half-root compaction and scalar normalization can be lengthy; use side/term/channel substage breadcrumbs. Initial zero refinement is unmeasured. A partial is not the complete diagnostic. Odd imaginary functions may integrate nearly to zero but must pass exact pointwise witness/sign rejection.",
+    "worth_a_flag": "Traceback, any typed Gaussian/half-root/scalar rejection, count/radius/family drift, failed exact or quadrature gate, absent imaginary witness, wall/RSS stop. Expected dense rewrite has88 equality checks and explicit completion before first phase block. Long term/channel normalization alone is not a failure.",
+    "from_parent": "Same-node repair of run7343c19b: exit1 at61.588s in first dense real scalar coeff(I) split after952 original component identities and100 complex potential terms. New dense-only exact real-denominator rewrite adds88 identities; per-column arm and scalar guards unchanged. Fresh run; no partial reuse. Remaining runtime unmeasured.",
+    "decided": "Same mode, fixed launcher, localCPU300s/2GiB sampled RSS/15:00UTC cutoff. Source/design/static review precedes one fresh retry. No cap or tolerance change, no broader family/slot/snapshot scope."
+  },
+  "watch": {
+    "minGapS": 120,
+    "maxGapS": 180
+  }
+}

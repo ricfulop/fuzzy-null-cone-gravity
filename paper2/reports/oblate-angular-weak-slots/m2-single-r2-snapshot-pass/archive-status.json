@@ -1,0 +1,215 @@
+{
+  "status": "accepted_single_m2_r2_angular_snapshot_pass",
+  "run_id": "dffa852b-84c3-40f3-a6ef-bd29e7882e8b",
+  "source_commit": "46df61279bab5b6b70952d2e08d961cb3d7f80eb",
+  "mode": "m2-single-r2-snapshot-probe",
+  "independent_result_review_ref": "msg_43acfccb",
+  "source_review_ref": "msg_2e275270",
+  "preparation_review_ref": "msg_e6b3eb41",
+  "child_return_code": 0,
+  "stop_reason": null,
+  "controls_completed": 3,
+  "slot_families_completed": 4,
+  "slot_matrices_completed": 16,
+  "raw_slot_entry_count": 336,
+  "synthetic_slot_component_equalities": 516,
+  "phase_per_column_component_equalities": 1036,
+  "phase_dense_component_equalities": 176,
+  "phase_component_equalities": 1212,
+  "total_component_equalities": 1728,
+  "realfield_family_pairs": 16,
+  "guarded_complex_profile_terms": 336,
+  "complex_ladders": 16,
+  "real_ladders": 64,
+  "pointwise_realfield_identities": 64,
+  "real_channel_imaginary_zero_checks": 64,
+  "wrong_sign_rejected": true,
+  "reconstruction_checks": 16,
+  "completed_snapshots": 1,
+  "case_elapsed_seconds": 149.96508195903152,
+  "result_construction_elapsed_seconds": 149.9738199589774,
+  "checker_export_elapsed_seconds": 149.98297749995254,
+  "supervisor_elapsed_seconds": 152.0705159169156,
+  "phase_core_elapsed_seconds": 115.47345599997789,
+  "peak_sampled_group_rss_bytes": 221249536,
+  "peak_sampled_group_rss_mib": 211.0,
+  "peak_resource_sample": {
+    "elapsed_seconds": 151.73462341702543,
+    "rss_bytes": 221249536,
+    "members": [
+      {
+        "pid": 6062,
+        "rss_bytes": 31293440
+      },
+      {
+        "pid": 6089,
+        "rss_bytes": 189956096
+      }
+    ]
+  },
+  "resource_sample_count": 513,
+  "final_cleanup_empty": true,
+  "independent_process_table_group_empty": true,
+  "max_scaled_refinement_error": 2.7033930649622562e-14,
+  "max_scaled_reconstruction_error": 3.8362162264971965e-16,
+  "reconstruction_by_block": {
+    "lapse_density": {
+      "combinations": 4,
+      "max_scaled_error": 3.1854169063977165e-16
+    },
+    "lapse_radial_flux": {
+      "combinations": 4,
+      "max_scaled_error": 2.127034526689224e-16
+    },
+    "potential_density": {
+      "combinations": 4,
+      "max_scaled_error": 1.8910019609505322e-16
+    },
+    "potential_radial_flux": {
+      "combinations": 4,
+      "max_scaled_error": 3.8362162264971965e-16
+    }
+  },
+  "potential_hermiticity": {
+    "B00_minus_B00_dagger": 0.0,
+    "B01_minus_B10_dagger": 0.0,
+    "B11_minus_B11_dagger": 0.0
+  },
+  "structural_zero_flux_slots": {
+    "lapse_radial": {
+      "10": 0.0,
+      "11": 0.0
+    },
+    "potential_radial": {
+      "10": 0.0,
+      "11": 0.0
+    }
+  },
+  "phase_matrix_max_abs_errors": {
+    "lapse_density": 0.0,
+    "lapse_radial_flux": 0.0,
+    "potential_density": 0.0,
+    "potential_radial_flux": 0.0
+  },
+  "slot_absolute_error_nonmonotone_metadata_count": 12,
+  "refinement_is_certified_error_bound": false,
+  "runtime_payload_count": 42,
+  "slot_partial_count": 16,
+  "slot_family_partial_count": 4,
+  "phase_partial_count": 16,
+  "executed_source_count": 6,
+  "log_bytes": 562145,
+  "log_lines": 3613,
+  "serialized_realified_matrices_verified_against_raw_matrices": true,
+  "raw_slot_source_is_independent_synthetic_jets": true,
+  "synthetic_components_compacted_after_differentiation_and_substitution": true,
+  "approval_literal_quote": "you dont need to ask me for approval till 10am",
+  "approval_end_utc": "2026-11-28T15:00:00+00:00",
+  "approval_reference_ui_expansion_caveat": true,
+  "scope": {
+    "L": 2,
+    "m": 2,
+    "r": "2",
+    "epsilon": "1/4",
+    "nq": 6,
+    "na": 1,
+    "single_snapshot": true,
+    "six_snapshot_export_performed": false,
+    "half_root_component_helper_used": false,
+    "radial_projection": false,
+    "boundary_domain_selected": false,
+    "finite_assembly": false,
+    "kernel_preservation": false,
+    "operator_spectrum": false,
+    "second_radius_only": true,
+    "m1_half_root_phase_performed": false
+  },
+  "source_sha256": {
+    "export_angular_weak_slots.py": "028042fa67fcb85c01aec86e1eeff7c2f2161496aeb0834680b8667b51aa9db7",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "f7e0dff0f59df540dd15af2bc71006b30cdc789191e64f52065adec7927f5eec",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b"
+  },
+  "first_radius_run_id": "ec785ffe-7794-4501-a558-2e3dbae6a05a",
+  "first_radius_archive_commit": "bd4b4684a29128aa0ff377760d812d83a61cf02a",
+  "r2_partial_radius_stamps_verified": true,
+  "saved_reconstruction_recomputed_stdlib": true,
+  "first_radius_matrix_differences": {
+    "potential_density": {
+      "00": {
+        "max_abs_difference": 555.2621701161833,
+        "changed_entries": 36
+      },
+      "01": {
+        "max_abs_difference": 419.77838795248397,
+        "changed_entries": 35
+      },
+      "10": {
+        "max_abs_difference": 419.77838795248397,
+        "changed_entries": 35
+      },
+      "11": {
+        "max_abs_difference": 5.134103406445606,
+        "changed_entries": 5
+      }
+    },
+    "lapse_density": {
+      "00": {
+        "max_abs_difference": 28.694891850446297,
+        "changed_entries": 6
+      },
+      "01": {
+        "max_abs_difference": 25.20000000000003,
+        "changed_entries": 2
+      },
+      "10": {
+        "max_abs_difference": 25.189389393565044,
+        "changed_entries": 6
+      },
+      "11": {
+        "max_abs_difference": 0.12965246085499,
+        "changed_entries": 3
+      }
+    },
+    "potential_radial_flux": {
+      "00": {
+        "max_abs_difference": 419.77838795248397,
+        "changed_entries": 35
+      },
+      "01": {
+        "max_abs_difference": 5.134103406445606,
+        "changed_entries": 5
+      },
+      "10": {
+        "max_abs_difference": 0.0,
+        "changed_entries": 0
+      },
+      "11": {
+        "max_abs_difference": 0.0,
+        "changed_entries": 0
+      }
+    },
+    "lapse_radial_flux": {
+      "00": {
+        "max_abs_difference": 25.189389393565044,
+        "changed_entries": 6
+      },
+      "01": {
+        "max_abs_difference": 0.12965246085499,
+        "changed_entries": 3
+      },
+      "10": {
+        "max_abs_difference": 0.0,
+        "changed_entries": 0
+      },
+      "11": {
+        "max_abs_difference": 0.0,
+        "changed_entries": 0
+      }
+    }
+  },
+  "all_four_families_differ_between_radii": true,
+  "profile_vectors_differ_between_radii": true
+}

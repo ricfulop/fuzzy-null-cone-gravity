@@ -1,0 +1,36 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "controls",
+      "of": 3,
+      "unit": "batches"
+    },
+    {
+      "phase": "realfield",
+      "of": 4,
+      "unit": "block/family pairs"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "checker result"
+    }
+  ],
+  "brief": {
+    "question": "Do m1 half-root actual profiles in family pair0,0 satisfy pointwise positive-sine phase identities in all four density/flux blocks?",
+    "healthy": "Fixed L2,m1,r3/2,epsilon1/4,lf=rf0,nq10,na2. Three controls;864 per-column and88 independently dense component identities;240 guarded terms;4 completed blocks;16 pointwise and16 reality checks;4 complex plus16 real ladders;actual imaginary-function wrong-sign rejection;final m1_half_root_phase_pair_probe_passed=1.",
+    "noise": "Exact half-root compaction and scalar normalization can be lengthy; use side/term/channel substage breadcrumbs. Initial zero refinement is unmeasured. A partial is not the complete diagnostic. Odd imaginary functions may integrate nearly to zero but must pass exact pointwise witness/sign rejection.",
+    "worth_a_flag": "Traceback, typed regularity/algebra failure, incorrect labels/counts/radius/family, failed exact identity, absent imaginary witness, failed quadrature, wall or RSS stop. Do not infer a failure merely from an ongoing normalization substage.",
+    "from_parent": "Parent r2 m2 snapshot passed in152.071s supervised; its phase core used115.473s for336 rational complex terms and64 real channels. This child changes to odd-m half-root components and narrows to240 terms/16 channels. Runtime unknown; no parent result is reused.",
+    "decided": "One local CPU child;300s wall,2GiB sampled RSS,15:00UTC standing cutoff. No slots/snapshot/full m1 families/radial/operator claim. Source-only preparation and independent review precede launch."
+  },
+  "watch": {
+    "minGapS": 120,
+    "maxGapS": 180
+  }
+}

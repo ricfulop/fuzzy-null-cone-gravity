@@ -1,0 +1,99 @@
+{
+  "status": "static_preflight_passed_scientific_execution_not_performed",
+  "parent_source_commit": "7041d493cb075d39ea8b54a4929a7a9ddf93f736",
+  "accepted_parent_archive_commit": "999de480d8f2ab490247520affcc987e611b085c",
+  "experiment_id": "d42977d4-658e-4790-bf13-d501c48374c5",
+  "mode": "m2-single-snapshot-probe",
+  "ast_and_compile_without_import": true,
+  "json_and_xml_parse": true,
+  "nine_mocked_stdlib_supervisor_tests_passed": true,
+  "scientific_execution_performed": false,
+  "changed_existing_exporter_functions": [
+    "main",
+    "parse_args",
+    "verify_m2_realfield_phase_probe"
+  ],
+  "new_exporter_functions": [
+    "evaluate_m2_realfield_core",
+    "m2_single_snapshot_runtime_plan",
+    "run_standard_controls",
+    "verify_m2_single_snapshot_probe"
+  ],
+  "unchanged_scientific_helper_asts": true,
+  "controls_exact_old_body_statement_slice": [
+    3,
+    7
+  ],
+  "phase_core_exact_old_body_statement_slice": [
+    7,
+    67
+  ],
+  "statement_slices_are_zero_based_half_open": true,
+  "phase_wrapper_preserved_setup_and_export": true,
+  "physics_half_root_helper_shim_test_bytes_unchanged": true,
+  "wrapper_delta_exactly_mode_output_and_comment": true,
+  "half_root_helper_used_by_new_mode": false,
+  "expected_raw_slot_entries": 336,
+  "expected_slot_families": 4,
+  "expected_per_column_component_equalities": 1036,
+  "expected_dense_component_equalities": 176,
+  "expected_total_component_equalities": 1212,
+  "expected_guarded_complex_profile_terms": 336,
+  "expected_complex_profile_ladders": 16,
+  "expected_real_profile_ladders": 64,
+  "expected_pointwise_real_channel_identities": 64,
+  "expected_real_channel_imaginary_zero_checks": 64,
+  "expected_reconstruction_checks": 16,
+  "planned_snapshot_count": 1,
+  "native_profile_vector_labels_and_value_derivative_lengths_guarded": true,
+  "actual_nonzero_imaginary_function_and_wrong_sign_rejection_required": true,
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "controls",
+      "of": 3,
+      "unit": "batches"
+    },
+    {
+      "phase": "slots",
+      "of": 4,
+      "unit": "raw slot families"
+    },
+    {
+      "phase": "realfield",
+      "of": 16,
+      "unit": "block/family pairs"
+    },
+    {
+      "phase": "reconstruction",
+      "of": 16,
+      "unit": "family comparisons"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "checker result"
+    }
+  ],
+  "source_sha256": {
+    "export_angular_weak_slots.py": "9b59ea16aa4d4da8764d8e4a0e7285813d4f7b0bd63bfc387771ebedc5488497",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "4855a0d9fffbc0e909b6fea31cea9be85b3f08da1930604ff34a2603131a3764",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b",
+    "test_weak_supervisor.py": "43865db06b2b93852343b1bafd561e8e7db7b065336a54bfb30780a100500f6d"
+  },
+  "wall_budget_seconds": 300,
+  "sampled_group_rss_budget_bytes": 2147483648,
+  "memory_budget_is_hard_limit": false,
+  "approval_quote": "you dont need to ask me for approval till 10am",
+  "approval_ref": "msg_908bb84e",
+  "approval_chat_id": "chat_e153f02b-3354-4b06-b0bb-9425b37b9f7f",
+  "approval_end_utc": "2026-11-28T15:00:00+00:00",
+  "duration_estimate": "At least 115 seconds on local machine; controls, raw slots, reconstruction and export untimed. Completion within 300-second cap is not promised."
+}

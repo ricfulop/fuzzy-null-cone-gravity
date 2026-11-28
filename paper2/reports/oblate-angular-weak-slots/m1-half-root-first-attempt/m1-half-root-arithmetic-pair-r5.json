@@ -1,0 +1,121 @@
+{
+  "angular_measure": "dx/2",
+  "compact": {
+    "max_abs_24_48": 4.5102810375396984e-17,
+    "max_abs_48_96": 2.8796409701215e-16,
+    "max_scaled_48_96": 2.8796409701215e-16,
+    "timings": {
+      "24": 1.4352181660942733,
+      "24_cancel_qq_root_guard_seconds": 1.3499320831615478,
+      "24_expand_split_seconds": 0.08330045803450048,
+      "24_fixed_substitution_seconds": 1.6042031347751617e-05,
+      "24_lambdify_seconds": 0.001589665887877345,
+      "24_legendre_nodes_seconds": 0.0003031250089406967,
+      "24_quadrature_evaluation_seconds": 7.679197005927563e-05,
+      "48": 0.026184123940765858,
+      "48_cancel_qq_root_guard_seconds": 0.02554220799356699,
+      "48_expand_split_seconds": 5.8747828006744385e-06,
+      "48_fixed_substitution_seconds": 1.1665979400277138e-05,
+      "48_lambdify_seconds": 1.00000761449337e-06,
+      "48_legendre_nodes_seconds": 0.0005736250896006823,
+      "48_quadrature_evaluation_seconds": 4.975008778274059e-05,
+      "96": 0.02382545988075435,
+      "96_cancel_qq_root_guard_seconds": 0.022741124965250492,
+      "96_expand_split_seconds": 6.3749030232429504e-06,
+      "96_fixed_substitution_seconds": 1.5459023416042328e-05,
+      "96_lambdify_seconds": 8.759088814258575e-07,
+      "96_legendre_nodes_seconds": 0.0010140419472008944,
+      "96_quadrature_evaluation_seconds": 4.758313298225403e-05
+    },
+    "values": {
+      "24": [
+        -0.023674141977044122,
+        0.0
+      ],
+      "48": [
+        -0.023674141977044077,
+        0.0
+      ],
+      "96": [
+        -0.023674141977044365,
+        0.0
+      ]
+    }
+  },
+  "compact_density_construct_seconds": 0.005022457800805569,
+  "compact_nonzero": true,
+  "compact_nonzero_witness": "(-225680391*x**10 - 7052485131*x**8 - 29203850646*x**6 + 86264204634*x**4 - 55578514851*x**2 + 5796326385)/(13090000*x**6 + 353430000*x**4 + 3180870000*x**2 + 9542610000)",
+  "component_field": "QQ(I)(x, sqrt(1-x**2))",
+  "denominator_cache_reset_before_compact": 2,
+  "denominator_cache_reset_before_raw": 2,
+  "diagnostic_only": true,
+  "diagnostic_timing_only": true,
+  "elapsed_seconds": 33.61555179185234,
+  "epsilon": "1/4",
+  "exact_raw_minus_compact_zero": true,
+  "left_coefficient": "9/13",
+  "left_index": 8,
+  "left_label": "C_polar_2_1",
+  "left_profile": "r**2 + 9*r/7 + 3/5",
+  "lf": 0,
+  "m": 1,
+  "quadrature_orders": [
+    24,
+    48,
+    96
+  ],
+  "r": "3/2",
+  "raw": {
+    "max_abs_24_48": 4.5102810375396984e-17,
+    "max_abs_48_96": 2.8796409701215e-16,
+    "max_scaled_48_96": 2.8796409701215e-16,
+    "timings": {
+      "24": 18.151562376180664,
+      "24_cancel_qq_root_guard_seconds": 14.452292667003348,
+      "24_expand_split_seconds": 3.697309667011723,
+      "24_fixed_substitution_seconds": 1.737498678267002e-05,
+      "24_lambdify_seconds": 0.001586124999448657,
+      "24_legendre_nodes_seconds": 0.00029304204508662224,
+      "24_quadrature_evaluation_seconds": 6.350013427436352e-05,
+      "48": 1.0286625840235502,
+      "48_cancel_qq_root_guard_seconds": 1.0280804999638349,
+      "48_expand_split_seconds": 5.166046321392059e-06,
+      "48_fixed_substitution_seconds": 1.2124888598918915e-05,
+      "48_lambdify_seconds": 8.752103894948959e-07,
+      "48_legendre_nodes_seconds": 0.0005195001140236855,
+      "48_quadrature_evaluation_seconds": 4.441780038177967e-05,
+      "96": 1.1270265018101782,
+      "96_cancel_qq_root_guard_seconds": 1.1259116670116782,
+      "96_expand_split_seconds": 5.708076059818268e-06,
+      "96_fixed_substitution_seconds": 1.5666941180825233e-05,
+      "96_lambdify_seconds": 1.0009389370679855e-06,
+      "96_legendre_nodes_seconds": 0.0010408749803900719,
+      "96_quadrature_evaluation_seconds": 5.158386193215847e-05
+    },
+    "values": {
+      "24": [
+        -0.023674141977044122,
+        0.0
+      ],
+      "48": [
+        -0.023674141977044077,
+        0.0
+      ],
+      "96": [
+        -0.023674141977044365,
+        0.0
+      ]
+    }
+  },
+  "raw_compact_rtol": 2e-10,
+  "raw_density_construct_seconds": 0.0034825829789042473,
+  "raw_nonzero": true,
+  "raw_nonzero_witness": "(-225680391*x**10 - 7052485131*x**8 - 29203850646*x**6 + 86264204634*x**4 - 55578514851*x**2 + 5796326385)/(13090000*x**6 + 353430000*x**4 + 3180870000*x**2 + 9542610000)",
+  "refinement_rtol": 2e-10,
+  "rf": 0,
+  "right_coefficient": "13/17",
+  "right_index": 5,
+  "right_label": "X_2_1",
+  "right_profile": "r**3 - 6*r/11 + 4/9",
+  "snapshot": false
+}

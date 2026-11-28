@@ -1,0 +1,115 @@
+{
+  "status": "accepted_one_family_m1_half_root_phase_pass",
+  "run_id": "35dbcde3-458c-4104-a278-03f4232110ac",
+  "source_commit": "acdc32f9e912c8c03e1ae3959b3bb0a646950116",
+  "mode": "m1-half-root-phase-pair-probe",
+  "L": 2,
+  "m": 1,
+  "r": "3/2",
+  "epsilon": "1/4",
+  "nq": 10,
+  "na": 2,
+  "family_pairs": [
+    [
+      0,
+      0
+    ]
+  ],
+  "phase_count": 4,
+  "equivalent_uniform_phi_nodes": 4,
+  "per_column_equality_checks": 864,
+  "dense_equality_checks": 88,
+  "dense_gaussian_rationalization_checks": 88,
+  "total_equality_checks": 1040,
+  "guarded_complex_terms": 240,
+  "pointwise_cross_product_identities": 16,
+  "real_channel_imaginary_zero_checks": 16,
+  "complex_ladders": 4,
+  "real_ladders": 16,
+  "realfield_pairs": 4,
+  "wrong_sign_rejected": true,
+  "actual_realfield_oracle_performed": true,
+  "source_sha256": {
+    "export_angular_weak_slots.py": "14a8c8b3b0c6e61e2de9e71058193b9a17d4453e19a9e6765f3ae25a6069b55c",
+    "chart_component_compaction.py": "d2fb8d607ce75fd7185219fa1841e898dd27b4737eb494f26b14f78e0c19dbb1",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "cb10ed25bf04ea6da3897765bd930efca8a8fcd3438a8b792a4e42356a4487bf",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b"
+  },
+  "failed_run_id": "7343c19b-b063-4dbb-be14-d2981beead40",
+  "failed_archive_commit": "d9416d459119d1713ee9e3926cae0d7c91b150b8",
+  "source_review_ref": "msg_62798e9e",
+  "preparation_review_ref": "msg_dd925f56",
+  "result_construction_elapsed_seconds": 95.49472462502308,
+  "checker_export_elapsed_seconds": 95.49838525010273,
+  "supervisor_elapsed_seconds": 96.87460600002669,
+  "peak_sampled_group_rss_bytes": 215072768,
+  "peak_sampled_group_rss_MiB": 205.109375,
+  "resource_sample_count": 329,
+  "peak_resource_sample": {
+    "elapsed_seconds": 96.24843179201707,
+    "rss_bytes": 215072768,
+    "members": [
+      {
+        "pid": 43189,
+        "rss_bytes": 31096832
+      },
+      {
+        "pid": 43194,
+        "rss_bytes": 183975936
+      }
+    ]
+  },
+  "process_group": 43189,
+  "final_cleanup_empty": true,
+  "independent_process_group_empty": true,
+  "independent_process_check_utc": "2026-11-28T13:23:56.023919+00:00",
+  "max_scaled_refinement_error": 2.461364445593972e-13,
+  "matrix_max_abs_errors": {
+    "lapse_density": 0.0,
+    "lapse_radial_flux": 0.0,
+    "potential_density": 0.0,
+    "potential_radial_flux": 0.0
+  },
+  "imaginary_function_witness": {
+    "block": "potential_density",
+    "expected": "imag",
+    "left_component": 0,
+    "lf": 0,
+    "rf": 0,
+    "right_component": 1,
+    "witness": "(-367272926694*x**9 - 111892390149*x**8 - 28385107804454*x**7 - 5981423990094*x**6 - 437104023998874*x**5 - 101329462509324*x**4 - 1783296859153114*x**3 - 486874392627474*x**2 + 965979738683136*x + 176255869837041)/(2450448000*x**6 + 66162096000*x**4 + 595458864000*x**2 + 1786376592000)"
+  },
+  "imaginary_witness_exact_value_at_x0": "19583985537449/198486288000",
+  "imaginary_witness_integral96": 4.3683297457481185,
+  "raw_log_bytes": 102658,
+  "raw_log_lines": 712,
+  "progress_records": 12,
+  "all_20_saved_ladder_diagnostics_recomputed_stdlib": true,
+  "all_four_partial_aggregate_embeddings_exact": true,
+  "all_four_realification_matrices_recomputed_stdlib": true,
+  "source_bytes_match_run_and_git": true,
+  "runtime_record_count": 9,
+  "scope": {
+    "scope": "m=1 one-family half-root positive-sine phase diagnostic",
+    "family_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "angular_snapshot": false,
+    "full_m1_phase_performed": false,
+    "raw_slot_export_performed": false,
+    "six_snapshot_export_performed": false,
+    "radial_projection": false,
+    "finite_assembly": false,
+    "boundary_domain_selected": false,
+    "kernel_preservation": false,
+    "operator_spectrum": false
+  },
+  "ladders_with_larger_48_96_absolute_difference": 18,
+  "raw_result_review_ref": "msg_b00b5a61"
+}

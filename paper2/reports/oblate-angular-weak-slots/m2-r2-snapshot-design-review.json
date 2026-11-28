@@ -1,0 +1,73 @@
+{
+  "experiment_id": "2ffffc0c-e033-40c5-b7e8-7464e4fed089",
+  "parent_experiment_id": "d42977d4-658e-4790-bf13-d501c48374c5",
+  "parent_source_commit": "ee640a8711ef20ac7a30facd27416b4e6a1fd7a8",
+  "accepted_parent_archive_commit": "bd4b4684a29128aa0ff377760d812d83a61cf02a",
+  "mode": "m2-single-r2-snapshot-probe",
+  "source_sha256": {
+    "export_angular_weak_slots.py": "028042fa67fcb85c01aec86e1eeff7c2f2161496aeb0834680b8667b51aa9db7",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "f7e0dff0f59df540dd15af2bc71006b30cdc789191e64f52065adec7927f5eec",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b",
+    "test_weak_supervisor.py": "43865db06b2b93852343b1bafd561e8e7db7b065336a54bfb30780a100500f6d"
+  },
+  "scientific_execution_performed": false,
+  "status": "independent_source_review_go",
+  "author_design_ref": "msg_475cf60c",
+  "author_freeze_ref": "msg_f9555637",
+  "independent_design_ref": "msg_51601f25",
+  "independent_source_wrapper_review_ref": "msg_75e15b30",
+  "final_guard_review_ref": "msg_2e275270",
+  "fixed_scope": {
+    "L": 2,
+    "m": 2,
+    "r": "2",
+    "epsilon": "1/4",
+    "spatial_labels": 6,
+    "lapse_labels": 1,
+    "raw_slot_keys": [
+      "00",
+      "01",
+      "10",
+      "11"
+    ],
+    "slot_matrices": 16,
+    "raw_slot_entries": 336,
+    "synthetic_component_equalities": 516,
+    "phase_component_equalities": 1212,
+    "total_component_equalities": 1728,
+    "pointwise_identities": 64,
+    "imaginary_zero_checks": 64,
+    "reconstructions": 16,
+    "snapshots": 1
+  },
+  "preserved": [
+    "Accepted default r=3/2 standalone phase and snapshot names",
+    "Independent synthetic slots and independently differentiated actual profiles",
+    "All scalar normalizers, compactors and weak-form formulas",
+    "Strict QQ[x] denominator-root guards,24/48/96 refinement and unchanged tolerances",
+    "516 synthetic plus1212 phase component identities before completed snapshot",
+    "Exact nonzero imaginary-function wrong-sign control",
+    "Case then aggregate then distinct pass signal",
+    "300s wall,2GiB sampled RSS,15:00UTC cutoff"
+  ],
+  "guardrails": [
+    "Only exact sp.Rational3/2 or2 allowed",
+    "m fixed2; six spatial and one lapse labels guarded",
+    "Selected radius must match snapshot mode and case filename",
+    "All nested phase and partial radius fields derive from selected radius",
+    "second_radius_only true only at2",
+    "Native profile vectors and matrix shapes remain checked"
+  ],
+  "not_claimed": [
+    "Measured radius2 result or runtime",
+    "Both radii in one invocation",
+    "Either m1 snapshot or half-root phase oracle",
+    "Complete six-case export",
+    "Radial projection/operator, physical endpoint domain",
+    "Finite K/E/D, kernel/rank/spectrum",
+    "Seed, nonlinear consistency or regulator equivalence"
+  ]
+}

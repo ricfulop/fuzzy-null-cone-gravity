@@ -1,0 +1,101 @@
+{
+  "status": "accepted_fixed_m2_pointwise_realfield_phase_pass",
+  "run_id": "dad3db0d-37f6-4550-8a96-94f545efeb43",
+  "experiment_id": "5923626c-f984-42db-b1ca-8cdd935283d7",
+  "source_commit": "7041d493cb075d39ea8b54a4929a7a9ddf93f736",
+  "mode": "m2-realfield-phase-probe",
+  "fixed_scope": {
+    "L": 2,
+    "m": 2,
+    "r": "3/2",
+    "epsilon": "1/4",
+    "spatial_labels": 6,
+    "lapse_labels": 1,
+    "families_per_side": 2
+  },
+  "controls_completed": 3,
+  "per_column_component_equalities": 1036,
+  "dense_component_equalities": 176,
+  "total_component_equalities": 1212,
+  "guarded_complex_terms": 336,
+  "completed_block_family_pairs": 16,
+  "complex_quadrature_ladders": 16,
+  "real_quadrature_ladders": 64,
+  "pointwise_real_channel_identities": 64,
+  "real_channel_imaginary_zero_checks": 64,
+  "wrong_sign_rejected": true,
+  "imaginary_function_witness": {
+    "block": "potential_density",
+    "expected": "imag",
+    "left_component": 0,
+    "lf": 0,
+    "rf": 0,
+    "right_component": 1,
+    "witness": "(2815670687*x**9 + 908455358842*x**7 + 15653875959352*x**5 + 60863336530022*x**3 - 71627720538903*x)/(170170000*x**6 + 4594590000*x**4 + 41351310000*x**2 + 124053930000)"
+  },
+  "witness_integral_order96": [
+    -8.326672684688674e-16,
+    0.0
+  ],
+  "max_scaled_refinement_error": 7.026980081155201e-15,
+  "matrix_max_abs_errors": {
+    "lapse_density": 0.0,
+    "lapse_radial_flux": 0.0,
+    "potential_density": 0.0,
+    "potential_radial_flux": 0.0
+  },
+  "maximum_numeric_scaled_realification_error": 0.0,
+  "result_construction_elapsed_seconds": 112.16176170902327,
+  "export_elapsed_seconds": 112.1669237089809,
+  "supervisor_elapsed_seconds": 113.59055304108188,
+  "peak_sampled_group_rss_bytes": 220774400,
+  "peak_sampled_group_rss_mib": 210.546875,
+  "resource_sample_count": 384,
+  "peak_sample": {
+    "elapsed_seconds": 113.2551791658625,
+    "rss_bytes": 220774400,
+    "members": [
+      {
+        "pid": 31685,
+        "rss_bytes": 31064064
+      },
+      {
+        "pid": 31690,
+        "rss_bytes": 189710336
+      }
+    ]
+  },
+  "child_return_code": 0,
+  "stop_reason": null,
+  "final_process_group_disposition": "empty",
+  "independent_process_table_check": {
+    "checked_utc": "2026-11-28T11:40:35.953173+00:00",
+    "process_group": 31685,
+    "members": []
+  },
+  "time_buckets_seconds": {
+    "all_component_compaction_and_equality": 24.73594779218547,
+    "complex_pair_normalization": 57.534496252192184,
+    "real_channel_normalization": 25.117216492071748,
+    "potential_density": 70.24422870902345,
+    "potential_radial_flux": 13.108966416912153,
+    "lapse_density": 2.2131729586981237,
+    "lapse_radial_flux": 0.9350959989242256
+  },
+  "card_reconciliation": "Initial notification15/16/no pass was stale; final JSON/progress/raw log and refreshed card agree16/16/pass.",
+  "checkpoint_status": "running",
+  "checkpoint_is_pre_export_partial": true,
+  "scope_exclusions": [
+    "raw angular slot export",
+    "angular snapshot",
+    "six-case export",
+    "m1 half-root phase validation",
+    "production snapshot integration",
+    "radial projection/operator or physical endpoint domain",
+    "finite K/E/D or rank/spectrum",
+    "kernel preservation, admissible seed or nonlinear consistency",
+    "equivalence to separate reduction-first Gaunt candidate"
+  ],
+  "independent_raw_review_ref": "msg_033aa233",
+  "interpretation_ref": "msg_162f05d4"
+}
