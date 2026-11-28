@@ -1,0 +1,87 @@
+{
+  "status": "prepared; no tracked replay execution yet",
+  "parent": {
+    "run_id": "c8f535ba-fd40-4a7e-b4d1-c94a87fad89c",
+    "source_commit": "48b31d6556714795deecc7e879dcacc9c4e1a15c",
+    "status": "failed",
+    "terminal_sha256": {
+      "ledger": "f81561da69c28172ae6ec67edc37e8816f9b00fb75725105374a632984ffc3d8",
+      "log": "8288d50428c96c491594dbb56bdebcc192e68757bc27eb0ae37b1aa0fe7565bc",
+      "result": "0c8c8ed4992532ed12bead6a60985221117a8a63bdb53fed511fe371325b6654"
+    }
+  },
+  "fixture": {
+    "path": "paper2/verification/quantum_bridge/collected_moment_replay_fixture.json",
+    "bytes": 5076007,
+    "sha256": "3102db90a054d1f9bc1fa31d4ffc5cd552e46811256ba4552774c992d9b71176",
+    "source_binding_sha256": "1f7196741dd306abbec228c586c0eb1cc70745166c159c4326fc97ddfde83798",
+    "scientific_config_sha256": "3b999e1fcf3cb4957b9380af2d7bbcf45436ed961ddb46c9f10b522035dd5434",
+    "queries": [
+      {
+        "family": "F3",
+        "radius_exact": "4",
+        "moments": 252,
+        "ledger_line": 4660,
+        "payload_sha256": "eb2abf9262d122ef39a2712a5b101a73f608498b0bcf7b9d8cd5713bb04c130e"
+      },
+      {
+        "family": "r0",
+        "radius_exact": "4",
+        "moments": 368,
+        "ledger_line": 7096,
+        "payload_sha256": "ecf587f1ce6341ec51021415cc52e64c11e0ea3f4341cc233df1f38a79c1b603"
+      },
+      {
+        "family": "r1",
+        "radius_exact": "4",
+        "moments": 368,
+        "ledger_line": 9532,
+        "payload_sha256": "3c248dfd16ef76b6a51e81d9126869fc9e8144417208e686b28975d812e25d14"
+      },
+      {
+        "family": "r2",
+        "radius_exact": "4",
+        "moments": 336,
+        "ledger_line": 11768,
+        "payload_sha256": "c314884abf786a832a24570a6cff28c02f2e4e7057d6c34596f4d1befa13f1a3"
+      },
+      {
+        "family": "F3",
+        "radius_exact": "5",
+        "moments": 252,
+        "ledger_line": 14186,
+        "payload_sha256": "2b727738a22265932e9075a6ca0deeb8f63a2210e01c7f19eaaf74d1a7d580d0"
+      }
+    ]
+  },
+  "imported": {
+    "queries": 5,
+    "moment_records": 1576,
+    "partial_nodes_used": 0,
+    "historical_work_counted_as_new": false
+  },
+  "new_quadrature_plan": {
+    "queries": 3,
+    "moment_records": 1072,
+    "nodes_per_query": 16385,
+    "nodes_total": 49155,
+    "quadrature_interval_helpers": 45883822,
+    "helper_counts_exclude_source_bounds_and_public_responses": true
+  },
+  "full_coverage": {
+    "logical_queries": 8,
+    "moment_records": 2648,
+    "full_fields_recomputed": true,
+    "all10_response_probes_repeated": true
+  },
+  "limits": {
+    "wall_seconds": 1800,
+    "memory_bytes": 8589934592,
+    "authorization_deadline_utc": "2026-11-28T16:29:00Z",
+    "radius_cache": 32,
+    "other_numerical_settings_and_caps_unchanged": true,
+    "cold_preflight_import_deduction_used": false
+  },
+  "scope": "Conditional identical-source nominal moment import; no whole-field, convergence, H6 or amplitude acceptance.",
+  "fixture_audit": "All five payloads and exact config/catalogue/semantic collection match terminal c8. 20 dependency pins match frozen source. No project constructors or numerical evaluations used for extraction."
+}
