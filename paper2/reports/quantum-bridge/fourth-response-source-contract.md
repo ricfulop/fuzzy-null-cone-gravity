@@ -7,6 +7,11 @@ and [canonical input contract](fourth-response-canonical-interface.md).
 It changes neither the running third-response snapshot nor its acceptance
 criteria. Actual u3/W2 acceptance and refinement remain separate obligations.
 
+The later [implementation-boundary review](fourth-response-implementation-boundary.md)
+identifies the current two-radius provider restriction, live-field handoff,
+isolated quadratic operation and numerical canonical/energy interfaces that
+must be supplied before this full source can be attached.
+
 ## Preserve the original pointwise source
 
 Use the existing `fourth_point` with the computed u, W1, u3, W2 jets and
