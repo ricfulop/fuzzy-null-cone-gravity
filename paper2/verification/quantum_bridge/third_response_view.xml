@@ -1,0 +1,8 @@
+<signal name="third_all_declared_passed" label="Declared pilot gates" labels='{"0":"failed or incomplete","1":"passed; refinement pending"}' better="higher" />
+<signal name="third_required_completed" label="Required reported checks" as="compact" better="higher" />
+<signal name="third_required_failed" label="Required failures" as="compact" better="lower" />
+<view headline="third_all_declared_passed third_required_completed">
+  <stats of="third_all_declared_passed third_required_completed third_required_failed" />
+  <chart y="third_required_completed" ghost="false" />
+  <text>One-grid explicit u3/W2 pilot. Exterior contribution bounds and raw-grid residuals do not certify the full fields. No u4, H6, four-point amplitude or convergence claim.</text>
+</view>
