@@ -14,7 +14,7 @@ remains the same fixed ten-mode candidate.
 
 Static review found no sign, scalar 1/8 normalization, source-unit or
 join-crossing defect. The u3 raw base has zero exterior source moments and
-zero Robin forcing, and reproduces the earlier pre-Simpson base diagnostics.
+zero Robin forcing, and reproduces the earlier pre-Simpson central base diagnostics.
 The failing raw-base test therefore does not depend on the new exterior
 moment values.
 
