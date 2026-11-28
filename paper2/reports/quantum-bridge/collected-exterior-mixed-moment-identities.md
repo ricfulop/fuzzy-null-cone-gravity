@@ -3,9 +3,10 @@
 **Analytic preparation, 2026-11-28. No numerical implementation or evaluation.**
 The identities below give a prospective second representation of the exterior
 moments in the [collected Simpson protocol](collected-third-response-protocol.md).
-They do not change that protocol or its prepared provider. Certified master
-integrals, cancellation-aware arithmetic and independent numerical comparisons
-would still be needed before using this representation as a reference.
+They do not change that protocol or its prepared provider. Certified Gaussian
+or mixed-master enclosures, cancellation-aware arithmetic and independent
+numerical comparisons would still be needed before using these representations
+as references.
 
 The representation acts on the same computed exterior surrogate. It does not
 supply an independently computed gravitational source, replace matched
@@ -177,6 +178,94 @@ retain the odd negative master. This is a conditional parity observation,
 not an audit of the actual coefficient maps. No such maps were evaluated for
 this note.
 
+## Finite enclosures without assuming an asymptotic limit
+
+There is also a direct enclosure route for both mixed masters. Define
+$U_p(b;r)=\int_r^\infty t^p e^{-bt^2}\,dt$, so $U_0(b;r)=U_b(r)$.
+For integers $m\ge0$, with $(-1)!!=1$, repeated integration by parts gives
+the finite identity
+
+$$
+ U_b(r)=e^{-br^2}\sum_{j=0}^{m-1}
+       \frac{(-1)^j(2j-1)!!}{(2b)^{j+1}r^{2j+1}}
+       +(-1)^m C_m U_{-2m}(b;r),
+ \qquad C_m=\frac{(2m-1)!!}{(2b)^m}.
+$$
+
+Multiplying by $r^ne^{-ar^2}$ and integrating is legitimate for every real
+$n$ at $R>0$. It yields
+
+$$
+ I_n=S_m+(-1)^m Q_m,\qquad
+ S_m=\sum_{j=0}^{m-1}
+       \frac{(-1)^j(2j-1)!!}{(2b)^{j+1}}
+       G_{n-2j-1}(a+b;R),
+$$
+
+$$
+ Q_m=C_m\int_R^\infty r^ne^{-ar^2}U_{-2m}(b;r)\,dr>0.
+$$
+
+The same integration-by-parts identity, with index $-2m$, gives
+$0<U_{-2m}(b;r)<e^{-br^2}/(2b r^{2m+1})$. Consequently
+
+$$
+ 0<Q_m<E_m,\qquad
+ E_m=\frac{(2m-1)!!}{(2b)^{m+1}}
+                  G_{n-2m-1}(a+b;R).
+$$
+
+Since $S_{m+1}-S_m=(-1)^mE_m$, the two finite sums $S_m,S_{m+1}$
+bracket $I_n$. For even $m$, $S_m<I_n<S_{m+1}$; for odd $m$ the
+inequalities reverse. In particular this encloses $I_0$ and $I_{-1}$ without
+subtraction of two separately evaluated Owen quantities. It is a finite
+identity with a signed remainder, not a claim that the Mills series converges.
+
+Because $r^{-2}\le R^{-2}$ throughout the integration domain,
+
+$$
+ \frac{E_{m+1}}{E_m}
+ =\frac{2m+1}{2b}\,
+       \frac{G_{n-2m-3}(a+b;R)}{G_{n-2m-1}(a+b;R)}
+ \le\frac{2m+1}{2bR^2}.
+$$
+
+For $b=1,R=4$ this proves decreasing bounds through the step from $m=15$
+to $m=16$, uniformly in $n$. For $R=5$ the analogous range extends through
+$m=24$ to $25$. These are symbolic consequences of the inequality, not
+evaluated errors, optimal orders or acceptance predictions. Beyond those
+ranges the displayed comparison alone is inconclusive. Brackets need not
+remain nested or improve indefinitely; intersections of separately certified
+brackets retain earlier information.
+
+For an actual signed $U(r)=\sum_p c_p r^p$ source map, one common finite
+order $m$ turns its approximating contribution into Gaussian terms. Those
+terms should be merged exactly with the existing $E$ map before numerical
+evaluation. A conservative residual bound for weight $k$ is
+
+$$
+ E_{U,k,m}\le\frac{(2m-1)!!}{(2b)^{m+1}}
+                \sum_p |c_p|G_{p+k-2m-1}(a+b;R).
+$$
+
+The residual has no universal sign when the $c_p$ have mixed signs. This
+bound does not replace its absolute coefficients with the nominal signed
+sum. Inherited matching-coefficient uncertainties also remain separate.
+
+This route still needs certified Gaussian moments and outward accumulation
+of the alternating sums. The current public
+[`GaussianRadialSource.moment_enclosures`](../../verification/quantum_bridge/gaussian_radial_reference.py)
+accepts indices zero through 68, so it cannot directly supply the negative
+indices above. A future bounded extension or separate reference would have
+to enclose those moments; the $E_1$ reduction is one possible representation,
+with its own cancellation analysis. Existing negative-power Gaussian tail
+majorants supply one-sided bounds, not signed central values with two-sided
+error intervals. A future moment contract must preflight the exact finite
+index set, coefficient size and work limits, and keep Mills truncation,
+special-function/recurrence arithmetic, signed accumulation and inherited
+coefficient errors separate. No such implementation or actual-source budget
+assessment is part of this note.
+
 ## Numerical obligations and scope
 
 Owen's-T subtraction and both directions of the moment recurrence can
@@ -185,8 +274,9 @@ separate boundary and Gaussian terms much larger than their difference.
 The existence of a finite reduction proves neither a useful error bound
 nor a faster calculation.
 
-A future implementation would first collect the exact coefficients of the
-masters, Gaussian tails and boundary terms. It would then enclose the master
+For the recurrence route, a future implementation would first collect the
+exact coefficients of the masters, Gaussian tails and boundary terms. It would
+then enclose the master
 values and propagate their absolute errors through those collected
 coefficients, adding actual arithmetic error. For a fixed exact linear form
 $M=\sum_j d_j Z_j$, the elementary transfer is
@@ -195,7 +285,8 @@ errors require their separate signed sensitivities and bounds; they cannot
 be absorbed by replacing the computed central coefficients.
 
 Independent hand reviews checked the recurrence signs, all-integer reduction,
-Owen normalization, swap identity and negative-odd master coefficient. No
+Owen normalization, swap identity, negative-odd master coefficient and finite
+Mills enclosure. No
 special-function implementation, source evaluation, quadrature, field solve
 or numerical control was run for this derivation. The prepared Simpson
 provider and its tracked acceptance requirements remain unchanged.
