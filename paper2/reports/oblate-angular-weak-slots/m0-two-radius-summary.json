@@ -1,0 +1,61 @@
+{
+  "status": "two_separate_m0_angular_snapshots_passed",
+  "regulator": "original_metric_coefficient_Galerkin",
+  "L": 2,
+  "epsilon": "1/4",
+  "accepted_cases": [
+    {
+      "m": 0,
+      "r": "3/2",
+      "run": "47d66179-da34-4f4e-809e-2eb2d7f19c96",
+      "source_commit": "7d4b90ced87473ae3124878a75a74cef012e0562",
+      "archive": "compact-profile-pass/README.md",
+      "max_scaled_refinement_error": 5.1181281435219717e-14
+    },
+    {
+      "m": 0,
+      "r": "2",
+      "run": "0d868aab-fbff-4858-9dab-3b6f72903118",
+      "source_commit": "733bc03e38030b4ce0a43a9ac2b59c44aea67f8d",
+      "archive": "compact-profile-r2-pass/README.md",
+      "max_scaled_refinement_error": 7.241429678117584e-14
+    }
+  ],
+  "pending_cases": [
+    {
+      "m": 1,
+      "r": "3/2"
+    },
+    {
+      "m": 1,
+      "r": "2"
+    },
+    {
+      "m": 2,
+      "r": "3/2"
+    },
+    {
+      "m": 2,
+      "r": "2"
+    }
+  ],
+  "aggregate_component_identities": 4152,
+  "aggregate_reconstruction_comparisons": 32,
+  "same_matrices_at_both_radii_claimed": false,
+  "single_two_radius_run_performed": false,
+  "full_six_snapshot_export_performed": false,
+  "negative_scope": {
+    "boundary_domain": false,
+    "domain_selected": false,
+    "finite_KED_performed": false,
+    "finite_assembly": false,
+    "full_radial_operator_export": false,
+    "kernel_preservation": false,
+    "nonlinear_theorem": false,
+    "operator_spectrum_performed": false,
+    "radial_projection": false,
+    "radial_projection_performed": false,
+    "seed": false,
+    "spectrum": false
+  }
+}

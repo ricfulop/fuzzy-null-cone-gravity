@@ -1,0 +1,87 @@
+{
+  "status": "accepted_single_second_radius_angular_snapshot",
+  "run_id": "0d868aab-fbff-4858-9dab-3b6f72903118",
+  "source_commit": "733bc03e38030b4ce0a43a9ac2b59c44aea67f8d",
+  "mode": "compact-profile-r2-probe",
+  "independent_result_review": "msg_02def5ca",
+  "completed_control_batches": 3,
+  "completed_snapshots": 1,
+  "m": 0,
+  "r": "2",
+  "epsilon": "1/4",
+  "spatial_labels": 12,
+  "lapse_labels": 3,
+  "spatial_exact_equalities": 2064,
+  "lapse_exact_equalities": 12,
+  "total_exact_equalities": 2076,
+  "reconstruction_comparisons": 16,
+  "direct_integrated_terms_by_form": {
+    "lapse_density": 144,
+    "lapse_radial_flux": 144,
+    "potential_density": 576,
+    "potential_radial_flux": 576
+  },
+  "exported_scalar_matrix_entries": 1440,
+  "max_scaled_refinement_error": 7.241429678117584e-14,
+  "reconstruction_errors": {
+    "lapse_density_scaled_error": {
+      "combinations": 4,
+      "max_scaled_error": 4.402075369483044e-16
+    },
+    "lapse_flux_scaled_error": {
+      "combinations": 4,
+      "max_scaled_error": 2.1897891631096214e-16
+    },
+    "potential_density_scaled_error": {
+      "combinations": 4,
+      "max_scaled_error": 2.478746514093303e-16
+    },
+    "potential_flux_scaled_error": {
+      "combinations": 4,
+      "max_scaled_error": 1.959376025680711e-16
+    }
+  },
+  "checker_result_seconds": 270.4798011658713,
+  "checker_export_seconds": 270.48647970799357,
+  "supervisor_seconds": 271.72901929100044,
+  "peak_sampled_group_rss_bytes": 227819520,
+  "resource_samples": 928,
+  "timing_event_count": 320,
+  "nonincreasing_refinement_false_blocks": [
+    "potential_density/00",
+    "potential_density/01",
+    "potential_density/10",
+    "lapse_density/00",
+    "lapse_density/01",
+    "lapse_density/10",
+    "lapse_density/11",
+    "potential_radial_flux/00",
+    "lapse_radial_flux/00",
+    "lapse_radial_flux/01"
+  ],
+  "refinement_ratios_are_metadata_not_acceptance_gate": true,
+  "quadrature_is_not_certified_error_bound": true,
+  "final_process_group": "empty",
+  "independent_ps_check": {
+    "checked_utc": "2026-11-28T10:30:23.428571+00:00",
+    "process_group": 34919,
+    "members": []
+  },
+  "scope": {
+    "boundary_domain": false,
+    "domain_selected": false,
+    "finite_KED_performed": false,
+    "finite_assembly": false,
+    "full_radial_operator_export": false,
+    "kernel_preservation": false,
+    "nonlinear_theorem": false,
+    "operator_spectrum_performed": false,
+    "radial_projection": false,
+    "radial_projection_performed": false,
+    "seed": false,
+    "spectrum": false
+  },
+  "six_snapshot_export_performed": false,
+  "journal_submission_publication": "on_hold",
+  "github_workflow": "normal_reviewed_backup_PR_merge_workflow_coordinator_owned"
+}
