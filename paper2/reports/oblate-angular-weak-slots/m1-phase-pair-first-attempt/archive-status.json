@@ -1,0 +1,102 @@
+{
+  "status": "failed_scalar_split_no_phase_pair_result",
+  "run_id": "7343c19b-b063-4dbb-be14-d2981beead40",
+  "source_commit": "0de65c8d5617cd12d205ca5a7019e16dc06e57db",
+  "mode": "m1-half-root-phase-pair-probe",
+  "supervisor_elapsed_seconds": 61.58843991695903,
+  "child_return_code": 1,
+  "stop_reason": null,
+  "failure_type": "RegularityError",
+  "failure_message_prefix": "nonlinear I residual after split",
+  "failure_function": "normalized_scalar_parts",
+  "failure_block": "potential_density",
+  "failure_family_pair": [
+    0,
+    0
+  ],
+  "failure_real_channel": [
+    0,
+    0
+  ],
+  "completed_control_batches": 3,
+  "per_column_component_equalities": 864,
+  "dense_component_equalities": 88,
+  "total_component_equalities": 952,
+  "completed_guarded_complex_terms": 100,
+  "expected_guarded_complex_terms": 240,
+  "complex_potential_sum_normalization_completed": true,
+  "first_complex_ladder_returned_by_source_control_flow": true,
+  "complex_ladder_values_saved": false,
+  "completed_realfield_family_pairs": 0,
+  "completed_real_channel_normalizations": 0,
+  "completed_pointwise_identities": 0,
+  "completed_real_channel_reality_checks": 0,
+  "wrong_sign_function_gate_reached": false,
+  "phase_partial_count": 0,
+  "final_result_present": false,
+  "snapshot_file_present": false,
+  "pass_signal_present": false,
+  "initial_refinement_zero_is_not_a_measured_error": true,
+  "peak_sampled_group_rss_bytes": 199786496,
+  "peak_sampled_group_rss_MiB": 190.53125,
+  "resource_sample_count": 208,
+  "peak_resource_sample": {
+    "elapsed_seconds": 60.95937675004825,
+    "rss_bytes": 199786496,
+    "members": [
+      {
+        "pid": 27105,
+        "rss_bytes": 31178752
+      },
+      {
+        "pid": 27110,
+        "rss_bytes": 168607744
+      }
+    ]
+  },
+  "process_group": 27105,
+  "final_cleanup_empty": true,
+  "independent_process_group_empty": true,
+  "independent_process_check_utc": "2026-11-28T13:07:02.911882+00:00",
+  "checkpoint_status": "running",
+  "checkpoint_stage": "control_manufactured_realification",
+  "raw_log_bytes": 186557,
+  "raw_log_lines": 343,
+  "progress_records": 6,
+  "traceback_lines": [
+    332,
+    342
+  ],
+  "source_hashes_verified_against_run_and_git": true,
+  "source_sha256": {
+    "export_angular_weak_slots.py": "b7475f1e172458a59629c03764e1fdf9e0c2d0760f63ee6133bd067394fd82a1",
+    "chart_component_compaction.py": "d2fb8d607ce75fd7185219fa1841e898dd27b4737eb494f26b14f78e0c19dbb1",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "cb10ed25bf04ea6da3897765bd930efca8a8fcd3438a8b792a4e42356a4487bf",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b"
+  },
+  "review_flag_id": "f6ac5a9e0",
+  "review_flag_resolution": "kept_after_confirming_terminal_failure_and_empty_process_group",
+  "diagnosis": "Inference from traceback/source: syntactic coeff(I) splitting cannot resolve all Gaussian-rational denominators produced in the dense real arm; no scalar identity comparison was reached.",
+  "scope": {
+    "L": 2,
+    "m": 1,
+    "r": "3/2",
+    "epsilon": "1/4",
+    "family_pairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "angular_snapshot": false,
+    "raw_slot_export_performed": false,
+    "full_m1_phase_performed": false,
+    "six_snapshot_export_performed": false,
+    "radial_projection": false,
+    "finite_assembly": false,
+    "operator_spectrum": false
+  }
+}
