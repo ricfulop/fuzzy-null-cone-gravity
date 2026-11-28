@@ -1,0 +1,70 @@
+{
+  "state": "independently reviewed analytical result; no new scientific execution",
+  "model": "original metric-coefficient Galerkin action, fixed static flat oblate background",
+  "source_commit": "201b912477707b1f031c4c4543773830707cf1f6",
+  "sector": {
+    "N": 3,
+    "m": 0,
+    "parity": "equatorially odd polar",
+    "epsilon": "1/100",
+    "r_shell": [
+      "1",
+      "2"
+    ],
+    "fields": "real smooth compact radial profiles"
+  },
+  "source_sha256": {
+    "paper1/reports/oblate-odd-dirichlet-first-tangency-preparation-2026-11-28/README.md": "74edde7f50a9f0c7b5d6d295ff3a07b9bd7af84e02e90208f52c09f8daf85732",
+    "paper1/reports/oblate-odd-lapse-sign-preparation-2026-11-28/README.md": "2ef9e8dc0b24d86968a6b19352f0f88620a875dd4ecb75467510766d3b6bacfe",
+    "paper1/reports/oblate-odd-lapse-sign-pass-2026-11-28/README.md": "a45ba434e17e275a0dfd97cc8cbefd5219b6665b7ccecf7d9a613a61333a4769",
+    "paper1/reports/oblate-lapse-consistency-2026-11-27/README.md": "63026f0684f5dca32e8e349a15a2e98289d7126fdc9998e25bb1391f85330129",
+    "paper1/reports/oblate-spatial-gram-regularity-2026-11-28/README.md": "3a8a6750d998f08727c77d85cc21345c8df6be86369299b158311b35f29f9450",
+    "paper1/reports/oblate-shift-complement-pass-2026-11-28/README.md": "870463e76de3fff5b9833582d73cad1d17b51c2bad716028484df1494d366d44",
+    "paper1/reports/oblate-curvature-hessian-boundary-preparation-2026-11-28/README.md": "4777fcea1894112ceadcfe7a3c909a2cd81c059d6effa4f90ce7396533a42a5e",
+    "paper1/reports/oblate-constrained-trace-preservation-preparation-2026-11-28/README.md": "928ef450ccf993b98656596d9874d5cbfc6eaef848e3200ff4a3adcc98507435",
+    "paper1/sections/oblate_spatial_domain.tex": "a9b92082432563d67ad17803b34326bb26e179f732f12576545db565ac3bfb11"
+  },
+  "normalization": "L_f q=(1/2)G(Hess f,Tq); <u,Vpp v>=(1/(4*pi)) integral Tu^{ij} deltaG_ij[Tv] dV",
+  "analytical_claims": {
+    "full_compact_scalar_kernel_parametrized": true,
+    "affine_source_moment_vanishes": true,
+    "remaining_source_functional_equals_adjoint_pairing": true,
+    "compact_dirichlet_lapse_iff_remaining_functional_zero": true,
+    "compatibility_kernel_codimension_at_most_one": true,
+    "infinite_dimensional_compatible_configurations_in_every_interior_interval": true,
+    "compact_instantaneous_velocity_at_zero_initial_momentum": true,
+    "compact_bulk_consistency_through_dot_T_zero": true,
+    "zero_endpoint_jets_tangent_at_that_instant": true,
+    "two_local_residuals_characterize_automatic_compatibility": true,
+    "formal_Lstar_image_equivalence": true,
+    "local_gauge_equivalent_metric_representative_without_Fstar_integral": true
+  },
+  "open_claims": {
+    "residuals_evaluated": false,
+    "codimension_zero_or_one_decided": false,
+    "all_compact_constrained_data_compatible": false,
+    "new_compact_counterexample_constructed": false,
+    "compatibility_space_invariant": false,
+    "well_posed_evolution_established": false,
+    "common_generator_domain_established": false,
+    "nonlinear_stabilization_established": false,
+    "final_Dirac_classification_established": false,
+    "physical_DOF_count_established": false
+  },
+  "execution": {
+    "scientific_modules_imported": false,
+    "scientific_invocations": 0,
+    "new_numerical_or_symbolic_evaluation": false,
+    "manuscript_edited": false
+  },
+  "pre_file_review_references": [
+    "msg_3abc3b80",
+    "msg_910351ee",
+    "msg_4753326f"
+  ],
+  "review_status": "accepted by two independent exact-file mathematical reviews",
+  "final_review_references": [
+    "msg_01a7a983",
+    "msg_3269278e"
+  ]
+}
