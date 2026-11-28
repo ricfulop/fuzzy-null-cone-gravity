@@ -1,0 +1,36 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "controls",
+      "of": 3,
+      "unit": "batches"
+    },
+    {
+      "phase": "realfield",
+      "of": 16,
+      "unit": "block/family pairs"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "checker result"
+    }
+  ],
+  "brief": {
+    "question": "Do actual dense real fields obey the positive-sine phase identities pointwise for all potential/lapse density and radial-flux family pairs at m=2,r=3/2?",
+    "healthy": "Three control batches; 1036 independent per-column and 176 dense component identities; 336 individually guarded complex terms; 16 completed block-family partials with 64 exact real-channel identities, 64 imaginary-zero proofs, an actual nonzero imaginary-function sign control and 24/48/96 ladders; final result write then m2_realfield_phase_probe_passed=1.",
+    "noise": "Rational normalization can take tens of seconds. Inner SUBSTAGE events identify block, family, term and channel. A progress step counts a completed block-family partial only. An exactly nonzero imaginary density may integrate to zero; pointwise gates address this.",
+    "worth_a_flag": "Traceback, AssertionError, RegularityError, nonfinite values, wrong mode/labels/counts, failed exact sign identity, missing imaginary-function witness, endpoint/interior pole or resource termination. Do not label a partial phase check an angular snapshot.",
+    "from_parent": "The accepted m2 rational row passed 301 component and six scalar comparisons in153.088s. This child adds independently built dense real-field phase averages and pointwise sign checks; the parent runtime is not a forecast.",
+    "decided": "One local CPU process,300s wall,2GiB sampled RSS,15:00UTC approval deadline. Original metric-coefficient regulator. No slots,snapshot,half-root helper,radial/domain/operator or finite K/E/D conclusion."
+  },
+  "watch": {
+    "minGapS": 120,
+    "maxGapS": 180
+  }
+}

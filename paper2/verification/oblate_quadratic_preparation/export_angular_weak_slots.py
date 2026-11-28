@@ -47,12 +47,20 @@ COMPACT_PROFILE_PROBE_RESULT_NAME = "compact-profile-probe-checks.json"
 COMPACT_PROFILE_R2_PROBE_RESULT_NAME = "compact-profile-r2-probe-checks.json"
 M1_HALF_ROOT_ARITHMETIC_PROBE_RESULT_NAME = "m1-half-root-arithmetic-probe-checks.json"
 M2_RATIONAL_ARITHMETIC_PROBE_RESULT_NAME = "m2-rational-arithmetic-probe-checks.json"
+M2_REALFIELD_PHASE_PROBE_RESULT_NAME = "m2-realfield-phase-probe-checks.json"
 PROGRESS_NAME = "angular-weak-slot-progress.jsonl"
 CHECKPOINT_NAME = "angular-weak-slot-checkpoint.json"
 DENOMINATOR_CACHE: set[tuple[sp.Rational, ...]] = set()
 ARITHMETIC_PROBE_PAIRS = 12
 M1_HALF_ROOT_ARITHMETIC_PROBE_PAIRS = 10
 M2_RATIONAL_ARITHMETIC_PROBE_PAIRS = 6
+M2_REALFIELD_PHASE_BLOCKS = (
+    "potential_density",
+    "potential_radial_flux",
+    "lapse_density",
+    "lapse_radial_flux",
+)
+M2_REALFIELD_PHASE_STEPS = 16
 
 
 class RegularityError(ValueError):
@@ -1558,6 +1566,271 @@ def realfield_oracle(
     }
 
 
+def realfield_runtime_plan(pair_count: int = M2_REALFIELD_PHASE_STEPS) -> list[dict[str, Any]]:
+    return [
+        {"phase": "setup", "of": 1, "unit": "environment"},
+        {"phase": "controls", "of": CONTROL_BATCHES, "unit": "batches"},
+        {"phase": "realfield", "of": pair_count, "unit": "block/family pairs"},
+        {"phase": "export", "of": 1, "unit": "checker result"},
+    ]
+
+
+def normalized_scalar_parts(
+    value: sp.Expr,
+    x: sp.Symbol,
+    cache: dict[str, sp.Expr],
+) -> tuple[sp.Expr, sp.Expr]:
+    expanded = sp.expand(value)
+    raw_real = expanded.coeff(sp.I, 0)
+    raw_imag = expanded.coeff(sp.I, 1)
+    residual = sp.expand(expanded - raw_real - sp.I * raw_imag)
+    if residual != 0:
+        raise RegularityError(f"nonlinear I residual after split: {residual}")
+    real = clean_expr(raw_real, x, cache)
+    imag = clean_expr(raw_imag, x, cache)
+    return real, imag
+
+
+def integrate_normalized_parts(
+    evaluator: FixedChartEvaluator,
+    real: sp.Expr,
+    imag: sp.Expr,
+    order: int,
+) -> complex:
+    return complex(evaluator.integrate(real, order).real, evaluator.integrate(imag, order).real)
+
+
+def ladder_for_normalized_parts(
+    evaluator: FixedChartEvaluator,
+    real: sp.Expr,
+    imag: sp.Expr,
+) -> tuple[dict[str, Any], float]:
+    orders = {
+        order: integrate_normalized_parts(evaluator, real, imag, order)
+        for order in QUADRATURE_ORDERS
+    }
+    err24_48 = abs(orders[48] - orders[24])
+    err48_96 = abs(orders[96] - orders[48])
+    scale = max(1.0, abs(orders[48]), abs(orders[96]))
+    scaled = err48_96 / scale
+    if scaled > REFINEMENT_RTOL:
+        raise AssertionError(f"realfield quadrature refinement failed: {scaled}")
+    return {
+        "values": {str(order): cscalar(orders[order]) for order in QUADRATURE_ORDERS},
+        "max_abs_24_48": float(err24_48),
+        "max_abs_48_96": float(err48_96),
+        "max_scaled_48_96": float(scaled),
+    }, float(scaled)
+
+
+def rectangular_expected(
+    real: sp.Expr,
+    imag: sp.Expr,
+    left_component: int,
+    right_component: int,
+) -> tuple[str, sp.Expr]:
+    if left_component == right_component:
+        return "real", real
+    if left_component == 0 and right_component == 1:
+        return "imag", imag
+    return "minus_imag", -imag
+
+
+def sum_complex_pair_terms(
+    values: list[sp.Expr],
+    x: sp.Symbol,
+    block: str,
+    lf: int,
+    rf: int,
+) -> tuple[sp.Expr, sp.Expr, dict[str, Any]]:
+    tick = substage(
+        "complex_pair_normalize",
+        "start",
+        None,
+        block=block,
+        lf=lf,
+        rf=rf,
+        terms=len(values),
+    )
+    term_cache: dict[str, sp.Expr] = {}
+    real_parts = []
+    imag_parts = []
+    for term_index, value in enumerate(values):
+        term_tick = substage(
+            "complex_pair_term_normalize",
+            "start",
+            None,
+            block=block,
+            lf=lf,
+            rf=rf,
+            term_index=term_index,
+        )
+        real, imag = normalized_scalar_parts(value, x, term_cache)
+        real_parts.append(real)
+        imag_parts.append(imag)
+        substage(
+            "complex_pair_term_normalize",
+            "done",
+            term_tick,
+            block=block,
+            lf=lf,
+            rf=rf,
+            term_index=term_index,
+        )
+
+    sum_cache: dict[str, sp.Expr] = {}
+    real_sum = clean_expr(sum(real_parts, sp.S.Zero), x, sum_cache)
+    imag_sum = clean_expr(sum(imag_parts, sp.S.Zero), x, sum_cache)
+    elapsed = now() - tick
+    substage(
+        "complex_pair_normalize",
+        "done",
+        tick,
+        block=block,
+        lf=lf,
+        rf=rf,
+        terms=len(values),
+        elapsed_seconds=elapsed,
+    )
+    return real_sum, imag_sum, {
+        "guarded_terms": len(values),
+        "elapsed_seconds": elapsed,
+    }
+
+
+def potential_pair_terms(
+    left_jets: list[dict[str, Any]],
+    right_jets: list[dict[str, Any]],
+    fixed_data: dict[str, Any],
+    density: Callable[[dict[str, Any], dict[str, Any], dict[str, Any]], sp.Expr],
+) -> list[sp.Expr]:
+    return [density(left, right, fixed_data) for left in left_jets for right in right_jets]
+
+
+def lapse_pair_terms(
+    lapse_profiles: list[tuple[sp.Expr, sp.Expr]],
+    right_jets: list[dict[str, Any]],
+    fixed_data: dict[str, Any],
+    density: Callable[..., sp.Expr],
+    block: str,
+) -> list[sp.Expr]:
+    values = []
+    for scalar, scalar_r in lapse_profiles:
+        for right in right_jets:
+            if block == "lapse_density":
+                values.append(density(scalar, scalar_r, right, fixed_data))
+            else:
+                values.append(density(scalar, right, fixed_data))
+    return values
+
+
+def real_phase_average_density(
+    block: str,
+    fixed_data: dict[str, Any],
+    left_spatial: dict[str, Any],
+    right_spatial: dict[str, Any],
+    left_lapse: tuple[sp.Expr, sp.Expr],
+    left_component: int,
+    right_component: int,
+) -> sp.Expr:
+    phases = [sp.I ** k for k in range(4)]
+    averaged = sp.S.Zero
+    for phase in phases:
+        right = realify_jet(right_spatial, phase, right_component)
+        if block == "potential_density":
+            value = weak.potential_density(
+                realify_jet(left_spatial, phase, left_component),
+                right,
+                fixed_data,
+            )
+        elif block == "potential_radial_flux":
+            value = weak.potential_boundary_flux(
+                realify_jet(left_spatial, phase, left_component),
+                right,
+                fixed_data,
+            )
+        elif block == "lapse_density":
+            scalar, scalar_r = left_lapse
+            value = lapse_density_for_gradient(
+                realify_lapse_gradient(scalar, scalar_r, fixed_data, phase, left_component),
+                right,
+                fixed_data,
+            )
+        elif block == "lapse_radial_flux":
+            scalar, _ = left_lapse
+            value = lapse_flux_for_scalar(
+                realify_phased_expr(scalar, phase, left_component),
+                right,
+                fixed_data,
+            )
+        else:
+            raise ValueError(f"unsupported realfield block: {block}")
+        averaged += value / len(phases)
+    return averaged
+
+
+def compact_dense_spatial_jets(
+    families: list[tuple[dict[str, Any], list[complex], list[complex]]],
+    x: sp.Symbol,
+    side: str,
+) -> tuple[list[tuple[dict[str, Any], list[complex], list[complex]]], dict[str, Any]]:
+    tick = substage("compact_dense_spatial", "start", None, side=side)
+    cache: dict[str, sp.Expr] = {}
+    compacted = []
+    equality_checks = 0
+    for family, (jet, values, derivatives) in enumerate(families):
+        family_tick = substage("compact_dense_spatial", "start", None, side=side, family=family)
+        compacted_jet = compact_jet(jet, x)
+        equality_checks += assert_compacted_jet_equal(jet, compacted_jet, x, cache)
+        assert_jet_shape(compacted_jet, f"{side}_dense[{family}]")
+        compacted.append((compacted_jet, values, derivatives))
+        substage("compact_dense_spatial", "done", family_tick, side=side, family=family)
+    elapsed = now() - tick
+    substage(
+        "compact_dense_spatial",
+        "done",
+        tick,
+        side=side,
+        equality_checks=equality_checks,
+        families=len(families),
+        elapsed_seconds=elapsed,
+    )
+    return compacted, {
+        "families": len(families),
+        "equality_checks": equality_checks,
+        "elapsed_seconds": elapsed,
+    }
+
+
+def compact_dense_lapse_profiles(
+    families: list[tuple[sp.Expr, sp.Expr, list[complex], list[complex]]],
+    x: sp.Symbol,
+) -> tuple[list[tuple[sp.Expr, sp.Expr, list[complex], list[complex]]], dict[str, Any]]:
+    tick = substage("compact_dense_lapse", "start", None)
+    cache: dict[str, sp.Expr] = {}
+    compacted = []
+    equality_checks = 0
+    for family, (scalar, scalar_r, values, derivatives) in enumerate(families):
+        family_tick = substage("compact_dense_lapse", "start", None, family=family)
+        (compact_profile,), checks = compact_lapse_profiles([(scalar, scalar_r)], x, cache)
+        equality_checks += checks
+        compacted.append((*compact_profile, values, derivatives))
+        substage("compact_dense_lapse", "done", family_tick, family=family)
+    elapsed = now() - tick
+    substage(
+        "compact_dense_lapse",
+        "done",
+        tick,
+        equality_checks=equality_checks,
+        families=len(families),
+        elapsed_seconds=elapsed,
+    )
+    return compacted, {
+        "families": len(families),
+        "equality_checks": equality_checks,
+        "elapsed_seconds": elapsed,
+    }
+
 def evaluate_case(
     m: int,
     r_value: sp.Rational,
@@ -2859,6 +3132,523 @@ def verify_m2_rational_arithmetic_probe(output_dir: Path | None) -> dict[str, An
     return result
 
 
+def verify_m2_realfield_phase_probe(output_dir: Path | None) -> dict[str, Any]:
+    started = now()
+    if output_dir is not None:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        (output_dir / PROGRESS_NAME).write_text("")
+
+    write_progress(output_dir, {
+        "phase": "setup",
+        "step": 1,
+        "of": 1,
+        "unit": "environment",
+        "plan": realfield_runtime_plan(M2_REALFIELD_PHASE_STEPS),
+        "mode": "m2-realfield-phase-probe",
+    })
+    write_progress(output_dir, {
+        "phase": "controls",
+        "step": 0,
+        "of": CONTROL_BATCHES,
+        "unit": "batches",
+        "m": {"completed_control_batches": 0},
+    })
+    controls: dict[str, Any] = {}
+    control_steps: tuple[tuple[str, Callable[[], dict[str, Any]]], ...] = (
+        ("legendre_norms", lambda: verify_legendre_norms(True, False, True)),
+        ("round_weak_anchor", verify_manual_round_anchor),
+        ("manufactured_realification", verify_realification_controls),
+    )
+    for index, (name, control) in enumerate(control_steps, start=1):
+        tick = substage(name, "start")
+        controls[name] = control()
+        substage(name, "done", tick)
+        write_checkpoint(output_dir, started, f"control_{name}", controls[name])
+        write_progress(output_dir, {
+            "phase": "controls",
+            "step": index,
+            "of": CONTROL_BATCHES,
+            "unit": "batches",
+            "m": {"completed_control_batches": index},
+        })
+
+    m = 2
+    r_value = sp.Rational(3, 2)
+    write_progress(output_dir, {
+        "phase": "realfield",
+        "step": 0,
+        "of": M2_REALFIELD_PHASE_STEPS,
+        "unit": "block/family pairs",
+        "m": {
+            "completed_realfield_family_pairs": 0,
+            "pointwise_identity_count": 0,
+            "max_scaled_refinement_error": 0.0,
+        },
+    })
+
+    data = kinematics.sector(L_CUTOFF, m)
+    expected_spatial_labels = [
+        ("lambda", 2, 2),
+        ("X", 2, 2),
+        ("V_polar", 2, 2),
+        ("V_axial", 2, 2),
+        ("C_polar", 2, 2),
+        ("C_axial", 2, 2),
+    ]
+    if data["spatial_labels"] != expected_spatial_labels:
+        raise AssertionError(f"m=2 spatial label sequence changed: {data['spatial_labels']}")
+    if len(data["spatial_labels"]) != 6 or len(data["spatial_tangents"]) != 6:
+        raise AssertionError("m=2 realfield probe expected six spatial labels/tangents")
+    if data["lapse_labels"] != [("a", 2, 2)]:
+        raise AssertionError(f"m=2 lapse labels changed: {data['lapse_labels']}")
+
+    x = data["x"]
+    substitutions = {data["r"]: r_value, data["epsilon"]: EPSILON_VALUE}
+    fixed_data = fixed_metric_data(data, substitutions)
+    evaluator = FixedChartEvaluator(x, {})
+    gamma = weak.connection(data)
+    nq = len(data["spatial_labels"])
+    na = len(data["lapse_labels"])
+    if nq != 6 or na != 1:
+        raise AssertionError(f"m=2 realfield probe expected nq=6, na=1; got {nq}, {na}")
+    left_coeffs = [sp.Rational(i + 1, 13) for i in range(nq)]
+    right_coeffs = [sp.Rational(2 * i + 3, 17) for i in range(nq)]
+    lapse_coeffs = [sp.Rational(3 * i + 1, 19) for i in range(na)]
+    profile_spans = profile_span_determinants(data, substitutions)
+
+    build_tick = substage("build_per_column_profiles", "start", None, m=m)
+    left_families = [
+        fixed_profile_spatial_jets(data, left_coeffs, "left", family, gamma, substitutions)
+        for family in range(2)
+    ]
+    right_families = [
+        fixed_profile_spatial_jets(data, right_coeffs, "right", family, gamma, substitutions)
+        for family in range(2)
+    ]
+    lapse_families = [
+        fixed_profile_lapse_profiles(data, lapse_coeffs, family, substitutions)
+        for family in range(2)
+    ]
+    substage("build_per_column_profiles", "done", build_tick, m=m)
+
+    build_tick = substage("build_dense_profiles", "start", None, m=m)
+    dense_left_families = [
+        fixed_dense_spatial_jet(data, left_coeffs, "left", family, gamma, substitutions)
+        for family in range(2)
+    ]
+    dense_right_families = [
+        fixed_dense_spatial_jet(data, right_coeffs, "right", family, gamma, substitutions)
+        for family in range(2)
+    ]
+    dense_lapse_families = [
+        fixed_dense_lapse_profile(data, lapse_coeffs, family, substitutions)
+        for family in range(2)
+    ]
+    substage("build_dense_profiles", "done", build_tick, m=m)
+
+    left_families, left_compaction = compact_profile_spatial_families(
+        left_families, x, "left"
+    )
+    right_families, right_compaction = compact_profile_spatial_families(
+        right_families, x, "right"
+    )
+    lapse_families, lapse_compaction = compact_profile_lapse_families(
+        lapse_families, x
+    )
+    dense_left_families, dense_left_compaction = compact_dense_spatial_jets(
+        dense_left_families, x, "left"
+    )
+    dense_right_families, dense_right_compaction = compact_dense_spatial_jets(
+        dense_right_families, x, "right"
+    )
+    dense_lapse_families, dense_lapse_compaction = compact_dense_lapse_profiles(
+        dense_lapse_families, x
+    )
+    per_column_equality_checks = (
+        left_compaction["equality_checks"]
+        + right_compaction["equality_checks"]
+        + lapse_compaction["equality_checks"]
+    )
+    dense_equality_checks = (
+        dense_left_compaction["equality_checks"]
+        + dense_right_compaction["equality_checks"]
+        + dense_lapse_compaction["equality_checks"]
+    )
+    if per_column_equality_checks != 1036:
+        raise AssertionError(
+            f"m=2 expected 1036 per-column equality checks, got {per_column_equality_checks}"
+        )
+    if dense_equality_checks != 176:
+        raise AssertionError(
+            f"m=2 expected 176 dense equality checks, got {dense_equality_checks}"
+        )
+
+    block_specs: tuple[
+        tuple[str, str, Callable[..., sp.Expr], list[Any], list[Any]],
+        ...
+    ] = (
+        (
+            "potential_density",
+            "spatial",
+            weak.potential_density,
+            left_families,
+            right_families,
+        ),
+        (
+            "potential_radial_flux",
+            "spatial",
+            weak.potential_boundary_flux,
+            left_families,
+            right_families,
+        ),
+        (
+            "lapse_density",
+            "lapse",
+            lapse_density_for_scalar,
+            lapse_families,
+            right_families,
+        ),
+        (
+            "lapse_radial_flux",
+            "lapse",
+            lapse_flux_for_scalar,
+            lapse_families,
+            right_families,
+        ),
+    )
+
+    completed = 0
+    max_scaled = 0.0
+    guarded_complex_terms = 0
+    pointwise_identities = 0
+    exact_zero_imaginary_checks = 0
+    imaginary_witness: dict[str, Any] | None = None
+    wrong_sign_rejected = False
+    block_results = []
+    complex_matrices: dict[str, np.ndarray] = {
+        block: np.zeros((2, 2), dtype=np.complex128)
+        for block in M2_REALFIELD_PHASE_BLOCKS
+    }
+    real_matrices: dict[str, np.ndarray] = {
+        block: np.zeros((4, 4), dtype=np.complex128)
+        for block in M2_REALFIELD_PHASE_BLOCKS
+    }
+
+    for block, kind, density, left_source, right_source in block_specs:
+        for lf in range(2):
+            for rf in range(2):
+                pair_tick = substage(
+                    "realfield_block_family",
+                    "start",
+                    None,
+                    block=block,
+                    lf=lf,
+                    rf=rf,
+                )
+                if kind == "spatial":
+                    left_jets = left_source[lf][0]
+                    right_jets = right_source[rf][0]
+                    terms = potential_pair_terms(left_jets, right_jets, fixed_data, density)
+                    dense_left = dense_left_families[lf][0]
+                    dense_right = dense_right_families[rf][0]
+                    dense_lapse = (sp.S.Zero, sp.S.Zero)
+                else:
+                    lapse_profiles = left_source[lf][0]
+                    right_jets = right_source[rf][0]
+                    terms = lapse_pair_terms(
+                        lapse_profiles, right_jets, fixed_data, density, block
+                    )
+                    dense_left = {}
+                    dense_right = dense_right_families[rf][0]
+                    dense_lapse = dense_lapse_families[lf][:2]
+
+                complex_real, complex_imag, normalize_payload = sum_complex_pair_terms(
+                    terms, x, block, lf, rf
+                )
+                guarded_complex_terms += normalize_payload["guarded_terms"]
+                complex_ladder, complex_scaled = ladder_for_normalized_parts(
+                    evaluator, complex_real, complex_imag
+                )
+                complex_value = complex(*complex_ladder["values"]["96"])
+                complex_matrices[block][lf, rf] = complex_value
+                max_scaled = max(max_scaled, complex_scaled)
+
+                real_entries: dict[str, Any] = {}
+                real_numeric = np.zeros((2, 2), dtype=np.complex128)
+                for left_component in range(2):
+                    for right_component in range(2):
+                        channel_tick = substage(
+                            "realfield_channel",
+                            "start",
+                            None,
+                            block=block,
+                            lf=lf,
+                            rf=rf,
+                            left_component=left_component,
+                            right_component=right_component,
+                        )
+                        averaged_density = real_phase_average_density(
+                            block,
+                            fixed_data,
+                            dense_left,
+                            dense_right,
+                            dense_lapse,
+                            left_component,
+                            right_component,
+                        )
+                        normalization_tick = substage(
+                            "realfield_channel_normalize", "start", None,
+                            block=block, lf=lf, rf=rf,
+                            left_component=left_component,
+                            right_component=right_component,
+                        )
+                        real_cache: dict[str, sp.Expr] = {}
+                        real_part, imag_part = normalized_scalar_parts(
+                            averaged_density, x, real_cache
+                        )
+                        substage(
+                            "realfield_channel_normalize", "done", normalization_tick,
+                            block=block, lf=lf, rf=rf,
+                            left_component=left_component,
+                            right_component=right_component,
+                        )
+                        exact_qq_cross_product_identity(imag_part, sp.S.Zero, x)
+                        exact_zero_imaginary_checks += 1
+
+                        expected_name, expected = rectangular_expected(
+                            complex_real,
+                            complex_imag,
+                            left_component,
+                            right_component,
+                        )
+                        identity = exact_qq_cross_product_identity(
+                            real_part, expected, x
+                        )
+                        pointwise_identities += 1
+                        if imaginary_witness is None and expected_name != "real" and expected != 0:
+                            imaginary_witness = {
+                                "block": block,
+                                "lf": lf,
+                                "rf": rf,
+                                "left_component": left_component,
+                                "right_component": right_component,
+                                "expected": expected_name,
+                                "witness": str(expected),
+                            }
+                            try:
+                                exact_qq_cross_product_identity(real_part, -expected, x)
+                            except AssertionError:
+                                wrong_sign_rejected = True
+                            else:
+                                raise AssertionError(
+                                    "m=2 realfield wrong-sign control did not fail"
+                                )
+
+                        real_ladder, real_scaled = ladder_for_normalized_parts(
+                            evaluator, real_part, imag_part
+                        )
+                        real_value = complex(*real_ladder["values"]["96"])
+                        real_numeric[left_component, right_component] = real_value
+                        max_scaled = max(max_scaled, real_scaled)
+                        key = f"{left_component}{right_component}"
+                        real_entries[key] = {
+                            "expected": expected_name,
+                            "identity": identity,
+                            "imaginary_part_zero": True,
+                            "quadrature": real_ladder,
+                            "max_scaled_refinement_error": real_scaled,
+                        }
+                        substage(
+                            "realfield_channel",
+                            "done",
+                            channel_tick,
+                            block=block,
+                            lf=lf,
+                            rf=rf,
+                            left_component=left_component,
+                            right_component=right_component,
+                        )
+
+                target = np.array(
+                    [
+                        [complex_value.real, complex_value.imag],
+                        [-complex_value.imag, complex_value.real],
+                    ],
+                    dtype=np.complex128,
+                )
+                numeric_errors = [
+                    assert_close(
+                        real_numeric[left_component, right_component],
+                        target[left_component, right_component],
+                        (
+                            f"m2 realfield {block} lf={lf} rf={rf} "
+                            f"{left_component}{right_component}"
+                        ),
+                    )
+                    for left_component in range(2)
+                    for right_component in range(2)
+                ]
+                for left_component in range(2):
+                    for right_component in range(2):
+                        real_matrices[block][
+                            left_component * 2 + lf,
+                            right_component * 2 + rf,
+                        ] = real_numeric[left_component, right_component]
+                pair_result = {
+                    "mode": "m2-realfield-phase-probe",
+                    "m": m,
+                    "r": str(r_value),
+                    "epsilon": str(EPSILON_VALUE),
+                    "block": block,
+                    "lf": lf,
+                    "rf": rf,
+                    "diagnostic_only": True,
+                    "angular_snapshot": False,
+                    "raw_slot_export_performed": False,
+                    "snapshot_file_written": False,
+                    "phase_count": 4,
+                    "equivalent_uniform_phi_nodes": 4 * m,
+                    "complex_guarded_terms": normalize_payload["guarded_terms"],
+                    "complex_normalization": normalize_payload,
+                    "complex_quadrature": complex_ladder,
+                    "complex_value_order96": cscalar(complex_value),
+                    "real_entries": real_entries,
+                    "pointwise_identity_count": 4,
+                    "real_channel_imaginary_zero_checks": 4,
+                    "per_column_equality_checks": per_column_equality_checks,
+                    "dense_equality_checks": dense_equality_checks,
+                    "imaginary_function_witness_seen_so_far": imaginary_witness,
+                    "wrong_sign_rejected_so_far": wrong_sign_rejected,
+                    "max_numeric_scaled_error": max(numeric_errors),
+                    "elapsed_seconds": now() - pair_tick,
+                }
+                block_results.append(pair_result)
+                completed += 1
+                if output_dir is not None:
+                    safe_write_json(
+                        output_dir / (
+                            f"m2-realfield-{block}-lf{lf}-rf{rf}.json"
+                        ),
+                        pair_result,
+                    )
+                    write_checkpoint(
+                        output_dir,
+                        started,
+                        f"m2_realfield_{block}_{lf}_{rf}",
+                        pair_result,
+                    )
+                    write_progress(output_dir, {
+                        "phase": "realfield",
+                        "step": completed,
+                        "of": M2_REALFIELD_PHASE_STEPS,
+                        "unit": "block/family pairs",
+                        "m": {
+                            "completed_realfield_family_pairs": completed,
+                            "pointwise_identity_count": pointwise_identities,
+                            "max_scaled_refinement_error": max_scaled,
+                        },
+                    })
+                substage(
+                    "realfield_block_family",
+                    "done",
+                    pair_tick,
+                    block=block,
+                    lf=lf,
+                    rf=rf,
+                    completed=completed,
+                )
+
+    if completed != M2_REALFIELD_PHASE_STEPS:
+        raise AssertionError(f"expected 16 completed block/family pairs, got {completed}")
+    if guarded_complex_terms != 336:
+        raise AssertionError(f"expected 336 guarded complex terms, got {guarded_complex_terms}")
+    if pointwise_identities != 64:
+        raise AssertionError(f"expected 64 pointwise identities, got {pointwise_identities}")
+    if exact_zero_imaginary_checks != 64:
+        raise AssertionError(
+            f"expected 64 real-channel imaginary zero checks, got {exact_zero_imaginary_checks}"
+        )
+    if not wrong_sign_rejected or imaginary_witness is None:
+        raise AssertionError("m=2 realfield did not reject a nonzero imaginary wrong sign")
+
+    matrix_errors = {}
+    for block in M2_REALFIELD_PHASE_BLOCKS:
+        target = realify_rectangular(complex_matrices[block], m)
+        matrix_errors[block] = float(np.max(np.abs(real_matrices[block] - target)))
+        if matrix_errors[block] > 1e-9:
+            raise AssertionError(f"m2 realfield matrix mismatch {block}: {matrix_errors}")
+
+    result = {
+        "status": "passed",
+        "mode": "m2-realfield-phase-probe",
+        "scope": "m=2 pointwise positive-sine real-field phase diagnostic",
+        "diagnostic_only": True,
+        "row_arithmetic_comparison_only": False,
+        "angular_snapshot": False,
+        "raw_slot_export_performed": False,
+        "full_slots_built": False,
+        "snapshot_file_written": False,
+        "six_snapshot_export_performed": False,
+        "production_path_compaction": False,
+        "production_compaction_integrated": False,
+        "actual_realfield_oracle_performed": True,
+        "m_values": [m],
+        "r_values": [str(r_value)],
+        "m": m,
+        "r": str(r_value),
+        "epsilon": str(EPSILON_VALUE),
+        "nq": nq,
+        "na": na,
+        "blocks": list(M2_REALFIELD_PHASE_BLOCKS),
+        "phase_count": 4,
+        "equivalent_uniform_phi_nodes": 4 * m,
+        "realfield_pairs": M2_REALFIELD_PHASE_STEPS,
+        "guarded_complex_terms": guarded_complex_terms,
+        "complex_ladders": M2_REALFIELD_PHASE_STEPS,
+        "real_ladders": 64,
+        "pointwise_cross_product_identities": pointwise_identities,
+        "real_channel_imaginary_zero_checks": exact_zero_imaginary_checks,
+        "per_column_equality_checks": per_column_equality_checks,
+        "dense_equality_checks": dense_equality_checks,
+        "total_equality_checks": per_column_equality_checks + dense_equality_checks,
+        "component_compaction": "QQ(I)(x)",
+        "half_root_component_helper_used": False,
+        "m_gt_0_radical_compaction": False,
+        "final_scalar_regularity_guard": "existing FixedChartEvaluator/clean_expr path",
+        "imaginary_function_witness": imaginary_witness,
+        "wrong_sign_rejected": wrong_sign_rejected,
+        "max_scaled_refinement_error": max_scaled,
+        "matrix_max_abs_errors": matrix_errors,
+        "profile_span_determinants": profile_spans,
+        "controls": controls,
+        "block_family_results": block_results,
+        "source_sha256": source_sha256(),
+        "python": platform.python_version(),
+        "dependencies": {"numpy": np.__version__, "sympy": sp.__version__},
+        "elapsed_seconds": now() - started,
+    }
+    if output_dir is not None:
+        write_progress(output_dir, {
+            "phase": "export",
+            "step": 0,
+            "of": 1,
+            "unit": "checker result",
+        })
+        safe_write_json(output_dir / M2_REALFIELD_PHASE_PROBE_RESULT_NAME, result)
+        write_progress(output_dir, {
+            "phase": "export",
+            "step": 1,
+            "of": 1,
+            "unit": "checker result",
+            "m": {
+                "m2_realfield_phase_probe_passed": 1,
+                "elapsed_seconds": now() - started,
+            },
+        })
+    print("PASS m2-realfield-phase-probe", flush=True)
+    return result
+
+
 def mode_cases(mode: str) -> list[tuple[int, sp.Rational]]:
     if mode == "full":
         return [(m, r_value) for m in M_VALUES for r_value in R_VALUES]
@@ -3098,6 +3888,7 @@ def parse_args() -> argparse.Namespace:
             "compact-profile-r2-probe",
             "m1-half-root-arithmetic-probe",
             "m2-rational-arithmetic-probe",
+            "m2-realfield-phase-probe",
         ),
         default="full",
     )
@@ -3112,6 +3903,8 @@ def main() -> None:
         verify_m1_half_root_arithmetic_probe(args.output_dir)
     elif args.mode == "m2-rational-arithmetic-probe":
         verify_m2_rational_arithmetic_probe(args.output_dir)
+    elif args.mode == "m2-realfield-phase-probe":
+        verify_m2_realfield_phase_probe(args.output_dir)
     else:
         verify_export(args.output_dir, args.mode)
 

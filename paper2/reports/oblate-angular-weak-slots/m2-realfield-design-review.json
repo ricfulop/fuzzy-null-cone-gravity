@@ -1,0 +1,61 @@
+{
+  "status": "independent_source_review_go",
+  "scientific_execution_performed": false,
+  "author_freeze_ref": "msg_b2301e26",
+  "independent_design_review_ref": "msg_3ded7bd6",
+  "independent_root_wrapper_review_ref": "msg_c151751e",
+  "independent_final_source_review_ref": "msg_8cc26aee",
+  "parent_raw_result_review_ref": "msg_a188583b",
+  "parent_archive_review_ref": "msg_105188ad",
+  "source_sha256": {
+    "export_angular_weak_slots.py": "f9a97a3a296ae0b557ab97ef00c62e354c77a8505ae466a5352e1232cf69f527",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "27ff2f950166aaa27595d3b74c0e5c38c0331eae88952ca69964ec080c0deb50",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b",
+    "test_weak_supervisor.py": "43865db06b2b93852343b1bafd561e8e7db7b065336a54bfb30780a100500f6d"
+  },
+  "fixed_scope": {
+    "L": 2,
+    "m": 2,
+    "r": "3/2",
+    "epsilon": "1/4",
+    "spatial_labels": 6,
+    "lapse_labels": 1,
+    "profile_families_per_side": 2,
+    "blocks": [
+      "potential_density",
+      "potential_radial_flux",
+      "lapse_density",
+      "lapse_radial_flux"
+    ],
+    "per_column_component_equalities": 1036,
+    "dense_component_equalities": 176,
+    "total_component_equalities": 1212,
+    "guarded_complex_terms": 336,
+    "complex_ladders": 16,
+    "real_ladders": 64,
+    "real_channel_pointwise_identities": 64,
+    "real_channel_imaginary_zero_checks": 64
+  },
+  "preserved": [
+    "independent actual-profile per-column and dense-before-differentiation construction",
+    "component compaction only after differentiation and exact fixed substitution",
+    "strict QQ[x] final scalar denominator root guards before exact pointwise comparison",
+    "all24/48/96 ladders,2e-10 scaled gates and1e-9 matrix gate",
+    "exact actual imaginary-function wrong-sign rejection",
+    "all pre-existing scientific helper and mode ASTs unchanged",
+    "physics and half-root helper bytes unchanged",
+    "300s wall / sampled2GiB /15UTC approval deadline"
+  ],
+  "not_performed": [
+    "scientific execution",
+    "raw angular slot export",
+    "angular snapshot",
+    "six-case export",
+    "radial projection or domain selection",
+    "finite K/E/D or rank/spectrum",
+    "nonlinear consistency"
+  ]
+}

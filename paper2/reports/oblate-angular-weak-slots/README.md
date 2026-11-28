@@ -10,6 +10,8 @@ The [first attempt](first-attempt/README.md) preserves run `b092637e-9aa2-406e-8
 
 The [first m=1 half-root arithmetic attempt](m1-half-root-first-attempt/README.md) passed all 473 component identities and nine of ten scalar pairs before its 300-second wall limit. The [reviewed exporter repair](m1-normalform-identity-repair.md) compares independently guarded rational density forms exactly, retaining both calculation paths and all limits. Its [fresh retry passed](m1-half-root-pass/README.md): 473 component identities, ten raw/compact scalar comparisons with exact real/imaginary cross-products, and all 24/48/96 refinement gates. The first nine saved numerical ladders and exact witnesses reproduce the failed attempt. This accepts only the fixed C_polar_2_1 row at m=1,r=3/2; no m=1 snapshot or actual real-field oracle was computed. The historical source preparation and failed attempt remain unchanged. The [m=2 rational row probe also passed](m2-rational-pass/README.md): all six scalar pairs and 301 component identities, with maximum scaled refinement 3.2652573269196476e-14. The [historical source preparation](m2-rational-preparation.md) is retained. Neither row probe computes an angular snapshot or actual real-field phase average.
 
+The next [m=2 real-field phase preparation](m2-realfield-preparation.md) is unrun. It compares independent per-column complex sums and dense actual real fields at m=2,r=3/2, with exact pointwise positive-sine identities before real-channel quadrature. The pointwise check retains imaginary-function sign information even when the angular integral vanishes. This probe exports no angular slot matrices.
+
 ## Fixed scientific scope
 
 - Cutoff `L=2`; all retained labels in complex sectors `m=0,1,2`.
