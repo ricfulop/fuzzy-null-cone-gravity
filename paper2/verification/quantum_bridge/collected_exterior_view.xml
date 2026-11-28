@@ -1,0 +1,10 @@
+<signal name="collected_assessment_complete" label="Bound assessment" labels='{"0":"incomplete","1":"complete"}' better="higher" />
+<signal name="collected_all_moments_feasible" label="Conditional common schedule" labels='{"0":"not established","1":"budget fits; arithmetic pending"}' better="higher" />
+<signal name="collected_moment_budgets_completed" label="Mode/moment budgets completed" as="compact" better="higher" />
+<signal name="collected_required_completed" label="Required checks completed" as="compact" better="higher" />
+<signal name="collected_required_failed" label="Required failures" as="compact" better="lower" />
+<view headline="collected_assessment_complete collected_moment_budgets_completed">
+  <stats of="collected_assessment_complete collected_all_moments_feasible collected_required_completed collected_required_failed" />
+  <chart y="collected_moment_budgets_completed" phase="enclosure_feasibility" ghost="false" />
+  <text>Exact collected exterior and conditional error budgets only. No new source-point or inverse evaluations. A feasible schedule still requires actual arithmetic verification; no corrected u3/W2 or mixed H6 result is claimed.</text>
+</view>
