@@ -1,0 +1,138 @@
+{
+  "status": "accepted_single_m2_r3_2_angular_snapshot_pass",
+  "run_id": "ec785ffe-7794-4501-a558-2e3dbae6a05a",
+  "source_commit": "ee640a8711ef20ac7a30facd27416b4e6a1fd7a8",
+  "mode": "m2-single-snapshot-probe",
+  "independent_result_review_ref": "msg_d537c567",
+  "author_interpretation_ref": "msg_475cf60c",
+  "source_review_ref": "msg_7faf22d9",
+  "preparation_review_ref": "msg_5e579dad",
+  "child_return_code": 0,
+  "stop_reason": null,
+  "controls_completed": 3,
+  "slot_families_completed": 4,
+  "slot_matrices_completed": 16,
+  "raw_slot_entry_count": 336,
+  "synthetic_slot_component_equalities": 516,
+  "phase_per_column_component_equalities": 1036,
+  "phase_dense_component_equalities": 176,
+  "phase_component_equalities": 1212,
+  "total_component_equalities": 1728,
+  "realfield_family_pairs": 16,
+  "guarded_complex_profile_terms": 336,
+  "complex_ladders": 16,
+  "real_ladders": 64,
+  "pointwise_realfield_identities": 64,
+  "real_channel_imaginary_zero_checks": 64,
+  "wrong_sign_rejected": true,
+  "reconstruction_checks": 16,
+  "completed_snapshots": 1,
+  "case_elapsed_seconds": 144.38072033389471,
+  "result_construction_elapsed_seconds": 144.3896234589629,
+  "checker_export_elapsed_seconds": 144.39835187490098,
+  "supervisor_elapsed_seconds": 145.65452675009146,
+  "phase_core_elapsed_seconds": 112.14630516711622,
+  "peak_sampled_group_rss_bytes": 229801984,
+  "peak_sampled_group_rss_mib": 219.15625,
+  "peak_resource_sample": {
+    "elapsed_seconds": 145.32031408394687,
+    "rss_bytes": 229801984,
+    "members": [
+      {
+        "pid": 86119,
+        "rss_bytes": 30703616
+      },
+      {
+        "pid": 86122,
+        "rss_bytes": 199098368
+      }
+    ]
+  },
+  "resource_sample_count": 492,
+  "final_cleanup_empty": true,
+  "independent_process_table_group_empty": true,
+  "max_scaled_refinement_error": 1.3830901868516384e-14,
+  "max_scaled_reconstruction_error": 3.516264533028271e-16,
+  "reconstruction_by_block": {
+    "lapse_density": {
+      "combinations": 4,
+      "max_scaled_error": 3.235741831592655e-16
+    },
+    "lapse_radial_flux": {
+      "combinations": 4,
+      "max_scaled_error": 3.516264533028271e-16
+    },
+    "potential_density": {
+      "combinations": 4,
+      "max_scaled_error": 1.651239557295195e-16
+    },
+    "potential_radial_flux": {
+      "combinations": 4,
+      "max_scaled_error": 1.9918356829408996e-16
+    }
+  },
+  "potential_hermiticity": {
+    "B00_minus_B00_dagger": 0.0,
+    "B01_minus_B10_dagger": 0.0,
+    "B11_minus_B11_dagger": 0.0
+  },
+  "structural_zero_flux_slots": {
+    "lapse_radial": {
+      "10": 0.0,
+      "11": 0.0
+    },
+    "potential_radial": {
+      "10": 0.0,
+      "11": 0.0
+    }
+  },
+  "phase_matrix_max_abs_errors": {
+    "lapse_density": 0.0,
+    "lapse_radial_flux": 0.0,
+    "potential_density": 0.0,
+    "potential_radial_flux": 0.0
+  },
+  "slot_absolute_error_nonmonotone_metadata_count": 8,
+  "refinement_is_certified_error_bound": false,
+  "runtime_payload_count": 42,
+  "slot_partial_count": 16,
+  "slot_family_partial_count": 4,
+  "phase_partial_count": 16,
+  "executed_source_count": 6,
+  "log_bytes": 562101,
+  "log_lines": 3613,
+  "phase_partials_reproduce_accepted_dad3db0d_except_timings": true,
+  "serialized_realified_matrices_verified_against_raw_matrices": true,
+  "raw_slot_source_is_independent_synthetic_jets": true,
+  "synthetic_components_compacted_after_differentiation_and_substitution": true,
+  "approval_literal_quote": "you dont need to ask me for approval till 10am",
+  "approval_end_utc": "2026-11-28T15:00:00+00:00",
+  "approval_reference_ui_expansion_caveat": true,
+  "scope": {
+    "L": 2,
+    "m": 2,
+    "r": "3/2",
+    "epsilon": "1/4",
+    "nq": 6,
+    "na": 1,
+    "single_snapshot": true,
+    "six_snapshot_export_performed": false,
+    "half_root_component_helper_used": false,
+    "radial_projection": false,
+    "boundary_domain_selected": false,
+    "finite_assembly": false,
+    "kernel_preservation": false,
+    "operator_spectrum": false
+  },
+  "failed_run_id": "6cd93770-95f4-4e9e-ae25-19c52d3bd0d4",
+  "failed_source_commit": "a577b1e49f98e33a74921fb7fd1e1c519cc87891",
+  "failed_archive_commit": "5d0685e68447ca22f210a03addace7c3e04e74d3",
+  "source_sha256": {
+    "export_angular_weak_slots.py": "c654095fb51db897f39a5f07801bbe345c124b512b336876e53f7a6f72f804f1",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "4855a0d9fffbc0e909b6fea31cea9be85b3f08da1930604ff34a2603131a3764",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b"
+  }
+}
