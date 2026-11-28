@@ -1,0 +1,43 @@
+{
+  "validation_type": "read-only source, AST, JSON, XML, hash and schema inspection; no scientific execution",
+  "source_sha256": {
+    "check_odd_lapse.py": "ae6e806cfce2aaf0811b85b14929c3886f1cd74f752deface86c4fce0b9ed31f",
+    "README.md": "96c3b05dc0814cbf0afa99f2ad71ac839b0faddf46d02f703b21a347d0e8658a",
+    "run_bounded.py": "d0ade401a2dee34bff0590938cd447d98165df74d389bfafd832d27c4cf9e763",
+    "test_run_bounded.py": "d717bb6a7853087be1d176a2507fa392cbdf5aa2903798b1ec84cdae6f3e3100",
+    "run.sh": "d374411cb5e9f294053d56bdfbef7455f1798540ec835d98945ec4cf3c235b55",
+    "run-config.json": "75ab8f80d870e51ff102ea6ac6998c8b68371d056956222d6f2b30b042bc0a6d",
+    "view-config.json": "f5afd064dcc706f2e053a4d2dda3ed42ca3a1a5b922693d69be7e1ae070921fd",
+    "view.xml": "dd4169d45d1f99c431e58adadc05793a136cd9f8052345299908c2d62702557a"
+  },
+  "four_historical_dependencies_verified": true,
+  "method_limits_control_names_equal_by_AST": true,
+  "exact_run_limits": {
+    "wall_seconds": 300,
+    "memory_bytes": 2147483648,
+    "threads": 1,
+    "max_cells": 256,
+    "max_depth": 16,
+    "moment_terms": 24,
+    "entry_rounding_bits": 80
+  },
+  "proof_checks_reviewed": [
+    "fixed-epsilon Hessian and coframe factor",
+    "five/six Gram embedding and three independent mixed integrands",
+    "whole-cell rational moment bounds with outward dyadic enlargement",
+    "strict nested Neumann covers and exact congruence inertia",
+    "actual sign inferred, including opposite sign acceptance",
+    "same source compatibility and original-boundary scope limitations"
+  ],
+  "root_infrastructure_review": "GO after runtime/rational/moment-index tightening; final 37 mocks independently passed",
+  "independent_scientific_review": {
+    "status": "GO",
+    "reference": "msg_53b2c29b"
+  },
+  "independent_infrastructure_review": {
+    "status": "GO",
+    "reference": "msg_432cda95"
+  },
+  "scientific_modules_imported": false,
+  "scientific_invocations": 0
+}

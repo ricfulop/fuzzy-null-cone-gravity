@@ -1,0 +1,71 @@
+{
+  "purpose": "Synthetic supervisor and terminal-evidence validation only. The earlier fixture shared one constants dictionary with the validator; this was corrected before the first passing record. The suite uses mocked child processes, synthetic rational matrices and temporary directories. It does not import or execute the scientific checker or its control groups.",
+  "cwd": "paper1/verification/oblate_odd_lapse_sign_20261128",
+  "python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "runner_sources_sha256": {
+    "run_bounded.py": "d0ade401a2dee34bff0590938cd447d98165df74d389bfafd832d27c4cf9e763",
+    "test_run_bounded.py": "d717bb6a7853087be1d176a2507fa392cbdf5aa2903798b1ec84cdae6f3e3100",
+    "run.sh": "d374411cb5e9f294053d56bdfbef7455f1798540ec835d98945ec4cf3c235b55",
+    "run-config.json": "75ab8f80d870e51ff102ea6ac6998c8b68371d056956222d6f2b30b042bc0a6d",
+    "view-config.json": "f5afd064dcc706f2e053a4d2dda3ed42ca3a1a5b922693d69be7e1ae070921fd",
+    "view.xml": "dd4169d45d1f99c431e58adadc05793a136cd9f8052345299908c2d62702557a"
+  },
+  "prior_records_sha256": {
+    "runner-validation-35-prior.json": "966ac57774be0aef223c50d57a93b7734fe4c887ede5ff9da9a2e218361cc774",
+    "runner-validation-37-prior.json": "15019fd304084069aeca1accd05c4e2df424bedace12102f3498c279ae6434f5"
+  },
+  "dependency_pins_checked": {
+    "shift_helper": {
+      "path": "verification/oblate_shift_complement_20261128/check_shift_complement.py",
+      "commit": "a4fc1ecaf90ad73a1d93ed052c9f935c41c473ff",
+      "sha256": "d81ad66f224bec9d2301c749c9c2041f72664c159a89e4fb663b87e06caba4c3"
+    },
+    "spatial_gram_W": {
+      "path": "reports/oblate-spatial-gram-regularity-2026-11-28/README.md",
+      "commit": "73b3f744fffb5d978cee5b641dac3388a73705e0",
+      "sha256": "3a8a6750d998f08727c77d85cc21345c8df6be86369299b158311b35f29f9450"
+    },
+    "shift_complement_A_R": {
+      "path": "reports/oblate-shift-complement-pass-2026-11-28/README.md",
+      "commit": "73b3f744fffb5d978cee5b641dac3388a73705e0",
+      "sha256": "870463e76de3fff5b9833582d73cad1d17b51c2bad716028484df1494d366d44"
+    },
+    "lapse_leading": {
+      "path": "reports/oblate-lapse-consistency-2026-11-27/lapse-leading.json",
+      "commit": "73b3f744fffb5d978cee5b641dac3388a73705e0",
+      "sha256": "cfe77bfe504506c8198ff977689cb7c253de644a9fd58e5408a1f4a61e86359e"
+    }
+  },
+  "runner_AST_JSON_XML_parse_passed": true,
+  "results": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-W",
+        "error::ResourceWarning",
+        "-m",
+        "unittest",
+        "-v",
+        "test_run_bounded.py"
+      ],
+      "exit_code": 0,
+      "process_elapsed_seconds": 0.8781405829358846,
+      "stdout": "",
+      "stderr": "test_expired_window_cannot_dispatch (test_run_bounded.DispatchTests.test_expired_window_cannot_dispatch) ... ok\ntest_missing_identity_cannot_dispatch (test_run_bounded.DispatchTests.test_missing_identity_cannot_dispatch) ... ok\ntest_modified_historical_input_cannot_dispatch (test_run_bounded.DispatchTests.test_modified_historical_input_cannot_dispatch) ... ok\ntest_modified_source_cannot_dispatch (test_run_bounded.DispatchTests.test_modified_source_cannot_dispatch) ... ok\ntest_only_snapshot_bytes_dispatched_and_fresh_directory_required (test_run_bounded.DispatchTests.test_only_snapshot_bytes_dispatched_and_fresh_directory_required) ... ok\ntest_popen_reads_only_snapshot_relative_inputs (test_run_bounded.DispatchTests.test_popen_reads_only_snapshot_relative_inputs) ... ok\ntest_report_mismatch_cannot_dispatch (test_run_bounded.DispatchTests.test_report_mismatch_cannot_dispatch) ... ok\ntest_both_actual_signs_accepted (test_run_bounded.EvidenceTests.test_both_actual_signs_accepted) ... ok\ntest_child_structural_failure_ignores_even_a_pass_shaped_file (test_run_bounded.EvidenceTests.test_child_structural_failure_ignores_even_a_pass_shaped_file) ... ok\ntest_clean_unresolved_zero_exit_marker_and_prefix (test_run_bounded.EvidenceTests.test_clean_unresolved_zero_exit_marker_and_prefix) ... ok\ntest_console_backpressure_preserves_archived_log (test_run_bounded.EvidenceTests.test_console_backpressure_preserves_archived_log) ... ok\ntest_empty_rss_sample_set_is_unknown (test_run_bounded.EvidenceTests.test_empty_rss_sample_set_is_unknown) ... ok\ntest_existing_terminal_json_is_preserved (test_run_bounded.EvidenceTests.test_existing_terminal_json_is_preserved) ... ok\ntest_failed_execution_write_cannot_commit_pass_metrics (test_run_bounded.EvidenceTests.test_failed_execution_write_cannot_commit_pass_metrics) ... ok\ntest_large_rational_and_non_exact_json (test_run_bounded.EvidenceTests.test_large_rational_and_non_exact_json) ... ok\ntest_normal_exit_eperm_empty_and_exact_raw_log (test_run_bounded.EvidenceTests.test_normal_exit_eperm_empty_and_exact_raw_log) ... ok\ntest_pass_metrics_follow_authenticated_terminal_records (test_run_bounded.EvidenceTests.test_pass_metrics_follow_authenticated_terminal_records) ... ok\ntest_post_run_hash_change_invalidates_unresolved (test_run_bounded.EvidenceTests.test_post_run_hash_change_invalidates_unresolved) ... ok\ntest_rejects_inconsistent_evidence (test_run_bounded.EvidenceTests.test_rejects_inconsistent_evidence) ... ok\ntest_rejects_non_nested_rounded_enclosures (test_run_bounded.EvidenceTests.test_rejects_non_nested_rounded_enclosures) ... ok\ntest_resource_stop_keeps_sample_and_fails (test_run_bounded.EvidenceTests.test_resource_stop_keeps_sample_and_fails) ... ok\ntest_sampling_timeout_is_capped_by_remaining_budget (test_run_bounded.EvidenceTests.test_sampling_timeout_is_capped_by_remaining_budget) ... ok\ntest_signal_after_terminal_boundary_is_outside_the_decision (test_run_bounded.EvidenceTests.test_signal_after_terminal_boundary_is_outside_the_decision) ... ok\ntest_signal_before_spawn (test_run_bounded.EvidenceTests.test_signal_before_spawn) ... ok\ntest_signal_during_certificate_validation_still_fails (test_run_bounded.EvidenceTests.test_signal_during_certificate_validation_still_fails) ... ok\ntest_signal_during_spawn_still_cleans_child_and_drains_log (test_run_bounded.EvidenceTests.test_signal_during_spawn_still_cleans_child_and_drains_log) ... ok\ntest_stalled_relay_join_is_bounded_and_fails_closed (test_run_bounded.EvidenceTests.test_stalled_relay_join_is_bounded_and_fails_closed) ... ok\ntest_terminal_marker_authenticates_both_records (test_run_bounded.EvidenceTests.test_terminal_marker_authenticates_both_records) ... ok\ntest_timeout_preserves_measured_sample_when_cleanup_raises (test_run_bounded.EvidenceTests.test_timeout_preserves_measured_sample_when_cleanup_raises) ... ok\ntest_timeout_with_eperm_after_term_keeps_both_records (test_run_bounded.EvidenceTests.test_timeout_with_eperm_after_term_keeps_both_records) ... ok\ntest_unresolved_empty_prefix_and_invalid_claims (test_run_bounded.EvidenceTests.test_unresolved_empty_prefix_and_invalid_claims) ... ok\ntest_zero_child_exit_with_unknown_group_is_failure (test_run_bounded.EvidenceTests.test_zero_child_exit_with_unknown_group_is_failure) ... ok\ntest_zero_diagonal_two_by_two_pivot (test_run_bounded.EvidenceTests.test_zero_diagonal_two_by_two_pivot) ... ok\ntest_zero_exit_observed_after_deadline_fails (test_run_bounded.EvidenceTests.test_zero_exit_observed_after_deadline_fails) ... ok\ntest_zero_exit_without_certificate_fails (test_run_bounded.EvidenceTests.test_zero_exit_without_certificate_fails) ... ok\ntest_permission_denied_requires_a_readable_process_table (test_run_bounded.GroupProbeTests.test_permission_denied_requires_a_readable_process_table) ... ok\ntest_stubborn_descendant_escalated_after_launcher_exit (test_run_bounded.GroupProbeTests.test_stubborn_descendant_escalated_after_launcher_exit) ... ok\n\n----------------------------------------------------------------------\nRan 37 tests in 0.732s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "sh",
+        "-n",
+        "run.sh"
+      ],
+      "exit_code": 0,
+      "process_elapsed_seconds": 0.010713665978983045,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "scientific_modules_imported": false,
+  "scientific_invocations": 0
+}

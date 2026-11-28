@@ -1,0 +1,65 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "input_verification",
+      "of": 1,
+      "unit": "input"
+    },
+    {
+      "phase": "odd_columns",
+      "of": 1,
+      "unit": "block"
+    },
+    {
+      "phase": "integrand_normalization",
+      "of": 1,
+      "unit": "entry"
+    },
+    {
+      "phase": "manufactured_controls",
+      "of": 1,
+      "unit": "control"
+    },
+    {
+      "phase": "interval_cover",
+      "of": 1,
+      "unit": "cell"
+    },
+    {
+      "phase": "inertia_anchor",
+      "of": 1,
+      "unit": "block"
+    },
+    {
+      "phase": "result_assembly",
+      "of": 1,
+      "unit": "check"
+    },
+    {
+      "phase": "final_export",
+      "of": 1,
+      "unit": "file"
+    },
+    {
+      "phase": "complete",
+      "of": 1,
+      "unit": "certificate"
+    }
+  ],
+  "brief": {
+    "question": "Does the odd lapse Schur complement have a definite sign across the fixed shell?",
+    "healthy": "Both Gram matrices have complete strict covers, with verified inertia anchors and eight control groups.",
+    "worth_a_flag": "A certified nonzero sign of either polarity, a bounded unresolved search, or an operational failure.",
+    "decided": "One single-thread local invocation, 300 seconds and 2 GiB sampled group RSS.",
+    "noise": "A clean unresolved search skips the inertia anchor and exits zero. Read certificate acceptance and unresolved status together."
+  },
+  "watch": {
+    "minGapS": 60,
+    "maxGapS": 180
+  }
+}
