@@ -45,10 +45,12 @@ PROBE_RESULT_NAME = "direct-profile-probe-checks.json"
 ARITHMETIC_PROBE_RESULT_NAME = "profile-arithmetic-probe-checks.json"
 COMPACT_PROFILE_PROBE_RESULT_NAME = "compact-profile-probe-checks.json"
 COMPACT_PROFILE_R2_PROBE_RESULT_NAME = "compact-profile-r2-probe-checks.json"
+M1_HALF_ROOT_ARITHMETIC_PROBE_RESULT_NAME = "m1-half-root-arithmetic-probe-checks.json"
 PROGRESS_NAME = "angular-weak-slot-progress.jsonl"
 CHECKPOINT_NAME = "angular-weak-slot-checkpoint.json"
 DENOMINATOR_CACHE: set[tuple[sp.Rational, ...]] = set()
 ARITHMETIC_PROBE_PAIRS = 12
+M1_HALF_ROOT_ARITHMETIC_PROBE_PAIRS = 10
 
 
 class RegularityError(ValueError):
@@ -101,13 +103,15 @@ def substage(name: str, event: str, start: float | None = None, **payload: Any) 
     return now()
 
 
-def source_sha256() -> dict[str, str]:
+def source_sha256(include_half_root_component: bool = False) -> dict[str, str]:
     paths = [
         Path(__file__).resolve(),
         HERE / "weak_forms.py",
         HERE / "kinematic_blocks.py",
         HERE / "potential_hessian.py",
     ]
+    if include_half_root_component:
+        paths.insert(1, HERE / "chart_component_compaction.py")
     return {
         str(path.relative_to(HERE)): hashlib.sha256(path.read_bytes()).hexdigest()
         for path in paths
@@ -160,11 +164,11 @@ def runtime_plan(snapshot_count: int = ANGULAR_CASES) -> list[dict[str, Any]]:
     ]
 
 
-def arithmetic_runtime_plan() -> list[dict[str, Any]]:
+def arithmetic_runtime_plan(pair_count: int = ARITHMETIC_PROBE_PAIRS) -> list[dict[str, Any]]:
     return [
         {"phase": "setup", "of": 1, "unit": "environment"},
         {"phase": "controls", "of": CONTROL_BATCHES, "unit": "batches"},
-        {"phase": "arithmetic", "of": ARITHMETIC_PROBE_PAIRS, "unit": "pairs"},
+        {"phase": "arithmetic", "of": pair_count, "unit": "pairs"},
         {"phase": "export", "of": 1, "unit": "checker result"},
     ]
 
@@ -1112,7 +1116,10 @@ def verify_rational_guard_controls(x: sp.Symbol) -> dict[str, Any]:
     return {"positive_controls": 2, "rejected_controls": list(rejects)}
 
 
-def verify_legendre_norms(include_component_compaction: bool = False) -> dict[str, Any]:
+def verify_legendre_norms(
+    include_component_compaction: bool = False,
+    include_half_root_component_compaction: bool = False,
+) -> dict[str, Any]:
     x = sp.Symbol("x", real=True)
     regularity = verify_rational_guard_controls(x)
     evaluator = FixedChartEvaluator(x, {})
@@ -1144,6 +1151,12 @@ def verify_legendre_norms(include_component_compaction: bool = False) -> dict[st
     }
     if include_component_compaction:
         result["component_compaction_controls"] = verify_component_compaction_controls(x)
+    if include_half_root_component_compaction:
+        import chart_component_compaction as half_root_compaction
+
+        result["half_root_component_compaction_controls"] = (
+            half_root_compaction.verify_half_root_component_controls(x)
+        )
     return result
 
 
@@ -1784,6 +1797,121 @@ def compact_profile_jets(
     return left_compact, right_compact, equality_checks
 
 
+def compact_half_root_jet(jet: dict[str, Any], x: sp.Symbol) -> dict[str, Any]:
+    import chart_component_compaction as half_root_compaction
+
+    return {
+        "h": jet["h"].applyfunc(lambda value: half_root_compaction.normalize_component(value, x)),
+        "nabla": [
+            nabla_a.applyfunc(lambda value: half_root_compaction.normalize_component(value, x))
+            for nabla_a in jet["nabla"]
+        ],
+        "trace": half_root_compaction.normalize_component(jet["trace"], x),
+        "trace_gradient": [
+            half_root_compaction.normalize_component(value, x)
+            for value in jet["trace_gradient"]
+        ],
+        "divergence_lower": [
+            half_root_compaction.normalize_component(value, x)
+            for value in jet["divergence_lower"]
+        ],
+    }
+
+
+def assert_half_root_compacted_jet_equal(
+    raw: dict[str, Any],
+    compacted: dict[str, Any],
+    x: sp.Symbol,
+) -> int:
+    import chart_component_compaction as half_root_compaction
+
+    assert_jet_shape(raw, "half_root_equality_raw")
+    assert_jet_shape(compacted, "half_root_equality_compact")
+    checks = 0
+    for raw_value, compact_value in zip(list(raw["h"]), list(compacted["h"])):
+        if not half_root_compaction.exact_equal(raw_value, compact_value, x):
+            raise AssertionError("half-root compacted h component changed")
+        checks += 1
+    for raw_nabla, compact_nabla in zip(raw["nabla"], compacted["nabla"]):
+        for raw_value, compact_value in zip(list(raw_nabla), list(compact_nabla)):
+            if not half_root_compaction.exact_equal(raw_value, compact_value, x):
+                raise AssertionError("half-root compacted nabla component changed")
+            checks += 1
+    if not half_root_compaction.exact_equal(raw["trace"], compacted["trace"], x):
+        raise AssertionError("half-root compacted trace changed")
+    checks += 1
+    for raw_value, compact_value in zip(
+        raw["trace_gradient"], compacted["trace_gradient"]
+    ):
+        if not half_root_compaction.exact_equal(raw_value, compact_value, x):
+            raise AssertionError("half-root compacted trace gradient changed")
+        checks += 1
+    for raw_value, compact_value in zip(
+        raw["divergence_lower"], compacted["divergence_lower"]
+    ):
+        if not half_root_compaction.exact_equal(raw_value, compact_value, x):
+            raise AssertionError("half-root compacted divergence changed")
+        checks += 1
+    return checks
+
+
+def compact_half_root_profile_jets(
+    left_raw: dict[str, Any],
+    right_raw: list[dict[str, Any]],
+    x: sp.Symbol,
+) -> tuple[dict[str, Any], list[dict[str, Any]], int]:
+    tick = substage("compact_half_root_profile_jets", "start", None)
+    left_tick = substage("compact_half_root_jet", "start", None, side="left", index=0)
+    left_compact = compact_half_root_jet(left_raw, x)
+    substage("compact_half_root_jet", "done", left_tick, side="left", index=0)
+    right_compact = []
+    for right_index, jet in enumerate(right_raw):
+        right_tick = substage(
+            "compact_half_root_jet", "start", None, side="right", index=right_index
+        )
+        right_compact.append(compact_half_root_jet(jet, x))
+        substage(
+            "compact_half_root_jet",
+            "done",
+            right_tick,
+            side="right",
+            index=right_index,
+        )
+
+    equality_checks = 0
+    equality_tick = substage(
+        "compact_half_root_jet_equality", "start", None, side="left", index=0
+    )
+    equality_checks += assert_half_root_compacted_jet_equal(left_raw, left_compact, x)
+    substage(
+        "compact_half_root_jet_equality", "done", equality_tick, side="left", index=0
+    )
+    for right_index, (raw, compacted) in enumerate(zip(right_raw, right_compact)):
+        equality_tick = substage(
+            "compact_half_root_jet_equality",
+            "start",
+            None,
+            side="right",
+            index=right_index,
+        )
+        equality_checks += assert_half_root_compacted_jet_equal(raw, compacted, x)
+        substage(
+            "compact_half_root_jet_equality",
+            "done",
+            equality_tick,
+            side="right",
+            index=right_index,
+        )
+    substage(
+        "compact_half_root_profile_jets",
+        "done",
+        tick,
+        equality_checks=equality_checks,
+        jets=1 + len(right_raw),
+    )
+    return left_compact, right_compact, equality_checks
+
+
 def evaluate_arithmetic_pair(
     output_dir: Path | None,
     fixed_data: dict[str, Any],
@@ -1794,12 +1922,15 @@ def evaluate_arithmetic_pair(
     right_compact: dict[str, Any],
     right_index: int,
     metadata: dict[str, Any],
+    *,
+    pair_total: int = ARITHMETIC_PROBE_PAIRS,
+    pair_file_prefix: str = "profile-arithmetic-pair",
 ) -> tuple[dict[str, Any], float]:
     pair_started = now()
     write_progress(output_dir, {
         "phase": "arithmetic",
         "step": right_index,
-        "of": ARITHMETIC_PROBE_PAIRS,
+        "of": pair_total,
         "unit": "pairs",
         "m": {"active_right_index": right_index},
     })
@@ -1885,7 +2016,7 @@ def evaluate_arithmetic_pair(
         "elapsed_seconds": now() - pair_started,
     }
     if output_dir is not None:
-        safe_write_json(output_dir / f"profile-arithmetic-pair-r{right_index}.json", pair)
+        safe_write_json(output_dir / f"{pair_file_prefix}-r{right_index}.json", pair)
     return pair, max(raw_scaled, compact_scaled)
 
 
@@ -2088,6 +2219,238 @@ def verify_profile_arithmetic_probe(output_dir: Path | None) -> dict[str, Any]:
             },
         })
     print("PASS profile-arithmetic-probe", flush=True)
+    return result
+
+
+def verify_m1_half_root_arithmetic_probe(output_dir: Path | None) -> dict[str, Any]:
+    started = now()
+    if output_dir is not None:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        (output_dir / PROGRESS_NAME).write_text("")
+
+    write_progress(output_dir, {
+        "phase": "setup",
+        "step": 1,
+        "of": 1,
+        "unit": "environment",
+        "plan": arithmetic_runtime_plan(M1_HALF_ROOT_ARITHMETIC_PROBE_PAIRS),
+        "mode": "m1-half-root-arithmetic-probe",
+    })
+    write_progress(output_dir, {
+        "phase": "controls",
+        "step": 0,
+        "of": CONTROL_BATCHES,
+        "unit": "batches",
+        "m": {"completed_control_batches": 0},
+    })
+    controls: dict[str, Any] = {}
+    control_steps: tuple[tuple[str, Callable[[], dict[str, Any]]], ...] = (
+        ("legendre_norms", lambda: verify_legendre_norms(True, True)),
+        ("round_weak_anchor", verify_manual_round_anchor),
+        ("manufactured_realification", verify_realification_controls),
+    )
+    for index, (name, control) in enumerate(control_steps, start=1):
+        tick = substage(name, "start")
+        controls[name] = control()
+        substage(name, "done", tick)
+        write_checkpoint(output_dir, started, f"control_{name}", controls[name])
+        write_progress(output_dir, {
+            "phase": "controls",
+            "step": index,
+            "of": CONTROL_BATCHES,
+            "unit": "batches",
+            "m": {"completed_control_batches": index},
+        })
+
+    m = 1
+    r_value = sp.Rational(3, 2)
+    lf = rf = 0
+    left_index = 8
+    pairs = []
+    max_scaled = 0.0
+    nonzero_witnesses = []
+    write_progress(output_dir, {
+        "phase": "arithmetic",
+        "step": 0,
+        "of": M1_HALF_ROOT_ARITHMETIC_PROBE_PAIRS,
+        "unit": "pairs",
+        "m": {"completed_arithmetic_pairs": 0, "max_scaled_refinement_error": max_scaled},
+    })
+
+    data = kinematics.sector(L_CUTOFF, m)
+    expected_spatial_labels = [
+        ("lambda", 1, 1),
+        ("X", 1, 1),
+        ("V_polar", 1, 1),
+        ("V_axial", 1, 1),
+        ("lambda", 2, 1),
+        ("X", 2, 1),
+        ("V_polar", 2, 1),
+        ("V_axial", 2, 1),
+        ("C_polar", 2, 1),
+        ("C_axial", 2, 1),
+    ]
+    if data["spatial_labels"] != expected_spatial_labels:
+        raise AssertionError(f"m=1 spatial label sequence changed: {data['spatial_labels']}")
+    if len(data["spatial_tangents"]) != M1_HALF_ROOT_ARITHMETIC_PROBE_PAIRS:
+        raise AssertionError(
+            "m=1 probe expected 10 spatial tangents, "
+            f"got {len(data['spatial_tangents'])}"
+        )
+    if data["spatial_labels"][left_index] != ("C_polar", 2, 1):
+        raise AssertionError(
+            f"m=1 probe left index changed: {data['spatial_labels'][left_index]}"
+        )
+
+    x = data["x"]
+    substitutions = {data["r"]: r_value, data["epsilon"]: EPSILON_VALUE}
+    fixed_data = fixed_metric_data(data, substitutions)
+    gamma = weak.connection(data)
+    left_coeff = sp.Rational(left_index + 1, 13)
+    right_coeffs = [sp.Rational(2 * index + 3, 17) for index in range(len(data["spatial_labels"]))]
+
+    build_tick = substage("arithmetic_build_jets", "start", None, m=m)
+    left_raw = fixed_single_profile_spatial_jet(
+        data, left_coeff, "left", lf, left_index, gamma, substitutions
+    )
+    right_raw = [
+        fixed_single_profile_spatial_jet(
+            data, coefficient, "right", rf, right_index, gamma, substitutions
+        )
+        for right_index, coefficient in enumerate(right_coeffs)
+    ]
+    substage("arithmetic_build_jets", "done", build_tick, m=m, jets=1 + len(right_raw))
+    assert_jet_shape(left_raw, "m1_left_raw")
+    for right_index, jet in enumerate(right_raw):
+        assert_jet_shape(jet, f"m1_right_raw[{right_index}]")
+
+    left_compact, right_compact, equality_checks = compact_half_root_profile_jets(
+        left_raw, right_raw, x
+    )
+    expected_equality_checks = (1 + M1_HALF_ROOT_ARITHMETIC_PROBE_PAIRS) * 43
+    if equality_checks != expected_equality_checks:
+        raise AssertionError(
+            f"m=1 half-root expected {expected_equality_checks} equality checks, "
+            f"got {equality_checks}"
+        )
+    assert_jet_shape(left_compact, "m1_left_compact")
+    for right_index, jet in enumerate(right_compact):
+        assert_jet_shape(jet, f"m1_right_compact[{right_index}]")
+
+    for right_index, right in enumerate(right_raw):
+        pair_metadata = {
+            "m": m,
+            "r": str(r_value),
+            "epsilon": str(EPSILON_VALUE),
+            "lf": lf,
+            "rf": rf,
+            "left_index": left_index,
+            "left_label": label_tuple(data["spatial_labels"][left_index]),
+            "left_coefficient": str(left_coeff),
+            "left_profile": str(polynomial_profile(data["r"], left_index, "left", lf)),
+            "right_label": label_tuple(data["spatial_labels"][right_index]),
+            "right_coefficient": str(right_coeffs[right_index]),
+            "right_profile": str(polynomial_profile(data["r"], right_index, "right", rf)),
+            "component_field": "QQ(I)(x, sqrt(1-x**2))",
+        }
+        pair, scaled = evaluate_arithmetic_pair(
+            output_dir,
+            fixed_data,
+            x,
+            left_raw,
+            left_compact,
+            right,
+            right_compact[right_index],
+            right_index,
+            pair_metadata,
+            pair_total=M1_HALF_ROOT_ARITHMETIC_PROBE_PAIRS,
+            pair_file_prefix="m1-half-root-arithmetic-pair",
+        )
+        pairs.append(pair)
+        max_scaled = max(max_scaled, scaled)
+        if pair["raw_nonzero"]:
+            nonzero_witnesses.append(right_index)
+        write_checkpoint(output_dir, started, f"m1_arithmetic_right_{right_index}", pair)
+        write_progress(output_dir, {
+            "phase": "arithmetic",
+            "step": right_index + 1,
+            "of": M1_HALF_ROOT_ARITHMETIC_PROBE_PAIRS,
+            "unit": "pairs",
+            "m": {
+                "completed_arithmetic_pairs": right_index + 1,
+                "max_scaled_refinement_error": max_scaled,
+            },
+        })
+    if not nonzero_witnesses:
+        raise AssertionError("m=1 half-root arithmetic probe saw only zero raw densities")
+
+    result = {
+        "status": "passed",
+        "mode": "m1-half-root-arithmetic-probe",
+        "scope": "m=1 single-row half-root component arithmetic diagnostic",
+        "diagnostic_only": True,
+        "row_arithmetic_comparison_only": True,
+        "angular_snapshot": False,
+        "full_slots_built": False,
+        "snapshot_file_written": False,
+        "six_snapshot_export_performed": False,
+        "production_path_compaction": False,
+        "production_compaction_integrated": False,
+        "actual_realfield_oracle_performed": False,
+        "full_snapshot_performed": False,
+        "m_values": [m],
+        "r_values": [str(r_value)],
+        "m": m,
+        "r": str(r_value),
+        "epsilon": str(EPSILON_VALUE),
+        "lf": lf,
+        "rf": rf,
+        "left_index": left_index,
+        "right_terms": M1_HALF_ROOT_ARITHMETIC_PROBE_PAIRS,
+        "right_indices": list(range(M1_HALF_ROOT_ARITHMETIC_PROBE_PAIRS)),
+        "left_label": label_tuple(data["spatial_labels"][left_index]),
+        "right_labels": [label_tuple(label) for label in data["spatial_labels"]],
+        "left_coefficient": str(left_coeff),
+        "right_coefficients": [str(coefficient) for coefficient in right_coeffs],
+        "left_profile": str(polynomial_profile(data["r"], left_index, "left", lf)),
+        "right_profiles": [
+            str(polynomial_profile(data["r"], right_index, "right", rf))
+            for right_index in range(M1_HALF_ROOT_ARITHMETIC_PROBE_PAIRS)
+        ],
+        "component_equality_checks": equality_checks,
+        "expected_component_equality_checks": expected_equality_checks,
+        "component_endpoint_poles_allowed": True,
+        "component_compaction": "A + sqrt(1-x**2) B over QQ(I)(x)",
+        "global_radical_cancel_after_recombine": False,
+        "final_scalar_regularity_guard": "existing FixedChartEvaluator/clean_expr path",
+        "nonzero_witness_right_indices": nonzero_witnesses,
+        "pairs": pairs,
+        "max_scaled_refinement_error": max_scaled,
+        "controls": controls,
+        "source_sha256": source_sha256(include_half_root_component=True),
+        "python": platform.python_version(),
+        "dependencies": {"numpy": np.__version__, "sympy": sp.__version__},
+        "elapsed_seconds": now() - started,
+    }
+    if output_dir is not None:
+        write_progress(output_dir, {
+            "phase": "export",
+            "step": 0,
+            "of": 1,
+            "unit": "checker result",
+        })
+        safe_write_json(output_dir / M1_HALF_ROOT_ARITHMETIC_PROBE_RESULT_NAME, result)
+        write_progress(output_dir, {
+            "phase": "export",
+            "step": 1,
+            "of": 1,
+            "unit": "checker result",
+            "m": {
+                "m1_half_root_arithmetic_probe_passed": 1,
+                "elapsed_seconds": now() - started,
+            },
+        })
+    print("PASS m1-half-root-arithmetic-probe", flush=True)
     return result
 
 
@@ -2328,6 +2691,7 @@ def parse_args() -> argparse.Namespace:
             "profile-arithmetic-probe",
             "compact-profile-probe",
             "compact-profile-r2-probe",
+            "m1-half-root-arithmetic-probe",
         ),
         default="full",
     )
@@ -2338,6 +2702,8 @@ def main() -> None:
     args = parse_args()
     if args.mode == "profile-arithmetic-probe":
         verify_profile_arithmetic_probe(args.output_dir)
+    elif args.mode == "m1-half-root-arithmetic-probe":
+        verify_m1_half_root_arithmetic_probe(args.output_dir)
     else:
         verify_export(args.output_dir, args.mode)
 

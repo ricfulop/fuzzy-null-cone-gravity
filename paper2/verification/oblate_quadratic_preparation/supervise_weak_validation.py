@@ -18,13 +18,13 @@ import time
 
 MAX_SECONDS = 300
 MAX_RSS_BYTES = 2 * 1024**3
-CHECK_MODE = "compact-profile-r2-probe"
+CHECK_MODE = "m1-half-root-arithmetic-probe"
 CHECKER_NAME = "export_angular_weak_slots.py"
-# Standing user approval through 10am New York; see compact-profile-r2-preparation.md.
+# Standing user approval through 10am New York; see m1-half-root-preparation.md.
 LAUNCH_APPROVAL_MESSAGE = "msg_908bb84e"
 APPROVAL_END = dt.datetime(2026, 11, 28, 15, 0, tzinfo=dt.timezone.utc)
 SOURCE_NAMES = (
-    CHECKER_NAME, "weak_forms.py", "potential_hessian.py",
+    CHECKER_NAME, "chart_component_compaction.py", "weak_forms.py", "potential_hessian.py",
     "kinematic_blocks.py", "supervise_weak_validation.py", "run_weak_validation.sh",
 )
 
@@ -161,7 +161,7 @@ def main():
         raise RuntimeError("Launch through the recorded local experiment contract")
     script_dir = Path(__file__).resolve().parent
     paper_dir = script_dir.parent.parent
-    output = paper_dir / "reports" / "oblate-angular-weak-slots" / "compact-profile-r2-runtime"
+    output = paper_dir / "reports" / "oblate-angular-weak-slots" / "m1-half-root-arithmetic-runtime"
     output.mkdir(parents=True, exist_ok=False)
     uv = shutil.which("uv")
     if not uv:

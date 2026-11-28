@@ -1,0 +1,36 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "controls",
+      "of": 3,
+      "unit": "batches"
+    },
+    {
+      "phase": "arithmetic",
+      "of": 10,
+      "unit": "pairs"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "checker result"
+    }
+  ],
+  "brief": {
+    "question": "Does exact component compaction in the supported half-root chart algebra preserve the actual-profile m=1 polar-tensor row against all ten right columns, while final equal-m scalar densities remain rational and regular?",
+    "healthy": "Setup 1, controls 3, arithmetic 10, export 1. Fixed L=2, m=1, r=3/2, epsilon=1/4, left C_polar ell=2 index 8, family 0/0. Expected 473 component identities and ten raw-minus-compact scalar identities, with at least one exact nonzero density witness. Both raw and compact use 24/48/96 quadrature with the existing 2e-10 scaled gates. Only m1_half_root_arithmetic_probe_passed follows the result write.",
+    "noise": "This is a row arithmetic diagnostic. No angular snapshot, slots, actual real-field oracle or full m=1 sector is computed. Runtime is unknown: prior m=0 arithmetic took about 155 seconds, but half-root complexity can differ. Coordinate poles are allowed in components; final scalar pole exclusion is unchanged. Shared-process timings have SymPy cache caveats despite separate evaluator caches and explicit denominator-cache resets.",
+    "worth_a_flag": "Unsupported actual half-root component, dropped formal-root remainder, wrong branch/sign or nonzero control passing as zero, mismatched component/density, missing nonzero witness, invalid numerical value, failed final scalar pole/refinement gate, time/RSS stop, missing partial/final JSON or cleanup failure.",
+    "from_parent": "The m=0 arithmetic parent established raw versus rational-component compaction on one row. Two subsequent m=0 snapshots passed at r=3/2 and r=2. This sibling extends only the component representation to m=1; it keeps actual-profile differentiation before substitution, the independent raw-density calculation and strict final scalar guards.",
+    "decided": "The directly read user instruction permits bounded local follow-ons until 10am America/New_York on November 28, 2026 (15:00 UTC), ref msg_908bb84e. One local process, 300-second wall cap, 2-GiB sampled RSS. No physics/helper replacement in old modes and no radial/domain/KED/kernel/spectrum/seed/nonlinear conclusion. Mixed radical denominators remain intentionally unsupported. Any pass is the fixed row only."
+  },
+  "watch": {
+    "minGapS": 60,
+    "maxGapS": 180
+  }
+}
