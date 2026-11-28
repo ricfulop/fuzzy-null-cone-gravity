@@ -12,6 +12,7 @@ import sympy as s
 
 x, r, epsilon = s.symbols("x r epsilon", real=True)
 w, wp = s.symbols("w w_prime", real=True)
+AMPLITUDES = s.QQ_I.frac_field(x, r, epsilon, w, wp)
 d = 1 - x*x
 round_metric = s.diag(1/d, d)
 inv_round = s.diag(d, 1/d)
@@ -52,10 +53,25 @@ def add(a, b):
     return Fields(a.base+b.base, a.shifts+b.shifts, a.gamma+b.gamma)
 
 
+def field_amplitude(value):
+    """Interpret a factored Fourier amplitude in Q(i)(x,r,epsilon,w,w_prime)."""
+    value = s.sympify(value)
+    if value.has(s.Float):
+        raise ValueError("inexact Fourier amplitude")
+    return AMPLITUDES.from_sympy(value)
+
+
 def insist_zero(mat, description):
-    for value in mat:
-        if value != 0 and s.cancel(value) != 0:
-            raise AssertionError(description)
+    for index, value in enumerate(mat):
+        if value is s.S.Zero:
+            continue
+        residual = field_amplitude(value)
+        if residual.numer:
+            row, col = divmod(index, mat.cols)
+            raise AssertionError(
+                f"{description}[{row},{col}]: normalized numerator={residual.numer.as_expr()}, "
+                f"denominator={residual.denom.as_expr()}"
+            )
 
 
 def dx(value, m):
@@ -149,13 +165,13 @@ def affine(vector, k):
 def average_polynomial(value):
     # Same-mode Hermitian contractions should cancel to polynomials before integration.
     # Poly deliberately raises on a surviving x-dependent denominator.
-    poly = s.Poly(s.cancel(value), x)
-    return s.cancel(sum(a/(j+1) for (j,), a in poly.terms() if not j % 2))
+    poly = s.Poly(AMPLITUDES.to_sympy(field_amplitude(value)), x)
+    return sum(a/(j+1) for (j,), a in poly.terms() if not j % 2)
 
 
 def projection(raw, m, ell_max=4):
     scalar = {"a": raw.base[0, 0], "b": raw.base[0, 1], "lambda": raw.base[1, 1],
-              "X": s.cancel((inv_round*raw.gamma).trace()/2)}
+              "X": AMPLITUDES.to_sympy(field_amplitude((inv_round*raw.gamma).trace()/2))}
     c = raw.gamma-scalar["X"]*round_metric
     result = {}
     weight = d**(abs(m) % 2)
@@ -164,10 +180,11 @@ def projection(raw, m, ell_max=4):
         norm = s.factorial(ell+abs(m))/(s.factorial(ell-abs(m))*(2*ell+1))
 
         def put(kind, pairing, denom):
-            if pairing != 0:
-                coeff = s.cancel(average_polynomial(weight*pairing)/denom)
-                if coeff != 0:
-                    result[Label(kind, ell, m)] = coeff
+            if pairing is s.S.Zero:
+                return
+            coeff = field_amplitude(average_polynomial(weight*pairing)/denom)
+            if coeff.numer:
+                result[Label(kind, ell, m)] = AMPLITUDES.to_sympy(coeff)
 
         for kind, value in scalar.items():
             put(kind, y*value, norm)
@@ -218,10 +235,14 @@ def metric_check(f, m, vector, k, df):
 def column_map(label, axis, rotation=False):
     all_projected = {}
     for k, vector in branches(axis, rotation):
-        df = generator(unit(label), label.m, vector, k)
-        projected = projection(df, label.m+k)
-        reconstruct_coefficients(df, projected)
-        metric_check(unit(label), label.m, vector, k, df)
+        try:
+            df = generator(unit(label), label.m, vector, k)
+            projected = projection(df, label.m+k)
+            reconstruct_coefficients(df, projected)
+            metric_check(unit(label), label.m, vector, k, df)
+        except Exception as error:
+            error.add_note(f"input={label}, axis={axis}, rotation={rotation}, k={k}, output_m={label.m+k}")
+            raise
         all_projected.update(projected)  # distinct k yield distinct m+k
     return {row: amplitude for row, amplitude in all_projected.items() if row.ell > 2}
 
@@ -235,3 +256,32 @@ def affine_check(axis, rotation):
             raise AssertionError("background generator outside retained band")
         insist_zero(f.shifts[:, 1]-wp*vector, "background radial shift slope")
         insist_zero(f.shifts[:, 0], "background temporal shift")
+
+
+def verify_zero_normalization():
+    """Manufactured controls for the exact comparison and a hand-derived y branch."""
+    imaginary_zero = s.Mul(s.S.Zero, s.I, evaluate=False)
+    if field_amplitude(imaginary_zero).numer:
+        raise AssertionError("unevaluated imaginary zero survived field conversion")
+    # The perturbation vanishes at x=0 and 1 but is nonzero as a field element.
+    defect = s.I*x*(x-1)
+    try:
+        insist_zero(s.Matrix([[imaginary_zero, defect]]), "manufactured defect")
+    except AssertionError as error:
+        if not str(error).startswith("manufactured defect[0,1]: normalized numerator="):
+            raise
+    else:
+        raise AssertionError("nonzero imaginary residual was accepted")
+
+    label = Label("X", 1, -1)
+    vector = dict(branches("y", False))[1]
+    raw = generator(unit(label), label.m, vector, 1)
+    expected_gamma = s.Matrix([[1, -s.I*x*d], [-s.I*x*d, -d*d]])/2
+    insist_zero(raw.gamma-expected_gamma, "manufactured y raising branch gamma")
+    expected = {Label("C_polar", 2, 0): s.Rational(1, 3), Label("C_axial", 3, 0): s.I/15}
+    actual = projection(raw, 0)
+    if actual != expected:
+        raise AssertionError(f"manufactured y raising branch coefficients: expected {expected}, got {actual}")
+    reconstruct_coefficients(raw, actual)
+    return {"imaginary_zero_removed": True, "imaginary_nonzero_rejected": True,
+            "y_raising_gamma_checked": True, "y_raising_projection_and_reconstruction_checked": True}

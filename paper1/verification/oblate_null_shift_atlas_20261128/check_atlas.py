@@ -11,7 +11,7 @@ import time
 
 import sympy as s
 
-from atlas_core import Label, affine_check, column_map, labels
+from atlas_core import Label, affine_check, column_map, labels, verify_zero_normalization
 from independent_controls import verify_independent_controls
 
 
@@ -71,6 +71,16 @@ def anchor_controls(lookup):
         row = Label(field, 3, 3)
         require(lookup(column, "x").get(row) == -s.I/5 and lookup(column, "y").get(row) == -s.S.One/5,
                 f"Nonaxisymmetric scalar transport {field}")
+    # For X_(1,-1), the k=+1 branch of n_y K_z is the mode-zero tensor
+    # [[1/2, -I*x*d/2], [-I*x*d/2, -d**2/2]] = E_(2,0)/3 + I*B_(3,0)/15.
+    # Its x counterpart is I times this tensor; opposite inputs are conjugates.
+    tensor_row = Label("C_axial", 3, 0)
+    for m in (-1, 1):
+        column = Label("X", 1, m)
+        require(lookup(column, "x").get(tensor_row) == -s.Rational(1, 15),
+                f"Transverse trace-to-tensor x phase m={m}")
+        require(lookup(column, "y").get(tensor_row) == -s.I*m/15,
+                f"Transverse trace-to-tensor y phase m={m}")
     # On the archived coordinate leg, factor rho*f from c1 and w from the map.
     rows = lookup(Label("C_axial", 2, 0), "z")
     mixed = {row: -s.Rational(2, 3)*weight for row, weight in rows.items()}
@@ -113,6 +123,8 @@ def verify(config, output):
             "axes": AXES, "weights": "Cartesian generator, unit w, exact real/imaginary rational strings",
             "archived_regression_reference": ARCHIVED_REGRESSION, "atlas_complete": False})
     with phase("affine_background", "check"):
+        normalization = verify_zero_normalization()
+        detail("zero_normalization_controls", checks=normalization)
         for axis in AXES:
             for rotation in (False, True):
                 detail("affine_begin", axis=axis, rotation=rotation)
@@ -164,10 +176,12 @@ def verify(config, output):
                  "columns": records, "coefficient_column_count": len(columns), "discarded_row_count": len(rows),
                  "generator_count": 3, "archived_regression_reference": ARCHIVED_REGRESSION,
                  "independent_controls": independent,
+                 "normalization_controls": normalization,
                  "checks": {"affine_retained_with_independent_slope": True, "rotation_discarded_zero": True,
                             "full_coefficient_reconstruction": True, "metric_chain_rule": True,
                             "fourier_reality": True, "axisymmetric_eight_rows": True,
-                            "transverse_scalar_phases": True, "odd_coordinate_leg_normalization": True},
+                            "transverse_scalar_phases": True, "transverse_tensor_phases": True,
+                            "odd_coordinate_leg_normalization": True},
                  "scope": SCOPE}
         final_hash = publish(output, final)
     detail("atlas_exported", sha256=final_hash, columns=len(columns))

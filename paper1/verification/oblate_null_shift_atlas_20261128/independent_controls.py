@@ -29,7 +29,10 @@ def require(condition, message):
 
 
 def equal(actual, expected, message):
-    require(s.cancel(actual - expected) == 0, message)
+    # This independent route tests two real rational functions. It does not use
+    # the production Gaussian fraction-field comparator or structural 0*I equality.
+    real, imag = s.expand_complex(actual - expected).as_real_imag()
+    require(s.cancel(real) == 0 and s.cancel(imag) == 0, message)
 
 
 def expected_columns():
@@ -126,7 +129,7 @@ def check_catalog_and_selection(mapped_column):
                 real, imag = s.expand_complex(value).as_real_imag()
                 require(isinstance(real, s.Rational) and isinstance(imag, s.Rational),
                         "coefficient outside exact Q(i)")
-                require(value != 0 and s.cancel(value) != 0, "explicit zero in sparse map")
+                require(real != 0 or imag != 0, "explicit zero in sparse map")
                 entry_count += 1
     return {"input_columns": 78, "discarded_labels": 160,
             "generator_columns": 234, "nonzero_entries": entry_count}

@@ -1,0 +1,65 @@
+{
+  "state": "reviewed source and mocked tests; scientific retry pending",
+  "base_commit": "1d8392e730f6799de3297bf478850655e55ae746",
+  "failed_run": "f529a149-30b6-4a6d-ad89-45d914238858",
+  "source_sha256": {
+    "verification/oblate_null_shift_atlas_20261128/README.md": "a661d2ab2fbdfbad51a547857b1234bb64c3742e562e84d255b3aff2fb19d01a",
+    "verification/oblate_null_shift_atlas_20261128/atlas_core.py": "e864fa8b743142fe94a43b0e86a615366f37f02ebf754eb57912fbe72ff3f376",
+    "verification/oblate_null_shift_atlas_20261128/check_atlas.py": "549f4bc7233d1b3750ddac74e3af8f7282273995edfffaf0253ea188ab0d6c98",
+    "verification/oblate_null_shift_atlas_20261128/independent_controls.py": "4c52435868c4064e2c33689283e29f0bd4195a4377510ad8aff8849faced0e10",
+    "verification/oblate_null_shift_atlas_20261128/run-config.json": "88734ace0626ce8220f281e68b666569fe2c5929f8060bc1d8f18e611b8df7aa",
+    "verification/oblate_null_shift_atlas_20261128/run.sh": "de46e63f8be8ec92429c540bad5035ad0ad527ec7818f345dcdf8df05801b914",
+    "verification/oblate_null_shift_atlas_20261128/run_bounded.py": "5d70957411db4fd6cc18067afbde390093db3d213aa552a78773df824b60b97a",
+    "verification/oblate_null_shift_atlas_20261128/test_run_bounded.py": "09592788736d582cd72e91dd7b055793d68f026128548890bdf3122f28c9af09",
+    "verification/oblate_null_shift_atlas_20261128/view-config.json": "ff4a054f0ca861b55eb015366ef488442c0d0a6871f202c914aa6d7a21119ae2",
+    "verification/oblate_null_shift_atlas_20261128/view.xml": "5322e43bbbaeb656bfe87501ccae2d85183c9f6303e93e2e9b27b2d87f87c6a4",
+    "reports/oblate-null-map-check-2026-11-27/map-checks.json": "75fc5c1036777716ef80bd1911adc9a90d2ef0582110f0ffe3ccc9ed973305cc",
+    "reports/oblate-null-map-check-2026-11-27/sources/verification/oblate_nonlinear_null_20261127/null_compatibility.py": "539448e6b0fa1cee99da51ef2d5519f324e8a868961531e7de201078c8afa6e5"
+  },
+  "local_source_count": 10,
+  "historical_source_count": 2,
+  "wall_seconds": 900,
+  "memory_bytes": 2147483648,
+  "threads": 1,
+  "approval_cutoff_utc": "2026-11-28T16:29:00+00:00",
+  "regression_archive": {
+    "commit": "d9add22b3509700107601b94c2da9f629050dfb3",
+    "paper1_paths": {
+      "reports/oblate-null-map-check-2026-11-27/map-checks.json": "75fc5c1036777716ef80bd1911adc9a90d2ef0582110f0ffe3ccc9ed973305cc",
+      "reports/oblate-null-map-check-2026-11-27/sources/verification/oblate_nonlinear_null_20261127/null_compatibility.py": "539448e6b0fa1cee99da51ef2d5519f324e8a868961531e7de201078c8afa6e5"
+    }
+  },
+  "scientific_invocations": 0,
+  "scientific_modules_imported": false,
+  "mathematical_controls_executed": false,
+  "full_atlas_certified": false,
+  "mocked_runner_test_count": 31,
+  "mocked_runner_exit_code": 0,
+  "normalization_control_count": 4,
+  "independent_case_count": 7,
+  "deliberate_map_defect_count": 3,
+  "physical_claim_upgraded": false,
+  "source_review": {
+    "chat": "chat_2f3d47b3-1e7e-ace4-7757-6f7fc7900d9d",
+    "reference": "msg_4e4e63f7",
+    "verdict": "No Blockers",
+    "mode": "static source/schema only"
+  },
+  "integration_review": {
+    "chat": "chat_83b7b932-1532-c48c-2387-ddf128d0dde1",
+    "reference": "msg_c39ec76b",
+    "finding": "one-line independent sparse-zero fix adopted before final source review"
+  },
+  "package_review": {
+    "reference": "msg_9cb3b424",
+    "verdict": "integrity passed; two report-only wording corrections adopted",
+    "corrections": [
+      "Removed unsupported nonzero qualification for the unprinted f529 residual",
+      "Used explicit mathbb braces"
+    ]
+  },
+  "doc_config_review": {
+    "reference": "msg_8c2a7acd",
+    "verdict": "scope clean; only config purpose and view brief changed"
+  }
+}

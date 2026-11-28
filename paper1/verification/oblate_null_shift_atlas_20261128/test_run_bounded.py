@@ -72,6 +72,7 @@ def manufacture_bundle(path):
     path.write_text(json.dumps({**ident, "atlas_complete": True, "state": "complete N=3 discarded coefficient maps",
        "generator_count": 3, "coefficient_column_count": 78, "discarded_row_count": 160,
        "columns": files, "catalog": cat_ref, "checks": dict.fromkeys(runner.CHECKS,True),
+       "normalization_controls": dict.fromkeys(runner.NORMALIZATION_CHECKS,True),
        "scope": dict.fromkeys(runner.SCOPE,False), "independent_controls": independent}))
     return hashes
 
@@ -283,6 +284,10 @@ class EvidenceTests(unittest.TestCase):
             (["columns", 0, "file"], "../elsewhere"), (["columns", 1, "file"], "atlas-columns/column-000.json"),
             (["columns", 0, "sha256"], "0"*64), (["columns"], []),
             (["independent_controls", "case_count"], 6),
+            (["normalization_controls"], {}),
+            (["normalization_controls", "imaginary_nonzero_rejected"], False),
+            (["normalization_controls", "imaginary_zero_removed"], 1),
+            (["checks", "transverse_tensor_phases"], False),
             (["independent_controls", "cases", 6, "evidence", "cases", 1, "passed"], False),
             (["independent_controls", "cases", 1, "evidence", "nonzero_entries"], 99),
         ]:

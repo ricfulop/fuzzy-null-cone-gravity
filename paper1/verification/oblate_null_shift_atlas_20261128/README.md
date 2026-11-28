@@ -1,6 +1,6 @@
 # Discarded angular coefficient maps for the three oblate null shifts
 
-**Preparation only.** The proposed checker generates three complete linear maps at $N=3$ for the actual Paper I coefficient action. Their inputs are arbitrary retained coefficient variations, including temporal ones. The outputs are the discarded coefficients of $DF_{\xi_i}(c_0)c_1$, per unit radial profile $w_i(r)$, for $\xi_i=w_i n_i K_z$. No scientific import, execution or admissible-seed search was performed in preparing this source.
+**Reviewed retry preparation; full atlas still unverified.** The proposed checker generates three complete linear maps at $N=3$ for the actual Paper I coefficient action. Their inputs are arbitrary retained coefficient variations, including temporal ones. The outputs are the discarded coefficients of $DF_{\xi_i}(c_0)c_1$, per unit radial profile $w_i(r)$, for $\xi_i=w_i n_i K_z$. The first invocation failed after seven columns at the transverse reconstruction assertion; no final atlas was exported. The exact-comparison repair and its new mathematical controls have not been executed.
 
 ## Coordinates and labels
 
@@ -41,11 +41,28 @@ The right side is a four-coordinate tensor Lie derivative with a separate radial
 
 ## Controls and output contract
 
-[check_atlas.py](check_atlas.py) is prepared with the CLI `--config CONFIG --output OUTPUT`. The JSON config is hashed for provenance; the scientific column and row ranges are fixed in source. A future supervisor supplies a fresh output directory, authenticates the executed checker and dependencies, and controls runtime. No budget estimate has been measured for this full calculation.
+[check_atlas.py](check_atlas.py) is prepared with the CLI `--config CONFIG --output OUTPUT`. The JSON config is hashed for provenance; the scientific column and row ranges are fixed in source. The supervisor supplies a fresh output directory, authenticates the executed checker and dependencies, and controls runtime. The first invocation stopped at a reconstruction assertion after seven columns, with 3.503463 seconds measured by the supervisor. Runtime for a complete atlas remains unmeasured.
 
 - Each column includes all three Cartesian maps and the corresponding three exact rotation controls. Each rotation must give zero discarded coefficients. The independent control module receives copies of the previously computed column dictionaries through `mapped_column(Label(field,ell,m), axis, rotation=False)`. It checks the archived axisymmetric rows, mode selection, phase and reality conventions, and defect controls.
 - The eight nonzero $m=0$, $i=z$ output rows in the [archived map](../../reports/oblate-null-map-check-2026-11-27/map-checks.json) are $X_4,C_{{\rm p},4},C_{{\rm a},3},C_{{\rm a},4},V_{{\rm a},3},V_{{\rm a},4},W_{{\rm a},3},W_{{\rm a},4}$. The independent highest-mode scalar anchors for input $(\ell,m)=(2,2)$ and output $(3,3)$ are $-i/5$ for $n_xK_z$ and $-1/5$ for $n_yK_z$. The odd coordinate leg alone supplies discarded test weights $(4/105)(6,-1)$ in the $(X_4,C_{{\rm p},4})$ rows per $\rho w f$; its $V_{{\rm a},2}$ term proportional to $f'$ gives zero.
-- The `catalog` phase writes `atlas-columns/catalog.json` with ordered labels, config/source digests and runtime. The `affine_background` phase checks all six affine generators. The `atlas_columns` phase has 78 steps, one per input column. Its raw events time each generator and rotation; each atomically published `column-NNN.json` records the catalog digest, six durations, reconstruction status and sparse rows for axes `x,y,z`. Each entry gives a zero-based catalog row index and exact rational strings `real`, `imag`. Multiply by the physical $w_i(r)$ and coefficient amplitude. An absent row in a published column has coefficient zero. A missing column is untested.
+- The `catalog` phase writes `atlas-columns/catalog.json` with ordered labels, config/source digests and runtime. The `affine_background` phase checks exact complex-zero normalization and the hand-derived transverse tensor fixture, then all six affine generators. The `atlas_columns` phase has 78 steps, one per input column. Its raw events time each generator and rotation; each atomically published `column-NNN.json` records the catalog digest, six durations, reconstruction status and sparse rows for axes `x,y,z`. Each entry gives a zero-based catalog row index and exact rational strings `real`, `imag`. Multiply by the physical $w_i(r)$ and coefficient amplitude. An absent row in a published column has coefficient zero. A missing column is untested.
 - The `independent_controls` phase runs on the assembled maps. Only `final_export` publishes the complete atlas index, with hashes for the catalog and every column, the controls record and scope flags. Partial checkpoints are write-only diagnostics. The checker does not load or resume them.
 
 The atlas supplies coefficient tests for a future pairing with $E_{\rm full}^{(1)}$. It computes neither that residual nor its contraction on an admissible first-order history. The prepared export would establish no additional nonintegrable tangent, nonlinear gauge direction, constraint rank, common boundary domain or physical degree count. The next dynamical obligations are specified in [stabilization preparation, §5](../../reports/oblate-constraint-stabilization-preparation-2026-11-28/README.md).
+
+## Exact complex-comparison repair
+
+The [first attempt](../../reports/oblate-null-shift-atlas-reconstruction-failure-2026-11-28/README.md), run `f529a149-30b6-4a6d-ad89-45d914238858` at source `1d8392e730f6799de3297bf478850655e55ae746`, stopped at input `(X,1,-1)`, axis `y`, with `round harmonic reconstruction: gamma`. It left seven diagnostic columns and no final atlas. The original source did not print the residual, so a complex symbolic-zero comparison is a diagnosis to test, not a measured root cause.
+
+The repaired core lowers factored amplitudes to the exact rational-function field `QQ_I(x,r,epsilon,w,w_prime)`. Zero tests inspect the normalized numerator. Projection contractions and sparse coefficient inclusion use the same exact field. Unexpected expressions outside that field and inexact floats raise errors. The independent control module compares real and imaginary rational parts separately. No harmonic formula, descriptor, degree cutoff, four-metric identity, integration measure or resource limit changes.
+
+Before the full column loop, the checker must remove an unevaluated `0*I`, reject the nonzero imaginary polynomial `I*x*(x-1)`, and verify the hand-derived mode-zero tensor for input `(X,1,-1)` and the raising branch of `n_y K_z`:
+
+$$
+\frac12\begin{pmatrix}1&-i x d\\-i x d&-d^2\end{pmatrix}
+=\frac13 E_{2,0}+\frac{i}{15}B_{3,0}.
+$$
+
+The final controls also check the discarded `(C_axial,3,0)` coefficient: `-1/15` for either input `(X,1,+/-1)` under `n_x K_z`, and `-i*m/15` under `n_y K_z`. All four normalization flags and the transverse tensor anchors are required by the supervisor. The seven independent control groups, including three deliberate map defects, remain required. Failed reconstruction now prints the normalized residual and identifies the input, axis and Fourier branch.
+
+The retry starts from scratch, with 78 columns, a 900-second wall limit, a 2 GiB sampled process-group RSS limit, and the original two archived reference pins. Passing these newly prepared mathematical controls and the complete atlas remains a scientific-run obligation.
