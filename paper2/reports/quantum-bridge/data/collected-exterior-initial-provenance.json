@@ -1,0 +1,419 @@
+{
+  "run": "2f2b96d3-8793-4338-bae5-2ccc226a4330",
+  "experiment": "23aa56f3-782d-4d27-a73b-d23fae429d89",
+  "source_commit": "7d86ecdc00039bda74a01a302e18e6ea01095113",
+  "reviewed_commit": "121c20887adee78b544b3d4f4f6fe242b2a472f4",
+  "files": {
+    "collected-exterior-initial-results.json": {
+      "bytes": 74811563,
+      "sha256": "9fb539d8f89161ba027c99d8f6c3f5f2058c94c10b327627d4a1beca7a568ae1",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/local-runs/2f2b96d3-8793-4338-bae5-2ccc226a4330/repo/paper2/verification/quantum_bridge/output/collected_exterior_results.json",
+      "durable_path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/paper2-quantum-bridge/collected-exterior-initial-results.json",
+      "repository_path": "paper2/reports/quantum-bridge/data/collected-exterior-initial-results.json"
+    },
+    "collected-exterior-initial-checkpoints.jsonl": {
+      "bytes": 96815022,
+      "sha256": "ebbb2c7ee35bc9d512abb1aefbbe4f8c991ad65a4f5275a03c99c6b5d3ca52c7",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/local-runs/2f2b96d3-8793-4338-bae5-2ccc226a4330/repo/paper2/verification/quantum_bridge/output/collected_exterior_checkpoints.jsonl",
+      "durable_path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/paper2-quantum-bridge/collected-exterior-initial-checkpoints.jsonl",
+      "repository_path": "paper2/reports/quantum-bridge/data/collected-exterior-initial-checkpoints.jsonl"
+    },
+    "collected-exterior-initial.log": {
+      "bytes": 98480170,
+      "sha256": "4546fa57816f747b4338d1d68254dc5069b63130190ff62225034bb32b426c55",
+      "original_path": "/Users/ricfulop/.local/share/openresearch/run-logs/2f2b96d3-8793-4338-bae5-2ccc226a4330.log",
+      "durable_path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/paper2-quantum-bridge/collected-exterior-initial.log",
+      "repository_path": null
+    }
+  },
+  "configuration": {
+    "calculation": "collected_exterior_feasibility",
+    "authorization_deadline_utc": "2026-11-28T16:29:00Z",
+    "wall_limit_seconds": 1800,
+    "memory_limit_bytes": 8589934592,
+    "max_checkpoint_bytes": 268435456,
+    "reference_sha256": "e9a9b7b9ea68fc2a9212c3f16245ee48c6604f5d9b53abbdac8f3e886e0940cd",
+    "radius": "4",
+    "upper": "12",
+    "absolute_tolerance": "1e-8",
+    "relative_tolerance": "1e-8",
+    "arithmetic_reserves": "1e-10",
+    "prior_moment_enclosures": null,
+    "panel_counts": [
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "bounding_panels": 128,
+    "rules": [
+      "midpoint",
+      "simpson"
+    ],
+    "mills_orders": [
+      0,
+      4,
+      8
+    ],
+    "precision": 64,
+    "shared_work_caps": {
+      "max_fd_unknowns": 1,
+      "max_point_evaluations": 1,
+      "max_exact_products": 120000000,
+      "max_stored_values": 5000000,
+      "max_cartesian_calls": 1,
+      "max_projection_products": 1
+    },
+    "source_algebra_caps": {
+      "max_products": 100000000,
+      "max_terms": 100000,
+      "max_cached_couplings": 4096,
+      "max_ell": 16
+    },
+    "collection_caps": {
+      "max_exact_operations": 5000000,
+      "max_interval_operations": 1000000,
+      "max_stored_terms": 1000000,
+      "max_terms_per_map": 100000,
+      "max_cached_radii": 32,
+      "max_point_evaluations": 64,
+      "precision": 64,
+      "max_derivative_order": 4,
+      "max_abs_power": 256,
+      "max_coefficient_bits": 16384
+    },
+    "feasibility_caps": {
+      "max_exact_operations": 5000000,
+      "max_envelope_term_visits": 2000000,
+      "max_live_terms": 100000,
+      "max_abs_power": 256,
+      "max_power_span": 512,
+      "max_mills_order": 16,
+      "max_bounding_panels": 256,
+      "max_panels": 4096,
+      "max_modes": 1000,
+      "max_coefficient_bits": 16384
+    },
+    "pg_source_caps": {
+      "precision": 64,
+      "max_products": 5000000,
+      "max_terms": 100000,
+      "max_moment_steps": 1,
+      "max_series_terms": 2048,
+      "max_point_evaluations": 1
+    },
+    "control_max_exact_operations": 1000000,
+    "production_source_point_queries_required": 0,
+    "production_inverse_solves_required": 0
+  },
+  "source_hashes": {
+    "collected_exterior_check.py": "a62a75ee2e072100efafe67a413ed1a3a7fe15b68a304d0c8b1852aa33d78508",
+    "collected_exterior_controls.py": "59b79b79725c263714860571f7a2cf8155e8896b5f6910c55d65535d9496226a",
+    "collected_third_exterior.py": "4c0ad4e6f375df15ef06045ac26b86a3ad1823461b98af4c271a2970a42e58fc",
+    "collected_exterior_feasibility.py": "1a775ef579569f0a888cb8fbc90afd3e85570a5cfca38fddd3900a020052279c",
+    "collected_exterior_first_reference.json": "e9a9b7b9ea68fc2a9212c3f16245ee48c6604f5d9b53abbdac8f3e886e0940cd",
+    "spherical_origin_reference.py": "ac7322527d5b4d51861d22e89fc04c87ad509a6078f49192005e7eac09ead441",
+    "gaussian_radial_reference.py": "873a6327fda07d9f8b829e20f53c4f437cb9716b070dad2b6db716844d69f1ef",
+    "spherical_york_reference.py": "366580b9321461ace0ce613f185e06b39ad615cd0698f544ca8cc745ed40b1eb",
+    "spherical_green_reference.py": "daecd88439af4a41734c968c77ab842f04a1bc58d07742cec7f29626b572fc2e",
+    "solid_harmonic_reference.py": "756d1bfd162af2faed2fa71166e5e335f1fc8f06db645d1c3d4bfd51d9b04722",
+    "kelvin_exterior_reference.py": "5d995c6bdcded5b0d5e1920427596a20cbc756068427c4184395261be8594175",
+    "localized_exterior_reference.py": "ea21df71b375b8e17957a107df5ede7035251a7998f63ea1bbd9fd95702421eb",
+    "higher_local_geometry.py": "beb2b9a7c00f414d675719f690929a6364025e2ad201adf421aef7631c47075a",
+    "reduced_gaunt_exact.py": "7eeac1165a7fccc10d17a5b414d0ca1e91ae2be14a106a731f713e857ec004b4",
+    "reduced_gaunt_vertices.py": "cd768efe6797f9aed892a41700e50fc55ea048d46a9694be9a373741653d5758",
+    "york_operator_fields.py": "b622d7996c197a28c46085ceb0f980cdb4fe3d8a5339354155abbfc8b7f463d1",
+    "run.py": "fb19630bf04916e7a9e631cdd57a201e6e6ca81fcd6e3e1384c2145759943fc9"
+  },
+  "status": "failed: AssertionError: assessment_complete_coverage; completed evidence retained",
+  "counts": {
+    "control_groups": 8,
+    "required_completed": 22,
+    "required_failed": 1,
+    "moment_budgets_completed": 1056
+  },
+  "wall_seconds": 56.6765273748897,
+  "peak_rss_bytes": 621740032,
+  "checkpoint_count": 11207,
+  "checkpoint_objects_equal_to_log": true,
+  "recorded_ledger_hash_verified": true,
+  "source_hashes_match_snapshot_and_pinned_commit": true,
+  "configuration_matches_frozen_snapshot": true,
+  "feasibility_work": {
+    "exact_operations": 185920,
+    "envelope_term_visits": 1999762,
+    "decimal_operations": 8802316,
+    "derivative_requests": 3171,
+    "inherited_metadata_requests": 265,
+    "cache_hits": 7312,
+    "cache_misses": 2199,
+    "completed_moments": 1056,
+    "candidate_budgets": 57051,
+    "live_terms": 0,
+    "peak_live_terms": 839,
+    "limits": {
+      "max_exact_operations": 5000000,
+      "max_envelope_term_visits": 2000000,
+      "max_live_terms": 100000,
+      "max_abs_power": 256,
+      "max_power_span": 512,
+      "max_mills_order": 16,
+      "max_bounding_panels": 256,
+      "max_panels": 4096,
+      "max_modes": 1000,
+      "max_coefficient_bits": 16384
+    },
+    "field_calls": 0,
+    "source_point_calls": 0,
+    "inverse_calls": 0,
+    "quadrature_integrand_evaluations": 0,
+    "decimal_operations_separately_capped": false,
+    "decimal_counter_scope": "directed bound-arithmetic helper calls, not CPU FLOPs or every Python operation",
+    "decimal_work_boundary": "term/exact work limits, explicit finite schedule/partition ceilings, and the caller's tracked wall/memory limits",
+    "work_units": "coefficient merges/products; positive-envelope term visits; Decimal operations"
+  },
+  "last_envelope_plan": {
+    "kind": "panels",
+    "context": {
+      "family": "r2",
+      "mode": [
+        4,
+        -3
+      ],
+      "moment": "B",
+      "rule": "simpson",
+      "weighted_derivative_order": 4,
+      "mills_retained_terms": 0
+    },
+    "envelope_terms": 7,
+    "cache_hit": false,
+    "bounding_cells": 128,
+    "Gaussian_recurrence_visits": 0,
+    "exact_upcoming_term_visits": 896,
+    "completed_term_visits": 1999762,
+    "remaining_term_visits": 238,
+    "term_visits_if_batch_completed": 2000658,
+    "batch_fits_remaining_term_cap": false,
+    "cumulative_planned_term_visits": 2000658,
+    "global_schedule_plan_complete": false,
+    "scope": "exact next compiled-envelope batch; not a claim that the full schedule fits"
+  },
+  "family_summary": [
+    {
+      "family": "F3",
+      "complete_coverage": true,
+      "status": "unresolved",
+      "completed_moments": 252,
+      "moment_status_counts": {
+        "feasible": 251,
+        "unresolved": 1
+      },
+      "feasible_common_schedules": []
+    },
+    {
+      "family": "r0",
+      "complete_coverage": true,
+      "status": "feasible",
+      "completed_moments": 368,
+      "moment_status_counts": {
+        "feasible": 368
+      },
+      "feasible_common_schedules": [
+        {
+          "rule": "simpson",
+          "panels": 4096,
+          "predicted_nodes_per_family": 8193,
+          "required_moments": 368,
+          "mills_selection": "minimum recorded total per moment at this rule and panel count"
+        }
+      ]
+    },
+    {
+      "family": "r1",
+      "complete_coverage": true,
+      "status": "unresolved",
+      "completed_moments": 368,
+      "moment_status_counts": {
+        "feasible": 366,
+        "unresolved": 2
+      },
+      "feasible_common_schedules": []
+    },
+    {
+      "family": "r2",
+      "complete_coverage": false,
+      "status": null,
+      "completed_moments": 68,
+      "moment_status_counts": {
+        "feasible": 68
+      },
+      "feasible_common_schedules": null
+    }
+  ],
+  "completed_unresolved_moments": [
+    {
+      "family": "F3",
+      "mode": [
+        6,
+        0
+      ],
+      "moment": "T1",
+      "minimum_recorded_candidate": {
+        "rule": "simpson",
+        "panels": 4096,
+        "mills_retained_terms": 4,
+        "remainder_bound": {
+          "decimal": "1.904169025527315484139756985132542880745886057847498156004813172E-8",
+          "upper_float": 1.9041690255273158e-08,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "tail_bound": {
+          "decimal": "5.645384285631752056541128389174450534748567931987411586959149956E-22",
+          "upper_float": 5.645384285631753e-22,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "arithmetic_reserve": {
+          "decimal": "1E-10",
+          "upper_float": 1e-10,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "total_budget": {
+          "decimal": "1.914169025527371937982613302653108292029777802352845641684133047E-8",
+          "upper_float": 1.914169025527372e-08,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "allowance_lower_decimal": "1E-8",
+        "status": "unresolved"
+      }
+    },
+    {
+      "family": "r1",
+      "mode": [
+        4,
+        0
+      ],
+      "moment": "T1",
+      "minimum_recorded_candidate": {
+        "rule": "simpson",
+        "panels": 4096,
+        "mills_retained_terms": 8,
+        "remainder_bound": {
+          "decimal": "2.357568076841642126220722132509102697510172631546865238058476500E-8",
+          "upper_float": 2.3575680768416424e-08,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "tail_bound": {
+          "decimal": "6.699528654712739293895015592864697456408679600873304128809789038E-21",
+          "upper_float": 6.69952865471274e-21,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "arithmetic_reserve": {
+          "decimal": "1E-10",
+          "upper_float": 1e-10,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "total_budget": {
+          "decimal": "2.367568076842312079086193406438492199069459101292506106018563831E-8",
+          "upper_float": 2.3675680768423122e-08,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "allowance_lower_decimal": "1E-8",
+        "status": "unresolved"
+      }
+    },
+    {
+      "family": "r1",
+      "mode": [
+        6,
+        0
+      ],
+      "moment": "T1",
+      "minimum_recorded_candidate": {
+        "rule": "simpson",
+        "panels": 4096,
+        "mills_retained_terms": 4,
+        "remainder_bound": {
+          "decimal": "2.322350196514616766296259456232248967399291995381191160379795185E-8",
+          "upper_float": 2.322350196514617e-08,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "tail_bound": {
+          "decimal": "1.533501008800269128580997705663777465594786676750500966455582206E-22",
+          "upper_float": 1.5335010088002692e-22,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "arithmetic_reserve": {
+          "decimal": "1E-10",
+          "upper_float": 1e-10,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "total_budget": {
+          "decimal": "2.332350196514632101306347458923534777376348633155847108246562691E-8",
+          "upper_float": 2.3323501965146322e-08,
+          "float_status": "upward",
+          "nonzero_decimal": true
+        },
+        "allowance_lower_decimal": "1E-8",
+        "status": "unresolved"
+      }
+    }
+  ],
+  "complete_coverage": false,
+  "arithmetic_reserve_verified": false,
+  "full_provider_acceptance_established": false,
+  "independent_mixed_functional_validation": false,
+  "four_point_evaluated": false,
+  "scope": "Persisted bound-budget assessment only; no scientific source/field/control calls performed by this archival audit.",
+  "report_copies": {
+    "repository": {
+      "path": "paper2/reports/quantum-bridge/collected-exterior-initial-result.md",
+      "sha256": "a742db358d8ef8e2d3c134aa021d20c10f659f8f7d075748698353ffbf61e651"
+    },
+    "durable": {
+      "path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/paper2-quantum-bridge/collected-exterior-initial-result.md",
+      "sha256": "b58201d6fce0bcec733925429d25a21442011eec93121fb88cce52d860347f7d"
+    },
+    "difference": "Relative archive links only: repository data/ prefix removed for flat durable artifact directory; mathematical prose unchanged."
+  },
+  "control_snapshot_qualification": {
+    "affected_groups": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "field": "work.public_feasibility_work",
+    "cause": "Mutable cumulative list shared by historical group work snapshots; raw callback values preserved.",
+    "final_public_work_entries": 10,
+    "callback_public_work_entries": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "detail_values_and_pass_flags_unchanged": true,
+    "full_group_object_equality_claimed": false
+  }
+}
