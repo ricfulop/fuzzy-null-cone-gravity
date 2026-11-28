@@ -1,0 +1,121 @@
+{
+  "run_id": "3327d7e4-1cac-48b5-a3e6-75db6778ce92",
+  "source_commit": "467e56c6a4f91a7bddc8be4dc309773ae1a1095b",
+  "source_repository": "/Users/ricfulop/OpenResearch/fuzzy-null-cone-gravity",
+  "wall_seconds": 300,
+  "memory_bytes": 2147483648,
+  "approval_cutoff_utc": "2026-11-28T15:00:00+00:00",
+  "environment_overrides": {
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONOPTIMIZE": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "supervisor_python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "scientific_invocations": 0,
+  "remote_jobs": 0,
+  "GPU_jobs": 0,
+  "rss_measurement": "sampled child process-group RSS; not a hard OS cap",
+  "start_utc": "2026-11-28T14:36:09.087727+00:00",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "source_sha256_before": {
+    "verification/oblate_compact_second_condition_20261128/run_bounded.py": "9e53095c1808e4a899e76cc112abfb326a0254d0d15bf2628d6289289f80c5c1",
+    "verification/oblate_compact_second_condition_20261128/test_run_bounded.py": "0ab90f6a9ac25d9fbe9943426639bc1f2fc5c18f59f1c90c97b8ad90fdebee8f",
+    "verification/oblate_compact_second_condition_20261128/run.sh": "06f1c5a562f1ed79369a2ad691cd4e297e847491d1cffff7f3165f971f299d8f",
+    "verification/oblate_compact_second_condition_20261128/check_second_condition.py": "bd04c86ef5645a8d421506111a1511c110bb59b2834224a49bb6ca8b4f84a4d9",
+    "verification/oblate_compact_second_condition_20261128/run-config.json": "b072efb2a97ff4d7a845cfdc7d0d97419c3c479b6822a726a8f51351b07dac0b",
+    "verification/oblate_compact_second_condition_20261128/view-config.json": "eb16db98c9700d556b81337cc77c66d099c427ec1b5e226820297fd1125a6df7",
+    "verification/oblate_compact_second_condition_20261128/view.xml": "2d153fdf14cc5904d3f95e8dd530a6986dae1f8fe70f6d6e5216426d085f9680",
+    "verification/oblate_compact_second_condition_20261128/README.md": "43c4241c6a09d989f14274437c24aa1d5582aee0d2aa607c1a59b13fd6c01344",
+    "verification/oblate_shift_complement_20261128/check_shift_complement.py": "d81ad66f224bec9d2301c749c9c2041f72664c159a89e4fb663b87e06caba4c3",
+    "verification/oblate_odd_lapse_sign_20261128/check_odd_lapse.py": "ae6e806cfce2aaf0811b85b14929c3886f1cd74f752deface86c4fce0b9ed31f",
+    "verification/oblate_compact_residual_point_20261128/check_compact_residual.py": "38e24371672aaa7ea79dd29967e06c761d12c3e80e880aec8e15b19fc17dc6b6",
+    "reports/oblate-compact-residual-point-pass-2026-11-28/README.md": "1220f66dfa2a7f85c7a620662e422a4f1a81732af60f0de1a49eb14ec200c888",
+    "reports/oblate-compact-time-jet-preparation-2026-11-28/README.md": "565f7a164e46d95187d3f85d4bcfef322d328a28984a182c1f976fe37a766f7d",
+    "reports/oblate-compact-source-compatibility-preparation-2026-11-28/README.md": "fe77943ac631124597fb53776e47f969d36a05f57d2f79c1255196e8c8d098e0"
+  },
+  "configuration": {
+    "memory_bytes": 2147483648,
+    "threads": 1,
+    "approval_cutoff_utc": "2026-11-28T15:00:00+00:00",
+    "python_version": "3.12",
+    "sympy_version": "1.14.0",
+    "wall_seconds": 300,
+    "method_id": "n3_odd_compact_second_condition_wronskian_v1",
+    "dependencies": {
+      "shift_helper": {
+        "path": "verification/oblate_shift_complement_20261128/check_shift_complement.py",
+        "commit": "8d4b6f8d89f6b4a490697ce5266a9f44aeffb7a2",
+        "sha256": "d81ad66f224bec9d2301c749c9c2041f72664c159a89e4fb663b87e06caba4c3"
+      },
+      "odd_helper": {
+        "path": "verification/oblate_odd_lapse_sign_20261128/check_odd_lapse.py",
+        "commit": "8d4b6f8d89f6b4a490697ce5266a9f44aeffb7a2",
+        "sha256": "ae6e806cfce2aaf0811b85b14929c3886f1cd74f752deface86c4fce0b9ed31f"
+      },
+      "point_helper": {
+        "path": "verification/oblate_compact_residual_point_20261128/check_compact_residual.py",
+        "commit": "8d4b6f8d89f6b4a490697ce5266a9f44aeffb7a2",
+        "sha256": "38e24371672aaa7ea79dd29967e06c761d12c3e80e880aec8e15b19fc17dc6b6"
+      },
+      "point_pass": {
+        "path": "reports/oblate-compact-residual-point-pass-2026-11-28/README.md",
+        "commit": "8d4b6f8d89f6b4a490697ce5266a9f44aeffb7a2",
+        "sha256": "1220f66dfa2a7f85c7a620662e422a4f1a81732af60f0de1a49eb14ec200c888"
+      },
+      "time_jet": {
+        "path": "reports/oblate-compact-time-jet-preparation-2026-11-28/README.md",
+        "commit": "8d4b6f8d89f6b4a490697ce5266a9f44aeffb7a2",
+        "sha256": "565f7a164e46d95187d3f85d4bcfef322d328a28984a182c1f976fe37a766f7d"
+      },
+      "compact_source": {
+        "path": "reports/oblate-compact-source-compatibility-preparation-2026-11-28/README.md",
+        "commit": "8d4b6f8d89f6b4a490697ce5266a9f44aeffb7a2",
+        "sha256": "fe77943ac631124597fb53776e47f969d36a05f57d2f79c1255196e8c8d098e0"
+      }
+    },
+    "moment_terms": 24,
+    "point": {
+      "N": 3,
+      "m": 0,
+      "ell": 1,
+      "r": "3/2",
+      "epsilon": "1/100",
+      "delta": "1/225",
+      "a": "1/15"
+    },
+    "entry_rounding_bits": 128
+  },
+  "checker_input_sha256": {
+    "shift_helper": "d81ad66f224bec9d2301c749c9c2041f72664c159a89e4fb663b87e06caba4c3",
+    "odd_helper": "ae6e806cfce2aaf0811b85b14929c3886f1cd74f752deface86c4fce0b9ed31f",
+    "point_helper": "38e24371672aaa7ea79dd29967e06c761d12c3e80e880aec8e15b19fc17dc6b6",
+    "point_pass": "1220f66dfa2a7f85c7a620662e422a4f1a81732af60f0de1a49eb14ec200c888",
+    "time_jet": "565f7a164e46d95187d3f85d4bcfef322d328a28984a182c1f976fe37a766f7d",
+    "compact_source": "fe77943ac631124597fb53776e47f969d36a05f57d2f79c1255196e8c8d098e0",
+    "config": "b072efb2a97ff4d7a845cfdc7d0d97419c3c479b6822a726a8f51351b07dac0b",
+    "checker": "bd04c86ef5645a8d421506111a1511c110bb59b2834224a49bb6ca8b4f84a4d9"
+  },
+  "child_cwd": "/Users/ricfulop/.local/share/openresearch/local-runs/3327d7e4-1cac-48b5-a3e6-75db6778ce92/repo/paper1/run-output/3327d7e4-1cac-48b5-a3e6-75db6778ce92/sources",
+  "command": [
+    "uv",
+    "run",
+    "--isolated",
+    "--no-project",
+    "--python",
+    "3.12",
+    "--with",
+    "sympy==1.14.0",
+    "python",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/3327d7e4-1cac-48b5-a3e6-75db6778ce92/repo/paper1/run-output/3327d7e4-1cac-48b5-a3e6-75db6778ce92/sources/verification/oblate_compact_second_condition_20261128/check_second_condition.py",
+    "--config",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/3327d7e4-1cac-48b5-a3e6-75db6778ce92/repo/paper1/run-output/3327d7e4-1cac-48b5-a3e6-75db6778ce92/sources/verification/oblate_compact_second_condition_20261128/run-config.json",
+    "--output",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/3327d7e4-1cac-48b5-a3e6-75db6778ce92/repo/paper1/run-output/3327d7e4-1cac-48b5-a3e6-75db6778ce92/outputs/second-condition-certificate.json"
+  ]
+}
