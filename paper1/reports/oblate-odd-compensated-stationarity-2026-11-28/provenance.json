@@ -1,0 +1,100 @@
+{
+  "status": "independent_mathematical_review_accepted",
+  "base_commit": "dbc6bf89d86d262f84f593f9040d9b445cad4ac8",
+  "setting": {
+    "model": "original_static_linearized_oblate_shell",
+    "N": 3,
+    "m": 0,
+    "ell": 1,
+    "sector": "equatorially_odd_polar",
+    "epsilon": "1/100",
+    "r_shell": [
+      "1",
+      "2"
+    ],
+    "retained_metric_profiles": [
+      "lambda1",
+      "X1",
+      "V_polar1"
+    ],
+    "stationary_initial_momentum": 0,
+    "metric_data": "smooth compactly supported in (1,2) and Lq=0",
+    "lapse": "smooth on [1,2] with zero endpoint values"
+  },
+  "source_pins": [
+    {
+      "path": "paper1/sections/oblate_spatial_domain.tex",
+      "commit": "dbc6bf89d86d262f84f593f9040d9b445cad4ac8",
+      "sha256": "8ba834d0477b6a0278f92c4c5e0303c565bae6e787d0ed8bc573a0f81f4d62f7"
+    },
+    {
+      "path": "paper1/reports/oblate-odd-stationary-radial-block-preparation-2026-11-28/README.md",
+      "commit": "dbc6bf89d86d262f84f593f9040d9b445cad4ac8",
+      "sha256": "8c2f0cf3a75cb7daf294350ef2cb54d88fe9b3de519a6bfb3ccb3cb69335cd3c"
+    },
+    {
+      "path": "paper1/reports/oblate-compact-source-compatibility-preparation-2026-11-28/README.md",
+      "commit": "dbc6bf89d86d262f84f593f9040d9b445cad4ac8",
+      "sha256": "fe77943ac631124597fb53776e47f969d36a05f57d2f79c1255196e8c8d098e0"
+    },
+    {
+      "path": "paper1/reports/oblate-curvature-hessian-boundary-preparation-2026-11-28/README.md",
+      "commit": "dbc6bf89d86d262f84f593f9040d9b445cad4ac8",
+      "sha256": "4777fcea1894112ceadcfe7a3c909a2cd81c059d6effa4f90ce7396533a42a5e"
+    },
+    {
+      "path": "paper1/reports/oblate-odd-lapse-sign-preparation-2026-11-28/README.md",
+      "commit": "dbc6bf89d86d262f84f593f9040d9b445cad4ac8",
+      "sha256": "2ef9e8dc0b24d86968a6b19352f0f88620a875dd4ecb75467510766d3b6bacfe"
+    },
+    {
+      "path": "paper1/reports/oblate-odd-lapse-sign-pass-2026-11-28/README.md",
+      "commit": "dbc6bf89d86d262f84f593f9040d9b445cad4ac8",
+      "sha256": "a45ba434e17e275a0dfd97cc8cbefd5219b6665b7ccecf7d9a613a61333a4769"
+    },
+    {
+      "path": "paper1/reports/oblate-compact-time-jet-preparation-2026-11-28/README.md",
+      "commit": "dbc6bf89d86d262f84f593f9040d9b445cad4ac8",
+      "sha256": "565f7a164e46d95187d3f85d4bcfef322d328a28984a182c1f976fe37a766f7d"
+    },
+    {
+      "path": "paper1/reports/oblate-compact-all-orders-closure-preparation-2026-11-28/README.md",
+      "commit": "dbc6bf89d86d262f84f593f9040d9b445cad4ac8",
+      "sha256": "ce33c32feeb23984f4bc2ce442ac9cd29a5ff6bfa1c4c264599d797a907bf3f7"
+    }
+  ],
+  "proof_steps": [
+    "Use the accepted invertible radial block B and strict A=C+b^T B^-1 b<0 on the entire closed shell.",
+    "The half-normalized scalar row gives L_y^* alpha=beta*(alpha_prime-alpha/r)/2.",
+    "Eliminate both radial metric variables from the X row and the scalar constraint.",
+    "Use beta+rho*b=-B*eV/2, a+rho*C=bV/2 and D_ang+R*I1=1.",
+    "The (X,alpha) principal form is A*(xi-rho*eta/2)^2-rho*eta^2/3 and its determinant is -rho*A/3>0.",
+    "On the outer source-free collars the V row gives alpha=c*r. Each Dirichlet endpoint sets that collar constant to zero.",
+    "Regular coupled ODE uniqueness and the radial algebraic equations force X=alpha=0 and y=0.",
+    "The unique scalar Dirichlet inverse identifies alpha[q] and gives Qc intersect ker(Acal)={0}."
+  ],
+  "scope": {
+    "compact_constrained_stationary_pair_with_smooth_Dirichlet_lapse_excluded": true,
+    "compact_lapse_equivalent_to_Dirichlet_lapse_for_stationary_rows_with_compact_q": true,
+    "Qc_intersection_ker_Acal_trivial": true,
+    "K_injectivity_established": false,
+    "ker_E_excluded": false,
+    "finite_closure_identity_established": false,
+    "nonstationary_all_orders_existence_resolved": false,
+    "common_invariant_Hamiltonian_domain_established": false,
+    "well_posed_evolution_established": false,
+    "nonlinear_stabilization_established": false,
+    "final_Dirac_classification_established": false,
+    "physical_DOF_count_established": false
+  },
+  "prior_hand_reviews": {
+    "augmented_principal_and_collar": "msg_3ed8e4c1",
+    "independent_support_review": "msg_c631a0cb"
+  },
+  "operations": [
+    "hand_derivation",
+    "read_frozen_owning_sources",
+    "stdlib_hash_JSON_and_static_hygiene"
+  ],
+  "new_scientific_invocations": 0
+}
