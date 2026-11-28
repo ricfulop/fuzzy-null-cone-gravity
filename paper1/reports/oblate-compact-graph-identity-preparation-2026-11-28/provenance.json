@@ -1,0 +1,142 @@
+{
+  "status": "independent_mathematical_method_review_accepted",
+  "base_commit": "2695ae3d20d18b3ffe3709b4f0c659dc270ce51d",
+  "setting": {
+    "model": "original_static_linearized_oblate_shell",
+    "N": 3,
+    "m": 0,
+    "ell": 1,
+    "sector": "real_equatorially_odd_polar",
+    "epsilon": "1/100",
+    "r_shell": [
+      "1",
+      "2"
+    ],
+    "free_profile_space": "compact scalar-row profiles (u,X)",
+    "candidate_gate": "(1,-T_g) E_f (T_g,1)^T = 0"
+  },
+  "source_pins": [
+    {
+      "path": "paper1/reports/oblate-local-constraint-projection-2026-11-28/README.md",
+      "commit": "2695ae3d20d18b3ffe3709b4f0c659dc270ce51d",
+      "git_blob": "b56030008502376054e7077d67b01c3600a7bbcd",
+      "sha256": "6625bda7f897730a1f7c39ca413105e460ba69a758d83acdcc99d7a563d2fd98"
+    },
+    {
+      "path": "paper1/reports/oblate-local-constraint-projection-2026-11-28/provenance.json",
+      "commit": "2695ae3d20d18b3ffe3709b4f0c659dc270ce51d",
+      "git_blob": "3c2cf67d3770543a232fc34664a329a821196408",
+      "sha256": "82b1fa76b5097474de09a43a8c58f7030656c2c7ab8d82c2abd5395c3acba350"
+    },
+    {
+      "path": "paper1/reports/oblate-compact-source-compatibility-preparation-2026-11-28/README.md",
+      "commit": "2695ae3d20d18b3ffe3709b4f0c659dc270ce51d",
+      "git_blob": "915192f3b2f89d2198626400778727cedcfcc668",
+      "sha256": "fe77943ac631124597fb53776e47f969d36a05f57d2f79c1255196e8c8d098e0"
+    },
+    {
+      "path": "paper1/reports/oblate-compact-time-jet-preparation-2026-11-28/README.md",
+      "commit": "2695ae3d20d18b3ffe3709b4f0c659dc270ce51d",
+      "git_blob": "3681d982ec601a74f2132e80c93339f97cbff6d4",
+      "sha256": "565f7a164e46d95187d3f85d4bcfef322d328a28984a182c1f976fe37a766f7d"
+    },
+    {
+      "path": "paper1/reports/oblate-compact-all-orders-closure-preparation-2026-11-28/README.md",
+      "commit": "2695ae3d20d18b3ffe3709b4f0c659dc270ce51d",
+      "git_blob": "f675d070f3767070e9633a7b10425bc24513de19",
+      "sha256": "ce33c32feeb23984f4bc2ce442ac9cd29a5ff6bfa1c4c264599d797a907bf3f7"
+    },
+    {
+      "path": "paper1/reports/oblate-compact-second-condition-preparation-2026-11-28/README.md",
+      "commit": "2695ae3d20d18b3ffe3709b4f0c659dc270ce51d",
+      "git_blob": "c7b95fb5c544af21443d69d73cd16bdf2a7d2a0c",
+      "sha256": "f8ba2ea5b8b37d79b5fb04ce866cc852652cf9939ecc7adf5d05306e1b6bd2bf"
+    },
+    {
+      "path": "paper1/reports/oblate-compact-second-condition-pass-2026-11-28/README.md",
+      "commit": "2695ae3d20d18b3ffe3709b4f0c659dc270ce51d",
+      "git_blob": "10355ec0f0f50ddcc78ef0ebd0a86254d6d21a07",
+      "sha256": "81cce6c95cb052b5ab5b40b6f32151c20ef8913f3ce9b2c3667b45c90fdd741c"
+    },
+    {
+      "path": "paper1/reports/oblate-shift-complement-preparation-2026-11-28/README.md",
+      "commit": "2695ae3d20d18b3ffe3709b4f0c659dc270ce51d",
+      "git_blob": "6f60ac2b38ece8104d03d4fe2be28b0395cc3518",
+      "sha256": "82db1d4721dadfdffeea15ea8e0177d0a484963c23aa5ae685e734a09173f8b2"
+    },
+    {
+      "path": "paper1/verification/oblate_compact_second_condition_20261128/check_second_condition.py",
+      "commit": "2695ae3d20d18b3ffe3709b4f0c659dc270ce51d",
+      "git_blob": "097d6dc14a4b1d8a5b30114e8caa89758659e7fc",
+      "sha256": "bd04c86ef5645a8d421506111a1511c110bb59b2834224a49bb6ca8b4f84a4d9"
+    },
+    {
+      "path": "paper1/verification/oblate_odd_lapse_sign_20261128/check_odd_lapse.py",
+      "commit": "2695ae3d20d18b3ffe3709b4f0c659dc270ce51d",
+      "git_blob": "58c35146cba50e0ee8e69af9fff2e4418d3be01e",
+      "sha256": "ae6e806cfce2aaf0811b85b14929c3886f1cd74f752deface86c4fce0b9ed31f"
+    }
+  ],
+  "method_obligations": [
+    "Use the local operator E_loc=K_c H, not the full Dirichlet operator with its rank-one mu(q) z_* / J0 correction.",
+    "Reconstruct every primitive angular weight over Q(r) as a finite sum of x^(2n) (1+delta x^2)^(-k) terms before specializing the radius.",
+    "Restore the full physical shift operator J_R, including retained b' and omega' terms, and take J_R^* with the radial pairing dr.",
+    "Use all three retained curvature covector rows (w_lambda,w_X,w_V), including beta_X and -a (w_V/beta_V)' in the X residual.",
+    "Integrate elementary basis-pair and derivative-stencil weights before composing matrices, Schur projections, inverses and radial differential operators over Q(r,tau).",
+    "Normal-order the scalar graph operator with the derivation partial_r + ((tau-R^-1)/r) partial_tau.",
+    "For a positive result, prove every reduced numerator is zero and choose one common real interval where all denominator factors are smooth and nonzero.",
+    "For a negative result, a single nonzero reduced coefficient at a regular rational formal pair (rhat,tauhat) disproves only this graph identity."
+  ],
+  "exact_field": {
+    "field": "Q(r,tau)",
+    "epsilon": "1/100",
+    "delta": "1/(100*r^2)",
+    "R": "1+delta",
+    "tau": "atan(sqrt(delta))/sqrt(delta)",
+    "derivation": "partial_r + ((tau - 1/R)/r) partial_tau",
+    "moments": {
+      "definition": "J[n,k] = integral_0^1 x^(2n)/(1+delta*x^2)^k dx",
+      "base": [
+        "J[n,0]=1/(2*n+1)",
+        "J[0,1]=tau"
+      ],
+      "J0k_recurrence": "J[0,k]=(R^(1-k)+(2*k-3)*J[0,k-1])/(2*(k-1)) for k>=2",
+      "Jnk_recurrence": "J[n,k]=(J[n-1,k-1]-J[n-1,k])/delta for n,k>=1"
+    }
+  },
+  "off_curve_nonidentity": {
+    "mathematically_valid": true,
+    "regularity_requirements": [
+      "all final or pathwise denominators are nonzero",
+      "radial derivatives are taken before specialization or propagated by the exact derivation",
+      "the chosen witness evaluates a reduced numerator to a nonzero value"
+    ],
+    "scope": "certifies algebraic nonidentity of the graph operator only; gives no physical point value or sign"
+  },
+  "scope": {
+    "graph_coefficients_evaluated": false,
+    "graph_identity_tested": false,
+    "checker_contract_specified": false,
+    "runtime_or_resource_limit_proposed": false,
+    "nonzero_all_orders_data_established": false,
+    "weak_star_totality_disproved": false,
+    "finite_stabilization_established": false,
+    "common_invariant_Hamiltonian_domain_established": false,
+    "well_posed_evolution_established": false,
+    "nonlinear_stabilization_established": false,
+    "final_Dirac_classification_established": false,
+    "physical_DOF_count_established": false
+  },
+  "prior_hand_reviews": {
+    "primary_field_feasibility": "msg_f671a573",
+    "independent_field_feasibility": "msg_0d1e7d53",
+    "local_plus_rank_one_split": "msg_339c7288",
+    "structural_projection": "msg_fc2a7528"
+  },
+  "operations": [
+    "hand_derivation",
+    "read_frozen_owning_sources",
+    "stdlib_hash_JSON_and_static_hygiene"
+  ],
+  "new_scientific_invocations": 0
+}
