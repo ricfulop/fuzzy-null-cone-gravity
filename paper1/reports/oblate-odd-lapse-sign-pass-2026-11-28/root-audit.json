@@ -1,0 +1,90 @@
+{
+  "run_id": "1b70e176-1fea-49fe-acf5-4fa7486f08dd",
+  "source_commit": "cb0f04a0a4ade28b8d5237a89c191abba9f3a6f3",
+  "audit_type": "independent standard-library exact replay of stored matrix evidence; no project or scientific module imported",
+  "certificate_sha256": "06874495508074860febfe2ebc101ba4e3ac8c912940e0ea1696a8d112e012ac",
+  "certificate_bytes": 1052521,
+  "terminal_marker_verified": true,
+  "frozen_source_count": 12,
+  "source_before_after_snapshots_and_Git_identical": true,
+  "historical_dependency_pins_verified": 4,
+  "child_event_count": 17,
+  "child_events_match_engine": true,
+  "completed_child_stages": [
+    "input_verification",
+    "odd_columns",
+    "integrand_normalization",
+    "manufactured_controls",
+    "interval_cover",
+    "inertia_anchor",
+    "result_assembly",
+    "final_export"
+  ],
+  "manufactured_control_count": 8,
+  "cover_cells": 30,
+  "gap_free_a_interval": [
+    "1/20",
+    "1/10"
+  ],
+  "max_depth": 5,
+  "nested_Gram_sizes": [
+    5,
+    6
+  ],
+  "exact_row_bounds_replayed": 330,
+  "both_sided_inverse_pairs_checked": 60,
+  "anchor_congruences_checked": 2,
+  "inertias": {
+    "5": {
+      "positive": 4,
+      "negative": 1,
+      "zero": 0
+    },
+    "6": {
+      "positive": 4,
+      "negative": 2,
+      "zero": 0
+    }
+  },
+  "schur_sign": -1,
+  "strict_bounds": {
+    "5": {
+      "maximum_exact": "6268901628813026055621471895265055539392240901047364417384375052147235413935704921670710002126718933711182498674321313/6483792342353966423817767328813209043812636619461861322727969851587363214691943985184043986228090801094498948029357013",
+      "maximum_approximate": 0.9668572492463687
+    },
+    "6": {
+      "maximum_exact": "6697799617912404809725982529133822088398349170259498126017111417666607854938858500207951394454285431483890629234499538200489884908055711527763/17873970232707679565268081483389508885854218547729060232648482214863157774852303895502014004866817175654015878833266054710199851749169575932293",
+      "maximum_approximate": 0.3747236641166641
+    }
+  },
+  "executed_runtime": {
+    "python_executable": "/Users/ricfulop/Library/Caches/uv/builds-v0/.tmpSmQytg/bin/python",
+    "python_version": "3.12.11",
+    "python_version_info": {
+      "major": 3,
+      "micro": 11,
+      "minor": 12
+    },
+    "sympy_version": "1.14.0",
+    "sys_version": "3.12.11 (main, Oct  7 2025, 15:53:48) [Clang 20.1.4 ]"
+  },
+  "supervisor_elapsed_seconds": 3.7745855001267046,
+  "rss_sample_count": 12,
+  "sampled_peak_group_rss_bytes": 104873984,
+  "evidence_limits": [
+    "The 21 angular moment specifications were checked structurally, not re-derived.",
+    "The dyadic entrywise intervals were checked for ordering and grid membership, not recomputed from moment integrands.",
+    "Inverse products, interval residual row sums, nested cover and inertia congruences were independently replayed exactly from stored rationals.",
+    "This audit made no scientific checker invocation and establishes no original endpoint trace or common invariant domain."
+  ],
+  "scope": {
+    "common_invariant_domain_established": false,
+    "final_Dirac_classification_established": false,
+    "odd_sector_only": true,
+    "original_endpoint_traces_established": false,
+    "physical_DOF_count_established": false,
+    "physical_inverse_norm_bound_established": false
+  },
+  "scientific_invocations": 0,
+  "scientific_modules_imported": false
+}
