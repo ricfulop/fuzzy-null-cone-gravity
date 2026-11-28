@@ -1,0 +1,57 @@
+{
+  "kind": "root_independent_mocked_supervisor_validation",
+  "source_sha256": {
+    "README.md": "67c562abb4eeb9f66fe38870ef529f719173245372399311700c076b2c849f6d",
+    "check_second_condition.py": "bd04c86ef5645a8d421506111a1511c110bb59b2834224a49bb6ca8b4f84a4d9",
+    "run-config.json": "b072efb2a97ff4d7a845cfdc7d0d97419c3c479b6822a726a8f51351b07dac0b",
+    "run.sh": "06f1c5a562f1ed79369a2ad691cd4e297e847491d1cffff7f3165f971f299d8f",
+    "run_bounded.py": "9e53095c1808e4a899e76cc112abfb326a0254d0d15bf2628d6289289f80c5c1",
+    "test_run_bounded.py": "0ab90f6a9ac25d9fbe9943426639bc1f2fc5c18f59f1c90c97b8ad90fdebee8f",
+    "view-config.json": "eb16db98c9700d556b81337cc77c66d099c427ec1b5e226820297fd1125a6df7",
+    "view.xml": "2d153fdf14cc5904d3f95e8dd530a6986dae1f8fe70f6d6e5216426d085f9680"
+  },
+  "source_sha256_after": {
+    "README.md": "67c562abb4eeb9f66fe38870ef529f719173245372399311700c076b2c849f6d",
+    "check_second_condition.py": "bd04c86ef5645a8d421506111a1511c110bb59b2834224a49bb6ca8b4f84a4d9",
+    "run-config.json": "b072efb2a97ff4d7a845cfdc7d0d97419c3c479b6822a726a8f51351b07dac0b",
+    "run.sh": "06f1c5a562f1ed79369a2ad691cd4e297e847491d1cffff7f3165f971f299d8f",
+    "run_bounded.py": "9e53095c1808e4a899e76cc112abfb326a0254d0d15bf2628d6289289f80c5c1",
+    "test_run_bounded.py": "0ab90f6a9ac25d9fbe9943426639bc1f2fc5c18f59f1c90c97b8ad90fdebee8f",
+    "view-config.json": "eb16db98c9700d556b81337cc77c66d099c427ec1b5e226820297fd1125a6df7",
+    "view.xml": "2d153fdf14cc5904d3f95e8dd530a6986dae1f8fe70f6d6e5216426d085f9680"
+  },
+  "author_validation_sha256": "c019f479d85ce56b68d0ade2779efeee8da7a1e971e99a06e0bd77f51f58244b",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_run_bounded"
+      ],
+      "cwd": "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_ebe236b2-cf90-46bf-b969-d9f5365cf973/paper1/verification/oblate_compact_second_condition_20261128",
+      "exit_code": 0,
+      "elapsed_seconds": 2.98069562506862,
+      "stdout": "",
+      "stderr": "test_expired_window_cannot_dispatch (test_run_bounded.DispatchTests.test_expired_window_cannot_dispatch) ... ok\ntest_missing_identity_cannot_dispatch (test_run_bounded.DispatchTests.test_missing_identity_cannot_dispatch) ... ok\ntest_modified_historical_input_cannot_dispatch (test_run_bounded.DispatchTests.test_modified_historical_input_cannot_dispatch) ... ok\ntest_modified_source_cannot_dispatch (test_run_bounded.DispatchTests.test_modified_source_cannot_dispatch) ... ok\ntest_only_snapshot_bytes_dispatched_and_fresh_directory_required (test_run_bounded.DispatchTests.test_only_snapshot_bytes_dispatched_and_fresh_directory_required) ... ok\ntest_popen_reads_only_snapshot_relative_inputs (test_run_bounded.DispatchTests.test_popen_reads_only_snapshot_relative_inputs) ... ok\ntest_report_mismatch_cannot_dispatch (test_run_bounded.DispatchTests.test_report_mismatch_cannot_dispatch) ... ok\ntest_all_higher_gram_grades_in_same_triangular_solve (test_run_bounded.EvidenceTests.test_all_higher_gram_grades_in_same_triangular_solve) ... ok\ntest_all_unresolved_prefixes_and_causes (test_run_bounded.EvidenceTests.test_all_unresolved_prefixes_and_causes) ... ok\ntest_both_actual_signs_accepted (test_run_bounded.EvidenceTests.test_both_actual_signs_accepted) ... ok\ntest_child_structural_failure_ignores_even_a_pass_shaped_file (test_run_bounded.EvidenceTests.test_child_structural_failure_ignores_even_a_pass_shaped_file) ... ok\ntest_clean_unresolved_zero_exit_and_marker (test_run_bounded.EvidenceTests.test_clean_unresolved_zero_exit_and_marker) ... ok\ntest_console_backpressure_preserves_archived_log (test_run_bounded.EvidenceTests.test_console_backpressure_preserves_archived_log) ... ok\ntest_empty_rss_sample_set_is_unknown (test_run_bounded.EvidenceTests.test_empty_rss_sample_set_is_unknown) ... ok\ntest_exact_moment_rejects_in_range_mutation (test_run_bounded.EvidenceTests.test_exact_moment_rejects_in_range_mutation) ... ok\ntest_existing_terminal_json_is_preserved (test_run_bounded.EvidenceTests.test_existing_terminal_json_is_preserved) ... ok\ntest_failed_execution_write_cannot_commit_pass_metrics (test_run_bounded.EvidenceTests.test_failed_execution_write_cannot_commit_pass_metrics) ... ok\ntest_failed_progress_is_structural_in_lifecycle (test_run_bounded.EvidenceTests.test_failed_progress_is_structural_in_lifecycle) ... ok\ntest_large_rational_and_non_exact_json (test_run_bounded.EvidenceTests.test_large_rational_and_non_exact_json) ... ok\ntest_log_rejects_wrong_pairs_and_digests (test_run_bounded.EvidenceTests.test_log_rejects_wrong_pairs_and_digests) ... ok\ntest_nonzero_componentwise_correction (test_run_bounded.EvidenceTests.test_nonzero_componentwise_correction) ... ok\ntest_normal_exit_eperm_empty_and_exact_raw_log (test_run_bounded.EvidenceTests.test_normal_exit_eperm_empty_and_exact_raw_log) ... ok\ntest_old_residual_failures_and_both_open_band_edges (test_run_bounded.EvidenceTests.test_old_residual_failures_and_both_open_band_edges) ... ok\ntest_pass_metrics_follow_authenticated_terminal_records (test_run_bounded.EvidenceTests.test_pass_metrics_follow_authenticated_terminal_records) ... ok\ntest_physical_powers_and_both_beta_grades (test_run_bounded.EvidenceTests.test_physical_powers_and_both_beta_grades) ... ok\ntest_post_run_hash_change_invalidates_unresolved (test_run_bounded.EvidenceTests.test_post_run_hash_change_invalidates_unresolved) ... ok\ntest_rejects_inconsistent_evidence (test_run_bounded.EvidenceTests.test_rejects_inconsistent_evidence) ... ok\ntest_resource_stop_keeps_sample_and_fails (test_run_bounded.EvidenceTests.test_resource_stop_keeps_sample_and_fails) ... ok\ntest_sampling_timeout_is_capped_by_remaining_budget (test_run_bounded.EvidenceTests.test_sampling_timeout_is_capped_by_remaining_budget) ... ok\ntest_signal_after_terminal_boundary_is_outside_the_decision (test_run_bounded.EvidenceTests.test_signal_after_terminal_boundary_is_outside_the_decision) ... ok\ntest_signal_before_spawn (test_run_bounded.EvidenceTests.test_signal_before_spawn) ... ok\ntest_signal_during_certificate_validation_still_fails (test_run_bounded.EvidenceTests.test_signal_during_certificate_validation_still_fails) ... ok\ntest_signal_during_spawn_still_cleans_child_and_drains_log (test_run_bounded.EvidenceTests.test_signal_during_spawn_still_cleans_child_and_drains_log) ... ok\ntest_stalled_relay_join_is_bounded_and_fails_closed (test_run_bounded.EvidenceTests.test_stalled_relay_join_is_bounded_and_fails_closed) ... ok\ntest_terminal_marker_authenticates_both_records (test_run_bounded.EvidenceTests.test_terminal_marker_authenticates_both_records) ... ok\ntest_timeout_preserves_measured_sample_when_cleanup_raises (test_run_bounded.EvidenceTests.test_timeout_preserves_measured_sample_when_cleanup_raises) ... ok\ntest_timeout_with_eperm_after_term_keeps_both_records (test_run_bounded.EvidenceTests.test_timeout_with_eperm_after_term_keeps_both_records) ... ok\ntest_zero_child_exit_with_unknown_group_is_failure (test_run_bounded.EvidenceTests.test_zero_child_exit_with_unknown_group_is_failure) ... ok\ntest_zero_exit_observed_after_deadline_fails (test_run_bounded.EvidenceTests.test_zero_exit_observed_after_deadline_fails) ... ok\ntest_zero_exit_without_certificate_fails (test_run_bounded.EvidenceTests.test_zero_exit_without_certificate_fails) ... ok\ntest_zero_terms_repeats_and_order_are_legal (test_run_bounded.EvidenceTests.test_zero_terms_repeats_and_order_are_legal) ... ok\ntest_permission_denied_requires_a_readable_process_table (test_run_bounded.GroupProbeTests.test_permission_denied_requires_a_readable_process_table) ... ok\ntest_stubborn_descendant_escalated_after_launcher_exit (test_run_bounded.GroupProbeTests.test_stubborn_descendant_escalated_after_launcher_exit) ... ok\n\n----------------------------------------------------------------------\nRan 43 tests in 2.819s\n\nOK\n"
+    },
+    {
+      "command": [
+        "sh",
+        "-n",
+        "run.sh"
+      ],
+      "cwd": "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_ebe236b2-cf90-46bf-b969-d9f5365cf973/paper1/verification/oblate_compact_second_condition_20261128",
+      "exit_code": 0,
+      "elapsed_seconds": 0.010138917015865445,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "scientific_imports": false,
+  "scientific_controls_executed": false,
+  "scientific_invocations": 0,
+  "mocked_test_count": 43
+}
