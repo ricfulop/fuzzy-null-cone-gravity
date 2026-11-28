@@ -1,0 +1,504 @@
+::orx:: {"phase": "setup", "step": 0, "of": 1, "unit": "environment"}
+EXECUTION {"started_utc": "2026-11-28T11:14:09.785561+00:00", "approval_message": "msg_908bb84e", "approval_chat_id": "chat_e153f02b-3354-4b06-b0bb-9425b37b9f7f", "approval_quote": "you dont need to ask me for approval till 10am", "approval_basis": "standing_until_local_deadline", "standing_window_message": "msg_908bb84e", "standing_window_quote": "you dont need to ask me for approval till 10am", "approval_timezone": "America/New_York", "approval_end_utc": "2026-11-28T15:00:00+00:00", "wall_budget_seconds": 300, "sampled_group_rss_budget_bytes": 2147483648, "memory_budget_is_hard_limit": false, "command": ["/Users/ricfulop/.local/bin/uv", "run", "--isolated", "--no-project", "--python", "3.12", "--with", "numpy==2.3.5", "--with", "sympy==1.14.0", "python", "-u", "/Users/ricfulop/.local/share/openresearch/local-runs/44aa9961-a633-4032-8df5-bc25e430926b/repo/paper2/verification/oblate_quadratic_preparation/export_angular_weak_slots.py", "--output-dir", "/Users/ricfulop/.local/share/openresearch/local-runs/44aa9961-a633-4032-8df5-bc25e430926b/repo/paper2/reports/oblate-angular-weak-slots/m2-rational-arithmetic-runtime", "--mode", "m2-rational-arithmetic-probe"], "cwd": "/Users/ricfulop/.local/share/openresearch/local-runs/44aa9961-a633-4032-8df5-bc25e430926b/repo/paper2", "source_sha256": {"export_angular_weak_slots.py": "932938286751e883cc7f89142bacd8b091fbc2ac1cba2c3c7ca834d507b27803", "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148", "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08", "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501", "supervise_weak_validation.py": "95debccb6ad8a2962194352000c9f88e2979674282ccdbc5db3fa55ccb6af7f0", "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b"}, "source_commit": "bbecae17b0947582a39f33a565423fb0f1d7d974", "run_id": "44aa9961-a633-4032-8df5-bc25e430926b", "supervisor_python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]", "source_equations_changed_by_supervisor": false, "status": "prepared_to_launch", "checker_mode": "m2-rational-arithmetic-probe"}
+::orx:: {"mode": "m2-rational-arithmetic-probe", "of": 1, "phase": "setup", "plan": [{"of": 1, "phase": "setup", "unit": "environment"}, {"of": 3, "phase": "controls", "unit": "batches"}, {"of": 6, "phase": "arithmetic", "unit": "pairs"}, {"of": 1, "phase": "export", "unit": "checker result"}], "step": 1, "unit": "environment"}
+::orx:: {"m": {"completed_control_batches": 0}, "of": 3, "phase": "controls", "step": 0, "unit": "batches"}
+SUBSTAGE legendre_norms start {"elapsed_seconds": null}
+SUBSTAGE legendre_norms done {"elapsed_seconds": 0.23632175009697676}
+::orx:: {"m": {"completed_control_batches": 1}, "of": 3, "phase": "controls", "step": 1, "unit": "batches"}
+SUBSTAGE round_weak_anchor start {"elapsed_seconds": null}
+SUBSTAGE round_weak_anchor done {"elapsed_seconds": 0.030392207903787494}
+::orx:: {"m": {"completed_control_batches": 2}, "of": 3, "phase": "controls", "step": 2, "unit": "batches"}
+SUBSTAGE manufactured_realification start {"elapsed_seconds": null}
+SUBSTAGE manufactured_realification done {"elapsed_seconds": 0.0007753751706331968}
+::orx:: {"m": {"completed_control_batches": 3}, "of": 3, "phase": "controls", "step": 3, "unit": "batches"}
+::orx:: {"m": {"completed_arithmetic_pairs": 0, "max_scaled_refinement_error": 0.0}, "of": 6, "phase": "arithmetic", "step": 0, "unit": "pairs"}
+SUBSTAGE arithmetic_build_jets start {"elapsed_seconds": null, "m": 2}
+SUBSTAGE arithmetic_build_jets done {"elapsed_seconds": 0.18440733291208744, "jets": 7, "m": 2}
+SUBSTAGE compact_m2_profile_jets start {"elapsed_seconds": null, "m": 2}
+SUBSTAGE compact_profile_jets start {"elapsed_seconds": null}
+SUBSTAGE compact_profile_jets done {"elapsed_seconds": 3.6807264171075076, "equality_checks": 301, "jets": 7}
+SUBSTAGE compact_m2_profile_jets done {"elapsed_seconds": 3.68083900003694, "equality_checks": 301, "jets": 7, "m": 2}
+::orx:: {"m": {"active_right_index": 0}, "of": 6, "phase": "arithmetic", "step": 0, "unit": "pairs"}
+SUBSTAGE arithmetic_density start {"arm": "raw", "elapsed_seconds": null, "right_index": 0}
+SUBSTAGE arithmetic_density done {"arm": "raw", "elapsed_seconds": 0.021788707934319973, "right_index": 0}
+SUBSTAGE arithmetic_density start {"arm": "compact", "elapsed_seconds": null, "right_index": 0}
+SUBSTAGE arithmetic_density done {"arm": "compact", "elapsed_seconds": 0.012690667062997818, "right_index": 0}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 0}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.2708129361271858e-05, "order": 24, "right_index": 0}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 0}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 0.5672482498921454, "order": 24, "right_index": 0}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 0}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 3.202695291955024, "order": 24, "right_index": 0}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 0}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0003205409739166498, "order": 24, "right_index": 0}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 0}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.0016931670252233744, "order": 24, "right_index": 0}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 0}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.00024179182946681976, "order": 24, "right_index": 0}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 0}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.2417091056704521e-05, "order": 48, "right_index": 0}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 0}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 5.499925464391708e-06, "order": 48, "right_index": 0}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 0}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 0.1292591670062393, "order": 48, "right_index": 0}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 0}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0005438749212771654, "order": 48, "right_index": 0}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 0}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.00031654187478125095, "order": 48, "right_index": 0}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 0}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.00019395793788135052, "order": 48, "right_index": 0}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 0}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.6416190192103386e-05, "order": 96, "right_index": 0}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 0}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 5.791895091533661e-06, "order": 96, "right_index": 0}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 0}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 0.12819770886562765, "order": 96, "right_index": 0}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 0}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.001055500004440546, "order": 96, "right_index": 0}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 0}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.00028683291748166084, "order": 96, "right_index": 0}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 0}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.0001944168470799923, "order": 96, "right_index": 0}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 0}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.7707934603095055e-05, "order": 24, "right_index": 0}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 0}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 0.041756499791517854, "order": 24, "right_index": 0}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 0}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.21113541699014604, "order": 24, "right_index": 0}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 0}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.000302750151604414, "order": 24, "right_index": 0}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 0}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.0014962919522076845, "order": 24, "right_index": 0}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 0}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.0002970839850604534, "order": 24, "right_index": 0}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 0}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.2459000572562218e-05, "order": 48, "right_index": 0}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 0}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 5.042180418968201e-06, "order": 48, "right_index": 0}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 0}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.010261708870530128, "order": 48, "right_index": 0}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 0}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.0005160828586667776, "order": 48, "right_index": 0}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 0}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.0001757920254021883, "order": 48, "right_index": 0}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 0}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.00018400000408291817, "order": 48, "right_index": 0}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 0}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.1791940778493881e-05, "order": 96, "right_index": 0}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 0}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 4.00003045797348e-06, "order": 96, "right_index": 0}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 0}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.009756125044077635, "order": 96, "right_index": 0}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 0}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.0010472089052200317, "order": 96, "right_index": 0}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 0}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.00022904202342033386, "order": 96, "right_index": 0}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 0}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.000203792005777359, "order": 96, "right_index": 0}
+SUBSTAGE exact_density_difference start {"elapsed_seconds": null, "method": "normalized_cross_product", "right_index": 0}
+SUBSTAGE exact_density_difference done {"elapsed_seconds": 0.002818124834448099, "method": "normalized_cross_product", "right_index": 0}
+::orx:: {"m": {"completed_arithmetic_pairs": 1, "max_scaled_refinement_error": 5.65444070620137e-15}, "of": 6, "phase": "arithmetic", "step": 1, "unit": "pairs"}
+::orx:: {"m": {"active_right_index": 1}, "of": 6, "phase": "arithmetic", "step": 1, "unit": "pairs"}
+SUBSTAGE arithmetic_density start {"arm": "raw", "elapsed_seconds": null, "right_index": 1}
+SUBSTAGE arithmetic_density done {"arm": "raw", "elapsed_seconds": 0.003417916828766465, "right_index": 1}
+SUBSTAGE arithmetic_density start {"arm": "compact", "elapsed_seconds": null, "right_index": 1}
+SUBSTAGE arithmetic_density done {"arm": "compact", "elapsed_seconds": 0.004906042013317347, "right_index": 1}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 1}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.3499986380338669e-05, "order": 24, "right_index": 1}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 1}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 2.2060213750228286, "order": 24, "right_index": 1}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 1}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 13.547177000204101, "order": 24, "right_index": 1}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 1}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0002942909486591816, "order": 24, "right_index": 1}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 1}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.0018457910045981407, "order": 24, "right_index": 1}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 1}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.00023854197934269905, "order": 24, "right_index": 1}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 1}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.1208932846784592e-05, "order": 48, "right_index": 1}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 1}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 4.915986210107803e-06, "order": 48, "right_index": 1}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 1}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 0.4522102498449385, "order": 48, "right_index": 1}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 1}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0005310000851750374, "order": 48, "right_index": 1}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 1}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.0003315838985145092, "order": 48, "right_index": 1}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 1}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.00020320783369243145, "order": 48, "right_index": 1}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 1}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.850002445280552e-05, "order": 96, "right_index": 1}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 1}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 6.1658211052417755e-06, "order": 96, "right_index": 1}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 1}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 0.46750400005839765, "order": 96, "right_index": 1}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 1}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0010568329598754644, "order": 96, "right_index": 1}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 1}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.0003409171476960182, "order": 96, "right_index": 1}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 1}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.00021808291785418987, "order": 96, "right_index": 1}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 1}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.6249949112534523e-05, "order": 24, "right_index": 1}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 1}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 0.07764816586859524, "order": 24, "right_index": 1}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 1}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 1.0488234581425786, "order": 24, "right_index": 1}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 1}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.00031500007025897503, "order": 24, "right_index": 1}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 1}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.0014550830237567425, "order": 24, "right_index": 1}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 1}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.0002465839497745037, "order": 24, "right_index": 1}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 1}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.591700129210949e-05, "order": 48, "right_index": 1}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 1}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 5.083857104182243e-06, "order": 48, "right_index": 1}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 1}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.0258734580129385, "order": 48, "right_index": 1}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 1}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.0005513748619705439, "order": 48, "right_index": 1}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 1}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.0002418330404907465, "order": 48, "right_index": 1}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 1}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.00022429204545915127, "order": 48, "right_index": 1}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 1}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.9291182979941368e-05, "order": 96, "right_index": 1}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 1}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 7.083173841238022e-06, "order": 96, "right_index": 1}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 1}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.021493874955922365, "order": 96, "right_index": 1}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 1}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.0010200829710811377, "order": 96, "right_index": 1}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 1}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.00022641685791313648, "order": 96, "right_index": 1}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 1}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.00021008308976888657, "order": 96, "right_index": 1}
+SUBSTAGE exact_density_difference start {"elapsed_seconds": null, "method": "normalized_cross_product", "right_index": 1}
+SUBSTAGE exact_density_difference done {"elapsed_seconds": 0.002601207932457328, "method": "normalized_cross_product", "right_index": 1}
+::orx:: {"m": {"completed_arithmetic_pairs": 2, "max_scaled_refinement_error": 5.65444070620137e-15}, "of": 6, "phase": "arithmetic", "step": 2, "unit": "pairs"}
+::orx:: {"m": {"active_right_index": 2}, "of": 6, "phase": "arithmetic", "step": 2, "unit": "pairs"}
+SUBSTAGE arithmetic_density start {"arm": "raw", "elapsed_seconds": null, "right_index": 2}
+SUBSTAGE arithmetic_density done {"arm": "raw", "elapsed_seconds": 0.010216791182756424, "right_index": 2}
+SUBSTAGE arithmetic_density start {"arm": "compact", "elapsed_seconds": null, "right_index": 2}
+SUBSTAGE arithmetic_density done {"arm": "compact", "elapsed_seconds": 0.007509791990742087, "right_index": 2}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 2}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.4499993994832039e-05, "order": 24, "right_index": 2}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 2}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 1.3111844169907272, "order": 24, "right_index": 2}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 2}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 5.519221791997552, "order": 24, "right_index": 2}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 2}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.00034554116427898407, "order": 24, "right_index": 2}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 2}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.0018882921431213617, "order": 24, "right_index": 2}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 2}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.00023929215967655182, "order": 24, "right_index": 2}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 2}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.2541888281702995e-05, "order": 48, "right_index": 2}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 2}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 5.375128239393234e-06, "order": 48, "right_index": 2}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 2}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 0.5000171668361872, "order": 48, "right_index": 2}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 2}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0006304581183940172, "order": 48, "right_index": 2}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 2}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.0002942909486591816, "order": 48, "right_index": 2}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 2}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.0002843751572072506, "order": 48, "right_index": 2}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 2}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.8541933968663216e-05, "order": 96, "right_index": 2}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 2}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 2.320879139006138e-05, "order": 96, "right_index": 2}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 2}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 0.5328669999726117, "order": 96, "right_index": 2}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 2}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0012810418847948313, "order": 96, "right_index": 2}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 2}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.0003124999348074198, "order": 96, "right_index": 2}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 2}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.00026729190722107887, "order": 96, "right_index": 2}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 2}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.837499439716339e-05, "order": 24, "right_index": 2}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 2}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 0.061905540991574526, "order": 24, "right_index": 2}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 2}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.49075041711330414, "order": 24, "right_index": 2}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 2}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.0003052500542253256, "order": 24, "right_index": 2}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 2}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.002744792029261589, "order": 24, "right_index": 2}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 2}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.00031120795756578445, "order": 24, "right_index": 2}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 2}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.333397813141346e-05, "order": 48, "right_index": 2}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 2}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 5.332985892891884e-06, "order": 48, "right_index": 2}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 2}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.017615166027098894, "order": 48, "right_index": 2}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 2}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.0005333749577403069, "order": 48, "right_index": 2}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 2}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.0002473341301083565, "order": 48, "right_index": 2}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 2}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.00020224996842443943, "order": 48, "right_index": 2}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 2}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.737498678267002e-05, "order": 96, "right_index": 2}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 2}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 5.95790334045887e-06, "order": 96, "right_index": 2}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 2}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.01633320888504386, "order": 96, "right_index": 2}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 2}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.0010379168670624495, "order": 96, "right_index": 2}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 2}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.00017758295871317387, "order": 96, "right_index": 2}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 2}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.00018495903350412846, "order": 96, "right_index": 2}
+SUBSTAGE exact_density_difference start {"elapsed_seconds": null, "method": "normalized_cross_product", "right_index": 2}
+SUBSTAGE exact_density_difference done {"elapsed_seconds": 0.002029500203207135, "method": "normalized_cross_product", "right_index": 2}
+::orx:: {"m": {"completed_arithmetic_pairs": 3, "max_scaled_refinement_error": 8.296412744342767e-15}, "of": 6, "phase": "arithmetic", "step": 3, "unit": "pairs"}
+::orx:: {"m": {"active_right_index": 3}, "of": 6, "phase": "arithmetic", "step": 3, "unit": "pairs"}
+SUBSTAGE arithmetic_density start {"arm": "raw", "elapsed_seconds": null, "right_index": 3}
+SUBSTAGE arithmetic_density done {"arm": "raw", "elapsed_seconds": 0.0037963329814374447, "right_index": 3}
+SUBSTAGE arithmetic_density start {"arm": "compact", "elapsed_seconds": null, "right_index": 3}
+SUBSTAGE arithmetic_density done {"arm": "compact", "elapsed_seconds": 0.003352415980771184, "right_index": 3}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 3}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.1082971468567848e-05, "order": 24, "right_index": 3}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 3}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 2.477784042013809, "order": 24, "right_index": 3}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 3}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 10.61720254085958, "order": 24, "right_index": 3}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 3}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.00034466711804270744, "order": 24, "right_index": 3}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 3}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.0016692089848220348, "order": 24, "right_index": 3}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 3}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.0002363331150263548, "order": 24, "right_index": 3}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 3}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.5582889318466187e-05, "order": 48, "right_index": 3}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 3}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 5.458947271108627e-06, "order": 48, "right_index": 3}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 3}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 0.35150775010697544, "order": 48, "right_index": 3}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 3}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0005339169874787331, "order": 48, "right_index": 3}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 3}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.00026637502014636993, "order": 48, "right_index": 3}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 3}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.00016433396376669407, "order": 48, "right_index": 3}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 3}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.645786687731743e-05, "order": 96, "right_index": 3}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 3}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 5.667097866535187e-06, "order": 96, "right_index": 3}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 3}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 0.30997479194775224, "order": 96, "right_index": 3}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 3}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0011401660740375519, "order": 96, "right_index": 3}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 3}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.0002717499155551195, "order": 96, "right_index": 3}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 3}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.00017087510786950588, "order": 96, "right_index": 3}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 3}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.708301715552807e-05, "order": 24, "right_index": 3}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 3}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 0.0596837920602411, "order": 24, "right_index": 3}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 3}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.4583882079459727, "order": 24, "right_index": 3}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 3}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.00030495785176754, "order": 24, "right_index": 3}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 3}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.0014963748399168253, "order": 24, "right_index": 3}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 3}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.00021654204465448856, "order": 24, "right_index": 3}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 3}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.1541880667209625e-05, "order": 48, "right_index": 3}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 3}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 5.332985892891884e-06, "order": 48, "right_index": 3}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 3}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.021408834028989077, "order": 48, "right_index": 3}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 3}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.0005068748723715544, "order": 48, "right_index": 3}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 3}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.00016370811499655247, "order": 48, "right_index": 3}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 3}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.00016454211436212063, "order": 48, "right_index": 3}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 3}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.3790791854262352e-05, "order": 96, "right_index": 3}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 3}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 4.834029823541641e-06, "order": 96, "right_index": 3}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 3}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.015511666890233755, "order": 96, "right_index": 3}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 3}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.0010450829286128283, "order": 96, "right_index": 3}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 3}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.0001723750028759241, "order": 96, "right_index": 3}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 3}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.00016549997963011265, "order": 96, "right_index": 3}
+SUBSTAGE exact_density_difference start {"elapsed_seconds": null, "method": "normalized_cross_product", "right_index": 3}
+SUBSTAGE exact_density_difference done {"elapsed_seconds": 0.002727583982050419, "method": "normalized_cross_product", "right_index": 3}
+::orx:: {"m": {"completed_arithmetic_pairs": 4, "max_scaled_refinement_error": 8.296412744342767e-15}, "of": 6, "phase": "arithmetic", "step": 4, "unit": "pairs"}
+::orx:: {"m": {"active_right_index": 4}, "of": 6, "phase": "arithmetic", "step": 4, "unit": "pairs"}
+SUBSTAGE arithmetic_density start {"arm": "raw", "elapsed_seconds": null, "right_index": 4}
+SUBSTAGE arithmetic_density done {"arm": "raw", "elapsed_seconds": 0.004292125115171075, "right_index": 4}
+SUBSTAGE arithmetic_density start {"arm": "compact", "elapsed_seconds": null, "right_index": 4}
+SUBSTAGE arithmetic_density done {"arm": "compact", "elapsed_seconds": 0.004316499922424555, "right_index": 4}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 4}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.5667174011468887e-05, "order": 24, "right_index": 4}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 4}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 7.455464999889955, "order": 24, "right_index": 4}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 4}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 30.16149166598916, "order": 24, "right_index": 4}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 4}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0002982919104397297, "order": 24, "right_index": 4}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 4}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.001702750101685524, "order": 24, "right_index": 4}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 4}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.0002354998141527176, "order": 24, "right_index": 4}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 4}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.195911318063736e-05, "order": 48, "right_index": 4}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 4}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 4.58303838968277e-06, "order": 48, "right_index": 4}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 4}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 2.0322489999234676, "order": 48, "right_index": 4}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 4}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0006395420059561729, "order": 48, "right_index": 4}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 4}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.00034333299845457077, "order": 48, "right_index": 4}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 4}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.00020733405835926533, "order": 48, "right_index": 4}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 4}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 2.0750099793076515e-05, "order": 96, "right_index": 4}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 4}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 1.950003206729889e-05, "order": 96, "right_index": 4}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 4}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 1.9042006249073893, "order": 96, "right_index": 4}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 4}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0010499998461455107, "order": 96, "right_index": 4}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 4}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.0003296670038253069, "order": 96, "right_index": 4}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 4}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.00019912514835596085, "order": 96, "right_index": 4}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 4}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 2.2458145394921303e-05, "order": 24, "right_index": 4}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 4}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 0.14535491704009473, "order": 24, "right_index": 4}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 4}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 1.3807830829173326, "order": 24, "right_index": 4}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 4}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.00031158397905528545, "order": 24, "right_index": 4}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 4}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.001579417148604989, "order": 24, "right_index": 4}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 4}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.0002732500433921814, "order": 24, "right_index": 4}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 4}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.3958895578980446e-05, "order": 48, "right_index": 4}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 4}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 6.083864718675613e-06, "order": 48, "right_index": 4}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 4}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.0237577089574188, "order": 48, "right_index": 4}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 4}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.0005183331668376923, "order": 48, "right_index": 4}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 4}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.0002176659181714058, "order": 48, "right_index": 4}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 4}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.0002137920819222927, "order": 48, "right_index": 4}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 4}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.845788210630417e-05, "order": 96, "right_index": 4}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 4}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 6.791902706027031e-06, "order": 96, "right_index": 4}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 4}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.02200541691854596, "order": 96, "right_index": 4}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 4}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.0011147500481456518, "order": 96, "right_index": 4}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 4}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.0002507909666746855, "order": 96, "right_index": 4}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 4}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.00022429111413657665, "order": 96, "right_index": 4}
+SUBSTAGE exact_density_difference start {"elapsed_seconds": null, "method": "normalized_cross_product", "right_index": 4}
+SUBSTAGE exact_density_difference done {"elapsed_seconds": 0.0031049170065671206, "method": "normalized_cross_product", "right_index": 4}
+::orx:: {"m": {"completed_arithmetic_pairs": 5, "max_scaled_refinement_error": 3.2652573269196476e-14}, "of": 6, "phase": "arithmetic", "step": 5, "unit": "pairs"}
+::orx:: {"m": {"active_right_index": 5}, "of": 6, "phase": "arithmetic", "step": 5, "unit": "pairs"}
+SUBSTAGE arithmetic_density start {"arm": "raw", "elapsed_seconds": null, "right_index": 5}
+SUBSTAGE arithmetic_density done {"arm": "raw", "elapsed_seconds": 0.004345583030954003, "right_index": 5}
+SUBSTAGE arithmetic_density start {"arm": "compact", "elapsed_seconds": null, "right_index": 5}
+SUBSTAGE arithmetic_density done {"arm": "compact", "elapsed_seconds": 0.005937500158324838, "right_index": 5}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 5}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.3792188838124275e-05, "order": 24, "right_index": 5}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 5}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 8.849278665846214, "order": 24, "right_index": 5}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 5}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 44.708494500024244, "order": 24, "right_index": 5}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 5}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0003118750173598528, "order": 24, "right_index": 5}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 5}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.0020541250705718994, "order": 24, "right_index": 5}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 24, "right_index": 5}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.0002505420707166195, "order": 24, "right_index": 5}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 5}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.3541895896196365e-05, "order": 48, "right_index": 5}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 5}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 5.125068128108978e-06, "order": 48, "right_index": 5}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 5}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 1.943363375030458, "order": 48, "right_index": 5}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 5}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0005452497862279415, "order": 48, "right_index": 5}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 5}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.00036150007508695126, "order": 48, "right_index": 5}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 48, "right_index": 5}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.00022779195569455624, "order": 48, "right_index": 5}
+SUBSTAGE fixed_substitution start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 5}
+SUBSTAGE fixed_substitution done {"arm": "raw", "elapsed_seconds": 1.9124941900372505e-05, "order": 96, "right_index": 5}
+SUBSTAGE expand_split start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 5}
+SUBSTAGE expand_split done {"arm": "raw", "elapsed_seconds": 6.792135536670685e-06, "order": 96, "right_index": 5}
+SUBSTAGE cancel_qq_root_guard start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 5}
+SUBSTAGE cancel_qq_root_guard done {"arm": "raw", "elapsed_seconds": 1.9790977919474244, "order": 96, "right_index": 5}
+SUBSTAGE legendre_nodes start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 5}
+SUBSTAGE legendre_nodes done {"arm": "raw", "elapsed_seconds": 0.0010602909605950117, "order": 96, "right_index": 5}
+SUBSTAGE lambdify start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 5}
+SUBSTAGE lambdify done {"arm": "raw", "elapsed_seconds": 0.0013900420162826777, "order": 96, "right_index": 5}
+SUBSTAGE quadrature start {"arm": "raw", "elapsed_seconds": null, "order": 96, "right_index": 5}
+SUBSTAGE quadrature done {"arm": "raw", "elapsed_seconds": 0.00023054215125739574, "order": 96, "right_index": 5}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 5}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.8083956092596054e-05, "order": 24, "right_index": 5}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 5}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 0.08620187500491738, "order": 24, "right_index": 5}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 5}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 1.3233932498842478, "order": 24, "right_index": 5}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 5}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.0003059590235352516, "order": 24, "right_index": 5}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 5}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.0017647501081228256, "order": 24, "right_index": 5}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 24, "right_index": 5}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.0002547500189393759, "order": 24, "right_index": 5}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 5}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.2042000889778137e-05, "order": 48, "right_index": 5}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 5}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 5.083857104182243e-06, "order": 48, "right_index": 5}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 5}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.035059875110164285, "order": 48, "right_index": 5}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 5}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.0005442500114440918, "order": 48, "right_index": 5}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 5}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.00022700009867548943, "order": 48, "right_index": 5}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 48, "right_index": 5}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.00021299999207258224, "order": 48, "right_index": 5}
+SUBSTAGE fixed_substitution start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 5}
+SUBSTAGE fixed_substitution done {"arm": "compact", "elapsed_seconds": 1.4874851331114769e-05, "order": 96, "right_index": 5}
+SUBSTAGE expand_split start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 5}
+SUBSTAGE expand_split done {"arm": "compact", "elapsed_seconds": 6.333924829959869e-06, "order": 96, "right_index": 5}
+SUBSTAGE cancel_qq_root_guard start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 5}
+SUBSTAGE cancel_qq_root_guard done {"arm": "compact", "elapsed_seconds": 0.02522529219277203, "order": 96, "right_index": 5}
+SUBSTAGE legendre_nodes start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 5}
+SUBSTAGE legendre_nodes done {"arm": "compact", "elapsed_seconds": 0.001070832833647728, "order": 96, "right_index": 5}
+SUBSTAGE lambdify start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 5}
+SUBSTAGE lambdify done {"arm": "compact", "elapsed_seconds": 0.00022716703824698925, "order": 96, "right_index": 5}
+SUBSTAGE quadrature start {"arm": "compact", "elapsed_seconds": null, "order": 96, "right_index": 5}
+SUBSTAGE quadrature done {"arm": "compact", "elapsed_seconds": 0.00021712505258619785, "order": 96, "right_index": 5}
+SUBSTAGE exact_density_difference start {"elapsed_seconds": null, "method": "normalized_cross_product", "right_index": 5}
+SUBSTAGE exact_density_difference done {"elapsed_seconds": 0.0032275409903377295, "method": "normalized_cross_product", "right_index": 5}
+::orx:: {"m": {"completed_arithmetic_pairs": 6, "max_scaled_refinement_error": 3.2652573269196476e-14}, "of": 6, "phase": "arithmetic", "step": 6, "unit": "pairs"}
+::orx:: {"of": 1, "phase": "export", "step": 0, "unit": "checker result"}
+::orx:: {"m": {"elapsed_seconds": 151.37256437493488, "m2_rational_arithmetic_probe_passed": 1}, "of": 1, "phase": "export", "step": 1, "unit": "checker result"}
+PASS m2-rational-arithmetic-probe
+EXECUTION_FINAL {"started_utc": "2026-11-28T11:14:09.785561+00:00", "approval_message": "msg_908bb84e", "approval_chat_id": "chat_e153f02b-3354-4b06-b0bb-9425b37b9f7f", "approval_quote": "you dont need to ask me for approval till 10am", "approval_basis": "standing_until_local_deadline", "standing_window_message": "msg_908bb84e", "standing_window_quote": "you dont need to ask me for approval till 10am", "approval_timezone": "America/New_York", "approval_end_utc": "2026-11-28T15:00:00+00:00", "wall_budget_seconds": 300, "sampled_group_rss_budget_bytes": 2147483648, "memory_budget_is_hard_limit": false, "command": ["/Users/ricfulop/.local/bin/uv", "run", "--isolated", "--no-project", "--python", "3.12", "--with", "numpy==2.3.5", "--with", "sympy==1.14.0", "python", "-u", "/Users/ricfulop/.local/share/openresearch/local-runs/44aa9961-a633-4032-8df5-bc25e430926b/repo/paper2/verification/oblate_quadratic_preparation/export_angular_weak_slots.py", "--output-dir", "/Users/ricfulop/.local/share/openresearch/local-runs/44aa9961-a633-4032-8df5-bc25e430926b/repo/paper2/reports/oblate-angular-weak-slots/m2-rational-arithmetic-runtime", "--mode", "m2-rational-arithmetic-probe"], "cwd": "/Users/ricfulop/.local/share/openresearch/local-runs/44aa9961-a633-4032-8df5-bc25e430926b/repo/paper2", "source_sha256": {"export_angular_weak_slots.py": "932938286751e883cc7f89142bacd8b091fbc2ac1cba2c3c7ca834d507b27803", "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148", "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08", "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501", "supervise_weak_validation.py": "95debccb6ad8a2962194352000c9f88e2979674282ccdbc5db3fa55ccb6af7f0", "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b"}, "source_commit": "bbecae17b0947582a39f33a565423fb0f1d7d974", "run_id": "44aa9961-a633-4032-8df5-bc25e430926b", "supervisor_python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]", "source_equations_changed_by_supervisor": false, "status": "child_exit_zero", "checker_mode": "m2-rational-arithmetic-probe", "process_group": 3575, "ended_utc": "2026-11-28T11:16:42.884779+00:00", "elapsed_seconds": 153.08808512496762, "child_return_code": 0, "stop_reason": null, "peak_sampled_group_rss_bytes": 269205504, "sample_count": 515, "cleanup_events": [{"action": "final_disposition", "status": "empty", "members": []}]}

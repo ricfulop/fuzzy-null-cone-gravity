@@ -1,0 +1,62 @@
+{
+  "started_utc": "2026-11-28T11:14:09.785561+00:00",
+  "approval_message": "msg_908bb84e",
+  "approval_chat_id": "chat_e153f02b-3354-4b06-b0bb-9425b37b9f7f",
+  "approval_quote": "you dont need to ask me for approval till 10am",
+  "approval_basis": "standing_until_local_deadline",
+  "standing_window_message": "msg_908bb84e",
+  "standing_window_quote": "you dont need to ask me for approval till 10am",
+  "approval_timezone": "America/New_York",
+  "approval_end_utc": "2026-11-28T15:00:00+00:00",
+  "wall_budget_seconds": 300,
+  "sampled_group_rss_budget_bytes": 2147483648,
+  "memory_budget_is_hard_limit": false,
+  "command": [
+    "/Users/ricfulop/.local/bin/uv",
+    "run",
+    "--isolated",
+    "--no-project",
+    "--python",
+    "3.12",
+    "--with",
+    "numpy==2.3.5",
+    "--with",
+    "sympy==1.14.0",
+    "python",
+    "-u",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/44aa9961-a633-4032-8df5-bc25e430926b/repo/paper2/verification/oblate_quadratic_preparation/export_angular_weak_slots.py",
+    "--output-dir",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/44aa9961-a633-4032-8df5-bc25e430926b/repo/paper2/reports/oblate-angular-weak-slots/m2-rational-arithmetic-runtime",
+    "--mode",
+    "m2-rational-arithmetic-probe"
+  ],
+  "cwd": "/Users/ricfulop/.local/share/openresearch/local-runs/44aa9961-a633-4032-8df5-bc25e430926b/repo/paper2",
+  "source_sha256": {
+    "export_angular_weak_slots.py": "932938286751e883cc7f89142bacd8b091fbc2ac1cba2c3c7ca834d507b27803",
+    "weak_forms.py": "a4b3543f0ba900dfaa4bd9682e0e066efce44f06574318235a313501ceb27148",
+    "potential_hessian.py": "b158145e29215b4c89a874f59377b4baa23bc0505dd3212fbdc1db601c197f08",
+    "kinematic_blocks.py": "b25200736b032f337e2df5edde21b548fa6d7ea7ec0886c5065dec5da8dcd501",
+    "supervise_weak_validation.py": "95debccb6ad8a2962194352000c9f88e2979674282ccdbc5db3fa55ccb6af7f0",
+    "run_weak_validation.sh": "74c2cdb21543c00552b4db33c168a126578bd4a40ec0d940f265453160ff078b"
+  },
+  "source_commit": "bbecae17b0947582a39f33a565423fb0f1d7d974",
+  "run_id": "44aa9961-a633-4032-8df5-bc25e430926b",
+  "supervisor_python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "source_equations_changed_by_supervisor": false,
+  "status": "child_exit_zero",
+  "checker_mode": "m2-rational-arithmetic-probe",
+  "process_group": 3575,
+  "ended_utc": "2026-11-28T11:16:42.884779+00:00",
+  "elapsed_seconds": 153.08808512496762,
+  "child_return_code": 0,
+  "stop_reason": null,
+  "peak_sampled_group_rss_bytes": 269205504,
+  "sample_count": 515,
+  "cleanup_events": [
+    {
+      "action": "final_disposition",
+      "status": "empty",
+      "members": []
+    }
+  ]
+}
