@@ -1,0 +1,50 @@
+{
+  "integration_parent": "2695ae3d20d18b3ffe3709b4f0c659dc270ce51d",
+  "source_base_commit": "2695ae3d20d18b3ffe3709b4f0c659dc270ce51d",
+  "author_handoff": "msg_7758813e",
+  "independent_hand_reviews": [
+    "msg_f671a573",
+    "msg_0d1e7d53"
+  ],
+  "independent_exact_byte_mathematical_review": "msg_dfb5beb1",
+  "independent_mathematical_review_status": "accepted_with_recorded_scope_and_notation_repairs",
+  "root_hand_review_status": "accepted",
+  "reviewed_readme_sha256": "f5bda0b53c386af47564f1b05ae72db166fef877df32321f4ba40dbfc9500798",
+  "reviewed_provenance_sha256": "8165bdf158bd4db9065985ed056912c13ddd5e90b362f245ee0e622b916387d6",
+  "readme_replacements": [
+    {
+      "before": "**Hand-method preparation only.**",
+      "after": "**Independently reviewed method preparation; graph identity untested.**"
+    },
+    {
+      "before": "reduces the original Dirichlet-lapse acceleration on compact constrained data to\na local operator",
+      "after": "identifies the original Dirichlet-lapse acceleration on the first compatible\ncompact space $E_1$ with the local operator"
+    },
+    {
+      "before": "The residual map also needs the full retained curvature covector, not only the\ntwo radial rows used in the accepted point Wronskian. For any retained\ncovector $w=(w_\\lambda,w_X,w_V)$ put",
+      "after": "The residual map also needs the full retained curvature covector, not only the\ntwo radial rows used in the accepted point Wronskian. Restoring the physical\ncoefficient normalization from the normalized pairings gives\n$$\n (w_\\lambda,w_X,w_V)=(r^2 f_\\lambda,f_X,r^3 f_V),\n$$\nas in the second-condition preparation cited above. For any retained\ncovector $w=(w_\\lambda,w_X,w_V)$ put"
+    },
+    {
+      "before": "Repeated continuation around a generic point over $r=i/10$",
+      "after": "Repeated continuation from a generic base point around the branch point $r=i/10$"
+    },
+    {
+      "before": "The off-curve value is a certificate of algebraic nonidentity only. It gives\nno physical value, sign, or interval statement for $\\tau=\\tau(r)$.",
+      "after": "A regular off-curve witness proves that the coefficient cannot vanish\nidentically on any physical open interval where it is defined. It supplies\nno physical point value, sign, or quantitative enclosure."
+    }
+  ],
+  "provenance_status_replacement": {
+    "before": "hand_method_preparation_for_independent_review",
+    "after": "independent_mathematical_method_review_accepted"
+  },
+  "provenance_key_rename": {
+    "object": "off_curve_nonidentity",
+    "before": "allowed",
+    "after": "mathematically_valid",
+    "value": true
+  },
+  "accepted_statement": "The field recurrences, derivation, transcendence and exact zero/nonzero decision logic are mathematically sound subject to complete variable-radius operator reconstruction and denominator checks. The candidate graph coefficients and identity have not been evaluated. The local equality E=KcH is restricted to E1. An off-curve nonzero witness would disprove this graph identity, without a physical point value or sign.",
+  "package_audit_status": "accepted",
+  "package_audit_message": "msg_c2baa58a",
+  "package_audited_manifest_sha256": "bf438ea6da03987309ac1e828731fa77005d188ebdc4a2a1af06a77283ac7e19"
+}
