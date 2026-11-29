@@ -141,7 +141,11 @@ class TestMatterEquivalencePrinciple(unittest.TestCase):
         self.assertLess(ke["err_phi_m0"], 1e-11)
         self.assertLess(ke["err_phi_massive"], 1e-11)
         self.assertLess(ke["err_gamma_from_phig"], 1e-11)
+        self.assertLess(ke["err_gamma_from_gh"], 1e-11)
+        self.assertLess(ke["err_phi_m0_from_phih"], 1e-11)
         self.assertLess(ke["err_graviton_from_phih"], 1e-11)
+        self.assertLess(ke["err_graviton_from_gh"], 1e-11)
+        self.assertEqual(len(ke["fitted_estimates_real"]), 8)
         self.assertLess(ke["max_species_ep_mismatch"], 1e-11)
         gi = self.part3["soft_gauge_invariance_momentum_cons"]
         self.assertLess(gi["universal_residual"], 1e-14)
@@ -170,11 +174,13 @@ class TestMatterEquivalencePrinciple(unittest.TestCase):
         # Tangent-patch Moyal: theta=0 exact, theta=0.05 breaks amplitudes, EP, helicity, and BOTH Wards
         m0 = next(r for r in self.part4["tangent_patch_moyal_scan"] if r["theta_patch"] == 0.0)
         m5 = next(r for r in self.part4["tangent_patch_moyal_scan"] if r["theta_patch"] == 0.05)
+        self.assertLess(m0["onesided"]["bs_u1_longitudinal_gh_rel"], 1e-13)
         self.assertLess(m0["onesided"]["ward_diffeo_gh_rel"], 1e-13)
         self.assertLess(m0["onesided"]["ward_u1_lorenz_gh_rel"], 1e-13)
         self.assertGreater(m5["onesided"]["err_gammah"], 0.1)
         self.assertGreater(m5["onesided"]["species_ep_ratio_shift_gh_over_ph"], 0.01)
         self.assertGreater(m5["onesided"]["hel_mix_phiphi_hphp"], 1e-3)
+        self.assertGreater(m5["onesided"]["bs_u1_longitudinal_gh_rel"], 1e-3)
         self.assertGreater(m5["onesided"]["ward_diffeo_gh_rel"], 1e-3)
         self.assertGreater(m5["onesided"]["ward_u1_lorenz_gh_rel"], 1e-3)
 
@@ -261,7 +267,25 @@ class TestMatterEquivalencePrinciple(unittest.TestCase):
             "part5_adversarial_tampers",
         ):
             self.assertIn(key, data)
-        self.assertLess(data["part3_weinberg_soft_ep_and_subleading"]["kappa_eff_universality"]["max_species_ep_mismatch"], 1e-11)
+        saved_p3 = data["part3_weinberg_soft_ep_and_subleading"]["kappa_eff_universality"]
+        self.assertLess(saved_p3["max_species_ep_mismatch"], 1e-11)
+        self.assertAlmostEqual(
+            saved_p3["max_species_ep_mismatch"],
+            self.part3["kappa_eff_universality"]["max_species_ep_mismatch"],
+            delta=1e-12,
+        )
+        saved_rc = data["part4_finite_n_moyal_vs_route_c"]
+        self.assertAlmostEqual(
+            saved_rc["route_c_weinberg_ep_err_j0p45N"],
+            self.part4["route_c_weinberg_ep_err_j0p45N"],
+            delta=1e-12,
+        )
+        self.assertEqual(
+            [r["truncated_channels"] for r in saved_rc["route_c_scattering_and_ward_scan"]],
+            [r["truncated_channels"] for r in self.part4["route_c_scattering_and_ward_scan"]],
+        )
+        for tkey, tval in self.part5.items():
+            self.assertEqual(data["part5_adversarial_tampers"][tkey]["detected"], tval["detected"])
 
 
 if __name__ == "__main__":

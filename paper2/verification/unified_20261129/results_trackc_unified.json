@@ -4,11 +4,11 @@
     "python_version": "3.13.7",
     "paper2_readonly_reference": "../bondi_sachs_4pt_scattering.py",
     "runtime_seconds": {
-      "part1a_redteam_m2": 8.03,
-      "part1b_redteam_n2_hybrid": 0.076,
-      "part2i_einstein_limit": 9.046,
-      "part2ii_reconstruction_tampers": 15.724,
-      "total": 32.877
+      "part1a_redteam_m2": 4.45,
+      "part1b_redteam_n2_hybrid": 0.027,
+      "part2i_einstein_limit": 3.145,
+      "part2ii_reconstruction_tampers": 4.956,
+      "total": 12.579
     }
   },
   "part1a_redteam_m2": {
@@ -522,7 +522,8 @@
         "mmpp_uq_curvature_err": 1.89302059049902e-05,
         "pppp_helicity_leak_err": 0.0004455267873553619,
         "fourier_shell_mmpp_err": 0.00937541610517372,
-        "naive_fixed_O1_pppp_err": 0.0040531841960280545
+        "naive_fixed_O1_pppp_err": 0.0005093381477555194,
+        "naive_fixed_O1_monopole_macro_pppp_err": 0.0040531841960280545
       },
       {
         "A_over_lP2": 300.0,
@@ -535,7 +536,8 @@
         "mmpp_uq_curvature_err": 2.168249224980787e-06,
         "pppp_helicity_leak_err": 0.00014425490746377716,
         "fourier_shell_mmpp_err": 0.0017907958251544072,
-        "naive_fixed_O1_pppp_err": 0.0034036006308096017
+        "naive_fixed_O1_pppp_err": 0.00014256968983340044,
+        "naive_fixed_O1_monopole_macro_pppp_err": 0.0034036006308096017
       },
       {
         "A_over_lP2": 1000.0,
@@ -548,7 +550,8 @@
         "mmpp_uq_curvature_err": 2.0860334490524916e-07,
         "pppp_helicity_leak_err": 4.282223803015281e-05,
         "fourier_shell_mmpp_err": 0.0003671856000245746,
-        "naive_fixed_O1_pppp_err": 0.00018445366339290816
+        "naive_fixed_O1_pppp_err": 2.3179130953715222e-06,
+        "naive_fixed_O1_monopole_macro_pppp_err": 0.00018445366339290816
       },
       {
         "A_over_lP2": 3000.0,
@@ -561,7 +564,8 @@
         "mmpp_uq_curvature_err": 2.3343936322446262e-08,
         "pppp_helicity_leak_err": 1.4226581854027911e-05,
         "fourier_shell_mmpp_err": 5.523612728162696e-07,
-        "naive_fixed_O1_pppp_err": 0.0032580461489353373
+        "naive_fixed_O1_pppp_err": 1.3647271795402365e-05,
+        "naive_fixed_O1_monopole_macro_pppp_err": 0.0032580461489353373
       },
       {
         "A_over_lP2": 10000.0,
@@ -574,7 +578,8 @@
         "mmpp_uq_curvature_err": 2.1504603960540244e-09,
         "pppp_helicity_leak_err": 4.262984023815202e-06,
         "fourier_shell_mmpp_err": 1.2316007535722878e-05,
-        "naive_fixed_O1_pppp_err": 0.022190855369313096
+        "naive_fixed_O1_pppp_err": 2.7885851282043048e-05,
+        "naive_fixed_O1_monopole_macro_pppp_err": 0.022190855369313096
       },
       {
         "A_over_lP2": 30000.0,
@@ -587,7 +592,8 @@
         "mmpp_uq_curvature_err": 2.41439439463274e-10,
         "pppp_helicity_leak_err": 1.4205057768973026e-06,
         "fourier_shell_mmpp_err": 1.952218988504226e-06,
-        "naive_fixed_O1_pppp_err": 0.036449918783826925
+        "naive_fixed_O1_pppp_err": 1.526810627669536e-05,
+        "naive_fixed_O1_monopole_macro_pppp_err": 0.036449918783826925
       },
       {
         "A_over_lP2": 100000.0,
@@ -600,7 +606,8 @@
         "mmpp_uq_curvature_err": 2.182014004895737e-11,
         "pppp_helicity_leak_err": 4.2609968157601183e-07,
         "fourier_shell_mmpp_err": 1.8199592149301716e-07,
-        "naive_fixed_O1_pppp_err": 0.023235472756614098
+        "naive_fixed_O1_pppp_err": 2.919855620594586e-06,
+        "naive_fixed_O1_monopole_macro_pppp_err": 0.023235472756614098
       },
       {
         "A_over_lP2": 1000000.0,
@@ -613,7 +620,8 @@
         "mmpp_uq_curvature_err": 2.1882037955791124e-13,
         "pppp_helicity_leak_err": 4.260794888484997e-08,
         "fourier_shell_mmpp_err": 1.3834458059018364e-08,
-        "naive_fixed_O1_pppp_err": 0.020707511664229773
+        "naive_fixed_O1_pppp_err": 2.602182660738767e-07,
+        "naive_fixed_O1_monopole_macro_pppp_err": 0.020707511664229773
       }
     ],
     "fitted_slopes_vs_A": {
@@ -816,6 +824,9 @@
       }
     },
     "model_U3_N2_TypeII1_observer": {
+      "model_scope": "finite_dim_type_II1_analogue_observer_clock_control",
+      "hamiltonian_source": "H_U1_k4_lowest_8_excitations_plus_1_plus_clock_q_plus_dressed_a_lad",
+      "H_U3_min_eig": 1.0172001344855293,
       "level_ints_from_U1": [
         0,
         2,
@@ -828,9 +839,9 @@
       ],
       "tr_Pi_err": 0.0,
       "max_traciality_err": 2.3263411494723067e-16,
-      "max_semigroup_err": 5.012940240390734e-16,
-      "max_unitarity_err": 9.578759793032275e-15,
-      "type_II1_os_rp_min_eig": 0.009761961977195085
+      "max_semigroup_err": 3.8857805885668663e-16,
+      "max_unitarity_err": 8.65973959208062e-15,
+      "type_II1_os_rp_min_eig": 0.009073598122157363
     },
     "negative_tampers": {
       "UT1_drop_Gq_metric": {
@@ -879,7 +890,7 @@
       },
       "UT6_nonherm_and_corrupted_modular_weight": {
         "nonherm_unitarity_err": 0.8084440351851262,
-        "corrupted_modular_beta_traciality_err": 0.14093028768316257
+        "corrupted_modular_beta_traciality_err": 0.12923143965134634
       }
     }
   },
@@ -888,7 +899,7 @@
       "ingredient": "Bulk TT reduced ADM H_2 + H_3 + H_4 (bar_gamma = exp(Q)) & Bondi-Sachs equivalence",
       "classification": "DERIVED_FROM_ACTION",
       "origin": "4D Einstein-Hilbert action + maximal slicing / affine Bondi-Sachs reduction",
-      "status": "Verified to < 1e-14 against 5-helicity Einstein KLT (no free parameters)"
+      "status": "Verified against 5-helicity Einstein KLT to < 1e-14 (ADM) and < 1e-10 (Bondi-Sachs) with zero free parameters"
     },
     {
       "ingredient": "GHY + Hayward corner symplectic form Omega_S = (1/8piG) int_S d(eta) ^ d(sqrt(q)) & Israel junctions",

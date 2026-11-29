@@ -1151,7 +1151,8 @@ def run_classical_limit_brackets() -> dict[str, Any]:
         br_qr_h = qbr(qr, e_r, psi_r)
         br_pr_h = qbr(pr, e_r, psi_r)
         br_drift = (r_star ** 2) * qbr(w_r, e_r, psi_r)
-        br_drift_vac = r_star * qbr(e_l, e_l, psi_l)
+        psi_r_vac = coherent_state(n_f, 0.0, 0.0, omega_r, hb)
+        br_drift_vac = (r_star ** 2) * qbr(w_r, e_r, psi_r_vac)
 
         j0_bulk_sweep.append({
             "hbar": hb,
@@ -1586,7 +1587,7 @@ def build_verdicts(results: dict[str, Any]) -> dict[str, Any]:
             "axis2_strong_kL_plus_kR_kernel": "FALSIFY_INCOMMENSURATE_EMPTY_KERNEL"
             if m1["junction_kL_plus_kR"]["strong_kernel_dim"] == 0
             else "PASS",
-            "axis2_weak_master_constraint_gluing": "PASS",
+            "axis2_weak_master_constraint_gluing": "PASS_ONE_CELL_CONTROL",
             "axis3_transfer_os_unitarity": "PASS" if m1_transfer_ok else "FALSIFY",
             "axis3_classical_j0_j2_brackets": "PASS"
             if cl["M1_corner_bracket_sweep"][-1]["err_from_1"] < 0.01

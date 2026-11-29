@@ -319,7 +319,14 @@ class TestCornerSewingLab(unittest.TestCase):
     def test_saved_results_json_exists_and_matches_verdicts(self) -> None:
         self.assertIsNotNone(self.saved_results, "results_b2a_corner_sewing.json must exist")
         assert self.saved_results is not None
-        self.assertEqual(self.saved_results["verdicts"], self.results["verdicts"])
+        saved_v = self.saved_results["verdicts"]
+        fresh_v = self.results["verdicts"]
+        self.assertEqual(set(saved_v.keys()), set(fresh_v.keys()))
+        self.assertEqual(fresh_v["M1_periodic_euclidean_boost"]["axis2_weak_master_constraint_gluing"], "PASS_ONE_CELL_CONTROL")
+        for key in ("M1_periodic_euclidean_boost", "M2_SU2_and_Uq_sl2_edge_spins"):
+            self.assertEqual(saved_v[key], fresh_v[key])
+        for num_k, fresh_val in fresh_v["summary_key_numbers"].items():
+            self.assertAlmostEqual(saved_v["summary_key_numbers"][num_k], fresh_val, places=12)
 
 
 if __name__ == "__main__":

@@ -57,14 +57,11 @@ Never writes bytecode into any read-only directory. Never launches GPU jobs.
 
 from __future__ import annotations
 
-import sys
-
-sys.dont_write_bytecode = True
-
 import importlib.util
 import itertools
 import json
 import math
+import sys
 import time
 from pathlib import Path
 from typing import Any
@@ -80,13 +77,17 @@ OUTPUT_DIR = Path(__file__).resolve().parent
 
 def _load_paper2_bondi_sachs_readonly():
     """Load Paper II's bondi_sachs_4pt_scattering.py in strictly read-only mode (no .pyc writes)."""
+    prev_bytecode = sys.dont_write_bytecode
     sys.dont_write_bytecode = True
-    spec = importlib.util.spec_from_file_location("paper2_bs_readonly", str(PAPER2_BS_PATH))
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"Unable to load read-only module at {PAPER2_BS_PATH}")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+    try:
+        spec = importlib.util.spec_from_file_location("paper2_bs_readonly", str(PAPER2_BS_PATH))
+        if spec is None or spec.loader is None:
+            raise RuntimeError(f"Unable to load read-only module at {PAPER2_BS_PATH}")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    finally:
+        sys.dont_write_bytecode = prev_bytecode
 
 
 # =============================================================================
@@ -661,12 +662,13 @@ def m2_corner_4pt_shift(
             ff_weight = 1.0 / (r_star ** 2)
         elif mode_form_factor == "exact_fourier_shell":
             # Exact 3D Fourier shell kernel V_{R_*} * W_tot(q R_*)^2 = 12 pi sin^2(q R_*) / (q^6 R_*^3)
-            # (with smooth envelope 1/(q^6 R_*^3) for large q R_*; capped at V_{R_*} as q -> 0)
+            # The unregulated R_*/r exterior tail genuinely diverges as 3/x^2 at q -> 0.
             x = q_norm * r_star
             if x < 1e-6:
-                w_tot = 1.0 - x * x / 6.0
-            else:
-                w_tot = 3.0 * math.sin(x) / (x ** 3)
+                raise ValueError(
+                    f"exact_fourier_shell requires q_norm * r_star >= 1e-6 (unregulated R_*/r tail diverges at q->0; got x={x})"
+                )
+            w_tot = 3.0 * math.sin(x) / (x ** 3)
             ff_weight = (4.0 * math.pi / 3.0) * (r_star ** 3) * (w_tot ** 2)
         else:
             raise ValueError(f"Unknown mode_form_factor: {mode_form_factor}")
@@ -1093,8 +1095,9 @@ def run_part1a_redteam_m2(bs_mod) -> dict[str, Any]:
 
 
 class DiscreteCrossedProductII1:
-    """Exact block-diagonal matrix realization of CLPW/JSS Type II_1 crossed product
-    A_hat = Pi (A_S rtimes R) Pi on H_S x l^2(Z_{>=0})."""
+    """Finite-dimensional block-diagonal Type II_1 crossed-product analogue of CLPW/JSS
+    A_hat = Pi (A_S rtimes R) Pi on H_S x l^2(Z_{>=0}) (up to n_tot_cap).
+    Distinct from an infinite-dimensional Type II_1 von Neumann factor."""
 
     def __init__(self, level_ints: list[int], dq: float = 0.25, beta: float = 1.0, n_tot_cap: int = 80):
         self.level_ints = np.asarray(level_ints, dtype=int)
@@ -1468,8 +1471,14 @@ def run_part2i_einstein_limit_preservation(bs_mod) -> dict[str, Any]:
             gamma_j=g_j, gamma_eta=g_eta, r_star=r_star, hbar=1.0, level_k=k_lvl,
             mode_form_factor="exact_fourier_shell", include_bch_quantum=False,
         )
-        # Compare against naive fixed-O(1) (gamma_J = 4, gamma_eta = 4) control at the same R_*
+        # Compare against naive fixed-O(1) (gamma_J = 4, gamma_eta = 4) holding the same crossing_boundary
+        # form factor fixed, PLUS separate monopole_macro control as its own named field.
         sh_naive = m2_corner_4pt_shift(
+            bs_mod, p_base, (+2, +2, +2, +2),
+            gamma_j=4.0, gamma_eta=4.0, r_star=r_star, hbar=1.0, level_k=None,
+            mode_form_factor="crossing_boundary", include_bch_quantum=False,
+        )
+        sh_naive_mono = m2_corner_4pt_shift(
             bs_mod, p_base, (+2, +2, +2, +2),
             gamma_j=4.0, gamma_eta=4.0, r_star=r_star, hbar=1.0, level_k=None,
             mode_form_factor="monopole_macro", include_bch_quantum=False,
@@ -1486,6 +1495,7 @@ def run_part2i_einstein_limit_preservation(bs_mod) -> dict[str, Any]:
             "pppp_helicity_leak_err": pppp_err,
             "fourier_shell_mmpp_err": float(abs(sh_fs["delta_M4_inertia"]) / klt_scale),
             "naive_fixed_O1_pppp_err": float(abs(sh_naive["delta_M4_total"]) / klt_scale),
+            "naive_fixed_O1_monopole_macro_pppp_err": float(abs(sh_naive_mono["delta_M4_total"]) / klt_scale),
         })
 
     # Fit exact asymptotic log-log slopes over A_over_lP2 >= 1e3
@@ -1778,21 +1788,23 @@ def run_part2ii_reconstruction_and_tampers(hbar: float = 0.25, r_star: float = 1
     # =========================================================================
     omega_l = math.sqrt(11.0 / 2.0)
     omega_lift = math.sqrt(21.0 / 2.0) / r_star
+    m_ss2 = (10.0 / 21.0) * r_star
     n_f2 = 3
     ql2, pl2, _ = harmonic_ops(n_f2, omega_l, hbar)
     qs2, ps2, _ = harmonic_ops(n_f2, omega_lift, hbar)
-    sig2 = qs2 / math.sqrt(10.0 / 21.0)
-    pi2 = ps2 * math.sqrt(10.0 / 21.0)
+    sig2 = qs2 / math.sqrt(m_ss2)
+    pi2 = ps2 * math.sqrt(m_ss2)
     i_3 = np.eye(n_f2, dtype=np.complex128)
     QL2 = np.kron(ql2, i_3)
     PL2 = np.kron(pl2, i_3)
     SIG2 = np.kron(i_3, sig2)
     PI2 = np.kron(i_3, pi2)
     a1_2 = omega_l * (QL2 + 0.12 * (QL2 @ SIG2 + 0.5 * (SIG2 @ SIG2)))
-    a2_2 = math.sqrt(5.0) * (SIG2 + 0.06 * (QL2 @ QL2))
-    h_b2 = 0.5 * (PL2 @ PL2 + (21.0 / 10.0) * (PI2 @ PI2) + a1_2 @ a1_2 + a2_2 @ a2_2)
+    a2_2 = math.sqrt(5.0 / r_star) * (SIG2 + 0.06 * (QL2 @ QL2))
+    inv_mss2 = (21.0 / 10.0) / r_star
+    h_b2 = 0.5 * (PL2 @ PL2 + inv_mss2 * (PI2 @ PI2) + a1_2 @ a1_2 + a2_2 @ a2_2)
     h_b2 = 0.5 * (h_b2 + h_b2.conj().T)
-    w_s2 = 0.5 * (0.25 * (21.0 / 10.0) * (PI2 @ PI2) + 0.65 * (a2_2 @ a2_2))
+    w_s2 = 0.5 * (0.25 * inv_mss2 * (PI2 @ PI2) + 0.65 * (a2_2 @ a2_2))
     w_s2 = 0.5 * (w_s2 + w_s2.conj().T)
     i_b2 = np.eye(9, dtype=np.complex128)
 
@@ -1835,11 +1847,17 @@ def run_part2ii_reconstruction_and_tampers(hbar: float = 0.25, r_star: float = 1
             g_u2_k4_saved = G_u2
 
     # =========================================================================
-    # MODEL U3: Unified Bulk+Corner Spectrum Embedded in N2 Type II_1 Observer Clock
+    # MODEL U3: Unified Bulk+Corner Spectrum Carried into Finite-Dim Type II_1
+    #           Observer-Clock Analogue (Separate Clock Control)
     # =========================================================================
-    # Take the lowest 8 exact eigenstates of our unified U1(k=4) Hamiltonian, commensurated onto grid dq = 0.25
-    # to construct the exact block-diagonal Type II_1 crossed-product algebra A_hat = Pi (A_U1 rtimes R) Pi!
-    ev_u1_low = linalg.eigvalsh(0.5 * (h_u1_k4_saved + h_u1_k4_saved.conj().T))[:8]
+    # Diagonalize U1(k=4) directly, keep the lowest 8 eigenstates & dressed U1 corner area
+    # operator a_lad projected onto that 8D subspace, and dress with the observer clock q >= 0.
+    h_u1_herm = 0.5 * (h_u1_k4_saved + h_u1_k4_saved.conj().T)
+    ev_u1_all, ec_u1_all = linalg.eigh(h_u1_herm)
+    ev_u1_low = ev_u1_all[:8]
+    ec_u1_low = ec_u1_all[:, :8]
+    a_u1_8 = ec_u1_low.conj().T @ a_u1_k4_saved @ ec_u1_low
+    a_u1_8 = 0.5 * (a_u1_8 + a_u1_8.conj().T)
     dq_u3 = 0.25
     lvl_ints_u3 = [int(round((e - ev_u1_low[0]) / dq_u3)) for e in ev_u1_low]
     cp_u3 = DiscreteCrossedProductII1(level_ints=lvl_ints_u3, dq=dq_u3, beta=1.0, n_tot_cap=60)
@@ -1856,17 +1874,20 @@ def run_part2ii_reconstruction_and_tampers(hbar: float = 0.25, r_star: float = 1
         tracial_errs_u3.append(float(abs(cp_u3.trace_ii1(cp_u3.multiply_blocks(Ab, Bb))
                                          - cp_u3.trace_ii1(cp_u3.multiply_blocks(Bb, Ab)))))
 
-    # Build positive dressed unified Hamiltonian blocks H_U3^{(n_tot)} and verify semigroup, unitarity, Type II_1 OS RP!
-    V_raw = rng_u3.normal(size=(8, 8)) + 1j * rng_u3.normal(size=(8, 8))
-    V_h = 0.12 * 0.5 * (V_raw + V_raw.conj().T)
+    # Build positive dressed unified Hamiltonian blocks directly from U1 eigenstates + clock q + dressed U1 area:
+    A_u1_dr = cp_u3.dress_operator(a_u1_8, lambda q: math.exp(-0.25 * q))
     H_u3_blocks = {}
     u3_semi_err = 0.0
     u3_unit_err = 0.0
+    min_u3_eig = float("inf")
     tau_a, tau_b = 0.25, 0.45
     for n_tot in range(cp_u3.n_tot_cap + 1):
         idx = cp_u3.block_indices(n_tot)
-        H_bl = (n_tot * dq_u3 + 1.0) * np.eye(len(idx), dtype=complex) + V_h[np.ix_(idx, idx)]
+        q_diag = (n_tot - cp_u3.level_ints[idx]) * dq_u3
+        A_bl = 0.5 * (A_u1_dr[n_tot] + A_u1_dr[n_tot].conj().T)
+        H_bl = np.diag(((ev_u1_low[idx] - ev_u1_low[0]) + 1.0 + q_diag).astype(complex)) + 0.05 * A_bl
         H_bl = 0.5 * (H_bl + H_bl.conj().T)
+        min_u3_eig = min(min_u3_eig, float(np.min(linalg.eigvalsh(H_bl))))
         H_u3_blocks[n_tot] = H_bl
         u3_semi_err = max(u3_semi_err, op_norm(linalg.expm(-tau_a * H_bl) @ linalg.expm(-tau_b * H_bl) - linalg.expm(-(tau_a + tau_b) * H_bl)))
         Ub = linalg.expm(-1j * 1.2 * H_bl)
@@ -1885,6 +1906,9 @@ def run_part2ii_reconstruction_and_tampers(hbar: float = 0.25, r_star: float = 1
     u3_rp_min_eig = float(np.min(linalg.eigvalsh(G_rp_u3)))
 
     model_u3_results = {
+        "model_scope": "finite_dim_type_II1_analogue_observer_clock_control",
+        "hamiltonian_source": "H_U1_k4_lowest_8_excitations_plus_1_plus_clock_q_plus_dressed_a_lad",
+        "H_U3_min_eig": min_u3_eig,
         "level_ints_from_U1": lvl_ints_u3,
         "tr_Pi_err": float(abs(tr_pi_u3 - 1.0)),
         "max_traciality_err": float(max(tracial_errs_u3)),
@@ -2015,7 +2039,7 @@ def build_imposed_vs_derived_audit() -> list[dict[str, str]]:
             "ingredient": "Bulk TT reduced ADM H_2 + H_3 + H_4 (bar_gamma = exp(Q)) & Bondi-Sachs equivalence",
             "classification": "DERIVED_FROM_ACTION",
             "origin": "4D Einstein-Hilbert action + maximal slicing / affine Bondi-Sachs reduction",
-            "status": "Verified to < 1e-14 against 5-helicity Einstein KLT (no free parameters)",
+            "status": "Verified against 5-helicity Einstein KLT to < 1e-14 (ADM) and < 1e-10 (Bondi-Sachs) with zero free parameters",
         },
         {
             "ingredient": "GHY + Hayward corner symplectic form Omega_S = (1/8piG) int_S d(eta) ^ d(sqrt(q)) & Israel junctions",
@@ -2187,14 +2211,17 @@ def build_verdicts(res: dict[str, Any]) -> dict[str, Any]:
         "TrackC_Overall_Compatibility_Verdict": (
             "CONDITIONAL_PASS_STRICTLY_SCALED_UNIFIED_MODEL"
             if (u1_ok and u2_ok and u3_ok and tampers_ok
-                and abs(slope_A + 1.0) < 0.02 and abs(disp_b0_slope + 1.0) < 0.01
-                and qm_gap1_r8 < 1e-7 and abs(hybrid_2d_p - 1.0) < 0.01 and max_fuzzy_so3 < tol)
+                and abs(slope_A + 1.0) < 0.02 and abs(slope_hb - 1.0) < 0.02
+                and err_A1e6 < 1e-6 and abs(disp_b0_slope + 1.0) < 0.01
+                and qm_gap1_r8 < 1e-7 and abs(qm_slope_gap2_tail + 1.0) < 0.06
+                and abs(hybrid_2d_p - 1.0) < 0.01 and max_fuzzy_so3 < tol
+                and max_2d_closure < tol and max_2d_jacobi < tol)
             else "FALSIFY"
         ),
     }
 
 
-def run_all() -> dict[str, Any]:
+def run_all(write_json: bool = True) -> dict[str, Any]:
     t0 = time.time()
     bs_mod = _load_paper2_bondi_sachs_readonly()
 
@@ -2228,9 +2255,10 @@ def run_all() -> dict[str, Any]:
     }
     results["verdicts"] = build_verdicts(results)
 
-    out_path = OUTPUT_DIR / "results_trackc_unified.json"
-    with open(out_path, "w", encoding="utf-8") as fh:
-        json.dump(results, fh, indent=2)
+    if write_json:
+        out_path = OUTPUT_DIR / "results_trackc_unified.json"
+        with open(out_path, "w", encoding="utf-8") as fh:
+            json.dump(results, fh, indent=2, allow_nan=False)
     return results
 
 

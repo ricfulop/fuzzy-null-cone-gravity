@@ -228,7 +228,24 @@ class TestRedTeamOneLoop(unittest.TestCase):
     def test_06_modal_gating_and_spatial_tt_pol_cm_edge_case(self) -> None:
         """Audit 4a/4b: Local import cleanly gates Modal (no App/Image instantiated), and
         adaptive q_ref fixes spatial_tt_pol on unrotated CM kinematics."""
+        import os
+        import subprocess
+
         self.assertFalse(hasattr(amp, "app"))
+        clean_env = {k: v for k, v in os.environ.items() if not k.startswith("MODAL_")}
+        proc = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                "-c",
+                f"import sys; sys.path.insert(0, {str(HERE)!r}); import oneloop_4pt_amplitude as a; assert not hasattr(a, 'app')",
+            ],
+            env=clean_env,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertEqual(proc.returncode, 0)
         p4_unrot = amp.make_4pt_kinematics(1.2, math.pi / 3.0, 0.0, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0))
         E_pol, _ = amp.spatial_tt_pol(p4_unrot[0], -2)
         self.assertEqual(E_pol.shape, (3, 3))
@@ -404,10 +421,28 @@ class TestRedTeamOneLoop(unittest.TestCase):
 
     def test_10_saved_redteam_results_complete_and_consistent(self) -> None:
         """Verify results_redteam_oneloop.json exists, ran locally (0 Modal), has all
-        5 audit pillars + 15 collinear-vs-uniform IR scan points, and zero NaN/Inf."""
+        5 audit pillars + 15 collinear-vs-uniform IR scan points, and zero NaN/Inf anywhere."""
         res_path = OUT_DIR / "results_redteam_oneloop.json"
         self.assertTrue(res_path.exists(), msg="Run redteam_oneloop.py first to generate results_redteam_oneloop.json")
-        res = json.loads(res_path.read_text())
+
+        def _reject_nonfinite(tok: str):
+            raise ValueError(f"Non-finite JSON constant in saved artifact: {tok}")
+
+        res = json.loads(res_path.read_text(), parse_constant=_reject_nonfinite)
+
+        def _check_finite_tree(obj: object, path: str = "root") -> None:
+            if isinstance(obj, bool):
+                return
+            if isinstance(obj, (int, float)):
+                self.assertTrue(math.isfinite(obj), f"Non-finite number at {path}: {obj}")
+            elif isinstance(obj, dict):
+                for k, v in obj.items():
+                    _check_finite_tree(v, f"{path}.{k}")
+            elif isinstance(obj, list):
+                for idx, v in enumerate(obj):
+                    _check_finite_tree(v, f"{path}[{idx}]")
+
+        _check_finite_tree(res)
         self.assertEqual(res["metadata"]["device"], "cpu")
         self.assertFalse(res["metadata"]["modal_launched"])
         for sec in (

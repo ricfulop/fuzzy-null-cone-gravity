@@ -54,9 +54,10 @@ measure, constraints, or gravitational boundary Hilbert space.
 ## Unified Wave 3 Update (2026-11-29)
 
 All seven curated Wave 3 research tracks (`reports/unified-sprint-2026-11-29/` and
-`verification/unified_20261129/`, `84/84` local CPU tests passing with zero
-remote GPU launches under default test execution) establish verified calculations,
-falsifications, and an explicit epistemic separation across Items 1--5:
+`verification/unified_20261129/`, `85/85` local CPU tests passing with zero
+remote GPU launches under default test execution; archived GPU fixtures kept as
+read-only provenance records) establish verified calculations, falsifications,
+and an explicit epistemic separation across Items 1--5:
 
 1. **One-loop four-graviton ADM calculation and independent red-team audit**
    ([report](reports/unified-sprint-2026-11-29/oneloop-4pt-amplitude-and-audit.md)):
@@ -64,38 +65,44 @@ falsifications, and an explicit epistemic separation across Items 1--5:
    $s,t,u$ 2-particle unitarity cuts (`2.84e-11..5.51e-11`) with 5/5 negative
    tamper failures (`5.0%--59.9%`), crossed $t$-channel Dunbar--Norridge
    non-box EFT matching (`0.32%--1.31%`), Yukawa-screened optical theorem
-   (`0.081%--1.15%`), real-polarization Hermiticity (`0.0`), Darboux
-   $\det M(q)^{-1/2}$ absorption (`1.55e-15`), and true 3D-integrated $H_6$
-   It\^o-vs.-Weyl shift (`1.136%` at $\Lambda=4$ to `0.131%` at $\Lambda=8$);
-   **falsified** naive 3D spatial/Yukawa cutoffs on the `++++` rational term
-   (`728x` wrong sign), boost invariance (`43.71%`), massless graviton
-   self-energy ($\Pi^{(1)}(0) \propto \Lambda^4$ plus `-0.00283 Lambda^2` from
-   on-shell $E_p^2\Sigma_{PP}$), and Weinberg real-part IR slope (`86--90%`
-   intrinsic non-covariant discrepancy under collinear-clustered $S^2$
-   quadrature, $O(m_{\mathrm{IR}}^2\Lambda^4)$ UV--IR mixing, and CM-frame
-   `+0.00668 / m_IR` double instantaneous Coulomb-gauge pinch); clarified that
-   the 4D 3-ghost Pauli--Villars `++++` restoration (`6.75e-5` at
-   $M_{\mathrm{PV}}=80$) is a covariant 4D BDDK massive-scalar-box control
-   benchmark (`hep-th/9811140`), not an ADM reduced-TT PV loop.
+   (`0.081%--1.15%`), real-polarization Hermiticity (`0.0`), individual Bose
+   swaps (`<= 1.05e-15`; simultaneous `(1,2)<->(3,4)` on `++++`: `4.864e-4`),
+   Darboux $\det M(q)^{-1/2}$ absorption (`1.55e-15`), and true 3D-integrated
+   $H_6$ It\^o-vs.-Weyl shift (`1.136%` at $\Lambda=4$ to `0.131%` at
+   $\Lambda=8$); **falsified** naive 3D spatial/Yukawa cutoffs on the
+   $H_3+H_4$-only `++++` rational term (`728x` wrong sign), boost invariance
+   (`43.71%`), massless graviton self-energy ($\Pi^{(1)}(0) \propto \Lambda^4$
+   plus `-0.00283 Lambda^2` from on-shell $E_p^2\Sigma_{PP}$), and Weinberg
+   real-part IR slope (`86--90%` fitted shortfall under collinear-clustered
+   $S^2$ quadrature and 3D Yukawa regularization, $O(m_{\mathrm{IR}}^2\Lambda^4)$
+   UV--IR mixing, and CM-frame `+0.00668 / m_IR` double instantaneous
+   Coulomb-gauge pinch); clarified that the 4D 3-ghost Pauli--Villars `++++`
+   restoration (`6.75e-5` at $M_{\mathrm{PV}}=80$) is a covariant 4D BDDK
+   massive-scalar-box control benchmark (`hep-th/9811140`), not an ADM
+   reduced-TT PV loop.
 2. **Matter coupling and universal Equivalence Principle**
    ([report](reports/unified-sprint-2026-11-29/matter-coupling-and-equivalence-principle.md)):
    coupled real scalar ($m \in \{0, 0.65\}$) and axial-null Maxwell $A_v = 0$
    fields to the affine Bondi--Sachs action (`det K_c = -16 k_v^{10}`),
    matching all 25 tree 4-point channels (`<= 6.52e-12`), 5-point KLT
-   (`2.60e-12`), universal Weinberg soft EP (`1.60e-12`), Cachazo--Strominger
-   subleading factor $S^{(1)}$ (`2.30e-9`), and dual diffeo/$U(1)$ Wards
-   (`<= 2.45e-15`), preserving exact EP and Ward identities under Route~C
-   $P_N(f\cdot g)$ for $j < N/2$ (`<= 5.09e-15`) with sharp breakdown at
-   $j \ge N/2$.
+   (`2.60e-12`), universal Weinberg soft EP across all 8 fitted ratios
+   (`2.75e-12`, single global sign `+1`), Cachazo--Strominger subleading
+   factor $S^{(1)}$ (`2.30e-9`), and dual diffeo/$U(1)$ Wards
+   (`<= 2.45e-15`; 11-field `A_u` tamper `156.1%` complex $q_{\mathrm{ref}}$
+   shift vs `5.46e-14`), preserving exact EP and Ward identities under Route~C
+   $P_N(f\cdot g)$ for sub-threshold modes (`j_ext/N <= 0.49`, EP at `0.45N`
+   with `0` truncated channels, `<= 5.09e-15`; sufficient bound $j_{\mathrm{ext}} < N/2$)
+   with breakdown above $N/2$ (associativity at $j=N/2=12$, tangent-patch breakdown measured at $0.52 N$).
 3. **24D Brown--York cavity compactness and IR-regular / Dirichlet--Bessel
    scaling** ([report](reports/unified-sprint-2026-11-29/a3-b1-cavity-scaling-and-compactness.md)):
    verified `0 / 2,612` Brown--York / Yamabe escapes across $j = 2 \oplus 3$
-   modes on 15x H100 GPUs (curved York Gram SPD `cond <= 2.75`), IR-regular
-   Laguerre $H_6$ dual-Gram leakage decay to `0.0609%` at `(N=7, K=28)`,
-   linear radial DOF scaling $K_{\min}(R) = (1.37\text{--}1.50)(R/a) - c_0$
-   ($R^2 \ge 0.9993$), and $\sigma = 0.10$ wavepacket KLT convergence (`0.620%`
-   truncation at `(N=30, K=32)`).
-4. **Dynamical corner sewing, Type $\mathrm{II}_1$ null-diamond clock, and
+   modes on 15x H100 GPUs ($10\times 10$ $j=2$ curved York Gram SPD
+   `cond <= 2.75`), IR-regular Laguerre $H_6$ dual-Gram leakage decay to
+   `0.0609%` at `(N=7, K=28)`, linear radial DOF scaling
+   $K_{\min}(R) = (1.37\text{--}1.50)(R/a) - c_0$ ($R^2 \ge 0.9993$), and
+   $\sigma = 0.10$ wavepacket KLT convergence (`0.620%` $(N,K)$ exchange-sector
+   truncation with exact $V_4$ at `(N=30, K=32)`).
+4. **Dynamical corner sewing, finite-dim Type $\mathrm{II}_1$ null-diamond clock, and
    unified bulk+corner synthesis**
    ([B2 report](reports/unified-sprint-2026-11-29/b2-corner-sewing-and-null-diamond.md),
    [Track C report](reports/unified-sprint-2026-11-29/trackc-unified-bulk-corner-and-redteam.md)):
@@ -106,17 +113,21 @@ falsifications, and an explicit epistemic separation across Items 1--5:
    A_*/\ell_{\mathrm{P}}^2$, full nonlinear $H_L^{\mathrm{ext}}$, Wenzl--Kirillov
    $G_q > 0$, 2D Cartan pixel lattice $\mathcal{C}_{N^2} \otimes U_q$, and
    joint OS/unitarity/Wick reconstruction (`U1..U3`, OS $\ge -1.31\times 10^{-15}$,
-   unitarity $\le 5.50\times 10^{-13}$).
-5. **Multi-diamond gluing and axisymmetric strong-gravity collapse**
+   `U3` finite-dim Type $\mathrm{II}_1$ analogue carrying lowest-8 excitations `+ 1`
+   of $H_{\mathrm{U1}}(k=4)$ with RP `+9.07e-3`, unitarity $\le 5.50\times 10^{-13}$).
+5. **Multi-diamond gluing and time-symmetric ($K_{ij}=0$) strong-gravity collapse**
    ([report](reports/unified-sprint-2026-11-29/multidiamond-gluing-and-strong-gravity.md)):
-   verified `27,802` $U_q(\mathfrak{sl}_2)$ Pentagons ($\le 1.11\times 10^{-15}$),
-   3-diamond associativity ($\le 7.08\times 10^{-16}$), `1 -> 2 -> 4`
-   coarse-graining (`3.45e-11`, OS RP $\ge -5.93\times 10^{-16}$), pole-free
-   2D Chebyshev--Legendre Schwarzschild (`r_AH` `1.94e-4`), Vaidya--quadrupole
-   supercritical apparent-horizon nucleation ($A_{\mathrm{AH}}/A_* = 0.917 \to
-   0.999$) obeying $E_{\mathrm{BY}}^{\mathrm{NL}} \le 0.9853$ (vs.\ `9.711`
-   linearized tamper), and $U_q(k=4)$ corner entropy $A^{1.0038}$
-   (`0.99978 S_BH`) cleanly separated from $A^{0.7500}$ bulk thermal radiation.
+   verified `31,493` $U_q(\mathfrak{sl}_2)$ Pentagons ($\le 1.11\times 10^{-15}$,
+   exhaustive for $k\le 4$, spins `0..4` at $k=5,6$), 3-diamond associativity
+   ($\le 7.08\times 10^{-16}$, ground-state-normalized $Z$), `1 -> 2 -> 4`
+   coarse-graining (`3.45e-11`, matched boundary-flux Y-junction slope `-1.0059`,
+   OS RP $\ge -5.93\times 10^{-16}$), pole-free 2D Chebyshev--Legendre
+   Schwarzschild (`r_AH` `1.94e-4`), time-symmetric ($K_{ij}=0$) quadrupole
+   supercritical minimal/apparent-horizon nucleation ($A_{\mathrm{AH}}/A_* =
+   0.9166 \to 0.9990$) obeying $E_{\mathrm{BY}}^{\mathrm{NL}} \le 0.9850$
+   (vs.\ `9.603 R_*/G` linearized energy-bound tamper), and $U_q(k=4)$ corner
+   entropy $A^{1.0038}$ (`0.99978 S_BH`) cleanly separated from $A^{0.7500}$ bulk
+   thermal radiation.
 6. **Epistemic boundary**
    ([synthesis](reports/unified-sprint-2026-11-29/unified-theory-synthesis-and-postulates.md)):
    explicitly separates derived continuum GR theorems from declared UV/corner
