@@ -1,0 +1,8 @@
+<signal name="canonical_modal_controls_passed" label="Spatial canonical modal projection controls" labels='{"0":"failed or incomplete","1":"passed (modal projection controls only)"}' better="higher" />
+<signal name="canonical_modal_cases_completed" label="Completed modal cases (interim)" digits="0" better="higher" />
+<signal name="canonical_modal_profiles_verified" label="Verified modal profiles (interim)" digits="0" better="higher" />
+<signal name="canonical_modal_directions_built" label="Directions prepared (interim)" digits="0" better="higher" />
+<view headline="canonical_modal_controls_passed canonical_modal_cases_completed canonical_modal_profiles_verified">
+  <stats of="canonical_modal_controls_passed canonical_modal_cases_completed canonical_modal_profiles_verified canonical_modal_directions_built" />
+  <text>Exact spatial canonical modal projection controls only (pure_momentum_axis, monopole_mixed, and sheared monopole_mixed; 150 full profiles; local CPU 300 s / 2 GiB sampled RSS, Python 3.12.11 -I -B). York fields, quadrature, physical Ec, u4, independent H6, and amplitudes remain unavailable.</text>
+</view>

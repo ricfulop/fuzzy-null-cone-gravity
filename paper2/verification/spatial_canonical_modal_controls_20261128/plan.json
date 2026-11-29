@@ -1,0 +1,41 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "checks"
+    },
+    {
+      "phase": "input_construction",
+      "of": 2,
+      "unit": "directions"
+    },
+    {
+      "phase": "projection_cases",
+      "of": 3,
+      "unit": "cases"
+    },
+    {
+      "phase": "shear_verification",
+      "of": 1,
+      "unit": "matrix_check"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "bundle"
+    }
+  ],
+  "brief": {
+    "question": "Does spatial_canonical_modal.project_canonical_sources accurately and completely project all 150 profiles across pure_momentum_axis, monopole_mixed, and sheared monopole_mixed (basis'=basis*M) under complete helper-supported harmonic bands, verified independently by Cartesian reconstruction, monomial sphere moments, and exact covector shear P'=M^T P?",
+    "healthy": "Authorization, Python 3.12.11 isolated mode, and source pins verify in setup; 10 raw basis tensors and first-order local_geometry (0,0,1) build freshly for both directions; all 3 cases prepare catalogs via unchanged spatial_canonical_sources, project 50 profiles each (150 total, retaining all zeros), pass independent Cartesian reconstruction and monomial-moment norm checks, persist hashed per-case replay files and incremental progress ledger, and pass 50-profile exact covector shear P'=M^T P before supervisor-only terminal acceptance.",
+    "noise": "Exact polynomial and Fischer projection work has no synthetic step schedule; progress emits as directions, cases, shear verification, and final export complete. Zero profiles on symmetric/cancelled slots are expected and retained.",
+    "worth_a_flag": "Any unexpected exception, AngularSupportError, resource-cap stop (compiler, modal, verification, evidence bytes, wall, or sampled RSS), source hash drift, omitted zero profile, reconstruction/norm/shear mismatch, or nonzero solver/quadrature/geometry-rebuild counter.",
+    "from_parent": "Frozen commit 564d8a5e9216a572c8296940407846f84acec07d holds the accepted source/Gram run and frozen helpers; repaired spatial_canonical_modal.py is pinned at 1f90823cb91860d06990637ae3d794e4e8f5ddd0db68e72d69dee39ebe42bc95 awaiting independent delta-review closure before staging.",
+    "decided": "Local CPU only, 300 s wall, 2 GiB sampled process-group RSS, Python 3.12.11 -I -B, launch_authorization starts null, cap adequacy unmeasured, complete helper bands ell<=16 and degree<=32 declared. Passing establishes exact modal projection controls only; York fields, quadrature, Ec, u4, independent H6, and amplitudes remain unavailable."
+  },
+  "watch": {
+    "minGapS": 30,
+    "maxGapS": 120
+  }
+}
