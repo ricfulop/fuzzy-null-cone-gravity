@@ -1,0 +1,96 @@
+{
+  "status": "independent_mathematical_review_accepted",
+  "method_id": "n3_odd_stationary_hessian_kernel_hand_v1",
+  "base_commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+  "setting": {
+    "model": "original_static_linearized_oblate_shell",
+    "N": 3,
+    "m": 0,
+    "ell": 1,
+    "sector": "equatorially_odd_polar",
+    "epsilon": "1/100",
+    "r_shell": [
+      "1",
+      "2"
+    ],
+    "delta_range": [
+      "1/400",
+      "1/100"
+    ],
+    "retained_odd_profiles": [
+      "lambda1",
+      "X1",
+      "V_polar1"
+    ]
+  },
+  "source_pins": [
+    {
+      "path": "paper1/verification/oblate_compact_residual_point_20261128/check_compact_residual.py",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "38e24371672aaa7ea79dd29967e06c761d12c3e80e880aec8e15b19fc17dc6b6"
+    },
+    {
+      "path": "paper1/verification/oblate_compact_second_condition_20261128/check_second_condition.py",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "bd04c86ef5645a8d421506111a1511c110bb59b2834224a49bb6ca8b4f84a4d9"
+    },
+    {
+      "path": "paper1/reports/oblate-compact-second-condition-preparation-2026-11-28/README.md",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "f8ba2ea5b8b37d79b5fb04ce866cc852652cf9939ecc7adf5d05306e1b6bd2bf"
+    },
+    {
+      "path": "paper1/reports/oblate-curvature-hessian-boundary-preparation-2026-11-28/README.md",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "4777fcea1894112ceadcfe7a3c909a2cd81c059d6effa4f90ce7396533a42a5e"
+    },
+    {
+      "path": "paper1/reports/oblate-odd-lapse-sign-preparation-2026-11-28/README.md",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "2ef9e8dc0b24d86968a6b19352f0f88620a875dd4ecb75467510766d3b6bacfe"
+    },
+    {
+      "path": "paper1/reports/oblate-odd-dirichlet-first-tangency-preparation-2026-11-28/README.md",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "74edde7f50a9f0c7b5d6d295ff3a07b9bd7af84e02e90208f52c09f8daf85732"
+    },
+    {
+      "path": "paper1/sections/oblate_spatial_domain.tex",
+      "commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+      "sha256": "8ba834d0477b6a0278f92c4c5e0303c565bae6e787d0ed8bc573a0f81f4d62f7"
+    }
+  ],
+  "checked_statements": [
+    "The physical Gauss-Codazzi radial rows for the formal bulk Hessian have no lambda1 or V_polar1 normal derivatives on the X1=0 slice.",
+    "The lambda1,V_polar1 zero-order block reduces to det(B)=2*r^2*R^2*T(delta), with T=R*I3*(2*D-2/3)-2*I1^2.",
+    "The first nonzero Taylor coefficient of T is T2=16/1575, giving det(B)=32*r^2*delta^2/1575+O(delta^3).",
+    "A uniform 7/9 coefficient-tail bound proves det(B)>0 for 0<delta<=1/100.",
+    "Since B11<0, the 2-by-2 algebraic block is negative definite throughout delta in [1/400,1/100].",
+    "The physical X1 derivative rows give b=(R*I2/r, -2/3) and the angular row gives C=I1/r^2.",
+    "The self-adjoint Schur elimination has principal coefficient A=C+b^T*B^-1*b=(Vv-2*Q^2/T)/(r^2*I3).",
+    "Double-integral identities imply -Q>=2*Vv and Vv>2*delta^2/525; the two-sided T tail then proves A<0 on the shell.",
+    "The remaining scalar equation is a regular homogeneous second-order ODE, so compact support forces X1=0 and then lambda1=V_polar1=0."
+  ],
+  "scope": {
+    "radial_algebraic_block_invertible": true,
+    "scalar_stationary_equation_regular": true,
+    "compact_Hq0_kernel_excluded": true,
+    "compact_formal_bulk_H_kernel_trivial": true,
+    "stationary_with_compensating_lapse_excluded": false,
+    "ker_E_excluded": false,
+    "compact_stationary_witness_constructed": false,
+    "nonzero_all_orders_data_established": false,
+    "rho2_relation_evaluated": false,
+    "invariant_hamiltonian_evolution_established": false,
+    "common_strong_generator_domain_established": false,
+    "final_Dirac_classification_established": false,
+    "physical_DOF_count_established": false
+  },
+  "execution": {
+    "scientific_checker_executed": false,
+    "project_modules_imported": false,
+    "controls_executed": false,
+    "experiment_launched": false,
+    "manuscript_built": false
+  }
+}

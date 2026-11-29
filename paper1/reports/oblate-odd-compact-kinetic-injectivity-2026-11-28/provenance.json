@@ -1,0 +1,110 @@
+{
+  "status": "independent_mathematical_review_accepted",
+  "base_commit": "5976bb1a2df18a58b66060d3290ebd72bad49fd7",
+  "setting": {
+    "model": "original_static_linearized_oblate_shell",
+    "N": 3,
+    "m": 0,
+    "ell": 1,
+    "sector": "equatorially_odd_polar",
+    "epsilon": "1/100",
+    "r_shell": [
+      "1",
+      "2"
+    ],
+    "momentum_covectors": "smooth retained odd covectors compactly supported in (1,2)",
+    "configuration_space": "E1 subset of compact constrained odd scalar-row data",
+    "operators": [
+      "K_eff=2W^{-1}-J_R A_R^{-1} J_R^*",
+      "Acal=H-L^*D L K_eff H",
+      "E=K_eff Acal"
+    ]
+  },
+  "source_pins": [
+    {
+      "path": "paper1/reports/oblate-shift-complement-preparation-2026-11-28/README.md",
+      "commit": "5976bb1a2df18a58b66060d3290ebd72bad49fd7",
+      "git_blob": "6f60ac2b38ece8104d03d4fe2be28b0395cc3518",
+      "sha256": "82db1d4721dadfdffeea15ea8e0177d0a484963c23aa5ae685e734a09173f8b2"
+    },
+    {
+      "path": "paper1/reports/oblate-shift-complement-pass-2026-11-28/README.md",
+      "commit": "5976bb1a2df18a58b66060d3290ebd72bad49fd7",
+      "git_blob": "03e789934ac0060a6ba14ac7775b56aa0953a53c",
+      "sha256": "870463e76de3fff5b9833582d73cad1d17b51c2bad716028484df1494d366d44"
+    },
+    {
+      "path": "paper1/reports/oblate-lapse-consistency-2026-11-27/README.md",
+      "commit": "5976bb1a2df18a58b66060d3290ebd72bad49fd7",
+      "git_blob": "6a2d3a7f973494ebcc45605d39ab11a9dd688682",
+      "sha256": "63026f0684f5dca32e8e349a15a2e98289d7126fdc9998e25bb1391f85330129"
+    },
+    {
+      "path": "paper1/reports/oblate-shift-adjoint-traces-2026-11-28/README.md",
+      "commit": "5976bb1a2df18a58b66060d3290ebd72bad49fd7",
+      "git_blob": "206b6628b3060c666a192d5d014260a740cbfe8b",
+      "sha256": "732e63cbb57663027eb431ef7f3e9a6a593abdf0b105fde432a3437d8b0df705"
+    },
+    {
+      "path": "paper1/reports/oblate-compact-time-jet-preparation-2026-11-28/README.md",
+      "commit": "5976bb1a2df18a58b66060d3290ebd72bad49fd7",
+      "git_blob": "3681d982ec601a74f2132e80c93339f97cbff6d4",
+      "sha256": "565f7a164e46d95187d3f85d4bcfef322d328a28984a182c1f976fe37a766f7d"
+    },
+    {
+      "path": "paper1/reports/oblate-odd-compensated-stationarity-2026-11-28/README.md",
+      "commit": "5976bb1a2df18a58b66060d3290ebd72bad49fd7",
+      "git_blob": "fe6456028d3427fa14b811ea8bab05fa9afc5dc9",
+      "sha256": "ce2252ff6d3c4785a910e63de821d47f788252b647997b40c228652bde05494e"
+    },
+    {
+      "path": "paper1/sections/canonical_oblate.tex",
+      "commit": "5976bb1a2df18a58b66060d3290ebd72bad49fd7",
+      "git_blob": "914b3dc385108c78666ad14d7526ffa4f5f92ab9",
+      "sha256": "f7a5ac43ec4748c65d36d666e88925839f267659c18dd169064c3e437f3676ae"
+    },
+    {
+      "path": "paper1/verification/oblate_shift_complement_20261128/check_shift_complement.py",
+      "commit": "5976bb1a2df18a58b66060d3290ebd72bad49fd7",
+      "git_blob": "296fbca45072e156b65115ca528020c67c0c1933",
+      "sha256": "d81ad66f224bec9d2301c749c9c2041f72664c159a89e4fb663b87e06caba4c3"
+    }
+  ],
+  "proof_steps": [
+    "Let c=W^{-1}p and s=A_R^{-1}J_R^*p.",
+    "K_eff p=0 gives 2c=J_R s and p=W J_R s/2.",
+    "Compact support justifies the J_R^* adjunction against s.",
+    "The shift-complement sign A_R=-n_R^*G n_R/2 implies G(TJ_Rs,TJ_Rs)=-G(n_s,n_s).",
+    "The G-orthogonal split Lie(v_s)=TJ_Rs+n_s gives G(Lie(v_s),Lie(v_s))=0.",
+    "Flat compact integration by parts rewrites this as (4pi)^{-1} integral (dv_flat)_{ij}(dv_flat)^{ij} dV.",
+    "For the b1,W_polar1 descriptor, v_flat=b*x*dr+Sigma*omega*dx, so closure gives omega'=0 and b=2r*omega.",
+    "Compact support forces omega=b=0, then p=0.",
+    "For q in E1, Acal q is compact; K_eff Acal q=0 therefore implies Acal q=0.",
+    "The compensated-stationarity theorem gives Qc intersect ker(Acal)={0}, hence E1 intersect ker(E)={0}."
+  ],
+  "scope": {
+    "K_eff_injective_on_compact_odd_momentum_covectors": true,
+    "E1_intersection_ker_E_trivial": true,
+    "inverse_norm_for_K_eff_established": false,
+    "K_eff_surjective_established": false,
+    "K_eff_noncompact_injectivity_established": false,
+    "arbitrary_Qc_intersection_ker_E_excluded": false,
+    "nonstationary_E_infinity_excluded": false,
+    "nonzero_all_orders_existence_resolved": false,
+    "common_invariant_Hamiltonian_domain_established": false,
+    "well_posed_evolution_established": false,
+    "nonlinear_stabilization_established": false,
+    "final_Dirac_classification_established": false,
+    "physical_DOF_count_established": false
+  },
+  "prior_hand_reviews": {
+    "compact_K_eff_injectivity_primary": "msg_5e23889f",
+    "compact_K_eff_injectivity_independent": "msg_2cb9e668"
+  },
+  "operations": [
+    "hand_derivation",
+    "read_frozen_owning_sources",
+    "stdlib_hash_JSON_and_static_hygiene"
+  ],
+  "new_scientific_invocations": 0
+}

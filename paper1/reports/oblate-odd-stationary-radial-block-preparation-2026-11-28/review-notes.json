@@ -1,0 +1,74 @@
+{
+  "integration_parent": "90507d66c1d57d4ab165286f56b0fee779cf7c83",
+  "source_base_commit": "e9c4fe0a653f46b2bbb0f63f77a11c4a30fa918f",
+  "author_handoff": "msg_43c63faa",
+  "independent_hand_principal_review": "msg_b067ad42",
+  "independent_exact_byte_mathematical_review": "msg_f4a0f7ec",
+  "independent_mathematical_review_status": "accepted_with_recorded_wording_corrections",
+  "root_hand_review_status": "accepted",
+  "reviewed_readme_sha256": "c92e8e46b11f0b2826cf26a95f19725e351630f7d64208533b8270fdfa2db6f4",
+  "reviewed_provenance_sha256": "94104a50328c5b4d3cf96cd971b77bde133cf64bef1f955695e4da865aacefef",
+  "readme_replacements": [
+    {
+      "before": "# Odd stationary Hessian-kernel preparation",
+      "after": "# The compact kernel of the odd stationary Hessian is trivial"
+    },
+    {
+      "before": "**Analytical preparation; no scientific checker was executed.**",
+      "after": "**Independently reviewed analytical result; no scientific checker was executed.**"
+    },
+    {
+      "before": "This note isolates one algebraic part of the\nformal bulk stationary equation",
+      "after": "This note analyzes the formal bulk stationary equation"
+    },
+    {
+      "before": "Its endpoint values vanish at $x=0,1$, so",
+      "after": "The primitive $x(1-x^2)/(1+\\delta x^2)$ vanishes at $x=0,1$, so"
+    },
+    {
+      "before": "-2r^2R\\,A",
+      "after": "-2r^2R\\,K"
+    },
+    {
+      "before": "A=\\int_0^1\\frac{(1-x^2)(1-\\delta x^2)}",
+      "after": "K=\\int_0^1\\frac{(1-x^2)(1-\\delta x^2)}"
+    },
+    {
+      "before": "  A=2D-\\frac23.",
+      "after": "  K=2D-\\frac23."
+    },
+    {
+      "before": "With increasing-$r$ unit normal\n$N_r=\\sqrt{\\Sigma/\\rho}$, the variations of the two mixed-index second\nfundamental curvatures are",
+      "after": "With radial lapse $N_r=\\sqrt{\\Sigma/\\rho}$ and increasing-$r$ unit normal\n$n=N_r^{-1}\\partial_r$, the variations of the two mixed-index second\nfundamental curvatures are"
+    },
+    {
+      "before": "for this preparation.",
+      "after": "for the uniqueness argument."
+    },
+    {
+      "before": "Eliminate $\\lambda_1$ from (15) first.",
+      "after": "Evaluate (15) by eliminating $\\lambda_1$ first."
+    },
+    {
+      "before": "  \\ker\\left(H:C_c^\\infty((1,2);\\mathbb R^3)\n             \\to C^\\infty((1,2);\\mathbb R^3)^*\\right)=0",
+      "after": "  q\\in C_c^\\infty((1,2);\\mathbb R^3),\\quad Hq=0\n  \\quad\\Longrightarrow\\quad q=0"
+    },
+    {
+      "before": "Thus a solution of the retained equation\n$Hq=0$ would need its own retained-sector proof.",
+      "after": "The zero-lapse exclusion above is proved directly for the retained Hessian."
+    }
+  ],
+  "provenance_status_replacement": {
+    "before": "analytical_preparation",
+    "after": "independent_mathematical_review_accepted"
+  },
+  "earlier_hand_determinant_coefficient_corrected_before_freeze": {
+    "rejected": "332/1575",
+    "accepted": "32/1575",
+    "correction_review": "msg_133de0db"
+  },
+  "accepted_statement": "The fixed odd formal bulk Hessian H has trivial kernel on smooth compactly supported retained configurations, even without Lq=0. The proof excludes the zero-lapse Hq=0 stationary shortcut only.",
+  "package_audit_status": "accepted",
+  "package_audit_message": "msg_11510150",
+  "package_audited_manifest_sha256": "2f56080568b3e844438f725a488946fcdd854233bda445ac7dcd3d98f41fec44"
+}
