@@ -34,11 +34,7 @@ class TestWave25MultiDiamondAndStrongGravity(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        if RESULTS_JSON.exists():
-            with open(RESULTS_JSON, "r", encoding="utf-8") as fh:
-                cls.prod = json.load(fh)
-        else:
-            cls.prod = lab.run_all(smoke=False, write_json=True)
+        cls.prod = lab.run_all(smoke=False, write_json=False)
 
     # -------------------------------------------------------------------------
     # Part A Tests: Multi-Diamond Gluing, Associativity, Subdivision & Tampers
@@ -147,10 +143,15 @@ class TestWave25MultiDiamondAndStrongGravity(unittest.TestCase):
         self.assertLess(sl["sub4_nonmarkov_semigroup_slope"], -2.0)
         self.assertAlmostEqual(sl["y_junction_extensive_gap_slope"], -1.0, delta=0.05)
 
-        # Fixed-O(1) Y-junction fails to decouple (> 100% error at R_* = 16 vs < 1% extensive)
-        y_last = a3["y_junction_extensive_vs_fixed_O1"][-1]
-        self.assertLess(y_last["extensive_gap_rel_err"], 0.01)
-        self.assertGreater(y_last["fixed_O1_gap_rel_err"], 1.5)
+        # Matched boundary-flux Y-junction: extensive decays at O(1/A_*), fixed-O(1) stalls at >25x larger error at R=8 & corner gap drops below bulk gap!
+        y_scan = a3["y_junction_extensive_vs_fixed_O1"]
+        y_last = y_scan[-1]
+        y_r8 = [r for r in y_scan if r["R_star"] == 8.0][0]
+        self.assertLess(y_last["extensive_gap_rel_err"], 2e-4)
+        self.assertGreater(y_r8["fixed_O1_gap_rel_err"], 0.01)
+        self.assertGreater(y_r8["fixed_O1_gap_rel_err"] / y_r8["extensive_gap_rel_err"], 25.0)
+        self.assertLess(y_last["fixed_O1_corner_gap"], y_last["bulk_gap_ref"])
+        self.assertGreater(y_last["extensive_corner_gap"], 10.0 * y_last["bulk_gap_ref"])
 
         # Paper I / Track C s_min & rank-cap fusion window
         win = a3["s_min_and_rank_cap_fusion_window"]
@@ -176,8 +177,10 @@ class TestWave25MultiDiamondAndStrongGravity(unittest.TestCase):
         self.assertLess(a4["AT1_drop_hayward_corner"]["gap_rel_err_with_hayward"], 5e-3)
         self.assertGreater(a4["AT1_drop_hayward_corner"]["amplification_ratio"], 100.0)
 
-        self.assertGreater(a4["AT2_fixed_O1_penalty"]["fixed_O1_gap_rel_err"], 0.25)
-        self.assertGreater(a4["AT2_fixed_O1_penalty"]["distortion_ratio_fixed_over_extensive"], 50.0)
+        self.assertGreater(a4["AT2_fixed_O1_penalty"]["distortion_ratio_fixed_over_extensive"], 5.0)
+        self.assertLess(a4["AT2_fixed_O1_penalty"]["fixed_O1_corner_gap"], a4["AT2_fixed_O1_penalty"]["bulk_gap_ref"])
+        self.assertGreater(a4["AT2_fixed_O1_penalty"]["fixed_O1_monopole_gap_rel_err"], 0.50)
+        self.assertGreater(a4["AT2_fixed_O1_penalty"]["monopole_distortion_ratio"], 50.0)
 
         self.assertLess(a4["AT3_naive_non_Gq_bilinear_metric"]["naive_bilinear_OS_GK2_min_eig"], -0.5)
         self.assertGreater(a4["AT3_naive_non_Gq_bilinear_metric"]["good_Wk_Gq_OS_GK2_min_eig"], 0.1)
@@ -235,13 +238,18 @@ class TestWave25MultiDiamondAndStrongGravity(unittest.TestCase):
             self.assertTrue(s["cavity_A_AH_le_A_star"])
             self.assertGreater(s["N_global_min"], 0.0)
             self.assertLess(s["newton_res"], 1e-10)
+        n_ext_checked = 0
         for s in ah_steps:
             self.assertLess(s["mot_res"], 1e-8)
             self.assertGreater(s["ah_ellipticity"], 0.01)  # Genuine non-spherical quadrupole AH!
+            if s["r_AH_avg"] < 0.985:
+                self.assertIsNotNone(s["exterior_lapse_outside_AH"], msg="In-range AH row must test exterior lapse")
+                n_ext_checked += 1
             if s["exterior_lapse_outside_AH"] is not None:
                 self.assertTrue(s["exterior_lapse_outside_AH"]["strictly_positive_outside_AH"])
                 self.assertGreater(s["exterior_lapse_outside_AH"]["N_ext_min_interior"], 0.0)
                 self.assertLess(s["exterior_lapse_outside_AH"]["N_ext_pde_res"], 1e-8)
+        self.assertGreaterEqual(n_ext_checked, 4)
         # Monotonic A_AH growth along increasing mass sequence
         for i in range(len(ah_steps) - 1):
             self.assertGreaterEqual(ah_steps[i + 1]["A_AH"], ah_steps[i]["A_AH"] - 1e-6)
@@ -309,7 +317,26 @@ class TestWave25MultiDiamondAndStrongGravity(unittest.TestCase):
     def test_09_production_artifact_schema_and_all_pass_verdicts(self) -> None:
         """Verify results_multidiamond.json exists, is finite, and passes every verdict gate."""
         self.assertTrue(RESULTS_JSON.exists())
+
+        def _reject_nonfinite(tok: str) -> None:
+            raise ValueError(f"Non-finite JSON constant: {tok}")
+
+        with open(RESULTS_JSON, "r", encoding="utf-8") as fh:
+            saved = json.load(fh, parse_constant=_reject_nonfinite)
+
+        def _check_finite(obj: object) -> None:
+            if isinstance(obj, float):
+                self.assertTrue(math.isfinite(obj))
+            elif isinstance(obj, dict):
+                for val in obj.values():
+                    _check_finite(val)
+            elif isinstance(obj, list):
+                for val in obj:
+                    _check_finite(val)
+
+        _check_finite(saved)
         verdicts = self.prod["verdicts"]
+        self.assertEqual(saved["verdicts"], verdicts)
         expected_pass = [
             "PartA1_Pentagon_and_WK_Gq_Associativity",
             "PartA2_3Diamond_Exact_and_CoarseGrained_Associativity",

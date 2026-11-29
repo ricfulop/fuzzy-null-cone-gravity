@@ -726,13 +726,23 @@ class CavityLichnerowiczSolver:
         m_u = torch.zeros_like(u)
         v_u = torch.zeros_like(u)
         best_dirs = dirs.copy()
+        best_q = (r[:, None] * u).cpu().numpy()
         best_metric = np.full(B, -1e30 if objective != "min_H_over_norm" else 1e30, dtype=np.float64)
         history = []
 
         for step in range(1, n_steps + 1):
             q = r[:, None] * u
+            u_eval = u.detach().cpu().numpy()
+            r_eval = r.detach().cpu().numpy()
+            q_eval = q.detach().cpu().numpy()
             if objective == "max_lam_crit":
                 mu1, _, _, g_q = self.value_and_grad_p0(q, target="mu1")
+                mu_np = mu1.detach().cpu().numpy()
+                for i in range(B):
+                    score = float(r_eval[i]) if mu_np[i] > 0.0 else -1.0
+                    if score > best_metric[i]:
+                        best_metric[i] = score
+                        best_dirs[i] = u_eval[i]
                 # Maximize mu1 on S^{d-1}: ascend g_u = r * g_q projected tangent to S^{d-1}
                 g_u = r[:, None] * g_q
                 g_tan = g_u - torch.sum(g_u * u, dim=-1, keepdim=True) * u
@@ -747,20 +757,19 @@ class CavityLichnerowiczSolver:
                 # Ratchet r up if mu1 > 0.15, pull back slightly if mu1 <= 0.02
                 r = torch.where(mu1 > 0.25, r * 1.045, torch.where(mu1 > 0.05, r * 1.015, r * 0.96))
                 r = torch.clamp(r, min=0.5, max=60.0)
-                mu_np = mu1.cpu().numpy()
-                r_np = r.cpu().numpy()
-                u_np = u.cpu().numpy()
-                for i in range(B):
-                    score = r_np[i] if mu_np[i] > 0.0 else -1.0
-                    if score > best_metric[i]:
-                        best_metric[i] = score
-                        best_dirs[i] = u_np[i]
                 if step in (1, n_steps // 2, n_steps):
                     history.append({"step": step, "max_r_pos_mu1": float(np.max(best_metric)),
                                     "median_mu1": float(np.median(mu_np))})
 
             elif objective == "max_lam_BY":
                 mu1, Hw, _, g_q = self.value_and_grad_p0(q, target="H_weak")
+                hw_np = Hw.detach().cpu().numpy()
+                mu_np = mu1.detach().cpu().numpy()
+                for i in range(B):
+                    if mu_np[i] > 0.0 and np.isfinite(hw_np[i]) and hw_np[i] <= H_BY_MAX:
+                        if float(r_eval[i]) > best_metric[i]:
+                            best_metric[i] = float(r_eval[i])
+                            best_dirs[i] = u_eval[i]
                 # If any trajectory slipped across mu1 <= 0, pull r back and step toward mu1 ascent
                 bad = (mu1 <= 0.05) | (~torch.isfinite(Hw))
                 g_u = -r[:, None] * g_q  # descend H_weak on S^{d-1}
@@ -780,25 +789,23 @@ class CavityLichnerowiczSolver:
                 close = (~bad) & (Hw >= H_BY_MAX * 0.98) & (Hw <= H_BY_MAX * 1.02)
                 r = torch.where(under, r * 1.035, torch.where(close, r * 1.003, r * 0.955))
                 r = torch.clamp(r, min=0.5, max=60.0)
-                hw_np = Hw.cpu().numpy()
-                mu_np = mu1.cpu().numpy()
-                r_np = r.cpu().numpy()
-                u_np = u.cpu().numpy()
-                for i in range(B):
-                    if mu_np[i] > 0.0 and np.isfinite(hw_np[i]) and hw_np[i] <= H_BY_MAX:
-                        if r_np[i] > best_metric[i]:
-                            best_metric[i] = r_np[i]
-                            best_dirs[i] = u_np[i]
                 if step in (1, n_steps // 2, n_steps):
                     history.append({"step": step, "max_r_under_BY": float(np.max(best_metric)),
                                     "min_H_at_r": float(np.nanmin(np.where(mu_np > 0, hw_np, np.inf)))})
 
             elif objective == "min_H_over_norm":
                 mu1, Hw, _, g_q = self.value_and_grad_p0(q, target="H_weak")
-                bad = (mu1 <= 0.05) | (~torch.isfinite(Hw))
                 # Objective f(q) = H_weak(q) / ||q|| for ||q|| >= 0.5
                 # grad f = g_q / r - (Hw / r^2) * u
                 f_val = Hw / r
+                fv_np = f_val.detach().cpu().numpy()
+                mu_np = mu1.detach().cpu().numpy()
+                for i in range(B):
+                    if mu_np[i] > 0.0 and np.isfinite(fv_np[i]) and float(fv_np[i]) < best_metric[i]:
+                        best_metric[i] = float(fv_np[i])
+                        best_dirs[i] = u_eval[i]
+                        best_q[i] = q_eval[i]
+                bad = (mu1 <= 0.05) | (~torch.isfinite(Hw))
                 g_f = g_q / r[:, None] - (Hw / (r * r))[:, None] * u
                 if torch.any(bad):
                     _, _, _, g_mu = self.value_and_grad_p0(q[bad], target="mu1")
@@ -808,29 +815,28 @@ class CavityLichnerowiczSolver:
                 r_next = torch.linalg.norm(q_next, dim=-1).clamp(min=0.5, max=60.0)
                 u = q_next / torch.linalg.norm(q_next, dim=-1, keepdim=True).clamp(min=1e-12)
                 r = torch.where(bad, r * 0.90, r_next)
-                fv_np = f_val.cpu().numpy()
-                mu_np = mu1.cpu().numpy()
-                u_np = u.cpu().numpy()
-                for i in range(B):
-                    if mu_np[i] > 0.0 and np.isfinite(fv_np[i]) and fv_np[i] < best_metric[i]:
-                        best_metric[i] = fv_np[i]
-                        best_dirs[i] = u_np[i]
                 if step in (1, n_steps // 2, n_steps):
                     history.append({"step": step, "min_H_over_norm": float(np.min(best_metric))})
 
         # Exact ray re-evaluation of all final & best adversarial directions
-        cand_dirs = np.vstack([best_dirs, u.cpu().numpy()])
+        cand_dirs = np.vstack([best_dirs, u.detach().cpu().numpy()])
         final_rays = self.find_rays_batched(cand_dirs, batch_size=min(len(cand_dirs), 32), n_bisect=final_bisect)
-        # Compute exact min(H_weak / ||q||) along each optimized ray at 20%, 50%, 80%, 100% of lam_BY
+        # Compute exact min(H_weak / ||q||) over retained best_q samples AND (0.25..1.0)*lam_BY along cand_dirs!
         best_slope_val = float("inf")
         best_slope_info: dict[str, Any] = {}
         if objective == "min_H_over_norm":
-            for frac in (0.25, 0.5, 0.75, 0.95, 1.0):
-                q_chk = torch.tensor(cand_dirs * (frac * final_rays["lam_BY"])[:, None], dtype=torch.float64, device=self.device)
+            chk_batches = [
+                torch.tensor(best_q, dtype=torch.float64, device=self.device),
+            ] + [
+                torch.tensor(cand_dirs * (frac * final_rays["lam_BY"])[:, None], dtype=torch.float64, device=self.device)
+                for frac in (0.25, 0.5, 0.75, 0.95, 1.0)
+            ]
+            for q_chk in chk_batches:
+                q_chk_np = q_chk.detach().cpu().numpy()
                 r_chk = self.solve_p0_batch(q_chk, mu_only=False)
-                norms = np.linalg.norm(q_chk.cpu().numpy(), axis=-1)
-                hw = r_chk["H_weak"].cpu().numpy()
-                mu = r_chk["mu1"].cpu().numpy()
+                norms = np.linalg.norm(q_chk_np, axis=-1)
+                hw = r_chk["H_weak"].detach().cpu().numpy()
+                mu = r_chk["mu1"].detach().cpu().numpy()
                 valid = (mu > 0.0) & np.isfinite(hw) & (norms >= 0.5)
                 if np.any(valid):
                     slopes = np.where(valid, hw / norms, np.inf)
@@ -843,7 +849,7 @@ class CavityLichnerowiczSolver:
                             "norm_q": float(norms[j_min]),
                             "H_weak": float(hw[j_min]),
                             "mu1": float(mu[j_min]),
-                            "direction": cand_dirs[j_min].tolist(),
+                            "direction": (q_chk_np[j_min] / norms[j_min]).tolist(),
                         }
         return {
             "objective": objective,
@@ -2064,6 +2070,7 @@ if __name__ == "__main__":
     ap.add_argument("--mode", choices=("smoke", "cpu-fallback"), default="smoke")
     ap.add_argument("--modal", action="store_true", help="Launch Modal GPU campaign cleanly via modal CLI.")
     ap.add_argument("--out", default="")
+    ap.add_argument("--overwrite-archive", action="store_true", help="Allow overwriting archived results_b1_gpu.json.")
     args = ap.parse_args()
     out_dir = Path(__file__).resolve().parent
     if args.modal:
@@ -2075,12 +2082,17 @@ if __name__ == "__main__":
         res = run_local_smoke()
         print(json.dumps(res, indent=2))
         if args.out:
-            Path(args.out).write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+            target = Path(args.out)
+            if target.resolve() == (out_dir / "results_b1_gpu.json").resolve() and not args.overwrite_archive:
+                raise SystemExit("Refusing to overwrite archived GPU fixture results_b1_gpu.json without --overwrite-archive.")
+            target.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
     else:
         res = execute_full_b1_campaign(
             device="cpu", n_random_10d=120, n_random_24d=120,
             n_opt_restarts=8, n_opt_steps=20, fine_D=16, fine_L=12,
         )
-        target = Path(args.out) if args.out else (out_dir / "results_b1_gpu.json")
+        target = Path(args.out) if args.out else (out_dir / "results_b1_cpu_local.json")
+        if target.resolve() == (out_dir / "results_b1_gpu.json").resolve() and not args.overwrite_archive:
+            raise SystemExit("Refusing to overwrite archived GPU fixture results_b1_gpu.json without --overwrite-archive.")
         target.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(res["summary"], indent=2))

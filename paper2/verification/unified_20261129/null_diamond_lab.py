@@ -59,6 +59,10 @@ from scipy.optimize import brentq
 from scipy.special import gammaln
 from sympy.physics.wigner import wigner_3j
 
+_TRAPEZOID = getattr(np, "trapezoid", None)
+if _TRAPEZOID is None:
+    _TRAPEZOID = getattr(np, "trapz")
+
 
 # =============================================================================
 # Utility: Exact Complex-Capable 2-Jet Arithmetic (Zero FD Truncation Error)
@@ -125,17 +129,36 @@ def _j_exp(j: Jet2) -> Jet2:
     return _j_fn(j, e, e, e)
 
 
-def _j_sqrt(j: Jet2) -> Jet2:
-    s = np.sqrt(j.v)
-    return _j_fn(j, s, 0.5 / s, -0.25 / (s**3))
+def _j_cosh_sqrt(t: Jet2) -> Jet2:
+    """Smooth C^infinity evaluation of cosh(sqrt(t)) avoiding 1/sqrt(t) singularity at t=0."""
+    tv = t.v
+    if abs(tv) < 5e-3:
+        f = 1.0 + tv / 2.0 + (tv**2) / 24.0 + (tv**3) / 720.0 + (tv**4) / 40320.0
+        df = 0.5 + tv / 12.0 + (tv**2) / 240.0 + (tv**3) / 10080.0 + (tv**4) / 725760.0
+        d2f = 1.0 / 12.0 + tv / 120.0 + (tv**2) / 3360.0 + (tv**3) / 120960.0
+        return _j_fn(t, f, df, d2f)
+    r = np.sqrt(tv)
+    ch, sh = np.cosh(r), np.sinh(r)
+    f = ch
+    df = sh / (2.0 * r)
+    d2f = (r * ch - sh) / (4.0 * (r**3))
+    return _j_fn(t, f, df, d2f)
 
 
-def _j_cosh(j: Jet2) -> Jet2:
-    return _j_fn(j, np.cosh(j.v), np.sinh(j.v), np.cosh(j.v))
-
-
-def _j_sinh(j: Jet2) -> Jet2:
-    return _j_fn(j, np.sinh(j.v), np.cosh(j.v), np.sinh(j.v))
+def _j_sinhc_sqrt(t: Jet2) -> Jet2:
+    """Smooth C^infinity evaluation of sinh(sqrt(t))/sqrt(t) avoiding 0/0 at t=0."""
+    tv = t.v
+    if abs(tv) < 5e-3:
+        f = 1.0 + tv / 6.0 + (tv**2) / 120.0 + (tv**3) / 5040.0 + (tv**4) / 362880.0
+        df = 1.0 / 6.0 + tv / 60.0 + (tv**2) / 1680.0 + (tv**3) / 90720.0 + (tv**4) / 7983360.0
+        d2f = 1.0 / 60.0 + tv / 840.0 + (tv**2) / 30240.0 + (tv**3) / 1330560.0
+        return _j_fn(t, f, df, d2f)
+    r = np.sqrt(tv)
+    ch, sh = np.cosh(r), np.sinh(r)
+    f = sh / r
+    df = (r * ch - sh) / (2.0 * (r**3))
+    d2f = ((r**2 + 3.0) * sh - 3.0 * r * ch) / (4.0 * (r**5))
+    return _j_fn(t, f, df, d2f)
 
 
 def build_null_metric_jets(fields: list[Jet2]):
@@ -147,9 +170,9 @@ def build_null_metric_jets(fields: list[Jet2]):
     expansion theta = (d_v Omega)/Omega, surface tension mu = kappa + theta/2."""
     F, beta, Om, Vx, Vy, hp, hx = fields
     eb = _j_exp(beta)
-    rn = _j_sqrt(hp * hp + hx * hx)
-    ch = _j_cosh(rn)
-    shr = _j_sinh(rn) / rn
+    t = hp * hp + hx * hx
+    ch = _j_cosh_sqrt(t)
+    shr = _j_sinhc_sqrt(t)
     q00 = Om * (ch + shr * hp)
     q01 = Om * (shr * hx)
     q11 = Om * (ch - shr * hp)
@@ -489,14 +512,14 @@ def section_2_raychaudhuri_finite_N() -> dict[str, Any]:
     ode_vs_exact_err = float(np.max(np.abs(rho_sub - exact_sub)))
     # Picone trial phi(v) = cos(pi v / (2 L)): int phi^2 (1/2 |sig|^2) dv <= pi^2 / (8 L)
     phi_vals = np.cos(0.5 * math.pi * grid / L)
-    picone_lhs_sub = float(np.trapezoid(phi_vals**2 * (omega_sub**2), grid))
+    picone_lhs_sub = float(_TRAPEZOID(phi_vals**2 * (omega_sub**2), grid))
     picone_rhs = math.pi**2 / (8.0 * L)
     assert picone_lhs_sub < picone_rhs and float(np.min(rho_sub)) > 0.0
 
     # Supercritical shear: omega_sup = 1.10 * pi / (2 L) violates Picone and MUST form a caustic!
     omega_sup = 1.10 * (math.pi / (2.0 * L))
     _, rho_sup, _ = solve_raychaudhuri(lambda v: 2.0 * omega_sup**2, theta0=0.0)
-    picone_lhs_sup = float(np.trapezoid(phi_vals**2 * (omega_sup**2), grid))
+    picone_lhs_sup = float(_TRAPEZOID(phi_vals**2 * (omega_sup**2), grid))
     assert picone_lhs_sup > picone_rhs and float(np.min(rho_sup)) < 0.0
 
     # Near-tip caustic-evasion counterexample: narrow pulse centered at v0 = L - eps, width w = eps/4,
@@ -530,8 +553,8 @@ def section_2_raychaudhuri_finite_N() -> dict[str, Any]:
         # Compute unweighted shear energy & Picone tapered integral on refined mesh
         g_ref = np.sort(np.unique(np.concatenate([np.linspace(0.0, L, 1001), np.linspace(max(0.0, v0 - 8 * w), L, 1001)])))
         V_ref = np.array([0.5 * sig_sq_pulse(vv) for vv in g_ref])
-        unweighted_energy = float(np.trapezoid(V_ref, g_ref))
-        picone_tapered = float(np.trapezoid((np.cos(0.5 * math.pi * g_ref / L) ** 2) * V_ref, g_ref))
+        unweighted_energy = float(_TRAPEZOID(V_ref, g_ref))
+        picone_tapered = float(_TRAPEZOID((np.cos(0.5 * math.pi * g_ref / L) ** 2) * V_ref, g_ref))
         evasion_scan.append({
             "eps_tip": eps_tip,
             "rho_min": rho_min,
@@ -993,10 +1016,11 @@ def suN_coadjoint_orbit_log_dim(N: int, orbit_type: str) -> float:
 
 
 class DiscreteCrossedProductII1:
-    """Exact block-diagonal matrix realization of the CLPW/JSS observer crossed-product
-    Type II_1 algebra A_hat = Pi (A_S rtimes R) Pi on H_S x l^2(Z_{>=0}) with
-    commensurate energy grid E_alpha = n_alpha * dq, observer clock q_m = m * dq >= 0,
-    and inverse modular temperature beta."""
+    """Finite-dimensional block-diagonal Type II_1 crossed-product analogue of the
+    CLPW/JSS observer crossed-product algebra A_hat = Pi (A_S rtimes R) Pi on
+    H_S x l^2(Z_{>=0}) (up to n_tot_cap), with commensurate energy grid
+    E_alpha = n_alpha * dq, observer clock q_m = m * dq >= 0, and inverse
+    modular temperature beta. Distinct from an infinite-dimensional Type II_1 factor."""
 
     def __init__(self, level_ints: list[int], dq: float = 0.25, beta: float = 1.0, n_tot_cap: int = 80):
         self.level_ints = np.asarray(level_ints, dtype=int)
@@ -1084,12 +1108,15 @@ class DiscreteCrossedProductII1:
             m_vals = n_tot - self.level_ints[idx_v]
             f_vec = f_clock[m_vals]
             sig_sub = sigma_S[np.ix_(idx_v, idx_v)]
-            rho_raw = sig_sub * np.outer(f_vec, np.conj(f_vec))
+            rho_sub = sig_sub * np.outer(f_vec, np.conj(f_vec))
+            # Embed into the full block basis `idx` of dress_operator so multiply_blocks matches shapes
+            rho_raw = np.zeros((len(idx), len(idx)), dtype=complex)
+            rho_raw[np.ix_(valid_mask, valid_mask)] = rho_sub
             rho_raw = 0.5 * (rho_raw + rho_raw.conj().T)
             w_n = self.block_weight(n_tot)
             rho_ii1 = rho_raw / w_n
             rho_ii1_blocks[n_tot] = rho_ii1
-            evals = np.linalg.eigvalsh(rho_raw)
+            evals = np.linalg.eigvalsh(0.5 * (rho_sub + rho_sub.conj().T))
             evals = evals[evals > 1e-15]
             trace_check += float(np.sum(evals))
             # -Tr_II1(rho_ii1 ln rho_ii1) = -w_n * sum (lam/w_n) ln(lam/w_n) = -sum lam ln(lam/w_n)
@@ -1157,8 +1184,8 @@ def section_3_entropy_scaling() -> dict[str, Any]:
             dp_rel_err = None
 
         # Paper II Dirichlet Brown-York 3D cavity radiation ceiling (BOUNDARY-PROPOSAL1 / GLUING1):
-        # ln D_BY = c_3d * (A_*/(G hbar))^{3/4}, with canonical Stefan-Boltzmann coefficient c_3d ~ 0.65
-        lnD_paper2_BY = 0.65 * (A_over_Gh**0.75)
+        # ln D_BY = c_3d * (A_*/(G hbar))^{3/4}, aligned with B2A derived Stefan-Boltzmann prefactor
+        lnD_paper2_BY = 0.2573982633973976 * (A_over_Gh**0.75)
 
         # (N2) Finite-N KMS thermal edge entropy C_0(N) = S_vN(rho_beta^{(N)}) for 2(N^2-4) bosonic null modes
         # (NO energy cutoff on oscillator occupation numbers or observer clock q >= 0!)
@@ -1684,8 +1711,8 @@ def section_5_paper1_paper2_comparison(sec1, sec2, sec3, sec4) -> dict[str, Any]
                 ],
             },
             "Track_B2B_N2_observer_crossed_product": {
-                "mechanism": "Physical observer clock (H_obs = q >= 0) + Type II_1 crossed-product constraint reduction + finite-N UV edge cutoff",
-                "verdict": "CONDITIONAL PASS (exact Type II_1 renormalized entropy, O(A_*/G hbar) KMS edge constant at finite N, and reflection-positive two-diamond gluing) / FALSIFY FOR LITERALLY FINITE dim(H) WITHOUT EXTRA CUTOFF",
+                "mechanism": "Physical observer clock (H_obs = q >= 0) + finite-dimensional Type II_1 crossed-product analogue + finite-N UV edge cutoff",
+                "verdict": "CONDITIONAL PASS (exact finite-dim Type II_1 analogue renormalized entropy for diagonal states, O(A_*/G hbar) KMS edge constant at finite N, and reflection-positive two-diamond gluing) / FALSIFY FOR LITERALLY FINITE dim(H) WITHOUT EXTRA CUTOFF",
                 "key_exponents": {
                     "KMS_edge_chiral_entropy_p": sec3["asymptotic_exponents_vs_A_over_Gh"]["N2_KMS_edge_chiral_p"],
                 },

@@ -820,7 +820,6 @@ def run_part_a1_pentagon_and_gq_associativity() -> dict[str, Any]:
                                     c
                                     for c in range(k + 1)
                                     if admissible_triple(j3, j4, c, k)
-                                    and admissible_triple(a, c, j, k)
                                 ]
                                 for y in ys:
                                     for c in cs:
@@ -851,6 +850,8 @@ def run_part_a1_pentagon_and_gq_associativity() -> dict[str, Any]:
         pentagon_by_k[f"k_{k}"] = {
             "level_k": k,
             "dq": q_int_level(2, k),
+            "spin_range_checked": f"0..{spin_cap - 1}",
+            "exhaustive_full_level": bool(spin_cap == k + 1),
             "n_F_matrices_checked": n_f_mats,
             "max_F_unitarity_err": max_unit_err,
             "n_pentagon_eqs_checked": n_pent,
@@ -962,6 +963,7 @@ def _build_corner_ladder_calibrated(
     level_k: int | None,
     min_half_steps: int = 3,
     max_half_steps: int = 8,
+    n_sigma: float = 4.0,
 ) -> dict[str, Any]:
     """Build collective corner area-boost ladder (da_op, hol_pen, gs_vec) centered at s_0."""
     if level_k is not None and level_k <= 6:
@@ -972,7 +974,7 @@ def _build_corner_ladder_calibrated(
         k_a = gamma_j / (r_star ** 2)
         da_w = ((hbar ** 2) * k_eta / (4.0 * k_a)) ** 0.25
         step_a = 0.5 * gamma_0 * hbar
-        half_steps = min(max_half_steps, max(min_half_steps, int(math.ceil(4.0 * da_w / step_a))))
+        half_steps = min(max_half_steps, max(min_half_steps, int(math.ceil(n_sigma * da_w / step_a))))
         s_max_two = 2 * half_steps
         mid = half_steps
     a_lad, chi_h, sin_th = build_spin_ladder_area_ops(s_max_two, hbar, gamma_0, level_k)
@@ -1171,6 +1173,7 @@ def run_part_a2_interacting_3diamond_chain() -> dict[str, Any]:
             "H_norm": op_norm(H_L_total),
             "hamiltonian_rel_diff": h_rel_err,
             "spectrum_max_rel_diff": spec_rel_err,
+            "partition_Z_normalization": "ground_state_shifted_exp(-beta*(E - E0))",
             "partition_Z_rel_err": z_rel_err,
             "euclidean_transfer_op_rel_err": trans_op_err,
             "lorentzian_low_sector_op_err": lor_low_err,
@@ -1544,32 +1547,38 @@ def run_part_a3_subdivision_and_yjunction() -> dict[str, Any]:
 
     # --- 3-Diamond Y-Junction: Extensive vs Fixed-O(1) Penalty Comparison ---
     # 3 symmetric diamonds meeting at a single Y-junction corner (a_Y, chi_Y) with 3-way Hayward balance:
-    # J0_Y = (W_1 + W_2 + W_3)/r_star - da_Y/r_star (with extensive gamma_eta ~ A_* vs fixed gamma_eta = 4)
+    # J0_Y = (W_1 + W_2 + W_3)/r_val - da_Y/r_val holding flux_mode = 1/r_val IDENTICAL across both
+    # extensive gamma_eta = 2*A_val and fixed gamma_eta = 4, using an unclipped corner ladder (n_sigma=5.5).
     y_ext_vs_fix = []
     b_y = _build_single_diamond_bulk_ops(3, om_ext, 0.08, 0.12)
     iy3 = np.eye(3, dtype=np.complex128)
     ev_by_ref = linalg.eigvalsh(b_y["H_ext"])
     gap_y_ref = float(ev_by_ref[1] - ev_by_ref[0])
+    _, ec_b = linalg.eigh(b_y["H_ext"])
     for r_val in (1.0, 2.0, 4.0, 8.0, 16.0):
         A_val = 4.0 * math.pi * (r_val ** 2)
-        row = {"R_star": r_val, "A_over_lP2": A_val}
-        for mode_lbl, g_eta, flux_mode in (("extensive", 2.0 * A_val, 1.0 / r_val), ("fixed_O1", 4.0, 1.0)):
-            cl = _build_corner_ladder_calibrated(r_val, 6.0, g_eta, 0.08, 3.0, level_k=None, min_half_steps=6, max_half_steps=18)
+        flux_mode = 1.0 / r_val
+        row: dict[str, Any] = {"R_star": r_val, "A_over_lP2": A_val, "bulk_gap_ref": gap_y_ref}
+        for mode_lbl, g_eta in (("extensive", 2.0 * A_val), ("fixed_O1", 4.0)):
+            cl = _build_corner_ladder_calibrated(
+                r_val, 6.0, g_eta, 0.08, 3.0, level_k=None, min_half_steps=12, max_half_steps=350, n_sigma=5.5
+            )
             dc_y = cl["dim"]
             ic_y = np.eye(dc_y, dtype=np.complex128)
             # 3 symmetric diamonds coupled through Y-junction -> effective 3x collective junction coupling
-            J0_y = np.kron(3.0 * b_y["W_ext"] * flux_mode, ic_y) - np.kron(iy3, cl["da_op"]) / r_star
+            J0_y = np.kron(3.0 * b_y["W_ext"] * flux_mode, ic_y) - np.kron(iy3, cl["da_op"]) / r_val
             H_y = np.kron(b_y["H_ext"], ic_y) + 0.5 * 6.0 * (J0_y @ J0_y) + 0.5 * g_eta * np.kron(iy3, cl["hol_pen"])
             H_y = 0.5 * (H_y + H_y.conj().T)
             ev_y, ec_y = linalg.eigh(H_y)
             # Identify bulk n=0 and n=1 dressed states via overlap with |n_bulk> x |gs_corner>
-            _, ec_b = linalg.eigh(b_y["H_ext"])
             s0 = np.kron(ec_b[:, 0], cl["gs"])
             s1 = np.kron(ec_b[:, 1], cl["gs"])
             e0_y = float(ev_y[int(np.argmax(np.abs(ec_y.conj().T @ s0) ** 2))])
             e1_y = float(ev_y[int(np.argmax(np.abs(ec_y.conj().T @ s1) ** 2))])
             row[f"{mode_lbl}_gap_rel_err"] = abs((e1_y - e0_y) - gap_y_ref) / gap_y_ref
             row[f"{mode_lbl}_omega_corner"] = (3.0 / (2.0 * r_val)) * math.sqrt(6.0 * g_eta)
+            row[f"{mode_lbl}_corner_gap"] = cl["gap"]
+            row[f"{mode_lbl}_wall_tail_prob"] = cl["wall_tail_prob"]
         y_ext_vs_fix.append(row)
 
     y_ext_slope = float(
@@ -1692,18 +1701,17 @@ def run_part_a4_adversarial_tampers() -> dict[str, Any]:
     e0_nh = float(np.real(np.vdot(ec_b12[:, 0], H_no_hay @ ec_b12[:, 0])))
     e1_nh = float(np.real(np.vdot(ec_b12[:, 1], H_no_hay @ ec_b12[:, 1])))
     gap_err_no_hay = abs((e1_nh - e0_nh) - gap_b12) / gap_b12
-    y_dihedral_deficit_no_hay = 2.0 * math.pi
 
     at1 = {
         "gap_rel_err_with_hayward": gap_err_with_hay,
         "gap_rel_err_dropped_hayward": gap_err_no_hay,
         "amplification_ratio": gap_err_no_hay / max(1e-16, gap_err_with_hay),
-        "y_junction_dihedral_deficit_rad": y_dihedral_deficit_no_hay,
         "failed_as_expected": bool(gap_err_no_hay > 0.25 and gap_err_no_hay > 100.0 * gap_err_with_hay),
     }
 
     # --- AT2: Replacing extensive gamma_eta(A_*) with fixed O(1) penalty ---
-    # Measure bulk excitation distortion & corner frequency at R_* = 12.0 under fixed gamma_eta = 4.0 vs extensive!
+    # Measure bulk excitation distortion & corner gap at R_* = 12.0 holding flux_sc IDENTICAL:
+    # both the boundary-flux regime (1/R_*) and the macro-monopole regime (1.0).
     r_at2 = 12.0
     A_at2 = 4.0 * math.pi * (r_at2 ** 2)
     b_t2 = _build_single_diamond_bulk_ops(3, om2, 0.08, 0.12)
@@ -1711,8 +1719,10 @@ def run_part_a4_adversarial_tampers() -> dict[str, Any]:
     gap_t2_ref = float(ev_t2_ref[1] - ev_t2_ref[0])
     _, ec_t2_ref = linalg.eigh(b_t2["H_ext"])
 
-    def eval_at2(g_eta_val: float, flux_sc: float) -> tuple[float, float]:
-        cl = _build_corner_ladder_calibrated(r_at2, 4.0, g_eta_val, 0.08, 3.0, level_k=None, min_half_steps=6, max_half_steps=18)
+    def eval_at2(g_eta_val: float, flux_sc: float) -> tuple[float, float, float]:
+        cl = _build_corner_ladder_calibrated(
+            r_at2, 4.0, g_eta_val, 0.08, 3.0, level_k=None, min_half_steps=12, max_half_steps=350, n_sigma=5.5
+        )
         ic_2 = np.eye(cl["dim"], dtype=np.complex128)
         J_2 = np.kron(2.0 * b_t2["W_ext"] * flux_sc, ic_2) - np.kron(ib3, cl["da_op"]) / r_at2
         H_2 = np.kron(b_t2["H_ext"], ic_2) + 0.5 * 4.0 * (J_2 @ J_2) + 0.5 * g_eta_val * np.kron(ib3, cl["hol_pen"])
@@ -1720,18 +1730,31 @@ def run_part_a4_adversarial_tampers() -> dict[str, Any]:
         e0 = float(ev2[int(np.argmax(np.abs(ec2.conj().T @ np.kron(ec_t2_ref[:, 0], cl["gs"])) ** 2))])
         e1 = float(ev2[int(np.argmax(np.abs(ec2.conj().T @ np.kron(ec_t2_ref[:, 1], cl["gs"])) ** 2))])
         om_c = (3.0 / (2.0 * r_at2)) * math.sqrt(4.0 * g_eta_val)
-        return abs((e1 - e0) - gap_t2_ref) / gap_t2_ref, om_c
+        return abs((e1 - e0) - gap_t2_ref) / gap_t2_ref, om_c, cl["gap"]
 
-    err_ext_at2, omc_ext = eval_at2(2.0 * A_at2, 1.0 / r_at2)
-    err_fix_at2, omc_fix = eval_at2(4.0, 1.0)
+    err_ext_at2, omc_ext, gapc_ext = eval_at2(2.0 * A_at2, 1.0 / r_at2)
+    err_fix_at2, omc_fix, gapc_fix = eval_at2(4.0, 1.0 / r_at2)
+    err_ext_mono, _, _ = eval_at2(2.0 * A_at2, 1.0)
+    err_fix_mono, _, _ = eval_at2(4.0, 1.0)
     at2 = {
         "R_star": r_at2,
+        "bulk_gap_ref": gap_t2_ref,
         "extensive_gap_rel_err": err_ext_at2,
         "fixed_O1_gap_rel_err": err_fix_at2,
+        "extensive_corner_gap": gapc_ext,
+        "fixed_O1_corner_gap": gapc_fix,
         "extensive_omega_corner": omc_ext,
         "fixed_O1_omega_corner": omc_fix,
         "distortion_ratio_fixed_over_extensive": err_fix_at2 / max(1e-16, err_ext_at2),
-        "failed_as_expected": bool(err_fix_at2 > 0.25 and err_ext_at2 < 5e-3 and err_fix_at2 > 100.0 * err_ext_at2),
+        "extensive_monopole_gap_rel_err": err_ext_mono,
+        "fixed_O1_monopole_gap_rel_err": err_fix_mono,
+        "monopole_distortion_ratio": err_fix_mono / max(1e-16, err_ext_mono),
+        "failed_as_expected": bool(
+            gapc_fix < gap_t2_ref
+            and (err_fix_at2 / max(1e-16, err_ext_at2)) > 5.0
+            and err_fix_mono > 0.50
+            and (err_fix_mono / max(1e-16, err_ext_mono)) > 50.0
+        ),
     }
 
     # --- AT3: Naive non-G_q-positive U_q bilinear metric (lambda_min < 0) & naive Euclidean metric ---
@@ -2149,6 +2172,7 @@ class AxisymCavitySolver:
             u = np.zeros(self.Nb, dtype=float)
         res_norm = 0.0
         iters = 0
+        line_search_failed = False
         if has_nl:
             for it in range(1, max_iter + 1):
                 iters = it
@@ -2179,7 +2203,15 @@ class AxisymCavitySolver:
                             break
                     alpha *= 0.5
                 else:
-                    u = u + alpha * du
+                    # Backtracking failed: retain last accepted iterate and flag failure
+                    line_search_failed = True
+                    break
+
+            psi_f = 1.0 + u @ self.Phi
+            pm3_f = psi_f ** -3
+            pm7_f = (pm3_f / psi_f) * pm3_f
+            src_f = (2.0 * math.pi * rho_c * pm3_f + 0.125 * sig2 * pm7_f) * self.W
+            res_norm = float(np.linalg.norm(K @ u - rhs - (self.Phi @ src_f)))
 
         psi_q = 1.0 + u @ self.Phi
         # Exact weak volume Brown-York energy:
@@ -2205,7 +2237,8 @@ class AxisymCavitySolver:
             "lam": lam,
             "mu1": mu1,
             "in_yamabe_pos": True,
-            "converged": res_norm < 1e-8,
+            "converged": bool(math.isfinite(res_norm) and res_norm < 1e-8),
+            "line_search_stalled": line_search_failed,
             "newton_iters": iters,
             "newton_res": res_norm,
             "u_coeff": u,
@@ -2347,15 +2380,15 @@ class AxisymCavitySolver:
         # 2. Newton-Raphson on exact axisymmetric weak minimal-surface residual R_m(c) = 0!
         c = np.zeros(n_modes_h)
         c[0] = r_init
-        converged = False
+        ah_ls_failed = False
         res_norm = float("inf")
         for _ in range(20):
             area, res_m, h = eval_k_and_area(c)
             if not np.all(np.isfinite(res_m)):
+                ah_ls_failed = True
                 break
             res_norm = float(np.linalg.norm(res_m))
             if res_norm < 1e-11:
-                converged = True
                 break
             # Exact Jacobian via central FD on n_modes_h=5 modal coefficients (10 tiny calls)
             J = np.zeros((n_modes_h, n_modes_h))
@@ -2378,9 +2411,32 @@ class AxisymCavitySolver:
                         break
                 alpha *= 0.5
             else:
-                c = c + alpha * dc
+                # Retain last accepted surface coefficients rather than committing failed step
+                ah_ls_failed = True
+                break
 
         area, res_m, h = eval_k_and_area(c)
+        mot_res = float(np.linalg.norm(res_m))
+        converged = bool(
+            math.isfinite(mot_res)
+            and mot_res < 1e-8
+            and np.all(h > 0.03)
+            and np.all(h < 0.999)
+        )
+        if not converged:
+            return {
+                "has_apparent_horizon": False,
+                "converged": False,
+                "line_search_stalled": ah_ls_failed,
+                "mot_res": mot_res,
+                "r_AH_avg": 0.0,
+                "r_AH_pole": 0.0,
+                "r_AH_eq": 0.0,
+                "ah_ellipticity": 0.0,
+                "A_AH": 0.0,
+                "A_AH_over_A_star": 0.0,
+                "M_irr": 0.0,
+            }
         # Evaluate pole (mu=1) and equator (mu=0) radii:
         r_pole = float(sum(c[m] * legval(1.0, np.eye(2 * m + 1)[-1]) for m in range(n_modes_h)))
         r_eq = float(sum(c[m] * legval(0.0, np.eye(2 * m + 1)[-1]) for m in range(n_modes_h)))
@@ -2388,8 +2444,9 @@ class AxisymCavitySolver:
         m_irr = math.sqrt(area / (16.0 * math.pi))
         return {
             "has_apparent_horizon": True,
-            "converged": bool(res_norm < 1e-8),
-            "mot_res": float(np.linalg.norm(res_m)),
+            "converged": True,
+            "line_search_stalled": ah_ls_failed,
+            "mot_res": mot_res,
             "r_AH_avg": r_avg,
             "r_AH_pole": r_pole,
             "r_AH_eq": r_eq,
@@ -2710,35 +2767,28 @@ def run_part_b1_nonlinear_constraint_sequences(smoke: bool = False) -> dict[str,
 
 
 def run_part_b2_vaidya_quadrupole_collapse(smoke: bool = False) -> dict[str, Any]:
-    """Part B2: Controlled Dynamical/Quasi-Static Vaidya-Quadrupole Collapse inside B_{R_*}:
-    (1) Sub-critical bounce/oscillation (M < M_crit): shell contracts to r_min and re-expands
-        with NO apparent horizon forming (theta_+ > 0 everywhere) and E_BY < R_*/G.
-    (2) Super-critical collapse (M -> M_AH = R_*/(2G)): infalling Vaidya shell + j=2 quadrupole
-        mode nucleates an axisymmetric apparent horizon cleanly inside B_{R_*}, grows monotonically
-        with A_AH <= A_* and E_BY <= R_*/G at EVERY step (zero super-Brown-York escape), whereas
-        linearized perturbation theory violates E_BY^{lin} >> R_*/G and misses trapping!
-    (3) Part B negative tamper: dropping nonlinear psi^{-3} gravitational self-screening triggers
-        immediate super-Brown-York escape and erases horizon trapping.
+    """Part B2: Controlled Quasi-Static Time-Symmetric (K_ij = 0) Axisymmetric Quadrupole Collapse inside B_{R_*}:
+    (1) Sub-critical bounce/oscillation (M < M_crit): shell contracts and re-expands on K_ij=0 slices
+        with NO minimal/apparent horizon forming and E_BY < R_*/G.
+    (2) Super-critical collapse (M -> M_AH = R_*/(2G)): concentrating conformal density + j=2 quadrupole
+        nucleates a time-symmetric (K_ij=0, theta_+ = H = 0) axisymmetric minimal/apparent horizon inside
+        B_{R_*}, grows gaplessly and monotonically with A_AH <= A_* and E_BY <= R_*/G at EVERY step
+        (zero super-Brown-York escape), whereas linearized perturbation theory violates E_BY^{lin} >> R_*/G.
+    (3) Part B negative tamper: linearizing (psi^{-3} -> 1) triggers immediate super-Brown-York escape.
     """
     solver = AxisymCavitySolver(n_rad=16, n_ang=10, Qr=56, Qth=24)
     n_steps = 7 if smoke else 11
 
-    # --- Trajectory 1: Sub-critical bounce / oscillation (M < M_crit) ---
-    # Shell radius oscillates r_sh(v) = 0.55 - 0.30 * sin(pi * v), mass pulses gently m_conf(v) = 0.8 + 0.7 * sin(pi * v),
-    # quadrupole shear wave lam(v) = 0.25 * sin(pi * v), with radial-infall momentum sigma_sq(v) ~ (dr_sh/dv)^2!
+    # --- Trajectory 1: Sub-critical time-symmetric (K_ij = 0) bounce sequence (M < M_crit) ---
     subcrit_steps = []
     vs_sub = np.linspace(0.0, 1.0, n_steps)
     for v in vs_sub:
         s_v = math.sin(math.pi * v)
-        c_v = math.cos(math.pi * v)
         r_sh = 0.55 - 0.30 * s_v
         m_c = 0.80 + 0.65 * s_v
         lam_v = 0.25 * s_v
-        # Kinetic infall/rebound momentum density |sigma|^2 proportional to shell velocity squared:
-        vel_sq = (0.30 * math.pi * c_v) ** 2
         rho_c = solver.smooth_core_density(m_c, r_sh, width=0.14)
-        sig2 = 0.25 * vel_sq * rho_c  # smooth localized kinetic shear energy density
-        sol = solver.solve_constraint(lam_v, rho_conf=rho_c, sigma_sq=sig2)
+        sol = solver.solve_constraint(lam_v, rho_conf=rho_c, sigma_sq=None)
         ah = solver.find_apparent_horizon(sol["u_coeff"], lam_v)
         subcrit_steps.append({
             "v": float(v),
@@ -2771,10 +2821,8 @@ def run_part_b2_vaidya_quadrupole_collapse(smoke: bool = False) -> dict[str, Any
         m_c = m_sat * (v ** 3.0)
         lam_v = 0.35 * v
         rho_c = solver.smooth_core_density(m_c, r_sh, width=0.13)
-        # Ingoing Vaidya flux momentum density proportional to dm/dv:
-        dm_dv = m_sat * 3.0 * (v ** 2.0)
-        sig2 = 0.02 * dm_dv * rho_c
-        sol = solver.solve_constraint(lam_v, rho_conf=rho_c, sigma_sq=sig2)
+        # Strict time-symmetric K_ij = 0 slice: minimal surface H = 0 coincides identically with theta_+ = 0!
+        sol = solver.solve_constraint(lam_v, rho_conf=rho_c, sigma_sq=None)
         ah = solver.find_apparent_horizon(sol["u_coeff"], lam_v)
         # Check exterior lapse whenever AH exists strictly inside cavity
         lext_min = None
@@ -2819,13 +2867,19 @@ def run_part_b2_vaidya_quadrupole_collapse(smoke: bool = False) -> dict[str, Any
         "triggered": bool(end_step["E_BY_linearized"] > 2.5 and end_step["E_BY"] <= 1.0),
     }
 
-    # Check clean transition: early steps have no AH, later steps have AH with monotonic A_AH growth!
+    # Check clean gapless transition: early steps have no AH, once AH forms it persists gaplessly with monotonic A_AH growth!
+    first_ah_idx = next((i for i, s in enumerate(supercrit_steps) if s["has_AH"]), None)
+    ah_gapless = (first_ah_idx is not None) and all(s["has_AH"] for s in supercrit_steps[first_ah_idx:])
     ah_areas_formed = [s["A_AH"] for s in supercrit_steps if s["has_AH"]]
-    ah_monotonic = all(
+    ah_monotonic = ah_gapless and all(
         ah_areas_formed[i + 1] >= ah_areas_formed[i] - 1e-5 for i in range(len(ah_areas_formed) - 1)
     )
+    in_range_ah_steps = [s for s in supercrit_steps if s["has_AH"] and s["r_AH_avg"] < 0.985]
+    n_ext_checked = len(in_range_ah_steps)
+    n_ext_wall_untested = len([s for s in supercrit_steps if s["has_AH"] and s["r_AH_avg"] >= 0.985])
 
     return {
+        "slice_type": "time_symmetric_Kij_eq_0_minimal_surface_sequence",
         "subcritical_bounce": {
             "steps": subcrit_steps,
             "any_AH_formed": any(s["has_AH"] for s in subcrit_steps),
@@ -2836,13 +2890,17 @@ def run_part_b2_vaidya_quadrupole_collapse(smoke: bool = False) -> dict[str, Any
             "m_conf_sat": m_sat,
             "steps": supercrit_steps,
             "n_steps_with_AH": len(ah_areas_formed),
+            "ah_gapless_after_onset": ah_gapless,
+            "n_ah_exterior_lapse_checked": n_ext_checked,
+            "n_ah_wall_adjacent_untested": n_ext_wall_untested,
             "first_AH_step_v": next((s["v"] for s in supercrit_steps if s["has_AH"]), None),
             "all_no_super_BY_escape": all(s["no_super_BY_escape"] for s in supercrit_steps),
             "all_penrose_respected": all(s["penrose_M_irr_le_E_BY"] for s in supercrit_steps),
             "all_A_AH_le_A_star": all(s["A_AH_over_A_star"] <= 1.0 + 1e-6 for s in supercrit_steps),
-            "all_exterior_lapse_positive": all(
-                (s["exterior_lapse_positive"] is not False) and (s["N_global_min"] > 0.0)
-                for s in supercrit_steps
+            "all_exterior_lapse_positive": (
+                n_ext_checked >= 3
+                and all(s["exterior_lapse_positive"] is True for s in in_range_ah_steps)
+                and all(s["N_global_min"] > 0.0 for s in supercrit_steps)
             ),
             "ah_area_monotonic_growth": ah_monotonic,
             "max_linearized_E_BY_escape": max(s["E_BY_linearized"] for s in supercrit_steps),
@@ -2974,7 +3032,7 @@ def run_part_b3_corner_entropy_accounting(collapse_res: dict[str, Any]) -> dict[
         {
             "item": "Axisymmetric apparent horizon nucleation (r_AH(theta)), area bound A_AH <= A_*, Penrose M_irr <= E_BY",
             "tag": "DERIVED_FROM_CLASSICAL_GR_CONSTRAINTS",
-            "evidence": "Exact Newton MOTS solver (residual < 1e-11) matching analytic Schwarzschild & curved quadrupole AH",
+            "evidence": "Exact Newton MOTS solver (residual < 1e-8) matching analytic Schwarzschild & curved quadrupole AH",
         },
         {
             "item": "ADM maximal-slicing lapse positivity N(r, theta) > 0 strictly outside r_AH",
@@ -3177,7 +3235,7 @@ def run_all(smoke: bool = False, write_json: bool = True) -> dict[str, Any]:
     if write_json:
         out_path = OUTPUT_DIR / ("results_multidiamond_smoke.json" if smoke else "results_multidiamond.json")
         with open(out_path, "w", encoding="utf-8") as fh:
-            json.dump(results, fh, indent=2)
+            json.dump(results, fh, indent=2, allow_nan=False)
     return results
 
 

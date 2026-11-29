@@ -1482,6 +1482,7 @@ def run_part_a3b2_wavepacket_klt(
         }
 
     return {
+        "observable_scope": "finite_basis_exchange_sector_plus_exact_plane_wave_contact_v4",
         "kinematics": kin_info,
         "plane_wave_max_klt_err": max_pw_klt_err,
         "eps_reg": eps_reg,
