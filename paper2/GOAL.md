@@ -51,10 +51,86 @@ measure, constraints, or gravitational boundary Hilbert space.
    appropriate quantum effective-theory predictions without assuming the
    desired microscopic completion.
 
+## Unified Wave 3 Update (2026-11-29)
+
+All seven curated Wave 3 research tracks (`reports/unified-sprint-2026-11-29/` and
+`verification/unified_20261129/`, `84/84` local CPU tests passing with zero
+remote GPU launches under default test execution) establish verified calculations,
+falsifications, and an explicit epistemic separation across Items 1--5:
+
+1. **One-loop four-graviton ADM calculation and independent red-team audit**
+   ([report](reports/unified-sprint-2026-11-29/oneloop-4pt-amplitude-and-audit.md)):
+   confirmed independent 15-block Wick combinatorics (`1.82e-15`), pointwise
+   $s,t,u$ 2-particle unitarity cuts (`2.84e-11..5.51e-11`) with 5/5 negative
+   tamper failures (`5.0%--59.9%`), crossed $t$-channel Dunbar--Norridge
+   non-box EFT matching (`0.32%--1.31%`), Yukawa-screened optical theorem
+   (`0.081%--1.15%`), real-polarization Hermiticity (`0.0`), Darboux
+   $\det M(q)^{-1/2}$ absorption (`1.55e-15`), and true 3D-integrated $H_6$
+   It\^o-vs.-Weyl shift (`1.136%` at $\Lambda=4$ to `0.131%` at $\Lambda=8$);
+   **falsified** naive 3D spatial/Yukawa cutoffs on the `++++` rational term
+   (`728x` wrong sign), boost invariance (`43.71%`), massless graviton
+   self-energy ($\Pi^{(1)}(0) \propto \Lambda^4$ plus `-0.00283 Lambda^2` from
+   on-shell $E_p^2\Sigma_{PP}$), and Weinberg real-part IR slope (`86--90%`
+   intrinsic non-covariant discrepancy under collinear-clustered $S^2$
+   quadrature, $O(m_{\mathrm{IR}}^2\Lambda^4)$ UV--IR mixing, and CM-frame
+   `+0.00668 / m_IR` double instantaneous Coulomb-gauge pinch); clarified that
+   the 4D 3-ghost Pauli--Villars `++++` restoration (`6.75e-5` at
+   $M_{\mathrm{PV}}=80$) is a covariant 4D BDDK massive-scalar-box control
+   benchmark (`hep-th/9811140`), not an ADM reduced-TT PV loop.
+2. **Matter coupling and universal Equivalence Principle**
+   ([report](reports/unified-sprint-2026-11-29/matter-coupling-and-equivalence-principle.md)):
+   coupled real scalar ($m \in \{0, 0.65\}$) and axial-null Maxwell $A_v = 0$
+   fields to the affine Bondi--Sachs action (`det K_c = -16 k_v^{10}`),
+   matching all 25 tree 4-point channels (`<= 6.52e-12`), 5-point KLT
+   (`2.60e-12`), universal Weinberg soft EP (`1.60e-12`), Cachazo--Strominger
+   subleading factor $S^{(1)}$ (`2.30e-9`), and dual diffeo/$U(1)$ Wards
+   (`<= 2.45e-15`), preserving exact EP and Ward identities under Route~C
+   $P_N(f\cdot g)$ for $j < N/2$ (`<= 5.09e-15`) with sharp breakdown at
+   $j \ge N/2$.
+3. **24D Brown--York cavity compactness and IR-regular / Dirichlet--Bessel
+   scaling** ([report](reports/unified-sprint-2026-11-29/a3-b1-cavity-scaling-and-compactness.md)):
+   verified `0 / 2,612` Brown--York / Yamabe escapes across $j = 2 \oplus 3$
+   modes on 15x H100 GPUs (curved York Gram SPD `cond <= 2.75`), IR-regular
+   Laguerre $H_6$ dual-Gram leakage decay to `0.0609%` at `(N=7, K=28)`,
+   linear radial DOF scaling $K_{\min}(R) = (1.37\text{--}1.50)(R/a) - c_0$
+   ($R^2 \ge 0.9993$), and $\sigma = 0.10$ wavepacket KLT convergence (`0.620%`
+   truncation at `(N=30, K=32)`).
+4. **Dynamical corner sewing, Type $\mathrm{II}_1$ null-diamond clock, and
+   unified bulk+corner synthesis**
+   ([B2 report](reports/unified-sprint-2026-11-29/b2-corner-sewing-and-null-diamond.md),
+   [Track C report](reports/unified-sprint-2026-11-29/trackc-unified-bulk-corner-and-redteam.md)):
+   **falsified** Wave-1 fixed-$O(1)$ corner boost stiffness (`72%--241%` KLT
+   failure) and linearized $H_2^L$ junction coupling (`27.57%` leakage);
+   established $(A_*/\ell_{\mathrm{P}}^2)^{-1.00060}$ unified 5-helicity KLT
+   convergence (`4.57e-4 -> 4.38e-8`) using extensive $\gamma_\eta \propto
+   A_*/\ell_{\mathrm{P}}^2$, full nonlinear $H_L^{\mathrm{ext}}$, Wenzl--Kirillov
+   $G_q > 0$, 2D Cartan pixel lattice $\mathcal{C}_{N^2} \otimes U_q$, and
+   joint OS/unitarity/Wick reconstruction (`U1..U3`, OS $\ge -1.31\times 10^{-15}$,
+   unitarity $\le 5.50\times 10^{-13}$).
+5. **Multi-diamond gluing and axisymmetric strong-gravity collapse**
+   ([report](reports/unified-sprint-2026-11-29/multidiamond-gluing-and-strong-gravity.md)):
+   verified `27,802` $U_q(\mathfrak{sl}_2)$ Pentagons ($\le 1.11\times 10^{-15}$),
+   3-diamond associativity ($\le 7.08\times 10^{-16}$), `1 -> 2 -> 4`
+   coarse-graining (`3.45e-11`, OS RP $\ge -5.93\times 10^{-16}$), pole-free
+   2D Chebyshev--Legendre Schwarzschild (`r_AH` `1.94e-4`), Vaidya--quadrupole
+   supercritical apparent-horizon nucleation ($A_{\mathrm{AH}}/A_* = 0.917 \to
+   0.999$) obeying $E_{\mathrm{BY}}^{\mathrm{NL}} \le 0.9853$ (vs.\ `9.711`
+   linearized tamper), and $U_q(k=4)$ corner entropy $A^{1.0038}$
+   (`0.99978 S_BH`) cleanly separated from $A^{0.7500}$ bulk thermal radiation.
+6. **Epistemic boundary**
+   ([synthesis](reports/unified-sprint-2026-11-29/unified-theory-synthesis-and-postulates.md)):
+   explicitly separates derived continuum GR theorems from declared UV/corner
+   postulates (discrete Planck pixels, $U_q$/$G_q$ edge Hilbert space,
+   $O(\kappa^5 Q^7)$ confining completion, imposed loop regulators) and open
+   frontiers (covariant 4D nonperturbative ADM UV regulator, deriving discrete
+   corner pixels from smooth ADM, full 3+1 dynamical singularity resolution).
+
 ## Current evidence and next decision
 
 The archived v0.2 results establish continuum weak-field/tree benchmarks and
-several regulator diagnostics. They do not establish items 1--5. Paper I's
+several regulator diagnostics. They do not by themselves establish items 1--5; the Wave 3
+suite above upgrades the codebase and manuscript with verified calculations, honest falsifications,
+and explicit declared UV postulates across Items 1--5. Paper I's
 [nonlinear-consistency report](../paper1/reports/nonlinear-consistency-2026-11-27/README.md)
 also records unresolved canonical and Euclidean issues.
 

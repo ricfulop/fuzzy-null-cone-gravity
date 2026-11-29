@@ -6,7 +6,15 @@ Companion dynamical manuscript and reproducible symbolic/numerical verification 
 
 ## Read the draft and audit
 
-- [Working draft v0.2 PDF](paper2_einstein_gravity.pdf), built from [paper2_einstein_gravity.tex](paper2_einstein_gravity.tex).
+- [Working draft v0.3 PDF](paper2_einstein_gravity.pdf), built from [paper2_einstein_gravity.tex](paper2_einstein_gravity.tex).
+- **Unified Wave 3 Research Reports (`reports/unified-sprint-2026-11-29/`):**
+  - [One-loop four-graviton amplitude calculation & independent red-team audit](reports/unified-sprint-2026-11-29/oneloop-4pt-amplitude-and-audit.md)
+  - [Matter coupling, dual Ward identities & universal equivalence principle](reports/unified-sprint-2026-11-29/matter-coupling-and-equivalence-principle.md)
+  - [IR-regular & Dirichlet–Bessel cavity scaling + 24D Brown–York compactness](reports/unified-sprint-2026-11-29/a3-b1-cavity-scaling-and-compactness.md)
+  - [Corner sewing ($SU(2)$, $U_q(\mathfrak{sl}_2)$, $G_q > 0$) & null-diamond Type $\mathrm{II}_1$ clock](reports/unified-sprint-2026-11-29/b2-corner-sewing-and-null-diamond.md)
+  - [Unified bulk+corner synthesis & fixed-$O(1)$ vs. extensive stiffness red-team](reports/unified-sprint-2026-11-29/trackc-unified-bulk-corner-and-redteam.md)
+  - [Multi-diamond gluing ($6j$ Pentagon), Vaidya–quadrupole collapse & horizon entropy](reports/unified-sprint-2026-11-29/multidiamond-gluing-and-strong-gravity.md)
+  - [Unified theory epistemic synthesis: derived GR vs. declared UV postulates vs. open frontiers](reports/unified-sprint-2026-11-29/unified-theory-synthesis-and-postulates.md)
 - [Paper I pre-submission interaction-and-symmetry audit](reports/paper1-action-audit.md).
 - [Oblate quadratic operator and boundary preparation](reports/oblate-quadratic-preparation/README.md): formal Hamiltonian blocks, domain requirements, and bounded kinematic verification for the original Paper I Galerkin action.
 - [Bounded oblate weak-form validation](reports/oblate-weak-curvature-validation/full-recheck-pass/README.md): all eight batches passed, including representative exact sampled Green checks and three fixed symbolic gauge controls; finite radial assembly and physical boundary choices remain open.
@@ -65,6 +73,8 @@ python3 verification/bondi_sachs_4pt_scattering.py
 python3 verification/fuzzy_scaling_resolution.py
 python3 verification/projection_and_constraint_defects.py
 python3 figs/generate_figures.py
+python3 figs/generate_unified_figures.py
+OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/unified_20261129 -p 'test_*.py' -v
 ```
 
 Build the PDF with pdfLaTeX:
@@ -80,4 +90,12 @@ pdflatex paper2_einstein_gravity.tex
 - `verification/bondi_sachs_4pt_scattering.py` -> `bondi_sachs_4pt_results.json`: Exact nonlinear Bondi–Sachs identity check, fourth-order weak-field compilation (12/25/35 monomials), Schur-complement constraint reduction, independent four-graviton KLT matching across all helicity channels, factorization, $SO(3)$ foliation invariance, Ward projection, Weinberg soft limit, controlled ablations, and Moyal phase scans.
 - `verification/fuzzy_scaling_resolution.py` -> `fuzzy_scaling_results.json`: Arbitrary-precision Racah Wigner-$6j$ vertex ratios up to $N = 512$ across fixed-$j$, mesoscopic $j = c\sqrt{N}$, fixed-$p_\perp$ saturated-cap, and decoupled sequences, plus comparison of Routes A, B, and C (band-limited commutative Gaunt product).
 - `verification/projection_and_constraint_defects.py` -> `projection_defects_results.json`: Symbolic checks of Propositions 1–3, resolvent virtual-state self-energy on a 2,497-state Wigner-$6j$ occupation-budget Fock sector, and 1- and 2-body spin-2 Gel'fand–Naimark Lorentz boost compression defects.
-- `figs/generate_figures.py` -> `figs/fig{1,2,3}_*.{pdf,svg}`: Publication vector figure generator using `figs/orx_figstyle.py`.
+- `verification/unified_20261129/`: Unified Wave 3 verification suites (`84/84` unit tests passing locally on CPU, zero Modal launches):
+  - `oneloop_4pt_amplitude.py`, `test_oneloop_4pt.py` (`7/7`), `results_oneloop.json` (6× A100 GPU run `ap-kimnZzNa0o8ANoO3vhQq6j` + local CPU) and adversarial audit `redteam_oneloop.py`, `test_redteam_oneloop.py` (`10/10`), `results_redteam_oneloop.json`
+  - `matter_ep_lab.py`, `test_matter_ep.py` (`17/17`), `results_matter_ep.json`
+  - `ir_cavity_einstein_scaling.py`, `modal_cavity_adversarial.py`, `test_a3_b1.py` (`9/9`), `results_a3.json`, `results_b1_gpu.json`
+  - `corner_sewing_lab.py`, `test_corner_sewing_lab.py` (`11/11`), `results_b2a_corner_sewing.json`
+  - `null_diamond_lab.py`, `test_null_diamond_lab.py` (`12/12`), `results_b2b_null_diamond.json`
+  - `unified_bulk_corner_lab.py`, `test_unified_bulk_corner.py` (`9/9`), `results_trackc_unified.json`
+  - `multidiamond_strong_gravity_lab.py`, `test_multidiamond_strong_gravity.py` (`9/9`), `results_multidiamond.json`
+- `figs/generate_figures.py` -> `figs/fig{1,2,3}_*.{pdf,svg}` and `figs/generate_unified_figures.py` -> `figs/fig{4,5,6}_*.{pdf,svg}`: Publication vector figure generators.
