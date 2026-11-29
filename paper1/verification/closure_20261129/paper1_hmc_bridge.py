@@ -464,8 +464,14 @@ class RedTTHMCEngine:
         V_3^EH = -2 int R_3[Q], quartic spatial + Lichnerowicz conformal-factor exchange
         V_4^EH = -2 int R_4[Q] + 2<R_2, C R_2>, and curved SL(3,R)/SO(3) kinetic quartic
         -(kappa^2/24) tr([Q_bar, d_tau Q]^2).
-      - Provably globally strictly positive: S_redTT_HMC[Q] >= (1 - w_0) * S_2^EH[Q] >= 0
-        for ALL Q != 0 and ALL kappa >= 0 (with w_0 = 0.5 -> lower bound 0.5 * S_2^EH[Q]).
+      - With ``include_coset_measure=False`` (default), provably globally strictly positive:
+        ``S_total = S_kin + S_pot >= (1 - w_0) * S_2^EH[Q] >= 0`` for ALL ``Q != 0`` and
+        ALL ``kappa >= 0`` (with ``w_0 = 0.5 -> lower bound 0.5 * S_2^EH[Q]``).
+      - With ``include_coset_measure=True``, ``S_kin + S_pot`` still satisfies
+        ``>= (1 - w_0) * S_2^EH[Q]``, whereas the negative coset measure
+        ``S_meas = -mean_x sum_{a<b} ln(sinh(x_ab)/x_ab) <= 0`` can make ``S_total < 0``
+        near ``Q = 0`` at large ``kappa`` while remaining bounded below and confining at
+        large ``|Q|`` (since quadratic ``(1 - w_0) * S_2^EH`` dominates linear ``-O(kappa |Q|)``).
     """
 
     def __init__(
@@ -800,6 +806,7 @@ class RedTTHMCEngine:
 
         S_hist = np.zeros((n_meas, n_chains), dtype=np.float64)
         S_ratio_min = float("inf")
+        S_bare_ratio_min = float("inf")
         dH_hist = np.zeros((n_meas, n_chains), dtype=np.float64)
         acc_hist = np.zeros((n_meas, n_chains), dtype=np.float64)
         sd_hist = np.zeros((n_meas, n_chains), dtype=np.float64)
@@ -865,7 +872,10 @@ class RedTTHMCEngine:
                 acc_hist[mi] = acc_f.detach().cpu().numpy()
                 with torch.no_grad():
                     comps = self.action_components(u)
-                    ratio = (comps["S_total"] / torch.clamp(comps["S_quad_total"], min=1e-30)).min().item()
+                    quad_denom = torch.clamp(comps["S_quad_total"], min=1e-30)
+                    bare_ratio = ((comps["S_kin"] + comps["S_pot"]) / quad_denom).min().item()
+                    S_bare_ratio_min = min(S_bare_ratio_min, float(bare_ratio))
+                    ratio = (comps["S_total"] / quad_denom).min().item()
                     S_ratio_min = min(S_ratio_min, float(ratio))
                     sd_val = (u * g_cur).sum(dim=(1, 2, 3, 4)) / float(self.n_dof)
                     sd_hist[mi] = sd_val.cpu().numpy()
@@ -913,6 +923,7 @@ class RedTTHMCEngine:
                 "n_dof": self.n_dof,
                 "kappa": self.kappa,
                 "w0": self.w0,
+                "include_coset_measure": self.include_coset_measure,
                 "n_chains": n_chains,
                 "n_warmup": n_warmup,
                 "n_meas": n_meas,
@@ -929,8 +940,14 @@ class RedTTHMCEngine:
             "schwinger_dyson_se": float(sd_hist.std(ddof=1) / math.sqrt(sd_hist.size)),
             "action_mean": float(S_hist.mean()),
             "action_split_rhat": float(r_hat_S),
+            "min_S_bare_over_S_quad": float(S_bare_ratio_min),
             "min_S_over_S_quad": float(S_ratio_min),
-            "strict_positivity_bound_satisfied": bool(S_ratio_min >= (1.0 - self.w0) - 1e-12),
+            "bare_action_positivity_bound_satisfied": bool(
+                S_bare_ratio_min >= (1.0 - self.w0) - 1e-12
+            ),
+            "strict_positivity_bound_satisfied": (
+                None if self.include_coset_measure else bool(S_ratio_min >= (1.0 - self.w0) - 1e-12)
+            ),
             "mean_min_regulator_damping": float(min_damp_hist.mean()),
             "v3_rms": float(np.sqrt(np.mean(v3_hist**2))),
             "v4_lich_mean": float(v4l_hist.mean()),

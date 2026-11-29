@@ -77,10 +77,14 @@ def test_part1_certified_closure_replay_and_artifacts():
     assert saved["cross_method_agreement"]["passed"] == res["cross_method_agreement"]["passed"]
     for key in ("Delta_0", "Omega_01", "W3_Delta_0_1_2", "W4_Delta_0_1_2_3"):
         assert scfg[key]["certified_sign"] == cfg[key]["certified_sign"]
+        assert scfg[key]["lo"] == cfg[key]["lo"]
+        assert scfg[key]["hi"] == cfg[key]["hi"]
         assert abs(scfg[key]["mid"] - cfg[key]["mid"]) / max(1.0, abs(cfg[key]["mid"])) < 1e-13
         assert Fraction(scfg[key]["lo"]) <= Fraction(scfg[key]["hi"])
     for key in ("det_v0_v1_v2_3x3", "W4_v0_v1_v2_v3_lambda"):
         assert smom[key]["certified_sign"] == mom[key]["certified_sign"]
+        assert smom[key]["lo"] == mom[key]["lo"]
+        assert smom[key]["hi"] == mom[key]["hi"]
         assert abs(smom[key]["mid"] - mom[key]["mid"]) / max(1.0, abs(mom[key]["mid"])) < 1e-13
         assert Fraction(smom[key]["lo"]) <= Fraction(smom[key]["hi"])
     assert smom["combined_phase_space_codim_E4_x_E4p"] == mom["combined_phase_space_codim_E4_x_E4p"]
@@ -88,10 +92,14 @@ def test_part1_certified_closure_replay_and_artifacts():
     assert sgr["graph_identity_falsified_at_r0_3_over_2"] == gr["graph_identity_falsified_at_r0_3_over_2"]
     for m in range(10):
         k_a = f"A_{m}"
-        assert sgr["operator_coefficients_at_3_over_2"][k_a]["certified_sign"] == coeffs[k_a]["certified_sign"]
-        assert sgr["operator_coefficients_at_3_over_2"][k_a]["strictly_nonzero"] == coeffs[k_a]["strictly_nonzero"]
+        saved_coeff = sgr["operator_coefficients_at_3_over_2"][k_a]
+        assert saved_coeff["certified_sign"] == coeffs[k_a]["certified_sign"]
+        assert saved_coeff["strictly_nonzero"] == coeffs[k_a]["strictly_nonzero"]
+        assert saved_coeff["lo"] == coeffs[k_a]["lo"]
+        assert saved_coeff["hi"] == coeffs[k_a]["hi"]
+        assert Fraction(saved_coeff["lo"]) <= Fraction(saved_coeff["hi"])
         if m < 4:
-            rel_a = abs(sgr["operator_coefficients_at_3_over_2"][k_a]["mid"] - coeffs[k_a]["mid"]) / abs(coeffs[k_a]["mid"])
+            rel_a = abs(saved_coeff["mid"] - coeffs[k_a]["mid"]) / abs(coeffs[k_a]["mid"])
             assert rel_a < 1e-13
 
 
@@ -244,13 +252,23 @@ def test_numerical_edge_cases_and_exact_sl3_coset_measure():
     )
     torch.manual_seed(77)
     u0 = torch.randn((1, 1, eng_m.M, 2, 2), dtype=torch.float64)
-    # Small amplitude: exact logdet(sinh(dx)/dx) matches -(kappa^2/8) tr(Q^2)
+    # Small amplitude: exact logdet(sinh(dx)/dx) matches -(kappa^2/8) tr(Q^2), and S_total can be < 0
+    # while the bare action S_kin + S_pot still obeys >= (1 - w0) * S_quad_total
     eps_small = 1e-3
     u_sm = eps_small * u0
     Q_sm = eng_m.unpack_Q(u_sm)
-    S_meas_num = float(eng_m.action_components(u_sm)["S_meas"].item())
+    c_sm = eng_m.action_components(u_sm)
+    S_meas_num = float(c_sm["S_meas"].item())
     S_meas_quad = -(0.125 * 9.0) * float((Q_sm * Q_sm).sum(dim=(-1, -2)).mean().item())
     assert abs(S_meas_num - S_meas_quad) / abs(S_meas_quad) < 1e-4
+    assert float(c_sm["S_total"].item()) < 0.0
+    assert float(((c_sm["S_kin"] + c_sm["S_pot"]) / c_sm["S_quad_total"]).item()) >= 0.5 - 1e-12
+
+    # Diagnostic from run_hmc scopes strict total positivity to include_coset_measure=False
+    hmc_m = eng_m.run_hmc(n_chains=2, n_warmup=2, n_meas=4, n_steps=3, seed=1)
+    assert hmc_m["config"]["include_coset_measure"] is True
+    assert hmc_m["strict_positivity_bound_satisfied"] is None
+    assert hmc_m["bare_action_positivity_bound_satisfied"] is True
 
     # Large amplitude: S_total remains strictly positive (never runs away to -inf!)
     for scale in (1.0, 10.0, 100.0):
