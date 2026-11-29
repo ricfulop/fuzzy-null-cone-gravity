@@ -12,6 +12,7 @@ This is **Paper I**, contained in `paper1/`. Run all commands below from this fo
 - [Two-column technical copy](paper.pdf), built from [paper.tex](paper.tex).
 - Both layouts use the same scientific source, including the files under `sections/`. The reading copy uses REVTeX in one-column mode; it is not an official Science submission template.
 - [Targeted B200 follow-up report](reports/modal-b200-followup-report.md) and [archived follow-up analysis](verification/modal_hmc_followup_analysis.json).
+- [2026-11-29 Certified Oblate Closure Report](reports/closure-and-hmc-bridge-2026-11-29/constraint-closure-report.md) and [Archived `S_FSG` Audit & Reduced-TT HMC 1-Loop Bridge Report](reports/closure-and-hmc-bridge-2026-11-29/hmc-oneloop-bridge-report.md), backed by [verification/closure_20261129/](verification/closure_20261129/) (`pytest -v verification/closure_20261129/` — offline CPU safe; GPU runs are gated behind `--modal`).
 
 The review incorporates the Open Research follow-up at `d288b95712c735c2ef1c3df293d1c87abef76849` and preserves its simulation driver, analysis, and raw result files. It retains the corrections to pair-state counting, benchmark precision, and numerical scope, and replaces the figure presentation with a self-contained narrative and regenerated vector artwork.
 
@@ -142,6 +143,8 @@ After reproducing the repair calculations above, the canonical builder produces 
 
 ```bash
 python verification/plot_manuscript_figures.py
+python verification/closure_20261129/generate_paper1_bridge_figure.py
+pytest -v verification/closure_20261129/
 ```
 
 Install `numpy scipy sympy matplotlib`. The pair-amplitude panel explicitly enforces the two-particle cost `2*omega <= B`; the old archived single-particle-cutoff JSON is preserved for provenance. The Schwarzschild spectrum is recomputed on the documented grid. Legacy benchmark plotting files supply some panel data to the canonical builder; run the canonical builder to reproduce the manuscript layout.
