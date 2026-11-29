@@ -45,6 +45,8 @@ The following entries describe successive research checkpoints. Their historical
 - [Actual exterior moments and the coarse-grid residual result](reports/quantum-bridge/collected-third-initial-result.md): all 1,324 R=4 parent moments passed their nominal and actual-arithmetic gates, and corrected u3/W2 were constructed. The independent u3 raw-grid residual exceeded its unchanged 0.003 threshold; the other four fields passed. The failed run is preserved. R=5 moment queries, propagated response bounds, convergence and independent mixed H6 acceptance remain pending.
 - [Analytic mixed-moment identities](reports/quantum-bridge/collected-exterior-mixed-moment-identities.md): reduces integer-power mixed Gaussian moments to two mixed masters and Gaussian tails, with exact cancellation criteria. This is a future reference representation; certified numerical evaluation and stability remain open, and the prepared Simpson method is unchanged.
 
+- [Accepted exact canonical source/Gram controls](reports/quantum-bridge/canonical-source-gram-controls-pass-2026-11-29/README.md): the two declared physical directions and parity-preserving nonorthogonal shear passed all four groups, with 2,635 required check rows, 7,753 comparison cells, 30 preparation attempts and 42 expected rejections. This validates the ten-column source/Gram preparation under the declared local envelope; York pairings, physical E_c, u4, independent mixed H6 and the quantum four-point amplitude remain pending.
+
 ## Reproduce all calculations and figures
 
 Install `numpy`, `scipy`, `sympy`, and `matplotlib`, then run from `paper2/`:
