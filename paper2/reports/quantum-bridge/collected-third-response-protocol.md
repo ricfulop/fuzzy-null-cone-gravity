@@ -1,6 +1,13 @@
 # Collected Simpson corrections in the original response chain
 
-**Preparation; actual integration acceptance remains pending.** This stage
+**Historical N=128 prelaunch protocol.** The
+[initial result](collected-third-initial-result.md) accepted all R=4 parent
+moments and constructed u3/W2, then failed the independent u3 residual gate.
+The [256-interval child](collected-third-radial-refinement.md) changes the
+radial grid and its explicitly required projection allowance; the settings
+below describe the original preparation.
+
+This stage
 continues the [complete exterior budget assessment](collected-exterior-complete-result.md)
 and the [original u3/W2 pilot](third-response-pilot-protocol.md). It asks whether
 enclosed numerical exterior moments allow the existing computed first fields

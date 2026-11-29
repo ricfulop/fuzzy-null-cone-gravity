@@ -13,6 +13,11 @@ An independent read-only audit checked the contractions, normalization and
 error-transfer formulas, including the quadratic cross-error term. No
 constructor, quadrature, inverse or control function was executed for this note.
 
+The later [source-preparation checkpoint](spatial-canonical-preparation.md)
+implements the exact catalogue and records its static review. The
+[radial integration design](spatial-canonical-radial-design.md) remains
+prospective; neither checkpoint supplies a numerical canonical tensor.
+
 ## Physical basis and source construction
 
 Use all ten raw tensor fields e_alpha, ordered E0 through E4, then B0 through

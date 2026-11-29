@@ -88,8 +88,12 @@ def _poly_record(poly):
 def _settings(config, expected_calculation="original_third_response_pilot"):
     if config.get("calculation") != expected_calculation:
         raise ValueError("Unexpected third-response calculation selector")
+    source_intervals = config.get("source_intervals")
+    allowed_intervals = (128, 256) if expected_calculation == "collected_third_response_pilot" else (128,)
+    if type(source_intervals) is not int or source_intervals not in allowed_intervals:
+        raise ValueError("This pilot requires a declared source grid in "+str(allowed_intervals))
     fixed = {"radius": 4, "origin_radius": .5, "first_intervals": 1024,
-             "source_intervals": 128, "origin_degree": 24,
+             "source_intervals": source_intervals, "origin_degree": 24,
              "first_sphere": [8, 16], "source_sphere": [15, 30], "second_sphere": [16, 32],
              "source_bands": {"F3": 12, "r": 13, "guard": 14}, "second_h_lmax": 14,
              "second_guard_lmax": 15}
@@ -202,7 +206,7 @@ def main(config, *, expected_calculation="original_third_response_pilot",
             # Expected synthetic provider rejection events are retained intact.
             # They contain failure_result, not a failed scientific control row.
             print("THIRD PROGRESS "+line, flush=True)
-            if row is not None and "passed" in row:
+            if (row is not None and "passed" in row) or stage == "third_sources_completed":
                 report(m={"third_required_completed": counts["required_completed"],
                           "third_required_failed": counts["required_failed"]})
             if progress_observer is not None:
@@ -391,8 +395,10 @@ def main(config, *, expected_calculation="original_third_response_pilot",
             gate(passed, "First-field reproduction/reference check failed")
 
             phase = "third_source_assembly"
-            report(phase=phase, step=0, of=131, unit="shells")
-            source_grid = RadialGrid(4, 128, (.5,))
+            source_intervals = config["source_intervals"]
+            source_shells = source_intervals+3  # all radial nodes plus patch-right and R-right
+            report(phase=phase, step=0, of=source_shells, unit="shells")
+            source_grid = RadialGrid(4, source_intervals, (.5,))
             angular = AngularGrid(14, 15, 30)
             prep = prepare_third_sources(source_grid, angular, oracle=oracle, first_fields=first,
                 first_pg_sources={"u": pg["u"], "v": pg["v"], "b1": tuple(pg["b1_"+str(i)] for i in range(3))},
@@ -400,14 +406,16 @@ def main(config, *, expected_calculation="original_third_response_pilot",
                 budget=budget, progress=progress,
                 **({"exterior_factory": exterior_factory} if exterior_factory is not None else {}))
             result["third_sources"] = prep["records"]
-            gate(prep["passed"] and prep["records"]["passed"] and counts["source_shells"] == 131,
+            gate(prep["passed"] and prep["records"]["passed"] and counts["source_shells"] == source_shells,
                  "Third-source structural assembly failed")
 
             phase = "third_responses"
             report(phase=phase, step=0, of=2, unit="fields")
             second_sphere = AngularGrid(15, 16, 32)
-            plan = {"fd_unknowns": 129*(len(prep["F3_spec"].samples)+sum(len(x.samples) for x in prep["r_specs"])+225),
-                    "projection_products": 2*256*512*130, "point_evaluations": 512*130, "cartesian_calls": 3*512*130}
+            second_shells = source_intervals+2  # radial nodes plus the explicit patch-right trace
+            plan = {"fd_unknowns": (source_intervals+1)*(len(prep["F3_spec"].samples)+sum(len(x.samples) for x in prep["r_specs"])+225),
+                    "projection_products": 2*256*512*second_shells,
+                    "point_evaluations": 512*second_shells, "cartesian_calls": 3*512*second_shells}
             progress({"stage": "third_inverse_preflight", "planned": plan, "remaining": budget.snapshot()})
             if any(value > budget.remaining(key) for key, value in plan.items()):
                 raise RuntimeError("Remaining cumulative work cannot cover second responses")
@@ -430,7 +438,7 @@ def main(config, *, expected_calculation="original_third_response_pilot",
             for index, (name, field) in enumerate(scalars.items(), 1):
                 pde = raw_grid_pde(field, config["raw_pde_tolerance"], diagnostic_work)
                 passed &= row("raw_PDE_"+name, **pde, units="Delta base + alpha stored source", role="single-grid residual diagnostic")
-                report(step=index)
+                report(step=index, m={"third_raw_pde_"+name: pde["maximum"]})
             gate(passed, "Single-grid independent stencil gate failed")
 
             phase = "response_error_diagnostics"

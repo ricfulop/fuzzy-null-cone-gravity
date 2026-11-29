@@ -1,10 +1,15 @@
 <signal name="third_all_declared_passed" label="Declared response gates" labels='{"0":"failed or incomplete","1":"passed; refinement pending"}' better="higher" />
 <signal name="third_required_completed" label="Required reported checks" as="compact" better="higher" />
 <signal name="third_required_failed" label="Required failures" as="compact" better="lower" />
-<signal name="collected_accepted_parent_queries" label="Accepted parent queries of 8" as="compact" better="higher" />
+<signal name="collected_accepted_parent_queries" label="Accepted logical queries of 8" as="compact" better="higher" />
+<signal name="third_raw_pde_u3" label="u3 independent residual (limit 0.003)" better="lower" digits="7" />
+<signal name="collected_imported_parent_queries" label="Authenticated imported queries of 5" as="compact" />
+<signal name="collected_new_parent_queries" label="Newly integrated queries of 3" as="compact" />
+<signal name="collected_new_quadrature_nodes" label="New quadrature nodes" as="compact" />
 <view headline="third_all_declared_passed collected_accepted_parent_queries third_required_completed">
-  <stats of="third_all_declared_passed collected_accepted_parent_queries third_required_failed" />
-  <chart y="collected_accepted_parent_queries" ghost="false" />
+  <stats of="third_all_declared_passed collected_accepted_parent_queries third_raw_pde_u3 third_required_failed" />
+  <chart y="collected_accepted_parent_queries collected_imported_parent_queries collected_new_parent_queries" ghost="false" />
+  <chart y="collected_new_quadrature_nodes" ghost="false" phase="response_error_diagnostics" />
   <chart y="third_required_completed" ghost="false" />
-  <text>Actual enclosed Simpson moments feed the original single-grid u3/W2 chain. Parent-moment acceptance and propagated partial bounds are separate gates. Core FD accuracy, convergence, u4, H6 and four-graviton amplitudes remain unresolved.</text>
+  <text>The unchanged N256 pipeline regenerates sources and validates five imported complete queries. Three remaining R5 queries are integrated from node zero. Logical, imported and newly computed query counts are separate. All inverses, residuals, response probes and2648-record coverage gates run again. The1800-second/8GiB limits remain; completion, core FD accuracy, H6 and four-graviton amplitudes are not established.</text>
 </view>
