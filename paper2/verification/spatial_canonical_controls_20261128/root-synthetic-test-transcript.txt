@@ -1,0 +1,28 @@
+test_01_driver_refuses_null_invalid_and_expired_auth_before_scientific_import (__main__.CanonicalControlDriverRepairTests.test_01_driver_refuses_null_invalid_and_expired_auth_before_scientific_import) ... ok
+test_02_supervisor_refuses_null_or_expired_auth_before_spawn (__main__.CanonicalControlDriverRepairTests.test_02_supervisor_refuses_null_or_expired_auth_before_spawn) ... ok
+test_03_driver_emits_only_provisional_completion_and_hashes_ledger (__main__.CanonicalControlDriverRepairTests.test_03_driver_emits_only_provisional_completion_and_hashes_ledger) ... ok
+test_04_driver_failure_phase_units_and_partial_evidence (__main__.CanonicalControlDriverRepairTests.test_04_driver_failure_phase_units_and_partial_evidence) ... ok
+test_05_FIX1_source_mutation_plus_child_pass_never_publishes_final_1 (__main__.CanonicalControlDriverRepairTests.test_05_FIX1_source_mutation_plus_child_pass_never_publishes_final_1) ... ok
+test_06_FIX1_cleanup_failure_plus_child_pass_never_publishes_final_1 (__main__.CanonicalControlDriverRepairTests.test_06_FIX1_cleanup_failure_plus_child_pass_never_publishes_final_1) ... ok
+test_07_FIX1_terminal_1_emitted_only_after_execution_json_persistence (__main__.CanonicalControlDriverRepairTests.test_07_FIX1_terminal_1_emitted_only_after_execution_json_persistence) ... ok
+test_08_FIX2_incremental_ledger_survives_wall_and_rss_stops_with_false_acceptance (__main__.CanonicalControlDriverRepairTests.test_08_FIX2_incremental_ledger_survives_wall_and_rss_stops_with_false_acceptance) ... ok
+test_09_FIX2_ledger_cap_and_io_errors_cannot_silently_become_success (__main__.CanonicalControlDriverRepairTests.test_09_FIX2_ledger_cap_and_io_errors_cannot_silently_become_success) ... ::orx:: {"phase": "setup", "step": 0, "of": 1, "unit": "checks"}
+::orx:: {"phase": "setup", "step": 1, "of": 1, "unit": "checks"}
+::orx:: {"phase": "input_construction", "step": 1, "of": 2, "unit": "directions", "m": {"canonical_control_directions_built": 1}}
+::orx:: {"phase": "input_construction", "step": 2, "of": 2, "unit": "directions", "m": {"canonical_control_directions_built": 2}}
+::orx:: {"phase": "controls", "step": 0, "of": 4, "unit": "groups", "m": {"canonical_control_child_completed": 0, "canonical_control_groups_completed": 0}}
+ok
+test_10_supervisor_nonzero_child_exit (__main__.CanonicalControlDriverRepairTests.test_10_supervisor_nonzero_child_exit) ... failing child
+::orx:: {"phase": "export", "step": 0, "of": 1, "unit": "bundle", "m": {"canonical_controls_passed": 0, "canonical_control_groups_completed": 0}}
+ok
+test_11_supervisor_wall_stop_reaps_descendant_group (__main__.CanonicalControlDriverRepairTests.test_11_supervisor_wall_stop_reaps_descendant_group) ... ::orx:: {"phase": "export", "step": 0, "of": 1, "unit": "bundle", "m": {"canonical_controls_passed": 0, "canonical_control_groups_completed": 0}}
+ok
+test_12_supervisor_relay_failure_and_missing_bundle_gating (__main__.CanonicalControlDriverRepairTests.test_12_supervisor_relay_failure_and_missing_bundle_gating) ... ok no bundle
+::orx:: {"phase": "export", "step": 0, "of": 1, "unit": "bundle", "m": {"canonical_controls_passed": 0, "canonical_control_groups_completed": 0}}
+ok
+test_13_supervisor_full_console_pipe_never_blocks (__main__.CanonicalControlDriverRepairTests.test_13_supervisor_full_console_pipe_never_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.941s
+
+OK

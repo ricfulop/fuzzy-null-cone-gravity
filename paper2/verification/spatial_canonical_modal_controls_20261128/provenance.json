@@ -1,0 +1,56 @@
+{
+  "schema": "spatial-canonical-modal-control-driver-repair-provenance-v1",
+  "assignment": "CANON-MODAL-DRIVER-FIX1",
+  "status": "targeted B1-B3 repair applied and verified with stdlib synthetic-only tests under Python 3.12.11 -I -B; launch_authorization is null; no real project import, preparation, projection, or launch executed",
+  "scientific_execution": false,
+  "launch_authorization": null,
+  "cap_adequacy_measured": false,
+  "runtime_forecast_claimed": false,
+  "frozen_scientific_commit": "564d8a5e9216a572c8296940407846f84acec07d",
+  "local_archive_commit": "f5a4019ed16ec83ac62e96ec9f773f7a72f45af5",
+  "preserved_baseline_driver_package": {
+    "directory": "artifacts/coordination/original-goals-sprint-2026-11-28/canonical-modal-control-driver",
+    "driver_sha256": "0553522dd1eae6ed4939716a58e965f08dc89062dd5d0434dda5419651c732e2",
+    "tests_sha256": "ad55e755ee8af15b2f940f13715767502ecc955d7f5d74eced13d1134f3c83ba",
+    "review_report": "artifacts/coordination/original-goals-sprint-2026-11-28/neon-canonical-modal-driver-review.md"
+  },
+  "unchanged_carried_forward_files_sha256": {
+    "run_canonical_modal_controls_bounded.py": "a2f3892b00281ceeddcaefb1ef596125600be4d12da9d34ccdbbc5eaea799dcf",
+    "run.sh": "e8fc970dda2f3b64d68eb142da992c4cc069651607cfeaa4502d95638746e8a3",
+    "canonical_modal_control_config.json": "b4a247ca8d634615a0d6d75e747b9a5eb2b4570bc7edb7c13923991d7ee4d465",
+    "plan.json": "2785ba78d233a7d6358100f9bed57b92b73602a8edec47056b953f5c6ebf8e32",
+    "view.xml": "375774e6191a61465186eb5f15bf4755bfb922b267c301ad2214dea98a8285e7",
+    "upstream-lifecycle.diff": "30a6708829897eaf1aaa39b4a7c8fdcadcdc761d742abde276b4042c26aa6959"
+  },
+  "repaired_blockers": [
+    "B1: independently derive and reconcile per-profile modes/max_ell/max_s_degree/min_r_power/max_r_power and all per-band modal_plan.support fields from verified profiles/polynomials; keep modal work coefficient bits explicitly labeled as internal diagnostic",
+    "B2: persist all 100 exact gram_bar entries in each hashed case replay and verify offline stdlib M^T G M == G' replay",
+    "B3: preserve frozen compiler failure_result in compiler_stage ledger records; initialize budget/verify_work before try and safely refresh snapshots on failure without replacing primary exception"
+  ],
+  "held_repaired_modal_module": {
+    "artifact_path": "artifacts/coordination/original-goals-sprint-2026-11-28/canonical-modal-repair/spatial_canonical_modal.py",
+    "sha256": "1f90823cb91860d06990637ae3d794e4e8f5ddd0db68e72d69dee39ebe42bc95"
+  },
+  "pinned_frozen_modules_at_564d8a5": {
+    "paper2/verification/quantum_bridge/spatial_canonical_sources.py": "30de9d2cd3fb4ae6ec71d923f98bc03db62ab84184a4b354fdb8f50556594e3b",
+    "paper2/verification/quantum_bridge/solid_harmonic_reference.py": "756d1bfd162af2faed2fa71166e5e335f1fc8f06db645d1c3d4bfd51d9b04722",
+    "paper2/verification/quantum_bridge/reduced_gaunt_exact.py": "7eeac1165a7fccc10d17a5b414d0ca1e91ae2be14a106a731f713e857ec004b4",
+    "paper2/verification/quantum_bridge/reduced_gaunt_vertices.py": "cd768efe6797f9aed892a41700e50fc55ea048d46a9694be9a373741653d5758",
+    "paper2/verification/quantum_bridge/higher_local_geometry.py": "beb2b9a7c00f414d675719f690929a6364025e2ad201adf421aef7631c47075a",
+    "paper2/verification/quantum_bridge/spherical_york_reference.py": "366580b9321461ace0ce613f185e06b39ad615cd0698f544ca8cc745ed40b1eb",
+    "paper2/verification/quantum_bridge/run.py": "9a223b73cb1c4e7386f6a01117ababf3588adf9f36353269ec2eb68c815aa22a",
+    "paper2/verification/common_regulator_identities.py": "242aad82afe051b9eff1f84d0bfb91ad61fd4f69fa57f608196a3798cb19c1bd",
+    "paper2/verification/quantum_bridge/spherical_green_reference.py": "daecd88439af4a41734c968c77ab842f04a1bc58d07742cec7f29626b572fc2e",
+    "paper2/verification/quantum_bridge/kelvin_exterior_reference.py": "5d995c6bdcded5b0d5e1920427596a20cbc756068427c4184395261be8594175"
+  },
+  "unavailable_outputs": [
+    "g_York",
+    "g_total",
+    "kappa",
+    "Ec",
+    "gram_square_energy",
+    "u4",
+    "independent_H6",
+    "four_graviton_amplitude"
+  ]
+}

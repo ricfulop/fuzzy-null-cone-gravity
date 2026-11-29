@@ -1,0 +1,94 @@
+{
+  "schema": "spatial-canonical-control-driver-config-v1",
+  "launch_authorization": {
+    "approved": true,
+    "authorized_by": "coordinator under Ric explicit resumed-work instruction",
+    "authorization_ref": "User: lets just run. I have 33% left and 2 resets.; CANON-R2 controls GO and coordinator CANON-DRIVER2 lifecycle closure",
+    "authorized_utc": "2026-11-29T01:25:47.772841+00:00",
+    "expires_utc": "2026-11-29T03:25:47.772841+00:00",
+    "scope": "One tracked local CPU source/Gram control invocation; no remote or GPU job; existing caps unchanged"
+  },
+  "purpose": "First bounded local CPU run of the repaired exact spatial canonical source/Gram controls on both archived directions, using minimal first-order local_geometry without UnreducedPointOracle or response solvers.",
+  "envelope": {
+    "target": "local_cpu",
+    "wall_seconds": 300,
+    "memory_bytes": 2147483648,
+    "sample_interval_seconds": 0.25,
+    "gpu_jobs": 0,
+    "remote_jobs": 0,
+    "rss_measurement": "sampled sum of child process-group RSS via ps; not a hard OS memory cap and cannot catch sub-interval transient spikes"
+  },
+  "directions": [
+    "pure_momentum_axis",
+    "monopole_mixed"
+  ],
+  "geometry_request": {
+    "local_R_order": 0,
+    "density_order": 0,
+    "york_order": 1
+  },
+  "shared_budget": {
+    "max_exact_products": 250000000,
+    "max_stored_values": 10000000,
+    "max_fd_unknowns": 1,
+    "max_point_evaluations": 1,
+    "max_cartesian_calls": 1,
+    "max_projection_products": 1
+  },
+  "compiler_caps": {
+    "max_exact_operations": 50000000,
+    "max_stored_terms": 5000000,
+    "max_terms_per_poly": 100000,
+    "max_degree": 64,
+    "max_coefficient_bits": 16384
+  },
+  "control_caps": {
+    "max_preparation_attempts": 32,
+    "max_expected_rejections": 48,
+    "max_detail_rows": 10000,
+    "max_auxiliary_exact_operations": 50000000,
+    "max_auxiliary_stored_terms": 5000000,
+    "max_traversal_nodes": 5000000,
+    "max_evidence_bytes": 67108864
+  },
+  "resource_disclosures": {
+    "cap_adequacy_measured": false,
+    "unmetered_helper_work": "five_polarizations, tensor_from_labels, and local_geometry(local_R_order=0, density_order=0, york_order=1) do not receive WorkBudget; their cost is bounded separately by fixed input dimensions/orders and the external wall/RSS envelope, not by exact_products/stored_values counters."
+  },
+  "paths": {
+    "staged_module_dir": "paper2/verification/quantum_bridge",
+    "fixture_path": "paper2/verification/quantum_bridge/spatial_canonical_reference.json"
+  },
+  "verify_source_pins": true,
+  "source_pins": {
+    "baseline_commit": "1148410aaef98ea527e32dec16d90b32e5d32529",
+    "fixture_sha256": "0571dc73742a8df834dde73b40499d3660f5ea4d4172f7eaafaa70e1cb26cc5d",
+    "repaired_controls_sha256": "9943fb034ad5e4e27fc30256e827ff12a24fc73a61d097d11555eeed2f21bcd0",
+    "frozen_modules_sha256": {
+      "paper2/verification/quantum_bridge/spatial_canonical_sources.py": "30de9d2cd3fb4ae6ec71d923f98bc03db62ab84184a4b354fdb8f50556594e3b",
+      "paper2/verification/quantum_bridge/reduced_gaunt_exact.py": "7eeac1165a7fccc10d17a5b414d0ca1e91ae2be14a106a731f713e857ec004b4",
+      "paper2/verification/quantum_bridge/reduced_gaunt_vertices.py": "cd768efe6797f9aed892a41700e50fc55ea048d46a9694be9a373741653d5758",
+      "paper2/verification/quantum_bridge/higher_local_geometry.py": "beb2b9a7c00f414d675719f690929a6364025e2ad201adf421aef7631c47075a",
+      "paper2/verification/quantum_bridge/spherical_york_reference.py": "366580b9321461ace0ce613f185e06b39ad615cd0698f544ca8cc745ed40b1eb",
+      "paper2/verification/quantum_bridge/run.py": "9a223b73cb1c4e7386f6a01117ababf3588adf9f36353269ec2eb68c815aa22a",
+      "paper2/verification/common_regulator_identities.py": "242aad82afe051b9eff1f84d0bfb91ad61fd4f69fa57f608196a3798cb19c1bd",
+      "paper2/verification/quantum_bridge/spherical_green_reference.py": "daecd88439af4a41734c968c77ab842f04a1bc58d07742cec7f29626b572fc2e",
+      "paper2/verification/quantum_bridge/solid_harmonic_reference.py": "756d1bfd162af2faed2fa71166e5e335f1fc8f06db645d1c3d4bfd51d9b04722",
+      "paper2/verification/quantum_bridge/kelvin_exterior_reference.py": "5d995c6bdcded5b0d5e1920427596a20cbc756068427c4184395261be8594175"
+    }
+  },
+  "scope": {
+    "establishes_only": "exact spatial canonical source/Gram preparation controls for pure_momentum_axis and monopole_mixed",
+    "unavailable_outputs": [
+      "g_York",
+      "g_total",
+      "kappa",
+      "Ec",
+      "gram_square_energy",
+      "u4",
+      "independent_H6",
+      "four_graviton_amplitude"
+    ],
+    "fixture_role": "held-out comparison target only; never used to construct basis, Q, S, or geometry"
+  }
+}

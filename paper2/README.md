@@ -51,6 +51,10 @@ The following entries describe successive research checkpoints. Their historical
 - [Analytic mixed-moment identities](reports/quantum-bridge/collected-exterior-mixed-moment-identities.md): reduces integer-power mixed Gaussian moments to two mixed masters and Gaussian tails, with exact cancellation criteria. This is a future reference representation; certified numerical evaluation and stability remain open, and the prepared Simpson method is unchanged.
 - [Axial four-point frequency factorization](reports/quantum-bridge/four-point-axial-frequency-factorization.md): derives the same target's higher-vertex frequency dependence from eight fifth-order and three sixth-order combined spatial quantities, retaining all momentum sectors and internal modes. The independent algebra reviews are clear; these are unevaluated functionals, not eleven oracle calls or a four-point result.
 
+- [Accepted exact canonical source/Gram controls](reports/quantum-bridge/canonical-source-gram-controls-pass-2026-11-29/README.md): the two declared physical directions and parity-preserving nonorthogonal shear passed all four groups, with 2,635 required check rows, 7,753 comparison cells, 30 preparation attempts and 42 expected rejections. This validates the ten-column source/Gram preparation under the declared local envelope; York pairings, physical E_c, u4, independent mixed H6 and the quantum four-point amplitude remain pending.
+
+- [Accepted exact canonical modal projection controls](reports/quantum-bridge/canonical-modal-controls-pass-2026-11-29/README.md): all 150 profiles, 60 angular norm comparisons, 50 covector shear profiles and 100 Gram-congruence entries passed for two declared directions and one nonorthogonal shear. Independent exact replay found no discrepancy and preserved all 56 zero profiles. Measured component/scalar harmonic bands are 5/4 for these inputs. York pairings, physical Ec, u4, independent mixed H6 and amplitudes remain pending.
+
 ## Reproduce all calculations and figures
 
 Install `numpy`, `scipy`, `sympy`, and `matplotlib`, then run from `paper2/`:

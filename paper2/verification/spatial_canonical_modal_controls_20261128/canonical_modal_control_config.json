@@ -1,0 +1,131 @@
+{
+  "schema": "spatial-canonical-modal-control-driver-config-v1",
+  "launch_authorization": {
+    "approved": true,
+    "authorized_by": "coordinator chat_5351fc4a-9bc3-4992-9e39-0a9505c63137 under user resumed original-goal sprint authorization",
+    "authorization_ref": "User: lets just run. I have 33% left and 2 resets.; CANON-MODAL-CONTROL1",
+    "authorized_utc": "2026-11-29T03:12:49.959689+00:00",
+    "expires_utc": "2026-11-29T03:42:49.959689+00:00",
+    "max_scientific_invocations": 1,
+    "experiment_id": "c05618c0-e8ba-4a48-8312-ddd302b13885",
+    "scope": "150-profile exact modal projection controls only; local CPU; 300s wall; sampled 2GiB child process-group RSS; no retries or downstream inverses/integrals",
+    "prepared_source_commit": "94c74b1e7b28655340d4e39f7b5f166b35793524",
+    "independent_review_message": "msg_1ef8efb1"
+  },
+  "purpose": "Smallest bounded local CPU modal-projection control run over the two accepted physical directions (pure_momentum_axis, monopole_mixed) plus the sheared monopole_mixed case (150 total profiles) with independent exact Cartesian reconstruction, monomial sphere-moment norm checks, and covector shear verification.",
+  "envelope": {
+    "target": "local_cpu",
+    "wall_seconds": 300,
+    "memory_bytes": 2147483648,
+    "sample_interval_seconds": 0.25,
+    "python_version": "3.12.11",
+    "python_flags": [
+      "-I",
+      "-B"
+    ],
+    "gpu_jobs": 0,
+    "remote_jobs": 0,
+    "rss_measurement": "sampled sum of child process-group RSS via ps; not a hard OS memory cap and cannot catch sub-interval transient spikes"
+  },
+  "directions": [
+    "pure_momentum_axis",
+    "monopole_mixed"
+  ],
+  "cases": [
+    "pure_momentum_axis",
+    "monopole_mixed",
+    "monopole_mixed_sheared"
+  ],
+  "shear": {
+    "source_direction": "monopole_mixed",
+    "orientation": "basis' = basis * M",
+    "formula": "e'_a = sum_b e_b M[b,a]",
+    "entries": {
+      "(0,1)": "1/2",
+      "(7,8)": "-1/3"
+    },
+    "physical_Q_S_unchanged": true
+  },
+  "geometry_request": {
+    "local_R_order": 0,
+    "density_order": 0,
+    "york_order": 1
+  },
+  "shared_budget": {
+    "max_exact_products": 250000000,
+    "max_stored_values": 10000000,
+    "max_fd_unknowns": 1,
+    "max_point_evaluations": 1,
+    "max_cartesian_calls": 1,
+    "max_projection_products": 1
+  },
+  "compiler_caps": {
+    "max_exact_operations": 50000000,
+    "max_stored_terms": 5000000,
+    "max_terms_per_poly": 100000,
+    "max_degree": 64,
+    "max_coefficient_bits": 16384
+  },
+  "modal_caps": {
+    "max_exact_operations": 50000000,
+    "max_stored_terms": 2500000,
+    "max_terms_per_poly": 100000,
+    "max_degree": 32,
+    "max_coefficient_bits": 16384,
+    "max_component_ell": 16,
+    "max_scalar_ell": 16
+  },
+  "control_caps": {
+    "max_verification_exact_operations": 50000000,
+    "max_verification_stored_terms": 2500000,
+    "max_verification_terms_per_poly": 100000,
+    "max_verification_degree": 32,
+    "max_verification_coefficient_bits": 16384,
+    "max_evidence_bytes": 67108864,
+    "max_progress_ledger_bytes": 16777216
+  },
+  "resource_disclosures": {
+    "cap_adequacy_measured": false,
+    "runtime_forecast_claimed": false,
+    "fischer_internal_bits_unchecked": true,
+    "fischer_failure_debit_policy": "conservative_declared_ceiling_reservation_not_observed_count_or_heap_bound",
+    "unmetered_helper_work": "five_polarizations, tensor_from_labels, and local_geometry(local_R_order=0, density_order=0, york_order=1) do not receive WorkBudget; their cost is bounded separately by fixed input dimensions/orders and the external wall/RSS envelope, not by exact_products/stored_values counters."
+  },
+  "paths": {
+    "recommended_driver_dir": "paper2/verification/spatial_canonical_modal_controls_20261128",
+    "staged_module_dir": "paper2/verification/quantum_bridge",
+    "staged_modal_module": "paper2/verification/quantum_bridge/spatial_canonical_modal.py",
+    "recommended_output_dir": "paper2/verification/spatial_canonical_modal_controls_20261128/output"
+  },
+  "verify_source_pins": true,
+  "source_pins": {
+    "frozen_scientific_commit": "564d8a5e9216a572c8296940407846f84acec07d",
+    "modal_module_sha256": "1f90823cb91860d06990637ae3d794e4e8f5ddd0db68e72d69dee39ebe42bc95",
+    "frozen_modules_sha256": {
+      "paper2/verification/quantum_bridge/spatial_canonical_sources.py": "30de9d2cd3fb4ae6ec71d923f98bc03db62ab84184a4b354fdb8f50556594e3b",
+      "paper2/verification/quantum_bridge/solid_harmonic_reference.py": "756d1bfd162af2faed2fa71166e5e335f1fc8f06db645d1c3d4bfd51d9b04722",
+      "paper2/verification/quantum_bridge/reduced_gaunt_exact.py": "7eeac1165a7fccc10d17a5b414d0ca1e91ae2be14a106a731f713e857ec004b4",
+      "paper2/verification/quantum_bridge/reduced_gaunt_vertices.py": "cd768efe6797f9aed892a41700e50fc55ea048d46a9694be9a373741653d5758",
+      "paper2/verification/quantum_bridge/higher_local_geometry.py": "beb2b9a7c00f414d675719f690929a6364025e2ad201adf421aef7631c47075a",
+      "paper2/verification/quantum_bridge/spherical_york_reference.py": "366580b9321461ace0ce613f185e06b39ad615cd0698f544ca8cc745ed40b1eb",
+      "paper2/verification/quantum_bridge/run.py": "9a223b73cb1c4e7386f6a01117ababf3588adf9f36353269ec2eb68c815aa22a",
+      "paper2/verification/common_regulator_identities.py": "242aad82afe051b9eff1f84d0bfb91ad61fd4f69fa57f608196a3798cb19c1bd",
+      "paper2/verification/quantum_bridge/spherical_green_reference.py": "daecd88439af4a41734c968c77ab842f04a1bc58d07742cec7f29626b572fc2e",
+      "paper2/verification/quantum_bridge/kelvin_exterior_reference.py": "5d995c6bdcded5b0d5e1920427596a20cbc756068427c4184395261be8594175"
+    }
+  },
+  "scope": {
+    "establishes_only": "exact spatial canonical modal projection and independent Cartesian reconstruction, monomial sphere-moment norm, and covector shear verification across pure_momentum_axis, monopole_mixed, and monopole_mixed_sheared (150 full profiles)",
+    "unavailable_outputs": [
+      "g_York",
+      "g_total",
+      "kappa",
+      "Ec",
+      "gram_square_energy",
+      "u4",
+      "independent_H6",
+      "four_graviton_amplitude"
+    ],
+    "archived_targets_used": false
+  }
+}

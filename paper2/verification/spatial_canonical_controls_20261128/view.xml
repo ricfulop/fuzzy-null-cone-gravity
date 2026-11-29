@@ -1,0 +1,7 @@
+<signal name="canonical_controls_passed" label="Spatial canonical source/Gram controls" labels='{"0":"failed or incomplete","1":"passed (source/Gram controls only)"}' better="higher" />
+<signal name="canonical_control_groups_completed" label="Completed control groups (interim)" digits="0" better="higher" />
+<signal name="canonical_control_directions_built" label="Directions prepared (interim)" digits="0" better="higher" />
+<view headline="canonical_controls_passed canonical_control_groups_completed">
+  <stats of="canonical_controls_passed canonical_control_groups_completed canonical_control_directions_built" />
+  <text>Exact spatial canonical source/Gram controls only (two archived directions, minimal first-order local_geometry, local CPU 300 s / 2 GiB sampled RSS). York pairings, physical Ec, u4, independent H6, and quantum amplitudes remain unavailable.</text>
+</view>

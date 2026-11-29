@@ -1,0 +1,69 @@
+{
+  "schema": "spatial-canonical-control-execution-v1",
+  "status": "in_progress",
+  "passed": false,
+  "launch_authorization": {
+    "approved": true,
+    "authorized_by": "coordinator under Ric explicit resumed-work instruction",
+    "authorization_ref": "User: lets just run. I have 33% left and 2 resets.; CANON-R2 controls GO and coordinator CANON-DRIVER2 lifecycle closure",
+    "authorized_utc": "2026-11-29T01:25:47.772841+00:00",
+    "expires_utc": "2026-11-29T03:25:47.772841+00:00",
+    "scope": "One tracked local CPU source/Gram control invocation; no remote or GPU job; existing caps unchanged"
+  },
+  "command": [
+    "/Users/ricfulop/Library/Caches/uv/builds-v0/.tmpTkXwMk/bin/python",
+    "-B",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/spatial_canonical_controls_20261128/canonical_control_driver.py",
+    "--config",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/spatial_canonical_controls_20261128/canonical_control_config.json",
+    "--fixture",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/quantum_bridge/spatial_canonical_reference.json",
+    "--module-dir",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/quantum_bridge",
+    "--output-dir",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/reports/spatial-canonical-controls-runtime"
+  ],
+  "envelope": {
+    "target": "local_cpu",
+    "wall_seconds": 300,
+    "memory_bytes": 2147483648,
+    "sample_interval_seconds": 0.25,
+    "gpu_jobs": 0,
+    "remote_jobs": 0,
+    "rss_measurement": "sampled sum of child process-group RSS via ps; not a hard OS memory cap and cannot catch sub-interval transient spikes"
+  },
+  "environment_overrides": {
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONOPTIMIZE": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "source_sha256_before": {
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/spatial_canonical_controls_20261128/canonical_control_config.json": "922a6dac3c9e73c182e96aaeae51ead05bbd893c27c819087a964582850f1a4f",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/quantum_bridge/spatial_canonical_reference.json": "0571dc73742a8df834dde73b40499d3660f5ea4d4172f7eaafaa70e1cb26cc5d",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/spatial_canonical_controls_20261128/canonical_control_driver.py": "d1795dd615332ec2782fe33b81cc3c23f80e9c9923a33f4ad264da468ca37375",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/spatial_canonical_controls_20261128/run_canonical_controls_bounded.py": "90776572c551e9db5798ed05c048f45ece6b44e81d5004343289c3ee89328700",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/quantum_bridge/spatial_canonical_sources.py": "30de9d2cd3fb4ae6ec71d923f98bc03db62ab84184a4b354fdb8f50556594e3b",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/quantum_bridge/spatial_canonical_controls.py": "9943fb034ad5e4e27fc30256e827ff12a24fc73a61d097d11555eeed2f21bcd0",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/quantum_bridge/reduced_gaunt_exact.py": "7eeac1165a7fccc10d17a5b414d0ca1e91ae2be14a106a731f713e857ec004b4",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/quantum_bridge/reduced_gaunt_vertices.py": "cd768efe6797f9aed892a41700e50fc55ea048d46a9694be9a373741653d5758",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/quantum_bridge/higher_local_geometry.py": "beb2b9a7c00f414d675719f690929a6364025e2ad201adf421aef7631c47075a",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/quantum_bridge/spherical_york_reference.py": "366580b9321461ace0ce613f185e06b39ad615cd0698f544ca8cc745ed40b1eb",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/quantum_bridge/run.py": "9a223b73cb1c4e7386f6a01117ababf3588adf9f36353269ec2eb68c815aa22a",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/quantum_bridge/spherical_green_reference.py": "daecd88439af4a41734c968c77ab842f04a1bc58d07742cec7f29626b572fc2e",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/quantum_bridge/solid_harmonic_reference.py": "756d1bfd162af2faed2fa71166e5e335f1fc8f06db645d1c3d4bfd51d9b04722",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/quantum_bridge/kelvin_exterior_reference.py": "5d995c6bdcded5b0d5e1920427596a20cbc756068427c4184395261be8594175",
+    "/Users/ricfulop/.local/share/openresearch/local-runs/402e85fa-02cf-4e0d-80b5-73ba53bc9a63/repo/paper2/verification/common_regulator_identities.py": "242aad82afe051b9eff1f84d0bfb91ad61fd4f69fa57f608196a3798cb19c1bd"
+  },
+  "source_sha256_after": {},
+  "derived_evidence_sha256": {},
+  "supervisor_python": "3.12.11 (main, Oct  7 2025, 15:53:48) [Clang 20.1.4 ]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "scientific_invocations": 0,
+  "gpu_jobs": 0,
+  "remote_jobs": 0,
+  "rss_sampling_limitation": "RSS is a periodic ps sum over child process-group members, not a hard OS memory limit; short transient spikes between samples are not guaranteed to be caught.",
+  "start_utc": "2026-11-29T01:29:10.597846+00:00"
+}
