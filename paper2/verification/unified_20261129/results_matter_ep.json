@@ -1,13 +1,13 @@
 {
   "meta": {
-    "total_wall_seconds": 5.208539724349976,
+    "total_wall_seconds": 3.4017810821533203,
     "timings_seconds": {
-      "compile_order5": 0.03338170051574707,
-      "part1_prop1_schur": 0.6594138145446777,
-      "part2_4pt_and_wards": 1.522568941116333,
-      "part3_soft_ep_and_cs": 2.414762020111084,
-      "part4_finite_n_regulators": 0.4984109401702881,
-      "part5_tampers": 0.07897281646728516
+      "compile_order5": 0.021641016006469727,
+      "part1_prop1_schur": 0.4175410270690918,
+      "part2_4pt_and_wards": 1.04404878616333,
+      "part3_soft_ep_and_cs": 1.5854201316833496,
+      "part4_finite_n_regulators": 0.27906107902526855,
+      "part5_tampers": 0.05335712432861328
     }
   },
   "part1_nonlinear_identity": {
@@ -895,17 +895,42 @@
       }
     },
     "kappa_eff_universality": {
+      "global_weinberg_sign": 1,
       "kappa_eff_phi_m0": 0.9999999999985628,
       "kappa_eff_phi_massive": 0.999999999999653,
       "kappa_eff_gamma": 0.9999999999992577,
       "kappa_eff_graviton": 0.999999999999272,
+      "fitted_estimates_real": {
+        "phi_m0_from_phig": 0.9999999999985628,
+        "gamma_from_phig": 0.9999999999992577,
+        "phi_massive_from_phimg": 0.999999999999653,
+        "gamma_from_phimg": 1.0000000000009874,
+        "phi_m0_from_phih": 0.9999999999985385,
+        "graviton_from_phih": 0.999999999999272,
+        "gamma_from_gh": 0.9999999999983896,
+        "graviton_from_gh": 0.9999999999993225
+      },
       "err_phi_m0": 1.7388350052006552e-12,
       "err_phi_massive": 4.959019309703609e-13,
+      "all_estimate_errs": {
+        "err_phi_m0_from_phig": 1.7388350052006552e-12,
+        "err_gamma_from_phig": 8.735675841484958e-13,
+        "err_phi_massive_from_phimg": 4.959019309703609e-13,
+        "err_gamma_from_phimg": 1.0254035633408223e-12,
+        "err_phi_m0_from_phih": 1.7512538699473759e-12,
+        "err_graviton_from_phih": 8.51842456764319e-13,
+        "err_gamma_from_gh": 1.6961498727075329e-12,
+        "err_graviton_from_gh": 1.0186428396081122e-12
+      },
+      "err_phi_m0_from_phig": 1.7388350052006552e-12,
       "err_gamma_from_phig": 8.735675841484958e-13,
+      "err_phi_massive_from_phimg": 4.959019309703609e-13,
       "err_gamma_from_phimg": 1.0254035633408223e-12,
+      "err_phi_m0_from_phih": 1.7512538699473759e-12,
       "err_graviton_from_phih": 8.51842456764319e-13,
+      "err_gamma_from_gh": 1.6961498727075329e-12,
       "err_graviton_from_gh": 1.0186428396081122e-12,
-      "max_species_ep_mismatch": 1.5983232180508668e-12
+      "max_species_ep_mismatch": 2.745556487690112e-12
     },
     "soft_gauge_invariance_momentum_cons": {
       "universal_residual": 2.220446049250313e-16,
@@ -1183,9 +1208,14 @@
           "hel_mix_phiphi_hphp": 8.151650011268921e-16,
           "hel_mix_gg_hphp": 4.80772719905756e-15,
           "hel_mix_hhhh_pppp": 4.1525325036358615e-14,
+          "bs_u1_longitudinal_gh_rel": 3.3176941625978074e-15,
+          "cov_bench_ward_diffeo_ph_rel": 7.648237395147292e-16,
+          "cov_bench_ward_diffeo_gh_rel": 9.682169387741641e-16,
+          "cov_bench_ward_u1_lorenz_gh_rel": 8.018112303642053e-16,
           "ward_diffeo_ph_rel": 7.648237395147292e-16,
           "ward_diffeo_gh_rel": 9.682169387741641e-16,
-          "ward_u1_lorenz_gh_rel": 8.018112303642053e-16
+          "ward_u1_lorenz_gh_rel": 8.018112303642053e-16,
+          "cov_ward_source": "CovariantBenchmarkEngine (moyal_theta-deformed de Donder / Feynman-Lorenz)"
         },
         "sym": {
           "err_phi4": 0.0,
@@ -1196,9 +1226,14 @@
           "hel_mix_phiphi_hphp": 8.151650011268921e-16,
           "hel_mix_gg_hphp": 4.80772719905756e-15,
           "hel_mix_hhhh_pppp": 4.1525325036358615e-14,
+          "bs_u1_longitudinal_gh_rel": 3.3176941625978074e-15,
+          "cov_bench_ward_diffeo_ph_rel": 7.648237395147292e-16,
+          "cov_bench_ward_diffeo_gh_rel": 9.682169387741641e-16,
+          "cov_bench_ward_u1_lorenz_gh_rel": 8.018112303642053e-16,
           "ward_diffeo_ph_rel": 7.648237395147292e-16,
           "ward_diffeo_gh_rel": 9.682169387741641e-16,
-          "ward_u1_lorenz_gh_rel": 8.018112303642053e-16
+          "ward_u1_lorenz_gh_rel": 8.018112303642053e-16,
+          "cov_ward_source": "CovariantBenchmarkEngine (moyal_theta-deformed de Donder / Feynman-Lorenz)"
         }
       },
       {
@@ -1212,9 +1247,14 @@
           "hel_mix_phiphi_hphp": 0.0002656240763382415,
           "hel_mix_gg_hphp": 0.002601297146551875,
           "hel_mix_hhhh_pppp": 0.01690662971448231,
+          "bs_u1_longitudinal_gh_rel": 0.00590144649133365,
+          "cov_bench_ward_diffeo_ph_rel": 0.00024452006385329117,
+          "cov_bench_ward_diffeo_gh_rel": 6.714849464538424e-05,
+          "cov_bench_ward_u1_lorenz_gh_rel": 0.00029386916516909074,
           "ward_diffeo_ph_rel": 0.00024452006385329117,
           "ward_diffeo_gh_rel": 6.714849464538424e-05,
-          "ward_u1_lorenz_gh_rel": 0.00029386916516909074
+          "ward_u1_lorenz_gh_rel": 0.00029386916516909074,
+          "cov_ward_source": "CovariantBenchmarkEngine (moyal_theta-deformed de Donder / Feynman-Lorenz)"
         },
         "sym": {
           "err_phi4": 8.132630857847051e-08,
@@ -1225,9 +1265,14 @@
           "hel_mix_phiphi_hphp": 6.202813441447519e-07,
           "hel_mix_gg_hphp": 1.1805412716360716e-07,
           "hel_mix_hhhh_pppp": 3.4291315682272554e-07,
+          "bs_u1_longitudinal_gh_rel": 1.5755974857302867e-07,
+          "cov_bench_ward_diffeo_ph_rel": 3.974630702245396e-08,
+          "cov_bench_ward_diffeo_gh_rel": 5.46652149118382e-08,
+          "cov_bench_ward_u1_lorenz_gh_rel": 4.317954309262569e-08,
           "ward_diffeo_ph_rel": 3.974630702245396e-08,
           "ward_diffeo_gh_rel": 5.46652149118382e-08,
-          "ward_u1_lorenz_gh_rel": 4.317954309262569e-08
+          "ward_u1_lorenz_gh_rel": 4.317954309262569e-08,
+          "cov_ward_source": "CovariantBenchmarkEngine (moyal_theta-deformed de Donder / Feynman-Lorenz)"
         }
       },
       {
@@ -1241,9 +1286,14 @@
           "hel_mix_phiphi_hphp": 0.0026211656658341833,
           "hel_mix_gg_hphp": 0.02599115020832948,
           "hel_mix_hhhh_pppp": 0.16915716821048904,
+          "bs_u1_longitudinal_gh_rel": 0.05898214894715392,
+          "cov_bench_ward_diffeo_ph_rel": 0.0024503484267991596,
+          "cov_bench_ward_diffeo_gh_rel": 0.0006783290110730401,
+          "cov_bench_ward_u1_lorenz_gh_rel": 0.002938690604832769,
           "ward_diffeo_ph_rel": 0.0024503484267991596,
           "ward_diffeo_gh_rel": 0.0006783290110730401,
-          "ward_u1_lorenz_gh_rel": 0.002938690604832769
+          "ward_u1_lorenz_gh_rel": 0.002938690604832769,
+          "cov_ward_source": "CovariantBenchmarkEngine (moyal_theta-deformed de Donder / Feynman-Lorenz)"
         },
         "sym": {
           "err_phi4": 8.132607614426837e-06,
@@ -1254,9 +1304,14 @@
           "hel_mix_phiphi_hphp": 6.20279574858331e-05,
           "hel_mix_gg_hphp": 1.1805379253514332e-05,
           "hel_mix_hhhh_pppp": 3.429122199863231e-05,
+          "bs_u1_longitudinal_gh_rel": 1.5755929952430255e-05,
+          "cov_bench_ward_diffeo_ph_rel": 3.9746287707312164e-06,
+          "cov_bench_ward_diffeo_gh_rel": 5.4665200817511086e-06,
+          "cov_bench_ward_u1_lorenz_gh_rel": 4.317951235434484e-06,
           "ward_diffeo_ph_rel": 3.9746287707312164e-06,
           "ward_diffeo_gh_rel": 5.4665200817511086e-06,
-          "ward_u1_lorenz_gh_rel": 4.317951235434484e-06
+          "ward_u1_lorenz_gh_rel": 4.317951235434484e-06,
+          "cov_ward_source": "CovariantBenchmarkEngine (moyal_theta-deformed de Donder / Feynman-Lorenz)"
         }
       },
       {
@@ -1270,9 +1325,14 @@
           "hel_mix_phiphi_hphp": 0.012370292694697034,
           "hel_mix_gg_hphp": 0.12945625314363857,
           "hel_mix_hhhh_pppp": 0.8477097016307973,
+          "bs_u1_longitudinal_gh_rel": 0.2941600262387823,
+          "cov_bench_ward_diffeo_ph_rel": 0.012366084299530327,
+          "cov_bench_ward_diffeo_gh_rel": 0.0035543892953942406,
+          "cov_bench_ward_u1_lorenz_gh_rel": 0.014693326133153035,
           "ward_diffeo_ph_rel": 0.012366084299530327,
           "ward_diffeo_gh_rel": 0.0035543892953942406,
-          "ward_u1_lorenz_gh_rel": 0.014693326133153035
+          "ward_u1_lorenz_gh_rel": 0.014693326133153035,
+          "cov_ward_source": "CovariantBenchmarkEngine (moyal_theta-deformed de Donder / Feynman-Lorenz)"
         },
         "sym": {
           "err_phi4": 0.000203301144244957,
@@ -1283,9 +1343,14 @@
           "hel_mix_phiphi_hphp": 0.0015505918064589825,
           "hel_mix_gg_hphp": 0.0002951140919097512,
           "hel_mix_hhhh_pppp": 0.00085722132468864,
+          "bs_u1_longitudinal_gh_rel": 0.00039387103622265244,
+          "cov_bench_ward_diffeo_ph_rel": 9.936457250307833e-05,
+          "cov_bench_ward_diffeo_gh_rel": 0.00013666219058518027,
+          "cov_bench_ward_u1_lorenz_gh_rel": 0.00010794691642755076,
           "ward_diffeo_ph_rel": 9.936457250307833e-05,
           "ward_diffeo_gh_rel": 0.00013666219058518027,
-          "ward_u1_lorenz_gh_rel": 0.00010794691642755076
+          "ward_u1_lorenz_gh_rel": 0.00010794691642755076,
+          "cov_ward_source": "CovariantBenchmarkEngine (moyal_theta-deformed de Donder / Feynman-Lorenz)"
         }
       },
       {
@@ -1299,9 +1364,14 @@
           "hel_mix_phiphi_hphp": 0.023135749059542656,
           "hel_mix_gg_hphp": 0.2575971372935008,
           "hel_mix_hhhh_pppp": 1.6997893613717325,
+          "bs_u1_longitudinal_gh_rel": 0.5862941426819744,
+          "cov_bench_ward_diffeo_ph_rel": 0.025017638678544365,
+          "cov_bench_ward_diffeo_gh_rel": 0.007558987019733246,
+          "cov_bench_ward_u1_lorenz_gh_rel": 0.029385859205980507,
           "ward_diffeo_ph_rel": 0.025017638678544365,
           "ward_diffeo_gh_rel": 0.007558987019733246,
-          "ward_u1_lorenz_gh_rel": 0.029385859205980507
+          "ward_u1_lorenz_gh_rel": 0.029385859205980507,
+          "cov_ward_source": "CovariantBenchmarkEngine (moyal_theta-deformed de Donder / Feynman-Lorenz)"
         },
         "sym": {
           "err_phi4": 0.0008130290205997817,
@@ -1312,9 +1382,14 @@
           "hel_mix_phiphi_hphp": 0.006201028245279177,
           "hel_mix_gg_hphp": 0.0011802015281410058,
           "hel_mix_hhhh_pppp": 0.003428145063650284,
+          "bs_u1_longitudinal_gh_rel": 0.001575144025935188,
+          "cov_bench_ward_diffeo_ph_rel": 0.00039744396081907587,
+          "cov_bench_ward_diffeo_gh_rel": 0.0005466386257428275,
+          "cov_bench_ward_u1_lorenz_gh_rel": 0.0004317643606365708,
           "ward_diffeo_ph_rel": 0.00039744396081907587,
           "ward_diffeo_gh_rel": 0.0005466386257428275,
-          "ward_u1_lorenz_gh_rel": 0.0004317643606365708
+          "ward_u1_lorenz_gh_rel": 0.0004317643606365708,
+          "cov_ward_source": "CovariantBenchmarkEngine (moyal_theta-deformed de Donder / Feynman-Lorenz)"
         }
       }
     ],
@@ -1584,7 +1659,16 @@
         "ward_u1_lorenz_gh_rel": 1.0
       }
     ],
-    "route_c_weinberg_ep_err_j0p45N": 2.629889096720858e-12
+    "route_c_weinberg_ep_err_j0p45N": 2.629889096720858e-12,
+    "route_c_weinberg_ep_truncated_channels_j0p45N": {
+      "m4": 0,
+      "m5_by_omega": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
   },
   "part5_adversarial_tampers": {
     "tamper_a_kappa_scalar_1p05": {
@@ -1612,7 +1696,8 @@
     "tamper_d_drop_maxwell_gauss_Au": {
       "gggg_rel_err": 1.109614162398542,
       "gammah_rel_err": 25.843672927142297,
-      "u1_qref_shift_rel_err": 0.38919787048207116,
+      "ctrl_11field_u1_qref_shift": 5.4584361288422305e-14,
+      "u1_qref_shift_rel_err": 1.5614941936386846,
       "detected": true
     },
     "tamper_e_onesided_moyal_fixed_pperp": {

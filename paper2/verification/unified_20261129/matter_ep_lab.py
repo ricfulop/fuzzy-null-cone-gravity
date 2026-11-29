@@ -799,10 +799,10 @@ def minkowski_vec_to_bs_cov(v_cart_contra: np.ndarray, F0: float = 0.0) -> np.nd
 
 def spinor_helicity(p_cart: np.ndarray):
     E, px, py, pz = p_cart
-    p00 = E + pz
-    p01 = px - 1j * py
-    p10 = px + 1j * py
-    p11 = E - pz
+    p00 = complex(E + pz)
+    p01 = complex(px - 1j * py)
+    p10 = complex(px + 1j * py)
+    p11 = complex(E - pz)
     if abs(p00) >= abs(p11):
         s = np.sqrt(p00)
         lam = np.array([s, p10 / s], dtype=complex)
@@ -1963,12 +1963,21 @@ def run_prop1_schur_checks(comp_lf: CoupledBondiSachsCompiler, comp_bs: CoupledB
 # =============================================================================
 # 9. Part 2: Exact Tree-Level 4-Point Matter-Gravity Amplitudes & Dual Wards
 # =============================================================================
-def build_kinematic_grid_K(n_pts: int = 12, seed: int = 2026, min_kv: float = 0.20) -> list[dict]:
+def build_kinematic_grid_K(
+    n_pts: int = 12, seed: int = 2026, min_kv: float = 0.20, max_attempts: int = 10000
+) -> list[dict]:
     """Documented compact nonexceptional 12-point kinematic grid K bounded away from
     the Bondi-Sachs axial hyperplane k_v = 0 (min |k_v| >= min_kv on all legs & channels)."""
     rng = np.random.default_rng(seed)
     grid = []
+    attempts = 0
     while len(grid) < n_pts:
+        if attempts >= max_attempts:
+            raise RuntimeError(
+                f"Failed to sample {n_pts} nonexceptional grid points with min_kv={min_kv} "
+                f"within max_attempts={max_attempts} (got {len(grid)})."
+            )
+        attempts += 1
         E = float(rng.uniform(1.1, 2.4))
         th = float(rng.uniform(0.45, math.pi - 0.45))
         ph = float(rng.uniform(0.0, 2.0 * math.pi))
@@ -2420,6 +2429,16 @@ def run_soft_ep_suite(comp_lf: CoupledBondiSachsCompiler) -> dict:
         ("hhhh_mhv", ["h", "h", "h", "h"], [-2, -2, +2, +2], (0.0,) * 4, 0.0),
     ]
 
+    # Establish ONE globally fixed Weinberg amplitude sign from the phi^4 (m=0, h=+2) control
+    p4_ctrl = make_4pt_kinematics(E_cm, th, ph, (0.0,) * 4, rot)
+    m4_ctrl = compute_tree_amplitude_bs(comp_lf, p4_ctrl, ["phi"] * 4, [0] * 4)["amp"]
+    eps_ctrl = spin1_polarization_4vec(n_soft_4, +2)
+    S0_ctrl = weinberg_soft_factor(p4_ctrl, n_soft_4, eps_ctrl)
+    p5_ctrl = make_5pt_soft_kinematics(E_cm, th, ph, (0.0,) * 4, n_soft_dir, omegas_rich[-1], rot)
+    m5_ctrl = compute_tree_amplitude_bs(comp_lf, p5_ctrl, ["phi"] * 4 + ["h"], [0] * 4 + [+2])["amp"]
+    ctrl_ratio = (omegas_rich[-1] * m5_ctrl) / (S0_ctrl * m4_ctrl)
+    global_weinberg_sign = +1 if abs(ctrl_ratio - 1.0) <= abs(ctrl_ratio + 1.0) else -1
+
     soft_process_results = {}
     for proc_name, specs4, hels4, masses4, mv in processes:
         p4_base = make_4pt_kinematics(E_cm, th, ph, masses4, rot)
@@ -2435,15 +2454,12 @@ def run_soft_ep_suite(comp_lf: CoupledBondiSachsCompiler) -> dict:
             for w in omegas_scan:
                 p5 = make_5pt_soft_kinematics(E_cm, th, ph, masses4, n_soft_dir, w, rot)
                 m5 = compute_tree_amplitude_bs(comp_lf, p5, [*specs4, "h"], [*hels4, h_soft], m_scalar=mv)["amp"]
-                ratio = (w * m5) / (S0 * m4)
-                # Note overall sign convention between M5 and S0*M4 is fixed globally (+/-1): check exact complex!
-                err_p = abs(ratio - 1.0)
-                err_m = abs(ratio + 1.0)
+                ratio = global_weinberg_sign * (w * m5) / (S0 * m4)
                 scan_rows.append({
                     "omega_s": w,
                     "ratio_abs": float(abs(ratio)),
-                    "rel_err": float(min(err_p, err_m)),
-                    "sign": +1 if err_p <= err_m else -1,
+                    "rel_err": float(abs(ratio - 1.0)),
+                    "sign": int(global_weinberg_sign),
                 })
 
             # 3-point Richardson extrapolation to omega_s -> 0
@@ -2451,11 +2467,8 @@ def run_soft_ep_suite(comp_lf: CoupledBondiSachsCompiler) -> dict:
             for w in omegas_rich:
                 p5 = make_5pt_soft_kinematics(E_cm, th, ph, masses4, n_soft_dir, w, rot)
                 m5 = compute_tree_amplitude_bs(comp_lf, p5, [*specs4, "h"], [*hels4, h_soft], m_scalar=mv)["amp"]
-                rich_vals.append((w * m5) / (S0 * m4))
-            lim_ratio = richardson_limit_omega0(omegas_rich, rich_vals)
-            # Align global convention sign
-            sign_ref = +1 if abs(lim_ratio - 1.0) <= abs(lim_ratio + 1.0) else -1
-            lim_signed = sign_ref * lim_ratio
+                rich_vals.append(global_weinberg_sign * (w * m5) / (S0 * m4))
+            lim_signed = richardson_limit_omega0(omegas_rich, rich_vals)
             rich_err = float(abs(lim_signed - 1.0))
             assert rich_err < 1e-11, f"Weinberg soft limit failed for {proc_name} h={h_soft}: {rich_err}"
 
@@ -2493,11 +2506,8 @@ def run_soft_ep_suite(comp_lf: CoupledBondiSachsCompiler) -> dict:
             for w in omegas_rich:
                 p5 = make_5pt_soft_kinematics(E_cm, th, ph, masses4, d_dir, w, rot)
                 m5 = compute_tree_amplitude_bs(comp_lf, p5, [*specs4, "h"], [*hels4, +2], m_scalar=mv)["amp"]
-                rich_vals.append((w * m5) / m4)
+                rich_vals.append(global_weinberg_sign * (w * m5) / m4)
             lim_S = richardson_limit_omega0(omegas_rich, rich_vals)
-            # Global sign alignment against S_A + S_B
-            if abs(lim_S + (S_A + S_B)) < abs(lim_S - (S_A + S_B)):
-                lim_S = -lim_S
             A_mat[row_i, 0] = S_A
             A_mat[row_i, 1] = S_B
             b_vec[row_i] = lim_S
@@ -2509,26 +2519,45 @@ def run_soft_ep_suite(comp_lf: CoupledBondiSachsCompiler) -> dict:
     k_phi0_c, k_h_c = fit_two_species_kappas(["phi", "phi", "h", "h"], [0, 0, -2, +2], (0,) * 4, 0.0)
     k_gam_d, k_h_d = fit_two_species_kappas(["gamma", "gamma", "h", "h"], [-1, +1, -2, +2], (0,) * 4, 0.0)
 
+    all_kappas = [k_phi0_a, k_gam_a, k_phim_b, k_gam_b, k_phi0_c, k_h_c, k_gam_d, k_h_d]
+    all_kappa_errs = {
+        "err_phi_m0_from_phig": float(abs(k_phi0_a - 1.0)),
+        "err_gamma_from_phig": float(abs(k_gam_a - 1.0)),
+        "err_phi_massive_from_phimg": float(abs(k_phim_b - 1.0)),
+        "err_gamma_from_phimg": float(abs(k_gam_b - 1.0)),
+        "err_phi_m0_from_phih": float(abs(k_phi0_c - 1.0)),
+        "err_graviton_from_phih": float(abs(k_h_c - 1.0)),
+        "err_gamma_from_gh": float(abs(k_gam_d - 1.0)),
+        "err_graviton_from_gh": float(abs(k_h_d - 1.0)),
+    }
+    for k_lbl, k_err in all_kappa_errs.items():
+        assert k_err < 1e-11, f"Coupling estimate {k_lbl} deviates from 1: err={k_err}"
+
+    max_pair_mismatch = float(
+        max(abs(all_kappas[i] - all_kappas[j]) for i in range(len(all_kappas)) for j in range(i + 1, len(all_kappas)))
+    )
+
     kappa_eff_summary = {
+        "global_weinberg_sign": int(global_weinberg_sign),
         "kappa_eff_phi_m0": float(np.real(k_phi0_a)),
         "kappa_eff_phi_massive": float(np.real(k_phim_b)),
         "kappa_eff_gamma": float(np.real(k_gam_a)),
         "kappa_eff_graviton": float(np.real(k_h_c)),
+        "fitted_estimates_real": {
+            "phi_m0_from_phig": float(np.real(k_phi0_a)),
+            "gamma_from_phig": float(np.real(k_gam_a)),
+            "phi_massive_from_phimg": float(np.real(k_phim_b)),
+            "gamma_from_phimg": float(np.real(k_gam_b)),
+            "phi_m0_from_phih": float(np.real(k_phi0_c)),
+            "graviton_from_phih": float(np.real(k_h_c)),
+            "gamma_from_gh": float(np.real(k_gam_d)),
+            "graviton_from_gh": float(np.real(k_h_d)),
+        },
         "err_phi_m0": float(abs(k_phi0_a - 1.0)),
         "err_phi_massive": float(abs(k_phim_b - 1.0)),
-        "err_gamma_from_phig": float(abs(k_gam_a - 1.0)),
-        "err_gamma_from_phimg": float(abs(k_gam_b - 1.0)),
-        "err_graviton_from_phih": float(abs(k_h_c - 1.0)),
-        "err_graviton_from_gh": float(abs(k_h_d - 1.0)),
-        "max_species_ep_mismatch": float(
-            max(
-                abs(k_phi0_a - k_phim_b),
-                abs(k_phi0_a - k_gam_a),
-                abs(k_phi0_a - k_h_c),
-                abs(k_gam_a - k_h_d),
-                abs(k_phi0_c - k_h_c),
-            )
-        ),
+        "all_estimate_errs": all_kappa_errs,
+        **all_kappa_errs,
+        "max_species_ep_mismatch": max_pair_mismatch,
     }
     assert kappa_eff_summary["max_species_ep_mismatch"] < 1e-11
 
@@ -2675,74 +2704,78 @@ def _fact(n: int) -> int:
 
 
 def exact_wigner_3j(j1: int, j2: int, j3: int, m1: int, m2: int, m3: int) -> float:
-    from decimal import Decimal, getcontext
-    getcontext().prec = 130
+    from decimal import Decimal, localcontext
+
     if m1 + m2 + m3 != 0 or not (abs(j1 - j2) <= j3 <= j1 + j2):
         return 0.0
     if abs(m1) > j1 or abs(m2) > j2 or abs(m3) > j3:
         return 0.0
-    num_sq = (
-        _fact(j1 + j2 - j3) * _fact(j1 - j2 + j3) * _fact(-j1 + j2 + j3)
-        * _fact(j1 + m1) * _fact(j1 - m1) * _fact(j2 + m2) * _fact(j2 - m2)
-        * _fact(j3 + m3) * _fact(j3 - m3)
-    )
-    den_sq = _fact(j1 + j2 + j3 + 1)
-    t_min = max(0, j2 - j3 - m1, j1 - j3 + m2)
-    t_max = min(j1 + j2 - j3, j1 - m1, j2 + m2)
-    if t_min > t_max:
-        return 0.0
-    s_sum = Decimal(0)
-    for t in range(t_min, t_max + 1):
-        d = (
-            _fact(t) * _fact(t + j3 - j2 + m1) * _fact(t + j3 - j1 - m2)
-            * _fact(j1 + j2 - j3 - t) * _fact(j1 - m1 - t) * _fact(j2 + m2 - t)
+    with localcontext() as ctx:
+        ctx.prec = 130
+        num_sq = (
+            _fact(j1 + j2 - j3) * _fact(j1 - j2 + j3) * _fact(-j1 + j2 + j3)
+            * _fact(j1 + m1) * _fact(j1 - m1) * _fact(j2 + m2) * _fact(j2 - m2)
+            * _fact(j3 + m3) * _fact(j3 - m3)
         )
-        term = Decimal(1) / Decimal(d)
-        s_sum = (s_sum - term) if (t & 1) else (s_sum + term)
-    pref = (Decimal(num_sq) / Decimal(den_sq)).sqrt()
-    sign = -1 if ((j1 - j2 - m3) & 1) else 1
-    return float(Decimal(sign) * pref * s_sum)
+        den_sq = _fact(j1 + j2 + j3 + 1)
+        t_min = max(0, j2 - j3 - m1, j1 - j3 + m2)
+        t_max = min(j1 + j2 - j3, j1 - m1, j2 + m2)
+        if t_min > t_max:
+            return 0.0
+        s_sum = Decimal(0)
+        for t in range(t_min, t_max + 1):
+            d = (
+                _fact(t) * _fact(t + j3 - j2 + m1) * _fact(t + j3 - j1 - m2)
+                * _fact(j1 + j2 - j3 - t) * _fact(j1 - m1 - t) * _fact(j2 + m2 - t)
+            )
+            term = Decimal(1) / Decimal(d)
+            s_sum = (s_sum - term) if (t & 1) else (s_sum + term)
+        pref = (Decimal(num_sq) / Decimal(den_sq)).sqrt()
+        sign = -1 if ((j1 - j2 - m3) & 1) else 1
+        return float(Decimal(sign) * pref * s_sum)
 
 
 def exact_wigner_6j(two_j1: int, two_j2: int, two_j3: int, two_l1: int, two_l2: int, two_l3: int) -> float:
-    from decimal import Decimal, getcontext
-    getcontext().prec = 140
+    from decimal import Decimal, localcontext
 
-    def tri_sq(ta, tb, tc):
-        if (ta + tb + tc) & 1:
-            return None
-        s = (ta + tb + tc) // 2
-        a, b, c = s - tc, s - tb, s - ta
-        if a < 0 or b < 0 or c < 0:
-            return None
-        return Decimal(_fact(a) * _fact(b) * _fact(c)) / Decimal(_fact(s + 1))
+    with localcontext() as ctx:
+        ctx.prec = 140
 
-    t1 = tri_sq(two_j1, two_j2, two_j3)
-    t2 = tri_sq(two_j1, two_l2, two_l3)
-    t3 = tri_sq(two_l1, two_j2, two_l3)
-    t4 = tri_sq(two_l1, two_l2, two_j3)
-    if t1 is None or t2 is None or t3 is None or t4 is None:
-        return 0.0
-    pref = (t1 * t2 * t3 * t4).sqrt()
-    s1 = (two_j1 + two_j2 + two_j3) // 2
-    s2 = (two_j1 + two_l2 + two_l3) // 2
-    s3 = (two_l1 + two_j2 + two_l3) // 2
-    s4 = (two_l1 + two_l2 + two_j3) // 2
-    p1 = (two_j1 + two_j2 + two_l1 + two_l2) // 2
-    p2 = (two_j2 + two_j3 + two_l2 + two_l3) // 2
-    p3 = (two_j3 + two_j1 + two_l3 + two_l1) // 2
-    k_min, k_max = max(s1, s2, s3, s4), min(p1, p2, p3)
-    if k_min > k_max:
-        return 0.0
-    acc = Decimal(0)
-    for k in range(k_min, k_max + 1):
-        den = Decimal(
-            _fact(k - s1) * _fact(k - s2) * _fact(k - s3) * _fact(k - s4)
-            * _fact(p1 - k) * _fact(p2 - k) * _fact(p3 - k)
-        )
-        term = Decimal(_fact(k + 1)) / den
-        acc = (acc - term) if (k & 1) else (acc + term)
-    return float(pref * acc)
+        def tri_sq(ta, tb, tc):
+            if (ta + tb + tc) & 1:
+                return None
+            s = (ta + tb + tc) // 2
+            a, b, c = s - tc, s - tb, s - ta
+            if a < 0 or b < 0 or c < 0:
+                return None
+            return Decimal(_fact(a) * _fact(b) * _fact(c)) / Decimal(_fact(s + 1))
+
+        t1 = tri_sq(two_j1, two_j2, two_j3)
+        t2 = tri_sq(two_j1, two_l2, two_l3)
+        t3 = tri_sq(two_l1, two_j2, two_l3)
+        t4 = tri_sq(two_l1, two_l2, two_j3)
+        if t1 is None or t2 is None or t3 is None or t4 is None:
+            return 0.0
+        pref = (t1 * t2 * t3 * t4).sqrt()
+        s1 = (two_j1 + two_j2 + two_j3) // 2
+        s2 = (two_j1 + two_l2 + two_l3) // 2
+        s3 = (two_l1 + two_j2 + two_l3) // 2
+        s4 = (two_l1 + two_l2 + two_j3) // 2
+        p1 = (two_j1 + two_j2 + two_l1 + two_l2) // 2
+        p2 = (two_j2 + two_j3 + two_l2 + two_l3) // 2
+        p3 = (two_j3 + two_j1 + two_l3 + two_l1) // 2
+        k_min, k_max = max(s1, s2, s3, s4), min(p1, p2, p3)
+        if k_min > k_max:
+            return 0.0
+        acc = Decimal(0)
+        for k in range(k_min, k_max + 1):
+            den = Decimal(
+                _fact(k - s1) * _fact(k - s2) * _fact(k - s3) * _fact(k - s4)
+                * _fact(p1 - k) * _fact(p2 - k) * _fact(p3 - k)
+            )
+            term = Decimal(_fact(k + 1)) / den
+            acc = (acc - term) if (k & 1) else (acc + term)
+        return float(pref * acc)
 
 
 def fuzzy_spin_vertex_ratio(N: int, j1: int, j2: int, j3: int, spin_w: int) -> dict:
@@ -2895,7 +2928,18 @@ def run_finite_n_regulator_suite(comp_lf: CoupledBondiSachsCompiler) -> dict:
             ratio_nc = abs(a_gh) / abs(a_ph)
             ep_ratio_shift = abs(ratio_nc / ratio_cont - 1.0)
 
-            # Covariant diffeo Ward & U(1) Lorenz Ward breaking under Moyal
+            # Direct Bondi-Sachs longitudinal A_mu = k_mu U(1) Ward test under Moyal phase_fn
+            k0_m_bs = minkowski_to_bs(p4_m[0], F0=0)
+            e_m_long_11 = np.zeros(11, dtype=complex)
+            e_m_long_11[3], e_m_long_11[4] = k0_m_bs[2], k0_m_bs[3]
+            e_m_long_11[9], e_m_long_11[10] = k0_m_bs[0], k0_m_bs[1]
+            bs_w_u1_gh = compute_tree_amplitude_bs(
+                comp_lf, p4_m, ["gamma", "gamma", "h", "h"], [-1, +1, -2, +2],
+                phase_fn_3=p3_fn, phase_fn_4=p4_fn,
+                override_ext_vec={0: e_m_long_11}, include_Av=True,
+            )["amp"]
+
+            # Covariant benchmark diffeo Ward & U(1) Lorenz Ward under Moyal
             w_dif_ph = CovariantBenchmarkEngine.amp_phi_phi_h_h(
                 p4_m[0], p4_m[1], p4_m[2], h3_m, p4_m[3], h4_pg_m,
                 moyal_theta=th_nc, moyal_onesided=(mode == "onesided"),
@@ -2918,9 +2962,14 @@ def run_finite_n_regulator_suite(comp_lf: CoupledBondiSachsCompiler) -> dict:
                 "hel_mix_phiphi_hphp": float(f_ph_pp),
                 "hel_mix_gg_hphp": float(f_gh_pp),
                 "hel_mix_hhhh_pppp": float(f_hh_pp),
+                "bs_u1_longitudinal_gh_rel": float(abs(bs_w_u1_gh) / max(abs(r_gh_ref["amp"]), 1.0)),
+                "cov_bench_ward_diffeo_ph_rel": float(abs(w_dif_ph["total"]) / max(abs(w_dif_ph["contact"]), 1.0)),
+                "cov_bench_ward_diffeo_gh_rel": float(abs(w_dif_gh["total"]) / max(abs(w_dif_gh["contact"]), 1.0)),
+                "cov_bench_ward_u1_lorenz_gh_rel": float(abs(w_u1_gh["total"]) / max(abs(w_u1_gh["contact"]), 1.0)),
                 "ward_diffeo_ph_rel": float(abs(w_dif_ph["total"]) / max(abs(w_dif_ph["contact"]), 1.0)),
                 "ward_diffeo_gh_rel": float(abs(w_dif_gh["total"]) / max(abs(w_dif_gh["contact"]), 1.0)),
                 "ward_u1_lorenz_gh_rel": float(abs(w_u1_gh["total"]) / max(abs(w_u1_gh["contact"]), 1.0)),
+                "cov_ward_source": "CovariantBenchmarkEngine (moyal_theta-deformed de Donder / Feynman-Lorenz)",
             }
         moyal_scan.append(row)
 
@@ -3101,21 +3150,24 @@ def run_finite_n_regulator_suite(comp_lf: CoupledBondiSachsCompiler) -> dict:
     n4_ep = np.array([1.0, *(rot3((0.33, -0.58, 0.47)) @ n_dir_ep)], dtype=complex)
     eps_ep = spin1_polarization_4vec(n4_ep, +2)
     S0_ep = weinberg_soft_factor(p4_ep_rc, n4_ep, eps_ep)
-    m4_ep_rc = compute_tree_amplitude_bs(
+    m4_ep_res = compute_tree_amplitude_bs(
         comp_lf, p4_ep_rc, ["phi", "phi", "gamma", "gamma"], [0, 0, -1, +1],
         m_scalar=0.65, route_c_kperp_cut=k_cut_ep,
-    )["amp"]
+    )
+    m4_ep_rc = m4_ep_res["amp"]
     rich_ep_rc = []
+    rc_ep_trunc_counts = {"m4": int(m4_ep_res["truncated_channels"]), "m5_by_omega": []}
     rc_omegas = [4e-3, 2e-3, 1e-3, 5e-4]
     for w in rc_omegas:
         p5_ep = make_5pt_soft_kinematics(1.5, 1.1, 0.4, (0.65, 0.65, 0.0, 0.0), n_dir_ep, w, (0.33, -0.58, 0.47))
-        m5_ep = compute_tree_amplitude_bs(
+        m5_ep_res = compute_tree_amplitude_bs(
             comp_lf, p5_ep, ["phi", "phi", "gamma", "gamma", "h"], [0, 0, -1, +1, +2],
             m_scalar=0.65, route_c_kperp_cut=k_cut_ep,
-        )["amp"]
-        rich_ep_rc.append((w * m5_ep) / (S0_ep * m4_ep_rc))
+        )
+        rc_ep_trunc_counts["m5_by_omega"].append(int(m5_ep_res["truncated_channels"]))
+        rich_ep_rc.append((w * m5_ep_res["amp"]) / (S0_ep * m4_ep_rc))
     lim_ep_rc = richardson_limit_omega0(rc_omegas, rich_ep_rc)
-    route_c_weinberg_ep_err = float(min(abs(lim_ep_rc - 1.0), abs(lim_ep_rc + 1.0)))
+    route_c_weinberg_ep_err = float(abs(lim_ep_rc - 1.0))
 
     # Assert strict preservation for ALL j < N/2 and sharp breakdown for j >= N/2!
     for row in route_c_scattering_scan:
@@ -3125,6 +3177,7 @@ def run_finite_n_regulator_suite(comp_lf: CoupledBondiSachsCompiler) -> dict:
         else:
             assert row["err_gammah"] > 0.1 or row["ward_diffeo_gh_rel"] > 0.1 or row["ward_u1_lorenz_gh_rel"] > 0.1
     assert route_c_weinberg_ep_err < 1e-11
+    assert rc_ep_trunc_counts["m4"] == 0 and all(tc == 0 for tc in rc_ep_trunc_counts["m5_by_omega"])
 
     return {
         "fuzzy_wigner6j_fixed_j2_species": fixed_j_species,
@@ -3135,6 +3188,7 @@ def run_finite_n_regulator_suite(comp_lf: CoupledBondiSachsCompiler) -> dict:
         "route_c_s2_at_planck_j_half_N": at_planck,
         "route_c_scattering_and_ward_scan": route_c_scattering_scan,
         "route_c_weinberg_ep_err_j0p45N": route_c_weinberg_ep_err,
+        "route_c_weinberg_ep_truncated_channels_j0p45N": rc_ep_trunc_counts,
     }
 
 
@@ -3244,16 +3298,45 @@ def run_tamper_suite(comp_lf: CoupledBondiSachsCompiler) -> dict:
     a_gh_td = compute_tree_amplitude_bs(comp_lf, p4_0, ["gamma", "gamma", "h", "h"], [-1, +1, -2, +2], drop_maxwell_gauss=True)["amp"]
     err_td_gg = float(abs(a_gg_td - r_gg_ref["amp"]) / abs(r_gg_ref["amp"]))
     err_td_gh = float(abs(a_gh_td - r_gh_ref["amp"]) / abs(r_gh_ref["amp"]))
-    # Also check broken photon reference-vector gauge shift when A_u is dropped!
+    # Also check broken photon reference-vector gauge shift isolating ONLY A_u removal
+    # across BOTH 11-field external states (preserving A_v = eps_cov_bs[1] in both!).
+    eps0_base = r_gh_ref["eps4_list"][0]
+    eps0_base_bs = minkowski_vec_to_bs_cov(eps0_base, F0=0)
+    e_ctrl_base_11 = np.zeros(11, dtype=complex)
+    e_ctrl_base_11[3], e_ctrl_base_11[4], e_ctrl_base_11[9], e_ctrl_base_11[10] = (
+        eps0_base_bs[2], eps0_base_bs[3], eps0_base_bs[0], eps0_base_bs[1]
+    )
     q_ref_alt = np.array([1.0, 0.6, -0.8, 0.0], dtype=complex)
     eps0_alt = spin1_polarization_4vec(p4_0[0], -1, q_ref=q_ref_alt)
-    e_td_alt = np.zeros(10, dtype=complex)
-    e_td_alt[3], e_td_alt[4] = eps0_alt[1], eps0_alt[2]  # A_u dropped!
+    eps0_alt_bs = minkowski_vec_to_bs_cov(eps0_alt, F0=0)
+    e_ctrl_alt_11 = np.zeros(11, dtype=complex)
+    e_ctrl_alt_11[3], e_ctrl_alt_11[4], e_ctrl_alt_11[9], e_ctrl_alt_11[10] = (
+        eps0_alt_bs[2], eps0_alt_bs[3], eps0_alt_bs[0], eps0_alt_bs[1]
+    )
+    a_gh_ctrl_base = compute_tree_amplitude_bs(
+        comp_lf, p4_0, ["gamma", "gamma", "h", "h"], [-1, +1, -2, +2],
+        override_ext_vec={0: e_ctrl_base_11}, include_Av=True,
+    )["amp"]
+    a_gh_ctrl_alt = compute_tree_amplitude_bs(
+        comp_lf, p4_0, ["gamma", "gamma", "h", "h"], [-1, +1, -2, +2],
+        override_ext_vec={0: e_ctrl_alt_11}, include_Av=True,
+    )["amp"]
+    err_ctrl_u1_shift = float(abs(a_gh_ctrl_alt - a_gh_ctrl_base) / abs(a_gh_ctrl_base))
+    assert err_ctrl_u1_shift < 1e-12
+
+    e_td_base_11 = e_ctrl_base_11.copy()
+    e_td_base_11[9] = 0.0j  # zero ONLY A_u, preserving A_v
+    e_td_alt_11 = e_ctrl_alt_11.copy()
+    e_td_alt_11[9] = 0.0j   # zero ONLY A_u, preserving A_v
+    a_gh_td_base_11 = compute_tree_amplitude_bs(
+        comp_lf, p4_0, ["gamma", "gamma", "h", "h"], [-1, +1, -2, +2],
+        drop_maxwell_gauss=True, override_ext_vec={0: e_td_base_11}, include_Av=True,
+    )["amp"]
     a_gh_td_alt = compute_tree_amplitude_bs(
         comp_lf, p4_0, ["gamma", "gamma", "h", "h"], [-1, +1, -2, +2],
-        drop_maxwell_gauss=True, override_ext_vec={0: e_td_alt},
+        drop_maxwell_gauss=True, override_ext_vec={0: e_td_alt_11}, include_Av=True,
     )["amp"]
-    err_td_u1_shift = float(abs(abs(a_gh_td_alt) - abs(a_gh_td)) / max(abs(a_gh_td), 1e-12))
+    err_td_u1_shift = float(abs(a_gh_td_alt - a_gh_td_base_11) / max(abs(a_gh_td_base_11), 1e-12))
 
     # --- Tamper (e): Replacing Route C P_N with one-sided fuzzy Moyal at fixed physical p_perp ---
     def wedge_bs(ka, kb):
@@ -3316,6 +3399,7 @@ def run_tamper_suite(comp_lf: CoupledBondiSachsCompiler) -> dict:
         "tamper_d_drop_maxwell_gauss_Au": {
             "gggg_rel_err": err_td_gg,
             "gammah_rel_err": err_td_gh,
+            "ctrl_11field_u1_qref_shift": err_ctrl_u1_shift,
             "u1_qref_shift_rel_err": err_td_u1_shift,
             "detected": True,
         },

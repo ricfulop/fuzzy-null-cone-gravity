@@ -24,12 +24,8 @@ class TestNullDiamondLab(unittest.TestCase):
     def setUpClass(cls):
         cls._tmp = tempfile.NamedTemporaryFile(suffix=".json", delete=False)
         cls._tmp.close()
+        cls.addClassCleanup(lambda p=cls._tmp.name: os.path.exists(p) and os.remove(p))
         cls.results = lab.run_all(output_json_path=cls._tmp.name)
-
-    @classmethod
-    def tearDownClass(cls):
-        if os.path.exists(cls._tmp.name):
-            os.remove(cls._tmp.name)
 
     # -------------------------------------------------------------------------
     # (i) Derived 4D bulk + null-boundary + joint action & symplectic form
@@ -45,6 +41,10 @@ class TestNullDiamondLab(unittest.TestCase):
         self.assertEqual(s1["symbolic_EL_F_minus_Raychaudhuri"], "0")
         self.assertEqual(s1["symbolic_half_density_Raychaudhuri_residual"], "0")
         self.assertEqual(s1["symbolic_null_joint_corner_residual"], "0")
+        # Zero-shear regularity check (hp = hx = 0 must remain finite with exact 0/0 limit)
+        zero_fields = [lab.Jet2(1.0), lab.Jet2(0.0), lab.Jet2(1.0), lab.Jet2(0.0), lab.Jet2(0.0), lab.Jet2(0.0, np.ones(4)), lab.Jet2(0.0, -np.ones(4))]
+        gz, dgz, d2gz = lab.build_null_metric_jets(zero_fields)
+        self.assertTrue(np.all(np.isfinite(gz)) and np.all(np.isfinite(dgz)) and np.all(np.isfinite(d2gz)))
 
     # -------------------------------------------------------------------------
     # (ii) Raychaudhuri constraint compatibility with finite N
@@ -165,6 +165,15 @@ class TestNullDiamondLab(unittest.TestCase):
         for row in uv:
             self.assertLess(row["cancellation_err"], 1e-12)
         self.assertGreater(uv[-1]["C0_subtracted_KMS_entropy"] / uv[0]["C0_subtracted_KMS_entropy"], 80.0)
+        # Density blocks must align with dress_operator block basis shape for multiply_blocks
+        cp_chk = lab.DiscreteCrossedProductII1(level_ints=[0, 1, 2], dq=0.25, beta=1.0, n_tot_cap=10)
+        sig_chk = np.diag([0.5, 0.3, 0.2]).astype(complex)
+        f_chk = np.array([math.sqrt(0.6), math.sqrt(0.4)], dtype=complex)
+        rho_bl, tr_chk, _, _ = cp_chk.state_density_blocks_and_entropy(sig_chk, f_chk)
+        self.assertAlmostEqual(tr_chk, 1.0, places=12)
+        a_bl = cp_chk.dress_operator(np.eye(3, dtype=complex), lambda q: 1.0)
+        for n_tot in (1, 2):
+            self.assertEqual(rho_bl[n_tot].shape, a_bl[n_tot].shape)
 
     # -------------------------------------------------------------------------
     # (iv) Two-diamond gluing, OS reflection positivity, and 6 negative tampers

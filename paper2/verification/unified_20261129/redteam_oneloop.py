@@ -405,6 +405,7 @@ def audit_01_pv_4d_scope_and_independent_eval(p4: list[np.ndarray]) -> dict[str,
         })
 
     # Finite-Lambda_uv boundary error proof (exposing why Lambda_uv_ratio=12 cannot work!)
+    # Report BOTH the analytic zero-momentum 4D radial estimate AND actual shifted 3D spatial cutoff errors.
     target_box_sum = -(s_b**2 + t_b**2 + u_b**2) / 240.0
     finite_tail = []
     for L_ratio in (2.0, 12.0, 40.0, 100.0, 500.0):
@@ -415,11 +416,16 @@ def audit_01_pv_4d_scope_and_independent_eval(p4: list[np.ndarray]) -> dict[str,
             / ((L_uv**2 + (M_test * r) ** 2) ** 3)
             for c, r in zip(c_rats, ratios)
         ) / 6.0
+        shifted_check = amp.eval_all_plus_pv_4d_direct_loop(
+            p4, [M_test], Lambda_uv_ratio=L_ratio, n_rad=24, n_theta=8, n_phi=12
+        )
+        shifted_err = float(shifted_check["pv_scan"][0]["rel_err_direct_4d_vs_dimreg"])
         finite_tail.append({
             "M_pv": M_test,
             "Lambda_uv_ratio": L_ratio,
             "Lambda_uv": L_uv,
-            "exact_3box_boundary_rel_err": float(abs(3.0 * tail_1box / target_box_sum)),
+            "zero_momentum_4d_radial_tail_rel_err": float(abs(3.0 * tail_1box / target_box_sum)),
+            "exact_3box_boundary_rel_err": shifted_err,
         })
 
     return {
@@ -439,7 +445,7 @@ def audit_01_pv_4d_scope_and_independent_eval(p4: list[np.ndarray]) -> dict[str,
             "identity (hep-th/9811140 Eqs. 4.2, 4.9-4.13). Independently verified (simplex, direct 4D "
             "TOPT, and exact analytic O(s/M_PV^2) coefficient 0.430769/M_PV^2). Archived W6 originally "
             "ignored Lambda_uv_ratio=12.0 (where finite truncation gives a 31,380% O(M_PV^8/Lambda_uv^4) "
-            "boundary error at M_PV=20); curated curation honors finite Lambda_uv_ratio while defaulting to None (inf)."
+            "boundary error at M_PV=20); curated version honors finite Lambda_uv_ratio while defaulting to None (inf)."
         ),
     }
 
@@ -637,6 +643,17 @@ def audit_02_combinatorics_signs_and_cutkosky(p4: list[np.ndarray]) -> dict[str,
     W3 = np.einsum("i,j,k->ijk", wu24, wu24, wu24)
     cube_sphere_ratio = float(8.0 * np.sum(W3 * np.sqrt(X * X + Y * Y + Z * Z)) / math.pi)
 
+    all_ok = (
+        rel_err_15blk < 1e-13
+        and rel_err_3pt < 1e-13
+        and rel_err_2pt < 1e-13
+        and bool(lkc_res["passed"])
+        and max(herm_max_re.values()) == 0.0
+        and dn_A2_even
+        and dn_A1_odd
+        and lim_A2 == "-4"
+        and lim_A1 == "-87/10"
+    )
     return {
         "ordered_partition_and_cyclic_audit": op_audit,
         "w6_cyclic_tables_exact_match": True,
@@ -653,7 +670,7 @@ def audit_02_combinatorics_signs_and_cutkosky(p4: list[np.ndarray]) -> dict[str,
             "donoghue_limit_A1_over_t": lim_A1,
         },
         "cube_vs_sphere_4th_moment_ratio": cube_sphere_ratio,
-        "verdict": "CONFIRMED",
+        "verdict": "CONFIRMED" if all_ok else "CHECK_FAILED",
     }
 
 
@@ -761,44 +778,33 @@ def _run_ir_workers_subprocess(
     for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
         worker_env[k] = "1"
 
-    results: list[Any] = [None] * len(jobs)
-    queue = list(enumerate(jobs))
-    running: list[tuple[int, subprocess.Popen[str]]] = []
+    from concurrent.futures import ThreadPoolExecutor
 
-    while queue or running:
-        while queue and len(running) < max_workers:
-            idx, job = queue.pop(0)
-            payload = json.dumps([job[0], list(job[1]), job[2], job[3], job[4]])
-            proc = subprocess.Popen(
-                [sys.executable, "-B", script_path, "--ir-worker", payload],
-                env=worker_env,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                text=True,
-            )
-            running.append((idx, proc))
+    def _run_one_worker(job: tuple[Any, ...]) -> tuple[Any, ...]:
+        payload = json.dumps([job[0], list(job[1]), job[2], job[3], job[4]])
+        proc = subprocess.Popen(
+            [sys.executable, "-B", script_path, "--ir-worker", payload],
+            env=worker_env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        try:
+            out, err = proc.communicate()
+        except BaseException:
+            proc.kill()
+            proc.wait()
+            raise
+        if proc.returncode != 0:
+            raise RuntimeError(f"IR worker job failed (rc={proc.returncode}):\n{err}\n{out}")
+        marker = "__IR_WORKER_RESULT__:"
+        for line in out.splitlines():
+            if line.startswith(marker):
+                return tuple(json.loads(line[len(marker):]))
+        raise RuntimeError(f"IR worker job missing result marker:\n{out}\n{err}")
 
-        still_running: list[tuple[int, subprocess.Popen[str]]] = []
-        for idx, proc in running:
-            ret = proc.poll()
-            if ret is None:
-                still_running.append((idx, proc))
-            else:
-                out, err = proc.communicate()
-                if ret != 0:
-                    raise RuntimeError(f"IR worker job {idx} failed (rc={ret}):\n{err}\n{out}")
-                marker = "__IR_WORKER_RESULT__:"
-                parsed = None
-                for line in out.splitlines():
-                    if line.startswith(marker):
-                        parsed = json.loads(line[len(marker):])
-                        break
-                if parsed is None:
-                    raise RuntimeError(f"IR worker job {idx} missing result marker:\n{out}\n{err}")
-                results[idx] = tuple(parsed)
-        running = still_running
-        if running:
-            time.sleep(0.1)
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        results = list(pool.map(_run_one_worker, jobs))
     return results
 
 
@@ -1460,8 +1466,11 @@ def audit_05_json_consistency_and_spot_rechecks(saved_json: dict[str, Any]) -> d
     dg_spot_leak = float(abs(t6_c - t6_k) / max(abs(t6_c), 1e-15))
     h5_bub_leak = float(abs(complex(*r56_cont["parts"]["bub53"]) - complex(*r56_cut["parts"]["bub53"])) / max(abs(complex(*r56_cont["parts"]["bub53"])), 1.0))
 
-    # Verdict reconciliation audit
+    # Verdict reconciliation audit (derived dynamically from saved_json scans!)
     ir_d = d["mhv_channel"]["ir_soft_collinear_scan"]
+    t_scan = d["mhv_channel"]["eft_scattering_angle_scan"]["t_channel_dunbar_norridge_eft_cut_scan"]
+    min_t_row = min(t_scan, key=lambda r: r["rel_err_if_dropping_nonbox_eft"])
+    boost_aud = d["symmetry_ward_and_ordering_audit"]["lorentz_boost_ward_audit"]
     verdict_reconciliation = {
         "json_verdicts": d["verdicts"],
         "ir_verdict_fail_reasons": {
@@ -1471,8 +1480,15 @@ def audit_05_json_consistency_and_spot_rechecks(saved_json: dict[str, Any]) -> d
             "im_quad_threshold": 0.005,
             "re_uv_subtracted_slope_rel_err": ir_d["weinberg_re_uv_subtracted_slope_rel_err"],
         },
-        "t_dn_check_reason": "min_t_box_drop_err = 0.076512 < 0.10 at theta=2.65 (natural kinematic falloff, DN err = 0.32%)",
-        "lorentz_boost_check_reason": "s_cut_ratio_boost_diff = 0.025255 > 0.01 at m_ir=0.05 (finite-m Yukawa non-covariance)",
+        "t_dn_check_reason": (
+            f"min_t_box_drop_err = {min_t_row['rel_err_if_dropping_nonbox_eft']:.6f} "
+            f"at theta={min_t_row['theta_t_channel']:.2f} "
+            f"(DN err = {100.0 * min_t_row['rel_err_vs_full_dunbar_norridge']:.2f}%)"
+        ),
+        "lorentz_boost_check_reason": (
+            f"s_cut_ratio_boost_diff = {boost_aud['s_cut_ratio_boost_diff']:.6f}, "
+            f"total_3d_cutoff_ratio_boost_diff = {boost_aud['total_3d_cutoff_ratio_boost_diff']:.6f}"
+        ),
     }
 
     return {
@@ -1538,14 +1554,26 @@ def run_full_redteam_audit(run_full_ir_scan: bool = True) -> dict[str, Any]:
 
 
 def main() -> None:
+    import argparse
+
     if len(sys.argv) >= 3 and sys.argv[1] == "--ir-worker":
         job = json.loads(sys.argv[2])
         res = _ir_ball_worker((job[0], tuple(job[1]), float(job[2]), str(job[3]), float(job[4])))
         print("__IR_WORKER_RESULT__:" + json.dumps(list(res)), flush=True)
         return
+    parser = argparse.ArgumentParser(description="Independent local CPU red-team audit of one-loop 4-pt ADM calculation.")
+    parser.add_argument("--out", default=None, help="Output JSON path (default: results_redteam_oneloop_local.json).")
+    parser.add_argument("--overwrite-archive", action="store_true", help="Allow overwriting archived results_redteam_oneloop.json.")
+    args = parser.parse_args()
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    archive_path = OUT_DIR / "results_redteam_oneloop.json"
+    out_path = Path(args.out) if args.out else (OUT_DIR / "results_redteam_oneloop_local.json")
+    if out_path.resolve() == archive_path.resolve() and not args.overwrite_archive:
+        raise SystemExit(
+            f"Refusing to overwrite archived red-team JSON {archive_path} without --overwrite-archive."
+        )
     res = run_full_redteam_audit(run_full_ir_scan=True)
-    out_path = OUT_DIR / "results_redteam_oneloop.json"
     out_path.write_text(json.dumps(res, indent=2) + "\n")
     print(f"Wrote {out_path} in {res['metadata']['elapsed_seconds']}s", flush=True)
 

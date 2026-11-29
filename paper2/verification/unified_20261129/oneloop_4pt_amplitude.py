@@ -266,8 +266,8 @@ def continuum_mhv_dunbar_norridge_nonanalytic(
     L_tu = Lt - Lu  # ln((-t-i0)/(-u-i0))
     F_dn = A2 * (L_tu * L_tu + math.pi**2) + A1 * L_tu
 
-    # Exact mass-regulated s-channel imaginary part (valid for finite m_ir when s > 0!)
-    if s > 0.0:
+    # Exact mass-regulated s-channel imaginary part (closed-channel 0 at or below threshold s <= 4 m_ir^2)
+    if s > 4.0 * m_ir * m_ir:
         E_cm = 0.5 * math.sqrt(s)
         v = math.sqrt(max(0.0, 1.0 - (m_ir / E_cm) ** 2))
         a_m = (m_ir / E_cm) ** 2
@@ -282,6 +282,8 @@ def continuum_mhv_dunbar_norridge_nonanalytic(
             0.5 * (0.5 * v * 4.0 * math.pi / (32.0 * math.pi**2)) * ((kappa / 2.0) ** 2)
             * s * t * u * (exact_s_box_pair(-t) + exact_s_box_pair(-u))
         )
+    elif s > 0.0:
+        im_exact_finite_m = 0.0
     else:
         im_exact_finite_m = float(np.imag(pref * (F_ir + F_box + F_dn)))
 
@@ -324,7 +326,12 @@ class ADMVertexFlags:
 def tt_basis_batch(k: torch.Tensor) -> torch.Tensor:
     """Return orthonormal real symmetric TT basis B of shape (..., 2, 3, 3) for 3-vectors k (..., 3).
     tr(B_m) = 0, k . B_m = 0, tr(B_m B_n) = delta_{mn}. Works on CPU and CUDA GPU in FP64."""
-    k_real = k.real if torch.is_complex(k) else k
+    if torch.is_complex(k):
+        if float(torch.max(torch.abs(k.imag)).item()) > 1e-14:
+            raise ValueError("tt_basis_batch requires real 3D momenta (nonzero imaginary part rejected)")
+        k_real = k.real
+    else:
+        k_real = k
     knorm = torch.linalg.norm(k_real, dim=-1, keepdim=True).clamp(min=1e-30)
     khat = k_real / knorm
     ref_x = torch.zeros_like(khat)
@@ -345,6 +352,11 @@ def tt_basis_batch(k: torch.Tensor) -> torch.Tensor:
 def tt_projector_torch(k: torch.Tensor) -> torch.Tensor:
     """3D TT projector Pi^{TT}_{ij,mn}(k) of shape (..., 3, 3, 3, 3)."""
     k2 = (k * k).sum(dim=-1, keepdim=True).unsqueeze(-1)  # (..., 1, 1)
+    if torch.any(torch.abs(k2) < 1e-24):
+        raise ValueError(
+            "tt_projector_torch is undefined for zero spatial exchange momentum (|k|^2 < 1e-24); "
+            "evaluate boosted external kinematics where all channels have |P_vec| > 0."
+        )
     eye3 = torch.eye(3, dtype=k.dtype, device=k.device).expand(*k.shape[:-1], 3, 3)
     P = eye3 - (k.unsqueeze(-1) * k.unsqueeze(-2)) / k2
     return 0.5 * (
@@ -1018,12 +1030,18 @@ def topt_scalar_k4(
     """Exact cancellation-free scalar box frequency integral:
       int (dz/2pi) prod_{a=0}^3 [ 1 / (-(z+E_a)^2 + w_a^2 - i*eps) ].
     Since H_3 is pure Q^3, the 4-propagator ADM Box trace factorizes into Tr(C0 C1 C2 C3) * topt_scalar_k4!"""
-    us = [-E - w + 1j * eps for E, w in zip(Es, ws)]
-    ls = [-E + w - 1j * eps for E, w in zip(Es, ws)]
+    nz_mask = torch.ones_like(ws[0], dtype=torch.bool)
+    w_safe = []
+    for w in ws:
+        nz = torch.abs(w) > 1e-15
+        nz_mask = nz_mask & nz
+        w_safe.append(torch.where(nz, w, torch.ones_like(w)))
+    us = [-E - w + 1j * eps for E, w in zip(Es, w_safe)]
+    ls = [-E + w - 1j * eps for E, w in zip(Es, w_safe)]
     # Each propagator = (+1/(2w)) / (z - u) + (-1/(2w)) / (z - l);
     # overall factor prod(1/(2 w_a)) times (-1)^{# of L's} for each mixed bit pattern!
-    pref = 1.0 / (16.0 * ws[0] * ws[1] * ws[2] * ws[3])
-    total = torch.zeros_like(ws[0], dtype=torch.complex128)
+    pref = 1.0 / (16.0 * w_safe[0] * w_safe[1] * w_safe[2] * w_safe[3])
+    total = torch.zeros_like(w_safe[0], dtype=torch.complex128)
     for bits in range(1, 15):  # exclude 0 (all L) and 15 (all U)
         u_idx = [a for a in range(4) if (bits >> a) & 1]
         l_idx = [a for a in range(4) if not ((bits >> a) & 1)]
@@ -1039,7 +1057,7 @@ def topt_scalar_k4(
             l1, l2 = ls[l_idx[0]], ls[l_idx[1]]
             factor = -1j * (u1 + u2 - l1 - l2) / ((u1 - l1) * (u1 - l2) * (u2 - l1) * (u2 - l2))
         total = total + sign_L * factor
-    return pref * total
+    return torch.where(nz_mask, pref * total, torch.zeros_like(total))
 
 
 # =============================================================================
@@ -1212,11 +1230,19 @@ class ADMOneLoop4PtEvaluator:
         m_override: float | None = None,
     ) -> dict[str, torch.Tensor]:
         """Evaluate the exact l^0-integrated 3D spatial loop integrand for a batch of B
-        spatial loop momenta l_vec (B, 3) (real or complex!), decomposed by topology:
+        real spatial loop momenta l_vec (B, 3), decomposed by topology:
           box, triangle, bubble, 1pr_vertex, 1pr_self, total_h3_h4.
-        Note: for real l_vec, exclude singular points |q_a| < 1e-12 automatically."""
+        Rejects complex l_vec with nonzero imaginary parts rather than truncating silently."""
+        if torch.is_complex(l_vec):
+            if float(torch.max(torch.abs(l_vec.imag)).item()) > 1e-14:
+                raise ValueError(
+                    "eval_integrand_batch requires real 3D loop momenta "
+                    "(complex loop momenta with nonzero imag part rejected)."
+                )
+            l_vec = l_vec.real
         B = l_vec.shape[0]
         dev = self.device
+        l_vec = l_vec.to(device=dev, dtype=torch.float64)
         m = self.m_ir if m_override is None else float(m_override)
         m_ir_sq = m * m
         l_c = l_vec.to(torch.complex128)
@@ -1698,11 +1724,15 @@ class ADMOneLoop4PtEvaluator:
 # =============================================================================
 def exact_threshold_radius(n_hat: np.ndarray, P_s4: np.ndarray, m_ir: float) -> np.ndarray:
     """Exact unique positive s-channel 2-particle threshold radius r_*(n_hat) along each unit ray n_hat (N, 3):
-      sqrt(r^2 + m^2) + sqrt(|r n_hat + P_s|^2 + m^2) = |P_s^0|."""
+      sqrt(r^2 + m^2) + sqrt(|r n_hat + P_s|^2 + m^2) = |P_s^0|.
+    Requires the strict unique-positive-root domain m + sqrt(|P_s|^2 + m^2) < E_s <=> s > 2 E_s m_ir."""
     Es = abs(float(np.real(P_s4[0])))
     P_vec = np.real(P_s4[1:])
     s = Es * Es - float(np.dot(P_vec, P_vec))
     assert s > 4.0 * m_ir * m_ir, f"Below 2-particle threshold: s={s}, 4 m^2={4*m_ir**2}"
+    assert s > 2.0 * Es * m_ir, (
+        f"Outside single-positive-root boosted domain (0- or 2-root regime): s={s}, 2*Es*m={2.0*Es*m_ir}"
+    )
     p_par = n_hat @ P_vec  # (N,)
     denom = 2.0 * (Es * Es - p_par * p_par)
     disc = np.maximum(0.0, s * s - 4.0 * (m_ir * m_ir) * (Es * Es - p_par * p_par))
@@ -1953,9 +1983,10 @@ def sum_3d_discrete_lattice_loop(
     eps: float = 0.08,
     batch_size: int = 8192,
 ) -> dict[str, Any]:
-    """Evaluate Paper II's reduced-TT ADM one-loop amplitude directly on a FINITE 3D periodic
-    momentum lattice vec_l = (2 pi / L_box) * n, |n|_inf <= k_max (matching paper1_hmc_bridge.py's
-    spectral lattice cutoff!), with physical UV cutoff Lambda_lat = (2 pi / L_box) * k_max."""
+    """Evaluate Paper II's continuum reduced-TT ADM spatial integrand on a discrete 3D cubic
+    momentum grid vec_l = (2 pi / L_box) * n, |n|_inf <= k_max, with UV cutoff
+    Lambda_lat = (2 pi / L_box) * k_max. For generic boosted external kinematics, shifted internal
+    momenta sample continuum off-grid values rather than an exact periodic box."""
     t0 = time.monotonic()
     dev = evaluator.device
     dk = 2.0 * math.pi / L_box
@@ -1986,6 +2017,7 @@ def sum_3d_discrete_lattice_loop(
         "Lambda_lat": float(lam_lat),
         "n_modes": int(N_pts),
         "eps_smear": float(eps),
+        "prescription": "sampled_continuum_integrand_on_3d_lattice_grid",
         "elapsed_seconds": round(time.monotonic() - t0, 4),
         "parts": {k: [float(v.real), float(v.imag)] for k, v in totals.items()},
         "total_complex": totals["total_h3_h4"],
@@ -2782,16 +2814,11 @@ def run_experiment_section(section: str, mode: str = "smoke", device: str = "cpu
         mmpp_gauss_scan = []
         for lam in c["cutoffs_gauss"]:
             q_g = dict(q_cfg)
-            q_g["compute_s_cut_residue"] = False
+            q_g["n_theta_cut"] = q_cfg_hi["n_theta_cut"]
+            q_g["n_phi_cut"] = q_cfg_hi["n_phi_cut"]
+            q_g["compute_s_cut_residue"] = True
             r = integrate_3d_modal_loop(ev_mmpp, cutoff=lam, reg_type="gaussian_modal", **q_g)
-            r["cut_complex"] = cut_mmpp_cached
-            r["cut_parts"] = cut_parts_cached
-            r["cut_reg_note"] = "modal_ball_uv_independent_cut"
-            r["total_complex"] = r["total_complex"] + cut_mmpp_cached
-            for tk in r["total_parts"]:
-                v_pv = complex(*r["pv_parts"][tk])
-                v_ct = complex(*cut_parts_cached[tk])
-                r["total_parts"][tk] = [float((v_pv + v_ct).real), float((v_pv + v_ct).imag)]
+            r["cut_reg_note"] = "matched_gaussian_modal_cut_same_cutoff"
             mmpp_gauss_scan.append(r)
             print(f"    --++ gaussian   Lambda={lam:5.1f}: tot/tree={r['total_complex']/tree_mmpp_klt:.4e} ({r['elapsed_seconds']}s)", flush=True)
         mmpp_gauss_fit = fit_uv_expansion(c["cutoffs_gauss"], [r["total_complex"] / tree_mmpp_klt for r in mmpp_gauss_scan])
@@ -2840,14 +2867,12 @@ def run_experiment_section(section: str, mode: str = "smoke", device: str = "cpu
             q_ir_cut = dict(q_cfg)
             q_ir_cut["n_theta_cut"] = q_cfg_hi["n_theta_cut"]
             q_ir_cut["n_phi_cut"] = q_cfg_hi["n_phi_cut"]
-            q_ir_pv = dict(q_cfg)
-            q_ir_pv["compute_s_cut_residue"] = False
             r_fixed = integrate_3d_modal_loop(ev_m, cutoff=lam_ir_fixed, reg_type="modal_ball", **q_ir_cut)
             cut_ratio = r_fixed["cut_complex"] / tree_mmpp_klt
             vals_g_lam = []
             for lam_i in c["cutoffs_ir"]:
-                r_gi = integrate_3d_modal_loop(ev_m, cutoff=lam_i, reg_type="gaussian_modal", **q_ir_pv)
-                vals_g_lam.append(r_gi["total_complex"] / tree_mmpp_klt + cut_ratio)
+                r_gi = integrate_3d_modal_loop(ev_m, cutoff=lam_i, reg_type="gaussian_modal", **q_ir_cut)
+                vals_g_lam.append(r_gi["total_complex"] / tree_mmpp_klt)
             uv_fit_m = fit_uv_expansion(c["cutoffs_ir"], vals_g_lam)
             c0_m = uv_fit_m["c0_complex"]
             dn = continuum_mhv_dunbar_norridge_nonanalytic(s_b, t_b, u_b, m_ir=m_val)
@@ -2911,17 +2936,18 @@ def run_experiment_section(section: str, mode: str = "smoke", device: str = "cpu
             tr_a = klt_einstein_m4_mhv(p4_a, (0, 1))
             ev_a = ADMOneLoop4PtEvaluator(p4_a, (-2, -2, +2, +2), m_ir=m_eft, device=dev)
             vals_a = []
-            r_cut_ball = integrate_3d_modal_loop(
+            q_e = dict(q_cfg)
+            q_e["n_theta_cut"] = q_cfg_hi["n_theta_cut"]
+            q_e["n_phi_cut"] = q_cfg_hi["n_phi_cut"]
+            q_e["compute_s_cut_residue"] = True
+            for lam_e in c["cutoffs_eft"]:
+                r_e = integrate_3d_modal_loop(ev_a, cutoff=lam_e, reg_type="gaussian_modal", **q_e)
+                vals_a.append(r_e["total_complex"] / tr_a)
+            cut_a = integrate_3d_modal_loop(
                 ev_a, cutoff=c["cutoffs_eft"][0], reg_type="modal_ball", skip_pv=True,
                 compute_s_cut_residue=True, n_theta_cut=q_cfg_hi["n_theta_cut"],
                 n_phi_cut=q_cfg_hi["n_phi_cut"], batch_size=q_cfg["batch_size"],
-            )
-            cut_a = r_cut_ball["cut_complex"] / tr_a
-            for lam_e in c["cutoffs_eft"]:
-                q_e = dict(q_cfg)
-                q_e["compute_s_cut_residue"] = False
-                r_e = integrate_3d_modal_loop(ev_a, cutoff=lam_e, reg_type="gaussian_modal", **q_e)
-                vals_a.append(r_e["total_complex"] / tr_a + cut_a)
+            )["cut_complex"] / tr_a
             fit_a = fit_uv_expansion(c["cutoffs_eft"], vals_a)
             c0_a = fit_a["c0_complex"]
             dn_a = continuum_mhv_dunbar_norridge_nonanalytic(sa, ta, ua, m_ir=m_eft)
@@ -3118,7 +3144,9 @@ def assemble_experiment_results(
             "PASS" if (max_t_dn_err < 3e-2 and min_t_box_drop_err > 1e-1) else "CHECK"
         ),
         "tamper_controls_all_detected": "PASS" if all(t["tamper_detected"] for t in cuts_res["tamper_controls"].values()) else "FAIL",
-        "all_plus_4d_sharp_cutoff_rational_term": "FALSIFIED_BY_4D_SHARP_CUTOFF" if rat_disc_sharp > 0.1 else "PASS",
+        "all_plus_3d_sharp_cutoff_h3_h4_rational_term": (
+            "FALSIFIED_H3_H4_ONLY_BY_3D_SHARP_CUTOFF" if rat_disc_sharp > 0.1 else "PASS"
+        ),
         "all_plus_4d_pauli_villars_restoration": "PASS" if pv_best_err < 1e-2 else "FAIL",
         "mhv_weinberg_ir_single_log_and_zero_double_log": (
             "PASS" if (ir_data["weinberg_im_slope_rel_err"] < 2e-2
@@ -3191,10 +3219,18 @@ def main() -> None:
     parser.add_argument("--mode", choices=("smoke", "gpu_full"), default="smoke")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--out", default=None)
+    parser.add_argument("--overwrite-archive", action="store_true", help="Allow overwriting archived results_oneloop.json.")
     args = parser.parse_args()
 
+    default_out = Path(__file__).resolve().parent / "results_oneloop_local.json"
+    out_path = Path(args.out) if args.out else default_out
+    archive_path = Path(__file__).resolve().parent / "results_oneloop.json"
+    if out_path.resolve() == archive_path.resolve() and not args.overwrite_archive:
+        raise SystemExit(
+            f"Refusing to overwrite archived GPU fixture {archive_path} without --overwrite-archive."
+        )
+
     res = run_full_experiment(mode=args.mode, device=args.device)
-    out_path = Path(args.out) if args.out else (Path(__file__).resolve().parent / "results_oneloop.json")
     out_path.write_text(json.dumps(res, indent=2) + "\n")
     print(f"\n=== VERDICTS ({res['metadata']['elapsed_seconds_wall']}s, mode={args.mode}) ===", flush=True)
     for k, v in res["verdicts"].items():

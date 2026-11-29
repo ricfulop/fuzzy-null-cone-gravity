@@ -69,6 +69,17 @@ class TestOneLoop4PtAmplitude(unittest.TestCase):
                 self.assertLess(abs(r_adm), 1e-12)
                 self.assertLess(abs(r_bs), 1e-11)
 
+        # Zero spatial exchange momentum (exact CM boost=(0,0,0) -> P_vec = 0 in s-channel)
+        # must raise explicitly rather than returning NaN/inf, while tiny nonzero boost matches KLT!
+        p4_cm = amp.make_4pt_kinematics(1.3, 1.12, 0.45, (0.27, -0.53, 0.19), (0.0, 0.0, 0.0))
+        with self.assertRaises(ValueError):
+            amp.eval_adm_tree_4pt(p4_cm, (-2, -2, +2, +2))
+        p4_eps = amp.make_4pt_kinematics(1.3, 1.12, 0.45, (0.27, -0.53, 0.19), (1e-4, 0.0, 0.0))
+        r_adm_eps = amp.eval_adm_tree_4pt(p4_eps, (-2, -2, +2, +2))["total"]
+        r_klt_eps = amp.klt_einstein_m4_mhv(p4_eps, (0, 1))
+        self.assertTrue(np.isfinite(r_adm_eps))
+        self.assertLess(abs(r_adm_eps - r_klt_eps) / abs(r_klt_eps), 1e-8)
+
     def test_02_adm_tree_negative_tampers_break_klt(self):
         """Dropping ANY of R4, SL(3) comm, Lichnerowicz, or York must break tree-level KLT dramatically."""
         p4 = amp.make_4pt_kinematics(1.3, 1.12, 0.45, (0.27, -0.53, 0.19), (0.21, -0.14, 0.17))
@@ -272,6 +283,8 @@ class TestOneLoop4PtAmplitude(unittest.TestCase):
         """Pointwise 2-particle unitarity cuts of ADM loop integrand must match KLT tree*tree
         in s, t, u channels for (--++) and vanish for (++++) to < 1e-8; all 5 tampers must fail!"""
         res = amp.verify_unitarity_cuts_all_channels(n_angles=2)
+        expected_channels = {"mmpp_s_cut", "mmpp_t_cut", "mmpp_u_cut", "pppp_s_cut"}
+        self.assertEqual(set(res["channels"].keys()), expected_channels)
         for ch_name, ch_data in res["channels"].items():
             self.assertTrue(ch_data["passed"], f"Cut failed on {ch_name}: err={ch_data['max_rel_err']}")
             self.assertLess(ch_data["max_rel_err"], 1e-8)

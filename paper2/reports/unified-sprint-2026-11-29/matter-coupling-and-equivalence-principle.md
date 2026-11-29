@@ -6,8 +6,8 @@
 
 ## Epistemic Boundary: Derived EFT Theorems vs. Declared Regulator Assumptions
 
-1. **Derived continuum Einstein--Maxwell--Scalar EFT results (zero regulator assumptions):** Proposition 1 Schur-complement elimination of both the Bondi--Sachs gravitational constraints and the Maxwell Gauss constraint, exact matching of all 25 tree-level 4-point channels across $F_0 \in \{0, 1\}$, exact matching of the 5-graviton MHV amplitude, both linearized diffeomorphism and $U(1)$ electromagnetic Ward identities, the universal Weinberg soft-graviton equivalence principle ($\kappa_{\mathrm{eff}}(\phi, m=0) = \kappa_{\mathrm{eff}}(\phi, m>0) = \kappa_{\mathrm{eff}}(\gamma) = \kappa_{\mathrm{eff}}(h)$), and the Cachazo--Strominger subleading soft factor $S^{(1)}$ follow directly from minimally coupling $\phi$ and $A_\mu$ with universal $\kappa$ to Chandrasekaran's affine Bondi--Sachs action on the flat scattering patch.
-2. **Declared finite-$N$ regulator results (conditional on Route C):** Exact preservation of the equivalence principle and both Ward identities for all external modes $j < N/2$ relies on declaring Route C's $SU(2)$-equivariant band-limited commutative Gaunt product $P_N(f \cdot g)$ in place of Paper I's noncommutative fuzzy-sphere matrix product, shifting associativity and Ward breaking from the flat-patch Moyal scale to the Planck shell $j \ge N/2$. Loop-level amplitudes under $P_N$ and UV completion across $j \ge N/2$ remain open.
+1. **Derived continuum Einstein--Maxwell--Scalar EFT results (zero regulator assumptions):** Proposition 1 Schur-complement elimination of both the Bondi--Sachs gravitational constraints and the Maxwell Gauss constraint, exact matching of all 25 tree-level 4-point channels across $F_0 \in \{0, 1\}$ (benchmarking $h^-h^-\to h^+h^+$ against closed-form KLT and the 24 scalar/Maxwell channels against independent 4D covariant de Donder / Feynman--Lorenz diagrams and Holstein formulas), exact matching of the 5-graviton MHV amplitude, both linearized diffeomorphism and $U(1)$ electromagnetic Ward identities, the universal Weinberg soft-graviton equivalence principle ($\kappa_{\mathrm{eff}}(\phi, m=0) = \kappa_{\mathrm{eff}}(\phi, m>0) = \kappa_{\mathrm{eff}}(\gamma) = \kappa_{\mathrm{eff}}(h)$ across all 8 fitted species ratios with a single global sign $+1$), and the Cachazo--Strominger subleading soft factor $S^{(1)}$ follow directly from minimally coupling $\phi$ and $A_\mu$ with universal $\kappa$ to Chandrasekaran's affine Bondi--Sachs action on the flat scattering patch.
+2. **Declared finite-$N$ regulator results (conditional on Route C):** Declaring Route C's $SU(2)$-equivariant band-limited commutative Gaunt product $P_N(f \cdot g)$ in place of Paper I's noncommutative fuzzy-sphere matrix product ensures exact tree-level preservation of the equivalence principle and both Ward identities for all modes obeying the **sufficient** no-clipping condition $j_{\mathrm{ext}} < N/2$ (spherical associativity jumps at $j = N/2 = 12$, sampled sub-threshold 4-pt/Ward tests hold through $j_{\mathrm{ext}}/N \le 0.49$ and 5-pt Weinberg EP holds at $j_{\mathrm{ext}}/N = 0.45$ with `0` truncated channels, while tangent-patch scattering/Ward breakdown is measured by $j_{\mathrm{ext}}/N = 0.52$). Loop-level amplitudes under $P_N$ and UV completion across the Planck cap remain open.
 
 ## Part 1: Coupled Affine Bondi--Sachs Action & Schur Reduction
 
@@ -35,8 +35,8 @@ Across the 12-point nonexceptional kinematic grid $\mathcal K$ at both $F_0 = 0$
 
 Using fifth-order compiled vertices (`V2..V5`) inside Berends--Giele recursion:
 - **5-graviton MHV cross-check:** Matches 5-point KLT to `2.60e-12` (root-leg invariance spread `3.52e-12`).
-- **Universal Weinberg soft limit across all 9 processes (4-point Richardson extrapolation):** Residuals `1.05e-12..2.63e-12`.
-- **Species-independent effective couplings:** $\kappa_{\mathrm{eff}}(\phi,m=0) = 1.000000$ (`1.74e-12`), $\kappa_{\mathrm{eff}}(\phi,m=0.65) = 1.000000$ (`4.96e-13`), $\kappa_{\mathrm{eff}}(\gamma) = 1.000000$ (`8.74e-13`), $\kappa_{\mathrm{eff}}(h) = 1.000000$ (`8.52e-13`), with max inter-species EP mismatch **`1.60e-12`**.
+- **Universal Weinberg soft limit across all 9 processes (4-point Richardson extrapolation):** Single fixed global sign `+1` across all 9 processes and $h = \pm 2$; residuals `1.05e-12..2.63e-12`.
+- **Species-independent effective couplings (all 8 fitted ratios):** $\kappa_{\mathrm{eff}}(\phi,m=0) = 1.000000$ (`1.74e-12`), $\kappa_{\mathrm{eff}}(\phi,m=0.65) = 1.000000$ (`4.96e-13`), $\kappa_{\mathrm{eff}}(\gamma) = 1.000000$ (`8.74e-13`), $\kappa_{\mathrm{eff}}(h) = 1.000000$ (`8.52e-13`), with max inter-species EP mismatch across all 8 estimates equal to **`2.75e-12`** (`2.746e-12`).
 - **Cachazo--Strominger $S^{(1)}$:** Richardson extraction matches exact analytical orbital angular momentum operator to `2.30e-09` ($m=0$) and `4.58e-09` ($m=0.65$), independent of off-shell extension (`3.11e-13`, `2.13e-12`).
 
 ## Part 4: Finite-$N$ Fuzzy Moyal Obstruction vs. Route C $P_N(f \cdot g)$
@@ -45,13 +45,13 @@ Using fifth-order compiled vertices (`V2..V5`) inside Berends--Giele recursion:
 |---|---|---|---|
 | Fuzzy $S^2_N$ saturated cap ($N=200, j=20$) | $R_{\mathrm{1s}}(w)$ ($w=0,1,2$) | `-0.253`, `+1.428`, `-1.912` (EP split `1.658`); parity-sym split `1.93e-2` | EP & sign spoiled in 1-sided; $O(2\%)$ split in sym |
 | Flat tangent Moyal ($\theta=0.05$, 1-sided / sym) | $\gamma h$ err, EP shift, Wards | 1-sided: `59.7%` amp, `4.30%` EP, `1.24e-2` $\phi\phi\to h^+h^+$, `1.47e-2` $U(1)$; sym: $O(\theta^2)$ | Violates Ward & EP at finite $\theta$ |
-| Route C $P_N(f\cdot g)$ ($N=24$, $j \le 11$) | Associativity & Ward/EP | Associativity $\le 3.55\times 10^{-13}$; 4pt/Ward $\le 5.09\times 10^{-15}$; 5pt mixed EP `2.63e-12` | Exact for all $j < N/2$ (tree level) |
-| Route C $P_N(f\cdot g)$ ($j \ge N/2$: $j=12$ / $j_{\mathrm{ext}}/N=0.52$) | Threshold breakdown | Associativity jumps to `0.248..0.354`; 4pt err `1.13e+02`, Wards `1.00..1.02` | Sharp Planck breakdown at $j = N/2$ |
+| Route C $P_N(f\cdot g)$ ($N=24$, $j \le 11$, $j_{\mathrm{ext}}/N \le 0.49$) | Associativity & Ward/EP | Associativity $\le 3.55\times 10^{-13}$; sampled 4pt/Ward $\le 5.09\times 10^{-15}$; 5pt mixed EP (`0.45N`, 0 truncated) `2.63e-12` | Exact under sufficient $j_{\mathrm{ext}} < N/2$ bound (tree level) |
+| Route C $P_N(f\cdot g)$ ($j = N/2 = 12$ / sampled $j_{\mathrm{ext}}/N=0.52$) | Above-cap breakdown | Sphere associativity jumps to `0.248..0.354`; tangent-patch 4pt err `112.9`, Wards `1.00..1.004` at `0.52` | Breakdown above $j_{\mathrm{ext}} < N/2$ cap |
 
 ## Part 5: Five Adversarial Tampers Caught (`5 / 5`)
 
 - `(a)` $\kappa_{\mathrm{scalar}} = 1.05\,\kappa_{\mathrm{grav}}$: `118.9%` $\phi h$ error, `1.13e-2` diffeo Ward residual, `76.7%` $SO(3)$ spread, `3.89%` 5pt EP failure.
 - `(b)` $\kappa_{\mathrm{Maxwell}} = 0.95\,\kappa_{\mathrm{grav}}$: `85.8%` $\gamma h$ error, `6.77e-3` diffeo Ward residual, `182.6%` $SO(3)$ spread, `5.61%` 5pt EP failure.
 - `(c)` Drop $V^A$ constraint exchange: $\phi^4$ `41.6%`, $\gamma^4$ `123.1%`, $\phi h$ `111.2%`, $\gamma h$ `91.6%`.
-- `(d)` Drop Maxwell Gauss $A_u$: $\gamma^4$ `111.0%`, $\gamma h$ `2584%`, $q_{\mathrm{ref}}$ $U(1)$ shift `38.9%`.
+- `(d)` Drop Maxwell Gauss $A_u$ only (keeping $A_v$, 11-field complex `q_ref` test): $\gamma^4$ `111.0%`, $\gamma h$ `2584%`, complex $q_{\mathrm{ref}}$ $U(1)$ shift **`156.1%`** (vs. `5.46e-14` untampered 11-field control).
 - `(e)` Replace $P_N$ with one-sided Moyal ($\theta=0.05$, $S^2_{200}$): `30.0%` $\gamma h$ error, `3.32e-3` diffeo, `1.72e-2` $U(1)$ Ward break, `1.658` $S^2_{200}$ EP split.

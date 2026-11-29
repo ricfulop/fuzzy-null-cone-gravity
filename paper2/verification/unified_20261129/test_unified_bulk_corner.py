@@ -48,11 +48,7 @@ class TestUnifiedBulkCorner(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.results_path = LAB_DIR / "results_trackc_unified.json"
-        if not cls.results_path.is_file():
-            cls.res = lab.run_all()
-        else:
-            with open(cls.results_path, "r", encoding="utf-8") as fh:
-                cls.res = json.load(fh)
+        cls.res = lab.run_all(write_json=False)
 
     def test_01_symbolic_tree_corner_elimination_and_shell_fourier(self) -> None:
         """Independently prove via SymPy:
@@ -222,6 +218,8 @@ class TestUnifiedBulkCorner(unittest.TestCase):
                 self.assertLess(st["wick_continuation_err"], TOL)
 
         u3 = p2ii["model_U3_N2_TypeII1_observer"]
+        self.assertEqual(u3["model_scope"], "finite_dim_type_II1_analogue_observer_clock_control")
+        self.assertGreater(u3["H_U3_min_eig"], 0.0)
         self.assertLess(u3["tr_Pi_err"], TOL)
         self.assertLess(u3["max_traciality_err"], TOL)
         self.assertLess(u3["max_semigroup_err"], TOL)
@@ -289,6 +287,28 @@ class TestUnifiedBulkCorner(unittest.TestCase):
         self.assertGreater(st["os_min_eig"], -TOL)
         # Confirm dropping G_q breaks Euclidean Hermiticity on the live coupled operator
         self.assertGreater(lab.op_norm(h_live - h_live.conj().T), 0.3)
+
+    def test_10_saved_json_exists_finite_and_matches_verdicts(self) -> None:
+        self.assertTrue(self.results_path.is_file(), "results_trackc_unified.json must exist")
+
+        def _reject_nonfinite(tok: str) -> None:
+            raise ValueError(f"Non-finite JSON constant: {tok}")
+
+        with open(self.results_path, "r", encoding="utf-8") as fh:
+            saved = json.load(fh, parse_constant=_reject_nonfinite)
+
+        def _check_finite(obj: object) -> None:
+            if isinstance(obj, float):
+                self.assertTrue(math.isfinite(obj))
+            elif isinstance(obj, dict):
+                for val in obj.values():
+                    _check_finite(val)
+            elif isinstance(obj, list):
+                for val in obj:
+                    _check_finite(val)
+
+        _check_finite(saved)
+        self.assertEqual(saved["verdicts"], self.res["verdicts"])
 
 
 if __name__ == "__main__":

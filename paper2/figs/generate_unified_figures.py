@@ -261,7 +261,7 @@ def make_fig5_oneloop_and_matter_ep(
     ax2.text(
         0.96,
         0.93,
-        "3D Gaussian / sharp cutoffs:\n" r"$728\times$ / $2.6\times 10^5\times$ miss",
+        r"3D $H_3+H_4$ cutoffs:" "\n" r"$728\times$ / $2.6\times 10^5\times$ miss",
         transform=ax2.transAxes,
         ha="right",
         va="top",
@@ -276,7 +276,7 @@ def make_fig5_oneloop_and_matter_ep(
     # Panel (c): Route C P_N scattering & dual Ward residuals vs j_ext/N
     rc_rows = d_ep["part4_finite_n_moyal_vs_route_c"]["route_c_scattering_and_ward_scan"]
     jn = [r["j_ext_over_N"] for r in rc_rows]
-    floor = 1e-16
+    floor = 5e-19
     ax3.semilogy(
         jn,
         [max(floor, r["err_gammah"]) for r in rc_rows],
@@ -310,7 +310,7 @@ def make_fig5_oneloop_and_matter_ep(
         label=r"$U(1)$ Ward ($\gamma h$)",
     )
     ax3.axvline(0.5, color=BASELINE, ls="--", lw=0.9)
-    ax3.text(0.515, 3e-10, r"$j_{\rm ext}/N = 1/2$" "\nthreshold", fontsize=5.3, color=BASELINE, ha="left")
+    ax3.text(0.515, 3e-10, r"Cap $j_{\rm ext}=N/2$", fontsize=5.3, color=BASELINE, ha="left")
     ax3.set_xlabel(r"External angular-momentum ratio $j_{\rm ext}/N$")
     ax3.set_ylabel("Relative scattering / Ward residual")
     ax3.set_ylim(3e-19, 1e3)
@@ -452,18 +452,18 @@ def make_fig6_unified_bulk_corner_gluing(
     )
     ax2.set_xlabel(r"Boundary area $A_*/\ell_P^2$")
     ax2.set_ylabel(r"Gluing / gap rel. error")
-    ax2.set_ylim(1e-12, 10.0)
+    ax2.set_ylim(1e-12, 1.0)
     ax2.legend(loc="lower left", fontsize=5.3, handletextpad=0.35)
 
-    # Panel (c): Vaidya-quadrupole collapse E_BY^NL vs linearized escape tamper
+    # Panel (c): Time-symmetric (K_ij = 0) collapse E_BY^NL vs linearized escape tamper
     steps = d_md["part_b2_vaidya_collapse"]["supercritical_collapse"]["steps"]
     v_vals = [r["v"] for r in steps]
     eby_nl = [r["E_BY"] for r in steps]
     eby_lin = [r["E_BY_linearized"] for r in steps]
     ah_frac = [r["A_AH_over_A_star"] if r["has_AH"] else np.nan for r in steps]
     ax3.semilogy(v_vals, eby_lin, "s--", color=PALETTE["red"], ms=3.3, label=r"Linearized $E_{\rm BY}^{\rm lin}$ (tamper)")
-    ax3.semilogy(v_vals, eby_nl, "o-", color=PALETTE["blue"], ms=3.5, label=r"Nonlinear $E_{\rm BY}^{\rm NL}$")
-    ax3.semilogy(v_vals, ah_frac, "^-", color=PALETTE["green"], ms=3.6, label=r"Horizon ratio $A_{\rm AH}/A_*$")
+    ax3.semilogy(v_vals, eby_nl, "o-", color=PALETTE["blue"], ms=3.5, label=r"Nonlinear $E_{\rm BY}^{\rm NL}$ ($K_{ij}=0$)")
+    ax3.semilogy(v_vals, ah_frac, "^-", color=PALETTE["green"], ms=3.6, label=r"Minimal horizon $A_{\rm AH}/A_*$")
     ax3.axhline(1.0, color=BASELINE, ls="--", lw=0.8)
     ax3.axvline(0.715, color=MUTED, ls=":", lw=0.8)
     ax3.text(0.07, 1.25, r"Cavity ceiling $R_*/G$", fontsize=5.6, color=BASELINE)
@@ -501,7 +501,7 @@ def make_fig6_unified_bulk_corner_gluing(
         ms=3.4,
         label=r"Bulk 3D rad. only ($A^{0.750}$)",
     )
-    ax4.set_xlabel(r"Boundary area $A_*/\ell_P^2$")
+    ax4.set_xlabel(r"Horizon area $A/\ell_P^2$")
     ax4.set_ylabel(r"Entropy / $\ln D$")
     ax4.legend(loc="upper left", fontsize=5.3, handletextpad=0.35)
 
