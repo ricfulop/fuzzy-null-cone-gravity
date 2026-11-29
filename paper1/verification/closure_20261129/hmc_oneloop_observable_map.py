@@ -98,18 +98,11 @@ def _load_bridge_module():
 
 
 def _load_archived_fsg_module():
-    """Load read-only archived `modal_fsg_hmc.py` for exact Condon-Shortley basis."""
-    if "_readonly_archived_fsg" in sys.modules:
-        return sys.modules["_readonly_archived_fsg"]
+    """Load pure-CPU functions from untouched `modal_fsg_hmc.py` without Modal SDK setup."""
     if not ARCHIVED_FSG_PATH.exists():
         raise FileNotFoundError(f"Read-only archived file missing: {ARCHIVED_FSG_PATH}")
-    spec = importlib.util.spec_from_file_location("_readonly_archived_fsg", ARCHIVED_FSG_PATH)
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"Failed to load {ARCHIVED_FSG_PATH}")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["_readonly_archived_fsg"] = mod
-    spec.loader.exec_module(mod)
-    return mod
+    bridge = _load_bridge_module()
+    return bridge._load_archived_fsg_cpu_functions(ARCHIVED_FSG_PATH)
 
 
 # =============================================================================
@@ -150,7 +143,9 @@ def solve_periodic_cosh_mass(ratio: float, dt: int, Nt: int) -> float:
     # At w = 0, cosh ratio = 1.0. For dt < T - 0.5, |x1| < |x0| so ratio strictly decreases in (0, 1].
     if abs(x1) >= abs(x0):
         return float("nan")
-    if ratio >= 1.0:
+    if ratio > 1.0:
+        return float("nan")
+    if ratio == 1.0:
         return 0.0
 
     def f(w: float) -> float:
@@ -703,7 +698,7 @@ def _split_rhat(series_2d: np.ndarray) -> float:
     W = float(vars_.mean())
     B = float(half * means.var(ddof=1))
     if W <= 1e-30:
-        return 1.0
+        return float("inf") if B > 1e-30 else 1.0
     var_hat = ((half - 1.0) / half) * W + (1.0 / half) * B
     return float(math.sqrt(max(1.0, var_hat / W)))
 
@@ -1578,11 +1573,13 @@ def _ch_np_last3(dF: np.ndarray) -> np.ndarray:
 def run_fuzzy_s2n_compatibility_audit(
     N_list: tuple[int, ...] = (6, 8, 10, 12, 16, 20, 24, 32),
 ) -> dict[str, Any]:
-    """Quantify whether a fuzzy-S^2_N angular truncation (`S_redTT_fuzzyN`) of `S_redTT_HMC`
-    preserves:
+    """Quantify whether a fuzzy-S^2_N angular truncation (`S_redTT_fuzzyN`) preserves:
       (1) the exact global positive action lower bound S >= (1 - w_0) S_2 >= 0,
       (2) exact O(1/N^2) parity-symmetrized convergence of V_2, V_3, V_{4,curv},
-          V_{4,lich}, T_4, and TT divergence defect to continuum S^2 integrals,
+          T_4, TT divergence defect, and the reduced quadratic Lichnerowicz exchange
+          `V_{4,lich}^{red}` (from R_2^{red} = -G_1 : G_1 inverted with the S^2
+          Laplacian, omitting 3D div(tr G_2) and -0.5 Q:(-Delta Q) present in
+          3D S_redTT_HMC) to continuum S^2 integrals,
       (3) detection of O(1/N) parity-odd & Hermiticity violation under unsymmetrized
           associative matrix product tamper.
     Explicitly distinct from archived `S_FSG` (`modal_fsg_hmc.py`, read-only and untouched).
@@ -1657,6 +1654,7 @@ def run_fuzzy_s2n_compatibility_audit(
             + 0.5 * np.einsum("...ij,...kil,...ljk->...", Q2, G1, G1)
         )
         V4_curv = -2.0 * float(np.sum(W2D * L4))
+        # Reduced quadratic S^2 Lichnerowicz exchange R2_red = -G1 : G1 (omits 3D div(tr G2) and -0.5 Q:(-Delta Q))
         R2_src = -np.einsum("...kjl,...ljk->...", G1, G1)
         V4_lich = 0.0
         for j in range(1, 9):
@@ -1827,6 +1825,7 @@ def run_fuzzy_s2n_compatibility_audit(
                         L4_mat += 0.5 * prod(Q2[i, j], prod(G1[k, i, l], G1[l, j, k]))
         V4_curv = -2.0 * float(np.real(np.trace(L4_mat)) / float(N))
 
+        # Reduced quadratic S^2_N Lichnerowicz exchange R2_red = -G1 : G1 (matches continuum S^2 benchmark above)
         R2_mat = np.zeros((N, N), dtype=np.complex128)
         for k in range(3):
             for j in range(3):
@@ -2043,10 +2042,6 @@ def main() -> None:
     )
 
 
-if __name__ == "__main__":
-    main()
-
-
 # =============================================================================
 # 6. Modal GPU Parallel Multi-Coupling & w_0 Sweep (`modal run hmc_oneloop_observable_map.py`)
 #    Every Modal function has timeout=900 as required. Never executes on local import/pytest!
@@ -2248,3 +2243,7 @@ if _modal is not None and (
                 flush=True,
             )
         print(f"Wrote {out_path}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

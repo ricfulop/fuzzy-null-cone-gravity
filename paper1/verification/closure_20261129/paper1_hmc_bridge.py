@@ -24,12 +24,14 @@ and alias-free spatial grid L >= 4*k_max + 1:
     with w_0 in (0, 1) (default 0.5), which:
       (1) Matches V_2^EH, kappa V_3^EH, and kappa^2 V_4^EH IDENTICALLY (regulator enters at O(kappa^5 Q^7)!),
       (2) Provably satisfies (1 - w_0) V_2^EH < V_redTT[Q] < (1 + w_0) V_2^EH globally for ALL Q != 0,
-      (3) Preserves exact Euclidean time-translation and reflection positivity per slice.
+      (3) Preserves exact Euclidean time-translation symmetry and passes sampled
+          two-point reflection-positivity diagnostics (Hankel/Toeplitz PSD tests).
   - Exact O(N log N) Fourier-Accelerated HMC (FAHMC) preconditioning in Euclidean time.
 """
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import importlib.util
 import itertools
@@ -38,6 +40,7 @@ import math
 import os
 import sys
 import time
+import types
 from pathlib import Path
 from typing import Any
 
@@ -45,11 +48,41 @@ import numpy as np
 import torch
 
 
-_HERE = Path(__file__).resolve()
-_PAPER1_DIR = _HERE.parents[2]
-_REPO_ROOT = _HERE.parents[3]
-REPO_PAPER1_HMC = _PAPER1_DIR / "verification/modal_fsg_hmc.py"
-REPO_PAPER2_BS = _REPO_ROOT / "paper2/verification/bondi_sachs_4pt_scattering.py"
+def _resolve_repo_audit_paths() -> tuple[Path, Path]:
+    """Lazily resolve repo-relative paths for Paper I/II cross-audit scripts.
+
+    Kept inside helper scope rather than module top-level so importing this module
+    from flat container paths (e.g. `/root/paper1_hmc_bridge.py`) never fails.
+    """
+    here = Path(__file__).resolve()
+    paper1_dir = here.parents[2]
+    repo_root = here.parents[3]
+    return paper1_dir / "verification/modal_fsg_hmc.py", repo_root / "paper2/verification/bondi_sachs_4pt_scattering.py"
+
+
+def _load_archived_fsg_cpu_functions(path: Path):
+    """Extract and execute only pure-CPU functions from untouched `modal_fsg_hmc.py`.
+
+    Excludes `import modal`, `app`/`vol`/`image` declarations, and `@app.*`
+    Modal endpoints so offline CPU verification needs no Modal SDK or network
+    while keeping `modal_fsg_hmc.py` and its SHA-256 bit-for-bit untouched.
+    """
+    src = path.read_text(encoding="utf-8")
+    tree = ast.parse(src, filename=str(path))
+    kept: list[ast.stmt] = []
+    for node in tree.body:
+        if isinstance(node, ast.Import) and any(alias.name == "modal" for alias in node.names):
+            continue
+        if isinstance(node, ast.ImportFrom) and node.module == "modal":
+            continue
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            kept.append(node)
+        elif isinstance(node, ast.FunctionDef) and not node.decorator_list:
+            kept.append(node)
+    mod = types.ModuleType("_readonly_archived_fsg_cpu")
+    mod.__file__ = str(path)
+    exec(compile(ast.Module(body=kept, type_ignores=[]), str(path), "exec"), mod.__dict__)
+    return mod
 
 
 def sha256_file(path: Path) -> str:
@@ -71,11 +104,12 @@ def _load_module(name: str, path: Path):
 # =============================================================================
 def audit_archived_s_fsg_vs_einstein() -> dict[str, Any]:
     """Extract quadratic, cubic, quartic vertices and exact symmetries directly from
-    archived modal_fsg_hmc.py on CPU (FP64) and compare quantitatively against
-    continuum Bondi-Sachs / Einstein-Hilbert and reduced ADM TT gravity."""
+    archived modal_fsg_hmc.py on CPU (FP64) without importing/initializing Modal,
+    and compare quantitatively against continuum Bondi-Sachs and reduced ADM TT gravity."""
     t0 = time.monotonic()
-    fsg = _load_module("_archived_fsg_hmc", REPO_PAPER1_HMC)
-    bs = _load_module("_paper2_bs_4pt", REPO_PAPER2_BS)
+    fsg_path, bs_path = _resolve_repo_audit_paths()
+    fsg = _load_archived_fsg_cpu_functions(fsg_path)
+    bs = _load_module("_paper2_bs_4pt", bs_path)
 
     device = torch.device("cpu")
     Nt, Nr = 4, 4
@@ -275,8 +309,8 @@ def audit_archived_s_fsg_vs_einstein() -> dict[str, Any]:
     ]
 
     return {
-        "archived_s_fsg_sha256": sha256_file(REPO_PAPER1_HMC),
-        "paper2_bondi_sachs_sha256": sha256_file(REPO_PAPER2_BS),
+        "archived_s_fsg_sha256": sha256_file(fsg_path),
+        "paper2_bondi_sachs_sha256": sha256_file(bs_path),
         "elapsed_seconds": round(time.monotonic() - t0, 4),
         "continuum_einstein_m3_benchmark": {
             "m3_eh_abs": m3_einstein_abs,
@@ -368,6 +402,57 @@ def verify_continuum_m3_from_r3(bs) -> dict[str, Any]:
 # =============================================================================
 # Part (b): Corrected Reduced-TT Positive Euclidean Lattice HMC Engine (S_redTT_HMC)
 # =============================================================================
+class _TrLogSinhSqrt(torch.autograd.Function):
+    """Exact smooth trace tr(log(sinh(sqrt(A)) / sqrt(A))) for 3x3 real symmetric PSD A.
+
+    Since f(y) = log(sinh(sqrt(y))/sqrt(y)) depends symmetrically on eigenvalues and
+    grad_A tr(f(A)) = f'(A) avoids divided differences, gradients remain smooth at
+    degenerate eigenvalues (including Q == 0 where y == 0 and f'(0) = 1/6).
+    """
+
+    @staticmethod
+    def forward(ctx, A: torch.Tensor) -> torch.Tensor:
+        evals, evecs = torch.linalg.eigh(A)
+        y = evals.clamp_min(0.0)
+        small = y <= 1e-6
+        y_safe = torch.where(small, torch.ones_like(y), y)
+        x = torch.sqrt(y_safe)
+        f_small = y / 6.0 - (y * y) / 180.0 + (y * y * y) / 2835.0
+        f_large = x + torch.log1p(-torch.exp(-2.0 * x)) - torch.log(2.0 * x)
+        ctx.save_for_backward(y, evecs)
+        return torch.where(small, f_small, f_large).sum(dim=-1)
+
+    @staticmethod
+    def backward(ctx, grad_output: torch.Tensor) -> torch.Tensor:
+        y, evecs = ctx.saved_tensors
+        small = y <= 1e-6
+        y_safe = torch.where(small, torch.ones_like(y), y)
+        x = torch.sqrt(y_safe)
+        em2x = torch.exp(-2.0 * x)
+        coth_x = (1.0 + em2x) / (1.0 - em2x)
+        fp_small = (1.0 / 6.0) - y / 90.0 + (y * y) / 945.0
+        fp_large = (x * coth_x - 1.0) / (2.0 * y_safe)
+        deriv = torch.where(small, fp_small, fp_large)
+        fp_A = torch.matmul(evecs * deriv.unsqueeze(-2), evecs.transpose(-1, -2))
+        return grad_output.unsqueeze(-1).unsqueeze(-1) * fp_A
+
+
+def _exact_sl3_coset_logdet(Qf: torch.Tensor, kappa: float) -> torch.Tensor:
+    """Compute exact sum_{a<b} log(sinh(0.5*kappa*(lam_a-lam_b)) / (0.5*kappa*(lam_a-lam_b)))
+    for traceless real symmetric 3x3 Qf via A_{rs} = tr([H, J_r]^T [H, J_s]), H = 0.5*kappa*Qf.
+    """
+    H = 0.5 * kappa * Qf
+    s2inv = 1.0 / math.sqrt(2.0)
+    J = torch.zeros((3, 3, 3), dtype=Qf.dtype, device=Qf.device)
+    J[0, 1, 2], J[0, 2, 1] = s2inv, -s2inv
+    J[1, 2, 0], J[1, 0, 2] = s2inv, -s2inv
+    J[2, 0, 1], J[2, 1, 0] = s2inv, -s2inv
+    # C[r] = [H, J_r] has shape (..., 3, 3, 3)
+    C = torch.matmul(H.unsqueeze(-3), J) - torch.matmul(J, H.unsqueeze(-3))
+    A = torch.einsum("...rij,...sij->...rs", C, C)
+    return _TrLogSinhSqrt.apply(A)
+
+
 class RedTTHMCEngine:
     """Exact 4D Euclidean Reduced-TT Lattice HMC Engine (`S_redTT_HMC`).
 
@@ -655,13 +740,10 @@ class RedTTHMCEngine:
         S_pot_quad = v2_slice.sum(dim=1)
         S_pot = v_pot_slice.sum(dim=1)
 
-        # Optional exact SL(3,R)/SO(3) coset measure term -sum ln(sinh(x)/x) (subleading O(hbar))
+        # Optional exact SL(3,R)/SO(3) coset measure term -sum_{a<b} ln(sinh(x_ab)/x_ab)
         if self.include_coset_measure and self.kappa != 0.0:
-            # Smooth polynomial log(sinh(x)/x) = x^2/6 - x^4/180 + ... via invariants of traceless Q:
-            # sum_{a<b} (lam_a - lam_b)^2 = 3 tr(Q^2) (exact for traceless 3x3 Q!)
-            # Leading invariant: (kappa^2 / 8) tr(Q^2)
-            trQ2 = (Qf * Qf).sum(dim=(-1, -2))
-            S_meas = -(0.125 * self.kappa * self.kappa * trQ2.mean(dim=(1, 2, 3))).reshape(B, Nt).sum(dim=1)
+            logdet_vol = _exact_sl3_coset_logdet(Qf, self.kappa)
+            S_meas = -logdet_vol.mean(dim=(1, 2, 3)).reshape(B, Nt).sum(dim=1)
         else:
             S_meas = torch.zeros((B,), dtype=self.dtype, device=self.device)
 
@@ -814,7 +896,10 @@ class RedTTHMCEngine:
         W_var = float(chain_vars.mean())
         B_var = float(half * chain_means.var(ddof=1))
         var_hat = ((half - 1.0) / half) * W_var + (1.0 / half) * B_var
-        r_hat_S = math.sqrt(var_hat / W_var) if W_var > 0 else 1.0
+        if W_var <= 1e-30:
+            r_hat_S = float("inf") if B_var > 1e-30 else 1.0
+        else:
+            r_hat_S = math.sqrt(max(1.0, var_hat / W_var))
 
         # Creutz identity <exp(-dH)> == 1
         exp_neg_dH = float(np.mean(np.exp(-np.clip(dH_hist, -50.0, 50.0))))
@@ -1095,10 +1180,6 @@ def main() -> None:
     print(f"Wrote {out_path}")
 
 
-if __name__ == "__main__":
-    main()
-
-
 # =============================================================================
 # Optional Modal GPU Verification Entrypoint (`modal run paper1_hmc_bridge.py`)
 # Never executes during local Python runs or pytest!
@@ -1178,3 +1259,7 @@ if _modal is not None and (
             f"min_damp={gi['mean_min_regulator_damping']:.6f}"
         )
         print(f"Wrote {out_path}")
+
+
+if __name__ == "__main__":
+    main()

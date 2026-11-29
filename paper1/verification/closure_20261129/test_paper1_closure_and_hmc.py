@@ -7,8 +7,10 @@ Safe for local execution: NEVER launches Modal GPU jobs.
 
 from __future__ import annotations
 
+from fractions import Fraction
 import hashlib
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -61,22 +63,45 @@ def test_part1_certified_closure_replay_and_artifacts():
     coeffs = gr["operator_coefficients_at_3_over_2"]
     for m in range(4):
         assert coeffs[f"A_{m}"]["strictly_nonzero"] is True
-    for m in range(4, 7):
+    for m in range(4, 10):
         assert coeffs[f"A_{m}"]["certified_sign"] == 0
     assert gr["shift_invariance_passed"] is True
     assert gr["graph_identity_falsified_at_r0_3_over_2"] is True
 
     saved = json.loads((HERE / "paper1_constraint_closure_results.json").read_text())
-    assert abs(saved["certified_iv_operator_closure"]["configuration_branch"]["W4_Delta_0_1_2_3"]["mid"]
-               - cfg["W4_Delta_0_1_2_3"]["mid"]) < 1e-3
+    saved_iv = saved["certified_iv_operator_closure"]
+    scfg = saved_iv["configuration_branch"]
+    smom = saved_iv["nonzero_momentum_branch"]
+    sgr = saved_iv["compact_invariant_graph_test"]
+
+    assert saved["cross_method_agreement"]["passed"] == res["cross_method_agreement"]["passed"]
+    for key in ("Delta_0", "Omega_01", "W3_Delta_0_1_2", "W4_Delta_0_1_2_3"):
+        assert scfg[key]["certified_sign"] == cfg[key]["certified_sign"]
+        assert abs(scfg[key]["mid"] - cfg[key]["mid"]) / max(1.0, abs(cfg[key]["mid"])) < 1e-13
+        assert Fraction(scfg[key]["lo"]) <= Fraction(scfg[key]["hi"])
+    for key in ("det_v0_v1_v2_3x3", "W4_v0_v1_v2_v3_lambda"):
+        assert smom[key]["certified_sign"] == mom[key]["certified_sign"]
+        assert abs(smom[key]["mid"] - mom[key]["mid"]) / max(1.0, abs(mom[key]["mid"])) < 1e-13
+        assert Fraction(smom[key]["lo"]) <= Fraction(smom[key]["hi"])
+    assert smom["combined_phase_space_codim_E4_x_E4p"] == mom["combined_phase_space_codim_E4_x_E4p"]
+    assert sgr["shift_invariance_passed"] == gr["shift_invariance_passed"]
+    assert sgr["graph_identity_falsified_at_r0_3_over_2"] == gr["graph_identity_falsified_at_r0_3_over_2"]
+    for m in range(10):
+        k_a = f"A_{m}"
+        assert sgr["operator_coefficients_at_3_over_2"][k_a]["certified_sign"] == coeffs[k_a]["certified_sign"]
+        assert sgr["operator_coefficients_at_3_over_2"][k_a]["strictly_nonzero"] == coeffs[k_a]["strictly_nonzero"]
+        if m < 4:
+            rel_a = abs(sgr["operator_coefficients_at_3_over_2"][k_a]["mid"] - coeffs[k_a]["mid"]) / abs(coeffs[k_a]["mid"])
+            assert rel_a < 1e-13
 
 
-def test_archived_s_fsg_untouched_and_mismatches_verified():
-    """Ensure archived modal_fsg_hmc.py is bit-for-bit untouched and exhibits all
-    audited Einstein vertex/symmetry mismatches while S_redTT_HMC matches."""
+def test_archived_s_fsg_untouched_and_mismatches_verified(monkeypatch):
+    """Ensure archived modal_fsg_hmc.py is bit-for-bit untouched and offline audit
+    works cleanly with no Modal SDK available while exhibiting all mismatches."""
     fsg_sha = hashlib.sha256((PAPER1_ROOT / "verification/modal_fsg_hmc.py").read_bytes()).hexdigest()
     assert fsg_sha == EXPECTED_ARCHIVED_FSG_SHA256
 
+    monkeypatch.setitem(sys.modules, "modal", None)
     audit = bridge.audit_archived_s_fsg_vs_einstein()
     assert len(audit["s_fsg_per_N_measurements"]) == 3
     for row in audit["s_fsg_per_N_measurements"]:
@@ -202,3 +227,45 @@ def test_archived_modal_gpu_artifacts_consistent():
     assert abs(row_005["ablation_z_all_mode"]["ablation_no_lich"]) > 6.0
     for k_key in ("0.050", "0.080"):
         assert cmp["w0_regulator_independence"][k_key]["all_mode_const_test"]["max_pairwise_z"] < 2.0
+
+
+def test_numerical_edge_cases_and_exact_sl3_coset_measure():
+    """Verify cosh ratio > 1 returns NaN, distinct constant chains give non-converged R-hat,
+    and exact SL(3,R)/SO(3) coset measure remains smooth, small-Q exact, and globally confining."""
+    assert math.isnan(omap.solve_periodic_cosh_mass(1.1, 0, 16))
+    assert omap.solve_periodic_cosh_mass(1.0, 0, 16) == 0.0
+
+    stuck = np.array([[1.0, 2.0, 3.0]] * 10, dtype=np.float64)
+    assert math.isinf(omap._split_rhat(stuck))
+
+    # Even in the adversarial regime Nt=1, kappa=3.0, w0=0.5, exact coset measure stays confined
+    eng_m = bridge.RedTTHMCEngine(
+        Nt=1, k_max=1, L=6, kappa=3.0, w0=0.5, device="cpu", include_coset_measure=True
+    )
+    torch.manual_seed(77)
+    u0 = torch.randn((1, 1, eng_m.M, 2, 2), dtype=torch.float64)
+    # Small amplitude: exact logdet(sinh(dx)/dx) matches -(kappa^2/8) tr(Q^2)
+    eps_small = 1e-3
+    u_sm = eps_small * u0
+    Q_sm = eng_m.unpack_Q(u_sm)
+    S_meas_num = float(eng_m.action_components(u_sm)["S_meas"].item())
+    S_meas_quad = -(0.125 * 9.0) * float((Q_sm * Q_sm).sum(dim=(-1, -2)).mean().item())
+    assert abs(S_meas_num - S_meas_quad) / abs(S_meas_quad) < 1e-4
+
+    # Large amplitude: S_total remains strictly positive (never runs away to -inf!)
+    for scale in (1.0, 10.0, 100.0):
+        c_lg = eng_m.action_components(scale * u0)
+        assert float(c_lg["S_total"].item()) > 0.0
+
+    # Autograd smoothness & accuracy at both generic Q and degenerate Q == 0
+    for u_probe in (torch.zeros_like(u0), 0.15 * u0):
+        _, grad_auto = eng_m.action_and_grad(u_probe)
+        assert torch.all(torch.isfinite(grad_auto))
+    rng = np.random.default_rng(19)
+    dv = torch.tensor(rng.standard_normal(u0.shape), dtype=torch.float64)
+    dv /= torch.linalg.norm(dv)
+    u_p = 0.2 * u0
+    _, ga = eng_m.action_and_grad(u_p)
+    da = float((ga * dv).sum().item())
+    df = float((eng_m.total_action(u_p + 1e-6 * dv) - eng_m.total_action(u_p - 1e-6 * dv)).item() / 2e-6)
+    assert abs(da - df) / max(1e-12, abs(df)) < 1e-8

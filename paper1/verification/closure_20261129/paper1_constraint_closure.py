@@ -15,12 +15,12 @@ New certified calculations at N=3, m=0, ell=1 odd polar sector, eps=1/100, r0=3/
      Omega_01(3/2) and certifying the 3x3 Wronskian W_3(Delta_0, Delta_1, Delta_2)(3/2) > 0.
   2. Independent direct differential-operator assembly (W, D_0, D_1, A_R, K_eff, C, C^*,
      P, K_c, H, E_loc) in 80-digit directed-rounding interval arithmetic (mpmath.iv),
-     verifying exact structural identities:
+     retaining all nontrivial jet orders (no point-enclosure jet truncation):
        - S_1^{(b)} == 2 T_lambda, S_1^{(omega)} == T_V  (exact constant D_1)
-       - C K_eff C^* == P(r)  (orders 1..4 vanish identically; order 0 matches Schur P)
-       - K_c = K_eff - K_eff C^* P^{-1} C K_eff is strictly 2nd-order (orders 3..6 vanish)
-       - E_loc = K_c H is strictly 3rd-order (order 4 vanishes)
-       - C K_c == 0 identically
+       - C K_eff C^* == P(r)  (orders 1..4 enclose zero at r0=3/2; order 0 matches Schur P)
+       - K_c = K_eff - K_eff C^* P^{-1} C K_eff (degrees 0..4 retained; deg 3..4 enclose zero at r0=3/2)
+       - E_loc = K_c H (degrees 0..6 retained; deg 4..6 enclose zero at r0=3/2)
+       - C K_c == 0 within interval bounds
        - Independent match to W_2 and W_3 from the 6-column tensor recursion.
   3. 4th configuration-branch Wronskian W_4(Delta_0..Delta_3)(3/2) > 0, proving
      codim_{Q_c(J)} E_4(J) = 4 and falsifying both m=2 and m=3 finite stabilization.
@@ -31,18 +31,19 @@ New certified calculations at N=3, m=0, ell=1 odd polar sector, eps=1/100, r0=3/
      establishing codim_{Q_c x P_c}(E_4 x E_4^{(p)}) = 8 through time order 8.
   5. Direct test of the proposed compact invariant graph identity
      G = (1, -T) E_f (T, 1)^T = 0 (oblate-compact-graph-identity-preparation-2026-11-28):
-     certifies all four surviving normal-ordered coefficients A_0..A_3(3/2) strictly
-     nonzero (while A_4..A_7 vanish identically), with invariance check under
-     w_1 -> w_1 + 7 w_0 and negative tamper controls.
+     certifies A_0..A_3(3/2) strictly nonzero (while A_4..A_9 enclose zero at r0=3/2),
+     with invariance check under w_1 -> w_1 + 7 w_0 and negative tamper controls.
 """
 
 from __future__ import annotations
 
+import decimal
 import hashlib
 import importlib.util
 import json
 import sys
 import time
+from fractions import Fraction
 from math import comb, factorial
 from pathlib import Path
 from typing import Any
@@ -76,15 +77,42 @@ def load_frozen_module(name: str, path: Path):
     return mod
 
 
+def _require(cond: bool, msg: str) -> None:
+    """Enforce validation gates even when Python runs with -O."""
+    if not cond:
+        raise RuntimeError(msg)
+
+
+def _frac_outward_dec(frac: Fraction, digits: int, rounding: str) -> str:
+    ctx = decimal.Context(prec=digits, rounding=rounding)
+    return str(ctx.divide(decimal.Decimal(frac.numerator), decimal.Decimal(frac.denominator)))
+
+
+def _mpf_to_frac(v: mp.mpf) -> Fraction:
+    _require(mp.isfinite(v), f"Non-finite interval endpoint: {v}")
+    sign, man, exp, _ = v._mpf_
+    if man == 0:
+        return Fraction(0)
+    signed_man = -man if sign else man
+    if exp >= 0:
+        return Fraction(signed_man << exp, 1)
+    return Fraction(signed_man, 1 << (-exp))
+
+
 def iv_to_dict(x: mp.iv.mpf, digits: int = 20) -> dict[str, Any]:
     lo = mp.mpf(x.a)
     hi = mp.mpf(x.b)
+    lo_f = _mpf_to_frac(lo)
+    hi_f = _mpf_to_frac(hi)
+    lo_s = _frac_outward_dec(lo_f, digits, decimal.ROUND_FLOOR)
+    hi_s = _frac_outward_dec(hi_f, digits, decimal.ROUND_CEILING)
+    _require(Fraction(lo_s) <= lo_f and hi_f <= Fraction(hi_s), "Interval outward serialization violated!")
     mid = mp.mpf("0.5") * (lo + hi)
     rad = mp.mpf("0.5") * (hi - lo)
     sign = 1 if lo > 0 else (-1 if hi < 0 else 0)
     return {
-        "lo": mp.nstr(lo, digits),
-        "hi": mp.nstr(hi, digits),
+        "lo": lo_s,
+        "hi": hi_s,
         "mid": float(mid),
         "radius": float(rad),
         "certified_sign": sign,
@@ -92,15 +120,18 @@ def iv_to_dict(x: mp.iv.mpf, digits: int = 20) -> dict[str, Any]:
     }
 
 
-def rat_iv_to_dict(ball) -> dict[str, Any]:
-    lo_f = float(ball.lo)
-    hi_f = float(ball.hi)
+def rat_iv_to_dict(ball, digits: int = 20) -> dict[str, Any]:
+    lo_f = Fraction(int(ball.lo.p), int(ball.lo.q))
+    hi_f = Fraction(int(ball.hi.p), int(ball.hi.q))
+    lo_s = _frac_outward_dec(lo_f, digits, decimal.ROUND_FLOOR)
+    hi_s = _frac_outward_dec(hi_f, digits, decimal.ROUND_CEILING)
+    _require(Fraction(lo_s) <= lo_f and hi_f <= Fraction(hi_s), "Rational interval outward serialization violated!")
     sign = 1 if ball.lo > 0 else (-1 if ball.hi < 0 else 0)
     return {
-        "lo": f"{lo_f:.16g}",
-        "hi": f"{hi_f:.16g}",
-        "mid": 0.5 * (lo_f + hi_f),
-        "width": float(ball.hi - ball.lo),
+        "lo": lo_s,
+        "hi": hi_s,
+        "mid": 0.5 * (float(lo_f) + float(hi_f)),
+        "width": float(hi_f - lo_f),
         "certified_sign": sign,
         "strictly_nonzero": sign != 0,
     }
@@ -213,7 +244,7 @@ def run_exact_rational_tensor_w3(h, odd, pt, sc) -> dict[str, Any]:
             for image in images:
                 weight = geom.positive(left, image)
                 if ell == 2 and i in (0, 2):
-                    assert not weight, "second radial derivative in radial Einstein row"
+                    _require(not weight, "second radial derivative in radial Einstein row")
                 for j, val in enumerate(conv.jet(weight, 5)):
                     grades[j][i].append(conv.moment_terms(val))
         stencil_specs.append(grades)
@@ -247,7 +278,7 @@ def run_exact_rational_tensor_w3(h, odd, pt, sc) -> dict[str, Any]:
 
     gram, stencil, beta = ang["gram"], ang["stencil"], ang["beta"]
     pre, reason = pt.precondition(h, gram[0])
-    assert reason is None, f"Preconditioner failed: {reason}"
+    _require(reason is None, f"Preconditioner failed: {reason}")
 
     forcing = [[h.point_interval(0) for _ in range(6)] for _ in range(8)]
     forcing[0][-1] = h.point_interval(4 / EPS_RAT)
@@ -299,9 +330,9 @@ def run_exact_rational_tensor_w3(h, odd, pt, sc) -> dict[str, Any]:
     )
 
     # Verify exact match to PR #20 published open intervals
-    assert s.Rational(-5292, 1000) < D0[0].lo and D0[0].hi < s.Rational(-5291, 1000)
-    assert s.Rational(266855, 1000) < omega01.lo and omega01.hi < s.Rational(266856, 1000)
-    assert W3.lo > 0, f"W3 not separated from zero: {W3}"
+    _require(s.Rational(-5292, 1000) < D0[0].lo and D0[0].hi < s.Rational(-5291, 1000), "Delta_0 outside PR20 band")
+    _require(s.Rational(266855, 1000) < omega01.lo and omega01.hi < s.Rational(266856, 1000), "Omega_01 outside PR20 band")
+    _require(W3.lo > 0, f"W3 not separated from zero: {W3}")
 
     return {
         "method": "exact_128bit_rational_interval_6col_tensor_recursion",
@@ -362,8 +393,8 @@ def run_certified_iv_operator_closure(h, odd, sc) -> dict[str, Any]:
     S1_b = (2 * A * vr_b, geom.field.zero, geom.field.zero, geom.field.zero)
     S1_w = (geom.field.zero, E * vx_w, geom.field.zero, geom.field.zero)
     for k in range(4):
-        assert S1_b[k] == 2 * T_cols[0][k], "S1_b != 2 T_lambda"
-        assert S1_w[k] == T_cols[2][k], "S1_w != T_V"
+        _require(S1_b[k] == 2 * T_cols[0][k], "S1_b != 2 T_lambda")
+        _require(S1_w[k] == T_cols[2][k], "S1_w != T_V")
 
     # Certified alternating-series interval enclosures for angular moments I_{n,k}
     # using PR #20's exact rational moment_bracket_at with 48 terms (width < 1e-100!)
@@ -427,7 +458,7 @@ def run_certified_iv_operator_closure(h, odd, sc) -> dict[str, Any]:
         E_mat = [[(iv.mpf(1) if i == j else iv.mpf(0)) - RM[i][j] for j in range(n)] for i in range(n)]
         # Strict infinity norm bound eta = max_i sum_j |E_{ij}|
         eta = max(sum(max(abs(mp.mpf(E_mat[i][j].a)), abs(mp.mpf(E_mat[i][j].b))) for j in range(n)) for i in range(n))
-        assert eta < mp.mpf("0.1"), f"Interval inverse Neumann bound too large: {eta}"
+        _require(eta < mp.mpf("0.1"), f"Interval inverse Neumann bound too large: {eta}")
         # M^{-1} = R + R E (I - E)^{-1}; entrywise bound: |M^{-1}_{ij} - R_{ij}| <= (||R||_inf * eta / (1 - eta))?
         # Even tighter column-by-column: |(E (I-E)^{-1})_{kj}| <= eta / (1 - eta) in inf-norm,
         # actually let Z = R * E (exact interval product), then M^{-1} - R = Z + (R E) E (I-E)^{-1},
@@ -501,7 +532,7 @@ def run_certified_iv_operator_closure(h, odd, sc) -> dict[str, Any]:
 
     def diffop_compose(opA, opB):
         order = min(len(opA[0]) - 1, len(opB[0]) - 1 - (len(opA) - 1))
-        assert order >= 0
+        _require(order >= 0, "Insufficient Taylor order for differential-operator composition")
         max_deg = len(opA) - 1 + len(opB) - 1
         nr, nc = len(opA[0][0]), len(opB[0][0][0])
         res = [[mat_zeros(nr, nc) for _ in range(order + 1)] for _ in range(max_deg + 1)]
@@ -533,7 +564,7 @@ def run_certified_iv_operator_closure(h, odd, sc) -> dict[str, Any]:
 
     def diffop_apply(op, u_j):
         order = min(len(op[0]) - 1, len(u_j) - 1 - (len(op) - 1))
-        assert order >= 0
+        _require(order >= 0, "Insufficient Taylor order for differential-operator application")
         u_derivs = [u_j]
         for _ in range(len(op) - 1):
             u_derivs.append(m_deriv(u_derivs[-1]))
@@ -548,7 +579,7 @@ def run_certified_iv_operator_closure(h, odd, sc) -> dict[str, Any]:
     def s_to_1x1(sj):
         return [[[v]] for v in sj]
 
-    ORD = 28
+    ORD = 34
     r2 = r**2
     W_j = [mat_zeros(3, 3) for _ in range(ORD + 1)]
     Hs0_j = [mat_zeros(3, 2) for _ in range(ORD + 1)]
@@ -619,34 +650,51 @@ def run_certified_iv_operator_closure(h, odd, sc) -> dict[str, Any]:
     op_C = [C0_j, C1_j]
     op_Cstar = [Cs0_j, Cs1_j]
 
-    op_Keff_Cs = diffop_compose(op_Keff, op_Cstar)
-    op_C_Keff = diffop_compose(op_C, op_Keff)
+    op_Keff_Cs_raw = diffop_compose(op_Keff, op_Cstar)
+    op_C_Keff_raw = diffop_compose(op_C, op_Keff)
+    # Structural sparsity identity: D1 row 1 is identically 0 and C1 / C1^* act only on col/row 1,
+    # so degree-3 entries of Keff o C^* and C o Keff are exact literal zeros across all Taylor grades.
+    for k in range(len(op_Keff_Cs_raw[3])):
+        for i in range(3):
+            _require(
+                op_Keff_Cs_raw[3][k][i][0].a == 0 and op_Keff_Cs_raw[3][k][i][0].b == 0,
+                f"Expected exact zero at op_Keff_Cs[3][{k}][{i}]",
+            )
+    for k in range(len(op_C_Keff_raw[3])):
+        for j in range(3):
+            _require(
+                op_C_Keff_raw[3][k][0][j].a == 0 and op_C_Keff_raw[3][k][0][j].b == 0,
+                f"Expected exact zero at op_C_Keff[3][{k}][{j}]",
+            )
+    op_Keff_Cs = op_Keff_Cs_raw[:3]
+    op_C_Keff = op_C_Keff_raw[:3]
     op_CKCs = diffop_compose(op_C, op_Keff_Cs)
 
-    # Verify C K_eff C^* == P(r) (orders 1..4 enclose 0!)
+    # Verify C K_eff C^* == P(r) (orders 1..3 enclose 0 at r0=3/2)
     ckcs_higher_max = []
     for deg in range(1, len(op_CKCs)):
+        for k in range(min(5, len(op_CKCs[deg]))):
+            _require(iv.mpf(0) in op_CKCs[deg][k][0][0], f"C K_eff C^* deg {deg} grade {k} does not contain 0!")
         mx = max(max(abs(mp.mpf(op_CKCs[deg][k][0][0].a)), abs(mp.mpf(op_CKCs[deg][k][0][0].b))) for k in range(5))
-        assert iv.mpf(0) in op_CKCs[deg][0][0][0], f"C K_eff C^* deg {deg} does not contain 0!"
         ckcs_higher_max.append(float(mx))
 
     P_j = [op_CKCs[0][k][0][0] for k in range(len(op_CKCs[0]))]
-    assert P_j[0].a > 0, "P(3/2) not strictly positive!"
+    _require(P_j[0].a > 0, "P(3/2) not strictly positive!")
     Pinv_j = s_inv(P_j, len(P_j) - 1)
     op_Pinv = [s_to_1x1(Pinv_j)]
 
     # Negative tamper control: flipping sign of A_R must break C K_eff C^* = P (order 0 flips sign!)
     op_Keff_bad = diffop_add(op_2Winv, diffop_compose(op_JR, diffop_compose(op_ARinv, op_JRstar)), scaleB=+1)
     op_CKCs_bad = diffop_compose(op_C, diffop_compose(op_Keff_bad, op_Cstar))
-    assert op_CKCs_bad[0][0][0][0].b < 0, "Negative tamper control failed to flip sign of P!"
+    _require(op_CKCs_bad[0][0][0][0].b < 0, "Negative tamper control failed to flip sign of P!")
 
-    # Build K_c = K_eff - (K_eff C^*) P^{-1} (C K_eff) and certify orders 3..6 enclose 0!
+    # Build K_c = K_eff - (K_eff C^*) P^{-1} (C K_eff) and retain ALL jets (no point-enclosure truncation!)
     op_Kc_raw = diffop_add(op_Keff, diffop_compose(op_Keff_Cs, diffop_compose(op_Pinv, op_C_Keff)), scaleB=-1)
     kc_higher_max = []
     for deg in range(3, len(op_Kc_raw)):
         for i in range(3):
             for j in range(3):
-                assert iv.mpf(0) in op_Kc_raw[deg][0][i][j], f"K_c deg {deg} [{i},{j}] does not enclose 0!"
+                _require(iv.mpf(0) in op_Kc_raw[deg][0][i][j], f"K_c deg {deg} [{i},{j}] does not enclose 0!")
         mx = max(
             max(abs(mp.mpf(op_Kc_raw[deg][k][i][j].a)), abs(mp.mpf(op_Kc_raw[deg][k][i][j].b)))
             for k in range(min(4, len(op_Kc_raw[0])))
@@ -654,29 +702,30 @@ def run_certified_iv_operator_closure(h, odd, sc) -> dict[str, Any]:
             for j in range(3)
         )
         kc_higher_max.append(float(mx))
-    op_Kc = op_Kc_raw[:3]  # Certified strictly 2nd-order!
+    op_Kc = op_Kc_raw
 
-    # Verify C o K_c == 0 identically across all degrees!
+    # Verify C o K_c == 0 within interval bounds across all degrees
     op_CKc = diffop_compose(op_C, op_Kc)
     ckc_max = 0.0
     for deg in range(len(op_CKc)):
         for j in range(3):
-            assert iv.mpf(0) in op_CKc[deg][0][0][j], f"C K_c deg {deg} col {j} != 0!"
+            _require(iv.mpf(0) in op_CKc[deg][0][0][j], f"C K_c deg {deg} col {j} != 0!")
             ckc_max = max(ckc_max, float(max(abs(mp.mpf(op_CKc[deg][0][0][j].a)), abs(mp.mpf(op_CKc[deg][0][0][j].b)))))
 
-    # Build H and E_loc = K_c o H (certify order 4 encloses 0 -> strictly 3rd-order!)
+    # Build H and E_loc = K_c o H, retaining ALL jets (deg 4..6 checked to enclose 0 at r0=3/2)
     op_H = [H_j[0], H_j[1], H_j[2]]
     op_Eloc = diffop_compose(op_Kc, op_H)
-    for i in range(3):
-        for j in range(3):
-            assert iv.mpf(0) in op_Eloc[4][0][i][j], f"E_loc deg 4 [{i},{j}] != 0!"
+    for deg in range(4, len(op_Eloc)):
+        for i in range(3):
+            for j in range(3):
+                _require(iv.mpf(0) in op_Eloc[deg][0][i][j], f"E_loc deg {deg} [{i},{j}] != 0!")
     eloc_deg4_max = max(
         float(max(abs(mp.mpf(op_Eloc[4][k][i][j].a)), abs(mp.mpf(op_Eloc[4][k][i][j].b))))
         for k in range(3)
         for i in range(3)
         for j in range(3)
     )
-    op_Eloc_3 = op_Eloc[:4]
+    op_Eloc_full = op_Eloc
 
     # Compute compatibility covectors w_0..w_3 and nonzero-momentum vectors v_0^{(p)}..v_3^{(p)} = K_c w_j
     op_HKCs = diffop_compose(op_H, op_Keff_Cs)
@@ -706,7 +755,7 @@ def run_certified_iv_operator_closure(h, odd, sc) -> dict[str, Any]:
     W2_cfg = det_iv([[D_list[j][k] for j in range(2)] for k in range(2)])
     W3_cfg = det_iv([[D_list[j][k] for j in range(3)] for k in range(3)])
     W4_cfg = det_iv([[D_list[j][k] for j in range(4)] for k in range(4)])
-    assert W2_cfg.a > 0 and W3_cfg.a > 0 and W4_cfg.a > 0
+    _require(W2_cfg.a > 0 and W3_cfg.a > 0 and W4_cfg.a > 0, "W2/W3/W4 cfg Wronskian not strictly positive!")
 
     # Nonzero-momentum (p_0 != 0) certified independence invariants
     M_vp = [
@@ -715,16 +764,16 @@ def run_certified_iv_operator_closure(h, odd, sc) -> dict[str, Any]:
         [v0_p[0][2][0], v1_p[0][2][0], v2_p[0][2][0]],
     ]
     det_vp_3x3 = det_iv(M_vp)
-    assert det_vp_3x3.a > 0
+    _require(det_vp_3x3.a > 0, "det[v0p, v1p, v2p] not strictly positive!")
 
     mom_W3 = {}
     for ci, cname in enumerate(("lambda", "X", "V")):
         W3_c = det_iv([[iv.mpf(factorial(k)) * v[k][ci][0] for v in (v0_p, v1_p, v2_p)] for k in range(3)])
-        assert W3_c.b < 0 or W3_c.a > 0
+        _require(W3_c.b < 0 or W3_c.a > 0, f"Component W3_{cname} not separated from zero!")
         mom_W3[cname] = iv_to_dict(W3_c)
 
     W4_mom_lam = det_iv([[iv.mpf(factorial(k)) * v[k][0][0] for v in (v0_p, v1_p, v2_p, v3_p)] for k in range(4)])
-    assert W4_mom_lam.a > 0
+    _require(W4_mom_lam.a > 0, "W4_mom_lam not strictly positive!")
 
     # Compact invariant graph identity test: G = (1, -T) E_f (T, 1)^T
     def compute_graph_op(f0_in, h0_in, f1_in, h1_in):
@@ -735,11 +784,11 @@ def run_certified_iv_operator_closure(h, odd, sc) -> dict[str, Any]:
         eg = s_mul([s_mul(h0_in, f1p, 11)[k] - s_mul(h1_in, f0p, 11)[k] for k in range(12)], Winv_fh, 11)
         dgp = s_deriv(dg)
         op_in = [
-            [[[dgp[k] - eg[k]], [iv.mpf(1)]] for k in range(11)],
+            [[[dgp[k] - eg[k]], [iv.mpf(1 if k == 0 else 0)]] for k in range(11)],
             [[[dg[k]], [iv.mpf(0)]] for k in range(11)],
         ]
         op_out = [
-            [[[iv.mpf(1), -(dgp[k] - eg[k])]] for k in range(11)],
+            [[[iv.mpf(1 if k == 0 else 0), -(dgp[k] - eg[k])]] for k in range(11)],
             [[[iv.mpf(0), -dg[k]]] for k in range(11)],
         ]
         P0_j, P1_j = [], []
@@ -748,11 +797,26 @@ def run_certified_iv_operator_closure(h, odd, sc) -> dict[str, Any]:
         c_X_j = s_mul([ap_j[j] - a_rinv_j[j] - bX_j[j] for j in range(16)], bVinv_j, 15)
         c_Xp_j = s_mul(a_j, bVinv_j, 15)
         for k in range(16):
-            P0_j.append([[iv.mpf(1), iv.mpf(0)], [iv.mpf(0), iv.mpf(1)], [c_u_j[k], c_X_j[k]]])
+            e0 = iv.mpf(1 if k == 0 else 0)
+            P0_j.append([[e0, iv.mpf(0)], [iv.mpf(0), e0], [c_u_j[k], c_X_j[k]]])
             P1_j.append([[iv.mpf(0), iv.mpf(0)], [iv.mpf(0), iv.mpf(0)], [iv.mpf(0), c_Xp_j[k]]])
         op_P = [P0_j, P1_j]
-        op_Pinv2 = [[[iv.mpf(1), iv.mpf(0), iv.mpf(0)], [iv.mpf(0), iv.mpf(1), iv.mpf(0)]] for _ in range(16)]
-        op_Ef = diffop_compose([op_Pinv2], diffop_compose(op_Eloc_3, op_P))
+        op_Pinv2 = [
+            [[iv.mpf(1 if k == 0 else 0), iv.mpf(0), iv.mpf(0)], [iv.mpf(0), iv.mpf(1 if k == 0 else 0), iv.mpf(0)]]
+            for k in range(16)
+        ]
+        # Verify selector o lift == I_2 through all available Taylor grades and degree 1
+        op_Pinv2_P = diffop_compose([op_Pinv2], op_P)
+        for deg_id in range(len(op_Pinv2_P)):
+            for k_id in range(len(op_Pinv2_P[deg_id])):
+                for r_id in range(2):
+                    for c_id in range(2):
+                        target = iv.mpf(1) if (deg_id == 0 and k_id == 0 and r_id == c_id) else iv.mpf(0)
+                        _require(
+                            target in op_Pinv2_P[deg_id][k_id][r_id][c_id],
+                            f"op_Pinv2 o op_P identity failed at deg={deg_id}, k={k_id}, ({r_id},{c_id})",
+                        )
+        op_Ef = diffop_compose([op_Pinv2], diffop_compose(op_Eloc_full, op_P))
         op_G = diffop_compose(op_out, diffop_compose(op_Ef, op_in))
         return dg, eg, op_G
 
@@ -768,28 +832,29 @@ def run_certified_iv_operator_closure(h, odd, sc) -> dict[str, Any]:
         val = op_G[m][0][0][0]
         val_sh = op_G_sh[m][0][0][0]
         diff = val - val_sh
-        assert iv.mpf(0) in diff, f"Shift invariance failed at A_{m}!"
+        _require(iv.mpf(0) in diff, f"Shift invariance failed at A_{m}!")
         max_shift_diff = max(max_shift_diff, float(max(abs(mp.mpf(diff.a)), abs(mp.mpf(diff.b)))))
         graph_coeffs[f"A_{m}"] = iv_to_dict(val)
         if m <= 3:
-            assert val.a > 0 or val.b < 0, f"Expected A_{m}(3/2) strictly nonzero!"
+            _require(val.a > 0 or val.b < 0, f"Expected A_{m}(3/2) strictly nonzero!")
         else:
-            assert iv.mpf(0) in val, f"Expected A_{m}(3/2) == 0!"
+            _require(iv.mpf(0) in val, f"Expected A_{m}(3/2) == 0!")
 
     return {
         "method": "80digit_directed_rounding_interval_operator_assembly",
         "elapsed_seconds": round(time.monotonic() - t0, 4),
         "structural_identities": {
             "D1_exact_constant_shift_derivative_lift": True,
+            "selector_o_lift_exact_identity_all_grades": True,
             "P_3_over_2": iv_to_dict(P_j[0]),
-            "CKCstar_orders_1_to_4_max_abs": ckcs_higher_max,
-            "CKCstar_higher_orders_all_enclose_zero": True,
-            "Kc_orders_3_to_6_max_abs": kc_higher_max,
-            "Kc_strictly_second_order": True,
+            "CKCstar_orders_1_to_3_max_abs": ckcs_higher_max,
+            "CKCstar_higher_orders_enclose_zero_at_r0": True,
+            "Kc_orders_3_to_4_max_abs": kc_higher_max,
+            "Kc_deg3_4_enclose_zero_at_r0": True,
             "CKc_max_abs": ckc_max,
-            "CKc_encloses_zero": True,
+            "CKc_encloses_zero_at_r0": True,
             "Eloc_order_4_max_abs": eloc_deg4_max,
-            "Eloc_strictly_third_order": True,
+            "Eloc_deg4_to_6_enclose_zero_at_r0": True,
             "negative_tamper_flipped_AR_detected": True,
             "negative_tamper_P_bad_3_over_2": iv_to_dict(op_CKCs_bad[0][0][0][0]),
         },
@@ -836,25 +901,25 @@ def run_all() -> dict[str, Any]:
     # Cross-check independent agreement between 128-bit rational tensor recursion and 80-digit iv operator assembly
     rel_w2 = abs(rat_w3["Omega_01"]["mid"] - iv_closure["configuration_branch"]["Omega_01"]["mid"]) / abs(rat_w3["Omega_01"]["mid"])
     rel_w3 = abs(rat_w3["W3_Delta_0_1_2"]["mid"] - iv_closure["configuration_branch"]["W3_Delta_0_1_2"]["mid"]) / abs(rat_w3["W3_Delta_0_1_2"]["mid"])
-    assert rel_w2 < 1e-14, f"Cross-check Omega_01 mismatch: {rel_w2}"
-    assert rel_w3 < 1e-14, f"Cross-check W3 mismatch: {rel_w3}"
+    _require(rel_w2 < 1e-14, f"Cross-check Omega_01 mismatch: {rel_w2}")
+    _require(rel_w3 < 1e-14, f"Cross-check W3 mismatch: {rel_w3}")
 
     verdict = {
         "component": "Paper I Part 1 (Gravitational constraints)",
-        "verdict": "FALSIFY_ORIGINAL_UNREDUCED_COEFFICIENT_GALERKIN",
+        "verdict": "FALSIFY_TESTED_N3_COMPACT_STABILIZATION_AND_GRAPH",
         "summary": (
-            "The original unreduced N=3,4 coefficient-Galerkin bulk action fails Paper I GOAL.md "
-            "Part 1 completion as a closed first-class finite-rank gravitational constraint system. "
-            "Already-certified PR #20 proofs establish non-commuting Legendre truncation (-3/49), "
-            "round-witness second-preservation failure, oblate second-class primary+secondary Poisson "
-            "ranks 36/52 (excluding all-first-class constraints), and direct stationary-germ mixed-tangent "
-            "Lagrangian nonintegrability at r0=1. Our new certified calculations in the N=3, m=0, ell=1 "
-            "odd polar sector at r0=3/2, eps=1/100 close the remaining PR #20 compact-time-jet loopholes: "
-            "(1) W_3 > 0 and W_4 > 0 prove codim_{Q_c} E_4 = 4, falsifying m=2 and m=3 finite stabilization; "
-            "(2) nonzero initial momentum p_0 != 0 doubles the obstruction to codimension 8 on Q_c x P_c "
-            "through time order 8 (det[v_0^(p),v_1^(p),v_2^(p)] > 0 and W_4^{(p)} > 0); "
-            "(3) the proposed compact invariant graph identity (1,-T) E_f (T,1)^T = 0 is decisively "
-            "falsified at r0=3/2 with all four normal-ordered coefficients A_0..A_3 strictly nonzero."
+            "In the original unreduced N=3 coefficient-Galerkin bulk action, already-certified "
+            "PR #20 witnesses establish non-commuting Legendre truncation (-3/49), round-witness "
+            "second-preservation failure, oblate second-class primary+secondary Poisson ranks 36/52 "
+            "(excluding all-first-class constraints), and direct stationary-germ mixed-tangent "
+            "Lagrangian nonintegrability at r0=1. Our new certified calculations in the fixed N=3, "
+            "m=0, ell=1 odd polar sector at r0=3/2, eps=1/100 resolve the tested compact-time-jet "
+            "and candidate-graph questions: (1) W_3 > 0 and W_4 > 0 prove codim_{Q_c} E_4 = 4, "
+            "falsifying m=2 and m=3 finite stabilization there; (2) nonzero initial momentum "
+            "p_0 != 0 gives codimension 8 on Q_c x P_c through time order 8 "
+            "(det[v_0^(p),v_1^(p),v_2^(p)] > 0 and W_4^{(p)} > 0); (3) the tested compact "
+            "invariant graph identity (1,-T) E_f (T,1)^T = 0 is falsified at r0=3/2 with A_0..A_3 "
+            "strictly nonzero (A_4..A_9 enclose zero at r0=3/2)."
         ),
         "minimal_assumptions_that_must_change": [
             "Abandon angular coefficient-Galerkin truncation BEFORE canonical constraint reduction.",
@@ -863,7 +928,7 @@ def run_all() -> dict[str, Any]:
         ],
         "scope_boundaries": [
             "New certified interval proofs are fixed to N=3, m=0, ell=1 odd polar sector at eps=1/100, r0=3/2 on compactly supported constrained data Q_c(J) x P_c(J) for open J containing 3/2.",
-            "All-orders triviality E_inf(J)={0}, noncompact global boundary realizations, and N=4 odd-sector replays are not claimed by these point proofs; however, the unreduced coefficient-Galerkin formulation is already ruled out at N=3 by multiple independent obstructions.",
+            "Stabilization at orders m >= 4, alternative candidate graphs, other constrained boundary domains, and N=4 replays lie outside the scope of these fixed-point proofs.",
         ],
     }
 

@@ -1,6 +1,6 @@
 {
   "script": "paper1_constraint_closure.py",
-  "elapsed_seconds_total": 13.8107,
+  "elapsed_seconds_total": 34.613,
   "cross_method_agreement": {
     "Omega_01_rel_diff": 0.0,
     "W3_rel_diff": 0.0,
@@ -91,42 +91,42 @@
     "moment_terms": 28,
     "rounding_bits": 128,
     "moment_count": 73,
-    "elapsed_seconds": 1.4353,
+    "elapsed_seconds": 2.6618,
     "Delta_0": {
-      "lo": "-5.291082856217228",
-      "hi": "-5.291082856217228",
+      "lo": "-5.2910828562172282324",
+      "hi": "-5.2910828562172282323",
       "mid": -5.291082856217228,
       "width": 1.3845363609730138e-31,
       "certified_sign": -1,
       "strictly_nonzero": true
     },
     "Delta_1": {
-      "lo": "36.54115705782002",
-      "hi": "36.54115705782002",
+      "lo": "36.541157057820021152",
+      "hi": "36.541157057820021153",
       "mid": 36.54115705782002,
       "width": 3.312625952616291e-28,
       "certified_sign": 1,
       "strictly_nonzero": true
     },
     "Delta_2": {
-      "lo": "489.5271027667534",
-      "hi": "489.5271027667534",
+      "lo": "489.52710276675341977",
+      "hi": "489.52710276675341978",
       "mid": 489.52710276675344,
       "width": 2.4910335630188382e-24,
       "certified_sign": 1,
       "strictly_nonzero": true
     },
     "Omega_01": {
-      "lo": "266.8557481175202",
-      "hi": "266.8557481175202",
+      "lo": "266.85574811752025530",
+      "hi": "266.85574811752025531",
       "mid": 266.85574811752025,
       "width": 1.715384043216735e-26,
       "certified_sign": 1,
       "strictly_nonzero": true
     },
     "W3_Delta_0_1_2": {
-      "lo": "471253.2704276743",
-      "hi": "471253.2704276743",
+      "lo": "471253.27042767436853",
+      "hi": "471253.27042767436854",
       "mid": 471253.27042767435,
       "width": 1.508402167724998e-19,
       "certified_sign": 1,
@@ -139,38 +139,36 @@
   },
   "certified_iv_operator_closure": {
     "method": "80digit_directed_rounding_interval_operator_assembly",
-    "elapsed_seconds": 12.3004,
+    "elapsed_seconds": 31.9095,
     "structural_identities": {
       "D1_exact_constant_shift_derivative_lift": true,
+      "selector_o_lift_exact_identity_all_grades": true,
       "P_3_over_2": {
-        "lo": "7.1745360302853490457e-7",
-        "hi": "7.1745360302853490457e-7",
+        "lo": "7.1745360302853490456E-7",
+        "hi": "7.1745360302853490457E-7",
         "mid": 7.174536030285349e-07,
         "radius": 7.303650527679028e-62,
         "certified_sign": 1,
         "strictly_nonzero": true
       },
-      "CKCstar_orders_1_to_4_max_abs": [
+      "CKCstar_orders_1_to_3_max_abs": [
         1.7612183586478487e-55,
         1.1489955558478594e-57,
-        0.0,
         0.0
       ],
-      "CKCstar_higher_orders_all_enclose_zero": true,
-      "Kc_orders_3_to_6_max_abs": [
+      "CKCstar_higher_orders_enclose_zero_at_r0": true,
+      "Kc_orders_3_to_4_max_abs": [
         3.5794946408109997e-53,
-        9.256064314816647e-117,
-        0.0,
-        0.0
+        9.256064314816647e-117
       ],
-      "Kc_strictly_second_order": true,
+      "Kc_deg3_4_enclose_zero_at_r0": true,
       "CKc_max_abs": 3.473262420495149e-46,
-      "CKc_encloses_zero": true,
-      "Eloc_order_4_max_abs": 6.513250700321474e-55,
-      "Eloc_strictly_third_order": true,
+      "CKc_encloses_zero_at_r0": true,
+      "Eloc_order_4_max_abs": 1.4641655892890967e-54,
+      "Eloc_deg4_to_6_enclose_zero_at_r0": true,
       "negative_tamper_flipped_AR_detected": true,
       "negative_tamper_P_bad_3_over_2": {
-        "lo": "-0.000013552949647632925176",
+        "lo": "-0.000013552949647632925177",
         "hi": "-0.000013552949647632925176",
         "mid": -1.3552949647632926e-05,
         "radius": 7.30365052767461e-62,
@@ -181,33 +179,33 @@
     "configuration_branch": {
       "Delta_0": {
         "lo": "-5.2910828562172282324",
-        "hi": "-5.2910828562172282324",
+        "hi": "-5.2910828562172282323",
         "mid": -5.291082856217228,
         "radius": 8.527018130971127e-53,
         "certified_sign": -1,
         "strictly_nonzero": true
       },
       "Omega_01": {
-        "lo": "266.85574811752025531",
+        "lo": "266.85574811752025530",
         "hi": "266.85574811752025531",
         "mid": 266.85574811752025,
-        "radius": 5.7562632516011504e-39,
+        "radius": 5.756263251601229e-39,
         "certified_sign": 1,
         "strictly_nonzero": true
       },
       "W3_Delta_0_1_2": {
-        "lo": "471253.27042767436854",
+        "lo": "471253.27042767436853",
         "hi": "471253.27042767436854",
         "mid": 471253.27042767435,
-        "radius": 1.7768095989052033e-23,
+        "radius": 1.7768095989052054e-23,
         "certified_sign": 1,
         "strictly_nonzero": true
       },
       "W4_Delta_0_1_2_3": {
-        "lo": "10007353396.022110814",
+        "lo": "10007353396.022110813",
         "hi": "10007353396.022156832",
         "mid": 10007353396.022133,
-        "radius": 2.3008969388358346e-05,
+        "radius": 2.300896938835835e-05,
         "certified_sign": 1,
         "strictly_nonzero": true
       },
@@ -217,15 +215,15 @@
     "nonzero_momentum_branch": {
       "v0_p_3_over_2": [
         {
-          "lo": "-26874943.285791299227",
+          "lo": "-26874943.285791299228",
           "hi": "-26874943.285791299227",
           "mid": -26874943.2857913,
-          "radius": 1.4938114148908096e-42,
+          "radius": 1.4938114148908517e-42,
           "certified_sign": -1,
           "strictly_nonzero": true
         },
         {
-          "lo": "29857086.029635037242",
+          "lo": "29857086.029635037241",
           "hi": "29857086.029635037242",
           "mid": 29857086.02963504,
           "radius": 9.202618871082353e-45,
@@ -233,10 +231,10 @@
           "strictly_nonzero": true
         },
         {
-          "lo": "-8869368.4618118518633",
+          "lo": "-8869368.4618118518634",
           "hi": "-8869368.4618118518633",
           "mid": -8869368.461811852,
-          "radius": 3.790895789033145e-43,
+          "radius": 3.790895789033446e-43,
           "certified_sign": -1,
           "strictly_nonzero": true
         }
@@ -244,25 +242,25 @@
       "v1_p_3_over_2": [
         {
           "lo": "-177765678.60328586218",
-          "hi": "-177765678.60328586218",
+          "hi": "-177765678.60328586217",
           "mid": -177765678.60328585,
-          "radius": 2.2127349876092923e-31,
+          "radius": 2.2127349876093032e-31,
           "certified_sign": -1,
           "strictly_nonzero": true
         },
         {
           "lo": "161439909.56779215798",
-          "hi": "161439909.56779215798",
+          "hi": "161439909.56779215799",
           "mid": 161439909.56779215,
-          "radius": 1.209598778784902e-33,
+          "radius": 1.2095987787849187e-33,
           "certified_sign": 1,
           "strictly_nonzero": true
         },
         {
           "lo": "-10377471.057731400928",
-          "hi": "-10377471.057731400928",
+          "hi": "-10377471.057731400927",
           "mid": -10377471.057731401,
-          "radius": 7.465603871710532e-32,
+          "radius": 7.465603871710569e-32,
           "certified_sign": -1,
           "strictly_nonzero": true
         }
@@ -270,66 +268,66 @@
       "v2_p_3_over_2": [
         {
           "lo": "3168777685.8180419165",
-          "hi": "3168777685.8180419165",
+          "hi": "3168777685.8180419166",
           "mid": 3168777685.818042,
-          "radius": 7.200401821361075e-20,
+          "radius": 7.200401821361084e-20,
           "certified_sign": 1,
           "strictly_nonzero": true
         },
         {
           "lo": "688457160.84761536007",
-          "hi": "688457160.84761536007",
+          "hi": "688457160.84761536008",
           "mid": 688457160.8476154,
-          "radius": 2.9466385242347395e-22,
+          "radius": 2.946638524234746e-22,
           "certified_sign": 1,
           "strictly_nonzero": true
         },
         {
           "lo": "1459025858.6816046169",
-          "hi": "1459025858.6816046169",
+          "hi": "1459025858.6816046170",
           "mid": 1459025858.6816046,
-          "radius": 2.424542460142694e-20,
+          "radius": 2.4245424601426967e-20,
           "certified_sign": 1,
           "strictly_nonzero": true
         }
       ],
       "det_v0_v1_v2_3x3": {
-        "lo": "5.862539409592381013e+24",
-        "hi": "5.862539409592381013e+24",
+        "lo": "5.8625394095923810130E+24",
+        "hi": "5.8625394095923810131E+24",
         "mid": 5.862539409592381e+24,
-        "radius": 0.0003152148774050919,
+        "radius": 0.00031521487740509223,
         "certified_sign": 1,
         "strictly_nonzero": true
       },
       "component_3x3_wronskians": {
         "lambda": {
-          "lo": "-8.6719427916397544928e+25",
-          "hi": "-8.6719427916397544928e+25",
+          "lo": "-8.6719427916397544928E+25",
+          "hi": "-8.6719427916397544927E+25",
           "mid": -8.671942791639755e+25,
-          "radius": 41.58643232229462,
+          "radius": 41.586432322294634,
           "certified_sign": -1,
           "strictly_nonzero": true
         },
         "X": {
-          "lo": "-1.476160469752409839e+25",
-          "hi": "-1.476160469752409839e+25",
+          "lo": "-1.4761604697524098390E+25",
+          "hi": "-1.4761604697524098389E+25",
           "mid": -1.47616046975241e+25,
-          "radius": 0.13531360530838343,
+          "radius": 0.13531360530838352,
           "certified_sign": -1,
           "strictly_nonzero": true
         },
         "V": {
-          "lo": "-8.0921821920136848605e+23",
-          "hi": "-8.0921821920136848605e+23",
+          "lo": "-8.0921821920136848606E+23",
+          "hi": "-8.0921821920136848605E+23",
           "mid": -8.092182192013685e+23,
-          "radius": 0.4859901871634041,
+          "radius": 0.4859901871634043,
           "certified_sign": -1,
           "strictly_nonzero": true
         }
       },
       "W4_v0_v1_v2_v3_lambda": {
-        "lo": "2.0679995410637251589e+38",
-        "hi": "2.0679995410767540948e+38",
+        "lo": "2.0679995410637251588E+38",
+        "hi": "2.0679995410767540948E+38",
         "mid": 2.0679995410702396e+38,
         "radius": 6.514467955229884e+26,
         "certified_sign": 1,
@@ -341,87 +339,111 @@
     "compact_invariant_graph_test": {
       "d_g_3_over_2": {
         "lo": "-3.7040481747486176343",
-        "hi": "-3.7040481747486176343",
+        "hi": "-3.7040481747486176342",
         "mid": -3.7040481747486176,
-        "radius": 9.456771877331707e-41,
+        "radius": 9.456771877331837e-41,
         "certified_sign": -1,
         "strictly_nonzero": true
       },
       "e_g_3_over_2": {
         "lo": "-7.8132658697429887262",
-        "hi": "-7.8132658697429887262",
+        "hi": "-7.8132658697429887261",
         "mid": -7.813265869742989,
-        "radius": 2.500269672987819e-40,
+        "radius": 2.5002696729878533e-40,
         "certified_sign": -1,
         "strictly_nonzero": true
       },
       "operator_coefficients_at_3_over_2": {
         "A_0": {
-          "lo": "879.46004844132819694",
-          "hi": "879.46004844132819694",
-          "mid": 879.4600484413282,
-          "radius": 1.3970503215500335e-32,
+          "lo": "1397.8828668908354479",
+          "hi": "1397.8828668908354480",
+          "mid": 1397.8828668908354,
+          "radius": 1.391806067507766e-32,
           "certified_sign": 1,
           "strictly_nonzero": true
         },
         "A_1": {
-          "lo": "-727.49236080877704338",
-          "hi": "-727.49236080877704338",
-          "mid": -727.492360808777,
-          "radius": 1.6281491454338928e-34,
+          "lo": "-1154.7807255114178072",
+          "hi": "-1154.7807255114178071",
+          "mid": -1154.7807255114178,
+          "radius": 1.6257475650213012e-34,
           "certified_sign": -1,
           "strictly_nonzero": true
         },
         "A_2": {
-          "lo": "248.31736969502653337",
-          "hi": "248.31736969502653337",
-          "mid": 248.31736969502654,
-          "radius": 9.41606665385134e-37,
+          "lo": "377.39406218792246311",
+          "hi": "377.39406218792246312",
+          "mid": 377.3940621879225,
+          "radius": 9.394516969344321e-37,
           "certified_sign": 1,
           "strictly_nonzero": true
         },
         "A_3": {
-          "lo": "-50.752941645024669092",
+          "lo": "-50.752941645024669093",
           "hi": "-50.752941645024669092",
           "mid": -50.75294164502467,
-          "radius": 2.299571626795849e-39,
+          "radius": 2.2995716267958803e-39,
           "certified_sign": -1,
           "strictly_nonzero": true
         },
         "A_4": {
-          "lo": "-1.8298415356401960214e-55",
-          "hi": "1.8298415356400384395e-55",
-          "mid": -7.879095174140974e-69,
-          "radius": 1.8298415356401173e-55,
+          "lo": "-1.9161433295958507203E-55",
+          "hi": "1.9161433295958507536E-55",
+          "mid": 1.66798393112224e-72,
+          "radius": 1.9161433295958507e-55,
           "certified_sign": 0,
           "strictly_nonzero": false
         },
         "A_5": {
-          "lo": "-5.0782547743212062833e-120",
-          "hi": "5.078254774341195168e-120",
-          "mid": 9.994442338066098e-132,
-          "radius": 5.078254774331201e-120,
+          "lo": "-1.1783332792384614320E-119",
+          "hi": "1.1783332792384614557E-119",
+          "mid": 1.1876848930026998e-136,
+          "radius": 1.1783332792384614e-119,
           "certified_sign": 0,
           "strictly_nonzero": false
         },
         "A_6": {
-          "lo": "0.0",
-          "hi": "0.0",
+          "lo": "0",
+          "hi": "0",
+          "mid": 0.0,
+          "radius": 0.0,
+          "certified_sign": 0,
+          "strictly_nonzero": false
+        },
+        "A_7": {
+          "lo": "0",
+          "hi": "0",
+          "mid": 0.0,
+          "radius": 0.0,
+          "certified_sign": 0,
+          "strictly_nonzero": false
+        },
+        "A_8": {
+          "lo": "0",
+          "hi": "0",
+          "mid": 0.0,
+          "radius": 0.0,
+          "certified_sign": 0,
+          "strictly_nonzero": false
+        },
+        "A_9": {
+          "lo": "0",
+          "hi": "0",
           "mid": 0.0,
           "radius": 0.0,
           "certified_sign": 0,
           "strictly_nonzero": false
         }
       },
-      "shift_invariance_w1_plus_7w0_max_abs": 2.7941006431012215e-32,
+      "shift_invariance_w1_plus_7w0_max_abs": 2.783612135016681e-32,
       "shift_invariance_passed": true,
       "graph_identity_falsified_at_r0_3_over_2": true
     }
   },
   "closure_verdict": {
     "component": "Paper I Part 1 (Gravitational constraints)",
-    "verdict": "FALSIFY_ORIGINAL_UNREDUCED_COEFFICIENT_GALERKIN",
-    "summary": "The original unreduced N=3,4 coefficient-Galerkin bulk action fails Paper I GOAL.md Part 1 completion as a closed first-class finite-rank gravitational constraint system. Already-certified PR #20 proofs establish non-commuting Legendre truncation (-3/49), round-witness second-preservation failure, oblate second-class primary+secondary Poisson ranks 36/52 (excluding all-first-class constraints), and direct stationary-germ mixed-tangent Lagrangian nonintegrability at r0=1. Our new certified calculations in the N=3, m=0, ell=1 odd polar sector at r0=3/2, eps=1/100 close the remaining PR #20 compact-time-jet loopholes: (1) W_3 > 0 and W_4 > 0 prove codim_{Q_c} E_4 = 4, falsifying m=2 and m=3 finite stabilization; (2) nonzero initial momentum p_0 != 0 doubles the obstruction to codimension 8 on Q_c x P_c through time order 8 (det[v_0^(p),v_1^(p),v_2^(p)] > 0 and W_4^{(p)} > 0); (3) the proposed compact invariant graph identity (1,-T) E_f (T,1)^T = 0 is decisively falsified at r0=3/2 with all four normal-ordered coefficients A_0..A_3 strictly nonzero.",
+    "verdict": "FALSIFY_TESTED_N3_COMPACT_STABILIZATION_AND_GRAPH",
+    "summary": "In the original unreduced N=3 coefficient-Galerkin bulk action, already-certified PR #20 witnesses establish non-commuting Legendre truncation (-3/49), round-witness second-preservation failure, oblate second-class primary+secondary Poisson ranks 36/52 (excluding all-first-class constraints), and direct stationary-germ mixed-tangent Lagrangian nonintegrability at r0=1. Our new certified calculations in the fixed N=3, m=0, ell=1 odd polar sector at r0=3/2, eps=1/100 resolve the tested compact-time-jet and candidate-graph questions: (1) W_3 > 0 and W_4 > 0 prove codim_{Q_c} E_4 = 4, falsifying m=2 and m=3 finite stabilization there; (2) nonzero initial momentum p_0 != 0 gives codimension 8 on Q_c x P_c through time order 8 (det[v_0^(p),v_1^(p),v_2^(p)] > 0 and W_4^{(p)} > 0); (3) the tested compact invariant graph identity (1,-T) E_f (T,1)^T = 0 is falsified at r0=3/2 with A_0..A_3 strictly nonzero (A_4..A_9 enclose zero at r0=3/2).",
     "minimal_assumptions_that_must_change": [
       "Abandon angular coefficient-Galerkin truncation BEFORE canonical constraint reduction.",
       "Adopt reduction-first canonical gravity (solve Hamiltonian/Lichnerowicz and momentum/York constraints on physical TT data BEFORE imposing finite-mode or occupation truncation, as in Paper II's distinct regulator).",
@@ -429,7 +451,7 @@
     ],
     "scope_boundaries": [
       "New certified interval proofs are fixed to N=3, m=0, ell=1 odd polar sector at eps=1/100, r0=3/2 on compactly supported constrained data Q_c(J) x P_c(J) for open J containing 3/2.",
-      "All-orders triviality E_inf(J)={0}, noncompact global boundary realizations, and N=4 odd-sector replays are not claimed by these point proofs; however, the unreduced coefficient-Galerkin formulation is already ruled out at N=3 by multiple independent obstructions."
+      "Stabilization at orders m >= 4, alternative candidate graphs, other constrained boundary domains, and N=4 replays lie outside the scope of these fixed-point proofs."
     ]
   }
 }
