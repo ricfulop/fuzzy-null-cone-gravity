@@ -6,7 +6,13 @@ Companion dynamical manuscript and reproducible symbolic/numerical verification 
 
 ## Read the draft and audit
 
-- [Working draft v0.4 PDF](paper2_einstein_gravity.pdf), built from [paper2_einstein_gravity.tex](paper2_einstein_gravity.tex).
+- [Working draft v0.5 PDF](paper2_einstein_gravity.pdf), built from [paper2_einstein_gravity.tex](paper2_einstein_gravity.tex).
+- **Curated Wave 5 Research Reports (`reports/wave5-unification-2026-11-29/`):**
+  - [Track 1: Unified action, exact boundary flux, and pure-GR cavity HMC](reports/wave5-unification-2026-11-29/track1-unified-action-hmc.md)
+  - [Track 2: Unitary UV completion bakeoff and 2-loop Goroff--Sagnotti $I_3=C^3$ audit](reports/wave5-unification-2026-11-29/track2-unitary-uv-2loop.md)
+  - [Track 3: Spherical braid commutant, entangled corner dynamics, and 4D Cartan Palatini--Holst CS analysis](reports/wave5-unification-2026-11-29/track3-braid-corner-cs.md)
+  - [Track 4: Dynamical 3+1 Bondi--Sachs collapse, $\ell=2$ QNMs, and dual unitary PSSY Page curves](reports/wave5-unification-2026-11-29/track4-dynamical-collapse-page.md)
+  - [Wave 5 independent red-team provenance, 8-gate UV bakeoff synthesis, and tightened postulates](reports/wave5-unification-2026-11-29/wave5-redteam-provenance-and-synthesis.md)
 - **Curated Wave 4 Research Reports (`reports/wave4-unification-2026-11-29/`):**
   - [Covariant background-field higher-order Pauli--Villars and finite-rank 4D spectral one-loop EFT regulator](reports/wave4-unification-2026-11-29/covariant-pv-finite-rank-1loop.md)
   - [Pure-GR Brown--York cavity (zero $Q^7$) and $SO(3)$-equivariant Berezin--Toeplitz $\otimes\, U_q(\mathfrak{sl}_2)_k$ bulk--corner unification](reports/wave4-unification-2026-11-29/bulk-corner-relativity-unification.md)
@@ -79,9 +85,12 @@ python3 verification/projection_and_constraint_defects.py
 python3 figs/generate_figures.py
 python3 figs/generate_unified_figures.py
 python3 figs/generate_wave4_figures.py
+python3 figs/generate_wave5_figures.py
 OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/unified_20261129 -p 'test_*.py' -v
 OMP_NUM_THREADS=1 python3 -B -m pytest -p no:cacheprovider -v verification/wave4_20261129/
 OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/wave4_20261129 -p 'test_*.py' -v
+OMP_NUM_THREADS=1 python3 -B -m pytest -p no:cacheprovider -v verification/wave5_20261129/
+OMP_NUM_THREADS=1 uv run --isolated --no-project --with cvxpy --with clarabel --with sympy --with mpmath --with scipy --with pytest pytest -p no:cacheprovider -v verification/wave5_20261129/
 ```
 
 Build the PDF with pdfLaTeX:
@@ -105,7 +114,12 @@ pdflatex paper2_einstein_gravity.tex
   - `null_diamond_lab.py`, `test_null_diamond_lab.py` (`12/12`), `results_b2b_null_diamond.json`
   - `unified_bulk_corner_lab.py`, `test_unified_bulk_corner.py` (`10/10`), `results_trackc_unified.json`
   - `multidiamond_strong_gravity_lab.py`, `test_multidiamond_strong_gravity.py` (`9/9`), `results_multidiamond.json`
-- `verification/wave4_20261129/`: Independently red-teamed and curated Wave 4 suites (`26/26` unit tests passing locally on CPU under both `pytest` and `unittest discover`, zero GPU/Modal launches; `111/111` combined local CPU tests with Wave 3):
+- `verification/wave4_20261129/`: Independently red-teamed and curated Wave 4 suites (`26/26` unit tests passing locally on CPU under both `pytest` and `unittest discover`, zero GPU/Modal launches):
   - `covariant_pv_curated.py`, `test_covariant_pv_curated.py` (`16/16`), `results_covariant_pv_curated.json` (covariant background-field higher-order PV + finite-rank 4D spectral one-loop EFT regulator, valid below $M_{\mathrm{PV}}$, non-unitary above $s > 4 M_{\mathrm{PV}}^2$)
   - `bulk_corner_curated_lab.py`, `test_bulk_corner_curated.py` (`10/10`), `results_bulk_corner_curated.json` (zero-$Q^7$ pure-GR Brown--York cavity quantization + $SO(3)$-equivariant Berezin--Toeplitz $\otimes\, U_q(\mathfrak{sl}_2)_k$ bulk--corner unification)
-- `figs/generate_figures.py` -> `figs/fig{1,2,3}_*.{pdf,svg}`, `figs/generate_unified_figures.py` -> `figs/fig{4,5,6}_*.{pdf,svg}`, and `figs/generate_wave4_figures.py` -> `figs/fig{7,8}_*.{pdf,svg}`: Publication vector figure generators.
+- `verification/wave5_20261129/`: Independently red-teamed and curated Wave 5 suites (`38/38` red-team fixes verified; `52/52` local CPU tests passing with `0` skips under `uv`+Clarabel, `51 passed, 1 skipped` under bare system Python without `cvxpy`, zero GPU/Modal launches; `163/163` combined local CPU tests with Waves 3 and 4; offline read-only exploratory snapshots in `ref_snapshots/`):
+  - `unified_action_hmc_curated_lab.py`, `test_unified_action_hmc_curated.py` (`12/12`), `results_unified_action_hmc_curated.json` (exact DtN flux $-\partial_r\psi|_{\partial B}$, non-quadratic 2D $(E_2,B_2)$ Weyl, zero-$Q^7$ pure-GR HMC + exact transfer-operator OS + dual Stelle $R^2$ controls, curved $\alpha_{\mathrm{gf}}$, and anisotropic 3D Poisson--Bessel $R_*\to\infty$ recovery)
+  - `unitary_uv_2loop_curated_lab.py`, `test_unitary_uv_2loop_curated.py` (`20/20` `uv`+Clarabel; `19 passed, 1 skipped` bare), `results_unitary_uv_2loop_curated.json` (8-gate UV completion bakeoff `U1`--`U3`, contamination-free Clarabel cutting-plane $Q$-SDPs, modular $\mathcal{F}$/$\mathcal{F}_2$, and explicit 2-loop Goroff--Sagnotti $I_3 = C^3$ audit)
+  - `braid_corner_cs_curated_lab.py`, `test_braid_corner_cs_curated.py` (`11/11`), `results_braid_corner_cs_curated.json` (full-$d^2$ spherical braid Schur-Braid No-Go, entangled $B_6(S^2)$ corner dynamics, 4D Cartan Palatini--Holst CS derivation with $c^2(1+\gamma^2)<1$, 50-digit Immirzi roots, and microcanonical DP exponents)
+  - `dynamical_collapse_page_curated_lab.py`, `test_dynamical_collapse_page_curated.py` (`9/9`), `results_dynamical_collapse_page_curated.json` (outgoing Bondi--Sachs scalar+$\ell=2$ GW mass-loss, scaled Choptuik threshold, AH area law + Penrose, $\ell=2$ RW/Zerilli isospectrality + Price tails, converged greybody emission, and dual unconstrained/singlet Verlinde planar PSSY Page curves)
+- `figs/generate_figures.py` -> `figs/fig{1,2,3}_*.{pdf,svg}`, `figs/generate_unified_figures.py` -> `figs/fig{4,5,6}_*.{pdf,svg}`, `figs/generate_wave4_figures.py` -> `figs/fig{7,8}_*.{pdf,svg}`, and `figs/generate_wave5_figures.py` -> `figs/fig{9,10,11,12}_*.{pdf,svg}`: Publication vector figure generators.
