@@ -1,0 +1,82 @@
+{
+  "schema": "canonical-modal-control-accepted-archive-status-v1",
+  "status": "accepted_declared_exact_modal_projection_controls",
+  "accepted_utc": "2026-11-29T03:25:20.806741+00:00",
+  "run_id": "a7a9f20b-5cc8-4a5c-a78e-0e0978a16f80",
+  "experiment_id": "c05618c0-e8ba-4a48-8312-ddd302b13885",
+  "frozen_source_commit": "99b3f6305bffa4eb6a67e4da7c33a1fbf30a0893",
+  "prepared_source_commit": "94c74b1e7b28655340d4e39f7b5f166b35793524",
+  "source_Gram_dependency_run": "402e85fa-02cf-4e0d-80b5-73ba53bc9a63",
+  "acceptance_basis": [
+    "Source/driver static and targeted synthetic reviews including B1-B3 fixes",
+    "Root authentication of14executed source files against frozen Git and11imported pins",
+    "Independent stdlib Fraction replay msg_4e78b806, zero discrepancies",
+    "Supervisor-only terminal signal, matching runtime hashes, one invocation and empty child group"
+  ],
+  "root_audit": "root-audit.json",
+  "independent_review": "independent-replay/neon-canonical-modal-run-a7a9f20b-review.md",
+  "independent_review_sha256": "4b41952ff28741a0c8be1827a2b30e83aeedecb57e0a4ab6f7fa52cfccb94760",
+  "saved_replay_script_sha256": "2d9999af0b3c6bd00523070c5e7c42fa87353c74593b0ee246f423adc108d0d6",
+  "coverage": {
+    "ledger_sha256_match": true,
+    "ledger_events": 58,
+    "ledger_bytes": 32592,
+    "cases_verified": 3,
+    "profiles_reconstructed_exact": 150,
+    "profiles_nonzero": 94,
+    "profiles_zero_retained": 56,
+    "monomial_keys_checked_total": 3414,
+    "angular_norms_verified": 60,
+    "harmonic_orthogonality_pairs_verified": 870,
+    "gram_congruence_entries_verified": 100,
+    "source_covector_components_verified": 30,
+    "shear_profiles_verified": 50,
+    "shear_k_entries_checked_total": 619,
+    "shear_cancelled_to_zero_entries": 0,
+    "actively_mixed_profiles_distinct": 10,
+    "unmixed_column_profiles_identical": 40
+  },
+  "measured_support": {
+    "measured_component_max_ell": 5,
+    "measured_divergence_max_ell": 4,
+    "measured_radial_dot_max_ell": 4,
+    "measured_scalar_max_ell": 4,
+    "measured_component_max_cartesian_degree": 10,
+    "measured_divergence_max_cartesian_degree": 11,
+    "measured_radial_dot_max_cartesian_degree": 11
+  },
+  "timing": {
+    "child_seconds": 3.494168,
+    "supervisor_seconds": 3.790829,
+    "independent_saved_replay_seconds": 0.087415
+  },
+  "resource_evidence": {
+    "sampled_child_group_peak_RSS_bytes": 40091648,
+    "RSS_samples": 13,
+    "local_wall_limit_seconds": 300,
+    "sampled_child_group_RSS_limit_bytes": 2147483648,
+    "hard_memory_guarantee": false,
+    "process_group_empty": true,
+    "actual_result_ledger_replay_bytes": 379979,
+    "raw_snapshot_precedes_final_aggregate_serialization": true
+  },
+  "scientific_invocations": 1,
+  "scope": {
+    "two_declared_physical_directions_and_one_shear_only": true,
+    "exact_modal_reconstruction_validated": true,
+    "new_York_solve_performed": false,
+    "radial_integral_performed": false,
+    "g_York_available": false,
+    "g_total_available": false,
+    "kappa_available": false,
+    "Ec_available": false,
+    "gram_square_energy_available": false,
+    "u4_available": false,
+    "independent_H6_available": false,
+    "four_graviton_amplitude_available": false,
+    "field_accuracy_certified": false,
+    "fischer_internal_bits_unchecked": true
+  },
+  "upstream_boundary": "Stored replay checks arithmetic from saved catalog data; source-to-catalog generation is covered by frozen-source review and authenticated execution, not independently regenerated here.",
+  "used_authorization": "One invocation consumed; no automatic retry or reuse."
+}

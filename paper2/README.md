@@ -47,6 +47,8 @@ The following entries describe successive research checkpoints. Their historical
 
 - [Accepted exact canonical source/Gram controls](reports/quantum-bridge/canonical-source-gram-controls-pass-2026-11-29/README.md): the two declared physical directions and parity-preserving nonorthogonal shear passed all four groups, with 2,635 required check rows, 7,753 comparison cells, 30 preparation attempts and 42 expected rejections. This validates the ten-column source/Gram preparation under the declared local envelope; York pairings, physical E_c, u4, independent mixed H6 and the quantum four-point amplitude remain pending.
 
+- [Accepted exact canonical modal projection controls](reports/quantum-bridge/canonical-modal-controls-pass-2026-11-29/README.md): all 150 profiles, 60 angular norm comparisons, 50 covector shear profiles and 100 Gram-congruence entries passed for two declared directions and one nonorthogonal shear. Independent exact replay found no discrepancy and preserved all 56 zero profiles. Measured component/scalar harmonic bands are 5/4 for these inputs. York pairings, physical Ec, u4, independent mixed H6 and amplitudes remain pending.
+
 ## Reproduce all calculations and figures
 
 Install `numpy`, `scipy`, `sympy`, and `matplotlib`, then run from `paper2/`:
