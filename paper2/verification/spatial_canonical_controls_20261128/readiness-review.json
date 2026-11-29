@@ -1,0 +1,40 @@
+{
+  "schema": "spatial-canonical-controls-readiness-v1",
+  "status": "GO_for_one_bounded_control_run_not_a_scientific_result",
+  "review_scope": "Changed lifecycle behavior and affected control-callback contracts only; prior compiler/control reviews retained",
+  "prior_independent_review": "msg_b35151eb",
+  "repaired_author_handoff": "msg_6e2dcdb0",
+  "reviewer": "coordinator, independently of Neon implementation author",
+  "scientific_execution_performed": false,
+  "control_source_sha256": "9943fb034ad5e4e27fc30256e827ff12a24fc73a61d097d11555eeed2f21bcd0",
+  "compiler_sha256": "30de9d2cd3fb4ae6ec71d923f98bc03db62ab84184a4b354fdb8f50556594e3b",
+  "driver_sha256": "d1795dd615332ec2782fe33b81cc3c23f80e9c9923a33f4ad264da468ca37375",
+  "supervisor_sha256": "90776572c551e9db5798ed05c048f45ece6b44e81d5004343289c3ee89328700",
+  "targeted_tests": {
+    "python": "3.12.11",
+    "methods": 13,
+    "passed": true,
+    "transcript_sha256": "fa03258983ecb187dd1b51952200dcab81bf851e97855d311c3fdafaad314b98",
+    "transcript": "root-synthetic-test-transcript.txt",
+    "all_scientific_modules_stubbed": true
+  },
+  "validated_behavior": [
+    "Supervisor alone publishes terminal acceptance after durable execution record, source integrity and cleanup",
+    "Rogue child pass plus source mutation or cleanup failure publishes only terminal zero",
+    "Completed detail rows, compiler attempts and shared work counters persist across wall and sampled RSS stops",
+    "Ledger errors and evidence cap exhaustion fail closed",
+    "Control callback names and payload fields match unchanged accepted controls",
+    "Scientific pins, caps, directions, geometry orders and scope unchanged"
+  ],
+  "limits": [
+    "Real polynomial resource adequacy is unmeasured",
+    "Flushed JSONL survives process termination; no power-loss durability claim",
+    "RSS sampling cannot detect every transient spike",
+    "Passing source/Gram controls does not establish York, Ec, u4, independent H6 or quantum amplitudes"
+  ],
+  "staging_layout": {
+    "driver": "paper2/verification/spatial_canonical_controls_20261128",
+    "modules": "paper2/verification/quantum_bridge"
+  },
+  "source_cache_contract": "Tracked launch uses a fresh committed checkout; no pre-existing bytecode caches or alternate same-name modules"
+}

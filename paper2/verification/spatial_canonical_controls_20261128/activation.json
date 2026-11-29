@@ -1,0 +1,36 @@
+{
+  "schema": "spatial-canonical-control-activation-v1",
+  "status": "authorized_one_tracked_invocation_result_pending",
+  "authorization": {
+    "approved": true,
+    "authorized_by": "coordinator under Ric explicit resumed-work instruction",
+    "authorization_ref": "User: lets just run. I have 33% left and 2 resets.; CANON-R2 controls GO and coordinator CANON-DRIVER2 lifecycle closure",
+    "authorized_utc": "2026-11-29T01:25:47.772841+00:00",
+    "expires_utc": "2026-11-29T03:25:47.772841+00:00",
+    "scope": "One tracked local CPU source/Gram control invocation; no remote or GPU job; existing caps unchanged"
+  },
+  "source_baseline_reference": "1148410aaef98ea527e32dec16d90b32e5d32529",
+  "integration_base": "d6c74d26712d1a09beae772e227512992c48873d",
+  "config_before_sha256": "d8f8780da4bc208f06b20c31a1342f2c7858b91dae85bce44412dd0965ce2779",
+  "config_after_sha256": "922a6dac3c9e73c182e96aaeae51ead05bbd893c27c819087a964582850f1a4f",
+  "only_config_change": "launch_authorization",
+  "readiness_review_sha256": "dc366d1f0264e84215729c29f5e73916d35c6f5f97fda1ae92260e9cf5bfbcf7",
+  "fixed_run_command": "cd paper2 && uv run --isolated --no-project --python 3.12.11 python -B verification/spatial_canonical_controls_20261128/run_canonical_controls_bounded.py --config verification/spatial_canonical_controls_20261128/canonical_control_config.json --module-dir verification/quantum_bridge --fixture verification/quantum_bridge/spatial_canonical_reference.json --output-dir reports/spatial-canonical-controls-runtime",
+  "local_envelope": {
+    "target": "local_cpu",
+    "wall_seconds": 300,
+    "memory_bytes": 2147483648,
+    "sample_interval_seconds": 0.25,
+    "gpu_jobs": 0,
+    "remote_jobs": 0,
+    "rss_measurement": "sampled sum of child process-group RSS via ps; not a hard OS memory cap and cannot catch sub-interval transient spikes"
+  },
+  "author_provenance_note": "provenance.json and repair-summary.md retain the author preparation state before coordinator activation; original null-authorization artifact packages remain frozen",
+  "scientific_execution_performed_at_activation": false,
+  "archived_repair_patch": {
+    "path": "driver-repair.diff.gz",
+    "format": "deterministic gzip of exact author diff; avoids treating required diff context spaces as source whitespace",
+    "sha256": "6a7a21b580a0644b54fe09bdfc1b869e7114f4d5956d90a91875ad2bffb26907",
+    "uncompressed_sha256": "66478f5043ce5cac872a8104dec99e0d31b866761b9bdda0a7be030c8056c6f6"
+  }
+}
