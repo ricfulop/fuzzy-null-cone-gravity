@@ -1,0 +1,108 @@
+{
+  "schema": "spatial-canonical-control-driver-provenance-v1",
+  "status": "static preparation and synthetic-only tests; launch_authorization is null; no scientific execution performed",
+  "launch_authorized": false,
+  "scientific_execution": false,
+  "cap_adequacy_measured": false,
+  "baseline_commit": "1148410aaef98ea527e32dec16d90b32e5d32529",
+  "contract_source": "artifacts/coordination/original-goals-sprint-2026-11-28/canonical-control-driver-contract.md",
+  "frozen_supervisor_reference": {
+    "path": "paper1/verification/oblate_stationary_reduction_20261128/run_bounded.py",
+    "commit": "1148410aaef98ea527e32dec16d90b32e5d32529",
+    "sha256": "ec1619fd2715432bc45fe1eab2823a2df7fd5f8e6986eb4245bc81b5c16720f8"
+  },
+  "frozen_repaired_controls_handoff": {
+    "directory": "artifacts/coordination/original-goals-sprint-2026-11-28/canonical-controls-repair",
+    "status": "independently reviewed GO, static-only (CANON-R2); frozen untouched",
+    "files": {
+      "spatial_canonical_controls.py": "9943fb034ad5e4e27fc30256e827ff12a24fc73a61d097d11555eeed2f21bcd0",
+      "spatial_canonical_controls.diff": "265ee4b2c623fe4e7d32a36be11b4e71b09c69eb32de0b4eebea394674f47b6e",
+      "test_spatial_canonical_controls.py": "e0cbfaff634a2fed529a1d3afe9f87f35046d9e03c77d470827cef057cf222a4",
+      "test-transcript.txt": "abdbf87fa995dcccd5cc7ff6b06d4904c236a1bd16916d92afd0f52f6e0e7764",
+      "repair-summary.md": "70cfb4b196b88c88d745554f7ad9e2e335736fbfdef8654ebbfeb893a67c38f7"
+    }
+  },
+  "frozen_held_out_fixture": {
+    "path": "paper2/verification/quantum_bridge/spatial_canonical_reference.json",
+    "commit": "1148410aaef98ea527e32dec16d90b32e5d32529",
+    "bytes": 13367,
+    "sha256": "0571dc73742a8df834dde73b40499d3660f5ea4d4172f7eaafaa70e1cb26cc5d",
+    "role": "held-out comparison target only; never a preparation input"
+  },
+  "frozen_top_level_import_closure": {
+    "verified_by": "stdlib AST parse of git blobs at 1148410aaef98ea527e32dec16d90b32e5d32529; no scientific imports executed",
+    "top_level_solver_or_quadrature_runs": false,
+    "note": "common_regulator_identities.py defines small constant polynomials (ZERO, ONE, X) and run.py:30-33 builds tiny constant tuples (WEIGHT, K_COMPONENTS) plus sys.path.insert for paper2/verification; no solver, field constructor, or quadrature runs at import.",
+    "modules": {
+      "paper2/verification/quantum_bridge/spatial_canonical_sources.py": {
+        "bytes": 29926,
+        "sha256": "30de9d2cd3fb4ae6ec71d923f98bc03db62ab84184a4b354fdb8f50556594e3b",
+        "top_level_local_imports": []
+      },
+      "paper2/verification/quantum_bridge/reduced_gaunt_exact.py": {
+        "bytes": 10898,
+        "sha256": "7eeac1165a7fccc10d17a5b414d0ca1e91ae2be14a106a731f713e857ec004b4",
+        "top_level_local_imports": ["paper2/verification/quantum_bridge/run.py"]
+      },
+      "paper2/verification/quantum_bridge/reduced_gaunt_vertices.py": {
+        "bytes": 13319,
+        "sha256": "cd768efe6797f9aed892a41700e50fc55ea048d46a9694be9a373741653d5758",
+        "top_level_local_imports": ["paper2/verification/quantum_bridge/reduced_gaunt_exact.py"]
+      },
+      "paper2/verification/quantum_bridge/higher_local_geometry.py": {
+        "bytes": 15553,
+        "sha256": "beb2b9a7c00f414d675719f690929a6364025e2ad201adf421aef7631c47075a",
+        "top_level_local_imports": [
+          "paper2/verification/quantum_bridge/reduced_gaunt_exact.py",
+          "paper2/verification/quantum_bridge/reduced_gaunt_vertices.py"
+        ]
+      },
+      "paper2/verification/quantum_bridge/spherical_york_reference.py": {
+        "bytes": 48432,
+        "sha256": "366580b9321461ace0ce613f185e06b39ad615cd0698f544ca8cc745ed40b1eb",
+        "top_level_local_imports": [
+          "paper2/verification/quantum_bridge/kelvin_exterior_reference.py",
+          "paper2/verification/quantum_bridge/solid_harmonic_reference.py",
+          "paper2/verification/quantum_bridge/spherical_green_reference.py"
+        ]
+      },
+      "paper2/verification/quantum_bridge/run.py": {
+        "bytes": 18917,
+        "sha256": "9a223b73cb1c4e7386f6a01117ababf3588adf9f36353269ec2eb68c815aa22a",
+        "top_level_local_imports": ["paper2/verification/common_regulator_identities.py"]
+      },
+      "paper2/verification/common_regulator_identities.py": {
+        "bytes": 7997,
+        "sha256": "242aad82afe051b9eff1f84d0bfb91ad61fd4f69fa57f608196a3798cb19c1bd",
+        "top_level_local_imports": []
+      },
+      "paper2/verification/quantum_bridge/spherical_green_reference.py": {
+        "bytes": 32127,
+        "sha256": "daecd88439af4a41734c968c77ab842f04a1bc58d07742cec7f29626b572fc2e",
+        "top_level_local_imports": []
+      },
+      "paper2/verification/quantum_bridge/solid_harmonic_reference.py": {
+        "bytes": 23285,
+        "sha256": "756d1bfd162af2faed2fa71166e5e335f1fc8f06db645d1c3d4bfd51d9b04722",
+        "top_level_local_imports": []
+      },
+      "paper2/verification/quantum_bridge/kelvin_exterior_reference.py": {
+        "bytes": 12491,
+        "sha256": "5d995c6bdcded5b0d5e1920427596a20cbc756068427c4184395261be8594175",
+        "top_level_local_imports": ["paper2/verification/quantum_bridge/solid_harmonic_reference.py"]
+      }
+    }
+  },
+  "contract_checks_at_1148410": {
+    "five_polarizations_order_matches_fixture": true,
+    "tensor_from_labels_signature": "(electric, magnetic) -> symmetric TT 3x3 polynomial tensor",
+    "local_geometry_minimal_call": "local_geometry(q, s, local_R_order=0, density_order=0, york_order=1, progress=...) -> supplies q, metric[0:2], inverse[0:2], gamma[1], E[0:2], b[1], gaussian_rates; R and L are empty dicts ({}) with no scalar-curvature coefficients evaluated",
+    "fingerprint_walk_leaf_compatibility": "dict/list/tuple containers and str/int/bool/None/Fraction leaves only; max depth 9 <= 64"
+  },
+  "agreed_staging_layout": {
+    "driver_siblings_dir": "paper2/verification/spatial_canonical_controls_20261128",
+    "compiler_controls_fixture_dir": "paper2/verification/quantum_bridge",
+    "launch_from": "paper2/",
+    "interpreter_requirement": "explicitly selected isolated Python 3.12 interpreter with explicit --config, --module-dir, --fixture, --output-dir arguments (do not assume bare run.sh selects Python 3.12)"
+  }
+}

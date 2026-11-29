@@ -1,0 +1,36 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "checks"
+    },
+    {
+      "phase": "input_construction",
+      "of": 2,
+      "unit": "directions"
+    },
+    {
+      "phase": "controls",
+      "of": 4,
+      "unit": "groups"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "bundle"
+    }
+  ],
+  "brief": {
+    "question": "Do the repaired exact spatial canonical source/Gram controls pass on both archived directions (pure_momentum_axis and monopole_mixed) from minimal first-order local_geometry under a bounded local CPU envelope?",
+    "healthy": "Authorization and source/fixture hashes verify in setup; 10 raw basis tensors and first-order local_geometry (local_R_order=0, density_order=0, york_order=1) build cleanly for both directions; all 4 control groups (originals vs held-out fixture, parity-preserving nonorthogonal shear, input/geometry/resource guards, deep immutability and provenance) pass with 4 completed preparations and 0 solver/quadrature calls; durable atomic result JSON verifies before final pass emission.",
+    "noise": "Expected negative-probe compiler failures inside group 3 and group 4 carry expected_rejection=true and are normal. Exact polynomial operations have no synthetic iteration schedule; progress emits only as directions and control groups actually complete.",
+    "worth_a_flag": "Any unexpected exception, resource-cap stop (compiler, control, wall, or sampled RSS), source hash drift, missing/unpassed final JSON bundle, or nonzero Green/quadrature/geometry-rebuild counter.",
+    "from_parent": "Baseline commit 1148410aaef98ea527e32dec16d90b32e5d32529 holds the statically reviewed compiler and held-out comparison fixture; repaired controls passed 16 synthetic-only unit tests and await independent review before staging.",
+    "decided": "Local CPU only, 300 s wall, 2 GiB sampled process-group RSS, launch_authorization starts null, cap adequacy unmeasured, unmetered helper work covered only by external envelope. Passing establishes source/Gram controls only; York pairings, Ec, u4, independent H6, and amplitudes remain unavailable."
+  },
+  "watch": {
+    "minGapS": 30,
+    "maxGapS": 120
+  }
+}
