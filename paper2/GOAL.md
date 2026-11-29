@@ -51,6 +51,81 @@ measure, constraints, or gravitational boundary Hilbert space.
    appropriate quantum effective-theory predictions without assuming the
    desired microscopic completion.
 
+## Wave 4 Update (2026-11-29, Working Draft v0.4)
+
+Both independently red-teamed and curated Wave 4 packages
+(`reports/wave4-unification-2026-11-29/` and `verification/wave4_20261129/`,
+`26/26` local CPU unit tests passing under both `pytest` and `unittest discover`
+alongside `85/85` Wave 3 tests = `111/111` total, zero GPU/Modal launches;
+all `14/14` red-team curation findings resolved, `0` falsified claims) advance
+Items 1--5 while preserving strict regulator non-equivalence and explicit open
+frontiers:
+
+1. **Covariant background-field higher-order Pauli--Villars + finite-rank 4D
+   spectral one-loop EFT regulator**
+   ([report](reports/wave4-unification-2026-11-29/covariant-pv-finite-rank-1loop.md)):
+   resolves every Wave 3 3D-cutoff one-loop obstruction perturbatively below
+   $M_{\mathrm{PV}}$ ($E \ll M_{\mathrm{PV}} \ll \Lambda_{\mathrm{spec}}$)
+   directly from $\Delta^{(2)}[\bar{g}] - 2\Delta^{(1)}[\bar{g}]$ with zero
+   circularity (`0` analytic reference calls in AST across 11 core evaluators):
+   exact SymPy operators and Seeley--DeWitt $a_0=2, a_1/\bar{R}=-23/3, \frac{1}{2}a_2$,
+   5-helicity tree equivalence (`<= 4.75e-14`), continuum ($\Lambda_{\mathrm{spec}}=\infty$)
+   zero mass shift (`3.16e-14`), 2-pt/4-pt Ward (`<= 6.90e-12`), and extreme-boost
+   Lorentz invariance (`|\vec{\beta}|=0.6015`, `7.13e-12` / `1.51e-11`);
+   finite-rank radial $P_R$ symmetry residuals suppressed as $\Lambda_{\mathrm{spec}}^{-8}$
+   to `1.17e-9..3.73e-9` at ratio 16 for 6-ghost PV (vs. `9.24%..371.4%` for
+   3-ghost, with 600-cell $N_{4\mathrm{D}}=10$ explicitly scoped to UV tails and
+   shifted polynomials); non-circular 75-partition derivation of `++++`
+   ($N_{\mathrm{eff}}=10-8=2$, `8.34e-5` at $M_{\mathrm{PV}}=80$, `2.15e7x`
+   sharp-ball boundary-error drop, honest full-range $p=8$ `1.496%` plateau vs.
+   $p=12$ `0.294%` at ratio 12); covariant 4D IR eliminating the CM pinch
+   (`1.34e-11`), recovering Weinberg Re (`0.436%`) and Im (`0.0077%`) slopes,
+   matching the true massive-graviton optical theorem (`<= 7.16e-11`), and
+   reproducing the complete Dunbar--Norridge Eq. (5.8) real part including
+   $R_{\mathrm{DN}}(1682,5303,7422)$ across 5 angles to `2.03e-7..3.22e-6` with
+   zero free constants (scale invariance `1.30e-6`), plus `6/6` decisive negative
+   controls. **Explicitly non-unitary above $s > 4M_{\mathrm{PV}}^2$** (EFT
+   regulator below $M_{\mathrm{PV}}$, not a unitary UV completion; two-loop and
+   nonperturbative finite-rank covariance remain open).
+2. **Zero-$Q^7$ pure-GR Brown--York cavity quantization and $SO(3)$-equivariant
+   Berezin--Toeplitz $\otimes\, U_q(\mathfrak{sl}_2)_k$ unification**
+   ([report](reports/wave4-unification-2026-11-29/bulk-corner-relativity-unification.md)):
+   eliminates the ad-hoc $O(\kappa^5 Q^7)$ bulk wall on $B_{R_*}$ via
+   `cond = 1.0` orthogonal-sine/cosine Weyl + strictly PSD self-adjoint
+   $\hat p_D^2$ spectral brackets (`E0 = 0.991418` `E2`, `1.252454` `B2`, RS PT
+   `0.337%`/`0.368%`, total $\hat H_{\mathrm{Weyl}} > 0$ through
+   $\hbar_{\mathrm{eff}} = 5.0$ vs. bare $H_2+H_3+H_4$ plunge `-432.16`, honest
+   kinetic-only $\hat K_{\mathrm{Weyl}}$ small negativity and Weyl-vs.-LB spread
+   disclosed), converged 2D $(E_2,B_2)$ quadratic-kinetic `Q24x28`/`D_2d=22`
+   (`2.289029`) plus direct nonlinear $p\neq 0$ self-binding (`c04_EB = -0.1186`,
+   calibrated `2.2117`), and live pure-GR unified models (`U1-GR`, raw `expm`
+   `U2-GR` $G_q$-unitarity `1.09e-12`, unrounded continuous-spectrum Type
+   $\mathrm{II}_1$ `U3-GR` OS RP `+5.396e-3`). Upgrades Cartan $SO(3)$ breaking
+   and 1-sided Moyal $O(1/N)$ EP breaking to $O(1/N^2)$ Raychaudhuri (`-1.975`),
+   Witt--Jacobi (`-1.977` through $N=64$, $N=4$ $\mathrm{Cl}_5$ proof), and
+   operator-level Jordan monopole Berezin--Toeplitz EP (`-2.005`/`-2.000`, exact
+   monopole theorem `5.51e-14`; saturated cap $N=200,j=20$ sign flip `-0.0885`
+   and `17.1%`/`25.9%` split honestly reported); replaces trivial Casimir and
+   synthetic gluing proxy with $\Delta_{\mathrm{FS}}$ on $\mathrm{End}(V_{3/2})$
+   (`gap1 = 0.9255`, Jones spherical braid localization contrast), genuine
+   $U_q(\mathfrak{sl}_2)_k$ ($G_q>0$) + pure-GR $\hat H_{\mathrm{BY}}$ 3-diamond
+   $F$-move (`7.08e-16`), `1 -> 2 -> 4` subdivision (`A^-0.814`), 5-helicity KLT
+   decoupling (`A^-0.9965`), and `8/8` non-circular deconfounded tampers
+   (including Stelle ghost pole `AT7`).
+3. **Minimal Irreducible UV Postulates and remaining open frontiers**
+   ([synthesis](reports/wave4-unification-2026-11-29/wave4-redteam-provenance-and-synthesis.md)):
+   three earlier postulates are eliminated ($Q^7$ bulk wall, Cartan $SO(3)$
+   breaking, IR 1-sided Moyal $O(1/N)$ EP), leaving four explicitly declared
+   irreducible UV postulates (Planck cutoff $N^2\sim A_*/4\pi G\hbar$ with
+   $j\ll\sqrt{N}$; compact/$q$-deformed corner with $d_0\ge 2, G_q>0$; extensive
+   $\gamma_\eta\propto A_*/\ell_{\mathrm{P}}^2$; covariant 4D bulk 1-loop UV
+   regulator) and four honest open frontiers (unitary UV completion above
+   $M_{\mathrm{PV}}$ & 2-loop finite-rank covariance; non-phenomenological
+   $\partial_r\psi|_{\partial B}$ bulk--corner coupling & full multi-mode
+   non-quadratic Weyl quantization; microscopic derivation of discrete pixels
+   and Jones-braid $S^2$ localization from smooth ADM; full 3+1 dynamical
+   strong-gravity evolution/evaporation).
+
 ## Unified Wave 3 Update (2026-11-29)
 
 All seven curated Wave 3 research tracks (`reports/unified-sprint-2026-11-29/` and

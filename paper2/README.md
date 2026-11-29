@@ -6,7 +6,11 @@ Companion dynamical manuscript and reproducible symbolic/numerical verification 
 
 ## Read the draft and audit
 
-- [Working draft v0.3 PDF](paper2_einstein_gravity.pdf), built from [paper2_einstein_gravity.tex](paper2_einstein_gravity.tex).
+- [Working draft v0.4 PDF](paper2_einstein_gravity.pdf), built from [paper2_einstein_gravity.tex](paper2_einstein_gravity.tex).
+- **Curated Wave 4 Research Reports (`reports/wave4-unification-2026-11-29/`):**
+  - [Covariant background-field higher-order Pauli--Villars and finite-rank 4D spectral one-loop EFT regulator](reports/wave4-unification-2026-11-29/covariant-pv-finite-rank-1loop.md)
+  - [Pure-GR Brown--York cavity (zero $Q^7$) and $SO(3)$-equivariant Berezin--Toeplitz $\otimes\, U_q(\mathfrak{sl}_2)_k$ bulk--corner unification](reports/wave4-unification-2026-11-29/bulk-corner-relativity-unification.md)
+  - [Wave 4 independent red-team provenance, Lean 4 cross-reference, and epistemic synthesis](reports/wave4-unification-2026-11-29/wave4-redteam-provenance-and-synthesis.md)
 - **Unified Wave 3 Research Reports (`reports/unified-sprint-2026-11-29/`):**
   - [One-loop four-graviton amplitude calculation & independent red-team audit](reports/unified-sprint-2026-11-29/oneloop-4pt-amplitude-and-audit.md)
   - [Matter coupling, dual Ward identities & universal equivalence principle](reports/unified-sprint-2026-11-29/matter-coupling-and-equivalence-principle.md)
@@ -74,7 +78,10 @@ python3 verification/fuzzy_scaling_resolution.py
 python3 verification/projection_and_constraint_defects.py
 python3 figs/generate_figures.py
 python3 figs/generate_unified_figures.py
+python3 figs/generate_wave4_figures.py
 OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/unified_20261129 -p 'test_*.py' -v
+OMP_NUM_THREADS=1 python3 -B -m pytest -p no:cacheprovider -v verification/wave4_20261129/
+OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/wave4_20261129 -p 'test_*.py' -v
 ```
 
 Build the PDF with pdfLaTeX:
@@ -98,4 +105,7 @@ pdflatex paper2_einstein_gravity.tex
   - `null_diamond_lab.py`, `test_null_diamond_lab.py` (`12/12`), `results_b2b_null_diamond.json`
   - `unified_bulk_corner_lab.py`, `test_unified_bulk_corner.py` (`10/10`), `results_trackc_unified.json`
   - `multidiamond_strong_gravity_lab.py`, `test_multidiamond_strong_gravity.py` (`9/9`), `results_multidiamond.json`
-- `figs/generate_figures.py` -> `figs/fig{1,2,3}_*.{pdf,svg}` and `figs/generate_unified_figures.py` -> `figs/fig{4,5,6}_*.{pdf,svg}`: Publication vector figure generators.
+- `verification/wave4_20261129/`: Independently red-teamed and curated Wave 4 suites (`26/26` unit tests passing locally on CPU under both `pytest` and `unittest discover`, zero GPU/Modal launches; `111/111` combined local CPU tests with Wave 3):
+  - `covariant_pv_curated.py`, `test_covariant_pv_curated.py` (`16/16`), `results_covariant_pv_curated.json` (covariant background-field higher-order PV + finite-rank 4D spectral one-loop EFT regulator, valid below $M_{\mathrm{PV}}$, non-unitary above $s > 4 M_{\mathrm{PV}}^2$)
+  - `bulk_corner_curated_lab.py`, `test_bulk_corner_curated.py` (`10/10`), `results_bulk_corner_curated.json` (zero-$Q^7$ pure-GR Brown--York cavity quantization + $SO(3)$-equivariant Berezin--Toeplitz $\otimes\, U_q(\mathfrak{sl}_2)_k$ bulk--corner unification)
+- `figs/generate_figures.py` -> `figs/fig{1,2,3}_*.{pdf,svg}`, `figs/generate_unified_figures.py` -> `figs/fig{4,5,6}_*.{pdf,svg}`, and `figs/generate_wave4_figures.py` -> `figs/fig{7,8}_*.{pdf,svg}`: Publication vector figure generators.
