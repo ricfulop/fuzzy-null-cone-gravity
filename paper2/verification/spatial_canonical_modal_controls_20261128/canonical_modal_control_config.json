@@ -1,6 +1,17 @@
 {
   "schema": "spatial-canonical-modal-control-driver-config-v1",
-  "launch_authorization": null,
+  "launch_authorization": {
+    "approved": true,
+    "authorized_by": "coordinator chat_5351fc4a-9bc3-4992-9e39-0a9505c63137 under user resumed original-goal sprint authorization",
+    "authorization_ref": "User: lets just run. I have 33% left and 2 resets.; CANON-MODAL-CONTROL1",
+    "authorized_utc": "2026-11-29T03:12:49.959689+00:00",
+    "expires_utc": "2026-11-29T03:42:49.959689+00:00",
+    "max_scientific_invocations": 1,
+    "experiment_id": "c05618c0-e8ba-4a48-8312-ddd302b13885",
+    "scope": "150-profile exact modal projection controls only; local CPU; 300s wall; sampled 2GiB child process-group RSS; no retries or downstream inverses/integrals",
+    "prepared_source_commit": "94c74b1e7b28655340d4e39f7b5f166b35793524",
+    "independent_review_message": "msg_1ef8efb1"
+  },
   "purpose": "Smallest bounded local CPU modal-projection control run over the two accepted physical directions (pure_momentum_axis, monopole_mixed) plus the sheared monopole_mixed case (150 total profiles) with independent exact Cartesian reconstruction, monomial sphere-moment norm checks, and covector shear verification.",
   "envelope": {
     "target": "local_cpu",
