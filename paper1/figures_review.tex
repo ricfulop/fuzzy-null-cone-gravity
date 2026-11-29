@@ -20,7 +20,7 @@
 
 \begin{document}
 \textbf{Figure review: finite-state null-cone model}\par
-\small Main figures 1--6; additional benchmarks 7--11. Captions match the manuscript.\normalsize
+\small Main figures 1--7; additional benchmarks 8--13. Captions match the manuscript.\normalsize
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=\linewidth,height=6.6in,keepaspectratio]{figs/review_01_causal_diamond.pdf}
@@ -114,6 +114,14 @@
 \includegraphics[width=\linewidth,height=6.6in,keepaspectratio]{figs/fig7_hmc_oneloop_bridge.pdf}
 \caption{\textbf{Quantitative observable map from nonperturbative GPU HMC ($S_{\mathrm{redTT\_HMC}}$) to exact 1-loop gravity and fuzzy-$S^2_N$ truncation.} (A) All-mode $\Delta G_{\mathrm{TT}}(0)/\kappa^2$ across $\kappa \in \{0.03,0.05,0.08,0.10\}$ from 21 parallel H100 replicas ($N_\tau=16, L=10, N_{\mathrm{dof}}=3{,}968$) extrapolates linearly in $\kappa^2$ to $-0.9896 \pm 0.0142$, matching exact 1-loop self-energy ($-0.9696$, $z=-1.41$) while separating at higher $\kappa$ from 1PI Dyson resummation; inset lists diagram-ablation rejections at $\kappa=0.05$. (B) Relative shift in all-mode $G_{\mathrm{TT}}(0)$ across $w_0 \in \{0.35, 0.50, 0.80\}$ stays within $0.044\%\text{--}0.062\%$ with mean damping $\ge 0.999914$ and OS Hankel PSD ($\le 1.63\sigma$). (C) Effective-mass dispersion shift $\omega_{\mathrm{eff}}-\omega_{\mathrm{free}}$ across all 9 spatial shells matches 1-loop Dyson at $\kappa=0.05$ ($z\in[-0.81,+2.13]$). (D) In the distinct fuzzy-$S^2_N$ angular truncation $S_{\mathrm{redTT\_fuzzyN}}$, parity-symmetrized Jordan products achieve $O(N^{-2})$ convergence on all vertices and divergence residuals, whereas unsymmetrized products degrade to $O(N^{-1})$ with nonzero imaginary cubic leakage.}
 \label{fig:hmc_bridge}
+\end{figure}
+\clearpage
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth,height=6.6in,keepaspectratio]{figs/fig8_nonpert_4pt_and_fuzzy_hmc.pdf}
+\caption{\textbf{Nonperturbative four-point HMC correlators, $w_0\to 0^+$ phase diagram, multi-channel OS positivity, and dynamical fuzzy-$S^2_N$ scaling.} (A) Full-lattice connected \texttt{W\_tree} and \texttt{O\_V3ex} correlators across $L\in\{6,8,10\}$ isolate $O(\kappa^4)$ one-loop running ($5.1\sigma\text{--}5.9\sigma$) and match exact lattice PT intercepts and slopes within $|z|\le 0.97$ while rejecting missing-$V_3$ and missing-Wick tampers. (B) Ratios $(\Delta G_0/\kappa^2)/(\Delta G_0/\kappa^2)_{\mathrm{1\text{-}loop}}$ establish a $w_0$-independent Einstein plateau at large $w_0$ and smooth $S\ge(1-w_0)S_{\mathrm{quad}}$ stabilization down to $w_0=0.001$ ($0\%$ runaways vs.\ $100\%$ bare-$Q^3$ collapse at $w_0=0$). (C) Multi-channel one- and two-graviton OS Hankel defects stay within $3\sigma$ ($119/120$ overall, $90/90$ composite $2g$) while rejecting negative-norm Stelle ghost tampers. (D) Dynamical $S_{\mathrm{redTT\_fuzzyN}}$ FAHMC converges at $O(N^{-2})$ to continuum $S^2$ HMC ($135.5\times$ smaller TT divergence at $N=32$ than the $O(N^{-1})$ unsymmetrized associative tamper).}
+\label{fig:hmc_4pt}
 \end{figure}
 \clearpage
 \end{document}
