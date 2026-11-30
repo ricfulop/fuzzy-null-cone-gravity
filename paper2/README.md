@@ -6,7 +6,11 @@ Companion dynamical manuscript and reproducible symbolic/numerical verification 
 
 ## Read the draft and audit
 
-- [Working draft v0.4 PDF](paper2_einstein_gravity.pdf), built from [paper2_einstein_gravity.tex](paper2_einstein_gravity.tex).
+- [Working draft v0.5 PDF](paper2_einstein_gravity.pdf), built from [paper2_einstein_gravity.tex](paper2_einstein_gravity.tex).
+- **Curated Wave 5 Research & Red-Team Audit Reports (`reports/wave5-unified-2026-11-29/`):**
+  - [43-GPU H100 covariant 4D ADM Pauli--Villars one-loop audit and Route C pole resolution (`W4-1-FIX`)](reports/wave5-unified-2026-11-29/w4-1-fix-covariant-adm-oneloop-report.md) and [red-team audit scorecard](reports/wave5-unified-2026-11-29/w45-redteam-w41-report.md)
+  - [First-principles 4D Palatini--Holst $+\Lambda$ corner dichotomy, resolved GL FGNP ($\gamma\to\pm i$), and multi-mode Type $\mathrm{II}_1$ GSL (`W4-2`)](reports/wave5-unified-2026-11-29/w4-2-corner-action-report.md) and [red-team audit scorecard](reports/wave5-unified-2026-11-29/w45-redteam-w42-report.md)
+  - [4-GPU H100 non-time-symmetric ($K_{ij}\neq 0$) constraints, rational Bondi--Sachs scaling, and $O(dy^4)$ ingoing black-hole collapse (`W4-3-FIX`)](reports/wave5-unified-2026-11-29/w4-3-fix-dynamical-collapse-report.md) and [red-team audit scorecard](reports/wave5-unified-2026-11-29/w45-redteam-w43-report.md)
 - **Curated Wave 4 Research Reports (`reports/wave4-unification-2026-11-29/`):**
   - [Covariant background-field higher-order Pauli--Villars and finite-rank 4D spectral one-loop EFT regulator](reports/wave4-unification-2026-11-29/covariant-pv-finite-rank-1loop.md)
   - [Pure-GR Brown--York cavity (zero $Q^7$) and $SO(3)$-equivariant Berezin--Toeplitz $\otimes\, U_q(\mathfrak{sl}_2)_k$ bulk--corner unification](reports/wave4-unification-2026-11-29/bulk-corner-relativity-unification.md)
@@ -79,9 +83,12 @@ python3 verification/projection_and_constraint_defects.py
 python3 figs/generate_figures.py
 python3 figs/generate_unified_figures.py
 python3 figs/generate_wave4_figures.py
+python3 figs/generate_wave5_figures.py
 OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/unified_20261129 -p 'test_*.py' -v
 OMP_NUM_THREADS=1 python3 -B -m pytest -p no:cacheprovider -v verification/wave4_20261129/
 OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/wave4_20261129 -p 'test_*.py' -v
+OMP_NUM_THREADS=1 python3 -B -m pytest -p no:cacheprovider -v verification/wave5_20261129/
+OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/wave5_20261129 -p 'test_*.py' -v
 ```
 
 Build the PDF with pdfLaTeX:
@@ -108,4 +115,8 @@ pdflatex paper2_einstein_gravity.tex
 - `verification/wave4_20261129/`: Independently red-teamed and curated Wave 4 suites (`26/26` unit tests passing locally on CPU under both `pytest` and `unittest discover`, zero GPU/Modal launches; `111/111` combined local CPU tests with Wave 3):
   - `covariant_pv_curated.py`, `test_covariant_pv_curated.py` (`16/16`), `results_covariant_pv_curated.json` (covariant background-field higher-order PV + finite-rank 4D spectral one-loop EFT regulator, valid below $M_{\mathrm{PV}}$, non-unitary above $s > 4 M_{\mathrm{PV}}^2$)
   - `bulk_corner_curated_lab.py`, `test_bulk_corner_curated.py` (`10/10`), `results_bulk_corner_curated.json` (zero-$Q^7$ pure-GR Brown--York cavity quantization + $SO(3)$-equivariant Berezin--Toeplitz $\otimes\, U_q(\mathfrak{sl}_2)_k$ bulk--corner unification)
-- `figs/generate_figures.py` -> `figs/fig{1,2,3}_*.{pdf,svg}`, `figs/generate_unified_figures.py` -> `figs/fig{4,5,6}_*.{pdf,svg}`, and `figs/generate_wave4_figures.py` -> `figs/fig{7,8}_*.{pdf,svg}`: Publication vector figure generators.
+- `verification/wave5_20261129/`: Independently red-teamed and curated Wave 5 suites (`37/37` unit tests passing locally on CPU under both `pytest` and `unittest discover`, zero GPU/Modal launches; `148/148` combined local CPU tests across Wave 3, Wave 4, and Wave 5):
+  - `covariant_adm_oneloop/`: `covariant_adm_oneloop.py`, `test_covariant_adm_oneloop.py` (`7/7`), archived 43-GPU H100 `results_covariant_adm_oneloop.json` (`ap-NkuE9qdDo33bVr5IR5W4H8`)
+  - `corner_action/`: `corner_action_derivation.py`, `test_corner_action_derivation.py` (`13/13`), `results_corner_action_derivation.json` (plus A100 $M=12$ `ap-YUbEVXQiDyx83jDvQVFZAJ` archive)
+  - `dynamical_collapse/`: `dynamical_collapse_nullcone.py`, `test_dynamical_collapse_nullcone.py` (`17/17`), archived 4-GPU H100 `results_dynamical_collapse_gpu.json` (`ap-Xnqy4S4VtE9WFXRl1o5xJ1`)
+- `figs/generate_figures.py` -> `figs/fig{1,2,3}_*.{pdf,svg}`, `figs/generate_unified_figures.py` -> `figs/fig{4,5,6}_*.{pdf,svg}`, `figs/generate_wave4_figures.py` -> `figs/fig{7,8}_*.{pdf,svg}`, and `figs/generate_wave5_figures.py` -> `figs/fig{9,10}_*.{pdf,svg}`: Publication vector figure generators.
