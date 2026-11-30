@@ -6,7 +6,7 @@ Companion dynamical manuscript and reproducible symbolic/numerical verification 
 
 ## Read the draft and audit
 
-- [Working draft v0.5 PDF](paper2_einstein_gravity.pdf), built from [paper2_einstein_gravity.tex](paper2_einstein_gravity.tex).
+- [Working draft v0.5.1 PDF](paper2_einstein_gravity.pdf), built from [paper2_einstein_gravity.tex](paper2_einstein_gravity.tex): integrates the reduction-first canonical Gaunt bridge and analytic Brown-York/corner obstructions alongside the Wave 3, Wave 4, and Wave 5 unification suites (`148/148` local CPU tests).
 - **Curated Wave 5 Research & Red-Team Audit Reports (`reports/wave5-unified-2026-11-29/`):**
   - [43-GPU H100 covariant 4D ADM Pauli--Villars one-loop audit and Route C pole resolution (`W4-1-FIX`)](reports/wave5-unified-2026-11-29/w4-1-fix-covariant-adm-oneloop-report.md) and [red-team audit scorecard](reports/wave5-unified-2026-11-29/w45-redteam-w41-report.md)
   - [First-principles 4D Palatini--Holst $+\Lambda$ corner dichotomy, resolved GL FGNP ($\gamma\to\pm i$), and multi-mode Type $\mathrm{II}_1$ GSL (`W4-2`)](reports/wave5-unified-2026-11-29/w4-2-corner-action-report.md) and [red-team audit scorecard](reports/wave5-unified-2026-11-29/w45-redteam-w42-report.md)
