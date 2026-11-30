@@ -1,0 +1,766 @@
+\documentclass[11pt]{article}
+\usepackage[textwidth=6.3in,textheight=8.8in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[section]{placeins}
+\usepackage{natbib}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\do\_\do\-}
+\makeatother
+\renewcommand{\UrlFont}{\ttfamily\small}
+\emergencystretch=1.8em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mpl}{M_{\mathrm{Pl}}}
+\newcommand{\lpl}{\lambda_{\mathrm{Pl}}}
+\newcommand{\gthree}{\widehat{g}_3}
+\newcommand{\gfour}{\widehat{g}_4}
+\newcommand{\Reop}{\operatorname{Re}}
+\newcommand{\Imop}{\operatorname{Im}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{\textbf{Non-Projective Bounds, Dynamical Eikonal Core Scaling, and Multi-Particle Obstructions in Four-Dimensional Graviton Scattering}}
+\author{Ric Fulop\\
+Center for Bits and Atoms, Massachusetts Institute of Technology\\
+Cambridge, MA 02139, USA}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Four-dimensional gravitational S-matrix bootstrap bounds combine crossing-symmetric dispersion relations, coupled helicity partial-wave positivity, and ultraviolet-to-infrared matching across the graviton $t$-channel pole. Four open questions govern whether this framework isolates string theory or permits genuinely non-string four-dimensional UV completions: (i) how non-projective bounds at fixed Planck ratio $8\pi G M^2$ behave under finite-resolution impact-momentum sampling, (ii) what physical spectrum saturates zero-truncation non-supersymmetric coupled $(f, g, h)$ bounds near the forward limit, (iii) whether a dynamical finite-$s$ eikonal unitarization eliminates scale-free dispersion tautologies and recovers four-dimensional Schwarzschild black-hole growth $R_S \propto G_N\sqrt{s}$, and (iv) whether power-law or $D=4$-exclusive tree amplitudes survive multi-particle five- and six-point factorization.
+
+We resolve all four questions quantitatively on local CPU across certified linear programs (LPs), rotated-cone second-order cone programs (SOCPs), Level-2 coupled $2\times 2$ positive-semidefinite (PSD) semidefinite programs (SDPs), and 110-to-140-digit arbitrary-precision residue audits. First, combining Pasiecznik's four-dimensional crossing-symmetric sum rules with finite-resolution Chebyshev sampling ($a \in (-1/3, 0)$) and sparse pole subtraction ($\kappa(A_{\mathrm{eq}}): 4.4\times 10^7 \to 323$) reveals two physical dual regimes controlled by $r = J_{\max}/N_{a,\mathrm{low}}$: a crossing-preserving multi-$p$ window ($r \approx 3.0$) in which $8\pi G_{\max} M^2 = 24.22 / (\ln(2J_{\max}) - 1.103)$ ($R^2 = 0.9867$, $M/\Mpl = 3.205 \to 2.486$ for $J_{\max}=16 \to 72$), and an infrared-dominated fixed-$N_a$ plateau ($r \approx 5.0$, $90.9\%$ dual weight at $a_0$) at $8\pi G_{\max} M^2 \in [15.64, 15.95]$ ($M/\Mpl \in [3.954, 3.994]$), sitting cleanly below our exact analytical single-node Bessel-disk ceiling $16 j_{0,1} J_1(j_{0,1}) = 19.9754$ ($M/\Mpl = 4.4694$). Extremal spectra are $99.5\%$--$99.9\%$ bang-bang ($\rho_J \in \{0, 2\}$) and form constant-impact-parameter quadratic zebra bands $s \propto J^2$ ($\alpha \in [0.517, 0.564]$, band spacing $\Delta b \in [8.55, 11.43] \approx 2\pi\sqrt{3} = 10.88$), excluding linear string Regge trajectories and 4D Kerr lines at the sampling cutoff.
+
+Second, formulating the non-supersymmetric coupled $(f,g,h)$ bootstrap on an exact six-curve zero-truncation null basis at $p_{\max} = 0.995$ ($120$-digit QR orthogonality error $9.33\times 10^{-61}$) suppresses $R=10$ bounds to $g_0 \le 35.2881$ (\texttt{std}), $9.5486$ (\texttt{pg\_gap4}), and $5.8553$ (\texttt{no\_j0}). Across 21 extremal corners ($R=8,10,12$), the graviton pole ($89.11\%$--$95.37\%$ large-$b$ eikonal rays) decouples cleanly from $g_0$ ($70.65\%$--$97.66\%$ threshold states led by rank-1 $J=4$ at $m^2=1$), and forbidding states above $J = 2m^2 + 2$ renders crossing strictly infeasible. Third, matching to the 4D helicity partial-wave expansion proves $\delta_{\mathrm{eik}}(s, b) = G_N s K_0(m_{\mathrm{IR}} b)$ ($\kappa_{\mathrm{phase}} = 1.0$, matching the pole to $2.65\times 10^{-5}$, while $\kappa_{\mathrm{phase}} = 4.0$ overshoots by $4.0002\times$ and is $4/4$ Farkas-infeasible). Replacing scale-free Hankel asymptotics with a dynamical transition scale $b_{\mathrm{trans}}(s)$ driven by $R_S(s) = 2G_N\sqrt{s}$ across $4{,}926$ certified optimizations ($\max$ relative dual gap $7.02\times 10^{-10}$, Level-2 PSD SDP/LP ratio within $[1.000000000, 1.000000012]$) recovers unconstrained reflective growth $J_{\mathrm{ref}} \propto s^{0.962}$ ($\lpl = 1.0$) and $s^{0.990}$ ($\lpl = 2.0$, $R^2=1.000$), steep $D=4$ universal black-disk exclusion $\beta^* \propto \lpl^{-0.76 \text{ to } -0.96}$, and classical Eardley--Giddings $0.80\,R_S$ trapped-surface survival at $0.73\%$ Wilson-coefficient cost once $E_{\min} \ge 8M$. Finally, a 110-digit four-gate audit of 14 candidate tree-level amplitude families rules out power-law $M_{\lambda,\rho}$ completions (exact $B_2$ arc deficit $\Delta_{\mathrm{arc}} \neq 0$, BCJ defects), Coon/$q$-deformed amplitudes (concave Wigner-$d^J$ ghosts or physical $t$-branch points), three-scale sandwiches (Sylvester rank-1 $\det G < 0$), and positive doublets (six-point rank-2 defect $\Delta_{6\mathrm{pt}} > 0$), while proving that $D=4$-exclusive hypergeometric perturbations ($112{,}876\times$ $D_4/D_{10}$ window ratio) are obstructed against every KLT, $SL(2,\mathbb{C})$, or $\delta M_5 = 0$ five-point realization, sharpening the remaining open boundary to non-KLT five-point completions with $\delta M_5 \neq 0$.
+\end{abstract}
+
+\section{Introduction and Kinematic Framework}\label{sec:intro}
+
+Nonperturbative S-matrix bootstrap bounds on weakly coupled quantum gravity in four spacetime dimensions translate fundamental principles (Lorentz invariance, analyticity, crossing symmetry, and partial-wave unitarity) into quantitative constraints on higher-derivative gravitational Wilson coefficients~\citep{CEMZ2016,BernKosmopoulosZhiboedov2021,CaronHuot2022}. In $D \ge 5$, forward-limit subtracted dispersion relations admit finite-impact-parameter projective bounds, and extremal spectra under tree-level positivity have been mapped extensively in maximal supersymmetry~\citep{AlbertKnopRastelli2024} and scalar gravitational models~\citep{CheungHillmanRemmen2024,CheungRemmenSciottiTarquini2025,PengRodinaTokarevaXu2026}. In $D = 4$, by contrast, the massless graviton $t$-channel pole $8\pi G / t$ generates a logarithmic infrared divergence in fixed-$b$ impact-parameter transforms that spoils naive forward projections and entangles infrared Coulomb physics with ultraviolet heavy resonances~\citep{CaronHuot2022,HaringZhiboedov2024}.
+
+Recent advances have opened four distinct fronts toward turning the four-dimensional graviton bootstrap into a predictive diagnostic of UV physics, alongside finite-state causal-diamond models of interacting gravity~\citep{PaperI,PaperII}:
+\begin{enumerate}
+\item \textbf{Crossing-symmetric non-projective sampling:} \citet{Pasiecznik2025} derived manifestly crossing-symmetric dispersion relations for the four-dimensional MHV and helicity-coupled amplitudes $(f, g, h)$, while \citet{PengRodinaTokarevaXu2026} introduced finite-resolution Chebyshev sampling at $a_i \in (-1/3, 0)$ to deproject bounds on $8\pi G M^2$ without smeared forward wavepackets in $D \ge 5$. Uniting both methods raises the question of how the 4D $1/p^2$ pole splits non-projective bounds and what extremal spectra emerge.
+\item \textbf{Non-supersymmetric coupled $(f, g, h)$ extremal spectra:} \citet{CaronHuot2022} and \citet{AlbertKnopRastelli2024} demonstrated tight bounds on the quartic $R^4$ coefficient $g_0$ and cubic $R^3$ coupling $a_3 = \gthree/2$, yet naive finite-$k_{\mathrm{zero}}$ truncation of crossing residuals causes severe drift in non-SUSY coupled bounds, obscuring whether extremal 4D non-SUSY spectra contain a physical linear Regge trajectory.
+\item \textbf{Dynamical finite-$s$ eikonal unitarization and 4D black holes:} \citet{HaringZhiboedov2024} formulated eikonal gravitational dispersion relations, and \citet{DasSinha2026} developed an absorptive black-hole core bootstrap in $D=6$ scalar scattering. By contrast, approximating the IR graviton pole by an asymptotic $m^2 \to \infty$ scale-free Hankel integral collapses to an unphysical $G_N$-independent tautology ($g_0 = 0$), raising the question of whether a genuine finite-$s$ dynamical eikonal formulation reproduces 4D Schwarzschild black-hole growth $R_S(s) = 2G_N\sqrt{s}$ and Eardley--Giddings/Yoshino--Rychkov trapped-surface thresholds~\citep{EardleyGiddings2002,YoshinoRychkov2005} inside certified unitary SDPs.
+\item \textbf{Power-law and $D=4$-exclusive multi-particle obstructions:} \citet{CheungHillmanRemmen2024} and \citet{CheungRemmenSciottiTarquini2025} constructed power-law ($M_{\lambda,\rho}$), $q$-deformed Coon, and bespoke tree amplitudes passing subsets of scalar partial-wave positivity, while $D=4$ helicity projections permit negative or alternating subleading satellites inadmissible in $D=10$. Checking these non-ultrasoft families simultaneously against $D=4$ spinning Wigner-$d^J$ positivity, $B_2$ Regge arcs, 5-point KLT Gram positivity, 6-point factorization, and non-SUSY 4D islands determines which obstructions remain genuinely open.
+\end{enumerate}
+
+This manuscript presents a unified investigation resolving all four fronts. Throughout, we use metric signature $(-,+,+,+)$, $c = \hbar = 1$, Mandelstam invariants $s + t + u = 0$ with $t = -p^2 < 0$ in the physical dispersion regime, UV mass gap $M = 1$ (written explicitly as $M$ in scaling formulas), Newton coupling $8\pi G = \Mpl^{-2}$, and dimensionless Planck parameter
+\begin{equation}\label{eq:lambda_pl_def}
+\lpl := G_N M^2 = \frac{8\pi G M^2}{8\pi}, \qquad \frac{M}{\Mpl} = \sqrt{8\pi G M^2}.
+\end{equation}
+For four-graviton scattering, the independent helicity amplitudes are parameterized as in~\citet{CaronHuot2022,Pasiecznik2025}:
+\begin{equation}\label{eq:amp_decomp}
+M_4(1^- 2^- 3^+ 4^+) = s^4 f(s, t, u), \qquad
+M_4(1^+ 2^+ 3^+ 4^+) \sim \gthree\, s t u + \cdots,
+\end{equation}
+together with the $(-,+,+,+)$ and $(+,+,+,+)$ crossing channels $(g, h)$, where low-energy $R^3$ and $R^4$ Wilson coefficients are normalized as $a_3 = \gthree / 2$ (real by little-group rotation), $g_0 = g_4 M^6 / (8\pi G)$ in natural $8\pi G = 1$ bootstrap units (so $g_4/(8\pi G) \equiv g_0$ when $M=1$), and $f_0 = \Reop(\gfour)$ satisfying $|f_0| \le g_0$. The benchmark Type~II Virasoro--Shapiro (VS) closed-string tree amplitude
+\begin{equation}\label{eq:vs_amp}
+f_{\mathrm{VS}}(s, t, u) = \frac{\Gamma(1 - s)\Gamma(1 - t)\Gamma(1 - u)}{s t u\,\Gamma(1 + s)\Gamma(1 + t)\Gamma(1 + u)}
+\end{equation}
+sits at $(g_0, a_3, f_0) = (2\zeta(3),\, 0,\, 0)$ with $2\zeta(3) = 2.404114\dots$.
+
+Section~\ref{sec:attack4} derives the two-regime non-projective sampling duality, exact analytical Bessel-disk ceiling, $(g_4, |\gthree|)$ island shrinkage, and quadratic constant-$b$ Regge bands. Section~\ref{sec:attack1} formulates the zero-truncation six-curve non-SUSY bootstrap at $p_{\max} = 0.995$ and extracts and classifies the 21 extremal corners. Section~\ref{sec:attack2} proves the 4D dynamical eikonal normalization $\delta_{\mathrm{eik}} = G_N s K_0(m_{\mathrm{IR}} b)$, establishes 4D Schwarzschild black-hole core scaling across $4{,}926$ certified LP and Level-2 $2\times 2$ PSD SDP optimizations, and locates finite-$G_N$ islands. Section~\ref{sec:attack3} proves four arbitrary-precision multi-particle obstruction theorems across 14 candidate amplitude families, separating KLT-obstructed $D=4$-exclusive families from unconditionally ruled-out models. Section~\ref{sec:conclusion} synthesizes the unified physical picture and explicit scope limits, and Appendix~\ref{app:repro} records the computational certification ledger.
+
+\section{Non-Projective 4D Spinning Bounds and Quadratic Regge Bands}\label{sec:attack4}
+
+\subsection{Sparse crossing-symmetric Chebyshev sampling and baseline verification}
+
+Following~\citet{Pasiecznik2025}, the MHV amplitude $f(s,u)$ satisfies crossing-symmetric dispersion relations producing $B^{(1)}_n(a)$, $B^{(2)}_n(a)$, and $B^{(3)}_n(a)$ kernels parameterized by the crossing variable
+\begin{equation}\label{eq:crossing_a}
+a = \frac{s t u}{s t + t u + u s} \in \Bigl(-\frac{1}{3},\, 0\Bigr), \qquad
+x_s(\mu, a) = \sqrt{\frac{\mu + 3a}{\mu - a}},
+\end{equation}
+while the coupled $(g, h)$ channels contribute sum rules $B^{(4)}_n(a)$ and $B^{(5)}_n(a)$ isolating $|\gthree|^2$. Following~\citet{PengRodinaTokarevaXu2026}, we avoid the $a=0$ forward singularity of the 4D graviton pole without wavepacket smearing by sampling $a$ directly on shifted Chebyshev roots
+\begin{equation}\label{eq:cheb_nodes}
+a_i = -\frac{1}{6} + \frac{1}{6}\cos\!\left(\frac{(2i-1)\pi}{2N_a}\right) \in \Bigl(-\frac{1}{3},\, 0\Bigr), \qquad i = 1, \dots, N_a,
+\end{equation}
+discretizing the massive continuum above the gap $s = \mu M^2 \ge M^2$ on $\mu_z = N_\mu / z$ ($z = 1, \dots, N_\mu$, weights $d\mu = \mu^2 / N_\mu$), and expanding heavy partial waves in Wigner-$d$ polynomials:
+\begin{gather}
+d^J_{4,4}(+x) = \Bigl(\frac{1+x}{2}\Bigr)^4 P_{J-4}^{(0,8)}(x), \qquad
+d^J_{4,4}(-x) = (-1)^J \Bigl(\frac{1-x}{2}\Bigr)^4 P_{J-4}^{(8,0)}(x), \label{eq:wigner_d44}\\
+d^J_{4,0}(+x) = \sqrt{\frac{(J+4)(J+3)(J+2)(J+1)}{J(J-1)(J-2)(J-3)}} \Bigl(\frac{1-x^2}{4}\Bigr)^2 P_{J-4}^{(4,4)}(x). \label{eq:wigner_d40}
+\end{gather}
+Here $\rho_J^{++}(s) \in [0, 2]$ runs over even $J \in \{0, 2, \dots, J_{\max}\}$ (with scalar gap variants $m_{J=0}^2 \ge M^2$ for \texttt{std}, $m_{J=0}^2 \ge 4M^2$ for \texttt{gap4}, and decoupled $J=0$ for \texttt{no\_j0}), while $\rho_J^{+-}(s) \in [0, 2]$ runs over all integers $J \in \{4, \dots, J_{\max}\}$.
+
+To enforce full $2\times 2$ helicity unitarity beyond MHV alone, we supplement the LP with a Clarabel rotated-cone SOCP imposing, for every even $J \ge 4$,
+\begin{equation}\label{eq:attack4_socp}
+\begin{pmatrix}
+\rho_J^{++}(s) & \rho_J^{h}(s) \\
+\rho_J^{h}(s) & 2\rho_J^{+-}(s)
+\end{pmatrix} \succeq 0 \quad \Longleftrightarrow \quad |\rho_J^{h}(s)|^2 \le 2\,\rho_J^{++}(s)\,\rho_J^{+-}(s),
+\end{equation}
+coupled through $B^{(4)}_2(a)$ and $B^{(5)}_4(a)$ at $|\gthree|^2 = q_3$. Notably, the $B^{(3)}_2(a)$ kernel shares the exact $1/a$ pole of $B^{(1)}_2(a)$ with relative coefficient $3/2$. Applying the exact sparse basis subtraction
+\begin{equation}\label{eq:pole_sub}
+B^{(3)}_2(a) \;\longrightarrow\; B^{(3)}_2(a) - \frac{3}{2} B^{(1)}_2(a)
+\end{equation}
+preserves the feasible polytope identically while canceling the singular $1/a$ pole, collapsing the equality-matrix condition number $\kappa(A_{\mathrm{eq}})$ from $4.4 \times 10^7$ down to $323$ and reducing primal equality residuals to $\sim 10^{-18}$ ($\le 2.1\times 10^{-16}$ across all production runs).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig1_baseline_and_stability.pdf}
+\caption{Baseline verification and two-regime stability audit for the non-projective 4D spinning graviton bootstrap. Exact reproduction of~\citet{PengRodinaTokarevaXu2026} ($D=4,5,6$) and~\citet{Pasiecznik2025} 4D CSDR sum rules (to $2.35\times 10^{-19}$ on Type~II VS), $N_\mu$ convergence ($< 0.57\%$ in Regime~I, $< 0.34\%$ in Regime~II), and normalized $B^{(1)}_2$ dual marginal node weights demonstrating smooth multi-$p$ support at $r = 3.0$ ($49.92\%$ on $a_0$) versus infrared collapse onto $a_0$ at $r = 5.0$ ($90.87\%$).}
+\label{fig:a4_fig1}
+\end{figure}
+
+Figure~\ref{fig:a4_fig1} summarizes our baseline cross-checks (\texttt{baseline\_checks.json}, all passed in $65.88\text{ s}$):
+\begin{itemize}
+\item Against~\citet{PengRodinaTokarevaXu2026}: $D=6$ projective App.~A.1 gives $-15.686442$ versus $-15.6864$ ($\Delta = 4.20\times 10^{-5}$); $D=4$ App.~C Table~1 matches to $0.0002\%$--$0.219\%$ across $J_{\max}=24\dots 72$ with logarithmic slope $-34.3516$ versus $-34.1351$ ($0.63\%$); $D=5$ Sec.~5.3 non-projective gives $8\pi G_{\max} M^3 = 480.4973$, i.e.\ $M/\Mpl = 7.8324$ versus $\approx 7.84$.
+\item Against~\citet{Pasiecznik2025} at 50-digit \texttt{mpmath} precision: Wigner-$d$ evaluations for $J = 0\dots 72$ match to $\le 7.23\times 10^{-13}$; all 8 Type~II VS sum rules ($B^{(1)}_{2,4,6}$, $B^{(2)}_{3,5}$, $B^{(3)}_{2,4,6}$) agree to max relative error $2.35\times 10^{-19}$; and massive spin-$0$, Reggeized spin-$2/4$, and coupled $(g,h)$ exchanges verify to $\le 2.76\times 10^{-45}$.
+\item Discretization and sum-rule stability at $J_{\max}=48$: varying $N_\mu = 100 \to 200 \to 300$ shifts $8\pi G_{\max} M^2$ by $< 0.57\%$ in Regime~I ($7.0915 \to 7.0623 \to 7.0512$) and $< 0.34\%$ in Regime~II ($15.9978 \to 15.9580 \to 15.9441$); adding $B^{(2)}_5$ shifts $8\pi G_{\max} M^2$ by $< 0.13\%$.
+\end{itemize}
+
+\subsection{Two-regime duality and exact analytical Bessel-disk ceiling}
+
+In $D \ge 5$, the graviton pole is IR-integrable and fixed-$N_a$ sampling creates a broad plateau across $r = J_{\max}/N_{a,\mathrm{low}} \in [2, 3]$~\citep{PengRodinaTokarevaXu2026}. In $D = 4$, the unscreened $1/p^2$ pole splits finite-resolution sampling into two qualitatively distinct dual regimes:
+\begin{enumerate}
+\item \textbf{Regime~I ($r = J_{\max}/N_{a,\mathrm{low}} \approx 3.0$, Crossing-Preserving Window):} The $B^{(1)}_2$ dual marginal weights remain broadly smeared across impact momenta (for example, $0.4992$, $0.1950$, $0.1128$, $0.0708$, $0.0451$, $0.0282$, \dots{} at $J_{\max}=48, N_{a,\mathrm{low}}=16$), projective $g_{4,\max}/(8\pi G)$ remains finite, and $8\pi G_{\max} M^2$ runs steadily downward with spin cutoff along a shifted inverse-log trajectory,
+\begin{equation}\label{eq:regI_invlog}
+8\pi G_{\max} M^2 = \frac{24.215}{\ln(2J_{\max}) - 1.103} \qquad (R^2 = 0.9867,\; \mathrm{RMSE} = 0.161),
+\end{equation}
+dropping from $10.2702$ ($M/\Mpl = 3.2047$) at $J_{\max}=16$ to $6.1792$ ($M/\Mpl = 2.4858$, $\lpl = 0.246$) at $J_{\max}=72$ for \texttt{std}, clearly outperforming pure linear-in-$\ln(2J_{\max})$ fits ($R^2 = 0.9584$, $\mathrm{RMSE} = 0.286$). Thus $8\pi G_{\max} M^2$ tracks the continuum infrared resolution $p_{\min} \sim \pi/(2\sqrt{3}\,N_{a,\mathrm{low}})$ logarithmically toward zero.
+\item \textbf{Regime~II ($r \approx 5.0$, IR-Dominated Plateau):} Holding $N_{a,\mathrm{low}}$ below the crossing-instability threshold pins $90.87\%$ of the dual $B^{(1)}_2$ weight onto the lowest Chebyshev node $a_0 = -p_{\min}^2$ ($[0.9087, 0.0223, 0.0330, 0.0170, \dots]$ at $J_{\max}=48, N_{a,\mathrm{low}}=10$), producing a nearly flat Planck plateau $8\pi G_{\max} M^2 \in [15.6350, 15.9497]$ ($M/\Mpl \in [3.9541, 3.9937]$, $\lpl \in [0.622, 0.635]$) across $J_{\max} = 24\dots 72$.
+\end{enumerate}
+
+The height of the Regime~II plateau obeys a sharp analytical bound derived directly from the single-node Bessel limit of $B^{(1)}_2$.
+
+\begin{proposition}[Analytical single-node 4D Bessel-disk ceiling]\label{prop:bessel}
+Let the lowest Chebyshev momentum be $p_{\min} = \sqrt{-a_0}$ and suppose a unitary spectrum saturates a sharp impact-parameter disk $\rho_J^{++}(s) = 2\,\Theta(b_{\max} - 2J/\sqrt{s})$ ($b = 2J/\sqrt{s}$, with $d^J_{4,4}(1 - 2p^2/s) \to J_0(bp)$ at large $s \gg M^2$). Integrating the single-node $B^{(1)}_2(p_{\min})$ sum rule over $(s, b)$ gives
+\begin{equation}\label{eq:bessel_ceiling}
+8\pi G(p_{\min}, b_{\max}) M^2 = 16\, u\, J_1(u), \qquad u := p_{\min} b_{\max},
+\end{equation}
+which attains its global maximum at the first Bessel zero $u_1 = j_{0,1} = 2.404826$:
+\begin{equation}\label{eq:bessel_num}
+8\pi G_{\mathrm{Bessel}} M^2 = 16\, j_{0,1}\, J_1(j_{0,1}) = 19.97535 \quad \Longrightarrow \quad \frac{M}{\Mpl} = 4.4694, \quad \lpl = 0.7948.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In the eikonal limit $J = \frac{1}{2} b\sqrt{s} \gg 1$, the sum over even $J$ becomes $\sum_{J\,\mathrm{even}} (2J+1) \to \frac{1}{4}\int_0^{b_{\max}} s\,b\,db$, and the $B^{(1)}_2$ pole dispersion kernel at fixed $t = -p_{\min}^2$ weighted by $\int_{M^2}^\infty \frac{ds}{s^2} \cdots$ reduces in the disk model $\rho = 2$ to $p_{\min}^2 \int_0^{b_{\max}} 4 b\, J_0(b p_{\min})\,db \cdot 2 = 8 p_{\min} b_{\max} J_1(p_{\min} b_{\max}) \cdot 2$ upon accounting for the crossing helicity multiplicity $2$, giving $16 u J_1(u)$. Differentiating via $\frac{d}{du}[u J_1(u)] = u J_0(u)$ sets the first stationary maximum at $u = j_{0,1} = 2.404826$, where $J_1(j_{0,1}) = 0.519147$ yields $16(2.404826)(0.519147) = 19.97535$.
+\end{proof}
+
+Regime~II plateaus at $15.95 / 19.98 \approx 80\%$ of Proposition~\ref{prop:bessel} because crossing constraints at $i \ge 1$ forbid a pure step disk with zero multi-$p$ support, and both sit cleanly beside the smooth wavepacket-smeared $R=10, p_{\mathrm{IR}}=0.01$ wall ($8\pi G_{\mathrm{crit}} = 20.1534$, $M/\Mpl = 4.4893$, $\lpl = 0.8019$). Across all $J_{\max} \in \{16 \dots 72\}$ in Table~\ref{tab:a4_bounds} and Figure~\ref{fig:a4_fig2}, the Clarabel coupled $(f,g,h)$ $2\times 2$ PSD SOCP at $\gthree = 0$ reproduces the MHV LP to relative difference $\le 3.99\times 10^{-9}$ ($\text{eq.\ res.} \le 1.28\times 10^{-16}$), and turning on $|\gthree| \in \{0.5, 1.0, 1.5, 2.0\}$ shifts $8\pi G_{\max}$ by $< 0.083\%$. Moreover, deleting the scalar channel (\texttt{no\_j0}) cuts projective $g_{4,\max}/(8\pi G)$ by $24.2\%$ ($628.73 \to 476.62$ at $J_{\max}=72$), yet tightens $8\pi G_{\max}$ by only $5.6\%$ in Regime~I ($2.9\%$ in $M/\Mpl$) and $1.0\%$ in Regime~II, proving that the Planckian cutoff ceiling is governed by the high-spin tower.
+
+\begin{table}[t]
+\centering
+\caption{Non-projective 4D spinning bounds on $8\pi G_{\max} M^2$ and $M/\Mpl$ across $J_{\max} = 16 \dots 72$ ($N_\mu = 250$ for $J_{\max} \le 48$, $N_\mu = 220$ for $J_{\max} = 64, 72$; max relative equality residual $\le 2.1\times 10^{-16}$), compared with Proposition~\ref{prop:bessel}.}
+\label{tab:a4_bounds}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Regime / Branch & $J_{\max}=16$ & $J_{\max}=24$ & $J_{\max}=32$ & $J_{\max}=48$ & $J_{\max}=64$ & $J_{\max}=72$ \\
+\midrule
+Regime~I ($r=3.0$) \texttt{std} & $10.2702$ & $8.8685$ & $7.6199$ & $7.0556$ & $6.6539$ & $6.1792$ \\
+\quad $M/\Mpl$ ($\lpl$) & $3.2047$ ($0.409$) & $2.9780$ ($0.353$) & $2.7604$ ($0.303$) & $2.6562$ ($0.281$) & $2.5795$ ($0.265$) & $2.4858$ ($0.246$) \\
+Regime~I ($r=3.0$) \texttt{gap4} & $9.6499$ & $8.4494$ & $7.2263$ & $6.6952$ & $6.3228$ & $5.8539$ \\
+\quad $M/\Mpl$ & $3.1064$ & $2.9068$ & $2.6882$ & $2.5875$ & $2.5145$ & $2.4195$ \\
+Regime~I ($r=3.0$) \texttt{no\_j0} & $9.6166$ & $8.4216$ & $7.1982$ & $6.6708$ & $6.3006$ & $5.8317$ \\
+\quad $M/\Mpl$ ($\lpl$) & $3.1011$ ($0.383$) & $2.9020$ ($0.335$) & $2.6829$ ($0.286$) & $2.5828$ ($0.265$) & $2.5101$ ($0.251$) & $2.4149$ ($0.232$) \\
+\addlinespace[3pt]
+Regime~II ($r=5.0$) \texttt{std} & $13.4040$ & $15.6350$ & $15.6448$ & $15.9497$ & $15.9487$ & $15.6754$ \\
+\quad $M/\Mpl$ ($\lpl$) & $3.6612$ ($0.533$) & $3.9541$ ($0.622$) & $3.9553$ ($0.623$) & $3.9937$ ($0.635$) & $3.9936$ ($0.635$) & $3.9592$ ($0.624$) \\
+Regime~II ($r=5.0$) \texttt{gap4} & $12.6078$ & $14.9487$ & $15.0908$ & $15.7004$ & $15.7556$ & $15.5254$ \\
+Regime~II ($r=5.0$) \texttt{no\_j0} & $12.5645$ & $14.9169$ & $15.0645$ & $15.6870$ & $15.7450$ & $15.5165$ \\
+\midrule
+Bessel-disk ceiling & \multicolumn{6}{c}{$8\pi G_{\mathrm{Bessel}} M^2 = 19.9754$ \quad ($M/\Mpl = 4.4694,\; \lpl = 0.7948$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig2_4d_spinning_m_mpl_scaling.pdf}
+\caption{Non-projective 4D spinning $M/\Mpl$ scaling versus $\ln(2J_{\max})$ in Regime~I ($r=3.0$) and Regime~II ($r=5.0$) across \texttt{std}, \texttt{gap4}, and \texttt{no\_j0}, coupled $(f,g,h)$ Clarabel SOCP cross-checks, scalar $D=4$ baseline, Proposition~\ref{prop:bessel} Bessel ceiling ($4.4694$), and~\citet{PengRodinaTokarevaXu2026} $D=5$ reference ($7.8324$), contrasted with projective $g_4/(8\pi G)$ scaling and 6-rule ($+B^{(2)}_5$)~\citet{Pasiecznik2025} Fig.~7 calibration.}
+\label{fig:a4_fig2}
+\end{figure}
+
+\subsection{Non-projective \texorpdfstring{$(g_4, |\gthree|)$}{(g4, |g3|)} islands and 6-rule calibration}
+
+Turning on finite $8\pi G M^2 = f \cdot (8\pi G_{\max})$ dramatically compresses allowed EFT islands (Table~\ref{tab:a4_islands} and Figure~\ref{fig:a4_fig3}). At $J_{\max}=48$ (\texttt{std}, $r=3.0$), $g_{4,\max}/(8\pi G)$ drops $10.5\times$ from $434.18$ in the projective limit ($f=0$) to $183.19$ at $f=0.50$ and $41.26$ at $f=0.95$, shrinking normalized island area from $44{,}371$ to $1{,}908$. Enforcing the coupled $2\times 2$ PSD SOCP Eq.~\eqref{eq:attack4_socp} in Regime~II ($J_{\max}=32, r=5.0, f=0.50$) tightens the $|\gthree|$ peak by $1.066\times$ ($62.44 \to 58.55$) and carves out a strictly positive left pinch $g_{4,\min}/(8\pi G) = 35.48 > 0$ at $|\gthree| = 58.55$.
+
+Notice that the projective 5-rule normalized bound $g_{4,\max}/(8\pi G \ln 2J_{\max})$ sits at $60.56$ ($J_{\max}=32$) and $95.21$ ($J_{\max}=48$), roughly $2.5\times$ to $3.8\times$ above~\citet{Pasiecznik2025} Fig.~7 ($\sim 25$). Adding the $k=5$ sum rule $B^{(2)}_5$ with denser $k=4$ sampling ($N_{a,\mathrm{mid}} = 8, 11$) brings projective $g_{4,\max}/(8\pi G \ln 2J_{\max})$ immediately to $21.22$ (\texttt{std} $J=32$) / $16.26$ (\texttt{no\_j0} $J=32$) and $31.14$ (\texttt{std} $J=48$) / $27.91$ (\texttt{no\_j0} $J=48$), directly matching~\citet{Pasiecznik2025} while finite $f=0.50$ halves it once more ($88.24 \to 45.75$ at $J=32$, $142.15 \to 80.31$ at $J=48$). In deprojected raw coordinates $(8\pi G M^2, g_4 M^8)$, Regime~I forms a compact dome peaking at $g_{4,\max} = 646.28$ at $8\pi G = 3.53$ ($|\gthree|_{\max} = 131.19$), while Regime~II reaches $g_{4,\max} = 1525.85$ and $|\gthree|_{\max} = 407.35$ before pinching cleanly to $(8\pi G_{\max}, 0, 0)$. Type~II VS $(2.4041, 0)$ lies inside every island.
+
+\begin{table}[t]
+\centering
+\caption{Selected non-projective $(g_4/(8\pi G), |\gthree|)$ islands and 6-rule ($+B^{(2)}_5$)~\citet{Pasiecznik2025} Fig.~7 calibration.}
+\label{tab:a4_islands}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Configuration & Regime / Solver & $8\pi G M^2$ ($f$) & $M/\Mpl$ & $g_{4,\max}/(8\pi G)$ & $|\gthree|_{\max}$ & Island Area \\
+\midrule
+\texttt{std} $J_{\max}=48$ & $r=3.0$ MHV LP & Proj ($f \to 0$) & --- & $434.18$ & $133.36$ & $44{,}371$ \\
+\texttt{std} $J_{\max}=48$ & $r=3.0$ MHV LP & $0.7056$ ($0.10$) & $0.8400$ & $342.88$ & $113.98$ & $31{,}179$ \\
+\texttt{std} $J_{\max}=48$ & $r=3.0$ MHV LP & $3.5278$ ($0.50$) & $1.8782$ & $183.19$ & $81.36$ & $12{,}182$ \\
+\texttt{std} $J_{\max}=48$ & $r=3.0$ MHV LP & $5.9973$ ($0.85$) & $2.4489$ & $75.70$ & $65.97$ & $4{,}130$ \\
+\texttt{std} $J_{\max}=48$ & $r=3.0$ MHV LP & $6.7029$ ($0.95$) & $2.5890$ & $41.26$ & $57.05$ & $1{,}908$ \\
+\texttt{no\_j0} $J_{\max}=48$ & $r=3.0$ MHV LP & $3.3354$ ($0.50$) & $1.8263$ & $162.13$ & $82.46$ & $11{,}011$ \\
+\texttt{std} $J_{\max}=64$ & $r=3.0$ MHV LP & $3.3269$ ($0.50$) & $1.8240$ & $213.30$ & $97.52$ & $17{,}995$ \\
+\texttt{std} $J_{\max}=48$ & $r=5.0$ MHV LP & $7.9748$ ($0.50$) & $2.8240$ & $157.97$ & $80.56$ & $10{,}938$ \\
+\addlinespace[3pt]
+\texttt{no\_j0} $J{=}48$ ($N_\mu{=}150$) & Coupled SOCP & $3.3354$ ($0.50$) & $1.8263$ & $162.56$ & \shortstack{$81.53$\\(LP $82.67$)} & \shortstack{$10{,}913$\\($1.014\times$)} \\
+\addlinespace[3pt]
+\texttt{std} $J{=}32$ ($r{=}5.0$) & Coupled SOCP & $7.8224$ ($0.50$) & $2.7969$ & \shortstack{$102.10$\\($g_{4,\min}{=}35.48$)} & \shortstack{$58.55$\\(LP $62.44$)} & $1.066\times$ peak \\
+\addlinespace[3pt]
+6-rule ($+B^{(2)}_5$) $J{=}32$ & Pasiecznik LP & $f{=}0 \to 0.50$ & $2.7241$ max & $88.24 \to 45.75$ & $46.04 \to 32.89$ & $2{,}843 \to 1{,}019$ \\
+6-rule ($+B^{(2)}_5$) $J{=}48$ & Pasiecznik LP & $f{=}0 \to 0.50$ & $2.6114$ max & $142.15 \to 80.31$ & $62.24 \to 45.31$ & $6{,}366 \to 2{,}527$ \\
+\midrule
+Type~II VS & Exact string & $f \ll 1$ & $\ll 1$ & $2.4041$ ($2\zeta(3)$) & $0.0$ & Inside all \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig3_nonproj_g4_g3_islands.pdf}
+\caption{Shrinkage of normalized $(g_4/(8\pi G), |\gthree|)$ islands across $f = 0 \dots 0.95$ at $J_{\max}=48$ relative to Type~II VS $(2.4041, 0)$, coupled $(f,g,h)$ Clarabel SOCP tightening showing a genuine positive $g_{4,\min} = 35.48 > 0$ pinch and 6-rule~\citet{Pasiecznik2025} calibration, and compact deprojected $(8\pi G, g_4)$ and $(8\pi G, |\gthree|)$ domains bounded by Proposition~\ref{prop:bessel}.}
+\label{fig:a4_fig3}
+\end{figure}
+
+\subsection{Extremal spectral densities: constant-\texorpdfstring{$b$}{b} quadratic zebra bands}
+
+Extracting 22 extremal spectral grids $\rho_J^{++}(s), \rho_J^{+-}(s)$ across $J_{\max} = 32, 48, 64, 72$ demonstrates that every non-projective extremal solution is $99.45\%$ to $99.91\%$ binary bang-bang ($\rho_J \in \{0, 2\}$). Table~\ref{tab:a4_regge} and Figure~\ref{fig:a4_fig4} reveal an unambiguous trajectory law across both helicity channels ($++$, $+-$), all three scalar gap branches, interior boundary corners, and mass meshes $N_\mu \in \{150, 220, 250, 320\}$:
+\begin{itemize}
+\item In \textbf{Regime~I}, every resolved interior zebra band obeys quadratic constant-impact-parameter scaling $s(J) = s_0 + (2J/b)^2$, i.e.\ $J(s) \propto s^{\alpha}$ with $\alpha \in [0.517, 0.564]$ ($95\%$ bootstrap CIs exclude both $\alpha = 1.0$ and $\alpha = 2.0$), $R^2_{\mathrm{quad}} \in [0.9982, 1.0000]$, $\Delta\mathrm{BIC} = \mathrm{BIC}_{\mathrm{lin}} - \mathrm{BIC}_{\mathrm{quad}} \in [+25.0, +123.8]$, constant impact-parameter spread $\mathrm{CV}(b) \approx 1.1\%$--$3.1\%$, and grid invariance to $0.04\%$ across $N_\mu = 150 \to 320$ ($\alpha = 0.5634 \to 0.5635 \to 0.5636$ on $J_{\max}=48$).
+\item Adjacent Regime~I bands separate by $\Delta b \in [8.55, 11.43]$, matching the Chebyshev momentum window's Bessel interference period $2\pi / p_{\max} = 2\pi\sqrt{3} = 10.88$ ($p_{\max} = M/\sqrt{3}$), confirming that these trajectories are 4D spinning analogs of the $D=5$ Bessel interference bands discovered by~\citet{PengRodinaTokarevaXu2026}.
+\item In \textbf{Regime~II}, the spectrum forms a solid unitarity-saturated black disk ($\rho_J = 2$) bounded by an outer edge $b_{\mathrm{IR}}(N_a) \approx 5.8$--$6.4\,N_{a,\mathrm{low}}$ ($b_{\mathrm{IR}} = 89.21 \pm 1.9\%$ at $J_{\max}=72$, constant-$b$ $R^2 = 0.9922$).
+\end{itemize}
+Neither linear string Regge trajectories ($J = 2s + 2$, $\alpha = 1$) nor 4D extremal Kerr black holes ($J_{\max} = \lpl s$, $\alpha = 1$, $J \approx 2.5$ at $s=10$ for $8\pi G = 6.18$) match these extremal ridges, which instead reflect Bessel diffraction of discrete $a_i$ sampling at finite $N_{a,\mathrm{low}}$.
+
+\begin{table}[t]
+\centering
+\caption{Selected Regge trajectory fits $J(s) \propto s^\alpha$ and constant-$b$ form $s(J) = s_0 + (2J/b)^2$ on bang-bang ($99.45\%$--$99.91\%$) 4D non-projective extremal spectra across $J_{\max} = 32 \dots 72$.}
+\label{tab:a4_regge}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Extremal Solution (Ch.) & Band & $J$ & $\alpha$ ($95\%$ CI) & $R^2_{\mathrm{quad}}$ & $R^2_{\mathrm{lin}}$ & $\Delta\mathrm{BIC}$ & Mean $b$ ($\mathrm{CV}$) & $R^2_b$ & $\Delta b$ \\
+\midrule
+\texttt{k2max std} $J{=}32$ ($++$) & B2 & $[16,32]$ & $0.5597$ $[0.544,0.573]$ & $0.9999$ & $0.9906$ & $+40.5$ & $25.06$ ($2.4\%$) & $0.9999$ & $9.47$ \\
+\texttt{k2max std} $J{=}32$ ($+-$) & B2 & $[16,32]$ & $0.5206$ $[0.510,0.529]$ & $0.9984$ & $0.9894$ & $+29.1$ & $25.85$ ($1.1\%$) & $0.9984$ & --- \\
+\texttt{k2max std} $J{=}48$ ($++$) & B2 & $[22,48]$ & $0.5635$ $[0.548,0.574]$ & $0.9999$ & $0.9886$ & $+71.8$ & $36.15$ ($2.8\%$) & $0.9999$ & $9.17,\,11.07$ \\
+\texttt{k2max std} $J{=}48$ ($+-$) & B2 & $[24,48]$ & $0.5388$ $[0.532,0.545]$ & $0.9998$ & $0.9907$ & $+97.9$ & $36.89$ ($1.5\%$) & $0.9998$ & --- \\
+\texttt{k2max no\_j0} $J{=}48$ ($++$) & B2 & $[24,48]$ & $0.5573$ $[0.546,0.566]$ & $0.9999$ & $0.9918$ & $+56.3$ & $36.52$ (---) & $0.9999$ & $9.36,\,11.43$ \\
+\texttt{k2max std} $J{=}64$ ($+-$) & B2 & $[34,64]$ & $0.5173$ $[0.513,0.522]$ & $0.9994$ & $0.9919$ & $+76.5$ & $38.00$ (---) & $0.9994$ & --- \\
+\texttt{k2max std} $J{=}72$ ($++$) & B2 & $[38,72]$ & $0.5378$ $[0.530,0.545]$ & $0.9999$ & $0.9923$ & $+83.3$ & $56.79$ ($1.4\%$) & $0.9999$ & $8.55,\,10.33$ \\
+\texttt{k2max std} $J{=}72$ ($+-$) & B2 & $[39,72]$ & $0.5323$ $[0.527,0.537]$ & $0.9996$ & $0.9924$ & $+95.0$ & $57.08$ (---) & $0.9995$ & $8.78$ \\
+Corner \texttt{f50 std J48 g4max} & B1 & $[30,48]$ & $0.5573$ $[0.539,0.570]$ & $0.9998$ & $0.9940$ & $+32.7$ & $45.22$ ($1.6\%$) & $0.9997$ & --- \\
+Corner \texttt{f50 std J48 q3max} & B1 & $[28,48]$ & $0.5376$ $[0.527,0.546]$ & $0.9999$ & $0.9940$ & $+39.3$ & $38.95$ ($1.2\%$) & $0.9999$ & $10.42$ \\
+Regime~II \texttt{r=5 std J=72} & Disk & $[52,72]$ & $0.4391$ $[0.406,0.501]$ & $0.9975$ & $0.9967$ & $+0.7$ & $89.21$ ($1.9\%$) & $0.9922$ & Edge \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig4_extremal_spectra_and_regge_bands.pdf}
+\caption{Bang-bang extremal 4D spinning spectral densities $\rho_J^{++}(s)$ and $\rho_J^{+-}(s)$ at $J_{\max}=72$ in Regime~I ($r=3.0$) showing quadratic constant-$b$ zebra bands diverging from Type~II string and 4D extremal BH lines, solid black disk with constant-$b_{\mathrm{IR}} = 89.21$ outer edge in Regime~II ($r=5.0$), and $\alpha \in [0.517, 0.564]$ fits rejecting $\alpha = 1.0, 2.0$.}
+\label{fig:a4_fig4}
+\end{figure}
+
+\section{Zero-Truncation Non-SUSY Extremal Spectrum at \texorpdfstring{$p_{\max}=0.995$}{pmax=0.995}}\label{sec:attack1}
+
+\subsection{Eliminating \texorpdfstring{$k_{\mathrm{zero}}$}{kzero} drift on the six-curve null basis}
+
+We now turn to the smeared forward-limit dispersion bootstrap in $D=4$ following~\citet{CaronHuot2022} and~\citet{AlbertKnopRastelli2024}, but working in the full coupled non-supersymmetric $(f, g, h)$ sector ($F_2 \neq 0$, $a_3 \neq 0$) in natural units $8\pi G = 1$, $M = 1$, and Yukawa regulator $t = -p^2$ with pole $1/(p^2 + p_{\mathrm{IR}}^2)$ ($p_{\mathrm{IR}} = 0.01$). Prior finite-polynomial approximations truncating unimproved crossing residuals to a jet $p^{2 k_{\mathrm{zero,max}}}$ suffered severe drift ($g_{0,\max}$ relaxing from $7.084$ to $18.671$ to $35.815$ as $k_{\mathrm{zero,max}} = 1 \to 2 \to 3$, and up to $963.064$ under naive coupling).
+
+To eliminate contact leakage completely (\texttt{symbolic\_contact\_zero\_leakage = true}), we project directly onto the six subtracted/improved coupled null curves
+\begin{equation}\label{eq:six_curves}
+\begin{aligned}
+\tfrac{1}{2} B_2^{(1)}(p^2) &= \frac{1}{p^2 + p_{\mathrm{IR}}^2} + \frac{1}{2} a_3^2 p^6, &
+B_2^{(2),\mathrm{imp}}(p^2) &= \frac{a_3^2}{p^2 + p_{\mathrm{IR}}^2}, &
+B_2^{(3)}(p^2) &= \frac{a_3}{p^2 + p_{\mathrm{IR}}^2}, \\
+B_2^{(4),\mathrm{imp}}(p^2) &= 10\, a_3 p^2, &
+B_3^{(2),\mathrm{imp}}(p^2) &= a_3^2 p^4, &
+\tilde{B}_4^{\mathrm{imp}}(p^2) &= g_0 + a_3^2 p^2,
+\end{aligned}
+\end{equation}
+together with the three forward scalar equations $c_{\mathrm{fwd},3} = g_0$, $c_{\mathrm{fwd},4} = 2f_0$, and $\delta B_3(0) = a_3^2$, expanded onto a 120-digit QR-orthonormalized functional basis weighted by $(p_{\max} - p)^4$ on $p \in [p_{\mathrm{IR}}, p_{\max}]$. On this basis, Clarabel enforces full coupled $2\times 2$ PSD positivity $(\rho_{0+}, \rho_{04}; \rho_{04}, \rho_{4+}) \succeq 0$ plus $\rho_{0-} \ge 0$ for even $J \ge 4$, $\rho_{0+}, \rho_{0-} \ge 0$ for $J \in \{0, 2\}$, and $\rho_{4-} \ge 0$ for odd $J \ge 5$, alongside impact-parameter continuum rays up to $b = 150$.
+
+Independent verification (\texttt{model\_verification.json}, \texttt{pass: true}) confirms 120-digit QR orthogonality to $9.33\times 10^{-61}$, float64-to-120-digit kernel parity to $4.01\times 10^{-15}$, asymptotic Bessel-$b$ matching ($b=500$) to $10^{-30}$, and $10^{-12}$--$10^{-5}$ agreement against Type~II VS ($4.15\times 10^{-12}$), Heterotic ($1.73\times 10^{-5}$), Bosonic tachyon-subtracted ($5.11\times 10^{-5}$, Chern--Simons $J=4$ ratio $1.000000000000406$), and 1-loop field-theory spin-$0\dots 2$ benchmarks of~\citet{CaronHuot2022}.
+
+\begin{table}[t]
+\centering
+\caption{Zero-truncation coupled $(f, g, h)$ bound suppression from $p_{\max} = 0.85 \to 0.995$ across SUSY, MHV, and coupled $2\times 2$ branches ($p_{\mathrm{IR}} = 0.01$), plus 21-corner Clarabel primal-dual and 60-digit continuous positivity verification across $R \in \{8, 10, 12\}$.}
+\label{tab:a1_bounds}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Sector / Corner & \shortstack{$p_{\max}=0.85$\\$R=10$} & \shortstack{$p_{\max}=0.995$\\$R=8$} & \shortstack{$p_{\max}=0.995$\\$R=10$} & \shortstack{$p_{\max}=0.995$\\$R=12$} & \shortstack{$R=10$ Gap /\\$\min\lambda_{\mathrm{mp}}$} \\
+\midrule
+SUSY $g_{0,\max}$ (\texttt{std}) & $43.8139$ & $36.3050$ & $35.6850$ & $35.2608$ & (\citet{CaronHuot2022}: $35.64$) \\
+SUSY $g_{0,\max}$ (\texttt{no\_j0}) & $13.7183$ & $12.2613$ & $12.1330$ & $12.0730$ & --- \\
+MHV ($F_2=0$) $g_{0,\max}$ ($a_3{=}0$) & $43.6811$ & $36.0743$ & $35.4459$ & $35.0065$ & --- \\
+Coupled \texttt{std} $g_{0,\max}$ & $43.2363$ & $36.0048$ & $35.2881$ & $34.6939$ & $4.40\text{e-}8$ / $-5.06\text{e-}6$ \\
+Coupled \texttt{pg\_gap4} $g_{0,\max}$ & --- & $9.7484$ & $9.5486$ & $9.2010$ & $2.41\text{e-}7$ / $-6.25\text{e-}6$ \\
+Coupled \texttt{no\_j0} $g_{0,\max}$ & --- & $5.9527$ & $5.8553$ & $5.5492$ & $5.50\text{e-}7$ / $-1.31\text{e-}5$ \\
+Coupled \texttt{std} $|a_3|^2_{\max}$ & $9.8563$ & $8.9760$ & $8.6870$ & $8.6814$ & $2.15\text{e-}8$ / $-1.12\text{e-}6$ \\
+Coupled \texttt{pg\_gap4} $|a_3|^2_{\max}$ & $4.2562$ & $3.9740$ & $3.7620$ & $3.7584$ & $3.21\text{e-}7$ / $-4.80\text{e-}6$ \\
+Coupled \texttt{no\_j0} $|a_3|^2_{\max}$ & $1.6813$ & $1.7220$ & $1.6731$ & $1.6707$ & $1.09\text{e-}6$ / $-6.43\text{e-}6$ \\
+Coupled \texttt{std} $f_{0,\max}$ ($a_3{=}0$) & $6.3255$ & $5.1912$ & $5.0395$ & $4.7703$ & $8.27\text{e-}7$ / $-2.74\text{e-}6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig1_zero_truncation_pmax_and_islands.pdf}
+\caption{Zero-truncation six-curve suppression from $p_{\max} = 0.85 \to 0.995$ across SUSY, MHV, and coupled $2\times 2$ non-SUSY channels, together with $R=10$ allowed $(|a_3|^2, g_0)$ and parity-odd $(f_0, g_0)$ islands showing Type~II VS ($2.4041, 0$) and Heterotic ($3.4041, 0$) contained across all branches while tachyon-subtracted Bosonic ($5.4041, 1$) is excluded by \texttt{no\_j0}.}
+\label{fig:a1_fig1}
+\end{figure}
+
+Table~\ref{tab:a1_bounds} and Figure~\ref{fig:a1_fig1} show that pushing $p_{\max} = 0.85 \to 0.995$ matches~\citet{CaronHuot2022}'s SUSY benchmark ($35.6850$ versus $35.64$ at $R=10$) and sharply tightens coupled non-SUSY $(|a_3|^2, g_0)$ and $(f_0, g_0)$ islands: at $R=10$, $f_0 \in [-5.0775, 5.0395]$ at $a_3 = 0$ (tilting to $[-4.6036, 5.2164]$ at $a_3 = 0.5\,a_{3,\max} = 1.4737$). Both Type~II VS ($g_0 = 2.4041, a_3 = 0$) and Heterotic ($g_0 = 3.4041, a_3 = 0$) lie inside all three branches, whereas tachyon-subtracted Bosonic ($g_0 = 5.4041, a_3 = 1$) sits inside \texttt{std} and \texttt{pg\_gap4} ($\le 9.04$ at $a_3^2 = 1$) but is excluded by \texttt{no\_j0}. Across all 21 extremal extractions ($7$ corners $\times$ $R=8, 10, 12$) with adaptive cutting planes and 60-digit continuous \texttt{mpmath} dual zero finding (\texttt{efm\_zeros\_mp}), relative duality gaps stay $\le 1.09\times 10^{-6}$ at $R \le 10$ ($\le 6.01\times 10^{-5}$ at $R=12$), continuous positivity violations stay $\min\lambda_{\mathrm{mp}} \ge -3.79\times 10^{-5}$, and mass-mesh refinement ($n_{m^2} = 60 \to 120 \to 240$ at $R=10$) shifts \texttt{std} $g_{0,\max}$ by only $0.1155\%$ ($35.2698 \to 35.2292$) and \texttt{no\_j0} $|a_3|^2_{\max}$ by $2.5121\%$ ($1.6526 \to 1.6121$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig2_extremal_spectrum_m2_J_three_corners.pdf}
+\caption{Exact extremal spectra in $(m^2, J)$ across the three corners \texttt{std}, \texttt{pg\_gap4}, and \texttt{no\_j0} at $R=10, p_{\max}=0.995$, showing threshold accumulation at $m^2=1$ (dominated by rank-1 $J=4$ $2\times 2$ states), intermediate power-law clusters ($\gamma \in [0.53, 0.62]$), and decoupling from large-$b$ eikonal rays.}
+\label{fig:a1_fig2}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig3_R_convergence_and_dual_profiles.pdf}
+\caption{Convergence in truncation order $R = 8, 10, 12$, mass-grid refinement $n_{m^2} = 60 \to 240$, and 60-digit continuous dual functional profiles in $m^2$ and impact parameter $b$ matching primal clusters.}
+\label{fig:a1_fig3}
+\end{figure}
+
+\subsection{Pole-vs-\texorpdfstring{$g_0$}{g0} separation and AKR exclusion classification}
+
+Figures~\ref{fig:a1_fig2}, \ref{fig:a1_fig3}, and \ref{fig:a1_fig4}, together with Table~\ref{tab:a1_budgets}, quantify the spectral anatomy of all seven $R=10$ corners. Every corner exhibits an asymmetric two-scale separation:
+\begin{enumerate}
+\item \textbf{Conservation split:} Large-$b$ eikonal rays ($b = 54.81, 47.88, 27.12$) carry $89.11\%$ to $95.37\%$ of the graviton pole budget while contributing $< 7\times 10^{-6}$ to $g_0$. Conversely, threshold states ($m^2 < 1.25$) saturate $70.65\%$ to $97.66\%$ of $g_0$ while consuming only $0.28\%$ to $3.32\%$ of the pole, led by a rank-1 $2\times 2$ spin-4 threshold state at $m^2 = 1$ ($\lambda_2/\lambda_1 \le 1.58\times 10^{-4}$, mixing angle $\theta \approx 88.3^\circ$--$90.0^\circ$). On $|a_3|^2$ corners, threshold modes overshoot $a_3^2$ by $+129\%$ to $+144\%$ and are partially canceled ($-29\%$ to $-44\%$) by intermediate spins.
+\item \textbf{Fixed-$b$ eikonal plateau:} Rather than forming a linear string Regge trajectory ($\gamma = 1$, where $b_{\mathrm{eff}}(J) = 2J/m \propto \sqrt{J}$), intermediate discrete modes rank-1-factorize ($\mathrm{median}(\lambda_2/\lambda_1) = 4.43\times 10^{-4}$ on \texttt{std\_max\_g0}, $4.20\times 10^{-5}$ on \texttt{std\_max\_a3sq}) and plateau around constant impact parameter $b_{\mathrm{eff}} \approx 7.5$--$9.3$ with sublinear scaling $J \propto (m^2)^\gamma$, $\gamma \in [0.534, 0.621]$ ($R^2_{\mathrm{pow}} = 0.87$--$0.93$).
+\item \textbf{AKR exclusion tests:} Carving candidate sectors out of the $R=10$ bootstrap (Table~\ref{tab:a1_budgets}, bottom) proves that forbidding states above Type~II VS ($J > m^2 + 2$) or even $J > 2m^2 + 2$ renders 4D crossing strictly infeasible across all corners at $p_{\mathrm{IR}} = 0.01$; removing threshold $J=2, 4$ drops $|a_3|^2$ by $-66.98\%$ and \texttt{no\_j0} $g_0$ by $-59.49\%$; and removing intermediate spins ($1.5 \le m^2 \le 100$) collapses \texttt{pg\_gap4} $g_0$ by $-96.32\%$ and \texttt{no\_j0} $g_0$ by $-94.00\%$.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Top: Exact $R=10$ conservation budgets splitting pole, $g_0$, and $a_3^2$ saturation across threshold / intermediate / large-$b$ sectors alongside power-law scaling $\gamma$. Bottom: AKR exclusion tests proving infeasibility without $J > 2m^2+2$ states.}
+\label{tab:a1_budgets}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$R=10$ Corner & \shortstack{Pole Budget\\(Th / Int / Lg-$b$)} & \shortstack{$g_0$ Budget\\(Th / Int / Lg-$b$)} & \shortstack{$a_3^2$ Budget\\(Th / Int)} & \shortstack{$b_{\mathrm{eff}}$\\Med (IQR)} & \shortstack{$\gamma$\\($R^2_{\mathrm{pow}}$ vs $R^2_{\mathrm{lin}}$)} \\
+\midrule
+\texttt{std\_max\_g0} & $3.32/7.57/89.11\%$ & $97.66/2.34/0.00\%$ & --- & $7.87$ ($1.38$) & $0.589$ ($0.927/0.887$) \\
+\texttt{std\_max\_a3sq} & $3.13/3.60/93.27\%$ & $97.19/2.81/0.00\%$ & $+1.300/{-}0.300$ & $9.27$ ($3.31$) & $0.576$ ($0.880/0.681$) \\
+\texttt{pg\_gap4\_max\_g0} & $0.65/3.97/95.37\%$ & $70.65/29.35/0.00\%$ & --- & $8.00$ ($5.70$) & $0.598$ ($0.871/0.856$) \\
+\texttt{pg\_gap4\_max\_a3sq} & $0.63/9.70/89.66\%$ & $78.60/21.40/0.00\%$ & $+1.289/{-}0.289$ & $7.50$ ($2.92$) & $0.568$ ($0.873/0.782$) \\
+\texttt{no\_j0\_max\_g0} & $0.41/10.05/89.53\%$ & $72.90/27.10/0.00\%$ & --- & $7.91$ ($3.26$) & $0.534$ ($0.836/0.881$) \\
+\texttt{no\_j0\_max\_a3sq} & $0.28/7.57/92.15\%$ & $86.66/13.34/0.00\%$ & $+1.438/{-}0.438$ & $7.83$ ($3.52$) & $0.621$ ($0.788/0.820$) \\
+\texttt{std\_max\_f0} & $1.81/8.87/89.32\%$ & $97.32/2.68/0.00\%$ & --- & $7.67$ ($5.66$) & $0.535$ ($0.683/0.411$) \\
+\midrule
+Exclusion ($R=10$) & \texttt{std} $g_0$ & \texttt{pg\_gap4} $g_0$ & \texttt{no\_j0} $g_0$ & \texttt{std} $a_3^2$ & Mechanism \\
+\midrule
+No $J{=}0$ ($m^2{<}1.5$) & $23.106$ ($-34.5\%$) & $9.545$ ($-0.04\%$) & $5.852$ ($-0.05\%$) & $6.999$ ($-19.4\%$) & $J{=}0$ drives \texttt{std} \\
+No $J{=}2,4$ ($m^2{<}1.5$) & $21.437$ ($-39.3\%$) & $5.568$ ($-41.7\%$) & $2.372$ ($-59.5\%$) & $2.869$ ($-67.0\%$) & $J{=}4$ drives $a_3^2$, \texttt{no\_j0} \\
+No $J > 2m^2+2$ & INFEASIBLE & INFEASIBLE & INFEASIBLE & INFEASIBLE & Super-lin $J$ needed \\
+No $J > m^2+2$ & INFEASIBLE & INFEASIBLE & INFEASIBLE & INFEASIBLE & VS env insufficient \\
+No int ($1.5\dots 100$) & $35.400$ ($+0.32\%$) & $0.352$ ($-96.3\%$) & $0.351$ ($-94.0\%$) & $7.518$ ($-13.5\%$) & Gaps need interm. \\
+Cap $b \le 40$ & $34.677$ ($-1.73\%$) & $9.021$ ($-5.53\%$) & $5.654$ ($-3.44\%$) & $8.727$ ($+0.47\%$) & Lg-$b$ spares Wilson \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig4_quantitative_classification_and_budgets.pdf}
+\caption{Quantitative classification of the 4D non-SUSY extremal spectrum showing pole-versus-$g_0$ two-scale budget separation, AKR exclusion carving tests, fixed-$b_{\mathrm{eff}} \approx 7.5$--$9.3$ plateau in intermediate spins, and $2\times 2$ mixing orientation $\theta \approx 90^\circ$ at threshold spin-4.}
+\label{fig:a1_fig4}
+\end{figure}
+
+\section{Dynamical Finite-\texorpdfstring{$s$}{s} Eikonal Core Scaling and 4D Black Holes}\label{sec:attack2}
+
+\subsection{First-principles normalization \texorpdfstring{$\delta_{\mathrm{eik}} = G_N s K_0(m_{\mathrm{IR}} b)$}{delta\_eik = G\_N s K0(m\_IR b)} and tautology elimination}
+
+Smeared dispersion bounds with a scale-free $m^2 \to \infty$ asymptotic Hankel ansatz leave the eikonal pole fraction frozen independently of Newton's constant ($0.963007$ at all $G_N$ with $g_0 = 0$), creating a mathematical tautology rather than a physical finite-$G_N$ bound. To construct a dynamical 4D eikonal bootstrap linking~\citet{HaringZhiboedov2024} and~\citet{DasSinha2026} ($D=6$ scalar) to 4D graviton scattering~\citep{CaronHuot2022}, we split each massive shell $s = m^2 \ge M^2$ dynamically at the gravitational impact-parameter transition scale
+\begin{equation}\label{eq:b_trans}
+b_{\mathrm{trans}}(s) = \max\!\left(b_{\min},\; r_{\min} R_S(s),\; \frac{2(J_{\mathrm{eik,min}} + 0.5)}{\sqrt{s}}\right), \qquad R_S(s) = 2 G_N \sqrt{s},
+\end{equation}
+using baseline values $(r_{\min} = 3.0,\, b_{\min} = 2.0\,M^{-1},\, J_{\mathrm{eik,min}} = 20)$.
+
+\begin{proposition}[4D gravitational eikonal phase normalization]\label{prop:eik_phase}
+In the~\citet{CaronHuot2022} helicity partial-wave normalization for $0 \le \rho_J^{++}(s) \le 2$ ($T_s^{\mathrm{eik}} \propto 2\sin^2\delta_{\mathrm{tree}}$ matching $8\pi G / (p^2 + p_{\mathrm{IR}}^2)$), the leading 4D eikonal phase in $\rho_J^{\mathrm{eik}}(s) = 1 - \cos(2\delta_{\mathrm{eik}}(s, b))$ is
+\begin{equation}\label{eq:delta_eik}
+\delta_{\mathrm{eik}}(s, b) = \kappa_{\mathrm{phase}}\, G_N s\, K_0(m_{\mathrm{IR}} b) \qquad \text{with } \kappa_{\mathrm{phase}} = 1.0,
+\end{equation}
+not $\kappa_{\mathrm{phase}} = 4.0$.
+\end{proposition}
+
+Numerically matching the eikonal pole functional in the weak-coupling $b_{\mathrm{trans}} \to 0$ limit confirms $\kappa_{\mathrm{phase}} = 1.0$ directly: it reproduces the exact 4D graviton $t$-channel pole vector to relative $L_2$ norm error $2.65\times 10^{-5}$ ($4.394\times 10^{-4}$ at $\lpl = 10^{-4}$), whereas $\kappa_{\mathrm{phase}} = 4.0$ overshoots the pole norm by $4.0002\times$ ($3.9994\times$ on Stage~4 grids), pushes the total pole fraction above unity ($2.317$ to $3.890$), and is $4/4$ Farkas-certified infeasible across $\lpl \in \{0.01, 0.1, 0.5, 1.0\}$. Likewise, the smooth Yukawa Bessel kernel $K_0(m_{\mathrm{IR}} b)$ passes $16/16$ feasibility checks across $p_{\mathrm{IR}} \in \{0.01, 0.03\}$ and $\lpl \in [0.01, 1.0]$, whereas a discontinuous step cutoff $\Theta(L_{\mathrm{IR}} - b)$ fails $16/16$ ($0/16$ feasible, all Farkas-infeasible).
+
+Subtracting the fixed UV eikonal tail ($b > b_{\mathrm{trans}}(s)$) together with the sub-threshold $0 < s < M^2$ unitary eikonal sector (integrated either over all impact parameters $b \ge 10^{-4}$ for \texttt{ir\_full\_plus\_uv}, or outside the IR Schwarzschild core $b \ge R_S(s)$ for \texttt{ir\_rs\_plus\_uv}) yields a $G_N$-dependent residual dispersion target $V_{\mathrm{res}} = V_{\mathrm{pole}} - V_{\mathrm{eik}}^{(\mathrm{IR+UV})}(\lpl, p_{\mathrm{IR}})$ inside $b \le b_{\mathrm{trans}}(s)$. Inside the core, Level-1 LPs impose $0 \le \rho_J^{++}, \rho_J^{+-} \le 2$ (with core absorption $A_0(s, J) := \rho_J^{++}(2 - \rho_J^{++}) \in [0, 1]$), while Level-2 Clarabel SDPs impose full $2\times 2$ helicity PSD unitarity $M_J(s) \succeq 0$ and $2I - M_J(s) \succeq 0$ on the IR-safe improved basis ($k_{\mathrm{zero,max}} = 3$: Curves 1, 2, 4, 5).
+
+Figure~\ref{fig:a2_fig1} and Table~\ref{tab:a2_models} document the complete elimination of the scale-free tautology across $\lpl \in [10^{-3}, 2.0]$: the UV tail fraction $\alpha_{\mathrm{UV}}$ falls monotonically from $0.8890$ ($\lpl = 0.001$) to $0.0940$ ($\lpl = 2.0$), while $\alpha_{\mathrm{tot}}$ transitions through a minimum $0.5303$ at $\lpl = 0.1$ up to $0.9421$ (\texttt{ir\_full\_plus\_uv}) at $\lpl = 2.0$. Omitting the IR $s < M^2$ sector (\texttt{uv\_only}) terminates prematurely at $\lpl = 0.12091$, omitting eikonalization altogether (\texttt{no\_eikonal}) leaves $g_0^{\max}$ inflated by $O(10^3\times)$ to $0.81888$, and cutting the IR core at $b \ge R_S(s)$ (\texttt{ir\_rs\_plus\_uv}) generates a sharp dynamical Planck wall at $\lpl = 1.29459$ (\texttt{std}), $1.14493$ ($m_0^2 \ge 4$), and $1.13309$ (\texttt{no\_j0}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig1_dynamical_eikonal_vs_tautology.pdf}
+\caption{Permanent replacement of scale-free Hankel tautology by the dynamical finite-$s$ eikonal split ($\delta_{\mathrm{eik}} = G_N s K_0$). Evolution of $\alpha_{\mathrm{UV}}$ ($0.8890 \to 0.0940$) and $\alpha_{\mathrm{tot}}$, $O(10^3\times)$ tightening of weak-$G_N$ bounds relative to \texttt{no\_eikonal}, Coulomb-to-BH crossover across $p_{\mathrm{IR}} = 0.01 \dots 0.05$, and Farkas-certified exclusion of $\kappa_{\mathrm{phase}} = 4.0$ and discontinuous \texttt{log\_reg} kernels.}
+\label{fig:a2_fig1}
+\end{figure}
+
+\subsection{Absorptive 4D black-hole core scaling \texorpdfstring{$J_{\mathrm{BH}}(s) \propto s^p$}{J\_BH(s) propto s\^p}}
+
+To test whether 4D unitarity and dispersion reproduce classical Schwarzschild black-hole growth $J_S(s) \sim R_S(s)\sqrt{s}/2 = G_N s \propto s^1$ without hardcoding the answer, we deployed three independent probes across $1{,}829$ certified Stage~2 runs (Figure~\ref{fig:a2_fig2}):
+\begin{enumerate}
+\item \textbf{Method~A1 (Spectral Concentration, LP \& Level-2 $2\times 2$ PSD SDP):} Maximizing absorption inside a fixed-$b$ strip ($b \le 8\,M^{-1}$) yields kinematic Froissart exponents $p = 0.49$--$0.54$ (LP) and $0.507$--$0.567$ (Level-2 SDP), matching~\citet{DasSinha2026} ($p = 0.50$--$0.51$) simply because $J \le b_{\max}\sqrt{s}/2 \propto s^{1/2}$. By contrast, inside a gravitational window ($b \le 2.5 R_S$), $p \in [0.87, 1.25]$ (LP) and $[0.966, 1.200]$ (SDP). Without any window constraint, the reflective outer edge $p_{\mathrm{ref}}$ ($\rho \ge 1.8$) converges monotonically from $0.122$ ($\lpl = 0.1$) to $0.814$ ($0.5$) to $0.962$ ($\lpl = 1.0, R^2 = 0.992$) to $0.990$ ($\lpl = 2.0, R^2 = 1.000$), recovering the exact 4D Schwarzschild exponent $p = 1$ with zero window bias.
+\item \textbf{Method~A3 (Single-Slice and $p$-Envelope Scan):} For isolated single-$s_k$ opaque cores ($A_0 \ge 0.9$ within $\epsilon = 1\%$ of $g_0^{\max}$), fitted slopes reach $p = 0.932 \pm 0.031$ ($\lpl = 0.5, R^2 = 0.989$) and $1.068 \pm 0.030$ ($\lpl = 1.0, R^2 = 0.992$), where only the lowest two slices ($s = 4.3, 6.4\,M^2$: $J_{\mathrm{BH}} = 5$--$15 < 20$) remain strictly interior to $J_{\mathrm{cap}} = \max(20, 3J_S(s))$ while high-$s$ slices cost $O(1/s^3)$. Conversely, a universal $p=1.15$ super-Schwarzschild envelope increases the dispersive penalty $36\times$ relative to $p=0.5$ at $\lpl = 0.5$, dropping its maximal amplitude $C^*$ from $0.9155$ to $0.0926$.
+\item \textbf{Method~A2 (Universal Uniform Black-Disk Exclusion and Threshold Lifting):} Bisecting the largest $\beta^* = B^*/R_S$ supporting $A_0 \ge \eta$ for all $b \le \beta R_S(s)$ above $s \ge E_{\min}^2$ within tolerance $\epsilon = 1\%$ ($\eta = 0.9$, $E_{\min} = 2M$) gives $\beta^* = 2.231 \to 0.482 \to 0.344 \to 0.183 \to 0.136 \to 0.104$ across $\lpl = 0.1 \to 2.0$ ($0.0776$ in \texttt{ir\_rs} at $\lpl = 1.0$), obeying steeper $D=4$ scaling $\beta^* \propto \lpl^{-0.9578}$ ($R^2 = 0.9625$, and $\lpl^{-0.7574}$ at $\epsilon = 5\%$) than $D=6$'s $(M_{\mathrm{EFT}}/\Mpl)^{-0.43 \text{ to } -0.45}$~\citep{DasSinha2026} because $R_S \propto G_N\sqrt{s}$ in $D=4$ versus $(G_N\sqrt{s})^{1/3}$ in $D=6$. Raising the formation threshold $E_{\min} = 1M \to 8M$ ($E_{\min} R_S$ increasing from $1$ to $64$ at $\lpl = 0.5$, and $2$ to $128$ at $\lpl = 1.0$) cleanly relieves the $1/s^3$ low-$s$ penalty: at $\lpl = 0.5, E_{\min} = 8M$, $\beta^*(1\%) = 1.159\,R_S$, and the fractional $g_0^{\max}$ cost of both the~\citet{EardleyGiddings2002} ($0.80\,R_S$) and~\citet{YoshinoRychkov2005} ($0.84\,R_S$) trapped-surface radii drops from $5.55\%$--$6.70\%$ down to $0.73\%$--$0.76\%$ ($1.37\%$--$1.43\%$ at $\lpl = 1.0$).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig2_absorptive_core_scaling_4d.pdf}
+\caption{Absorptive black-hole core scaling in $D=4$ across Methods~A1, A2, and A3: unconstrained reflective edge convergence to $p = 0.962$ ($\lpl = 1.0$) and $0.990$ ($\lpl = 2.0$) versus fixed-$b$ ($p \approx 0.5$), steeper $D=4$ universal disk exclusion $\beta^* \propto \lpl^{-0.96}$ ($\epsilon = 1\%$), $36\times$ penalty against $p=1.15$, and restoration of Eardley--Giddings $0.80\,R_S$ and Yoshino--Rychkov $0.84\,R_S$ horizons at $< 1\%$ cost for $E_{\min} = 8M$.}
+\label{fig:a2_fig2}
+\end{figure}
+
+\subsection{Finite-\texorpdfstring{$G_N$}{G\_N} islands and 8--11 digit Level-2 \texorpdfstring{$2\times 2$}{2x2} PSD SDP equivalence}
+
+Across the entire smooth \texttt{ir\_full\_plus\_uv} branch ($\lpl \le 2.0$, across \texttt{std}, $m_0^2 \ge 4$, \texttt{no\_j0}, and $0.80$--$1.00\,R_S$ black-hole cores), the allowed $(g_0, a_3^2)$ island never closes below $2\zeta(3) = 2.404114$: the tightest upper bound is $g_0^{\max} = 18.6207\,M^{-4}$ ($7.75\times 2\zeta(3)$ at $\lpl = 2.0$, \texttt{pg\_gap4+bh100}) with $g_0^{\min} = 0$ at $a_3^2 = 0$, while large $|a_3|^2$ bends the island strictly positive ($g_0 \in [87.02, 87.43]$ at $a_3^2 = 466.39$ for $\lpl = 0.1$, and $g_0 \in [2.344, 2.406]$ at $a_3^2 = 26.88$ for $\lpl = 2.0$), matching~\citet{CaronHuot2022}. Under the sharper \texttt{ir\_rs\_plus\_uv} model near its $\lpl = 1.29459$ wall, $a_3^2 = 0$ becomes excluded for \texttt{pg\_gap4} at $\lpl = 1.0$ ($\min a_3^2 = 9.65$, $g_0 \le 9.8017$) and for \texttt{std} above $0.90\times\mathrm{wall}$, dipping $g_0^{\max}$ below $2\zeta(3)$ only in the top $2\%$ wall sliver ($1.4030$ at $0.98\times\mathrm{wall}$ with $a_3^2 \in [\min>0, 19.79]$). Neither branch ever forms a detached $a_3^2 = 0$ non-string island below $2\zeta(3)$.
+
+Notice also that comparing Level-2 $2\times 2$ PSD Clarabel SDPs against Level-1 Box LPs on identical grids across 24 $(\text{model}, \lpl, \text{variant})$ combinations ($229$ SDPs across Stages~2--4) establishes 8-to-11-digit equivalence (Table~\ref{tab:a2_models} and Figure~\ref{fig:a2_fig3}): $g_0^{\max}$ SDP/LP ratios sit strictly in $[1.000000000, 1.000000012]$, $a_{3,\max}^2$ ratios sit at $1.000000000$, and worst SDP eigenvalues stay $\ge -1.22\times 10^{-9}$. Furthermore (Figure~\ref{fig:a2_fig4}), $11/11$ LP and $8/8$ SDP $a_3^2=0$ checks strictly contain both pure Einstein GR $(0,0)$ and 60-digit Type~II VS (\texttt{vs\_\allowbreak rel\_\allowbreak pure\_\allowbreak pole\_\allowbreak err} $= 1.919\times 10^{-7}$) with positive dual margins ($3.092$ to $111.784$). Across all $4{,}926$ audited Stage~1--4 optimizations ($4{,}697$ LPs $+ 229$ SDPs), the global maximum relative duality gap is $7.02\times 10^{-10}$ (zero violations above $10^{-9}$), and discretization convergence from \texttt{base} to doubled quadrature (\texttt{quad\_mult} $= 2$) is $0.016\%$ at $\lpl = 0.1$ and $0.538\%$ at $\lpl = 1.0$.
+
+\begin{table}[t]
+\centering
+\caption{Top: Comparison of dynamical 4D eikonal formulations (\texttt{base}, $R=8, p_{\mathrm{IR}}=0.01$). Bottom: Exact same-grid equivalence between Level-1 Box LP and Level-2 coupled $2\times 2$ PSD Clarabel SDP (\texttt{SDP\_PARAMS}: $s_{\max}=200, j_{\mathrm{disc,cap}}=45$).}
+\label{tab:a2_models}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Formulation & Tail / IR Model & Wall $\lpl^{\mathrm{crit}}$ & $\lpl{=}0.1$ $g_0^{\max}$ & $\lpl{=}1.0$ $g_0^{\max}$ & $\lpl{=}2.0$ $g_0^{\max}$ \\
+\midrule
+Stage~1C Hankel & Scale-free $m^2{\to}\infty$ & None & $0$ ($0.9630$ fixed) & $0$ (tautology) & $0$ (tautology) \\
+\texttt{no\_eikonal} & Free UV ($b$-box) & $0.81888$ & $127{,}718$ & INFEAS (Farkas) & INFEAS \\
+\texttt{uv\_only} & UV eikonal only & $0.12091$ & $216.36$ & INFEAS & INFEAS \\
+\texttt{ir\_rs\_plus\_uv} & $b \ge R_S$ IR $+$ UV & $1.29459$ (\texttt{std}) & $355.90$ & \shortstack{$18.68$\\(\texttt{pg\_gap4}: $9.80$)} & INFEAS \\
+\addlinespace[2pt]
+\texttt{ir\_full\_plus\_uv} & Full IR $+$ UV & \shortstack{${>}2.0$ ($R{=}8$)\\${<}1.0$ ($R{=}12$)} & $356.06$ & $39.68$ & \shortstack{$25.28$\\($a_3^2{\le}26.88$)} \\
+\midrule
+Grid Check ($\lpl$, Model) & Variant & LP $g_0^{\max}$ & SDP $g_0^{\max}$ & Ratio ($g_0$ / $a_3^2$) & Worst Eig \\
+\midrule
+$\lpl{=}0.01$ \texttt{ir\_full} & \texttt{std} & $261.6541$ & $261.6541$ & $1.000000006/1.0$ & $-3.73\text{e-}12$ \\
+$\lpl{=}0.10$ \texttt{ir\_full} & \texttt{std} & $354.6518$ & $354.6518$ & $1.000000003/1.0$ & $-5.82\text{e-}12$ \\
+$\lpl{=}0.50$ \texttt{ir\_full} & \texttt{std} & $81.0581$ & $81.0581$ & $1.000000000/1.0$ & $-5.50\text{e-}11$ \\
+$\lpl{=}1.00$ \texttt{ir\_full} & \texttt{std} & $39.4054$ & $39.4054$ & $1.000000004/1.0$ & $-8.35\text{e-}12$ \\
+$\lpl{=}1.00$ \texttt{ir\_full} & \texttt{pg\_gap4\_bh080} & $29.1504$ & $29.1504$ & $1.000000006/1.0$ & $-1.22\text{e-}09$ \\
+$\lpl{=}1.00$ \texttt{ir\_rs} & \texttt{pg\_gap4\_bh080} & $5.2465$ & $5.2465$ & $1.000000012/1.0$ & $-1.17\text{e-}10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig3_finite_gn_pure_gravity_islands.pdf}
+\caption{Finite-$G_N$ $(g_0, a_3^2)$ islands across \texttt{ir\_full\_plus\_uv} ($\lpl \le 2.0$, always enclosing GR and Type~II VS) and \texttt{ir\_rs\_plus\_uv} (detaching from $a_3^2 = 0$ near its $\lpl = 1.29459$ wall), alongside 8-to-11-digit equivalence between Level-1 LPs and Level-2 $2\times 2$ PSD Clarabel SDPs.}
+\label{fig:a2_fig3}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig4_anti_tautology_and_convergence_audit.pdf}
+\caption{Anti-tautology controls (60-digit Type~II VS and pure GR strictly inside $11/11$ LPs and $8/8$ SDPs with positive dual margins), $R = 6 \to 12$ and $p_{\max} = 0.85 \to 0.99$ convergence, quadrature doubling ($0.016\%$--$0.54\%$), and global dual-gap histogram across all $4{,}926$ certified optimizations ($\max$ gap $7.02\times 10^{-10}$).}
+\label{fig:a2_fig4}
+\end{figure}
+
+\section{110-Digit Four-Gate Obstructions Against Non-String Tree Completions}\label{sec:attack3}
+
+We now classify every open non-ultrasoft, power-law, $q$-deformed, $D=4$-exclusive alternating satellite, multi-scale sandwich, curved, accumulation-point, and doublet-split four-graviton tree amplitude $M_4(1^- 2^- 3^+ 4^+) = s^4 f(s, t, u)$ ($8\pi G = 1$, $M^2 = 1$). Because evaluating subleading hypergeometric families $H_\gamma^{(m)}$ along fixed-$t$ trajectories suffers exponential $(27/16)^n$ Pochhammer cancellation (losing $7.13$ digits at $n=20$, $15.36$ digits or $302\%$ catastrophic failure at $n=50$, and $33.00$ digits or overflow at $n=120$ in IEEE \texttt{float64}), every gate is evaluated in 110-digit \texttt{mpmath} Gauss--Jacobi quadrature, cross-checked at 120 and 140 digits.
+
+All candidate amplitudes are subjected simultaneously to four gates:
+\begin{itemize}
+\item \textbf{Gate~1 (Multi-Dimensional Partial-Wave Unitarity, $n \le 120$):} Non-negativity of $D=4$ scalar $P_J$, KLT spinning $d^J_{2,2}$, graviton $d^J_{4,4}$, and higher-dimensional $D=6$ ($G_J^{(6)}$) and $D=10$ ($G_J^{(10)}$) partial waves.
+\item \textbf{Gate~2 (Regge Boundedness, Hard Scattering, and Dispersion Arcs):} Fixed-$t < 0$ Regge intercept $j(t) \le 2$, vanishing $s^2$ Regge arc deficit $\Delta_{\mathrm{arc}} = 0$, positive Shapiro sign, zero forward superconvergence sum $\sum n\,\delta R_n(0) = 0$, and absence of physical branch points or complex trajectories.
+\item \textbf{Gate~3 (Multi-Particle 5-Point KLT Gram and 6-Point Factorization):} Exact 5-point double-pole factorization $M_5^{\mathrm{KLT}}$, coupled $2\times 2$ $(|hh\rangle, |h\sigma_1\rangle)$ Gram PSD up to $n \le 20$, rank-1 Sylvester $(|hh\rangle, |hhh(K_3)\rangle)$ positivity, real polynomial root structure, worldsheet $SL(2,\mathbb{C})$ and BCJ crossing, and 6-point single-graviton rank-1 factorization.
+\item \textbf{Gate~4 (4D Non-SUSY Gravitational Islands):} Containment of $(g_0, a_3^2)$ inside the non-SUSY 4D islands (\texttt{std\_R12}, \texttt{no\_j0\_R10}, \texttt{bh\_matched\_eta085}).
+\end{itemize}
+
+As positive control, Type~II Virasoro--Shapiro Eq.~\eqref{eq:vs_amp} passes all four gates to extreme precision: Gate~1 is strictly positive across all 5 channels up to $n=120$ ($\min D=4$ scalar $2.1936\times 10^{-45}$ at $n=120, J=238$); Gate~3 matches the closed-form 5-point KLT double residue $G_{12}$ across $n = 2\dots 20$ to $1.5229\times 10^{-109}$ at 110 digits ($1.3204\times 10^{-119}$ at 120 digits), with all 19 leading $(n, J=2n-2)$ Gram blocks saturating rank-1 factorization to $\ge 102$ digits ($\max|\det_{\mathrm{rel}}| = 9.5189\times 10^{-103}$) and all 171 subleading blocks strictly positive definite ($\min\det_{\mathrm{rel}} = 0.7393$); and Gate~4 $(2\zeta(3), 0)$ agrees with $2\zeta(3)$ to $2.131\times 10^{-107}$.
+
+\subsection{Exact \texorpdfstring{$B_2$}{B2} arc deficit, \texorpdfstring{$D=4$}{D=4}-exclusive windows, and concave ghost theorem}
+
+We study the~\citet{CheungHillmanRemmen2024} power-law spectrum $M_{\lambda,\rho}$ with linear mass gaps $\mu(n) = (n + \lambda - 1)/\lambda$ (and Regge-tuned slice $\rho_*(\lambda) = (3\lambda - 1)/(2\lambda)$), the $q$-deformed Coon double copy with $[n]_q = (1 - q^n)/(1-q)$~\citep{CheungRemmenSciottiTarquini2025}, the subleading satellite deformation $F_{\mathrm{VS}} + c\,S_{k,k+m}$, and the power-law hypergeometric deformation
+\begin{equation}\label{eq:H_gamma}
+F_{\mathrm{VS}}(s,t,u) + c\, H_\gamma^{(m)}(s,t,u), \qquad
+H_\gamma^{(m)}(s,t,u) := \sum_{k=2}^{\infty} \frac{(\gamma)_{k-2}}{(k-2)!}\, S_{k, k+m}(s,t,u).
+\end{equation}
+
+\begin{theorem}[Exact $B_2$ arc deficit for $M_{\lambda,\rho}$]\label{thm:chr_arc}
+For the~\citet{CheungHillmanRemmen2024} family $M_{\lambda,\rho}$ at fixed $t = -p^2 < 0$, the exact $s^2$ Regge arc deficit between the graviton pole sum rule and heavy massive residues is
+\begin{equation}\label{eq:delta_arc}
+\Delta_{\mathrm{arc}}(\lambda, \rho; p^2) = \frac{1}{p^2} - \frac{(3\lambda - 1)^2}{4\lambda \rho^2(\lambda - 1 + \lambda p^2)},
+\end{equation}
+which vanishes identically in $p^2$ if and only if $\lambda = 1$ (Virasoro--Shapiro).
+\end{theorem}
+
+At $\lambda = 0.5 < 1$, the leading Regge trajectory violates $j_1(0) = 4 - 2\lambda = 3.00 > 2$ ($j(-0.37) = 2.6587 > 2$) and flips the Shapiro sign. At $\lambda = 2.0 > 1$ on the Regge-tuned hard-scattering slice $\rho = \rho_*(2)$ (which plateaus at $s^0$, fitted slope $+0.039$), $\Delta_{\mathrm{arc}}(2, \rho_*; p^2=0.07) = +12.5313 \neq 0$, pinning Regge growth near $j \approx 2.0$ ($1.9969, 1.9918, 1.9813$ at $t=-0.15,-0.37,-0.80$) while reversing the Shapiro phase sign ($\Imop(s^4 f/s^2) = -0.00349 < 0$ at $t=-0.37, R=80$), and violating 4-point BCJ color-kinematics crossing ($\delta_{\mathrm{BCJ}} = 0.1964$ at $\lambda=0.5$, $0.3544$ at $\lambda=2.0$, versus $6.78\times 10^{-75}$ at $\lambda=1$).
+
+\begin{theorem}[$D=4$-exclusive windows and concave spinning ghost obstruction]\label{thm:d4_windows_ghost}
+\leavevmode
+\begin{enumerate}
+\item For $F_{\mathrm{VS}} + c\,H_{\gamma=3}^{(2)}$, partial-wave unitarity up to $n \le 120$ holds across $c \in [-10.000000,\allowbreak +11.187509]$ in $D=4$ ($P_J$, $d^J_{2,2}$, $d^J_{4,4}$) while collapsing in $D=10$ ($G_J^{(10)}$) to $c_{\max} = +9.9113\times 10^{-5}$, a $112{,}876\times$ dimensional separation (verified at 140 digits to $1.80\times 10^{-17}$ in $D=4$ and $6.69\times 10^{-17}$ in $D=10$, with per-level $c_{\max}(n=120)$ diverging as $6.67\times 10^5\times$). Moreover, $H_\gamma^{(2)}$ passes Gate~2 completely with genuine power-law fixed-angle hard scattering ($s^{-3.459}$, $s^{-1.917}$, $s^{-0.406}$ for $\gamma=1,2,3$), Regge intercepts $j(-0.37) \le 1.0532 < 2$, $\Delta_{\mathrm{arc}} \equiv 0$, and zero-sum superconvergence $\sum n\,\delta R_n(0) \to 0$.
+\item Conversely, every tested concave mass spectrum ($\mu''(n) < 0$: Coon $0 < q < 1$, curved $\mu(n) = n^{0.85}$, and accumulation $\mu(n) = 1 + 3(1-1/n)$) passes scalar Legendre $P_J$ positivity (and even $D=6, 10$ scalar positivity for $q=0.85$, $n^{0.85}$, and accumulation), yet develops ghost states in $D=4$ spinning Wigner-$d^J_{2,2}$ and $d^J_{4,4}$ channels (at $n=3$ for $q=0.85$, $n=2$ for $q=0.70$, $n=12, 23$ for $n^{0.85}$, and $n=4$ for accumulation).
+\end{enumerate}
+\end{theorem}
+
+Convex Coon spectra ($q > 1$) pass all 5 Gate~1 channels through $n \le 40$, yet fail Gate~2 via physical $t$-channel branch points at $t_{\mathrm{bp}} = -1/(q-1)$ ($-4.0$ at $q=1.25$, $-2.0$ at $q=1.50$), while both $q < 1$ and $q > 1$ fail Gate~3 via 4-point $t \leftrightarrow u$ zero-locus asymmetry ($0.5029$ at $q=0.85$, $0.6500$ at $q=1.25$) and 5-point nonlinear Regge Mandelstam breaking ($0.2416$ and $0.5376$, even though open planar cyclic relations hold to $1.43\times 10^{-29}$). Table~\ref{tab:a3_windows} and Figures~\ref{fig:a3_fig1} and \ref{fig:a3_fig2} document this separation.
+
+\begin{table}[t]
+\centering
+\caption{110-digit Gate~1 $D=4$-exclusive positivity intervals $[c_{\min}, c_{\max}]$ across $n \le 120$ for $F_{\mathrm{VS}} + c\,\delta F$, showing $112{,}876\times$ separation in $c_{\max}$ between $D=4$ and $D=10$ for $H_{3.0}^{(2)}$.}
+\label{tab:a3_windows}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Perturbation & $D=4$ $P_J$ & $D=4$ $d^J_{2,2}$ & $D=4$ $d^J_{4,4}$ & $D=6$ $G_J^{(6)}$ & $D=10$ $G_J^{(10)}$ & $D_4/D_{10}$ Gap \\
+\midrule
+$S_{2,4}$ & \shortstack{$[-3.2622,$\\$+2.5455]$} & \shortstack{$[-10.0919,$\\$+5.2113]$} & \shortstack{$[-20.1818,$\\$+8.0408]$} & \shortstack{$[-0.7168,$\\$+0.9360]$} & \shortstack{$[-0.1258,$\\$+0.1749]$} & $19.32\times$ width \\
+\addlinespace[3pt]
+$S_{3,5}$ & \shortstack{$[-2.7103,$\\$+2.5059]$} & \shortstack{$[-9.2758,$\\$+6.0486]$} & \shortstack{$[-24.8303,$\\$+10.6323]$} & \shortstack{$[-0.4382,$\\$+0.6168]$} & \shortstack{$[-0.0459,$\\$+0.0494]$} & $54.76\times$ width \\
+\addlinespace[3pt]
+$S_{4,6}$ & \shortstack{$[-2.0376,$\\$+2.2064]$} & \shortstack{$[-7.5162,$\\$+6.0107]$} & \shortstack{$[-22.1188,$\\$+11.7889]$} & \shortstack{$[-0.2567,$\\$+0.3829]$} & \shortstack{$[-0.0169,$\\$+0.0156]$} & $130.9\times$ width \\
+\addlinespace[3pt]
+$H_{1.0}^{(2)}$ & \shortstack{$[-10.0000,$\\$+3.6296]$} & \shortstack{$[-15.7143,$\\$+7.5731]$} & \shortstack{$[-20.1818,$\\$+11.8916]$} & \shortstack{$[-3.2955,$\\$+1.3194]$} & \shortstack{$[-0.4838,$\\$+0.4242]$} & $15.01\times$ width \\
+\addlinespace[3pt]
+$H_{2.0}^{(2)}$ & \shortstack{$[-10.0000,$\\$+6.3226]$} & \shortstack{$[-15.7143,$\\$+13.8503]$} & \shortstack{$[-20.1818,$\\$+22.8207]$} & \shortstack{$[-6.0000,$\\$+2.2353]$} & \shortstack{$[-3.3333,$\\$+0.7071]$} & $4.04\times$ width \\
+\addlinespace[3pt]
+$H_{3.0}^{(2)}$ & \shortstack{$[-10.0000,$\\$+11.1875]$} & \shortstack{$[-15.7143,$\\$+20.6678]$} & \shortstack{$[-20.1818,$\\$+28.7226]$} & \shortstack{$[-6.0000,$\\$+0.9537]$} & \shortstack{$[-3.3333,$\\$+9.9113\text{e-}5]$} & $112{,}876\times$ $c_{\max}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig1_d4_exclusive_windows_and_spinning_obstruction.pdf}
+\caption{Gate~1 $D=4$-exclusive positivity windows up to $n=120$ reaching $112{,}876\times$ $D_4/D_{10}$ separation for $H_{3.0}^{(2)}$ (verified at 140 digits to $6.69\times 10^{-17}$), exponential $(27/16)^n$ \texttt{float64} cancellation loss hitting $302\%$ at $n=50$, and concave-spectrum $D=4$ spinning Wigner-$d^J$ ghost obstruction.}
+\label{fig:a3_fig1}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig2_regge_hard_scattering_and_arc_obstruction.pdf}
+\caption{Gate~2 fixed-angle hard scattering power laws ($s^{-3.46}, s^{-1.92}, s^{-0.41}$ for $H_{1,2,3}^{(2)}$) versus ultrasoft Type~II VS, together with exact $B_2$ Regge arc deficit $\Delta_{\mathrm{arc}}(\lambda,\rho_*)$ and Shapiro sign reversal ruling out~\citet{CheungHillmanRemmen2024} $M_{\lambda,\rho}$ for all $\lambda \neq 1$.}
+\label{fig:a3_fig2}
+\end{figure}
+
+\subsection{Sylvester rank-1 theorem, 6-point doublet defect, and KLT/\texorpdfstring{$\delta M_5 = 0$}{delta M5 = 0} obstructions}
+
+\begin{theorem}[Sylvester rank-1 and 6-point doublet obstructions]\label{thm:sylvester_doublet}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Three-scale alternating sandwiches:} Any amplitude containing an effective negative residue $w_2 < 0$ at mass level $m^2 = \lambda_2$ ($J=0$) yields a coupled $(|hh\rangle, |hhh(K_3)\rangle)$ rank-1 Gram determinant
+\begin{equation}\label{eq:sylvester}
+\det G = \frac{w_1 w_2}{a_1 a_2} |a_1 b_2 - a_2 b_1|^2 < 0 \qquad (w_1 > 0,\; a_1, a_2 > 0),
+\end{equation}
+killing all Regge-rescued three-scale $(+,-,+)$ sandwiches unconditionally: $\det G = -210.495048$ ($\lambda_{\min}/G_{11} = -53{,}637.2$) for \texttt{Sandwich\_1\_2\_3} and \texttt{1\_2\_4}, and $\det G = -1162.316120$ ($\lambda_{\min}/G_{11} = -4{,}818{,}883.0$) for \texttt{Sandwich\_1\_3\_4}.
+\item \textbf{Positive doublet-split amplitudes:} Equal-weight positive doublets ($w_1 = w_2 = 0.5$, mass splitting $\epsilon > 0$) pass Gates~1, 2, 4 and sectorwise 5-point Gram tests, yet violate 6-point single-graviton rank-1 factorization via an exact positive defect
+\begin{equation}\label{eq:doublet_6pt}
+\Delta_{6\mathrm{pt}} = \frac{1}{4}(M_1 - M_2)^2 > 0,
+\end{equation}
+measuring $1.0140\times 10^{-5}$ ($\epsilon = 0.01$), $2.6610\times 10^{-4}$ ($\epsilon = 0.05$), and $3.7311\times 10^{-3}$ ($\epsilon = 0.15$).
+\end{enumerate}
+\end{theorem}
+
+Finally, the $D=4$-exclusive hypergeometric and satellite families $F_{\mathrm{VS}} + c\,H_\gamma^{(2)}$ and $F_{\mathrm{VS}} + c\,S_{2,4}$ pass Gates~1, 2, and 4 completely ($g_0 = 2.4945$ and $2.4159$, inside every non-SUSY 4D island), yet encounter a sharp structural boundary at Gate~3.
+
+\begin{theorem}[KLT / $SL(2,\mathbb{C})$ / $\delta M_5 = 0$ obstruction and open scope boundary]\label{thm:klt_obstr}
+No KLT, real worldsheet $SL(2,\mathbb{C})$, or unshifted five-point ($\delta M_5 = 0$) realization exists for $F_{\mathrm{VS}} + c\,S_{2,4}$ or $F_{\mathrm{VS}} + c\,H_\gamma^{(2)}$ ($c \neq 0$), due to three independent invariants:
+\begin{enumerate}
+\item \textbf{Complex root splitting:} At $n=2$, adding $c\,S_{2,4}$ splits the double polynomial root at $-1$ into complex conjugate roots $-1 \pm i\sqrt{c/30}$ ($-1 \pm 0.12910i$ at $c=0.5$, $-1 \pm 0.25820i$ at $c=2.0$), and at $c=-0.5, n=3$ splits the triple root into four complex roots $-2.10424 \pm 0.32032i$ and $-0.89576 \pm 0.32032i$, obstructing any real worldsheet KLT square.
+\item \textbf{Diophantine uniqueness:} Closed-string KLT factorization fixes $2k + m = 1 \Rightarrow (k=0, m=1)$ (Virasoro--Shapiro only), whereas $S_{k,k+m}$ carries $2k + m \ge 6$; $SL(2,\mathbb{C})$ gauge invariance requires $n_s + n_t + n_u = 3k = 1$, impossible for integer $k \ge 1$.
+\item \textbf{Massless $s_{23}\to 0$ mismatch:} Holding $\delta M_5 = 0$, the mismatch between the 4-point deformation and the massless $s_{23} \to 0$ factorization limit produces relative defects $2.9632\times 10^{-4}/c$ ($S_{2,4}$), $3.4141\times 10^{-4}/c$ ($H_{1.0}^{(2)}$), and $4.9687\times 10^{-4}/c$ ($H_{3.0}^{(2)}$), even though the subleading $(|hh\rangle, |h\sigma_1\rangle)$ Gram block stays PSD up to $n=20$.
+\end{enumerate}
+\textbf{Open scope boundary:} This theorem excludes every KLT, worldsheet, or $\delta M_5 = 0$ completion. Whether an ad-hoc non-KLT, non-worldsheet five-point amplitude $\delta M_5 \neq 0$ with $n$-dependent shifted double residues can cancel both the complex root-pair defect and all $n \ge 2$ coupled Gram minors remains mathematically open.
+\end{theorem}
+
+Table~\ref{tab:a3_scorecard} and Figures~\ref{fig:a3_fig3} and \ref{fig:a3_fig4} compile the complete 14-row four-gate scorecard.
+
+\begin{table}[t]
+\centering
+\caption{Master 110-digit four-gate obstruction scorecard across all 14 controls and candidate four-graviton tree families.}
+\label{tab:a3_scorecard}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Family & \shortstack{Gate 1\\($n \le 120$)} & \shortstack{Gate 2\\(Regge / Hard)} & \shortstack{Gate 3\\(5-pt / 6-pt)} & \shortstack{Gate 4\\(Island)} & Verdict \\
+\midrule
+Type~II VS & \shortstack{PASS (5 ch,\\${\ge}2.2\text{e-}45$)} & PASS ($j{=}1.247$, $\Delta{=}0$) & \shortstack{PASS ($190$ PSD,\\$102$ digits)} & PASS ($2.4041, 0$) & \texttt{PASS\_ALL} \\
+\addlinespace[4pt]
+Heterotic ($p{=}1$) & \shortstack{PASS ($s$,\\$t\,d_{44}{\ge}1.7\text{e-}13$)} & PASS ($j{=}1.230$) & PASS (worldsheet) & PASS ($3.4041, 0$) & \texttt{PASS\_CTRL} \\
+\addlinespace[4pt]
+CHR $M_{0.5, 1}$ & PASS (5 ch) & FAIL ($j_1(0){=}3.0{>}2$) & FAIL (BCJ $0.1964$) & PASS ($2.51$) & \texttt{RULED\_OUT} \\
+CHR $M_{2.0, \rho_*}$ & PASS (5 ch) & FAIL ($\Delta_{\mathrm{arc}}{=}12.53$) & FAIL (BCJ $0.3544$) & PASS ($\lambda{\to}\frac{1}{3}$ fail) & \texttt{RULED\_OUT} \\
+CHR $stu$-pole & FAIL ($J{\ge}20$) & FAIL ($s^2/p^2$ arc) & FAIL (nonlocal $t$-$u$) & PASS ($2.25$) & \texttt{RULED\_OUT} \\
+\addlinespace[3pt]
+Coon ($q{=}0.85$) & FAIL ($d_{22},d_{44}$ $n{=}3$) & PASS (log soft) & \shortstack{FAIL ($tu\,0.503$,\\Mand.\,$0.242$)} & PASS ($2.99$) & \texttt{RULED\_OUT} \\
+\addlinespace[4pt]
+Coon ($q{=}1.25$) & PASS ($n \le 40$) & FAIL ($t_{\mathrm{bp}}{=}-4.0$) & \shortstack{FAIL ($tu\,0.650$,\\Mand.\,$0.538$)} & N/A ($t_{\mathrm{bp}}$) & \texttt{RULED\_OUT} \\
+\addlinespace[3pt]
+$F_{\mathrm{VS}}{+}c H_{3}^{(2)}$ & $D_4$-EXCL ($112{,}876\times$) & PASS (slope $-0.41$) & KLT/$SL_2$/$\delta M_5{=}0$ & PASS ($2.494, 0$) & \texttt{KLT\_OBSTR} \\
+$F_{\mathrm{VS}}{+}c S_{2,4}$ & $D_4$-EXCL ($D_4/D_{10}$) & PASS ($\Delta_{\mathrm{arc}}{=}0$) & KLT/$SL_2$/$\delta M_5{=}0$ & PASS ($2.416, 0$) & \texttt{KLT\_OBSTR} \\
+\addlinespace[2pt]
+Sandwich \texttt{(1,2,3)} & $D_4$-EXCL ($D_{10}$ fail) & PASS ($j{=}1.443$) & FAIL ($\det G{=}-210.5$) & PASS ($3.2830$) & \texttt{RULED\_OUT} \\
+Bespoke Eq.~9 ($\delta{=}20$) & FAIL (all ch $n{=}5$) & FAIL (${-}20{\pm}0.71i$) & FAIL (complex) & N/A (ghosts) & \texttt{RULED\_OUT} \\
+Concave $\mu{=}n^{0.85}$ & FAIL ($d_{22}\,12$, $d_{44}\,23$) & FAIL (curved) & FAIL (no KLT) & N/A (ghosts) & \texttt{RULED\_OUT} \\
+Accum $1{+}3(1{-}\frac{1}{n})$ & FAIL ($d_{22},d_{44}$ $n{=}4$) & FAIL (UV accum.) & FAIL (no KLT) & N/A (ghosts) & \texttt{RULED\_OUT} \\
+\addlinespace[3pt]
+Doublet VS ($\epsilon{=}0.05$) & PASS (5 ch) & PASS ($j{\le}2$) & \shortstack{FAIL (6-pt\\$\Delta{=}2.66\text{e-}4$)} & PASS ($2.4404$) & \texttt{RULED\_OUT} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/fig3_5pt_klt_gram_n20_and_eft_island.pdf}
+\caption{Gate~3 Type~II Virasoro--Shapiro coupled $2\times 2$ 5-point KLT Gram positivity across all 190 $(n, J)$ blocks up to $n=20$ (saturating rank-1 factorization to $\ge 102$ digits on leading Regge states) versus exact Sylvester rank-1 and 6-point doublet defects, alongside Gate~4 $(g_0, a_3^2)$ EFT island containment.}
+\label{fig:a3_fig3}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\linewidth]{figs/fig4_attack3_four_gate_obstruction_scorecard.pdf}
+\caption{Visual 110-digit four-gate obstruction scorecard across all 14 audited controls and candidate amplitude families, separating unconditionally ruled-out models from the KLT/$SL(2,\mathbb{C})$/$\delta M_5=0$-obstructed $D=4$-exclusive hypergeometric branch.}
+\label{fig:a3_fig4}
+\end{figure}
+
+\FloatBarrier
+\section{Synthesis, Honest Scope Limits, and Conclusion}\label{sec:conclusion}
+
+Taken together, our four investigations establish a sharp map of what four-dimensional S-matrix positivity does and does not fix about gravitational UV completions:
+\begin{enumerate}
+\item \textbf{Finite sampling vs.\ dynamical eikonal black holes:} In non-projective Chebyshev sampling without an external IR phase profile, finite resolution at fixed $r = J_{\max}/N_{a,\mathrm{low}}$ generates constant-$b$ quadratic Bessel diffraction bands ($\alpha \approx 0.52$--$0.56$, $\Delta b \approx 2\pi\sqrt{3}$), while smeared zero-truncation forward bounds decouple large-$b$ pole rays ($89\%$--$95\%$) from threshold $J=4$ saturation ($71\%$--$98\%$ of $g_0$). Once the physical 4D eikonal phase $\delta_{\mathrm{eik}} = G_N s K_0(m_{\mathrm{IR}} b)$ and dynamical transition scale $b_{\mathrm{trans}}(s)$ are enforced, unconstrained absorptive edges converge directly to 4D Schwarzschild scaling $J_{\mathrm{ref}} \propto s^1$ ($p = 0.990$, $R^2=1.000$), and Eardley--Giddings/Yoshino--Rychkov trapped surfaces survive at $< 1\%$ Wilson-coefficient cost for $E_{\min} \ge 8M$.
+\item \textbf{Persistence of pure GR and Type~II VS inside finite-$G_N$ islands:} Across the smooth \texttt{ir\_full\_plus\_uv} branch up to $\lpl = 2.0$ and Level-2 $2\times 2$ PSD SDP verification, no detached $a_3^2 = 0$ non-string island closes below $2\zeta(3)$.
+\item \textbf{Multi-particle rigidity against tree-level non-string completions:} Among 12 non-string tree deformations audited at 110 digits, every power-law $M_{\lambda,\rho}$, Coon/$q$-deformed, curved, accumulation, 3-scale sandwich, and positive doublet family is unconditionally excluded by at least one physical gate, while $D=4$-exclusive hypergeometric amplitudes are blocked against every KLT, worldsheet, or $\delta M_5 = 0$ five-point completion.
+\end{enumerate}
+
+Three scope boundaries define the natural continuation of this work: (i) elastic partial-wave caps $0 \le \rho_J \le 2$ and coupled $2\times 2$ blocks bound $2 \to 2$ scattering without explicit $2 \to n$ multiparticle deficits ($1 - |S_{2\to 2}|^2 - \sum_{n\ge 3}|S_{2\to n}|^2 \ge 0$); (ii) at strong gravitational coupling $\lpl = 1.0$, pushing moment order from $R=8$ to $R=12$ or $p_{\max}$ from $0.85$ to $0.99$ turns \texttt{ir\_full\_plus\_uv} Farkas-infeasible, motivating asymptotic $R \to \infty$ moment extrapolation of the smooth dynamical Planck wall; and (iii) as formalized in Theorem~\ref{thm:klt_obstr}, whether an explicit non-KLT, non-worldsheet five-point completion with $\delta M_5 \neq 0$ can cure the complex $n \ge 2$ residue splitting of $F_{\mathrm{VS}} + c\,H_\gamma^{(2)}$ while keeping all $n$-level coupled Gram matrices positive semidefinite remains an open mathematical target.
+
+\FloatBarrier
+\section*{Acknowledgments}
+Experiments in this work were run and tracked with OpenResearch~\citep{openresearch}.
+
+\appendix
+
+\section{Computational Certification and Reproducibility Ledger}\label{app:repro}
+
+All calculations executed strictly on local CPU using Python, SciPy HiGHS, Clarabel conic IPM SOCP/SDP, and 50-to-140-digit \texttt{mpmath}:
+\begin{itemize}
+\item \textbf{Non-projective sampling (Section~\ref{sec:attack4}):} Self-verification suite \texttt{baseline\_\allowbreak checks.json} ($65.88\text{ s}$, all checks passed; $2.35\times 10^{-19}$ Type~II VS residual), $J_{\max}=16\dots 72$ LP/SOCP sweeps ($1081.3\text{ s}$), non-projective islands and 6-rule calibration ($884.0\text{ s}$), and 22 extremal spectrum fits ($106.9\text{ s}$).
+\item \textbf{Non-SUSY extremal spectra (Section~\ref{sec:attack1}):} \texttt{model\_\allowbreak verification.json} ($57.43\text{ s}$, 120-digit QR orthogonality $9.33\times 10^{-61}$), 21-corner Clarabel primal-dual and 60-digit \texttt{efm\_zeros\_mp} sweeps ($1008.36\text{ s}$), and \texttt{audit\_\allowbreak summary.json} ($13/13$ checks passed, zero monotonicity violations).
+\item \textbf{Dynamical eikonal \& BH core scaling (Section~\ref{sec:attack2}):} $4{,}926$ audited optimizations ($4{,}697$ LPs $+ 229$ $2\times 2$ PSD Clarabel SDPs) in \texttt{attack2\_\allowbreak results.json} ($0$ dual-gap violations $> 10^{-9}$, global max relative dual gap $7.02\times 10^{-10}$, worst SDP eigenvalue $-1.22\times 10^{-9}$).
+\item \textbf{110-digit four-gate audit (Section~\ref{sec:attack3}):} $36{,}053$ verified finite JSON records in \texttt{attack3\_\allowbreak master\_\allowbreak summary.json}, independent 120-digit Type~II VS 5-point match ($1.3204\times 10^{-119}$), and 140-digit $H_3^{(2)}$ verification ($6.69\times 10^{-17}$).
+\end{itemize}
+All 16 embedded vector PDF figures were verified via \texttt{/opt/homebrew/bin/pdffonts} to embed strictly Arial fonts (\texttt{ArialMT}, \texttt{Arial-BoldMT}, \texttt{Arial-ItalicMT}).
+
+\begin{thebibliography}{20}
+
+\bibitem[Albert et~al.(2024)]{AlbertKnopRastelli2024}
+J.~Albert, W.~Knop, and L.~Rastelli,
+\emph{Where is tree-level string theory?},
+\href{https://arxiv.org/abs/2406.12959}{arXiv:2406.12959 [hep-th]} (2024).
+
+\bibitem[alphaXiv(2026)]{openresearch}
+alphaXiv,
+\emph{OpenResearch: The local-first harness and workspace for research agents} (2026),
+\url{https://github.com/alphaXiv/OpenResearch}.
+
+\bibitem[Bern et~al.(2021)]{BernKosmopoulosZhiboedov2021}
+Z.~Bern, D.~Kosmopoulos, and A.~Zhiboedov,
+\emph{Gravitational Effective Field Theory Islands, Low-Spin Dominance, and the Four-Graviton Amplitude},
+J.~Phys.~A \textbf{54}, 344002 (2021),
+\href{https://arxiv.org/abs/2103.12728}{arXiv:2103.12728 [hep-th]}.
+
+\bibitem[Camanho et~al.(2016)]{CEMZ2016}
+X.~O.~Camanho, J.~D.~Edelstein, J.~Maldacena, and A.~Zhiboedov,
+\emph{Causality Constraints on Corrections to the Graviton Three-Point Coupling},
+JHEP \textbf{02}, 020 (2016),
+\href{https://arxiv.org/abs/1407.5597}{arXiv:1407.5597 [hep-th]}.
+
+\bibitem[Caron-Huot et~al.(2022)]{CaronHuot2022}
+S.~Caron-Huot, Y.-Z.~Li, J.~Parra-Martinez, and D.~Simmons-Duffin,
+\emph{Causality constraints on corrections to Einstein gravity},
+JHEP \textbf{07}, 145 (2022),
+\href{https://arxiv.org/abs/2201.06602}{arXiv:2201.06602 [hep-th]}.
+
+\bibitem[Cheung et~al.(2024)]{CheungHillmanRemmen2024}
+C.~Cheung, A.~Hillman, and G.~N.~Remmen,
+\emph{Uniqueness Criteria for the Virasoro-Shapiro Amplitude},
+\href{https://arxiv.org/abs/2408.03362}{arXiv:2408.03362 [hep-th]} (2024).
+
+\bibitem[Cheung et~al.(2025)]{CheungRemmenSciottiTarquini2025}
+C.~Cheung, G.~N.~Remmen, F.~Sciotti, and M.~Tarquini,
+\emph{Strings from Almost Nothing},
+\href{https://arxiv.org/abs/2508.09246}{arXiv:2508.09246 [hep-th]} (2025).
+
+\bibitem[Das and Sinha(2026)]{DasSinha2026}
+D.~Das and A.~Sinha,
+\emph{Bootstrapping ``black holes'' at low impact parameter},
+\href{https://arxiv.org/abs/2607.05503}{arXiv:2607.05503 [hep-th]} (2026).
+
+\bibitem[Eardley and Giddings(2002)]{EardleyGiddings2002}
+D.~M.~Eardley and S.~B.~Giddings,
+\emph{Classical Black Hole Production in High-Energy Collisions},
+Phys.~Rev.~D \textbf{66}, 044011 (2002),
+\href{https://arxiv.org/abs/gr-qc/0201034}{arXiv:gr-qc/0201034}.
+
+\bibitem[Fulop(2026a)]{PaperI}
+R.~Fulop,
+\emph{A Finite-State Model of Quantum Gravity in a Causal Diamond},
+companion manuscript, \texttt{paper1/paper.tex} (2026).
+
+\bibitem[Fulop(2026b)]{PaperII}
+R.~Fulop,
+\emph{Toward Interacting Einstein Gravity from Finite Causal-Diamond States},
+companion manuscript v0.5.1, \texttt{paper2/paper2\_einstein\_gravity.tex} (2026).
+
+\bibitem[H\"aring and Zhiboedov(2024)]{HaringZhiboedov2024}
+K.~H\"aring and A.~Zhiboedov,
+\emph{What is the graviton pole made of?},
+\href{https://arxiv.org/abs/2410.21499}{arXiv:2410.21499 [hep-th]} (2024).
+
+\bibitem[Pasiecznik(2025)]{Pasiecznik2025}
+C.~Pasiecznik,
+\emph{Bootstrapping Gravity with Crossing Symmetric Dispersion Relations},
+\href{https://arxiv.org/abs/2506.09884}{arXiv:2506.09884 [hep-th]} (2025).
+
+\bibitem[Peng et~al.(2026)]{PengRodinaTokarevaXu2026}
+G.~Peng, L.~Rodina, A.~Tokareva, and Y.~Xu,
+\emph{Sampling the Graviton Pole and Deprojecting the Swampland},
+\href{https://arxiv.org/abs/2604.15235}{arXiv:2604.15235 [hep-th]} (2026).
+
+\bibitem[Yoshino and Rychkov(2005)]{YoshinoRychkov2005}
+H.~Yoshino and V.~S.~Rychkov,
+\emph{Improved analysis of black hole formation in high-energy particle collisions},
+Phys.~Rev.~D \textbf{71}, 104028 (2005) [Erratum: Phys.~Rev.~D \textbf{77}, 089905 (2008)],
+\href{https://arxiv.org/abs/hep-th/0503171}{arXiv:hep-th/0503171}.
+
+\end{thebibliography}
+
+\end{document}
