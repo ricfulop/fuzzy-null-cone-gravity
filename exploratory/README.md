@@ -30,17 +30,37 @@ This directory contains the reproducible Python verification suites, Lean 4.36.0
 | **Sprint 2 Front 2** (`bmn_3mat_kms_bootstrap/`) | `6` (`0 sorry`) | Finite-$N$ 3-matrix Yang–Mills / BMN fuzzy-sphere thermal KMS bootstrap (`closed_deg8 + kappa_lmi`), `99,124`-state $SU(2)$ ED, and emergent $SU(3)$ short-range thermal entropic attraction (`dF_W = -1.50`). | [report.md](bmn_3mat_kms_bootstrap/report.md) |
 | **Moonshot 5** (`mini_ikkt_4d_bootstrap/`) | `8` (`0 sorry`) | Exact $D=4$ $\mathcal{N}=1$ SUSY confinement cancellation (`1.58e-15`) exposing attractive `-3/8 Y_4/r^3`; $SU(2)$ rank-3 obstruction vs $SU(3)$ 4D separation; `15.4x` Pure $SO(4)$ YM KMS tightening (`36/36` GPU averages inside bounds); `72` Modal H100/A100 GPU ensembles (`>1000:1` Myers $(3+1)$D split; spin-2 `m_2/m_0 = 0.720` lightest quadratic mode yet strictly gapped). | [report.md](mini_ikkt_4d_bootstrap/report.md) |
 
+## 4. Grand ToE Bridges (`toe_bridges/`, Bridges A–E)
+
+Cross-paper phenomenological, S-matrix, cosmological, critical-dimension, and tensor-spectrum geometry unification suites documented in [`toe_bridges/README.md`](toe_bridges/README.md):
+
+| Suite | Lean 4 Proofs | Tests (`pytest`) | Summary | Report |
+| :--- | :---: | :---: | :--- | :--- |
+| **Bridge A** (`toe_bridges/bridgeA_ds_p2_p4/`) | `9` core / `14` decls (`0 sorry`) | `7/7` | Positive Dark Energy ($\Lambda > 0$) SdS static patch ($A_b + A_c < A_{\mathrm{dS}}$, `2/3` Nariai saturation), $k_{\mathrm{dS}} = \pi k_{\mathrm{BY}}$ (`118.86` decades headroom), `41.95x` Nariai GSL tightening, `1.301e10x` boost collapse (`0.9865` survival), and exact Horowitz–Polchinski `P2 <-> P4` law (`VS` crossing $M_{\mathrm{corr}} = 7.3851\,M_{\mathrm{Pl,std}}$, `k_BY = 782.2`). | [report.md](toe_bridges/bridgeA_ds_p2_p4/report.md) |
+| **Bridge B** (`toe_bridges/bridgeB_sm_gravity_bootstrap/`) | — | `5/5` | Coupled photon–graviton WGC/BH bounds (`25/25` controls, `k2_max = 0.6784`, `99/99` Modal CPU tasks), exact SM ($N_{\mathrm{sp}} = 118, N_T = 283$) $N_{\mathrm{sp}}^{-1/4}$ species-scale tail (`p_tail = 0.2500`, `7.68e17–1.80e18` GeV vs. Compton `p = 0.500`), and Moonshot 2 SM gauge survival (`10/10`). | [report.md](toe_bridges/bridgeB_sm_gravity_bootstrap/report.md) |
+| **Bridge C** (`toe_bridges/bridgeC_last_nonstring_verdict/`) | — | `8/8` | Window (iii) Bosonic $R^3$ ($a_3 = 0.65$) killed on 3 grounds (CEMZ `-1.2744e-2`, Attack 1 `-0.21766`, 5-pt `[12]` poles); `n=2..5` multi-level Cauchy + `3x3` Gram closes `c < 0` in Regime I-A; two positive-$c$ helicity-split windows survive with forced `1/[12]` soft-collinear poles. | [report.md](toe_bridges/bridgeC_last_nonstring_verdict/report.md) |
+| **Bridge D** (`toe_bridges/bridgeD_critical_ikkt/`) | `10` core / `10` decls (`0 sorry`) | `5/5` | Critical $D=10$ Type IIB IKKT uniquely sets $\mathrm{STr}(M^4), \mathrm{STr}(M^6) \to 0$ (`-2.27e-13`, `3.64e-12`), isolating pure Einstein `-15/16 v^4/r^7` (`0.000` err vs. 400k modes); 6D GW `(S^2)^3`/`(T^2)^3` branes give exact `(+3,-3,0)` 3-generation SM chiral index + 4-anomaly cancellation; `91` Modal H100 production GPUs. | [report.md](toe_bridges/bridgeD_critical_ikkt/report.md) |
+| **Bridge E** (`toe_bridges/bridgeE_tensor_spectrum_geometry/`) | `8` core / `10` decls (`0 sorry`) | `7/7` | Audits tensor-spectrum geometry: rules out speedup for fixed-$N$ HMC/KMS/SDPB while proving/verifying CAT(0) $\mathbb{H}^2$/CVZ (`-0.227 / -0.315`) vs. $S^2$/dS (`+1.0`), area $R_*^{2.04}$ vs. Steiner mean width $R_*^{1.02}$, Theorem 4.1 integer crossing (`0` err), $SU(2)$ BMN ED (`<= 0.393%`), and finite-$k$ Plücker breaking (`S13 = 0.6422` at $k=4$). | [report.md](toe_bridges/bridgeE_tensor_spectrum_geometry/report.md) |
+
 ## Quick Local CPU Verification (Zero GPU Launches)
 
 ```bash
-# Verify all four Lean 4.36.0 proof suites (36 core theorems / 43 public declarations, 0 sorry)
+# Verify all seven exploratory Lean 4.36.0 proof suites (63 core theorems / 77 public declarations, 0 sorry)
 lean exploratory/observer_dressed_typeII1_prop3/observer_dressed_prop3.lean
 lean exploratory/bmn_3mat_kms_bootstrap/bmn3_su2_su3_theorems.lean
 lean exploratory/unified_cavity_ii1/unified_cavity_ii1.lean
 lean exploratory/mini_ikkt_4d_bootstrap/mini_ikkt_4d_theorems.lean
+lean exploratory/toe_bridges/bridgeA_ds_p2_p4/bridgeA_ds_p2_p4.lean
+lean exploratory/toe_bridges/bridgeD_critical_ikkt/critical_ikkt_theorems.lean
+lean exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry/bridgeE_tensor_spectrum.lean
 
 # Run local CPU pytest suites
-pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py
-pytest -v exploratory/unified_cavity_ii1/test_unified_cavity_ii1.py
-pytest -v exploratory/mini_ikkt_4d_bootstrap/test_mini_ikkt_4d.py
+pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
+          exploratory/unified_cavity_ii1/test_unified_cavity_ii1.py \
+          exploratory/mini_ikkt_4d_bootstrap/test_mini_ikkt_4d.py \
+          exploratory/toe_bridges/bridgeA_ds_p2_p4/test_bridgeA_ds_p2_p4.py \
+          exploratory/toe_bridges/bridgeB_sm_gravity_bootstrap/tests/test_bridgeB.py \
+          exploratory/toe_bridges/bridgeC_last_nonstring_verdict/test_bridgeC.py \
+          exploratory/toe_bridges/bridgeD_critical_ikkt/test_bridgeD_critical_ikkt.py \
+          exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry/test_bridgeE_tensor_spectrum.py
 ```
