@@ -124,7 +124,8 @@ theorem su2_ikkt4d_fermion_det_nonneg_sos
     let m2 := det3 x00 x01 x02 x10 x11 x12 x30 x31 x32
     let m3 := det3 x00 x01 x02 x10 x11 x12 x20 x21 x22
     (4 * detC = 4 * (m0 * m0 + m1 * m1 + m2 * m2 + m3 * m3)) ∧
-    (4 * detC ≥ 0) := by
+    (4 * detC ≥ 0) ∧
+    (4 * detC = 0 ↔ (m0 = 0 ∧ m1 = 0 ∧ m2 = 0 ∧ m3 = 0)) := by
   intro c00 c11 c22 c01 c02 c12 detC m0 m1 m2 m3
   have hcb : 4 * detC = 4 * (m0 * m0 + m1 * m1 + m2 * m2 + m3 * m3) := by
     dsimp only [detC, c00, c11, c22, c01, c02, c12, m0, m1, m2, m3, det3]
@@ -133,7 +134,22 @@ theorem su2_ikkt4d_fermion_det_nonneg_sos
   have h1 := int_sq_nonneg m1
   have h2 := int_sq_nonneg m2
   have h3 := int_sq_nonneg m3
-  refine ⟨hcb, by omega⟩
+  refine ⟨hcb, by omega, ?_⟩
+  constructor
+  · intro hz
+    have hsum : m0 * m0 + m1 * m1 + m2 * m2 + m3 * m3 = 0 := by omega
+    have e0 : m0 * m0 = 0 := by omega
+    have e1 : m1 * m1 = 0 := by omega
+    have e2 : m2 * m2 = 0 := by omega
+    have e3 : m3 * m3 = 0 := by omega
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · rcases Int.mul_eq_zero.mp e0 with h | h <;> exact h
+    · rcases Int.mul_eq_zero.mp e1 with h | h <;> exact h
+    · rcases Int.mul_eq_zero.mp e2 with h | h <;> exact h
+    · rcases Int.mul_eq_zero.mp e3 with h | h <;> exact h
+  · rintro ⟨hm0, hm1, hm2, hm3⟩
+    rw [hcb, hm0, hm1, hm2, hm3]
+    omega
 
 
 -- ============================================================================

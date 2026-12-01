@@ -85,7 +85,8 @@ def plot_fig1(p1: dict) -> None:
     ax1.plot(rs, [r["E_B_zpe"] for r in ym_rows], "-o", color=C["vermilion"], lw=2.0, ms=4.2, label="Bosonic E_B(r) ~ +4 g r")
     ax1.plot(rs, [r["E_F_zpe"] for r in ym_rows], "-s", color=C["blue"], lw=2.0, ms=4.2, label="Fermionic E_F(r) ~ -4 g r")
     ax1.plot(rs, [r["E_SUSY_zpe"] for r in bps_rows], "--", color=C["black"], lw=1.8, label="Commuting BPS: E_B + E_F = 0 (<=1.6e-15)")
-    ax1.plot(rs, [r["E_SUSY_zpe"] for r in bmn_rows], "-^", color=C["green"], lw=2.0, ms=4.4, label="BMN Fuzzy Core: E_SUSY(r) < 0")
+    bmn_stable = [r for r in bmn_rows if r["r"] >= 4.0]
+    ax1.plot([r["r"] for r in bmn_stable], [r["E_SUSY_zpe"] for r in bmn_stable], "-^", color=C["green"], lw=2.0, ms=4.4, label="BMN Core (r >= 4, stable): E_SUSY < 0")
     ax1.axhline(0.0, color="#666666", lw=0.8, ls=":")
     ax1.annotate("Exact linear\nconfinement cancel:\n+4gr - 4gr = 0", xy=(10.0, 0.0), xytext=(8.5, 22.0),
                  fontsize=7.4, color=C["black"], fontweight="bold",
@@ -102,8 +103,9 @@ def plot_fig1(p1: dict) -> None:
     ax2 = fig.add_subplot(gs[0, 1])
     r_pos = np.array([r["r"] for r in ym_rows if r["r"] >= 2.5])
     ym_mag = np.array([-r["E_SUSY_zpe"] for r in ym_rows if r["r"] >= 2.5])
-    bmn_mag = np.array([-r["E_SUSY_zpe"] for r in bmn_rows if r["r"] >= 3.0])
-    r_bmn = np.array([r["r"] for r in bmn_rows if r["r"] >= 3.0])
+    # Restrict BMN core strictly to r >= 4.0 where min_K_B_cov_eig > 0 (outside tachyonic core boundary r <= 3.0)
+    bmn_mag = np.array([-r["E_SUSY_zpe"] for r in bmn_rows if r["r"] >= 4.0])
+    r_bmn = np.array([r["r"] for r in bmn_rows if r["r"] >= 4.0])
     ym_th1 = np.array([-r["F_SUSY_by_T"]["1.0"] for r in ym_rows if r["r"] >= 2.5])
     bps_th1 = np.array([-8.0 * 1.0 * math.log(math.tanh(rv / 2.0)) for rv in r_pos])
 
