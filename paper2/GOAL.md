@@ -51,7 +51,102 @@ measure, constraints, or gravitational boundary Hilbert space.
    appropriate quantum effective-theory predictions without assuming the
    desired microscopic completion.
 
-## Wave 5 Update (2026-11-29, Working Draft v0.5)
+## Wave 5 Curated Unification Update (2026-11-29, Working Draft v0.5.2)
+
+Four additional independently red-teamed and curated Wave 5 unification packages
+(`reports/wave5-unification-2026-11-29/` and `verification/wave5_20261129/`,
+`38/38` red-team findings verified `FIXED`, all `overall_pass = true`; `52/52`
+local CPU tests passing with `0` skips under `uv`+Clarabel and `51 passed, 1
+skipped` under bare system Python alongside `85/85` Wave 3, `26/26` Wave 4, and
+`37/37` Wave 5 pillar tests = `200/200` total, zero GPU/Modal launches)
+complement the three Wave 5 pillars below while maintaining strict `R0`--`R4`
+regulator separation and explicit open unification frontiers:
+
+1. **Single 4D cavity action, exact DtN boundary flux, non-quadratic 2D Weyl,
+   and zero-$Q^7$ pure-GR HMC**
+   ([Track 1 report](reports/wave5-unification-2026-11-29/track1-unified-action-hmc.md)):
+   replaces Wave 4's phenomenological $W_{\mathrm{gr}}$ surrogate (`64.90%`
+   mismatch) with exact Lichnerowicz--York surface flux $-\partial_r\psi|_{\partial B}$
+   (3rd-order FD $\le 7.95\times 10^{-9}$, independent hi-res PDE $\le 1.80\times 10^{-7}$),
+   fixes exact $U_q(\mathfrak{sl}_2)_k$ coproduct/star-unitarity ($\le 4.78\times 10^{-16}$,
+   raw `expm` $G_q$-unitarity `1.36e-13`), and confirms $O(\ell_{\mathrm{P}}^2/A_*)$
+   decoupling (`-1.003`, `-1.001`, `-1.001`) across both $B_2$-even and $B_2$-odd
+   states (`n_lad = 48`). Solves true non-quadratic 2D $(E_2,B_2)$ PDE Weyl
+   quantization (`9,604` 4D Gauss--Hermite solves, `E0 = 2.198137`, `gap1 = 1.807450`,
+   `gap2 = 2.311335`; $D_{2\mathrm{d}}=22$ `2.199955` vs quadratic proxy `4.388x`
+   overestimate at $p=(10,10)$), runs `80,000` zero-$Q^7$ pure-GR HMC trajectories
+   (`max Rhat = 1.00053`, true-gradient SD `1.00031`/`1.00015`, exact 2D transfer
+   operator OS positivity with `0` negative eigenvalues through $N_H=12$, $>20\sigma$
+   rejection of both Lee--Wick `m_g=12` and Ostrogradsky `m_g=25` Stelle $R^2$
+   controls), and proves curved non-minimal $\alpha_{\mathrm{gf}} \in \{0.5, 1.0,
+   1.5, 2.0\}$ Ward invariance ($\le 1.55\times 10^{-13}$) plus exact anisotropic
+   3D Poisson--Bessel $R_*\to\infty$ recovery (signed lattice match $\le 1.56\times 10^{-4}$).
+2. **Unitary UV completion bakeoff (`U1`--`U3`) and 2-loop Goroff--Sagnotti
+   $I_3 = C^3$ audit**
+   ([Track 2 report](reports/wave5-unification-2026-11-29/track2-unitary-uv-2loop.md)):
+   adjudicates three UV candidates across 8 gates and 8 non-circular tampers:
+   **falsifies** Lorentzian entire-function `U1` above $\Lambda$ (`Re B = -9.45e9`,
+   `4.70e5x` unitarity breach, adaptive `mp.quad` UHP complex ghost poles at
+   `12.634 + 3.874i` and `12.699 + 8.266i`, `res <= 9.90e-23`; `U1b` `2.69e43`
+   and `22.39x` Cerulus--Martin violation); validates perturbative on-shell
+   linear-Regge/modular `U2` ($D=4,10$ positivity through $n=30$, `140` dps,
+   KLT $\mathcal{M}_3^{\mathrm{het}}(+++)=0$ with tree $\alpha' R_{\mathrm{GB}}^2$
+   only, clean cutting-plane Clarabel $Q$-SDPs `g0 <= 100.32`, `g2 <= 334.75`,
+   `0` dense viols, genus-1 $\mathrm{Vol}(\mathcal{F})=\pi/3$ and genus-2 Siegel
+   $\det\mathrm{Im}\,\Omega \ge 9/16$, honestly graded `DOMAIN_LIMITED` on pure-GR
+   1-loop logs `G3` and 4D off-shell cavity embedding `G8`); validates `U3` dual
+   QM unitarity (`8.90e-16`) while **falsifying** it as a direct 4D flat bulk
+   (`0` Weyl components in 2D SYK/JT, $h_1 = 3.7735$); and audits 2-loop $I_3=C^3$
+   ($\int_{\mathrm{EH}}\sqrt{g}\,I_3 = 1536\pi^2/(7a^2)$ to `2.10e-16`, $D=6$
+   Lovelock counterexample, $G^{\mu\nu}X_{\mu\nu}$ trace reduction `4.03e-15`,
+   live `100%` Ricci-flat obstruction, $\mathcal{M}_3^{+++}/[\cdot]^6 = +3/4$,
+   with $\frac{209}{2880(4\pi)^4}$ tagged as a quoted literature benchmark).
+3. **Spherical braid commutant, entangled corner dynamics, and 4D Cartan
+   Palatini--Holst Chern--Simons derivation**
+   ([Track 3 report](reports/wave5-unification-2026-11-29/track3-braid-corner-cs.md)):
+   proves the homogeneous spin-$1/2$ Schur-Braid No-Go ($\dim\mathrm{End}=1$)
+   via full $d^2$ superoperator spectra across all 16 $(k, N_p)$ pairs
+   ($\sigma_{\min>0} \ge 0.6279$, plus live $N_p=12, k=3$ CPU check), constructs
+   reducibility escapes and entangled non-commuting $B_6(S^2)$-invariant dynamics
+   (`S_vN = 0.3512`, raw OS `-2.08e-15`), eliminates fusion dropout in the coupled
+   toy cavity (`23.1%`/`73.9%`, isolated `X_q` slope `-2.000` vs `-1.000`,
+   `778.9x` worse for fixed $O(1)$), and derives via 4D Cartan Palatini--Holst
+   GR exact boundary orientation $\partial M = -S$ and slicing-boost positivity
+   $c^2(1+\gamma^2) < 1$ (excluding Kerr--Schild $\gamma \ge 1$ and all
+   Painlev\'e--Gullstrand $c=1$) while retracting real-$\gamma$ 4D Lorentzian
+   de~Sitter bulk Kodama (`62.4%` $S^3$, `107.5%` FLRW), verifying 16/16
+   continuous Goldman polytopes, 50-digit Immirzi roots ($\gamma_0^{\mathrm{ENP}}=0.274067$,
+   $C_{\mathrm{Verlinde}}=1.934955$), and microcanonical DP log exponents (`0, -1.5, -0.5`).
+4. **Dynamical 3+1 Bondi--Sachs collapse, $\ell=2$ QNMs, converged greybody
+   emission, and dual PSSY Page curves**
+   ([Track 4 report](reports/wave5-unification-2026-11-29/track4-dynamical-collapse-page.md)):
+   evolves outgoing nonlinear Bondi--Sachs scalar plus $\ell=2$ GW collapse
+   (`1.25e-5 -> 4.46e-8` at $N_r=512$, central-origin gauge disclosed), confirms
+   exact scaled-$R_0=3w_1$ Choptuik invariance (`0.0 <= 1e-5` vs `0.104%` fixed-$R_0$),
+   verifies ingoing AH area growth (`2.3425x`) and Penrose margin (`+0.1437` vs
+   `-15.83` phantom `AT5`), real-time $\ell=2$ RW/Zerilli isospectrality
+   (`2.19e-4`, Leaver `<= 0.092%`) and $t^{-7}$/$t^{-8}$ Price tails, converged
+   greybody emission (Page 2013 $\gamma_{\gamma+g}$ to `0.0040%`, IR Wronskian
+   `1.75e-10`), explicit Phase I-to-II splice disclosure (`25.69%` backscatter,
+   `+0.571%` tail), monotonic GSL (`0 -> 103.73` nats), and dual unconstrained
+   ($\ln D_{\mathrm{punct}}$, $t_{\mathrm{Page}}/t_{\mathrm{evap}}=0.4801$ theory)
+   and exact $SU(2)_4$-singlet Verlinde ($\ln D_{\mathrm{Verlinde}} = S_{\mathrm{BH}}-\ln 6$)
+   planar PSSY Page curves purifying cleanly to `0.0` nats (`<= 2.22e-16` excess)
+   vs naive Hawking's `+103.73` nat breach.
+5. **Tightened Minimal Irreducible Postulates and remaining open unification
+   frontiers**
+   ([Wave 5 synthesis](reports/wave5-unification-2026-11-29/wave5-redteam-provenance-and-synthesis.md)):
+   explicitly separates classical Palatini--Holst derivations from imported
+   $SU(2)_k$ CS/WZW quantization theorems and tightens `P3` to require
+   $c^2(1+\gamma^2) < 1$ and static $c=0$ scoping for real-$\gamma$ de~Sitter.
+   Four open frontiers remain: nonperturbative 4D off-shell UV embedding of `U2`
+   into 3+1 cavity $\mathcal{Y}_+$, $D=10\to 4$ compactification moduli
+   stabilization and explicit 4D non-SUSY genus-2 amplitudes, microscopic
+   derivation of postulates `P1`--`P3` from smooth 4D quantum gravity, and
+   interior $r=0$ singularity resolution plus microscopic Lorentzian bulk-to-corner
+   Page evolution.
+
+## Wave 5 Update (2026-11-29, Working Draft v0.5 / v0.5.1)
 
 Three independently red-teamed Wave 5 pillars (`reports/wave5-unified-2026-11-29/` and
 `verification/wave5_20261129/`, `37/37` local CPU unit tests passing alongside
