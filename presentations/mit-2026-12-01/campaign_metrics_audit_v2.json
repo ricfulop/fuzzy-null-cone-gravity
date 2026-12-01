@@ -1,39 +1,42 @@
 {
   "schema_version": "2.0",
-  "audit_generated_utc": "2026-12-01T04:22:31.500616+00:00",
-  "audit_generated_eastern": "2026-11-30 23:22:31",
+  "audit_generated_utc": "2026-12-01T14:52:10.586251+00:00",
+  "audit_generated_eastern": "2026-12-01 09:52:10",
   "headline_kpis": {
-    "duration_hours": 95.1,
-    "tokens_total": 5143550161,
-    "tokens_billions_label": "5.14B+",
-    "sessions_total": 72,
+    "duration_hours": 105.9,
+    "tokens_total": 5272296949,
+    "tokens_billions_label": "5.27B+",
+    "sessions_total": 74,
     "modal_gpus_total": 321,
     "moonshot5_modal_gpu_ensembles": 72,
-    "modal_gpus_display_label": "321 + 72 M5",
-    "lean4_theorems_total": 193,
-    "lean4_public_declarations_total": 200,
+    "bridgeD_modal_h100_ensembles": 91,
+    "modal_gpu_ensembles_m5_bd": 163,
+    "modal_gpus_display_label": "321 + 163",
+    "modal_gpus_total_sweeps_plus_ensembles": 484,
+    "lean4_theorems_total": 220,
+    "lean4_public_declarations_total": 234,
     "lean4_sorry_total": 0,
     "manuscripts_count": 5,
     "manuscripts_pages": 177,
-    "python_scripts_total": 430,
-    "vector_figures_total": 113,
-    "merged_prs_main": 29,
+    "python_scripts_total": 456,
+    "vector_figures_total": 133,
+    "merged_prs_main": 33,
     "open_prs_main": 0,
-    "git_commits_total": 350,
-    "total_audited_convex_solves": 6721,
+    "git_commits_total": 368,
+    "total_audited_convex_solves": 6820,
     "papers_and_releases_studied": "120+"
   },
   "sqlite_metrics": {
     "campaign_window": {
       "first_session_created_utc": "2026-11-27T04:51:43.081000+00:00",
-      "last_session_updated_utc": "2026-12-01T03:58:54.220000+00:00",
-      "duration_hours": 95.1,
+      "last_session_updated_utc": "2026-12-01T14:46:46.321000+00:00",
+      "duration_hours": 105.9,
       "first_usage_utc": 1795755863326,
-      "last_usage_utc": 1796097534166
+      "last_usage_utc": 1796133070315
     },
     "sessions": {
-      "total": 72,
-      "top_level": 28,
+      "total": 74,
+      "top_level": 30,
       "delegated_subagents": 44,
       "by_project": {
         "No project": {
@@ -42,8 +45,8 @@
           "delegated": 0
         },
         "fuzzy-null-cone-gravity": {
-          "total": 66,
-          "top_level": 22,
+          "total": 68,
+          "top_level": 24,
           "delegated": 44
         },
         "rsi-workbench": {
@@ -53,50 +56,50 @@
         }
       },
       "by_model": {
-        "gemini-4-neon-xhigh": 37,
-        "gemini-pro-orchestrator-neon": 22,
+        "gemini-4-neon-xhigh": 36,
+        "gemini-pro-orchestrator-neon": 25,
         "gpt-6.2-astra": 2,
         "gpt-rosalind-5.5": 6,
         "gpt-rosalind-astra": 5
       },
       "by_harness": {
-        "antigravity": 59,
+        "antigravity": 61,
         "codex": 13
       },
-      "turns": 1984,
-      "executions_sampled": 1953,
-      "usage_samples": 12685,
-      "incomplete_samples": 238,
+      "turns": 2010,
+      "executions_sampled": 1976,
+      "usage_samples": 12708,
+      "incomplete_samples": 261,
       "native_tool_invocations": [
         {
           "harness": "antigravity",
-          "distinct_calls": 11199,
-          "sessions": 59
+          "distinct_calls": 11777,
+          "sessions": 61
         }
       ],
       "note": "Plus internal Codex child-agent threads and Sprint 2 specialist worker sessions."
     },
     "tokens": {
-      "total_input_plus_output": 5143550161,
-      "input_tokens": 5106052161,
-      "cache_read_tokens": 4863739749,
-      "cache_read_fraction": 0.9456,
-      "non_cached_input_tokens": 242312412,
+      "total_input_plus_output": 5272296949,
+      "input_tokens": 5233717768,
+      "cache_read_tokens": 4977788273,
+      "cache_read_fraction": 0.94414,
+      "non_cached_input_tokens": 255929495,
       "cache_write_tokens": 42424180,
-      "output_tokens": 37498000,
-      "reasoning_tokens": 15535201,
+      "output_tokens": 38579181,
+      "reasoning_tokens": 15958025,
       "by_model": [
         {
           "harness": "antigravity",
           "model": "unknown",
-          "samples": 59,
-          "incomplete_samples": 59,
-          "total_io": 2141882810,
-          "input_tokens": 2126890344,
-          "cache_read_tokens": 1992207701,
-          "non_cached_input_tokens": 134682643,
-          "output_tokens": 14992466,
-          "reasoning_tokens": 6262705
+          "samples": 61,
+          "incomplete_samples": 61,
+          "total_io": 2254021235,
+          "input_tokens": 2238098630,
+          "cache_read_tokens": 2093889016,
+          "non_cached_input_tokens": 144209614,
+          "output_tokens": 15922605,
+          "reasoning_tokens": 6610786
         },
         {
           "harness": "codex",
@@ -113,14 +116,14 @@
         {
           "harness": "antigravity",
           "model": "gemini-4-neon-xhigh",
-          "samples": 125,
-          "incomplete_samples": 125,
-          "total_io": 940882497,
-          "input_tokens": 929999886,
-          "cache_read_tokens": 895544269,
-          "non_cached_input_tokens": 34455617,
-          "output_tokens": 10882611,
-          "reasoning_tokens": 4371118
+          "samples": 130,
+          "incomplete_samples": 130,
+          "total_io": 952119919,
+          "input_tokens": 941138881,
+          "cache_read_tokens": 904637936,
+          "non_cached_input_tokens": 36500945,
+          "output_tokens": 10981038,
+          "reasoning_tokens": 4413938
         },
         {
           "harness": "codex",
@@ -149,14 +152,14 @@
         {
           "harness": "antigravity",
           "model": "gemini-pro-orchestrator-neon",
-          "samples": 54,
-          "incomplete_samples": 54,
-          "total_io": 28839469,
-          "input_tokens": 28426580,
-          "cache_read_tokens": 23504436,
-          "non_cached_input_tokens": 4922144,
-          "output_tokens": 412889,
-          "reasoning_tokens": 256299
+          "samples": 70,
+          "incomplete_samples": 70,
+          "total_io": 34210410,
+          "input_tokens": 33744906,
+          "cache_read_tokens": 26777978,
+          "non_cached_input_tokens": 6966928,
+          "output_tokens": 465504,
+          "reasoning_tokens": 288222
         }
       ],
       "by_project": {
@@ -168,11 +171,11 @@
           "samples": 31
         },
         "fuzzy-null-cone-gravity": {
-          "total_io": 5031015061,
-          "input_tokens": 4994891785,
-          "output_tokens": 36123276,
-          "reasoning_tokens": 15007769,
-          "samples": 12652
+          "total_io": 5159761849,
+          "input_tokens": 5122557392,
+          "output_tokens": 37204457,
+          "reasoning_tokens": 15430593,
+          "samples": 12675
         },
         "rsi-workbench": {
           "total_io": 9765187,
@@ -234,7 +237,7 @@
   },
   "repo_and_literature": {
     "literature_and_math": {
-      "unique_arxiv_ids_referenced": 99,
+      "unique_arxiv_ids_referenced": 100,
       "unique_dois_referenced": 7,
       "paper1_and_paper2_bibitems": 51,
       "late_2026_openai_math_families_audited": 16,
@@ -256,7 +259,7 @@
         "336",
         "380"
       ],
-      "late_2026_math_releases_catalog_note": "45+ late-2026 math/Lean releases audited (16 openai/math families, 10 openai/ten-proofs chapters, 3 yang-mills-group Lean repos + assessments, 10 Google cogentic papers, Anthropic formal-math, Alpoge-Buckmaster NS, GRH Lean proof, Crouzeix).",
+      "late_2026_math_releases_catalog_note": "45+ late-2026 math/Lean releases audited (16 openai/math families incl. Nov 24 tensor-spectrum geometry in Bridge E, 10 openai/ten-proofs chapters, 3 yang-mills-group Lean repos + assessments, 10 Google cogentic papers, Anthropic formal-math, Alpoge-Buckmaster NS, GRH Lean proof, Crouzeix).",
       "headline_total_papers_and_releases_studied": "120+"
     },
     "manuscripts": {
@@ -286,17 +289,17 @@
         },
         {
           "id": "paperA",
-          "name": "Standalone Paper A v2: Finite-N SU(3) & BMN3 Thermal KMS",
+          "name": "Standalone Paper A / Repo Paper III: SU(3) & BMN3 KMS (v2)",
           "pages": 23,
-          "status": "Compiled PDF v2 (commit 3641bff, 5 Arial figs)",
+          "status": "Merged PR #30 onto origin/main (paper3_su3_kms, 5 Arial figs)",
           "lean_theorems": 18
         },
         {
           "id": "paperB",
-          "name": "Standalone Paper B v2: 4D Graviton, AS/IDG & BH-Entropy Bootstrap",
+          "name": "Standalone Paper B / Repo Paper IV: 4D Graviton, AS/IDG & BH (v2)",
           "pages": 44,
-          "status": "Compiled PDF v2 (commit 3641bff, 23 Arial figs)",
-          "solves": "4,926 Attack 2 + 1,795 M1 solves"
+          "status": "Merged PR #30 onto origin/main (paper4_4d_graviton_bootstrap, 23 Arial figs)",
+          "solves": "4,926 Attack 2 + 1,795 M1 + 99 Bridge B"
         }
       ]
     },
@@ -310,7 +313,8 @@
         "attacks_1_to_4": 18,
         "sprint2_fronts_1_to_4": 26,
         "moonshots_1_to_5": 33,
-        "total": 430
+        "bridges_a_to_e": 26,
+        "total": 456
       },
       "vector_pdf_figures": {
         "paper1": 13,
@@ -323,7 +327,8 @@
         "attacks_1_to_4": 16,
         "sprint2_fronts_1_to_4": 12,
         "moonshots_1_to_5": 20,
-        "total": 113
+        "bridges_a_to_e": 20,
+        "total": 133
       },
       "lean4_theorems": {
         "paper1": {
@@ -476,17 +481,64 @@
             }
           ]
         },
-        "total_theorems": 193,
-        "total_public_declarations": 200,
+        "bridgeA_ds_p2_p4": {
+          "ref": "local_artifact",
+          "path": "bridgeA/bridgeA_ds_p2_p4.lean",
+          "files": 1,
+          "total_theorems": 14,
+          "total_sorry_tactics": 0,
+          "details": [
+            {
+              "file": "bridgeA_ds_p2_p4.lean",
+              "theorems": 14,
+              "sorry_tactics": 0
+            }
+          ],
+          "core_theorems_reported": 9,
+          "decide_and_aux_witnesses": 5
+        },
+        "bridgeD_critical_ikkt": {
+          "ref": "local_artifact",
+          "path": "bridgeD/critical_ikkt_theorems.lean",
+          "files": 1,
+          "total_theorems": 10,
+          "total_sorry_tactics": 0,
+          "details": [
+            {
+              "file": "critical_ikkt_theorems.lean",
+              "theorems": 10,
+              "sorry_tactics": 0
+            }
+          ]
+        },
+        "bridgeE_tensor_spectrum": {
+          "ref": "local_artifact",
+          "path": "bridgeE/bridgeE_tensor_spectrum.lean",
+          "files": 1,
+          "total_theorems": 10,
+          "total_sorry_tactics": 0,
+          "details": [
+            {
+              "file": "bridgeE_tensor_spectrum.lean",
+              "theorems": 10,
+              "sorry_tactics": 0
+            }
+          ],
+          "core_theorems_reported": 8,
+          "corollaries": 2
+        },
+        "total_theorems": 220,
+        "total_public_declarations": 234,
         "total_sorry_tactics": 0
       },
-      "git_total_commits_all_refs": 350,
-      "merged_github_prs_on_main": 29,
-      "merged_pr_commits_on_origin_main": 28,
+      "git_total_commits_all_refs": 368,
+      "merged_github_prs_on_main": 33,
+      "merged_pr_commits_on_origin_main": 32,
       "open_github_prs": [],
       "overnight_bootstrap_waves": 2210,
       "overnight_bootstrap_seconds": 21606.5,
-      "total_audited_convex_solves": 6721
+      "total_audited_convex_solves": 6820,
+      "toe_bridges_pytest_passed": "32/32 (7A + 5B + 8C + 5D + 7E)"
     }
   },
   "modal_gpu_inventory": {
@@ -607,12 +659,21 @@
     "total_sweep_launches": 16,
     "total_gpu_allocations_across_sweeps": 321,
     "moonshot5_modal_gpu_ensembles": 72,
+    "bridgeD_modal_h100_ensembles": 91,
+    "bridgeD_modal_validation_runs": 15,
+    "total_gpu_sweeps_plus_ensembles": 484,
     "moonshot5_gpu_details": {
       "validation_ensembles": 15,
       "validation_app_id": "ap-JIYXaotF9MeINrHMyfRJY8",
       "production_ensembles": 57,
       "production_app_id": "ap-K2xn5vtTt1KQQPNRYj00um",
       "gpu_types": "NVIDIA H100 / A100 (bosonic + exact quaternionic SUSY mini-IKKT, N=4..16)"
+    },
+    "bridgeD_gpu_details": {
+      "production_ensembles": 91,
+      "production_breakdown": "82 0D + 9 1D ensembles across D=4,6,10 (N=4..16)",
+      "validation_runs": 15,
+      "gpu_types": "NVIDIA H100 80GB (bosonic, KNT, PQ/exact SUSY & complex Pfaffian)"
     },
     "gpu_allocations_by_type": {
       "NVIDIA B200": 96,
@@ -650,6 +711,20 @@
         "clusters": 2,
         "vcpu_per_worker": "Modal high-CPU (42/42 R=12 + 30/35 vs128/LP96/SOCP48)",
         "precision": "Farkas & Clarabel SOCP certified",
+        "elapsed_seconds": null
+      },
+      {
+        "name": "Bridge B Coupled SM+Gravity Modal CPU Suite",
+        "clusters": 99,
+        "vcpu_per_worker": "99/99 Modal CPU tasks (100 Farkas certs)",
+        "precision": "max_rel_dual_gap <= 9.18e-10",
+        "elapsed_seconds": null
+      },
+      {
+        "name": "Bridge C Multi-Level Cauchy Modal CPU",
+        "clusters": 1,
+        "vcpu_per_worker": "16-vCPU Modal worker (n=2..5 symmetric Cauchy)",
+        "precision": "110-dig 3x3 Gram + 40-dig 5-pt",
         "elapsed_seconds": null
       }
     ]
@@ -776,8 +851,8 @@
   "moonshots": {
     "enabled": true,
     "source_path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/mit-presentation-2026-12-01-v2/moonshots_results.json",
-    "updated_eastern": "2026-12-01 04:05 EST",
-    "headline_summary": "All 5 overnight Moonshots completed & audited: forced linear Regge & 0.3565 M_Pl,std mirror cliff (M1), finite-width 5-gate & 3 non-10D 4D helicity windows (M2), 4->2 postulate reduction + 1.30e10x cavity covariance + 65,536-dim Page curve (M3), 26-model 6-gate QG scorecard 2/26 Strings-only (M4), and 4D mini-IKKT SUSY cancellation + 72 Modal GPU ensembles (M5).",
+    "updated_eastern": "2026-12-01 09:30 EST",
+    "headline_summary": "All 5 overnight Moonshots AND all 5 Grand ToE Bridges (A, B, C, D, and Bonus E) completed & audited (32/32 pytest, 220 core / 234 public Lean 4 decls with 0 sorry).",
     "extra_lean4_theorems": 0,
     "extra_modal_gpus": 0,
     "extra_tokens": 0,
@@ -864,7 +939,8 @@
         "report_path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/moonshot5-mini-ikkt-4d-2026-12-01/report.md"
       }
     ],
-    "slide_title": "Overnight Moonshots 1\u20135: Dec 1 Pre-Talk Breakthroughs",
+    "bridges_enabled": true,
+    "slide_title": "Overnight Moonshots 1\u20135 & Grand ToE Bridges A\u2013E",
     "note_on_counting": "Live SQLite telemetry, Moonshots 3 & 5 Lean files, Moonshot 1-5 Python/PDF counts, and Moonshot 5 Modal GPU ensembles are counted directly by build_campaign_audit_v2.py with zero double-counting."
   }
 }

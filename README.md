@@ -2,7 +2,7 @@
 
 **Author:** Ric Fulop, Center for Bits and Atoms, Massachusetts Institute of Technology.
 
-This repository houses four research manuscripts, `193` zero-`sorry` Lean 4 formal proofs (`200` public Lean declarations across this repository and archived campaign branches), certified 4D graviton S-matrix and matrix-model bootstrap suites, nonperturbative GPU/CPU verification labs, and the December 1, 2026 MIT presentation bundle.
+This repository houses four research manuscripts, `220` zero-`sorry` Lean 4 formal proofs (`234` public Lean declarations across this repository and archived campaign branches), certified 4D graviton S-matrix and matrix-model bootstrap suites, nonperturbative GPU/CPU verification labs, and the December 1, 2026 MIT presentation bundle.
 
 > **Scientific Scope:** Every manuscript and verification report distinguishes formally proved theorems, certified numerical dual bounds, and open physical frontiers. Do not equate the distinct nonlinear regulators across papers or waves, and do not extrapolate finite-dimensional or semiclassical checks into an unconditional proof of full 4D quantum gravity.
 
@@ -23,16 +23,17 @@ This repository houses four research manuscripts, `193` zero-`sorry` Lean 4 form
 
 All presentation materials live in [`presentations/mit-2026-12-01/`](presentations/mit-2026-12-01/):
 
-- **Slides (28 pages, Arial-only, visually audited):** [PDF](presentations/mit-2026-12-01/MIT_Quantum_Gravity_Talk_2026-12-01_v2.pdf) · [Editable PPTX](presentations/mit-2026-12-01/MIT_Quantum_Gravity_Talk_2026-12-01_v2.pptx) · [Interactive HTML Deck](presentations/mit-2026-12-01/mit_presentation_slides_v2.html)
-- **Interactive Campaign Explorer (20 clickable nodes):** [Campaign Visual Map HTML](presentations/mit-2026-12-01/campaign_visual_map_v2.html)
-- **Spoken Script & 7-Question MIT Physicist Q&A:** [Narrative & Script](presentations/mit-2026-12-01/MIT_Presentation_Narrative_and_Script_v2.md)
-- **Audited Telemetry & Moonshot Ledgers:** [`campaign_metrics_audit_v2.json`](presentations/mit-2026-12-01/campaign_metrics_audit_v2.json) · [`moonshots_results.json`](presentations/mit-2026-12-01/moonshots_results.json)
+- **Plain-English MIT Briefing & Q&A Guide (33-slide prep + 13 physicist Q&As):** [`RIC_PLAIN_ENGLISH_MIT_BRIEFING.md`](presentations/mit-2026-12-01/RIC_PLAIN_ENGLISH_MIT_BRIEFING.md)
+- **Slides (33 pages, Arial-only, visually audited, through Grand ToE Bridges A–E):** [PDF](presentations/mit-2026-12-01/MIT_Quantum_Gravity_Talk_2026-12-01_v2.pdf) · [Editable PPTX](presentations/mit-2026-12-01/MIT_Quantum_Gravity_Talk_2026-12-01_v2.pptx) · [Interactive HTML Deck](presentations/mit-2026-12-01/mit_presentation_slides_v2.html)
+- **Interactive Campaign Explorer (25 clickable nodes):** [Campaign Visual Map HTML](presentations/mit-2026-12-01/campaign_visual_map_v2.html)
+- **Spoken Script & 10-Question MIT Physicist Q&A:** [Narrative & Script](presentations/mit-2026-12-01/MIT_Presentation_Narrative_and_Script_v2.md)
+- **Audited Telemetry & Moonshot/Bridge Ledgers:** [`campaign_metrics_audit_v2.json`](presentations/mit-2026-12-01/campaign_metrics_audit_v2.json) · [`moonshots_results.json`](presentations/mit-2026-12-01/moonshots_results.json)
 
 ---
 
 ## Key Breakthroughs & Exploratory Suites ([`exploratory/`](exploratory/))
 
-Beyond the four compiled manuscripts, [`exploratory/`](exploratory/README.md) contains 13 complete, audited verification suites (`Attacks 1–4`, `Sprint 2 Fronts 1–4`, and `Moonshots 1–5`) with code, Lean 4 proofs, `report.md`, `decisions.tsv`, and 300-dpi Arial figures:
+Beyond the four compiled manuscripts, [`exploratory/`](exploratory/README.md) contains 18 complete, audited verification suites (`Attacks 1–4`, `Sprint 2 Fronts 1–4`, `Moonshots 1–5`, and `Grand ToE Bridges A–E`) with code, Lean 4 proofs, `report.md`, `decisions.tsv`, and 300-dpi Arial figures:
 
 ### 1. Operator-Algebraic & Cavity Quantum Gravity Unification (Lean 4 Verified)
 - **Observer-Dressed Crossed-Product Type $\mathrm{II}_1$ Resolution** ([Sprint 2 Front 4](exploratory/observer_dressed_typeII1_prop3/report.md) · [Lean 4](exploratory/observer_dressed_typeII1_prop3/observer_dressed_prop3.lean), `5` theorems `0 sorry`): Smooth Gamma thermal clocks crush Paper II's 2-body IR Lorentz boost compression defect by **`8.5 × 10^7×`** (`7.33 → 8.58e-8`) while simultaneously tightening Type $\mathrm{II}_1$ Generalized Second Law accuracy by **`57×–135×`** across all four horizon pulses.
@@ -45,6 +46,13 @@ Beyond the four compiled manuscripts, [`exploratory/`](exploratory/README.md) co
 
 ### 3. Finite-$N$ Matrix Quantum Gravity & Emergent 4D Spacetime
 - **4-Matrix Mini-IKKT / $D=4$ $\mathcal{N}=1$ SUSY Matrix Model** ([Moonshot 5](exploratory/mini_ikkt_4d_bootstrap/report.md) · [Lean 4](exploratory/mini_ikkt_4d_bootstrap/mini_ikkt_4d_theorems.lean), `8` theorems `0 sorry`, `72` Modal H100/A100 GPU ensembles): Commuting BPS cores cancel $+4gr$ linear confinement identically (**`1.58e-15`**), exposing strictly attractive $-3/8\,Y_4^{\mathrm{core}}/r^3$; Lean 4 proves the $SU(2)$ emergent-4D rank-3 obstruction ($\det_{4\times 4} G = 0$) vs. $SU(3)$ 4D separation; `15.4×` Pure $SO(4)$ YM KMS tightening with **36/36** interacting GPU averages strictly inside certified KMS bounds; exact quaternionic SUSY ($\det\mathcal{M} \ge 0$ to `1.8e-12`) inflates $\lambda_1$ `5.2×–7.4×`; Myers flux drives a **`>1000:1` $(3+1)$D spatial-to-temporal split** at $N=16$; honestly finds that while the bosonic spin-2 quadrupole is the lightest quadratic mode (`m_2/m_0 = 0.720`), it remains strictly gapped and grows with $N$.
+
+### 4. Grand ToE Unification Bridges ([`toe_bridges/`](exploratory/toe_bridges/README.md), Bridges A–E)
+- **Bridge A — De Sitter ($\Lambda > 0$) + Horowitz–Polchinski `P2 <-> P4` Bridge** ([Report](exploratory/toe_bridges/bridgeA_ds_p2_p4/report.md) · [Lean 4](exploratory/toe_bridges/bridgeA_ds_p2_p4/bridgeA_ds_p2_p4.lean), `9` core theorems / `14` public decls `0 sorry`, `7/7` pytest): Establishes exact Schwarzschild–de Sitter area deficit $A_b + A_c = A_{\mathrm{dS}} - 4\pi r_b r_c$ (`2/3` Nariai saturation), cosmological level lock $k_{\mathrm{dS}} = 3\pi/(\Lambda G\hbar\gamma) = \pi k_{\mathrm{BY}}$ (`1.191e123` for observed Dark Energy, `118.86` decades Nariai headroom), CLPW Type $\mathrm{II}_1$ maximum-entropy and Nariai boost collapse (`1.30e10×` to `5.73e-10`, `98.65%` survival), `41.95×` bounded Nariai GSL tightening, and exact `P2 <-> P4` Horowitz–Polchinski correspondence (`VS` crossing $M_{\mathrm{corr}}^{\mathrm{P2}} = 7.3851\,M_{\mathrm{Pl,std}}$, `k_BY = 782.2`, live Verlinde `797`).
+- **Bridge B — Coupled Standard Model & 4D Gravity Bootstrap** ([Report](exploratory/toe_bridges/bridgeB_sm_gravity_bootstrap/report.md), `5/5` pytest, `99/99` Modal CPU tasks, `100` Farkas certs): Coupled $(hh, h\gamma, \gamma\gamma)$ WGC and black-hole bounds pass `25/25` positive controls and isolate a Farkas-certified `k2_max = 0.67841796875` cutoff; exact SM ($N_{\mathrm{sp}} = 118, N_T = 283$, `1:3:12` Parseval) $2\to 2$ gravitational inelasticity yields asymptotic species scaling $M_{\mathrm{new}}^{\max}/M_{\mathrm{Pl,std}} \propto N_{\mathrm{sp}}^{-1/4}$ (`p_tail = 0.2500`, SM UV cutoffs `7.68e17–1.80e18` GeV vs. `BH Compton` `p = 0.5000` at `1.99e18` GeV); perturbative SM gauge mixing (`eta_g = 0.011`) preserves `10/10` Moonshot 2 survivors.
+- **Bridge C — Final Verdict on the Last Non-String 4D Frontier** ([Report](exploratory/toe_bridges/bridgeC_last_nonstring_verdict/report.md), `8/8` pytest, Modal 16-vCPU `n=2..5` + 110-digit `3x3` 6-pt Gram + $4\times 4$ CEMZ + 40-digit `[12]=0`): Decisively kills Window (iii) parity-tuned Bosonic $R^3$ ($a_3 = 0.65$) on three independent grounds (`lambda_min = -1.2744e-2` CEMZ acausality, Attack 1 `margin = -0.21766`, and uncanceled 5-pt `[12]` poles `9.8162` & `1.3287`) as well as literal `-1/(stu)` Moonshot 2 subtractions (`lambda_min in [-0.1723, -0.0798]`); proves `n=2..5` Regime-II `SpinCap_NoN1` survival (`ho_max = 2.20e-4..5.82e-4`), closes `c < 0` via `3x3` 6-pt Type II SDP (`Regime I-A`), and leaves only two positive-$c$ helicity-split windows (`VS + c_h H_3^{(2)}` and `Heterotic + c_g (stu)^2 S_{2,4}`) with forced `1/[12]` soft-collinear poles.
+- **Bridge D — Critical $D=4, 6, 10$ IKKT Emergence & 3-Generation Chiral Branes** ([Report](exploratory/toe_bridges/bridgeD_critical_ikkt/report.md) · [Lean 4](exploratory/toe_bridges/bridgeD_critical_ikkt/critical_ikkt_theorems.lean), `10` core theorems `0 sorry`, `5/5` pytest, `91` Modal H100 production GPU ensembles): Proves and verifies that only critical $D=10$ (16 MW supercharges) annihilates both $\mathrm{STr}(M^4) = -2.274\times 10^{-13}$ and $\mathrm{STr}(M^6) = 3.638\times 10^{-12}$, eliminating $v^2/r^3$ metric distortion and matching a 400,000-mode spectral determinant on pure Einstein $-\frac{15}{16} v^4/r^7$ (`0.000e+00` err); constructs 6D Ginsparg–Wilson `(S^2)^3` / `(T^2)^3` Pati–Salam brane stacks giving exact `(+3, -3, 0)` 3-generation chiral SM index and 4-anomaly cancellation (`Tr(Y^3) = 4.996e-16`); tracks `m_2/m_0` softening (`0.685 -> 0.575`) yet finds no spontaneous $SO(D)$ breaking or massless graviton without fluxes/phase while exposing the $N\ge 6$ complex Pfaffian sign problem (`|<e^{i Gamma_10}>|` drops `0.3966 -> 0.0373`).
+- **Bonus Bridge E — Tensor-Spectrum Euclidean Geometry Audit** ([Report](exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry/report.md) · [Lean 4](exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry/bridgeE_tensor_spectrum.lean), `8` theorems + `2` corollaries = `10` public decls `0 sorry`, `7/7` pytest, `$0` GPU): Negative audit proving asymptotic tensor-spectrum exponents (`openai/math`, Nov 24) cannot accelerate fixed-$N$ HMC, $SU(3)$ KMS, or SDPB runs, while verifying structural bounding bridges: CAT(0) separation between $\mathbb{H}^2$ (`[-0.2270, -0.0102]`) / CVZ trees (`-0.3151`) vs. positively curved $S^2$/de Sitter horizons (`+1.0`), horizon area $R_*^{2.040}$ vs. Steiner mean width $R_*^{1.017}$ (`1.35%` superposition overhead at $N_p = 1024$), Theorem 4.1 unimodular free-fermion integer crossing (`0` err, $D_{120} = 39,056,822$), real $SU(2)$ BMN ED (`<= 0.393%`), and finite-$k$ $U_q(\mathfrak{sl}_2)_k$ Plücker breaking (`S13 = 0.6422` at $k=4$ vs. `0` at $k=\infty$).
 
 ---
 
@@ -68,9 +76,17 @@ lean exploratory/observer_dressed_typeII1_prop3/observer_dressed_prop3.lean
 lean exploratory/bmn_3mat_kms_bootstrap/bmn3_su2_su3_theorems.lean
 lean exploratory/unified_cavity_ii1/unified_cavity_ii1.lean
 lean exploratory/mini_ikkt_4d_bootstrap/mini_ikkt_4d_theorems.lean
+lean exploratory/toe_bridges/bridgeA_ds_p2_p4/bridgeA_ds_p2_p4.lean
+lean exploratory/toe_bridges/bridgeD_critical_ikkt/critical_ikkt_theorems.lean
+lean exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry/bridgeE_tensor_spectrum.lean
 pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
           exploratory/unified_cavity_ii1/test_unified_cavity_ii1.py \
-          exploratory/mini_ikkt_4d_bootstrap/test_mini_ikkt_4d.py
+          exploratory/mini_ikkt_4d_bootstrap/test_mini_ikkt_4d.py \
+          exploratory/toe_bridges/bridgeA_ds_p2_p4/test_bridgeA_ds_p2_p4.py \
+          exploratory/toe_bridges/bridgeB_sm_gravity_bootstrap/tests/test_bridgeB.py \
+          exploratory/toe_bridges/bridgeC_last_nonstring_verdict/test_bridgeC.py \
+          exploratory/toe_bridges/bridgeD_critical_ikkt/test_bridgeD_critical_ikkt.py \
+          exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry/test_bridgeE_tensor_spectrum.py
 ```
 
 ---
@@ -79,7 +95,7 @@ pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
 
 - Keep changes for each paper isolated to its own folder (`paper1/`, `paper2/`, `paper3_su3_kms/`, `paper4_4d_graviton_bootstrap/`). Cross-paper or root edits must be intentional and described in the pull request.
 - Exploratory verification suites live under [`exploratory/`](exploratory/), and presentation bundles under [`presentations/`](presentations/mit-2026-12-01/).
-- Full commit-level history for earlier campaign checkpoints (including the `76` Lean 4 theorems on `explore/24h-qg-campaign` and the individual `explore/attack*`, `explore/sprint2-*`, `explore/moonshot*`, and `manuscripts/paperA-su3-kms-and-paperB-4d-graviton` branches) is preserved on `origin`.
+- Full commit-level history for earlier campaign checkpoints (including the `76` Lean 4 theorems on `explore/24h-qg-campaign` and the individual `explore/attack*`, `explore/sprint2-*`, `explore/moonshot*`, `explore/toe-bridge*`, `explore/bridgeE-tensor-spectrum-geometry`, and `manuscripts/paperA-su3-kms-and-paperB-4d-graviton` branches) is preserved on `origin`.
 
 ## License
 
