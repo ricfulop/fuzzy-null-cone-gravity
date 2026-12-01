@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autonomous Quantum Gravity Campaign v2 — Interactive Visual Map</title>
+<style>
+  :root { --bg:#f6f8fb; --surface:#ffffff; --navy:#0f1b2d; --navy2:#1e3a5f; --crimson:#a31f34; --teal:#0d9488; --blue:#2563eb; --gold:#d97706; --slate:#334155; --muted:#64748b; --border:#dbe3ee; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial,Helvetica,sans-serif; background:var(--bg); color:var(--navy); display:flex; flex-direction:column; height:100vh; overflow:hidden; }
+  button, svg { font-family:inherit; }
+  header { background:var(--navy); color:#fff; padding:11px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; border-bottom:3px solid var(--crimson); flex-shrink:0; }
+  .title-block h1 { margin:0; font-size:16.5px; font-weight:700; }
+  .title-block p { margin:2px 0 0 0; font-size:11.5px; color:#cbd5e1; }
+  .kpi-strip { display:flex; gap:7px; flex-wrap:nowrap; flex-shrink:0; }
+  .kpi { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:8px; padding:5px 9px; text-align:center; white-space:nowrap; }
+  .kpi .val { font-size:14.5px; font-weight:800; color:#fbbf24; display:block; line-height:1.1; }
+  .kpi .lbl { font-size:9.5px; color:#e2e8f0; text-transform:uppercase; letter-spacing:0.4px; }
+  .toolbar { background:var(--surface); border-bottom:1px solid var(--border); padding:8px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; }
+  .filters { display:flex; gap:7px; flex-wrap:wrap; align-items:center; }
+  .filter-label { font-size:12px; font-weight:700; color:var(--muted); margin-right:4px; }
+  button.chip { border:1px solid var(--border); background:#f8fafc; color:var(--slate); padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer; transition:all 0.15s ease; }
+  button.chip:hover { border-color:var(--navy2); color:var(--navy); }
+  button.chip.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .hint { font-size:12px; color:var(--muted); }
+  .main { display:flex; flex:1; min-height:0; }
+  .canvas-wrap { flex:1; overflow:auto; padding:14px 18px; }
+  svg#mapSvg { width:1200px; height:668px; display:block; background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:0 2px 10px rgba(15,27,45,0.05); }
+  .node-card { cursor:pointer; transition:opacity 0.2s ease; }
+  .node-card:hover rect.card-bg { stroke-width:2.5px; filter:drop-shadow(0 3px 8px rgba(15,27,45,0.12)); }
+  .node-card.dimmed { opacity:0.20; }
+  .edge-path { transition:opacity 0.2s ease, stroke-width 0.2s ease; }
+  .edge-path.dimmed { opacity:0.10; }
+  .edge-path.highlighted { stroke-width:2.6px; opacity:1; }
+  aside#inspector { width:390px; background:var(--surface); border-left:1px solid var(--border); padding:16px 18px; overflow-y:auto; flex-shrink:0; display:flex; flex-direction:column; gap:13px; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; }
+  .b-pass { background:#ccfbf1; color:#0f766e; } .b-nogo { background:#fee2e2; color:#991b1b; }
+  .b-cond { background:#fef3c7; color:#92400e; } .b-live { background:#dbeafe; color:#1e40af; }
+  .b-accel { background:#fef3c7; color:#b45309; }
+  #inspector h2 { margin:4px 0 0 0; font-size:17.5px; line-height:1.25; color:var(--navy); }
+  .meta-row { font-size:11.8px; color:var(--muted); border-bottom:1px solid var(--border); padding-bottom:9px; }
+  .sec-box { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .sec-box h3 { margin:0 0 5px 0; font-size:11px; text-transform:uppercase; letter-spacing:0.6px; color:var(--crimson); }
+  .sec-box p, .sec-box ul { margin:0; font-size:12.8px; line-height:1.46; color:var(--slate); }
+  .sec-box ul { padding-left:16px; } .sec-box li { margin-bottom:4px; }
+  .infra-foot { margin-top:auto; font-size:11.2px; color:var(--muted); background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:9px 11px; line-height:1.4; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <h1>Autonomous Quantum Gravity Campaign v2 — Interactive Visual Map</h1>
+    <p>95-Hour Sprint: Stanford Audit &#8594; 5 Manuscripts (177 pp.) &#8594; Sprint 2 + Moonshots 1–5 (Dec 1 MIT Talk)</p>
+  </div>
+  <div class="kpi-strip">
+    <div class="kpi"><span class="val">5.14B+</span><span class="lbl">AI Tokens</span></div>
+    <div class="kpi"><span class="val">72</span><span class="lbl">AI Sessions</span></div>
+    <div class="kpi"><span class="val">321 + 72 M5</span><span class="lbl">Modal GPUs</span></div>
+    <div class="kpi"><span class="val">193</span><span class="lbl">Lean 4 (0 sorry)</span></div>
+    <div class="kpi"><span class="val">5 (177p)</span><span class="lbl">Manuscripts</span></div>
+    <div class="kpi"><span class="val">29 / 0</span><span class="lbl">PRs Merged/Open</span></div>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="filters">
+    <span class="filter-label">Filter Map:</span>
+    <button class="chip active" data-filter="all">All Nodes (20)</button>
+    <button class="chip" data-filter="moonshot">Moonshots 1–5 (Dec 1)</button>
+    <button class="chip" data-filter="sprint2">Sprint 2 + Moonshots</button>
+    <button class="chip" data-filter="nogo">Obstructions &amp; No-Go</button>
+    <button class="chip" data-filter="paper">5 Manuscripts</button>
+    <button class="chip" data-filter="gpu">Modal GPU Sweeps</button>
+    <button class="chip" data-filter="accel">RAD &amp; Positive Controls</button>
+  </div>
+  <div class="hint">Click any node to inspect plain-English explanation, impact, and verified numbers.</div>
+</div>
+<div class="main">
+  <div class="canvas-wrap"><svg id="mapSvg" viewBox="0 0 1200 668" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <aside id="inspector">
+    <div><span id="dBadge" class="badge b-pass">Status</span><h2 id="dTitle">Select a node</h2></div>
+    <div id="dMeta" class="meta-row">Timeline · Compute · Scope</div>
+    <div class="sec-box"><h3>Plain-English Explanation</h3><p id="dPlain"></p></div>
+    <div class="sec-box"><h3>Why It Matters</h3><p id="dWhy"></p></div>
+    <div class="sec-box"><h3>Measured Evidence &amp; Numbers</h3><ul id="dNums"></ul></div>
+    <div class="infra-foot"><strong>Exact Compute Audit:</strong> 321 Modal GPU sweep allocations (16 prior sweeps) + <strong>72 Moonshot 5 H100/A100 GPU ensembles</strong> + 6 Modal SDPB CPU clusters + <strong>48 Moonshot 4 Modal CPU workers</strong> (93,850 DE evals) + Moonshot 1 Modal high-CPU. Attacks 1–4, Sprint 2, and Moonshots 2–3 ran on local Apple Silicon ($0 GPU). Two DGX Sparks stay verified on reserve (0 runs).</div>
+  </aside>
+</div>
+<script>
+const LANES = [{"y": 48, "h": 102, "title": "ORIGIN & RAD", "color": "#fdf2f4", "border": "#f5c2c7", "labelColor": "#a31f34"}, {"y": 158, "h": 102, "title": "PAPERS I & II", "color": "#eff6ff", "border": "#bfdbfe", "labelColor": "#1d4ed8"}, {"y": 268, "h": 104, "title": "PAPERS A & B", "color": "#fffbeb", "border": "#fde68a", "labelColor": "#b45309"}, {"y": 380, "h": 150, "title": "WAVE 5 & SPRINT 2", "color": "#f0fdfa", "border": "#99f6e4", "labelColor": "#0f766e"}, {"y": 542, "h": 114, "title": "MOONSHOTS (DEC 1)", "color": "#eef2ff", "border": "#c7d2fe", "labelColor": "#312e81"}];
+const COLUMNS = [
+  { x: 160, w: 230, label: "DAY 1: NOV 27 · SPARK & 24H" },
+  { x: 410, w: 234, label: "DAY 2: NOV 28–29 · PAPER I & A" },
+  { x: 664, w: 240, label: "DAY 3: NOV 29–30 · PAPER II & B" },
+  { x: 926, w: 258, label: "DAY 4: NOV 30 · SPRINT 2 FRONTS 1–4" }
+];
+const NODES = [{"id": "stanford", "lane": 0, "x": 162, "y": 60, "w": 225, "h": 78, "title": "Stanford Null-Cone Audit", "sub": "arXiv:2611.34924 \u00b7 Neon (98M tok)", "cats": ["nogo"], "badge": ["4 Bugs Found", "b-nogo"], "meta": "Nov 27, 2026 \u00b7 Gemini 4 Neon \u00b7 Python + Z3 + Lean 4", "plain": "A Stanford paper claimed finite quantum gravity inside a causal diamond. Neon checked every equation with code and Lean 4, exposing four continuum breakdowns.", "why": "Showed why smooth continuum spacetime breaks under finite state counting, pointing straight toward discrete and observer-dressed formulations.", "nums": ["Circular proof between Sec. 5.2 and App. E.3 refuted by counterexample", "Zero-point noise grew as 14.64 N^2 J^2 / s, collapsing the clock subspace", "Restoring 4D spherical angles triggered a quadratic J^2 UV explosion", "Perturbative gravitons gave S^(3/4) instead of area law S"]}, {"id": "self_audit", "lane": 0, "x": 412, "y": 60, "w": 230, "h": 78, "title": "AI Self-Audit: 5 Paper I Flaws", "sub": "Split Into 5 Clean Manuscripts", "cats": ["nogo"], "badge": ["Self-Correction", "b-nogo"], "meta": "Nov 27\u201328, 2026 \u00b7 Independent Symbolic Audit", "plain": "Before celebrating Paper I, an independent audit tried breaking our own action and caught five structural bugs.", "why": "Forced clean separation: Paper I stayed a toy matrix model, Paper II rebuilt real 4D Einstein gravity, Paper III packaged RAD, and Papers A & B published standalone breakthroughs.", "nums": ["Accidental U(1) symmetry forced 3-graviton interactions to zero", "Missing shift coupling broke radial wave speeds (+1, -1/3 vs +/-1)", "Flat target-space truncation caused 24.5% 4-graviton scattering error", "Enforced strict repository rule against equating distinct regulators"]}, {"id": "paper3_rad", "lane": 0, "x": 667, "y": 60, "w": 235, "h": 78, "title": "Paper III: RAD + 120+ Papers", "sub": "13p PDF \u00b7 100% Eval \u00b7 38 W5 Fixes", "cats": ["win", "accel"], "badge": ["RAD Engine", "b-accel"], "meta": "Nov 28\u201329, 2026 \u00b7 rad_rsi package \u00b7 16 Fall-2026 math families", "plain": "Formalized our anti-hallucination safety loop (RAD: Recursive Adversarial Discovery) while filtering 120+ papers and late-2026 math releases for real algebraic levers.", "why": "Stopped metric hacking and lifted physics task accuracy from 37.5% / 25.0% to 100% / 100% at 13.3% token overhead.", "nums": ["13-page Paper III PDF + installable rad_rsi CLI (6/6 pytest)", "Stage-1 13-word overlap screen caught held-out template leakage", "Red-Team caught 38/38 Wave 5 issues and Front 1's VS-EH positive-control fail"]}, {"id": "paper1_main", "lane": 1, "x": 412, "y": 168, "w": 230, "h": 82, "title": "Paper I Merged (PR #28)", "sub": "36p \u00b7 96 B200 + 84 H100 \u00b7 69 Lean", "cats": ["win", "gpu", "paper"], "badge": ["Merged #28", "b-pass"], "meta": "Nov 27\u201329, 2026 \u00b7 commit 8594661 \u00b7 2.31M configs \u00b7 23/23 pytest", "plain": "Sealed Paper I cleanly on main as a finite-state fuzzy-sphere matrix universe tested across 180+ cloud GPUs and 69 Lean 4 theorems.", "why": "Preserved a verified nonperturbative toy benchmark without conflating it with full 4D Einstein gravity.", "nums": ["96x B200 ($26.23 doc.) + 84x H100/H200 (2.31M nonpert 4-pt configs)", "119/120 multi-channel OS Hankel PSD pass; Stelle rejected at 36\u2013485 sigma", "69 compiled Lean 4 theorems (0 sorry), 36-page manuscript"]}, {"id": "paper2_v051", "lane": 1, "x": 667, "y": 168, "w": 235, "h": 82, "title": "Paper II v0.5.2 (PR #27)", "sub": "61p \u00b7 200/200 Tests \u00b7 0 Open PRs", "cats": ["win", "gpu", "paper"], "badge": ["Merged #27", "b-pass"], "meta": "Nov 28\u2013Dec 1, 2026 \u00b7 commit 8cea7fd \u00b7 43x H100 \u00b7 200/200 CPU tests", "plain": "Rebuilt real 4D Einstein gravity from Bondi-Sachs equations: exact tree gravity, 25 matter channels, covariant 6-ghost PV 1-loop, zero-Q^7 cavity HMC, 3+1 collapse, and purifying Page curves.", "why": "PR #27 cleanly reconciled onto origin/main as a 61-page manuscript (Figures 9\u201314, Section 10 curated unification) with 29 total merged PRs and 0 open PRs.", "nums": ["PR #27 merged at 8cea7fd (61 pages, 200/200 local CPU tests passing)", "5 graviton + 25 matter channels & Equivalence Principle (1.6e-12)", "6-ghost PV matches Dunbar-Norridge 1-loop to 2.0e-7 (43x H100 PR #29)", "Bondi collapse 1.09e-8 (Nr=768); Page (2013) greybody 0.0040%; S_rad -> 0.0"]}, {"id": "paperA_su3", "lane": 2, "x": 412, "y": 280, "w": 230, "h": 82, "title": "Paper A v2: SU(3)+BMN3 KMS", "sub": "23p PDF \u00b7 18 Lean \u00b7 52,122x Drop", "cats": ["win", "paper"], "badge": ["Paper A v2 (23p)", "b-pass"], "meta": "Nov 29\u2013Dec 1, 2026 \u00b7 commit 3641bff \u00b7 5 Arial PDFs \u00b7 18 Lean 4 proofs", "plain": "Solved three finite-N=3 gauge obstructions in thermal matrix quantum mechanics (829x 1-mat & 52,122x 2-mat collapse) and integrated Front 2's 3-matrix BMN fuzzy spheres in v2.", "why": "Reconciled thermal KMS semidefinite bootstraps with finite-N Monte Carlo and 99,124-state BMN exact diagonalization.", "nums": ["Upgraded to v2 (23 pages, commit 3641bff, 5 Arial vector figures)", "18 Lean 4.36.0 theorems (12 SU(3) + 6 BMN3, 0 sorry)", "829x\u2013830x 1-mat collapse; 52,122x free 2-mat collapse; 70.3x\u2013752x g=1 YM", "Sec. 7 BMN3 separates SU(2) (-9.38) vs SU(3) (-43.53); dF_W = -1.50"]}, {"id": "paperB_attacks", "lane": 2, "x": 667, "y": 280, "w": 235, "h": 82, "title": "Paper B v2: 4D Graviton + F1/3", "sub": "44p \u00b7 23 Arial Figs \u00b7 4,926 Solves", "cats": ["win", "nogo", "paper"], "badge": ["Paper B v2 (44p)", "b-pass"], "meta": "Nov 30\u2013Dec 1, 2026 \u00b7 commit 3641bff \u00b7 23 Arial PDFs \u00b7 4,926 cert. solves", "plain": "Synthesized Attacks 1\u20134 across zero-truncation spectra, 4,926 certified eikonal LP/SDPs, 110-digit four-gate audits, and non-projective zebra bands, plus Sections 6\u20138 from Fronts 1 & 3.", "why": "Unified the complete 4D spinning graviton, AS/IDG Stieltjes obstruction, and Bekenstein-Hawking entropy bootstrap into one 44-page manuscript.", "nums": ["Upgraded to v2 (44 pages, commit 3641bff, 23 Arial vector figures)", "Attacks 1\u20132: std g_0<=35.29; 4,926 cert. LP/SDPs (0 dual gaps > 1e-9)", "Attacks 3\u20134: 112,876x D4/D10 window (110 dig); zebra bands alpha=0.52\u20130.56", "Secs. 6\u20138: 0/17 AS/IDG Stieltjes Thm, 12/12 BH-only dead, 5-pt Cauchy law"]}, {"id": "s2_f3_as", "lane": 3, "x": 932, "y": 60, "w": 245, "h": 78, "title": "Sprint 2 Front 3A: AS & IDG", "sub": "0/17 Pass \u00b7 Stieltjes Obstruction Thm", "cats": ["nogo", "sprint2"], "badge": ["0/17 Pass", "b-nogo"], "meta": "Nov 30, 2026 \u00b7 Local CPU \u00b7 70-digit 5-Gate Audit \u00b7 24 Models", "plain": "First direct 4D spinning causality and dispersive audit of 17 published Asymptotic Safety, ghost-free IDG, Lee-Wick, and Fakeon models. Zero pass; only Virasoro-Shapiro passes all 5 gates.", "why": "Proves the 2-Point Spin-2 Stieltjes Obstruction Theorem: UHP analyticity and positive spectral density force Q^2 G_2(-Q^2) >= 1, making UV softening impossible without ghosts or blowup.", "nums": ["0/17 AS/IDG/Lee-Wick/Fakeon pass; disp. deficit 0.863\u20131.465 vs VS 1.04e-6", "Global DE across 5 continuous families proves Phi_min = 0.9622 > 0", "2-Point Spin-2 Stieltjes Obstruction Theorem proven analytically & numerically"]}, {"id": "s2_f3_bh", "lane": 3, "x": 932, "y": 152, "w": 245, "h": 82, "title": "Sprint 2 Front 3B: BH Entropy", "sub": "12/12 Fail \u00b7 M<=0.602 M_Pl \u00b7 -42% Melt", "cats": ["nogo", "sprint2"], "badge": ["No Pure-GR UV", "b-nogo"], "meta": "Nov 30, 2026 \u00b7 Local CPU \u00b7 Farkas LP + 2x2 Clarabel SDP/SOCP", "plain": "Enforcing Bekenstein-Hawking exponential absorption inside the Schwarzschild disk falsifies pure-gravity self-completion and melts reflective zebra stripes into a smooth black-hole absorber.", "why": "Proves pure Einstein gravity cannot self-complete through black holes alone: removing the artificial [R_S, 3R_S] greyzone forces new higher-spin states strictly below 0.6016 M_Pl_std.", "nums": ["Strict BH-disk-only UV spectrum: 12/12 Farkas-certified infeasible", "Zero greyzone refined R=12 ceiling: M_new <= 0.6016 M_Pl_std (3.016 M_Pl_red)", "Non-projective zebra fraction collapses 1.000 -> 0.000 inside 0.84 R_S", "(g_4, |g_3|) island contracts by 42.1% (169.21 -> 97.98)"]}, {"id": "s2_f4", "lane": 3, "x": 932, "y": 248, "w": 245, "h": 82, "title": "Sprint 2 Front 4: Type II_1 Clock", "sub": "5 Lean \u00b7 8.5e7x Boost \u00b7 57\u2013135x GSL", "cats": ["win", "sprint2"], "badge": ["Unified II_1", "b-pass"], "meta": "Nov 30, 2026 \u00b7 Local CPU \u00b7 5 Lean 4.36.0 Theorems (0 sorry)", "plain": "Dressing gravitons with a smooth Gamma thermal observer clock (k=28) crushes Paper II's Lorentz boost defect by 85 million times while tightening Type II_1 Generalized Second Law agreement by 57x\u2013135x.", "why": "Resolves Paper II Propositions 2 and 3 kinematical obstructions with zero thermodynamic trade-off, proving finite trace ceiling B_tot causes zero bulk Lorentz defect.", "nums": ["5 Lean 4 theorems (0 sorry, 0 custom axioms) isolate defect onto q=0+ floor", "2-body IR boost defect drops 8.5x10^7x (7.33 -> 8.58e-8 at beta=1, k=28)", "Prop 2 missed shift drops 0.1587 -> 4.32e-5 on 2,497-state Fock space", "Type II_1 GSL error shrinks 57x\u2013135x across all 4 pulses (|Tr-1| < 3.5e-14)"]}, {"id": "s2_f2", "lane": 4, "x": 932, "y": 344, "w": 245, "h": 80, "title": "Sprint 2 Front 2: 3-Mat BMN", "sub": "6 Lean \u00b7 99,124 ED \u00b7 dF_W = -1.50", "cats": ["win", "sprint2"], "badge": ["BMN Solved", "b-pass"], "meta": "Nov 30, 2026 \u00b7 Local CPU \u00b7 6 Lean 4 Proofs + 99,124-state ED + Clarabel", "plain": "Extended the finite-N thermal KMS bootstrap to holographic 3-matrix BMN fuzzy spheres, separating SU(2) from SU(3) cleanly and measuring emergent short-range thermal attraction.", "why": "Bridges exact matrix diagonalization, machine-checked finite-N syzygies, and certified KMS bounds for holographic fuzzy-sphere nucleation and melting.", "nums": ["6 Lean 4 theorems (0 sorry): 4x Myers-YM kappa_3/kappa_2 separation & nullcone", "99,124-state SU(2) ED hits exact Molien series (0.00) & alpha_c~1.6 nucleation", "Closed_deg8 KMS collapses coset 97.3x; separates SU(2) -9.38 vs SU(3) -43.53", "Verified 2x2+1x1 W-boson Hessian reveals thermal attraction dF_W = -1.50"]}, {"id": "s2_f1", "lane": 4, "x": 932, "y": 438, "w": 245, "h": 80, "title": "Sprint 2 Front 1: Non-KLT 5-Pt", "sub": "Rank-1 7e-108 \u00b7 Cauchy Law 1.3e-12", "cats": ["win", "sprint2", "accel"], "badge": ["Regime Split", "b-cond"], "meta": "Nov 30, 2026 \u00b7 Local CPU \u00b7 SymPy + 110-digit mpmath", "plain": "Proved exact leading-Regge isolation and a basis-independent 5-point Cauchy dispersion law, while positive-control honesty kept degenerate Regime II rigorously open.", "why": "Prevents false overclaiming by showing VS-EH fails fixed-order Hurwitz LP, while delivering the ansatz-free Cauchy dispersion relation needed for true Regime II closure.", "nums": ["Exact delta G_11(n, 2n-2)=0 (SymPy vs 110-dig diff 3.99e-110)", "M_5^VS leading Regge Gram strictly Rank-1 (|det_rel|=7.25e-108)", "Basis-independent Cauchy law: 1.33e-12 on EH, 1.95e-3 on VS - EH (N=8)", "Positive control VS-EH fails 144-Hurwitz LP (err 0.884) -> Regime II open"]}, {"id": "exp_legacy", "lane": 4, "x": 162, "y": 392, "w": 225, "h": 118, "title": "24h Campaign: Twistors & SYK", "sub": "76 Lean \u00b7 0 Mixings \u00b7 Petz 0.927", "cats": ["win", "nogo"], "badge": ["76 Lean Proofs", "b-pass"], "meta": "Nov 28\u201329, 2026 \u00b7 exploratory/qg_24h_campaign \u00b7 76 Lean 4 proofs", "plain": "Machine-verified holographic QEC, entanglement-to-Einstein equilibrium, finite-N matrix Pythagorean 2pi ceiling, exact celestial twistor rigidity, and SYK traversable wormhole teleportation.", "why": "Built the 76-theorem Lean 4 operator-algebra core and settled celestial Lw(1+inf) opposite-helicity mixing in 0.28 seconds.", "nums": ["750/750 exact Q RREF + Groebner prove 0 [w^3, wbar^3] mixings", "Global AdS_3 entanglement->Einstein r = 0.99999997; SYK Petz F = 0.927", "76 Lean 4 theorems (0 sorry): Pythagorean 2pi, Type II_1 UV cancel, QEC/PV"]}, {"id": "graviton_4routes", "lane": 4, "x": 412, "y": 392, "w": 230, "h": 118, "title": "4D Graviton 4-Route Finish Line", "sub": "30 B200/H100 \u00b7 6 SDPB \u00b7 Local Box Shut", "cats": ["nogo", "gpu"], "badge": ["4 Routes Done", "b-cond"], "meta": "Nov 29, 2026 \u00b7 30 B200/H100 + 6 256\u2013512-bit SDPB Clusters", "plain": "Ran four arbitrary-precision 4D graviton bootstrap routes to completion: killed 0/8 Coon deformations and 0/45 finite spin caps, broke the float64 SDPB wall, and exposed the Weinberg IR blowup.", "why": "Proved local weakly-coupled doors are nearly bolted shut while confirming Paper II's Moyal regulator (0.60\u20130.68 > 0.50) genuinely sits in the non-local escape hatch.", "nums": ["Route 1: 110-dig kills 0/8 Coon; Route 4: 60-dig kills 0/45 finite spin caps", "Route 2 (30x B200/H100): Weinberg IR pinch g00 blows up 1.4e4 -> 1.34e6", "Route 3 (75-dig/384-bit SDPB): breaks float64 wall across 8,594 blocks to 2.96"]}, {"id": "wave5_suite", "lane": 4, "x": 667, "y": 392, "w": 235, "h": 118, "title": "Wave 5 Four-Track Unification", "sub": "38/38 Red-Team Fixes \u00b7 163/163 Tests", "cats": ["win", "gpu"], "badge": ["Curated Pass", "b-pass"], "meta": "Nov 29, 2026 \u00b7 PR #27 (163/163 tests) + merged PR #26/#29", "plain": "Four parallel build-redteam-curate tracks completed pure-GR cavity HMC, falsified U1 entire-function gravity, proved 16/16 braided corner commutants, and matched Page (2013) greybody spectra to 0.0040%.", "why": "Demonstrated RAD at full campaign scale: independent adversaries caught and fixed 38 real physics and numerical issues before promotion.", "nums": ["Track 1: Zero-Q^7 cavity HMC (SD=1.0003); Stelle rejected -21..-68 sigma", "Track 2: U1 entire-fn gravity FALSIFIED (-9.45e9 Lorentzian blowup)", "Track 3: 16/16 braided corners (dim End=1); 778.9x extensive decoupling", "Track 4: Bondi 1.09e-8 (Nr=768); Page (2013) 0.0040%; S_rad -> 0.0"]}, {"id": "moonshot_1", "lane": 4, "x": 162, "y": 556, "w": 196, "h": 86, "title": "M1: Forced Linear Regge", "sub": "gamma_c=1 \u00b7 M<=0.357 M_Pl", "cats": ["nogo", "moonshot", "sprint2"], "badge": ["675 Certs", "b-nogo"], "meta": "Dec 1, 2026 \u00b7 commit 989ae62 \u00b7 1,795 solves \u00b7 Local + Modal high-CPU", "plain": "Proved sub-linear Regge trajectories (gamma < 1) and finite-spin greyzones (J <= 12) are Farkas-infeasible everywhere, and discovered a first-order reflective-mirror cliff when elastic reflectivity is removed.", "why": "Forces stringy linear-or-faster Regge growth and cuts refined R=12 purely absorptive ceiling by 40.8% down to 0.3565 M_Pl,std (-70% g_0^max).", "nums": ["1,795 audited solves (0 NaNs), 675 certified Farkas/conic witnesses", "gamma in {0.50, 0.75} Farkas-infeasible everywhere; gamma_c=1.0 crosses alpha_VS=2 at 0.1949 M_Pl,std", "J_max,grey <= 12 dead across all 11 grids (J<=16 dies at R=12 & vs96)", "Purely absorptive rho_max=1 triggers >14.5x cliff, cuts R=12 to 0.3565 M_Pl,std & -70% g_0"]}, {"id": "moonshot_2", "lane": 4, "x": 366, "y": 556, "w": 196, "h": 86, "title": "M2: Finite-Width & 4D Wins", "sub": "VS+5H3 5/5 \u00b7 3 New 4D Wins", "cats": ["win", "nogo", "moonshot", "sprint2"], "badge": ["Mixed / Open", "b-cond"], "meta": "Dec 1, 2026 \u00b7 commit e6ff752 \u00b7 Local CPU \u00b7 10/10 suite \u00b7 80-dig PSD", "plain": "Cured Front 1's Hurwitz failure in Hodges/BGK variables (5.84e-5), ran a 5-gate finite-width audit killing Coon/Curved on the second sheet, and uncovered three new non-10D 4D helicity-split windows.", "why": "Keeps all-level Regime II honestly open while proving Second-Sheet Ghost Persistence eliminates Coon & Curved deformations and revealing 4D-only parity-split UV windows.", "nums": ["Hodges/BGK W_{12|345} cures Hurwitz (VS-EH Cauchy 5.84e-5); all-level Regime II OPEN", "VS+5 H_3^(2) passes 5/5 finite-width gates (ceiling 3.85->4.53, c_Gamma>=0.250)", "Second-Sheet Ghost Persistence kills Coon q=0.85 & Curved n^{0.85} (0/20)", "3 new non-10D 4D helicity windows (pure all-plus |c_h|<=10, Heterotic |c_g|<=3.258, Bosonic R^3)"]}, {"id": "moonshot_3", "lane": 4, "x": 570, "y": 556, "w": 196, "h": 86, "title": "M3: Unified Cavity II_1", "sub": "4->2 Postulates \u00b7 Page 4e-16", "cats": ["win", "moonshot", "sprint2"], "badge": ["17 Lean Proofs", "b-pass"], "meta": "Dec 1, 2026 \u00b7 commit c040672 \u00b7 Lean 4.36.0 (0 sorry) \u00b7 7/7 pytest", "plain": "Welded Front 4's smooth Gamma clock onto Paper II's pure-GR Dirichlet Brown-York cavity and braided U_q(sl_2)_k corner, cutting irreducible UV postulates from 4 to 2 and uniting all 5 pillars.", "why": "Eliminates Paper II Postulate P1 and derives P3 extensivity in Lean 4 while hitting 1.30e10x boost collapse, Kaul-Majumdar c_log=-3/2, live cooled GSL, and a 65,536-dim unitary Page curve.", "nums": ["17 core Lean 4 theorems (24 public decls, 0 sorry) eliminate P1 & derive P3 scaling", "Exact Kaul-Majumdar c_log = -1.5026 (-3/2) & -2.0026 (-2); 1.30e10x cavity boost collapse", "Live pure-GR cooled-pulse GSL (Delta A < 0) to 2.728e-14; T_glue >= 7.965e-14", "65,536-dim unitary Page curve purifies to 4.441e-16 nats (only P2 & P4 remain)"]}, {"id": "moonshot_4", "lane": 4, "x": 774, "y": 556, "w": 196, "h": 86, "title": "M4: 26-Model QG Scorecard", "sub": "2/26 Strings \u00b7 Fakeon 5.01sig", "cats": ["nogo", "moonshot", "sprint2"], "badge": ["2/26 Strings", "b-nogo"], "meta": "Dec 1, 2026 \u00b7 commit 0f15a42 \u00b7 48 Modal CPU workers \u00b7 70-dig mpmath", "plain": "Preempted the four hardest MIT rebuttals and expanded Front 3A into a 26-model 6-gate 4D QG master scorecard: only Type II and Heterotic String Theory survive (0/24 non-string/IR-EFT).", "why": "Proves vertex-dressed AS Phi_min=1.8003, exact eta_N=0 knife-edge, exact 5.013257 sigma_t Fakeon/LW macrocausality law, and a physical-sheet UHP complex pole in 4D Causal-Set gravity.", "nums": ["26-model 6-gate master scorecard: only Type II & Heterotic Strings pass 6/6 (0/24 others)", "Vertex-dressed AS Phi_min=1.8003 across 93,850 Modal DE evals (Im a_2=-0.2952)", "eta_N=0 knife-edge: eta_N<0 -> Oehme-Zimmermann -1 (1.30e-68); eta_N>0 -> alpha>2", "Fakeon/LW |<t>|/sigma_t -> 5.013257 (3.62e-71); Causal-Set BD4 pole (25.384+3.795i)/l_rho^2"]}, {"id": "moonshot_5", "lane": 4, "x": 978, "y": 556, "w": 196, "h": 86, "title": "M5: 4D Mini-IKKT + 72 GPUs", "sub": "N=1 SUSY \u00b7 m2/m0=0.72 Gap", "cats": ["win", "gpu", "moonshot", "sprint2"], "badge": ["72 GPUs \u00b7 8 Lean", "b-live"], "meta": "Dec 1, 2026 \u00b7 commit 29bdb8d \u00b7 72 Modal H100/A100 ensembles \u00b7 8 Lean", "plain": "Proved exact D=4 N=1 SUSY cancels +4gr confinement to 1.58e-15 and exposes attractive -3/8 Y_4/r^3; ran 72 Modal GPU ensembles showing >1000:1 (3+1)D split yet honestly gapped spin-2.", "why": "Delivers 8 Lean 4 proofs, 15.4x 4-matrix KMS tightening (36/36 GPU averages inside bounds), and an honest negative proving mini-IKKT alone lacks a massless 4D graviton.", "nums": ["Exact D=4 N=1 SUSY cancels +4gr to 1.58e-15; exposes attractive -3/8 Y_4/r^3 (0.30% YM)", "8 Lean 4 proofs (0 sorry): SU(2) rank-3 det=0 vs SU(3) 4D separation; 15.4x YM KMS", "72 Modal H100/A100 GPU ensembles (N=4..16, det M>=0 to 1.8e-12): >1000:1 (3+1)D split", "Honest negative: spin-2 quadrupole is lightest (m_2/m_0=0.720) yet strictly gapped & grows with N"]}];
+const EDGES = [["stanford", "self_audit"], ["stanford", "paper1_main"], ["stanford", "exp_legacy"], ["self_audit", "paper1_main"], ["self_audit", "paper2_v051"], ["self_audit", "paper3_rad"], ["paper3_rad", "paper2_v051"], ["paper3_rad", "wave5_suite"], ["paper3_rad", "s2_f1"], ["paper1_main", "paperA_su3"], ["paper2_v051", "wave5_suite"], ["paper2_v051", "s2_f4"], ["exp_legacy", "s2_f4"], ["exp_legacy", "paperA_su3"], ["graviton_4routes", "paperB_attacks"], ["wave5_suite", "s2_f4"], ["paperA_su3", "s2_f2"], ["paperB_attacks", "s2_f3_as"], ["paperB_attacks", "s2_f3_bh"], ["paperB_attacks", "s2_f1"], ["s2_f3_bh", "moonshot_1"], ["s2_f1", "moonshot_2"], ["s2_f4", "moonshot_3"], ["s2_f3_as", "moonshot_4"], ["s2_f2", "moonshot_5"]];
+const svg = document.getElementById("mapSvg");
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, text = null) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (text !== null) n.textContent = text;
+  return n;
+}
+const defs = el("defs");
+const m1 = el("marker", { id:"arr", viewBox:"0 0 10 10", refX:"8", refY:"5", markerWidth:"6", markerHeight:"6", orient:"auto-start-reverse" });
+m1.appendChild(el("path", { d:"M 0 1 L 10 5 L 0 9 z", fill:"#94a3b8" })); defs.appendChild(m1);
+const m2 = el("marker", { id:"arrHi", viewBox:"0 0 10 10", refX:"8", refY:"5", markerWidth:"6", markerHeight:"6", orient:"auto-start-reverse" });
+m2.appendChild(el("path", { d:"M 0 1 L 10 5 L 0 9 z", fill:"#a31f34" })); defs.appendChild(m2);
+svg.appendChild(defs);
+COLUMNS.forEach(c => {
+  svg.appendChild(el("rect", { x:c.x, y:8, width:c.w, height:28, rx:6, fill:"#0f1b2d" }));
+  svg.appendChild(el("text", { x:c.x+c.w/2, y:26, "text-anchor":"middle", fill:"#ffffff", "font-size":"10.5", "font-weight":"700", "letter-spacing":"0.4" }, c.label));
+});
+LANES.forEach(l => {
+  svg.appendChild(el("rect", { x:10, y:l.y, width:1180, height:l.h, rx:10, fill:l.color, stroke:l.border, "stroke-width":"1.2" }));
+  svg.appendChild(el("rect", { x:16, y:l.y+8, width:132, height:l.h-16, rx:8, fill:"#ffffff", stroke:l.border }));
+  svg.appendChild(el("text", { x:82, y:l.y+l.h/2+4, "text-anchor":"middle", fill:l.labelColor, "font-size":"10.2", "font-weight":"800" }, l.title));
+});
+const nodeById = Object.fromEntries(NODES.map(n => [n.id, n]));
+const edgeEls = [], nodeEls = [];
+EDGES.forEach(([aId, bId]) => {
+  const a = nodeById[aId], b = nodeById[bId];
+  if (!a || !b) return;
+  const x1 = a.x + a.w, y1 = a.y + a.h/2, x2 = b.x, y2 = b.y + b.h/2;
+  let d;
+  if (x2 >= x1 - 5) { const mx = (x1+x2)/2; d = `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`; }
+  else { const sx = a.x+a.w/2, sy = a.y+a.h, ex = b.x+b.w/2, ey = b.y; d = `M ${sx} ${sy} C ${sx} ${(sy+ey)/2}, ${ex} ${(sy+ey)/2}, ${ex} ${ey}`; }
+  const p = el("path", { d, fill:"none", stroke:"#94a3b8", "stroke-width":"1.5", "marker-end":"url(#arr)", class:"edge-path", "data-from":aId, "data-to":bId });
+  svg.appendChild(p); edgeEls.push(p);
+});
+const BADGE_COLORS = { "b-pass":["#ccfbf1","#0f766e","#0d9488"], "b-nogo":["#fee2e2","#991b1b","#a31f34"], "b-cond":["#fef3c7","#92400e","#d97706"], "b-live":["#dbeafe","#1e40af","#2563eb"], "b-accel":["#fef3c7","#b45309","#d97706"] };
+NODES.forEach(n => {
+  const g = el("g", { class:"node-card", "data-id":n.id });
+  const [bBg, bFg, bStroke] = BADGE_COLORS[n.badge[1]] || BADGE_COLORS["b-pass"];
+  g.appendChild(el("rect", { class:"card-bg", x:n.x, y:n.y, width:n.w, height:n.h, rx:9, fill:"#ffffff", stroke:bStroke, "stroke-width":"1.6" }));
+  const pillW = Math.min(n.w-16, n.badge[0].length*6.2+14);
+  g.appendChild(el("rect", { x:n.x+8, y:n.y+7, width:pillW, height:15, rx:7.5, fill:bBg }));
+  g.appendChild(el("text", { x:n.x+8+pillW/2, y:n.y+18, "text-anchor":"middle", fill:bFg, "font-size":"8.3", "font-weight":"800" }, n.badge[0].toUpperCase()));
+  g.appendChild(el("text", { x:n.x+9, y:n.y+39, fill:"#0f1b2d", "font-size":"11.2", "font-weight":"700" }, n.title));
+  g.appendChild(el("text", { x:n.x+9, y:n.y+55, fill:"#475569", "font-size":"9.4" }, n.sub));
+  g.appendChild(el("text", { x:n.x+9, y:n.y+n.h-9, fill:bStroke, "font-size":"8.6", "font-weight":"700" }, n.cats.includes("moonshot") ? "Overnight Moonshot ->" : (n.cats.includes("sprint2") ? "Sprint 2 Breakthrough ->" : (n.cats.includes("gpu") ? "Modal GPU Verified ->" : "Click to inspect ->"))));
+  g.addEventListener("click", () => selectNode(n.id, true));
+  svg.appendChild(g); nodeEls.push({ el:g, data:n });
+});
+function selectNode(id, highlightNeighbors = true) {
+  const n = nodeById[id]; if (!n) return;
+  document.getElementById("dBadge").className = "badge " + n.badge[1];
+  document.getElementById("dBadge").textContent = n.badge[0];
+  document.getElementById("dTitle").textContent = n.title;
+  document.getElementById("dMeta").textContent = n.meta;
+  document.getElementById("dPlain").textContent = n.plain;
+  document.getElementById("dWhy").textContent = n.why;
+  const ul = document.getElementById("dNums"); ul.innerHTML = "";
+  n.nums.forEach(item => { const li = document.createElement("li"); li.textContent = item; ul.appendChild(li); });
+  if (!highlightNeighbors) {
+    edgeEls.forEach(ep => { ep.classList.remove("highlighted","dimmed"); ep.setAttribute("stroke","#94a3b8"); ep.setAttribute("marker-end","url(#arr)"); });
+    nodeEls.forEach(({el:g}) => g.classList.remove("dimmed")); return;
+  }
+  const conn = new Set([id]);
+  edgeEls.forEach(ep => {
+    const f = ep.getAttribute("data-from"), t = ep.getAttribute("data-to");
+    if (f === id || t === id) { ep.classList.add("highlighted"); ep.classList.remove("dimmed"); ep.setAttribute("stroke","#a31f34"); ep.setAttribute("marker-end","url(#arrHi)"); conn.add(f); conn.add(t); }
+    else { ep.classList.remove("highlighted"); ep.classList.add("dimmed"); ep.setAttribute("stroke","#94a3b8"); ep.setAttribute("marker-end","url(#arr)"); }
+  });
+  nodeEls.forEach(({el:g, data}) => g.classList.toggle("dimmed", !conn.has(data.id)));
+}
+document.querySelectorAll("button.chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("button.chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const f = btn.getAttribute("data-filter");
+    edgeEls.forEach(ep => { ep.classList.remove("highlighted","dimmed"); ep.setAttribute("stroke","#94a3b8"); ep.setAttribute("marker-end","url(#arr)"); });
+    nodeEls.forEach(({el:g, data}) => g.classList.toggle("dimmed", !(f === "all" || data.cats.includes(f))));
+  });
+});
+selectNode("moonshot_3", false);
+</script>
+</body>
+</html>
