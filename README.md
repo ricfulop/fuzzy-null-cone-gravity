@@ -1,6 +1,6 @@
 # Quantum Gravity
 
-**Author:** Ric Fulop, Center for Bits and Atoms, Massachusetts Institute of Technology (under Prof. Neil Gershenfeld's supervision).
+**Author:** Ric Fulop, Center for Bits and Atoms, Massachusetts Institute of Technology.
 
 This repository houses four research manuscripts, `193` zero-`sorry` Lean 4 formal proofs (`200` public Lean declarations across this repository and archived campaign branches), certified 4D graviton S-matrix and matrix-model bootstrap suites, nonperturbative GPU/CPU verification labs, and the December 1, 2026 MIT presentation bundle.
 
