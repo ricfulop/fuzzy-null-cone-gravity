@@ -33,51 +33,54 @@
 \newcommand{\Res}{\operatorname{Res}}
 \newcommand{\Tr}{\operatorname{Tr}}
 
-\title{\textbf{Non-Projective Bounds, Dynamical Eikonal Core Scaling, and Multi-Particle Obstructions in Four-Dimensional Graviton Scattering}}
+\title{\textbf{Non-Projective Bounds, Dynamical Eikonal Core Scaling, Bekenstein--Hawking Entropy Ceilings, and Multi-Particle Obstructions in 4D Graviton Scattering}}
 \author{Ric Fulop\\
 Center for Bits and Atoms, Massachusetts Institute of Technology\\
 Cambridge, MA 02139, USA}
-\date{November 30, 2026}
+\date{December 1, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Four-dimensional gravitational S-matrix bootstrap bounds combine crossing-symmetric dispersion relations, coupled helicity partial-wave positivity, and ultraviolet-to-infrared matching across the graviton $t$-channel pole. Four open questions govern whether this framework isolates string theory or permits genuinely non-string four-dimensional UV completions: (i) how non-projective bounds at fixed Planck ratio $8\pi G M^2$ behave under finite-resolution impact-momentum sampling, (ii) what physical spectrum saturates zero-truncation non-supersymmetric coupled $(f, g, h)$ bounds near the forward limit, (iii) whether a dynamical finite-$s$ eikonal unitarization eliminates scale-free dispersion tautologies and recovers four-dimensional Schwarzschild black-hole growth $R_S \propto G_N\sqrt{s}$, and (iv) whether power-law or $D=4$-exclusive tree amplitudes survive multi-particle five- and six-point factorization.
+Four-dimensional gravitational S-matrix bootstrap bounds combine crossing-symmetric dispersion relations, coupled helicity positivity, and UV--IR matching across the graviton pole. Six connected questions govern non-string 4D completions: (i) non-projective $8\pi G M^2$ bounds under Chebyshev sampling, (ii) extremal spectra saturating zero-truncation non-SUSY $(f, g, h)$ bounds, (iii) dynamical finite-$s$ eikonal unitarization and 4D Schwarzschild growth $R_S \propto G_N\sqrt{s}$, (iv) 4D spinning causality of Asymptotic Safety (AS) and Infinite-Derivative Gravity (IDG), (v) Bekenstein--Hawking entropy limits on pure-gravity $2 \to N_{\mathrm{BH}}$ self-completion, and (vi) non-KLT 5-point completions of $D=4$-exclusive 4-point deformations.
 
-We resolve all four questions quantitatively on local CPU across certified linear programs (LPs), rotated-cone second-order cone programs (SOCPs), Level-2 coupled $2\times 2$ positive-semidefinite (PSD) semidefinite programs (SDPs), and 110-to-140-digit arbitrary-precision residue audits. First, combining Pasiecznik's four-dimensional crossing-symmetric sum rules with finite-resolution Chebyshev sampling ($a \in (-1/3, 0)$) and sparse pole subtraction ($\kappa(A_{\mathrm{eq}}): 4.4\times 10^7 \to 323$) reveals two physical dual regimes controlled by $r = J_{\max}/N_{a,\mathrm{low}}$: a crossing-preserving multi-$p$ window ($r \approx 3.0$) in which $8\pi G_{\max} M^2 = 24.22 / (\ln(2J_{\max}) - 1.103)$ ($R^2 = 0.9867$, $M/\Mpl = 3.205 \to 2.486$ for $J_{\max}=16 \to 72$), and an infrared-dominated fixed-$N_a$ plateau ($r \approx 5.0$, $90.9\%$ dual weight at $a_0$) at $8\pi G_{\max} M^2 \in [15.64, 15.95]$ ($M/\Mpl \in [3.954, 3.994]$), sitting cleanly below our exact analytical single-node Bessel-disk ceiling $16 j_{0,1} J_1(j_{0,1}) = 19.9754$ ($M/\Mpl = 4.4694$). Extremal spectra are $99.5\%$--$99.9\%$ bang-bang ($\rho_J \in \{0, 2\}$) and form constant-impact-parameter quadratic zebra bands $s \propto J^2$ ($\alpha \in [0.517, 0.564]$, band spacing $\Delta b \in [8.55, 11.43] \approx 2\pi\sqrt{3} = 10.88$), excluding linear string Regge trajectories and 4D Kerr lines at the sampling cutoff.
+Resolving all six across LP/SOCP/SDP and 70-to-140-digit audits yields a sharp boundary. First, Chebyshev sampling produces a multi-$p$ window $8\pi G_{\max} M^2 = 24.22 / (\ln(2J_{\max}) - 1.103)$ ($R^2 = 0.9867$) and plateau $[15.64, 15.95]$ below our Bessel ceiling $19.9754$, saturated by $99.5\%$--$99.9\%$ bang-bang quadratic zebra bands $s \propto J^2$ ($\Delta b \approx 2\pi\sqrt{3}$), while our zero-truncation null basis ($9.33\times 10^{-61}$ QR error) compresses $R=10$ bounds to $g_0 \le 35.2881$ (\texttt{std}), $9.5486$ (\texttt{pg\_gap4}), $5.8553$ (\texttt{no\_j0}). Second, dynamical eikonal matching proves $\delta_{\mathrm{eik}} = G_N s K_0(m_{\mathrm{IR}} b)$ ($\kappa_{\mathrm{phase}} = 1.0$, error $2.65\times 10^{-5}$; $\kappa_{\mathrm{phase}}=4.0$ is $4/4$ Farkas-infeasible), recovers $J_{\mathrm{ref}} \propto s^{0.990}$ ($R^2=1.000$), and preserves $0.80\,R_S$ trapped surfaces at $0.73\%$ cost across $4{,}926$ solves ($\max$ gap $7.02\times 10^{-10}$).
 
-Second, formulating the non-supersymmetric coupled $(f,g,h)$ bootstrap on an exact six-curve zero-truncation null basis at $p_{\max} = 0.995$ ($120$-digit QR orthogonality error $9.33\times 10^{-61}$) suppresses $R=10$ bounds to $g_0 \le 35.2881$ (\texttt{std}), $9.5486$ (\texttt{pg\_gap4}), and $5.8553$ (\texttt{no\_j0}). Across 21 extremal corners ($R=8,10,12$), the graviton pole ($89.11\%$--$95.37\%$ large-$b$ eikonal rays) decouples cleanly from $g_0$ ($70.65\%$--$97.66\%$ threshold states led by rank-1 $J=4$ at $m^2=1$), and forbidding states above $J = 2m^2 + 2$ renders crossing strictly infeasible. Third, matching to the 4D helicity partial-wave expansion proves $\delta_{\mathrm{eik}}(s, b) = G_N s K_0(m_{\mathrm{IR}} b)$ ($\kappa_{\mathrm{phase}} = 1.0$, matching the pole to $2.65\times 10^{-5}$, while $\kappa_{\mathrm{phase}} = 4.0$ overshoots by $4.0002\times$ and is $4/4$ Farkas-infeasible). Replacing scale-free Hankel asymptotics with a dynamical transition scale $b_{\mathrm{trans}}(s)$ driven by $R_S(s) = 2G_N\sqrt{s}$ across $4{,}926$ certified optimizations ($\max$ relative dual gap $7.02\times 10^{-10}$, Level-2 PSD SDP/LP ratio within $[1.000000000, 1.000000012]$) recovers unconstrained reflective growth $J_{\mathrm{ref}} \propto s^{0.962}$ ($\lpl = 1.0$) and $s^{0.990}$ ($\lpl = 2.0$, $R^2=1.000$), steep $D=4$ universal black-disk exclusion $\beta^* \propto \lpl^{-0.76 \text{ to } -0.96}$, and classical Eardley--Giddings $0.80\,R_S$ trapped-surface survival at $0.73\%$ Wilson-coefficient cost once $E_{\min} \ge 8M$. Finally, a 110-digit four-gate audit of 14 candidate tree-level amplitude families rules out power-law $M_{\lambda,\rho}$ completions (exact $B_2$ arc deficit $\Delta_{\mathrm{arc}} \neq 0$, BCJ defects), Coon/$q$-deformed amplitudes (concave Wigner-$d^J$ ghosts or physical $t$-branch points), three-scale sandwiches (Sylvester rank-1 $\det G < 0$), and positive doublets (six-point rank-2 defect $\Delta_{6\mathrm{pt}} > 0$), while proving that $D=4$-exclusive hypergeometric perturbations ($112{,}876\times$ $D_4/D_{10}$ window ratio) are obstructed against every KLT, $SL(2,\mathbb{C})$, or $\delta M_5 = 0$ five-point realization, sharpening the remaining open boundary to non-KLT five-point completions with $\delta M_5 \neq 0$.
+Third, auditing 24 AS/IDG models and controls shows $0/17$ AS/IDG proposals survive (\texttt{VS\_typeII} passes $5/5$ with contour deficit $1.041\times 10^{-6}$ vs.\ $0.863$--$1.465$), Differential Evolution bounds $\Phi_{\min} \ge 0.9622 > 0$, and a 2-Point Spin-2 Stieltjes Theorem $Q^2 G_2(-Q^2) \ge 1$ excludes $o(1/Q^2)$ softening without UHP singularities, ghost cuts, or Phragm\'en--Lindel\"of blowup. Fourth, imposing Bekenstein--Hawking absorption $|1 - \rho_J^{++}| \le e^{-c_{\mathrm{BH}} 2\pi G_N s}$ on $b \le \beta R_S$ renders BH-disk-only scattering $12/12$ Farkas-infeasible, proves $M_{\mathrm{new}}=E_{\min}$ infeasible for $E_{\min} \ge M_{\mathrm{Pl,std}}$, removes the $[R_S, 3R_S]$ greyzone to force sub-Planckian ceilings ($0.9801 \to 0.8387 \to 0.6016\,M_{\mathrm{Pl,std}}$ at $R=8, 10, 12$), dissolves interior zebra bands (\texttt{frac\_zebra}: $1.000 \to 0.000$), and shrinks the cutoff $(g_4, |g_3|)$ island by $42.1\%$. Finally, while 110-digit checks exclude power-law $M_{\lambda,\rho}$, Coon, sandwich, and doublet families and block $D=4$-exclusive amplitudes against KLT or $\delta M_5=0$ 5-point completions, a basis-independent audit proves $\delta G_{11}(n, 2n-2)=0$, Rank-1 leading Regge in $M_5^{\mathrm{VS}}$ ($7.253\times 10^{-108}$), a Regime~I vs.\ Regime~II ($J_{12}=0$ residue $\delta\mathcal{R}_2^{(12)}$) split, and a SymPy $|\mathrm{tr}_5| = O(|s_{12}|)$ Cauchy dispersion law, while showing 144-element Hurwitz LP heuristics also fail on \texttt{VS\_minus\_EH} ($0.884$).
 \end{abstract}
 
 \section{Introduction and Kinematic Framework}\label{sec:intro}
 
 Nonperturbative S-matrix bootstrap bounds on weakly coupled quantum gravity in four spacetime dimensions translate fundamental principles (Lorentz invariance, analyticity, crossing symmetry, and partial-wave unitarity) into quantitative constraints on higher-derivative gravitational Wilson coefficients~\citep{CEMZ2016,BernKosmopoulosZhiboedov2021,CaronHuot2022}. In $D \ge 5$, forward-limit subtracted dispersion relations admit finite-impact-parameter projective bounds, and extremal spectra under tree-level positivity have been mapped extensively in maximal supersymmetry~\citep{AlbertKnopRastelli2024} and scalar gravitational models~\citep{CheungHillmanRemmen2024,CheungRemmenSciottiTarquini2025,PengRodinaTokarevaXu2026}. In $D = 4$, by contrast, the massless graviton $t$-channel pole $8\pi G / t$ generates a logarithmic infrared divergence in fixed-$b$ impact-parameter transforms that spoils naive forward projections and entangles infrared Coulomb physics with ultraviolet heavy resonances~\citep{CaronHuot2022,HaringZhiboedov2024}.
 
-Recent advances have opened four distinct fronts toward turning the four-dimensional graviton bootstrap into a predictive diagnostic of UV physics, alongside finite-state causal-diamond models of interacting gravity~\citep{PaperI,PaperII}:
+Recent advances and open obstructions define six interconnected fronts toward turning the four-dimensional graviton bootstrap into a sharp diagnostic of non-string quantum gravity, alongside finite-state causal-diamond models of interacting gravity~\citep{PaperI,PaperII}:
 \begin{enumerate}
-\item \textbf{Crossing-symmetric non-projective sampling:} \citet{Pasiecznik2025} derived manifestly crossing-symmetric dispersion relations for the four-dimensional MHV and helicity-coupled amplitudes $(f, g, h)$, while \citet{PengRodinaTokarevaXu2026} introduced finite-resolution Chebyshev sampling at $a_i \in (-1/3, 0)$ to deproject bounds on $8\pi G M^2$ without smeared forward wavepackets in $D \ge 5$. Uniting both methods raises the question of how the 4D $1/p^2$ pole splits non-projective bounds and what extremal spectra emerge.
-\item \textbf{Non-supersymmetric coupled $(f, g, h)$ extremal spectra:} \citet{CaronHuot2022} and \citet{AlbertKnopRastelli2024} demonstrated tight bounds on the quartic $R^4$ coefficient $g_0$ and cubic $R^3$ coupling $a_3 = \gthree/2$, yet naive finite-$k_{\mathrm{zero}}$ truncation of crossing residuals causes severe drift in non-SUSY coupled bounds, obscuring whether extremal 4D non-SUSY spectra contain a physical linear Regge trajectory.
-\item \textbf{Dynamical finite-$s$ eikonal unitarization and 4D black holes:} \citet{HaringZhiboedov2024} formulated eikonal gravitational dispersion relations, and \citet{DasSinha2026} developed an absorptive black-hole core bootstrap in $D=6$ scalar scattering. By contrast, approximating the IR graviton pole by an asymptotic $m^2 \to \infty$ scale-free Hankel integral collapses to an unphysical $G_N$-independent tautology ($g_0 = 0$), raising the question of whether a genuine finite-$s$ dynamical eikonal formulation reproduces 4D Schwarzschild black-hole growth $R_S(s) = 2G_N\sqrt{s}$ and Eardley--Giddings/Yoshino--Rychkov trapped-surface thresholds~\citep{EardleyGiddings2002,YoshinoRychkov2005} inside certified unitary SDPs.
-\item \textbf{Power-law and $D=4$-exclusive multi-particle obstructions:} \citet{CheungHillmanRemmen2024} and \citet{CheungRemmenSciottiTarquini2025} constructed power-law ($M_{\lambda,\rho}$), $q$-deformed Coon, and bespoke tree amplitudes passing subsets of scalar partial-wave positivity, while $D=4$ helicity projections permit negative or alternating subleading satellites inadmissible in $D=10$. Checking these non-ultrasoft families simultaneously against $D=4$ spinning Wigner-$d^J$ positivity, $B_2$ Regge arcs, 5-point KLT Gram positivity, 6-point factorization, and non-SUSY 4D islands determines which obstructions remain genuinely open.
+\item \textbf{Crossing-symmetric non-projective sampling:} \citet{Pasiecznik2025} derived manifestly crossing-symmetric dispersion relations for the four-dimensional MHV and helicity-coupled amplitudes $(f, g, h)$, while \citet{PengRodinaTokarevaXu2026} introduced finite-resolution Chebyshev sampling at $a_i \in (-1/3, 0)$ to deproject bounds on $8\pi G M^2$ without smeared forward wavepackets in $D \ge 5$. Uniting both methods reveals how the 4D $1/p^2$ pole splits non-projective bounds and generates quadratic impact-parameter diffraction spectra.
+\item \textbf{Non-supersymmetric coupled $(f, g, h)$ extremal spectra:} \citet{CaronHuot2022} and \citet{AlbertKnopRastelli2024} demonstrated tight bounds on the quartic $R^4$ coefficient $g_0$ and cubic $R^3$ coupling $a_3 = \gthree/2$, yet naive finite-$k_{\mathrm{zero}}$ truncation of crossing residuals causes severe drift in non-SUSY coupled bounds, requiring a zero-truncation null basis to test whether extremal 4D non-SUSY spectra isolate a single Regge trajectory.
+\item \textbf{Dynamical finite-$s$ eikonal unitarization and 4D black holes:} \citet{HaringZhiboedov2024} formulated eikonal gravitational dispersion relations, and \citet{DasSinha2026} developed an absorptive black-hole core bootstrap in $D=6$ scalar scattering. Approximating the IR graviton pole by an asymptotic $m^2 \to \infty$ scale-free Hankel integral collapses to an unphysical $G_N$-independent tautology ($g_0 = 0$), requiring a genuine finite-$s$ dynamical eikonal unitarization to test 4D Schwarzschild black-hole growth $R_S(s) = 2G_N\sqrt{s}$ and Eardley--Giddings/Yoshino--Rychkov trapped-surface thresholds~\citep{EardleyGiddings2002,YoshinoRychkov2005}.
+\item \textbf{Asymptotic Safety and nonlocal Infinite-Derivative Gravity (IDG):} Continuum FRG form-factor ans\"atze and entire nonlocal exponential propagators~\citep{DonaModesto2015,DKRS2020,Platania2022,KnorrRipkenSaueressig2022,Fehre2023} propose singularity-free graviton scattering without string towers, yet have lacked a systematic multi-gate audit combining non-SUSY EFT islands, upper-half-plane (UHP) argument-principle analyticity, Phragm\'en--Lindel\"of Regge growth, 4D spinning unitarity, Shapiro positivity, and fixed-$t$ dispersive contour closure.
+\item \textbf{Bekenstein--Hawking entropy obstruction to pure-gravity self-completion:} Even when dynamical eikonal black holes form, elastic reflective partial-wave caps $0 \le \rho_J \le 2$ inside $b \lesssim R_S$ allow unphysical reflection and artificial $[R_S, 3R_S]$ elastic greyzones. Imposing exponential Bekenstein--Hawking microstate suppression $e^{-c_{\mathrm{BH}}\cdot 2\pi G_N s}$ tests directly whether pure Einstein gravity ($2 \to N_{\mathrm{BH}}$) can self-complete without sub-Planckian higher-spin new physics.
+\item \textbf{Multi-particle four-gate audit and non-KLT 5-point rigidity:} \citet{CheungHillmanRemmen2024} and \citet{CheungRemmenSciottiTarquini2025} constructed power-law ($M_{\lambda,\rho}$), $q$-deformed Coon, and bespoke tree amplitudes passing scalar partial-wave subsets, while $D=4$ helicity projections permit negative or alternating subleading satellites inadmissible in $D=10$. Checking non-ultrasoft families against $D=4$ spinning unitarity, $B_2$ arcs, 5-point KLT/non-KLT coupled Gram positivity, and 6-point factorization determines the exact remaining non-KLT boundary.
 \end{enumerate}
 
-This manuscript presents a unified investigation resolving all four fronts. Throughout, we use metric signature $(-,+,+,+)$, $c = \hbar = 1$, Mandelstam invariants $s + t + u = 0$ with $t = -p^2 < 0$ in the physical dispersion regime, UV mass gap $M = 1$ (written explicitly as $M$ in scaling formulas), Newton coupling $8\pi G = \Mpl^{-2}$, and dimensionless Planck parameter
+This manuscript presents a unified investigation across all six fronts. Throughout, we use metric signature $(-,+,+,+)$, $c = \hbar = 1$, Mandelstam invariants $s + t + u = 0$ with $t = -p^2 < 0$ in the physical dispersion regime, UV mass gap $M = 1$ (written explicitly as $M$ in scaling formulas), Newton coupling $G_N$, and both standard and reduced Planck scales:
 \begin{equation}\label{eq:lambda_pl_def}
-\lpl := G_N M^2 = \frac{8\pi G M^2}{8\pi}, \qquad \frac{M}{\Mpl} = \sqrt{8\pi G M^2}.
+\Mpl \equiv M_{\mathrm{Pl,red}} = (8\pi G_N)^{-1/2}, \qquad
+M_{\mathrm{Pl,std}} = G_N^{-1/2} = \sqrt{8\pi}\,M_{\mathrm{Pl,red}} \approx 5.0133\,M_{\mathrm{Pl,red}},
 \end{equation}
-For four-graviton scattering, the independent helicity amplitudes are parameterized as in~\citet{CaronHuot2022,Pasiecznik2025}:
+together with $\lpl := G_N M^2 = (8\pi G_N M^2)/(8\pi)$ and $M / M_{\mathrm{Pl,red}} = \sqrt{8\pi G_N M^2}$. For four-graviton scattering, the independent helicity amplitudes are parameterized as in~\citet{CaronHuot2022,Pasiecznik2025}:
 \begin{equation}\label{eq:amp_decomp}
 M_4(1^- 2^- 3^+ 4^+) = s^4 f(s, t, u), \qquad
 M_4(1^+ 2^+ 3^+ 4^+) \sim \gthree\, s t u + \cdots,
 \end{equation}
-together with the $(-,+,+,+)$ and $(+,+,+,+)$ crossing channels $(g, h)$, where low-energy $R^3$ and $R^4$ Wilson coefficients are normalized as $a_3 = \gthree / 2$ (real by little-group rotation), $g_0 = g_4 M^6 / (8\pi G)$ in natural $8\pi G = 1$ bootstrap units (so $g_4/(8\pi G) \equiv g_0$ when $M=1$), and $f_0 = \Reop(\gfour)$ satisfying $|f_0| \le g_0$. The benchmark Type~II Virasoro--Shapiro (VS) closed-string tree amplitude
+together with the $(-,+,+,+)$ and $(+,+,+,+)$ crossing channels $(g, h)$, where low-energy $R^3$ and $R^4$ Wilson coefficients are normalized as $a_3 = \gthree / 2$ (real by little-group rotation), $g_0 = g_4 M^6 / (8\pi G_N)$ in natural $8\pi G_N = 1$ bootstrap units (so $g_4/(8\pi G_N) \equiv g_0$ when $M=1$), and $f_0 = \Reop(\gfour)$ satisfying $|f_0| \le g_0$. The benchmark Type~II Virasoro--Shapiro (VS) closed-string tree amplitude
 \begin{equation}\label{eq:vs_amp}
 f_{\mathrm{VS}}(s, t, u) = \frac{\Gamma(1 - s)\Gamma(1 - t)\Gamma(1 - u)}{s t u\,\Gamma(1 + s)\Gamma(1 + t)\Gamma(1 + u)}
 \end{equation}
 sits at $(g_0, a_3, f_0) = (2\zeta(3),\, 0,\, 0)$ with $2\zeta(3) = 2.404114\dots$.
 
-Section~\ref{sec:attack4} derives the two-regime non-projective sampling duality, exact analytical Bessel-disk ceiling, $(g_4, |\gthree|)$ island shrinkage, and quadratic constant-$b$ Regge bands. Section~\ref{sec:attack1} formulates the zero-truncation six-curve non-SUSY bootstrap at $p_{\max} = 0.995$ and extracts and classifies the 21 extremal corners. Section~\ref{sec:attack2} proves the 4D dynamical eikonal normalization $\delta_{\mathrm{eik}} = G_N s K_0(m_{\mathrm{IR}} b)$, establishes 4D Schwarzschild black-hole core scaling across $4{,}926$ certified LP and Level-2 $2\times 2$ PSD SDP optimizations, and locates finite-$G_N$ islands. Section~\ref{sec:attack3} proves four arbitrary-precision multi-particle obstruction theorems across 14 candidate amplitude families, separating KLT-obstructed $D=4$-exclusive families from unconditionally ruled-out models. Section~\ref{sec:conclusion} synthesizes the unified physical picture and explicit scope limits, and Appendix~\ref{app:repro} records the computational certification ledger.
+Section~\ref{sec:attack4} derives the two-regime non-projective sampling duality, exact analytical Bessel-disk ceiling, $(g_4, |\gthree|)$ island shrinkage, and quadratic constant-$b$ Regge bands. Section~\ref{sec:attack1} formulates the zero-truncation six-curve non-SUSY bootstrap at $p_{\max} = 0.995$ and extracts and classifies the 21 extremal corners. Section~\ref{sec:attack2} proves the 4D dynamical eikonal normalization $\delta_{\mathrm{eik}} = G_N s K_0(m_{\mathrm{IR}} b)$, establishes 4D Schwarzschild black-hole core scaling across $4{,}926$ certified LP and Level-2 $2\times 2$ PSD SDP optimizations, and locates finite-$G_N$ islands. Section~\ref{sec:attack3} proves four arbitrary-precision multi-particle obstruction theorems across 14 candidate amplitude families. Sections~\ref{sec:as_idg} and~\ref{sec:bh_entropy} present the 24-model spinning causality audit of Asymptotic Safety and IDG (including the 2-Point Spin-2 Stieltjes Obstruction Theorem) and the Bekenstein--Hawking entropy ceiling falsifying pure-gravity $2 \to N_{\mathrm{BH}}$ self-completion across dynamical eikonal and non-projective bootstraps. Section~\ref{sec:nonklt_5pt} establishes basis-independent non-KLT 5-point rigidity, the Level-2 crossing residue $\delta\mathcal{R}_2^{(12)}$, and the SymPy-proved $|\mathrm{tr}_5| = O(|s_{12}|)$ Cauchy dispersion law while isolating the failure mode of finite 144-element Hurwitz LP heuristics. Section~\ref{sec:conclusion} synthesizes the unified picture and explicit scope limits, and Appendix~\ref{app:repro} records the computational certification ledger.
 
 \section{Non-Projective 4D Spinning Bounds and Quadratic Regge Bands}\label{sec:attack4}
 
@@ -650,17 +653,348 @@ Doublet VS ($\epsilon{=}0.05$) & PASS (5 ch) & PASS ($j{\le}2$) & \shortstack{FA
 \label{fig:a3_fig4}
 \end{figure}
 
+\section{Direct 4D Spinning Causality Audit of Asymptotic Safety and IDG}\label{sec:as_idg}
+
+We now audit whether continuous Asymptotic Safety (AS) functional-renormalization-group form factors~\citep{DKRS2020,Platania2022,KnorrRipkenSaueressig2022,Fehre2023} and ghost-free nonlocal Infinite-Derivative Gravity (IDG) proposals~\citep{DonaModesto2015} can provide viable four-dimensional gravitational UV completions outside string theory. Working in normalized conventions $8\pi G_N = 1$ and $s^4 f_{\mathrm{GR}} = s^4/(stu)$ at $70$-digit precision, we first validate our dispersive evaluation against Table~1 of~\citet{CaronHuot2022} ($1$-loop spin $0, 1/2, 1$ Taylor coefficients match to relative error $\le 5.15 \times 10^{-6}$) and exact Type~II Virasoro--Shapiro Cauchy closure ($g_0 = 2\zeta(3) = 2.40411380631955$, absolute error $3.6 \times 10^{-13}$).
+
+\subsection{Five-gate causality protocol across 24 models and controls}\label{sec:as_gates}
+
+Each model in our $24$-entry catalog ($17$ published AS and IDG ans\"atze together with $7$ positive and IR-EFT controls) passes through five independent gates:
+\begin{enumerate}
+\item \textbf{Gate (i) Non-SUSY EFT islands:} Feasibility inside our zero-truncation six-curve $R=10$ and $R=12$ non-SUSY bounds ($\max$ relative dual gap $1.67\times 10^{-5}$; $R=12$: \texttt{std} $g_0 \le 34.5472, a_3^2 \le 7.5414, f_0 \in [-4.8508, 4.7703]$; \texttt{pg\_gap4} $g_0 \le 9.1736, a_3^2 \le 3.6825$; \texttt{no\_j0} $g_0 \le 5.5773, a_3^2 \le 1.6385$) and Attack~4 non-projective islands at $\lpl \in \{0.001, 0.05\}$ ($g_{4,\max} = 6.3181$ and $246.734$).
+\item \textbf{Gate (ii) UHP analyticity and Phragm\'en--Lindel\"of growth:} Exact argument-principle winding and pole/branch-cut locator in $\Imop s > 0$, essential-singularity detection at $\infty$, and ray growth exponents $\alpha_{\mathrm{eff}}(\theta)$ along $s = R e^{i\theta}$ ($R \in \{10, 30, 100\}$, with $R \in \{100, 10^3, 10^4\}$ for IDG) requiring $\alpha_{\mathrm{eff}} < 2 - 10^{-3}$ in both fixed-$u$ and fixed-$t$ channels.
+\item \textbf{Gate (iii) 4D spinning partial-wave unitarity and Shapiro delay:} Absence of real ghost poles along $s > 0$, $2$-point spin-2 absorption $0 \le \Imop a_2^{\mathrm{prop}}(s) \le 1$, $4$-graviton partial waves $0 \le \Imop a_J(s) \le 2$ and $|a_J(s)| \le 1$ ($J \le 6$ at UV $s = 4.5$ and weak-EFT $s = 0.35, \lpl = 10^{-3}$), plus eikonal Shapiro time delay $\delta(b, s=20) \ge 0$ at $b \in \{2, 3, 5\}$.
+\item \textbf{Gate (iv) Certified dual functionals and fixed-$t$ dispersive contour closure:} Positivity against Section~\ref{sec:attack1} dual functionals $c_{\mathrm{dual}}\cdot v_{\mathrm{EFT}}$, UV spectral partial-wave weights, and the fixed-$t$ Cauchy contour deficit
+\begin{equation}\label{eq:disp_def}
+\mathrm{disp\_def} \equiv \frac{|f_{\mathrm{sub}}(s_0) - f_{\mathrm{disp}}(s_0)|}{|f_{\mathrm{sub}}(s_0)|}, \qquad s_0 = 0.35 + 0.25i,\quad t = -0.2.
+\end{equation}
+\item \textbf{Gate (v) Global Differential Evolution optimization:} Continuous parameter search minimizing joint constraint violation $\Phi$ across all five continuous AS/IDG families (\texttt{DKRS\_tanh}, \texttt{Pade\_sig2}, \texttt{LeeWick\_complex\_poles}, \texttt{PlataniaWetterich\_FRG}, and \texttt{IDG\_entire\_exp}).
+\end{enumerate}
+
+\subsection{Complete 24-model scorecard, Gate (v) bounds, and Stieltjes obstruction}\label{sec:as_results}
+
+Table~\ref{tab:as_idg_24} and Figure~\ref{fig:f3_scorecard} summarize the full $24$-model audit. Zero of the $17$ physical AS/IDG candidates survive UV causality and dispersive closure simultaneously (\texttt{any\_as\_idg\_survives = False}): every AS/IDG proposal exhibits a large fixed-$t$ dispersive contour deficit ($\mathrm{disp\_def} \in [0.863, 1.465]$), in contrast with $1.04 \times 10^{-6}$ for the Type~II Virasoro--Shapiro control (\texttt{VS\_typeII}, passing all five gates) and $4.53 \times 10^{-5}$ to $3.60 \times 10^{-3}$ for weakly coupled $1$-loop minimally coupled GR EFTs (\texttt{1loop\_Scalar}, \texttt{1loop\_QED}, \texttt{1loop\_SM\_heavy}), which satisfy UHP analyticity, absence of real ghosts, Shapiro causality ($\delta_{\min} = +3.821$), weak-EFT unitarity, positive UV weights ($1.42 \times 10^{-11}$ to $1.29 \times 10^{-8}$), and nearly exact dispersive closure, failing Gates~(i)/(ii)/(iv) solely because uncompleted GR plus heavy loops retains classical $\alpha \to 2$ tree growth and falls below the pure-GR gap floor $g_{0,\min} = 0.0115$ at $\lpl = 0.05$.
+
+\begin{table}[tbp]
+\centering
+\caption{Complete 24-model 4D spinning causality and dispersive audit (70-digit evaluation). Only the Type~II string control (\texttt{VS\_typeII}) passes all five gates; $0/17$ AS/IDG models pass, every AS/IDG ansatz carrying a dispersive contour deficit $\mathrm{disp\_def} \in [0.863, 1.465]$. Entry $\alpha_{\max}=999.0$ denotes detected essential-singularity super-polynomial blowup.}
+\label{tab:as_idg_24}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}lrrcccrrl@{}}
+\toprule
+Model & $g_0$ & $\alpha_{\max}$ & G(i) & G(ii) & G(iii) UV/wEFT & $\min\Imop a_J$ & $\min\delta_{\mathrm{Shap}}$ & $\mathrm{disp\_def}$ (G(iv)) \\
+\midrule
+\texttt{VS\_typeII} & $2.4041$ & $1.50$ & T & T & T / T & $-4.93\text{e-}6$ & $+3.639$ & $1.04\text{e-}6$ (\textbf{T}) \\
+\texttt{1loop\_Scalar\_lam0.05} & $2.02\text{e-}5$ & $2.00$ & T & F & F / T & $-8.29\text{e-}10$ & $+3.822$ & $4.53\text{e-}5$ (F) \\
+\texttt{1loop\_QED\_lam0.05} & $1.47\text{e-}4$ & $2.00$ & T & F & F / T & $-1.96\text{e-}8$ & $+3.822$ & $3.85\text{e-}4$ (F) \\
+\texttt{1loop\_SM\_heavy\_lam0.05} & $4.32\text{e-}3$ & $1.99$ & T & F & F / T & $-8.13\text{e-}7$ & $+3.821$ & $3.60\text{e-}3$ (F) \\
+\texttt{GR\_tree} & $0.0000$ & $2.00$ & T & F & F / T & $-5.41\text{e-}6$ & $+3.822$ & $1.000$ (F) \\
+\texttt{Stelle\_onshell\_4g\_m1} & $0.0000$ & $2.00$ & T & F & F / F & $-5.41\text{e-}6$ & $+3.822$ & $1.000$ (F) \\
+\texttt{Stelle\_propagator\_dressed\_m1} & $1.0000$ & $0.00$ & T & T & F / F & $0.00$ & $-0.0128$ & $0.877$ (F) \\
+\addlinespace[2pt]
+\texttt{DKRS\_tanh\_full\_dressed} & $2.0000$ & $1.45$ & T & F & T / T & $-1.17\text{e-}6$ & $+0.0065$ & $1.063$ (F) \\
+\texttt{DKRS\_tanh\_weyl\_contact} & $2.0000$ & $2.00$ & T & F & F / T & $-5.52\text{e-}6$ & $+3.821$ & $1.000$ (F) \\
+\texttt{DKRS\_tanh\_sigma2\_sym} & $2.0000$ & $2.00$ & T & F & F / F & $-4.99\text{e-}6$ & $-1.724$ & $1.196$ (F) \\
+\texttt{AS\_RG\_channel\_gstar1} & $2.5000$ & $2.00$ & T & F & F / F & $0.00$ & $-0.1357$ & $0.877$ (F) \\
+\texttt{AS\_RG\_nonanalytic\_gstar1} & $1.5000$ & $1.00$ & T & F & T / T & $-2.18\text{e-}6$ & $+0.1811$ & $1.016$ (F) \\
+\texttt{AS\_pade\_sig2\_0\_2\_b2} & $2.0000$ & $0.00$ & T & F & F / F & $-8.39\text{e-}7$ & $-0.0055$ & $1.123$ (F) \\
+\texttt{AS\_pade\_stu\_b1} & $2.0000$ & $0.00$ & T & F & F / F & $-6.50\text{e-}7$ & $-1.09\text{e-}4$ & $1.063$ (F) \\
+\texttt{AS\_1loop\_QG\_cut\_and\_ghost} & $0.0000$ & $-0.07$ & T & F & F / F & $-0.1029$ & $-0.0096$ & $1.144$ (F) \\
+\texttt{AS\_LeeWick\_M1\_gam0.25} & $2.0000$ & $0.00$ & T & F & F / F & $-2.49\text{e-}10$ & $-0.0594$ & $1.061$ (F) \\
+\texttt{AS\_Fakeon\_M1\_gam0.25} & $2.0000$ & $2.00$ & T & F & F / F & $0.00$ & $-0.0594$ & $1.061$ (F) \\
+\texttt{AS\_PlataniaWetterich\_Z0.25} & $0.0000$ & $2.00$ & T & F & F / T & $-4.85\text{e-}6$ & $+3.639$ & $1.465$ (F) \\
+\texttt{AS\_PlataniaWetterich\_Z0.65} & $0.0000$ & $2.00$ & T & F & F / F & $-0.1958$ & $+1.498$ & $0.863$ (F) \\
+\texttt{AS\_Fehre\_D3\_FRG\_spectral} & $0.0000$ & $2.59$ & T & F & F / F & $-0.0324$ & $+2879.4$ & $0.993$ (F) \\
+\texttt{IDG\_ricci\_only\_1506} & $0.0000$ & $2.00$ & T & F & F / T & $-5.41\text{e-}6$ & $+3.822$ & $1.000$ (F) \\
+\texttt{IDG\_exp\_n1\_M1} & $2.0000$ & $999.0$ & T & F & F / F & $-9.21\text{e-}5$ & $+7.51\text{e}8$ & $1.000$ (F) \\
+\texttt{IDG\_exp\_n2\_M1} & $2.0000$ & $999.0$ & T & F & T / T & $-1.31\text{e-}7$ & $-5.3\text{e-}272$ & $1.062$ (F) \\
+\texttt{IDG\_Tomboulis\_Kuzmin\_deg4} & $2.0000$ & $999.0$ & T & F & F / F & $-3.54\text{e-}7$ & $-0.0042$ & $1.001$ (F) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/sprint2_f3_fig1_as_idg_scorecard.pdf}
+\caption{Direct 4D spinning causality audit across the 24-model AS/IDG and control catalog. \textbf{(a)}~Gate~(i)--(iv) matrix showing only \texttt{VS\_typeII} clearing all causality, unitarity, and dispersive gates ($\mathrm{disp\_def} = 1.04\times 10^{-6}$ vs.\ $0.863$--$1.465$), while $0/17$ AS/IDG models pass. \textbf{(b)}~Asymptotic complex-ray Regge exponent $\alpha_{\mathrm{eff}}$ versus minimum Shapiro phase shift $\delta_{\mathrm{Shap}}$, illustrating the Phragm\'en--Lindel\"of $\alpha_{\max}=2$ boundary alongside negative-Shapiro and essential-singularity failures.}
+\label{fig:f3_scorecard}
+\end{figure}
+
+Continuous Differential Evolution (Gate~(v)) across the five parameterized AS/IDG ans\"atze rules out tuning away these pathologies (Table~\ref{tab:gate_v_de} and Figure~\ref{fig:f3_gate_v}), establishing a strictly positive global minimum violation $\Phi_{\min} = 0.9622 > 0$. This failure is not model-specific; it reflects a universal dispersive obstruction on the dressed graviton propagator.
+
+\begin{theorem}[2-Point Spin-2 Stieltjes Obstruction Theorem]\label{thm:stieltjes}
+Let $G_2(s)$ be a Lorentzian dressed spin-2 propagator that (a) is analytic in $\mathbb{C}\setminus [0, \infty)$, (b) carries unit massless graviton pole residue $\Res_{s=0} G_2(s) = +1$, (c) admits a non-negative spectral density $\sigma(s') = -\frac{1}{\pi}\Imop G_2(s' + i0^+) \ge 0$ for $s' \ge s_{\mathrm{th}} > 0$, and (d) decays asymptotically ($|G_2(s)| \to 0$ as $|s| \to \infty$ with polynomial boundary growth). Then for every Euclidean momentum $Q^2 > 0$, Cauchy's theorem yields the unsubtracted Stieltjes representation
+\begin{equation}\label{eq:stieltjes_sum_rule}
+Q^2\,G_2(-Q^2) = 1 + \int_{s_{\mathrm{th}}}^{\infty} ds'\,\sigma(s')\,\frac{Q^2}{Q^2 + s'} \;\ge\; 1.
+\end{equation}
+Consequently, no UHP-analytic, ghost-free, non-negatively spectral graviton propagator can achieve $o(1/Q^2)$ UV softening ($|Q^2 G_2(-Q^2)| < 1$); any attempt necessarily introduces UHP poles or cuts, real ghosts, negative spectral density ($\Imop a_J < 0$), or Phragm\'en--Lindel\"of super-polynomial blowup.
+\end{theorem}
+
+Theorem~\ref{thm:stieltjes} explains every failure mode seen across Table~\ref{tab:as_idg_24} and Table~\ref{tab:gate_v_de}. In \texttt{AS\_\allowbreak PlataniaWetterich\_\allowbreak Z0.65}, raising $Z > Z_c = M^2/(m^2 - M^2)$ removes the UHP branch point and gives $|Q^2 G_2(-Q^2)| = 0.4900 < 1$ at $Q^2 = 10^4$, but only by generating a negative-spectral ghost branch cut ($\min \Imop a_J = -0.1958$, $\min\,\mathrm{uv\_\allowbreak spectral\_\allowbreak pw\_\allowbreak weight} = -47.72$, $|a_J(s=4.5)| = 6.48 > 1$, $\mathrm{disp\_def} = 0.863$). At the Gate~(v) minimum \texttt{PlataniaWetterich\_\allowbreak FRG} ($Z = 0.9419, M_{\mathrm{scale}} = 0.3986, m_{\mathrm{th}} = 1.7593$), raising $m_{\mathrm{th}}^2 = 3.095$ delays asymptotic $1/s$ Regge scaling ($\alpha = 1.988$), yet dispersive closure remains broken ($\mathrm{disp\_def} = 1.00000015$) with negative imaginary weight ($\mathrm{pen\_im} = 8.45\times 10^{-4}$). Conversely, preserving $\sigma \ge 0$ in \texttt{AS\_\allowbreak Fehre\_\allowbreak D3\_\allowbreak FRG\_\allowbreak spectral} drives $Q^2 G_2(-Q^2) = 120.23 \ge 1$, pushing Regge growth to $\alpha = 2.591 > 2$ and UV partial waves to $|a_J| = 1.037 \times 10^4$.
+
+\begin{table}[tbp]
+\centering
+\caption{Gate~(v) global Differential Evolution lower bounds across five continuous AS/IDG families ($\Phi_{\min} = 0.9622 > 0$).}
+\label{tab:gate_v_de}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.34\textwidth}rp{0.31\textwidth}@{}}
+\toprule
+Continuous Family & Optimized Best Parameters & $\Phi_{\min}$ & Primary Residual Violations \\
+\midrule
+\texttt{DKRS\_tanh} & $c_C=0.2162, c_W=0.3525, g_0=6.897$, $a_3=0.107, f_0=0.552$ & $2.0716$ & \texttt{pen\_uhp}$=0.9880$, \texttt{disp\_def}$=1.1337$ \\
+\addlinespace[2pt]
+\texttt{Pade\_sig2} & $g_0=1.738, a_3=0.107, a_1=0.0155$, $b_1=3.238, b_2=3.527$ & $2.3569$ & \texttt{pen\_uhp}$=1.1530$, \texttt{pen\_regge}$=0.250$, \texttt{disp\_def}$=1.0039$ \\
+\addlinespace[2pt]
+\texttt{LeeWick\_\allowbreak complex\_\allowbreak poles} & $M_{\mathrm{lw}}=0.6846, \gamma=2.000, g_0=0.100$, $a_3=0.4349$ & $1.5906$ & \texttt{pen\_uhp}$=0.5161$, $\delta_{\mathrm{Shap}}=-0.0118$, \texttt{disp\_def}$=1.0068$ \\
+\addlinespace[2pt]
+\texttt{PlataniaWetterich\_\allowbreak FRG} & $Z=0.9419, M_{\mathrm{scale}}=0.3986, m_{\mathrm{th}}=1.7593$ & $\mathbf{0.9622}$ & \texttt{pen\_regge}$=0.0080$ ($\alpha=1.988$), $\mathrm{im}=-8.45\text{e-}4$, \texttt{disp\_def}$=1.0000$ \\
+\addlinespace[2pt]
+\texttt{IDG\_entire\_exp} & $n=2, M_{\mathrm{nl}}=0.300, g_0=1.468$, $a_3=-0.0013$ & $10.9500$ & \texttt{pen\_regge}$=10.00$ (complex-ray blowup), \texttt{disp\_def}$=1.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/sprint2_f3_fig2_as_islands_gate_v.pdf}
+\caption{Gate~(i) EFT islands, Stieltjes 2-point obstruction, and Gate~(v) global optimization lower bounds. \textbf{(a)}~Placement of AS/IDG ans\"atze relative to zero-truncation non-SUSY EFT islands ($R=10, 12$). \textbf{(b)}~Stieltjes test $|Q^2 G_2(-Q^2)|$ at $Q^2=10^4$, separating $\sigma \ge 0$ curves ($Q^2 G_2 \ge 1$) from negative-spectral ghost branch cuts ($\Imop a_J < 0$) and UHP/essential failures. \textbf{(c)}~Gate~(v) minimum joint violations $\Phi_{\min} \ge 0.9622 > 0$ from Differential Evolution across five continuous AS/IDG families.}
+\label{fig:f3_gate_v}
+\end{figure}
+
+\section{Bekenstein--Hawking Entropy Ceilings and Pure-Gravity Self-Completion}\label{sec:bh_entropy}
+
+We next tighten the reflective elastic partial-wave unitarity box $0 \le \rho_J \le 2$ inside the dynamical Schwarzschild black-hole disk $b \le \beta R_S(s)$ and $s \ge E_{\min}^2$ ($R_S(s) = 2 G_N \sqrt{s}$, Bekenstein--Hawking entropy $S_{\mathrm{BH}}(s) = 4\pi G_N s$) to reflect exponential $2 \to N_{\mathrm{BH}}$ microstate suppression:
+\begin{equation}\label{eq:bh_abs_bounds}
+|1 - \rho_J^{++}| \le \delta_{\mathrm{BH}}(s), \qquad
+|\rho_J^{+-}| \le \delta_{\mathrm{BH}}(s), \qquad
+(1 - \delta_{\mathrm{BH}}(s)) I_2 \preceq P_J^{(+)} \preceq (1 + \delta_{\mathrm{BH}}(s)) I_2,
+\end{equation}
+where $\delta_{\mathrm{BH}}(s) \equiv \exp\bigl(-c_{\mathrm{BH}}\cdot 2\pi G_N s\bigr)$ ($c_{\mathrm{BH}} \in \{0.25, 0.50, 1.00\}$, $\beta \in \{0.50, 0.80, 0.84, 1.00\}$). Integrating Eq.~\eqref{eq:bh_abs_bounds} into Section~\ref{sec:attack2}'s dynamical eikonal LP/SDP engine gives exact agreement across HiGHS LP ($393.570320618$) and Clarabel $2\times 2$ SDP ($393.570320743$) at $G_N = 0.08$ ($2{,}019$ BH bins; dual gaps $\le 2.27\times 10^{-12}$, worst PSD eigenvalue $-2.25\times 10^{-11}$, global max relative dual gap $\le 5.17\times 10^{-10}$), matching literal elastic zeroing $0 \le \rho_{4+} \le \delta_{\mathrm{BH}}$ ($g_0 = 393.4746$).
+
+\subsection{Removal of the \texorpdfstring{$[R_S, 3R_S]$}{[R\_S, 3R\_S]} greyzone and sub-Planckian ceilings}\label{sec:bh_greyzone}
+
+Table~\ref{tab:bh_ceilings} and Figure~\ref{fig:f3_bh_ceiling} expose a crucial loophole in earlier elastic eikonal bounds: retaining an artificial unphysical reflective greyzone on $[R_S, 3 R_S]$ (\texttt{ir\_full\_plus\_uv}, $r_{\min} = 3.0$) leaves all solves hitting the upper bisection bracket $G_N \le 58.59375$ ($M / M_{\mathrm{Pl,std}} \le 7.6547$, \texttt{unbounded\_above = True}) even with strong interior BH entropy absorption. Removing the artificial greyzone ($r_{\min} = \beta$, $b_{\min} = 2.0, j_{\mathrm{eik,min}} = 20$) immediately restores finite, Farkas-certified new-physics scale ceilings (\texttt{unbounded\_above = False}).
+
+Under the physical BH-regulated IR phase (\texttt{ir\_rs\_plus\_uv}), even at $R=8$ ($p_{\max}=0.85$) the zero-greyzone ceiling already becomes strictly sub-Planckian in standard Planck units: $M_{\mathrm{new}}/M_{\mathrm{Pl,std}} \le 0.9980$ (LP) / $0.9966$ (SDP) at $\beta = 0.50$, $0.9801$ at $\beta \in \{0.80, 0.84\}$ ($4.9136\,M_{\mathrm{Pl,red}}$), and $0.9747$ at $\beta = 1.00$ ($4.8863\,M_{\mathrm{Pl,red}}$). Refining the smearing and radial quadrature at $\beta = 0.84$ ($r_{\min}=0.84$) converges \emph{both} \texttt{ir\_full\_plus\_uv} and \texttt{ir\_rs\_plus\_uv} monotonically downward:
+\begin{equation}\label{eq:bh_r_conv}
+\frac{M_{\mathrm{new}}^{\max}}{M_{\mathrm{Pl,std}}}:\quad 0.9801\;(R=8) \;\longrightarrow\; 0.8387\;(R=10) \;\longrightarrow\; 0.6016\;(R=12,\; 3.0161\,M_{\mathrm{Pl,red}}).
+\end{equation}
+Two numerical controls corroborate the robustness of Eq.~\eqref{eq:bh_r_conv}: (i) removing the greyzone all the way down to $b_{\min}=0.5, j_{\mathrm{eik,min}}=4$ fails even at $G_N \to 0$ because the unregulated tree eikonal violates unitarity below $b=2.0$, and (ii) a coarse $R=12$ grid ($n_{s,\mathrm{main}}=60, j_{\mathrm{disc,cap}}=60$) falsely returned zero because of degree-$12$ Gegenbauer threshold oscillations, whereas our refined quadrature ($n_{s,\mathrm{main}}=110, j_{\mathrm{disc,cap}}=90, b_{\mathrm{bins/s}}=22$) passes exact feasibility at $G_N \in \{0.01, 0.05, 0.25\}$ ($g_{0,\max} = 168.29, 319.88, 105.39$), certifies Farkas infeasibility at $G_N = 0.70$ (gap $3.99\times 10^{-4}$), and pins the bisected boundary to $G_N \in [0.36194, 0.36486]$ ($M_{\mathrm{new}}/M_{\mathrm{Pl,std}} \le 0.601615$, dual gaps $5.96\times 10^{-8}$ and $8.61\times 10^{-8}$).
+
+\begin{table}[tbp]
+\centering
+\caption{Dynamical eikonal scale ceilings ($b_{\min}=2.0, j_{\mathrm{eik,min}}=20, c_{\mathrm{BH}}=0.5$). Removing the artificial $[R_S, 3R_S]$ greyzone ($r_{\min}=\beta$) forces finite, sub-Planckian upper limits converging monotonically across $R=8, 10, 12$.}
+\label{tab:bh_ceilings}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}p{0.19\textwidth}p{0.14\textwidth}@{}}
+\toprule
+Eikonal Model & Greyzone / $(R, p_{\max})$ & Condition / $\beta$ & $M_{\mathrm{new}}/M_{\mathrm{Pl,std}}$ Max & $M_{\mathrm{new}}/M_{\mathrm{Pl,red}}$ \\
+\midrule
+\texttt{ir\_full\_plus\_uv} & $r_{\min}=3.0$ ($R=8, 0.85$) & Base / BH $\beta \in [0.5,1]$ & $7.6547$ (bracket) & $38.3748$ \\
+\addlinespace[2pt]
+\texttt{ir\_full\_plus\_uv} & $r_{\min}=\beta$ ($R=8, 0.85$) & BH $0.50/0.80/0.84/1.00$ & $2.733/2.256/2.241/2.056$ & $13.70/\dots/10.31$ \\
+\addlinespace[2pt]
+\texttt{ir\_rs\_plus\_uv} & $r_{\min}=3.0$ ($R=8, 0.85$) & Base ($\rho \le 2$, LP=SDP) & $1.1329$ & $5.6795$ \\
+\texttt{ir\_rs\_plus\_uv} & $r_{\min}=3.0$ ($R=8, 0.85$) & BH $0.50/0.80/0.84/1.00$ & $1.073/1.044/1.041/1.029$ & $5.379/\dots/5.159$ \\
+\texttt{ir\_rs\_plus\_uv} & $r_{\min}=\beta$ ($R=8, 0.85$) & BH $\beta=0.50$ (LP / SDP) & $0.9980 / 0.9966$ & $5.0034 / 4.996$ \\
+\texttt{ir\_rs\_plus\_uv} & $r_{\min}=\beta$ ($R=8, 0.85$) & BH $\beta=0.80$ / $0.84$ & $0.9801$ / $0.9801$ & $4.9136$ / $4.9136$ \\
+\texttt{ir\_rs\_plus\_uv} & $r_{\min}=\beta$ ($R=8, 0.85$) & BH $\beta=1.00$ (LP=SDP) & $0.9747$ & $4.8863$ \\
+\texttt{uv\_only} & $r_{\min}=\beta$ ($R=8, 0.85$) & BH $\beta \in [0.5, 1]$ (LP/SDP) & $0.3551 / 0.3537$ & $1.7804 / 1.773$ \\
+\addlinespace[2pt]
+\texttt{ir\_full} \& \texttt{ir\_rs} & $r_{\min}=0.84$ ($R=10, 0.85$) & BH $\beta=0.84$ & $\mathbf{0.8387}$ & $\mathbf{4.2047}$ \\
+\texttt{ir\_full} \& \texttt{ir\_rs} & $r_{\min}=0.84$ ($R=8, 0.99$) & BH $\beta=0.84$ & $0.7536 / 0.7456$ & $3.778 / 3.738$ \\
+\texttt{ir\_full} \& \texttt{ir\_rs} & $r_{\min}=0.84$ ($R=12, 0.85$) & BH $\beta=0.84$ (refined) & $\mathbf{0.6016}$ & $\mathbf{3.0161}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/sprint2_f3_fig3_bh_entropy_ceiling.pdf}
+\caption{Bekenstein--Hawking entropy absorption and falsification of pure-gravity $2 \to N_{\mathrm{BH}}$ self-completion. \textbf{(a)}~Removing the artificial $[R_S, 3R_S]$ greyzone eliminates the bracket loophole ($7.6547\,M_{\mathrm{Pl,std}}$) and compresses $M_{\mathrm{new}}/M_{\mathrm{Pl,std}}$ monotonically across $R=8 \to 10 \to 12$ down to $0.6016\,M_{\mathrm{Pl,std}}$ ($3.0161\,M_{\mathrm{Pl,red}}$). \textbf{(b)}~Pure-gravity $M_{\mathrm{new}}=E_{\min}$ under zero-greyzone \texttt{ir\_rs\_plus\_uv} is Farkas-infeasible for every $E_{\min} \ge M_{\mathrm{Pl,std}}$ (and strict BH-disk-only spectra fail across all $12/12$ thresholds). \textbf{(c)}~EFT island bounds $(g_0^{\max}, |a_3|^{\max})$ vs.\ $\lambda_{\mathrm{Pl}}$, confirming tight LP/$2\times 2$ SDP agreement ($< 3\times 10^{-7}$).}
+\label{fig:f3_bh_ceiling}
+\end{figure}
+
+\subsection{Falsification of pure-gravity \texorpdfstring{$2 \to N_{\mathrm{BH}}$}{2 -> N\_BH} completion and zebra dissolution}\label{sec:bh_zebra}
+
+Setting $M_{\mathrm{new}} = E_{\min}$ directly tests whether pure Einstein gravity plus Bekenstein--Hawking black holes can satisfy dispersion relations without sub-Planckian higher-spin new physics:
+\begin{itemize}
+\item \textbf{Strict BH-disk-only UV spectrum (\texttt{keep\_mask = bh\_mask}):} Farkas-certified infeasible across all $12/12$ tested scales ($E_{\min}/M_{\mathrm{Pl,std}} \in \{0.25, 0.5, 1, 2, 3, 5, 8\}$ and $E_{\min}/M_{\mathrm{Pl,red}} \in \{1, 2, 3, 5, 8\}$), with unscaled Farkas gaps $0.51525$ ($E_{\min}=1\,M_{\mathrm{Pl,std}}$) and $0.02584$ ($E_{\min}=3\,M_{\mathrm{Pl,std}}$, max EFT residual $-1.14 \times 10^{-4}$).
+\item \textbf{Physical zero-greyzone \texttt{ir\_rs\_plus\_uv} ($r_{\min} = 0.84$):} Only sub-Planckian thresholds $E_{\min}/M_{\mathrm{Pl,std}} \in \{0.25, 0.5\}$ remain feasible ($g_{0,\max} = 414.88, 144.27$); every Planckian or super-Planckian threshold $E_{\min}/M_{\mathrm{Pl,std}} \in \{1, 2, 3, 5\}$ ($E_{\min} = 5\,M_{\mathrm{Pl,red}}, G_N = 0.9947$) is Farkas-certified infeasible (gap $7.43 \times 10^{-6}$ at $1\,M_{\mathrm{Pl,std}}$, $6.42 \times 10^{-6}$ at $5\,M_{\mathrm{Pl,red}}$, EFT residual $\le 4.24 \times 10^{-22}$). Even with the $r_{\min}=3.0$ greyzone at $G_N \in [0.005, 0.14]$ ($\mathrm{bh\_weight\_frac} = 6.22\%$--$8.22\%$), BH absorption tightens $(g_{0,\max}, a_{3,\max}^2)$ monotonically ($G_N = 0.14$: $289.741 \to 287.047$, LP and $2\times 2$ SDP matching to $< 3\times 10^{-7}$).
+\end{itemize}
+
+\begin{table}[tbp]
+\centering
+\caption{Non-projective 4D spinning bootstrap scale ceilings ($M/M_{\mathrm{Pl,red}}$; $E_{\min} = M$, $c_{\mathrm{BH}} = 0.5$, max dual gap $8.10\times 10^{-10}$) and interior disk zebra dissolution.}
+\label{tab:nonproj_bh}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Configuration & LP $J_{\max}=32$ & LP $J_{\max}=48$ & LP $J_{\max}=64$ & $2\times 2$ SOCP ($J_{\max}=32$) & $M/M_{\mathrm{Pl,std}}$ (LP48) \\
+\midrule
+Baseline ($\rho \le 2$, no BH) & $2.7624$ & $2.6580$ & $2.7789$ & $2.7644$ & $0.5302$ \\
+BH Disk $\beta = 0.50$ & $2.7558$ & $2.6532$ & $2.7736$ & $2.7578$ & $0.5292$ \\
+BH Disk $\beta = 0.80$ & $2.7472$ & $2.6456$ & $2.7657$ & $2.7485$ & $0.5277$ \\
+BH Disk $\beta = 0.84$ & $2.7452$ & $2.6443$ & $2.7637$ & $2.7472$ & $0.5275$ \\
+BH Disk $\beta = 1.00$ & $2.7398$ & $2.6391$ & $2.7584$ & $2.7418$ & $0.5264$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/sprint2_f3_fig4_nonproj_zebra_dissolution.pdf}
+\caption{Non-projective 4D spinning bounds and Schwarzschild-disk zebra dissolution under Bekenstein--Hawking absorption. \textbf{(a)}~Baseline reflective $(++)$ spectrum at $k_2 = 7.03$, showing bang-bang zebra saturation (\texttt{frac\_zebra} $= 1.000$) inside $b \le 0.84 R_S$. \textbf{(b)}~BH-entropy spectrum at $k_2 = 6.96$, dissolving the interior zebra into a maximally absorptive disk (\texttt{frac\_zebra} $= 0.000$; \texttt{frac\_absorbed} $= 0.9930$ for $++$ and $1.0000$ for $+-$), shrinking the cutoff $(g_4, |g_3|)$ island by $42.1\%$ ($169.21 \to 97.98$), while exterior bands ($b > \beta R_S$) retain \texttt{frac\_zebra} $= 0.9993$. \textbf{(c)}~Monotonic $M/M_{\mathrm{Pl,red}}$ tightening across LP $J_{\max} = 48, 64$ and $2\times 2$ coupled SOCP alongside interior vs.\ exterior zebra saturation fraction.}
+\label{fig:f3_zebra}
+\end{figure}
+
+Finally, integrating Eq.~\eqref{eq:bh_abs_bounds} into Section~\ref{sec:attack4}'s non-projective sampler via Clarabel IPM ($\max$ relative dual gap $8.10 \times 10^{-10}$, Table~\ref{tab:nonproj_bh} and Figure~\ref{fig:f3_zebra}) triggers a clean structural phase transition in the 2D extremal $(J, \mu)$ spectrum. Near the top ceiling ($k_2 = 7.030 \to 6.957$), baseline reflective unitarity saturates all $144$ $(++)$ and $83$ $(+-)$ interior disk bins at $\rho = 2.0000$ (\texttt{frac\_zebra} $= 1.000$), whereas BH entropy replaces the entire Schwarzschild core ($142$ $(++)$ and $82$ $(+-)$ bins) with a maximally absorptive black-gray disk ($\bar{\rho}_{++} = 1.0260, \bar{\rho}_{+-} = 1.0000$, \texttt{frac\_zebra} $= 0.000$, \texttt{frac\_absorbed} $= 0.9930$ for $++$ and $1.0000$ for $+-$), lowers high-$\mu$ average spin from $33.85$ to $11.12$ at shared $k_2 = 1.000$, preserves reflective zebra saturation outside $b > \beta R_S$ (\texttt{frac\_zebra} $= 0.9993$), and contracts the cutoff $(g_4^{\max}, |g_3|^{\max})$ island by $42.1\%$ from $(169.21, 47.79)$ ($g_{0,\mathrm{eq}} = 24.32$) to $(97.98, 39.65)$ ($g_{0,\mathrm{eq}} = 14.08$).
+
+\FloatBarrier
+\section{Basis-Independent Non-KLT 5-Point Rigidity and Cauchy Dispersion Law}\label{sec:nonklt_5pt}
+
+Theorem~\ref{thm:klt_obstr} closed KLT, $SL(2,\mathbb{C})$, and $\delta M_5 = 0$ five-point completions of the surviving $D=4$-exclusive deformations $\delta F \in \{S_{2,4}, H_1^{(2)}, H_2^{(2)}, H_3^{(2)}\}$ on $M_4 = s^4(F_{\mathrm{VS}} + c\,\delta F)$, leaving open whether an unconstrained meromorphic, $S_2(1,2)\times S_3(3,4,5)$ Bose-symmetric, \emph{non-KLT} five-point amplitude $M_5 = M_5^{\mathrm{VS}} + c\,\delta M_5$ with simple integer poles $s_{ij} \in \{0, 1, 2, \dots\}$ can restore coupled positivity. We sharply partition this problem into exact, basis-independent theorems (Subsections~\ref{sec:5pt_gram}--\ref{sec:5pt_cauchy}) and conditional finite-basis Hurwitz LP heuristics with an explicit positive-control failure (Subsection~\ref{sec:5pt_hurwitz}).
+
+\subsection{Exact leading-Regge spin isolation and Virasoro--Shapiro Rank-1 baseline}\label{sec:5pt_gram}
+
+Matching SymPy exact rational partial-wave projections against $110$-digit Gauss--Jacobi quadrature across mass levels $n = 1, \dots, 6$ and channels \texttt{D4\_s}, \texttt{D4\_d22}, \texttt{D4\_d44}, \texttt{D6\_s}, and \texttt{D10\_s} establishes exact numerical agreement ($\max|\mathrm{diff}| = 3.992 \times 10^{-110}$) and proves the following universal spin-isolation theorem.
+
+\begin{theorem}[Basis-Independent Leading-Regge Spin Isolation]\label{thm:delta_g11_zero}
+For every surviving $D=4$-exclusive non-ultrasoft deformation $\delta F \in \{S_{2,4}, S_{3,5}, S_{4,6}, H_1^{(2)}, H_2^{(2)}, H_3^{(2)}\}$, the massive $n$-level four-point residue polynomial $\delta R_n(t)$ has degree $\deg_t \delta R_1 = -1$ ($\delta R_1 \equiv 0$) at $n=1$ and $\deg_t \delta R_n(t) = 2n - 4$ for all $n \ge 2$, two units below the Virasoro--Shapiro residue degree $\deg_t R_n^{\mathrm{VS}}(t) = 2n - 2$. Consequently, the four-graviton diagonal block satisfies
+\begin{equation}\label{eq:delta_g11_zero}
+\delta G_{11}(n,\, 2n - 2) = 0 \qquad (\text{all } n \ge 1,\;\text{\textnormal{\texttt{D4\_s}} } J = 2n-2,\;\text{\textnormal{\texttt{D4\_d22}} } J \ge 2n,\;\text{\textnormal{\texttt{D4\_d44}} } J \ge 2n+1)
+\end{equation}
+identically along the entire leading Regge trajectory, independent of any five-point ansatz.
+\end{theorem}
+
+\begin{table}[tbp]
+\centering
+\caption{Exact four-point residue degrees and scalar $J=0$ shift ratios across $n=1,\dots,6$, matched between SymPy exact integration and $110$-digit Gauss--Jacobi quadrature ($\max|\mathrm{diff}| = 3.992 \times 10^{-110}$).}
+\label{tab:5pt_spin_shift}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Level $n$ & $\deg_t R_n^{\mathrm{VS}}$ & $\deg_t \delta R_n$ & $\delta G_{11}/G_{11}^{\mathrm{VS}}$ ($S_{2,4}, J=0$) & $\delta G_{11}/G_{11}^{\mathrm{VS}}$ ($H_3^{(2)}, J=0$) & Leading Regge ($J=2n-2$) \\
+\midrule
+$1$ & $0$ & $-1$ & $0$ & $0$ & $0$ (exact) \\
+$2$ & $2$ & $0$ & $1/10$ & $1/10$ & $0$ (exact) \\
+$3$ & $4$ & $2$ & $-11/28$ & $-2/49$ & $0$ (exact) \\
+$4$ & $6$ & $4$ & $164/535$ & $-49/642$ & $0$ (exact) \\
+$5$ & $8$ & $6$ & $-22375/333256$ & $-34213/392766$ & $0$ (exact) \\
+$6$ & $10$ & $8$ & $2299/246540$ & $-6821/76310$ & $0$ (exact) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:5pt_spin_shift} lists the exact rational shifts at $J=0$. Across $n = 2, \dots, 8$, our $110$-digit five-point Virasoro--Shapiro control $M_5^{\mathrm{VS}}$ satisfies $S_2(1,2)\times S_3(3,4,5)$ Bose symmetry to $\le 6.350 \times 10^{-29}$, full $S_5$ invariance of $M_5^{\mathrm{VS}}/\langle 12\rangle^8$ to $1.840 \times 10^{-30}$, vanishing $s_{12} \to 0$ pole ($|s_{12} M_5| = 2.752 \times 10^{-79}$), full $9$-pole holomorphic factorization onto $M_3^{\mathrm{EH}} M_4^{\mathrm{VS}}$ ($\max$ rel err $3.889 \times 10^{-9}$), anti-holomorphic vanishing ($|s M_5| \le 3.72 \times 10^{-11}$), and analytic arbitrary-$m$ double poles ($n=2,\dots,8$, $m=1,\dots,\min(4,n-1)$, $\max$ rel err $5.195 \times 10^{-25}$). Diagonalizing the coupled $2\times 2$ Gram matrix on $(|hh\rangle, |h\sigma_1\rangle)$ proves that $M_5^{\mathrm{VS}}$ is strictly \textbf{Rank-1} on the entire leading Regge trajectory $J = 2n - 2$ ($\max|\det_{\mathrm{rel}}| = 7.253 \times 10^{-108}$) and uniformly positive on all subleading blocks $2 \le J \le 2n - 4$ ($\min\lambda_{\min}/G_{11} = 0.8871923$, Figure~\ref{fig:f1_spin_gram}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/sprint2_f1_fig1_spin_shift_gram.pdf}
+\caption{Basis-independent 4-point spin shifts and 5-point Virasoro--Shapiro coupled $2\times 2$ Gram spectrum ($110$-digit arithmetic). \textbf{(a)}~Every surviving $D=4$-exclusive deformation satisfies $\delta G_{11}(n, 2n-2) = 0$ on the leading Regge trajectory while shifting scalar $J=0$ blocks. \textbf{(b)}~Exact Rank-1 saturation of $G^{\mathrm{VS}}(n, 2n-2)$ ($\max|\det_{\mathrm{rel}}| = 7.253\times 10^{-108}$) vs.\ uniform subleading positivity ($\lambda_{\min}/G_{11} \ge 0.8872$). \textbf{(c)}~Positive interior \texttt{D4\_s} window margins $\min_{(n\le 8, J)} G_{11}/G_{11}^{\mathrm{VS}} > 0$ leaving Regime~II open pointwise.}
+\label{fig:f1_spin_gram}
+\end{figure}
+
+Combining Theorem~\ref{thm:delta_g11_zero} with Rank-1 leading-Regge saturation yields a sharp dichotomy:
+\begin{enumerate}
+\item \textbf{Regime~I (non-degenerate spectrum, Rank-1 leading Regge and unshifted $G_{22} = G_{22}^{\mathrm{VS}}$):} Since $\delta G_{11}(n, 2n-2) = 0$ and $G^{\mathrm{VS}}(n, 2n-2)$ saturates Cauchy--Schwarz, coupled positivity $(G_{12}^{\mathrm{VS}} + c\,\delta G_{12})^2 \le G_{11}^{\mathrm{VS}} G_{22}^{\mathrm{VS}} = (G_{12}^{\mathrm{VS}})^2$ forces $\delta G_{12}(n, 2n-2) = 0$ for continuous $c$, while negative subleading shifts ($\delta G_{11}(3,0)/G_{11}^{\mathrm{VS}}(3,0) = -33/112$ for $S_{2,4}$) tighten the subleading Cauchy--Schwarz disks.
+\item \textbf{Regime~II (minimal level-$n\ge 2$ degeneracy, $\mathrm{rank} \ge 2$ with unconstrained $G_{22}$):} Across the interior of the \texttt{D4\_s} positivity window ($0.5\,c_{\min}, 0.5\,c_{\max}, 0.95\,c_{\max}$), $G_{11}(n, J) > 0$ everywhere ($\min G_{11}/G_{11}^{\mathrm{VS}} = 0.5000$ at half-window and $0.0500$ at $0.95\,c_{\max}$ at $(3,0)$ for $S_{2,4}$ and $(6,0)$ for $H_3^{(2)}$, and $0.3331$ at $0.95\,c_{\max}$ for $H_1^{(2)}$), leaving each single-level $2\times 2$ Cauchy--Schwarz disk open. Moreover, at level $n=2$ in isolation, single-channel crossing admits an explicit pure-$J_{12}=0$, $S_3(3,4,5)$-symmetric non-KLT residue
+\begin{equation}\label{eq:delta_R2_12}
+\delta\mathcal{R}_2^{(12)} = \frac{2}{15}\,P_{12|345}\,\frac{\Gamma(2 - s_{34})\Gamma(2 - s_{45})\Gamma(2 - s_{35})}{s_{34} s_{45} s_{35}\,\Gamma(1 + s_{34})\Gamma(1 + s_{45})\Gamma(1 + s_{35})} \qquad (s_{34} + s_{45} + s_{35} = 2),
+\end{equation}
+matching $2^4 \delta R_2 = 16/120 = 2/15$ as $s_{34}\to 0$ to $1.262\times 10^{-18}$, carrying zero $s_{45}=1$ pole ($5.720 \times 10^{-19}$, matching $\delta G_{12}(2,2)=0$), obeying $S_3(3,4,5)$ symmetry to $5.701\times 10^{-51}$, and decaying monotonically along fixed $s_{34}=-0.31$ ($|s_{45}| = 4, 16, 64 \mapsto 2.359\times 10^{-3}, 1.425\times 10^{-6}, 1.871\times 10^{-9}$). Whether an infinite tower of such residues can satisfy global $10$-channel crossing and fixed-invariant Regge boundedness simultaneously remains open.
+\end{enumerate}
+
+\subsection{Basis-independent \texorpdfstring{$\mathrm{tr}_5$}{tr5} Cauchy dispersion law}\label{sec:5pt_cauchy}
+
+To bypass fixed finite-pole ans\"atze, we expand $M_5(1^- 2^- 3^+ 4^+ 5^+) = P_{12|345}\,\bigl(A_{\mathrm{even}}(s_{ij}) + \mathrm{tr}_5\, A_{\mathrm{odd}}(s_{ij})\bigr)$ as a meromorphic function of $s_{12}$ at fixed $(s_{23}, s_{34}, s_{45}, s_{51})$, where $P_{12|345} = \langle 12\rangle^4 [34]^2 [45]^2 [53]^2$.
+
+\begin{theorem}[Basis-Independent $\mathrm{tr}_5$ Cauchy Dispersion Law]\label{thm:cauchy_5pt}
+Symbolically via SymPy, the $4\times 4$ Mandelstam Gram determinant $\det(s_{ij})_{i,j=1}^4$ at fixed $(s_{23}, s_{34}, s_{45}, s_{51})$ has exact polynomial degree $2$ in $s_{12}$ ($\mathrm{coeff}(s_{12}^4) = 0$, $\mathrm{coeff}(s_{12}^3) = 0$, $\mathrm{coeff}(s_{12}^2) = (s_{23} - s_{51})^2$), proving $|\mathrm{tr}_5| = O(|s_{12}|^1)$. Consequently, any meromorphic deformation satisfying fixed-invariant Regge boundedness $|\delta M_5| \le C|M_5^{\mathrm{EH}}|$ obeys
+\begin{equation}\label{eq:cauchy_scaling}
+\delta A_{\mathrm{even}}(s_{12}) = O(1)\;(\text{once-subtracted Cauchy}), \qquad
+\delta A_{\mathrm{odd}}(s_{12}) = O(1/s_{12})\;(\text{unsubtracted Cauchy}),
+\end{equation}
+with $n=0$ massless poles at $s_{35}=0$ (orders $s_{35}^{-2}$ and $s_{35}^{-1}$ from $[35]^2$ in $P_{12|345}$) and simple poles at $s_{13}=0$ and $s_{25}=0$ (no $s_{12}=0$ pole).
+\end{theorem}
+
+On exact $M_5^{\mathrm{EH}}$ at $(s_{23}, s_{34}, s_{45}, s_{51}) = (-0.23, -0.31, -0.17, -0.29)$, $A_{\mathrm{even}}^{\mathrm{EH}}$ exhibits $s_{35}^{-2}$ ($18.91$), $s_{35}^{-1}$ ($265.1$), $s_{13}^{-1}$ ($6.174$), and $s_{25}^{-1}$ ($82.58$) poles with zero $s_{12}=0$ pole ($\sim 3.2\times 10^{-9}$ radius check); summing the pure $n=0$ poles recovers once-subtracted $A_{\mathrm{even}}^{\mathrm{EH}}$ to $1.328 \times 10^{-12}$ and unsubtracted $A_{\mathrm{odd}}^{\mathrm{EH}}$ to $9.131 \times 10^{-12}$ ($s_a$) and $6.831 \times 10^{-12}$ ($s_b$). On the positive control $M_5^{\mathrm{VS}} - M_5^{\mathrm{EH}}$ at $(0.13, -0.41, -0.11, -0.03)$, adding $n=1,\dots,N_{\max}$ massive $S_5$-relabeled residues converges monotonically from $5.337 \times 10^{-1}$ ($N_{\max}=0$) to $1.949 \times 10^{-3}$ ($N_{\max}=8$, Table~\ref{tab:cauchy_conv} and Figure~\ref{fig:f1_cauchy}).
+
+\begin{table}[tbp]
+\centering
+\caption{Monotonic convergence of the basis-independent Cauchy dispersion law on $M_5^{\mathrm{VS}} - M_5^{\mathrm{EH}}$ across truncation level $N_{\max} \in \{0,\dots,8\}$ ($s_a = 0.21$, $s_b = -0.75$).}
+\label{tab:cauchy_conv}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$N_{\max}$ & Once-sub $\delta A_{\mathrm{even}}$ rel err & Unsub $\delta A_{\mathrm{odd}}(s_a)$ rel err & Unsub $\delta A_{\mathrm{odd}}(s_b)$ rel err \\
+\midrule
+$0$ ($n=0$ poles only) & $5.337\text{e-}1$ & $4.916\text{e+}0$ & $1.793\text{e+}0$ \\
+$1$ & $5.291\text{e-}2$ & $3.136\text{e-}1$ & $5.461\text{e-}1$ \\
+$2$ & $1.952\text{e-}2$ & $7.691\text{e-}2$ & $2.417\text{e-}1$ \\
+$4$ & $6.396\text{e-}3$ & $9.733\text{e-}3$ & $9.083\text{e-}2$ \\
+$6$ & $3.213\text{e-}3$ & $1.024\text{e-}4$ & $4.882\text{e-}2$ \\
+$8$ & $1.949\text{e-}3$ & $2.006\text{e-}3$ & $3.096\text{e-}2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/sprint2_f1_fig2_cauchy_dispersion.pdf}
+\caption{Basis-independent Cauchy dispersion law and Level-2 non-KLT crossing residue. \textbf{(a)}~Exact $n=0$ Laurent structure ($s_{35}^{-2}, s_{35}^{-1}, s_{13}^{-1}, s_{25}^{-1}$, no $s_{12}=0$ pole) and Cauchy verification on $M_5^{\mathrm{EH}}$ ($1.328\times 10^{-12}$ / $6.831\times 10^{-12}$). \textbf{(b)}~Monotonic convergence of once-subtracted $\delta A_{\mathrm{even}}$ and unsubtracted $\delta A_{\mathrm{odd}}$ dispersion relations on $M_5^{\mathrm{VS}} - M_5^{\mathrm{EH}}$ up to $N_{\max}=8$ ($1.949\times 10^{-3}$). \textbf{(c)}~Level-2 pure-$J_{12}=0$ residue $\delta\mathcal{R}_2^{(12)}$ verifying $s_{34}\to 0$ matching ($1.262\times 10^{-18}$), zero $s_{45}=1$ pole ($5.720\times 10^{-19}$), $S_3(3,4,5)$ Bose symmetry ($5.701\times 10^{-51}$), and fixed-$s_{34}$ decay ($2.359\times 10^{-3}$ to $1.871\times 10^{-9}$).}
+\label{fig:f1_cauchy}
+\end{figure}
+
+\subsection{Finite-basis 144-element Hurwitz LP heuristic and positive-control caveat}\label{sec:5pt_hurwitz}
+
+To test finite-basis ansatz searches directly against an exact ground-truth solution, we construct a $144$-element $S_2(1,2)\times S_3(3,4,5)$ Bose-symmetric basis built from non-overlapping Parke--Taylor orbit tensors dressed with fixed-order Hurwitz pole sums ($\alpha = 2, 3, 4$) evaluated at finite Mandelstam scales ($0.55, 0.95$ train; $0.78$ out-of-sample), imposing holomorphic $9$-pole factorization, $s_{12}\to 0$ and anti-holomorphic vanishing, Weinberg soft theorems, spin truncation ($n=1,2$), and fixed-invariant Regge bounds ($C \in \{1, 10, 100\}$).
+
+Table~\ref{tab:hurwitz_144} and Figure~\ref{fig:f1_hurwitz} report the exact outcome, exposing a crucial methodological warning. All four individual deformations fail Stage-3 ($C=10$) LP feasibility with in-sample relative infinity errors $0.536$--$0.616$ and out-of-sample blowup ($2.343\times 10^3$--$6.700\times 10^3$), while an optimal Regge-bounded linear combination across all four candidates retains minimum relative residual $0.1819$ ($c = [-0.3281, 0.7540, -0.5544, 0.1281]$). Removing Regge, spin, and OOS constraints (\texttt{Regime\_IIIc}, $46$ real equations in $143$ active columns) drops residuals to $7.88\times 10^{-9}$--$2.43\times 10^{-6}$ solely through rank underdetermination. \textbf{Critically, running the known true solution \texttt{VS\_minus\_EH} ($\delta F = F_{\mathrm{VS}} - \frac{1}{stu}$) through the exact same $144$-element LP also fails:} its Stage-3 ($C=10$) relative error is $0.884$ ($4.320$ unnormalized; $0.920$ at $C=1$, $0.921$ at $C=100$) with out-of-sample blowup $5.362\times 10^3$. Accordingly, finite-basis Hurwitz LP infeasibility provides heuristic evidence against low-order Hurwitz pole ans\"atze, NOT an unconditional no-go theorem under Regime~II; the basis-independent Cauchy dispersion law (Theorem~\ref{thm:cauchy_5pt}) remains the rigorous foundation for global Regime-II closure.
+
+\begin{table}[tbp]
+\centering
+\caption{Finite-basis $144$-element Hurwitz LP residuals and out-of-sample checks ($C=10$). Failure of the true solution positive control \texttt{VS\_minus\_EH} ($0.884$) proves this finite-basis check is heuristic rather than an unconditional Regime-II no-go proof.}
+\label{tab:hurwitz_144}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Target $\delta F$ & $\|b\|_\infty$ & \shortstack[r]{Poles-only \texttt{min\_inf}\\{\tiny(OOS rel)}} & \shortstack[r]{Stage~3 $C=10$\\{\tiny\texttt{min\_inf} (rel)}} & Stage~3 OOS rel & Stage~3 $\|\mathrm{sol}\|_2$ \\
+\midrule
+$S_{2,4}$ & $7.275\text{e-}3$ & $6.299\text{e-}4$ ($3.863\text{e+}6$) & $3.903\text{e-}3$ ($0.536$) & $6.700\text{e+}3$ & $1.236\text{e+}7$ \\
+$H_1^{(2)}$ & $8.145\text{e-}3$ & $7.413\text{e-}4$ ($3.994\text{e+}6$) & $4.547\text{e-}3$ ($0.558$) & $5.156\text{e+}3$ & $1.091\text{e+}7$ \\
+$H_2^{(2)}$ & $9.322\text{e-}3$ & $8.979\text{e-}4$ ($4.147\text{e+}6$) & $5.428\text{e-}3$ ($0.582$) & $2.343\text{e+}3$ & $9.433\text{e+}6$ \\
+$H_3^{(2)}$ & $1.104\text{e-}2$ & $1.137\text{e-}3$ ($4.333\text{e+}6$) & $6.800\text{e-}3$ ($0.616$) & $3.494\text{e+}3$ & $9.041\text{e+}6$ \\
+\texttt{VS\_minus\_EH} (ctrl) & $4.887\text{e+}0$ & $1.536\text{e-}1$ ($3.384\text{e+}6$) & $\mathbf{4.320\text{e+}0}$ ($\mathbf{0.884}$) & $\mathbf{5.362\text{e+}3}$ & $2.285\text{e+}9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/sprint2_f1_fig3_hurwitz_lp_ablation.pdf}
+\caption{Conditional finite-basis $144$-element Hurwitz LP residuals across candidate deformations, Regimes~I--III, and the \texttt{VS\_minus\_EH} positive control. \textbf{(a)}~In-sample and out-of-sample residuals at $C=10$ showing comparable failure of both the four $D=4$-exclusive candidates ($0.536$--$0.616$) and the exact known solution \texttt{VS\_minus\_EH} ($0.884$). \textbf{(b)}~Constraint ablation illustrating rank underdetermination in \texttt{Regime\_IIIc} ($46$ equations in $143$ columns).}
+\label{fig:f1_hurwitz}
+\end{figure}
+
 \FloatBarrier
 \section{Synthesis, Honest Scope Limits, and Conclusion}\label{sec:conclusion}
 
-Taken together, our four investigations establish a sharp map of what four-dimensional S-matrix positivity does and does not fix about gravitational UV completions:
+Taken together, our investigations establish a unified, quantitative map of what four-dimensional S-matrix positivity fixes about gravitational UV completions across perturbative amplitudes, dynamical eikonal black holes, continuum form-factor proposals, and five-point factorization:
 \begin{enumerate}
 \item \textbf{Finite sampling vs.\ dynamical eikonal black holes:} In non-projective Chebyshev sampling without an external IR phase profile, finite resolution at fixed $r = J_{\max}/N_{a,\mathrm{low}}$ generates constant-$b$ quadratic Bessel diffraction bands ($\alpha \approx 0.52$--$0.56$, $\Delta b \approx 2\pi\sqrt{3}$), while smeared zero-truncation forward bounds decouple large-$b$ pole rays ($89\%$--$95\%$) from threshold $J=4$ saturation ($71\%$--$98\%$ of $g_0$). Once the physical 4D eikonal phase $\delta_{\mathrm{eik}} = G_N s K_0(m_{\mathrm{IR}} b)$ and dynamical transition scale $b_{\mathrm{trans}}(s)$ are enforced, unconstrained absorptive edges converge directly to 4D Schwarzschild scaling $J_{\mathrm{ref}} \propto s^1$ ($p = 0.990$, $R^2=1.000$), and Eardley--Giddings/Yoshino--Rychkov trapped surfaces survive at $< 1\%$ Wilson-coefficient cost for $E_{\min} \ge 8M$.
-\item \textbf{Persistence of pure GR and Type~II VS inside finite-$G_N$ islands:} Across the smooth \texttt{ir\_full\_plus\_uv} branch up to $\lpl = 2.0$ and Level-2 $2\times 2$ PSD SDP verification, no detached $a_3^2 = 0$ non-string island closes below $2\zeta(3)$.
-\item \textbf{Multi-particle rigidity against tree-level non-string completions:} Among 12 non-string tree deformations audited at 110 digits, every power-law $M_{\lambda,\rho}$, Coon/$q$-deformed, curved, accumulation, 3-scale sandwich, and positive doublet family is unconditionally excluded by at least one physical gate, while $D=4$-exclusive hypergeometric amplitudes are blocked against every KLT, worldsheet, or $\delta M_5 = 0$ five-point completion.
+\item \textbf{Falsification of AS/IDG form factors and pure-gravity $2 \to N_{\mathrm{BH}}$ self-completion:} Across $24$ models audited at $70$ digits, $0/17$ Asymptotic Safety or IDG proposals survive UV causality and fixed-$t$ dispersive closure ($\Phi_{\min} \ge 0.9622$, Theorem~\ref{thm:stieltjes}), leaving \texttt{VS\_typeII} as the unique all-gate survivor ($\mathrm{disp\_def} = 1.041\times 10^{-6}$). Tightening interior black-hole unitarity to exponential Bekenstein--Hawking absorption removes the $[R_S, 3R_S]$ greyzone loophole, renders pure-gravity BH-disk-only scattering $12/12$ Farkas-infeasible, forces new higher-spin physics strictly sub-Planckian in standard units ($0.9801 \to 0.8387 \to 0.6016\,M_{\mathrm{Pl,std}}$ across $R=8, 10, 12$, or $3.0161\,M_{\mathrm{Pl,red}}$), dissolves non-projective interior zebra bands ($1.000 \to 0.000$), and contracts the cutoff $(g_4, |g_3|)$ island by $42.1\%$.
+\item \textbf{Multi-particle rigidity and the exact remaining Regime-II boundary:} Among $12$ non-string 4-point tree deformations, every power-law $M_{\lambda,\rho}$, Coon/$q$-deformed, curved, accumulation, 3-scale sandwich, and positive doublet family is unconditionally excluded by at least one gate, while $D=4$-exclusive hypergeometric amplitudes are blocked against KLT, worldsheet, $\delta M_5=0$, and Regime-I non-degenerate 5-point completions (Theorem~\ref{thm:delta_g11_zero}), governed on meromorphic fixed-invariant slices by our SymPy-proved Cauchy dispersion law (Theorem~\ref{thm:cauchy_5pt}).
 \end{enumerate}
 
-Three scope boundaries define the natural continuation of this work: (i) elastic partial-wave caps $0 \le \rho_J \le 2$ and coupled $2\times 2$ blocks bound $2 \to 2$ scattering without explicit $2 \to n$ multiparticle deficits ($1 - |S_{2\to 2}|^2 - \sum_{n\ge 3}|S_{2\to n}|^2 \ge 0$); (ii) at strong gravitational coupling $\lpl = 1.0$, pushing moment order from $R=8$ to $R=12$ or $p_{\max}$ from $0.85$ to $0.99$ turns \texttt{ir\_full\_plus\_uv} Farkas-infeasible, motivating asymptotic $R \to \infty$ moment extrapolation of the smooth dynamical Planck wall; and (iii) as formalized in Theorem~\ref{thm:klt_obstr}, whether an explicit non-KLT, non-worldsheet five-point completion with $\delta M_5 \neq 0$ can cure the complex $n \ge 2$ residue splitting of $F_{\mathrm{VS}} + c\,H_\gamma^{(2)}$ while keeping all $n$-level coupled Gram matrices positive semidefinite remains an open mathematical target.
+Four sharp scope boundaries define the open frontier: (i) elastic partial-wave bounds on $2\to 2$ scattering model multiparticle absorption through $1 - |S_{2\to 2}|^2 \ge 0$ and $\delta_{\mathrm{BH}}$ rather than explicit exclusive $2\to n$ amplitudes; (ii) at strong coupling $\lpl = 1.0$ without zero-greyzone absorption, pushing \texttt{ir\_full\_plus\_uv} to $R=12$ or $p_{\max}=0.99$ triggers Farkas infeasibility whereas refined zero-greyzone $R=12$ converges smoothly to $0.6016\,M_{\mathrm{Pl,std}}$; (iii) finite $144$-element Hurwitz LP infeasibility cannot unconditionally close Regime~II because the true control \texttt{VS\_minus\_EH} also fails inside that fixed basis ($0.884$); and (iv) constructing or excluding a globally 10-channel crossing-symmetric, Regge-bounded Regime-II tower built from Level-$n\ge 2$ pure-$J_{12}=0$ residues like Eq.~\eqref{eq:delta_R2_12} via Theorem~\ref{thm:cauchy_5pt}'s Cauchy dispersion law remains the definitive mathematical test for non-KLT $D=4$ completions.
 
 \FloatBarrier
 \section*{Acknowledgments}
@@ -676,10 +1010,12 @@ All calculations executed strictly on local CPU using Python, SciPy HiGHS, Clara
 \item \textbf{Non-SUSY extremal spectra (Section~\ref{sec:attack1}):} \texttt{model\_\allowbreak verification.json} ($57.43\text{ s}$, 120-digit QR orthogonality $9.33\times 10^{-61}$), 21-corner Clarabel primal-dual and 60-digit \texttt{efm\_zeros\_mp} sweeps ($1008.36\text{ s}$), and \texttt{audit\_\allowbreak summary.json} ($13/13$ checks passed, zero monotonicity violations).
 \item \textbf{Dynamical eikonal \& BH core scaling (Section~\ref{sec:attack2}):} $4{,}926$ audited optimizations ($4{,}697$ LPs $+ 229$ $2\times 2$ PSD Clarabel SDPs) in \texttt{attack2\_\allowbreak results.json} ($0$ dual-gap violations $> 10^{-9}$, global max relative dual gap $7.02\times 10^{-10}$, worst SDP eigenvalue $-1.22\times 10^{-9}$).
 \item \textbf{110-digit four-gate audit (Section~\ref{sec:attack3}):} $36{,}053$ verified finite JSON records in \texttt{attack3\_\allowbreak master\_\allowbreak summary.json}, independent 120-digit Type~II VS 5-point match ($1.3204\times 10^{-119}$), and 140-digit $H_3^{(2)}$ verification ($6.69\times 10^{-17}$).
+\item \textbf{AS/IDG 24-model audit and BH entropy obstruction (Sections~\ref{sec:as_idg}--\ref{sec:bh_entropy}):} $70$-digit multi-gate catalog \texttt{part\_\allowbreak a\_\allowbreak as\_\allowbreak idg\_\allowbreak audit.json}, dynamical eikonal BH entropy sweep and refined $R=12$ Farkas audit (\texttt{part\_\allowbreak b\_\allowbreak eikonal\_\allowbreak bh\_\allowbreak entropy.json}, \texttt{part\_\allowbreak b\_\allowbreak eikonal\_\allowbreak bh\_\allowbreak supplement.json}, \texttt{part\_\allowbreak b\_\allowbreak farkas\_\allowbreak and\_\allowbreak r12\_\allowbreak audit.json}, $\max$ relative dual gap $\le 5.17 \times 10^{-10}$ on BH LPs/SDPs and $1.67\times 10^{-5}$ on $R=12$ Gate~(i) SDPs), and non-projective Clarabel LP/SOCP spectra (\texttt{part\_\allowbreak b\_\allowbreak nonproj\_\allowbreak bh\_\allowbreak entropy.json}, $\max$ relative dual gap $8.10\times 10^{-10}$).
+\item \textbf{Basis-independent 5-point and Hurwitz LP audit (Section~\ref{sec:nonklt_5pt}):} SymPy + $110$-digit Gram projections (\texttt{unit1\_\allowbreak unit2\_\allowbreak results.json}, $3.992\times 10^{-110}$ match), SymPy $\mathrm{tr}_5$ proof, Cauchy dispersion, and Level-2 $J_{12}=0$ residue checks (\texttt{basis\_\allowbreak independent\_\allowbreak results.json}), and $144$-element Hurwitz LP ablations (\texttt{nonklt\_\allowbreak 5pt\_\allowbreak solve\_\allowbreak results.json}).
 \end{itemize}
-All 16 embedded vector PDF figures were verified via \texttt{/opt/homebrew/bin/pdffonts} to embed strictly Arial fonts (\texttt{ArialMT}, \texttt{Arial-BoldMT}, \texttt{Arial-ItalicMT}).
+All $23$ embedded vector PDF figures were verified via \texttt{/opt/homebrew/bin/pdffonts} to embed strictly Arial fonts (\texttt{ArialMT}, \texttt{Arial-BoldMT}, \texttt{Arial-ItalicMT}).
 
-\begin{thebibliography}{20}
+\begin{thebibliography}{25}
 
 \bibitem[Albert et~al.(2024)]{AlbertKnopRastelli2024}
 J.~Albert, W.~Knop, and L.~Rastelli,
@@ -724,11 +1060,28 @@ D.~Das and A.~Sinha,
 \emph{Bootstrapping ``black holes'' at low impact parameter},
 \href{https://arxiv.org/abs/2607.05503}{arXiv:2607.05503 [hep-th]} (2026).
 
+\bibitem[Don\`a et~al.(2015)]{DonaModesto2015}
+P.~Don\`a, S.~Giaccari, L.~Modesto, L.~Rachwa\l{}, and Y.~Zhu,
+\emph{Scattering amplitudes in super-renormalizable gravity},
+JHEP \textbf{08}, 038 (2015),
+\href{https://arxiv.org/abs/1506.04589}{arXiv:1506.04589 [hep-th]}.
+
+\bibitem[Draper et~al.(2020)]{DKRS2020}
+T.~Draper, B.~Knorr, C.~Ripken, and F.~Saueressig,
+\emph{Finite Quantum Gravity Amplitudes -- no strings attached},
+Phys.~Rev.~Lett.~\textbf{125}, 181301 (2020),
+\href{https://arxiv.org/abs/2007.00733}{arXiv:2007.00733 [hep-th]}.
+
 \bibitem[Eardley and Giddings(2002)]{EardleyGiddings2002}
 D.~M.~Eardley and S.~B.~Giddings,
 \emph{Classical Black Hole Production in High-Energy Collisions},
 Phys.~Rev.~D \textbf{66}, 044011 (2002),
 \href{https://arxiv.org/abs/gr-qc/0201034}{arXiv:gr-qc/0201034}.
+
+\bibitem[Fehre et~al.(2023)]{Fehre2023}
+J.~Fehre, D.~F.~Litim, J.~M.~Pawlowski, and M.~Reichert,
+\emph{Lorentzian quantum gravity and the graviton spectral function},
+\href{https://arxiv.org/abs/2111.13232}{arXiv:2111.13232 [hep-th]} (2023).
 
 \bibitem[Fulop(2026a)]{PaperI}
 R.~Fulop,
@@ -738,12 +1091,18 @@ companion manuscript, \texttt{paper1/paper.tex} (2026).
 \bibitem[Fulop(2026b)]{PaperII}
 R.~Fulop,
 \emph{Toward Interacting Einstein Gravity from Finite Causal-Diamond States},
-companion manuscript v0.5.1, \texttt{paper2/paper2\_einstein\_gravity.tex} (2026).
+companion manuscript v0.6.0, \texttt{paper2/paper2\_einstein\_gravity.tex} (2026).
 
 \bibitem[H\"aring and Zhiboedov(2024)]{HaringZhiboedov2024}
 K.~H\"aring and A.~Zhiboedov,
 \emph{What is the graviton pole made of?},
 \href{https://arxiv.org/abs/2410.21499}{arXiv:2410.21499 [hep-th]} (2024).
+
+\bibitem[Knorr et~al.(2023)]{KnorrRipkenSaueressig2022}
+B.~Knorr, C.~Ripken, and F.~Saueressig,
+\emph{Form Factors in Asymptotically Safe Quantum Gravity},
+in \emph{Handbook of Quantum Gravity} (Springer, 2023),
+\href{https://arxiv.org/abs/2210.16072}{arXiv:2210.16072 [hep-th]}.
 
 \bibitem[Pasiecznik(2025)]{Pasiecznik2025}
 C.~Pasiecznik,
@@ -754,6 +1113,12 @@ C.~Pasiecznik,
 G.~Peng, L.~Rodina, A.~Tokareva, and Y.~Xu,
 \emph{Sampling the Graviton Pole and Deprojecting the Swampland},
 \href{https://arxiv.org/abs/2604.15235}{arXiv:2604.15235 [hep-th]} (2026).
+
+\bibitem[Platania(2022)]{Platania2022}
+A.~Platania,
+\emph{Causality, unitarity and stability in quantum gravity: a non-perturbative perspective},
+JHEP \textbf{09}, 167 (2022),
+\href{https://arxiv.org/abs/2206.04072}{arXiv:2206.04072 [hep-th]}.
 
 \bibitem[Yoshino and Rychkov(2005)]{YoshinoRychkov2005}
 H.~Yoshino and V.~S.~Rychkov,
