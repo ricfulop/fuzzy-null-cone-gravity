@@ -235,36 +235,41 @@ def run_prong2c() -> Dict[str, Any]:
             )
 
         # 3. Massive sub-pole spin check at s34 = n (n=2, 3, 4) for M_4(-+++) = ([34][35]<3P>)^4 * c_g (stu)^2 S_{2,4}
-        # Compare vs spin-4+ projective Wigner d^J_{4,4}(z) / d^J_{0,4}(z): degree in z = 2*n + 2 vs partial waves!
-        # Wait: at s34 = n, S_{2,4}(n, t, -n-t) is degree 2*(n-2) = 2n-4 in t!
-        # Multiplying by (stu)^2 = n^2 * t^2 * (n+t)^2 adds +4 powers of t -> degree 2n in t (plus spinor factors)!
-        # Check exact polynomial degree & highest non-zero spin J_max in cos(theta_{34}) on Window (ii) g_S24 vs f_VS:
+        # Compare scalar polynomial degree deg_z across (stu)^2 S_{2,4}, f_Het, and f_VS:
+        # At s34 = n, S_{2,4} has degree 2n-4 and (stu)^2 adds +4 -> degree 2n, matching Heterotic's
+        # own scalar degree 2n (Jmax=2n) while exceeding Type II VS's 2n-2 (Jmax=2n-2) by +2.
         spin_check: Dict[str, Any] = {}
         from numpy.polynomial.legendre import leggauss
         xq, wq = leggauss(24)
         for n in (2, 3, 4):
-            # In s34 = n CM frame for P^- 3^+ -> 4^+ 5^+, t_{35} = -n*(1-z)/2, u_{45} = -n*(1+z)/2,
-            # spinor factor ([34][35]<3P>)^4 ~ ((1+z) or t*u)^? Wait scalar ratio (stu)^2 S_{2,4}:
             vals_s24 = []
             vals_fvs = []
+            vals_fhet = []
             for zf in xq:
                 tf = -0.5 * n * (1.0 - float(zf))
                 tv = mp.mpf(repr(tf))
                 uv = -mp.mpf(n) - tv
                 r_s24 = float(mp.re(((mp.mpf(n) * tv * uv) ** 2) * c5.res_Skm_fast(n, tv, 2, 2)))
-                r_fvs = float(mp.re(c5.res_vs_mp(n, tv)))
+                r_fvs_mp = c5.res_vs_mp(n, tv)
+                r_fvs = float(mp.re(r_fvs_mp))
+                r_fhet = float(mp.re(r_fvs_mp * (1 - (tv * uv) / (1 + mp.mpf(n)))))
                 vals_s24.append(r_s24)
                 vals_fvs.append(r_fvs)
-            # Determine exact polynomial degree in z (plus partial-wave d_{0,0}^J weights on scalar factor):
+                vals_fhet.append(r_fhet)
             poly_s24 = np.polyfit(xq, np.array(vals_s24), deg=min(18, len(xq)-1))
             deg_s24 = max([len(poly_s24)-1-i for i, c in enumerate(poly_s24) if abs(c) > 1e-10 * np.max(np.abs(poly_s24))], default=0)
             poly_fvs = np.polyfit(xq, np.array(vals_fvs), deg=min(18, len(xq)-1))
             deg_fvs = max([len(poly_fvs)-1-i for i, c in enumerate(poly_fvs) if abs(c) > 1e-10 * np.max(np.abs(poly_fvs))], default=0)
+            poly_fhet = np.polyfit(xq, np.array(vals_fhet), deg=min(18, len(xq)-1))
+            deg_fhet = max([len(poly_fhet)-1-i for i, c in enumerate(poly_fhet) if abs(c) > 1e-10 * np.max(np.abs(poly_fhet))], default=0)
             spin_check[f"n={n}"] = {
                 "scalar_deg_z_S24_stu2": int(deg_s24),
                 "scalar_deg_z_VS": int(deg_fvs),
+                "scalar_deg_z_Het": int(deg_fhet),
                 "vs_allowed_Jmax_0p": int(2 * n - 2),
+                "het_allowed_Jmax_0p": int(2 * n),
                 "gs24_exceeds_vs_scalar_deg": bool(deg_s24 > deg_fvs),
+                "gs24_exceeds_het_scalar_deg": bool(deg_s24 > deg_fhet),
             }
 
         # 4. Exact spurious <P3> -> 0 pole test for all-plus M_4(P^+ 3^+ 4^+ 5^+) inside M_5(1^-2^+3^+4^+5^+):

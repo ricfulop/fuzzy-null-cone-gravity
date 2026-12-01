@@ -182,9 +182,28 @@ def test_prong2c_5pt_antiholo_crossing_invariants() -> None:
     assert fac["Win3_Bosonic_ReggeSafe_a3_0.65"]["forces_12_pole_in_mpppp"] is True
 
     spin_chk = d2c["massive_subpole_spin_check"]
-    for nk in ("n=2", "n=3", "n=4"):
+    for n, nk in ((2, "n=2"), (3, "n=3"), (4, "n=4")):
+        assert spin_chk[nk]["scalar_deg_z_S24_stu2"] == 2 * n
+        assert spin_chk[nk]["scalar_deg_z_Het"] == 2 * n
+        assert spin_chk[nk]["het_allowed_Jmax_0p"] == 2 * n
+        assert spin_chk[nk]["scalar_deg_z_VS"] == 2 * n - 2
+        assert spin_chk[nk]["vs_allowed_Jmax_0p"] == 2 * n - 2
         assert spin_chk[nk]["gs24_exceeds_vs_scalar_deg"] is True
+        assert spin_chk[nk]["gs24_exceeds_het_scalar_deg"] is False
         assert spin_chk[nk]["scalar_deg_z_S24_stu2"] == spin_chk[nk]["vs_allowed_Jmax_0p"] + 2
+
+
+def test_report_catch_c1_and_c2_scope_and_spin_cap() -> None:
+    """Verify report.md applies Wave 7C Catch C1 (MHV/KLT vs non-MHV UV) and Catch C2 (Het deg_z=2n)."""
+    rep_txt = (cb.CODE_DIR / "report.md").read_text(encoding="utf-8")
+    assert "MHV/KLT" in rep_txt
+    assert "unconditional 4D non-MHV UV no-go" in rep_txt
+    assert "scalar_deg_z_Het = 2n" in rep_txt
+    assert "het_allowed_Jmax_0p = 2n" in rep_txt
+    assert "gs24_exceeds_het_scalar_deg = False" in rep_txt
+    assert "2n - 2" in rep_txt or "2n-2" in rep_txt
+    pat = re.compile(r"\b" + "".join(("o", "r", "x")) + r"\b", re.IGNORECASE)
+    assert not pat.search(rep_txt)
 
 
 def test_arial_only_figures_present() -> None:
