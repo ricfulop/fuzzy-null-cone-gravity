@@ -6,7 +6,9 @@ Companion dynamical manuscript and reproducible symbolic/numerical verification 
 
 ## Read the draft and audit
 
-- [Working draft v0.5.1 PDF](paper2_einstein_gravity.pdf), built from [paper2_einstein_gravity.tex](paper2_einstein_gravity.tex): integrates the reduction-first canonical Gaunt bridge and analytic Brown-York/corner obstructions alongside the Wave 3, Wave 4, and Wave 5 unification suites (`148/148` local CPU tests).
+- [Working draft v0.6.0 PDF](paper2_einstein_gravity.pdf), built from [paper2_einstein_gravity.tex](paper2_einstein_gravity.tex): integrates the reduction-first canonical Gaunt bridge and analytic Brown-York/corner obstructions alongside Wave 3, Wave 4, Wave 5, and Sprint 2 observer-dressed crossed-product Prop 2/3 resolution (`153/153` local CPU tests + 5 zero-`sorry` Lean 4.36.0 theorems).
+- **Sprint 2 Crossed-Product Resolution Report (`reports/sprint2-2026-11-30/`):**
+  - [Observer-dressed crossed-product resolution of Lorentz covariance, virtual-state shift, and Type $\mathrm{II}_1$ GSL unification](reports/sprint2-2026-11-30/front4-observer-dressed-prop3-report.md)
 - **Curated Wave 5 Research & Red-Team Audit Reports (`reports/wave5-unified-2026-11-29/`):**
   - [43-GPU H100 covariant 4D ADM Pauli--Villars one-loop audit and Route C pole resolution (`W4-1-FIX`)](reports/wave5-unified-2026-11-29/w4-1-fix-covariant-adm-oneloop-report.md) and [red-team audit scorecard](reports/wave5-unified-2026-11-29/w45-redteam-w41-report.md)
   - [First-principles 4D Palatini--Holst $+\Lambda$ corner dichotomy, resolved GL FGNP ($\gamma\to\pm i$), and multi-mode Type $\mathrm{II}_1$ GSL (`W4-2`)](reports/wave5-unified-2026-11-29/w4-2-corner-action-report.md) and [red-team audit scorecard](reports/wave5-unified-2026-11-29/w45-redteam-w42-report.md)
@@ -84,11 +86,14 @@ python3 figs/generate_figures.py
 python3 figs/generate_unified_figures.py
 python3 figs/generate_wave4_figures.py
 python3 figs/generate_wave5_figures.py
+python3 figs/generate_sprint2_figures.py
 OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/unified_20261129 -p 'test_*.py' -v
 OMP_NUM_THREADS=1 python3 -B -m pytest -p no:cacheprovider -v verification/wave4_20261129/
 OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/wave4_20261129 -p 'test_*.py' -v
 OMP_NUM_THREADS=1 python3 -B -m pytest -p no:cacheprovider -v verification/wave5_20261129/
 OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/wave5_20261129 -p 'test_*.py' -v
+OMP_NUM_THREADS=1 python3 -B -m pytest -p no:cacheprovider -v verification/sprint2_20261130/
+OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/sprint2_20261130 -p 'test_*.py' -v
 ```
 
 Build the PDF with pdfLaTeX:
@@ -119,4 +124,6 @@ pdflatex paper2_einstein_gravity.tex
   - `covariant_adm_oneloop/`: `covariant_adm_oneloop.py`, `test_covariant_adm_oneloop.py` (`7/7`), archived 43-GPU H100 `results_covariant_adm_oneloop.json` (`ap-NkuE9qdDo33bVr5IR5W4H8`)
   - `corner_action/`: `corner_action_derivation.py`, `test_corner_action_derivation.py` (`13/13`), `results_corner_action_derivation.json` (plus A100 $M=12$ `ap-YUbEVXQiDyx83jDvQVFZAJ` archive)
   - `dynamical_collapse/`: `dynamical_collapse_nullcone.py`, `test_dynamical_collapse_nullcone.py` (`17/17`), archived 4-GPU H100 `results_dynamical_collapse_gpu.json` (`ap-Xnqy4S4VtE9WFXRl1o5xJ1`)
-- `figs/generate_figures.py` -> `figs/fig{1,2,3}_*.{pdf,svg}`, `figs/generate_unified_figures.py` -> `figs/fig{4,5,6}_*.{pdf,svg}`, `figs/generate_wave4_figures.py` -> `figs/fig{7,8}_*.{pdf,svg}`, and `figs/generate_wave5_figures.py` -> `figs/fig{9,10}_*.{pdf,svg}`: Publication vector figure generators.
+- `verification/sprint2_20261130/`: Observer-dressed crossed-product resolution of Propositions 2 and 3 (`5/5` local CPU unit tests under both `pytest` and `unittest discover`, zero Modal launches; `153/153` combined local CPU tests across Wave 3, Wave 4, Wave 5, and Sprint 2; plus 5 zero-`sorry` Lean 4.36.0 theorems):
+  - `observer_dressed_prop3/`: `observer_dressed_prop3.lean`, `observer_dressed_covariance.py`, `results_observer_dressed_prop3.json`, `test_observer_dressed_prop3.py` (`5/5`)
+- `figs/generate_figures.py` -> `figs/fig{1,2,3}_*.{pdf,svg}`, `figs/generate_unified_figures.py` -> `figs/fig{4,5,6}_*.{pdf,svg}`, `figs/generate_wave4_figures.py` -> `figs/fig{7,8}_*.{pdf,svg}`, `figs/generate_wave5_figures.py` -> `figs/fig{9,10}_*.{pdf,svg}`, and `figs/generate_sprint2_figures.py` -> `figs/fig{11,12}_*.{pdf,svg}`: Publication vector figure generators.
