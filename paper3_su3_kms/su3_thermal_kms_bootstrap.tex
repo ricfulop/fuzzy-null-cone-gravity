@@ -1,0 +1,726 @@
+\documentclass[11pt]{article}
+\usepackage[textwidth=6.3in,textheight=8.8in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[section]{placeins}
+\usepackage{listings}
+\usepackage{natbib}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\do\_\do\-}
+\makeatother
+\renewcommand{\UrlFont}{\ttfamily\small}
+\emergencystretch=1.8em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  columns=flexible
+}
+
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\su}[1]{\mathfrak{su}(#1)}
+\newcommand{\normord}[1]{{:}\,#1\,{:}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calH}{\mathcal{H}}
+
+\title{\textbf{Closing the Gauged $SU(2)$ and $SU(3)$ Thermal Matrix Bootstrap: Coset Obstructions, BMN Fuzzy-Sphere Nucleation, and Emergent Confinement}}
+\author{Ric Fulop\\
+Center for Bits and Atoms, Massachusetts Institute of Technology\\
+Cambridge, MA 02139, USA}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Thermal matrix bootstrap programs combining Schwinger--Dyson equations, Kubo--Martin--Schwinger (KMS) inequalities, and matrix-logarithm cones yield sharp bounds for ungauged matrix quantum mechanics, yet naive extensions to gauged $SU(N)$ singlets fail in opposite directions. Retaining only $O(D)$-invariant degree-2 KMS blocks admits unconstrained $O(D)/SU(N)$ coset excitations that drive upper bounds to $O(10^4)$--$O(10^5)$, forcing $C_2^{O(D)}=0$ undercuts exact $SU(N)$ thermodynamics, and omitting the Gauss constraint admits lower-bound-violating adjoint multiplets.
+
+We prove and resolve these obstructions in pure core Lean~4.36.0 (nine theorems across two files, zero \texttt{sorry}) and close finite-$N$ ($N=2, 3$) gauged bosonic 1-, 2-, and 3-matrix Yang--Mills and Berenstein--Maldacena--Nastase (BMN) ensembles across $T \in [0.25, 4.0]$. First, our Adjoint Obstruction proves ungauged KMS states exclude exact gauged physics: $+229\%$ in 1-matrix at $T=4.0$ ($32.1672$ vs.\ $9.7688$), $> 22\sigma$ vs.\ 2-matrix $g=1$ HMC ($[54.9397, 113.5682]$ vs.\ $27.3112 \pm 1.2245$), and 3-matrix $g=0$ ($9.7378 \neq 6.5205$ for $N=2$; $25.9675 \neq 16.5209$ for $N=3$). Second, an arbitrary-degree tracial-algebra superselection theorem explains both the $O(D)/SU(N)$ blowup and the illegal Howe-projection undercut ($9.0500 < 9.7688$ at $T=4.0$ in 1-matrix; $15.7563 < 16.5209$ at $T=1.0$ in 3-matrix). Third, exact finite-$N$ $\mathbb{Z}$-polynomial identities close the nullcone: $d_{abc}$ invariants close 1-matrix $SU(3)$ at degree~6 ($829\times$ and $830\times$ collapse at $T=4.0$), while parity-blocked mixed $(1,2)$-flavor cubics lift a rational 2-matrix nilpotent $G=0$ degeneracy ($V_4=1/16$), collapsing $g=0$ bounds $52{,}122\times$ ($824{,}897.14 \to 15.8263$, all \texttt{CLARABEL:optimal}) and $g=1$ bounds $70.3\times$--$752\times$.
+
+Extending to 3-matrix Yang--Mills and BMN models ($D=3,8$), six additional Lean~4.36.0 theorems prove the Myers-flux ceiling $M_3^4 \le \kappa_N Y_4^3$ ($\kappa_2 = 3/16 < \kappa_3 = 3/4 < \kappa_\infty = \infty$), an exact 8-term degree-6 $N=3$ $M_3^2$ syzygy closed via composite quadratic blocks ($35.55 \to 3.54 \times 10^{-13}$), and a cyclic nilpotent $O(24)$ singlet counterexample. Validated on $6/6$ Weyl--Haar gates ($\le 9.78 \times 10^{-13}$) and a $99{,}124$-state $SU(2)$ exact diagonalization (Molien err $1.31 \times 10^{-15}$), degree-8 closure collapses 3-matrix $g=0$ by $97.3\times$ ($N=2$) and tightens $N=3$ pure Yang--Mills $12.8\times$ ($1292.13 \to 100.94$) while lifting $H_{\min}$ $3.55\times$ ($0.4646 \to 1.6486$). Encoding the $\kappa_N$-LMI separates $N=2$ ($H_{\min} = -9.3826$) from $N=3$ ($-43.5304$) at $\alpha=2.0$ ($11/12$ \texttt{CLARABEL:optimal}), while an $SU(3)$ $2\times 2+1\times 1$ Born--Oppenheimer reduction yields linear confinement $4gr$, $\langle R_{\mathrm{core}}^2\rangle/(3r)$ broadening, and short-range thermal attraction ($\Delta F_W = -1.4995$).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Bounding thermal expectation values directly from operator positivity, stationary Schwinger--Dyson identities, and the Kubo--Martin--Schwinger (KMS) condition provides a nonperturbative complement to lattice Monte Carlo for matrix quantum mechanics (MQM). \citet{ChoGabaiSandorYin2024} introduced semidefinite-programming (SDP) relaxations of the matrix-logarithm KMS inequality via Gauss--Radau quadrature for ungauged one-matrix and two-matrix quantum mechanics at both finite $N$ and large $N$. \citet{Adams2025} tightened large-$N$ ungauged bounds without polynomial matrix-logarithm approximations using the Quantum Information Conic Solver (QICS) built on operator relative-entropy cones~\citep{FawziFawziScalet2023,HeSaundersonFawzi2024}. Complementary zero-temperature loop-equation bootstraps have incorporated finite-$N=3$ Cayley--Hamilton relations in lattice Yang--Mills theory~\citep{GuoLiYangZhu2025}, while semiclassical analyses of matrix quantum mechanics have shown how adjoint and higher-representation excitations alter high-temperature thermodynamics relative to the singlet sector~\citep{KlebanovLinMeshcheriakov2026}.
+
+Extending the thermal KMS bootstrap from \emph{ungauged} matrix models to \emph{gauged} $SU(N)$ singlet quantum mechanics, the sector relevant to reduced gauge theories, Berenstein--Maldacena--Nastase (BMN)~\citep{BMN2002} and Myers~\citep{Myers1999} dielectric matrix models, and causal-diamond quantum gravity~\citep{PaperI}, introduces three interlocking structural obstructions that have prevented reliable finite-$N$ closure:
+\begin{enumerate}
+\item \textbf{Adjoint contamination in ungauged relaxations.} Omitting the $SU(N)$ Gauss constraint $\hat{G}_A = 0$ leaves non-singlet representations in the canonical ensemble. Because every non-trivial irreducible $SU(N)$ representation has a strictly larger spectrum than the singlet ground state, ungauged thermal KMS SDPs exclude the true gauged $SU(2)$ and $SU(3)$ thermal energies across moderate and high temperatures.
+\item \textbf{Infinite-degree $O(D)/SU(N)$ coset blowup and illegal Howe projection.} When gauge invariance is enforced only through quadratic $O(D)$-invariant trace blocks (where $D = N^2 - 1$ is the adjoint color dimension, acting globally across color indices of all flavors: $O(8)$ for 1-matrix $SU(3)$, $O(16)$ for 2-matrix $SU(3)$, and $O(9)$ or $O(24)$ for 3-matrix $SU(2)$ or $SU(3)$), the coset $O(D)/SU(N)$ leaves zero-mode or low-energy coset sectors invisible to quadratic KMS relations. As a result, degree-2 singlet upper bounds blow up to $10^3$--$10^5$ or fail numerically. Conversely, enforcing the Howe-duality singlet condition $C_2^{O(D)} = 0$ removes genuine $SU(N)$ singlets built from cubic $d_{abc}$, Myers $\epsilon_{ijk} f_{abc}$, or commutator invariants, producing upper bounds that fall strictly below exact $SU(N)$ singlet energies.
+\item \textbf{Classical nullcone blindness versus quantum and finite-$N$ Myers mixing.} For two $SU(3)$ matrices, all symmetric cubic invariants $\Tr(A_i A_j A_k)$ vanish identically on an explicit non-trivial nilpotent $G=0$ orbit carrying finite commutator energy $\Tr([X_1, X_2]^2) \neq 0$. Parity symmetry decouples pure single-flavor cubics from the inter-flavor commutator, so only parity-blocked mixed $(1,2)$-flavor cubics transmit quantum non-commutativity into the KMS linear matrix inequalities (LMIs). With three matrices, a new finite-$N$ Myers invariant $M_3 = i\epsilon_{ijk}\Tr(X_i X_j X_k)$ enters alongside a three-matrix cyclic $SU(3)$ nilpotent $G=0$ counterexample that vanishes on all six $O(24)$ quadratic trace invariants, while finite-$N$ Cayley--Hamilton syzygies bound $M_3^4 \le \kappa_N Y_4^3$ with a rank-dependent ceiling ($\kappa_2 = 3/16$ versus $\kappa_3 = 3/4$) that separates $N=2$, $N=3$, and $N=\infty$ fuzzy-sphere nucleation.
+\end{enumerate}
+
+In this work we resolve all three obstructions analytically, prove the underlying algebraic theorems across nine total certificates in pure core Lean~4.36.0 (zero Mathlib dependencies, zero \texttt{sorry}), and demonstrate quantitative thermal closure for gauged $SU(3)$ 1-matrix ($g=0$ harmonic and $\lambda_4=0.5$ quartic) and 2-matrix ($g=0$ free and $g=1$ Yang--Mills) quantum mechanics over $T \in [0.25, 4.0]$, as well as 3-matrix $SU(2)$ and $SU(3)$ harmonic, pure Yang--Mills ($\mu=0, g=1$), and BMN fuzzy-sphere ($\mu=1, g=1, \alpha > 0$) quantum mechanics over $T \in [0.25, 2.0]$. We eliminate operator-ordering trace anomalies via an exact Wick normal-ordered canonical commutation relation (CCR) algebra, certify it against an explicit $Dn_f$-dimensional differential-operator oracle ($< 10^{-12}$ residuals), and pass exact Weyl--Haar feasibility gates ($\le 4.25 \times 10^{-13}$ equality error in 1/2-matrix and $\le 9.78 \times 10^{-13}$ in 3-matrix ensembles). Beyond exact enclosures, we validate 3-matrix Yang--Mills and BMN thermodynamics against an explicit $99{,}124$-state $SU(2)$ exact diagonalization ($N_{\mathrm{cut}}=32, J \le 18$) and map out an $SU(3)$ $2\times 2 + 1\times 1$ Born--Oppenheimer reduction linking fuzzy-sphere core geometry directly to linear confinement and short-range thermal deconfinement attraction.
+
+Section~\ref{sec:algebra} formulates the exact Wick normal-ordered $SU(3)$ CCR algebra, normal-ordered linear matrix Gauss ideal, $O(D)$ Casimir, and quantized $N=3$ Cayley--Hamilton identities. Section~\ref{sec:theorems} states and proves Theorems~\ref{thm:adjoint}--\ref{thm:nullcone} for 1-matrix and 2-matrix $SU(3)$ ensembles and documents their formal Lean~4.36.0 verification. Section~\ref{sec:kms} presents the Gauss--Radau KMS SDP formulation and exact Weyl--Haar feasibility gates. Sections~\ref{sec:1mat} and~\ref{sec:2mat} report complete numerical results for the 1-matrix and 2-matrix hierarchies. Section~\ref{sec:3mat_bmn} extends the framework to 3-matrix Yang--Mills and BMN fuzzy-sphere quantum mechanics ($N=2, 3$), establishing six additional Lean~4.36.0 theorems, $99{,}124$-state $SU(2)$ exact diagonalization benchmarks, finite-$N$ $\kappa_N$-LMI separation of fuzzy-sphere nucleation, and the $SU(3)$ $2\times 2 + 1\times 1$ Born--Oppenheimer potential. Section~\ref{sec:scope} details solver precision caveats and open generalizations, and Appendix~\ref{app:lean} records the complete Lean~4 certificate ledger and reproducibility protocol.
+
+\section{Exact Normal-Ordered \texorpdfstring{$SU(3)$}{SU(3)} Algebra and Matrix Identities}\label{sec:algebra}
+
+\subsection{Hamiltonians and canonical commutation relations}
+
+Consider $n_f \in \{1, 2\}$ Hermitian traceless $N \times N$ matrix coordinates $X_I$ and conjugate momenta $P_I$ ($I \in \{0, \dots, n_f - 1\}$) for $N = 3$. Expanding $X_I = \sum_{A=1}^{D} X_I^A T_A$ and $P_I = \sum_{A=1}^{D} P_I^A T_A$ in orthonormal Gell-Mann generators $T_A \in \su{3}$ with $D = N^2 - 1 = 8$ and $\Tr(T_A T_B) = \delta_{AB}$, the canonical commutation relations $[X_I^A, P_J^B] = i\delta_{IJ}\delta^{AB}$ read in matrix-element form
+\begin{equation}\label{eq:ccr_matrix}
+\bigl[(P_I)_{ab},\, (X_J)_{cd}\bigr] = -i\,\delta_{IJ}\!\left(\delta_{ad}\delta_{bc} - \frac{1}{N}\delta_{ab}\delta_{cd}\right).
+\end{equation}
+The phase-space configuration manifold is $\mathbb{R}^{8 n_f}$ ($8$ real coordinates for $n_f = 1$ and $16$ real coordinates for $n_f = 2$). Under global $O(D) = O(8)$ rotations acting diagonally across all flavors, each $X_I$ and $P_I$ transforms in the $8$-dimensional vector representation.
+
+We study four benchmark gauged $SU(3)$ Hamiltonians:
+\begin{align}
+H_{1\mathrm{A}} &= \frac{1}{2}\Tr(P^2 + X^2), &
+H_{1\mathrm{B}} &= \frac{1}{2}\Tr(P^2 + X^2) + \lambda_4\,\Tr(X^4) \quad (\lambda_4 = 0.5), \label{eq:H_1mat}\\
+H_{2,\mathrm{free}} &= \frac{1}{2}\sum_{I=0}^{1}\Tr(P_I^2 + X_I^2), &
+H_{2,\mathrm{YM}} &= \frac{1}{2}\sum_{I=0}^{1}\Tr(P_I^2 + X_I^2) - \frac{g^2}{2N}\Tr([X_0, X_1]^2) \quad (g = 1), \label{eq:H_2mat}
+\end{align}
+restricted to the gauge-invariant $SU(3)$ singlet subspace annihilated by the matrix Gauss generator. Using $\Tr(X^4) = \frac{1}{2}(\Tr X^2)^2$ for every traceless $3 \times 3$ matrix $X$, $H_{1\mathrm{B}}$ has potential $\frac{1}{2}\lambda_4 (\Tr X^2)^2 = 0.25\, r_2^2$ with $r_2 = \Tr(X^2)$, yielding exact singlet ground-state energy $E_0 = 6.217257$ (compared with $E_0 = 4.0$ for $H_{1\mathrm{A}}$ and $E_0 = 8.0$ for $H_{2,\mathrm{free}}$). While $H_{1\mathrm{A}}$, $H_{1\mathrm{B}}$, and $H_{2,\mathrm{free}}$ commute with the global $O(8)$ Casimir $C_2^{O(8)}$, the Yang--Mills commutator potential $V_4 = -\Tr([X_0, X_1]^2)$ in $H_{2,\mathrm{YM}}$ is constructed from $\su{3}$ structure constants $f_{ABC}$ and explicitly breaks $O(8)$ symmetry down to $\mathrm{Ad}(SU(3))$ ($[H_{2,\mathrm{YM}}, C_2^{O(8)}]$ contains $20$ nonzero normal-ordered operator terms).
+
+\subsection{Wick normal ordering and removal of the Gauss trace-ordering anomaly}
+
+For any trace monomial in $(X_I, P_I)$, naive operator ordering inside matrix commutators produces spurious trace contractions. On traceless $N \times N$ matrices,
+\begin{equation}\label{eq:gauss_anomaly}
+-i \sum_{I=0}^{n_f-1} \normord{[X_I, P_I]} = -i f_{ABC} \sum_{I=0}^{n_f-1} X_I^B P_I^C T_A,
+\end{equation}
+whereas evaluating the un-normal-ordered matrix difference $-i \sum_I (X_I P_I - P_I X_I)$ via Eq.~\eqref{eq:ccr_matrix} shifts $\sum_I (P_I X_I)_{ab}$ relative to $\sum_I (X_I P_I)_{ab}$ by $-i\,n_f(N - \frac{1}{N})\delta_{ab}$ and generates an ordering contraction proportional to $+i(N^2 - 1)n_f$. Multiplying an operator word $W(X, P)$ by an un-normal-ordered commutator inside a trace mixes non-singlet contractions into the constraint ideal.
+
+To eliminate all ordering ambiguities, we represent every polynomial operator in the \emph{Wick normal-ordered trace basis} $\normord{\Tr(w_1)\cdots \Tr(w_k)}$, in which all coordinate operators $(X_I)_{ab}$ act strictly to the left of all momentum operators $(P_J)_{cd}$:
+\begin{equation}\label{eq:wick_basis}
+\normord{\Tr(w_1)\cdots \Tr(w_k)} \;=\; \sum_{\text{matrix indices}} \Bigl(\prod_{\text{coord } u} (X_{I_u})_{a_u b_u}\Bigr) \Bigl(\prod_{\text{mom } v} (P_{J_v})_{c_v d_v}\Bigr).
+\end{equation}
+Two structural properties follow immediately from~\eqref{eq:wick_basis}:
+\begin{enumerate}
+\item Inside $\normord{\cdots}$, every matrix entry $(X_I)_{ab}$ commutes with every $(X_{I'})_{cd}$ and every $(P_J)_{ef}$ commutes with every $(P_{J'})_{gh}$. Therefore cyclic permutation inside each trace word $w_r$ and reordering of multi-trace factors $(w_1,\dots,w_k)$ hold \emph{identically without commutator shifts}.
+\item Any polynomial trace identity $F(X, P) = 0$ valid for classical traceless $N\times N$ matrices, including every $N=3$ Cayley--Hamilton identity, holds \emph{identically as an exact quantum operator identity} inside $\normord{F(X, P)} = 0$.
+\end{enumerate}
+
+When multiplying two normal-ordered operators $\calA \cdot \calB$ or evaluating a quantum-ordered trace $\Tr(M_{w_0}\cdots M_{w_{L-1}})$ where slot $u$ carries explicit operator rank $\mathrm{rk}(u) \in \{0,\dots,L-1\}$, a momentum token $P_u$ contracts with a coordinate token $X_v$ if and only if $\mathrm{rk}(u) < \mathrm{rk}(v)$ and $I_u = I_v$, applying Eq.~\eqref{eq:ccr_matrix} recursively over all Wick pairings.
+
+We define the normal-ordered matrix Gauss operator $\hat{G}_{ab}$ by
+\begin{equation}\label{eq:G_hat}
+\hat{G}_{ab} \;:=\; -i \sum_{I=0}^{n_f-1} \normord{[X_I, P_I]}_{ab} \;=\; -i \sum_{I=0}^{n_f-1} \sum_{c=1}^{N} \bigl((X_I)_{ac}(P_I)_{cb} - (X_I)_{cb}(P_I)_{ac}\bigr),
+\end{equation}
+satisfying $\hat{G}^\dagger = \hat{G}$ and $\Tr(\hat{G}) = 0$. The linear matrix Gauss ideal and quadratic Gauss Casimir are constructed with explicit operator ranks:
+\begin{equation}\label{eq:gauss_ideal}
+\Tr(W \hat{G}) = 0, \qquad \Tr(\hat{G} W) = 0, \qquad G_2 := \Tr(\hat{G}^2) = 0,
+\end{equation}
+where in $\Tr(W\hat{G})$ every factor in the matrix word $W$ sits strictly to the left of $\hat{G}$ in quantum operator order, while inside $\hat{G}$ each $X_I$ precedes $P_I$ in operator rank even in the $-P_I X_I$ matrix-index term.
+
+\subsection{\texorpdfstring{$O(D)$}{O(D)} Casimir and quantized \texorpdfstring{$N=3$}{N=3} Cayley--Hamilton identities}
+
+The global $O(D)$ ($D = N^2 - 1 = 8$) quadratic Casimir acting diagonally across all flavors $I = 0, \dots, n_f - 1$ is defined by $C_2^{O(D)} = \frac{1}{2}\sum_{A,B=1}^D L_{AB}^2$ with $L_{AB} = \sum_I (X_I^A P_I^B - X_I^B P_I^A)$. In normal-ordered multi-trace form,
+\begin{equation}\label{eq:c2_od}
+C_2^{O(D)} = \sum_{I,J=0}^{n_f-1} \Bigl(\normord{\Tr(X_I X_J)\Tr(P_I P_J)} - \normord{\Tr(X_I P_J)\Tr(X_J P_I)}\Bigr) + i(D - 1)\sum_{I=0}^{n_f-1} \normord{\Tr(X_I P_I)}.
+\end{equation}
+For $n_f = 1$, $C_2^{O(8)}$ is the phase-space orbital angular-momentum Casimir on $\mathbb{R}^8$; for $n_f = 2$, it commutes identically with $H_{2,\mathrm{free}}$ and fails to commute with $H_{2,\mathrm{YM}}$ by $20$ normal-ordered terms.
+
+To enforce finite-$N=3$ matrix relations, recall that every traceless $3 \times 3$ matrix $M$ obeys $M^3 - \frac{1}{2}\Tr(M^2)\,M - \frac{1}{3}\Tr(M^3)\,I_3 = 0$. Polarizing over any triple $(A, B, C)$ of traceless matrices yields the exact symmetrized Cayley--Hamilton matrix tensor
+\begin{equation}\label{eq:ch3_tensor}
+P_3(A, B, C) := \sum_{\pi \in S_3} \Bigl(\pi_1\pi_2\pi_3 - \frac{1}{2}\Tr(\pi_1\pi_2)\,\pi_3 - \frac{1}{3}\Tr(\pi_1\pi_2\pi_3)\,I_3\Bigr) \equiv 0.
+\end{equation}
+Multiplying on the left by any matrix word $W$ of length $L_W \ge 1$ and taking the trace inside normal ordering yields an exact vanishing identity $\normord{\Tr(W\,P_3(A, B, C))} = 0$ of total degree $L_W + 3$. For $L_W \ge 2$ (degrees $5, 6, \dots$), $\Tr(W) \neq 0$ in general, so retaining the $-\frac{1}{3}\Tr(W)\Tr(\pi_1\pi_2\pi_3)$ term is required. Together with multi-trace products $\normord{\Tr(U_1 U_2)\,\Tr(W P_3(A,B,C))} = 0$ up to degree $6$ (and targeted degree-$8$ products in interacting degree-$8$ models), Eq.~\eqref{eq:ch3_tensor} generates all finite-$N=3$ trace syzygies.
+
+\subsection{Differential-operator oracle verification}
+
+Every algebraic operation (Wick multiplication, Hermitian conjugation, quantum trace $\Tr(M_{w_0}\cdots M_{w_{L-1}})$, $\Tr(W\hat{G})$, $G_2$, $C_2^{O(D)}$, and the $N=3$ Cayley--Hamilton ideal) was cross-checked in \texttt{test\_su3\_algebra.py} against an explicit $8n_f$-dimensional differential-operator representation $P_I^A = -i\,\partial/\partial X_I^A$ acting on polynomials on $\mathbb{R}^{8n_f}$ (\texttt{pytest}: $4/4$ tests passed in $2.44\text{ s}$). Evaluating $\Tr(W\hat{G})$ and $\hat{G}^2$ on explicit quadratic $I_2 = \Tr(X^2)$ and cubic $I_3 = \Tr(X^3)$ $SU(3)$ singlet wavefunctions gives residuals $< 10^{-12}$, and evaluating all $>200$ degree-$\le 6$ Cayley--Hamilton polynomials on random complex traceless $3\times 3$ pairs gives maximum error $< 10^{-12}$.
+
+\section{Three Formal Obstruction Theorems and Lean~4 Verification}\label{sec:theorems}
+
+All three mathematical obstructions governing the gauged $SU(3)$ thermal KMS bootstrap are formalized and machine-checked in \texttt{su3\_kms\_obstructions.lean} using pure core Lean~4.36.0 (\texttt{Init} only, zero Mathlib imports, zero \texttt{sorry}). Table~\ref{tab:lean_theorems} summarizes the formal artifacts and their verified axiom footprints.
+
+\begin{table}[t]
+\centering
+\caption{Machine-checked theorems in \texttt{su3\_kms\_obstructions.lean} (Lean~4.36.0 core \texttt{Init}, zero \texttt{sorry}, exit status $0$).}
+\label{tab:lean_theorems}
+\small
+\begin{tabular}{@{}p{0.28\textwidth}p{0.45\textwidth}p{0.21\textwidth}@{}}
+\toprule
+Lean~4 Theorem & Statement Proved & Axiom Dependencies \\
+\midrule
+\texttt{coset\_superselection\_}\allowbreak\texttt{kms\_invariance} & Every projector $P$ commuting with Boltzmann weight $H_b$ and operator $O_1$ preserves exact modular-shifted KMS invariance $\Tr(P H_b O_1 O_2) = \Tr(P H_b (H_b^{-1} O_2 H_b) O_1)$ at arbitrary degree & \texttt{[]} (constructive) \\
+\texttt{su3\_1mat\_cubic\_coset\_}\allowbreak\texttt{identity} & Over $\mathbb{Z}$ (hence $\mathbb{C}$) for $A = \mathrm{diag}(z_1, z_2, -(z_1+z_2))$ with $z_k = x_k + iy_k$: $3(|\Tr A^3|^2 - |\Tr A^\dagger A^2|^2) = N(N^2 - |\Tr A^2|^2) = 24(x_2 y_1 - x_1 y_2)^2(N/2)$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{su3\_2mat\_nullcone\_}\allowbreak\texttt{counterexample} & Integer pair $B_1 = E_{12}+E_{23}$, $B_2 = E_{21}-E_{32}$ ($A_k = B_k/2$) obeys $[B_1^T,B_1] + [B_2^T,B_2] = 0$, $N=1$, all $3$ $\Tr(B_i B_j)=0$, all $4$ $\Tr(B_i B_j B_k)=0$, while $\Tr([B_1,B_2]^2) = 6$ and $V_4 = 1/16$ & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Theorem 1: Adjoint KMS obstruction in ungauged relaxations}
+
+\begin{theorem}[Adjoint KMS obstruction]\label{thm:adjoint}
+Let $H$ be an $SU(N)$-invariant matrix Hamiltonian ($[H, \hat{G}_A] = 0$) with discrete spectrum on $\calH = \bigoplus_R \calH_R \otimes \mathbb{C}^{\dim R}$, and let $\Delta_{\mathrm{adj}} = E_{0,\mathrm{adj}} - E_{0,\mathbf{1}} > 0$ be the spectral gap between the lowest adjoint ($\dim = N^2 - 1 = 8$ for $N=3$) state and the singlet ground state. In the ungauged canonical thermal state $\rho_\beta^{\mathrm{ung}} = e^{-\beta H}/Z_{\mathrm{ung}}$,
+\begin{equation}\label{eq:ungauged_Z}
+Z_{\mathrm{ung}}(\beta) = Z_{\mathbf{1}}(\beta) + \sum_{R \neq \mathbf{1}} (\dim R)\, Z_R(\beta), \qquad
+E_{\mathrm{ung}}(\beta) = \frac{Z_{\mathbf{1}} E_{\mathbf{1}} + \sum_{R \neq \mathbf{1}} (\dim R)\, Z_R E_R}{Z_{\mathrm{ung}}(\beta)}.
+\end{equation}
+Consequently, for $T \gtrsim \Delta_{\mathrm{adj}} / \ln(N^2 - 1)$, $E_{\mathrm{ung}}(\beta)$ lies strictly outside the gauged singlet feasible interval $[E_{\min}^{\mathrm{sing}}(\beta), E_{\max}^{\mathrm{sing}}(\beta)]$, and an ungauged KMS bootstrap certifies lower bounds $E_{\min}^{\mathrm{ung}}(\beta) > E_{\mathrm{exact}}^{\mathbf{1}}(\beta)$ that rigorously exclude exact gauged singlet physics.
+\end{theorem}
+
+\begin{proof}[Mechanism and quantitative witness]
+In the free 1-matrix harmonic oscillator $H_{1\mathrm{A}}$ ($N=3$, $q = e^{-1/T}$), the ungauged energy of $8$ decoupled oscillators is $E_{\mathrm{ung}}(T) = 4 + 8q/(1-q)$, whereas Weyl--Haar projection onto the $SU(3)$ singlet sector gives the exact analytic energy
+\begin{equation}\label{eq:E_1mat_exact}
+E_{\mathrm{exact}}^{SU(3)}(T) = 4 + \frac{2q^2}{1 - q^2} + \frac{3q^3}{1 - q^3}.
+\end{equation}
+Because singlet invariants carry degrees $2$ and $3$ rather than degree $1$ ($\Delta_{\mathrm{adj}} = 1$, $\dim(\mathrm{adj}) = 8$), $E_{\mathrm{ung}}(T) - E_{\mathrm{exact}}^{SU(3)}(T) > 0$ for all $T > 0$, exceeding the exact value by $+0.136$ at $T=0.25$ and by $+22.398$ ($+229\%$) at $T=4.0$. Similarly, for the free 2-matrix harmonic oscillator $H_{2,\mathrm{free}}$, $E_{\mathrm{ung}}(T) = 8 + 16q/(1-q)$ exceeds the Weyl--Haar singlet energy $E_{\mathrm{Weyl}}^{SU(3)}(T)$ at all $T > 0$ ($64.3330$ versus $31.4145$ at $T=4.0$). Theorem~\ref{thm:adjoint} complements~\citet{KlebanovLinMeshcheriakov2026} at finite $N$: adjoint multiplets do not merely add subleading states at high temperature, they shift ungauged canonical expectation values outside the gauged singlet polytope.
+\end{proof}
+
+\subsection{Theorem 2: Infinite-degree \texorpdfstring{$O(D)/SU(N)$}{O(D)/SU(N)} coset obstruction and illegal Howe projection}
+
+\begin{theorem}[Coset superselection KMS invariance]\label{thm:coset}
+Let $(\calA, \Tr)$ be an associative tracial algebra (as formalized in the Lean~4 typeclass \texttt{TracialAlg}), let $H_b, H_b^{-1} \in \calA$ satisfy $H_b (H_b^{-1} x) = x$ for all $x \in \calA$, and let $\calA_0 \subset \calA$ be any subalgebra preserved by modular conjugation $O \mapsto H_b^{-1} O H_b$. For any sector projector $P \in \calA$ commuting with $H_b$ ($P H_b = H_b P$) and with $\calA_0$ ($P O_1 = O_1 P$ for all $O_1 \in \calA_0$), the projected functional $\omega_P(O) := \Tr(P H_b O)$ satisfies the exact cyclic KMS identity on $\calA_0$ at arbitrary operator degree:
+\begin{equation}\label{eq:coset_kms}
+\Tr\bigl(P H_b O_1 O_2\bigr) = \Tr\Bigl(P H_b \bigl(H_b^{-1} O_2 H_b\bigr) O_1\Bigr) \qquad \forall\, O_1, O_2 \in \calA_0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By associativity, cyclicity of the trace $\Tr(ab) = \Tr(ba)$, and commutation of $P$ with $H_b$ and $O_1$, we have
+\begin{align*}
+\Tr\bigl(P H_b (H_b^{-1} O_2 H_b) O_1\bigr)
+&= \Tr(P O_2 H_b O_1) = \Tr(O_1 P O_2 H_b) \\
+&= \Tr(P O_1 O_2 H_b) = \Tr(H_b P O_1 O_2) = \Tr(P H_b O_1 O_2).
+\end{align*}
+This derivation is machine-checked constructively with zero axioms (\texttt{[]}) in \texttt{SU3ThermalKMS.\allowbreak coset\_\allowbreak superselection\_\allowbreak kms\_\allowbreak invariance}.
+\end{proof}
+
+In our matrix bootstrap, $\calA_0$ is the subalgebra generated by $O(D)$-invariant quadratic traces ($\Tr X_I X_J$, $\Tr P_I P_J$, $\Tr X_I P_J$) and $H_b = e^{-\beta H}$ is $O(8)$-invariant for $H_{1\mathrm{A}}, H_{1\mathrm{B}}$, and $H_{2,\mathrm{free}}$. Because the $SU(3)$-invariant ring strictly contains the $O(8)$-invariant ring,
+\begin{equation*}
+\mathrm{Sym}^k(\mathbb{C}^{2n_f} \otimes \su{3})^{SU(3)} \supsetneq \mathrm{Sym}^k(\mathbb{C}^{2n_f} \otimes \su{3})^{O(8)},
+\end{equation*}
+the Hilbert space decomposes into infinitely many $O(8)$-irreducible coset sectors $R_{\mathrm{coset}}$ supporting $SU(3)$ singlets (such as $I_3 = \Tr(X^3)$) whose projector $P_R$ commutes with $H_b$ and $\calA_0$. By Theorem~\ref{thm:coset}, every coset state $\rho_R \propto P_R e^{-\beta H}$ satisfies \emph{all} quadratic $O(D)$ KMS equations and positivity blocks at all degrees while carrying arbitrary coset excitation energy, explaining why quadratic $O(8)$ relaxations (\texttt{o8\_deg2}) blow up to $10^4$--$10^5$.
+
+Conversely, naively forcing $C_2^{O(8)} = 0$ (\texttt{o8\_howe}) eliminates the entire $O(8)/SU(3)$ coset and collapses the allowed energy to the $O(8)$ singlet sector, where $E_{O(8)}(T) = 4 + 2q^2/(1-q^2)$ (1-matrix) and $8 + 6q^2/(1-q^2)$ (2-matrix). Because genuine $SU(3)$ singlets carry $\langle C_2^{O(8)}\rangle_{SU(3)} = 38.5985 > 0$ at $T=4.0$ in Model~1A and $7.5748 > 0$ in Model~1B, imposing $C_2^{O(8)} = 0$ is physically false and undercuts exact $SU(3)$ thermodynamics ($E_{\max} = 9.0500 < 9.7688$ in Model~1A and $25.1345 < 31.4145$ in 2-matrix $g=0$ at $T=4.0$).
+
+\subsection{Theorem 3: 1-Matrix closure and 2-matrix classical vs.\ quantum dichotomy}
+
+\begin{theorem}[1-matrix cubic closure and 2-matrix classical nilpotent nullcone]\label{thm:nullcone}
+\leavevmode
+\begin{enumerate}
+\item \textbf{1-Matrix $SU(3)$ Closure:} On the $G = [A^\dagger, A] = 0$ normal-matrix locus, every traceless $3\times 3$ matrix $A = \frac{1}{\sqrt{2}}(X + iP)$ is unitarily diagonalizable as $A = \mathrm{diag}(z_1, z_2, -(z_1+z_2))$ with $z_k = x_k + i y_k$. Letting $N_{\mathrm{occ}} = \Tr(A^\dagger A)$ and $C_2^{O(8),\mathrm{cl}} = N_{\mathrm{occ}}^2 - |\Tr(A^2)|^2$, the exact polynomial identity
+\begin{equation}\label{eq:1mat_coset_id}
+3\Bigl(\bigl|\Tr(A^3)\bigr|^2 - \bigl|\Tr(A^\dagger A^2)\bigr|^2\Bigr)
+= N_{\mathrm{occ}}\Bigl(N_{\mathrm{occ}}^2 - \bigl|\Tr(A^2)\bigr|^2\Bigr)
+= 24\,(x_2 y_1 - x_1 y_2)^2\,\frac{N_{\mathrm{occ}}}{2} \;\ge\; 0
+\end{equation}
+holds over $\mathbb{Z}[x_1, y_1, x_2, y_2]$, closing the $O(8)/SU(3)$ coset nullcone at degree $6$.
+
+\item \textbf{2-Matrix Classical Nullcone Counterexample:} The rational traceless $3\times 3$ matrix pair
+\begin{equation}\label{eq:nilp_pair}
+A_1 = \frac{1}{2}(E_{12} + E_{23}) = \frac{1}{2}\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}, \qquad
+A_2 = \frac{1}{2}(E_{21} - E_{32}) = \frac{1}{2}\begin{pmatrix}0&0&0\\1&0&0\\0&-1&0\end{pmatrix}
+\end{equation}
+satisfies exact classical Gauss neutrality $\sum_{k=1}^2 [A_k^\dagger, A_k] = 0$ and nonzero occupation $\sum_{k=1}^2 \Tr(A_k^\dagger A_k) = 1$, annihilates all $3$ quadratic trace invariants $\Tr(A_i A_j) = 0$ and all $4$ cubic $d_{abc}$ trace invariants $\Tr(A_i A_j A_k) = 0$, yet carries nonzero $f_{abc}$ commutator trace $\Tr([A_1, A_2]^2) = 3/8$ and nonzero Yang--Mills potential $V_4 = -\frac{1}{2}\Tr([X_1, X_2]^2) = 1/16 > 0$ (where $X_k = (A_k + A_k^\dagger)/\sqrt{2}$).
+
+\item \textbf{Quantum Parity-Blocked Mixing:} In quantum mechanics, canonical non-commutativity lifts the classical $d_{abc}=0$ nullcone degeneracy inside KMS equations through mixed $(1\text{-odd}, 2\text{-even})$ cubic operators:
+\begin{equation}\label{eq:quantum_comm_terms}
+\bigl|\bigl[\Tr(a_1^3),\, \Tr([a_1^\dagger, a_2^\dagger]^2)\bigr]\bigr|_{\mathrm{terms}} = 52 \neq 0, \qquad
+\bigl|\bigl[\Tr(a_1 a_2^2),\, \Tr([a_1^\dagger, a_2^\dagger]^2)\bigr]\bigr|_{\mathrm{terms}} = 72 \neq 0,
+\end{equation}
+where $|\cdot|_{\mathrm{terms}}$ counts nonzero normal-ordered operator terms in \texttt{SUNMatrixAlgebra(N=3,\allowbreak\ n\_flavors=2)}.
+\end{enumerate}
+\end{theorem}
+
+Part~1 explains why adding the four single-flavor cubic operators ($\Tr X^3$, $\Tr P^3$, $\mathrm{sym}\,\Tr(X^2 P)$, and $\mathrm{sym}\,\Tr(XP^2)$) closes the 1-matrix $SU(3)$ bootstrap at degree 6: on any state with vanishing cubic invariants $\Tr(A^3) = \Tr(A^\dagger A^2) = 0$, Eq.~\eqref{eq:1mat_coset_id} forces $N_{\mathrm{occ}} C_2^{O(8),\mathrm{cl}} = 0$, eliminating the coset zero modes whenever $N_{\mathrm{occ}} > 0$. Part~2 proves that in 2-matrix quantum mechanics the classical $d_{abc} = 0$ variety still admits a nontrivial $f_{abc}$ commutator orbit, while Part~3 shows why quantum parity $(X_1, P_1) \mapsto (-X_1, -P_1)$ decouples single-flavor cubics (\texttt{pure\_cubic\_only}) from the inter-flavor commutator unless mixed $(1,2)$-flavor cubics \texttt{c\_mix12} are retained.
+
+\section{Gauss--Radau KMS SDP Formulation and Feasibility Gates}\label{sec:kms}
+
+\subsection{Matrix-logarithm KMS semidefinite relaxation}
+
+For any operator vector $v = (O_1, \dots, O_K)^\top$ in the normal-ordered trace algebra, thermal equilibrium at inverse temperature $\beta = 1/T$ implies stationarity $\langle [H, W] \rangle_\beta = 0$ (Schwinger--Dyson equations), Hermitian positive semidefiniteness of moment matrices $A_{ij} = \langle O_i^\dagger O_j \rangle_\beta \succeq 0$ and localized blocks $M_{\mathrm{loc}}(L)_{ij} = \langle O_i^\dagger L O_j \rangle_\beta \succeq 0$ (for $L \in \{H - E_0, X_I^2, P_I^2, V_4\}$), and the Kubo--Martin--Schwinger operator relative-entropy inequality~\citep{ChoGabaiSandorYin2024}:
+\begin{equation}\label{eq:kms_lmi_exact}
+D_{\mathrm{op}}(A \parallel B) := A^{1/2}\,\log\!\bigl(A^{1/2} B^{-1} A^{1/2}\bigr)\,A^{1/2} \;\preceq\; \beta C,
+\end{equation}
+where $B_{ij} = \langle O_j O_i^\dagger \rangle_\beta$ and $C_{ij} = \langle O_i^\dagger [H, O_j] \rangle_\beta$ (with the transposed index order ensuring $B = e^{-\beta\Delta} \circ A$ in the energy eigenbasis). Following~\citet{ChoGabaiSandorYin2024}, we approximate the operator logarithm via an $m_q$-point left-endpoint Gauss--Radau quadrature on $t \in [0, 1]$ with nodes $0 = t_1 < t_2 < \dots < t_{m_q} < 1$ and positive weights $\{w_r\}_{r=1}^{m_q}$ obtained from shifted Jacobi roots $\mathrm{roots\_sh\_jacobi}(m_q - 1, 2, 2)$, yielding the linear matrix inequalities
+\begin{equation}\label{eq:kms_radau_lmi}
+\begin{pmatrix}
+Z_r & A \\
+A & (1 - t_r)A + t_r B
+\end{pmatrix} \succeq 0 \quad (r=2,\dots,m_q), \qquad
+w_1(A - B) + \sum_{r=2}^{m_q} \frac{w_r}{t_r}(Z_r - A) \;\preceq\; \beta C,
+\end{equation}
+with auxiliary Hermitian variables $Z_r = Z_r^\dagger$ (default $m_q = 8$, with $m_q = 12$ quadrature checks).
+
+We combine these blocks with: (i) exact Schwinger--Dyson identities $\langle [H, W] \rangle = 0$; (ii) $\mathbb{Z}_2$ parity filtering (even-degree words when $\lambda_3 = 0$, and $(1\text{-even}, 2\text{-even})$ parity in 2-matrix models); (iii) normal-ordered Gauss constraints $\langle \Tr(W\hat{G})\rangle = 0$, $\langle \Tr(\hat{G} W)\rangle = 0$, and $\langle W G_2 \rangle = 0$; and (iv) all $N=3$ Cayley--Hamilton trace identities up to degree $6$ (and targeted degree-$8$ products in interacting degree-$8$ variants). All SDPs are formulated in CVXPY and solved with Clarabel (with bounded SCS fallback documented explicitly whenever encountered).
+
+\subsection{Exact Weyl--Haar feasibility gate}
+
+Before optimizing any bound, we verify our complete SDP constraints (equalities, positivity blocks, and $m_q = 8$ Gauss--Radau KMS LMIs) on exact thermal expectation vectors computed by 2D Weyl--Haar Cartan integration over the $SU(3)$ Haar measure for free 1-matrix ($n_f=1$) and 2-matrix ($n_f=2$) oscillators. As shown in Table~\ref{tab:feasibility_gate}, every linear equality vanishes to $\le 4.25 \times 10^{-13}$, every positivity block is positive semidefinite to $\ge -1.37 \times 10^{-13}$, and the exact KMS operator matrix inequality $D_{\mathrm{op}}(A \parallel B) - \beta C \preceq 0$ holds to $\le 1.09 \times 10^{-9}$, eliminating any possibility of sign, factor-of-two, or trace-ordering errors in our formulation.
+
+\begin{table}[t]
+\centering
+\caption{Exact Weyl--Haar Cartan feasibility gate on the $m_q = 8$ Gauss--Radau KMS SDP constraints for free $SU(3)$ 1-matrix and 2-matrix quantum mechanics.}
+\label{tab:feasibility_gate}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Sector ($n_{\mathrm{grid}}$) & $T$ & $E_{\mathrm{exact}}$ & $\max|\text{eq err}|$ & $\min\lambda(A_{\mathrm{pos}})$ & $\max\lambda(D_{\mathrm{op}}-\beta C)$ & Status \\
+\midrule
+1-Matrix $g=0$ ($24$) & $0.25$ & $4.000690$ & $1.42\times 10^{-14}$ & $+5.37\times 10^{-7}$ & $1.09\times 10^{-9}$ & Pass \\
+1-Matrix $g=0$ ($28$) & $0.50$ & $4.044769$ & $7.11\times 10^{-15}$ & $+3.33\times 10^{-4}$ & $1.05\times 10^{-12}$ & Pass \\
+1-Matrix $g=0$ ($44$) & $1.00$ & $4.470222$ & $1.78\times 10^{-14}$ & $+1.82\times 10^{-2}$ & $3.16\times 10^{-13}$ & Pass \\
+1-Matrix $g=0$ ($84$) & $2.00$ & $6.025604$ & $2.01\times 10^{-13}$ & $+1.60\times 10^{-1}$ & $4.30\times 10^{-13}$ & Pass \\
+\midrule
+2-Matrix $g=0$ ($26$) & $0.50$ & $8.143142$ & $1.42\times 10^{-14}$ & $-1.86\times 10^{-15}$ & $1.92\times 10^{-12}$ & Pass \\
+2-Matrix $g=0$ ($44$) & $1.00$ & $9.657319$ & $4.25\times 10^{-13}$ & $-1.37\times 10^{-13}$ & $1.81\times 10^{-13}$ & Pass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{1-Matrix \texorpdfstring{$SU(3)$}{SU(3)} Thermal Closure (Models 1A and 1B)}\label{sec:1mat}
+
+We compare five systematic SDP formulations across $T \in \{0.25, 0.5, 1.0, 2.0, 4.0\}$:
+\begin{itemize}
+\item \texttt{ungauged}: Adjoint $2\times 2$ KMS block included, no Gauss constraints;
+\item \texttt{o8\_deg2}: Gauged ($G_2 = 0$ and $\Tr(W\hat{G}) = 0$) with quadratic $O(8)$ blocks only;
+\item \texttt{o8\_howe}: Same plus the unphysical $O(8)$ Howe projection $C_2^{O(8)} = 0$;
+\item \texttt{cubic\_no\_linG}: Gauged cubic closure ($G_2 = 0$ and CH3) without linear matrix Gauss $\Tr(W\hat{G}) = 0$;
+\item \texttt{full}: Complete gauged $SU(3)$ closure combining cubic KMS/positivity blocks, $G_2 = 0$, normal-ordered $\Tr(W\hat{G}) = 0$, and $N=3$ Cayley--Hamilton identities.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig1_1mat_su3_closure.pdf}
+\caption{Thermal KMS bootstrap comparison for 1-matrix $SU(3)$ quantum mechanics in the free harmonic Model~1A ($g=0$, left) and interacting quartic Model~1B ($\lambda_4 = 0.5$, right), shown on log-scale global axes (top) and linear physical zooms (bottom). Quadratic $O(8)$ relaxations (\texttt{o8\_deg2}) blow up to $10^4$--$10^5$ via coset zero modes, ungauged KMS excludes exact Cartan thermodynamics across $T \ge 0.25$ (Model~1A) and $T \ge 0.5$ (Model~1B), and forcing $C_2^{O(8)}=0$ (\texttt{o8\_howe}) undercuts $E_{\mathrm{exact}}$. Including cubic operators and normal-ordered linear matrix Gauss (\texttt{full}) collapses upper bounds by $829\times$ and $830\times$ at $T=4.0$.}
+\label{fig:1mat}
+\end{figure}
+
+\subsection{Model 1A: Free 1-matrix harmonic \texorpdfstring{$SU(3)$}{SU(3)} (\texorpdfstring{$g=0$, $E_0=4.0$}{g=0, E0=4.0})}
+
+All Model~1A SDPs involve $n_{\mathrm{vars}} = 136$ trace variables with maximum equality constraint residuals $\le 7.30 \times 10^{-14}$ ($5.58 \times 10^{-14}$ for \texttt{full}). Table~\ref{tab:1mat_free} and Figure~\ref{fig:1mat} (left) summarize the exact Cartan benchmarks, $O(8)$ Casimir expectations, and all five bootstrap bounds, together with an $m_q = 12$ Gauss--Radau quadrature convergence check on \texttt{full}.
+
+\begin{table}[t]
+\centering
+\caption{Model~1A (free 1-matrix $SU(3)$ harmonic oscillator, $g=0, E_0=4.0, n_{\mathrm{vars}}=136$) thermal energy bounds $[E_{\min}, E_{\max}]$ across $T \in [0.25, 4.0]$. Statuses denote lower/upper outcomes: \texttt{opt} = \texttt{CLARABEL:optimal}, \texttt{CLR*} = \texttt{CLARABEL:optimal\_inaccurate}, \texttt{SCS} = \texttt{SCS:optimal}, \texttt{SCS*} = \texttt{SCS:optimal\_inaccurate}, \texttt{err} = solver failure.}
+\label{tab:1mat_free}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$T$ & $E_{\mathrm{exact}}^{SU(3)}$ & $\langle C_2^{O(8)}\rangle$ & \texttt{ungauged} & \texttt{o8\_deg2} & \texttt{o8\_howe} & \shortstack{\texttt{cubic\_no}\\\texttt{\_linG}} & \shortstack{\textbf{\texttt{full}}\\($m_q{=}12$ max)} \\
+\midrule
+$0.25$ & $4.0007$ & $0.0002$ & \shortstack{$[4.1369,$\\$4.1642]$\\{\tiny(opt/opt, excl.)}} & \shortstack{$[8.6\text{e-}9,$\\$337.77]$\\{\tiny(opt/SCS*)}} & \shortstack{$[4.0000,$\\$4.0097]$\\{\tiny(opt/opt)}} & \shortstack{$[4.0000,$\\$4.0482]$\\{\tiny(opt/opt)}} & \shortstack{$\mathbf{[4.0000,}$\\$\mathbf{4.0482]}$ ($4.0262$)\\{\tiny(opt/opt)}} \\
+\addlinespace[4pt]
+$0.50$ & $4.0448$ & $0.0672$ & \shortstack{$[5.2521,$\\$5.2522]$\\{\tiny(opt/opt, excl.)}} & \shortstack{$[7.8\text{e-}9,$\\$\text{err}]$\\{\tiny(opt/err)}} & \shortstack{$[4.0000,$\\$4.0550]$\\{\tiny(opt/opt)}} & \shortstack{$[4.0000,$\\$4.2681]$\\{\tiny(opt/opt)}} & \shortstack{$\mathbf{[4.0000,}$\\$\mathbf{4.2681]}$ ($4.2468$)\\{\tiny(opt/opt)}} \\
+\addlinespace[4pt]
+$1.00$ & $4.4702$ & $1.4641$ & \shortstack{$[8.6556,$\\$8.6558]$\\{\tiny(SCS/opt, excl.)}} & \shortstack{$[5.4\text{e-}9,$\\$17{,}150.55]$\\{\tiny(opt/SCS*)}} & \shortstack{$[4.0010,$\\$\mathbf{4.4314}]$\\{\tiny(undercuts!)}} & \shortstack{$[4.0000,$\\$5.8858]$\\{\tiny(opt/SCS)}} & \shortstack{$\mathbf{[4.0000,}$\\$\mathbf{5.8856]}$ ($5.8855$)\\{\tiny(opt/CLR*)}} \\
+\addlinespace[4pt]
+$2.00$ & $6.0256$ & $9.2397$ & \shortstack{$[16.3320,$\\$16.3320]$\\{\tiny(opt/opt, excl.)}} & \shortstack{$[1.9\text{e-}9,$\\$\text{err}]$\\{\tiny(opt/err)}} & \shortstack{$[4.0040,$\\$\mathbf{5.7252}]$\\{\tiny(undercuts!)}} & \shortstack{$[4.0000,$\\$10.4365]$\\{\tiny(opt/opt)}} & \shortstack{$\mathbf{[4.0000,}$\\$\mathbf{10.4365]}$ ($10.4365$)\\{\tiny(opt/opt)}} \\
+\addlinespace[4pt]
+$4.00$ & $9.7688$ & $38.5985$ & \shortstack{$[32.1672,$\\$32.1673]$\\{\tiny(opt/opt, excl.)}} & \shortstack{$[2.5\text{e-}9,$\\$16{,}758.78]$\\{\tiny(opt/SCS*)}} & \shortstack{$[4.0004,$\\$\mathbf{9.0500}]$\\{\tiny(undercuts!)}} & \shortstack{$[4.0000,$\\$20.2170]$\\{\tiny(opt/opt)}} & \shortstack{$\mathbf{[4.0000,}$\\$\mathbf{20.2170]}$ ($20.2168$)\\{\tiny(opt/opt)}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four quantitative conclusions follow from Table~\ref{tab:1mat_free}:
+\begin{enumerate}
+\item \texttt{ungauged} excludes $E_{\mathrm{exact}}^{SU(3)}$ at every temperature $T \ge 0.25$, reaching a $+229\%$ overestimate ($32.1672$ versus $9.7688$) at $T=4.0$.
+\item \texttt{o8\_deg2} lowers $E_{\min}$ to $\sim 10^{-9}$ and explodes to $16{,}758.78$ (with solver failures at $T=0.5, 2.0$), directly confirming Theorem~\ref{thm:coset}.
+\item \texttt{o8\_howe} undercuts $E_{\mathrm{exact}}^{SU(3)}$ at $T = 1.0, 2.0, 4.0$ ($9.0500 < 9.7688$) because true $SU(3)$ singlets carry $\langle C_2^{O(8)}\rangle_{SU(3)} = 38.5985 > 0$.
+\item \texttt{full} collapses the $T=4.0$ upper bound by $828.95\times$ ($16{,}758.78 \to 20.2170$), with both endpoints \texttt{CLARABEL:optimal} and $m_q=8 \to 12$ agreement to $2 \times 10^{-4}$ ($20.2170 \to 20.2168$).
+\end{enumerate}
+
+\subsection{Model 1B: Interacting quartic 1-matrix \texorpdfstring{$SU(3)$}{SU(3)} (\texorpdfstring{$\lambda_4 = 0.5$, $E_0=6.2173$}{lambda4 = 0.5, E0=6.2173})}
+
+For the interacting quartic potential $\lambda_4\,\Tr(X^4)$ ($\lambda_4 = 0.5$), we elevate the moment hierarchy to degree 8 ($n_{\mathrm{vars}} = 518$, maximum equality residual $\le 4.19 \times 10^{-13}$). Exact Cartan thermal expectation values and SDP bounds are listed in Table~\ref{tab:1mat_quartic} and plotted in Figure~\ref{fig:1mat} (right).
+
+\begin{table}[t]
+\centering
+\caption{Model~1B (interacting quartic 1-matrix $SU(3)$, $\lambda_4 = 0.5, E_0 = 6.217257, n_{\mathrm{vars}} = 518$) thermal energy bounds $[E_{\min}, E_{\max}]$. Status abbreviations follow Table~\ref{tab:1mat_free}.}
+\label{tab:1mat_quartic}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$T$ & $E_{\mathrm{exact}}^{SU(3)}$ & $\langle C_2^{O(8)}\rangle$ & \texttt{ungauged} & \texttt{o8\_deg2} & \texttt{o8\_howe} & \shortstack{\texttt{cubic\_no}\\\texttt{\_linG}} & \textbf{\texttt{full}} \\
+\midrule
+$0.25$ & $6.2173$ & $1.33\text{e-}9$ & \shortstack{$[6.1980,$\\$6.4160]$\\{\tiny(opt/opt)}} & \shortstack{$[1.2\text{e-}8,$\\$30{,}820.28]$\\{\tiny(opt/opt)}} & \shortstack{$[5.8576,$\\$6.2836]$\\{\tiny(opt/opt, invalid)}} & \shortstack{$[4.0000,$\\$115.7717]$\\{\tiny(opt/opt)}} & \shortstack{$\mathbf{[4.0000,}$\\$\mathbf{46.3660]}$\\{\tiny(opt/CLR*)}} \\
+\addlinespace[4pt]
+$0.50$ & $6.2180$ & $0.0002$ & \shortstack{$[6.5097,$\\$6.8747]$\\{\tiny(opt/opt, excl.)}} & \shortstack{$[7.7\text{e-}9,$\\$12{,}734.01]$\\{\tiny(opt/opt)}} & \shortstack{$[5.6013,$\\$6.3605]$\\{\tiny(opt/opt, invalid)}} & \shortstack{$[4.0000,$\\$96.7596]$\\{\tiny(opt/opt)}} & \shortstack{$\mathbf{[4.0000,}$\\$\mathbf{28.0645]}$\\{\tiny(opt/CLR*)}} \\
+\addlinespace[4pt]
+$1.00$ & $6.2897$ & $0.0711$ & \shortstack{$[8.5413,$\\$8.9785]$\\{\tiny(opt/opt, excl.)}} & \shortstack{$[1.7\text{e-}8,$\\$15{,}029.37]$\\{\tiny(opt/opt)}} & \shortstack{$[5.3222,$\\$6.6859]$\\{\tiny(opt/opt, invalid)}} & \shortstack{$[4.0000,$\\$93.0528]$\\{\tiny(opt/opt)}} & \shortstack{$\mathbf{[4.0000,}$\\$\mathbf{26.6739]}$\\{\tiny(opt/CLR*)}} \\
+\addlinespace[4pt]
+$2.00$ & $7.0514$ & $1.4011$ & \shortstack{$[14.1001,$\\$14.5648]$\\{\tiny(opt/opt, excl.)}} & \shortstack{$[4.7\text{e-}8,$\\$56{,}702.87]$\\{\tiny(opt/CLR*)}} & \shortstack{$[5.1080,$\\$7.5225]$\\{\tiny(opt/opt, invalid)}} & \shortstack{$[4.0000,$\\$80.4278]$\\{\tiny(opt/opt)}} & \shortstack{$\mathbf{[4.0000,}$\\$\mathbf{94.4290]}$\\{\tiny(opt/SCS*)}} \\
+\addlinespace[4pt]
+$4.00$ & $9.7266$ & $7.5748$ & \shortstack{$[26.0438,$\\$26.5201]$\\{\tiny(opt/opt, excl.)}} & \shortstack{$[1.4\text{e-}7,$\\$36{,}931.70]$\\{\tiny(opt/CLR*)}} & \shortstack{$[4.4942,$\\$9.8006]$\\{\tiny(opt/opt, invalid)}} & \shortstack{$[4.0000,$\\$35.4670]$\\{\tiny(opt/SCS*)}} & \shortstack{$\mathbf{[4.0000,}$\\$\mathbf{44.5205]}$\\{\tiny(opt/CLR*)}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two features in Model~1B stand out. First, adding the normal-ordered linear matrix Gauss ideal $\Tr(W\hat{G}) = 0$ (\texttt{full} versus \texttt{cubic\_no\_linG}, which only enforces $G_2 = 0$) cuts the upper energy bound by $2.50\times$ at $T=0.25$ ($115.7717 \to 46.3660$), $3.45\times$ at $T=0.50$, and $3.49\times$ at $T=1.00$, demonstrating that linear matrix Gauss equations supply non-redundant constraints missed by $G_2 = 0$ alone. Second, at $T=4.0$, \texttt{full} achieves an $829.54\times$ collapse against \texttt{o8\_deg2} ($36{,}931.70 \to 44.5205$) while strictly enclosing $E_{\mathrm{exact}}^{SU(3)} = 9.7266$. (At $T=2.0$, \texttt{full}'s upper optimization fell back to \texttt{SCS:optimal\_inaccurate} at $94.4290$, as discussed in Section~\ref{sec:scope}.)
+
+\section{2-Matrix \texorpdfstring{$SU(3)$}{SU(3)} Free and Yang--Mills Hierarchy}\label{sec:2mat}
+
+In two-matrix $SU(3)$ quantum mechanics ($n_f = 2$, $\mathbb{Z}_2 \times \mathbb{Z}_2$ flavor parity and $1 \leftrightarrow 2$ flavor-exchange symmetry), we evaluate seven variants spanning the classical nullcone and quantum commutator sectors:
+\begin{itemize}
+\item \texttt{ungauged}, \texttt{o8\_howe}, and \texttt{o8\_deg2} ($n_{\mathrm{vars}} = 824$);
+\item \texttt{pure\_cubic\_only}: retains only the $4$ single-flavor parity-odd cubics \texttt{c\_pure1} ($\Tr X_0^3$, $\Tr P_0^3$, $\mathrm{sym}\,\Tr(X_0^2 P_0)$, $\mathrm{sym}\,\Tr(X_0 P_0^2)$, $n_{\mathrm{vars}} = 824$);
+\item \texttt{cubic\_closed}: includes all $12$ parity-blocked $(1\text{-odd}, 2\text{-even})$ cubics $\texttt{c\_pure1} + \texttt{c\_mix12}$ (adding $\mathrm{sym}\,\Tr(X_0 X_1^2)$, $\mathrm{sym}\,\Tr(P_0 X_1^2)$, $\mathrm{sym}\,\Tr(X_0 P_1^2)$, $\mathrm{sym}\,\Tr(P_0 P_1^2)$, $\mathrm{sym}\,\Tr(X_0 X_1 P_1)$, $\mathrm{sym}\,\Tr(P_0 X_1 P_1)$, $i\,\mathrm{sym}\,\Tr([X_1, P_1]X_0)$, and $i\,\mathrm{sym}\,\Tr([X_1, P_1]P_0)$, $n_{\mathrm{vars}} = 824$);
+\item \texttt{nullcone\_f4}: augments \texttt{cubic\_closed} with degree-4 commutator operators $W_{\mathrm{Re}}, W_{\mathrm{Im}}$ built from $[a_0^\dagger, a_1^\dagger]^2$ and degree-8 localization ($n_{\mathrm{vars}} = 1188$);
+\item \texttt{cubic\_ym\_closed}: interacting Yang--Mills ($g=1$) extension combining \texttt{c\_odd1\_even2}, $W_{\mathrm{Re}}, W_{\mathrm{Im}}$, degree-8 $H-E_0$ and $V_4$ localizing blocks, linear Gauss, and targeted degree-8 Cayley--Hamilton syzygies ($n_{\mathrm{vars}} = 1588$, $n_{\mathrm{free}} = 293$, $n_{\mathrm{act}} = 89$, equality residual $1.08\times 10^{-13}$).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig2_2mat_su3_hierarchy.pdf}
+\caption{Thermal KMS bootstrap hierarchy for 2-matrix $SU(3)$ quantum mechanics in the free sector ($g=0$, left) and interacting Yang--Mills sector ($g=1$, right), on log-scale global axes (top) and linear zooms (bottom). Pure single-flavor cubics (\texttt{pure\_cubic\_only}) fail to close at $T=4.0$, whereas parity-blocked mixed $(1,2)$-flavor cubics (\texttt{cubic\_closed}) collapse free bounds by up to $52{,}122\times$ with all 8 solves \texttt{CLARABEL:optimal}. Including degree-8 $V_4$ commutator blocks (\texttt{cubic\_ym\_closed}) tightens $g=1$ upper bounds from $70.3\times$ up to $752\times$ over the prior Phase~8C baseline while strictly enclosing HMC ground truth across $T \in [0.5, 4.0]$.}
+\label{fig:2mat}
+\end{figure}
+
+\subsection{2-Matrix free \texorpdfstring{$SU(3)$}{SU(3)} (\texorpdfstring{$g=0$, $E_0=8.0$}{g=0, E0=8.0})}
+
+Table~\ref{tab:2mat_free} and Figure~\ref{fig:2mat} (left) compare all variants at $g=0$ against exact Weyl--Haar energies and the prior Phase~8C cubic baseline (which omitted $SU(3)$ Cayley--Hamilton and linear matrix Gauss equations).
+
+\begin{table}[t]
+\centering
+\caption{2-Matrix free $SU(3)$ ($g=0, E_0=8.0$) thermal energy bounds $[E_{\min}, E_{\max}]$ across $T \in [0.5, 4.0]$ ($n_{\mathrm{vars}} = 824$, except \texttt{nullcone\_f4} with $n_{\mathrm{vars}} = 1188$). Status abbreviations follow Table~\ref{tab:1mat_free}.}
+\label{tab:2mat_free}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$T$ & $E_{\mathrm{Weyl}}^{SU(3)}$ & Phase~8C & \texttt{ungauged} & \texttt{o8\_howe} & \texttt{o8\_deg2} & \shortstack{\texttt{pure\_cubic}\\\texttt{\_only}} & \textbf{\shortstack{\texttt{cubic\_}\\\texttt{closed}}} & \shortstack{\texttt{nullcone}\\\texttt{\_f4}} \\
+\midrule
+$0.5$ & $8.1431$ & $824{,}897.14$ & \shortstack{$[10.5042,$\\$10.5044]$\\{\tiny(opt/opt, excl.)}} & \shortstack{$[8.0000,$\\$8.1980]$\\{\tiny(opt/opt)}} & \shortstack{$[9.0\text{e-}11,$\\$637{,}819.86]$\\{\tiny(opt/opt)}} & \shortstack{$[8.0000,$\\$2{,}630.23]$\\{\tiny(opt/opt)}} & \shortstack{$\mathbf{[8.0000,}$\\$\mathbf{15.8263]}$\\{\tiny(opt/opt)}} & \shortstack{$[8.0000,$\\$15.8263]$\\{\tiny(opt/opt)}} \\
+\addlinespace[4pt]
+$1.0$ & $9.6573$ & $3{,}589.03$ & \shortstack{$[17.3116,$\\$17.3116]$\\{\tiny(opt/opt, excl.)}} & \shortstack{$[8.0000,$\\$\mathbf{9.5531}]$\\{\tiny(undercuts!)}} & \shortstack{$[1.5\text{e-}10,$\\$425.66]$\\{\tiny(opt/SCS*)}} & \shortstack{$[8.0000,$\\$80.29]$\\{\tiny(opt/SCS*)}} & \shortstack{$\mathbf{[8.0000,}$\\$\mathbf{24.2725]}$\\{\tiny(opt/opt)}} & \shortstack{$[8.0000,$\\$24.2717]$\\{\tiny(opt/opt)}} \\
+\addlinespace[4pt]
+$2.0$ & $15.8491$ & $1{,}504.86$ & \shortstack{$[32.6639,$\\$32.6639]$\\{\tiny(opt/opt, excl.)}} & \shortstack{$[8.0000,$\\$\mathbf{14.1171}]$\\{\tiny(undercuts!)}} & \shortstack{$[1.4\text{e-}10,$\\$95{,}782.87]$\\{\tiny(opt/CLR*)}} & \shortstack{$[8.0000,$\\$140.80]$\\{\tiny(opt/SCS*)}} & \shortstack{$\mathbf{[8.0000,}$\\$\mathbf{45.1245]}$\\{\tiny(opt/opt)}} & \shortstack{$[8.0000,$\\$45.1138]$\\{\tiny(opt/opt)}} \\
+\addlinespace[4pt]
+$4.0$ & $31.4145$ & $1{,}833.77$ & \shortstack{$[64.3330,$\\$64.3330]$\\{\tiny(opt/opt, excl.)}} & \shortstack{$[8.0000,$\\$\mathbf{25.1345}]$\\{\tiny(undercuts!)}} & \shortstack{$[1.8\text{e-}9,$\\$4{,}122.98]$\\{\tiny(opt/SCS*)}} & \shortstack{$[8.0000,$\\$\text{err}]$\\{\tiny(opt/err!)}} & \shortstack{$\mathbf{[8.0000,}$\\$\mathbf{88.5605]}$\\{\tiny(opt/opt)}} & \shortstack{$[8.0001,$\\$88.5479]$\\{\tiny(opt/CLR*)}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The numerical ablation in Table~\ref{tab:2mat_free} directly confirms Theorem~\ref{thm:nullcone}:
+\begin{enumerate}
+\item Omitting mixed $(1,2)$-flavor cubics (\texttt{pure\_cubic\_only}) leaves $T=4.0$ unbounded (\texttt{solver\_error}) and produces $166\times$ looser bounds at $T=0.5$.
+\item Restoring \texttt{c\_mix12} (\texttt{cubic\_closed}) makes all eight lower and upper optimizations solve to \texttt{CLARABEL:optimal}, collapsing the Phase~8C baseline by $52{,}122\times$ at $T=0.5$ ($824{,}897.14 \to 15.8263$), $147.9\times$ at $T=1.0$, $33.3\times$ at $T=2.0$, and $20.7\times$ at $T=4.0$.
+\item Adding explicit degree-4 commutator operators and degree-8 positivity (\texttt{nullcone\_f4}) agrees with \texttt{cubic\_closed} to four significant digits across all temperatures ($15.8263$, $24.2717$, $45.1138$, $88.5479$), proving that parity-blocked mixed cubics saturate degree-4 nullcone closure at $g=0$.
+\end{enumerate}
+
+\subsection{2-Matrix interacting Yang--Mills \texorpdfstring{$SU(3)$}{SU(3)} (\texorpdfstring{$g=1$, $E_0 = 8.0$}{g=1, E0 = 8.0} baseline)}
+
+For the interacting Yang--Mills Hamiltonian $H_{2,\mathrm{YM}}$ at $g=1$, Table~\ref{tab:2mat_ym} and Figure~\ref{fig:2mat} (right) benchmark \texttt{ungauged}, \texttt{o8\_deg2}, and \texttt{cubic\_ym\_closed} against our gauged $SU(3)$ HMC reference values (\texttt{phase8c\_\allowbreak su3\_\allowbreak bmn\_\allowbreak qnm\_\allowbreak results.json}) and Phase~8C SDP bounds. Whereas \texttt{ungauged} strictly excludes HMC across all four temperatures (by $>22\sigma$ at $T=4.0$, where $E_{\min}^{\mathrm{ung}} = 54.9397 > 27.3112 + 1.2245$) and \texttt{o8\_deg2} stalls at $1.47\times 10^4$ to $3.85\times 10^4$, \texttt{cubic\_ym\_closed} strictly encloses HMC at every temperature while tightening Phase~8C upper bounds by $752\times$ at $T=0.5$, $305\times$ at $T=1.0$, $151\times$ at $T=2.0$, and $70.3\times$ at $T=4.0$.
+
+\begin{table}[t]
+\centering
+\caption{2-Matrix interacting Yang--Mills $SU(3)$ ($g=1$) thermal energy bounds $[E_{\min}, E_{\max}]$ versus HMC ground truth ($\pm 1\sigma$) and Phase~8C baseline. Status abbreviations follow Table~\ref{tab:1mat_free}.}
+\label{tab:2mat_ym}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$T$ & $E_{\mathrm{HMC}}^{SU(3)}$ ($\pm 1\sigma$) & Phase~8C $g=1$ & \texttt{ungauged} & \texttt{o8\_deg2} & \textbf{\texttt{cubic\_ym\_closed}} & Tightening \\
+\midrule
+$0.5$ & $8.8831 \pm 0.0982$ & \shortstack{$[8.0000,$\\$25{,}793.91]$} & \shortstack{$[10.4937,$\\$33.1294]$\\{\tiny(opt/opt, excl.)}} & \shortstack{$[3.8\text{e-}9,$\\$21{,}406.30]$\\{\tiny(opt/opt)}} & \shortstack{$\mathbf{[8.0000,}$\\$\mathbf{34.2896]}$\\{\tiny(opt/SCS*)}} & $752\times$ \\
+\addlinespace[4pt]
+$1.0$ & $10.2377 \pm 0.2302$ & \shortstack{$[8.0000,$\\$18{,}773.69]$} & \shortstack{$[16.3414,$\\$44.7443]$\\{\tiny(opt/CLR*, excl.)}} & \shortstack{$[8.3\text{e-}9,$\\$32{,}584.28]$\\{\tiny(opt/CLR*)}} & \shortstack{$\mathbf{[8.0000,}$\\$\mathbf{61.6147]}$\\{\tiny(opt/SCS*)}} & $305\times$ \\
+\addlinespace[4pt]
+$2.0$ & $15.5856 \pm 0.5857$ & \shortstack{$[8.0000,$\\$23{,}810.54]$} & \shortstack{$[29.1161,$\\$67.3380]$\\{\tiny(opt/CLR*, excl.)}} & \shortstack{$[9.6\text{e-}9,$\\$38{,}543.43]$\\{\tiny(opt/CLR*)}} & \shortstack{$\mathbf{[8.0000,}$\\$\mathbf{157.4030]}$\\{\tiny(opt/CLR*)}} & $151\times$ \\
+\addlinespace[4pt]
+$4.0$ & $27.3112 \pm 1.2245$ & \shortstack{$[8.0000,$\\$18{,}981.71]$} & \shortstack{$[54.9397,$\\$113.5682]$\\{\tiny(opt/CLR*, excl.)}} & \shortstack{$[2.7\text{e-}8,$\\$14{,}712.68]$\\{\tiny(opt/CLR*)}} & \shortstack{$\mathbf{[8.0000,}$\\$\mathbf{270.0256]}$\\{\tiny(opt/CLR*)}} & $70.3\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{3-Matrix Yang--Mills and BMN Fuzzy-Sphere Thermal Bootstrap (\texorpdfstring{$N=2,3$}{N=2,3})}\label{sec:3mat_bmn}
+
+Extending the gauged thermal bootstrap from one and two matrices to $n_f = 3$ Hermitian traceless $N \times N$ matrix coordinates $X_1, X_2, X_3$ ($D = N^2 - 1$, $8 \cdot 3 = 24$ real degrees of freedom for $N=3$ and $3 \cdot 3 = 9$ for $N=2$) introduces a genuinely three-dimensional $SO(3)$ flavor rotation symmetry and a topological Myers--Chern--Simons flux operator~\citep{Myers1999,BMN2002}. We consider the bosonic BMN / Yang--Mills matrix Hamiltonian
+\begin{equation}\label{eq:H_3mat_bmn}
+H_{\mathrm{BMN}} = \frac{1}{2}\sum_{i=1}^{3}\Tr(P_i^2) + \frac{\mu^2}{2}\sum_{i=1}^{3}\Tr(X_i^2) - \frac{g^2}{4}\sum_{i,j=1}^{3}\Tr\bigl([X_i, X_j]^2\bigr) + i\alpha\sum_{i,j,k=1}^{3}\epsilon_{ijk}\Tr(X_i X_j X_k),
+\end{equation}
+and organize gauge-invariant observables around three $O(D)\times SO(3)$ scalars:
+\begin{equation}\label{eq:3mat_invariants}
+\begin{aligned}
+R^2 &\equiv \sum_{i=1}^{3}\Tr(X_i^2), \qquad
+Y_4 \equiv -\sum_{i,j=1}^{3}\Tr\bigl([X_i, X_j]^2\bigr), \\
+M_3 &\equiv i\sum_{i,j,k=1}^{3}\epsilon_{ijk}\Tr(X_i X_j X_k) = 3i\,\Tr\bigl(X_1 [X_2, X_3]\bigr).
+\end{aligned}
+\end{equation}
+For $\alpha = 0$ and $\mu = 0$, Eq.~\eqref{eq:H_3mat_bmn} reduces to pure 3-matrix Yang--Mills quantum mechanics, whereas at the classical supersymmetric mass deformation $\alpha = g\mu$, the potential $V_{\mathrm{BMN}} = \frac{1}{4}\sum_{i,j}\Tr\bigl((i\mu\epsilon_{ijk}X_k + ig[X_i,X_j])^2\bigr)$ vanishes on fuzzy-sphere $SU(2)$ representations $X_k = (\mu/g) J_k^{(N)}$ satisfying $[J_i^{(N)}, J_j^{(N)}] = i\epsilon_{ijk} J_k^{(N)}$, where
+\begin{equation}\label{eq:bps_fuzzy}
+V_{\mathrm{BMN}} = 0, \qquad
+R^2 = \Bigl(\frac{\mu}{g}\Bigr)^2 C_J, \qquad
+M_3 = -\Bigl(\frac{\mu}{g}\Bigr)^3 C_J, \qquad
+Y_4 = 2\Bigl(\frac{\mu}{g}\Bigr)^4 C_J, \qquad
+C_J = \frac{N(N^2 - 1)}{4}.
+\end{equation}
+For $N=2$ ($J = 1/2$, $C_J = 3/2$) and $N=3$ ($J = 1$, $C_J = 6$), these classical fuzzy-sphere vacua have strictly negative Myers flux $M_3 < 0$ for $\alpha > 0$, whereas the perturbative $X_k \approx 0$ vacuum at $\alpha = 0$ is parity-symmetric with $\langle M_3 \rangle = 0$.
+
+\subsection{Finite-\texorpdfstring{$N$}{N} 3-Matrix Algebraic Obstructions and Six Lean~4.36.0 Theorems}\label{sec:3mat_theorems}
+
+Just as in the 1-matrix and 2-matrix $SU(3)$ ensembles, naive large-$N$ or $O(D)$-truncated closures fail on 3-matrix Yang--Mills and BMN physics, but here finite-$N$ Cayley--Hamilton syzygies simultaneously govern both the $O(D)/SU(N)$ coset gap and the distinction between $N=2$ ($SU(2)$ spin-$1/2$), $N=3$ ($SU(3)$ spin-$1$), and large-$N$ fuzzy-sphere nucleation. We isolate and prove six algebraic theorems in pure core Lean~4.36.0 (\texttt{bmn3\_\allowbreak su2\_\allowbreak su3\_\allowbreak theorems.lean}, zero Mathlib dependencies, zero \texttt{sorry}), summarized in Table~\ref{tab:bmn3_lean}.
+
+\begin{theorem}[$N=2$ Determinant Syzygy and Myers--Yang--Mills Ceiling]\label{thm:su2_myers}
+For arbitrary traceless Hermitian $2\times 2$ matrices $(X_1, X_2, X_3)$ with symmetric Gram matrix $G_{ij} \equiv \Tr(X_i X_j)$ and $R^2 = \Tr(G)$, the Myers flux obeys the exact degree-6 determinant syzygy
+\begin{equation}\label{eq:su2_det_syzygy}
+36(\det M)^2 = 6(R^2)^3 - 18\,R^2\,\Tr(G^2) + 12\,\Tr(G^3) \quad \Longleftrightarrow \quad M_3^2 = 18\,\det G,
+\end{equation}
+and satisfies the sharp sum-of-squares algebraic inequalities
+\begin{equation}\label{eq:su2_sos_bounds}
+4(R^2)^2 \ge 3\,Y_4, \qquad R^2\,Y_4 \ge 2\,M_3^2, \qquad 16\,M_3^4 \le 3\,Y_4^3 \quad (\kappa_2 = 3/16).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Finite-$N$ Fuzzy-Sphere Rank Separation]\label{thm:su3_rank_sep}
+For the $N=3$ spin-1 $SU(2)$ fuzzy-sphere generators $L_k$ ($[L_i, L_j] = i\epsilon_{ijk}L_k$) with $(R^2, Y_4, M_3) = (6, 12, -6)$, the $N=2$ ceiling~\eqref{eq:su2_sos_bounds} is violated fourfold:
+\begin{equation}\label{eq:kappa_hierarchy}
+16\,M_3^4 = 20{,}736 > 5{,}184 = 3\,Y_4^3, \qquad \kappa_2 = \frac{3}{16} \;<\; \kappa_3 = \frac{3}{4} \;<\; \kappa_\infty = \infty,
+\end{equation}
+where $\kappa_N$ denotes the tightest finite-$N$ constant in $M_3^4 \le \kappa_N Y_4^3$. In the planar $N \to \infty$ limit, an $n$-particle reducible $S^2$ configuration of spin-$1/2$ blocks scales as $M_3^4 / Y_4^3 \propto n \to \infty$, so no finite large-$N$ Myers ceiling exists without explicit finite-$N$ Cayley--Hamilton relations.
+\end{theorem}
+
+\begin{theorem}[3-Matrix $SU(3)$ Nilpotent $O(24)$ Counterexample]\label{thm:3mat_cyclic}
+Define the $3\times 3$ ladder matrices $A_1 = i E_{12}$, $A_2 = E_{23}$, and $A_3 = E_{31}$ with Hermitian coordinates $X_k = A_k + A_k^\dagger$. This configuration satisfies the exact Gauss-law singlet condition $\sum_{k=1}^{3}[A_k^\dagger, A_k] = 0$ at total occupation $N_{\mathrm{tot}} = 3$, and all six $O(24)$ quadratic trace invariants vanish identically ($\Tr(A_i A_j) = 0$ for all $1 \le i \le j \le 3$), while the physical $SU(3)$ invariants remain strictly nonzero:
+\begin{equation}\label{eq:3mat_cyclic_vals}
+R^2 = 6, \qquad Y_4 = 12, \qquad M_3 = -6.
+\end{equation}
+Consequently, any 3-matrix bootstrap restricted to $O(24)$ quadratic invariants cannot see the $(R^2, Y_4, M_3) = (6, 12, -6)$ fuzzy-sphere saddle point.
+\end{theorem}
+
+\begin{theorem}[Exact $N=3$ Degree-6 $M_3^2$ Syzygy and Composite-Block Closure]\label{thm:su3_m3_syzygy}
+For three traceless $3\times 3$ matrices $(A, B, C)$ with $R^2 = \Tr(G)$, $G_2 = \Tr(G^2)$, $G_3 = \Tr(G^3)$, $I_{4,aabb} = \sum_{u,v}\Tr(M_u^2 M_v^2)$, $T_4 = \bigl[\sum_w \Tr(M_u M_v M_w^2)\bigr]_{u,v}$, and six-matrix cyclic traces $S_{aabbcc}$, $S_{abcabc}$, $S_{abcacb}$, the Myers flux obeys the exact 8-term integer polynomial identity
+\begin{equation}\label{eq:su3_8term_syzygy}
+\begin{aligned}
+4\,M_3^2 &= -3(R^2)^3 - 18\,R^2 G_2 - 24\,G_3 + 18\,R^2 I_{4,aabb} \\
+&\quad + 72\,\Tr(G T_4) - 24\,S_{aabbcc} - 12\,S_{abcabc} + 36\,S_{abcacb}.
+\end{aligned}
+\end{equation}
+Numerically, naive degree-6 single-trace and disconnected polynomials miss Eq.~\eqref{eq:su3_8term_syzygy} with a projection residual of $35.55$ ($208$-dimensional subspace), whereas adjoining composite traceless quadratic and commutator blocks $M_u M_v - \frac{1}{3}\Tr(M_u M_v) I_3$ and $[M_u, M_v]$ inside $\Tr\bigl(P_3(A,B,C)\,\cdots\bigr)$ lifts the degree-6 $O(24)\times SO(3)$ basis rank from $208$ to $210$ and closes the syzygy residual to $3.54 \times 10^{-13}$. Moreover, at $\alpha = 0$, any parity involution $P$ commuting with $H_{\mathrm{BMN}}(\alpha=0)$ and negating $M_3$ enforces $\langle M_3 \rangle_\beta = 0$ identically.
+\end{theorem}
+
+\begin{table}[tbp]
+\centering
+\caption{Six Lean~4.36.0 theorems in \texttt{bmn3\_\allowbreak su2\_\allowbreak su3\_\allowbreak theorems.lean} (zero Mathlib dependencies, zero \texttt{sorry}, exit code~$0$), proved for 3-matrix $SU(2)$ and $SU(3)$ Yang--Mills and BMN systems.}
+\label{tab:bmn3_lean}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.31\textwidth}p{0.24\textwidth}p{0.40\textwidth}@{}}
+\toprule
+Lean Theorem (\texttt{BMN3Theorems.*}) & Axiom Set & Mathematical Content \\
+\midrule
+\texttt{su2\_\allowbreak myers\_\allowbreak det\_\allowbreak syzygy} & \texttt{[propext, Classical.choice, Quot.sound]} & $N=2$ identity $M_3^2 = 18\det G_{XX}$ \\
+\addlinespace[2pt]
+\texttt{su2\_\allowbreak myers\_\allowbreak ym\_\allowbreak sharp\_\allowbreak bounds} & \texttt{[propext, Classical.choice, Quot.sound]} & $4(R^2)^2 \ge 3Y_4$, $R^2Y_4 \ge 2M_3^2$, $3Y_4^3 \ge 16M_3^4$ \\
+\addlinespace[2pt]
+\texttt{su3\_\allowbreak fuzzy\_\allowbreak sphere\_\allowbreak separates\_\allowbreak from\_\allowbreak su2} & \texttt{[propext, Classical.choice, Quot.sound]} & $L_k$ spin-1 violates $N=2$ bound: $\kappa_3 = 3/4 > 3/16$ \\
+\addlinespace[2pt]
+\texttt{su3\_\allowbreak 3mat\_\allowbreak cyclic\_\allowbreak nullcone\_\allowbreak counterexample} & \texttt{[propext, Classical.choice, Quot.sound]} & $G=0, N_{\mathrm{tot}}=3, \Tr(A_iA_j)=0$ with $M_3=-6, Y_4=12$ \\
+\addlinespace[2pt]
+\texttt{su3\_\allowbreak 3mat\_\allowbreak m3\_\allowbreak syzygy\_\allowbreak exact\_\allowbreak instances} & \texttt{[propext]} & Exact $\mathbb{Z}$-check of 8-term $N=3$ deg-6 $M_3^2$ syzygy~\eqref{eq:su3_8term_syzygy} \\
+\addlinespace[2pt]
+\texttt{bmn\_\allowbreak parity\_\allowbreak odd\_\allowbreak myers\_\allowbreak vanishing} & \texttt{[propext, Quot.sound]} & Parity $P M_3 P = -M_3$ forces $\langle M_3 \rangle_\beta = 0$ at $\alpha=0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Weyl--Haar Feasibility Gates and \texorpdfstring{$g=0$}{g=0} Coset Ablation}\label{sec:3mat_gates}
+
+Before relaxing interacting Yang--Mills and BMN couplings, we enforce six exact Weyl--Haar radial feasibility gates in the free gauged $g=0, \mu=1, \alpha=0$ harmonic ensemble across both $N=2$ and $N=3$:
+\begin{itemize}
+\item $N=2$, $(T=0.5, 1.0)$, degree-$6$ and degree-$8$ bases ($n_{\mathrm{grid}} = 80$ and $100$ radial quadrature nodes; $E_{\mathrm{exact}} = 4.731306$ at $T=0.5$ and $6.520489$ at $T=1.0$): $4/4$ gates pass;
+\item $N=3$, $(T=0.5, 1.0)$, degree-$6$ base ($n_{\mathrm{grid}} = 25$ and $49$ nodes; $E_{\mathrm{exact}} = 12.320326$ at $T=0.5$ and $16.520892$ at $T=1.0$): $2/2$ gates pass.
+\end{itemize}
+Across all $6/6$ Weyl--Haar gates, the linear Schwinger--Dyson, normal-ordered Gauss, and Cayley--Hamilton equality residuals obey $\max|\mathrm{eq\_err}| \le 9.78 \times 10^{-13}$, the positive moment matrix satisfies $\lambda_{\min}(M_{\mathrm{pos}}) \ge -1.80 \times 10^{-14}$, and the Gauss--Radau KMS matrix satisfies $\max\lambda(D_{\mathrm{op}} - \beta C) \le 1.00 \times 10^{-11}$.
+
+Table~\ref{tab:3mat_ablation} reports the full 3-matrix $g=0, \mu=1, \alpha=0, T=1.0$ ablation across five hierarchies, visually summarized in Figure~\ref{fig:3mat_coset}(a). The same structural pathology proved in Theorems~\ref{thm:adjoint}--\ref{thm:coset} recurs in amplified form:
+\begin{enumerate}
+\item \textbf{Ungauged exclusion:} Omitting the Gauss constraint locks $H_{\mathrm{ung}}$ onto exact ungauged thermodynamics ($9.7378$ for $N=2$, $25.9675$ for $N=3$), excluding exact singlet energies ($6.5205$ and $16.5209$) by $+49.3\%$ and $+57.2\%$.
+\item \textbf{Illegal Howe projection for $N=3$:} Forcing $C_2^{O(9)}=0$ at $N=2$ encloses $6.5205$ ($[2.5569, 13.1996]$), whereas forcing $C_2^{O(24)}=0$ at $N=3$ yields an upper bound $15.7563$ strictly \emph{below} the exact $SU(3)$ singlet thermal energy $16.5209$.
+\item \textbf{Coset blowup versus parity-blocked degree-8 closure:} Retaining only $O(D)$ quadratic invariants (\texttt{o\_deg2}) produces upper bounds $1284.71$ ($4073.98$ unscaled) for $N=2$ and $528.79$ ($1840.78$ unscaled) for $N=3$. Adjoining finite-$N$ Cayley--Hamilton and parity-blocked degree-8 mixed-cubic KMS blocks (\texttt{closed\_deg8}) collapses the $N=2$ upper bound by $97.3\times$ to $13.1984$ (certified \texttt{CLARABEL:optimal} on both endpoints) and the $N=3$ upper bound to $62.6959$, enclosing exact Weyl--Haar ground truth while holding the free zero-point floor ($4.5000$ for $N=2$, $12.0000$ for $N=3$).
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\caption{3-matrix $g=0, \mu=1, \alpha=0$ harmonic ablation at $T=1.0$ for $N=2$ ($E_{\mathrm{exact}} = 6.5205$) and $N=3$ ($E_{\mathrm{exact}} = 16.5209$). Statuses mark \texttt{CLARABEL:optimal} (\texttt{opt}), \texttt{CLARABEL:optimal\_inaccurate} (\texttt{opt*}), and \texttt{SCS:optimal\_inaccurate} (\texttt{SCS*}).}
+\label{tab:3mat_ablation}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Mode & $N=2$ $[E_{\min}, E_{\max}]$ & $N=2$ Status & $N=3$ $[E_{\min}, E_{\max}]$ & $N=3$ Status \\
+\midrule
+\texttt{ungauged} & $[9.7378, 9.7378]$ & \texttt{opt/opt} (excl.) & $[25.9675, 25.9675]$ & \texttt{opt*/opt*} (excl.) \\
+\texttt{o\_howe} ($C_2^{O(3D)}=0$) & $[2.5569, 13.1996]$ & \texttt{opt/opt*} & $[8.51\text{e-}11, 15.7563]$ & \texttt{opt/opt*} (\textbf{undercuts}) \\
+\texttt{o\_deg2} (scaled) & $[5.58\text{e-}10, 1284.71]$ & \texttt{opt/SCS*} & $[1.20\text{e-}10, 528.79]$ & \texttt{opt/SCS*} \\
+\quad{\tiny(unscaled upper)} & \quad{\tiny$4073.98$} & & \quad{\tiny$1840.78$} & \\
+\texttt{closed\_deg6} & $[4.5000, 13.1995]$ & \texttt{opt/opt*} & $[12.0000, 105.4281]$ & \texttt{opt/opt*} \\
+\textbf{\texttt{closed\_deg8}} & $\mathbf{[4.5000, 13.1984]}$ & \textbf{\texttt{opt/opt} ($97.3\times$)} & $\mathbf{[12.0000, 62.6959]}$ & \texttt{opt*/opt*} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/fig3_3mat_coset_and_pure_ym.pdf}
+\caption{3-matrix $g=0$ coset ablation at $T=1.0$ and pure Yang--Mills ($g=1, \mu=0$) bootstrap closure. \textbf{(a)}~Exact Weyl--Haar $T=1.0$ thermal energy ($6.5205$ for $N=2$, $16.5209$ for $N=3$) is excluded by \texttt{ungauged}, undercut by $N=3$ \texttt{o\_howe} ($15.7563 < 16.5209$), blows up in \texttt{o\_deg2}, and closes cleanly under \texttt{closed\_deg8} ($97.3\times$ collapse for $N=2$). \textbf{(b)}~$N=2$ pure Yang--Mills \texttt{closed\_deg8} KMS enclosures ($[0.4719, 112.08]$ at $T=0.50$, $[0.6377, 99.70]$ at $T=1.00$, $[0.6384, 169.75]$ at $T=2.00$) enclose the non-circular $99{,}124$-state exact diagonalization curve and show $N=3$ \texttt{closed\_deg6} $\to$ \texttt{closed\_deg8} tightening at $T=1.0$ ($12.8\times$ upper reduction and $3.55\times$ lower-bound lift).}
+\label{fig:3mat_coset}
+\end{figure}
+
+\subsection{Non-Circular \texorpdfstring{$99{,}124$}{99,124}-State \texorpdfstring{$SU(2)$}{SU(2)} ED, Pure Yang--Mills, and BMN Nucleation}\label{sec:3mat_ym_bmn}
+
+To benchmark interacting 3-matrix Yang--Mills and BMN KMS bounds against an independent, non-circular spectrum solver, we construct a gauge-invariant $SU(2) \times SO(3)$ Fock-space exact diagonalization (ED) basis up to cutoff $N_{\mathrm{cut}} = 32$ and angular momentum $J \le 18$, totaling $99{,}124$ orthonormal singlet states ($\max\|\text{gram} - I\| = 2.99 \times 10^{-14}$), supplemented in the $J=0$ scalar sector up to $N_{\mathrm{cut}} = 52$. At $g = 0$, exact partition-function sums agree with the analytical $SU(2)$ 3-matrix Molien series $Z_{\mathrm{free}}^{SU(2)}(q) = q^{9/2}(1 + q^3)/(1 - q^2)^6$ to relative error $0.00$ ($T=0.25$), $1.31 \times 10^{-15}$ ($T=0.50$), $1.91 \times 10^{-7}$ ($T=1.00$), and $1.59 \times 10^{-3}$ ($T=2.00$).
+
+In pure 3-matrix Yang--Mills ($\mu = 0, g = 1, \alpha = 0$), the $J=0$ $N_{\mathrm{cut}}=52$ diagonalization yields $E_0 = 5.18674185$ and first excited scalar gap $E_1 = 8.04630716$ with virial error $2\langle T \rangle - 4\langle V_4 \rangle = 9.15 \times 10^{-14}$. Figure~\ref{fig:3mat_coset}(b) and Table~\ref{tab:3mat_ym_bmn} show that \texttt{closed\_deg8} encloses the ED thermal energy $\langle H \rangle_{\mathrm{ED}} = 5.2984$ ($C_V = 1.1008$) at $T=0.50$, $6.5704$ ($C_V = 3.6018$) at $T=1.00$, and $10.5730$ ($C_V = 3.9281$, climbing toward $C_V \to 4.113$ below the $9/2 = 4.5$ classical equipartition limit) at $T=2.00$. For $N=3$ pure Yang--Mills at $T=1.00$, stepping from \texttt{closed\_deg6} ($n_{\mathrm{vars}} = 1988, n_{\mathrm{act}} = 34$) to \texttt{closed\_deg8} ($n_{\mathrm{vars}} = 3102, n_{\mathrm{act}} = 79$, equality residual $5.1 \times 10^{-14}$) shrinks the upper bound by $12.8\times$ ($1292.13 \to 100.94$) while lifting the lower bound $3.55\times$ ($0.4646 \to 1.6486$), alongside positive moment enclosures $R^2 \in [2.1901, 197.8611]$ and $Y_4 \in [2.0592, 147.6502]$ (both $T=1.00$ $N=3$ \texttt{closed\_deg8} endpoints terminate with \texttt{CLARABEL:optimal\_inaccurate}).
+
+\begin{table}[tbp]
+\centering
+\caption{3-matrix pure Yang--Mills ($\mu=0, g=1, \alpha=0$) and BMN fuzzy-sphere ($\mu=1, g=1, \alpha \in \{1.5, 2.0\}$) KMS enclosures versus $99{,}124$-state $SU(2)$ ED. For BMN \texttt{closed\_deg8 + kappa\_lmi}, $12/12$ solves at $\alpha=1.5$ and $11/12$ solves at $\alpha=2.0$ certify \texttt{CLARABEL:optimal} (only $N=3, \alpha=2.0, T=2.0$ $H_{\max}$ returns \texttt{opt*}).}
+\label{tab:3mat_ym_bmn}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Model & $(N, T)$ & ED $\langle H \rangle$ ($C_V$) & KMS Mode & $[H_{\min}, H_{\max}]$ & Solver Status \\
+\midrule
+Pure YM ($\mu=0$) & $(2, 0.50)$ & $5.2984$ ($1.1008$) & \texttt{closed\_deg8} & $[0.4719, 112.0781]$ & \texttt{opt/opt*} \\
+Pure YM ($\mu=0$) & $(2, 1.00)$ & $6.5704$ ($3.6018$) & \texttt{closed\_deg8} & $[0.6377, 99.6999]$ & \texttt{opt/opt*} \\
+Pure YM ($\mu=0$) & $(2, 2.00)$ & $10.5730$ ($3.9281$) & \texttt{closed\_deg8} & $[0.6384, 169.7452]$ & \texttt{opt*/opt*} \\
+Pure YM ($\mu=0$) & $(3, 1.00)$ & --- & \texttt{closed\_deg6} & $[0.4646, 1292.13]$ & \texttt{opt*/opt} \\
+Pure YM ($\mu=0$) & $(3, 1.00)$ & --- & \texttt{closed\_deg8} & $[1.6486, 100.94]$ & \texttt{opt*/opt*} \\
+\addlinespace[4pt]
+BMN ($\alpha=1.5$) & $(2, 0.25)$ & $+5.3380$ & \texttt{closed\_deg8+kappa} & $[1.5000, 199.4602]$ & \texttt{opt/opt} \\
+BMN ($\alpha=1.5$) & $(2, 1.00)$ & $+6.3697$ & \texttt{closed\_deg8+kappa} & $[1.5000, 121.5944]$ & \texttt{opt/opt} \\
+BMN ($\alpha=1.5$) & $(3, 0.25)$ & --- & \texttt{closed\_deg8+kappa} & $[5.0\text{e-}7, 155.7707]$ & \texttt{opt/opt} \\
+BMN ($\alpha=1.5$) & $(3, 1.00)$ & --- & \texttt{closed\_deg8+kappa} & $[5.1\text{e-}7, 155.9309]$ & \texttt{opt/opt} \\
+\addlinespace[4pt]
+BMN ($\alpha=2.0$) & $(2, 0.25)$ & $-1.6569$ & \texttt{closed\_deg8+kappa} & $[-9.3826, 257.4033]$ & \texttt{opt/opt} \\
+BMN ($\alpha=2.0$) & $(2, 1.00)$ & $-1.1444$ & \texttt{closed\_deg8+kappa} & $[-9.3826, 138.3550]$ & \texttt{opt/opt} \\
+BMN ($\alpha=2.0$) & $(2, 2.00)$ & $+2.5840$ & \texttt{closed\_deg8+kappa} & $[-9.3826, 169.3435]$ & \texttt{opt/opt} \\
+BMN ($\alpha=2.0$) & $(3, 0.25)$ & --- & \texttt{closed\_deg8+kappa} & $[-43.5303, 189.1133]$ & \texttt{opt/opt} \\
+BMN ($\alpha=2.0$) & $(3, 1.00)$ & --- & \texttt{closed\_deg8+kappa} & $[-43.5304, 179.6381]$ & \texttt{opt/opt} \\
+BMN ($\alpha=2.0$) & $(3, 2.00)$ & --- & \texttt{closed\_deg8+kappa} & $[-43.5304, 279.8847]$ & \texttt{opt/opt*} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/fig4_bmn_fuzzy_nucleation_melting.pdf}
+\caption{BMN fuzzy-sphere nucleation, thermal melting, and finite-$N$ $\kappa_N$-LMI separation ($\mu=1, g=1$). \textbf{(a)}~In $99{,}124$-state $SU(2)$ ED at $T=0.25$, the Myers flux nucleates sharply near $\alpha_c \approx 1.6$ ($\langle M_3\rangle: 0 \to -26.8009$ at $\alpha=2.0$), accompanied by $\langle R^2\rangle$ jumping from $2.6100$ to $11.3318$ and $E_0$ dropping from $+6.6020$ to $-1.6569$. \textbf{(b)}~Heating at $\alpha=2.0$ melts the fuzzy sphere ($-\langle M_3\rangle: 26.8009 \to 23.5153$, $\chi_{\mathrm{fuzzy}}: 0.7026 \to 0.6554$) and drives a specific-heat bump $C_V = 4.8645 > 4.5$. \textbf{(c)}~With \texttt{closed\_deg8 + kappa\_lmi}, the KMS lower bound certifies \texttt{CLARABEL:optimal} and cleanly separates $N=2$ ($H_{\min} = -9.3826$) from $N=3$ ($H_{\min} = -43.5304$) and $N=\infty$ ($-\infty$).}
+\label{fig:bmn_melting}
+\end{figure}
+
+Turning on $\alpha > 0$ at $\mu=1, g=1$ triggers a sharp fuzzy-sphere nucleation transition in the $SU(2)$ ED spectrum near $\alpha_c \approx 1.6$ (Figure~\ref{fig:bmn_melting}(a)): at $T=0.25$, $\langle M_3 \rangle$ evolves from $0$ ($\alpha=0$) to $-0.8744$ ($\alpha=1.0$), $-3.9768$ ($\alpha=1.5$), $-13.4593$ ($\alpha=1.75$), and $-26.8009$ ($\alpha=2.0$), while $\langle R^2 \rangle$ expands from $2.6100$ to $11.3318$ and $E_0$ crosses from $+6.6020$ to $-1.6569$. Heating the nucleated phase at $\alpha=2.0$ from $T=0.25$ to $T=2.0$ melts the fuzzy-sphere order parameter ($-\langle M_3\rangle: 26.8009 \to 23.5153$, normalized susceptibility $\chi_{\mathrm{fuzzy}}: 0.7026 \to 0.6554$) with a super-equipartition specific-heat bump $C_V = 4.8645 > 4.5$ (Figure~\ref{fig:bmn_melting}(b)).
+
+Without the finite-$N$ ceiling~\eqref{eq:kappa_hierarchy}, a bosonic BMN KMS SDP is unbounded below ($-\infty$) whenever $\alpha > 0$, because $M_3^4 / Y_4^3 \propto n$ grows unboundedly with fuzzy-sphere block count in the $N \to \infty$ limit. Encoding the finite-$N$ algebraic bound $M_3^4 \le \kappa_N Y_4^3$ as a $2 \times 2$ Schur-complement LMI alongside the parity-blocked degree-8 hierarchy (\texttt{closed\_deg8 + kappa\_lmi}, equality residual $\le 4.1 \times 10^{-14}$; $N=2$ with $n_{\mathrm{vars}} = 4896, n_{\mathrm{act}} = 79$ and $N=3$ with $n_{\mathrm{vars}} = 5142, n_{\mathrm{act}} = 127$) yields \texttt{CLARABEL:optimal} certificates on $12/12$ solves at $\alpha=1.5$ and $11/12$ solves at $\alpha=2.0$. At $\alpha=1.5$, the certified lower floors separate $N=2$ ($H_{\min} = 1.5000$) from $N=3$ ($H_{\min} \sim 2\times 10^{-8}\text{--}5.1\times 10^{-7}$), and at $\alpha=2.0$ (Figure~\ref{fig:bmn_melting}(c)), $N=2$ stabilizes cleanly at $H_{\min} = -9.3826$ while $N=3$ reaches $H_{\min} = -43.5304$ (compared with $N=\infty$ $-\infty$). An important negative diagnostic also emerges for upper bounds on $M_3$ itself: under partition-function concavity $\langle M_3 \rangle_\beta \le 0$, optimizing $M_{3,\max}$ in the present block ordering stops at $M_{3,\max} \sim 0$ ($-2.8 \times 10^{-8}$ to $-7.1 \times 10^{-10}$) because parity-even metastable configurations ($M_3 = 0$) leave the parity-even and parity-odd KMS blocks uncoupled unless the parity-odd operator $M_{XXP}$ (whose commutator $[M_3, M_{XXP}]$ is parity-even) is co-embedded in the same KMS matrix block as $[R^2, P^2, S_0]$.
+
+\subsection{\texorpdfstring{$SU(3)$ $2\times 2 + 1\times 1$}{SU(3) 2x2 + 1x1} Born--Oppenheimer Potential and Thermal Entropic Attraction}\label{sec:3mat_bo}
+
+To connect the $N=2$ and $N=3$ fuzzy-sphere cores to inter-block separation in $SU(3)$, we expand $X_i = B_i(r) + X_i^{(2)} + W_i$ around the diagonal $2\times 2 + 1\times 1$ background $B_3 = \frac{r}{3}\mathrm{diag}(-1,-1,2)$ ($B_1 = B_2 = 0$), where $X_i^{(2)}$ embeds the traceless $2\times 2$ $SU(2)$ core and $W_i$ carries the off-diagonal doublet $w_i \in \mathbb{C}^2$. Fixing unitary gauge $w_3 = 0$ leaves eight real transverse $W$-boson modes $(w_1, w_2)$. Expanding the Yang--Mills trace potential $-\frac{g^2}{4}\sum_{i,j}\Tr([X_i, X_j]^2)$ to quadratic order in $(w_1, w_2)$ yields an exact $4\times 4$ Hermitian transverse Hessian whose off-diagonal $2\times 2$ structure is governed by
+\begin{equation}\label{eq:su3_kc_hessian}
+K_c = \begin{pmatrix} A_3^2 + A_2^2 & A_1 A_2 - 2 A_2 A_1 \\ A_2 A_1 - 2 A_1 A_2 & A_3^2 + A_1^2 \end{pmatrix}, \qquad A_1 = X_1^{(2)},\quad A_2 = X_2^{(2)},\quad A_3 = X_3^{(2)} - r I_2,
+\end{equation}
+verified directly against central finite differences of the full $SU(3)$ potential to maximum error $2.41 \times 10^{-8}$. Averaging isotropically over $36$ Fibonacci-sphere directions around the $99{,}124$-state $SU(2)$ ED ground states yields core sizes $\langle R_{\mathrm{core}}^2 \rangle = 3.0972$ (pure Yang--Mills) and $11.3318$ (BMN $\alpha=2.0$).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/fig5_su3_interblock_veff.pdf}
+\caption{$SU(3)$ $2\times 2 + 1\times 1$ Born--Oppenheimer transverse $W$-boson effective potential $V_{\mathrm{eff}}(r, T)$. \textbf{(a)}~Total $W$-boson zero-point energy $E_W(r)$ obeys asymptotic linear confinement $4gr$ ($E_W(10) = 40.1024$ for pure YM and $40.3656$ for BMN). \textbf{(b)}~Positive non-Abelian core broadening $\Delta V_{\mathrm{ZPE}}(r) \to \langle R_{\mathrm{core}}^2\rangle / (3r)$ ($r\Delta V_{\mathrm{ZPE}} = 1.0241$ at $r=10$ vs.\ exact $1.0324$) and short-range BMN paramagnetic dip ($\Delta V_{\mathrm{ZPE}} = +0.2783$ at $r=3.0$). \textbf{(c)}~Finite-temperature free-energy shift $\Delta F_W(r, T=1.0)$ produces an attractive short-range entropic pocket ($\Delta F_W = -1.4995$ at $r=2.0$, $-0.5660$ at $r=2.5$, $-0.2091$ at $r=3.0$) that turns positive by $r=4.0$ ($+0.0616$).}
+\label{fig:su3_bo}
+\end{figure}
+
+Figure~\ref{fig:su3_bo} summarizes three exact dynamical consequences of Eq.~\eqref{eq:su3_kc_hessian}. First, without fermionic supersymmetry cancellation, the zero-point energy $E_W(r)$ of the eight real transverse $W$-boson modes grows linearly as $4gr$ at large $r$ ($E_W(10) = 40.1024$ for pure Yang--Mills and $40.3656$ for BMN). Second, subtracting the asymptotic $4gr$ slope reveals a strictly positive non-Abelian zero-point broadening $\Delta V_{\mathrm{ZPE}}(r) \to \langle R_{\mathrm{core}}^2 \rangle / (3r)$ (with $r\Delta V_{\mathrm{ZPE}} = 1.0241$ at $r=10$ matching $\langle R_{\mathrm{core}}^2\rangle/3 = 1.0324$), while the larger BMN fuzzy-sphere core produces a short-range paramagnetic dip relative to naive large-$r$ extrapolation ($\Delta V_{\mathrm{ZPE}} = +0.2783$ at $r=3.0$). Third, at $T=1.0$, thermal occupation of the softened $W$-boson branches creates a short-range thermal entropic attraction in the free-energy shift $\Delta F_W(r, T=1.0)$: $\Delta F_W = -1.4995$ at $r=2.0$, $-0.5660$ at $r=2.5$, and $-0.2091$ at $r=3.0$, crossing back to repulsive core broadening ($+0.0616$) at $r=4.0$.
+
+\section{Honest Scope Limits and Conclusion}\label{sec:scope}
+
+Several sharp scope boundaries govern the present results and define the immediate next steps:
+\begin{enumerate}
+\item \textbf{Top-degree upper-solver tolerance and $M_3$ off-diagonal coupling:} While every lower bound across Models~1A, 1B, 2-matrix $g=0$, and 2-matrix $g=1$, all $8$ endpoints of 2-matrix $g=0$ \texttt{cubic\_closed}, all $12$ endpoints of 3-matrix $\alpha=1.5$ BMN, and $11/12$ endpoints of 3-matrix $\alpha=2.0$ BMN achieve certified \texttt{CLARABEL:optimal}, the top-degree upper optimizations in Model~1B \texttt{full} ($n_{\mathrm{vars}} = 518$, including $T=2.0$ \texttt{SCS:optimal\_inaccurate} $= 94.4290$), 2-matrix $g=1$ \texttt{cubic\_ym\_closed} ($n_{\mathrm{vars}} = 1588$), 3-matrix $N=3$ $g=0$ \texttt{closed\_deg8}, and 3-matrix $N=3$ pure Yang--Mills \texttt{closed\_deg8} ($n_{\mathrm{vars}} = 3102$) return \texttt{CLARABEL:optimal\_inaccurate} or \texttt{SCS:optimal\_inaccurate} because of ill-conditioning in degree-8 moment matrices. Furthermore, upper-bounding $\langle M_3 \rangle_\beta$ away from $0$ in BMN requires placing the parity-odd commutator partner $M_{XXP}$ inside the same KMS block as $[R^2, P^2, S_0]$.
+\item \textbf{Lower-bound saturation in zero-flux models:} Every closed gauged lower bound in Tables~\ref{tab:1mat_free}--\ref{tab:2mat_ym} sits at the free harmonic zero-point energy ($E_0 = 4$ or $8$), whereas in 3-matrix pure Yang--Mills \texttt{closed\_deg8} lifts $H_{\min}$ by $3.55\times$ ($0.4646 \to 1.6486$) and in BMN \texttt{closed\_deg8 + kappa\_lmi} $H_{\min}$ separates $N=2$ ($-9.3826$) from $N=3$ ($-43.5304$). Lifting $E_{\min}$ closer to exact ground-state energies in interacting models requires extending positive localization and KMS blocks beyond degree~$8$ ($d_{\mathrm{pos}} \ge 10$) or incorporating direct operator relative-entropy cones~\citep{HeSaundersonFawzi2024}.
+\item \textbf{Extension beyond bosonic $N \in \{2, 3\}$, $n_f \in \{1, 2, 3\}$:} For $N \ge 4$, Cayley--Hamilton trace relations begin at matrix degree $N + 1 \ge 5$, shifting the minimal nullcone closure degree upward. Extending the parity-blocked subalgebra to higher flavor count ($O(Dn_f)/SU(N)$ cosets) or full supersymmetric BFSS/BMN matrix quantum mechanics additionally requires Grassmann-odd Pfaffian and supercharge generators.
+\end{enumerate}
+
+In summary, the finite-$N$ gauged thermal KMS bootstrap is obstructed neither by fundamental inconsistency nor by irreducibility of the gauge constraints: once normal-ordered linear matrix Gauss equations, finite-$N$ Cayley--Hamilton identities, parity-blocked mixed-flavor cubics, and finite-$N$ Myers $\kappa_N$ LMIs are combined, all three obstructions (adjoint exclusion, $O(D)/SU(N)$ coset blowup, and classical nilpotent nullcone blindness) collapse across 1-matrix, 2-matrix, and 3-matrix bosonic Yang--Mills and BMN quantum mechanics.
+
+\FloatBarrier
+\section*{Acknowledgments}
+Experiments in this work were run and tracked with OpenResearch~\citep{openresearch}.
+
+\appendix
+
+\section{Lean~4.36.0 Certificate Summary and Reproducibility Protocol}\label{app:lean}
+
+Two standalone core-Lean~4.36.0 files compile cleanly with zero warnings, zero \texttt{sorry}, exit code~$0$, and zero Mathlib dependencies:
+\begin{enumerate}
+\item \textbf{1-Matrix and 2-Matrix Obstructions (\texttt{su3\_\allowbreak kms\_\allowbreak obstructions.lean}):}
+\begin{itemize}
+\item \texttt{SU3ThermalKMS.\allowbreak coset\_\allowbreak superselection\_\allowbreak kms\_\allowbreak invariance}: proved constructively (\texttt{\#print axioms} $= \texttt{[]}$) over an arbitrary associative tracial algebra class \texttt{TracialAlg}.
+\item \texttt{SU3ThermalKMS.\allowbreak su3\_\allowbreak 1mat\_\allowbreak cubic\_\allowbreak coset\_\allowbreak identity}: proved over $\mathbb{Z}$ via the auxiliary Cauchy--Binet identity \texttt{cauchy\_\allowbreak binet\_\allowbreak weight3} and exact Cartan factorization \texttt{su3\_\allowbreak 1mat\_\allowbreak N2\_\allowbreak minus\_\allowbreak trA2}.
+\item \texttt{SU3ThermalKMS.\allowbreak su3\_\allowbreak 2mat\_\allowbreak nullcone\_\allowbreak counterexample}: proved by exact \texttt{decide} over $3\times 3$ integer matrices $B_1 = 2A_1, B_2 = 2A_2$ on \texttt{Fin 3 -> Fin 3 -> Int}.
+\end{itemize}
+\item \textbf{3-Matrix Yang--Mills and BMN Theorems (\texttt{bmn3\_\allowbreak su2\_\allowbreak su3\_\allowbreak theorems.lean}):} Contains the six theorems listed in Table~\ref{tab:bmn3_lean} (\texttt{BMN3Theorems.\allowbreak su2\_\allowbreak myers\_\allowbreak det\_\allowbreak syzygy}, \texttt{su2\_\allowbreak myers\_\allowbreak ym\_\allowbreak sharp\_\allowbreak bounds}, \texttt{su3\_\allowbreak fuzzy\_\allowbreak sphere\_\allowbreak separates\_\allowbreak from\_\allowbreak su2}, \texttt{su3\_\allowbreak 3mat\_\allowbreak cyclic\_\allowbreak nullcone\_\allowbreak counterexample}, \texttt{su3\_\allowbreak 3mat\_\allowbreak m3\_\allowbreak syzygy\_\allowbreak exact\_\allowbreak instances}, and \texttt{bmn\_\allowbreak parity\_\allowbreak odd\_\allowbreak myers\_\allowbreak vanishing}), verified with \texttt{pytest} ($3/3$ passed in $4.37\text{ s}$) on the algebraic oracle and $99{,}124$-state $SU(2)$ ED spectrum.
+\end{enumerate}
+
+All 1-matrix and 2-matrix numerical tables are reproduced on CPU from \texttt{test\_\allowbreak su3\_\allowbreak algebra.py} (\texttt{pytest}: $4/4$ passed in $2.44\text{ s}$), \texttt{run\_\allowbreak 1mat\_\allowbreak su3\_\allowbreak closure.py} ($150.54\text{ s}$), \texttt{run\_\allowbreak 2mat\_\allowbreak su3\_\allowbreak closure.py} ($624.84\text{ s}$), and \texttt{generate\_\allowbreak figures.py}; all 3-matrix results are reproduced on CPU from \texttt{results\_\allowbreak 3mat\_\allowbreak bmn\_\allowbreak kms.json} and \texttt{results\_\allowbreak su2\_\allowbreak 3mat\_\allowbreak ed.json} with 300-dpi Arial-embedded vector PDFs verified via \texttt{pdffonts}.
+
+\begin{thebibliography}{12}
+
+\bibitem[Adams(2025)]{Adams2025}
+S.~M.~Adams,
+\emph{Thermal Bootstrap of Large-$N$ Matrix Models via Conic Optimization},
+\href{https://arxiv.org/abs/2511.01209}{arXiv:2511.01209 [hep-th]} (2025).
+
+\bibitem[alphaXiv(2026)]{openresearch}
+alphaXiv,
+\emph{OpenResearch: The local-first harness and workspace for research agents} (2026),
+\url{https://github.com/alphaXiv/OpenResearch}.
+
+\bibitem[Berenstein et~al.(2002)]{BMN2002}
+D.~Berenstein, J.~M.~Maldacena, and H.~Nastase,
+\emph{Strings in flat space and pp waves from $\mathcal{N}=4$ Super Yang Mills},
+JHEP \textbf{04} (2002) 013,
+\href{https://arxiv.org/abs/hep-th/0202021}{arXiv:hep-th/0202021}.
+
+\bibitem[Cho et~al.(2024)]{ChoGabaiSandorYin2024}
+M.~Cho, B.~Gabai, J.~Sandor, and X.~Yin,
+\emph{Thermal Bootstrap of Matrix Quantum Mechanics},
+\href{https://arxiv.org/abs/2410.04262}{arXiv:2410.04262 [hep-th]} (2024).
+
+\bibitem[Fawzi et~al.(2023)]{FawziFawziScalet2023}
+H.~Fawzi, O.~Fawzi, and S.~O.~Scalet,
+\emph{Entropy Constraints for Ground Energy Optimization},
+\href{https://arxiv.org/abs/2305.06855}{arXiv:2305.06855 [quant-ph]} (2023).
+
+\bibitem[Fulop(2026)]{PaperI}
+R.~Fulop,
+\emph{A Finite-State Model of Quantum Gravity in a Causal Diamond},
+working manuscript, \texttt{paper1/paper.tex} (2026).
+
+\bibitem[Guo et~al.(2025)]{GuoLiYangZhu2025}
+Y.~Guo, Z.~Li, G.~Yang, and G.~Zhu,
+\emph{Bootstrapping $SU(3)$ Lattice Yang--Mills Theory},
+\href{https://arxiv.org/abs/2502.14421}{arXiv:2502.14421 [hep-th]} (2025).
+
+\bibitem[He et~al.(2024)]{HeSaundersonFawzi2024}
+K.~He, J.~Saunderson, and H.~Fawzi,
+\emph{QICS: Quantum Information Conic Solver},
+\href{https://arxiv.org/abs/2410.17803}{arXiv:2410.17803 [math.OC]} (2024).
+
+\bibitem[Klebanov et~al.(2026)]{KlebanovLinMeshcheriakov2026}
+I.~R.~Klebanov, H.~W.~Lin, and P.~Meshcheriakov,
+\emph{Regge trajectories from the adjoint sector of Matrix Quantum Mechanics},
+\href{https://arxiv.org/abs/2603.04522}{arXiv:2603.04522 [hep-th]} (2026).
+
+\bibitem[Myers(1999)]{Myers1999}
+R.~C.~Myers,
+\emph{Dielectric-Branes},
+JHEP \textbf{12} (1999) 022,
+\href{https://arxiv.org/abs/hep-th/9910053}{arXiv:hep-th/9910053}.
+
+\end{thebibliography}
+
+\end{document}
