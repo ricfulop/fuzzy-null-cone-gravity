@@ -31,7 +31,7 @@ We compiled <file path="/Users/ricfulop/.local/share/openresearch/worktrees/db17
 
 ## Four-Pillar Numerical Findings
 
-All measurements below come from <file path="/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/toe-bridgeE-tensor-spectrum-geometry-2026-12-01/results_bridgeE_tensor_spectrum.json" /> (elapsed `49.11s`, `12/12` checks passing, `overall_pass = true`).
+All measurements below come from <file path="/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/toe-bridgeE-tensor-spectrum-geometry-2026-12-01/results_bridgeE_tensor_spectrum.json" /> (`13/13` checks passing, `overall_pass = true`).
 
 ### Pillar 1, Steiner Mean Width, Horizon Area Law, and Geometry Superposition
 
@@ -52,7 +52,21 @@ All measurements below come from <file path="/Users/ricfulop/.local/share/openre
 
 - **Curvature diagnostic separation.** Geodesic diamonds in $\mathbb{H}^2$ (spatial AdS slice) stay strictly negative across scales ($\Delta \in [-0.2270, -0.0102]$), and CVZ tree stars satisfy the Lean four-point identity to `1.78e-15` with strict negative excess $\Delta = -0.3151$. Flat/chordal embeddings stay at $0.0$ within `2.2e-16`. By contrast, intrinsic $S^2$ / de Sitter spatial slices exhibit positive four-point excess rising to $\Delta = +1.0$ at the equator $\theta = \pi/2$, matching the $\ell_1$/Hamming square obstruction (`+1.0`). Positive de Sitter horizons therefore cannot embed isometrically into a CAT(0) 1-parameter asymptotic tensor spectrum.
 - **Fuzzy sphere $S^2_N$ metric fork.** Euclidean chordal distances between $S^2_N$ coherent states remain flat (`< 2.3e-16`) for all $N \in [2, 12]$. Fubini-Study state-overlap distance detects positive curvature for $N=2$ ($\Delta = +1.0$, $\mathbb{CP}^1$) and $N=3$ ($\Delta = +0.125$), then turns negative for $N \ge 4$ (down to $\Delta = -0.4856$ at $N=12$) as adjacent coherent overlaps decay relative to antipodal pairs.
-- **Real $SU(2)$ 3-matrix BMN singlet check.** On the real $SU(2)$ 3-matrix BMN Hilbert space (`mu=2.0, g=1.0, n_cut=3`, gauge-invariant singlet dimension `45`), exact diagonalization matches the reference `SU2ThreeMatrixED` solver ground energy `E0` within `0.069%` ($\alpha = 0.0$) to `0.392%` ($\alpha = 2.0$). Increasing the Myers flux parameter $\alpha$ from `0.0` to `2.0` grows the cubic Myers invariant from `M3 = 0` to `-1.1518`, radius squared `R2` from `1.917` to `2.516`, single-matrix tripartite entanglement `S(X1)` by `58.1x` (`0.01458` to `0.84769` bits), and bounded-norm CVZ functional `E_CVZ_bounded_norm` from `2.404` to `4.322`.
+- **Real $SU(2)$ 3-matrix BMN singlet check (`n_cut = 3`) and `n_cut = 3 -> 4` convergence caveat.** On the real $SU(2)$ 3-matrix BMN Hilbert space (`mu=2.0, g=1.0, n_cut=3`, gauge-invariant singlet dimension `45`), exact diagonalization matches the reference `SU2ThreeMatrixED` solver ground energy `E0` within `0.069%` ($\alpha = 0.0$) to `0.392%` ($\alpha = 2.0$). Increasing the Myers flux parameter $\alpha$ from `0.0` to `2.0` grows the cubic Myers invariant from `M3 = 0` to `-1.1518`, radius squared `R2` from `1.917` to `2.516`, single-matrix tripartite entanglement `S(X1)` by `58.1x` (`0.01458` to `0.84769` bits), and bounded-norm CVZ functional `E_CVZ_bounded_norm` from `2.404` to `4.322`.
+
+#### BMN Fock Truncation Convergence Caveat (`n_cut = 3` vs `n_cut = 4`)
+
+Extending the per-matrix Fock cutoff from `n_cut = 3` (`45` gauge singlets) to `n_cut = 4` (`159` gauge singlets) demonstrates that ground-state energies converge rapidly while entanglement and flux observables remain under-converged at `n_cut = 3`:
+
+| $\alpha$ | `E0_rel_diff` (`n_cut=3` -> `4`) | Error reduction | `S(X1)` (`n_cut=3` -> `4`) | `S(X1)` shift | `|-M3|` (`n_cut=3` -> `4`) | `|-M3|` shift |
+| ---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0.0` | `0.0691%` -> `0.0151%` | `4.58x` | `0.01458` -> `0.01687` | `+15.72%` | `0.00000` -> `0.00000` | `0.00%` |
+| `0.5` | `0.1171%` -> `0.0142%` | `8.24x` | `0.04454` -> `0.05599` | `+25.73%` | `0.09912` -> `0.11697` | `+18.01%` |
+| `1.0` | `0.2217%` -> `0.0166%` | `13.39x` | `0.13474` -> `0.15553` | `+15.43%` | `0.24292` -> `0.25955` | `+6.85%` |
+| `1.5` | `0.2395%` -> `0.0344%` | `6.96x` | `0.35105` -> `0.35175` | `+0.20%` | `0.52251` -> `0.49814` | `-4.66%` |
+| `2.0` | `0.3925%` -> `0.1065%` | `3.69x` | `0.84769` -> `0.97942` | `+15.54%` | `1.15184` -> `1.37923` | `+19.74%` |
+
+At $\alpha = 2.0$, the bounded-norm CVZ functional also shifts upward from `4.322` (`n_cut = 3`) to `5.063` (`n_cut = 4`), while the `0.0 -> 2.0` `S(X1)` jump stays `58.1x` (`0.01687 -> 0.97942 = 58.06x`). Quantitative `S(X1)`, `|-M3|`, and `E_CVZ` values in Bridge E should therefore be cited with their Fock cutoff (`n_cut = 3` or `4`) rather than treated as continuum-converged values.
 
 ![CAT(0) curvature separation across H^2, S^2/dS, fuzzy S^2_N, and SU(2) BMN flux](figures/fig3_cat0_curvature_and_de_sitter_obstruction.png)
 
