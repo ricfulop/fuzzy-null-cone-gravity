@@ -51,16 +51,16 @@ measure, constraints, or gravitational boundary Hilbert space.
    appropriate quantum effective-theory predictions without assuming the
    desired microscopic completion.
 
-## Wave 5 Update (2026-11-29, Working Draft v0.5)
+## Wave 5 Curated Unification Update (2026-11-29, Working Draft v0.5.2)
 
-All four independently red-teamed and curated Wave 5 packages
+Four additional independently red-teamed and curated Wave 5 unification packages
 (`reports/wave5-unification-2026-11-29/` and `verification/wave5_20261129/`,
 `38/38` red-team findings verified `FIXED`, all `overall_pass = true`; `52/52`
 local CPU tests passing with `0` skips under `uv`+Clarabel and `51 passed, 1
-skipped` under bare system Python alongside `85/85` Wave 3 and `26/26` Wave 4
-tests = `163/163` total, zero GPU/Modal launches) close Wave 4's primary
-structural gaps while maintaining strict `R0`--`R4` regulator separation and
-explicit open unification frontiers:
+skipped` under bare system Python alongside `85/85` Wave 3, `26/26` Wave 4, and
+`37/37` Wave 5 pillar tests = `200/200` total, zero GPU/Modal launches)
+complement the three Wave 5 pillars below while maintaining strict `R0`--`R4`
+regulator separation and explicit open unification frontiers:
 
 1. **Single 4D cavity action, exact DtN boundary flux, non-quadratic 2D Weyl,
    and zero-$Q^7$ pure-GR HMC**
@@ -145,6 +145,51 @@ explicit open unification frontiers:
    derivation of postulates `P1`--`P3` from smooth 4D quantum gravity, and
    interior $r=0$ singularity resolution plus microscopic Lorentzian bulk-to-corner
    Page evolution.
+
+## Wave 5 Update (2026-11-29, Working Draft v0.5 / v0.5.1)
+
+Three independently red-teamed Wave 5 pillars (`reports/wave5-unified-2026-11-29/` and
+`verification/wave5_20261129/`, `37/37` local CPU unit tests passing alongside
+Wave 3 `85/85` and Wave 4 `26/26` = `148/148` total local CPU tests, zero GPU/Modal
+launches; all red-team `REAL_ISSUE`s resolved) extend Items 1--5 while preserving strict
+regulator non-equivalence and explicit open frontiers:
+
+1. **Covariant 4D ADM Pauli--Villars one-loop audit and Route C pole structure (`W4-1-FIX`)**
+   ([report](reports/wave5-unified-2026-11-29/w4-1-fix-covariant-adm-oneloop-report.md),
+   [audit](reports/wave5-unified-2026-11-29/w45-redteam-w41-report.md)):
+   43-GPU H100 run (`ap-NkuE9qdDo33bVr5IR5W4H8`, `503.76 s`, `499` configs, `7/7` CPU
+   tests) fixes `ADMJetND(4,3.0)` subspace projection (`3.59e-15`; `H5+H6` `3.19e-14`),
+   executes genuine 24-slice `hv_5pol_4d` `H5+H6` (`-0.02843i`, `159.88x` BDDK at `M_pv=2.5`)
+   alongside `fdh_2pol` (`-0.01841i`, `103.54x`, `92.85%` boost noninvariance), fixes the
+   Test 1 tamper baseline (`M_pv=2.5`), eliminates the unsplit `(300,500)` self-energy
+   positive artifact via $|\vec k_p|=1.057124$ cusp split + `(1000,2000)` (`98.94%` `hv4`,
+   `99.86%` `fdh` within `3.87e-5` `fp64` floor), reconciles Darboux `+(d/12)`/`+(d/24)`
+   across `d=3,4,5` (`0.13%--1.11%`), verifies `[80,160]` `21,226x` PV suppression,
+   `196,828x` nonuniform IR blowup, `0.15`-ball `+0.006680/m_IR` CM pinch, `-1.181% -> -0.020%`
+   tightened `s_cut_im`, `ortho_err = 6.74e-14`, `[40,80]` `316.8x` collapse, and
+   `i_eps=0.10` `41x--149x` Route C `--++` pole suppression (`L2 0.7895 -> 0.0984`).
+2. **Palatini--Holst corner dichotomy, resolved GL FGNP, and Type $\mathrm{II}_1$ GSL (`W4-2`)**
+   ([report](reports/wave5-unified-2026-11-29/w4-2-corner-action-report.md),
+   [audit](reports/wave5-unified-2026-11-29/w45-redteam-w42-report.md)):
+   `13/13` local CPU tests pass: solves all $24\times 24$ 4D Palatini--Holst $+\Lambda$
+   connection equations ($\le 2.79e-16$), proves the $\gamma=\infty$ $\mathrm{Diff}(S^2)$
+   Type $\mathrm{II}_1$ dichotomy vs.\ finite-$\gamma$ $U_q(\mathfrak{sl}_2)_k$ CS
+   symplectic structure (`<= 1.06e-12`, `2,486` Pentagons), replaces coarse trapezoid
+   FGNP integration with piecewise $54\times 120$ log-clustered Gauss--Legendre (`1.00000880 S_BH`
+   for $N=4$ at $A_*=10^6$ vs.\ $2.2390$ extensive pole blowup), and establishes $M=4\to 16$
+   / A100 $M=12$ (`ap-YUbEVXQiDyx83jDvQVFZAJ`, `3.42e-5`) UV-finite Type $\mathrm{II}_1$
+   entropy and Generalized Second Law ($\Delta S_{\mathrm{gen}}\ge 0$ across squeezed cooling).
+3. **$3+1$ non-time-symmetric ($K_{ij}\neq 0$) constraints and dynamical Bondi--Sachs collapse (`W4-3-FIX`)**
+   ([report](reports/wave5-unified-2026-11-29/w4-3-fix-dynamical-collapse-report.md),
+   [audit](reports/wave5-unified-2026-11-29/w45-redteam-w43-report.md)):
+   4-GPU H100 run (`ap-Xnqy4S4VtE9WFXRl1o5xJ1`, `246.75 s`, `62` configs, `17/17` CPU tests)
+   fixes Levi--Civita transpose (`0.0` torsion), achieves $108\times\text{--}311\times$ 3D FD
+   convergence with $E_{\mathrm{BY}}^{\mathrm{NL}}\le 0.8166$ obeying Penrose across 12 spinning
+   models (vs.\ `4.40` linearized tamper), verifies AC Bondi--Sachs Christodoulou memory
+   (`1.575e-3`) and rational Route C $O(N^{-10.03})$ vs.\ Fuzzy $6j$ $O(N^{-5.88})$, confirms
+   uncapped dispersal across $2m/r=1.55$, and restores true $G_t$ in ingoing Bondi--Sachs
+   for $O(dy^4)$ 4D FD Ricci convergence (`1.73e-6`), monotonic $\Delta A_{\mathrm{AH}}=+2.722e-3$,
+   `0.42%` $\ell=2$ QNM, `0.93%` horizon flux balance, and self-contained $\Delta S_{\mathrm{gen}}=+7.50e-4>0$.
 
 ## Wave 4 Update (2026-11-29, Working Draft v0.4)
 
