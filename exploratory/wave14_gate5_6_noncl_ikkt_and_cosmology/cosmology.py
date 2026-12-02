@@ -182,7 +182,7 @@ class Likelihood:
         self.model = MODELS[model]
         self.bounds = np.asarray(BOUNDS[model])
 
-    def components(self, theta, exact_sn=False, steps=96):
+    def components(self, theta, exact_sn=False, steps=192):
         matter, h0, baryon, sigma8 = theta[:4]
         p = theta[4] if len(theta) > 4 else 0.
         q = theta[5] if len(theta) > 5 else 0.
@@ -280,12 +280,12 @@ def fit(like, model, seed, output, key, warm=600, steps=3200):
         if candidate.fun < best.fun:
             best = candidate
     theta = low + span*best.x
-    components = like.components(theta, True, 192)
+    components = like.components(theta, True, 384)
     if components is None:
         raise ValueError("No valid maximum")
     checks = np.vstack((theta, samples[rng.choice(len(samples), 16, replace=False)]))
-    max_delta = max(abs(like.components(v, True, 192)["sn"]-like.components(v)["sn"]) for v in checks)
-    max_growth_delta = max(abs(like.components(v, True, 192)["sdss"]-like.components(v)["sdss"]) for v in checks)
+    max_delta = max(abs(like.components(v, True, 384)["sn"]-like.components(v)["sn"]) for v in checks)
+    max_growth_delta = max(abs(like.components(v, True, 384)["sdss"]-like.components(v)["sdss"]) for v in checks)
     if max_delta > 1e-4 or max_growth_delta > 1e-4:
         raise ValueError(f"Likelihood convergence check failed: {max_delta}, {max_growth_delta}")
     n = len(like.bao_z)+len(like.rsd_z)+len(like.sn.z)+3
@@ -304,7 +304,7 @@ def fit(like, model, seed, output, key, warm=600, steps=3200):
         predictions.append(np.stack([
             (C/h0)*comoving_distance(z_forecast, *pars),
             h0*np.sqrt(expansion(1/(1+z_forecast), *pars)[0]),
-            s8*growth(z_forecast, *pars, 96),
+            s8*growth(z_forecast, *pars, 192),
             dark_energy(1/(1+z_forecast), rad/matter, MODELS[model], p, q)[0] + np.zeros(5),
         ]))
     max_tau = np.max(taus, axis=0)
