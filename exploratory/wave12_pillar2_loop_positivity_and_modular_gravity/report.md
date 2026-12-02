@@ -74,9 +74,9 @@ Script [module2c_2loop_goroff_sagnotti_and_1loop_sdp.py](module2c_2loop_goroff_s
 
 ## 4. Formal Verification, Test Suite, and Decision Trail
 
-* **Pure-Init Lean 4.36.0 Proofs:** [wave12_pillar2_loop_modular_theorems.lean](wave12_pillar2_loop_modular_theorems.lean) compiles offline (`ELAN_OFFLINE=1`) with zero `sorry`, zero warnings, and axioms restricted to `[propext, Classical.choice, Quot.sound]`, proving `susy_all_plus_helicity_cancellation`, `sm_plus_gr_non_cancellation_minus_60`, `modular_cutoff_L_cancellation_identity`, `goroff_sagnotti_rg_cemz_window_bound`, `herglotz_positive_width_causal_sign`, and supporting rational lemmas.
+* **Pure-Init Lean 4.36.0 Proofs:** [wave12_pillar2_loop_modular_theorems.lean](wave12_pillar2_loop_modular_theorems.lean) compiles offline (`ELAN_OFFLINE=1`) with zero `sorry`, zero warnings, and axioms restricted to `[propext, Classical.choice, Quot.sound]`, proving `susy_all_plus_helicity_cancellation`, `sm_plus_gr_non_cancellation_minus_60`, `modular_cutoff_L_cancellation_identity`, `goroff_sagnotti_rg_cemz_window_bound`, `herglotz_positive_width_causal_sign`, `mssm_vs_sm_loop_positivity_window`, and supporting rational lemmas.
 * **Figures and Font Audit:** [make_pillar2_figures.py](make_pillar2_figures.py) generates 300-dpi PNG, SVG, and PDF triplets in `figures/`, verified by `/opt/homebrew/bin/pdffonts` to contain strictly `ArialMT` and `Arial-BoldMT`.
-* **Verification Suite and Logs:** [test_wave12_pillar2.py](test_wave12_pillar2.py) (`pytest -p no:cacheprovider -v`) re-executes partial-wave, modular-quadrature, RG, and Clarabel SDP checks live, verifies full-cone Farkas dual certificates, enforces `allow_nan=False` strict JSON, and confirms absence of banned internal CLI tokens across all files. Decisions are logged in [decisions.tsv](decisions.tsv).
+* **Verification Suite and Logs:** [test_wave12_pillar2.py](test_wave12_pillar2.py) (`pytest -p no:cacheprovider -v`) re-executes partial-wave, modular-quadrature, RG, Clarabel SDP (`R = 8` and `R = 10`), `L = 36` `(T^2)^3`, and `FW-flat` checks live, verifies full-cone Farkas dual certificates, enforces `allow_nan=False` strict JSON, and confirms absence of banned internal CLI tokens across all files. Decisions are logged in [decisions.tsv](decisions.tsv).
 
 ---
 
@@ -86,3 +86,43 @@ Script [module2c_2loop_goroff_sagnotti_and_1loop_sdp.py](module2c_2loop_goroff_s
 2. **Moduli Dependence and Strong Coupling (`Module 2b`):** Non-zero 1-loop $D^4 R^4$ breaking (`I_E2 = +0.8619`) depends on $(T^2)^3$ Kähler moduli `A = (0.75, 2.0, 2.0)` and perturbative genus expansion validity ($g_s \ll 1$). Extrapolating 1-loop shifts to $g_s \ge 0.7134$ neglects higher-genus corrections.
 3. **1-Loop IR Dispersion Representation (`Module 2c`):** Naive $s'$-channel partial waves encounter overlapping massless $s$- and $u$-channel cuts at $s' = p^2 < p_{\max}^2$. The Clarabel 1-loop SDP therefore separates the $b$-space $K_0(p_{\text{IR}} b)$ eikonal rescattering cut (`v_eik`) from the crossing-symmetric SM+GR logarithmic RG vector (`dg0 * v_g0 + dg2 * v_g2`) evaluated at `R = 8, m2 <= 2000`. Cross-solve differences up to `9.1e-4` between `|a_3|_max` (`2.4443`) and `sqrt(a3sq_max)` (`2.4434`) reflect the ~300x norm ratio `||v_pole|| / ||v_a3sq||` at `rel_eq_res ~ 1.5e-7`, while in-solve `SOC3` constraints satisfy `a_3^2 <= a_3sq` to `< 1e-6`.
 4. **Perturbative RG Breakdown (`Module 2c`):** The `G_N M_new^2 >= 0.307` CEMZ crossing marks breakdown of the 1-loop-log-resummed 2-loop perturbative running expansion rather than a non-perturbative IR causality violation.
+5. **Rescaled `SOC3` and Grid Refinement Boundaries (`Module 2d`):** Rescaling `SOC3` (`balanced_soc = True`) and damping `R = 10` (`svd_tol = 3e-5, eq_p_exp = 0.0`) removes all positive `a_3 > sqrt(a3sq_max)` inversions at `R = 10` (`<= -4.02e-4`) and reduces `R = 8` max positive cross-solve residual 12.4x (`+9.09e-4` in Stage 1 to `+7.31e-5` on `SM_plus_GR` `0.1 M_new`, while 8/9 Bridge B `R = 8` rows sit at `<= -1.05e-6`). Keeping all 38 singular vectors (`s[37] = 7.73e-6`) at `R = 8` prevents Clarabel from pushing past `AlmostSolved` on that single corner. At weak Wave 10 coupling (`lambda_Pl ~ 9.4e-4`), linear crossing constraints bound `|a_3|` strictly below `sqrt(a3sq_max)` (`cross_diff ~ -0.01` to `-0.05`).
+
+---
+
+## 6. Stage 2 Follow-Up (`Module 2d`: SM vs MSSM 1-Loop SDP, `R = 10` Refinement, `L = 36` Genus-1 Convergence, and `FW-flat` Bracketing)
+
+Script [module2d_sm_vs_mssm_1loop_sdp_and_genus1_convergence.py](module2d_sm_vs_mssm_1loop_sdp_and_genus1_convergence.py) writes all Stage 2 outputs to [module2d_results.json](module2d_results.json) in `108.26 s`.
+
+### 6.1 SM vs MSSM (`N_sp = 244, M_SUSY = 2 TeV`) vs Pure GR 1-Loop Clarabel SDP (`R = 8` and `R = 10`)
+
+At Bridge B (`M_new = 1.80e18 GeV`, `lambda_Pl = 0.02174`), MSSM (`98` real scalars, `61` Weyl fermions, `12` vectors, plus `N = 1` SUGRA `graviton + gravitino`) achieves exact `N_eff = 0` UV cancellation above `M_SUSY = 2000 GeV`, leaving only `[mu, M_SUSY]` SM running below `2 TeV`. Refining the smearing grid from `R = 8` to `R = 10` shifts certified upper bounds by `<= 0.39%` while eliminating every positive cross-solve `SOC3` inversion across all `R = 10` solves (`in_solve_soc3_err <= 2.03e-7`).
+
+| Theory (`mu = M_Z`, Bridge B) | `g_0(M_Z)` `[min, max]` (`R = 10`) | `g_2(M_Z)` `[min, max]` (`R = 10`) | `|a_3|_max` (`R = 8` / `R = 10`) | `R = 10` `a_3 - sqrt(a3sq_max)` | 2-Loop `|delta a_3(M_Z)|` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `Pure GR (N_eff = +2)` | `[0.0047, 22.7793]` | `[0.0012, 8.6141]` | `2.4427 / 2.4398` | `-4.02e-4` | `2.25e-5` |
+| `SM + GR (N_eff = -60, N_sp = 118)` | `[0.2296, 23.0041]` | `[0.0200, 8.6329]` | `2.4421 / 2.4391` | `-1.55e-3` | `6.74e-4` |
+| `MSSM + GR (N_eff = 0 UV, N_sp = 244)` | `[0.3216, 23.0960]` | `[0.0276, 8.6405]` | `2.4425 / 2.4393` | `-9.29e-4` | `5.54e-5` |
+
+MSSM lifts the positive 1-loop IR floor `g_0,min(M_Z)` from `0.2296` (SM) to `0.3216` (`C_MSSM = 526/105 = 5.0095` vs `C_SM = 3.4654`) while suppressing `|delta a_3(M_Z)|` by `12.15x` (`6.74e-4 -> 5.54e-5`). Wave 10 benchmarks (`M_s = 1.869e17 GeV`, `M_gap = 3.737e17 GeV`) retain tight 1-loop windows near tree level (`g_0,max ~ 31.61..31.74` at `R = 8`, `|delta a_3| <= 4.56e-6`).
+
+### 6.2 Loop-Shifted Wave 10 Type II String Point Inside 1-Loop SDP Bounds
+
+Combining Type II VS tree values with converged 4D genus-1 `(T^2)^3` shifts (`v_6 = 3.0, g_s = 0.4711`) and 1-loop resonance broadening (`4d_optical_hh` and `4d_ot_inclusive`, across both `FW-B` and `FW-flat` kernels) keeps every combination strictly inside live 1-loop `SM + GR` Clarabel bounds (`mu = M_Z`) across `R = 8` (`std`, `no_j0`) and `R = 10` (`no_j0`: `g_0 in [0.0095, 11.0046]`, `g_2 in [0.0008, 3.7994]`, `|a_3| <= 2.1103`).
+
+| String Branch (`g_s = 0.4711, v_6 = 3.0`) | Kernel | `g_0,total` | `g_2,total` | `g_3,total` | Inside `R = 8 std`, `R = 8 no_j0`, `R = 10 no_j0` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `4d_optical_hh` | `FW-B` | `3.5731` | `2.1960` | `8.1427` | `(True, True, True)` |
+| `4d_optical_hh` | `FW-flat` | `3.6349` | `2.2325` | `8.2559` | `(True, True, True)` |
+| `4d_ot_inclusive` | `FW-B` | `3.3295` | `2.0519` | `7.6965` | `(True, True, True)` |
+| `4d_ot_inclusive` | `FW-flat` | `3.5342` | `2.1667` | `8.0444` | `(True, True, True)` |
+
+### 6.3 `(T^2)^3` Cutoff Convergence to `L = 36`, Anisotropy Factor, and `v_6 = 6.0` Status
+
+Extending the multi-panel fundamental-domain quadrature from `L = 24` to `L = 36` stabilizes all four modular graph integrals (`I_0`, `I_E2`, `I_E3`, `I_D6R4_total`) to `<= 3.64e-10` across all four geometries (`1.16e-10` on Wave 10 `v_6 = 3.0, A = (0.75, 2.0, 2.0)`). Comparing geometries reveals two structural trends. First, at fixed `v_6 = 3.0`, anisotropy `A = (0.75, 2.0, 2.0)` enhances `I_E2` by `3.65x` over isotropic `(3^{1/3}, 3^{1/3}, 3^{1/3})` (`0.8619` vs `0.2358`), shifting the `R = 10` `no_j0 g_2` perturbative exit from `g_s_cross = 1.3693` down to `0.7162`. Second, increasing volume to Wave 10's large-area benchmark (`v_6 = 6.0, A = (1.5, 2.0, 2.0), g_s = 0.7430`) halves `I_E2` to `0.4682`, lifting the exit to `g_s_cross = 0.9717` so `v_6 = 6.0, g_s = 0.7430` (`g_0 = 4.0975, g_2 = 2.6611`) stays strictly inside `no_j0 g_2 <= 3.8149` and all three Attack 1 `g_0` corners.
+
+### 6.4 `FW-B` vs `FW-flat` Spectral Broadening Bracket
+
+Evaluating causal flat-width Breit–Wigner profiles (`FW-flat` above threshold) alongside `FW-B` (`sqrt(mu - 1) exp(-0.25*(mu - 1))`) brackets the spectral-shape uncertainty cleanly. At `g_s = 0.4711, v_6 = 3.0`, `4d_optical_hh` (`gamma = 2.86e-4`) yields `delta g_0 / g_0 = -2.955%` (`FW-B`), `-0.383%` (`FW-flat`, matching the analytic narrow-width estimate `-(6/pi) gamma ln(1/gamma) = -0.446%`), and `+0.062%` (`FW-flat-sym`). For inclusive `4d_ot_inclusive` (`gamma = 5.89e-3`), the bracket spans `-13.089%` (`FW-B`), `-4.573%` (`FW-flat`, analytic `-5.773%`), and `+1.269%` (`FW-flat-sym`).
+
+![Stage 2 SM vs MSSM 1-Loop SDP, L=36 Genus-1 Convergence, and FW-flat Bracket](figures/fig4_sm_vs_mssm_1loop_sdp_and_genus1_convergence.png)

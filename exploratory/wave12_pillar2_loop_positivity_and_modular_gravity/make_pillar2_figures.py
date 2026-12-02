@@ -292,26 +292,165 @@ def make_fig3_goroff_sagnotti_1loop_sdp(d2c: Dict[str, Any]) -> Dict[str, Path]:
     return pc.save_fig_triplet(fig, "fig3_goroff_sagnotti_1loop_sdp")
 
 
+def make_fig4_sm_vs_mssm_sdp_and_genus1(d2d: Dict[str, Any]) -> Dict[str, Path]:
+    """Figure 4: SM vs MSSM 1-loop Clarabel SDP (R=8 vs R=10), L=36 genus-1 convergence, and FW-flat vs FW-B."""
+    pc.apply_arial_style()
+    fig, axes = plt.subplots(1, 3, figsize=(16.4, 5.1), constrained_layout=True)
+
+    # Panel A: Bridge B SM vs MSSM vs Pure GR 1-loop IR floors, 2-loop |delta a3|, and R=8 -> R=10 parity
+    ax = axes[0]
+    r8_rows = d2d["sm_vs_mssm_vs_pure_gr_sdp"]["bridgeB_R8_bakeoff"]
+    r10_rows = d2d["sm_vs_mssm_vs_pure_gr_sdp"]["bridgeB_R10_refinement"]
+    theories = ["Pure_GR", "SM_plus_GR", "MSSM_plus_GR"]
+    t_labels = ["Pure GR\n(N_eff = +2)", "SM + GR\n(N_eff = -60)", "MSSM + GR\n(N_eff = 0 UV)"]
+    x = np.arange(len(theories), dtype=float)
+    w = 0.24
+
+    def _pick(rows, th, ml, key):
+        return next(r[key] for r in rows if r["theory"] == th and r["mu_label"] == ml)
+
+    g0_min_mz = [_pick(r10_rows, t, "M_Z", "g0_min") for t in theories]
+    da3_mz = [max(abs(_pick(r10_rows, t, "M_Z", "delta_a3_2loop")), 1e-7) for t in theories]
+    da3_h0 = [max(abs(_pick(r10_rows, t, "H_0", "delta_a3_2loop")), 1e-7) for t in theories]
+
+    b1 = ax.bar(x - w, g0_min_mz, width=w, color=C["blue"], edgecolor=C["black"], linewidth=0.7, label="1-loop g_0,min(M_Z) [R=10]")
+    b2 = ax.bar(x, da3_mz, width=w, color=C["vermillion"], edgecolor=C["black"], linewidth=0.7, label="2-loop |delta a_3(M_Z)|")
+    b3 = ax.bar(x + w, da3_h0, width=w, color=C["green"], edgecolor=C["black"], linewidth=0.7, label="2-loop |delta a_3(H_0)|")
+    ax.set_yscale("log")
+    ax.set_ylim(5e-6, 18.0)
+    ax.set_xticks(x)
+    ax.set_xticklabels(t_labels, fontsize=8.8)
+    ax.set_ylabel("Dimensionless Coupling Shift at Bridge B")
+    ax.set_title("A. SM vs MSSM vs Pure GR Loop Shifts (M_new = 1.80e18 GeV)")
+    ax.grid(True, axis="y", which="both", alpha=0.25)
+
+    for bars in (b1, b2, b3):
+        for bar in bars:
+            hv = bar.get_height()
+            ax.text(bar.get_x() + bar.get_width() / 2.0, hv * 1.18, f"{hv:.1e}", ha="center", va="bottom", fontsize=7.0, rotation=45)
+
+    r8_sm = next(r for r in r8_rows if r["theory"] == "SM_plus_GR" and r["mu_label"] == "M_Z")
+    r10_sm = next(r for r in r10_rows if r["theory"] == "SM_plus_GR" and r["mu_label"] == "M_Z")
+    max_r10_cross = max(r["cross_solve_a3_minus_sqrt_a3sq"] for r in r10_rows)
+    box_a = (
+        f"R=8 -> R=10 Refinement (SM M_Z):\n"
+        f"g0_max: {r8_sm['g0_max']:.3f} -> {r10_sm['g0_max']:.3f} (0.29%)\n"
+        f"a3_max: {r8_sm['a3_max_soc']:.4f} -> {r10_sm['a3_max_soc']:.4f} (0.12%)\n"
+        f"R10 max SOC3 cross: {max_r10_cross:+.1e} (<=0)\n"
+        f"MSSM |da3(M_Z)| 12.2x < SM"
+    )
+    ax.text(0.025, 0.97, box_a, transform=ax.transAxes, va="top", fontsize=7.5,
+            bbox=dict(boxstyle="round,pad=0.30", facecolor="#F7F7F7", edgecolor="#BBBBBB"))
+    ax.legend(loc="upper right", frameon=True, framealpha=0.93, edgecolor="#CCCCCC", fontsize=7.6)
+
+    # Panel B: Genus-1 (T^2)^3 cutoff L=4..36 convergence and moduli/volume exits
+    ax = axes[1]
+    geoms = d2d["genus1_moduli_and_L36"]["geometries"]
+    g_styles = [
+        ("Wave10_aniso_v6_3", C["vermillion"], "-o", "Wave 10 aniso v6=3 (gs=0.471)"),
+        ("Isotropic_v6_3", C["blue"], "--s", "Isotropic v6=3 (I_E2 3.65x smaller)"),
+        ("Wave10_aniso_v6_6", C["green"], "-^", "Wave 10 aniso v6=6 (gs=0.743)"),
+        ("Isotropic_v6_6", C["purple"], ":d", "Isotropic v6=6 (gs=0.743)"),
+    ]
+    for cfg, col, sty, lbl in g_styles:
+        g = next(r for r in geoms if r["config"] == cfg)
+        tr = [row for row in g["l_trace"] if row["L"] < 36.0]
+        ls = np.array([row["L"] for row in tr])
+        ref = g["converged_L36"]
+        errs = np.array([
+            max(abs(row["I_E2"] - ref["I_E2"]), abs(row["I_D6R4_total"] - ref["I_D6R4_total"]), 1e-12)
+            for row in tr
+        ])
+        ax.semilogy(ls, errs, sty, color=col, lw=1.9, ms=5.0, label=lbl)
+
+    ex_lines = ["Perturbative no_j0 g_2 Exit (R=10):"]
+    for cfg, tag in [
+        ("Wave10_aniso_v6_3", "v6=3 aniso"),
+        ("Isotropic_v6_3", "v6=3 iso"),
+        ("Wave10_aniso_v6_6", "v6=6 aniso"),
+    ]:
+        g = next(r for r in geoms if r["config"] == cfg)
+        gc = g["g_s_exit_thresholds"]["g_s_cross_no_j0_g2_R10"]
+        ex_lines.append(f"  {tag}: g_s_cross = {gc:.3f}")
+    ex_lines.append("v6=6 gs=0.7430 stays inside all bounds")
+    ax.text(0.03, 0.04, "\n".join(ex_lines), transform=ax.transAxes, va="bottom", fontsize=7.8,
+            bbox=dict(boxstyle="round,pad=0.32", facecolor="#F7F7F7", edgecolor="#BBBBBB"))
+    ax.set_xlabel("Fundamental Domain Cutoff L (compared to L = 36)")
+    ax.set_ylabel("Max Integral Residual |I(L) - I(36)|")
+    ax.set_title("B. (T^2)^3 Cusp Subtraction Stability (L = 4..36)")
+    ax.set_xlim(3.0, 31.5)
+    ax.set_ylim(2e-11, 2.0)
+    ax.grid(True, which="both", alpha=0.25)
+    ax.legend(loc="upper right", frameon=True, framealpha=0.93, edgecolor="#CCCCCC", fontsize=7.7)
+
+    # Panel C: FW-B vs FW-flat resonance-broadening shifts & Wave 10 loop-shifted string check
+    ax = axes[2]
+    fw_rows = d2d["fw_flat_vs_fw_b_broadening"]["rows"]
+    hh_rows = sorted([r for r in fw_rows if r["branch"] == "4d_optical_hh"], key=lambda r: r["g_s"])
+    ot_rows = sorted([r for r in fw_rows if r["branch"] == "4d_ot_inclusive"], key=lambda r: r["g_s"])
+    gs_arr = np.array([r["g_s"] for r in hh_rows])
+
+    b_ot = np.array([abs(r["kernels"]["FW-B"]["delta_g0_pct"]) for r in ot_rows])
+    f_ot = np.array([abs(r["kernels"]["FW-flat"]["delta_g0_pct"]) for r in ot_rows])
+    a_ot = np.array([abs(r["analytic_flat_g0_pct_est"]) for r in ot_rows])
+    b_hh = np.array([abs(r["kernels"]["FW-B"]["delta_g0_pct"]) for r in hh_rows])
+    f_hh = np.array([abs(r["kernels"]["FW-flat"]["delta_g0_pct"]) for r in hh_rows])
+
+    ax.semilogy(gs_arr, b_ot, "-o", color=C["vermillion"], lw=2.0, ms=5.2, label="4D inclusive FW-B O(sqrt(gamma))")
+    ax.semilogy(gs_arr, f_ot, "-s", color=C["blue"], lw=2.0, ms=5.2, label="4D inclusive FW-flat O(gamma ln 1/gamma)")
+    ax.semilogy(gs_arr, a_ot, ":", color=C["sky"], lw=1.6, label="Analytic (6/pi) gamma ln(1/gamma)")
+    ax.semilogy(gs_arr, b_hh, "--^", color=C["orange"], lw=1.9, ms=5.0, label="4D hh optical FW-B")
+    ax.semilogy(gs_arr, f_hh, "--d", color=C["green"], lw=1.9, ms=5.0, label="4D hh optical FW-flat")
+    ax.axvline(pc.G_S_BENCHMARK, color=C["grey"], ls=":", lw=1.4)
+    ax.text(pc.G_S_BENCHMARK + 0.015, 29.0, "Wave 10 g_s\n(0.4711)", fontsize=8.0, color="#444444")
+
+    pts = d2d["loop_shifted_string_compatibility"]["evaluated_points"]
+    g0_lo = min(p["g0_total"] for p in pts)
+    g0_hi = max(p["g0_total"] for p in pts)
+    g2_lo = min(p["g2_total"] for p in pts)
+    g2_hi = max(p["g2_total"] for p in pts)
+    b10 = d2d["loop_shifted_string_compatibility"]["bounds_R10_noj0"]
+    box_c = (
+        f"Loop-Shifted String (g_s=0.4711):\n"
+        f"g0 = {g0_lo:.2f}..{g0_hi:.2f} <= {b10['g0_max']:.2f} (R10 no_j0)\n"
+        f"g2 = {g2_lo:.2f}..{g2_hi:.2f} <= {b10['g2_max']:.2f} (R10 no_j0)\n"
+        f"All 4 (branch x kernel) points: INSIDE"
+    )
+    ax.text(0.04, 0.97, box_c, transform=ax.transAxes, va="top", fontsize=7.6,
+            bbox=dict(boxstyle="round,pad=0.32", facecolor="#F7F7F7", edgecolor="#BBBBBB"))
+    ax.set_xlabel("String Coupling g_s")
+    ax.set_ylabel("Broadening Magnitude |Delta g_0| / g_0 (%)")
+    ax.set_title("C. Spectral Broadening Kernel Bracket & String Fit")
+    ax.set_xlim(0.02, 0.84)
+    ax.set_ylim(0.02, 160.0)
+    ax.grid(True, which="both", alpha=0.25)
+    ax.legend(loc="lower right", frameon=True, framealpha=0.93, edgecolor="#CCCCCC", fontsize=7.4)
+
+    return pc.save_fig_triplet(fig, "fig4_sm_vs_mssm_1loop_sdp_and_genus1_convergence")
+
+
 def main() -> None:
     d2a = pc.load_json_strict(pc.PKG_DIR / "module2a_results.json")
     d2b = pc.load_json_strict(pc.PKG_DIR / "module2b_results.json")
     d2c = pc.load_json_strict(pc.PKG_DIR / "module2c_results.json")
+    d2d = pc.load_json_strict(pc.PKG_DIR / "module2d_results.json")
 
     f1 = make_fig1_vs_widths_herglotz(d2a)
     f2 = make_fig2_genus1_modular_islands(d2b, d2c)
     f3 = make_fig3_goroff_sagnotti_1loop_sdp(d2c)
+    f4 = make_fig4_sm_vs_mssm_sdp_and_genus1(d2d)
 
-    pdfs = [Path(f1["pdf"]), Path(f2["pdf"]), Path(f3["pdf"])]
+    pdfs = [Path(f1["pdf"]), Path(f2["pdf"]), Path(f3["pdf"]), Path(f4["pdf"])]
     font_reports = [(p.name, pc.verify_pdf_arial_only(p)) for p in pdfs]
 
     pc.append_decision(
         "Figures_Arial_Check",
-        "Generate 3 multi-panel Okabe-Ito publication figures in pure Arial and verify zero non-Arial fonts via pdffonts",
+        "Generate 4 multi-panel Okabe-Ito publication figures in pure Arial and verify zero non-Arial fonts via pdffonts",
         "All PDF text renders strictly in ArialMT/Arial-BoldMT without TeX mathtext glyphs",
         ", ".join(f"{name}:{fonts}" for name, fonts in font_reports),
-        "PASS -> figures/fig{1,2,3}_*.{pdf,svg,png}",
+        "PASS -> figures/fig{1,2,3,4}_*.{pdf,svg,png}",
     )
-    print("[Figures PASS] All 3 triplets generated and verified strictly Arial:")
+    print("[Figures PASS] All 4 triplets generated and verified strictly Arial:")
     for name, fonts in font_reports:
         print(f"  {name}: {fonts}")
 

@@ -21,11 +21,12 @@ import pillar2_common as pc
 import module2a_vs_1loop_widths_herglotz as m2a
 import module2b_genus1_modular_graph_integral as m2b
 import module2c_2loop_goroff_sagnotti_and_1loop_sdp as m2c
+import module2d_sm_vs_mssm_1loop_sdp_and_genus1_convergence as m2d
 
 
 def test_strict_json_and_zero_forbidden_tokens() -> None:
     """Verify all JSONs reject NaN/Infinity and zero files emit the banned 3-letter CLI token."""
-    for jname in ("module2a_results.json", "module2b_results.json", "module2c_results.json"):
+    for jname in ("module2a_results.json", "module2b_results.json", "module2c_results.json", "module2d_results.json"):
         jpath = PKG_DIR / jname
         assert jpath.exists(), f"Missing output JSON: {jpath}"
         raw = jpath.read_text(encoding="utf-8")
@@ -177,16 +178,18 @@ def test_lean4_offline_compile_and_clean_axioms() -> None:
         "modular_cutoff_L_cancellation_identity",
         "goroff_sagnotti_rg_cemz_window_bound",
         "herglotz_positive_width_causal_sign",
+        "mssm_vs_sm_loop_positivity_window",
     ):
         assert req_thm in proc.stdout, f"Missing #print axioms output for {req_thm}"
 
 
 def test_figures_exist_and_strictly_arial_pdffonts() -> None:
-    """Verify all 3 figure triplets exist and PDFs use strictly Arial fonts via pdffonts."""
+    """Verify all 4 figure triplets exist and PDFs use strictly Arial fonts via pdffonts."""
     stems = (
         "fig1_vs_widths_herglotz",
         "fig2_genus1_modular_graph_islands",
         "fig3_goroff_sagnotti_1loop_sdp",
+        "fig4_sm_vs_mssm_1loop_sdp_and_genus1_convergence",
     )
     for stem in stems:
         for ext in ("png", "svg", "pdf"):
@@ -194,6 +197,76 @@ def test_figures_exist_and_strictly_arial_pdffonts() -> None:
             assert fpath.exists() and fpath.stat().st_size > 1000, f"Missing or empty figure: {fpath}"
         fonts = pc.verify_pdf_arial_only(PKG_DIR / "figures" / f"{stem}.pdf")
         assert len(fonts) >= 1 and all("arial" in f.lower() for f in fonts)
+
+
+def test_module2d_live_mssm_sdp_r10_genus1_l36_and_fw_flat() -> None:
+    """Live Stage 2 checks: MSSM split RG, R=8 vs R=10 Clarabel SDP, SOC3 rescaling, L=36 genus-1, and FW-flat."""
+    import numpy as np
+
+    d2d = pc.load_json_strict(PKG_DIR / "module2d_results.json")
+    assert d2d["elapsed_sec"] <= 120.0
+
+    # 1. Live split RG check: MSSM N_eff=0 above M_SUSY=2TeV suppresses delta a3(M_Z) by > 10x
+    m_bb = 1.80e18
+    lam_bb = (m_bb / pc.M_PL_GEV) ** 2
+    rg_sm_uv = m2d._compute_split_rg_shifts("SM_plus_GR", m_bb, 0.1 * m_bb, lam_bb)
+    rg_mssm_uv = m2d._compute_split_rg_shifts("MSSM_plus_GR", m_bb, 0.1 * m_bb, lam_bb)
+    rg_sm_mz = m2d._compute_split_rg_shifts("SM_plus_GR", m_bb, pc.M_Z_GEV, lam_bb)
+    rg_mssm_mz = m2d._compute_split_rg_shifts("MSSM_plus_GR", m_bb, pc.M_Z_GEV, lam_bb)
+    assert rg_mssm_uv["n_eff_uv"] == 0 and rg_mssm_uv["delta_a3_2loop"] == 0.0
+    assert rg_mssm_mz["dg0"] > rg_sm_mz["dg0"] > 0.0
+    assert abs(rg_sm_mz["delta_a3_2loop"]) / abs(rg_mssm_mz["delta_a3_2loop"]) > 10.0
+
+    # 2. Live Clarabel R=8 vs R=10 refinement and SOC3 error checks at Bridge B (SM, mu = M_Z)
+    sys8 = m2c._build_ir_smeared_system(R=8, p_max=0.995, p_ir=0.01)
+    sys10 = m2c._build_ir_smeared_system(R=10, p_max=0.995, p_ir=0.01)
+    b8 = m2d._solve_bundle(sys8, "SM_plus_GR", m_bb, pc.M_Z_GEV, lam_bb, "std", 1e-12, True)
+    b10 = m2d._solve_bundle(sys10, "SM_plus_GR", m_bb, pc.M_Z_GEV, lam_bb, "std", 3e-5, True)
+    assert b8["in_solve_soc3_err"] < 1e-6 and b10["in_solve_soc3_err"] < 1e-6
+    assert b10["cross_solve_a3_minus_sqrt_a3sq"] <= 0.0
+    for key in ("g0_max", "g2_max", "a3_max_soc"):
+        assert abs(b10[key] - b8[key]) / b8[key] < 0.01
+
+    # Verify full Stage 2 JSON consistency
+    sdp_d = d2d["sm_vs_mssm_vs_pure_gr_sdp"]
+    for row in sdp_d["bridgeB_R8_bakeoff"]:
+        assert row["in_solve_soc3_err"] < 1e-6
+        assert row["cross_solve_a3_minus_sqrt_a3sq"] < 1e-4
+    for row in sdp_d["bridgeB_R10_refinement"]:
+        assert row["in_solve_soc3_err"] < 1e-6
+        assert row["cross_solve_a3_minus_sqrt_a3sq"] <= 0.0
+    for pt in d2d["loop_shifted_string_compatibility"]["evaluated_points"]:
+        assert pt["inside_R8_std_1loop"] and pt["inside_R8_noj0_1loop"] and pt["inside_R10_noj0_1loop"]
+
+    # 3. Live L=24 vs L=36 (T^2)^3 cusp subtraction convergence (< 1e-9) and anisotropy factor
+    v6 = pc.V6_BENCHMARK
+    i_e2_vals = {}
+    for cfg, A_tup in (("aniso", pc.A_BENCHMARK), ("iso", (3.0 ** (1.0 / 3.0),) * 3)):
+        vals = {}
+        for l_val in (24.0, 36.0):
+            t1, t2, w = m2b._fundamental_domain_grid(l_val, n_t1=28, n_y=18)
+            z6 = m2b.z_t6_norm_vec_f64(A_tup, t1, t2)
+            e2 = m2b.eisenstein_vec_f64(2, t1, t2)
+            fe2 = ((math.pi ** 2 / 180.0) * (l_val ** 4) + (pc.ZETA3 / math.pi) * l_val) / v6
+            vals[l_val] = float(np.sum(w * z6 * e2)) - fe2
+        assert abs(vals[36.0] - vals[24.0]) < 1e-9
+        i_e2_vals[cfg] = vals[36.0]
+    assert i_e2_vals["aniso"] / i_e2_vals["iso"] > 3.5
+
+    g_v6_6 = next(r for r in d2d["genus1_moduli_and_L36"]["geometries"] if r["config"] == "Wave10_aniso_v6_6")
+    assert g_v6_6["benchmark_eft_4d"]["inside_no_j0_g2_R10"] is True
+    assert g_v6_6["benchmark_eft_4d"]["inside_attack1_no_j0_g0"] is True
+
+    # 4. Live FW-flat vs FW-B broadening check at Wave 10 g_s = 0.4711
+    gam_hh = (11.0 / 36.0) * pc.gn_mgap2_4d(pc.G_S_BENCHMARK, pc.V6_BENCHMARK)
+    m_fwb = m2d._fw_moments_kernel(gam_hh, "FW-B")
+    m_fwflat = m2d._fw_moments_kernel(gam_hh, "FW-flat")
+    m_fwsym = m2d._fw_moments_kernel(gam_hh, "FW-flat-sym")
+    dg0_b = 100.0 * (m_fwb["E_mu_m3"] - 1.0)
+    dg0_f = 100.0 * (m_fwflat["E_mu_m3"] - 1.0)
+    dg0_s = 100.0 * (m_fwsym["E_mu_m3"] - 1.0)
+    assert dg0_b < dg0_f < 0.0 < dg0_s
+    assert abs(dg0_f) < 0.5 and abs(dg0_b) > 2.0
 
 
 def test_decisions_tsv_format() -> None:
