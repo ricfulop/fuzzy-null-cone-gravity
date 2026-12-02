@@ -1,6 +1,6 @@
 # Wave 10 Pillar 2. Candidate unified microscopic master action audit
 
-**Branch.** `explore/wave10-pillar2-master-action-2026-12-01` (from HEAD `6ac3d0e`).  
+**Branch.** `research/wave10-toe-master-equation-and-falsifiability-2026-12-01` (from HEAD `6ac3d0e`, Pillar 2 submodule integrated cleanly).  
 **Code directory.** `exploratory/wave10_pillar2_unified_master_action/` (mirrored identically to scratch artifact directory `wave10-pillar2-unified-master-action-2026-12-01`).
 
 ---

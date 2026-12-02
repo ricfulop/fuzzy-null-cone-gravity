@@ -247,7 +247,7 @@ def compile_scorecard() -> Dict[str, Any]:
             },
             "status_verdict": (
                 "Gravitational Weyl-Maxwell birefringence is ~2.4e-72 of QED and LHC/FCC UPC amplitude shifts "
-                "are ~1e-64..1e-61. Strictly Tier C unobservable."
+                "are ~1.6e-64..4.0e-63. Strictly Tier C unobservable."
             ),
         },
     ]

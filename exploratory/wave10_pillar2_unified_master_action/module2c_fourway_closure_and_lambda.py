@@ -326,7 +326,7 @@ def build_parameter_reduction_ledger() -> Dict[str, Any]:
             "D=10 IKKT complex Pfaffian sign problem (|<e^{i Gamma_10}>| -> 0.037 at N=8; Bridge D) and spontaneous SO(10) -> SO(3) x SO(6) symmetry breaking without explicit flux.",
             "Bridge D original Higgs-stack I_BC=(-6,0,0) unconditionally breaks N=1 SUSY (tachyonic m^2 = -6/A_1 < 0); exact finite-area arctan SUSY requires wrapped n_i >= 2 stacks (Module 2b).",
             "Closed-string Kahler/complex-structure moduli stabilization for (A_1, A_2, A_3) and dilaton g_s.",
-            "Dynamic selection of k_dS ~ 1.191e123 (cosmological constant naturalness vs QFT M_new^4 by 115..117 decades).",
+            "Dynamic selection of k_dS ~ 1.191e123 (cosmological constant naturalness vs QFT M_new^4 by 114.5..118.2 decades).",
             "4D two-loop and higher bulk graviton UV completion above M_new (P4).",
         ],
     }

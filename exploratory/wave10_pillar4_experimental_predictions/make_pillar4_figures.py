@@ -521,7 +521,7 @@ def make_figure3_channels345(c345: Dict[str, Any], scorecard: Dict[str, Any]) ->
         ("Ch 1: GQuEST Strain (VZ alpha_eff=1)", log_gquest, "Tier B", "1.7x-10x GQuEST (if IR holds)"),
         ("Ch 4a: BH Echoes & Gap (f_min, f_echo)", -0.30, "Tier B", "In LIGO/ET/LISA band (if R!=0)"),
         ("Ch 5b: Pati-Salam / SO(10) Decay", log_ps_so10, "Tier B", "Pure SU(4)_C safe; SO(10) ~Hyper-K"),
-        ("Ch 3: CMB R^4 UV (H_inf/M_new)^6", log_r4_cmb, "Tier C", "5.3e-26 (a3 = 0 exact null)"),
+        ("Ch 3: CMB R^4 UV (H_inf/M_new)^6", log_r4_cmb, "Tier C", "5.28e-26 (a3 = 0 exact null)"),
         ("Ch 5a: LHC Pb+Pb UPC c_{RF^2}", log_upc, "Tier C", "1.6e-64 below QED"),
         ("Ch 5a: IXPE Magnetar c_{RF^2}", log_ixpe, "Tier C", "2.4e-72 below QED"),
         ("Ch 4b: 10 M_sun BH Love k2 (R^4)", log_love, "Tier C", "1.0e-228 (Planck-buried)"),

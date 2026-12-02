@@ -368,7 +368,7 @@ def make_fig3(p2: Dict[str, Any]) -> None:
         ha="left", va="center", fontsize=8.3, color="#333333",
     )
 
-    fig.suptitle("Updated 18-Candidate 6-Gate Scorecard: 0 Non-String 4D Graviton Survivors", fontsize=13.5, fontweight="bold", y=0.955)
+    fig.suptitle("Updated 18-Candidate 6-Gate Scorecard: 0 Non-String 4D Graviton Survivors (Fixed G_VS)", fontsize=13.5, fontweight="bold", y=0.955)
     _save_fig(fig, "fig3_18_candidate_6gate_scorecard")
 
 

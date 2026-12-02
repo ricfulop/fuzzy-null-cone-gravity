@@ -107,7 +107,7 @@ def run_channel3_cmb_gw() -> Dict[str, Any]:
         "tier_uv_eft": cp.TestabilityTier.TIER_C.value,
         "tier_inflation_note": (
             "Tier C for quantum-gravity UV EFT corrections (R^3 parity is identically zero via "
-            "Wave 8/9 Wall 1 a_3 = 0, and R^4 corrections scale as (H_inf/M_new)^6 <= 5.3e-26). "
+            "Wave 8/9 Wall 1 a_3 = 0, and R^4 corrections scale as (H_inf/M_new)^6 <= 5.28e-26). "
             "Inflationary r itself (H_inf <= 4.70e13 GeV at BK18) is Tier A via BICEP/Keck & CMB-S4/LiteBIRD, "
             "but sits >10^4 below Bridge B's M_new = 7.68e17..1.80e18 GeV."
         ),
@@ -127,9 +127,9 @@ def run_channel3_cmb_gw() -> Dict[str, Any]:
         },
         "experiments": experiments,
         "honest_caveats": [
-            "BICEP/Keck (r < 0.036) bounds H_inf < 4.70e13 GeV (V^{1/4} < 1.46e16 GeV), leaving a 1.63e4x..3.83e4x separation below Bridge B's M_new.",
+            "BICEP/Keck (r < 0.036) bounds H_inf < 4.70e13 GeV (V^{1/4} < 1.409e16 GeV), leaving a 1.63e4x..3.83e4x separation below Bridge B's M_new.",
             "Wave 8/9 Wall 1 forces zero tree-level R^3 (a_3 = 0) across all surviving 6-gate theories, predicting zero tree-level R^3 primordial tensor parity violation.",
-            "Leading surviving R^4 corrections are suppressed by (H_inf/M_new)^6 <= 5.29e-26 at r = 0.036 (<= 1.13e-30 at r = 1e-3), which is Tier C unobservable in CMB B-modes.",
+            "Leading surviving R^4 corrections are suppressed by (H_inf/M_new)^6 <= 5.28e-26 at r = 0.036 (<= 1.13e-30 at r = 1e-3), which is Tier C unobservable in CMB B-modes.",
         ],
     }
 
@@ -228,7 +228,7 @@ def run_channel4_bh_ringdown() -> Dict[str, Any]:
             "Echoes and discrete area-gap ringdown lines are Tier B (observable in LIGO/ET/LISA bands "
             "ONLY if quantum-horizon reflectivity R != 0 survives semiclassical BH absorption and "
             "N_punc ~ 10^78 line broadening is suppressed). Wall 1 R^4 tidal Love corrections "
-            "((M_new R_s)^-6 <= 4.3e-229 at 10 M_sun) are strictly Tier C unobservable."
+            "(g_0 (M_new R_s)^-6 <= 1.043e-228 at 10 M_sun) are strictly Tier C unobservable."
         ),
         "dimensionless_area_vs_qnm_ratios": {
             "gamma_ENP_inf": cp.GAMMA_ENP_INF,
@@ -254,9 +254,9 @@ def run_channel4_bh_ringdown() -> Dict[str, Any]:
         "echo_sweep_delta_M_new_min": rows_mnew,
         "detector_bands": detector_bands,
         "honest_caveats": [
-            "For M = 10..10^7 M_sun, macroscopic puncture count is N_punc ~ 4e78 .. 4e90: generic combinatorial level spacing decays as exp(-S_BH), and Hawking thermal width T_H/hbar = kappa_H/(2 pi) broadens transitions unless selection rules protect discrete lines.",
+            "For M = 10..10^7 M_sun, macroscopic puncture count is N_punc ~ 7.03e78 .. 7.03e90: generic combinatorial level spacing decays as exp(-S_BH), and Hawking thermal width T_H/hbar = kappa_H/(2 pi) broadens transitions unless selection rules protect discrete lines.",
             "Moonshot 1 and Paper IV Sprint 2 Front 3B enforce strong semiclassical BH absorption inside R_s, which suppresses prompt echoes unless corner U_q(sl_2)_k boundary states sustain partial horizon reflectivity.",
-            "Wall 1 sets a_3 = 0 (zero R^3 Love term); surviving R^4 tidal Love shifts at 10 M_sun are <= 4.3e-229 (far below LIGO/ET precision ~10^-3..10^-2), certified Tier C unobservable.",
+            "Wall 1 sets a_3 = 0 (zero R^3 Love term); surviving R^4 tidal Love shifts at 10 M_sun are <= 1.043e-228 (far below LIGO/ET precision ~10^-3..10^-2), certified Tier C unobservable.",
         ],
     }
 
@@ -367,8 +367,8 @@ def run_channel5_photon_graviton_and_patisalam() -> Dict[str, Any]:
         "tier_pati_salam": cp.TestabilityTier.TIER_B.value,
         "tier_rationale": (
             "Coupled photon-graviton c_{RF^2} shifts at magnetars (Delta n/n_QED ~ 1e-72) and "
-            "LHC/FCC UPCs (~1e-59) are strictly Tier C unobservable. Bridge D's Pati-Salam "
-            "unification M_PS ~ 5.05e13 GeV is Tier B: pure SU(4)_C gauge bosons conserve baryon "
+            "LHC/FCC UPC amplitude shifts (~1.6e-64..4.0e-63) are strictly Tier C unobservable. Bridge D's Pati-Salam "
+            "unification M_PS ~ 5.078e13 GeV is Tier B: pure SU(4)_C gauge bosons conserve baryon "
             "number at dim-6 (tau_p -> inf, constrained only by K_L -> mu e at M_PS > 1e6 GeV), "
             "while SO(10) embedding at M_X ~ 1e16 GeV sits near Hyper-K reach (1e35 yr)."
         ),
@@ -405,7 +405,7 @@ def run_channel5_photon_graviton_and_patisalam() -> Dict[str, Any]:
         },
         "honest_caveats": [
             "IXPE magnetar X-ray polarization probes 1-loop QED vacuum birefringence (Delta n ~ 4.5e-4); gravitational c_{RF^2} contributes <= 1.1e-75 (72 orders of magnitude below QED).",
-            "LHC and FCC-hh Pb+Pb UPC light-by-light scattering cross sections receive relative EFT corrections of ~1e-60..1e-57 (Tier C unobservable).",
+            "LHC and FCC-hh Pb+Pb UPC light-by-light scattering cross sections receive relative amplitude EFT corrections of ~1.6e-64..4.0e-63 (~2.6e-128..1.6e-125 pure-EFT cross-section ratio; Tier C unobservable).",
             "Pure Pati-Salam SU(4)_C x SU(2)_L x SU(2)_R has no dim-6 proton-decay gauge bosons; proton decay at ~1e34..1e36 yr requires embedding into SO(10) at M_X ~ 7e15..2e16 GeV, while Bridge B's M_new >= 7.68e17 GeV sits safely above M_GUT.",
         ],
     }
