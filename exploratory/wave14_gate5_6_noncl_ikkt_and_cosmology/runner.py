@@ -35,7 +35,7 @@ def main():
     else:
         from messengers import run
 
-        event(phase="messengers", step=0, of=3, unit="checks")
+        event(phase="messengers", step=0, of=6, unit="checks")
 
         def report(index, name, fields):
             event(step=index, m=fields)

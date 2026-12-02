@@ -23,6 +23,11 @@ EVENTS = {
     "GW200208_222617": {"spin": .83, "spin_range": [.57, .97],
                        "spin_source": "GWTC-3 Sec. VI A, posterior median and 90% interval"},
 }
+SPIN_CONTROLS = {
+    "GW190519_153544": ((.79, "GWOSC C01:Mixed median"),),
+    "GW200208_222617": ((.57, "GWTC-3 published 90% lower endpoint"),
+                       (.97, "GWTC-3 published 90% upper endpoint")),
+}
 WALL_GAIN = .5
 
 
@@ -118,10 +123,10 @@ def read_strain(path):
         return strain, float(ds.attrs["Xspacing"]), float(ds.attrs["Xstart"])
 
 
-def scan_event(name, paths, output):
+def scan_event(name, paths, output, spin_case=None):
     spec = EVENTS[name]
+    spin, spin_source = spin_case or (spec["spin"], spec["spin_source"])
     meta = next(iter(json.loads(paths["meta"].read_text())["events"].values()))
-    spin = spec["spin"]
     mass, z = meta["final_mass_source"], meta["redshift"]
     msec = mass*(1+z)*SOLAR_TIME
     f220 = qnm_frequency_dimensionless(spin)/(2*np.pi*msec)
@@ -135,8 +140,9 @@ def scan_event(name, paths, output):
     if match < .98:
         raise ValueError(f"First-echo template grid mismatch ({name}): {match}")
     output.mkdir(parents=True, exist_ok=True)
-    np.savetxt(output/f"{name}_template.csv", np.c_[tf, hf.real, hf.imag], delimiter=",",
-               header="t_over_M,re_h,im_h")
+    if spin_case is None:
+        np.savetxt(output/f"{name}_template.csv", np.c_[tf, hf.real, hf.imag], delimiter=",",
+                   header="t_over_M,re_h,im_h")
 
     snr = []
     centers = []
@@ -189,7 +195,7 @@ def scan_event(name, paths, output):
         injection_power[str(rho)] = count/len(windows)
     return {
         "event": name, "catalog": meta["catalog.shortName"], "spin": spin,
-        "spin_source": spec["spin_source"], "spin_range_for_delay_only": spec["spin_range"],
+        "spin_source": spin_source, "spin_range_for_delay_only": spec["spin_range"],
         "chi_eff": meta["chi_eff"], "published_network_merger_snr": meta["network_matched_filter_snr"],
         "detector_mass_solar": mass*(1+z), "f220_hz": float(f220),
         "echo_delay_s": float(delay), "fixed_window_halfwidth_s_including_11ms": half+.011,
@@ -228,13 +234,15 @@ def benchmarks():
                        "test": "Use available matched redshift bins and full published covariance; test posterior predictive residuals prospectively.",
                        "instrument_covariance_forecast": None},
         "CMB_S4_design_benchmark": {
-            "a3": 0, "assumed_Neff": 3.044, "scenario_sigma_Neff": .03,
+            "a3": 0, "a3_definition": "declared dimension-five photon propagation coefficient",
+            "assumed_Neff": 3.044, "scenario_sigma_Neff": .03,
             "scenario_sigma_r": .001, "primordial_r_model_prediction": None,
             "two_sided_95_delta_Neff_scenario": 1.96*.03,
             "r_null_95_upper_scenario_half_normal": 1.96*.001,
             "dimension_six": {"operator": "C_{mu nu}{}^{rho sigma} C_{rho sigma}{}^{alpha beta} C_{alpha beta}{}^{mu nu}",
                               "coefficient_units": "c6/Lambda^4 in Einstein-Hilbert bracket",
-                              "a3": 0, "linear_FLRW_transfer_shift": 0.,
+                              "on_shell_graviton_cubic": "The C^3 coefficient would also vanish in a benchmark that fixes the independent all-plus graviton amplitude to zero.",
+                              "linear_FLRW_transfer_shift": 0.,
                               "first_nonzero_in_perturbation": "cubic; primordial tensor bispectrum if active during inflation",
                               "numerical_c6_limit": None},
         },
@@ -249,13 +257,22 @@ def run(output, progress):
         row = responses[name]
         progress(index, f"{name} p={row['empirical_p_nominal']:.5f}, grid match={row['template']['grid_match']:.8f}",
                  {"grid_match": row["template"]["grid_match"], "echo_p": row["empirical_p_nominal"]})
+    spin_controls = {}
+    for name, cases in SPIN_CONTROLS.items():
+        spin_controls[name] = []
+        for case in cases:
+            row = scan_event(name, paths[name], output, spin_case=case)
+            spin_controls[name].append(row)
+            index += 1
+            progress(index, f"{name} spin {case[0]:.2f} control p={row['empirical_p_nominal']:.5f}",
+                     {"grid_match": row["template"]["grid_match"], "echo_p": row["empirical_p_nominal"]})
     heasarc = {mission: len(data.load_heasarc_table(mission))
                for mission in ("ixpe_master", "fermi_gbm_bright", "nicer_master_deep")}
-    result = {"events": responses, "forecasts": benchmarks(), "heasarc_verified_rows": heasarc,
+    result = {"events": responses, "spin_controls": spin_controls, "forecasts": benchmarks(), "heasarc_verified_rows": heasarc,
               "gate3_exact_wall_match_available": False,
               "absolute_reflectivity_constraint": None, "remote_gpu_usd": 0}
     (output/"messenger_results.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
-    progress(3, "HEASARC catalog integrity and conditional instrument benchmarks",
+    progress(index+1, "HEASARC catalog integrity and conditional instrument benchmarks",
              {"heasarc_rows": sum(heasarc.values())})
     return result
 
