@@ -142,12 +142,13 @@ class Model:
             else:
                 if 0 in self.flux_axes:
                     raise ValueError("Lorentzian comparison uses a spatial flux triplet")
-                # Damped Lorentzian comparison with the spatial mass/flux tensor
-                # evaluated in the real Majorana basis. No Lorentzian SUSY claim.
+                # Appendix B of arXiv:2604.19836 sets gamma = -omega^2/32.
+                # The optional damping and soft mass are separate regulators.
                 self.mass_diagonal += -1j * self.omega**2 / 32
+                self.mass_diagonal[0] += 1j * self.omega**2 / 16
                 self.mass_diagonal[list(self.flux_axes)] += -1j * self.omega**2 / 16
-                self.flux_coefficient = 1j * self.omega
-                spin_mass = -self.omega / 4 * (
+                self.flux_coefficient = -1j * self.omega
+                spin_mass = self.omega / 4 * (
                     self.sigmas[a] @ self.sigmas[b] @ self.sigmas[c]
                 )
             self.fermion_mass = np.kron(spin_mass, np.eye(self.rank))
