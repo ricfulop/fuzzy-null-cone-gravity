@@ -39,6 +39,12 @@ from module1c_bounce_page_remnant_audit import (  # noqa: E402
     apply_two_qubit_gate,
     random_su4,
 )
+from module1d_kerr_superradiant_echo_phase import (  # noqa: E402
+    BERTI_BENCHMARK_220,
+    compute_kerr_sn_scattering,
+    kerr_horizon_thermo,
+    solve_leaver_kerr_qnm_220,
+)
 
 
 def test_uq_area_spectrum_and_live_bounce_out_of_sample() -> None:
@@ -173,6 +179,74 @@ def test_module1c_14qubit_page_and_bekenstein_audit() -> None:
     assert bek_inf["f_rel_min_circuit_Delta_q"] > 0.84
 
 
+def test_module1d_kerr_superradiance_and_td_multiecho() -> None:
+    """Verify live Kerr Leaver QNMs, Sasaki-Nakamura chi=0 match & superradiance, SNR thresholds, and TD-vs-FD echoes."""
+    # 1. Live out-of-sample Kerr QNM check at chi = 0.72 (between 0.68 and 0.85) + chi=0.68 Berti check
+    q68 = solve_leaver_kerr_qnm_220(0.68, complex(0.50, -0.08))
+    assert q68["converged"] is True
+    ref68 = BERTI_BENCHMARK_220[0.68]
+    assert abs(complex(q68["M_omega_real"], q68["M_omega_imag"]) - ref68) < 1.0e-6
+
+    q72 = solve_leaver_kerr_qnm_220(0.72, complex(q68["M_omega_real"], q68["M_omega_imag"]))
+    assert q72["converged"] is True
+    assert q68["M_omega_real"] < q72["M_omega_real"] < 0.62
+
+    # 2. Live SN scattering vs RW at chi=0 & step-size convergence + superradiance across spins
+    w_probe = np.array([0.25, 0.40, 0.60])
+    rw_p = compute_bh_scattering_coefficients(w_probe, "rw", rs_min=-50.0, rs_max=150.0, h_target=0.05)
+    sn_p = compute_kerr_sn_scattering(0.0, w_probe, h_target=0.004)
+    assert float(np.max(np.abs(sn_p["R_sq"] - rw_p["R_sq"]))) < 1.0e-8
+
+    # Live step-size convergence near |eta(r)| dip (chi=0.99, w=0.75803 & superradiant peak 0.8348)
+    sn99_c = compute_kerr_sn_scattering(0.99, np.array([0.75803, 0.8348]), h_target=0.004)
+    sn99_f = compute_kerr_sn_scattering(0.99, np.array([0.75803, 0.8348]), h_target=0.002)
+    assert float(np.max(np.abs(sn99_c["R_sq"] - sn99_f["R_sq"]))) < 1.0e-6
+    assert 1.37 < sn99_c["R_sq"][0] < 1.38
+    assert 1.54 < sn99_c["R_sq"][1] < 1.56
+
+    th98 = kerr_horizon_thermo(0.98)
+    sn98 = compute_kerr_sn_scattering(0.98, np.array([0.78, th98["two_Omega_H_M"] + 0.04]), h_target=0.004)
+    assert sn98["R_sq"][0] > 1.25  # superradiant gain in (0, 2*Omega_H)
+    assert sn98["R_sq"][1] < 0.50  # sub-unit reflection above superradiant threshold
+
+    # 3. Saved module1d_results.json full audit
+    m1d = cp.load_json(cp.PILLAR1_DIR / "module1d_results.json")
+    ctrl = m1d["positive_controls"]
+    assert ctrl["sn_chi0_vs_module1b_rw_max_Rsq_diff"] < 1.0e-8
+    assert ctrl["berti_max_rel_err_at_0_0p68_0p98"] < 1.0e-6
+    assert ctrl["all_leaver_converged"] is True
+    assert ctrl["all_chi_boltzmann_ergoregion_stable"] is True
+
+    sw = m1d["kerr_spin_sweep"]
+    # Schwarzschild baseline match & monotonic Boltzmann amplitude enhancement with spin
+    assert abs(sw[0]["R_B_at_QNM_amp"] - 0.009135) < 5.0e-5
+    amps = [r["R_B_at_QNM_amp"] for r in sw]
+    assert all(amps[i] < amps[i + 1] for i in range(len(amps) - 1))
+    # All non-zero spins exhibit superradiant gain > 1, while Boltzmann stays < 1 everywhere
+    assert all(r["max_R_BH_sq_superradiant"] > 1.0 for r in sw[1:])
+    assert sw[-1]["max_loop_gain_unit_mirror"] > 1.24
+    assert sw[-1]["max_loop_gain_Boltzmann"] < 1.0
+
+    # Harmonic crossings solved cleanly
+    hc = m1d["harmonic_crossings"]["two_OmegaH_vs_Uq"]["k_inf"]
+    assert len(hc) == 5 and all(0.0 < row["chi_star"] < 1.0 and row["chi_star_analytic_err"] < 1.0e-12 for row in hc)
+
+    # Critical spin ordering across detectors
+    crit = m1d["critical_spins_and_thresholds"]
+    assert 0.70 < crit["LIGO_O5_100Msun_400Mpc"]["chi_c_Boltzmann_SNR5"] < 0.80
+    assert 0.12 < crit["ET_100Msun_400Mpc"]["chi_c_Boltzmann_SNR5"] < 0.22
+    assert crit["LISA_1e6Msun_z1"]["chi_c_Boltzmann_SNR5"] == 0.0
+    assert crit["LISA_1e6Msun_z1"]["max_eta_c_at_0p99"] > m1d["physical_invariants"]["eta_Lyap_spin_invariant"]
+
+    # TD multi-echo PDE vs FD Parseval checks (< 3%) + washout ordering
+    td_cases = m1d["td_multiecho_verification"]["cases"]
+    assert td_cases["GR_R0"]["E_tot_over_E_QNM_TD"] == 0.0
+    for key in ("Mirror_R0_0p90", "Uq_comb_coherent_eta0p05", "Uq_comb_Hawking_eta0p335", "Uq_comb_Lyapunov_eta2p11"):
+        assert td_cases[key]["td_vs_fd_rel_diff_pct"] < 3.0
+    assert td_cases["Mirror_R0_0p90"]["E1_over_E_QNM_TD"] > td_cases["Mirror_R0_0p90"]["E2_over_E_QNM_TD"] > td_cases["Mirror_R0_0p90"]["E3_over_E_QNM_TD"] > 0.0
+    assert td_cases["Uq_comb_Lyapunov_eta2p11"]["E_tot_over_E_QNM_TD"] < td_cases["Mirror_R0_0p90"]["E_tot_over_E_QNM_TD"] / 200.0
+
+
 def test_lean4_theorems_compile_clean_offline() -> None:
     """Invoke offline Lean 4.36.0 and verify exit 0, zero warnings, zero sorryAx, and clean axioms."""
     lean_file = cp.PILLAR1_DIR / "wave12_pillar1_bh_interior_theorems.lean"
@@ -196,16 +270,18 @@ def test_lean4_theorems_compile_clean_offline() -> None:
         "Wave12Pillar1.broadening_cosh_visibility_monotone",
         "Wave12Pillar1.remnant_bekenstein_entropy_obstruction",
         "Wave12Pillar1.echo_delay_logarithmic_wall_scaling",
+        "Wave12Pillar1.kerr_superradiant_boltzmann_gap_reduction",
     ):
         assert thm in proc.stdout, f"Missing #print axioms output for {thm}"
 
 
 def test_figures_json_tsv_and_repo_guardrails() -> None:
-    """Verify 3 PNG/PDF/SVG figure triplets, Arial-only PDF fonts, strict JSON, TSV, and banned tokens."""
+    """Verify 4 PNG/PDF/SVG figure triplets, Arial-only PDF fonts, strict JSON, TSV, and banned tokens."""
     stems = (
         "fig1_interior_bounce_kretschmann_and_wdw",
         "fig2_rwz_echo_comb_and_snr_phase_diagram",
         "fig3_page_curve_remnant_and_bekenstein_audit",
+        "fig4_kerr_superradiant_echo_and_td_waveforms",
     )
     for stem in stems:
         for ext in ("png", "pdf", "svg"):

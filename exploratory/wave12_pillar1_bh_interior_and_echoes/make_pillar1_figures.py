@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate Wave 12 Pillar 1 publication figures (300-dpi PNG, strictly Arial PDF, SVG).
 
-Reads verified JSON results from Modules 1A, 1B, and 1C and writes three 2-panel figures
+Reads verified JSON results from Modules 1A, 1B, 1C, and 1D and writes four figures
 under `figures/` with zero `$...$` mathtext so `pdffonts` embeds strictly ArialMT and Arial-BoldMT.
 """
 
@@ -381,16 +381,190 @@ def make_figure3_page_remnant(m1c: Dict[str, Any]) -> Dict[str, str]:
     return paths
 
 
+def make_figure4_kerr_and_td_echoes(m1d: Dict[str, Any]) -> Dict[str, str]:
+    """Figure 4: Kerr superradiant echo SNR/washout phase diagram & live (1+1)D TD multi-echo waveforms."""
+    cp.apply_arial_pub_style()
+    fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(13.8, 9.6))
+    fig.subplots_adjust(left=0.068, right=0.955, top=0.90, bottom=0.072, hspace=0.33, wspace=0.25)
+
+    sw = m1d["kerr_spin_sweep"]
+    chis = np.array([r["chi"] for r in sw], dtype=float)
+    snr_mat = m1d["detector_snr_matrix"]
+    crit = m1d["critical_spins_and_thresholds"]
+
+    # Panel A: Kerr Spin-Boosted Echo SNR vs Spin chi
+    det_styles = [
+        ("LISA_1e6Msun_z1", "LISA (M_src = 1e6 M_sun, z = 1; M_det = 2e6)", cp.OKABE_ITO["blue"], "o", "-"),
+        ("ET_100Msun_400Mpc", "ET (100 M_sun @ 400 Mpc)", cp.OKABE_ITO["vermilion"], "s", "-"),
+        ("LIGO_O5_100Msun_400Mpc", "LIGO O5 (100 M_sun @ 400 Mpc)", cp.OKABE_ITO["orange"], "^", "-"),
+        ("ET_30Msun_400Mpc", "ET (30 M_sun @ 400 Mpc)", cp.OKABE_ITO["bluish_green"], "D", "-"),
+        ("LIGO_O5_30Msun_100Mpc", "LIGO O5 (30 M_sun @ 100 Mpc)", cp.OKABE_ITO["reddish_purple"], "v", "-"),
+    ]
+    for sc_key, label, col, mk, ls in det_styles:
+        rows = snr_mat[sc_key]
+        snrs_b = np.array([r["SNR_echo_Boltzmann"] for r in rows], dtype=float)
+        ax1.semilogy(chis, snrs_b, color=col, marker=mk, linestyle=ls, linewidth=2.0, markersize=5.2, label=label, zorder=3)
+        if sc_key in ("LIGO_O5_100Msun_400Mpc", "ET_100Msun_400Mpc"):
+            snrs_h = np.array([r["SNR_echo_etaH"] for r in rows], dtype=float)
+            ax1.semilogy(chis, snrs_h, color=col, linestyle="--", linewidth=1.3, alpha=0.85, zorder=2)
+
+    ax1.axhline(5.0, color=cp.OKABE_ITO["black"], linestyle=":", linewidth=1.6, label="SNR = 5 discovery threshold", zorder=4)
+    ax1.axvline(0.68, color=cp.OKABE_ITO["grey"], linestyle="-.", linewidth=1.1, zorder=1)
+    ax1.text(0.665, 0.24, "GW150914\nchi = 0.68", fontsize=8.0, color=cp.OKABE_ITO["grey"], ha="right", va="bottom")
+
+    chi_c_o5 = crit["LIGO_O5_100Msun_400Mpc"]["chi_c_Boltzmann_SNR5"]
+    chi_c_et = crit["ET_100Msun_400Mpc"]["chi_c_Boltzmann_SNR5"]
+    ax1.scatter([chi_c_o5, chi_c_et], [5.0, 5.0], s=48, color=[cp.OKABE_ITO["orange"], cp.OKABE_ITO["vermilion"]], edgecolor="black", zorder=5)
+    ax1.annotate(f"O5 chi_c = {chi_c_o5:.2f}", xy=(chi_c_o5, 5.0), xytext=(0.76, 11.0),
+                 arrowprops=dict(arrowstyle="->", color=cp.OKABE_ITO["orange"], lw=1.1),
+                 fontsize=8.2, fontweight="bold", color=cp.OKABE_ITO["orange"])
+    ax1.annotate(f"ET chi_c = {chi_c_et:.2f}", xy=(chi_c_et, 5.0), xytext=(0.17, 1.30),
+                 arrowprops=dict(arrowstyle="->", color=cp.OKABE_ITO["vermilion"], lw=1.1),
+                 fontsize=8.2, fontweight="bold", color=cp.OKABE_ITO["vermilion"])
+    ax1.text(0.03, 0.04, "Dashed curves: broadened U_q comb at eta_H = 0.335",
+             transform=ax1.transAxes, fontsize=7.9, color="#333333")
+
+    ax1.set_xlabel("Dimensionless Kerr Spin chi = a / M")
+    ax1.set_ylabel("Matched-Filter Echo SNR (log scale)")
+    ax1.set_title("A. Superradiant Boltzmann Echo SNR vs Kerr Spin", fontweight="bold", pad=8)
+    ax1.set_xlim(-0.02, 1.01)
+    ax1.set_ylim(0.18, 220.0)
+    ax1.grid(True, which="both", linestyle=":", linewidth=0.45, alpha=0.55)
+    ax1.legend(loc="upper left", frameon=True, framealpha=0.93, edgecolor="#cccccc", fontsize=7.6)
+
+    # Panel B: Critical Washout eta_c(chi) & Ergoregion Gain vs Stability
+    eta_h = m1d["physical_invariants"]["eta_H_spin_invariant"]
+    eta_lyap = m1d["physical_invariants"]["eta_Lyap_spin_invariant"]
+    for sc_key, label, col, mk in [
+        ("LISA_1e6Msun_z1", "LISA (z=1) eta_c(SNR=5)", cp.OKABE_ITO["blue"], "o"),
+        ("ET_100Msun_400Mpc", "ET (100 M_sun) eta_c(SNR=5)", cp.OKABE_ITO["vermilion"], "s"),
+        ("LIGO_O5_100Msun_400Mpc", "LIGO O5 (100 M_sun) eta_c(SNR=5)", cp.OKABE_ITO["orange"], "^"),
+    ]:
+        xs_c = [r["chi"] for r in snr_mat[sc_key] if r["eta_c_SNR5"] is not None]
+        ys_c = [r["eta_c_SNR5"] for r in snr_mat[sc_key] if r["eta_c_SNR5"] is not None]
+        ax2.plot(xs_c, ys_c, color=col, marker=mk, linewidth=2.0, markersize=5.2, label=label, zorder=4)
+
+    ax2.axhline(eta_h, color=cp.OKABE_ITO["bluish_green"], linestyle="--", linewidth=1.7,
+                label=f"Hawking thermal width eta_H = {eta_h:.3f} (spin-invariant)", zorder=2)
+    ax2.axhline(eta_lyap, color=cp.OKABE_ITO["grey"], linestyle=":", linewidth=1.7,
+                label=f"Lyapunov horizon width eta_Lyap = {eta_lyap:.3f} (spin-invariant)", zorder=2)
+
+    ax2_r = ax2.twinx()
+    sr_gain = np.array([r["max_R_BH_sq_superradiant"] for r in sw], dtype=float)
+    loop_b = np.array([r["max_loop_gain_Boltzmann"] for r in sw], dtype=float)
+    ax2_r.plot(chis, sr_gain, color=cp.OKABE_ITO["black"], linestyle="-.", linewidth=1.6, marker="x", markersize=4.5,
+               label="Barrier max |R_BH|^2 (right axis)")
+    ax2_r.plot(chis, loop_b, color=cp.OKABE_ITO["sky_blue"], linestyle="-", linewidth=1.5,
+               label="Round-trip max |R_BH * R_B| < 1 (right)")
+    ax2_r.axhline(1.0, color="#666666", linestyle=":", linewidth=1.0)
+    ax2_r.set_ylabel("Scattering Gain & Stability Ratio |R_eff|", fontsize=9.2)
+    ax2_r.set_ylim(0.50, 2.45)
+    ax2_r.spines["top"].set_visible(False)
+
+    ax2.set_xlabel("Dimensionless Kerr Spin chi = a / M")
+    ax2.set_ylabel("Critical Broadening Threshold eta_c (SNR = 5)")
+    ax2.set_title("B. Washout Threshold eta_c(chi) & Ergoregion Stability", fontweight="bold", pad=8)
+    ax2.set_xlim(-0.02, 1.01)
+    ax2.set_ylim(-0.05, 2.85)
+    ax2.grid(True, linestyle=":", linewidth=0.45, alpha=0.55)
+    lines_l, labels_l = ax2.get_legend_handles_labels()
+    lines_r, labels_r = ax2_r.get_legend_handles_labels()
+    ax2.legend(lines_l + lines_r, labels_l + labels_r, loc="upper left", frameon=True, framealpha=0.92, edgecolor="#cccccc", fontsize=7.2)
+
+    # Panel C: Live (1+1)D Regge-Wheeler PDE Multi-Echo Waveforms
+    td = m1d["td_multiecho_verification"]
+    t_arr = np.array(td["times_ds_M"], dtype=float)
+    cases = td["cases"]
+    mask_t = (t_arr >= 60.0) & (t_arr <= 540.0)
+    t_plt = t_arr[mask_t]
+
+    # Plot GR primary QNM normalized + 4 echo differences (y - y_GR) stacked vertically
+    y_gr = np.array(cases["GR_R0"]["psi_obs_ds"], dtype=float)[mask_t]
+    ax3.plot(t_plt, y_gr / 0.48 + 1.75, color=cp.OKABE_ITO["black"], linewidth=1.25, label="GR (R = 0): Primary QNM")
+
+    stack_specs = [
+        ("Mirror_R0_0p90", "Mirror (eta = 0, R0 = 0.90)  E_tot/Eq = 0.670", cp.OKABE_ITO["blue"], 0.72),
+        ("Uq_comb_coherent_eta0p05", "U_q Comb (eta = 0.05)  E_tot/Eq = 0.604", cp.OKABE_ITO["vermilion"], -0.25),
+        ("Uq_comb_Hawking_eta0p335", "Hawking Width (eta = 0.335)  E_tot/Eq = 0.336", cp.OKABE_ITO["orange"], -1.15),
+        ("Uq_comb_Lyapunov_eta2p11", "Lyapunov Washout (eta = 2.11)  E_tot/Eq = 0.0017", cp.OKABE_ITO["grey"], -1.92),
+    ]
+    for key, lbl, col, offset in stack_specs:
+        y_e = np.array(cases[key]["psi_echo_ds"], dtype=float)[mask_t]
+        ax3.plot(t_plt, (3.2 * y_e) + offset, color=col, linewidth=1.25, label=lbl)
+
+    tp1 = cases["Mirror_R0_0p90"]["t_pk1_M"]
+    tp2 = cases["Mirror_R0_0p90"]["t_pk2_M"]
+    tp3 = cases["Mirror_R0_0p90"]["t_pk3_M"]
+    for t_mk, lbl_mk in [(td["t_QNM_peak_M"], "QNM"), (tp1, "Echo 1"), (tp2, "Echo 2"), (tp3, "Echo 3")]:
+        ax3.axvline(t_mk, color="#bbbbbb", linestyle="--", linewidth=0.9, zorder=0)
+        y_txt = 2.68 if lbl_mk in ("QNM", "Echo 1") else -2.18
+        va_txt = "top" if lbl_mk in ("QNM", "Echo 1") else "bottom"
+        ax3.text(t_mk + 3.0, y_txt, lbl_mk, fontsize=8.0, fontweight="bold", color="#444444", va=va_txt)
+
+    ax3.set_xlabel("Coordinate Time t / M (wall at r* = -50 M, observer at r* = +90 M)")
+    ax3.set_ylabel("Stacked Waveform Amplitude (offset; echoes 3.2x)")
+    ax3.set_title("C. Live (1+1)D Regge-Wheeler PDE Multi-Echo Trains", fontweight="bold", pad=8)
+    ax3.set_xlim(60.0, 542.0)
+    ax3.set_ylim(-2.30, 2.82)
+    ax3.set_yticks([])
+    ax3.grid(True, axis="x", linestyle=":", linewidth=0.45, alpha=0.55)
+    ax3.legend(loc="upper right", bbox_to_anchor=(0.99, 0.99), frameon=True, framealpha=0.95, edgecolor="#cccccc", fontsize=7.5)
+
+    # Panel D: Integrated Echo Energy E_tot, E1, E2, E3 / E_QNM (TD PDE vs Parseval FD)
+    case_keys = [
+        ("Mirror_R0_0p90", "Mirror\n(eta=0)"),
+        ("Uq_comb_coherent_eta0p05", "U_q Comb\n(eta=0.05)"),
+        ("Uq_comb_Hawking_eta0p335", "Hawking\n(eta=0.335)"),
+        ("Uq_comb_Lyapunov_eta2p11", "Lyapunov\n(eta=2.11)"),
+    ]
+    x_idx = np.arange(len(case_keys))
+    w_bar = 0.18
+    etot_td = [max(cases[k]["E_tot_over_E_QNM_TD"], 1e-6) for k, _ in case_keys]
+    etot_fd = [max(cases[k]["E_tot_over_E_QNM_FD"], 1e-6) for k, _ in case_keys]
+    e1_td = [max(cases[k]["E1_over_E_QNM_TD"], 1e-6) for k, _ in case_keys]
+    e2_td = [max(cases[k]["E2_over_E_QNM_TD"], 1e-6) for k, _ in case_keys]
+    e3_td = [max(cases[k]["E3_over_E_QNM_TD"], 1e-6) for k, _ in case_keys]
+
+    ax4.bar(x_idx - 1.5 * w_bar, etot_td, width=w_bar, color=cp.OKABE_ITO["black"], alpha=0.86, label="E_tot / E_QNM (TD PDE)")
+    ax4.scatter(x_idx - 1.5 * w_bar, etot_fd, s=46, marker="D", color="#ffdd44", edgecolor="black", zorder=6, label="E_tot / E_QNM (Parseval FD)")
+    ax4.bar(x_idx - 0.5 * w_bar, e1_td, width=w_bar, color=cp.OKABE_ITO["blue"], alpha=0.88, label="Echo 1 (TD window)")
+    ax4.bar(x_idx + 0.5 * w_bar, e2_td, width=w_bar, color=cp.OKABE_ITO["vermilion"], alpha=0.88, label="Echo 2 (TD window)")
+    ax4.bar(x_idx + 1.5 * w_bar, e3_td, width=w_bar, color=cp.OKABE_ITO["bluish_green"], alpha=0.88, label="Echo 3 (TD window)")
+
+    for i_c, (k, _) in enumerate(case_keys):
+        diff_pct = cases[k]["td_vs_fd_rel_diff_pct"]
+        ax4.text(x_idx[i_c] - 1.5 * w_bar, etot_td[i_c] * 1.35, f"{diff_pct:.1f}%", ha="center", va="bottom", fontsize=7.9, fontweight="bold")
+
+    ax4.set_yscale("log")
+    ax4.set_xticks(x_idx)
+    ax4.set_xticklabels([lbl for _, lbl in case_keys])
+    ax4.set_ylabel("Normalized Energy Ratio E_echo / E_QNM (log scale)")
+    ax4.set_title("D. Echo-Train Energy & Parseval TD-vs-FD Match (< 3%)", fontweight="bold", pad=8)
+    ax4.set_ylim(3.0e-6, 3.2)
+    ax4.grid(True, which="both", axis="y", linestyle=":", linewidth=0.45, alpha=0.55)
+    ax4.legend(loc="upper right", frameon=True, framealpha=0.94, edgecolor="#cccccc", fontsize=7.6)
+
+    fig.suptitle(
+        "Kerr Superradiant Echo Phase Diagram, U_q(sl_2)_k Comb Washout & (1+1)D Multi-Echo Waveforms",
+        fontsize=12.6, fontweight="bold", y=0.962,
+    )
+    paths = cp.save_figure_triplet(fig, "fig4_kerr_superradiant_echo_and_td_waveforms", cp.FIG_DIR)
+    plt.close(fig)
+    return paths
+
+
 def main() -> None:
     m1a = cp.load_json(cp.PILLAR1_DIR / "module1a_results.json")
     m1b = cp.load_json(cp.PILLAR1_DIR / "module1b_results.json")
     m1c = cp.load_json(cp.PILLAR1_DIR / "module1c_results.json")
+    m1d = cp.load_json(cp.PILLAR1_DIR / "module1d_results.json")
 
     p1 = make_figure1_interior_bounce(m1a)
     p2 = make_figure2_echoes_and_snr(m1b)
     p3 = make_figure3_page_remnant(m1c)
+    p4 = make_figure4_kerr_and_td_echoes(m1d)
 
-    for stem, info in [("fig1", p1), ("fig2", p2), ("fig3", p3)]:
+    for stem, info in [("fig1", p1), ("fig2", p2), ("fig3", p3), ("fig4", p4)]:
         print(f"[{stem}] pdf_fonts={info['pdf_fonts']} | png={info['png']}")
 
 

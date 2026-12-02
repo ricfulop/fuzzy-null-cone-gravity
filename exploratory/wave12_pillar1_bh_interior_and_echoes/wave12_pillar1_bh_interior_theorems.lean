@@ -2,13 +2,14 @@
   Wave 12 Pillar 1 Formal Verification Suite (Pure Lean 4.36.0 `Init`, Zero `Mathlib`, Zero `sorry`).
   All proofs depend only on standard Lean core axioms (`[]`, `[propext]`, or `[propext, Classical.choice, Quot.sound]`).
 
-  Six Core Theorems:
+  Seven Core Theorems:
     1. `polymer_bounce_positive_radius_bounds_kretschmann`
     2. `boltzmann_reflectivity_unitarity_no_ergo_blowup`
     3. `broadening_washout_visibility_ceiling`
     4. `broadening_cosh_visibility_monotone`
     5. `remnant_bekenstein_entropy_obstruction`
     6. `echo_delay_logarithmic_wall_scaling`
+    7. `kerr_superradiant_boltzmann_gap_reduction`
 -/
 
 namespace Wave12Pillar1
@@ -240,6 +241,42 @@ theorem echo_delay_logarithmic_wall_scaling
     omega
   exact ⟨hdt1_pos, le_of_pos_mul_le_right hc hdt_mul⟩
 
+/-- Theorem 7 (Kerr Superradiant Boltzmann Gap Reduction & Ergoregion Stability):
+    For scaled integers satisfying `0 < m_omega_h < w_kerr` and superradiant frame shifting
+    `w_kerr * t_sch < m_omega_h * t_sch + w_sch * t_kerr`, the Kerr horizon-frame Boltzmann
+    shift obeys `0 < w_kerr - m_omega_h < w_kerr` and `(w_kerr - m_omega_h) * t_sch < w_sch * t_kerr`.
+    Simultaneously, any cavity mirror stabilizing superradiant barrier gain (`0 < scale < g_bh`
+    and `g_bh * r_b < scale * scale`) enforces sub-unit reflectivity `r_b < scale` and separates
+    cleanly from the flat-mirror ergoregion instability `scale * scale < g_bh * scale`. -/
+theorem kerr_superradiant_boltzmann_gap_reduction
+    {w_sch w_kerr m_omega_h t_sch t_kerr scale g_bh r_b : Int}
+    (hmw : m_omega_h < w_kerr)
+    (hm_pos : 0 < m_omega_h)
+    (hshift : w_kerr * t_sch < m_omega_h * t_sch + w_sch * t_kerr)
+    (hscale : 0 < scale)
+    (hgain : scale < g_bh)
+    (hstab : g_bh * r_b < scale * scale) :
+    0 < w_kerr - m_omega_h ∧
+    w_kerr - m_omega_h < w_kerr ∧
+    (w_kerr - m_omega_h) * t_sch < w_sch * t_kerr ∧
+    scale * scale < g_bh * scale ∧
+    r_b < scale := by
+  have hgap_pos : 0 < w_kerr - m_omega_h := by omega
+  have hgap_lt : w_kerr - m_omega_h < w_kerr := by omega
+  have hexp_mul : (w_kerr - m_omega_h) * t_sch < w_sch * t_kerr := by
+    have hsub : (w_kerr - m_omega_h) * t_sch = w_kerr * t_sch - m_omega_h * t_sch :=
+      Int.sub_mul w_kerr m_omega_h t_sch
+    omega
+  have h_ergo : scale * scale < g_bh * scale := Int.mul_lt_mul_of_pos_right hgain hscale
+  have h_g_pos : 0 < g_bh := by omega
+  have h_rb_mul : g_bh * r_b < g_bh * scale := by omega
+  have h_rb_lt : r_b < scale := by
+    have hr1 : r_b * g_bh = g_bh * r_b := Int.mul_comm r_b g_bh
+    have hr2 : scale * g_bh = g_bh * scale := Int.mul_comm scale g_bh
+    have hmul : r_b * g_bh < scale * g_bh := by omega
+    exact lt_of_pos_mul_lt_right h_g_pos hmul
+  exact ⟨hgap_pos, hgap_lt, hexp_mul, h_ergo, h_rb_lt⟩
+
 end Wave12Pillar1
 
 #print axioms Wave12Pillar1.polymer_bounce_positive_radius_bounds_kretschmann
@@ -248,3 +285,4 @@ end Wave12Pillar1
 #print axioms Wave12Pillar1.broadening_cosh_visibility_monotone
 #print axioms Wave12Pillar1.remnant_bekenstein_entropy_obstruction
 #print axioms Wave12Pillar1.echo_delay_logarithmic_wall_scaling
+#print axioms Wave12Pillar1.kerr_superradiant_boltzmann_gap_reduction
