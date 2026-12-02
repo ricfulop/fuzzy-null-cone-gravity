@@ -53,11 +53,15 @@ Cross-paper phenomenological, S-matrix, cosmological, critical-dimension, and te
 | **Wave 10 Pillar 2** (`wave10_pillar2_unified_master_action/`) | `6` theorems (`0 sorry`) | `5/5` | Candidate unified master action (IKKT + `U_q(sl_2)_k` + Type `II_1` clock + `(T^2)^3` 3-gen branes), arctan SUSY benchmark, 4-way closure, `Lambda_obs -> k_dS`, and `6` irreducible UV inputs. | [report.md](wave10_pillar2_unified_master_action/report.md) |
 | **Wave 10 Pillar 3** (`wave10_pillar3_fuzzy_bg_graviton_and_thimbles/`) | `4` core / `22` public (`0 sorry`) | `4/4` | Fuzzy `S^2` & `S^2xS^2` gapless `8/(N^2-1)` & `4/(N-1)` spin-2 spectra, unique `D=10` `STr(M^4,M^6)=0`, `N=2` `det(M_F)=0` pole breakdown vs `bos_flow`, planar SUSY SDPs & `U(8)` HMC condensation. | [report.md](wave10_pillar3_fuzzy_bg_graviton_and_thimbles/report.md) |
 | **Wave 10 Pillar 4** (`wave10_pillar4_experimental_predictions/`) | `9` theorems (`0 sorry`) | `7/7` | Zero-hype 5-channel falsifiability dossier (`1` Tier A DESI non-phantom DE, `3` Tier B GQuEST/echoes/`M_PS`, `3` Tier C CMB `R^4`/Love/IXPE+UPC). | [report.md](wave10_pillar4_experimental_predictions/report.md) |
+| **Wave 11 Pillar 1** (`wave11_pillar1_orientifold_sm_moduli/`) | `12` theorems (`0 sorry`) | `5/5` | Type IIA $T^6/(\mathbb{Z}_2\times\mathbb{Z}_2)$ `k=(0,0,1)`: `1,280` RR+K+SUSY vacua (`min N_H=7`, `0<=6`), `Nf=5,3,4` visible-filler exotic audit, 14-modulus dS (`a=pi` & `E2 a=2pi`), `0.28%` RG match, CIM Siegel Rank-3 Yukawas. | [report.md](wave11_pillar1_orientifold_sm_moduli/report.md) |
+| **Wave 11 Pillar 2** (`wave11_pillar2_lorentzian_ikkt_emergent_corner/`) | `27` public (`0 sorry`) | `8/8` | Fuzzy `S^4_N` `8/[n(n+4)]` spin-2, `D=10 STr(M^4)=0`, Lorentzian Sylvester BRST (`2` TT, `0` ghosts), Pfaffian Parity Conjugation No-Go for classical `alpha_CS`, `xi=1/6` `G_N^{ind}>0`, bulk `n^3` vs horizon `n^2`. | [report.md](wave11_pillar2_lorentzian_ikkt_emergent_corner/report.md) |
+| **Wave 11 Pillar 3** (`wave11_pillar3_coupled_5pt_6pt_uniqueness/`) | `27` public (`0 sorry`) | `6/6` | `n=6, m<=5` multi-spin 6-pt SDP shrinks 4D polytope `2,750.86x` (`217.53->0.0791`); coupled 5-pt crossing + soft (`18+222` blocks) collapses 1D `S24` by `>2.35e8x` (`<=9.75e-10`), `4D` box `1,023.29`, `3/18` 7-gate survivors. | [report.md](wave11_pillar3_coupled_5pt_6pt_uniqueness/report.md) |
+| **Wave 11 Pillar 4** (`wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/`) | `10` pub / `12` tot (`0 sorry`) | `6/6` | FLRW Type `II_1` (`Cai-Kim <=5.89e-16`), DESI DR2 vs Models A/B/C (`-22.8%..-31.8% fs8`), `k_dS` attractor negative audit, `-D(D-1)(D-4)/2 t2` Ward, `2,040x-3.64e6x` iso + `24/24` split SDPs (`D=4` `tr_mk2` closure audit). | [report.md](wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/report.md) |
 
 ## Quick Local CPU Verification (Zero GPU Launches)
 
 ```bash
-# Verify all 18 exploratory Lean 4.36.0 proof suites (264 public exploratory theorems, 0 sorry)
+# Verify all 24 exploratory Lean 4.36.0 proof suites (366 public exploratory theorems, 0 sorry)
 lean exploratory/observer_dressed_typeII1_prop3/observer_dressed_prop3.lean
 lean exploratory/bmn_3mat_kms_bootstrap/bmn3_su2_su3_theorems.lean
 lean exploratory/unified_cavity_ii1/unified_cavity_ii1.lean
@@ -71,11 +75,17 @@ lean exploratory/wave7c_bridge_bc_audit/wave7c_bridge_bc_theorems.lean
 lean exploratory/wave8_wall1_nonmhv_5pt_bootstrap/wall1_nonmhv_5pt_theorems.lean
 lean exploratory/wave8_wall2_nonstring_matrix_gravity/wall2_matrix_gravity_theorems.lean
 lean exploratory/wave9_wall1_6pt_and_highlevel_bootstrap/wall1_wave9_6pt_highlevel_theorems.lean
+lean exploratory/wave9_causal_diamond_bootstrap_bridge/wave9_diamond_bootstrap_theorems.lean
+lean exploratory/wave9_wall1_nonmeromorphic_6pt_bootstrap/wall1_wave9_nonmero_6pt_theorems.lean
 lean exploratory/wave9_wall2_fermionic_worldline_clm/wall2_wave9_fermion_worldline_theorems.lean
 lean exploratory/wave10_pillar1_6pt_multispin_uniqueness/wave10_pillar1_uniqueness_theorems.lean
 lean exploratory/wave10_pillar2_unified_master_action/wave10_pillar2_master_action_theorems.lean
 lean exploratory/wave10_pillar3_fuzzy_bg_graviton_and_thimbles/wave10_pillar3_fuzzy_graviton_thimble_theorems.lean
 lean exploratory/wave10_pillar4_experimental_predictions/wave10_pillar4_falsifiability_theorems.lean
+lean exploratory/wave11_pillar1_orientifold_sm_moduli/wave11_pillar1_orientifold_theorems.lean
+lean exploratory/wave11_pillar2_lorentzian_ikkt_emergent_corner/wave11_pillar2_lorentzian_ikkt_theorems.lean
+lean exploratory/wave11_pillar3_coupled_5pt_6pt_uniqueness/wave11_pillar3_uniqueness_theorems.lean
+lean exploratory/wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/wave11_pillar4_cosmo_susy_theorems.lean
 
 # Run local CPU pytest suites without launching GPU workloads
 pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
@@ -97,5 +107,9 @@ pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
           exploratory/wave10_pillar1_6pt_multispin_uniqueness/test_wave10_pillar1.py \
           exploratory/wave10_pillar2_unified_master_action/test_wave10_pillar2.py \
           exploratory/wave10_pillar3_fuzzy_bg_graviton_and_thimbles/test_wave10_pillar3.py \
-          exploratory/wave10_pillar4_experimental_predictions/test_wave10_pillar4.py
+          exploratory/wave10_pillar4_experimental_predictions/test_wave10_pillar4.py \
+          exploratory/wave11_pillar1_orientifold_sm_moduli/test_wave11_pillar1.py \
+          exploratory/wave11_pillar2_lorentzian_ikkt_emergent_corner/test_wave11_pillar2.py \
+          exploratory/wave11_pillar3_coupled_5pt_6pt_uniqueness/test_wave11_pillar3.py \
+          exploratory/wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/test_wave11_pillar4.py
 ```

@@ -2,7 +2,7 @@
 
 **Author:** Ric Fulop, Center for Bits and Atoms, Massachusetts Institute of Technology.
 
-This repository houses four research manuscripts, `358` core zero-`sorry` Lean 4 formal theorems (`421` public Lean declarations across this repository and archived campaign branches, with `333` public theorems across `24` `.lean` files tracked directly in this repository), certified 4D graviton S-matrix and matrix-model bootstrap suites (`Waves 1–10`), nonperturbative GPU/CPU verification labs (`321 + 660 = 981` GPU sweeps/ensembles, `$0` GPU in Wave 10), and the December 1, 2026 MIT presentation bundle.
+This repository houses four research manuscripts, **`435` public zero-`sorry` Lean 4 declarations across `30` tracked `.lean` files** (`602` total declarations tracked directly in this repository), certified 4D graviton S-matrix and matrix-model bootstrap suites (`Waves 1–11`), nonperturbative GPU/CPU verification labs (`321 + 660 = 981` legacy GPU sweeps/ensembles; **`$0` GPU in Waves 10–11**), and the December 1, 2026 MIT presentation bundle.
 
 > **Scientific Scope:** Every manuscript and verification report distinguishes formally proved theorems, certified numerical dual bounds, and open physical frontiers. Do not equate the distinct nonlinear regulators across papers or waves, and do not extrapolate finite-dimensional or semiclassical checks into an unconditional proof of full 4D quantum gravity.
 
@@ -25,7 +25,7 @@ All presentation materials live in [`presentations/mit-2026-12-01/`](presentatio
 
 - **Plain-English MIT Briefing & Q&A Guide (33-slide prep + 13 physicist Q&As):** [`RIC_PLAIN_ENGLISH_MIT_BRIEFING.md`](presentations/mit-2026-12-01/RIC_PLAIN_ENGLISH_MIT_BRIEFING.md)
 - **Slides (33 pages, Arial-only, visually audited, through Grand ToE Bridges A–E):** [PDF](presentations/mit-2026-12-01/MIT_Quantum_Gravity_Talk_2026-12-01_v2.pdf) · [Editable PPTX](presentations/mit-2026-12-01/MIT_Quantum_Gravity_Talk_2026-12-01_v2.pptx) · [Interactive HTML Deck](presentations/mit-2026-12-01/mit_presentation_slides_v2.html)
-- **Interactive Campaign Explorer v4 (35 clickable nodes, Waves 1–10):** [Campaign Visual Map v4 HTML](presentations/mit-2026-12-01/campaign_visual_map_v4.html) (supersedes [Visual Map v3 (31 nodes)](presentations/mit-2026-12-01/campaign_visual_map_v3.html) and [Visual Map v2 (25 nodes)](presentations/mit-2026-12-01/campaign_visual_map_v2.html))
+- **Interactive Campaign Explorer v5 (39 clickable nodes, Waves 1–11):** [Campaign Visual Map v5 HTML](presentations/mit-2026-12-01/campaign_visual_map_v5.html) (supersedes [Visual Map v4 (35 nodes)](presentations/mit-2026-12-01/campaign_visual_map_v4.html), [Visual Map v3 (31 nodes)](presentations/mit-2026-12-01/campaign_visual_map_v3.html), and [Visual Map v2 (25 nodes)](presentations/mit-2026-12-01/campaign_visual_map_v2.html))
 - **Spoken Script & 10-Question MIT Physicist Q&A:** [Narrative & Script](presentations/mit-2026-12-01/MIT_Presentation_Narrative_and_Script_v2.md)
 - **Audited Telemetry & Moonshot/Bridge Ledgers:** [`campaign_metrics_audit_v2.json`](presentations/mit-2026-12-01/campaign_metrics_audit_v2.json) · [`moonshots_results.json`](presentations/mit-2026-12-01/moonshots_results.json)
 
@@ -33,7 +33,7 @@ All presentation materials live in [`presentations/mit-2026-12-01/`](presentatio
 
 ## Key Breakthroughs & Exploratory Suites ([`exploratory/`](exploratory/))
 
-Beyond the four compiled manuscripts, [`exploratory/`](exploratory/README.md) contains 29 complete, audited verification suites (`Attacks 1–4`, `Sprint 2 Fronts 1–4`, `Moonshots 1–5`, `Grand ToE Bridges A–E`, `Overnight Audits`, and `Waves 7–10`) with code, Lean 4 proofs, `report.md`, `decisions.tsv`, and 300-dpi Arial figures:
+Beyond the four compiled manuscripts, [`exploratory/`](exploratory/README.md) contains `35` audited report suites (`Attacks 1–4`, `Sprint 2 Fronts 1–4`, `Moonshots 1–5`, `Grand ToE Bridges A–E`, `Waves 7–11`, plus `Overnight Audits`) with code, Lean 4 proofs, `report.md`, `decisions.tsv`, and 300-dpi Arial figures:
 
 ### 1. Operator-Algebraic & Cavity Quantum Gravity Unification (Lean 4 Verified)
 - **Observer-Dressed Crossed-Product Type $\mathrm{II}_1$ Resolution** ([Sprint 2 Front 4](exploratory/observer_dressed_typeII1_prop3/report.md) · [Lean 4](exploratory/observer_dressed_typeII1_prop3/observer_dressed_prop3.lean), `5` theorems `0 sorry`): Smooth Gamma thermal clocks crush Paper II's 2-body IR Lorentz boost compression defect by **`8.5 × 10^7×`** (`7.33 → 8.58e-8`) while simultaneously tightening Type $\mathrm{II}_1$ Generalized Second Law accuracy by **`57×–135×`** across all four horizon pulses.
@@ -67,6 +67,11 @@ Beyond the four compiled manuscripts, [`exploratory/`](exploratory/README.md) co
   - *Pillar 2 — Candidate Unified Microscopic Master Action* ([Report](exploratory/wave10_pillar2_unified_master_action/report.md) · [Lean 4](exploratory/wave10_pillar2_unified_master_action/wave10_pillar2_master_action_theorems.lean), `6` core theorems `0 sorry`, `5/5` pytest): combines 10D IKKT, `U_q(sl_2)_k`, smooth-Gamma Type `II_1` clock, and magnetized `(T^2)^3` 3-gen branes (curing Higgs-stack SUSY with an exact arctan benchmark, closing 4-way gravity-gauge-species-DE algebra, and mapping `Lambda_obs` to `k_dS = 1.1907e123` while boxing `6` UV inputs and tadpole/25-Higgs/sign obstructions).
   - *Pillar 3 — Fuzzy-Bg Spin-2, Exact `N=2` Thimbles & Planar SUSY/Myers SDPs* ([Report](exploratory/wave10_pillar3_fuzzy_bg_graviton_and_thimbles/report.md) · [Lean 4](exploratory/wave10_pillar3_fuzzy_bg_graviton_and_thimbles/wave10_pillar3_fuzzy_graviton_thimble_theorems.lean), `4` core / `22` public theorems `0 sorry`, `4/4` pytest): proves gapless `8/(N^2-1)` & `4/(N-1)` spin-2 spectra and unique `D=10` `STr(M^4)=STr(M^6)=0` protection (`62x-975x` 1-loop suppression), pinpoints `det(M_F)=0` poles vs `bos_flow` (`5.8x` phase lift), and brackets `U(8)` HMC Myers condensation (`[0.70, 0.75]` / `[0.90, 1.00]`).
   - *Pillar 4 — Zero-Hype 5-Channel Experimental Falsifiability Dossier* ([Report](exploratory/wave10_pillar4_experimental_predictions/report.md) · [Lean 4](exploratory/wave10_pillar4_experimental_predictions/wave10_pillar4_falsifiability_theorems.lean), `9` core theorems `0 sorry`, `7/7` pytest): classifies Tier A non-phantom dark energy (`2.32-3.47 sigma` pure-DE tension vs DESI DR2+DESY5, `~9.14 sigma` reach at Euclid/Roman, `>= 3.11e122 nats` loophole), 3 Tier B windows (`GQuEST`, BH echoes/gap, `M_PS`/`SO(10)`), and 3 Planck-buried Tier C channels (`BK18 R^4 <= 5.28e-26`, `Love <= 1.043e-228`, `IXPE`/`UPC`).
+- **Wave 11 — Standard Model Orientifold, Lorentzian IKKT, Coupled 6-Pt Uniqueness & FLRW/SUSY SDP (`$0` GPU, PR #42):**
+  - *Pillar 1 — Orientifold SM, Moduli Stabilization & CIM Yukawas* ([Report](exploratory/wave11_pillar1_orientifold_sm_moduli/report.md) · [Lean 4](exploratory/wave11_pillar1_orientifold_sm_moduli/wave11_pillar1_orientifold_theorems.lean), `12` theorems `0 sorry`, `5/5` pytest): exact Type IIA $T^6/(\mathbb{Z}_2\times\mathbb{Z}_2)$ homology yields `1,280` RR+K-theory+SUSY vacua on `k=(0,0,1)` with global minimum `N_H = 7` (`96` vacua; `0` vacua `<= 6`), transparent `visible_filler_exotics` audit (`N_f = 5, 3, 4` on `USp(2)^3`, `10` extra `SU(2)_L` doublets), 14-modulus dS stabilization (both UV-lifted `a_i=pi` and exotic-free Euclidean D2 `a_i=2*pi` at `w_tw=-3e-5`), `0.28%` `alpha_GUT` 2-loop RG match below Bridge B ceiling, factorizable Rank-2 Yukawa obstruction -> Siegel Rank-3 lift, and `112.6` CC decades remaining.
+  - *Pillar 2 — Lorentzian `S^4_N`, Pfaffian Conjugation No-Go & Induced `G_N > 0`* ([Report](exploratory/wave11_pillar2_lorentzian_ikkt_emergent_corner/report.md) · [Lean 4](exploratory/wave11_pillar2_lorentzian_ikkt_emergent_corner/wave11_pillar2_lorentzian_ikkt_theorems.lean), `27` public decls `0 sorry`, `8/8` pytest): exact `8/[n(n+4)]` spin-2 gap on `S^4_N` (`n=1..4`, held-out `n=5`), unique `D=10` `STr(M^4)=0` protection (`159x-1541x`), exact Sylvester Krein/BRST no-ghost audit (`2` TT spin-2, `0` ghosts), exact Pfaffian Parity Conjugation No-Go proving `alpha_CS = 0` in static/`<10D`/commuting-6D/decoupled-`X_0` vacua, strictly attractive 1-loop `G_N^{ind} > 0` (`xi=1/6`), and `n^3/6` bulk vs `n^2` embedded-`S^2` scaling.
+  - *Pillar 3 — `n=6` Multi-Spin & Coupled 5-Pt-Crossing-Soft 6-Pt Bootstrap* ([Report](exploratory/wave11_pillar3_coupled_5pt_6pt_uniqueness/report.md) · [Lean 4](exploratory/wave11_pillar3_coupled_5pt_6pt_uniqueness/wave11_pillar3_uniqueness_theorems.lean), `27` public decls `0 sorry`, `6/6` pytest): `n=6, m<=5` null-lock shrinks simultaneous 4D `(S_{2,4}, H_1^{(2)}, H_2^{(2)}, H_3^{(2)})` polytope volume `2,750.86x` (`217.5261 -> 0.07907556`); coupling 5-pt $S_5$ crossing + Weinberg soft across `18 + 222` blocks collapses 1D `S_{2,4} <= 9.75e-10` (`>2.35e8x` at `eps_5=1%`) and holds 4D `Tier C` box at `1,023.29` (`0.312%` `g_0` shift; `3/18` string completions pass 7 gates).
+  - *Pillar 4 — FLRW Type `II_1` vs DESI DR2 & Mixed-Trace SUSY SDPs* ([Report](exploratory/wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/report.md) · [Lean 4](exploratory/wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/wave11_pillar4_cosmo_susy_theorems.lean), `10` public / `12` total decls `0 sorry`, `6/6` pytest): `Cai-Kim <= 5.89e-16`, Models A/B vs DESI DR2 (`2.72 / >= 3.88 sigma`), Model C coupled `Q = beta H rho_DE` apparent phantom preserving `S_AH` GSL vs CMB shift & `-22.8%..-31.8%` Stage-IV `f*sigma8` drop, honest `k_dS` non-selection (`dynamically_derived = false`), exact `-D(D-1)(D-4)/2 * t_2` deg-4 Ward shift (`<= 1.50e-15`), `2,040x-3.64e6x` isotropic tightening, and `24/24 Solved` split $SO(d)\times SO(D-d)$ SDPs (`D=4` exact `det M >= 0` with explicit planar/split `tr_mk2 <= 0` closure audit; `D=6,10` phase-quenched).
 
 ---
 
@@ -99,11 +104,17 @@ lean exploratory/wave7c_bridge_bc_audit/wave7c_bridge_bc_theorems.lean
 lean exploratory/wave8_wall1_nonmhv_5pt_bootstrap/wall1_nonmhv_5pt_theorems.lean
 lean exploratory/wave8_wall2_nonstring_matrix_gravity/wall2_matrix_gravity_theorems.lean
 lean exploratory/wave9_wall1_6pt_and_highlevel_bootstrap/wall1_wave9_6pt_highlevel_theorems.lean
+lean exploratory/wave9_causal_diamond_bootstrap_bridge/wave9_diamond_bootstrap_theorems.lean
+lean exploratory/wave9_wall1_nonmeromorphic_6pt_bootstrap/wall1_wave9_nonmero_6pt_theorems.lean
 lean exploratory/wave9_wall2_fermionic_worldline_clm/wall2_wave9_fermion_worldline_theorems.lean
 lean exploratory/wave10_pillar1_6pt_multispin_uniqueness/wave10_pillar1_uniqueness_theorems.lean
 lean exploratory/wave10_pillar2_unified_master_action/wave10_pillar2_master_action_theorems.lean
 lean exploratory/wave10_pillar3_fuzzy_bg_graviton_and_thimbles/wave10_pillar3_fuzzy_graviton_thimble_theorems.lean
 lean exploratory/wave10_pillar4_experimental_predictions/wave10_pillar4_falsifiability_theorems.lean
+lean exploratory/wave11_pillar1_orientifold_sm_moduli/wave11_pillar1_orientifold_theorems.lean
+lean exploratory/wave11_pillar2_lorentzian_ikkt_emergent_corner/wave11_pillar2_lorentzian_ikkt_theorems.lean
+lean exploratory/wave11_pillar3_coupled_5pt_6pt_uniqueness/wave11_pillar3_uniqueness_theorems.lean
+lean exploratory/wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/wave11_pillar4_cosmo_susy_theorems.lean
 pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
           exploratory/unified_cavity_ii1/test_unified_cavity_ii1.py \
           exploratory/mini_ikkt_4d_bootstrap/test_mini_ikkt_4d.py \
@@ -123,7 +134,11 @@ pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
           exploratory/wave10_pillar1_6pt_multispin_uniqueness/test_wave10_pillar1.py \
           exploratory/wave10_pillar2_unified_master_action/test_wave10_pillar2.py \
           exploratory/wave10_pillar3_fuzzy_bg_graviton_and_thimbles/test_wave10_pillar3.py \
-          exploratory/wave10_pillar4_experimental_predictions/test_wave10_pillar4.py
+          exploratory/wave10_pillar4_experimental_predictions/test_wave10_pillar4.py \
+          exploratory/wave11_pillar1_orientifold_sm_moduli/test_wave11_pillar1.py \
+          exploratory/wave11_pillar2_lorentzian_ikkt_emergent_corner/test_wave11_pillar2.py \
+          exploratory/wave11_pillar3_coupled_5pt_6pt_uniqueness/test_wave11_pillar3.py \
+          exploratory/wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/test_wave11_pillar4.py
 ```
 
 ---
