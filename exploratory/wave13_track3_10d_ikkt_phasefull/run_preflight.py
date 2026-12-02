@@ -20,6 +20,7 @@ def export(name, payload):
 
 
 def main():
+    event(step=1, of=1, unit="environment")
     started = perf_counter()
     event(phase="preflight", step=0, of=6, unit="points")
     rows = []

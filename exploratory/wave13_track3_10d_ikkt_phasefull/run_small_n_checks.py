@@ -24,10 +24,12 @@ def refined_chain(step, seed):
 
 
 def main():
+    event(step=1, of=1, unit="environment")
     start = perf_counter()
-    event(phase="quadrature")
+    event(phase="quadrature", step=0, of=1, unit="reference")
     exact_l2 = refined_lorentzian_reference()
     print(f"SU2 Lorentzian spectral integral {exact_l2}", flush=True)
+    event(step=1)
     event(phase="mixing_check", step=0, of=18, unit="chains")
     seeds = (1260, 5231, 4492)
     reference_arms = [(sig, floor) for sig in ("E", "L") for floor in (0.16, 0.30)]

@@ -27,8 +27,9 @@ def configurations():
 
 
 def main():
+    event(step=1, of=1, unit="environment")
     start = perf_counter()
-    event(phase="saddles")
+    event(phase="saddles", step=0, of=1, unit="audit")
     saddle_data = run_saddles()
     export("saddle_results.json", saddle_data)
     print("PARITY maximum score relative error =", max(
@@ -38,6 +39,7 @@ def main():
         e_log, l_log = data["E"]["log_coefficients"], data["L"]["log_coefficients"]
         print(f"PF {name} E cubic={e_log and e_log['cubic']} L cubic={l_log and l_log['cubic']}",
               flush=True)
+    event(step=1)
     config = configurations()
     event(phase="ensembles", step=0, of=len(config), unit="points")
     rows = []
