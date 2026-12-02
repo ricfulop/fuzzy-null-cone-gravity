@@ -1,7 +1,7 @@
 """Track 4 Kerr exterior, extracted without the separate scattering package."""
 
 import math
-from typing import Any, Dict, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 import numpy as np
 from scipy.signal import welch, windows

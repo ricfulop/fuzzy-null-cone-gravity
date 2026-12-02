@@ -247,14 +247,16 @@ def run(output, progress):
     for index, (name, path) in enumerate(paths.items(), start=1):
         responses[name] = scan_event(name, path, output)
         row = responses[name]
-        progress(index, f"{name} p={row['empirical_p_nominal']:.5f}, grid match={row['template']['grid_match']:.8f}")
+        progress(index, f"{name} p={row['empirical_p_nominal']:.5f}, grid match={row['template']['grid_match']:.8f}",
+                 {"grid_match": row["template"]["grid_match"], "echo_p": row["empirical_p_nominal"]})
     heasarc = {mission: len(data.load_heasarc_table(mission))
                for mission in ("ixpe_master", "fermi_gbm_bright", "nicer_master_deep")}
     result = {"events": responses, "forecasts": benchmarks(), "heasarc_verified_rows": heasarc,
               "gate3_exact_wall_match_available": False,
               "absolute_reflectivity_constraint": None, "remote_gpu_usd": 0}
     (output/"messenger_results.json").write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
-    progress(3, "HEASARC catalog integrity and conditional instrument benchmarks")
+    progress(3, "HEASARC catalog integrity and conditional instrument benchmarks",
+             {"heasarc_rows": sum(heasarc.values())})
     return result
 
 

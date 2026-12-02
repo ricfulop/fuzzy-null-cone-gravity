@@ -37,8 +37,8 @@ def main():
 
         event(phase="messengers", step=0, of=3, unit="checks")
 
-        def report(index, name):
-            event(step=index)
+        def report(index, name, fields):
+            event(step=index, m=fields)
             print(name)
     run(args.output, report)
 
