@@ -1,0 +1,146 @@
+{
+  "module": "module1c_worldsheet_yukawa_textures",
+  "stabilized_torus_areas_string_units": [
+    1.0313922223289684,
+    1.0313922223289684,
+    1.0313922223289684
+  ],
+  "gate0_positive_and_negative_controls": {
+    "modular_S_poisson_resummation": [
+      {
+        "a": 0.17,
+        "b": 0.25,
+        "kappa": 1.8,
+        "rel_err": 2.694389657202583e-16
+      },
+      {
+        "a": 0.3333333333333333,
+        "b": 0.0,
+        "kappa": 15.470883334934527,
+        "rel_err": 3.842160315461878e-15
+      },
+      {
+        "a": 0.0,
+        "b": 0.5,
+        "kappa": 0.4,
+        "rel_err": 5.206632049889177e-33
+      }
+    ],
+    "max_modular_rel_err": 3.842160315461878e-15,
+    "large_area_diagonal_dominance": [
+      {
+        "A_torus": 1.0,
+        "diag_amp": 1.0000014498945031,
+        "offdiag_amp": 0.2097470190946315,
+        "offdiag_over_diag": 0.2097467149840224
+      },
+      {
+        "A_torus": 2.0,
+        "diag_amp": 1.0000000000010512,
+        "offdiag_amp": 0.04321740560612847,
+        "offdiag_over_diag": 0.04321740560608304
+      },
+      {
+        "A_torus": 5.0,
+        "diag_amp": 1.0,
+        "offdiag_amp": 0.00038820320394947737,
+        "offdiag_over_diag": 0.00038820320394947737
+      },
+      {
+        "A_torus": 10.0,
+        "diag_amp": 1.0,
+        "offdiag_amp": 1.5070172753900654e-07,
+        "offdiag_over_diag": 1.5070172753900654e-07
+      }
+    ],
+    "negative_control_parallel_ab_sector": {
+      "I_ab_vec": [
+        -1,
+        3,
+        0
+      ],
+      "parallel_torus_zero": true,
+      "chiral_4D_yukawa_couplings_ab_sector": 0,
+      "zero_yukawa_confirmed": true
+    }
+  },
+  "factorizable_rank1_single_higgs": {
+    "singular_values": [
+      1.8947623572203973,
+      0.0,
+      0.0
+    ],
+    "m2_over_m3": 0.0,
+    "m1_over_m3": 0.0,
+    "exact_rank": 1
+  },
+  "factorizable_rank2_mixed_higgs_obstruction": {
+    "up_singular_values": [
+      2.179742013103081,
+      0.13976592456996684,
+      6.023125427505711e-17
+    ],
+    "down_singular_values": [
+      2.2345222271745113,
+      0.17036314582274392,
+      1.4928888536574566e-16
+    ],
+    "up_m2_over_m3": 0.06412039761118155,
+    "up_m1_over_m3": 2.7632285799415266e-17,
+    "down_m2_over_m3": 0.07624141919508368,
+    "down_m1_over_m3": 6.68102037877319e-17,
+    "mc_50_random_wilson_vev_max_m1_over_m3": 1.4893187911965597e-16,
+    "exact_rank_theorem_verified": true,
+    "obstruction_cause": "On Winner_ClassA_k001_NH7_Clean, |I_b'c^3|=1 and |I_ac^3|=2 force columns j=0,1 of (a,b',c) to factor out identical T^2_3 theta weights for all 5 Higgses in (b',c) and all Wilson lines delta_r."
+  },
+  "nonfactorizable_rank3_siegel_lift": {
+    "kappa23_up": 0.08,
+    "kappa23_down": 0.2,
+    "positive_definite_metric_up": true,
+    "positive_definite_metric_down": true,
+    "honest_open_string_input_note": "Factorizable Rank-1/Rank-2 obstruction is an exact topological theorem of Winner_ClassA_k001_NH7_Clean; Rank-3 eigenvalues and CKM mixing depend on open-string Wilson-line shifts delta_r, Higgs VEV alignments, and off-diagonal T2xT3 metric mixing kappa23.",
+    "sv_up": [
+      2.1799612162535458,
+      0.13978622515646263,
+      0.0029901083305334856
+    ],
+    "sv_down": [
+      2.2363814782220817,
+      0.17042840710514176,
+      0.009010898630884083
+    ],
+    "up_ratios_m_over_m3": [
+      1.0,
+      0.06412326242973143,
+      0.0013716337282698306
+    ],
+    "down_ratios_m_over_m3": [
+      1.0,
+      0.07620721632904597,
+      0.004029231469958214
+    ],
+    "abs_V_CKM": [
+      [
+        0.9977748464254379,
+        0.04753184239579225,
+        0.046755532283960094
+      ],
+      [
+        0.05046964451146131,
+        0.9931586929128567,
+        0.10530254353297253
+      ],
+      [
+        0.0435680022904605,
+        0.10666083934644628,
+        0.9933404726106398
+      ]
+    ],
+    "V_us": 0.10666083934644628,
+    "V_ud": 0.9933404726106398,
+    "V_tb": 0.9977748464254379,
+    "V_cb": 0.04753184239579225,
+    "V_ub": 0.046755532283960094,
+    "unitarity_err": 1.1102230246251565e-15
+  }
+}
