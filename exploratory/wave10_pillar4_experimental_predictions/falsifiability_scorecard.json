@@ -1,0 +1,189 @@
+{
+  "campaign": "Wave 10 Pillar 4: 5-Channel Experimental Predictions & Falsifiability Dossier",
+  "tier_definitions": {
+    "Tier A": "Near-term testable or currently constrained by existing cosmological, astrophysical, or laboratory experiments.",
+    "Tier B": "Model-dependent or collective-enhancement dependent; observable only under explicit IR accumulation, horizon reflectivity, or GUT-embedding assumptions.",
+    "Tier C": "Planck-buried or EFT-suppressed well below foreseeable detector sensitivity."
+  },
+  "tier_counts": {
+    "Tier A": 1,
+    "Tier B": 3,
+    "Tier C": 3
+  },
+  "ranked_observables": [
+    {
+      "id": "Ch2_DarkEnergy_NonPhantom_CPL",
+      "channel": "Channel 2: Dark Energy CPL Non-Phantom GSL",
+      "observable": "w_eff(z) >= -1 across z in [0, 3] (w0 >= -1, w0 + 0.75 wa >= -1)",
+      "tier": "Tier A",
+      "theoretical_anchor": "Bridge A (S_dS = 3 pi / (Lambda G hbar)) + Wave 7 smooth covariance GSL",
+      "prediction_si_and_natural": {
+        "LCDM_vertex": [
+          -1.0,
+          0.0
+        ],
+        "k_dS_obs": 1.1907413004170836e+123,
+        "S_dS_obs_nats": 3.2634272717345495e+122,
+        "CPL_allowed_boundary": "w0 >= -1 and w0 + 0.75 * wa >= -1 (z<=3); w0 + wa >= -1 (all a in [0,1])"
+      },
+      "experimental_comparison": {
+        "DESI_DR2_PantheonPlus_tension_sigma": [
+          1.8555790868179862,
+          2.7915820588807905
+        ],
+        "DESI_DR2_DESY5_tension_sigma": [
+          2.321257904752364,
+          3.4720573438481543
+        ],
+        "DESI_DR2_Union3_tension_sigma": [
+          2.0649718401680697,
+          3.3147747452950096
+        ],
+        "Euclid_Roman_projected_sigma_at_DESY5_fid": 9.13670308264086,
+        "required_Delta_S_bulk_loophole_nats": 3.1113753215563756e+122
+      },
+      "status_verdict": "Pure-DE non-phantom GSL sits in 2.3-3.5 sigma tension with DESI DR2+CMB+DESY5 (unless compensated by Delta S_bulk >= 3.11e122 nats, 1e18x SMBH entropy); total FLRW apparent-horizon S_AH still grows (w_tot_min = -0.526 > -1). Decisively tested by Euclid/Roman."
+    },
+    {
+      "id": "Ch1_Interferometry_GQuEST_Holometer_LIGO",
+      "channel": "Channel 1: Quantum-Diamond Interferometry (GQuEST / Holometer / LIGO)",
+      "observable": "Modular variance alpha_eff(k_cl) -> strain PSD S_h(f) and delta L_rms / L",
+      "tier": "Tier B",
+      "theoretical_anchor": "Moonshot 3 smooth-Gamma Type II_1 clock + Verlinde-Zurek / Banks-Zurek causal diamond",
+      "prediction_si_and_natural": {
+        "alpha_eff_k36_L5m": 1.0,
+        "clock_shift_over_S_diamond": 0.0,
+        "GQuEST_sqrt_Sh_pk_inv_rtHz": 5.850725075716032e-23,
+        "GQuEST_sqrt_SL_pk_m_rtHz": 2.9253625378580164e-22,
+        "GQuEST_rms_strain": 1.135598930042053e-18,
+        "Holometer_sqrt_SL_pk_m_rtHz": 2.340290030286413e-21,
+        "LIGO_sqrt_SL_pk_m_rtHz": 2.3402900302864127e-19
+      },
+      "experimental_comparison": {
+        "Holometer_alpha_limits_IR_noIR": [
+          0.7,
+          0.6
+        ],
+        "LIGO_alpha_limits_IR_noIR": [
+          3.0,
+          0.1
+        ],
+        "GQuEST_discovery_band_alpha": [
+          0.1,
+          0.6
+        ]
+      },
+      "status_verdict": "Fixed k_cl = O(1) keeps alpha_eff = 1.000000 (+O(1e-70)). Conditionally Tier A at GQuEST (10-30 MHz, alpha in [0.1, 0.6]) ONLY under VZ/BZ collective sqrt(l_P L) IR accumulation; local non-enhanced fluctuations (l_P/L ~ 3.2e-36) drop to Tier C."
+    },
+    {
+      "id": "Ch4a_BH_Ringdown_Echoes_And_Area_Gap",
+      "channel": "Channel 4a: BH Ringdown Echoes & U_q(sl_2)_k Area Spectrum",
+      "observable": "Echo delay Delta t_echo, f_echo, and area-gap transition omega_min / kappa_H",
+      "tier": "Tier B",
+      "theoretical_anchor": "Moonshot 3 / Paper II U_q(sl_2)_k corner area gap (gamma_inf = 0.274067)",
+      "prediction_si_and_natural": {
+        "omega_singlet_over_kappa_H": 0.4746977231301407,
+        "omega_single_half_over_kappa_H": 0.23734886156507035,
+        "omega_j1_over_kappa_H": 0.38758906790993625,
+        "omega_220_over_kappa_H_exact": 1.49468672,
+        "ratio_singlet_over_omega220_exact": 0.31759011221437805,
+        "ratio_singlet_over_Rs_omega220_2M_conv": 0.6351802244287561,
+        "echo_10Msun_dt_ms": 35.85765003994886,
+        "echo_10Msun_f_Hz": 27.888051751464584,
+        "echo_1e6Msun_dt_s": 4039.4195147636815,
+        "echo_1e6Msun_f_Hz": 0.00024756032304768005
+      },
+      "experimental_comparison": {
+        "LIGO_ET_10Msun_echo_Hz": 27.888051751464584,
+        "LISA_1e6Msun_echo_Hz": 0.00024756032304768005,
+        "macroscopic_N_punc_10Msun": 7.033371864693532e+78
+      },
+      "status_verdict": "Frequencies sit inside LIGO/ET (27.9 Hz at 10 M_sun) and LISA (0.248 mHz at 1e6 M_sun) bands, but observability requires nonzero horizon reflectivity despite BH absorption and avoidance of N_punc ~ 7.03e+78 thermal/combinatorial line broadening."
+    },
+    {
+      "id": "Ch5b_PatiSalam_Unification_And_Proton_Decay",
+      "channel": "Channel 5b: Bridge D Pati-Salam Unification & Proton Lifetime",
+      "observable": "1-loop Pati-Salam matching scale M_PS and SO(10) dim-6 tau_p(p -> e+ pi0)",
+      "tier": "Tier B",
+      "theoretical_anchor": "Bridge D 6D Ginsparg-Wilson U(4)_PS x U(2)_L x U(2)_R branes + Bridge B M_new",
+      "prediction_si_and_natural": {
+        "M_PS_1loop_LR_GeV": 50775880435120.44,
+        "M_23_alpha2_eq_alpha3_GeV": 9.710443784395931e+16,
+        "BridgeB_M_new_range_GeV": [
+          7.68e+17,
+          1.8e+18
+        ],
+        "tau_p_at_M_GUT_2e16_yr": 1.6e+36,
+        "tau_p_at_M_new_min_yr": 3.47892350976e+42
+      },
+      "experimental_comparison": {
+        "SuperK_tau_p_lower_bound_yr": 2.4e+34,
+        "HyperK_tau_p_reach_yr": 1e+35,
+        "KL_mue_flavor_lower_bound_GeV": 1000000.0
+      },
+      "status_verdict": "Pure SU(4)_C x SU(2)_L x SU(2)_R conserves B at dim-6 via gauge bosons (tau_p -> inf, 7 orders above K_L -> mu e bound). Hyper-K (1e35 yr) probes SO(10)-embedded X,Y scale ~1e16 GeV; Bridge B's M_new >= 7.68e17 GeV sits >= 38.4x above M_GUT."
+    },
+    {
+      "id": "Ch3_CMB_Primordial_GW_UV_EFT",
+      "channel": "Channel 3: CMB Primordial Tensors (R^3 Null Parity & R^4 Suppression)",
+      "observable": "Tree R^3 parity violation (a_3 = 0) and R^4 shift (H_inf / M_new)^6",
+      "tier": "Tier C",
+      "theoretical_anchor": "Bridge B SM species scale (7.68e17..1.80e18 GeV) + Wave 8/9 Wall 1 (a_3 = 0)",
+      "prediction_si_and_natural": {
+        "a3_tree_R3": 0.0,
+        "H_inf_BK18_max_GeV": 47038387439747.24,
+        "H_inf_CMBS4_target_GeV": 7839731239957.874,
+        "R4_suppression_BK18_max": 5.278946120350505e-26,
+        "R4_suppression_CMBS4": 1.1314613598144944e-30
+      },
+      "experimental_comparison": {
+        "BICEP_Keck_BK18_r_limit": 0.036,
+        "CMBS4_LiteBIRD_r_target": 0.001,
+        "M_new_min_over_H_inf_BK18": 16327.090314984804
+      },
+      "status_verdict": "Exact null prediction of zero tree-level R^3 primordial tensor parity violation (a_3 = 0). Surviving R^4 EFT shifts scale as (H_inf/M_new)^6 <= 5.28e-26 (Tier C unobservable)."
+    },
+    {
+      "id": "Ch4b_BH_Tidal_Love_Numbers_R4",
+      "channel": "Channel 4b: Black Hole Static Tidal Love Numbers (Wall 1 R^4)",
+      "observable": "k_2^{Love} EFT shift ~ g_0 (M_new R_s / hbar c)^-6",
+      "tier": "Tier C",
+      "theoretical_anchor": "Wave 8/9 Wall 1 (a_3 = 0 kills R^3) + Bridge B M_new",
+      "prediction_si_and_natural": {
+        "M_new_min_times_R_s_10Msun": 1.1494100817053803e+38,
+        "k2_Love_R4_10Msun_max": 1.0425694862776592e-228,
+        "k2_Love_hypothetical_R3_10Msun": 5.729279262607901e-153
+      },
+      "experimental_comparison": {
+        "LIGO_ET_k2_precision": "~1e-2 to 1e-4"
+      },
+      "status_verdict": "Zero R^3 (a_3 = 0) pushes leading Love correction to R^4 ~ (M_new R_s)^-6 <= 1.04e-228 at 10 M_sun (even hypothetical R^3 is ~1e-153). Strictly Tier C unobservable."
+    },
+    {
+      "id": "Ch5a_Photon_Graviton_IXPE_And_UPC",
+      "channel": "Channel 5a: Photon-Graviton c_{RF^2} (IXPE Magnetar & LHC/FCC UPC)",
+      "observable": "Vacuum birefringence Delta n_{RF^2} / Delta n_QED and 4-gamma UPC EFT shift",
+      "tier": "Tier C",
+      "theoretical_anchor": "Bridge B coupled (hh, h gamma, gamma gamma) SDP (|c_{RF^2}| <= 7.97, M_new >= 7.68e17 GeV)",
+      "prediction_si_and_natural": {
+        "c_RF2_abs_max_BridgeB": 7.9732,
+        "delta_n_RF2_max": 1.0881316687770788e-75,
+        "delta_n_QED_surface": 0.0004477390671129184,
+        "ratio_dn_RF2_over_QED": 2.4302808235910656e-72,
+        "LHC_UPC_dim8_amp_ratio": 1.6104782017410717e-64,
+        "LHC_UPC_pure_EFT_xs_ratio": 2.593640038283156e-128
+      },
+      "experimental_comparison": {
+        "IXPE_4U_0142_61_QED_birefringence": 0.0004477390671129184,
+        "ATLAS_CMS_UPC_QED_fiducial_nb": "78-120 nb (SM QED confirmed)"
+      },
+      "status_verdict": "Gravitational Weyl-Maxwell birefringence is ~2.4e-72 of QED and LHC/FCC UPC amplitude shifts are ~1e-64..1e-61. Strictly Tier C unobservable."
+    }
+  ],
+  "global_honesty_summary": {
+    "tier_a_count": 1,
+    "tier_b_count": 3,
+    "tier_c_count": 3,
+    "key_takeaway": "Only Channel 2 (non-phantom dark energy w_eff(z) >= -1) is currently directly constrained at the 2.3-3.5 sigma level by DESI DR2+CMB+SNe (modulo the O(10^122)-nat bulk loophole and matter-dominated apparent horizon growth). Channels 1, 4a, and 5b sit in Tier B depending on VZ/BZ IR accumulation (GQuEST), horizon reflectivity & line coherence (echoes), or SO(10) embedding near 1e16 GeV (Hyper-K). Channels 3, 4b, and 5a are strictly Planck-buried Tier C."
+  }
+}

@@ -1,0 +1,456 @@
+{
+  "channel3": {
+    "channel": "Channel 3: CMB B-Modes & Primordial Gravitational Waves",
+    "tier_uv_eft": "Tier C",
+    "tier_inflation_note": "Tier C for quantum-gravity UV EFT corrections (R^3 parity is identically zero via Wave 8/9 Wall 1 a_3 = 0, and R^4 corrections scale as (H_inf/M_new)^6 <= 5.3e-26). Inflationary r itself (H_inf <= 4.70e13 GeV at BK18) is Tier A via BICEP/Keck & CMB-S4/LiteBIRD, but sits >10^4 below Bridge B's M_new = 7.68e17..1.80e18 GeV.",
+    "bridge_b_scales_GeV": {
+      "M_new_min": 7.68e+17,
+      "M_new_max": 1.8e+18,
+      "BH_Compton": 1.99e+18,
+      "M_Pl_red": 2.435323459338204e+18,
+      "M_Pl_std": 1.2208901282098643e+19,
+      "hypothetical_r_if_H_eq_Mnew_min": 9596659.613532139
+    },
+    "wall1_null_parity_prediction": {
+      "a3_tree_R3": 0.0,
+      "surviving_6gate_theories": [
+        "Pure_EH",
+        "TypeII_VS",
+        "Heterotic_KLT"
+      ],
+      "killed_R3_window": "Window (iii) Bosonic R^3 (a3 = 0.65) killed by Bridge C CEMZ + Attack 1 + 5-pt [12] poles",
+      "primordial_tensor_TB_EB_R3_chirality_prediction": 0.0
+    },
+    "experiments": [
+      {
+        "experiment": "BICEP/Keck BK18 (95% CL upper bound)",
+        "r_bound_or_target": 0.036,
+        "H_inf_GeV": 47038387439747.24,
+        "V_quarter_GeV": 1.408590815461951e+16,
+        "ratio_Mnew_min_over_H_inf": 16327.090314984804,
+        "ratio_Mnew_max_over_H_inf": 38266.61792574563,
+        "R3_tree_a3_predicted": 0.0,
+        "R3_hypothetical_dim6_scale_(H_over_Mnew_min)^4": 1.4072291398661072e-17,
+        "R4_dim8_suppression_at_Mnew_min_(H_over_Mnew)^6": 5.278946120350505e-26,
+        "R4_dim8_suppression_at_Mnew_max_(H_over_Mnew)^6": 3.1847805990279205e-28,
+        "R4_VS_weighted_shift_g0_times_(H_over_Mnew_min)^6": 1.2691187250749766e-25
+      },
+      {
+        "experiment": "CMB-S4 / LiteBIRD (projected sensitivity)",
+        "r_bound_or_target": 0.001,
+        "H_inf_GeV": 7839731239957.874,
+        "V_quarter_GeV": 5750547923754402.0,
+        "ratio_Mnew_min_over_H_inf": 97962.54188990881,
+        "ratio_Mnew_max_over_H_inf": 229599.70755447377,
+        "R3_tree_a3_predicted": 0.0,
+        "R3_hypothetical_dim6_scale_(H_over_Mnew_min)^4": 1.0858249536003915e-20,
+        "R4_dim8_suppression_at_Mnew_min_(H_over_Mnew)^6": 1.1314613598144944e-30,
+        "R4_dim8_suppression_at_Mnew_max_(H_over_Mnew)^6": 6.826090104226513e-33,
+        "R4_VS_weighted_shift_g0_times_(H_over_Mnew_min)^6": 2.720161876446709e-30
+      }
+    ],
+    "honest_caveats": [
+      "BICEP/Keck (r < 0.036) bounds H_inf < 4.70e13 GeV (V^{1/4} < 1.46e16 GeV), leaving a 1.63e4x..3.83e4x separation below Bridge B's M_new.",
+      "Wave 8/9 Wall 1 forces zero tree-level R^3 (a_3 = 0) across all surviving 6-gate theories, predicting zero tree-level R^3 primordial tensor parity violation.",
+      "Leading surviving R^4 corrections are suppressed by (H_inf/M_new)^6 <= 5.29e-26 at r = 0.036 (<= 1.13e-30 at r = 1e-3), which is Tier C unobservable in CMB B-modes."
+    ]
+  },
+  "channel4": {
+    "channel": "Channel 4: BH Ringdown Echoes, Discrete Area Spectrum & Tidal Love Numbers",
+    "tier_echoes_and_area_gap": "Tier B",
+    "tier_tidal_love": "Tier C",
+    "tier_rationale": "Echoes and discrete area-gap ringdown lines are Tier B (observable in LIGO/ET/LISA bands ONLY if quantum-horizon reflectivity R != 0 survives semiclassical BH absorption and N_punc ~ 10^78 line broadening is suppressed). Wall 1 R^4 tidal Love corrections ((M_new R_s)^-6 <= 4.3e-229 at 10 M_sun) are strictly Tier C unobservable.",
+    "dimensionless_area_vs_qnm_ratios": {
+      "gamma_ENP_inf": 0.2740668582328892,
+      "omega_min_singlet_2xhalf_over_kappa_H": 0.4746977231301407,
+      "omega_min_single_half_over_kappa_H": 0.23734886156507035,
+      "omega_j1_over_kappa_H": 0.38758906790993625,
+      "leaver_M_omega_220": 0.37367168,
+      "leaver_Rs_omega_220_eq_omega220_over_2kappaH": 0.74734336,
+      "leaver_omega_220_over_kappa_H_exact": 1.49468672,
+      "ratio_singlet_over_exact_omega220_kappaH": 0.31759011221437805,
+      "ratio_single_half_over_exact_omega220_kappaH": 0.15879505610718903,
+      "ratio_j1_over_exact_omega220_kappaH": 0.2593112407594926,
+      "ratio_singlet_over_Rs_omega220_2M_convention": 0.6351802244287561,
+      "ratio_j1_over_Rs_omega220_2M_convention": 0.5186224815189852,
+      "normalization_audit_note": "Exact Schwarzschild surface gravity is kappa_H = c^4/(4GM) = c/(2 R_s), so omega_220 / kappa_H = 4 M omega_220 = 1.49469, whereas 2 M omega_220 = R_s omega_220 = 0.74734. Comparing the minimal SU(2)-singlet transition (2 * a_{1/2} => omega_min / kappa_H = gamma_inf*sqrt(3) = 0.47470) gives 0.31759 of omega_220 / kappa_H (or 0.63518 when normalized to R_s^-1 = 2 kappa_H = 0.74734)."
+    },
+    "echo_sweep_delta_l_Pl": [
+      {
+        "mass_Msun": 10.0,
+        "R_s_m": 29532.502681436486,
+        "kappa_H_inv_s": 5075.6358381445825,
+        "delta_wall_m": 1.61625502392855e-35,
+        "delta_t_echo_s": 0.03585765003994886,
+        "delta_t_echo_ms": 35.85765003994886,
+        "f_echo_Hz": 27.888051751464584,
+        "f_qnm_220_Hz": 1207.4266652874223,
+        "tau_qnm_220_s": 0.0005536603887955239,
+        "f_min_singlet_Hz": 383.4667701192648,
+        "f_min_half_Hz": 191.7333850596324,
+        "f_min_j1_Hz": 313.099306701778,
+        "area_over_lp2_std": 4.195566339613902e+79,
+        "N_punc_upper_bound": 7.033371864693532e+78,
+        "M_new_min_times_R_s_dimless": 1.1494100817053803e+38,
+        "tidal_love_k2_R4_max": 1.0425694862776592e-228,
+        "tidal_love_k2_R4_min": 6.28980671016043e-231,
+        "tidal_love_hypothetical_R3_scaling_ref": 5.729279262607901e-153
+      },
+      {
+        "mass_Msun": 30.0,
+        "R_s_m": 88597.50804430946,
+        "kappa_H_inv_s": 1691.8786127148605,
+        "delta_wall_m": 1.61625502392855e-35,
+        "delta_t_echo_s": 0.10887163937617002,
+        "delta_t_echo_ms": 108.87163937617002,
+        "f_echo_Hz": 9.185128521348245,
+        "f_qnm_220_Hz": 402.47555509580747,
+        "tau_qnm_220_s": 0.0016609811663865716,
+        "f_min_singlet_Hz": 127.82225670642158,
+        "f_min_half_Hz": 63.91112835321079,
+        "f_min_j1_Hz": 104.36643556725933,
+        "area_over_lp2_std": 3.7760097056525126e+80,
+        "N_punc_upper_bound": 6.33003467822418e+79,
+        "M_new_min_times_R_s_dimless": 3.448230245116141e+38,
+        "tidal_love_k2_R4_max": 1.4301364695166788e-231,
+        "tidal_love_k2_R4_min": 8.627992743704287e-234,
+        "tidal_love_hypothetical_R3_scaling_ref": 7.073184274824568e-155
+      },
+      {
+        "mass_Msun": 100.0,
+        "R_s_m": 295325.02681436494,
+        "kappa_H_inv_s": 507.56358381445807,
+        "delta_wall_m": 1.61625502392855e-35,
+        "delta_t_echo_s": 0.36764959061486463,
+        "delta_t_echo_ms": 367.6495906148646,
+        "f_echo_Hz": 2.7199812689239766,
+        "f_qnm_220_Hz": 120.74266652874222,
+        "tau_qnm_220_s": 0.005536603887955239,
+        "f_min_singlet_Hz": 38.34667701192647,
+        "f_min_half_Hz": 19.173338505963233,
+        "f_min_j1_Hz": 31.309930670177796,
+        "area_over_lp2_std": 4.195566339613905e+81,
+        "N_punc_upper_bound": 7.033371864693536e+80,
+        "M_new_min_times_R_s_dimless": 1.1494100817053805e+39,
+        "tidal_love_k2_R4_max": 1.0425694862776576e-234,
+        "tidal_love_k2_R4_min": 6.289806710160415e-237,
+        "tidal_love_hypothetical_R3_scaling_ref": 5.729279262607896e-157
+      },
+      {
+        "mass_Msun": 10000.0,
+        "R_s_m": 29532502.68143649,
+        "kappa_H_inv_s": 5.075635838144581,
+        "delta_wall_m": 1.61625502392855e-35,
+        "delta_t_echo_s": 38.579577104561636,
+        "delta_t_echo_ms": 38579.577104561635,
+        "f_echo_Hz": 0.025920450016590782,
+        "f_qnm_220_Hz": 1.2074266652874222,
+        "tau_qnm_220_s": 0.5536603887955238,
+        "f_min_singlet_Hz": 0.3834667701192647,
+        "f_min_half_Hz": 0.19173338505963236,
+        "f_min_j1_Hz": 0.313099306701778,
+        "area_over_lp2_std": 4.195566339613903e+85,
+        "N_punc_upper_bound": 7.033371864693533e+84,
+        "M_new_min_times_R_s_dimless": 1.1494100817053803e+41,
+        "tidal_love_k2_R4_max": 1.0425694862776588e-246,
+        "tidal_love_k2_R4_min": 6.289806710160418e-249,
+        "tidal_love_hypothetical_R3_scaling_ref": 5.7292792626079e-165
+      },
+      {
+        "mass_Msun": 1000000.0,
+        "R_s_m": 2953250268.1436486,
+        "kappa_H_inv_s": 0.05075635838144582,
+        "delta_wall_m": 1.61625502392855e-35,
+        "delta_t_echo_s": 4039.4195147636815,
+        "delta_t_echo_ms": 4039419.5147636817,
+        "f_echo_Hz": 0.00024756032304768005,
+        "f_qnm_220_Hz": 0.012074266652874224,
+        "tau_qnm_220_s": 55.366038879552384,
+        "f_min_singlet_Hz": 0.0038346677011926477,
+        "f_min_half_Hz": 0.0019173338505963239,
+        "f_min_j1_Hz": 0.00313099306701778,
+        "area_over_lp2_std": 4.195566339613902e+89,
+        "N_punc_upper_bound": 7.033371864693532e+88,
+        "M_new_min_times_R_s_dimless": 1.14941008170538e+43,
+        "tidal_love_k2_R4_max": 1.0425694862776601e-258,
+        "tidal_love_k2_R4_min": 6.28980671016042e-261,
+        "tidal_love_hypothetical_R3_scaling_ref": 5.729279262607905e-173
+      },
+      {
+        "mass_Msun": 10000000.0,
+        "R_s_m": 29532502681.43649,
+        "kappa_H_inv_s": 0.005075635838144582,
+        "delta_wall_m": 1.61625502392855e-35,
+        "delta_t_echo_s": 41301.50416917441,
+        "delta_t_echo_ms": 41301504.16917441,
+        "f_echo_Hz": 2.421219323886889e-05,
+        "f_qnm_220_Hz": 0.0012074266652874223,
+        "tau_qnm_220_s": 553.6603887955239,
+        "f_min_singlet_Hz": 0.0003834667701192648,
+        "f_min_half_Hz": 0.0001917333850596324,
+        "f_min_j1_Hz": 0.00031309930670177797,
+        "area_over_lp2_std": 4.195566339613903e+91,
+        "N_punc_upper_bound": 7.033371864693533e+90,
+        "M_new_min_times_R_s_dimless": 1.1494100817053803e+44,
+        "tidal_love_k2_R4_max": 1.0425694862776589e-264,
+        "tidal_love_k2_R4_min": 6.289806710160421e-267,
+        "tidal_love_hypothetical_R3_scaling_ref": 5.7292792626079e-177
+      }
+    ],
+    "echo_sweep_delta_M_new_min": [
+      {
+        "mass_Msun": 10.0,
+        "R_s_m": 29532.502681436486,
+        "kappa_H_inv_s": 5075.6358381445825,
+        "delta_wall_m": 2.5693617231562037e-34,
+        "delta_t_echo_s": 0.034767685774177874,
+        "delta_t_echo_ms": 34.76768577417788,
+        "f_echo_Hz": 28.76234002156982,
+        "f_qnm_220_Hz": 1207.4266652874223,
+        "tau_qnm_220_s": 0.0005536603887955239,
+        "f_min_singlet_Hz": 383.4667701192648,
+        "f_min_half_Hz": 191.7333850596324,
+        "f_min_j1_Hz": 313.099306701778,
+        "area_over_lp2_std": 4.195566339613902e+79,
+        "N_punc_upper_bound": 7.033371864693532e+78,
+        "M_new_min_times_R_s_dimless": 1.1494100817053803e+38,
+        "tidal_love_k2_R4_max": 1.0425694862776592e-228,
+        "tidal_love_k2_R4_min": 6.28980671016043e-231,
+        "tidal_love_hypothetical_R3_scaling_ref": 5.729279262607901e-153
+      },
+      {
+        "mass_Msun": 30.0,
+        "R_s_m": 88597.50804430946,
+        "kappa_H_inv_s": 1691.8786127148605,
+        "delta_wall_m": 2.5693617231562037e-34,
+        "delta_t_echo_s": 0.10560174657885708,
+        "delta_t_echo_ms": 105.60174657885709,
+        "f_echo_Hz": 9.469540347547753,
+        "f_qnm_220_Hz": 402.47555509580747,
+        "tau_qnm_220_s": 0.0016609811663865716,
+        "f_min_singlet_Hz": 127.82225670642158,
+        "f_min_half_Hz": 63.91112835321079,
+        "f_min_j1_Hz": 104.36643556725933,
+        "area_over_lp2_std": 3.7760097056525126e+80,
+        "N_punc_upper_bound": 6.33003467822418e+79,
+        "M_new_min_times_R_s_dimless": 3.448230245116141e+38,
+        "tidal_love_k2_R4_max": 1.4301364695166788e-231,
+        "tidal_love_k2_R4_min": 8.627992743704287e-234,
+        "tidal_love_hypothetical_R3_scaling_ref": 7.073184274824568e-155
+      },
+      {
+        "mass_Msun": 100.0,
+        "R_s_m": 295325.02681436494,
+        "kappa_H_inv_s": 507.56358381445807,
+        "delta_wall_m": 2.5693617231562037e-34,
+        "delta_t_echo_s": 0.3567499479571548,
+        "delta_t_echo_ms": 356.7499479571548,
+        "f_echo_Hz": 2.803083800645988,
+        "f_qnm_220_Hz": 120.74266652874222,
+        "tau_qnm_220_s": 0.005536603887955239,
+        "f_min_singlet_Hz": 38.34667701192647,
+        "f_min_half_Hz": 19.173338505963233,
+        "f_min_j1_Hz": 31.309930670177796,
+        "area_over_lp2_std": 4.195566339613905e+81,
+        "N_punc_upper_bound": 7.033371864693536e+80,
+        "M_new_min_times_R_s_dimless": 1.1494100817053805e+39,
+        "tidal_love_k2_R4_max": 1.0425694862776576e-234,
+        "tidal_love_k2_R4_min": 6.289806710160415e-237,
+        "tidal_love_hypothetical_R3_scaling_ref": 5.729279262607896e-157
+      },
+      {
+        "mass_Msun": 10000.0,
+        "R_s_m": 29532502.68143649,
+        "kappa_H_inv_s": 5.075635838144581,
+        "delta_wall_m": 2.5693617231562037e-34,
+        "delta_t_echo_s": 37.489612838790656,
+        "delta_t_echo_ms": 37489.61283879066,
+        "f_echo_Hz": 0.026674055138955606,
+        "f_qnm_220_Hz": 1.2074266652874222,
+        "tau_qnm_220_s": 0.5536603887955238,
+        "f_min_singlet_Hz": 0.3834667701192647,
+        "f_min_half_Hz": 0.19173338505963236,
+        "f_min_j1_Hz": 0.313099306701778,
+        "area_over_lp2_std": 4.195566339613903e+85,
+        "N_punc_upper_bound": 7.033371864693533e+84,
+        "M_new_min_times_R_s_dimless": 1.1494100817053803e+41,
+        "tidal_love_k2_R4_max": 1.0425694862776588e-246,
+        "tidal_love_k2_R4_min": 6.289806710160418e-249,
+        "tidal_love_hypothetical_R3_scaling_ref": 5.7292792626079e-165
+      },
+      {
+        "mass_Msun": 1000000.0,
+        "R_s_m": 2953250268.1436486,
+        "kappa_H_inv_s": 0.05075635838144582,
+        "delta_wall_m": 2.5693617231562037e-34,
+        "delta_t_echo_s": 3930.4230881865833,
+        "delta_t_echo_ms": 3930423.0881865835,
+        "f_echo_Hz": 0.00025442553576627284,
+        "f_qnm_220_Hz": 0.012074266652874224,
+        "tau_qnm_220_s": 55.366038879552384,
+        "f_min_singlet_Hz": 0.0038346677011926477,
+        "f_min_half_Hz": 0.0019173338505963239,
+        "f_min_j1_Hz": 0.00313099306701778,
+        "area_over_lp2_std": 4.195566339613902e+89,
+        "N_punc_upper_bound": 7.033371864693532e+88,
+        "M_new_min_times_R_s_dimless": 1.14941008170538e+43,
+        "tidal_love_k2_R4_max": 1.0425694862776601e-258,
+        "tidal_love_k2_R4_min": 6.28980671016042e-261,
+        "tidal_love_hypothetical_R3_scaling_ref": 5.729279262607905e-173
+      },
+      {
+        "mass_Msun": 10000000.0,
+        "R_s_m": 29532502681.43649,
+        "kappa_H_inv_s": 0.005075635838144582,
+        "delta_wall_m": 2.5693617231562037e-34,
+        "delta_t_echo_s": 40211.53990340343,
+        "delta_t_echo_ms": 40211539.903403424,
+        "f_echo_Hz": 2.4868483087248342e-05,
+        "f_qnm_220_Hz": 0.0012074266652874223,
+        "tau_qnm_220_s": 553.6603887955239,
+        "f_min_singlet_Hz": 0.0003834667701192648,
+        "f_min_half_Hz": 0.0001917333850596324,
+        "f_min_j1_Hz": 0.00031309930670177797,
+        "area_over_lp2_std": 4.195566339613903e+91,
+        "N_punc_upper_bound": 7.033371864693533e+90,
+        "M_new_min_times_R_s_dimless": 1.1494100817053803e+44,
+        "tidal_love_k2_R4_max": 1.0425694862776589e-264,
+        "tidal_love_k2_R4_min": 6.289806710160421e-267,
+        "tidal_love_hypothetical_R3_scaling_ref": 5.7292792626079e-177
+      }
+    ],
+    "detector_bands": [
+      {
+        "detector": "LIGO / Virgo / KAGRA (O4/O5)",
+        "band_Hz": [
+          10.0,
+          2000.0
+        ],
+        "target_masses_Msun": [
+          10.0,
+          30.0,
+          100.0
+        ]
+      },
+      {
+        "detector": "Einstein Telescope / Cosmic Explorer",
+        "band_Hz": [
+          2.0,
+          2000.0
+        ],
+        "target_masses_Msun": [
+          10.0,
+          100.0,
+          1000.0
+        ]
+      },
+      {
+        "detector": "LISA",
+        "band_Hz": [
+          0.0001,
+          0.1
+        ],
+        "target_masses_Msun": [
+          100000.0,
+          1000000.0,
+          10000000.0
+        ]
+      }
+    ],
+    "honest_caveats": [
+      "For M = 10..10^7 M_sun, macroscopic puncture count is N_punc ~ 4e78 .. 4e90: generic combinatorial level spacing decays as exp(-S_BH), and Hawking thermal width T_H/hbar = kappa_H/(2 pi) broadens transitions unless selection rules protect discrete lines.",
+      "Moonshot 1 and Paper IV Sprint 2 Front 3B enforce strong semiclassical BH absorption inside R_s, which suppresses prompt echoes unless corner U_q(sl_2)_k boundary states sustain partial horizon reflectivity.",
+      "Wall 1 sets a_3 = 0 (zero R^3 Love term); surviving R^4 tidal Love shifts at 10 M_sun are <= 4.3e-229 (far below LIGO/ET precision ~10^-3..10^-2), certified Tier C unobservable."
+    ]
+  },
+  "channel5": {
+    "channel": "Channel 5: Photon-Graviton EFT (IXPE / UPC) & Pati-Salam Unification",
+    "tier_photon_graviton": "Tier C",
+    "tier_pati_salam": "Tier B",
+    "tier_rationale": "Coupled photon-graviton c_{RF^2} shifts at magnetars (Delta n/n_QED ~ 1e-72) and LHC/FCC UPCs (~1e-59) are strictly Tier C unobservable. Bridge D's Pati-Salam unification M_PS ~ 5.05e13 GeV is Tier B: pure SU(4)_C gauge bosons conserve baryon number at dim-6 (tau_p -> inf, constrained only by K_L -> mu e at M_PS > 1e6 GeV), while SO(10) embedding at M_X ~ 1e16 GeV sits near Hyper-K reach (1e35 yr).",
+    "magnetar_birefringence_ixpe": {
+      "source_benchmark": "4U 0142+61 (B = 1.3e14 G, M = 1.4 M_sun, R = 10 km)",
+      "delta_n_QED_surface": 0.0004477390671129184,
+      "tidal_weyl_curvature_m_minus2": 2.067275187700554e-09,
+      "c_RF2_max_bridgeB_k1e4": 7.9732,
+      "c_RF2_max_bridgeB_k001": 3.3257,
+      "delta_n_RF2_max_at_Mnew_min": 1.0881316687770788e-75,
+      "delta_n_RF2_at_k001_Mnew_min": 4.5387040220387425e-76,
+      "ratio_delta_n_RF2_over_QED": 2.4302808235910656e-72
+    },
+    "upc_light_by_light": [
+      {
+        "facility": "LHC ATLAS/CMS Pb+Pb UPC",
+        "sqrt_s_gg_GeV": 100.0,
+        "amp_QED_alpha_sq": 5.3251354520432896e-05,
+        "rel_shift_dim8_EFT_over_QED": 1.6104782017410717e-64,
+        "rel_shift_tree_grav_over_QED": 3.166328982879086e-29,
+        "pure_EFT_cross_section_ratio": 2.593640038283156e-128
+      },
+      {
+        "facility": "FCC-hh Pb+Pb UPC",
+        "sqrt_s_gg_GeV": 500.0,
+        "amp_QED_alpha_sq": 5.3251354520432896e-05,
+        "rel_shift_dim8_EFT_over_QED": 4.0261955043526795e-63,
+        "rel_shift_tree_grav_over_QED": 7.915822457197715e-28,
+        "pure_EFT_cross_section_ratio": 1.6210250239269727e-125
+      }
+    ],
+    "pati_salam_rg_and_proton_decay": {
+      "ew_inputs_MZ": {
+        "M_Z_GeV": 91.1876,
+        "alpha_1_inv": 59.01970186799999,
+        "alpha_2_inv": 29.58483022,
+        "alpha_3_inv": 8.474576271186441
+      },
+      "M_PS_1loop_LR_GeV": 50775880435120.44,
+      "alpha_inv_at_M_PS": {
+        "alpha_1_inv": 41.371543886993834,
+        "alpha_2_inv": 43.21552134354135,
+        "alpha_3_inv": 38.605577702172575,
+        "matching_residual": 7.105427357601002e-15
+      },
+      "M_23_alpha2_eq_alpha3_GeV": 9.710443784395931e+16,
+      "alpha_23_inv": 47.02373565597642,
+      "flavor_bound_KL_mue_GeV": 1000000.0,
+      "ratio_M_PS_over_flavor_bound": 50775880.43512044,
+      "proton_decay_benchmarks": [
+        {
+          "scenario": "Super-K 90% CL lower bound (p -> e+ pi0)",
+          "scale_GeV": 6999271023161167.0,
+          "tau_p_yr": 2.4e+34,
+          "status": "Current experimental bound"
+        },
+        {
+          "scenario": "Hyper-K projected reach (~10 yr, p -> e+ pi0)",
+          "scale_GeV": 1e+16,
+          "tau_p_yr": 1e+35,
+          "status": "Near-term probe up to ~1e16 GeV"
+        },
+        {
+          "scenario": "Standard GUT benchmark (M_GUT = 2e16 GeV)",
+          "scale_GeV": 2e+16,
+          "tau_p_yr": 1.6e+36,
+          "status": "Above Hyper-K dim-6 reach unless threshold-lowered"
+        },
+        {
+          "scenario": "Bridge B SM species scale min (7.68e17 GeV)",
+          "scale_GeV": 7.68e+17,
+          "tau_p_yr": 3.47892350976e+42,
+          "status": "38.4x above M_GUT; dim-6 Planck operators safe"
+        },
+        {
+          "scenario": "Bridge B SM species scale max (1.80e18 GeV)",
+          "scale_GeV": 1.8e+18,
+          "tau_p_yr": 1.04976e+44,
+          "status": "90.0x above M_GUT; dim-6 Planck operators safe"
+        }
+      ]
+    },
+    "honest_caveats": [
+      "IXPE magnetar X-ray polarization probes 1-loop QED vacuum birefringence (Delta n ~ 4.5e-4); gravitational c_{RF^2} contributes <= 1.1e-75 (72 orders of magnitude below QED).",
+      "LHC and FCC-hh Pb+Pb UPC light-by-light scattering cross sections receive relative EFT corrections of ~1e-60..1e-57 (Tier C unobservable).",
+      "Pure Pati-Salam SU(4)_C x SU(2)_L x SU(2)_R has no dim-6 proton-decay gauge bosons; proton decay at ~1e34..1e36 yr requires embedding into SO(10) at M_X ~ 7e15..2e16 GeV, while Bridge B's M_new >= 7.68e17 GeV sits safely above M_GUT."
+    ]
+  }
+}
