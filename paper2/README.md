@@ -6,7 +6,7 @@ Companion dynamical manuscript and reproducible symbolic/numerical verification 
 
 ## Read the draft and audit
 
-- [Working draft v0.5.2 PDF](paper2_einstein_gravity.pdf), built from [paper2_einstein_gravity.tex](paper2_einstein_gravity.tex): integrates the reduction-first canonical Gaunt bridge and analytic Brown-York/corner obstructions alongside the Wave 3, Wave 4, Wave 5 pillars (`37/37`), and Wave 5 curated unification suites (`52/52` under `uv`+Clarabel; `200/200` combined local CPU tests, `199 passed, 1 skipped` under bare system Python without `cvxpy`).
+- [Working draft v0.5.3 PDF](paper2_einstein_gravity.pdf), built from [paper2_einstein_gravity.tex](paper2_einstein_gravity.tex): integrates the reduction-first canonical Gaunt bridge and analytic Brown-York/corner obstructions alongside Wave 12 Reverse-Physics framing (`QSTO:V`, `[B]WDQ`, `[B]FINENT`, Double Entropic Bound, and Section 11 postulate dependency lattice) plus the Wave 3, Wave 4, Wave 5 pillars (`37/37`), and Wave 5 curated unification suites (`52/52` under `uv`+Clarabel; `200/200` combined local CPU tests, `199 passed, 1 skipped` under bare system Python without `cvxpy`).
 - **Curated Wave 5 Unification Research Reports (`reports/wave5-unification-2026-11-29/`):**
   - [Track 1: Unified action, exact boundary flux, and pure-GR cavity HMC](reports/wave5-unification-2026-11-29/track1-unified-action-hmc.md)
   - [Track 2: Unitary UV completion bakeoff and 2-loop Goroff--Sagnotti $I_3=C^3$ audit](reports/wave5-unification-2026-11-29/track2-unitary-uv-2loop.md)

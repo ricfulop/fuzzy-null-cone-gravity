@@ -1,0 +1,839 @@
+{
+  "schema_version": "wave12_reverse_physics_lattice_v1",
+  "repo_lean_audit": {
+    "paper1_files": 6,
+    "paper1_public_theorems": 69,
+    "exploratory_files": 25,
+    "exploratory_public_theorems": 383,
+    "total_files": 31,
+    "total_public_theorems": 452,
+    "all_clean": true
+  },
+  "wave12_lean_verification": {
+    "file": "exploratory/wave12_reverse_physics_postulate_lattice/wave12_reverse_physics_lattice.lean",
+    "passed": true,
+    "printed_axiom_decls": 17,
+    "error_count": 0,
+    "warning_count": 0,
+    "axiom_map": {
+      "Wave12ReversePhysics.indep_gamma_BI_of_base4DQG": [],
+      "Wave12ReversePhysics.indep_alphaCS_of_static_or_sub10d_ikkt": [],
+      "Wave12ReversePhysics.indep_kdS_of_passive_flrw_uq": [],
+      "Wave12ReversePhysics.indep_kcl_of_base4DQG": [],
+      "Wave12ReversePhysics.indep_gsv6_of_4way_closure_without_moduli_stab": [],
+      "Wave12ReversePhysics.regulator_non_equivalence_separation": [],
+      "Wave12ReversePhysics.wave12_reverse_physics_postulate_reduction_ledger": [],
+      "Wave12ReversePhysics.p1_eliminated_from_by_and_p2_gap": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Wave12ReversePhysics.p2_p4_horowitz_polchinski_iff": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Wave12ReversePhysics.four_way_gsv6_ms_equivalence_iff": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Wave12ReversePhysics.ds_level_lambda_rank_equivalence_iff": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Wave12ReversePhysics.p3_radius_invariance_iff_extensive_tiling": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Wave12ReversePhysics.myers_stiffness_iff_nonzero_alphaCS": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Wave12ReversePhysics.double_entropic_bound_refutes_volume_law": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Wave12ReversePhysics.qsto_v_typeII1_covariant_defect_and_finent": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Wave12ReversePhysics.minimal_four_wall_escape_for_induced_alphaCS": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Wave12ReversePhysics.minimal_single_lock_for_kdS_iff": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "rad_gate6_audit": {
+    "gate6_metadata_ok": true,
+    "gate6_errors": [],
+    "self_test": {
+      "all_passed": true,
+      "checks": [
+        {
+          "case": "benign_comments_pass",
+          "passed": true
+        },
+        {
+          "case": "tamper_injected_sorry_rejected",
+          "passed": true
+        },
+        {
+          "case": "tamper_injected_custom_axiom_rejected",
+          "passed": true
+        },
+        {
+          "case": "tamper_injected_admit_rejected",
+          "passed": true
+        },
+        {
+          "case": "tamper_missing_countermodel_rejected",
+          "passed": true
+        },
+        {
+          "case": "tamper_regulator_conflation_rejected",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "postulate_lattice": {
+    "nodes": [
+      {
+        "name": "P1_PlanckPixelCap",
+        "symbol": "P1 (a_min, j_max)",
+        "role": "Minimal area gap & spin ceiling (2*j_max = k_BY)",
+        "base_assumptions": [
+          "[B]4DQG",
+          "[B]FINENT"
+        ],
+        "regulator_tag": "REG:PaperII_BY_Uq_II1",
+        "logical_class": "derived",
+        "depends_on": [
+          "P2_CornerGap_gamma",
+          "BY_Uq_Horizon"
+        ],
+        "equivalent_to": [],
+        "countermodel_or_equivalence_witness": "Lean thm `p1_eliminated_from_by_and_p2_gap`: A_* = 4*pi*gamma*l_P^2*k_BY locks 2*j_max*gamma*hbar = G_N*E_max^2",
+        "lean_theorems": [
+          "p1_eliminated_from_by_and_p2_gap"
+        ]
+      },
+      {
+        "name": "P3_ExtensiveTiling",
+        "symbol": "P3 (N_punc ~ R_*^2)",
+        "role": "Macroscopic radius invariance Omega_c(R_*) = const under boundary scaling",
+        "base_assumptions": [
+          "[B]4DQG"
+        ],
+        "regulator_tag": "REG:PaperII_BY_Uq_II1",
+        "logical_class": "equivalent_iff",
+        "depends_on": [
+          "Myers_ChernSimons_Stiffness"
+        ],
+        "equivalent_to": [
+          "gamma_eff ~ R_*^2 extensive tiling"
+        ],
+        "countermodel_or_equivalence_witness": "Lean thm `p3_radius_invariance_iff_extensive_tiling`: Omega_1^2 = Omega_2^2 <-> gamma_1*R_2^2 = gamma_2*R_1^2",
+        "lean_theorems": [
+          "p3_radius_invariance_iff_extensive_tiling"
+        ]
+      },
+      {
+        "name": "P2_CornerGap_gamma",
+        "symbol": "P2 (k_BY, gamma)",
+        "role": "Corner Chern-Simons level k_BY and Horowitz-Polchinski crossing",
+        "base_assumptions": [
+          "[B]4DQG",
+          "[B]FINENT"
+        ],
+        "regulator_tag": "REG:PaperII_BY_Uq_II1",
+        "logical_class": "equivalent_iff",
+        "depends_on": [
+          "gamma_BI"
+        ],
+        "equivalent_to": [
+          "P4_ReggeGap_Ms"
+        ],
+        "countermodel_or_equivalence_witness": "Lean thm `p2_p4_horowitz_polchinski_iff`: 3*gamma_BI*g_s^2*k_BY = c_eff*alpha_prime and 6*gamma_BI*G_N*M_s^2*k_BY = c_eff (M_gap = 2*M_s)",
+        "lean_theorems": [
+          "p2_p4_horowitz_polchinski_iff"
+        ]
+      },
+      {
+        "name": "P4_ReggeGap_Ms",
+        "symbol": "P4 (M_gap, alpha_slope)",
+        "role": "UV Regge string gap M_gap = 2 M_s >= M_string",
+        "base_assumptions": [
+          "[B]4DQG"
+        ],
+        "regulator_tag": "REG:PaperIV_Smatrix",
+        "logical_class": "equivalent_iff",
+        "depends_on": [
+          "M_s_StringScale",
+          "g_s_v6_Moduli"
+        ],
+        "equivalent_to": [
+          "P2_CornerGap_gamma"
+        ],
+        "countermodel_or_equivalence_witness": "Bijection M_gap = 2*M_s = sqrt(alpha_slope)*M_corr^P2 linking REG:PaperII_BY_Uq_II1 and REG:PaperIV_Smatrix without equating regulators",
+        "lean_theorems": [
+          "p2_p4_horowitz_polchinski_iff",
+          "four_way_gsv6_ms_equivalence_iff"
+        ]
+      },
+      {
+        "name": "gamma_BI",
+        "symbol": "gamma_BI (~0.274067)",
+        "role": "Barbero-Immirzi parameter / Holst torsion ratio",
+        "base_assumptions": [
+          "[B]4DQG"
+        ],
+        "regulator_tag": "REG:PaperII_BY_Uq_II1",
+        "logical_class": "independent_countermodel",
+        "depends_on": [],
+        "equivalent_to": [],
+        "countermodel_or_equivalence_witness": "Lean thm `indep_gamma_BI_of_base4DQG`: Model A (gamma=1) vs Model B (gamma=2) both satisfy torsion-free Base4DQG with equal E_max, A_*",
+        "lean_theorems": [
+          "indep_gamma_BI_of_base4DQG"
+        ]
+      },
+      {
+        "name": "k_dS_Lambda",
+        "symbol": "k_dS (~1.191e123)",
+        "role": "Cosmological de Sitter CS level / Lambda_obs / holographic SU(N_dS) rank",
+        "base_assumptions": [
+          "[B]4DQG",
+          "[B]FINENT"
+        ],
+        "regulator_tag": "REG:PaperII_BY_Uq_II1",
+        "logical_class": "single_dynamical_lock",
+        "depends_on": [
+          "gamma_BI"
+        ],
+        "equivalent_to": [
+          "Lambda_obs",
+          "N_dS^2"
+        ],
+        "countermodel_or_equivalence_witness": "Lean thms `indep_kdS_of_passive_flrw_uq` & `minimal_single_lock_for_kdS_iff`: passive FLRW eq invariant under (k -> 10k, Lambda -> Lambda/10); requires 1 holographic microstate lock E_IR",
+        "lean_theorems": [
+          "ds_level_lambda_rank_equivalence_iff",
+          "indep_kdS_of_passive_flrw_uq",
+          "minimal_single_lock_for_kdS_iff"
+        ]
+      },
+      {
+        "name": "alpha_CS_over_g0",
+        "symbol": "alpha_CS / g_0",
+        "role": "Myers cubic Chern-Simons stiffness inducing S^2 corner gap",
+        "base_assumptions": [
+          "[B]4DQG"
+        ],
+        "regulator_tag": "REG:D10_IKKT",
+        "logical_class": "independent_countermodel",
+        "depends_on": [
+          "TenD_Lorentzian_Pfaffian_ParityBreak"
+        ],
+        "equivalent_to": [
+          "Myers stiffness gamma_eta1 > 0"
+        ],
+        "countermodel_or_equivalence_witness": "Lean thms `indep_alphaCS_of_static_or_sub10d_ikkt` & `minimal_four_wall_escape_for_induced_alphaCS`: Wave 11 Pillar 2 4 walls forbid alpha_CS != 0 in static or sub-10D Hermitian IKKT; requires 10D Lorentzian Majorana-Weyl parity escape",
+        "lean_theorems": [
+          "myers_stiffness_iff_nonzero_alphaCS",
+          "indep_alphaCS_of_static_or_sub10d_ikkt",
+          "minimal_four_wall_escape_for_induced_alphaCS"
+        ]
+      },
+      {
+        "name": "k_cl_TypeII1_Clock",
+        "symbol": "k_cl (Type II_1 Gamma)",
+        "role": "Modular Gamma clock width parameter controlling boost/entropy smoothness",
+        "base_assumptions": [
+          "[B]4DQG",
+          "[B]COBS",
+          "[B]WDQ",
+          "[B]FINENT"
+        ],
+        "regulator_tag": "REG:PaperII_BY_Uq_II1",
+        "logical_class": "independent_countermodel",
+        "depends_on": [],
+        "equivalent_to": [],
+        "countermodel_or_equivalence_witness": "Lean thm `indep_kcl_of_base4DQG`: k_cl=16 and k_cl=32 share identical IR Base4DQG observables while preserving S_II1 <= 0",
+        "lean_theorems": [
+          "indep_kcl_of_base4DQG",
+          "qsto_v_typeII1_covariant_defect_and_finent"
+        ]
+      },
+      {
+        "name": "g_s_v6_Moduli",
+        "symbol": "g_s / v_6",
+        "role": "10D string dilaton g_s and Type IIA/IIB compact volume v_6",
+        "base_assumptions": [
+          "[B]4DQG"
+        ],
+        "regulator_tag": "REG:IIA_Orientifold",
+        "logical_class": "independent_countermodel",
+        "depends_on": [
+          "Moduli_Stabilization_Orientifold"
+        ],
+        "equivalent_to": [
+          "M_s (via 4-way closure at fixed alpha_GUT, kappa_DBI, G_N)"
+        ],
+        "countermodel_or_equivalence_witness": "Lean thms `four_way_gsv6_ms_equivalence_iff` & `indep_gsv6_of_4way_closure_without_moduli_stab`: 1D scaling orbit (g_s->t*g_s, v_6->t*v_6, M_s->sqrt(t)*M_s) unless IIA orientifold lifts 14 moduli",
+        "lean_theorems": [
+          "four_way_gsv6_ms_equivalence_iff",
+          "indep_gsv6_of_4way_closure_without_moduli_stab"
+        ]
+      },
+      {
+        "name": "M_s_StringScale",
+        "symbol": "M_s (~1.87-3.09e17 GeV)",
+        "role": "Fundamental string scale M_s = M_gap / 2",
+        "base_assumptions": [
+          "[B]4DQG"
+        ],
+        "regulator_tag": "REG:IIA_Orientifold",
+        "logical_class": "equivalent_iff",
+        "depends_on": [
+          "g_s_v6_Moduli"
+        ],
+        "equivalent_to": [
+          "g_s / v_6",
+          "P2_CornerGap_gamma",
+          "P4_ReggeGap_Ms"
+        ],
+        "countermodel_or_equivalence_witness": "Lean thm `four_way_gsv6_ms_equivalence_iff`: 16*pi^2*G_N*M_s^2 = g_s*alpha_GUT*kappa_DBI collapses g_s/v_6 and M_s into 1D closure curve",
+        "lean_theorems": [
+          "four_way_gsv6_ms_equivalence_iff"
+        ]
+      },
+      {
+        "name": "QSTO_V_TypeII1_DEB",
+        "symbol": "QSTO:V + Type II_1 (0 <= S <= A_*/4Ghbar)",
+        "role": "Double Entropic Bound + covariant Schwartz TT / Type II_1 cure for QSTO:H",
+        "base_assumptions": [
+          "[B]4DQG",
+          "[B]COBS",
+          "[B]WDQ",
+          "[B]FINENT"
+        ],
+        "regulator_tag": "REG:PaperII_BY_Uq_II1",
+        "logical_class": "derived",
+        "depends_on": [
+          "k_cl_TypeII1_Clock"
+        ],
+        "equivalent_to": [],
+        "countermodel_or_equivalence_witness": "Lean thms `double_entropic_bound_refutes_volume_law` & `qsto_v_typeII1_covariant_defect_and_finent`: refutes Aidala slides 67-68 volume law above R_holo and annihilates [B]WDQ boost defect",
+        "lean_theorems": [
+          "double_entropic_bound_refutes_volume_law",
+          "qsto_v_typeII1_covariant_defect_and_finent"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "src": "P2_CornerGap_gamma",
+        "dst": "P1_PlanckPixelCap",
+        "kind": "derives"
+      },
+      {
+        "src": "P2_CornerGap_gamma",
+        "dst": "P4_ReggeGap_Ms",
+        "kind": "equivalent_iff"
+      },
+      {
+        "src": "P3_ExtensiveTiling",
+        "dst": "alpha_CS_over_g0",
+        "kind": "equivalent_iff"
+      },
+      {
+        "src": "g_s_v6_Moduli",
+        "dst": "M_s_StringScale",
+        "kind": "equivalent_iff"
+      },
+      {
+        "src": "M_s_StringScale",
+        "dst": "P4_ReggeGap_Ms",
+        "kind": "equivalent_iff"
+      },
+      {
+        "src": "gamma_BI",
+        "dst": "k_dS_Lambda",
+        "kind": "maps_with_single_lock"
+      },
+      {
+        "src": "k_cl_TypeII1_Clock",
+        "dst": "QSTO_V_TypeII1_DEB",
+        "kind": "enforces_[B]WDQ_[B]FINENT"
+      }
+    ]
+  },
+  "mathematical_checks": {
+    "sympy_checks": {
+      "p2_p4_roundtrip_sympy_zero": true,
+      "wave10_closure_sympy_zero": true,
+      "wave10_log_jacobian_rank": 2,
+      "wave10_nullspace_vector": [
+        "1",
+        "1/2",
+        "1"
+      ],
+      "wave10_1d_scaling_orbit_preserved": true
+    },
+    "hp_bijection_points": [
+      {
+        "c_eff": 1,
+        "k_BY_dimensionless": 64.0563589877201,
+        "M_gap_roundtrip_rel_err": 0.0
+      },
+      {
+        "c_eff": 3,
+        "k_BY_dimensionless": 192.1690769631603,
+        "M_gap_roundtrip_rel_err": 0.0
+      },
+      {
+        "c_eff": 6,
+        "k_BY_dimensionless": 384.3381539263206,
+        "M_gap_roundtrip_rel_err": 0.0
+      },
+      {
+        "c_eff": 12,
+        "k_BY_dimensionless": 768.6763078526412,
+        "M_gap_roundtrip_rel_err": 0.0
+      }
+    ],
+    "cosmological_rank": {
+      "gamma_BI": 0.2740668582,
+      "Lambda_obs_lP2": 2.888e-122,
+      "S_dS_nats": 3.2634272717345495e+122,
+      "k_dS_obs": 1.1907413005599776e+123,
+      "N_dS_rank": 3.450711956335935e+61,
+      "rank_identity_rel_err": 1.2327103406452399e-16,
+      "flrw_lambda_sweep": [
+        {
+          "Lambda_multiplier": 0.1,
+          "k_IR": 1.1907413005599777e+124,
+          "k_IR_times_Lambda": 34.38860876017216
+        },
+        {
+          "Lambda_multiplier": 1.0,
+          "k_IR": 1.1907413005599774e+123,
+          "k_IR_times_Lambda": 34.388608760172154
+        },
+        {
+          "Lambda_multiplier": 10.0,
+          "k_IR": 1.1907413005599776e+122,
+          "k_IR_times_Lambda": 34.388608760172154
+        }
+      ]
+    },
+    "double_entropic_bound_vs_volume_law": {
+      "R_cross_holo_lP_bit": 1.0820212806667227,
+      "R_dS_lP": 1.0192061437387939e+61,
+      "S_holo_dS_nats": 3.2633967199936464e+122,
+      "S_vol_dS_nats_bit": 3.0739306857933475e+183,
+      "log10_vol_over_holo_at_dS": 60.974024197653435,
+      "log10_End_S4_at_dS": 364.49326969669886,
+      "log10_End_S2_at_dS": 122.01652406582205,
+      "log10_k_dS": 123.07581741728201,
+      "S4_excess_decades_over_k_dS": 241.41745227941686,
+      "radii_lP": [
+        1.0,
+        10.003118412823559,
+        100.06237798096973,
+        1000.9358156123485,
+        10012.479487206456,
+        100156.01791649315,
+        1001872.5069755574,
+        10021849.321828904,
+        100249745.48173006,
+        1002810074.9091699,
+        10031227924.888895,
+        100343560758.68604,
+        1003748520233.4883,
+        10040615304592.014,
+        100437463829442.45,
+        1004687843769596.6,
+        1.0050011469151656e+16,
+        1.0053145477615894e+17,
+        1.005628046339335e+18,
+        1.005941642678879e+19,
+        1.0062553368107078e+20,
+        1.0065691287653169e+21,
+        1.0068830185732115e+22,
+        1.0071970062649064e+23,
+        1.0075110918709175e+24,
+        1.0078252754217947e+25,
+        1.0081395569480735e+26,
+        1.0084539364803066e+27,
+        1.008768414049056e+28,
+        1.0090829896848938e+29,
+        1.0093976634184012e+30,
+        1.0097124352801694e+31,
+        1.0100273053007984e+32,
+        1.0103422735108901e+33,
+        1.010657339941089e+34,
+        1.0109725046219909e+35,
+        1.0112877675842677e+36,
+        1.0116031288585343e+37,
+        1.0119185884754817e+38,
+        1.012234146465744e+39,
+        1.0125498028600312e+40,
+        1.0128655576889966e+41,
+        1.0131814109833692e+42,
+        1.0134973627738218e+43,
+        1.0138134130911024e+44,
+        1.0141295619659026e+45,
+        1.0144458094289899e+46,
+        1.014762155511075e+47,
+        1.0150786002429282e+48,
+        1.0153951436553289e+49,
+        1.0157117857790167e+50,
+        1.0160285266448069e+51,
+        1.0163453662834582e+52,
+        1.0166623047258054e+53,
+        1.0169793420026262e+54,
+        1.0172964781447747e+55,
+        1.0176137131830478e+56,
+        1.0179310471483187e+57,
+        1.0182484800714036e+58,
+        1.018566011983195e+59,
+        1.0188836429145281e+60,
+        1.019201372896315e+61
+      ],
+      "s_holo": [
+        3.141592653589793,
+        314.35523156573953,
+        31455.132001226302,
+        3147475.3077479997,
+        314943863.9296497,
+        31514031955.315742,
+        3153368977217.153,
+        315533598511767.0,
+        3.157304219998001e+16,
+        3.1592736826235105e+18,
+        3.161244373760042e+20,
+        3.1632162941739165e+22,
+        3.165189444631905e+24,
+        3.167163825901337e+26,
+        3.169139438749941e+28,
+        3.171116283945952e+30,
+        3.1730943622580828e+32,
+        3.175073674455528e+34,
+        3.1770542213079576e+36,
+        3.179036003585526e+38,
+        3.1810190220588667e+40,
+        3.1830032774990935e+42,
+        3.1849887706778008e+44,
+        3.186975502367066e+46,
+        3.188963473339394e+48,
+        3.1909526843679277e+50,
+        3.192943136226139e+52,
+        3.1949348296880326e+54,
+        3.1969277655280937e+56,
+        3.198921944521294e+58,
+        3.200917367443087e+60,
+        3.2029140350694117e+62,
+        3.2049119481766875e+64,
+        3.2069111075417678e+66,
+        3.2089115139422023e+68,
+        3.2109131681556554e+70,
+        3.2129160709606985e+72,
+        3.214920223135967e+74,
+        3.216925625461002e+76,
+        3.2189322787154136e+78,
+        3.220940183679715e+80,
+        3.222949341134488e+82,
+        3.22495975186122e+84,
+        3.2269714166414686e+86,
+        3.2289843362576966e+88,
+        3.2309985114924334e+90,
+        3.23301394312912e+92,
+        3.2350306319512644e+94,
+        3.2370485787431785e+96,
+        3.239067784289664e+98,
+        3.2410882493756957e+100,
+        3.24310997478716e+102,
+        3.24513296131001e+104,
+        3.247157209731114e+106,
+        3.2491827208374075e+108,
+        3.25120949541674e+110,
+        3.253237534257028e+112,
+        3.2552668381471035e+114,
+        3.257297407875867e+116,
+        3.259329244233136e+118,
+        3.261362348008794e+120,
+        3.2633967199936464e+122
+      ],
+      "s_vol_bit": [
+        2.9034481204048026,
+        2906.1652124855223,
+        2908884.8472634326,
+        2911607027.1180224,
+        2914331754431.029,
+        2917059031586395.0,
+        2.919788860970284e+18,
+        2.922521244971147e+21,
+        2.925256185979617e+24,
+        2.9279936863885824e+27,
+        2.930733748593168e+30,
+        2.9334763749907445e+33,
+        2.936221567980887e+36,
+        2.938969329965524e+39,
+        2.9417196633487254e+42,
+        2.944472570536846e+45,
+        2.9472280539384914e+48,
+        2.949986115964525e+51,
+        2.9527467590280624e+54,
+        2.955509985544478e+57,
+        2.9582757979314084e+60,
+        2.961044198608751e+63,
+        2.9638151899986693e+66,
+        2.9665887745255923e+69,
+        2.969364954616145e+72,
+        2.97214373269944e+75,
+        2.97492511120665e+78,
+        2.9777090925712925e+81,
+        2.9804956792291585e+84,
+        2.983284873618324e+87,
+        2.9860766781791454e+90,
+        2.988871095354263e+93,
+        2.9916681275885986e+96,
+        2.9944677773292936e+99,
+        2.9972700470260727e+102,
+        3.000074939130436e+105,
+        3.0028824560967705e+108,
+        3.0056926003811656e+111,
+        3.0085053744426033e+114,
+        3.0113207807417736e+117,
+        3.014138821742261e+120,
+        3.0169594999093655e+123,
+        3.019782817711284e+126,
+        3.022608777617932e+129,
+        3.0254373821021295e+132,
+        3.0282686336384155e+135,
+        3.03110253470424e+138,
+        3.0339390877787767e+141,
+        3.0367782953439666e+144,
+        3.039620159884072e+147,
+        3.0424646838852323e+150,
+        3.0453118698365116e+153,
+        3.048161720228707e+156,
+        3.0510142375555406e+159,
+        3.0538694243124737e+162,
+        3.0567272829979007e+165,
+        3.0595878161119536e+168,
+        3.0624510261577034e+171,
+        3.065316915639966e+174,
+        3.0681854870665e+177,
+        3.071056742946808e+180,
+        3.0739306857933475e+183
+      ],
+      "ikkt_discrete_n1_to_n20": [
+        {
+          "n": 1,
+          "dim_H_S4": 4,
+          "log10_End_S4": 1.2041199826559248,
+          "log10_End_S2": 0.6020599913279624
+        },
+        {
+          "n": 2,
+          "dim_H_S4": 10,
+          "log10_End_S4": 2.0,
+          "log10_End_S2": 0.9542425094393249
+        },
+        {
+          "n": 3,
+          "dim_H_S4": 20,
+          "log10_End_S4": 2.6020599913279625,
+          "log10_End_S2": 1.2041199826559248
+        },
+        {
+          "n": 4,
+          "dim_H_S4": 35,
+          "log10_End_S4": 3.0881360887005513,
+          "log10_End_S2": 1.3979400086720377
+        },
+        {
+          "n": 5,
+          "dim_H_S4": 56,
+          "log10_End_S4": 3.496376054012401,
+          "log10_End_S2": 1.5563025007672873
+        },
+        {
+          "n": 6,
+          "dim_H_S4": 84,
+          "log10_End_S4": 3.848558572123763,
+          "log10_End_S2": 1.6901960800285136
+        },
+        {
+          "n": 7,
+          "dim_H_S4": 120,
+          "log10_End_S4": 4.158362492095249,
+          "log10_End_S2": 1.806179973983887
+        },
+        {
+          "n": 8,
+          "dim_H_S4": 165,
+          "log10_End_S4": 4.4349678884278125,
+          "log10_End_S2": 1.9084850188786497
+        },
+        {
+          "n": 9,
+          "dim_H_S4": 220,
+          "log10_End_S4": 4.684845361644412,
+          "log10_End_S2": 2.0
+        },
+        {
+          "n": 10,
+          "dim_H_S4": 286,
+          "log10_End_S4": 4.912732066258086,
+          "log10_End_S2": 2.0827853703164503
+        },
+        {
+          "n": 11,
+          "dim_H_S4": 364,
+          "log10_End_S4": 5.122202767298112,
+          "log10_End_S2": 2.1583624920952498
+        },
+        {
+          "n": 12,
+          "dim_H_S4": 455,
+          "log10_End_S4": 5.316022793314225,
+          "log10_End_S2": 2.2278867046136734
+        },
+        {
+          "n": 13,
+          "dim_H_S4": 560,
+          "log10_End_S4": 5.4963760540124005,
+          "log10_End_S2": 2.292256071356476
+        },
+        {
+          "n": 14,
+          "dim_H_S4": 680,
+          "log10_End_S4": 5.665017825412472,
+          "log10_End_S2": 2.3521825181113627
+        },
+        {
+          "n": 15,
+          "dim_H_S4": 816,
+          "log10_End_S4": 5.823380317507723,
+          "log10_End_S2": 2.4082399653118496
+        },
+        {
+          "n": 16,
+          "dim_H_S4": 969,
+          "log10_End_S4": 5.97264755410153,
+          "log10_End_S2": 2.4608978427565478
+        },
+        {
+          "n": 17,
+          "dim_H_S4": 1140,
+          "log10_End_S4": 6.113809702672945,
+          "log10_End_S2": 2.510545010206612
+        },
+        {
+          "n": 18,
+          "dim_H_S4": 1330,
+          "log10_End_S4": 6.247703281934172,
+          "log10_End_S2": 2.5575072019056577
+        },
+        {
+          "n": 19,
+          "dim_H_S4": 1540,
+          "log10_End_S4": 6.375041441672926,
+          "log10_End_S2": 2.6020599913279625
+        },
+        {
+          "n": 20,
+          "dim_H_S4": 1771,
+          "log10_End_S4": 6.49643712238015,
+          "log10_End_S2": 2.6444385894678386
+        }
+      ]
+    },
+    "qsto_v_typeII1_witness": {
+      "defect_qsto_v_clean": 0.0,
+      "defect_no_headroom_tamper": 0.39969715097808733,
+      "tau_densities": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.39999999999999997,
+        0.44999999999999996,
+        0.49999999999999994,
+        0.5499999999999999,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.7999999999999999,
+        0.85,
+        0.9,
+        0.95,
+        1.0
+      ],
+      "S_II1_values": [
+        -2.995732273553991,
+        -2.3025850929940455,
+        -1.8971199848858813,
+        -1.6094379124341003,
+        -1.3862943611198906,
+        -1.2039728043259361,
+        -1.0498221244986778,
+        -0.9162907318741551,
+        -0.7985076962177717,
+        -0.6931471805599454,
+        -0.5978370007556205,
+        -0.5108256237659907,
+        -0.4307829160924542,
+        -0.35667494393873245,
+        -0.2876820724517809,
+        -0.22314355131420985,
+        -0.16251892949777494,
+        -0.10536051565782628,
+        -0.05129329438755058,
+        0.0
+      ],
+      "max_S_II1": 0.0,
+      "min_S_II1": -2.995732273553991
+    },
+    "negative_controls": [
+      {
+        "name": "gamma_invariance_under_torsion_free_GR",
+        "expected_failure": "Distinct (gamma=1 vs gamma=2) preserve Base4DQG with 0 discrepancy",
+        "gamma_A": 1.0,
+        "gamma_B": 2.0,
+        "E_max_rel_diff": 0.0,
+        "passed": true
+      },
+      {
+        "name": "static_ikkt_pfaffian_parity_no_go",
+        "expected_failure": "Static 4D Hermitian IKKT enforces alpha_CS = 0 identically (zero cubic Myers scalar)",
+        "alpha_CS_forced": 0.0,
+        "gamma_eta1_forced": 0.0,
+        "passed": true
+      },
+      {
+        "name": "passive_flrw_kdS_non_selection",
+        "expected_failure": "100x sweep in bare Lambda_0 shifts k_IR 100x inversely while maintaining k_IR*Lambda_0 = const",
+        "max_invariant_rel_err": 2.0662154166092037e-16,
+        "k_IR_ratio_10x": 100.00000000000001,
+        "passed": true
+      },
+      {
+        "name": "non_extensive_p3_radius_drift",
+        "expected_failure": "Constant gamma_eff fails Omega_c(R_*) radius invariance (factor (R_1/R_2)^2 != 1)",
+        "R1": 10.0,
+        "R2": 20.0,
+        "omega_sq_ratio": 4.0,
+        "passed": true
+      }
+    ]
+  }
+}

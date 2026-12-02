@@ -1,6 +1,6 @@
 # Exploratory Research Suites: 4D Graviton Bootstrap, Matrix Quantum Gravity, & Unification Moonshots
 
-This directory contains the reproducible Python verification suites, Lean 4.36.0 formal proofs (`0 sorry`), audited reports (`report.md`), decision trails (`decisions.tsv`), and 300-dpi Arial-only figures generated across the Nov 30 – Dec 1, 2026 campaign. All code here is strictly isolated from [`paper1/`](../paper1/) and [`paper2/`](../paper2/).
+This directory contains the reproducible Python verification suites, Lean 4.36.0 formal proofs (`0 sorry`), audited reports (`report.md`), decision trails (`decisions.tsv`), and 300-dpi Arial-only figures generated across the Nov 30 – Dec 2, 2026 campaign. All code here is strictly isolated from [`paper1/`](../paper1/) and [`paper2/`](../paper2/).
 
 ## 1. Unification & Operator-Algebraic Synthesis (Lean 4 Verified)
 
@@ -57,11 +57,12 @@ Cross-paper phenomenological, S-matrix, cosmological, critical-dimension, and te
 | **Wave 11 Pillar 2** (`wave11_pillar2_lorentzian_ikkt_emergent_corner/`) | `27` public (`0 sorry`) | `8/8` | Fuzzy `S^4_N` `8/[n(n+4)]` spin-2, `D=10 STr(M^4)=0`, Lorentzian Sylvester BRST (`2` TT, `0` ghosts), Pfaffian Parity Conjugation No-Go for classical `alpha_CS`, `xi=1/6` `G_N^{ind}>0`, bulk `n^3` vs horizon `n^2`. | [report.md](wave11_pillar2_lorentzian_ikkt_emergent_corner/report.md) |
 | **Wave 11 Pillar 3** (`wave11_pillar3_coupled_5pt_6pt_uniqueness/`) | `27` public (`0 sorry`) | `6/6` | `n=6, m<=5` multi-spin 6-pt SDP shrinks 4D polytope `2,750.86x` (`217.53->0.0791`); coupled 5-pt crossing + soft (`18+222` blocks) collapses 1D `S24` by `>2.35e8x` (`<=9.75e-10`), `4D` box `1,023.29`, `3/18` 7-gate survivors. | [report.md](wave11_pillar3_coupled_5pt_6pt_uniqueness/report.md) |
 | **Wave 11 Pillar 4** (`wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/`) | `10` pub / `12` tot (`0 sorry`) | `6/6` | FLRW Type `II_1` (`Cai-Kim <=5.89e-16`), DESI DR2 vs Models A/B/C (`-22.8%..-31.8% fs8`), `k_dS` attractor negative audit, `-D(D-1)(D-4)/2 t2` Ward, `2,040x-3.64e6x` iso + `24/24` split SDPs (`D=4` `tr_mk2` closure audit). | [report.md](wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/report.md) |
+| **Wave 12** (`wave12_reverse_physics_postulate_lattice/`) | `17` pub / `33` tot (`0 sorry`) | `8/8` | Lean 4 Reverse-Physics Postulate Dependency Lattice (`452` total repo public thms), SymPy 1D `g_s/v_6` scaling orbit, Double Entropic Bound (`R_cross=1.082 l_P`, `+241.4` dec `S^4_n`), `QSTO:V + Type II_1` witness, and RAD Gate 6 auditor (`6/6` tamper self-tests). | [report.md](wave12_reverse_physics_postulate_lattice/report.md) |
 
 ## Quick Local CPU Verification (Zero GPU Launches)
 
 ```bash
-# Verify all 24 exploratory Lean 4.36.0 proof suites (366 public exploratory theorems, 0 sorry)
+# Verify all 25 exploratory Lean 4.36.0 proof suites (383 public exploratory theorems, 0 sorry)
 lean exploratory/observer_dressed_typeII1_prop3/observer_dressed_prop3.lean
 lean exploratory/bmn_3mat_kms_bootstrap/bmn3_su2_su3_theorems.lean
 lean exploratory/unified_cavity_ii1/unified_cavity_ii1.lean
@@ -86,6 +87,8 @@ lean exploratory/wave11_pillar1_orientifold_sm_moduli/wave11_pillar1_orientifold
 lean exploratory/wave11_pillar2_lorentzian_ikkt_emergent_corner/wave11_pillar2_lorentzian_ikkt_theorems.lean
 lean exploratory/wave11_pillar3_coupled_5pt_6pt_uniqueness/wave11_pillar3_uniqueness_theorems.lean
 lean exploratory/wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/wave11_pillar4_cosmo_susy_theorems.lean
+lean exploratory/wave12_reverse_physics_postulate_lattice/wave12_reverse_physics_lattice.lean
+python3 exploratory/wave12_reverse_physics_postulate_lattice/rad_reverse_physics_audit.py --scan-repo --self-test
 
 # Run local CPU pytest suites without launching GPU workloads
 pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
@@ -111,5 +114,6 @@ pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
           exploratory/wave11_pillar1_orientifold_sm_moduli/test_wave11_pillar1.py \
           exploratory/wave11_pillar2_lorentzian_ikkt_emergent_corner/test_wave11_pillar2.py \
           exploratory/wave11_pillar3_coupled_5pt_6pt_uniqueness/test_wave11_pillar3.py \
-          exploratory/wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/test_wave11_pillar4.py
+          exploratory/wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/test_wave11_pillar4.py \
+          exploratory/wave12_reverse_physics_postulate_lattice/test_wave12_reverse_physics_lattice.py
 ```

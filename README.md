@@ -2,18 +2,18 @@
 
 **Author:** Ric Fulop, Center for Bits and Atoms, Massachusetts Institute of Technology.
 
-This repository houses four research manuscripts, **`435` public zero-`sorry` Lean 4 declarations across `30` tracked `.lean` files** (`602` total declarations tracked directly in this repository), certified 4D graviton S-matrix and matrix-model bootstrap suites (`Waves 1–11`), nonperturbative GPU/CPU verification labs (`321 + 660 = 981` legacy GPU sweeps/ensembles; **`$0` GPU in Waves 10–11**), and the December 1, 2026 MIT presentation bundle.
+This repository houses four research manuscripts, **`452` public zero-`sorry` Lean 4 declarations across `31` tracked `.lean` files** (`635` total `theorem` declarations including private helpers), certified 4D graviton S-matrix and matrix-model bootstrap suites (`Waves 1–12`), nonperturbative GPU/CPU verification labs (`321 + 660 = 981` legacy GPU sweeps/ensembles; **`$0` GPU in Waves 10–12**), and the December 1, 2026 MIT presentation bundle.
 
 > **Scientific Scope:** Every manuscript and verification report distinguishes formally proved theorems, certified numerical dual bounds, and open physical frontiers. Do not equate the distinct nonlinear regulators across papers or waves, and do not extrapolate finite-dimensional or semiclassical checks into an unconditional proof of full 4D quantum gravity.
 
 ---
 
-## Research Manuscripts (164 Pages in This Repository)
+## Research Manuscripts (166 Pages in This Repository)
 
 | Manuscript | Folder | Read PDF | Highlights & Verification |
 | :--- | :--- | :--- | :--- |
 | **Paper I** — *A Finite-State Model of Quantum Gravity in a Causal Diamond* | [`paper1/`](paper1/) | [Reading PDF](paper1/paper_reading.pdf) · [Technical PDF](paper1/paper.pdf) (`36p`) | Finite-state matrix benchmark; `69` zero-`sorry` Lean 4 proofs; `84× H100/H200` nonperturbative 4-point HMC (`2.31M` configs); `119/120` OS reflection-positivity checks · [README](paper1/README.md) |
-| **Paper II** — *Toward Interacting Einstein Gravity from Finite Causal-Diamond States* (**Draft v0.5.2**) | [`paper2/`](paper2/) | [Working Draft v0.5.2 PDF](paper2/paper2_einstein_gravity.pdf) (`61p`) | Exact `10^-15` 5-helicity KLT for Bondi–Sachs & $\bar\gamma=e^Q$ ADM; `2e-7` covariant 6-ghost PV 1-loop match to Dunbar–Norridge; pure-GR Dirichlet Brown–York cavity coercivity ($E_{\max}=R_*/G$, 4/4 Yamabe ray crossings); $SO(3)$-equivariant $U_q(\mathfrak{sl}_2)_k$ corners; `0.0040%` Page greybody; **`200/200` local CPU tests passing** · [README](paper2/README.md) |
+| **Paper II** — *Toward Interacting Einstein Gravity from Finite Causal-Diamond States* (**Draft v0.5.3**) | [`paper2/`](paper2/) | [Working Draft v0.5.3 PDF](paper2/paper2_einstein_gravity.pdf) (`63p`) | Exact `10^-15` 5-helicity KLT for Bondi–Sachs & $\bar\gamma=e^Q$ ADM; `2e-7` covariant 6-ghost PV 1-loop match to Dunbar–Norridge; pure-GR Dirichlet Brown–York cavity coercivity ($E_{\max}=R_*/G$, 4/4 Yamabe ray crossings); $SO(3)$-equivariant $U_q(\mathfrak{sl}_2)_k$ corners; Wave~12 Reverse-Physics `QSTO:V` / `[B]WDQ` / `[B]FINENT` framing & Section 11 Double Entropic Bound postulate lattice; `0.0040%` Page greybody; **`200/200` local CPU tests passing** · [README](paper2/README.md) |
 | **Paper III** — *Finite-$N$ Gauged Thermal KMS Bootstrap for $SU(3)$ Matrix Quantum Mechanics and BMN Fuzzy Spheres* | [`paper3_su3_kms/`](paper3_su3_kms/) | [Manuscript PDF](paper3_su3_kms/su3_thermal_kms_bootstrap.pdf) (`23p`) | Exact finite-$N$ Cayley–Hamilton & coset-superselection closure (`829x–52,122x` bound collapse); `18` zero-`sorry` Lean 4 proofs; `99,124`-state $SU(2)$ 3-matrix ED; certified BMN KMS separation & emergent thermal attraction · [README](paper3_su3_kms/README.md) |
 | **Paper IV** — *Four-Dimensional Graviton S-Matrix Bootstrap, Non-String Causality Obstructions, and Black-Hole Entropy Ceilings* | [`paper4_4d_graviton_bootstrap/`](paper4_4d_graviton_bootstrap/) | [Manuscript PDF](paper4_4d_graviton_bootstrap/four_d_graviton_bootstrap.pdf) (`44p`) | Zero-truncation & non-projective 4D spinning bootstrap (`4,926` certified solves); 110-digit 4-gate kill of `14/14` KLT tree families; `0/17` AS/IDG/LW/Fakeon 4D causality audit (2-Point Spin-2 Stieltjes Obstruction); No Pure-Gravity $2\to N_{\mathrm{BH}}$ Self-Completion (`M_new <= 0.6016 M_Pl,std` at `R=12`, zebra dissolution, `-42.1%` island) · [README](paper4_4d_graviton_bootstrap/README.md) |
 
@@ -33,7 +33,7 @@ All presentation materials live in [`presentations/mit-2026-12-01/`](presentatio
 
 ## Key Breakthroughs & Exploratory Suites ([`exploratory/`](exploratory/))
 
-Beyond the four compiled manuscripts, [`exploratory/`](exploratory/README.md) contains `35` audited report suites (`Attacks 1–4`, `Sprint 2 Fronts 1–4`, `Moonshots 1–5`, `Grand ToE Bridges A–E`, `Waves 7–11`, plus `Overnight Audits`) with code, Lean 4 proofs, `report.md`, `decisions.tsv`, and 300-dpi Arial figures:
+Beyond the four compiled manuscripts, [`exploratory/`](exploratory/README.md) contains `36` audited report suites (`Attacks 1–4`, `Sprint 2 Fronts 1–4`, `Moonshots 1–5`, `Grand ToE Bridges A–E`, `Waves 7–12`, plus `Overnight Audits`) with code, Lean 4 proofs, `report.md`, `decisions.tsv`, and 300-dpi Arial figures:
 
 ### 1. Operator-Algebraic & Cavity Quantum Gravity Unification (Lean 4 Verified)
 - **Observer-Dressed Crossed-Product Type $\mathrm{II}_1$ Resolution** ([Sprint 2 Front 4](exploratory/observer_dressed_typeII1_prop3/report.md) · [Lean 4](exploratory/observer_dressed_typeII1_prop3/observer_dressed_prop3.lean), `5` theorems `0 sorry`): Smooth Gamma thermal clocks crush Paper II's 2-body IR Lorentz boost compression defect by **`8.5 × 10^7×`** (`7.33 → 8.58e-8`) while simultaneously tightening Type $\mathrm{II}_1$ Generalized Second Law accuracy by **`57×–135×`** across all four horizon pulses.
@@ -72,6 +72,8 @@ Beyond the four compiled manuscripts, [`exploratory/`](exploratory/README.md) co
   - *Pillar 2 — Lorentzian `S^4_N`, Pfaffian Conjugation No-Go & Induced `G_N > 0`* ([Report](exploratory/wave11_pillar2_lorentzian_ikkt_emergent_corner/report.md) · [Lean 4](exploratory/wave11_pillar2_lorentzian_ikkt_emergent_corner/wave11_pillar2_lorentzian_ikkt_theorems.lean), `27` public decls `0 sorry`, `8/8` pytest): exact `8/[n(n+4)]` spin-2 gap on `S^4_N` (`n=1..4`, held-out `n=5`), unique `D=10` `STr(M^4)=0` protection (`159x-1541x`), exact Sylvester Krein/BRST no-ghost audit (`2` TT spin-2, `0` ghosts), exact Pfaffian Parity Conjugation No-Go proving `alpha_CS = 0` in static/`<10D`/commuting-6D/decoupled-`X_0` vacua, strictly attractive 1-loop `G_N^{ind} > 0` (`xi=1/6`), and `n^3/6` bulk vs `n^2` embedded-`S^2` scaling.
   - *Pillar 3 — `n=6` Multi-Spin & Coupled 5-Pt-Crossing-Soft 6-Pt Bootstrap* ([Report](exploratory/wave11_pillar3_coupled_5pt_6pt_uniqueness/report.md) · [Lean 4](exploratory/wave11_pillar3_coupled_5pt_6pt_uniqueness/wave11_pillar3_uniqueness_theorems.lean), `27` public decls `0 sorry`, `6/6` pytest): `n=6, m<=5` null-lock shrinks simultaneous 4D `(S_{2,4}, H_1^{(2)}, H_2^{(2)}, H_3^{(2)})` polytope volume `2,750.86x` (`217.5261 -> 0.07907556`); coupling 5-pt $S_5$ crossing + Weinberg soft across `18 + 222` blocks collapses 1D `S_{2,4} <= 9.75e-10` (`>2.35e8x` at `eps_5=1%`) and holds 4D `Tier C` box at `1,023.29` (`0.312%` `g_0` shift; `3/18` string completions pass 7 gates).
   - *Pillar 4 — FLRW Type `II_1` vs DESI DR2 & Mixed-Trace SUSY SDPs* ([Report](exploratory/wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/report.md) · [Lean 4](exploratory/wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/wave11_pillar4_cosmo_susy_theorems.lean), `10` public / `12` total decls `0 sorry`, `6/6` pytest): `Cai-Kim <= 5.89e-16`, Models A/B vs DESI DR2 (`2.72 / >= 3.88 sigma`), Model C coupled `Q = beta H rho_DE` apparent phantom preserving `S_AH` GSL vs CMB shift & `-22.8%..-31.8%` Stage-IV `f*sigma8` drop, honest `k_dS` non-selection (`dynamically_derived = false`), exact `-D(D-1)(D-4)/2 * t_2` deg-4 Ward shift (`<= 1.50e-15`), `2,040x-3.64e6x` isotropic tightening, and `24/24 Solved` split $SO(d)\times SO(D-d)$ SDPs (`D=4` exact `det M >= 0` with explicit planar/split `tr_mk2 <= 0` closure audit; `D=6,10` phase-quenched).
+- **Wave 12 — Formal Lean 4 Reverse-Physics Postulate Lattice, RAD Gate 6 & Paper II `v0.5.3` (`$0` GPU):**
+  - *Postulate Dependency Lattice & Double Entropic Bound* ([Report](exploratory/wave12_reverse_physics_postulate_lattice/report.md) · [Lean 4](exploratory/wave12_reverse_physics_postulate_lattice/wave12_reverse_physics_lattice.lean), `17` public / `33` total decls `0 sorry`, `8/8` pytest, [RAD Gate 6 Auditor](exploratory/wave12_reverse_physics_postulate_lattice/rad_reverse_physics_audit.py)): formally classifies all $S_{\mathrm{master}}$ UV inputs (`P1`–`P4`, $\gamma_{\mathrm{BI}}$, $k_{\mathrm{dS}}$, $\alpha_{\mathrm{CS}}/g_0$, $k_{\mathrm{cl}}$, $g_s/v_6$, $M_s$) over `[B]4DQG` + 6 strictly separated nonlinear regulators, verifies `P2 <-> P4` bijection & 4-way closure 1D `(g_s, M_s, v_6)` scaling nullspace (`[1, 1/2, 1]`), refutes volume-law `#DOFs` above $R_{\mathrm{cross}}=1.0820\,\ell_P$ (`+241.42` dec $S^4_n$ excess at $n_{\mathrm{dS}}$) via the Double Entropic Bound (`0 <= S <= A_*/4Ghbar`), folds Reverse-Physics screening into `.agents/skills/rsi-gatekeeper` (Gate 6) & `rsi-memory-loop` (`reverse_physics_meta`) with `6/6` tamper self-tests, and integrates `QSTO:V` (`[B]WDQ` + `[B]FINENT`) framing & Section 11's Reverse-Physics table into Paper II `v0.5.3`.
 
 ---
 
@@ -83,7 +85,7 @@ All local commands run strictly on CPU without launching remote GPU jobs (GPU sw
 # Paper I (build PDFs)
 cd paper1 && pdflatex paper.tex && pdflatex paper.tex && pdflatex paper_reading.tex && pdflatex paper_reading.tex
 
-# Paper II v0.5.2 (build 61p PDF & verify 200/200 local CPU tests — see paper2/README.md)
+# Paper II v0.5.3 (build 63p PDF & verify 200/200 local CPU tests — see paper2/README.md)
 cd paper2 && pdflatex paper2_einstein_gravity.tex && pdflatex paper2_einstein_gravity.tex
 
 # Paper III (23p) and Paper IV (44p)
@@ -115,6 +117,8 @@ lean exploratory/wave11_pillar1_orientifold_sm_moduli/wave11_pillar1_orientifold
 lean exploratory/wave11_pillar2_lorentzian_ikkt_emergent_corner/wave11_pillar2_lorentzian_ikkt_theorems.lean
 lean exploratory/wave11_pillar3_coupled_5pt_6pt_uniqueness/wave11_pillar3_uniqueness_theorems.lean
 lean exploratory/wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/wave11_pillar4_cosmo_susy_theorems.lean
+lean exploratory/wave12_reverse_physics_postulate_lattice/wave12_reverse_physics_lattice.lean
+python3 exploratory/wave12_reverse_physics_postulate_lattice/rad_reverse_physics_audit.py --scan-repo --self-test
 pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
           exploratory/unified_cavity_ii1/test_unified_cavity_ii1.py \
           exploratory/mini_ikkt_4d_bootstrap/test_mini_ikkt_4d.py \
@@ -138,7 +142,8 @@ pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
           exploratory/wave11_pillar1_orientifold_sm_moduli/test_wave11_pillar1.py \
           exploratory/wave11_pillar2_lorentzian_ikkt_emergent_corner/test_wave11_pillar2.py \
           exploratory/wave11_pillar3_coupled_5pt_6pt_uniqueness/test_wave11_pillar3.py \
-          exploratory/wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/test_wave11_pillar4.py
+          exploratory/wave11_pillar4_flrw_ii1_cosmology_and_susy_sdp/test_wave11_pillar4.py \
+          exploratory/wave12_reverse_physics_postulate_lattice/test_wave12_reverse_physics_lattice.py
 ```
 
 ---
