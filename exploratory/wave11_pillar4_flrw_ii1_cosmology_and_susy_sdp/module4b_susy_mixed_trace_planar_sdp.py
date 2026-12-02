@@ -9,15 +9,18 @@ with zero complex-Pfaffian sign problem by:
      invoking any Clarabel SDP, plus negative-control perturbation checks.
   2) Cross-checking all 19 Bridge D SUSY HMC runs (D in {4,6,10}, N in {4,6,8})
      from results_part2_modal_production.json and auditing the exact D=4
-     positivity vs D=6,10 complex-Pfaffian phase-quenched distinction.
+     det(M) >= 0 reality + finite-N pointwise sign fluctuations of isotropic and
+     split tr_mk2 = sum Tr((M_0^-1 K)^2) vs D=6,10 complex-Pfaffian phase quenching.
   3) Solving planar isotropic SO(D) SDPs (D=4,6,10; L=6,8; m^2 in {0, 0.25, 1})
-     combining the Joint Boson-Score Gram matrix H_{r=1,ext} >= 0 with the exact
+     combining the Joint Boson-Score Gram matrix H_{r=1,ext} >= 0 (assuming the
+     unproven planar fermionic-Hessian closure <tr_mk2> <= 0) with the exact
      degree-4 O(D) parity-even Ward identity (including the -D(D-1)(D-4)/2 * t_2
      fermion-Jacobian shift discovered for D=6,10).
   4) Solving planar anisotropic split SO(d) x SO(D-d) SDPs ((4,2), (6,3), (10,3),
-     (10,4); L=6,8; m^2 in {0, 0.25, 1}) with Split Score Gram + Split SUSY
-     Ward equalities (O^{EE}, O^{II}, O^{EI}), resolving Wall 2 DualInfeasible
-     anisotropy ratios without Monte Carlo sign quenching.
+     (10,4); L=6,8; m^2 in {0, 0.25, 1}) with Split Score Gram (assuming unproven
+     sector closures <tr_mk2_E>, <tr_mk2_I> <= 0) + Split SUSY Ward equalities
+     (O^{EE}, O^{II}, O^{EI}), resolving Wall 2 DualInfeasible anisotropy ratios
+     without Monte Carlo sign quenching.
 """
 
 from __future__ import annotations
@@ -554,7 +557,46 @@ def cross_check_bridge_d_and_reality() -> Dict[str, Any]:
             "tr_mk2_max_real": float(np.max(arr.real)),
             "tr_mk2_max_imag": float(np.max(np.abs(arr.imag))),
             "exact_real_detM_nonneg": bool(D == 4),
-            "sdp_score_gram_status": "exact_D4_detM_nonneg" if D == 4 else "phase_quenched_positive_measure_relaxation",
+            "sdp_score_gram_status": (
+                "exact_D4_detM_nonneg_with_planar_tr_mk2_closure"
+                if D == 4
+                else "phase_quenched_positive_measure_relaxation"
+            ),
+        }
+    # Extended 400-draw D=4 isotropic & split (2+2) pointwise tr_mk2 sign-fluctuation audit
+    alg4 = cs.build_clifford_algebra(4)
+    sigs4 = np.array(alg4["sigmas_weyl"], dtype=np.complex128)
+    kw4 = sigs4.shape[1]
+    for N in (2, 3, 4):
+        _, f_np = bd.build_suN_basis_and_f(N, need_f=True)
+        n_adj = N * N - 1
+        K4 = np.array([[np.kron(sigs4[mu], -f_np[:, :, c]) for c in range(n_adj)] for mu in range(4)]).reshape(
+            4 * n_adj, kw4 * n_adj, kw4 * n_adj
+        )
+        t_vals, e_vals, i_vals = [], [], []
+        for kind in range(400):
+            scale = np.array([10.0, 1.0, 0.1, 0.05])[:, None] if kind >= 200 else 1.0
+            x = (rng.normal(size=(4, n_adj)) * scale).ravel()
+            M0 = np.einsum("k,kab->ab", x, K4)
+            if np.linalg.cond(M0) > 1e10:
+                continue
+            Minv = np.linalg.inv(M0)
+            MK = np.einsum("ab,kbc->kac", Minv, K4).reshape(4, n_adj, kw4 * n_adj, kw4 * n_adj)
+            per_mu = np.sum(MK * np.swapaxes(MK, 2, 3), axis=(1, 2, 3)).real
+            e_vals.append(float(per_mu[:2].sum()))
+            i_vals.append(float(per_mu[2:].sum()))
+            t_vals.append(float(per_mu.sum()))
+        a_t, a_e, a_i = np.array(t_vals), np.array(e_vals), np.array(i_vals)
+        reality_audit[f"D4_N{N}_400draw_iso_split_audit"] = {
+            "D": 4,
+            "N": N,
+            "n_samples": int(len(a_t)),
+            "isotropic_tr_mk2_pos_count": int(np.sum(a_t > 1e-12)),
+            "isotropic_tr_mk2_max_real": float(np.max(a_t)),
+            "split_2plus2_tr_mk2_E_pos_count": int(np.sum(a_e > 1e-12)),
+            "split_2plus2_tr_mk2_E_max_real": float(np.max(a_e)),
+            "max_abs_E_plus_I": float(np.max(np.abs(a_e + a_i))),
+            "closure_assumption": "Planar Score-Gram assumes <tr_mk2> <= 0 (isotropic) and <tr_mk2_E>, <tr_mk2_I> <= 0 (split) in the N -> inf planar limit; pointwise finite-N draws can be positive.",
         }
     return {"bridge_d_susy_runs": susy_runs, "reality_and_tr_mk2_audit": reality_audit}
 
@@ -720,7 +762,11 @@ def run_isotropic_sdp_sweep(bridge_runs: List[Dict[str, Any]]) -> Dict[str, Any]
                         "D": D,
                         "L_max": L,
                         "m2": m2,
-                        "measure_rigor": "exact_detM_nonneg" if D == 4 else "phase_quenched_positive_measure_relaxation",
+                        "measure_rigor": (
+                            "exact_D4_detM_nonneg_assuming_planar_tr_mk2_le_0"
+                            if D == 4
+                            else "phase_quenched_positive_measure_relaxation"
+                        ),
                         "baseline_dilation_only": {
                             "t2_min": b_t2l,
                             "t2_max": b_t2h,
@@ -1015,6 +1061,11 @@ def run_split_sdp_sweep() -> Dict[str, Any]:
                         "split_label": f"SO({d_ext})xSO({d_int})",
                         "L_max": L,
                         "m2": m2,
+                        "split_measure_rigor": (
+                            "exact_D4_detM_nonneg_assuming_split_planar_tr_mk2_le_0"
+                            if D == 4
+                            else "phase_quenched_positive_measure_relaxation"
+                        ),
                         "baseline_dilation_only": {
                             "t2_E_over_t2_I_min": r0l,
                             "t2_E_over_t2_I_max": r0h,

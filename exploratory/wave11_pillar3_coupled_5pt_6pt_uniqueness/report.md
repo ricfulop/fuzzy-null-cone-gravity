@@ -73,7 +73,7 @@ Key structural mechanism: Adding odd-$\lambda$ and $J\in\{3,4,6\}$ at $n\le 5$ (
 
 ## Prong 2: Coupled 5-Point Crossing + Weinberg Soft 6-Point SDP (`Regime I-B`)
 
-Executed via [prong2_coupled_5pt_crossing_soft_sdp.py](prong2_coupled_5pt_crossing_soft_sdp.py) (`110.02s` total CPU wall time across all Gate 0 checks, parallel 110-dps 5-pt basis builds, 18 coupled blocks, 222 background blocks, 1D/2D/4D SDPs, and parallel 135-dps Wilson extractions):
+Executed via [prong2_coupled_5pt_crossing_soft_sdp.py](prong2_coupled_5pt_crossing_soft_sdp.py) (`125.7s` total CPU wall time across all Gate 0 checks, parallel 110-dps 5-pt basis builds, 18 coupled blocks, 222 background blocks, 1D/2D/4D SDPs, and parallel 135-dps Wilson extractions):
 
 ### 1. Negative Control vs Coupled 1D Collapse
 Releasing the linear coupling on `(n=4, J=2 min7x7)` exactly reproduces Wave 10's uncoupled `Regime I-B` $S_{2,4}$ bounds (`rel_diff <= 9.55e-9`), while coupling across all $n=3\dots 6$ collapses 1D $S_{2,4}$ and $H_3^{(2)}$ by more than **8 orders of magnitude**:
@@ -114,7 +114,7 @@ Adding **Gate 5d (`gate5d_coupled_4d_5pt_6pt_sdp`)** to Wave 10's 6-gate ledger 
 
 ## Reproducibility Ledger & Principles Applied
 
-- **Verification commands:** `PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider test_wave11_pillar3.py` (`< 10s`), `ELAN_OFFLINE=1 elan run leanprover--lean4---v4.36.0 lean wave11_pillar3_uniqueness_theorems.lean`, `PYTHONDONTWRITEBYTECODE=1 python3 prong1_n6_oddlam_4d_polytope.py` (`63.03s`), `PYTHONDONTWRITEBYTECODE=1 python3 prong2_coupled_5pt_crossing_soft_sdp.py` (`110.02s`).
+- **Verification commands:** `PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider test_wave11_pillar3.py` (`< 10s`), `ELAN_OFFLINE=1 elan run leanprover--lean4---v4.36.0 lean wave11_pillar3_uniqueness_theorems.lean`, `PYTHONDONTWRITEBYTECODE=1 python3 prong1_n6_oddlam_4d_polytope.py` (`63.03s`), `PYTHONDONTWRITEBYTECODE=1 python3 prong2_coupled_5pt_crossing_soft_sdp.py` (`125.7s`).
 - **Artifacts:** [w11_6pt_engine.py](w11_6pt_engine.py), [cache_vs_6pt_w11_n6_115dps.json](cache_vs_6pt_w11_n6_115dps.json), [prong1_n6_oddlam_4d_polytope.py](prong1_n6_oddlam_4d_polytope.py), [prong1_results.json](prong1_results.json), [prong2_coupled_5pt_crossing_soft_sdp.py](prong2_coupled_5pt_crossing_soft_sdp.py), [prong2_results.json](prong2_results.json), [make_pillar3_figures.py](make_pillar3_figures.py), [wave11_pillar3_uniqueness_theorems.lean](wave11_pillar3_uniqueness_theorems.lean), [test_wave11_pillar3.py](test_wave11_pillar3.py), [decisions.tsv](decisions.tsv).
 - **Principles Applied:**
   - `principle-fix-root-causes`: Fixed every Gate 0 discrepancy at its source (`(-1)^{h_1-h_2}` swap sign, `QUAD_SPEC[3]` $N_\phi=10$ de-aliasing, `tr5_exact`, $P_{12|345}$-safe lifts, and two-panel $_3F_2(1)$ quadrature) rather than relaxing tolerances.

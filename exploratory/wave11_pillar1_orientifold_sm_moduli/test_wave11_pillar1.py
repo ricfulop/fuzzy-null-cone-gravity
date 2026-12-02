@@ -52,6 +52,14 @@ def test_module1a_orientifold_end_to_end() -> None:
     assert abs(sm["tr_SU2_sq_Y_anomaly"]) <= 1e-14
     assert abs(sm["tr_Y_cubed_anomaly"]) <= 1e-14
 
+    vfe = win["pati_salam_audit"]["visible_filler_exotics"]
+    assert vfe["extra_SU2_L_doublets"] == 10
+    assert vfe["extra_SU2_R_doublets"] == 6
+    assert vfe["extra_SU4_C_fundamentals_4_or_4bar"] == 4
+    assert vfe["su4_cubic_anomaly_from_fillers_net"] == 0
+    assert vfe["all_fillers_pure_sym_nf0"] is False
+    assert [r["n_f_flavor_pairs"] for r in vfe["per_filler"]] == [5, 3, 4]
+
     xcheck = res["gate0_positive_controls"]["bridge_d_6d_overlap_crosscheck"]
     assert xcheck["AB_QL_LL"]["exact_6D_overlap_index"] == 3
     assert xcheck["AC_split_2_plus_1"]["I_ac_overlap_index"] == -2
@@ -86,7 +94,7 @@ def test_module1b_flux_moduli_and_closure() -> None:
     assert gvw["unperturbed_max_abs_dW_flux"] <= 1e-14
     assert gvw["flux_8x8_hessian_positive_definite"] is True
 
-    for key in ("primary_stabilized_vacuum", "secondary_large_w0_benchmark"):
+    for key in ("primary_stabilized_vacuum", "secondary_large_w0_benchmark", "e2_instanton_benchmark"):
         vac = res[key]
         ads = vac["ads_solution"]
         ds = vac["ds_uplifted_solution"]

@@ -344,6 +344,166 @@
       }
     }
   },
+  "e2_instanton_benchmark": {
+    "name": "E2_Instanton_ExoticFree_wtw_m3e5",
+    "w_tw": -3e-05,
+    "a_np": [
+      6.283185307179586,
+      6.283185307179586,
+      6.283185307179586
+    ],
+    "A_np": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ads_solution": {
+      "max_abs_DW": 6.793323305465379e-16,
+      "abs_W0_effective": 3e-05,
+      "abs_W_ads": 2.706604989345933e-05,
+      "V_ads_M_P4": -1.1906083077456108e-13,
+      "Lambda_ads_l_Pl2": -4.737279936599763e-15,
+      "s_ads": 2.1213203435452535,
+      "u_ads": [
+        2.1213171537758875,
+        1.4142135623635026,
+        2.1213171537758875
+      ],
+      "tau_ads": [
+        2.202351105606241,
+        2.202351105606241,
+        2.202351105606241
+      ],
+      "hessian_14x14_eigenvalues": [
+        2.793881531724337e-12,
+        2.793881531724341e-12,
+        3.4732283213530394e-12,
+        1.4609974737907393e-11,
+        1.460997936018355e-11,
+        1.8024109441055032e-11,
+        0.0026987702155453967,
+        0.003519306825785971,
+        0.0148138043078161,
+        0.018837343611275027,
+        0.03697390077547459,
+        0.04680697215408177,
+        0.20295166563110403,
+        0.21752916011481527
+      ],
+      "hessian_min_eig": 2.793881531724337e-12,
+      "hessian_positive_definite": true
+    },
+    "ds_uplifted_solution": {
+      "C_up": 5.802037442402861e-13,
+      "V_up_at_min": 1.1846638518551195e-13,
+      "V_dS_min_M_P4": 1.1718307866004668e-23,
+      "max_abs_grad_y14": 2.076924883017957e-17,
+      "analytic_vs_fd_grad_err": 1.3856978052960951e-17,
+      "g_s": 0.4714045207944775,
+      "g_s_lt_1": true,
+      "u_stabilized": [
+        2.1213171312795716,
+        1.4142135623627576,
+        2.1213171312795716
+      ],
+      "u_ratio_u1_over_u2": 1.4999977285859432,
+      "u_ratio_u3_over_u2": 1.4999977285859432,
+      "tau_stabilized": [
+        2.2130574854987377,
+        2.2130574854987377,
+        2.2130574854987377
+      ],
+      "im_moduli_max_abs": 4.542838755011359e-06,
+      "V_einstein": 3.2922214691660274,
+      "v6_string": 1.0655642892905512,
+      "hessian_14x14_eigenvalues": [
+        2.62782844925873e-12,
+        2.6278284492587307e-12,
+        3.2159256757658246e-12,
+        1.207766761440253e-11,
+        1.207767207878286e-11,
+        1.47903012945754e-11,
+        0.0026597911436787914,
+        0.003468475753871758,
+        0.014599844466179507,
+        0.018565267320999848,
+        0.036439874251761394,
+        0.046130921160705246,
+        0.20002035178853908,
+        0.2143873155691346
+      ],
+      "hessian_min_eig": 2.62782844925873e-12,
+      "hessian_positive_definite": true
+    },
+    "fourway_closure_and_bounds": {
+      "kappa_DBI_aC": 5.4999999999999964,
+      "G_N_M_s_sq": 0.0006603255551369138,
+      "alpha_GUT_from_D6_closure": 0.04021808619768432,
+      "alpha_GUT_inv_closure": 24.864435246488135,
+      "fourway_lhs_16pi2_GN_Ms2": 0.10427443208209693,
+      "fourway_rhs_gs_alphaGUT_kappaDBI": 0.10427443208209694,
+      "fourway_closure_rel_err": 1.3308907591928434e-16,
+      "M_s_GeV": 3.1372966743443155e+17,
+      "M_gap_GeV": 6.274593348688631e+17,
+      "bridgeB_bounds_comparison": {
+        "A2_R8_uv_only": {
+          "bound_GeV": 7.68e+17,
+          "M_gap_ratio": 0.8170043422771655,
+          "strictly_below_bound": true
+        },
+        "A2_R12_irrs_uv": {
+          "bound_GeV": 1.02e+18,
+          "M_gap_ratio": 0.6151562106557481,
+          "strictly_below_bound": true
+        },
+        "A2_R10_irrs_uv": {
+          "bound_GeV": 1.22e+18,
+          "M_gap_ratio": 0.5143109302203795,
+          "strictly_below_bound": true
+        },
+        "A4_LP48": {
+          "bound_GeV": 1.59e+18,
+          "M_gap_ratio": 0.39462851249614034,
+          "strictly_below_bound": true
+        },
+        "A4_SOCP32": {
+          "bound_GeV": 1.8e+18,
+          "M_gap_ratio": 0.34858851937159063,
+          "strictly_below_bound": true
+        },
+        "BH_Compton": {
+          "bound_GeV": 1.99e+18,
+          "M_gap_ratio": 0.3153061984265644,
+          "strictly_below_bound": true
+        }
+      },
+      "cc_tuning_audit": {
+        "Lambda_obs_l_Pl2": 2.888e-122,
+        "Lambda_ads_abs_l_Pl2": 4.737279936599763e-15,
+        "remaining_tuning_decades_W0_or_uplift": 107.2149318600331,
+        "honest_note": "AdS depth |Lambda_AdS| l_Pl^2 = 4.737e-15 leaves 107.2 decades of cosmological-constant fine-tuning in the KKLT uplift / W0 landscape."
+      },
+      "type_iia_3cycle_d6_scaling_audit": {
+        "kappa_phys_3cycle_aC": 1.541643427965143,
+        "alpha_GUT_3cycle_D6": 0.14811191014287126,
+        "alpha_GUT_inv_3cycle_D6": 6.751651498082653,
+        "closure_rhs_with_sqrt_v6": 0.10427443208209691,
+        "closure_3cycle_rel_err": 1.3308907591928434e-16,
+        "honest_note": "Wave 10 closure 16*pi^2*G_N*M_s^2 = g_s*alpha_GUT*kappa_DBI uses D9/IIB-like 1/v_6 gauge scaling (2*v_6*alpha_GUT*|Z|_chi = g_s), whereas literal covering-torus IIA D6 3-cycle dimensional reduction scales as alpha_GUT = g_s/(2*sqrt(v_6)*kappa_phys), retaining 1/sqrt(v_6) in G_N*M_s^2 and yielding larger alpha_GUT unless v_6 is stabilized at larger volume (~15). Equating IIA chi_i with IIB GVW U_i while stabilizing 4-cycles T_i also assumes mirror/T-dual moduli mapping rather than raw IIA geometric fluxes."
+      }
+    }
+  },
+  "exotic_lifting_and_nonperturbative_caveat": {
+    "visible_filler_exotics_present_in_module1a": true,
+    "filler_flavor_counts_Nf": [
+      5,
+      3,
+      4
+    ],
+    "a_pi_usp2_condition": "Using a_i = pi assumes all visible-filler chiral exotics are lifted above Lambda_USp so USp(2)^3 confines as N_f=0 SYM.",
+    "a_2pi_e2_instanton_bypass": "Euclidean D2 instantons (a_i = 2*pi, w_tw = -3e-5) stabilize all 14 moduli independently of hidden USp(2) N_f, giving g_s=0.4714, tau=2.213, v6=1.066, alpha_GUT=0.0402.",
+    "kahler_convention_note": "K = -ln(S+Sbar) - sum ln(U_i+U_i bar) - sum ln(T_i+T_i bar) = -2 ln V_E - ln(S+Sbar) - sum ln(U_i+U_i bar) - 3 ln 2, matching e^K = 1/(128 s prod(u_i) prod(tau_i))."
+  },
   "negative_control_noscale_runaway": {
     "label": "NegControl_NoScale_A_alpha_Zero",
     "w_tw": -0.025,

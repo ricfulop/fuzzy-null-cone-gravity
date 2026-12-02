@@ -192,7 +192,7 @@ def make_fig2(mod2a: dict, mod2b: dict, out_dir: Path) -> None:
     fig.subplots_adjust(wspace=0.30)
 
     # Panel A: Lorentzian Krein Ghost Audit
-    labels = [f"S4 n={r['n']}\n(N={r['N']})" for r in krein_rows] + ["4D Spin-2\n(10 -> TT)", "4D Spin-1\n(null/mass.)"]
+    labels = [f"S4 n={r['n']}\n(N={r['N']})" for r in krein_rows] + ["4D Spin-2\n(10 -> TT)", "4D Spin-1\n(null vs k^2=+1)"]
     raw_ghosts = [r["unconstrained_negative_control"]["n_neg_ghosts"] for r in krein_rows] + [
         semi["unconstrained_spin2_10comp"]["n_neg_ghosts"],
         1,

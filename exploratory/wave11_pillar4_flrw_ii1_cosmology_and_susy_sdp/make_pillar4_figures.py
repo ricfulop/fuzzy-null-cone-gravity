@@ -468,7 +468,7 @@ def make_figure3_susy_sdp(m4b: Dict[str, Any]) -> Dict[str, Any]:
         ax1.plot([i - 0.14], [b["t2_min"]], marker="v", ms=5.5, color=OKABE_ITO["grey"], zorder=4)
         # Wave 11 Mixed-Trace SDP interval
         col_w = OKABE_ITO["blue"] if p["D"] == 4 else OKABE_ITO["bluish_green"]
-        lbl_w = "Wave 11 Mixed-Trace SDP (exact D=4 detM>=0)" if p["D"] == 4 and p["m2"] == 0.0 else (
+        lbl_w = "Wave 11 Mixed-Trace SDP (D=4 detM>=0; tr_mk2<=0 closure)" if p["D"] == 4 and p["m2"] == 0.0 else (
             "Wave 11 Mixed-Trace SDP (D=6,10 phase-quenched)" if p["D"] == 6 and p["m2"] == 0.0 else None
         )
         ax1.plot([i + 0.12, i + 0.12], [w["t2_min"], w["t2_max"]], color=col_w, lw=3.6, label=lbl_w, zorder=5)
@@ -528,7 +528,7 @@ def make_figure3_susy_sdp(m4b: Dict[str, Any]) -> Dict[str, Any]:
         w = p["wave11_split_mixed_trace"]
         col_s = OKABE_ITO["blue"] if p["D"] == 4 else (OKABE_ITO["bluish_green"] if p["D"] == 6 else OKABE_ITO["orange"])
         lbl_s = (
-            "Wave 11 Split SDP L=8 [min, max] (D=4 exact)"
+            "Wave 11 Split SDP L=8 (D=4 detM>=0; split tr_mk2<=0)"
             if p["D"] == 4 and p["m2"] == 0.0
             else (
                 "Wave 11 Split SDP L=8 (D=6 phase-quenched)"

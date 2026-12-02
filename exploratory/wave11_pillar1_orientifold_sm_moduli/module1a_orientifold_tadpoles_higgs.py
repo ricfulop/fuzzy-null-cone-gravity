@@ -366,6 +366,57 @@ def audit_orientifold_vacuum(
         higgs_info = count_higgs_sector(cb, cc, tilt_flags, c_is_usp=c_is_usp)
 
         sm_anom = bd.construct_6d_chiral_branes_and_sm_embedding()["standard_model_anomaly_check"]
+
+        # Exact visible-filler chiral intersections I(vis, O6_filler) across any non-Pati-Salam filler stacks
+        fillers = [st for st in stacks if st.name not in {"a_C", "b_L", "c_R"}]
+        per_filler: List[Dict[str, Any]] = []
+        extra_su4_funds = 0
+        extra_su2L_doub = 0
+        extra_su2R_doub = 0
+        sum_i_af = 0
+        for sf in fillers:
+            i_af = intersection_6d(intersection_vector_nl(ca, sf.nl_cycle, tilt_flags))
+            i_bf = intersection_6d(intersection_vector_nl(cb, sf.nl_cycle, tilt_flags))
+            i_cf = intersection_6d(intersection_vector_nl(cc, sf.nl_cycle, tilt_flags))
+            # Each O6 filler stack is its own Omega*R image (USp(2*rank_m))
+            n_fund_total = 2 * (abs(i_af) * sa.rank_m + abs(i_bf) * sb.rank_m + abs(i_cf) * sc.rank_m)
+            # In canonical USp(2) doublet counting per pair: half the fundamentals
+            n_fund_on_filler = abs(i_af) * sa.rank_m + abs(i_bf) * sb.rank_m + abs(i_cf) * sc.rank_m
+            nf_pairs = n_fund_on_filler // (2 * sf.rank_m)
+            extra_su4_funds += 2 * sf.rank_m * abs(i_af)
+            extra_su2L_doub += 2 * sf.rank_m * abs(i_bf)
+            extra_su2R_doub += 2 * sf.rank_m * abs(i_cf)
+            sum_i_af += sf.rank_m * i_af
+            per_filler.append(
+                {
+                    "filler_name": sf.name,
+                    "gauge_group": sf.gauge_group,
+                    "rank_M": sf.rank_m,
+                    "I_aC_filler": i_af,
+                    "I_bL_filler": i_bf,
+                    "I_cR_filler": i_cf,
+                    "fundamental_reps_on_filler": n_fund_on_filler,
+                    "n_f_flavor_pairs": nf_pairs,
+                    "total_fund_with_image_double": n_fund_total,
+                    "pure_sym_nf0": bool(n_fund_on_filler == 0),
+                }
+            )
+
+        vis_filler_exotics = {
+            "per_filler": per_filler,
+            "extra_SU4_C_fundamentals_4_or_4bar": extra_su4_funds,
+            "extra_SU2_L_doublets": extra_su2L_doub,
+            "extra_SU2_R_doublets": extra_su2R_doub,
+            "su4_cubic_anomaly_from_fillers_net": 2 * sum_i_af,
+            "all_fillers_pure_sym_nf0": bool(all(r["pure_sym_nf0"] for r in per_filler)),
+            "honest_caveat": (
+                "Massless intersecting-brane spectrum includes visible-filler exotics "
+                f"(extra SU(2)_L doublets={extra_su2L_doub}, extra SU(2)_R doublets={extra_su2R_doub}, "
+                f"extra SU(4)_C 4/4bar states={extra_su4_funds}); USp(2)^3 pure N_f=0 SYM condensation "
+                "or clean PS/SM RG requires lifting these exotics (or using E2 instantons for T_i)."
+            ),
+        }
+
         ps_audit = {
             "n_gen_left_4_2L": n_gen_left,
             "n_gen_right_4bar_2R": n_gen_right,
@@ -382,6 +433,7 @@ def audit_orientifold_vacuum(
             "I_cc_prime": i_cc_p,
             "SU4_C_cubic_anomaly": su4_cubic_anomaly,
             "sm_4_anomaly_checks": sm_anom,
+            "visible_filler_exotics": vis_filler_exotics,
             "higgs_sector": higgs_info,
         }
 

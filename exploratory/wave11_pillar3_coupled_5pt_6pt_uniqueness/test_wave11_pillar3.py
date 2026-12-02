@@ -125,6 +125,9 @@ def test_prong2_gate0_negative_control_and_coupled_tightening(p2_res: dict) -> N
     assert c4["TierB_VSmod_eps1e-02"]["box_volume"] == pytest.approx(784.6761, rel=1e-4)
     assert c4["TierC_Full_eps1e-02"]["box_volume"] == pytest.approx(1023.29, rel=1e-3)
     assert c4["TierC_plus_Apoly_eps1e-02"]["max_l2_radius_32dirs"] < 1e-7
+    for tier_key, tier_val in c4.items():
+        for ax_name, rng_pair in tier_val["coordinate_ranges"].items():
+            assert rng_pair[0] <= rng_pair[1], f"Inverted range {tier_key}.{ax_name}: {rng_pair}"
 
     # 7-gate scorecard: exact 3 string completions vs 15 killed
     sc = p2_res["unified_7gate_scorecard"]

@@ -1443,7 +1443,11 @@ def run_prong2() -> Dict[str, Any]:
                 xh, _ = solve_coupled_sdp(blocks_c, blocks_bg, d_hi, Bm, eps5, free_c_idx=(0, 1, 2, 3), use_A_poly=useA)
                 xl, _ = solve_coupled_sdp(blocks_c, blocks_bg, d_lo, Bm, eps5, free_c_idx=(0, 1, 2, 3), use_A_poly=useA)
                 assert xh is not None and xl is not None
-                cr[nm] = [float(xl[idx_c]), float(xh[idx_c])]
+                lo_v = float(xl[idx_c])
+                hi_v = float(xh[idx_c])
+                if lo_v > hi_v:
+                    lo_v, hi_v = hi_v, lo_v
+                cr[nm] = [lo_v, hi_v]
                 extreme_pts.append([float(v) for v in xl[:4]])
                 extreme_pts.append([float(v) for v in xh[:4]])
                 if eps5 <= 1e-4:

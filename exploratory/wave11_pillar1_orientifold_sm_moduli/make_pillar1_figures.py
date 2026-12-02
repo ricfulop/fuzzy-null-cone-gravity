@@ -77,12 +77,16 @@ def make_fig1(m1a: Dict[str, Any]) -> None:
     ax1.axhline(0.0, color="#222222", lw=1.0, zorder=1)
     ax1.bar(x - w, w10_res, width=w, color="#C0392B", label="Wave 10 Unoriented (fails RR; NH=25)", zorder=3)
     ax1.bar(x, n2_res, width=w, color="#D68910", edgecolor="#7D6608", hatch="//", label="Neg Control 2 (RR=0, fails K-theory)", zorder=3)
-    ax1.bar(x + w, win_res, width=w, color="#1F618D", label="Wave 11 Winner k=(0,0,1) (RR=0, K=0, SUSY=0)", zorder=4)
+    ax1.bar(x + w, win_res, width=w, color="#148F77", edgecolor="#0E6251", label="Wave 11 Winner k=(0,0,1) (RR=0, K=0, SUSY=0)", zorder=4)
 
     for xi, val in zip(x - w, w10_res):
         va = "bottom" if val >= 0 else "top"
         dy = 0.4 if val >= 0 else -0.4
         ax1.text(xi, val + dy, f"{val:+d}", ha="center", va=va, fontsize=8.5, fontweight="bold", color="#922B21")
+    for xi, val in zip(x, n2_res):
+        if val == 0:
+            ax1.scatter([xi], [0.0], marker="D", color="#D68910", edgecolor="#7D6608", s=28, zorder=5)
+            ax1.text(xi, -0.55, "0", ha="center", va="top", fontsize=7.8, fontweight="bold", color="#9C640C")
     for xi, val in zip(x + w, win_res):
         ax1.scatter([xi], [0.0], color="#148F77", s=42, zorder=5)
         ax1.text(xi, 0.55, "0", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#117864")
@@ -232,6 +236,7 @@ def make_fig2(m1b_data: Dict[str, Any]) -> None:
             dtype=np.float64,
         )
 
+    w_tw_run = float(m1b_data["negative_control_noscale_runaway"]["w_tw"])
     for idx_t, tv in enumerate(tau_scan):
         y14_np = _solve_su_for_tau(float(tv), w_tw)
         y14_run = np.array(
@@ -255,13 +260,13 @@ def make_fig2(m1b_data: Dict[str, Any]) -> None:
         )
         v_ads_curve[idx_t] = m1b.evaluate_full_kklt_state(y14_np, f_vec, h_vec, w_tw, a_np, A_np, 0.0)["V_tot"]
         v_ds_curve[idx_t] = m1b.evaluate_full_kklt_state(y14_np, f_vec, h_vec, w_tw, a_np, A_np, c_up)["V_tot"]
-        v_runaway_curve[idx_t] = m1b.evaluate_full_kklt_state(y14_run, f_vec, h_vec, w_tw, a_zero, a_zero, 0.0)["V_tot"]
+        v_runaway_curve[idx_t] = m1b.evaluate_full_kklt_state(y14_run, f_vec, h_vec, w_tw_run, a_zero, a_zero, 0.0)["V_tot"]
 
     scale = 1e8
     ax1.axhline(0.0, color="#444444", lw=0.9, ls="--")
     ax1.plot(tau_scan, scale * v_ads_curve, color="#2471A3", lw=1.8, label="AdS (before anti-D3 uplift)")
     ax1.plot(tau_scan, scale * v_ds_curve, color="#148F77", lw=2.2, label="Uplifted dS well (C_up > 0)")
-    ax1.plot(tau_scan, scale * v_runaway_curve, color="#C0392B", lw=1.8, ls=":", label="Neg Control A=0 (pinned SU; 1/tau^3)")
+    ax1.plot(tau_scan, scale * v_runaway_curve, color="#C0392B", lw=1.8, ls=":", label=f"Neg Control A=0 (w_tw={w_tw_run:g}; 1/tau^3)")
     ax1.scatter([ds["tau_stabilized"][0]], [scale * ds["V_dS_min_M_P4"]], color="#117864", s=55, zorder=5)
     ax1.scatter([p["ads_solution"]["tau_ads"][0]], [scale * p["ads_solution"]["V_ads_M_P4"]], color="#2471A3", s=45, zorder=5)
     ax1.annotate(
@@ -399,7 +404,7 @@ def make_fig3(m1b_data: Dict[str, Any], m1c: Dict[str, Any]) -> None:
     )
 
     metrics = [
-        "RR Tadpole L1 Defect\n(26 -> 0)",
+        "RR Tadpole L1 Defect\n(32 -> 0)",
         "K-Theory Probe Defects\n(unverified -> 0)",
         "Higgs Doublets N_H\n(25 VL pairs -> 7 chiral)",
         "Unstabilized Moduli Sectors\n(3 -> 0; 14/14 eigs>0)",
@@ -412,8 +417,12 @@ def make_fig3(m1b_data: Dict[str, Any], m1c: Dict[str, Any]) -> None:
     h = 0.34
 
     ax2.barh(y2 - h / 2, w10_norm, height=h, color="#C0392B", alpha=0.85, label="Wave 10 Pillar 2 Baseline (normalized to 1)")
-    cols_w11 = ["#148F77", "#148F77", "#2E86C1", "#148F77", "#148F77", "#D68910"]
-    ax2.barh(y2 + h / 2, w11_norm, height=h, color=cols_w11, edgecolor="#1B2631", linewidth=0.5, label="Wave 11 Pillar 1 State (amber = honest caveat)")
+    cols_w11 = ["#148F77", "#148F77", "#148F77", "#148F77", "#148F77", "#D68910"]
+    ax2.barh(y2 + h / 2, w11_norm, height=h, color=cols_w11, edgecolor="#1B2631", linewidth=0.5, label="Wave 11 Pillar 1 (teal = cured/reduced; amber = caveat)")
+
+    for yi, x_v in zip(y2, w11_norm):
+        if x_v == 0.0:
+            ax2.scatter([0.0], [yi + h / 2], marker="D", s=34, color="#148F77", edgecolor="#0E6251", zorder=5)
 
     labels_right = [
         "0 / 0 / 0 / 0 (CURES W10)",

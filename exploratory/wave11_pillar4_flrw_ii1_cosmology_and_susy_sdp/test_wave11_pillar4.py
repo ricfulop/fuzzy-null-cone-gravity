@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import subprocess
 from pathlib import Path
 from typing import Any, Dict
@@ -132,11 +133,20 @@ def test_module4b_reality_isotropic_and_split_sdp(m4b: Dict[str, Any]) -> None:
     assert ra["D4_N6"]["tr_mk2_max_real"] < 0.0
     assert ra["D6_N4"]["exact_real_detM_nonneg"] is False
     assert ra["D6_N4"]["sdp_score_gram_status"] == "phase_quenched_positive_measure_relaxation"
+    assert ra["D4_N4"]["sdp_score_gram_status"] == "exact_D4_detM_nonneg_with_planar_tr_mk2_closure"
+    assert ra["D4_N2_400draw_iso_split_audit"]["max_abs_E_plus_I"] < 1e-8
+    assert ra["D4_N3_400draw_iso_split_audit"]["split_2plus2_tr_mk2_E_pos_count"] > 0
 
     iso = m4b["isotropic_soD_planar_sdp"]
     assert len(iso["points"]) == 18
     for p in iso["points"]:
         assert p["wave11_mixed_trace_sdp"]["statuses"] == ["Solved", "Solved"]
+        expected_rigor = (
+            "exact_D4_detM_nonneg_assuming_planar_tr_mk2_le_0"
+            if p["D"] == 4
+            else "phase_quenched_positive_measure_relaxation"
+        )
+        assert p["measure_rigor"] == expected_rigor
         assert p["t2_min_tightening_factor"] > 2000.0
         hmc = p["bridge_d_N8_hmc"]
         if hmc is not None:
@@ -157,6 +167,12 @@ def test_module4b_reality_isotropic_and_split_sdp(m4b: Dict[str, Any]) -> None:
     for p in sp["points"]:
         b = p["baseline_dilation_only"]
         w = p["wave11_split_mixed_trace"]
+        expected_sp_rigor = (
+            "exact_D4_detM_nonneg_assuming_split_planar_tr_mk2_le_0"
+            if p["D"] == 4
+            else "phase_quenched_positive_measure_relaxation"
+        )
+        assert p["split_measure_rigor"] == expected_sp_rigor
         assert b["statuses"] == ["Solved", "DualInfeasible"]
         assert b["t2_E_over_t2_I_max"] is None
         assert w["statuses"] == ["Solved", "Solved"]
@@ -208,6 +224,12 @@ def test_figures_arial_and_hygiene_zero_banned_tokens() -> None:
     rep_txt = report_path.read_text(encoding="utf-8")
     for forbidden in ("file://", "http://", "https://", "worktrees/", "/Users/"):
         assert forbidden not in rep_txt, f"Forbidden non-relative link substring '{forbidden}' found in report.md"
+    links = re.findall(r"\[[^\]]+\]\(([^)]+)\)", rep_txt)
+    assert len(links) > 0
+    for target in links:
+        rel_path = target.split("#")[0]
+        assert not rel_path.startswith("/"), f"Non-relative link in report.md: {target}"
+        assert (PILLAR4_W11_DIR / rel_path).exists(), f"Broken relative link in report.md: {target}"
     assert "## Attention" in rep_txt
 
     assert DECISIONS_TSV.exists()

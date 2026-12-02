@@ -1,11 +1,11 @@
 {
   "module": "module4b_susy_mixed_trace_planar_sdp",
-  "runtime_sec": 393.017925708089,
+  "runtime_sec": 367.43221229105256,
   "gate0_d4_n2_quadrature": {
     "point_05_05": {
       "m2": 0.5,
       "mf": 0.5,
-      "runtime_sec": 134.56165649998002,
+      "runtime_sec": 101.80789016699418,
       "observables": {
         "t2": 0.625579572435376,
         "S_ym_N2": 0.7150007189530249,
@@ -45,7 +45,7 @@
     "point_025_00": {
       "m2": 0.25,
       "mf": 0.0,
-      "runtime_sec": 136.31454837485217,
+      "runtime_sec": 151.72661833302118,
       "observables": {
         "t2": 0.49552740235316506,
         "S_ym_N2": 1.0011181494117123,
@@ -475,7 +475,7 @@
         "tr_mk2_max_real": -0.45970037951901155,
         "tr_mk2_max_imag": 3.622915301093599e-10,
         "exact_real_detM_nonneg": true,
-        "sdp_score_gram_status": "exact_D4_detM_nonneg"
+        "sdp_score_gram_status": "exact_D4_detM_nonneg_with_planar_tr_mk2_closure"
       },
       "D4_N6": {
         "D": 4,
@@ -486,7 +486,7 @@
         "tr_mk2_max_real": -6.783510835761793,
         "tr_mk2_max_imag": 6.167262256440154e-10,
         "exact_real_detM_nonneg": true,
-        "sdp_score_gram_status": "exact_D4_detM_nonneg"
+        "sdp_score_gram_status": "exact_D4_detM_nonneg_with_planar_tr_mk2_closure"
       },
       "D6_N4": {
         "D": 6,
@@ -498,6 +498,39 @@
         "tr_mk2_max_imag": 75.61099685710772,
         "exact_real_detM_nonneg": false,
         "sdp_score_gram_status": "phase_quenched_positive_measure_relaxation"
+      },
+      "D4_N2_400draw_iso_split_audit": {
+        "D": 4,
+        "N": 2,
+        "n_samples": 400,
+        "isotropic_tr_mk2_pos_count": 50,
+        "isotropic_tr_mk2_max_real": 4.838511813431978e-10,
+        "split_2plus2_tr_mk2_E_pos_count": 258,
+        "split_2plus2_tr_mk2_E_max_real": 587.7642173199322,
+        "max_abs_E_plus_I": 5.384208634495735e-10,
+        "closure_assumption": "Planar Score-Gram assumes <tr_mk2> <= 0 (isotropic) and <tr_mk2_E>, <tr_mk2_I> <= 0 (split) in the N -> inf planar limit; pointwise finite-N draws can be positive."
+      },
+      "D4_N3_400draw_iso_split_audit": {
+        "D": 4,
+        "N": 3,
+        "n_samples": 400,
+        "isotropic_tr_mk2_pos_count": 2,
+        "isotropic_tr_mk2_max_real": 5.562741012756305,
+        "split_2plus2_tr_mk2_E_pos_count": 195,
+        "split_2plus2_tr_mk2_E_max_real": 195.57639347449984,
+        "max_abs_E_plus_I": 30563.787883451037,
+        "closure_assumption": "Planar Score-Gram assumes <tr_mk2> <= 0 (isotropic) and <tr_mk2_E>, <tr_mk2_I> <= 0 (split) in the N -> inf planar limit; pointwise finite-N draws can be positive."
+      },
+      "D4_N4_400draw_iso_split_audit": {
+        "D": 4,
+        "N": 4,
+        "n_samples": 400,
+        "isotropic_tr_mk2_pos_count": 0,
+        "isotropic_tr_mk2_max_real": -0.4186542555940491,
+        "split_2plus2_tr_mk2_E_pos_count": 149,
+        "split_2plus2_tr_mk2_E_max_real": 107.09940398640386,
+        "max_abs_E_plus_I": 197563.9604547879,
+        "closure_assumption": "Planar Score-Gram assumes <tr_mk2> <= 0 (isotropic) and <tr_mk2_E>, <tr_mk2_I> <= 0 (split) in the N -> inf planar limit; pointwise finite-N draws can be positive."
       }
     }
   },
@@ -507,7 +540,7 @@
         "D": 4,
         "L_max": 6,
         "m2": 0.0,
-        "measure_rigor": "exact_detM_nonneg",
+        "measure_rigor": "exact_D4_detM_nonneg_assuming_planar_tr_mk2_le_0",
         "baseline_dilation_only": {
           "t2_min": 1.4295560726222962e-07,
           "t2_max": 1318.2013945381177,
@@ -545,7 +578,7 @@
         "D": 4,
         "L_max": 6,
         "m2": 0.25,
-        "measure_rigor": "exact_detM_nonneg",
+        "measure_rigor": "exact_D4_detM_nonneg_assuming_planar_tr_mk2_le_0",
         "baseline_dilation_only": {
           "t2_min": 1.877821149904893e-07,
           "t2_max": 5.999999996486449,
@@ -583,7 +616,7 @@
         "D": 4,
         "L_max": 6,
         "m2": 1.0,
-        "measure_rigor": "exact_detM_nonneg",
+        "measure_rigor": "exact_D4_detM_nonneg_assuming_planar_tr_mk2_le_0",
         "baseline_dilation_only": {
           "t2_min": 1.1863544182367268e-07,
           "t2_max": 1.4999999990951964,
@@ -616,7 +649,7 @@
         "D": 4,
         "L_max": 8,
         "m2": 0.0,
-        "measure_rigor": "exact_detM_nonneg",
+        "measure_rigor": "exact_D4_detM_nonneg_assuming_planar_tr_mk2_le_0",
         "baseline_dilation_only": {
           "t2_min": 0.00016149848007618463,
           "t2_max": 85.53455631827882,
@@ -654,7 +687,7 @@
         "D": 4,
         "L_max": 8,
         "m2": 0.25,
-        "measure_rigor": "exact_detM_nonneg",
+        "measure_rigor": "exact_D4_detM_nonneg_assuming_planar_tr_mk2_le_0",
         "baseline_dilation_only": {
           "t2_min": 0.00016482592615028554,
           "t2_max": 5.999999921997384,
@@ -692,7 +725,7 @@
         "D": 4,
         "L_max": 8,
         "m2": 1.0,
-        "measure_rigor": "exact_detM_nonneg",
+        "measure_rigor": "exact_D4_detM_nonneg_assuming_planar_tr_mk2_le_0",
         "baseline_dilation_only": {
           "t2_min": 0.00016337326821514624,
           "t2_max": 1.4999999041228682,
@@ -1179,6 +1212,7 @@
         "split_label": "SO(2)xSO(2)",
         "L_max": 6,
         "m2": 0.0,
+        "split_measure_rigor": "exact_D4_detM_nonneg_assuming_split_planar_tr_mk2_le_0",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 5.6817363903803175e-09,
           "t2_E_over_t2_I_max": null,
@@ -1208,6 +1242,7 @@
         "split_label": "SO(2)xSO(2)",
         "L_max": 6,
         "m2": 0.25,
+        "split_measure_rigor": "exact_D4_detM_nonneg_assuming_split_planar_tr_mk2_le_0",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 5.659923227879039e-09,
           "t2_E_over_t2_I_max": null,
@@ -1237,6 +1272,7 @@
         "split_label": "SO(2)xSO(2)",
         "L_max": 6,
         "m2": 1.0,
+        "split_measure_rigor": "exact_D4_detM_nonneg_assuming_split_planar_tr_mk2_le_0",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 3.3986662057715004e-09,
           "t2_E_over_t2_I_max": null,
@@ -1266,6 +1302,7 @@
         "split_label": "SO(2)xSO(2)",
         "L_max": 8,
         "m2": 0.0,
+        "split_measure_rigor": "exact_D4_detM_nonneg_assuming_split_planar_tr_mk2_le_0",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 2.282319946234402e-09,
           "t2_E_over_t2_I_max": null,
@@ -1295,6 +1332,7 @@
         "split_label": "SO(2)xSO(2)",
         "L_max": 8,
         "m2": 0.25,
+        "split_measure_rigor": "exact_D4_detM_nonneg_assuming_split_planar_tr_mk2_le_0",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 2.4377846389164007e-09,
           "t2_E_over_t2_I_max": null,
@@ -1324,6 +1362,7 @@
         "split_label": "SO(2)xSO(2)",
         "L_max": 8,
         "m2": 1.0,
+        "split_measure_rigor": "exact_D4_detM_nonneg_assuming_split_planar_tr_mk2_le_0",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 1.3075786818738313e-09,
           "t2_E_over_t2_I_max": null,
@@ -1353,6 +1392,7 @@
         "split_label": "SO(3)xSO(3)",
         "L_max": 6,
         "m2": 0.0,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 6.890261806492929e-10,
           "t2_E_over_t2_I_max": null,
@@ -1382,6 +1422,7 @@
         "split_label": "SO(3)xSO(3)",
         "L_max": 6,
         "m2": 0.25,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 5.553522084003929e-10,
           "t2_E_over_t2_I_max": null,
@@ -1411,6 +1452,7 @@
         "split_label": "SO(3)xSO(3)",
         "L_max": 6,
         "m2": 1.0,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 2.4625871822777197e-09,
           "t2_E_over_t2_I_max": null,
@@ -1440,6 +1482,7 @@
         "split_label": "SO(3)xSO(3)",
         "L_max": 8,
         "m2": 0.0,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 2.0678141092460084e-09,
           "t2_E_over_t2_I_max": null,
@@ -1469,6 +1512,7 @@
         "split_label": "SO(3)xSO(3)",
         "L_max": 8,
         "m2": 0.25,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 1.8441267934705007e-09,
           "t2_E_over_t2_I_max": null,
@@ -1498,6 +1542,7 @@
         "split_label": "SO(3)xSO(3)",
         "L_max": 8,
         "m2": 1.0,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 1.3638398153079432e-09,
           "t2_E_over_t2_I_max": null,
@@ -1527,6 +1572,7 @@
         "split_label": "SO(3)xSO(7)",
         "L_max": 6,
         "m2": 0.0,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 3.590673618514271e-09,
           "t2_E_over_t2_I_max": null,
@@ -1556,6 +1602,7 @@
         "split_label": "SO(3)xSO(7)",
         "L_max": 6,
         "m2": 0.25,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 3.743910024210301e-09,
           "t2_E_over_t2_I_max": null,
@@ -1585,6 +1632,7 @@
         "split_label": "SO(3)xSO(7)",
         "L_max": 6,
         "m2": 1.0,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 3.339271913781059e-09,
           "t2_E_over_t2_I_max": null,
@@ -1614,6 +1662,7 @@
         "split_label": "SO(3)xSO(7)",
         "L_max": 8,
         "m2": 0.0,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 8.31819304501315e-10,
           "t2_E_over_t2_I_max": null,
@@ -1643,6 +1692,7 @@
         "split_label": "SO(3)xSO(7)",
         "L_max": 8,
         "m2": 0.25,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 1.0941383638709594e-09,
           "t2_E_over_t2_I_max": null,
@@ -1672,6 +1722,7 @@
         "split_label": "SO(3)xSO(7)",
         "L_max": 8,
         "m2": 1.0,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 4.960913449301064e-10,
           "t2_E_over_t2_I_max": null,
@@ -1701,6 +1752,7 @@
         "split_label": "SO(4)xSO(6)",
         "L_max": 6,
         "m2": 0.0,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 1.2040936651603825e-09,
           "t2_E_over_t2_I_max": null,
@@ -1730,6 +1782,7 @@
         "split_label": "SO(4)xSO(6)",
         "L_max": 6,
         "m2": 0.25,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 1.0955708642857087e-09,
           "t2_E_over_t2_I_max": null,
@@ -1759,6 +1812,7 @@
         "split_label": "SO(4)xSO(6)",
         "L_max": 6,
         "m2": 1.0,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 3.253133829702136e-09,
           "t2_E_over_t2_I_max": null,
@@ -1788,6 +1842,7 @@
         "split_label": "SO(4)xSO(6)",
         "L_max": 8,
         "m2": 0.0,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 1.6434250573024541e-09,
           "t2_E_over_t2_I_max": null,
@@ -1817,6 +1872,7 @@
         "split_label": "SO(4)xSO(6)",
         "L_max": 8,
         "m2": 0.25,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 1.6957191884348921e-09,
           "t2_E_over_t2_I_max": null,
@@ -1846,6 +1902,7 @@
         "split_label": "SO(4)xSO(6)",
         "L_max": 8,
         "m2": 1.0,
+        "split_measure_rigor": "phase_quenched_positive_measure_relaxation",
         "baseline_dilation_only": {
           "t2_E_over_t2_I_min": 1.5379130813975857e-09,
           "t2_E_over_t2_I_max": null,
