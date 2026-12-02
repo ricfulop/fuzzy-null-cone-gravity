@@ -425,6 +425,73 @@ theorem su3_cayley_hamilton_trace_identity
     simp only [h22r, h22i]
     grind
 
+-- ============================================================================
+-- Theorem 6 (Stage 2): Scar Cutoff Spacing Stability & Myers Barrier Threshold
+-- ============================================================================
+
+private theorem int_pow4_mono {a b : Int} (ha : 0 ≤ a) (hab : a ≤ b) :
+    a * a * a * a ≤ b * b * b * b := by
+  have hb : 0 ≤ b := Int.le_trans ha hab
+  have ha2 : 0 ≤ a * a := Int.mul_nonneg ha ha
+  have h2 : a * a ≤ b * b := by
+    have h1 : a * a ≤ a * b := Int.mul_le_mul_of_nonneg_left hab ha
+    have h2' : a * b ≤ b * b := Int.mul_le_mul_of_nonneg_right hab hb
+    exact Int.le_trans h1 h2'
+  have hb2 : 0 ≤ b * b := Int.mul_nonneg hb hb
+  have h4 : (a * a) * (a * a) ≤ (b * b) * (b * b) := by
+    have p1 : (a * a) * (a * a) ≤ (a * a) * (b * b) := Int.mul_le_mul_of_nonneg_left h2 ha2
+    have p2 : (a * a) * (b * b) ≤ (b * b) * (b * b) := Int.mul_le_mul_of_nonneg_right h2 hb2
+    exact Int.le_trans p1 p2
+  have hl : (a * a) * (a * a) = a * a * a * a := by grind
+  have hr : (b * b) * (b * b) = b * b * b * b := by grind
+  rw [← hl, ← hr]
+  exact h4
+
+/-- Stage 2 theorem unifying:
+    (1) Scar breather spacing stability under Fock cutoff refinement:
+        if |E1_hi - E1_lo| <= d1 and |E0_hi - E0_lo| <= d0, then the breather spacing
+        Delta = E1 - E0 satisfies -(d0 + d1) <= (E1_hi - E0_hi) - (E1_lo - E0_lo) <= d0 + d1;
+    (2) BMN fuzzy-sphere saddle-barrier trapping monotonicity in mass mu and rank N >= 2:
+        for 0 <= mu1 <= mu2 and 2 <= N1 <= N2,
+        thresh <= mu1^4 * (N1^2 - 1)  ==>  thresh <= mu2^4 * (N1^2 - 1) <= mu2^4 * (N2^2 - 1). -/
+theorem bmn_scar_cutoff_stability_and_myers_threshold
+    (E0_lo E0_hi E1_lo E1_hi d0 d1 : Int)
+    (mu1 mu2 N1 N2 thresh : Int)
+    (hd0_lo : -d0 ≤ E0_hi - E0_lo)
+    (hd0_hi : E0_hi - E0_lo ≤ d0)
+    (hd1_lo : -d1 ≤ E1_hi - E1_lo)
+    (hd1_hi : E1_hi - E1_lo ≤ d1)
+    (hmu1 : 0 ≤ mu1)
+    (hmu_le : mu1 ≤ mu2)
+    (hN1 : 2 ≤ N1)
+    (hN_le : N1 ≤ N2)
+    (h_trap : thresh ≤ (mu1 * mu1 * mu1 * mu1) * (N1 * N1 - 1)) :
+    (-(d0 + d1) ≤ (E1_hi - E0_hi) - (E1_lo - E0_lo) ∧
+     (E1_hi - E0_hi) - (E1_lo - E0_lo) ≤ d0 + d1) ∧
+    (thresh ≤ (mu2 * mu2 * mu2 * mu2) * (N1 * N1 - 1) ∧
+     (mu2 * mu2 * mu2 * mu2) * (N1 * N1 - 1) ≤ (mu2 * mu2 * mu2 * mu2) * (N2 * N2 - 1)) := by
+  have h_sp_lo : -(d0 + d1) ≤ (E1_hi - E0_hi) - (E1_lo - E0_lo) := by omega
+  have h_sp_hi : (E1_hi - E0_hi) - (E1_lo - E0_lo) ≤ d0 + d1 := by omega
+  have hmu_pow : mu1 * mu1 * mu1 * mu1 ≤ mu2 * mu2 * mu2 * mu2 := int_pow4_mono hmu1 hmu_le
+  have hN1_nn : 0 ≤ N1 := by omega
+  have hN2_nn : 0 ≤ N2 := by omega
+  have hN1_sq_pos : 0 ≤ N1 * N1 - 1 := by
+    have hs : 2 * 2 ≤ N1 * N1 := by
+      have s1 : 2 * 2 ≤ 2 * N1 := Int.mul_le_mul_of_nonneg_left hN1 (by omega)
+      have s2 : 2 * N1 ≤ N1 * N1 := Int.mul_le_mul_of_nonneg_right hN1 hN1_nn
+      exact Int.le_trans s1 s2
+    omega
+  have hN_sq_le : N1 * N1 - 1 ≤ N2 * N2 - 1 := by
+    have s1 : N1 * N1 ≤ N1 * N2 := Int.mul_le_mul_of_nonneg_left hN_le hN1_nn
+    have s2 : N1 * N2 ≤ N2 * N2 := Int.mul_le_mul_of_nonneg_right hN_le hN2_nn
+    omega
+  have hmu2_pow_nn : 0 ≤ mu2 * mu2 * mu2 * mu2 := int_nonneg_pow4 mu2
+  have h_mon_mu : (mu1 * mu1 * mu1 * mu1) * (N1 * N1 - 1) ≤ (mu2 * mu2 * mu2 * mu2) * (N1 * N1 - 1) :=
+    Int.mul_le_mul_of_nonneg_right hmu_pow hN1_sq_pos
+  have h_mon_N : (mu2 * mu2 * mu2 * mu2) * (N1 * N1 - 1) ≤ (mu2 * mu2 * mu2 * mu2) * (N2 * N2 - 1) :=
+    Int.mul_le_mul_of_nonneg_left hN_sq_le hmu2_pow_nn
+  exact ⟨⟨h_sp_lo, h_sp_hi⟩, ⟨Int.le_trans h_trap h_mon_mu, h_mon_N⟩⟩
+
 end Wave12Pillar3
 
 #print axioms Wave12Pillar3.mss_chaos_bound_scaling_monotone
@@ -432,3 +499,4 @@ end Wave12Pillar3
 #print axioms Wave12Pillar3.gauss_law_commutator_conservation_step
 #print axioms Wave12Pillar3.eth_outlier_variance_separation
 #print axioms Wave12Pillar3.su3_cayley_hamilton_trace_identity
+#print axioms Wave12Pillar3.bmn_scar_cutoff_stability_and_myers_threshold

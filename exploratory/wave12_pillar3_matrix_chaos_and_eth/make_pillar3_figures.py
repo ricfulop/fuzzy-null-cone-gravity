@@ -316,23 +316,133 @@ def make_fig3_eth_scars_kms(m3c: Dict) -> Dict[str, str]:
     return out
 
 
+def make_fig4_scar_convergence_and_myers_cliff(m3d: Dict) -> Dict[str, str]:
+    apply_arial_pub_style()
+    fig, axes = plt.subplots(1, 3, figsize=(15.6, 4.5))
+
+    # Panel (a): Scar tower cutoff convergence across N_cut = 52..80
+    ax = axes[0]
+    sc = m3d["scar_cutoff_convergence"]
+    ncuts = [r["N_cut"] for r in sc]
+    sp01 = [r["breather_spacings"][0] / 18.0 for r in sc]
+    sp12 = [r["breather_spacings"][1] / 18.0 for r in sc]
+    revs = [r["revival_max_t_ge_2"] for r in sc]
+    iprs = [r["ipr_fuzzy"] for r in sc]
+
+    ax.axhline(1.0, color=OKABE_ITO["black"], ls="--", lw=1.2, label="Breather gap 4 mu = 18.0")
+    ax.plot(ncuts, sp01, "o-", ms=5.5, lw=1.8, color=OKABE_ITO["blue"], label="(E_v1 - E_v0) / (4 mu)")
+    ax.plot(ncuts, sp12, "s--", ms=5.2, lw=1.7, color=OKABE_ITO["sky_blue"], label="(E_v2 - E_v1) / (4 mu)")
+    ax.plot(ncuts, revs, "^-", ms=5.8, lw=1.8, color=OKABE_ITO["vermilion"], label="Revival peak F_max (t>=2)")
+    ax.plot(ncuts, iprs, "D-", ms=5.0, lw=1.6, color=OKABE_ITO["bluish_green"], label="Fuzzy IPR sum |ov|^2")
+
+    for x, y, n_out in zip(ncuts, revs, [r["n_gt3sigma_bulk_high_ov"] for r in sc]):
+        ax.annotate(f"{n_out}>3s", xy=(x, y), xytext=(x - 1.6, y + 0.032), fontsize=7.4, color=OKABE_ITO["vermilion"])
+
+    ax.set_xticks(ncuts)
+    ax.set_xlabel("Fock truncation cutoff N_cut (J=0)")
+    ax.set_ylabel("Dimensionless ratio / overlap metric")
+    ax.set_title("(a) Scar Tower Cutoff Convergence (mu=4.5)", fontweight="bold")
+    ax.set_xlim(49, 83)
+    ax.set_ylim(0.24, 1.15)
+    ax.legend(frameon=False, loc=(0.43, 0.25), fontsize=7.3)
+
+    # Panel (b): BPS (alpha=mu) vs Non-BPS (alpha=1.5*mu) phase switch-on
+    ax = axes[1]
+    bps = m3d["bps_vs_nonbps_phase_diagram"]["bps_a_eq_mu"]
+    nbps = m3d["bps_vs_nonbps_phase_diagram"]["nonbps_a_eq_1.5mu"]
+    mus_b = [r["mu"] for r in bps]
+    rev_b = [r["revival_max_t_ge_2"] for r in bps]
+    ipr_b = [r["ipr_fuzzy"] for r in bps]
+    ctrl_b = [r["control_triv_revival_max_t_ge_2"] for r in bps]
+
+    mus_n = [r["mu"] for r in nbps]
+    rev_n = [r["revival_max_t_ge_2"] for r in nbps]
+    dE0_n = [r["dE0_52_to_64"] for r in nbps]
+
+    ax.plot(mus_b, rev_b, "o-", ms=6.0, lw=1.9, color=OKABE_ITO["vermilion"], label="BPS (a=mu): F_max")
+    ax.plot(mus_b, ipr_b, "^--", ms=5.4, lw=1.6, color=OKABE_ITO["orange"], label="BPS (a=mu): Fuzzy IPR")
+    ax.plot(mus_b, ctrl_b, "x:", ms=5.5, lw=1.3, color=OKABE_ITO["grey"], label="Trivial p3=0 ctrl F_max")
+
+    # Non-BPS: plot converged (dE0 < 0.5) as filled squares, high-R2 cutoff-limited tail dashed hollow
+    conv_idx = [i for i, de in enumerate(dE0_n) if de < 0.5]
+    tail_idx = [i for i, de in enumerate(dE0_n) if de >= 0.5]
+    ax.plot(mus_n, rev_n, "-", lw=1.5, color=OKABE_ITO["blue"], alpha=0.55)
+    ax.plot([mus_n[i] for i in conv_idx], [rev_n[i] for i in conv_idx], "s", ms=5.8,
+            color=OKABE_ITO["blue"], label="Non-BPS (a=1.5mu): F_max (conv)")
+    ax.plot([mus_n[i] for i in tail_idx], [rev_n[i] for i in tail_idx], "s", ms=5.8,
+            mfc="white", mec=OKABE_ITO["blue"], mew=1.5, label="Non-BPS: N_cut=64 edge (R2_cl>70)")
+
+    ax.annotate("6 bulk scars\n(E_scar > E0)", xy=(4.5, 0.875), xytext=(3.68, 0.69),
+                fontsize=7.3, color=OKABE_ITO["vermilion"])
+    ax.annotate("Ground well\n(0 bulk scars)", xy=(1.5, 0.904), xytext=(1.42, 0.72),
+                fontsize=7.3, color=OKABE_ITO["blue"])
+
+    ax.set_xticks([1.5, 2.5, 3.5, 4.5])
+    ax.set_xlabel("Myers mass parameter mu")
+    ax.set_ylabel("Revival peak F_max / Fuzzy IPR")
+    ax.set_title("(b) BPS vs Non-BPS Scar Switch-On", fontweight="bold")
+    ax.set_xlim(1.25, 4.75)
+    ax.set_ylim(0.0, 1.34)
+    ax.legend(frameon=False, loc="upper left", ncol=2, fontsize=6.8)
+
+    # Panel (c): Collapsed Fine-Grid Myers Cliff across N=4,6,8,12 and eps=0.25..1.00
+    ax = axes[2]
+    ax.axvspan(2.59, 2.89, color=OKABE_ITO["sky_blue"], alpha=0.22, label="Collapsed cliff (x_c ~ 2.75)")
+    saddle_x = 128.0 ** 0.25
+    ax.axvline(saddle_x, color=OKABE_ITO["black"], ls="--", lw=1.2, label="Saddle bound 128^(1/4)=3.36")
+
+    curve_styles = [
+        ("N4_eps0.25", "N=4, eps=0.25", OKABE_ITO["sky_blue"], "o", ":"),
+        ("N4_eps0.50", "N=4, eps=0.50", OKABE_ITO["blue"], "o", "-"),
+        ("N4_eps1.00", "N=4, eps=1.00", OKABE_ITO["blue"], "^", "--"),
+        ("N6_eps0.25", "N=6, eps=0.25", OKABE_ITO["orange"], "s", ":"),
+        ("N6_eps0.50", "N=6, eps=0.50", OKABE_ITO["vermilion"], "s", "-"),
+        ("N6_eps1.00", "N=6, eps=1.00", OKABE_ITO["vermilion"], "D", "--"),
+        ("N8_eps0.50", "N=8, eps=0.50", OKABE_ITO["bluish_green"], "v", "-"),
+        ("N12_eps0.50", "N=12, eps=0.50", OKABE_ITO["reddish_purple"], "P", "-"),
+    ]
+    mf = m3d["myers_fine_cliff"]
+    for skey, lbl, col, mk, ls in curve_styles:
+        blk = mf[skey]
+        N = blk["N"]
+        eps = blk["eps"]
+        factor = ((N * N - 1.0) ** 0.25) / (eps ** 0.25)
+        xs = [r["mu"] * factor for r in blk["rows"]]
+        ys = [r["lambda_max"] / blk["cliff"]["lambda_pre_cliff"] for r in blk["rows"]]
+        ax.plot(xs, ys, marker=mk, ms=4.2, lw=1.4, ls=ls, color=col, label=lbl)
+
+    ax.set_xlabel("Scaled mass mu * (N^2 - 1)^(1/4) / (g^2 N eps)^(1/4)")
+    ax.set_ylabel("Normalized Lyapunov lambda_max / lambda_pre")
+    ax.set_title("(c) Fine Myers Cliff Collapse (N<=12)", fontweight="bold")
+    ax.set_xlim(1.25, 4.35)
+    ax.set_ylim(0.05, 1.56)
+    ax.legend(frameon=False, loc="upper right", fontsize=6.6, ncol=2)
+
+    fig.tight_layout(w_pad=2.0)
+    out = save_figure_triplet(fig, "fig4_scar_cutoff_convergence_and_myers_cliff", FIG_DIR)
+    plt.close(fig)
+    return out
+
+
 def generate_all_figures() -> Dict[str, Dict[str, str]]:
     m3a = load_json(PILLAR3_DIR / "module3a_results.json")
     m3b = load_json(PILLAR3_DIR / "module3b_results.json")
     m3c = load_json(PILLAR3_DIR / "module3c_results.json")
+    m3d = load_json(PILLAR3_DIR / "module3d_results.json")
 
     out1 = make_fig1_chaos_sff_otoc(m3a)
     out2 = make_fig2_benettin_lyapunov(m3b)
     out3 = make_fig3_eth_scars_kms(m3c)
+    out4 = make_fig4_scar_convergence_and_myers_cliff(m3d)
 
     append_decision(
         "figures",
-        "generated 3 publication figure triplets with Okabe-Ito colors and Arial-only fonts",
+        "generated 4 publication figure triplets (Stage 1 + Stage 2) with Okabe-Ito colors and Arial-only fonts",
         "satisfy pdffonts ArialMT/Arial-BoldMT and zero-mathtext standards",
         "exploratory/wave12_pillar3_matrix_chaos_and_eth/figures/",
-        f"fig1={out1['pdf_fonts']}; fig2={out2['pdf_fonts']}; fig3={out3['pdf_fonts']}",
+        f"fig1={out1['pdf_fonts']}; fig2={out2['pdf_fonts']}; fig3={out3['pdf_fonts']}; fig4={out4['pdf_fonts']}",
     )
-    return {"fig1": out1, "fig2": out2, "fig3": out3}
+    return {"fig1": out1, "fig2": out2, "fig3": out3, "fig4": out4}
 
 
 if __name__ == "__main__":
