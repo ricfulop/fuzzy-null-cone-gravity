@@ -308,25 +308,209 @@ def make_figure3_typeii1_jlms(m4c: Dict[str, Any]) -> Dict[str, str]:
     return save_figure_triplet(fig, "fig3_typeII1_clock_jlms_backreaction", out_dir=FIG_DIR)
 
 
+def make_figure4_spin1_and_jlms_phase(m4a: Dict[str, Any], m4d: Dict[str, Any]) -> Dict[str, str]:
+    """Figure 4 (Stage 2): Spin-1 (j=1, chi=3) QEC/RT/MMI upgrade and 2D (beta, k_cl) JLMS Goldilocks phase diagram."""
+    apply_arial_pub_style()
+    fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(13.8, 9.6))
+    fig.subplots_adjust(left=0.065, right=0.975, top=0.895, bottom=0.075, wspace=0.26, hspace=0.33)
+
+    p1 = m4d["spin1_qec_and_h2_mmi"]
+    p2 = m4d["jlms_2d_phase_diagram"]
+
+    # Panel A: Spin-1 vs Spin-1/2 1-edge eps_KL scaling in 1/(k+2)
+    fin1 = [r for r in p1["k_sweep"] if r["k_numeric"] is not None]
+    fina = [r for r in m4a["k_sweep"] if r["k_numeric"] is not None]
+    ks = [r["k_numeric"] for r in fin1]
+    inv_kp2 = np.array([1.0 / (k + 2.0) for k in ks], dtype=float)
+
+    eps_naive = [r["spin1_4valent_3d"]["naive_non_Gq_euc_1edge_max_eps_KL"] for r in fin1]
+    eps_6leg9 = [r["spin1_2d_6leg_9d"]["erasures"]["1_edge"]["max_eps_KL"] for r in fin1]
+    eps_4v3d = [r["spin1_4valent_3d"]["erasures"]["1_edge"]["max_eps_KL"] for r in fin1]
+    eps_q0w = [r["spin1_2d_6leg_9d"]["q0_wedge_erase_345"]["eps_KL"] for r in fin1]
+    eps_4v2d = [r["spin1_4valent_opt_2d"]["erasures_1edge"]["max_eps_KL"] for r in fin1]
+    eps_half4 = [r["single_4valent"]["erasures"]["1_edge"]["max_eps_KL"] for r in fina]
+
+    ax1.loglog(inv_kp2, eps_naive, "--s", color=OKABE_ITO["vermilion"], lw=1.7, ms=5.2,
+               label="Spin-1 4v naive non-G_q (neg. control)")
+    ax1.loglog(inv_kp2, eps_6leg9, "-^", color=OKABE_ITO["orange"], lw=1.8, ms=5.4,
+               label="Spin-1 2-diam 6-leg full (d_bulk=9)")
+    ax1.loglog(inv_kp2, eps_4v3d, "-o", color=OKABE_ITO["blue"], lw=2.0, ms=5.8,
+               label="Spin-1 4v full qutrit (d_bulk=3)")
+    ax1.loglog(inv_kp2, eps_q0w, "-D", color=OKABE_ITO["reddish_purple"], lw=1.7, ms=4.8,
+               label="Spin-1 2-diam q0 wedge (erase 3,4,5)")
+    ax1.loglog(inv_kp2, eps_4v2d, "-v", color=OKABE_ITO["sky_blue"], lw=1.8, ms=5.4,
+               label="Spin-1 4v opt. 2D subcode (d_bulk=2)")
+    ax1.loglog(inv_kp2, eps_half4, ":o", color=OKABE_ITO["bluish_green"], lw=1.9, ms=5.0,
+               label="Spin-1/2 4v baseline (d_bulk=2)")
+
+    ax1.set_xticks(inv_kp2)
+    ax1.set_xticklabels([f"{1.0/(k+2.0):.3f}\n(k={k})" for k in ks], fontsize=7.8)
+    ax1.minorticks_off()
+    ax1.set_xlabel("Quantum deformation scale 1 / (k + 2)")
+    ax1.set_ylabel("Worst-case erasure defect eps_KL")
+    ax1.set_title("A. Spin-1 (chi=3) vs Spin-1/2 (chi=2) QEC convergence", fontweight="bold", loc="left", pad=7)
+    ax1.set_ylim(3e-5, 2.5)
+    ax1.grid(True, which="major", ls=":", alpha=0.35)
+    ax1.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=7.5)
+
+    # Panel B: H^2 2-diamond 6-leg RT error & MMI shift across k (chi=3 vs chi=2)
+    recs1 = p1["k_sweep"]
+    xk = np.arange(len(recs1))
+    klbls = [r["k"] for r in recs1]
+
+    rt_half_rand = [r["h2_2d_6leg_comparison"]["spin_half_rand12_mean"]["mean_RT_rel_err_ln2"] for r in recs1]
+    rt_j1_rand = [r["h2_2d_6leg_comparison"]["spin1_rand12_mean"]["mean_RT_rel_err_ln3"] for r in recs1]
+    rt_half_hs = [r["h2_2d_6leg_comparison"]["spin_half_hs"]["mean_RT_rel_err_ln_chi"] for r in recs1]
+    rt_j1_opt = [r["h2_2d_6leg_comparison"]["spin1_opt"]["mean_RT_rel_err_ln_chi"] for r in recs1]
+
+    mmi_half_rand_inf = recs1[-1]["h2_2d_6leg_comparison"]["spin_half_rand12_mean"]["mean_mmi_nonpos_fraction"]
+    mmi_j1_rand_inf = recs1[-1]["h2_2d_6leg_comparison"]["spin1_rand12_mean"]["mean_mmi_nonpos_fraction"]
+    mmi_j1_rand_4 = recs1[0]["h2_2d_6leg_comparison"]["spin1_rand12_mean"]["mean_mmi_nonpos_fraction"]
+
+    ax2.plot(xk, rt_half_rand, "--s", color=OKABE_ITO["orange"], lw=1.9, ms=5.5,
+             label=f"Spin-1/2 rand12 (k=inf MMI {100*mmi_half_rand_inf:.1f}%)")
+    ax2.plot(xk, rt_j1_rand, "-o", color=OKABE_ITO["blue"], lw=2.1, ms=5.8,
+             label=f"Spin-1 rand12 (k=inf MMI {100*mmi_j1_rand_inf:.1f}%, k=4 {100*mmi_j1_rand_4:.1f}%)")
+    ax2.plot(xk, rt_half_hs, "--^", color=OKABE_ITO["sky_blue"], lw=1.8, ms=5.4,
+             label="Spin-1/2 |HS> vertex (chi=2)")
+    ax2.plot(xk, rt_j1_opt, "-D", color=OKABE_ITO["bluish_green"], lw=2.0, ms=5.5,
+             label="Spin-1 opt. vertex (chi=3)")
+
+    ax2.annotate(
+        "Generic bulk RT cut -40%\n(0.299 -> 0.180 at k->inf)",
+        xy=(6.0, rt_j1_rand[-1]),
+        xytext=(3.05, 0.242),
+        arrowprops=dict(arrowstyle="->", color=OKABE_ITO["blue"], lw=1.1),
+        fontsize=8.0,
+        color=OKABE_ITO["blue"],
+        bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=OKABE_ITO["blue"], lw=0.7, alpha=0.92),
+    )
+    ax2.annotate(
+        "k=4 finite-k G_q & truncation spike",
+        xy=(0.0, rt_j1_opt[0]),
+        xytext=(0.75, 0.145),
+        arrowprops=dict(arrowstyle="->", color=OKABE_ITO["bluish_green"], lw=1.1),
+        fontsize=7.9,
+        color=OKABE_ITO["bluish_green"],
+    )
+
+    ax2.set_xticks(xk)
+    ax2.set_xticklabels([f"k={kl}" for kl in klbls], fontsize=8.4)
+    ax2.set_xlabel("Quantum group level k")
+    ax2.set_ylabel("Mean H^2 2-diam RT error |S - S_RT| / S")
+    ax2.set_title("B. H^2 2-diam RT error & MMI shift: chi=2 vs chi=3", fontweight="bold", loc="left", pad=7)
+    ax2.set_ylim(0.025, 0.405)
+    ax2.grid(True, ls=":", alpha=0.35)
+    ax2.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=7.5)
+
+    # Panel C: 2D (beta, k_cl) Type II_1 JLMS & Goldilocks heatmap at k -> inf
+    betas = p2["betas"]
+    kcls = p2["k_clocks"]
+    inf_grid = p2["k_sections"][-1]["grid"]
+    n_b = len(betas)
+    n_c = len(kcls)
+    mat_log_dj = np.zeros((n_b, n_c), dtype=float)
+    mat_dj_pct = np.zeros((n_b, n_c), dtype=float)
+    mat_fp = np.zeros((n_b, n_c), dtype=float)
+    mat_gold = np.zeros((n_b, n_c), dtype=bool)
+    lookup = {(r["beta"], r["k_clock"]): r for r in inf_grid}
+    for ib, bv in enumerate(betas):
+        for ic, kc in enumerate(kcls):
+            row = lookup[(bv, kc)]
+            dj = max(row["delta_JLMS_vs_II1"], 1e-5)
+            mat_log_dj[ib, ic] = math.log10(dj)
+            mat_dj_pct[ib, ic] = 100.0 * row["delta_JLMS_vs_II1"]
+            mat_fp[ib, ic] = row["F_Petz_dressed"]
+            mat_gold[ib, ic] = row["goldilocks_II1_1pct_099"]
+
+    im = ax3.imshow(mat_log_dj, cmap="cividis_r", aspect="auto", origin="lower", vmin=-4.5, vmax=-0.8)
+    cbar = fig.colorbar(im, ax=ax3, pad=0.02, fraction=0.045)
+    cbar.set_label("log10(delta_JLMS)", fontsize=8.8)
+
+    from matplotlib.patches import Rectangle
+    for ib in range(n_b):
+        for ic in range(n_c):
+            is_g = mat_gold[ib, ic]
+            txt_col = "white" if mat_log_dj[ib, ic] > -2.35 else "black"
+            star = " *" if is_g else ""
+            ax3.text(
+                ic, ib, f"{mat_dj_pct[ib, ic]:.2f}%{star}\nF={mat_fp[ib, ic]:.3f}",
+                ha="center", va="center", fontsize=7.0, color=txt_col,
+                fontweight="bold" if is_g else "normal",
+            )
+            if is_g:
+                ax3.add_patch(
+                    Rectangle((ic - 0.48, ib - 0.48), 0.96, 0.96, fill=False,
+                              edgecolor=OKABE_ITO["bluish_green"], lw=2.2)
+                )
+
+    ax3.set_xticks(np.arange(n_c))
+    ax3.set_xticklabels([f"{int(kc)}" for kc in kcls], fontsize=8.4)
+    ax3.set_yticks(np.arange(n_b))
+    ax3.set_yticklabels([f"{bv:.1f}" for bv in betas], fontsize=8.4)
+    ax3.set_xlabel("Observer clock shape k_cl")
+    ax3.set_ylabel("Inverse temperature beta")
+    ax3.set_title("C. 2D (beta, k_cl) Type II_1 JLMS (* Goldilocks 12/35, k->inf)", fontweight="bold", loc="left", pad=7)
+
+    # Panel D: Universal Fisher scaling collapse in x = (beta * Delta_E)^2 / (k_cl - 1)
+    asym = [r for r in inf_grid if r["k_clock"] >= 2.0 and ((r["beta_dE"] ** 2) / (r["k_clock"] - 1.0)) <= 1.6]
+    xs = np.array([(r["beta_dE"] ** 2) / (r["k_clock"] - 1.0) for r in asym], dtype=float)
+    y_eta = np.array([1.0 - r["coherence_damping_eta"] for r in asym], dtype=float)
+    y_fp = np.array([1.0 - r["F_Petz_dressed"] for r in asym], dtype=float)
+    y_jl = np.array([r["delta_JLMS_vs_II1"] for r in asym], dtype=float)
+
+    ax4.loglog(xs, y_eta, "o", color=OKABE_ITO["sky_blue"], ms=5.8, alpha=0.85, label="Clock decoherence 1 - eta")
+    ax4.loglog(xs, y_fp, "^", color=OKABE_ITO["blue"], ms=5.5, alpha=0.90, label="Dressed Petz infidelity 1 - F_Petz")
+    ax4.loglog(xs, y_jl, "s", color=OKABE_ITO["vermilion"], ms=5.0, alpha=0.90, label="JLMS defect delta_JLMS")
+
+    x_line = np.logspace(np.log10(min(xs) * 0.8), np.log10(max(xs) * 1.1), 50)
+    ax4.loglog(x_line, 0.125 * x_line, "-", color=OKABE_ITO["blue"], lw=1.4, label="Analytic Fisher law (1/8) * x")
+    c_jl = p2["scaling_fits"]["delta_JLMS_vs_II1"]["mean_ratio_over_x2_over_kclm1"]
+    ax4.loglog(x_line, c_jl * x_line, "--", color=OKABE_ITO["vermilion"], lw=1.3, label=f"JLMS fit ({c_jl:.4f}) * x")
+
+    ax4.axvline(0.08, color=OKABE_ITO["bluish_green"], ls="-.", lw=1.4)
+    ax4.axvspan(min(xs) * 0.6, 0.08, color=OKABE_ITO["bluish_green"], alpha=0.09)
+    ax4.text(
+        0.00085, 0.075,
+        "Goldilocks window: x <= 0.08\n(k_cl >= 1 + 12.5(beta*dE)^2,\nF_Petz >= 0.99 & delta_JLMS < 1%)",
+        fontsize=7.8, color=OKABE_ITO["bluish_green"], fontweight="bold", va="top", ha="left",
+        bbox=dict(boxstyle="round,pad=0.28", fc="white", ec=OKABE_ITO["bluish_green"], lw=0.7, alpha=0.92),
+    )
+
+    ax4.set_xlabel("Scaling parameter x = (beta * Delta_E)^2 / (k_cl - 1)")
+    ax4.set_ylabel("Infidelity / relative JLMS defect")
+    ax4.set_title("D. Universal scaling collapse across (beta, k_cl)", fontweight="bold", loc="left", pad=7)
+    ax4.grid(True, which="major", ls=":", alpha=0.35)
+    ax4.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=7.5)
+
+    fig.suptitle(
+        "Stage 2 Extension: Spin-1 Higher-Bond U_q QEC / MMI Gain & 2D (beta, k_cl) Type II_1 Goldilocks Phase Diagram",
+        fontsize=12.6, fontweight="bold", y=0.965,
+    )
+    return save_figure_triplet(fig, "fig4_spin1_bond_scaling_and_jlms_phase", out_dir=FIG_DIR)
+
+
 def generate_all_figures(log_decision: bool = True) -> Dict[str, Any]:
-    """Load Modules 4a/4b/4c JSONs and generate all three Arial-only publication figure triplets."""
+    """Load Modules 4a/4b/4c/4d JSONs and generate all four Arial-only publication figure triplets."""
     m4a = load_json(PILLAR4_DIR / "module4a_results.json")
     m4b = load_json(PILLAR4_DIR / "module4b_results.json")
     m4c = load_json(PILLAR4_DIR / "module4c_results.json")
+    m4d = load_json(PILLAR4_DIR / "module4d_results.json")
 
     f1 = make_figure1_qec_petz(m4a)
     f2 = make_figure2_curvature_mmi_rt(m4b)
     f3 = make_figure3_typeii1_jlms(m4c)
+    f4 = make_figure4_spin1_and_jlms_phase(m4a, m4d)
 
     if log_decision:
         append_decision(
             phase="figures",
-            decision="Generated 3 multi-panel Arial-only publication figures (PNG/PDF/SVG) from verified JSON results",
-            why="Provide visual proof of 1/k QEC convergence, H^2 vs S^2 MMI/RT transition, and Type II_1 JLMS clock backreaction",
-            evidence="figures/fig1_uq_diamond_qec_petz_convergence.pdf, figures/fig2_curvature_h2_vs_s2_mmi_rt_phase.pdf, figures/fig3_typeII1_clock_jlms_backreaction.pdf",
-            result=f"VERIFIED: pdffonts ArialMT/Arial-BoldMT only ({f1['pdf_fonts']}); zero banned tokens",
+            decision="Generated 4 multi-panel Arial-only publication figures (PNG/PDF/SVG) from verified Module 4a-4d JSONs",
+            why="Provide visual proof of 1/k QEC convergence, H^2 vs S^2 MMI/RT transition, Type II_1 JLMS clock backreaction, and Stage 2 spin-1 + 2D Goldilocks scaling",
+            evidence="figures/fig1..fig4_*.pdf",
+            result=f"VERIFIED: pdffonts ArialMT/Arial-BoldMT only ({f4['pdf_fonts']}); zero banned tokens",
         )
-    return {"fig1": f1, "fig2": f2, "fig3": f3}
+    return {"fig1": f1, "fig2": f2, "fig3": f3, "fig4": f4}
 
 
 if __name__ == "__main__":

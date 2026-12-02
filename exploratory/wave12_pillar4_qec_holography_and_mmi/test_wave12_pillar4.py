@@ -180,9 +180,114 @@ def test_module4c_typeII1_jlms_dpi_and_backreaction() -> None:
     assert f_petz_vals_inf == sorted(f_petz_vals_inf)
     assert f_petz_vals_inf[-1] > 0.994
 
+    from module4d_spin1_higher_bond_and_jlms_phase import (
+        build_uq_spin1_cell,
+        get_spin1_intertwiners,
+        singlet_invariance_error_v1,
+    )
+
     # Negative control: outside entanglement wedge A'={3,4,5} stays < 1e-3 at k=4 and < 1e-14 at k=inf
     assert r4[0]["pairs"]["coherent_excited"]["subregions"]["outside_wedge_Ap_345"]["D_boundary_dressed"] < 1e-3
     assert rinf[-1]["pairs"]["coherent_excited"]["subregions"]["outside_wedge_Ap_345"]["D_boundary_dressed"] < 1e-14
+    del build_uq_spin1_cell, get_spin1_intertwiners, singlet_invariance_error_v1
+
+
+def test_stage2_spin1_qec_h2_mmi_and_negative_control() -> None:
+    """Verify live Spin-1 V_1 G_q > 0, dim Inv(V_1^4)=3, naive non-G_q failure, and H^2 RT/MMI scaling."""
+    from module4d_spin1_higher_bond_and_jlms_phase import (
+        build_uq_spin1_cell,
+        get_spin1_intertwiners,
+        singlet_invariance_error_v1,
+    )
+
+    c4 = build_uq_spin1_cell(4)
+    assert c4["G_q_min_eig"] == pytest.approx(0.240537, rel=1e-4)
+    assert c4["G_q_max_eig"] == pytest.approx(9.145762, rel=1e-4)
+    assert c4["Gq_star_unitarity_err"] < 1e-13
+    assert c4["naive_Re_P0_min_eig"] < -0.20
+
+    t4_inf = get_spin1_intertwiners(4, None)
+    assert t4_inf.shape == (81, 3)
+    assert singlet_invariance_error_v1(t4_inf, 4, None) < 1e-14
+
+    m4d = load_json(PILLAR4_DIR / "module4d_results.json")
+    check_no_nans(m4d, "module4d_results")
+    p1 = m4d["spin1_qec_and_h2_mmi"]
+    assert p1["max_petz_cptp_err_all"] < 1e-13
+    assert p1["max_uq_singlet_err_all"] < 1e-14
+    assert p1["max_ssa_violation_nats"] < 1e-13
+
+    recs = p1["k_sweep"]
+    assert [r["k"] for r in recs] == ["4", "6", "8", "12", "16", "32", "inf"]
+
+    # Monotonic convergence to F_Petz = 1.0 for 4v 3D, 4v opt-2D, 2-diam 9D, and q0 wedge
+    f_4v3d = [r["spin1_4valent_3d"]["erasures"]["1_edge"]["min_F_Petz"] for r in recs]
+    f_4v2d = [r["spin1_4valent_opt_2d"]["erasures_1edge"]["min_F_Petz"] for r in recs]
+    f_2d9d = [r["spin1_2d_6leg_9d"]["erasures"]["1_edge"]["min_F_Petz"] for r in recs]
+    f_q0 = [r["spin1_2d_6leg_9d"]["q0_wedge_erase_345"]["F_Petz"] for r in recs]
+    for seq in (f_4v3d, f_4v2d, f_2d9d, f_q0):
+        assert seq == sorted(seq)
+        assert seq[-1] == pytest.approx(1.0, abs=1e-12)
+
+    # Optimal 2D subcode drastically beats full 3D qutrit at finite k=4
+    assert f_4v2d[0] > 0.998 and f_4v3d[0] < 0.96
+
+    # Naive non-G_q negative control fails raw isometry at k=4 and degrades Euclidean eps_KL > 10x at k=32
+    assert recs[0]["spin1_4valent_3d"]["naive_non_Gq_raw_isometry_err"] > 1.0
+    assert (
+        recs[-2]["spin1_4valent_3d"]["naive_non_Gq_euc_1edge_max_eps_KL"]
+        > 10.0 * recs[-2]["spin1_4valent_3d"]["erasures"]["1_edge"]["max_eps_KL"]
+    )
+
+    # H^2 2-diamond 6-leg generic-bulk RT improvement & MMI lift vs chi=2 (k -> inf)
+    cmp_inf = recs[-1]["h2_2d_6leg_comparison"]
+    assert cmp_inf["spin1_rand12_mean"]["mean_RT_rel_err_ln3"] < 0.19
+    assert cmp_inf["spin_half_rand12_mean"]["mean_RT_rel_err_ln2"] > 0.29
+    assert cmp_inf["spin1_rand12_mean"]["mean_mmi_nonpos_fraction"] > cmp_inf["spin_half_rand12_mean"]["mean_mmi_nonpos_fraction"] + 0.05
+    assert cmp_inf["spin1_opt"]["mean_RT_rel_err_ln_chi"] < cmp_inf["spin_half_hs"]["mean_RT_rel_err_ln_chi"]
+
+    # Honest bounds: k=4 finite-k slack remains negative and Haar chi=3 violates RT bound
+    assert recs[0]["h2_2d_6leg_comparison"]["spin1_opt"]["min_RT_minus_S_nats"] < -0.05
+    assert p1["haar_chi3_benchmarks"]["6leg_729_rt_mmi"]["min_RT_minus_S_nats"] < -1.5
+    assert p1["ghz6_chi3_negative_control"]["mmi_nonpos_fraction"] == 0.0
+    assert p1["ghz6_chi3_negative_control"]["min_I3"] == pytest.approx(math.log(3.0), rel=1e-12)
+
+
+def test_stage2_2d_jlms_phase_diagram_and_module4c_parity() -> None:
+    """Verify 2D (beta, k_cl) Type II_1 quadrature accuracy, DPI, Module 4c parity, and Goldilocks law."""
+    m4c = load_json(PILLAR4_DIR / "module4c_results.json")
+    m4d = load_json(PILLAR4_DIR / "module4d_results.json")
+    p2 = m4d["jlms_2d_phase_diagram"]
+
+    assert p2["max_tr_II1_err"] < 1e-13
+    assert p2["max_clock_cptp_err"] < 1e-13
+    assert p2["max_dpi_violation"] < 1e-13
+    assert p2["max_petz_cptp_err"] < 1e-13
+
+    # Exact parity at beta = 1.0 with Module 4c
+    k_map_4c = {r["k"]: r for r in m4c["records"]}
+    for ks in p2["k_sections"]:
+        r4c = k_map_4c[ks["k"]]
+        for c4c in r4c["clock_sweep"]:
+            kcl = c4c["k_clock"]
+            if kcl not in (4.0, 36.0):
+                continue
+            row = [g for g in ks["grid"] if g["beta"] == 1.0 and g["k_clock"] == kcl][0]
+            assert row["delta_JLMS_vs_II1"] == pytest.approx(
+                c4c["pairs"]["coherent_excited"]["subregions"]["wedge_A_012"]["delta_JLMS_total_vs_II1"],
+                abs=1e-7,
+            )
+            assert row["F_Petz_dressed"] == pytest.approx(
+                c4c["backreaction_petz_wedge_erase_345"]["F_Petz_dressed"],
+                abs=1e-12,
+            )
+
+    # Goldilocks window counts and Fisher quadratic scaling law
+    assert [ks["goldilocks_count"] for ks in p2["k_sections"]] == [10, 12, 12]
+    fit_eta = p2["scaling_fits"]["one_minus_eta"]
+    assert fit_eta["beta_dE_exponent"] == pytest.approx(2.0, abs=0.05)
+    assert fit_eta["mean_ratio_over_x2_over_kclm1"] == pytest.approx(0.125, rel=0.05)
+    assert fit_eta["r2_loglog"] > 0.995
 
 
 def test_lean4_theorems_compile_clean_offline() -> None:
@@ -210,16 +315,19 @@ def test_lean4_theorems_compile_clean_offline() -> None:
         "Wave12Pillar4QEC.jlms_data_processing_monotonicity_gap",
         "Wave12Pillar4QEC.hyperbolic_vs_spherical_boundary_capacity_bound",
         "Wave12Pillar4QEC.concrete_network_capacities",
+        "Wave12Pillar4QEC.spin1_higher_bond_capacity_and_mmi_gain",
+        "Wave12Pillar4QEC.spin1_concrete_capacity_and_goldilocks_witness",
     ):
         assert thm in proc.stdout, f"Missing #print axioms output for {thm}"
 
 
 def test_figures_arial_only_and_repo_guardrails() -> None:
-    """Verify 3 PNG/PDF/SVG figure triplets, strictly Arial fonts, TSV schema, relative links, and zero banned tokens."""
+    """Verify 4 PNG/PDF/SVG figure triplets, strictly Arial fonts, TSV schema, relative links, and zero banned tokens."""
     stems = (
         "fig1_uq_diamond_qec_petz_convergence",
         "fig2_curvature_h2_vs_s2_mmi_rt_phase",
         "fig3_typeII1_clock_jlms_backreaction",
+        "fig4_spin1_bond_scaling_and_jlms_phase",
     )
     for stem in stems:
         for ext in ("png", "pdf", "svg"):
