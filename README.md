@@ -2,7 +2,7 @@
 
 **Author:** Ric Fulop, Center for Bits and Atoms, Massachusetts Institute of Technology.
 
-This repository houses four research manuscripts, `220` zero-`sorry` Lean 4 formal proofs (`234` public Lean declarations across this repository and archived campaign branches), certified 4D graviton S-matrix and matrix-model bootstrap suites, nonperturbative GPU/CPU verification labs, and the December 1, 2026 MIT presentation bundle.
+This repository houses four research manuscripts, `281` core zero-`sorry` Lean 4 formal theorems (`344` public Lean declarations across this repository and archived campaign branches, with `256` tracked directly in this repository), certified 4D graviton S-matrix and matrix-model bootstrap suites (`Waves 1–9`), nonperturbative GPU/CPU verification labs (`321 + 660 = 981` GPU sweeps/ensembles), and the December 1, 2026 MIT presentation bundle.
 
 > **Scientific Scope:** Every manuscript and verification report distinguishes formally proved theorems, certified numerical dual bounds, and open physical frontiers. Do not equate the distinct nonlinear regulators across papers or waves, and do not extrapolate finite-dimensional or semiclassical checks into an unconditional proof of full 4D quantum gravity.
 
@@ -25,7 +25,7 @@ All presentation materials live in [`presentations/mit-2026-12-01/`](presentatio
 
 - **Plain-English MIT Briefing & Q&A Guide (33-slide prep + 13 physicist Q&As):** [`RIC_PLAIN_ENGLISH_MIT_BRIEFING.md`](presentations/mit-2026-12-01/RIC_PLAIN_ENGLISH_MIT_BRIEFING.md)
 - **Slides (33 pages, Arial-only, visually audited, through Grand ToE Bridges A–E):** [PDF](presentations/mit-2026-12-01/MIT_Quantum_Gravity_Talk_2026-12-01_v2.pdf) · [Editable PPTX](presentations/mit-2026-12-01/MIT_Quantum_Gravity_Talk_2026-12-01_v2.pptx) · [Interactive HTML Deck](presentations/mit-2026-12-01/mit_presentation_slides_v2.html)
-- **Interactive Campaign Explorer (25 clickable nodes):** [Campaign Visual Map HTML](presentations/mit-2026-12-01/campaign_visual_map_v2.html)
+- **Interactive Campaign Explorer v3 (31 clickable nodes, Waves 1–9):** [Campaign Visual Map v3 HTML](presentations/mit-2026-12-01/campaign_visual_map_v3.html) (supersedes the [25-node v2 Map](presentations/mit-2026-12-01/campaign_visual_map_v2.html))
 - **Spoken Script & 10-Question MIT Physicist Q&A:** [Narrative & Script](presentations/mit-2026-12-01/MIT_Presentation_Narrative_and_Script_v2.md)
 - **Audited Telemetry & Moonshot/Bridge Ledgers:** [`campaign_metrics_audit_v2.json`](presentations/mit-2026-12-01/campaign_metrics_audit_v2.json) · [`moonshots_results.json`](presentations/mit-2026-12-01/moonshots_results.json)
 
@@ -33,7 +33,7 @@ All presentation materials live in [`presentations/mit-2026-12-01/`](presentatio
 
 ## Key Breakthroughs & Exploratory Suites ([`exploratory/`](exploratory/))
 
-Beyond the four compiled manuscripts, [`exploratory/`](exploratory/README.md) contains 18 complete, audited verification suites (`Attacks 1–4`, `Sprint 2 Fronts 1–4`, `Moonshots 1–5`, and `Grand ToE Bridges A–E`) with code, Lean 4 proofs, `report.md`, `decisions.tsv`, and 300-dpi Arial figures:
+Beyond the four compiled manuscripts, [`exploratory/`](exploratory/README.md) contains 25 complete, audited verification suites (`Attacks 1–4`, `Sprint 2 Fronts 1–4`, `Moonshots 1–5`, `Grand ToE Bridges A–E`, `Overnight Audits`, and `Waves 7–9`) with code, Lean 4 proofs, `report.md`, `decisions.tsv`, and 300-dpi Arial figures:
 
 ### 1. Operator-Algebraic & Cavity Quantum Gravity Unification (Lean 4 Verified)
 - **Observer-Dressed Crossed-Product Type $\mathrm{II}_1$ Resolution** ([Sprint 2 Front 4](exploratory/observer_dressed_typeII1_prop3/report.md) · [Lean 4](exploratory/observer_dressed_typeII1_prop3/observer_dressed_prop3.lean), `5` theorems `0 sorry`): Smooth Gamma thermal clocks crush Paper II's 2-body IR Lorentz boost compression defect by **`8.5 × 10^7×`** (`7.33 → 8.58e-8`) while simultaneously tightening Type $\mathrm{II}_1$ Generalized Second Law accuracy by **`57×–135×`** across all four horizon pulses.
@@ -53,6 +53,15 @@ Beyond the four compiled manuscripts, [`exploratory/`](exploratory/README.md) co
 - **Bridge C — Final Verdict on the Last Non-String 4D Frontier** ([Report](exploratory/toe_bridges/bridgeC_last_nonstring_verdict/report.md), `8/8` pytest, Modal 16-vCPU `n=2..5` + 110-digit `3x3` 6-pt Gram + $4\times 4$ CEMZ + 40-digit `[12]=0`): Decisively kills Window (iii) parity-tuned Bosonic $R^3$ ($a_3 = 0.65$) on three independent grounds (`lambda_min = -1.2744e-2` CEMZ acausality, Attack 1 `margin = -0.21766`, and uncanceled 5-pt `[12]` poles `9.8162` & `1.3287`) as well as literal `-1/(stu)` Moonshot 2 subtractions (`lambda_min in [-0.1723, -0.0798]`); proves `n=2..5` Regime-II `SpinCap_NoN1` survival (`ho_max = 2.20e-4..5.82e-4`), closes `c < 0` via `3x3` 6-pt Type II SDP (`Regime I-A`), and leaves only two positive-$c$ helicity-split windows (`VS + c_h H_3^{(2)}` and `Heterotic + c_g (stu)^2 S_{2,4}`) with forced `1/[12]` soft-collinear poles.
 - **Bridge D — Critical $D=4, 6, 10$ IKKT Emergence & 3-Generation Chiral Branes** ([Report](exploratory/toe_bridges/bridgeD_critical_ikkt/report.md) · [Lean 4](exploratory/toe_bridges/bridgeD_critical_ikkt/critical_ikkt_theorems.lean), `10` core theorems `0 sorry`, `5/5` pytest, `91` Modal H100 production GPU ensembles): Proves and verifies that only critical $D=10$ (16 MW supercharges) annihilates both $\mathrm{STr}(M^4) = -2.274\times 10^{-13}$ and $\mathrm{STr}(M^6) = 3.638\times 10^{-12}$, eliminating $v^2/r^3$ metric distortion and matching a 400,000-mode spectral determinant on pure Einstein $-\frac{15}{16} v^4/r^7$ (`0.000e+00` err); constructs 6D Ginsparg–Wilson `(S^2)^3` / `(T^2)^3` Pati–Salam brane stacks giving exact `(+3, -3, 0)` 3-generation chiral SM index and 4-anomaly cancellation (`Tr(Y^3) = 4.996e-16`); tracks `m_2/m_0` softening (`0.685 -> 0.575`) yet finds no spontaneous $SO(D)$ breaking or massless graviton without fluxes/phase while exposing the $N\ge 6$ complex Pfaffian sign problem (`|<e^{i Gamma_10}>|` drops `0.3966 -> 0.0373`).
 - **Bonus Bridge E — Tensor-Spectrum Euclidean Geometry Audit** ([Report](exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry/report.md) · [Lean 4](exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry/bridgeE_tensor_spectrum.lean), `8` theorems + `2` corollaries = `10` public decls `0 sorry`, `7/7` pytest, `$0` GPU): Negative audit proving asymptotic tensor-spectrum exponents (`openai/math`, Nov 24) cannot accelerate fixed-$N$ HMC, $SU(3)$ KMS, or SDPB runs, while verifying structural bounding bridges: CAT(0) separation between $\mathbb{H}^2$ (`[-0.2270, -0.0102]`) / CVZ trees (`-0.3151`) vs. positively curved $S^2$/de Sitter horizons (`+1.0`), horizon area $R_*^{2.040}$ vs. Steiner mean width $R_*^{1.017}$ (`1.35%` superposition overhead at $N_p = 1024$), Theorem 4.1 unimodular free-fermion integer crossing (`0` err, $D_{120} = 39,056,822$), real $SU(2)$ BMN ED (`<= 0.393%`), and finite-$k$ $U_q(\mathfrak{sl}_2)_k$ Plücker breaking (`S13 = 0.6422` at $k=4$ vs. `0` at $k=\infty$).
+- **Wave 7 — Smooth-Ceiling Covariance & Non-String 4D Audit (`exploratory/wave7_*` & `exploratory/overnight_audits/`):**
+  - *Wave 7 Smooth Ceiling* ([Report](exploratory/wave7_smooth_ceiling_covariance/report.md) · [Lean 4](exploratory/wave7_smooth_ceiling_covariance/wave7_smooth_ceiling.lean), `15` theorems `0 sorry`, `4/4` pytest, `$0` GPU): Reconciles Bridge A's smooth de Sitter covariance ceiling (`0.1303` unconstrained vs `0.02551` fixed-$k_{\max}$ GSL) and `overnight_audits/` (`4/4` pytest).
+  - *Wave 7A & Wave 7C Non-String Verdict + Bridge B/C Read-Only Audits* ([7A Report](exploratory/wave7a_nonstring_verdict/report.md) · [7A Lean 4](exploratory/wave7a_nonstring_verdict/wave7a_nonstring_theorems.lean), `49` theorems `0 sorry`, `4/4` pytest; [7C Report](exploratory/wave7c_bridge_bc_audit/report.md) · [7C Lean 4](exploratory/wave7c_bridge_bc_audit/wave7c_bridge_bc_theorems.lean), `6` theorems `0 sorry`, `4/4` pytest; `$0` GPU): Extends coupled `2x2` `110`-digit bootstrap to `n=12` and helicity-split `80`-digit scan to `n=28`; confirms Bridge B & C invariance, Regime I-A `c < 0` closure, and open `n_exact=3` linear Cauchy / positive-`c` slices.
+- **Wave 8 — Non-MHV 5-Point Bootstrap & Matrix Gravity Planarity (`exploratory/wave8_*`):**
+  - *Wall 1 — Non-MHV 5-Pt Bootstrap* ([Report](exploratory/wave8_wall1_nonmhv_5pt_bootstrap/report.md) · [Lean 4](exploratory/wave8_wall1_nonmhv_5pt_bootstrap/wall1_nonmhv_5pt_theorems.lean), `9` theorems `0 sorry`, `8/8` pytest, `$0` GPU): Exact 5-pt soft/BCFW kinematics (`xi_dep = 0.96569` on `Win2`) and double-pole rank-1 factorization separating `Pure_EH`, `TypeII_VS`, and `Heterotic_KLT`.
+  - *Wall 2 — Matrix Gravity Planarity & NT CLM* ([Report](exploratory/wave8_wall2_nonstring_matrix_gravity/report.md) · [Lean 4](exploratory/wave8_wall2_nonstring_matrix_gravity/wall2_matrix_gravity_theorems.lean), `7` theorems `0 sorry`, `7/7` pytest, `$0` GPU): Planar SDP (`59/61` controls) and bosonic NT Complex Langevin confirm persistent $O(1)$ spin-2 gap and zero emergent 4D gravity.
+- **Wave 9 — 6-Point Multi-Channel Bootstrap & Fermionic/Worldline NT CLM (`exploratory/wave9_*`):**
+  - *Wall 1 — 6-Pt Factorization, `[S_5, S_6]` Double-Soft, `n_exact <= 5` Cauchy & `n <= 40` Scan* ([Report](exploratory/wave9_wall1_6pt_and_highlevel_bootstrap/report.md) · [Lean 4](exploratory/wave9_wall1_6pt_and_highlevel_bootstrap/wall1_wave9_6pt_highlevel_theorems.lean), `17` public theorems `0 sorry`, `5/5` pytest, `$0` GPU): 65-digit Hodges/KLT (`1.25e-64`), `[S_5^+, S_6^+] -> O(eps)` vs `[S_5^-, S_6^+] = 1.16083`, `110`-digit `4x4` Gram collapse shrinking `S_{2,4} in [0, 0.377079]` & `H_3^(2) in [0, 1.883052]` (closing `VS+0.5 S24` & `VS+5 H3`), Bridge C `n=4/5` polynomial audit (confirming `c < 0` closure under exact `n=3..16` polynomials), `n_exact=2..5` Global Cauchy (`orth <= 8.59e-16`), and `n<=40` (`J<=84`) scan: `0/18` non-string candidates pass all 6 gates (`Pure_EH`, `TypeII_VS`, `Heterotic_KLT` pass; `13` killed; `2` positive windows remain linearly/SDP open without constructed 5-pt/6-pt nonlinear completions).
+  - *Wall 2 — Unquenched Fermionic/SUSY NT CLM & `(0+1)D` Worldline Hopping* ([Report](exploratory/wave9_wall2_fermionic_worldline_clm/report.md) · [Lean 4](exploratory/wave9_wall2_fermionic_worldline_clm/wall2_wave9_fermion_worldline_theorems.lean), `6` core / `7` public decls `0 sorry`, `9/9` pytest, `497` Modal H100/A100 CUDA ensembles): `67/275` Fermionic/SUSY (`D=4,6,10`) and `92/120` Worldline (`D=4`, `Nt=8,16`) runs pass Dual-Trust with no `SO(9)->SO(3)` breaking, no massless spin-2 (`m2/m0 in [0.569, 2.269]` / `[0.778, 2.139]`), and non-local `w_band/N in [0.332, 0.397]`, openly documenting the `cal_D4_N2_nt_eps0.60_mf0.50` `stride=5` NNS subsampling bias.
 
 ---
 
@@ -79,6 +88,13 @@ lean exploratory/mini_ikkt_4d_bootstrap/mini_ikkt_4d_theorems.lean
 lean exploratory/toe_bridges/bridgeA_ds_p2_p4/bridgeA_ds_p2_p4.lean
 lean exploratory/toe_bridges/bridgeD_critical_ikkt/critical_ikkt_theorems.lean
 lean exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry/bridgeE_tensor_spectrum.lean
+lean exploratory/wave7_smooth_ceiling_covariance/wave7_smooth_ceiling.lean
+lean exploratory/wave7a_nonstring_verdict/wave7a_nonstring_theorems.lean
+lean exploratory/wave7c_bridge_bc_audit/wave7c_bridge_bc_theorems.lean
+lean exploratory/wave8_wall1_nonmhv_5pt_bootstrap/wall1_nonmhv_5pt_theorems.lean
+lean exploratory/wave8_wall2_nonstring_matrix_gravity/wall2_matrix_gravity_theorems.lean
+lean exploratory/wave9_wall1_6pt_and_highlevel_bootstrap/wall1_wave9_6pt_highlevel_theorems.lean
+lean exploratory/wave9_wall2_fermionic_worldline_clm/wall2_wave9_fermion_worldline_theorems.lean
 pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
           exploratory/unified_cavity_ii1/test_unified_cavity_ii1.py \
           exploratory/mini_ikkt_4d_bootstrap/test_mini_ikkt_4d.py \
@@ -86,7 +102,15 @@ pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
           exploratory/toe_bridges/bridgeB_sm_gravity_bootstrap/tests/test_bridgeB.py \
           exploratory/toe_bridges/bridgeC_last_nonstring_verdict/test_bridgeC.py \
           exploratory/toe_bridges/bridgeD_critical_ikkt/test_bridgeD_critical_ikkt.py \
-          exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry/test_bridgeE_tensor_spectrum.py
+          exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry/test_bridgeE_tensor_spectrum.py \
+          exploratory/overnight_audits/test_audit_bridge_a_and_e.py \
+          exploratory/wave7_smooth_ceiling_covariance/test_wave7_smooth_ceiling.py \
+          exploratory/wave7a_nonstring_verdict/test_wave7a_nonstring_verdict.py \
+          exploratory/wave7c_bridge_bc_audit/test_wave7c_bridge_bc_audit.py \
+          exploratory/wave8_wall1_nonmhv_5pt_bootstrap/test_wall1_nonmhv_5pt.py \
+          exploratory/wave8_wall2_nonstring_matrix_gravity/test_wall2_matrix_gravity.py \
+          exploratory/wave9_wall1_6pt_and_highlevel_bootstrap/test_wave9_wall1.py \
+          exploratory/wave9_wall2_fermionic_worldline_clm/test_wave9_wall2.py
 ```
 
 ---
