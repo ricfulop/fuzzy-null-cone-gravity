@@ -1,0 +1,11 @@
+id	status	decision	evidence
+G4-01	verified	Use the heterotic free Z12 branch (3,4,4) and one visible Higgs pair	spectrum.py; Gate4.lean; Braun et al. arXiv:1112.1097
+G4-02	verified	Integral H4 is torsion-free and the flat hidden addition preserves the integrated anomaly condition	spectrum.py; Gate4.lean; report.md
+G4-03	conditional	Use the order-two hidden D8 representative as the best pure-SYM bottleneck among nontrivial flat semisimple choices	hidden_moduli.py; 270 classes; 236 faithful classes have Abelian factors
+G4-04	excluded	Leading T-independent condensation with tree no-scale K cannot yield a positive moduli Hessian	hidden_moduli.py; exact T derivatives
+G4-05	open	Selection rules allow full rank and rank deficiency; cup products and kinetic metrics are needed for physical flavor	flavor.py; Gate4.lean
+G4-06	open	Fixed-threshold gauge control requires unknown compactification thresholds	running.py; results.json
+G4-07	open	Matter parity allows the two dimension-five baryon operators; coefficients and lifetime unresolved	flavor.py; results.json
+G4-08	verified	Photon dispersion bounds and the Lorentz-invariant graviton cubic coefficient are distinct	Track 4 report; Caron-Huot et al. arXiv:2201.06602 Eq. 2.6
+G4-09	conditional	Generic heterotic tree point gives joint finite-cone numerical near-feasibility; outside control has exact rational separation	gravity_results.json; Gate 0 verifier
+G4-10	open	Matched vacuum Wilson coefficients, heavy spectrum, and Gate 2 four-way closure unresolved	report.md
