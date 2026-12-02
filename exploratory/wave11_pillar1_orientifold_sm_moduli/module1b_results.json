@@ -1,0 +1,618 @@
+{
+  "module": "module1b_flux_moduli_fourway_closure",
+  "gvw_flux_benchmark": {
+    "F3_integers": [
+      0,
+      -3,
+      0,
+      3,
+      0,
+      -3,
+      2,
+      0
+    ],
+    "H3_integers": [
+      0,
+      -2,
+      3,
+      0,
+      0,
+      1,
+      0,
+      -1
+    ],
+    "N_flux_covering_T6": 18,
+    "covering_O3_tadpole_limit": 32,
+    "remaining_covering_D3_branes": 14,
+    "within_covering_O3_tadpole": true,
+    "target_g_s": 0.47140452079103173,
+    "target_chi_ratios": [
+      2.1213203435596415,
+      1.4142135623730954,
+      2.1213203435596415
+    ],
+    "unperturbed_abs_W_flux": 3.232623330608387e-16,
+    "unperturbed_max_abs_dW_flux": 3.552713678800501e-15,
+    "flux_8x8_hessian_eigenvalues": [
+      0.0288288619407317,
+      0.03759392503771643,
+      0.15824320069918363,
+      0.20122318416813195,
+      0.3949616775058792,
+      0.49999999999830264,
+      2.1679662598968847,
+      2.3236828908373948
+    ],
+    "flux_8x8_hessian_min_eig": 0.0288288619407317,
+    "flux_8x8_hessian_positive_definite": true
+  },
+  "primary_stabilized_vacuum": {
+    "name": "Primary_RG_Matched_KKLT_wtw_m0p016",
+    "w_tw": -0.016,
+    "a_np": [
+      3.141592653589793,
+      3.141592653589793,
+      3.141592653589793
+    ],
+    "A_np": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ads_solution": {
+      "max_abs_DW": 1.2454143529566927e-15,
+      "abs_W0_effective": 0.016,
+      "abs_W_ads": 0.013160640215741537,
+      "V_ads_M_P4": -2.764078675369967e-08,
+      "Lambda_ads_l_Pl2": -1.0997919607000715e-09,
+      "s_ads": 2.121316932373576,
+      "u_ads": [
+        2.119764797883363,
+        1.4142112882490505,
+        2.1197647978833625
+      ],
+      "tau_ads": [
+        2.2168683487186267,
+        2.2168683487186267,
+        2.2168683487186267
+      ],
+      "hessian_14x14_eigenvalues": [
+        1.4269847386151442e-07,
+        1.4269847386151445e-07,
+        2.209744411970311e-07,
+        8.204149304817118e-07,
+        8.204149304843303e-07,
+        1.2327079943698674e-06,
+        0.002640427203685541,
+        0.0034473107778500837,
+        0.014544472250639687,
+        0.01849686699095192,
+        0.03625162102462303,
+        0.045904597941989644,
+        0.19893950507761565,
+        0.2133537378372313
+      ],
+      "hessian_min_eig": 1.4269847386151442e-07,
+      "hessian_positive_definite": true
+    },
+    "ds_uplifted_solution": {
+      "C_up": 1.3813479145679798e-07,
+      "V_up_at_min": 2.7126688587708647e-08,
+      "V_dS_min_M_P4": 2.763808949886678e-18,
+      "max_abs_grad_y14": 8.099976742664674e-17,
+      "analytic_vs_fd_grad_err": 9.881914364571465e-16,
+      "g_s": 0.4714054040914158,
+      "g_s_lt_1": true,
+      "u_stabilized": [
+        2.119724818862995,
+        1.414210912476901,
+        2.1197248188630056
+      ],
+      "u_ratio_u1_over_u2": 1.4988746021980774,
+      "u_ratio_u3_over_u2": 1.498874602198085,
+      "tau_stabilized": [
+        2.2565925359531946,
+        2.2565925359531946,
+        2.2565925359531946
+      ],
+      "im_moduli_max_abs": 0.0022534685149423694,
+      "V_einstein": 3.3898440659771256,
+      "v6_string": 1.09716401799944,
+      "hessian_14x14_eigenvalues": [
+        1.2938998840250673e-07,
+        1.2938998840250689e-07,
+        1.882495305535331e-07,
+        5.921642565798402e-07,
+        5.921642565859362e-07,
+        8.586485799756932e-07,
+        0.0025035833592139058,
+        0.0032680236741017147,
+        0.013791232304292016,
+        0.01753605400025823,
+        0.03437162084708232,
+        0.04352230629449993,
+        0.18860945953834984,
+        0.20229231502279307
+      ],
+      "hessian_min_eig": 1.2938998840250673e-07,
+      "hessian_positive_definite": true
+    },
+    "fourway_closure_and_bounds": {
+      "kappa_DBI_aC": 5.4999999999999964,
+      "G_N_M_s_sq": 0.0006413097368676544,
+      "alpha_GUT_from_D6_closure": 0.03905982700173199,
+      "alpha_GUT_inv_closure": 25.60175189602499,
+      "fourway_lhs_16pi2_GN_Ms2": 0.10127157442320736,
+      "fourway_rhs_gs_alphaGUT_kappaDBI": 0.10127157442320738,
+      "fourway_closure_rel_err": 1.370353713453696e-16,
+      "M_s_GeV": 3.091793312237804e+17,
+      "M_gap_GeV": 6.183586624475608e+17,
+      "bridgeB_bounds_comparison": {
+        "A2_R8_uv_only": {
+          "bound_GeV": 7.68e+17,
+          "M_gap_ratio": 0.8051545083952615,
+          "strictly_below_bound": true
+        },
+        "A2_R12_irrs_uv": {
+          "bound_GeV": 1.02e+18,
+          "M_gap_ratio": 0.6062339827917264,
+          "strictly_below_bound": true
+        },
+        "A2_R10_irrs_uv": {
+          "bound_GeV": 1.22e+18,
+          "M_gap_ratio": 0.5068513626619351,
+          "strictly_below_bound": true
+        },
+        "A4_LP48": {
+          "bound_GeV": 1.59e+18,
+          "M_gap_ratio": 0.38890481914940933,
+          "strictly_below_bound": true
+        },
+        "A4_SOCP32": {
+          "bound_GeV": 1.8e+18,
+          "M_gap_ratio": 0.3435325902486449,
+          "strictly_below_bound": true
+        },
+        "BH_Compton": {
+          "bound_GeV": 1.99e+18,
+          "M_gap_ratio": 0.31073299620480443,
+          "strictly_below_bound": true
+        }
+      },
+      "cc_tuning_audit": {
+        "Lambda_obs_l_Pl2": 2.888e-122,
+        "Lambda_ads_abs_l_Pl2": 1.0997919607000715e-09,
+        "remaining_tuning_decades_W0_or_uplift": 112.580713351838,
+        "honest_note": "AdS depth |Lambda_AdS| l_Pl^2 = 1.100e-09 leaves 112.6 decades of cosmological-constant fine-tuning in the KKLT uplift / W0 landscape."
+      },
+      "type_iia_3cycle_d6_scaling_audit": {
+        "kappa_phys_3cycle_aC": 1.541643427965143,
+        "alpha_GUT_3cycle_D6": 0.1459636944721532,
+        "alpha_GUT_inv_3cycle_D6": 6.851018697603457,
+        "closure_rhs_with_sqrt_v6": 0.10127157442320738,
+        "closure_3cycle_rel_err": 1.370353713453696e-16,
+        "honest_note": "Wave 10 closure 16*pi^2*G_N*M_s^2 = g_s*alpha_GUT*kappa_DBI uses D9/IIB-like 1/v_6 gauge scaling (2*v_6*alpha_GUT*|Z|_chi = g_s), whereas literal covering-torus IIA D6 3-cycle dimensional reduction scales as alpha_GUT = g_s/(2*sqrt(v_6)*kappa_phys), retaining 1/sqrt(v_6) in G_N*M_s^2 and yielding larger alpha_GUT unless v_6 is stabilized at larger volume (~15). Equating IIA chi_i with IIB GVW U_i while stabilizing 4-cycles T_i also assumes mirror/T-dual moduli mapping rather than raw IIA geometric fluxes."
+      }
+    }
+  },
+  "secondary_large_w0_benchmark": {
+    "name": "Robust_LargeW0_KKLT_wtw_m0p025",
+    "w_tw": -0.025,
+    "a_np": [
+      3.141592653589793,
+      3.141592653589793,
+      3.141592653589793
+    ],
+    "A_np": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ads_solution": {
+      "max_abs_DW": 1.0861300490165342e-15,
+      "abs_W0_effective": 0.025,
+      "abs_W_ads": 0.020277484177151445,
+      "V_ads_M_P4": -8.242437976347685e-08,
+      "Lambda_ads_l_Pl2": -3.279561867660232e-09,
+      "s_ads": 2.1213122336605927,
+      "u_ads": [
+        2.118919801894296,
+        1.4142081557737285,
+        2.118919801894296
+      ],
+      "tau_ads": [
+        2.0551597644423234,
+        2.0551597644423234,
+        2.0551597644423234
+      ],
+      "hessian_14x14_eigenvalues": [
+        4.163337484318507e-07,
+        4.1633374843185097e-07,
+        6.679970038195715e-07,
+        2.085767044945566e-06,
+        2.0857670449487357e-06,
+        3.2309504432775896e-06,
+        0.003310185248041742,
+        0.0043245603959385015,
+        0.018268503149946748,
+        0.023234237362975523,
+        0.04549949901685215,
+        0.057623260935791634,
+        0.24965664557901193,
+        0.26783119965189417
+      ],
+      "hessian_min_eig": 4.163337484318507e-07,
+      "hessian_positive_definite": true
+    },
+    "ds_uplifted_solution": {
+      "C_up": 3.5487790485251334e-07,
+      "V_up_at_min": 8.065842370801112e-08,
+      "V_dS_min_M_P4": 8.243258468229847e-18,
+      "max_abs_grad_y14": 4.050969584761944e-17,
+      "analytic_vs_fd_grad_err": 5.292454149487855e-15,
+      "g_s": 0.4714066477846043,
+      "g_s_lt_1": true,
+      "u_stabilized": [
+        2.118848528633713,
+        1.414207181421166,
+        2.1188485286337166
+      ],
+      "u_ratio_u1_over_u2": 1.498258923069842,
+      "u_ratio_u3_over_u2": 1.4982589230698447,
+      "tau_stabilized": [
+        2.097561074611701,
+        2.097561074611701,
+        2.097561074611701
+      ],
+      "im_moduli_max_abs": 0.0034885732144565315,
+      "V_einstein": 3.0378891482828365,
+      "v6_string": 0.9832534445732027,
+      "hessian_14x14_eigenvalues": [
+        3.7622914829561276e-07,
+        3.762291482956134e-07,
+        5.6132698065189e-07,
+        1.4803778544178509e-06,
+        1.48037785442083e-06,
+        2.1980307057703297e-06,
+        0.0031137811691680168,
+        0.004066688349165252,
+        0.01718587770785277,
+        0.02185140903159122,
+        0.042797650971023914,
+        0.05419803427927579,
+        0.23480437991331288,
+        0.2519334354731107
+      ],
+      "hessian_min_eig": 3.7622914829561276e-07,
+      "hessian_positive_definite": true
+    },
+    "fourway_closure_and_bounds": {
+      "kappa_DBI_aC": 5.4999999999999964,
+      "G_N_M_s_sq": 0.0007156096775018535,
+      "alpha_GUT_from_D6_closure": 0.04358504924150293,
+      "alpha_GUT_inv_closure": 22.943647360796632,
+      "fourway_lhs_16pi2_GN_Ms2": 0.11300455076055088,
+      "fourway_rhs_gs_alphaGUT_kappaDBI": 0.11300455076055087,
+      "fourway_closure_rel_err": 1.2280733576137623e-16,
+      "M_s_GeV": 3.265988409048396e+17,
+      "M_gap_GeV": 6.531976818096792e+17,
+      "bridgeB_bounds_comparison": {
+        "A2_R8_uv_only": {
+          "bound_GeV": 7.68e+17,
+          "M_gap_ratio": 0.8505178148563531,
+          "strictly_below_bound": true
+        },
+        "A2_R12_irrs_uv": {
+          "bound_GeV": 1.02e+18,
+          "M_gap_ratio": 0.6403898841271365,
+          "strictly_below_bound": true
+        },
+        "A2_R10_irrs_uv": {
+          "bound_GeV": 1.22e+18,
+          "M_gap_ratio": 0.5354079359095731,
+          "strictly_below_bound": true
+        },
+        "A4_LP48": {
+          "bound_GeV": 1.59e+18,
+          "M_gap_ratio": 0.41081615208155925,
+          "strictly_below_bound": true
+        },
+        "A4_SOCP32": {
+          "bound_GeV": 1.8e+18,
+          "M_gap_ratio": 0.36288760100537737,
+          "strictly_below_bound": true
+        },
+        "BH_Compton": {
+          "bound_GeV": 1.99e+18,
+          "M_gap_ratio": 0.32824004111039157,
+          "strictly_below_bound": true
+        }
+      },
+      "cc_tuning_audit": {
+        "Lambda_obs_l_Pl2": 2.888e-122,
+        "Lambda_ads_abs_l_Pl2": 3.279561867660232e-09,
+        "remaining_tuning_decades_W0_or_uplift": 113.05521863921437,
+        "honest_note": "AdS depth |Lambda_AdS| l_Pl^2 = 3.280e-09 leaves 113.1 decades of cosmological-constant fine-tuning in the KKLT uplift / W0 landscape."
+      },
+      "type_iia_3cycle_d6_scaling_audit": {
+        "kappa_phys_3cycle_aC": 1.541643427965143,
+        "alpha_GUT_3cycle_D6": 0.1541874524409565,
+        "alpha_GUT_inv_3cycle_D6": 6.485612053178797,
+        "closure_rhs_with_sqrt_v6": 0.11300455076055085,
+        "closure_3cycle_rel_err": 2.4561467152275246e-16,
+        "honest_note": "Wave 10 closure 16*pi^2*G_N*M_s^2 = g_s*alpha_GUT*kappa_DBI uses D9/IIB-like 1/v_6 gauge scaling (2*v_6*alpha_GUT*|Z|_chi = g_s), whereas literal covering-torus IIA D6 3-cycle dimensional reduction scales as alpha_GUT = g_s/(2*sqrt(v_6)*kappa_phys), retaining 1/sqrt(v_6) in G_N*M_s^2 and yielding larger alpha_GUT unless v_6 is stabilized at larger volume (~15). Equating IIA chi_i with IIB GVW U_i while stabilizing 4-cycles T_i also assumes mirror/T-dual moduli mapping rather than raw IIA geometric fluxes."
+      }
+    }
+  },
+  "e2_instanton_benchmark": {
+    "name": "E2_Instanton_ExoticFree_wtw_m3e5",
+    "w_tw": -3e-05,
+    "a_np": [
+      6.283185307179586,
+      6.283185307179586,
+      6.283185307179586
+    ],
+    "A_np": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ads_solution": {
+      "max_abs_DW": 6.793323305465379e-16,
+      "abs_W0_effective": 3e-05,
+      "abs_W_ads": 2.706604989345933e-05,
+      "V_ads_M_P4": -1.1906083077456108e-13,
+      "Lambda_ads_l_Pl2": -4.737279936599763e-15,
+      "s_ads": 2.1213203435452535,
+      "u_ads": [
+        2.1213171537758875,
+        1.4142135623635026,
+        2.1213171537758875
+      ],
+      "tau_ads": [
+        2.202351105606241,
+        2.202351105606241,
+        2.202351105606241
+      ],
+      "hessian_14x14_eigenvalues": [
+        2.793881531724337e-12,
+        2.793881531724341e-12,
+        3.4732283213530394e-12,
+        1.4609974737907393e-11,
+        1.460997936018355e-11,
+        1.8024109441055032e-11,
+        0.0026987702155453967,
+        0.003519306825785971,
+        0.0148138043078161,
+        0.018837343611275027,
+        0.03697390077547459,
+        0.04680697215408177,
+        0.20295166563110403,
+        0.21752916011481527
+      ],
+      "hessian_min_eig": 2.793881531724337e-12,
+      "hessian_positive_definite": true
+    },
+    "ds_uplifted_solution": {
+      "C_up": 5.802037442402861e-13,
+      "V_up_at_min": 1.1846638518551195e-13,
+      "V_dS_min_M_P4": 1.1718307866004668e-23,
+      "max_abs_grad_y14": 2.076924883017957e-17,
+      "analytic_vs_fd_grad_err": 1.3856978052960951e-17,
+      "g_s": 0.4714045207944775,
+      "g_s_lt_1": true,
+      "u_stabilized": [
+        2.1213171312795716,
+        1.4142135623627576,
+        2.1213171312795716
+      ],
+      "u_ratio_u1_over_u2": 1.4999977285859432,
+      "u_ratio_u3_over_u2": 1.4999977285859432,
+      "tau_stabilized": [
+        2.2130574854987377,
+        2.2130574854987377,
+        2.2130574854987377
+      ],
+      "im_moduli_max_abs": 4.542838755011359e-06,
+      "V_einstein": 3.2922214691660274,
+      "v6_string": 1.0655642892905512,
+      "hessian_14x14_eigenvalues": [
+        2.62782844925873e-12,
+        2.6278284492587307e-12,
+        3.2159256757658246e-12,
+        1.207766761440253e-11,
+        1.207767207878286e-11,
+        1.47903012945754e-11,
+        0.0026597911436787914,
+        0.003468475753871758,
+        0.014599844466179507,
+        0.018565267320999848,
+        0.036439874251761394,
+        0.046130921160705246,
+        0.20002035178853908,
+        0.2143873155691346
+      ],
+      "hessian_min_eig": 2.62782844925873e-12,
+      "hessian_positive_definite": true
+    },
+    "fourway_closure_and_bounds": {
+      "kappa_DBI_aC": 5.4999999999999964,
+      "G_N_M_s_sq": 0.0006603255551369138,
+      "alpha_GUT_from_D6_closure": 0.04021808619768432,
+      "alpha_GUT_inv_closure": 24.864435246488135,
+      "fourway_lhs_16pi2_GN_Ms2": 0.10427443208209693,
+      "fourway_rhs_gs_alphaGUT_kappaDBI": 0.10427443208209694,
+      "fourway_closure_rel_err": 1.3308907591928434e-16,
+      "M_s_GeV": 3.1372966743443155e+17,
+      "M_gap_GeV": 6.274593348688631e+17,
+      "bridgeB_bounds_comparison": {
+        "A2_R8_uv_only": {
+          "bound_GeV": 7.68e+17,
+          "M_gap_ratio": 0.8170043422771655,
+          "strictly_below_bound": true
+        },
+        "A2_R12_irrs_uv": {
+          "bound_GeV": 1.02e+18,
+          "M_gap_ratio": 0.6151562106557481,
+          "strictly_below_bound": true
+        },
+        "A2_R10_irrs_uv": {
+          "bound_GeV": 1.22e+18,
+          "M_gap_ratio": 0.5143109302203795,
+          "strictly_below_bound": true
+        },
+        "A4_LP48": {
+          "bound_GeV": 1.59e+18,
+          "M_gap_ratio": 0.39462851249614034,
+          "strictly_below_bound": true
+        },
+        "A4_SOCP32": {
+          "bound_GeV": 1.8e+18,
+          "M_gap_ratio": 0.34858851937159063,
+          "strictly_below_bound": true
+        },
+        "BH_Compton": {
+          "bound_GeV": 1.99e+18,
+          "M_gap_ratio": 0.3153061984265644,
+          "strictly_below_bound": true
+        }
+      },
+      "cc_tuning_audit": {
+        "Lambda_obs_l_Pl2": 2.888e-122,
+        "Lambda_ads_abs_l_Pl2": 4.737279936599763e-15,
+        "remaining_tuning_decades_W0_or_uplift": 107.2149318600331,
+        "honest_note": "AdS depth |Lambda_AdS| l_Pl^2 = 4.737e-15 leaves 107.2 decades of cosmological-constant fine-tuning in the KKLT uplift / W0 landscape."
+      },
+      "type_iia_3cycle_d6_scaling_audit": {
+        "kappa_phys_3cycle_aC": 1.541643427965143,
+        "alpha_GUT_3cycle_D6": 0.14811191014287126,
+        "alpha_GUT_inv_3cycle_D6": 6.751651498082653,
+        "closure_rhs_with_sqrt_v6": 0.10427443208209691,
+        "closure_3cycle_rel_err": 1.3308907591928434e-16,
+        "honest_note": "Wave 10 closure 16*pi^2*G_N*M_s^2 = g_s*alpha_GUT*kappa_DBI uses D9/IIB-like 1/v_6 gauge scaling (2*v_6*alpha_GUT*|Z|_chi = g_s), whereas literal covering-torus IIA D6 3-cycle dimensional reduction scales as alpha_GUT = g_s/(2*sqrt(v_6)*kappa_phys), retaining 1/sqrt(v_6) in G_N*M_s^2 and yielding larger alpha_GUT unless v_6 is stabilized at larger volume (~15). Equating IIA chi_i with IIB GVW U_i while stabilizing 4-cycles T_i also assumes mirror/T-dual moduli mapping rather than raw IIA geometric fluxes."
+      }
+    }
+  },
+  "exotic_lifting_and_nonperturbative_caveat": {
+    "visible_filler_exotics_present_in_module1a": true,
+    "filler_flavor_counts_Nf": [
+      5,
+      3,
+      4
+    ],
+    "a_pi_usp2_condition": "Using a_i = pi assumes all visible-filler chiral exotics are lifted above Lambda_USp so USp(2)^3 confines as N_f=0 SYM.",
+    "a_2pi_e2_instanton_bypass": "Euclidean D2 instantons (a_i = 2*pi, w_tw = -3e-5) stabilize all 14 moduli independently of hidden USp(2) N_f, giving g_s=0.4714, tau=2.213, v6=1.066, alpha_GUT=0.0402.",
+    "kahler_convention_note": "K = -ln(S+Sbar) - sum ln(U_i+U_i bar) - sum ln(T_i+T_i bar) = -2 ln V_E - ln(S+Sbar) - sum ln(U_i+U_i bar) - 3 ln 2, matching e^K = 1/(128 s prod(u_i) prod(tau_i))."
+  },
+  "negative_control_noscale_runaway": {
+    "label": "NegControl_NoScale_A_alpha_Zero",
+    "w_tw": -0.025,
+    "tau_grid": [
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      25.0,
+      50.0,
+      100.0
+    ],
+    "V_F_on_grid": [
+      1.4467592592592962e-06,
+      1.8084490740741203e-07,
+      1.1574074074074373e-08,
+      1.4467592592592954e-09,
+      9.259259259259499e-11,
+      1.1574074074074374e-11,
+      1.446759259259294e-12
+    ],
+    "dV_dtau1_on_grid": [
+      -1.4467592592592962e-06,
+      -9.042245370370602e-08,
+      -2.3148148148148747e-09,
+      -1.4467592592592954e-10,
+      -3.7037037037037995e-12,
+      -2.3148148148148747e-13,
+      -1.4467592592592942e-14
+    ],
+    "monotone_decreasing_toward_zero": true,
+    "all_radial_slopes_negative": true,
+    "exact_1_over_tau_cubed_ratio_tau1_to_100": 1.0000000000000016,
+    "runaway_confirmed": true
+  },
+  "ps_sm_rg_unification_audit": {
+    "m_susy_GeV": 2000.0,
+    "n_H_from_module1a": 7,
+    "alpha_inv_at_MZ": [
+      59.01432792599999,
+      29.59378679,
+      8.474576271186441
+    ],
+    "alpha_inv_at_2TeV": [
+      56.99930976543939,
+      31.15010162945737,
+      11.914851179460634
+    ],
+    "mssm_nh1_reference": {
+      "M_GUT_1loop_GeV": 2.649051690923908e+16,
+      "alpha_inv_GUT_1loop": [
+        25.261146522944777,
+        26.341289016958186,
+        26.341289016958186
+      ],
+      "alpha_GUT_1loop": 0.03796321430421316,
+      "alpha_inv_at_M_GUT_2loop": [
+        24.734726687738664,
+        25.473736116379833,
+        25.89961392107202
+      ]
+    },
+    "all_7_light_at_2TeV_negative_finding": {
+      "M_23_cross_GeV": 354694268.28305906,
+      "alpha_inv_at_23_cross": [
+        37.37935430644272,
+        17.685426314459654,
+        17.685426314459654
+      ],
+      "unification_gap_a1_minus_a2": 19.693927991983067,
+      "alpha_inv_at_2e16_GeV_1loop": [
+        8.40567955973333,
+        -2.1984681195565976,
+        26.207095357609475
+      ],
+      "hits_landau_pole_below_2e16": true
+    },
+    "decoupled_6_of_7_at_Mint_exact_unification": {
+      "M_int_1loop_GeV": 5505696263332125.0,
+      "M_PS_1loop_GeV": 1.0321041452527108e+16,
+      "alpha_inv_PS_1loop": [
+        25.891229644452597,
+        25.891229644452597,
+        25.891229644452597
+      ],
+      "alpha_GUT_PS_1loop": 0.03862311731549058,
+      "M_int_2loop_GeV": 1.0884321640707114e+16,
+      "M_PS_2loop_GeV": 1.1947606409775846e+16,
+      "alpha_inv_PS_2loop": [
+        25.5293541989189,
+        25.5293541989189,
+        25.5293541989189
+      ],
+      "alpha_GUT_PS_2loop": 0.03917059523747559,
+      "max_2loop_spread_alpha_inv": 0.0
+    },
+    "honest_nonuniversal_D6_tree_ratios": {
+      "kappa_aC": 5.4999999999999964,
+      "kappa_bL": 10.999999999999996,
+      "kappa_cR": 13.499999999999995,
+      "ratio_alphaL_inv_over_alphaC_inv": 2.0000000000000004,
+      "ratio_alphaR_inv_over_alphaC_inv": 2.454545454545455,
+      "ratio_alpha1_inv_over_alpha3_inv_tree": 1.872727272727273,
+      "honest_note": "Because a_C, b_L, c_R wrap distinct 3-cycles, tree D6 gauge kinetic factors split as 5.500 : 11.000 : 13.500; matching SM unification uses standard SU(4)_C=SU(2)_L=SU(2)_R normalization or requires open-string threshold corrections at M_s, and note M_int ~ 0.91*M_PS lies ~20x below M_s."
+    }
+  },
+  "rg_vs_closure_alpha_GUT_agreement": {
+    "alpha_GUT_2loop_RG": 0.03917059523747559,
+    "alpha_GUT_D6_closure": 0.03905982700173199,
+    "relative_difference": 0.002827841524287774
+  }
+}
