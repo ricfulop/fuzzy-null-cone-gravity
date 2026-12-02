@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "description": "Prong 2 finite-rank causal-diamond exterior mixed-moment & 4-pt axial loop prototype",
+    "mode_counts": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "scope_caveat": "Finite-rank exploratory prototype ONLY; not a continuum Paper II gravitational proof."
+  },
+  "part2A_exterior_mixed_moments": {
+    "R_cutoff": 4.0,
+    "quadrature_interval": [
+      4.0,
+      12.0
+    ],
+    "exact_moment_domain": "[4.0, inf)",
+    "projected_gram_note": "P^T G P uses an N x max(2, N//2) sub-basis projection reducing rank from N to N/2; its larger lambda_min reflects sub-basis rank reduction rather than full-rank preconditioning.",
+    "master_I0": 3.676004563498443e-13,
+    "master_Im1": 9.01564614869749e-14,
+    "owen_swap_identity_abs_err": 9.890067315325319e-85,
+    "max_moment_rel_err_n_m4_to_10": 2.4729206630445e-70,
+    "mills_m4_m5_brackets_I2": true,
+    "gamma_minus1_total_derivative_vanishes": true,
+    "gamma_minus1_generic_nonzero": "3/2",
+    "exact_surrogate_k1_moment": 0.0072976554507086224,
+    "midpoint_convergence_exponent": 1.9092829221030114,
+    "simpson_convergence_exponent": 3.965653221478014,
+    "richardson_simpson_extrapolation": 0.007297671746495247,
+    "richardson_simpson_abs_err": 1.6295786624612174e-08,
+    "moment_table_n_m4_to_10": [
+      {
+        "n": -4,
+        "analytic_I_n": 1.3326572249956293e-15,
+        "mp80_quad_rel_err": 2.4729206630445e-70
+      },
+      {
+        "n": -3,
+        "analytic_I_n": 5.428410903663983e-15,
+        "mp80_quad_rel_err": 3.2917593431492504e-77
+      },
+      {
+        "n": -2,
+        "analytic_I_n": 2.2118924210059162e-14,
+        "mp80_quad_rel_err": 4.469777406148949e-71
+      },
+      {
+        "n": -1,
+        "analytic_I_n": 9.01564614869749e-14,
+        "mp80_quad_rel_err": 0.0
+      },
+      {
+        "n": 0,
+        "analytic_I_n": 3.676004563498443e-13,
+        "mp80_quad_rel_err": 2.689514275889726e-72
+      },
+      {
+        "n": 1,
+        "analytic_I_n": 1.499362122871656e-12,
+        "mp80_quad_rel_err": 8.56898934401631e-80
+      },
+      {
+        "n": 2,
+        "analytic_I_n": 6.117775883042287e-12,
+        "mp80_quad_rel_err": 1.6160556704927387e-73
+      },
+      {
+        "n": 3,
+        "analytic_I_n": 2.4971383556723958e-11,
+        "mp80_quad_rel_err": 1.7201516977936483e-80
+      },
+      {
+        "n": 4,
+        "analytic_I_n": 1.0196694660003017e-10,
+        "mp80_quad_rel_err": 2.9087851573037718e-74
+      },
+      {
+        "n": 5,
+        "analytic_I_n": 4.165335918823684e-10,
+        "mp80_quad_rel_err": 7.071353035100349e-81
+      },
+      {
+        "n": 6,
+        "analytic_I_n": 1.7022400463608904e-09,
+        "mp80_quad_rel_err": 8.712042981880386e-75
+      },
+      {
+        "n": 7,
+        "analytic_I_n": 6.959505845284408e-09,
+        "mp80_quad_rel_err": 7.900251545673878e-81
+      },
+      {
+        "n": 8,
+        "analytic_I_n": 2.8466223391610433e-08,
+        "mp80_quad_rel_err": 3.646771463760717e-75
+      },
+      {
+        "n": 9,
+        "analytic_I_n": 1.1648836247145693e-07,
+        "mp80_quad_rel_err": 1.1867286057579946e-80
+      },
+      {
+        "n": 10,
+        "analytic_I_n": 4.769185851765511e-07,
+        "mp80_quad_rel_err": 1.959006753855673e-75
+      }
+    ],
+    "mode_scan": [
+      {
+        "N_modes": 4,
+        "sub_basis_proj_rank_k": 2,
+        "gram_lambda_min_mp80": 0.3781582485083206,
+        "gram_lambda_max_mp80": 1.0297877633057357,
+        "gram_cond_mp80": 2.7231662071839677,
+        "gram_lambda_min_f64": 0.3781582485083209,
+        "projected_gram_lambda_min_mp80": 0.7510233658702495,
+        "midpoint_value": 0.001065839600796656,
+        "midpoint_abs_err": 0.006231815849911966,
+        "simpson_value": 0.009574769370963718,
+        "simpson_abs_err": 0.002277113920255096
+      },
+      {
+        "N_modes": 8,
+        "sub_basis_proj_rank_k": 4,
+        "gram_lambda_min_mp80": 0.012862185576927728,
+        "gram_lambda_max_mp80": 1.0347204935265693,
+        "gram_cond_mp80": 80.44670848029573,
+        "gram_lambda_min_f64": 0.01286218557692774,
+        "projected_gram_lambda_min_mp80": 0.3315631528128982,
+        "midpoint_value": 0.004366832151701209,
+        "midpoint_abs_err": 0.0029308232990074134,
+        "simpson_value": 0.0075209661864832226,
+        "simpson_abs_err": 0.0002233107357746001
+      },
+      {
+        "N_modes": 12,
+        "sub_basis_proj_rank_k": 6,
+        "gram_lambda_min_mp80": 7.814738652730107e-05,
+        "gram_lambda_max_mp80": 1.036260234274095,
+        "gram_cond_mp80": 13260.331283274249,
+        "gram_lambda_min_f64": 7.814738652742279e-05,
+        "projected_gram_lambda_min_mp80": 0.08417324035228708,
+        "midpoint_value": 0.005808456282868966,
+        "midpoint_abs_err": 0.0014891991678396563,
+        "simpson_value": 0.007344637058717968,
+        "simpson_abs_err": 4.6981608009345754e-05
+      },
+      {
+        "N_modes": 16,
+        "sub_basis_proj_rank_k": 8,
+        "gram_lambda_min_mp80": 1.469562918006758e-07,
+        "gram_lambda_max_mp80": 1.0370005199080097,
+        "gram_cond_mp80": 7056523.454705468,
+        "gram_lambda_min_f64": 1.4695629175935377e-07,
+        "projected_gram_lambda_min_mp80": 0.012549468759751381,
+        "midpoint_value": 0.006420179921582044,
+        "midpoint_abs_err": 0.0008774755291265784,
+        "simpson_value": 0.007312797682346106,
+        "simpson_abs_err": 1.5142231637483607e-05
+      },
+      {
+        "N_modes": 24,
+        "sub_basis_proj_rank_k": 12,
+        "gram_lambda_min_mp80": 4.3879933862999925e-14,
+        "gram_lambda_max_mp80": 1.037716993074321,
+        "gram_cond_mp80": 23649009962372.258,
+        "gram_lambda_min_f64": 4.394781209866722e-14,
+        "projected_gram_lambda_min_mp80": 8.253304291473057e-05,
+        "midpoint_value": 0.006894660325810668,
+        "midpoint_abs_err": 0.00040299512489795457,
+        "simpson_value": 0.007300682699421267,
+        "simpson_abs_err": 3.027248712644294e-06
+      },
+      {
+        "N_modes": 32,
+        "sub_basis_proj_rank_k": 16,
+        "gram_lambda_min_mp80": 1.1833677597137708e-21,
+        "gram_lambda_max_mp80": 1.0380650066844586,
+        "gram_cond_mp80": 8.77212513323451e+20,
+        "gram_lambda_min_f64": -1.1428357007388003e-16,
+        "projected_gram_lambda_min_mp80": 1.6365542087619148e-07,
+        "midpoint_value": 0.0070683723948648195,
+        "midpoint_abs_err": 0.00022928305584380294,
+        "simpson_value": 0.007298617117485926,
+        "simpson_abs_err": 9.616667773033535e-07
+      }
+    ]
+  },
+  "part2B_axial_4pt_frequency_loop": {
+    "external_frequencies": [
+      0.2,
+      -0.45,
+      0.8,
+      -0.55
+    ],
+    "exact_e1": 0.0,
+    "exact_e2": -0.5925,
+    "exact_e4": 0.0396,
+    "L4_continuum_ref_N2048": 0.16990778398982237,
+    "T6_continuum_ref_N2048": 0.19408110920766464,
+    "P53_continuum_ref_N2048": -0.02417332521784228,
+    "max_factorized_vs_direct_nu_rel_diff": 6.2240330807326574e-15,
+    "convergence_exponent_p_N12_to_N32": 2.3408065156552142,
+    "richardson_extrapolation_16_32": 0.1698827489489087,
+    "richardson_abs_err_vs_N2048": 2.5035040913667927e-05,
+    "richardson_rel_err_vs_N2048": 0.00014734487335299216,
+    "mode_scan": [
+      {
+        "N_modes": 4,
+        "gram_kinetic_lambda_min": 0.3922322702763681,
+        "T6_factorized": 0.16345009917461953,
+        "P53_factorized": -0.024376499013146567,
+        "L4_factorized": 0.13907360016147297,
+        "L4_direct_nu_quad": 0.1390736001614726,
+        "factorized_vs_direct_rel_diff": 2.594471435155478e-15,
+        "abs_err_vs_N2048_ref": 0.030834183828349404,
+        "rel_err_vs_N2048_ref": 0.18147599306101478
+      },
+      {
+        "N_modes": 8,
+        "gram_kinetic_lambda_min": 0.3922322702763681,
+        "T6_factorized": 0.18262830658947818,
+        "P53_factorized": -0.024126345759208537,
+        "L4_factorized": 0.15850196083026963,
+        "L4_direct_nu_quad": 0.1585019608302692,
+        "factorized_vs_direct_rel_diff": 2.6266781310059675e-15,
+        "abs_err_vs_N2048_ref": 0.011405823159552742,
+        "rel_err_vs_N2048_ref": 0.06712949160843602
+      },
+      {
+        "N_modes": 12,
+        "gram_kinetic_lambda_min": 0.34299717028501764,
+        "T6_factorized": 0.1896030161691775,
+        "P53_factorized": -0.02417326605107971,
+        "L4_factorized": 0.1654297501180978,
+        "L4_direct_nu_quad": 0.16542975011809732,
+        "factorized_vs_direct_rel_diff": 2.8522365845855942e-15,
+        "abs_err_vs_N2048_ref": 0.004478033871724574,
+        "rel_err_vs_N2048_ref": 0.026355672274513405
+      },
+      {
+        "N_modes": 16,
+        "gram_kinetic_lambda_min": 0.20203050891044214,
+        "T6_factorized": 0.19190408985104485,
+        "P53_factorized": -0.024173322616868404,
+        "L4_factorized": 0.16773076723417643,
+        "L4_direct_nu_quad": 0.1677307672341759,
+        "factorized_vs_direct_rel_diff": 3.1440620310326498e-15,
+        "abs_err_vs_N2048_ref": 0.0021770167556459386,
+        "rel_err_vs_N2048_ref": 0.012812931253204643
+      },
+      {
+        "N_modes": 24,
+        "gram_kinetic_lambda_min": 0.0978231976089037,
+        "T6_factorized": 0.19323408037212417,
+        "P53_factorized": -0.02417332518099185,
+        "L4_factorized": 0.1690607551911323,
+        "L4_direct_nu_quad": 0.1690607551911314,
+        "factorized_vs_direct_rel_diff": 5.417780100888827e-15,
+        "abs_err_vs_N2048_ref": 0.0008470287986900582,
+        "rel_err_vs_N2048_ref": 0.004985226567022945
+      },
+      {
+        "N_modes": 32,
+        "gram_kinetic_lambda_min": 0.06343614796955512,
+        "T6_factorized": 0.19363127309520645,
+        "P53_factorized": -0.024173325215895995,
+        "L4_factorized": 0.16945794787931046,
+        "L4_direct_nu_quad": 0.1694579478793094,
+        "factorized_vs_direct_rel_diff": 6.2240330807326574e-15,
+        "abs_err_vs_N2048_ref": 0.0004498361105119142,
+        "rel_err_vs_N2048_ref": 0.002647530913232673
+      }
+    ],
+    "scope_statement": "Explicitly scoped finite-rank exploratory prototype: verifies Paper II's T_6 + P_{53} frequency-factorization identities to <1e-13 against direct ordered-partition nu integration and quantifies algebraic convergence O(N_modes^-p) on an extended multiplet tower; NOT a continuum Paper II gravitational 1-loop proof.",
+    "synthetic_couplings_note": "Frequencies omega_{E,B} and axial cubic gamma_i on the first 10 modes (5 per parity) use Paper II's canonical multiplet; all H_6 (qq6, pp6) and H_5 (a..y) vertex weights across all modes (including 0..9) and higher-mode tails are synthetic algebraic test constants obeying canonical 1/omega momentum scaling."
+  }
+}
