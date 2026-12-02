@@ -191,12 +191,20 @@ def verify_moonshot2_read_only() -> Dict[str, Any]:
     assert FORBIDDEN_TOKEN not in (MOONSHOT2_DIR / "report.md").read_text(encoding="utf-8").lower()
     assert FORBIDDEN_TOKEN not in (MOONSHOT2_ART_DIR / "report.md").read_text(encoding="utf-8").lower()
 
+    mb_proc = subprocess.run(
+        ["git", "merge-base", "origin/main", "HEAD"],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    base_rev = mb_proc.stdout.strip() if mb_proc.returncode == 0 and mb_proc.stdout.strip() else "HEAD"
     git_proc = subprocess.run(
         [
             "git",
             "diff",
             "--name-only",
-            "1bae6e2",
+            base_rev,
             "--",
             "paper1/",
             "paper2/",

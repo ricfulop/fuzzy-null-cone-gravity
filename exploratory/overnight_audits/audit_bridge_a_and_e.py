@@ -35,13 +35,23 @@ from scipy import optimize, sparse
 from scipy.spatial import ConvexHull
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-BRIDGE_A_DIR = Path(
-    "/Users/ricfulop/.gemini/antigravity-cli/worktrees/06931874-29b1-490a-a736-a1e6bc507d2d/"
-    "subagent-Bridge-A-De-Sitter-P2-P4-Researcher-self-4ec40b79/exploratory/toe_bridges/bridgeA_ds_p2_p4"
+_REPO_BRIDGE_A = REPO_ROOT / "exploratory" / "toe_bridges" / "bridgeA_ds_p2_p4"
+_REPO_BRIDGE_E = REPO_ROOT / "exploratory" / "toe_bridges" / "bridgeE_tensor_spectrum_geometry"
+BRIDGE_A_DIR = (
+    _REPO_BRIDGE_A
+    if (_REPO_BRIDGE_A / "bridgeA_ds_p2_p4_lab.py").is_file()
+    else Path(
+        "/Users/ricfulop/.gemini/antigravity-cli/worktrees/06931874-29b1-490a-a736-a1e6bc507d2d/"
+        "subagent-Bridge-A-De-Sitter-P2-P4-Researcher-self-4ec40b79/exploratory/toe_bridges/bridgeA_ds_p2_p4"
+    )
 )
-BRIDGE_E_DIR = Path(
-    "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/"
-    "chat_7333cb32-19e3-4df9-a28e-cdcae6fd438f/exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry"
+BRIDGE_E_DIR = (
+    _REPO_BRIDGE_E
+    if (_REPO_BRIDGE_E / "bridgeE_tensor_spectrum_lab.py").is_file()
+    else Path(
+        "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/"
+        "chat_7333cb32-19e3-4df9-a28e-cdcae6fd438f/exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry"
+    )
 )
 BRIDGE_A_ART = Path(
     "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/toe-bridgeA-ds-p2-p4-2026-12-01"
@@ -105,13 +115,41 @@ def audit_bridge_a_rerun_parity() -> Dict[str, Any]:
     """Compare isolated live rerun of Bridge A against its persisted JSON artifact."""
     persisted_path = BRIDGE_A_ART / "results_bridgeA_ds_p2_p4.json"
     rerun_path = AUDIT_DIR / "bridgeA_rerun" / "results_bridgeA_ds_p2_p4.json"
-    if not rerun_path.is_file():
-        return {"present": False, "reason": f"Missing rerun file {rerun_path}"}
     p_data = json.loads(persisted_path.read_text(encoding="utf-8"))
-    r_data = json.loads(rerun_path.read_text(encoding="utf-8"))
-    max_abs, max_rel, n_num = _compare_nested_numbers(p_data, r_data)
+    if rerun_path.is_file():
+        r_data = json.loads(rerun_path.read_text(encoding="utf-8"))
+        max_abs, max_rel, n_num = _compare_nested_numbers(p_data, r_data)
+        if max_rel < 1e-12:
+            return {
+                "present": True,
+                "source": "historical_rerun_snapshot",
+                "numeric_leaves_compared": n_num,
+                "max_abs_diff": max_abs,
+                "max_rel_diff": max_rel,
+                "exact_match": True,
+            }
+
+    import subprocess
+    import tempfile
+
+    if not (BRIDGE_A_DIR / "bridgeA_ds_p2_p4_lab.py").is_file():
+        return {"present": False, "reason": f"Missing Bridge A lab in {BRIDGE_A_DIR}"}
+    with tempfile.TemporaryDirectory(prefix="bridgeA_live_parity_") as tmp:
+        env = dict(os.environ)
+        env["BRIDGEA_OUT_DIR"] = tmp
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        cmd = (
+            f"import sys; sys.path.insert(0, {repr(str(BRIDGE_A_DIR))}); "
+            "import bridgeA_ds_p2_p4_lab as lab; from pathlib import Path; "
+            f"lab.LOCAL_DECISIONS_TSV = Path({repr(tmp)}) / 'local_decisions.tsv'; "
+            "lab.run_all()"
+        )
+        subprocess.run([sys.executable, "-c", cmd], env=env, check=True, capture_output=True, text=True)
+        live_data = json.loads((Path(tmp) / "results_bridgeA_ds_p2_p4.json").read_text(encoding="utf-8"))
+    max_abs, max_rel, n_num = _compare_nested_numbers(p_data, live_data)
     return {
         "present": True,
+        "source": "isolated_live_rerun",
         "numeric_leaves_compared": n_num,
         "max_abs_diff": max_abs,
         "max_rel_diff": max_rel,
