@@ -49,11 +49,15 @@ Cross-paper phenomenological, S-matrix, cosmological, critical-dimension, and te
 | **Wave 8 Wall 2** (`wave8_wall2_nonstring_matrix_gravity/`) | `7` theorems (`0 sorry`) | `7/7` | Planar matrix SDP bootstrap (`59/61` controls) and bosonic NT Complex Langevin confirmation of persistent $O(1)$ spin-2 gap. | [report.md](wave8_wall2_nonstring_matrix_gravity/report.md) |
 | **Wave 9 Wall 1** (`wave9_wall1_6pt_and_highlevel_bootstrap/`) | `17` public (`0 sorry`) | `5/5` | 65/80/110-dig 6-pt Hodges/KLT, `[S_5, S_6]` commutator, `4x4` `S24 in [0, 0.377079]`, `H3 in [0, 1.883052]`, Bridge C poly audit, `n_ex<=5` Cauchy (`orth <= 8.59e-16`), `n<=40` scan, `0/18` non-string 6-gate survivors (+ `2` open unconstructed slices). | [report.md](wave9_wall1_6pt_and_highlevel_bootstrap/report.md) |
 | **Wave 9 Wall 2** (`wave9_wall2_fermionic_worldline_clm/`) | `6` core / `7` decls (`0 sorry`) | `9/9` | `497` Modal H100/A100 ensembles: unquenched Fermionic/SUSY NT CLM (`67/275` trusted) & `(0+1)D` worldline hopping (`92/120` trusted); negative emergent GR result + `stride=5` NNS calibration caveat. | [report.md](wave9_wall2_fermionic_worldline_clm/report.md) |
+| **Wave 10 Pillar 1** (`wave10_pillar1_6pt_multispin_uniqueness/`) | `40` theorems (`0 sorry`) | `5/5` | Multi-spin (`S<=6`, `\|lambda\|=2,4`) 115-dig 6-pt SDP closes `S24`, `H1`, `H2(g=2)`, true `H3(g=3)`, and 2D cones to `[0, 0]` under fixed-`G` (`0` non-string scorecard survivors; open 4D polytope & finite-`eps` caveat). | [report.md](wave10_pillar1_6pt_multispin_uniqueness/report.md) |
+| **Wave 10 Pillar 2** (`wave10_pillar2_unified_master_action/`) | `6` theorems (`0 sorry`) | `5/5` | Candidate unified master action (IKKT + `U_q(sl_2)_k` + Type `II_1` clock + `(T^2)^3` 3-gen branes), arctan SUSY benchmark, 4-way closure, `Lambda_obs -> k_dS`, and `6` irreducible UV inputs. | [report.md](wave10_pillar2_unified_master_action/report.md) |
+| **Wave 10 Pillar 3** (`wave10_pillar3_fuzzy_bg_graviton_and_thimbles/`) | `4` core / `22` public (`0 sorry`) | `4/4` | Fuzzy `S^2` & `S^2xS^2` gapless `8/(N^2-1)` & `4/(N-1)` spin-2 spectra, unique `D=10` `STr(M^4,M^6)=0`, `N=2` `det(M_F)=0` pole breakdown vs `bos_flow`, planar SUSY SDPs & `U(8)` HMC condensation. | [report.md](wave10_pillar3_fuzzy_bg_graviton_and_thimbles/report.md) |
+| **Wave 10 Pillar 4** (`wave10_pillar4_experimental_predictions/`) | `9` theorems (`0 sorry`) | `7/7` | Zero-hype 5-channel falsifiability dossier (`1` Tier A DESI non-phantom DE, `3` Tier B GQuEST/echoes/`M_PS`, `3` Tier C CMB `R^4`/Love/IXPE+UPC). | [report.md](wave10_pillar4_experimental_predictions/report.md) |
 
 ## Quick Local CPU Verification (Zero GPU Launches)
 
 ```bash
-# Verify all 14 exploratory Lean 4.36.0 proof suites (187 public exploratory theorems, 0 sorry)
+# Verify all 18 exploratory Lean 4.36.0 proof suites (264 public exploratory theorems, 0 sorry)
 lean exploratory/observer_dressed_typeII1_prop3/observer_dressed_prop3.lean
 lean exploratory/bmn_3mat_kms_bootstrap/bmn3_su2_su3_theorems.lean
 lean exploratory/unified_cavity_ii1/unified_cavity_ii1.lean
@@ -68,6 +72,10 @@ lean exploratory/wave8_wall1_nonmhv_5pt_bootstrap/wall1_nonmhv_5pt_theorems.lean
 lean exploratory/wave8_wall2_nonstring_matrix_gravity/wall2_matrix_gravity_theorems.lean
 lean exploratory/wave9_wall1_6pt_and_highlevel_bootstrap/wall1_wave9_6pt_highlevel_theorems.lean
 lean exploratory/wave9_wall2_fermionic_worldline_clm/wall2_wave9_fermion_worldline_theorems.lean
+lean exploratory/wave10_pillar1_6pt_multispin_uniqueness/wave10_pillar1_uniqueness_theorems.lean
+lean exploratory/wave10_pillar2_unified_master_action/wave10_pillar2_master_action_theorems.lean
+lean exploratory/wave10_pillar3_fuzzy_bg_graviton_and_thimbles/wave10_pillar3_fuzzy_graviton_thimble_theorems.lean
+lean exploratory/wave10_pillar4_experimental_predictions/wave10_pillar4_falsifiability_theorems.lean
 
 # Run local CPU pytest suites without launching GPU workloads
 pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
@@ -85,5 +93,9 @@ pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
           exploratory/wave8_wall1_nonmhv_5pt_bootstrap/test_wall1_nonmhv_5pt.py \
           exploratory/wave8_wall2_nonstring_matrix_gravity/test_wall2_matrix_gravity.py \
           exploratory/wave9_wall1_6pt_and_highlevel_bootstrap/test_wave9_wall1.py \
-          exploratory/wave9_wall2_fermionic_worldline_clm/test_wave9_wall2.py
+          exploratory/wave9_wall2_fermionic_worldline_clm/test_wave9_wall2.py \
+          exploratory/wave10_pillar1_6pt_multispin_uniqueness/test_wave10_pillar1.py \
+          exploratory/wave10_pillar2_unified_master_action/test_wave10_pillar2.py \
+          exploratory/wave10_pillar3_fuzzy_bg_graviton_and_thimbles/test_wave10_pillar3.py \
+          exploratory/wave10_pillar4_experimental_predictions/test_wave10_pillar4.py
 ```
