@@ -5,6 +5,7 @@ from __future__ import annotations
 from time import perf_counter
 
 import numpy as np
+from scipy.linalg import cho_factor, cho_solve
 
 from ikkt import Model
 from samples import interval_sign, phase_summary, weighted_summary
@@ -19,24 +20,33 @@ def tilt_to_positive_quartic(model):
     return tilt
 
 
-def history(model, seed, warm, draws, steps, contour, measure, stride=1):
+def history(model, seed, warm, draws, steps, contour, measure, stride=1, floor=0.0):
     rng = np.random.default_rng(seed)
     y = rng.normal(size=(model.dimension, model.rank)) / np.sqrt(model.n)
     contour = contour[:, None]
     step = 0.07 / np.sqrt(model.n / 2)
     accepted = adapt_accepted = 0
     singular = 0
-    weights, observations = [], []
+    weights, observations, amplitudes = [], [], []
     trajectory_length = (steps, steps+1)
 
     def positive_score(field):
         point = contour*field
         boson, grad = model.boson(point, with_gradient=True)
-        inv, logabs = model.inverse(model.fermion(point))
+        matrix = model.fermion(point)
+        if floor:
+            adjoint = matrix.conj().T
+            gram = adjoint @ matrix
+            gram.flat[::len(gram)+1] += floor**2
+            factor, lower = cho_factor(gram, overwrite_a=True, check_finite=False)
+            inv = cho_solve((factor, lower), adjoint, check_finite=False)
+            logabs = float(np.log(np.diag(factor).real).sum()/2)
+        else:
+            inv, logabs = model.inverse(matrix)
         fer = model.fermion_gradient(inv)
-        return boson.real-logabs, (contour*(grad-fer)).real
+        return boson.real-logabs, (contour*(grad-fer)).real, logabs
 
-    energy, gradient = positive_score(y)
+    energy, gradient, sampling_log = positive_score(y)
     for index in range(warm + draws*stride):
         p0 = rng.normal(size=y.shape)
         proposal = y.copy()
@@ -47,13 +57,15 @@ def history(model, seed, warm, draws, steps, contour, measure, stride=1):
         try:
             for k in range(count):
                 proposal += h*momentum
-                e_new, g_new = positive_score(proposal)
+                if np.max(np.abs(proposal)) > 1e10:
+                    raise np.linalg.LinAlgError("divergent proposal")
+                e_new, g_new, proposal_log = positive_score(proposal)
                 if not np.isfinite(e_new) or not np.all(np.isfinite(g_new)):
                     raise np.linalg.LinAlgError("nonfinite trajectory")
                 momentum -= h*g_new*(0.5 if k == count-1 else 1)
             exponent = energy - e_new + np.sum(p0*p0-momentum*momentum)/2
             if np.log(rng.uniform()) < exponent:
-                y, energy, gradient = proposal, e_new, g_new
+                y, energy, gradient, sampling_log = proposal, e_new, g_new, proposal_log
                 success = 1
         except np.linalg.LinAlgError:
             singular += 1
@@ -68,12 +80,13 @@ def history(model, seed, warm, draws, steps, contour, measure, stride=1):
         if (index-warm) % stride == 0:
             point = contour*y
             boson = sum(model.boson(point)[:3])
-            fermion_phase, _ = model.weight(model.fermion(point))
+            fermion_phase, exact_log = model.weight(model.fermion(point))
             phase = fermion_phase*np.exp(-1j*boson.imag)
             weights.append((phase, fermion_phase))
+            amplitudes.append(np.exp(min(exact_log-sampling_log, 0.0)) if floor else 1.0)
             observations.append(measure(model, point))
     return {
-        "weights": np.asarray(weights), "observations": observations,
+        "weights": np.asarray(weights), "observations": observations, "amplitudes": np.asarray(amplitudes),
         "acceptance": accepted/(draws*stride), "step": float(step),
         "singular_trajectories": singular, "seed": seed,
     }
@@ -86,32 +99,40 @@ def summarize(model, histories, projected):
     }
     weights = np.concatenate([row["weights"] for row in histories])
     phase, fermion_phase = weights.T
+    amplitudes = np.concatenate([row["amplitudes"] for row in histories])
     blocks = 4*len(histories)
     projected_real = bool(projected)
-    raw_full = weighted_summary(observations, phase, blocks)
-    full_overlap = phase_summary(phase.real if projected_real else phase, blocks)
+    raw_full = weighted_summary(observations, phase*amplitudes, blocks)
+    full_overlap = phase_summary(phase.real if projected_real else phase, blocks, amplitudes)
     if projected_real:
         # Reflection is antiunitary for the Euclidean fermion weight. The real
         # product uses both Re(w) Re(O) and -Im(w) Im(O).
         # Multiply observables by phase before taking real parts of the block
         # numerators. Direct ratio is required when the denominator fluctuates.
         from samples import ratio_summary
-        den_b = phase.real.reshape(blocks, -1).sum(axis=1)
+        den_b = (phase.real*amplitudes).reshape(blocks, -1).sum(axis=1)
         full = {
-            name: ratio_summary(den_b, (phase*value).real.reshape(blocks, -1).sum(axis=1))
+            name: ratio_summary(den_b, ((phase*value).real*amplitudes).reshape(blocks, -1).sum(axis=1))
             for name, value in observations.items()
         }
     else:
         full = raw_full
     return ({
         "draws": len(phase), "blocks": blocks,
-        "chains": [{k: v for k, v in row.items() if k not in ("weights", "observations")}
+        "chains": [{k: v for k, v in row.items() if k not in ("weights", "observations", "amplitudes")}
                    for row in histories],
-        "fermion_phase": phase_summary(fermion_phase, blocks),
+        "fermion_phase": phase_summary(fermion_phase, blocks, amplitudes),
+        "mean_importance_amplitude": float(amplitudes.mean()),
+        "chain_weight_diagnostics": [{
+            "mean_full_weight_real": float(np.mean(r["weights"][:, 0].real*r["amplitudes"])),
+            "mean_full_weight_imag": float(np.mean(r["weights"][:, 0].imag*r["amplitudes"])),
+            "fermion_negative_real_fraction": float(np.mean(r["weights"][:, 1].real < 0)),
+            "fermion_real_sign_changes": int(np.count_nonzero(np.diff(np.signbit(r["weights"][:, 1].real)))),
+        } for r in histories],
         "overlap": full_overlap,
         "phase_full": full,
         "unpaired_phase_full": raw_full if projected_real else None,
-        "phase_quenched": weighted_summary(observations, np.ones(len(phase)), blocks),
+        "phase_quenched": weighted_summary(observations, amplitudes, blocks),
         "phase_full_denominator_resolved": (
             full_overlap["raw_weight_ess"] >= 16
             and (full_overlap["denominator_z"] is None or full_overlap["denominator_z"] >= 5)
@@ -182,8 +203,3 @@ def ensemble_point(config):
         from phase_sdp import bound_from_ensemble
         summary["phase_sdp"] = bound_from_ensemble(model, obs, weights, summary["blocks"])
     return summary
-
-
-def reference_point(args):
-    n, signature = args
-    return ensemble_point({"n": n, "signature": signature, "mode": "reference"})

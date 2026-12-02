@@ -78,8 +78,15 @@ def log_pfaffian(matrix):
 
 
 def determinant_phase_log(matrix):
-    phase, logabs = np.linalg.slogdet(matrix)
-    return complex(phase), float(logabs)
+    lu, pivots, info = zgetrf(np.array(matrix, dtype=complex, order="F"), overwrite_a=1)
+    if info < 0:
+        raise ValueError(f"Invalid LU argument {-info}")
+    if info > 0:
+        return 0j, -np.inf
+    diagonal = np.diag(lu)
+    magnitudes = np.abs(diagonal)
+    phase = (-1)**int(np.sum(pivots != np.arange(len(pivots))))
+    return complex(phase*np.prod(diagonal/magnitudes)), float(np.log(magnitudes).sum())
 
 
 @dataclass
