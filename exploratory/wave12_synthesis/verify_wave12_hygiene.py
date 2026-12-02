@@ -109,9 +109,9 @@ def verify_all() -> Dict[str, Any]:
                     if "file://" in txt or "worktrees/" in txt:
                         raise AssertionError(f"Non-relative link in {fpath}")
 
-    # Check git isolation against 84aaef1
+    # Check git isolation against origin/main
     diff_out = subprocess.check_output(
-        ["git", "diff", "--name-only", "84aaef1..HEAD"],
+        ["git", "diff", "--name-only", "origin/main..HEAD"],
         cwd=str(REPO_ROOT),
         text=True,
     )
