@@ -123,6 +123,21 @@ def test_pillar3_cat0_curvature_and_bmn_entanglement(live_results: dict[str, Any
     assert max(r["E0_rel_diff"] for r in bmn_rows) < 0.01
     assert bmn_rows[-1]["S_X1"] / bmn_rows[0]["S_X1"] > 25.0
 
+    conv = p3["su2_bmn_ncut4_convergence"]
+    assert conv["singlet_dim_ncut3"] == 45
+    assert conv["singlet_dim_ncut4"] == 159
+    c_map = {r["alpha"]: r for r in conv["comparison_rows"]}
+    assert set(c_map.keys()) == {0.0, 0.5, 1.0, 1.5, 2.0}
+    assert c_map[0.0]["E0_error_reduction_factor"] > 4.0
+    assert c_map[2.0]["E0_error_reduction_factor"] > 3.5
+    assert 14.0 < c_map[2.0]["S_X1_rel_shift_pct"] < 17.0
+    assert 18.0 < c_map[2.0]["abs_M3_rel_shift_pct"] < 22.0
+    assert conv["cvz_alpha2_ncut4"] > conv["cvz_alpha2_ncut3"]
+
+    rep_txt = (BRIDGE_DIR / "report.md").read_text(encoding="utf-8")
+    assert "BMN Fock Truncation Convergence Caveat" in rep_txt
+    assert "159" in rep_txt and "+15.54%" in rep_txt and "+19.74%" in rep_txt
+
 
 def test_pillar4_cvz_controls_uq_corners_and_plucker(live_results: dict[str, Any]) -> None:
     p4 = live_results["pillar4_cvz_and_uq_corners"]

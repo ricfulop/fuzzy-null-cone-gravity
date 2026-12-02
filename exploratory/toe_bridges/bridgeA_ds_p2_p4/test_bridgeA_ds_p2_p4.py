@@ -110,7 +110,7 @@ def test_cosmological_level_lock_uq_corners_and_clog(bridge_results: Dict[str, A
     assert 1e123 < obs["k_dS_obs"] < 2e123
 
 
-def test_clpw_typeII1_empty_ds_max_entropy_and_gsl(bridge_results: Dict[str, Any]) -> None:
+def test_clpw_typeII1_empty_ds_max_entropy_and_gsl_turnover(bridge_results: Dict[str, Any]) -> None:
     p1 = bridge_results["pillar1_sds_and_clpw"]
     rows = p1["clpw_typeII1_smooth_gamma_rows"]
     for r in rows:
@@ -123,15 +123,24 @@ def test_clpw_typeII1_empty_ds_max_entropy_and_gsl(bridge_results: Dict[str, Any
 
     assert abs(rows[0]["S_II1_empty_dS_cont"]) < 1e-12
 
-    gsl = p1["sds_bounded_nariai_gsl_tightening"]
-    assert gsl[0]["Delta_A_over_4Gh"] < -0.1
-    assert gsl[0]["Delta_S_gen"] > 0.05
-    assert gsl[-2]["abs_err"] < 0.2 * gsl[0]["abs_err"]
-    assert gsl[-1]["abs_err"] < 0.05 * gsl[0]["abs_err"]
+    gsl_map = {r["k_clock"]: r for r in p1["sds_bounded_nariai_gsl_tightening"]}
+    assert set(gsl_map.keys()) == {0.0, 2.0, 4.0, 8.0, 12.0, 16.0, 20.0, 24.0, 28.0, 32.0, 36.0, 42.0, 48.0, 54.0, 60.0}
+    assert gsl_map[0.0]["Delta_A_over_4Gh"] < -0.1
+    assert gsl_map[0.0]["Delta_S_gen"] > 0.05
+    assert gsl_map[28.0]["abs_err"] < 0.2 * gsl_map[0.0]["abs_err"]
+    assert gsl_map[36.0]["abs_err"] < 0.05 * gsl_map[0.0]["abs_err"]
+    rebound = gsl_map[60.0]["abs_err"] / gsl_map[36.0]["abs_err"]
+    assert rebound > 45.0
+    assert gsl_map[60.0]["survival_trace"] < 0.50
+
+    gsl30_map = {r["k_clock"]: r for r in p1["sds_bounded_nariai30_gsl_turnover"]}
+    assert gsl30_map[16.0]["abs_err"] < gsl30_map[0.0]["abs_err"]
+    assert gsl30_map[60.0]["abs_err"] > 10.0 * gsl30_map[16.0]["abs_err"]
+    assert gsl30_map[60.0]["survival_trace"] < 1e-3
     assert p1["clpw_negative_control_II_infty_diff"] > 1.0
 
 
-def test_nariai_double_cutoff_boost_collapse(bridge_results: Dict[str, Any]) -> None:
+def test_nariai_double_cutoff_normalized_masking_and_jmax8_smooth_audit(bridge_results: Dict[str, Any]) -> None:
     p1 = bridge_results["pillar1_sds_and_clpw"]
     assert abs(p1["undressed_Paper2_2body_B9_defect"] - 7.457362) < 1e-4
 
@@ -152,13 +161,49 @@ def test_nariai_double_cutoff_boost_collapse(bridge_results: Dict[str, Any]) -> 
     assert tight12["ceiling_defect_l2"] > 5.0
 
     b125 = {r["k_clock"]: r for r in p1["goldilocks_nariai_sweeps"]["beta_1.25"]}
+    assert set(b125.keys()) == {0.0, 2.0, 4.0, 8.0, 12.0, 16.0, 20.0, 24.0, 28.0, 32.0, 36.0, 42.0, 48.0, 54.0, 60.0}
     assert b125[36.0]["collapse_vs_undressed"] >= 1e9
-    assert b125[36.0]["covariant_Nariai_defect_l2"] < 1e-8
+    assert b125[36.0]["normalized_collapse_vs_undressed"] >= 1e9
+    assert b125[36.0]["state_defect_l2"] < 1e-8
+    assert b125[36.0]["normalized_state_defect_l2"] < 1e-8
     assert b125[36.0]["survival_prob"] > 0.98
     assert b125[36.0]["tight_Nariai12_defect_l2"] > 5.0
+    assert b125[60.0]["survival_prob"] < 0.2
+
+    lscan = {round(r["E_Nariai"], 4): r for r in p1["lambda_nariai_covariance_scan_k32_b10"]}
+    r12 = lscan[12.0]
+    assert r12["survival_prob"] < 1e-20
+    assert r12["state_defect_l2"] < 1e-9
+    assert r12["normalized_state_defect_l2"] > 5.0
+    assert r12["survival_masking_ratio"] > 1e10
+    assert r12["normalized_collapse_vs_undressed"] < 2.0
+
+    sj = p1["sparse_jmax8_ceiling_and_smooth_audit"]
+    assert sj["jmax4_sparse_vs_dense_err"] < 1e-13
+    assert sj["jmax8_interior_algebra_err"] < 1e-12
+    assert sj["jmax8_max_omega"] > 70.0
+    specs = sj["sharp_ceiling_spectators"]
+    ir36 = {r["k_clock"]: r for r in specs["ir_2_3"]["rows"]}[36.0]
+    c57_36 = {r["k_clock"]: r for r in specs["near_ceil_5_7"]["rows"]}[36.0]
+    c48_36 = {r["k_clock"]: r for r in specs["near_ceil_4_8"]["rows"]}[36.0]
+    c67_28 = {r["k_clock"]: r for r in specs["at_ceil_6_7"]["rows"]}[28.0]
+    c67_36 = {r["k_clock"]: r for r in specs["at_ceil_6_7"]["rows"]}[36.0]
+    assert ir36["normalized_state_defect_l2"] < 1e-8
+    assert c57_36["normalized_state_defect_l2"] > 30.0
+    assert c48_36["normalized_state_defect_l2"] > 18.0
+    assert c67_28["normalized_state_defect_l2"] > 50.0
+    assert c67_36["survival_prob"] == 0.0 and c67_36["normalized_state_defect_l2"] is None
+
+    w7b = sj["wave7b_smooth_cinf_bump_comparison"]
+    sh = [r for r in w7b if r["kind"] == "sharp"][0]
+    c12 = [r for r in w7b if r["kind"] == "cinf_bump" and abs(r["width_Delta"] - 12.0) < 1e-9][0]
+    c16 = [r for r in w7b if r["kind"] == "cinf_bump" and abs(r["width_Delta"] - 16.0) < 1e-9][0]
+    assert sh["frob_comm_l2"] > c12["frob_comm_l2"] > c16["frob_comm_l2"]
+    assert sh["probes"]["near_ceil_5_7"]["normalized_defect_l2"] > c12["probes"]["near_ceil_5_7"]["normalized_defect_l2"]
+    assert c12["probes"]["near_ceil_5_7"]["normalized_defect_l2"] > c16["probes"]["near_ceil_5_7"]["normalized_defect_l2"]
 
 
-def test_hp_p2_p4_correspondence_and_live_moonshot1_spotcheck(bridge_results: Dict[str, Any]) -> None:
+def test_hp_p2_p4_correspondence_ceff_sensitivity_and_live_spotcheck(bridge_results: Dict[str, Any]) -> None:
     p2 = bridge_results["pillar2_hp_p2_p4"]
     live = p2["live_moonshot1_spotcheck"]
     assert live["attack2_R8_GN0p04_alpha2_feasible"] is False
@@ -173,8 +218,15 @@ def test_hp_p2_p4_correspondence_and_live_moonshot1_spotcheck(bridge_results: Di
     assert abs(p2["moonshot1_anchors"]["r12_front3_elastic_ceiling_MPl_std"] - 0.601615) < 2e-4
     assert abs(p2["moonshot1_anchors"]["r12_m1_absorptive_ceiling_MPl_std"] - 0.356468) < 2e-4
 
+    assert "g_s_4D" in p2["coupling_convention_note"]
+    assert "g_s_HP_sqrt_G_over_alphap" in p2["coupling_convention_note"]
+
     for r in p2["benchmark_correspondence_table"]:
         assert abs(r["beta_BH_over_beta_H_at_corr0"] - 2.0) < 1e-12
+        assert abs(r["g_s_4D"] - r["g_gap_MPl_std"]) < 1e-14
+        expected_ratio = math.sqrt(2.0 * r["alpha_slope"])
+        assert abs(r["g_s_4D_over_g_s_HP_ratio"] - expected_ratio) < 1e-12
+        assert abs((r["g_s_4D"] / r["g_s_HP_sqrt_G_over_alphap"]) - expected_ratio) < 1e-12
         assert r["M_corr_P2_MPl_std"] > r["M_corr0_MPl_std"]
         assert r["S_corr_P2_nats"] > r["S_corr0_nats"] > 0.0
         assert r["spin_compat_Regge_gt_Kerr"] is True
@@ -183,6 +235,20 @@ def test_hp_p2_p4_correspondence_and_live_moonshot1_spotcheck(bridge_results: Di
         if r["verlinde_live_check"]:
             rel_verl = abs(r["verlinde_live_check"]["M_corr_verlinde_MPl_std"] - r["M_corr_P2_MPl_std"]) / r["M_corr_P2_MPl_std"]
             assert rel_verl < 0.005
+
+    sweep = p2["c_eff_sensitivity_sweep"]
+    assert len(sweep) == 16
+    by_scen: Dict[str, Dict[float, Dict[str, Any]]] = {}
+    for row in sweep:
+        by_scen.setdefault(row["scenario"], {})[row["c_eff"]] = row
+        assert abs((row["g_s_4D"] / row["g_s_HP_sqrt_G_over_alphap"]) - math.sqrt(2.0 * row["alpha_slope"])) < 1e-12
+    assert set(by_scen.keys()) == {"vs128_VS_cross", "vs128_k7_forced", "R12_absorptive_ref", "R12_elastic_forced"}
+    for sc_map in by_scen.values():
+        assert set(sc_map.keys()) == {1.0, 4.0, 6.0, 12.0}
+        assert sc_map[1.0]["M_corr_P2_over_Mgap"] < sc_map[4.0]["M_corr_P2_over_Mgap"] < sc_map[6.0]["M_corr_P2_over_Mgap"] < sc_map[12.0]["M_corr_P2_over_Mgap"]
+        assert sc_map[1.0]["k_BY_corr_P2"] > 20.0
+    assert 12.0 < by_scen["vs128_VS_cross"][1.0]["M_corr_P2_over_Mgap"] < 12.5
+    assert 3.8 < by_scen["R12_elastic_forced"][1.0]["M_corr_P2_over_Mgap"] < 4.1
 
     audit = p2["compatibility_audit"]
     assert audit["max_level_lock_identity_err"] < 1e-11
@@ -211,6 +277,8 @@ def test_zero_nans_and_zero_forbidden_cli_tag(bridge_results: Dict[str, Any]) ->
         THIS_DIR / "bridgeA_ds_p2_p4_lab.py",
         THIS_DIR / "plot_and_audit_bridgeA_ds_p2_p4.py",
         Path(__file__),
+        THIS_DIR / "decisions.tsv",
+        THIS_DIR / "report.md",
         OUT_JSON,
         lab.DECISIONS_TSV,
         lab.OUT_DIR / "report.md",

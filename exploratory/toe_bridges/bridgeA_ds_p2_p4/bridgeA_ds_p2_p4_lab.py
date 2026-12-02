@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Tuple
 import numpy as np
 import sympy as sp
 from scipy import linalg as sp_linalg
-from scipy import optimize
+from scipy import optimize, sparse
 from scipy.special import gammaln
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -195,6 +195,251 @@ def _solve_gamma_uq_large(k_lvl: int) -> float:
         return s - 1.0
 
     return float(optimize.brentq(_z1, 0.1, 0.5, xtol=1e-15))
+
+
+def _sparse_discrete_defect_vec(
+    kx_sp: sparse.csr_matrix,
+    ky_sp: sparse.csr_matrix,
+    in_p_bool: np.ndarray,
+    vec: np.ndarray,
+) -> np.ndarray:
+    """Apply D_xy = -P K_x Q K_y P + P K_y Q K_x P via sparse matvecs."""
+    p = in_p_bool.astype(np.float64)
+    q = 1.0 - p
+    pv = p * vec
+    return -(p * (kx_sp @ (q * (ky_sp @ pv)))) + (p * (ky_sp @ (q * (kx_sp @ pv))))
+
+
+def _sparse_fiberwise_double_cutoff_defect(
+    psi_g: np.ndarray,
+    omega_g: np.ndarray,
+    kx_sp: sparse.csr_matrix,
+    ky_sp: sparse.csr_matrix,
+    q_vals: np.ndarray,
+    f_q: np.ndarray,
+    B_tot: float,
+    E_max_BY: float,
+    sq_cache: Dict[Tuple[int, int], float] | None = None,
+) -> Dict[str, Any]:
+    """Sparse exact fiberwise double-cutoff defect with explicit survival normalization."""
+    psi_n = psi_g / np.linalg.norm(psi_g)
+    f_n = f_q / np.linalg.norm(f_q)
+    uniq_om = np.unique(np.round(omega_g, 12))
+    idx_active = np.where(np.abs(psi_n) > 1e-15)[0]
+    om0 = float(omega_g[idx_active[0]])
+    if float(np.max(np.abs(omega_g[idx_active] - om0))) >= 1e-12:
+        raise ValueError("Expected single degenerate energy eigenspace for psi_g.")
+
+    if sq_cache is None:
+        sq_cache = {}
+
+    n_by = int(np.sum(uniq_om <= E_max_BY + 1e-12))
+    sq_norm_sum = 0.0
+    surv_prob = 0.0
+    for qm, fm in zip(q_vals, f_n):
+        prob = float(abs(fm) ** 2)
+        if prob < 1e-32 or qm < -1e-12:
+            continue
+        E_tot = om0 + float(qm)
+        if E_tot > B_tot + 1e-12 or om0 > E_max_BY + 1e-12:
+            continue
+        surv_prob += prob
+        eff_cap = min(E_tot, E_max_BY)
+        n_ok = int(np.sum(uniq_om <= eff_cap + 1e-12))
+        key = (n_ok, n_by)
+        if key not in sq_cache:
+            in_p = omega_g <= eff_cap + 1e-12
+            v = _sparse_discrete_defect_vec(kx_sp, ky_sp, in_p, psi_n)
+            sq_cache[key] = float(np.vdot(v, v).real)
+        sq_norm_sum += prob * sq_cache[key]
+
+    raw_def = math.sqrt(max(0.0, sq_norm_sum))
+    norm_def = raw_def / math.sqrt(surv_prob) if surv_prob > 1e-30 else None
+    return {
+        "state_defect_l2": raw_def,
+        "survival_prob": surv_prob,
+        "normalized_state_defect_l2": norm_def,
+    }
+
+
+def _smooth_ceiling_window(energies: np.ndarray, cap: float, width: float, kind: str) -> np.ndarray:
+    """Wave 7B spectral ceiling weight W(E) in [0, 1] for sharp or C^infty bump regulators."""
+    e = np.asarray(energies, dtype=np.float64)
+    if kind == "sharp" or width <= 0.0:
+        return (e <= cap + 1e-12).astype(np.float64)
+    if kind == "cinf_bump":
+        t = np.clip((e - (cap - width)) / width, 0.0, 1.0)
+        w = np.ones_like(e)
+        mid = (t > 0.0) & (t < 1.0)
+        tm = t[mid]
+        a = np.exp(-1.0 / tm)
+        b = np.exp(-1.0 / (1.0 - tm))
+        w[mid] = b / (a + b)
+        w[t >= 1.0] = 0.0
+        w[e > cap + 1e-12] = 0.0
+        return w
+    raise ValueError(f"Unsupported ceiling regulator kind: {kind}")
+
+
+def _sparse_smooth_defect_vec(
+    kx_sp: sparse.csr_matrix,
+    ky_sp: sparse.csr_matrix,
+    w_vec: np.ndarray,
+    vec: np.ndarray,
+) -> np.ndarray:
+    """Apply D_xy^(W) = [W K_x W, W K_y W] - W^2 [K_x, K_y] W^2 to a state vector."""
+    w = np.asarray(w_vec, dtype=np.float64)
+    w2 = w * w
+    wv = w * vec
+    w2v = w2 * vec
+    term_xy = w * (kx_sp @ (w2 * (ky_sp @ wv)))
+    term_yx = w * (ky_sp @ (w2 * (kx_sp @ wv)))
+    comm_kxky_w2v = (kx_sp @ (ky_sp @ w2v)) - (ky_sp @ (kx_sp @ w2v))
+    return term_xy - term_yx - w2 * comm_kxky_w2v
+
+
+def run_sparse_jmax8_ceiling_and_smooth_audit(e_nariai: float) -> Dict[str, Any]:
+    """Sparse j_max=8 ceiling-spectator audit and Wave 7B C^infty bump ceiling comparison (Delta=12, 16)."""
+    b4, _, _, (kx4_s, ky4_s, _) = pcd.build_spin2_gelfand_naimark_generators(4)
+    d4 = len(b4)
+    i4_d = np.eye(d4, dtype=np.complex128)
+    kx4_d = np.kron(kx4_s, i4_d) + np.kron(i4_d, kx4_s)
+    ky4_d = np.kron(ky4_s, i4_d) + np.kron(i4_d, ky4_s)
+    kx4_sp, ky4_sp = sparse.csr_matrix(kx4_d), sparse.csr_matrix(ky4_d)
+    om4 = np.array(
+        [1.0 + 0.5 * (j1 - 1) * (j1 + 2) + 1.0 + 0.5 * (j2 - 1) * (j2 + 2) for (j1, _) in b4 for (j2, _) in b4],
+        dtype=np.float64,
+    )
+    idx4 = np.where([j1 == 2 and j2 == 3 for (j1, _) in b4 for (j2, _) in b4])[0]
+    in_p4 = om4 <= float(om4[idx4[0]]) + 1e-12
+    d4_dense = odc.exact_discrete_defect(kx4_d, ky4_d, in_p4)
+    u4, _, _ = np.linalg.svd(d4_dense[np.ix_(idx4, idx4)])
+    psi4 = np.zeros(len(om4), dtype=np.complex128)
+    psi4[idx4] = u4[:, 0]
+    q4 = np.arange(0.0, 40.0 + 0.125, 0.25)
+    fq4 = odc.make_clock_profile(q4, "gamma_thermal", beta=1.25, k_shape=4.0)
+    dn4 = u3._fiberwise_double_cutoff_defect(psi4, om4, kx4_d, ky4_d, q4, fq4, B_tot=20.0, E_max_BY=20.0)
+    sp4 = _sparse_fiberwise_double_cutoff_defect(psi4, om4, kx4_sp, ky4_sp, q4, fq4, B_tot=20.0, E_max_BY=20.0)
+    sparse_vs_dense_err = max(
+        float(np.linalg.norm(_sparse_discrete_defect_vec(kx4_sp, ky4_sp, in_p4, psi4) - d4_dense @ psi4)),
+        abs(dn4["state_defect_l2"] - sp4["state_defect_l2"]),
+        abs(dn4["survival_prob"] - sp4["survival_prob"]),
+    )
+
+    b8, _, (_, _, lz8_s), (kx8_s, ky8_s, _) = pcd.build_spin2_gelfand_naimark_generators(8)
+    d8 = len(b8)
+    j8_vals = np.array([j for (j, _) in b8], dtype=int)
+    interior8 = j8_vals <= 6
+    alg8_err = float(np.linalg.norm(((kx8_s @ ky8_s - ky8_s @ kx8_s) + 1j * lz8_s)[np.ix_(interior8, interior8)]))
+
+    kx1_sp = sparse.csr_matrix(kx8_s)
+    ky1_sp = sparse.csr_matrix(ky8_s)
+    eye1_sp = sparse.eye(d8, format="csr", dtype=np.complex128)
+    kx8_sp = sparse.kron(kx1_sp, eye1_sp, format="csr") + sparse.kron(eye1_sp, kx1_sp, format="csr")
+    ky8_sp = sparse.kron(ky1_sp, eye1_sp, format="csr") + sparse.kron(eye1_sp, ky1_sp, format="csr")
+    om1 = np.array([1.0 + 0.5 * (j - 1) * (j + 2) for (j, _) in b8], dtype=np.float64)
+    om8 = (om1[:, None] + om1[None, :]).ravel()
+    j1_arr = np.array([j1 for (j1, _) in b8 for _ in b8], dtype=int)
+    j2_arr = np.array([j2 for _ in b8 for (j2, _) in b8], dtype=int)
+
+    def _worst_pair(j1_t: int, j2_t: int) -> Tuple[np.ndarray, float]:
+        idx = np.where((j1_arr == j1_t) & (j2_arr == j2_t))[0]
+        om0 = float(om8[idx[0]])
+        p = (om8 <= om0 + 1e-12).astype(np.float64)
+        q = 1.0 - p
+        p_idx = p[idx]
+        d_blk = -(p_idx[:, None] * (kx8_sp[idx, :].toarray() @ (q[:, None] * (ky8_sp[:, idx].toarray() * p_idx[None, :])))) + (
+            p_idx[:, None] * (ky8_sp[idx, :].toarray() @ (q[:, None] * (kx8_sp[:, idx].toarray() * p_idx[None, :])))
+        )
+        u_s, _, _ = np.linalg.svd(d_blk)
+        psi = np.zeros(len(om8), dtype=np.complex128)
+        psi[idx] = u_s[:, 0]
+        return psi / np.linalg.norm(psi), om0
+
+    probe_defs = [
+        ("ir_2_3", 2, 3),
+        ("mid_4_6", 4, 6),
+        ("near_ceil_5_7", 5, 7),
+        ("near_ceil_4_8", 4, 8),
+        ("at_ceil_6_7", 6, 7),
+    ]
+    probe_states = {lbl: _worst_pair(j1_t, j2_t) for lbl, j1_t, j2_t in probe_defs}
+
+    q_fine = np.arange(0.0, 80.0 + 0.125, 0.25)
+    sharp_spectators: Dict[str, Any] = {}
+    for lbl, (psi_p, om0) in probe_states.items():
+        sq_cache: Dict[Tuple[int, int], float] = {}
+        rows = []
+        for k_cl in (0.0, 4.0, 16.0, 28.0, 36.0):
+            fq = odc.make_clock_profile(q_fine, "gamma_thermal", beta=1.25, k_shape=k_cl)
+            res = _sparse_fiberwise_double_cutoff_defect(
+                psi_p, om8, kx8_sp, ky8_sp, q_fine, fq, B_tot=e_nariai, E_max_BY=e_nariai, sq_cache=sq_cache
+            )
+            rows.append({
+                "k_clock": k_cl,
+                "survival_prob": res["survival_prob"],
+                "state_defect_l2": res["state_defect_l2"],
+                "normalized_state_defect_l2": res["normalized_state_defect_l2"],
+            })
+        sharp_spectators[lbl] = {
+            "omega_0": om0,
+            "headroom_to_Nariai": e_nariai - om0,
+            "rows": rows,
+        }
+
+    wp = np.zeros(len(om8), dtype=np.complex128)
+    for j1_t, j2_t in [(5, 6), (4, 7), (5, 7), (4, 8), (6, 7)]:
+        pv, _ = _worst_pair(j1_t, j2_t)
+        wp += pv
+    wp /= np.linalg.norm(wp)
+
+    kx_coo, ky_coo = kx8_sp.tocoo(), ky8_sp.tocoo()
+    vx, vy = np.abs(kx_coo.data) ** 2, np.abs(ky_coo.data) ** 2
+    smooth_comparison = []
+    for kind, width in (("sharp", 0.0), ("cinf_bump", 12.0), ("cinf_bump", 16.0)):
+        w_vec = _smooth_ceiling_window(om8, e_nariai, width, kind)
+        frob = math.sqrt(
+            float(np.sum(((w_vec[kx_coo.row] - w_vec[kx_coo.col]) ** 2) * vx))
+            + float(np.sum(((w_vec[ky_coo.row] - w_vec[ky_coo.col]) ** 2) * vy))
+        )
+        wp_w = w_vec * wp
+        wp_surv = float(np.vdot(wp_w, wp_w).real)
+        wp_def = float(np.linalg.norm(_sparse_smooth_defect_vec(kx8_sp, ky8_sp, w_vec, wp_w / math.sqrt(wp_surv))))
+        probe_out: Dict[str, Any] = {}
+        for lbl, (pv, _) in probe_states.items():
+            pw = w_vec * pv
+            sn = float(np.linalg.norm(pw))
+            w0 = float(w_vec[np.where(np.abs(pv) > 1e-14)[0][0]])
+            if sn > 1e-12:
+                d_val = float(np.linalg.norm(_sparse_smooth_defect_vec(kx8_sp, ky8_sp, w_vec, pw / sn)))
+                d_w4 = d_val / (w0 ** 4) if w0 > 0.05 else None
+            else:
+                d_val = None
+                d_w4 = None
+            probe_out[lbl] = {
+                "w_om0": w0,
+                "survival_prob": sn * sn,
+                "normalized_defect_l2": d_val,
+                "w4_rescaled_defect_l2": d_w4,
+            }
+        smooth_comparison.append({
+            "kind": kind,
+            "width_Delta": width,
+            "frob_comm_l2": frob,
+            "wavepacket_survival_prob": wp_surv,
+            "wavepacket_normalized_defect_l2": wp_def,
+            "probes": probe_out,
+        })
+
+    return {
+        "jmax4_sparse_vs_dense_err": sparse_vs_dense_err,
+        "jmax8_dim2": len(om8),
+        "jmax8_max_omega": float(np.max(om8)),
+        "jmax8_interior_algebra_err": alg8_err,
+        "E_Nariai_16pi": e_nariai,
+        "sharp_ceiling_spectators": sharp_spectators,
+        "wave7b_smooth_cinf_bump_comparison": smooth_comparison,
+    }
 
 
 def run_pillar1_sds_and_clpw() -> Dict[str, Any]:
@@ -387,7 +632,7 @@ def run_pillar1_sds_and_clpw() -> Dict[str, Any]:
     dq_gsl = 0.25
     beta_gsl = 1.25
     E_nar_gsl = float(bc.H_BY_MAX)
-    q_arr_gsl = dq_gsl * np.arange(256, dtype=np.float64)
+    q_arr_gsl = dq_gsl * np.arange(320, dtype=np.float64)
     live_gap_E2 = float(qr_E["evals_weyl"][1] - qr_E["evals_weyl"][0])
     n0_live = int(round(live_gap_E2 / dq_gsl))
     ns = [n0_live] + [2 + (r % 5) for r in range(1, 8)]
@@ -416,18 +661,35 @@ def run_pillar1_sds_and_clpw() -> Dict[str, Any]:
     dS_bulk_cool = S0_b - S_cool
     dS_gen_cool = dA_cool + dS_bulk_cool
 
+    k_clock_sweep = (0.0, 2.0, 4.0, 8.0, 12.0, 16.0, 20.0, 24.0, 28.0, 32.0, 36.0, 42.0, 48.0, 54.0, 60.0)
     sds_gsl_tightening = []
-    for k_cl in (0.0, 4.0, 16.0, 28.0, 36.0):
+    for k_cl in k_clock_sweep:
         f_clk = odc.make_clock_profile(q_arr_gsl, "gamma_thermal", beta=beta_gsl, k_shape=k_cl).astype(np.complex128)
         b_cap = u3._bounded_grouped_crossed_product_entropy(rho0_th, ints0, bath_probs, bath_ints, f_clk, dq_gsl, beta_gsl, E_tot_cap=E_nar_gsl)
         c_cap = u3._bounded_grouped_crossed_product_entropy(sig_cool, ints0, bath_probs, bath_ints, f_clk, dq_gsl, beta_gsl, E_tot_cap=E_nar_gsl)
         dS_ii1 = b_cap["S_II1_exact"] - c_cap["S_II1_exact"]
         sds_gsl_tightening.append({
             "k_clock": k_cl,
+            "q_peak": k_cl / beta_gsl,
             "Delta_A_over_4Gh": dA_cool,
             "Delta_S_bulk": dS_bulk_cool,
             "Delta_S_gen": dS_gen_cool,
             "Delta_S_II1_bounded_Nariai": dS_ii1,
+            "abs_err": abs(dS_gen_cool - dS_ii1),
+            "survival_trace": c_cap["raw_survival_trace"],
+        })
+
+    sds_gsl_nariai30_turnover = []
+    for k_cl in (0.0, 8.0, 16.0, 28.0, 36.0, 48.0, 60.0):
+        f_clk = odc.make_clock_profile(q_arr_gsl, "gamma_thermal", beta=beta_gsl, k_shape=k_cl).astype(np.complex128)
+        b_cap = u3._bounded_grouped_crossed_product_entropy(rho0_th, ints0, bath_probs, bath_ints, f_clk, dq_gsl, beta_gsl, E_tot_cap=30.0)
+        c_cap = u3._bounded_grouped_crossed_product_entropy(sig_cool, ints0, bath_probs, bath_ints, f_clk, dq_gsl, beta_gsl, E_tot_cap=30.0)
+        dS_ii1 = b_cap["S_II1_exact"] - c_cap["S_II1_exact"]
+        sds_gsl_nariai30_turnover.append({
+            "k_clock": k_cl,
+            "q_peak": k_cl / beta_gsl,
+            "Delta_S_gen": dS_gen_cool,
+            "Delta_S_II1_bounded_Nariai30": dS_ii1,
             "abs_err": abs(dS_gen_cool - dS_ii1),
             "survival_trace": c_cap["raw_survival_trace"],
         })
@@ -475,7 +737,7 @@ def run_pillar1_sds_and_clpw() -> Dict[str, Any]:
         ),
     }
 
-    q_fine = np.arange(0.0, 80.0 + 0.125, 0.25)
+    q_fine = np.arange(0.0, 140.0 + 0.125, 0.25)
     d_cache: Dict[Tuple[int, int], np.ndarray] = {}
     E_nar_phys = float(bc.H_BY_MAX)
     Lam_for_Enar = 1.0 / (9.0 * (E_nar_phys ** 2))
@@ -483,7 +745,7 @@ def run_pillar1_sds_and_clpw() -> Dict[str, Any]:
     goldilocks_nariai_sweeps: Dict[str, List[Dict[str, float]]] = {}
     for beta_v in (1.0, 1.25):
         rows_b = []
-        for k_cl in (0.0, 2.0, 4.0, 8.0, 12.0, 16.0, 20.0, 24.0, 28.0, 32.0, 36.0):
+        for k_cl in k_clock_sweep:
             fq = odc.make_clock_profile(q_fine, "gamma_thermal", beta=beta_v, k_shape=k_cl)
             m_cov = u3._fiberwise_double_cutoff_defect(
                 psi2_worst23, om2, Kx2, Ky2, q_fine, fq, B_tot=E_nar_phys, E_max_BY=E_nar_phys, D_cache=d_cache
@@ -491,15 +753,26 @@ def run_pillar1_sds_and_clpw() -> Dict[str, Any]:
             m_tight = u3._fiberwise_double_cutoff_defect(
                 psi2_worst23, om2, Kx2, Ky2, q_fine, fq, B_tot=140.0, E_max_BY=12.0, D_cache=d_cache
             )
+            raw_cov = float(m_cov["state_defect_l2"])
+            surv_cov = float(m_cov["survival_prob"])
+            norm_cov = raw_cov / math.sqrt(max(surv_cov, 1e-300))
+            raw_t12 = float(m_tight["state_defect_l2"])
+            surv_t12 = float(m_tight["survival_prob"])
+            norm_t12 = raw_t12 / math.sqrt(max(surv_t12, 1e-300))
             rows_b.append({
                 "beta": beta_v,
                 "k_clock": k_cl,
                 "E_Nariai_phys": E_nar_phys,
                 "Lambda_G2_at_Enar": Lam_for_Enar,
-                "covariant_Nariai_defect_l2": m_cov["state_defect_l2"],
-                "collapse_vs_undressed": undressed_B9_defect / max(m_cov["state_defect_l2"], 1e-30),
-                "survival_prob": m_cov["survival_prob"],
-                "tight_Nariai12_defect_l2": m_tight["state_defect_l2"],
+                "state_defect_l2": raw_cov,
+                "covariant_Nariai_defect_l2": raw_cov,
+                "normalized_state_defect_l2": norm_cov,
+                "collapse_vs_undressed": undressed_B9_defect / max(raw_cov, 1e-30),
+                "normalized_collapse_vs_undressed": undressed_B9_defect / max(norm_cov, 1e-30),
+                "survival_prob": surv_cov,
+                "tight_Nariai12_defect_l2": raw_t12,
+                "tight_Nariai12_survival_prob": surv_t12,
+                "tight_Nariai12_normalized_defect_l2": norm_t12,
             })
         goldilocks_nariai_sweeps[f"beta_{beta_v:.2f}"] = rows_b
 
@@ -513,14 +786,23 @@ def run_pillar1_sds_and_clpw() -> Dict[str, Any]:
         m_unc_sc = u3._fiberwise_double_cutoff_defect(
             psi2_worst23, om2, Kx2, Ky2, q_fine, fq_k32_b10, B_tot=140.0, E_max_BY=E_nar_scan, D_cache=d_cache
         )
+        raw_sc = float(m_sc["state_defect_l2"])
+        surv_sc = float(m_sc["survival_prob"])
+        norm_sc = raw_sc / math.sqrt(max(surv_sc, 1e-300))
         lambda_nariai_scan.append({
             "E_Nariai": E_nar_scan,
             "Lambda_G2": Lam_g2,
-            "covariant_defect_l2": m_sc["state_defect_l2"],
+            "state_defect_l2": raw_sc,
+            "covariant_defect_l2": raw_sc,
+            "normalized_state_defect_l2": norm_sc,
             "uncoupled_sharp_Nariai_defect_l2": m_unc_sc["state_defect_l2"],
-            "collapse_vs_undressed": undressed_B9_defect / max(m_sc["state_defect_l2"], 1e-30),
-            "survival_prob": m_sc["survival_prob"],
+            "collapse_vs_undressed": undressed_B9_defect / max(raw_sc, 1e-30),
+            "normalized_collapse_vs_undressed": undressed_B9_defect / max(norm_sc, 1e-30),
+            "survival_masking_ratio": norm_sc / max(raw_sc, 1e-300),
+            "survival_prob": surv_sc,
         })
+
+    sparse_jmax8_audit = run_sparse_jmax8_ceiling_and_smooth_audit(E_nar_phys)
 
     return {
         "symbolic_sds_checks": sym_checks,
@@ -530,11 +812,13 @@ def run_pillar1_sds_and_clpw() -> Dict[str, Any]:
         "observed_dark_energy_benchmark": obs_dark_energy_benchmark,
         "clpw_typeII1_smooth_gamma_rows": clpw_clock_rows,
         "sds_bounded_nariai_gsl_tightening": sds_gsl_tightening,
+        "sds_bounded_nariai30_gsl_turnover": sds_gsl_nariai30_turnover,
         "clpw_negative_control_II_infty_diff": S_broad_rel - S_narrow_rel,
         "undressed_Paper2_2body_B9_defect": undressed_B9_defect,
         "sparse_nariai_lean_checks": sparse_nariai_checks,
         "goldilocks_nariai_sweeps": goldilocks_nariai_sweeps,
         "lambda_nariai_covariance_scan_k32_b10": lambda_nariai_scan,
+        "sparse_jmax8_ceiling_and_smooth_audit": sparse_jmax8_audit,
     }
 
 
@@ -691,8 +975,8 @@ def solve_correspondence_point(
 
         x_at_dS_dA_min = math.sqrt(max(1e-6, -4.0 * c_log) / (16.0 * math.pi))
         lo = max(x_at_dS_dA_min, 0.5 * x0)
-        while _f(lo) > 0.0 and lo > x_at_dS_dA_min:
-            lo *= 0.9
+        while _f(lo) > 0.0 and lo > x_at_dS_dA_min * (1.0 + 1e-12):
+            lo = max(x_at_dS_dA_min, lo * 0.9)
         hi = max(2.0 * x0, lo + 2.0)
         while _f(hi) < 0.0:
             hi *= 1.5
@@ -736,6 +1020,8 @@ def solve_correspondence_point(
         "g_gap_MPl_std": g_gap,
         "g_s_4D": g_gap,
         "g_s_HP_sqrt_G_over_alphap": g_gap / math.sqrt(2.0 * alpha_slope),
+        "g_s_4D_over_g_s_HP_ratio": math.sqrt(2.0 * alpha_slope),
+        "alpha_prime_eff_M_gap_sq": 2.0 * alpha_slope,
         "G_N": G_N,
         "k_2": 8.0 * math.pi * G_N,
         "alpha_slope": alpha_slope,
@@ -897,8 +1183,28 @@ def run_pillar2_hp_p2_p4_bridge() -> Dict[str, Any]:
         },
     }
 
+    c_eff_sensitivity_sweep = []
+    sensitivity_scenarios = (
+        ("vs128_VS_cross", vs_g, 2.0),
+        ("vs128_k7_forced", math.sqrt(7.0 / (8.0 * math.pi)), float(vs128_k7["alpha_min_feas"])),
+        ("R12_absorptive_ref", m1["r12_m1_absorptive_ceiling_MPl_std"], 2.0),
+        ("R12_elastic_forced", float(r12_last["M_over_MPl_std"]), float(r12_last["alpha_min_feas"])),
+    )
+    for scen_name, g_scen, a_scen in sensitivity_scenarios:
+        for c_val in (1.0, 4.0, 6.0, 12.0):
+            pt = solve_correspondence_point(
+                f"{scen_name}_c{int(c_val)}", g_scen, a_scen, c_val, gamma0, include_verlinde=False
+            )
+            pt["scenario"] = scen_name
+            c_eff_sensitivity_sweep.append(pt)
+
     return {
         "gamma_SU2_inf": gamma0,
+        "coupling_convention_note": (
+            "Bridge A defines g_s_4D = g_gap = M_gap / M_Pl,std = sqrt(G_N), while Paper IV / Horowitz-Polchinski "
+            "defines g_s_HP_sqrt_G_over_alphap = sqrt(G_N / alpha'_eff) = g_gap / sqrt(2 * alpha_slope), so "
+            "g_s_4D / g_s_HP_sqrt_G_over_alphap = sqrt(2 * alpha_slope)."
+        ),
         "moonshot1_anchors": {
             "vs_cross": m1["vs_cross"],
             "r12_front3_elastic_ceiling_MPl_std": m1["r12_front3_elastic_ceiling_MPl_std"],
@@ -908,6 +1214,7 @@ def run_pillar2_hp_p2_p4_bridge() -> Dict[str, Any]:
         },
         "live_moonshot1_spotcheck": live_m1,
         "benchmark_correspondence_table": benchmark_table,
+        "c_eff_sensitivity_sweep": c_eff_sensitivity_sweep,
         "vs128_correspondence_curve_c12": vs128_curve_c12,
         "vs128_correspondence_curve_c24": vs128_curve_c24,
         "r12_correspondence_curve_c12": r12_curve_c12,
@@ -943,11 +1250,14 @@ def run_all() -> Dict[str, Any]:
     )
 
     p1 = run_pillar1_sds_and_clpw()
+    b125_36 = [r for r in p1["goldilocks_nariai_sweeps"]["beta_1.25"] if abs(r["k_clock"] - 36.0) < 1e-9][0]
+    gsl_map = {r["k_clock"]: r for r in p1["sds_bounded_nariai_gsl_tightening"]}
+    gsl_rebound = gsl_map[60.0]["abs_err"] / gsl_map[36.0]["abs_err"]
     append_decision(
         "pillar1_sds",
-        "Verified SdS Nariai ceiling, level lock k_dS=3*pi/(Lambda*G*hbar*gamma), CLPW max entropy, and Nariai boost collapse",
-        "Confirm exact Vieta area deficit, c_log=-3/2, continuous Type II_1 CLPW S_II1<=0, and >=1e8x boost collapse",
-        f"collapse={p1['goldilocks_nariai_sweeps']['beta_1.25'][-1]['collapse_vs_undressed']:.2e}x",
+        "Verified SdS Nariai ceiling, level lock, CLPW max entropy, k>36 GSL turnover, normalized masking, and jmax=8 smooth bump audit",
+        "Report raw and survival-normalized defect, k_clock>36 GSL rebound, j_max=8 ceiling spectators, and Wave 7B C^inf bump",
+        f"norm_collapse_k36={b125_36['normalized_collapse_vs_undressed']:.2e}x;gsl_rebound={gsl_rebound:.2f}x",
         "verified",
     )
 
@@ -991,6 +1301,15 @@ if __name__ == "__main__":
     p2 = res["pillar2_hp_p2_p4"]
     print(f"Elapsed: {res['meta']['elapsed_sec']:.2f}s")
     print("Pillar 1 SymPy pass:", p1["symbolic_sds_checks"]["pass"], "c_log_dS:", p1["c_log_dS_GC_from_level_lock"])
-    print("Pillar 1 Nariai collapse (b=1.25, k=36):", p1["goldilocks_nariai_sweeps"]["beta_1.25"][-1]["collapse_vs_undressed"])
+    b125_k36 = [r for r in p1["goldilocks_nariai_sweeps"]["beta_1.25"] if abs(r["k_clock"] - 36.0) < 1e-9][0]
+    gsl_map = {r["k_clock"]: r for r in p1["sds_bounded_nariai_gsl_tightening"]}
+    print(
+        "Pillar 1 Nariai collapse (b=1.25, k=36): raw=",
+        b125_k36["collapse_vs_undressed"],
+        "normalized=",
+        b125_k36["normalized_collapse_vs_undressed"],
+        "GSL k=36->60 rebound=",
+        gsl_map[60.0]["abs_err"] / gsl_map[36.0]["abs_err"],
+    )
     for r in p2["benchmark_correspondence_table"]:
         print(f"  {r['label']}: M_corr0={r['M_corr0_MPl_std']:.4f}, M_corrP2={r['M_corr_P2_MPl_std']:.4f}, S_P2={r['S_corr_P2_nats']:.2f}, k_BY_P2={r['k_BY_corr_P2']:.1f}")
