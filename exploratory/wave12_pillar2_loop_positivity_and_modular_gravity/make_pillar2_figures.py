@@ -332,10 +332,12 @@ def make_fig4_sm_vs_mssm_sdp_and_genus1(d2d: Dict[str, Any]) -> Dict[str, Path]:
     r8_sm = next(r for r in r8_rows if r["theory"] == "SM_plus_GR" and r["mu_label"] == "M_Z")
     r10_sm = next(r for r in r10_rows if r["theory"] == "SM_plus_GR" and r["mu_label"] == "M_Z")
     max_r10_cross = max(r["cross_solve_a3_minus_sqrt_a3sq"] for r in r10_rows)
+    dg0_pct = 100.0 * abs(r10_sm["g0_max"] - r8_sm["g0_max"]) / r8_sm["g0_max"]
+    da3_pct = 100.0 * abs(r10_sm["a3_max_soc"] - r8_sm["a3_max_soc"]) / r8_sm["a3_max_soc"]
     box_a = (
         f"R=8 -> R=10 Refinement (SM M_Z):\n"
-        f"g0_max: {r8_sm['g0_max']:.3f} -> {r10_sm['g0_max']:.3f} (0.29%)\n"
-        f"a3_max: {r8_sm['a3_max_soc']:.4f} -> {r10_sm['a3_max_soc']:.4f} (0.12%)\n"
+        f"g0_max: {r8_sm['g0_max']:.3f} -> {r10_sm['g0_max']:.3f} ({dg0_pct:.2f}%)\n"
+        f"a3_max: {r8_sm['a3_max_soc']:.4f} -> {r10_sm['a3_max_soc']:.4f} ({da3_pct:.2f}%)\n"
         f"R10 max SOC3 cross: {max_r10_cross:+.1e} (<=0)\n"
         f"MSSM |da3(M_Z)| 12.2x < SM"
     )
@@ -420,7 +422,7 @@ def make_fig4_sm_vs_mssm_sdp_and_genus1(d2d: Dict[str, Any]) -> Dict[str, Path]:
             bbox=dict(boxstyle="round,pad=0.32", facecolor="#F7F7F7", edgecolor="#BBBBBB"))
     ax.set_xlabel("String Coupling g_s")
     ax.set_ylabel("Broadening Magnitude |Delta g_0| / g_0 (%)")
-    ax.set_title("C. Spectral Broadening Kernel Bracket & String Fit")
+    ax.set_title("C. Spectral Broadening Bracket (Fixed v_6 = 3.0) & String Fit")
     ax.set_xlim(0.02, 0.84)
     ax.set_ylim(0.02, 160.0)
     ax.grid(True, which="both", alpha=0.25)

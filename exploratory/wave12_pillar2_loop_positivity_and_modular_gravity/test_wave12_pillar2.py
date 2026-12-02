@@ -54,6 +54,7 @@ def test_module2a_live_vs_partial_waves_and_herglotz_controls() -> None:
     lvl1 = pw["levels"][0]
     assert abs(lvl1["d4s"][0]["c_nJ"] - 1.0) < 1e-14
     assert abs(lvl1["d4s"][0]["c_Gamma_min"] - 0.25) < 1e-14
+    assert abs(lvl1["per_channel_max_c_Gamma_min_over_GNMgap2"] - 0.25) < 1e-14
     assert abs(lvl1["opt_hh_sum_over_GNMgap2"] - (11.0 / 36.0)) < 1e-14
 
     ws = m2a.compute_string_width_and_herglotz_scan(pw)
@@ -139,6 +140,7 @@ def test_module2c_live_helicity_rg_and_clarabel_1loop_sdp() -> None:
     assert tree_g0["feasible"] and tree_g0["rel_dual_gap"] < 1e-5
 
     ir_bb = m2c._compute_1loop_ir_cut_vector(sys_d, 0.0217, 0.10, include_sm=True)
+    assert ir_bb["ir_g2_shift"] == 0.0
     v_rhs = sys_d["v_pole"] - ir_bb["v_ir"]
     floors = (ir_bb["ir_g0_shift"], ir_bb["ir_g2_shift"])
     loop_g0_max = m2c._solve_sdp_case(sys_d, v_rhs, 0, maximize=True, lambda_pl_cap=0.0217, corner="std", eft_running_floors=floors)
@@ -214,6 +216,7 @@ def test_module2d_live_mssm_sdp_r10_genus1_l36_and_fw_flat() -> None:
     rg_sm_mz = m2d._compute_split_rg_shifts("SM_plus_GR", m_bb, pc.M_Z_GEV, lam_bb)
     rg_mssm_mz = m2d._compute_split_rg_shifts("MSSM_plus_GR", m_bb, pc.M_Z_GEV, lam_bb)
     assert rg_mssm_uv["n_eff_uv"] == 0 and rg_mssm_uv["delta_a3_2loop"] == 0.0
+    assert rg_sm_mz["dg2"] == 0.0 and rg_mssm_mz["dg2"] == 0.0
     assert rg_mssm_mz["dg0"] > rg_sm_mz["dg0"] > 0.0
     assert abs(rg_sm_mz["delta_a3_2loop"]) / abs(rg_mssm_mz["delta_a3_2loop"]) > 10.0
 
@@ -235,6 +238,11 @@ def test_module2d_live_mssm_sdp_r10_genus1_l36_and_fw_flat() -> None:
     for row in sdp_d["bridgeB_R10_refinement"]:
         assert row["in_solve_soc3_err"] < 1e-6
         assert row["cross_solve_a3_minus_sqrt_a3sq"] <= 0.0
+    sens = sdp_d["r10_svd_tol_sensitivity"]
+    assert sens["svd_tol_3e5_rows_kept"] < sens["svd_tol_1e8_rows_kept"] <= sens["svd_rows_total"]
+    fw_blk = d2d["fw_flat_vs_fw_b_broadening"]
+    assert all(abs(r["v_6"] - pc.V6_BENCHMARK) < 1e-12 for r in fw_blk["rows"])
+    assert all(abs(r["v_6"] - m2d.V6_LARGE_AREA) < 1e-12 for r in fw_blk["large_area_v6_6_point"])
     for pt in d2d["loop_shifted_string_compatibility"]["evaluated_points"]:
         assert pt["inside_R8_std_1loop"] and pt["inside_R8_noj0_1loop"] and pt["inside_R10_noj0_1loop"]
 

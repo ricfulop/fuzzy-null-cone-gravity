@@ -224,7 +224,7 @@ def make_figure2_echoes_and_snr(m1b: Dict[str, Any]) -> Dict[str, str]:
         ("LIGO_O5", 30.0, 100.0, "LIGO O5 (30 M_sun @ 100 Mpc)", cp.OKABE_ITO["yellow"], "-"),
         ("LIGO_O5", 100.0, 400.0, "LIGO O5 (100 M_sun @ 400 Mpc)", cp.OKABE_ITO["orange"], "--"),
         ("ET", 30.0, 400.0, "ET (30 M_sun @ 400 Mpc)", cp.OKABE_ITO["sky_blue"], "-."),
-        ("LISA", 1.0e6, 6700.0, "LISA (1e6 M_sun @ z=1)", "#ffffff", "-"),
+        ("LISA", 1.0e6, 6700.0, "LISA (M_det = 1e6 M_sun @ 6700 Mpc)", "#ffffff", "-"),
         ("ET", 100.0, 400.0, "ET (100 M_sun @ 400 Mpc)", cp.OKABE_ITO["vermilion"], "-"),
     ]
     for det, m_val, dl_val, lbl, col, ls in styles:
@@ -410,7 +410,7 @@ def make_figure4_kerr_and_td_echoes(m1d: Dict[str, Any]) -> Dict[str, str]:
 
     ax1.axhline(5.0, color=cp.OKABE_ITO["black"], linestyle=":", linewidth=1.6, label="SNR = 5 discovery threshold", zorder=4)
     ax1.axvline(0.68, color=cp.OKABE_ITO["grey"], linestyle="-.", linewidth=1.1, zorder=1)
-    ax1.text(0.665, 0.24, "GW150914\nchi = 0.68", fontsize=8.0, color=cp.OKABE_ITO["grey"], ha="right", va="bottom")
+    ax1.text(0.665, 0.42, "GW150914\nchi = 0.68", fontsize=8.0, color=cp.OKABE_ITO["grey"], ha="right", va="bottom")
 
     chi_c_o5 = crit["LIGO_O5_100Msun_400Mpc"]["chi_c_Boltzmann_SNR5"]
     chi_c_et = crit["ET_100Msun_400Mpc"]["chi_c_Boltzmann_SNR5"]
@@ -421,8 +421,17 @@ def make_figure4_kerr_and_td_echoes(m1d: Dict[str, Any]) -> Dict[str, str]:
     ax1.annotate(f"ET chi_c = {chi_c_et:.2f}", xy=(chi_c_et, 5.0), xytext=(0.17, 1.30),
                  arrowprops=dict(arrowstyle="->", color=cp.OKABE_ITO["vermilion"], lw=1.1),
                  fontsize=8.2, fontweight="bold", color=cp.OKABE_ITO["vermilion"])
-    ax1.text(0.03, 0.04, "Dashed curves: broadened U_q comb at eta_H = 0.335",
-             transform=ax1.transAxes, fontsize=7.9, color="#333333")
+    ax1.text(
+        0.98,
+        0.04,
+        "Dashed: broadened U_q comb (eta_H = 0.335)",
+        transform=ax1.transAxes,
+        ha="right",
+        va="bottom",
+        fontsize=7.6,
+        color="#333333",
+        bbox=dict(boxstyle="round,pad=0.25", fc="#ffffff", ec="#cccccc", alpha=0.92),
+    )
 
     ax1.set_xlabel("Dimensionless Kerr Spin chi = a / M")
     ax1.set_ylabel("Matched-Filter Echo SNR (log scale)")

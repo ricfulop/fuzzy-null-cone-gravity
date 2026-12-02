@@ -437,15 +437,15 @@ def _compute_1loop_ir_cut_vector(
     # In verify_positive_controls_physics.py:416, SM g0 coefficient 5458/1575 multiplies
     # kappa^2 / (64*pi^2) = G_N / (8*pi) (= lambda_pl / (8*pi) in M_new=1 units).
     # Multiplying by ln(M_new^2 / mu^2) = 2 * ln(M_new / mu) gives (lambda_pl / (4*pi)) * c_tot_ir * ln(M_new/mu).
-    # Evaluated as an exact crossing-symmetric analytic IR RG shift (dg0 * v_g0 + dg2 * v_g2):
-    # in b_raw = v_pole - v_eik, this leaves the UV ceiling g0_uv unchanged while lifting g0_min(mu) = dg0 > 0.
+    # At leading 1-loop log order, ln(M_new / mu) shifts R^4 (g_0) only, while D^4 R^4 (g_2) has dg2 = 0.0;
+    # c_gr_lowj = (261/30)/120 is a rational pure-GR low-spin proxy scaled consistently in G_N/(8*pi) units.
     c_sm_g0 = (4 * 16.0 + 45 * 58.0 + 12 * 232.0) / 1575.0 if include_sm else 0.0
-    c_gr_lowj = (261.0 / 30.0) / 120.0  # pure GR non-eikonal rational proxy scaled consistently in G_N/(8*pi) units
+    c_gr_lowj = (261.0 / 30.0) / 120.0
     c_tot_ir = c_sm_g0 + c_gr_lowj
     ln_m2 = 2.0 * math.log(max(1.0 / mu_over_m, 1.0))
     dg0 = (lambda_pl / (8.0 * math.pi)) * c_tot_ir * ln_m2
-    dg2 = (lambda_pl / (8.0 * math.pi)) * (c_sm_g0 / 12.0 + c_gr_lowj / 4.0) * ln_m2
-    v_ir += dg0 * sys_d["v_g0"] + dg2 * sys_d["v_g2"]
+    dg2 = 0.0
+    v_ir += dg0 * sys_d["v_g0"]
 
     pole_frac = float(np.linalg.norm(v_ir[: R + 1]) / max(np.linalg.norm(sys_d["v_pole"][: R + 1]), 1e-15))
     return {

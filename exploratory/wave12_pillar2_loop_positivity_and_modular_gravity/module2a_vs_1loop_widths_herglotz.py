@@ -105,6 +105,7 @@ def compute_exact_vs_partial_waves(dps: int = DPS, n_max: int = N_MAX) -> Dict[s
             cg_s_list: List[Dict[str, Any]] = []
             cg_d_list: List[Dict[str, Any]] = []
             opt_hh_sum = mp.mpf(0)
+            max_cg_min = mp.mpf(0)
 
             for J in range(0, 2 * n + 3):
                 c_s = (mp.mpf(2 * J + 1) / 2) * sum(
@@ -118,6 +119,7 @@ def compute_exact_vs_partial_waves(dps: int = DPS, n_max: int = N_MAX) -> Dict[s
                     # Optical theorem partial-wave unitarity floor for 0+ & 0- elastic:
                     # Im a_J(M_n^2) = n^2 c_{n,J} / (2(2J+1) c_Gamma) <= 2  => c_Gamma >= n^2 c / (4(2J+1))
                     cg_min = (mp.mpf(n * n) * c_s) / mp.mpf(4 * (2 * J + 1))
+                    max_cg_min = max(max_cg_min, cg_min)
                     opt_hh_sum += mp.mpf(n) * cg_min
                     cg_s_list.append(
                         {
@@ -138,6 +140,7 @@ def compute_exact_vs_partial_waves(dps: int = DPS, n_max: int = N_MAX) -> Dict[s
                     min_pos_c = min(min_pos_c, c_d)
                     # +- channel includes both (+-) and (-+) final states -> factor 2 in denominator instead of 4
                     cg_min_d = (mp.mpf(n * n) * c_d) / mp.mpf(2 * (2 * J + 1))
+                    max_cg_min = max(max_cg_min, cg_min_d)
                     opt_hh_sum += mp.mpf(n) * cg_min_d
                     cg_d_list.append(
                         {
@@ -172,6 +175,11 @@ def compute_exact_vs_partial_waves(dps: int = DPS, n_max: int = N_MAX) -> Dict[s
                     "cg_min_d_min": min(x["c_Gamma_min"] for x in cg_d_list),
                     "cg_min_d_max": max(x["c_Gamma_min"] for x in cg_d_list),
                     "opt_hh_sum_over_GNMgap2": float(opt_hh_sum),
+                    "per_channel_max_c_Gamma_min_over_GNMgap2": float(mp.mpf(n) * max_cg_min),
+                    "opt_hh_sum_note": (
+                        "Sum of n * c_Gamma_min across distinct (d4s, d4d44) channels "
+                        "(11/36 at n=1 vs 0.25 per-channel J=0 elastic unitarity wall)"
+                    ),
                     "leading_regge_d4s_J": lr_s["J"],
                     "leading_regge_d4s_cg_min": lr_s["c_Gamma_min"],
                     "leading_regge_d4d44_J": lr_d["J"],

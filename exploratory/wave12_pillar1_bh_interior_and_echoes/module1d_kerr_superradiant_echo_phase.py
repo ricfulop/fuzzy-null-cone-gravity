@@ -748,6 +748,7 @@ def run_module1d(write_outputs: bool = True, log_decision: bool = True) -> Dict[
     qnm_prev = complex(cp.LEAVER_M_OMEGA_220_REAL, cp.LEAVER_M_OMEGA_220_IMAG)
     spin_records: List[Dict[str, Any]] = []
     snr_matrix: Dict[str, List[Dict[str, Any]]] = {sc["name"]: [] for sc in detector_scenarios}
+    wall_phase_sens_099: Optional[Dict[str, Any]] = None
 
     for chi in chi_grid:
         th = kerr_horizon_thermo(chi)
@@ -782,6 +783,55 @@ def run_module1d(write_outputs: bool = True, log_decision: bool = True) -> Dict[
                 th["two_Omega_H_M"],
                 r_wall_pos_m=35.0,
             )
+
+        if abs(chi - 0.99) < 1e-9:
+            rw_360_boltz = evaluate_kerr_cavity_metrics(
+                w_grid,
+                sn["T_BH"],
+                sn["R_BH_left"],
+                r_boltz_arr,
+                qnm["M_omega_real"],
+                qnm["M_omega_imag"],
+                th["two_Omega_H_M"],
+                r_wall_pos_m=360.0,
+            )
+            rw_35_flip = evaluate_kerr_cavity_metrics(
+                w_grid,
+                sn["T_BH"],
+                sn["R_BH_left"],
+                -r_boltz_arr,
+                qnm["M_omega_real"],
+                qnm["M_omega_imag"],
+                th["two_Omega_H_M"],
+                r_wall_pos_m=35.0,
+            )
+            rw_360_etaH = evaluate_kerr_cavity_metrics(
+                w_grid,
+                sn["T_BH"],
+                sn["R_BH_left"],
+                kerr_uq_cfk_comb(w_grid, chi, float(eta_grid[4])),
+                qnm["M_omega_real"],
+                qnm["M_omega_imag"],
+                th["two_Omega_H_M"],
+                r_wall_pos_m=360.0,
+            )
+            e35_b = float(eta_sweep_metrics[0.0]["E_echo_over_E_QNM"])
+            e360_b = float(rw_360_boltz["E_echo_over_E_QNM"])
+            e35_flip = float(rw_35_flip["E_echo_over_E_QNM"])
+            e35_h = float(eta_sweep_metrics[float(eta_grid[4])]["E_echo_over_E_QNM"])
+            e360_h = float(rw_360_etaH["E_echo_over_E_QNM"])
+            wall_phase_sens_099 = {
+                "chi": float(chi),
+                "r_wall_35M_Boltzmann": e35_b,
+                "r_wall_360M_Boltzmann": e360_b,
+                "r_wall_35M_phase_flip_Boltzmann": e35_flip,
+                "r_wall_35M_etaH": e35_h,
+                "r_wall_360M_etaH": e360_h,
+                "rel_shift_360M_vs_35M_Boltzmann_pct": float(100.0 * (e360_b - e35_b) / e35_b),
+                "rel_shift_phase_flip_vs_default_pct": float(100.0 * (e35_flip - e35_b) / e35_b),
+                "rel_shift_360M_vs_35M_etaH_pct": float(100.0 * (e360_h - e35_h) / e35_h),
+                "max_loop_gain_Boltzmann_wall_independent": max_loop_boltz,
+            }
 
         berti_err = None
         if round(chi, 2) in BERTI_BENCHMARK_220:
@@ -918,6 +968,7 @@ def run_module1d(write_outputs: bool = True, log_decision: bool = True) -> Dict[
         "harmonic_crossings": harmonic_crossings,
         "detector_snr_matrix": snr_matrix,
         "critical_spins_and_thresholds": critical_spins,
+        "wall_and_phase_sensitivity_chi099": wall_phase_sens_099,
         "td_multiecho_verification": td_multiecho,
     }
 
@@ -945,7 +996,7 @@ def run_module1d(write_outputs: bool = True, log_decision: bool = True) -> Dict[
 
 
 if __name__ == "__main__":
-    res = run_module1d(write_outputs=True, log_decision=True)
+    res = run_module1d(write_outputs=True, log_decision=False)
     print(f"[Module 1D] Finished in {res['runtime_seconds']:.2f}s")
     print("Positive controls:", res["positive_controls"])
     for r in res["kerr_spin_sweep"]:

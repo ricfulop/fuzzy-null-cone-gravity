@@ -12,14 +12,14 @@ This study measures how gauged bosonic matrix models cross from integrable free 
 | GAHS scaling and Myers cliff | Fitted `nu = 0.2328` (`N=4`), `0.2781` (`N=6`); 7x drop at `mu >= 1.0..1.5` | Exact GAHS exponent `0.25`, `||G||_F <= 1.54e-12` across 36 runs | [module3b_results.json](module3b_results.json) |
 | Fuzzy-sphere scars vs KMS SDP (`SU(2)`) | 6 bulk-MAD scars (`> 3 sigma`, peak `8.11 sigma`), `F_max = 0.8751` | Matched `p_3=0` control `F_max = 0.2856`; `24/24` ED values inside KMS bounds | [module3c_eth_fuzzy_scars_vs_kms_sdp.py](module3c_eth_fuzzy_scars_vs_kms_sdp.py) |
 | Stage 2 scar convergence (`N_cut <= 80`) | `E_v1 - E_v0 -> 17.613`, `7` scars `> 3 sigma`, `BPS` vs `non-BPS` phase boundary | Converged `< 1e-3` from `N_cut=72` to `80`; `3/3` phase KMS SDP contained | [module3d_scar_convergence_and_myers_transition.py](module3d_scar_convergence_and_myers_transition.py) |
-| Stage 2 fine Myers cliff collapse | `beta_eps = 0.261 (N=4), 0.236 (N=6)`, `gamma_N = -0.549`, collapse `2.59..2.88` | Saddle bound `128^(1/4) = 3.364`; `max_rel_dE <= 3.53e-9`, `||G||_F <= 1.99e-12` | [module3d_results.json](module3d_results.json) |
+| Stage 2 fine Myers cliff collapse | `beta_eps = 0.260 (N=4), 0.212 (N=6)`, `gamma_N = -0.549`, collapse `2.59..2.96` | Saddle bound `128^(1/4) = 3.364`; `max_rel_dE <= 3.53e-9`, `||G||_F <= 1.99e-12` | [module3d_results.json](module3d_results.json) |
 | Pure-Init Lean 4.36.0 proofs | 6 theorems compiled with 0 `sorry` and 0 warnings | Verified offline with `#print axioms` | [wave12_pillar3_matrix_chaos_theorems.lean](wave12_pillar3_matrix_chaos_theorems.lean) |
 
 ---
 
 ## 1. Exact Singlet Quantum Chaos, Spectral Form Factor, and MSS Bound (`module3a`)
 
-[module3a_gauged_singlet_chaos_sff_otoc.py](module3a_gauged_singlet_chaos_sff_otoc.py) builds exact gauge-invariant singlet Fock Hamiltonians for `SU(2)` 2-matrix Yang-Mills (`dim = 2116` at `M_max = 90` in `(J_12 = 0, P = +1)`) and `SU(2)` 3-matrix BMN quantum mechanics (`dim = 1041` in `(J = 0, P = +1)` for `alpha = 0`, and `dim = 1906` in `J = 0` for `alpha = g * mu` where the Myers cubic term mixes parity). Ground-state virial residuals `|2<K> - 2*mu^2<R^2> - 3*alpha<M_3> - 4*g^2<Y_4>|` hold below `4.44e-15` across pure Yang-Mills sectors and below `6.38e-11` at `bmn_mu1.0_a2.0_fuzzy`.
+[module3a_gauged_singlet_chaos_sff_otoc.py](module3a_gauged_singlet_chaos_sff_otoc.py) builds exact gauge-invariant singlet Fock Hamiltonians for `SU(2)` 2-matrix Yang-Mills (`dim = 2116` at `M_max = 90` in `(J_12 = 0, P = +1)`) and `SU(2)` 3-matrix BMN quantum mechanics (`dim = 1041` in `(J = 0, P = +1)` for `alpha = 0`, and `dim = 1906` in `J = 0` for `alpha = g * mu` where the Myers cubic term mixes parity). Ground-state virial residuals `|2<K> - mu^2<R^2> - 3*alpha<M_3> - g^2<Y_4>|` hold below `4.44e-15` across pure Yang-Mills sectors and below `6.38e-11` at `bmn_mu1.0_a2.0_fuzzy`.
 
 ### Symmetry Sector Projection and Negative Controls
 
@@ -137,18 +137,18 @@ Scanning `mu in {1.5, 2.5, 3.5, 4.5}` separates two distinct revival regimes. On
 
 ### Universal Collapse of the Fine-Grid `SU(N <= 12)` Myers Trapping Cliff
 
-A `63`-trajectory fine sweep (`dmu = 0.10` across every cliff) confirms `max_rel_dE <= 3.53e-9` and `||G(t)||_F <= 1.99e-12` everywhere. Both `lambda_max` and `h_KS / N^2` plunge by `3.4x..5.6x` across `mu_c(N, eps)`. Equating the classical fuzzy-sphere saddle barrier density `V_bar / N^2 = mu^4 (N^2 - 1) / (128 g^2 N)` against `eps = E / N^2` predicts `mu_c(N, eps) ~ (g^2 N eps)^{1/4} / (N^2 - 1)^{1/4}`. Fitting our data gives `beta_eps = 0.261` (`N=4`) and `0.236` (`N=6`) vs `0.250`, and `gamma_N = -0.549` (`eps = 0.50`) vs `-0.500`, collapsing all 8 `(N, eps)` curves onto `x_c = mu_c (N^2 - 1)^{1/4} / (g^2 N eps)^{1/4} = 2.592..2.885` (`~0.82` of the saddle bound `128^(1/4) = 3.364`).
+A `63`-trajectory fine sweep (`dmu = 0.10` across every cliff) with unified tangent-basis sizes across `eps` (`K_tan = 32` full spectrum on `N = 4`; `K_tan = 32` matched partial top-32 sum on `N = 6`; and partial top-`K_tan = 10, 6` lower bounds on `N = 8, 12`) confirms `max_rel_dE <= 3.53e-9` and `||G(t)||_F <= 1.99e-12` everywhere. Under matched `K_tan`, both `lambda_max` and `h_KS / N^2` increase monotonically with energy density `eps` (`0.25 -> 0.50 -> 1.00`) in both `N = 4` and `N = 6` and plunge by `3.3x..5.6x` across `mu_c(N, eps)`. Equating the classical fuzzy-sphere saddle barrier density `V_bar / N^2 = mu^4 (N^2 - 1) / (128 g^2 N)` against `eps = E / N^2` predicts `mu_c(N, eps) ~ (g^2 N eps)^{1/4} / (N^2 - 1)^{1/4}`. Fitting our data gives `beta_eps = 0.260` (`N=4`) and `0.212` (`N=6`) vs `0.250`, and `gamma_N = -0.549` (`eps = 0.50`) vs `-0.500`, collapsing all 8 `(N, eps)` curves onto `x_c = mu_c (N^2 - 1)^{1/4} / (g^2 N eps)^{1/4} = 2.592..2.955` (`~0.82` of the saddle bound `128^(1/4) = 3.364`).
 
-| Curve `(N, eps)` | `mu_c` (midpoint) | Steepest `mu` | `lambda_max` drop | `h_KS / N^2` drop | Scaled `x_c` | `max_rel_dE` |
-| :--- | ---: | ---: | :--- | :--- | ---: | ---: |
-| `N=4, eps=0.25` | 0.960 | 0.95 | `0.279 -> 0.070` (`0.251`) | `0.144 -> 0.040` | 2.672 | `2.90e-09` |
-| `N=4, eps=0.50` | 1.163 | 1.15 | `0.312 -> 0.079` (`0.253`) | `0.304 -> 0.099` | 2.722 | `1.99e-09` |
-| `N=4, eps=1.00` | 1.378 | 1.35 | `0.385 -> 0.073` (`0.191`) | `0.191 -> 0.044` | 2.713 | `2.21e-09` |
-| `N=6, eps=0.25` | 0.839 | 0.85 | `0.296 -> 0.086` (`0.290`) | `0.074 -> 0.025` | 2.885 | `2.28e-09` |
-| `N=6, eps=0.50` | 0.949 | 0.95 | `0.332 -> 0.087` (`0.262`) | `0.226 -> 0.075` | 2.745 | `2.00e-09` |
-| `N=6, eps=1.00` | 1.163 | 1.15 | `0.393 -> 0.087` (`0.221`) | `0.112 -> 0.023` | 2.830 | `2.50e-09` |
-| `N=8, eps=0.50` | 0.840 | 0.85 | `0.318 -> 0.077` (`0.243`) | `0.044 -> 0.010` | 2.813 | `3.13e-09` |
-| `N=12, eps=0.50` | 0.630 | 0.65 | `0.349 -> 0.062` (`0.178`) | `0.014 -> 0.003` | 2.592 | `3.53e-09` |
+| Curve `(N, eps)` | `K_tan` (KS scope) | `mu_c` (midpoint) | Steepest `mu` | `lambda_max` drop | `h_KS / N^2` drop | Scaled `x_c` | `max_rel_dE` |
+| :--- | :--- | ---: | ---: | :--- | :--- | ---: | ---: |
+| `N=4, eps=0.25` | 32 (full exact) | 0.950 | 0.95 | `0.294 -> 0.075` (`0.254`) | `0.245 -> 0.066` | 2.644 | `2.90e-09` |
+| `N=4, eps=0.50` | 32 (full exact) | 1.163 | 1.15 | `0.312 -> 0.079` (`0.253`) | `0.304 -> 0.099` | 2.722 | `1.99e-09` |
+| `N=4, eps=1.00` | 32 (full exact) | 1.362 | 1.35 | `0.391 -> 0.081` (`0.207`) | `0.323 -> 0.085` | 2.681 | `2.21e-09` |
+| `N=6, eps=0.25` | 32 (partial top-32) | 0.859 | 0.85 | `0.282 -> 0.084` (`0.299`) | `0.169 -> 0.059` | 2.955 | `2.28e-09` |
+| `N=6, eps=0.50` | 32 (partial top-32) | 0.947 | 0.95 | `0.352 -> 0.093` (`0.263`) | `0.193 -> 0.064` | 2.739 | `2.00e-09` |
+| `N=6, eps=1.00` | 32 (partial top-32) | 1.152 | 1.15 | `0.400 -> 0.087` (`0.218`) | `0.240 -> 0.055` | 2.802 | `2.50e-09` |
+| `N=8, eps=0.50` | 10 (partial lower bd) | 0.840 | 0.85 | `0.318 -> 0.077` (`0.243`) | `0.044 -> 0.010` | 2.813 | `3.13e-09` |
+| `N=12, eps=0.50` | 6 (partial lower bd) | 0.630 | 0.65 | `0.349 -> 0.062` (`0.178`) | `0.014 -> 0.003` | 2.592 | `3.53e-09` |
 
 ![Scar Tower Cutoff Convergence, BPS vs Non-BPS Phase Scan, and Myers Cliff Collapse](figures/fig4_scar_cutoff_convergence_and_myers_cliff.png)
 
@@ -167,6 +167,8 @@ A `63`-trajectory fine sweep (`dmu = 0.10` across every cliff) confirms `max_rel
 | `su3_cayley_hamilton_trace_identity` | Universal `sl(3)` identity `6 A^3 - 3 Tr(A^2) A - 2 Tr(A^3) I_3 = 0` and `2 Tr(A^4) = Tr(A^2)^2` | `[propext, Classical.choice, Quot.sound]` |
 | `bmn_scar_cutoff_stability_and_myers_threshold` | Scar spacing error bound under cutoff shifts and monotone saddle-barrier threshold `mu^4 (N^2 - 1)` | `[propext, Classical.choice, Quot.sound]` |
 
+Note: `mss_chaos_bound_scaling_monotone` and `bmn_scar_cutoff_stability_and_myers_threshold` are algebraic `Int`/`Nat` scaling/threshold proxy theorems rather than real-analytic thermal correlator proofs (real-time OTOC and fuzzy-scar ED convergence are verified numerically in `module3a` and `module3d`).
+
 Running `pytest -p no:cacheprovider -v exploratory/wave12_pillar3_matrix_chaos_and_eth/test_wave12_pillar3.py` passes all `7/7` tests, checking strict finite JSON across `module3{a,b,c,d}_results.json`, zero banned tokens across deliverables, live `SU2TwoMatrixED` and `SU2ThreeMatrixED` truncation checks, live Yoshida trajectories (`||G||_F < 1e-11`, `|dE/E| < 1e-8`), scar revivals and `Clarabel` KMS SDP containment, Stage 2 `N_cut <= 80` convergence and `mu_c(N, eps)` collapse, offline Lean 4 compilation, and `pdffonts` Arial-only validation (`ArialMT` and `Arial-BoldMT` only) across all four figure triplets ([make_pillar3_figures.py](make_pillar3_figures.py)). See [decisions.tsv](decisions.tsv) for the full chronological decision log.
 
 ---
@@ -174,7 +176,7 @@ Running `pytest -p no:cacheprovider -v exploratory/wave12_pillar3_matrix_chaos_a
 ## 6. Limitations and Open Caveats
 
 1. **Gauge-invariant OTOC probes**: Raw matrix entries `X_1, P_1` are gauge-variant and annihilate or mix out of singlet sectors, so [module3a_gauged_singlet_chaos_sff_otoc.py](module3a_gauged_singlet_chaos_sff_otoc.py) evaluates thermal OTOCs on the gauge-singlet canonical conjugate pair `(Tr(X^2), 2K)`. At Hilbert-space dimensions `1041..2116`, the pre-Ehrenfest interval ends near `t_Th ~ 0.35..0.95`, constraining fitted quantum exponents well below the asymptotic `2 * pi * T` MSS bound.
-2. **Script wall-clock budgets**: Keeping full resolution (`N_cut <= 80`, `63` fine-grid trajectories with `dt = 0.002..0.004`, and `3` Clarabel KMS solves) caused [module3b_sun_benettin_lyapunov_mps.py](module3b_sun_benettin_lyapunov_mps.py) (`262.34s`), [module3c_eth_fuzzy_scars_vs_kms_sdp.py](module3c_eth_fuzzy_scars_vs_kms_sdp.py) (`185.10s`), and [module3d_scar_convergence_and_myers_transition.py](module3d_scar_convergence_and_myers_transition.py) (`319.10s`) to exceed their `180s` (`120s` for Stage 2) soft runtime targets, while [module3a_gauged_singlet_chaos_sff_otoc.py](module3a_gauged_singlet_chaos_sff_otoc.py) ran in `113.55s`.
-3. **Partial vs full Kolmogorov-Sinai entropy at `N >= 8`**: Full positive Lyapunov sums `h_KS / N^2` are complete through `N = 6` in 3-matrix BMN (`0.3224` from `K_tan = 68`) and `N = 2` in 4-matrix BFSS (`0.2421`). Larger rank runs (`N = 8, 12` in 3-matrix and `N >= 3` in 4-matrix) track the top `K_tan = 6..20` tangent vectors and report lower bounds on the total KS entropy density.
+2. **Script wall-clock budgets**: Keeping full resolution (`N_cut <= 80`, `63` fine-grid trajectories with uniform `K_tan = 32` across `N = 4, 6` and `dt = 0.002..0.004`, plus `3` Clarabel KMS solves) caused [module3b_sun_benettin_lyapunov_mps.py](module3b_sun_benettin_lyapunov_mps.py) (`262.34s`), [module3c_eth_fuzzy_scars_vs_kms_sdp.py](module3c_eth_fuzzy_scars_vs_kms_sdp.py) (`185.10s`), and [module3d_scar_convergence_and_myers_transition.py](module3d_scar_convergence_and_myers_transition.py) (`344.56s`) to exceed their `180s` (`120s` for Stage 2) soft runtime targets, while [module3a_gauged_singlet_chaos_sff_otoc.py](module3a_gauged_singlet_chaos_sff_otoc.py) ran in `113.55s`.
+3. **Partial vs full Kolmogorov-Sinai entropy at `N >= 6`**: Full positive Lyapunov sums `h_KS / N^2` are complete through `N = 4` on all fine-grid Myers sweeps (`K_tan = 32` >= 30 positive pairs), through `N = 6` in Stage 1 3-matrix BMN (`0.3224` from `K_tan = 68`), and `N = 2` in 4-matrix BFSS (`0.2421`). Larger/matched sweeps (`N = 6` with matched `K_tan = 32` across `eps`, `N = 8, 12` in 3-matrix with `K_tan = 10, 6`, and `N >= 3` in 4-matrix) report partial lower bounds on total KS entropy density.
 4. **Non-BPS Fock edge at large radius and squeezed basis cutoff**: In `SU(2)` 2-matrix at `M_max = 90, omega = 2.0`, the `mu = 1.0, g = 0` check up to level #400 has `8.82e-5` cutoff error (`< 1e-11` in matched-omega live check). On the non-BPS `alpha = 1.5 * mu` 3-matrix branch at `N_cut = 64`, `R^2_cl` expands to `37.5..121.5` for `mu >= 2.5`, producing truncation shifts `dE_0 = 0.193` (`mu=2.5`), `8.02` (`mu=3.5`), and `62.68` (`mu=4.5`) between `N_cut = 52` and `64`, whereas all BPS `alpha = mu` points converge below `7.5e-14`.
 5. **Finite-`N` scope of KMS bounds**: Degree-8 `SU(2)` KMS SDPs provide sound outer operator enclosures for finite-`N` trace/KMS states, not tight high-temperature predictions, and neither finite-`N` ED nor classical Lyapunov exponents prove large-`N` holographic duality without higher-degree multi-rank bootstrap closures.

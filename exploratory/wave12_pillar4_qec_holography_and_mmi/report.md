@@ -118,4 +118,6 @@ File [wave12_pillar4_qec_holography_theorems.lean](wave12_pillar4_qec_holography
 - `hyperbolic_vs_spherical_boundary_capacity_bound` and `concrete_network_capacities`: `N_b = 4V - 2E_int` forces `N_b = 2V + 2 > V` on hyperbolic trees versus `N_b <= V` on closed spherical polyhedra and `N_b < V` on shrinking de Sitter caps.
 - `spin1_higher_bond_capacity_and_mmi_gain` and `spin1_concrete_capacity_and_goldilocks_witness`: induction proof of `2^n < 3^n`, higher-bond RT reduction, and additive Goldilocks `delta_JLMS <= eps_goal` preservation (`3^4 = 81`, `3^6 = 729`, `10 <= 12 <= 35`).
 
+Scope note: `knill_laflamme_erasure_unitary_recovery_witness` restricts recovery weights `w0, w1` to `{0, +-1}` over `Int`, and `jlms_data_processing_monotonicity_gap` / `spin1_higher_bond_capacity_and_mmi_gain` formalize additive integer budget/capacity inequalities; full continuous operator recovery and relative-entropy DPI are verified numerically in Modules 4a–4d.
+
 All automated checks in [test_wave12_pillar4.py](test_wave12_pillar4.py) execute via `pytest -p no:cacheprovider -v`, checking live `G_q` (`j=1/2` and `j=1`), live `[[5,1,3]]`, `module4a/4b/4c/4d` JSONs, `module4c` parity, Lean 4 offline compilation, `pdffonts` `ArialMT`/`Arial-BoldMT` enforcement across [figures](figures/), zero NaNs, relative-only links, and zero banned tokens.

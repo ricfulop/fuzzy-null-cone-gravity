@@ -44,20 +44,20 @@ def _compute_split_rg_shifts(
     mu_gev: float,
     lambda_pl: float,
 ) -> Dict[str, float]:
-    """Compute exact 1-loop (dg0, dg2) and 2-loop delta_a3 RG shifts with optional MSSM split threshold."""
+    """Compute 1-loop leading-log dg0 (dg2=0, C_GR_LOWJ rational low-spin GR proxy) and 2-loop delta_a3 RG shifts."""
     assert m_new_gev > mu_gev > 0.0
     ln_full = math.log(m_new_gev / mu_gev)
     if theory == "Pure_GR":
         c_tot = C_GR_LOWJ
         dg0 = (lambda_pl / (8.0 * math.pi)) * c_tot * (2.0 * ln_full)
-        dg2 = (lambda_pl / (8.0 * math.pi)) * (C_GR_LOWJ / 4.0) * (2.0 * ln_full)
+        dg2 = 0.0
         da3 = -(2.0 / (160.0 * (math.pi ** 2))) * (lambda_pl ** 2) * ln_full
         return {"dg0": dg0, "dg2": dg2, "delta_a3_2loop": da3, "ln_total": ln_full, "n_eff_uv": 2}
 
     if theory == "SM_plus_GR":
         c_tot = C_SM_G0 + C_GR_LOWJ
         dg0 = (lambda_pl / (8.0 * math.pi)) * c_tot * (2.0 * ln_full)
-        dg2 = (lambda_pl / (8.0 * math.pi)) * (C_SM_G0 / 12.0 + C_GR_LOWJ / 4.0) * (2.0 * ln_full)
+        dg2 = 0.0
         da3 = -(-60.0 / (160.0 * (math.pi ** 2))) * (lambda_pl ** 2) * ln_full
         return {"dg0": dg0, "dg2": dg2, "delta_a3_2loop": da3, "ln_total": ln_full, "n_eff_uv": -60}
 
@@ -70,10 +70,7 @@ def _compute_split_rg_shifts(
         c_hi = C_MSSM_G0 + C_GR_LOWJ
         c_lo = C_SM_G0 + C_GR_LOWJ
         dg0 = (lambda_pl / (8.0 * math.pi)) * (c_hi * 2.0 * ln_susy + c_lo * 2.0 * ln_sm)
-        dg2 = (lambda_pl / (8.0 * math.pi)) * (
-            (C_MSSM_G0 / 12.0 + C_GR_LOWJ / 4.0) * 2.0 * ln_susy
-            + (C_SM_G0 / 12.0 + C_GR_LOWJ / 4.0) * 2.0 * ln_sm
-        )
+        dg2 = 0.0
         da3 = -(-60.0 / (160.0 * (math.pi ** 2))) * (lambda_pl ** 2) * ln_sm
         return {
             "dg0": dg0,
@@ -269,20 +266,19 @@ def _solve_rescaled_sdp(
         "a3sq": float(eft_vals[2]),
         "a3": float(eft_vals[3]),
         "soc3_scale": scale,
+        "svd_rows_kept": rank,
+        "svd_rows_total": int(A_raw.shape[0]),
     }
 
 
-def _solve_bundle(
+def _build_ir_rhs_and_floors(
     sys_d: Dict[str, Any],
     theory: str,
     m_new_gev: float,
     mu_gev: float,
     lambda_pl: float,
-    corner: str = "std",
-    svd_tol: float = 1e-12,
-    balanced_soc: bool = True,
-) -> Dict[str, Any]:
-    """Run (g0_min, g0_max, g2_min, g2_max, a3sq_max, a3_max) for a fixed theory & scale."""
+) -> Tuple[np.ndarray, Tuple[float, float], Dict[str, Any], float]:
+    """Build 1-loop IR-subtracted crossing RHS vector and (dg0, dg2) RG floors."""
     mu_over_m = mu_gev / m_new_gev
     v_eik_pure = np.zeros_like(sys_d["v_pole"])
     from scipy.special import j0 as sp_j0, k0 as sp_k0
@@ -305,6 +301,21 @@ def _solve_bundle(
     v_ir = v_eik_pure + rg["dg0"] * sys_d["v_g0"] + rg["dg2"] * sys_d["v_g2"]
     v_rhs = sys_d["v_pole"] - v_ir
     fl = (rg["dg0"], rg["dg2"])
+    return v_rhs, fl, rg, mu_over_m
+
+
+def _solve_bundle(
+    sys_d: Dict[str, Any],
+    theory: str,
+    m_new_gev: float,
+    mu_gev: float,
+    lambda_pl: float,
+    corner: str = "std",
+    svd_tol: float = 1e-12,
+    balanced_soc: bool = True,
+) -> Dict[str, Any]:
+    """Run (g0_min, g0_max, g2_min, g2_max, a3sq_max, a3_max) for a fixed theory & scale."""
+    v_rhs, fl, rg, mu_over_m = _build_ir_rhs_and_floors(sys_d, theory, m_new_gev, mu_gev, lambda_pl)
 
     r0_hi = _solve_rescaled_sdp(sys_d, v_rhs, 0, True, lambda_pl, corner, fl, svd_tol, balanced_soc)
     r0_lo = _solve_rescaled_sdp(sys_d, v_rhs, 0, False, lambda_pl, corner, fl, svd_tol, balanced_soc)
@@ -347,6 +358,8 @@ def _solve_bundle(
         "statuses": [r0_hi["status"], r0_lo["status"], r2_hi["status"], r2_lo["status"], ra3sq["status"], ra3["status"]],
         "max_rel_dual_gap": max(r["rel_dual_gap"] for r in (r0_hi, r0_lo, r2_hi, r2_lo, ra3sq, ra3)),
         "max_rel_eq_res": max(r["rel_eq_res"] for r in (r0_hi, r0_lo, r2_hi, r2_lo, ra3sq, ra3)),
+        "svd_rows_kept": int(r0_hi["svd_rows_kept"]),
+        "svd_rows_total": int(r0_hi["svd_rows_total"]),
     }
 
 
@@ -506,41 +519,50 @@ def run_genus1_moduli_and_l36(g2_noj0_r8: float, g2_noj0_r10: float) -> Dict[str
     return {"L_grid": l_list, "geometries": geom_rows}
 
 
+def _eval_fw_rows_for_point(g_s: float, v6: float) -> List[Dict[str, Any]]:
+    """Evaluate causal FW-B vs FW-flat broadening shifts at fixed (g_s, v_6)."""
+    gn_mgap2 = pc.gn_mgap2_4d(g_s, v6)
+    gamma_hh = (11.0 / 36.0) * gn_mgap2
+    gamma_ot = (1.0 / (4.0 * math.pi * v6)) * (g_s ** 2)
+    out: List[Dict[str, Any]] = []
+    for br_name, gam in (("4d_optical_hh", gamma_hh), ("4d_ot_inclusive", gamma_ot)):
+        k_res = {}
+        for kname in ("FW-B", "FW-flat", "FW-flat-sym"):
+            moms = _fw_moments_kernel(gam, kname)
+            dg0_pct = 100.0 * (moms["E_mu_m3"] - 1.0)
+            dg2_pct = 100.0 * (moms["E_mu_m5"] - 1.0)
+            dg3_pct = 100.0 * (moms["E_mu_m6"] - 1.0)
+            k_res[kname] = {
+                "g0": pc.VS_TREE_G0 * moms["E_mu_m3"],
+                "g2": pc.VS_TREE_G2 * moms["E_mu_m5"],
+                "g3": pc.VS_TREE_G3 * moms["E_mu_m6"],
+                "delta_g0_pct": dg0_pct,
+                "delta_g2_pct": dg2_pct,
+                "delta_g3_pct": dg3_pct,
+            }
+        out.append(
+            {
+                "g_s": float(g_s),
+                "v_6": float(v6),
+                "branch": br_name,
+                "gamma_1_over_M1": gam,
+                "analytic_flat_g0_pct_est": -100.0 * (6.0 / math.pi) * gam * math.log(1.0 / max(gam, 1e-12)),
+                "kernels": k_res,
+            }
+        )
+    return out
+
+
 def run_fw_flat_vs_fw_b_comparison() -> Dict[str, Any]:
-    """Compare FW-B (O(sqrt(gamma))) vs FW-flat (O(gamma*ln(1/gamma))) across g_s."""
-    gs_list = [0.05, 0.10, 0.25, pc.G_S_BENCHMARK, G_S_LARGE_AREA, 0.80]
+    """Compare FW-B (O(sqrt(gamma))) vs FW-flat (O(gamma*ln(1/gamma))) at fixed v_6=3.0 plus separate v_6=6.0 point."""
+    gs_list = [0.05, 0.10, 0.25, pc.G_S_BENCHMARK, 0.65, 0.80]
     rows: List[Dict[str, Any]] = []
     for g_s in gs_list:
-        v6 = V6_LARGE_AREA if abs(g_s - G_S_LARGE_AREA) < 1e-6 else pc.V6_BENCHMARK
-        gn_mgap2 = pc.gn_mgap2_4d(g_s, v6)
-        gamma_hh = (11.0 / 36.0) * gn_mgap2
-        gamma_ot = (1.0 / (4.0 * math.pi * v6)) * (g_s ** 2)
-        for br_name, gam in (("4d_optical_hh", gamma_hh), ("4d_ot_inclusive", gamma_ot)):
-            k_res = {}
-            for kname in ("FW-B", "FW-flat", "FW-flat-sym"):
-                moms = _fw_moments_kernel(gam, kname)
-                dg0_pct = 100.0 * (moms["E_mu_m3"] - 1.0)
-                dg2_pct = 100.0 * (moms["E_mu_m5"] - 1.0)
-                dg3_pct = 100.0 * (moms["E_mu_m6"] - 1.0)
-                k_res[kname] = {
-                    "g0": pc.VS_TREE_G0 * moms["E_mu_m3"],
-                    "g2": pc.VS_TREE_G2 * moms["E_mu_m5"],
-                    "g3": pc.VS_TREE_G3 * moms["E_mu_m6"],
-                    "delta_g0_pct": dg0_pct,
-                    "delta_g2_pct": dg2_pct,
-                    "delta_g3_pct": dg3_pct,
-                }
-            rows.append(
-                {
-                    "g_s": float(g_s),
-                    "v_6": v6,
-                    "branch": br_name,
-                    "gamma_1_over_M1": gam,
-                    "analytic_flat_g0_pct_est": -100.0 * (6.0 / math.pi) * gam * math.log(1.0 / max(gam, 1e-12)),
-                    "kernels": k_res,
-                }
-            )
-    return {"rows": rows}
+        rows.extend(_eval_fw_rows_for_point(float(g_s), pc.V6_BENCHMARK))
+    return {
+        "rows": rows,
+        "large_area_v6_6_point": _eval_fw_rows_for_point(G_S_LARGE_AREA, V6_LARGE_AREA),
+    }
 
 
 def main() -> None:
@@ -587,6 +609,28 @@ def main() -> None:
     # Also test SOC3 unscaled vs balanced_soc parity at Bridge B R=8 & R=10
     soc3_check_r8_k1 = _solve_bundle(sys8, "SM_plus_GR", m_bb, 0.1 * m_bb, lam_bb, "std", 1e-12, False)
     soc3_check_r10_k1 = _solve_bundle(sys10, "SM_plus_GR", m_bb, 0.1 * m_bb, lam_bb, "std", 3e-5, False)
+
+    # Sensitivity check at R=10 (Bridge B, SM_plus_GR, mu=M_Z): svd_tol=3e-5 (42/46 rows) vs svd_tol=1e-8 (45/46 rows)
+    v_rhs_sens, fl_sens, _, _ = _build_ir_rhs_and_floors(sys10, "SM_plus_GR", m_bb, pc.M_Z_GEV, lam_bb)
+    r10_1e8_g0 = _solve_rescaled_sdp(sys10, v_rhs_sens, 0, True, lam_bb, "std", fl_sens, 1e-8, True)
+    r10_1e8_g2 = _solve_rescaled_sdp(sys10, v_rhs_sens, 1, True, lam_bb, "std", fl_sens, 1e-8, True)
+    r10_sm_mz_ref = next(r for r in r10_refinement if r["theory"] == "SM_plus_GR" and r["mu_label"] == "M_Z")
+    r10_svd_sens = {
+        "theory": "SM_plus_GR",
+        "mu_label": "M_Z",
+        "svd_tol_3e5": 3e-5,
+        "svd_tol_3e5_rows_kept": r10_sm_mz_ref["svd_rows_kept"],
+        "svd_rows_total": r10_sm_mz_ref["svd_rows_total"],
+        "g0_max_3e5": r10_sm_mz_ref["g0_max"],
+        "g2_max_3e5": r10_sm_mz_ref["g2_max"],
+        "rel_eq_res_3e5": r10_sm_mz_ref["max_rel_eq_res"],
+        "svd_tol_1e8": 1e-8,
+        "svd_tol_1e8_rows_kept": r10_1e8_g0["svd_rows_kept"],
+        "g0_max_1e8": r10_1e8_g0["obj_phys"],
+        "g2_max_1e8": r10_1e8_g2["obj_phys"],
+        "status_1e8": [r10_1e8_g0["status"], r10_1e8_g2["status"]],
+        "rel_eq_res_1e8": max(r10_1e8_g0["rel_eq_res"], r10_1e8_g2["rel_eq_res"]),
+    }
 
     print("[Module 2d] Running L=36 (T^2)^3 moduli/anisotropy scan & FW-flat vs FW-B broadening...")
     genus1_conv = run_genus1_moduli_and_l36(noj0_r8, noj0_r10)
@@ -662,6 +706,7 @@ def main() -> None:
             "wave10_pillar2_R8": wave10_rows,
             "soc3_k1_check_R8": soc3_check_r8_k1,
             "soc3_k1_check_R10": soc3_check_r10_k1,
+            "r10_svd_tol_sensitivity": r10_svd_sens,
         },
         "loop_shifted_string_compatibility": {
             "bounds_R8_std": sdp_w10_std_r8,
@@ -684,10 +729,10 @@ def main() -> None:
     max_r10_cross = max(r["cross_solve_a3_minus_sqrt_a3sq"] for r in r10_refinement)
     fw_hh = next(r for r in fw_comp["rows"] if abs(r["g_s"] - pc.G_S_BENCHMARK) < 1e-6 and r["branch"] == "4d_optical_hh")
     pc.append_decision(
-        "Module2d_Stage2_Bakeoff",
-        "Run SM vs MSSM vs Pure GR 1-loop Clarabel SDP bakeoff (R=8 & R=10), L=36 (T^2)^3 geometry scan, and FW-flat vs FW-B check",
-        "MSSM suppresses Bridge B 2-loop a3(M_Z) by 12.15x, R=10 agrees within 1% of R=8 with zero positive SOC3 inversion, Wave 10 string points stay inside 1-loop bounds, and FW-flat reduces threshold shifts",
-        f"max_R8_cross={max_r8_cross:.2e}, max_R10_cross={max_r10_cross:.2e}, soc3_k1_R8_cross={soc3_check_r8_k1['cross_solve_a3_minus_sqrt_a3sq']:.2e}, SM_da3_MZ={sm_mz['delta_a3_2loop']:.3e}, MSSM_da3_MZ={mssm_mz['delta_a3_2loop']:.3e}, L36_diff={g_bm['max_diff_L36_vs_L24']:.2e}, v6_6_in_noj0_g2={g_v6_6['benchmark_eft_4d']['inside_no_j0_g2_R8']}",
+        "audit_fix",
+        "Re-run Module 2d with leading-log dg2=0.0, fixed v_6=3.0 FW-flat sweep, and R=10 svd_tol sensitivity check",
+        "Cross-pillar pro audit (07d1928c) flagged ungrounded dg2 proxy, mid-sweep v_6=3->6->3 jump, and 42/46 SVD row disclosure",
+        f"max_R8_cross={max_r8_cross:.2e}, max_R10_cross={max_r10_cross:.2e}, SM_da3_MZ={sm_mz['delta_a3_2loop']:.3e}, MSSM_da3_MZ={mssm_mz['delta_a3_2loop']:.3e}, R10_1e8_g0={r10_svd_sens['g0_max_1e8']:.3f} ({r10_svd_sens['svd_tol_1e8_rows_kept']}/{r10_svd_sens['svd_rows_total']}), L36_diff={g_bm['max_diff_L36_vs_L24']:.2e}",
         f"PASS ({elapsed:.2f}s) -> {out.name}",
     )
     print(

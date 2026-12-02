@@ -387,7 +387,7 @@ def make_fig4_scar_convergence_and_myers_cliff(m3d: Dict) -> Dict[str, str]:
 
     # Panel (c): Collapsed Fine-Grid Myers Cliff across N=4,6,8,12 and eps=0.25..1.00
     ax = axes[2]
-    ax.axvspan(2.59, 2.89, color=OKABE_ITO["sky_blue"], alpha=0.22, label="Collapsed cliff (x_c ~ 2.75)")
+    ax.axvspan(2.59, 2.96, color=OKABE_ITO["sky_blue"], alpha=0.22, label="Collapsed cliff (x_c = 2.59..2.96)")
     saddle_x = 128.0 ** 0.25
     ax.axvline(saddle_x, color=OKABE_ITO["black"], ls="--", lw=1.2, label="Saddle bound 128^(1/4)=3.36")
 
@@ -416,7 +416,7 @@ def make_fig4_scar_convergence_and_myers_cliff(m3d: Dict) -> Dict[str, str]:
     ax.set_title("(c) Fine Myers Cliff Collapse (N<=12)", fontweight="bold")
     ax.set_xlim(1.25, 4.35)
     ax.set_ylim(0.05, 1.56)
-    ax.legend(frameon=False, loc="upper right", fontsize=6.6, ncol=2)
+    ax.legend(frameon=True, framealpha=0.90, edgecolor="#dddddd", loc="upper right", fontsize=6.4, ncol=2)
 
     fig.tight_layout(w_pad=2.0)
     out = save_figure_triplet(fig, "fig4_scar_cutoff_convergence_and_myers_cliff", FIG_DIR)

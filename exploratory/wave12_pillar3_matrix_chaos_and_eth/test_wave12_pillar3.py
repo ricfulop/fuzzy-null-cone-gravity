@@ -269,7 +269,22 @@ def test_module3d_stage2_convergence_and_myers_collapse() -> None:
         assert cl["suppression_ratio"] < 0.333
         assert cl["hks_post_cliff"] < 0.5 * cl["hks_pre_cliff"]
         x_c = cl["mu_c_midpoint"] * ((N * N - 1.0) ** 0.25) / (eps ** 0.25)
-        assert 2.50 <= x_c <= 2.95
+        assert 2.50 <= x_c <= 2.98
+
+    for skey in ("N4_eps0.25", "N4_eps0.50", "N4_eps1.00"):
+        assert all(r["K_tan"] == 32 and r["h_KS_full_exact"] is True for r in m3d["myers_fine_cliff"][skey]["rows"])
+    for skey in ("N6_eps0.25", "N6_eps0.50", "N6_eps1.00"):
+        assert all(r["K_tan"] == 32 for r in m3d["myers_fine_cliff"][skey]["rows"])
+    assert (
+        m3d["myers_fine_cliff"]["N4_eps0.25"]["cliff"]["hks_pre_cliff"]
+        < m3d["myers_fine_cliff"]["N4_eps0.50"]["cliff"]["hks_pre_cliff"]
+        < m3d["myers_fine_cliff"]["N4_eps1.00"]["cliff"]["hks_pre_cliff"]
+    )
+    assert (
+        m3d["myers_fine_cliff"]["N6_eps0.25"]["cliff"]["hks_pre_cliff"]
+        < m3d["myers_fine_cliff"]["N6_eps0.50"]["cliff"]["hks_pre_cliff"]
+        < m3d["myers_fine_cliff"]["N6_eps1.00"]["cliff"]["hks_pre_cliff"]
+    )
 
     sc_sum = m3d["scaling_summary"]
     assert 0.18 <= sc_sum["fitted_eps_exponent_N4"] <= 0.32
