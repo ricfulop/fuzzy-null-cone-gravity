@@ -41,11 +41,19 @@ Cross-paper phenomenological, S-matrix, cosmological, critical-dimension, and te
 | **Bridge C** (`toe_bridges/bridgeC_last_nonstring_verdict/`) | — | `8/8` | Window (iii) Bosonic $R^3$ ($a_3 = 0.65$) killed on 3 grounds (CEMZ `-1.2744e-2`, Attack 1 `-0.21766`, 5-pt `[12]` poles); `n=2..5` multi-level Cauchy + `3x3` Gram closes `c < 0` in Regime I-A; two positive-$c$ helicity-split windows survive with forced `1/[12]` soft-collinear poles. | [report.md](toe_bridges/bridgeC_last_nonstring_verdict/report.md) |
 | **Bridge D** (`toe_bridges/bridgeD_critical_ikkt/`) | `10` core / `10` decls (`0 sorry`) | `5/5` | Critical $D=10$ Type IIB IKKT uniquely sets $\mathrm{STr}(M^4), \mathrm{STr}(M^6) \to 0$ (`-2.27e-13`, `3.64e-12`), isolating pure Einstein `-15/16 v^4/r^7` (`0.000` err vs. 400k modes); 6D GW `(S^2)^3`/`(T^2)^3` branes give exact `(+3,-3,0)` 3-generation SM chiral index + 4-anomaly cancellation; `91` Modal H100 production GPUs. | [report.md](toe_bridges/bridgeD_critical_ikkt/report.md) |
 | **Bridge E** (`toe_bridges/bridgeE_tensor_spectrum_geometry/`) | `8` core / `10` decls (`0 sorry`) | `7/7` | Audits tensor-spectrum geometry: rules out speedup for fixed-$N$ HMC/KMS/SDPB while proving/verifying CAT(0) $\mathbb{H}^2$/CVZ (`-0.227 / -0.315`) vs. $S^2$/dS (`+1.0`), area $R_*^{2.04}$ vs. Steiner mean width $R_*^{1.02}$, Theorem 4.1 integer crossing (`0` err), $SU(2)$ BMN ED (`<= 0.393%`), and finite-$k$ Plücker breaking (`S13 = 0.6422` at $k=4$). | [report.md](toe_bridges/bridgeE_tensor_spectrum_geometry/report.md) |
+| **Overnight Audits** (`overnight_audits/`) | `—` | `4/4` | Isolated parity & fixed-$k_{\max}$ checks for Bridges A & E cleanly wired against post-PR main baselines. | [audit_bridge_a_and_e.py](overnight_audits/audit_bridge_a_and_e.py) |
+| **Wave 7 Smooth Ceiling** (`wave7_smooth_ceiling_covariance/`) | `15` theorems (`0 sorry`) | `4/4` | Resolves smooth de Sitter covariance ceiling (`0.1303` unconstrained vs `0.02551` bounded-$k_{\max}$ GSL), Pareto tradeoffs, and Bridge A parity. | [report.md](wave7_smooth_ceiling_covariance/report.md) |
+| **Wave 7A Non-String Verdict** (`wave7a_nonstring_verdict/`) | `49` theorems (`0 sorry`) | `4/4` | Extends coupled `2x2` `110`-dig scan to `n=12` and helicity-split `80`-dig scan to `n=28`; audits `n_exact=3` Cauchy (`orth` vs open `VS-EH`). | [report.md](wave7a_nonstring_verdict/report.md) |
+| **Wave 7C Bridge B/C Audit** (`wave7c_bridge_bc_audit/`) | `6` theorems (`0 sorry`) | `4/4` | Read-only independent verification confirming Bridge B & C invariance, Regime I-A `c < 0` closure, and open degenerate Regime II slices. | [report.md](wave7c_bridge_bc_audit/report.md) |
+| **Wave 8 Wall 1** (`wave8_wall1_nonmhv_5pt_bootstrap/`) | `9` theorems (`0 sorry`) | `8/8` | Non-MHV 5-pt BCFW/soft (`xi_dep = 0.96569` on `Win2`) and double-pole rank-1 factorization separating `Pure_EH`, `TypeII_VS`, `Heterotic_KLT`. | [report.md](wave8_wall1_nonmhv_5pt_bootstrap/report.md) |
+| **Wave 8 Wall 2** (`wave8_wall2_nonstring_matrix_gravity/`) | `7` theorems (`0 sorry`) | `7/7` | Planar matrix SDP bootstrap (`59/61` controls) and bosonic NT Complex Langevin confirmation of persistent $O(1)$ spin-2 gap. | [report.md](wave8_wall2_nonstring_matrix_gravity/report.md) |
+| **Wave 9 Wall 1** (`wave9_wall1_6pt_and_highlevel_bootstrap/`) | `17` public (`0 sorry`) | `5/5` | 65/80/110-dig 6-pt Hodges/KLT, `[S_5, S_6]` commutator, `4x4` `S24 in [0, 0.377079]`, `H3 in [0, 1.883052]`, Bridge C poly audit, `n_ex<=5` Cauchy (`orth <= 8.59e-16`), `n<=40` scan, `0/18` non-string 6-gate survivors (+ `2` open unconstructed slices). | [report.md](wave9_wall1_6pt_and_highlevel_bootstrap/report.md) |
+| **Wave 9 Wall 2** (`wave9_wall2_fermionic_worldline_clm/`) | `6` core / `7` decls (`0 sorry`) | `9/9` | `497` Modal H100/A100 ensembles: unquenched Fermionic/SUSY NT CLM (`67/275` trusted) & `(0+1)D` worldline hopping (`92/120` trusted); negative emergent GR result + `stride=5` NNS calibration caveat. | [report.md](wave9_wall2_fermionic_worldline_clm/report.md) |
 
 ## Quick Local CPU Verification (Zero GPU Launches)
 
 ```bash
-# Verify all seven exploratory Lean 4.36.0 proof suites (63 core theorems / 77 public declarations, 0 sorry)
+# Verify all 14 exploratory Lean 4.36.0 proof suites (187 public exploratory theorems, 0 sorry)
 lean exploratory/observer_dressed_typeII1_prop3/observer_dressed_prop3.lean
 lean exploratory/bmn_3mat_kms_bootstrap/bmn3_su2_su3_theorems.lean
 lean exploratory/unified_cavity_ii1/unified_cavity_ii1.lean
@@ -53,8 +61,15 @@ lean exploratory/mini_ikkt_4d_bootstrap/mini_ikkt_4d_theorems.lean
 lean exploratory/toe_bridges/bridgeA_ds_p2_p4/bridgeA_ds_p2_p4.lean
 lean exploratory/toe_bridges/bridgeD_critical_ikkt/critical_ikkt_theorems.lean
 lean exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry/bridgeE_tensor_spectrum.lean
+lean exploratory/wave7_smooth_ceiling_covariance/wave7_smooth_ceiling.lean
+lean exploratory/wave7a_nonstring_verdict/wave7a_nonstring_theorems.lean
+lean exploratory/wave7c_bridge_bc_audit/wave7c_bridge_bc_theorems.lean
+lean exploratory/wave8_wall1_nonmhv_5pt_bootstrap/wall1_nonmhv_5pt_theorems.lean
+lean exploratory/wave8_wall2_nonstring_matrix_gravity/wall2_matrix_gravity_theorems.lean
+lean exploratory/wave9_wall1_6pt_and_highlevel_bootstrap/wall1_wave9_6pt_highlevel_theorems.lean
+lean exploratory/wave9_wall2_fermionic_worldline_clm/wall2_wave9_fermion_worldline_theorems.lean
 
-# Run local CPU pytest suites
+# Run local CPU pytest suites without launching GPU workloads
 pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
           exploratory/unified_cavity_ii1/test_unified_cavity_ii1.py \
           exploratory/mini_ikkt_4d_bootstrap/test_mini_ikkt_4d.py \
@@ -62,5 +77,13 @@ pytest -v exploratory/bmn_3mat_kms_bootstrap/test_bmn3_algebra.py \
           exploratory/toe_bridges/bridgeB_sm_gravity_bootstrap/tests/test_bridgeB.py \
           exploratory/toe_bridges/bridgeC_last_nonstring_verdict/test_bridgeC.py \
           exploratory/toe_bridges/bridgeD_critical_ikkt/test_bridgeD_critical_ikkt.py \
-          exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry/test_bridgeE_tensor_spectrum.py
+          exploratory/toe_bridges/bridgeE_tensor_spectrum_geometry/test_bridgeE_tensor_spectrum.py \
+          exploratory/overnight_audits/test_audit_bridge_a_and_e.py \
+          exploratory/wave7_smooth_ceiling_covariance/test_wave7_smooth_ceiling.py \
+          exploratory/wave7a_nonstring_verdict/test_wave7a_nonstring_verdict.py \
+          exploratory/wave7c_bridge_bc_audit/test_wave7c_bridge_bc_audit.py \
+          exploratory/wave8_wall1_nonmhv_5pt_bootstrap/test_wall1_nonmhv_5pt.py \
+          exploratory/wave8_wall2_nonstring_matrix_gravity/test_wall2_matrix_gravity.py \
+          exploratory/wave9_wall1_6pt_and_highlevel_bootstrap/test_wave9_wall1.py \
+          exploratory/wave9_wall2_fermionic_worldline_clm/test_wave9_wall2.py
 ```
