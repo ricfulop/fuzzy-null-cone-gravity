@@ -1,0 +1,46 @@
+{
+  "module": "export_farkas_certificates",
+  "elapsed_sec": 25.680938959121704,
+  "lean_compile_sec": 24.536887884140015,
+  "S_A": 10000000000000000,
+  "S_y": 100000000000000,
+  "system_dims": {
+    "rank": 38,
+    "n_sc": 812,
+    "n_cp": 432,
+    "n_x": 2112
+  },
+  "positive_feasible_control": {
+    "status": "AlmostSolved",
+    "primal_infeasible_certificate_exists": false
+  },
+  "certificates": {
+    "neg_im_m": {
+      "clarabel_b_dot_z": -1.0000000000000002,
+      "n_scalars_checked": 812,
+      "n_sc_upper_caps": 0,
+      "n_psd2_lower": 432,
+      "n_psd2_upper_caps": 0,
+      "min_scalar_ball_safety": 3511488366283.2217,
+      "min_psd_ball_safety": 13977001827.308054,
+      "full_b_times_bs_str": "-1509902208475849077624104372343150184980341132",
+      "b_ball_margin_times_bs_str": "26113808230519608049155452",
+      "y_l1_str": "17295032803",
+      "lean_theorem": "Wave13FarkasCerts.neg_im_m_full_certificate_verified"
+    },
+    "neg_overshoot": {
+      "clarabel_b_dot_z": -1.0000000001164153,
+      "n_scalars_checked": 812,
+      "n_sc_upper_caps": 812,
+      "n_psd2_lower": 432,
+      "n_psd2_upper_caps": 376,
+      "min_scalar_ball_safety": 17505539493.299248,
+      "min_psd_ball_safety": 24139.26832852725,
+      "full_b_times_bs_str": "-1509902201836604760700258410339574643328979732",
+      "b_ball_margin_times_bs_str": "2877979576879650698054833370532560",
+      "y_l1_str": "454920293864417580",
+      "lean_theorem": "Wave13FarkasCerts.neg_overshoot_full_certificate_verified"
+    }
+  },
+  "lean_axioms_stdout": "'Wave13FarkasCerts.neg_im_m_full_certificate_verified' does not depend on any axioms\n'Wave13FarkasCerts.neg_overshoot_full_certificate_verified' does not depend on any axioms"
+}
