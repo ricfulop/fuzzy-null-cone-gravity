@@ -1,0 +1,83 @@
+{
+  "one_loop_b_derived_from_field_content": {
+    "SM": [
+      "41/10",
+      "-19/6",
+      "-7"
+    ],
+    "MSSM": [
+      "33/5",
+      "1",
+      "-3"
+    ]
+  },
+  "one_loop_b_match_tables": true,
+  "base_inputs": {
+    "msusy": 1000.0,
+    "tanb": 10.0,
+    "aem_inv": 127.955,
+    "s2w": 0.2312,
+    "als": 0.118,
+    "y": [
+      0.99,
+      0.016,
+      0.01
+    ],
+    "two_loop": true,
+    "scheme_shift": true
+  },
+  "recomputed": {
+    "crossing_GeV": 1.5612818619045268e+16,
+    "a3_minus_a1_at_crossing": 0.19456854600825224,
+    "alpha_inv_at_crossing": [
+      25.058096057330538,
+      25.05809605733053,
+      25.25266460333879
+    ],
+    "alpha_s_MZ": 0.12074818386972479,
+    "sin2w_MZ": 0.23122512555602162
+  },
+  "integrator_error_estimate": 3.907985046680551e-14,
+  "coarse_vs_fine_alpha_s": [
+    0.12074818386972846,
+    0.1207481838697253
+  ],
+  "audited": {
+    "alpha_s_MZ": 0.120748,
+    "sin2w_MZ": 0.231225,
+    "crossing_GeV": 1.5613e+16,
+    "a3_minus_a1_at_crossing": 0.19457
+  },
+  "abs_diff_alpha_s": 1.8386972479300656e-07,
+  "abs_diff_sin2w": 1.2555602160735368e-07,
+  "rel_diff_crossing": 1.1617303191657768e-05,
+  "abs_diff_gap": 1.4539917477518483e-06,
+  "sensitivity_alpha_s_MZ": {
+    "msusy=500": 0.12300980784590486,
+    "msusy=2000": 0.11855267002710647,
+    "msusy=3000": 0.11729953677621041,
+    "msusy=10000": 0.11371367951076614,
+    "tanb=3": 0.12063585313571855,
+    "tanb=30": 0.12057983040811171,
+    "tanb=50": 0.12007693396602347,
+    "yukawas_x1.1": 0.12033799936397531,
+    "yukawas_x0.9": 0.12094706029894899,
+    "no_scheme_shift": 0.12052835583861292,
+    "one_loop_gauge": 0.11036781376165387,
+    "alpha_s_input_0.1179": 0.12074317157497166,
+    "sin2w_input_0.23122": 0.12066707245403487
+  },
+  "sensitivity_span": [
+    0.11036781376165387,
+    0.12300980784590486
+  ],
+  "assumptions": [
+    "alpha_em^-1(MZ)=127.955, sin^2(theta_W)(MZ)=0.2312, alpha_s(MZ)=0.1180 boundary inputs",
+    "single common SUSY threshold 1 TeV; tan(beta)=10",
+    "approximate third-family Yukawas at MZ (0.99, 0.016, 0.010), one-loop Yukawa running",
+    "one-loop MSbar->DRbar gauge conversion; tree Yukawa matching",
+    "no string, KK, Wilson-line or hidden-sector thresholds at the unification scale",
+    "three-way equality imposed at the alpha1-alpha2 crossing (a field-theory GUT assumption, not the heterotic string-scale relation)"
+  ],
+  "reading": "alpha_s(MZ)=0.12075 is a generic MSSM-unification control; the Z12 vacuum fixes none of its inputs, so it is a consistency check of the running code, not a prediction of the vacuum"
+}
