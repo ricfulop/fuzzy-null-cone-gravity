@@ -1,0 +1,12 @@
+id	task	decision	evidence
+D01	provenance	Use the frozen base and byte-identical X18B fan, transcription and row-33 coefficients. Read 18B and X17A for methods.	Base 35f67a9beda43ede9f3e26620517ffbb4a975e1b, brief c0f6bf9bcfaf20f3c61e8e9abf0cd97ac695f2e5460accfac11f11fc3ba60daf, X18B e83de7eb9d80682ff4da7e35b1b59bb8dee9227e, 18B 159077e3595d2048b13b52a5d4e840bd58877148, X17A 1ab4db9995f660c5c6fec224229891262c79d556
+D02	reproduction	Rebuild the lattice and tuned-member geometry with cone reduction independent of the fixed-point method.	chow.py, charts.py, witness.py
+D03	smoothness	Use prime 32009 and certified toric chart overlaps, then lift the closed rank-failure loci by projectivity.	smoothness.json, witness_smoothness.json
+D04	screen	Include two-dimensional strata over points, especially at the transverse stack crossing.	science.json, strata.py
+D05	witness	Tune d6 and d7 at a rational point in the same coefficient space and certify the point-fibre surface over Q.	tuning.py, rational_surfaces.json
+D06	split	Remove the marked cubic line from the base determinant and certify the residual plus exclusion of two-dimensional point fibres on the reference.	split.py, split_certificate.json
+D07	marked design gate	Bypass the standalone design and long run after an integral surface proves a nonzero marked evaluation, 3 modulo 4.	science.json, handoff.json, zero long-run CPU core-hours
+D08	row 43	Reuse a point-fibre mark outside the fixed line so the two supported compensator cycles restrict to zero there.	row43.py, row43_reference.json extracted from X18B members_input.json e1s, row43_smoothness.json
+D09	Lean	Formalize the integer arithmetic and run three live mutations in the track folder.	MarkedPairing.lean, lean_check.py
+D10	compute	Use short local certificate replays with fixed thread caps.	reproduce.py
+D11	graph	Tune the x-bisection polynomial to factor over a plane and certify both graph sheets separately.	graph.py, graph_surfaces.json, graph_smoothness.json
