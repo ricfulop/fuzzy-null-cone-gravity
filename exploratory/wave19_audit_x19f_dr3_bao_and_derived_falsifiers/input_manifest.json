@@ -1,0 +1,103 @@
+{
+ "schema": "x19f_input_manifest_v1",
+ "inputs": {
+  "desi_dr2_bao_cov.txt": {
+   "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+   "bytes": 2547,
+   "source": "https://raw.githubusercontent.com/CobayaSampler/bao_data/master/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt (identical to 19F inputs/ at 32bc5ed)"
+  },
+  "desi_dr2_bao_mean.txt": {
+   "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+   "bytes": 472,
+   "source": "https://raw.githubusercontent.com/CobayaSampler/bao_data/master/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt (identical to 19F inputs/ at 32bc5ed)"
+  },
+  "gwosc_api_v2_events_GW250114_082203.json": {
+   "sha256": "bc64b3b69fab752d323f606b282ec89b963787aa237ebf7a97b0ec3bc4a202ea",
+   "bytes": 462,
+   "source": "https://gwosc.org/api/v2/events/GW250114_082203 (metadata only)"
+  },
+  "gwosc_eventapi_GWTC-5.0_GW250114_082203_v2.json": {
+   "sha256": "973fb708fdc735bee002e868944e76edfad845ac61f6f0786b34bc3a81fbee63",
+   "bytes": 15363,
+   "source": "https://gwosc.org/eventapi/json/GWTC-5.0/GW250114_082203/v2/ (metadata only; identical bytes from https://gwosc.org/eventapi/json/event/GW250114_082203/)"
+  },
+  "planck2018_lensing.paramnames": {
+   "sha256": "aa5ef2da4646b6cac233c8f615aa80048df7cff1f0a7ec6234f2823b5ebc354c",
+   "bytes": 2245,
+   "source": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_CosmoParams_base-plikHM-TTTEEE-lowl-lowE_R3.00.zip :: base/plikHM_TTTEEE_lowl_lowE_lensing/base_plikHM_TTTEEE_lowl_lowE_lensing.paramnames"
+  },
+  "planck2018_lensing_chain_extract.tsv": {
+   "sha256": "be40632d0336b916fd7c68de03d961c5713e3bf825a6ef3dbe8587f80de9ac9b",
+   "bytes": 3444197,
+   "source": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_CosmoParams_base-plikHM-TTTEEE-lowl-lowE_R3.00.zip :: chains _1.._4.txt, 14 columns, rebuilt byte-identically by tools/extract_planck_chain.py"
+  },
+  "planck2018_plikHM_TTTEEE_lowl_lowE_lensing.covmat": {
+   "sha256": "2b8ee429a95e8ad92d2c958ac490040d41782d22c3eb07db33b9c04b8da8a163",
+   "bytes": 11880,
+   "source": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_CosmoParams_base-plikHM-TTTEEE-lowl-lowE_R3.00.zip :: base/plikHM_TTTEEE_lowl_lowE_lensing/dist/base_plikHM_TTTEEE_lowl_lowE_lensing.covmat"
+  },
+  "wave17f_cosmo_fit_results.json": {
+   "sha256": "7456a7aff38342cbec97ab3b23b6b02a210a2ec92b4d809fa63a417c6b92e312",
+   "bytes": 222741,
+   "source": "git show 7623682:exploratory/wave17_track17f_calibrated_echo_cosmo/cosmo_fit_results.json"
+  },
+  "x19f_dr3_preregistration_32bc5ed.json": {
+   "sha256": "6c40846ee18a2b59371033de7a66412e9424431ccd8f966a77bb551260746f76",
+   "bytes": 34457,
+   "source": "git show 32bc5ed:exploratory/wave19_track19f_dr3_bao_and_derived_falsifiers/dr3_preregistration.json"
+  },
+  "x19f_echo_preregistration_5673431.json": {
+   "sha256": "b62d2330921f1c9217fab3e0a6383773835a4131f3c7d259d71e00c395fe2e1c",
+   "bytes": 3678,
+   "source": "git show 5673431:exploratory/wave19_track19f_dr3_bao_and_derived_falsifiers/echo_preregistration.json"
+  },
+  "x19f_inventory_5673431.tsv": {
+   "sha256": "61eced84368f7b59141c8e9175b85671e713f99c209517f17196e2bf74eba078",
+   "bytes": 11405,
+   "source": "git show 5673431:exploratory/wave19_track19f_dr3_bao_and_derived_falsifiers/inventory.tsv"
+  },
+  "x19f_protocol_32bc5ed.json": {
+   "sha256": "0404421df88a9e70850e1bd56e18f5fb8d42fc02867f2f98361e8bf8fc888fe1",
+   "bytes": 6316,
+   "source": "git show 32bc5ed:exploratory/wave19_track19f_dr3_bao_and_derived_falsifiers/protocol.json"
+  },
+  "x19f_wave20_handoff_5673431.json": {
+   "sha256": "e8702639a22518594187ca1098f329117e12247f8c3d525ad9acb3bd85745628",
+   "bytes": 6672,
+   "source": "git show 5673431:exploratory/wave19_track19f_dr3_bao_and_derived_falsifiers/wave20_handoff.json"
+  }
+ },
+ "external_downloads": [
+  {
+   "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_CosmoParams_base-plikHM-TTTEEE-lowl-lowE_R3.00.zip",
+   "sha256": "52cf6793f14e250ffc1436ce7f6fe6d92f6a066c433ec9efc66e4178f3d45a1f",
+   "kept": "scratch only (65 MB); covmat, paramnames and chain extract copied to inputs/"
+  },
+  {
+   "url": "https://arxiv.org/html/2503.14738v1",
+   "sha256": "be1f0059300aac11ac2b458457b603d4fe1b19636c3dd1493a3290b60066e601",
+   "kept": "scratch only; DESI DR2 BAO paper, Tables 3-4 read with tools/dr2_table_rows.py"
+  },
+  {
+   "url": "https://arxiv.org/html/2503.14738v2",
+   "sha256": "a611c34c2dbc8c5de18ece016bde34b8ae5981a395d515d7ebbd1b1edd0c96d3",
+   "kept": "scratch only"
+  },
+  {
+   "url": "https://arxiv.org/html/2503.14738v3",
+   "sha256": "9d5bc4eabc91382fe92dedb276974f9efa1417c69c99c44d9c7665134acd975c",
+   "kept": "scratch only; Table 4 row LRG3+ELG1 z_eff 0.934 D_M/r_d 21.576 +/- 0.152"
+  },
+  {
+   "url": "https://arxiv.org/html/2503.14738v4",
+   "sha256": "ef8602c851d0177d43960c882d8b473e759329c9cfc5d613243abcf964717c1c",
+   "kept": "scratch only; 6 kB placeholder page, no tables"
+  },
+  {
+   "url": "DESI index and arXiv Atom title listings",
+   "sha256": "per response, in release_status_audit.json",
+   "kept": "responses hashed and discarded; titles and ids only"
+  }
+ ],
+ "dr3_or_later_bao_data_downloaded": false
+}

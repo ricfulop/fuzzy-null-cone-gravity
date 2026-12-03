@@ -1,0 +1,168 @@
+{
+ "schema": "x19f_echo_audit_v1",
+ "event": "GW250114_082203-v2",
+ "catalog": "GWTC-5.0",
+ "gps": 1420878141.2,
+ "versions_listed": [
+  "O4_Discovery_Papers",
+  "GWTC-5.0"
+ ],
+ "headline_network_snr": 78.6,
+ "search_pipeline_snr": {
+  "CWB": 72.8,
+  "gstlal": 76.6,
+  "MBTA": 78.6,
+  "pycbc": 77.7
+ },
+ "headline_snr_pipeline": [
+  "MBTA"
+ ],
+ "x19f_network_snr": 76.6,
+ "x19f_snr_source": "GWOSC catalog v2, GstLAL",
+ "x19f_snr_matches_gstlal": true,
+ "pe_runs": {
+  "C00:IMRPhenomXPHM-SpinTaylor": {
+   "is_preferred": true,
+   "final_mass_source": 62.9,
+   "total_mass_source": 66.0
+  },
+  "C00:IMRPhenomXPNR": {
+   "is_preferred": false,
+   "final_mass_source": 62.4,
+   "total_mass_source": 65.5
+  },
+  "C00:NRSur7dq4": {
+   "is_preferred": false,
+   "final_mass_source": 62.83,
+   "total_mass_source": 65.98
+  },
+  "C00:SEOBNRv5PHM": {
+   "is_preferred": false,
+   "final_mass_source": null,
+   "total_mass_source": 65.8
+  }
+ },
+ "preferred_pe": [
+  "C00:IMRPhenomXPHM-SpinTaylor"
+ ],
+ "x19f_operand_text": "Use the v2 default C00:IMRPhenomXPNR parameter-estimation posterior for the joint detector-frame remnant mass and spin a",
+ "x19f_calls_xpnr_default": true,
+ "xpnr_is_preferred": false,
+ "final_mass_source_preferred_vs_xpnr": [
+  62.9,
+  62.4
+ ],
+ "final_mass_rel_diff": 0.008012820512820484,
+ "strain_products": [
+  {
+   "detector": "H1",
+   "rate": 16384,
+   "duration": 4096,
+   "format": "gwf",
+   "url": "https://gwosc.org/archive/data/O4b_16KHZ_R1/1420820480/H-H1_GWOSC_O4b_16KHZ_R1-1420877824-4096.gwf"
+  },
+  {
+   "detector": "H1",
+   "rate": 16384,
+   "duration": 4096,
+   "format": "hdf5",
+   "url": "https://gwosc.org/archive/data/O4b_16KHZ_R1/1420820480/H-H1_GWOSC_O4b_16KHZ_R1-1420877824-4096.hdf5"
+  },
+  {
+   "detector": "H1",
+   "rate": 4096,
+   "duration": 4096,
+   "format": "gwf",
+   "url": "https://gwosc.org/archive/data/O4b_4KHZ_R1/1420820480/H-H1_GWOSC_O4b_4KHZ_R1-1420877824-4096.gwf"
+  },
+  {
+   "detector": "H1",
+   "rate": 4096,
+   "duration": 4096,
+   "format": "hdf5",
+   "url": "https://gwosc.org/archive/data/O4b_4KHZ_R1/1420820480/H-H1_GWOSC_O4b_4KHZ_R1-1420877824-4096.hdf5"
+  },
+  {
+   "detector": "L1",
+   "rate": 16384,
+   "duration": 4096,
+   "format": "gwf",
+   "url": "https://gwosc.org/archive/data/O4b_16KHZ_R1/1420820480/L-L1_GWOSC_O4b_16KHZ_R1-1420877824-4096.gwf"
+  },
+  {
+   "detector": "L1",
+   "rate": 16384,
+   "duration": 4096,
+   "format": "hdf5",
+   "url": "https://gwosc.org/archive/data/O4b_16KHZ_R1/1420820480/L-L1_GWOSC_O4b_16KHZ_R1-1420877824-4096.hdf5"
+  },
+  {
+   "detector": "L1",
+   "rate": 4096,
+   "duration": 4096,
+   "format": "gwf",
+   "url": "https://gwosc.org/archive/data/O4b_4KHZ_R1/1420820480/L-L1_GWOSC_O4b_4KHZ_R1-1420877824-4096.gwf"
+  },
+  {
+   "detector": "L1",
+   "rate": 4096,
+   "duration": 4096,
+   "format": "hdf5",
+   "url": "https://gwosc.org/archive/data/O4b_4KHZ_R1/1420820480/L-L1_GWOSC_O4b_4KHZ_R1-1420877824-4096.hdf5"
+  }
+ ],
+ "x19f_strain_urls_listed": {
+  "H1": true,
+  "L1": true
+ },
+ "x19f_strain_4khz_4096s_hdf5": true,
+ "pinned_hashes": {
+  "bank_catalog": {
+   "pinned": "d0c157a7792198c396bb3cea40b6a88bf7b0060c05975bb5816a9f54a2c3bf4f",
+   "recomputed": "d0c157a7792198c396bb3cea40b6a88bf7b0060c05975bb5816a9f54a2c3bf4f",
+   "match": true
+  },
+  "classification": {
+   "pinned": "2443ada822132b108a3803e7ab4d14d82b50769725b62737cc7f9589a958cc44",
+   "recomputed": "2443ada822132b108a3803e7ab4d14d82b50769725b62737cc7f9589a958cc44",
+   "match": true
+  },
+  "dossier_v2_at_7623682": {
+   "pinned": "05cc5c9910e634b27614ea06a026d4d0fb9ab4f07aa02d223e28772a7e5c374a",
+   "recomputed": "05cc5c9910e634b27614ea06a026d4d0fb9ab4f07aa02d223e28772a7e5c374a",
+   "match": true
+  }
+ },
+ "bank_family_19F": {
+  "primary_conditional": 32,
+  "separate_thermal": 8,
+  "null_controls": 4,
+  "gain_flagged_excluded": 12
+ },
+ "classification_counts_by_event": {
+  "GW150914": [
+   32,
+   8,
+   4,
+   12
+  ],
+  "GW190519_153544": [
+   32,
+   8,
+   4,
+   12
+  ]
+ },
+ "family_equals_GW150914_branch": true,
+ "erratum21_totals": [
+  64,
+  16,
+  8,
+  24
+ ],
+ "preflight_binding": {
+  "verdict": "FROZEN_CONDITIONAL_UNRUN",
+  "data_or_echo_statistic_access": false,
+  "inherited_rule_text": "Use the v2 coincident DATA/CBC_CAT1/CBC_CAT2/NO_CBC_HW_INJ eligibility, whitening, detector-relative IMR-fitted peak, visibility and identical literal gate at every anchor. Apply the same rank, near/f"
+ }
+}

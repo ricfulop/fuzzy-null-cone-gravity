@@ -1,0 +1,103 @@
+{
+ "schema": "x19f_blinding_audit_v1",
+ "freeze_to_tip_changes": [
+  {
+   "status": "A",
+   "path": "decisions.tsv"
+  },
+  {
+   "status": "A",
+   "path": "echo_preregistration.json"
+  },
+  {
+   "status": "A",
+   "path": "handoff.py"
+  },
+  {
+   "status": "A",
+   "path": "inventory.tsv"
+  },
+  {
+   "status": "A",
+   "path": "inventory_verdict.json"
+  },
+  {
+   "status": "A",
+   "path": "report.md"
+  },
+  {
+   "status": "A",
+   "path": "test_track19f.py"
+  },
+  {
+   "status": "A",
+   "path": "wave20_handoff.json"
+  }
+ ],
+ "tip_only_adds_files": true,
+ "freeze_files_byte_identical_at_tip": {
+  "Freeze.lean": true,
+  "base_plikHM_TTTEEE_lowl_lowE_lensing.covmat": true,
+  "dr3_preregistration.json": true,
+  "input_manifest.json": true,
+  "desi_dr2_bao_cov.txt": true,
+  "desi_dr2_bao_mean.txt": true,
+  "wave17_bao_frozen_prediction.json": true,
+  "wave17_c4_points.json": true,
+  "protocol.json": true,
+  "release_status.json": true,
+  "reproduce.py": true
+ },
+ "rule_elements_present_in_freeze": {
+  "observable_tracer_bin_zeff": true,
+  "routes_A_B": true,
+  "references_4": true,
+  "covariance_scenarios": true,
+  "threshold": true,
+  "slot_count_8": true,
+  "outcome_labels": true
+ },
+ "dr3_value_pattern_matches_in_19F_folder": [],
+ "ancestry": {
+  "base_is_ancestor_of_freeze": true,
+  "freeze_is_ancestor_of_tip": true,
+  "c3c4dca_in_19F_ancestry": false,
+  "a0a5f68_in_19F_ancestry": false,
+  "417c8be_in_19F_ancestry": false
+ },
+ "freeze_commit_dates": "2026-12-03T14:31:08-05:00 2026-12-03T14:31:08-05:00",
+ "external_timestamp_of_freeze": null,
+ "independent_release_check": {
+  "access_utc": "2026-12-03T19:48:12Z",
+  "desi_index_url": "https://data.desi.lbl.gov/doc/releases/",
+  "desi_index_release_labels": [
+   "DR1",
+   "DR2",
+   "DR9",
+   "Data Release 1",
+   "EDR",
+   "Early Data Release"
+  ],
+  "desi_index_labels_attached_to_DESI": [
+   "DR2"
+  ],
+  "arxiv_query_urls": [
+   "https://export.arxiv.org/api/query?search_query=ti%3ADESI&max_results=100&sortBy=submittedDate&sortOrder=descending",
+   "https://export.arxiv.org/api/query?search_query=ti%3ADESI+AND+%28ti%3Abaryon+OR+ti%3ABAO%29&max_results=50&sortBy=submittedDate&sortOrder=descending",
+   "https://export.arxiv.org/api/query?search_query=ti%3A%22DESI+DR3%22&max_results=50&sortBy=submittedDate&sortOrder=descending",
+   "https://export.arxiv.org/api/query?search_query=ti%3A%22DESI+DR4%22&max_results=50&sortBy=submittedDate&sortOrder=descending",
+   "https://export.arxiv.org/api/query?search_query=ti%3A%22DESI+DR5%22&max_results=50&sortBy=submittedDate&sortOrder=descending",
+   "https://export.arxiv.org/api/query?search_query=ti%3ADESI+AND+ti%3A%22Data+Release+3%22&max_results=50&sortBy=submittedDate&sortOrder=descending",
+   "https://export.arxiv.org/api/query?search_query=ti%3ADESI+AND+%28ti%3A%22Year+5%22+OR+ti%3A%22five-year%22+OR+ti%3A%22Y5%22+OR+ti%3A%22final%22%29&max_results=50&sortBy=submittedDate&sortOrder=descending",
+   "https://export.arxiv.org/api/query?search_query=abs%3A%22DESI+DR3%22&max_results=50&sortBy=submittedDate&sortOrder=descending"
+  ],
+  "arxiv_entries_scanned": 154,
+  "desi_release_labels_in_titles": [
+   "DR1",
+   "DR2",
+   "Data Release 1"
+  ],
+  "desi_dr3_or_later_title_hits": [],
+  "data_opened": false
+ }
+}
