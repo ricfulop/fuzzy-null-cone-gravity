@@ -17,6 +17,8 @@ MUTATIONS = [
     ("stability_sample_tightened", "(1003 : Int) * 81 < 1000 * 121", "(1003 : Int) * 81 < 1000 * 81"),
     ("kms_ratio_dropped_q", ") : Gl = q * Gg := by", ") : Gl = Gg := by"),
     ("matching_identity_sign", "cmul (p, w + q) (w - q, p) = cmul", "cmul (p, w + q) (w + q, p) = cmul"),
+    ("gap_instability_needs_strict_amplification", "(h B : Rat) (hB : 1 < B)", "(h B : Rat) (hB : 1 ≤ B)"),
+    ("dissipation_bound_needs_superradiance", "(g h B : Rat) (hB : 1 ≤ B)", "(g h B : Rat) (hB : 0 ≤ B)"),
 ]
 
 
@@ -27,11 +29,12 @@ def compile_text(text):
         with open(path, "w") as fh:
             fh.write(text)
         p = subprocess.run([LEAN, "-DwarningAsError=true", path], capture_output=True, text=True, env=env, cwd=td)
-    return p.returncode, p.stdout + p.stderr
+    return p.returncode, (p.stdout + p.stderr).replace(path, "Track16E.lean")
 
 
 def main():
-    src = open(SRC).read()
+    with open(SRC) as fh:
+        src = fh.read()
     rc, out = compile_text(src)
     lines = [ln for ln in out.splitlines() if ln.strip()]
     axioms_ok = all(("does not depend on any axioms" in ln) or

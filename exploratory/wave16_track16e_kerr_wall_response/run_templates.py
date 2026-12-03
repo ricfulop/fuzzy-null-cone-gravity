@@ -73,7 +73,7 @@ def build(names=None):
             "than about 0.5, or the delay is measured to better than about 2 M.",
             "Absolute phases and O(1-10) M delay offsets depend on which master field the edge modes couple to "
             "(Teukolsky vs Regge-Wheeler at a = 0: phase differences of 0.9-2.0 rad, delay offsets 0.8-8 M); "
-            "the rms ratios |h_n|/|h0| agree to 1e-8 (data/convention_check.json).",
+            "the rms ratios |h_n|/|h0| agree to 2e-8 absolute (data/convention_check.json).",
             "Amplitudes use the symmetric-source closure; a different horizon-going source changes them.",
             "Parameter sets with status unstable_ergoregion have sup |R_bh R_w| > 1 on the superradiant band: "
             "the stationary echo template is not a physical late-time signal there.",

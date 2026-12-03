@@ -14,6 +14,12 @@ Covered (and only this):
   * a rational stability sample (1 + 3/1000) (9/11)^2 < 1;
   * two-parameter non-uniqueness: gamma = 1/2 and gamma = 1/3 are both passive, share the KMS ratio,
     and give different reflectivities 1/3 and 1/2.
+  * reflectivity floor: with Z = g + i h and g >= 0, |R_w|^2 = ((1-g)^2 + h^2)/((1+g)^2 + h^2) is at least
+    ((1-g)/(1+g))^2, whatever the dispersive part h (cross-multiplied form);
+  * a wall with no dissipation at some frequency (g = 0, e.g. inside the gap of the projector-motivated
+    family D) is lossless there, |R_w| = 1, so any |R_bh|^2 = B > 1 at that frequency gives |L|^2 > 1;
+  * stability needs dissipation: if |R_bh|^2 = B >= 1 and |L|^2 < 1 then B (1-g)^2 < (1+g)^2, i.e.
+    g > gamma_min(w) = (|R_bh| - 1)/(|R_bh| + 1) pointwise on the superradiant band.
 Not covered: integrals, Hilbert transforms, analyticity, Paley-Wiener, the Teukolsky exterior,
 numerical stability scans, or any statement about full gravitational consistency.
 -/
@@ -104,6 +110,38 @@ theorem kms_blind_to_weight (q J1 J2 G1 L1 G2 L2 : Rat) (hD : 1 - q ≠ 0)
     L1 = q * G1 ∧ L2 = q * G2 :=
   ⟨kms_ratio q J1 G1 L1 hD h1 h2, kms_ratio q J2 G2 L2 hD h3 h4⟩
 
+theorem sq_nonneg_rat (h : Rat) : 0 ≤ h * h := by
+  rcases (Rat.le_total : (0 : Rat) ≤ h ∨ h ≤ 0) with hh | hh
+  · exact Rat.mul_nonneg hh hh
+  · have : 0 ≤ -h := by grind
+    have h2 := Rat.mul_nonneg this this
+    grind
+
+/-- |R_w|^2 >= ((1 - g)/(1 + g))^2 for Z = g + i h, g >= 0 (cross-multiplied). -/
+theorem reflectivity_floor (g h : Rat) (hg : 0 ≤ g) :
+    (1 - g) * (1 - g) * ((1 + g) * (1 + g) + h * h) ≤ (1 + g) * (1 + g) * ((1 - g) * (1 - g) + h * h) := by
+  have hh := sq_nonneg_rat h
+  have hp : 0 ≤ g * (h * h) := Rat.mul_nonneg hg hh
+  grind
+
+/-- g = 0: numerator and denominator of |R_w|^2 coincide, so the wall is lossless. -/
+theorem gapped_wall_lossless (h : Rat) :
+    (1 - 0) * (1 - 0) + h * h = (1 + 0) * (1 + 0) + h * h := by grind
+
+/-- g = 0 and |R_bh|^2 = B > 1: |L|^2 = B |R_w|^2 > 1 (cross-multiplied). -/
+theorem gapped_wall_unstable (h B : Rat) (hB : 1 < B) :
+    (1 + 0) * (1 + 0) + h * h < B * ((1 - 0) * (1 - 0) + h * h) := by
+  have hh := sq_nonneg_rat h
+  have hp : 0 ≤ (B - 1) * (h * h) := Rat.mul_nonneg (by grind) hh
+  grind
+
+/-- B >= 1 and B |R_w|^2 < 1 force B (1 - g)^2 < (1 + g)^2: dissipation above gamma_min is necessary. -/
+theorem stability_needs_dissipation (g h B : Rat) (hB : 1 ≤ B)
+    (hstab : B * ((1 - g) * (1 - g) + h * h) < (1 + g) * (1 + g) + h * h) :
+    B * ((1 - g) * (1 - g)) < (1 + g) * (1 + g) := by
+  have hp : 0 ≤ (B - 1) * (h * h) := Rat.mul_nonneg (by grind) (sq_nonneg_rat h)
+  grind
+
 end Track16E
 
 #print axioms Track16E.passive_int
@@ -122,3 +160,8 @@ end Track16E
 #print axioms Track16E.stability_sample
 #print axioms Track16E.nonunique_ohmic
 #print axioms Track16E.kms_blind_to_weight
+#print axioms Track16E.sq_nonneg_rat
+#print axioms Track16E.reflectivity_floor
+#print axioms Track16E.gapped_wall_lossless
+#print axioms Track16E.gapped_wall_unstable
+#print axioms Track16E.stability_needs_dissipation

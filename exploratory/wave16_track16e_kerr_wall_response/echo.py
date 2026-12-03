@@ -28,10 +28,10 @@ DATA = "data"
 REMNANTS = {
     "GW150914": {"a": 0.69, "a_90": [0.65, 0.74], "Mf_source": 63.1, "Mf_90": [60.1, 66.5], "z": 0.09,
                  "grid": "a0p69",
-                 "source": "GWTC-1, LVC, PRX 9, 031040 (2019), arXiv:1811.12907v3, Table III, p. 031040-12"},
+                 "source": "GWTC-1, LVC, PRX 9, 031040 (2019), arXiv:1811.12907v3, Table III, PDF p. 12"},
     "GW190519_153544": {"a": 0.79, "a_90": [0.66, 0.86], "Mf_source": 101.0, "Mf_90": [87.2, 113.4], "z": 0.44,
                         "grid": "a0p79",
-                        "source": "GWTC-2, LVC, PRX 11, 021053 (2021), arXiv:2010.14527v3, Table VI, p. 27"},
+                        "source": "GWTC-2, LVC, PRX 11, 021053 (2021), arXiv:2010.14527v3, Table VI, PDF p. 27"},
 }
 EPSILONS = (1e-10, 1e-20, 1e-40, 1e-80)
 

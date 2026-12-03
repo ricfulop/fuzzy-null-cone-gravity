@@ -20,18 +20,21 @@ import wall_model as wm
 
 # published l = m = 2, n = 0, s = -2 values (M omega, M = 1)
 QNM_REFS = [
-    {"a": 0.0, "omega": [0.37367168, -0.08896232],
-     "source": "Leaver 1985 value as tabulated by Berti, Cardoso & Starinets, CQG 26, 163001 (2009), arXiv:0905.2975, Table 2"},
+    {"a": 0.0, "omega": [0.37367166, -0.08896229],
+     "source": "Blazquez-Salcedo, Khoo, Kunz & Gonzalez-Romero, arXiv:2312.10754v2, Table 1 (polar-led), p. 16; "
+               "4-digit cross-reference 0.3737 - 0.0890i in Berti, Cardoso & Starinets, arXiv:0905.2975v2, p. 33"},
     {"a": 0.25, "omega": [0.41051791, -0.08804765],
      "source": "Huang & Li, arXiv:2512.23510v2, Table II, p. 6"},
     {"a": 0.5, "omega": [0.46412303, -0.08563883],
      "source": "Huang & Li, arXiv:2512.23510v2, Table II, p. 6"},
+    {"a": 0.68965517, "omega": [0.52807220, -0.08117468],
+     "source": "Blazquez-Salcedo, Khoo, Kunz & Gonzalez-Romero, arXiv:2312.10754v2, Table 1 (polar-led), p. 16"},
     {"a": 0.75, "omega": [0.55681739, -0.07860254],
      "source": "Huang & Li, arXiv:2512.23510v2, Table II, p. 6"},
+    {"a": 0.8, "omega": [0.58601697, -0.07562955],
+     "source": "Huang & Li, arXiv:2512.23510v2, Table III (m = 2), p. 6"},
     {"a": 0.9, "omega": [0.67161427, -0.06486924],
      "source": "Huang & Li, arXiv:2512.23510v2, Table IV, p. 8"},
-    {"a": 0.68965517, "omega": [0.52807220, -0.08117468],
-     "source": "Blazquez-Salcedo, Khoo, Kunz & Gonzalez-Romero, arXiv:2312.10754v2, Table 1 (polar-led), p. 12"},
 ]
 TOL_QNM = 1e-6
 
