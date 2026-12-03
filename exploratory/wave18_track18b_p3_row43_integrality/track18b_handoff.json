@@ -1,0 +1,361 @@
+{
+ "track": "18B",
+ "branch": "research/wave18-track18b-p3-row43-integrality-2026-12-03",
+ "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "verdict_rules": {
+  "OBSTRUCTED": "a surface certified smooth inside a certified smooth member pairs non-integrally with x",
+  "PASS": "x lies in L (an integral lattice) or in L_sat by an explicit integral class",
+  "OPEN": "neither; the gap is stated in report.md"
+ },
+ "verdicts": {
+  "task1_explicit_member_and_flux": "VERIFIED_PASS",
+  "task2_row43_integrality": "OBSTRUCTED",
+  "task3_row33": "OPEN",
+  "task3_row33_six_family_point": "PASS",
+  "task4_phase_independence": "VERIFIED_PASS (two fibred toric phases); non-toric chambers OPEN",
+  "task5_parity_formula": "DERIVED for C_x; not universal (counterexamples on other surfaces)",
+  "p3_rows_hot_backup": "HOLD"
+ },
+ "row43": {
+  "row": [
+   3,
+   1,
+   5,
+   1
+  ],
+  "chi": 1056,
+  "c2_squared": 832,
+  "todd_check": 1440,
+  "hodge": {
+   "h11": 6,
+   "h21": 0,
+   "h31": 162,
+   "h22": 716
+  },
+  "b4": 1042,
+  "rank_L": 10,
+  "smith_L": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   3,
+   3,
+   144,
+   144
+  ],
+  "disc_order": 186624,
+  "discriminant_group_moduli": [
+   3,
+   3,
+   144,
+   144
+  ],
+  "signature_L": [
+   5,
+   5
+  ],
+  "flux_corrected_3_19": [
+   "1/24",
+   "1/3",
+   "-1/24",
+   "-2/3",
+   "1/24",
+   "0"
+  ],
+  "flux_corrected_reproduces_G": true,
+  "flux_printed_reproduces_G": false,
+  "flux_conditions_rank": 10,
+  "flux_kernel_beyond_L": 0,
+  "basis_3_19_kernel": [
+   [
+    "1",
+    "-2",
+    "1",
+    "0",
+    "-1",
+    "12"
+   ]
+  ],
+  "G_squared": "2",
+  "N_D3": "43",
+  "x_squared": "204",
+  "x_order_mod_L": 12,
+  "x_coords_A_L": [
+   0,
+   0,
+   120,
+   60
+  ],
+  "smooth_members_two_primes": {
+   "gen": {
+    "32003": true,
+    "1000003": true
+   },
+   "tun": {
+    "32003": true,
+    "1000003": true
+   },
+   "e1s": {
+    "32003": true,
+    "1000003": true
+   },
+   "e0y": {
+    "32003": true,
+    "1000003": true
+   }
+  },
+  "certified_surfaces": [
+   "C_s",
+   "C_s_sheet2",
+   "C_t",
+   "C_t_sheet2",
+   "C_x",
+   "C_x_sheet2",
+   "C_y",
+   "C_y_sheet2",
+   "E0_line",
+   "E0y_residual",
+   "E0y_section",
+   "E1_line",
+   "E1s_residual",
+   "E1s_section",
+   "S32_xline",
+   "S32_yline"
+  ],
+  "all_certified_surfaces_smooth_in_Y": true,
+  "nonintegral_certified_surfaces": [
+   "E1s_residual",
+   "E1s_section"
+  ],
+  "obstruction": {
+   "member": "e1s",
+   "surface": "E1s_section",
+   "generators": [
+    "e1",
+    "L1",
+    "L2",
+    "s"
+   ],
+   "line": [
+    [
+     1,
+     2,
+     -1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     -2
+    ]
+   ],
+   "coefficients_vanishing_on_line": [
+    1,
+    5
+   ],
+   "G_S": "2/3",
+   "c2_S": "6",
+   "x_S": "11/3",
+   "S_S": "10",
+   "chi_top_S": "4",
+   "K_S_squared": "8",
+   "residual_x_S": "34/3",
+   "coords_A_L": [
+    1,
+    2,
+    112,
+    80
+   ],
+   "S_perp_squared": "88/9"
+  },
+  "x_primary_parts": {
+   "2": {
+    "coords": [
+     0,
+     0,
+     72,
+     108
+    ],
+    "equals_pi_of": [],
+    "order": 4
+   },
+   "3": {
+    "coords": [
+     0,
+     0,
+     48,
+     96
+    ],
+    "equals_pi_of": [
+     "C_s"
+    ],
+    "order": 3
+   }
+  },
+  "glue_K_order": 3888,
+  "K_perp_order": 48,
+  "x_in_K_perp": false,
+  "family_line": {
+   "0": {
+    "N_D3": "44",
+    "order": 2,
+    "obstructed": false
+   },
+   "3": {
+    "N_D3": "43",
+    "order": 12,
+    "obstructed": true
+   },
+   "6": {
+    "N_D3": "40",
+    "order": 3,
+    "obstructed": true
+   },
+   "9": {
+    "N_D3": "35",
+    "order": 4,
+    "obstructed": false
+   },
+   "12": {
+    "N_D3": "28",
+    "order": 6,
+    "obstructed": true
+   },
+   "15": {
+    "N_D3": "19",
+    "order": 12,
+    "obstructed": true
+   },
+   "18": {
+    "N_D3": "8",
+    "order": 1,
+    "obstructed": false
+   }
+  },
+  "phases": {
+   "e1+f1->e0+f2": {
+    "G_squared": "2",
+    "N_D3": "43",
+    "x_S": "11/3",
+    "smith": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     3,
+     3,
+     144,
+     144
+    ],
+    "S_meets_flop_locus": false
+   },
+   "f0+t->f2+s": {
+    "G_squared": "2",
+    "N_D3": "43",
+    "x_S": "14/3",
+    "smith": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     3,
+     3,
+     144,
+     144
+    ],
+    "S_meets_flop_locus": true
+   }
+  },
+  "n_valid_fibred_flips": 2,
+  "nl_escape_along_S_perp": {
+   "survivors": [
+    {
+     "a": "-3/2",
+     "x_S": "-11",
+     "N_D3": "32",
+     "G_S": "-14"
+    }
+   ],
+   "exact_mssm_escape": false
+  }
+ },
+ "row33": {
+  "row": [
+   1,
+   3,
+   7,
+   3
+  ],
+  "chi": 864,
+  "smith_L": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   3,
+   3,
+   3,
+   48,
+   144
+  ],
+  "G_squared": "6",
+  "N_D3": "33",
+  "x_squared": "192",
+  "x_order_mod_L": 4,
+  "x_coords_A_L": [
+   0,
+   0,
+   0,
+   36,
+   36
+  ],
+  "n_class_level_surfaces": 22,
+  "n_certified_surfaces": 0,
+  "all_x_S_integral": true,
+  "glue_K_order": 11664,
+  "K_perp_order": 16,
+  "x_in_K_perp": true,
+  "x_two_part_equals_pi_of": [
+   "sec_e1|y"
+  ],
+  "six_family_point": {
+   "N_D3": "24",
+   "x_in_L": true
+  }
+ },
+ "parity": {
+  "C_x_c2_S": "n3*s7 + s7*s9 - 4*n3 - 10",
+  "formula_holds_on_C_x": true,
+  "surfaces_obeying_formula": [
+   "C_x"
+  ],
+  "always_even": [
+   "sec_e1|t"
+  ],
+  "adjunction_and_wu_all": true
+ },
+ "lean": {
+  "main_exit": 0,
+  "warnings_or_errors_in_log": false,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "axioms_allowed": true,
+  "sorry_free": true,
+  "native_decide_free": true,
+  "n_mutations": 5,
+  "n_mutations_killed": 5
+ },
+ "wave19_most_decisive": "Row 33 two-primary gap: on certified smooth row-33 members carrying several fibral-section surfaces at once (sec_e1|y with sec_e0|y, sec_f1|y, sec_f2|y), compute their mutual intersection numbers; an integer kernel of the Gram matrix of their L-orthogonal parts gives elements of L_sat/L, deciding whether the order-4 class x (= pi(sec_e1|y) mod L) is integral, or exhibits a non-integral pairing."
+}
