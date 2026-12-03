@@ -1,0 +1,13 @@
+id	task	decision	evidence
+A01	provenance	Branch from 35f67a9; extract 7ae8031 into disposable archive; compare older checkout metadata only	verification.json
+A02	exterior	Derive recurrence by substitution; use angular spectral truncation, independent continued-fraction inversion for overtone, deeper fraction control	exterior.py; audit_results.json
+A03	exterior	Use direct real-frequency boundary-solution integrations, complex Wronskians, and independent incident and reflected flux ratios	exterior.py; audit_results.json
+A04	exterior	Compare at five shared frequencies per remnant, with radius and integration refinements, rather than compare only maxima	audit_results.json
+A05	wall	Use subtracted principal value and positive-frequency oscillator occupations with signed ordering reversal	wall_checks in reproduce.py
+A06	matching	Reconstruct same flux phase convention and source for a specified numerical benchmark; separate local master-field interpretation	fit_headline in reproduce.py
+A07	stability	Use real-axis gain to screen all catalog entries and test representative complex poles separately	cavity_probe and gain_classification in reproduce.py
+A08	uniqueness	Separate finite-sector operator rescaling from an exact all-frequency Ohmic witness	report.md
+A09	template	Use marginal-median plug-ins and carry the leading delay and fitted offsets separately	sources.md; audit_results.json
+A10	hygiene	Mutate exact pinned data one file at a time and run full upstream suite; restore bytes after each mutation	verify_snapshot.py; verification.json
+A11	handoff	Permit robust-gain Ohmic and Drude as Wave 17 injection hypotheses; hold physical phase and thermal-threshold calibration	wave17_handoff.md
+A12	graphics	Audit original PNGs on a temporary contact sheet and run the original font and DPI tests; create no new audit figure	verification.json
