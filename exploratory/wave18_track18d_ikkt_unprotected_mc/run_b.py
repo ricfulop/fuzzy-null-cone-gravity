@@ -1,8 +1,9 @@
 """Sampler B driver: Metropolis-within-Gibbs (bosonic-conditional proposals, exact Pfaffian accept).
 
-Usage: python run_b.py OMEGA START NTHERM NMEAS RHO_I RHO_P SEED OUT.npz [SAVE_EVERY]
-START in {fs3, fs12, triv, rand}. RHO_I / RHO_P: proposal memory for X_1..3 / X_4..10;
-a negative value means "tune during thermalization to acceptance 0.3-0.6, then freeze".
+Usage: python run_b.py OMEGA START NTHERM NMEAS DELTA SEED OUT.npz [SAVE_EVERY [N [MEAS_EVERY]]]
+(N defaults to 3; one measurement every MEAS_EVERY sweeps, default 1; SAVE_EVERY counts measurements)
+START in {fs3, fs12, triv, rand}. DELTA: half-width of the log-dilatation proposal.
+The proposal memories come from the fixed set ikkt_b.RHO_SET (no adaptive tuning).
 """
 from __future__ import annotations
 
@@ -77,48 +78,40 @@ def main(argv):
     Om = float(argv[1])
     start = argv[2]
     ntherm, nmeas = int(argv[3]), int(argv[4])
-    rho_i, rho_p = float(argv[5]), float(argv[6])
-    seed = int(argv[7])
-    out = argv[8]
-    save_every = int(argv[9]) if len(argv) > 9 else 10
+    delta = float(argv[5])
+    seed = int(argv[6])
+    out = argv[7]
+    save_every = int(argv[8]) if len(argv) > 8 else 10
+    N = int(argv[9]) if len(argv) > 9 else 3
+    meas_every = int(argv[10]) if len(argv) > 10 else 1
     rng = np.random.default_rng(seed + 104729)
-    m = B.ModelB(3, Om)
+    m = B.ModelB(N, Om)
     c0 = start_mats(m, start, rng)
-    tune = rho_i < 0 or rho_p < 0
-    rho = np.array([max(rho_i, 0.0)] * 3 + [max(rho_p, 0.0)] * 7)
-    s = B.GibbsSampler(m, c0, rho, seed)
+    s = B.GibbsSampler(m, c0, delta, seed)
     t0 = time.process_time()
     w0 = time.time()
-    chunk = 20
-    for k in range(ntherm):
+    for _ in range(ntherm):
         s.sweep()
-        if tune and (k + 1) % chunk == 0 and k < 0.8 * ntherm:
-            for grp in (slice(0, 3), slice(3, 10)):
-                a = s.acc[grp].sum() / max(1.0, s.tries[grp].sum())
-                r = s.rho[grp][0]
-                if a < 0.3:
-                    r = min(0.98, r + 0.5 * (1 - r) if r > 0 else 0.3)
-                elif a > 0.6:
-                    r = max(0.0, r - 0.15)
-                s.rho[grp] = r
-            s.acc[:] = 0
-            s.tries[:] = 0
-    rho_final = s.rho.copy()
     s.acc[:] = 0
     s.tries[:] = 0
+    s.dil_acc = s.dil_tries = 0
     rec = {k: [] for k in ['tr2', 'x3x10', 'S4', 'S2', 'S3', 'logpf', 'phase', 'tm', 'cas']}
     confs = []
     last_ck = time.time()
     for t in range(nmeas):
-        s.sweep()
+        for _ in range(meas_every):
+            s.sweep()
         for k, v in measure(m, s).items():
             rec[k].append(v)
         if t % save_every == 0:
             confs.append(s.c.copy())
         if time.time() - last_ck > 120 or t == nmeas - 1:
-            meta = {'sampler': 'B-Gibbs', 'Omega': Om, 'start': start, 'ntherm': ntherm, 'nmeas_done': t + 1,
-                    'nmeas_target': nmeas, 'rho': rho_final.tolist(), 'seed': seed,
-                    'acc_per_matrix': (s.acc / np.maximum(1, s.tries)).tolist(),
+            acc = (s.acc.sum(axis=0) / np.maximum(1, s.tries.sum(axis=0))).tolist()
+            meta = {'sampler': 'B-Gibbs', 'N': N, 'Omega': Om, 'start': start, 'ntherm': ntherm, 'nmeas_done': t + 1,
+                    'nmeas_target': nmeas, 'meas_every': meas_every, 'rho_set': list(B.RHO_SET), 'delta': delta, 'seed': seed,
+                    'acc_per_rho': acc,
+                    'acc_per_matrix': (s.acc.sum(axis=1) / np.maximum(1, s.tries.sum(axis=1))).tolist(),
+                    'dil_acc': s.dil_acc / max(1, s.dil_tries),
                     'cpu_s': time.process_time() - t0, 'wall_s': time.time() - w0, 'save_every': save_every,
                     'basis': 'B'}
             tmp = out + '.tmp.npz'
@@ -126,7 +119,7 @@ def main(argv):
                                 confs=np.array(confs))
             os.replace(tmp, out)
             last_ck = time.time()
-    print(json.dumps({'out': out, 'acc': (s.acc / np.maximum(1, s.tries)).tolist(), 'rho': rho_final.tolist(),
+    print(json.dumps({'out': out, 'acc_per_rho': meta['acc_per_rho'], 'dil_acc': meta['dil_acc'],
                       'cpu_s': time.process_time() - t0}))
 
 

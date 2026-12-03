@@ -1,6 +1,6 @@
 """Sampler A driver: phase-quenched HMC run with incremental checkpoints.
 
-Usage: python run_a.py OMEGA START NTHERM NMEAS EPS TRAJLEN SEED OUT.npz [SAVE_EVERY]
+Usage: python run_a.py OMEGA START NTHERM NMEAS EPS TRAJLEN SEED OUT.npz [SAVE_EVERY [N]]   (N defaults to 3)
 START in {fs3, fs12, triv, rand}.
 """
 from __future__ import annotations
@@ -57,8 +57,9 @@ def main(argv):
     seed = int(argv[7])
     out = argv[8]
     save_every = int(argv[9]) if len(argv) > 9 else 10
+    N = int(argv[10]) if len(argv) > 10 else 3
     rng = np.random.default_rng(seed + 7919)
-    m = A.Model(3, Om)
+    m = A.Model(N, Om)
     X0 = start_config(m, start, rng)
     h = A.HMC(m, X0, eps, tl, seed)
     t0 = time.process_time()
@@ -81,7 +82,7 @@ def main(argv):
         if t % save_every == 0:
             confs.append(h.X.copy())
         if time.time() - last_ck > 120 or t == nmeas - 1:
-            meta = {'sampler': 'A-HMC', 'Omega': Om, 'start': start, 'ntherm': ntherm, 'nmeas_done': t + 1,
+            meta = {'sampler': 'A-HMC', 'N': N, 'Omega': Om, 'start': start, 'ntherm': ntherm, 'nmeas_done': t + 1,
                     'nmeas_target': nmeas, 'eps': eps, 'traj_len': tl, 'seed': seed, 'therm_acc': therm_acc,
                     'cpu_s': time.process_time() - t0, 'wall_s': time.time() - w0, 'save_every': save_every}
             tmp = out + '.tmp.npz'

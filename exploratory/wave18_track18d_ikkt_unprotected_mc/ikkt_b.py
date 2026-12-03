@@ -9,8 +9,10 @@ is reversible with respect to that Gaussian,
 
     x' = mu + rho (x - mu) + sqrt(1 - rho^2) L xi,    L L^T = Q^-1,
 
-(rho = 0 is a pure heat-bath draw), and accepts with min(1, |Pf M(x')| / |Pf M(x)|).
-The stationary density is therefore exp(-S_B) |Pf M|, the phase-quenched weight.
+(rho = 0 is a pure heat-bath draw; rho is drawn from a fixed set, independently of the
+state), and accepts with min(1, |Pf M(x')| / |Pf M(x)|). A global SO(3)/SO(7) dilatation
+move with the exact Jacobian follows every sweep. The stationary density is therefore
+exp(-S_B) |Pf M|, the phase-quenched weight.
 
 The fermion matrix is built from the adjoint action on vec(3x3) (Kronecker form) in a
 different orthonormal su(N) basis, and the Pfaffian (modulus and phase) comes from a
@@ -180,17 +182,33 @@ class ModelB:
         return Q, b
 
 
+RHO_SET = (0.0, 0.5, 0.8, 0.95)
+
+
 class GibbsSampler:
-    def __init__(self, model: ModelB, c0: np.ndarray, rho, seed: int):
+    """Random-scan single-matrix updates plus a global dilatation move.
+
+    Each single-matrix update draws its memory rho uniformly from the fixed set RHO_SET,
+    independently of the state; every component kernel is reversible with respect to the
+    bosonic conditional times |Pf|, so the mixture is too. The dilatation move proposes
+    X_i -> e^{s3} X_i, X_p -> e^{s7} X_p with (s3, s7) uniform in [-delta, delta]^2 and
+    accepts with exp(-dS_B) |Pf'|/|Pf| e^{24 s3 + 56 s7} (Jacobian of the 24 + 56
+    coordinates).
+    """
+
+    def __init__(self, model: ModelB, c0: np.ndarray, delta: float, seed: int):
         self.m = model
         self.c = np.array(c0, float, copy=True)
         self.Xm = model.mats(self.c)
-        self.rho = np.broadcast_to(np.asarray(rho, float), (10,)).copy()
+        self.delta = float(delta)
         self.rng = np.random.default_rng(seed)
         self.M = model.fermion_matrix(self.Xm)
         self.pf_phase, self.pf_log = pfaffian_parlett_reid(self.M)
-        self.acc = np.zeros(10)
-        self.tries = np.zeros(10)
+        self.SB = sum(model.bosonic_action(self.Xm))
+        self.acc = np.zeros((10, len(RHO_SET)))
+        self.tries = np.zeros((10, len(RHO_SET)))
+        self.dil_acc = 0
+        self.dil_tries = 0
 
     def update(self, I):
         m = self.m
@@ -200,28 +218,53 @@ class GibbsSampler:
         xi = self.rng.standard_normal(m.D)
         z = np.linalg.solve(Lc.T, xi)                                 # z ~ N(0, Q^-1)
         x = self.c[I]
-        r = self.rho[I]
+        kr = int(self.rng.integers(len(RHO_SET)))
+        r = RHO_SET[kr]
         xn = mu + r * (x - mu) + math.sqrt(1.0 - r * r) * z
         Xn = self.Xm.copy()
         Xn[I] = np.tensordot(xn, m.B, axes=(0, 0))
         _, dG = m.ad(Xn[I] - self.Xm[I])                              # ad is linear in its argument
         Mn = self.M - np.kron(m.gb[I], dG)
         ph, lg = pfaffian_parlett_reid(Mn)
-        self.tries[I] += 1
+        self.tries[I, kr] += 1
         dl = lg - self.pf_log
         if dl >= 0 or self.rng.random() < math.exp(dl):
             self.c[I] = xn
             self.Xm = Xn
             self.M = Mn
             self.pf_phase, self.pf_log = ph, lg
-            self.acc[I] += 1
+            self.acc[I, kr] += 1
+            return True
+        return False
+
+    def dilatation(self):
+        m = self.m
+        s3, s7 = self.rng.uniform(-self.delta, self.delta, size=2)
+        scale = np.array([math.exp(s3)] * 3 + [math.exp(s7)] * 7)
+        Xn = self.Xm * scale[:, None, None]
+        Mn = m.fermion_matrix(Xn)
+        ph, lg = pfaffian_parlett_reid(Mn)
+        SBn = sum(m.bosonic_action(Xn))
+        dl = -(SBn - self.SB) + (lg - self.pf_log) + 24.0 * s3 + 56.0 * s7
+        self.dil_tries += 1
+        if dl >= 0 or self.rng.random() < math.exp(dl):
+            self.Xm = Xn
+            self.c = self.c * scale[:, None]
+            self.M = Mn
+            self.SB = SBn
+            self.pf_phase, self.pf_log = ph, lg
+            self.dil_acc += 1
 
     def sweep(self):
         for I in self.rng.permutation(10):
             self.update(int(I))
+        self.SB = sum(self.m.bosonic_action(self.Xm))
+        if self.delta > 0:
+            self.dilatation()
 
     def refresh(self, pf: bool = False):
         """Rebuild M from scratch (guards against rounding drift of the incremental update)."""
         self.M = self.m.fermion_matrix(self.Xm)
+        self.SB = sum(self.m.bosonic_action(self.Xm))
         if pf:
             self.pf_phase, self.pf_log = pfaffian_parlett_reid(self.M)
