@@ -1,0 +1,77 @@
+{
+ "schema": "wave17_track17f_falsifier_dossier_v2_1_addendum",
+ "label": "phenomenological",
+ "created_utc": "2026-12-03T14:01:44Z",
+ "amends": {
+  "file": "falsifier_dossier_v2.json",
+  "sha256": "05cc5c9910e634b27614ea06a026d4d0fb9ab4f07aa02d223e28772a7e5c374a"
+ },
+ "status": "registered before any on-source echo statistic was computed",
+ "what_was_computed_before_this_addendum": [
+  "whitening, IMR peak fits (merger only), the full gate-matched background, the exchangeability test and the literal-gate check (all background-only)",
+  "the maximum whitened |y| inside the on-source analysis window (data-quality check only: H1/L1 4.55/3.87 for GW150914 and 4.51/4.08 for GW190519_153544); no echo statistic"
+ ],
+ "reason": "Background-only diagnostics show loud non-Gaussian transients inside CAT2-clean O3a data around GW190519_153544 (whitened |y| up to ~3.9e3; the loudest background window has a primary-row statistic ~2.7e4 times the row median). Under the registered min-p rule these windows rank first in every primary row, so no plausible echo can reach P <= 0.0027 for that event even though N = 907 exceeds 370. GW150914 has no such transient.",
+ "primary_analysis": "unchanged: falsifier_dossier_v2.json entry echo_gate_matched_imr_referenced_v2 is the primary analysis and sets the echo verdict",
+ "secondary_analysis": {
+  "id": "echo_transient_vetoed_secondary_v2_1",
+  "rule": "A background anchor is vetoed if any whitened, usable sample of either detector inside [t_k - 4.25 s, t_k + latest end + 4 s] (L1 shifted by the on-source offset) has |y| > 25. The same rule is applied to the on-source window; a vetoed on-source window is reported as vetoed with no p. The veto is evaluated on uninjected data.",
+  "threshold_rationale": "Gaussian whitened noise exceeds |y| = 25 with probability ~1e-137 per sample; the on-source mergers peak below 5 per sample in whitened data",
+  "everything_else": "identical to the primary analysis (statistic, gate, bank, pooled min-p, Clopper-Pearson, Sidak); injections use the 40 nearest non-vetoed anchors and null controls the 200 nearest non-vetoed anchors",
+  "reporting": "reported beside the primary result, labelled secondary; it cannot change the primary verdict"
+ },
+ "attainable_floor_reporting": "For each event and family, report the number m of distinct background windows that rank first in some row and (m + 1)/(N + 1), the familywise P reached when the on-source window ranks first in exactly one row",
+ "background_diagnostics": {
+  "GW150914": {
+   "registered_v2": {
+    "n_windows": 3740,
+    "distinct_row_maximizers_primary": 8,
+    "familywise_floor_if_onsource_wins_one_row": 0.0024057738572574178,
+    "max_lambda_over_median_primary": 4.690282250794774
+   },
+   "transient_vetoed": {
+    "n_windows": 3740,
+    "distinct_row_maximizers_primary": 8,
+    "familywise_floor_if_onsource_wins_one_row": 0.0024057738572574178,
+    "max_lambda_over_median_primary": 4.690282250794774
+   },
+   "anchor_max_abs_whitened_quantiles_50_90_99": [
+    4.192130222572209,
+    4.566627640918235,
+    5.089456634848662
+   ],
+   "n_vetoed": 0
+  },
+  "GW190519_153544": {
+   "registered_v2": {
+    "n_windows": 907,
+    "distinct_row_maximizers_primary": 3,
+    "familywise_floor_if_onsource_wins_one_row": 0.004405286343612335,
+    "max_lambda_over_median_primary": 27328.22828942437
+   },
+   "transient_vetoed": {
+    "n_windows": 887,
+    "distinct_row_maximizers_primary": 2,
+    "familywise_floor_if_onsource_wins_one_row": 0.0033783783783783786,
+    "max_lambda_over_median_primary": 27.096861849932765
+   },
+   "anchor_max_abs_whitened_quantiles_50_90_99": [
+    4.374112357494107,
+    5.430818117314692,
+    243.3142460910119
+   ],
+   "n_vetoed": 20
+  }
+ },
+ "unchanged": [
+  "events",
+  "bank and 17E classification",
+  "time origin",
+  "whitening",
+  "gate geometry",
+  "statistic and weights",
+  "threshold 0.0027",
+  "w(z) entry",
+  "BAO entry"
+ ]
+}
