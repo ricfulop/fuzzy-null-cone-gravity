@@ -1,0 +1,35 @@
+{
+  "verdict": "FROZEN_CONDITIONAL_UNRUN",
+  "event": "GW250114_082203-v2",
+  "scope": "One additional phenomenological test. GW231123_135430 and single-detector GW230814_230901 were considered from listing metadata and are outside this registration. No search is executed here.",
+  "selection": "Choose GW250114 among the inspected public events for high network SNR and available coincident H1 and L1 long-file products. No echo quantity entered selection.",
+  "metadata_access_date_utc": "2026-12-03",
+  "metadata_url": "https://gwosc.org/eventapi/html/GWTC-5.0/GW250114_082203/v2/",
+  "snr_source": "GWOSC catalog v2, GstLAL",
+  "network_snr": 76.6,
+  "detectors": ["H1", "L1"],
+  "gps_for_imr_search_window_only": 1420878141.2,
+  "sample_rate_hz": 4096,
+  "strain_seconds": 4096,
+  "strain_urls": {
+    "H1": "https://gwosc.org/archive/data/O4b_4KHZ_R1/1420820480/H-H1_GWOSC_O4b_4KHZ_R1-1420877824-4096.hdf5",
+    "L1": "https://gwosc.org/archive/data/O4b_4KHZ_R1/1420820480/L-L1_GWOSC_O4b_4KHZ_R1-1420877824-4096.hdf5"
+  },
+  "source_pins": {
+    "track17f": "7623682c05750d4c246947bbdcd9064ef79a4e57",
+    "track17f_dir": "exploratory/wave17_track17f_calibrated_echo_cosmo",
+    "dossier_v2_sha256": "05cc5c9910e634b27614ea06a026d4d0fb9ab4f07aa02d223e28772a7e5c374a",
+    "bank_catalog_commit": "7ae8031a5e100f925038c4944a8cf8ba3e92a8ed",
+    "bank_catalog_path": "exploratory/wave16_track16e_kerr_wall_response/echo_template.json",
+    "bank_catalog_sha256": "d0c157a7792198c396bb3cea40b6a88bf7b0060c05975bb5816a9f54a2c3bf4f",
+    "classification_commit": "37eb22695d28838b42db629332d6be47036c925f",
+    "classification_sha256": "2443ada822132b108a3803e7ab4d14d82b50769725b62737cc7f9589a958cc44",
+    "audit": "ef743686f73231bf7115827b00390a32133bb4b3"
+  },
+  "operands": "Use the v2 default C00:IMRPhenomXPNR parameter-estimation posterior for the joint detector-frame remnant mass and spin and the GWTC medians used to set 17F's IMRPhenomXPHM time-origin waveform. Keep the 0.95, 1.00, 1.05 mass-scale scan and -0.05 to +0.20 s IMR arrival window from dossier v2. Freeze input hashes and run preflight before evaluating echo scores.",
+  "bank_rule": "Reuse the GW150914 a=0.69 catalog branch in geometric units, at the GW250114 detector-frame remnant mass scale. Apply the Wave 17F posterior delay and injection stretch prescriptions about the fixed grid representative; do not refit the transfer functions or select a different grid. Require 0.64 <= median remnant spin <= 0.74, the half-spacing neighborhood of this grid representative. Keep all bank labels, pulse orders and 17F screening rules, including the finite-bath support check. If the fixed transfer branch fails a screen, use HOLD with no alternate bank.",
+  "family": {"primary_conditional": 32, "separate_thermal": 8, "null_controls": 4, "gain_flagged_excluded": 12},
+  "inherited_rule": "Use the v2 coincident DATA/CBC_CAT1/CBC_CAT2/NO_CBC_HW_INJ eligibility, whitening, detector-relative IMR-fitted peak, visibility and identical literal gate at every anchor. Apply the same rank, near/far background exchangeability, null control, and amplitude recovery criteria to this individual event. Event slots, not detector slides, define the trials. Retain 0.0027 as the single-event bank-family cutoff. Require at least 370 independent valid windows and check actual attainable rank and sensitivity. Missing inputs, failed exchangeability, or incompatible catalogs trigger HOLD rather than substitutions.",
+  "secondary_veto": "GW190519_153544's |y|>25 rule was background-adaptive and secondary under v2.1. The new primary uses the original v2 background rule.",
+  "data_or_echo_statistic_access": false
+}
