@@ -1,0 +1,257 @@
+{
+  "max": "1.13705783513244432402939090664849944304255599286090679",
+  "infimum": "1.039595734978234810541157400364342347924622622044257636",
+  "max_attained_at": 2,
+  "lower_endpoint_attained": false,
+  "numerical_scan_through_l": 10000,
+  "points": {
+    "2": "1.13705783513244432402939090664849944304255599286",
+    "3": "1.07870777710762465973869591510108570375203619631",
+    "200": "1.03960543319721768371563195922028277354600703461",
+    "301": "1.03960002374246636795075748925901542906250582686",
+    "302": "1.03959999543315349658168837534851899336320710692",
+    "1000": "1.03959612443797894383596812452266337089750125786",
+    "1213": "1.03959599971659684379203983154538449103845270298",
+    "10000": "1.0395957388763290876800183873229419789640624052"
+  },
+  "first_l_below_1.0396": 302,
+  "first_l_below_1.039596": 1213,
+  "derivative_numerator_coefficients_after_l_eq_u_plus_2": [
+    -32,
+    -560,
+    -4192,
+    -17400,
+    -43250,
+    -64375,
+    -53101,
+    -18690
+  ],
+  "derivative_denominator_coefficients_after_l_eq_u_plus_2": [
+    2,
+    50,
+    552,
+    3540,
+    14586,
+    40290,
+    75436,
+    94360,
+    75312,
+    34560,
+    6912
+  ],
+  "pinned_files_reviewed": [
+    "decisions.tsv",
+    "gate3_fig1_projector_rigidity.svg",
+    "gate3_fig2_R8_diamond_scan.svg",
+    "gate3_fig3_corner_and_gate6.svg",
+    "figures_manifest.json",
+    "gate3_common.py",
+    "gate6_handoff.json",
+    "make_gate3_figures.py",
+    "module1_nonlinear_corner_charges.py",
+    "module1_results.json",
+    "module2_positive_diamond_regulator.py",
+    "module2_results.json",
+    "module3_modular_backreaction_gate6.py",
+    "module3_results.json",
+    "report.md",
+    "test_wave14_gate3.py",
+    "wave14_gate3_theorems.lean"
+  ],
+  "static_python_imports": {
+    "gate3_common.py": [
+      "from __future__ import annotations",
+      "from fractions import Fraction",
+      "from pathlib import Path",
+      "from sympy.physics.wigner import wigner_3j",
+      "from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple",
+      "import csv",
+      "import functools",
+      "import importlib.util",
+      "import json",
+      "import math",
+      "import matplotlib",
+      "import matplotlib.pyplot as plt",
+      "import numpy as np",
+      "import os",
+      "import subprocess",
+      "import sympy as sp",
+      "import sys"
+    ],
+    "make_gate3_figures.py": [
+      "from __future__ import annotations",
+      "from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter",
+      "from pathlib import Path",
+      "from typing import Any, Dict, List",
+      "import gate3_common as gc",
+      "import math",
+      "import matplotlib",
+      "import matplotlib.pyplot as plt",
+      "import numpy as np",
+      "import sys"
+    ],
+    "module1_nonlinear_corner_charges.py": [
+      "from __future__ import annotations",
+      "from gate3_common import ExactField, exact_inner, exact_simplify",
+      "from pathlib import Path",
+      "from typing import Any, Dict, List, Sequence, Tuple",
+      "import gate3_common as gc",
+      "import math",
+      "import numpy as np",
+      "import scipy.linalg as sla",
+      "import sympy as sp",
+      "import sys",
+      "import time"
+    ],
+    "module2_positive_diamond_regulator.py": [
+      "from __future__ import annotations",
+      "from gate3_common import ExactField, exact_inner, exact_simplify",
+      "from numpy.polynomial.legendre import leggauss",
+      "from pathlib import Path",
+      "from scipy import sparse",
+      "from scipy.special import eval_legendre",
+      "from typing import Any, Dict, List, Optional, Sequence, Tuple",
+      "import clarabel",
+      "import gate3_common as gc",
+      "import itertools",
+      "import math",
+      "import mpmath as mp",
+      "import numpy as np",
+      "import scipy.linalg as sla",
+      "import sympy as sp",
+      "import sys",
+      "import time"
+    ],
+    "module3_modular_backreaction_gate6.py": [
+      "from __future__ import annotations",
+      "from pathlib import Path",
+      "from scipy.integrate import solve_ivp",
+      "from typing import Any, Dict, List, Tuple",
+      "import gate3_common as gc",
+      "import math",
+      "import numpy as np",
+      "import sympy as sp",
+      "import sys",
+      "import time"
+    ],
+    "test_wave14_gate3.py": [
+      "from __future__ import annotations",
+      "from pathlib import Path",
+      "import csv",
+      "import gate3_common as gc",
+      "import json",
+      "import matplotlib.image as mpimg",
+      "import module1_nonlinear_corner_charges as m1",
+      "import module2_positive_diamond_regulator as m2",
+      "import module3_modular_backreaction_gate6 as m3",
+      "import numpy as np",
+      "import os",
+      "import pytest",
+      "import re",
+      "import subprocess",
+      "import sys"
+    ]
+  },
+  "dynamic_python_import_calls": {
+    "gate3_common.py": [
+      [
+        218,
+        "importlib.util.spec_from_file_location(alias, str(path))"
+      ],
+      [
+        221,
+        "spec.loader.exec_module(mod)"
+      ]
+    ],
+    "module2_positive_diamond_regulator.py": [
+      [
+        282,
+        "gc.import_isolated(gc.ATTACK1_DIR / 'exact_sum_rules_4d.py', 'attack1_exact_sum_rules_4d')"
+      ]
+    ]
+  },
+  "specified_forbidden_commit_or_folder_hits": [],
+  "range_mentions": [
+    [
+      "decisions.tsv",
+      7,
+      "lean\tCertify rigidity, Robertson, Bondi and backreaction algebra in pure Init with a rational pi hypothesis\tBrief: polynomial and Cauchy-Schwarz identities without unproven pi axioms\twave14_gate3_theorems.lean\t29 theorems, 0 warnings, 0 sorry, axioms within pr"
+    ],
+    [
+      "module1_nonlinear_corner_charges.py",
+      21,
+      "(symplectic eigenvalues nu_l > 1): non-zero, non-Gaussian, with exact cumulants and exact"
+    ],
+    [
+      "module1_nonlinear_corner_charges.py",
+      388,
+      "nu_inf = math.sqrt(32.0 / (3.0 * math.pi ** 2))"
+    ],
+    [
+      "module1_nonlinear_corner_charges.py",
+      389,
+      "nb_inf = 0.5 * (nu_inf - 1.0)"
+    ],
+    [
+      "module1_nonlinear_corner_charges.py",
+      390,
+      "eps_inf = math.log((nu_inf + 1.0) / (nu_inf - 1.0))"
+    ],
+    [
+      "module1_nonlinear_corner_charges.py",
+      392,
+      "s_inf = gc.gaussian_mode_entropy(nu_inf)"
+    ],
+    [
+      "module1_nonlinear_corner_charges.py",
+      409,
+      "\"large_l_limits\": {\"nu_inf\": nu_inf, \"nbar_inf\": nb_inf, \"eps_inf\": eps_inf,"
+    ],
+    [
+      "module1_results.json",
+      827,
+      "\"nu_inf\": 1.0395957349782348,"
+    ],
+    [
+      "module1_results.json",
+      928,
+      "\"min_nu\": 1.0396054331972175"
+    ],
+    [
+      "report.md",
+      91,
+      "For the dressed monopole pair $(q^2, D)$, the Robertson\u2013Schr\u00f6dinger ratio goes from 1.146 at $L = 2$ to 1.0405 at $L = 200$. It stays $\\ge 1$ because every $\\nu_l \\ge 1$:"
+    ],
+    [
+      "report.md",
+      98,
+      "**Crossed-product (Type II$_1$) modular shift.** On the $l = 2$ mode ($\\nu_2 = 1.1371$, Fock $n = 70$), every excitation lowers the regulated crossed-product entropy by exactly its relative entropy: $S(\\hat\\Phi) - S(\\hat\\Psi) = -S_{\\text{rel}}(\\Phi\\|\\Psi)$. Th"
+    ],
+    [
+      "report.md",
+      208,
+      "- **$\\nu_l > 1$ for every $l \\ge 2$** under the rational hypothesis $\\pi \\le P/Q$ with $7P \\le 22Q$. No \u03c0 axiom is used; the hypothesis is carried explicitly;"
+    ],
+    [
+      "report.md",
+      271,
+      "8. **Lean limits.** All Lean statements are over the integers, with rationals cross-multiplied. Nothing about \u03c0 is proved; $\\pi \\le P/Q$ is an explicit hypothesis of $\\nu_l > 1$. The `grind`-based theorems depend on `Classical.choice`."
+    ],
+    [
+      "test_wave14_gate3.py",
+      86,
+      "# nu_l >= 1 untouched: every band Robertson ratio >= 1"
+    ],
+    [
+      "wave14_gate3_theorems.lean",
+      23,
+      "positive for l >= 2; nu_l > 1 for every l >= 2 under the rational pi hypothesis; the per-mode"
+    ],
+    [
+      "wave14_gate3_theorems.lean",
+      166,
+      "/-- (D4) nu_l > 1 for every l >= 2, given a rational upper bound pi <= P/Q with 7 P <= 22 Q"
+    ]
+  ],
+  "conclusion": "Gate 3 uses the defining formula, nu_l >= 1 and the correct limiting value; its rounded nu_2 is an example, and it supplies no explicit range clamp. The only pinned external dynamic target is the main Attack 1 builder. The local Track 1 port and provenance literals are present."
+}

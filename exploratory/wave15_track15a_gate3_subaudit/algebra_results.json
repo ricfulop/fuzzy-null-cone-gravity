@@ -1,0 +1,141 @@
+{
+  "rigidity": {
+    "operator_ward_defect_expanded": "-Rstar + Rstar*R",
+    "optical_polynomial": "-x**2 + x",
+    "spectral_weights_satisfying_polynomial": [
+      0,
+      1
+    ],
+    "partial_wave_tests": {
+      "sharp": {
+        "relative_optical_defect": -2.1023859871029188e-13,
+        "optical_formula_residual": -5.289102489314246e-13,
+        "operator_defect": 0.0
+      },
+      "smooth_spectral": {
+        "relative_optical_defect": 0.0032937010214532836,
+        "optical_formula_residual": -5.559094851115276e-13,
+        "operator_defect": 0.24997596824182608
+      },
+      "impact_sigmoid": {
+        "relative_optical_defect": 0.04011960435913068,
+        "optical_formula_residual": -4.2250924980891114e-13,
+        "operator_defect": 0.24764483561886566
+      },
+      "gaussian_smeared_sharp": {
+        "relative_optical_defect": 0.008365259894107637,
+        "optical_formula_residual": -4.680943133106297e-13,
+        "operator_defect": 0.24557902935855846
+      },
+      "random_positive_contraction": {
+        "relative_optical_defect": 0.5846270176103099,
+        "optical_formula_residual": -1.1851630787873546e-13,
+        "operator_defect": 0.24989597001516287
+      }
+    },
+    "nondiagonal_ward_defect": -0.19693531519827812,
+    "invisible_mode_exact_defect": "Matrix([[0, 0], [0, 1/4]])",
+    "signed_single_packet_defect": 0,
+    "damped_k_matrix_unitarity_error": 6.938893903907228e-18
+  },
+  "joint_projection": {
+    "exact_zero_intersection": true,
+    "exact_zero_intersection_product": "Matrix([[1/2, 1/2], [0, 0]])",
+    "exact_nonempty_intersection_dimension": 2,
+    "exact_nonempty_meet_h_commutator": "Matrix([[0, 1/2, 0, 0], [-1/2, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])",
+    "meet_gibbs_trace_distance_beta_1": 0.028613846250545194,
+    "illustrative_oscillator_embedding": {
+      "ambient_dimension": 120,
+      "cutoff_ranks": [
+        40,
+        40
+      ],
+      "relative_impact_h_commutator": 0.021755700547203626,
+      "projector_commutator_operator_norm": 0.49977860649873007,
+      "product_idempotency_defect_operator_norm": 0.3728032416166883,
+      "intersection_counts_by_cosine_tolerance": {
+        "1e-06": 25,
+        "1e-10": 22,
+        "1e-14": 19
+      },
+      "principal_angle_cosines": [
+        1.0000000000000007,
+        1.0000000000000007,
+        1.0000000000000004,
+        1.0000000000000004,
+        1.0000000000000004,
+        1.0000000000000002,
+        1.0000000000000002,
+        1.0000000000000002,
+        1.0000000000000002,
+        1.0000000000000002,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9999999999999998,
+        0.9999999999999997,
+        0.9999999999999997,
+        0.9999999999999996,
+        0.9999999999999944,
+        0.9999999999999775,
+        0.9999999999979815,
+        0.9999999999738918,
+        0.9999999984972014,
+        0.9999999852365214,
+        0.9999993606810229,
+        0.9999952788494714,
+        0.9998560745807826,
+        0.9992224194673197,
+        0.9857838355391603,
+        0.9504994200551162,
+        0.6965072500986079,
+        0.49163087519721577,
+        0.15298762930688817,
+        0.07697651993792941,
+        0.013416530966303047,
+        0.005821756288276048,
+        0.0006238130463660937,
+        0.00024304478099680806,
+        1.2653842152956106e-05,
+        4.4759416373027736e-06
+      ]
+    }
+  },
+  "gate6": {
+    "nu_limit": 1.0395957349782348,
+    "mean_occupation_limit": 0.019797867489117407,
+    "entropy_per_mode": 0.09764338529531215,
+    "capacity_per_mode": 0.31370286508567535,
+    "Gamma": "12.8509622699751365053308508606283053668153342277",
+    "Gamma_by_band_limit": {
+      "2": 8.682644978647295,
+      "16": 12.245990569280359,
+      "200": 12.841861528825957,
+      "1000": 12.850482270017178
+    },
+    "planck_length_m": 1.6162550244237053e-35,
+    "horizon_area_rows": {
+      "67": {
+        "H_inverse_s": 2.1713221239277246e-18,
+        "H_over_c_inverse_m": 7.242750996516812e-27,
+        "area_relative_rms": 1.1837945460559495e-61
+      },
+      "70": {
+        "H_inverse_s": 2.2685455026110557e-18,
+        "H_over_c_inverse_m": 7.567053279942937e-27,
+        "area_relative_rms": 1.2368002719987533e-61
+      },
+      "73": {
+        "H_inverse_s": 2.3657688812943864e-18,
+        "H_over_c_inverse_m": 7.891355563369064e-27,
+        "area_relative_rms": 1.289805997941557e-61
+      }
+    },
+    "entropy_rate_no_transfer": "9*H*(w + 1)/(8*G**2*rho)",
+    "entropy_rate_with_transfer_into_dark_sector": "3*(3*H*rho*w + 3*H*rho - Q)/(8*G**2*rho**2)",
+    "w_for_constant_random_density_offset": -1,
+    "interacting_example_total_enthalpy": "1/6",
+    "interacting_example_dark_w": "-5/4"
+  }
+}
