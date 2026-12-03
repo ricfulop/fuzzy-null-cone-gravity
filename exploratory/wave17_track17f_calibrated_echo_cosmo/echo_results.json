@@ -1,0 +1,297 @@
+{
+ "threshold": 0.0027,
+ "analyses": {
+  "primary": {
+   "events": {
+    "GW150914": {
+     "P_primary": 0.8706228281208233,
+     "P_primary_CI95": [
+      0.8594444635268315,
+      0.8812185438850972
+     ],
+     "count": 3257,
+     "n_pool": 3741,
+     "best_row": "GW150914|B_drude(gamma=1, W=1)|eps=1e-40",
+     "min_row_p": 0.3151563753007217,
+     "calibration_windows": 3740,
+     "attainable_floor": {
+      "primary": {
+       "distinct_row_maximizers": 8,
+       "P_if_onsource_wins_one_row": 0.0024057738572574178,
+       "P_if_onsource_wins_every_row": 0.0002673082063619353
+      },
+      "thermal": {
+       "distinct_row_maximizers": 4,
+       "P_if_onsource_wins_one_row": 0.0013365410318096765,
+       "P_if_onsource_wins_every_row": 0.0002673082063619353
+      },
+      "dilatation": {
+       "distinct_row_maximizers": 5,
+       "P_if_onsource_wins_one_row": 0.0016038492381716118,
+       "P_if_onsource_wins_every_row": 0.0002673082063619353
+      }
+     },
+     "exchangeability_primary_p_capped": 0.25,
+     "null_controls_ks_p": 0.5330368394222045,
+     "null_controls_pass": true,
+     "literal_gate_pass": true,
+     "primary_rows_alpha50_reached": 23,
+     "primary_rows_alpha50_le_1": 0,
+     "time_origin_robustness": {
+      "0.95": {
+       "peak_shift_samples": {
+        "H1": 6,
+        "L1": 6
+       },
+       "P_primary": 0.8706228281208233
+      },
+      "1.05": {
+       "peak_shift_samples": {
+        "H1": 0,
+        "L1": 1
+       },
+       "P_primary": 0.8583266506281743
+      }
+     },
+     "P_thermal": 0.9454691259021651,
+     "P_thermal_CI95": [
+      0.9377041450746112,
+      0.9525284615009526
+     ],
+     "P_dilatation": 0.9152632985832665,
+     "P_dilatation_CI95": [
+      0.9058776415246812,
+      0.9239939908659773
+     ]
+    },
+    "GW190519_153544": {
+     "P_primary": 0.987885462555066,
+     "P_primary_CI95": [
+      0.9784273374696298,
+      0.9939373787208974
+     ],
+     "count": 897,
+     "n_pool": 908,
+     "best_row": "GW190519_153544|B_drude(gamma=0.5, W=1)|eps=1e-10",
+     "min_row_p": 0.6321585903083701,
+     "calibration_windows": 907,
+     "attainable_floor": {
+      "primary": {
+       "distinct_row_maximizers": 3,
+       "P_if_onsource_wins_one_row": 0.004405286343612335,
+       "P_if_onsource_wins_every_row": 0.0011013215859030838
+      },
+      "thermal": {
+       "distinct_row_maximizers": 4,
+       "P_if_onsource_wins_one_row": 0.005506607929515419,
+       "P_if_onsource_wins_every_row": 0.0011013215859030838
+      },
+      "dilatation": {
+       "distinct_row_maximizers": 3,
+       "P_if_onsource_wins_one_row": 0.004405286343612335,
+       "P_if_onsource_wins_every_row": 0.0011013215859030838
+      }
+     },
+     "exchangeability_primary_p_capped": 0.25,
+     "null_controls_ks_p": 0.8720419783825105,
+     "null_controls_pass": true,
+     "literal_gate_pass": true,
+     "primary_rows_alpha50_reached": 0,
+     "primary_rows_alpha50_le_1": 0,
+     "time_origin_robustness": {
+      "0.95": {
+       "peak_shift_samples": {
+        "H1": 23,
+        "L1": 22
+       },
+       "P_primary": 0.9955947136563876
+      },
+      "1.05": {
+       "peak_shift_samples": {
+        "H1": -56,
+        "L1": -57
+       },
+       "P_primary": 0.9724669603524229
+      }
+     },
+     "P_thermal": 0.9526431718061674,
+     "P_thermal_CI95": [
+      0.9367379210828416,
+      0.9655188591458705
+     ],
+     "P_dilatation": 0.9790748898678414,
+     "P_dilatation_CI95": [
+      0.9675150546376132,
+      0.987355840223616
+     ]
+    }
+   },
+   "combined": {
+    "primary": {
+     "sidak_two_event": 0.9832615473965459,
+     "fisher_p": 0.989719089375712,
+     "fisher_note": "secondary; discrete permutation p-values make Fisher approximate"
+    },
+    "thermal": {
+     "sidak_two_event": 0.9970263837701261,
+     "fisher_p": 0.9948973907219151,
+     "fisher_note": "secondary; discrete permutation p-values make Fisher approximate"
+    },
+    "dilatation": {
+     "sidak_two_event": 0.9928196914330114,
+     "fisher_p": 0.9944063368791081,
+     "fisher_note": "secondary; discrete permutation p-values make Fisher approximate"
+    }
+   },
+   "echo_claim": false
+  },
+  "secondary_transient_vetoed": {
+   "events": {
+    "GW150914": {
+     "P_primary": 0.8706228281208233,
+     "P_primary_CI95": [
+      0.8594444635268315,
+      0.8812185438850972
+     ],
+     "count": 3257,
+     "n_pool": 3741,
+     "best_row": "GW150914|B_drude(gamma=1, W=1)|eps=1e-40",
+     "min_row_p": 0.3151563753007217,
+     "calibration_windows": 3740,
+     "attainable_floor": {
+      "primary": {
+       "distinct_row_maximizers": 8,
+       "P_if_onsource_wins_one_row": 0.0024057738572574178,
+       "P_if_onsource_wins_every_row": 0.0002673082063619353
+      },
+      "thermal": {
+       "distinct_row_maximizers": 4,
+       "P_if_onsource_wins_one_row": 0.0013365410318096765,
+       "P_if_onsource_wins_every_row": 0.0002673082063619353
+      },
+      "dilatation": {
+       "distinct_row_maximizers": 5,
+       "P_if_onsource_wins_one_row": 0.0016038492381716118,
+       "P_if_onsource_wins_every_row": 0.0002673082063619353
+      }
+     },
+     "exchangeability_primary_p_capped": 0.25,
+     "null_controls_ks_p": 0.5330368394222045,
+     "null_controls_pass": true,
+     "literal_gate_pass": true,
+     "primary_rows_alpha50_reached": 23,
+     "primary_rows_alpha50_le_1": 0,
+     "time_origin_robustness": {
+      "0.95": {
+       "peak_shift_samples": {
+        "H1": 6,
+        "L1": 6
+       },
+       "P_primary": 0.8706228281208233
+      },
+      "1.05": {
+       "peak_shift_samples": {
+        "H1": 0,
+        "L1": 1
+       },
+       "P_primary": 0.8583266506281743
+      }
+     },
+     "P_thermal": 0.9454691259021651,
+     "P_thermal_CI95": [
+      0.9377041450746112,
+      0.9525284615009526
+     ],
+     "P_dilatation": 0.9152632985832665,
+     "P_dilatation_CI95": [
+      0.9058776415246812,
+      0.9239939908659773
+     ]
+    },
+    "GW190519_153544": {
+     "P_primary": 0.9876126126126126,
+     "P_primary_CI95": [
+      0.9779438514610013,
+      0.9938004840021281
+     ],
+     "count": 877,
+     "n_pool": 888,
+     "best_row": "GW190519_153544|B_drude(gamma=0.5, W=1)|eps=1e-10",
+     "min_row_p": 0.6317567567567568,
+     "calibration_windows": 887,
+     "attainable_floor": {
+      "primary": {
+       "distinct_row_maximizers": 2,
+       "P_if_onsource_wins_one_row": 0.0033783783783783786,
+       "P_if_onsource_wins_every_row": 0.0011261261261261261
+      },
+      "thermal": {
+       "distinct_row_maximizers": 1,
+       "P_if_onsource_wins_one_row": 0.0022522522522522522,
+       "P_if_onsource_wins_every_row": 0.0011261261261261261
+      },
+      "dilatation": {
+       "distinct_row_maximizers": 1,
+       "P_if_onsource_wins_one_row": 0.0022522522522522522,
+       "P_if_onsource_wins_every_row": 0.0011261261261261261
+      }
+     },
+     "exchangeability_primary_p_capped": 0.25,
+     "null_controls_ks_p": 0.7836798301275193,
+     "null_controls_pass": true,
+     "literal_gate_pass": true,
+     "primary_rows_alpha50_reached": 5,
+     "primary_rows_alpha50_le_1": 0,
+     "time_origin_robustness": {
+      "0.95": {
+       "peak_shift_samples": {
+        "H1": 23,
+        "L1": 22
+       },
+       "P_primary": 0.9943693693693694
+      },
+      "1.05": {
+       "peak_shift_samples": {
+        "H1": -56,
+        "L1": -57
+       },
+       "P_primary": 0.9718468468468469
+      }
+     },
+     "P_thermal": 0.9515765765765766,
+     "P_thermal_CI95": [
+      0.93532531853639,
+      0.9647373662377258
+     ],
+     "P_dilatation": 0.9797297297297297,
+     "P_dilatation_CI95": [
+      0.9681528517695912,
+      0.9879433891391778
+     ]
+    }
+   },
+   "combined": {
+    "primary": {
+     "sidak_two_event": 0.9832615473965459,
+     "fisher_p": 0.9896832495734403,
+     "fisher_note": "secondary; discrete permutation p-values make Fisher approximate"
+    },
+    "thermal": {
+     "sidak_two_event": 0.9970263837701261,
+     "fisher_p": 0.9947913550815194,
+     "fisher_note": "secondary; discrete permutation p-values make Fisher approximate"
+    },
+    "dilatation": {
+     "sidak_two_event": 0.9928196914330114,
+     "fisher_p": 0.9944718796732939,
+     "fisher_note": "secondary; discrete permutation p-values make Fisher approximate"
+    }
+   },
+   "echo_claim": false
+  }
+ },
+ "bg_windows": {
+  "GW150914": 3740,
+  "GW190519_153544": 907
+ }
+}

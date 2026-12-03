@@ -1,0 +1,67 @@
+{
+ "camb_version": "1.5.9",
+ "act_dr6_cmbonly": {
+  "ACT_TTTEEE_lnL": {
+   "value": -395.4821696559141,
+   "reference": -395.48,
+   "difference": -0.002169655914087798,
+   "tolerance": 0.01,
+   "tolerance_rule": "|diff| < tolerance",
+   "pass": true,
+   "camb_settings": "camb 1.5.9 defaults, cosmomc_theta, set_for_lmax(9000, lens_potential_accuracy=8), min_l_logl_sampling=6000",
+   "note": ""
+  },
+  "ACT_plus_PlanckActCut_lnL": {
+   "value": -962.2750953666725,
+   "reference": -962.27,
+   "difference": -0.005095366672549062,
+   "tolerance": 0.01,
+   "tolerance_rule": "|diff| < tolerance",
+   "pass": true,
+   "camb_settings": "camb 1.5.9 defaults, cosmomc_theta, set_for_lmax(9000, lens_potential_accuracy=8), min_l_logl_sampling=6000",
+   "note": ""
+  }
+ },
+ "act_dr6_lensing": {
+  "act_baseline_lens_only": {
+   "value": 14.010379858843763,
+   "reference": 14.0,
+   "difference": 0.01037985884376269,
+   "tolerance": 0.05,
+   "tolerance_rule": "round(diff, 1) == 0 (assertAlmostEqual places=1)",
+   "pass": true,
+   "camb_settings": "camb 1.5.9, H0, mnu = 0.00064 x 93.14 eV, set_for_lmax(10000, lens_potential_accuracy=4, lens_margin=1250), mead2016",
+   "note": ""
+  },
+  "act_baseline_with_corrections": {
+   "value": 13.974119008763013,
+   "reference": 14.0,
+   "difference": -0.025880991236986617,
+   "tolerance": 0.05,
+   "tolerance_rule": "round(diff, 1) == 0 (assertAlmostEqual places=1)",
+   "pass": true,
+   "camb_settings": "camb 1.5.9, H0, mnu = 0.00064 x 93.14 eV, set_for_lmax(10000, lens_potential_accuracy=4, lens_margin=1250), mead2016",
+   "note": ""
+  },
+  "actplanck_baseline_lens_only": {
+   "value": 20.967639921776545,
+   "reference": 20.97,
+   "difference": -0.002360078223453854,
+   "tolerance": 0.05,
+   "tolerance_rule": "round(diff, 1) == 0 (assertAlmostEqual places=1)",
+   "pass": true,
+   "camb_settings": "camb 1.5.9, H0, mnu = 0.00064 x 93.14 eV, set_for_lmax(10000, lens_potential_accuracy=4, lens_margin=1250), mead2016",
+   "note": ""
+  },
+  "actplanck_baseline_with_corrections": {
+   "value": 21.149282463448348,
+   "reference": 21.2,
+   "difference": -0.050717536551651676,
+   "tolerance": 0.05,
+   "tolerance_rule": "round(diff, 1) == 0 (assertAlmostEqual places=1)",
+   "pass": false,
+   "camb_settings": "camb 1.5.9, H0, mnu = 0.00064 x 93.14 eV, set_for_lmax(10000, lens_potential_accuracy=4, lens_margin=1250), mead2016",
+   "note": ""
+  }
+ }
+}

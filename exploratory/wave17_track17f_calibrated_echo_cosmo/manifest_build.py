@@ -7,7 +7,7 @@ hashed and read, never executed.
 import json
 import sys
 
-from common import HUB, HERE, dumps, sha256
+from common import HUB, HERE, ROOTS, dumps, sha256
 
 G = "gwosc_long_strain_w17f"
 INPUTS = {
@@ -90,6 +90,58 @@ INPUTS = {
                      "gwosc_url": "https://raw.githubusercontent.com/CobayaSampler/sn_data/master/PantheonPlus/Pantheon+SH0ES_STAT+SYS.cov", "role": "SN"},
 }
 
+W16 = "wave16-audit-x16f-downloads"
+W17 = "wave17-track17f-downloads"
+CODELOAD = "https://codeload.github.com"
+# --- cosmology inputs: root "scratch" is the artifacts directory, "cache" the Track 17F cache --------
+COSMO_INPUTS = {
+    "plik_lite_cobaya": {"root": "scratch", "relative_path": f"{W16}/cobaya_pliklite/plik_lite_2018_AL.zip",
+                         "url": "https://github.com/CobayaSampler/planck_native_data/releases/download/v1/plik_lite_2018_AL.zip",
+                         "role": "Planck 2018 plik-lite TTTEEE (X16F hash-pinned copy)"},
+    "plik_lite_prince": {"root": "scratch", "relative_path": f"{W16}/prince/planck-lite.zip",
+                         "url": f"{CODELOAD}/heatherprince/planck-lite-py/zip/2c0d0f67e59ce781654cf62dd7fb10757b0e60be",
+                         "role": "two low-l TT bins (X16F hash-pinned copy)"},
+    "simall_lowE": {"root": "scratch", "relative_path": f"{W16}/native/planck_2018_lowE.zip",
+                    "url": "https://github.com/CobayaSampler/planck_native_data/releases/download/v1/planck_2018_lowE.zip",
+                    "role": "SimAll low-l EE (X16F hash-pinned copy)"},
+    "pr4_lensing_src": {"root": "scratch", "relative_path": f"{W17}/pr4_lensing_src/e08f1dc256f0c442662a708eb22e2cb488408fee",
+                        "url": f"{CODELOAD}/carronj/planck_PR4_lensing/zip/e08f1dc256f0c442662a708eb22e2cb488408fee",
+                        "role": "Planck PR4 lensing reconstruction (PS1 dataset, CMBlikes format)"},
+    "sn_data_union3": {"root": "scratch", "relative_path": f"{W17}/sn_union3/61d96434cafc2770928322c38e5a750e686368ae",
+                       "url": f"{CODELOAD}/CobayaSampler/sn_data/zip/61d96434cafc2770928322c38e5a750e686368ae",
+                       "role": "Union3 (UNITY1.5) binned SN distance moduli and covariance"},
+    "act_dr6_lenslike_src": {"root": "scratch", "relative_path": f"{W17}/act_dr6_lenslike_src/5d54308ec60acbf545fd4e46a10091cc6f8a2237",
+                             "url": f"{CODELOAD}/ACTCollaboration/act_dr6_lenslike/zip/5d54308ec60acbf545fd4e46a10091cc6f8a2237",
+                             "role": "ACT DR6 lensing likelihood code (read as reference, not run)"},
+    "act_dr6_lite_src": {"root": "scratch", "relative_path": f"{W17}/act_dr6_lite_src/627aeafb88ae5ad1aa66b406bea2d65cfa66a27d",
+                         "url": f"{CODELOAD}/ACTCollaboration/DR6-ACT-lite/zip/627aeafb88ae5ad1aa66b406bea2d65cfa66a27d",
+                         "role": "ACT DR6 CMB-only likelihood code (read as reference, not run)"},
+    "cobaya_src": {"root": "scratch", "relative_path": f"{W17}/cobaya_src/b76b6fed2a6c8c5594c6f92d5058bef10079746a",
+                   "url": f"{CODELOAD}/CobayaSampler/cobaya/zip/b76b6fed2a6c8c5594c6f92d5058bef10079746a",
+                   "role": "Cobaya likelihood code and reference tests (read, not run)"},
+    "camspec_npipe": {"root": "scratch", "relative_path": f"{W17}/camspec_npipe/CamSpec_NPIPE.zip",
+                      "url": "https://github.com/CobayaSampler/planck_native_data/releases/download/v1/CamSpec_NPIPE.zip",
+                      "role": "Planck PR4 CamSpec 12.6cl TTTEEE data"},
+    "act_dr6_lensing_data": {"root": "scratch", "relative_path": f"{W17}/act_dr6_lensing_data/ACT_dr6_likelihood_v1.2.tgz",
+                             "url": "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_dr6/likelihood/data/ACT_dr6_likelihood_v1.2.tgz",
+                             "role": "ACT DR6 lensing bandpowers, covariances and correction matrices"},
+    "act_dr6_cmbonly_data": {"root": "scratch", "relative_path": f"{W17}/act_dr6_cmbonly_data/dr6_data_cmbonly.tar.gz",
+                             "url": "https://lambda.gsfc.nasa.gov/data/act/pspipe/sacc_files/dr6_data_cmbonly.tar.gz",
+                             "role": "ACT DR6 CMB-only (foreground-marginalised) SACC file"},
+    "act_dr6_cmbonly_arrays": {"root": "scratch", "relative_path": f"{W17}/act_dr6_cmbonly_data/act_dr6_cmbonly_arrays.npz",
+                               "derived_by": "acquisition/act_lite_to_npz.py (sacc 2.4) from dr6_data_cmbonly.fits",
+                               "role": "ACT DR6 CMB-only arrays (data, windows, covariance)"},
+    "act_dr6_lens_compact": {"root": "cache", "relative_path": "cosmo/act_dr6_lens_compact.npz",
+                             "derived_by": "acquisition/act_lens_to_npz.py (log acquisition/logs/act_lens_compact.json)",
+                             "role": "ACT DR6 lensing pre-multiplied correction matrices"},
+    "camspec_npipe_data": {"root": "cache", "relative_path": "cosmo/camspec_npipe_data.npz",
+                           "derived_by": "acquisition/camspec_to_npz.py (log acquisition/logs/camspec_npipe_cut.json)",
+                           "role": "CamSpec PR4 TTTEEE cut data vector"},
+    "camspec_npipe_chol": {"root": "cache", "relative_path": "cosmo/camspec_npipe_chol.npy",
+                           "derived_by": "acquisition/camspec_to_npz.py (log acquisition/logs/camspec_npipe_cut.json)",
+                           "role": "Cholesky factor of the cut CamSpec PR4 covariance"},
+}
+
 # Files committed in this folder that were copied from allowed earlier waves (provenance; never quarantined commits).
 LOCAL_INPUTS = {
     "inputs/imr_waveforms_x16f.json": {
@@ -109,9 +161,9 @@ LOCAL_INPUTS = {
 
 
 def main():
-    out = {"cache_root": str(HUB), "note": "Paths are relative to cache_root. No raw strain is committed.", "inputs": {}}
-    for key, entry in INPUTS.items():
-        path = HUB / entry["relative_path"]
+    out = {"cache_root": str(HUB), "note": "Paths are relative to cache_root unless an entry names another root (scratch = the artifacts directory, cache = the Track 17F cache). No raw strain is committed.", "inputs": {}}
+    for key, entry in {**INPUTS, **COSMO_INPUTS}.items():
+        path = ROOTS[entry.get("root", "hub")] / entry["relative_path"]
         rec = dict(entry)
         if path.exists():
             rec["sha256"] = sha256(path)

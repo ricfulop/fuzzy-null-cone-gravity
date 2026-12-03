@@ -1,6 +1,6 @@
 {
  "cache_root": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/observational_datasets_cache",
- "note": "Paths are relative to cache_root. No raw strain is committed.",
+ "note": "Paths are relative to cache_root unless an entry names another root (scratch = the artifacts directory, cache = the Track 17F cache). No raw strain is committed.",
  "inputs": {
   "strain_GW150914_H1_4096": {
    "relative_path": "gwosc_long_strain_w17f/GW150914_H1/H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
@@ -173,6 +173,141 @@
    "role": "SN",
    "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
    "bytes": 33284960,
+   "status": "present"
+  },
+  "plik_lite_cobaya": {
+   "root": "scratch",
+   "relative_path": "wave16-audit-x16f-downloads/cobaya_pliklite/plik_lite_2018_AL.zip",
+   "url": "https://github.com/CobayaSampler/planck_native_data/releases/download/v1/plik_lite_2018_AL.zip",
+   "role": "Planck 2018 plik-lite TTTEEE (X16F hash-pinned copy)",
+   "sha256": "06304103221bc692e280fb4ac92b9834fd3f6e2e27a7926fed71aadfabc08fe7",
+   "bytes": 1546224,
+   "status": "present"
+  },
+  "plik_lite_prince": {
+   "root": "scratch",
+   "relative_path": "wave16-audit-x16f-downloads/prince/planck-lite.zip",
+   "url": "https://codeload.github.com/heatherprince/planck-lite-py/zip/2c0d0f67e59ce781654cf62dd7fb10757b0e60be",
+   "role": "two low-l TT bins (X16F hash-pinned copy)",
+   "sha256": "86c511792c6d09fcbd9b19e6c6ca862b97b1cfc8061b59415a5508f2812242fb",
+   "bytes": 3204121,
+   "status": "present"
+  },
+  "simall_lowE": {
+   "root": "scratch",
+   "relative_path": "wave16-audit-x16f-downloads/native/planck_2018_lowE.zip",
+   "url": "https://github.com/CobayaSampler/planck_native_data/releases/download/v1/planck_2018_lowE.zip",
+   "role": "SimAll low-l EE (X16F hash-pinned copy)",
+   "sha256": "7537a97805952b862198b4319bf2dbc286200b945631f96583f254fd42a4183c",
+   "bytes": 841455,
+   "status": "present"
+  },
+  "pr4_lensing_src": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/pr4_lensing_src/e08f1dc256f0c442662a708eb22e2cb488408fee",
+   "url": "https://codeload.github.com/carronj/planck_PR4_lensing/zip/e08f1dc256f0c442662a708eb22e2cb488408fee",
+   "role": "Planck PR4 lensing reconstruction (PS1 dataset, CMBlikes format)",
+   "sha256": "23cef40930ffc0432a3b4465ffba1e52daafeccac7c633d0febdb95615eca4c6",
+   "bytes": 15674789,
+   "status": "present"
+  },
+  "sn_data_union3": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/sn_union3/61d96434cafc2770928322c38e5a750e686368ae",
+   "url": "https://codeload.github.com/CobayaSampler/sn_data/zip/61d96434cafc2770928322c38e5a750e686368ae",
+   "role": "Union3 (UNITY1.5) binned SN distance moduli and covariance",
+   "sha256": "6936cee25f63d087d44948cc98a653e068750f2f24efb195d5c41c3b7bceb324",
+   "bytes": 60725538,
+   "status": "present"
+  },
+  "act_dr6_lenslike_src": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/act_dr6_lenslike_src/5d54308ec60acbf545fd4e46a10091cc6f8a2237",
+   "url": "https://codeload.github.com/ACTCollaboration/act_dr6_lenslike/zip/5d54308ec60acbf545fd4e46a10091cc6f8a2237",
+   "role": "ACT DR6 lensing likelihood code (read as reference, not run)",
+   "sha256": "1e2d6b1124216e95ed80945c312fe164ec86e9e4582be8f305e5b74e6ea594ef",
+   "bytes": 19241,
+   "status": "present"
+  },
+  "act_dr6_lite_src": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/act_dr6_lite_src/627aeafb88ae5ad1aa66b406bea2d65cfa66a27d",
+   "url": "https://codeload.github.com/ACTCollaboration/DR6-ACT-lite/zip/627aeafb88ae5ad1aa66b406bea2d65cfa66a27d",
+   "role": "ACT DR6 CMB-only likelihood code (read as reference, not run)",
+   "sha256": "1cef87a6e55db193c113175373c8638f0f2b3cbec3b4f80b049cb8558da5431f",
+   "bytes": 230015,
+   "status": "present"
+  },
+  "cobaya_src": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/cobaya_src/b76b6fed2a6c8c5594c6f92d5058bef10079746a",
+   "url": "https://codeload.github.com/CobayaSampler/cobaya/zip/b76b6fed2a6c8c5594c6f92d5058bef10079746a",
+   "role": "Cobaya likelihood code and reference tests (read, not run)",
+   "sha256": "30499a9422a82ff9aedfddae966ae5ebeaa176e7a4f5ec389f1885b9f1af7eaf",
+   "bytes": 2062234,
+   "status": "present"
+  },
+  "camspec_npipe": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/camspec_npipe/CamSpec_NPIPE.zip",
+   "url": "https://github.com/CobayaSampler/planck_native_data/releases/download/v1/CamSpec_NPIPE.zip",
+   "role": "Planck PR4 CamSpec 12.6cl TTTEEE data",
+   "sha256": "1978dd0c148a87678b4cf07340401814a3bc81b5cb87dbdccb76565a3a883e15",
+   "bytes": 85421478,
+   "status": "present"
+  },
+  "act_dr6_lensing_data": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/act_dr6_lensing_data/ACT_dr6_likelihood_v1.2.tgz",
+   "url": "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_dr6/likelihood/data/ACT_dr6_likelihood_v1.2.tgz",
+   "role": "ACT DR6 lensing bandpowers, covariances and correction matrices",
+   "sha256": "bbcde3bcacd7c9a97138c4873c8a1217635a18504d15c4f86b1fba39d3601085",
+   "bytes": 361306879,
+   "status": "present"
+  },
+  "act_dr6_cmbonly_data": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/act_dr6_cmbonly_data/dr6_data_cmbonly.tar.gz",
+   "url": "https://lambda.gsfc.nasa.gov/data/act/pspipe/sacc_files/dr6_data_cmbonly.tar.gz",
+   "role": "ACT DR6 CMB-only (foreground-marginalised) SACC file",
+   "sha256": "3f057c2569211ada03759530b74848b322edc3d68d66b6b8c2db0679547dbbd8",
+   "bytes": 286990,
+   "status": "present"
+  },
+  "act_dr6_cmbonly_arrays": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/act_dr6_cmbonly_data/act_dr6_cmbonly_arrays.npz",
+   "derived_by": "acquisition/act_lite_to_npz.py (sacc 2.4) from dr6_data_cmbonly.fits",
+   "role": "ACT DR6 CMB-only arrays (data, windows, covariance)",
+   "sha256": "0da6833ca42c380bd5df89bf80b98d9d30ac99d0b0224c36e300404b657c3366",
+   "bytes": 9538496,
+   "status": "present"
+  },
+  "act_dr6_lens_compact": {
+   "root": "cache",
+   "relative_path": "cosmo/act_dr6_lens_compact.npz",
+   "derived_by": "acquisition/act_lens_to_npz.py (log acquisition/logs/act_lens_compact.json)",
+   "role": "ACT DR6 lensing pre-multiplied correction matrices",
+   "sha256": "65663e346437c3277c10a8a44fa742948cc4ad95e36cd322cb1dba7c4e51f821",
+   "bytes": 2894196,
+   "status": "present"
+  },
+  "camspec_npipe_data": {
+   "root": "cache",
+   "relative_path": "cosmo/camspec_npipe_data.npz",
+   "derived_by": "acquisition/camspec_to_npz.py (log acquisition/logs/camspec_npipe_cut.json)",
+   "role": "CamSpec PR4 TTTEEE cut data vector",
+   "sha256": "abdaca953b4197334a76793a4d58c08a06fcd538e3243a5e9ee32d0c2188a796",
+   "bytes": 81280,
+   "status": "present"
+  },
+  "camspec_npipe_chol": {
+   "root": "cache",
+   "relative_path": "cosmo/camspec_npipe_chol.npy",
+   "derived_by": "acquisition/camspec_to_npz.py (log acquisition/logs/camspec_npipe_cut.json)",
+   "role": "Cholesky factor of the cut CamSpec PR4 covariance",
+   "sha256": "8c5b5eee2977935e7de0f11d935ac00fc2a5b3981d2f34004477ed2e62fc18c8",
+   "bytes": 786457928,
    "status": "present"
   }
  },

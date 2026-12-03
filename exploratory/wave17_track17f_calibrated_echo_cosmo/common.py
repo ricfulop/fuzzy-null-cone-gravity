@@ -31,10 +31,13 @@ def manifest():
     return json.loads((HERE / "data_manifest.json").read_text())
 
 
+ROOTS = {"hub": HUB, "scratch": SCRATCH, "cache": CACHE}
+
+
 def pinned(name):
     """Local path of a manifest input after checking its sha256 (inputs are untrusted data)."""
     entry = manifest()["inputs"][name]
-    path = HUB / entry["relative_path"]
+    path = ROOTS[entry.get("root", "hub")] / entry["relative_path"]
     digest = sha256(path)
     if digest != entry["sha256"]:
         raise ValueError(f"sha256 mismatch for {name}: {digest}")
