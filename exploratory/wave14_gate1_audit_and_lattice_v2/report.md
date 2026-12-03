@@ -353,6 +353,10 @@ python3 -m pytest -p no:cacheprovider -q          # all suites: lattice, mutatio
 - `test_front_a.py`: 11;
 - `test_front_bc.py`: 16.
 
+**Where to run the tests.** Run the suite from a checkout of this branch. The three sub-audit test files read the audited commits through the repository that encloses the folder (`HERE.parents[2]`), and the paper2 recipe guard names this worktree's path. From the scratch mirror, which sits outside any repository, only `test_wave14_gate1.py` is self-sufficient:
+- it passes 28/28 there, with the ancestry and split probes falling back to the main checkout and the branch ref;
+- the three sub-audit files raise setup errors (49) because they find no enclosing repository.
+
 The sub-audit probes regenerate their own JSON. They take longer: Front A about 90 s, Fronts B+C several minutes, and Reverse Physics / Paper II includes a single 33-minute run of the Paper II suite.
 - `audit_track4_front_a/probes_front_a.py`
 - `audit_track4_front_bc/probes_front_bc.py`
