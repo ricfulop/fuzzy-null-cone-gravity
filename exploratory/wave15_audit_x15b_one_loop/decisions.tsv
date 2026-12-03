@@ -1,0 +1,21 @@
+id	decision	reason	evidence
+D01	Rebuild the 15B moment system from scratch and read 15B outputs only as data	Audit independence: no 15B module is imported by any audit script	ircore.py; probe2_witness.py
+D02	Read binary64 inputs as exact dyadic rationals in every exact check	Exact feasibility and Farkas claims must not depend on float rounding	exact.py
+D03	Judge witnesses by exact Fraction repair plus exact cone checks	A float solve is not a witness	results/probe2.json
+D04	Use the capped B3 plus reference relaxation for every Farkas claim	Dropping rows and off-diagonal entries only enlarges the feasible set, so its infeasibility is sound	pipeline.py restricted_system
+D05	Run the (q0, E) map on complete-spin systems (every J <= 600) uncut and diamond-projected	Orchestrator request: separate spin truncation from the interference prescription	results/probe4_cmapU4.json; results/probe4_cmapD4.json; results/probe4_cmapD8.json
+D06	Keep the Gate 2 spin-rule map as the baseline row	Shows which exclusions disappear when spins are completed	results/probe4_map.json
+D07	Treat the diamond cut b = 2J/sqrt(x) <= b_D as the Paper II bootstrap truncation only	AGENTS.md: never equate it with the Paper I nonlinear regulator	ircore.py select
+D08	Certify the diamond-regulated q0 = 1e-4 obstruction in Lean at 1x masses with every ray in the file	Strongest surviving obstruction; 5951 rays fit a 105 s kernel check	lean/AuditX15B.lean
+D09	Use a 1e-9 absolute ball plus rounding (11 units at scale 1e10) in the Lean certificate	Matches the 15B robustness convention and covers row rounding	lean_cert.py; results via lean/cert_data.json
+D10	Quantify over every weight denominator D, every data refinement T and every integer contact vector in the Lean theorem	Covers all rational witnesses and every true datum inside the ball	lean/Core.lean.txt no_witness
+D11	Run Lean mutants as standalone files that change one ingredient with honest recomputation	Each mutant must fail at exactly the intended theorem	test_wave15_audit_x15b.py test_lean_mutants_rejected
+D12	Separate q0/E^2 from the smearing floor with a p_min = 0.005 control	The headline q0 = 1e-4, E = 0.01 point has q0 = E^2 = p_min^2	results/probe4_pminmap.json
+D13	Grade the IR prescription as safe when E <= p_min and q0 >= 2 E^2	The obstruction sits at q0/E^2 <= 1.4 for E <= p_min and becomes erratic for E > p_min	results/probe4_scan.json; results/probe4_escan.json; results/probe4_pminmap.json
+D14	Test the critical diamond cutoff against the first zero of the reference Legendre factor	The uncut rescue appears at J near 1.2 sqrt(x/q0), that is b near 2.405/sqrt(q0)	results/probe5_bcrit.json; results/probe5_spin.json
+D15	Screen perturbativity in both helicity channels and on a continuous s scan	15B screened the equal channel at three energies only	results/probe6.json
+D16	Test heterotic-tree g0 membership with the other three contacts free and the both-channel screen <= 0.25	g0 values of individual witnesses are not bounds	results/probe6.json membership
+D17	Use cap power x^-4 (Gate 2) for all headline numbers and report x^-3 as a sensitivity	The audit's unitarity normalisation gives x^-3; x^-4 is stricter for x > 1 so witnesses are unaffected	results/probe3_cap3.json
+D18	Adjudicate the gauge line with stated string-frame conventions symbolically	The 15B and 15C prefactors differ by 4	probe7_gauge.py; results/probe7.json
+D19	Stop the truncated 8x map at its 30-minute limit and keep its 35 finished points	The Farkas scan and complete-spin maps cover the missing point	results/probe4_map.json
+D20	Spend 0 USD on remote compute; all runs on local CPU	Brief compute rule	this folder
