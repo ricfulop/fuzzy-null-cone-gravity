@@ -1,0 +1,23 @@
+Environment
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 TORCH_NUM_THREADS=4
+ELAN_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
+Local CPU, Clarabel 0.11.1, exact Fraction/SymPy active-set repair
+Remote GPU spend: 0 USD
+
+pytest -p no:cacheprovider -W error -q
+Passed: 16
+Failed: 0
+Skipped: 0
+Warnings: 0
+
+Lean 4.36.0
+Wave15.lean: 372 theorem declarations including six headline Farkas exclusions
+Warnings: 0
+Proof holes: 0
+Native decision tactic invocations: 0
+All six printed axiom sets: [propext, Classical.choice, Quot.sound]
+Live mutation checks: RHS sign and adverse-row coefficient both rejected
+
+Figure
+pdffonts: ArialMT only, CID TrueType, embedded, subset, Unicode
+Committed graphic: vector text SVG
