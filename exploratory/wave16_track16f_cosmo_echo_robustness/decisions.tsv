@@ -1,0 +1,25 @@
+id	choice	basis
+D01	Pin the 35f67a9 base and verify quarantine ancestry	Wave 16 provenance requirement
+D02	Use Plik-lite foreground-marginal high-ell TTTEEE and high-ell TT restriction	Tests the contribution of high-ell polarization at fixed Planck maps and low multipoles
+D03	Use two Gaussian low-TT bands and interpolated SimAll low-EE table	Retains low multipoles with CPU-scale native data; low TT uses the original published implementation's Gaussian option
+D04	Fit flat CAMB PPF with one 0.06 eV massive neutrino and Neff 3.044	Common stable prescription for CPL through w=-1 and smooth tabulated models
+D05	Use one Planck calibration coefficient with Gaussian width 0.0025	Marginalized Plik-lite foregrounds retain a common absolute spectral calibration nuisance
+D06	Use CAMB drag horizon, distances and fsigma8 directly	Avoid a fitting-formula dependence in the observational comparison
+D07	Retain the DES-SN5YR full covariance, Pantheon+ zHD>0.01 and whitened common SN offset	Replicates the numerical sample definition and marginalizes absolute luminosity
+D08	Use DESI DR2 BAO alone or with the marginal SDSS DR12 fsigma8 block	Avoids reuse of SDSS BAO; overlap covariance between survey blocks remains unavailable in this comparison
+D09	Keep the Wave 15 thawing and constant-rate freezing background families	The model comparison should preserve the original physical restrictions
+D10	Use exact CAMB residual evaluations in trust updates; test the dominant fits at higher accuracy	Cuts profile computation while checking the loss independently of the local quadratic proposal
+D11	Use two flat boxes for w0 and wa and w0>=-1, w0+wa>=-1 for non-phantom CPL	The restriction enforces non-phantom CPL for 0<a<=1
+D12	Simulate the projected two-parameter tangent likelihood at the fitted face and Lambda corner	The boundary geometry and null point can change the reference distribution
+D13	Run independent rejection draws for the local Gaussian posterior and report rank folded split R-hat and bulk ESS	The diagnostic refers to local posterior sampling
+D14	Use H1 and L1 with independent phase maximization, five detector lags and a common bank	Applies identical scan trials to candidate, background and injected strain
+D15	Use a one-proper-Planck-length equatorial wall, photon-orbit barrier and tabulated QNM fit	Reproducible delay/frequency convention for the phenomenological bank
+D16	Vary mass scale, spin and one- versus three-pulse damped trains	Gives an explicit 18-template bank for each event
+D17	Use a smooth merger gate and repeat the observed statistic without it	Directly checks conditioning sensitivity of the near-merger candidate
+D18	Cross pair 4096 distinct asynchronous anchor pairs and retain coincident controls	Direct and data-federation long-file transfers failed; short-window repetitions leave dependent ranks
+D19	Inject random phase and detector delay at equal partial network SNR in the actual merger neighborhood and off source	Checks amplitude and timing recovery conditional on the selected data and template family
+D20	Fix the historical CSV and raw strain, then change the Welch scheme, Tukey taper and rounding in a factorial replay	Separates filters' conventions from waveform change
+D21	Export Euclid model-point distances and a DESI Y5 exposure-scaling example	Catalogs, official likelihood covariance and independent data are distinct inputs
+D22	Formalize integer rank bounds and signed differences only	Numerical likelihoods and calibration require separate validation
+D23	Use one local CPU process per heavy stage and pinned dependencies	All runs used the shared CPU and zero remote compute budget
+D24	Polish freezing with exact feasibility checks	Candidate freezing priors should hold under the solved CAMB H0, including at the active boundary

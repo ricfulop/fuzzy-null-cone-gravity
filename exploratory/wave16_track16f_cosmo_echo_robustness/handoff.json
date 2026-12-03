@@ -1,0 +1,388 @@
+{
+  "context": "In Wave 15, dropping the compressed Planck block reduced the non-phantom versus unrestricted CPL \u0394\u03c7\u00b2 from 10.69 to 1.64 (DES-SN5YR) and from 5.61 to 0.07 (Pantheon+).",
+  "model_delta_chi2": {
+    "DES-SN5YR": {
+      "LambdaCDM": 0.0,
+      "freezing": -5.4130124987750605,
+      "thawing": -10.181973979872964,
+      "nonphantom": -6.541148639278163,
+      "CPL": -19.384326952157153
+    },
+    "Pantheon+": {
+      "LambdaCDM": 0.0,
+      "freezing": -1.1661723770127992,
+      "thawing": -2.816850950849357,
+      "nonphantom": -1.5337258061604189,
+      "CPL": -8.730314718258796
+    }
+  },
+  "primary": {
+    "DES-SN5YR": {
+      "q": 12.843190415631852,
+      "tangent_z_range": [
+        3.155912591525367,
+        3.4316198280961974
+      ],
+      "q_high_accuracy": 12.717216717814154
+    },
+    "Pantheon+": {
+      "q": 7.1965889120983775,
+      "tangent_z_range": [
+        2.2244307392483997,
+        2.6729007461576924
+      ],
+      "q_high_accuracy": 7.099693706021526
+    }
+  },
+  "robustness": [
+    {
+      "sn": "DES-SN5YR",
+      "cmb": "TTTEEE+low",
+      "rsd": false,
+      "prior": "wave15",
+      "q": 12.843190415631852,
+      "z_range": [
+        3.155912591525367,
+        3.4316198280961974
+      ],
+      "rhat_max": 1.0005803680104146,
+      "bulk_ess_min": 4787.13936591234
+    },
+    {
+      "sn": "DES-SN5YR",
+      "cmb": "TTTEEE+low",
+      "rsd": false,
+      "prior": "tight",
+      "q": 12.843190415631852,
+      "z_range": [
+        3.1632899470724887,
+        3.4316198280961974
+      ],
+      "rhat_max": 1.001078952671338,
+      "bulk_ess_min": 4910.6963725665355
+    },
+    {
+      "sn": "DES-SN5YR",
+      "cmb": "TTTEEE+low",
+      "rsd": true,
+      "prior": "wave15",
+      "q": 12.463370088939882,
+      "z_range": [
+        3.1213950383192914,
+        3.4316198280961974
+      ],
+      "rhat_max": 1.000621767772788,
+      "bulk_ess_min": 4789.383528042169
+    },
+    {
+      "sn": "DES-SN5YR",
+      "cmb": "TTTEEE+low",
+      "rsd": true,
+      "prior": "tight",
+      "q": 12.463370088939882,
+      "z_range": [
+        3.1280061810511928,
+        3.4316198280961974
+      ],
+      "rhat_max": 1.0010403506970886,
+      "bulk_ess_min": 4910.429979988465
+    },
+    {
+      "sn": "DES-SN5YR",
+      "cmb": "TT+low",
+      "rsd": false,
+      "prior": "wave15",
+      "q": 9.387927239486999,
+      "z_range": [
+        2.6075296344018835,
+        3.051112092721473
+      ],
+      "rhat_max": 1.0006762439843,
+      "bulk_ess_min": 4792.17615766141
+    },
+    {
+      "sn": "DES-SN5YR",
+      "cmb": "TT+low",
+      "rsd": false,
+      "prior": "tight",
+      "q": 9.387927238552493,
+      "z_range": [
+        2.6075296344018835,
+        3.051112092721473
+      ],
+      "rhat_max": 1.0010463926913578,
+      "bulk_ess_min": 4836.345350746119
+    },
+    {
+      "sn": "DES-SN5YR",
+      "cmb": "TT+low",
+      "rsd": true,
+      "prior": "wave15",
+      "q": 9.085293494270445,
+      "z_range": [
+        2.5662728035842357,
+        3.002246992144843
+      ],
+      "rhat_max": 1.0006814342323243,
+      "bulk_ess_min": 4793.110039018323
+    },
+    {
+      "sn": "DES-SN5YR",
+      "cmb": "TT+low",
+      "rsd": true,
+      "prior": "tight",
+      "q": 9.085293094667577,
+      "z_range": [
+        2.568981304579199,
+        3.002246992144843
+      ],
+      "rhat_max": 1.000885790227258,
+      "bulk_ess_min": 4783.414722939968
+    },
+    {
+      "sn": "Pantheon+",
+      "cmb": "TTTEEE+low",
+      "rsd": false,
+      "prior": "wave15",
+      "q": 7.1965889120983775,
+      "z_range": [
+        2.2244307392483997,
+        2.6729007461576924
+      ],
+      "rhat_max": 1.0005743718770084,
+      "bulk_ess_min": 4806.6250560511735
+    },
+    {
+      "sn": "Pantheon+",
+      "cmb": "TTTEEE+low",
+      "rsd": false,
+      "prior": "tight",
+      "q": 7.1965889120983775,
+      "z_range": [
+        2.225026214093383,
+        2.676486729416531
+      ],
+      "rhat_max": 1.000621121010662,
+      "bulk_ess_min": 4815.481273990314
+    },
+    {
+      "sn": "Pantheon+",
+      "cmb": "TTTEEE+low",
+      "rsd": true,
+      "prior": "wave15",
+      "q": 6.831101493484766,
+      "z_range": [
+        2.1330656440176408,
+        2.6105445680023553
+      ],
+      "rhat_max": 1.00063337762774,
+      "bulk_ess_min": 4806.423083480494
+    },
+    {
+      "sn": "Pantheon+",
+      "cmb": "TTTEEE+low",
+      "rsd": true,
+      "prior": "tight",
+      "q": 6.831101493484766,
+      "z_range": [
+        2.1335535660909404,
+        2.612060978545386
+      ],
+      "rhat_max": 1.0006372551375509,
+      "bulk_ess_min": 4811.948848620179
+    },
+    {
+      "sn": "Pantheon+",
+      "cmb": "TT+low",
+      "rsd": false,
+      "prior": "wave15",
+      "q": 4.7119354313149415,
+      "z_range": [
+        1.637538651782023,
+        2.173810021466792
+      ],
+      "rhat_max": 1.0006553971407137,
+      "bulk_ess_min": 4792.688192233893
+    },
+    {
+      "sn": "Pantheon+",
+      "cmb": "TT+low",
+      "rsd": false,
+      "prior": "tight",
+      "q": 4.711935434785573,
+      "z_range": [
+        1.6379219748935812,
+        2.1748760353343286
+      ],
+      "rhat_max": 1.0006604230803364,
+      "bulk_ess_min": 4795.470998516374
+    },
+    {
+      "sn": "Pantheon+",
+      "cmb": "TT+low",
+      "rsd": true,
+      "prior": "wave15",
+      "q": 4.398863196995535,
+      "z_range": [
+        1.5541124463730718,
+        2.1001086382455925
+      ],
+      "rhat_max": 1.0006629002183158,
+      "bulk_ess_min": 4792.170792009024
+    },
+    {
+      "sn": "Pantheon+",
+      "cmb": "TT+low",
+      "rsd": true,
+      "prior": "tight",
+      "q": 4.398863193899388,
+      "z_range": [
+        1.5544479696934834,
+        2.1001086382455925
+      ],
+      "rhat_max": 1.000679810471967,
+      "bulk_ess_min": 4788.911552492096
+    }
+  ],
+  "echoes": {
+    "GW150914": {
+      "on_stat": 30.961565797498913,
+      "on_stat_ungated": 16.321235618808707,
+      "slide_rank": {
+        "exceedances": 12,
+        "trials": 4096,
+        "p_rank": 0.003173053453746644
+      },
+      "coincident_rank": {
+        "exceedances": 0,
+        "trials": 34,
+        "p_rank": 0.02857142857142857
+      },
+      "slide_p_leave_1sec_block_range": [
+        0.00257201646090535,
+        0.003389830508474576
+      ],
+      "injections": 288,
+      "efficiencies": [
+        {
+          "rho_injected": 3.0,
+          "n": 72,
+          "on_recovered": 41,
+          "on_fraction": 0.5694444444444444,
+          "binomial_phase_draw_95": [
+            0.4473357903160443,
+            0.6856593477559774
+          ],
+          "off_recovered": 13,
+          "off_fraction": 0.18055555555555555
+        },
+        {
+          "rho_injected": 5.0,
+          "n": 72,
+          "on_recovered": 56,
+          "on_fraction": 0.7777777777777778,
+          "binomial_phase_draw_95": [
+            0.6643633721453073,
+            0.8673176152121594
+          ],
+          "off_recovered": 54,
+          "off_fraction": 0.75
+        },
+        {
+          "rho_injected": 8.0,
+          "n": 72,
+          "on_recovered": 72,
+          "on_fraction": 1.0,
+          "binomial_phase_draw_95": [
+            0.9500559162941453,
+            1.0
+          ],
+          "off_recovered": 72,
+          "off_fraction": 1.0
+        },
+        {
+          "rho_injected": 12.0,
+          "n": 72,
+          "on_recovered": 72,
+          "on_fraction": 1.0,
+          "binomial_phase_draw_95": [
+            0.9500559162941453,
+            1.0
+          ],
+          "off_recovered": 72,
+          "off_fraction": 1.0
+        }
+      ]
+    },
+    "GW190519_153544": {
+      "on_stat": 22.91616839281494,
+      "on_stat_ungated": 21.27602218296225,
+      "slide_rank": {
+        "exceedances": 272,
+        "trials": 4096,
+        "p_rank": 0.06663412252867952
+      },
+      "coincident_rank": {
+        "exceedances": 2,
+        "trials": 34,
+        "p_rank": 0.08571428571428572
+      },
+      "slide_p_leave_1sec_block_range": [
+        0.05696530295183842,
+        0.07003891050583658
+      ],
+      "injections": 288,
+      "efficiencies": [
+        {
+          "rho_injected": 3.0,
+          "n": 72,
+          "on_recovered": 20,
+          "on_fraction": 0.2777777777777778,
+          "binomial_phase_draw_95": [
+            0.1786428811522798,
+            0.3959058182320361
+          ],
+          "off_recovered": 10,
+          "off_fraction": 0.1388888888888889
+        },
+        {
+          "rho_injected": 5.0,
+          "n": 72,
+          "on_recovered": 59,
+          "on_fraction": 0.8194444444444444,
+          "binomial_phase_draw_95": [
+            0.7110565915970715,
+            0.9002064918471038
+          ],
+          "off_recovered": 57,
+          "off_fraction": 0.7916666666666666
+        },
+        {
+          "rho_injected": 8.0,
+          "n": 72,
+          "on_recovered": 72,
+          "on_fraction": 1.0,
+          "binomial_phase_draw_95": [
+            0.9500559162941453,
+            1.0
+          ],
+          "off_recovered": 72,
+          "off_fraction": 1.0
+        },
+        {
+          "rho_injected": 12.0,
+          "n": 72,
+          "on_recovered": 72,
+          "on_fraction": 1.0,
+          "binomial_phase_draw_95": [
+            0.9500559162941453,
+            1.0
+          ],
+          "off_recovered": 72,
+          "off_fraction": 1.0
+        }
+      ]
+    }
+  },
+  "scope": "Phenomenological only. Gate 5 observational evidence."
+}
