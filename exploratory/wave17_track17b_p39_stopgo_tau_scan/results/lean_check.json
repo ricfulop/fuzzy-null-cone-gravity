@@ -1,0 +1,270 @@
+{
+ "file": "lean/Track17B.lean",
+ "base": {
+  "exit": 0,
+  "errors": 0,
+  "warnings": 0,
+  "theorem_count": 37,
+  "theorems": [
+   "GL_dims",
+   "GL_symmetric",
+   "x_in_Ldual",
+   "x_not_in_L",
+   "x_minus_SQ_third",
+   "SQ_third_dual",
+   "x_square",
+   "x_c2",
+   "wu_parity",
+   "P39_feasible",
+   "P39_value",
+   "P39_qInt_matches_MK",
+   "P39_psum_lin",
+   "P39_psum",
+   "P39_certificate",
+   "P39_tau_lower",
+   "KS356_T0_feasible",
+   "KS356_T0_value",
+   "KS356_T0_qInt_matches_MK",
+   "KS356_T0_psum_lin",
+   "KS356_T0_psum",
+   "KS356_T0_certificate",
+   "KS356_T0_tau_lower",
+   "KS410_T2_feasible",
+   "KS410_T2_value",
+   "KS410_T2_qInt_matches_MK",
+   "KS410_T2_psum_lin",
+   "KS410_T2_psum",
+   "KS410_T2_certificate",
+   "KS410_T2_tau_lower",
+   "KS420_T2_feasible",
+   "KS420_T2_value",
+   "KS420_T2_qInt_matches_MK",
+   "KS420_T2_psum_lin",
+   "KS420_T2_psum",
+   "KS420_T2_certificate",
+   "KS420_T2_tau_lower"
+  ],
+  "sorry": 0,
+  "native_decide": 0,
+  "imports": [],
+  "axioms": {
+   "GL_symmetric": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "x_in_Ldual": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "x_not_in_L": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "x_minus_SQ_third": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "SQ_third_dual": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "x_square": [
+    "propext"
+   ],
+   "x_c2": [
+    "propext"
+   ],
+   "P39_feasible": [
+    "propext"
+   ],
+   "P39_value": [
+    "propext"
+   ],
+   "P39_qInt_matches_MK": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P39_psum_lin": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P39_psum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P39_certificate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "P39_tau_lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS356_T0_feasible": [
+    "propext"
+   ],
+   "KS356_T0_value": [
+    "propext"
+   ],
+   "KS356_T0_qInt_matches_MK": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS356_T0_psum_lin": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS356_T0_psum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS356_T0_certificate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS356_T0_tau_lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS410_T2_feasible": [
+    "propext"
+   ],
+   "KS410_T2_value": [
+    "propext"
+   ],
+   "KS410_T2_qInt_matches_MK": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS410_T2_psum_lin": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS410_T2_psum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS410_T2_certificate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS410_T2_tau_lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS420_T2_feasible": [
+    "propext"
+   ],
+   "KS420_T2_value": [
+    "propext"
+   ],
+   "KS420_T2_qInt_matches_MK": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS420_T2_psum_lin": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS420_T2_psum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS420_T2_certificate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "KS420_T2_tau_lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "GL_dims": [],
+   "wu_parity": []
+  },
+  "axioms_union": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "axioms_ok": true,
+  "printed_axioms_for_all": true,
+  "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+ },
+ "mutations": [
+  {
+   "mutation": "P39 tau_* 84 -> 85 in the headline lower bound",
+   "target": "P39_tau_lower",
+   "exit": 1,
+   "broke": true
+  },
+  {
+   "mutation": "P39 J_* first entry +1",
+   "target": "P39_value",
+   "exit": 1,
+   "broke": true
+  },
+  {
+   "mutation": "P39 certificate mu_0 + 1",
+   "target": "P39_certificate",
+   "exit": 1,
+   "broke": true
+  },
+  {
+   "mutation": "x.x = 148 -> 149",
+   "target": "x_square",
+   "exit": 1,
+   "broke": true
+  },
+  {
+   "mutation": "tx3 first entry + 1",
+   "target": "x_minus_SQ_third / x_in_Ldual",
+   "exit": 1,
+   "broke": true
+  },
+  {
+   "mutation": "KS356_T0 tau_* 24 -> 25",
+   "target": "KS356_T0_tau_lower",
+   "exit": 1,
+   "broke": true
+  },
+  {
+   "mutation": "KS410_T2 tau_* 21 -> 22",
+   "target": "KS410_T2_tau_lower",
+   "exit": 1,
+   "broke": true
+  },
+  {
+   "mutation": "KS420_T2 tau_* 24 -> 25",
+   "target": "KS420_T2_tau_lower",
+   "exit": 1,
+   "broke": true
+  }
+ ],
+ "live_mutations": 8,
+ "total_mutations": 8
+}
