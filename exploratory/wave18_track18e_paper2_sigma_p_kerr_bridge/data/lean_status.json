@@ -1,0 +1,62 @@
+{
+ "lean_binary": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+ "file": "lean/Track18E.lean",
+ "compile_exit": 0,
+ "theorems": [
+  "cost_gap_graviton",
+  "cost_gap_scalar",
+  "pair_threshold",
+  "boxSum_zero_below_support",
+  "lorentz_tail",
+  "passive_iff",
+  "lossless_wall",
+  "classical_null",
+  "gain_screen_fails",
+  "ohmic_window_excludes_zero"
+ ],
+ "n_theorems": 10,
+ "n_print_axioms": 10,
+ "warnings": 0,
+ "errors": 0,
+ "sorry_in_source": false,
+ "native_decide_in_source": false,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "axioms_subset_ok": true,
+ "mutations": [
+  {
+   "name": "graviton gap 6k -> 7k (false at k = 2, j = 2)",
+   "exit": 1,
+   "rejected": true
+  },
+  {
+   "name": "scalar gap 7k -> 8k (false at k = 2, j = 2)",
+   "exit": 1,
+   "rejected": true
+  },
+  {
+   "name": "support lemma without the kernel half-width (nu <= B instead of nu + h <= B)",
+   "exit": 1,
+   "rejected": true
+  },
+  {
+   "name": "gain screen with b >= 1 instead of b > 1",
+   "exit": 1,
+   "rejected": true
+  },
+  {
+   "name": "Ohmic window with b > 0 instead of b > 1",
+   "exit": 1,
+   "rejected": true
+  },
+  {
+   "name": "lossless wall with Re Z = 1 instead of 0",
+   "exit": 1,
+   "rejected": true
+  }
+ ],
+ "n_mutations_rejected": 6
+}
