@@ -192,8 +192,8 @@ class GibbsSampler:
     independently of the state; every component kernel is reversible with respect to the
     bosonic conditional times |Pf|, so the mixture is too. The dilatation move proposes
     X_i -> e^{s3} X_i, X_p -> e^{s7} X_p with (s3, s7) uniform in [-delta, delta]^2 and
-    accepts with exp(-dS_B) |Pf'|/|Pf| e^{24 s3 + 56 s7} (Jacobian of the 24 + 56
-    coordinates).
+    accepts with exp(-dS_B) |Pf'|/|Pf| e^{3D s3 + 7D s7} (Jacobian of the 3D + 7D coordinates,
+    D = N^2 - 1; 24 and 56 for SU(3)).
     """
 
     def __init__(self, model: ModelB, c0: np.ndarray, delta: float, seed: int):
@@ -245,7 +245,7 @@ class GibbsSampler:
         Mn = m.fermion_matrix(Xn)
         ph, lg = pfaffian_parlett_reid(Mn)
         SBn = sum(m.bosonic_action(Xn))
-        dl = -(SBn - self.SB) + (lg - self.pf_log) + 24.0 * s3 + 56.0 * s7
+        dl = -(SBn - self.SB) + (lg - self.pf_log) + 3.0 * m.D * s3 + 7.0 * m.D * s7   # Jacobian: 3D + 7D coordinates
         self.dil_tries += 1
         if dl >= 0 or self.rng.random() < math.exp(dl):
             self.Xm = Xn
