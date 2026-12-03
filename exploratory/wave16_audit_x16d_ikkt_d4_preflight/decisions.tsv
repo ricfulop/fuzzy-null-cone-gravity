@@ -1,0 +1,17 @@
+id	topic	decision	rationale
+D01	provenance	Pin base 35f67a9 and audit 1ae4a9d by archive	Check parent SHA and quarantine against actual history
+D02	P1 basis	Build rank-dependent color bases and Weyl blocks from Eq. (6.6)	Independent from the Majorana implementation under audit
+D03	P1 controls	Use 1200 samples per rank with mixed scales and 200 near-commuting configurations	Check phase and floor plus the imaginary-mass sign control
+D04	P2 quadrature	Analytically integrate the largest ordered Gram gap and integrate two others by compactified Legendre quadrature	Independent of nested Laguerre quadrature and avoids a finite radial cutoff
+D05	P3 interpretation	Cap all insertion numerator moments at raw x-degree 8	Matches the frozen polynomial hierarchy wording and the absence of a shifted grading
+D06	P3 certificate replay	Export actual rational dual blocks by exposing only archived basis scalings	Original JSON stored endpoints and flags without the matrix witnesses
+D07	P3 independent checker	Rebuild equations with symbolic polynomials and test rational Schur pivots	Omit archived exact arithmetic and verify weak duality in an independent code path
+D08	P3 strict infeasibility of width	Certify two exact feasible objective values	An outer bracket wider than 1% alone cannot prove the tested cone is too wide
+D09	P4 sampler	Use real positive log-Pfaffian action with explicit Metropolis correction	No reweighting and no reliance on the archived sampler
+D10	P4 diagnostics	Use split rank and folded R-hat and Geyer monotone-pair ESS	Independent mixing diagnostics on post-warmup chains
+D11	P4 structural claim	Derive a polynomial base-measure and Kramers/Newton hierarchy	Existence of an exact finite-N hierarchy can be decided independently of tightness
+D12	localization	Compare scaled Gaussian quadrature, partial fractions, and residue arithmetic	Check both value and correlator anchors at N=2
+D13	mutations	Alter one result claim at a time and restore original bytes after pytest	Test scientific data bindings instead of only syntax
+D14	formal scope	Formalize displayed rational inequalities and the residue count in pure Init	Keep matrix and numerical evidence in the independently replayable Python verification
+D15	route	Pivot to finite polarized localization checks and retire current positivity SDP as GPU gate route	P3 strict shortfall, P4 large gap, and absent 10D positive weight
+D16	figures	Inspect source Fig. 2 and the three archived figures without adding new figures	The audit results are fully reported in the table and exact certificate files
