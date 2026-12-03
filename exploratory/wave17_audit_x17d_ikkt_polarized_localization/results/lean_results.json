@@ -1,0 +1,111 @@
+{
+ "lean": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+ "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "compiler_exit": 0,
+ "theorems": [
+  "h_values",
+  "partition_counts",
+  "divisor_targets",
+  "eq_4_53_constants",
+  "cross_engine_M1",
+  "sum2",
+  "sum3",
+  "sum4",
+  "sum5"
+ ],
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "theorems_without_axioms": [
+  "partition_counts"
+ ],
+ "all_theorems_axiom_checked": true,
+ "axioms_allowed": true,
+ "warnings": 0,
+ "errors": 0,
+ "sorry": 0,
+ "native_decide": 0,
+ "imports": [
+  "Init"
+ ],
+ "mutations": [
+  {
+   "theorem": "sum5",
+   "replaced": "(7166694567605131511, 139810594315392000000)",
+   "replacement": "(7166694567605131512, 139810594315392000000)",
+   "compiler_exit": 1,
+   "error_lines": [
+    92
+   ],
+   "theorem_lines": [
+    84,
+    94
+   ],
+   "rejected_inside_theorem": true,
+   "compiler_output": "<stdin>:92:95: error: Tactic `decide` proved that the proposition\n  qeq\n      (qsum\n        [(10648, 10985), (119456, 455910455), (114385341913, 9709069049680), (3884993544863, 4971043353436160),\n          (45539607144601, 11184847545231360), (3597695060597593, 1426638717504000000),\n          (7166694567605131512, 139810594315392000000)])\n      (divisorTarget 5) =\n    true\nis false\n'X17DAudit.h_values' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.partition_counts' does not depend on any axioms\n'X17DAudit.divisor_targets' depends on axioms: [propext, Classical.choice, Q"
+  },
+  {
+   "theorem": "h_values",
+   "replaced": "qeq (hBlock 5) (10648, 10985)",
+   "replacement": "qeq (hBlock 5) (10649, 10985)",
+   "compiler_exit": 1,
+   "error_lines": [
+    41
+   ],
+   "theorem_lines": [
+    39,
+    42
+   ],
+   "rejected_inside_theorem": true,
+   "compiler_output": "<stdin>:41:76: error: Tactic `decide` proved that the proposition\n  qeq (hBlock 2) (125, 128) = true \u2227\n    qeq (hBlock 3) (1000, 1029) = true \u2227\n      qeq (hBlock 4) (1331, 1372) = true \u2227\n        qeq (hBlock 5) (10649, 10985) = true \u2227 qeq (hBlock 6) (6539203, 6749184) = true\nis false\n'X17DAudit.h_values' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'X17DAudit.partition_counts' does not depend on any axioms\n'X17DAudit.divisor_targets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.eq_4_53_constants' depends on axioms: [propext, Classical.choice, Quot"
+  },
+  {
+   "theorem": "divisor_targets",
+   "replaced": "qeq (divisorTarget 6) (25, 18)",
+   "replacement": "qeq (divisorTarget 6) (25, 17)",
+   "compiler_exit": 1,
+   "error_lines": [
+    48
+   ],
+   "theorem_lines": [
+    46,
+    52
+   ],
+   "rejected_inside_theorem": true,
+   "compiler_output": "<stdin>:48:74: error: Tactic `decide` proved that the proposition\n  qeq (divisorTarget 2) (5, 4) = true \u2227\n    qeq (divisorTarget 3) (10, 9) = true \u2227\n      qeq (divisorTarget 4) (21, 16) = true \u2227\n        qeq (divisorTarget 5) (26, 25) = true \u2227 qeq (divisorTarget 6) (25, 17) = true\nis false\n'X17DAudit.h_values' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.partition_counts' does not depend on any axioms\n'X17DAudit.divisor_targets' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'X17DAudit.eq_4_53_constants' depends on axioms: [propext, Classical.choice"
+  },
+  {
+   "theorem": "partition_counts",
+   "replaced": "= (2, 3, 5, 7, 11)",
+   "replacement": "= (2, 3, 5, 7, 12)",
+   "compiler_exit": 1,
+   "error_lines": [
+    44
+   ],
+   "theorem_lines": [
+    43,
+    45
+   ],
+   "rejected_inside_theorem": true,
+   "compiler_output": "<stdin>:44:80: error: Tactic `decide` proved that the proposition\n  (pcount 2, pcount 3, pcount 4, pcount 5, pcount 6) = (2, 3, 5, 7, 12)\nis false\n'X17DAudit.h_values' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.partition_counts' depends on axioms: [sorryAx]\n'X17DAudit.divisor_targets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.eq_4_53_constants' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.cross_engine_M1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.sum2' depends on axioms: [propext, Classi"
+  },
+  {
+   "theorem": "eq_4_53_constants",
+   "replaced": "qeq (49, 3) (49, 4) = false",
+   "replacement": "qeq (49, 3) (49, 4) = true",
+   "compiler_exit": 1,
+   "error_lines": [
+    56
+   ],
+   "theorem_lines": [
+    53,
+    60
+   ],
+   "rejected_inside_theorem": true,
+   "compiler_output": "<stdin>:56:50: error: Tactic `decide` proved that the proposition\n  (7 ^ 2, 3 ^ 2, 5 ^ 2, 9 ^ 2) = (49, 9, 25, 81) \u2227\n    qeq (49, 3) (49, 4) = true \u2227 qeq (qmul (9, 4) (9, 4)) (81, 4) = false \u2227 qeq (qmul (9, 2) (9, 2)) (81, 4) = true\nis false\n'X17DAudit.h_values' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.partition_counts' does not depend on any axioms\n'X17DAudit.divisor_targets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.eq_4_53_constants' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'X17DAudit.cross_engine_M1' depend"
+  }
+ ],
+ "compiler_output": "'X17DAudit.h_values' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.partition_counts' does not depend on any axioms\n'X17DAudit.divisor_targets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.eq_4_53_constants' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.cross_engine_M1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.sum2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.sum3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.sum4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'X17DAudit.sum5' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

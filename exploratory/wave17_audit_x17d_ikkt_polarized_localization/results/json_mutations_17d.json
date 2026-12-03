@@ -1,0 +1,89 @@
+{
+ "clone_restored_clean": true,
+ "mutations": [
+  {
+   "mutation": "J1_handoff_total_Z_last_digit",
+   "file": "handoff.json",
+   "path": [
+    "totals",
+    "0",
+    "methods",
+    "gauss",
+    "Z_SU"
+   ],
+   "original": "6.802866601286174e+33",
+   "pytest_exit": 1,
+   "failed_tests": [
+    "test_handoff_all_fields_and_mutations"
+   ],
+   "summary": "1 failed, 17 passed in 1.41s",
+   "caught": true
+  },
+  {
+   "mutation": "J2_residue_N4_trivial_sector",
+   "file": "residue_results.json",
+   "path": [
+    "4",
+    "sectors",
+    "0",
+    "Z_over_base"
+   ],
+   "original": "'21559315153/280985600000'",
+   "pytest_exit": 1,
+   "failed_tests": [
+    "test_handoff_all_fields_and_mutations",
+    "test_residue_exact_values"
+   ],
+   "summary": "2 failed, 16 passed in 1.36s",
+   "caught": true
+  },
+  {
+   "mutation": "J3_anchor_T2_root",
+   "file": "anchor_results.json",
+   "path": [
+    "T2",
+    "omega_direct"
+   ],
+   "original": "4.204650425067124",
+   "pytest_exit": 1,
+   "failed_tests": [
+    "test_five_anchors"
+   ],
+   "summary": "1 failed, 17 passed in 3.19s",
+   "caught": true
+  },
+  {
+   "mutation": "J4_real_sector_adaptive_Z_N4_112_om4p2",
+   "file": "real_benchmarks.json",
+   "path": [
+    "sectors",
+    "15",
+    "methods",
+    "adaptive",
+    "Z"
+   ],
+   "original": "2.9088557493263052e+60",
+   "pytest_exit": 1,
+   "failed_tests": [
+    "test_handoff_all_fields_and_mutations",
+    "test_sector_tsv_matches_ledger"
+   ],
+   "summary": "2 failed, 16 passed in 1.46s",
+   "caught": true
+  },
+  {
+   "mutation": "J5_lean_axiom_list",
+   "file": "lean_results.json",
+   "path": [
+    "axioms"
+   ],
+   "original": "[]",
+   "pytest_exit": 1,
+   "failed_tests": [
+    "test_lean_certificate"
+   ],
+   "summary": "1 failed, 17 passed in 3.14s",
+   "caught": true
+  }
+ ]
+}
