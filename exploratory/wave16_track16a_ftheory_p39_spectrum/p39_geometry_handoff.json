@@ -2344,12 +2344,22 @@
   "SU3": {
    "divisor": "V(s9)",
    "class": "Kbar",
-   "surface_type": "smooth K3 (anticanonical, generic s9)"
+   "surface_type": "smooth K3 (anticanonical, generic s9)",
+   "h^q(O_S)": [
+    1,
+    0,
+    1
+   ]
   },
   "SU2": {
    "divisor": "V(s3)",
    "class": "Kbar",
-   "surface_type": "smooth K3 (anticanonical, generic s3)"
+   "surface_type": "smooth K3 (anticanonical, generic s3)",
+   "h^q(O_S)": [
+    1,
+    0,
+    1
+   ]
   },
   "U1Y_height_pairing_b": "5/6 Kbar (computed: -pi_*(sigma.sigma).Kbar.D_i = (5/6) Kbar^2.D_i)",
   "volume": "vol(Kbar) = 1/2 Kbar.J.J ; quadratic form in volume_quadratic_forms_half_D_Ba_Bb['Kbar']"
@@ -2762,6 +2772,24 @@
     "27",
     "45"
    ],
+   "G4.G4": "5/2",
+   "G4.c2": -21,
+   "c2.c2": 666,
+   "x=G4+c2/2: x.x": 148,
+   "x.c2": 312,
+   "overlattice_LZ+Zx_integral": true,
+   "overlattice_LZ+Zx_satisfies_Wu": true,
+   "2G4.2G4": 10,
+   "x_pairing_with_split_curve_cartan_surfaces": {
+    "D8xe2": "0",
+    "D8xu": "0",
+    "D8xe1": "0",
+    "D10xe2": "0",
+    "D10xu": "0",
+    "D10xe1": "0"
+   },
+   "split_curve_test_integral": true,
+   "three_family_integrality": "x = G4 + c2/2 has order 3 modulo L_Z; x in H^4(Y,Z) iff 2 G4 in H^4(Y,Z) iff 6 G4 = A'/3 is 3-divisible in H^4(Y,Z). All lattice-theoretic necessary conditions hold (pairings with L_Z integral, x.x integral, Wu congruence on L_Z + Z x); deciding it needs an integral class outside the toric lattice: OPEN",
    "N_D3_for_lambda": {
     "-3": "12",
     "3": "12"
@@ -2769,5 +2797,127 @@
    "allowed_flux_space_dim": 1
   },
   "integrality_scope": "L_Z = span_Z of all products of the 18 toric divisors of X5 restricted to Y4 (image of H^4(X5,Z)); contains every matter surface of arXiv:2102.10115 Eq. (B.11). Necessary test: pairings with L_Z. Sufficient test: membership in L_Z modulo numerical equivalence."
+ },
+ "explicit_instance": {
+  "seed": 20261203,
+  "coefficients_file": "data/instance_coefficients.json",
+  "sections": "s_i = sum_m c_{i,m} x^{<m,v>+1}, m over the 12 points of Delta_M (sorted), c in [-5,5] nonzero",
+  "Y4_smooth": {
+   "GF32003": {
+    "charts": 126,
+    "prime": 32003,
+    "singular_charts": 0,
+    "smooth": true
+   },
+   "GF1000003": {
+    "charts": 126,
+    "prime": 1000003,
+    "singular_charts": 0,
+    "smooth": true
+   }
+  },
+  "gauge_surfaces_smooth": {
+   "GF32003": {
+    "V(s1)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s2)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s3)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s5)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s6)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s9)": {
+     "bad_charts": 0,
+     "smooth": true
+    }
+   },
+   "GF1000003": {
+    "V(s1)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s2)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s3)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s5)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s6)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s9)": {
+     "bad_charts": 0,
+     "smooth": true
+    }
+   }
+  },
+  "matter_curves_smooth_in_B": {
+   "GF32003": {
+    "(1,1)_1": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "(1,2)_-1/2": {
+     "bad_charts": 18,
+     "smooth": false
+    },
+    "(3,2)_1/6": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "(3b,1)_-2/3": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "(3b,1)_1/3": {
+     "bad_charts": 18,
+     "smooth": false
+    }
+   },
+   "GF1000003": {
+    "(1,1)_1": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "(1,2)_-1/2": {
+     "bad_charts": 18,
+     "smooth": false
+    },
+    "(3,2)_1/6": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "(3b,1)_-2/3": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "(3b,1)_1/3": {
+     "bad_charts": 18,
+     "smooth": false
+    }
+   }
+  },
+  "matter_curve_note": "the genus-10 curves are smooth; V(s3,P_H) and V(s9,P_R) have 18 ordinary nodes each at Y4 and Y5 (structural; data/curve_singularities.json)",
+  "method": "Groebner basis {1} over GF(p) for (F, dF) on all affine charts; properness over Z_(p) lifts smoothness to QQ; one prime suffices, two are recorded",
+  "software": "passagemath-singular 10.8.15 (Singular kernel)"
  }
 }

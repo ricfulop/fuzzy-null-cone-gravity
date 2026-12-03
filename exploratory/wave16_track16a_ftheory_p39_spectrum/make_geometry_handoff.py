@@ -130,6 +130,24 @@ def build():
             "integrality_scope": "L_Z = span_Z of all products of the 18 toric divisors of X5 restricted to Y4 (image of H^4(X5,Z)); contains every matter surface of arXiv:2102.10115 Eq. (B.11). Necessary test: pairings with L_Z. Sufficient test: membership in L_Z modulo numerical equivalence.",
         },
     }
+    inst = HERE / "data" / "instance_coefficients.json"
+    cert = HERE / "data" / "smoothness_certificates.json"
+    if inst.exists() and cert.exists():
+        c = json.loads(cert.read_text())
+        primes = (32003, 1000003)
+        out["explicit_instance"] = {
+            "seed": json.loads(inst.read_text())["seed"],
+            "coefficients_file": "data/instance_coefficients.json",
+            "sections": "s_i = sum_m c_{i,m} x^{<m,v>+1}, m over the 12 points of Delta_M (sorted), c in [-5,5] nonzero",
+            "Y4_smooth": {f"GF{p}": c[f"Y4_GF{p}"] for p in primes},
+            "gauge_surfaces_smooth": {f"GF{p}": c[f"surfaces_GF{p}"] for p in primes},
+            "matter_curves_smooth_in_B": {f"GF{p}": c[f"curves_GF{p}"] for p in primes},
+            "matter_curve_note": "the genus-10 curves are smooth; V(s3,P_H) and V(s9,P_R) have 18 ordinary nodes each at Y4 and Y5 (structural; data/curve_singularities.json)",
+            "method": "Groebner basis {1} over GF(p) for (F, dF) on all affine charts; properness over Z_(p) lifts smoothness to QQ; one prime suffices, two are recorded",
+            "software": c["software"],
+        }
+        out["seven_brane_stacks"]["SU3"]["h^q(O_S)"] = [1, 0, 1]
+        out["seven_brane_stacks"]["SU2"]["h^q(O_S)"] = [1, 0, 1]
     return out
 
 

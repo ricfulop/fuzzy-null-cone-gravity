@@ -162,6 +162,41 @@ def analyze():
             good.append(lam)
     out["shifted_integral_lambdas_in_range"] = [str(x) for x in good]
     out["chirality_of_certified_fluxes"] = sorted({str(3 * x) for x in good}, key=lambda s: Fr(s))
+    # Isotropy and Wu tests for the order-3 class x = G4 + c2/2 (any class of H^4(Y,Z) has integral
+    # square and satisfies y.y = y.c2 mod 2; x.l is integral for l in L_Z by the necessary test, so the
+    # overlattice L_Z + Z x is integral iff x.x is integral, and it obeys Wu iff x.x - x.c2 is even).
+    GG = pair(Q, G, G)
+    Gc = pair(Q, G, c2)
+    cc = pair(Q, c2, c2)
+    xx = GG + Gc + cc / 4
+    xc = Gc + cc / 2
+    out["G4.G4"] = GG
+    out["G4.c2"] = Gc
+    out["c2.c2"] = cc
+    out["x=G4+c2/2: x.x"] = xx
+    out["x.c2"] = xc
+    out["overlattice_LZ+Zx_integral"] = xx.denominator == 1
+    out["overlattice_LZ+Zx_satisfies_Wu"] = xx.denominator == 1 and xc.denominator == 1 and int(xx - xc) % 2 == 0
+    out["2G4.2G4"] = 4 * GG
+    # Non-toric integral cycles: a generic Kbar-surface S (here the K3 stacks V(s9), V(s3)) meets the
+    # edge-interior divisors D8, D10 in 6 fibres c_k of D_i -> P1 (l*(Theta*) = 5).  The surfaces
+    # c_k x D_F (F a Cartan fibre curve: e2, u over V(s9); e1 over V(s3)) are integral algebraic
+    # cycles of Y with pushforward (1/6) Kbar_B . D_i . F in X5, so x pairs with them as
+    # (1/6) int_X xi . Kbar_B . D_i . F, where xi restricts to x.
+    Kb = f.Kbar_B()
+    G4c = f.G4_qsm()
+    c2c = f.c2Y()
+    split = {}
+    for Dn in ("D8", "D10"):
+        for F in ("e2", "u", "e1"):
+            cyc = Kb * f.V(Dn) * f.V(F)
+            split[f"{Dn}x{F}"] = ((G4c * cyc).integral_X() + (c2c * cyc).integral_X() / 2) / 6
+    out["x_pairing_with_split_curve_cartan_surfaces"] = {k: str(v) for k, v in split.items()}
+    out["split_curve_test_integral"] = all(v.denominator == 1 for v in split.values())
+    out["three_family_integrality"] = (
+        "x = G4 + c2/2 has order 3 modulo L_Z; x in H^4(Y,Z) iff 2 G4 in H^4(Y,Z) iff 6 G4 = A'/3 is 3-divisible "
+        "in H^4(Y,Z). All lattice-theoretic necessary conditions hold (pairings with L_Z integral, x.x integral, "
+        "Wu congruence on L_Z + Z x); deciding it needs an integral class outside the toric lattice: OPEN")
     half_G2 = pair(Q, G, G) / 2
     out["N_D3_for_lambda"] = {str(x): str(Fr(f.euler_Y(), 24) - x * x * half_G2) for x in good if abs(x) <= 6}
     # allowed physical vertical flux space dimension

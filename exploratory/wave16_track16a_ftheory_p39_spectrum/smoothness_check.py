@@ -8,9 +8,11 @@ C^5 because all cones are unimodular) we compute a reduced Groebner basis of
 point over the algebraic closure of GF(p).  The family over Spec Z_(p) is
 projective, so its non-smooth locus is closed with closed image; missing the
 closed point it must be empty, and the generic fiber (over Q) is smooth.
-The same argument certifies the matter curves (complete intersections, rank
-of the 2x3 Jacobian), the gauge surfaces, and the transversality of the
-Yukawa intersections (Jacobian determinant with the three equations).
+The same argument certifies the three genus-10 matter curves (complete
+intersections, rank of the 2x3 Jacobian), the gauge surfaces, and the
+transversality of the Yukawa intersections (Jacobian determinant with the three
+equations).  The two genus-82 curves V(s3, P_H) and V(s9, P_R) are reported as
+singular: they are nodal for every F11 instance (see curve_singularities.py).
 
 Run with:  uv run --isolated --no-project --with passagemath-singular python smoothness_check.py
 """

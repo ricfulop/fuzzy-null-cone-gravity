@@ -9,9 +9,11 @@ For C = V(f1, f2) in P39 (f1 in |d1 Kbar|, f2 in |d2 Kbar|) and L = O_C(D):
      Z = V(e) on C, a divisor in the torus (checked: dim A_Z = k Kbar.C);
   3. H^0(C, L) = ker( H^0(C, O(D')) -> A_Z = F[t^+-]/(f1, f2, e) ), so
      h^0(C, L) = #P_{D'} - rank(ev) - dim W.
-Over QQ the ranks are exact (two-sided).  Over GF(p) the result is an upper
-bound for the QQ value by semicontinuity (smooth reduction certified separately).
-Riemann-Roch gives the lower bound h^0 >= deg - g + 1.
+Over GF(p) the result is an upper bound for the QQ value by semicontinuity (the curve
+is a flat complete intersection over Z_(p) with smooth special fibre, certified in
+smoothness_check.py); both primes 32003 and 1000003 are run.  Matching lower bounds come
+from explicit sections (curve_sections.py).  The direct QQ route works but is slow for
+k > 0 (coefficient growth); only its k = 0 entry is kept (decision D15).
 
 Run under: uv run --isolated --no-project --with passagemath-singular python curve_cohomology.py
 """
@@ -245,4 +247,4 @@ def main(fields):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["GF32003", "QQ"])
+    main(sys.argv[1:] or ["GF32003", "GF1000003"])

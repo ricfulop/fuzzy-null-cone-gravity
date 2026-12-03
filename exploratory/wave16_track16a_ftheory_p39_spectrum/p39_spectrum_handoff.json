@@ -1,0 +1,936 @@
+{
+ "schema": "wave16_track16a_p39_spectrum_handoff_v1",
+ "instance": {
+  "seed": 20261203,
+  "coefficients": "data/instance_coefficients.json",
+  "Y4_smooth_GF32003": true,
+  "Y4_smooth_GF1000003": true,
+  "Y4_smooth_over_QQ": true,
+  "certificate": "Groebner basis {1} for (F, dF) on all 126 charts over GF(p); properness over Z_(p) lifts smoothness to QQ"
+ },
+ "flux": {
+  "G4": "QSM flux (see p39_geometry_handoff.json)",
+  "chirality": {
+   "(3,2)_1/6": 3,
+   "(1,2)_-1/2": 3,
+   "(3b,1)_-2/3": 3,
+   "(3b,1)_1/3": 3,
+   "(1,1)_1": 3
+  },
+  "N_D3": 22,
+  "half_G2": "5/4",
+  "integrality": "necessary conditions pass; G4 + c2/2 not in L_Z (order 3 in the discriminant group); OPEN whether a non-toric integral class completes it"
+ },
+ "matter_curves": {
+  "(3,2)_1/6": {
+   "locus_in_B": "V(s3, s9)",
+   "classes": "(1 Kbar) . (1 Kbar)",
+   "fields": "Q (quark doublets)",
+   "arithmetic_genus": 10,
+   "canonical_degree_2g-2": 18,
+   "chirality_chi": 3,
+   "induced_bundle_degree": 12,
+   "spin_offset_deg_minus_(g-1)": 3,
+   "target_h0_h1": [
+    3,
+    0
+   ],
+   "smooth_in_B": true,
+   "K_C": "Kbar|_C ~ 3a (a = D6|_C); f = D1|_C ~ D3|_C; D11|_C ~ 2a - 2f; t = a - 2f is 3-torsion and nontrivial",
+   "induced_bundle_Q_class": "(2/3) Kbar|_C = K_C^(1/2) + (1/6) Kbar|_C (degree 9 + 3)",
+   "toric_degree12_classes": "exactly three: 4f, 4f + t, 4f + 2t (toric Pic image = Z f + Z/3 t)",
+   "toric_line_bundles": {
+    "O": {
+     "h0_h1_GF32003": [
+      1,
+      10
+     ],
+     "h0_h1_GF1000003": [
+      1,
+      10
+     ],
+     "h0_upper_bound_QQ": 1,
+     "h0_lower_bound_QQ": 1,
+     "two_sided": true,
+     "h0_QQ": 1,
+     "h1_QQ": 10
+    },
+    "D6-2D1": {
+     "h0_h1_GF32003": [
+      0,
+      9
+     ],
+     "h0_h1_GF1000003": [
+      0,
+      9
+     ],
+     "h0_upper_bound_QQ": 0,
+     "h0_lower_bound_QQ": 0,
+     "two_sided": true,
+     "h0_QQ": 0,
+     "h1_QQ": 9
+    },
+    "D11-D6": {
+     "h0_h1_GF32003": [
+      0,
+      9
+     ],
+     "h0_h1_GF1000003": [
+      0,
+      9
+     ],
+     "h0_upper_bound_QQ": 0,
+     "h0_lower_bound_QQ": 0,
+     "two_sided": true,
+     "h0_QQ": 0,
+     "h1_QQ": 9
+    },
+    "2D1-D6": {
+     "h0_h1_GF32003": [
+      0,
+      9
+     ],
+     "h0_h1_GF1000003": [
+      0,
+      9
+     ],
+     "h0_upper_bound_QQ": 0,
+     "h0_lower_bound_QQ": 0,
+     "two_sided": true,
+     "h0_QQ": 0,
+     "h1_QQ": 9
+    },
+    "3D6-Kbar": {
+     "h0_h1_GF32003": [
+      1,
+      10
+     ],
+     "h0_h1_GF1000003": [
+      1,
+      10
+     ],
+     "h0_upper_bound_QQ": 1,
+     "h0_lower_bound_QQ": 1,
+     "two_sided": true,
+     "h0_QQ": 1,
+     "h1_QQ": 10
+    },
+    "2D6": {
+     "h0_h1_GF32003": [
+      4,
+      1
+     ],
+     "h0_h1_GF1000003": [
+      4,
+      1
+     ],
+     "h0_upper_bound_QQ": 4,
+     "h0_lower_bound_QQ": 4,
+     "two_sided": true,
+     "h0_QQ": 4,
+     "h1_QQ": 1,
+     "explicit_sections": [
+      "x1^0 x3^2 * x11",
+      "x1^1 x3^1 * x11",
+      "x1^2 x3^0 * x11",
+      "x6^2"
+     ]
+    },
+    "2D11": {
+     "h0_h1_GF32003": [
+      4,
+      1
+     ],
+     "h0_h1_GF1000003": [
+      4,
+      1
+     ],
+     "h0_upper_bound_QQ": 4,
+     "h0_lower_bound_QQ": 4,
+     "two_sided": true,
+     "h0_QQ": 4,
+     "h1_QQ": 1,
+     "explicit_sections": [
+      "x1^0 x3^2 * x6",
+      "x1^1 x3^1 * x6",
+      "x1^2 x3^0 * x6",
+      "x11^2"
+     ]
+    },
+    "D6+D11": {
+     "h0_h1_GF32003": [
+      6,
+      3
+     ],
+     "h0_h1_GF1000003": [
+      6,
+      3
+     ],
+     "h0_upper_bound_QQ": 6,
+     "h0_lower_bound_QQ": 6,
+     "two_sided": true,
+     "h0_QQ": 6,
+     "h1_QQ": 3,
+     "explicit_sections": [
+      "x1^0 x3^4",
+      "x1^1 x3^3",
+      "x1^2 x3^2",
+      "x1^3 x3^1",
+      "x1^4 x3^0",
+      "x6 x11"
+     ]
+    },
+    "4D1": {
+     "h0_h1_GF32003": [
+      6,
+      3
+     ],
+     "h0_h1_GF1000003": [
+      6,
+      3
+     ],
+     "h0_upper_bound_QQ": 6,
+     "h0_lower_bound_QQ": 6,
+     "two_sided": true,
+     "h0_QQ": 6,
+     "h1_QQ": 3,
+     "explicit_sections": [
+      "x1^0 x3^4",
+      "x1^1 x3^3",
+      "x1^2 x3^2",
+      "x1^3 x3^1",
+      "x1^4 x3^0",
+      "x6 x11"
+     ]
+    },
+    "3D1": {
+     "h0_h1_GF32003": [
+      4,
+      4
+     ],
+     "h0_h1_GF1000003": [
+      4,
+      4
+     ],
+     "h0_upper_bound_QQ": 4,
+     "h0_lower_bound_QQ": 4,
+     "two_sided": true,
+     "h0_QQ": 4,
+     "h1_QQ": 4,
+     "explicit_sections": [
+      "x1^0 x3^3",
+      "x1^1 x3^2",
+      "x1^2 x3^1",
+      "x1^3 x3^0"
+     ]
+    },
+    "D6": {
+     "h0_h1_GF32003": [
+      1,
+      4
+     ],
+     "h0_h1_GF1000003": [
+      1,
+      4
+     ],
+     "h0_upper_bound_QQ": 1,
+     "h0_lower_bound_QQ": 1,
+     "two_sided": true,
+     "h0_QQ": 1,
+     "h1_QQ": 4,
+     "explicit_sections": [
+      "x6"
+     ]
+    }
+   },
+   "toric_cube_roots_of_2K_C": {
+    "4f+2t = 2D6": 4,
+    "4f+t = 2D11": 4,
+    "4f = D6+D11": 6
+   },
+   "status": "CERTIFIED NEGATIVE for toric roots: every toric degree-12 bundle has h0 >= 4 (exact h0 = 4, 4, 6); the actual flux-induced root (one of the non-toric cube roots) is not determined -> target (3,0) OPEN"
+  },
+  "(3b,1)_-2/3": {
+   "locus_in_B": "V(s5, s9)",
+   "classes": "(1 Kbar) . (1 Kbar)",
+   "fields": "u^c",
+   "arithmetic_genus": 10,
+   "canonical_degree_2g-2": 18,
+   "chirality_chi": 3,
+   "induced_bundle_degree": 12,
+   "spin_offset_deg_minus_(g-1)": 3,
+   "target_h0_h1": [
+    3,
+    0
+   ],
+   "smooth_in_B": true,
+   "K_C": "Kbar|_C ~ 3a (a = D6|_C); f = D1|_C ~ D3|_C; D11|_C ~ 2a - 2f; t = a - 2f is 3-torsion and nontrivial",
+   "induced_bundle_Q_class": "(2/3) Kbar|_C = K_C^(1/2) + (1/6) Kbar|_C (degree 9 + 3)",
+   "toric_degree12_classes": "exactly three: 4f, 4f + t, 4f + 2t (toric Pic image = Z f + Z/3 t)",
+   "toric_line_bundles": {
+    "O": {
+     "h0_h1_GF32003": [
+      1,
+      10
+     ],
+     "h0_h1_GF1000003": [
+      1,
+      10
+     ],
+     "h0_upper_bound_QQ": 1,
+     "h0_lower_bound_QQ": 1,
+     "two_sided": true,
+     "h0_QQ": 1,
+     "h1_QQ": 10
+    },
+    "D6-2D1": {
+     "h0_h1_GF32003": [
+      0,
+      9
+     ],
+     "h0_h1_GF1000003": [
+      0,
+      9
+     ],
+     "h0_upper_bound_QQ": 0,
+     "h0_lower_bound_QQ": 0,
+     "two_sided": true,
+     "h0_QQ": 0,
+     "h1_QQ": 9
+    },
+    "D11-D6": {
+     "h0_h1_GF32003": [
+      0,
+      9
+     ],
+     "h0_h1_GF1000003": [
+      0,
+      9
+     ],
+     "h0_upper_bound_QQ": 0,
+     "h0_lower_bound_QQ": 0,
+     "two_sided": true,
+     "h0_QQ": 0,
+     "h1_QQ": 9
+    },
+    "2D1-D6": {
+     "h0_h1_GF32003": [
+      0,
+      9
+     ],
+     "h0_h1_GF1000003": [
+      0,
+      9
+     ],
+     "h0_upper_bound_QQ": 0,
+     "h0_lower_bound_QQ": 0,
+     "two_sided": true,
+     "h0_QQ": 0,
+     "h1_QQ": 9
+    },
+    "3D6-Kbar": {
+     "h0_h1_GF32003": [
+      1,
+      10
+     ],
+     "h0_h1_GF1000003": [
+      1,
+      10
+     ],
+     "h0_upper_bound_QQ": 1,
+     "h0_lower_bound_QQ": 1,
+     "two_sided": true,
+     "h0_QQ": 1,
+     "h1_QQ": 10
+    },
+    "2D6": {
+     "h0_h1_GF32003": [
+      4,
+      1
+     ],
+     "h0_h1_GF1000003": [
+      4,
+      1
+     ],
+     "h0_upper_bound_QQ": 4,
+     "h0_lower_bound_QQ": 4,
+     "two_sided": true,
+     "h0_QQ": 4,
+     "h1_QQ": 1,
+     "explicit_sections": [
+      "x1^0 x3^2 * x11",
+      "x1^1 x3^1 * x11",
+      "x1^2 x3^0 * x11",
+      "x6^2"
+     ]
+    },
+    "2D11": {
+     "h0_h1_GF32003": [
+      4,
+      1
+     ],
+     "h0_h1_GF1000003": [
+      4,
+      1
+     ],
+     "h0_upper_bound_QQ": 4,
+     "h0_lower_bound_QQ": 4,
+     "two_sided": true,
+     "h0_QQ": 4,
+     "h1_QQ": 1,
+     "explicit_sections": [
+      "x1^0 x3^2 * x6",
+      "x1^1 x3^1 * x6",
+      "x1^2 x3^0 * x6",
+      "x11^2"
+     ]
+    },
+    "D6+D11": {
+     "h0_h1_GF32003": [
+      6,
+      3
+     ],
+     "h0_h1_GF1000003": [
+      6,
+      3
+     ],
+     "h0_upper_bound_QQ": 6,
+     "h0_lower_bound_QQ": 6,
+     "two_sided": true,
+     "h0_QQ": 6,
+     "h1_QQ": 3,
+     "explicit_sections": [
+      "x1^0 x3^4",
+      "x1^1 x3^3",
+      "x1^2 x3^2",
+      "x1^3 x3^1",
+      "x1^4 x3^0",
+      "x6 x11"
+     ]
+    },
+    "4D1": {
+     "h0_h1_GF32003": [
+      6,
+      3
+     ],
+     "h0_h1_GF1000003": [
+      6,
+      3
+     ],
+     "h0_upper_bound_QQ": 6,
+     "h0_lower_bound_QQ": 6,
+     "two_sided": true,
+     "h0_QQ": 6,
+     "h1_QQ": 3,
+     "explicit_sections": [
+      "x1^0 x3^4",
+      "x1^1 x3^3",
+      "x1^2 x3^2",
+      "x1^3 x3^1",
+      "x1^4 x3^0",
+      "x6 x11"
+     ]
+    },
+    "3D1": {
+     "h0_h1_GF32003": [
+      4,
+      4
+     ],
+     "h0_h1_GF1000003": [
+      4,
+      4
+     ],
+     "h0_upper_bound_QQ": 4,
+     "h0_lower_bound_QQ": 4,
+     "two_sided": true,
+     "h0_QQ": 4,
+     "h1_QQ": 4,
+     "explicit_sections": [
+      "x1^0 x3^3",
+      "x1^1 x3^2",
+      "x1^2 x3^1",
+      "x1^3 x3^0"
+     ]
+    },
+    "D6": {
+     "h0_h1_GF32003": [
+      1,
+      4
+     ],
+     "h0_h1_GF1000003": [
+      1,
+      4
+     ],
+     "h0_upper_bound_QQ": 1,
+     "h0_lower_bound_QQ": 1,
+     "two_sided": true,
+     "h0_QQ": 1,
+     "h1_QQ": 4,
+     "explicit_sections": [
+      "x6"
+     ]
+    }
+   },
+   "toric_cube_roots_of_2K_C": {
+    "4f+2t = 2D6": 4,
+    "4f+t = 2D11": 4,
+    "4f = D6+D11": 6
+   },
+   "status": "CERTIFIED NEGATIVE for toric roots: every toric degree-12 bundle has h0 >= 4 (exact h0 = 4, 4, 6); the actual flux-induced root (one of the non-toric cube roots) is not determined -> target (3,0) OPEN"
+  },
+  "(1,1)_1": {
+   "locus_in_B": "V(s1, s5)",
+   "classes": "(1 Kbar) . (1 Kbar)",
+   "fields": "e^c",
+   "arithmetic_genus": 10,
+   "canonical_degree_2g-2": 18,
+   "chirality_chi": 3,
+   "induced_bundle_degree": 12,
+   "spin_offset_deg_minus_(g-1)": 3,
+   "target_h0_h1": [
+    3,
+    0
+   ],
+   "smooth_in_B": true,
+   "K_C": "Kbar|_C ~ 3a (a = D6|_C); f = D1|_C ~ D3|_C; D11|_C ~ 2a - 2f; t = a - 2f is 3-torsion and nontrivial",
+   "induced_bundle_Q_class": "(2/3) Kbar|_C = K_C^(1/2) + (1/6) Kbar|_C (degree 9 + 3)",
+   "toric_degree12_classes": "exactly three: 4f, 4f + t, 4f + 2t (toric Pic image = Z f + Z/3 t)",
+   "toric_line_bundles": {
+    "O": {
+     "h0_h1_GF32003": [
+      1,
+      10
+     ],
+     "h0_h1_GF1000003": [
+      1,
+      10
+     ],
+     "h0_upper_bound_QQ": 1,
+     "h0_lower_bound_QQ": 1,
+     "two_sided": true,
+     "h0_QQ": 1,
+     "h1_QQ": 10
+    },
+    "D6-2D1": {
+     "h0_h1_GF32003": [
+      0,
+      9
+     ],
+     "h0_h1_GF1000003": [
+      0,
+      9
+     ],
+     "h0_upper_bound_QQ": 0,
+     "h0_lower_bound_QQ": 0,
+     "two_sided": true,
+     "h0_QQ": 0,
+     "h1_QQ": 9
+    },
+    "D11-D6": {
+     "h0_h1_GF32003": [
+      0,
+      9
+     ],
+     "h0_h1_GF1000003": [
+      0,
+      9
+     ],
+     "h0_upper_bound_QQ": 0,
+     "h0_lower_bound_QQ": 0,
+     "two_sided": true,
+     "h0_QQ": 0,
+     "h1_QQ": 9
+    },
+    "2D1-D6": {
+     "h0_h1_GF32003": [
+      0,
+      9
+     ],
+     "h0_h1_GF1000003": [
+      0,
+      9
+     ],
+     "h0_upper_bound_QQ": 0,
+     "h0_lower_bound_QQ": 0,
+     "two_sided": true,
+     "h0_QQ": 0,
+     "h1_QQ": 9
+    },
+    "3D6-Kbar": {
+     "h0_h1_GF32003": [
+      1,
+      10
+     ],
+     "h0_h1_GF1000003": [
+      1,
+      10
+     ],
+     "h0_upper_bound_QQ": 1,
+     "h0_lower_bound_QQ": 1,
+     "two_sided": true,
+     "h0_QQ": 1,
+     "h1_QQ": 10
+    },
+    "2D6": {
+     "h0_h1_GF32003": [
+      4,
+      1
+     ],
+     "h0_h1_GF1000003": [
+      4,
+      1
+     ],
+     "h0_upper_bound_QQ": 4,
+     "h0_lower_bound_QQ": 4,
+     "two_sided": true,
+     "h0_QQ": 4,
+     "h1_QQ": 1,
+     "explicit_sections": [
+      "x1^0 x3^2 * x11",
+      "x1^1 x3^1 * x11",
+      "x1^2 x3^0 * x11",
+      "x6^2"
+     ]
+    },
+    "2D11": {
+     "h0_h1_GF32003": [
+      4,
+      1
+     ],
+     "h0_h1_GF1000003": [
+      4,
+      1
+     ],
+     "h0_upper_bound_QQ": 4,
+     "h0_lower_bound_QQ": 4,
+     "two_sided": true,
+     "h0_QQ": 4,
+     "h1_QQ": 1,
+     "explicit_sections": [
+      "x1^0 x3^2 * x6",
+      "x1^1 x3^1 * x6",
+      "x1^2 x3^0 * x6",
+      "x11^2"
+     ]
+    },
+    "D6+D11": {
+     "h0_h1_GF32003": [
+      6,
+      3
+     ],
+     "h0_h1_GF1000003": [
+      6,
+      3
+     ],
+     "h0_upper_bound_QQ": 6,
+     "h0_lower_bound_QQ": 6,
+     "two_sided": true,
+     "h0_QQ": 6,
+     "h1_QQ": 3,
+     "explicit_sections": [
+      "x1^0 x3^4",
+      "x1^1 x3^3",
+      "x1^2 x3^2",
+      "x1^3 x3^1",
+      "x1^4 x3^0",
+      "x6 x11"
+     ]
+    },
+    "4D1": {
+     "h0_h1_GF32003": [
+      6,
+      3
+     ],
+     "h0_h1_GF1000003": [
+      6,
+      3
+     ],
+     "h0_upper_bound_QQ": 6,
+     "h0_lower_bound_QQ": 6,
+     "two_sided": true,
+     "h0_QQ": 6,
+     "h1_QQ": 3,
+     "explicit_sections": [
+      "x1^0 x3^4",
+      "x1^1 x3^3",
+      "x1^2 x3^2",
+      "x1^3 x3^1",
+      "x1^4 x3^0",
+      "x6 x11"
+     ]
+    },
+    "3D1": {
+     "h0_h1_GF32003": [
+      4,
+      4
+     ],
+     "h0_h1_GF1000003": [
+      4,
+      4
+     ],
+     "h0_upper_bound_QQ": 4,
+     "h0_lower_bound_QQ": 4,
+     "two_sided": true,
+     "h0_QQ": 4,
+     "h1_QQ": 4,
+     "explicit_sections": [
+      "x1^0 x3^3",
+      "x1^1 x3^2",
+      "x1^2 x3^1",
+      "x1^3 x3^0"
+     ]
+    },
+    "D6": {
+     "h0_h1_GF32003": [
+      1,
+      4
+     ],
+     "h0_h1_GF1000003": [
+      1,
+      4
+     ],
+     "h0_upper_bound_QQ": 1,
+     "h0_lower_bound_QQ": 1,
+     "two_sided": true,
+     "h0_QQ": 1,
+     "h1_QQ": 4,
+     "explicit_sections": [
+      "x6"
+     ]
+    }
+   },
+   "toric_cube_roots_of_2K_C": {
+    "4f+2t = 2D6": 4,
+    "4f+t = 2D11": 4,
+    "4f = D6+D11": 6
+   },
+   "status": "CERTIFIED NEGATIVE for toric roots: every toric degree-12 bundle has h0 >= 4 (exact h0 = 4, 4, 6); the actual flux-induced root (one of the non-toric cube roots) is not determined -> target (3,0) OPEN"
+  },
+  "(1,2)_-1/2": {
+   "locus_in_B": "V(s3, P_H), P_H = s2 s5^2 + s1 (s1 s9 - s5 s6)",
+   "classes": "(1 Kbar) . (3 Kbar)",
+   "fields": "L, H_d (h0) and H_u (h1)",
+   "arithmetic_genus": 82,
+   "canonical_degree_2g-2": 162,
+   "chirality_chi": 3,
+   "induced_bundle_degree": 84,
+   "spin_offset_deg_minus_(g-1)": 3,
+   "target_h0_h1": [
+    4,
+    1
+   ],
+   "smooth_in_B": false,
+   "singularities": {
+    "nodes": 18,
+    "at": "V(s1,s3,s5)",
+    "structural_reason": "P_H in (s1,s5)^2",
+    "ordinary_nodes_certified_GF32003_GF1000003": true
+   },
+   "geometric_genus_normalization": 64,
+   "K_C": "K_C = 3 Kbar|_C (adjunction, degree 162)",
+   "relations_on_normalization": "div(s5) = Y1 + Y4~, div(s1) = Z12 + Y4~, div(s9) = Y1 + Y2, so Kbar ~ Y1 + Y4~ ~ Y1 + Y2 ~ Z12 + Y4~ (Y4~ = the 36 preimages of the 18 nodes, Z12 = V(s1,s2,s3); degrees 18, 36, 36, 18)",
+   "representative_of_degree_84_in_span_of_toric_and_full_yukawa_loci": {
+    "exists": false,
+    "reason": "toric restrictions have degrees in 9Z and full Yukawa loci (and node preimage sets) degrees in 18Z, while 84 = 9*9 + 3; individual Yukawa points are not used"
+   },
+   "status": "OPEN: the induced bundle is necessarily a non-toric root (order divisible by 3); h0 not computed. Curve in B is nodal (18 nodes), so 'smooth matter curve' means the normalization (genus 64) or the curve in Y4; which one carries the zero modes is not settled here"
+  },
+  "(3b,1)_1/3": {
+   "locus_in_B": "V(s9, P_R), P_R = s3 s5^2 + s6 (s1 s6 - s2 s5)",
+   "classes": "(1 Kbar) . (3 Kbar)",
+   "fields": "d^c",
+   "arithmetic_genus": 82,
+   "canonical_degree_2g-2": 162,
+   "chirality_chi": 3,
+   "induced_bundle_degree": 84,
+   "spin_offset_deg_minus_(g-1)": 3,
+   "target_h0_h1": [
+    3,
+    0
+   ],
+   "smooth_in_B": false,
+   "singularities": {
+    "nodes": 18,
+    "at": "V(s5,s6,s9)",
+    "structural_reason": "P_R in (s5,s6)^2",
+    "ordinary_nodes_certified_GF32003_GF1000003": true
+   },
+   "geometric_genus_normalization": 64,
+   "K_C": "K_C = 3 Kbar|_C (adjunction, degree 162)",
+   "relations_on_normalization": "div(s5) = Y6 + Y5~, div(s6) = Y3 + Y5~, div(s3) = Y3 + Y2, so Kbar ~ Y6 + Y5~ ~ Y3 + Y5~ ~ Y2 + Y3 (Y5~ = the 36 preimages of the 18 nodes; degrees 18, 36, 18, 36)",
+   "representative_of_degree_84_in_span_of_toric_and_full_yukawa_loci": {
+    "exists": false,
+    "reason": "toric restrictions have degrees in 9Z and full Yukawa loci (and node preimage sets) degrees in 18Z, while 84 = 9*9 + 3; individual Yukawa points are not used"
+   },
+   "status": "OPEN: the induced bundle is necessarily a non-toric root (order divisible by 3); h0 not computed. Curve in B is nodal (18 nodes), so 'smooth matter curve' means the normalization (genus 64) or the curve in Y4; which one carries the zero modes is not settled here"
+  }
+ },
+ "toric_degree_lattice": {
+  "Kbar^2.D_i": [
+   3,
+   0,
+   3,
+   0,
+   0,
+   6,
+   0,
+   0,
+   0,
+   0,
+   6
+  ],
+  "gcd_genus10": 3,
+  "deg_on_genus82_curves": [
+   9,
+   0,
+   9,
+   0,
+   0,
+   18,
+   0,
+   0,
+   0,
+   0,
+   18
+  ],
+  "gcd_genus82_toric": 9,
+  "gcd_genus82_toric_and_yukawa_divisors": 9
+ },
+ "light_spectrum": {
+  "chiral": "3 x [(3,2)_1/6 + (3b,1)_-2/3 + (3b,1)_1/3 + (1,2)_-1/2 + (1,1)_1]; anomaly free; no chiral exotics (the five curves are the only charged codimension-two loci of F11)",
+  "vector_like_matter_curves": "OPEN: depends on the flux-induced roots. Conditional result: if the genus-10 bundles were toric cube roots, each of Q, u^c, e^c would carry >= 1 extra vector-like pair (h0 = 4 or 6)",
+  "higgs_pair": "OPEN (target (h0,h1) = (4,1) on the nodal genus-82 curve)",
+  "bulk_adjoints": {
+   "SU3_on_V(s9)": {
+    "h^{1,0}(S)": 0,
+    "h^{2,0}(S)": 1,
+    "adjoint_chirals_(8,1)_0": 1
+   },
+   "SU2_on_V(s3)": {
+    "h^{1,0}(S)": 0,
+    "h^{2,0}(S)": 1,
+    "adjoint_chirals_(1,3)_0": 1
+   },
+   "flux_on_stack_Cartans": "G4.D.D_a = 0 for all D and Cartan D_a: no flux twist of the adjoint count",
+   "stack_cohomology": {
+    "h^q(O_B)": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "h^q(O_B(-Kbar))": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "h^q(O_S)": [
+     1,
+     0,
+     1
+    ],
+    "K_S": "O_S (adjunction: (K_B + Kbar)|_S = 0)",
+    "surface": "smooth K3 (certified smooth over GF(p), two primes)"
+   },
+   "status": "MAJOR: one massless adjoint chiral per non-abelian stack at the zero-mode level (K3 stacks); lifting by the flux superpotential is not computed"
+  },
+  "D3_7_states": {
+   "N_D3": 22,
+   "status": "OPEN/conditional: D3 positions are moduli; D3-7 strings are massive when the D3-branes sit away from V(s3) and V(s9); not stabilized here"
+  }
+ },
+ "yukawa": {
+  "points": [
+   {
+    "name": "Y1",
+    "locus": "V(s3, s5, s9)",
+    "coupling": "(3,2)_1/6 (3b,1)_-2/3 (1,2)_-1/2 -> Q u^c H_u",
+    "role": "up-type",
+    "points_GF32003": 18,
+    "transverse_GF32003": true,
+    "points_GF1000003": 18,
+    "transverse_GF1000003": true,
+    "points_QQ": 18,
+    "transverse_QQ": true,
+    "in_torus": true
+   },
+   {
+    "name": "Y2",
+    "locus": "V(s3, s9, s1 s6 - s2 s5)",
+    "coupling": "(3,2)_1/6 (3b,1)_1/3 (1,2)_-1/2 -> Q d^c H_d (and Q d^c L)",
+    "role": "down-type",
+    "points_GF32003": 36,
+    "transverse_GF32003": true,
+    "points_GF1000003": 36,
+    "transverse_GF1000003": true,
+    "points_QQ": 36,
+    "transverse_QQ": true,
+    "in_torus": true
+   },
+   {
+    "name": "Y4",
+    "locus": "V(s1, s3, s5)",
+    "coupling": "(1,2)_-1/2 (1,2)_-1/2 (1,1)_1 -> L e^c H_d (and L L e^c)",
+    "role": "lepton",
+    "points_GF32003": 18,
+    "transverse_GF32003": true,
+    "points_GF1000003": 18,
+    "transverse_GF1000003": true,
+    "points_QQ": 18,
+    "transverse_QQ": true,
+    "in_torus": true
+   },
+   {
+    "name": "Y6",
+    "locus": "V(s1, s5, s9)",
+    "coupling": "(3b,1)_-2/3 (3b,1)_1/3 (1,1)_1",
+    "role": "exotic-type (no MSSM Higgs)",
+    "points_GF32003": 18,
+    "transverse_GF32003": true,
+    "points_GF1000003": 18,
+    "transverse_GF1000003": true,
+    "points_QQ": 18,
+    "transverse_QQ": true,
+    "in_torus": true
+   },
+   {
+    "name": "Y3",
+    "locus": "V(s3, s6, s9)",
+    "coupling": "(3,2)_1/6 (3,2)_1/6 (3b,1)_1/3",
+    "role": "baryon-number violating type",
+    "points_GF32003": 18,
+    "transverse_GF32003": true,
+    "points_GF1000003": 18,
+    "transverse_GF1000003": true,
+    "points_QQ": 18,
+    "transverse_QQ": true,
+    "in_torus": true
+   },
+   {
+    "name": "Y5",
+    "locus": "V(s5, s6, s9)",
+    "coupling": "(3b,1)_1/3 (3b,1)_1/3 (3b,1)_-2/3 -> u^c d^c d^c",
+    "role": "R-parity violating (lambda'')",
+    "points_GF32003": 18,
+    "transverse_GF32003": true,
+    "points_GF1000003": 18,
+    "transverse_GF1000003": true,
+    "points_QQ": 18,
+    "transverse_QQ": true,
+    "in_torus": true
+   }
+  ],
+  "evaluation_map": "Y^R_{ij} = sum_{p in Yk} psi_i(p) chi_j(p) phi(p) with psi, chi, phi holomorphic zero modes (sections of the induced bundles) evaluated at the transverse Yukawa points; equivalently Tr_{A/Q}(h psi_i chi_j) on A = Q[t]/I_Yk",
+  "generically_nonzero": {
+   "up": true,
+   "down": true,
+   "lepton": true,
+   "basis": "the three couplings are realised geometrically at transverse codimension-three points (18, 36, 18 points) inside the torus"
+  },
+  "rank3_up": "OPEN (no Higgs zero-mode section; induced roots on Q and u^c curves unknown)",
+  "rank3_down": "OPEN",
+  "rank3_lepton": "OPEN",
+  "dimension4_operators": "Q d^c L (Y2), L L e^c (Y4) and u^c d^c d^c (Y5) are geometrically allowed"
+ }
+}
