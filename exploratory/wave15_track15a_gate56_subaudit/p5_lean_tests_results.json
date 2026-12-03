@@ -1,0 +1,101 @@
+{
+  "probe": "P5 Lean and audited tests",
+  "lean": {
+    "source_sha_lines": 60,
+    "baseline": {
+      "returncode": 0,
+      "warnings": 0,
+      "sorry": 0,
+      "axiom_lines": [
+        "propext, Classical.choice, Quot.sound",
+        "propext, Classical.choice, Quot.sound",
+        "propext, Classical.choice, Quot.sound"
+      ],
+      "output": "'Wave14.ikkt_radial_orders' does not depend on any axioms\n'Wave14.saddle_radial_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Wave14.passive_pole' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Wave14.thawing_numerator_factor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "axioms_standard_only": true,
+    "mutations": {
+      "radial_orders_54_to_55": {
+        "compiles": false
+      },
+      "radial_orders_120_to_121": {
+        "compiles": false
+      },
+      "saddle_rhs_2_to_3": {
+        "compiles": false
+      },
+      "saddle_coefficient_4_to_3": {
+        "compiles": false
+      },
+      "passive_pole_drop_gain_bound": {
+        "compiles": false
+      },
+      "passive_pole_drop_nonneg": {
+        "compiles": false
+      },
+      "thawing_factor_sign": {
+        "compiles": false
+      }
+    },
+    "mutations_all_rejected": true,
+    "nonvacuity_examples_compile": true,
+    "nonvacuity_log": "'Wave14.ikkt_radial_orders' does not depend on any axioms\n'Wave14.saddle_radial_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Wave14.passive_pole' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Wave14.thawing_numerator_factor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "tests": {
+    "baseline_full_suite": {
+      "returncode": 0,
+      "summary": "12 passed in 13.43s"
+    },
+    "test_names": [
+      "test_ikkt_finite_Pfaffian_and_full_saddles",
+      "test_pole_free_su2_and_su3_gate",
+      "test_su3_radial_rule_against_independent_quadrature",
+      "test_linear_contour_damping_and_jacobian",
+      "test_thawing_continuity_stability_and_early_limit",
+      "test_growth_and_distance_independent_solver",
+      "test_hardened_inputs",
+      "test_campaign_likelihood_and_result_integrity",
+      "test_euclid_joint_forecast",
+      "test_verified_echo_replay_inputs_and_contracting_response",
+      "test_lean_436_core_and_no_placeholders",
+      "test_arial_only_figures_and_package_token"
+    ],
+    "static_classification": {
+      "test_ikkt_finite_Pfaffian_and_full_saddles": "recomputes (Pfaffian vs LU, live SU(4) saddles)",
+      "test_pole_free_su2_and_su3_gate": "mixed: recomputes one 2^15 spectral rule at 1% tolerance; re-reads stored passes/verdict flags",
+      "test_su3_radial_rule_against_independent_quadrature": "recomputes (radial rule vs quad)",
+      "test_linear_contour_damping_and_jacobian": "recomputes (contour phases)",
+      "test_thawing_continuity_stability_and_early_limit": "recomputes (thawing algebra)",
+      "test_growth_and_distance_independent_solver": "recomputes (growth vs solve_ivp)",
+      "test_hardened_inputs": "recomputes (SHA of loader/manifest and 27 cached files)",
+      "test_campaign_likelihood_and_result_integrity": "re-reads stored JSON only; no chi2 is recomputed; R-hat bound 1.08 set just above the observed 1.072",
+      "test_euclid_joint_forecast": "re-reads stored JSON only",
+      "test_verified_echo_replay_inputs_and_contracting_response": "mixed: live SHA of supplement and wall response; stored p, grid match re-read",
+      "test_lean_436_core_and_no_placeholders": "recomputes (compiles Lean)",
+      "test_arial_only_figures_and_package_token": "recomputes (pdffonts, token scan is case-sensitive bytes match)"
+    },
+    "json_mutations": {
+      "cosmology_lcdm_chi2_plus_100_consistent": {
+        "returncode": 0,
+        "summary": "1 passed, 11 deselected in 6.29s"
+      },
+      "cosmology_thawing_worse_than_lcdm": {
+        "returncode": 1,
+        "summary": "1 failed, 11 deselected in 3.47s"
+      },
+      "ikkt_stored_spectral_value_bogus_flag_kept": {
+        "returncode": 0,
+        "summary": "1 passed, 11 deselected in 2.54s"
+      },
+      "messenger_p_0p001_and_grid_match_0p981": {
+        "returncode": 0,
+        "summary": "1 passed, 11 deselected in 3.78s"
+      }
+    },
+    "mutations_that_still_pass": [
+      "cosmology_lcdm_chi2_plus_100_consistent",
+      "ikkt_stored_spectral_value_bogus_flag_kept",
+      "messenger_p_0p001_and_grid_match_0p981"
+    ]
+  }
+}

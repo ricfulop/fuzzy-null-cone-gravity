@@ -1,0 +1,280 @@
+{
+  "probe": "P1 Gate 5a independent re-derivation",
+  "imports_from_audited_code": 0,
+  "pole_bound": {
+    "derivation": "M(x) is linear in x, so sum_i x_i dM/dx_i = M and y.grad log Pf = (1/2) tr(M^-1 M) = dim(M)/2 = 8(N^2-1) = P exactly wherever Pf != 0 (Euler). Cauchy-Schwarz with real y gives |grad log Pf| >= P/|y|. The radial log drift y_hat.grad(log Pf - S_b) = P/r - y_hat.grad S_b, and |grad S_b| <= C1 r + C3 r^3, so |radial drift| >= P/r - O(r).",
+    "pfaffian_squared_vs_det_max_rel": 3.0324636171913334e-15,
+    "per_group": {
+      "SU2": {
+        "P": 24,
+        "D": 30,
+        "D_plus_P": 54,
+        "max_abs_euler_residual": 3.6099195404427105e-15,
+        "min_norm_grad_times_r_over_P": 1.1786102793064954,
+        "max_rel_finite_difference_error": 7.213412331456459e-09,
+        "approach_to_pole": [
+          {
+            "r": 0.1,
+            "r_times_radial_full_drift_re": 23.9833526062757,
+            "r_times_radial_full_drift_im": -0.0023827878943672334,
+            "r_times_norm_full_drift": 29.624816884420536,
+            "lower_bound_check_norm_ge_P_over_r_minus_bosonic": true
+          },
+          {
+            "r": 0.01,
+            "r_times_radial_full_drift_re": 23.9998370214891,
+            "r_times_radial_full_drift_im": -2.3827878943052384e-05,
+            "r_times_norm_full_drift": 29.634770438444693,
+            "lower_bound_check_norm_ge_P_over_r_minus_bosonic": true
+          },
+          {
+            "r": 0.001,
+            "r_times_radial_full_drift_re": 23.99999837056443,
+            "r_times_radial_full_drift_im": -2.3827878828797112e-07,
+            "r_times_norm_full_drift": 29.63486700256996,
+            "lower_bound_check_norm_ge_P_over_r_minus_bosonic": true
+          },
+          {
+            "r": 0.0001,
+            "r_times_radial_full_drift_re": 23.999999983705678,
+            "r_times_radial_full_drift_im": -2.3827904897189e-09,
+            "r_times_norm_full_drift": 29.63486796791397,
+            "lower_bound_check_norm_ge_P_over_r_minus_bosonic": true
+          },
+          {
+            "r": 1e-06,
+            "r_times_radial_full_drift_re": 23.999999999998366,
+            "r_times_radial_full_drift_im": -2.371380105614662e-13,
+            "r_times_norm_full_drift": 29.634867977663916,
+            "lower_bound_check_norm_ge_P_over_r_minus_bosonic": true
+          }
+        ]
+      },
+      "SU3": {
+        "P": 64,
+        "D": 80,
+        "D_plus_P": 144,
+        "max_abs_euler_residual": 9.155133597044475e-15,
+        "min_norm_grad_times_r_over_P": 1.2318858725408537,
+        "max_rel_finite_difference_error": 2.3059071278519505e-08,
+        "approach_to_pole": [
+          {
+            "r": 0.1,
+            "r_times_radial_full_drift_re": 63.972811074402216,
+            "r_times_radial_full_drift_im": -0.009489307528579972,
+            "r_times_norm_full_drift": 76.150901632527,
+            "lower_bound_check_norm_ge_P_over_r_minus_bosonic": true
+          },
+          {
+            "r": 0.01,
+            "r_times_radial_full_drift_re": 63.999731054209846,
+            "r_times_radial_full_drift_im": -9.489307528667723e-05,
+            "r_times_norm_full_drift": 76.17225028514973,
+            "lower_bound_check_norm_ge_P_over_r_minus_bosonic": true
+          },
+          {
+            "r": 0.001,
+            "r_times_radial_full_drift_re": 63.99999731083645,
+            "r_times_radial_full_drift_im": -9.489307549301884e-07,
+            "r_times_norm_full_drift": 76.17246131155974,
+            "lower_bound_check_norm_ge_P_over_r_minus_bosonic": true
+          },
+          {
+            "r": 0.0001,
+            "r_times_radial_full_drift_re": 63.99999997310839,
+            "r_times_radial_full_drift_im": -9.48930646700319e-09,
+            "r_times_norm_full_drift": 76.17246342157782,
+            "lower_bound_check_norm_ge_P_over_r_minus_bosonic": true
+          },
+          {
+            "r": 1e-06,
+            "r_times_radial_full_drift_re": 63.999999999997314,
+            "r_times_radial_full_drift_im": -9.46689397096634e-13,
+            "r_times_norm_full_drift": 76.17246344288895,
+            "lower_bound_check_norm_ge_P_over_r_minus_bosonic": true
+          }
+        ]
+      }
+    },
+    "random_pencils": {
+      "max_euler_residual": 1.9860273225978185e-15,
+      "min_norm_grad_times_r_over_n": 1.6527666460993125
+    },
+    "tail_exponent_note": "Under a density ~ r^(D+P-1) near the origin the bound gives P(|drift|>K) >~ K^-(D+P): exponent 54 for SU(2) and 144 for SU(3); under the softened proposal (density ~ r^(D-1)) exponent D = 30 / 80."
+  },
+  "su2": {
+    "closed_form": {
+      "pf_over_detGL4_mean_abs": 1048575.9999999934,
+      "pf_over_detGL4_rel_spread": 8.852104100584547e-15,
+      "boson_closed_form_max_abs_err": 1.4836567898030567e-13
+    },
+    "t_moment_series_vs_gauss_hermite_max_rel": 9.625617935044354e-16,
+    "quadrature_convergence": [
+      {
+        "order": 80,
+        "vmax": 4.0,
+        "x0sq_re": 0.05383630363367287,
+        "x0sq_im": -0.04011342442473204
+      },
+      {
+        "order": 110,
+        "vmax": 4.0,
+        "x0sq_re": 0.05383629711488498,
+        "x0sq_im": -0.040113422298799974
+      },
+      {
+        "order": 140,
+        "vmax": 4.0,
+        "x0sq_re": 0.05383629711410375,
+        "x0sq_im": -0.04011342229826033
+      },
+      {
+        "order": 140,
+        "vmax": 4.6,
+        "x0sq_re": 0.05383629711328552,
+        "x0sq_im": -0.0401134222983335
+      },
+      {
+        "order": 170,
+        "vmax": 4.6,
+        "x0sq_re": 0.05383629711328137,
+        "x0sq_im": -0.04011342229833089
+      }
+    ],
+    "exact_x0sq": {
+      "re": 0.05383629711328137,
+      "im": -0.04011342229833089,
+      "conv_spread_last3_re": 8.223838277032769e-13
+    },
+    "raw_contour_mc": {
+      "re": 0.038549739001443796,
+      "im": -0.0413262345726202,
+      "se_re": 0.007222872186751667,
+      "se_im": 0.007245044508092007,
+      "draws": 3145728,
+      "note": "fully raw 30-dim sampler; low efficiency, end-to-end consistency only"
+    },
+    "semiraw_spatial_mc": {
+      "re": 0.05387670907238419,
+      "im": -0.040150324236178106,
+      "se_re": 7.336531005133998e-05,
+      "se_im": 7.34678865954236e-05,
+      "draws": 4194304,
+      "note": "raw 27-dim spatial sampling (tests the Wishart reduction), time integrated analytically"
+    },
+    "audited": {
+      "reference_re": 0.053836297887434895,
+      "spectral_importance_re": 0.05383298053410646,
+      "spectral_se_re": 3.279150114382661e-05,
+      "reference_im": -0.0401134225706902,
+      "spectral_importance_im": -0.040122195426987105,
+      "spectral_se_im": 1.3590555810469806e-05
+    },
+    "comparison": {
+      "reference_minus_exact": 7.741535260064047e-10,
+      "spectral_minus_exact": -3.316579174905687e-06,
+      "spectral_minus_exact_in_se": -0.1011414256504714,
+      "spectral_im_minus_exact_in_se": -0.6455312629271337,
+      "raw_mc_minus_exact_in_se": -2.1164098874512103,
+      "semiraw_mc_minus_exact_in_se": 0.5508319814165902,
+      "semiraw_mc_im_minus_exact_in_se": -0.5022866392009991
+    },
+    "hmc_2pct_criterion_power": {
+      "0.16": {
+        "rel_err": 0.02938945674991394,
+        "se_over_mean": 0.20499772762127388,
+        "prob_unbiased_estimator_lands_within_2pct": 0.07771994520238312
+      },
+      "0.30": {
+        "rel_err": 0.005011551033869153,
+        "se_over_mean": 0.16315215431983215,
+        "prob_unbiased_estimator_lands_within_2pct": 0.09756423369824474
+      }
+    }
+  },
+  "su4": {
+    "casimir_Tr_Jz2": 5.0,
+    "bosonic_radial_coefficients": {
+      "r2": 30.0,
+      "r4": [
+        30.0,
+        -30.0
+      ]
+    },
+    "quadratic": "2(1-i)u^2 + u - 2 = 0",
+    "saddles": [
+      {
+        "u": [
+          -0.9090722529271607,
+          -0.46377617656835535
+        ],
+        "full_gradient_rms": 8.197126093449194e-15,
+        "gradient_max_component": 3.199369200843878e-14,
+        "radial_reduction_gradient_rms_if_u_perturbed_1e-3": 0.006174699364727393,
+        "max_commutator_frobenius": 2.2819955116020996,
+        "S_eff_principal": [
+          -93.04112779581155,
+          -6.987063778351376
+        ],
+        "hessian_sv_below_1e-7": 33,
+        "hessian_min_resolved_sv": 2.340528949884725,
+        "hessian_largest_unresolved_sv": 1.696766286504929e-09,
+        "hessian_gap_ratio": 1379405619.08844,
+        "hessian_asymmetry": 1.1580429779916287e-09
+      },
+      {
+        "u": [
+          0.6590722529271607,
+          0.21377617656835537
+        ],
+        "full_gradient_rms": 6.2970696429240104e-15,
+        "gradient_max_component": 2.7103998191910123e-14,
+        "radial_reduction_gradient_rms_if_u_perturbed_1e-3": 0.005086804215825517,
+        "max_commutator_frobenius": 1.5493167659434068,
+        "S_eff_principal": [
+          -46.28478538911985,
+          0.09547112476158137
+        ],
+        "hessian_sv_below_1e-7": 33,
+        "hessian_min_resolved_sv": 6.9865010468938715,
+        "hessian_largest_unresolved_sv": 1.6733775808540663e-09,
+        "hessian_gap_ratio": 4175089428.0106635,
+        "hessian_asymmetry": 1.0502029104473702e-09
+      }
+    ],
+    "delta_re_S_eff_second_minus_first": 46.7563424066917,
+    "orbit_dimension_derived": 33
+  },
+  "thimble_1d": {
+    "max_abs_root": 1.280776406404415,
+    "min_over_s_and_sheets_abs_ImS_gap": 168.84665369791543,
+    "ImS_gap_at_s0": 188.49555921538757,
+    "ImS_gap_at_s1": 208.14446473285972,
+    "max_change_of_gap": 19.648905517472144,
+    "audited_bound_change": 101.4,
+    "u_plus_s1": [
+      0.6590722529271607,
+      0.21377617656835537
+    ],
+    "u_minus_s1": [
+      -0.9090722529271607,
+      -0.46377617656835535
+    ],
+    "thimble_endpoints_abs": [
+      0.0009999999999999664,
+      8.0
+    ],
+    "thimble_ImS_variation": 4.1683669849135185e-09,
+    "line_integral_scaled": [
+      -0.20714151543352452,
+      -0.01935353844173887
+    ],
+    "thimble_integral_scaled": [
+      -0.20714200589465642,
+      -0.019353570494298835
+    ],
+    "line_over_thimble_minus_1": 2.3625146244505656e-06,
+    "Re_S_minus_minus_Re_S_plus_s1": -46.75634240669166
+  },
+  "elapsed_s": 37.6996066570282
+}

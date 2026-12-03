@@ -1,0 +1,158 @@
+{
+  "probe": "P1b exact complex SU(2) reference and phase-dropping estimators",
+  "imports_from_audited_code": 0,
+  "convention": "Z = int Pf(M) exp(-S_b); c_ss = 1 - i, c_0s = 1 + i, m^2 = 1 (e^{+iS_L} with damping); O = Tr X_0^2 / N; real spatial contour unless stated; time integrated exactly",
+  "exact": {
+    "re": 0.05383629711328553,
+    "im": -0.04011342229833349,
+    "abs": 0.06713742276371945,
+    "arg_deg": -36.68979323728593,
+    "im_over_re": -0.745099950205053,
+    "convergence": {
+      "80_4.0": [
+        0.05383630363367287,
+        -0.04011342442473203
+      ],
+      "110_4.0": [
+        0.053836297114884954,
+        -0.040113422298799974
+      ],
+      "140_4.6": [
+        0.05383629711328553,
+        -0.04011342229833349
+      ]
+    },
+    "conv_spread_re": 1.59942198374452e-12,
+    "conv_spread_im": 4.664810204779712e-13
+  },
+  "contour_independence_tilted_spatial_minus_real": [
+    -1.3731168979624897e-12,
+    -1.6238330124984657e-12
+  ],
+  "opposite_sign_convention": {
+    "value": [
+      0.053836297114884954,
+      0.040113422298799974
+    ],
+    "minus_conjugate_of_exact": [
+      1.59942198374452e-12,
+      4.664810204779712e-13
+    ]
+  },
+  "track15e_quoted": {
+    "re": 0.0538362979,
+    "im": -0.0401134226,
+    "minus_this_audit": [
+      7.867144713458174e-10,
+      -3.016665042765432e-10
+    ],
+    "note": "15E figures quoted by the Track 15A lead; compared only after this computation"
+  },
+  "gh_check_pq_tilted_time_moments_max_rel": 5.754188451609432e-16,
+  "phase_dropping_estimators": {
+    "ppq_real_contour": {
+      "re": 0.06335045526508838,
+      "im": -0.029042800058147494,
+      "quad_change_80_to_110": 2.520544993567388e-11,
+      "re_minus_exact": 0.00951415815180285,
+      "re_rel_err": 0.176723858473821,
+      "re_dev_in_audited_tilted17_se": 290.14097616552704,
+      "would_pass_audited_real_only_rule_at_tilted17_se": false,
+      "would_pass_audited_real_only_rule_at_hmc030_se": false
+    },
+    "ppq_tilted_contour": {
+      "re": 0.10252376654849302,
+      "im": -0.03937599515625483,
+      "quad_change_80_to_110": 2.413558536949864e-05,
+      "re_minus_exact": 0.048687469435207485,
+      "re_rel_err": 0.9043614075603383,
+      "re_dev_in_audited_tilted17_se": 1484.7587861763225,
+      "would_pass_audited_real_only_rule_at_tilted17_se": false,
+      "would_pass_audited_real_only_rule_at_hmc030_se": false
+    },
+    "pq_real_contour": {
+      "re": 0.0860106760039186,
+      "im": 0.0,
+      "quad_change_80_to_110": 8.326672684688674e-17,
+      "re_minus_exact": 0.032174378890633064,
+      "re_rel_err": 0.5976335783816972,
+      "re_dev_in_audited_tilted17_se": 981.1804207899239,
+      "would_pass_audited_real_only_rule_at_tilted17_se": false,
+      "would_pass_audited_real_only_rule_at_hmc030_se": false
+    },
+    "pq_tilted_contour": {
+      "re": 0.06893684910771106,
+      "im": -0.16642827606310365,
+      "quad_change_80_to_110": 2.3714374201337736e-16,
+      "re_minus_exact": 0.015100551994425525,
+      "re_rel_err": 0.28049016749146116,
+      "re_dev_in_audited_tilted17_se": 460.5020041074998,
+      "would_pass_audited_real_only_rule_at_tilted17_se": false,
+      "would_pass_audited_real_only_rule_at_hmc030_se": false
+    }
+  },
+  "audited_estimators_joint_test": {
+    "tilted_17_spectral": {
+      "z_re": -0.10114142577743529,
+      "z_im": -0.6455312627356709,
+      "chi2_2dof_uncorrelated": 0.42694019917740217,
+      "p_value": 0.8077763126334617,
+      "re": 0.05383298053410646,
+      "im": -0.040122195426987105,
+      "se_re": 3.279150114382661e-05,
+      "se_im": 1.3590555810469806e-05
+    },
+    "real_17_spectral": {
+      "z_re": 3.1725665938670184,
+      "z_im": -0.08283758346215178,
+      "chi2_2dof_uncorrelated": 10.072040857754823,
+      "p_value": 0.006499562390551957,
+      "re": 0.05411943558390487,
+      "im": -0.040127973110547756,
+      "se_re": 8.924587151824667e-05,
+      "se_im": 0.00017565471620633894
+    },
+    "hmc_su2_floor_0.16_block": {
+      "z_re": -0.14336479282486128,
+      "z_im": 1.326170089862863,
+      "chi2_2dof_uncorrelated": 1.7792805710685895,
+      "p_value": 0.4108034981385189,
+      "re": 0.05225407758769507,
+      "im": -0.029762712927479652,
+      "se_re": 0.011036318571766427,
+      "se_im": 0.0078049636694220645
+    },
+    "hmc_su2_floor_0.16_whole_chain": {
+      "z_re": -0.1504170200877727,
+      "z_im": 2.0015113409323546,
+      "chi2_2dof_uncorrelated": 4.028672927812917,
+      "p_value": 0.1334088956212441,
+      "re": 0.05225407758769507,
+      "im": -0.029762712927479652,
+      "se_re": 0.01051888625813217,
+      "se_im": 0.005171446775831016
+    },
+    "hmc_su2_floor_0.30_block": {
+      "z_re": 0.030717038672793264,
+      "z_im": 0.676240971076903,
+      "chi2_2dof_uncorrelated": 0.4582453874278586,
+      "p_value": 0.7952309576796169,
+      "re": 0.05410610046373912,
+      "im": -0.034514584606147286,
+      "se_re": 0.008783507854634416,
+      "se_im": 0.008279352969800317
+    },
+    "hmc_su2_floor_0.30_whole_chain": {
+      "z_re": 0.08446468392743156,
+      "z_im": 0.7989463340453749,
+      "chi2_2dof_uncorrelated": 0.6454495275155047,
+      "p_value": 0.7241731456359088,
+      "re": 0.05410610046373912,
+      "im": -0.034514584606147286,
+      "se_re": 0.003194274078920277,
+      "se_im": 0.007007776935200543
+    }
+  },
+  "tilted_17_complex_relative_error": 0.00013970000419165267,
+  "audited_pass_rule": "contours.py comparison(): relative = |re - target| / |target|, delta_se = |re - target| / hypot(se_re, target_se); passes = relative <= 0.02 and delta_se < 1.5; the imaginary part is not used. gate_5a.su2_independent_spectral_crosscheck = this flag for tilted_17."
+}
