@@ -1,0 +1,66 @@
+{
+  "baseline": {
+    "returncode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "sorry": 0,
+    "native_decide": 0,
+    "theorems": 15,
+    "axiom_lines": [
+      "'class_i_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'class_i_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'y31_slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'class_ii_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'class_iii_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'no_sm_lambda' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'class_i_lambda' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'qsm_normalisation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'f5_unique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'f5_point' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'d3_off_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'d3_off_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'threshold_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'p3_nonflat' depends on axioms: [propext, Quot.sound]"
+    ],
+    "axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "axioms_within_allowed": true
+  },
+  "mutations": [
+    {
+      "mutation": "class_i_bound: 11/5 -> 12/5",
+      "returncode": 1,
+      "broke_compilation": true
+    },
+    {
+      "mutation": "class_i_sharp: vertex v9 = 1 -> 9/10 (v(d8) < 0)",
+      "returncode": 1,
+      "broke_compilation": true
+    },
+    {
+      "mutation": "no_sm_lambda: add a doublet of charge 1/2",
+      "returncode": 1,
+      "broke_compilation": true
+    },
+    {
+      "mutation": "f5_unique: drop hypothesis d2",
+      "returncode": 1,
+      "broke_compilation": true
+    },
+    {
+      "mutation": "d3_off_bound: 8/5 -> 17/10",
+      "returncode": 1,
+      "broke_compilation": true
+    },
+    {
+      "mutation": "p3_nonflat: drop the c4 effectivity hypothesis",
+      "returncode": 1,
+      "broke_compilation": true
+    }
+  ],
+  "n_live_mutations_breaking": 6
+}
