@@ -198,7 +198,6 @@ def build_geometry():
     k=[1]*11
     c2_integrals=[sum(tensor.get(tuple(sorted((i,j,d))),0)
                       for i,j in combinations(range(1,12),2)) for d in range(1,12)]
-    ample=None
     # Chart such that all wall degrees are positive. Reproducible exact
     # witness verified below by the ray and wall computations.
     from scipy.optimize import linprog
@@ -236,6 +235,10 @@ def build_geometry():
     # h^i for mK: toric nef-big vanishing for positive multiples,
     # plus Serre duality on the base applied to both Cartier sequences.
     n=h["base_anticanonical_sections"]
+    candidate_indices=[d["divisor"] for d in generic if d["vertical_h"]==[1,0,0,0]]
+    assert candidate_indices==[2,6,11]
+    instanton_charges=sp.Matrix(BASE_Q)[:,[d-1 for d in candidate_indices]].T
+    assert instanton_charges.rank()==3
     # RR: h0(mK)= m(m+1)(2m+1)K^3/12 +(2m+1)c2.K/24.
     def sections(m):
         return Fraction(m*(m+1)*(2*m+1)*k3,12)+Fraction((2*m+1)*c2k,24)
@@ -259,8 +262,11 @@ def build_geometry():
             "c2_D_degrees":c2_integrals,"c2_K":c2k,"fiber_c1_squared":fiber_k2,
             "push_c3_coefficient_of_K2":-2*fiber_k2,"fourfold":h,"toric_divisors":generic,
             "selected_nontoric_pullback_divisors":multiples,
-            "W2_W3_rational_fiber_components":{"count":5,"base_h":[1,0,1],
-                                              "resolved_component_h":[1,0,1,0],"chi":2}}
+            "toric_instanton_candidate_charge_rows":[list(map(int,row))
+                                                    for row in instanton_charges.tolist()],
+            "W2_W3_rational_fiber_components":{
+                "W2":["e1","pi^*W2 - e1"],"W3":["u","e2","vertical component of e3"],
+                "count":5,"base_h":[1,0,1],"component_h":[1,0,1,0],"chi":2}}
 
 
 def write_json(name, obj):

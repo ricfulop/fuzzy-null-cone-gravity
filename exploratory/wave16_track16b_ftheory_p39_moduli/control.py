@@ -55,6 +55,13 @@ def evaluate(g):
                      "gks_ratio_infimum":r,"ratio_times_4pi2":str(gks_ratio_times_4pi2),
                      "infimum_rational_bracket":[str(lo),str(hi)],
                      "has_points_below":[float(x) for x in thresholds]})
+    interior=tuple(100*k+j for k,j in zip(g["K_basis"],J_STAR,strict=True))
+    inside=representative(interior)
+    A=integral(tensor,ks,ks,inside)
+    B=integral(tensor,ks,inside,inside)
+    C=integral(tensor,inside,inside,inside)
+    r_inside_times_4pi2=F(c*A*B,32*C*26)
+    assert r_inside_times_4pi2/(4*pi_lower**2)<min(thresholds)
     chi_cover=2*len(g["maximal_cones"])-2*g["c2_K"]-4*k3
     chi_eff=chi_cover+4*k3
     v_max=scan[-1]["volume_supremum"]
@@ -66,6 +73,11 @@ def evaluate(g):
         "normalized_c3":"pi_* c3(Y4)=-10 K^2; GKS Eq. (3.17) v_GKS=2pi J_E, ratio=10 (K^2 J_E)/(96 (2pi)^2 V_E)",
         "control_scan":scan,
         "all_cone_gks_obstruction_at_requested_thresholds":False,
+        "explicit_interior_ratio_witness":{"unscaled_J_basis":interior,
+                                            "scale_factor_squared":str(F(52,B)),
+                                            "K2_J_unscaled":A,"K_J2_unscaled":B,"J3_unscaled":C,
+                                            "ratio_times_4pi2":str(r_inside_times_4pi2),
+                                            "relative_correction":r_inside_times_4pi2/(4*pi*pi)},
         "stretch":{"J_star_basis":J_STAR,"tight_rows":tight,"loose_rows":loose,
                    "loose_from_tight":WALL_CERTIFICATE,"tau_min_at_unit_stretch":str(tau_star),
                    "max_min_invariant_curve_E_area":sqrt(F(26,1)/tau_star),
@@ -80,6 +92,9 @@ def evaluate(g):
             "gs_to_xi_over_cover_volume_at_tau26":{
                 str(gs):-chi_eff*zeta3/(4*(2*pi)**3*v_max*gs**1.5)
                 for gs in (0.01,0.05,0.1,0.3,1.0)}},
+        "auxiliary_toric_instanton_ansatz":{"candidate_divisors":[2,6,11],
+                                            "charge_rank":3,"axionic_nullity_at_least":5,
+                                            "stationary_point":None},
         "g_s":None,"V_E_vacuum":None,"tau_i_vacuum":None,"M_s_GeV":None,
         "M_KK_lowest_GeV":None,"M_KK_cycle":None,"species_scale_GeV":None,
         "m_3_over_2_GeV":None,"full_hessian_spectrum":None,"C5_matching_gap_GeV":None,
