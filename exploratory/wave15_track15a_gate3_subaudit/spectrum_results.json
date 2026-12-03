@@ -253,5 +253,117 @@
       "/-- (D4) nu_l > 1 for every l >= 2, given a rational upper bound pi <= P/Q with 7 P <= 22 Q"
     ]
   ],
+  "track1_provenance": {
+    "track1_commit_declared_by_gate3": "4cea7e9046fccdce9442e2ab196d331178b2eb81",
+    "track1_ancestry_scope": "The lead verified that Track 1 descends from the quarantined commit. This audit did not read that commit or load Track 1 source.",
+    "quoted_constant_uses": {
+      "wave10_mean_ratio_to_hemisphere": [
+        {
+          "file": "module1_nonlinear_corner_charges.py",
+          "function": "section_gamma",
+          "line": 527
+        }
+      ],
+      "wave10_gamma_J": [
+        {
+          "file": "module1_nonlinear_corner_charges.py",
+          "function": "section_gamma",
+          "line": 531
+        }
+      ],
+      "commit": [
+        {
+          "file": "module1_nonlinear_corner_charges.py",
+          "function": "run_module1",
+          "line": 634
+        },
+        {
+          "file": "module2_positive_diamond_regulator.py",
+          "function": "run_module2",
+          "line": 996
+        }
+      ],
+      "folder": [
+        {
+          "file": "module1_nonlinear_corner_charges.py",
+          "function": "run_module1",
+          "line": 634
+        }
+      ],
+      "blobs": [
+        {
+          "file": "module1_nonlinear_corner_charges.py",
+          "function": "run_module1",
+          "line": 635
+        }
+      ],
+      "uq_optical_defects_k_4_8_16_32_64_256": [
+        {
+          "file": "module2_positive_diamond_regulator.py",
+          "function": "section_optical",
+          "line": 163
+        }
+      ],
+      "W3_finite_L_exact": [
+        {
+          "file": "module2_positive_diamond_regulator.py",
+          "function": "section_ward",
+          "line": 258
+        }
+      ],
+      "krein_nc1_min": [
+        {
+          "file": "module2_positive_diamond_regulator.py",
+          "function": "section_krein",
+          "line": 728
+        }
+      ],
+      "krein_nc3_min": [
+        {
+          "file": "module2_positive_diamond_regulator.py",
+          "function": "section_krein",
+          "line": 729
+        }
+      ]
+    },
+    "quoted_wave10_inputs": {
+      "mean_ratio_to_hemisphere": 0.07587116699689006,
+      "gamma_J": 4.0
+    },
+    "independent_sensitivity": {
+      "quoted_inputs": {
+        "wave10_gamma_J_equivalent": 9.68232665516469e-07,
+        "wave10_comparison_check_passes": true,
+        "calibrated_Gamma": "12.8509622699751365053308508606283053668153342277",
+        "geometric_area_rms_at_70": 1.2368002719987533e-61
+      },
+      "double_quoted_ratio": {
+        "wave10_gamma_J_equivalent": 3.872930662065876e-06,
+        "wave10_comparison_check_passes": true,
+        "calibrated_Gamma": "12.8509622699751365053308508606283053668153342277",
+        "geometric_area_rms_at_70": 1.2368002719987533e-61
+      },
+      "double_quoted_gamma": {
+        "wave10_gamma_J_equivalent": 1.936465331032938e-06,
+        "wave10_comparison_check_passes": true,
+        "calibrated_Gamma": "12.8509622699751365053308508606283053668153342277",
+        "geometric_area_rms_at_70": 1.2368002719987533e-61
+      },
+      "hundredfold_quoted_ratio": {
+        "wave10_gamma_J_equivalent": 0.00968232665516469,
+        "wave10_comparison_check_passes": false,
+        "calibrated_Gamma": "12.8509622699751365053308508606283053668153342277",
+        "geometric_area_rms_at_70": 1.2368002719987533e-61
+      }
+    },
+    "gamma_dependency": "Local Track 1 spectrum and thermal limit -> capacity/entropy -> Gamma_inf -> geometry RMS -> value mislabeled as delta w.",
+    "quoted_inputs_feed": [
+      "wave10_comparison",
+      "wave10_gamma_J_not_derived",
+      "Module 1 aggregate all_checks_pass",
+      "Wave 10 comparison prose"
+    ],
+    "handoff_reads_wave10_comparison_or_module1_aggregate": false
+  },
   "conclusion": "Gate 3 uses the defining formula, nu_l >= 1 and the correct limiting value; its rounded nu_2 is an example, and it supplies no explicit range clamp. The only pinned external dynamic target is the main Attack 1 builder. The local Track 1 port and provenance literals are present."
 }

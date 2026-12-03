@@ -25,6 +25,7 @@
 | G3-5M | Gate 6 falsification scope | MAJOR | Separate conservation gives a sign identity. The real-time entropy law needed to impose the sign remains open. | algebra_results.json |
 | G3-6V | Corner spectrum | VERIFIED_PASS | Gate 3 uses the defining formula and correct limit. Literal floors 1.0396 and 1.039596 fail at 302 and 1213. | spectrum_results.json |
 | G3-6I | Import provenance | VERIFIED_PASS | Dynamic import resolves to main's Attack 1 builder. The specified Track 2, Track 4 and Wave 12 imports are absent. | spectrum_results.json |
+| G3-6P | Track 1 data provenance | MAJOR | Two quoted Track 1 literals drive the Wave 10 equivalence and Module 1 pass check. The calibrated Gamma and Gate 6 area RMS are independent of those literals. | spectrum_results.json |
 
 Severity follows Wave 13. **CRITICAL** denotes a false headline claim or an evidentiary argument true by construction. **MAJOR** denotes a material overstatement, unverified numerics or a substantive gap. **MINOR** denotes an issue without a change in conclusion. **VERIFIED_PASS** denotes a claim that survived independent reproduction or stress testing.
 
@@ -91,6 +92,10 @@ Gate 3 encodes the defining spectrum in its common library and analytic limit in
 
 The scan inventories all Python imports and traces the only external dynamic call to main's Attack 1 directory. The pinned package contains a local Track 1 port (4cea7e9) with documented reference constants and blob identifiers. It contains no runtime import from Track 4 a0a5f68, Track 2 417c8be or the Wave 12 folder. The scan does not traverse or import those objects and does not establish the provenance of all copied expressions.
 
+The lead confirmed that Track 1 commit 4cea7e9 has the quarantined commit in its ancestry. The pinned common module describes its quoted Track 1 values as reproduction targets. In Module 1, lines 527–534 use the quoted ratio 0.07587116699689006 and Wave 10 $\gamma_J=4$ directly as inputs. With the hemisphere convention in that source, the comparison is $4[0.07587116699689006/(12\Gamma)]^2=9.68232665516\times10^{-7}$. The input-dependent output drives the comparison prose, its threshold check and the Module 1 aggregate pass. Doubling the quoted ratio quadruples the comparison. Doubling the quoted $\gamma_J$ doubles it. Increasing the ratio by a factor of 100 makes the check fail. The other referenced numerical literals in Module 2 serve as reproduction checks for the optical, Ward and Krein calculations.
+
+The separate calibrated $\Gamma$ calculation uses the locally ported Track 1 spectrum and thermal model. Module 1 computes $4C/S$ before the comparison, and Module 3 reads only the exported Gamma field for the geometric amplitude. In the independent replay, every comparison-input change leaves $\Gamma=12.8509622699751365\ldots$ and the geometric RMS at 70 km/s/Mpc identical. This establishes independence from the two quoted numerical inputs. The model and calibration still carry Track 1 provenance. Treat the Wave 10 equivalent as an imported-input comparison and withhold it from quarantine-independent results. The Gate 6 geometric RMS keeps its prior conditional arithmetic grade and its assignment to $\delta w$ keeps the critical finding.
+
 ## Release blockers
 
 - Replace the Gate 6 field fluctuation_amplitude_delta_w with calibrated geometric area RMS. Withhold any derived $w$ fluctuation amplitude until the temporal or dynamical response is specified and evaluated.
@@ -98,6 +103,7 @@ The scan inventories all Python imports and traces the only external dynamic cal
 - Withhold a single-operator reading of all_pass=true. The subsystem checks do not establish a common physical operator.
 - Use the impact-cutoff bracket as finite numerical evidence with an exact lower exclusion. Withdraw the fixed-$a_3$ bracket. The exact relaxed bound is $a_3<3.00625$ on the raw finite grid, while 2.995435 remains a numerical estimate.
 - State the Ward-only converse with a separation hypothesis, and keep exact $\nu_l$ endpoints for certification.
+- Label the Wave 10 equivalence and Module 1 pass aggregate as dependent on literals obtained through Track 1. Keep the ported spectrum and calibration provenance on the separately reproduced Gamma and area RMS.
 
 ## Honest Open Limits
 

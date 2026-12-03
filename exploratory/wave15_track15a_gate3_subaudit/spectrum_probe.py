@@ -7,7 +7,7 @@ import subprocess
 import mpmath as mp
 import sympy as sp
 
-from algebra_probe import write
+from algebra_probe import handoff, write
 
 HERE = Path(__file__).resolve().parent
 PIN = "89cf71b102ab93445035fc9917d84d5a8a8e188f"
@@ -16,6 +16,57 @@ ROOT = "exploratory/wave14_gate3_nonlinear_corner_regulator"
 
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=HERE, text=True)
+
+
+def track1_provenance():
+    common = ast.parse(git("show", f"{PIN}:{ROOT}/gate3_common.py"))
+    reference = next(node.value for node in common.body if isinstance(node, ast.AnnAssign)
+                     and isinstance(node.target, ast.Name) and node.target.id == "TRACK1_REFERENCE")
+    constants = ast.literal_eval(reference)
+    source_uses = {}
+    for name in ("module1_nonlinear_corner_charges.py", "module2_positive_diamond_regulator.py",
+                 "module3_modular_backreaction_gate6.py"):
+        tree = ast.parse(git("show", f"{PIN}:{ROOT}/{name}"))
+        for function in (n for n in tree.body if isinstance(n, ast.FunctionDef)):
+            for node in ast.walk(function):
+                if (isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Constant)
+                        and ast.unparse(node.value) == "gc.TRACK1_REFERENCE"):
+                    source_uses.setdefault(node.slice.value, []).append(
+                        {"file": name, "function": function.name, "line": node.lineno}
+                    )
+
+    # Replay the two branches from their inputs. No audited source is executed.
+    r = mp.mpf(str(constants["wave10_mean_ratio_to_hemisphere"]))
+    j = mp.mpf(str(constants["wave10_gamma_J"]))
+    geometry = handoff()
+    gamma = mp.mpf(geometry["Gamma"])
+    area = geometry["horizon_area_rows"]["70"]["area_relative_rms"]
+    ratio_to_hemisphere = 12*gamma
+    trials = {}
+    for label, r_input, j_input in [
+        ("quoted_inputs", r, j), ("double_quoted_ratio", 2*r, j),
+        ("double_quoted_gamma", r, 2*j), ("hundredfold_quoted_ratio", 100*r, j),
+    ]:
+        equiv = j_input * (r_input/ratio_to_hemisphere)**2
+        trials[label] = {
+            "wave10_gamma_J_equivalent": float(equiv),
+            "wave10_comparison_check_passes": bool(equiv <= mp.mpf("0.001")),
+            "calibrated_Gamma": geometry["Gamma"],
+            "geometric_area_rms_at_70": area,
+        }
+    return {
+        "track1_commit_declared_by_gate3": constants["commit"],
+        "track1_ancestry_scope": ("The lead verified that Track 1 descends from the quarantined commit. "
+                                 "This audit did not read that commit or load Track 1 source."),
+        "quoted_constant_uses": source_uses,
+        "quoted_wave10_inputs": {"mean_ratio_to_hemisphere": float(r), "gamma_J": float(j)},
+        "independent_sensitivity": trials,
+        "gamma_dependency": ("Local Track 1 spectrum and thermal limit -> capacity/entropy -> "
+                             "Gamma_inf -> geometry RMS -> value mislabeled as delta w."),
+        "quoted_inputs_feed": ["wave10_comparison", "wave10_gamma_J_not_derived",
+                               "Module 1 aggregate all_checks_pass", "Wave 10 comparison prose"],
+        "handoff_reads_wave10_comparison_or_module1_aggregate": False,
+    }
 
 
 def audit():
@@ -75,6 +126,7 @@ def audit():
         "static_python_imports": inventory, "dynamic_python_import_calls": import_calls,
         "specified_forbidden_commit_or_folder_hits": blocked_literals,
         "range_mentions": range_mentions,
+        "track1_provenance": track1_provenance(),
         "conclusion": ("Gate 3 uses the defining formula, nu_l >= 1 and the correct limiting value; "
                        "its rounded nu_2 is an example, and it supplies no explicit range clamp. "
                        "The only pinned external dynamic target is the main Attack 1 builder. "

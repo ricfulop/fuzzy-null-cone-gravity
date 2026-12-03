@@ -135,6 +135,21 @@ def test_spectrum_and_imports():
     assert "ATTACK1_DIR" in result["dynamic_python_import_calls"]["module2_positive_diamond_regulator.py"][0][1]
 
 
+def test_track1_comparison_inputs_versus_handoff_arithmetic():
+    evidence = data("spectrum_results.json")["track1_provenance"]
+    trials = evidence["independent_sensitivity"]
+    original = trials["quoted_inputs"]
+    equivalent = original["wave10_gamma_J_equivalent"]
+    assert equivalent == pytest.approx(9.68232665516469e-7, rel=1e-12, abs=0)
+    assert trials["double_quoted_ratio"]["wave10_gamma_J_equivalent"] == 4*equivalent
+    assert trials["double_quoted_gamma"]["wave10_gamma_J_equivalent"] == 2*equivalent
+    assert not trials["hundredfold_quoted_ratio"]["wave10_comparison_check_passes"]
+    assert len({row["calibrated_Gamma"] for row in trials.values()}) == 1
+    assert len({row["geometric_area_rms_at_70"] for row in trials.values()}) == 1
+    for key in ("wave10_mean_ratio_to_hemisphere", "wave10_gamma_J"):
+        assert evidence["quoted_constant_uses"][key][0]["function"] == "section_gamma"
+
+
 def test_pdf_and_png():
     result = subprocess.check_output(
         ["/opt/homebrew/bin/pdffonts", HERE / "phase_one.pdf"], text=True
