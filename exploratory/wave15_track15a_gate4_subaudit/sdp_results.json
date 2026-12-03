@@ -1,0 +1,494 @@
+{
+  "source": "main's exact_sum_rules_4d.py (sha256 71261fff...) via sdp_build_cache.py; no Gate 4 imports",
+  "gate4_claims": {
+    "R6": {
+      "status": "Solved",
+      "equality_residual": 5.96e-07
+    },
+    "R8_two_grids": {
+      "status": "AlmostSolved",
+      "equality_residuals": [
+        5.16e-05,
+        3.82e-06
+      ],
+      "fine_grid_min_scalar_weight": -1.45e-06,
+      "fine_grid_min_psd_eig": -6.35e-07
+    },
+    "gate4_own_hedge": "numerical near-feasibility, not exact primal witnesses or a continuum certificate"
+  },
+  "gate4_rhs_omits_v_dil": true,
+  "gate4_rhs_note": "gravity.py uses rhs = v_pole_s + g0*v_g0_s; main's build_heterotic_uv_mp adds the massless-dilaton vector v_dil (c1 += int p^2/2, c5 += 1) to the heterotic UV point",
+  "build_info": {
+    "R6_gate4grid": {
+      "tag": "R6_gate4grid",
+      "R": 6,
+      "n_m2": 6,
+      "n_b": 8,
+      "j_max": 8,
+      "scalar_rows": 1867,
+      "psd_blocks": 783,
+      "equations": 45,
+      "build_seconds": 25.2,
+      "context_seconds": 3.2
+    },
+    "R8_gate4fine": {
+      "tag": "R8_gate4fine",
+      "R": 8,
+      "n_m2": 48,
+      "n_b": 72,
+      "j_max": 40,
+      "scalar_rows": 4523,
+      "psd_blocks": 2111,
+      "equations": 57,
+      "build_seconds": 32.4,
+      "context_seconds": 3.8
+    },
+    "R8_default": {
+      "tag": "R8_default",
+      "R": 8,
+      "n_m2": 100,
+      "n_b": 160,
+      "j_max": 40,
+      "scalar_rows": 5543,
+      "psd_blocks": 2591,
+      "equations": 57,
+      "build_seconds": 39.0,
+      "context_seconds": 2.8
+    }
+  },
+  "grids": {
+    "R6_gate4grid": {
+      "n_scalar": 1867,
+      "n_blocks": 783,
+      "n_equations": 45,
+      "E_singular_min_max": [
+        0.055097842951047596,
+        22.555083444119184
+      ],
+      "v_dil_norm_over_b_norm": 0.03476786738860546,
+      "het_heavy_sum_minus_gate4_over_b": 0.9931143129753705,
+      "variants": {
+        "het_gate4": {
+          "b_norm": 1976.5190170660949,
+          "phase1_status": "Solved",
+          "phase1_distance": 2.331905582171618e-05,
+          "phase1_relative": 1.1798042730866572e-08,
+          "margin_status": "Solved",
+          "margin_tau": -2.2243310048426027e-05,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": 1.5816550692727624e-07,
+          "closed_cone_exact": {
+            "basis_size": 45,
+            "basis_kinds": {
+              "rho": 22,
+              "u": 8,
+              "v": 8,
+              "w": 7
+            },
+            "residual_before_max_abs": 7.694696737142574e-05,
+            "max_abs_correction": 1671.284657459376,
+            "max_rel_correction": 21.97222494182744,
+            "min_rho_after": -113.4015404852555,
+            "exact_rho_nonnegative": false,
+            "exact_blocks_psd": false,
+            "exact_equalities": true,
+            "certified_in_closed_cone": false
+          },
+          "farkas_eta_scan": {
+            "1e-07": 1.9828184260758074e-05,
+            "1e-08": 1.6483508187663254e-06,
+            "1e-10": 1.021953488153371e-08,
+            "0": 2.7135425064708438e-11
+          },
+          "seconds": 3.5
+        },
+        "het_with_dilaton": {
+          "b_norm": 1977.9147007379631,
+          "phase1_status": "Solved",
+          "phase1_distance": 2.1565557625270707e-05,
+          "phase1_relative": 1.0903178795943305e-08,
+          "margin_status": "Solved",
+          "margin_tau": -1.9630083384798063e-05,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": 1.5591174787744737e-07,
+          "closed_cone_exact": {
+            "basis_size": 45,
+            "basis_kinds": {
+              "rho": 22,
+              "u": 8,
+              "v": 8,
+              "w": 7
+            },
+            "residual_before_max_abs": 5.3083610608978805e-05,
+            "max_abs_correction": 393.043136824457,
+            "max_rel_correction": 12.86681681172005,
+            "min_rho_after": -75.68786214890777,
+            "exact_rho_nonnegative": false,
+            "exact_blocks_psd": false,
+            "exact_equalities": true,
+            "certified_in_closed_cone": false
+          },
+          "farkas_eta_scan": {
+            "1e-07": 1.9822818441368132e-05,
+            "1e-08": 1.973646057455529e-06,
+            "1e-10": 9.249147104456457e-09,
+            "0": 4.327307412960307e-17
+          },
+          "seconds": 4.1
+        },
+        "typeII": {
+          "b_norm": 1975.6096286320303,
+          "phase1_status": "Solved",
+          "phase1_distance": 1.8759979672748836e-05,
+          "phase1_relative": 9.495792792698015e-09,
+          "margin_status": "Solved",
+          "margin_tau": -1.4256636516675304e-05,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": 1.6094003189512374e-07,
+          "closed_cone_exact": {
+            "basis_size": 45,
+            "basis_kinds": {
+              "rho": 23,
+              "u": 8,
+              "v": 7,
+              "w": 7
+            },
+            "residual_before_max_abs": 6.448227588140619e-05,
+            "max_abs_correction": 2242.704435939027,
+            "max_rel_correction": 19.025980363418732,
+            "min_rho_after": -0.016560518324357197,
+            "exact_rho_nonnegative": false,
+            "exact_blocks_psd": false,
+            "exact_equalities": true,
+            "certified_in_closed_cone": false
+          },
+          "seconds": 1.6
+        },
+        "het_heavy_sum": {
+          "b_norm": 113.50235682125923,
+          "phase1_status": "Solved",
+          "phase1_distance": -2.918429432462192e-08,
+          "phase1_relative": -2.571250072858015e-10,
+          "margin_status": "Solved",
+          "margin_tau": 4.684928479271899e-08,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": 4.903176766945377e-09,
+          "seconds": 1.0
+        },
+        "g0_50": {
+          "b_norm": 2333.7543035287185,
+          "phase1_status": "Solved",
+          "phase1_distance": 35.89708071898497,
+          "phase1_relative": 0.01538168806575196,
+          "margin_status": "Solved",
+          "margin_tau": -0.06896597357067195,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": -0.01952038658321109,
+          "farkas_exact": {
+            "b_dot_y": -45.55578619511313,
+            "b_dot_y_negative": true,
+            "min_scalar": 4.517091253383374e-10,
+            "scalar_all_nonnegative": true,
+            "n_scalar": 1867,
+            "blocks_all_psd": true,
+            "n_blocks": 783,
+            "min_block_rel_det": 2.523854608029946e-07,
+            "certified_outside": true
+          },
+          "seconds": 1.8
+        }
+      }
+    },
+    "R8_gate4fine": {
+      "n_scalar": 4523,
+      "n_blocks": 2111,
+      "n_equations": 57,
+      "E_singular_min_max": [
+        0.02343823487947021,
+        45.38989012857247
+      ],
+      "v_dil_norm_over_b_norm": 0.08619427459839489,
+      "het_heavy_sum_minus_gate4_over_b": 0.9991023149368816,
+      "variants": {
+        "het_gate4": {
+          "b_norm": 2688.2972950086873,
+          "phase1_status": "Solved",
+          "phase1_distance": 3.6331086131092765e-05,
+          "phase1_relative": 1.35145343480232e-08,
+          "margin_status": "Solved",
+          "margin_tau": -0.0007237392672105948,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": 6.709132622214134e-07,
+          "closed_cone_exact": {
+            "basis_size": 57,
+            "basis_kinds": {
+              "rho": 27,
+              "u": 10,
+              "v": 11,
+              "w": 9
+            },
+            "residual_before_max_abs": 2.530165423602562e-05,
+            "max_abs_correction": 18113.14146751976,
+            "max_rel_correction": 348.26118198388116,
+            "min_rho_after": -12614.30554406204,
+            "exact_rho_nonnegative": false,
+            "exact_blocks_psd": false,
+            "exact_equalities": true,
+            "certified_in_closed_cone": false
+          },
+          "farkas_eta_scan": {
+            "1e-07": 0.0001278281035117291,
+            "1e-08": 1.2156239942245038e-05,
+            "1e-10": 6.457485189257338e-08,
+            "0": 2.2309227870002252e-11
+          },
+          "seconds": 26.6
+        },
+        "het_with_dilaton": {
+          "b_norm": 2698.616513842412,
+          "phase1_status": "Solved",
+          "phase1_distance": 1.9988906330679668e-05,
+          "phase1_relative": 7.407094052877694e-09,
+          "margin_status": "Solved",
+          "margin_tau": -0.0007109680724196697,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": 8.268897139281778e-07,
+          "closed_cone_exact": {
+            "basis_size": 57,
+            "basis_kinds": {
+              "rho": 28,
+              "u": 10,
+              "v": 10,
+              "w": 9
+            },
+            "residual_before_max_abs": 1.3926622367277096e-05,
+            "max_abs_correction": 21749.24200885861,
+            "max_rel_correction": 526.2397052525337,
+            "min_rho_after": -570.6829838306857,
+            "exact_rho_nonnegative": false,
+            "exact_blocks_psd": false,
+            "exact_equalities": true,
+            "certified_in_closed_cone": false
+          },
+          "farkas_eta_scan": {
+            "1e-07": 0.0001273225651391226,
+            "1e-08": 1.056514667293739e-05,
+            "1e-10": 6.430286795112809e-08,
+            "0": 8.284866878909697e-11
+          },
+          "seconds": 24.7
+        },
+        "typeII": {
+          "b_norm": 2687.9370296559323,
+          "phase1_status": "Solved",
+          "phase1_distance": 7.827369166132643e-05,
+          "phase1_relative": 2.912035914447959e-08,
+          "margin_status": "Solved",
+          "margin_tau": -0.0006846699429126321,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": 8.074309376464826e-07,
+          "closed_cone_exact": {
+            "basis_size": 57,
+            "basis_kinds": {
+              "rho": 25,
+              "u": 10,
+              "v": 13,
+              "w": 9
+            },
+            "residual_before_max_abs": 4.3309905339349104e-05,
+            "max_abs_correction": 3271.716264586444,
+            "max_rel_correction": 28.16567222131178,
+            "min_rho_after": -1563.8844342905431,
+            "exact_rho_nonnegative": false,
+            "exact_blocks_psd": false,
+            "exact_equalities": true,
+            "certified_in_closed_cone": false
+          },
+          "seconds": 9.6
+        },
+        "het_heavy_sum": {
+          "b_norm": 242.35450238781735,
+          "phase1_status": "Solved",
+          "phase1_distance": -5.537444229808325e-08,
+          "phase1_relative": -2.2848530459513676e-10,
+          "margin_status": "Solved",
+          "margin_tau": -2.8648290546129124e-08,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": 5.347769378369338e-09,
+          "seconds": 5.7
+        },
+        "g0_50": {
+          "b_norm": 2838.442117292906,
+          "phase1_status": "Solved",
+          "phase1_distance": 51.288441958601496,
+          "phase1_relative": 0.01806922242526354,
+          "margin_status": "Solved",
+          "margin_tau": -0.03701084523624588,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": -0.03050551134440023,
+          "farkas_exact": {
+            "b_dot_y": -86.58812820950216,
+            "b_dot_y_negative": true,
+            "min_scalar": 9.641082266278657e-10,
+            "scalar_all_nonnegative": true,
+            "n_scalar": 4523,
+            "blocks_all_psd": true,
+            "n_blocks": 2111,
+            "min_block_rel_det": 1.3617167425593986e-07,
+            "certified_outside": true
+          },
+          "seconds": 7.6
+        }
+      }
+    },
+    "R8_default": {
+      "n_scalar": 5543,
+      "n_blocks": 2591,
+      "n_equations": 57,
+      "E_singular_min_max": [
+        0.025095515262439385,
+        52.91710560917956
+      ],
+      "v_dil_norm_over_b_norm": 0.07343375719631669,
+      "het_heavy_sum_minus_gate4_over_b": 0.998128948678868,
+      "variants": {
+        "het_gate4": {
+          "b_norm": 2716.8491761781593,
+          "phase1_status": "Solved",
+          "phase1_distance": 3.198747153473324e-05,
+          "phase1_relative": 1.1773738422878002e-08,
+          "margin_status": "Solved",
+          "margin_tau": -0.0005408237391946075,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": 6.2665118184406e-07,
+          "closed_cone_exact": {
+            "basis_size": 57,
+            "basis_kinds": {
+              "rho": 27,
+              "u": 10,
+              "v": 11,
+              "w": 9
+            },
+            "residual_before_max_abs": 2.176376983724251e-05,
+            "max_abs_correction": 11039.180350092414,
+            "max_rel_correction": 151.06943188530872,
+            "min_rho_after": -8639.54890887019,
+            "exact_rho_nonnegative": false,
+            "exact_blocks_psd": false,
+            "exact_equalities": true,
+            "certified_in_closed_cone": false
+          },
+          "farkas_eta_scan": {
+            "1e-07": 9.175927552383981e-05,
+            "1e-08": 9.170663178742575e-06,
+            "1e-10": 4.6608380907357805e-08,
+            "0": 2.9092795562218627e-11
+          },
+          "seconds": 26.5
+        },
+        "het_with_dilaton": {
+          "b_norm": 2724.5391004270527,
+          "phase1_status": "Solved",
+          "phase1_distance": 1.3280638579249907e-05,
+          "phase1_relative": 4.874453289060252e-09,
+          "margin_status": "Solved",
+          "margin_tau": -0.0005502636259836492,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": 6.277258738288235e-07,
+          "closed_cone_exact": {
+            "basis_size": 57,
+            "basis_kinds": {
+              "rho": 25,
+              "u": 9,
+              "v": 14,
+              "w": 9
+            },
+            "residual_before_max_abs": 9.157307206319844e-06,
+            "max_abs_correction": 1254.7758486141006,
+            "max_rel_correction": 46.515013515376616,
+            "min_rho_after": -218.00274491164512,
+            "exact_rho_nonnegative": false,
+            "exact_blocks_psd": false,
+            "exact_equalities": true,
+            "certified_in_closed_cone": false
+          },
+          "farkas_eta_scan": {
+            "1e-07": 9.151616303565489e-05,
+            "1e-08": 7.100407576479683e-06,
+            "1e-10": 4.6490609535059305e-08,
+            "0": 1.2869318688512633e-11
+          },
+          "seconds": 27.9
+        },
+        "typeII": {
+          "b_norm": 2716.537480004477,
+          "phase1_status": "Solved",
+          "phase1_distance": 8.412958845074825e-05,
+          "phase1_relative": 3.09694193693251e-08,
+          "margin_status": "Solved",
+          "margin_tau": -0.0005476124311923736,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": 6.128825590172825e-07,
+          "closed_cone_exact": {
+            "basis_size": 57,
+            "basis_kinds": {
+              "rho": 25,
+              "u": 10,
+              "v": 13,
+              "w": 9
+            },
+            "residual_before_max_abs": 4.446176028973899e-05,
+            "max_abs_correction": 9848.612006253019,
+            "max_rel_correction": 57.880578068000936,
+            "min_rho_after": -6707.377196834733,
+            "exact_rho_nonnegative": false,
+            "exact_blocks_psd": false,
+            "exact_equalities": true,
+            "certified_in_closed_cone": false
+          },
+          "seconds": 12.7
+        },
+        "het_heavy_sum": {
+          "b_norm": 210.9844145995063,
+          "phase1_status": "Solved",
+          "phase1_distance": -6.022221644605828e-08,
+          "phase1_relative": -2.854344315449697e-10,
+          "margin_status": "Solved",
+          "margin_tau": -3.060792942509403e-08,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": 6.189034910866059e-09,
+          "seconds": 6.8
+        },
+        "g0_50": {
+          "b_norm": 2847.251627349158,
+          "phase1_status": "Solved",
+          "phase1_distance": 56.8545755961673,
+          "phase1_relative": 0.01996823008196853,
+          "margin_status": "Solved",
+          "margin_tau": -0.037818776181337097,
+          "farkas_status": "AlmostSolved",
+          "farkas_bhat_dot_y": -0.0367252254016143,
+          "farkas_exact": {
+            "b_dot_y": -104.56595778951095,
+            "b_dot_y_negative": true,
+            "min_scalar": 9.811358471411773e-10,
+            "scalar_all_nonnegative": true,
+            "n_scalar": 5543,
+            "blocks_all_psd": true,
+            "n_blocks": 2591,
+            "min_block_rel_det": 1.0150757714382364e-07,
+            "certified_outside": true
+          },
+          "seconds": 10.0
+        }
+      }
+    }
+  },
+  "verdict": {
+    "call": "UNDECIDED: boundary-degenerate (no exact certificate either way)",
+    "positive_control_certified_outside_all_grids": true,
+    "max_phase1_relative_distance_tree": 3.09694193693251e-08,
+    "max_margin_tau_tree": -1.4256636516675304e-05,
+    "gate4_reading": "Gate 4's R6 'Solved' (residual 5.96e-7) and R8 'AlmostSolved' (min weight -1.45e-6) are solver-floor numbers; near-feasibility is reproduced, inside/outside is not decided"
+  }
+}
