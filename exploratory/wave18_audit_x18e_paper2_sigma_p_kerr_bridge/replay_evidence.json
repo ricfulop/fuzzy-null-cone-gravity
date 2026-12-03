@@ -1,0 +1,93 @@
+{
+  "audited_commit": "785bef6b5a4b20c64f9773b7b5ee844b41353261",
+  "clean_archive_paths": 47,
+  "lean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "axioms_subset_ok": true,
+    "compile_exit": 0,
+    "errors": 0,
+    "file": "lean/Track18E.lean",
+    "lean_binary": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+    "mutations": [
+      {
+        "exit": 1,
+        "name": "graviton gap 6k -> 7k (false at k = 2, j = 2)",
+        "rejected": true
+      },
+      {
+        "exit": 1,
+        "name": "scalar gap 7k -> 8k (false at k = 2, j = 2)",
+        "rejected": true
+      },
+      {
+        "exit": 1,
+        "name": "support lemma without the kernel half-width (nu <= B instead of nu + h <= B)",
+        "rejected": true
+      },
+      {
+        "exit": 1,
+        "name": "gain screen with b >= 1 instead of b > 1",
+        "rejected": true
+      },
+      {
+        "exit": 1,
+        "name": "Ohmic window with b > 0 instead of b > 1",
+        "rejected": true
+      },
+      {
+        "exit": 1,
+        "name": "lossless wall with Re Z = 1 instead of 0",
+        "rejected": true
+      }
+    ],
+    "n_mutations_rejected": 6,
+    "n_print_axioms": 10,
+    "n_theorems": 10,
+    "native_decide_in_source": false,
+    "sorry_in_source": false,
+    "theorems": [
+      "cost_gap_graviton",
+      "cost_gap_scalar",
+      "pair_threshold",
+      "boxSum_zero_below_support",
+      "lorentz_tail",
+      "passive_iff",
+      "lossless_wall",
+      "classical_null",
+      "gain_screen_fails",
+      "ohmic_window_excludes_zero"
+    ],
+    "warnings": 0
+  },
+  "original_handoff_mutations": {
+    "B=6 support edge": {
+      "exit": 1,
+      "rejected": true
+    },
+    "GW150914 2,2 sup_abs_L": {
+      "exit": 1,
+      "rejected": true
+    },
+    "geometric Q_c": {
+      "exit": 1,
+      "rejected": true
+    },
+    "top-level operational template instruction": {
+      "exit": 0,
+      "rejected": false
+    }
+  },
+  "pytest": {
+    "failed": 0,
+    "passed": 38,
+    "skipped": 0,
+    "warnings": 0
+  },
+  "regenerated_sigma_crosscheck_max_relative": 4.713540861491058e-14,
+  "reproduce_completed": true,
+  "reproduce_elapsed_compute_seconds": 153.2
+}
