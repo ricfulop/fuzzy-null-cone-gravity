@@ -1,7 +1,8 @@
-"""Bosonic gradient-flow basin classifier (decision D14).
+"""Bosonic gradient-flow basin classifier (decisions D14, D28).
 
-Each saved configuration is minimized with L-BFGS on the bosonic potential V_B (the
-classical action S_B). The minimum is labelled by the spectrum of
+Each saved configuration follows the gradient flow of the bosonic potential V_B (the classical
+action S_B; scipy LSODA) into its basin, then a guarded L-BFGS polish (rejected if it moves the
+configuration by more than 0.05 x (3 Omega/8)). The end point is labelled by the spectrum of
 sum_i X_i^2 / (3 Omega/8)^2: (3) = {2,2,2}, (1,2) = {0,3/4,3/4}, (1,1,1) = {0,0,0}.
 Configurations from sampler B (B's su(3) basis) are converted through 3x3 matrices.
 Occupations are phase-reweighted: P(R) = <1_R cos theta> / <cos theta>.
