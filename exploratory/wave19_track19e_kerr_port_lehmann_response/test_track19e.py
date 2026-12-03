@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 
@@ -263,6 +264,18 @@ def test_strict_json_and_hygiene():
     assert len({row[0] for row in data}) == len(data)
     assert len({row[1] for row in data}) == len(data)
     assert (ROOT / "report.md").read_text().count("## Honest Open Limits") == 1
+
+
+def test_text_files_have_no_control_bytes():
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or path.suffix in (".pdf", ".png", ".pyc"):
+            continue
+        raw = path.read_bytes()
+        if path.suffix == ".gz":
+            raw = gzip.decompress(raw)
+        bad = re.search(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]", raw)
+        if bad:
+            pytest.fail(f"{path.relative_to(ROOT)}: byte 0x{bad[0].hex()} at offset {bad.start()}")
 
 
 def test_figure_fonts_and_resolution():
