@@ -1,0 +1,13 @@
+id	decision	rationale	evidence
+D01	Rebuild P39 from the verbatim 2102.10115 excerpt; do not reuse 15D code	15D commit 62e2e99 is a Tate pushforward engine, not a toric fan builder; independence is stronger from the primary source	x16b_geometry.py; source_excerpt_2102_10115.tex
+D02	Derive J_* as the unique solution of J.C = 1 on the extremal rays instead of taking 16B's value	an audit must not assume the certificate it checks	x16b_control.derive_j_star; Lean jStar_tight
+D03	Prove tau_K >= 84 c^2 with an explicit copositive certificate rather than citing Kleiman	the certificate makes the bound a closed pure-Init theorem; Kleiman is still consistent (484 pairs checked)	Lean certificate, tau_lower_bound, tau_equality_ray
+D04	Grade the obstruction CONFIRMED_CERTIFIED with scope, not CONVENTION_DEPENDENT	every consistent gauge normalisation keeps or strengthens it; only a mixed-unit criterion or c < 0.556 removes it	x16b_control.conventions; report Task 2b/2c
+D05	Treat the curve-area threshold c = 1 as a convention, not a theorem	1808.01282 eq. (1.1) states c as a free constant with e^(-2 pi c) suppression; c_max(26) = 0.556 still gives 3 percent	x16b_control.exact_section window
+D06	Use v_b = (2 pi)^2 J_E (alpha' units) for the GKSW ratio, flag 16B's 2 pi as MINOR	GKSW eq. (2.16) fixes l_M^9 = (2 pi)^3, i.e. l_p = 1, not l_M = 1; conclusion unchanged	x16b_control.gks_ratio; 1312.1376 p. 7, p. 16
+D07	Fold 16A data in as comparison only, not ground truth	same author family as X16B; brief instruction	x16b_comparison.json, 26 of 26 compared rows agree
+D08	Require a quantisation-conditional label on N_D3 = 22	QSM checked only necessary conditions (1903.00009 p. 2); 16A reports G4 + c2/2 not in L_Z	report Task 3
+D09	Upgrade the proton-decay finding beyond gauge-allowed	1503.02068 eq. (pdecay): LQD and LLE share the Yukawa loci and cannot be tuned away; no extra U(1) or discrete symmetry in F11	x16b_proton.F11_YUKAWA_LOCI; Lean rpv_allowed, z6_vacuous
+D10	Recommend HOLD for QSM-on-P39, not KILL	the obstruction closes only the unit-stretch tree-matching sub-regime; criterion and thresholds remain open	report verdict (b)
+D11	Wave 17 brief: per-base stretched minimum tau_* scan over QSM bases and P39 flops	tau_* is cheap and decides whether any QSM base admits c = 1 at alpha^-1 <= 26	report verdict (d)
+D12	Run 16B's own suite from a shared clone outside the worktree; restore files from git blobs	no merge or copy of audited code into this folder; mutations restored byte-for-byte	x16b_hygiene_audit.py; hygiene_audit_16b.json
