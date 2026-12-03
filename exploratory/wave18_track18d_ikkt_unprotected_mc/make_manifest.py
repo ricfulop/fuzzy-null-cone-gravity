@@ -2,7 +2,9 @@
 
 The settings come from the pilots (pilots/, logs/pilot*_log.txt) and are frozen here before any
 production data. Extension passes (D27) append runs with new seeds; existing entries never change.
-Usage: python make_manifest.py [PASS]   (PASS = 1 writes the first pass; k > 1 appends pass k)
+Usage: python make_manifest.py [PASS] [SAMPLER:OMEGA ...]   (PASS = 1 writes the first pass; k > 1 appends
+pass k extending those groups)
+       python make_manifest.py k diag SAMPLER:OMEGA:START:NMEAS ...   (appends sector-start diagnostics)
 """
 from __future__ import annotations
 
@@ -84,11 +86,20 @@ def main(argv):
     else:
         with open(PATH) as fh:
             man = json.load(fh)
-        which = [(a.split(':')[0], float(a.split(':')[1])) for a in argv[2:]]
-        if not which:
-            raise SystemExit('extension pass needs SAMPLER:OMEGA arguments')
-        man['passes'].append({'pass': k, 'extends': [f'{s}:{o:g}' for s, o in which]})
-        man['runs'] += extension_pass(k, man['runs'], which)
+        if len(argv) > 2 and argv[2] == 'diag':
+            # SAMPLER:OMEGA:START:NMEAS sector-start diagnostics (no thermalization discarded)
+            seed = max(r['seed'] for r in man['runs']) + 1
+            specs = [a.split(':') for a in argv[3:]]
+            man['passes'].append({'pass': k, 'diagnostics': argv[3:]})
+            for s_, o_, st_, n_ in specs:
+                man['runs'].append(run_entry(s_, 3, float(o_), st_, 'sector_start', seed, f'd{k}', 20, ntherm=0, nmeas=int(n_)))
+                seed += 1
+        else:
+            which = [(a.split(':')[0], float(a.split(':')[1])) for a in argv[2:]]
+            if not which:
+                raise SystemExit('extension pass needs SAMPLER:OMEGA arguments')
+            man['passes'].append({'pass': k, 'extends': [f'{s}:{o:g}' for s, o in which]})
+            man['runs'] += extension_pass(k, man['runs'], which)
     os.makedirs(os.path.dirname(PATH), exist_ok=True)
     with open(PATH, 'w') as fh:
         json.dump(man, fh, indent=1, allow_nan=False)

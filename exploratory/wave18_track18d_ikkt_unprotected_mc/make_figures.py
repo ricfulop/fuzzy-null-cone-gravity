@@ -195,10 +195,12 @@ def fig_error_scaling(R):
 def fig_sectors(R):
     fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.6))
     ax = axs[0]
-    styles = {('A', 'fs12'): '-', ('A', 'triv'): '--', ('B', 'fs12'): '-', ('B', 'triv'): '--'}
+    styles = {'fs12': '-', 'triv': '--'}
     for d in R['sector_start_chains']:
-        ax.plot(d['series_index'], d['series_TrX3sq_sym'], ls=styles[(d['sampler'], d['start'])], color=COL[d['sampler']],
-                lw=0.7, label=f"{d['sampler']} from {'(1,2)' if d['start'] == 'fs12' else 'trivial'}")
+        long_run = d['n_meas'] > 5000
+        ax.plot(d['series_index'], d['series_TrX3sq_sym'], ls=':' if long_run else styles[d['start']], color=COL[d['sampler']],
+                lw=0.6 if long_run else 0.8, alpha=0.8,
+                label=f"{d['sampler']} from {'(1,2)' if d['start'] == 'fs12' else 'trivial'}, {d['n_meas']} steps")
     ax.axhline(18.0, color=COL['loc'], lw=0.8, ls=':', label='classical (3) value 18')
     ax.set_xlabel('measurement index (no thermalization discarded)')
     ax.set_ylabel('Tr X3^2 (symmetrized), Omega = 8')

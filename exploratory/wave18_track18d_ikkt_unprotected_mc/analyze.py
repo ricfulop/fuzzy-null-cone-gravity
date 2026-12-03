@@ -181,6 +181,13 @@ def sector_start(man):
         stay = labels[first3:] if first3 is not None else []
         q = sm.series(rec, meta['Omega'])
         step = max(1, len(q['a3']) // 600)
+        # post-hoc, exploratory (not pre-registered): estimate over the last 90% of the chain,
+        # labelled by the basin it occupies there, to compare with X17D's per-sector value
+        cut = len(rec['phase']) // 10
+        tail = {k: (v[cut:] if (hasattr(v, 'shape') and v.shape[:1] == rec['phase'].shape[:1]) else v) for k, v in rec.items()}
+        et = sm.estimate([tail], meta['Omega'], names=['TrX3sq_sym', 'TrX10sq_sym', 'Trphi2_sym'])
+        tail_labels = labels[(cut + meta['save_every'] - 1) // meta['save_every']:]
+        dom = max(set(tail_labels), key=tail_labels.count) if tail_labels else None
         diag.append({'file': r['file'], 'sampler': r['sampler'], 'Omega': r['Omega'], 'start': r['start'],
                      'ntherm': meta['ntherm'], 'save_every': meta['save_every'], 'n_meas': int(len(q['a3'])),
                      'first_conf_in_(3)': first3,
@@ -190,6 +197,11 @@ def sector_start(man):
                      'labels': labels,
                      'series_index': list(range(0, len(q['a3']), step)),
                      'series_TrX3sq_sym': q['a3'][::step].tolist(), 'series_TrX10sq_sym': q['a10'][::step].tolist(),
+                     'tail_dominant_label': dom,
+                     'tail_dominant_frac': (tail_labels.count(dom) / len(tail_labels)) if tail_labels else 0.0,
+                     'tail_estimate': {k: {'value': et[k]['value'], 'error': et[k]['error']}
+                                       for k in ('TrX3sq_sym', 'TrX10sq_sym', 'Trphi2_sym')},
+                     'tail_tau_max': et['_tau_max'],
                      'cpu_s': meta['cpu_s']})
     return diag
 

@@ -4,6 +4,13 @@
   {
    "pass": 1,
    "extends": []
+  },
+  {
+   "pass": 2,
+   "diagnostics": [
+    "A:8:triv:20000",
+    "B:8:triv:20000"
+   ]
   }
  ],
  "runs": [
@@ -426,6 +433,36 @@
    "ntherm": 2000,
    "nmeas": 7500,
    "meas_every": 4
+  },
+  {
+   "id": "d2_a_N3_om8_triv_s1029",
+   "file": "runs/d2_a_N3_om8_triv_s1029.npz",
+   "sampler": "A",
+   "N": 3,
+   "Omega": 8.0,
+   "start": "triv",
+   "role": "sector_start",
+   "seed": 1029,
+   "save_every": 20,
+   "eps": 0.1,
+   "traj_len": 1.1,
+   "ntherm": 0,
+   "nmeas": 20000
+  },
+  {
+   "id": "d2_b_N3_om8_triv_s1030",
+   "file": "runs/d2_b_N3_om8_triv_s1030.npz",
+   "sampler": "B",
+   "N": 3,
+   "Omega": 8.0,
+   "start": "triv",
+   "role": "sector_start",
+   "seed": 1030,
+   "save_every": 20,
+   "delta": 0.08,
+   "ntherm": 0,
+   "nmeas": 20000,
+   "meas_every": 1
   }
  ]
 }
