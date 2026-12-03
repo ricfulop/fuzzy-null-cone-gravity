@@ -1,0 +1,327 @@
+{
+  "calibration": {
+    "dimension": 2497,
+    "independent_sigma_norm_B6": 0.1604771169401506,
+    "sigma_norm_B6": 0.1604771169401506
+  },
+  "derived_echo_injection_eligible": false,
+  "edge_cutoff_cost": [
+    {
+      "B_ext": 26,
+      "edge": 6.3768103818286,
+      "probe_residue": 0.0005171534411095481
+    },
+    {
+      "B_ext": 40,
+      "edge": 6.083434327006679,
+      "probe_residue": 0.0005241804855549344
+    },
+    {
+      "B_ext": 60,
+      "edge": 5.378382346303999,
+      "probe_residue": 0.0005267081951116471
+    },
+    {
+      "B_ext": 80,
+      "edge": 4.3596159219539965,
+      "probe_residue": 0.0005253022321226252
+    },
+    {
+      "B_ext": 104,
+      "edge": 2.7397263496277926,
+      "probe_residue": 0.0005212516261712568
+    },
+    {
+      "B_ext": 112,
+      "edge": 2.1409256685907923,
+      "probe_residue": 0.0005198948604427476
+    }
+  ],
+  "independent_kubo_absolute_difference": 4.450673028270728e-16,
+  "median_event_scales": {
+    "GW150914/median": {
+      "Omega_H": 0.20013813973340372,
+      "T_H": 0.0334137407636467,
+      "a": 0.69,
+      "g_over_cg": 9.367002037627282e-40,
+      "maps": {
+        "(R_A/l_P)/kappa_H": 5.098522539629596e+40,
+        "1/kappa_H": 4.763158492719614,
+        "R_A": 1.8567764362830022,
+        "r_plus": 1.723809367167903
+      },
+      "mass_source": 63.1,
+      "s": 3.599552351696922e+80,
+      "wall_log_r_minus_rplus_M": -185.21065086117662,
+      "wall_rstar_M": -440.89748106708834
+    },
+    "GW190519_153544/median": {
+      "Omega_H": 0.24486908719064987,
+      "T_H": 0.0302456669424132,
+      "a": 0.79,
+      "g_over_cg": 6.0495302354999254e-40,
+      "maps": {
+        "(R_A/l_P)/kappa_H": 8.721380610235804e+40,
+        "1/kappa_H": 5.262074180573414,
+        "R_A": 1.796166385521549,
+        "r_plus": 1.613106842238773
+      },
+      "mass_source": 101.0,
+      "s": 8.629913056611256e+80,
+      "wall_log_r_minus_rplus_M": -186.18469008353543,
+      "wall_rstar_M": -489.76070087048157
+    },
+    "GW250114_082203/median": {
+      "Omega_H": 0.19567208329753177,
+      "T_H": 0.03369508067446094,
+      "a": 0.6787392437573332,
+      "g_over_cg": 9.373093515503468e-40,
+      "maps": {
+        "(R_A/l_P)/kappa_H": 5.052666185117738e+40,
+        "1/kappa_H": 4.723388100166391,
+        "R_A": 1.8624603922319651,
+        "r_plus": 1.7343793563164227
+      },
+      "mass_source": 62.866545159035525,
+      "s": 3.5948752472716784e+80,
+      "wall_log_r_minus_rplus_M": -185.20096602187402,
+      "wall_rstar_M": -437.17897609816634
+    }
+  },
+  "on_source_search": false,
+  "posterior": {
+    "final_mass": [
+      67.31812035211607,
+      68.31215205895941,
+      69.14066761657236
+    ],
+    "final_mass_source": [
+      61.80426024153883,
+      62.866545159035525,
+      63.915678670529296
+    ],
+    "final_spin": [
+      0.6663975724242576,
+      0.6787392437573332,
+      0.6896642708483579
+    ],
+    "network_snr_gstlal": 76.6,
+    "network_snr_mbta": 78.6,
+    "point_and_marginal_quantiles_file": "posterior_summary.json",
+    "point_and_marginal_quantiles_sha256": "5c8b215802d3958878dc03a38389f52b233623f638114e9b4bc4ee28790ac4db",
+    "posterior": "C00:IMRPhenomXPHM-SpinTaylor in GWTC-5.0 v2",
+    "propagation": "Median plus Cartesian spin and source-mass interval corners. Detector-frame mass reserved for frequency/delay and any later strain. If REOPEN, use the joint released samples.",
+    "quantiles": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "status_of_rectangle": "Separate marginal 90% intervals. Four endpoint combinations are a stress rectangle, with no claim of 90% joint coverage."
+  },
+  "prereg_sha": "2baf373254d51c4958e98fa063d7e77756984d1b",
+  "recommendation": "HOLD",
+  "response": {
+    "all_exact_finite_g_absorption_upper_max": 4.729281709554569e-73,
+    "median_exterior_witnesses": {
+      "GW150914/median/2,1": {
+        "gain": 1.0000025357125937,
+        "guard": 5e-10
+      },
+      "GW150914/median/2,2": {
+        "gain": 1.0011429984612001,
+        "guard": 5.735367736292574e-10
+      },
+      "GW150914/median/3,3": {
+        "gain": 1.0000175931569733,
+        "guard": 5e-10
+      },
+      "GW190519_153544/median/2,1": {
+        "gain": 1.0000063265994563,
+        "guard": 5e-10
+      },
+      "GW190519_153544/median/2,2": {
+        "gain": 1.004991141625736,
+        "guard": 1.2189471654266981e-09
+      },
+      "GW190519_153544/median/3,3": {
+        "gain": 1.0001250948559888,
+        "guard": 5e-10
+      },
+      "GW250114_082203/median/2,1": {
+        "gain": 1.0000022656900656,
+        "guard": 5e-10
+      },
+      "GW250114_082203/median/2,2": {
+        "gain": 1.0009675199535963,
+        "guard": 5e-10
+      },
+      "GW250114_082203/median/3,3": {
+        "gain": 1.000014101985732,
+        "guard": 5e-10
+      }
+    },
+    "min_exact_finite_g_witness_gain_lower": 1.0000019977119659,
+    "physical_scaling_bounded_failed_count": 6048,
+    "physical_scaling_failed_count": 6048,
+    "physical_scaling_row_count": 6048,
+    "primary_rows": [
+      {
+        "B": 12,
+        "B_ext": 26,
+        "N": 32,
+        "Qstar": 3.33808523928817e-80,
+        "all_line_absorption_upper": 5.600466474358033e-74,
+        "atom_id": "GW250114_082203/median/2/r_plus/32/12/0",
+        "atoms_strictly_inside_count": 35,
+        "atoms_total_count": 355,
+        "band_minus_nu_min": 0.6787392437573332,
+        "beta_cost": 17.111552096713197,
+        "c_g": 1.0,
+        "coalescing_dissipation_upper_per_g2": 0.0,
+        "coupling_regime": "lead_g2",
+        "cubic_row_norm_upper": 38.62085898678733,
+        "dimension": 515,
+        "dissipative_peak": 3.2583266924368045e-100,
+        "dissipative_peak_per_g2": 3.7087599646068444e-22,
+        "draw": "median",
+        "ell": 2,
+        "event": "GW250114_082203",
+        "exact_finite_g_witness_gain_lower": 1.0009675194535963,
+        "g": 9.373093515503468e-40,
+        "gain_status": "FAIL_EXACT_FINITE_G_BOUND",
+        "m": 2,
+        "map_slot": "r_plus",
+        "measurement_id": "GW250114_082203/median/2/r_plus/32/12/0/2/0.1/1.0",
+        "nearest_resolved_atom_cost": 0.5,
+        "passivity": "POSITIVE_REAL_PAIRED_MEASURE",
+        "reactive_abs_peak_per_g2_sampled": 0.03549474244074354,
+        "reactive_abs_peak_sampled": 3.118386410539898e-80,
+        "window_half_width_cost": 0.1,
+        "witness_ImZ": 3.876357493379142e-81,
+        "witness_ReZ": 0.0,
+        "witness_guarded_loop_gain": 1.0009675194535963,
+        "witness_k_times_lambda": -0.08484240546966668,
+        "witness_loop_gain": 1.0009675199535963
+      },
+      {
+        "B": 12,
+        "B_ext": 26,
+        "N": 32,
+        "Qstar": 3.33808523928817e-80,
+        "all_line_absorption_upper": 5.215323493257417e-74,
+        "atom_id": "GW250114_082203/median/2/R_A/32/12/0",
+        "atoms_strictly_inside_count": 35,
+        "atoms_total_count": 355,
+        "band_minus_nu_min": 0.7288630100143335,
+        "beta_cost": 15.934794014871084,
+        "c_g": 1.0,
+        "coalescing_dissipation_upper_per_g2": 0.0,
+        "coupling_regime": "lead_g2",
+        "cubic_row_norm_upper": 38.62085898678733,
+        "dimension": 515,
+        "dissipative_peak": 1.1120038382602709e-98,
+        "dissipative_peak_per_g2": 1.2657279963368271e-20,
+        "draw": "median",
+        "ell": 2,
+        "event": "GW250114_082203",
+        "exact_finite_g_witness_gain_lower": 1.0009675194535963,
+        "g": 9.373093515503468e-40,
+        "gain_status": "FAIL_EXACT_FINITE_G_BOUND",
+        "m": 2,
+        "map_slot": "R_A",
+        "measurement_id": "GW250114_082203/median/2/R_A/32/12/0/2/0.1/1.0",
+        "nearest_resolved_atom_cost": 0.5,
+        "passivity": "POSITIVE_REAL_PAIRED_MEASURE",
+        "reactive_abs_peak_per_g2_sampled": 0.038149114362722426,
+        "reactive_abs_peak_sampled": 3.3515859426631755e-80,
+        "window_half_width_cost": 0.1,
+        "witness_ImZ": 4.162676151814623e-81,
+        "witness_ReZ": 0.0,
+        "witness_guarded_loop_gain": 1.0009675194535963,
+        "witness_k_times_lambda": -0.09110787625179172,
+        "witness_loop_gain": 1.0009675199535963
+      },
+      {
+        "B": 12,
+        "B_ext": 26,
+        "N": 32,
+        "Qstar": 3.33808523928817e-80,
+        "all_line_absorption_upper": 2.0564334822553793e-74,
+        "atom_id": "GW250114_082203/median/2/1/kappa_H/32/12/0",
+        "atoms_strictly_inside_count": 111,
+        "atoms_total_count": 355,
+        "band_minus_nu_min": 1.8484703795646567,
+        "beta_cost": 6.283185307179587,
+        "c_g": 1.0,
+        "coalescing_dissipation_upper_per_g2": 0.0,
+        "coupling_regime": "lead_g2",
+        "cubic_row_norm_upper": 38.62085898678733,
+        "dimension": 515,
+        "dissipative_peak": 3.999381960297923e-86,
+        "dissipative_peak_per_g2": 4.5522592108254224e-08,
+        "draw": "median",
+        "ell": 2,
+        "event": "GW250114_082203",
+        "exact_finite_g_witness_gain_lower": 1.0009675194535963,
+        "g": 9.373093515503468e-40,
+        "gain_status": "FAIL_EXACT_FINITE_G_BOUND",
+        "m": 2,
+        "map_slot": "1/kappa_H",
+        "measurement_id": "GW250114_082203/median/2/1/kappa_H/32/12/0/2/0.1/1.0",
+        "nearest_resolved_atom_cost": 0.5,
+        "passivity": "POSITIVE_REAL_PAIRED_MEASURE",
+        "reactive_abs_peak_per_g2_sampled": 0.1003392348729341,
+        "reactive_abs_peak_sampled": 8.815291644786315e-80,
+        "window_half_width_cost": 0.1,
+        "witness_ImZ": 1.0562793853906498e-80,
+        "witness_ReZ": 0.0,
+        "witness_guarded_loop_gain": 1.0009675194535963,
+        "witness_k_times_lambda": -0.23105879744558216,
+        "witness_loop_gain": 1.0009675199535963
+      },
+      {
+        "B": 12,
+        "B_ext": 26,
+        "N": 32,
+        "Qstar": 3.33808523928817e-80,
+        "all_line_absorption_upper": 1.92241740954087e-114,
+        "atom_id": "GW250114_082203/median/2/(R_A/l_P)/kappa_H/32/12/0",
+        "atoms_strictly_inside_count": 355,
+        "atoms_total_count": 355,
+        "band_minus_nu_min": 1.9773314372979603e+40,
+        "beta_cost": 5.87371530668037e-40,
+        "c_g": 1.0,
+        "coalescing_dissipation_upper_per_g2": 0.0,
+        "coupling_regime": "lead_g2",
+        "cubic_row_norm_upper": 38.62085898678733,
+        "dimension": 515,
+        "dissipative_peak": 2.177854174692643e-118,
+        "dissipative_peak_per_g2": 2.4789221997292437e-40,
+        "draw": "median",
+        "ell": 2,
+        "event": "GW250114_082203",
+        "exact_finite_g_witness_gain_lower": 1.0009675194535963,
+        "g": 9.373093515503468e-40,
+        "gain_status": "FAIL_EXACT_FINITE_G_BOUND",
+        "m": 2,
+        "map_slot": "(R_A/l_P)/kappa_H",
+        "measurement_id": "GW250114_082203/median/2/(R_A/l_P)/kappa_H/32/12/0/2/0.1/1.0",
+        "nearest_resolved_atom_cost": 0.5,
+        "passivity": "POSITIVE_REAL_PAIRED_MEASURE",
+        "reactive_abs_peak_per_g2_sampled": 1.1895556184231058e-40,
+        "reactive_abs_peak_sampled": 1.0450826854892066e-118,
+        "window_half_width_cost": 0.1,
+        "witness_ImZ": -4.807298668491272e-158,
+        "witness_ReZ": 0.0,
+        "witness_guarded_loop_gain": 1.0009675194535963,
+        "witness_k_times_lambda": -2.471664296622451e+39,
+        "witness_loop_gain": 1.0009675199535963
+      }
+    ],
+    "row_count": 8064,
+    "stress_failed_count": 2016,
+    "stress_row_count": 2016
+  },
+  "verdict": "OPEN",
+  "wave20_action": "Derive the quadratic Kerr flux boundary overlap and contact term using the constraint-reduced boundary action at the frozen surface, and match the first nonzero on-shell cubic matrix element to the same corotating modes."
+}
