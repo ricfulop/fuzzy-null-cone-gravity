@@ -1,0 +1,67 @@
+{
+  "commit": "25897e0b2ca6445727f8b26c80a321ac2c5ed3f4",
+  "baseline": {
+    "returncode": 0,
+    "summary": "11 passed in 40.44s",
+    "counts": {
+      "passed": 11
+    }
+  },
+  "mutations": [
+    {
+      "file": "p3_geometry_handoff.json",
+      "path": [
+        "obstruction",
+        "c2_pairing"
+      ],
+      "old": "1",
+      "new": "3",
+      "returncode": 1,
+      "summary": "1 failed, 10 passed in 43.56s",
+      "caught": true
+    },
+    {
+      "file": "p3_geometry_handoff.json",
+      "path": [
+        "ambient",
+        "coefficients",
+        "9",
+        "0",
+        "4"
+      ],
+      "old": -31,
+      "new": -30,
+      "returncode": 1,
+      "summary": "1 failed, 10 passed in 40.93s",
+      "caught": true
+    },
+    {
+      "file": "p3_geometry_handoff.json",
+      "path": [
+        "ambient",
+        "coefficients",
+        "10",
+        "0",
+        "4"
+      ],
+      "old": 46,
+      "new": 47,
+      "returncode": 1,
+      "summary": "1 failed, 10 passed in 40.71s",
+      "caught": true
+    },
+    {
+      "file": "p3_geometry_handoff.json",
+      "path": [
+        "flux",
+        "x_squared"
+      ],
+      "old": "207",
+      "new": "208",
+      "returncode": 1,
+      "summary": "1 failed, 10 passed in 43.19s",
+      "caught": true
+    }
+  ],
+  "checkout_clean_after": true
+}
