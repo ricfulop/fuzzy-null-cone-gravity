@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.11, pytest-9.0.1, pluggy-1.7.0 -- /Users/ricfulop/Library/Caches/uv/builds-v0/.tmph0nDkN/bin/python
+rootdir: /Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_c09e64ee-ecb0-c88b-a699-111cb151b2fd/exploratory/wave17_audit_x17b_p39_stopgo_tau_scan/.replay
+collecting ... collected 31 items
+
+test_track17b.py::test_banned_token_absent_in_contents_and_names PASSED  [  3%]
+test_track17b.py::test_banned_token_absent_in_commit_messages_touching_folder PASSED [  6%]
+test_track17b.py::test_json_files_are_strict PASSED                      [  9%]
+test_track17b.py::test_figure_fonts_are_arial_only PASSED                [ 12%]
+test_track17b.py::test_figure_png_is_300_dpi PASSED                      [ 16%]
+test_track17b.py::test_figure_script_uses_no_mathtext PASSED             [ 19%]
+test_track17b.py::test_decisions_tsv_has_no_duplicates PASSED            [ 22%]
+test_track17b.py::test_report_structure PASSED                           [ 25%]
+test_track17b.py::test_no_forbidden_paths_or_sources_imported PASSED     [ 29%]
+test_track17b.py::test_p39_polytope_has_exactly_one_frst_and_it_is_the_pinned_fan PASSED [ 32%]
+test_track17b.py::test_facet_enumerator_on_3x3_grid_gives_64 PASSED      [ 35%]
+test_track17b.py::test_p39_tau_star_is_84_exact PASSED                   [ 38%]
+test_track17b.py::test_p39_scan_row_reproduces_84_independently PASSED   [ 41%]
+test_track17b.py::test_family_sizes PASSED                               [ 45%]
+test_track17b.py::test_scan_visited_every_polytope_once PASSED           [ 48%]
+test_track17b.py::test_hits_recertified_from_stored_fans PASSED          [ 51%]
+test_track17b.py::test_headline_hits PASSED                              [ 54%]
+test_track17b.py::test_recovered_rows_are_certified_and_documented PASSED [ 58%]
+test_track17b.py::test_hits_are_exactly_the_scan_rows_below_24 PASSED    [ 61%]
+test_track17b.py::test_stopgo_lattice_headline_recomputed PASSED         [ 64%]
+test_track17b.py::test_p39_fourfold_matches_wave16 PASSED                [ 67%]
+test_track17b.py::test_stopgo_handoff_equals_fresh_recomputation PASSED  [ 70%]
+test_track17b.py::test_tau_handoff_equals_rebuild PASSED                 [ 74%]
+test_track17b.py::test_tau_handoff_headline_matches_raw_independently PASSED [ 77%]
+test_track17b.py::test_lean_status_and_mutations PASSED                  [ 80%]
+test_track17b.py::test_lean_file_compiles PASSED                         [ 83%]
+test_track17b.py::test_mutation_altered_handoff_field_is_detected PASSED [ 87%]
+test_track17b.py::test_mutation_altered_stopgo_field_is_detected PASSED  [ 90%]
+test_track17b.py::test_mutation_certificate_perturbation_fails_verification PASSED [ 93%]
+test_track17b.py::test_mutation_input_change_moves_tau PASSED            [ 96%]
+test_track17b.py::test_mutation_threshold_changes_hit_set PASSED         [100%]
+
+======================== 31 passed in 92.44s (0:01:32) =========================
