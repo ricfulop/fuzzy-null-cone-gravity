@@ -1,0 +1,994 @@
+{
+  "module": "wave14_gate1_lattice_v2",
+  "lean_file": "wave14_reverse_physics_lattice_v2.lean",
+  "lean_compile": {
+    "returncode": 0,
+    "seconds": 6.331,
+    "n_warnings": 0,
+    "n_errors": 0,
+    "axioms": {
+      "W14LatticeV2.ModelC.modelC_ansatz_iff_wcdm_map": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.ModelC.modelC_flatness_preserved": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.ModelC.constant_w_never_crosses": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.ModelC.modelC_no_phantom_crossing": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.ModelC.modelC_phantom_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.ModelC.modelC_ghost_free_never_phantom": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.ModelC.cpl_crossing_iff_endpoints": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.ModelC.recorded_cpl_fits_cross": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.ModelC.cpl_with_running_not_modelC": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.ModelC.desy5_early_phantom_unreachable_ghost_free": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.LIV.biref_vanishes_iff_xi_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.LIV.finite_bound_admits_nonzero_xi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.LIV.finitely_many_bounds_admit_nonzero_xi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.LIV.xi_zero_iff_every_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.LIV.xi_zero_iff_symmetric": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.LIV.a3_independent_of_photon_bounds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.LIV.recorded_liv_literals_consistent": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.LIV.recorded_bounds_admit_nonzero_xi": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.capVar_factorization": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.capVar_special_values": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.capVar_zero_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.capVar_pos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.fullSphereVar_zero_iff_monopole_empty": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.pullback_matches_full_sphere_wave10_does_not": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.nu_lower_identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.nu_sq_above_limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.nu_strictly_decreasing": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.nu_mixed_of_pi_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.pi_22_7_bound_usable": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.nu_400_below_rounded_floor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.so3_w3_nonzero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.ward_closure_independent_of_corner_data": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Island.box_iff_axis_support": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Island.half_convex": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Island.box_not_sufficient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Island.slice_certificate_excludes": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Island.p2s_c1_box_passes_slice_excludes": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Island.lifted_farkas_excludes": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Island.lifted_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.lattice_v2_ledger": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.rat_sq_nonneg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.convex_comb_nonneg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.convex_comb_nonpos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.LIV.exists_pos_below_all": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Island.inter_convex": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Island.triangle_convex": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W14LatticeV2.Corner.nu2_value": [],
+      "W14LatticeV2.Corner.LieTrunc.ward_closure": [],
+      "W14LatticeV2.Corner.LieTrunc.w3_zero_iff_qflux_zero": [],
+      "W14LatticeV2.Island.box_necessary": [],
+      "W14LatticeV2.Corner.LieTrunc.zero_add": [],
+      "W14LatticeV2.Corner.LieTrunc.P_zero": [],
+      "W14LatticeV2.Corner.LieTrunc.split": [],
+      "W14LatticeV2.Corner.LieTrunc.split_br": [],
+      "W14LatticeV2.Corner.LieTrunc.left_comm": [],
+      "W14LatticeV2.Corner.LieTrunc.swap6": [],
+      "W14LatticeV2.Corner.projO_idempotent": []
+    }
+  },
+  "lean_static": {
+    "n_theorems": 57,
+    "theorem_names": [
+      "rat_sq_nonneg",
+      "convex_comb_nonneg",
+      "convex_comb_nonpos",
+      "modelC_ansatz_iff_wcdm_map",
+      "modelC_flatness_preserved",
+      "constant_w_never_crosses",
+      "modelC_no_phantom_crossing",
+      "modelC_phantom_iff",
+      "modelC_ghost_free_never_phantom",
+      "cpl_crossing_iff_endpoints",
+      "recorded_cpl_fits_cross",
+      "cpl_with_running_not_modelC",
+      "desy5_early_phantom_unreachable_ghost_free",
+      "biref_vanishes_iff_xi_zero",
+      "finite_bound_admits_nonzero_xi",
+      "exists_pos_below_all",
+      "finitely_many_bounds_admit_nonzero_xi",
+      "xi_zero_iff_every_bound",
+      "xi_zero_iff_symmetric",
+      "a3_independent_of_photon_bounds",
+      "recorded_liv_literals_consistent",
+      "recorded_bounds_admit_nonzero_xi",
+      "capVar_factorization",
+      "capVar_special_values",
+      "capVar_zero_iff",
+      "capVar_pos",
+      "fullSphereVar_zero_iff_monopole_empty",
+      "pullback_matches_full_sphere_wave10_does_not",
+      "nu_lower_identity",
+      "nu_sq_above_limit",
+      "nu_strictly_decreasing",
+      "nu2_value",
+      "nu_mixed_of_pi_bound",
+      "pi_22_7_bound_usable",
+      "nu_400_below_rounded_floor",
+      "zero_add",
+      "P_zero",
+      "split",
+      "split_br",
+      "left_comm",
+      "swap6",
+      "ward_closure",
+      "w3_zero_iff_qflux_zero",
+      "projO_idempotent",
+      "so3_w3_nonzero",
+      "ward_closure_independent_of_corner_data",
+      "box_necessary",
+      "box_iff_axis_support",
+      "half_convex",
+      "inter_convex",
+      "triangle_convex",
+      "box_not_sufficient",
+      "slice_certificate_excludes",
+      "p2s_c1_box_passes_slice_excludes",
+      "lifted_farkas_excludes",
+      "lifted_iff",
+      "lattice_v2_ledger"
+    ],
+    "printed_axioms_for": [
+      "W14LatticeV2.ModelC.modelC_ansatz_iff_wcdm_map",
+      "W14LatticeV2.ModelC.modelC_flatness_preserved",
+      "W14LatticeV2.ModelC.constant_w_never_crosses",
+      "W14LatticeV2.ModelC.modelC_no_phantom_crossing",
+      "W14LatticeV2.ModelC.modelC_phantom_iff",
+      "W14LatticeV2.ModelC.modelC_ghost_free_never_phantom",
+      "W14LatticeV2.ModelC.cpl_crossing_iff_endpoints",
+      "W14LatticeV2.ModelC.recorded_cpl_fits_cross",
+      "W14LatticeV2.ModelC.cpl_with_running_not_modelC",
+      "W14LatticeV2.ModelC.desy5_early_phantom_unreachable_ghost_free",
+      "W14LatticeV2.LIV.biref_vanishes_iff_xi_zero",
+      "W14LatticeV2.LIV.finite_bound_admits_nonzero_xi",
+      "W14LatticeV2.LIV.finitely_many_bounds_admit_nonzero_xi",
+      "W14LatticeV2.LIV.xi_zero_iff_every_bound",
+      "W14LatticeV2.LIV.xi_zero_iff_symmetric",
+      "W14LatticeV2.LIV.a3_independent_of_photon_bounds",
+      "W14LatticeV2.LIV.recorded_liv_literals_consistent",
+      "W14LatticeV2.LIV.recorded_bounds_admit_nonzero_xi",
+      "W14LatticeV2.Corner.capVar_factorization",
+      "W14LatticeV2.Corner.capVar_special_values",
+      "W14LatticeV2.Corner.capVar_zero_iff",
+      "W14LatticeV2.Corner.capVar_pos",
+      "W14LatticeV2.Corner.fullSphereVar_zero_iff_monopole_empty",
+      "W14LatticeV2.Corner.pullback_matches_full_sphere_wave10_does_not",
+      "W14LatticeV2.Corner.nu_lower_identity",
+      "W14LatticeV2.Corner.nu_sq_above_limit",
+      "W14LatticeV2.Corner.nu_strictly_decreasing",
+      "W14LatticeV2.Corner.nu2_value",
+      "W14LatticeV2.Corner.nu_mixed_of_pi_bound",
+      "W14LatticeV2.Corner.pi_22_7_bound_usable",
+      "W14LatticeV2.Corner.nu_400_below_rounded_floor",
+      "W14LatticeV2.Corner.LieTrunc.ward_closure",
+      "W14LatticeV2.Corner.LieTrunc.w3_zero_iff_qflux_zero",
+      "W14LatticeV2.Corner.so3_w3_nonzero",
+      "W14LatticeV2.Corner.ward_closure_independent_of_corner_data",
+      "W14LatticeV2.Island.box_necessary",
+      "W14LatticeV2.Island.box_iff_axis_support",
+      "W14LatticeV2.Island.half_convex",
+      "W14LatticeV2.Island.box_not_sufficient",
+      "W14LatticeV2.Island.slice_certificate_excludes",
+      "W14LatticeV2.Island.p2s_c1_box_passes_slice_excludes",
+      "W14LatticeV2.Island.lifted_farkas_excludes",
+      "W14LatticeV2.Island.lifted_iff",
+      "W14LatticeV2.lattice_v2_ledger",
+      "W14LatticeV2.rat_sq_nonneg",
+      "W14LatticeV2.convex_comb_nonneg",
+      "W14LatticeV2.convex_comb_nonpos",
+      "W14LatticeV2.LIV.exists_pos_below_all",
+      "W14LatticeV2.Corner.LieTrunc.zero_add",
+      "W14LatticeV2.Corner.LieTrunc.P_zero",
+      "W14LatticeV2.Corner.LieTrunc.split",
+      "W14LatticeV2.Corner.LieTrunc.split_br",
+      "W14LatticeV2.Corner.LieTrunc.left_comm",
+      "W14LatticeV2.Corner.LieTrunc.swap6",
+      "W14LatticeV2.Corner.projO_idempotent",
+      "W14LatticeV2.Island.inter_convex",
+      "W14LatticeV2.Island.triangle_convex"
+    ],
+    "has_sorry": false,
+    "has_admit": false,
+    "has_native_decide": false,
+    "has_axiom_decl": false,
+    "has_import": false,
+    "n_lines": 918
+  },
+  "lean_axioms_outside_standard": {},
+  "model_c": {
+    "sympy_residual_rho_de": "0",
+    "sympy_residual_rho_m": "0",
+    "sympy_normalization_residual": "0",
+    "sympy_om_tilde_residual": "0",
+    "sympy_od_tilde_residual": "0",
+    "sympy_flatness_residual": "0",
+    "ode_vs_wcdm_benchmarks": [
+      {
+        "w0_micro": -0.85,
+        "beta": 0.1,
+        "w_shift": -0.8166666666666667,
+        "max_rel_err_E2_ode_vs_wcdm_z0_5": 1.794120407794253e-12,
+        "one_plus_w_shift": 0.18333333333333335,
+        "never_phantom": true
+      },
+      {
+        "w0_micro": -0.85,
+        "beta": 0.15,
+        "w_shift": -0.7999999999999999,
+        "max_rel_err_E2_ode_vs_wcdm_z0_5": 1.8318679906315083e-12,
+        "one_plus_w_shift": 0.20000000000000007,
+        "never_phantom": true
+      },
+      {
+        "w0_micro": -0.88,
+        "beta": 0.15,
+        "w_shift": -0.83,
+        "max_rel_err_E2_ode_vs_wcdm_z0_5": 1.8405277302235845e-12,
+        "one_plus_w_shift": 0.17000000000000004,
+        "never_phantom": true
+      },
+      {
+        "w0_micro": -0.95,
+        "beta": 0.02,
+        "w_shift": -0.9433333333333332,
+        "max_rel_err_E2_ode_vs_wcdm_z0_5": 1.7932322293745528e-12,
+        "one_plus_w_shift": 0.056666666666666754,
+        "never_phantom": true
+      },
+      {
+        "w0_micro": -1.0,
+        "beta": 0.1,
+        "w_shift": -0.9666666666666667,
+        "max_rel_err_E2_ode_vs_wcdm_z0_5": 1.8283152769527078e-12,
+        "one_plus_w_shift": 0.033333333333333326,
+        "never_phantom": true
+      }
+    ],
+    "cpl_recorded_fits": {
+      "DESY5": {
+        "w0_median": -0.7612374247932507,
+        "wa_median": -0.7984370324142525,
+        "one_plus_w_today": 0.23876257520674926,
+        "one_plus_w_a0": -0.5596744572075032,
+        "crosses": true,
+        "a_cross": 0.7009625486874058,
+        "z_cross": 0.4266097409520089
+      },
+      "PantheonPlus": {
+        "w0_median": -0.8514151206480647,
+        "wa_median": -0.5213925724991612,
+        "one_plus_w_today": 0.14858487935193532,
+        "one_plus_w_a0": -0.37280769314722584,
+        "crosses": true,
+        "a_cross": 0.7150230225955618,
+        "z_cross": 0.39855636587750776
+      },
+      "All5": {
+        "w0_median": -0.8322818274605265,
+        "wa_median": -0.5458182190873826,
+        "one_plus_w_today": 0.16771817253947352,
+        "one_plus_w_a0": -0.3781000465479091,
+        "crosses": true,
+        "a_cross": 0.69272155696836,
+        "z_cross": 0.4435814649343659
+      }
+    },
+    "cpl_source": "git:a0a5f68:exploratory/wave13_track4_live_observational_tests/front_b_results.json",
+    "lean_cpl_literals_match_recorded_medians": {
+      "DESY5": true,
+      "PantheonPlus": true,
+      "All5": true
+    }
+  },
+  "liv": {
+    "E_QG_biref_GeV_from_literals": 1.8668042813455657e+30,
+    "ratio_EQG1_over_Ms": 535.0454788657036,
+    "xi_bound_from_grb_tof": 0.122089,
+    "countermodel_xi": 1.635e-12,
+    "countermodel_passes_all_bounds": true,
+    "countermodel_nonzero": true,
+    "track4_verdict_flag_value": true,
+    "track4_verdict_flag_source_lines": [
+      {
+        "line": 607,
+        "text": "\"lorentz_invariant_a3_eq_0_required_by_data\": True,"
+      }
+    ],
+    "track4_verdict_flag_is_hardcoded_literal": true,
+    "track4_source": "git:a0a5f68:exploratory/wave13_track4_live_observational_tests/front_c_results.json"
+  },
+  "corner": {
+    "capvar_factorization_residual": "0",
+    "capvar_physical_form_residual": "0",
+    "capvar_values": {
+      "u0": 0.0,
+      "u1_hemisphere": 1.0,
+      "u2_full_sphere": 0.0
+    },
+    "lower_bound_poly": "144*l**4 + 288*l**3 + 180*l**2 + 36*l + 27",
+    "decreasing_poly_coeffs_in_n": [
+      576,
+      15552,
+      185760,
+      1288224,
+      5715684,
+      16824348,
+      32851620,
+      41027796,
+      29733480,
+      9525600
+    ],
+    "decreasing_poly_all_positive": true,
+    "nu_values": {
+      "2": 1.1370578351324443,
+      "3": 1.0787077771076246,
+      "4": 1.0613081236869497,
+      "5": 1.053544243842328,
+      "10": 1.0432074284562831,
+      "50": 1.0397487404503938,
+      "100": 1.0396343417134535,
+      "302": 1.0395999954331534,
+      "400": 1.0395981654858004,
+      "1000": 1.039596124437979
+    },
+    "nu_inf": 1.0395957349782348,
+    "nu_2": 1.1370578351324443,
+    "first_l_with_nu_below_1p0396": 302,
+    "lean_l400_rational_certificate_holds": true,
+    "nu_num_den_400": [
+      264112941045124809,
+      24760472446080000
+    ],
+    "pi_22_7_sq_le_32_3": true
+  },
+  "ward": {
+    "so3_oblique_max_abs_J_plus_Q": 1.7763568394002505e-15,
+    "so3_oblique_max_abs_J": 10.8293235188121,
+    "gl3_random_idempotent_max_abs_J_plus_Q": 1.7053025658242404e-13,
+    "gl3_random_idempotent_max_abs_J": 693.0140328974688,
+    "so3_coordinate_projector_max_abs_J": 1.3322676295501878e-15,
+    "exact_instance_J": [
+      0,
+      0,
+      -1
+    ],
+    "exact_instance_Q": [
+      0,
+      0,
+      1
+    ],
+    "exact_instance_J_plus_Q": [
+      0,
+      0,
+      0
+    ]
+  },
+  "island": {
+    "triangle_grid_points": 289,
+    "box_but_not_island_points_on_quarter_grid": 136,
+    "box_but_not_island_fraction": 0.47058823529411764,
+    "p_1_3_in_triangle": false,
+    "p2s_c1_g2_over_slice_max_no_j0": 1.4767810026385224,
+    "p2s_c1_g2_over_slice_max_std": 1.352749244712991,
+    "p2s_c1_g2_below_box_ceiling": true,
+    "g0_star": 3.6442,
+    "audit13": {
+      "source": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave13-cross-family-audit-2026-12-02/audit_probe_results.json:p2s_module2b_benchmark",
+      "point_g0_g2": [
+        3.644155818105159,
+        2.2387709318124047
+      ],
+      "slice_g2_max_std": 1.6547156846093074,
+      "slice_g2_max_no_j0": 1.516165168878282,
+      "certified_infeasible_std": true,
+      "certified_infeasible_no_j0": true,
+      "claimed_1d_ceiling_R8_noj0_g2": 3.7932,
+      "lean_literals_match": true,
+      "exclusion_robust_to_rounding": true
+    }
+  },
+  "lattice": {
+    "nodes": [
+      {
+        "module": "M1",
+        "id": "MC",
+        "label": "Model C coupled system (Q = beta H rho_DE)",
+        "scope": "FLRW background, no regulator"
+      },
+      {
+        "module": "M1",
+        "id": "WCDM",
+        "label": "Constant-w wCDM, w_shift = w0 + beta/3",
+        "scope": "FLRW background, no regulator"
+      },
+      {
+        "module": "M1",
+        "id": "NOCROSS",
+        "label": "No crossing of w = -1",
+        "scope": "FLRW background, no regulator"
+      },
+      {
+        "module": "M1",
+        "id": "GHOSTFREE",
+        "label": "Ghost-free prior w0 >= -1, beta >= 0",
+        "scope": "FLRW background, no regulator"
+      },
+      {
+        "module": "M1",
+        "id": "NEVERPH",
+        "label": "Never phantom: 1 + w_shift >= 0",
+        "scope": "FLRW background, no regulator"
+      },
+      {
+        "module": "M1",
+        "id": "CPLCROSS",
+        "label": "CPL crossing (DESY5, Pantheon+, All-5 fits)",
+        "scope": "CPL parametrization"
+      },
+      {
+        "module": "M1",
+        "id": "ENDPTS",
+        "label": "Endpoint signs of 1+w0 and 1+w0+wa differ",
+        "scope": "CPL parametrization"
+      },
+      {
+        "module": "M2",
+        "id": "LIVB",
+        "label": "Finite bounds |xi| <= eps (GRB 221009A, IXPE)",
+        "scope": "photon dim-5 dispersion EFT"
+      },
+      {
+        "module": "M2",
+        "id": "XI0",
+        "label": "Exact xi = 0",
+        "scope": "photon dim-5 dispersion EFT"
+      },
+      {
+        "module": "M2",
+        "id": "ALLEPS",
+        "label": "|xi| <= eps for every eps > 0",
+        "scope": "photon dim-5 dispersion EFT"
+      },
+      {
+        "module": "M2",
+        "id": "SYM",
+        "label": "Exact P/CPT symmetry xi -> -xi",
+        "scope": "photon dim-5 dispersion EFT"
+      },
+      {
+        "module": "M2",
+        "id": "BIREF0",
+        "label": "Birefringence zero at all energies",
+        "scope": "photon dim-5 dispersion EFT"
+      },
+      {
+        "module": "M2",
+        "id": "A3",
+        "label": "Graviton cubic coefficient a3",
+        "scope": "Lorentz-invariant (g0, g2, a3) sector"
+      },
+      {
+        "module": "M3",
+        "id": "PULL",
+        "label": "Linearized TT corner pullback",
+        "scope": "Track 1 continuum linearized TT"
+      },
+      {
+        "module": "M3",
+        "id": "FULLV0",
+        "label": "Full-sphere area variance = 0",
+        "scope": "Track 1 continuum linearized TT"
+      },
+      {
+        "module": "M3",
+        "id": "MONO0",
+        "label": "Monopole empty: C_0 = 0",
+        "scope": "Track 1 continuum linearized TT"
+      },
+      {
+        "module": "M3",
+        "id": "MIXED",
+        "label": "All l >= 2 modes mixed, nu_l in (1.03960, 1.13706]",
+        "scope": "Track 1 continuum linearized TT"
+      },
+      {
+        "module": "M3",
+        "id": "WARD",
+        "label": "W3 + Q-flux = 0",
+        "scope": "band-L truncation of any Lie bracket"
+      },
+      {
+        "module": "M3",
+        "id": "W30",
+        "label": "W3 = 0",
+        "scope": "band-L truncation of any Lie bracket"
+      },
+      {
+        "module": "M3",
+        "id": "Q0",
+        "label": "Q-flux = 0",
+        "scope": "band-L truncation of any Lie bracket"
+      },
+      {
+        "module": "M4",
+        "id": "ISL",
+        "label": "Convex island membership",
+        "scope": "Wave 12 R = 8 partial-wave SDP"
+      },
+      {
+        "module": "M4",
+        "id": "BOX",
+        "label": "Per-coordinate bounding-box test",
+        "scope": "Wave 12 R = 8 partial-wave SDP"
+      },
+      {
+        "module": "M4",
+        "id": "AXIS4",
+        "label": "Support test on 4 axis directions",
+        "scope": "Wave 12 R = 8 partial-wave SDP"
+      },
+      {
+        "module": "M4",
+        "id": "SLICE",
+        "label": "Slice-maximum certificate excludes point",
+        "scope": "Wave 12 R = 8 partial-wave SDP"
+      },
+      {
+        "module": "M4",
+        "id": "FARKAS",
+        "label": "Lifted Farkas certificate excludes point",
+        "scope": "Wave 12 R = 8 partial-wave SDP"
+      }
+    ],
+    "edges": [
+      {
+        "src": "MC",
+        "dst": "WCDM",
+        "type": "iff",
+        "lean_theorem": "W14LatticeV2.ModelC.modelC_ansatz_iff_wcdm_map",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "WCDM",
+        "dst": "NOCROSS",
+        "type": "implies",
+        "lean_theorem": "W14LatticeV2.ModelC.modelC_no_phantom_crossing",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "GHOSTFREE",
+        "dst": "NEVERPH",
+        "type": "implies",
+        "lean_theorem": "W14LatticeV2.ModelC.modelC_ghost_free_never_phantom",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "CPLCROSS",
+        "dst": "ENDPTS",
+        "type": "iff",
+        "lean_theorem": "W14LatticeV2.ModelC.cpl_crossing_iff_endpoints",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "CPLCROSS",
+        "dst": "WCDM",
+        "type": "independent",
+        "lean_theorem": "W14LatticeV2.ModelC.cpl_with_running_not_modelC",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "XI0",
+        "dst": "ALLEPS",
+        "type": "iff",
+        "lean_theorem": "W14LatticeV2.LIV.xi_zero_iff_every_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "XI0",
+        "dst": "SYM",
+        "type": "iff",
+        "lean_theorem": "W14LatticeV2.LIV.xi_zero_iff_symmetric",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "XI0",
+        "dst": "BIREF0",
+        "type": "iff",
+        "lean_theorem": "W14LatticeV2.LIV.biref_vanishes_iff_xi_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "LIVB",
+        "dst": "XI0",
+        "type": "independent",
+        "lean_theorem": "W14LatticeV2.LIV.finitely_many_bounds_admit_nonzero_xi",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "LIVB",
+        "dst": "A3",
+        "type": "independent",
+        "lean_theorem": "W14LatticeV2.LIV.a3_independent_of_photon_bounds",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "PULL",
+        "dst": "FULLV0",
+        "type": "implies",
+        "lean_theorem": "W14LatticeV2.Corner.capVar_special_values",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "FULLV0",
+        "dst": "MONO0",
+        "type": "iff",
+        "lean_theorem": "W14LatticeV2.Corner.fullSphereVar_zero_iff_monopole_empty",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "PULL",
+        "dst": "MIXED",
+        "type": "implies",
+        "lean_theorem": "W14LatticeV2.Corner.nu_mixed_of_pi_bound",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "W30",
+        "dst": "Q0",
+        "type": "iff",
+        "lean_theorem": "W14LatticeV2.Corner.LieTrunc.w3_zero_iff_qflux_zero",
+        "axioms": [],
+        "checked": true
+      },
+      {
+        "src": "WARD",
+        "dst": "MONO0",
+        "type": "independent",
+        "lean_theorem": "W14LatticeV2.Corner.ward_closure_independent_of_corner_data",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "WARD",
+        "dst": "MIXED",
+        "type": "independent",
+        "lean_theorem": "W14LatticeV2.Corner.ward_closure_independent_of_corner_data",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "ISL",
+        "dst": "BOX",
+        "type": "implies",
+        "lean_theorem": "W14LatticeV2.Island.box_necessary",
+        "axioms": [],
+        "checked": true
+      },
+      {
+        "src": "BOX",
+        "dst": "AXIS4",
+        "type": "iff",
+        "lean_theorem": "W14LatticeV2.Island.box_iff_axis_support",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "BOX",
+        "dst": "ISL",
+        "type": "independent",
+        "lean_theorem": "W14LatticeV2.Island.box_not_sufficient",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "SLICE",
+        "dst": "ISL",
+        "type": "excludes",
+        "lean_theorem": "W14LatticeV2.Island.slice_certificate_excludes",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      },
+      {
+        "src": "FARKAS",
+        "dst": "ISL",
+        "type": "excludes",
+        "lean_theorem": "W14LatticeV2.Island.lifted_farkas_excludes",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "checked": true
+      }
+    ],
+    "status_nodes": [
+      {
+        "id": "T2ARC",
+        "label": "Track 2: 119 of 132 exact-loop solves PrimalInfeasible (+12 InsufficientProgress, +1 NumericalError)",
+        "machine_checked": false,
+        "note": "Solver statuses, not Farkas certificates; recorded as an open node, not an obstruction."
+      },
+      {
+        "id": "V1",
+        "label": "Lattice v1 (d0e2d6f): 17 theorems over Base4DQG",
+        "machine_checked": true,
+        "note": "Not imported; audited separately in audit_revphys_paper2/."
+      }
+    ],
+    "edge_type_counts": {
+      "iff": 8,
+      "implies": 5,
+      "independent": 6,
+      "excludes": 2
+    }
+  },
+  "elapsed_sec": 8.1
+}

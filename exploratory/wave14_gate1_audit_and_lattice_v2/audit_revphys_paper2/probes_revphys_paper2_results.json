@@ -1,0 +1,1594 @@
+{
+  "hygiene": {
+    "areas_touched": 4,
+    "audited_commit": "d0e2d6f80f3b083569a599cc073305abb3bbe3de",
+    "files_touched": 19,
+    "files_touched_by_area": {
+      "exploratory_README": 1,
+      "paper2": 3,
+      "root_README": 1,
+      "wave12_folder": 14
+    },
+    "main_changes_since_parent_touching": [
+      "README.md",
+      "presentations"
+    ],
+    "main_commits_ahead_of_parent": 4,
+    "mirror": {
+      "files": {
+        "build_reverse_physics_lattice.py": {
+          "identical_to_commit": false,
+          "in_mirror": false
+        },
+        "decisions.tsv": {
+          "identical_to_commit": true,
+          "in_mirror": true
+        },
+        "make_wave12_figures.py": {
+          "identical_to_commit": false,
+          "in_mirror": false
+        },
+        "rad_reverse_physics_audit.py": {
+          "identical_to_commit": true,
+          "in_mirror": true
+        },
+        "report.md": {
+          "identical_to_commit": true,
+          "in_mirror": true
+        },
+        "test_wave12_reverse_physics_lattice.py": {
+          "identical_to_commit": false,
+          "in_mirror": false
+        },
+        "wave12_lattice_results.json": {
+          "identical_to_commit": true,
+          "in_mirror": true
+        },
+        "wave12_reverse_physics_lattice.lean": {
+          "identical_to_commit": true,
+          "in_mirror": true
+        }
+      },
+      "missing": [
+        "build_reverse_physics_lattice.py",
+        "make_wave12_figures.py",
+        "test_wave12_reverse_physics_lattice.py"
+      ],
+      "top_level_files_identical": 5,
+      "top_level_files_present": 5
+    },
+    "of_which_merges": 2,
+    "paper2_identical_between_parent_and_main": true,
+    "parent": "9bc6a7fbeddc79f34b3a7485dac3d85b8dbda5e8",
+    "parent_is_old_main": true,
+    "quarantined_commit_is_ancestor_of_audited": false,
+    "quarantined_commit_is_ancestor_of_main": false,
+    "readme_v6_map_lines": {
+      "d0e2d6f": 0,
+      "main": 1
+    },
+    "subject_mentions_paper2": true,
+    "tracked_dot_agents_files": {
+      "d0e2d6f": 0,
+      "main": 0
+    },
+    "wave12_folder_files": {
+      "audit_head": 0,
+      "d0e2d6f": 14,
+      "main": 0
+    },
+    "wave12_top_level_entries_in_commit": 9,
+    "wave12_top_level_files_in_commit": 8
+  },
+  "lean": {
+    "auditor_probes": {
+      "all_standard_axioms": true,
+      "error_count": 0,
+      "probe_count": 13,
+      "probes": {
+        "probe_alphaCS_gate_is_rfl": [],
+        "probe_base4dqg_alone_does_not_derive_p1": [],
+        "probe_boolean_regulator_profile_not_injective": [],
+        "probe_finent_conjunct_is_hypothesis_free": [
+          "propext",
+          "Quot.sound"
+        ],
+        "probe_int_instance_has_trivial_defect": [
+          "propext",
+          "Quot.sound"
+        ],
+        "probe_kcl_is_unconstrained": [],
+        "probe_ledger_accepts_other_literals": [],
+        "probe_p2_ms_lock_forbids_T13_pair": [
+          "propext",
+          "Quot.sound"
+        ],
+        "probe_regulator_injectivity_from_tag_only": [],
+        "probe_sixth_free_direction_kBY": [],
+        "probe_static_sub10d_model_with_nonzero_alphaCS": [],
+        "probe_volume_vs_area_is_pure_arithmetic": [
+          "propext",
+          "Quot.sound"
+        ],
+        "probe_witnesses_violate_p2_ms_lock": []
+      },
+      "probes_with_axiom_report": 13,
+      "returncode": 0,
+      "warning_count": 0
+    },
+    "base": {
+      "class_tally": {
+        "COND": 6,
+        "COND+TBC": 1,
+        "TBC": 6,
+        "WIT": 3,
+        "WIT+TBC": 1
+      },
+      "compile": {
+        "all_standard": true,
+        "axiom_free": 7,
+        "error_count": 0,
+        "print_axioms_lines": 17,
+        "returncode": 0,
+        "warning_count": 0,
+        "with_propext_quot_sound": 10
+      },
+      "escape_token_lines_in_raw_source": [
+        3,
+        942
+      ],
+      "escape_tokens_outside_comments": {
+        "admit": 0,
+        "axiom": 0,
+        "extern": 0,
+        "implemented_by": 0,
+        "native_decide": 0,
+        "opaque": 0,
+        "sorry": 0,
+        "unsafe": 0
+      },
+      "private_theorems": 16,
+      "public_theorems": 17,
+      "source_lines": 1115,
+      "structural_checks": {
+        "AssocRingOps_instance_is_Int": true,
+        "AssocRingOps_instances": 1,
+        "T15_first_conjunct_is_Iff_rfl": true,
+        "T16_first_conjunct_rewrites_hypothesis": true,
+        "T17_closed_by_decide": true,
+        "T17_let_bound_numerals": 6,
+        "T1_spin_cap_is_a_hypothesis": true,
+        "T7_discarded_hypotheses": 4,
+        "T7_mentions_Base4DQG": false,
+        "T8_second_conjunct_literal_present": true,
+        "k_cl_mentions_in_UnifiedClosure": 1,
+        "k_cl_only_as_nonnegativity": true,
+        "pfaff_mentions_in_Base4DQG_and_UnifiedClosure": 0,
+        "regulator_tags_in_lean": 6,
+        "silenced_hypotheses_total": 9
+      },
+      "theorems": [
+        {
+          "audit_class": "TBC",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "finding": "RPL-C1",
+          "index": 1,
+          "line": 286,
+          "name": "p1_eliminated_from_by_and_p2_gap",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "COND",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "finding": "RPL-M3",
+          "index": 2,
+          "line": 324,
+          "name": "p2_p4_horowitz_polchinski_iff",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "COND",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "finding": "RPL-M3",
+          "index": 3,
+          "line": 366,
+          "name": "four_way_gsv6_ms_equivalence_iff",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "COND",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "finding": "RPL-M3",
+          "index": 4,
+          "line": 421,
+          "name": "ds_level_lambda_rank_equivalence_iff",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "COND",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "finding": "RPL-M3",
+          "index": 5,
+          "line": 507,
+          "name": "p3_radius_invariance_iff_extensive_tiling",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "COND",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "finding": "RPL-M3",
+          "index": 6,
+          "line": 563,
+          "name": "myers_stiffness_iff_nonzero_alphaCS",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "TBC",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "finding": "RPL-C3",
+          "index": 7,
+          "line": 610,
+          "name": "double_entropic_bound_refutes_volume_law",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "COND+TBC",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "finding": "RPL-C2",
+          "index": 8,
+          "line": 746,
+          "name": "qsto_v_typeII1_covariant_defect_and_finent",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "WIT",
+          "axioms": [],
+          "finding": "RPL-M1",
+          "index": 9,
+          "line": 910,
+          "name": "indep_gamma_BI_of_base4DQG",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "WIT+TBC",
+          "axioms": [],
+          "finding": "RPL-C4",
+          "index": 10,
+          "line": 920,
+          "name": "indep_alphaCS_of_static_or_sub10d_ikkt",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "WIT",
+          "axioms": [],
+          "finding": "RPL-M1",
+          "index": 11,
+          "line": 932,
+          "name": "indep_kdS_of_passive_flrw_uq",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "TBC",
+          "axioms": [],
+          "finding": "RPL-M1",
+          "index": 12,
+          "line": 943,
+          "name": "indep_kcl_of_base4DQG",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "WIT",
+          "axioms": [],
+          "finding": "RPL-M1",
+          "index": 13,
+          "line": 952,
+          "name": "indep_gsv6_of_4way_closure_without_moduli_stab",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "TBC",
+          "axioms": [],
+          "finding": "RPL-M2",
+          "index": 14,
+          "line": 963,
+          "name": "regulator_non_equivalence_separation",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "TBC",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "finding": "RPL-C4",
+          "index": 15,
+          "line": 992,
+          "name": "minimal_four_wall_escape_for_induced_alphaCS",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "COND",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "finding": "RPL-M3",
+          "index": 16,
+          "line": 1018,
+          "name": "minimal_single_lock_for_kdS_iff",
+          "name_matches_file_order": true
+        },
+        {
+          "audit_class": "TBC",
+          "axioms": [],
+          "finding": "RPL-C5",
+          "index": 17,
+          "line": 1080,
+          "name": "wave12_reverse_physics_postulate_reduction_ledger",
+          "name_matches_file_order": true
+        }
+      ]
+    },
+    "mutations": [
+      {
+        "anchor_count": 1,
+        "error_count": 1,
+        "name": "T1_drop_factor_2_in_spin_cap",
+        "rejected": true,
+        "returncode": 1
+      },
+      {
+        "anchor_count": 1,
+        "error_count": 2,
+        "name": "T2_monotone_flip",
+        "rejected": true,
+        "returncode": 1
+      },
+      {
+        "anchor_count": 1,
+        "error_count": 1,
+        "name": "T6_ne_zero_to_pos",
+        "rejected": true,
+        "returncode": 1
+      },
+      {
+        "anchor_count": 1,
+        "error_count": 1,
+        "name": "T7_strict_to_weak_crossover",
+        "rejected": true,
+        "returncode": 1
+      },
+      {
+        "anchor_count": 1,
+        "error_count": 1,
+        "name": "T7_n_ge_7_to_6",
+        "rejected": true,
+        "returncode": 1
+      },
+      {
+        "anchor_count": 1,
+        "error_count": 1,
+        "name": "T8_drop_floor_hypothesis_Y",
+        "rejected": true,
+        "returncode": 1
+      },
+      {
+        "anchor_count": 1,
+        "error_count": 1,
+        "name": "T9_witness_kBY_4_to_5",
+        "rejected": true,
+        "returncode": 1
+      },
+      {
+        "anchor_count": 1,
+        "error_count": 1,
+        "name": "T12_claim_Smax_differs",
+        "rejected": true,
+        "returncode": 1
+      },
+      {
+        "anchor_count": 1,
+        "error_count": 1,
+        "name": "T13_claim_alphaGUT_differs",
+        "rejected": true,
+        "returncode": 1
+      },
+      {
+        "anchor_count": 1,
+        "error_count": 1,
+        "name": "T14_PV6_g0_positive_true",
+        "rejected": true,
+        "returncode": 1
+      },
+      {
+        "anchor_count": 1,
+        "error_count": 1,
+        "name": "T16_direction_flip",
+        "rejected": true,
+        "returncode": 1
+      },
+      {
+        "anchor_count": 1,
+        "error_count": 1,
+        "name": "T17_pre_kklt_5_to_6",
+        "rejected": true,
+        "returncode": 1
+      }
+    ],
+    "mutations_rejected": 12,
+    "mutations_total": 12
+  },
+  "machine_state": {
+    "audit_worktree_has_dot_agents": false,
+    "git_info_exclude_line_for_dot_agents": 11,
+    "global_gatekeeper_skill_found": true,
+    "global_gatekeeper_skill_mentions_of_rad_script": 0,
+    "rad_script_present_on_main": false,
+    "skills_snapshot": {
+      "rsi-gatekeeper-SKILL.md": {
+        "has_item_6_reverse_physics": true,
+        "mentions_rad_script": true,
+        "mentions_reverse_physics_meta": false,
+        "sha256_prefix": "152ddcceb4d59629"
+      },
+      "rsi-memory-loop-SKILL.md": {
+        "has_item_6_reverse_physics": false,
+        "mentions_rad_script": false,
+        "mentions_reverse_physics_meta": true,
+        "sha256_prefix": "21c0bfa122ceb39a"
+      }
+    },
+    "volatile": true,
+    "worktree_gatekeeper_copies": 60,
+    "worktree_gatekeeper_copies_matching_snapshot": 1,
+    "worktree_gatekeeper_copies_mentioning_rad_script": 1
+  },
+  "meta": {
+    "audit_worktree_head": "2e64ac6",
+    "audited_commit": "d0e2d6f80f3b083569a599cc073305abb3bbe3de",
+    "compute": "local CPU only; no GPU, no Modal, no network",
+    "findings": [
+      {
+        "id": "RPL-C1",
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "RPL-C2",
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "RPL-C3",
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "RPL-C4",
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "RPL-C5",
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "RPP-C1",
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "P2V-C1",
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "P2V-C2",
+        "severity": "CRITICAL"
+      },
+      {
+        "id": "RPL-M1",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "RPL-M2",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "RPL-M3",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "RPP-M1",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "RPP-M2",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "P2V-M1",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "P2V-M2",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "P2V-M3",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "HYG-M1",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "HYG-M2",
+        "severity": "MAJOR"
+      },
+      {
+        "id": "RPL-m1",
+        "severity": "MINOR"
+      },
+      {
+        "id": "RPP-m1",
+        "severity": "MINOR"
+      },
+      {
+        "id": "RPP-m2",
+        "severity": "MINOR"
+      },
+      {
+        "id": "RPP-m3",
+        "severity": "MINOR"
+      },
+      {
+        "id": "P2V-m1",
+        "severity": "MINOR"
+      },
+      {
+        "id": "P2V-m2",
+        "severity": "MINOR"
+      },
+      {
+        "id": "HYG-m1",
+        "severity": "MINOR"
+      },
+      {
+        "id": "HYG-m2",
+        "severity": "MINOR"
+      },
+      {
+        "id": "RPL-V1",
+        "severity": "VERIFIED_PASS"
+      },
+      {
+        "id": "RPL-V2",
+        "severity": "VERIFIED_PASS"
+      },
+      {
+        "id": "RPP-V1",
+        "severity": "VERIFIED_PASS"
+      },
+      {
+        "id": "RPP-V2",
+        "severity": "VERIFIED_PASS"
+      },
+      {
+        "id": "P2V-V1",
+        "severity": "VERIFIED_PASS"
+      },
+      {
+        "id": "P2V-V2",
+        "severity": "VERIFIED_PASS"
+      },
+      {
+        "id": "P2V-V3",
+        "severity": "VERIFIED_PASS"
+      },
+      {
+        "id": "HYG-V1",
+        "severity": "VERIFIED_PASS"
+      }
+    ],
+    "lead_auditor_citation_findings_not_counted": [
+      "CIT-1",
+      "CIT-2",
+      "CIT-3",
+      "CIT-4",
+      "CIT-5"
+    ],
+    "lean_version": "4.36.0",
+    "main": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+    "paper2_only_recipe_verdict": "HOLD",
+    "severity_counts": {
+      "CRITICAL": 8,
+      "MAJOR": 10,
+      "MINOR": 8,
+      "VERIFIED_PASS": 8
+    },
+    "shared_worktree_git_verbs": [
+      "show",
+      "log",
+      "diff",
+      "archive"
+    ],
+    "stale_base": "9bc6a7fbeddc79f34b3a7485dac3d85b8dbda5e8"
+  },
+  "paper2": {
+    "pdf_build_v052": {
+      "labels": {
+        "sec:adm_reduction": {
+          "number": "6.2",
+          "page": 14
+        },
+        "sec:status": {
+          "number": "13",
+          "page": 52
+        },
+        "sec:wave4_bulk_corner": {
+          "number": "10.2",
+          "page": 32
+        },
+        "sec:wave5_corners": {
+          "number": "11.2",
+          "page": 38
+        }
+      },
+      "latex_warnings": 1,
+      "overfull_hboxes": 7,
+      "overfull_widths_pt": [
+        0.89,
+        1.84,
+        2.45,
+        2.67,
+        3.11,
+        3.18,
+        96.17
+      ],
+      "pages": 61,
+      "pass_returncodes": [
+        0,
+        0
+      ],
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "underfull_boxes": 8
+    },
+    "pdf_build_v053": {
+      "labels": {
+        "eq:double_entropic_bound": {
+          "number": "32",
+          "page": 53
+        },
+        "sec:adm_reduction": {
+          "number": "6.2",
+          "page": 14
+        },
+        "sec:reverse_physics_4dqg": {
+          "number": "13.1",
+          "page": 53
+        },
+        "sec:status": {
+          "number": "13",
+          "page": 53
+        },
+        "sec:wave4_bulk_corner": {
+          "number": "10.2",
+          "page": 34
+        },
+        "sec:wave5_corners": {
+          "number": "11.2",
+          "page": 38
+        },
+        "tab:reverse_physics_lattice": {
+          "number": "7",
+          "page": 57
+        }
+      },
+      "latex_warnings": 0,
+      "overfull_hboxes": 7,
+      "overfull_widths_pt": [
+        0.89,
+        1.84,
+        2.45,
+        2.67,
+        3.11,
+        3.18,
+        96.17
+      ],
+      "pages": 63,
+      "pass_returncodes": [
+        0,
+        0
+      ],
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "underfull_boxes": 10
+    },
+    "pdf_committed": {
+      "committed_pages": 63,
+      "committed_text_characters": 276769,
+      "occurrences_v0_5_2": 0,
+      "occurrences_v0_5_3": 6,
+      "pdfinfo_returncode": 0,
+      "text_identical_to_fresh_build": true,
+      "title_page_has_working_research_draft_v053": true
+    },
+    "pdf_overfull_boxes_added_by_v053": [],
+    "pdf_page_delta": 2,
+    "projection_script_live": {
+      "boundary_defect_loglog_slope": 1.987,
+      "boundary_shell_defect": [
+        5.1429,
+        9.3333,
+        14.5455,
+        20.7692,
+        28.0,
+        36.2353
+      ],
+      "interior_max_defect": 0.0,
+      "j_cut": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "leaves_compared": 214,
+      "leaves_differing_beyond_1e-9": 0,
+      "parent_interior_closure_error_below_1e-10": true,
+      "returncode": 0,
+      "two_body_leak_j1_2_j2_3": {
+        "12.0": 5.1429,
+        "13.0": 0.0,
+        "16.0": 0.0,
+        "9.0": 7.1429
+      }
+    },
+    "static": {
+      "alphaxiv_links_in_bibliography": 2,
+      "citations": {
+        "AidalaWayneState2026": {
+          "bibitem_line": 862,
+          "cited_at_lines": [
+            758
+          ],
+          "present_in_v052": false
+        },
+        "CarcassiKolumbanAidala2026": {
+          "bibitem_line": 863,
+          "cited_at_lines": [
+            758
+          ],
+          "present_in_v052": false
+        },
+        "CarcassiThrienAidala2026": {
+          "bibitem_line": 861,
+          "cited_at_lines": [
+            314,
+            583,
+            711,
+            758,
+            762
+          ],
+          "present_in_v052": false
+        }
+      },
+      "files_changed_in_paper2": [
+        "paper2/README.md",
+        "paper2/paper2_einstein_gravity.pdf",
+        "paper2/paper2_einstein_gravity.tex"
+      ],
+      "new_terms": {
+        "BR-ORME": {
+          "v052": 0,
+          "v053": 3
+        },
+        "Bekenstein": {
+          "v052": 0,
+          "v053": 1
+        },
+        "Double Entropic": {
+          "v052": 0,
+          "v053": 2
+        },
+        "FINENT": {
+          "v052": 0,
+          "v053": 4
+        },
+        "IKKT": {
+          "v052": 0,
+          "v053": 4
+        },
+        "M_s": {
+          "v052": 0,
+          "v053": 4
+        },
+        "P_{\\mathrm{cov}}": {
+          "v052": 0,
+          "v053": 2
+        },
+        "QSTO": {
+          "v052": 0,
+          "v053": 6
+        },
+        "S_{\\mathrm{master}}": {
+          "v052": 0,
+          "v053": 2
+        },
+        "WDQ": {
+          "v052": 0,
+          "v053": 3
+        },
+        "alpha_{\\mathrm{CS}}": {
+          "v052": 0,
+          "v053": 4
+        },
+        "exploratory/": {
+          "v052": 0,
+          "v053": 1
+        },
+        "g_s": {
+          "v052": 0,
+          "v053": 6
+        },
+        "headroom": {
+          "v052": 0,
+          "v053": 1
+        },
+        "k_{\\mathrm{BY}}": {
+          "v052": 0,
+          "v053": 2
+        },
+        "k_{\\mathrm{cl}}": {
+          "v052": 0,
+          "v053": 3
+        },
+        "k_{\\mathrm{dS}}": {
+          "v052": 0,
+          "v053": 5
+        },
+        "subsumption": {
+          "v052": 0,
+          "v053": 1
+        },
+        "v_6": {
+          "v052": 0,
+          "v053": 4
+        }
+      },
+      "numstat": {
+        "paper2/README.md": {
+          "added": 1,
+          "deleted": 1
+        },
+        "paper2/paper2_einstein_gravity.pdf": {
+          "added": null,
+          "deleted": null
+        },
+        "paper2/paper2_einstein_gravity.tex": {
+          "added": 48,
+          "deleted": 7
+        }
+      },
+      "paper2_verification_touched_by_commit": false,
+      "pdf_bytes_v052": 1423427,
+      "pdf_bytes_v053": 1440315,
+      "phrase_lines": {
+        "count_452": [
+          764
+        ],
+        "deb_drives_standard_qm": [
+          762
+        ],
+        "deb_equation_body": [
+          760
+        ],
+        "deb_equation_label": [
+          759
+        ],
+        "deb_replace_conjecture": [
+          758
+        ],
+        "finent_cures_identically": [
+          583
+        ],
+        "finent_relinquishing_rank1": [
+          583
+        ],
+        "lean_path_in_exploratory": [
+          764
+        ],
+        "lower_moyal_positivity_bound": [
+          762
+        ],
+        "machine_checked": [
+          521,
+          764
+        ],
+        "old_caveat_finite_dimensional_analogue": [
+          483
+        ],
+        "old_p4_distinct_from_corner": [
+          683
+        ],
+        "qsto_eliminating_frame_dependence": [
+          314
+        ],
+        "qsto_exact_cure": [
+          314
+        ],
+        "regulators_remain_separated": [
+          764
+        ],
+        "table_equivalent_three_tags": [
+          780
+        ],
+        "table_gamma_1_vs_2": [
+          781
+        ],
+        "table_kcl_16_vs_32": [
+          782
+        ],
+        "table_p1_derived": [
+          777
+        ],
+        "table_refutes_volume_law": [
+          778
+        ],
+        "version_string_v053": [
+          39,
+          59,
+          711,
+          715,
+          738,
+          790
+        ]
+      },
+      "readme": {
+        "claims_200_of_200": true,
+        "claims_37_under_both_line": 127,
+        "section_11_wording_line": 9,
+        "unittest_discover_wave5_line": 99
+      },
+      "terms_absent_from_v052": [
+        "BR-ORME",
+        "Bekenstein",
+        "Double Entropic",
+        "FINENT",
+        "IKKT",
+        "M_s",
+        "P_{\\mathrm{cov}}",
+        "QSTO",
+        "S_{\\mathrm{master}}",
+        "WDQ",
+        "alpha_{\\mathrm{CS}}",
+        "exploratory/",
+        "g_s",
+        "headroom",
+        "k_{\\mathrm{BY}}",
+        "k_{\\mathrm{cl}}",
+        "k_{\\mathrm{dS}}",
+        "subsumption",
+        "v_6"
+      ],
+      "tex_lines_v053": 866
+    },
+    "suite": {
+      "available": true,
+      "derived": {
+        "claimed_total": 200,
+        "reproduced_total_pytest_plus_uv_route": 200,
+        "scripts_and_figure_generators_exit_zero": 9,
+        "unified_ok": 85,
+        "wave4_passed_in_exported_tree": 25,
+        "wave4_passed_in_git_checkout": 26,
+        "wave5_collected": 89,
+        "wave5_curated_passed_under_uv": 52,
+        "wave5_curated_skipped_under_uv": 0,
+        "wave5_passed_system_python": 88,
+        "wave5_pillar_tests": 37,
+        "wave5_skipped_system_python": 1,
+        "wave5_unittest_discover_errors": 7,
+        "wave5_unittest_discover_failures": 2,
+        "wave5_unittest_discover_ok": 28,
+        "wave5_unittest_discover_same_in_git_checkout": true
+      },
+      "record": {
+        "commands": {
+          "01_audit_paper1_action": "python3 verification/audit_paper1_action.py",
+          "02_bondi_sachs_4pt": "python3 verification/bondi_sachs_4pt_scattering.py",
+          "03_fuzzy_scaling": "python3 verification/fuzzy_scaling_resolution.py",
+          "04_projection_defects": "python3 verification/projection_and_constraint_defects.py",
+          "05_fig_generate": "python3 figs/generate_figures.py",
+          "06_fig_unified": "python3 figs/generate_unified_figures.py",
+          "07_fig_wave4": "python3 figs/generate_wave4_figures.py",
+          "08_fig_wave5": "python3 figs/generate_wave5_figures.py",
+          "09_fig_wave5_curated": "python3 figs/generate_wave5_curated_figures.py",
+          "10_unittest_unified": "OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/unified_20261129 -p 'test_*.py' -v",
+          "11_pytest_wave4": "OMP_NUM_THREADS=1 python3 -B -m pytest -p no:cacheprovider -v verification/wave4_20261129/",
+          "12_unittest_wave4": "OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/wave4_20261129 -p 'test_*.py' -v",
+          "13_pytest_wave5": "OMP_NUM_THREADS=1 python3 -B -m pytest -p no:cacheprovider -v verification/wave5_20261129/",
+          "14_uv_curated": "OMP_NUM_THREADS=1 uv run --offline --isolated --no-project --with cvxpy --with clarabel --with sympy --with mpmath --with scipy --with pytest pytest -p no:cacheprovider -v verification/wave5_20261129/test_*_curated.py",
+          "15_unittest_wave5": "OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/wave5_20261129 -p 'test_*.py' -v"
+        },
+        "deviations_from_readme": [
+          "MPLBACKEND=Agg set for all steps",
+          "OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=2 set for all steps",
+          "--offline added to the uv command (packages resolved from the local cache)"
+        ],
+        "exported_tree": {
+          "01_audit_paper1_action": {
+            "returncode": 0,
+            "seconds": 11
+          },
+          "02_bondi_sachs_4pt": {
+            "returncode": 0,
+            "seconds": 20
+          },
+          "03_fuzzy_scaling": {
+            "returncode": 0,
+            "seconds": 0
+          },
+          "04_projection_defects": {
+            "returncode": 0,
+            "seconds": 31
+          },
+          "05_fig_generate": {
+            "returncode": 0,
+            "seconds": 8
+          },
+          "06_fig_unified": {
+            "returncode": 0,
+            "seconds": 10
+          },
+          "07_fig_wave4": {
+            "returncode": 0,
+            "seconds": 7
+          },
+          "08_fig_wave5": {
+            "returncode": 0,
+            "seconds": 7
+          },
+          "09_fig_wave5_curated": {
+            "returncode": 0,
+            "seconds": 15
+          },
+          "10_unittest_unified": {
+            "counts": {
+              "errors": 0,
+              "failures": 0,
+              "framework": "unittest",
+              "ok": 85,
+              "parsed": true,
+              "ran": 85,
+              "skipped": 0,
+              "verdict_ok": true
+            },
+            "returncode": 0,
+            "seconds": 644
+          },
+          "11_pytest_wave4": {
+            "counts": {
+              "errors": 0,
+              "failed": 1,
+              "framework": "pytest",
+              "parsed": true,
+              "passed": 25,
+              "skipped": 0,
+              "warnings": 0
+            },
+            "returncode": 1,
+            "seconds": 106
+          },
+          "12_unittest_wave4": {
+            "counts": {
+              "errors": 1,
+              "failures": 0,
+              "framework": "unittest",
+              "ok": 25,
+              "parsed": true,
+              "ran": 26,
+              "skipped": 0,
+              "verdict_ok": false
+            },
+            "returncode": 1,
+            "seconds": 105
+          },
+          "13_pytest_wave5": {
+            "counts": {
+              "errors": 0,
+              "failed": 0,
+              "framework": "pytest",
+              "parsed": true,
+              "passed": 88,
+              "skipped": 1,
+              "warnings": 0
+            },
+            "returncode": 0,
+            "seconds": 812
+          },
+          "14_uv_curated": {
+            "counts": {
+              "errors": 0,
+              "failed": 0,
+              "framework": "pytest",
+              "parsed": true,
+              "passed": 52,
+              "skipped": 0,
+              "warnings": 1
+            },
+            "returncode": 0,
+            "seconds": 94
+          },
+          "15_unittest_wave5": {
+            "counts": {
+              "errors": 7,
+              "failures": 2,
+              "framework": "unittest",
+              "ok": 28,
+              "parsed": true,
+              "ran": 37,
+              "skipped": 0,
+              "verdict_ok": false
+            },
+            "returncode": 1,
+            "seconds": 209
+          }
+        },
+        "git_checkout": {
+          "g00_modal_import_trace": {
+            "returncode": 0,
+            "seconds": 4,
+            "trace": {
+              "covariant_adm_oneloop_resolves_to_package_init": true,
+              "first_importer_chain": [
+                "verification/wave5_20261129/covariant_adm_oneloop/test_covariant_adm_oneloop.py:29",
+                "verification/unified_20261129/oneloop_4pt_amplitude.py:3246"
+              ],
+              "modal_client_imported_during_discovery": true,
+              "package_has_pv_5ghost_params": false,
+              "tests_discovered": 37
+            }
+          },
+          "g11_pytest_wave4": {
+            "counts": {
+              "errors": 0,
+              "failed": 0,
+              "framework": "pytest",
+              "parsed": true,
+              "passed": 26,
+              "skipped": 0,
+              "warnings": 0
+            },
+            "returncode": 0,
+            "seconds": 108
+          },
+          "g12_unittest_wave4": {
+            "counts": {
+              "errors": 0,
+              "failures": 0,
+              "framework": "unittest",
+              "ok": 26,
+              "parsed": true,
+              "ran": 26,
+              "skipped": 0,
+              "verdict_ok": true
+            },
+            "returncode": 0,
+            "seconds": 99
+          },
+          "g15_unittest_wave5": {
+            "counts": {
+              "errors": 7,
+              "failures": 2,
+              "framework": "unittest",
+              "ok": 28,
+              "parsed": true,
+              "ran": 37,
+              "skipped": 0,
+              "verdict_ok": false
+            },
+            "returncode": 1,
+            "seconds": 217
+          }
+        },
+        "gpu_or_modal_launches": 0,
+        "what": "Paper II README reproduction commands run once at commit d0e2d6f on local CPU"
+      }
+    }
+  },
+  "python": {
+    "driver_constants_match_this_script": true,
+    "driver_rerun": {
+      "decisions_tsv_byte_identical_to_committed": true,
+      "ok_line": "[wave12] OK: 452 repo theorems clean; 17 Wave12 decls verified; R_cross=1.0820 lP; S4_excess=+241.42 dec",
+      "results_json_byte_identical_to_committed": true,
+      "returncode": 0
+    },
+    "driver_static": {
+      "P_BY_defined_as_product": true,
+      "decision_status_literals": 3,
+      "p2_ms_lock_in_driver": true
+    },
+    "gate6": {
+      "conflation_phrasings": {
+        "canonical_order_control": {
+          "errors": 1,
+          "gate_accepts": false
+        },
+        "paper4_equals_iia": {
+          "errors": 0,
+          "gate_accepts": true
+        },
+        "prose_identical_to": {
+          "errors": 0,
+          "gate_accepts": true
+        },
+        "reversed_order": {
+          "errors": 0,
+          "gate_accepts": true
+        },
+        "triple_bar_sign": {
+          "errors": 0,
+          "gate_accepts": true
+        },
+        "two_paper2_regulators": {
+          "errors": 0,
+          "gate_accepts": true
+        }
+      },
+      "conflation_phrasings_caught": 1,
+      "conflation_phrasings_total": 6,
+      "lattice_nodes": 11,
+      "node_theorem_names_missing_from_lean": [],
+      "node_theorem_names_referenced": 15,
+      "one_character_witness_accepted_for_independent_countermodel": true,
+      "public_theorems_referenced_by_no_node": [
+        "regulator_non_equivalence_separation",
+        "wave12_reverse_physics_postulate_reduction_ledger"
+      ],
+      "regulator_tags_in_python": 7,
+      "self_test": {
+        "cases": 6,
+        "untouched_all_passed": true,
+        "with_conflation_patterns_disabled_all_passed": false,
+        "with_conflation_patterns_disabled_failing_cases": [
+          "tamper_regulator_conflation_rejected"
+        ],
+        "with_sorry_regex_disabled_all_passed": false,
+        "with_sorry_regex_disabled_failing_cases": [
+          "tamper_injected_sorry_rejected"
+        ]
+      },
+      "source_tampers": {
+        "native_decide_unprinted": {
+          "compile_check_passed": true,
+          "gate_accepts": true,
+          "lean_returncode": 0,
+          "printed_axiom_decls": 1,
+          "static_scan_clean": true
+        },
+        "one_line_section_axiom_unprinted_cheat": {
+          "compile_check_passed": true,
+          "gate_accepts": true,
+          "lean_returncode": 0,
+          "printed_axiom_decls": 1,
+          "static_scan_clean": true
+        },
+        "open_in_axiom_unprinted_cheat": {
+          "compile_check_passed": true,
+          "gate_accepts": true,
+          "lean_returncode": 0,
+          "printed_axiom_decls": 1,
+          "static_scan_clean": true
+        },
+        "sorry_printed_control": {
+          "compile_check_passed": false,
+          "gate_accepts": false,
+          "lean_returncode": 0,
+          "printed_axiom_decls": 1,
+          "static_scan_clean": false
+        }
+      },
+      "source_tampers_accepted": [
+        "native_decide_unprinted",
+        "one_line_section_axiom_unprinted_cheat",
+        "open_in_axiom_unprinted_cheat"
+      ]
+    },
+    "independent_numbers": {
+      "R_cross_bit_per_cell_of_side_2lP": 8.656170245333781,
+      "R_cross_bit_per_planck_volume": 1.0820212806667227,
+      "R_cross_nat_per_planck_volume": 0.75,
+      "R_dS_over_lP": 1.0192061437387939e+61,
+      "S4_End_excess_decades_over_k_dS": 241.41745227941686,
+      "S_dS_nats": 3.2634272717345495e+122,
+      "k_dS": 1.1907413005599776e+123,
+      "ln_dim_H_S4_at_dS_nats": 419.63838465013856,
+      "log10_R_dS_over_lP": 61.00826203291103,
+      "log10_S_dS_over_ln_dim_H_S4": 119.89079873192294,
+      "log10_dim_End_S4_at_dS": 364.49326969669886,
+      "log10_k_dS": 123.07581741728201,
+      "log10_volume_over_area_at_dS_grid_end": 60.974024197653435,
+      "log10_volume_over_area_at_exact_R_dS": 60.97402623056447,
+      "typeII1_lower_bound_check": {
+        "R_star_over_lP": 2.0,
+        "S_II1_of_projection_with_trace_exp_minus_20": -20.0,
+        "S_max_nats": 12.566370614359172,
+        "S_phys_if_sum": -7.4336293856408275,
+        "driver_minimum_S_II1": -2.995732273553991,
+        "minimum_trace_for_S_phys_nonnegative": 3.4873423562089973e-06
+      }
+    },
+    "negative_controls": {
+      "constant_arithmetic": 1,
+      "controls": [
+        {
+          "line": 358,
+          "name": "gamma_invariance_under_torsion_free_GR",
+          "passed_expression_kind": "literal_True"
+        },
+        {
+          "line": 365,
+          "name": "static_ikkt_pfaffian_parity_no_go",
+          "passed_expression_kind": "literal_True"
+        },
+        {
+          "line": 375,
+          "name": "passive_flrw_kdS_non_selection",
+          "passed_expression_kind": "depends_on:flrw_check"
+        },
+        {
+          "line": 383,
+          "name": "non_extensive_p3_radius_drift",
+          "passed_expression_kind": "constant_arithmetic"
+        }
+      ],
+      "controls_that_can_fail": 0,
+      "data_dependent": 1,
+      "flrw_ratio_control_can_fail_in_sweep": false,
+      "flrw_ratio_sweep_inputs": 1000,
+      "flrw_ratio_sweep_max_abs_deviation_from_100": 4.263256414560601e-14,
+      "literal_True": 2
+    },
+    "rad_cli": {
+      "all_clean": true,
+      "exploratory_files": 25,
+      "exploratory_public": 383,
+      "lean_check_decls": 17,
+      "lean_check_errors": 0,
+      "lean_check_passed": true,
+      "lean_check_warnings": 0,
+      "paper1_files": 6,
+      "paper1_public": 69,
+      "returncode": 0,
+      "self_test_all_passed": true,
+      "self_test_cases": 6,
+      "total_files": 31,
+      "total_public": 452
+    },
+    "report_md": {
+      "has_honest_open_limits_section": false,
+      "lines": 66,
+      "says_all_six": true
+    },
+    "sympy_jacobian": {
+      "columns": 3,
+      "matrices_agree": true,
+      "nullspace_dimension": 1,
+      "nullspace_vector": [
+        "1",
+        "1/2",
+        "1"
+      ],
+      "rank": 2,
+      "rank_from_differentiating_the_closure_expressions": 2
+    },
+    "theorem_recount": {
+      "2e64ac6_audit_head": {
+        "all_theorems": 816,
+        "lean_files": 31,
+        "public_theorems": 640,
+        "wave12_folder_present": false
+      },
+      "35f67a9_main": {
+        "all_theorems": 602,
+        "lean_files": 30,
+        "public_theorems": 435,
+        "wave12_folder_present": false
+      },
+      "9bc6a7f_old_main": {
+        "all_theorems": 602,
+        "lean_files": 30,
+        "public_theorems": 435,
+        "wave12_folder_present": false
+      },
+      "d0e2d6f_audited": {
+        "all_theorems": 635,
+        "lean_files": 31,
+        "public_theorems": 452,
+        "wave12_folder_present": true
+      }
+    },
+    "wave12_tests_full_tree": {
+      "errors": 0,
+      "failed": 0,
+      "parsed": true,
+      "passed": 8,
+      "returncode": 0,
+      "skipped": 0,
+      "warnings": 0
+    },
+    "wave12_tests_partial_tree": {
+      "errors": 0,
+      "failed": 1,
+      "parsed": true,
+      "passed": 7,
+      "returncode": 1,
+      "skipped": 0,
+      "warnings": 0
+    },
+    "wave12_tests_static": {
+      "live": 4,
+      "mixed": 1,
+      "stored_json_only": 3,
+      "tests": [
+        {
+          "greater_equal_asserts": 0,
+          "kind": "live",
+          "line": 27,
+          "name": "test_wave12_lean_file_compiles_cleanly_zero_sorry"
+        },
+        {
+          "greater_equal_asserts": 2,
+          "kind": "live",
+          "line": 36,
+          "name": "test_repo_wide_lean_scan_clean_and_exact_count"
+        },
+        {
+          "greater_equal_asserts": 0,
+          "kind": "live",
+          "line": 45,
+          "name": "test_comment_and_string_stripper_handles_nested_blocks"
+        },
+        {
+          "greater_equal_asserts": 0,
+          "kind": "live",
+          "line": 60,
+          "name": "test_rad_gate6_adversarial_tamper_controls"
+        },
+        {
+          "greater_equal_asserts": 0,
+          "kind": "mixed",
+          "line": 68,
+          "name": "test_gate6_metadata_validates_all_wave12_nodes_and_rejects_conflation"
+        },
+        {
+          "greater_equal_asserts": 0,
+          "kind": "stored_json_only",
+          "line": 89,
+          "name": "test_sympy_and_four_way_1d_scaling_orbit"
+        },
+        {
+          "greater_equal_asserts": 0,
+          "kind": "stored_json_only",
+          "line": 98,
+          "name": "test_double_entropic_bound_refutes_volume_law_and_qsto_v_headroom"
+        },
+        {
+          "greater_equal_asserts": 0,
+          "kind": "stored_json_only",
+          "line": 111,
+          "name": "test_negative_controls_all_fail_appropriately"
+        }
+      ],
+      "total": 8
+    },
+    "witness_4x4": {
+      "P_uni_diagonal": [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "S_II1_list_is_log_of_linspace": true,
+      "S_II1_max": 0.0,
+      "S_II1_min": -2.995732273553991,
+      "abs_difference_from_closed_form": 1.1102230246251565e-16,
+      "closed_form_0p65_times_0p55_times_sqrt_1p25": 0.39969715097808745,
+      "commutator_norm_Kx_good_with_P_uni": 0.0,
+      "commutator_norm_Ky_good_with_P_uni": 0.0,
+      "defect_clean": 0.0,
+      "defect_tampered": 0.39969715097808733,
+      "matrix_dimension": 4,
+      "norm_of_V": 1.118033988749895
+    }
+  },
+  "split_and_recipe": {
+    "clone_source_is_user_checkout_read_only": true,
+    "pushes": 0,
+    "recipe": {
+      "apply_changed_files": [
+        "paper2/README.md",
+        "paper2/paper2_einstein_gravity.pdf",
+        "paper2/paper2_einstein_gravity.tex"
+      ],
+      "apply_paper2_differs_from_audited_commit": false,
+      "apply_paper2_subtree": "c70ce34df1844fc97606765827b0a56c842f2cef",
+      "apply_parent_is_main": true,
+      "apply_paths_outside_paper2": 0,
+      "apply_returncode": 0,
+      "apply_status_lines_after": 0,
+      "apply_tree": "cf97793bd41edba4e523926c55eee227e7bdf025",
+      "audited_paper2_subtree": "c70ce34df1844fc97606765827b0a56c842f2cef",
+      "bare_index_only_returncode": 0,
+      "bare_index_only_tree": "cf97793bd41edba4e523926c55eee227e7bdf025",
+      "bare_without_index_only_returncode": 2,
+      "both_forms_give_same_tree": true,
+      "branch_exists_after_default_run": false,
+      "default_run_prints_hold": true,
+      "default_run_returncode": 3,
+      "default_run_warns_about_dangling_lean_path": true,
+      "linked_worktree_message_ok": true,
+      "linked_worktree_returncode": 2,
+      "non_repository_returncode": 2,
+      "second_run_returncode": 2,
+      "shared_worktree_constant_found_in_recipe": true,
+      "shared_worktree_guard_left_no_branch": true,
+      "shared_worktree_guard_message_ok": true,
+      "shared_worktree_guard_returncode_on_patched_copy": 2,
+      "static": {
+        "default_exit_is_hold": true,
+        "has_archive_form": true,
+        "mentions_quarantined_commit_guard": true,
+        "pushes_or_fetches": false,
+        "shared_worktree_guard_precedes_first_git_command": true,
+        "uses_path_restore_checkout": false
+      },
+      "unknown_flag_returncode": 2
+    },
+    "split_blueprint": {
+      "all_three_parents_are_main": true,
+      "branch1_paths_outside_wave12": 0,
+      "branch2_paths_outside_paper2": 0,
+      "branch3_conflict_markers": 0,
+      "branch3_files": [
+        "README.md",
+        "exploratory/README.md"
+      ],
+      "branch3_keeps_v6_map_line": 1,
+      "branch_files": [
+        14,
+        3,
+        2
+      ],
+      "lossless": true,
+      "merged_tree": "c57ccbf35e737a598e9d40118945cc229d5d922a",
+      "returncode": 0,
+      "threeway_tree_of_audited_commit_onto_main": "c57ccbf35e737a598e9d40118945cc229d5d922a",
+      "union_files": 19,
+      "working_tree_status_lines_after": 0
+    }
+  }
+}
