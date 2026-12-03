@@ -1,0 +1,235 @@
+GW250114_082203 median: rows so far 0
+GW250114_082203 spin_lo_mass_lo: rows so far 1152
+GW250114_082203 spin_lo_mass_hi: rows so far 2304
+GW250114_082203 spin_hi_mass_lo: rows so far 3456
+GW250114_082203 spin_hi_mass_hi: rows so far 4608
+GW150914 median: rows so far 5760
+GW190519_153544 median: rows so far 6912
+{
+ "row_count": 8064,
+ "lead_rows": 6048,
+ "stress_rows": 2016,
+ "lead_fail_exact_bound": 6048,
+ "stress_fail_witness": 2016,
+ "all_fail": true,
+ "status_agrees_with_19e": true,
+ "max_all_line_upper_lead": 4.729281709554571e-73,
+ "min_guarded_margin_above_unity": 1.9977129912529534e-06,
+ "max_guard": 5e-10,
+ "per_slot": {
+  "lead_g2|(R_A/l_P)/kappa_H": {
+   "rows": 1512,
+   "max_in_band_ReZ": 2.690423340862831e-117,
+   "max_all_line_upper": 1.6330618405672437e-113,
+   "closest_orders_short": 110.69274210454282,
+   "rows_with_zero_in_band_ReZ": 0,
+   "fail_count": 1512
+  },
+  "stress_exact|(R_A/l_P)/kappa_H": {
+   "rows": 504,
+   "max_in_band_ReZ": 4.7042556173995716e-42,
+   "max_all_line_upper": 2.857459463506741e-38,
+   "closest_orders_short": 35.449977044647866,
+   "rows_with_zero_in_band_ReZ": 0,
+   "fail_count": 504
+  },
+  "lead_g2|1/kappa_H": {
+   "rows": 1512,
+   "max_in_band_ReZ": 3.3374648556347147e-85,
+   "max_all_line_upper": 1.7123056459316237e-73,
+   "closest_orders_short": 78.48156870871045,
+   "rows_with_zero_in_band_ReZ": 0,
+   "fail_count": 1512
+  },
+  "stress_exact|1/kappa_H": {
+   "rows": 504,
+   "max_in_band_ReZ": 6.237332965304931e-10,
+   "max_all_line_upper": 299.61167733144845,
+   "closest_orders_short": 3.204612420212937,
+   "rows_with_zero_in_band_ReZ": 0,
+   "fail_count": 504
+  },
+  "lead_g2|R_A": {
+   "rows": 1512,
+   "max_in_band_ReZ": 1.6160879389542527e-97,
+   "max_all_line_upper": 4.391016797580618e-73,
+   "closest_orders_short": 91.94100975397582,
+   "rows_with_zero_in_band_ReZ": 312,
+   "fail_count": 1512
+  },
+  "stress_exact|R_A": {
+   "rows": 504,
+   "max_in_band_ReZ": 3.507683538309778e-22,
+   "max_all_line_upper": 877.7465630091499,
+   "closest_orders_short": 16.69361544097311,
+   "rows_with_zero_in_band_ReZ": 13,
+   "fail_count": 504
+  },
+  "lead_g2|r_plus": {
+   "rows": 1512,
+   "max_in_band_ReZ": 5.813578492452564e-99,
+   "max_all_line_upper": 4.729281709554571e-73,
+   "closest_orders_short": 93.61713558949984,
+   "rows_with_zero_in_band_ReZ": 336,
+   "fail_count": 1512
+  },
+  "stress_exact|r_plus": {
+   "rows": 504,
+   "max_in_band_ReZ": 1.2828256419765338e-23,
+   "max_all_line_upper": 977.3555168212109,
+   "closest_orders_short": 18.36974127649714,
+   "rows_with_zero_in_band_ReZ": 14,
+   "fail_count": 504
+  }
+ },
+ "imag_rows_recomputed": 7437,
+ "max_relative_difference_vs_19e": {
+  "all_line_absorption_upper|lead_g2": 1.4999694180728358e-13,
+  "all_line_absorption_upper|stress_exact": 1.4990104513753925e-13,
+  "atoms_total_count|lead_g2": 0.0,
+  "atoms_total_count|stress_exact": 0.03048065650644783,
+  "band_minus_nu_min|lead_g2": 3.4465080142213127e-16,
+  "band_minus_nu_min|stress_exact": 3.4465080142213127e-16,
+  "beta_cost|lead_g2": 3.4667019330130547e-16,
+  "beta_cost|stress_exact": 3.4667019330130547e-16,
+  "dimension|lead_g2": 0.0,
+  "dimension|stress_exact": 0.0,
+  "dissipative_peak_per_g2|lead_g2": 2.268786367316057e-12,
+  "dissipative_peak_per_g2|stress_exact": 6.549602454114076e-13,
+  "g|lead_g2": 0.0,
+  "g|stress_exact": 0.0,
+  "reactive_abs_peak_per_g2_sampled|lead_g2": 6.180042547414366e-11,
+  "reactive_abs_peak_per_g2_sampled|stress_exact": 6.73578689007756e-11,
+  "witness_ImZ|lead_g2": 0.0,
+  "witness_ImZ|stress_exact": 5.473664295145211e-10,
+  "witness_ReZ|lead_g2": 0.0,
+  "witness_ReZ|stress_exact": 4.370476152157614e-11,
+  "witness_k_times_lambda|lead_g2": 1.1957280123045465e-15,
+  "witness_k_times_lambda|stress_exact": 1.1957280123045465e-15,
+  "witness_loop_gain|lead_g2": 2.0906976328186247e-10,
+  "witness_loop_gain|stress_exact": 2.0906976328860224e-10
+ },
+ "worst_rows": {
+  "all_line_absorption_upper|lead_g2": [
+   "GW250114_082203/median/3/1/kappa_H/32/6/0/3/0.2/0.5",
+   4.800644918700331e-86,
+   4.800644918701051e-86
+  ],
+  "all_line_absorption_upper|stress_exact": [
+   "GW250114_082203/median/3/1/kappa_H/32/6/0.08/3/0.2/None",
+   1.3988580605943286e-09,
+   1.3988580605945382e-09
+  ],
+  "atoms_total_count|lead_g2": [
+   "GW250114_082203/median/2/r_plus/16/8/0/2/0.2/0.5",
+   33,
+   33.0
+  ],
+  "atoms_total_count|stress_exact": [
+   "GW250114_082203/median/2/r_plus/32/10/0.08/2/0.2/None",
+   827,
+   853.0
+  ],
+  "band_minus_nu_min|lead_g2": [
+   "GW190519_153544/median/2/1/kappa_H/16/8/0/2/0.2/0.5",
+   2.5770386026529986,
+   2.5770386026529977
+  ],
+  "band_minus_nu_min|stress_exact": [
+   "GW190519_153544/median/2/1/kappa_H/16/8/0.08/2/0.2/None",
+   2.5770386026529986,
+   2.5770386026529977
+  ],
+  "beta_cost|lead_g2": [
+   "GW190519_153544/median/2/r_plus/16/8/0/2/0.2/0.5",
+   20.496216562308774,
+   20.496216562308767
+  ],
+  "beta_cost|stress_exact": [
+   "GW190519_153544/median/2/r_plus/16/8/0.08/2/0.2/None",
+   20.496216562308774,
+   20.496216562308767
+  ],
+  "dimension|lead_g2": [
+   "GW250114_082203/median/2/r_plus/16/8/0/2/0.2/0.5",
+   68,
+   68.0
+  ],
+  "dimension|stress_exact": [
+   "GW250114_082203/median/2/r_plus/16/8/0.08/2/0.2/None",
+   68,
+   68.0
+  ],
+  "dissipative_peak_per_g2|lead_g2": [
+   "GW190519_153544/median/2/(R_A/l_P)/kappa_H/32/12/0/2/0.05/0.5",
+   3.199864542894738e-40,
+   3.1998645428874783e-40
+  ],
+  "dissipative_peak_per_g2|stress_exact": [
+   "GW250114_082203/spin_hi_mass_lo/3/r_plus/32/12/0.08/3/0.05/None",
+   1.25988078150533e-44,
+   1.2598807815061551e-44
+  ],
+  "g|lead_g2": [
+   "GW250114_082203/median/2/r_plus/16/8/0/2/0.2/0.5",
+   4.686546757751734e-40,
+   4.686546757751734e-40
+  ],
+  "g|stress_exact": [
+   "GW250114_082203/median/2/r_plus/16/8/0.08/2/0.2/None",
+   0.08,
+   0.08
+  ],
+  "reactive_abs_peak_per_g2_sampled|lead_g2": [
+   "GW250114_082203/spin_lo_mass_lo/2/r_plus/64/8/0/1/0.05/0.5",
+   0.004446700035832556,
+   0.004446700035557748
+  ],
+  "reactive_abs_peak_per_g2_sampled|stress_exact": [
+   "GW150914/median/2/r_plus/64/8/0.08/1/0.1/None",
+   0.0046372871296072,
+   0.0046372871292948425
+  ],
+  "witness_ImZ|lead_g2": [
+   "GW250114_082203/median/2/r_plus/16/8/0/2/0.2/0.5",
+   2.455370828381425e-82,
+   2.4553708283118306e-82
+  ],
+  "witness_ImZ|stress_exact": [
+   "GW250114_082203/spin_hi_mass_lo/3/r_plus/64/8/0.08/3/0.1/None",
+   4.297970109522433e-06,
+   4.297970111874998e-06
+  ],
+  "witness_ReZ|lead_g2": [
+   "GW250114_082203/median/2/r_plus/16/8/0/2/0.2/0.5",
+   0.0,
+   0.0
+  ],
+  "witness_ReZ|stress_exact": [
+   "GW190519_153544/median/3/r_plus/32/12/0.08/3/0.2/None",
+   1.112156493528476e-58,
+   1.1121564934798695e-58
+  ],
+  "witness_k_times_lambda|lead_g2": [
+   "GW250114_082203/spin_hi_mass_lo/2/R_A/16/8/0/2/0.2/0.5",
+   -0.09284912732665716,
+   -0.09284912732665727
+  ],
+  "witness_k_times_lambda|stress_exact": [
+   "GW250114_082203/spin_hi_mass_lo/2/R_A/16/8/0.08/2/0.2/None",
+   -0.09284912732665716,
+   -0.09284912732665727
+  ],
+  "witness_loop_gain|lead_g2": [
+   "GW190519_153544/median/2/r_plus/16/8/0/2/0.2/0.5",
+   1.0049911418358493,
+   1.004991141625736
+  ],
+  "witness_loop_gain|stress_exact": [
+   "GW190519_153544/median/2/1/kappa_H/32/6/0.08/2/0.2/None",
+   1.0049911418034514,
+   1.0049911415933381
+  ]
+ }
+}
+exit 0

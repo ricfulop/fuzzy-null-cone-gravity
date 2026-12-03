@@ -1,0 +1,43 @@
+{
+  "audit": "X19E",
+  "damping_needed": {
+    "largest_band": 0.002652368271342342,
+    "weakest_witness": 9.991054975453916e-07
+  },
+  "derived_echo_injection_eligible": false,
+  "edge_B_ext_112": 2.1409256685907554,
+  "gw250114_spin_quantiles": [
+    0.6663975724242576,
+    0.6787392437573332,
+    0.6896642708483579
+  ],
+  "max_all_line_absorption_upper": 4.729281709554571e-73,
+  "min_guarded_margin_above_unity": 1.9977129912529534e-06,
+  "on_source_search": false,
+  "orders_short_by_slot_all_line_bound": {
+    "(R_A/l_P)/kappa_H": 106.78660871781582,
+    "1/kappa_H": 66.76603006000228,
+    "R_A": 66.35704625019324,
+    "r_plus": 66.32481616422427
+  },
+  "recommendation": "HOLD",
+  "verdict": "OPEN",
+  "wave20": {
+    "cpu_estimate": "minutes (analytic matching plus a few MST evaluations)",
+    "decisive_input": "Re Z0 on the gain band versus D_need; a reactive Z0 keeps every slot failing",
+    "fixes": [
+      "overlap Lambda (cost units to unit Kerr flux)",
+      "bare contact impedance Z0",
+      "first nonzero on-shell cubic matrix element (c_g)",
+      "map slot lambda if the matching names the boundary clock"
+    ],
+    "leaves_open": [
+      "Q_* (free in Paper II)",
+      "physical rotating generator (bare lift unbounded below, M1)",
+      "regulator removal along B = s Q_*",
+      "constrained-scalar treatment",
+      "well-posed boundary data at a near-horizon surface"
+    ]
+  },
+  "x19f_spin_gate_passes": true
+}

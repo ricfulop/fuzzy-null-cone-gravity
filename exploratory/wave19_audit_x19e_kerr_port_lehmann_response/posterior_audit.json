@@ -1,0 +1,145 @@
+{
+  "approximant_tables": {
+    "C00:IMRPhenomXPHM-SpinTaylor": {
+      "count": 13969,
+      "final_mass": [
+        67.31812035211607,
+        68.31215205895941,
+        69.14066761657236
+      ],
+      "final_mass_source": [
+        61.80426024153883,
+        62.866545159035525,
+        63.915678670529296
+      ],
+      "final_spin": [
+        0.6663975724242576,
+        0.6787392437573332,
+        0.6896642708483579
+      ],
+      "final_spin_gate": {
+        "interval_in_gate": true,
+        "median_in_gate": true,
+        "posterior_fraction_in_gate": 1.0,
+        "sample_max": 0.7093596107406824,
+        "sample_min": 0.6466665736772683
+      }
+    },
+    "C00:IMRPhenomXPNR": {
+      "count": 16301,
+      "final_mass": [
+        66.54002387695328,
+        67.58212361208228,
+        68.64571966965227
+      ],
+      "final_mass_source": [
+        61.24071772913995,
+        62.43775392851674,
+        63.66879506670971
+      ],
+      "final_spin": [
+        0.6519105669010062,
+        0.6665239433902296,
+        0.6824379032900878
+      ],
+      "final_spin_gate": {
+        "interval_in_gate": true,
+        "median_in_gate": true,
+        "posterior_fraction_in_gate": 0.9996319244218146,
+        "sample_max": 0.6966019218358581,
+        "sample_min": 0.6337202000790313
+      }
+    },
+    "C00:NRSur7dq4": {
+      "count": 17253,
+      "final_mass": [
+        67.48421321354093,
+        68.36072117045012,
+        68.87473170516239
+      ],
+      "final_mass_source": [
+        61.827082330926174,
+        62.83096961629713,
+        63.745868527438645
+      ],
+      "final_spin": [
+        0.6681931111164255,
+        0.679286718621102,
+        0.6866188500098014
+      ],
+      "final_spin_gate": {
+        "interval_in_gate": true,
+        "median_in_gate": true,
+        "posterior_fraction_in_gate": 1.0,
+        "sample_max": 0.7037407556948974,
+        "sample_min": 0.6522321800213976
+      }
+    },
+    "C00:SEOBNRv5PHM": {
+      "count": 16300
+    }
+  },
+  "datasets_read": [
+    "C00:IMRPhenomXPHM-SpinTaylor/posterior_samples[final_mass_source, final_mass, final_spin]",
+    "C00:IMRPhenomXPNR/posterior_samples[final_mass_source, final_mass, final_spin]",
+    "C00:NRSur7dq4/posterior_samples[final_mass_source, final_mass, final_spin]",
+    "C00:SEOBNRv5PHM/posterior_samples[final_mass_source, final_mass, final_spin]"
+  ],
+  "download": {
+    "bytes": 1735932504,
+    "kept_outside_deliverable": true,
+    "md5": "c19521744221e3117e799739b672f9b0",
+    "md5_matches_zenodo_listing": true,
+    "sha256": "006b2a36c22d45ce41fe038072d6eb286747e3bf5ffb8f76c2865394850e3453",
+    "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW250114_082203-combined_PEDataRelease.hdf5/content"
+  },
+  "frozen_19e_byte_ranges_match": {
+    "0-2097151.bin": true,
+    "10485760-12582911.bin": true,
+    "12582912-14680063.bin": true,
+    "14680064-16777215.bin": true,
+    "2097152-4194303.bin": true,
+    "29360128-31457279.bin": true,
+    "4194304-6291455.bin": true,
+    "432013312-434110463.bin": true,
+    "6291456-8388607.bin": true,
+    "8388608-10485759.bin": true
+  },
+  "interleaved_samples_sha256": "fd7745001976a3ed4f6d361aefae9545e736b683df1deef981c2a3173bec2e79",
+  "interleaved_samples_sha256_matches_19e": true,
+  "primary_count": 13969,
+  "primary_matches_19e_bitwise": {
+    "final_mass": true,
+    "final_mass_source": true,
+    "final_spin": true
+  },
+  "primary_quantiles": {
+    "final_mass": [
+      67.31812035211607,
+      68.31215205895941,
+      69.14066761657236
+    ],
+    "final_mass_source": [
+      61.80426024153883,
+      62.866545159035525,
+      63.915678670529296
+    ],
+    "final_spin": [
+      0.6663975724242576,
+      0.6787392437573332,
+      0.6896642708483579
+    ]
+  },
+  "primary_table": "C00:IMRPhenomXPHM-SpinTaylor",
+  "probe": "X19E audit probe 6: remnant spin from the public posterior, no strain read",
+  "x19f_spin_gate": {
+    "primary": {
+      "interval_in_gate": true,
+      "median_in_gate": true,
+      "posterior_fraction_in_gate": 1.0,
+      "sample_max": 0.7093596107406824,
+      "sample_min": 0.6466665736772683
+    },
+    "rule": "0.64 <= median remnant spin <= 0.74"
+  }
+}

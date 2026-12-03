@@ -1,0 +1,195 @@
+{
+  "schema": "wave19.track19e.preregistration.1",
+  "dispatch_sha256": "7c3612a68d278ed36cdc51feb2feec754143b71e7308da1cb06a11df0da712b4",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "events": {
+    "GW250114_082203": {
+      "posterior": "C00:IMRPhenomXPHM-SpinTaylor in GWTC-5.0 v2",
+      "point_and_marginal_quantiles_file": "posterior_summary.json",
+      "quantiles": [
+        0.05,
+        0.5,
+        0.95
+      ],
+      "status_of_rectangle": "Separate marginal 90% intervals. Four endpoint combinations are a stress rectangle, with no claim of 90% joint coverage.",
+      "propagation": "Median plus Cartesian spin and source-mass interval corners. Detector-frame mass reserved for frequency/delay and any later strain. If REOPEN, use the joint released samples.",
+      "network_snr_gstlal": 76.6,
+      "network_snr_mbta": 78.6,
+      "point_and_marginal_quantiles_sha256": "5c8b215802d3958878dc03a38389f52b233623f638114e9b4bc4ee28790ac4db",
+      "final_mass": [
+        67.31812035211607,
+        68.31215205895941,
+        69.14066761657236
+      ],
+      "final_mass_source": [
+        61.80426024153883,
+        62.866545159035525,
+        63.915678670529296
+      ],
+      "final_spin": [
+        0.6663975724242576,
+        0.6787392437573332,
+        0.6896642708483579
+      ]
+    },
+    "GW150914": {
+      "M_source": 63.1,
+      "M_detector": 68.779,
+      "a": 0.69
+    },
+    "GW190519_153544": {
+      "M_source": 101.0,
+      "M_detector": 145.44,
+      "a": 0.79
+    }
+  },
+  "modes": [
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "primary": [
+    2,
+    2
+  ],
+  "port": {
+    "master": "s=-2 Teukolsky, inherited X16E horizon unit absolute-energy-flux basis with signed exterior R_bh_c",
+    "time": "e^(-i omega t + i m phi); dimensionless variables in remnant M units",
+    "surface": "Equatorial proper radial distance rho=l_P outside r_plus at constant Boyer-Lindquist time. Use leading small-offset r_wall-r_plus=(r_plus-r_minus)(l_P/M)^2/(4 r_plus^2). Preserve the offset logarithm when evaluating r_star.",
+    "surface_formula": "r_star=r+2r_plus/(r_plus-r_minus) log((r-r_plus)/2)-2r_minus/(r_plus-r_minus) log((r-r_minus)/2)",
+    "cayley": "R_w=(1-Z)/(1+Z); L=R_bh_c R_w exp(-2 i k r_star_w); gain checked on 0 < omega < m Omega_H, k=omega-m Omega_H < 0",
+    "normalization": "Diagnostic Z0=0 and overlap factor Lambda=1 in cost units, including the unspecified conversion to unit Kerr flux. Absolute overlap, coherent source and bare contact impedance must be derived from a boundary matching calculation for a physical decision.",
+    "gain_fractions_of_m_omega_h": [
+      0.25,
+      0.5,
+      0.625,
+      0.75,
+      0.875
+    ],
+    "gain_rule": "Two real-frequency Kerr exterior solves at the strongest sampled amplification witness per distinct spin/channel, varying tolerance and radial extent. Error guard max(5e-10, ten times cross-resolution gain difference and horizon flux residuals). A single guarded |L|>1 suffices to fail the uniform screen. Passing REOPEN needs a certified uniform bound, not a sampled pass."
+  },
+  "rotating_time": {
+    "generator": "Assume the projected cost Hamiltonian with cubic interaction is already K=H-Omega_H J in cost units. Physical K in units of 1/M is D_g/lambda. Set beta_cost=1/(lambda*T_H), with nu=lambda*k and kappa_H=2*pi*T_H.",
+    "maps_in_M_units": [
+      "r_plus",
+      "R_A",
+      "1/kappa_H",
+      "(R_A/l_P)/kappa_H"
+    ],
+    "planck_assumptions": "rho=l_P, corotating lapse kappa_H*rho to leading order at fixed nonextremal spin, local cost time R_A. R_A/l_P uses source-frame mass. All slots share the same surface."
+  },
+  "g": {
+    "kappa_gravity_squared": "32*pi*G_R",
+    "relation": "R=R_A and g=c_g*kappa_gravity/R=c_g*4*sqrt(2)*pi/sqrt(s), s=pi*(R_A/l_P)^2",
+    "c_g_slots": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "diagnostic_geometry_coupling": "Each c_g slot at each event; retain coefficient through order g^2 in the response and independently bound total windowed absorption for the exact finite g.",
+    "stress_g": 0.08,
+    "stress_g_scope": "Separate finite diagnostic, independent of event. Includes pair-triple coupling nonperturbatively. No tuning and no physical inference by identifying this g with the Kerr events."
+  },
+  "surrogate": {
+    "force": "Real oscillator displacement a_p -> a_p+sqrt(e_p/2)*u and adjoint likewise in the Hermitian X18E lift, then F=partial_u H at zero. Use the full derivative of both shear legs. The derivative has its g factored out in archived spectral coefficients. Use p=(ell,1), extending the benchmark 3j/6j rule by replacing probe j=2 with ell. Same reduced angular coefficient for both m of ell=2, with opposite-m partner represented by real paired quadratures. This surrogate keeps the positive absolute reduced vertex and treats the F oscillator as independent.",
+    "states": "For each ell, keep n_Z=0 with n_F<=3 or n_Z=1 with n_F<=2, total cost <=B. Include disconnected states within those sectors in the partition function, with angular j>=2 and single-multiplet copies (magnetic degeneracy unresolved). Retained operator is PHP, hence independent of B_ext at fixed B. Compute QHQ edge as a separate diagnostic; do not feed the energy-dependent Feshbach kernel into the Gibbs state.",
+    "regulators_N_B_Bext": [
+      [
+        16,
+        8,
+        26
+      ],
+      [
+        32,
+        8,
+        26
+      ],
+      [
+        64,
+        8,
+        26
+      ],
+      [
+        32,
+        6,
+        26
+      ],
+      [
+        32,
+        10,
+        26
+      ],
+      [
+        32,
+        12,
+        26
+      ],
+      [
+        32,
+        12,
+        40
+      ],
+      [
+        32,
+        12,
+        60
+      ]
+    ],
+    "qstar": "B/s for each event. This small-B sweep isolates diagnostic budget dependence. Physical fixed Q_* as s increases would require vastly higher B, and that limit must be controlled analytically or stated open.",
+    "edge_cutoffs": [
+      26,
+      40,
+      60,
+      80,
+      104,
+      112
+    ],
+    "edge_settings": "X18E B=6, N=32, g=0.08; one-shear QHQ component. Carry source residue separately; high cutoffs use condensed Schur summation. Independently check N=32 B=6 B_ext=14 by full direct diagonalization.",
+    "benchmark": {
+      "N": 32,
+      "B": 6,
+      "B_ext": 26,
+      "g": 0.08,
+      "dimension": 2497,
+      "norm_rounded": 0.1605,
+      "absolute_tolerance": 5e-05
+    },
+    "weak_coupling_scope": "At unequal bare costs, evaluate the leading g^2 term. If bare cost differences vanish, record a separate uniform windowed upper bound for the possible coalescing lines. A bound on all exact finite-g lines is used for the geometric-coupling gain witness."
+  },
+  "renormalization": {
+    "response": "Hermitian paired Lehmann quadrature, chi(z)=sum_(Delta>0) w[(z-Delta)^(-1)-(z+Delta)^(-1)], w=(p_n-p_m)|F_nm|^2",
+    "contact": "Static real stiffness subtraction at nu=0: Z=i Lambda [chi(z)-chi(0)]/z, with vanishing bare Z0. No fitted linear impedance or additional generator counterterm. In a cost-degenerate weak-coupling block subtract at finite g before taking g->0; if the leading resonant direction depends on degenerate perturbation, report its scope separately.",
+    "window": "Even normalized triangular compact kernel in cost units, convolution of the paired impedance spectral measure, with analytic Cauchy transform and no remote Lorentzian dissipation tails. Atom archive stores unbroadened lines and thermal populations through (p_n-p_m)|F_nm|^2.",
+    "half_widths_cost": [
+      0.2,
+      0.1,
+      0.05
+    ],
+    "response_resolution": "ReZ maximum from band-clipped nodes of the exact piecewise-linear compact kernel. ImZ stress-tested on 129 equally spaced band points plus all in-band compact breakpoints and the five gain fractions. Report maxima as sampled for ImZ.",
+    "order_of_limits": "Finite atoms at epsilon->0 first for the pure-point audit. For a continuum claim first remove N,B_ext and test B or scale B=s Q_* on the specified physical trajectory at fixed h, seek locally bounded weak convergence and tight once-subtracted Cauchy transforms; then h->0 on the signed band. No assumption that the tested sequence is such a trajectory."
+  },
+  "decision": {
+    "reopen": "Derived finite canonical matching and physical rotating generator; physical limit with changes in both response parts <=max(1e-8,0.05 times magnitude) on the signed band over the last two refinements in each varied cutoff, plus uniform control beyond the grid. Re Z>=0 analytically and certified sup |L|<=1-1e-8 on the full open band wherever exterior gain is resolvably above one; certify <=1 in endpoint neighborhoods. Primary and any used secondary channel across posterior band.",
+    "retire_supported": "With physical normalization and its limit fixed, certified uniform Re Z<=1e-10 in the gain band with a guarded gain witness >1+1e-8, or prove no limit for the physically specified trajectory with the declared counterterm (analytic divergence or a rigorously separated subsequence difference >=1e-8). A finite, freely normalized surrogate or fixed-g instability alone is insufficient to retire the full line.",
+    "open": "Neither physical criterion established; diagnostic finite-response and limit failures may retire that particular surrogate only."
+  },
+  "kill_criterion_if_reopen": {
+    "source": "H1 and L1 frozen Wave 19F eligible long-file strain, with preferred XPHM-SpinTaylor remnant posterior per X19F",
+    "historical_alpha50_reference_only": [
+      1.1566773913053592,
+      1.1861611292898016
+    ],
+    "historical_gw190519_primary_alpha50_lower": 10.0,
+    "required": "Binding 19F off-source gated preflight and exchangeability, null controls, at least 370 independent windows and attainable bank-family p<=0.0027. Convert strain to the frozen detector template amplitude convention, with lower edge at least max(1.1861611292898016, same-event matched alpha_50). A later test can reject the band if p>0.0027 and a one-sided 95% lower confidence bound on recovery efficiency is >=0.95 over the entire band including the weakest amplitude and frozen phase/delay variations (or a calibrated 95% upper limit lies below the band). A historical alpha_50 alone has no GW250114 exclusion power.",
+    "allowed_now": "No strain or on-source echo statistic access; no strain freeze unless REOPEN. Bank policy unchanged."
+  }
+}
