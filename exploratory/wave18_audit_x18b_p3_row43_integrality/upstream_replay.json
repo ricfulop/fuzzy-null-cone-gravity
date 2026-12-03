@@ -1,0 +1,163 @@
+{
+  "upstream": "159077e3595d2048b13b52a5d4e840bd58877148",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "upstream_ancestry_exit": {
+    "35f67a9beda43ede9f3e26620517ffbb4a975e1b": 0,
+    "c3c4dca": 1,
+    "a0a5f68": 1,
+    "417c8be": 1
+  },
+  "audit_ancestry_exit": {
+    "35f67a9beda43ede9f3e26620517ffbb4a975e1b": 0,
+    "c3c4dca": 1,
+    "a0a5f68": 1,
+    "417c8be": 1
+  },
+  "committed_files": 73,
+  "mirror_byte_identical": true,
+  "text_control_hits": {},
+  "pytest": {
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 0
+  },
+  "lean": {
+    "theorems": 22,
+    "version": "4.36.0",
+    "warnings": 0,
+    "sorry": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "live_mutations_killed": 5
+  },
+  "reproduce_stages": [
+    "toric43",
+    "members43",
+    "smooth_gen_32003",
+    "smooth_gen_1000003",
+    "smooth_tun_32003",
+    "smooth_tun_1000003",
+    "smooth_e1s_32003",
+    "smooth_e1s_1000003",
+    "smooth_e0y_32003",
+    "smooth_e0y_1000003",
+    "hodge43",
+    "surfaces43",
+    "geometry43",
+    "rows7",
+    "phases43",
+    "phase_geometry43",
+    "parity43",
+    "analysis43",
+    "nl_escape43",
+    "gen_lean43",
+    "fig43",
+    "handoff43"
+  ],
+  "changed_json_bytes": [
+    "smooth_e0y_1000003.json",
+    "smooth_e0y_32003.json",
+    "smooth_e1s_1000003.json",
+    "smooth_e1s_32003.json",
+    "smooth_gen_1000003.json",
+    "smooth_gen_32003.json",
+    "smooth_tun_1000003.json",
+    "smooth_tun_32003.json",
+    "surfaces43.json"
+  ],
+  "changed_json_after_excluding_timing": [],
+  "mutations": [
+    {
+      "file": "track18b_handoff.json",
+      "field": [
+        "row43",
+        "obstruction",
+        "x_S"
+      ],
+      "old": "11/3",
+      "new": "4",
+      "test": "test_handoff_matches_fresh_build",
+      "failed_as_expected": true,
+      "status_line": "============================== 1 failed in 0.16s ==============================="
+    },
+    {
+      "file": "track18b_handoff.json",
+      "field": [
+        "row43",
+        "smith_L",
+        9
+      ],
+      "old": 144,
+      "new": 145,
+      "test": "test_handoff_matches_fresh_build",
+      "failed_as_expected": true,
+      "status_line": "============================== 1 failed in 0.14s ==============================="
+    },
+    {
+      "file": "track18b_handoff.json",
+      "field": [
+        "row43",
+        "N_D3"
+      ],
+      "old": "43",
+      "new": "44",
+      "test": "test_handoff_matches_fresh_build",
+      "failed_as_expected": true,
+      "status_line": "============================== 1 failed in 0.15s ==============================="
+    },
+    {
+      "file": "geometry43.json",
+      "field": [
+        "surfaces",
+        "E1s_section",
+        "x_S"
+      ],
+      "old": "11/3",
+      "new": "4",
+      "test": "test_handoff_matches_fresh_build",
+      "failed_as_expected": true,
+      "status_line": "============================== 1 failed in 0.19s ==============================="
+    },
+    {
+      "file": "geometry43.json",
+      "field": [
+        "smith_sage",
+        9
+      ],
+      "old": 144,
+      "new": 145,
+      "test": "test_row43_invariants",
+      "failed_as_expected": true,
+      "status_line": "============================== 1 failed in 0.14s ==============================="
+    },
+    {
+      "file": "geometry43.json",
+      "field": [
+        "N_D3"
+      ],
+      "old": "43",
+      "new": "44",
+      "test": "test_unique_flux_and_tadpole",
+      "failed_as_expected": true,
+      "status_line": "============================== 1 failed in 0.17s ==============================="
+    }
+  ],
+  "independent_x_test": {
+    "file": "geometry43.json",
+    "field": [
+      "surfaces",
+      "E1s_section",
+      "x_S"
+    ],
+    "old": "11/3",
+    "new": "4",
+    "test": "test_obstruction_pairing_recomputed",
+    "failed_as_expected": false,
+    "status_line": "============================== 1 passed in 0.11s ==============================="
+  },
+  "paired_x_mutation_detected": true
+}
