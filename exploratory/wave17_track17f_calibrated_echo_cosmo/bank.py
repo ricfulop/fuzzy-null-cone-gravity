@@ -7,7 +7,9 @@ Row classification (17E `wall_principle_handoff.json`, commit 37eb226, sha256 pi
   null_control (8)                           -> classical matched ingoing port (Z = 1, R = 0): no echo;
                                                 used as IMR-only injections (theory-preferred null)
   exclude_gain_flagged (24)                  -> excluded
-Every bank row is a conditional phenomenological injection: no derived nonzero echo prediction exists.
+Every bank row is a conditional phenomenological injection: no derived nonzero echo exists within the tested
+hypothesis class (17E; X17E). The claim is conditional: Paper II's projected self-energy Sigma_P has not been
+computed at a Kerr port.
 
 Pulse n of a row is h_n(w) = K_n(w) h0(w) (16E conventions: K_n = T_bh R_bh^(n-1) (R_w e^{-2ik r*_w})^n,
 h0 = taper(w) i/(w - w_220), symmetric-source closure), evaluated as a complex (one-sided, e^{-iwt}) time

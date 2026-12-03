@@ -1,6 +1,6 @@
 """Gate-matched, IMR-peak-referenced echo search: the stages of dossier v2 entry echo_gate_matched_imr_referenced_v2.
 
-usage: python3 -s echo_search.py <stage> [event]
+usage: python3 -s echo_search.py <stage> [event] [analysis: primary | secondary_transient_vetoed]
 stages (run in this order; the on-source echo statistic is computed only in 'onsource'):
   prep        whiten both detectors (cache) and record segments, blocks and whitening checks
   imr         fit the IMR peak per detector (on-source merger fit; not an echo statistic)
@@ -12,6 +12,7 @@ stages (run in this order; the on-source echo statistic is computed only in 'ons
   onsource    on-source statistic, per-row p, familywise P with Clopper-Pearson intervals, robustness
   combine     two-event Sidak and Fisher, summary -> echo_results.json
 """
+import json
 import math
 import sys
 import time
@@ -341,11 +342,32 @@ def stage_exchange(event):
     save("echo_exchangeability.json", res)
 
 
-def calibration_set(event, ts, tH):
+VETO_THRESH = 25.0
+ANALYSES = ("primary", "secondary_transient_vetoed")
+
+
+def anchor_max_abs(event, ts):
+    """Largest whitened |y| of either detector inside each anchor's validity window (uninjected data)."""
+    b = load("echo_background.json")[event]
+    s = {d: stream(event, d) for d in ec.DETS}
+    t0 = float(s["H1"]["t0"])
+    out = np.zeros(len(ts))
+    for i, t in enumerate(ts):
+        for d, sh in (("H1", 0.0), ("L1", b["L1_minus_H1_s"])):
+            a = t + sh - t0
+            lo = int(math.floor((a - ec.VALID_PAD_S[0]) * FS))
+            hi = int(math.ceil((a + b["latest_end_s"] + ec.VALID_PAD_S[1]) * FS))
+            out[i] = max(out[i], float(np.abs(s[d]["y"][lo:hi]).max()))
+    return out
+
+
+def calibration_set(event, ts, tH, analysis="primary"):
     ex = load("echo_exchangeability.json")[event]
-    if ex["primary"]["p_value_capped"] >= 0.01:
-        return np.ones(ts.size, bool), False
-    return np.abs(ts - tH) <= FALLBACK_S, True
+    mask = np.ones(ts.size, bool) if ex["primary"]["p_value_capped"] >= 0.01 else np.abs(ts - tH) <= FALLBACK_S
+    flagged = bool(ex["primary"]["p_value_capped"] < 0.01)
+    if analysis == "secondary_transient_vetoed":
+        mask &= anchor_max_abs(event, ts) <= VETO_THRESH
+    return mask, flagged
 
 
 def stage_literal(event):
@@ -468,14 +490,14 @@ def echo_signal(row, arrays, M, a, M_med, a_med, sec_per_M_med, phi, psi):
     return np.exp(1j * phi) * out, -lo
 
 
-def stage_inject(event, null_only=False):
+def stage_inject(event, null_only=False, analysis="primary"):
     from bank import load_templates
     S = Search(event)
     L = Local(S)
     arrays = load_templates()
     _, ts, lam_bg = background(event)
     tH = S.t0 + S.peak["H1"] / FS
-    cal_mask, flagged = calibration_set(event, ts, tH)
+    cal_mask, flagged = calibration_set(event, ts, tH, analysis)
     ts_c, lam_c = ts[cal_mask], lam_bg[cal_mask]
     N = ts_c.size
     order = np.argsort(np.abs(ts_c - tH))
@@ -554,9 +576,10 @@ def stage_inject(event, null_only=False):
         res["max_abs_peak_shift_samples"] = int(max(max(abs(v) for v in s.values()) for s in res["peak_shift_samples"]))
         res["pass"] = bool(res["ks_one_sided_p"] > 0.01)
         res["calibration_flagged"] = flagged
-        log(event, "null", {k: v for k, v in res.items() if k not in ("P_primary", "P_thermal", "peak_shift_samples")})
+        res["calibration_windows"] = int(N)
+        log(event, analysis, "null", {k: v for k, v in res.items() if k not in ("P_primary", "P_thermal", "peak_shift_samples")})
         allr = load("echo_null_controls.json") if (ec.HERE / "echo_null_controls.json").exists() else {}
-        allr[event] = res
+        allr.setdefault(event, {})[analysis] = res
         save("echo_null_controls.json", allr)
         return
 
@@ -586,7 +609,7 @@ def stage_inject(event, null_only=False):
             fam = "primary" if r["use"] == "conditional_injection" else "thermal"
             rec[p["row"]]["P"][p["j"]] = P_of(fam, k, lam[:, S.fam[fam]])
             rec[p["row"]]["snr1"][p["j"]] = math.sqrt(snr2)
-        log(event, "anchor", ai + 1, "of", N_INJ_ANCHORS, f"{time.time() - t_start:.0f}s")
+        log(event, analysis, "anchor", ai + 1, "of", N_INJ_ANCHORS, f"{time.time() - t_start:.0f}s")
     rows_out = []
     for ri, r in enumerate(S.rows):
         frac = (rec[ri]["P"] <= THRESH).mean(axis=0)
@@ -598,10 +621,10 @@ def stage_inject(event, null_only=False):
                          "echo_snr_at_alpha1_median": snr_med,
                          "echo_snr_at_alpha50": None if a50 is None else a50 * snr_med,
                          "false_positive_rate_alpha0": float(frac[0])})
-    np.savez(cache_dir("echo") / f"injections_{event}.npz", **{f"P_{ri}": rec[ri]["P"] for ri in rec},
+    np.savez(cache_dir("echo") / f"injections_{event}_{analysis}.npz", **{f"P_{ri}": rec[ri]["P"] for ri in rec},
              **{f"snr_{ri}": rec[ri]["snr1"] for ri in rec})
     allr = load("echo_injections.json") if (ec.HERE / "echo_injections.json").exists() else {}
-    allr[event] = {"alphas": ALPHAS.tolist(), "n_per_row": N_PER_ROW, "n_anchors": N_INJ_ANCHORS, "seed": SEED,
+    allr.setdefault(event, {})[analysis] = {"alphas": ALPHAS.tolist(), "n_per_row": N_PER_ROW, "n_anchors": N_INJ_ANCHORS, "seed": SEED,
                    "threshold": THRESH, "calibration_windows": int(N), "calibration_flagged": flagged,
                    "alpha_definition": "alpha = 1 is the 16E symmetric-source echo amplitude relative to the fitted ringdown amplitude A_d",
                    "rows": rows_out, "unsearchable_rows": S.unsearchable}
@@ -624,11 +647,24 @@ def crossing(frac, level):
 # ============================================================================================================
 def stage_onsource(event):
     S = Search(event)
+    lam_on = S.literal_lambda(S.peak, gated=True)
+    allr = load("echo_onsource.json") if (ec.HERE / "echo_onsource.json").exists() else {}
+    allr[event] = {}
+    for analysis in ANALYSES:
+        allr[event][analysis] = onsource_analysis(S, lam_on, analysis)
+    save("echo_onsource.json", allr)
+
+
+def onsource_analysis(S, lam_on, analysis):
+    event = S.event
     _, ts, lam_bg = background(event)
     tH = S.t0 + S.peak["H1"] / FS
-    cal_mask, flagged = calibration_set(event, ts, tH)
+    cal_mask, flagged = calibration_set(event, ts, tH, analysis)
     lam_c = lam_bg[cal_mask]
-    lam_on = S.literal_lambda(S.peak, gated=True)
+    if analysis == "secondary_transient_vetoed":
+        on_max = anchor_max_abs(event, [tH])[0]
+        if on_max > VETO_THRESH:
+            return {"vetoed": True, "onsource_max_abs_whitened": on_max}
     out = {"calibration_windows": int(lam_c.shape[0]), "calibration_flagged": flagged,
            "t_peak_gps": S.imr["t_peak_gps"], "chosen_scale": S.scale,
            "rows": [{"id": r["id"], "use": r["use"], "lambda_on": float(lam_on[i]),
@@ -654,10 +690,16 @@ def stage_onsource(event):
         r = ec.pooled_P(lam_c[:, S.fam["primary"]], lam_sc[S.fam["primary"]])
         rob[sc] = {"peak_shift_samples": {d: pk[d] - S.peak[d] for d in ec.DETS}, "P_primary": r["P"]}
     out["time_origin_robustness"] = rob
-    log(event, out["families"], rob)
-    allr = load("echo_onsource.json") if (ec.HERE / "echo_onsource.json").exists() else {}
-    allr[event] = out
-    save("echo_onsource.json", allr)
+    out["attainable_floor"] = {}
+    for fam, idx in S.fam.items():
+        if idx:
+            m = len(set(np.argmax(lam_c[:, idx], axis=0).tolist()))
+            out["attainable_floor"][fam] = {"distinct_row_maximizers": m,
+                                            "P_if_onsource_wins_one_row": (m + 1) / (lam_c.shape[0] + 1),
+                                            "P_if_onsource_wins_every_row": 1.0 / (lam_c.shape[0] + 1)}
+    out["vetoed"] = False
+    log(event, analysis, out["families"], rob)
+    return out
 
 
 def stage_combine():
@@ -668,41 +710,57 @@ def stage_combine():
     nul = load("echo_null_controls.json")
     ex = load("echo_exchangeability.json")
     lit = load("echo_literal_gate.json")
-    out = {"events": {}, "combined": {}}
-    for ev in on:
-        out["events"][ev] = {"P_primary": on[ev]["families"]["primary"]["P"],
-                             "P_primary_CI95": on[ev]["families"]["primary"]["P_CI95"],
-                             "n_windows": bg[ev]["n_windows"], "resolution_floor": bg[ev]["resolution_floor"],
-                             "exchangeability_primary_p_capped": ex[ev]["primary"]["p_value_capped"],
-                             "null_controls_ks_p": nul[ev]["ks_one_sided_p"], "null_controls_pass": nul[ev]["pass"],
-                             "literal_gate_pass": lit[ev]["pass"],
-                             "rows_alpha50_le_1": sum(1 for r in inj[ev]["rows"] if r["alpha_50"] is not None and r["alpha_50"] <= 1.0
-                                                      and r["family_for_P"] == "primary")}
-        for fam in ("thermal", "dilatation"):
-            if fam in on[ev]["families"]:
-                out["events"][ev][f"P_{fam}"] = on[ev]["families"][fam]["P"]
-    for fam in ("primary", "thermal", "dilatation"):
-        ps = [on[ev]["families"][fam]["P"] for ev in on if fam in on[ev]["families"]]
-        if len(ps) == 2:
-            pmin = min(ps)
-            fisher = -2 * sum(math.log(p) for p in ps)
-            out["combined"][fam] = {"sidak_two_event": ec.sidak(pmin, 2), "fisher_p": float(chi2.sf(fisher, 4)),
-                                    "fisher_note": "secondary; discrete permutation p-values make Fisher approximate"}
-    out["threshold"] = THRESH
-    p = out["combined"]["primary"]["sidak_two_event"]
-    out["echo_claim"] = bool(p <= THRESH and all(out["events"][e]["null_controls_pass"] for e in out["events"]))
+    out = {"threshold": THRESH, "analyses": {}}
+    for analysis in ANALYSES:
+        res = {"events": {}, "combined": {}}
+        for ev in on:
+            o = on[ev][analysis]
+            if o.get("vetoed"):
+                res["events"][ev] = {"vetoed": True}
+                continue
+            ij = inj[ev][analysis]
+            res["events"][ev] = {
+                "P_primary": o["families"]["primary"]["P"], "P_primary_CI95": o["families"]["primary"]["P_CI95"],
+                "count": o["families"]["primary"]["count"], "n_pool": o["families"]["primary"]["n_pool"],
+                "best_row": o["families"]["primary"]["best_row"], "min_row_p": o["families"]["primary"]["min_row_p"],
+                "calibration_windows": o["calibration_windows"], "attainable_floor": o["attainable_floor"],
+                "exchangeability_primary_p_capped": ex[ev]["primary"]["p_value_capped"],
+                "null_controls_ks_p": nul[ev][analysis]["ks_one_sided_p"], "null_controls_pass": nul[ev][analysis]["pass"],
+                "literal_gate_pass": lit[ev]["pass"],
+                "primary_rows_alpha50_reached": sum(1 for r in ij["rows"] if r["alpha_50"] is not None
+                                                    and r["family_for_P"] == "primary"),
+                "primary_rows_alpha50_le_1": sum(1 for r in ij["rows"] if r["alpha_50"] is not None and r["alpha_50"] <= 1.0
+                                                 and r["family_for_P"] == "primary"),
+                "time_origin_robustness": o["time_origin_robustness"]}
+            for fam in ("thermal", "dilatation"):
+                if fam in o["families"]:
+                    res["events"][ev][f"P_{fam}"] = o["families"][fam]["P"]
+                    res["events"][ev][f"P_{fam}_CI95"] = o["families"][fam]["P_CI95"]
+        for fam in ("primary", "thermal", "dilatation"):
+            ps = [on[ev][analysis]["families"][fam]["P"] for ev in on
+                  if not on[ev][analysis].get("vetoed") and fam in on[ev][analysis]["families"]]
+            if len(ps) == 2:
+                pmin = min(ps)
+                fisher = -2 * sum(math.log(p) for p in ps)
+                res["combined"][fam] = {"sidak_two_event": ec.sidak(pmin, 2), "fisher_p": float(chi2.sf(fisher, 4)),
+                                        "fisher_note": "secondary; discrete permutation p-values make Fisher approximate"}
+        res["echo_claim"] = bool("primary" in res["combined"] and res["combined"]["primary"]["sidak_two_event"] <= THRESH
+                                 and all(res["events"][e].get("null_controls_pass", False) for e in res["events"]))
+        out["analyses"][analysis] = res
+    out["bg_windows"] = {ev: bg[ev]["n_windows"] for ev in bg}
     save("echo_results.json", out)
-    log(out)
+    log(json.dumps(out["analyses"]["primary"]["combined"]))
 
 
 if __name__ == "__main__":
     st = sys.argv[1]
-    evs = [sys.argv[2]] if len(sys.argv) > 2 else list(ec.EVENTS)
+    evs = [sys.argv[2]] if len(sys.argv) > 2 and sys.argv[2] not in ("", "all") else list(ec.EVENTS)
     if st == "combine":
         stage_combine()
     else:
+        an = sys.argv[3] if len(sys.argv) > 3 else "primary"
         fn = {"prep": stage_prep, "imr": stage_imr, "background": stage_background, "exchange": stage_exchange,
-              "literal": stage_literal, "inject": stage_inject, "null": lambda e: stage_inject(e, null_only=True),
-              "onsource": stage_onsource}[st]
+              "literal": stage_literal, "inject": lambda e: stage_inject(e, analysis=an),
+              "null": lambda e: stage_inject(e, null_only=True, analysis=an), "onsource": stage_onsource}[st]
         for e in evs:
             fn(e)
