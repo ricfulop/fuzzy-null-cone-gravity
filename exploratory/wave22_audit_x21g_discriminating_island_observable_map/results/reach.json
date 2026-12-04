@@ -1,0 +1,226 @@
+{
+  "S3Beta22_single_row": {
+    "T6_target_abs": 0.09690416355430649,
+    "controls": {
+      "negative_g0_eighth": {
+        "closer_than_T6": true,
+        "target_abs": 0.0648855370091875
+      },
+      "negative_g2_only": {
+        "closer_than_T6": true,
+        "target_abs": 0.059341415647545914
+      },
+      "reverse_T6": {
+        "closer_than_T6": true,
+        "target_abs": 0.021845227222597925
+      }
+    },
+    "negative_g0_eighth_also_requires_N_below_this_minus_S": 0.12426023178088391,
+    "negative_g0_eighth_requires_S_below": 0.0432516226153822,
+    "negative_g0_eighth_requires_lambda_below": 0.0009105651523081706,
+    "reason_reverse": "S > 0 and C.T6 > 0 at every scanned E <= 1/10, so |S - v| < |S + v|",
+    "reverse_T6_separable_any_N_any_lambda": false
+  },
+  "X17C_full_16C_rows": {
+    "negative_tree_g0_exact": true,
+    "sign_flip_exact": true,
+    "source": "21G vendor/x17c/reach.json (X17C 8fda276), not rerun here"
+  },
+  "allowance_equals_violation_at_E": {
+    "negative_g0_eighth": 0.00022564941389069818,
+    "negative_g2_only": null,
+    "reverse_T6": 0.03353459927671836
+  },
+  "cf5_source_vs_g2_violation": {
+    "S_cf5": 0.02294701204268988,
+    "g2_violation_cf5": 0.0020751953125,
+    "ratio": 11.057760156100912
+  },
+  "controls_g0_times_lambda": {
+    "negative_g0_eighth": 0.00015625,
+    "reverse_T6": 4.7149658203125e-05
+  },
+  "higher_local_terms": {
+    "T6_g4_over_g2": 0.058823529411764705,
+    "breakeven_coefficients": {
+      "g5_sig2_sig3": {
+        "cf3_column": "0/1",
+        "cf5_column": "61211219/5468750000",
+        "coefficient_matching_each_violation_cf3": {
+          "negative_g0_eighth": null,
+          "negative_g2_only": null,
+          "reverse_T6": null
+        },
+        "coefficient_matching_each_violation_cf5": {
+          "negative_g0_eighth": 0.0,
+          "negative_g2_only": 0.18540268517172276,
+          "reverse_T6": 0.19476661436829623
+        }
+      },
+      "g6a_sig3_sq": {
+        "cf3_column": "0/1",
+        "cf5_column": "25512851771/54687500000000",
+        "coefficient_matching_each_violation_cf3": {
+          "negative_g0_eighth": null,
+          "negative_g2_only": null,
+          "reverse_T6": null
+        },
+        "coefficient_matching_each_violation_cf5": {
+          "negative_g0_eighth": 0.0,
+          "negative_g2_only": 4.448238271087463,
+          "reverse_T6": 4.6729005416547515
+        }
+      },
+      "g6b_sig2_cubed": {
+        "cf3_column": "279158659877285213/2349853515625000000000",
+        "cf5_column": "76538555313/3417968750000",
+        "coefficient_matching_each_violation_cf3": {
+          "negative_g0_eighth": 1052.203394235543,
+          "negative_g2_only": 0.31268194392405063,
+          "reverse_T6": 317.82423523313196
+        },
+        "coefficient_matching_each_violation_cf5": {
+          "negative_g0_eighth": 0.0,
+          "negative_g2_only": 0.09267163064765548,
+          "reverse_T6": 0.09735209461780732
+        }
+      }
+    },
+    "columns": {
+      "g0": [
+        "1/1",
+        "0/1"
+      ],
+      "g2": [
+        "783127/21875000",
+        "2/1"
+      ],
+      "g3": [
+        "0/1",
+        "313/2500"
+      ],
+      "g4": [
+        "25512851771/13671875000000",
+        "2349381/10937500"
+      ],
+      "g5_sig2_sig3": [
+        "0/1",
+        "61211219/5468750000"
+      ],
+      "g6a_sig3_sq": [
+        "0/1",
+        "25512851771/54687500000000"
+      ],
+      "g6b_sig2_cubed": [
+        "279158659877285213/2349853515625000000000",
+        "76538555313/3417968750000"
+      ]
+    },
+    "natural_size_g6_estimate_T6_continuation": 3.5903033088235294e-06,
+    "violation_projection_cf3": {
+      "negative_g0_eighth": 0.125,
+      "negative_g2_only": 3.714609095982143e-05,
+      "reverse_T6": 0.03775698655011951
+    },
+    "violation_projection_cf5": {
+      "negative_g0_eighth": 0.0,
+      "negative_g2_only": 0.0020751953125,
+      "reverse_T6": 0.0021800049162946427
+    }
+  },
+  "lambda_thresholds": {
+    "certified_any_IR_safe_cf3_weight_b_le_quarter": {
+      "negative_g0_eighth": {
+        "lambda_min_with_source": 0.07986051259131996,
+        "lambda_min_without_source": 2.50337462571627,
+        "source_at_that_lambda": 3.7933548672657187
+      },
+      "reverse_T6": {
+        "lambda_min_with_source": 0.08076917324656528,
+        "lambda_min_without_source": 8.287786097525393,
+        "source_at_that_lambda": 3.83651602673519
+      }
+    },
+    "numerical_joint_cf3_cf5_f2_LP": {
+      "negative_g0_eighth": {
+        "lambda_min_with_source": 0.15043621762326367,
+        "lambda_min_without_source": 8.750193171124177,
+        "source_at_that_lambda": 7.145683640356159
+      },
+      "reverse_T6": {
+        "lambda_min_with_source": 0.1513493857836188,
+        "lambda_min_without_source": 28.96878819867207,
+        "source_at_that_lambda": 7.189058905218807
+      }
+    }
+  },
+  "minimum_excludable_g0_at_lambda_1_800": {
+    "certified_S3Beta22": 358.1980634323875,
+    "certified_any_IR_safe_cf3_weight_b_le_quarter": 250.337462571627,
+    "certified_any_IR_safe_cf3_weight_b_lt_half": 90.18780108540733,
+    "numerical_S3Beta22_beta128": 5170.66161002522,
+    "numerical_joint_cf3_cf5_f2_LP": 875.0193171124178
+  },
+  "minimum_excludable_g0_times_lambda": {
+    "certified_S3Beta22": 0.4477475792904844,
+    "certified_any_IR_safe_cf3_weight_b_le_quarter": 0.31292182821453374,
+    "certified_any_IR_safe_cf3_weight_b_lt_half": 0.11273475135675916,
+    "numerical_S3Beta22_beta128": 6.463327012531526,
+    "numerical_joint_cf3_cf5_f2_LP": 1.0937741463905222
+  },
+  "minimum_excludable_g2_times_lambda_numerical_joint": 0.4530953230124869,
+  "one_loop_allowance_cf3_vs_E": [
+    {
+      "E": 0.1,
+      "allowance_cf3_lambda_1_800": 0.018105918427758213,
+      "ratio_to_negative_g0_eighth": 0.1448473474220657,
+      "ratio_to_negative_g2_only": 487.4245973107167,
+      "ratio_to_reverse_T6": 0.4795382280766499
+    },
+    {
+      "E": 0.03,
+      "allowance_cf3_lambda_1_800": 0.039760242737530295,
+      "ratio_to_negative_g0_eighth": 0.31808194190024236,
+      "ratio_to_negative_g2_only": 1070.3748822597895,
+      "ratio_to_reverse_T6": 1.0530565696696057
+    },
+    {
+      "E": 0.01,
+      "allowance_cf3_lambda_1_800": 0.059374695080501215,
+      "ratio_to_negative_g0_eighth": 0.4749975606440097,
+      "ratio_to_negative_g2_only": 1598.4103184564713,
+      "ratio_to_reverse_T6": 1.572548566652316
+    },
+    {
+      "E": 0.003,
+      "allowance_cf3_lambda_1_800": 0.08031158680502264,
+      "ratio_to_negative_g0_eighth": 0.6424926944401811,
+      "ratio_to_negative_g2_only": 2162.0467922692214,
+      "ratio_to_reverse_T6": 2.1270655882035276
+    },
+    {
+      "E": 0.001,
+      "allowance_cf3_lambda_1_800": 0.09929745191692911,
+      "ratio_to_negative_g0_eighth": 0.7943796153354329,
+      "ratio_to_negative_g2_only": 2673.160199395755,
+      "ratio_to_reverse_T6": 2.629909348965637
+    },
+    {
+      "E": 0.0001,
+      "allowance_cf3_lambda_1_800": 0.13904986145190612,
+      "ratio_to_negative_g0_eighth": 1.112398891615249,
+      "ratio_to_negative_g2_only": 3743.324206100382,
+      "ratio_to_reverse_T6": 3.6827584549770163
+    }
+  ],
+  "reflection_lemma": {
+    "consequence_one_loop": "a sign control can be separated from T6 only through the one-loop source S (order lambda ln(1/E)) or through rows touching q = 0, which diverge at one loop in D = 4",
+    "statement": "IR-safe rows (weights vanishing near q = 0): heavy image H of [0, cap] is centrally symmetric about 0; at tree level the island is invariant under c -> -c, so reverse_T6 is inside whenever T6 is, for every finite system of such rows.",
+    "status": "CERTIFIED analytic lemma (Legendre/Wigner completeness at z = +-1) with numerical illustration"
+  },
+  "shortfall_factor_certified": 2002.699700573016,
+  "shortfall_factor_g2_numerical_joint": 349341.8245758393,
+  "shortfall_factor_numerical_joint": 7000.154536899342,
+  "verdict": "NOT ACHIEVABLE",
+  "verdict_scope": "capped complete-spin box-unitarity class with IR-safe rows at lambda = 1/800; certified for every single row and, at tree level, for reverse_T6 in every joint system; numerical (finite-basis LP) for g0/8 and g2-only in the joint cf3+cf5+f2 system"
+}

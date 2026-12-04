@@ -1,0 +1,110 @@
+{
+  "ET_proxy_max_rel_difference": 0.0,
+  "amendment": "ET proxy: the cited forecast covers -1PN to 3.5PN only, so any 5PN-8PN or coefficient reach (including the 1e-4 precision) is an extrapolation",
+  "inverse_lengths_max_rel_difference": 0.0,
+  "log10_fractional": {
+    "a3": {
+      "binary_10km_single_scale": {
+        "illustrative_string": -142.81925411945258,
+        "unreduced_Planck": -155.16596026566603
+      },
+      "lab_kinematic_10TeV": {
+        "illustrative_string": -48.0,
+        "unreduced_Planck": -60.34670614621344
+      }
+    },
+    "f0": {
+      "binary_10km_single_scale": {
+        "illustrative_string": -214.22888117917887,
+        "unreduced_Planck": -232.74894039849903
+      },
+      "lab_kinematic_10TeV": {
+        "illustrative_string": -72.0,
+        "unreduced_Planck": -90.52005921932016
+      }
+    },
+    "g0": {
+      "binary_10km_single_scale": {
+        "illustrative_string": -214.22888117917887,
+        "unreduced_Planck": -232.74894039849903
+      },
+      "lab_kinematic_10TeV": {
+        "illustrative_string": -72.0,
+        "unreduced_Planck": -90.52005921932016
+      }
+    },
+    "g2": {
+      "binary_10km_single_scale": {
+        "illustrative_string": -357.04813529863145,
+        "unreduced_Planck": -387.9149006641651
+      },
+      "lab_kinematic_10TeV": {
+        "illustrative_string": -120.0,
+        "unreduced_Planck": -150.8667653655336
+      }
+    },
+    "g3": {
+      "binary_10km_single_scale": {
+        "illustrative_string": -428.45776235835774,
+        "unreduced_Planck": -465.49788079699806
+      },
+      "lab_kinematic_10TeV": {
+        "illustrative_string": -144.0,
+        "unreduced_Planck": -181.04011843864032
+      }
+    },
+    "g4": {
+      "binary_10km_single_scale": {
+        "illustrative_string": -499.86738941808403,
+        "unreduced_Planck": -543.0808609298311
+      },
+      "lab_kinematic_10TeV": {
+        "illustrative_string": -168.0,
+        "unreduced_Planck": -211.21347151174706
+      }
+    }
+  },
+  "max_abs_log10_difference_vs_audited": 1.1368683772161603e-13,
+  "no_high_gap_probe": "CONFIRMED",
+  "powers": {
+    "a3": 4,
+    "f0": 6,
+    "g0": 6,
+    "g2": 10,
+    "g3": 12,
+    "g4": 14
+  },
+  "powers_match": {
+    "a3": true,
+    "f0": true,
+    "g0": true,
+    "g2": true,
+    "g3": true,
+    "g4": true
+  },
+  "sources_verified": {
+    "2511.07520": "Begnoni et al. v2; PN deformation forecast -1PN..3.5PN; not coefficient-specific",
+    "2610.36728": "Zhu, GW230627_015337; Table III limits 17.1, 11.1, 18.3 km (90 % one-sided)"
+  },
+  "thresholds": {
+    "CE": "no source verified in this audit; same km curvature scale as ET, so the same order",
+    "ET_quartic_threshold_GeV_auditor_scaling": 2.3231043270655826e-20,
+    "LISA_illustrative": {
+      "illustrative_length_km": 100000.0,
+      "inverse_length_GeV": 1.973269804e-24,
+      "r_g_km_for_1e6_Msun": 1476600.0
+    },
+    "LVK_cubic_threshold_GeV_unit_coefficient": 1.7777205441441442e-20,
+    "LVK_inverse_lengths_GeV": {
+      "cubic_model_1_km": 1.1539589497076022e-20,
+      "cubic_model_2_km": 1.7777205441441442e-20,
+      "quartic_model_km": 1.0782895103825136e-20
+    },
+    "LVK_quartic_threshold_GeV_unit_coefficient": 1.0782895103825136e-20,
+    "log10_coefficient_needed_for_LVK_quartic_at_gap": {
+      "illustrative_string": 215.80358771756147,
+      "unreduced_Planck": 234.3236469368816
+    },
+    "statement": "every current or planned GW probe tests gaps M <~ 1e-19 GeV for |c| <~ 1e6; a string or Planck gap would need |c| ~ 10^216 to 10^234"
+  }
+}

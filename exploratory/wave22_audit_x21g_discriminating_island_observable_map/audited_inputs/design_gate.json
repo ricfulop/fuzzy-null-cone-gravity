@@ -1,0 +1,45 @@
+{
+  "wave": "21G",
+  "frozen_brief_sha256": "4e73bd37c15cf761360351035462d1020e9bbdbef7960637d248f579f2caa2a6",
+  "core_link": "Link 1 / Gate 3",
+  "model": {
+    "name": "T6 smooth cf3 projection, rank one",
+    "meaning": "Necessary projected moment successor to H(300,1000), with a common spectral density in this one row. It projects away the other sum rules and is an outer screen, with no sufficiency claim for a multivariate island.",
+    "lambda": "1/800",
+    "lambda_scan_fixed_light": ["1/1600", "1/800", "1/400", "1/200", "1/100"],
+    "16C_comparison_lambda": "0.02173661619638152",
+    "16C_comparison_light": {"real_scalars": 4, "Weyl": 45, "vectors": 12, "gravitinos": 0, "graviton": 1},
+    "light": {"real_scalars": 70, "Weyl": 56, "vectors": 28, "gravitinos": 8, "graviton": 1},
+    "gap_x": "m^2/M_gap^2",
+    "coordinates": ["g0", "g2", "g3", "g4"],
+    "scale_powers": [6, 10, 12, 14],
+    "E": "1/100",
+    "p_min": "1/100",
+    "q_lower_over_E_squared": [2, 4, 8, 16],
+    "q_baseline_lower_over_E_squared": 4,
+    "q_upper": "1/4",
+    "source": "16C pure GR plus minimally coupled massless light loops, evaluated as a cf3 contour with q varying, N=8 counts. The Einstein pole contribution vanishes exactly in cf3.",
+    "contacts": "Bare residue plus 16C cut-matched contact contour. Use validated Arb enclosures or declare numerical or dyadic-model scope.",
+    "grid": "16C geometric segments [1,1.4,30,4000] with [5,9,4] times factor intervals; extend last segment by 9 (factor 4) or 18 (factor 8) nodes to X about 62710; edges geometric midpoints, first 1 and last X. Exact binary node parameters if used as fixed model inputs.",
+    "grid_factors": [4, 8],
+    "j0_scan": [500, 1000, 3000],
+    "nominal_split": "J_A=max(j0,ceil(300 sqrt(x))) where explicit spin evaluation is used; an alternative analytically optimized sqrt(x) support bound may bound all spins jointly without changing the model.",
+    "cap": "2 (2J+1) Delta x / (pi lambda x^3), independent scalar or 0 <= W <= cap I for each 2x2 block; continuum uses density per dx",
+    "large_mass": "Bound [X,infinity) independently for the new separator, even when [1,X] is closed.",
+    "slice": "MHV; a3=0 only as the unbroken SUSY Ward-identity statement; general a3 and f0 not estimated."
+  },
+  "families": [
+    {"id": "V224", "role": "pinned cancellation comparator only"},
+    {"id": "S3-Beta22", "role": "both signs of normalized cf3 projection using w(q)dq = 30 t^2(1-t)^2 dt, t=(q-a)/(b-a); no other new families"}
+  ],
+  "verdict": {
+    "PASS": "Complete-spin discrimination with exact certificates, at least one valid nearby control stably excluded, T6 exact inside, continuum mass closed and scope stated.",
+    "PARTIAL": "A discriminating projected model with exact inside and outside evidence but with a missing promotion requirement, reported explicitly.",
+    "STOP": "Certified structural obstruction for all frozen new families.",
+    "OPEN": "No certified obstruction and the relevant certificate or physical separation is unresolved."
+  },
+  "controls": "controls.json",
+  "physical_stability": "Require stated loop source/column intervals and scan the frozen q and lambda choices, grid and spin proof split. Report finite target shifts as margins; unknown vacuum conversion stays open.",
+  "reachability": {"positive": "synthetic(8) -> PASS", "cancellation": "synthetic(0) -> STOP"},
+  "multiplicity": "No observational test is frozen or conducted in 21G. The map is analytic, with no look-elsewhere decision."
+}

@@ -1,0 +1,131 @@
+{
+  "also_informs": [
+    "Link 3 C5",
+    "Link 4"
+  ],
+  "audit": "X21G",
+  "audit_lean": {
+    "axioms_standard": true,
+    "mutations_rejected": 6,
+    "theorems": 14
+  },
+  "audited_track": "21G",
+  "c5_interface": "COMPLETE-AND-TESTABLE; VALIDATION UNSATISFIABLE IN CURRENT METHOD CLASS",
+  "certificates": "VERIFIED_PASS",
+  "certs_recheck": {
+    "T6_ray_tight_binned4": [
+      19675,
+      433575
+    ],
+    "T6_ray_tight_continuum": [
+      18704,
+      431797
+    ],
+    "inner_continuum_moment": [
+      -652.2247999766307,
+      702.0177748253537
+    ],
+    "mismatches": 0,
+    "numerical_support_times_lambda_beta128": 6.463327012531526,
+    "numerical_support_times_lambda_beta64": 6.351620146523094,
+    "witnesses_below_cap": true
+  },
+  "commits": {
+    "audited": "f7c90c887a34bfe9329a38c5f0b914ca70c1e331",
+    "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+    "gate": "cca9bd430b0a8841b3c947cfb70ff25e59261efb"
+  },
+  "controls_one_loop": {
+    "negative_g0_eighth": "VALID_ONLY_FOR_E_ABOVE_2.3e-4",
+    "negative_g2_only": "INVALID_AT_FROZEN_E",
+    "reverse_T6": "INVALID_AT_FROZEN_E"
+  },
+  "core_link": "Link 1 / Gate 3",
+  "files_sha256": {
+    "decisions.tsv": "76bb7d18f9632fac57cf6f5f936ee7aa661db1ec32762903bcee65dac4d21b69",
+    "findings.tsv": "72f6c5b10677a32b33a962adf862cb97a37d7ca336a18f9fe6b23537c8cc3b1f",
+    "lean/X21G.lean": "20f193e6393ebaf9a815fbb270762eb0d157e99de0fb664425043327fc8debcb",
+    "lean/status.json": "19d0b565c09725de76b2785443b1384e7dc8e5cff6a27ed795da4d2cebd06fd8",
+    "report.md": "65d796196955bc5cee5d244f8f813dbdbc678272da785f645c20f427b7cdd593",
+    "results/certs.json": "2dd8fd625a30d56d67f0565f24f9dff84eed191a88b8e0099095170af6acd6fe",
+    "results/gate.json": "b03205acc4c9c4a6bde80475ecabc5002e84b4f594d8be0920474717eba34788",
+    "results/joint_lp.json": "a6414f2fd6ed51b207ba62e4b64d7a8b0ef5fb909b3a6feab31d397d5f05319c",
+    "results/observable.json": "578d0cbc88ee9ea86f7b5ecea14f8f63797463188fcba033024665a8ec1df019",
+    "results/one_loop.json": "2bd12ddd7542b5ce608165df45849047ee84ae3db93bbb540d665e39d59eb0c5",
+    "results/reach.json": "03eb9cdc96592634b522d2fd4be980adcdedee7fee153f25ef9265a97842c697",
+    "results/replay.json": "5003dea05313d54181c445a0133a3f6abe01f30e3f3baa594b2beaa1024c9f90",
+    "results/residues.json": "95dc1861e8fddde253147f31ceec464f2cdd2c40e0adb9ae24b9998dbf670d84",
+    "results/support.json": "2d268bab4b9dd4899d71dc63195db4331a2225a6a9c801d7b73f5a8a07ce44a2"
+  },
+  "gate_integrity": "VERIFIED_PASS",
+  "link1_recommendation": "RE-SCOPE C5 TO AN INCLUSION-ONLY CONSISTENCY TEST AND STOP DRILLING THE CAPPED ISLAND",
+  "link4_statement": "No Link 1 coefficient can supply an experimental falsifier for any gap above about 1e-18 GeV; LVK reaches M below about 1e-20 GeV |c|^(1/p).",
+  "no_high_gap_probe": "CONFIRMED",
+  "observable": {
+    "LVK_quartic_threshold_GeV": 1.0782895103825136e-20,
+    "log10_coefficient_needed_string_gap": 215.80358771756147
+  },
+  "observable_map": "VERIFIED_PASS",
+  "one_line_verdict": "21G arithmetic reproduces exactly; Einstein-pole cancellation TREE-ONLY; physical reach NOT ACHIEVABLE in the capped complete-spin IR-safe class",
+  "one_loop": {
+    "allowance_equals_violation_E_negative_g0_eighth": 0.00022564941389069818,
+    "allowance_equals_violation_E_reverse_T6": 0.03353459927671836,
+    "cf3_S_A_per_lambda": -15.825953602568504,
+    "cf3_S_B_per_lambda": -6.875501567743061,
+    "cf3_source_nominal": 0.05937469508050119,
+    "cf5_source_nominal": 0.02294701204268988,
+    "cf5_source_over_g2_violation": 11.057760156100912,
+    "g0_column": 0.9940818542470713
+  },
+  "physical_reach": "NOT ACHIEVABLE",
+  "pole_cancellation": "TREE-ONLY",
+  "pr_opened": false,
+  "pushed": false,
+  "reach": {
+    "every_control_closer_to_centre_than_T6": true,
+    "joint_lp_refinement_change": 0.012078688547235927,
+    "min_excludable_g0_times_lambda_certified_single_row": 0.31292182821453374,
+    "min_excludable_g0_times_lambda_numerical_joint": 1.0937741463905222,
+    "min_excludable_g2_times_lambda_numerical_joint": 0.4530953230124869,
+    "shortfall_g0_eighth_certified": 2002.699700573016,
+    "shortfall_g0_eighth_numerical_joint": 7000.154536899342
+  },
+  "remote_spend_usd": 0,
+  "replay_21G": {
+    "lean_exit": 0,
+    "lean_theorems": 8,
+    "pytest_passed": 59,
+    "tree_byte_identical_after_regeneration": true
+  },
+  "schema_version": 1,
+  "severity_21G": {
+    "F1": "VERIFIED_PASS",
+    "F2": "VERIFIED_PASS",
+    "F3": "VERIFIED_PASS",
+    "F4": "MAJOR",
+    "F5": "MINOR",
+    "F6": "OPEN",
+    "F7": "MAJOR",
+    "F8": "VERIFIED_PASS",
+    "F9": "MINOR"
+  },
+  "severity_audit": {
+    "A1": "MINOR",
+    "A2": "MAJOR",
+    "A3": "MAJOR",
+    "A4": "MINOR",
+    "A5": "MINOR",
+    "A6": "MINOR",
+    "A7": "MINOR",
+    "A8": "VERIFIED_PASS",
+    "A9": "VERIFIED_PASS"
+  },
+  "tally": {
+    "CRITICAL": 0,
+    "MAJOR": 4,
+    "MINOR": 7,
+    "OPEN": 1,
+    "VERIFIED_PASS": 6
+  },
+  "wave": "22"
+}

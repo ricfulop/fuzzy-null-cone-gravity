@@ -1,0 +1,19 @@
+{
+  "coordinate_order": ["g0", "g2", "g3", "g4"],
+  "T6": ["309/8192", "17/16384", "3/4096", "1/16384"],
+  "tree_reference": {
+    "assumptions": "Leading perturbative massive-cut dispersion relation, stripped Einstein normalization, sufficiently convergent forward massive spectral integrals and analytic light subtraction. The finite-q Einstein source is exactly zero in cf3 and cf5: the rational pole is 1/[q s(q-s)] and the residues at s=0,q cancel for these weights. In the subtracted forward massive moment g0 >= 0 and the next even forward moment 2g2 >= 0. Zero Einstein allowance here is a tree contact statement. Finite-q signed heavy support and finite one-loop matching are separate; each negative control qualifies for physical one-loop PASS only if a matching-aware allowance smaller than the violation is established.",
+    "origin": "No sign violation. An origin outside proof alone would not count."
+  },
+  "nearby": {
+    "reverse_T6": {"point": ["-309/8192", "-17/16384", "-3/4096", "-1/16384"], "violation": "309/8192 in forward g0, sign reversal at the benchmark scale", "kind": "tree positivity"},
+    "negative_g0_eighth": {"point": ["-1/8", "0", "0", "0"], "violation": "1/8 in forward g0, about 3.31 times T6 g0", "kind": "tree positivity"},
+    "negative_g2_only": {"point": ["0", "-17/16384", "0", "0"], "violation": "17/8192 in the s^2 forward coefficient, at the T6 g2 scale", "kind": "tree positivity"}
+  },
+  "comparators": {
+    "origin": ["0", "0", "0", "0"],
+    "audit_negative_g0": ["-10", "0", "0", "0"],
+    "positive_ray_scales": [10, 100, 1000, 10000, 85954, 100000, 1000000],
+    "negative_ray_scales": [1000, 10000, 100000, 1000000]
+  }
+}
