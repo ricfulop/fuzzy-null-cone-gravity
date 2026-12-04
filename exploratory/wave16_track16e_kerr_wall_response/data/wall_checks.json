@@ -1,0 +1,436 @@
+{
+ "T_H": 0.0334137407636467,
+ "spin": 0.69,
+ "tolerances": {
+  "passivity": 0.0,
+  "uhp_minRe": -1e-12,
+  "boundary": 1e-05,
+  "kk": 1e-06,
+  "kk_thermal": 1e-05,
+  "kms": 1e-10,
+  "fdt": 1e-10
+ },
+ "families": [
+  {
+   "label": "A_ohmic(gamma=0)",
+   "free_parameters": [
+    "gamma"
+   ],
+   "min_ReZ_real": 0.0,
+   "max_absR_real": 1.0,
+   "min_ReZ_uhp": 0.0,
+   "max_absR_uhp": 1.0,
+   "boundary_limit_max_abs": 0.0,
+   "boundary_limit_y": 1e-06,
+   "boundary_limit_note": "Richardson: |2 Z(x + i y/2) - Z(x + i y) - Z(x)| (removes the O(y) term)",
+   "forward_kk_max_abs_err": 0.0,
+   "inverse_kk_max_abs_err": 0.0,
+   "kk_note": "Z = gamma is constant: both Hilbert transforms vanish identically",
+   "kms_ratio_max_rel_err": 0.0,
+   "fdt_max_rel_err": 0.0,
+   "min_G_greater": 0.0,
+   "min_G_lesser": 0.0,
+   "n_superradiant_points": 60,
+   "kms_vacuous": true,
+   "pass": true
+  },
+  {
+   "label": "A_ohmic(gamma=0.1)",
+   "free_parameters": [
+    "gamma"
+   ],
+   "min_ReZ_real": 0.1,
+   "max_absR_real": 0.8181818181818181,
+   "min_ReZ_uhp": 0.1,
+   "max_absR_uhp": 0.8181818181818181,
+   "boundary_limit_max_abs": 0.0,
+   "boundary_limit_y": 1e-06,
+   "boundary_limit_note": "Richardson: |2 Z(x + i y/2) - Z(x + i y) - Z(x)| (removes the O(y) term)",
+   "forward_kk_max_abs_err": 0.0,
+   "inverse_kk_max_abs_err": 0.0,
+   "kk_note": "Z = gamma is constant: both Hilbert transforms vanish identically",
+   "kms_ratio_max_rel_err": 3.8478561273837586e-16,
+   "fdt_max_rel_err": 6.938893903907228e-17,
+   "kms_vacuous": false,
+   "min_G_greater": 4.046660060710272e-27,
+   "min_G_lesser": 4.046660060710272e-27,
+   "n_superradiant_points": 60,
+   "pass": true
+  },
+  {
+   "label": "A_ohmic(gamma=0.5)",
+   "free_parameters": [
+    "gamma"
+   ],
+   "min_ReZ_real": 0.5,
+   "max_absR_real": 0.3333333333333333,
+   "min_ReZ_uhp": 0.5,
+   "max_absR_uhp": 0.3333333333333333,
+   "boundary_limit_max_abs": 0.0,
+   "boundary_limit_y": 1e-06,
+   "boundary_limit_note": "Richardson: |2 Z(x + i y/2) - Z(x + i y) - Z(x)| (removes the O(y) term)",
+   "forward_kk_max_abs_err": 0.0,
+   "inverse_kk_max_abs_err": 0.0,
+   "kk_note": "Z = gamma is constant: both Hilbert transforms vanish identically",
+   "kms_ratio_max_rel_err": 4.3036990312497687e-16,
+   "fdt_max_rel_err": 5.551115123125783e-17,
+   "kms_vacuous": false,
+   "min_G_greater": 2.023330030355136e-26,
+   "min_G_lesser": 2.023330030355136e-26,
+   "n_superradiant_points": 60,
+   "pass": true
+  },
+  {
+   "label": "A_ohmic(gamma=1)",
+   "free_parameters": [
+    "gamma"
+   ],
+   "min_ReZ_real": 1.0,
+   "max_absR_real": 0.0,
+   "min_ReZ_uhp": 1.0,
+   "max_absR_uhp": 0.0,
+   "boundary_limit_max_abs": 0.0,
+   "boundary_limit_y": 1e-06,
+   "boundary_limit_note": "Richardson: |2 Z(x + i y/2) - Z(x + i y) - Z(x)| (removes the O(y) term)",
+   "forward_kk_max_abs_err": 0.0,
+   "inverse_kk_max_abs_err": 0.0,
+   "kk_note": "Z = gamma is constant: both Hilbert transforms vanish identically",
+   "kms_ratio_max_rel_err": 4.3036990312497687e-16,
+   "fdt_max_rel_err": 5.551115123125783e-17,
+   "kms_vacuous": false,
+   "min_G_greater": 4.046660060710272e-26,
+   "min_G_lesser": 4.046660060710272e-26,
+   "n_superradiant_points": 60,
+   "pass": true
+  },
+  {
+   "label": "A_ohmic(gamma=2)",
+   "free_parameters": [
+    "gamma"
+   ],
+   "min_ReZ_real": 2.0,
+   "max_absR_real": 0.3333333333333333,
+   "min_ReZ_uhp": 2.0,
+   "max_absR_uhp": 0.3333333333333333,
+   "boundary_limit_max_abs": 0.0,
+   "boundary_limit_y": 1e-06,
+   "boundary_limit_note": "Richardson: |2 Z(x + i y/2) - Z(x + i y) - Z(x)| (removes the O(y) term)",
+   "forward_kk_max_abs_err": 0.0,
+   "inverse_kk_max_abs_err": 0.0,
+   "kk_note": "Z = gamma is constant: both Hilbert transforms vanish identically",
+   "kms_ratio_max_rel_err": 4.3036990312497687e-16,
+   "fdt_max_rel_err": 5.551115123125783e-17,
+   "kms_vacuous": false,
+   "min_G_greater": 8.093320121420544e-26,
+   "min_G_lesser": 8.093320121420544e-26,
+   "n_superradiant_points": 60,
+   "pass": true
+  },
+  {
+   "label": "A_ohmic(gamma=10)",
+   "free_parameters": [
+    "gamma"
+   ],
+   "min_ReZ_real": 10.0,
+   "max_absR_real": 0.8181818181818182,
+   "min_ReZ_uhp": 10.0,
+   "max_absR_uhp": 0.8181818181818182,
+   "boundary_limit_max_abs": 0.0,
+   "boundary_limit_y": 1e-06,
+   "boundary_limit_note": "Richardson: |2 Z(x + i y/2) - Z(x + i y) - Z(x)| (removes the O(y) term)",
+   "forward_kk_max_abs_err": 0.0,
+   "inverse_kk_max_abs_err": 0.0,
+   "kk_note": "Z = gamma is constant: both Hilbert transforms vanish identically",
+   "kms_ratio_max_rel_err": 6.413093545639598e-16,
+   "fdt_max_rel_err": 8.881784197001253e-17,
+   "kms_vacuous": false,
+   "min_G_greater": 4.0466600607102723e-25,
+   "min_G_lesser": 4.0466600607102723e-25,
+   "n_superradiant_points": 60,
+   "pass": true
+  },
+  {
+   "label": "B_drude(gamma=0.5, W=0.1)",
+   "free_parameters": [
+    "W",
+    "gamma"
+   ],
+   "min_ReZ_real": 0.0005549389567147615,
+   "max_absR_real": 0.9988910448487762,
+   "min_ReZ_uhp": 0.0012592884995041396,
+   "max_absR_uhp": 0.9974861518355296,
+   "boundary_limit_max_abs": 2.357133290884786e-11,
+   "boundary_limit_y": 1e-06,
+   "boundary_limit_note": "Richardson: |2 Z(x + i y/2) - Z(x + i y) - Z(x)| (removes the O(y) term)",
+   "forward_kk_max_abs_err": 2.0816681711721685e-16,
+   "inverse_kk_max_abs_err": 5.551115123125783e-17,
+   "kms_ratio_max_rel_err": 5.765993380429789e-16,
+   "fdt_max_rel_err": 2.776472137572315e-16,
+   "kms_vacuous": false,
+   "min_G_greater": 5.045710798890615e-29,
+   "min_G_lesser": 5.045710798890615e-29,
+   "n_superradiant_points": 60,
+   "pass": true
+  },
+  {
+   "label": "B_drude(gamma=0.5, W=1)",
+   "free_parameters": [
+    "W",
+    "gamma"
+   ],
+   "min_ReZ_real": 0.05,
+   "max_absR_real": 0.9067647005823629,
+   "min_ReZ_uhp": 0.044000000000000004,
+   "max_absR_uhp": 0.9157139892410419,
+   "boundary_limit_max_abs": 2.4997215196873774e-13,
+   "boundary_limit_y": 1e-06,
+   "boundary_limit_note": "Richardson: |2 Z(x + i y/2) - Z(x + i y) - Z(x)| (removes the O(y) term)",
+   "forward_kk_max_abs_err": 1.9734214262712158e-14,
+   "inverse_kk_max_abs_err": 1.3516965324811281e-14,
+   "kms_ratio_max_rel_err": 5.765993380429789e-16,
+   "fdt_max_rel_err": 2.2209700340863356e-16,
+   "kms_vacuous": false,
+   "min_G_greater": 4.046660060710272e-27,
+   "min_G_lesser": 4.046660060710272e-27,
+   "n_superradiant_points": 60,
+   "pass": true
+  },
+  {
+   "label": "B_drude(gamma=1, W=0.1)",
+   "free_parameters": [
+    "W",
+    "gamma"
+   ],
+   "min_ReZ_real": 0.001109877913429523,
+   "max_absR_real": 0.9977851578566092,
+   "min_ReZ_uhp": 0.002518576999008279,
+   "max_absR_uhp": 0.9949879358443231,
+   "boundary_limit_max_abs": 4.714266581769572e-11,
+   "boundary_limit_y": 1e-06,
+   "boundary_limit_note": "Richardson: |2 Z(x + i y/2) - Z(x + i y) - Z(x)| (removes the O(y) term)",
+   "forward_kk_max_abs_err": 4.163336342344337e-16,
+   "inverse_kk_max_abs_err": 1.1102230246251565e-16,
+   "kms_ratio_max_rel_err": 5.765993380429789e-16,
+   "fdt_max_rel_err": 2.776472137572315e-16,
+   "kms_vacuous": false,
+   "min_G_greater": 1.009142159778123e-28,
+   "min_G_lesser": 1.009142159778123e-28,
+   "n_superradiant_points": 60,
+   "pass": true
+  },
+  {
+   "label": "B_drude(gamma=1, W=1)",
+   "free_parameters": [
+    "W",
+    "gamma"
+   ],
+   "min_ReZ_real": 0.1,
+   "max_absR_real": 0.8320502943378437,
+   "min_ReZ_uhp": 0.08800000000000001,
+   "max_absR_uhp": 0.8382736442849092,
+   "boundary_limit_max_abs": 4.999443039374755e-13,
+   "boundary_limit_y": 1e-06,
+   "boundary_limit_note": "Richardson: |2 Z(x + i y/2) - Z(x + i y) - Z(x)| (removes the O(y) term)",
+   "forward_kk_max_abs_err": 3.9468428525424315e-14,
+   "inverse_kk_max_abs_err": 2.7033930649622562e-14,
+   "kms_ratio_max_rel_err": 5.765993380429789e-16,
+   "fdt_max_rel_err": 2.2209700340863356e-16,
+   "kms_vacuous": false,
+   "min_G_greater": 8.093320121420544e-27,
+   "min_G_lesser": 8.093320121420544e-27,
+   "n_superradiant_points": 60,
+   "pass": true
+  },
+  {
+   "label": "C_thermal_ohmic(gamma=0.5, T=0.0334137)",
+   "free_parameters": [
+    "T",
+    "gamma"
+   ],
+   "min_ReZ_real": 0.0,
+   "max_absR_real": 1.0,
+   "min_ReZ_uhp": 0.08070926774635268,
+   "max_absR_uhp": 0.8506364844734624,
+   "boundary_limit_max_abs": 3.179776091409906e-07,
+   "boundary_limit_y": 0.0001,
+   "boundary_limit_note": "Richardson: |2 Z(x + i y/2) - Z(x + i y) - Z(x)| (removes the O(y) term)",
+   "forward_kk_max_abs_err": null,
+   "kk_note": "forward KK is the construction of Im Z for family C; it is tested independently by the boundary limit of the UHP Cauchy integral",
+   "inverse_kk_max_abs_err": 2.1075842061768144e-06,
+   "kms_ratio_max_rel_err": 3.8478561273837586e-16,
+   "fdt_max_rel_err": 5.5511151231269e-17,
+   "min_G_greater": 2.023330030354729e-26,
+   "min_G_lesser": 2.023330030354729e-26,
+   "n_superradiant_points": 60,
+   "pass": true
+  },
+  {
+   "label": "C_thermal_ohmic(gamma=1, T=0.0334137)",
+   "free_parameters": [
+    "T",
+    "gamma"
+   ],
+   "min_ReZ_real": 0.0,
+   "max_absR_real": 1.0,
+   "min_ReZ_uhp": 0.16141853549270535,
+   "max_absR_uhp": 0.7220321002984041,
+   "boundary_limit_max_abs": 6.359552182819812e-07,
+   "boundary_limit_y": 0.0001,
+   "boundary_limit_note": "Richardson: |2 Z(x + i y/2) - Z(x + i y) - Z(x)| (removes the O(y) term)",
+   "forward_kk_max_abs_err": null,
+   "kk_note": "forward KK is the construction of Im Z for family C; it is tested independently by the boundary limit of the UHP Cauchy integral",
+   "inverse_kk_max_abs_err": 4.215168412353629e-06,
+   "kms_ratio_max_rel_err": 3.8478561273837586e-16,
+   "fdt_max_rel_err": 5.5511151231269e-17,
+   "min_G_greater": 4.046660060709458e-26,
+   "min_G_lesser": 4.046660060709458e-26,
+   "n_superradiant_points": 60,
+   "pass": true
+  },
+  {
+   "label": "D_gapped(gamma=1, nu_th=0.05)",
+   "free_parameters": [
+    "gamma",
+    "nu_th"
+   ],
+   "min_ReZ_real": 0.0,
+   "max_absR_real": 1.0,
+   "min_ReZ_uhp": 0.012730698201945612,
+   "max_absR_uhp": 0.9748586702772054,
+   "boundary_limit_max_abs": 1.8650975234874446e-10,
+   "boundary_limit_y": 1e-06,
+   "boundary_limit_note": "Richardson: |2 Z(x + i y/2) - Z(x + i y) - Z(x)| (removes the O(y) term)",
+   "forward_kk_max_abs_err": 2.220446049250313e-16,
+   "inverse_kk_max_abs_err": 2.4424906541753444e-15,
+   "kms_ratio_max_rel_err": 3.8478561273837586e-16,
+   "fdt_max_rel_err": 5.551115123125783e-17,
+   "kms_vacuous": false,
+   "min_G_greater": 0.0,
+   "min_G_lesser": 0.0,
+   "n_superradiant_points": 60,
+   "pass": true
+  },
+  {
+   "label": "D_gapped(gamma=1, nu_th=0.2)",
+   "free_parameters": [
+    "gamma",
+    "nu_th"
+   ],
+   "min_ReZ_real": 0.0,
+   "max_absR_real": 1.0000000000000002,
+   "min_ReZ_uhp": 0.0031830723364117963,
+   "max_absR_uhp": 0.993654054929379,
+   "boundary_limit_max_abs": 3.1438074375613834e-11,
+   "boundary_limit_y": 1e-06,
+   "boundary_limit_note": "Richardson: |2 Z(x + i y/2) - Z(x + i y) - Z(x)| (removes the O(y) term)",
+   "forward_kk_max_abs_err": 1.249000902703301e-16,
+   "inverse_kk_max_abs_err": 3.831534055147041e-15,
+   "kms_ratio_max_rel_err": 1.8553029308605229e-16,
+   "fdt_max_rel_err": 5.551115123125783e-17,
+   "kms_vacuous": false,
+   "min_G_greater": 0.0,
+   "min_G_lesser": 0.0,
+   "n_superradiant_points": 60,
+   "pass": true
+  }
+ ],
+ "discrete_bath": {
+  "rows": [
+   {
+    "family": "B_drude(gamma=0.5, W=1)",
+    "n_osc": 2000,
+    "nu_max": 400.0,
+    "eta": 1.6,
+    "max_abs_vs_continuum_at_w_plus_i_eta": 3.3157015416410224e-09,
+    "max_abs_vs_real_axis_Z": 0.2927732917018463
+   },
+   {
+    "family": "B_drude(gamma=0.5, W=1)",
+    "n_osc": 8000,
+    "nu_max": 400.0,
+    "eta": 0.4,
+    "max_abs_vs_continuum_at_w_plus_i_eta": 2.097052612614518e-09,
+    "max_abs_vs_real_axis_Z": 0.13379497947816976
+   },
+   {
+    "family": "B_drude(gamma=0.5, W=1)",
+    "n_osc": 32000,
+    "nu_max": 400.0,
+    "eta": 0.1,
+    "max_abs_vs_continuum_at_w_plus_i_eta": 1.9963357517537115e-09,
+    "max_abs_vs_real_axis_Z": 0.042003461105254776
+   }
+  ],
+  "monotone_convergence": true,
+  "final_abs_err": 0.042003461105254776
+ },
+ "drude_kernel": {
+  "gamma": 0.5,
+  "W": 1.0,
+  "t": [
+   -20.0,
+   -5.0,
+   -1.0,
+   0.5,
+   1.0,
+   3.0,
+   6.0
+  ],
+  "numerical_real": [
+   3.143713102984178e-06,
+   -1.2944839386669072e-05,
+   5.8121019957708434e-05,
+   -0.4724250171555324,
+   -0.2231882403967608,
+   -0.011092170947982545,
+   -0.00012600194504903205
+  ],
+  "closed_form": [
+   0.0,
+   0.0,
+   0.0,
+   -0.4723665527410147,
+   -0.22313016014842982,
+   -0.011108996538242306,
+   -0.00012340980408667956
+  ],
+  "max_abs_err_t_neq_0": 5.846452113349026e-05,
+  "max_abs_t_negative": 5.812144264876115e-05
+ },
+ "paley_wiener": {
+  "T": 0.0334137407636467,
+  "rows": [
+   {
+    "cut": 1.0,
+    "boltzmann_numeric": 10.372187679657703,
+    "boltzmann_closed_form": 10.372187679657703
+   },
+   {
+    "cut": 10.0,
+    "boltzmann_numeric": 69.06021910995361,
+    "boltzmann_closed_form": 69.06021910995361
+   },
+   {
+    "cut": 100.0,
+    "boltzmann_numeric": 137.82414294955626,
+    "boltzmann_closed_form": 137.8241429495563
+   },
+   {
+    "cut": 1000.0,
+    "boltzmann_numeric": 206.73398491489317,
+    "boltzmann_closed_form": 206.73398491489314
+   }
+  ],
+  "statement": "Int |ln|R_B||/(1 + w^2) = (1/(2T)) ln(1 + cut^2) -> infinity: no bounded causal R_w has the Boltzmann modulus on the whole axis (Paley-Wiener / Hardy-space theorem)",
+  "causal_family_C_gamma1_log_integral_on_pm3p4": 7.713340322986001,
+  "max_abs_modulus_diff_C_vs_boltzmann_on_pm3p4": 0.13825571137655523,
+  "modulus_diff_C_vs_boltzmann_at": {
+   "0.01": 0.0032856920530883195,
+   "0.05": 0.06341555373646664,
+   "0.1": 0.12203145434760904,
+   "0.3": 0.10319258428695312,
+   "1.0": 0.02984171457648068
+  }
+ },
+ "all_families_pass": true
+}
