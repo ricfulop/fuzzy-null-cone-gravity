@@ -1,0 +1,59 @@
+{
+  "audit": "X24L",
+  "grades": {
+    "axion": "CONFIRMED",
+    "kk": "CONFIRMED-SCOPED",
+    "d6": "CONFIRMED",
+    "orbit_chirality": "CONFIRMED",
+    "physical_repair": "AMENDED",
+    "quantized_supremum": "AMENDED",
+    "alternative_pilot": "CONSTRUCT"
+  },
+  "verdict": {
+    "primary": "AXION-UNLIFTED",
+    "triggered": [
+      "AXION-UNLIFTED",
+      "CONTROL-FAIL",
+      "CONSISTENCY-FAIL"
+    ],
+    "track_verdict": "AMENDED",
+    "kill_recommendation": "RECOMMEND-SCOPED-KILL"
+  },
+  "scope": "CFI §6.2 isotropic supersymmetric so(4) family at leading order, with a homogeneous unwarped internal metric and smeared sources, on the simply connected cover with the factor-swap orientifold, and with or without the specified diagonal Z2×Z2 rotations",
+  "decisive_failure": "KK spin-2 upper bound below 100 on the named background",
+  "severity_tally": {
+    "CRITICAL": 3,
+    "MAJOR": 4,
+    "MINOR": 3,
+    "VERIFIED_PASS": 2,
+    "OPEN": 1
+  },
+  "witness": {
+    "kernel": [
+      1,
+      -4,
+      -4,
+      -4
+    ],
+    "spin2_R_ratio": "3/10",
+    "spin2_h8": 3.9358083212422943,
+    "spin2_continuous_supremum": 4,
+    "spin2_even_coefficient_maximum": 3.9980706914727877,
+    "binary_icosahedral_factor": "56",
+    "closed_orbit_intersection_bound": 1
+  },
+  "next": {
+    "computation": "Rebuild one quantized weak-coupling Iwasawa point, its projected D6 cycles, tadpoles and full retained physical closed-sector mass matrix",
+    "pilot_gate": "Record one integral orientifold-compatible pair with nonzero chiral index, calibrated closure, off-shell gauge invariance and a species-resolved tadpole solution. Require weak coupling and a controlled bulk spectrum, with any physical flat direction or nonpositive Hessian entry explicit. Stop at 1 core-hour or at a decisive failed condition. An incomplete spectral bound or spectrum remains OPEN.",
+    "cap_local_core_hours": 1,
+    "accounting": "positive construction with a named witness target"
+  },
+  "credit": {
+    "core_link_3": "C1 scoped negative",
+    "c1_pass": false,
+    "gate_ii": "recommendation pending user",
+    "c4_strict": "unassessed",
+    "c4_m02": "unassessed"
+  },
+  "remote_usd": 0
+}
