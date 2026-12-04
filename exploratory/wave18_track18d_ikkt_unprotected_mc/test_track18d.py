@@ -279,6 +279,14 @@ def test_su2_validation(results):
     for key, x in v.items():
         assert x['max_abs_phase_imag'] < 1e-8 and x['min_phase_real'] > 0.999999     # real positive Pf at N = 2
         assert x['within3'] == (abs(x['z']) <= 3)
+        # regression for the D31 Jacobian bug (it gave W1 = 25.7 against 13.5 at Omega = 2)
+        assert abs(x['W1_z']) < 4 and abs(x['W2_z']) < 4, key
+
+
+def test_superseded_su2_run_shows_the_bug():
+    meta, rec = sm.load(os.path.join(HERE, 'runs', 'superseded', 'v_b_N2_om2_triv_s1002_jacobian_bug.npz'))
+    e = sm.estimate([rec], 2.0, names=['W1_SB_plus_3Om2_128_Trphi2'])['W1_SB_plus_3Om2_128_Trphi2']
+    assert (e['value'] - 13.5) / e['error'] > 10        # the archived pre-fix run violates W1 badly
 
 
 def test_ward_identities_reported(results):

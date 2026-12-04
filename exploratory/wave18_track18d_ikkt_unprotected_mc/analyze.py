@@ -181,13 +181,23 @@ def sector_start(man):
         stay = labels[first3:] if first3 is not None else []
         q = sm.series(rec, meta['Omega'])
         step = max(1, len(q['a3']) // 600)
-        # post-hoc, exploratory (not pre-registered): estimate over the last 90% of the chain,
-        # labelled by the basin it occupies there, to compare with X17D's per-sector value
-        cut = len(rec['phase']) // 10
-        tail = {k: (v[cut:] if (hasattr(v, 'shape') and v.shape[:1] == rec['phase'].shape[:1]) else v) for k, v in rec.items()}
-        et = sm.estimate([tail], meta['Omega'], names=['TrX3sq_sym', 'TrX10sq_sym', 'Trphi2_sym'])
-        tail_labels = labels[(cut + meta['save_every'] - 1) // meta['save_every']:]
-        dom = max(set(tail_labels), key=tail_labels.count) if tail_labels else None
+        # post-hoc, exploratory (D33): basin-segmented estimates. Each measurement takes the label of the
+        # most recent stored configuration; the first 10% of the chain is dropped; a basin needs >= 500
+        # measurements. Compared with X17D's per-sector values in report.md, outside the gate.
+        se = int(meta['save_every'])
+        nm = len(rec['phase'])
+        lab_meas = np.array([labels[min(i // se, len(labels) - 1)] for i in range(nm)])
+        keep = np.arange(nm) >= nm // 10
+        segs = {}
+        for L in sorted(set(lab_meas[keep])):
+            mask = keep & (lab_meas == L)
+            if mask.sum() < 500:
+                continue
+            sub = {k: (v[mask] if (hasattr(v, 'shape') and v.shape[:1] == (nm,)) else v) for k, v in rec.items()}
+            es = sm.estimate([sub], meta['Omega'], names=['TrX3sq_sym', 'TrX10sq_sym', 'Trphi2_sym'])
+            segs[L] = {'n_meas': int(mask.sum()), 'tau_max': es['_tau_max'],
+                       **{k: {'value': es[k]['value'], 'error': es[k]['error']} for k in ('TrX3sq_sym', 'TrX10sq_sym', 'Trphi2_sym')}}
+        switches = [int(i * se) for i in range(1, len(labels)) if labels[i] != labels[i - 1]]
         diag.append({'file': r['file'], 'sampler': r['sampler'], 'Omega': r['Omega'], 'start': r['start'],
                      'ntherm': meta['ntherm'], 'save_every': meta['save_every'], 'n_meas': int(len(q['a3'])),
                      'first_conf_in_(3)': first3,
@@ -197,11 +207,8 @@ def sector_start(man):
                      'labels': labels,
                      'series_index': list(range(0, len(q['a3']), step)),
                      'series_TrX3sq_sym': q['a3'][::step].tolist(), 'series_TrX10sq_sym': q['a10'][::step].tolist(),
-                     'tail_dominant_label': dom,
-                     'tail_dominant_frac': (tail_labels.count(dom) / len(tail_labels)) if tail_labels else 0.0,
-                     'tail_estimate': {k: {'value': et[k]['value'], 'error': et[k]['error']}
-                                       for k in ('TrX3sq_sym', 'TrX10sq_sym', 'Trphi2_sym')},
-                     'tail_tau_max': et['_tau_max'],
+                     'segment_estimates': segs, 'label_switch_measurements': switches[:200],
+                     'n_label_switches': len(switches),
                      'cpu_s': meta['cpu_s']})
     return diag
 
