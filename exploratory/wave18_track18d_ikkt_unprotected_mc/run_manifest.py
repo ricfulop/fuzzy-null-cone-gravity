@@ -89,8 +89,12 @@ def main():
         say(f'exit {p.returncode} {r["id"]}: {p.stdout.strip()[-300:]} {p.stderr.strip()[-500:]}')
         if p.returncode != 0:
             failed.add(r['id'])
-        elif npzclean.clean_file(os.path.join(HERE, r['file'])):
-            say(f'npzclean re-encoded {r["file"]} (lossless)')
+        else:
+            try:
+                if npzclean.clean_file(os.path.join(HERE, r['file'])):
+                    say(f'npzclean re-encoded {r["file"]} (lossless)')
+            except Exception as exc:                      # hygiene step only; the run itself is complete
+                say(f'npzclean failed on {r["file"]}: {exc!r}')
     say(f'done; total CPU spent {cpu_spent() / 3600:.3f} core-h')
     log.close()
 

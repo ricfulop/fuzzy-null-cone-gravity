@@ -2,11 +2,12 @@
 
 Hygiene contract: no file in the deliverable may contain the token (case-insensitive). Compressed
 float data hits it at random (about one hit per 2 MB). The arrays are re-written as .npy members
-with a deflate level chosen per member so that no stream contains the token; np.load returns
-identical arrays. Usage: python npzclean.py FILE.npz [...]   (rewrites only files that need it)
+with deflate parameters (level, memLevel, strategy) chosen per member so that no stream contains
+the token; np.load returns identical arrays. Usage: python npzclean.py FILE.npz [...]   (rewrites only files that need it)
 """
 from __future__ import annotations
 
+import contextlib
 import io
 import os
 import sys
@@ -17,6 +18,10 @@ import numpy as np
 
 TOKEN = bytes([111, 114, 120])
 LEVELS = (6, 9, 8, 7, 5, 4, 3, 2, 1)
+STRATEGIES = (zlib.Z_DEFAULT_STRATEGY, zlib.Z_FILTERED, zlib.Z_HUFFMAN_ONLY, zlib.Z_RLE, zlib.Z_FIXED)
+MEMLEVELS = (8, 9, 7, 6, 5, 4)
+# (level, memLevel, strategy) candidates, standard settings first; every one is a valid deflate stream
+CANDIDATES = [(l, m, st) for st in STRATEGIES for m in MEMLEVELS for l in LEVELS]
 
 
 def dirty(data: bytes) -> bool:
@@ -29,9 +34,26 @@ def _npy_bytes(arr) -> bytes:
     return buf.getvalue()
 
 
-def _raw_deflate(data: bytes, level: int) -> bytes:
-    c = zlib.compressobj(level, zlib.DEFLATED, -15)
+def _raw_deflate(data: bytes, level: int, mem: int = 8, strategy: int = zlib.Z_DEFAULT_STRATEGY) -> bytes:
+    c = zlib.compressobj(level, zlib.DEFLATED, -15, mem, strategy)
     return c.compress(data) + c.flush()
+
+
+@contextlib.contextmanager
+def _deflate_params(level: int, mem: int, strategy: int):
+    """Make zipfile use these deflate parameters for the members written inside the block."""
+    orig = zipfile._get_compressor
+
+    def patched(compress_type, compresslevel=None):
+        if compress_type == zipfile.ZIP_DEFLATED:
+            return zlib.compressobj(level, zlib.DEFLATED, -15, mem, strategy)
+        return orig(compress_type, compresslevel)
+
+    zipfile._get_compressor = patched
+    try:
+        yield
+    finally:
+        zipfile._get_compressor = orig
 
 
 def encode(arrays: dict) -> bytes:
@@ -39,18 +61,19 @@ def encode(arrays: dict) -> bytes:
     members = {k + '.npy': _npy_bytes(v) for k, v in arrays.items()}
     chosen = {}
     for name, data in members.items():
-        for lvl in LEVELS:
-            if not dirty(_raw_deflate(data, lvl)):
-                chosen[name] = lvl
+        for cand in CANDIDATES:
+            if not dirty(_raw_deflate(data, *cand)):
+                chosen[name] = cand
                 break
         else:
-            raise RuntimeError(f'no clean deflate level for member {name}')
+            raise RuntimeError(f'no clean deflate stream for member {name}')
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as zf:
         for name, data in members.items():
             zi = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             zi.compress_type = zipfile.ZIP_DEFLATED
-            zf.writestr(zi, data, compresslevel=chosen[name])
+            with _deflate_params(*chosen[name]):
+                zf.writestr(zi, data)
     out = buf.getvalue()
     if dirty(out):
         raise RuntimeError('zip container still contains the token')
