@@ -1,0 +1,141 @@
+{
+ "D5_max_c5_epi_latticeMax": {
+  "1e+10": 0.0697941,
+  "1e+11": 0.760933,
+  "1e+12": 8.22968
+ },
+ "audited_commit": "a52a69b8a7e3fded14c5124961e6089502ddfe5e",
+ "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "core_link_3_C4_M02": "not passed; 22B scoped FAIL recommended, BHOP OPEN",
+ "gauge_gate": {
+  "22B": "INFEASIBLE IN THESE VACUA",
+  "22B_ell_XY_lower_bound": 5.96839,
+  "BHOP": "NOT DECIDED: infeasible at c = 1, needs log coefficient c >= 1.53",
+  "BHOP_minmax_ell_central_1e11": 3.38659,
+  "BHOP_minmax_ell_envelope_min": 3.171,
+  "D6_ell_XY_max": 4.44611,
+  "ell_max_Z2_complex1D_gs1": 1.92856,
+  "ell_max_Z3_complex1D_gs1": 2.0724
+ },
+ "higgs_MS_max_tb1_3loop_GeV": 140783000000.0,
+ "m7_order0_RPV_surviving": {
+  "LLe": 0,
+  "QLd": 0,
+  "udd": 0
+ },
+ "next_step": {
+  "computation": "BHOP character-resolved log-scaling coefficients (equivariant fixed-point data of the Z3 x Z3 action) for the XY, U3 and W_R classes in each Kaehler degeneration of the Schoen quotient",
+  "cost": "<= 2 local CPU core-hours plus analysis, $0",
+  "decides": "c_max < 1.53 at g_s <= 1 gives BHOP gauge FAIL (scoped) and stops the M02 route on these vacua"
+ },
+ "offsets_relative_SU2": {
+  "1e+10": [
+   -7.28869,
+   2.01129
+  ],
+  "1e+11": [
+   -7.91612,
+   1.96446
+  ],
+  "1e+12": [
+   -8.54208,
+   1.91639
+  ]
+ },
+ "per_target": {
+  "BCL-V0": {
+   "M02": "M02-FAIL (scoped)",
+   "gauge_feasibility": "INFEASIBLE IN THESE VACUA",
+   "grades": {
+    "freeze": "OPEN",
+    "gauge": "FAIL",
+    "higgs": "OPEN",
+    "lifetimes": "OPEN",
+    "operators": "OPEN"
+   }
+  },
+  "BHOP": {
+   "M02": "M02-CONDITIONAL",
+   "gauge_feasibility": "NOT DECIDED: infeasible at c = 1, needs log coefficient c >= 1.53",
+   "grades": {
+    "freeze": "OPEN",
+    "gauge": "OPEN",
+    "higgs": "OPEN",
+    "lifetimes": "OPEN",
+    "operators": "OPEN"
+   }
+  },
+  "m2": {
+   "M02": "M02-FAIL (scoped)",
+   "gauge_feasibility": "INFEASIBLE IN THESE VACUA",
+   "grades": {
+    "freeze": "OPEN",
+    "gauge": "FAIL",
+    "higgs": "OPEN",
+    "lifetimes": "OPEN",
+    "operators": "OPEN"
+   }
+  },
+  "m4": {
+   "M02": "M02-FAIL (scoped)",
+   "gauge_feasibility": "INFEASIBLE IN THESE VACUA",
+   "grades": {
+    "freeze": "OPEN",
+    "gauge": "FAIL",
+    "higgs": "OPEN",
+    "lifetimes": "OPEN",
+    "operators": "OPEN"
+   }
+  },
+  "m5": {
+   "M02": "M02-FAIL (scoped)",
+   "gauge_feasibility": "INFEASIBLE IN THESE VACUA",
+   "grades": {
+    "freeze": "OPEN",
+    "gauge": "FAIL",
+    "higgs": "OPEN",
+    "lifetimes": "OPEN",
+    "operators": "OPEN"
+   }
+  },
+  "m7": {
+   "M02": "M02-FAIL (scoped)",
+   "gauge_feasibility": "INFEASIBLE IN THESE VACUA",
+   "grades": {
+    "freeze": "OPEN",
+    "gauge": "FAIL",
+    "higgs": "OPEN",
+    "lifetimes": "OPEN",
+    "operators": "OPEN"
+   }
+  },
+  "m8": {
+   "M02": "M02-FAIL (scoped)",
+   "gauge_feasibility": "INFEASIBLE IN THESE VACUA",
+   "grades": {
+    "freeze": "OPEN",
+    "gauge": "FAIL",
+    "higgs": "OPEN",
+    "lifetimes": "OPEN",
+    "operators": "OPEN"
+   }
+  }
+ },
+ "proton_amplitude_bounds": {
+  "e_pi": 9.85355e-33,
+  "nu_K": 2.69126e-32,
+  "nu_K_prelim": 2.28284e-32
+ },
+ "pull_request_opened": false,
+ "pushed": false,
+ "recommendation": "HOLD BHOP; scoped FAIL for BCL-V0, m2, m4, m5, m7, m8",
+ "remote_spend_USD": 0,
+ "severity_tally": {
+  "CRITICAL": 0,
+  "MAJOR": 5,
+  "MINOR": 6,
+  "OPEN": 9,
+  "VERIFIED_PASS": 12
+ },
+ "track": "Wave 24 Audit X24C"
+}
