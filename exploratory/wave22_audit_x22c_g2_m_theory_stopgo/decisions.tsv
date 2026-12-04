@@ -1,0 +1,17 @@
+id	decision	rationale
+D01	Read 22C only through a throwaway clone checked out at 1311fad and git show; never merged.	The brief forbids merging; a clone keeps .git so 22C's git-scope test runs its checked branch.
+D02	Report two severities per 22C claim: 22C's label and the audit's label; new audit findings get ids A01-A11.	Keeps the per-claim verdict separate from new issues and leaves the tally comparison mechanical.
+D03	Literature sampling: 14 of 34 arXiv IDs opened in full through alphaXiv, 13 checked through reference lists of opened papers, 7 by title and ID only; both institutional originals re-read.	Exceeds the required 10 plus 2 and states the strength of each check.
+D04	Keep the Barbuta thesis PDF outside the repository; record URL, size and sha256 in downloads_manifest.tsv.	Third-party thesis; the manifest makes the bytes verifiable without redistributing them.
+D05	Independent search: alphaXiv discovery on each orchestrator lead (TCS singular limits, Higgs bundles on TCS, G2 conifolds, FHN and JK successors, 2024-2026 gluing theorems, compact G2 orbifolds); open originals where the abstract leaves (a) undecided.	Every new ID comes from alphaXiv; abstract-only rows are labelled ABSTRACT_SCREEN.
+D06	Apply criterion (a) as frozen; test relaxations qualitatively without editing the frozen criteria.	The audit judges the frozen rule and reports whether a relaxation would flip the STOP (it does not).
+D07	Recompute the Barbuta chart by enumerating weighted-projective strata and degree-20 monomials, not by fixed constants.	22C encoded 20 // 10 and 7 - 1; enumeration also exposes the A1 curve and the P4 jump circle.
+D08	Treat the topology of the M27,27 gauge loci as inference (OPEN), not as certified.	Orientation conventions of the orbifold TCS gluing were not re-derived from the thesis.
+D09	Prove the F07 charge identity symbolically (Lean omega and divisibility) and scan all small charge tuples, instead of checking two instances.	Decides whether F07 belongs to the mechanism class or to the example.
+D10	Add the crystallographic order restriction as a certified check (Lean decide for orders up to 12).	Turns 'no A4 in flat quotients' into an exact statement.
+D11	Recommend HOLD, not KILL.	The STOP is literature-scoped with certified sub-obstructions; no theorem excludes compact non-orbifold G2 conifolds with ADE strata.
+D12	Handoff tests perturb every serialized node by type (int + 1, bool flip, string append, list or dict extension) and require byte-identical regeneration.	Setting a field to None (22C's choice) cannot reveal a wrong but well-typed value.
+D13	The git-scope test fails without git metadata unless it runs in the declared mirror path, where it checks the file inventory instead.	Avoids 22C's silent early return.
+D14	Run Lean mutations through lean --stdin.	No temporary .lean files enter the folder or the mirror.
+D15	No figures.	The audit is textual and exact; no plot would add evidence.
+D16	Record a CPU upper bound of 0.1 core-hour.	Measured runs (pytest, Lean, scans) total well under 0.1 core-hour; reading is uncapped.
