@@ -1,0 +1,118 @@
+{
+ "schema": "x19f_hygiene_19f_v1",
+ "tip": "567343196e6643a46c98015ede4d27d5ce97ee2d",
+ "n_files": 19,
+ "pytest": {
+  "passed": 13,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 0,
+  "summary": "13 passed",
+  "exit": 0,
+  "tests": [
+   "test_strict_hygiene",
+   "test_decisions_and_inventory",
+   "test_source_and_freeze_history",
+   "test_numeric_rebuild",
+   "test_background_distance_independent_quadrature",
+   "test_planck_jacobian_refinement",
+   "test_conditional_via_parameter_space",
+   "test_registered_power_independent_tails",
+   "test_reference_mutation_rejected",
+   "test_every_handoff_leaf_mutation_rejected",
+   "test_pure_init_and_live_mutations",
+   "test_covariance_envelope_covers_nonproportional_rows",
+   "test_echo_dossier_pin"
+  ]
+ },
+ "lean": {
+  "exit": 0,
+  "stdout": "'Wave19F.incrementVariance' does not depend on any axioms\n'Wave19F.fullVariance' does not depend on any axioms\n'Wave19F.crossEqualsFullVariance' does not depend on any axioms\n'Wave19F.nestedSchurVariance' does not depend on any axioms\n'Wave19F.positiveConditionalVarianceOnBands' does not depend on any axioms\n'Wave19F.nestedCentralInsideBand' does not depend on any axioms\n'Wave19F.familywiseAllocation' does not depend on any axioms",
+  "stderr": "",
+  "n_theorems": 7,
+  "sorry": false,
+  "native_decide": false,
+  "imports": [
+   "import Init"
+  ]
+ },
+ "mutations": {
+  "prediction": {
+   "file": "wave20_handoff.json",
+   "keys": [
+    "reference_DM_over_rd",
+    "LCDM"
+   ],
+   "delta": 1e-06,
+   "exit": 1,
+   "caught": true,
+   "failed_tests": [
+    "test_every_handoff_leaf_mutation_rejected"
+   ]
+  },
+  "cutoff": {
+   "file": "wave20_handoff.json",
+   "keys": [
+    "critical_local_two_sided_sigma"
+   ],
+   "delta": -0.584693,
+   "exit": 1,
+   "caught": true,
+   "failed_tests": [
+    "test_every_handoff_leaf_mutation_rejected"
+   ]
+  },
+  "forecast_probability": {
+   "file": "wave20_handoff.json",
+   "keys": [
+    "conditional_central_forecast",
+    "A",
+    "LCDM",
+    "headline",
+    "NEITHER_REJECTED"
+   ],
+   "delta": -1e-09,
+   "exit": 1,
+   "caught": true,
+   "failed_tests": [
+    "test_every_handoff_leaf_mutation_rejected"
+   ]
+  },
+  "planck_sigma": {
+   "file": "wave20_handoff.json",
+   "keys": [
+    "planck_sigma"
+   ],
+   "delta": 0.001,
+   "exit": 1,
+   "caught": true,
+   "failed_tests": [
+    "test_every_handoff_leaf_mutation_rejected"
+   ]
+  },
+  "freeze_reference_value": {
+   "file": "dr3_preregistration.json",
+   "keys": [
+    "references",
+    "LCDM",
+    "DM_over_rd"
+   ],
+   "delta": 1e-06,
+   "exit": 1,
+   "caught": true,
+   "failed_tests": [
+    "test_source_and_freeze_history",
+    "test_numeric_rebuild",
+    "test_background_distance_independent_quadrature",
+    "test_every_handoff_leaf_mutation_rejected"
+   ]
+  }
+ },
+ "control_char_files": [],
+ "banned_token_files": [],
+ "mirror": {
+  "path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave19-track19f-dr3-bao-and-derived-falsifiers-2026-12-03",
+  "diff_r_exit": 0,
+  "diff_lines": 0
+ }
+}

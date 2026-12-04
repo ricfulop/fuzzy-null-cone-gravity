@@ -1,0 +1,16 @@
+id	choice	evidence_or_consequence
+D01	Availability via DESI release index and arXiv title metadata only	No matching DR3-or-later result found on 2026-12-03. No measurement accessed. Freeze commit precedes any future access.
+D02	Clean base with local-only commits	35f67a9beda43ede9f3e26620517ffbb4a975e1b; no quarantined ancestry or code execution.
+D03	Freeze transverse combined tracer only	DR2 Eq. (11), Tables 3–4 and 17F freeze. 0.8<z<1.1, target z_eff 0.934 under equivalent DR2 kernel; no second radial statistic.
+D04	Carry full pinned DR2 likelihood	13-component release vector and covariance from 17F. The likelihood variance convention differs from the displayed rounded single-bin Table 4 errors.
+D05	Propagate the Planck Lensing chain covariance	Official Planck 2018 base TTTEEE+lowl+lowE+lensing. Keep 17F Planck means; use projected full marginal chain covariance including all three off-diagonals.
+D06	Freeze C4 CPL separately by SN sample	17F optimized with A_L free and smoothing-only in C4. Freeze fit coordinates without an artificial zero-uncertainty claim for the CPL family.
+D07	Forecast scalar increment and full-volume covariances	Assume equal information per year, use DR2 V_eff=14.8 Gpc^3, cap route A at genuinely disjoint volume, use overlap band for B. Numbers are forecasts.
+D08	Use selection guard on independent route	Planck-only prediction and DR2-conditional guard must both miss. Full-vector conditioning handles the known selection inputs in the stated predictive model.
+D09	Use a bounded full covariance row residual	Allow 2% whitened row deviations from overlap times old row i; paired mock or analytic closure required while blind.
+D10	Freeze matching allowance and route qualification	Bound retargeting/estimator bias at 0.02 ratio units. Blind qualification and total error must precede the measurement; first eligible release only.
+D11	Two-sided Bonferroni across 8 slots	Two routes times four references, nominal familywise three-sigma. Headline route priority A then B, declared blind.
+D12	Compute Gaussian power by acceptance regions	Evaluate central and endpoint rho cases conditional on the DR2 vector; fixed Union3 point and zero residual/bias for generative forecast. No probability for release eligibility.
+D13	Require a physical normalization and an error for derived readiness	Exact finite checks, illustrative coupling limits, GR benchmarks and empirical fit points have different roles. O38 and O41 stand.
+D14	Choose GW250114 from event metadata	Freeze H1/L1 single-event copy of the Wave 17 method with the fixed dimensionless GW150914 bank, event inputs and preflight. Leave the search unrun.
+D15	Prioritize the absolute Kerr strain transfer for Wave 20	Existing detector data can confront a calibrated response if Gate 1 and O38 inputs succeed.

@@ -1,0 +1,19 @@
+{
+  "access_date_utc": "2026-12-03",
+  "status": "NO_MATCHING_DR3_OR_LATER_BAO_FOUND",
+  "sources": [
+    {
+      "url": "https://data.desi.lbl.gov/doc/releases/",
+      "metadata_observed": "DR1 is the latest public spectroscopic release on the index; the supporting-data list includes DESI DR2 BAO cosmology products."
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=ti%3ADESI%20AND%20ti%3Abaryon&max_results=30&sortBy=submittedDate&sortOrder=descending",
+      "metadata_observed": "Titles and release labels only. Listings include DESI DR2 Results II and later analyses of DR2. No direct DR3-or-later measurement title."
+    },
+    {
+      "url": "https://export.arxiv.org/api/query?search_query=ti%3A%22DESI%20DR3%22%20OR%20ti%3A%22DESI%20DR4%22%20OR%20ti%3A%22DESI%20DR5%22%20OR%20ti%3A%22DESI%20Data%20Release%203%22%20OR%20%28ti%3ADESI%20AND%20%28ti%3A%22Year%205%22%20OR%20ti%3A%22Five-Year%22%29%29&max_results=50",
+      "metadata_observed": "Zero title results under this query."
+    }
+  ],
+  "custody": "Availability checks used only the index and arXiv listing metadata. No DR3-or-later BAO measurement, table, plot, likelihood or measurement-bearing paper was opened or downloaded. Blinding relies on this commit preceding any access to the registered measurement. No evaluation is part of this track."
+}

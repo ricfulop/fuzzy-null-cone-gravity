@@ -1,0 +1,67 @@
+{
+  "scope": "Phenomenological test, earliest eligible public DESI main-survey BAO analysis from DR3 onwards. Evaluate one release once; release timing and route eligibility must be declared before seeing the BAO values.",
+  "observable": {
+    "tracer": "DESI combined LRG3+ELG1, single clustering sample including cross pairs",
+    "redshift_open_interval": [
+      0.8,
+      1.1
+    ],
+    "target_z_eff": 0.934,
+    "quantity": "D_M/r_d = alpha_perp times (D_M/r_d)_fid evaluated at z=0.934. D_M is transverse comoving distance, r_d is the baryon drag-epoch comoving sound horizon.",
+    "estimator": "DESI DR2 baseline post-reconstruction configuration-space Landy-Szalay monopole and quadrupole, pair separation width 4 h^-1 Mpc and 200 mu bins, fixed DR2 fiducial, reconstruction, weights, scale cuts (s_min=60 h^-1 Mpc), template, nuisance priors, spline broadband, and marginal distance-ratio posterior mean.",
+    "same_kernel": "Use the DR2 LRG3+ELG1 redshift and tracer-pair response as the reference, including cross pairs. Before unblinding, document matching to the DR2 selection, normalized pair/redshift response and estimator, or a blind retargeting to that response. Validate on paired synthetic catalogues injected at each of the four registered cosmologies that the mean of the mapped estimator differs from D_M(0.934)/r_d by at most 0.02 in absolute ratio units, including mock uncertainty. A same nominal bin or z_eff alone is insufficient. If no qualifying estimator is supplied, HOLD_INELIGIBLE.",
+    "not_registered": [
+      "D_H/r_d",
+      "other redshift bins",
+      "other tracers"
+    ],
+    "source": "https://arxiv.org/html/2503.14738v2"
+  },
+  "volume_forecast": {
+    "dr2_gpc3": 14.8,
+    "full_ratio_to_dr2": 1.6666666666666667,
+    "independent_increment_ratio_to_dr2": 0.6666666666666666,
+    "model": "V_full=(5/3)V2, V_increment=(2/3)V2 before independent-mask losses. sigma_new=sigma_2 sqrt(V2/V_new). rho_B=V_common/sqrt(V2 V_full). Central V_common=V2. Forecast sensitivity uses V_common/V2 in [0.85,1] and V_full/V2 in [1.4,2.0], yielding sqrt-volume rho in [0.601,0.846], rounded outward to [0.60,0.85] for the decision rule.",
+    "scope": "Effective Fisher-information toy forecast, not a measured future footprint. Shared observing time, distinct targets or an arithmetic DR3 minus DR2 difference do not define an independent volume."
+  },
+  "routes": {
+    "A": {
+      "meaning": "Spatially disjoint DR3-minus-DR2 volume only, from preregistered randoms/masks with no shared tracer objects, cross-boundary pairs or reconstruction support. Common large-scale modes and residual systematic covariance must be accounted for in qualification.",
+      "rho_range": [
+        -0.02,
+        0.02
+      ],
+      "forecast_central_rho": 0.0,
+      "planck_only_prediction": "The reference means for A are the pre-update geometry values. For LCDM use the full Planck variance and the independent-increment measurement variance added in quadrature. For each CPL point use measurement variance alone. A result must miss both its Planck-only/point interval and the conditional guard to reject. Use the hull of the two intervals for a conservative continuous acceptance set.",
+      "selection_guard": "The second interval uses the common DR2-conditional formula and its small residual-overlap band. This veto accounts for selection of this bin after DR2 under the specified predictive model. It does not replace the Planck-only prediction for the independent increment."
+    },
+    "B": {
+      "meaning": "Full same-kernel DR3 release conditional on all public DR2 BAO data, with shared measurement error modeled by volume overlap.",
+      "rho_range": [
+        0.6,
+        0.85
+      ],
+      "forecast_central_rho": 0.7745966692414834
+    }
+  },
+  "decision": {
+    "route_priority": [
+      "A",
+      "B"
+    ],
+    "qualification": "Before opening the measurement, archive the masks and weights, same-kernel equivalence evidence, the blind mock total standard deviation sigma_new of the mapped estimator, and a joint paired-release error check. Use the covariance convention of the pinned DR2 likelihood. Let q be the full covariance row of errors against the DR2 vector, i its registered transverse row, and e=q-(q_i/C2_ii)C2[i,:]. Require the joint 95% mock uncertainty set to lie inside both the fixed rho band (rho=q_i/(sigma_new*sigma_2)) and sqrt(e C2^-1 e^T) <= 0.02*sigma_new. A documented analytic covariance bound may substitute for the covariance portion of this check. Use the full mock systematic budget, with parameter-independent noise and approximately Gaussian conditional tails. A also requires geometric disjointness. Use the blind mock sigma in the formula. If A qualifies it supplies the headline, and if only B qualifies it supplies the headline. A second eligible route may be tabulated at its registered threshold. If neither qualifies report HOLD_INELIGIBLE. A post-unblinding reroute or substitute BAO bin cannot produce a registered verdict.",
+    "global_two_sided_sigma": 3.0,
+    "bonferroni_slots": 8,
+    "tail": "Two-sided for each fixed reference. Divide the two-sided 3-sigma familywise alpha by 8 (2 routes times 4 references), even if fewer slots are eligible. No independence assumption across slots. The acceptance envelope covers all rho in the frozen band, all residual covariance rows within the frozen weighted bound, and a same-kernel absolute bias of 0.02. Use the min/max model mean over the rho endpoints, plus/minus the residual mean allowance, plus/minus the local critical z times the square root of the conservative maximum variance, plus/minus the kernel bias. Use the A selection veto as registered. Strict outside rejects and equality is accepted.",
+    "kernel_bias_bound": 0.02,
+    "labels": [
+      "NEITHER_REJECTED",
+      "LCDM_ONLY_REJECTED",
+      "UNION3_C4_ONLY_REJECTED",
+      "BOTH_REJECTED",
+      "HOLD_INELIGIBLE"
+    ],
+    "labels_definition": "First four labels use exactly the LCDM and Union3 C4 decisions on the preselected headline route. Also report separate binary rejections for DES-SN5YR and Pantheon+ C4 in their fixed slots. A point rejection is not a claim about the entire cosmology family or evidence for phantom physics.",
+    "weighted_cross_row_residual_fraction": 0.02
+  }
+}

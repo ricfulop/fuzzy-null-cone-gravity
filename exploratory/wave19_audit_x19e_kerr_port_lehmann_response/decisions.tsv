@@ -1,0 +1,15 @@
+id	decision	rationale
+D01	Base the audit branch on clean main 35f67a9 and read 19E only through git objects and its mirror	Task rule; quarantined commits c3c4dca, a0a5f68, 417c8be are not ancestors of any audited commit
+D02	Write own Wigner 3j/6j (Racah sums, exact Fractions) and validate them against SymPy only as an oracle	Probe 2 forbids racah.py; SymPy is a third implementation, not 19E's
+D03	Rebuild the retained Gibbs/Lehmann model from the frozen prereg text without importing bath.py, window.py or reproduce.py	Independence of the response recomputation
+D04	Compute Kerr gains by the MST series (Sasaki-Tagoshi) rather than 19E's real-frequency ODE scattering solver	A different algorithm checks the solver as well as the numbers
+D05	Use the frozen guard max(5e-10, 10x flux mismatch, 10x dps/nmax change) with own MST numbers	Same rule as the freeze, applied to the auditor's evidence
+D06	Find the edge by Sylvester inertia (Cholesky bisection) instead of 19E's root search on the condensed Schur minimum	Independent algorithm for probe 4
+D07	Stratify the piecewise-linear Re Z peak by decade of atom mass	The first own version used one prefix sum and cancelled 1e-23 atoms to zero (3553 rows); a Fraction reference fixed the method
+D08	Recompute sampled Im Z on every row except a 1-in-7 subset of the Planck-slot B=12 rows	Those rows have about 1e5 breakpoints each; 7437 of 8064 rows are recomputed
+D09	Read the full 1.7 GB posterior release into a scratch directory outside the deliverable, with python -I	Probe 6 needs only three remnant fields; no strain file is opened
+D10	Run 19E's tests and reproduce.py in a fresh scratch clone at 42eb74a and 84b24ac	Hygiene must not depend on this worktree's state
+D11	Treat the fixed-g bare-lift no-limit result as retiring that surrogate only, not as RETIRE-SUPPORTED	The frozen retire clause needs physical normalization and the physical trajectory with the declared counterterm
+D12	Grade Wave 20 matching as partly decisive	It can fix Lambda, Z0 and c_g, but RETIRE or REOPEN also need the physical generator and the B = s Q_* limit
+D13	Recommend HOLD for the derived-echo line	The decision is OPEN; KILL needs RETIRE-SUPPORTED and PASS needs REOPEN
+D14	Pause heavy processes with SIGSTOP while the 1-minute load exceeds 24	Task rule on shared machine load

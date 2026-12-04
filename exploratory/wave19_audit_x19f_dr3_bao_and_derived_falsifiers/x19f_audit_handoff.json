@@ -1,0 +1,148 @@
+{
+ "schema": "x19f_audit_handoff_v1",
+ "audited": {
+  "freeze": "32bc5ed9e914aef5ce9a6117e986ad224ed83d60",
+  "tip": "567343196e6643a46c98015ede4d27d5ce97ee2d",
+  "author_family": "gpt-6.2-sol"
+ },
+ "verdicts": {
+  "a_blinding": "CLEAN",
+  "b_prediction": "CONFIRMED",
+  "c_power": "NEAR-POWERLESS",
+  "d_inventory": "NONE-READY CONFIRMED",
+  "e_echo_freeze": "VALID"
+ },
+ "severity_tally": {
+  "CRITICAL": 0,
+  "MAJOR": 1,
+  "MINOR": 4,
+  "VERIFIED_PASS": 18,
+  "OPEN": 5
+ },
+ "per_19F_claim": {
+  "V1": "VERIFIED_PASS (process MINOR: no external timestamp)",
+  "V2": "VERIFIED_PASS",
+  "V3": "VERIFIED_PASS",
+  "V4": "VERIFIED_PASS",
+  "V5": "VERIFIED_PASS",
+  "V6": "VERIFIED_PASS",
+  "V7": "VERIFIED_PASS (2 MINOR labels: SNR pipeline, preferred PE)",
+  "V8": "VERIFIED_PASS",
+  "M1": "CONFIRMED and sharpened: NEAR-POWERLESS, no Gate 5 credit",
+  "M2": "CONFIRMED (MINOR wording in row cosmo)",
+  "m1": "CONFIRMED, immaterial to power",
+  "m2": "CONFIRMED against X17F ef74368",
+  "O1": "AGREED (frozen power flat in volume)",
+  "O2": "AGREED with added freeze-before-solve and kill criterion",
+  "O3": "AGREED"
+ },
+ "blinding": {
+  "tip_only_adds_files": true,
+  "freeze_files_identical_at_tip": true,
+  "rule_elements_present": true,
+  "dr3_value_matches": 0,
+  "release_check_access_utc": "2026-12-03T19:48:12Z",
+  "dr3_or_later_title_hits": 0,
+  "external_timestamp": null
+ },
+ "prediction": {
+  "camb_DM_over_rd": 21.99839503170221,
+  "camb_sigma": 0.11519597779993358,
+  "chain_mean": 21.996164150618128,
+  "chain_sd": 0.1152394821850713,
+  "analytic_DM_over_rd": 22.005402601616254,
+  "analytic_sigma": 0.11501893029445225,
+  "sigma_17F_rounded_diagonal": 0.10695498293160978,
+  "sigma_chain_diagonal": 0.10510988518142973,
+  "sigma_full_covariance": 0.11519597779993358,
+  "union3_C4_DM_over_rd": 21.663136073207546,
+  "dr2_residual_sigma": -2.128639385574552
+ },
+ "power": {
+  "frozen_A_reject_LCDM_given_Union3": 0.0002867949339007726,
+  "frozen_B_reject_LCDM_given_Union3": 8.931214214835476e-07,
+  "frozen_A_reject_Union3_given_LCDM": 0.001043881643899251,
+  "frozen_A_likelihood_ratio_NEITHER": 1.00072196757278,
+  "max_edge_diff_vs_19F": 8.06367351557924e-06,
+  "shapley_log10": {
+   "dr2_selection_guard": 1.139721755003589,
+   "kernel_bias_pad": 0.12442081669326378,
+   "eight_slots": 0.8117882470253389,
+   "two_sided": 0.2691490807688216
+  },
+  "dr2_updated_single_bin_separation_sigma": 0.5042601764606752,
+  "addendum_reject_LCDM_given_Union3": 0.0178225,
+  "addendum_reject_Union3_given_LCDM": 0.0121175,
+  "addendum_size_LCDM": 0.0005825,
+  "addendum_D": 1.2712406298424639,
+  "addendum_worst_case_bias_power": 0.0034475,
+  "two_dof_w0wa_power": 0.028859159680106237,
+  "increment_volume_for_D3_with_sys": 5.017951199357613,
+  "addendum_status": "PROPOSAL ONLY"
+ },
+ "inventory": {
+  "rows": 17,
+  "ready": 0,
+  "spot_checks_found": 19,
+  "spot_checks_total": 19,
+  "closest": "cosmo"
+ },
+ "echo": {
+  "headline_snr": 78.6,
+  "headline_pipeline": [
+   "MBTA"
+  ],
+  "x19f_snr": 76.6,
+  "x19f_snr_is_gstlal": true,
+  "preferred_pe": [
+   "C00:IMRPhenomXPHM-SpinTaylor"
+  ],
+  "x19f_xpnr_called_default": true,
+  "final_mass_rel_diff": 0.008012820512820484,
+  "hashes_match": true,
+  "bank_family": [
+   32,
+   8,
+   4,
+   12
+  ],
+  "erratum21_totals": [
+   64,
+   16,
+   8,
+   24
+  ]
+ },
+ "hygiene_19f": {
+  "pytest": [
+   13,
+   0,
+   0,
+   0
+  ],
+  "lean_theorems": 7,
+  "lean_exit": 0,
+  "mutations_caught": 5,
+  "mutations_total": 5,
+  "mirror_diff_exit": 0,
+  "control_char_files": 0
+ },
+ "wave20_gate5_action": "Carry the Paper II constraint-reduced Kerr retarded response to an absolute GW250114 strain band under a freeze-before-solve protocol (mode, matching surface, c_g and port normalization, subtraction fixed first) with a pre-registered kill criterion; register the multi-bin BAO addendum before DR3 only as a consistency check.",
+ "artifact_sha256": {
+  "prediction_camb.json": "4d2307d421c001dd0088717a3b51000db57044f71dcaa3f4e71d707a322c92c2",
+  "prediction_independent.json": "b28351cf5bc424066e80af08590e32e72feaa65b467caba57887a8b5d2e67f51",
+  "power_audit.json": "94a5c6279d2e434e0f51a9768f4456bbd070419b740ee2cfb39870519cea045a",
+  "addendum_proposal.json": "0620f7fc760ea8f240535fba83d304278333751b5d5f19b9dff50fab6dc91668",
+  "blinding_audit.json": "b2e9a7bb7344536565b1ac575414d9bd3ffdb09b1c6dbdbe9c739932bd1a5297",
+  "inventory_audit.json": "65eec2cc51a5940b9479a8c63f4fc9a4611f1d33c2c2d95472523f14ceeb74fe",
+  "echo_audit.json": "c15bf1259d46d152f16be7713f6181e4e4ba6af96f0f97fdd6de3839504e2bc1",
+  "hygiene_19f.json": "c601dab9ffde28e3f5bf629ffda9851f50253afc55f9acd3f718dc84ab4d3ea8",
+  "release_status_audit.json": "2e82eed9ca2935956c011827ffde2f3747387d386bb35d5f21624b929438ff12",
+  "input_manifest.json": "8037b2926172a37510279eb2b89ab70fd65a06c7270a313c2f12df7a1817fac5",
+  "decisions.tsv": "f32b59dc39e690f5a2da1d698469b7fbdfe59dd80d8f3285e366e6b46eb50c64",
+  "X19F.lean": "bb64ec1483aed7d6db4962c862dabe3c022ffe1e761edae5ebdb8114df94c7c9"
+ },
+ "remote_spend_dollars": 0,
+ "pushed": false,
+ "pull_request_opened": false
+}

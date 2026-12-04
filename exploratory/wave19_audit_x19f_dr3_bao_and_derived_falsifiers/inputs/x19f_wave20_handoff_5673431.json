@@ -1,0 +1,126 @@
+{
+  "schema": "wave19f_handoff_v1",
+  "registration_commit": "32bc5ed9e914aef5ce9a6117e986ad224ed83d60",
+  "registration_verdict": "FROZEN",
+  "release_status": {
+    "access_date_utc": "2026-12-03",
+    "status": "NO_MATCHING_DR3_OR_LATER_BAO_FOUND",
+    "sources": [
+      {
+        "url": "https://data.desi.lbl.gov/doc/releases/",
+        "metadata_observed": "DR1 is the latest public spectroscopic release on the index; the supporting-data list includes DESI DR2 BAO cosmology products."
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?search_query=ti%3ADESI%20AND%20ti%3Abaryon&max_results=30&sortBy=submittedDate&sortOrder=descending",
+        "metadata_observed": "Titles and release labels only. Listings include DESI DR2 Results II and later analyses of DR2. No direct DR3-or-later measurement title."
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?search_query=ti%3A%22DESI%20DR3%22%20OR%20ti%3A%22DESI%20DR4%22%20OR%20ti%3A%22DESI%20DR5%22%20OR%20ti%3A%22DESI%20Data%20Release%203%22%20OR%20%28ti%3ADESI%20AND%20%28ti%3A%22Year%205%22%20OR%20ti%3A%22Five-Year%22%29%29&max_results=50",
+        "metadata_observed": "Zero title results under this query."
+      }
+    ],
+    "custody": "Availability checks used only the index and arXiv listing metadata. No DR3-or-later BAO measurement, table, plot, likelihood or measurement-bearing paper was opened or downloaded. Blinding relies on this commit preceding any access to the registered measurement. No evaluation is part of this track."
+  },
+  "critical_local_two_sided_sigma": 3.5846933285005744,
+  "reference_DM_over_rd": {
+    "LCDM": 21.99839503169001,
+    "DES-SN5YR": 21.670973569565792,
+    "Pantheon+": 21.685646168239035,
+    "Union3": 21.66313607323224
+  },
+  "planck_sigma": 0.11520045330251238,
+  "conditional_central_forecast": {
+    "A": {
+      "LCDM": {
+        "headline": {
+          "NEITHER_REJECTED": 0.9989044312694971,
+          "LCDM_ONLY_REJECTED": 5.1760646147886355e-05,
+          "UNION3_C4_ONLY_REJECTED": 0.001022320715461076,
+          "BOTH_REJECTED": 2.1487368893919236e-05
+        },
+        "individual_rejection": {
+          "LCDM": 7.32480150418056e-05,
+          "DES-SN5YR": 0.0009146522643631128,
+          "Pantheon+": 0.0007197498840143734,
+          "Union3": 0.0010438080843549952
+        }
+      },
+      "Union3": {
+        "headline": {
+          "NEITHER_REJECTED": 0.9996255619457061,
+          "LCDM_ONLY_REJECTED": 0.00019908899078197384,
+          "UNION3_C4_ONLY_REJECTED": 8.76731022442276e-05,
+          "BOTH_REJECTED": 8.76759612677555e-05
+        },
+        "individual_rejection": {
+          "LCDM": 0.0002867649520497293,
+          "DES-SN5YR": 0.00017500823742341834,
+          "Pantheon+": 0.00018636672225149248,
+          "Union3": 0.0001753490635119831
+        }
+      }
+    },
+    "B": {
+      "LCDM": {
+        "headline": {
+          "NEITHER_REJECTED": 0.9999912563463508,
+          "LCDM_ONLY_REJECTED": 1.111943654567697e-07,
+          "UNION3_C4_ONLY_REJECTED": 8.470176759093046e-06,
+          "BOTH_REJECTED": 1.622825246773422e-07
+        },
+        "individual_rejection": {
+          "LCDM": 2.734768901341119e-07,
+          "DES-SN5YR": 6.779929410630499e-06,
+          "Pantheon+": 4.362132583642831e-06,
+          "Union3": 8.63245928377039e-06
+        }
+      },
+      "Union3": {
+        "headline": {
+          "NEITHER_REJECTED": 0.9999988548278874,
+          "LCDM_ONLY_REJECTED": 4.998199902341567e-07,
+          "UNION3_C4_ONLY_REJECTED": 2.5216594317848505e-07,
+          "BOTH_REJECTED": 3.9318617916237367e-07
+        },
+        "individual_rejection": {
+          "LCDM": 8.930061693965303e-07,
+          "DES-SN5YR": 6.45081820136661e-07,
+          "Pantheon+": 7.23425223476668e-07,
+          "Union3": 6.453521223408587e-07
+        }
+      }
+    }
+  },
+  "derived_readiness": {
+    "audited_classes": 17,
+    "ready_count": 0,
+    "verdict": "NONE_READY_IN_AUDITED_SCOPE",
+    "scope": "Clean main at 35f67a9beda43ede9f3e26620517ffbb4a975e1b, Papers I\u2013IV, and approved Wave 15\u201318 tracks and audits up through O41. Unpromoted 17C, 18C and 18D cannot establish readiness. 18B is scoped through the audited O40 relay.",
+    "criteria": "A distinctive theory-derived physical observable, with normalized physical scale, defensible total error, a specified external dataset, and a predeclared discrimination threshold.",
+    "gate_5": "OPEN_PHENOMENOLOGICAL_ONLY",
+    "wave20": {
+      "single_action": "Compute and independently audit the normalized retarded Kerr response of the Paper II constraint-reduced spin-2 force, carried through to an absolute GWOSC strain transfer at the registered GW250114 remnant.",
+      "dependencies": "O38/19E; Gate 1 must provide a physical, constraint-reduced Lorentzian force, Hamiltonian and normalization with a stable regulator sequence. A claim from an identified stabilized vacuum also requires the Gate 3 background/scale link and a physical mapping of the wall state. This computation does not require a C5 Wilson-window assumption or an IKKT limit.",
+      "acceptance_target": "Freeze matching radius, master field and renormalization prescription before the calculation. Derive c_g, the cost-to-frequency conversion and dissipative plus subtracted reactive response. Propagate cutoff, counterterm, geometry and state uncertainty through the gain test and event-level transfer. A regulator-stable, passive, detectable strain band, or a controlled null upper bound below a stated sensitivity, is the publishable target. Poorly constrained or undetectable output keeps Gate 5 open."
+    }
+  },
+  "echo": {
+    "verdict": "FROZEN_CONDITIONAL_UNRUN",
+    "event": "GW250114_082203-v2",
+    "network_snr": 76.6,
+    "strain_seconds": 4096,
+    "secondary_veto": "GW190519_153544's |y|>25 rule was background-adaptive and secondary under v2.1. The new primary uses the original v2 background rule.",
+    "data_or_echo_statistic_access": false
+  },
+  "artifact_sha256": {
+    "dr3_preregistration.json": "6c40846ee18a2b59371033de7a66412e9424431ccd8f966a77bb551260746f76",
+    "release_status.json": "030ab28d701e50ddf42330a5174a81e59c332ea95ab3f40db4ddc840137eab1d",
+    "inventory.tsv": "61eced84368f7b59141c8e9175b85671e713f99c209517f17196e2bf74eba078",
+    "inventory_verdict.json": "d41c4d964e75db85e1c264a7676c78e4f074b52643a08e3935c328e40cf7e596",
+    "echo_preregistration.json": "b62d2330921f1c9217fab3e0a6383773835a4131f3c7d259d71e00c395fe2e1c",
+    "Freeze.lean": "1932853c3577da0b79eb936626cefb1d35d2ff3dc71bc955b5f69d9bdd2f4dea"
+  },
+  "remote_spend_dollars": 0,
+  "pushed": false,
+  "pull_request_opened": false
+}

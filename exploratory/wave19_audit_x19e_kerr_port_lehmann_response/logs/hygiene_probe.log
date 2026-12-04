@@ -1,0 +1,121 @@
+{
+ "clone": "fresh git clone of the repository, detached checkouts, no worktree reuse",
+ "ancestry": {
+  "freeze_parent_is_main": true,
+  "results_parent_is_freeze": true,
+  "followup_parent_is_results": true,
+  "quarantined_ancestors": []
+ },
+ "freeze_files": [
+  "exploratory/wave19_track19e_kerr_port_lehmann_response/Freeze.lean",
+  "exploratory/wave19_track19e_kerr_port_lehmann_response/posterior.py",
+  "exploratory/wave19_track19e_kerr_port_lehmann_response/posterior_summary.json",
+  "exploratory/wave19_track19e_kerr_port_lehmann_response/prereg_19e.json"
+ ],
+ "frozen_files_modified_after_freeze": [],
+ "followup_changed_paths": [
+  "exploratory/wave19_track19e_kerr_port_lehmann_response/report.md",
+  "exploratory/wave19_track19e_kerr_port_lehmann_response/test_track19e.py"
+ ],
+ "followup_numstat": [
+  "1\t1\texploratory/wave19_track19e_kerr_port_lehmann_response/report.md",
+  "13\t0\texploratory/wave19_track19e_kerr_port_lehmann_response/test_track19e.py"
+ ],
+ "followup_report_diff_backspaces": {
+  "removed": 2,
+  "added": 0,
+  "lines_changed": 1
+ },
+ "control_bytes": {
+  "2baf373": {
+   "files_scanned": 4,
+   "files_with_control_bytes": {}
+  },
+  "42eb74a": {
+   "files_scanned": 25,
+   "files_with_control_bytes": {
+    "report.md": {
+     "count": 2,
+     "offsets": [
+      12733,
+      12748
+     ],
+     "bytes": [
+      "0x8"
+     ]
+    }
+   }
+  },
+  "84b24ac": {
+   "files_scanned": 25,
+   "files_with_control_bytes": {}
+  }
+ },
+ "banned_token": {
+  "file_hits": 0,
+  "commit_message_hits": 0
+ },
+ "pytest_19e": {
+  "42eb74a": {
+   "exit": 0,
+   "summary": "20 passed"
+  },
+  "84b24ac": {
+   "exit": 0,
+   "summary": "21 passed"
+  }
+ },
+ "backtest_new_control_test_on_42eb74a_report": {
+  "exit": 1,
+  "summary": "1 failed, 20 deselected"
+ },
+ "mutations_on_84b24ac": {
+  "null handoff rewrite (control)": {
+   "exit": 0,
+   "summary": "21 passed",
+   "caught": false
+  },
+  "response.all_exact_finite_g_absorption_upper_max x10": {
+   "exit": 1,
+   "summary": "1 failed, 20 passed",
+   "caught": true
+  },
+  "response.min_exact_finite_g_witness_gain_lower -1e-7": {
+   "exit": 1,
+   "summary": "1 failed, 20 passed",
+   "caught": true
+  },
+  "edge_cutoff_cost[-1].edge +1e-9": {
+   "exit": 1,
+   "summary": "1 failed, 20 passed",
+   "caught": true
+  },
+  "verdict OPEN -> RETIRE": {
+   "exit": 1,
+   "summary": "1 failed, 20 passed",
+   "caught": true
+  },
+  "null csv rewrite (control)": {
+   "exit": 0,
+   "summary": "21 passed",
+   "caught": false
+  },
+  "response.csv row 5000 dissipative_peak x1.5": {
+   "exit": 0,
+   "summary": "21 passed",
+   "caught": false
+  }
+ },
+ "freeze_lean": {
+  "exit": 0,
+  "axiom_free_theorems": 7,
+  "warnings": 0
+ },
+ "mirror_19e": {
+  "path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave19-track19e-kerr-port-lehmann-response-2026-12-03",
+  "files": 25,
+  "differences": [],
+  "byte_identical": true
+ },
+ "tree_clean_after_probe": true
+}
