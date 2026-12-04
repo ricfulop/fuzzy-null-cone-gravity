@@ -1,0 +1,99 @@
+{
+ "verdict": "OPEN",
+ "statement": "6 G4 in 3 (H^4(Y,Z)/tors) is NOT decided: no integral cycle found pairs non-integrally with x, and x is not exhibited as an integral class.",
+ "reduction": "x = S_Q/3 mod L exactly (S_Q = (Kbar - e1) e4, the quark-doublet surface)",
+ "lattice": {
+  "rank_L": 33,
+  "smith_nonunit": [
+   2,
+   2,
+   2,
+   2,
+   6,
+   6,
+   30,
+   30,
+   90
+  ],
+  "disc_L": 46656000,
+  "disc_group_3_part": [
+   3,
+   3,
+   3,
+   3,
+   9
+  ],
+  "x_in_Ldual": true,
+  "x_in_L": false,
+  "order_x_mod_L": 3,
+  "three_x_in_L": true,
+  "x_dot_x": "148",
+  "x_dot_c2": "312",
+  "isotropic": true,
+  "wu_parity_ok": true
+ },
+ "cycles_used": [
+  {
+   "cycle": "toric products D_I D_J (171, rank 33 lattice L)",
+   "pairing_with_x": "integral (x in L^#)",
+   "certified": "exact + Lean (lattice export)"
+  },
+  {
+   "cycle": "split Cartan surfaces c_k x P1_j over D8, D10 (j = u, e2, e1), 36 surfaces",
+   "pairing_with_x": {
+    "c_k(D8) x P1_u": "0",
+    "c_k(D8) x P1_e2": "0",
+    "c_k(D8) x P1_e1": "0",
+    "c_k(D10) x P1_u": "0",
+    "c_k(D10) x P1_e2": "0",
+    "c_k(D10) x P1_e1": "0"
+   },
+   "certified": "exact"
+  },
+  {
+   "cycle": "Cartan bundles sigma x P1_j, sigma in H_2(S_j, Z), j = u, e2, e1",
+   "pairing_with_x": "alpha_j . sigma with alpha_j = 0",
+   "certified": "exact on a nondegenerate rank-14 span containing h (Hodge index), analytic step: alpha_j lies in the image of H^2(B,Q)"
+  },
+  {
+   "cycle": "all of H_4(pi^-1(D_i), Z), i = 1..11",
+   "pairing_with_x": "integral: S_Q|W_i = (Kbar^2.D_i) c_Q with Kbar^2.D_i in {0,3,6}",
+   "certified": "exact proportionality + analytic (c_Q homologous in W_i; NS(W_i) toric when h^{2,0}=0)"
+  },
+  {
+   "cycle": "five matter surfaces and their fibral split components",
+   "pairing_with_x": "integral (all components are toric products in L)",
+   "certified": "exact"
+  }
+ ],
+ "exact_remaining_gap": "GO <=> [x] lies in Sat(L)/L, the saturation of L inside H^4(Y,Z)/tors <=> S_Q in 3 H^4(Y,Z) + tors <=> S_Q . z = 0 mod 3 for every z in H_4(Y,Z). Every cycle we can write down passes: L itself (x in L^#), the 36 split Cartan surfaces, the Cartan bundles over all of H_2(S_j,Z) (alpha_j = 0, transcendental classes included), and all of H_4(pi^-1 D_i) for the 11 base divisors (including the p_g = 5 transcendental part over D8, D10). Topologically, tors(H^4(Y,Z)/L) = (Sat(L) + tors)/L is isomorphic to tors H_5(X5 \\ Y; Z) (long exact sequence of (X5, Y), H^5(X5) = 0, Lefschetz duality). Hence: STOP if H_5(X5 \\ Y; Z) has no 3-torsion; GO iff its 3-torsion contains the image of [x]. X5 \\ Y is a resolution of the affine variety X5' \\ Y' (anticanonical model), whose H_5 is free (Hamm / Karchyauskas), so any such 3-torsion must come from the exceptional strata over the singular strata of X5' = B' x F' (A_2 along the v6-v11 edge, the A_2 and A_1 points of F', the four facet-interior points).",
+ "cheapest_remaining_route": {
+  "route": "R1 stratified Mayer-Vietoris for tors H_5(X5 \\ Y; Z)_3 over the exceptional strata of X5 -> X5' (decisive both ways)",
+  "cost": "about 5-10 agent-days of exact integer homology bookkeeping; CPU under 10 core-hours; $0 GPU",
+  "decides": "GO or STOP"
+ },
+ "other_routes": [
+  {
+   "route": "R2 Leray for Y -> B: H^3(B, R^1 pi_* Z) and H^2(B, R^2 pi_* Z) with the I_2/I_3 monodromy coinvariants (Z/3 at the six I_3 fibres of each K3 stack)",
+   "cost": "2-4 agent-weeks (needs the SL(2,Z) monodromy of the discriminant); CPU hours; $0 GPU",
+   "decides": "GO or STOP"
+  },
+  {
+   "route": "R3 explicit horizontal 4-cycles (vanishing-cycle thimbles ending on C_Q) with mod-3 intersection against S_Q",
+   "cost": "1-2 agent-weeks; can only certify STOP",
+   "decides": "STOP only"
+  },
+  {
+   "route": "R4 finite-field / etale at a good prime p != 3 (route (d))",
+   "cost": "not feasible: b4 = 546 needs point counts far beyond CPU reach and gives no integral cycle-class information without a separate torsion argument",
+   "decides": "neither in practice"
+  }
+ ],
+ "certificate_paths": [
+  "p39_stopgo.py",
+  "fourfold.py",
+  "lean/Track17B.lean (StopGo section)",
+  "results/p39_stopgo_raw.json"
+ ],
+ "scope": "pinned P39 triangulation (the unique FRST of its polytope), pinned F11 sections, the QSM flux line lambda = 1 (three families)"
+}

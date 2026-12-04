@@ -1,0 +1,183 @@
+{
+  "audited_inventory": {
+    "commit": "4f1a30f15163406338815d9cf0b960fda8639a32",
+    "ready": 0,
+    "total": 17
+  },
+  "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "brief_sha256": "52f3178a21396704d35326d66603ceae2ad5eca41efa3583faa64538fdab1783",
+  "candidate_links": {
+    "AH": {
+      "conservation": "OPEN",
+      "density_map": "OPEN",
+      "existence": "OPEN",
+      "missing": "independent_dark_stress_and_component_entropy",
+      "monotonicity": "OPEN",
+      "native_object": "apparent_horizon_geometry_or_total_stress",
+      "sign": "OPEN"
+    },
+    "CD": {
+      "conservation": "OPEN",
+      "density_map": "OPEN",
+      "existence": "OPEN",
+      "missing": "cosmic_time_state_transport_and_normalized_bulk_stress",
+      "monotonicity": "OPEN",
+      "native_object": "fixed_sector_budget_and_clock",
+      "sign": "OPEN"
+    },
+    "RV": {
+      "conservation": "OPEN",
+      "density_map": "OPEN",
+      "existence": "OPEN",
+      "missing": "renormalized_vacuum_effective_action_and_state",
+      "monotonicity": "OPEN",
+      "native_object": "finite_angular_einstein_hilbert_projection_and_clock_subtraction",
+      "sign": "OPEN"
+    }
+  },
+  "decision_path": "no_native_component_from_any_frozen_identification",
+  "dr3_data_accessed": false,
+  "exchange_exact": {
+    "a": "3/4",
+    "effective_early_anchored": {
+      "continuity_residual_over_h": "0",
+      "d_density_d_ln_a": "-2",
+      "density": "2",
+      "one_plus_w": "1/3",
+      "pressure": "-4/3"
+    },
+    "effective_today_anchored": {
+      "continuity_residual_over_h": "0",
+      "d_density_d_ln_a": "14/9",
+      "density": "22/27",
+      "one_plus_w": "-7/11",
+      "pressure": "-4/3"
+    },
+    "exchange_into_dark_over_h": "-4/3",
+    "interacting_dust": {
+      "continuity_residual_over_h": "0",
+      "d_density_d_ln_a": "-38/9",
+      "density": "50/27",
+      "one_plus_w": "1",
+      "pressure": "0"
+    },
+    "microscopic_dark": {
+      "continuity_residual_over_h": "0",
+      "d_density_d_ln_a": "-4/3",
+      "density": "4/3",
+      "one_plus_w": "0",
+      "pressure": "-4/3"
+    },
+    "total": {
+      "continuity_residual_over_h": "0",
+      "d_density_d_ln_a": "-50/9",
+      "density": "86/27",
+      "one_plus_w": "25/43",
+      "pressure": "-4/3"
+    }
+  },
+  "gate_5_credit": false,
+  "gate_5_next_action": "Escalate the no-ready inventory for a decision on a physical observable map.",
+  "lean": {
+    "mutations": {
+      "density_sign": "compilation_failed",
+      "entropy_map_sign": "compilation_failed",
+      "exchange_sign": "compilation_failed"
+    },
+    "placeholder_count": 0,
+    "theorems": {
+      "Prereg21F.activation": [
+        "propext"
+      ],
+      "Prereg21F.scopedCertificateRule": [
+        "propext"
+      ],
+      "Prereg21F.thresholdEdge": [],
+      "Sign21F.effectiveSignIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Sign21F.entropyBridgeSign": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Sign21F.exchangeSignIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Sign21F.sameGeometryWitness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "version": "4.36.0",
+    "warnings": 0
+  },
+  "power_analysis_performed": false,
+  "prereg_commit": "614a3afecb3e3740071c3f8f320e69e0b1695736",
+  "protocol_activated": false,
+  "recommendation": "KILL_SCOPED_COSMO_ROUTE",
+  "remote_spend_usd": 0,
+  "reopen_conditions": [
+    "Derive a positive renormalized FRW dark density and pressure from a specified state and action.",
+    "Derive a separate Ward identity or a closed exchange law with an observational matter anchor.",
+    "Derive a component monotonicity law and the constitutive map that fixes the density slope."
+  ],
+  "same_geometry_exact": {
+    "a": "1",
+    "dark_nonphantom": {
+      "continuity_residual_over_h": "0",
+      "d_density_d_ln_a": "-3",
+      "density": "5",
+      "one_plus_w": "1/5",
+      "pressure": "-4"
+    },
+    "dark_phantom": {
+      "continuity_residual_over_h": "0",
+      "d_density_d_ln_a": "3",
+      "density": "3",
+      "one_plus_w": "-1/3",
+      "pressure": "-4"
+    },
+    "dust_nonphantom": {
+      "continuity_residual_over_h": "0",
+      "d_density_d_ln_a": "-9",
+      "density": "3",
+      "one_plus_w": "1",
+      "pressure": "0"
+    },
+    "dust_phantom": {
+      "continuity_residual_over_h": "0",
+      "d_density_d_ln_a": "-15",
+      "density": "5",
+      "one_plus_w": "1",
+      "pressure": "0"
+    },
+    "total": {
+      "continuity_residual_over_h": "0",
+      "d_density_d_ln_a": "-12",
+      "density": "8",
+      "one_plus_w": "1/2",
+      "pressure": "-4"
+    }
+  },
+  "schema": "wave21.track21f.handoff.1",
+  "severity": {
+    "CRITICAL": 0,
+    "MAJOR": 3,
+    "MINOR": 1,
+    "OPEN": 3,
+    "VERIFIED_PASS": 4
+  },
+  "task_verdicts": {
+    "0": "COMPLETE",
+    "1": "NO_NATIVE_COMPONENT",
+    "2": "DORMANT",
+    "3": "NOT-DERIVABLE"
+  },
+  "verdict": "NOT-DERIVABLE"
+}

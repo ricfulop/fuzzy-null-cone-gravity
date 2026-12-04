@@ -1,0 +1,21 @@
+id	decision	rationale	remote_gpu_usd
+D01	Branch research/wave15-track15a-gate56-subaudit-2026-12-02 from 35f67a9beda43ede9f3e26620517ffbb4a975e1b; audited bytes read only through git show / git archive of 90ccf20 and 2e64ac6	brief; never base on the quarantined commit; git checkout of paths is hook-blocked	0
+D02	No script imports any audited module; audited code is executed only inside temporary copies in probe P5	VERIFIED_PASS and CRITICAL require independent evidence	0
+D03	SU(2) exact reference by ordered Gram-eigenvalue Gauss-Legendre quadrature with time moments from an MGF power series, converged over orders 80-170	deterministic; spread 8e-13 is far below the audited 3.3e-5 SE	0
+D04	Fully raw 30-dimensional SU(2) Monte Carlo kept as an end-to-end consistency run only and not used for any verdict	heavy-tailed weights (-2.1 SE, SE 0.007)	0
+D05	Lead's complex-reference probe answered with a second deterministic quadrature (P1b) recomputed before reading Track 15E section A	keep the convention independent of 15E; compare only afterwards	0
+D06	Phase-dropping alternatives defined as the partially quenched (residual phase) and fully quenched weights on the real and tilted contours	these are the estimators a reweighting code would produce if it dropped the phase	0
+D07	Gate 5a status judged on the reproduced pieces only; SU(3) and HMC chains not recomputed	local CPU budget; the SU(3) flag is stored false by the audited run itself	0
+D08	Cosmology refits use own distances, growth ODE, analytic SN-intercept and sigma8 profiling, and the Chen-Huang-Wang 2018 Table I compressed prior	brief asks for own likelihood; prior values checked against arXiv 1808.05724 Table I	0
+D09	Best-fit optimisation (Nelder-Mead / Powell restarts) and a 14-point thawing-amplitude profile instead of new MCMC	brief prefers optimisation and Laplace-type checks over long chains	0
+D10	Convergence diagnostics recomputed from the archived chains of run d316c0e3 after checking its results JSON is byte-identical to the committed one	no new MCMC; uses the actual chains behind the quoted intervals	0
+D11	Fits run as 60 single-job processes with xargs -P 6 after a process-pool failure under machine load about 50	robustness on the shared machine	0
+D12	Profile job DR1 Pantheon+ A=0.28 segfaulted twice under 2 BLAS threads and completed on a single-threaded rerun; its value is in the far tail (18.8 above minimum)	job-level crash, not a likelihood change; other 59 jobs unaffected	0
+D13	SDSS f sigma8 double counting probed by dropping f sigma8 and by an assumed DESI-SDSS cross-correlation rho = +-0.3 (stress test, not a published covariance)	no published joint covariance in the cache	0
+D14	GW matched filter written from scratch (Welch PSD, whitened complex SNR, incoherent H1+L1 statistic, 72 off-source windows) with a 16-variant grid and five near-merger control windows	tests robustness of nominal p rather than reproducing one implementation	0
+D15	QNM frequencies from Leaver continued fractions validated at a = 0 and a = 0.9; the Berti-Cardoso-Will fit compared against them	brief asks for Leaver or Berti	0
+D16	Event parameters checked against GWTC-2.1 Table VIII and GWTC-3 Table IV via the alphaXiv reader; nothing re-downloaded	cache present; no personal data sent	0
+D17	JSON mutations applied only to temporary copies of the audited folder	committed audited files untouched	0
+D18	Lean restatements limited to the Stokes margin, root-modulus bound and integer counts over Rat/Nat with pure Init	offline Lean 4.36.0; no Mathlib available	0
+D19	Figure uses Arial with pdf.fonttype 42, no mathtext, FixedLocator and FuncFormatter on log axes; PNG inspected visually	deliverable hygiene contract	0
+D20	Recommend HOLD for Gate 5a and do not certify the GW echo p-values; no branch is declared killed	kill or pivot decisions are the user's	0

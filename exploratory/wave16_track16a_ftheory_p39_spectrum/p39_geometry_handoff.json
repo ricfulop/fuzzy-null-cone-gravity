@@ -1,0 +1,2923 @@
+{
+ "schema": "wave16_track16a_p39_geometry_handoff_v1",
+ "source_data": {
+  "base": "P39 = triangulation of Kreuzer-Skarke 3d reflexive polytope #39, Cox grading and SR ideal from arXiv:2102.10115 Eqs. (B.46)-(B.47)",
+  "fibration": "F11 toric hypersurface with all s_i in H^0(B, Kbar) (S7 = S9 = Kbar), arXiv:1903.00009 Eq. (A1); ambient X5 = P39 x P_F11",
+  "flux": "QSM flux G4 = (15/Kbar^3) G4^a + (3/Kbar^3) Kbar ^ sigma, arXiv:1903.00009 Eqs. (A2)-(A3), arXiv:2102.10115 Eq. (B.5)"
+ },
+ "base": {
+  "rays": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    -1,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    -1,
+    2
+   ],
+   [
+    0,
+    -2,
+    3
+   ],
+   [
+    0,
+    1,
+    -1
+   ],
+   [
+    0,
+    -1,
+    1
+   ],
+   [
+    0,
+    1,
+    -2
+   ],
+   [
+    0,
+    0,
+    -1
+   ],
+   [
+    0,
+    1,
+    -3
+   ]
+  ],
+  "SR_ideal": [
+   [
+    8,
+    11
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    4,
+    11
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "cox_grading_rows": [
+   [
+    1,
+    -2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    -2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    -3,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    -1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    -1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    -1,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  ],
+  "max_cones": [
+   [
+    1,
+    2,
+    4
+   ],
+   [
+    1,
+    2,
+    7
+   ],
+   [
+    1,
+    4,
+    5
+   ],
+   [
+    1,
+    5,
+    6
+   ],
+   [
+    1,
+    6,
+    8
+   ],
+   [
+    1,
+    7,
+    9
+   ],
+   [
+    1,
+    8,
+    10
+   ],
+   [
+    1,
+    9,
+    11
+   ],
+   [
+    1,
+    10,
+    11
+   ],
+   [
+    2,
+    3,
+    4
+   ],
+   [
+    2,
+    3,
+    7
+   ],
+   [
+    3,
+    4,
+    5
+   ],
+   [
+    3,
+    5,
+    6
+   ],
+   [
+    3,
+    6,
+    8
+   ],
+   [
+    3,
+    7,
+    9
+   ],
+   [
+    3,
+    8,
+    10
+   ],
+   [
+    3,
+    9,
+    11
+   ],
+   [
+    3,
+    10,
+    11
+   ]
+  ],
+  "fan_checks": {
+   "n_max_cones": 18,
+   "all_unimodular": true,
+   "n_walls": 27,
+   "every_wall_two_sided": true,
+   "euler_sphere": 2
+  },
+  "h11_B": 8,
+  "Kbar3": 18,
+  "c1.c2_B": 24,
+  "Kbar2.D_i": {
+   "D1": 3,
+   "D2": 0,
+   "D3": 3,
+   "D4": 0,
+   "D5": 0,
+   "D6": 6,
+   "D7": 0,
+   "D8": 0,
+   "D9": 0,
+   "D10": 0,
+   "D11": 6
+  },
+  "c2.D_i": {
+   "D1": 9,
+   "D2": -2,
+   "D3": 9,
+   "D4": -4,
+   "D5": -4,
+   "D6": 4,
+   "D7": -4,
+   "D8": 8,
+   "D9": -4,
+   "D10": 8,
+   "D11": 4
+  },
+  "triple_intersections_nonzero": {
+   "D1.D2.D2": -1,
+   "D1.D2.D4": 1,
+   "D1.D2.D7": 1,
+   "D1.D4.D4": -2,
+   "D1.D4.D5": 1,
+   "D1.D5.D5": -2,
+   "D1.D5.D6": 1,
+   "D1.D6.D6": -1,
+   "D1.D6.D8": 1,
+   "D1.D7.D7": -2,
+   "D1.D7.D9": 1,
+   "D1.D8.D8": -2,
+   "D1.D8.D10": 1,
+   "D1.D9.D9": -2,
+   "D1.D9.D11": 1,
+   "D1.D10.D10": -2,
+   "D1.D10.D11": 1,
+   "D1.D11.D11": -1,
+   "D2.D2.D2": 4,
+   "D2.D2.D3": -1,
+   "D2.D2.D4": -2,
+   "D2.D2.D7": -2,
+   "D2.D3.D4": 1,
+   "D2.D3.D7": 1,
+   "D3.D4.D4": -2,
+   "D3.D4.D5": 1,
+   "D3.D5.D5": -2,
+   "D3.D5.D6": 1,
+   "D3.D6.D6": -1,
+   "D3.D6.D8": 1,
+   "D3.D7.D7": -2,
+   "D3.D7.D9": 1,
+   "D3.D8.D8": -2,
+   "D3.D8.D10": 1,
+   "D3.D9.D9": -2,
+   "D3.D9.D11": 1,
+   "D3.D10.D10": -2,
+   "D3.D10.D11": 1,
+   "D3.D11.D11": -1,
+   "D4.D4.D4": 8,
+   "D4.D4.D5": -4,
+   "D4.D5.D5": 2,
+   "D5.D5.D5": 8,
+   "D5.D5.D6": -6,
+   "D5.D6.D6": 4,
+   "D6.D6.D6": -2,
+   "D6.D6.D8": -2,
+   "D6.D8.D8": 6,
+   "D7.D7.D7": 8,
+   "D7.D7.D9": -4,
+   "D7.D9.D9": 2,
+   "D8.D8.D8": -16,
+   "D8.D8.D10": 2,
+   "D8.D10.D10": 2,
+   "D9.D9.D9": 8,
+   "D9.D9.D11": -6,
+   "D9.D11.D11": 4,
+   "D10.D10.D10": -16,
+   "D10.D10.D11": 6,
+   "D10.D11.D11": -2,
+   "D11.D11.D11": -2
+  },
+  "picard_basis": [
+   "D1",
+   "D5",
+   "D6",
+   "D7",
+   "D8",
+   "D9",
+   "D10",
+   "D11"
+  ],
+  "divisor_classes_in_picard_basis": {
+   "D1": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "D2": [
+    -2,
+    1,
+    2,
+    -1,
+    1,
+    -1,
+    0,
+    -1
+   ],
+   "D3": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "D4": [
+    0,
+    -2,
+    -3,
+    1,
+    -1,
+    2,
+    1,
+    3
+   ],
+   "D5": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "D6": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "D7": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "D8": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "D9": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "D10": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "D11": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "kappa_abc_picard_basis_nonzero_a<=b<=c": {
+   "0,1,1": -2,
+   "0,1,2": 1,
+   "0,2,2": -1,
+   "0,2,4": 1,
+   "0,3,3": -2,
+   "0,3,5": 1,
+   "0,4,4": -2,
+   "0,4,6": 1,
+   "0,5,5": -2,
+   "0,5,7": 1,
+   "0,6,6": -2,
+   "0,6,7": 1,
+   "0,7,7": -1,
+   "1,1,1": 8,
+   "1,1,2": -6,
+   "1,2,2": 4,
+   "2,2,2": -2,
+   "2,2,4": -2,
+   "2,4,4": 6,
+   "3,3,3": 8,
+   "3,3,5": -4,
+   "3,5,5": 2,
+   "4,4,4": -16,
+   "4,4,6": 2,
+   "4,6,6": 2,
+   "5,5,5": 8,
+   "5,5,7": -6,
+   "5,7,7": 4,
+   "6,6,6": -16,
+   "6,6,7": 6,
+   "6,7,7": -2,
+   "7,7,7": -2
+  },
+  "mori_cone_generators_as_functionals_on_picard_basis": [
+   [
+    0,
+    -2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    -2,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    -1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -2,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    -2,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    -2,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    -1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "wall_curve_classes_on_picard_basis": [
+   [
+    0,
+    -2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    -2,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    -1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -2,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    -2,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    -2,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    -1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    -6,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    -2,
+    0,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    -4,
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    -6,
+    0,
+    4
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    -2
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    2,
+    0
+   ],
+   [
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "kahler_cone_generators_picard_basis": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    4
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    2,
+    3,
+    4,
+    6
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    1,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    2,
+    4
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    4,
+    6
+   ],
+   [
+    0,
+    0,
+    0,
+    2,
+    0,
+    4,
+    3,
+    6
+   ],
+   [
+    0,
+    0,
+    0,
+    2,
+    1,
+    4,
+    2,
+    6
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    2
+   ],
+   [
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    1,
+    3
+   ],
+   [
+    0,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    2
+   ],
+   [
+    0,
+    0,
+    3,
+    1,
+    3,
+    2,
+    3,
+    3
+   ],
+   [
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    2,
+    2
+   ],
+   [
+    0,
+    1,
+    3,
+    0,
+    2,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    2,
+    4,
+    0,
+    2,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    3,
+    6,
+    0,
+    4,
+    0,
+    2,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "kahler_cone_n_generators": 22,
+  "kahler_point": {
+   "J_picard_basis": [
+    1,
+    9,
+    27,
+    10,
+    28,
+    29,
+    38,
+    57
+   ],
+   "J3": 319086,
+   "volume_J3_over_6": 53181,
+   "min_wall_curve_volume": 1,
+   "divisor_volumes_half_D_J2": {
+    "D1": 933,
+    "D2": 10,
+    "D3": 933,
+    "D4": 90,
+    "D5": 333,
+    "D6": 850,
+    "D7": 90,
+    "D8": 1116,
+    "D9": 333,
+    "D10": 1116,
+    "D11": 850
+   }
+  },
+  "volume_quadratic_forms_half_D_Ba_Bb": {
+   "Kbar": [
+    [
+     0,
+     0,
+     "1/2",
+     0,
+     0,
+     0,
+     0,
+     "1/2"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "1/2",
+     0,
+     -1,
+     0,
+     3,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     3,
+     0,
+     -6,
+     0,
+     3,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     3,
+     0,
+     -6,
+     3
+    ],
+    [
+     "1/2",
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     -1
+    ]
+   ],
+   "D1": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     "1/2",
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     "1/2",
+     "-1/2",
+     0,
+     "1/2",
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     -1,
+     0,
+     "1/2",
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     "1/2",
+     0,
+     -1,
+     0,
+     "1/2",
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     "1/2",
+     0,
+     -1,
+     0,
+     "1/2"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     "1/2",
+     0,
+     -1,
+     "1/2"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1/2",
+     "1/2",
+     "-1/2"
+    ]
+   ],
+   "D2": [
+    [
+     0,
+     0,
+     0,
+     "1/2",
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "1/2",
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "D3": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     "1/2",
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     "1/2",
+     "-1/2",
+     0,
+     "1/2",
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     -1,
+     0,
+     "1/2",
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     "1/2",
+     0,
+     -1,
+     0,
+     "1/2",
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     "1/2",
+     0,
+     -1,
+     0,
+     "1/2"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     "1/2",
+     0,
+     -1,
+     "1/2"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1/2",
+     "1/2",
+     "-1/2"
+    ]
+   ],
+   "D4": [
+    [
+     0,
+     "1/2",
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "1/2",
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "D5": [
+    [
+     0,
+     -1,
+     "1/2",
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     4,
+     -3,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "1/2",
+     -3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "D6": [
+    [
+     0,
+     "1/2",
+     "-1/2",
+     0,
+     "1/2",
+     0,
+     0,
+     0
+    ],
+    [
+     "1/2",
+     -3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "-1/2",
+     2,
+     -1,
+     0,
+     -1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "1/2",
+     0,
+     -1,
+     0,
+     3,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "D7": [
+    [
+     0,
+     0,
+     0,
+     -1,
+     0,
+     "1/2",
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     0,
+     4,
+     0,
+     -2,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "1/2",
+     0,
+     0,
+     -2,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "D8": [
+    [
+     0,
+     0,
+     "1/2",
+     0,
+     -1,
+     0,
+     "1/2",
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "1/2",
+     0,
+     -1,
+     0,
+     3,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     3,
+     0,
+     -8,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "1/2",
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "D9": [
+    [
+     0,
+     0,
+     0,
+     "1/2",
+     0,
+     -1,
+     0,
+     "1/2"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "1/2",
+     0,
+     0,
+     -2,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     0,
+     1,
+     0,
+     4,
+     0,
+     -3
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "1/2",
+     0,
+     0,
+     0,
+     0,
+     -3,
+     0,
+     2
+    ]
+   ],
+   "D10": [
+    [
+     0,
+     0,
+     0,
+     0,
+     "1/2",
+     0,
+     -1,
+     "1/2"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "1/2",
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     -8,
+     3
+    ],
+    [
+     "1/2",
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     -1
+    ]
+   ],
+   "D11": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     "1/2",
+     "1/2",
+     "-1/2"
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "1/2",
+     0,
+     0,
+     0,
+     0,
+     -3,
+     0,
+     2
+    ],
+    [
+     "1/2",
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     -1
+    ],
+    [
+     "-1/2",
+     0,
+     0,
+     0,
+     0,
+     2,
+     -1,
+     -1
+    ]
+   ]
+  },
+  "reflexive_polytope": {
+   "reflexive": true,
+   "n_facets_N": 4,
+   "lattice_points_N": 12,
+   "lattice_points_M": 12,
+   "interior_points_N": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "vertices": [
+    1,
+    3,
+    6,
+    11
+   ],
+   "edge_interior_rays": [
+    2,
+    8,
+    10
+   ],
+   "facet_interior_rays": [
+    4,
+    5,
+    7,
+    9
+   ],
+   "lstar_facets_N": [
+    2,
+    2,
+    0,
+    0
+   ],
+   "lstar_facets_M": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "edge_pairs_lstarN_lstarM": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "facet_normals": [
+    [
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     0
+    ],
+    [
+     -1,
+     2,
+     1
+    ],
+    [
+     5,
+     2,
+     1
+    ]
+   ]
+  }
+ },
+ "fourfold": {
+  "chi_Y4": 558,
+  "chi_over_24": "93/4",
+  "int_c2_squared": 666,
+  "todd_chi_O_Y": 2,
+  "hodge": {
+   "h11": 13,
+   "h21": 4,
+   "h31": 76,
+   "h22": 392,
+   "chi_from_hodge": 558,
+   "l_Delta_N": 19,
+   "l_Delta_M": 72
+  },
+  "c1_vanishes": true,
+  "c2_Y4_class_components": {
+   "0,2": [
+    [
+     7
+    ]
+   ],
+   "1,1": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     2,
+     2,
+     1,
+     4
+    ],
+    [
+     3,
+     2,
+     2,
+     1,
+     4
+    ],
+    [
+     6,
+     4,
+     4,
+     2,
+     8
+    ],
+    [
+     6,
+     4,
+     4,
+     2,
+     8
+    ],
+    [
+     9,
+     6,
+     6,
+     3,
+     12
+    ]
+   ],
+   "2,0": [
+    [
+     9
+    ],
+    [
+     -4
+    ],
+    [
+     4
+    ],
+    [
+     -4
+    ],
+    [
+     8
+    ],
+    [
+     -4
+    ],
+    [
+     8
+    ],
+    [
+     4
+    ]
+   ]
+  },
+  "D3_formula_QSM_check": 22
+ },
+ "seven_brane_stacks": {
+  "SU3": {
+   "divisor": "V(s9)",
+   "class": "Kbar",
+   "surface_type": "smooth K3 (anticanonical, generic s9)",
+   "h^q(O_S)": [
+    1,
+    0,
+    1
+   ]
+  },
+  "SU2": {
+   "divisor": "V(s3)",
+   "class": "Kbar",
+   "surface_type": "smooth K3 (anticanonical, generic s3)",
+   "h^q(O_S)": [
+    1,
+    0,
+    1
+   ]
+  },
+  "U1Y_height_pairing_b": "5/6 Kbar (computed: -pi_*(sigma.sigma).Kbar.D_i = (5/6) Kbar^2.D_i)",
+  "volume": "vol(Kbar) = 1/2 Kbar.J.J ; quadratic form in volume_quadratic_forms_half_D_Ba_Bb['Kbar']"
+ },
+ "vertical_divisors_E3_data": [
+  {
+   "divisor": "D1",
+   "h_q_O_D_base": [
+    1,
+    0,
+    0
+   ],
+   "chi_O_D_base": 1,
+   "h0_normal_bundle_in_B": 1,
+   "Kbar_restricted_trivial": false,
+   "Kbar.D.D": 0,
+   "chi_O_Dhat_from_Y4_Todd": "0",
+   "h_0q_Dhat_leray": [
+    "1",
+    "0",
+    "0",
+    "1"
+   ],
+   "chi_O_Dhat_from_leray": "0",
+   "consistent": true,
+   "rigid_E3_candidate": false
+  },
+  {
+   "divisor": "D2",
+   "h_q_O_D_base": [
+    1,
+    0,
+    0
+   ],
+   "chi_O_D_base": 1,
+   "h0_normal_bundle_in_B": 0,
+   "Kbar_restricted_trivial": false,
+   "Kbar.D.D": -2,
+   "chi_O_Dhat_from_Y4_Todd": "1",
+   "h_0q_Dhat_leray": [
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   "chi_O_Dhat_from_leray": "1",
+   "consistent": true,
+   "rigid_E3_candidate": true
+  },
+  {
+   "divisor": "D3",
+   "h_q_O_D_base": [
+    1,
+    0,
+    0
+   ],
+   "chi_O_D_base": 1,
+   "h0_normal_bundle_in_B": 1,
+   "Kbar_restricted_trivial": false,
+   "Kbar.D.D": 0,
+   "chi_O_Dhat_from_Y4_Todd": "0",
+   "h_0q_Dhat_leray": [
+    "1",
+    "0",
+    "0",
+    "1"
+   ],
+   "chi_O_Dhat_from_leray": "0",
+   "consistent": true,
+   "rigid_E3_candidate": false
+  },
+  {
+   "divisor": "D4",
+   "h_q_O_D_base": [
+    1,
+    0,
+    0
+   ],
+   "chi_O_D_base": 1,
+   "h0_normal_bundle_in_B": 0,
+   "Kbar_restricted_trivial": true,
+   "Kbar.D.D": 0,
+   "chi_O_Dhat_from_Y4_Todd": "0",
+   "h_0q_Dhat_leray": [
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "chi_O_Dhat_from_leray": "0",
+   "consistent": true,
+   "rigid_E3_candidate": false
+  },
+  {
+   "divisor": "D5",
+   "h_q_O_D_base": [
+    1,
+    0,
+    0
+   ],
+   "chi_O_D_base": 1,
+   "h0_normal_bundle_in_B": 0,
+   "Kbar_restricted_trivial": true,
+   "Kbar.D.D": 0,
+   "chi_O_Dhat_from_Y4_Todd": "0",
+   "h_0q_Dhat_leray": [
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "chi_O_Dhat_from_leray": "0",
+   "consistent": true,
+   "rigid_E3_candidate": false
+  },
+  {
+   "divisor": "D6",
+   "h_q_O_D_base": [
+    1,
+    0,
+    0
+   ],
+   "chi_O_D_base": 1,
+   "h0_normal_bundle_in_B": 0,
+   "Kbar_restricted_trivial": false,
+   "Kbar.D.D": -2,
+   "chi_O_Dhat_from_Y4_Todd": "1",
+   "h_0q_Dhat_leray": [
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   "chi_O_Dhat_from_leray": "1",
+   "consistent": true,
+   "rigid_E3_candidate": true
+  },
+  {
+   "divisor": "D7",
+   "h_q_O_D_base": [
+    1,
+    0,
+    0
+   ],
+   "chi_O_D_base": 1,
+   "h0_normal_bundle_in_B": 0,
+   "Kbar_restricted_trivial": true,
+   "Kbar.D.D": 0,
+   "chi_O_Dhat_from_Y4_Todd": "0",
+   "h_0q_Dhat_leray": [
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "chi_O_Dhat_from_leray": "0",
+   "consistent": true,
+   "rigid_E3_candidate": false
+  },
+  {
+   "divisor": "D8",
+   "h_q_O_D_base": [
+    1,
+    0,
+    0
+   ],
+   "chi_O_D_base": 1,
+   "h0_normal_bundle_in_B": 0,
+   "Kbar_restricted_trivial": false,
+   "Kbar.D.D": -12,
+   "chi_O_Dhat_from_Y4_Todd": "6",
+   "h_0q_Dhat_leray": [
+    "1",
+    "0",
+    "5",
+    "0"
+   ],
+   "chi_O_Dhat_from_leray": "6",
+   "consistent": true,
+   "rigid_E3_candidate": false
+  },
+  {
+   "divisor": "D9",
+   "h_q_O_D_base": [
+    1,
+    0,
+    0
+   ],
+   "chi_O_D_base": 1,
+   "h0_normal_bundle_in_B": 0,
+   "Kbar_restricted_trivial": true,
+   "Kbar.D.D": 0,
+   "chi_O_Dhat_from_Y4_Todd": "0",
+   "h_0q_Dhat_leray": [
+    "1",
+    "1",
+    "0",
+    "0"
+   ],
+   "chi_O_Dhat_from_leray": "0",
+   "consistent": true,
+   "rigid_E3_candidate": false
+  },
+  {
+   "divisor": "D10",
+   "h_q_O_D_base": [
+    1,
+    0,
+    0
+   ],
+   "chi_O_D_base": 1,
+   "h0_normal_bundle_in_B": 0,
+   "Kbar_restricted_trivial": false,
+   "Kbar.D.D": -12,
+   "chi_O_Dhat_from_Y4_Todd": "6",
+   "h_0q_Dhat_leray": [
+    "1",
+    "0",
+    "5",
+    "0"
+   ],
+   "chi_O_Dhat_from_leray": "6",
+   "consistent": true,
+   "rigid_E3_candidate": false
+  },
+  {
+   "divisor": "D11",
+   "h_q_O_D_base": [
+    1,
+    0,
+    0
+   ],
+   "chi_O_D_base": 1,
+   "h0_normal_bundle_in_B": 0,
+   "Kbar_restricted_trivial": false,
+   "Kbar.D.D": -2,
+   "chi_O_Dhat_from_Y4_Todd": "1",
+   "h_0q_Dhat_leray": [
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   "chi_O_Dhat_from_leray": "1",
+   "consistent": true,
+   "rigid_E3_candidate": true
+  }
+ ],
+ "flux": {
+  "G4_definition": "G4 = (5/6) [e4.(e4+Kbar) + e1.Kbar/2 + Kbar.(e2+2u)/3] + (1/6) Kbar.sigma, sigma = e4 - v - Kbar + e1/2 + e2/3 + 2u/3",
+  "Aprime_18G4": "-3 (5 e1.e4 - 3 e1.Kbar - 2 e2.Kbar - 6 e4.Kbar + Kbar^2 - 4 u.Kbar + v.Kbar)  [arXiv:2102.10115 Eq. (B.7)]",
+  "G4_class_components": {
+   "0,2": [
+    [
+     "-5/6"
+    ]
+   ],
+   "1,1": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     "1/2",
+     "1/3",
+     "1/3",
+     "1/6",
+     "2/3"
+    ],
+    [
+     "1/2",
+     "1/3",
+     "1/3",
+     "1/6",
+     "2/3"
+    ],
+    [
+     1,
+     "2/3",
+     "2/3",
+     "1/3",
+     "4/3"
+    ],
+    [
+     1,
+     "2/3",
+     "2/3",
+     "1/3",
+     "4/3"
+    ],
+    [
+     "3/2",
+     1,
+     1,
+     "1/2",
+     2
+    ]
+   ],
+   "2,0": [
+    [
+     "-1/2"
+    ],
+    [
+     0
+    ],
+    [
+     -1
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     -1
+    ]
+   ]
+  },
+  "checks": {
+   "G4.Da.Db_max_abs": 0,
+   "G4.D.Da_all_divisors_max_abs": 0,
+   "G4.sigma.Da": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "chirality": {
+    "(3,2)_1/6": 3,
+    "(1,2)_-1/2": 3,
+    "(3b,1)_-2/3": 3,
+    "(3b,1)_1/3": 3,
+    "(1,1)_1": 3
+   },
+   "half_G4_squared": "5/4",
+   "N_D3": 22
+  },
+  "integrality": {
+   "rank_LZ_X5": 49,
+   "rank_vertical_on_Y": 33,
+   "gram_smith_invariants": [
+    2,
+    2,
+    2,
+    2,
+    6,
+    6,
+    30,
+    30,
+    90
+   ],
+   "rank_Lambda": 33,
+   "discriminant_abs": 46656000,
+   "wu_formula_holds_on_all_DIDJ": true,
+   "necessary_G4_plus_c2half_pairings_integral": true,
+   "necessary_G4_pairings_integral": true,
+   "c2_pairings_all_even": true,
+   "c2_in_2LZ": false,
+   "G4_in_LZ": false,
+   "G4_plus_c2half_in_LZ": false,
+   "18G4_in_LZ": true,
+   "Aprime_in_LZ": true,
+   "min_n_G4": 6,
+   "min_n_shifted": 3,
+   "lambda_min_G4_in_LZ": 6,
+   "shifted_integral_lambdas_in_range": [
+    "-15",
+    "-9",
+    "-3",
+    "3",
+    "9",
+    "15"
+   ],
+   "chirality_of_certified_fluxes": [
+    "-45",
+    "-27",
+    "-9",
+    "9",
+    "27",
+    "45"
+   ],
+   "G4.G4": "5/2",
+   "G4.c2": -21,
+   "c2.c2": 666,
+   "x=G4+c2/2: x.x": 148,
+   "x.c2": 312,
+   "overlattice_LZ+Zx_integral": true,
+   "overlattice_LZ+Zx_satisfies_Wu": true,
+   "2G4.2G4": 10,
+   "x_pairing_with_split_curve_cartan_surfaces": {
+    "D8xe2": "0",
+    "D8xu": "0",
+    "D8xe1": "0",
+    "D10xe2": "0",
+    "D10xu": "0",
+    "D10xe1": "0"
+   },
+   "split_curve_test_integral": true,
+   "three_family_integrality": "x = G4 + c2/2 has order 3 modulo L_Z; x in H^4(Y,Z) iff 2 G4 in H^4(Y,Z) iff 6 G4 = A'/3 is 3-divisible in H^4(Y,Z). All lattice-theoretic necessary conditions hold (pairings with L_Z integral, x.x integral, Wu congruence on L_Z + Z x); deciding it needs an integral class outside the toric lattice: OPEN",
+   "N_D3_for_lambda": {
+    "-3": "12",
+    "3": "12"
+   },
+   "allowed_flux_space_dim": 1
+  },
+  "integrality_scope": "L_Z = span_Z of all products of the 18 toric divisors of X5 restricted to Y4 (image of H^4(X5,Z)); contains every matter surface of arXiv:2102.10115 Eq. (B.11). Necessary test: pairings with L_Z. Sufficient test: membership in L_Z modulo numerical equivalence."
+ },
+ "explicit_instance": {
+  "seed": 20261203,
+  "coefficients_file": "data/instance_coefficients.json",
+  "sections": "s_i = sum_m c_{i,m} x^{<m,v>+1}, m over the 12 points of Delta_M (sorted), c in [-5,5] nonzero",
+  "Y4_smooth": {
+   "GF32003": {
+    "charts": 126,
+    "prime": 32003,
+    "singular_charts": 0,
+    "smooth": true
+   },
+   "GF1000003": {
+    "charts": 126,
+    "prime": 1000003,
+    "singular_charts": 0,
+    "smooth": true
+   }
+  },
+  "gauge_surfaces_smooth": {
+   "GF32003": {
+    "V(s1)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s2)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s3)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s5)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s6)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s9)": {
+     "bad_charts": 0,
+     "smooth": true
+    }
+   },
+   "GF1000003": {
+    "V(s1)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s2)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s3)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s5)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s6)": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "V(s9)": {
+     "bad_charts": 0,
+     "smooth": true
+    }
+   }
+  },
+  "matter_curves_smooth_in_B": {
+   "GF32003": {
+    "(1,1)_1": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "(1,2)_-1/2": {
+     "bad_charts": 18,
+     "smooth": false
+    },
+    "(3,2)_1/6": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "(3b,1)_-2/3": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "(3b,1)_1/3": {
+     "bad_charts": 18,
+     "smooth": false
+    }
+   },
+   "GF1000003": {
+    "(1,1)_1": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "(1,2)_-1/2": {
+     "bad_charts": 18,
+     "smooth": false
+    },
+    "(3,2)_1/6": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "(3b,1)_-2/3": {
+     "bad_charts": 0,
+     "smooth": true
+    },
+    "(3b,1)_1/3": {
+     "bad_charts": 18,
+     "smooth": false
+    }
+   }
+  },
+  "matter_curve_note": "the genus-10 curves are smooth; V(s3,P_H) and V(s9,P_R) have 18 ordinary nodes each at Y4 and Y5 (structural; data/curve_singularities.json)",
+  "method": "Groebner basis {1} over GF(p) for (F, dF) on all affine charts; properness over Z_(p) lifts smoothness to QQ; one prime suffices, two are recorded",
+  "software": "passagemath-singular 10.8.15 (Singular kernel)"
+ }
+}

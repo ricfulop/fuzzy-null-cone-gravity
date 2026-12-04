@@ -1,0 +1,147 @@
+{
+ "F3": "CONFIRMED",
+ "F7": "REFUTED",
+ "appendix_a": {
+  "chi_hat": -420,
+  "cover_budget_before_flux": 20,
+  "h21_minus": 115,
+  "kappa": 9,
+  "o7_cube": 0,
+  "o7_euler": 36,
+  "u": 2.188776858,
+  "u_sugra_gs0.1_a2pi": 2.194109386
+ },
+ "appendix_a_T1_T3": [
+  "PASS",
+  "OPEN"
+ ],
+ "audit": "X23G",
+ "audited_commit": "54ba6d46c072718499b59d290d5a49b850dca0e8",
+ "audited_track": "23G",
+ "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "branch": "research/wave23-audit-x23g-iib-lvs-control-screen-2026-12-04",
+ "core_link": 3,
+ "criterion": "C1",
+ "database_grades": {
+  "ks_11_491_low_charge": {
+   "chi_hat_window": "PASS",
+   "chiral_sector": "FAIL",
+   "diagonal_dP": "FAIL"
+  }
+ },
+ "database_status": "NONE",
+ "decision_owner": "user (Gate ii); orchestrator for PASS/HOLD/KILL",
+ "family_verdict": "NO-REOPEN",
+ "family_verdict_23G": "REOPEN-POSSIBLE",
+ "flux_c1": {
+  "appA_refined_need_gt": "232/3",
+  "appA_shortfall_factor": "58/15",
+  "ks_refined_need_gt": 168,
+  "ks_shortfall_factor": 7
+ },
+ "grades_23G_findings": {
+  "F1": "VERIFIED_PASS",
+  "F2": "VERIFIED_PASS",
+  "F3": "VERIFIED_PASS",
+  "F4": "VERIFIED_PASS",
+  "F5": "OPEN",
+  "F6": "VERIFIED_PASS",
+  "F7": "CRITICAL",
+  "F8": "MINOR",
+  "F9": "OPEN"
+ },
+ "ks_11_491": {
+  "abs_Q_cover": 8,
+  "any_diagonal_divisor": false,
+  "c2_dot_coordinate_divisors": [
+   24,
+   24,
+   168,
+   368,
+   548,
+   -4,
+   -4,
+   -4,
+   -4,
+   -4,
+   -4,
+   -4,
+   -4,
+   -4,
+   -4
+  ],
+  "chi_hat": -960,
+  "cover_budget": 24,
+  "fibration_rho_base": [
+   2
+  ],
+  "fibre_form_rank": 10,
+  "h21_minus": 251,
+  "incompatible_cones": [
+   0
+  ],
+  "low_charge_coordinate": "z1",
+  "rays_into_2cone_interior": [
+   0
+  ],
+  "unique_2face_triangulations": true
+ },
+ "ks_recount": {
+  "pairs": 112,
+  "pairs_abs_chi_ge_1101": 0,
+  "pairs_abs_chi_ge_551": 111,
+  "polytopes": 429,
+  "sha256": "a4f7a853a4199a874a2ae86283b900558b61a74c8ab0011d1023b4a6091e7386"
+ },
+ "lean": {
+  "axioms": [],
+  "mutations_live": 5,
+  "theorems": 48,
+  "warnings": 0
+ },
+ "next_step": "STOP (recommendation). Record the leading-order diagonal type IIB LVS family as NO-REOPEN on the screened evidence. Reopen only with a geometry that has an exchanged dP8 pair with at least five independent restricted two-cycles (h11 >= 9), an invariant diagonal hole with |chi_hat| above its kappa threshold (366.85 for P2), and a flux sector that stabilizes all h21_- + 1 moduli inside the D3 budget (symmetric-locus fluxes are the only known route).",
+ "pull_request": false,
+ "pushed": false,
+ "remote_usd": 0,
+ "severity_tally": {
+  "CRITICAL": 1,
+  "MAJOR": 1,
+  "MINOR": 4,
+  "OPEN": 4,
+  "VERIFIED_PASS": 8
+ },
+ "suite_23G": {
+  "baseline": "55 passed",
+  "handoff_caught": 38,
+  "handoff_fields": 38,
+  "lean_axioms": [],
+  "lean_mutation_returncodes": [
+   1,
+   1,
+   1
+  ],
+  "lean_rerun_identical": true,
+  "lean_sha256": "1e7d32cff336863237e9d6acbd5b954bd5c7dc1299c2af05aa4f5e413ee3e54f",
+  "lean_theorems": 117,
+  "lean_warnings": 0,
+  "sha256": "509e10d7ebd6dfc1de10226ec95a5709df92835b92a4acf1df9fd58c192b82c9",
+  "verdict_probe": {
+   "as_committed_database_PASS": "REOPEN-POSSIBLE",
+   "database_FAIL_and_stretch_row_T3_PASS": "REOPEN-CANDIDATE",
+   "database_grade_FAIL": "NO-REOPEN"
+  }
+ },
+ "tail_fibration_screen": {
+  "all_rho_ge_2": 429,
+  "has_P2_base": 0,
+  "no_fibration": 0,
+  "polytopes": 429,
+  "sha256": "62e49ea27b3a85853a88702f5e0cfd501feb41fc7a25dde866a2dccb94612306"
+ },
+ "thresholds": {
+  "F2_crossing": 74.883551,
+  "pair_dP5": 1100.55894044,
+  "single_dP0": 366.852980147,
+  "single_dP5": 550.279470221
+ }
+}

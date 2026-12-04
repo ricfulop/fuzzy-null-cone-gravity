@@ -1,0 +1,20 @@
+id	stage	choice
+X01	provenance	Read 22A only through git archive of 59057df into scratch or a temporary directory; never merge, never import its code into this folder; execute it only in the throwaway replay (rerun_22a.py).
+X02	independence	Recompute from the rendered source equations with separate code (common.py, geometry_audit.py, wilson_audit.py, bundle_audit.py, proton_audit.py); compare to 22A only at the end.
+X03	wilson	Parametrise Wilson lines as the 81 pairs of order-three elements of the Spin(10) torus commuting with SU(3) x SU(2); field characters from the unique order-three spin lift; a field of character c pairs with cohomology character -c (hep-th/0512177 p. 7).
+X04	wilson	Convention search over all 48 GL(2,Z3) relabellings, the dual (global inversion), Hu-Hd and T-Tbar swaps, applied jointly to both printed tables or to one table only.
+X05	wilson	Count an MSSM line only if the unbroken root count is 8 (SU(3) x SU(2) x U(1)^2); four lines with the matter spectrum but a larger gauge group are reported separately.
+X06	geometry	Exact arithmetic over Q(sqrt(-3)) in sympy; freeness via eigenlines of each nonidentity element and a cube test of the gluing s1 s2 = a^2, which over-counts clashes and is therefore conservative.
+X07	stability	Treat hep-th/0602073 Eq. (34) as a typo (cubic as printed); use the triple numbers validated against all nine expanded lines of Eq. (35) and the published slopes at Eq. (36).
+X08	bundle	Leray dimensions from the published pushdowns with relative duality on dP9 (omega_rel = beta^* O(1)); characters only where the published module fixes them.
+X09	bundle	Check S17 by an independent c2/Serre argument plus pushdown bookkeeping (c2(W1(2h-f)) = -5, h1(O(2h-2f)) = 6, Heisenberg irreducibility), not by a Cech computation.
+X10	hidden	Re-solve 1301.6767 Eq. (61) exactly at the 22A witness; scan lambda numerically (float64 grid maximisation of the hidden margin, then bisection) and label the threshold grid-limited.
+X11	tier A	Remnant test by Pontryagin duality on U(1)_T3 x U(1)_Y x U(1)_X: an SM-singlet operator is unprotected iff (0,0,x_O) lies in the integer span of the VEV characters; exhaustive weight search over 1, 45, 16, 16bar, 10.
+X12	proton	lambda' = (eps/mu) y_s from the rotated bilinear; lambda'' = c'' v_R/(sqrt2 M_star) from N u d d / M_star; bound hep-ph/0406039 Eq. (6.110) rescaled by sqrt(tau_2004/tau_frozen); assumptions A1-A8 in the handoff; classify plausibly unsafe if the natural-coefficient central ratio exceeds 1 and most of the natural sub-grid is unsafe.
+X13	yukawa	Use the Leray filtration of pi2: X~ -> B2 with the published placement (0601204) of H^1(V1) in F^0 and H^1(V2) and the base Higgs summand in F^1; the placement on the nonsplit extension is not recomputed and is named as the condition.
+X14	severity	CRITICAL: invalidates a gate verdict for the vacuum; MAJOR: changes a published or 22A claim, or conditionally blocks a Core-Link criterion; MINOR: documentation or convention with no verdict change; VERIFIED_PASS: independently reproduced; OPEN: undecided.
+X15	severity	Downgrade S07 to MINOR: the inconsistency is real, but no count in hep-th/0512177 depends on the misprinted spinor table (families are 3R for any lift).
+X16	handoff	Round labelled numerical floats to 6 significant digits; bind every handoff leaf by a rebuild comparison plus two mutations per leaf in the tests.
+X17	lean	Formalise finite arithmetic only; replay mutations through lean --stdin so no temporary files enter the folder.
+X18	downloads	Source PDFs live in the session scratch download directory with the sha256 manifest sources.tsv; text extracted and read with python -I; nothing executed from downloads.
+X19	wilson	Read hep-th/0505041v2 Eq. (186) with the same chi1^a chi2^b -> (a, b) rule as hep-th/0512177v3 and run the identical realizability and convention search on it as a second printed pair; no relabelling between the two papers is assumed.

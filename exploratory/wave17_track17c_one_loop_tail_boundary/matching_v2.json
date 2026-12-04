@@ -1,0 +1,169 @@
+{
+ "scope": "T6 control point: type II on T6, all six radii sqrt(alpha'), B = 0, g_s = 0.1 (16C's control). Not P39: no stabilized vacuum, no warping, no moduli data.",
+ "coordinates": {
+  "g0": "MHV constant",
+  "g2": "MHV coefficient of s^2+t^2+u^2",
+  "g3": "MHV coefficient of stu",
+  "g4": "MHV coefficient of (s^2+t^2+u^2)^2",
+  "a3": "0: N = 8 supersymmetry Ward identity (erratum 1: a3 = 0 is the SUSY slice, not a general bound)",
+  "f0": "0: N = 8 supersymmetry Ward identity"
+ },
+ "units": "4D common frame, invariants in M_gap^2, 8 pi G_N stripped; M_s = 2/sqrt(alpha')",
+ "gap": {
+  "M_gap": "min(M_s, M_KK) = M_KK = 1/R = M_s/2",
+  "M_gap_over_M_s": 0.5,
+  "rescaling": "coefficient at gap = coefficient at M_s times (M_gap/M_s)^p (erratum 6)",
+  "powers": {
+   "g0": 6,
+   "g2": 10,
+   "g3": 12,
+   "g4": 14
+  }
+ },
+ "tree": {
+  "source": "D'Hoker-Green-Vanhove 1502.06698 eq. (2.9), sigma_3 = 3 stu",
+  "at_Ms": {
+   "g0": 2.4041138063191885,
+   "g2": 1.03692775514337,
+   "g3": 2.8898815968672684,
+   "g4": 0.5041746386909615
+  },
+  "at_gap": {
+   "g0": 0.03756427822373732,
+   "g2": 0.0010126247608821973,
+   "g3": 0.000705537499235173,
+   "g4": 3.077237784979013e-05
+  }
+ },
+ "genus1": {
+  "normalization": "A_1 = 2 pi g_s^2 x E_pq (16C's normalization relative to tree, vendor16c/matching.py)",
+  "integrands": {
+   "E00": "1",
+   "E10": "E2",
+   "E01": "(5 E3 + zeta(3))/3, times 3 for sigma_3 -> stu",
+   "E20": "C_{2,1,1} - E4/2 + E2^2/2 (DGV eq. 7.17), new here: gives g4"
+  },
+  "modular_finite_parts": {
+   "E00": 0.9413495278451567,
+   "E10": 0.12764204983132815,
+   "E01": 1.825691667816241,
+   "E20": 0.7937078726588691
+  },
+  "refined": {
+   "E00": 0.9413495278448749,
+   "E10": 0.1276420498320421,
+   "E01": 1.8256916678282202,
+   "E20": 0.7937078727016712
+  },
+  "refinement_abs_change": {
+   "E00": 2.8177460364986473e-13,
+   "E10": 7.139566715608225e-13,
+   "E01": 1.1979306435705439e-11,
+   "E20": 4.280209520146627e-11
+  },
+  "c211_truncation": "constant term + first Fourier mode (DGV 5.6-5.7); omitted modes O(e^{-4 pi tau2}) <= 2e-5 relative on F",
+  "at_Ms": {
+   "g0": 0.009413495278451568,
+   "g2": 0.0012764204983132818,
+   "g3": 0.05477075003448724,
+   "g4": 0.007937078726588692
+  },
+  "at_gap": {
+   "g0": 0.00014708586372580575,
+   "g2": 1.2465043928840643e-06,
+   "g3": 1.3371765145138486e-05,
+   "g4": 4.844408402458919e-07
+  }
+ },
+ "scheme_map": {
+  "string_scheme": "keyhole finite part: integrand integrated as is below tau2 = 1; above, power-law Laurent terms of tau2 j^(0) subtracted and their primitive at 1 added back; the log L term dropped (L = 1, i.e. proper-time cutoff at tau2 = 1)",
+  "target_scheme": "16C finite-transfer scheme at mu = E = p_min M_gap = M_gap/100: light loops (BKZ graviton loops ircore.gr_one_loop_parts and matter loops ircore.matter_one_loop with the N = 8 counts 70/56/28/8, rational one-minus term 0 since boson-minus-fermion = 0) sit in the moment source, not in g",
+  "power_terms": "power-law Laurent terms are scale-free (analytic-regularization-like) and carry no polynomial remainder",
+  "log_terms": "a cusp rescaling L -> e^rho L shifts a finite part by c_log rho; converting the proper-time cutoff tau2 = 1 (T ~ pi alpha') to mu = E gives rho = log(M_s^2/E^2) + O(1) scheme constants",
+  "conversion": {
+   "g0": {
+    "c_log_at_gap": 0.0,
+    "shift_bound": 0.0
+   },
+   "g2": {
+    "c_log_at_gap": 0.0,
+    "shift_bound": 0.0
+   },
+   "g3": {
+    "c_log_at_gap": 6.0436588571868855e-06,
+    "shift_bound": 0.0001269168360009246
+   },
+   "g4": {
+    "c_log_at_gap": 1.4036222567496516e-07,
+    "shift_bound": 2.9476067391742685e-06
+   }
+  },
+  "rho_bound": 21.0,
+  "status": "BOUNDED, NOT COMPUTED: g^FT_k = g^keyhole_k + c_log,k rho_k with |rho_k| <= 21; the exact O(1) constants of the DGV split matched to the BKZ + matter loops at mu = E are not evaluated here. g0 and g2 have c_log = 0 (no conversion at this order under the stated argument). All shifts are below 3e-4, far inside the membership boxes."
+ },
+ "kk": {
+  "tree_exchange": "0: two unwarped T6 graviton zero modes do not couple to a single KK graviton (internal momentum conservation); 16C kk_exchange rule",
+  "loop_tower": "field-theory KK loop sums per coefficient go like sum_{n in Z^6} |n|^{-q} with q = 4 (g0), 8 (g2), 10 (g3), 12 (g4), times Weyl degeneracy of the 6D lattice: the g0 sum diverges quadratically (q < 6), the others converge absolutely. The string modular integral over the Gamma_{6,6} lattice sum regulates the tower and the string modes together; the lattice theta sum converges like exp(-pi tau2 n^2) on F (tau2 >= sqrt(3)/2), checked by lattice half-width 5 -> 6 (refinement_abs_change)",
+  "a3_f0": "0 level by level: every KK level is a full N = 8 supermultiplet, its supertrace contributions to R^3 and to the all-plus R^4 vanish; massive exchange cannot shift the massless three-point residue (16C kk_exchange assertion)"
+ },
+ "g4": {
+  "at_Ms": 0.5121117174175501,
+  "at_gap": 3.125681869003602e-05,
+  "tree_at_gap": 3.077237784979013e-05,
+  "genus1_at_gap": 4.844408402458919e-07
+ },
+ "total_at_gap": {
+  "g0": 0.037711364087463124,
+  "g2": 0.0010138712652750814,
+  "g3": 0.0007189092643803115,
+  "g4": 3.125681869003602e-05
+ },
+ "membership": {
+  "center_dyadic": [
+   "309/8192",
+   "17/16384",
+   "3/4096",
+   "1/16384"
+  ],
+  "models": {
+   "island16C": {
+    "box_inside": true,
+    "membership_half_width": "1/4",
+    "config": {
+     "r": 8,
+     "q0": 0.0004,
+     "E": 0.01,
+     "p_min": 0.01,
+     "factor": 4,
+     "counts": "SM (16C)"
+    }
+   },
+   "islandT6": {
+    "box_inside": true,
+    "membership_half_width": "1/4",
+    "config": {
+     "r": 8,
+     "q0": 0.0004,
+     "E": 0.01,
+     "p_min": 0.01,
+     "factor": 4,
+     "lam": 0.0012500000000000002,
+     "bose_minus_fermi_with_gravity": 0,
+     "counts": {
+      "scalars": 70,
+      "weyl": 56,
+      "vectors": 28,
+      "gravitinos": 8
+     }
+    }
+   }
+  },
+  "file": "results/t6_membership.json",
+  "sha256": "7b22774c300e8ca686d5ca7e7c1a9474182bebbc28be204c068324f5f77cd2bd"
+ },
+ "verdict": {
+  "island16C": "INSIDE (exact witnesses at the 5 simplex vertices of the box of half-width 1/4)",
+  "islandT6": "INSIDE (exact witnesses at the 5 simplex vertices of the box of half-width 1/4)"
+ },
+ "not_p39": "This decides the T6 control point only; P39 needs stabilized moduli, the common-frame scales and the compactified genus-one amplitude of that vacuum."
+}

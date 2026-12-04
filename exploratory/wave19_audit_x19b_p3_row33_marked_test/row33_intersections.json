@@ -1,0 +1,382 @@
+{
+ "row": [
+  1,
+  3,
+  7,
+  3
+ ],
+ "ambient": {
+  "dimension": 7,
+  "rays": 15,
+  "maximal_cones": 116,
+  "unimodular": true,
+  "pure": true,
+  "every_facet_in_two_cones": true
+ },
+ "basis_divisors": [
+  "d",
+  "e1",
+  "f1",
+  "f2",
+  "v",
+  "x",
+  "y",
+  "z"
+ ],
+ "all_cones_degree_one": true,
+ "monomials": {
+  "1": [
+   "x",
+   "x",
+   "y",
+   "y",
+   "e0",
+   "f1",
+   "v",
+   "v"
+  ],
+  "2": [
+   "x",
+   "x",
+   "y",
+   "s",
+   "e0",
+   "f0",
+   "f1",
+   "v"
+  ],
+  "3": [
+   "x",
+   "x",
+   "s",
+   "s",
+   "e0",
+   "f0",
+   "f0",
+   "f1"
+  ],
+  "5": [
+   "x",
+   "t",
+   "y",
+   "y",
+   "f1",
+   "f2",
+   "z",
+   "v",
+   "v"
+  ],
+  "6": [
+   "x",
+   "t",
+   "y",
+   "s",
+   "z",
+   "v",
+   "v"
+  ],
+  "7": [
+   "x",
+   "t",
+   "s",
+   "s",
+   "f0",
+   "z",
+   "v"
+  ],
+  "8": [
+   "t",
+   "t",
+   "y",
+   "y",
+   "e1",
+   "f1",
+   "f2",
+   "f2",
+   "z",
+   "v",
+   "v"
+  ],
+  "9": [
+   "t",
+   "t",
+   "y",
+   "s",
+   "e1",
+   "f2",
+   "z",
+   "v",
+   "v"
+  ],
+  "10": [
+   "t",
+   "t",
+   "s",
+   "s",
+   "e1",
+   "f0",
+   "f2",
+   "z",
+   "v"
+  ]
+ },
+ "c1_restricts_to_zero": true,
+ "chi": "864",
+ "G_squared": "6",
+ "N_D3": "33",
+ "rank_L_gram": 10,
+ "rank_conditions": 10,
+ "rank_upper_bound_relations": 10,
+ "relations_used_for_upper_bound": "SR + linear + compensators restrict to 0 + D_x D_s = 0 (d8 != 0)",
+ "smith": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  3,
+  3,
+  3,
+  48,
+  144
+ ],
+ "discriminant": 186624,
+ "x_order_mod_L": 4,
+ "x_square": "192",
+ "c2_square": "768",
+ "x_c2": "378",
+ "six_family_order_mod_L": 1,
+ "six_family_N_D3": "24",
+ "chiral_indices": {
+  "2_1": "-3",
+  "2_2": "0",
+  "3_1": "3",
+  "3_2": "0",
+  "3_3": "3",
+  "3_4": "0",
+  "32": "-3",
+  "1p": "0",
+  "1m": "3"
+ },
+ "onep_residual_minus_literal_equals_kH2_in_L": [
+  3
+ ],
+ "published_literal_1p_equals_solved": false,
+ "published_residual_1p_equals_solved": true,
+ "solution_independent_of_2_1_reading": true,
+ "point_fibre_surfaces": {
+  "e0,f0": {
+   "cone": true,
+   "needed_d": [
+    5,
+    6,
+    8,
+    9
+   ],
+   "needs_d8": true,
+   "star_cycle": [
+    "e1",
+    "f1",
+    "x",
+    "s"
+   ],
+   "self_intersections_in_surface": {
+    "e1": "0",
+    "f1": "0",
+    "x": "0",
+    "s": "0"
+   },
+   "G_groebner": "2",
+   "G_toric_restriction": "2",
+   "G_published_groebner": "-5/4",
+   "G_published_toric_restriction": "-5/4",
+   "c2_groebner": "1",
+   "c2_toric_restriction": "1",
+   "c2_normal_bundle": "1",
+   "S_dot_S_in_Y": "5",
+   "c1_TS_plus_c1_N_is_zero": false,
+   "euler_S": "4",
+   "wu_parity_ok": true,
+   "realizable_with_d8_nonzero": false,
+   "published_equals_solved_on_surface": false,
+   "x": "5/2",
+   "four_x": "10",
+   "x_integral": false,
+   "six_family_x": "9/2"
+  },
+  "e0,f1": {
+   "cone": true,
+   "needed_d": [
+    6,
+    7,
+    9,
+    10
+   ],
+   "needs_d8": false,
+   "star_cycle": [
+    "e1",
+    "f0",
+    "x",
+    "y"
+   ],
+   "self_intersections_in_surface": {
+    "e1": "0",
+    "f0": "0",
+    "x": "0",
+    "y": "0"
+   },
+   "G_groebner": "-1/4",
+   "G_toric_restriction": "-1/4",
+   "G_published_groebner": "-1/4",
+   "G_published_toric_restriction": "-1/4",
+   "c2_groebner": "1",
+   "c2_toric_restriction": "1",
+   "c2_normal_bundle": "1",
+   "S_dot_S_in_Y": "5",
+   "c1_TS_plus_c1_N_is_zero": false,
+   "euler_S": "4",
+   "wu_parity_ok": true,
+   "realizable_with_d8_nonzero": true,
+   "published_equals_solved_on_surface": true,
+   "x": "1/4",
+   "four_x": "1",
+   "x_integral": false,
+   "six_family_x": "0"
+  },
+  "e0,f2": {
+   "cone": false
+  },
+  "e1,f0": {
+   "cone": true,
+   "needed_d": [
+    1,
+    5,
+    6
+   ],
+   "needs_d8": false,
+   "star_cycle": [
+    "e0",
+    "f1",
+    "f2",
+    "t",
+    "s"
+   ],
+   "self_intersections_in_surface": {
+    "e0": "0",
+    "f1": "-1",
+    "f2": "-1",
+    "t": "-1",
+    "s": "0"
+   },
+   "G_groebner": "-2",
+   "G_toric_restriction": "-2",
+   "G_published_groebner": "-2",
+   "G_published_toric_restriction": "-2",
+   "c2_groebner": "2",
+   "c2_toric_restriction": "2",
+   "c2_normal_bundle": "2",
+   "S_dot_S_in_Y": "4",
+   "c1_TS_plus_c1_N_is_zero": false,
+   "euler_S": "5",
+   "wu_parity_ok": true,
+   "realizable_with_d8_nonzero": true,
+   "published_equals_solved_on_surface": true,
+   "x": "-1",
+   "four_x": "-4",
+   "x_integral": true,
+   "six_family_x": "-3"
+  },
+  "e1,f1": {
+   "cone": true,
+   "needed_d": [
+    6,
+    7
+   ],
+   "needs_d8": false,
+   "star_cycle": [
+    "e0",
+    "f0",
+    "f2",
+    "y"
+   ],
+   "self_intersections_in_surface": {
+    "e0": "0",
+    "f0": "0",
+    "f2": "0",
+    "y": "0"
+   },
+   "G_groebner": "1/4",
+   "G_toric_restriction": "1/4",
+   "G_published_groebner": "1/4",
+   "G_published_toric_restriction": "1/4",
+   "c2_groebner": "-1",
+   "c2_toric_restriction": "-1",
+   "c2_normal_bundle": "-1",
+   "S_dot_S_in_Y": "3",
+   "c1_TS_plus_c1_N_is_zero": false,
+   "euler_S": "4",
+   "wu_parity_ok": true,
+   "realizable_with_d8_nonzero": true,
+   "published_equals_solved_on_surface": true,
+   "x": "-1/4",
+   "four_x": "-1",
+   "x_integral": false,
+   "six_family_x": "0"
+  },
+  "e1,f2": {
+   "cone": true,
+   "needed_d": [
+    1,
+    2,
+    3,
+    6,
+    7
+   ],
+   "needs_d8": false,
+   "star_cycle": [
+    "f0",
+    "f1",
+    "y",
+    "t"
+   ],
+   "self_intersections_in_surface": {
+    "f0": "0",
+    "f1": "-1",
+    "y": "0",
+    "t": "1"
+   },
+   "G_groebner": "1/4",
+   "G_toric_restriction": "1/4",
+   "G_published_groebner": "1/4",
+   "G_published_toric_restriction": "1/4",
+   "c2_groebner": "1",
+   "c2_toric_restriction": "1",
+   "c2_normal_bundle": "1",
+   "S_dot_S_in_Y": "5",
+   "c1_TS_plus_c1_N_is_zero": false,
+   "euler_S": "4",
+   "wu_parity_ok": true,
+   "realizable_with_d8_nonzero": true,
+   "published_equals_solved_on_surface": true,
+   "x": "3/4",
+   "four_x": "3",
+   "x_integral": false,
+   "six_family_x": "1"
+  }
+ },
+ "witness_surface": {
+  "pair": [
+   "e1",
+   "f1"
+  ],
+  "class": "H^3 E1 F1",
+  "G": "1/4",
+  "c2": "-1",
+  "x": "-1/4",
+  "four_x": "-1",
+  "marked_residue_mod4": 3,
+  "S_dot_S": "3",
+  "euler_S": "4",
+  "wu_parity_ok": true
+ }
+}

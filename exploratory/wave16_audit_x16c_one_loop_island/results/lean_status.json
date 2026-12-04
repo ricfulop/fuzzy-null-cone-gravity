@@ -1,0 +1,117 @@
+{
+ "lean": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+ "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "exit_code": 0,
+ "warnings": 0,
+ "errors": 0,
+ "sorry": 0,
+ "native_decide": 0,
+ "theorems": 352,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "file_bytes": 6103338,
+ "mutations": [
+  {
+   "mutation": "cell_forward tightened to t <= 1/2",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_298dfcfd-3a2e-1fc0-20e0-6cb9ce30717e/exploratory/wave16_audit_x16c_one_loop_island/lean/Mutant.lean:49:29: error: `grind` failed"
+  },
+  {
+   "mutation": "extra ray 0 entry +1",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_298dfcfd-3a2e-1fc0-20e0-6cb9ce30717e/exploratory/wave16_audit_x16c_one_loop_island/lean/Mutant.lean:70:89: error: Tactic `decide` proved that the proposition"
+  },
+  {
+   "mutation": "witness weight chunk 0 entry +1",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_298dfcfd-3a2e-1fc0-20e0-6cb9ce30717e/exploratory/wave16_audit_x16c_one_loop_island/lean/Mutant.lean:546:617: error: Tactic `decide` proved that the proposition"
+  },
+  {
+   "mutation": "16C deficit side raised by 2^40",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_298dfcfd-3a2e-1fc0-20e0-6cb9ce30717e/exploratory/wave16_audit_x16c_one_loop_island/lean/Mutant.lean:92:12: error: Tactic `decide` proved that the proposition"
+  }
+ ],
+ "sections": {
+  "L2": {
+   "rays": [
+    {
+     "kind": "opp",
+     "J": 639,
+     "x": 1.0,
+     "cost": 9.034233707409097e-05
+    },
+    {
+     "kind": "opp",
+     "J": 641,
+     "x": 1.0,
+     "cost": 8.252238459527871e-05
+    },
+    {
+     "kind": "opp",
+     "J": 637,
+     "x": 1.0,
+     "cost": 8.232255950094089e-05
+    },
+    {
+     "kind": "opp",
+     "J": 661,
+     "x": 1.0,
+     "cost": 7.627158739647548e-05
+    },
+    {
+     "kind": "opp",
+     "J": 663,
+     "x": 1.0,
+     "cost": 7.105575876491803e-05
+    },
+    {
+     "kind": "opp",
+     "J": 659,
+     "x": 1.0,
+     "cost": 6.863871207830529e-05
+    },
+    {
+     "kind": "opp",
+     "J": 617,
+     "x": 1.0,
+     "cost": 6.192921553647836e-05
+    },
+    {
+     "kind": "opp",
+     "J": 643,
+     "x": 1.0,
+     "cost": 6.172804001498316e-05
+    }
+   ],
+   "deficit_16c": 5.779146352038478e-07,
+   "added": 0.0005948105949614709,
+   "lower_support_J600": 0.741013503360717,
+   "y_rhs_outside": 0.7410140818151038,
+   "scale_bits": 226
+  },
+  "L3": {
+   "witness": "witnesses/notail_scan_8_0.0008_2.json",
+   "rows": [
+    36
+   ],
+   "n_scalar": 11100,
+   "n_block": 11063,
+   "weights": 44293,
+   "n_chunks": 225,
+   "wilson": [
+    24.72470882485856,
+    -36.57419124053993,
+    8.520910596690731,
+    12.41655352823141
+   ]
+  }
+ }
+}

@@ -1,0 +1,19 @@
+id	choice	reason	provenance
+A01	Re-implement the screen, overlay and certificates in audit_core.py; never import or execute 21D code in the audit pipeline	Independence of the cross-family check; 21D scripts run only in a throwaway clone and a fresh git archive for hygiene	audit_core.py; hygiene_21d.py
+A02	Stage every input with git show from 66f69d9 and compare each inherited file with its original source commit	Detect any drift between 21D's copies and the 19E, X19E, 20E and X20E originals	stage_inputs.py; provenance_checks.json
+A03	Map 20E port-table Lambda strings to the four frozen values by exact Fraction equality	The table writes 1e+60 and 1e+66; string matching would drop rows	audit_core.archived_rows
+A04	Recompute r_plus = 1 + sqrt(1 - a^2) at 200 digits for the frame check instead of using the archived 16-digit float	With a wall offset of about 3.7e-81 M the archived float makes Delta negative	audit_core.fn_frame_at_wall
+A05	Use the wall offset epsilon directly inside the tortoise logarithms	r_plus + 3.7e-81 is not representable at 60 digits; the log form is exact	audit_core.echo_geometry
+A06	Run the band-monotonicity grid check at 40 digits	At 15 digits the P-II sigma = infinity member gave a false negative from rounding	audit_core.monotone_check
+A07	Convert P-FN analytically (FN frame to Kinnersley boost plus Teukolsky horizon flux prefactors) and check the frame and the Teukolsky-Starobinsky constant numerically	A closed identity F_out/F_in = |beta|^2 is stronger than a sampled time-domain fit and costs far less than the 12 core-hour cap	report.md (d); probe4_rows.json
+A08	Check |C|^2 in two independent forms (Teukolsky-Press and Xin et al. Eq. 52 with Q = lambda + 2)	Guards against a convention slip in the psi4-only misreading	audit_core.ts_constant_sq
+A09	Take the 138% maximum gravitational amplification as a literature input and a Lean hypothesis, not a computed bound	It is a published numerical maximum (1501.06570 Sec. 4.7.5), not something this audit certifies	AuditX21D.pfnClearsAnyKerr
+A10	Quote data-length needs for 0.32 s windows (2610.12429 segment) and 32/19 s windows (program value)	The frozen template fixes no window length; both bracket the plausible range	reproduce.probe5
+A11	Convert GW250114 delays with detector-frame remnant mass 67.9 M_sun	Value used by 2610.12429; source-frame delays are reported alongside	reproduce.probe5; 2610.12429
+A12	Scale echo SNR linearly from the 2610.12429 injections (R = 0.1 at SNR 6, R = 0.2 at SNR 11)	Order-of-magnitude context only; labeled as an inference	report.md (e)
+A13	Rate F1 MAJOR rather than CRITICAL	The pre-registration states the unreachable gate openly and STOP is honest; the defect is in informativeness, not integrity	report.md (a)
+A14	Rate F2 MAJOR	A published exclusion at the 21D wall location changes the decision picture for the user	report.md (e)
+A15	Recommend KILL (scoped) rather than HOLD	The only HOLD computation cannot meet the frozen gate, select beta or earn Gate 5 credit, and beta = 1/2 is already disfavored	report.md (f)
+A16	Apply Lean mutations through lean --stdin	No temporary .lean files in the folder; each mutation must exit nonzero with an error	test_audit_x21d.py
+A17	Read Friedrich-Nagy from a Wayback id_ capture and do not redistribute it	The publisher page returned a bot challenge; the capture is the copy on the second author's web page	downloads_manifest.json
+A18	Verify literature IDs by alphaXiv full text, alphaXiv search hit, or an ID-title match in an alphaXiv full-text reference list	Every ID in report.md is checked by one recorded route	literature.tsv

@@ -1,0 +1,65 @@
+{
+  "schema": "wave20.track20e.handoff.1",
+  "pre_registration_commit": "12bc495ddcbf54223183d2e0580ad19370ed8afb",
+  "outcome": "UNDERDETERMINED",
+  "recommendation": "HOLD",
+  "detection_band_eligible": false,
+  "gate4": "Finite-offset Kerr Brown\u2013York signature test passes for geometric vacuum Dirichlet data. Physical constraint-reduced Kerr port remains open.",
+  "gate5": "No derived port or matched detectability floor; no derived falsifier and no strain band.",
+  "physical_port": {
+    "Lambda": null,
+    "Z0": null,
+    "c_g": null,
+    "clock": null
+  },
+  "missing": {
+    "Lambda": "canonical source and symplectic flux matching map",
+    "Z0": "timelike ensemble, retarded boundary state, and finite boundary response",
+    "c_g": "normalized on-shell reduced Kerr modes and magnetic/radial cubic matching",
+    "clock": "a generator and an identification of affine/corner time with Kerr time"
+  },
+  "boundary": {
+    "Dirichlet": "PASS local smooth compatible vacuum data on fixed-offset Kerr background",
+    "Conformal": "OPEN for Kerr",
+    "real_mixed": "PASS reduced energy model; full Einstein completion open",
+    "dissipative": "PASS reduced energy model; exact ingoing continuation requires classical interior/data postulate"
+  },
+  "numbers": {
+    "D_need_weakest_witness": 9.991054975372074e-07,
+    "D_need_largest_empirical_band_peak": 0.002652368271342364,
+    "Brown_York_orthonormal_ratio_min": 2.7672377750321616e-81,
+    "Brown_York_orthonormal_ratio_max": 1.0551224320860385e-80,
+    "Sigma_B6": {
+      "states": 2497,
+      "sigma_norm": 0.16047711694015063,
+      "edge": 6.5
+    },
+    "no_j6_k19_caps": {
+      "states": 3277,
+      "sigma_norm": 0.17872644791821882,
+      "edge": 6.5
+    },
+    "historical_R_proxy_comparison_only": 0.9704954694189286,
+    "counts": {
+      "geometric_rechecked_fail": 6048,
+      "FAIL_GUARDED_WITNESS": 64479,
+      "CLEARS_EMPIRICAL_BAND_PEAK": 147456,
+      "stress_rechecked_fail": 2016,
+      "UNRESOLVED": 5793
+    },
+    "rows": 9072,
+    "max_all_line_at_unit_Lambda": 4.729281709554569e-73,
+    "min_guarded_mirror_margin": 1.997712991474998e-06,
+    "max_relative_witness_density_error": 3.419193036656838e-14,
+    "max_unit_overlap_witness_gain_delta_vs_19e": 2.1011326012398968e-10
+  },
+  "scope": "Four frozen clock slots, finite 19E surrogates, no waveform prediction. Ohmic family underdetermination holds in the reduced model. No general classification of nonlinear Kerr boundary extensions.",
+  "wave21": "After a boundary law and Q_* are specified, construct a lower-bounded corotating constrained generator, prove a relative form bound and tight subtracted spectral measures along B=sQ_*, then test finite-size proxies and complex gain.",
+  "wave21_CPU_core_hour_estimate": [
+    16,
+    32
+  ],
+  "remote_spend_usd": 0,
+  "strain_accessed": false,
+  "search_run": false
+}

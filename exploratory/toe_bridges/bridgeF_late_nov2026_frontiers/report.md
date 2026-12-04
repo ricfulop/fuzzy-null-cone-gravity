@@ -1,0 +1,72 @@
+# Bridge F Report. Late-November 2026 Math and Physics Frontiers Audit
+
+## Summary
+
+Bridge F stress-tested nine late-November 2026 primary preprints against the observables of `paper1` to `paper4` and exploratory Bridges A to D on local CPU and Lean 4.36.0. Every Python check ran on local CPU (`bridgeF_late_nov2026_lab.py`, `overall_pass = True` in `73.43` s, `10/10` verdicts passed, `6/6` adversarial negative tampers detected), all `8` tests in `test_bridgeF_late_nov2026.py` passed in `97.26` s, and all `8` core theorems (`11` `#print axioms`-audited public theorems out of `18` public declarations) in <file path="/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_7333cb32-19e3-4df9-a28e-cdcae6fd438f/exploratory/toe_bridges/bridgeF_late_nov2026_frontiers/bridgeF_late_nov2026.lean" /> compiled with exit code `0`, zero warnings, zero `sorry`, and standard Lean axioms only.
+
+**Epistemic Boundary.** All nine analyzed preprints (`arXiv:2611.34924v1 -> v2`, `arXiv:2611.40520v1`, `arXiv:2611.36695`, `hexagon:2611.01362v1`, `arXiv:2611.38886`, `arXiv:2611.23122`, `hexagon:2611.01228v1`, `hexagon:2611.00725v1`, `hexagon:2611.00174v1`) are November 2026 manuscripts whose independent peer-reviewed status remains separate from our formal Lean proofs and live CPU experiments. The pure-`Init` Lean theorems formalize discrete integer, Gaussian-integer (`Zi`), and finite tracial `*`-algebra (`TracialStarAlg`) abstractions of these mechanisms rather than continuum functional-analytic or LP proofs. Bridge F verifies concrete mathematical predictions on Paper II, Bridge A, Bridge C, and Bridge D testbeds without claiming complete quantum-gravity solutions and leaves all `paper1` to `paper4`, `bridgeA` to `bridgeE`, and `README.md` files untouched.
+
+## Pillar 1. Null-Cone Clock Obstructions and Finite Regulators
+
+Three preprints (`Mogni 2611.40520v1`, `Silva 2611.36695`, `Zhuk 2611.01362v1`) prove domain collapse, UV divergence, or infinite-rank obstructions for Chandrasekaran's unmodified continuum radial-sine null-cone clock (`2611.34924v1` Nov 25, expanded in `v2` Nov 30 from 58 pp / 34 figs to 62 pp / 36 figs).
+
+- **Mogni Corollary 3.2 and Theorem 6.1 (`arXiv:2611.40520v1`).** Numerical radial-bump commutator lower bounds scale with log-log slope `-1.0000` in focusing step `h`, growing `16.0x` from `q_min = 10.9644` (`h = 0.16`) to `175.4310` (`h = 0.01`). Orthogonal derivative overlap vanishes (`0.0`), while Theorem 6.1 compactly supported late-time sub-packets remain accepted below the unit clock cutoff (`clock_val <= 0.8500 <= 1.0`). Lean proves both the discrete `1/h` exclusion (`mogni_radial_uncertainty_divergence`) and identity-gluing count bound (`mogni_identity_gluing_circularity`).
+- **Silva Sachs Kernel and Time-Sampled QEI (`arXiv:2611.36695`).** Exact Sachs envelope evaluations satisfy `max |H(z)| = 0.333333` (`1/3`) and `max |z H(z)| = 1.0631 <= 2.0`. Vacuum focusing diverges as `Lambda^4` (measured log slope `4.0095` across `Lambda = 10` to `160`), single-cone collinear pair states produce unbounded negative eigenvalues reaching `-60.7107` at `Omega = 200`, and Wick exponential variance blows up once `sigma^2 = 1.2` (`last_term = 9.1077`). A smooth time-sampled QEI shifts the area cap cleanly (`area_shift_exact_diff = 866.1564` vs `8 * pi * a = 866.1699`, diff `0.0135`), formalized in `silva_qei_area_cap_shift`.
+- **Zhuk Multi-Mode Fresnel-Mehler-Hardy Threshold (`hexagon:2611.01362v1`).** Using 80-digit `mpmath` Williamson diagonalization with Darboux symplectic Gram-Schmidt residuals `<= 6.45e-58` (`max = 6.44e-58`), `Delta_K^Fresnel` exceeds `1` already at `K = 1` for `s_cell = 0.5` (`1.8281`) and `s_cell = 2.0` (`1.8280`), while macroscopic `s_cell = 25.0` stays subcritical at `K = 1` (`0.5682`) before collapsing above `1` at `K = 2` (`1.2533`). Contrasted against Paper II's finite-`N` discrete Gaunt clock and Bridge A's fixed-cutoff smooth-Gamma clock (`q_peak = 22.4`), Zhuk's Log-Berezin-Toeplitz regulator (`0.8 * r_S` Raychaudhuri floor, whose discrete integer monotonicity is formalized in `zhuk_fresnel_threshold_vs_bt_bound`) avoids continuum radial divergence at fixed mode truncation while isolating the shared open `K_a -> inf` continuum limit.
+
+![Null-cone clock obstructions vs finite regulators](figures/fig1_null_cone_clock_obstructions_and_regulators.png)
+
+## Pillar 2. Positivity-Free Free-Cumulant Bootstrap and Complex-Phase Bypass
+
+Xinran Su (`arXiv:2611.38886`) solves planar Yang-Mills loop equations via `O(D)` free-cumulant coordinates in `NC(L)` without semidefinite trace positivity matrices.
+
+- **Exact Compilation and Convergence (`K = 4, 6, 8`).** `FreeCumulantYMCompiler` enumerates `O(D)` matching orbits `{2: 1, 4: 2, 6: 5, 8: 17, 10: 79}`. At `K = 4`, closed-form errors across `D = 3` to `10` are `<= 5.55e-17` (`0.0` at `D = 3, 4, 5, 8, 10` and `5.55e-17` at `D = 6`, matching the integer identities in `free_cumulant_k2_k4_closed_form`). Capping distinct matrix generators at `3` for `D = 3` eliminates unphysical four-letter tensor equations (`226 -> 170` equations) and brings all `K = 8` `<tr(X^2)>` values (`D = 3, 4, 5, 6, 8, 10`) within `1.64e-5` to `4.60e-5` of Su Table 2 (`D = 3` gets `0.697769` vs `0.6978`; `D = 10` gets `0.255116` vs `0.2551`, `0.033%` from Monte Carlo `0.2552`). Large-`D` checks match the third-order `1/D` expansion down to `1.56e-12` at `D = 1000`.
+- **Automatic Spectral Positivity and Sign-Problem Survival.** Single-matrix `R`-transform eigenvalue densities (`D = 3, 4, 6, 10`) emerge strictly nonnegative (`min_rho = 3.66e-8` to `1.30e-7`) without positivity constraints, matching `<tr(X^2)>` within `1.11e-4` to `2.56e-4`. At complex coupling phase `phi/pi = 0.45`, a `1D` `N_eff = 20` independent scalar-mode reweighting toy model suffers average-phase collapse to `0.0206` and Hankel matrices lose Hermiticity (`0.4658`), whereas free-cumulant holomorphic continuation at `D = 10, K = 6` tracks the exact `e^{-i phi / 2}` trajectory to `1.10e-11` (complemented by Gaussian-integer zero preservation in `holomorphic_loop_equation_phase_invariance`). Mass-deformed `D = 3` bosonic BMN loop equations solve `K = 4` across `m^2 = 0` to `4` with residuals `< 1.63e-19`. Extension to full 16-component Majorana-Weyl Pfaffians (Bridge D) remains open.
+
+![Positivity-free free-cumulant bootstrap and sign-problem bypass](figures/fig2_free_cumulant_bootstrap_and_sign_problem.png)
+
+## Pillar 3. Finite von Neumann BMV and Hanner Convexity on Bridge A Clocks
+
+We stress-tested Paunescu-Radulescu-Thom (`arXiv:2611.23122`) and Sihan Chen (`hexagon:2611.01228v1`) on a self-contained `12x12` Hermitian matrix model matching Bridge A's `E_2(4) x U_q(sl_2)_4` tensor dimensions (`H_min_eig = 0.1000`, `V_min_eig = 0.1505`) plus `32x32` random Hermitian CAR32 matrices (`H_scaled = 0.25 * H`).
+
+- **BMV Positivity and Laplace Representation.** Every symmetrized word trace `tau(S_{m,k})` for `m = 1` to `7` is strictly positive (`min = 8.74e-6`, `tau(S_{6,3}) = 14.1310`, `tau(S_{7,4}) = 4.4567`, CAR32 `S_{6,3} = 9.88e7`). Cauchy-integral derivatives `(-1)^k d^k phi(t) / dt^k` for `k = 0` to `6` remain strictly positive across `t = 0.0` to `3.0` (`min = 6.56e-5`), nonnegative Borel Laplace weights match `phi(t)` to `3.11e-15`, and planar binomial expansion matches to `8.88e-16`. Negative tamper T5 confirms that injecting one negative eigenvalue (`-1.2`) into `V` breaks complete monotonicity (`+28.2574` growth by `t = 4`). Lean formalizes low-degree tracial positivity in `tau_herm_sq_prod_nonneg` and `bmv_tracial_word_positivity_low_degree`.
+- **Noncommutative `L_p` Hanner Inequalities.** Schatten-`L_p` Hanner convexity holds on `(0.25 * H, Y)` across `p = 1.25` (`+0.06705 >= 0`), `1.5` (`+0.05645 >= 0`), `2.0` (`8.88e-16` equality), `3.0` (`-0.45421 <= 0`), and `4.0` (`-2.34905 <= 0`), and tamper T6 reliably catches wrong-direction sign tests.
+
+![Finite von Neumann BMV and Hanner convexity on Bridge A](figures/fig3_typeII1_bmv_and_hanner_convexity.png)
+
+## Pillar 4. Growing-Rank Wigner 6j Horizons and Spectral-Curve Bootstrap
+
+- **Wigner `6j` Phase Horizons (`hexagon:2611.00725v1`).** Across Lewis's growing-rank benchmark, Cayley-Menger `V^2` sign flips cleanly delineate Euclidean oscillatory tetrahedra (`V^2 > 0`) from classically forbidden decay (`V^2 < 0`). At `N = 20`, symmetric `|6j|` amplitudes decay past the `N^(2/3)/N` coherence horizon down to `2.68e-10` at `j_ext = 19` (`j_ext/N = 0.95`), consistent with Paper II's finite-`N` external spin cutoff.
+- **Anthropic Modular Bootstrap (`hexagon:2611.00174v1`) vs Bridge C Regime II.** Using a 60-digit `mpmath` `Q_{2k+1}` recurrence with Farkas normalization and exact `t -> inf` asymptotic leading-sign positivity (`alpha[-1] <= 0`), our local-CPU `N_deriv = 31` LP obtains `Delta1 <= 1.5089` (`c = 8`), `2.0154` (`c = 12`, vs exact `2.0`), `3.5358` (`c = 24`), and `7.0017` (`c = 48`). At `c = 24`, increasing `N_deriv = 11 -> 21 -> 31` monotonically tightens `Delta1` (`3.8421 -> 3.6452 -> 3.5358`, abstracted in Lean's integer theorem `spectral_curve_dual_monotonicity`) toward Anthropic's `P = inf` optimum (`3.4410`), while the corresponding slopes `Lambda = c / Delta1` (`6.7878` at `c = 24`, `6.8555` at `c = 48`) lie below the published asymptotic curve (`6.9748` at `c = 24` climbing to `8.9143` at `c = 1024`) approaching `Lambda_V = 12 * pi^2 / (pi^2 + 4 * arcsinh(1)^2) = 9.1266340`. By contrast, Bridge C's `Regime II` (`SpinCap_NoN1`, `J <= 2n - 4`) spans `28` discrete `(n, J)` channels at `n_max = 8` with `sign_oscillating_partial_wave_fraction = 0.75 > 0.5`, obstructing direct 1D strip-electrostatic transfer without a bivariate Regge-saddle extension.
+
+![Growing-rank Wigner 6j horizons and modular spectral curve](figures/fig4_wigner6j_horizons_and_spectral_curve_bootstrap.png)
+
+## Adversarial Negative Tampers
+
+| ID | Failure Mode Injected or Probed | Measured Signature | Verdict |
+|---|---|---|---|
+| T1 | Mogni Cor 3.2 unsubtracted `1/h` clock blowup | `16.0x` growth (`h=0.16->0.01`), slope `-1.0000` | Detected (`True`) |
+| T2 | Zhuk multi-mode Fresnel collapse at `s_cell = 25` | `K=1` `0.5682 < 1.0 < K=2` `1.2533`, max `s=2` `2.7347` | Detected (`True`) |
+| T3 | Silva single-cone collinear negative eigenvalue | `min_eigenvalue = -60.7107` at `Omega = 200` | Detected (`True`) |
+| T4 | Hankel SDP failure vs complex free cumulants (`phi=0.45*pi`) | MC 20-mode phase `0.0206 < 0.05`, non-Herm `0.4658`, analytic err `1.10e-11` | Detected (`True`) |
+| T5 | Indefinite matter `V` (`min eig = -1.2`) breaks BMV monotonicity | `phi(4) - phi(0) = +28.2574` positive growth | Detected (`True`) |
+| T6 | Wrong-side Hanner inequality direction check (`p=1.25` vs `p=4`) | `p=1.25` diff `+0.0671`, `p=4` diff `-2.3490` | Detected (`True`) |
+
+## Engineering Principles Applied
+
+- **Fix Root Causes (`fix-root-causes`).** Initial Bridge F execution hit `6/10` due to Darboux projection signs in `_williamson_symp_spectrum_mp`, a missing factor of `4` in Silva `A_max`, 4-letter word pollution at `D = 3`, and float64 FFT derivative cancellation plus missing asymptotic sign bounds in `_solve_spinless_modular_lp`. Fixing each defect directly raised verdicts to `10/10` without relaxing any tolerance.
+- **Type-System Discipline (`type-system-discipline`).** Formalized discrete null-cone obstructions, `K = 2, 4` loop identities, tracial `*`-algebra BMV inequalities (`TracialStarAlg`), and dual functional monotonicity in pure-`Init` Lean 4.36.0 (`bridgeF_late_nov2026.lean`).
+- **Prove It Works (`prove-it-works`) and Guard Context (`guard-the-context-window`).** Verified every figure PDF with `pdffonts` (strictly `Arial-BoldMT` and `ArialMT`), visually inspected all PNGs, kept all changes strictly inside <file path="/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_7333cb32-19e3-4df9-a28e-cdcae6fd438f/exploratory/toe_bridges/bridgeF_late_nov2026_frontiers" /> and <file path="/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/toe-bridgeF-late-nov2026-frontiers-2026-12-01" />, and gated all checks via `pytest`.
+
+## Reproducibility Links
+
+- Verification script <file path="/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_7333cb32-19e3-4df9-a28e-cdcae6fd438f/exploratory/toe_bridges/bridgeF_late_nov2026_frontiers/bridgeF_late_nov2026_lab.py" />
+- Lean 4.36.0 formalization <file path="/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_7333cb32-19e3-4df9-a28e-cdcae6fd438f/exploratory/toe_bridges/bridgeF_late_nov2026_frontiers/bridgeF_late_nov2026.lean" />
+- Figure script <file path="/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_7333cb32-19e3-4df9-a28e-cdcae6fd438f/exploratory/toe_bridges/bridgeF_late_nov2026_frontiers/make_bridgeF_figures.py" />
+- Test suite <file path="/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_7333cb32-19e3-4df9-a28e-cdcae6fd438f/exploratory/toe_bridges/bridgeF_late_nov2026_frontiers/test_bridgeF_late_nov2026.py" />
+- Decision log <file path="/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_7333cb32-19e3-4df9-a28e-cdcae6fd438f/exploratory/toe_bridges/bridgeF_late_nov2026_frontiers/decisions.tsv" />
+- Artifact JSON results <file path="/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/toe-bridgeF-late-nov2026-frontiers-2026-12-01/results_bridgeF_late_nov2026.json" />
+
+## Attention
+
+This report was independently reviewed by a read-only `research` subagent (`flash`), checking every metric, theorem identifier, epistemic caveat, and formatting rule against <file path="/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/toe-bridgeF-late-nov2026-frontiers-2026-12-01/results_bridgeF_late_nov2026.json" /> and <file path="/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_7333cb32-19e3-4df9-a28e-cdcae6fd438f/exploratory/toe_bridges/bridgeF_late_nov2026_frontiers/bridgeF_late_nov2026.lean" />. All flagged rounding bounds, theorem-scope qualifications (`Int`/`Zi`/`TracialStarAlg`), toy-model qualifiers, and `Delta1` vs `Lambda` scale labels were resolved and re-verified with final post-edit Lean and `pytest` runs.

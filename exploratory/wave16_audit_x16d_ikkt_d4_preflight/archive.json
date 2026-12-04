@@ -1,0 +1,57 @@
+{
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "source": "1ae4a9d0b55bedfc01f92500bf8a55a891b8b18b",
+  "source_parent": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "pytest_exit": 0,
+  "pytest": "============================= test session starts ==============================\nplatform darwin -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3\nrootdir: /private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/x16d-scratch-db17dab4-clean-ktkhvh0q/exploratory/wave16_track16d_ikkt_d4_preflight\nplugins: anyio-4.12.1, timeout-2.4.0, dash-3.2.0, asyncio-1.3.0\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 20 items\n\ntest_wave16_track16d.py::test_json_strict_and_complete PASSED            [  5%]\ntest_wave16_track16d.py::test_banned_token_absent PASSED                 [ 10%]\ntest_wave16_track16d.py::test_decisions_tsv_no_duplicates PASSED         [ 15%]\ntest_wave16_track16d.py::test_figures_arial_only_and_300dpi PASSED       [ 20%]\ntest_wave16_track16d.py::test_report_structure PASSED                    [ 25%]\ntest_wave16_track16d.py::test_bridge_note PASSED                         [ 30%]\ntest_wave16_track16d.py::test_git_base_and_scope PASSED                  [ 35%]\ntest_wave16_track16d.py::test_p1_headline PASSED                         [ 40%]\ntest_wave16_track16d.py::test_p1_live_exact_witnesses_and_phase PASSED   [ 45%]\ntest_wave16_track16d.py::test_p2_headline_and_live PASSED                [ 50%]\ntest_wave16_track16d.py::test_p3_headline_certified PASSED               [ 55%]\ntest_wave16_track16d.py::test_p3_live_certificate PASSED                 [ 60%]\ntest_wave16_track16d.py::test_p4_hold_measured PASSED                    [ 65%]\ntest_wave16_track16d.py::test_mc_su2_validates_against_p2 PASSED         [ 70%]\ntest_wave16_track16d.py::test_survey_and_forecast PASSED                 [ 75%]\ntest_wave16_track16d.py::test_mutation_wrong_pfaffian_breaks_containment PASSED [ 80%]\ntest_wave16_track16d.py::test_mutation_closed_form_coefficient PASSED    [ 85%]\ntest_wave16_track16d.py::test_lean_file_is_generated_from_results PASSED [ 90%]\ntest_wave16_track16d.py::test_lean_builds_clean_with_allowed_axioms PASSED [ 95%]\ntest_wave16_track16d.py::test_lean_mutations_are_live PASSED             [100%]\n\n============================= 20 passed in 10.70s ==============================\n",
+  "axioms": [
+    "'D4Preflight.p2_two_resolution' does not depend on any axioms",
+    "'D4Preflight.p3_contains_p2' does not depend on any axioms",
+    "'D4Preflight.p3_width_one_percent' does not depend on any axioms",
+    "'D4Preflight.p3_width_sharp' does not depend on any axioms",
+    "'D4Preflight.p3_strict_fails' does not depend on any axioms",
+    "'D4Preflight.p4_gap' does not depend on any axioms",
+    "'D4Preflight.p4_contains_mc' does not depend on any axioms",
+    "'D4Preflight.pf_su2_floor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'D4Preflight.pf_su2_floor_sharp' does not depend on any axioms",
+    "'D4Preflight.witness_0' depends on axioms: [propext]",
+    "'D4Preflight.witness_1' depends on axioms: [propext]",
+    "'D4Preflight.witness_2' depends on axioms: [propext]",
+    "'D4Preflight.witness_3' depends on axioms: [propext]"
+  ],
+  "lean_mutations": 6,
+  "json_mutations": {
+    "phase_spread_1e-2": {
+      "exit": 1,
+      "failed_tests": [
+        "test_wave16_track16d.py::test_p1_headline"
+      ],
+      "summary": "========================= 1 failed, 19 passed in 7.56s ========================="
+    },
+    "anchor_shift_0p1": {
+      "exit": 1,
+      "failed_tests": [
+        "test_wave16_track16d.py::test_p2_headline_and_live",
+        "test_wave16_track16d.py::test_lean_file_is_generated_from_results"
+      ],
+      "summary": "========================= 2 failed, 18 passed in 8.97s ========================="
+    },
+    "ess_below_gate": {
+      "exit": 1,
+      "failed_tests": [
+        "test_wave16_track16d.py::test_p4_hold_measured"
+      ],
+      "summary": "======================== 1 failed, 19 passed in 11.73s ========================="
+    },
+    "mean_outside_bracket": {
+      "exit": 0,
+      "failed_tests": [],
+      "summary": "============================== 20 passed in 8.12s =============================="
+    },
+    "bounds_exclude_estimate": {
+      "exit": 0,
+      "failed_tests": [],
+      "summary": "============================= 20 passed in 11.11s =============================="
+    }
+  }
+}

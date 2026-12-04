@@ -1,0 +1,132 @@
+{
+ "lean": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+ "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "exit_code": 0,
+ "warnings": 0,
+ "errors": 0,
+ "sorry": 0,
+ "native_decide": 0,
+ "theorems": 79,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "file_bytes": 2793532,
+ "lean_sha256": "25b61edd647361fb3a057639eeca2e2a966f5bb2c75c2651931add7635de7f65",
+ "mutation_mode": "reduced files: CORE + kept theorems + their definition closure; unmutated control must compile",
+ "mutations": [
+  {
+   "mutation": "tail_le weakened to strict bound 1/(A+2)^2",
+   "kept_theorems": [],
+   "reduced_bytes": 4301,
+   "control_exit_code": 0,
+   "control_errors": 0,
+   "control_warnings": 0,
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "<stdin>:55:2: error: `grind` failed"
+  },
+  {
+   "mutation": "tail claim lowered by 1/2^40 (relative)",
+   "kept_theorems": [
+    "tail_aggregate"
+   ],
+   "reduced_bytes": 27258,
+   "control_exit_code": 0,
+   "control_errors": 0,
+   "control_warnings": 0,
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "<stdin>:121:74: error: Tactic `decide` failed to reduce"
+  },
+  {
+   "mutation": "t_cert lowered by 1",
+   "kept_theorems": [
+    "farkas_ray0"
+   ],
+   "reduced_bytes": 13322,
+   "control_exit_code": 0,
+   "control_errors": 0,
+   "control_warnings": 0,
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "<stdin>:119:80: error: Tactic `decide` failed to reduce"
+  },
+  {
+   "mutation": "node-0 support row entry +1",
+   "kept_theorems": [
+    "scSupp0"
+   ],
+   "reduced_bytes": 44581,
+   "control_exit_code": 0,
+   "control_errors": 0,
+   "control_warnings": 0,
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "<stdin>:119:63: error: Tactic `decide` proved that the proposition"
+  },
+  {
+   "mutation": "separator entry +1",
+   "kept_theorems": [
+    "yb_link"
+   ],
+   "reduced_bytes": 14188,
+   "control_exit_code": 0,
+   "control_errors": 0,
+   "control_warnings": 0,
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "<stdin>:121:93: error: Tactic `decide` failed to reduce"
+  },
+  {
+   "mutation": "witness weight 0 (chunk ws0) +1",
+   "kept_theorems": [
+    "box0",
+    "moment0"
+   ],
+   "reduced_bytes": 824850,
+   "control_exit_code": 0,
+   "control_errors": 0,
+   "control_warnings": 0,
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "<stdin>:131:86: error: Tactic `decide` failed to reduce"
+  }
+ ],
+ "sections": {
+  "ray0": {
+   "node0_scalars": 500,
+   "node0_blocks": 499,
+   "node0_total_value": 18.754359884176008,
+   "tail_upper": 4.173661729391887,
+   "sigma": 426.00782418178954,
+   "t_cert": "249545143/524288",
+   "node0_vs_certificate": {
+    "lean": "110445010900553121791281972610079017426082701373258161396571616521103325543300371/5889031221680944271288037357459267307066702473998686143694027000014438400000000",
+    "certificate": "110445010900553121791281972610079017426082701373258161396571627224190929484752831/5889031221680944271288037357459267307066702473998686143694027000014438400000000",
+    "relative_gap": 9.690874686570247e-62
+   },
+   "mutation_row": {
+    "chunk": 0,
+    "row": 11,
+    "entry": 0
+   },
+   "mutation_sep_entry": 0
+  },
+  "witness": {
+   "witness": "inside_b300_j1000_center.json",
+   "scalars": 258,
+   "blocks": 245,
+   "rows": 38,
+   "wilson": [
+    "637/1024",
+    "-4743/1024",
+    "8231/1024",
+    "1061/512"
+   ],
+   "weight_vector": "wAll = ws0 ++ ws1 ++ wa0 ++ wa1 ++ wb0 ++ wb1 ++ ww0 ++ ww1",
+   "mutation_moment_row": 0
+  }
+ }
+}

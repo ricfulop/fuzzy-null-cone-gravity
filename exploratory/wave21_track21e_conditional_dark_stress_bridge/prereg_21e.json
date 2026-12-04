@@ -1,0 +1,251 @@
+{
+ "schema": "wave21.track21e.prereg.1",
+ "track": "Wave 21 Track 21E: conditional dark-stress bridge",
+ "frozen_brief": {
+  "path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave21-briefs-2026-12-03/dispatched/task_21e.md",
+  "sha256": "b38a2d2c34b4b529fb08b07bbe4278e42aaf24c174fca02038dc9ba23b48a294"
+ },
+ "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "freeze_time_utc": "2026-12-04T02:06:29Z",
+ "frozen_before": "Any power number, any simulation of Q at DR3 precision, and any DESI DR3 data (none public). Only cost timing on random arrays and the official release-metadata check preceded this freeze.",
+ "label": {
+  "status": "CONDITIONAL",
+  "derived_gate5_credit": false,
+  "statement": "This falsifier tests the added axioms B1-B3 (together with the measurement model M), not Paper I or Paper II. It earns no derived Gate 5 credit. Gate 5 stays recorded as obstructed for the present postulates (decision O58, erratum 32). A non-rejection never confirms the axioms; a rejection kills only the added axioms with M."
+ },
+ "setting": {
+  "units_and_signature": "c = hbar = k_B = 1, signature (-,+,+,+), constant renormalized G > 0, a_0 = 1, 1+z = 1/a, H = adot/a > 0 (expanding branch).",
+  "background": "Spatially flat FRW (the 17F likelihoods fix flat geometry). Einstein-FRW dictionary H^2 = (8 pi G/3) rho_tot and Hdot = -4 pi G (rho_tot + p_tot), used as the standard large-scale stress-geometry dictionary (21F V1), not as a derived limit of either regulated theory.",
+  "matter_content": "rho_tot = rho_m + rho_r + rho_D, with rho_m pressureless dust (baryons plus CDM), rho_r radiation and standard neutrinos, rho_D the dark component of B1.",
+  "domain": "Every time t (equivalently every redshift z >= 0) on the expanding branch probed by the data; the CPL projection covers 0 < a <= 1.",
+  "regulator_separation": "Nothing here uses or identifies Paper II's occupation-budget projector or Paper I's nonlinear regulator; they are distinct regulators (erratum 8)."
+ },
+ "axioms": {
+  "B1": {
+   "name": "Renormalized local dark stress",
+   "statement": "There is a renormalized, local, covariantly defined stress tensor T_D^{mu nu} of a dark sector, defined on the cosmological state, which on the FRW background is a perfect fluid with energy density rho_D(t) > 0 and pressure p_D(t) at every t in the domain. It enters the total source additively: T_tot = T_m + T_r + T_D. Define w_D = p_D / rho_D."
+  },
+  "B2": {
+   "name": "Dark Ward identity, separately conserved variant (chosen before the look)",
+   "variant": "separately_conserved",
+   "statement": "nabla_mu T_D^{mu nu} = 0 and nabla_mu T_m^{mu nu} = 0 separately, so that rho_D_dot + 3 H (rho_D + p_D) = 0 and rho_m = rho_m0 a^-3 at every t in the domain.",
+   "consequence": "A BAO/SN/CMB background analysis that subtracts a separately conserved dust template anchored at the true dust density reconstructs rho_fit = rho_D, so the measured w equals w_D (to be certified in Task 1, Lean: Bridge21E.measuredEqualsDark).",
+   "rejected_variant": "Exchange law Q_D != 0. Not chosen: an exchange needs a named matter anchor, and exchange with a today-anchored dust template can mimic phantom (21F V3: 1 + w_fit = -7/11 at a = 3/4 while the intrinsic 1 + w_D = 0). No exchange law or anchor is supplied by Paper I or II."
+  },
+  "B3": {
+   "name": "Component entropy",
+   "statement": "There is a component entropy S_D(t) of the dark sector with S_D_dot >= 0 and a constitutive law rho_D_dot = -C(t) S_D_dot with C(t) > 0, at every t in the domain."
+  },
+  "derived_consequence": "B1 + B2 + B3 imply 1 + w_D >= 0 at every t in the domain (to be certified in Task 1, Lean: Bridge21E.bridgeNonPhantom and Bridge21E.bridgeNonPhantomEverywhere)."
+ },
+ "measurement_model": {
+  "name": "M",
+  "statement": "The dark component is analyzed as CPL, w(a) = w0 + wa (1 - a), with the 17F likelihoods, A_L free, and 17F's priors and nuisances. On 0 < a <= 1, w(a) >= -1 for all a if and only if w0 >= -1 and w0 + wa >= -1 (to be certified in Task 1, Lean: Bridge21E.cplNonPhantomIff). The non-phantom CPL region N = {w0 >= -1, w0 + wa >= -1} is therefore the CPL image of the B1-B3 sign. The kill tests B1 + B2 + B3 + M jointly; CPL adequacy (model-to-CPL) is part of what is tested."
+ },
+ "lambda_exhaustion_variant": {
+  "included": true,
+  "name": "B-Lambda",
+  "statement": "B1 and B2 hold and T_D = -(Lambda / 8 pi G) g with constant Lambda > 0 is the entire dark stress, so w_D = -1 at every z. B3 then holds with S_D_dot = 0. B-Lambda implies B1-B3 (nested; to be certified in Task 1, Lean: Bridge21E.lambdaImpliesBridge).",
+  "statistic": "Q_Lambda = chi2(w0 = -1, wa = 0) - min chi2(unrestricted CPL), same likelihoods, A_L free, same profiling, same grid box.",
+  "null": "Point null at the Lambda corner (-1, 0)."
+ },
+ "falsifier": {
+  "statistic": "17F's Q unchanged: Q = min chi2 over N (w0 >= -1, w0 + wa >= -1) minus min chi2 over unrestricted CPL, A_L free with flat prior [0.6, 1.8] and profiled, together with omega_b, omega_c, 100 theta_MC, tau, ln(1e10 A_s), n_s and every likelihood nuisance, the 17F grid box w0 in [-1.30, -0.55], wa in [-1.95, 0.75], and 17F's priors.",
+  "source": "17F 7623682 exploratory/wave17_track17f_calibrated_echo_cosmo (cosmo_like.py sha256 93f91e1e4a03aa177b45ea2d8eb05c6d37b7e8f00c02f0fe0dfdf8d866ff9c36, cosmo_grid.py sha256 fa712b682c89c6caa5874b3d98fc00e434f58095fb45b15719337159ba484cc6, falsifier_dossier_v2.json sha256 05cc5c9910e634b27614ea06a026d4d0fb9ab4f07aa02d223e28772a7e5c374a), as audited by X17F ef74368.",
+  "data": "DESI DR3 BAO (the first public DESI BAO release built on data through Y6, the release after DR2) replacing DESI DR2 BAO, plus each SN sample 17F used (DES-SN5YR, Pantheon+, Union3) with 17F's products, cuts and covariances, plus 17F's CMB blocks. Nothing else changes.",
+  "combinations": {
+   "C1": "plik-lite TTTEEE + low-l TT + SimAll EE (reference only, reported, no decision role)",
+   "C2": "C1 + PR4 lensing, variant (a)",
+   "C3": "C1 + joint ACT DR6 + PR4 lensing, variant (a)",
+   "C4": "C2 with variant (b): reconstruction sees the physical lensing potential",
+   "C5": "CamSpec PR4 TTTEEE + low-l TT + SimAll EE + PR4 lensing",
+   "C6": "ACT DR6 CMB-only lite + plik-lite cut to TT l < 1000 and TE/EE l < 600 + low-l TT + SimAll EE + ACT DR6 lensing, variant (a)"
+  },
+  "decision_family": [
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6"
+  ],
+  "sn_samples": [
+   "DES-SN5YR",
+   "Pantheon+",
+   "Union3"
+  ],
+  "marginal_p": "For each combination i in C2-C6 and SN sample s: p_{i,s} = sup over the 9 tested non-phantom null points (Lambda corner; face w0 + wa = -1 at (-0.925, -0.075), (-0.85, -0.15), (-0.70, -0.30), (-0.55, -0.45); face w0 = -1 at (-1, 0.15), (-1, 0.30), (-1, 0.60); the DR3-data constrained best fit) of the Monte Carlo tail probability (k + 1)/(N + 1) of Q at the observed Q, using 17F's emulator procedure rebuilt on the DR3 likelihood, at least 20,000 simulations per null. Tail resolution at the supremum null is increased adaptively until the 95% Clopper-Pearson interval of p_{i,s} lies entirely on one side of the per-test threshold, up to 1e8 simulations. For Q_Lambda the same with the single Lambda-corner null.",
+  "familywise_rule": {
+   "per_sn": "p_s = min(1, 5 * min_{i in C2..C6} p_{i,s}) (union bound over the five decision combinations). The C2-C6 joint covariance is unvalidated (X17F O3), so 21F's frozen fallback, the dependence-free union bound, governs. X17F's correlated min-p is reported for information only, with no decision role.",
+   "over_sn": "p_track = min(1, 3 * min_s p_s) (21F's frozen Bonferroni over the three SN samples, cap 1).",
+   "program": "p_prog = min(1, K * p_track) with K = 8 (program_multiplicity below). Equivalently the per-test level is alpha' = 0.0027 / (8 * 3 * 5) = 2.25e-5 on each marginal p_{i,s} (one-sided z = 4.08).",
+   "lambda_variant": "The same three steps applied to the marginal Lambda p-values give p_prog_Lambda.",
+   "closed_testing": "The two hypotheses are nested (H_Lambda inside H_N). Closed testing with the intersection test taken as the Lambda test: reject H_Lambda iff p_prog_Lambda <= 0.0027; reject H_N (B1-B3 + M) iff p_prog <= 0.0027 AND p_prog_Lambda <= 0.0027. This controls the familywise error over both at 0.0027 / K without splitting alpha (Lean: Prereg21E.killImpliesLambdaKill)."
+  },
+  "threshold": "Program-adjusted familywise p <= 0.0027 (27/10000), with K = 8.",
+  "kill_criterion": "On the first evaluation on DR3: the bridge axioms B1-B3 (with M) are rejected (KILL_BRIDGE) if the program-adjusted familywise p of Q and of Q_Lambda, and the values recomputed at their upper 95% Monte Carlo bounds, all meet 0.0027, and every qualification below passes. KILL_LAMBDA_ONLY if only Q_Lambda meets. NOT_REJECTED if neither point value meets and neither interval straddles. HOLD if any qualification fails or a Monte Carlo interval straddles the threshold after the adaptive tail limit. DORMANT while DR3 BAO is not public.",
+  "qualifications_else_HOLD": [
+   "Q1. The DR3 BAO likelihood (mean and covariance) is public and maps one-to-one onto the 13-entry DR2 layout, or a documented layout map is frozen before the values are read.",
+   "Q2. The emulator rebuilt on DR3 matches exact A_L-free CAMB re-profiles at >= 4 off-node points per combination to |delta chi2| <= 0.10 (17F reached 0.040).",
+   "Q3. The exact-fit Q and the emulator Q agree to <= 0.10 for every decision cell that can change the verdict.",
+   "Q4. The CAMB-setting checks (AccuracyBoost 2, recfast_planck; ACT package accuracy for C6) do not flip the verdict to first order.",
+   "Q5. Observed CPL minima lie inside the grid box, and the grid-edge fraction of simulated minima at the supremum null is <= 1%."
+  ],
+  "mandatory_disclosure": "Any DR3 verdict is reported together with (a) the DR2-conditional rejection probabilities under the null truths from this track's power analysis (mode C), because DR3 contains the DR2 volume and the statistic was frozen after DR2 was seen, and (b) the A_L caveat, the SN sample and the phrase 'not a detection' for every phantom statement (erratum 16).",
+  "outcome_labels": [
+   "KILL_BRIDGE",
+   "KILL_LAMBDA_ONLY",
+   "NOT_REJECTED",
+   "HOLD",
+   "DORMANT"
+  ]
+ },
+ "changes_declared_relative_to_21F_conditional_protocol": [
+  "1. Program-wide multiplicity: the familywise p is multiplied by K = 8 (erratum 32). Reason: every conditional falsifier's threshold must account for the number of tests frozen to date.",
+  "2. Optional Lambda-exhaustion variant added, combined by closed testing (no alpha split). Reason: brief Section 2 option; X21F X-O1 lists Lambda exhaustion as a separate conditional chain.",
+  "3. The dependence-free union bound over C2-C6 is the governing per-SN rule, and X17F's correlated min-p is informational. Reason: 21F's own fallback clause applies because the joint covariance is unvalidated (X17F O3).",
+  "4. Adaptive tail Monte Carlo at the supremum null up to 1e8 simulations, with HOLD if the interval still straddles. Reason: at alpha' = 2.25e-5, 20,000 simulations cannot resolve the threshold (minimum p 5e-5).",
+  "5. Mandatory DR2-inheritance disclosure (no change to the kill rule). Reason: DR3 contains DR2 (X17F M7, X19F (c)).",
+  "Unchanged from 21F: statistic, A_L treatment and prior, nuisances, SN samples, combinations, C1 reference, 0.0027 threshold, Bonferroni over three SN samples, kill on DR3."
+ ],
+ "program_multiplicity": {
+  "K": 8,
+  "definition": "Frozen data-facing tests in the program's Gate 5 record with a registered rejection rule, none of them derived from Paper I or Paper II, counted as of this freeze, each counted once, including this track (whose two nested hypotheses form one closed-testing family).",
+  "counted": [
+   {
+    "id": "17F-echo",
+    "commit": "8216e2a (dossier v2), results 7623682",
+    "kind": "conditional phenomenological echo search (conditional injection bank, erratum 21)",
+    "status": "executed, null"
+   },
+   {
+    "id": "17F-wz",
+    "commit": "8216e2a (dossier v2), results 7623682",
+    "kind": "phenomenological A_L-free CPL phantom-preference rule (same hypothesis family as this track)",
+    "status": "evaluated on DR2; superseded for DR3 by 21F/21E"
+   },
+   {
+    "id": "17F-bao-z0.934",
+    "commit": "8216e2a (dossier v2)",
+    "kind": "frozen LCDM BAO prediction, DR3 rule",
+    "status": "pending DR3"
+   },
+   {
+    "id": "19F-dr3-bao",
+    "commit": "32bc5ed",
+    "kind": "blind DR3 BAO freeze, consistency check only (O43)",
+    "status": "pending DR3"
+   },
+   {
+    "id": "X19F-addendum",
+    "commit": "4f1a30f",
+    "kind": "DR2-conditional directional BAO addendum, consistency check only (O43)",
+    "status": "pending DR3"
+   },
+   {
+    "id": "19F-GW250114-echo",
+    "commit": "5673431",
+    "kind": "frozen conditional echo test, unrun",
+    "status": "pending"
+   },
+   {
+    "id": "21F-conditional-protocol",
+    "commit": "614a3af",
+    "kind": "conditional DR3 protocol of the same statistic",
+    "status": "dormant (ineligible under its own frozen rule; instantiated here)"
+   },
+   {
+    "id": "21E",
+    "commit": "this freeze",
+    "kind": "conditional dark-stress bridge falsifier (N and Lambda, closed testing)",
+    "status": "dormant until DR3"
+   }
+  ],
+  "conditional_only_count": 4,
+  "conditional_only_ids": [
+   "17F-echo",
+   "19F-GW250114-echo",
+   "21F-conditional-protocol",
+   "21E"
+  ],
+  "not_counted": [
+   "19E prereg 2baf373 and 20E prereg 12bc495: decision rules for theory computations, no data rejection rule.",
+   "Wave 21 tracks 21C and 21D: no committed freeze on any local branch at this freeze time (their branches sit at 35f67a9). 21G is queued."
+  ],
+  "how_threshold_accounts": "Bonferroni: the program-adjusted familywise p is K * p_track, so this track spends alpha 0.0027 / 8 = 3.375e-4. The power analysis also reports the per-test level for K = 4 (conditional-only count) as a sensitivity readout with no decision role. Earlier tests were frozen at 0.0027 each without such a correction; the program-wide bound over the listed tests is therefore not 0.0027, and a program alpha-spending ledger is recommended to the orchestrator."
+ },
+ "dr3_release_check": {
+  "checked_utc": "2026-12-04T02:00:00Z",
+  "method": "Official DESI release metadata only; no measurement file opened.",
+  "pages": {
+   "https://data.desi.lbl.gov/doc/releases/": "EDR (2023-06-13) and DR1 (2025-03-19, 'DR1 (latest)'); no DR3 release or DR3 BAO product listed.",
+   "https://data.desi.lbl.gov/doc/papers/": "EDR, DR1 and DR2 labels; no DR3 paper, result or product listed.",
+   "https://www.desi.lbl.gov/for-scientists/": "Releases planned for data collected through Y1, Y3 and Y6; DR3 not described as released."
+  },
+  "result": "DR3 BAO NOT PUBLIC. Task 2 power analysis may proceed; the falsifier is DORMANT."
+ },
+ "power_plan": {
+  "dr3_precision": {
+   "model": "C3 = (V2/V3) C2 on the 13-entry DESI DR2 BAO covariance (cobaya bao_data desi_bao_dr2, sha256 252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509), uniform across tracers. DR3 contains the DR2 volume: Cov(d2, d3) = C3, so d3 | d2 ~ N(f d2 + (1 - f) m_T, f (1 - f) C2) with f = V2/V3.",
+   "central": "V3/V2 = 5/3 (f = 0.6)",
+   "sensitivity": [
+    "V3/V2 = 1.4",
+    "V3/V2 = 2.0"
+   ],
+   "sources": [
+    "arXiv:2503.14738 (DESI DR2 BAO): DR2 is the first three years of operation, observations through 2024-04-09; Table III effective volumes (verified through alphaXiv).",
+    "arXiv:1611.00036 (DESI Final Design Report Part I): baseline five-year survey over 14,000 deg2; Fisher forecasts Tables 2.3, 2.5, 2.7 (verified through alphaXiv).",
+    "https://www.desi.lbl.gov/for-scientists/ (official): releases planned for data through Y1, Y3 and Y6.",
+    "19F protocol volume_forecast (32bc5ed): V_full = (5/3) V2 central, band [1.4, 2.0], audited by X19F (4f1a30f)."
+   ],
+   "independence": "Pre-release forecast built from DR2 public products and survey plans only; independent of any DR3 value."
+  },
+  "emulator": "17F's audited emulator (CAMB (w0, wa) grid 16 x 19 nodes, exact at nodes and bicubic between, all other parameters including A_L profiled linearly through node Jacobians), read-only from scratch-db17dab4/wave17-track17f-cache/cosmo/grid_g3000.npz (sha256 c6c53f3f1b9a2492dcbfc4f54f755942bc9e7e41c2a896f1f7b66bd692306478) and grid_g6400.npz (sha256 779af98d423f619cfd36e3371ac2a5bb258375e06dd90f14115ce2b1ab865d6a). DR3 is emulated by mapping the BAO rows: residuals and Jacobians in DR2-whitened units divided by sqrt(f), and the data shift added in mode C.",
+  "modes": {
+   "U": "Design power and size: every block (CMB, SN, DR3 BAO) drawn fresh at the truth with the DR3 covariance; per (combination, SN) marginal, independent streams; familywise power reported as bounds [max, min(1, sum)].",
+   "C": "Realistic DR2-conditioned forecast: CMB and SN fixed at their observed data; DR3 BAO drawn from d3 | d2_observed at the truth. One increment draw is shared by all 15 decision cells, so familywise numbers are exact joint frequencies.",
+   "F": "Diagnostic only: CMB and SN fixed at observed data; DR3 BAO drawn fresh at the truth, independent of DR2."
+  },
+  "truths": {
+   "T_Union3": "Union3 C4 unrestricted-CPL best fit (w0, wa) = (-0.6957185257501458, -0.9302188704426798)",
+   "T_DES": "DES-SN5YR C4 unrestricted-CPL best fit, from 17F cosmo_fit_results.json (sha256 7456a7aff38342cbec97ab3b23b6b02a210a2ec92b4d809fa63a417c6b92e312)",
+   "T_PantheonPlus": "Pantheon+ C4 unrestricted-CPL best fit, same source",
+   "N_Lambda": "Lambda corner (-1, 0): the LCDM null and a boundary null",
+   "N_face_sum": "(-0.85, -0.15) on w0 + wa = -1 (grid node)",
+   "N_face_w0": "(-1.0, 0.30) on w0 = -1 (grid node)",
+   "N_constrained": "the C4 constrained non-phantom DR2 best fit of each SN sample (three truths), same source",
+   "nuisance_truth": "For each decision cell (combination, SN), the truth's other parameters are the linear profile of that cell's observed DR2-era data at fixed (w0, wa) (17F's null convention). Off-node truths use the emulator's bicubic node weights on residual and Jacobian vectors."
+  },
+  "rejection_rule_in_simulation": "A cell rejects when its simulated Q exceeds the DR3 calibration critical value at alpha' (equivalent to the MC p-value rule with adequate tail resolution). Critical values: Lambda-corner quantiles from 1,000,000 DR3 null simulations per cell (seed 2026120421), checked against the chi-bar-squared asymptote at the DR3 corner cone angle; the size is measured on an independent 1,000,000-simulation corner stream (seed 2026120422); the 8 other nulls get 100,000 simulations per cell (seed 2026120423) to confirm that the corner sets the supremum. The sensitivity scenarios use the chi-bar-squared critical values validated at the central scenario.",
+  "simulations": {
+   "U_per_cell_per_truth": 50000,
+   "C_per_truth": 100000,
+   "F_per_truth": 50000,
+   "seeds": {
+    "U": 2026120431,
+    "C": 2026120441,
+    "F": 2026120451,
+    "sensitivity": 2026120461
+   }
+  },
+  "levels_reported": {
+   "decision": "K = 8: alpha' = 2.25e-5 per cell; per-SN family alpha 1.125e-4; track alpha 3.375e-4",
+   "sensitivity_only": "K = 4: alpha' = 4.5e-5; and the 21F level without program correction (K = 1): alpha' = 1.8e-4"
+  },
+  "reported_per_cell": "For each SN sample and combination (C1 to C6, C1 reference only): power at the threshold (rejection frequency) at T_Union3, T_DES, T_PantheonPlus; false-positive rate at N_Lambda, N_face_sum, N_face_w0, N_constrained; each with a 95% Clopper-Pearson Monte Carlo interval and the spread from the critical-value uncertainty. Also per-SN familywise, program familywise, Lambda variant and closed-testing frequencies.",
+  "low_power_statement": "If the familywise power at every CPL truth is below 0.5 in mode C, the report says plainly that the test is underpowered (X19F found a related blind freeze near-powerless).",
+  "budget": "8 CPU core-hours hard cap, local CPU only. Priority if the cap binds: central calibration, mode C, mode U, mode F, sensitivity scenarios."
+ },
+ "dr2_status_plan": "Report 17F's DR2 Q, sup p and the X17F familywise p with provenance as a consistency check only; it is not a test because the statistic was frozen after DR2 was seen. Re-evaluate the DR2 values under this freeze's arithmetic for context only.",
+ "inputs": {
+  "prereg_21f": {
+   "commit": "614a3afecb3e3740071c3f8f320e69e0b1695736",
+   "sha256": "7a9b9f8b1dc7a34880e19f18372ef47e13dd9a70ca7cc1fec263c7ee907e6f8a"
+  },
+  "x17f_cosmo_sim_audit": {
+   "commit": "ef74368",
+   "sha256": "52367ec6b548f5af05e21cdf54dc45467a7924d5a42d68c4d11baa89418822d6"
+  },
+  "x21f": "3a7697a",
+  "x19f": "4f1a30f"
+ }
+}

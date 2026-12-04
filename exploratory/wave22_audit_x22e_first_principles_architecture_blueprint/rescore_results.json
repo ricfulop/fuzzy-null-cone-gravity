@@ -1,0 +1,388 @@
+{
+  "description": "Independent rescoring of 22E (numerical integer arithmetic, exact)",
+  "mismatches_vs_22e_architectures_tsv": [],
+  "ranking_22e_recomputed": [
+    {
+      "C4_points": 1,
+      "eligible": true,
+      "id": "CICY-GS",
+      "rank": 1,
+      "score": 17
+    },
+    {
+      "C4_points": 0,
+      "eligible": true,
+      "id": "asymmetric-Het",
+      "rank": 2,
+      "score": 17
+    },
+    {
+      "C4_points": 0,
+      "eligible": true,
+      "id": "IIB-dP5-global",
+      "rank": 3,
+      "score": 16
+    },
+    {
+      "C4_points": 0,
+      "eligible": true,
+      "id": "IIB-dP0-global",
+      "rank": 4,
+      "score": 13
+    },
+    {
+      "C4_points": 0,
+      "eligible": true,
+      "id": "PS-Het-smooth",
+      "rank": 5,
+      "score": 12
+    },
+    {
+      "C4_points": 0,
+      "eligible": true,
+      "id": "SS-super-no-scale",
+      "rank": 6,
+      "score": 12
+    },
+    {
+      "C4_points": 0,
+      "eligible": true,
+      "id": "flipped-Het-smooth",
+      "rank": 7,
+      "score": 11
+    },
+    {
+      "C4_points": 0,
+      "eligible": true,
+      "id": "PS-F",
+      "rank": 8,
+      "score": 10
+    },
+    {
+      "C4_points": 0,
+      "eligible": true,
+      "id": "IIB-dP6-global",
+      "rank": 9,
+      "score": 9
+    },
+    {
+      "C4_points": 0,
+      "eligible": true,
+      "id": "PS-IIB",
+      "rank": 10,
+      "score": 8
+    },
+    {
+      "C4_points": 0,
+      "eligible": true,
+      "id": "flipped-IIB",
+      "rank": 11,
+      "score": 8
+    },
+    {
+      "C4_points": 0,
+      "eligible": true,
+      "id": "E7-compact",
+      "rank": 12,
+      "score": 6
+    },
+    {
+      "C4_points": 0,
+      "eligible": true,
+      "id": "IIB-dP0-fibre",
+      "rank": 13,
+      "score": 6
+    },
+    {
+      "C4_points": 0,
+      "eligible": true,
+      "id": "flipped-F",
+      "rank": 14,
+      "score": 0
+    },
+    {
+      "C4_points": 0,
+      "eligible": false,
+      "id": "SO16",
+      "rank": 15,
+      "score": -12
+    },
+    {
+      "C4_points": 0,
+      "eligible": false,
+      "id": "nonSUSY-orientifold",
+      "rank": 16,
+      "score": -12
+    },
+    {
+      "C4_points": -3,
+      "eligible": false,
+      "id": "BHOP-high",
+      "rank": 17,
+      "score": -17
+    },
+    {
+      "C4_points": -3,
+      "eligible": false,
+      "id": "BHOP-split",
+      "rank": 18,
+      "score": -17
+    },
+    {
+      "C4_points": -3,
+      "eligible": false,
+      "id": "F258",
+      "rank": 19,
+      "score": -17
+    },
+    {
+      "C4_points": -3,
+      "eligible": false,
+      "id": "G2-uniform",
+      "rank": 20,
+      "score": -17
+    }
+  ],
+  "rows_22e": 20,
+  "scenarios": {
+    "audit_if_X22B_confirms_22B_M1_M3": {
+      "added": [
+        "Het-orbifold-Z4R"
+      ],
+      "eligible": {
+        "CICY-GS": false,
+        "Het-orbifold-Z4R": true,
+        "IIB-dP5-global": true,
+        "asymmetric-Het": true
+      },
+      "overrides": [
+        [
+          "CICY-GS",
+          "new_handle",
+          false,
+          "A12"
+        ],
+        [
+          "CICY-GS",
+          "C4",
+          "obstructed",
+          "A12"
+        ],
+        [
+          "CICY-GS",
+          "strikes",
+          1,
+          "A12"
+        ],
+        [
+          "CICY-GS",
+          "structural_stop",
+          true,
+          "A12"
+        ],
+        [
+          "asymmetric-Het",
+          "C1",
+          "obstructed",
+          "A14"
+        ]
+      ],
+      "scores": {
+        "CICY-GS": -9,
+        "Het-orbifold-Z4R": 18,
+        "IIB-dP0-global": 13,
+        "IIB-dP5-global": 16,
+        "asymmetric-Het": 1
+      },
+      "top6": [
+        [
+          "Het-orbifold-Z4R",
+          18,
+          true
+        ],
+        [
+          "IIB-dP5-global",
+          16,
+          true
+        ],
+        [
+          "IIB-dP0-global",
+          13,
+          true
+        ],
+        [
+          "PS-Het-smooth",
+          12,
+          true
+        ],
+        [
+          "SS-super-no-scale",
+          12,
+          true
+        ],
+        [
+          "flipped-Het-smooth",
+          11,
+          true
+        ]
+      ]
+    },
+    "audit_minimum": {
+      "added": [
+        "Het-orbifold-Z4R"
+      ],
+      "eligible": {
+        "CICY-GS": true,
+        "Het-orbifold-Z4R": true,
+        "IIB-dP5-global": true,
+        "asymmetric-Het": true
+      },
+      "overrides": [
+        [
+          "CICY-GS",
+          "new_handle",
+          false,
+          "A12"
+        ],
+        [
+          "asymmetric-Het",
+          "C1",
+          "obstructed",
+          "A14"
+        ]
+      ],
+      "scores": {
+        "CICY-GS": 15,
+        "Het-orbifold-Z4R": 18,
+        "IIB-dP0-global": 13,
+        "IIB-dP5-global": 16,
+        "asymmetric-Het": 1
+      },
+      "top6": [
+        [
+          "Het-orbifold-Z4R",
+          18,
+          true
+        ],
+        [
+          "IIB-dP5-global",
+          16,
+          true
+        ],
+        [
+          "CICY-GS",
+          15,
+          true
+        ],
+        [
+          "IIB-dP0-global",
+          13,
+          true
+        ],
+        [
+          "PS-Het-smooth",
+          12,
+          true
+        ],
+        [
+          "SS-super-no-scale",
+          12,
+          true
+        ]
+      ]
+    },
+    "audit_minimum_asym_C1_open": {
+      "added": [
+        "Het-orbifold-Z4R"
+      ],
+      "eligible": {
+        "CICY-GS": true,
+        "Het-orbifold-Z4R": true,
+        "IIB-dP5-global": true,
+        "asymmetric-Het": true
+      },
+      "overrides": [
+        [
+          "CICY-GS",
+          "new_handle",
+          false,
+          "A12"
+        ],
+        [
+          "asymmetric-Het",
+          "C1",
+          "open",
+          "A14"
+        ]
+      ],
+      "scores": {
+        "CICY-GS": 15,
+        "Het-orbifold-Z4R": 18,
+        "IIB-dP0-global": 13,
+        "IIB-dP5-global": 16,
+        "asymmetric-Het": 13
+      },
+      "top6": [
+        [
+          "Het-orbifold-Z4R",
+          18,
+          true
+        ],
+        [
+          "IIB-dP5-global",
+          16,
+          true
+        ],
+        [
+          "CICY-GS",
+          15,
+          true
+        ],
+        [
+          "IIB-dP0-global",
+          13,
+          true
+        ],
+        [
+          "asymmetric-Het",
+          13,
+          true
+        ],
+        [
+          "PS-Het-smooth",
+          12,
+          true
+        ]
+      ]
+    }
+  },
+  "synthetic_first_score": 75,
+  "synthetic_last_score": -62,
+  "synthetic_order_unchanged_without_eligibility_key": true,
+  "top6_22e": [
+    [
+      "CICY-GS",
+      17
+    ],
+    [
+      "asymmetric-Het",
+      17
+    ],
+    [
+      "IIB-dP5-global",
+      16
+    ],
+    [
+      "IIB-dP0-global",
+      13
+    ],
+    [
+      "PS-Het-smooth",
+      12
+    ],
+    [
+      "SS-super-no-scale",
+      12
+    ]
+  ]
+}

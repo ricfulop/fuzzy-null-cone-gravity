@@ -1,0 +1,51 @@
+{
+ "axioms": [],
+ "axioms_allowed": true,
+ "errors": 0,
+ "file": "X23GAudit.lean",
+ "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "mutations": [
+  {
+   "error_reported": true,
+   "replace": "lowerOK 4 2 1101 1 8 1 = true",
+   "returncode": 1,
+   "theorem": "dP5_pair_pass_at_1101",
+   "with": "lowerOK 4 2 1100 1 8 1 = true"
+  },
+  {
+   "error_reported": true,
+   "replace": "lowerOK 9 1 420 1 (21887 ^ 3)",
+   "returncode": 1,
+   "theorem": "appA_u_gt_2_1887",
+   "with": "lowerOK 9 1 420 1 (21889 ^ 3)"
+  },
+  {
+   "error_reported": true,
+   "replace": "2 * (0 + 0)) = -960",
+   "returncode": 1,
+   "theorem": "ks_low_charge_chi_hat",
+   "with": "2 * (0 + 0)) = -959"
+  },
+  {
+   "error_reported": true,
+   "replace": "3 * 24 * 7 = 2 * 252 \u2227 3 * 24 < 2 * 252",
+   "returncode": 1,
+   "theorem": "ks_refined_shortfall_factor_7",
+   "with": "3 * 24 * 7 = 2 * 252 \u2227 3 * 169 < 2 * 252"
+  },
+  {
+   "error_reported": true,
+   "replace": "36 / 6 + 4 / 2 + 36 / 3 = 20",
+   "returncode": 1,
+   "theorem": "appA_cover_budget",
+   "with": "36 / 6 + 4 / 2 + 36 / 3 = 19"
+  }
+ ],
+ "mutations_live": 5,
+ "native_decide": 0,
+ "returncode": 0,
+ "sorry": 0,
+ "theorems": 48,
+ "theorems_without_axioms": 48,
+ "warnings": 0
+}

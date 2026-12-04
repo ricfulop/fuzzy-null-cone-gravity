@@ -1,0 +1,966 @@
+{
+  "schema": "wave19f_blind_bao_freeze_v1",
+  "verdict": "FROZEN",
+  "protocol": {
+    "scope": "Phenomenological test, earliest eligible public DESI main-survey BAO analysis from DR3 onwards. Evaluate one release once; release timing and route eligibility must be declared before seeing the BAO values.",
+    "observable": {
+      "tracer": "DESI combined LRG3+ELG1, single clustering sample including cross pairs",
+      "redshift_open_interval": [
+        0.8,
+        1.1
+      ],
+      "target_z_eff": 0.934,
+      "quantity": "D_M/r_d = alpha_perp times (D_M/r_d)_fid evaluated at z=0.934. D_M is transverse comoving distance, r_d is the baryon drag-epoch comoving sound horizon.",
+      "estimator": "DESI DR2 baseline post-reconstruction configuration-space Landy-Szalay monopole and quadrupole, pair separation width 4 h^-1 Mpc and 200 mu bins, fixed DR2 fiducial, reconstruction, weights, scale cuts (s_min=60 h^-1 Mpc), template, nuisance priors, spline broadband, and marginal distance-ratio posterior mean.",
+      "same_kernel": "Use the DR2 LRG3+ELG1 redshift and tracer-pair response as the reference, including cross pairs. Before unblinding, document matching to the DR2 selection, normalized pair/redshift response and estimator, or a blind retargeting to that response. Validate on paired synthetic catalogues injected at each of the four registered cosmologies that the mean of the mapped estimator differs from D_M(0.934)/r_d by at most 0.02 in absolute ratio units, including mock uncertainty. A same nominal bin or z_eff alone is insufficient. If no qualifying estimator is supplied, HOLD_INELIGIBLE.",
+      "not_registered": [
+        "D_H/r_d",
+        "other redshift bins",
+        "other tracers"
+      ],
+      "source": "https://arxiv.org/html/2503.14738v2"
+    },
+    "volume_forecast": {
+      "dr2_gpc3": 14.8,
+      "full_ratio_to_dr2": 1.6666666666666667,
+      "independent_increment_ratio_to_dr2": 0.6666666666666666,
+      "model": "V_full=(5/3)V2, V_increment=(2/3)V2 before independent-mask losses. sigma_new=sigma_2 sqrt(V2/V_new). rho_B=V_common/sqrt(V2 V_full). Central V_common=V2. Forecast sensitivity uses V_common/V2 in [0.85,1] and V_full/V2 in [1.4,2.0], yielding sqrt-volume rho in [0.601,0.846], rounded outward to [0.60,0.85] for the decision rule.",
+      "scope": "Effective Fisher-information toy forecast, not a measured future footprint. Shared observing time, distinct targets or an arithmetic DR3 minus DR2 difference do not define an independent volume."
+    },
+    "routes": {
+      "A": {
+        "meaning": "Spatially disjoint DR3-minus-DR2 volume only, from preregistered randoms/masks with no shared tracer objects, cross-boundary pairs or reconstruction support. Common large-scale modes and residual systematic covariance must be accounted for in qualification.",
+        "rho_range": [
+          -0.02,
+          0.02
+        ],
+        "forecast_central_rho": 0.0,
+        "planck_only_prediction": "The reference means for A are the pre-update geometry values. For LCDM use the full Planck variance and the independent-increment measurement variance added in quadrature. For each CPL point use measurement variance alone. A result must miss both its Planck-only/point interval and the conditional guard to reject. Use the hull of the two intervals for a conservative continuous acceptance set.",
+        "selection_guard": "The second interval uses the common DR2-conditional formula and its small residual-overlap band. This veto accounts for selection of this bin after DR2 under the specified predictive model. It does not replace the Planck-only prediction for the independent increment."
+      },
+      "B": {
+        "meaning": "Full same-kernel DR3 release conditional on all public DR2 BAO data, with shared measurement error modeled by volume overlap.",
+        "rho_range": [
+          0.6,
+          0.85
+        ],
+        "forecast_central_rho": 0.7745966692414834
+      }
+    },
+    "decision": {
+      "route_priority": [
+        "A",
+        "B"
+      ],
+      "qualification": "Before opening the measurement, archive the masks and weights, same-kernel equivalence evidence, the blind mock total standard deviation sigma_new of the mapped estimator, and a joint paired-release error check. Use the covariance convention of the pinned DR2 likelihood. Let q be the full covariance row of errors against the DR2 vector, i its registered transverse row, and e=q-(q_i/C2_ii)C2[i,:]. Require the joint 95% mock uncertainty set to lie inside both the fixed rho band (rho=q_i/(sigma_new*sigma_2)) and sqrt(e C2^-1 e^T) <= 0.02*sigma_new. A documented analytic covariance bound may substitute for the covariance portion of this check. Use the full mock systematic budget, with parameter-independent noise and approximately Gaussian conditional tails. A also requires geometric disjointness. Use the blind mock sigma in the formula. If A qualifies it supplies the headline, and if only B qualifies it supplies the headline. A second eligible route may be tabulated at its registered threshold. If neither qualifies report HOLD_INELIGIBLE. A post-unblinding reroute or substitute BAO bin cannot produce a registered verdict.",
+      "global_two_sided_sigma": 3.0,
+      "bonferroni_slots": 8,
+      "tail": "Two-sided for each fixed reference. Divide the two-sided 3-sigma familywise alpha by 8 (2 routes times 4 references), even if fewer slots are eligible. No independence assumption across slots. The acceptance envelope covers all rho in the frozen band, all residual covariance rows within the frozen weighted bound, and a same-kernel absolute bias of 0.02. Use the min/max model mean over the rho endpoints, plus/minus the residual mean allowance, plus/minus the local critical z times the square root of the conservative maximum variance, plus/minus the kernel bias. Use the A selection veto as registered. Strict outside rejects and equality is accepted.",
+      "kernel_bias_bound": 0.02,
+      "labels": [
+        "NEITHER_REJECTED",
+        "LCDM_ONLY_REJECTED",
+        "UNION3_C4_ONLY_REJECTED",
+        "BOTH_REJECTED",
+        "HOLD_INELIGIBLE"
+      ],
+      "labels_definition": "First four labels use exactly the LCDM and Union3 C4 decisions on the preselected headline route. Also report separate binary rejections for DES-SN5YR and Pantheon+ C4 in their fixed slots. A point rejection is not a claim about the entire cosmology family or evidence for phantom physics.",
+      "weighted_cross_row_residual_fraction": 0.02
+    }
+  },
+  "release_status": {
+    "access_date_utc": "2026-12-03",
+    "status": "NO_MATCHING_DR3_OR_LATER_BAO_FOUND",
+    "sources": [
+      {
+        "url": "https://data.desi.lbl.gov/doc/releases/",
+        "metadata_observed": "DR1 is the latest public spectroscopic release on the index; the supporting-data list includes DESI DR2 BAO cosmology products."
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?search_query=ti%3ADESI%20AND%20ti%3Abaryon&max_results=30&sortBy=submittedDate&sortOrder=descending",
+        "metadata_observed": "Titles and release labels only. Listings include DESI DR2 Results II and later analyses of DR2. No direct DR3-or-later measurement title."
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?search_query=ti%3A%22DESI%20DR3%22%20OR%20ti%3A%22DESI%20DR4%22%20OR%20ti%3A%22DESI%20DR5%22%20OR%20ti%3A%22DESI%20Data%20Release%203%22%20OR%20%28ti%3ADESI%20AND%20%28ti%3A%22Year%205%22%20OR%20ti%3A%22Five-Year%22%29%29&max_results=50",
+        "metadata_observed": "Zero title results under this query."
+      }
+    ],
+    "custody": "Availability checks used only the index and arXiv listing metadata. No DR3-or-later BAO measurement, table, plot, likelihood or measurement-bearing paper was opened or downloaded. Blinding relies on this commit preceding any access to the registered measurement. No evaluation is part of this track."
+  },
+  "CAMB": "2.0.5",
+  "dr2": {
+    "target_row_zero_based": 5,
+    "DM_over_rd": 21.57563956,
+    "sigma": 0.1617815860968114,
+    "planck_reference_residual_sigma": -2.128611562327425
+  },
+  "planck_propagation": {
+    "parameter_order": [
+      "ombh2",
+      "omch2",
+      "theta100"
+    ],
+    "marginal_covariance": [
+      [
+        2.1238517e-08,
+        -9.0296572e-08,
+        1.7632299e-08
+      ],
+      [
+        -9.0296572e-08,
+        1.3879427e-06,
+        -1.2602979e-07
+      ],
+      [
+        1.7632299e-08,
+        -1.2602979e-07,
+        9.7141363e-08
+      ]
+    ],
+    "target_gradient": [
+      -36.228051485885594,
+      87.09782174125087,
+      -71.14399223469051
+    ],
+    "target_sigma_diagonal_same_chain": 0.10511198097271125,
+    "mean_DR2_vector": [
+      8.058795430959188,
+      13.503315364668703,
+      22.74297777112401,
+      17.704016950128608,
+      20.171061191215088,
+      21.99839503169001,
+      17.569749200126434,
+      28.085448701588756,
+      14.064702038252166,
+      30.279348910699657,
+      12.879650169205222,
+      8.615248936188653,
+      39.18577192542768
+    ],
+    "jacobian_DR2_vector": [
+      [
+        -25.22562330676368,
+        43.75171866660452,
+        -32.833563849848225
+      ],
+      [
+        -37.57687528928214,
+        68.66191516153944,
+        -52.35868478824872
+      ],
+      [
+        -20.141210451236688,
+        72.88909576350325,
+        -63.744978797235206
+      ],
+      [
+        -39.03509213127275,
+        79.88367415455646,
+        -62.85142926222949
+      ],
+      [
+        3.4483961109425816,
+        43.5311224910125,
+        -44.46531645829916
+      ],
+      [
+        -36.228051485885594,
+        87.09782174125087,
+        -71.14399223469051
+      ],
+      [
+        19.5170128978826,
+        21.558426442590537,
+        -29.378471262623236
+      ],
+      [
+        -26.07303204630303,
+        91.2058166921778,
+        -79.40052272707537
+      ],
+      [
+        30.555044853920844,
+        2.4695680933411244,
+        -15.062102167131782
+      ],
+      [
+        -20.96428917351363,
+        91.25185101450474,
+        -81.55603550332988
+      ],
+      [
+        31.91879340329731,
+        -1.637610758350046,
+        -11.563207134102864
+      ],
+      [
+        28.91595436430309,
+        -8.579497714444862,
+        -3.4529474606500834
+      ],
+      [
+        5.417217170195589,
+        85.85522869862498,
+        -87.11287105076583
+      ]
+    ],
+    "covariance_DR2_vector": [
+      [
+        0.0033656669801015796,
+        0.0052793390533295145,
+        0.0055790029125429,
+        0.00613615263746281,
+        0.003312023822511111,
+        0.006682159689962134,
+        0.0016173505681985998,
+        0.006982068091546832,
+        0.00014883016963873817,
+        0.006979000752142621,
+        -0.00016584535151413106,
+        -0.0006909130954764236,
+        0.006533872839040221
+      ],
+      [
+        0.005279339053329514,
+        0.008281190896525882,
+        0.008752149456875084,
+        0.0096254064037215,
+        0.005196502138931758,
+        0.010482184518184041,
+        0.0025384164578893206,
+        0.01095319001347005,
+        0.0002349167480136596,
+        0.010948613678893654,
+        -0.0002587250236500152,
+        -0.0010826601158169114,
+        0.010251457034887765
+      ],
+      [
+        0.005579002912542901,
+        0.008752149456875084,
+        0.009258780688540934,
+        0.01017491942484677,
+        0.005504305555347942,
+        0.011083463306950151,
+        0.0026968707897445034,
+        0.011586836497965785,
+        0.00026263289310278395,
+        0.011584309819781277,
+        -0.0002594813922301728,
+        -0.001133338561531648,
+        0.010858044158125283
+      ],
+      [
+        0.006136152637462809,
+        0.009625406403721498,
+        0.01017491942484677,
+        0.01118831681375219,
+        0.006042916674552447,
+        0.01218488932094556,
+        0.002953797706106516,
+        0.012733672576665815,
+        0.00027645298415515516,
+        0.012728901139021977,
+        -0.0002974120060281368,
+        -0.0012558160811416688,
+        0.011921079981767972
+      ],
+      [
+        0.0033120238225111116,
+        0.005196502138931758,
+        0.005504305555347942,
+        0.0060429166745524475,
+        0.0032777872872805035,
+        0.006584748342140767,
+        0.001612332014686677,
+        0.0068880139846469075,
+        0.0001672350215658512,
+        0.006888331858315124,
+        -0.00014307895364346673,
+        -0.0006643347130346365,
+        0.00646541364233223
+      ],
+      [
+        0.006682159689962134,
+        0.010482184518184043,
+        0.011083463306950151,
+        0.012184889320945561,
+        0.006584748342140766,
+        0.013271144441104336,
+        0.0032212438335847975,
+        0.013870567082760315,
+        0.0003056675737132023,
+        0.013866112181861881,
+        -0.00031940630760347784,
+        -0.0013641032817051427,
+        0.012989767058816711
+      ],
+      [
+        0.0016173505681986,
+        0.0025384164578893206,
+        0.002696870789744503,
+        0.002953797706106516,
+        0.001612332014686677,
+        0.003221243833584798,
+        0.0008004376236844884,
+        0.0033744686153007034,
+        9.476889761826312e-05,
+        0.003376727981037275,
+        -5.717816058072998e-05,
+        -0.0003145952238457153,
+        0.0031797383347918554
+      ],
+      [
+        0.006982068091546832,
+        0.010953190013470051,
+        0.011586836497965783,
+        0.012733672576665815,
+        0.0068880139846469075,
+        0.013870567082760315,
+        0.003374468615300703,
+        0.014500283258830241,
+        0.0003280429305325369,
+        0.01449701844133344,
+        -0.00032535791043405434,
+        -0.001418841417495675,
+        0.013587638705315788
+      ],
+      [
+        0.0001488301696387382,
+        0.00023491674801365964,
+        0.00026263289310278395,
+        0.0002764529841551552,
+        0.0001672350215658512,
+        0.0003056675737132023,
+        9.476889761826311e-05,
+        0.00032804293053253694,
+        2.9850499140979627e-05,
+        0.0003316438187043305,
+        1.5203219867856541e-05,
+        -1.3118649922058856e-05,
+        0.00032888840732560017
+      ],
+      [
+        0.006979000752142622,
+        0.010948613678893654,
+        0.011584309819781277,
+        0.012728901139021977,
+        0.006888331858315124,
+        0.013866112181861881,
+        0.003376727981037275,
+        0.014497018441333442,
+        0.00033164381870433047,
+        0.014494356423635748,
+        -0.00032158782925070003,
+        -0.0014154122905107988,
+        0.013588100657685913
+      ],
+      [
+        -0.0001658453515141311,
+        -0.0002587250236500152,
+        -0.00025948139223017287,
+        -0.00029741200602813686,
+        -0.0001430789536434667,
+        -0.00031940630760347795,
+        -5.717816058073e-05,
+        -0.00032535791043405434,
+        1.5203219867856545e-05,
+        -0.00032158782925070003,
+        2.9999806675190406e-05,
+        5.09301377719732e-05,
+        -0.0002832584150225926
+      ],
+      [
+        -0.0006909130954764237,
+        -0.0010826601158169119,
+        -0.001133338561531648,
+        -0.001255816081141669,
+        -0.0006643347130346366,
+        -0.0013641032817051427,
+        -0.0003145952238457153,
+        -0.0014188414174956755,
+        -1.3118649922058859e-05,
+        -0.0014154122905107988,
+        5.09301377719732e-05,
+        0.00015489397555993055,
+        -0.0013113524140664669
+      ],
+      [
+        0.0065338728390402214,
+        0.010251457034887765,
+        0.010858044158125283,
+        0.011921079981767972,
+        0.006465413642332229,
+        0.012989767058816713,
+        0.0031797383347918554,
+        0.01358763870531579,
+        0.0003288884073256001,
+        0.013588100657685915,
+        -0.0002832584150225926,
+        -0.0013113524140664667,
+        0.012753030647122824
+      ]
+    ]
+  },
+  "references": {
+    "LCDM": {
+      "parameters": {
+        "ombh2": 0.02237,
+        "omch2": 0.12,
+        "theta100": 1.04092,
+        "tau": 0.0544,
+        "logA": 3.044,
+        "ns": 0.9649
+      },
+      "w0_wa": [
+        -1.0,
+        0.0
+      ],
+      "DM_over_rd": 21.99839503169001,
+      "sigma_planck": 0.11520045330251238,
+      "conditioned_latent_mean": 21.767619360134645,
+      "conditioned_latent_variance": 0.0036766944054874885,
+      "conditioned_dr2_whitened_residual_norm": 3.451589713902868,
+      "H0": 67.33876564286925,
+      "rdrag_Mpc": 147.10271792598792
+    },
+    "DES-SN5YR": {
+      "parameters": {
+        "ombh2": 0.0225301376249261,
+        "omch2": 0.11875086765788405,
+        "theta100": 1.0410341458463206,
+        "tau": 0.053647995235708304,
+        "logA": 3.040660396851199,
+        "ns": 0.9689346598730054,
+        "A_L": 1.1225328278969164
+      },
+      "w0_wa": [
+        -0.7703482354883,
+        -0.7362327218029768
+      ],
+      "DM_over_rd": 21.670973569565792,
+      "conditioned_latent_mean": 21.670973569565792,
+      "conditioned_latent_variance": 0.0,
+      "conditioned_dr2_whitened_residual_norm": 2.9055801521954328,
+      "H0": 66.88340986393007,
+      "rdrag_Mpc": 147.25520904970693
+    },
+    "Pantheon+": {
+      "parameters": {
+        "ombh2": 0.022548930177335228,
+        "omch2": 0.11855046755329626,
+        "theta100": 1.0410651714222021,
+        "tau": 0.05448590927360197,
+        "logA": 3.0421021260793055,
+        "ns": 0.9694351660250812,
+        "A_L": 1.1250834125280194
+      },
+      "w0_wa": [
+        -0.8527373587489399,
+        -0.5060742191892459
+      ],
+      "DM_over_rd": 21.685646168239035,
+      "conditioned_latent_mean": 21.685646168239035,
+      "conditioned_latent_variance": 0.0,
+      "conditioned_dr2_whitened_residual_norm": 3.053709646518426,
+      "H0": 67.649402883024,
+      "rdrag_Mpc": 147.2875320612763
+    },
+    "Union3": {
+      "parameters": {
+        "ombh2": 0.022521404531788407,
+        "omch2": 0.11885318715148456,
+        "theta100": 1.04102177461143,
+        "tau": 0.053234568576028714,
+        "logA": 3.0399477874313274,
+        "ns": 0.9686874968591587,
+        "A_L": 1.1210177109033355
+      },
+      "w0_wa": [
+        -0.6957185257501458,
+        -0.9302188704426798
+      ],
+      "DM_over_rd": 21.66313607323224,
+      "conditioned_latent_mean": 21.66313607323224,
+      "conditioned_latent_variance": 0.0,
+      "conditioned_dr2_whitened_residual_norm": 2.7833405164864047,
+      "H0": 66.13206034401459,
+      "rdrag_Mpc": 147.23776595055634
+    }
+  },
+  "familywise_alpha": 0.0026997960632601913,
+  "local_alpha": 0.0003374745079075239,
+  "critical_local_two_sided_sigma": 3.5846933285005744,
+  "routes": {
+    "A": {
+      "effective_volume_gpc3": 9.866666666666667,
+      "measurement_sigma": 0.19814116785766656,
+      "measurement_variance": 0.039259922399999994,
+      "cross_covariance_target_central": 0.0,
+      "cross_covariance_target_bounds": [
+        -0.0006411118481417568,
+        0.0006411118481417568
+      ],
+      "cross_covariance_row_central": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_intervals": {
+        "LCDM": [
+          20.980770719918706,
+          22.839994440369388
+        ],
+        "DES-SN5YR": [
+          20.926848749366204,
+          22.415098389765383
+        ],
+        "Pantheon+": [
+          20.940574933219956,
+          22.430717403258114
+        ],
+        "Union3": [
+          20.91968764578499,
+          22.406584500679497
+        ]
+      },
+      "conditional_intervals": {
+        "LCDM": [
+          20.980770719918706,
+          22.55446800035059
+        ],
+        "DES-SN5YR": [
+          20.926848749366204,
+          22.415098389765383
+        ],
+        "Pantheon+": [
+          20.940574933219956,
+          22.430717403258114
+        ],
+        "Union3": [
+          20.91968764578499,
+          22.406584500679497
+        ]
+      },
+      "independent_anchor_intervals": {
+        "LCDM": [
+          21.15679562301063,
+          22.839994440369388
+        ],
+        "DES-SN5YR": [
+          20.940698247045102,
+          22.401248892086482
+        ],
+        "Pantheon+": [
+          20.955370845718345,
+          22.415921490759725
+        ],
+        "Union3": [
+          20.93286075071155,
+          22.39341139575293
+        ]
+      },
+      "scenarios": {
+        "rho_low": {
+          "rho": -0.02,
+          "points": {
+            "LCDM": {
+              "conditional_mean": 21.772321885647163,
+              "conditional_sigma": 0.20761319649252205,
+              "outcome_probabilities": {
+                "headline": {
+                  "NEITHER_REJECTED": 0.9988060256374769,
+                  "LCDM_ONLY_REJECTED": 4.869403751556816e-05,
+                  "UNION3_C4_ONLY_REJECTED": 0.0011250894287529577,
+                  "BOTH_REJECTED": 2.0190896254528135e-05
+                },
+                "individual_rejection": {
+                  "LCDM": 6.888493377009629e-05,
+                  "DES-SN5YR": 0.0010039262723941557,
+                  "Pantheon+": 0.0007897423078606982,
+                  "Union3": 0.001145280325007486
+                }
+              }
+            },
+            "DES-SN5YR": {
+              "conditional_mean": 21.673308766351493,
+              "conditional_sigma": 0.1981015356604789
+            },
+            "Pantheon+": {
+              "conditional_mean": 21.688340768824236,
+              "conditional_sigma": 0.1981015356604789
+            },
+            "Union3": {
+              "conditional_mean": 21.66527929134916,
+              "conditional_sigma": 0.1981015356604789,
+              "outcome_probabilities": {
+                "headline": {
+                  "NEITHER_REJECTED": 0.9996339387040202,
+                  "LCDM_ONLY_REJECTED": 0.00019108342023530325,
+                  "UNION3_C4_ONLY_REJECTED": 9.126225490880866e-05,
+                  "BOTH_REJECTED": 8.37156208357052e-05
+                },
+                "individual_rejection": {
+                  "LCDM": 0.00027479904107100846,
+                  "DES-SN5YR": 0.00017352742110834392,
+                  "Pantheon+": 0.000182775959664064,
+                  "Union3": 0.00017497787574451384
+                }
+              }
+            }
+          }
+        },
+        "rho_central": {
+          "rho": 0.0,
+          "points": {
+            "LCDM": {
+              "conditional_mean": 21.767619360134645,
+              "conditional_sigma": 0.2072115267196482,
+              "outcome_probabilities": {
+                "headline": {
+                  "NEITHER_REJECTED": 0.9989044312694971,
+                  "LCDM_ONLY_REJECTED": 5.1760646147886355e-05,
+                  "UNION3_C4_ONLY_REJECTED": 0.001022320715461076,
+                  "BOTH_REJECTED": 2.1487368893919236e-05
+                },
+                "individual_rejection": {
+                  "LCDM": 7.32480150418056e-05,
+                  "DES-SN5YR": 0.0009146522643631128,
+                  "Pantheon+": 0.0007197498840143734,
+                  "Union3": 0.0010438080843549952
+                }
+              }
+            },
+            "DES-SN5YR": {
+              "conditional_mean": 21.670973569565792,
+              "conditional_sigma": 0.19814116785766656
+            },
+            "Pantheon+": {
+              "conditional_mean": 21.685646168239035,
+              "conditional_sigma": 0.19814116785766656
+            },
+            "Union3": {
+              "conditional_mean": 21.66313607323224,
+              "conditional_sigma": 0.19814116785766656,
+              "outcome_probabilities": {
+                "headline": {
+                  "NEITHER_REJECTED": 0.9996255619457061,
+                  "LCDM_ONLY_REJECTED": 0.00019908899078197384,
+                  "UNION3_C4_ONLY_REJECTED": 8.76731022442276e-05,
+                  "BOTH_REJECTED": 8.76759612677555e-05
+                },
+                "individual_rejection": {
+                  "LCDM": 0.0002867649520497293,
+                  "DES-SN5YR": 0.00017500823742341834,
+                  "Pantheon+": 0.00018636672225149248,
+                  "Union3": 0.0001753490635119831
+                }
+              }
+            }
+          }
+        },
+        "rho_high": {
+          "rho": 0.02,
+          "points": {
+            "LCDM": {
+              "conditional_mean": 21.762916834622132,
+              "conditional_sigma": 0.20674379881510105,
+              "outcome_probabilities": {
+                "headline": {
+                  "NEITHER_REJECTED": 0.9989977226138069,
+                  "LCDM_ONLY_REJECTED": 5.477102283687342e-05,
+                  "UNION3_C4_ONLY_REJECTED": 0.0009247597968358182,
+                  "BOTH_REJECTED": 2.2746566520428742e-05
+                },
+                "individual_rejection": {
+                  "LCDM": 7.751758935730216e-05,
+                  "DES-SN5YR": 0.0008300326158680499,
+                  "Pantheon+": 0.0006535703571888064,
+                  "Union3": 0.000947506363356247
+                }
+              }
+            },
+            "DES-SN5YR": {
+              "conditional_mean": 21.668638372780094,
+              "conditional_sigma": 0.1981015356604789
+            },
+            "Pantheon+": {
+              "conditional_mean": 21.682951567653834,
+              "conditional_sigma": 0.1981015356604789
+            },
+            "Union3": {
+              "conditional_mean": 21.660992855115325,
+              "conditional_sigma": 0.1981015356604789,
+              "outcome_probabilities": {
+                "headline": {
+                  "NEITHER_REJECTED": 0.9996185894538604,
+                  "LCDM_ONLY_REJECTED": 0.00020643267039512848,
+                  "UNION3_C4_ONLY_REJECTED": 8.371277643853062e-05,
+                  "BOTH_REJECTED": 9.126509930598324e-05
+                },
+                "individual_rejection": {
+                  "LCDM": 0.0002976977697011117,
+                  "DES-SN5YR": 0.00017574908522833058,
+                  "Pantheon+": 0.0001891837843070697,
+                  "Union3": 0.00017497787574451384
+                }
+              }
+            }
+          }
+        }
+      },
+      "pre_DR2_truth_forecast": {
+        "LCDM": {
+          "headline": {
+            "NEITHER_REJECTED": 0.9625358477761166,
+            "LCDM_ONLY_REJECTED": 3.238515842037484e-06,
+            "UNION3_C4_ONLY_REJECTED": 0.037339302317547424,
+            "BOTH_REJECTED": 0.00012161139049400586
+          },
+          "individual_rejection": {
+            "LCDM": 0.00012484990633604334,
+            "DES-SN5YR": 0.03452553391512584,
+            "Pantheon+": 0.02963249770237262,
+            "Union3": 0.03746091370804143
+          }
+        },
+        "Union3": {
+          "headline": {
+            "NEITHER_REJECTED": 0.9996255619457061,
+            "LCDM_ONLY_REJECTED": 0.00019908899078197384,
+            "UNION3_C4_ONLY_REJECTED": 8.76731022442276e-05,
+            "BOTH_REJECTED": 8.76759612677555e-05
+          },
+          "individual_rejection": {
+            "LCDM": 0.0002867649520497293,
+            "DES-SN5YR": 0.00017500823742341834,
+            "Pantheon+": 0.00018636672225149248,
+            "Union3": 0.0001753490635119831
+          }
+        }
+      }
+    },
+    "B": {
+      "effective_volume_gpc3": 24.666666666666668,
+      "measurement_sigma": 0.12531547773519439,
+      "measurement_variance": 0.01570396896,
+      "cross_covariance_target_central": 0.01570396896,
+      "cross_covariance_target_bounds": [
+        0.01216424205028764,
+        0.01723267623790749
+      ],
+      "cross_covariance_row_central": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.015703968960000002,
+        -0.006776280360000001,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "acceptance_intervals": {
+        "LCDM": [
+          21.23207422719612,
+          22.087539468141554
+        ],
+        "DES-SN5YR": [
+          21.22154864533838,
+          22.01332265469431
+        ],
+        "Pantheon+": [
+          21.22618944149247,
+          22.02154730409766
+        ],
+        "Union3": [
+          21.219177783143657,
+          22.008821327126917
+        ]
+      },
+      "conditional_intervals": {
+        "LCDM": [
+          21.23207422719612,
+          22.087539468141554
+        ],
+        "DES-SN5YR": [
+          21.22154864533838,
+          22.01332265469431
+        ],
+        "Pantheon+": [
+          21.22618944149247,
+          22.02154730409766
+        ],
+        "Union3": [
+          21.219177783143657,
+          22.008821327126917
+        ]
+      },
+      "independent_anchor_intervals": {},
+      "scenarios": {
+        "rho_low": {
+          "rho": 0.6,
+          "points": {
+            "LCDM": {
+              "conditional_mean": 21.67839521188708,
+              "conditional_sigma": 0.10537482736926074,
+              "outcome_probabilities": {
+                "headline": {
+                  "NEITHER_REJECTED": 0.9991314411729673,
+                  "LCDM_ONLY_REJECTED": 4.83479656338788e-06,
+                  "UNION3_C4_ONLY_REJECTED": 0.000805518907034522,
+                  "BOTH_REJECTED": 5.820512343484584e-05
+                },
+                "individual_rejection": {
+                  "LCDM": 6.303991999823373e-05,
+                  "DES-SN5YR": 0.0007476256365568613,
+                  "Pantheon+": 0.0005728715479518978,
+                  "Union3": 0.0008637240304693679
+                }
+              }
+            },
+            "DES-SN5YR": {
+              "conditional_mean": 21.626666325800734,
+              "conditional_sigma": 0.1002523821881555
+            },
+            "Pantheon+": {
+              "conditional_mean": 21.63451971683713,
+              "conditional_sigma": 0.1002523821881555
+            },
+            "Union3": {
+              "conditional_mean": 21.62247136860028,
+              "conditional_sigma": 0.1002523821881555,
+              "outcome_probabilities": {
+                "headline": {
+                  "NEITHER_REJECTED": 0.9998925711689066,
+                  "LCDM_ONLY_REJECTED": 2.051596073096439e-05,
+                  "UNION3_C4_ONLY_REJECTED": 5.640491363941834e-05,
+                  "BOTH_REJECTED": 3.0507956723061167e-05
+                },
+                "individual_rejection": {
+                  "LCDM": 5.1023917454025554e-05,
+                  "DES-SN5YR": 8.014790462884672e-05,
+                  "Pantheon+": 7.296852557486452e-05,
+                  "Union3": 8.691287036247951e-05
+                }
+              }
+            }
+          }
+        },
+        "rho_central": {
+          "rho": 0.7745966692414834,
+          "points": {
+            "LCDM": {
+              "conditional_mean": 21.652431480053856,
+              "conditional_sigma": 0.08288461068785928,
+              "outcome_probabilities": {
+                "headline": {
+                  "NEITHER_REJECTED": 0.9999912563463508,
+                  "LCDM_ONLY_REJECTED": 1.111943654567697e-07,
+                  "UNION3_C4_ONLY_REJECTED": 8.470176759093046e-06,
+                  "BOTH_REJECTED": 1.622825246773422e-07
+                },
+                "individual_rejection": {
+                  "LCDM": 2.734768901341119e-07,
+                  "DES-SN5YR": 6.779929410630499e-06,
+                  "Pantheon+": 4.362132583642831e-06,
+                  "Union3": 8.63245928377039e-06
+                }
+              }
+            },
+            "DES-SN5YR": {
+              "conditional_mean": 21.613773163826316,
+              "conditional_sigma": 0.07925646714306661
+            },
+            "Pantheon+": {
+              "conditional_mean": 21.619642203295612,
+              "conditional_sigma": 0.07925646714306661
+            },
+            "Union3": {
+              "conditional_mean": 21.610638165292897,
+              "conditional_sigma": 0.07925646714306661,
+              "outcome_probabilities": {
+                "headline": {
+                  "NEITHER_REJECTED": 0.9999988548278874,
+                  "LCDM_ONLY_REJECTED": 4.998199902341567e-07,
+                  "UNION3_C4_ONLY_REJECTED": 2.5216594317848505e-07,
+                  "BOTH_REJECTED": 3.9318617916237367e-07
+                },
+                "individual_rejection": {
+                  "LCDM": 8.930061693965303e-07,
+                  "DES-SN5YR": 6.45081820136661e-07,
+                  "Pantheon+": 7.23425223476668e-07,
+                  "Union3": 6.453521223408587e-07
+                }
+              }
+            }
+          }
+        },
+        "rho_high": {
+          "rho": 0.85,
+          "points": {
+            "LCDM": {
+              "conditional_mean": 21.641218483450594,
+              "conditional_sigma": 0.06918720191003773,
+              "outcome_probabilities": {
+                "headline": {
+                  "NEITHER_REJECTED": 0.9999999444568223,
+                  "LCDM_ONLY_REJECTED": 1.1433229361140432e-09,
+                  "UNION3_C4_ONLY_REJECTED": 5.381386619067411e-08,
+                  "BOTH_REJECTED": 5.859886031905163e-10
+                },
+                "individual_rejection": {
+                  "LCDM": 1.7293115393045596e-09,
+                  "DES-SN5YR": 3.826923234883854e-08,
+                  "Pantheon+": 2.0299512874896483e-08,
+                  "Union3": 5.439985479386463e-08
+                }
+              }
+            },
+            "DES-SN5YR": {
+              "conditional_mean": 21.608204974231956,
+              "conditional_sigma": 0.06601402416456674
+            },
+            "Pantheon+": {
+              "conditional_mean": 21.613217028753,
+              "conditional_sigma": 0.06601402416456674
+            },
+            "Union3": {
+              "conditional_mean": 21.605527741670294,
+              "conditional_sigma": 0.06601402416456674,
+              "outcome_probabilities": {
+                "headline": {
+                  "NEITHER_REJECTED": 0.9999999918055588,
+                  "LCDM_ONLY_REJECTED": 5.273260523982539e-09,
+                  "UNION3_C4_ONLY_REJECTED": 5.004831104053161e-10,
+                  "BOTH_REJECTED": 2.420697653368449e-09
+                },
+                "individual_rejection": {
+                  "LCDM": 7.693958177350988e-09,
+                  "DES-SN5YR": 3.3281407952178438e-09,
+                  "Pantheon+": 4.707015492972507e-09,
+                  "Union3": 2.921180763773765e-09
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

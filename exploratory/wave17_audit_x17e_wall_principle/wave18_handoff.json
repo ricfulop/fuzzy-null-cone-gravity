@@ -1,0 +1,31 @@
+{
+ "schema": "wave17_audit_x17e_wave18_handoff_v1",
+ "audited_commit": "582dc8e8c4a9710f978e8d54160fccd67a3a412c",
+ "status": "HOLD",
+ "derived_echo": false,
+ "new_rows": [],
+ "bank_source_commit": "7ae8031a5e100f925038c4944a8cf8ba3e92a8ed",
+ "bank_use_counts": {
+  "conditional_injection": 64,
+  "exclude_gain_flagged": 24,
+  "null_control": 8,
+  "separate_threshold_sensitive": 16
+ },
+ "local_count_caveat": {
+  "critical_spin_22_certified_bracket": [
+   "0.748",
+   "0.7495"
+  ],
+  "posterior_surrogate_prob_count_differs": {
+   "GW150914": 0.026564752188436236,
+   "GW190519_153544": 0.3010172307914065
+  },
+  "port_flip_swaps_counts": true
+ },
+ "recommendation": "Keep echoes as a low-priority phenomenological conditional search; move Gate 5 falsifier weight to w(z)/BAO.",
+ "wave18_bridge": "Derive the projected force from Paper II's Schur-complement self-energy and test whether the wall coefficient depends on the free budget scale Q_*.",
+ "go_no_go": {
+  "go": "gamma (or the Drude pair C, W) at the Kerr port is finite as B_ext grows and independent of Q_* up to a fixed power that a Paper II equation removes",
+  "no_go": "gamma depends on Q_* or B_ext with no Paper II relation fixing them; then retire the derived-echo line and keep only conditional injections"
+ }
+}

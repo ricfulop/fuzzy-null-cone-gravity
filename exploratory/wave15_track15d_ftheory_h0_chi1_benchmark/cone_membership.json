@@ -1,0 +1,112 @@
+{
+ "attack_kernel_sha256": "71261fffbd47876a2efdb9fdcae86e8085dae8f308e56b276eda8ba96131bc44",
+ "gate0_verifier_sha256": "8a52b1d76e527210004ae8910939b8c705f7010a37f6026d4747dc2601414ce9",
+ "mode": "MODE_COUPLED",
+ "results": [
+  {
+   "settings": {
+    "R": 6,
+    "n_m2": 6,
+    "n_b": 8,
+    "j_max": 8,
+    "p_max": 0.995,
+    "p_ir": 0.01
+   },
+   "build_seconds": 2.5200300216674805,
+   "ftheory_tree_point": {
+    "g0": 2.4041138063191885,
+    "a3": 0.0,
+    "f0": 0.0,
+    "clarabel": {
+     "status": "Solved",
+     "residual_inf": 7.957244133827146e-06
+    },
+    "gate0_dual": {
+     "status": "Solved",
+     "t_margin": -0.17128914652470886,
+     "min_sc": -0.17128914679309032,
+     "min_psd": -0.34257831460977606
+    }
+   },
+   "g0_dual_threshold": 37.21063910109376,
+   "a3_dual_margin_probes": {
+    "-3.0": 57.92115424183074,
+    "-1.0": -0.17077358386178057,
+    "-0.1": -0.17129338053916007,
+    "0.1": -0.1712903543297936,
+    "1.0": -0.17075328951721908,
+    "3.0": 58.53265018472578
+   },
+   "a3_window_at_g0_2zeta3": {
+    "upper": 1.2843017578125,
+    "exact_raw_fraction_check_at_3.0": {
+     "raw_exact_b_dot_y": -2001342594.2908356,
+     "raw_exact_min_nn": 58532650.722604565,
+     "raw_exact_min_psd_u": 117067357.1547721,
+     "raw_exact_min_psd_rel_slack": 0.0010146594100225565
+    },
+    "lower": -1.2835693359375,
+    "exact_raw_fraction_check_at_-3.0": {
+     "raw_exact_b_dot_y": -2001343375.206708,
+     "raw_exact_min_nn": 57921154.80149773,
+     "raw_exact_min_psd_u": 115842626.68892479,
+     "raw_exact_min_psd_rel_slack": 0.0010522095352443759
+    }
+   },
+   "total_seconds": 88.01401114463806
+  },
+  {
+   "settings": {
+    "R": 8,
+    "n_m2": 24,
+    "n_b": 36,
+    "j_max": 20,
+    "p_max": 0.995,
+    "p_ir": 0.01
+   },
+   "build_seconds": 2.569948196411133,
+   "ftheory_tree_point": {
+    "g0": 2.4041138063191885,
+    "a3": 0.0,
+    "f0": 0.0,
+    "clarabel": {
+     "status": "AlmostSolved",
+     "residual_inf": 5.883386850147332e-06
+    },
+    "gate0_dual": {
+     "status": "AlmostSolved",
+     "t_margin": -0.026378906656940333,
+     "min_sc": -0.026378906657007928,
+     "min_psd": -0.05275782282453134
+    }
+   },
+   "g0_dual_threshold": 36.288294504750155,
+   "a3_dual_margin_probes": {
+    "-3.0": 2.5123391348611235,
+    "-1.0": -0.02639816922306107,
+    "-0.1": -0.026381326142802527,
+    "0.1": -0.026376702773512277,
+    "1.0": -0.026352215981423992,
+    "3.0": 2.4959736183170746
+   },
+   "a3_window_at_g0_2zeta3": {
+    "upper": 1.32421875,
+    "exact_raw_fraction_check_at_3.0": {
+     "raw_exact_b_dot_y": -2453217364.7101145,
+     "raw_exact_min_nn": 2495973.6688294816,
+     "raw_exact_min_psd_u": 5823819.694814405,
+     "raw_exact_min_psd_rel_slack": 7.062391467262291e-05
+    },
+    "lower": -1.32421875,
+    "exact_raw_fraction_check_at_-3.0": {
+     "raw_exact_b_dot_y": -2453216478.7335243,
+     "raw_exact_min_nn": 2512339.178347357,
+     "raw_exact_min_psd_u": 5870297.940662964,
+     "raw_exact_min_psd_rel_slack": 7.507552837215267e-05
+    }
+   },
+   "total_seconds": 185.221440076828
+  }
+ ],
+ "reading": "feasible/AlmostSolved = no certificate against the point at this truncation (NOT a proof of consistency); positive Gate 0 dual margin = certified infeasible at this truncation"
+}

@@ -1,0 +1,230 @@
+{
+ "lean": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+ "files": [
+  {
+   "file": "Prereg21E.lean",
+   "exit_code": 0,
+   "warnings": 0,
+   "errors": 0,
+   "theorems": [
+    "countMatchesList",
+    "multiplierValue",
+    "thresholdEdge",
+    "uncorrectedLevelRejected",
+    "meetsMonotone",
+    "dormantBeforeRelease",
+    "holdOnFailedQualification",
+    "killImpliesLambdaKill",
+    "gatedWithoutLambda",
+    "noDerivedCredit"
+   ],
+   "n_theorems": 10,
+   "n_public_theorems": 10,
+   "axioms": {
+    "Prereg21E.killImpliesLambdaKill": [
+     "propext"
+    ],
+    "Prereg21E.countMatchesList": [],
+    "Prereg21E.multiplierValue": [],
+    "Prereg21E.thresholdEdge": [],
+    "Prereg21E.uncorrectedLevelRejected": [],
+    "Prereg21E.meetsMonotone": [],
+    "Prereg21E.dormantBeforeRelease": [],
+    "Prereg21E.holdOnFailedQualification": [],
+    "Prereg21E.gatedWithoutLambda": [],
+    "Prereg21E.noDerivedCredit": []
+   },
+   "axioms_ok": true,
+   "printed_axioms_for": 10,
+   "sorry": false,
+   "native_decide": false,
+   "imports": [
+    "Init"
+   ]
+  },
+  {
+   "file": "Bridge21E.lean",
+   "exit_code": 0,
+   "warnings": 0,
+   "errors": 0,
+   "theorems": [
+    "posFactor",
+    "bridgeNonPhantom",
+    "bridgeNonPhantomEverywhere",
+    "measuredEqualsDark",
+    "measuredNonPhantom",
+    "cplNonPhantomIff",
+    "cplNonPhantomIffClosed",
+    "lambdaImpliesBridge",
+    "lambdaSaturates",
+    "dropExpansion",
+    "dropDensity",
+    "dropConservation",
+    "dropPositiveC",
+    "dropSecondLaw",
+    "dropConstitutiveLaw",
+    "exchangeBreaksMeasurement"
+   ],
+   "n_theorems": 16,
+   "n_public_theorems": 15,
+   "axioms": {
+    "Bridge21E.bridgeNonPhantom": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Bridge21E.bridgeNonPhantomEverywhere": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Bridge21E.measuredEqualsDark": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Bridge21E.measuredNonPhantom": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Bridge21E.cplNonPhantomIff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Bridge21E.cplNonPhantomIffClosed": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Bridge21E.lambdaImpliesBridge": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Bridge21E.lambdaSaturates": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Bridge21E.dropExpansion": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Bridge21E.dropDensity": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Bridge21E.dropConservation": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Bridge21E.dropPositiveC": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Bridge21E.dropSecondLaw": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Bridge21E.dropConstitutiveLaw": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "Bridge21E.exchangeBreaksMeasurement": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "axioms_ok": true,
+   "printed_axioms_for": 15,
+   "sorry": false,
+   "native_decide": false,
+   "imports": [
+    "Init"
+   ]
+  }
+ ],
+ "mutations": [
+  {
+   "id": "M1_expansion_weakened",
+   "file": "Bridge21E.lean",
+   "breaks": "H > 0 weakened to H >= 0 (H = 0 decouples the sign)",
+   "exit_code": 1,
+   "live": true
+  },
+  {
+   "id": "M2_second_law_flipped",
+   "file": "Bridge21E.lean",
+   "breaks": "B3 entropy production sign flipped",
+   "exit_code": 1,
+   "live": true
+  },
+  {
+   "id": "M3_strict_conclusion",
+   "file": "Bridge21E.lean",
+   "breaks": "conclusion made strict (false at Lambda)",
+   "exit_code": 1,
+   "live": true
+  },
+  {
+   "id": "M4_template_mismatch",
+   "file": "Bridge21E.lean",
+   "breaks": "template no longer equals the true standard density",
+   "exit_code": 1,
+   "live": true
+  },
+  {
+   "id": "M5_cpl_endpoint",
+   "file": "Bridge21E.lean",
+   "breaks": "CPL endpoint condition w0 + wa replaced by w0 + 2 wa",
+   "exit_code": 1,
+   "live": true
+  },
+  {
+   "id": "M6_witness_expansion",
+   "file": "Bridge21E.lean",
+   "breaks": "dropExpansion witness with H = +1",
+   "exit_code": 1,
+   "live": true
+  },
+  {
+   "id": "M7_exchange_witness",
+   "file": "Bridge21E.lean",
+   "breaks": "exchange witness with the template matched (Q cancels)",
+   "exit_code": 1,
+   "live": true
+  },
+  {
+   "id": "P1_threshold_edge",
+   "file": "Prereg21E.lean",
+   "breaks": "per-cell edge 2.25e-5 replaced by 2.26e-5",
+   "exit_code": 1,
+   "live": true
+  },
+  {
+   "id": "P2_program_count",
+   "file": "Prereg21E.lean",
+   "breaks": "program multiplicity K = 4 instead of 8",
+   "exit_code": 1,
+   "live": true
+  },
+  {
+   "id": "P3_closed_testing",
+   "file": "Prereg21E.lean",
+   "breaks": "kill without Lambda rejection",
+   "exit_code": 1,
+   "live": true
+  }
+ ],
+ "n_live_mutations": 10,
+ "all_ok": true
+}

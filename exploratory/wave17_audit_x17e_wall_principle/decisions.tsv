@@ -1,0 +1,14 @@
+id	decision	rationale
+D01	Write an independent s=-2 Teukolsky radial solver (Frobenius horizon series, 1/r far series, DOP853 in t=ln x) from published equations, importing or copying no 17E or 16E code	The brief requires independent Kerr code; 17E reused the pinned 16E grid, so agreement tests the grid as well as the counting
+D02	Derive the corotation resonance D_m symbolically for general m and check |C|^2 = |D|^2 identically	17E states only m=2; the general-m identity makes |B(0)|=1 exact and lets other channels be scanned
+D03	Count with two methods: signed ray crossings (17E's method) and the full argument-principle contour with adaptive bisection	A single ray-crossing method can miss near-real zeros; the contour phase is method-independent
+D04	Use direct complex-frequency solves on the upper box edges for h >= 0.01	Real-axis Chebyshev continuation diverged near the box corners at h=0.2 (|B| about 8e4 versus 0.95 direct)
+D05	Stop independent windings at h=1e-10 and treat 17E's h=1e-12 and 1e-14 entries as analytic-jet inferences	Below about 1e-11 the gain |B|-1 of order 0.35h falls under the about 1e-13 accuracy of B, and direct numerics read 0 for GW190519 at h=1e-12
+D06	Certify the critical-spin bracket with an mpmath interval Temple enclosure plus a Lean monotone inequality, not with the floating root alone	The decisive count depends on the sign of Re D; an enclosure makes the sign at 0.748 and 0.7495 exact given the angular bound
+D07	Model spin posteriors as split normals matched to the published median and 90% interval	Posterior samples were not fetched; the surrogate gives an order of magnitude and is labelled as such
+D08	Test the port sign by replacing B with -B at h=1e-4 and 1e-6	Axial and polar membrane ports differ by R -> -R (Maggio et al.), and no canonical Kerr field map fixes the sign
+D09	Sum all 4,194,304 finite-bath lines directly in paired form at 24 detunings per band	Independent of 17E's digamma closed form; float64 pairwise summation error is far below the 1e-3 level tested
+D10	Report the first sign-reversed revival 2 pi/Delta and the window weight at train end alongside 17E's 4 pi/Delta recurrence	The midpoint lattice kernel flips sign at half the full period, and exp(-eta t) weights the last echoes by about one half
+D11	Mutate five serialized 17E fields one at a time in separate copies and run 17E's own suite with -x	Tests whether 17E's tests lock its headline numbers, not just whether they pass
+D12	Grade the scaling theorem against Paper II's Schur-complement self-energy and cubic vertex, read-only	The brief asks whether Paper II normalizes the projected force; Proposition 1 and the vertex normalization are the candidate structures
+D13	Spot-check 17E's area-line gain only for the 2,2 channel	That channel carries 17E's MINOR finding; the 2,1 and 3,3 rows do not change any verdict

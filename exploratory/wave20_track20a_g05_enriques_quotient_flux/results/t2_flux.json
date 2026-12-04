@@ -1,0 +1,197 @@
+{
+  "diagram": {
+    "fixed_nodes": [
+      4
+    ],
+    "folded_rank": 2,
+    "involutions_with_0_to_k_for_each_k": {
+      "0": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "1": [
+        [
+          1,
+          0,
+          4,
+          3,
+          2
+        ]
+      ],
+      "2": [
+        [
+          2,
+          1,
+          0,
+          4,
+          3
+        ]
+      ],
+      "3": [
+        [
+          3,
+          2,
+          1,
+          0,
+          4
+        ]
+      ],
+      "4": [
+        [
+          4,
+          3,
+          2,
+          1,
+          0
+        ]
+      ]
+    },
+    "involutions_with_0_to_k_tau": [
+      [
+        3,
+        2,
+        1,
+        0,
+        4
+      ]
+    ],
+    "k_tau": 3,
+    "n_automorphisms_C5": 10,
+    "orbits": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        4
+      ]
+    ],
+    "preserves_su5_iff_k_tau_is_0": true,
+    "unique_and_equals_computed_perm": true
+  },
+  "fixed_fibre": {
+    "fixed_points_per_fibre_t_tau_phi0": 0,
+    "fixed_points_per_fibre_t_tau_phi1": 4,
+    "papers_claim_fixed_points_per_fibre": 4,
+    "papers_count_requires_phi1_type_lift": true,
+    "phi0_induced_fibre_map_is_identity": true,
+    "phi1_induced_fibre_map_is_negation": true,
+    "source": "1908.01913 main.tex lines 3138-3139: four fixpoints over each of the eight fixpoints of beta3",
+    "z_nonzero_at_fixed_points": true
+  },
+  "integrality_tadpole": {
+    "N_D3_if_G4_zero_and_formula_valid": "11",
+    "N_D3_integral_if_valid": true,
+    "chi_cover_formula_value": 432,
+    "flat_resolution_exists": false,
+    "formula_status": "the push-forward value 432 is chi of the proper transform of SEQ_SU5_U1 when that proper transform is smooth; at the four (4,6,12) points the leading-order model is smooth but non-flat, so 432 holds for a non-flat resolution (MODEL), not for the smooth flat (4+1)-split model the papers assume",
+    "n_C4_Z2_points": 32,
+    "shifted_integrality_route": "D07 cover pull-back necessity; moot, since no three-family invariant G4 exists (lemma 4)",
+    "stueckelberg_kernel": "vacuous: the quotient gauge algebra is sp(2) (rank 2) and contains no su(3)+su(2)+u(1)_Y; there is no hypercharge generator whose massless condition could be imposed",
+    "x19b_point_fibre_screen": {
+      "candidate_loci": "the (4,6,12) points: 4 on the cover, 2 on the quotient, on S and on every matter curve (all of z, a_j vanish)",
+      "commit": "06b2b4d",
+      "leading_model_resolution_smooth_all_charts": true,
+      "max_fibre_dim_over_point_leading_model": {
+        "nonminimal_eps+1@0": 2,
+        "nonminimal_eps+1@32003": 2,
+        "nonminimal_eps+1@32009": 2,
+        "nonminimal_eps-1@0": 2,
+        "nonminimal_eps-1@32003": 2,
+        "nonminimal_eps-1@32009": 2
+      },
+      "status": "applicable: the SEQ_SU5_U1 resolution of the leading-order model is smooth but non-flat, with two-dimensional fibre components over the point (label MODEL).  Not run as a pairing test: there is no three-family descending G4 (lemma 4); the G4 = 0 test, c2/2 paired with those surfaces, is left OPEN and is moot for G05",
+      "two_dimensional_fibre_components_present": true
+    }
+  },
+  "paper_flux": {
+    "C_uv_exchanges_u0_eq_0_and_v0_eq_0": true,
+    "flux": "m (F+ - F-), F+ in S n {u0 = 0}, F- in S n {v0 = 0}",
+    "source": "1908.01110 CR_B3_paper.revised.tex lines 1575-1597; 1908.01913 main.tex lines 3095-3115 (G^2 = 0 claim)",
+    "verdict": "a flux with chi(10) = 3 is not beta4-invariant (lemma 4), so it does not descend; the papers' claimed G^2 = 0 and N_D3 = 11 refer to a class that does not exist on the quotient"
+  },
+  "tau_node": {
+    "conclusion": "tau meets an exceptional (non-affine) node of the resolved I5 fibre; a section meets a fibre once, at a smooth point, so not at the two nodes where C0 meets C1, C4",
+    "fibre_singular_at_tau": true,
+    "fibre_smooth_at_zeta": true,
+    "fibre_vanishes_at_tau": true,
+    "tau_on_S": [
+      1,
+      0,
+      0
+    ],
+    "zeta_on_S": [
+      0,
+      0,
+      1
+    ]
+  },
+  "weights": {
+    "delta_in_weyl_group": false,
+    "delta_maps_10_onto_10bar": true,
+    "delta_maps_5_onto_5bar": true,
+    "delta_maps_roots_onto_roots": true,
+    "delta_matrix_dynkin_basis": [
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "delta_squared_is_identity": true,
+    "det_delta": 1,
+    "invariant_cartan_dimension": 2,
+    "n_roots": 20,
+    "n_weights_10": 10,
+    "n_weights_5": 5
+  },
+  "zero_chirality": {
+    "equations": [
+      "-2*c10",
+      "-2*c5"
+    ],
+    "invariant_flux_forces_chi10_eq_chi5_eq_0": true,
+    "solutions": [
+      {
+        "c10": "0",
+        "c5": "0"
+      }
+    ],
+    "three_family_candidates_descending": 0
+  }
+}

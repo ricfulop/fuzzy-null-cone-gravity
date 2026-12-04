@@ -1,0 +1,392 @@
+{
+  "status": "HOLD full P39 route. KILL recommendation for classical weak-coupling unit-stretched KKLT/LVS at the specified tree coupling.",
+  "scope": "Smooth Appendix B.4 base, Einstein volumes in ell_s=2pi sqrt(alpha') units, tree alpha_inv=tau_K and no large thresholds.",
+  "geometry_file": "p39_geometry_16b.json",
+  "normalized_c3": "pi_* c3(Y4)=-10 K^2; GKS Eq. (3.17) v_GKS=2pi J_E, ratio=10 (K^2 J_E)/(96 (2pi)^2 V_E)",
+  "control_scan": [
+    {
+      "alpha_inv_tree": 24,
+      "volume_supremum": 13.063945294843617,
+      "volume_supremum_squared": "512/3",
+      "gks_ratio_infimum": 0.005936788104043229,
+      "ratio_times_4pi2": "15/64",
+      "infimum_rational_bracket": [
+        "735/123904",
+        "9375/1577536"
+      ],
+      "has_points_below": [
+        0.05,
+        0.1,
+        0.15,
+        0.2
+      ]
+    },
+    {
+      "alpha_inv_tree": 25,
+      "volume_supremum": 13.88888888888889,
+      "volume_supremum_squared": "15625/81",
+      "gks_ratio_infimum": 0.0056993165798815,
+      "ratio_times_4pi2": "9/40",
+      "infimum_rational_bracket": [
+        "441/77440",
+        "1125/197192"
+      ],
+      "has_points_below": [
+        0.05,
+        0.1,
+        0.15,
+        0.2
+      ]
+    },
+    {
+      "alpha_inv_tree": 26,
+      "volume_supremum": 14.730500817045822,
+      "volume_supremum_squared": "17576/81",
+      "gks_ratio_infimum": 0.005480112096039904,
+      "ratio_times_4pi2": "45/208",
+      "infimum_rational_bracket": [
+        "2205/402688",
+        "28125/5126992"
+      ],
+      "has_points_below": [
+        0.05,
+        0.1,
+        0.15,
+        0.2
+      ]
+    }
+  ],
+  "all_cone_gks_obstruction_at_requested_thresholds": false,
+  "explicit_interior_ratio_witness": {
+    "unscaled_J_basis": [
+      1,
+      1,
+      3,
+      101,
+      103,
+      203,
+      204,
+      306
+    ],
+    "scale_factor_squared": "1/3684",
+    "K2_J_unscaled": 1857,
+    "K_J2_unscaled": 191568,
+    "J3_unscaled": 19760841,
+    "ratio_times_4pi2": "950165/4391298",
+    "relative_correction": 0.005480830636836869
+  },
+  "stretch": {
+    "J_star_basis": [
+      1,
+      1,
+      3,
+      1,
+      3,
+      3,
+      4,
+      6
+    ],
+    "tight_rows": [
+      [
+        0,
+        -2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        -2,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -2,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        -2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        -2,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "loose_rows": [
+      [
+        1,
+        -6,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        -2,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        -4,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        -6,
+        0,
+        4
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        -2
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "loose_from_tight": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        6,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        6,
+        2,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1
+      ]
+    ],
+    "tau_min_at_unit_stretch": "84",
+    "max_min_invariant_curve_E_area": 0.5563486402641868,
+    "max_min_invariant_curve_E_area_squared": "13/42",
+    "max_min_invariant_curve_string_area_for_uniform_gs_le_1": 0.5563486402641868
+  },
+  "placeholder_flux": {
+    "chi_over_24": "93/4",
+    "Q_chirality": "5/4",
+    "N_D3_initial_after_chirality": "22",
+    "h31": 76
+  },
+  "weak_coupling_double_cover_sensitivity_only": {
+    "chi_smooth_cover": -84,
+    "chi_shifted": -12,
+    "gs_to_xi_over_cover_volume_at_tau26": {
+      "0.01": 0.9869363935183154,
+      "0.05": 0.08827427461501743,
+      "0.1": 0.03120966909230117,
+      "0.3": 0.006006303617253077,
+      "1.0": 0.0009869363935183155
+    }
+  },
+  "auxiliary_toric_instanton_ansatz": {
+    "candidate_divisors": [
+      2,
+      6,
+      11
+    ],
+    "charge_rank": 3,
+    "axionic_nullity_at_least": 5,
+    "stationary_point": null
+  },
+  "g_s": null,
+  "V_E_vacuum": null,
+  "tau_i_vacuum": null,
+  "M_s_GeV": null,
+  "M_KK_lowest_GeV": null,
+  "M_KK_cycle": null,
+  "species_scale_GeV": null,
+  "m_3_over_2_GeV": null,
+  "full_hessian_spectrum": null,
+  "C5_matching_gap_GeV": null,
+  "species_rule": "Count species below Lambda including KK multiplicities. If one tower has d equal-radius directions, N(Lambda)=g A_d (Lambda/M_KK)^d and Lambda=[M_Pl^2 M_KK^d/(g A_d)]^(1/(d+2)) until another tower enters. For isotropic torus Weyl proxy d=6 and A_6=pi^3/6 up to spectrum and lattice conventions. No numerical tower inference from V alone."
+}

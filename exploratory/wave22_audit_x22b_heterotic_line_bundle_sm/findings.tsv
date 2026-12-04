@@ -1,0 +1,30 @@
+id	severity	claim	verdict	evidence
+V1	VERIFIED_PASS	Free smooth compact quotient and topology	CERTIFIED	Exact 48 fixed-point evaluations; 16 unit Jacobian ideals at p=101 and projective specialization
+V2	VERIFIED_PASS	Split-bundle c1, equivariance, index and anomaly	CERTIFIED	Eleven sums have zero c1, index -12 and effective integral anomaly classes
+V3	MAJOR	Seven unconditional C2 PASS models	REVISE	Seven matter counts; two require A01 for frozen T2; m1 has joint SM–SU(2)' charges; physical C2 unconfirmed
+V4	VERIFIED_PASS	Cohomology table	CERTIFIED AT SEED	209 exact rational character rows, zero disagreements and 209 HRR character checks
+V5	MINOR	Published BCL comparison	PASS WITH PRINTED TYPO	BCL Eq. (4.22) and (5.9) reproduced; Eq. (5.6) prints 4,2 where 4,3 is required
+V6	VERIFIED_PASS	BCL anomaly cancellation and right-handed neutrinos	CONFIRMED	Six anomaly traces vanish for each of U_X and B−L; three B−L charged singlets
+V7	VERIFIED_PASS	BCL and m8 D-flat arithmetic	CONFIRMED	BCL positive FI solution; two orthogonal m8 sterile doublet VEVs can meet the SU(2)' D-terms
+V8	VERIFIED_PASS	Archived reproduction	CONFIRMED	15 stages, 20 manifest entries, zero mismatches
+M1	MAJOR	Massless theta protects all frozen trilinear passes	REVISE	m2, m5 and BCL-V0 have B−L-like vectors; m8 is SM-neutral SU(2)' and its Z3 action protects trilinears
+M2	VERIFIED_PASS	m8 exceptional Higgsed charge pattern	CONFIRMED SCOPED	Z15 in the lattice, Z3 on SM-invariant operators; both Yukawa ranks zero; LH_u and dimension five allowed
+M3	VERIFIED_PASS	BCL-NA exact gauge remnant and matter parity	CONFIRMED SCOPED	Z5 is the shared SU(5) center; U_X shifts by ±5; the Laurent parity witness is allowed
+M4	MAJOR	BCL-NA charge coincidence, numerical bound and Pfaffian inference	PARTIAL	Exact coincidence for both dimension-five types; conditional lambda thresholds; distinct insertion prefactors can evade a common charge-based bound
+M5	MAJOR	Duplicate-bundle enhanced gauge sector	REVISE	Equal twists on all 192 passes; m1 has a primed doublet of d and L; m4 and m8 are sterile under SM
+m1	MINOR	Rational-point stability rule	AMENDMENT ONLY	Frozen OPEN for m4/m5/m9; exact positive irrational solution gives physical leading-order polystability
+m2	MINOR	Matter-parity implementation correction	CORRECTION	C01 frees uncondensed singlet parities; the three trilinear conditions are separate
+m3	OPEN	Higgs mu generation	OPEN	Charge allowance is insufficient to determine a mass after singlet VEVs or nonperturbative effects
+m4	VERIFIED_PASS	Two-pair controls	CONFIRMED	48 triplet-free N_H=2 configurations per m3/m6/m9/m10 and zero N_H=1 passes
+m5	MINOR	Quantified instanton suppression	CONDITIONAL	A03 is a lattice and action proxy with assumptions on sign, measures and prefactors
+G0	MINOR	Frozen source and reachability	QUALIFIED	Named frozen inputs unchanged; classifier controls pass; physical Tier B and massless-vector removal were not reached by them
+G1	MINOR	m2 and BCL-V0 factor swap	QUALIFIED	Swapping factors 2 and 4 relates their degree data and invariant polynomial family; not a symmetry of the pinned polynomial
+G2	VERIFIED_PASS	Integral anomaly effectivity	CERTIFIED	Projected fibre curves and a descended graph intersection generate explicit effective witnesses for all eleven rows
+G3	VERIFIED_PASS	Wilson-line orbit count	CERTIFIED	Equality of one pair of twists; 64 translations for each W and six character relabelings
+H1	VERIFIED_PASS	Handoff guards and archived verification	CONFIRMED	338 scalar leaves checked inside one test; strict archived pytest and Lean mutations pass
+P1	MAJOR	Proposed standalone Pfaffian and GPU work	DO NOT RUN	No outcome of the proposed splitting/Pfaffian test alone passes C3–C4
+O1	OPEN	BCL-NA direct monad cohomology	OPEN	Perturbative deformation inference falls short of the frozen cohomology requirement
+O2	OPEN	Physical instanton coefficients, sign and lifetime	OPEN	Enumerated charge-compatible multidegrees do not establish curves, prefactors or rates
+O3	OPEN	Full deformed light spectrum and moduli	OPEN	No residual light-field mass matrices or nonperturbative vacuum analysis
+O4	OPEN	Thresholds and C5	OPEN	No two-loop gauge matching or vacuum-specific graviton/matter Wilson coefficients
+O5	OPEN	Wider line-bundle class and geometric symmetries	OPEN	Only these tested embeddings and elementary singlet supports covered

@@ -1,0 +1,227 @@
+{
+ "commit": "39e51fae62d53faf9dab2fea2c41ace140b1a04e",
+ "findings": [
+  {
+   "severity": "VERIFIED_PASS",
+   "entry": "wz-DES-SN5YR",
+   "text": "value, crossing redshift and accuracy shift equal the committed fit",
+   "value": 12.843190415631852,
+   "crossing_z": 0.41872898659868074
+  },
+  {
+   "severity": "VERIFIED_PASS",
+   "entry": "wz-DES-SN5YR",
+   "text": "Euclid DR1 model distances agree with the committed grid-cell derived distances to well below the CPL/non-phantom split (a separate CAMB evaluation, not an independent forecast)",
+   "max_abs_dev": 1.990087194769785e-05,
+   "model_split": 0.11492826124043631
+  },
+  {
+   "severity": "MINOR",
+   "entry": "wz-DES-SN5YR",
+   "text": "the quoted one-sided z range uses Monte Carlo point estimates; the upper ends of the tabulated p intervals give a lower edge of z",
+   "reported_low": 3.155912591525367,
+   "low_from_interval": 3.07116314915394
+  },
+  {
+   "severity": "VERIFIED_PASS",
+   "entry": "wz-DES-SN5YR",
+   "text": "tangent-null z range versus this audit's nonlinear-in-dark-energy calibration (supremum p over the tested null points)",
+   "reported_low": 3.155912591525367,
+   "audit_z": 3.138195422585243,
+   "audit_p": 0.0008499575021248938
+  },
+  {
+   "severity": "VERIFIED_PASS",
+   "entry": "wz-Pantheon+",
+   "text": "value, crossing redshift and accuracy shift equal the committed fit",
+   "value": 7.1965889120983775,
+   "crossing_z": 0.3776575926983628
+  },
+  {
+   "severity": "VERIFIED_PASS",
+   "entry": "wz-Pantheon+",
+   "text": "Euclid DR1 model distances agree with the committed grid-cell derived distances to well below the CPL/non-phantom split (a separate CAMB evaluation, not an independent forecast)",
+   "max_abs_dev": 0.0,
+   "model_split": 0.08322145775859724
+  },
+  {
+   "severity": "MINOR",
+   "entry": "wz-Pantheon+",
+   "text": "the quoted one-sided z range uses Monte Carlo point estimates; the upper ends of the tabulated p intervals give a lower edge of z",
+   "reported_low": 2.2244307392483997,
+   "low_from_interval": 2.1952411216578605
+  },
+  {
+   "severity": "VERIFIED_PASS",
+   "entry": "wz-Pantheon+",
+   "text": "tangent-null z range versus this audit's nonlinear-in-dark-energy calibration (supremum p over the tested null points)",
+   "reported_low": 2.2244307392483997,
+   "audit_z": 2.193122073305331,
+   "audit_p": 0.014149292535373231
+  },
+  {
+   "severity": "VERIFIED_PASS",
+   "entry": "bao-z0934",
+   "text": "measured value, sigma and the 3/5-year exposure scaling match DESI DR2",
+   "value": 21.57563956,
+   "sigma": 0.1617815860968114
+  },
+  {
+   "severity": "MINOR",
+   "entry": "bao-z0934",
+   "text": "the entry carries no frozen LCDM prediction for D_M(0.934)/r_d, so the 3-sigma residual threshold cannot be evaluated from the dossier alone"
+  },
+  {
+   "severity": "VERIFIED_PASS",
+   "entry": "echo-GW150914",
+   "text": "value and nominal rank equal 16F's echo results",
+   "value": 30.961565797498913,
+   "rank": 0.003173053453746644
+  },
+  {
+   "severity": "MAJOR",
+   "entry": "echo-GW150914",
+   "text": "the entry records the gated statistic and nominal rank without the gate-exchangeability caveat; ratio of gate-matched to nominal p shown",
+   "ratio": 84.07803307051326,
+   "raw": 0.2667840932186166,
+   "highpass": 0.2656324097283382,
+   "whitened": 0.7272542510670009,
+   "notched": 0.5949461418603076
+  },
+  {
+   "severity": "MAJOR",
+   "entry": "echo-GW150914",
+   "text": "the threshold cannot be crossed with 32 s of data: the smallest resolvable p from independent windows exceeds the familywise threshold",
+   "min_resolvable_p": 0.05,
+   "threshold": 0.0027
+  },
+  {
+   "severity": "VERIFIED_PASS",
+   "entry": "echo-GW190519_153544",
+   "text": "value and nominal rank equal 16F's echo results",
+   "value": 22.91616839281494,
+   "rank": 0.06663412252867952
+  },
+  {
+   "severity": "MINOR",
+   "entry": "echo-GW190519_153544",
+   "text": "the entry records the gated statistic and nominal rank without the gate-exchangeability caveat; ratio of gate-matched to nominal p shown",
+   "ratio": 1.1163230103681292,
+   "raw": 0.0743852042544543,
+   "highpass": 0.07662082514734773,
+   "whitened": 0.1069710724205677,
+   "notched": 0.0743852042544543
+  },
+  {
+   "severity": "MAJOR",
+   "entry": "echo-GW190519_153544",
+   "text": "the threshold cannot be crossed with 32 s of data: the smallest resolvable p from independent windows exceeds the familywise threshold",
+   "min_resolvable_p": 0.1111111111111111,
+   "threshold": 0.0027
+  }
+ ],
+ "strict_json": true,
+ "ids": [
+  "wz-DES-SN5YR",
+  "wz-Pantheon+",
+  "bao-z0934",
+  "echo-GW150914",
+  "echo-GW190519_153544"
+ ],
+ "labels": [
+  "phenomenological"
+ ],
+ "wz-DES-SN5YR": {
+  "value": 12.843190415631852,
+  "grid_q": 12.843190415631852,
+  "grid_q_field": 12.843190415631852,
+  "crossing_z": 0.41872898659868074,
+  "crossing_z_recomputed": 0.41872898659868074,
+  "accuracy_shift": -0.12597369781769885,
+  "validation_shift": -0.12597369781769885,
+  "euclid_dm_max_abs_dev_vs_grid": 1.990087194769785e-05,
+  "one_sided_z_reported": [
+   3.155912591525367,
+   3.4316198280961974
+  ],
+  "one_sided_z_from_upper_p": [
+   3.3080454287965475,
+   3.07116314915394
+  ],
+  "euclid_dm_max_split_cpl_vs_np": 0.11492826124043631,
+  "euclid_dh_max_split_cpl_vs_np": 0.17064137059441364,
+  "audit_sup_p_nonlinear": 0.0008499575021248938,
+  "audit_z_one_sided_at_sup_p": 3.138195422585243
+ },
+ "wz-Pantheon+": {
+  "value": 7.1965889120983775,
+  "grid_q": 7.1965889120983775,
+  "grid_q_field": 7.1965889120983775,
+  "crossing_z": 0.37765759269836274,
+  "crossing_z_recomputed": 0.3776575926983628,
+  "accuracy_shift": -0.09689520607685154,
+  "validation_shift": -0.09689520607685154,
+  "euclid_dm_max_abs_dev_vs_grid": 0.0,
+  "one_sided_z_reported": [
+   2.2244307392483997,
+   2.6729007461576924
+  ],
+  "one_sided_z_from_upper_p": [
+   2.626380503103088,
+   2.1952411216578605
+  ],
+  "euclid_dm_max_split_cpl_vs_np": 0.08322145775859724,
+  "euclid_dh_max_split_cpl_vs_np": 0.12013940618244234,
+  "audit_sup_p_nonlinear": 0.014149292535373231,
+  "audit_z_one_sided_at_sup_p": 2.193122073305331
+ },
+ "bao-z0934": {
+  "value": 21.57563956,
+  "desi_value": 21.57563956,
+  "sigma": 0.1617815860968114,
+  "desi_sigma": 0.1617815860968114,
+  "dr3_sigma": 0.12531547773519439,
+  "dr3_sigma_recomputed": 0.12531547773519439,
+  "numeric_fields": [
+   "/current/value",
+   "/current/uncertainty/one_sigma",
+   "/threshold/absolute_standardized_residual_min",
+   "/forecast/DR2_value",
+   "/forecast/DR2_sigma",
+   "/forecast/conditional_DR3_sigma"
+  ],
+  "has_model_prediction": false
+ },
+ "echo-GW150914": {
+  "value": 30.961565797498913,
+  "echo_on_stat": 30.961565797498913,
+  "rank": 0.003173053453746644,
+  "echo_rank": 0.003173053453746644,
+  "familywise_p_max": 0.0027,
+  "status": "inconclusive",
+  "audit_gate_matched_p": {
+   "raw": 0.2667840932186166,
+   "highpass": 0.2656324097283382,
+   "whitened": 0.7272542510670009,
+   "notched": 0.5949461418603076
+  },
+  "independent_windows": 19,
+  "min_resolvable_p": 0.05
+ },
+ "echo-GW190519_153544": {
+  "value": 22.91616839281494,
+  "echo_on_stat": 22.91616839281494,
+  "rank": 0.06663412252867952,
+  "echo_rank": 0.06663412252867952,
+  "familywise_p_max": 0.0027,
+  "status": "inconclusive",
+  "audit_gate_matched_p": {
+   "raw": 0.0743852042544543,
+   "highpass": 0.07662082514734773,
+   "whitened": 0.1069710724205677,
+   "notched": 0.0743852042544543
+  },
+  "independent_windows": 8,
+  "min_resolvable_p": 0.1111111111111111
+ }
+}

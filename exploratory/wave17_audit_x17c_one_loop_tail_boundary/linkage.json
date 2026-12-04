@@ -1,0 +1,147 @@
+{
+  "samples": 45,
+  "maxima": [
+    0.04467545449714988,
+    0.2827628477937867,
+    0.29015193217506097,
+    0.2904784460348318,
+    0.30508960131809887
+  ],
+  "max_abs_delta": 0.0,
+  "ray0": {
+    "J": 0,
+    "s": 0.75,
+    "born": -0.0,
+    "heavy_s_channel": 0.0023279530414357847,
+    "heavy_u_channel": 0.2804348947523509,
+    "re_dispersive": 0.2827628477937867,
+    "re_eft": 4.237680800920283,
+    "eft_minus_dispersive": 3.9549179531264964,
+    "re_bound_ok": true
+  },
+  "linked_frozen": {
+    "scope": "numerical, inside side: explicit states J <= jmax of H(300, 1000); necessary unitarity |Re a_J(s)| <= 1/2 from the unsubtracted Roy-like representation at s in {1/4, 1/2, 3/4}, J in {0, 2, 4}",
+    "jmax": 600,
+    "link_rows": [
+      [
+        0,
+        0.25
+      ],
+      [
+        2,
+        0.25
+      ],
+      [
+        4,
+        0.25
+      ],
+      [
+        0,
+        0.5
+      ],
+      [
+        2,
+        0.5
+      ],
+      [
+        4,
+        0.5
+      ],
+      [
+        0,
+        0.75
+      ],
+      [
+        2,
+        0.75
+      ],
+      [
+        4,
+        0.75
+      ]
+    ],
+    "link_rows_seconds": 6.6,
+    "rays": [
+      {
+        "ray": 0,
+        "direction": [
+          0,
+          4,
+          0,
+          0
+        ],
+        "unlinked": {
+          "status": "Solved",
+          "iterations": 78,
+          "t_max": 297.71605320195056
+        },
+        "linked": {
+          "status": "Solved",
+          "iterations": 79,
+          "t_max": 297.7160532253201
+        },
+        "ratio": 1.000000000078496
+      },
+      {
+        "ray": 6,
+        "direction": [
+          0,
+          0,
+          4,
+          0
+        ],
+        "unlinked": {
+          "status": "Solved",
+          "iterations": 115,
+          "t_max": 4827.946593732536
+        },
+        "linked": {
+          "status": "Solved",
+          "iterations": 115,
+          "t_max": 4827.946588156918
+        },
+        "ratio": 0.9999999988451367
+      },
+      {
+        "ray": 12,
+        "direction": [
+          0,
+          -4,
+          0,
+          0
+        ],
+        "unlinked": {
+          "status": "Solved",
+          "iterations": 98,
+          "t_max": 293.10354061407014
+        },
+        "linked": {
+          "status": "Solved",
+          "iterations": 96,
+          "t_max": 293.10354061099
+        },
+        "ratio": 0.9999999999894914
+      },
+      {
+        "ray": 18,
+        "direction": [
+          0,
+          0,
+          -4,
+          0
+        ],
+        "unlinked": {
+          "status": "Solved",
+          "iterations": 124,
+          "t_max": 4069.195256720895
+        },
+        "linked": {
+          "status": "Solved",
+          "iterations": 131,
+          "t_max": 4069.1952258644865
+        },
+        "ratio": 0.9999999924170735
+      }
+    ]
+  }
+}

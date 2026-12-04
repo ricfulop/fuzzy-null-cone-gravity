@@ -1,0 +1,73 @@
+{
+  "track": "23B",
+  "design_commit": "af87cb7a8210716a199eacca15636dc258f7e5ee",
+  "brief_sha256": "1df366589ec984884de8c559a99c16beaa459ca32e9bc138052fff43e4b5762a",
+  "recommendation": "KILL marked first Table 14 row as three-family candidate; retain as non-SUSY control",
+  "core_link": 3,
+  "verdicts": {
+    "task_0": "PASS",
+    "modular_consistency": "PASS",
+    "tree_tachyons": "PASS",
+    "C2": "FAIL",
+    "printed_vacuum_energy_match": "FAIL",
+    "C1": "KILL in the one-loop origin patch; corrected potential OPEN",
+    "C4_tier_A": "OPEN",
+    "C4_tier_B": "OPEN",
+    "computed_yukawa_rank": "OPEN"
+  },
+  "spectrum": {
+    "sectors": 512,
+    "massless_sectors": 25,
+    "families": [
+      6,
+      6
+    ],
+    "massless_NF_minus_NB": -296,
+    "tachyons_surviving": 0,
+    "standard_geometric_moduli": 0,
+    "additional_current_products": 6
+  },
+  "vacuum_energy": {
+    "Lambda_over_M4": -0.03155898398921025,
+    "Lambda_over_M4_numerical_allowance": 6.41623890917771e-11,
+    "printed_Lambda_over_M4": -0.028
+  },
+  "breaking": {
+    "candidate_smith_factors": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "remaining_Cartan_rank": 12,
+    "operators_passing_charge_test": [
+      "QQQL",
+      "UUDE"
+    ],
+    "dynamics": "OPEN"
+  },
+  "next_computation": {
+    "description": "Independent charge-refined b_i character projection and neutral marginal-operator replay before selecting a replacement model.",
+    "local_cpu_core_hours_cap": 0.1,
+    "remote_usd": 0
+  },
+  "deliverables": [
+    "report.md",
+    "design_gate.json",
+    "spectrum.json",
+    "vacuum_energy.json",
+    "breaking.json",
+    "decisions.tsv",
+    "Track23B.lean",
+    "reproduce.py"
+  ],
+  "open_limits": [
+    "Genus-two and background-shifted dilaton potential and scalar Hessian",
+    "Physical SM Higgs branch, scalar masses and one light doublet pair",
+    "String selection rules and amplitudes for Yukawas and baryon violation",
+    "Thresholds and two-loop unification"
+  ]
+}

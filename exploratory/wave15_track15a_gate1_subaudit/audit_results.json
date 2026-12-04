@@ -1,0 +1,691 @@
+{
+  "audited_commit": "08845d8",
+  "verdict": "HOLD",
+  "findings": [
+    {
+      "id": "G1-01",
+      "probe": 1,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Photon propagation does not force the cubic graviton coupling to vanish",
+      "audited_value": "a3 independent without matching",
+      "recomputed_value": {
+        "flat_graviton_quadratic_variation_of_curvature_cubed": "0",
+        "photon_group_velocities": [
+          "1 + 2*k*xi/M",
+          "1 - 2*k*xi/M"
+        ],
+        "differential_polarization_rotation": "-Dist*k1**2*xi/M + Dist*k2**2*xi/M",
+        "a3_zero_and_nonzero_share_observables": [
+          "1",
+          "1",
+          "0"
+        ],
+        "nonzero_xi_under_literal_bound": "327/200000000000000"
+      },
+      "evidence_file": "math_results.json",
+      "notes": "Two EFT choices with identical leading photon observables and different cubic graviton couplings."
+    },
+    {
+      "id": "G1-02",
+      "probe": 2,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "L-m1 crossing of the dispatch floor",
+      "audited_value": 302,
+      "recomputed_value": 302,
+      "evidence_file": "math_results.json",
+      "notes": "First mode below the dispatch floor 1.0396 is 302."
+    },
+    {
+      "id": "G1-03",
+      "probe": 2,
+      "severity": "CRITICAL",
+      "claim_audited": "Executive and lead range claims for all angular modes",
+      "audited_value": [
+        "(1.039596, 1.137058]",
+        "(1.0395957, 1.1370578]"
+      ],
+      "recomputed_value": {
+        "first_below_1.039596": 1213,
+        "exact_limit": "1.03959573497823481054115740036434234792462262",
+        "maximum_at_l2": "1.13705783513244432402939090664849944304255599"
+      },
+      "evidence_file": "math_results.json",
+      "notes": "The executive floor fails at 1213 and the alternate upper endpoint misses l = 2."
+    },
+    {
+      "id": "G1-04",
+      "probe": 3,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Projected Jacobiator and projected bracket flux are negatives",
+      "audited_value": "J + Q = 0",
+      "recomputed_value": {
+        "general_projected_jacobiator_plus_flux": [
+          "0",
+          "0",
+          "0"
+        ],
+        "example_projector": [
+          [
+            1,
+            0,
+            -2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "example_jacobiator": [
+          2,
+          2,
+          0
+        ],
+        "example_flux": [
+          -2,
+          -2,
+          0
+        ],
+        "action_remainder": "0",
+        "action_without_full_ward_hypothesis_example": {
+          "finite_W3": 1,
+          "Q_flux": 0
+        }
+      },
+      "evidence_file": "math_results.json",
+      "notes": "Bilinearity plus Jacobi gives the identity, including a witness with both terms nonzero."
+    },
+    {
+      "id": "G1-05",
+      "probe": 3,
+      "severity": "MAJOR",
+      "claim_audited": "Ward residual naming and scope of L-V2",
+      "audited_value": "W3 + Q-flux = 0 in every model",
+      "recomputed_value": {
+        "jacobiator_sum": 0,
+        "action_sum": "unprojected Ward residual"
+      },
+      "evidence_file": "math_results.json",
+      "notes": "The action Ward residual needs its full-action invariance premise."
+    },
+    {
+      "id": "G1-06",
+      "probe": 4,
+      "severity": "CRITICAL",
+      "claim_audited": "Track 4 Pantheon+ 95% exclusion flag (T4B-C1)",
+      "audited_value": {
+        "track4_q95": 0.0973,
+        "gate1_profile": 0.108
+      },
+      "recomputed_value": {
+        "delta_chi2_at_0p10": 2.2719829351669887,
+        "profile_95": 0.1083304465511774,
+        "deterministic_q95_beta_0p45": 0.10225239835952983
+      },
+      "evidence_file": "pantheon_results.json",
+      "notes": "Independent 95% profile bound 0.10833, with Δχ²(0.10) = 2.2720."
+    },
+    {
+      "id": "G1-07",
+      "probe": 4,
+      "severity": "MAJOR",
+      "claim_audited": "Model dependence of the amplitude anchor (T4B-M1)",
+      "audited_value": {
+        "profile_without_planck_sigma8": 0.134
+      },
+      "recomputed_value": {
+        "beta_best": 0.0,
+        "chi2_min": 1422.3591899239398,
+        "delta_chi2_at_0p10": 1.5549860789988088,
+        "profile_95": 0.1340332572276644,
+        "profile_95_chi2_3p84": 0.1587665632422933
+      },
+      "evidence_file": "pantheon_results.json",
+      "notes": "Free amplitude moves the profile upper bound to 0.13403."
+    },
+    {
+      "id": "G1-08",
+      "probe": 5,
+      "severity": "CRITICAL",
+      "claim_audited": "Track 4 a3 measured verdict (T4C-C1)",
+      "audited_value": "data requires a3 = 0",
+      "recomputed_value": {
+        "dim5_linear_LIV_at_Wave10_Ms_falsified_by_GRB221009A": {
+          "value": true,
+          "line": 603
+        },
+        "dim5_linear_LIV_at_BridgeB_Mnew_falsified_by_GRB221009A": {
+          "value": true,
+          "line": 604
+        },
+        "dim6_quadratic_LIV_at_Wave10_Ms_compatible": {
+          "value": true,
+          "line": 605
+        },
+        "lorentz_invariant_a3_eq_0_required_by_data": {
+          "value": true,
+          "line": 607
+        }
+      },
+      "evidence_file": "math_results.json",
+      "notes": "The critical flag at Front C line 607 is literal True."
+    },
+    {
+      "id": "G1-09",
+      "probe": 6,
+      "severity": "CRITICAL",
+      "claim_audited": "v1 spin-cap and entropy claims (RPL-C1/C3)",
+      "audited_value": "P1 eliminated; Double Entropic Bound refutes volume law",
+      "recomputed_value": [
+        "spin cap and puncture inequality in premises; auxiliary Nat division is general",
+        "size comparison of two monomials with no entropy or physical state input"
+      ],
+      "evidence_file": "math_results.json",
+      "notes": "T1 assumes the spin cap and T7 has no entropy-bound premise or conclusion."
+    },
+    {
+      "id": "G1-10",
+      "probe": 6,
+      "severity": "CRITICAL",
+      "claim_audited": "v1 entropy-factor and regulator evidence (RPL-C2/C4)",
+      "audited_value": "Type II₁ cures entropy; four walls constrain induced alpha_CS",
+      "recomputed_value": {
+        "8": "existential S=0 and rank-one flag=false, both independent of any operator algebra",
+        "10": "free Pfaffian labels paired with two legitimate model witnesses"
+      },
+      "evidence_file": "math_results.json",
+      "notes": "Free labels and existential witnesses cannot demonstrate a physical factor or Pfaffian restriction."
+    },
+    {
+      "id": "G1-11",
+      "probe": 6,
+      "severity": "CRITICAL",
+      "claim_audited": "v1 reduction ledger (RPL-C5)",
+      "audited_value": "Physical input reduction 6 to 5 before uplift",
+      "recomputed_value": [
+        {
+          "k_BY": 36,
+          "alpha_prime": 20736,
+          "alpha_CS": 1,
+          "pfaff_D": 10,
+          "static_label": false
+        },
+        {
+          "k_BY": 1,
+          "alpha_prime": 576,
+          "alpha_CS": 1,
+          "pfaff_D": 4,
+          "static_label": true
+        }
+      ],
+      "evidence_file": "math_results.json",
+      "notes": "The ledger reduces literal counts. The named closure admits k_BY = 36 and 1 at fixed other locks."
+    },
+    {
+      "id": "G1-12",
+      "probe": 6,
+      "severity": "CRITICAL",
+      "claim_audited": "Four v1 reported negative controls (RPP-C1)",
+      "audited_value": "4/4 negative controls",
+      "recomputed_value": [
+        true,
+        true,
+        100,
+        4
+      ],
+      "evidence_file": "math_results.json",
+      "notes": "Two True literals, the inverse-scale ratio 100 and the radius ratio 4 are constructed to pass."
+    },
+    {
+      "id": "G1-13",
+      "probe": 6,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Gate 1 headline-level classification of lattice v1",
+      "audited_value": "6 outright in 17, 2 mixed cases",
+      "recomputed_value": {
+        "outright": {
+          "1": "spin cap and puncture inequality in premises; auxiliary Nat division is general",
+          "7": "size comparison of two monomials with no entropy or physical state input",
+          "12": "clock order can vary freely subject to sign, no clock observable tested",
+          "14": "injectivity carried by tag stored in the record",
+          "15": "definition expansion; no Pfaffian or interaction coefficient in conclusion",
+          "17": "arithmetic over six unconnected local numeral bindings"
+        },
+        "mixed": {
+          "8": "existential S=0 and rank-one flag=false, both independent of any operator algebra",
+          "10": "free Pfaffian labels paired with two legitimate model witnesses"
+        },
+        "also_contains_assumed_conjunct": [
+          16
+        ]
+      },
+      "evidence_file": "math_results.json",
+      "notes": "Six headline defects reproduce. T16 adds a partial restatement if every conjunct counts."
+    },
+    {
+      "id": "G1-14",
+      "probe": 7,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Lattice v2 Lean syntax, axioms, original mutations and link record count",
+      "audited_value": {
+        "theorems": 57,
+        "records": 21,
+        "mutants_rejected": 8
+      },
+      "recomputed_value": {
+        "theorems": 57,
+        "links": 21,
+        "unique_targets": 20,
+        "original_mutants": 8,
+        "new_rejected_mutants": 3,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "evidence_file": "lean_results.json",
+      "notes": "57 clean declarations, 21 records targeting 20 declarations, and 11 false mutations rejected."
+    },
+    {
+      "id": "G1-15",
+      "probe": 7,
+      "severity": "MAJOR",
+      "claim_audited": "Lattice v2 edge typing and Ward/purity claim",
+      "audited_value": "21 checked typed edges including mixedness independence",
+      "recomputed_value": {
+        "mutation": "erase_monopole_to_purity_link",
+        "original": "m3.spec.C0 = 0 ∧ m3.pure_corner = true",
+        "replacement": "m3.spec.C0 = 0 ∧ m3.pure_corner = false",
+        "returncode": 0,
+        "warning_count": 0,
+        "error_count": 0,
+        "first_error": null
+      },
+      "evidence_file": "lean_results.json",
+      "notes": "Changing the purity witness still compiles. Named theorem checks give no physical purity link."
+    },
+    {
+      "id": "G1-16",
+      "probe": 8,
+      "severity": "CRITICAL",
+      "claim_audited": "Paper II v0.5.3 source mismatches (CIT-1/CIT-2)",
+      "audited_value": "Entropy nonnegativity equivalence and removal of rank-one projections",
+      "recomputed_value": {
+        "arxiv": "2608.27543v2",
+        "paper2_commit": "d0e2d6f",
+        "thm_7": [
+          "BR-BORN",
+          "BR-ENT",
+          "BR-ORME"
+        ],
+        "thm_9": [
+          "EQ-MEAS",
+          "EQ-LIND",
+          "EQ-HS"
+        ],
+        "thm_11": [
+          "CL-HBAR: small hbar",
+          "CL-HENT: high entropy",
+          "CL-CST: classical approximation"
+        ],
+        "paper2_conflicting_lines": [
+          583,
+          758,
+          762
+        ]
+      },
+      "evidence_file": "math_results.json",
+      "notes": "Theorems 7, 9 and 11 address orthogonal exclusivity, nonselective measurement and the classical limit."
+    },
+    {
+      "id": "G1-17",
+      "probe": 8,
+      "severity": "CRITICAL",
+      "claim_audited": "Paper II v0.5.3 Type II₁ claim (P2V-C2)",
+      "audited_value": "Finite block analogue certifies absence of rank-one projections",
+      "recomputed_value": 1,
+      "evidence_file": "math_results.json",
+      "notes": "The finite matrix block has a rank-one idempotent."
+    },
+    {
+      "id": "G1-18",
+      "probe": 8,
+      "severity": "MAJOR",
+      "claim_audited": "Gate 1 direct entropy contradiction subclaim (P2V-C1)",
+      "audited_value": "S_phys ≥ 0 contradicts negative ΔS_II1",
+      "recomputed_value": "No equality of entropy variables in the manuscript",
+      "evidence_file": "math_results.json",
+      "notes": "Downgrade the contradiction component, while keeping the unsupported entropy bound CRITICAL."
+    },
+    {
+      "id": "G1-19",
+      "probe": 8,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "T4B-V2 and T4B-V1 supernova handling",
+      "audited_value": {
+        "pantheon_omega_m": 0.3314,
+        "des_omega_m": 0.3518
+      },
+      "recomputed_value": {
+        "pantheon": {
+          "omega_m": 0.33143081429699356,
+          "chi2": 1402.920825831463
+        },
+        "pantheon_legacy": {
+          "omega_m": 0.33170076246230507,
+          "chi2": 1402.9262814709293
+        },
+        "des_legacy": {
+          "omega_m": 0.35185689960323596,
+          "chi2": 1640.0999070008422
+        }
+      },
+      "evidence_file": "pantheon_results.json",
+      "notes": "Pantheon+ 1,590 selected rows and Ωm = 0.33143. DES total covariance yields 0.35186."
+    },
+    {
+      "id": "G1-20",
+      "probe": 8,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "T4B-V3 Model C background and corner portion of L-V2",
+      "audited_value": "Constant w_shift and full-sphere monopole",
+      "recomputed_value": {
+        "w_shift": "beta/3 + w",
+        "cap_factorization": "-u*(u - 2)*(3*u**2 - 6*u + 4)",
+        "full_sphere_legendre_integrals": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "evidence_file": "math_results.json",
+      "notes": "Independent continuity equations and cap/monopole algebra reproduce."
+    },
+    {
+      "id": "G1-21",
+      "probe": 8,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "RPL-V1 v1 compile and T4B-V5 Planck distance constants",
+      "audited_value": "17 public declarations; CHW19 base flat LCDM constants",
+      "recomputed_value": {
+        "lean": 17,
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "cmb": {
+          "id": "CHW-2019",
+          "url": "https://arxiv.org/abs/1808.05724",
+          "locator": "Table 1, base flat LCDM, TT + TE + EE + lowE",
+          "means": [
+            1.7502,
+            301.471,
+            0.02236
+          ],
+          "errors_minus": [
+            0.0046,
+            0.09,
+            0.00015
+          ],
+          "errors_plus": [
+            0.0046,
+            0.089,
+            0.00015
+          ],
+          "correlations": [
+            [
+              1,
+              0.46,
+              -0.66
+            ],
+            [
+              0.46,
+              1,
+              -0.33
+            ],
+            [
+              -0.66,
+              -0.33,
+              1
+            ]
+          ]
+        }
+      },
+      "evidence_file": "lean_results.json",
+      "notes": "The v1 declarations compile cleanly. The base Planck means and correlations match CHW19 Table 1."
+    },
+    {
+      "id": "G1-22",
+      "probe": 8,
+      "severity": "MAJOR",
+      "claim_audited": "L-V1 physical SDP proof and description of the abstract triangle",
+      "audited_value": "P2S-C1 reproduced formally; reported triangle rejects (1,3)",
+      "recomputed_value": {
+        "box_count": 289,
+        "excluded_by_lean_triangle": 136,
+        "excluded_by_report_triangle": 136,
+        "point_1_3_passes_lean": false,
+        "point_1_3_passes_report": true
+      },
+      "evidence_file": "lean_results.json",
+      "notes": "Lean certifies a different toy triangle and conditional physical slice arithmetic. Regrade the physical proof."
+    },
+    {
+      "id": "G1-23",
+      "probe": 1,
+      "severity": "MAJOR",
+      "claim_audited": "Track 4 and Gate 1 IXPE interpretation (T4C-m2 subclaim)",
+      "audited_value": "7.6% detection at 2–8 keV, attributed to 2023 or alternatively 2025",
+      "recomputed_value": {
+        "Peirson_2023": "21.7% detection in selected 2–4 keV bin",
+        "Agudo_2025": "7.4% upper limit at 3 sigma in 2–8 keV"
+      },
+      "evidence_file": "literature_evidence.json",
+      "notes": "Neither primary source supports that detection-based bound."
+    },
+    {
+      "id": "G1-24",
+      "probe": 9,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Ancestry of Gate 1 and the audited branches",
+      "audited_value": "Final and parent clean. Track 4 and Track 2 descend from quarantine.",
+      "recomputed_value": {
+        "quarantine_is_ancestor": {
+          "08845d8": false,
+          "bae4bee": false,
+          "a0a5f68": true,
+          "417c8be": true,
+          "d0e2d6f": false
+        },
+        "gate0_is_ancestor_of_final": true,
+        "final_parent": "bae4bee89e2826e11a491fa9f35ab43f1a2ce122",
+        "code_reference_lines": {
+          "test_wave14_gate1.py": [
+            354
+          ],
+          "audit_track4_front_bc/probes_front_bc.py": [
+            4,
+            60
+          ],
+          "audit_track4_front_bc/test_front_bc.py": [
+            3,
+            66
+          ],
+          "audit_lead/track4_split_probe.py": [
+            2,
+            35,
+            40
+          ],
+          "audit_revphys_paper2/probes_revphys_paper2.py": [
+            56,
+            57,
+            58,
+            77,
+            117,
+            156,
+            157,
+            267,
+            268,
+            269,
+            271,
+            272,
+            273,
+            274,
+            367,
+            372,
+            651,
+            681,
+            916,
+            977,
+            980,
+            985,
+            993,
+            1020,
+            1023,
+            1070,
+            1110,
+            1111,
+            1112,
+            1149,
+            1474,
+            1504,
+            1506,
+            1507
+          ],
+          "audit_revphys_paper2/test_revphys_paper2.py": [
+            316,
+            318,
+            319,
+            348,
+            361,
+            364,
+            492,
+            498,
+            499,
+            501
+          ],
+          "lattice_v2/build_lattice_v2.py": [
+            37,
+            96
+          ],
+          "audit_track4_front_a/probes_front_a.py": [
+            2,
+            5,
+            64,
+            66,
+            86,
+            974,
+            981,
+            982,
+            1004
+          ],
+          "audit_track4_front_a/test_front_a.py": [
+            78,
+            232
+          ],
+          "lattice_v2/wave14_reverse_physics_lattice_v2.lean": [
+            7
+          ],
+          "audit_revphys_paper2/paper2_only_cherry_pick_recipe.sh": [
+            42,
+            109,
+            110
+          ]
+        }
+      },
+      "evidence_file": "math_results.json",
+      "notes": "Pinned ancestry confirmed. No Track 2 dependency located."
+    },
+    {
+      "id": "G1-25",
+      "probe": 9,
+      "severity": "MAJOR",
+      "claim_audited": "Portable suite and interpreter flakiness",
+      "audited_value": "91/91 on author's host; fatal crash on one earlier attempt",
+      "recomputed_value": [
+        {
+          "seed": 0,
+          "strict_warnings": true,
+          "exit_code": 1,
+          "passed": 89,
+          "failed": 2,
+          "skipped": 0,
+          "warnings": 0,
+          "errors": 0,
+          "fatal_interpreter_message": false,
+          "test_markers_before_abort": null,
+          "failing_tests": [
+            "test_recipe_refusals_and_shared_worktree_guard",
+            "test_results_json_is_strict_and_matches_a_live_rerun"
+          ],
+          "reported_duration_seconds": 703.23
+        },
+        {
+          "seed": 7,
+          "strict_warnings": false,
+          "exit_code": 1,
+          "passed": 89,
+          "failed": 2,
+          "skipped": 0,
+          "warnings": 0,
+          "errors": 0,
+          "fatal_interpreter_message": false,
+          "test_markers_before_abort": null,
+          "failing_tests": [
+            "test_recipe_refusals_and_shared_worktree_guard",
+            "test_results_json_is_strict_and_matches_a_live_rerun"
+          ],
+          "reported_duration_seconds": 661.84
+        },
+        {
+          "seed": 23,
+          "strict_warnings": false,
+          "exit_code": 139,
+          "passed": 0,
+          "failed": 0,
+          "skipped": 0,
+          "warnings": 0,
+          "errors": 0,
+          "fatal_interpreter_message": true,
+          "test_markers_before_abort": {
+            "passed": 50,
+            "failed": 2,
+            "skipped": 0
+          },
+          "failing_tests": [],
+          "reported_duration_seconds": null,
+          "relevant_crash_frames": [
+            "scipy/linalg/blas.py:373 in _get_funcs",
+            "scipy/linalg/lapack.py:1007 in get_lapack_funcs",
+            "scipy/linalg/blas.py:412 in getter",
+            "scipy/linalg/_decomp_cholesky.py:250 in _cho_solve",
+            "scipy/_lib/_util.py:1233 in wrapper",
+            "scipy/linalg/_decomp_cholesky.py:225 in cho_solve",
+            "audit_track4_front_bc/probes_front_bc.py:259 in __init__",
+            "audit_track4_front_bc/test_front_bc.py:118 in test_sn_only_controls_reproduce_live"
+          ]
+        }
+      ],
+      "evidence_file": "suite_results.json",
+      "notes": "Detached replay exposes the baked path guard defect and captures a native crash."
+    }
+  ]
+}

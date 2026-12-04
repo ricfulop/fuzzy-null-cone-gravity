@@ -1,0 +1,157 @@
+{
+ "fields_z6": {
+  "Q": true,
+  "U": true,
+  "D": true,
+  "L": true,
+  "E": true,
+  "Hu": true,
+  "Hd": true
+ },
+ "gauge_invariant_monomials_checked": 141,
+ "operators": {
+  "UDD": {
+   "fields": [
+    "U",
+    "D",
+    "D"
+   ],
+   "gauge_invariant": true,
+   "dB": "-1",
+   "dL": 0
+  },
+  "LQD": {
+   "fields": [
+    "L",
+    "Q",
+    "D"
+   ],
+   "gauge_invariant": true,
+   "dB": "0",
+   "dL": 1
+  },
+  "LLE": {
+   "fields": [
+    "L",
+    "L",
+    "E"
+   ],
+   "gauge_invariant": true,
+   "dB": "0",
+   "dL": 1
+  },
+  "LHu": {
+   "fields": [
+    "L",
+    "Hu"
+   ],
+   "gauge_invariant": true,
+   "dB": "0",
+   "dL": 1
+  },
+  "QQQL": {
+   "fields": [
+    "Q",
+    "Q",
+    "Q",
+    "L"
+   ],
+   "gauge_invariant": true,
+   "dB": "1",
+   "dL": 1
+  },
+  "UUDE": {
+   "fields": [
+    "U",
+    "U",
+    "D",
+    "E"
+   ],
+   "gauge_invariant": true,
+   "dB": "-1",
+   "dL": -1
+  },
+  "QQQHd": {
+   "fields": [
+    "Q",
+    "Q",
+    "Q",
+    "Hd"
+   ],
+   "gauge_invariant": true,
+   "dB": "1",
+   "dL": 0
+  },
+  "QUHu": {
+   "fields": [
+    "Q",
+    "U",
+    "Hu"
+   ],
+   "gauge_invariant": true,
+   "dB": "0",
+   "dL": 0
+  },
+  "QDHd": {
+   "fields": [
+    "Q",
+    "D",
+    "Hd"
+   ],
+   "gauge_invariant": true,
+   "dB": "0",
+   "dL": 0
+  },
+  "LEHd": {
+   "fields": [
+    "L",
+    "E",
+    "Hd"
+   ],
+   "gauge_invariant": true,
+   "dB": "0",
+   "dL": 0
+  }
+ },
+ "f11_yukawa_loci": {
+  "Q u H_u": "s3 = s5 = s9 = 0",
+  "Q d H_d  (and Q d L, same curves)": "s3 = s9 = 0 = s1 s6 - s2 s5",
+  "u d e (conjugate form of the third row)": "s1 = s5 = s9 = 0",
+  "Q Q d (conjugate)": "s3 = s9 = s6 = 0",
+  "L L e  (and H_d L e)": "s1 = s5 = s3 = 0",
+  "d d u  (UDD, R-parity violating)": "s5 = s6 = s9 = 0"
+ },
+ "lifetimes": [
+  {
+   "channel": "p -> e+ pi0",
+   "W0": 0.11242997820866105,
+   "W0_rel_uncertainty": 0.2223606230146376,
+   "prefactor": 0.00011314341948400165,
+   "C6_max_GeV_minus2": 8.764166693621846e-32,
+   "lam_prod_max_2TeV": 3.5056666774487386e-25,
+   "equal_coupling_max": 5.920867062727163e-13,
+   "lam_prod_range_W0_1sigma": [
+    2.867947978234864e-25,
+    4.508087914785115e-25
+   ],
+   "tau_unit_rpv_2TeV_years": 2.9495277248098743e-15,
+   "tau_heavy_exchange_years": 7.373819312024687e+36
+  },
+  {
+   "channel": "p -> K+ nubar",
+   "W0": 0.0443,
+   "W0_rel_uncertainty": 0.11576416618472311,
+   "prefactor": 9.578678176418227e-06,
+   "C6_max_GeV_minus2": 6.075081425332135e-31,
+   "lam_prod_max_2TeV": 2.430032570132854e-24,
+   "equal_coupling_max": 1.558856173651968e-12,
+   "lam_prod_range_W0_1sigma": [
+    2.1779087765850906e-24,
+    2.7481724639543448e-24
+   ],
+   "tau_unit_rpv_2TeV_years": 3.483984392224826e-14,
+   "tau_heavy_exchange_years": 8.709960980562067e+37
+  }
+ ],
+ "key_point": "L and H_d share the (1,2)_{-1/2} curve, so LQD and LLE arise at the same codim-3 points as the down-type and lepton Yukawas; UDD sits at s5=s6=s9=0 (arXiv:1503.02068). The Z6 quotient acts trivially on every gauge-invariant operator, so it imposes no selection rule; F11 has a rank-one torsion-free Mordell-Weil group and holomorphic sections, so there is no extra U(1) or discrete gauge symmetry to forbid them."
+}

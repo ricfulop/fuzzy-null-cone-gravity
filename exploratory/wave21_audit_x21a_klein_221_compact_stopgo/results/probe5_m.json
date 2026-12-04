@@ -1,0 +1,285 @@
+{
+ "M1": {
+  "5_13_is_the_quadratic_form": true,
+  "5_13_node_checks": {
+   "L0": {
+    "D_on_line_equals_a6_a7_sq": true,
+    "a1_c_local_coordinates": true,
+    "a6_nonzero_at_points": true,
+    "a7_nonzero_at_points": true,
+    "middle_coefficient_zero_on_line": true
+   },
+   "L1": {
+    "D_on_line_equals_a6_a7_sq": true,
+    "a1_c_local_coordinates": true,
+    "a6_nonzero_at_points": true,
+    "a7_nonzero_at_points": true,
+    "middle_coefficient_zero_on_line": true
+   }
+  },
+  "V(a1,a5,a6)_empty": true,
+  "V(a1,a6,a8)_empty": true,
+  "V(a1,c)_points": {
+   "L0": {
+    "a1_restricted_affine_y": "5*y**3 + 3*y**2 + 2*y + 1",
+    "degree": 3,
+    "no_root_at_v0_zero": true,
+    "squarefree": true
+   },
+   "L1": {
+    "a1_restricted_affine_y": "2*y**3 + y + 4",
+    "degree": 3,
+    "no_root_at_v0_zero": true,
+    "squarefree": true
+   }
+  },
+  "V(a7,a8)_points_are_u_0_and_inf": true,
+  "V(a7,a8)_restricted_a8": "u0*u1",
+  "a1_at_V(a7,a8)_points": [
+   "-3",
+   "1"
+  ],
+  "a5_is_multiple_of_u0u1": true,
+  "a8_is_multiple_of_u0u1": true,
+  "c_is_multiple_of_u0u1": true,
+  "decomposition": {
+   "each_set_kills_all_bk": {
+    "V(a1,a5,a6)": true,
+    "V(a1,a6,a8)": true,
+    "V(a1,c)": true,
+    "V(a7,a8)": true
+   },
+   "identities": {
+    "b5_is_a1_a7": true,
+    "on_a1_a7_zero_b2_is_a3_a8_plus_a2_a5_a8": true,
+    "on_a1_a7_zero_b3_is_a2_a8": true,
+    "on_a1_zero_b3_minus_a3_a7_is_a2_times": true,
+    "on_a1_zero_b4_is_a2_a7": true,
+    "on_a7_zero_b4_is_a1_a8": true
+   },
+   "restrictions_on_a1_zero": {
+    "0": "A6**2*A8**2*CC",
+    "2": "-CC*(A5**2*A8**2 + A5*A6*A7*A8 + A6**2*A7**2 - A6*A8**2)",
+    "3": "-A5*CC*(A5*A7*A8 + A6*A7**2 + A8**2)",
+    "4": "-A7*CC*(A5*A8 + A6*A7)"
+   },
+   "restrictions_on_a7_zero": {
+    "0": "A6**2*A8**2*CC",
+    "2": "A8*(A1*A6 - A5**2*A8*CC + A6*A8*CC)",
+    "3": "A5*A8*(A1 - A8*CC)",
+    "4": "A1*A8"
+   }
+  },
+  "eight_points_distinct": true,
+  "no_other_all_b_zero_points": true,
+  "nonminimal_point_count": 8,
+  "six_ordinary_nodes": true
+ },
+ "M2": {
+  "a5_divisible_by_u0u1_in_whole_family": true,
+  "components": [
+   {
+    "FY_restriction": 1,
+    "class": [
+     1,
+     0
+    ],
+    "component": "u1 = 0 (fixed line L0)"
+   },
+   {
+    "FY_restriction": 1,
+    "class": [
+     1,
+     0
+    ],
+    "component": "u0 = 0 (fixed line L1)"
+   },
+   {
+    "FY_restriction": -1,
+    "class": [
+     0,
+     1
+    ],
+    "component": "q2 root 1"
+   },
+   {
+    "FY_restriction": -1,
+    "class": [
+     0,
+     1
+    ],
+    "component": "q2 root 2"
+   }
+  ],
+  "q2": "v0**2 + v0*v1 + v1**2",
+  "q2_discriminant": "-3",
+  "q2_distinct_roots": true,
+  "restrictions_sorted": [
+   -1,
+   -1,
+   1,
+   1
+  ],
+  "total_restriction": 0,
+  "two_components_pointwise_fixed": true,
+  "type_A_eigenmonomials_char_minus": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "V4_M3": {
+  "FY_matches_table6": true,
+  "FY_restrictions": {
+   "10_1": 1,
+   "10_3": 0,
+   "10_5": -1,
+   "5_1": -1,
+   "5_13": 2,
+   "5_15": 1,
+   "5_3": 0,
+   "5_35": -2
+  },
+  "anomaly_rank": 1,
+  "charges": {
+   "10_1": [
+    1,
+    0
+   ],
+   "10_3": [
+    0,
+    1
+   ],
+   "10_5": [
+    -2,
+    -2
+   ],
+   "5_1": [
+    -2,
+    0
+   ],
+   "5_13": [
+    -1,
+    -1
+   ],
+   "5_15": [
+    1,
+    2
+   ],
+   "5_3": [
+    0,
+    -2
+   ],
+   "5_35": [
+    2,
+    1
+   ]
+  },
+  "index_rows": {
+   "10_1": {
+    "Q": 2,
+    "e^c": 3,
+    "u^c": 1
+   },
+   "10_3": {
+    "Q": 0,
+    "e^c": 0,
+    "u^c": 0
+   },
+   "10_5": {
+    "Q": 1,
+    "e^c": 0,
+    "u^c": 2
+   },
+   "5_1": {
+    "doublet": -1,
+    "triplet": 0
+   },
+   "5_13": {
+    "doublet": 2,
+    "triplet": 0
+   },
+   "5_15": {
+    "doublet": -1,
+    "triplet": -2
+   },
+   "5_3": {
+    "doublet": -1,
+    "triplet": -1
+   },
+   "5_35": {
+    "doublet": -2,
+    "triplet": 0
+   }
+  },
+  "matrix_equals_minus2_9664": true,
+  "mixed_anomaly_matrix": [
+   [
+    -18,
+    -12
+   ],
+   [
+    -12,
+    -8
+   ]
+  ],
+  "null_vector": [
+   2,
+   -3
+  ],
+  "printed_6_1_assigns_5_13_twice": {
+   "10_1": 2,
+   "10_3": 0,
+   "10_5": 1,
+   "5_1": 0,
+   "5_13_first": -2,
+   "5_13_second": 0,
+   "5_3": -1,
+   "5_35": 0
+  },
+  "table10_targets": {
+   "H_d_doublets": 2,
+   "H_u_doublets": 2,
+   "L": 3,
+   "Q": 3,
+   "d^c": 3,
+   "e^c": 3,
+   "u^c": 3
+  },
+  "table6_coefficients_at_N1_1_N2_0": {
+   "10_1": 1,
+   "10_3": 0,
+   "10_5": -1,
+   "5_1": -1,
+   "5_13": 2,
+   "5_15": 1,
+   "5_3": 0,
+   "5_35": -2
+  },
+  "three_families": true,
+  "totals": {
+   "H_d_doublets": 2,
+   "H_u_doublets": 2,
+   "Higgs_triplet_indices": [
+    0,
+    0
+   ],
+   "L": 3,
+   "Q": 3,
+   "d^c": 3,
+   "e^c": 3,
+   "sum_M_all_curves": 0,
+   "u^c": 3
+  },
+  "two_higgs_pairs": true
+ }
+}

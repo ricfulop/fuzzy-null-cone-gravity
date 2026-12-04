@@ -1,0 +1,396 @@
+{
+  "Q_c": {
+    "geometric": {
+      "Q_c_envelope": 3.743928202364384e-80,
+      "Q_c_signed_union": 3.743928202364384e-80,
+      "band": "echo",
+      "channel": "2,1",
+      "event": "GW150914",
+      "nu": [
+        -0.8103949252066783,
+        10.476465565405153
+      ],
+      "nu_max_abs": 10.476465565405153,
+      "scale": "modular",
+      "z_carrier": [
+        2.1896050747933216,
+        13.476465565405153
+      ]
+    },
+    "stress": {
+      "Q_c_envelope": 3.1154128463014727e-40,
+      "Q_c_signed_union": 3.1154128463014727e-40,
+      "band": "echo",
+      "channel": "2,1",
+      "event": "GW150914",
+      "nu": [
+        -8.674531402814087e+39,
+        1.121409163741127e+41
+      ],
+      "nu_max_abs": 1.121409163741127e+41,
+      "scale": "stress",
+      "z_carrier": [
+        -8.674531402814087e+39,
+        1.121409163741127e+41
+      ]
+    }
+  },
+  "T1": {
+    "budgets": [
+      {
+        "B": 6,
+        "bound": 0.7334444183767547,
+        "edge": 6.5,
+        "missed_shift": 0.15868973130707875,
+        "n_P": 1,
+        "norm": 0.1604771169401506
+      },
+      {
+        "B": 8,
+        "bound": 0.4718949226020587,
+        "edge": 8.416666666666666,
+        "missed_shift": 0.15613963247349139,
+        "n_P": 13,
+        "norm": 0.15792548284566643
+      },
+      {
+        "B": 10,
+        "bound": 0.3565210134890082,
+        "edge": 10.1,
+        "missed_shift": 0.15215142581036112,
+        "n_P": 45,
+        "norm": 0.15393064604254217
+      },
+      {
+        "B": 12,
+        "bound": 0.2726807282612463,
+        "edge": 12.035714285714285,
+        "missed_shift": 0.14376956220373094,
+        "n_P": 115,
+        "norm": 0.14552264785279317
+      },
+      {
+        "B": 14,
+        "bound": 0.2092219980022423,
+        "edge": 14.125,
+        "missed_shift": 0.1304164396449452,
+        "n_P": 277,
+        "norm": 0.13210156751001148
+      },
+      {
+        "B": 16,
+        "bound": 0.16446013103737664,
+        "edge": 16.045454545454547,
+        "missed_shift": 0.1155669008247675,
+        "n_P": 485,
+        "norm": 0.11714577447469796
+      },
+      {
+        "B": 18,
+        "bound": 0.1250696954348536,
+        "edge": 18.055555555555557,
+        "missed_shift": 0.09705890430402242,
+        "n_P": 767,
+        "norm": 0.09846729197263329
+      },
+      {
+        "B": 20,
+        "bound": 0.08988855253929688,
+        "edge": 20.01923076923077,
+        "missed_shift": 0.07523828160969703,
+        "n_P": 1136,
+        "norm": 0.07639913978878644
+      },
+      {
+        "B": 22,
+        "bound": 0.057166845396260955,
+        "edge": 22.018181818181816,
+        "missed_shift": 0.05095191091504203,
+        "n_P": 1561,
+        "norm": 0.05178573813833401
+      },
+      {
+        "B": 24,
+        "bound": 0.026487388180964064,
+        "edge": 24.015151515151516,
+        "missed_shift": 0.024829773676156908,
+        "n_P": 2029,
+        "norm": 0.025258858438230246
+      }
+    ],
+    "dimension": 2497
+  },
+  "bright_signed_gain_example": {
+    "B": 6,
+    "B_ext": 80,
+    "N": 32,
+    "carrier_band": [
+      1.0934206400234665,
+      3.0
+    ],
+    "g": 0.1183032413560514,
+    "pole": 2.046710320011828,
+    "residue": 0.0012014278482237791
+  },
+  "candidate_disposition": "Retire the probe-pair-only lossless wall; six uniform gain-screen failures",
+  "fixed_g_B6_extension": [
+    {
+      "B_ext": 26,
+      "edge": 6.3768103818286,
+      "probe_residue": 0.0005171534411095481
+    },
+    {
+      "B_ext": 104,
+      "edge": 2.7397263496277926,
+      "probe_residue": 0.0005212516261712568
+    },
+    {
+      "B_ext": 112,
+      "edge": 2.1409256685907923,
+      "probe_residue": 0.0005198948604427476
+    }
+  ],
+  "inject": false,
+  "interacting_criterion": "NOT_DECIDABLE",
+  "kerr": {
+    "GW150914": {
+      "b": {
+        "2,1": 1.000002536572233,
+        "2,2": 1.0011744437964711,
+        "3,3": 1.0000208672127715
+      },
+      "log10_s": 80.55624849430171
+    },
+    "GW190519_153544": {
+      "b": {
+        "2,1": 1.0000063275451883,
+        "2,2": 1.0053142049416701,
+        "3,3": 1.0001618973294508
+      },
+      "log10_s": 80.93600642037057
+    }
+  },
+  "lift_G_0p08": [
+    {
+      "B": 6,
+      "B_ext": 26,
+      "edge": 6.376810381828601,
+      "edge_minus_carrier_max": -7.961632039615078,
+      "eigenvalues_in_carrier_envelope_count_with_multiplicity": 460,
+      "eigenvalues_in_open_gain_envelope_count_with_multiplicity": 0,
+      "g": 0.08,
+      "lowest_coupled_block_eigenvalue": 6.376810381828601,
+      "n_pair_Q": 3276,
+      "n_triple_Q": 15947,
+      "probe_residue_at_coupled_block_edge": 0.0005171534411095421
+    },
+    {
+      "B": 14,
+      "B_ext": 26,
+      "edge": 14.016666666666666,
+      "edge_minus_carrier_max": -0.32177575477701303,
+      "eigenvalues_in_carrier_envelope_count_with_multiplicity": 54,
+      "eigenvalues_in_open_gain_envelope_count_with_multiplicity": 0,
+      "g": 0.08,
+      "lowest_coupled_block_eigenvalue": 14.240537445270197,
+      "n_pair_Q": 3000,
+      "n_triple_Q": 15817,
+      "probe_residue_at_coupled_block_edge": 0.0008438652447187634
+    },
+    {
+      "B": 24,
+      "B_ext": 26,
+      "edge": 24.004329004329005,
+      "edge_minus_carrier_max": 9.665886582885326,
+      "eigenvalues_in_carrier_envelope_count_with_multiplicity": 0,
+      "eigenvalues_in_open_gain_envelope_count_with_multiplicity": 0,
+      "g": 0.08,
+      "lowest_coupled_block_eigenvalue": null,
+      "n_pair_Q": 865,
+      "n_triple_Q": 6334,
+      "probe_residue_at_coupled_block_edge": null
+    },
+    {
+      "B": 6,
+      "B_ext": 40,
+      "edge": 6.083434327007112,
+      "edge_minus_carrier_max": -8.255008094436567,
+      "eigenvalues_in_carrier_envelope_count_with_multiplicity": 460,
+      "eigenvalues_in_open_gain_envelope_count_with_multiplicity": 0,
+      "g": 0.08,
+      "lowest_coupled_block_eigenvalue": 6.083434327007112,
+      "n_pair_Q": 14778,
+      "n_triple_Q": 177059,
+      "probe_residue_at_coupled_block_edge": 0.0005241804855549384
+    },
+    {
+      "B": 14,
+      "B_ext": 40,
+      "edge": 14.016666666666666,
+      "edge_minus_carrier_max": -0.32177575477701303,
+      "eigenvalues_in_carrier_envelope_count_with_multiplicity": 54,
+      "eigenvalues_in_open_gain_envelope_count_with_multiplicity": 0,
+      "g": 0.08,
+      "lowest_coupled_block_eigenvalue": 14.041285387496954,
+      "n_pair_Q": 14502,
+      "n_triple_Q": 176929,
+      "probe_residue_at_coupled_block_edge": 0.0008498281361873417
+    },
+    {
+      "B": 24,
+      "B_ext": 40,
+      "edge": 24.004329004329005,
+      "edge_minus_carrier_max": 9.665886582885326,
+      "eigenvalues_in_carrier_envelope_count_with_multiplicity": 0,
+      "eigenvalues_in_open_gain_envelope_count_with_multiplicity": 0,
+      "g": 0.08,
+      "lowest_coupled_block_eigenvalue": 24.07167212664576,
+      "n_pair_Q": 12367,
+      "n_triple_Q": 167446,
+      "probe_residue_at_coupled_block_edge": 0.0008565785278165323
+    },
+    {
+      "B": 6,
+      "B_ext": 60,
+      "edge": 5.378382346304,
+      "edge_minus_carrier_max": -8.96006007513968,
+      "eigenvalues_in_carrier_envelope_count_with_multiplicity": 461,
+      "eigenvalues_in_open_gain_envelope_count_with_multiplicity": 0,
+      "g": 0.08,
+      "lowest_coupled_block_eigenvalue": 5.378382346304,
+      "n_pair_Q": 56508,
+      "n_triple_Q": 1266912,
+      "probe_residue_at_coupled_block_edge": 0.0005267081951116449
+    },
+    {
+      "B": 14,
+      "B_ext": 60,
+      "edge": 13.464305608544162,
+      "edge_minus_carrier_max": -0.8741368128995166,
+      "eigenvalues_in_carrier_envelope_count_with_multiplicity": 55,
+      "eigenvalues_in_open_gain_envelope_count_with_multiplicity": 0,
+      "g": 0.08,
+      "lowest_coupled_block_eigenvalue": 13.464305608544162,
+      "n_pair_Q": 56232,
+      "n_triple_Q": 1266782,
+      "probe_residue_at_coupled_block_edge": 0.000854992021765005
+    },
+    {
+      "B": 24,
+      "B_ext": 60,
+      "edge": 23.663248565791356,
+      "edge_minus_carrier_max": 9.324806144347678,
+      "eigenvalues_in_carrier_envelope_count_with_multiplicity": 0,
+      "eigenvalues_in_open_gain_envelope_count_with_multiplicity": 0,
+      "g": 0.08,
+      "lowest_coupled_block_eigenvalue": 23.663248565791356,
+      "n_pair_Q": 54097,
+      "n_triple_Q": 1257299,
+      "probe_residue_at_coupled_block_edge": 0.0008545220705266433
+    },
+    {
+      "B": 6,
+      "B_ext": 80,
+      "edge": 4.359615921954004,
+      "edge_minus_carrier_max": -9.978826499489674,
+      "eigenvalues_in_carrier_envelope_count_with_multiplicity": 463,
+      "eigenvalues_in_open_gain_envelope_count_with_multiplicity": 0,
+      "g": 0.08,
+      "lowest_coupled_block_eigenvalue": 4.359615921954004,
+      "n_pair_Q": 142175,
+      "n_triple_Q": 4656478,
+      "probe_residue_at_coupled_block_edge": 0.0005253022321226067
+    },
+    {
+      "B": 14,
+      "B_ext": 80,
+      "edge": 12.565535658270496,
+      "edge_minus_carrier_max": -1.7729067631731823,
+      "eigenvalues_in_carrier_envelope_count_with_multiplicity": 57,
+      "eigenvalues_in_open_gain_envelope_count_with_multiplicity": 0,
+      "g": 0.08,
+      "lowest_coupled_block_eigenvalue": 12.565535658270496,
+      "n_pair_Q": 141899,
+      "n_triple_Q": 4656348,
+      "probe_residue_at_coupled_block_edge": 0.000854904176861425
+    },
+    {
+      "B": 24,
+      "B_ext": 80,
+      "edge": 22.92079432767488,
+      "edge_minus_carrier_max": 8.582351906231201,
+      "eigenvalues_in_carrier_envelope_count_with_multiplicity": 0,
+      "eigenvalues_in_open_gain_envelope_count_with_multiplicity": 0,
+      "g": 0.08,
+      "lowest_coupled_block_eigenvalue": 22.92079432767488,
+      "n_pair_Q": 139764,
+      "n_triple_Q": 4646865,
+      "probe_residue_at_coupled_block_edge": 0.0008567724076448964
+    }
+  ],
+  "probe_pair_criterion": "GO_DEGENERATE for the signed window under the stated maps and budget separation",
+  "recommendation": "HOLD the full derived-echo line on a matched and renormalized rotating-frame Lehmann response",
+  "retained_example": {
+    "beta_in_cost_units": 6.283185307179586,
+    "costs": [
+      0.0,
+      3.0,
+      3.6666666666666665
+    ],
+    "line_frequency": 0.6666666666666666,
+    "positive_line_weight_divided_by_pi": 6.413653839233235e-09
+  },
+  "scope_boundary": "The candidate gap proof uses a diagonal excluded block. In the bosonic lift its lower edge and probe residue depend on g and B_ext.",
+  "scope_verdict": "SCOPE-CHANGED",
+  "uv": {
+    "columns": [
+      "B_ext",
+      "sum_W",
+      "abs_Re_sigma",
+      "lorentz_linear_slope"
+    ],
+    "log_log_slopes": [
+      3.1894949341254146,
+      2.1853305361337805,
+      1.2455201937685407
+    ],
+    "rows": [
+      [
+        26,
+        2.9456297782547773,
+        0.1787264479182188,
+        0.012305477836412398
+      ],
+      [
+        40,
+        13.457485159866424,
+        0.5219695766872042,
+        0.023712877126635723
+      ],
+      [
+        60,
+        51.48566241644417,
+        1.3187353911131843,
+        0.04065819145708978
+      ],
+      [
+        80,
+        129.19262411781114,
+        2.4696221892375396,
+        0.057830194031829825
+      ],
+      [
+        120,
+        442.15460711290143,
+        5.66804725059609,
+        0.09098105058945274
+      ],
+      [
+        160,
+        957.7057014290854,
+        9.422588707273963,
+        0.1185196804488351
+      ]
+    ]
+  }
+}

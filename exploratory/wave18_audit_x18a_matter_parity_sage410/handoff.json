@@ -1,0 +1,299 @@
+{
+ "audit": "X18A",
+ "audited_commit": "47eea863d50ee55289a53c71a212776c29d65aab",
+ "claims": {
+  "C1": {
+   "reason": "five graph-free toric integral surfaces in every member give fractional x.S; no transport needed; 18B-method fibral-section V(e1,u1,y) on a smooth one-coefficient tuning gives 21009/128608 (4019-primary)",
+   "severity": "CRITICAL",
+   "verdict": "CONFIRMED, STRENGTHENED"
+  },
+  "C2": {
+   "reason": "graph value 43346197/17331814 reproduced; three graph-free toric surfaces also obstruct (D2,D3); Sage 356 and 420 obstructed graph-free too",
+   "severity": "CRITICAL",
+   "verdict": "CONFIRMED, STRENGTHENED"
+  },
+  "M1": {
+   "reason": "kernel = base pullbacks + 2 directions, ruling of V(e1,f0,t) has zero area on it; expected Coulomb-branch potential of a chiral flux, F-theory-limit primitivity holds",
+   "severity": "MINOR",
+   "verdict": "CONFIRMED, SEVERITY DOWNGRADED"
+  },
+  "M2": {
+   "reason": "forced singular strata V(t,u1,u2,y), V(t,u2,u8,y) for (D6,D4) and V(t,u1,u3,y), V(t,u3,u8,y) for (D6,D5); none for (D4,D6), (D5,D6), (D2,D3), (D3,D2)",
+   "severity": "MAJOR",
+   "verdict": "CONFIRMED"
+  },
+  "O1": {
+   "reason": "spectrum gated on quantization; unchanged",
+   "severity": "OPEN",
+   "verdict": "OPEN"
+  },
+  "O2": {
+   "reason": "no lift in the span of all known witnesses has integral D^2 with N_D3 >= 0; needs new algebraic classes",
+   "severity": "OPEN",
+   "verdict": "OPEN, DOWNGRADED"
+  },
+  "V1": {
+   "reason": "Kbar^3 = 30, tau_* = 21 at J_*, d_i section counts (13,11,5,18,18,14,18,18,14) reproduced; Mori-ray count not re-derived",
+   "severity": "VERIFIED_PASS",
+   "verdict": "CONFIRMED"
+  },
+  "V2": {
+   "reason": "tau_eq = 3/2 (D4,D6) and 5 (D2,D3) reproduced; the tau_Kbar window is the wrong proxy, the hypercharge coupling uses b = 2Kbar - W2/2 - 2W3/3",
+   "severity": "VERIFIED_PASS",
+   "verdict": "CONFIRMED, READING CHANGED"
+  },
+  "V3": {
+   "reason": "82/82 charts smooth at p = 32003 on both (D4,D6) graph members, own polynomial; chi = 840 by localization and closed formula (42/42 assignments); Batyrev (11,0,121,572)",
+   "severity": "VERIFIED_PASS",
+   "verdict": "CONFIRMED"
+  },
+  "V4": {
+   "reason": "symmetric space dim 5, index rank 5, unique flux, all anomalies vanish identically, 1p residual = literal class on the symmetric space",
+   "severity": "VERIFIED_PASS",
+   "verdict": "CONFIRMED"
+  },
+  "V5": {
+   "reason": "Z2 residues (1,0,1,0,1,0,1,0,1) reproduced from 3[x] + 2F1 + F2",
+   "severity": "VERIFIED_PASS",
+   "verdict": "CONFIRMED"
+  },
+  "V6": {
+   "reason": "C4 entry overstated: stack equalization is possible but tree-level unification is excluded for every Y31 realization (ratio >= 11/5; >= 29/5 on the slice)",
+   "severity": "MINOR",
+   "verdict": "SCOPE-CHANGED"
+  },
+  "m1": {
+   "reason": "n = 578736 mod 1157472 reproduced; T12 alone forces 289368 | n, beyond the D3 window n <= 7",
+   "severity": "MINOR",
+   "verdict": "CONFIRMED, STRENGTHENED"
+  }
+ },
+ "crosscheck_18B_method": {
+  "monomials_switched_off": 1,
+  "n_toric_3faces_fractional_410_4_6": [
+   190,
+   192
+  ],
+  "odd_primary_parts_detected_by_fibral_sections_410_4_6": [
+   4019,
+   12057
+  ],
+  "source": "Track 18B commit 159077e (fibral-section surfaces; under audit X18B)",
+  "tuned_member_smooth_p32003": [
+   82,
+   82,
+   true
+  ],
+  "witness": "V(e1,u1,y)",
+  "x": "21009/128608"
+ },
+ "fallback_356_1_0": {
+  "any_family_number_on_toric": false,
+  "chi": 834,
+  "formal_N_D3": "4413827/140996",
+  "n_toric_nonintegral": 14
+ },
+ "fallback_410_2_3": {
+  "G_squared": "114068652/8665907",
+  "chi": 768,
+  "formal_N_D3": "220274698/8665907",
+  "n_toric_nonintegral": 3,
+  "x_C1": "43346197/17331814",
+  "x_V0": "-17390110/8665907"
+ },
+ "fallback_420_0_4": {
+  "chi": 816,
+  "forced_singular_strata": [
+   [
+    "t",
+    "u2",
+    "u8",
+    "y"
+   ]
+  ],
+  "n_toric_nonintegral": 3
+ },
+ "lead_410_4_6": {
+  "G_T12": "20483/96456",
+  "G_squared": "654253/64304",
+  "abs_disc_L": 37928042496,
+  "c2_T12": "-2",
+  "c2_squared": 760,
+  "chi": 840,
+  "family_max_n_budget": 7,
+  "family_smallest_n_L_graph": 578736,
+  "family_smallest_n_L_toric": 289368,
+  "flux_unique": true,
+  "formal_N_D3": "3847027/128608",
+  "index_rank": 5,
+  "interior_primitivity_excluded": true,
+  "min_remainder_square_toric_relaxation": "130605239/1014138384",
+  "n_toric_nonintegral": 5,
+  "n_toric_witnesses": 5,
+  "order_x_mod_L": 385824,
+  "rank_L": 29,
+  "smith_L_nontrivial": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   4,
+   4,
+   2314944
+  ],
+  "symmetric_flux_dim": 5,
+  "x_C1": "1121759/385824",
+  "x_C5": "9895/128608",
+  "x_T12": "-75973/96456",
+  "x_V5": "-2756/4019",
+  "x_squared_vertical": "12486189/64304",
+  "z2_parity_residues": [
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1
+  ]
+ },
+ "lift": {
+  "410_2_3": {
+   "toric": {
+    "explicit_integral_lift_exists": false,
+    "explicit_lifts_nonnegative_N_D3": null,
+    "span_points_in_ellipsoid": 957,
+    "span_survivors": 0
+   },
+   "toric+C_u1": {
+    "explicit_integral_lift_exists": false,
+    "explicit_lifts_nonnegative_N_D3": null,
+    "span_points_in_ellipsoid": 17508,
+    "span_survivors": 0
+   }
+  },
+  "410_4_6": {
+   "toric": {
+    "explicit_integral_lift_exists": false,
+    "explicit_lifts_nonnegative_N_D3": null,
+    "span_points_in_ellipsoid": 322699,
+    "span_survivors": 0
+   },
+   "toric+C_u1": {
+    "explicit_integral_lift_exists": true,
+    "explicit_lifts_nonnegative_N_D3": 0,
+    "span_points_in_ellipsoid": 5253567,
+    "span_survivors": 0
+   },
+   "toric+C_u5": {
+    "explicit_integral_lift_exists": true,
+    "explicit_lifts_nonnegative_N_D3": 0,
+    "span_points_in_ellipsoid": 5258470,
+    "span_survivors": 0
+   },
+   "toric+V(e1,u1,y)": {
+    "explicit_integral_lift_exists": true,
+    "explicit_lifts_nonnegative_N_D3": 0,
+    "span_points_in_ellipsoid": 3372928,
+    "span_survivors": 0
+   }
+  }
+ },
+ "orientation_singular_strata": {
+  "410_2_3": [],
+  "410_3_2": [],
+  "410_4_6": [],
+  "410_5_6": [],
+  "410_6_4": [
+   [
+    "t",
+    "u1",
+    "u2",
+    "y"
+   ],
+   [
+    "t",
+    "u2",
+    "u8",
+    "y"
+   ]
+  ],
+  "410_6_5": [
+   [
+    "t",
+    "u1",
+    "u3",
+    "y"
+   ],
+   [
+    "t",
+    "u3",
+    "u8",
+    "y"
+   ]
+  ]
+ },
+ "recommendation_wave19": "a different Z2-parity fibration",
+ "severity_tally": {
+  "CRITICAL": 2,
+  "MAJOR": 1,
+  "MINOR": 3,
+  "OPEN": 2,
+  "VERIFIED_PASS": 5
+ },
+ "smoothness_p32003": {
+  "410_2_3_graph1": [
+   94,
+   94,
+   true
+  ],
+  "410_4_6_graph1": [
+   82,
+   82,
+   true
+  ],
+  "410_4_6_graph5": [
+   82,
+   82,
+   true
+  ]
+ },
+ "topology": {
+  "assignments_tested": 42,
+  "batyrev_applicable_410_4_6": true,
+  "closed_formula_agrees_all": true,
+  "hodge_410_4_6": [
+   11,
+   0,
+   121,
+   572
+  ]
+ },
+ "verdict": "C1 and C2 CONFIRMED and strengthened (graph-free); flux construction correct for this base; remainder lift O2 not reachable from known cycles; tree unification excluded for Y31",
+ "volumes": {
+  "QSM_check_ratio": "1",
+  "ratio_alpha1_alpha2_J_eq": "43",
+  "ratio_lower_bound_general": "11/5",
+  "ratio_lower_bound_slice": "29/5",
+  "tau_Kbar_eq": "111/4",
+  "tau_W2_eq": "3/2",
+  "tau_W3_eq": "3/2"
+ },
+ "x18a_rerun": {
+  "json_mutations_caught": 3,
+  "lean_mutations_rejected": 3,
+  "lean_theorems": 7,
+  "mirror_identical": true,
+  "pytest_passed": 13,
+  "quarantine_clean": true,
+  "reproduce_check_passed": 13
+ }
+}

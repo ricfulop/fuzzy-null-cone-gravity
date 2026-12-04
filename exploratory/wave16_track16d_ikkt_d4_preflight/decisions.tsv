@@ -1,0 +1,26 @@
+id	topic	decision	rationale
+D01	git base	Branch from main 35f67a9beda43ede9f3e26620517ffbb4a975e1b; merge-base --is-ancestor c3c4dca HEAD fails (exit 1)	Quarantine rule of the Wave 16 addendum; no code read, copied or run from c3c4dca or its descendants
+D02	model	Martina arXiv:2507.17813 Sec. 6.1 type-I D = 4 model, weight Pf M exp(-S4 - Omega^2 R^2), own fermion matrix M = -(C Gamma^I) x X_I + 2 Omega C x 1	Brief names the massive sign-free D = 4 type-I model; Majorana form of Eq. (B.4), own Gamma matrices (D.12-D.16)
+D03	coupling	Omega = 1 (Omega^2 = 1) fixed for P2, P3 and P4 before any bootstrap was run	Avoid tuning the coupling to the method; other Omega^2 values are a sensitivity scan only
+D04	P1 sampling	1200 configs per group, Gaussian entries with log-uniform scale in [0.05, 20], every 5th config near-commuting, seed 16004	Covers the mass-dominated, commutator-dominated and flat-valley regimes
+D05	P1 control	Imaginary-mass control Omega -> i Omega at SU(2) and SU(3), 200 configs each	Shows the phase test can detect sign changes
+D06	P1 log det	eigvalsh-based log|det| instead of numpy slogdet	numpy det raised spurious floating-point warnings under -W error
+D07	P2 quadrature	Valley-adapted nested Gauss-Laguerre rule on the ordered chamber; resolutions (64,64) and (128,128), plus an independent 128-point tensor rule	Tensor rule fails at small Omega; nested rule gives 7.7e-15 agreement at Omega = 1
+D08	P3 functionals	Two positive functionals: rho (physical) and nu = rho/Pf (fermion insertion), linked by the cofactor identity sum p_b n_(a+b) = m_a	For SU(2) every invariant contraction of the fermion propagator is <g^a/Pf>
+D09	P3 level, strict	n_extra = 0: every moment of either functional has x-degree <= 8	Literal reading of L_max <= 8; reported (width 2.72 percent, HOLD under this reading)
+D10	P3 level, headline	n_extra = 1: insertion numerators of x-degree <= 10, net scaling dimension <= 4 (Pf has x-degree 6); not pre-registered	Declared convention for the headline; the strict reading is reported beside it and the verdict table names both
+D11	P3 certification	Rounding-and-projection of an interior dual: exact elimination, power-of-two preconditioning, facial keep sets, dyadic rounding, exact projection, Bareiss leading minors	Only exact rational bounds count as certified; numerical SDP values are labelled numerical
+D12	certification margin	eps ladder 1e-9, 1e-8, 1e-7, 1e-6; the first certificate passing the exact checks is kept, all attempts recorded	Any passing certificate is a rigorous bound; a larger eps only loosens it (used once, Omega^2 = 4 upper)
+D13	CPU budget	CPU time = process time with OMP/OPENBLAS/MKL = 2, TORCH = 4	Brief: the 1 CPU-hour P3 budget is measured with the thread caps in force
+D14	P4 MC	Batched HMC, 256 chains x 2000 trajectories (200 thermalisation), eps 0.15, leapfrog steps uniform in [5, 10], seed 16003	Positive weight (P1) so no reweighting; randomised trajectory length avoids resonances
+D15	MC diagnostics	Sokal tau_int with window c = 6 on chain-averaged autocovariance; ESS = n/(2 tau); split R-hat; chain-batch error cross-check	Standard, conservative diagnostics
+D16	MC validation	SU(2) HMC compared to the P2 quadrature before trusting SU(3)	X1 observable 0.67 sigma, symmetrised observable 0.11 sigma from exact
+D17	P4 bracket	General-N invariant relaxation (r, s, u, tau = tr K, sigma); only certified rows count	Numerical SDP rows were AlmostSolved and some excluded the truth in exploratory runs
+D18	P4 scales	Exact dyadic rescaling of invariants (8, 4, 1) at SU(3)	Conditioning only; all coefficients stay exact
+D19	GPU spec	No GPU job spec written; forecast only	Brief allows a spec only if P1-P4 all pass; P4 is HOLD
+D20	scaling model	Per-gradient cost extrapolated with the measured SU(3)-SU(4) exponent (2.67) and the dense exponent 3; leapfrog steps scale as (F/15)^(1/4); tau_int = 1	Stated assumptions; only SU(2)-SU(4) are measured
+D21	survey	Polarized-IKKT targets taken from KMPVZ-II arXiv:2411.18678v2 with printed page numbers; N = 2 reproduction run locally	Brief asks for exact N = 2-4 targets with page-level citations, reproduction optional
+D22	literature access	Paper text read through the alphaXiv text tool; no file downloaded, so no download manifest	Nothing entered the folder from the network
+D23	Lean scope	Pure Init Lean 4.36.0 over Nat/Int/Rat: P2 agreement, P3 containment and width, strict-reading failure, P4 gap, SU(2) Pfaffian floor, integer witnesses	Formalises the rational/integer content only; PSD checks stay in Python (exact)
+D24	Lean generation	lean/D4Preflight.lean generated from results JSON by gen_lean.py; tests check it is byte-identical to a regeneration	Constants cannot drift from the computed values
+D25	figures	Arial only, 300-dpi PNG plus PDF, no mathtext, plain-text log tick labels	Wave deliverable contract

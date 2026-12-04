@@ -1,0 +1,298 @@
+=== clean pytest (rc=0, 7.9s)
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+rootdir: <scratch>/clone_1796344751/exploratory/wave21_track21a_klein_221_compact_stopgo
+plugins: anyio-4.12.1, timeout-2.4.0, dash-3.2.0, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 8 items
+
+test_reproduce.py::test_handoff_recomputes_all_fields PASSED             [ 12%]
+test_reproduce.py::test_every_serialized_leaf_mutation_is_caught PASSED  [ 25%]
+test_reproduce.py::test_hypercharge_input_mutation_changes_expected_spectrum PASSED [ 37%]
+test_reproduce.py::test_kernel_and_effectivity PASSED                    [ 50%]
+test_reproduce.py::test_discriminants_and_tate PASSED                    [ 62%]
+test_reproduce.py::test_point_loci PASSED                                [ 75%]
+test_reproduce.py::test_curve_and_parity_obstructions PASSED             [ 87%]
+test_reproduce.py::test_report_and_decision_hygiene PASSED               [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_reproduce.py::test_handoff_recomputes_all_fields
+PASSED test_reproduce.py::test_every_serialized_leaf_mutation_is_caught
+PASSED test_reproduce.py::test_hypercharge_input_mutation_changes_expected_spectrum
+PASSED test_reproduce.py::test_kernel_and_effectivity
+PASSED test_reproduce.py::test_discriminants_and_tate
+PASSED test_reproduce.py::test_point_loci
+PASSED test_reproduce.py::test_curve_and_parity_obstructions
+PASSED test_reproduce.py::test_report_and_decision_hygiene
+============================== 8 passed in 6.66s ===============================
+
+=== mutation q_in_chi1: ('chi1',) [8, 7] -> [8, 8] (rc=1, 8.0s)
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+rootdir: <scratch>/clone_1796344751/exploratory/wave21_track21a_klein_221_compact_stopgo
+plugins: anyio-4.12.1, timeout-2.4.0, dash-3.2.0, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 8 items
+
+test_reproduce.py::test_handoff_recomputes_all_fields FAILED             [ 12%]
+test_reproduce.py::test_every_serialized_leaf_mutation_is_caught PASSED  [ 25%]
+test_reproduce.py::test_hypercharge_input_mutation_changes_expected_spectrum PASSED [ 37%]
+test_reproduce.py::test_kernel_and_effectivity PASSED                    [ 50%]
+test_reproduce.py::test_discriminants_and_tate PASSED                    [ 62%]
+test_reproduce.py::test_point_loci PASSED                                [ 75%]
+test_reproduce.py::test_curve_and_parity_obstructions PASSED             [ 87%]
+test_reproduce.py::test_report_and_decision_hygiene PASSED               [100%]
+
+=================================== FAILURES ===================================
+______________________ test_handoff_recomputes_all_fields ______________________
+
+calculated = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 7], 'chi2': [4, 4], ...}
+
+    def test_handoff_recomputes_all_fields(calculated):
+>       verify_handoff(stored_handoff(), calculated)
+
+test_reproduce.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+stored = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 8], 'chi2': [4, 4], ...}
+expected = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 7], 'chi2': [4, 4], ...}
+
+    def verify_handoff(stored, expected):
+        # Serialized comparison distinguishes booleans from integers.
+        options = {"sort_keys": True, "allow_nan": False}
+>       assert json.dumps(stored, **options) == json.dumps(expected, **options)
+E       assert '{"Higgs_inde...te": "OPEN"}}' == '{"Higgs_inde...te": "OPEN"}}'
+E         
+E         - {"Higgs_index_pairs_before_lifting": 2, "bundles": {"a1": {"class": [4, 3], "h0_and_eigenspace": [20, 12]}, "a2": {"class": [6, 5], "h0_and_eigenspace": [42, 18]}, "a3": {"class": [8, 7], "h0_and_eigenspace": [72, 40]}, "a4": {"class": [0, 0], "h0_and_eigenspace": [1, 1]}, "a5": {"class": [2, 2], "h0_and_eigenspace": [9, 3]}, "a6": {"class": [4, 4], "h0_and_eigenspace": [25, 15]}, "a7": {"class": [0, 1], "h0_and_eigenspace": [2, 2]}, "a8": {"class": [2, 3], "h0_and_eigenspace": [12, 4]}, "c": {"class": [2, 0], "h0_and_eigenspace": [3, 1]}}, "chi1": [8, 7], "chi2": [4,...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+test_reproduce.py:55: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_reproduce.py::test_every_serialized_leaf_mutation_is_caught
+PASSED test_reproduce.py::test_hypercharge_input_mutation_changes_expected_spectrum
+PASSED test_reproduce.py::test_kernel_and_effectivity
+PASSED test_reproduce.py::test_discriminants_and_tate
+PASSED test_reproduce.py::test_point_loci
+PASSED test_reproduce.py::test_curve_and_parity_obstructions
+PASSED test_reproduce.py::test_report_and_decision_hygiene
+FAILED test_reproduce.py::test_handoff_recomputes_all_fields - assert '{"Higg...
+========================= 1 failed, 7 passed in 6.75s ==========================
+
+=== mutation r_in_chi2: ('chi2',) [4, 4] -> [5, 5] (rc=1, 7.9s)
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+rootdir: <scratch>/clone_1796344751/exploratory/wave21_track21a_klein_221_compact_stopgo
+plugins: anyio-4.12.1, timeout-2.4.0, dash-3.2.0, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 8 items
+
+test_reproduce.py::test_handoff_recomputes_all_fields FAILED             [ 12%]
+test_reproduce.py::test_every_serialized_leaf_mutation_is_caught PASSED  [ 25%]
+test_reproduce.py::test_hypercharge_input_mutation_changes_expected_spectrum PASSED [ 37%]
+test_reproduce.py::test_kernel_and_effectivity PASSED                    [ 50%]
+test_reproduce.py::test_discriminants_and_tate PASSED                    [ 62%]
+test_reproduce.py::test_point_loci PASSED                                [ 75%]
+test_reproduce.py::test_curve_and_parity_obstructions PASSED             [ 87%]
+test_reproduce.py::test_report_and_decision_hygiene PASSED               [100%]
+
+=================================== FAILURES ===================================
+______________________ test_handoff_recomputes_all_fields ______________________
+
+calculated = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 7], 'chi2': [4, 4], ...}
+
+    def test_handoff_recomputes_all_fields(calculated):
+>       verify_handoff(stored_handoff(), calculated)
+
+test_reproduce.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+stored = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 7], 'chi2': [5, 5], ...}
+expected = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 7], 'chi2': [4, 4], ...}
+
+    def verify_handoff(stored, expected):
+        # Serialized comparison distinguishes booleans from integers.
+        options = {"sort_keys": True, "allow_nan": False}
+>       assert json.dumps(stored, **options) == json.dumps(expected, **options)
+E       assert '{"Higgs_inde...te": "OPEN"}}' == '{"Higgs_inde...te": "OPEN"}}'
+E         
+E         - {"Higgs_index_pairs_before_lifting": 2, "bundles": {"a1": {"class": [4, 3], "h0_and_eigenspace": [20, 12]}, "a2": {"class": [6, 5], "h0_and_eigenspace": [42, 18]}, "a3": {"class": [8, 7], "h0_and_eigenspace": [72, 40]}, "a4": {"class": [0, 0], "h0_and_eigenspace": [1, 1]}, "a5": {"class": [2, 2], "h0_and_eigenspace": [9, 3]}, "a6": {"class": [4, 4], "h0_and_eigenspace": [25, 15]}, "a7": {"class": [0, 1], "h0_and_eigenspace": [2, 2]}, "a8": {"class": [2, 3], "h0_and_eigenspace": [12, 4]}, "c": {"class": [2, 0], "h0_and_eigenspace": [3, 1]}}, "chi1": [8, 7], "chi2": [4,...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+test_reproduce.py:55: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_reproduce.py::test_every_serialized_leaf_mutation_is_caught
+PASSED test_reproduce.py::test_hypercharge_input_mutation_changes_expected_spectrum
+PASSED test_reproduce.py::test_kernel_and_effectivity
+PASSED test_reproduce.py::test_discriminants_and_tate
+PASSED test_reproduce.py::test_point_loci
+PASSED test_reproduce.py::test_curve_and_parity_obstructions
+PASSED test_reproduce.py::test_report_and_decision_hygiene
+FAILED test_reproduce.py::test_handoff_recomputes_all_fields - assert '{"Higg...
+========================= 1 failed, 7 passed in 6.75s ==========================
+
+=== mutation u_c_even_odd_multiplicity: ('equivariant_10_5', 'u_c_on_10_5', 'even_odd_multiplicity') [1, 1] -> [0, 2] (rc=1, 8.8s)
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+rootdir: <scratch>/clone_1796344751/exploratory/wave21_track21a_klein_221_compact_stopgo
+plugins: anyio-4.12.1, timeout-2.4.0, dash-3.2.0, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 8 items
+
+test_reproduce.py::test_handoff_recomputes_all_fields FAILED             [ 12%]
+test_reproduce.py::test_every_serialized_leaf_mutation_is_caught PASSED  [ 25%]
+test_reproduce.py::test_hypercharge_input_mutation_changes_expected_spectrum PASSED [ 37%]
+test_reproduce.py::test_kernel_and_effectivity PASSED                    [ 50%]
+test_reproduce.py::test_discriminants_and_tate PASSED                    [ 62%]
+test_reproduce.py::test_point_loci PASSED                                [ 75%]
+test_reproduce.py::test_curve_and_parity_obstructions PASSED             [ 87%]
+test_reproduce.py::test_report_and_decision_hygiene PASSED               [100%]
+
+=================================== FAILURES ===================================
+______________________ test_handoff_recomputes_all_fields ______________________
+
+calculated = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 7], 'chi2': [4, 4], ...}
+
+    def test_handoff_recomputes_all_fields(calculated):
+>       verify_handoff(stored_handoff(), calculated)
+
+test_reproduce.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+stored = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 7], 'chi2': [4, 4], ...}
+expected = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 7], 'chi2': [4, 4], ...}
+
+    def verify_handoff(stored, expected):
+        # Serialized comparison distinguishes booleans from integers.
+        options = {"sort_keys": True, "allow_nan": False}
+>       assert json.dumps(stored, **options) == json.dumps(expected, **options)
+E       assert '{"Higgs_inde...te": "OPEN"}}' == '{"Higgs_inde...te": "OPEN"}}'
+E         
+E         - {"Higgs_index_pairs_before_lifting": 2, "bundles": {"a1": {"class": [4, 3], "h0_and_eigenspace": [20, 12]}, "a2": {"class": [6, 5], "h0_and_eigenspace": [42, 18]}, "a3": {"class": [8, 7], "h0_and_eigenspace": [72, 40]}, "a4": {"class": [0, 0], "h0_and_eigenspace": [1, 1]}, "a5": {"class": [2, 2], "h0_and_eigenspace": [9, 3]}, "a6": {"class": [4, 4], "h0_and_eigenspace": [25, 15]}, "a7": {"class": [0, 1], "h0_and_eigenspace": [2, 2]}, "a8": {"class": [2, 3], "h0_and_eigenspace": [12, 4]}, "c": {"class": [2, 0], "h0_and_eigenspace": [3, 1]}}, "chi1": [8, 7], "chi2": [4,...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+test_reproduce.py:55: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_reproduce.py::test_every_serialized_leaf_mutation_is_caught
+PASSED test_reproduce.py::test_hypercharge_input_mutation_changes_expected_spectrum
+PASSED test_reproduce.py::test_kernel_and_effectivity
+PASSED test_reproduce.py::test_discriminants_and_tate
+PASSED test_reproduce.py::test_point_loci
+PASSED test_reproduce.py::test_curve_and_parity_obstructions
+PASSED test_reproduce.py::test_report_and_decision_hygiene
+FAILED test_reproduce.py::test_handoff_recomputes_all_fields - assert '{"Higg...
+========================= 1 failed, 7 passed in 7.32s ==========================
+
+=== mutation FY_square: ('topology', 'kernel_square') -2 -> -1 (rc=1, 7.9s)
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+rootdir: <scratch>/clone_1796344751/exploratory/wave21_track21a_klein_221_compact_stopgo
+plugins: anyio-4.12.1, timeout-2.4.0, dash-3.2.0, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 8 items
+
+test_reproduce.py::test_handoff_recomputes_all_fields FAILED             [ 12%]
+test_reproduce.py::test_every_serialized_leaf_mutation_is_caught PASSED  [ 25%]
+test_reproduce.py::test_hypercharge_input_mutation_changes_expected_spectrum PASSED [ 37%]
+test_reproduce.py::test_kernel_and_effectivity PASSED                    [ 50%]
+test_reproduce.py::test_discriminants_and_tate PASSED                    [ 62%]
+test_reproduce.py::test_point_loci PASSED                                [ 75%]
+test_reproduce.py::test_curve_and_parity_obstructions PASSED             [ 87%]
+test_reproduce.py::test_report_and_decision_hygiene PASSED               [100%]
+
+=================================== FAILURES ===================================
+______________________ test_handoff_recomputes_all_fields ______________________
+
+calculated = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 7], 'chi2': [4, 4], ...}
+
+    def test_handoff_recomputes_all_fields(calculated):
+>       verify_handoff(stored_handoff(), calculated)
+
+test_reproduce.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+stored = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 7], 'chi2': [4, 4], ...}
+expected = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 7], 'chi2': [4, 4], ...}
+
+    def verify_handoff(stored, expected):
+        # Serialized comparison distinguishes booleans from integers.
+        options = {"sort_keys": True, "allow_nan": False}
+>       assert json.dumps(stored, **options) == json.dumps(expected, **options)
+E       assert '{"Higgs_inde...te": "OPEN"}}' == '{"Higgs_inde...te": "OPEN"}}'
+E         
+E         - {"Higgs_index_pairs_before_lifting": 2, "bundles": {"a1": {"class": [4, 3], "h0_and_eigenspace": [20, 12]}, "a2": {"class": [6, 5], "h0_and_eigenspace": [42, 18]}, "a3": {"class": [8, 7], "h0_and_eigenspace": [72, 40]}, "a4": {"class": [0, 0], "h0_and_eigenspace": [1, 1]}, "a5": {"class": [2, 2], "h0_and_eigenspace": [9, 3]}, "a6": {"class": [4, 4], "h0_and_eigenspace": [25, 15]}, "a7": {"class": [0, 1], "h0_and_eigenspace": [2, 2]}, "a8": {"class": [2, 3], "h0_and_eigenspace": [12, 4]}, "c": {"class": [2, 0], "h0_and_eigenspace": [3, 1]}}, "chi1": [8, 7], "chi2": [4,...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+test_reproduce.py:55: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_reproduce.py::test_every_serialized_leaf_mutation_is_caught
+PASSED test_reproduce.py::test_hypercharge_input_mutation_changes_expected_spectrum
+PASSED test_reproduce.py::test_kernel_and_effectivity
+PASSED test_reproduce.py::test_discriminants_and_tate
+PASSED test_reproduce.py::test_point_loci
+PASSED test_reproduce.py::test_curve_and_parity_obstructions
+PASSED test_reproduce.py::test_report_and_decision_hygiene
+FAILED test_reproduce.py::test_handoff_recomputes_all_fields - assert '{"Higg...
+========================= 1 failed, 7 passed in 6.76s ==========================
+
+=== mutation 10_5_index: ('curve_data', '10_5', 'index') [1, 2, 0] -> [1, 0, 2] (rc=1, 7.8s)
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+rootdir: <scratch>/clone_1796344751/exploratory/wave21_track21a_klein_221_compact_stopgo
+plugins: anyio-4.12.1, timeout-2.4.0, dash-3.2.0, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 8 items
+
+test_reproduce.py::test_handoff_recomputes_all_fields FAILED             [ 12%]
+test_reproduce.py::test_every_serialized_leaf_mutation_is_caught PASSED  [ 25%]
+test_reproduce.py::test_hypercharge_input_mutation_changes_expected_spectrum PASSED [ 37%]
+test_reproduce.py::test_kernel_and_effectivity PASSED                    [ 50%]
+test_reproduce.py::test_discriminants_and_tate PASSED                    [ 62%]
+test_reproduce.py::test_point_loci PASSED                                [ 75%]
+test_reproduce.py::test_curve_and_parity_obstructions PASSED             [ 87%]
+test_reproduce.py::test_report_and_decision_hygiene PASSED               [100%]
+
+=================================== FAILURES ===================================
+______________________ test_handoff_recomputes_all_fields ______________________
+
+calculated = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 7], 'chi2': [4, 4], ...}
+
+    def test_handoff_recomputes_all_fields(calculated):
+>       verify_handoff(stored_handoff(), calculated)
+
+test_reproduce.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+stored = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 7], 'chi2': [4, 4], ...}
+expected = {'Higgs_index_pairs_before_lifting': 2, 'bundles': {'a1': {'class': [4, 3], 'h0_and_eigenspace': [20, 12]}, 'a2': {'cl...igenspace': [72, 40]}, 'a4': {'class': [0, 0], 'h0_and_eigenspace': [1, 1]}, ...}, 'chi1': [8, 7], 'chi2': [4, 4], ...}
+
+    def verify_handoff(stored, expected):
+        # Serialized comparison distinguishes booleans from integers.
+        options = {"sort_keys": True, "allow_nan": False}
+>       assert json.dumps(stored, **options) == json.dumps(expected, **options)
+E       assert '{"Higgs_inde...te": "OPEN"}}' == '{"Higgs_inde...te": "OPEN"}}'
+E         
+E         - {"Higgs_index_pairs_before_lifting": 2, "bundles": {"a1": {"class": [4, 3], "h0_and_eigenspace": [20, 12]}, "a2": {"class": [6, 5], "h0_and_eigenspace": [42, 18]}, "a3": {"class": [8, 7], "h0_and_eigenspace": [72, 40]}, "a4": {"class": [0, 0], "h0_and_eigenspace": [1, 1]}, "a5": {"class": [2, 2], "h0_and_eigenspace": [9, 3]}, "a6": {"class": [4, 4], "h0_and_eigenspace": [25, 15]}, "a7": {"class": [0, 1], "h0_and_eigenspace": [2, 2]}, "a8": {"class": [2, 3], "h0_and_eigenspace": [12, 4]}, "c": {"class": [2, 0], "h0_and_eigenspace": [3, 1]}}, "chi1": [8, 7], "chi2": [4,...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+test_reproduce.py:55: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_reproduce.py::test_every_serialized_leaf_mutation_is_caught
+PASSED test_reproduce.py::test_hypercharge_input_mutation_changes_expected_spectrum
+PASSED test_reproduce.py::test_kernel_and_effectivity
+PASSED test_reproduce.py::test_discriminants_and_tate
+PASSED test_reproduce.py::test_point_loci
+PASSED test_reproduce.py::test_curve_and_parity_obstructions
+PASSED test_reproduce.py::test_report_and_decision_hygiene
+FAILED test_reproduce.py::test_handoff_recomputes_all_fields - assert '{"Higg...
+========================= 1 failed, 7 passed in 6.67s ==========================

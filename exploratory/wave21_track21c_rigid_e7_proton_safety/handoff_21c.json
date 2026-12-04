@@ -1,0 +1,114 @@
+{
+ "flagged_not_run": [
+  "G4 + c2/2 integrality of the frozen flux cosets (F002 assumed)",
+  "point-fibre screen of the E7 fibration (erratum 26)",
+  "D3 tadpole beyond the vertical + remainder count (N_D3 = chi/24 - 49 for B45/C45 = 0, P0 = 13; no orientifold or fibral contribution checked)"
+ ],
+ "headline_numbers": {
+  "B45_S_LB_min_mu": 5.152172197472157,
+  "B45_S_UB_min_mu": 311.9728902013307,
+  "BU_alpha_inv_outside_23_26_msusy_GeV": [
+   5623.413251903491,
+   10000.0,
+   17782.794100389227,
+   31622.776601683792,
+   56234.13251903491,
+   100000.0
+  ],
+  "BU_central_epi_below_SK_msusy_GeV": [
+   31622.776601683792,
+   56234.13251903491,
+   100000.0
+  ],
+  "BU_dim6_epi_band": [
+   2.0371628081634423e+31,
+   3.0321339578453534e+38
+  ],
+  "MKK_over_MGUT_P0": [
+   15.00205058339362,
+   171.55127239850273
+  ],
+  "M_KK_range_P0": [
+   2.3201633210306227e+17,
+   6.059434033583854e+17
+  ],
+  "P0_S_LB_min_QLd": 22.909650130976075,
+  "P0_S_UB_min_QLd": 72.89248938565181,
+  "P0_S_needed_dim4": 35.755978228718135,
+  "TD_dim6_epi_band_P0": [
+   2.546628136418621e+38,
+   4.228875280236162e+44
+  ],
+  "alpha_local": 9e-05,
+  "kill_reach_DUNE_nuk": 3.2132425214143066e+33,
+  "kill_reach_HK_epi": 1.9279455128485842e+34,
+  "kill_reach_HK_nuk": 7.909520052712139e+33,
+  "tau_hi_epi_B45": 4.043564603206316e+44,
+  "tau_hi_epi_P0": 4.228875280236162e+44,
+  "tau_hi_nuk_P0": 1.702603858159268e+46,
+  "tau_lo": 0.0,
+  "vectorlike_delta_b1_minus_b2": {
+   "B45": "38/5",
+   "C45": "38/5",
+   "P0": "38/5"
+  },
+  "vectorlike_pairs": {
+   "B45": 246,
+   "C45": 246,
+   "P0": 180
+  },
+  "xcheck_pass": true,
+  "xcheck_rates_max_rel": 7.604945805103671e-16
+ },
+ "lsp": {
+  "B45": true,
+  "C45": true,
+  "P0": false
+ },
+ "massless_hypercharge": "CERTIFIED (Lean hypercharge_massless)",
+ "next_inputs_that_would_move_tier_B": [
+  "a triplet-mass mechanism with a number and an uncertainty (S005), then R011 dressing",
+  "a cheaper-than-toric E3 analysis (zero modes, rigidity) for mu in B45/C45 and for RPV x S2^2 in P0",
+  "Kahler moduli stabilization selecting rho and alpha_GUT^-1 (would collapse the TD band)",
+  "resolving the BU versus TD scale mismatch (M_KK / M_GUT = 15 to 172)"
+ ],
+ "observable_map": {
+  "prediction_json_frozen": false,
+  "verdict": "NOT-READY"
+ },
+ "tier_A": {
+  "P0_group_order": 6,
+  "conditions": [
+   "G003 integral Lefschetz: the axion and instanton lattice is spanned by the toric divisors of B",
+   "F002 quantization coset of App. B (other H4 cosets out of scope)",
+   "instanton charges are the vertical E3 charges Theta_{i,D}; fibral or other non-ambient sectors could enlarge L",
+   "G4 + c2/2 integrality, the point-fibre screen (erratum 26) and the D3 tadpole beyond the count are flagged, not run",
+   "every passing coset saturates the tadpole: vertical 45 + remainder 4 = chi/24 = 49, so N_D3 = 0"
+  ],
+  "paper_coset_P0": "STOP",
+  "recommendation": "PASS (CONDITIONAL on the listed conditions)",
+  "verdict": "PASS",
+  "witness_N_D3": "0",
+  "witness_cosets": [
+   "B45",
+   "C45"
+  ],
+  "witness_group_order": 4
+ },
+ "tier_B": {
+  "missing_inputs": [
+   "colour-triplet masses (S005) hence dimension 5 (R011)",
+   "P0: dimension-4 least action is not bounded above S = 35.76 over R_P0 (rigorous LB 22.91)",
+   "B45/C45: mu has no computed source (toric E3 action >= 311.97)",
+   "Kahler moduli stabilization (R_P0 is CONDITIONAL; M002 CONTROL-FAIL)"
+  ],
+  "per_coset": {
+   "B45": "UNDECIDED",
+   "C45": "UNDECIDED",
+   "P0": "UNDECIDED"
+  },
+  "recommendation": "HOLD",
+  "verdict": "UNDECIDED"
+ },
+ "track": "21C rigid E7 (2401.00040) exact remnant and proton safety"
+}

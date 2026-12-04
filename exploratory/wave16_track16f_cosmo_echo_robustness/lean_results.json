@@ -1,0 +1,38 @@
+{
+  "theorems": 5,
+  "warnings": 0,
+  "sorry": 0,
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "print_axioms": [
+    "'slide_floor' depends on axioms: [propext, Quot.sound]",
+    "'slide_upper' depends on axioms: [propext, Quot.sound]",
+    "'slide_5percent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'legacy_order' does not depend on any axioms",
+    "'delta_difference' depends on axioms: [propext, Quot.sound]"
+  ],
+  "mutations": [
+    {
+      "before": "k \u2264 203",
+      "after": "k \u2264 204",
+      "exit": 1,
+      "diagnostic": "Mutation0.lean:11:40: error: omega could not prove the goal:"
+    },
+    {
+      "before": "(3 : Nat) * 73 < 11 * 73",
+      "after": "(11 : Nat) * 73 < 3 * 73",
+      "exit": 1,
+      "diagnostic": "Mutation1.lean:13:54: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "before": "= restricted - free := by omega",
+      "after": "= free - restricted := by omega",
+      "exit": 1,
+      "diagnostic": "Mutation2.lean:16:66: error: omega could not prove the goal:"
+    }
+  ]
+}

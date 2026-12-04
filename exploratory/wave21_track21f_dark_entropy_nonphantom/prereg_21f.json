@@ -1,0 +1,79 @@
+{
+  "schema": "wave21.track21f.prereg.1",
+  "frozen_brief_sha256": "52f3178a21396704d35326d66603ceae2ad5eca41efa3583faa64538fdab1783",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "candidates": [
+    {
+      "id": "AH",
+      "identification": "Apparent-horizon area/occupation or horizon energy as a dark component",
+      "sections": [
+        "Paper I sec:unified_action, sec:1loop",
+        "Paper II eq:area, eq:cost, sec:corner_obstructions, sec:wave5_corners"
+      ]
+    },
+    {
+      "id": "CD",
+      "identification": "Cost/budget or Type-II clock sector of a comoving-observer causal diamond as a dark component",
+      "sections": [
+        "Paper II eq:cost, sec:projection, sec:cavity, sec:corner_obstructions, sec:corners_trackc, sec:wave5_corners"
+      ]
+    },
+    {
+      "id": "RV",
+      "identification": "Vacuum stress of Paper I's nonlinear gravity regulator",
+      "sections": [
+        "Paper I sec:unified_action, sec:unified_clock, app:explicit_action, sections/nonlinear_action.tex, sections/quadratic_clock.tex"
+      ]
+    }
+  ],
+  "criterion": {
+    "scope": "At every redshift on the expanding FRW branch where a positive dark density and the effective fluid description exist; the CPL test only addresses 0<a<=1.",
+    "links": [
+      "Derive a normalized homogeneous dark stress (energy density and pressure).",
+      "Derive separate conservation, or a closed exchange and observational mapping with an effective non-phantom sign.",
+      "Derive monotonicity of the relevant entropy or density from stated postulates with a cosmic-time comparison of states.",
+      "Derive that monotonicity implies rho_DE does not increase in cosmic time, and infer the sign for the effective background."
+    ],
+    "decisions": {
+      "DERIVED": "Full native chain from Paper I or II postulates plus FRW and justified standard thermodynamics, no extra sign assumptions.",
+      "CONDITIONAL": "Named, testable additional postulates complete a candidate application, and neither native derivation nor scoped failure certificate succeeds.",
+      "NOT-DERIVABLE": "Supply a compatible opposite-sign or exchange certificate, or show that none of the frozen candidate identifications defines a cosmological component from the stated postulates. The latter is scoped to this candidate list and the pinned manuscripts.",
+      "UNRESOLVED": "Use if no criterion is met or evidence is inconsistent; no test activation."
+    },
+    "link_labels": {
+      "DERIVED": "Follows from the cited manuscript inputs plus standard FRW/thermodynamics in their justified domain.",
+      "POSTULATED": "Follows in a clearly marked auxiliary model with named extra assumptions.",
+      "OPEN": "The manuscript does not supply the link."
+    }
+  },
+  "conditional_protocol": {
+    "active_only_if": [
+      "DERIVED",
+      "CONDITIONAL"
+    ],
+    "source": "17F 7623682 falsifier_dossier_v2.json, v2.1 and v2.2 and published likelihood/grid; X17F ef74368 correlated combination search; C1 is reference, C2-C6 are the decision family.",
+    "statistic": "Q=min chi2(w0>=-1,w0+wa>=-1)-min chi2(unrestricted CPL), w(a)=w0+wa(1-a). Keep 17F bounds, likelihood choices, priors and nuisance profiling. A_L free and profiled with flat range [0.6,1.8].",
+    "future_data": "Replace DESI DR2 BAO only with public DESI DR3 BAO; same 17F SN products, cuts and CMB combinations. No DR3 unblinding here. If release already public, stop and report before computing anything on it.",
+    "sn": [
+      "DES-SN5YR",
+      "Pantheon+",
+      "Union3"
+    ],
+    "cmb": {
+      "C1": "2018 plik-lite TTTEEE, low-l TT and SimAll EE",
+      "C2": "C1 plus PR4 lensing, A_L scales reconstruction and lensed spectra",
+      "C3": "C1 plus joint ACT DR6 and PR4 lensing, same A_L treatment as C2",
+      "C4": "C2 with A_L on lensed spectra only, physical reconstruction",
+      "C5": "CamSpec PR4 TTTEEE plus low-l TT and SimAll EE plus PR4 lensing, standard variant (a)",
+      "C6": "ACT DR6 CMB-only lite plus plik-lite TT l<1000 and TE/EE l<600 plus low-l TT and SimAll EE plus ACT DR6 lensing, variant (a)"
+    },
+    "calibration": "Keep 17F's emulator and nuisance procedure with validated joint simulated min-p families. Sample the Lambda corner, four points on w0+wa=-1, three on w0=-1 and the constrained best fit, with at least 20000 per null and higher tail resolution if needed. Report the supremum over tested points and MC intervals. X17F uses shared blocks and 0/50/90% additional overlap scenarios. Also require a dependence-free bound if actual joint covariance is unvalidated.",
+    "alpha_family": {
+      "numerator": 27,
+      "denominator": 10000
+    },
+    "changed_decision_only": "Replace the 17F marginal any-combination preference rule with X17F correlated min-p and the brief's 0.0027 familywise threshold. For a single program kill over any of three SN samples, apply Bonferroni over the three corrected per-SN families (cap at 1); conservatively bound unvalidated C2–C6 dependence by the union bound. This guards against choosing an SN sample or a dependence scenario after the look.",
+    "kill": "Reject the instantiated non-phantom CPL prediction if the familywise p and its upper 95% Monte Carlo bound meet the frozen threshold, with validated composite-null/external-likelihood, model-to-CPL and nuisance/error coverage. A conditional result tests the added postulates together with the measurement model. Preference failure or lack of power does not confirm the prediction.",
+    "power": "Use a cited pre-release DR3 precision/covariance forecast independent of DR3 values. Simulate at 17F DR2 unrestricted-CPL fits for each SN and under representative boundary nulls, with shared blocks and unchanged CMB/SN inputs. Report familywise rejection frequencies and MC intervals; report the existing DR2 values for context only."
+  }
+}

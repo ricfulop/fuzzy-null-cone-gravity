@@ -1,0 +1,1458 @@
+% ---- pheno.tex lines 756,1010 ----
+\section{Fluxes in 4D F-theory models}
+\label{sec:Fluxes}
+
+In this section, we review vertical and remainder fluxes in 4D F-theory 
+models, and how these fluxes determine the gauge group and matter 
+spectrum. Except in \S\ref{subsec:Vectorlikematter} on vector-like matter, all the content in 
+this section has been discussed in depth in \cite{Li:2022aek}. Here
+we only recap the essential facts for our
+construction of $E_7$ models and set up the notation. Interested readers
+can refer to \cite{Li:2022aek} for more background information.
+
+\subsection{Vertical and remainder fluxes}
+\label{subsec:FluxesIntro}
+
+To describe the flux backgrounds, we first need some basic geometric
+facts about the compactifications. As mentioned in \S\ref{sec:Intro}, we consider F-theory compactified on a \cy fourfold
+$Y$, which is an elliptic fibration on a threefold base
+$B$. Nonabelian gauge groups arise when sufficiently high degrees of
+singularities are developed in the elliptic fibers over divisors on $B$ (denoted by $D_\alpha$), called gauge
+divisors $\Sigma$. When this happens, $Y$ itself is also singular and
+we need to consider its resolution $\hat Y$ such that we can study
+cohomology and intersection theory. Let the total gauge
+group be $G$, where $G$ has no
+$\U(1)$ factors before flux breaking. 
+In the main part of this paper, we always study the simple case where 
+$G=E_7$, but for generality we assume any simple Lie group $G$ in this section.
+The nonabelian group
+ $G$ is supported on a gauge divisor $\Sigma$, and
+the resolution
+results in exceptional divisors $D_{1\leq{i}\leq\mathrm{rank}(G)}$
+in $\hat Y$.  For ADE (or simply-laced) groups, the intersection structure of these divisors matches the Dynkin
+diagram of $G$, where each exceptional divisor corresponds to a
+Dynkin node \cite{Kodaira,Neron}. By the Shioda-Tate-Wazir theorem
+\cite{shioda1972,Wazir}, the divisors $D_I$ on $\hat Y$ are spanned by
+the zero section $D_0$ of the elliptic fibration, pullbacks of base
+divisors $\pi^* D_\alpha$ (which we also call $D_\alpha$ depending on
+context), and the exceptional divisors $D_{i}$.\footnote{If $G$ has
+  $\U(1)$ factors, there are also divisors associated with these
+  factors coming from the Mordell-Weil group of rational sections with
+  nonzero rank.} Although the choice of resolution is not unique, our
+analysis and results are clearly resolution-independent
+\cite{Jefferson:2021bid}.
+
+Now we are ready to understand fluxes. These are
+most easily understood by considering the dual
+M-theory picture of the F-theory models, that is,
+M-theory compactified on the resolved fourfold
+$\hat Y$ (reviewed in \cite{WeigandTASI}). In the M-theory perspective, fluxes are
+characterized by the three-form potential $C_3$ and
+its field strength $G_4=dC_3$. The data of $G_4$
+flux, which can be studied with well-established
+tools, is sufficient for constructing our $E_7$ models.
+
+In general, $G_4$ is a discrete flux that takes values in the fourth
+cohomology $H^4(\hat Y,\mathbb R)$.
+The quantization condition on $G_4$ is slightly subtle and is given by
+\cite{Witten:1996md}
+\begin{equation} \label{quantization}
+    G_4+\frac{1}{2}c_2(\hat Y) \in H^4(\hat Y,\mathbb Z)\,,
+\end{equation}
+where $c_2(\hat Y)$ is the second Chern class of $\hat Y$. In
+general (and particularly for $E_7$ models), $c_2(\hat Y)$ can be odd (i.e., non-even), in which case the discrete
+quantization of $G_4$ contains a half-integer shift.
+When we construct an $E_7$ model explicitly in \S\ref{sec:ExplicitConstruction}, we will make use of
+an odd $c_2(\hat Y)$ and half-integer fluxes. More details will be discussed in
+that section.
+
+Next, to preserve the minimal amount of SUSY in 4D, $G_4$
+must live in the middle cohomology i.e. $G_4\in H^{2,2}(\hat Y,\mathbb
+R)\cap H^4(\hat Y,\mathbb Z/2)$. 
+Supersymmetry also imposes the condition of primitivity \cite{Becker:1996gj,Gukov:1999ya}:
+\begin{equation}
+\label{eq:primitivity}
+    J\wedge G_4=0\,,
+\end{equation}
+where $J$ is the K\"ahler form of $\hat Y$. This is
+automatically satisfied when the geometric gauge group is not broken, but
+%not obviously satisfied
+ when the gauge group is broken by \emph{vertical} flux (to be
+ discussed below),
+%. The interpretation of
+ this condition
+% is that it
+ stabilizes some (but not all)
+K\"ahler moduli; stabilizing these moduli within the K\"ahler cone
+imposes additional flux constraints. 
+
+We also have the D3-tadpole condition \cite{Sethi:1996es} that must be
+satisfied for a consistent vacuum solution:
+\begin{equation} \label{tadpole}
+    \frac{\chi(\hat Y)}{24}-\frac{1}{2}\int_{\hat Y} G_4\wedge G_4=N_{D3}\in \mathbb Z_{\geq 0}\,,
+\end{equation}
+where $\chi(\hat Y)$ is the Euler characteristic of $\hat Y$,
+and $N_{D3}$ is the number of D3-branes, or M2-branes in the
+dual M-theory. To preserve SUSY and stability, we
+forbid the presence of anti-D3-branes i.e. $N_{D3}\geq 0$. The
+integrality of $N_{D3}$ is guaranteed by
+Eq.\ (\ref{quantization}). This condition has an immediate
+consequence on the sizes of fluxes. Since in general
+$h^{2,2}>2\chi/3\gg \chi/24$, if we randomly turn on
+flux in the whole middle cohomology such that the tadpole constraint
+is satisfied, a generic flux
+configuration vanishes or has small magnitude in most of the
+$h^{2,2}$ independent directions. In this sense, the tadpole contributed
+by fluxes along some particular directions can be treated as a rough
+estimate on the amount of fine-tuning on fluxes. We leave a more
+precise and detailed analysis of these considerations to future work.
+
+We now consider
+the orthogonal decomposition of the middle cohomology
+\cite{Braun:2014xka}:
+\begin{equation}
+    H^{4}(\hat Y,\mathbb C)=H^{4}_\mathrm{hor}(\hat Y,\mathbb C)\oplus H^{2,2}_\mathrm{vert}(\hat Y,\mathbb C)\oplus H^{2,2}_\mathrm{rem}(\hat Y,\mathbb C)\,.
+\end{equation}
+The horizontal subspace comes from the complex structure
+variation of the holomorphic 4-form $\Omega$,
+% associated with
+%the CY fourfold. 
+%Flux in these directions has the effect of inducing a superpotential and
+%stabilizing complex structure moduli \cite{Gukov:1999ya}. 
+while 
+the vertical subspace is spanned by products of harmonic
+$(1,1)$-forms (which are Poincar\'e dual to divisors, denoted
+by $[D_I]$)
+\begin{equation}
+    H^{2,2}_\mathrm{vert}(\hat Y,\mathbb C)=\mathrm{span}\left(
+    H^{1,1}(\hat Y,\mathbb C)\wedge H^{1,1}(\hat Y,\mathbb C)\right)\,.
+\label{eq:vertical-c}
+\end{equation}
+%Finally, there may be
+ Components that do not belong to the
+horizontal or vertical subspaces
+%; these 
+are referred to as
+remainder flux.  
+%While there are various types of remainder
+%flux, we will need the following type in
+%the analysis below. 
+In the construction here we use a specific type of remainder flux.
+Consider a
+curve $C_{\mathrm{rem}}\in H_{1,1}(\Sigma,\mathbb Z)$  in
+$\Sigma$, such that its pushforward $\iota_*C_\mathrm{rem}\in H_{1,1}(B,\mathbb Z)$ is trivial, where
+$\iota:\Sigma\rightarrow B$ is the inclusion map.
+While such a
+curve  cannot be realized on toric divisors on toric bases, it has
+been suggested that such curves do exist on ``typical'' bases
+\cite{Braun:2014xka}, so that toric geometry may be insufficiently
+generic for this class of constructions; understanding this question
+of typicality is an important problem for further study.
+In any case, we
+now restrict each $D_i$ 
+(considered as a fibration over $\Sigma$)
+onto $C_\mathrm{rem}$, giving a surface in $\hat{Y}$. Its Poincar\'e
+ dual
+(in $\hat{Y}$)
+ $[D_i|_{C_\mathrm{rem}}]$ is a $(2,2)$-form, but since $C_\mathrm{rem}$ cannot be obtained by intersections of base divisors, we must have
+\begin{equation}
+    \left[D_i|_{C_\mathrm{rem}}\right]\in H^{2,2}_\mathrm{rem}(\hat Y,\mathbb C)\,.
+\end{equation}
+
+Here we explain more about vertical flux (denoted by $G_4^\mathrm{vert}$), as there are more
+constraints specifically on vertical flux such that $G_4$ dualizes to a consistent F-theory
+background that preserves Poincar\'{e} invariance. Combining Eqs. (\ref{eq:vertical-c}) and (\ref{quantization}) gives the
+integral vertical subspace $H^{2,2}_\mathrm{vert}(\hat Y,\mathbb
+R)\cap H^4(\hat Y,\mathbb Z)$.\footnote{We remind readers that the
+quantity $G_4^\mathrm{vert}+c_2(\hat Y)/2$ instead of $G_4^\mathrm{vert}$ lives in this subspace.
+Note that $c_2(\hat Y)$ is always vertical.}
+We focus primarily here on the vertical subspace spanned by integer
+multiples of forms $[D_{I}] \wedge[D_J]$
+\begin{equation}
+    H^{2,2}_\mathrm{vert}(\hat Y,\mathbb Z):=\mathrm{span}_{\mathbb Z}\left(
+    H^{1,1}(\hat Y,\mathbb Z)\wedge H^{1,1}(\hat Y,\mathbb
+    Z)\right)\,.
+\label{eq:vertical-z}
+\end{equation}
+While this subspace does not necessarily include all lattice points in
+the full vertical cohomology $H^{2, 2}_\mathrm{vert} (\hat{Y},\C)\cap
+H^4 (\hat{Y},\Z)$ of the same dimension, 
+this subspace is sufficient for us to construct the $E_7$ models, and we
+leave the analysis of the full vertical subspace to future work.
+
+Now we set up some notations for vertical flux. We expand
+\begin{equation}
+    G_4^\mathrm{vert}=\phi_{IJ} [D_I]\wedge [D_J]\,,
+\label{eq:g-phi}
+\end{equation}
+and work with integer (or half-integer if $c_2$ is
+odd) flux parameters $\phi_{IJ}$. 
+%Note that the
+%expansion depends on the choice of basis of base divisors,
+%which we will specify depending on context. 
+We denote the
+integrated flux as \cite{Grimm:2011fx}
+\begin{equation}
+    \Theta_{\Lambda\Gamma}=\int_{\hat Y} G_4\wedge [\Lambda]\wedge
+          [\Gamma]\,,
+\label{eq:integrated-flux}
+\end{equation}
+where $\Lambda,\Gamma$ are arbitrary linear combinations of $D_I$; subscripts $0, i, \alpha, \ldots$ refer to the basis divisors $D_0, D_i, D_\alpha, \ldots$. In this paper, we use the
+following
+resolution-independent
+ formula to relate
+$\Theta_{i \alpha}$ to $\phi_{i \alpha}$
+\cite{Grimm:2011sk,Jefferson:2021bid}:\footnote{Indices appearing twice are
+summed over, while other
+  summations are indicated explicitly.}
+\begin{equation} \label{eq:phitoTheta}
+    \Theta_{i \alpha}=-\kappa^{i j} \Sigma\cdot D_\alpha\cdot D_\beta \phi_{j\beta}\,,
+\end{equation}
+where $\kappa^{i j}$ is the inverse Killing
+metric of $G$, and ``dots'' denote the
+intersection product.
+%\footnote{We will not mention
+%explicitly the space where
+%the products are taken in such formulae, as the space ($\hat{Y}$ or
+%$B$, the latter in this case)
+%is already clear from context.}
+%This is the same as
+%the Cartan matrix $C^{ij}$ of $G$ for ADE groups.
+In the $E_7$ models, the only vertical flux parameters we turn on have
+indices of type $\phi_{i\alpha}$; although it is also possible to turn on
+nontrivial $\phi_{ij}$, we always turn them off for reasons to be discussed below.
+
+Now we write down the extra constraints for vertical flux.
+To preserve Poincar\'e symmetry after dualizing, we require
+\cite{Dasgupta:1999ss}
+\begin{equation} \label{PoincareSym}
+    \Theta_{0\alpha}=\Theta_{\alpha\beta}=0\,.
+\end{equation}
+%(Recall that Greek  indices $\alpha, \ldots$ correspond to divisors that are
+%pullbacks from the base, while Roman indices $i$ correspond to Cartan
+%divisors, and the index 0 refers to the global zero section of the elliptic
+%fibration.)
+%Next, 
+If the whole geometric gauge symmetry is preserved, a necessary condition is that
+\begin{equation} \label{gaugeSym}
+    \Theta_{i\alpha}=0\,,
+\end{equation}
+for all $i,\alpha$, 
+otherwise flux breaking occurs. This condition is not
+sufficient when there is nontrivial remainder flux, which
+will be discussed more in \S\ref{subsec:FluxBreaking}.
+When flux breaking occurs, i.e. Eq.\ (\ref{gaugeSym}) is violated, the 
+condition (\ref{PoincareSym}) for Poincar\'{e} symmetry
+is unchanged, but there are extra constraints from primitivity, which
+are demonstrated in later sections.
+
+Much of the above discussion on vertical flux extends naturally to the
+type of remainder flux $G_4^\mathrm{rem}$ we need. Similarly, we expand
+\begin{equation}
+    G_4^\mathrm{rem}=\phi_{ir} \left[D_i|_{C_\mathrm{rem}}\right]\,,
+\end{equation}
+and work with integer $\phi_{ir}$. In this paper, we always turn on 
+remainder flux with a single $C_\mathrm{rem}$ only, so we do not specify
+the choice of $C_\mathrm{rem}$ in the flux parameters; instead we just 
+% ---- pheno.tex lines 1015,1340 ----
+\subsection{Flux breaking}
+\label{subsec:FluxBreaking}
+
+With the knowledge of vertical and remainder fluxes, we now
+describe the breaking of geometric gauge groups
+with these fluxes, a.k.a. flux breaking. This
+kind of breaking has been used as early as \cite{BeasleyHeckmanVafaI} (see also \cite{WeigandTASI}), and
+is recently developed in depth in \cite{Li:2022aek}. In this
+paper, we only list the results essential for our
+analysis on the $E_7$ models, and we refer readers to
+\cite{Li:2022aek} for full technical details.
+
+Let us first study vertical flux. Recall that we need $\Theta_{i \alpha}=0$ for all
+$i,\alpha$ to preserve the whole $G$. Now we
+break $G$ into a smaller group $G'$ by turning on
+some nonzero $\phi_{i\alpha}$. Such flux breaks
+some of the roots in $G$. It also induces masses
+for some Cartan gauge bosons by the St\"uckelberg
+mechanism \cite{Grimm:2010ks,Grimm:2011tb}, hence breaks some combinations of Cartan
+$\U(1)$'s in $G$. 
+Let $\alpha_{i}$ be the simple
+roots of $G$, and $T_{i}$ be the Cartan generators
+associated with $\alpha_{i}$ i.e. in the co-root
+basis. The root $b_{i} \alpha_{i}$ is preserved under the breaking if
+\begin{equation} \label{eq:fluxbreakingcondition}
+    \sum_{i} b_{i}\left<\alpha_{i},\alpha_{i}\right>\Theta_{i \alpha}=0\,, 
+\end{equation}
+for all $\alpha$. Here $\left<.,\,.\right>$ denotes
+the inner product of root vectors. Moreover, the
+corresponding linear combination of Cartan generators
+\begin{equation}
+    \sum_{i} b_{i}\left<\alpha_{i},\alpha_{i}\right>T_{i}\,, 
+\end{equation}
+is preserved. These generators form a nonabelian
+gauge group $G'\subset G$ after breaking. Note that for ADE groups like
+$E_7$, $\left<\alpha_{i},\alpha_{i}\right>$ is the same for all $i$, and
+we will drop this factor in the above conditions. Below we will use
+a simple version of the breaking: we turn on $\Theta_{i'\alpha}\neq 0$
+for some set of Dynkin indices $i'\in I'$ and some $\alpha$, in a
+generic way such that Eq.\ (\ref{eq:fluxbreakingcondition}) is satisfied only when $b_{i'}=0$ for
+all $i' \in I'$. Then
+$G'$ is given by removing the corresponding
+nodes in the Dynkin diagram of $G$. The simple roots of $G'$ are
+directly descended from $G$ and are given by $\alpha_{i\notin I'}$.
+In the $E_7$ models, one can show that all flux breaking routes to $\gsm$
+(or $\SU(5)$ before including remainder flux) are related to this simple
+version of breaking by automorphisms.
+
+There are additional constraints on vertical flux
+breaking coming from primitivity, since Eq.\ 
+(\ref{eq:primitivity}) is not automatically
+satisfied when there is vertical flux breaking and
+$\Theta_{i\alpha}\neq 0$ for some $i,\alpha$.
+To understand these constraints, we consider the F-theory limit where
+the fibers shrink to zero volume. Hence we can expand $J$ of $\hat Y$ as
+$J\rightarrow\pi^* J_B=t^\alpha[D_\alpha]$, where the K\"ahler moduli 
+$t^\alpha$ are restricted to the positive K\"ahler cone.
+Now primitivity requires that
+\begin{equation} \label{eq:intprimitivity}
+    \int_{\hat Y}[D_{i}]\wedge J\wedge G_4=t^\alpha \Theta_{i\alpha}=0\,,
+\end{equation}
+which is true only for specific choices of $J$ when
+there is vertical flux breaking. The condition of
+primitivity then stabilizes some but not all K\"ahler
+moduli in $J$; consistently stabilizing these moduli within the K\"ahler
+cone imposes additional flux constraints.
+
+As discussed in \cite{Li:2022aek}, 
+the above flux constraints lead to an important necessary condition for
+consistent vertical flux breaking:
+Let $r$ be the number of
+%$\alpha$'s
+linearly independent $D_\alpha$'s appearing
+ in the set of all homologically
+independent surfaces in the form of $S_{i \alpha}=D_{i}\cdot
+D_\alpha$
+(for any $i$ of the given $G$). Now consider the ($r$  $\times$
+$\mathrm{rank}(G)$)
+matrix $\Theta_{(\alpha_{a})(i)}$ (where $a$ and $i$
+are the indices for rows and columns respectively). 
+The condition (\ref{eq:intprimitivity}) asserts that $t^\alpha
+\Theta_{\alpha i} = 0$.
+Since the solution
+to primitivity thus requires a nontrivial left null space of the matrix,
+the rank of the matrix is at most $r-1$. Moreover from Eq.
+(\ref{eq:fluxbreakingcondition}), the rank of the
+matrix is also the change in rank of $G$ during flux breaking. Therefore, we require
+\begin{equation} \label{eq:rs}
+    r\geq\mathrm{rank}(G)-\mathrm{rank}(G')+1\,.
+\end{equation}
+Note that when remainder flux breaking is not
+available,
+and all divisors in $\Sigma$ descend
+from intersections in $B$, we have
+$r=h^{1,1}(\Sigma)$. In the $E_7$ models, however, we require the
+presence of remainder flux and $r$ is smaller than $h^{1,1}(\Sigma)$.
+This condition means that we must have a sufficiently large $r$ in order
+to get a desired $G'$, hence imposing constraints on
+the possible geometries that support a given vertical flux breaking.
+
+So far we have focused on the nonabelian part of the broken
+gauge group, but there may also be $\U(1)$ factors in the broken gauge
+group like $\gsm$. In the formalism of flux breaking, there are two ways
+to get $\U(1)$ factors: for $\U(1)$ factors not along any roots, we can
+use vertical flux to get these factors using the St\"uckelberg mechanism;
+for a recent application see \cite{Li:2022vfj}. On the other hand,
+$\U(1)$ factors like the hypercharge in $\gsm$ are along some roots of 
+a higher gauge group ($\SU(5)$ in the case of hypercharge), and remainder
+flux is necessary for obtaining these factors. Therefore, we proceed as
+follows: If we turn on
+\begin{equation}
+    G_4^\mathrm{rem}=\phi_{ir}[D_i|_{C_\mathrm{rem}}]\,,
+\end{equation}
+for some $C_\mathrm{rem}$ satisfying the property mentioned
+in \S\ref{subsec:FluxesIntro}, $G$ is broken into the commutant of
+$T=\phi_{ir} T_i$ within $G$. The difference is that the remainder
+flux does not turn on any $\Theta_{i\alpha}$, so there is no
+St\"uckelberg mechanism and all the $\U(1)$ factors in 
+the commutant are preserved. In other words, breaking using
+remainder flux never decreases the rank of the gauge group,
+while breaking using vertical flux always decreases the rank.
+Note that
+when $G$ is a rigid gauge group, $\Sigma$ is a rigid divisor
+and supports remainder flux breaking only when embedded into
+a non-toric base.
+This follows because for a toric base $B$, toric divisors span the
+cone of effective divisors, so any rigid effective divisor $\Sigma$ is
+toric, and toric curves in a toric $\Sigma$ span $h^{1,1} (\Sigma)$.
+
+\subsection{Chiral matter}
+\label{subsec:ChiralMatter}
+
+It is well known that vertical flux induces some chiral matter, and the
+same is true for vertical flux that breaks the gauge group. Perhaps more
+strikingly, even if the unbroken gauge group $G$ does not have any complex
+representations and does not support chiral matter, there may still be some
+chiral matter after \emph{vertical} flux breaking \cite{Li:2022aek}. The famous
+index formula states that for a weight $\beta$ in
+representation $R$, its chiral index $\chi_\beta$ is \cite{Braun_2012,Marsano_2011,KRAUSE20121,Grimm:2011fx}
+\begin{equation} \label{ordinarychi}
+    \chi_\beta=\int_{S(\beta)}G_4^\mathrm{vert}\,,
+\end{equation}
+where $S(\beta)$ is called the matter surface of $\beta$. When
+$R$ is localized on a matter curve $C_R$, $S(\beta)$ is the
+fibration of the blowup $\mathbb P^1$ corresponding to $\beta$
+over $C_R$. Here we recall that a matter curve is a curve on $\Sigma$
+where the fiber singularity is enhanced, resulting in additional fibral 
+curves in the resolution, which corresponds to matter multiplets in the
+4D theory.
+
+Since weights differ by roots,
+given a weight $\beta$ in $R$ of $G$, it is useful to
+expand
+$\beta=-b_i\alpha_i$. Hence we can decompose its matter surface
+$S(\beta)$ as \cite{WeigandTASI}
+\begin{equation} \label{Sdecompose}
+    S(\beta)=S_0(R)+b_i\left.D_i\right|_{C_R}\,,
+\end{equation}
+where $S_0$ only depends on $R$ but not $\beta$. $S_0(R)$ corresponds to
+the flux that gives chiral matter without breaking $G$, when $G$ supports
+chiral matter. In contrast, when $G$ itself does not support chiral
+matter as in the $E_7$ models, $S_0(R)$ is trivial in homology. From
+now on we will ignore $S_0(R)$ and focus on the
+second term of Eq.\ (\ref{Sdecompose}). Matter curves in general
+can be written as $C_R=\Sigma\cdot D_R$ for some divisor $D_R$. Then,
+\begin{equation} \label{partialchiR'}
+    \int_{S(\beta)}G_4^\mathrm{vert}=b_{i}\Theta_{iD_R}\,.
+\end{equation}
+We can replace the $i$ summation with $i' \in I'$ since the other terms vanish. When $G$ is broken to $G'$, $R$ decomposes into
+different irreducible representations $R'$ in $G'$, which can be labelled
+by $b_{i'}$. In
+general, different $b_{i'}$ and different $R$ can give rise to the same irreducible representation
+$R'$. The total chiral index $\chi_{R'}$ for $R'$ is then
+\begin{equation} \label{fullchiR'}
+    \chi_{R'}=\sum_R \sum_{b_{i'}} b_{i'}\Theta_{i'D_R}\,.
+\end{equation}
+Note that this expression is nontrivial even when $R$ is not complex.
+
+There are also adjoint chiral multiplets (apart from the vector multiplet
+of the gauge fields) living on the bulk of $\Sigma$, and matter curves or surfaces for this representation are not well-defined.
+Nevertheless, it has been shown that adjoint matter can also
+become chiral after flux breaking, and the chiral indices are
+given by setting $S_0(\mathrm{Adj})=0$ and replacing $C_R$ by
+$K_\Sigma$ \cite{Bies:2017fam}. Here $K$ denotes the canonical class.
+By the adjunction formula,
+$K_\Sigma=\Sigma\cdot(K_B+\Sigma)$ and we should set
+$D_R=K_B+\Sigma$.
+
+\subsection{Vector-like matter}
+\label{subsec:Vectorlikematter}
+
+To fully understand the phenomenology of these models, it is important to study
+the vector-like spectrum 
+%apart from
+in addition to the chiral spectrum. One of the main reasons 
+for this is that in
+a realistic model we need to realize the Higgs sector, while avoiding
+dangerous vector-like exotics.  While the techniques for computing the
+chiral spectrum are already at hand as above, computing the
+vector-like spectrum in general requires not only the $G_{4}$ flux,
+but the full information of $C_{3}$ in terms of line bundles on $\Sigma$
+and $C$.\footnote{In general, these are described by sheaves when
+  there are more severe singularities on $\Sigma$ and/or $C$. In this
+  paper, we only consider completely smooth geometry on the bases, so
+  the description by line bundles is sufficient.} In many cases, these
+things are hard to compute and some of the relevant technology has
+only been developed fairly recently
+\cite{Bies:2021nje,Bies:2021xfh,Bies:2022wvj,Bies:2023jqg}. Fortunately,
+our models admit several important simplifications such that the
+$G_{4}$ flux itself already determines the vector-like spectrum.
+
+Let us first focus on vector-like matter that lives on the bulk of $\Sigma$.
+We follow the formalism in \cite{Bies:2014sra,Bies:2017fam}. At least in most cases, the full $C_3$ can be captured by an
+algebraic complex 2-cycle $\mathcal{A}$ in the Chow group $\mathrm{CH}^{2}(\hat{Y})$
+(algebraic cycles modulo  rational equivalence
+instead of homological equivalence),
+with homology class is $\left[G_{4}\right]$ \cite{Braun_2012}. We consider the restriction of $\mathcal{A}$
+onto a Cartan divisor $D_{i}$, given by the intersection product
+$\mathcal{A}\cdot D_{i}\in\mathrm{CH}^{2}\left(D_{i}\right)$. Its
+projection onto $\Sigma$, given by $\pi_{*}\left(\mathcal{A}\cdot D_{i}\right)\in\mathrm{CH}^{1}\left(\Sigma\right)$,
+is a curve on $\Sigma$ associated with the line bundle
+\begin{equation}
+L_{i}=\mathcal{O}_{\Sigma}\left(\pi_{*}\left(\mathcal{A}\cdot D_{i}\right)\right)\,.
+\end{equation}
+Now for each weight $\beta=-b_{i}\alpha_{i}$ of the adjoint,
+we define the line bundle
+\begin{equation}
+L_{\beta}=\otimes_{i}L_{i}^{b_{i}}\,.
+\end{equation}
+Then the chiral and anti-chiral multiplicities for $\beta$ are counted
+by the following sheaf cohomologies \cite{Donagi:2008ca,BeasleyHeckmanVafaI}
+\begin{align}
+\mathrm{chiral}&:\quad H^{0}\left(\Sigma,L_{\beta}\otimes K_{\Sigma}\right)\oplus H^{1}\left(\Sigma,L_{\beta}\right)\oplus H^{2}\left(\Sigma,L_{\beta}\otimes K_{\Sigma}\right)\,, \\
+\mathrm{anti-chiral}&:\quad H^{0}\left(\Sigma,L_{\beta}\right)\oplus H^{1}\left(\Sigma,L_{\beta}\otimes K_{\Sigma}\right)\oplus H^{2}\left(\Sigma,L_{\beta}\right)\,.
+\end{align}
+
+Notice that the sheaf cohomologies for chiral and anti-chiral
+matter are related by Serre duality. To calculate their dimensions,
+we apply the following two simplifications \cite{BeasleyHeckmanVafaI}. First, for
+fluxes with \emph{nontrivial} $L_\beta$ and satisfying primitivity
+(i.e. preserving SUSY), we have $H^{0}\left(\Sigma,L_{\beta}\right)=H^{2}\left(\Sigma,L_{\beta}\otimes K_{\Sigma}\right)=0$.
+Next, we %restrict
+assume that
+ $\Sigma$ is a rational surface with effective
+$-K_{\Sigma}$,\footnote{As shown below, the condition that
+$-K_\Sigma$ is effective is a reasonable simplifying assumption in the
+context of rigid gauge groups. All toric surfaces are rational and
+have effective $-K_\Sigma$.
+We assume these conditions on $\Sigma$ in the
+rest of the paper; in much of the paper we restrict attention to the
+special case where $\Sigma$ is a (generally non-toric)
+del Pezzo surface.
+Further work would be needed to understand the detailed structure of
+the resulting models when these technical conditions are relaxed.} %then
+in this case, we have $H^{2}\left(\Sigma,L_{\beta}\right)=H^{0}\left(\Sigma,L_{\beta}\otimes K_{\Sigma}\right)=0$.
+Therefore, the exact multiplicities $n_{\beta}$ and $n_{-\beta}$ are fully
+determined by $h^{1}\left(\Sigma,L_{\beta}\right)$ and $h^{1}\left(\Sigma,L_{\beta}\otimes K_{\Sigma}\right)$
+respectively. Since only $H^1$ is nontrivial, the multiplicities are also captured by the topological Euler
+characteristics $\chi\left(\Sigma,L_{\beta}\right)$ and $\chi\left(\Sigma,L_{\beta}\otimes K_{\Sigma}\right)$.
+These are fully determined by $c_{1}\left(L_{\beta}\right)$, given
+by the Hirzebruch-Riemann-Roch theorem: \cite{Donagi:2008ca,BeasleyHeckmanVafaI,Blumenhagen:2008zz}
+\begin{align}
+\label{eq:HirzebruchRiemannRoch}
+n_{\beta} & = -\chi\left(\Sigma,L_{\beta}\right) \nonumber \\
+& =\frac{1}{2}\left[c_{1}\left(L_{\beta}\right)\right]\cdot K_{\Sigma}-\frac{1}{2}\left[c_{1}\left(L_{\beta}\right)\right]^{2}-1\nonumber \\
+ & =\frac{1}{2}\chi_{\beta}-\frac{1}{2}\left[c_{1}\left(L_{\beta}\right)\right]^{2}-1\,,
+\end{align}
+where $\chi_{\beta}$ is the chiral index for $\beta$ given in \S\ref{subsec:FluxBreaking}, and
+the Poincar\'e dual is taken with respect to $\Sigma$.
+The expression for $n_{-\beta}$ is the same except that the sign of the
+first term is flipped; indeed we get back $n_\beta-n_{-\beta}=\chi_\beta$.
+In our models where only gauge-breaking fluxes are turned on, we can
+read off $c_{1}\left(L_{\beta}\right)$ from Eq.\ (\ref{eq:phitoTheta}):
+\begin{equation}
+\label{eq:c1ofL}
+\left[c_{1}\left(L_{\beta}\right)\right]=-b_{i}\kappa^{ij}\left(\phi_{j\alpha}\Sigma\cdot D_\alpha+\phi_{jr}C_{\mathrm{rem}}\right)\,.
+\end{equation}
+Combining Eqs. (\ref{eq:HirzebruchRiemannRoch}) and (\ref{eq:c1ofL}), 
+this gives us a formula to compute the exact matter multiplicities from
+the bulk of $\Sigma$ in terms of the vertical and remainder flux
+parameters.
+
+Now we turn to vector-like matter localized on matter curves. Similarly for a weight $\beta\in R$ supported on $C_R$,
+we consider the pullback of $\mathcal A$ onto a matter surface $S(\beta)$
+given by $\mathcal A\cdot S(\beta)\in \mathrm{CH}^{2}\left(S(\beta)\right)$. 
+Its projection onto $C_R$, given by $\pi_*(A\cdot S(\beta))\in \mathrm{CH}^{1}\left(C_R\right)$ defines a line bundle for $\beta$:
+\begin{equation}
+L_\beta=\mathcal{O}_{C_R}\left(\pi_{*}\left(\mathcal{A}\cdot S(\beta)\right)\right)\,.
+\end{equation}
+Then the chiral and anti-chiral multiplicities for $\beta$ are counted
+by the following sheaf cohomologies
+\begin{align}
+\label{eq:mattercurvecohomologies}
+\mathrm{chiral}&:\quad H^{0}\left(C_R,L_{\beta}\otimes \sqrt{K_{C_R}}\right)\,, \\
+\mathrm{anti-chiral}&:\quad H^{1}\left(C_R,L_{\beta}\otimes \sqrt{K_{C_R}}\right)\,,
+\end{align}
+where $\sqrt{K_{C_R}}$ is the spin bundle on $C_R$. These sheaf 
+cohomologies are more subtle than those for the bulk of $\Sigma$. While
+they are well understood when the matter curve has genus 0 or 1, for
+irreducible curves with higher genus, these cohomologies have complicated dependence on moduli,
+and their dimensions can jump at special points in the moduli space. For
+reducible curves, there can also be vector-like pairs between 
+different irreducible components of the curves, if the total chiral index
+is split into different components accordingly. Instead of running into
+all these subtleties, below we just focus on a special case where the
+matter curve is simply a $\mathbb P^1$. In this case, there can never be
+any vector-like pairs from the matter curve, since for $\mathbb P^1$ only
+one of the $H^0,H^1$ is nontrivial, depending on the sign of the line 
+bundle. 
+This means in particular that the vector-like spectrum is independent of the choice
+of spin bundle, significantly simplifying the analysis.
+As shown below, this geometry is 
+not hard to achieve in our $E_7$ models, and we leave the generalizations
+to more complicated matter curves in future work.
+
+So far, we have discussed the vector-like multiplicities for each
+weight separately. On the other hand, we recall that weights from 
+different $b_{i'}$ and $R$ can contribute to the same chiral $R'$ in Eq.\ 
+(\ref{fullchiR'}) during flux breaking. Similarly, these different weights
+can form vector-like pairs after flux breaking, even if each weight is 
+purely chiral. This effect
+can occur on both matter curves and the bulk of $\Sigma$. Such vector-like
+matter has qualitatively different behavior from that obtained from sheaf
+cohomologies, and has interesting phenomenological implications. More 
+details will be discussed in later sections.
+
+% ---- pheno.tex lines 1353,1525 ----
+\subsection{Flux breaking of rigid $E_7$ factors}
+
+Recall that gauge groups in F-theory arise from sufficiently high degrees
+of fiber singularities on a gauge divisor $\Sigma$. For an $E_7$ gauge 
+group, the (singular) elliptic \cy fourfold $Y$
+is described by a certain form of Weierstrass model 
+\cite{Kodaira,Neron,BershadskyEtAlSingularities}. Treating the elliptic curve as the
+\cy hypersurface in $\mathbb{P}^{2,3,1}$ with
+homogeneous coordinates $[x:y:z]$, $Y$ is given by the
+locus of
+\begin{equation}
+y^2 = x^3 + s^3 f_3xz^4 + s^5 g_5 z^6 \,,
+\label{eq:e7}
+\end{equation}
+where $s, f_3, g_5$ are sections of line bundles ${\cal O} (\Sigma),{\cal O} (-4K_B-3
+\Sigma),{\cal O} (-6K_B-5 \Sigma)$ on the base $B$,
+and the gauge divisor
+$\Sigma$
+ supporting the $E_7$ factor  is
+given by $s=0$. There is adjoint matter $\mathbf{133}$ arising from
+excitations localized around the bulk of
+$\Sigma$. There is also fundamental matter $\mathbf{56}$ localized on
+the curve $s= f_3=0$, or $C_{\mathbf{56}}=-\Sigma \cdot (4K_B+3\Sigma)$
+in terms of the intersection product, when the curve is nontrivial in
+homology. When $\Sigma$ has a sufficiently negative normal bundle 
+$N_\Sigma$, singularities of the elliptic fibration are enforced on $\Sigma$, and the 
+Weierstrass model for $Y$ is automatically restricted to the form 
+ (\ref{eq:e7}). A rigid $E_7$ is then realized on $\Sigma$. To be precise, we can consider the following divisors
+on $\Sigma$ (not on $B$) \cite{MorrisonTaylor4DClusters}:
+\begin{align}
+    F_k &= -4K_\Sigma+(4-k)N_\Sigma\,, \nonumber \\
+    G_l &= -6K_\Sigma+(6-l)N_\Sigma\,,
+\label{eq:nonHiggsable}
+\end{align}
+where $k,l$ are integers. Then there is a rigid $E_7$ on $\Sigma$ if 
+$F_k,G_l$ are effective for $k\geq 3,l\geq 5$ only. A simple way to 
+satisfy this condition is to consider effective $-K_\Sigma$ and
+$-N_\Sigma$, such that $-3K_\Sigma+N_\Sigma$ is not effective but 
+$-4K_\Sigma+N_\Sigma$ is effective. As discussed
+% before
+previously, the natural choice of effective $-K_\Sigma$ 
+matches nicely with the simplification we made in \S\ref{subsec:Vectorlikematter} for computing
+vector-like spectrum, and we assume that this condition holds.
+
+After setting up the geometry, we now turn on the flux background.
+We break $E_7$ to $\gsm$ in two steps. Since remainder flux preserves
+$\U(1)$'s along the roots but vertical flux does not, we first break 
+$E_7$ to $\SU(5)$ with vertical flux, then break $\SU(5)$ to $\gsm$ with
+remainder flux. The latter flux is very similar to the hypercharge flux
+in traditional $\SU(5)$ GUTs in F-theory. To perform the first step
+of breaking, we turn on nonzero $\Theta_{i'\alpha}$ for some $\alpha$ and
+$i'=4,5,6$ subject to the flux constraints listed in \S\ref{subsec:FluxesIntro}, see Figure \ref{dynkine7}. In terms of flux parameters $\phi_{i\alpha}$, we turn on
+\begin{equation}
+    \phi_{1\alpha}=2n_\alpha\,,\quad\phi_{2\alpha}=4n_\alpha\,,\quad\phi_{3\alpha}=6n_\alpha\,,\quad
+    \phi_{4\alpha}=5n_\alpha\,,\quad\phi_{7\alpha}=3n_\alpha\,.
+    \label{eq:phi-n}
+\end{equation}
+The values of $\phi_{5 \alpha}, \phi_{6 \alpha}$, if sufficiently 
+generic, do not affect the gauge group, but they will be fixed by other
+flux and phenomenological constraints. Here we define a new set of flux parameters
+$n_\alpha$, which can be integers or half-integers depending on the parity
+of $c_2(\hat Y)$. 
+At this point the gauge group has been broken to SU(5).
+To perform the second step of breaking, we similarly
+turn on the remainder flux
+\begin{equation}
+    \phi_{1r}=2n_r\,,\quad\phi_{2r}=4n_r\,,\quad\phi_{3r}=6n_r\,,\quad
+    \phi_{7r}=3n_r\,,
+    \label{eq:phi-r}
+\end{equation}
+and $\phi_{4r},\phi_{5r},\phi_{6r}$ plays the same role as $\phi_{5 \alpha}, \phi_{6 \alpha}$. Here $n_r$ is always integer. Under the
+construction of rigid $E_7$, we require a non-toric base $B$ to ensure
+the existence of $C_\mathrm{rem}$, hence this remainder flux.
+After the remainder flux breaking, the remaining unbroken gauge group
+is
+\begin{equation}
+\gsm=\SU(3)\times \SU(2)\times \U(1)/\mathbb
+Z_6\,.
+\label{eq:SMgaugegroup}
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.5\columnwidth]{dynkindiagram_e7.png}
+\caption{The Dynkin diagram of $E_7$. The Dynkin node labelled
+$i$ corresponds to the exceptional divisor $D_i$. The solid
+nodes are the ones we break to get the Standard Model gauge
+group and chiral matter. Node 3 (in gray) is broken by
+remainder flux while the others are broken by vertical flux.}
+\label{dynkine7}
+\end{figure}
+
+\subsection{Chiral spectrum in flux-broken $E_7$ models}
+
+It is straightforward to calculate the chiral spectrum given the above
+fluxes. Since only the vertical flux induces chiral matter, we can analyze
+the matter content by breaking $E_7 \rightarrow SU(5)$, where
+the $\mathbf{56}$ breaks into a combination of $\mathbf{5},
+\mathbf{10}$, uncharged singlets and conjugate representations, and $\mathbf{133}$
+includes these as well as the adjoint $\mathbf{24}$.  Since the
+adjoint
+of SU(5)
+ is non-chiral, the only chiral representations we expect for
+$\gsm$ after the whole breaking
+are the Standard Model representations,
+which descend from the  $\mathbf{5},
+\mathbf{10}$ of SU(5),
+\begin{equation}
+\label{eq:SMreps}
+    Q=\left(\mathbf{3},\mathbf{2}\right)_{1/6}\,,\quad
+    \bar U=\left(\bar{\mathbf{3}},\mathbf{1}\right)_{-2/3}\,,\quad
+    \bar D=\left(\bar{\mathbf{3}},\mathbf{1}\right)_{1/3}\,,\quad
+    L=\left(\mathbf{1},\mathbf{2}\right)_{-1/2}\,,\quad
+    \bar E=\left(\mathbf{1},\mathbf{1}\right)_{1}\,.
+\end{equation}
+Using 
+Eq.\ (\ref{fullchiR'}), we
+indeed get the anomaly-free combination of SM chiral matter from vertical
+flux. It will be useful to separate the contributions from $\mathbf{56}$
+and $\mathbf{133}$ to the total chiral index, i.e. $\chi_{\left(\mathbf{3},\mathbf{2}\right)_{1/6}}=\chi_{\left(\mathbf{3},\mathbf{2}\right)_{1/6}}^{\mathbf{56}}+\chi_{\left(\mathbf{3},\mathbf{2}\right)_{1/6}}^{\mathbf{133}}$, where each contribution is anomaly-free by itself. The fundamental $\mathbf{56}$ gives
+\begin{equation} \label{chi56}
+    \chi_{\left(\mathbf{3},\mathbf{2}\right)_{1/6}}^{\mathbf{56}}=\Sigma\cdot (4K_B+3\Sigma)\cdot D_\alpha n_\alpha\,,
+\end{equation}
+and the adjoint $\mathbf{133}$ gives
+\begin{equation} \label{chi133}
+    \chi_{\left(\mathbf{3},\mathbf{2}\right)_{1/6}}^{\mathbf{133}}=2\Sigma\cdot (K_B+\Sigma)\cdot D_\alpha n_\alpha\,.
+\end{equation}
+Note that the total chiral indices only depend on $n_\alpha$ but not
+$\phi_{5 \alpha}, \phi_{6 \alpha}$. This is no longer true when
+we look at the chiral indices for each weight in the phenomenological
+analysis below. An important feature of these chiral indices is that
+they have a linear Diophantine structure in the quantized flux parameters,
+with the coefficients not being very large.
+If we randomly pick some small values of $n_\alpha$ (bounded by the 
+tadpole constraint (\ref{tadpole})), 
+%most probably
+generically different terms in the
+chiral indices will cancel each other, resulting in small chiral indices.
+Therefore, small chiral indices are preferred in these models,
+and it is not hard to achieve three generations of SM chiral matter.
+
+In most cases, the above Weierstrass model also has codimension-3 singularities at the 
+locus $s=f_3=g_5=0$. Traditionally, codimension-3 singularities are
+interpreted as Yukawa couplings in the low-energy theory. In $E_7$ models,
+however, these are so-called non-minimal singularities (with degrees 
+$(4,6)$ or higher) where the fiber becomes non-flat, i.e. its dimension
+jumps. Such singularities can no longer be interpreted as Yukawa 
+couplings;\footnote{It was pointed out in \cite{Achmed-Zade:2018idx} that
+these singularities may give rise to quartic or higher order couplings. 
+Nevertheless, the singularities in \cite{Achmed-Zade:2018idx} have an 
+unusual local geometry where a curve intersects another curve three times.
+We do not see any such intersections or any evidence of such higher order 
+couplings in our models.} this is also manifest by noticing that $\mathbf{56}^3$ does not
+contain any singlets, hence cannot form any gauge-invariant 
+couplings.
+%\footnote{From the perspective after the breaking of $E_7$,
+%Eq.\ (\ref{eq:branchingrules56}) tells us that all fields descended from 
+%$\mathbf{56}$ carry half-integer additional $\U(1)$ charges. Hence we 
+%cannot form invariant couplings from any three of those fields.}
+Instead, there is an extra family of vertical flux associating to the 
+non-flat fiber with nontrivial $\phi_{ij}$ components 
+\cite{Jefferson:2021bid}. Analogous to codimension-2 $(4,6)$ 
+singularities in 6D F-theory models \cite{HeckmanMorrisonVafa,Apruzzi:2018oge}, there has been
+evidence that this flux switches on an extra sector of strongly coupled
+superconformal \emph{chiral} matter, given by M2-branes wrapping curves
+on the non-flat fiber \cite{46}. For our phenomenological purpose, we can always
+set this flux to zero i.e. $\phi_{ij}=0$ for all $i,j$, such that the
+extra sector becomes non-chiral and probably does not affect the Standard
+Model sector. We should warn readers, however, that without further
+studies on these extra sectors, we cannot precisely rule out the 
+possibility that these sectors ruin the desired phenomenology.
+
+
+% ---- pheno.tex lines 1558,1750 ----
+\subsection{Approximate global symmetries}
+\label{subsec:approxu1}
+
+Our starting point is 
+based on considering
+ approximate $\U(1)$ global symmetries that arise in the $E_7$  flux-broken
+models.  
+These approximate 
+symmetries directly originate from vertical flux breaking, and
+ control the structure of interactions and mass terms in the
+low-energy theory,  as well as leading to many of the phenomenologically attractive
+features of these models such as suppression of proton decay. 
+ Recall that during vertical
+flux breaking from $E_7$ to $\gsm$, the Cartan gauge bosons along the generators $T_4,T_5,T_6$ get masses from the St\"uckelberg
+mechanism \cite{DonagiWijnholtModelBuilding,Grimm:2010ks,Grimm:2011tb}. 
+These masses explicitly break the corresponding Cartan $U(1)$'s of the 
+nonabelian gauge  symmetry,
+but the matter interactions descending from the unbroken
+gauge group still respect the global parts of the broken $U(1)$ gauge
+symmetries (at least for the symmetries without mixed anomalies with the remaining gauge 
+group).  These
+$U(1)$ global symmetries are broken only by D3/M5-instanton
+effects, which are exponentially suppressed in K\"ahler moduli \cite{Witten:1996bn, Blumenhagen:2006xt,Ibanez:2006da,Blumenhagen:2007zk}. In the low-energy theory, these effects turn on exponentially
+suppressed mass terms and interactions that violate the global symmetries.
+Since these effects are small, the symmetries still remain as approximate
+global symmetries in the theory. This scenario is consistent with
+the No Global Symmetries Conjecture \cite{Banks:2010zn,Harlow:2018tng}. Note that without more details of
+the model, we cannot quantitatively specify %
+the extent to which
+ a certain quantity is
+%exponentially
+ suppressed by these symmetries. Throughout this paper, we 
+only adopt the qualitative picture of exponential suppression, and leave
+efforts towards explicit calculations of these quantities
+for future work.
+
+To study the implications of these $U(1)$ symmetries, it is important to understand
+the branching rules from $E_7$ to $\gsm$  in the presence of these additional $U(1)$
+charges. Below we use the basis $\left(Y,b_{4},b_{5},b_{6}\right)$
+for the $U(1)$ charges, where $Y$ is the SM hypercharge.\footnote{One 
+direction of the additional $\U(1)$ symmetries actually has mixed 
+anomalies with the SM gauge group (see also, e.g.\ \cite{Ibanez:2006da},
+for a similar situation). In the example below, the anomaly-free
+directions are spanned by $-4b_4/5+b_5$ and $2b_4/5+b_6$. It turns out 
+that excluding the anomalous symmetry does not affect the  selection
+rules below at
+all, so for completeness we still use all the $\U(1)$ charges 
+%as the 
+%basis
+in labeling the charges.} The
+branching rules are
+\begin{align}
+\label{eq:branchingrules56}
+\mathbf{56} & \rightarrow\left(\mathbf{1},\mathbf{1}\right)_{0,5/2,2,3/2}+\left(\mathbf{1},\mathbf{1}\right)_{0,5/2,2,1/2}+\left(\mathbf{1},\mathbf{1}\right)_{0,5/2,1,1/2}+\left(\mathbf{1},\mathbf{1}\right)_{1,3/2,1,1/2}\nonumber \\
+ & +\left(\mathbf{3},\mathbf{2}\right)_{1/6,3/2,1,1/2}+\left(\bar{\mathbf{3}},\mathbf{1}\right)_{-2/3,3/2,1,1/2}+\left(\bar{\mathbf{3}},\mathbf{1}\right)_{1/3,1/2,1,1/2}+\left(\bar{\mathbf{3}},\mathbf{1}\right)_{1/3,1/2,0,1/2}\nonumber \\
+ &
++\left(\bar{\mathbf{3}},\mathbf{1}\right)_{1/3,1/2,0,-1/2}+\left(\mathbf{1},\mathbf{2}\right)_{-1/2,1/2,1,1/2}+\left(\mathbf{1},\mathbf{2}\right)_{-1/2,1/2,0,1/2}+\left(\mathbf{1},\mathbf{2}\right)_{-1/2,1/2,0,-1/2}
+\nonumber \\
+&+\mathrm{conjugates}\,,
+\end{align}
+\begin{align}
+\label{eq:branchingrules133}
+\mathbf{133} & \rightarrow\left(\mathbf{8},\mathbf{1}\right)_{0,0,0,0}+\left(\mathbf{1},\mathbf{3}\right)_{0,0,0,0}+4\times\left(\mathbf{1},\mathbf{1}\right)_{0,0,0,0}\nonumber \\
+ &
++\left[\left(\mathbf{1},\mathbf{1}\right)_{0,0,0,1}+\left(\mathbf{1},\mathbf{1}\right)_{0,0,1,0}+\left(\mathbf{1},\mathbf{1}\right)_{0,0,1,1}+\left(\mathbf{1},\mathbf{1}\right)_{1,-1,0,0}+\left(\mathbf{1},\mathbf{1}\right)_{1,-1,-1,0}
+\right.\nonumber \\
+ &\hspace*{0.1in} +\left(\mathbf{1},\mathbf{1}\right)_{1,-1,-1,-1}+\left(\mathbf{3},\mathbf{2}\right)_{-5/6,0,0,0}+\left(\mathbf{3},\mathbf{2}\right)_{1/6,-1,0,0}+\left(\mathbf{3},\mathbf{2}\right)_{1/6,-1,-1,0}+\left(\mathbf{3},\mathbf{2}\right)_{1/6,-1,-1,-1}\nonumber \\
+&\hspace*{0.1in}  +\left(\bar{\mathbf{3}},\mathbf{1}\right)_{-2/3,-1,0,0}+\left(\bar{\mathbf{3}},\mathbf{1}\right)_{-2/3,-1,-1,0}+\left(\bar{\mathbf{3}},\mathbf{1}\right)_{-2/3,-1,-1,-1}+\left(\bar{\mathbf{3}},\mathbf{1}\right)_{1/3,-2,-1,0}\nonumber \\
+&\hspace*{0.1in}  +\left(\bar{\mathbf{3}},\mathbf{1}\right)_{1/3,-2,-1,-1}+\left(\bar{\mathbf{3}},\mathbf{1}\right)_{1/3,-2,-2,-1}+\left(\bar{\mathbf{3}},\mathbf{1}\right)_{1/3,3,2,1}+\left(\mathbf{1},\mathbf{2}\right)_{-1/2,-2,-1,0}\nonumber \\
+&\hspace*{0.1in} \left. +\left(\mathbf{1},\mathbf{2}\right)_{-1/2,-2,-1,-1}+\left(\mathbf{1},\mathbf{2}\right)_{-1/2,-2,-2,-1}+\left(\mathbf{1},\mathbf{2}\right)_{-1/2,3,2,1}+\mathrm{conjugates}\right]\,.
+\end{align}
+It is then straightforward to apply the rule
+that only terms  with all net
+$U(1)$ charges vanishing are %not
+unsuppressed in the superpotential
+of the low-energy theory.
+Notice that there are three copies of 
+$\bar{D} =\left(\bar{\mathbf 3}, \mathbf 1\right)_{1/3}$
+and $L = \left(\mathbf 1,\mathbf 2\right)_{-1/2}$ (or the $\SU(5)$ 
+fundamental before remainder flux breaking) in each of
+the decompositions $\mathbf{56},\mathbf{133}$, which are distinguished
+by having different
+%with different additional
+$U(1)$ charges.
+Without further information or inputs, 
+ three families of SM chiral matter arising in a given model
+ in general may be distributed
+within the three copies. As shown below, such a distribution may lead to 
+phenomenological inconsistencies, and some extra tuning must be done
+% in the
+%model
+ to avoid those issues.
+
+\subsection{Vector-like exotics}
+\label{subsec:vectorexotics}
+ 
+As in all GUT models, the $E_7$ models face the issue of having (many)
+vector-like exotics that have not been observed in experiments. Although
+we have chosen a $\mathbb P^1$ matter curve to ensure
+that there are
+ no vector-like 
+pairs on the matter curve, generically there are many vector-like
+matter
+fields
+on the bulk of $\Sigma$. Therefore, all representations in Eq. 
+(\ref{eq:branchingrules133}), except the SM adjoint representations, 
+generically have nontrivial vector-like matter multiplicities. 
+Interestingly, these bulk vector-like fields involve the usual MSSM
+ Higgs 
+fields $H_u, H_d$, which indeed play the role of
+a SM Higgs sector in the discussion below.
+This feature does not seem to happen in models with smaller GUT groups.
+On the other hand, there are also inert Higgs fields $H_u', H_d'$, which
+have the same representation $(\mathbf 1,\mathbf 2)_{\pm1/2}$ under
+the SM
+gauge group, but do not have the right additional $\U(1)$ charges to form
+unsuppressed Yukawa couplings with SM matter (see 
+\S\ref{subsec:Yukawalist}). There are also similar sets of fields for the
+triplet Higgs $T_u,T_d,T_u',T_d'$, as well as vector-like fields in other
+exotic representations, namely $(\mathbf 3,\mathbf 2)_{-5/6},(\mathbf 3,\mathbf 2)_{1/6},(\bar{\mathbf 3},\mathbf 1)_{-2/3},(\mathbf 1,\mathbf 1)_{1}$.
+In particular, the exotic $(\mathbf 3,\mathbf 2)_{-5/6}$ ruins
+phenomenology by causing proton decay and spoiling gauge coupling unification (see also \S\ref{subsec:unification}), and must be removed
+from the spectrum. We will also discuss the phenomenological safety of
+other vector-like exotics as we proceed in later sections.
+
+As seen
+in \S\ref{subsec:Vectorlikematter}, the multiplicities of these vector-like fields are controlled
+by the fluxes. Unfortunately, it has been shown in 
+\cite{BeasleyHeckmanVafaII} that for GUT groups higher or equal to $\SO(10)$,
+it is impossible to remove all the vector-like exotics by tuning the 
+fluxes. Nevertheless, it was pointed out in \cite{Li:2022aek} that it is easy to remove the most dangerous
+$(\mathbf 3,\mathbf 2)_{-5/6}$.
+
+Now we show that in the $E_7$
+models, this representation is %preferred
+reasonably likely
+to be removed from the spectrum, at least for certain kinds of gauge
+divisor $\Sigma$.
+First, we notice that the representation and its conjugate have
+$(b_3,b_4,b_5,b_6)=(\pm1,0,0,0)$. Recall that the vertical flux we turn
+on breaks directions $4,5,6$. We then see that $\chi_{(\mathbf
+  3,\mathbf 2)_{-5/6}}=0$,
+since $\Theta_{i \alpha} \neq 0$ only for $i = 4, 5, 6$ in
+(\ref{eq:fluxbreakingcondition}),
+ and the vertical flux does not contribute in Eq.
+(\ref{eq:c1ofL}). In other words, the multiplicity is purely controlled
+by the remainder flux in Eq.\ (\ref{eq:phi-r}), given by\footnote{When $\phi_{4r}=5n_r$, $L_\beta$ becomes trivial and Eq.\ (\ref{eq:HirzebruchRiemannRoch}) no longer applies.}
+\begin{equation}
+    n_{(\mathbf 3,\mathbf 2)_{-5/6}}=-\frac{1}{2}(5n_r-\phi_{4r})^2 C_{\mathrm{rem}}^2-1\,.
+\end{equation}
+Therefore, $n_{(\mathbf 3,\mathbf 2)_{-5/6}}=0$ if $5n_r-\phi_{4r}=\pm1$
+and $C_\mathrm{rem}^2=-2$. Interestingly, some choices of the remainder flux with the 
+smallest tadpole %satisfies
+satisfy these conditions. Consider the tadpole
+\begin{equation}
+    \frac{1}{2}[G_4^\mathrm{rem}]^2=-\frac{1}{2}C_\mathrm{rem}^2\kappa^{ij}\phi_{ir}\phi_{jr}\,.
+\end{equation}
+As demonstrated in \S\ref{sec:ExplicitConstruction}, in many cases $\Sigma$ is a del Pezzo surface
+and the available $C_\mathrm{rem}$ with the least negative
+self-intersection has $C_\mathrm{rem}^2=-2$. 
+Going forward we assume these technical conditions, which also imply the
+condition discussed earlier that $-K_\Sigma$ is effective.
+Further work would be needed to generalize the analysis to the
+situation when  these technical conditions are relaxed.
+In this situation, $\kappa^{ij}\phi_{ir}\phi_{jr}$ is minimized by e.g.
+\begin{equation}
+\label{eq:remainderfluxchoice}
+    \phi_{ir}=(2,4,6,4,2,1,3)\,,
+\end{equation}
+which indeed leads to $n_{(\mathbf 3,\mathbf 2)_{-5/6}}=0$. From now on,
+we always assume this choice of remainder flux, with tadpole
+\begin{equation}
+    \frac{1}{2}[G_4^\mathrm{rem}]^2=4\,.
+\end{equation}
+
+How about other vector-like exotics? Unlike the above, vertical flux also
+contributes to the multiplicities
+of other vector-like exotics. Comparing to remainder flux, vertical flux
+satisfies more constraints like primitivity. We also need vertical flux
+to get the right chiral spectrum and, to be discussed below, the right 
+interactions. After fulfilling these more important requirements, 
+we find no more room to remove the remaining vector-like exotics; i.e.,
+generically there is a nontrivial or even large contribution to $n_\beta$ from vertical
+flux. Since remainder flux is orthogonal to vertical flux, there is
+no remainder flux that can cancel the contribution from
+vertical flux. Therefore, we expect that all the other vector-like
+exotics are present in our models. Fortunately, below we will show that
+these vector-like exotics, including the triplet Higgs $(\bar{\mathbf 3},\mathbf 1)_{1/3}$, which potentially mediates dangerous proton decay, 
+can still be phenomenologically acceptable if some additional assumptions
+and tunings are made.
+
+\subsection{List of Yukawa couplings}
+\label{subsec:Yukawalist}
+% ---- pheno.tex lines 1920,2000 ----
+\subsection{Proton decay}
+\label{subsec:protondecay}
+
+Before building semi-realistic Higgs sector and Yukawa couplings, there
+is an important issue to be resolved: as in every GUT model, 
+%there must
+%be a mechanism to suppress proton decay. 
+there is a possibility of couplings that give a proton decay rate that
+exceeds experimental limits.
+In particular, since the triplet Higgs cannot
+be removed from the spectrum, the couplings in last subsection naively seem to
+suggest that the $E_7$ models will suffer from
+excess %too large
+ proton decay mediated by
+ dimension-5 operators.  We
+now show that, fortunately, both dimension-4 and 5 proton decay 
+are ubiquitously suppressed in the $E_7$ models.
+This feature in some sense ``comes for free'' with the construction of
+these models.
+
+First, dimension-4 proton decay in the MSSM is driven by the R-parity
+violating terms in the superpotential:
+\begin{equation}
+\label{eq:dim4protondecay}
+    W\supset \alpha_1QL\bar D+\alpha_2LL\bar E+\alpha_3\bar D\bar D\bar U\,,
+\end{equation}
+where we have used the notation in Eq.\ (\ref{eq:SMreps}).
+These are
+couplings between three chiral fields, which all descend from 
+$\mathbf{56}$ under the assumption of Eq.\ (\ref{eq:nochifrom133}). Hence
+from the geometric perspective, dimension-4 proton decay requires 
+$CCC$-type couplings, which are absent in the $E_7$ models. 
+The absence of these couplings is also %complemented
+natural from
+% by
+ the form of the fields in the
+symmetry-broken theory: since the approximate global charges $b_4,b_6$ of
+all fields (including all copies of $\bar D,L$) appearing in Eq.\ 
+(\ref{eq:dim4protondecay}) are half-integers, none of the interactions
+of this type
+have vanishing net $b_4,b_6$ charges, so all such interactions violate
+one of the approximate
+global symmetries.
+%On the other
+%hand, it is
+%not clear whether flux breaking would induce new but exponentially small
+%$CCC$-type couplings; the interplay between codimension-3 $(4,6)$ 
+%singularities and flux breaking will be studied in the future. 
+%This
+Thus, dimension-4 proton decay is automatically absent in the $E_7$ 
+models (with the caveat that we do not completely understand the $(4,6)$
+singularities; it is not fully clear whether the interplay between these
+singularities and flux breaking would modify this conclusion). In fact, it was already pointed out in \cite{Tatar:2006dc} that
+dimension-4 proton decay can be eliminated in this way only when the
+GUT group is $E_7$ or $E_8$; %such  elimination was also realized in
+this suppression arises in
+heterotic and M-theory
+models as well as in F-theory.
+%
+
+Now we turn to dimension-5 proton decay. Such decay in conventional
+supersymmetric GUTs comes from the following terms
+\begin{equation}
+\label{eq:conventionaldim5}
+W\supset \lambda_1 T_uQQ+\lambda_2 T_dQL+MT_{u}T_{d}\,,
+\end{equation}
+where $T_u,T_d$ are the triplet Higgs, and $M$ is a large mass close to 
+the GUT scale $M_\mathrm{GUT}$. Integrating
+out $T_{u},T_{d}$, we then get the dimension-5 operator $QQQL/M$, which is
+only suppressed by $1/M$ and 
+leads to
+an unacceptable rate of proton decay. Nevertheless, the $E_7$ models are different
+from %the
+ conventional GUTs in the following sense: although the first two terms
+in Eq.\ (\ref{eq:conventionaldim5}) are not suppressed, we see from Eq.\ 
+(\ref{eq:tripletHiggsYukawa}) that $T_u,T_d$ never have opposite additional $\U(1)$
+charges, hence the mass term in Eq.\ (\ref{eq:conventionaldim5}) is 
+exponentially suppressed. Instead, $T_u,T_d$ have their
+own vector-like partners, denoted by $T_d',T_u'$, with opposite
+additional $\U(1)$ charges. These ``primed'' fields
+are \emph{inert}, i.e.\ their Yukawa interactions with SM chiral matter are
+% ---- pheno.tex lines 2602,2960 ----
+\section{Explicit global constructions of $E_7$ GUTs}
+\label{sec:ExplicitConstruction}
+
+In all the above sections, we have written down many necessary constraints
+on the geometry and fluxes for constructing semi-realistic $E_7$ GUTs in
+F-theory. It remains important to see whether all these constraints can
+be satisfied simultaneously within a 4D F-theory model. In this section,
+we provide an explicit global construction of such a model, using the
+tools of toric hypersurfaces. The construction here is a 
+generalization of that in \cite{Braun:2014pva}. It is also the first
+explicit example of a rigid $E_7$ GUT
+% instead of the 
+ (rigid $E_6$ GUTs were presented in 
+\cite{Li:2022aek}). Although we only present a single example here,
+the same construction can be generalized to large class of F-theory
+compactifications. Before writing down such an explicit model, it is
+useful to first review the geometric and flux constraints we want to
+achieve:
+\begin{itemize}
+\item $\Sigma$ as a del Pezzo surface supporting both rigid $E_{7}$ 
+(with effective $-K_\Sigma$)
+and
+hypercharge flux, and $C_{\mathbf{56}}=-\Sigma\cdot\left(4K_{B}+3\Sigma\right)$
+as a $\mathbb{P}^{1}$, to enable explicit computations and interesting
+phenomenology. The first requirement demands that $\Sigma$ is a rigid
+divisor on a non-toric base.
+\item The general flux constraints in \S\ref{subsec:FluxesIntro}: flux quantization, primitivity for
+vertical flux, and tadpole cancellation. In particular, we should
+look for flux configurations with minimal tadpole.
+\item A vertical flux breaking $E_{7}\rightarrow\SU(5)$ and a remainder
+(hypercharge) flux breaking $\SU(5)\rightarrow G_{\mathrm{SM}}$.
+In particular we need $r\geq4$, see \S\ref{subsec:FluxBreaking}.
+\item $\chi_{\left(\mathbf{3},\mathbf{2}\right)_{1/6}}^{\mathbf{133}}=0$ and $\chi_{\left(\mathbf{3},\mathbf{2}\right)_{1/6}}^{\mathbf{56}}=3$ for the total chiral
+spectrum.
+\item All three families of chiral $\left(\bar{\mathbf 3},\mathbf 1\right)_{1/3}$ and $\left(\mathbf 1,\mathbf 2\right)_{-1/2}$
+coming from the same copy, i.e. Eq.\ (\ref{eq:56samecopy}),
+to avoid exotic vector-like spectrum and couplings.
+\item The copy of bulk $\left(\bar{\mathbf 3},\mathbf 1\right)_{1/3}$ and $\left(\mathbf 1,\mathbf 2\right)_{-1/2}$
+that interacts with the chiral matter
+being itself non-chiral, i.e. Eq.\ (\ref{eq:133samecopy}), to avoid light vector-like exotics.
+\item $\left[c_{1}\left(L_{3}\right)\right]^{2}=-2$ for hypercharge flux,
+to remove the exotic $\left(\mathbf 3,\mathbf 2\right)_{-5/6}$.
+\end{itemize}
+As always, we set the flux associated to the non-flat fiber to zero.
+
+Now we write
+down an explicit F-theory model that satisfies all the above constraints.
+As in \cite{Li:2022aek}, we choose the base $B$ through the following
+procedure. We start with an auxilliary toric threefold $A$ with $h^{1,1}(A)=4$.
+Then the ambient fourfold $X$ is a $\mathbb P^1$-bundle over $A$ with a
+certain normal bundle, and $B$ is a certain hypersurface in $X$. The
+geometry of $B$ can be analyzed using the techniques in Appendix \ref{appendix:Hypersurfaces}.
+With appropriate choices in the above procedure, we can construct $B$
+containing a rigid $\Sigma$ with $r=4$ and nontrivial remainder flux.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{|c|c|}
+\hline 
+Toric ray & Divisor \tabularnewline
+\hline
+$(1,0,0,0)$ & $F_{E_1}+F_F$ \tabularnewline
+\hline
+$(0,1,0,0)$ & $F_{E_2}+F_F$ \tabularnewline
+\hline
+$(-1,-1,-1,0)$ & $F_F$ \tabularnewline
+\hline
+$(-1,0,-1,-3)$ & $F_{E_1}$ \tabularnewline
+\hline
+$(0,-1,-1,0)$ & $F_{E_2}$ \tabularnewline
+\hline
+$(0,0,-1,-4)$ & $F_\sigma$ \tabularnewline
+\hline
+$(0,0,1,0)$ & $F_\sigma+F_{E_1}+F_{E_2}+F_F$ \tabularnewline
+\hline
+$(0,0,0,-1)$ & $\sigma_A$ \tabularnewline
+\hline
+$(0,0,0,1)$ & $\sigma_A+4F_\sigma+3F_{E_1}$ \tabularnewline
+\hline 
+\end{tabular}
+\caption{The toric rays and the corresponding divisors in the toric
+construction of the ambient fourfold $X$.}
+\label{tableoftoricrays}
+\end{table}
+
+Let us first construct the ambient space $X$. 
+We choose $A$ to be a 
+$\mathbb{P}^{1}$-bundle over the del Pezzo surface $dP_{2}$, which has
+a toric description.
+Let us first introduce the notations. Within $dP_{2}$ i.e. blowup of
+$\mathbb{P}^{2}$ at two generic points, let $e_{1},e_{2}$ be the
+exceptional curves from the blowup, and $h=f+e_{1}+e_{2}$ be the
+hyperplane. The intersection numbers are $f^{2}=e_{1}^{2}=e_{2}^{2}=-1,f\cdot e_{1}=f\cdot e_{2}=1,e_{1}\cdot e_{2}=0$.
+Now on $A$, we denote $\sigma$ as the $dP_{2}$ section and $E_{1},E_{2},F$
+as the $\mathbb{P}^{1}$-fibers along $e_{1},e_{2},f$ respectively.
+We choose the normal bundle of the $\mathbb{P}^{1}$-bundle to be $N_{\sigma}=-h$,
+and the anticanonical class is $-K_{A}=2\sigma+3E_{1}+3E_{2}+4F$.
+The intersection numbers on $A$ follow straightforwardly from those
+on $dP_{2}$ and the relation $\sigma\cdot\left(\sigma+F+E_{1}+E_{2}\right)=0$.
+Finally we let the fourfold $X$ be a $\mathbb{P}^{1}$-bundle over $A$
+with normal bundle $N_{A}=-4\sigma-3E_{1}$. We denote $\sigma_{A}$ as the section
+and $F_{I}$ be the fiber along $I\in\left\{ \sigma,E_{1},E_{2},F\right\} $.
+The anticanonical class is $-K_{X}=2\sigma_{A}+6F_{\sigma}+6F_{E_{1}}+3F_{E_{2}}+4F_{F}$.
+Again, the intersection numbers follow from those on $A$ and the
+relation $\sigma_{A}\cdot\left(\sigma_{A}+4F_{\sigma}+3F_{E_{1}}\right)=0$. Note that with these choices of normal bundles, there is
+a unique triangulation such that $X$ is a 
+smooth and projective toric variety. The toric rays of $X$ are listed in Table \ref{tableoftoricrays}.
+
+We now choose the threefold base $B$ as a hypersurface in $X$ with
+irreducible class $B=\sigma_{A}+5F_{\sigma}+5F_{E_{1}}+2F_{E_{2}}+3F_{F}$.
+By abuse of notation, we use $B$ to denote both the base and its divisor
+class in $X$.
+By adjunction $-K_{B}=B\cdot\left(\sigma_{A}+F_{\sigma}+F_{E_{1}}+F_{E_{2}}+F_{F}\right)$.
+Using the techniques in Appendix \ref{appendix:Hypersurfaces}, one can
+check that $h^{1,1}(B)=h^{1,1}(X)=5$. 
+%In other words,
+In particular, in this situation
+ the divisors of $B$ are spanned by intersections in $X$. The
+intersection numbers
+of these divisors relevant to our purpose are
+\begin{equation}
+B\cdot\sigma_{A}\cdot F_{I}\cdot F_{J}=\left(\begin{array}{cccc}
+-2 & 1 & 1 & 0\\
+1 & -1 & 0 & 1\\
+1 & 0 & -1 & 1\\
+0 & 1 & 1 & -1
+\end{array}\right)\,.
+\end{equation}
+
+Now we consider the divisor $\Sigma=B\cdot\sigma_{A}$. It is also
+the hypersurface in $A$ with class $\sigma+2E_{1}+2E_{2}+3F$. This
+class is irreducible and does not have any base locus (considered as a
+hypersurface in $A$),
+ so it is a
+well-defined %rigid
+irreducible gauge divisor. We compute
+\begin{align}
+-K_{\Sigma}
+& =
+B\cdot\sigma_{A}\cdot\left(F_{\sigma}+F_{E_{1}}+F_{E_{2}}+F_{F}\right)\nonumber \\
+ & =\sigma_{A}\cdot\left(2F_{\sigma}\cdot F_{E_{1}}+2F_{\sigma}\cdot F_{E_{2}}+3F_{\sigma}\cdot F_{F}+3F_{E_{1}}\cdot F_{F}\right)\,,\\
+N_{\Sigma} & =B\cdot\sigma_{A}^{2}\nonumber \\
+ & =-\sigma_{A}\cdot\left(7F_{\sigma}\cdot F_{E_{1}}+4F_{\sigma}\cdot F_{E_{2}}+8F_{\sigma}\cdot F_{F}+3F_{E_{1}}\cdot F_{F}\right)\,.
+\end{align}
+Therefore by Eq.\ (\ref{eq:nonHiggsable}), we see that $\Sigma$ is indeed a rigid divisor supporting
+$E_{7}$. The matter curve is
+\begin{align}
+C_{\mathbf{56}}  & =\Sigma \cdot (-4K_B - 3 \Sigma)\\
+& =B\cdot\sigma_{A}\cdot\left(\sigma_{A}+4F_{\sigma}+4F_{E_{1}}+4F_{E_{2}}+4F_{F}\right)\nonumber \\
+ & =B\cdot\sigma_{A}\cdot\left(F_{E_{1}}+4F_{E_{2}}+4F_{F}\right)\,.
+\end{align}
+Notice that the divisor $E_{1}+4E_{2}+4F$ in $A$ is also
+irreducible and does not have any base locus. Therefore, $C_{\mathbf{56}}$
+is also irreducible with genus
+\begin{equation}
+g=1+\frac{1}{2}C_{\mathbf{56}}\cdot\left(C_{\mathbf{56}}+K_{\Sigma}\right)=0\,,
+\end{equation}
+which means that the matter curve is simply a $\mathbb{P}^{1}$.
+%On $\Sigma$, this matter curve self-intersects at $C_\mathbf{56}^2=7$ points,
+%so it can support a rank-3 Yukawa matrix without nonperturbative effects.
+
+We can now study the constraints on vertical flux. First, we study
+primitivity by expanding the K\"ahler
+form of $B$ using a basis of base divisors:
+\begin{align}
+\left[J_{B}\right]= & B\cdot(t_{1}\left(F_{E_{1}}+F_{F}\right)+t_{2}\left(F_{E_{2}}+F_{F}\right)+t_{3}\left(F_{E_{1}}+F_{E_{2}}+F_{F}\right)\nonumber \\
+ & +t_{4}\left(F_{\sigma}+F_{E_{1}}+F_{E_{2}}+F_{F}\right)+t_{5}\left(\sigma_{A}+4F_{\sigma}+4F_{E_{1}}+4F_{E_{2}}+4F_{F}\right)\,,
+\end{align}
+where $t_{1},t_{2},t_{3},t_{4},t_5$ are linear
+combinations of K\"ahler moduli,
+ and may be negative
+inside the K\"ahler cone of $B$
+in general. While determining the
+exact K\"ahler
+cone of a hypersurface in a toric variety can be subtle, the K\"ahler cone of $B$ must contain that of $X$
+ \cite{Demirtas:2018akl}.
+For simplicity, we look for a solution of the primitivity constraints in
+the K\"ahler cone of $X$ only.
+By a direct toric computation, one can check that the K\"ahler cone of
+$X$ is
+given by $t_{1},t_{2},t_{3},t_{4},t_{5}>0$. The independent $S_{i\alpha}$
+are $S_{i\sigma},S_{iE_{1}},S_{iE_{2}},S_{iF}$, where we have simplified
+the notation and denoted $S_{i\left(B\cdot F_{I}\right)}$ as $S_{iI}$.
+The primitivity condition is then
+\begin{equation}
+\label{eq:explicitprimitivity}
+t_{1}\left(\phi_{iE_{2}}+\phi_{i\sigma}\right)+\left(t_{2}+3t_{5}\right)\left(\phi_{iE_{1}}+\phi_{i\sigma}\right)+\left(t_{3}+t_{5}\right)\left(\phi_{iF}+2\phi_{i\sigma}\right)+t_{4}\left(\phi_{iF}+\phi_{iE_{1}}+\phi_{iE_{2}}\right)=0\,,
+\end{equation}
+for all $i$. A necessary but not sufficient condition for satisfying
+primitivity is
+that there must be
+some coefficients in Eq.\ (\ref{eq:explicitprimitivity}) with
+opposite signs for each $i$.
+Below we will find explicit solutions to primitivity and check that the
+solutions are within the K\"ahler cone.
+
+Next, we require the total chiral indices to be
+\begin{gather}
+\chi^{\mathbf{133}}_{(\mathbf 3,\mathbf 2)_{1/6}}=-2\left(n_{F}+n_{E_{1}}+n_{E_{2}}\right)=0\,,\\
+\chi^{\mathbf{56}}_{(\mathbf 3,\mathbf 2)_{1/6}}=-n_{F}-3n_{E_{1}}-5n_{\sigma}=3\,.
+\end{gather}
+Here the $n_I$ parameterize the fluxes through Eq. (\ref{eq:phi-n}).
+To understand what values of $n_{I}$ we should turn on to get the right
+total chiral spectrum,
+we should first look at flux quantization, since for $E_{7}$ models
+$c_{2}(\hat{Y})$ is not necessarily even. We can calculate $c_2(\hat Y)$
+using the techniques in \cite{Jefferson:2021bid}, which involve picking
+a particular resolution of the $E_7$ models, but the parity of 
+$c_2(\hat Y)$ is expected to be resolution-independent. We outline the
+procedure in Appendix \ref{appendix:Quantization}, while here we only apply the result, which
+tells us that we can turn on half-integers $n_{E_{1}},n_{F}$ and integers
+$n_{E_{2}},n_{\sigma}$ (similarly for $\phi_{6\alpha}$) to guarantee flux
+quantization. Note that these may not be the only choices of $n_I$, 
+since the structure of $H^4(\hat Y,\mathbb Z)$ is subtle and may 
+include elements with fractional coefficients. Also note that these choices of $n_I$
+do not necessarily mean that the vertical flux does not belong to $H^{4}(\hat{Y},\mathbb{Z})$,
+since as we will see its tadpole is still integer. Now with these choices
+of $n_I$, we see that
+an almost minimal flux configuration $\left(n_{\sigma},n_{E_{1}},n_{E_{2}},n_{F}\right)=\left(0,-3/2,0,3/2\right)$
+already gives the above two chiral indices and is consistent with primitivity.
+
+There are more flux conditions that constraint the values of $\phi_{5\alpha},\phi_{6\alpha}$.
+First, by flux quantization we should turn on half-integers $\phi_{6E_{1}},\phi_{6F}$
+and integers for the remaining parameters. Primitivity still constraints
+their values nontrivially. Moreover, to put the chiral matter into
+the copy $\left(b_{4},b_{5},b_{6}\right)=\left(1/2,1,1/2\right)$,
+we need to impose Eq.\ (\ref{eq:56samecopy}), or in terms of flux parameters
+\begin{equation}
+-\phi_{5F}-3\phi_{5E_{1}}-5\phi_{5\sigma}=12\,,\quad-\phi_{6F}-3\phi_{6E_{1}}-5\phi_{6\sigma}=6\,.
+\end{equation}
+We also need to avoid light vector-like exotics in the bulk
+copy $\left(b_{4},b_{5},b_{6}\right)=\left(2,2,1\right)$. Eq.\ (\ref{eq:133samecopy}) then leads
+to
+\begin{equation}
+\phi_{5F}+\phi_{5E_{1}}+\phi_{5E_{2}}=0\,.
+\end{equation}
+These are mild linear constraints on the flux parameters $\phi_{5\alpha},\phi_{6\alpha}$.
+Although there are multiple solutions to these linear constraints, we should seek for solutions with minimal
+tadpole. By a brute force search, we find that one of the optimal
+solutions is
+
+\begin{equation}
+\left(\phi_{5\sigma},\phi_{5E_{1}},\phi_{5E_{2}},\phi_{5F},\phi_{6\sigma},\phi_{6E_{1}},\phi_{6E_{2}},\phi_{6F}\right)=\left(0,-5,2,3,1,-\frac{7}{2},1,-\frac{1}{2}\right)\,,
+\end{equation}
+which consistently stabilizes the K\"ahler moduli at $t_{1}=t_{2}+3t_{5}=t_{3}+t_{5}=3t_{4}$.
+Together with $n_{I}$, this vertical flux gives a tadpole
+\begin{equation}
+\frac{1}{2}\left[G_{4}^{\mathrm{vert}}\right]\cdot\left[G_{4}^{\mathrm{vert}}\right]=32\,.
+\end{equation}
+As a comparison, if we do not impose Eqs. 
+(\ref{eq:133samecopy}) and (\ref{eq:56samecopy}) i.e. primitivity is the only constraint on $\phi_{5\alpha},\phi_{6\alpha}$,
+the minimal tadpole is
+\begin{equation}
+\frac{1}{2}\left[G_{4}^{\mathrm{vert}}\right]\cdot\left[G_{4}^{\mathrm{vert}}\right]=20\,,
+\end{equation}
+given by e.g.
+\begin{equation}
+\left(\phi_{5\sigma},\phi_{5E_{1}},\phi_{5E_{2}},\phi_{5F},\phi_{6\sigma},\phi_{6E_{1}},\phi_{6E_{2}},\phi_{6F}\right)=\left(0,-4,-1,5,1,-\frac{5}{2},-1,\frac{3}{2}\right)\,.
+\end{equation}
+Therefore, we see that the vertical flux we need to turn on is slightly
+non-generic.
+
+Let us now turn to remainder flux. It can be shown that $\Sigma$ is a del
+Pezzo surface $dP_6$ and supports remainder flux. First recall that
+$\Sigma$ is a hypersurface in $A$
+with class $\sigma+2E_1+2E_2+3F$. In other words, $\Sigma$ is the vanishing
+locus
+\begin{equation} \label{Sigmalocus}
+    xP+yP'=0\,,
+\end{equation}
+in $A$, where $P,P'$ are sections of $\mathcal O_A(2E_1+2E_2+3F),\mathcal O_A(E_1+E_2+2F)$ respectively, and $x,y$
+are the homogeneous coordinates of the $\mathbb P^1$ in $A$. For generic
+points in the $dP_2$, Eq.\ (\ref{Sigmalocus}) has a unique
+solution, representing a single point in $\mathbb P^1$. On the other hand,
+there are $\left(2e_{1}+2e_{2}+3f\right)\cdot\left(e_{1}+e_{2}+2f\right)=4$ points in $dP_2$ such that $P=P'=0$,
+and Eq.\ (\ref{Sigmalocus}) represents the whole $\mathbb P^1$.
+Therefore, the geometry of $\Sigma$ is $dP_2$ blown up in 4
+generic points i.e. a $dP_6$.
+
+To construct the remainder flux, notice that the four exceptional
+curves on $\Sigma$ from blowing up $dP_2$ (denoted by
+$e_3$ to $e_6$) are all $\mathbb P^1$
+fibers in $A$, hence all have the same class in $B$.  Therefore, we can
+choose e.g. $C_{\mathrm{rem}}=e_3-e_4$ (or any difference $e_i-e_j$ for 
+distinct $i,j=3,4,5,6$) with $C_{\mathrm{rem}}^2=-2$, and turn on the 
+remainder flux specified in \S\ref{subsec:vectorexotics}. Therefore, we need a total tadpole of
+36 to satisfy all the
+flux constraints. Using the techniques in \cite{Jefferson:2021bid}, we 
+find that $\chi(\hat{Y})=1176$
+and $\chi(\hat{Y})/24=49>36$, so tadpole cancellation
+is satisfied. Unfortunately, there seems to be not much room to achieve
+full moduli stabilization, but the situation should improve if we
+consider more complicated geometries.
+
+Having the full flux configuration, it is now straightforward to also
+compute the vector-like spectrum. For simplicity again we ignore the
+uncharged singlets. Since $C_{\mathbf{56}}$ is a $\mathbb{P}^{1}$, all vector-like
+pairs comes from the bulk of $\Sigma$. Using the
+formula for $n_{\beta}$ in \S\ref{subsec:Vectorlikematter}, we get the vector-like spectrum as in
+Table \ref{tableofvector}. It is clear that there are too many doublet
+and triplet Higgs that are not inert, and it is important to understand
+how the mass hierarchy is produced, such that we only see one doublet
+Higgs (pair) at the electroweak scale. There are also a number of light and inert vector-like exotics from the table.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline 
+$\left(\mathbf 1,\mathbf 2\right)_{-1/2,3,2,1}$ & 18 & $\left(\mathbf 1,\mathbf 2\right)_{1/2,-3,-2,-1}$ & $\mathbf{18}$\tabularnewline
+\hline 
+$\left(\mathbf 1,\mathbf 2\right)_{-1/2,-2,-2,-1}$ & $\mathbf{4}$ & $\left(\mathbf 1,\mathbf 2\right)_{1/2,2,2,1}$ & 4\tabularnewline
+\hline 
+$\left(\mathbf 1,\mathbf 2\right)_{-1/2,-2,-1,-1}$ & 19 & $\left(\mathbf 1,\mathbf 2\right)_{1/2,2,1,1}$ & 16\tabularnewline
+\hline 
+$\left(\mathbf 1,\mathbf 2\right)_{-1/2,-2,-1,0}$ & 24 & $\left(\mathbf 1,\mathbf 2\right)_{1/2,2,1,0}$ & 27\tabularnewline
+\hline 
+$\left(\bar{\mathbf 3},\mathbf 1\right)_{1/3,3,2,1}$ & 21 & $\left(\mathbf 3,\mathbf 1\right)_{-1/3,-3,-2,-1}$ & $\mathbf{21}$\tabularnewline
+\hline 
+$\left(\bar{\mathbf 3},\mathbf 1\right)_{1/3,-2,-2,-1}$ & $\mathbf{3}$ & $\left(\mathbf 3,\mathbf 1\right)_{-1/3,2,2,1}$ & 3\tabularnewline
+\hline 
+$\left(\bar{\mathbf 3},\mathbf 1\right)_{1/3,-2,-1,-1}$ & 16 & $\left(\mathbf 3,\mathbf 1\right)_{-1/3,2,1,1}$ & 13\tabularnewline
+\hline 
+$\left(\bar{\mathbf 3},\mathbf 1\right)_{1/3,-2,-1,0}$ & 21 & $\left(\mathbf 3,\mathbf 1\right)_{-1/3,2,1,0}$ & 24\tabularnewline
+\hline 
+$\left(\bar{\mathbf 3},\mathbf 1\right)_{-2/3,-1,-1,-1}$ & 6 & $\left(\mathbf 3,\mathbf 1\right)_{2/3,1,1,1}$ & 3\tabularnewline
+\hline 
+$\left(\bar{\mathbf 3},\mathbf 1\right)_{-2/3,-1,-1,0}$ & 1 & $\left(\mathbf 3,\mathbf 1\right)_{2/3,1,1,0}$ & 4\tabularnewline
+\hline 
+$\left(\bar{\mathbf 3},\mathbf 1\right)_{-2/3,-1,0,0}$ & 19 & $\left(\mathbf 3,\mathbf 1\right)_{2/3,1,0,0}$ & 19\tabularnewline
+\hline 
+$\left(\mathbf 3,\mathbf 2\right)_{1/6,-1,-1,-1}$ & 5 & $\left(\bar{\mathbf 3},\mathbf 2\right)_{-1/6,1,1,1}$ & 2\tabularnewline
+\hline 
+$\left(\mathbf 3,\mathbf 2\right)_{1/6,-1,-1,0}$ & 0 & $\left(\bar{\mathbf 3},\mathbf 2\right)_{-1/6,1,1,0}$ & 3\tabularnewline
+\hline 
+$\left(\mathbf 3,\mathbf 2\right)_{1/6,-1,0,0}$ & 16 & $\left(\bar{\mathbf 3},\mathbf 2\right)_{-1/6,1,0,0}$ & 16\tabularnewline
+\hline 
+$\left(\mathbf 3,\mathbf 2\right)_{-5/6,0,0,0}$ & 0 & $\left(\bar{\mathbf 3},\mathbf 2\right)_{5/6,0,0,0}$ & 0\tabularnewline
+\hline 
+$\left(\mathbf 1,\mathbf 1\right)_{1,-1,-1,-1}$ & 6 & $\left(\mathbf 1,\mathbf 1\right)_{-1,1,1,1}$ & 3\tabularnewline
+\hline 
+$\left(\mathbf 1,\mathbf 1\right)_{1,-1,-1,0}$ & 1 & $\left(\mathbf 1,\mathbf 1\right)_{-1,1,1,0}$ & 4\tabularnewline
+\hline 
+$\left(\mathbf 1,\mathbf 1\right)_{1,-1,0,0}$ & 15 & $\left(\mathbf 1,\mathbf 1\right)_{-1,1,0,0}$ & 15\tabularnewline
+\hline 
+\end{tabular}
+\caption{The representations and multiplicities of vector-like matter
+originated from the adjoint $\mathbf{133}$ on the bulk of gauge divisor.
+Only the bold multiplicities correspond to fields interacting with the
+SM chiral matter without exponential suppression. All the other fields
+are inert vector-like exotics. Note that there are 
+nontrivial linear relations between these numbers implied
+by the formulas in \S\ref{subsec:Vectorlikematter}.}
+\label{tableofvector}
+\end{table}
+
+In conclusion, we have obtained an explicit F-theory model with the SM gauge
+group from rigid $E_{7}$, three families of SM chiral
+matter with qualitatively standard Yukawa couplings and suppressed proton decay,
+and excess numbers of heavy Higgs with some doublet-triplet splitting.
+% ---- pheno.tex lines 3340,3403 ----
+\label{appendix:Quantization}
+
+In this Appendix, we compute $c_2(\hat Y)$ and determine the impact of
+flux quantization on the vertical flux parameters in \S\ref{sec:ExplicitConstruction}. The 
+computation of $c_2(\hat Y)$ involves an explicit choice of resolution. 
+We consider the singular Weierstrass model in Eq.\ (\ref{eq:e7}), and
+resolve it by performing blowups. We denote
+\begin{equation}
+    Y_1\stackrel{(x,y,s|e_{1})}{\longrightarrow}Y\,,
+\end{equation}
+as the blowup from $Y$ to $Y_1$ by the redefinition
+\begin{equation}
+    x\rightarrow xe_1\,,\quad y\rightarrow ye_1\,,\quad s\rightarrow se_1\,.
+\end{equation}
+The resulting locus $e_1=0$ is a divisor in the ambient
+space, denoted by $E_1$. Using the same notation, we can then
+write down the resolution as the following steps \cite{Esole:2017kyr,Bhardwaj_2019,Jefferson:2021bid}:
+\begin{equation}
+    \hat Y\stackrel{(e_4,e_5|e_7)}{\longrightarrow}Y_6\stackrel{(e_2,e_4|e_6)}{\longrightarrow}Y_5\stackrel{(e_2,e_3|e_5)}{\longrightarrow}Y_4\stackrel{(y,e_3|e_4)}{\longrightarrow}Y_3\stackrel{(x,e_2|e_3)}{\longrightarrow}Y_2\stackrel{(y,e_1|e_2)}{\longrightarrow}Y_1\stackrel{(x,y,s|e_1)}{\longrightarrow}Y\,.
+\end{equation}
+This resolution smooths out all singularities on $Y$ up to codimension
+3. The exceptional divisors on $\hat Y$ are given by
+\begin{align}
+    D_1 &= (E_1-E_2)\cap \hat Y\,, \nonumber \\
+    D_2 &= (-E_1+2E_2-E_3-E_5-E_6)\cap \hat Y\,, \nonumber \\
+    D_3 &= (E_1-2E_2+E_3+2E_5+E_6-E_7)\cap \hat Y\,, \nonumber \\
+    D_4 &= E_7\cap \hat Y\,, \nonumber \\
+    D_5 &= (E_3-E_4-E_5)\cap \hat Y\,, \nonumber \\
+    D_6 &= (-E_3+2E_4+E_5-E_6-E_7)\cap \hat Y\,, \nonumber \\
+    D_7 &= (-E_1+2E_2-E_3-2E_5+E_7)\cap \hat Y\,.
+\end{align}
+Using the above information, we can then compute $c_2(\hat Y)$ using the
+techniques in \cite{Esole:2017kyr,Jefferson:2021bid}. The computation
+involves a pushforward formula from $\hat Y$ to $Y$ for the total Chern
+class, and homology relations to relate all $D_i\cdot D_j$ to $D_i\cdot D_\alpha$. The result is
+\begin{align}
+[c_{2}(\hat Y)] & =  [c_{2}(B)]+11\pi^{*}K_{B}^{2}\nonumber \\
+& +\left(-12D_{0}+14D_{1}+30D_{2}+48D_{3}+41D_{4}+28D_{5}+17D_{6}+27D_{7}\right)\cdot\pi^{*}K_{B}\nonumber \\
+ & +\left(2D_{1}+6D_{2}+12D_{3}+12D_{4}+8D_{5}+6D_{6}+8D_{7}\right)\cdot\pi^{*}\Sigma\,.
+\end{align}
+It is known that the first row of the above is even \cite{Collinucci:2010gz}. Therefore, the potentially odd terms are
+$D_i\cdot\pi^* K_B$ for $i=4,6,7$. To determine the parity of these terms, it is
+more convenient to work with their pushforward
+$\pi_*(D_i\cdot\pi^*K_B)=\Sigma\cdot K_B$.
+For the model in \S\ref{sec:ExplicitConstruction}, we calculate
+\begin{equation}
+\Sigma\cdot K_{B}=K_{\Sigma}+N_{\Sigma}=-\sigma_{A}\cdot\left(9F_{\sigma}\cdot F_{E_{1}}+6F_{\sigma}\cdot F_{E_{2}}+11F_{\sigma}\cdot F_{F}+6F_{E_{1}}\cdot F_{F}\right)\,,
+\end{equation}
+which has odd coefficients. Notice that
+\begin{equation}
+\Sigma\cdot\left.(F_{E_1}+F_F)\right|_B=B\cdot\sigma_{A}\cdot\left(F_{E_{1}}+F_{F}\right)=\sigma_{A}\cdot\left(F_{\sigma}\cdot F_{E_{1}}+F_{\sigma}\cdot F_{F}+2F_{E_{1}}\cdot F_{F}\right)\,,
+\end{equation}
+has the same parity as $\Sigma\cdot K_B$, so the pullback
+\begin{equation}
+    (D_4+D_6+D_7)\cdot\pi^*\left.(F_{E_1}+F_F)\right|_B\,,
+\end{equation}
+has the same parity as $[c_2(\hat Y)]$. We see that flux quantization as
+in Eq. (\ref{quantization}) can be satisfied by turning on half-integer $\phi_{iE_1}$ and $\phi_{iF}$ for $i=4,6,7$. From Eq. (\ref{eq:phi-n}),
+this is the same as half-integer flux parameters $n_{E_1},n_F,\phi_{6E_1},\phi_{6F}$.
+
+\bibliography{references}
+\bibliographystyle{JHEP}
+
+\end{document}

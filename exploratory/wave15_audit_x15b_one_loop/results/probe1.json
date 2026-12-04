@@ -1,0 +1,119 @@
+{
+ "born": {
+  "equal_exact_J_le_40": true,
+  "opposite_exact_n_le_40": true,
+  "jacobi08_normalisation": true,
+  "legendre_normalisation": true,
+  "spot_values": {
+   "h0_J0": "0",
+   "h0_J2": "-3",
+   "h0_J4": "-25/6",
+   "h4_J4": "-363/140",
+   "h4_J5": "-269/70",
+   "h4_J6": "-1859/420"
+  }
+ },
+ "disc": {
+  "max_rel_err_s_rim": 1.0395034043327296e-13,
+  "max_rel_err_u_rim": 1.3996600144561265e-13,
+  "samples": 25
+ },
+ "running": {
+  "g0": {
+   "direction": "363*s/140",
+   "inside_symmetric_basis": false
+  },
+  "g2": {
+   "direction": "s*(3267*s**2 - 3733*s*t - 3733*t**2)/630",
+   "inside_symmetric_basis": false
+  },
+  "g3": {
+   "direction": "(1260*s**4 + 233*s**3*t + 513*s**2*t**2 + 560*s*t**3 + 280*t**4)/1260",
+   "inside_symmetric_basis": false
+  },
+  "g4": {
+   "direction": "s*(35937*s**4 - 54546*s**3*t - 145813*s**2*t**2 - 182534*s*t**3 - 91267*t**4)/3465",
+   "inside_symmetric_basis": false
+  },
+  "g0_equals_H7_s": true
+ },
+ "scheme": {
+  "equal": {
+   "0": {
+    "projected": 95.4341521730942,
+    "predicted": 95.43416598861117,
+    "rel": 1.447648944443268e-07
+   },
+   "2": {
+    "projected": 58.48761449924432,
+    "predicted": 58.48763431471834,
+    "rel": 3.3879766640189526e-07
+   },
+   "4": {
+    "projected": 46.550060403959264,
+    "predicted": 46.550094219315575,
+    "rel": 7.26429384904043e-07
+   },
+   "6": {
+    "projected": 39.74310843946438,
+    "predicted": 39.74316425458622,
+    "rel": 1.404395520306426e-06
+   },
+   "8": {
+    "projected": 35.11040696750278,
+    "predicted": 35.1104927822074,
+    "rel": 2.444132731094923e-06
+   },
+   "10": {
+    "projected": 31.661368566823022,
+    "predicted": 31.661492380837654,
+    "rel": 3.91055523032133e-06
+   }
+  },
+  "opposite": {
+   "4": {
+    "projected": 31.48700396715097,
+    "predicted": 31.48698741890394,
+    "rel_abs": 5.255582825530086e-07,
+    "sign": 1
+   },
+   "5": {
+    "projected": 24.86346558262127,
+    "predicted": 24.86345403446198,
+    "rel_abs": 4.6446319459239664e-07,
+    "sign": 1
+   },
+   "6": {
+    "projected": 22.03983844756243,
+    "predicted": 22.03983289950018,
+    "rel_abs": 2.517288708902477e-07,
+    "sign": 1
+   },
+   "7": {
+    "projected": 20.077308664537988,
+    "predicted": 20.077310116577575,
+    "rel_abs": 7.23224165919966e-08,
+    "sign": 1
+   },
+   "8": {
+    "projected": 18.61584599458937,
+    "predicted": 18.615855446730343,
+    "rel_abs": 5.077467966748245e-07,
+    "sign": 1
+   },
+   "9": {
+    "projected": 17.43873348269848,
+    "predicted": 17.438751934934384,
+    "rel_abs": 1.0581167718109477e-06,
+    "sign": 1
+   },
+   "10": {
+    "projected": 16.459179395299667,
+    "predicted": 16.459207847617296,
+    "rel_abs": 1.7286565607285585e-06,
+    "sign": 1
+   }
+  },
+  "E": 0.001
+ }
+}

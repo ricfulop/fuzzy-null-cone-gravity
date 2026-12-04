@@ -1,0 +1,232 @@
+{
+ "file": "X16BAudit.lean",
+ "base": {
+  "exit": 0,
+  "errors": 0,
+  "warnings": 0,
+  "theorem_count": 36,
+  "theorems": [
+   "jStar_tight",
+   "loose_are_combinations",
+   "jStar_on_loose",
+   "kbar_on_extremal",
+   "kbar_on_loose",
+   "kahler_count",
+   "kahler_gens_nef",
+   "mk_symmetric",
+   "kbar_jStar_curve",
+   "kbar_jStar_sq",
+   "kbar_jStar_interior",
+   "kahler_pairs_nonneg",
+   "qInt_matches_MK",
+   "psum_nonneg_lin",
+   "psum_nonneg",
+   "certificate",
+   "tau_lower_bound",
+   "tau_attained",
+   "tau_equality_ray",
+   "unit_stretch_excluded",
+   "window_c_squared",
+   "window_decimal",
+   "hodge_chi",
+   "chern_chi",
+   "batyrev_and_stw",
+   "tadpole",
+   "tadpole_alt",
+   "chi_eff",
+   "divisor_chi",
+   "instanton_rank3",
+   "gks_s_one",
+   "gks_s_two_pi",
+   "gks_s_four_pi_sq",
+   "z6_rule_fields",
+   "z6_vacuous",
+   "rpv_allowed"
+  ],
+  "sorry": 0,
+  "native_decide": 0,
+  "imports": [],
+  "axioms": {
+   "jStar_tight": [
+    "propext"
+   ],
+   "loose_are_combinations": [
+    "propext"
+   ],
+   "jStar_on_loose": [
+    "propext"
+   ],
+   "kbar_on_extremal": [
+    "propext"
+   ],
+   "kbar_on_loose": [
+    "propext"
+   ],
+   "kahler_gens_nef": [
+    "propext"
+   ],
+   "mk_symmetric": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kbar_jStar_curve": [
+    "propext"
+   ],
+   "kbar_jStar_sq": [
+    "propext"
+   ],
+   "kbar_jStar_interior": [
+    "propext"
+   ],
+   "kahler_pairs_nonneg": [
+    "propext"
+   ],
+   "qInt_matches_MK": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "psum_nonneg_lin": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "psum_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "certificate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "tau_lower_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "tau_attained": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "tau_equality_ray": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "unit_stretch_excluded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "window_c_squared": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "instanton_rank3": [
+    "propext"
+   ],
+   "gks_s_two_pi": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "gks_s_four_pi_sq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "z6_vacuous": [
+    "Quot.sound",
+    "propext"
+   ],
+   "rpv_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "kahler_count": [],
+   "window_decimal": [],
+   "hodge_chi": [],
+   "chern_chi": [],
+   "batyrev_and_stw": [],
+   "tadpole": [],
+   "tadpole_alt": [],
+   "chi_eff": [],
+   "divisor_chi": [],
+   "gks_s_one": [],
+   "z6_rule_fields": []
+  },
+  "axioms_union": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "axioms_ok": true,
+  "printed_axioms_for_all": true,
+  "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+ },
+ "mutations": [
+  {
+   "mutation": "J_* last entry 6 -> 5",
+   "target_theorem": "jStar_tight",
+   "exit": 1,
+   "broke": true,
+   "first_error_line": 83
+  },
+  {
+   "mutation": "Mori-interior weight mu_0 25 -> 24",
+   "target_theorem": "kbar_jStar_interior",
+   "exit": 1,
+   "broke": true,
+   "first_error_line": 110
+  },
+  {
+   "mutation": "Q coefficient of x7^2: -2 -> -3",
+   "target_theorem": "certificate",
+   "exit": 1,
+   "broke": true,
+   "first_error_line": 208
+  },
+  {
+   "mutation": "unit-stretch threshold 26 -> 85",
+   "target_theorem": "unit_stretch_excluded",
+   "exit": 1,
+   "broke": true,
+   "first_error_line": 266
+  },
+  {
+   "mutation": "copositive term 8 L0^2 -> 7 L0^2 in certificate",
+   "target_theorem": "certificate",
+   "exit": 1,
+   "broke": true,
+   "first_error_line": 204
+  },
+  {
+   "mutation": "tadpole N_D3 22 -> 21",
+   "target_theorem": "tadpole",
+   "exit": 1,
+   "broke": true,
+   "first_error_line": 291
+  },
+  {
+   "mutation": "hypercharge 6Y of Q 1 -> 2",
+   "target_theorem": "z6_rule_fields",
+   "exit": 1,
+   "broke": true,
+   "first_error_line": 338
+  },
+  {
+   "mutation": "window decimal 5564 -> 5563",
+   "target_theorem": "window_decimal",
+   "exit": 1,
+   "broke": true,
+   "first_error_line": 277
+  }
+ ],
+ "live_mutations": 8
+}

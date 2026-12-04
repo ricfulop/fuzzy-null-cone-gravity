@@ -1,0 +1,78 @@
+{
+  "brief_sha256": "d4d850a73f4010ce5d987ea283690678736149723d5666932327f291d58d3cd5",
+  "model_scope": "Global explicit Type IIB CY and O3/O7 orientifold with visible D7 or fractional D3 chirality and an LVS or KKLT stabilization proposal. Mandatory boundary controls retained even when an eligibility criterion fails. Shared topology can have different brane phases; keep named phases identifiable. Freeze papers plus all distinct stabilization geometries or chiral phases explicitly developed within each. New search hits require a recorded post-freeze extension before arithmetic.",
+  "papers": {
+    "2106.11964": "Model I (small and extended), Model II and Appendix B geometries",
+    "1312.0014": "dP6 example",
+    "1206.5237": "D3 del Pezzo, global brane completions",
+    "1304.0022": "D3/D7 explicit global models and variants",
+    "1304.2771": "D-brane web sectors on its global geometries",
+    "1706.06128": "global orientifolded quiver",
+    "1110.3333": "D7 global chiral examples",
+    "1107.0383": "chiral eligibility check on K3-fibred examples",
+    "1709.01518": "global chiral Fibre Inflation cases",
+    "2412.08723": "chiral Fibre Inflation plus anti-D3",
+    "1611.04612": "global Fibre Inflation comparator",
+    "2206.12889": "K3-fibred anti-D3 comparator",
+    "2010.15903": "2202.04087 numerical control, 2201.03572 same background",
+    "1208.3208": "2202.04087 large-tadpole comparator",
+    "2609.35985": "h11=2 catalog, printed NL1–NL5 and local cases; §6 reuses 2106.11964 I and 1706.06128",
+    "1512.04558": "T-brane proposal",
+    "1509.06918": "explicit racetrack comparators",
+    "2406.13751": "KKLT candidate vacua",
+    "2410.22400": "KKLT Ex Nihilo",
+    "2406.01694": "perturbative LVS applicability check",
+    "2405.06738": "perturbative LVS applicability check",
+    "2604.19250": "assisted Fibre Inflation applicability check"
+  },
+  "controls": {
+    "model_I": {
+      "chi": [
+        -56,
+        -96
+      ],
+      "kappa": [
+        4,
+        4
+      ],
+      "tau_string_rounded": [
+        0.2746,
+        0.3934
+      ],
+      "threshold_rounded": 1100.6
+    },
+    "enlarged": {
+      "corrected_chi": -2000,
+      "kappa": [
+        4,
+        4
+      ]
+    }
+  },
+  "normalization": "chi=2(h11-h21); chi_hat=chi+2*D_O7^3, total O7 class in the applicable sourced convention. Separate bare diagnostic is labeled. See 2106.11964 Eq. 5.47 and 2609.35985 Eq. 2.4. Signed xi=-chi_hat*zeta(3)/(2*(2*pi)^3); only xi>0 admits the tested leading branch.",
+  "criteria": {
+    "T1": {
+      "PASS": "Every participating resolved small cycle has tau_str >= 2 at leading order on the specified branch.",
+      "FAIL": "Proven below the diagnostic on the entire specified leading branch, including an all-cycles bound, or proven absence of a positive branch of this potential.",
+      "OPEN": "Inputs, applicability, or recomputation incomplete. KKLT needs its own stationarity data."
+    },
+    "T2": {
+      "PASS": "All participating curvature magnitudes chi(S)/24 strictly below the respective tree volume.",
+      "FAIL": "At least one exceeds tree magnitude. Exact equality records the boundary without positive control.",
+      "OPEN": "Use only as missing-data marker when the comparison is undefined/unavailable."
+    },
+    "T3": {
+      "PASS": "Explicit three-family chiral spectrum (family counting in a specified visible representation).",
+      "FAIL": "No explicit sector in a model explicitly built without one, or the explicit chiral visible sector does not have three families.",
+      "OPEN": "Claimed but no explicit spectrum verified."
+    }
+  },
+  "database": {
+    "source": "https://hep.itp.tuwien.ac.at/~kreuzer/pub/misc/alltoric.spec.gz",
+    "raw_delta": 275,
+    "min_h11": 2,
+    "eligibility": "Hodge count uses raw chi only. A POSSIBLE grade needs a documented topology/orientifold window with enough negative corrected chi at the rounded 550-per-cycle filter and adequate h11 (>=3 for a separate collapsed D3 surface, >=2 as a D7 topology lead), even if chiral data and stabilization remain open. Quote separately the exact kappa-dependent threshold and the upper-envelope raw count. Hodge data alone cannot certify corrected chi."
+  },
+  "verdict_rule": "Prefer a published eligible model with T1 and T3 PASS. Otherwise use a documented database POSSIBLE grade. Otherwise recommend scoped NO-REOPEN among screened evidence, with unresolved rows/possibilities reported. No construction launched; closure belongs to user's Gate ii. Zero conditional falsifier tests charged.",
+  "synthetic_reachability": "Positive physical class via enlarged chi plus three-family PASS; a database-supported synthetic row reaches the POSSIBLE branch; baseline below-threshold row and absent database support reach NO-REOPEN."
+}

@@ -1,0 +1,288 @@
+{
+  "track_commit": "7ae8031a5e100f925038c4944a8cf8ba3e92a8ed",
+  "archive_files": 45,
+  "track_mirror_mismatches_excluding_untracked": [],
+  "untracked_log_sha256": {
+    "data/exterior_grid.log": "208adccd3f47d0b77009e8781a920786addd3bbc7d7fd7fd15ac885d8afda4fe",
+    "data/reproduce_lean_mutations.log": "804348e5819fe173a766aa449567eb4cf478cc50efdc977bd67aa41a5d8a6ce7",
+    "data/reproduce_make_figures.log": "98c4a04a2da8480690aa721a58bbace0fb2ba12198bb65a8d243e17179b9662c",
+    "data/reproduce_pytest.log": "bfc86945a66bfc3ca8b93f722c283dc924309d81f6135e2a6cc3279b2d4886f5",
+    "data/reproduce_run_scans.log": "54741ddd4f0190404a528b89bc6943d10b8510b6b7a5b1856641f5ce2d69ab94",
+    "data/reproduce_run_templates.log": "0947b086b4b39747d1ea8b2ff7037ace5155b1e5c761fba3d3cd54fb4ac32891",
+    "data/reproduce_run_wall_checks.log": "66353bef2870aaa8befd721968e2e05c3707f114642910beeca0aaab4eba7267",
+    "data/reproduce_validate_exterior.log": "a3e00600ed3680cf4016824381d6ad2291121699047cf3993be615fc2d5c4347",
+    "data/validate_exterior.log": "1155be3a710b81a78436d70b4cc251063311d7853b35e50382f68bf908657a7a"
+  },
+  "parent_chain": {
+    "7ae8031a5e100f925038c4944a8cf8ba3e92a8ed": "6cc111e3f38354f4145a24c69f1e7b0ac3544b08",
+    "6cc111e3f38354f4145a24c69f1e7b0ac3544b08": "35f67a9beda43ede9f3e26620517ffbb4a975e1b"
+  },
+  "quarantine_ancestor_exit_codes": {
+    "35f67a9beda43ede9f3e26620517ffbb4a975e1b": 1,
+    "6cc111e3f38354f4145a24c69f1e7b0ac3544b08": 1,
+    "7ae8031a5e100f925038c4944a8cf8ba3e92a8ed": 1,
+    "HEAD": 1
+  },
+  "imports": [
+    "__future__",
+    "ast",
+    "echo",
+    "json",
+    "kerr_core",
+    "lean_mutations",
+    "math",
+    "matplotlib",
+    "matplotlib.pyplot",
+    "matplotlib.ticker",
+    "mpmath",
+    "numpy",
+    "os",
+    "pytest",
+    "run_templates",
+    "scipy",
+    "scipy.interpolate",
+    "scipy.optimize",
+    "shutil",
+    "struct",
+    "subprocess",
+    "sys",
+    "tempfile",
+    "teukolsky_radial",
+    "time",
+    "wall_model"
+  ],
+  "tracked_kerr_blob_overlap": [],
+  "same_template_numeric_payload": true,
+  "track_pytest": {
+    "returncode": 0,
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0,
+    "warning": 0,
+    "error": 0,
+    "failures": []
+  },
+  "track_lean": {
+    "baseline": {
+      "returncode": 0,
+      "n_theorems": 21,
+      "n_axiom_lines": 21,
+      "axioms_within_standard": true,
+      "warnings": 0,
+      "sorry": 0,
+      "native_decide": 0
+    },
+    "mutations": [
+      {
+        "name": "drude_modulus_85_to_86",
+        "returncode": 1,
+        "rejected": true,
+        "first_error": "Track16E.lean:69:79: error: Tactic `decide` proved that the proposition"
+      },
+      {
+        "name": "passivity_hypothesis_flipped",
+        "returncode": 1,
+        "rejected": true,
+        "first_error": "Track16E.lean:38:2: error: omega could not prove the goal:"
+      },
+      {
+        "name": "echo_series_exponent",
+        "returncode": 1,
+        "rejected": true,
+        "first_error": "Track16E.lean:89:2: error: `grind` failed"
+      },
+      {
+        "name": "stability_sample_tightened",
+        "returncode": 1,
+        "rejected": true,
+        "first_error": "Track16E.lean:98:63: error: Tactic `decide` proved that the proposition"
+      },
+      {
+        "name": "kms_ratio_dropped_q",
+        "returncode": 1,
+        "rejected": true,
+        "first_error": "Track16E.lean:75:4: error: `grind` failed"
+      },
+      {
+        "name": "matching_identity_sign",
+        "returncode": 1,
+        "rejected": true,
+        "first_error": "Track16E.lean:54:18: error: `grind` failed"
+      },
+      {
+        "name": "gap_instability_needs_strict_amplification",
+        "returncode": 1,
+        "rejected": true,
+        "first_error": "Track16E.lean:136:2: error: `grind` failed"
+      },
+      {
+        "name": "dissipation_bound_needs_superradiance",
+        "returncode": 1,
+        "rejected": true,
+        "first_error": "Track16E.lean:142:56: error: `grind` failed"
+      }
+    ],
+    "live_mutations": 8,
+    "compiler": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "returncode": 0,
+    "axioms_observed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "explicit_imports": []
+  },
+  "track_flux_replay": [
+    {
+      "a": 0.69,
+      "Momega": 0.12,
+      "greybody": -1.7839151260254007e-05,
+      "cons_bh": 3.0814879110195774e-32,
+      "cons_inf": 2.5583670506367097e-26,
+      "wronskian_mismatch": 3.887937560235622e-27
+    },
+    {
+      "a": 0.69,
+      "Momega": 0.44,
+      "greybody": 0.01927518382133542,
+      "cons_bh": 9.244463733058732e-33,
+      "cons_inf": 1.8335839146698012e-26,
+      "wronskian_mismatch": 2.8921327987084563e-26
+    },
+    {
+      "a": 0.69,
+      "Momega": 0.6,
+      "greybody": 0.933570002130691,
+      "cons_bh": 4.988025355744609e-20,
+      "cons_inf": 5.2734266152594517e-20,
+      "wronskian_mismatch": 4.5637585288825425e-26
+    },
+    {
+      "a": 0.79,
+      "Momega": 0.12,
+      "greybody": -2.4979271232496098e-05,
+      "cons_bh": 9.244463733058732e-33,
+      "cons_inf": 1.777339210648312e-26,
+      "wronskian_mismatch": 8.317419908486534e-27
+    },
+    {
+      "a": 0.79,
+      "Momega": 0.44,
+      "greybody": -0.010553926016976063,
+      "cons_bh": 1.617781153285278e-32,
+      "cons_inf": 7.501602366200445e-26,
+      "wronskian_mismatch": 6.834369551041538e-26
+    },
+    {
+      "a": 0.79,
+      "Momega": 0.6,
+      "greybody": 0.6698680119221806,
+      "cons_bh": 1.2402988841853799e-31,
+      "cons_inf": 4.501770957409371e-26,
+      "wronskian_mismatch": 8.617737241547214e-26
+    }
+  ],
+  "data_mutations": [
+    {
+      "file": "data/qnm_validation.json",
+      "keys": [
+        "rows",
+        0,
+        "rel_err"
+      ],
+      "before": 9.227008178944281e-08,
+      "after": 0.01,
+      "purpose": "reject a false reported residual",
+      "caught": true,
+      "returncode": 1,
+      "passed": 48,
+      "failed": 1,
+      "skipped": 0,
+      "warning": 0,
+      "error": 0,
+      "failures": [
+        "test_wave16_track16e.py::test_qnm_validation_file - assert 0.01 < 1e-07"
+      ]
+    },
+    {
+      "file": "data/bh_grid_a0p79.json",
+      "keys": [
+        "rows",
+        20,
+        "greybody"
+      ],
+      "before": -0.00029350450080224574,
+      "after": 0.5,
+      "purpose": "test a corrupt underlying scattering row",
+      "caught": false,
+      "returncode": 0,
+      "passed": 49,
+      "failed": 0,
+      "skipped": 0,
+      "warning": 0,
+      "error": 0,
+      "failures": []
+    },
+    {
+      "file": "data/wall_checks.json",
+      "keys": [
+        "paley_wiener",
+        "max_abs_modulus_diff_C_vs_boltzmann_on_pm3p4"
+      ],
+      "before": 0.13825571137655523,
+      "after": 0.25,
+      "purpose": "reject an incorrect reported thermal mismatch",
+      "caught": true,
+      "returncode": 1,
+      "passed": 48,
+      "failed": 1,
+      "skipped": 0,
+      "warning": 0,
+      "error": 0,
+      "failures": [
+        "test_wave16_track16e.py::test_wall_checks_file - assert 0.25 < 0.15"
+      ]
+    },
+    {
+      "file": "echo_template.json",
+      "keys": [
+        "remnants",
+        "GW190519_153544",
+        "M_detector_Msun"
+      ],
+      "before": 145.44,
+      "after": 210.0,
+      "purpose": "test a corrupt underlying remnant mass",
+      "caught": false,
+      "returncode": 0,
+      "passed": 49,
+      "failed": 0,
+      "skipped": 0,
+      "warning": 0,
+      "error": 0,
+      "failures": []
+    },
+    {
+      "file": "data/eps_scan.json",
+      "keys": [
+        "GW150914",
+        "rows",
+        0,
+        "phase_rad"
+      ],
+      "before": 2.7796208574652437,
+      "after": 0.0,
+      "purpose": "test a corrupt underlying phase",
+      "caught": true,
+      "returncode": 1,
+      "passed": 48,
+      "failed": 1,
+      "skipped": 0,
+      "warning": 0,
+      "error": 0,
+      "failures": [
+        "test_wave16_track16e.py::test_mutation_phase_locking_wrong_sign_detected"
+      ]
+    }
+  ]
+}

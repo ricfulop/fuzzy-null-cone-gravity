@@ -1,0 +1,85 @@
+{
+  "from": "Wave 14 Gate 3 (Paper II nonlinear corner and causal-diamond regulator)",
+  "to": "Wave 14 Gate 6 (evolving w(z) dark energy)",
+  "regulator": {
+    "paper": "Paper II",
+    "name": "causal-diamond impact-parameter projector b = 2J/m <= b_D",
+    "b_D_star_bracket_inverse_gap_units": [
+      40.0,
+      45.0
+    ],
+    "paper1_regulator_used": false,
+    "note": "Paper I's nonlinear regulator is not used and is not equated with this one (AGENTS.md)."
+  },
+  "derived": {
+    "mean_level": "Friedmann with Lambda as integration constant; A/A_Lambda = 1 - Omega_m(a) (Lambda-CDM)",
+    "fluctuation_amplitude_delta_w": 1.236800271619847e-61,
+    "fluctuation_relation": "delta w ~ delta A/A = sqrt(Gamma/(4 pi)) l_P H, Gamma = 12.8510"
+  },
+  "falsification_rule": {
+    "noninteracting_dark_sector": "w(z) >= -1 at every z; any phantom epoch (w < -1) falsifies the monotone II_1 relaxation branch",
+    "interacting_dark_sector": "only dH/dt <= 0 (total NEC); an epoch with dH/dt > 0 falsifies the GSL version"
+  },
+  "candidate_for_gate6": {
+    "form": "d rho_DE/dt = -Gamma_r (rho_DE - rho_inf), Gamma_r constant; w = -1 + Gamma_r (rho_DE - rho_inf)/(3 H rho_DE)",
+    "status": "ansatz consistent with the monotone-trace rule; amplitude epsilon and rate Gamma_r/H_inf are free (not derived)",
+    "stability": "canonical scalar realisation, c_s^2 = 1, no ghost (w >= -1)",
+    "not_reducible": "d ln(rho_DE - rho_inf)/dN = -Gamma_r/H(N) is not constant",
+    "quadrant": "freezing: w0 >= -1 and wa >= 0 at z = 0",
+    "illustrative_rows": [
+      {
+        "epsilon": 0.02,
+        "Gamma_r_over_H_inf": 1.0,
+        "w0": -0.9944783255357736,
+        "wa_local": 0.0017542849183849185,
+        "w_max": -0.9942313848898481,
+        "z_at_w_max": 0.25
+      },
+      {
+        "epsilon": 0.02,
+        "Gamma_r_over_H_inf": 3.0,
+        "w0": -0.983434976607321,
+        "wa_local": 0.03240547871691479,
+        "w_max": -0.9652276196321743,
+        "z_at_w_max": 1.1
+      },
+      {
+        "epsilon": 0.05,
+        "Gamma_r_over_H_inf": 1.0,
+        "w0": -0.9864087446414166,
+        "wa_local": 0.0037084232096340486,
+        "w_max": -0.9859399565919776,
+        "z_at_w_max": 0.25
+      },
+      {
+        "epsilon": 0.05,
+        "Gamma_r_over_H_inf": 3.0,
+        "w0": -0.9592262339242498,
+        "wa_local": 0.07365132554540077,
+        "w_max": -0.9238491658540162,
+        "z_at_w_max": 1.0
+      },
+      {
+        "epsilon": 0.1,
+        "Gamma_r_over_H_inf": 1.0,
+        "w0": -0.9735424868893541,
+        "wa_local": 0.005300789974342912,
+        "w_max": -0.9730023481511082,
+        "z_at_w_max": 0.2
+      },
+      {
+        "epsilon": 0.1,
+        "Gamma_r_over_H_inf": 3.0,
+        "w0": -0.9206274606680623,
+        "wa_local": 0.12435389662275753,
+        "w_max": -0.8727683365301355,
+        "z_at_w_max": 0.8
+      }
+    ]
+  },
+  "reducibility_warnings": [
+    "Q = beta H rho_DE: rho_DE and the matter excess share one power law, so the background is constant-w CDM",
+    "rho_vac = c + nu rho_tot (conserved total): Lambda plus a constant-w (w = -nu) fluid"
+  ],
+  "data_used": "none (no likelihood, no survey numbers)"
+}

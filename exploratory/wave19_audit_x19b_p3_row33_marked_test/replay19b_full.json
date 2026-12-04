@@ -1,0 +1,158 @@
+{
+ "audited_commit": "89ed22250c1cde7cbc779f22bea95f8b90be5031",
+ "head": "89ed22250c1cde7cbc779f22bea95f8b90be5031",
+ "status_clean": true,
+ "base_is_ancestor": true,
+ "quarantine_not_ancestor": {
+  "c3c4dca": true,
+  "a0a5f68": true,
+  "417c8be": true
+ },
+ "file_count": 31,
+ "mirror_byte_identical": true,
+ "control_character_files": [],
+ "banned_token_files": [],
+ "banned_token_in_commit_message": false,
+ "pytest": {
+  "passed": 10,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 0,
+  "errors": 0,
+  "summary": "======================== 10 passed in 109.15s (0:01:49) ========================",
+  "seconds": 111.1,
+  "returncode": 0,
+  "test_ids": [
+   "test_track.py::test_member_and_exact_lattice",
+   "test_track.py::test_integral_surface",
+   "test_track.py::test_mutation_of_required_vanishing",
+   "test_track.py::test_second_prime_chart_cover[smoothness.json]",
+   "test_track.py::test_second_prime_chart_cover[witness_smoothness.json]",
+   "test_track.py::test_split_and_controls",
+   "test_track.py::test_row43_optional",
+   "test_track.py::test_bisection_graph",
+   "test_track.py::test_handoff_and_all_serialized_leaf_mutations",
+   "test_track.py::test_hygiene"
+  ]
+ },
+ "lean": {
+  "version": "4.36.0",
+  "theorems": 4,
+  "warnings": 0,
+  "sorry": 0,
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ],
+  "mutations": {
+   "fibre_flux": "rejected",
+   "chern_pairing": "rejected",
+   "target_residue": "rejected"
+  },
+  "seconds": 6.5
+ },
+ "reproduce_light": {
+  "returncode": 0,
+  "last_line": "OBSTRUCTED -1/4",
+  "seconds": 111.3
+ },
+ "reproduce_light_changed_files": [],
+ "reproduce_full": {
+  "returncode": 0,
+  "last_line": "OBSTRUCTED -1/4",
+  "seconds": 383.0,
+  "stdout_tail": [
+   "Reference smoothness",
+   "Witness smoothness",
+   "Row-43 smoothness",
+   "Graph-member smoothness",
+   "Exact intersection and lattice arithmetic",
+   "OBSTRUCTED -1/4"
+  ]
+ },
+ "reproduce_full_changed_files": [],
+ "mutations": [
+  {
+   "file": "science.json",
+   "path": [
+    "point_fibre",
+    "G"
+   ],
+   "old": "1/4",
+   "new": "1/2",
+   "failed_tests": 1,
+   "summary": "1 error in 99.25s (0:01:39)",
+   "caught": true,
+   "seconds": 101.6
+  },
+  {
+   "file": "science.json",
+   "path": [
+    "point_fibre",
+    "c2"
+   ],
+   "old": "-1",
+   "new": "1",
+   "failed_tests": 1,
+   "summary": "1 error in 100.99s (0:01:40)",
+   "caught": true,
+   "seconds": 103.6
+  },
+  {
+   "file": "science.json",
+   "path": [
+    "row43",
+    "x_prime_pairing"
+   ],
+   "old": "-1/4",
+   "new": "1/4",
+   "failed_tests": 1,
+   "summary": "1 error in 107.48s (0:01:47)",
+   "caught": true,
+   "seconds": 109.7
+  },
+  {
+   "file": "handoff.json",
+   "path": [
+    "point_fibre",
+    "x"
+   ],
+   "old": "-1/4",
+   "new": "1/4",
+   "failed_tests": 1,
+   "summary": "1 failed, 8 passed in 105.87s (0:01:45)",
+   "caught": true,
+   "seconds": 107.9
+  },
+  {
+   "file": "handoff.json",
+   "path": [
+    "row43_optional",
+    "x_prime_pairing"
+   ],
+   "old": "-1/4",
+   "new": "-1/2",
+   "failed_tests": 1,
+   "summary": "1 failed, 8 passed in 111.78s (0:01:51)",
+   "caught": true,
+   "seconds": 114.2
+  },
+  {
+   "file": "witness_member.json",
+   "path": [
+    "coefficients",
+    "6",
+    "0",
+    "4"
+   ],
+   "old": 23,
+   "new": 24,
+   "failed_tests": 1,
+   "summary": "1 failed, 1 passed in 103.53s (0:01:43)",
+   "caught": true,
+   "seconds": 106.1
+  }
+ ],
+ "all_mutations_caught": true,
+ "clone_clean_after": []
+}

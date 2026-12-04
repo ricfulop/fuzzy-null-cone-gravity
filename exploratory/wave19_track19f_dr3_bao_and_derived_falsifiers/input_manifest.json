@@ -1,0 +1,31 @@
+{
+  "planck2018": {
+    "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_CosmoParams_base-plikHM-TTTEEE-lowl-lowE_R3.00.zip",
+    "archive_sha256": "52cf6793f14e250ffc1436ce7f6fe6d92f6a066c433ec9efc66e4178f3d45a1f",
+    "archive_member": "base/plikHM_TTTEEE_lowl_lowE_lensing/dist/base_plikHM_TTTEEE_lowl_lowE_lensing.covmat",
+    "path": "downloads/planck2018/base_plikHM_TTTEEE_lowl_lowE_lensing.covmat",
+    "sha256": "2b8ee429a95e8ad92d2c958ac490040d41782d22c3eb07db33b9c04b8da8a163"
+  },
+  "dr2_mean": {
+    "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/master/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+    "path": "inputs/desi_dr2_bao_mean.txt",
+    "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+    "provenance": "Local cache validated against Wave 17F data_manifest.json at 7623682c05750d4c246947bbdcd9064ef79a4e57."
+  },
+  "dr2_cov": {
+    "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/master/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+    "path": "inputs/desi_dr2_bao_cov.txt",
+    "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+    "provenance": "Local cache validated against Wave 17F data_manifest.json at 7623682c05750d4c246947bbdcd9064ef79a4e57."
+  },
+  "wave17_anchor": {
+    "path": "inputs/wave17_bao_frozen_prediction.json",
+    "sha256": "09f774a585adb05220932d005f0dae138dabf59a8de0398ec63d00c0b3a88870",
+    "provenance": "Byte copy of exploratory/wave17_track17f_calibrated_echo_cosmo/bao_frozen_prediction.json at 7623682c05750d4c246947bbdcd9064ef79a4e57."
+  },
+  "wave17_cpl": {
+    "path": "inputs/wave17_c4_points.json",
+    "sha256": "db9ad948dbaeb90c3ed0f0f6a2445d3910a9af6f63500252ca7a2ae59d29a9ab",
+    "provenance": "C4, A_L-free CPL w0_wa, slow and derived fields transcribed by JSON field selection from exploratory/wave17_track17f_calibrated_echo_cosmo/cosmo_fit_results.json at 7623682c05750d4c246947bbdcd9064ef79a4e57."
+  }
+}

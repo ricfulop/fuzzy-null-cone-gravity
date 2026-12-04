@@ -1,0 +1,152 @@
+{
+ "C1_status_link3": "OPEN (Model I recommended for scoped KILL; no other C1-first route named here)",
+ "ads": {
+  "Bprime_covering_room": 36,
+  "M_s_GeV_W0_1_dressed": [
+   1380368.79,
+   30168.2232
+  ],
+  "chi_hat_needed_single": 550.2794702,
+  "chi_hat_needed_symmetric": 1100.55894,
+  "curvature_over_tree_gs_0p1": [
+   1.189820601,
+   0.8357801116
+  ],
+  "hessian_min_eigen_scaled": [
+   0.7773801011,
+   0.9381747427
+  ],
+  "inherited_V_string": [
+   0.2241589698,
+   0.3795301571
+  ],
+  "log10_W0_over_Aeff_V_string_100": [
+   -2.798472823,
+   -6.119363621
+  ],
+  "max_tau_string_scanned": [
+   0.3757456542,
+   0.5285891741
+  ],
+  "minus_one_curve_area_gs_0p1": [
+   0.3742688068,
+   0.4465584982
+  ],
+  "tau_string_gs_0p1": [
+   0.2801542795,
+   0.3988289847
+  ],
+  "tau_string_leading": [
+   0.274629051,
+   0.3933706441
+  ]
+ },
+ "audit": "X23E",
+ "audited_commit": "69abfc49f7ba804c6ef7c3dbcf6ee5e40d7adde4",
+ "audited_track": "23E",
+ "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "core_link": 3,
+ "criterion": "C1",
+ "design_commit": "96276c15c98f8c10edf651588af1f5830b10572e",
+ "ds": {
+  "F_up": 0.1821869301,
+  "Vs_ceiling_chi_full": [
+   0.01473641405,
+   7.545043995
+  ],
+  "Vs_ceiling_chi_hat": [
+   0.008596241531,
+   4.401275664
+  ],
+  "table4_V_string_range": [
+   3.145171606,
+   5.9652221
+  ],
+  "table4_max_rel_dev": 0.009029368365
+ },
+ "e3": {
+  "class_sizes": [
+   8,
+   8,
+   8
+  ],
+  "ext_fluxed": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ext_unfluxed": [
+   0,
+   8,
+   8,
+   0
+  ],
+  "flux_weight_gs_0p1": 5.157900063e-28,
+  "roots_per_divisor": 24,
+  "roots_restrict_nontrivially": true
+ },
+ "pfv": {
+  "alt_vacuum_minus_M_dot_K": 85,
+  "log10_W0_reachable_gs_0p1": -2.352373024,
+  "r1_max_cap40": 0.08620689655,
+  "r1_needed_min_gs_le_0p3": 0.4755070804,
+  "rho_factor_needed": [
+   5.515882132,
+   15.3036953
+  ],
+  "rho_max": 0.002155172414,
+  "verdict": "OPEN_DISFAVOURED"
+ },
+ "pull_request": false,
+ "push": false,
+ "remote_spend_usd": 0,
+ "replay_23e": {
+  "committed_files": 15,
+  "design_gate_changed": false,
+  "files_outside_folder": 0,
+  "full_control_replay_identical": true,
+  "handoff_mutation_tests": 70,
+  "lean_returncode": 0,
+  "pytest": {
+   "failed": 0,
+   "passed": 78,
+   "skipped": 0,
+   "warnings": 0
+  }
+ },
+ "schema": 1,
+ "severity_tally": {
+  "CRITICAL": 1,
+  "MAJOR": 2,
+  "MINOR": 3,
+  "OPEN": 4,
+  "VERIFIED_PASS": 9
+ },
+ "solver_control": {
+  "abs_W0_DtauW": 6.458976474e-62,
+  "abs_W0_dW": 6.459635054e-62,
+  "gs_DtauW": 0.01112025998,
+  "gv_rows": 1009,
+  "model_I_validation_cost": "compute < 1 core-hour; blocked by data: BB mirror of the codim-2 CICY (h21 = 52), odd sublattice (h21- = 45) and GV invariants, no PALP/CYTools/cohomCalg installed",
+  "monodromy_integral_symplectic": true,
+  "rel_dev_anc_dW": -7.65634898e-07
+ },
+ "verdicts": {
+  "ads_decisive_reason": "leading-order g_s tau_s = (xi/(4d))^(2/3) is fixed by chi-hat alone (0.275 / 0.393), independent of flux, W0, g_s and a; unit stretch needs |chi-hat| >= 1100.6; frozen ads_control FAIL text is met on the whole branch",
+  "ads_target": "FAIL",
+  "decision_owner": "user (recommend, do not decide)",
+  "ds_endpoint": "SCOPED_KILL_CONFIRMED",
+  "ds_scope": "published symmetric SO(8) T-brane uplift of Model I (dS or Minkowski), both chi conventions",
+  "fluxed_e3": "CONFIRMED",
+  "pilot": "NO-GO",
+  "reopen_conditions": [
+   "an alpha-prime-complete treatment of E3 actions and dP5 curves at string-frame tau ~ 0.3",
+   "a geometry with |chi-hat| >= 550 per small cycle (1100.6 for the symmetric pair)",
+   "a non-pullback worldvolume-flux superpotential lifting the Model I brane moduli (J07 only)"
+  ],
+  "root_sum": "OPEN",
+  "route_recommendation": "KILL_SCOPED",
+  "route_scope": "Model I of 2106.11964 (its CY, O7 locus, chi-hat = -56): LVS with dP5 E3 terms for either published hidden stack; KKLT variant disfavoured by the same slope estimate"
+ }
+}

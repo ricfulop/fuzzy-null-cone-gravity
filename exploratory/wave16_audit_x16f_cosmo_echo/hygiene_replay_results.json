@@ -1,0 +1,115 @@
+{
+ "commit": "39e51fae62d53faf9dab2fea2c41ace140b1a04e",
+ "clean_pytest": {
+  "exit": 0,
+  "summary": "10 passed in 5.61s",
+  "counts": {
+   "passed": 10
+  }
+ },
+ "lean": {
+  "exit": 0,
+  "warnings": 0,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "theorems": 5,
+  "mutations": [
+   {
+    "before": "k \u2264 203",
+    "after": "k \u2264 204",
+    "note": "16F mutation 1",
+    "exit": 1,
+    "killed": true
+   },
+   {
+    "before": "20 * (k + 1) \u2264 4097",
+    "after": "20 * (k + 1) \u2264 4096",
+    "note": "audit: drop the +1 in the slide denominator",
+    "exit": 0,
+    "killed": false
+   },
+   {
+    "before": "20 * (k + 1) \u2264 4097",
+    "after": "20 * (k + 1) \u2264 4099",
+    "note": "audit: denominator 4099",
+    "exit": 0,
+    "killed": false
+   },
+   {
+    "before": "(3 : Nat) * 73 < 11 * 73",
+    "after": "(11 : Nat) * 73 < 3 * 73",
+    "note": "16F mutation 2",
+    "exit": 1,
+    "killed": true
+   },
+   {
+    "before": "= restricted - free := by omega",
+    "after": "= free - restricted := by omega",
+    "note": "16F mutation 3",
+    "exit": 1,
+    "killed": true
+   }
+  ]
+ },
+ "input_mutations": [
+  {
+   "file": "cosmology_results.json",
+   "mutation": "DES Q 12.843 -> 12.50",
+   "tests": "cmb_grid",
+   "exit": 1,
+   "summary": "1 failed, 9 deselected in 2.52s",
+   "killed": true
+  },
+  {
+   "file": "cosmology_results.json",
+   "mutation": "Pantheon+ CPL chi2 +0.5 (breaks Q bookkeeping)",
+   "tests": "cmb_grid",
+   "exit": 1,
+   "summary": "1 failed, 9 deselected in 2.42s",
+   "killed": true
+  },
+  {
+   "file": "echo_results.json",
+   "mutation": "GW150914 gated on-statistic 30.96 -> 30.0",
+   "tests": "echo_bank",
+   "exit": 1,
+   "summary": "1 failed, 1 passed, 8 deselected in 2.80s",
+   "killed": true
+  },
+  {
+   "file": "echo_results.json",
+   "mutation": "GW150914 ungated on-statistic 16.32 -> 31.0",
+   "tests": "echo_bank",
+   "exit": 0,
+   "summary": "2 passed, 8 deselected in 2.98s",
+   "killed": false
+  },
+  {
+   "file": "falsifier_dossier_v1.json",
+   "mutation": "echo-GW150914 label phenomenological -> derived",
+   "tests": "dossier",
+   "exit": 1,
+   "summary": "1 failed, 9 deselected in 2.45s",
+   "killed": true
+  },
+  {
+   "file": "data_manifest.json",
+   "mutation": "DESI DR2 BAO mean sha256 -> zeros (valid hex)",
+   "tests": "hygiene",
+   "exit": 0,
+   "summary": "1 passed, 9 deselected in 2.51s",
+   "killed": false
+  },
+  {
+   "file": "echo_results.json",
+   "mutation": "GW190519 SNR-5 recoveries 59 -> 72 (fraction left stale)",
+   "tests": "echo_bank or injection",
+   "exit": 1,
+   "summary": "1 failed, 2 passed, 7 deselected in 2.09s",
+   "killed": true
+  }
+ ]
+}

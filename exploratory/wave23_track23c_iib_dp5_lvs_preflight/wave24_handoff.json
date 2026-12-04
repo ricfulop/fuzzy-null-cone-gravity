@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "track": "23C",
+  "brief_sha256": "450295e34a211bbd6f9609903afb3381b48513afb45d9fed9a94061ba1c8fef2",
+  "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "recommendation": "HOLD",
+  "core_link": 3,
+  "C1": "OPEN",
+  "C2": "OPEN",
+  "C4_tier_A": "OPEN",
+  "C4_tier_B": "OPEN",
+  "geometry": {
+    "verdict": "CERTIFIED",
+    "hodge_h11_h21": [
+      4,
+      52
+    ],
+    "euler": -96,
+    "o7_euler": 88,
+    "o3_count": 0
+  },
+  "tadpole_verdict": "PASS",
+  "covering_flux_cap_without_mobile_d3": 40,
+  "freed_witten_verdict": "PASS",
+  "E3": {
+    "verdict": "FAIL",
+    "divisors": [
+      3,
+      4
+    ],
+    "covering_ext_dims_each": [
+      8,
+      8
+    ],
+    "possible_lifting": "OPEN"
+  },
+  "odd_flux_lattice": {
+    "verdict": "OPEN",
+    "rational_rank": 92
+  },
+  "solver": {
+    "verdict": "NOT",
+    "dP6_charge": 18
+  },
+  "next": {
+    "computation": "Compute the equivariant E3-D7 zero-mode mass matrix and its rank for the specified O(1)/D7 tachyon complexes and allowed hidden-field VEVs. Determine whether both bare charged Ext sectors can be saturated while retaining the visible quiver.",
+    "success": "Exhibit full-rank allowed lifting on D3 and D4 and a nonzero pure E3 contribution, or an exact missing-rank witness in this background.",
+    "cpu_core_hours_estimate": 6,
+    "remote_spend_usd": 0
+  },
+  "inputs": [
+    "design_gate.json",
+    "geometry.json",
+    "charges.json",
+    "solver_control.json",
+    "Certificates.lean"
+  ]
+}

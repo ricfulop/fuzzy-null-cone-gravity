@@ -1,0 +1,6813 @@
+{
+ "handoff_17e": {
+  "path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave17-track17e-wall-principle-2026-12-03/wall_principle_handoff.json",
+  "sha256": "2443ada822132b108a3803e7ab4d14d82b50769725b62737cc7f9589a958cc44",
+  "commit": "37eb22695d28838b42db629332d6be47036c925f",
+  "repo_path": "exploratory/wave17_track17e_wall_principle/wall_principle_handoff.json",
+  "derived_echo": false,
+  "offset_selected": false,
+  "classification_counts": {
+   "exclude_gain_flagged": 24,
+   "conditional_injection": 64,
+   "null_control": 8,
+   "separate_threshold_sensitive": 16
+  },
+  "new_rows": []
+ },
+ "catalog_16e": {
+  "commit": "7ae8031",
+  "path": "exploratory/wave16_track16e_kerr_wall_response/echo_template.json",
+  "sha256": "d0c157a7792198c396bb3cea40b6a88bf7b0060c05975bb5816a9f54a2c3bf4f"
+ },
+ "conventions": {
+  "time_origin": "t = 0 of the 16E prompt ringdown h0 is placed at each detector's fitted IMR peak",
+  "mass": "posterior-median detector-frame final mass",
+  "energy_window": [
+   0.0025,
+   0.9975
+  ],
+  "s_quantiles": [
+   0.025,
+   0.975
+  ],
+  "s_definition": "D_1(M, a)/D_1(M_med, a_med) with D_1(M, a) = M [D_1,M + 2(|r*_w(a, eps)| - |r*_w(a_med, eps)|)]"
+ },
+ "events": {
+  "GW150914": {
+   "Mf_det_median": 68.78836657925882,
+   "sec_per_M": 0.0003388164768450567,
+   "tau220_s": 0.0041745555250338046,
+   "f220_hz": 248.12532722668033
+  },
+  "GW190519_153544": {
+   "Mf_det_median": 146.47958640739066,
+   "sec_per_M": 0.000721483876769907,
+   "tau220_s": 0.009455247210559717,
+   "f220_hz": 127.87465106482576
+  }
+ },
+ "template_arrays": {
+  "cache_file": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave17-track17f-cache/bank/pulse_templates.npz",
+  "content_sha256": "47ba46d2070efb5b32b18ee4ba9f0eb1a7dc233f51fdd2ceb7fb640b2c1b7b67",
+  "n_pulses": 240
+ },
+ "rows": [
+  {
+   "id": "GW150914|A_ohmic(gamma=0.1)|eps=1e-10",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.180857182582579,
+   "rstar_wall_M": -53.34467043351559,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9162495448988701,
+    1.1084607362601424
+   ],
+   "s_median": 0.9994689246037423,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 114.82254390472268,
+     "delay_s": 0.03890376978818497,
+     "delay_M_catalog": 114.82254390472268,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.4369435782065024,
+     "rms_ratio": 0.5838926730212637,
+     "match": 0.7483285857066923,
+     "support_s": [
+      0.03564453125,
+      0.057861328125
+     ],
+     "support_rel_delay_s": [
+      -0.0032592385381849734,
+      0.018957558336815027
+     ],
+     "n_samples": 92,
+     "first_sample_index": 146,
+     "energy_strain_units": 0.0006553251893898353
+    },
+    {
+     "n": 2,
+     "delay_M": 239.5365638467587,
+     "delay_s": 0.08115893463812976,
+     "delay_M_catalog": 239.5365638467587,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.15257931239084938,
+     "rms_ratio": 0.19922461030163516,
+     "match": 0.7658657841510511,
+     "support_s": [
+      0.074462890625,
+      0.10498046875
+     ],
+     "support_rel_delay_s": [
+      -0.006696044013129759,
+      0.02382153411187024
+     ],
+     "n_samples": 126,
+     "first_sample_index": 305,
+     "energy_strain_units": 7.619223108062086e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 360.954071338115,
+     "delay_s": 0.12229718675365939,
+     "delay_M_catalog": 360.954071338115,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.08124445296177618,
+     "rms_ratio": 0.11493939734120345,
+     "match": 0.7068459974659331,
+     "support_s": [
+      0.11279296875,
+      0.148681640625
+     ],
+     "support_rel_delay_s": [
+      -0.009504218003659387,
+      0.026384453871340613
+     ],
+     "n_samples": 148,
+     "first_sample_index": 462,
+     "energy_strain_units": 2.5356303029704905e-05
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=0.1)|eps=1e-20",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.180857182582579,
+   "rstar_wall_M": -108.18255913816338,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9161188287260351,
+    1.1088007499133414
+   ],
+   "s_median": 0.9994547656255882,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 224.49832070262352,
+     "delay_s": 0.07606373007809455,
+     "delay_M_catalog": 224.49832070262352,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.43694357820650154,
+     "rms_ratio": 0.5838926730212637,
+     "match": 0.7483285857066907,
+     "support_s": [
+      0.07275390625,
+      0.094970703125
+     ],
+     "support_rel_delay_s": [
+      -0.0033098238280945547,
+      0.018906973046905445
+     ],
+     "n_samples": 92,
+     "first_sample_index": 298,
+     "energy_strain_units": 0.0006553643900557063
+    },
+    {
+     "n": 2,
+     "delay_M": 458.888117068277,
+     "delay_s": 0.15547885509113554,
+     "delay_M_catalog": 458.888117068277,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.15257931239084863,
+     "rms_ratio": 0.19922461030163516,
+     "match": 0.7658657841510472,
+     "support_s": [
+      0.148681640625,
+      0.17919921875
+     ],
+     "support_rel_delay_s": [
+      -0.006797214466135543,
+      0.023720363658864457
+     ],
+     "n_samples": 126,
+     "first_sample_index": 609,
+     "energy_strain_units": 7.619632055089495e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 689.9814032174675,
+     "delay_s": 0.23377706812675078,
+     "delay_M_catalog": 689.9814032174675,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.08124445296177628,
+     "rms_ratio": 0.11493939734120345,
+     "match": 0.706845997465934,
+     "support_s": [
+      0.22412109375,
+      0.26025390625
+     ],
+     "support_rel_delay_s": [
+      -0.009655974376750781,
+      0.02647683812324922
+     ],
+     "n_samples": 149,
+     "first_sample_index": 918,
+     "energy_strain_units": 2.5360884275101017e-05
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=0.1)|eps=1e-40",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.180857182582579,
+   "rstar_wall_M": -217.85833654720506,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.916051197122673,
+    1.1089750312181226
+   ],
+   "s_median": 0.9994353846476961,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 443.84987563151327,
+     "delay_s": 0.1503836511095859,
+     "delay_M_catalog": 443.84987563151327,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.4369435782065018,
+     "rms_ratio": 0.5838926730212637,
+     "match": 0.7483285857066914,
+     "support_s": [
+      0.147216796875,
+      0.169189453125
+     ],
+     "support_rel_delay_s": [
+      -0.003166854234585903,
+      0.018805802015414097
+     ],
+     "n_samples": 91,
+     "first_sample_index": 603,
+     "energy_strain_units": 0.0006550691559754737
+    },
+    {
+     "n": 2,
+     "delay_M": 897.5912259921485,
+     "delay_s": 0.3041186968376948,
+     "delay_M_catalog": 897.5912259921485,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.15257931239084802,
+     "rms_ratio": 0.19922461030163513,
+     "match": 0.7658657841510443,
+     "support_s": [
+      0.29736328125,
+      0.327880859375
+     ],
+     "support_rel_delay_s": [
+      -0.006755415587694824,
+      0.023762162537305176
+     ],
+     "n_samples": 126,
+     "first_sample_index": 1218,
+     "energy_strain_units": 7.619475550662878e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 1348.036065311764,
+     "delay_s": 0.45673683030900464,
+     "delay_M_catalog": 1348.036065311764,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.08124445296177642,
+     "rms_ratio": 0.11493939734120347,
+     "match": 0.7068459974659351,
+     "support_s": [
+      0.447021484375,
+      0.483154296875
+     ],
+     "support_rel_delay_s": [
+      -0.009715345934004638,
+      0.026417466565995362
+     ],
+     "n_samples": 149,
+     "first_sample_index": 1831,
+     "energy_strain_units": 2.5360721766351443e-05
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=0.1)|eps=1e-80",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.180857182582579,
+   "rstar_wall_M": -437.2098913652884,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9160167896208984,
+    1.109063696507548
+   ],
+   "s_median": 0.9994376898254345,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 882.5529832701538,
+     "delay_s": 0.29902349242068776,
+     "delay_M_catalog": 882.5529832701538,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.43694357820648794,
+     "rms_ratio": 0.5838926730212637,
+     "match": 0.7483285857066675,
+     "support_s": [
+      0.2958984375,
+      0.31787109375
+     ],
+     "support_rel_delay_s": [
+      -0.0031250549206877642,
+      0.018847601329312236
+     ],
+     "n_samples": 91,
+     "first_sample_index": 1212,
+     "energy_strain_units": 0.0006549906074979952
+    },
+    {
+     "n": 2,
+     "delay_M": 1774.9974514218643,
+     "delay_s": 0.6013983828997107,
+     "delay_M_catalog": 1774.9974514218643,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.15257931239084796,
+     "rms_ratio": 0.19922461030163516,
+     "match": 0.7658657841510439,
+     "support_s": [
+      0.5947265625,
+      0.625244140625
+     ],
+     "support_rel_delay_s": [
+      -0.006671820399710704,
+      0.023845757725289296
+     ],
+     "n_samples": 126,
+     "first_sample_index": 2436,
+     "energy_strain_units": 7.619109584808598e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 2664.1453961802868,
+     "delay_s": 0.9026563569367825,
+     "delay_M_catalog": 2664.1453961802868,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.08124445296177633,
+     "rms_ratio": 0.11493939734120345,
+     "match": 0.7068459974659344,
+     "support_s": [
+      0.89306640625,
+      0.92919921875
+     ],
+     "support_rel_delay_s": [
+      -0.009589950686782478,
+      0.026542861813217522
+     ],
+     "n_samples": 149,
+     "first_sample_index": 3658,
+     "energy_strain_units": 2.536097022711622e-05
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=0.5)|eps=1e-10",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.5)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.6662751484595693,
+   "rstar_wall_M": -53.34467043351559,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9162495448991205,
+    1.1084607362598464
+   ],
+   "s_median": 0.9994689246037733,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 114.82254390551887,
+     "delay_s": 0.03890376978845474,
+     "delay_M_catalog": 114.82254390551887,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.1780140503804269,
+     "rms_ratio": 0.2378822001197741,
+     "match": 0.7483285857066924,
+     "support_s": [
+      0.03564453125,
+      0.057861328125
+     ],
+     "support_rel_delay_s": [
+      -0.0032592385384547368,
+      0.018957558336545263
+     ],
+     "n_samples": 92,
+     "first_sample_index": 146,
+     "energy_strain_units": 0.00010877139631847749
+    },
+    {
+     "n": 2,
+     "delay_M": 239.53656384675395,
+     "delay_s": 0.08115893463812815,
+     "delay_M_catalog": 239.53656384675395,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025325235664324795,
+     "rms_ratio": 0.03306745932304232,
+     "match": 0.765865784151051,
+     "support_s": [
+      0.074462890625,
+      0.10498046875
+     ],
+     "support_rel_delay_s": [
+      -0.0066960440131281496,
+      0.02382153411187185
+     ],
+     "n_samples": 126,
+     "first_sample_index": 305,
+     "energy_strain_units": 2.0990673569622406e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 360.95407133811284,
+     "delay_s": 0.12229718675365865,
+     "delay_M_catalog": 360.95407133811284,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005493896605808266,
+     "rms_ratio": 0.007772409584979007,
+     "match": 0.7068459974659331,
+     "support_s": [
+      0.11279296875,
+      0.148681640625
+     ],
+     "support_rel_delay_s": [
+      -0.009504218003658652,
+      0.02638445387134135
+     ],
+     "n_samples": 148,
+     "first_sample_index": 462,
+     "energy_strain_units": 1.159469848059767e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=0.5)|eps=1e-20",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.5)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.6662751484595693,
+   "rstar_wall_M": -108.18255913816338,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9161188287260351,
+    1.1088007499133414
+   ],
+   "s_median": 0.9994547656255882,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 224.49832070262391,
+     "delay_s": 0.07606373007809468,
+     "delay_M_catalog": 224.49832070262391,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.17801405038042656,
+     "rms_ratio": 0.2378822001197741,
+     "match": 0.7483285857066909,
+     "support_s": [
+      0.07275390625,
+      0.094970703125
+     ],
+     "support_rel_delay_s": [
+      -0.0033098238280946796,
+      0.01890697304690532
+     ],
+     "n_samples": 92,
+     "first_sample_index": 298,
+     "energy_strain_units": 0.00010877790287618718
+    },
+    {
+     "n": 2,
+     "delay_M": 458.88811706827863,
+     "delay_s": 0.1554788550911361,
+     "delay_M_catalog": 458.88811706827863,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025325235664324663,
+     "rms_ratio": 0.03306745932304232,
+     "match": 0.7658657841510471,
+     "support_s": [
+      0.148681640625,
+      0.17919921875
+     ],
+     "support_rel_delay_s": [
+      -0.006797214466136098,
+      0.023720363658863902
+     ],
+     "n_samples": 126,
+     "first_sample_index": 609,
+     "energy_strain_units": 2.0991800203327426e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 689.9814032174764,
+     "delay_s": 0.23377706812675383,
+     "delay_M_catalog": 689.9814032174764,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005493896605808271,
+     "rms_ratio": 0.007772409584979007,
+     "match": 0.7068459974659338,
+     "support_s": [
+      0.22412109375,
+      0.26025390625
+     ],
+     "support_rel_delay_s": [
+      -0.009655974376753834,
+      0.026476838123246166
+     ],
+     "n_samples": 149,
+     "first_sample_index": 918,
+     "energy_strain_units": 1.1596793350617613e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=0.5)|eps=1e-40",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.5)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.6662751484595693,
+   "rstar_wall_M": -217.85833654720506,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9160511971226731,
+    1.1089750312181224
+   ],
+   "s_median": 0.999435384647696,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 443.84987563151594,
+     "delay_s": 0.15038365110958682,
+     "delay_M_catalog": 443.84987563151594,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.17801405038042667,
+     "rms_ratio": 0.2378822001197741,
+     "match": 0.7483285857066914,
+     "support_s": [
+      0.147216796875,
+      0.169189453125
+     ],
+     "support_rel_delay_s": [
+      -0.003166854234586819,
+      0.01880580201541318
+     ],
+     "n_samples": 91,
+     "first_sample_index": 603,
+     "energy_strain_units": 0.0001087288996886589
+    },
+    {
+     "n": 2,
+     "delay_M": 897.5912259921496,
+     "delay_s": 0.3041186968376952,
+     "delay_M_catalog": 897.5912259921496,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025325235664324566,
+     "rms_ratio": 0.03306745932304232,
+     "match": 0.765865784151044,
+     "support_s": [
+      0.29736328125,
+      0.327880859375
+     ],
+     "support_rel_delay_s": [
+      -0.006755415587695213,
+      0.023762162537304787
+     ],
+     "n_samples": 126,
+     "first_sample_index": 1218,
+     "energy_strain_units": 2.0991369039508666e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 1348.0360653117652,
+     "delay_s": 0.456736830309005,
+     "delay_M_catalog": 1348.0360653117652,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005493896605808282,
+     "rms_ratio": 0.007772409584979007,
+     "match": 0.7068459974659352,
+     "support_s": [
+      0.447021484375,
+      0.483154296875
+     ],
+     "support_rel_delay_s": [
+      -0.009715345934005026,
+      0.026417466565994974
+     ],
+     "n_samples": 149,
+     "first_sample_index": 1831,
+     "energy_strain_units": 1.1596719040102014e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=0.5)|eps=1e-80",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.5)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.6662751484595693,
+   "rstar_wall_M": -437.2098913652884,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9160167896208993,
+    1.1090636965075469
+   ],
+   "s_median": 0.9994376898254343,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 882.5529832701753,
+     "delay_s": 0.2990234924206951,
+     "delay_M_catalog": 882.5529832701753,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.1780140503804211,
+     "rms_ratio": 0.2378822001197741,
+     "match": 0.7483285857066679,
+     "support_s": [
+      0.2958984375,
+      0.31787109375
+     ],
+     "support_rel_delay_s": [
+      -0.0031250549206950917,
+      0.01884760132930491
+     ],
+     "n_samples": 91,
+     "first_sample_index": 1212,
+     "energy_strain_units": 0.00010871586214987304
+    },
+    {
+     "n": 2,
+     "delay_M": 1774.9974514218627,
+     "delay_s": 0.6013983828997101,
+     "delay_M_catalog": 1774.9974514218627,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025325235664324555,
+     "rms_ratio": 0.03306745932304232,
+     "match": 0.7658657841510438,
+     "support_s": [
+      0.5947265625,
+      0.625244140625
+     ],
+     "support_rel_delay_s": [
+      -0.006671820399710149,
+      0.02384575772528985
+     ],
+     "n_samples": 126,
+     "first_sample_index": 2436,
+     "energy_strain_units": 2.099036081732171e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 2664.145396180296,
+     "delay_s": 0.9026563569367856,
+     "delay_M_catalog": 2664.145396180296,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005493896605808276,
+     "rms_ratio": 0.007772409584979007,
+     "match": 0.7068459974659342,
+     "support_s": [
+      0.89306640625,
+      0.92919921875
+     ],
+     "support_rel_delay_s": [
+      -0.009589950686785587,
+      0.026542861813214413
+     ],
+     "n_samples": 149,
+     "first_sample_index": 3658,
+     "energy_strain_units": 1.159683265396948e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=1)|eps=1e-10",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=1)",
+   "use": "null_control",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "matched_null",
+   "epsilon": 1e-10,
+   "gain_margin": 1.0,
+   "rstar_wall_M": -53.34467043351559,
+   "label_17e": "classical matched-port null (theory-preferred null; no echo)",
+   "pulses": []
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=1)|eps=1e-20",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=1)",
+   "use": "null_control",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "matched_null",
+   "epsilon": 1e-20,
+   "gain_margin": 1.0,
+   "rstar_wall_M": -108.18255913816338,
+   "label_17e": "classical matched-port null (theory-preferred null; no echo)",
+   "pulses": []
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=1)|eps=1e-40",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=1)",
+   "use": "null_control",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "matched_null",
+   "epsilon": 1e-40,
+   "gain_margin": 1.0,
+   "rstar_wall_M": -217.85833654720506,
+   "label_17e": "classical matched-port null (theory-preferred null; no echo)",
+   "pulses": []
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=1)|eps=1e-80",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=1)",
+   "use": "null_control",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "matched_null",
+   "epsilon": 1e-80,
+   "gain_margin": 1.0,
+   "rstar_wall_M": -437.2098913652884,
+   "label_17e": "classical matched-port null (theory-preferred null; no echo)",
+   "pulses": []
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=2)|eps=1e-10",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=2)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.6662751484595693,
+   "rstar_wall_M": -53.34467043351559,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9162495448991205,
+    1.1084607362598464
+   ],
+   "s_median": 0.9994689246037733,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 114.82254390551887,
+     "delay_s": 0.03890376978845474,
+     "delay_M_catalog": 114.82254390551887,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.1780140503804269,
+     "rms_ratio": 0.2378822001197741,
+     "match": 0.7483285857066924,
+     "support_s": [
+      0.03564453125,
+      0.057861328125
+     ],
+     "support_rel_delay_s": [
+      -0.0032592385384547368,
+      0.018957558336545263
+     ],
+     "n_samples": 92,
+     "first_sample_index": 146,
+     "energy_strain_units": 0.00010877139631847749
+    },
+    {
+     "n": 2,
+     "delay_M": 239.53656384675395,
+     "delay_s": 0.08115893463812815,
+     "delay_M_catalog": 239.53656384675395,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025325235664324795,
+     "rms_ratio": 0.03306745932304232,
+     "match": 0.765865784151051,
+     "support_s": [
+      0.074462890625,
+      0.10498046875
+     ],
+     "support_rel_delay_s": [
+      -0.0066960440131281496,
+      0.02382153411187185
+     ],
+     "n_samples": 126,
+     "first_sample_index": 305,
+     "energy_strain_units": 2.0990673569622406e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 360.95407133811284,
+     "delay_s": 0.12229718675365865,
+     "delay_M_catalog": 360.95407133811284,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005493896605808266,
+     "rms_ratio": 0.007772409584979007,
+     "match": 0.7068459974659331,
+     "support_s": [
+      0.11279296875,
+      0.148681640625
+     ],
+     "support_rel_delay_s": [
+      -0.009504218003658652,
+      0.02638445387134135
+     ],
+     "n_samples": 148,
+     "first_sample_index": 462,
+     "energy_strain_units": 1.159469848059767e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=2)|eps=1e-20",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=2)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.6662751484595693,
+   "rstar_wall_M": -108.18255913816338,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9161188287260351,
+    1.1088007499133414
+   ],
+   "s_median": 0.9994547656255882,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 224.49832070262391,
+     "delay_s": 0.07606373007809468,
+     "delay_M_catalog": 224.49832070262391,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.17801405038042656,
+     "rms_ratio": 0.2378822001197741,
+     "match": 0.7483285857066909,
+     "support_s": [
+      0.07275390625,
+      0.094970703125
+     ],
+     "support_rel_delay_s": [
+      -0.0033098238280946796,
+      0.01890697304690532
+     ],
+     "n_samples": 92,
+     "first_sample_index": 298,
+     "energy_strain_units": 0.00010877790287618718
+    },
+    {
+     "n": 2,
+     "delay_M": 458.88811706827863,
+     "delay_s": 0.1554788550911361,
+     "delay_M_catalog": 458.88811706827863,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025325235664324663,
+     "rms_ratio": 0.03306745932304232,
+     "match": 0.7658657841510471,
+     "support_s": [
+      0.148681640625,
+      0.17919921875
+     ],
+     "support_rel_delay_s": [
+      -0.006797214466136098,
+      0.023720363658863902
+     ],
+     "n_samples": 126,
+     "first_sample_index": 609,
+     "energy_strain_units": 2.0991800203327426e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 689.9814032174764,
+     "delay_s": 0.23377706812675383,
+     "delay_M_catalog": 689.9814032174764,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005493896605808271,
+     "rms_ratio": 0.007772409584979007,
+     "match": 0.7068459974659338,
+     "support_s": [
+      0.22412109375,
+      0.26025390625
+     ],
+     "support_rel_delay_s": [
+      -0.009655974376753834,
+      0.026476838123246166
+     ],
+     "n_samples": 149,
+     "first_sample_index": 918,
+     "energy_strain_units": 1.1596793350617613e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=2)|eps=1e-40",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=2)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.6662751484595693,
+   "rstar_wall_M": -217.85833654720506,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9160511971226731,
+    1.1089750312181224
+   ],
+   "s_median": 0.999435384647696,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 443.84987563151594,
+     "delay_s": 0.15038365110958682,
+     "delay_M_catalog": 443.84987563151594,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.17801405038042667,
+     "rms_ratio": 0.2378822001197741,
+     "match": 0.7483285857066914,
+     "support_s": [
+      0.147216796875,
+      0.169189453125
+     ],
+     "support_rel_delay_s": [
+      -0.003166854234586819,
+      0.01880580201541318
+     ],
+     "n_samples": 91,
+     "first_sample_index": 603,
+     "energy_strain_units": 0.0001087288996886589
+    },
+    {
+     "n": 2,
+     "delay_M": 897.5912259921496,
+     "delay_s": 0.3041186968376952,
+     "delay_M_catalog": 897.5912259921496,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025325235664324566,
+     "rms_ratio": 0.03306745932304232,
+     "match": 0.765865784151044,
+     "support_s": [
+      0.29736328125,
+      0.327880859375
+     ],
+     "support_rel_delay_s": [
+      -0.006755415587695213,
+      0.023762162537304787
+     ],
+     "n_samples": 126,
+     "first_sample_index": 1218,
+     "energy_strain_units": 2.0991369039508666e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 1348.0360653117652,
+     "delay_s": 0.456736830309005,
+     "delay_M_catalog": 1348.0360653117652,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005493896605808282,
+     "rms_ratio": 0.007772409584979007,
+     "match": 0.7068459974659352,
+     "support_s": [
+      0.447021484375,
+      0.483154296875
+     ],
+     "support_rel_delay_s": [
+      -0.009715345934005026,
+      0.026417466565994974
+     ],
+     "n_samples": 149,
+     "first_sample_index": 1831,
+     "energy_strain_units": 1.1596719040102014e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=2)|eps=1e-80",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=2)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.6662751484595693,
+   "rstar_wall_M": -437.2098913652884,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9160167896208993,
+    1.1090636965075469
+   ],
+   "s_median": 0.9994376898254343,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 882.5529832701753,
+     "delay_s": 0.2990234924206951,
+     "delay_M_catalog": 882.5529832701753,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.1780140503804211,
+     "rms_ratio": 0.2378822001197741,
+     "match": 0.7483285857066679,
+     "support_s": [
+      0.2958984375,
+      0.31787109375
+     ],
+     "support_rel_delay_s": [
+      -0.0031250549206950917,
+      0.01884760132930491
+     ],
+     "n_samples": 91,
+     "first_sample_index": 1212,
+     "energy_strain_units": 0.00010871586214987304
+    },
+    {
+     "n": 2,
+     "delay_M": 1774.9974514218627,
+     "delay_s": 0.6013983828997101,
+     "delay_M_catalog": 1774.9974514218627,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025325235664324555,
+     "rms_ratio": 0.03306745932304232,
+     "match": 0.7658657841510438,
+     "support_s": [
+      0.5947265625,
+      0.625244140625
+     ],
+     "support_rel_delay_s": [
+      -0.006671820399710149,
+      0.02384575772528985
+     ],
+     "n_samples": 126,
+     "first_sample_index": 2436,
+     "energy_strain_units": 2.099036081732171e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 2664.145396180296,
+     "delay_s": 0.9026563569367856,
+     "delay_M_catalog": 2664.145396180296,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005493896605808276,
+     "rms_ratio": 0.007772409584979007,
+     "match": 0.7068459974659342,
+     "support_s": [
+      0.89306640625,
+      0.92919921875
+     ],
+     "support_rel_delay_s": [
+      -0.009589950686785587,
+      0.026542861813214413
+     ],
+     "n_samples": 149,
+     "first_sample_index": 3658,
+     "energy_strain_units": 1.159683265396948e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=10)|eps=1e-10",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=10)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.18085718258257888,
+   "rstar_wall_M": -53.34467043351559,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9162495448981335,
+    1.108460736261013
+   ],
+   "s_median": 0.9994689246036508,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 114.82254390238039,
+     "delay_s": 0.03890376978739137,
+     "delay_M_catalog": 114.82254390238039,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.4369435782065024,
+     "rms_ratio": 0.5838926730212638,
+     "match": 0.748328585706692,
+     "support_s": [
+      0.03564453125,
+      0.057861328125
+     ],
+     "support_rel_delay_s": [
+      -0.003259238537391372,
+      0.018957558337608628
+     ],
+     "n_samples": 92,
+     "first_sample_index": 146,
+     "energy_strain_units": 0.0006553251893898355
+    },
+    {
+     "n": 2,
+     "delay_M": 239.5365638467625,
+     "delay_s": 0.08115893463813105,
+     "delay_M_catalog": 239.5365638467625,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.15257931239084946,
+     "rms_ratio": 0.1992246103016352,
+     "match": 0.7658657841510512,
+     "support_s": [
+      0.074462890625,
+      0.10498046875
+     ],
+     "support_rel_delay_s": [
+      -0.00669604401313105,
+      0.02382153411186895
+     ],
+     "n_samples": 126,
+     "first_sample_index": 305,
+     "energy_strain_units": 7.619223108062088e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 360.9540713381047,
+     "delay_s": 0.12229718675365589,
+     "delay_M_catalog": 360.9540713381047,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.08124445296177622,
+     "rms_ratio": 0.1149393973412035,
+     "match": 0.7068459974659332,
+     "support_s": [
+      0.11279296875,
+      0.148681640625
+     ],
+     "support_rel_delay_s": [
+      -0.00950421800365589,
+      0.02638445387134411
+     ],
+     "n_samples": 148,
+     "first_sample_index": 462,
+     "energy_strain_units": 2.5356303029704925e-05
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=10)|eps=1e-20",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=10)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.18085718258257888,
+   "rstar_wall_M": -108.18255913816338,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9161188287260351,
+    1.1088007499133414
+   ],
+   "s_median": 0.9994547656255882,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 224.49832070262357,
+     "delay_s": 0.07606373007809457,
+     "delay_M_catalog": 224.49832070262357,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.4369435782065016,
+     "rms_ratio": 0.5838926730212638,
+     "match": 0.7483285857066907,
+     "support_s": [
+      0.07275390625,
+      0.094970703125
+     ],
+     "support_rel_delay_s": [
+      -0.0033098238280945685,
+      0.01890697304690543
+     ],
+     "n_samples": 92,
+     "first_sample_index": 298,
+     "energy_strain_units": 0.0006553643900557066
+    },
+    {
+     "n": 2,
+     "delay_M": 458.888117068277,
+     "delay_s": 0.15547885509113554,
+     "delay_M_catalog": 458.888117068277,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.15257931239084863,
+     "rms_ratio": 0.1992246103016352,
+     "match": 0.7658657841510472,
+     "support_s": [
+      0.148681640625,
+      0.17919921875
+     ],
+     "support_rel_delay_s": [
+      -0.006797214466135543,
+      0.023720363658864457
+     ],
+     "n_samples": 126,
+     "first_sample_index": 609,
+     "energy_strain_units": 7.6196320550895e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 689.9814032174706,
+     "delay_s": 0.23377706812675186,
+     "delay_M_catalog": 689.9814032174706,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.0812444529617763,
+     "rms_ratio": 0.1149393973412035,
+     "match": 0.7068459974659339,
+     "support_s": [
+      0.22412109375,
+      0.26025390625
+     ],
+     "support_rel_delay_s": [
+      -0.009655974376751864,
+      0.026476838123248136
+     ],
+     "n_samples": 149,
+     "first_sample_index": 918,
+     "energy_strain_units": 2.536088427510104e-05
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=10)|eps=1e-40",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=10)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.18085718258257888,
+   "rstar_wall_M": -217.85833654720506,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9160511971226731,
+    1.1089750312181224
+   ],
+   "s_median": 0.9994353846476961,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 443.84987563151526,
+     "delay_s": 0.15038365110958657,
+     "delay_M_catalog": 443.84987563151526,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.43694357820650187,
+     "rms_ratio": 0.5838926730212638,
+     "match": 0.7483285857066913,
+     "support_s": [
+      0.147216796875,
+      0.169189453125
+     ],
+     "support_rel_delay_s": [
+      -0.003166854234586569,
+      0.01880580201541343
+     ],
+     "n_samples": 91,
+     "first_sample_index": 603,
+     "energy_strain_units": 0.000655069155975474
+    },
+    {
+     "n": 2,
+     "delay_M": 897.591225992148,
+     "delay_s": 0.30411869683769466,
+     "delay_M_catalog": 897.591225992148,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.15257931239084802,
+     "rms_ratio": 0.1992246103016352,
+     "match": 0.7658657841510441,
+     "support_s": [
+      0.29736328125,
+      0.327880859375
+     ],
+     "support_rel_delay_s": [
+      -0.0067554155876946576,
+      0.023762162537305342
+     ],
+     "n_samples": 126,
+     "first_sample_index": 1218,
+     "energy_strain_units": 7.619475550662881e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 1348.0360653117746,
+     "delay_s": 0.4567368303090082,
+     "delay_M_catalog": 1348.0360653117746,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.08124445296177646,
+     "rms_ratio": 0.11493939734120351,
+     "match": 0.7068459974659353,
+     "support_s": [
+      0.447021484375,
+      0.483154296875
+     ],
+     "support_rel_delay_s": [
+      -0.00971534593400819,
+      0.02641746656599181
+     ],
+     "n_samples": 149,
+     "first_sample_index": 1831,
+     "energy_strain_units": 2.536072176635146e-05
+    }
+   ]
+  },
+  {
+   "id": "GW150914|A_ohmic(gamma=10)|eps=1e-80",
+   "event": "GW150914",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=10)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.18085718258257888,
+   "rstar_wall_M": -437.2098913652884,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9160167896208989,
+    1.109063696507547
+   ],
+   "s_median": 0.9994376898254345,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 882.55298327017,
+     "delay_s": 0.29902349242069326,
+     "delay_M_catalog": 882.55298327017,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.43694357820648816,
+     "rms_ratio": 0.5838926730212638,
+     "match": 0.7483285857066677,
+     "support_s": [
+      0.2958984375,
+      0.31787109375
+     ],
+     "support_rel_delay_s": [
+      -0.00312505492069326,
+      0.01884760132930674
+     ],
+     "n_samples": 91,
+     "first_sample_index": 1212,
+     "energy_strain_units": 0.0006549906074979954
+    },
+    {
+     "n": 2,
+     "delay_M": 1774.9974514218673,
+     "delay_s": 0.6013983828997117,
+     "delay_M_catalog": 1774.9974514218673,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.152579312390848,
+     "rms_ratio": 0.1992246103016352,
+     "match": 0.765865784151044,
+     "support_s": [
+      0.5947265625,
+      0.625244140625
+     ],
+     "support_rel_delay_s": [
+      -0.006671820399711703,
+      0.023845757725288297
+     ],
+     "n_samples": 126,
+     "first_sample_index": 2436,
+     "energy_strain_units": 7.619109584808604e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 2664.145396180283,
+     "delay_s": 0.9026563569367813,
+     "delay_M_catalog": 2664.145396180283,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.08124445296177636,
+     "rms_ratio": 0.1149393973412035,
+     "match": 0.7068459974659346,
+     "support_s": [
+      0.89306640625,
+      0.92919921875
+     ],
+     "support_rel_delay_s": [
+      -0.009589950686781257,
+      0.026542861813218743
+     ],
+     "n_samples": 149,
+     "first_sample_index": 3658,
+     "energy_strain_units": 2.5360970227116236e-05
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=0.5, W=0.1)|eps=1e-10",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.05760532825186526,
+   "rstar_wall_M": -53.34467043351559,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9162484590294243,
+    1.1084620197735866
+   ],
+   "s_median": 0.9994687896360988,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 114.81909126417979,
+     "delay_s": 0.03890259997668042,
+     "delay_M_catalog": 114.81909126417979,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.4151477878684907,
+     "rms_ratio": 0.59446272348048,
+     "match": 0.6983579818728913,
+     "support_s": [
+      0.03564453125,
+      0.057861328125
+     ],
+     "support_rel_delay_s": [
+      -0.00325806872668042,
+      0.01895872814831958
+     ],
+     "n_samples": 92,
+     "first_sample_index": 146,
+     "energy_strain_units": 0.0006790011737934854
+    },
+    {
+     "n": 2,
+     "delay_M": 242.04553285099092,
+     "delay_s": 0.08200901467665718,
+     "delay_M_catalog": 242.04553285099092,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.11007246131463842,
+     "rms_ratio": 0.14915211064654077,
+     "match": 0.7379879563051379,
+     "support_s": [
+      0.074951171875,
+      0.106201171875
+     ],
+     "support_rel_delay_s": [
+      -0.00705784280165718,
+      0.02419215719834282
+     ],
+     "n_samples": 129,
+     "first_sample_index": 307,
+     "energy_strain_units": 4.270809512864355e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 364.9542709434649,
+     "delay_s": 0.12365252029062103,
+     "delay_M_catalog": 364.9542709434649,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.04420960248069771,
+     "rms_ratio": 0.06401950261658926,
+     "match": 0.6905646041248961,
+     "support_s": [
+      0.113037109375,
+      0.1513671875
+     ],
+     "support_rel_delay_s": [
+      -0.010615410915621029,
+      0.02771466720937897
+     ],
+     "n_samples": 158,
+     "first_sample_index": 463,
+     "energy_strain_units": 7.867966918747385e-06
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=0.5, W=0.1)|eps=1e-20",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.05760532825186526,
+   "rstar_wall_M": -108.18255913816338,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9161182717067531,
+    1.1088014064998333
+   ],
+   "s_median": 0.9994546466017686,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 224.49487032155804,
+     "delay_s": 0.07606256103213817,
+     "delay_M_catalog": 224.49487032155804,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.41514778786848494,
+     "rms_ratio": 0.59446272348048,
+     "match": 0.6983579818728817,
+     "support_s": [
+      0.07275390625,
+      0.09521484375
+     ],
+     "support_rel_delay_s": [
+      -0.003308654782138168,
+      0.019152282717861832
+     ],
+     "n_samples": 93,
+     "first_sample_index": 298,
+     "energy_strain_units": 0.0006792113538080611
+    },
+    {
+     "n": 2,
+     "delay_M": 461.3970867775125,
+     "delay_s": 0.15632893536852968,
+     "delay_M_catalog": 461.3970867775125,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.11007246131463866,
+     "rms_ratio": 0.14915211064654077,
+     "match": 0.7379879563051394,
+     "support_s": [
+      0.149169921875,
+      0.1806640625
+     ],
+     "support_rel_delay_s": [
+      -0.007159013493529681,
+      0.02433512713147032
+     ],
+     "n_samples": 130,
+     "first_sample_index": 611,
+     "energy_strain_units": 4.272289911193507e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 693.9816028835704,
+     "delay_s": 0.23513240168429655,
+     "delay_M_catalog": 693.9816028835704,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.04420960248069774,
+     "rms_ratio": 0.06401950261658926,
+     "match": 0.6905646041248965,
+     "support_s": [
+      0.224365234375,
+      0.262939453125
+     ],
+     "support_rel_delay_s": [
+      -0.010767167309296555,
+      0.027807051440703445
+     ],
+     "n_samples": 159,
+     "first_sample_index": 919,
+     "energy_strain_units": 7.870963528033555e-06
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=0.5, W=0.1)|eps=1e-40",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.05760532825186526,
+   "rstar_wall_M": -217.85833654720506,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9160509147909174,
+    1.1089753647519622
+   ],
+   "s_median": 0.9994353929557687,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 443.8464244073067,
+     "delay_s": 0.15038248177795943,
+     "delay_M_catalog": 443.8464244073067,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.41514778786848905,
+     "rms_ratio": 0.59446272348048,
+     "match": 0.6983579818728887,
+     "support_s": [
+      0.14697265625,
+      0.16943359375
+     ],
+     "support_rel_delay_s": [
+      -0.0034098255279594314,
+      0.01905111197204057
+     ],
+     "n_samples": 93,
+     "first_sample_index": 602,
+     "energy_strain_units": 0.000679294851277993
+    },
+    {
+     "n": 2,
+     "delay_M": 900.100195728079,
+     "delay_s": 0.30496877712413367,
+     "delay_M_catalog": 900.100195728079,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.1100724613146387,
+     "rms_ratio": 0.14915211064654077,
+     "match": 0.7379879563051398,
+     "support_s": [
+      0.2978515625,
+      0.3291015625
+     ],
+     "support_rel_delay_s": [
+      -0.007117214624133672,
+      0.024132785375866328
+     ],
+     "n_samples": 129,
+     "first_sample_index": 1220,
+     "energy_strain_units": 4.2712020568062506e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 1352.0362649344142,
+     "delay_s": 0.4580921638518279,
+     "delay_M_catalog": 1352.0362649344142,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.044209602480697795,
+     "rms_ratio": 0.06401950261658926,
+     "match": 0.6905646041248975,
+     "support_s": [
+      0.447265625,
+      0.48583984375
+     ],
+     "support_rel_delay_s": [
+      -0.010826538851827883,
+      0.027747679898172117
+     ],
+     "n_samples": 159,
+     "first_sample_index": 1832,
+     "energy_strain_units": 7.871515058901133e-06
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=0.5, W=0.1)|eps=1e-80",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.05760532825186526,
+   "rstar_wall_M": -437.2098913652884,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9160166474529898,
+    1.1090638646460549
+   ],
+   "s_median": 0.9994376940140139,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 882.5495309582009,
+     "delay_s": 0.29902232272051493,
+     "delay_M_catalog": 882.5495309582009,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.4151477878684781,
+     "rms_ratio": 0.59446272348048,
+     "match": 0.6983579818728702,
+     "support_s": [
+      0.295654296875,
+      0.318115234375
+     ],
+     "support_rel_delay_s": [
+      -0.0033680258455149326,
+      0.019092911654485067
+     ],
+     "n_samples": 93,
+     "first_sample_index": 1211,
+     "energy_strain_units": 0.0006792674811934281
+    },
+    {
+     "n": 2,
+     "delay_M": 1777.5064167241007,
+     "delay_s": 0.602248461683941,
+     "delay_M_catalog": 1777.5064167241007,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.11007246131463838,
+     "rms_ratio": 0.14915211064654077,
+     "match": 0.7379879563051376,
+     "support_s": [
+      0.594970703125,
+      0.62646484375
+     ],
+     "support_rel_delay_s": [
+      -0.007277758558940972,
+      0.024216382066059028
+     ],
+     "n_samples": 130,
+     "first_sample_index": 2437,
+     "energy_strain_units": 4.2729171833737984e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 2668.1455957385906,
+     "delay_s": 0.9040116904578042,
+     "delay_M_catalog": 2668.1455957385906,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.044209602480697774,
+     "rms_ratio": 0.06401950261658926,
+     "match": 0.6905646041248972,
+     "support_s": [
+      0.893310546875,
+      0.931884765625
+     ],
+     "support_rel_delay_s": [
+      -0.010701143582804162,
+      0.027873075167195838
+     ],
+     "n_samples": 159,
+     "first_sample_index": 3659,
+     "energy_strain_units": 7.870290020459917e-06
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=0.5, W=1)|eps=1e-10",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.5891120988346011,
+   "rstar_wall_M": -53.34467043351559,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.915023961024754,
+    1.1100016594451163
+   ],
+   "s_median": 0.9995226560942119,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 110.80238899652888,
+     "delay_s": 0.03754167506581939,
+     "delay_M_catalog": 110.80238899652888,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.19373936347720314,
+     "rms_ratio": 0.2769773760102032,
+     "match": 0.6994772145941126,
+     "support_s": [
+      0.03515625,
+      0.056640625
+     ],
+     "support_rel_delay_s": [
+      -0.002385425065819388,
+      0.019098949934180612
+     ],
+     "n_samples": 89,
+     "first_sample_index": 144,
+     "energy_strain_units": 0.00014738846363801723
+    },
+    {
+     "n": 2,
+     "delay_M": 237.00881405640126,
+     "delay_s": 0.08030249135981503,
+     "delay_M_catalog": 237.00881405640126,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.02708988528655237,
+     "rms_ratio": 0.03526109388852871,
+     "match": 0.7682655952816417,
+     "support_s": [
+      0.07373046875,
+      0.10400390625
+     ],
+     "support_rel_delay_s": [
+      -0.006572022609815029,
+      0.02370141489018497
+     ],
+     "n_samples": 125,
+     "first_sample_index": 302,
+     "energy_strain_units": 2.3872301374373173e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 357.4111209222119,
+     "delay_s": 0.12109677677610638,
+     "delay_M_catalog": 357.4111209222119,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005936758781368382,
+     "rms_ratio": 0.0083532981781812,
+     "match": 0.7107083519268095,
+     "support_s": [
+      0.11181640625,
+      0.1474609375
+     ],
+     "support_rel_delay_s": [
+      -0.009280370526106377,
+      0.026364160723893623
+     ],
+     "n_samples": 147,
+     "first_sample_index": 458,
+     "energy_strain_units": 1.3394880688611062e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=0.5, W=1)|eps=1e-20",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.5891120988346011,
+   "rstar_wall_M": -108.18255913816338,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9155861954292785,
+    1.1095796979258612
+   ],
+   "s_median": 0.9995014824102473,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 220.47816607492243,
+     "delay_s": 0.07470163545076451,
+     "delay_M_catalog": 220.47816607492243,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.19373936347720314,
+     "rms_ratio": 0.2769773760102032,
+     "match": 0.6994772145941127,
+     "support_s": [
+      0.072509765625,
+      0.093994140625
+     ],
+     "support_rel_delay_s": [
+      -0.0021918698257645114,
+      0.01929250517423549
+     ],
+     "n_samples": 89,
+     "first_sample_index": 297,
+     "energy_strain_units": 0.0001473353659011706
+    },
+    {
+     "n": 2,
+     "delay_M": 456.3603654083288,
+     "delay_s": 0.15462241117937264,
+     "delay_M_catalog": 456.3603654083288,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.02708988528655221,
+     "rms_ratio": 0.03526109388852871,
+     "match": 0.7682655952816373,
+     "support_s": [
+      0.148193359375,
+      0.178466796875
+     ],
+     "support_rel_delay_s": [
+      -0.006429051804372643,
+      0.023844385695627357
+     ],
+     "n_samples": 125,
+     "first_sample_index": 607,
+     "energy_strain_units": 2.3870223171686973e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 686.4384549726279,
+     "delay_s": 0.23257665888478987,
+     "delay_M_catalog": 686.4384549726279,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005936758781368376,
+     "rms_ratio": 0.0083532981781812,
+     "match": 0.7107083519268089,
+     "support_s": [
+      0.223388671875,
+      0.259033203125
+     ],
+     "support_rel_delay_s": [
+      -0.009187987009789872,
+      0.026456544240210128
+     ],
+     "n_samples": 147,
+     "first_sample_index": 915,
+     "energy_strain_units": 1.3394699918068324e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=0.5, W=1)|eps=1e-40",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.5891120988346011,
+   "rstar_wall_M": -217.85833654720506,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9157721699323716,
+    1.1093670958116133
+   ],
+   "s_median": 0.9994757371547422,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 439.8297211491586,
+     "delay_s": 0.14902155653150165,
+     "delay_M_catalog": 439.8297211491586,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.1937393634772032,
+     "rms_ratio": 0.2769773760102032,
+     "match": 0.6994772145941128,
+     "support_s": [
+      0.146728515625,
+      0.168212890625
+     ],
+     "support_rel_delay_s": [
+      -0.0022930409065016477,
+      0.019191334093498352
+     ],
+     "n_samples": 89,
+     "first_sample_index": 601,
+     "energy_strain_units": 0.0001473668156894878
+    },
+    {
+     "n": 2,
+     "delay_M": 895.0634799413021,
+     "delay_s": 0.3032622548263881,
+     "delay_M_catalog": 895.0634799413021,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.02708988528655223,
+     "rms_ratio": 0.03526109388852871,
+     "match": 0.768265595281638,
+     "support_s": [
+      0.296630859375,
+      0.326904296875
+     ],
+     "support_rel_delay_s": [
+      -0.006631395451388078,
+      0.023642042048611922
+     ],
+     "n_samples": 125,
+     "first_sample_index": 1215,
+     "energy_strain_units": 2.387296269341728e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 1344.4931205529936,
+     "delay_s": 0.45553642224818136,
+     "delay_M_catalog": 1344.4931205529936,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.0059367587813683575,
+     "rms_ratio": 0.0083532981781812,
+     "match": 0.7107083519268067,
+     "support_s": [
+      0.4462890625,
+      0.48193359375
+     ],
+     "support_rel_delay_s": [
+      -0.00924735974818136,
+      0.02639717150181864
+     ],
+     "n_samples": 147,
+     "first_sample_index": 1828,
+     "energy_strain_units": 1.3394832033600616e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=0.5, W=1)|eps=1e-80",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.5891120988346011,
+   "rstar_wall_M": -437.2098913652884,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9158655148964256,
+    1.1092603858349679
+   ],
+   "s_median": 0.9994617035092714,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 878.5328305890523,
+     "delay_s": 0.29766139845289774,
+     "delay_M_catalog": 878.5328305890523,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.19373936347720339,
+     "rms_ratio": 0.2769773760102032,
+     "match": 0.6994772145941136,
+     "support_s": [
+      0.29541015625,
+      0.31689453125
+     ],
+     "support_rel_delay_s": [
+      -0.002251242202897741,
+      0.01923313279710226
+     ],
+     "n_samples": 89,
+     "first_sample_index": 1210,
+     "energy_strain_units": 0.0001473549890114097
+    },
+    {
+     "n": 2,
+     "delay_M": 1772.469692317166,
+     "delay_s": 0.6005419364655438,
+     "delay_M_catalog": 1772.469692317166,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.02708988528655179,
+     "rms_ratio": 0.03526109388852871,
+     "match": 0.7682655952816254,
+     "support_s": [
+      0.593994140625,
+      0.624267578125
+     ],
+     "support_rel_delay_s": [
+      -0.006547795840543769,
+      0.02372564165945623
+     ],
+     "n_samples": 125,
+     "first_sample_index": 2433,
+     "energy_strain_units": 2.3871998733108866e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 2660.602447896824,
+     "delay_s": 0.9014559476817353,
+     "delay_M_catalog": 2660.602447896824,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005936758781368377,
+     "rms_ratio": 0.0083532981781812,
+     "match": 0.710708351926809,
+     "support_s": [
+      0.89208984375,
+      0.927734375
+     ],
+     "support_rel_delay_s": [
+      -0.009366103931735315,
+      0.026278427318264685
+     ],
+     "n_samples": 147,
+     "first_sample_index": 3654,
+     "energy_strain_units": 1.3394928261464561e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=1, W=0.1)|eps=1e-10",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.10771561497469884,
+   "rstar_wall_M": -53.34467043351559,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9163829332626633,
+    1.108303100800774
+   ],
+   "s_median": 0.9995052361163773,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 115.24816660287759,
+     "delay_s": 0.03904797777123911,
+     "delay_M_catalog": 115.24816660287759,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.341837415330618,
+     "rms_ratio": 0.525498864736979,
+     "match": 0.6505007684492589,
+     "support_s": [
+      0.03564453125,
+      0.05810546875
+     ],
+     "support_rel_delay_s": [
+      -0.003403446521239112,
+      0.019057490978760888
+     ],
+     "n_samples": 93,
+     "first_sample_index": 146,
+     "energy_strain_units": 0.0005304741647033698
+    },
+    {
+     "n": 2,
+     "delay_M": 244.52316207330725,
+     "delay_s": 0.08284847628069075,
+     "delay_M_catalog": 244.52316207330725,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.06810347161620475,
+     "rms_ratio": 0.09505115141904925,
+     "match": 0.7164928630475916,
+     "support_s": [
+      0.074951171875,
+      0.107666015625
+     ],
+     "support_rel_delay_s": [
+      -0.007897304405690753,
+      0.024817539344309247
+     ],
+     "n_samples": 135,
+     "first_sample_index": 307,
+     "energy_strain_units": 1.735207647110612e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 371.79331458399383,
+     "delay_s": 0.12596970096189464,
+     "delay_M_catalog": 371.79331458399383,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.020513741934166795,
+     "rms_ratio": 0.030363839323202486,
+     "match": 0.6755977633728041,
+     "support_s": [
+      0.113525390625,
+      0.154052734375
+     ],
+     "support_rel_delay_s": [
+      -0.012444310336894637,
+      0.028083033413105363
+     ],
+     "n_samples": 167,
+     "first_sample_index": 465,
+     "energy_strain_units": 1.769729652725234e-06
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=1, W=0.1)|eps=1e-20",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.10771561497469884,
+   "rstar_wall_M": -108.18255913816338,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9161874089384693,
+    1.108719498674317
+   ],
+   "s_median": 0.9994600546292072,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 224.92394354360366,
+     "delay_s": 0.07620793810954023,
+     "delay_M_catalog": 224.92394354360366,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.34183741533061757,
+     "rms_ratio": 0.525498864736979,
+     "match": 0.650500768449258,
+     "support_s": [
+      0.07275390625,
+      0.095458984375
+     ],
+     "support_rel_delay_s": [
+      -0.003454031859540227,
+      0.019251046265459773
+     ],
+     "n_samples": 94,
+     "first_sample_index": 298,
+     "energy_strain_units": 0.0005306588329908136
+    },
+    {
+     "n": 2,
+     "delay_M": 463.87471807181925,
+     "delay_s": 0.15716839767458773,
+     "delay_M_catalog": 463.87471807181925,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.06810347161620446,
+     "rms_ratio": 0.09505115141904925,
+     "match": 0.7164928630475885,
+     "support_s": [
+      0.1494140625,
+      0.18212890625
+     ],
+     "support_rel_delay_s": [
+      -0.007754335174587734,
+      0.024960508575412266
+     ],
+     "n_samples": 135,
+     "first_sample_index": 612,
+     "energy_strain_units": 1.734770638398843e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 700.8206477237617,
+     "delay_s": 0.23744958276203554,
+     "delay_M_catalog": 700.8206477237617,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.020513741934166742,
+     "rms_ratio": 0.030363839323202486,
+     "match": 0.6755977633728023,
+     "support_s": [
+      0.224853515625,
+      0.265625
+     ],
+     "support_rel_delay_s": [
+      -0.012596067137035538,
+      0.028175417237964462
+     ],
+     "n_samples": 168,
+     "first_sample_index": 921,
+     "energy_strain_units": 1.7701368259738197e-06
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=1, W=0.1)|eps=1e-40",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.10771561497469884,
+   "rstar_wall_M": -217.85833654720506,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9160859820671703,
+    1.1089339378735978
+   ],
+   "s_median": 0.9994408462769278,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 444.27549795342406,
+     "delay_s": 0.15052785896516233,
+     "delay_M_catalog": 444.27549795342406,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.34183741533061635,
+     "rms_ratio": 0.525498864736979,
+     "match": 0.6505007684492558,
+     "support_s": [
+      0.14697265625,
+      0.169677734375
+     ],
+     "support_rel_delay_s": [
+      -0.0035552027151623256,
+      0.019149875409837674
+     ],
+     "n_samples": 94,
+     "first_sample_index": 602,
+     "energy_strain_units": 0.0005307499669131597
+    },
+    {
+     "n": 2,
+     "delay_M": 902.5778311286617,
+     "delay_s": 0.3058082408214657,
+     "delay_M_catalog": 902.5778311286617,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.06810347161620268,
+     "rms_ratio": 0.09505115141904925,
+     "match": 0.71649286304757,
+     "support_s": [
+      0.2978515625,
+      0.33056640625
+     ],
+     "support_rel_delay_s": [
+      -0.007956678321465682,
+      0.024758165428534318
+     ],
+     "n_samples": 135,
+     "first_sample_index": 1220,
+     "energy_strain_units": 1.735359381393896e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 1358.8753105336236,
+     "delay_s": 0.4604093451867347,
+     "delay_M_catalog": 1358.8753105336236,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.02051374193416683,
+     "rms_ratio": 0.030363839323202482,
+     "match": 0.6755977633728052,
+     "support_s": [
+      0.447998046875,
+      0.488525390625
+     ],
+     "support_rel_delay_s": [
+      -0.012411298311734709,
+      0.02811604543826529
+     ],
+     "n_samples": 167,
+     "first_sample_index": 1835,
+     "energy_strain_units": 1.7697076243544332e-06
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=1, W=0.1)|eps=1e-80",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.10771561497469884,
+   "rstar_wall_M": -437.2098913652884,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.916034308784348,
+    1.109042977021587
+   ],
+   "s_median": 0.999437173672334,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 882.9786139434585,
+     "delay_s": 0.29916770310585405,
+     "delay_M_catalog": 882.9786139434585,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.3418374153305551,
+     "rms_ratio": 0.525498864736979,
+     "match": 0.6505007684491393,
+     "support_s": [
+      0.295654296875,
+      0.318359375
+     ],
+     "support_rel_delay_s": [
+      -0.003513406230854055,
+      0.019191671894145945
+     ],
+     "n_samples": 94,
+     "first_sample_index": 1211,
+     "energy_strain_units": 0.000530719609280311
+    },
+    {
+     "n": 2,
+     "delay_M": 1779.98405019058,
+     "delay_s": 0.603087924725967,
+     "delay_M_catalog": 1779.98405019058,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.06810347161620281,
+     "rms_ratio": 0.09505115141904925,
+     "match": 0.7164928630475713,
+     "support_s": [
+      0.59521484375,
+      0.6279296875
+     ],
+     "support_rel_delay_s": [
+      -0.00787308097596695,
+      0.02484176277403305
+     ],
+     "n_samples": 135,
+     "first_sample_index": 2438,
+     "energy_strain_units": 1.735140837294767e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 2674.984640918772,
+     "delay_s": 0.9063288716507374,
+     "delay_M_catalog": 2674.984640918772,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.02051374193416675,
+     "rms_ratio": 0.030363839323202482,
+     "match": 0.6755977633728025,
+     "support_s": [
+      0.893798828125,
+      0.934326171875
+     ],
+     "support_rel_delay_s": [
+      -0.012530043525737389,
+      0.02799730022426261
+     ],
+     "n_samples": 167,
+     "first_sample_index": 3661,
+     "energy_strain_units": 1.7697848389571883e-06
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=1, W=1)|eps=1e-10",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.8061122950637298,
+   "rstar_wall_M": -53.34467043351559,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9148163684664589,
+    1.1101816439342957
+   ],
+   "s_median": 0.9994949963464007,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 110.35018254642057,
+     "delay_s": 0.037388460069587084,
+     "delay_M_catalog": 110.35018254642057,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.06109776710447825,
+     "rms_ratio": 0.1174851652267158,
+     "match": 0.5200466542867387,
+     "support_s": [
+      0.034423828125,
+      0.0537109375
+     ],
+     "support_rel_delay_s": [
+      -0.0029646319445870845,
+      0.016322477430412916
+     ],
+     "n_samples": 80,
+     "first_sample_index": 141,
+     "energy_strain_units": 2.6521784053659934e-05
+    },
+    {
+     "n": 2,
+     "delay_M": 237.5068678028102,
+     "delay_s": 0.08047124017545279,
+     "delay_M_catalog": 237.5068678028102,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.0011230055103251997,
+     "rms_ratio": 0.0015713798822365262,
+     "match": 0.7146620133171359,
+     "support_s": [
+      0.073486328125,
+      0.104736328125
+     ],
+     "support_rel_delay_s": [
+      -0.006984912050452791,
+      0.02426508794954721
+     ],
+     "n_samples": 129,
+     "first_sample_index": 301,
+     "energy_strain_units": 4.742135732935129e-09
+    },
+    {
+     "n": 3,
+     "delay_M": 361.77478020525666,
+     "delay_s": 0.12257525644053982,
+     "delay_M_catalog": 361.77478020525666,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 3.8837755275275536e-05,
+     "rms_ratio": 5.727803071468273e-05,
+     "match": 0.6780567486465594,
+     "support_s": [
+      0.110595703125,
+      0.150146484375
+     ],
+     "support_rel_delay_s": [
+      -0.01197955331553982,
+      0.02757122793446018
+     ],
+     "n_samples": 163,
+     "first_sample_index": 453,
+     "energy_strain_units": 6.299006309309834e-12
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=1, W=1)|eps=1e-20",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.8061122950637298,
+   "rstar_wall_M": -108.18255913816338,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9155299328621578,
+    1.1096690988428435
+   ],
+   "s_median": 0.9995174295778708,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 220.0259592798914,
+     "delay_s": 0.0745484203376667,
+     "delay_M_catalog": 220.0259592798914,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.06109776710447942,
+     "rms_ratio": 0.1174851652267158,
+     "match": 0.5200466542867487,
+     "support_s": [
+      0.07177734375,
+      0.0908203125
+     ],
+     "support_rel_delay_s": [
+      -0.0027710765876667043,
+      0.016271892162333296
+     ],
+     "n_samples": 79,
+     "first_sample_index": 294,
+     "energy_strain_units": 2.650614806204663e-05
+    },
+    {
+     "n": 2,
+     "delay_M": 456.85842313269364,
+     "delay_s": 0.1547911613428074,
+     "delay_M_catalog": 456.85842313269364,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.0011230055103252012,
+     "rms_ratio": 0.0015713798822365262,
+     "match": 0.714662013317137,
+     "support_s": [
+      0.147705078125,
+      0.178955078125
+     ],
+     "support_rel_delay_s": [
+      -0.007086083217807404,
+      0.024163916782192596
+     ],
+     "n_samples": 129,
+     "first_sample_index": 605,
+     "energy_strain_units": 4.743041321648029e-09
+    },
+    {
+     "n": 3,
+     "delay_M": 690.8021087672425,
+     "delay_s": 0.23405513668965278,
+     "delay_M_catalog": 690.8021087672425,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 3.8837755275275184e-05,
+     "rms_ratio": 5.7278030714682726e-05,
+     "match": 0.6780567486465533,
+     "support_s": [
+      0.22216796875,
+      0.261474609375
+     ],
+     "support_rel_delay_s": [
+      -0.011887167939652776,
+      0.027419472685347224
+     ],
+     "n_samples": 162,
+     "first_sample_index": 910,
+     "energy_strain_units": 6.297758201946032e-12
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=1, W=1)|eps=1e-40",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.8061122950637298,
+   "rstar_wall_M": -217.85833654720506,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9157441868544606,
+    1.109411646103438
+   ],
+   "s_median": 0.9994809042017563,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 439.3775140290307,
+     "delay_s": 0.14886834130825566,
+     "delay_M_catalog": 439.3775140290307,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.061097767104479415,
+     "rms_ratio": 0.1174851652267158,
+     "match": 0.5200466542867487,
+     "support_s": [
+      0.14599609375,
+      0.165283203125
+     ],
+     "support_rel_delay_s": [
+      -0.0028722475582556584,
+      0.01641486181674434
+     ],
+     "n_samples": 80,
+     "first_sample_index": 598,
+     "energy_strain_units": 2.651755272306239e-05
+    },
+    {
+     "n": 2,
+     "delay_M": 895.5615373980642,
+     "delay_s": 0.3034310048991546,
+     "delay_M_catalog": 895.5615373980642,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.0011230055103251914,
+     "rms_ratio": 0.0015713798822365262,
+     "match": 0.7146620133171306,
+     "support_s": [
+      0.29638671875,
+      0.32763671875
+     ],
+     "support_rel_delay_s": [
+      -0.007044286149154588,
+      0.02420571385084541
+     ],
+     "n_samples": 129,
+     "first_sample_index": 1214,
+     "energy_strain_units": 4.7426875216436434e-09
+    },
+    {
+     "n": 3,
+     "delay_M": 1348.8567742286405,
+     "delay_s": 0.45701490001273604,
+     "delay_M_catalog": 1348.8567742286405,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 3.8837755275275347e-05,
+     "rms_ratio": 5.727803071468273e-05,
+     "match": 0.6780567486465561,
+     "support_s": [
+      0.445068359375,
+      0.484375
+     ],
+     "support_rel_delay_s": [
+      -0.011946540637736036,
+      0.027360099987263964
+     ],
+     "n_samples": 162,
+     "first_sample_index": 1823,
+     "energy_strain_units": 6.297851001838839e-12
+    }
+   ]
+  },
+  {
+   "id": "GW150914|B_drude(gamma=1, W=1)|eps=1e-80",
+   "event": "GW150914",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.8061122950637298,
+   "rstar_wall_M": -437.2098913652884,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9158515608424693,
+    1.1092826228808033
+   ],
+   "s_median": 0.9994642817604165,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 878.080628616592,
+     "delay_s": 0.29750818497376635,
+     "delay_M_catalog": 878.080628616592,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.06109776710441875,
+     "rms_ratio": 0.1174851652267158,
+     "match": 0.5200466542862323,
+     "support_s": [
+      0.294677734375,
+      0.31396484375
+     ],
+     "support_rel_delay_s": [
+      -0.002830450598766354,
+      0.016456658776233646
+     ],
+     "n_samples": 80,
+     "first_sample_index": 1207,
+     "energy_strain_units": 2.65152496739898e-05
+    },
+    {
+     "n": 2,
+     "delay_M": 1772.967746995255,
+     "delay_s": 0.6007106855968501,
+     "delay_M_catalog": 1772.967746995255,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.00112300551032516,
+     "rms_ratio": 0.0015713798822365262,
+     "match": 0.7146620133171105,
+     "support_s": [
+      0.59375,
+      0.625
+     ],
+     "support_rel_delay_s": [
+      -0.006960685596850147,
+      0.024289314403149853
+     ],
+     "n_samples": 129,
+     "first_sample_index": 2432,
+     "energy_strain_units": 4.741893521186515e-09
+    },
+    {
+     "n": 3,
+     "delay_M": 2664.966108131408,
+     "delay_s": 0.902934427668566,
+     "delay_M_catalog": 2664.966108131408,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 3.88377552752754e-05,
+     "rms_ratio": 5.7278030714682726e-05,
+     "match": 0.6780567486465571,
+     "support_s": [
+      0.89111328125,
+      0.930419921875
+     ],
+     "support_rel_delay_s": [
+      -0.01182114641856602,
+      0.02748549420643398
+     ],
+     "n_samples": 162,
+     "first_sample_index": 3650,
+     "energy_strain_units": 6.29765524295786e-12
+    }
+   ]
+  },
+  {
+   "id": "GW150914|C_thermal_ohmic(gamma=0.5, T=0.0334137)|eps=1e-10",
+   "event": "GW150914",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=0.5, T=0.0334137)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 7.399224585591391e-06,
+   "rstar_wall_M": -53.34467043351559,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9163279191810823,
+    1.108368096721125
+   ],
+   "s_median": 0.9994963796434209,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 115.07229303885933,
+     "delay_s": 0.03898838890990826,
+     "delay_M_catalog": 115.07229303885933,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.22797883634532135,
+     "rms_ratio": 0.2904790894070135,
+     "match": 0.7848373416851425,
+     "support_s": [
+      0.035888671875,
+      0.057861328125
+     ],
+     "support_rel_delay_s": [
+      -0.0030997170349082587,
+      0.01887293921509174
+     ],
+     "n_samples": 91,
+     "first_sample_index": 147,
+     "energy_strain_units": 0.0001620646521274218
+    },
+    {
+     "n": 2,
+     "delay_M": 241.64883332112805,
+     "delay_s": 0.08187460633958295,
+     "delay_M_catalog": 241.64883332112805,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.05899042905466815,
+     "rms_ratio": 0.07514864032475856,
+     "match": 0.784983318390567,
+     "support_s": [
+      0.0712890625,
+      0.103515625
+     ],
+     "support_rel_delay_s": [
+      -0.010585543839582948,
+      0.021641018660417052
+     ],
+     "n_samples": 133,
+     "first_sample_index": 292,
+     "energy_strain_units": 1.0838731784724751e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 363.7759638956654,
+     "delay_s": 0.12325329044804391,
+     "delay_M_catalog": 363.7759638956654,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025168895305589512,
+     "rms_ratio": 0.03502360532141563,
+     "match": 0.7186266255176098,
+     "support_s": [
+      0.100341796875,
+      0.14697265625
+     ],
+     "support_rel_delay_s": [
+      -0.02291149357304391,
+      0.02371936580195609
+     ],
+     "n_samples": 192,
+     "first_sample_index": 411,
+     "energy_strain_units": 2.3539006016994967e-06
+    }
+   ]
+  },
+  {
+   "id": "GW150914|C_thermal_ohmic(gamma=0.5, T=0.0334137)|eps=1e-20",
+   "event": "GW150914",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=0.5, T=0.0334137)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 7.399224585591391e-06,
+   "rstar_wall_M": -108.18255913816338,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9161591021693302,
+    1.108753102702987
+   ],
+   "s_median": 0.9994593372898148,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 224.7480705004296,
+     "delay_s": 0.07614834942467998,
+     "delay_M_catalog": 224.7480705004296,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.22797883634532135,
+     "rms_ratio": 0.2904790894070135,
+     "match": 0.7848373416851426,
+     "support_s": [
+      0.072998046875,
+      0.094970703125
+     ],
+     "support_rel_delay_s": [
+      -0.003150302549679976,
+      0.018822353700320024
+     ],
+     "n_samples": 91,
+     "first_sample_index": 299,
+     "energy_strain_units": 0.00016208953126152948
+    },
+    {
+     "n": 2,
+     "delay_M": 461.00038872976387,
+     "delay_s": 0.15619452753362018,
+     "delay_M_catalog": 461.00038872976387,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.05899042905466809,
+     "rms_ratio": 0.07514864032475856,
+     "match": 0.7849833183905663,
+     "support_s": [
+      0.1455078125,
+      0.177734375
+     ],
+     "support_rel_delay_s": [
+      -0.010686715033620175,
+      0.021539847466379825
+     ],
+     "n_samples": 133,
+     "first_sample_index": 596,
+     "energy_strain_units": 1.083857863834975e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 692.8032972474234,
+     "delay_s": 0.23473317232001056,
+     "delay_M_catalog": 692.8032972474234,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025168895305589488,
+     "rms_ratio": 0.03502360532141563,
+     "match": 0.7186266255176089,
+     "support_s": [
+      0.21142578125,
+      0.25830078125
+     ],
+     "support_rel_delay_s": [
+      -0.023307391070010564,
+      0.023567608929989436
+     ],
+     "n_samples": 193,
+     "first_sample_index": 866,
+     "energy_strain_units": 2.353936349789616e-06
+    }
+   ]
+  },
+  {
+   "id": "GW150914|C_thermal_ohmic(gamma=0.5, T=0.0334137)|eps=1e-40",
+   "event": "GW150914",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=0.5, T=0.0334137)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 7.399224585591391e-06,
+   "rstar_wall_M": -217.85833654720506,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.916071616312678,
+    1.1089509089197571
+   ],
+   "s_median": 0.9994377738712144,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 444.0996222597793,
+     "delay_s": 0.15046826938227895,
+     "delay_M_catalog": 444.0996222597793,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.2279788363453132,
+     "rms_ratio": 0.2904790894070135,
+     "match": 0.7848373416851147,
+     "support_s": [
+      0.147216796875,
+      0.16943359375
+     ],
+     "support_rel_delay_s": [
+      -0.0032514725072789463,
+      0.018965324367721054
+     ],
+     "n_samples": 92,
+     "first_sample_index": 603,
+     "energy_strain_units": 0.0001621580127391278
+    },
+    {
+     "n": 2,
+     "delay_M": 899.7034993512997,
+     "delay_s": 0.3048343698553761,
+     "delay_M_catalog": 899.7034993512997,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.05899042905466786,
+     "rms_ratio": 0.07514864032475856,
+     "match": 0.7849833183905632,
+     "support_s": [
+      0.294189453125,
+      0.326416015625
+     ],
+     "support_rel_delay_s": [
+      -0.010644916730376097,
+      0.021581645769623903
+     ],
+     "n_samples": 133,
+     "first_sample_index": 1205,
+     "energy_strain_units": 1.0838646293967745e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 1350.8579615341994,
+     "delay_s": 0.45769293524511256,
+     "delay_M_catalog": 1350.8579615341994,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025168895305589502,
+     "rms_ratio": 0.03502360532141563,
+     "match": 0.7186266255176095,
+     "support_s": [
+      0.434326171875,
+      0.4814453125
+     ],
+     "support_rel_delay_s": [
+      -0.023366763370112564,
+      0.023752377254887436
+     ],
+     "n_samples": 194,
+     "first_sample_index": 1779,
+     "energy_strain_units": 2.3541465587154546e-06
+    }
+   ]
+  },
+  {
+   "id": "GW150914|C_thermal_ohmic(gamma=0.5, T=0.0334137)|eps=1e-80",
+   "event": "GW150914",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=0.5, T=0.0334137)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 7.399224585591391e-06,
+   "rstar_wall_M": -437.2098913652884,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9160270717782745,
+    1.1090515360515985
+   ],
+   "s_median": 0.9994373868904556,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 882.8027400508918,
+     "delay_s": 0.2991081141332056,
+     "delay_M_catalog": 882.8027400508918,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.2279788363452977,
+     "rms_ratio": 0.2904790894070135,
+     "match": 0.7848373416850611,
+     "support_s": [
+      0.2958984375,
+      0.318115234375
+     ],
+     "support_rel_delay_s": [
+      -0.0032096766332055937,
+      0.019007120241794406
+     ],
+     "n_samples": 92,
+     "first_sample_index": 1212,
+     "energy_strain_units": 0.00016214688559228763
+    },
+    {
+     "n": 2,
+     "delay_M": 1777.1097187040082,
+     "delay_s": 0.6021140538584018,
+     "delay_M_catalog": 1777.1097187040082,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.058990429054667844,
+     "rms_ratio": 0.07514864032475856,
+     "match": 0.7849833183905629,
+     "support_s": [
+      0.59130859375,
+      0.623779296875
+     ],
+     "support_rel_delay_s": [
+      -0.010805460108401777,
+      0.021665243016598223
+     ],
+     "n_samples": 134,
+     "first_sample_index": 2422,
+     "energy_strain_units": 1.0839886985839471e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 2666.9672888344735,
+     "delay_s": 0.903612460663909,
+     "delay_M_catalog": 2666.9672888344735,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025168895305589505,
+     "rms_ratio": 0.03502360532141563,
+     "match": 0.7186266255176095,
+     "support_s": [
+      0.880126953125,
+      0.92724609375
+     ],
+     "support_rel_delay_s": [
+      -0.02348550753890899,
+      0.02363363308609101
+     ],
+     "n_samples": 194,
+     "first_sample_index": 3605,
+     "energy_strain_units": 2.354083433111498e-06
+    }
+   ]
+  },
+  {
+   "id": "GW150914|C_thermal_ohmic(gamma=1, T=0.0334137)|eps=1e-10",
+   "event": "GW150914",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=1, T=0.0334137)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 1.4881093077456775e-05,
+   "rstar_wall_M": -53.34467043351559,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.9184698884654151,
+    1.1053267547811387
+   ],
+   "s_median": 0.999584073277025,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 122.30569842479046,
+     "delay_s": 0.0414391858383615,
+     "delay_M_catalog": 122.30569842479046,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.11691149616855138,
+     "rms_ratio": 0.14264185750879088,
+     "match": 0.8196156318375638,
+     "support_s": [
+      0.036865234375,
+      0.060302734375
+     ],
+     "support_rel_delay_s": [
+      -0.004573951463361502,
+      0.0188635485366385
+     ],
+     "n_samples": 97,
+     "first_sample_index": 151,
+     "energy_strain_units": 3.9082585827401065e-05
+    },
+    {
+     "n": 2,
+     "delay_M": 253.220145214378,
+     "delay_s": 0.0857951574677292,
+     "delay_M_catalog": 253.220145214378,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.023537148642464045,
+     "rms_ratio": 0.031440553420720274,
+     "match": 0.7486238657285325,
+     "support_s": [
+      0.06494140625,
+      0.108642578125
+     ],
+     "support_rel_delay_s": [
+      -0.0208537512177292,
+      0.0228474206572708
+     ],
+     "n_samples": 180,
+     "first_sample_index": 266,
+     "energy_strain_units": 1.8966483177801186e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 382.610345793786,
+     "delay_s": 0.12963468936631942,
+     "delay_M_catalog": 382.610345793786,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.008017647421300183,
+     "rms_ratio": 0.01305885319694568,
+     "match": 0.6139625968975145,
+     "support_s": [
+      0.07958984375,
+      0.166748046875
+     ],
+     "support_rel_delay_s": [
+      -0.05004484561631942,
+      0.03711335750868058
+     ],
+     "n_samples": 358,
+     "first_sample_index": 326,
+     "energy_strain_units": 3.270393345493027e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|C_thermal_ohmic(gamma=1, T=0.0334137)|eps=1e-20",
+   "event": "GW150914",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=1, T=0.0334137)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 1.4881093077456775e-05,
+   "rstar_wall_M": -108.18255913816338,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.917405666754569,
+    1.107412034026825
+   ],
+   "s_median": 0.9995436778104725,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 231.98147604635489,
+     "delay_s": 0.07859914640734188,
+     "delay_M_catalog": 231.98147604635489,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.11691149616855144,
+     "rms_ratio": 0.14264185750879088,
+     "match": 0.819615631837564,
+     "support_s": [
+      0.073974609375,
+      0.097412109375
+     ],
+     "support_rel_delay_s": [
+      -0.004624537032341877,
+      0.018812962967658123
+     ],
+     "n_samples": 97,
+     "first_sample_index": 303,
+     "energy_strain_units": 3.9086160932520855e-05
+    },
+    {
+     "n": 2,
+     "delay_M": 472.57170009219567,
+     "delay_s": 0.1601150784819165,
+     "delay_M_catalog": 472.57170009219567,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.023537148642464045,
+     "rms_ratio": 0.031440553420720274,
+     "match": 0.7486238657285325,
+     "support_s": [
+      0.138427734375,
+      0.182861328125
+     ],
+     "support_rel_delay_s": [
+      -0.0216873441069165,
+      0.0227462496430835
+     ],
+     "n_samples": 183,
+     "first_sample_index": 567,
+     "energy_strain_units": 1.8968478433562898e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 711.6376779871891,
+     "delay_s": 0.2411145708458164,
+     "delay_M_catalog": 711.6376779871891,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.00801764742130018,
+     "rms_ratio": 0.01305885319694568,
+     "match": 0.6139625968975143,
+     "support_s": [
+      0.186279296875,
+      0.2783203125
+     ],
+     "support_rel_delay_s": [
+      -0.05483527397081639,
+      0.03720574165418361
+     ],
+     "n_samples": 378,
+     "first_sample_index": 763,
+     "energy_strain_units": 3.2718508278448153e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|C_thermal_ohmic(gamma=1, T=0.0334137)|eps=1e-40",
+   "event": "GW150914",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=1, T=0.0334137)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 1.4881093077456775e-05,
+   "rstar_wall_M": -217.85833654720506,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.916657864116821,
+    1.1082606566237125
+   ],
+   "s_median": 0.9995141815391801,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 451.3330338591433,
+     "delay_s": 0.15291906841594563,
+     "delay_M_catalog": 451.3330338591433,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.11691149616855034,
+     "rms_ratio": 0.14264185750879088,
+     "match": 0.8196156318375564,
+     "support_s": [
+      0.1484375,
+      0.171875
+     ],
+     "support_rel_delay_s": [
+      -0.00448156841594563,
+      0.01895593158405437
+     ],
+     "n_samples": 97,
+     "first_sample_index": 608,
+     "energy_strain_units": 3.907336159860949e-05
+    },
+    {
+     "n": 2,
+     "delay_M": 911.2748097040633,
+     "delay_s": 0.3087549204615802,
+     "delay_M_catalog": 911.2748097040633,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.023537148642464045,
+     "rms_ratio": 0.031440553420720274,
+     "match": 0.7486238657285325,
+     "support_s": [
+      0.28662109375,
+      0.33154296875
+     ],
+     "support_rel_delay_s": [
+      -0.022133826711580207,
+      0.022788048288419793
+     ],
+     "n_samples": 185,
+     "first_sample_index": 1174,
+     "energy_strain_units": 1.897048059188791e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 1369.6923425485088,
+     "delay_s": 0.4640743338639383,
+     "delay_M_catalog": 1369.6923425485088,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.00801764742130018,
+     "rms_ratio": 0.01305885319694568,
+     "match": 0.6139625968975144,
+     "support_s": [
+      0.4072265625,
+      0.501220703125
+     ],
+     "support_rel_delay_s": [
+      -0.056847771363938315,
+      0.037146369261061685
+     ],
+     "n_samples": 386,
+     "first_sample_index": 1668,
+     "energy_strain_units": 3.272311567879449e-07
+    }
+   ]
+  },
+  {
+   "id": "GW150914|C_thermal_ohmic(gamma=1, T=0.0334137)|eps=1e-80",
+   "event": "GW150914",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=1, T=0.0334137)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 1.4881093077456775e-05,
+   "rstar_wall_M": -437.2098913652884,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.916323259652279,
+    1.1087023087372985
+   ],
+   "s_median": 0.9994657799434834,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 890.036140143646,
+     "delay_s": 0.30155890926824325,
+     "delay_M_catalog": 890.036140143646,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.11691149616855137,
+     "rms_ratio": 0.14264185750879088,
+     "match": 0.8196156318375637,
+     "support_s": [
+      0.296875,
+      0.320556640625
+     ],
+     "support_rel_delay_s": [
+      -0.004683909268243247,
+      0.018997731356756753
+     ],
+     "n_samples": 98,
+     "first_sample_index": 1216,
+     "energy_strain_units": 3.909737062507712e-05
+    },
+    {
+     "n": 2,
+     "delay_M": 1788.681028997466,
+     "delay_s": 0.6060346044445121,
+     "delay_M_catalog": 1788.681028997466,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.023537148642464038,
+     "rms_ratio": 0.031440553420720274,
+     "match": 0.7486238657285321,
+     "support_s": [
+      0.583740234375,
+      0.62890625
+     ],
+     "support_rel_delay_s": [
+      -0.02229437006951207,
+      0.02287164555548793
+     ],
+     "n_samples": 186,
+     "first_sample_index": 2391,
+     "energy_strain_units": 1.8971928292913617e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 2685.801671343285,
+     "delay_s": 0.9099938597890966,
+     "delay_M_catalog": 2685.801671343285,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.00801764742130018,
+     "rms_ratio": 0.01305885319694568,
+     "match": 0.6139625968975145,
+     "support_s": [
+      0.8525390625,
+      0.947021484375
+     ],
+     "support_rel_delay_s": [
+      -0.05745479728909664,
+      0.03702762458590336
+     ],
+     "n_samples": 388,
+     "first_sample_index": 3492,
+     "energy_strain_units": 3.272374815970569e-07
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=0.1)|eps=1e-10",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.17746637336392324,
+   "rstar_wall_M": -59.22568139949049,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7722258658051628,
+    1.2839650180978728
+   ],
+   "s_median": 1.0029281094148168,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 126.9680052250659,
+     "delay_s": 0.09160536863552235,
+     "delay_M_catalog": 126.9680052250659,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.43089742433123135,
+     "rms_ratio": 0.5783924260969477,
+     "match": 0.7449914709965552,
+     "support_s": [
+      0.08447265625,
+      0.134765625
+     ],
+     "support_rel_delay_s": [
+      -0.0071327123855223495,
+      0.04316025636447765
+     ],
+     "n_samples": 207,
+     "first_sample_index": 346,
+     "energy_strain_units": 0.0014696881067455976
+    },
+    {
+     "n": 2,
+     "delay_M": 262.09346910402286,
+     "delay_s": 0.18909621216524425,
+     "delay_M_catalog": 262.09346910402286,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.14931706477396556,
+     "rms_ratio": 0.19658291224266436,
+     "match": 0.7595627873782169,
+     "support_s": [
+      0.166748046875,
+      0.2421875
+     ],
+     "support_rel_delay_s": [
+      -0.02234816529024425,
+      0.05309128783475575
+     ],
+     "n_samples": 310,
+     "first_sample_index": 683,
+     "energy_strain_units": 0.00016966633143611224
+    },
+    {
+     "n": 3,
+     "delay_M": 393.79384544343975,
+     "delay_s": 0.28411591025866245,
+     "delay_M_catalog": 393.79384544343975,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.07846156749180162,
+     "rms_ratio": 0.11345202460855813,
+     "match": 0.6915836695071456,
+     "support_s": [
+      0.248779296875,
+      0.344482421875
+     ],
+     "support_rel_delay_s": [
+      -0.03533661338366245,
+      0.06036651161633755
+     ],
+     "n_samples": 393,
+     "first_sample_index": 1019,
+     "energy_strain_units": 5.651069905073105e-05
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=0.1)|eps=1e-20",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.17746637336392324,
+   "rstar_wall_M": -119.8075492316548,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7712871713004757,
+    1.28781390856163
+   ],
+   "s_median": 1.0031782380003387,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 248.13174193277786,
+     "delay_s": 0.17902305111933067,
+     "delay_M_catalog": 248.13174193277786,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.4308974243312337,
+     "rms_ratio": 0.5783924260969476,
+     "match": 0.7449914709965592,
+     "support_s": [
+      0.171875,
+      0.22216796875
+     ],
+     "support_rel_delay_s": [
+      -0.007148051119330673,
+      0.04314491763066933
+     ],
+     "n_samples": 207,
+     "first_sample_index": 704,
+     "energy_strain_units": 0.0014697094655641359
+    },
+    {
+     "n": 2,
+     "delay_M": 504.42093775388565,
+     "delay_s": 0.36393157369458534,
+     "delay_M_catalog": 504.42093775388565,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.14931706477396475,
+     "rms_ratio": 0.19658291224266436,
+     "match": 0.7595627873782129,
+     "support_s": [
+      0.34130859375,
+      0.4169921875
+     ],
+     "support_rel_delay_s": [
+      -0.022622979944585342,
+      0.05306061380541466
+     ],
+     "n_samples": 311,
+     "first_sample_index": 1398,
+     "energy_strain_units": 0.00016967830179294633
+    },
+    {
+     "n": 3,
+     "delay_M": 757.2850525884428,
+     "delay_s": 0.5463689555614126,
+     "delay_M_catalog": 757.2850525884428,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.07846156749180164,
+     "rms_ratio": 0.11345202460855813,
+     "match": 0.6915836695071457,
+     "support_s": [
+      0.510986328125,
+      0.606689453125
+     ],
+     "support_rel_delay_s": [
+      -0.03538262743641263,
+      0.06032049756358737
+     ],
+     "n_samples": 393,
+     "first_sample_index": 2093,
+     "energy_strain_units": 5.6510524759991895e-05
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=0.1)|eps=1e-40",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.17746637336392324,
+   "rstar_wall_M": -240.97128489582684,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.77083229236986,
+    1.2896426916993078
+   ],
+   "s_median": 1.0032877506458324,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 490.4592126968253,
+     "delay_s": 0.3538584141740219,
+     "delay_M_catalog": 490.4592126968253,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.43089742433123296,
+     "rms_ratio": 0.5783924260969477,
+     "match": 0.7449914709965578,
+     "support_s": [
+      0.3466796875,
+      0.39697265625
+     ],
+     "support_rel_delay_s": [
+      -0.007178726674021918,
+      0.04311424207597808
+     ],
+     "n_samples": 207,
+     "first_sample_index": 1420,
+     "energy_strain_units": 0.0014697486866766315
+    },
+    {
+     "n": 2,
+     "delay_M": 989.0758890767348,
+     "delay_s": 0.7136023068707251,
+     "delay_M_catalog": 989.0758890767348,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.14931706477395942,
+     "rms_ratio": 0.19658291224266436,
+     "match": 0.7595627873781858,
+     "support_s": [
+      0.691162109375,
+      0.7666015625
+     ],
+     "support_rel_delay_s": [
+      -0.022440197495725123,
+      0.05299925562927488
+     ],
+     "n_samples": 310,
+     "first_sample_index": 2831,
+     "energy_strain_units": 0.00016966508329550216
+    },
+    {
+     "n": 3,
+     "delay_M": 1484.2674730699027,
+     "delay_s": 1.0708750506339468,
+     "delay_M_catalog": 1484.2674730699027,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.07846156749180107,
+     "rms_ratio": 0.11345202460855813,
+     "match": 0.6915836695071408,
+     "support_s": [
+      1.03564453125,
+      1.13134765625
+     ],
+     "support_rel_delay_s": [
+      -0.035230519383946834,
+      0.060472605616053166
+     ],
+     "n_samples": 393,
+     "first_sample_index": 4242,
+     "energy_strain_units": 5.651106584155691e-05
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=0.1)|eps=1e-80",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.17746637336392324,
+   "rstar_wall_M": -483.2987562241709,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7706007914032176,
+    1.29069656164839
+   ],
+   "s_median": 1.003343057825391,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 975.1141533641163,
+     "delay_s": 0.7035291396623483,
+     "delay_M_catalog": 975.1141533641163,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.4308974243312201,
+     "rms_ratio": 0.5783924260969477,
+     "match": 0.7449914709965356,
+     "support_s": [
+      0.696533203125,
+      0.74658203125
+     ],
+     "support_rel_delay_s": [
+      -0.006995936537348313,
+      0.04305289158765169
+     ],
+     "n_samples": 206,
+     "first_sample_index": 2853,
+     "energy_strain_units": 0.0014692709775484503
+    },
+    {
+     "n": 2,
+     "delay_M": 1958.3857745822675,
+     "delay_s": 1.4129437608566515,
+     "delay_M_catalog": 1958.3857745822675,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.149317064773959,
+     "rms_ratio": 0.19658291224266436,
+     "match": 0.7595627873781836,
+     "support_s": [
+      1.390380859375,
+      1.466064453125
+     ],
+     "support_rel_delay_s": [
+      -0.02256290148165152,
+      0.05312069226834848
+     ],
+     "n_samples": 311,
+     "first_sample_index": 5695,
+     "energy_strain_units": 0.0001696791939966808
+    },
+    {
+     "n": 3,
+     "delay_M": 2938.2323009529273,
+     "delay_s": 2.1198872313420822,
+     "delay_M_catalog": 2938.2323009529273,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.07846156749180125,
+     "rms_ratio": 0.11345202460855813,
+     "match": 0.6915836695071423,
+     "support_s": [
+      2.08447265625,
+      2.18017578125
+     ],
+     "support_rel_delay_s": [
+      -0.035414575092082234,
+      0.060288549907917766
+     ],
+     "n_samples": 393,
+     "first_sample_index": 8538,
+     "energy_strain_units": 5.65103983517124e-05
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=0.5)|eps=1e-10",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.5)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.6648937076667836,
+   "rstar_wall_M": -59.22568139949049,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7722258658051685,
+    1.2839650180978635
+   ],
+   "s_median": 1.0029281094148177,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 126.96800522507199,
+     "delay_s": 0.09160536863552675,
+     "delay_M_catalog": 126.96800522507199,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.1755508025053165,
+     "rms_ratio": 0.23564135878023795,
+     "match": 0.7449914709965552,
+     "support_s": [
+      0.08447265625,
+      0.134765625
+     ],
+     "support_rel_delay_s": [
+      -0.007132712385526749,
+      0.04316025636447325
+     ],
+     "n_samples": 207,
+     "first_sample_index": 346,
+     "energy_strain_units": 0.00024394000125681388
+    },
+    {
+     "n": 2,
+     "delay_M": 262.0934691039802,
+     "delay_s": 0.1890962121652135,
+     "delay_M_catalog": 262.0934691039802,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.024783765209396205,
+     "rms_ratio": 0.032628988177451836,
+     "match": 0.759562787378217,
+     "support_s": [
+      0.166748046875,
+      0.2421875
+     ],
+     "support_rel_delay_s": [
+      -0.022348165290213495,
+      0.053091287834786505
+     ],
+     "n_samples": 310,
+     "first_sample_index": 683,
+     "energy_strain_units": 4.67424372330347e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 393.7938454434483,
+     "delay_s": 0.2841159102586686,
+     "delay_M_catalog": 393.7938454434483,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005305712865497533,
+     "rms_ratio": 0.007671830755168973,
+     "match": 0.6915836695071454,
+     "support_s": [
+      0.248779296875,
+      0.344482421875
+     ],
+     "support_rel_delay_s": [
+      -0.035336613383668614,
+      0.060366511616331386
+     ],
+     "n_samples": 393,
+     "first_sample_index": 1019,
+     "energy_strain_units": 2.5840695926903384e-07
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=0.5)|eps=1e-20",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.5)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.6648937076667836,
+   "rstar_wall_M": -119.8075492316548,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7712871713003636,
+    1.2878139085618567
+   ],
+   "s_median": 1.0031782380003684,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 248.13174193241437,
+     "delay_s": 0.1790230511190684,
+     "delay_M_catalog": 248.13174193241437,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.17555080250531743,
+     "rms_ratio": 0.23564135878023795,
+     "match": 0.7449914709965592,
+     "support_s": [
+      0.171875,
+      0.22216796875
+     ],
+     "support_rel_delay_s": [
+      -0.00714805111906841,
+      0.04314491763093159
+     ],
+     "n_samples": 207,
+     "first_sample_index": 704,
+     "energy_strain_units": 0.0002439435464105082
+    },
+    {
+     "n": 2,
+     "delay_M": 504.42093775388497,
+     "delay_s": 0.36393157369458484,
+     "delay_M_catalog": 504.42093775388497,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.024783765209396066,
+     "rms_ratio": 0.032628988177451836,
+     "match": 0.7595627873782127,
+     "support_s": [
+      0.34130859375,
+      0.4169921875
+     ],
+     "support_rel_delay_s": [
+      -0.022622979944584842,
+      0.05306061380541516
+     ],
+     "n_samples": 311,
+     "first_sample_index": 1398,
+     "energy_strain_units": 4.674573502139518e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 757.2850525884436,
+     "delay_s": 0.5463689555614132,
+     "delay_M_catalog": 757.2850525884436,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005305712865497534,
+     "rms_ratio": 0.007671830755168973,
+     "match": 0.6915836695071456,
+     "support_s": [
+      0.510986328125,
+      0.606689453125
+     ],
+     "support_rel_delay_s": [
+      -0.03538262743641318,
+      0.06032049756358682
+     ],
+     "n_samples": 393,
+     "first_sample_index": 2093,
+     "energy_strain_units": 2.584061622882728e-07
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=0.5)|eps=1e-40",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.5)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.6648937076667836,
+   "rstar_wall_M": -240.97128489582684,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7708322923698601,
+    1.2896426916993073
+   ],
+   "s_median": 1.0032877506458324,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 490.4592126968259,
+     "delay_s": 0.3538584141740223,
+     "delay_M_catalog": 490.4592126968259,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.17555080250531716,
+     "rms_ratio": 0.23564135878023798,
+     "match": 0.7449914709965578,
+     "support_s": [
+      0.3466796875,
+      0.39697265625
+     ],
+     "support_rel_delay_s": [
+      -0.007178726674022307,
+      0.04311424207597769
+     ],
+     "n_samples": 207,
+     "first_sample_index": 1420,
+     "energy_strain_units": 0.00024395005636196495
+    },
+    {
+     "n": 2,
+     "delay_M": 989.0758890767322,
+     "delay_s": 0.7136023068707232,
+     "delay_M_catalog": 989.0758890767322,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.024783765209395188,
+     "rms_ratio": 0.032628988177451836,
+     "match": 0.7595627873781858,
+     "support_s": [
+      0.691162109375,
+      0.7666015625
+     ],
+     "support_rel_delay_s": [
+      -0.022440197495723235,
+      0.052999255629276765
+     ],
+     "n_samples": 310,
+     "first_sample_index": 2831,
+     "energy_strain_units": 4.674209337498324e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 1484.2674730699075,
+     "delay_s": 1.0708750506339504,
+     "delay_M_catalog": 1484.2674730699075,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005305712865497496,
+     "rms_ratio": 0.007671830755168973,
+     "match": 0.6915836695071407,
+     "support_s": [
+      1.03564453125,
+      1.13134765625
+     ],
+     "support_rel_delay_s": [
+      -0.03523051938395039,
+      0.06047260561604961
+     ],
+     "n_samples": 393,
+     "first_sample_index": 4242,
+     "energy_strain_units": 2.5840863649659585e-07
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=0.5)|eps=1e-80",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=0.5)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.6648937076667836,
+   "rstar_wall_M": -483.2987562241709,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7706007914032174,
+    1.2906965616483907
+   ],
+   "s_median": 1.0033430578253912,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 975.1141533641139,
+     "delay_s": 0.7035291396623465,
+     "delay_M_catalog": 975.1141533641139,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.1755508025053119,
+     "rms_ratio": 0.23564135878023795,
+     "match": 0.7449914709965356,
+     "support_s": [
+      0.696533203125,
+      0.74658203125
+     ],
+     "support_rel_delay_s": [
+      -0.0069959365373465365,
+      0.04305289158765346
+     ],
+     "n_samples": 206,
+     "first_sample_index": 2853,
+     "energy_strain_units": 0.00024387076582079904
+    },
+    {
+     "n": 2,
+     "delay_M": 1958.3857745822718,
+     "delay_s": 1.4129437608566546,
+     "delay_M_catalog": 1958.3857745822718,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.024783765209395126,
+     "rms_ratio": 0.032628988177451836,
+     "match": 0.759562787378184,
+     "support_s": [
+      1.390380859375,
+      1.466064453125
+     ],
+     "support_rel_delay_s": [
+      -0.02256290148165463,
+      0.05312069226834537
+     ],
+     "n_samples": 311,
+     "first_sample_index": 5695,
+     "energy_strain_units": 4.67459808201739e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 2938.232300952926,
+     "delay_s": 2.119887231342081,
+     "delay_M_catalog": 2938.232300952926,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005305712865497493,
+     "rms_ratio": 0.007671830755168973,
+     "match": 0.6915836695071402,
+     "support_s": [
+      2.08447265625,
+      2.18017578125
+     ],
+     "support_rel_delay_s": [
+      -0.0354145750920809,
+      0.0602885499079191
+     ],
+     "n_samples": 393,
+     "first_sample_index": 8538,
+     "energy_strain_units": 2.5840558426004665e-07
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=1)|eps=1e-10",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=1)",
+   "use": "null_control",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "matched_null",
+   "epsilon": 1e-10,
+   "gain_margin": 1.0,
+   "rstar_wall_M": -59.22568139949049,
+   "label_17e": "classical matched-port null (theory-preferred null; no echo)",
+   "pulses": []
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=1)|eps=1e-20",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=1)",
+   "use": "null_control",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "matched_null",
+   "epsilon": 1e-20,
+   "gain_margin": 1.0,
+   "rstar_wall_M": -119.8075492316548,
+   "label_17e": "classical matched-port null (theory-preferred null; no echo)",
+   "pulses": []
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=1)|eps=1e-40",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=1)",
+   "use": "null_control",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "matched_null",
+   "epsilon": 1e-40,
+   "gain_margin": 1.0,
+   "rstar_wall_M": -240.97128489582684,
+   "label_17e": "classical matched-port null (theory-preferred null; no echo)",
+   "pulses": []
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=1)|eps=1e-80",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=1)",
+   "use": "null_control",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "matched_null",
+   "epsilon": 1e-80,
+   "gain_margin": 1.0,
+   "rstar_wall_M": -483.2987562241709,
+   "label_17e": "classical matched-port null (theory-preferred null; no echo)",
+   "pulses": []
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=2)|eps=1e-10",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=2)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.6648937076667836,
+   "rstar_wall_M": -59.22568139949049,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7722258658051685,
+    1.2839650180978635
+   ],
+   "s_median": 1.0029281094148177,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 126.96800522507199,
+     "delay_s": 0.09160536863552675,
+     "delay_M_catalog": 126.96800522507199,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.1755508025053165,
+     "rms_ratio": 0.23564135878023795,
+     "match": 0.7449914709965552,
+     "support_s": [
+      0.08447265625,
+      0.134765625
+     ],
+     "support_rel_delay_s": [
+      -0.007132712385526749,
+      0.04316025636447325
+     ],
+     "n_samples": 207,
+     "first_sample_index": 346,
+     "energy_strain_units": 0.00024394000125681388
+    },
+    {
+     "n": 2,
+     "delay_M": 262.0934691039802,
+     "delay_s": 0.1890962121652135,
+     "delay_M_catalog": 262.0934691039802,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.024783765209396205,
+     "rms_ratio": 0.032628988177451836,
+     "match": 0.759562787378217,
+     "support_s": [
+      0.166748046875,
+      0.2421875
+     ],
+     "support_rel_delay_s": [
+      -0.022348165290213495,
+      0.053091287834786505
+     ],
+     "n_samples": 310,
+     "first_sample_index": 683,
+     "energy_strain_units": 4.67424372330347e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 393.7938454434483,
+     "delay_s": 0.2841159102586686,
+     "delay_M_catalog": 393.7938454434483,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005305712865497533,
+     "rms_ratio": 0.007671830755168973,
+     "match": 0.6915836695071454,
+     "support_s": [
+      0.248779296875,
+      0.344482421875
+     ],
+     "support_rel_delay_s": [
+      -0.035336613383668614,
+      0.060366511616331386
+     ],
+     "n_samples": 393,
+     "first_sample_index": 1019,
+     "energy_strain_units": 2.5840695926903384e-07
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=2)|eps=1e-20",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=2)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.6648937076667836,
+   "rstar_wall_M": -119.8075492316548,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7712871713003636,
+    1.2878139085618567
+   ],
+   "s_median": 1.0031782380003684,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 248.13174193241437,
+     "delay_s": 0.1790230511190684,
+     "delay_M_catalog": 248.13174193241437,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.17555080250531743,
+     "rms_ratio": 0.23564135878023795,
+     "match": 0.7449914709965592,
+     "support_s": [
+      0.171875,
+      0.22216796875
+     ],
+     "support_rel_delay_s": [
+      -0.00714805111906841,
+      0.04314491763093159
+     ],
+     "n_samples": 207,
+     "first_sample_index": 704,
+     "energy_strain_units": 0.0002439435464105082
+    },
+    {
+     "n": 2,
+     "delay_M": 504.42093775388497,
+     "delay_s": 0.36393157369458484,
+     "delay_M_catalog": 504.42093775388497,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.024783765209396066,
+     "rms_ratio": 0.032628988177451836,
+     "match": 0.7595627873782127,
+     "support_s": [
+      0.34130859375,
+      0.4169921875
+     ],
+     "support_rel_delay_s": [
+      -0.022622979944584842,
+      0.05306061380541516
+     ],
+     "n_samples": 311,
+     "first_sample_index": 1398,
+     "energy_strain_units": 4.674573502139518e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 757.2850525884436,
+     "delay_s": 0.5463689555614132,
+     "delay_M_catalog": 757.2850525884436,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005305712865497534,
+     "rms_ratio": 0.007671830755168973,
+     "match": 0.6915836695071456,
+     "support_s": [
+      0.510986328125,
+      0.606689453125
+     ],
+     "support_rel_delay_s": [
+      -0.03538262743641318,
+      0.06032049756358682
+     ],
+     "n_samples": 393,
+     "first_sample_index": 2093,
+     "energy_strain_units": 2.584061622882728e-07
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=2)|eps=1e-40",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=2)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.6648937076667836,
+   "rstar_wall_M": -240.97128489582684,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7708322923698601,
+    1.2896426916993073
+   ],
+   "s_median": 1.0032877506458324,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 490.4592126968259,
+     "delay_s": 0.3538584141740223,
+     "delay_M_catalog": 490.4592126968259,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.17555080250531716,
+     "rms_ratio": 0.23564135878023798,
+     "match": 0.7449914709965578,
+     "support_s": [
+      0.3466796875,
+      0.39697265625
+     ],
+     "support_rel_delay_s": [
+      -0.007178726674022307,
+      0.04311424207597769
+     ],
+     "n_samples": 207,
+     "first_sample_index": 1420,
+     "energy_strain_units": 0.00024395005636196495
+    },
+    {
+     "n": 2,
+     "delay_M": 989.0758890767322,
+     "delay_s": 0.7136023068707232,
+     "delay_M_catalog": 989.0758890767322,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.024783765209395188,
+     "rms_ratio": 0.032628988177451836,
+     "match": 0.7595627873781858,
+     "support_s": [
+      0.691162109375,
+      0.7666015625
+     ],
+     "support_rel_delay_s": [
+      -0.022440197495723235,
+      0.052999255629276765
+     ],
+     "n_samples": 310,
+     "first_sample_index": 2831,
+     "energy_strain_units": 4.674209337498324e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 1484.2674730699075,
+     "delay_s": 1.0708750506339504,
+     "delay_M_catalog": 1484.2674730699075,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005305712865497496,
+     "rms_ratio": 0.007671830755168973,
+     "match": 0.6915836695071407,
+     "support_s": [
+      1.03564453125,
+      1.13134765625
+     ],
+     "support_rel_delay_s": [
+      -0.03523051938395039,
+      0.06047260561604961
+     ],
+     "n_samples": 393,
+     "first_sample_index": 4242,
+     "energy_strain_units": 2.5840863649659585e-07
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=2)|eps=1e-80",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=2)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.6648937076667836,
+   "rstar_wall_M": -483.2987562241709,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7706007914032174,
+    1.2906965616483907
+   ],
+   "s_median": 1.0033430578253912,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 975.1141533641139,
+     "delay_s": 0.7035291396623465,
+     "delay_M_catalog": 975.1141533641139,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.1755508025053119,
+     "rms_ratio": 0.23564135878023795,
+     "match": 0.7449914709965356,
+     "support_s": [
+      0.696533203125,
+      0.74658203125
+     ],
+     "support_rel_delay_s": [
+      -0.0069959365373465365,
+      0.04305289158765346
+     ],
+     "n_samples": 206,
+     "first_sample_index": 2853,
+     "energy_strain_units": 0.00024387076582079904
+    },
+    {
+     "n": 2,
+     "delay_M": 1958.3857745822718,
+     "delay_s": 1.4129437608566546,
+     "delay_M_catalog": 1958.3857745822718,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.024783765209395126,
+     "rms_ratio": 0.032628988177451836,
+     "match": 0.759562787378184,
+     "support_s": [
+      1.390380859375,
+      1.466064453125
+     ],
+     "support_rel_delay_s": [
+      -0.02256290148165463,
+      0.05312069226834537
+     ],
+     "n_samples": 311,
+     "first_sample_index": 5695,
+     "energy_strain_units": 4.67459808201739e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 2938.232300952926,
+     "delay_s": 2.119887231342081,
+     "delay_M_catalog": 2938.232300952926,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005305712865497493,
+     "rms_ratio": 0.007671830755168973,
+     "match": 0.6915836695071402,
+     "support_s": [
+      2.08447265625,
+      2.18017578125
+     ],
+     "support_rel_delay_s": [
+      -0.0354145750920809,
+      0.0602885499079191
+     ],
+     "n_samples": 393,
+     "first_sample_index": 8538,
+     "energy_strain_units": 2.5840558426004665e-07
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=10)|eps=1e-10",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=10)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.17746637336392312,
+   "rstar_wall_M": -59.22568139949049,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7722258658051517,
+    1.2839650180978894
+   ],
+   "s_median": 1.0029281094148152,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 126.9680052250542,
+     "delay_s": 0.09160536863551391,
+     "delay_M_catalog": 126.9680052250542,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.43089742433123157,
+     "rms_ratio": 0.5783924260969479,
+     "match": 0.7449914709965553,
+     "support_s": [
+      0.08447265625,
+      0.134765625
+     ],
+     "support_rel_delay_s": [
+      -0.007132712385513912,
+      0.04316025636448609
+     ],
+     "n_samples": 207,
+     "first_sample_index": 346,
+     "energy_strain_units": 0.0014696881067455983
+    },
+    {
+     "n": 2,
+     "delay_M": 262.093469104022,
+     "delay_s": 0.18909621216524364,
+     "delay_M_catalog": 262.093469104022,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.14931706477396556,
+     "rms_ratio": 0.19658291224266444,
+     "match": 0.7595627873782168,
+     "support_s": [
+      0.166748046875,
+      0.2421875
+     ],
+     "support_rel_delay_s": [
+      -0.022348165290243638,
+      0.05309128783475636
+     ],
+     "n_samples": 310,
+     "first_sample_index": 683,
+     "energy_strain_units": 0.0001696663314361123
+    },
+    {
+     "n": 3,
+     "delay_M": 393.7938454434448,
+     "delay_s": 0.2841159102586661,
+     "delay_M_catalog": 393.7938454434448,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.07846156749180166,
+     "rms_ratio": 0.11345202460855819,
+     "match": 0.6915836695071456,
+     "support_s": [
+      0.248779296875,
+      0.344482421875
+     ],
+     "support_rel_delay_s": [
+      -0.035336613383666116,
+      0.060366511616333884
+     ],
+     "n_samples": 393,
+     "first_sample_index": 1019,
+     "energy_strain_units": 5.6510699050731105e-05
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=10)|eps=1e-20",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=10)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.17746637336392312,
+   "rstar_wall_M": -119.8075492316548,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7712871712999821,
+    1.2878139085626288
+   ],
+   "s_median": 1.0031782380004695,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 248.1317419311771,
+     "delay_s": 0.17902305111817574,
+     "delay_M_catalog": 248.1317419311771,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.4308974243312337,
+     "rms_ratio": 0.5783924260969479,
+     "match": 0.7449914709965589,
+     "support_s": [
+      0.171875,
+      0.22216796875
+     ],
+     "support_rel_delay_s": [
+      -0.007148051118175736,
+      0.043144917631824264
+     ],
+     "n_samples": 207,
+     "first_sample_index": 704,
+     "energy_strain_units": 0.0014697094655641365
+    },
+    {
+     "n": 2,
+     "delay_M": 504.4209377538836,
+     "delay_s": 0.3639315736945839,
+     "delay_M_catalog": 504.4209377538836,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.1493170647739648,
+     "rms_ratio": 0.19658291224266441,
+     "match": 0.759562787378213,
+     "support_s": [
+      0.34130859375,
+      0.4169921875
+     ],
+     "support_rel_delay_s": [
+      -0.0226229799445839,
+      0.0530606138054161
+     ],
+     "n_samples": 311,
+     "first_sample_index": 1398,
+     "energy_strain_units": 0.0001696783017929464
+    },
+    {
+     "n": 3,
+     "delay_M": 757.285052588428,
+     "delay_s": 0.546368955561402,
+     "delay_M_catalog": 757.285052588428,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.07846156749180168,
+     "rms_ratio": 0.11345202460855817,
+     "match": 0.6915836695071459,
+     "support_s": [
+      0.510986328125,
+      0.606689453125
+     ],
+     "support_rel_delay_s": [
+      -0.03538262743640197,
+      0.06032049756359803
+     ],
+     "n_samples": 393,
+     "first_sample_index": 2093,
+     "energy_strain_units": 5.651052475999193e-05
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=10)|eps=1e-40",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=10)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.17746637336392312,
+   "rstar_wall_M": -240.97128489582684,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7708322923698601,
+    1.2896426916993073
+   ],
+   "s_median": 1.0032877506458324,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 490.45921269682606,
+     "delay_s": 0.3538584141740225,
+     "delay_M_catalog": 490.45921269682606,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.43089742433123307,
+     "rms_ratio": 0.5783924260969479,
+     "match": 0.7449914709965578,
+     "support_s": [
+      0.3466796875,
+      0.39697265625
+     ],
+     "support_rel_delay_s": [
+      -0.007178726674022473,
+      0.04311424207597753
+     ],
+     "n_samples": 207,
+     "first_sample_index": 1420,
+     "energy_strain_units": 0.0014697486866766321
+    },
+    {
+     "n": 2,
+     "delay_M": 989.075889076732,
+     "delay_s": 0.7136023068707231,
+     "delay_M_catalog": 989.075889076732,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.14931706477395948,
+     "rms_ratio": 0.19658291224266441,
+     "match": 0.7595627873781858,
+     "support_s": [
+      0.691162109375,
+      0.7666015625
+     ],
+     "support_rel_delay_s": [
+      -0.022440197495723124,
+      0.052999255629276876
+     ],
+     "n_samples": 310,
+     "first_sample_index": 2831,
+     "energy_strain_units": 0.00016966508329550222
+    },
+    {
+     "n": 3,
+     "delay_M": 1484.2674730699098,
+     "delay_s": 1.070875050633952,
+     "delay_M_catalog": 1484.2674730699098,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.07846156749180107,
+     "rms_ratio": 0.11345202460855819,
+     "match": 0.6915836695071405,
+     "support_s": [
+      1.03564453125,
+      1.13134765625
+     ],
+     "support_rel_delay_s": [
+      -0.03523051938395194,
+      0.06047260561604806
+     ],
+     "n_samples": 393,
+     "first_sample_index": 4242,
+     "energy_strain_units": 5.651106584155697e-05
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|A_ohmic(gamma=10)|eps=1e-80",
+   "event": "GW190519_153544",
+   "family": "A_ohmic",
+   "label": "A_ohmic(gamma=10)",
+   "use": "conditional_injection",
+   "dilatation_tag": "compatible",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.17746637336392312,
+   "rstar_wall_M": -483.2987562241709,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.770600791403216,
+    1.2906965616483947
+   ],
+   "s_median": 1.0033430578253912,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 975.1141533640955,
+     "delay_s": 0.7035291396623332,
+     "delay_M_catalog": 975.1141533640955,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.43089742433122014,
+     "rms_ratio": 0.5783924260969479,
+     "match": 0.7449914709965355,
+     "support_s": [
+      0.696533203125,
+      0.74658203125
+     ],
+     "support_rel_delay_s": [
+      -0.006995936537333214,
+      0.043052891587666786
+     ],
+     "n_samples": 206,
+     "first_sample_index": 2853,
+     "energy_strain_units": 0.0014692709775484508
+    },
+    {
+     "n": 2,
+     "delay_M": 1958.3857745822684,
+     "delay_s": 1.4129437608566522,
+     "delay_M_catalog": 1958.3857745822684,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.14931706477395906,
+     "rms_ratio": 0.19658291224266441,
+     "match": 0.7595627873781837,
+     "support_s": [
+      1.390380859375,
+      1.466064453125
+     ],
+     "support_rel_delay_s": [
+      -0.022562901481652187,
+      0.05312069226834781
+     ],
+     "n_samples": 311,
+     "first_sample_index": 5695,
+     "energy_strain_units": 0.00016967919399668092
+    },
+    {
+     "n": 3,
+     "delay_M": 2938.2323009529273,
+     "delay_s": 2.1198872313420822,
+     "delay_M_catalog": 2938.2323009529273,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.07846156749180129,
+     "rms_ratio": 0.11345202460855817,
+     "match": 0.6915836695071425,
+     "support_s": [
+      2.08447265625,
+      2.18017578125
+     ],
+     "support_rel_delay_s": [
+      -0.035414575092082234,
+      0.060288549907917766
+     ],
+     "n_samples": 393,
+     "first_sample_index": 8538,
+     "energy_strain_units": 5.651039835171245e-05
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=0.5, W=0.1)|eps=1e-10",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.03962435563344979,
+   "rstar_wall_M": -59.22568139949049,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7718562268856016,
+    1.2847247152478576
+   ],
+   "s_median": 1.0029393999790714,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 126.45048206023176,
+     "delay_s": 0.09123198401623958,
+     "delay_M_catalog": 126.45048206023176,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.37789270398245345,
+     "rms_ratio": 0.5520795642656635,
+     "match": 0.6844895707833327,
+     "support_s": [
+      0.084228515625,
+      0.13330078125
+     ],
+     "support_rel_delay_s": [
+      -0.007003468391239581,
+      0.04206879723376042
+     ],
+     "n_samples": 202,
+     "first_sample_index": 345,
+     "energy_strain_units": 0.001339289501892877
+    },
+    {
+     "n": 2,
+     "delay_M": 265.01851109221997,
+     "delay_s": 0.19120658279860345,
+     "delay_M_catalog": 265.01851109221997,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.07991736342524874,
+     "rms_ratio": 0.1123689054926696,
+     "match": 0.7112053203229087,
+     "support_s": [
+      0.173095703125,
+      0.246337890625
+     ],
+     "support_rel_delay_s": [
+      -0.018110879673603447,
+      0.05513130782639655
+     ],
+     "n_samples": 301,
+     "first_sample_index": 709,
+     "energy_strain_units": 5.5441233415233105e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 397.19040266437975,
+     "delay_s": 0.28656647153009707,
+     "delay_M_catalog": 397.19040266437975,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.027123939056534863,
+     "rms_ratio": 0.040141891642617555,
+     "match": 0.6757015662843878,
+     "support_s": [
+      0.25634765625,
+      0.350830078125
+     ],
+     "support_rel_delay_s": [
+      -0.030218815280097067,
+      0.06426360659490293
+     ],
+     "n_samples": 388,
+     "first_sample_index": 1050,
+     "energy_strain_units": 7.074770239088084e-06
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=0.5, W=0.1)|eps=1e-20",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.03962435563344979,
+   "rstar_wall_M": -119.8075492316548,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7711272759226553,
+    1.28813746224695
+   ],
+   "s_median": 1.0032054343625991,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 247.61421821318032,
+     "delay_s": 0.17864966609979505,
+     "delay_M_catalog": 247.61421821318032,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.3778927039824538,
+     "rms_ratio": 0.5520795642656635,
+     "match": 0.6844895707833335,
+     "support_s": [
+      0.171875,
+      0.220703125
+     ],
+     "support_rel_delay_s": [
+      -0.006774666099795046,
+      0.042053458900204954
+     ],
+     "n_samples": 201,
+     "first_sample_index": 704,
+     "energy_strain_units": 0.0013386709161335943
+    },
+    {
+     "n": 2,
+     "delay_M": 507.3459864749746,
+     "delay_s": 0.3660419491856175,
+     "delay_M_catalog": 507.3459864749746,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.07991736342524879,
+     "rms_ratio": 0.1123689054926696,
+     "match": 0.7112053203229092,
+     "support_s": [
+      0.34814453125,
+      0.421142578125
+     ],
+     "support_rel_delay_s": [
+      -0.0178974179356175,
+      0.0551006289393825
+     ],
+     "n_samples": 300,
+     "first_sample_index": 1426,
+     "energy_strain_units": 5.543878372274971e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 760.6816059420665,
+     "delay_s": 0.5488195140426408,
+     "delay_M_catalog": 760.6816059420665,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.02712393905653448,
+     "rms_ratio": 0.040141891642617555,
+     "match": 0.6757015662843784,
+     "support_s": [
+      0.5185546875,
+      0.613037109375
+     ],
+     "support_rel_delay_s": [
+      -0.030264826542640844,
+      0.06421759533235916
+     ],
+     "n_samples": 388,
+     "first_sample_index": 2124,
+     "energy_strain_units": 7.074777902069021e-06
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=0.5, W=0.1)|eps=1e-40",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.03962435563344979,
+   "rstar_wall_M": -240.97128489582684,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7707510015982848,
+    1.2898292128519318
+   ],
+   "s_median": 1.0033011863514472,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 489.9416895183417,
+     "delay_s": 0.3534850295448913,
+     "delay_M_catalog": 489.9416895183417,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.3778927039824538,
+     "rms_ratio": 0.5520795642656635,
+     "match": 0.6844895707833335,
+     "support_s": [
+      0.3466796875,
+      0.3955078125
+     ],
+     "support_rel_delay_s": [
+      -0.006805342044891305,
+      0.042022782955108695
+     ],
+     "n_samples": 201,
+     "first_sample_index": 1420,
+     "energy_strain_units": 0.0013387560416766703
+    },
+    {
+     "n": 2,
+     "delay_M": 992.0009257669407,
+     "delay_s": 0.715712673681669,
+     "delay_M_catalog": 992.0009257669407,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.0799173634252489,
+     "rms_ratio": 0.1123689054926696,
+     "match": 0.7112053203229102,
+     "support_s": [
+      0.69775390625,
+      0.770751953125
+     ],
+     "support_rel_delay_s": [
+      -0.01795876743166902,
+      0.05503927944333098
+     ],
+     "n_samples": 300,
+     "first_sample_index": 2858,
+     "energy_strain_units": 5.5438182920021185e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 1487.6640260102688,
+     "delay_s": 1.0733256088170164,
+     "delay_M_catalog": 1487.6640260102688,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.027123939056534825,
+     "rms_ratio": 0.040141891642617555,
+     "match": 0.6757015662843869,
+     "support_s": [
+      1.04296875,
+      1.1376953125
+     ],
+     "support_rel_delay_s": [
+      -0.03035685881701644,
+      0.06436970368298356
+     ],
+     "n_samples": 389,
+     "first_sample_index": 4272,
+     "energy_strain_units": 7.075359973945638e-06
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=0.5, W=0.1)|eps=1e-80",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.03962435563344979,
+   "rstar_wall_M": -483.2987562241709,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7705598025149819,
+    1.2908080941663163
+   ],
+   "s_median": 1.0033498415031648,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 974.5966290557013,
+     "delay_s": 0.7031557542179904,
+     "delay_M_catalog": 974.5966290557013,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.3778927039824339,
+     "rms_ratio": 0.5520795642656635,
+     "match": 0.6844895707832974,
+     "support_s": [
+      0.6962890625,
+      0.745361328125
+     ],
+     "support_rel_delay_s": [
+      -0.00686669171799037,
+      0.04220557390700963
+     ],
+     "n_samples": 202,
+     "first_sample_index": 2852,
+     "energy_strain_units": 0.0013390391682440942
+    },
+    {
+     "n": 2,
+     "delay_M": 1961.3108108529743,
+     "delay_s": 1.4150541273649337,
+     "delay_M_catalog": 1961.3108108529743,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.07991736342524886,
+     "rms_ratio": 0.1123689054926696,
+     "match": 0.7112053203229098,
+     "support_s": [
+      1.39697265625,
+      1.469970703125
+     ],
+     "support_rel_delay_s": [
+      -0.018081471114933745,
+      0.054916575760066255
+     ],
+     "n_samples": 300,
+     "first_sample_index": 5722,
+     "energy_strain_units": 5.543694673718236e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 2941.6288584549434,
+     "delay_s": 2.1223377928163085,
+     "delay_M_catalog": 2941.6288584549434,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.027123939056534156,
+     "rms_ratio": 0.040141891642617555,
+     "match": 0.6757015662843703,
+     "support_s": [
+      2.092041015625,
+      2.1865234375
+     ],
+     "support_rel_delay_s": [
+      -0.03029677719130852,
+      0.06418564468369148
+     ],
+     "n_samples": 388,
+     "first_sample_index": 8569,
+     "energy_strain_units": 7.0747831509884185e-06
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=0.5, W=1)|eps=1e-10",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.5582289446761917,
+   "rstar_wall_M": -59.22568139949049,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7715383190961574,
+    1.2855050257022036
+   ],
+   "s_median": 1.0030068186357366,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 125.92329045105265,
+     "delay_s": 0.09085162377024847,
+     "delay_M_catalog": 125.92329045105265,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.18559921219160344,
+     "rms_ratio": 0.2667930766461477,
+     "match": 0.695667273396929,
+     "support_s": [
+      0.083251953125,
+      0.132568359375
+     ],
+     "support_rel_delay_s": [
+      -0.007599670645248469,
+      0.04171673560475153
+     ],
+     "n_samples": 203,
+     "first_sample_index": 341,
+     "energy_strain_units": 0.00031264069459186416
+    },
+    {
+     "n": 2,
+     "delay_M": 259.48465611853123,
+     "delay_s": 0.18721399565870409,
+     "delay_M_catalog": 259.48465611853123,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025749031800976957,
+     "rms_ratio": 0.0338143013859177,
+     "match": 0.7614834772751035,
+     "support_s": [
+      0.16552734375,
+      0.240234375
+     ],
+     "support_rel_delay_s": [
+      -0.021686651908704085,
+      0.053020379341295915
+     ],
+     "n_samples": 307,
+     "first_sample_index": 678,
+     "energy_strain_units": 5.020240602426472e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 390.1399716519555,
+     "delay_s": 0.28147969923035443,
+     "delay_M_catalog": 390.1399716519555,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005521670085803801,
+     "rms_ratio": 0.00796037474576135,
+     "match": 0.6936444906370668,
+     "support_s": [
+      0.2470703125,
+      0.341796875
+     ],
+     "support_rel_delay_s": [
+      -0.03440938673035443,
+      0.06031717576964557
+     ],
+     "n_samples": 389,
+     "first_sample_index": 1012,
+     "energy_strain_units": 2.782177749654233e-07
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=0.5, W=1)|eps=1e-20",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.5582289446761917,
+   "rstar_wall_M": -119.8075492316548,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7709637048487235,
+    1.2884684538272184
+   ],
+   "s_median": 1.0032323977152986,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 247.0870266227669,
+     "delay_s": 0.17826930586734308,
+     "delay_M_catalog": 247.0870266227669,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.18559921219160375,
+     "rms_ratio": 0.2667930766461477,
+     "match": 0.6956672733969301,
+     "support_s": [
+      0.170654296875,
+      0.219970703125
+     ],
+     "support_rel_delay_s": [
+      -0.007615008992343075,
+      0.041701397257656925
+     ],
+     "n_samples": 203,
+     "first_sample_index": 699,
+     "energy_strain_units": 0.0003126450005142596
+    },
+    {
+     "n": 2,
+     "delay_M": 501.8121299501499,
+     "delay_s": 0.3620493609265985,
+     "delay_M_catalog": 501.8121299501499,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025749031800976773,
+     "rms_ratio": 0.033814301385917706,
+     "match": 0.761483477275098,
+     "support_s": [
+      0.340087890625,
+      0.4150390625
+     ],
+     "support_rel_delay_s": [
+      -0.021961470301598507,
+      0.05298970157340149
+     ],
+     "n_samples": 308,
+     "first_sample_index": 1393,
+     "energy_strain_units": 5.020613999207325e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 753.6311845603243,
+     "delay_s": 0.5437327486912801,
+     "delay_M_catalog": 753.6311845603243,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005521670085803736,
+     "rms_ratio": 0.00796037474576135,
+     "match": 0.6936444906370585,
+     "support_s": [
+      0.50927734375,
+      0.60400390625
+     ],
+     "support_rel_delay_s": [
+      -0.03445540494128008,
+      0.06027115755871992
+     ],
+     "n_samples": 389,
+     "first_sample_index": 2086,
+     "energy_strain_units": 2.7821711002816184e-07
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=0.5, W=1)|eps=1e-40",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.5582289446761917,
+   "rstar_wall_M": -240.97128489582684,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7706680153798295,
+    1.290019624196519
+   ],
+   "s_median": 1.0033149022798313,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 489.41449793465296,
+     "delay_s": 0.35310466931729106,
+     "delay_M_catalog": 489.41449793465296,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.18559921219160372,
+     "rms_ratio": 0.2667930766461477,
+     "match": 0.6956672733969299,
+     "support_s": [
+      0.345458984375,
+      0.394775390625
+     ],
+     "support_rel_delay_s": [
+      -0.0076456849422910644,
+      0.041670721307708936
+     ],
+     "n_samples": 203,
+     "first_sample_index": 1415,
+     "energy_strain_units": 0.00031265350043548204
+    },
+    {
+     "n": 2,
+     "delay_M": 986.4670650784415,
+     "delay_s": 0.711720082418626,
+     "delay_M_catalog": 986.4670650784415,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.025749031800976326,
+     "rms_ratio": 0.0338143013859177,
+     "match": 0.7614834772750848,
+     "support_s": [
+      0.68994140625,
+      0.7646484375
+     ],
+     "support_rel_delay_s": [
+      -0.021778676168626054,
+      0.052928355081373946
+     ],
+     "n_samples": 307,
+     "first_sample_index": 2826,
+     "energy_strain_units": 5.020213238114325e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 1480.6135991806752,
+     "delay_s": 1.0682388395351188,
+     "delay_M_catalog": 1480.6135991806752,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005521670085803715,
+     "rms_ratio": 0.00796037474576135,
+     "match": 0.6936444906370559,
+     "support_s": [
+      1.03369140625,
+      1.12841796875
+     ],
+     "support_rel_delay_s": [
+      -0.03454743328511878,
+      0.06017912921488122
+     ],
+     "n_samples": 389,
+     "first_sample_index": 4234,
+     "energy_strain_units": 2.7821563884074147e-07
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=0.5, W=1)|eps=1e-80",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=0.5, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.5582289446761917,
+   "rstar_wall_M": -483.2987562241709,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7705180251417747,
+    1.2909218312933393
+   ],
+   "s_median": 1.0033567592706012,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 974.0694405180631,
+     "delay_s": 0.7027753961880664,
+     "delay_M_catalog": 974.0694405180631,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.18559921219160375,
+     "rms_ratio": 0.2667930766461477,
+     "match": 0.6956672733969299,
+     "support_s": [
+      0.6953125,
+      0.74462890625
+     ],
+     "support_rel_delay_s": [
+      -0.007462896188066392,
+      0.04185351006193361
+     ],
+     "n_samples": 203,
+     "first_sample_index": 2848,
+     "energy_strain_units": 0.00031260061832606397
+    },
+    {
+     "n": 2,
+     "delay_M": 1955.7769533196422,
+     "delay_s": 1.4110615383782927,
+     "delay_M_catalog": 1955.7769533196422,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.02574903180097687,
+     "rms_ratio": 0.0338143013859177,
+     "match": 0.7614834772751009,
+     "support_s": [
+      1.38916015625,
+      1.464111328125
+     ],
+     "support_rel_delay_s": [
+      -0.021901382128292735,
+      0.053049789746707265
+     ],
+     "n_samples": 308,
+     "first_sample_index": 5690,
+     "energy_strain_units": 5.020634443948905e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 2934.5784264867334,
+     "delay_s": 2.117251019826982,
+     "delay_M_catalog": 2934.5784264867334,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.005521670085803734,
+     "rms_ratio": 0.00796037474576135,
+     "match": 0.6936444906370585,
+     "support_s": [
+      2.082763671875,
+      2.177490234375
+     ],
+     "support_rel_delay_s": [
+      -0.03448734795198183,
+      0.06023921454801817
+     ],
+     "n_samples": 389,
+     "first_sample_index": 8531,
+     "energy_strain_units": 2.782166207084289e-07
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=1, W=0.1)|eps=1e-10",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.07559199171772801,
+   "rstar_wall_M": -59.22568139949049,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7720494378033543,
+    1.2842504755342603
+   ],
+   "s_median": 1.0029185039110382,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 126.77304900120102,
+     "delay_s": 0.0914647108633279,
+     "delay_M_catalog": 126.77304900120102,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.2914648214906211,
+     "rms_ratio": 0.4750540474653901,
+     "match": 0.6135403393481363,
+     "support_s": [
+      0.084228515625,
+      0.134765625
+     ],
+     "support_rel_delay_s": [
+      -0.0072361952383279,
+      0.0433009141366721
+     ],
+     "n_samples": 208,
+     "first_sample_index": 345,
+     "energy_strain_units": 0.0009914942160675294
+    },
+    {
+     "n": 2,
+     "delay_M": 266.12722848676526,
+     "delay_s": 0.1920065045226622,
+     "delay_M_catalog": 266.12722848676526,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.043631542161835936,
+     "rms_ratio": 0.06274199139679117,
+     "match": 0.6954121345288922,
+     "support_s": [
+      0.17529296875,
+      0.2509765625
+     ],
+     "support_rel_delay_s": [
+      -0.016713535772662214,
+      0.058970057977337786
+     ],
+     "n_samples": 311,
+     "first_sample_index": 718,
+     "energy_strain_units": 1.7289164556389572e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 407.2484083920789,
+     "delay_s": 0.2938231604950914,
+     "delay_M_catalog": 407.2484083920789,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.009864639331073628,
+     "rms_ratio": 0.015390889361646846,
+     "match": 0.6409401756636433,
+     "support_s": [
+      0.258544921875,
+      0.359375
+     ],
+     "support_rel_delay_s": [
+      -0.035278238620091384,
+      0.06555183950490862
+     ],
+     "n_samples": 414,
+     "first_sample_index": 1059,
+     "energy_strain_units": 1.040168793623737e-06
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=1, W=0.1)|eps=1e-20",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.07559199171772801,
+   "rstar_wall_M": -119.8075492316548,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7712270152015411,
+    1.2879356364550192
+   ],
+   "s_median": 1.003194198218858,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 247.9367846778724,
+     "delay_s": 0.17888239260325706,
+     "delay_M_catalog": 247.9367846778724,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.29146482149062103,
+     "rms_ratio": 0.4750540474653901,
+     "match": 0.6135403393481362,
+     "support_s": [
+      0.171630859375,
+      0.22216796875
+     ],
+     "support_rel_delay_s": [
+      -0.007251533228257057,
+      0.04328557614674294
+     ],
+     "n_samples": 208,
+     "first_sample_index": 703,
+     "energy_strain_units": 0.0009915210559435462
+    },
+    {
+     "n": 2,
+     "delay_M": 508.4547009032319,
+     "delay_s": 0.3668418687695473,
+     "delay_M_catalog": 508.4547009032319,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.0436315421618359,
+     "rms_ratio": 0.06274199139679117,
+     "match": 0.6954121345288917,
+     "support_s": [
+      0.35009765625,
+      0.42578125
+     ],
+     "support_rel_delay_s": [
+      -0.016744212519547275,
+      0.058939381230452725
+     ],
+     "n_samples": 311,
+     "first_sample_index": 1434,
+     "energy_strain_units": 1.728982183202667e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 770.7396140344312,
+     "delay_s": 0.5560762047137032,
+     "delay_M_catalog": 770.7396140344312,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.009864639331073583,
+     "rms_ratio": 0.015390889361646847,
+     "match": 0.6409401756636404,
+     "support_s": [
+      0.520751953125,
+      0.62158203125
+     ],
+     "support_rel_delay_s": [
+      -0.035324251588703226,
+      0.06550582653629677
+     ],
+     "n_samples": 414,
+     "first_sample_index": 2133,
+     "energy_strain_units": 1.0401973743503148e-06
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=1, W=0.1)|eps=1e-40",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.07559199171772801,
+   "rstar_wall_M": -240.97128489582684,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7708016894520022,
+    1.2897129098975344
+   ],
+   "s_median": 1.0032928086836308,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 490.2642564155442,
+     "delay_s": 0.3537177563604026,
+     "delay_M_catalog": 490.2642564155442,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.29146482149062086,
+     "rms_ratio": 0.4750540474653901,
+     "match": 0.6135403393481359,
+     "support_s": [
+      0.346435546875,
+      0.39697265625
+     ],
+     "support_rel_delay_s": [
+      -0.007282209485402591,
+      0.04325489988959741
+     ],
+     "n_samples": 208,
+     "first_sample_index": 1419,
+     "energy_strain_units": 0.0009915712981485006
+    },
+    {
+     "n": 2,
+     "delay_M": 993.109640127652,
+     "delay_s": 0.7165125932168656,
+     "delay_M_catalog": 993.109640127652,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.04363154216183565,
+     "rms_ratio": 0.06274199139679117,
+     "match": 0.6954121345288878,
+     "support_s": [
+      0.69970703125,
+      0.775634765625
+     ],
+     "support_rel_delay_s": [
+      -0.016805561966865556,
+      0.059122172408134444
+     ],
+     "n_samples": 312,
+     "first_sample_index": 2866,
+     "energy_strain_units": 1.729258576619509e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 1497.7220266003333,
+     "delay_s": 1.0805822940752903,
+     "delay_M_catalog": 1497.7220266003333,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.00986463933107351,
+     "rms_ratio": 0.015390889361646846,
+     "match": 0.6409401756636356,
+     "support_s": [
+      1.045166015625,
+      1.14599609375
+     ],
+     "support_rel_delay_s": [
+      -0.03541627845029027,
+      0.06541379967470973
+     ],
+     "n_samples": 414,
+     "first_sample_index": 4281,
+     "energy_strain_units": 1.0402516028504323e-06
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=1, W=0.1)|eps=1e-80",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=0.1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.07559199171772801,
+   "rstar_wall_M": -483.2987562241709,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7705853555362834,
+    1.2907385633024884
+   ],
+   "s_median": 1.0033456124676843,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 974.9191961287236,
+     "delay_s": 0.7033884811603528,
+     "delay_M_catalog": 974.9191961287236,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.2914648214906109,
+     "rms_ratio": 0.4750540474653901,
+     "match": 0.6135403393481149,
+     "support_s": [
+      0.696044921875,
+      0.74658203125
+     ],
+     "support_rel_delay_s": [
+      -0.0073435592853527965,
+      0.043193550089647204
+     ],
+     "n_samples": 208,
+     "first_sample_index": 2851,
+     "energy_strain_units": 0.0009916591316384978
+    },
+    {
+     "n": 2,
+     "delay_M": 1962.419538375089,
+     "delay_s": 1.4158540563958704,
+     "delay_M_catalog": 1962.419538375089,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.04363154216183096,
+     "rms_ratio": 0.06274199139679117,
+     "match": 0.695412134528813,
+     "support_s": [
+      1.399169921875,
+      1.474853515625
+     ],
+     "support_rel_delay_s": [
+      -0.016684134520870364,
+      0.058999459229129636
+     ],
+     "n_samples": 311,
+     "first_sample_index": 5731,
+     "energy_strain_units": 1.7288516674008788e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 2951.686862854698,
+     "delay_s": 2.1295944808232123,
+     "delay_M_catalog": 2951.686862854698,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.009864639331073533,
+     "rms_ratio": 0.015390889361646846,
+     "match": 0.6409401756636371,
+     "support_s": [
+      2.09423828125,
+      2.195068359375
+     ],
+     "support_rel_delay_s": [
+      -0.035356199573212344,
+      0.06547387855178766
+     ],
+     "n_samples": 414,
+     "first_sample_index": 8578,
+     "energy_strain_units": 1.0402166359999841e-06
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=1, W=1)|eps=1e-10",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 0.7644506026160629,
+   "rstar_wall_M": -59.22568139949049,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7691095254050319,
+    1.2907959743352388
+   ],
+   "s_median": 1.0034318508177924,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 121.97198058939946,
+     "delay_s": 0.08800081741294377,
+     "delay_M_catalog": 121.97198058939946,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.050860711723432796,
+     "rms_ratio": 0.10349011612430638,
+     "match": 0.4914547748921436,
+     "support_s": [
+      0.08203125,
+      0.123291015625
+     ],
+     "support_rel_delay_s": [
+      -0.0059695674129437715,
+      0.03529019821205623
+     ],
+     "n_samples": 170,
+     "first_sample_index": 336,
+     "energy_strain_units": 4.7040284964512325e-05
+    },
+    {
+     "n": 2,
+     "delay_M": 257.25244073282397,
+     "delay_s": 0.18560348824843856,
+     "delay_M_catalog": 257.25244073282397,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.0006260364338039703,
+     "rms_ratio": 0.0009039775655408971,
+     "match": 0.692535365553436,
+     "support_s": [
+      0.17138671875,
+      0.242919921875
+     ],
+     "support_rel_delay_s": [
+      -0.014216769498438558,
+      0.05731643362656144
+     ],
+     "n_samples": 294,
+     "first_sample_index": 702,
+     "energy_strain_units": 3.5897678981652628e-09
+    },
+    {
+     "n": 3,
+     "delay_M": 394.4864228253181,
+     "delay_s": 0.2846155936731032,
+     "delay_M_catalog": 394.4864228253181,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 1.5400055575793484e-05,
+     "rms_ratio": 2.5280152765963916e-05,
+     "match": 0.6091757323764055,
+     "support_s": [
+      0.25,
+      0.34765625
+     ],
+     "support_rel_delay_s": [
+      -0.034615593673103184,
+      0.06304065632689682
+     ],
+     "n_samples": 401,
+     "first_sample_index": 1024,
+     "energy_strain_units": 2.806459340604854e-12
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=1, W=1)|eps=1e-20",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 0.7644506026160629,
+   "rstar_wall_M": -119.8075492316548,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7697360653985861,
+    1.2912378732466765
+   ],
+   "s_median": 1.0034131080100668,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 243.13571624895096,
+     "delay_s": 0.1754184991405212,
+     "delay_M_catalog": 243.13571624895096,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.050860711723432796,
+     "rms_ratio": 0.10349011612430638,
+     "match": 0.4914547748921436,
+     "support_s": [
+      0.16943359375,
+      0.210693359375
+     ],
+     "support_rel_delay_s": [
+      -0.005984905390521211,
+      0.03527486023447879
+     ],
+     "n_samples": 170,
+     "first_sample_index": 694,
+     "energy_strain_units": 4.704139723386564e-05
+    },
+    {
+     "n": 2,
+     "delay_M": 499.5799143808309,
+     "delay_s": 0.3604388533838601,
+     "delay_M_catalog": 499.5799143808309,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.0006260364338039666,
+     "rms_ratio": 0.0009039775655408971,
+     "match": 0.6925353655534318,
+     "support_s": [
+      0.346435546875,
+      0.41796875
+     ],
+     "support_rel_delay_s": [
+      -0.014003306508860114,
+      0.057529896616139886
+     ],
+     "n_samples": 294,
+     "first_sample_index": 1419,
+     "energy_strain_units": 3.5887837871383387e-09
+    },
+    {
+     "n": 3,
+     "delay_M": 757.9776334340418,
+     "delay_s": 0.5468686414748719,
+     "delay_M_catalog": 757.9776334340418,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 1.540005557579354e-05,
+     "rms_ratio": 2.5280152765963916e-05,
+     "match": 0.609175732376408,
+     "support_s": [
+      0.51220703125,
+      0.610107421875
+     ],
+     "support_rel_delay_s": [
+      -0.03466161022487191,
+      0.06323878040012809
+     ],
+     "n_samples": 402,
+     "first_sample_index": 2098,
+     "energy_strain_units": 2.8067537058843816e-12
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=1, W=1)|eps=1e-40",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 0.7644506026160629,
+   "rstar_wall_M": -240.97128489582684,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7700508993069191,
+    1.2915856779915698
+   ],
+   "s_median": 1.0034036898730252,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 485.4631826600908,
+     "delay_s": 0.3502538590546598,
+     "delay_M_catalog": 485.4631826600908,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.050860711723377576,
+     "rms_ratio": 0.10349011612430638,
+     "match": 0.4914547748916101,
+     "support_s": [
+      0.34423828125,
+      0.385498046875
+     ],
+     "support_rel_delay_s": [
+      -0.006015577804659777,
+      0.03524418782034022
+     ],
+     "n_samples": 170,
+     "first_sample_index": 1410,
+     "energy_strain_units": 4.704357232335509e-05
+    },
+    {
+     "n": 2,
+     "delay_M": 984.2348551672577,
+     "delay_s": 0.710109578958141,
+     "delay_M_catalog": 984.2348551672577,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.0006260364338039702,
+     "rms_ratio": 0.0009039775655408971,
+     "match": 0.692535365553436,
+     "support_s": [
+      0.696044921875,
+      0.767578125
+     ],
+     "support_rel_delay_s": [
+      -0.014064657083140975,
+      0.057468546041859025
+     ],
+     "n_samples": 294,
+     "first_sample_index": 2851,
+     "energy_strain_units": 3.5890917006464877e-09
+    },
+    {
+     "n": 3,
+     "delay_M": 1484.960047295777,
+     "delay_s": 1.0713747317713815,
+     "delay_M_catalog": 1484.960047295777,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 1.5400055575793552e-05,
+     "rms_ratio": 2.5280152765963916e-05,
+     "match": 0.6091757323764082,
+     "support_s": [
+      1.036865234375,
+      1.134521484375
+     ],
+     "support_rel_delay_s": [
+      -0.03450949739638154,
+      0.06314675260361846
+     ],
+     "n_samples": 401,
+     "first_sample_index": 4247,
+     "energy_strain_units": 2.806284582888607e-12
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|B_drude(gamma=1, W=1)|eps=1e-80",
+   "event": "GW190519_153544",
+   "family": "B_drude",
+   "label": "B_drude(gamma=1, W=1)",
+   "use": "conditional_injection",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 0.7644506026160629,
+   "rstar_wall_M": -483.2987562241709,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7702087107369765,
+    1.2917782337538677
+   ],
+   "s_median": 1.0033989689364589,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 970.1181284857093,
+     "delay_s": 0.6999245882646363,
+     "delay_M_catalog": 970.1181284857093,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.05086071172342575,
+     "rms_ratio": 0.10349011612430638,
+     "match": 0.4914547748920757,
+     "support_s": [
+      0.69384765625,
+      0.735107421875
+     ],
+     "support_rel_delay_s": [
+      -0.006076932014636327,
+      0.03518283361036367
+     ],
+     "n_samples": 170,
+     "first_sample_index": 2842,
+     "energy_strain_units": 4.7047723925062655e-05
+    },
+    {
+     "n": 2,
+     "delay_M": 1953.5447354474506,
+     "delay_s": 1.409451029174069,
+     "delay_M_catalog": 1953.5447354474506,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.0006260364338039548,
+     "rms_ratio": 0.0009039775655408971,
+     "match": 0.6925353655534189,
+     "support_s": [
+      1.395263671875,
+      1.466796875
+     ],
+     "support_rel_delay_s": [
+      -0.014187357299068948,
+      0.05734584582593105
+     ],
+     "n_samples": 294,
+     "first_sample_index": 5715,
+     "energy_strain_units": 3.589646559571686e-09
+    },
+    {
+     "n": 3,
+     "delay_M": 2938.9248780357193,
+     "delay_s": 2.120386914540737,
+     "delay_M_catalog": 2938.9248780357193,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 1.540005557579327e-05,
+     "rms_ratio": 2.5280152765963916e-05,
+     "match": 0.6091757323763972,
+     "support_s": [
+      2.0859375,
+      2.18359375
+     ],
+     "support_rel_delay_s": [
+      -0.0344494145407368,
+      0.0632068354592632
+     ],
+     "n_samples": 401,
+     "first_sample_index": 8544,
+     "energy_strain_units": 2.8061807838587026e-12
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|C_thermal_ohmic(gamma=0.5, T=0.0302457)|eps=1e-10",
+   "event": "GW190519_153544",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=0.5, T=0.0302457)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 7.910890166606954e-06,
+   "rstar_wall_M": -59.22568139949049,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7733869311358609,
+    1.28218318267544
+   ],
+   "s_median": 1.002979996151251,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 128.19961492781746,
+     "delay_s": 0.09249395517853098,
+     "delay_M_catalog": 128.19961492781746,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.23820643793490404,
+     "rms_ratio": 0.30839091465257346,
+     "match": 0.7724171712492317,
+     "support_s": [
+      0.084228515625,
+      0.13720703125
+     ],
+     "support_rel_delay_s": [
+      -0.008265439553530984,
+      0.044713076071469016
+     ],
+     "n_samples": 218,
+     "first_sample_index": 345,
+     "energy_strain_units": 0.00041756785791008833
+    },
+    {
+     "n": 2,
+     "delay_M": 269.08511619881455,
+     "delay_s": 0.19414057281620162,
+     "delay_M_catalog": 269.08511619881455,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.07194950506102643,
+     "rms_ratio": 0.09472039794217155,
+     "match": 0.7595988469659183,
+     "support_s": [
+      0.1484375,
+      0.2431640625
+     ],
+     "support_rel_delay_s": [
+      -0.04570307281620162,
+      0.04902348968379838
+     ],
+     "n_samples": 389,
+     "first_sample_index": 608,
+     "energy_strain_units": 3.938436592407976e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 406.10158087877727,
+     "delay_s": 0.2929957429348082,
+     "delay_M_catalog": 406.10158087877727,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.03514241766324297,
+     "rms_ratio": 0.05134129944246614,
+     "match": 0.6844863305928615,
+     "support_s": [
+      0.207275390625,
+      0.342529296875
+     ],
+     "support_rel_delay_s": [
+      -0.08572035230980818,
+      0.04953355394019182
+     ],
+     "n_samples": 555,
+     "first_sample_index": 849,
+     "energy_strain_units": 1.1569080085463654e-05
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|C_thermal_ohmic(gamma=0.5, T=0.0302457)|eps=1e-20",
+   "event": "GW190519_153544",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=0.5, T=0.0302457)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 7.910890166606954e-06,
+   "rstar_wall_M": -119.8075492316548,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7717484368861933,
+    1.2870493129494986
+   ],
+   "s_median": 1.0030812031951688,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 249.36335065608782,
+     "delay_s": 0.17991163695568796,
+     "delay_M_catalog": 249.36335065608782,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.238206437934904,
+     "rms_ratio": 0.30839091465257346,
+     "match": 0.7724171712492317,
+     "support_s": [
+      0.17138671875,
+      0.224609375
+     ],
+     "support_rel_delay_s": [
+      -0.008524918205687959,
+      0.04469773804431204
+     ],
+     "n_samples": 219,
+     "first_sample_index": 702,
+     "energy_strain_units": 0.00041761740462315666
+    },
+    {
+     "n": 2,
+     "delay_M": 511.41258674694654,
+     "delay_s": 0.36897593571511333,
+     "delay_M_catalog": 511.41258674694654,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.07194950506102649,
+     "rms_ratio": 0.09472039794217155,
+     "match": 0.7595988469659186,
+     "support_s": [
+      0.322021484375,
+      0.41796875
+     ],
+     "support_rel_delay_s": [
+      -0.046954451340113335,
+      0.048992814284886665
+     ],
+     "n_samples": 394,
+     "first_sample_index": 1319,
+     "energy_strain_units": 3.9388853111289954e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 769.5927860584626,
+     "delay_s": 0.5552487868196132,
+     "delay_M_catalog": 769.5927860584626,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.0351424176632429,
+     "rms_ratio": 0.05134129944246614,
+     "match": 0.6844863305928601,
+     "support_s": [
+      0.4658203125,
+      0.604736328125
+     ],
+     "support_rel_delay_s": [
+      -0.0894284743196132,
+      0.049487541305386795
+     ],
+     "n_samples": 570,
+     "first_sample_index": 1908,
+     "energy_strain_units": 1.1571343669560261e-05
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|C_thermal_ohmic(gamma=0.5, T=0.0302457)|eps=1e-40",
+   "event": "GW190519_153544",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=0.5, T=0.0302457)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 7.910890166606954e-06,
+   "rstar_wall_M": -240.97128489582684,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.771025061116976,
+    1.2892003850486853
+   ],
+   "s_median": 1.003255889905828,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 491.6908218008922,
+     "delay_s": 0.3547470002850892,
+     "delay_M_catalog": 491.6908218008922,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.23820643793490406,
+     "rms_ratio": 0.30839091465257346,
+     "match": 0.7724171712492319,
+     "support_s": [
+      0.34619140625,
+      0.3994140625
+     ],
+     "support_rel_delay_s": [
+      -0.008555594035089209,
+      0.04466706221491079
+     ],
+     "n_samples": 219,
+     "first_sample_index": 1418,
+     "energy_strain_units": 0.00041761791765327824
+    },
+    {
+     "n": 2,
+     "delay_M": 996.0675315086402,
+     "delay_s": 0.7186466641574852,
+     "delay_M_catalog": 996.0675315086402,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.07194950506102613,
+     "rms_ratio": 0.09472039794217156,
+     "match": 0.759598846965915,
+     "support_s": [
+      0.671142578125,
+      0.767578125
+     ],
+     "support_rel_delay_s": [
+      -0.04750408603248524,
+      0.04893146084251476
+     ],
+     "n_samples": 396,
+     "first_sample_index": 2749,
+     "energy_strain_units": 3.939012094779403e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 1496.5752031206996,
+     "delay_s": 1.0797548794252334,
+     "delay_M_catalog": 1496.5752031206996,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.03514241766324289,
+     "rms_ratio": 0.05134129944246614,
+     "match": 0.68448633059286,
+     "support_s": [
+      0.989013671875,
+      1.129150390625
+     ],
+     "support_rel_delay_s": [
+      -0.0907412075502334,
+      0.049395511199766595
+     ],
+     "n_samples": 575,
+     "first_sample_index": 4051,
+     "energy_strain_units": 1.157194692707437e-05
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|C_thermal_ohmic(gamma=0.5, T=0.0302457)|eps=1e-80",
+   "event": "GW190519_153544",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=0.5, T=0.0302457)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 7.910890166606954e-06,
+   "rstar_wall_M": -483.2987562241709,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7706981620178798,
+    1.2904326094095022
+   ],
+   "s_median": 1.0033269429488252,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 976.3457578585137,
+     "delay_s": 0.7044177224476134,
+     "delay_M_catalog": 976.3457578585137,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.23820643793488605,
+     "rms_ratio": 0.30839091465257346,
+     "match": 0.7724171712491734,
+     "support_s": [
+      0.696044921875,
+      0.7490234375
+     ],
+     "support_rel_delay_s": [
+      -0.00837280057261336,
+      0.04460571505238664
+     ],
+     "n_samples": 218,
+     "first_sample_index": 2851,
+     "energy_strain_units": 0.00041756865503699003
+    },
+    {
+     "n": 2,
+     "delay_M": 1965.3774163157482,
+     "delay_s": 1.4179881176395095,
+     "delay_M_catalog": 1965.3774163157482,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.0719495050610263,
+     "rms_ratio": 0.09472039794217155,
+     "match": 0.7595988469659168,
+     "support_s": [
+      1.370361328125,
+      1.467041015625
+     ],
+     "support_rel_delay_s": [
+      -0.04762678951450949,
+      0.04905289798549051
+     ],
+     "n_samples": 397,
+     "first_sample_index": 5613,
+     "energy_strain_units": 3.939205863991372e-05
+    },
+    {
+     "n": 3,
+     "delay_M": 2950.540030016735,
+     "delay_s": 2.1287670594212718,
+     "delay_M_catalog": 2950.540030016735,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.03514241766324298,
+     "rms_ratio": 0.05134129944246614,
+     "match": 0.6844863305928615,
+     "support_s": [
+      2.03759765625,
+      2.17822265625
+     ],
+     "support_rel_delay_s": [
+      -0.09116940317127176,
+      0.04945559682872824
+     ],
+     "n_samples": 577,
+     "first_sample_index": 8346,
+     "energy_strain_units": 1.1572297774284273e-05
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|C_thermal_ohmic(gamma=1, T=0.0302457)|eps=1e-10",
+   "event": "GW190519_153544",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=1, T=0.0302457)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-10,
+   "gain_margin": 1.6176437382942055e-05,
+   "rstar_wall_M": -59.22568139949049,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7795462774639358,
+    1.2710894183240369
+   ],
+   "s_median": 1.0029345409376345,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 137.20651744749603,
+     "delay_s": 0.09899229012611731,
+     "delay_M_catalog": 137.20651744749603,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.13481882162493794,
+     "rms_ratio": 0.16833860708889983,
+     "match": 0.8008787999162899,
+     "support_s": [
+      0.081298828125,
+      0.141845703125
+     ],
+     "support_rel_delay_s": [
+      -0.017693462001117308,
+      0.04285341299888269
+     ],
+     "n_samples": 249,
+     "first_sample_index": 333,
+     "energy_strain_units": 0.0001243934134134664
+    },
+    {
+     "n": 2,
+     "delay_M": 284.2837152941465,
+     "delay_s": 0.2051061170129733,
+     "delay_M_catalog": 284.2837152941465,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.033805356409032726,
+     "rms_ratio": 0.047666079557177894,
+     "match": 0.7092120166602222,
+     "support_s": [
+      0.127197265625,
+      0.250244140625
+     ],
+     "support_rel_delay_s": [
+      -0.0779088513879733,
+      0.045138023612026706
+     ],
+     "n_samples": 505,
+     "first_sample_index": 521,
+     "energy_strain_units": 9.96877198618122e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 431.255172520954,
+     "delay_s": 0.3111436537474929,
+     "delay_M_catalog": 431.255172520954,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.013953632474624477,
+     "rms_ratio": 0.024054814689126982,
+     "match": 0.5800764900895977,
+     "support_s": [
+      0.161376953125,
+      0.413818359375
+     ],
+     "support_rel_delay_s": [
+      -0.14976670062249292,
+      0.10267470562750708
+     ],
+     "n_samples": 1035,
+     "first_sample_index": 661,
+     "energy_strain_units": 2.5376642931659437e-06
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|C_thermal_ohmic(gamma=1, T=0.0302457)|eps=1e-20",
+   "event": "GW190519_153544",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=1, T=0.0302457)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-20,
+   "gain_margin": 1.6176437382942055e-05,
+   "rstar_wall_M": -119.8075492316548,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7757469120629652,
+    1.280752976746686
+   ],
+   "s_median": 1.003129172436898,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 258.3702516945713,
+     "delay_s": 0.18640997083461594,
+     "delay_M_catalog": 258.3702516945713,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.13481882162493727,
+     "rms_ratio": 0.16833860708889983,
+     "match": 0.800878799916286,
+     "support_s": [
+      0.168212890625,
+      0.2294921875
+     ],
+     "support_rel_delay_s": [
+      -0.01819708020961594,
+      0.04308221666538406
+     ],
+     "n_samples": 252,
+     "first_sample_index": 689,
+     "energy_strain_units": 0.00012441760480499554
+    },
+    {
+     "n": 2,
+     "delay_M": 526.6111884726031,
+     "delay_s": 0.37994148180962184,
+     "delay_M_catalog": 526.6111884726031,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.03380535640903271,
+     "rms_ratio": 0.047666079557177894,
+     "match": 0.7092120166602218,
+     "support_s": [
+      0.295166015625,
+      0.425048828125
+     ],
+     "support_rel_delay_s": [
+      -0.08477546618462184,
+      0.04510734631537816
+     ],
+     "n_samples": 533,
+     "first_sample_index": 1209,
+     "energy_strain_units": 9.972709810344321e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 794.7463794023682,
+     "delay_s": 0.5733966988600679,
+     "delay_M_catalog": 794.7463794023682,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.013953632474624474,
+     "rms_ratio": 0.024054814689126982,
+     "match": 0.5800764900895976,
+     "support_s": [
+      0.403076171875,
+      0.676025390625
+     ],
+     "support_rel_delay_s": [
+      -0.17032052698506794,
+      0.10262869176493206
+     ],
+     "n_samples": 1119,
+     "first_sample_index": 1651,
+     "energy_strain_units": 2.5393682018402854e-06
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|C_thermal_ohmic(gamma=1, T=0.0302457)|eps=1e-40",
+   "event": "GW190519_153544",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=1, T=0.0302457)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-40,
+   "gain_margin": 1.6176437382942055e-05,
+   "rstar_wall_M": -240.97128489582684,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7730965114981021,
+    1.2863244585839952
+   ],
+   "s_median": 1.0029992211265575,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 500.69772776393006,
+     "delay_s": 0.36124533771700373,
+     "delay_M_catalog": 500.69772776393006,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.1348188216249363,
+     "rms_ratio": 0.16833860708889983,
+     "match": 0.8008787999162802,
+     "support_s": [
+      0.3427734375,
+      0.404296875
+     ],
+     "support_rel_delay_s": [
+      -0.018471900217003734,
+      0.043051537282996266
+     ],
+     "n_samples": 253,
+     "first_sample_index": 1404,
+     "energy_strain_units": 0.0001244220941449522
+    },
+    {
+     "n": 2,
+     "delay_M": 1011.2661310160454,
+     "delay_s": 0.7296122086515611,
+     "delay_M_catalog": 1011.2661310160454,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.03380535640903272,
+     "rms_ratio": 0.047666079557177894,
+     "match": 0.7092120166602219,
+     "support_s": [
+      0.64208984375,
+      0.774658203125
+     ],
+     "support_rel_delay_s": [
+      -0.08752236490156107,
+      0.04504599447343893
+     ],
+     "n_samples": 544,
+     "first_sample_index": 2630,
+     "energy_strain_units": 9.974010195421221e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 1521.7287931201602,
+     "delay_s": 1.0979027890527249,
+     "delay_M_catalog": 1521.7287931201602,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.013953632474624486,
+     "rms_ratio": 0.024054814689126982,
+     "match": 0.580076490089598,
+     "support_s": [
+      0.918212890625,
+      1.200439453125
+     ],
+     "support_rel_delay_s": [
+      -0.17968989842772487,
+      0.10253666407227513
+     ],
+     "n_samples": 1157,
+     "first_sample_index": 3761,
+     "energy_strain_units": 2.539973764723479e-06
+    }
+   ]
+  },
+  {
+   "id": "GW190519_153544|C_thermal_ohmic(gamma=1, T=0.0302457)|eps=1e-80",
+   "event": "GW190519_153544",
+   "family": "C_thermal_ohmic",
+   "label": "C_thermal_ohmic(gamma=1, T=0.0302457)",
+   "use": "separate_threshold_sensitive",
+   "dilatation_tag": "excluded_shape",
+   "classical_port_tag": "excluded",
+   "epsilon": 1e-80,
+   "gain_margin": 1.6176437382942055e-05,
+   "rstar_wall_M": -483.2987562241709,
+   "label_17e": "conditional phenomenological injection",
+   "s_range": [
+    0.7715784649066574,
+    1.2888113023065002
+   ],
+   "s_median": 1.0032103169607265,
+   "pulses": [
+    {
+     "n": 1,
+     "delay_M": 985.3526685192578,
+     "delay_s": 0.7109160632688472,
+     "delay_M_catalog": 985.3526685192578,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.13481882162493783,
+     "rms_ratio": 0.16833860708889983,
+     "match": 0.8008787999162893,
+     "support_s": [
+      0.6923828125,
+      0.75390625
+     ],
+     "support_rel_delay_s": [
+      -0.018533250768847154,
+      0.042990186731152846
+     ],
+     "n_samples": 253,
+     "first_sample_index": 2836,
+     "energy_strain_units": 0.00012442017128976832
+    },
+    {
+     "n": 2,
+     "delay_M": 1980.5760164494861,
+     "delay_s": 1.4289536625854744,
+     "delay_M_catalog": 1980.5760164494861,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.0338053564090327,
+     "rms_ratio": 0.047666079557177894,
+     "match": 0.7092120166602216,
+     "support_s": [
+      1.340576171875,
+      1.47412109375
+     ],
+     "support_rel_delay_s": [
+      -0.0883774907104744,
+      0.045167431164525595
+     ],
+     "n_samples": 548,
+     "first_sample_index": 5491,
+     "energy_strain_units": 9.974544334198733e-06
+    },
+    {
+     "n": 3,
+     "delay_M": 2975.6936215237447,
+     "delay_s": 2.146914970136436,
+     "delay_M_catalog": 2975.6936215237447,
+     "delay_diff_M": 0.0,
+     "amplitude_rel_h0": 0.013953632474624467,
+     "rms_ratio": 0.024054814689126982,
+     "match": 0.5800764900895974,
+     "support_s": [
+      1.964111328125,
+      2.249267578125
+     ],
+     "support_rel_delay_s": [
+      -0.18280364201143584,
+      0.10235260798856416
+     ],
+     "n_samples": 1169,
+     "first_sample_index": 8045,
+     "energy_strain_units": 2.540140367886507e-06
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "conditional_injection": 64,
+  "separate_threshold_sensitive": 16,
+  "null_control": 8
+ }
+}

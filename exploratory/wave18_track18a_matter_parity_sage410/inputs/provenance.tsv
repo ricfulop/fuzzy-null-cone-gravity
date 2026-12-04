@@ -1,0 +1,14 @@
+input	source	method
+task brief	bbeb99dcfb4e602eb7738abe1b6e3019b5a998b635441c16107b48f8792a3945	frozen dispatch read in full and SHA-256 checked
+ks_vertices.json	33e9d7857f022c91ba8181b4f79d5bfaea7eaeef exploratory/wave17_track17b_p39_stopgo_tau_scan/data/reflexive_polytopes_3d	integer PALP parsing of pinned Sage blocks 356, 410, 420
+upstream KS snapshot	https://files.sagemath.org/spkg/upstream/polytopes_db/	reflexive_polytopes_3d SHA-256 1d590ab17bb166084d87467123c7c9ff189dd15b42e4bf4d5df6790ffd10fed3 in prior source
+hit_bases.json	33e9d7857f022c91ba8181b4f79d5bfaea7eaeef exploratory/wave17_track17b_p39_stopgo_tau_scan/results/hit_bases.json	byte copy
+scan_hits.json	33e9d7857f022c91ba8181b4f79d5bfaea7eaeef exploratory/wave17_track17b_p39_stopgo_tau_scan/tau_star_scan.json	JSON extract of definition, method and hits
+x17b.json	bf106c0 exploratory/wave17_audit_x17b_p39_stopgo_tau_scan/handoff.json	byte copy
+toric3d.py, polytopes3d.py	33e9d78 exploratory/wave17_track17b_p39_stopgo_tau_scan/	byte copies and reused base engine
+toric_fan.py, paper_data.py	1ab4db9 exploratory/wave17_audit_x17a_matter_parity_p3/	byte copies and reused toric, primary-source data engine
+chow.py	1ab4db9 exploratory/wave17_audit_x17a_matter_parity_p3/engine.py	Chow class excerpt, plus imports
+geometry.py, graphs.py	1ab4db9 ambient_twist.py, engine.py, rows.py, six_d_pairings.py	subdivision and graph engine generalized to arbitrary KS bases and toric stacks
+intersection.py, hodge.py, base_incidence.py	25897e0 intersections.py, hodge.py, charts.py and 1ab4db9 rows.py	W17 exact engines generalized to five-dimensional ambient and multi-parameter base
+primary geometry and flux formulas	https://arxiv.org/abs/1807.01320	v2 Sections 2–3, Appendix A, Table A.1
+Singular Python bridge	passagemath-singular==10.8.15	pinned isolated uv package, preexisting local install cache

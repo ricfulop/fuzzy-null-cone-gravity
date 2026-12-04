@@ -1,0 +1,106 @@
+{
+ "axioms": {
+  "extChecks": [
+   "propext"
+  ],
+  "lefschetzSplit": [],
+  "oddLatticeChecks": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "so8Tadpole": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "sp1Tadpole": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "topologyChecks": [
+   "propext"
+  ],
+  "visibleAndBudget": [
+   "propext"
+  ]
+ },
+ "axioms_within_standard_set": true,
+ "compile_exit_code": 0,
+ "covers": [
+  "Model I topology from the diagonal kappa and c2 (D5^3, c2.D5, chi(D5), dP5, L, h21, h11)",
+  "Lefschetz split (h21+, h21-) = (7, 45)",
+  "SO(8) covering tadpole closed form for nb in {0,1}, all n2, n3, n4",
+  "Sp(1) covering tadpole closed form for all mb, m2",
+  "visible fractional-brane sum (rank 0, c1, K.c1 = 0, ch2 = 8) and net budget 40",
+  "Ext dimensions (0,8,8,0) bare E3 and (0,20,20,0) Sp(1) E3 from the cohomology table",
+  "24 odd roots of D4(-1) in the box [-1,1]^6, chi(O(f)) = 0, Gram det 4"
+ ],
+ "errors": 0,
+ "file": "lean/AuditX23C.lean",
+ "lean_binary": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+ "live_mutations": 6,
+ "mutations": [
+  {
+   "error_reported": true,
+   "exit_code_nonzero": true,
+   "name": "D5_cube_20_to_21",
+   "new": "cube D5 = 21 ∧",
+   "old": "cube D5 = 20 ∧"
+  },
+  {
+   "error_reported": true,
+   "exit_code_nonzero": true,
+   "name": "bare_E3_ext_claimed_to_vanish",
+   "new": "= [0, 8, 0, 0]",
+   "old": "= [0, 8, 8, 0]"
+  },
+  {
+   "error_reported": true,
+   "exit_code_nonzero": true,
+   "name": "odd_root_count_24_to_23",
+   "new": "roots.length = 23",
+   "old": "roots.length = 24"
+  },
+  {
+   "error_reported": true,
+   "exit_code_nonzero": true,
+   "name": "so8_tadpole_48_to_47",
+   "new": "-24 * (47 + 16 * n2",
+   "old": "-24 * (48 + 16 * n2"
+  },
+  {
+   "error_reported": true,
+   "exit_code_nonzero": true,
+   "name": "net_budget_40_to_41",
+   "new": "= -24 * 41 :=",
+   "old": "= -24 * 40 :="
+  },
+  {
+   "error_reported": true,
+   "exit_code_nonzero": true,
+   "name": "sp1_ext_20_to_19",
+   "new": "= [0, 19, 20, 0]",
+   "old": "= [0, 20, 20, 0]"
+  }
+ ],
+ "native_decide_in_code": false,
+ "not_covered": [
+  "toric intersection numbers and line-bundle cohomology (Python, exact)",
+  "h^0(T_S(1)) = 10 (mod-p rank, Python)",
+  "box completeness of the root list (Cauchy-Schwarz, report)",
+  "every floating-point statement"
+ ],
+ "sorry_in_code": false,
+ "theorems": [
+  "topologyChecks",
+  "lefschetzSplit",
+  "so8Tadpole",
+  "sp1Tadpole",
+  "visibleAndBudget",
+  "extChecks",
+  "oddLatticeChecks"
+ ],
+ "warnings": 0
+}

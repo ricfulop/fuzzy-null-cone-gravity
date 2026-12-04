@@ -1,0 +1,26 @@
+id	origin	label_22A	label_audit	summary
+S01	22A	VERIFIED_PASS	VERIFIED_PASS	provenance, ancestry, quarantine and gate immutability reproduced
+S02	22A	VERIFIED_PASS	VERIFIED_PASS	freeness, base points, Hodge (19,19)/(3,3) reproduced exactly
+S03	22A	VERIFIED_PASS	VERIFIED_PASS	index -27, c3 -54, Eq. (36) slopes, 387/153, trivial determinant
+S04	22A	VERIFIED_PASS	VERIFIED_PASS	pairing -3, W = (16,10,0), chi 8/58, exact FI witness
+S05	22A	OPEN	OPEN	standard caveats; fine-tuned five-brane position (A03); no new obstruction
+S06	22A	VERIFIED_PASS	VERIFIED_PASS	h1 = 27, 0, 4 and the Eq. (27) characters
+S07	22A	CRITICAL	MINOR	CONFIRMED inconsistency, no convention reconciles; physically inert misprint of Eq. (24)
+S08	22A	VERIFIED_PASS	VERIFIED_PASS	vector-retained lift unique, MSSM, 8 roots; canonical equivalent
+S09	22A	OPEN	OPEN	bound 9 (published 13), lower bound 1; module open
+S10	22A	CRITICAL	CRITICAL	tier A STOP confirmed for every B-L-breaking vacuum (A04)
+S11	22A	OPEN	OPEN	OPEN, plausibly unsafe: central lambda' lambda'' ratio about 460
+S12	22A	VERIFIED_PASS	VERIFIED_PASS	mixed blocks nonzero at graded level (Serre-pairing argument)
+S13	22A	OPEN	OPEN	rank 2-3 correct; rank 3 needs the F1 placement to fail (A07)
+S14	22A	MAJOR	MAJOR	tree kY = 5/3; one-loop running with assumed matching
+S15	22A	OPEN	OPEN	C1, C3, C5 open
+S16	22A	MINOR	MINOR	normalisation notes accurate; Eq. (34) typo not flagged
+S17	22A	MAJOR	MAJOR	CONFIRMED by an independent c2 argument; Ext 2R/6R; moduli bound 9
+A01	audit	-	VERIFIED_PASS	Gate integrity: D06, D07, D11 genuine corrections; D08 forced; D09 a labelled post-look control singled out by published Eq. (29); D10 convention-neutral; erratum-33 reachability satisfied.
+A02	audit	-	MINOR	hep-th/0602073 Eq. (34) is printed cubic in the Kahler parameters; x1 x2 should read x1 + x2. Eqs. (35), (36) are correct; no consequence.
+A03	audit	-	OPEN	Hidden completion is feasible only for lambda above about 0.4957 (numerical); the published and 22A witness lambda = 0.496 is 0.004 inside a window that ends at the hidden wall.
+A04	audit	-	VERIFIED_PASS	No colourless, charge-neutral state of 1, 45, 16, 16bar, 10 has even nonzero 3(B-L); every B-L-breaking vacuum with Higgs VEVs leaves LQd, LLe, udd allowed by every gauge remnant.
+A05	audit	-	MAJOR	U(1)_{B-L} has no Stueckelberg mass from flat Wilson lines, so removing the extra vector requires 3(B-L) = +-3 VEVs: the C2 reading with no extra light vector and tier A are mutually exclusive in this model.
+A06	audit	-	OPEN	QQQL and u^c u^c d^c e^c have (6Y, 3(B-L)) = (0, 0); nothing beyond massless-triplet removal suppresses them; the KK triplet mass matrix decides.
+A07	audit	-	MAJOR	With the published Leray placement (families 2, 3 and both Higgs in F^1 of pi2), F^3 H^3(O) = 0 forces the lower 2x2 Yukawa block to vanish: tree-level rank <= 2. The 2-8 core-hour follow-up is mis-framed as a rank-3 search.
+A08	audit	-	VERIFIED_PASS	22A replay: handoff check exit 0, Lean 9 theorems with no axioms and 3 live mutations, pytest 11 passed / 0 failed / 0 skipped / 0 warnings; the leaf test mutates all 499 handoff leaves, which meets the per-field mutation contract.

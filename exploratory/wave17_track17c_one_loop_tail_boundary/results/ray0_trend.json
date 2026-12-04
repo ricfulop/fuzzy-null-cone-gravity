@@ -1,0 +1,42 @@
+{
+ "entries": [
+  {
+   "label": "J <= 600",
+   "t_max_numerical": 297.7160532230469,
+   "status": "Solved",
+   "file": "results/tmax_b300_j1000_ray00_j600.json"
+  },
+  {
+   "label": "J <= 1000",
+   "t_max_numerical": 332.18871598179237,
+   "status": "Solved",
+   "file": "results/tmax_b300_j1000_ray00_j1000.json"
+  },
+  {
+   "label": "J <= J_A(x), j0 = 1000",
+   "t_max_numerical": 332.3002741394296,
+   "status": "Solved",
+   "file": "certs/inside_b300_j1000_ray00.json",
+   "inside_certified": "10527/32",
+   "inside_certified_float": 328.96875,
+   "inside_sha256": "f5e79639516da6b0c40a40b386f01605e55d87e64c6f9d86bbea3d9e6fdede4e"
+  },
+  {
+   "label": "J <= J_A(x), j0 = 3000",
+   "t_max_numerical": 389.2502619603821,
+   "status": "Solved",
+   "file": "certs/inside_b300_j3000_ray00.json",
+   "inside_certified": "12331/32",
+   "inside_certified_float": 385.34375,
+   "inside_sha256": "f6d292947fe0f3b7ab57948cdbe13ded59620de5b4848b623049c9f06f6cb134"
+  },
+  {
+   "label": "outside, H(300, 3000)",
+   "outside_certified": "62023297/131072",
+   "outside_certified_float": 473.20020294189453,
+   "file": "certs/outside_b300_j3000_ray00.json",
+   "outside_sha256": "64cebc025b508a2f46c40c6805169b4afb8870fdfa868c33c54577e04cea7086"
+  }
+ ],
+ "scope": "numerical maximal t of the explicit-spin restrictions; each restriction's feasible set lies inside the complete-spin set"
+}

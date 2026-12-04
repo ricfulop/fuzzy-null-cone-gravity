@@ -1,0 +1,86 @@
+{
+ "lean": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+ "exit_code": 0,
+ "n_theorems": 8,
+ "theorems": [
+  "classical_omega8",
+  "classical_omega42",
+  "oneloop_xp_coefficient",
+  "adjoint_split",
+  "oneloop_cancellation",
+  "radial_potential",
+  "ward_w1",
+  "barrier_omega8"
+ ],
+ "n_warnings": 0,
+ "n_errors": 0,
+ "n_sorry": 0,
+ "n_native_decide": 0,
+ "axioms": {
+  "classical_omega8": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "classical_omega42": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "oneloop_xp_coefficient": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "adjoint_split": [],
+  "oneloop_cancellation": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "radial_potential": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "ward_w1": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "barrier_omega8": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "axioms_ok": true,
+ "mutations": [
+  {
+   "mutation": "classical value at Omega = 8 changed 18 -> 19",
+   "exit_code": 1,
+   "rejected": true
+  },
+  {
+   "mutation": "one-loop SO(7) coefficient 536/35 -> 537/35",
+   "exit_code": 1,
+   "rejected": true
+  },
+  {
+   "mutation": "one-loop cancellation fluctuation coefficient 1688/189 -> 1689/189",
+   "exit_code": 1,
+   "rejected": true
+  },
+  {
+   "mutation": "barrier height 5 Omega^4/24576 -> 7 Omega^4/24576",
+   "exit_code": 1,
+   "rejected": true
+  },
+  {
+   "mutation": "Ward identity W1 normalization 3/128 -> 3/64",
+   "exit_code": 1,
+   "rejected": true
+  }
+ ],
+ "n_mutations_rejected": 5
+}

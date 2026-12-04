@@ -1,0 +1,128 @@
+{
+  "ancestry": {
+    "followup_parent_is_results": true,
+    "freeze_parent_is_main": true,
+    "quarantined_ancestors": [],
+    "results_parent_is_freeze": true
+  },
+  "backtest_new_control_test_on_42eb74a_report": {
+    "exit": 1,
+    "summary": "1 failed, 20 deselected"
+  },
+  "banned_token": {
+    "commit_message_hits": 0,
+    "file_hits": 0
+  },
+  "clone": "fresh git clone of the repository, detached checkouts, no worktree reuse",
+  "control_bytes": {
+    "2baf373": {
+      "files_scanned": 4,
+      "files_with_control_bytes": {}
+    },
+    "42eb74a": {
+      "files_scanned": 25,
+      "files_with_control_bytes": {
+        "report.md": {
+          "bytes": [
+            "0x8"
+          ],
+          "count": 2,
+          "offsets": [
+            12733,
+            12748
+          ]
+        }
+      }
+    },
+    "84b24ac": {
+      "files_scanned": 25,
+      "files_with_control_bytes": {}
+    }
+  },
+  "followup_changed_paths": [
+    "exploratory/wave19_track19e_kerr_port_lehmann_response/report.md",
+    "exploratory/wave19_track19e_kerr_port_lehmann_response/test_track19e.py"
+  ],
+  "followup_numstat": [
+    "1\t1\texploratory/wave19_track19e_kerr_port_lehmann_response/report.md",
+    "13\t0\texploratory/wave19_track19e_kerr_port_lehmann_response/test_track19e.py"
+  ],
+  "followup_report_diff_backspaces": {
+    "added": 0,
+    "lines_changed": 1,
+    "removed": 2
+  },
+  "freeze_files": [
+    "exploratory/wave19_track19e_kerr_port_lehmann_response/Freeze.lean",
+    "exploratory/wave19_track19e_kerr_port_lehmann_response/posterior.py",
+    "exploratory/wave19_track19e_kerr_port_lehmann_response/posterior_summary.json",
+    "exploratory/wave19_track19e_kerr_port_lehmann_response/prereg_19e.json"
+  ],
+  "freeze_lean": {
+    "axiom_free_theorems": 7,
+    "exit": 0,
+    "warnings": 0
+  },
+  "frozen_files_modified_after_freeze": [],
+  "mirror_19e": {
+    "byte_identical": true,
+    "differences": [],
+    "files": 25,
+    "path": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave19-track19e-kerr-port-lehmann-response-2026-12-03"
+  },
+  "mutations_on_84b24ac": {
+    "edge_cutoff_cost[-1].edge +1e-9": {
+      "caught": true,
+      "exit": 1,
+      "summary": "1 failed, 20 passed"
+    },
+    "null csv rewrite (control)": {
+      "caught": false,
+      "exit": 0,
+      "summary": "21 passed"
+    },
+    "null handoff rewrite (control)": {
+      "caught": false,
+      "exit": 0,
+      "summary": "21 passed"
+    },
+    "response.all_exact_finite_g_absorption_upper_max x10": {
+      "caught": true,
+      "exit": 1,
+      "summary": "1 failed, 20 passed"
+    },
+    "response.csv row 5000 dissipative_peak x1.5": {
+      "caught": false,
+      "exit": 0,
+      "summary": "21 passed"
+    },
+    "response.min_exact_finite_g_witness_gain_lower -1e-7": {
+      "caught": true,
+      "exit": 1,
+      "summary": "1 failed, 20 passed"
+    },
+    "verdict OPEN -> RETIRE": {
+      "caught": true,
+      "exit": 1,
+      "summary": "1 failed, 20 passed"
+    }
+  },
+  "pytest_19e": {
+    "42eb74a": {
+      "exit": 0,
+      "summary": "20 passed"
+    },
+    "84b24ac": {
+      "exit": 0,
+      "summary": "21 passed"
+    }
+  },
+  "reproduce19e_check": {
+    "commit": "84b24aca74345bd61456e142de537f4b0aa74459",
+    "exit": 0,
+    "finished_rows": 8064,
+    "git_status_after_rerun": [],
+    "outputs_byte_identical": true
+  },
+  "tree_clean_after_probe": true
+}
