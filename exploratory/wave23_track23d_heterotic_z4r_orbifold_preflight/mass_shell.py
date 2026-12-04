@@ -2,7 +2,7 @@
 from collections import Counter
 from fractions import Fraction as F
 from functools import lru_cache
-from itertools import combinations, product
+from itertools import product
 from math import isqrt, lcm
 
 

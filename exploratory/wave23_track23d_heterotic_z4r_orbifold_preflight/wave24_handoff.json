@@ -1,0 +1,90 @@
+{
+  "track": "23D",
+  "model": "Kappl et al. 1012.4574v1",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "design_commit": "81fe2300f1c64d38ee3c547edf9feacc6c0a54e7",
+  "core_link": 3,
+  "recommendation": "KILL_MARKED_VEV_SUPPORT",
+  "consistency": "PASS",
+  "C2": "FAIL",
+  "C4_tier_A": "FAIL",
+  "C4_tier_B": "OPEN",
+  "C1": "OPEN",
+  "C3": "PARTIAL",
+  "spectrum": {
+    "sectors": {
+      "T01": 26,
+      "T10": 32,
+      "T11": 22,
+      "U1": 4,
+      "U2": 4,
+      "U3": 4
+    },
+    "matter_representations": 92,
+    "matter_weights": 178,
+    "k_Y": "5/3",
+    "fractional_charge_exotics": 0
+  },
+  "obstruction": {
+    "generator": [
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      5,
+      5,
+      0,
+      0
+    ],
+    "level": 140,
+    "visible_relation": "Q_extra = 5(B-L) - 4Y",
+    "massless_U1s": [
+      "U(1)_Y",
+      "U(1)_extra"
+    ],
+    "FI_trace_orthogonal": true,
+    "VEV_weight_rank": 10,
+    "nonabelian_invariant_charge_rank": 7,
+    "extra_charged_SM_singlet_counts": [
+      13,
+      10
+    ],
+    "all_elementary_extra_charged_SM_singlets_parity_odd": true
+  },
+  "surviving_checks": {
+    "VEV_R_neutral": true,
+    "D_flat": "PASS",
+    "F_flat": "OPEN",
+    "F_gradient_rank": 23,
+    "GS_A3_A2_Agrav": [
+      3,
+      1,
+      28
+    ],
+    "generic_Higgs_triplet_ranks": [
+      5,
+      3
+    ],
+    "bare_trilinear_ranks": [
+      3,
+      2,
+      2
+    ]
+  },
+  "next_computation": {
+    "kind": "cross-family audit of the marked Cartan and Stückelberg mass kernel",
+    "stop": "Check generator and spectral charges, and whether any axion in the marked phase can lift it. If all axions are neutral, retain the scoped obstruction.",
+    "max_local_cpu_core_hours": 2
+  },
+  "remote_spend_usd": 0,
+  "pushed": false,
+  "pull_request": false
+}
