@@ -6,8 +6,10 @@
 #include <iostream>
 #include <numeric>
 #include <stdexcept>
+#include <vector>
 
 using Integer = std::int64_t;
+using Wide = __int128;
 using Flux = std::array<Integer, 5>;
 using Matrix = std::array<std::array<Integer, 4>, 4>;
 using Tensor = std::array<std::array<Flux, 4>, 4>;
@@ -26,28 +28,55 @@ struct Search {
     Integer m_bound, m_norm1, k_bound, k_norm2, q_max;
     Tensor cubic{};
     Flux c2{};
+    std::array<Flux,4> conifold_cubic{};
+    std::vector<Flux> effective;
     std::uint64_t m_box = 0, m_shift = 0, m_invertible = 0, pairs = 0;
+    std::uint64_t cone_rejects = 0, throat_rejects = 0;
 
-    void emit(const Flux& m, Flux& k, Integer bulk_sq) {
+    void emit(const Flux& m, Flux& k, Integer bulk_sq,
+              const Matrix& adj, Integer determinant, const Flux& conifold_row) {
         const Integer bulk_dot = std::inner_product(m.begin()+1, m.end(), k.begin()+1, Integer{0});
+        const Integer sign = determinant > 0 ? 1 : -1;
+        const Integer denominator = sign*determinant;
+        Flux pnum{};
+        for (int i = 0; i < 4; ++i)
+            pnum[i+1] = sign*std::inner_product(adj[i].begin(),adj[i].end(),k.begin()+1,Integer{0});
+        bool positive = true;
+        for (const auto& normal : effective) {
+            if (std::inner_product(normal.begin(),normal.end(),pnum.begin(),Integer{0}) <= 0) {
+                positive = false;
+                break;
+            }
+        }
+        const auto np0 = std::inner_product(conifold_row.begin(),conifold_row.end(),pnum.begin(),Wide{0});
+        const auto bulk_twice_q = -(m[0]*np0 + Wide(bulk_dot)*denominator);
         for (Integer k0 = -k_bound; k0 <= k_bound; ++k0) {
             const Integer twice_q = -(m[0]*k0 + bulk_dot);
             if (k0*k0 + bulk_sq > k_norm2 || twice_q <= 0 || twice_q > 2*q_max)
                 continue;
-            k[0] = k0;
             ++pairs;
+            if (!positive) {
+                ++cone_rejects;
+                continue;
+            }
+            if (bulk_twice_q <= 0 || np0 <= Wide(k0)*denominator) {
+                ++throat_rejects;
+                continue;
+            }
+            k[0] = k0;
             for (Integer value : m) std::cout << value << ' ';
             for (int i = 0; i < 5; ++i) std::cout << k[i] << (i == 4 ? '\n' : ' ');
         }
     }
 
-    void roots(const Flux& m, Flux& k, Integer bulk_sq,
+    void roots(const Flux& m, Flux& k, Integer bulk_sq, const Matrix& adj,
+               Integer determinant, const Flux& conifold_row,
                Integer coefficient, Integer cross, Integer constant) {
         auto accept = [&](Integer v) {
             if (std::abs(v) <= k_bound && bulk_sq+v*v <= k_norm2
                 && (bulk_sq+v*v) > 0) {
                 k[4] = v;
-                emit(m, k, bulk_sq+v*v);
+                emit(m, k, bulk_sq+v*v, adj, determinant, conifold_row);
             }
         };
         if (coefficient == 0) {
@@ -58,7 +87,6 @@ struct Search {
             }
             return;
         }
-        using Wide = __int128;
         const Wide discriminant = Wide(cross)*cross - Wide(coefficient)*constant;
         if (discriminant < 0) return;
         const auto residue = discriminant % 16;
@@ -89,13 +117,22 @@ struct Search {
         for (int i = 0; i < 4; ++i)
             for (int j = i; j < 4; ++j)
                 a[i][j] = a[j][i] = ((i+j)%2 ? -1 : 1)*minor3(n,i,j);
-        if (std::inner_product(n[0].begin(), n[0].end(), a[0].begin(), Integer{0}) == 0) return;
+        Integer determinant = std::inner_product(n[0].begin(), n[0].end(), a[0].begin(), Integer{0});
+        if (!determinant) return;
         ++m_invertible;
         Integer common = 0;
         for (const auto& row : a)
             for (Integer v : row) common = std::gcd(common,v);
         for (auto& row : a)
             for (Integer& v : row) v /= common;
+        determinant /= common;
+        Flux conifold_row{};
+        for (int j = 0; j < 4; ++j) {
+            const auto& row = conifold_cubic[j];
+            conifold_row[j+1] = std::inner_product(row.begin(),row.end(),m.begin(),Integer{0});
+            if (std::abs(conifold_row[j+1]) > 4000)
+                throw std::runtime_error("conifold matrix arithmetic bound");
+        }
 
         Flux k{};
         for (k[1] = -k_bound; k[1] <= k_bound; ++k[1])
@@ -109,7 +146,7 @@ struct Search {
                     const auto cross = a[0][3]*k[1]+a[1][3]*k[2]+a[2][3]*k[3];
                     const auto constant = partial_constant + a[2][2]*k[3]*k[3]
                                         + 2*k[3]*(a[0][2]*k[1]+a[1][2]*k[2]);
-                    roots(m,k,bulk_sq,a[3][3],cross,constant);
+                    roots(m,k,bulk_sq,a,determinant,conifold_row,a[3][3],cross,constant);
                 }
             }
     }
@@ -127,7 +164,8 @@ struct Search {
                             for (auto v : m) norm += std::abs(v);
                             if (norm <= m_norm1) bulk(m);
                         }
-        std::cerr << m_box << ' ' << m_shift << ' ' << m_invertible << ' ' << pairs << '\n';
+        std::cerr << m_box << ' ' << m_shift << ' ' << m_invertible << ' ' << pairs
+                  << ' ' << cone_rejects << ' ' << throat_rejects << '\n';
     }
 };
 
@@ -139,6 +177,16 @@ int main() {
         for (auto& item : row)
             for (auto& entry : item) std::cin >> entry;
     for (auto& entry : search.c2) std::cin >> entry;
+    for (auto& row : search.conifold_cubic)
+        for (auto& entry : row) std::cin >> entry;
+    std::size_t normals = 0;
+    std::cin >> normals;
+    search.effective.resize(normals);
+    for (auto& row : search.effective)
+        for (auto& v : row) {
+            std::cin >> v;
+            if (std::abs(v) > 1000) throw std::runtime_error("curve arithmetic bound");
+        }
     if (!std::cin) return 2;
     search.run();
 }

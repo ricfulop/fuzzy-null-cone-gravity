@@ -87,7 +87,7 @@ def compile_enumerator():
     return exe
 
 
-def enumerate_seed(exe,design,name,data):
+def kernel_input(design,data):
     cfg = design["stage1"]
     limit = design["tadpole"]["L"]
     numbers = [cfg["M_max_abs"],cfg["M_max_L1"],cfg["K_max_abs"],cfg["K_squared_L2_max"],
@@ -95,12 +95,23 @@ def enumerate_seed(exe,design,name,data):
     cubic = data["cubic"]
     numbers.extend(v for slab in cubic[1:] for row in slab[1:] for v in row)
     numbers.extend(shifted_c2(data))
+    numbers.extend(v for row in cubic[0][1:] for v in row)
+    curves=[row for row in data["curve_normals"] if row!=[1,0,0,0,0]]
+    numbers.append(len(curves))
+    numbers.extend(v for row in curves for v in row)
+    return numbers
+
+
+def enumerate_seed(exe,design,name,data):
+    limit = design["tadpole"]["L"]
+    numbers = kernel_input(design,data)
     rawpath = SCRATCH/f"{name}_algebraic_pairs.tsv"
     with rawpath.open("w") as handle:
         kernel = subprocess.run([str(exe)],text=True,stdout=handle,stderr=subprocess.PIPE,
                                 input=" ".join(map(str,numbers)),check=True)
-    m_box,m_shift,m_invertible,pairs = map(int,kernel.stderr.split())
-    print(f"{name}: exact quadratic enumeration returned {pairs} pairs",flush=True)
+    m_box,m_shift,m_invertible,pairs,cone_rejects,throat_rejects = map(int,kernel.stderr.split())
+    print(f"{name}: exact quadratic enumeration found {pairs} algebraic pairs, "
+          f"forwarded {pairs-cone_rejects-throat_rejects} for independent replay",flush=True)
     counts = Counter()
     passing,uncertain = [],[]
     last = None
@@ -116,15 +127,12 @@ def enumerate_seed(exe,design,name,data):
         if (not determinant or orthogonality or p is None
                 or not 0 < -Fraction(dot(m,k),2) <= numbers[4]):
             raise ValueError("independent exact replay disagrees with quadratic kernel")
-        # Do the cheap exact throat and effective curve tests before calling the
-        # ambient feasibility helper. Each rejected pair is counted once.
+        # Independently verify the selected rows before ambient feasibility.
         if min(dot(row,p) for row in data["curve_normals"] if tuple(row)!=(1,0,0,0,0)) <= 0:
-            counts["effective_cone_rejects"] += 1
-            continue
+            raise ValueError("independent replay rejects the kernel's effective cone check")
         np_full=[dot(row,p) for row in full]
         if dot(m,np_full) >= 0 or np_full[0] <= k[0]:
-            counts["nonpositive_bulk_or_throat"] += 1
-            continue
+            raise ValueError("independent replay rejects the kernel's bulk or throat check")
         witness = check(data,m,k,numbers[4],cached=bulk)
         extended_grade = flux_grade(witness["checks"])
         if extended_grade == "FAIL":
@@ -139,8 +147,10 @@ def enumerate_seed(exe,design,name,data):
             uncertain.append(witness)
         else:
             passing.append(witness)
-    if counts["replayed"] != pairs:
+    if counts["replayed"] != pairs-cone_rejects-throat_rejects:
         raise ValueError("the independent replay lost kernel rows")
+    counts["effective_cone_rejects"]=cone_rejects
+    counts["nonpositive_bulk_or_throat"]=throat_rejects
     return {
         "seed": name, "limit": limit,
         "m_box":m_box,"m_after_c2_congruence":m_shift,"m_invertible":m_invertible,
