@@ -175,5 +175,41 @@
     "core_seconds": 0.071988,
     "exit": 0,
     "wall_seconds": 0.129943
+  },
+  {
+    "job": "reproduce_release",
+    "part": "reserve",
+    "command": [
+      "python3",
+      "-B",
+      "reproduce.py",
+      "--mirror",
+      "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave24-track24m-link1-nonmaximal-a3-born-dressing-pilot-2026-12-04",
+      "--figures"
+    ],
+    "load_1m": 5.52,
+    "parent_cpu_seconds": 0.008039,
+    "job_and_descendants_cpu_seconds": 18.482551,
+    "core_seconds": 18.49059,
+    "exit": 0,
+    "wall_seconds": 21.238444
+  },
+  {
+    "job": "pytest_release",
+    "part": "reserve",
+    "command": [
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-W",
+      "error",
+      "-v"
+    ],
+    "load_1m": 7.047,
+    "parent_cpu_seconds": 0.002633,
+    "job_and_descendants_cpu_seconds": 1.05531,
+    "core_seconds": 1.057943,
+    "exit": 0,
+    "wall_seconds": 1.469982
   }
 ]
