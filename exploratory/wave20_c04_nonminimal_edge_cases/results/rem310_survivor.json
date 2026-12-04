@@ -1,0 +1,125 @@
+{
+  "B_canonical_det_in_Kbar2": "2/3",
+  "B_canonical_in_Kbar": [
+    [
+      "5/6",
+      "1/6"
+    ],
+    [
+      "1/6",
+      "5/6"
+    ]
+  ],
+  "B_matrix_symbolic": [
+    [
+      "2*Kbar - W2/2 - 2*W3/3",
+      "Kbar - S9 - W2/2 - W3/3"
+    ],
+    [
+      "Kbar - S9 - W2/2 - W3/3",
+      "2*Kbar - W2/2 - 2*W3/3"
+    ]
+  ],
+  "alpha1_inv_over_alpha2_inv_tree": "1",
+  "anomalies_under_P_with_3nu_c": {
+    "P_3": "0",
+    "SU2_SU2_P": "0",
+    "SU3_SU3_P": "0",
+    "Y_P_P": "0",
+    "Y_Y_P": "0",
+    "grav_P": "0"
+  },
+  "canonical_slice": "W2 = W3 = S7 = Kbar, S9 = 0 (note S7 = Kbar vs C04 S7 = 2*Kbar)",
+  "dirac_nu_yukawa_exact": true,
+  "exotic_singlets_offstack_empty": true,
+  "local_4d_bad_charts_d1_zero_mod_32003": 0,
+  "local_4d_bad_charts_generic_mod_32003": 0,
+  "local_4d_charts_tested": 13,
+  "matter": {
+    "Hd": {
+      "P_minus_B_minus_L": "0",
+      "Y": "-1/2",
+      "class": "2*Kbar^2",
+      "locus": "W2 cap {e1_res=0} (e1 bar)",
+      "q2": "-1/2"
+    },
+    "Hu": {
+      "P_minus_B_minus_L": "0",
+      "Y": "1/2",
+      "class": "2*Kbar^2",
+      "locus": "W2 cap {e1_res=0} (e1)",
+      "q2": "1/2"
+    },
+    "L": {
+      "P_minus_B_minus_L": "1",
+      "Y": "-1/2",
+      "class": "Kbar^2",
+      "locus": "W2 cap {e0_res=0} (e0 bar)",
+      "q2": "1/2"
+    },
+    "Q": {
+      "P_minus_B_minus_L": "-1/3",
+      "Y": "1/6",
+      "class": "Kbar^2",
+      "locus": "W2 cap W3 (E1*F1*(t2+R3s))",
+      "q2": "-1/6"
+    },
+    "dc_A": {
+      "P_minus_B_minus_L": "1/3",
+      "Y": "1/3",
+      "class": "Kbar^2",
+      "locus": "W3 cap {d1*d7-d2*d6=0} (f1 split)",
+      "q2": "2/3"
+    },
+    "dc_B_conj": {
+      "P_minus_B_minus_L": "-2/3",
+      "Y": "1/3",
+      "class": "2*Kbar^2",
+      "locus": "W3 cap {d1*w2*d9^2-d5*d6*d9+d8*d6^2=0} (f0p split; needs chi=0)",
+      "q2": "-1/3"
+    },
+    "ec": {
+      "P_minus_B_minus_L": "-1",
+      "Y": "1",
+      "class": "Kbar^2",
+      "locus": "{d1*d9-d2*d8*w3=0} cap {d5*d9^2-d6*d8*d9+d7*d8^2*w3=0} (off-stack (0,1,0,0)+(2,1,1,1))",
+      "q2": "0"
+    },
+    "nu_c": {
+      "P_minus_B_minus_L": "-1",
+      "Y": "0",
+      "class": "Kbar^2",
+      "locus": "{d1*d7^2*d8+d2^2*d9^2*w2-d2*d5*d7*d9=0} cap {d1*d7*d9-d2*d6*d9+d2*d7*d8*w3=0} (off-stack (1,1,0,1)+(1,1,1,0))",
+      "q2": "-1"
+    },
+    "uc": {
+      "P_minus_B_minus_L": "1/3",
+      "Y": "-2/3",
+      "class": "Kbar^2",
+      "locus": "W3 cap {d1=0} (f0 drop d1)",
+      "q2": "-1/3"
+    }
+  },
+  "model": "Y31 double-corner deletion rem=(3,10) -> F8 polyhedron with U(1)_Y x U(1)_{B-L}",
+  "open_requirements": [
+    "Compact global 4D G4 flux integrality (incl. Erratum 26 point-fibre screen) on an h^{1,1}(B)>=2 hit base like Sage 410 T2 (tau_*=21)",
+    "Quantized Stueckelberg mass mechanism for non-anomalous U(1)_{B-L} leaving an exact Z2 matter-parity remnant (without breaking U(1)_Y or generating nu^c tadpoles)",
+    "Exact vector-like cohomology: chi(dc_B) = 0, no light dc_B exotics (class 2*Kbar^2; active P=0 couplings L*Q*dc_B_conj and uc*dc_A*dc_B_conj verified), and N_H = 1 on class 2*Kbar^2 curve; plus absence of tree-level P=+/-2 singlet curve for Majorana nu^c masses",
+    "Dimension-5 proton decay operators QQQL and udue (permitted by P = -(B-L))"
+  ],
+  "operators_under_P": {
+    "LHu": 1,
+    "LLE": 1,
+    "LQD": 1,
+    "QQQL": 0,
+    "UDD": 1,
+    "dirac_nu_LnuHu": 0,
+    "down_QdHd": 0,
+    "lep_LeHd": 0,
+    "mu_HuHd": 0,
+    "udue": 0,
+    "up_QuHu": 0
+  },
+  "sin2_theta_W_tree": "3/8",
+  "yukawa_factorizations_exact": true
+}

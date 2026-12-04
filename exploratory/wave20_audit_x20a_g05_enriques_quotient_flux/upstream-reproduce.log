@@ -1,0 +1,734 @@
+>> /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -B involution.py
+{
+ "components": {
+  "beta4_image_of_upsilon_component": 1,
+  "beta4_permutation_k_to": [
+   3,
+   2,
+   1,
+   0,
+   4
+  ],
+  "fixed_nodes": [
+   4
+  ],
+  "invariant_cartan_rank": 2,
+  "is_identity": false,
+  "k_2tau": 1,
+  "k_tau": 3,
+  "k_upsilon": 2,
+  "label_map_is_homomorphism_on_tests": true,
+  "labels": {
+   "labels": {
+    "2tau": {
+     "ord_u": 1,
+     "ord_v": 2
+    },
+    "tau": {
+     "ord_u": 3,
+     "ord_v": 2
+    },
+    "upsilon=-tau": {
+     "ord_u": 2,
+     "ord_v": 3
+    }
+   },
+   "tau_on_curve": true,
+   "upsilon_equals_minus_tau": true
+  },
+  "orbits": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    4
+   ]
+  ],
+  "preserves_affine_A4_adjacency": true,
+  "upsilon_component": 2
+ },
+ "group_law_Q": {
+  "beta4_is_involution_on_tests": true,
+  "beta4_tau_to_zeta": true,
+  "beta4_upsilon_equals_2tau": true,
+  "beta4_upsilon_equals_upsilon": false,
+  "beta4_zeta_to_tau": true,
+  "paper_literal_is_involution": false,
+  "paper_literal_square_on_zeta_is_2tau": true,
+  "phi0_fixes_tau": true,
+  "phi0_fixes_upsilon": true,
+  "phi1_tau_to_minus_tau": true,
+  "tau_on_E_b": true,
+  "tau_on_E_sb": true,
+  "tau_order_gt_12": true,
+  "three_tau_nonzero": true,
+  "values_b": [
+   "2",
+   "3",
+   "-1",
+   "5",
+   "-4"
+  ]
+ },
+ "symbolic": {
+  "P_invariant_phi0": true,
+  "P_invariant_phi1": true,
+  "Q_invariant": true,
+  "calabi_yau_weights": true,
+  "dPdy_phi0_ratio": "-1",
+  "dPdy_phi1_ratio": "1",
+  "degP_plus_degQ": [
+   12,
+   10,
+   3
+  ],
+  "images_weighted_homogeneous": true,
+  "inv_sections_invariant": true,
+  "jacobian_det_phi0": "-1",
+  "jacobian_det_phi1": "1",
+  "omega_sign_phi0": -1,
+  "omega_sign_phi1": 1,
+  "phi0_pulls_u_to_minus_u": true,
+  "phi0_pulls_v_to_minus_v": true,
+  "phi1_pulls_u_to_v": true,
+  "phi1_pulls_v_to_u": true,
+  "skew_sections_change_sign": true,
+  "sum_weights": [
+   12,
+   10,
+   3
+  ]
+ }
+}
+>> /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -B geometry.py
+{
+ "B3_numbers": {
+  "c1^3": 12,
+  "c1c2": 24,
+  "chi(O_B3)": 1,
+  "h0(-K)": 9,
+  "h11(B3)": 9
+ },
+ "lefschetz_h11": {
+  "L(beta3)": 8,
+  "gauge_rank_quotient": 2,
+  "h11_cover": 15,
+  "h11_quotient": 9,
+  "holomorphic_lefschetz_inv_minus_skew": -1,
+  "inv_H2_B3": 6,
+  "inv_H2_dP2": 5,
+  "inv_minus_skew_from_bases": -1,
+  "lefschetz_matches": true,
+  "n_fixed_B3": 8,
+  "tr_beta2_H2_dP2": 2
+ },
+ "matter_curves": {
+  "10 {a5=z=0}": {
+   "arithmetic_genus": 7,
+   "class": "1 L|_S",
+   "self_intersection_on_K3": 12
+  },
+  "5bar(41) {a420=z=0}": {
+   "arithmetic_genus": 7,
+   "class": "1 L|_S",
+   "self_intersection_on_K3": 12
+  },
+  "Higgs 5bar(44) {h=z=0}": {
+   "arithmetic_genus": 25,
+   "class": "2 L|_S",
+   "self_intersection_on_K3": 48
+  },
+  "Higgs arithmetic genus on quotient": 13,
+  "Higgs geometric genus (4 nodes, cover)": 21,
+  "Higgs geometric genus on quotient (2 nodes)": 11
+ },
+ "members": {
+  "generic": {
+   "R": "4*m1**4 + 5*m1**3*m2 + 15*m1**2*m2**2 + 4*m1**2*n**2 + 5*m1*m2**3 + 3*m1*m2*n**2 + 9*m2**4 + 6*m2**2*n**2 + n**4",
+   "a0": "-3*m1*u0**2 - 4*m1*u0*v0 - 3*m1*v0**2 - 5*m2*u0**2 - m2*u0*v0 - 5*m2*v0**2",
+   "a2": "m1*u0**2 + 2*m1*u0*v0 + m1*v0**2 + 3*m2*u0**2 - 2*m2*u0*v0 + 3*m2*v0**2 - n*u0**2 + n*v0**2",
+   "a3": "-2*m1*u0**2 + m1*u0*v0 - 2*m1*v0**2 + m2*u0**2 + 3*m2*u0*v0 + m2*v0**2 + 2*n*u0**2 - 2*n*v0**2",
+   "a4": "3*m1*u0**2 - 2*m1*u0*v0 + 3*m1*v0**2 - m2*u0**2 + m2*u0*v0 - m2*v0**2 + n*u0**2 - n*v0**2",
+   "a5": "m1*u0**2 + 3*m1*u0*v0 + m1*v0**2 + 2*m2*u0**2 - m2*u0*v0 + 2*m2*v0**2 - 2*n*u0**2 + 2*n*v0**2",
+   "base_points": {
+    "R(1,0,0)": "1",
+    "n_points_on_cover": 4,
+    "n_points_on_quotient": 2,
+    "non_minimal": true,
+    "points": {
+     "eps+1": {
+      "all_skew_vanish": true,
+      "coefficient_orders": {
+       "a0": 1,
+       "a2": 1,
+       "a3": 1,
+       "a4": 1,
+       "a5": 1,
+       "z": 1
+      },
+      "ord_Delta": 12,
+      "ord_f": 4,
+      "ord_g": 6
+     },
+     "eps-1": {
+      "all_skew_vanish": true,
+      "coefficient_orders": {
+       "a0": 1,
+       "a2": 1,
+       "a3": 1,
+       "a4": 1,
+       "a5": 1,
+       "z": 1
+      },
+      "ord_Delta": 12,
+      "ord_f": 4,
+      "ord_g": 6
+     }
+    }
+   },
+   "fixed_points": {
+    "R(0,0,1)": "9",
+    "R(1,0,0)": "1",
+    "R0_degree": 4,
+    "R_n_vanishes_on_n0": true,
+    "d_beta3_is_minus_identity": true,
+    "disc_R0": "2742836",
+    "fixed_fibres_smooth": true,
+    "free_on_S": true,
+    "inv_sections_vanish_at_fixed_points": true,
+    "n_fixed_points_B3": 8,
+    "resultants": {
+     "Delta_eps+1": "89918076816531482645384346422811125325471734651615424",
+     "Delta_eps-1": "11674281387536022919117576740670978523684928",
+     "z_eps+1": "1613",
+     "z_eps-1": "81"
+    },
+    "simple_roots": true
+   },
+   "higgs_nodes": {
+    "eps+1": {
+     "ord_h": 2,
+     "ordinary_node": true,
+     "tangent_quadratic_discriminant": "8801"
+    },
+    "eps-1": {
+     "ord_h": 2,
+     "ordinary_node": true,
+     "tangent_quadratic_discriminant": "5985"
+    }
+   },
+   "z": "-m1*u0**2 + m1*u0*v0 - m1*v0**2 + m2*u0**2 + 2*m2*u0*v0 + m2*v0**2 + n*u0**2 - n*v0**2"
+  },
+  "paper_special": {
+   "R": "m1**4 + 3*m1**3*m2 + 4*m1**2*m2**2 + 2*m1**2*n**2 + 5*m1*m2**3 + 4*m1*m2*n**2 + 4*m2**4 + 4*m2**2*n**2 + n**4",
+   "a0": "-2*m1*u0**2 - 2*m1*v0**2 + 3*m2*u0**2 - 2*m2*u0*v0 + 3*m2*v0**2 - 2*n*u0**2 + 2*n*v0**2",
+   "a2": "-m1*u0**2 + 2*m1*u0*v0 - m1*v0**2 + m2*u0**2 + m2*u0*v0 + m2*v0**2 - 2*n*u0**2 + 2*n*v0**2",
+   "a3": "m1*u0**2 - m1*u0*v0 + m1*v0**2 - 2*m2*u0**2 + 2*m2*u0*v0 - 2*m2*v0**2 + 3*n*u0**2 - 3*n*v0**2",
+   "a4": "2*m1*u0**2 + m1*u0*v0 + 2*m1*v0**2 + m2*u0**2 - m2*u0*v0 + m2*v0**2 + n*u0**2 - n*v0**2",
+   "a5": "-2*m1*u0*v0 - 3*m2*u0**2 - 3*m2*v0**2",
+   "base_points": {
+    "R(1,0,0)": "1",
+    "n_points_on_cover": 4,
+    "n_points_on_quotient": 2,
+    "non_minimal": true,
+    "points": {
+     "eps+1": {
+      "all_skew_vanish": true,
+      "coefficient_orders": {
+       "a0": 1,
+       "a2": 1,
+       "a3": 1,
+       "a4": 1,
+       "a5": 1,
+       "z": 1
+      },
+      "ord_Delta": 12,
+      "ord_f": 4,
+      "ord_g": 6
+     },
+     "eps-1": {
+      "all_skew_vanish": true,
+      "coefficient_orders": {
+       "a0": 1,
+       "a2": 1,
+       "a3": 1,
+       "a4": 1,
+       "a5": 1,
+       "z": 1
+      },
+      "ord_Delta": 12,
+      "ord_f": 4,
+      "ord_g": 6
+     }
+    }
+   },
+   "fixed_points": {
+    "R(0,0,1)": "4",
+    "R(1,0,0)": "1",
+    "R0_degree": 4,
+    "R_n_vanishes_on_n0": true,
+    "d_beta3_is_minus_identity": true,
+    "disc_R0": "761",
+    "fixed_fibres_smooth": true,
+    "free_on_S": true,
+    "inv_sections_vanish_at_fixed_points": true,
+    "n_fixed_points_B3": 8,
+    "resultants": {
+     "Delta_eps+1": "77639287778937959726386000",
+     "Delta_eps-1": "74460843421680531990617750329816623008191177772482556769647440",
+     "z_eps+1": "7",
+     "z_eps-1": "17059"
+    },
+    "simple_roots": true
+   },
+   "higgs_nodes": {
+    "eps+1": {
+     "ord_h": 2,
+     "ordinary_node": true,
+     "tangent_quadratic_discriminant": "10228/9"
+    },
+    "eps-1": {
+     "ord_h": 2,
+     "ordinary_node": true,
+     "tangent_quadratic_discriminant": "-3356/9"
+    }
+   },
+   "z": "-m1*u0**2 + 4*m1*u0*v0 - m1*v0**2 + 2*m2*u0**2 - m2*u0*v0 + 2*m2*v0**2 - 6*n*u0**2 + 6*n*v0**2"
+  }
+ }
+}
+>> /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -B euler.py
+{
+ "G05_cover_chi_generic_formula": 432,
+ "G05_cover_chi_smooth_weierstrass": 4608,
+ "G05_cover_chi_su5_tate_only": 468,
+ "orbifold_chi_quotient": {
+  "N_D3_if_G2_zero": "11",
+  "formula": "chi/2 + 8*6 (32 C4/Z2 points, each -1/16 M2 charge)",
+  "value": "264"
+ },
+ "smooth_weierstrass": {
+  "c1(Y)": "-1*L + 1*c1",
+  "chi": "360*c1^3 + 12*c1*c2",
+  "matches_12c1c2_plus_360c1^3": true
+ },
+ "su5_tate": {
+  "c1(Y)": "-1*L + 1*c1",
+  "chi": "-120*S^3 + 525*S^2*c1 + -750*S*c1^2 + 360*c1^3 + 12*c1*c2"
+ },
+ "su5_u1_restricted": {
+  "c1(Y)": "-1*L + 1*c1",
+  "chi": "-30*S^3 + 162*S^2*c1 + -264*S*c1^2 + 144*c1^3 + 12*c1*c2",
+  "difference_from_5.19": "0",
+  "matches_1206.6132_eq_5.19": true
+ }
+}
+>> /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -B resolution_charts.py
+{'n_final_charts': 10, 'multiplicities_exact': True, 'sequence': [[['x', 'y', 'e0'], 2], [['y', 'e1'], 1], [['x', 'e2'], 1], [['y', 'e3'], 1], [['x', 'y'], 1]]}
+>> /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -B nonminimal_fibre.py
+{'eps+1': {'linear_part_rank': 3, 'shifted_constant_term_zero': True, 'linear_coefficients': {'a5': '-5*e0 - 6*p + 23*q', 'a4': '-4*e0 - 10*p + 15*q', 'a3': '3*e0 + 2*p - 7*q', 'a2': '-4*e0 - 6*p + 20*q', 'a0': '10*e0 + 20*p - 51*q'}, 'rescaling_d': 1, 'n_final_charts': 10, 'multiplicities_exact': True}, 'eps-1': {'linear_part_rank': 3, 'shifted_constant_term_zero': True, 'linear_coefficients': {'a5': 'e0 - 14*p + 15*q', 'a4': '-8*e0 + 22*p - 9*q', 'a3': '5*e0 + 2*p - 3*q', 'a2': '-6*p + 24*q', 'a0': '2*e0 - 4*p - 27*q'}, 'rescaling_d': 3, 'n_final_charts': 10, 'multiplicities_exact': True}}
+>> uv run --isolated --no-project --with passagemath-singular==10.8.15 python -I -B src/smooth_singular.py
+u1_restricted_local_model 32003 non-smooth resolution charts: []
+u1_restricted_local_model 32009 non-smooth resolution charts: []
+u1_restricted_local_model 0 non-smooth resolution charts: []
+nonminimal_eps+1 32003 fibre dims: [-1, 1, 2] non-smooth along fibre: []
+nonminimal_eps+1 32009 fibre dims: [-1, 1, 2] non-smooth along fibre: []
+nonminimal_eps+1 0 fibre dims: [-1, 1, 2] non-smooth along fibre: []
+nonminimal_eps-1 32003 fibre dims: [-1, 1, 2] non-smooth along fibre: []
+nonminimal_eps-1 32009 fibre dims: [-1, 1, 2] non-smooth along fibre: []
+nonminimal_eps-1 0 fibre dims: [-1, 1, 2] non-smooth along fibre: []
+generic 32003 non-smooth charts: []
+   Higgs_singular_u0_n {'unit': False, 'support_contained': True, 'dim': 0, 'n_points': 4}
+   skew_base_locus_u0_n {'unit': False, 'n_points': 4}
+   Higgs_singular_v0_n {'unit': False, 'support_contained': True, 'dim': 0, 'n_points': 4}
+   skew_base_locus_v0_n {'unit': False, 'n_points': 4}
+generic 32009 non-smooth charts: []
+   Higgs_singular_u0_n {'unit': False, 'support_contained': True, 'dim': 0, 'n_points': 4}
+   skew_base_locus_u0_n {'unit': False, 'n_points': 4}
+   Higgs_singular_v0_n {'unit': False, 'support_contained': True, 'dim': 0, 'n_points': 4}
+   skew_base_locus_v0_n {'unit': False, 'n_points': 4}
+paper_special 32003 non-smooth charts: []
+   Higgs_singular_u0_n {'unit': False, 'support_contained': True, 'dim': 0, 'n_points': 4}
+   skew_base_locus_u0_n {'unit': False, 'n_points': 4}
+   Higgs_singular_v0_n {'unit': False, 'support_contained': True, 'dim': 0, 'n_points': 4}
+   skew_base_locus_v0_n {'unit': False, 'n_points': 4}
+paper_special 32009 non-smooth charts: []
+   Higgs_singular_u0_n {'unit': False, 'support_contained': True, 'dim': 0, 'n_points': 4}
+   skew_base_locus_u0_n {'unit': False, 'n_points': 4}
+   Higgs_singular_v0_n {'unit': False, 'support_contained': True, 'dim': 0, 'n_points': 4}
+   skew_base_locus_v0_n {'unit': False, 'n_points': 4}
+>> /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -B flux.py
+{
+ "diagram": {
+  "fixed_nodes": [
+   4
+  ],
+  "folded_rank": 2,
+  "involutions_with_0_to_k_for_each_k": {
+   "0": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     0,
+     4,
+     3,
+     2,
+     1
+    ]
+   ],
+   "1": [
+    [
+     1,
+     0,
+     4,
+     3,
+     2
+    ]
+   ],
+   "2": [
+    [
+     2,
+     1,
+     0,
+     4,
+     3
+    ]
+   ],
+   "3": [
+    [
+     3,
+     2,
+     1,
+     0,
+     4
+    ]
+   ],
+   "4": [
+    [
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   ]
+  },
+  "involutions_with_0_to_k_tau": [
+   [
+    3,
+    2,
+    1,
+    0,
+    4
+   ]
+  ],
+  "k_tau": 3,
+  "n_automorphisms_C5": 10,
+  "orbits": [
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    4
+   ]
+  ],
+  "preserves_su5_iff_k_tau_is_0": true,
+  "unique_and_equals_computed_perm": true
+ },
+ "fixed_fibre": {
+  "fixed_points_per_fibre_t_tau_phi0": 0,
+  "fixed_points_per_fibre_t_tau_phi1": 4,
+  "papers_claim_fixed_points_per_fibre": 4,
+  "papers_count_requires_phi1_type_lift": true,
+  "phi0_induced_fibre_map_is_identity": true,
+  "phi1_induced_fibre_map_is_negation": true,
+  "source": "1908.01913 main.tex lines 3138-3139: four fixpoints over each of the eight fixpoints of beta3",
+  "z_nonzero_at_fixed_points": true
+ },
+ "integrality_tadpole": {
+  "N_D3_if_G4_zero_and_formula_valid": "11",
+  "N_D3_integral_if_valid": true,
+  "chi_cover_formula_value": 432,
+  "flat_resolution_exists": false,
+  "formula_status": "the push-forward value 432 is chi of the proper transform of SEQ_SU5_U1 when that proper transform is smooth; at the four (4,6,12) points the leading-order model is smooth but non-flat, so 432 holds for a non-flat resolution (MODEL), not for the smooth flat (4+1)-split model the papers assume",
+  "n_C4_Z2_points": 32,
+  "shifted_integrality_route": "D07 cover pull-back necessity; moot, since no three-family invariant G4 exists (lemma 4)",
+  "stueckelberg_kernel": "vacuous: the quotient gauge algebra is sp(2) (rank 2) and contains no su(3)+su(2)+u(1)_Y; there is no hypercharge generator whose massless condition could be imposed",
+  "x19b_point_fibre_screen": {
+   "candidate_loci": "the (4,6,12) points: 4 on the cover, 2 on the quotient, on S and on every matter curve (all of z, a_j vanish)",
+   "commit": "06b2b4d",
+   "leading_model_resolution_smooth_all_charts": true,
+   "max_fibre_dim_over_point_leading_model": {
+    "nonminimal_eps+1@0": 2,
+    "nonminimal_eps+1@32003": 2,
+    "nonminimal_eps+1@32009": 2,
+    "nonminimal_eps-1@0": 2,
+    "nonminimal_eps-1@32003": 2,
+    "nonminimal_eps-1@32009": 2
+   },
+   "status": "applicable: the SEQ_SU5_U1 resolution of the leading-order model is smooth but non-flat, with two-dimensional fibre components over the point (label MODEL).  Not run as a pairing test: there is no three-family descending G4 (lemma 4); the G4 = 0 test, c2/2 paired with those surfaces, is left OPEN and is moot for G05",
+   "two_dimensional_fibre_components_present": true
+  }
+ },
+ "paper_flux": {
+  "C_uv_exchanges_u0_eq_0_and_v0_eq_0": true,
+  "flux": "m (F+ - F-), F+ in S n {u0 = 0}, F- in S n {v0 = 0}",
+  "source": "1908.01110 CR_B3_paper.revised.tex lines 1575-1597; 1908.01913 main.tex lines 3095-3115 (G^2 = 0 claim)",
+  "verdict": "a flux with chi(10) = 3 is not beta4-invariant (lemma 4), so it does not descend; the papers' claimed G^2 = 0 and N_D3 = 11 refer to a class that does not exist on the quotient"
+ },
+ "tau_node": {
+  "conclusion": "tau meets an exceptional (non-affine) node of the resolved I5 fibre; a section meets a fibre once, at a smooth point, so not at the two nodes where C0 meets C1, C4",
+  "fibre_singular_at_tau": true,
+  "fibre_smooth_at_zeta": true,
+  "fibre_vanishes_at_tau": true,
+  "tau_on_S": [
+   1,
+   0,
+   0
+  ],
+  "zeta_on_S": [
+   0,
+   0,
+   1
+  ]
+ },
+ "weights": {
+  "delta_in_weyl_group": false,
+  "delta_maps_10_onto_10bar": true,
+  "delta_maps_5_onto_5bar": true,
+  "delta_maps_roots_onto_roots": true,
+  "delta_matrix_dynkin_basis": [
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+
+>> /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -B spectrum.py
+{
+ "enriques_cohomology": {
+  "K3_cover_h0i": [
+   1,
+   0,
+   1
+  ],
+  "h0_K": 0,
+  "h0_K_eps": 1,
+  "h_O": [
+   1,
+   0,
+   0
+  ],
+  "h_eps": [
+   0,
+   0,
+   1
+  ]
+ },
+ "enriques_consistent_with_K3_cover": true,
+ "geometry_forces_outer": true,
+ "inner_twist": {
+  "ad_minus": 12,
+  "ad_plus": 12,
+  "bulk": {
+   "chirals": 12,
+   "vectors": 12
+  },
+  "fixed_algebra_dim": 12,
+  "fixed_algebra_rank": 4,
+  "interpretation": "SU(3)xSU(2)xU(1) vectors plus one (3,2)_{-5/6} + (3bar,2)_{5/6} vector-like pair, as in 1206.6132",
+  "odd_generator_hypercharges": {
+   "-5/6": 6,
+   "5/6": 6
+  },
+  "theta_involution": true
+ },
+ "outer_twist": {
+  "J_symmetric": true,
+  "ad_minus": 14,
+  "ad_plus": 10,
+  "bulk": {
+   "chirals": 14,
+   "vectors": 10
+  },
+  "cartan_action_reverses_and_negates": true,
+  "fixed_algebra_dim": 10,
+  "fixed_algebra_rank": 2,
+  "interpretation": "so(5) = sp(2) vector multiplet plus 14 chiral multiplets in the 14 of so(5) (traceless symmetric)",
+  "theta_involution": true
+ },
+ "parity_and_higgs": {
+  "N_H": "not applicable",
+  "dimension_5": "not applicable",
+  "doublet_triplet_splitting": "not applicable: so(5) contains no su(3)+su(2)",
+  "lqd_lle_udd": "not applicable: no SM gauge group on the quotient",
+  "mu_term": "not applicable",
+  "r_parity_z4r": "CITED only (1908.01913 lines 164-178: U(1)_X charges 10: +1, 5bar: -3, Higgs: +-2; Z4^R in the semi-stable limit); not derived on the quotient because the quotient carries no SU(5) or SM multiplets",
+  "u1_x_on_quotient": "projected out: beta4 sends the Mordell-Weil generator tau - zeta to zeta - tau; at most a Z2 remnant of the bisection survives (Morrison-Taylor 1404.1527, CITED)"
+ },
+ "reason_exotics_persist": "h^0(S, K eps) = h^0(S, O) = 1 is topological on an Enriques surface and does not depend on the fibration's sections; the section exchange only turns the inner twist into the outer one, which also breaks SU(5) to sp(2)",
+ "two_section_translation_removes_exotics": false
+}
+>> /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -B tau_window.py
+{
+ "conventions": "tau = Vol(S) = (1/2) S.J^2 in string units; alpha^-1 = tau (erratum 19); tau_Sv = tau_S / 2",
+ "coupling_meaning": "on the quotient the 7-brane algebra is sp(2) (t2_flux.json), so tau_Sv sets the sp(2) coupling up to an embedding-index factor; there is no SU(5) or SM coupling to compare with the window",
+ "erratum10_scope": "tau_K >= 84 c^2 is proved on the P39 triangulation only; it is not used here and nothing here says C1 fails in general",
+ "stretch_c": 1,
+ "tau_Sv_min_bound_type": "upper bound on the unit-stretch minimum over the invariant cone (only the ray a h + t k was searched)",
+ "tau_Sv_on_anticanonical_ray_at_min_stretch": "8",
+ "thresholds": "not computed.  For an inner hypercharge Wilson line the KK threshold is a twisted analytic-torsion term on Sv; 1908.01913 lines 108-112 cite orbifold-GUT threshold work (Krippendorf:2013dqa, Raby:2009sf, Ross:2004mi, Hebecker:2004ce, Trapletti:2006xv). Moot for the outer twist",
+ "window": [
+  24,
+  26
+ ],
+ "window_points": {
+  "24": {
+   "a": "10",
+   "min_quotient_curve_area": "1",
+   "t": "2",
+   "tau_Sv": "24",
+   "unit_stretch_ok": true
+  },
+  "25": {
+   "a": "21/2",
+   "min_quotient_curve_area": "1",
+   "t": "2",
+   "tau_Sv": "25",
+   "unit_stretch_ok": true
+  },
+  "26": {
+   "a": "11",
+   "min_quotient_curve_area": "1",
+   "t": "2",
+   "tau_Sv": "26",
+   "unit_stretch_ok": true
+  }
+ },
+ "window_reachable_inside_invariant_kahler_cone": true
+}
+>> /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -B figures.py
+['figures/g05_folding_and_window.png', 'figures/g05_folding_and_window.pdf']
+>> /Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean lean/G05Fold.lean
+'unique_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'reflection_one_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'delta_ten_to_tenbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'zero_chirality' depends on axioms: [propext, Quot.sound]
+'no_invariant_section' depends on axioms: [propext, Quot.sound]
+'tau_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'tau_window_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+>> /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -B handoff.py
+{
+  "B3_c1_cubed": 12,
+  "B3_c1c2": 24,
+  "N_D3_conditional_G4_zero": "11",
+  "beta4_permutation": [
+    3,
+    2,
+    1,
+    0,
+    4
+  ],
+  "beta4_upsilon_equals_2tau": true,
+  "bulk_inner_vectors_chirals": [
+    12,
+    12
+  ],
+  "bulk_outer_vectors_chirals": [
+    10,
+    14
+  ],
+  "certificate": "section exchange zeta <-> tau with k_tau != 0 forces the reflection j -> 3 - j of the affine A4 diagram: non-split I5 on the Enriques surface, gauge algebra sp(2) = so(5), rank 2 < 4, no chirality",
+  "charts_smooth_two_primes_both_members": true,
+  "chi_cover_pushforward": 432,
+  "chi_formula_matches_1206_6132_eq_5_19": true,
+  "chi_quotient_orbifold": "264",
+  "chi_smooth_weierstrass_check": true,
+  "delta_in_weyl_group": false,
+  "delta_maps_10_onto_10bar": true,
+  "delta_maps_5_onto_5bar": true,
+  "fixed_nodes": [
+    4
+  ],
+  "folded_rank": 2,
+  "free_on_S_both_members": true,
+  "h11_cover_flat_count": 15,
+  "h11_quotient_flat_count": 9,
+  "higgs_curve_arithmetic_genus_cover": 25,
+  "higgs_curve_geometric_genus_cover": 21,
+  "higgs_curve_geometric_genus_quotient": 11,
+  "higgs_curve_nodes_cover": 4,
+  "invariant_flux_forces_zero_chirality": true,
+  "k_tau": 3,
+  "matter_curve_genera_10_5bar": [
+    7,
+    7
+  ],
+  "n_C4_Z2_points": 32,
+  "n_fixed_points_B3": 8,
+  "nonminimal_leading_model_fibre_dim": 2,
+  "nonminimal_leading_model_resolution_smooth": true,
+  "nonminimal_orders_f_g_Delta": [
+    4,
+    6,
+    12
+  ],
+  "nonminimal_points_cover": 4,
+  "nonminimal_points_quotient": 2,
+  "orbits": [
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      4
+    ]
+  ],
+  "papers_fixed_point_count_requires_branch_swap": true,
+  "papers_literal_map_is_involution": false,
+  "phi0_is_calabi_yau_lift": false,
+  "phi1_is_calabi_yau_lift": true,
+  "pushed_or_pr": false,
+  "quotient_gauge_algebra": "sp(2) = so(5) (non-split I5)",
+  "recommendation": "KILL",
+  "remote_spend_usd": 0,
+  "resolution_charts_smooth_32003_32009_QQ": true,
+  "su5_preserved_only_if_k_tau_is_0": true,
+  "tau_Sv_unit_stretch_ray_value": "8",
+  "tau_meets_singular_point_of_I5": true,
+  "tau_window_points_a_at_t2": [
+    "10",
+    "21/2",
+    "11"
+  ],
+  "tau_window_reachable": true,
+  "three_family_descending_fluxes": 0,
+  "track": "wave20-track20a-g05-enriques-quotient-flux",
+  "two_section_translation_removes_exotics": false,
+  "unique_involution_with_0_to_k_tau": true,
+  "upsilon_invariant": false,
+  "verdict_G05": "OBSTRUCTED",
+  "x19b_screen_commit": "06b2b4d"
+}
