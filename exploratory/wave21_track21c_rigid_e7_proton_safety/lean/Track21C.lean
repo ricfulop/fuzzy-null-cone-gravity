@@ -13,6 +13,9 @@ Pure Lean 4 core (no Mathlib), no native_decide. What this file certifies:
     inside L (witness): the exact remnant forbids R-parity violation and allows mu (tier A PASS);
   * tadpoles (32, 45, remainder 4), the 56 chiral indices, and an explicit primitive Kahler point
     for each coset.
+  * Task 4: the dP6 embedding reproduces the Gram matrix and K pairings, C_rem = x3 - x4 is
+    orthogonal to every restricted ambient class (massless hypercharge), and 2 QLd, 2 LHu are in L
+    for B45 and C45 (R-parity-odd operators in the order-2 class of Z4).
 What it does NOT certify: the toric intersection numbers (input M is checked in Python by two
 independent routes), the scan's completeness, the integral-Lefschetz assumption G003, the
 quantization coset F002, G4 + c2/2 integrality, or any tier B number.
@@ -325,5 +328,36 @@ def cosetOK (n2 f6 : List Int) : Bool :=
 
 theorem quantization : cosetOK p0n2 p0f6 = true ∧ cosetOK b45n2 b45f6 = true ∧ cosetOK b45n2 c45f6 = true := by
   decide
+
+/-! ### Task 4: massless hypercharge on dP6, and the order-2 R-parity class of B45 and C45. -/
+
+/-- dP6 Picard lattice, basis (h, x1..x6), form diag(1,-1,...,-1). -/
+def ip : List Int → List Int → Int
+  | x :: xs, y :: ys => x * y - dot xs ys
+  | _, _ => 0
+
+/-- Images of F_sigma, F_E1, F_E2, F_F and sigma_A|Sigma = -(4 F_sigma + 3 F_E1). -/
+def img : List (List Int) :=
+  [[2,-1,-1,-1,-1,-1,-1], [0,1,0,0,0,0,0], [0,0,1,0,0,0,0], [1,-1,-1,0,0,0,0], [-8,1,4,4,4,4,4]]
+def kdp6 : List Int := [-3,1,1,1,1,1,1]
+def crem : List Int := [0,0,0,1,-1,0,0]
+
+/-- The embedding reproduces the Gram matrix and the canonical pairings (0,-1,-1,-1). -/
+theorem dp6_gram :
+    (List.range 4).map (fun i => (List.range 4).map (fun j => ip (img.getD i []) (img.getD j []))) = gram := by
+  decide
+theorem dp6_canonical : (List.range 4).map (fun i => ip (img.getD i []) kdp6) = [0, -1, -1, -1] := by decide
+
+/-- C_rem = x3 - x4 is orthogonal to every restricted ambient class (and to K), with C_rem^2 = -2:
+the hypercharge flux on C_rem has no Stuckelberg coupling to the ambient axions. -/
+theorem hypercharge_massless :
+    img.map (fun v => ip v crem) = [0, 0, 0, 0, 0] ∧ ip crem crem = -2 ∧ ip crem kdp6 = 0 := by decide
+
+/-- 2 QLd and 2 LHu lie in L for B45 and C45: with the non-membership theorems, the R-parity-odd
+operators sit in the order-2 class of Z4 (matter-parity pattern on the checked operators). -/
+theorem b45_rpv_order_two : comb Bg0 Bg1 Bg2 Bg3 Bg4 (-2) (-6) (-14) (-17) 0 = ⟨-2, 4, -4⟩ ∧
+    comb Bg0 Bg1 Bg2 Bg3 Bg4 0 2 4 5 0 = ⟨0, 2, -2⟩ := by decide
+theorem c45_rpv_order_two : comb Cg0 Cg1 Cg2 Cg3 Cg4 (-8) (-28) (-60) (-75) 0 = ⟨-2, 0, 4⟩ ∧
+    comb Cg0 Cg1 Cg2 Cg3 Cg4 0 2 4 5 0 = ⟨0, 0, 2⟩ := by decide
 
 end Track21C

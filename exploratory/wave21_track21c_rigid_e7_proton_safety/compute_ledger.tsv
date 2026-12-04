@@ -1,3 +1,6 @@
 step	commit_or_stage	cpu_seconds	wall_seconds	note
 0_design_gate	freeze	0	0	reading and writing only; no heavy compute
 1_tier_a	geometry, flux validation, lattice, scans (boxes 8,10,12,14, n7 probe), tier_a.py, Lean	160	170	all single-process; Lean 3 s
+2_tier_b	exploratory least-action probes, four tierb.py runs (two crashed at output, one superseded by the spurion fix) and one reproduce.py run	1330	1370	single process; load back-off honoured (load < 24 at each start)
+3_xcheck_task4_figures_lean	xcheck.py, task4.py, figures.py, Lean compile	20	25	Lean 4 s
+4_tests	pytest suite incl. Lean mutations (two full runs)	50	45	measured with time
