@@ -1,0 +1,490 @@
+{
+  "probe": "P2 Gate 6 data fidelity vs Gate 0",
+  "imports_from_audited_code": 0,
+  "cache_root": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/observational_datasets_cache",
+  "cache_present": true,
+  "loader_manifest_diff": {
+    "dataset_loaders.py": {
+      "gate6_sha256": "4ede505d00e259e1c1dc48a2d49700430d796a4cf72aa319fdd5034a813051b6",
+      "gate0_sha256": "4ede505d00e259e1c1dc48a2d49700430d796a4cf72aa319fdd5034a813051b6",
+      "byte_identical": true,
+      "bytes": 7093
+    },
+    "datasets_manifest.json": {
+      "gate6_sha256": "7a7e32710119e9c462268d6f397c5e9c2a752af4869859a6a815369598b0af9c",
+      "gate0_sha256": "7a7e32710119e9c462268d6f397c5e9c2a752af4869859a6a815369598b0af9c",
+      "byte_identical": true,
+      "bytes": 12076
+    }
+  },
+  "manifest_file_count": 27,
+  "manifest_files_matching_sha_and_size": 27,
+  "manifest_mismatches": [],
+  "manifest_rows": [
+    {
+      "key": "gwosc_catalogs",
+      "rel_path": "ligo_gwosc/catalogs_v2.json",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 10534
+    },
+    {
+      "key": "gwosc_GW150914_meta",
+      "rel_path": "ligo_gwosc/GW150914_meta.json",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 13903
+    },
+    {
+      "key": "gwosc_GW150914_H1_hdf5",
+      "rel_path": "ligo_gwosc/GW150914_H1_32s_4khz.hdf5",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 1040781
+    },
+    {
+      "key": "gwosc_GW150914_L1_hdf5",
+      "rel_path": "ligo_gwosc/GW150914_L1_32s_4khz.hdf5",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 1007262
+    },
+    {
+      "key": "gwosc_GW190521_meta",
+      "rel_path": "ligo_gwosc/GW190521_meta.json",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 18463
+    },
+    {
+      "key": "gwosc_GW190521_H1_hdf5",
+      "rel_path": "ligo_gwosc/GW190521_H1_32s_4khz.hdf5",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 1035101
+    },
+    {
+      "key": "gwosc_GW190521_L1_hdf5",
+      "rel_path": "ligo_gwosc/GW190521_L1_32s_4khz.hdf5",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 1039492
+    },
+    {
+      "key": "gwosc_GW190517_055101_meta",
+      "rel_path": "ligo_gwosc/GW190517_055101_meta.json",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 18739
+    },
+    {
+      "key": "gwosc_GW190517_055101_H1_hdf5",
+      "rel_path": "ligo_gwosc/GW190517_055101_H1_32s_4khz.hdf5",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 1043165
+    },
+    {
+      "key": "gwosc_GW190517_055101_L1_hdf5",
+      "rel_path": "ligo_gwosc/GW190517_055101_L1_32s_4khz.hdf5",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 1039510
+    },
+    {
+      "key": "desi_dr2_mean",
+      "rel_path": "bao/desi_dr2_bao_mean.txt",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 472
+    },
+    {
+      "key": "desi_dr2_cov",
+      "rel_path": "bao/desi_dr2_bao_cov.txt",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 2547
+    },
+    {
+      "key": "desi_dr1_mean",
+      "rel_path": "bao/desi_dr1_bao_mean.txt",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 376
+    },
+    {
+      "key": "desi_dr1_cov",
+      "rel_path": "bao/desi_dr1_bao_cov.txt",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 2170
+    },
+    {
+      "key": "sdss_dr12_fs_mean",
+      "rel_path": "bao/sdss_dr12_fs_mean.dat",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 217
+    },
+    {
+      "key": "sdss_dr12_fs_cov",
+      "rel_path": "bao/sdss_dr12_fs_cov.txt",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 737
+    },
+    {
+      "key": "desy5_hd",
+      "rel_path": "sn/DES-SN5YR_HD.csv",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 91860
+    },
+    {
+      "key": "desy5_cov",
+      "rel_path": "sn/DES-SN5YR_covsys_000.txt",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 53523861
+    },
+    {
+      "key": "pantheon_dat",
+      "rel_path": "sn/Pantheon+SH0ES.dat",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 579283
+    },
+    {
+      "key": "pantheon_cov",
+      "rel_path": "sn/Pantheon+SH0ES_STAT+SYS.cov",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 33284960
+    },
+    {
+      "key": "planck_tt",
+      "rel_path": "esa_planck/COM_PowerSpect_CMB-TT-binned_R3.01.txt",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 7143
+    },
+    {
+      "key": "planck_te",
+      "rel_path": "esa_planck/COM_PowerSpect_CMB-TE-binned_R3.02.txt",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 5698
+    },
+    {
+      "key": "planck_ee",
+      "rel_path": "esa_planck/COM_PowerSpect_CMB-EE-binned_R3.02.txt",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 5698
+    },
+    {
+      "key": "irsa_euclid_planck_tap",
+      "rel_path": "esa_planck/irsa_euclid_planck_tables.json",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 13622
+    },
+    {
+      "key": "heasarc_ixpe_master",
+      "rel_path": "nasa_heasarc/ixpe_master.vot",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 32099
+    },
+    {
+      "key": "heasarc_fermi_gbm_bright",
+      "rel_path": "nasa_heasarc/fermi_gbm_top500.vot",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 45169
+    },
+    {
+      "key": "heasarc_nicer_master_deep",
+      "rel_path": "nasa_heasarc/nicer_deep_top500.vot",
+      "exists": true,
+      "sha_match": true,
+      "size_match": true,
+      "bytes": 40643
+    }
+  ],
+  "gwosc_supplement": {
+    "files": 6,
+    "sha_matches": 6,
+    "urls_listed": 4,
+    "rows": [
+      {
+        "event": "GW190519_153544",
+        "item": "meta",
+        "sha_match": true,
+        "url_listed_in_pinned_event_json": null
+      },
+      {
+        "event": "GW190519_153544",
+        "item": "H1",
+        "sha_match": true,
+        "url_listed_in_pinned_event_json": true
+      },
+      {
+        "event": "GW190519_153544",
+        "item": "L1",
+        "sha_match": true,
+        "url_listed_in_pinned_event_json": true
+      },
+      {
+        "event": "GW200208_222617",
+        "item": "meta",
+        "sha_match": true,
+        "url_listed_in_pinned_event_json": null
+      },
+      {
+        "event": "GW200208_222617",
+        "item": "H1",
+        "sha_match": true,
+        "url_listed_in_pinned_event_json": true
+      },
+      {
+        "event": "GW200208_222617",
+        "item": "L1",
+        "sha_match": true,
+        "url_listed_in_pinned_event_json": true
+      }
+    ]
+  },
+  "tamper_detection": {
+    "stdout": "{\"desi_dr2_mean\": \"AssertionError\", \"sdss_dr12_fs_cov\": \"FileNotFoundError\", \"desi_dr1_mean\": \"accepted\"}",
+    "returncode": 0,
+    "result": {
+      "desi_dr2_mean": "AssertionError",
+      "sdss_dr12_fs_cov": "FileNotFoundError",
+      "desi_dr1_mean": "accepted"
+    }
+  },
+  "des_sn5yr": {
+    "n": 1829,
+    "cov_sys_max_asym": 0.0,
+    "cov_sys_negative_eigenvalues": 832,
+    "cov_sys_min_eig": -0.00065141469441016,
+    "cov_sys_max_eig": 5.016319782623587,
+    "cov_sys_most_negative_over_min_diag_err2": -0.29997545285884797,
+    "cov_tot_min_eig": 0.002229919283343621,
+    "cov_tot_condition": 90654133.90694787,
+    "cov_tot_negative_eigenvalues": 0
+  },
+  "pantheon_plus": {
+    "rows": 1701,
+    "rows_z_gt_0p01": 1590,
+    "raw_max_asym": 3.0000000000038676e-08,
+    "subset_min_eig": 0.0008071747751720975,
+    "subset_condition": 2977.222702873633
+  },
+  "desi_dr2_mean": [
+    [
+      0.295,
+      7.94167639,
+      "DV_over_rs"
+    ],
+    [
+      0.51,
+      13.58758434,
+      "DM_over_rs"
+    ],
+    [
+      0.51,
+      21.86294686,
+      "DH_over_rs"
+    ],
+    [
+      0.706,
+      17.35069094,
+      "DM_over_rs"
+    ],
+    [
+      0.706,
+      19.45534918,
+      "DH_over_rs"
+    ],
+    [
+      0.934,
+      21.57563956,
+      "DM_over_rs"
+    ],
+    [
+      0.934,
+      17.64149464,
+      "DH_over_rs"
+    ],
+    [
+      1.321,
+      27.60085612,
+      "DM_over_rs"
+    ],
+    [
+      1.321,
+      14.17602155,
+      "DH_over_rs"
+    ],
+    [
+      1.484,
+      30.51190063,
+      "DM_over_rs"
+    ],
+    [
+      1.484,
+      12.81699964,
+      "DH_over_rs"
+    ],
+    [
+      2.33,
+      8.631545674846294,
+      "DH_over_rs"
+    ],
+    [
+      2.33,
+      38.988973961958784,
+      "DM_over_rs"
+    ]
+  ],
+  "desi_dr1_mean": [
+    [
+      0.295,
+      7.92512927,
+      "DV_over_rs"
+    ],
+    [
+      0.51,
+      13.6200308,
+      "DM_over_rs"
+    ],
+    [
+      0.51,
+      20.98334647,
+      "DH_over_rs"
+    ],
+    [
+      0.706,
+      16.84645313,
+      "DM_over_rs"
+    ],
+    [
+      0.706,
+      20.07872919,
+      "DH_over_rs"
+    ],
+    [
+      0.93,
+      21.70841761,
+      "DM_over_rs"
+    ],
+    [
+      0.93,
+      17.87612922,
+      "DH_over_rs"
+    ],
+    [
+      1.317,
+      27.78720817,
+      "DM_over_rs"
+    ],
+    [
+      1.317,
+      13.82372285,
+      "DH_over_rs"
+    ],
+    [
+      1.491,
+      26.07217182,
+      "DV_over_rs"
+    ],
+    [
+      2.33,
+      39.70838281,
+      "DM_over_rs"
+    ],
+    [
+      2.33,
+      8.52256583,
+      "DH_over_rs"
+    ]
+  ],
+  "sdss_dr12_mean": [
+    [
+      0.38,
+      1528.65,
+      "DM_over_rs"
+    ],
+    [
+      0.38,
+      81.2369,
+      "bao_Hz_rs"
+    ],
+    [
+      0.38,
+      0.502242,
+      "f_sigma8"
+    ],
+    [
+      0.51,
+      2007.41,
+      "DM_over_rs"
+    ],
+    [
+      0.51,
+      88.3372,
+      "bao_Hz_rs"
+    ],
+    [
+      0.51,
+      0.459128,
+      "f_sigma8"
+    ],
+    [
+      0.61,
+      2274.01,
+      "DM_over_rs"
+    ],
+    [
+      0.61,
+      95.5946,
+      "bao_Hz_rs"
+    ],
+    [
+      0.61,
+      0.419163,
+      "f_sigma8"
+    ]
+  ],
+  "desi_dr2_cov_min_eig": 0.00578998687,
+  "desi_dr1_cov_min_eig": 0.02235989993006812,
+  "sdss_cov_min_eig": 0.00040787643734927084
+}
