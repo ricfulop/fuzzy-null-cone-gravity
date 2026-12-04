@@ -1,0 +1,10 @@
+item	source	commit or sha256	path	how used
+21B design gate	git	1679075bf13883a527907ecbb4b5e9efc3f14763	exploratory/wave21_track21b_rank_two_gauge_charge_parity/decisions.tsv	read; D01-D13 timing and wording (Probe 1)
+21B results	git	254adb9c40d5b262368a6105639ab538f79dc149	exploratory/wave21_track21b_rank_two_gauge_charge_parity/	clean clone; pytest and reproduce.py run as subprocesses; report, handoff.json, evidence.json, product_sweep.json read as data
+21B brief	file	1cb0c040fa4edaef90d30475f7d93d4dba3ed73b4f8f83464eaad09d454a5c3d	scratch-db17dab4/wave21-briefs-2026-12-03/dispatched/task_21b.md	frozen kill criterion 5 quoted (Probe 1)
+Audit brief	file	bed8a7dc8665bb844b7dc84010c7f500a59cb67cd84fa16a93e9cdd37845c58b	scratch-db17dab4/wave21-briefs-2026-12-03/dispatched/audit_x21b.md	binding task
+Lin-Weigand source	arXiv	3912039c115779669fbddc0dea16716630c0bb5cd153ca5eecc6d300828329a2	https://arxiv.org/e-print/1406.6071v3	hand transcription into lw_data.py
+Sage 410 T2 toric data	git	33e9d78 (17B); file sha256 510a39647f41de4a51873f209c2183ad712bedd278dff5f1e05d8d96db3a3f0c	exploratory/wave17_track17b_p39_stopgo_tau_scan/tau_star_scan.json (mirror wave17-track17b-p39-stopgo-tau-scan-2026-12-03)	fan rays, cones and divisor basis typed into toric.py KS410_T2; checked smooth, Kbar^3 = 30, c1.c2 = 24, weak Fano; hit-base status per errata 19 and 22 (X17B bf106c0, X18A 3dd2915)
+Base program	git	35f67a9beda43ede9f3e26620517ffbb4a975e1b	main	branch point of this audit
+21B product_sweep.json inputs	git	254adb9c40d5b262368a6105639ab538f79dc149	exploratory/wave21_track21b_rank_two_gauge_charge_parity/product_sweep.json	27 row inputs (base, W2, W3, alpha, beta) read as data by sweep_check.py; all lattice quantities recomputed with this folder's code
+1408.4808 LaTeX source	file	20535861f736b8fc42bea8d7ae2b3fe7cccbac58304577cc91539d1f1e805754	scratch-db17dab4/wave19-track19a-downloads/arxiv_1408.4808/src.tar.gz (19A download, extracted in x/)	gauge groups of fibres F7, F9, F12, F13, F14 read from paper.tex for Probe 2

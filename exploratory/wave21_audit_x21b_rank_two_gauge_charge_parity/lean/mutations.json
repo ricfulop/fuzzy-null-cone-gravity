@@ -1,0 +1,59 @@
+{
+ "baseline": {
+  "exit": 0,
+  "output": ""
+ },
+ "mutations": [
+  {
+   "mutation": "survivor operator charges: IA d^c charge 4 -> -2",
+   "exit": 1,
+   "error_reported": true,
+   "caught": true,
+   "first_error": "<stdin>:87:88: error: Tactic `decide` proved that the proposition"
+  },
+  {
+   "mutation": "survivor operator charges: III x B (0,-1/2) u^c charge -4 -> -10",
+   "exit": 1,
+   "error_reported": true,
+   "caught": true,
+   "first_error": "<stdin>:87:88: error: Tactic `decide` proved that the proposition"
+  },
+  {
+   "mutation": "C04 argument: T3* charge 4 -> 10",
+   "exit": 1,
+   "error_reported": true,
+   "caught": true,
+   "first_error": "<stdin>:134:56: error: Tactic `decide` proved that the proposition"
+  },
+  {
+   "mutation": "C04 argument: u^c (T4*) charge 4 -> 2",
+   "exit": 1,
+   "error_reported": true,
+   "caught": true,
+   "first_error": "<stdin>:134:56: error: Tactic `decide` proved that the proposition"
+  },
+  {
+   "mutation": "9Z divisibility: S_Q . H*S0 = 9 -> 3",
+   "exit": 1,
+   "error_reported": true,
+   "caught": true,
+   "first_error": "<stdin>:153:74: error: Tactic `decide` proved that the proposition"
+  },
+  {
+   "mutation": "S_Q/9 integrality: S_Q . S_Q = -18 -> -81",
+   "exit": 1,
+   "error_reported": true,
+   "caught": true,
+   "first_error": "<stdin>:156:55: error: Tactic `decide` proved that the proposition"
+  }
+ ],
+ "all_caught": true,
+ "axiom_lines": [
+  "'X21B.ok_large' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'X21B.Survivors.passing_IA' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'X21B.Survivors.dim4_charged' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'X21B.C04.c04_no_escape' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "'X21B.P3row.gcd_is_nine' does not depend on any axioms",
+  "'X21B.P3row.quotient_not_integral' does not depend on any axioms"
+ ]
+}
