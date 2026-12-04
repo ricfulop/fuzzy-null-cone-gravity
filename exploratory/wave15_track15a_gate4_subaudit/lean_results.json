@@ -1,0 +1,176 @@
+{
+  "lean": "lean",
+  "toolchain": "leanprover/lean4 v4.36.0 (offline)",
+  "gate4_sha256": "20f208bcd0a9933df25e4a8139374f64bf407013f254663021bbeb800825f758",
+  "gate4_lines": 140,
+  "gate4_theorems": [
+    "determinant_character",
+    "no_vectorlike_tens",
+    "doublet_triplet_splitting",
+    "coinvariant_integral_basis",
+    "chern_twist_factor",
+    "integral_chern_anomaly",
+    "charge_conservation",
+    "eft_control_yukawas_rank_three",
+    "hidden_d8_counts"
+  ],
+  "gate4_imports": [
+    "Init"
+  ],
+  "gate4_has_sorry": false,
+  "gate4_has_native_decide": false,
+  "original": {
+    "returncode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "axioms": {
+      "Wave14Gate4.determinant_character": [],
+      "Wave14Gate4.no_vectorlike_tens": [],
+      "Wave14Gate4.doublet_triplet_splitting": [],
+      "Wave14Gate4.coinvariant_integral_basis": [
+        "propext"
+      ],
+      "Wave14Gate4.chern_twist_factor": [],
+      "Wave14Gate4.integral_chern_anomaly": [
+        "propext",
+        "Quot.sound"
+      ],
+      "Wave14Gate4.charge_conservation": [],
+      "Wave14Gate4.eft_control_yukawas_rank_three": [
+        "propext"
+      ],
+      "Wave14Gate4.hidden_d8_counts": []
+    },
+    "all_axioms_clean": true,
+    "axiom_reports": 9
+  },
+  "instantiation": {
+    "returncode": 0,
+    "note": "integral_chern_anomaly is satisfiable (x = 0) and its Int hypotheses 12*x = 0 already force x = 0: the theorem is arithmetic around an assumed H^4 = Z identification, which probe_cohomology.py supports (H_2 = Z, torsion-free)."
+  },
+  "mutations": [
+    {
+      "id": "M1_kernel",
+      "target": "doublet_triplet_splitting",
+      "tests": "imported paper kernel changed",
+      "returncode": 1,
+      "killed": true,
+      "first_error_line": 31,
+      "target_theorem_line": 30,
+      "first_error": "Gate4.lean:31:80: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M2_minus_rule",
+      "target": "doublet_triplet_splitting",
+      "tests": "dual-consistent -2 ntilde twist (= 10(n1+n2) mod 12) instead of +2",
+      "returncode": 1,
+      "killed": true,
+      "first_error_line": 31,
+      "target_theorem_line": 30,
+      "first_error": "Gate4.lean:31:80: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M3_basis_inverse",
+      "target": "coinvariant_integral_basis",
+      "tests": "one entry of the integral basis inverse",
+      "returncode": 1,
+      "killed": true,
+      "first_error_line": 66,
+      "target_theorem_line": 64,
+      "first_error": "Gate4.lean:66:58: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M4_chern_roots",
+      "target": "chern_twist_factor",
+      "tests": "Chern-root shifts of the split bundle",
+      "returncode": 1,
+      "killed": true,
+      "first_error_line": 74,
+      "target_theorem_line": 74,
+      "first_error": "Gate4.lean:74:62: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M5_drop_hflat",
+      "target": "integral_chern_anomaly",
+      "tests": "remove the 12-torsion hypothesis on the flat character square",
+      "returncode": 1,
+      "killed": true,
+      "first_error_line": 82,
+      "target_theorem_line": 78,
+      "first_error": "Gate4.lean:82:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M6_twist",
+      "target": "determinant_character",
+      "tests": "twist character",
+      "returncode": 1,
+      "killed": true,
+      "first_error_line": 24,
+      "target_theorem_line": 24,
+      "first_error": "Gate4.lean:24:63: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M7_euler_chars",
+      "target": "no_vectorlike_tens",
+      "tests": "one Euler character of the 10 sector",
+      "returncode": 1,
+      "killed": true,
+      "first_error_line": 28,
+      "target_theorem_line": 26,
+      "first_error": "Gate4.lean:28:40: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M8_hypercharge",
+      "target": "charge_conservation",
+      "tests": "one operator hypercharge",
+      "returncode": 1,
+      "killed": true,
+      "first_error_line": 97,
+      "target_theorem_line": 92,
+      "first_error": "Gate4.lean:97:31: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M9_yukawa_rank",
+      "target": "eft_control_yukawas_rank_three",
+      "tests": "rank of the up-type control texture",
+      "returncode": 1,
+      "killed": true,
+      "first_error_line": 124,
+      "target_theorem_line": 120,
+      "first_error": "Gate4.lean:124:81: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M10_d8_count",
+      "target": "hidden_d8_counts",
+      "tests": "128 projected E8' states",
+      "returncode": 1,
+      "killed": true,
+      "first_error_line": 128,
+      "target_theorem_line": 126,
+      "first_error": "Gate4.lean:128:54: error: Tactic `decide` proved that the proposition"
+    }
+  ],
+  "mutations_killed": 10,
+  "mutations_total": 10,
+  "own_file": {
+    "returncode": 0,
+    "warnings": 0,
+    "axioms": {
+      "Wave15Gate4Audit.su5_twist": [],
+      "Wave15Gate4Audit.twists": [],
+      "Wave15Gate4Audit.plus_rule_counts": [],
+      "Wave15Gate4Audit.minus_rule_counts": [],
+      "Wave15Gate4Audit.rules_disagree": [],
+      "Wave15Gate4Audit.split_ks": []
+    },
+    "no_axioms": true,
+    "sorry": false
+  },
+  "content_review": {
+    "doublet_triplet_splitting": "decides arithmetic on a hard-coded kernel [10, 11] and a hard-coded +2(n1+n2) shift; mutation M2 (the dual-consistent -2 rule) makes it false, so the theorem certifies the input choice, not the Higgs count",
+    "integral_chern_anomaly": "hypotheses 12*x = 0 over Int encode the conclusion x = 0; the geometric content (H^4 torsion-free, flat class 12-torsion) is assumed, not proved",
+    "hidden_d8_counts": "pure arithmetic 4*(8+4*28)=480 and +128 -> 992; the E8' -> D8 projection itself is checked in probe_cohomology.py, not in Lean",
+    "eft_control_yukawas_rank_three": "rank of chosen control textures, not of vacuum-computed Yukawas",
+    "coinvariant_integral_basis": "exact integer matrix identities for the stated basis; matches the Smith form recomputed in probe_cohomology.py"
+  }
+}
