@@ -1,10 +1,11 @@
 """Execute the pre-registered published and deletion controls."""
 import json
+from random import Random
 
 import sympy as sy
 
 from model import HERE, QEX, dot, invariant_certificate, load_model
-from polynomial import controls_catalog, matcher, patch
+from polynomial import controls_catalog, matcher, patch, rank_mod
 
 HUP = [f'hb{i}' for i in range(1,7)]
 HDOWN = [f'h{i}' for i in range(1,7)]
@@ -27,10 +28,21 @@ def controls(fields, trace, spec, gate):
     for block, rows, cols in [('higgs',HUP,HDOWN), ('triplets',ATRIP,TRIP)]:
         entries = controls_catalog(fields, point, rows, cols, 6)
         first = [[entries[a,b][0][0] if entries[a,b] else None for b in cols] for a in rows]
+        all_degrees = {}
+        rng = Random(gate['sample_seed'])
+        for cut in (6,8):
+            pattern = [[d is not None and d <= cut for d in row] for row in first]
+            matching = matcher(pattern)
+            matrix = [[rng.randint(1, 999999) if hit else 0 for hit in row] for row in pattern]
+            block_rank = len(matching)
+            samples = [rank_mod(matrix,p) for p in gate['primes']]
+            assert samples == [block_rank]*2 and sy.Matrix(matrix).rank() == block_rank
+            all_degrees[cut] = {'rank':block_rank, 'matching':matching, 'sample_matrix':matrix, 'prime_ranks':samples}
         results[block] = {
             'rows': rows, 'cols': cols, 'first_total_degrees': first,
-            'total_degree_6_rank': len(matcher([[d is not None and d <= 6 for d in row] for row in first])),
-            'legacy_dressing_6_rank': len(matcher([[d is not None for d in row] for row in first])),
+            'total_degree_6_rank': all_degrees[6]['rank'],
+            'legacy_dressing_6_rank': all_degrees[8]['rank'],
+            'rank_certificates_by_total_degree': all_degrees,
         }
     baseline = next(w for w in gate['witnesses'] if w['id']=='z4r-8')
     assert dot(QEX, fields['n1']['weights'][0]) != 0

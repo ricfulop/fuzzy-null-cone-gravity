@@ -27,32 +27,6 @@ def allows(names, fields):
     return shift in options
 
 
-def catalog(fields, cut=6, accept=lambda names: True):
-    """Meet in the middle on integer charges; split the sorted word uniquely."""
-    names = tuple(sorted(fields))
-    keys = {n: (fields[n]['gauge'], fields[n]['twist'], fields[n]['r']) for n in names}
-    index = [{IDENTITY: [()]}]
-    for degree in range(1, (cut+1)//2 + 1):
-        group = defaultdict(list)
-        for word in combinations_with_replacement(names, degree):
-            g = IDENTITY
-            for name in word:
-                g = add(g, keys[name])
-            group[g].append(word)
-        index.append(group)
-    for degree in range(1, cut + 1):
-        left, right = index[degree//2], index[(degree+1)//2]
-        for (q, twist, r), words in left.items():
-            target = (tuple(-x for x in q), twist, tuple((2-x) % 4 for x in r))
-            for a in words:
-                for b in right.get(target, ()):
-                    if a and a[-1] > b[0]:
-                        continue
-                    term = a + b
-                    if accept(term) and allows(term, fields):
-                        yield term
-
-
 def parity(seq):
     return (-1) ** sum(a > b for i, a in enumerate(seq) for b in seq[i+1:])
 
@@ -135,25 +109,6 @@ def patch(spec):
             component = tuple(k-1 if j == factor else 0 for j in range(5))
             names[n, component] = 1
     return names
-
-
-def mass_words(catalogue, fields, all_vevs, row_labels, col_labels):
-    """Terms contributing to Hessian entries, with the visible contraction factored out."""
-    targets = {tuple(sorted((a,b))) for a in row_labels for b in col_labels}
-    contributions = defaultdict(list)
-    for term in catalogue:
-        off = tuple(n for n in term if n not in all_vevs)
-        if off not in targets:
-            continue
-        background = tuple(n for n in term if n in all_vevs)
-        for poly in tensor_polynomials(background, fields):
-            contributions[off].append((len(term), poly, term))
-    return contributions
-
-
-def evaluate(poly, point, p=None):
-    result = sum(c*prod(point.get(k, 0) for k in mon) for mon,c in poly)
-    return result if p is None else result % p
 
 
 def matcher(pattern):
