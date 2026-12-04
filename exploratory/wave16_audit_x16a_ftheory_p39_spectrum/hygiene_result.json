@@ -1,0 +1,171 @@
+{
+  "track_first_parent_chain": [
+    "ddc1b73085242adaef76e4e8292da461108a4515",
+    "79eb2ea62f6e185deb1eb1cedaad545c56eabc62",
+    "6bf5e882588dc598abbdc3d175e04da76bd70194",
+    "35f67a9beda43ede9f3e26620517ffbb4a975e1b"
+  ],
+  "quarantine_ancestor": false,
+  "pytest": {
+    "returncode": 0,
+    "summary": "20 passed in 10.20s",
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 0
+  },
+  "lean": {
+    "lean": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+    "file": "lean/Track16A.lean",
+    "exit_code": 0,
+    "n_theorems": 28,
+    "warnings": [],
+    "errors": [],
+    "sorry_in_source": false,
+    "native_decide_in_source": false,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "axioms_ok": true,
+    "mutations": [
+      {
+        "label": "tadpole 22 -> 23",
+        "rejected": true
+      },
+      {
+        "label": "genus 82 -> 83",
+        "rejected": true
+      },
+      {
+        "label": "e^c chirality 3 -> 4",
+        "rejected": true
+      },
+      {
+        "label": "drop lambda = -3 branch",
+        "rejected": true
+      },
+      {
+        "label": "Higgs degree 84 -> 85",
+        "rejected": true
+      },
+      {
+        "label": "discriminant +1",
+        "rejected": true
+      },
+      {
+        "label": "Euler 558 -> 564",
+        "rejected": true
+      }
+    ],
+    "live_mutations": 7,
+    "pass": true,
+    "audit_all_axioms": {
+      "theorems_checked": 28,
+      "imports": [
+        "Init (implicit)"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+  },
+  "json_mutations": [
+    {
+      "label": "base volume invariant",
+      "path": [
+        "p39_geometry_handoff.json",
+        "base",
+        "Kbar3"
+      ],
+      "original": 18,
+      "mutated": 19,
+      "caught": true,
+      "returncode": 1,
+      "summary": "1 failed in 0.11s",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "warnings": 0
+    },
+    {
+      "label": "shifted order",
+      "path": [
+        "p39_geometry_handoff.json",
+        "flux",
+        "integrality",
+        "min_n_shifted"
+      ],
+      "original": 3,
+      "mutated": 1,
+      "caught": true,
+      "returncode": 1,
+      "summary": "1 failed in 0.12s",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "warnings": 0
+    },
+    {
+      "label": "Higgs node count",
+      "path": [
+        "p39_spectrum_handoff.json",
+        "matter_curves",
+        "(1,2)_-1/2",
+        "singularities",
+        "nodes"
+      ],
+      "original": 18,
+      "mutated": 17,
+      "caught": true,
+      "returncode": 1,
+      "summary": "1 failed in 0.10s",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "warnings": 0
+    },
+    {
+      "label": "claimed rational h1",
+      "path": [
+        "p39_spectrum_handoff.json",
+        "matter_curves",
+        "(3,2)_1/6",
+        "toric_line_bundles",
+        "2D6",
+        "h1_QQ"
+      ],
+      "original": 1,
+      "mutated": 0,
+      "caught": false,
+      "returncode": 0,
+      "summary": "20 passed in 8.19s",
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 0
+    },
+    {
+      "label": "fourfold Hodge h21",
+      "path": [
+        "p39_geometry_handoff.json",
+        "fourfold",
+        "hodge",
+        "h21"
+      ],
+      "original": 4,
+      "mutated": 5,
+      "caught": false,
+      "returncode": 0,
+      "summary": "20 passed in 7.91s",
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 0
+    }
+  ]
+}
