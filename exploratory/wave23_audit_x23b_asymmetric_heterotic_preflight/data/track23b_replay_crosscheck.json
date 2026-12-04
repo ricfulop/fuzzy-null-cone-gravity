@@ -1,0 +1,137 @@
+{
+ "helicity_one_states_per_sector_all_rows": {
+  "T14-1": {
+   "NS": 51
+  },
+  "T14-2": {
+   "1+b1+b2+b3+alpha+beta+gamma+delta": 32,
+   "NS": 51
+  },
+  "T14-3": {
+   "1+b1+b2+b3+alpha+beta+gamma+delta": 32,
+   "NS": 51
+  },
+  "T14-4": {
+   "1+b1+b2+b3+alpha+beta+gamma+delta": 32,
+   "NS": 51
+  },
+  "T14-5": {
+   "1+b1+b2+b3+alpha+beta+gamma+delta": 32,
+   "NS": 51
+  }
+ },
+ "note": "23B's handoff field gauge_vectors_per_helicity sums the NS sector only (representations.py line 123) and its gauge_algebra string is fixed (line 122); its own state list contains the 32 extra helicity-one states of 1+b1+b2+b3+alpha+beta+gamma+delta in rows 2-5.",
+ "provenance": {
+  "driver_entry_points": "fermions.Model(inputs.BASIS, phases, inputs.NAMES); representations.analyse; checks.fixed_family_traces; partition.coefficients(m, 20) and partition.coefficient_integral; Model.spectrum for the per-sector helicity-one count",
+  "driver_location": "session scratchpad, not committed",
+  "phases_source": "X23B inputs_x23b.TABLE14 (own transcription), converted to 23B's +/- strings",
+  "what": "Outputs of Track 23B's own code (commit a1c112b0ba2416b094043be42872e62e97914bc6) run by an X23B scratch driver on Table 14 rows other than the first. Recorded as data only; no 23B code is in this folder and nothing here executes it."
+ },
+ "row2_section_11_3": {
+  "Lambda_over_M4": -0.03824351284929329,
+  "cpu_s": 0.21792299999999998,
+  "extra_products": 6,
+  "families": [
+   6,
+   6
+  ],
+  "fixed_family_traces": {
+   "b1": [
+    2,
+    2
+   ],
+   "b2": [
+    2,
+    2
+   ],
+   "b3": [
+    2,
+    2
+   ]
+  },
+  "gauge_vectors_per_helicity": 51,
+  "low_coefficients": [
+   [
+    -8,
+    8,
+    128
+   ],
+   [
+    -4,
+    12,
+    7168
+   ],
+   [
+    0,
+    -16,
+    2
+   ],
+   [
+    0,
+    0,
+    296
+   ],
+   [
+    0,
+    16,
+    152448
+   ],
+   [
+    4,
+    4,
+    2048
+   ],
+   [
+    8,
+    -8,
+    -64
+   ],
+   [
+    8,
+    8,
+    -36864
+   ],
+   [
+    12,
+    12,
+    -407552
+   ],
+   [
+    16,
+    -16,
+    56
+   ],
+   [
+    16,
+    0,
+    3168
+   ],
+   [
+    16,
+    16,
+    1667584
+   ]
+  ],
+  "massless_bosons": 904,
+  "massless_fermions": 608,
+  "moduli": 0,
+  "phases": [
+   "-++++++++",
+   "+++----++",
+   "+-+--+-+-",
+   "++-+--+-+",
+   "++--+--++",
+   "+-+-+----",
+   "+--------",
+   "++--+---+",
+   "+++----++"
+  ],
+  "raw_integral_cut20": 119.20850638709923,
+  "row": "T14-2",
+  "tachyon_survivors": 0,
+  "validation_errors": [
+   0,
+   0
+  ]
+ }
+}
