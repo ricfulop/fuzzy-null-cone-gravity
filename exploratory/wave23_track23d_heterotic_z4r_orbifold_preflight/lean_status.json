@@ -1,0 +1,44 @@
+{
+  "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "theorems": 5,
+  "warnings": 0,
+  "sorry": 0,
+  "axioms_output": [
+    "'localLevelMatching' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'mixedCongruences' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'anomalyCoefficients' depends on axioms: [propext]",
+    "'operatorCharges' depends on axioms: [propext]",
+    "'survivingCartan' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "mutations": [
+    {
+      "mutation": "nonmodular_shift",
+      "failed": true,
+      "errors": [
+        "Tactic `decide` proved that the proposition",
+        "Tactic `decide` proved that the proposition"
+      ]
+    },
+    {
+      "mutation": "anomaly_coefficient",
+      "failed": true,
+      "errors": [
+        "Tactic `decide` proved that the proposition"
+      ]
+    },
+    {
+      "mutation": "operator_charge",
+      "failed": true,
+      "errors": [
+        "Tactic `decide` proved that the proposition"
+      ]
+    },
+    {
+      "mutation": "cartan_direction",
+      "failed": true,
+      "errors": [
+        "Tactic `decide` proved that the proposition"
+      ]
+    }
+  ]
+}

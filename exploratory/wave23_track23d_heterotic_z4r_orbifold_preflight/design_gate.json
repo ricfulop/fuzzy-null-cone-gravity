@@ -1,0 +1,375 @@
+{
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "brief_sha256": "ec6dbef72f255d3ce0dbf102ab9efa16e99ce69cb52de42f3da0907015b04752",
+  "source": "arXiv:1012.4574v1, PDF pp. 20–23 (printed pagination), E.1–E.6; pp. 6, 17–19, 3.2, D.3, D.8–D.9; pp. 10–11, 3.9, 3.11–3.12",
+  "input": {
+    "gauge_lattice": "E8 x E8 in orthonormal coordinates; each E8 block integral or all half-integral with even integer sum",
+    "torus": "Six orthogonal e_i paired as (e1,e2),(e3,e4),(e5,e6); three complex planes; generic radii, no accidental Narain enhancement",
+    "denominator": 4,
+    "twists": [
+      [
+        0,
+        2,
+        -2
+      ],
+      [
+        -2,
+        0,
+        2
+      ]
+    ],
+    "shifts": [
+      [
+        -2,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "wilson_lines": {
+      "W1": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "W3": [
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        -2,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "W5": [
+        -7,
+        7,
+        -1,
+        -3,
+        1,
+        1,
+        1,
+        -3,
+        -3,
+        5,
+        -5,
+        -5,
+        1,
+        1,
+        -3,
+        5
+      ],
+      "W6": [
+        6,
+        2,
+        -6,
+        -2,
+        -2,
+        -6,
+        2,
+        2,
+        -6,
+        -2,
+        -2,
+        6,
+        -6,
+        -2,
+        -6,
+        6
+      ]
+    },
+    "wilson_identifications": {
+      "W2": "W6",
+      "W4": "W6"
+    },
+    "tau": "(e2+e4+e6)/2",
+    "free_wilson": "3 W6 / 2",
+    "torsion": "None specified in Appendix E; freeze zero explicit generalized discrete torsion in the literal representatives. Nonzero brother phases under lattice redefinitions are not interchangeable with zero torsion.",
+    "anomalous_space_group": "e3 translation",
+    "qx": [
+      4,
+      0,
+      10,
+      -10,
+      -10,
+      -10,
+      -10,
+      -10,
+      -10,
+      0,
+      5,
+      5,
+      -5,
+      15,
+      -10,
+      0
+    ],
+    "vev_components": {
+      "phi1": [
+        1
+      ],
+      "phi2": [
+        1
+      ],
+      "phi3": [
+        1
+      ],
+      "phi4": [
+        1
+      ],
+      "phi5": [
+        1
+      ],
+      "phi6": [
+        1
+      ],
+      "phi7": [
+        1
+      ],
+      "phi8": [
+        1
+      ],
+      "phi9": [
+        1
+      ],
+      "phi10": [
+        1
+      ],
+      "phi11": [
+        1
+      ],
+      "phi12": [
+        1
+      ],
+      "phi13": [
+        1
+      ],
+      "phi14": [
+        1
+      ],
+      "x1": [
+        3
+      ],
+      "x2": [
+        2
+      ],
+      "x3": [
+        1
+      ],
+      "x4": [
+        2
+      ],
+      "x5": [
+        2
+      ],
+      "xb1": [
+        3
+      ],
+      "xb3": [
+        2
+      ],
+      "xb4": [
+        2
+      ],
+      "xb5": [
+        2
+      ],
+      "y3": [
+        2
+      ],
+      "y4": [
+        1
+      ],
+      "y5": [
+        1,
+        2
+      ],
+      "y6": [
+        1,
+        2
+      ]
+    },
+    "fi_monomial": {
+      "phi11": 4,
+      "phi4": 1,
+      "phi7": 2,
+      "phi8": 1,
+      "phi9": 2
+    },
+    "vev_magnitudes": "Support only; no numerical solution or coefficient values specified."
+  },
+  "controls": {
+    "benchmark": {
+      "source": "Kaplunovsky–Louis, arXiv:hep-th/9502077v2, Appendix A, table of massless states in Z3 standard embedding",
+      "description": "Factorized A2^3 Z3 standard embedding, zero Wilson lines; E6 × SU(3) × E8; chiral spectrum 3(27,3,1), 27(27,1,1), 81(1,3bar,1), plus gravity, dilaton and 9 untwisted metric/B moduli",
+      "twist_numerators": [
+        -1,
+        -1,
+        2
+      ],
+      "shift_numerators": [
+        -1,
+        -1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "denominator": 3
+    },
+    "modular_fail": "Replace the benchmark shift by the integral-unit numerator (1,1,0,0,...); 3V is a gauge lattice vector but level matching fails.",
+    "conditional_falsifier": "No experimental falsifier or significance test is proposed here and no slot is consumed. The program-wide total of frozen conditional tests is not enumerated in the brief."
+  },
+  "gates": [
+    [
+      "benchmark",
+      "Independent gauge roots and matter exactly reproduce named Z3 benchmark and modular mutation is rejected",
+      "Known benchmark differs after implementation audit or bad shift passes",
+      "Projection inputs incomplete"
+    ],
+    [
+      "modular",
+      "Orders, local level matching and mixed congruences hold, including freely acting Wilson line",
+      "Any applicable congruence fails after transcription check",
+      "Unspecified phase or metric prevents a required check"
+    ],
+    [
+      "spectrum",
+      "Mass-shell and centralizer enumeration agree sectorwise with independently checked benchmark and reconcile marked Table E.2, including weights, Higgs/exotics and hypercharge traces",
+      "Confirmed physical spectrum disagreement after conventional signs, phase and transcription reconciled",
+      "Unidentified projector, unmatched labels or accidental winding metrics"
+    ],
+    [
+      "R",
+      "Derive H-momentum and localization charges; a hidden Cartan lift or invariant ring keeps the entire published support neutral",
+      "Necessary composite has nonzero qR",
+      "Lift or phases unresolved"
+    ],
+    [
+      "anomalies",
+      "Exact mixed coefficients give same GS class for level-one SU(3), SU(2), and A_grav ≡24rho mod eta=2 including remaining states",
+      "A fully specified spectrum gives inconsistent GS residues",
+      "Incomplete charged spectrum, field-dependent GS transformation or unresolved heavy spectrum"
+    ],
+    [
+      "D",
+      "Exact positive norm-squared witness with all moment maps zero after FI, plus rank of broken gauge directions",
+      "Provable incompatibility with the prescribed support",
+      "Only a counting argument or coefficient sign unresolved"
+    ],
+    [
+      "F",
+      "Explicit simultaneous F_i=0 point on the positive support for stated coefficient functions and truncation, where supplied",
+      "Certified inconsistent equations for the stated coefficients and order",
+      "Only gradients or dimensions given, or coefficients/point absent; source-level end-to-end PASS is unreachable with these inputs"
+    ],
+    [
+      "C2",
+      "Verified vacuum and computed full-rank exotic masses leave three families and one Higgs pair in the visible sector with one continuous visible U(1)",
+      "Certified extra light SM-charged matter or visible vector remains",
+      "Formal ranks only, unresolved physical vacuum or masses"
+    ],
+    [
+      "C4A",
+      "Verified symmetry, universal GS class, exact dimension-four forbiddance with massless standard hypercharge and tree-level unification on the vacuum",
+      "Required charged VEVs break parity, dimension-four is allowed, or excluded extra U(1) is necessary",
+      "Selection-rule pass conditional on flat vacuum or exact symmetry"
+    ],
+    [
+      "C4B",
+      "Computed operator amplitudes, triplet masses, dressing, two-loop matching and both required lifetime margins in stabilized geometry",
+      "Derived lifetime violates either bound or matching fails",
+      "No stabilized point/rates; end-to-end PASS unreachable on these pre-flight inputs"
+    ],
+    [
+      "C3",
+      "List allowed leading trilinears; rank three requires a nonzero determinant witness, full C3 also requires hierarchies and CKM",
+      "All leading minors vanish for the specified data (rank claim only)",
+      "No physical coefficients or mixing; full C3 PASS unreachable on these inputs"
+    ],
+    [
+      "C1",
+      "All moduli stabilized with positive Hessian (out of scope and unreachable)",
+      "Explicit surviving flat or runaway direction in tested perturbative approximation",
+      "Full stabilization and Hessian unresolved"
+    ]
+  ],
+  "stop": [
+    "Confirmed modular failure or physical spectrum mismatch after transcription audit: scoped kill recommendation for marked input.",
+    "Confirmed discrete anomaly nonuniversality: scope closure to this model.",
+    "Decoupling requires parity-breaking VEVs, excluded extra massless U(1), or an allowed dimension-four operator: tier A fails in this vacuum.",
+    "Uncomputed quantities stay OPEN."
+  ],
+  "budget": {
+    "positive_construction_core_hours": 6,
+    "replay_and_obstruction_core_hours_max": 2,
+    "hard_cap_core_hours": 8,
+    "threads_max": 2,
+    "compute_processes_max": 1,
+    "job_core_minutes_max": 30,
+    "one_minute_load_max": 16,
+    "remote_spend_usd": 0
+  }
+}
