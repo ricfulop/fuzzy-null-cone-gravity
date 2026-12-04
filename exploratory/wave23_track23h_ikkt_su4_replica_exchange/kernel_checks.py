@@ -134,10 +134,14 @@ def run_checks():
 
 
 def main():
+    import common as CM
+    c0 = CM.cpu()
     res = run_checks()
+    res['cpu_seconds'] = CM.cpu() - c0
     os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
     with open(os.path.join(HERE, 'results', 'kernel_checks.json'), 'w') as f:
         json.dump(res, f, indent=1, allow_nan=False)
+    CM.ledger('1b:kernel_checks', res['cpu_seconds'], 'kernel_checks')
     print(json.dumps(res['max'], indent=1))
 
 

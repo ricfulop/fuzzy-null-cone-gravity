@@ -147,10 +147,23 @@ def warmup(lad):
             return
 
 
-def measure(lad, cpu_s):
+# CPU kept free inside a stage cap for the label jobs and the analysis that follow the measurement (T25)
+POST_RESERVE = {'1a': 0.0, '1b': 900.0}
+
+
+def measure_allotment(stage, cpu_s, n_left):
+    """Frozen allotment cpu_s, reduced if needed to an equal share of what the stage cap leaves after
+    POST_RESERVE, split over the n_left ladders of the stage still to be measured (this one included)."""
+    room = stage_cap_seconds(stage) - spent(stage) - POST_RESERVE.get(stage, 0.0)
+    return max(0.0, min(cpu_s, room / max(1, n_left)))
+
+
+def measure(lad, cpu_s, n_left=1):
     import pt
     d = design()
     L = d['ladders'][lad]
+    cpu_s = measure_allotment(L['stage'], cpu_s, n_left)
+    print(json.dumps({'measure': lad, 'allotment_cpu_seconds': round(cpu_s, 1)}), flush=True)
     rdir = os.path.join(RUNS, lad)
     fin = json.load(open(os.path.join(rdir, 'final_ladder.json')))
     sp = os.path.join(rdir, 'state_measure.json')
@@ -173,7 +186,12 @@ def prod(lad, cpu_s):
         st['shadow'] = False
         st['label'] = '2:' + lad
         pt.save_json(sp, st)
-    run_chunks(sp, rdir, 10 ** 9, cpu_s, '2')
+    return run_chunks(sp, rdir, 10 ** 9, cpu_s, '2')
+
+
+def prod_chunk(lad, cpu_s):
+    """Stage 2 production on one ladder for at most cpu_s CPU seconds (<= one chunk); returns the CPU used."""
+    return prod(lad, min(cpu_s, CHUNK_CPU))
 
 
 def labels(lad, phase):
@@ -192,7 +210,7 @@ def main(argv):
     if cmd == 'warmup':
         warmup(argv[2])
     elif cmd == 'measure':
-        measure(argv[2], float(argv[3]))
+        measure(argv[2], float(argv[3]), int(argv[4]) if len(argv) > 4 else 1)
     elif cmd == 'prod':
         prod(argv[2], float(argv[3]))
     elif cmd == 'labels':

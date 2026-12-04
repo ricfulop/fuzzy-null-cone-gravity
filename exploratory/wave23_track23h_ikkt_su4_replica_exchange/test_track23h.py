@@ -29,6 +29,7 @@ SHA_18D = {
     'ikkt_b.py': '4c704de99e88850acaedb6d1a9baa8883410ce8e7bf234ae33ed576f50d7ee9f',
     'analysis.py': '5a4fc0a84a3f54e8de3d342a335ea38f101e255c38d2ba71e79617e938128035',
     'npzclean.py': '78c09bb9f188e812c8d6dc17dd115e90e63770eb2e7ddb5e33a52ff2d3739020',
+    'oneloop.py': 'ba820afcdcd7a730c02b9fc95d7b67d89aaa78330af38d5df73d3b1460a60d85',
 }
 SHA_X17D_TABLE = 'c583078e808aaf8d47efb79e4b200eae974d7535056c8661059db8db9809c4e5'
 
@@ -285,3 +286,269 @@ def test_decisions_tsv_unique():
     ids = [r.split('\t')[0] for r in rows[1:]]
     assert len(ids) == len(set(ids))
     assert all(len(r.split('\t')) == 3 for r in rows)
+
+
+# ------------------------------------------------------------------------------------------- results and handoff
+
+def _j(p):
+    return json.loads(_read(p))
+
+
+def _mutate(v):
+    if isinstance(v, bool):
+        return not v
+    if isinstance(v, int):
+        return v + 1
+    if isinstance(v, float):
+        return v * (1.0 + 1e-6) + 1e-9
+    if isinstance(v, str):
+        return v + 'x'
+    if v is None:
+        return 0
+    raise TypeError(type(v))
+
+
+def test_handoff_matches_recomputation():
+    import build_handoff as BH
+    assert BH.validate_file() == []
+
+
+def test_handoff_every_field_mutation_detected():
+    import build_handoff as BH
+    h = _j('wave24_handoff.json')
+    ref = BH.expected()
+    assert BH.validate(h, ref) == []
+    paths = [p for p, _ in BH.leaves(h)]
+    assert len(paths) >= 100
+    for p in paths:
+        m = copy.deepcopy(h)
+        parent = BH.get(m, p[:-1])
+        parent[p[-1]] = _mutate(parent[p[-1]])
+        assert p in BH.validate(m, ref), p
+    for k in list(h):
+        m = copy.deepcopy(h)
+        del m[k]
+        assert BH.validate(m, ref), k
+    m = copy.deepcopy(h)
+    m['extra_field'] = 1
+    assert ('extra_field',) in BH.validate(m, ref)
+
+
+def test_results_and_handoff_agree():
+    R = _j('results.json')
+    h = _j('wave24_handoff.json')
+    assert R['stage1a']['verdict_1a'] == h['verdicts']['stage1a_M1_SU3']
+    assert R['stage1a']['controls']['verdicts'] == {'positive': h['verdicts']['positive_control'],
+                                                    'negative': h['verdicts']['negative_control']}
+    assert R['pilot']['verdict'] == h['verdicts']['pilot']
+    assert R['stage2'].get('verdict') == h['verdicts']['stage2']
+    assert R['route_recommendation'] == h['verdicts']['route_recommendation']
+    assert _j('pilot.json')['verdict'] == h['verdicts']['pilot']
+
+
+# Brief section 3 and the frozen criteria re-implemented here with literal thresholds (independent of verdicts.py).
+
+def _indep_1a(m):
+    mob = m['n_round_trips'] >= 4 and m['n_sector_rt'] >= 2 and m['n_sector_rt_walkers'] >= 2 \
+        and m['outside_n'] >= 200 and m['outside_gate_err'] <= 0.15
+    if not mob:
+        return 'M1(SU(3)) OPEN'
+    ok = abs(m['z_gate']) <= 2.0 and abs(m['z_X3']) <= 2.24 and abs(m['z_X10']) <= 2.24
+    return 'M1(SU(3)) RESOLVED' if ok else 'M1(SU(3)) REFUTED'
+
+
+def _indep_pilot(pl, kc, ctrl):
+    ok = ctrl == {'positive': 'REPRODUCED', 'negative': 'DETECTED'}
+    mx = kc['max']
+    ok = ok and max(mx['force_rel_err_A'], mx['force_rel_err_C']) <= 1e-6
+    ok = ok and max(mx['SB_abs_diff_A_C'], mx['logpf_abs_diff_householder_parlett'], mx['logpf_abs_diff_lu_parlett'],
+                    mx['phase_abs_diff_A_C']) <= 1e-9
+    ok = ok and max(mx['reversibility_A'], mx['reversibility_C']) <= 1e-9 and mx['reflection_conj_err'] <= 1e-9
+    for lad in ('P_A', 'P_C'):
+        m = pl['ladders'][lad]['mobility']
+        ok = ok and all(a > 0.15 for a in m['edge_acc']) and m['n_round_trips'] >= 4
+        ok = ok and m['basin_walkers'] >= 2 and m['basin_changes'] >= 4 and m['arrivals'] >= 2
+    ok = ok and pl['projection']['required_core_hours'] <= pl['projection']['available_core_hours']
+    return 'PILOT-PASS' if ok else 'PILOT-STOP'
+
+
+def _indep_controls(mc):
+    pos = all(abs(z) <= 2.0 for z in mc['pc_z'].values())
+    neg = mc['nc1_correct'] <= 1e-7 and mc['nc1_bad'] >= 1e-3 and mc['nc2_correct_maxz'] <= 4.0 and mc['nc2_bad_maxz'] > 4.0
+    return {'positive': 'REPRODUCED' if pos else 'NOT-REPRODUCED', 'negative': 'DETECTED' if neg else 'NOT-DETECTED'}
+
+
+def test_verdicts_independent_reimplementation():
+    h = _j('wave24_handoff.json')
+    s1 = _j('results/stage1a.json')
+    pl = _j('pilot.json')
+    kc = _j('results/kernel_checks.json')
+    assert _indep_1a(s1['metrics_1a']) == h['verdicts']['stage1a_M1_SU3']
+    ctrl = _indep_controls(s1['controls']['metrics'])
+    assert ctrl == {'positive': h['verdicts']['positive_control'], 'negative': h['verdicts']['negative_control']}
+    assert _indep_pilot(pl, kc, ctrl) == h['verdicts']['pilot']
+    assert min(pl['ladders']['P_A']['mobility']['edge_acc']) == pl['ladders']['P_A']['mobility']['min_edge_acc']
+
+
+def test_grade_flip_on_measured_data():
+    """Erratum 51: one item grade (or one metric across its threshold) flips the stored verdict."""
+    s1 = _j('results/stage1a.json')
+    g = V.grade_1a(s1['metrics_1a'])
+    v = V.verdict_1a(g)
+    assert v == s1['verdict_1a']
+    flipped = 0
+    for k in g:
+        g2 = dict(g)
+        g2[k] = 'FAIL' if g[k] == 'PASS' else 'PASS'
+        flipped += V.verdict_1a(g2) != v
+    assert flipped >= 1
+    m = dict(s1['metrics_1a'], n_round_trips=0)
+    assert V.verdict_1a(V.grade_1a(m)) == 'M1(SU(3)) OPEN'
+    pl = _j('pilot.json')
+    gp = dict(pl['grades'])
+    key = sorted(gp)[0]
+    gp[key] = 'FAIL' if gp[key] == 'PASS' else 'PASS'
+    all_pass = all(x == 'PASS' for x in gp.values())
+    assert V.verdict_pilot(gp) == ('PILOT-PASS' if all_pass else 'PILOT-STOP')
+    if pl['verdict'] == 'PILOT-PASS':
+        assert V.verdict_pilot(gp) == 'PILOT-STOP'
+
+
+def test_headline_z_scores_from_literals():
+    h = _j('wave24_handoff.json')
+    o = h['su3_omega8_outside_arrived']
+    assert abs(o['z_gate_vs_18'] - (o['gate']['value'] - 17.9999999852) / o['gate']['error']) < 1e-9
+    assert abs(o['z_X3_vs_erratum52'] - (o['X3']['value'] - 18.2139) / np.hypot(o['X3']['error'], 0.0289)) < 1e-9
+    assert abs(o['z_X10_vs_erratum52'] - (o['X10']['value'] - 0.2361) / np.hypot(o['X10']['error'], 0.0017)) < 1e-9
+    pc = h['su3_omega42_positive_control']
+    assert abs(pc['z']['gate'] - (pc['gate']['value'] - 2.3509) / np.hypot(pc['gate']['error'], 0.0828)) < 1e-9
+    assert abs(pc['z']['X3'] - (pc['X3']['value'] - 4.0542) / np.hypot(pc['X3']['error'], 0.0522)) < 1e-9
+    assert abs(pc['z']['X10'] - (pc['X10']['value'] - 1.7032) / np.hypot(pc['X10']['error'], 0.0310)) < 1e-9
+    assert abs(pc['z']['target'] - (pc['gate']['value'] - 2.36040006537) / pc['gate']['error']) < 1e-9
+    s = h['su4']
+    for name, t in (('4.2', 10.7867059753), ('8', 45.0)):
+        g = s['combined'][name]['gate']
+        assert abs(s['z_gate'][name] - (g['value'] - t) / g['error']) < 1e-9
+        for ob in ('X3', 'X10'):
+            c = s['combined'][name][ob]
+            assert abs(s['relative_errors'][f'{ob}@{name}'] - c['error'] / abs(c['value'])) < 1e-12
+
+
+def test_budget_from_raw_ledger():
+    by = {}
+    for line in _read('runs/ledger.jsonl').splitlines():
+        if line.strip():
+            d = json.loads(line)
+            st = d['label'].split(':')[0]
+            by[st] = by.get(st, 0.0) + float(d['cpu'])
+    h = _j('wave24_handoff.json')
+    assert set(by) == set(h['budget']['core_hours_by_stage'])
+    for st, sec in by.items():
+        assert abs(h['budget']['core_hours_by_stage'][st] - sec / 3600.0) < 1e-9
+    assert by['1a'] / 3600.0 <= 1.5
+    assert by['1b'] / 3600.0 <= 4.0
+    assert sum(by.values()) / 3600.0 <= 30.0
+    assert h['budget']['remote_dollars'] == 0 and h['gpu']['spend_dollars'] == 0
+
+
+def _indep_round_trips(wa):
+    """Top -> bottom -> top completions, counted per walker with a separate implementation."""
+    n, K = wa.shape
+    pos = np.argsort(wa, axis=1)  # pos[t, w] = slot of walker w
+    total = 0
+    for w in range(K):
+        s = pos[:, w]
+        state = None  # last end visited
+        armed = False
+        for x in s:
+            if x == K - 1:
+                if state == 'B' and armed:
+                    total += 1
+                armed = True
+                state = 'T'
+            elif x == 0 and state == 'T':
+                state = 'B'
+    return total
+
+
+def test_round_trips_independent_count():
+    import build_results as BR
+    assert BR.sha256(os.path.join(HERE, 'results', 'walkers.npz')) == _j('results.json')['walkers_npz_sha256']
+    with np.load(os.path.join(HERE, 'results', 'walkers.npz')) as z:
+        wa1 = z['S1a_A__measure__walker_at']
+        assert _indep_round_trips(wa1) == _j('results/stage1a.json')['mobility']['n_round_trips']
+        for lad in ('P_A', 'P_C'):
+            wa = z[f'{lad}__measure__walker_at']
+            assert _indep_round_trips(wa) == _j('pilot.json')['ladders'][lad]['mobility']['n_round_trips']
+            assert sorted(wa[0].tolist()) == list(range(wa.shape[1]))
+
+
+def test_chain_hashes_match_present_files():
+    R = _j('results.json')
+    n = 0
+    for rel, rec in R['chains']['files'].items():
+        p = os.path.join(HERE, rel)
+        if os.path.exists(p):
+            assert _sha(rel) == rec['sha256'], rel
+            n += 1
+    assert R['chains']['total_bytes'] == sum(v['bytes'] for v in R['chains']['files'].values())
+    assert n == len(R['chains']['files']) or R['chains']['total_bytes'] >= 50_000_000
+
+
+def test_lean_checks_live():
+    import lean_checks as LC
+    r = LC.run()
+    assert r['exit_code'] == 0 and r['errors'] == 0 and r['warnings'] == 0
+    assert r['sorry'] == 0 and r['native_decide'] == 0 and r['axioms_ok']
+    assert set(r['axioms']) <= {'propext', 'Classical.choice', 'Quot.sound'}
+    assert r['mutations_live'] == len(r['mutations']) >= 3
+    assert r['theorems'] == _j('wave24_handoff.json')['lean']['theorems']
+
+
+def test_exact_values_match_lean_statements():
+    from fractions import Fraction as F
+    import build_results as BR
+    assert F(3 * 8, 8) ** 2 * 4 * 15 / 12 == 45
+    assert (F(3) * F(21, 5) / 8) ** 2 * 4 * 15 / 12 == F(3969, 320)
+    assert sum(F(2 * j + 1) / (F(9, 64) * j * (j + 1) + F(1, 32)) for j in (1, 2, 3)) == F(7464, 385)
+    assert sum(F(2 * j + 1) / (F(9, 64) * j * (j + 1) + F(1, 32)) for j in (1, 2)) == F(536, 35)
+    assert BR.C_N[4] == F(7464, 385) and BR.C_N[3] == F(536, 35)
+    assert abs(BR.classical(4, 8.0) - 45.0) < 1e-12 and abs(BR.classical(4, 4.2) - 3969 / 320) < 1e-12
+    lean = _read('Track23H.lean')
+    for s in ('= 45', '= 3969 / 320', '= 7464 / 385', '= 536 / 35', '= 3136 / 625', '= 4356 / 625', '= 25 / 2'):
+        assert s in lean, s
+
+
+def test_oneloop_closed_forms():
+    ol = _j('results/oneloop.json')
+    assert ol['max_X10_rel_dev'] < 1e-8
+    assert ol['max_diff_rel_dev'] < 1e-8
+    assert abs(ol['4@8']['X10'] - 7464 / 385 / 64) < 1e-9
+
+
+def test_figures_arial_only_and_present():
+    import shutil
+    figs = sorted(f for f in os.listdir(os.path.join(HERE, 'figures')) if f.endswith('.pdf'))
+    assert len(figs) >= 4
+    tool = shutil.which('pdffonts') or '/opt/homebrew/bin/pdffonts'
+    for f in figs:
+        assert os.path.exists(os.path.join(HERE, 'figures', f[:-4] + '.png')), f
+        out = subprocess.run([tool, os.path.join(HERE, 'figures', f)], capture_output=True, text=True).stdout
+        names = {ln.split()[0].split('+')[-1] for ln in out.splitlines()[2:] if ln.strip()}
+        assert names and names <= {'ArialMT', 'Arial-BoldMT'}, (f, names)
+        assert b'CreationDate' not in _read(os.path.join('figures', f), 'rb')
+    src = _read('make_figures.py')
+    assert '$' not in src
+
+
+def test_ladder_json_frozen_before_stage2():
+    """ladder.json exists iff Stage 2 was allowed to run; its ladders equal the pilot's final ladders."""
+    pl = _j('pilot.json')
+    has = os.path.exists(os.path.join(HERE, 'ladder.json'))
+    if pl['verdict'] == 'PILOT-PASS':
+        L = _j('ladder.json')
+        for lad in ('P_A', 'P_C'):
+            assert L['ladders'][lad]['omegas'] == pl['ladders'][lad]['omegas']
+    else:
+        assert not has
+        assert not os.path.exists(os.path.join(HERE, 'results', 'stage2.json'))
