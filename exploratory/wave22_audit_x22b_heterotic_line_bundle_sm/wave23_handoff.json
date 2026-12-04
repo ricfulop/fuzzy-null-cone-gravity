@@ -1,0 +1,201 @@
+{
+  "archived_verification": {
+    "archived_handoff_scalar_leaves": 338,
+    "archived_lean": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "live_mutations": 5,
+      "sorry": 0,
+      "theorems": 109,
+      "warnings": 0
+    },
+    "archived_pytest": {
+      "failed": 0,
+      "passed": 21,
+      "skipped": 0,
+      "warnings": 0
+    },
+    "archived_reproduction": {
+      "exit_code": 0,
+      "manifest_entries": 20,
+      "mismatches": [],
+      "stages_passed": 15,
+      "wall_seconds": 112.73
+    },
+    "design_gate": "fb2cdb0348f5c82142ed27c3f734984e63bfa016",
+    "source_commit": "b72eadba490fcedb9f42412a3c9f8b71f0eceba1"
+  },
+  "audit": "X22B",
+  "c3_c4_proxy": {
+    "lambda_dim5_minus": 4.605170185988092,
+    "lambda_dim5_plus": 13.815510557964274,
+    "max_yd_under_frozen_proxy": 1e-10,
+    "prefactor_and_flavor_assumptions_required": true,
+    "shared_with_both_dim5": true
+  },
+  "c4": {
+    "bcl_na_parity_exact": false,
+    "bcl_na_remnant": {
+      "finite": [
+        5
+      ],
+      "u1": 0
+    },
+    "m8_Yd_rank": 0,
+    "m8_Yu_rank": 0,
+    "m8_lattice_remnant": 15,
+    "m8_lh_u_exact_allowed": true,
+    "m8_sm_operator_remnant": 3,
+    "tier_a": "SCOPED STOP for a realistic screened C3/C4 vacuum",
+    "tier_b": "OPEN"
+  },
+  "candidates": {
+    "bcl_na": {
+      "condition": "Direct equivariant monad cohomology and light masses required",
+      "frozen_c2": "OPEN",
+      "physical_c2": "CONDITIONAL"
+    },
+    "bcl_v0": {
+      "condition": "Remove the B\u2212L-like vector and check the post-Higgs spectrum",
+      "configurations": 768,
+      "frozen_t2": "PASS",
+      "matter_pass_configurations": 192,
+      "physical_c2": "CONDITIONAL",
+      "real_interior_polystability": true
+    },
+    "m1": {
+      "condition": "Split SU(2)' acts on two down/lepton families",
+      "configurations": 768,
+      "frozen_t2": "PASS",
+      "matter_pass_configurations": 192,
+      "physical_c2": "FAIL",
+      "real_interior_polystability": true
+    },
+    "m10": {
+      "condition": "No one-Higgs-pair matter pass",
+      "configurations": 768,
+      "frozen_t2": "PASS",
+      "matter_pass_configurations": 0,
+      "physical_c2": "FAIL",
+      "real_interior_polystability": true
+    },
+    "m2": {
+      "condition": "Remove the B\u2212L-like vector and check the post-Higgs spectrum",
+      "configurations": 768,
+      "frozen_t2": "PASS",
+      "matter_pass_configurations": 192,
+      "physical_c2": "CONDITIONAL",
+      "real_interior_polystability": true
+    },
+    "m3": {
+      "condition": "No one-Higgs-pair matter pass",
+      "configurations": 768,
+      "frozen_t2": "PASS",
+      "matter_pass_configurations": 0,
+      "physical_c2": "FAIL",
+      "real_interior_polystability": true
+    },
+    "m4": {
+      "condition": "Accept A01 and the sterile sector, or verify the primed-Higgs spectrum",
+      "configurations": 768,
+      "frozen_t2": "OPEN",
+      "matter_pass_configurations": 192,
+      "physical_c2": "CONDITIONAL",
+      "real_interior_polystability": true
+    },
+    "m5": {
+      "condition": "Accept A01, remove the B\u2212L-like vector and check the post-Higgs spectrum",
+      "configurations": 768,
+      "frozen_t2": "OPEN",
+      "matter_pass_configurations": 192,
+      "physical_c2": "CONDITIONAL",
+      "real_interior_polystability": true
+    },
+    "m6": {
+      "condition": "No one-Higgs-pair matter pass",
+      "configurations": 768,
+      "frozen_t2": "PASS",
+      "matter_pass_configurations": 0,
+      "physical_c2": "FAIL",
+      "real_interior_polystability": true
+    },
+    "m7": {
+      "condition": "Remove the family-dependent vector and check the post-Higgs spectrum",
+      "configurations": 768,
+      "frozen_t2": "PASS",
+      "matter_pass_configurations": 192,
+      "physical_c2": "CONDITIONAL",
+      "real_interior_polystability": true
+    },
+    "m8": {
+      "condition": "Sterile at split locus, check light masses in the full vacuum",
+      "configurations": 768,
+      "frozen_t2": "PASS",
+      "matter_pass_configurations": 192,
+      "physical_c2": "CONDITIONAL",
+      "real_interior_polystability": true
+    },
+    "m9": {
+      "condition": "No one-Higgs-pair matter pass",
+      "configurations": 768,
+      "frozen_t2": "OPEN",
+      "matter_pass_configurations": 0,
+      "physical_c2": "FAIL",
+      "real_interior_polystability": true
+    }
+  },
+  "cohomology": {
+    "active_blocks": 120,
+    "exact_rows": 209,
+    "maximal_blocks": 120,
+    "mismatches": 0
+  },
+  "geometry": {
+    "good_prime": 101,
+    "nonzero_fixed_values": 48,
+    "unit_jacobians": 16,
+    "verdict": "CERTIFIED"
+  },
+  "link": "Core Link 3",
+  "next_compute": {
+    "gpu_metrics": "DECLINE",
+    "pfaffian_standalone": "DECLINE"
+  },
+  "physical_link3_c2": "CONDITIONAL",
+  "pr_opened": false,
+  "pushed": false,
+  "recommendation": "HOLD",
+  "remote_spend_usd": 0,
+  "reopen": "Direct monad C2 plus a specified stabilized phase and distinct charged-insertion amplitudes",
+  "severity": {
+    "CRITICAL": 0,
+    "MAJOR": 5,
+    "MINOR": 6,
+    "OPEN": 6,
+    "VERIFIED_PASS": 12
+  },
+  "sha256": "f9d6c904d2f9a8416cb61ac3275c083ef7af5e24523d72dea9e90a9d78aec495",
+  "strike": {
+    "recommended": 1,
+    "scope": "screened tetraquadric charge mechanism; no pooled BHOP strike"
+  },
+  "topology": {
+    "c2_pairings_upstairs": [
+      24,
+      24,
+      24,
+      24
+    ],
+    "distinct_triple_downstairs_rational": "1/2",
+    "distinct_triple_upstairs": 2,
+    "downstairs_chi": -32,
+    "downstairs_h11": 4,
+    "downstairs_h21": 20,
+    "upstairs_chi": -128,
+    "upstairs_h11": 4,
+    "upstairs_h21": 68
+  }
+}

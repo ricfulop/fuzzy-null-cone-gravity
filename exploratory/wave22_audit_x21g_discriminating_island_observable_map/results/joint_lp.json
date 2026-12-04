@@ -1,0 +1,97 @@
+{
+  "configs": {
+    "base": {
+      "beta": 48,
+      "degree": 11,
+      "nq": 400,
+      "nx": 40,
+      "xmax": 64.0
+    },
+    "refined": {
+      "beta": 64,
+      "degree": 15,
+      "nq": 500,
+      "nx": 56,
+      "xmax": 128.0
+    }
+  },
+  "note": "numerical estimate for a finite smooth basis (bump x Chebyshev); x<=xmax and J<=beta sqrt(x) truncations are low-biased; quadratures are approximations",
+  "results": {
+    "cf3_cf5_f2_g0_base": {
+      "N_min_per_unit_pairing": 885.5884029166336,
+      "N_min_per_unit_pairing_times_lambda": 1.106985503645792,
+      "kinds": [
+        "cf3",
+        "cf5",
+        "f2"
+      ],
+      "pairing_target": "g0",
+      "rows": 10415,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "variables": 36
+    },
+    "cf3_cf5_f2_g0_refined": {
+      "N_min_per_unit_pairing": 875.0193171124178,
+      "N_min_per_unit_pairing_times_lambda": 1.0937741463905222,
+      "kinds": [
+        "cf3",
+        "cf5",
+        "f2"
+      ],
+      "pairing_target": "g0",
+      "rows": 25211,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "variables": 48
+    },
+    "cf3_cf5_f2_g2_base": {
+      "N_min_per_unit_pairing": 367.7733087324295,
+      "N_min_per_unit_pairing_times_lambda": 0.45971663591553685,
+      "kinds": [
+        "cf3",
+        "cf5",
+        "f2"
+      ],
+      "pairing_target": "g2",
+      "rows": 10415,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "variables": 36
+    },
+    "cf3_cf5_f2_g2_refined": {
+      "N_min_per_unit_pairing": 362.4762584099895,
+      "N_min_per_unit_pairing_times_lambda": 0.4530953230124869,
+      "kinds": [
+        "cf3",
+        "cf5",
+        "f2"
+      ],
+      "pairing_target": "g2",
+      "rows": 25211,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "variables": 48
+    },
+    "cf3_only_g0_base": {
+      "N_min_per_unit_pairing": 2757.152684053338,
+      "N_min_per_unit_pairing_times_lambda": 3.4464408550666725,
+      "S3Beta22_same_truncation": 5011.860495948753,
+      "kinds": [
+        "cf3"
+      ],
+      "pairing_target": "g0",
+      "rows": 10415,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "variables": 12
+    },
+    "cf3_only_g0_refined": {
+      "N_min_per_unit_pairing": 2736.7719356625807,
+      "N_min_per_unit_pairing_times_lambda": 3.420964919578226,
+      "S3Beta22_same_truncation": 5078.119527343348,
+      "kinds": [
+        "cf3"
+      ],
+      "pairing_target": "g0",
+      "rows": 25211,
+      "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "variables": 16
+    }
+  }
+}

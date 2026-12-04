@@ -1,0 +1,17 @@
+step	stage	cpu_seconds	kind	note
+0_design_gate	decisions.tsv, design_gate.json, verdict.py, test_gate.py	0	measured	reading and writing only
+1_task1	task1_sing.py, seeds 22041-22043 (passagemath-singular)	13	measured	4.4 + 4.2 + 3.5 s CPU (task1_sing.json), plus task1_lin.py (under 1 s)
+2_task2_J1	J1 base-lift charts, L1-L3 and L1+-L3+ (34 and 43 charts per lift)	600	upper_bound	single process; nodes located by zero-dimensional Jacobian ideals
+3_task2_J2_probes	timing probes for the J2 full-minor route (abandoned, AMD002) and chart-cost profiling	1800	upper_bound	single process; the full-minor route was projected at about 21 core-hours and not run
+4_task2_Y4	J2A/J2B/J2E/J3 charts on L1+, L2+, L3+, pool of 2 workers	3350	measured	280 distinct charts, total worker CPU 3350.4 s, longest chart 431.24 s (task2_smooth.json)
+5_task2_J2E_control	task2_j2e_control.py, 80 charts, dimensions of base loci	300	upper_bound	single process
+6_task3	task3_run.py on L1+ (Euler routes, half-squares, membership, point fibre, C10-C13)	36	measured	35.6 s (task3.json)
+6b_task3_exploratory	membership controls, Euler checks, profiling before task3_run.py	600	upper_bound	single process
+7_c09	c09.py mod-2 reduction (python-flint HNF)	60	upper_bound	single process
+8_c09_scan	c09_scan.py box search with the 21C control	5	measured	5.3 s (c09_scan.json)
+9_task45	task45.py L1+ (Z4, G003, exotics)	14	measured	13.98 s wall, single process
+10_mu_first	mu.py with the depth-first upper-bound search, killed	1650	measured	about 27.5 CPU minutes, superseded by the exact charge solve
+11_mu_final	mu.py, exact simplex lower bounds (2 cosets x 50 LPs) and exact upper-bound search	983	measured	/usr/bin/time user+sys
+12_lean_tests	leangen.py, Lean compile (about 4.4 s per run), pytest with 6 Lean mutations, several runs	600	upper_bound	single process
+total_measured_plus_bounds	sum of the rows above	10011	upper_bound	2.78 core-hours, under the 32 core-hour cap
+session_envelope	wall time from dispatch to commit (about 4.5 h) x at most 3 busy cores (pool of 2 plus the driver)	48600	upper_bound	13.5 core-hours at most; 1-minute load stayed below 24 at every heavy start (observed 5-8)

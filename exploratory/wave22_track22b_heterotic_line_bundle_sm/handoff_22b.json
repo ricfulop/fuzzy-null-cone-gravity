@@ -1,0 +1,478 @@
+{
+ "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "best_candidate": "bcl_na",
+ "branch": "research/wave22-track22b-heterotic-line-bundle-sm-2026-12-03",
+ "candidates": {
+  "bcl_na": {
+   "C1": "OPEN: h11 = 4, h21 = 20, 15 V0 singlets minus 3 monad VEVs; no stabilization computed",
+   "C2": "OPEN (direct monad cohomology not computed; V0 spectrum plus Higgsing is supporting evidence)",
+   "C3": "Yu rank 2, Yd rank 0 perturbatively; Yd only instanton-generated, capped by the C4 condition",
+   "C3_C4_tension": {
+    "Yd_charges_all_shared_with_QQQL": true,
+    "by_sign_convention": {
+     "sigma_minus": {
+      "log10_max_Yd_entry": -10.0,
+      "tw_QQQL_min": "5",
+      "tw_Yd_min": "5"
+     },
+     "sigma_plus": {
+      "log10_max_Yd_entry": -10.0,
+      "tw_QQQL_min": "5/3",
+      "tw_Yd_min": "5/3"
+     }
+    },
+    "statement": "every Yd instance carries the charge of a QQQL instance, so the same minimal instanton class sets both; meeting the flavour-blind dimension-5 bound caps the largest down-type Yukawa entry at the dimension-5 coefficient bound"
+   },
+   "C4_tier_A": "STOP",
+   "C5": "not addressed",
+   "UX_instanton_charges": [
+    -5,
+    0,
+    5
+   ],
+   "anomaly_free_BL": true,
+   "anomaly_free_UX": true,
+   "lambda_min_at_msquark_1TeV_cutoff_1e16": {
+    "sigma_minus": {
+     "binding": 4.6052,
+     "dim4": 4.0622,
+     "dim5": 4.6052,
+     "tw_QLd": "7",
+     "tw_QQQL": "5",
+     "tw_udd": "7"
+    },
+    "sigma_plus": {
+     "binding": 13.8155,
+     "dim4": 12.1867,
+     "dim5": 13.8155,
+     "tw_QLd": "7/3",
+     "tw_QQQL": "5/3",
+     "tw_udd": "7/3"
+    }
+   },
+   "matter_parity_exact": false,
+   "monad_vacuum_remnant": {
+    "continuous_u1": 0,
+    "finite_invariant_factors": [
+     5
+    ]
+   },
+   "monad_vacuum_tier_A": "STOP",
+   "n_nu_c": 3,
+   "pert_dim4_dim5_counts": {
+    "LLe": [
+     0,
+     4
+    ],
+    "QLd": [
+     0,
+     8
+    ],
+    "QQQL": [
+     0,
+     6
+    ],
+    "udd": [
+     0,
+     4
+    ],
+    "udue": [
+     0,
+     8
+    ]
+   },
+   "polystability": "PASS (BCL cone (4.15) at exact t = (2,1,3,2/3); stability of U CITED)",
+   "real_proton": "OPEN (frozen rule); amendment A03: conditional Kahler-scale requirement",
+   "remnant": {
+    "continuous_u1": 0,
+    "finite_invariant_factors": [
+     5
+    ]
+   },
+   "tier_A_allowed_dim4": [
+    "QLd",
+    "LLe",
+    "udd"
+   ],
+   "yukawa_pert_ranks": {
+    "Yd": 0,
+    "Yu": 2
+   }
+  },
+  "bcl_v0": {
+   "C1": "OPEN: h11 = 4, h21 = 20 and 15 bundle singlets unstabilised",
+   "C2": "PASS",
+   "C3": "perturbative Yukawa ranks Yu 2, Yd 0 at the specified vacuum (rank 3 needed)",
+   "C4_tier_A": "PASS (frozen P = empty vacuum; rests on a massless U(1)_theta, amendment A02)",
+   "C5": "not addressed (no graviton/matter Wilson-coefficient matching)",
+   "c2V": [
+    "24",
+    "8",
+    "20",
+    "12"
+   ],
+   "hd_sector": [
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "index": "-12",
+   "matter_parity_P0": true,
+   "n_c2_pass_configs": 192,
+   "n_configs": 768,
+   "polystability": "PASS",
+   "real_proton": "OPEN",
+   "real_proton_reason": "dimension-5 allowed only by the exact (non-perturbative) rule; size needs stabilized moduli",
+   "remnant_P0": {
+    "continuous_u1": 1,
+    "finite_invariant_factors": []
+   },
+   "theta_broken_dflat_fflat_vacua": 21,
+   "theta_broken_tier_A_pass": 0,
+   "theta_broken_verdict": "STOP in all 21",
+   "tier_A_pass_configs": 192
+  },
+  "m1": {
+   "C1": "OPEN: h11 = 4, h21 = 20 and 23 bundle singlets unstabilised",
+   "C2": "PASS",
+   "C3": "perturbative Yukawa ranks Yu 0, Yd 0 at the specified vacuum (rank 3 needed)",
+   "C4_tier_A": "STOP",
+   "C5": "not addressed (no graviton/matter Wilson-coefficient matching)",
+   "c2V": [
+    "20",
+    "0",
+    "20",
+    "8"
+   ],
+   "hd_sector": [
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "index": "-12",
+   "matter_parity_P0": false,
+   "n_c2_pass_configs": 192,
+   "n_configs": 768,
+   "polystability": "PASS",
+   "real_proton": "OPEN",
+   "real_proton_reason": "tier A not passed (dimension-4 allowed only non-perturbatively)",
+   "remnant_P0": {
+    "continuous_u1": 1,
+    "finite_invariant_factors": [
+     5
+    ]
+   },
+   "theta_broken_dflat_fflat_vacua": 36,
+   "theta_broken_tier_A_pass": 0,
+   "theta_broken_verdict": "STOP in all 36",
+   "tier_A_pass_configs": 0
+  },
+  "m10": {
+   "C1": "not reached (no C2 vacuum)",
+   "C2": "FAIL",
+   "C3": "not reached (no C2 vacuum)",
+   "C4_tier_A": "STOP (no C2 vacuum)",
+   "C5": "not addressed",
+   "c2V": [
+    "14",
+    "18",
+    "22",
+    "22"
+   ],
+   "configs_triplet_free_NH2": 48,
+   "index": "-12",
+   "n_c2_pass_configs": 0,
+   "n_configs": 768,
+   "polystability": "PASS",
+   "real_proton": "not evaluated (no C2 vacuum)"
+  },
+  "m2": {
+   "C1": "OPEN: h11 = 4, h21 = 20 and 15 bundle singlets unstabilised",
+   "C2": "PASS",
+   "C3": "perturbative Yukawa ranks Yu 2, Yd 0 at the specified vacuum (rank 3 needed)",
+   "C4_tier_A": "PASS (frozen P = empty vacuum; rests on a massless U(1)_theta, amendment A02)",
+   "C5": "not addressed (no graviton/matter Wilson-coefficient matching)",
+   "c2V": [
+    "24",
+    "12",
+    "20",
+    "8"
+   ],
+   "hd_sector": [
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "index": "-12",
+   "matter_parity_P0": true,
+   "n_c2_pass_configs": 192,
+   "n_configs": 768,
+   "polystability": "PASS",
+   "real_proton": "OPEN",
+   "real_proton_reason": "dimension-5 allowed only by the exact (non-perturbative) rule; size needs stabilized moduli",
+   "remnant_P0": {
+    "continuous_u1": 1,
+    "finite_invariant_factors": []
+   },
+   "theta_broken_dflat_fflat_vacua": 21,
+   "theta_broken_tier_A_pass": 0,
+   "theta_broken_verdict": "STOP in all 21",
+   "tier_A_pass_configs": 192
+  },
+  "m3": {
+   "C1": "not reached (no C2 vacuum)",
+   "C2": "FAIL",
+   "C3": "not reached (no C2 vacuum)",
+   "C4_tier_A": "STOP (no C2 vacuum)",
+   "C5": "not addressed",
+   "c2V": [
+    "20",
+    "20",
+    "12",
+    "4"
+   ],
+   "configs_triplet_free_NH2": 48,
+   "index": "-12",
+   "n_c2_pass_configs": 0,
+   "n_configs": 768,
+   "polystability": "PASS",
+   "real_proton": "not evaluated (no C2 vacuum)"
+  },
+  "m4": {
+   "C1": "OPEN: h11 = 4, h21 = 20 and 34 bundle singlets unstabilised",
+   "C2": "PASS",
+   "C3": "perturbative Yukawa ranks Yu 0, Yd 0 at the specified vacuum (rank 3 needed)",
+   "C4_tier_A": "STOP",
+   "C5": "not addressed (no graviton/matter Wilson-coefficient matching)",
+   "c2V": [
+    "6",
+    "-6",
+    "14",
+    "14"
+   ],
+   "hd_sector": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "index": "-12",
+   "matter_parity_P0": false,
+   "n_c2_pass_configs": 192,
+   "n_configs": 768,
+   "polystability": "OPEN (frozen); PASS with amendment A01 at t = (1,1,2+sqrt7,2+sqrt7)",
+   "real_proton": "OPEN",
+   "real_proton_reason": "tier A not passed (dimension-4 allowed only non-perturbatively)",
+   "remnant_P0": {
+    "continuous_u1": 1,
+    "finite_invariant_factors": [
+     5
+    ]
+   },
+   "theta_broken_dflat_fflat_vacua": 72,
+   "theta_broken_tier_A_pass": 0,
+   "theta_broken_verdict": "STOP in all 72",
+   "tier_A_pass_configs": 0
+  },
+  "m5": {
+   "C1": "OPEN: h11 = 4, h21 = 20 and 33 bundle singlets unstabilised",
+   "C2": "PASS",
+   "C3": "perturbative Yukawa ranks Yu 0, Yd 0 at the specified vacuum (rank 3 needed)",
+   "C4_tier_A": "PASS (frozen P = empty vacuum; rests on a massless U(1)_theta, amendment A02)",
+   "C5": "not addressed (no graviton/matter Wilson-coefficient matching)",
+   "c2V": [
+    "8",
+    "-4",
+    "12",
+    "16"
+   ],
+   "hd_sector": [
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "index": "-12",
+   "matter_parity_P0": true,
+   "n_c2_pass_configs": 192,
+   "n_configs": 768,
+   "polystability": "OPEN (frozen); PASS with amendment A01 at t = (1,1,2+sqrt7,2+sqrt7)",
+   "real_proton": "OPEN",
+   "real_proton_reason": "dimension-5 allowed only by the exact (non-perturbative) rule; size needs stabilized moduli",
+   "remnant_P0": {
+    "continuous_u1": 1,
+    "finite_invariant_factors": []
+   },
+   "theta_broken_dflat_fflat_vacua": 90,
+   "theta_broken_tier_A_pass": 0,
+   "theta_broken_verdict": "STOP in all 90",
+   "tier_A_pass_configs": 192
+  },
+  "m6": {
+   "C1": "not reached (no C2 vacuum)",
+   "C2": "FAIL",
+   "C3": "not reached (no C2 vacuum)",
+   "C4_tier_A": "STOP (no C2 vacuum)",
+   "C5": "not addressed",
+   "c2V": [
+    "16",
+    "12",
+    "12",
+    "8"
+   ],
+   "configs_triplet_free_NH2": 48,
+   "index": "-12",
+   "n_c2_pass_configs": 0,
+   "n_configs": 768,
+   "polystability": "PASS",
+   "real_proton": "not evaluated (no C2 vacuum)"
+  },
+  "m7": {
+   "C1": "OPEN: h11 = 4, h21 = 20 and 14 bundle singlets unstabilised",
+   "C2": "PASS",
+   "C3": "perturbative Yukawa ranks Yu 0, Yd 0 at the specified vacuum (rank 3 needed)",
+   "C4_tier_A": "STOP",
+   "C5": "not addressed (no graviton/matter Wilson-coefficient matching)",
+   "c2V": [
+    "14",
+    "10",
+    "10",
+    "10"
+   ],
+   "hd_sector": [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "index": "-12",
+   "matter_parity_P0": false,
+   "n_c2_pass_configs": 192,
+   "n_configs": 768,
+   "polystability": "PASS",
+   "real_proton": "FAIL",
+   "real_proton_reason": "dimension-4 operator allowed perturbatively",
+   "remnant_P0": {
+    "continuous_u1": 1,
+    "finite_invariant_factors": []
+   },
+   "theta_broken_dflat_fflat_vacua": 21,
+   "theta_broken_tier_A_pass": 0,
+   "theta_broken_verdict": "STOP in all 21",
+   "tier_A_pass_configs": 0
+  },
+  "m8": {
+   "C1": "OPEN: h11 = 4, h21 = 20 and 34 bundle singlets unstabilised",
+   "C2": "PASS",
+   "C3": "perturbative Yukawa ranks Yu 0, Yd 0 at the specified vacuum (rank 3 needed)",
+   "C4_tier_A": "PASS (frozen P = empty vacuum; rests on a massless U(1)_theta, amendment A02)",
+   "C5": "not addressed (no graviton/matter Wilson-coefficient matching)",
+   "c2V": [
+    "18",
+    "6",
+    "18",
+    "18"
+   ],
+   "hd_sector": [
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "index": "-12",
+   "matter_parity_P0": false,
+   "n_c2_pass_configs": 192,
+   "n_configs": 768,
+   "polystability": "PASS",
+   "real_proton": "OPEN",
+   "real_proton_reason": "dimension-5 allowed only by the exact (non-perturbative) rule; size needs stabilized moduli",
+   "remnant_P0": {
+    "continuous_u1": 1,
+    "finite_invariant_factors": [
+     15
+    ]
+   },
+   "theta_broken_dflat_fflat_vacua": 20,
+   "theta_broken_tier_A_pass": 1,
+   "theta_broken_verdict": "PASS in 1 of 20; Yukawa ranks there ['{\"Yd\": 0, \"Yu\": 0}']",
+   "theta_broken_yukawa_exact": {
+    "Yd": 0,
+    "Yu": 0
+   },
+   "tier_A_pass_configs": 192
+  },
+  "m9": {
+   "C1": "not reached (no C2 vacuum)",
+   "C2": "FAIL",
+   "C3": "not reached (no C2 vacuum)",
+   "C4_tier_A": "STOP (no C2 vacuum)",
+   "C5": "not addressed",
+   "c2V": [
+    "24",
+    "12",
+    "12",
+    "24"
+   ],
+   "configs_triplet_free_NH2": 48,
+   "index": "-12",
+   "n_c2_pass_configs": 0,
+   "n_configs": 768,
+   "polystability": "OPEN (frozen); PASS with amendment A01 at t = (1,1,2+sqrt7,2+sqrt7)",
+   "real_proton": "not evaluated (no C2 vacuum)"
+  }
+ },
+ "cohomology": {
+  "independent_xcheck_agree": true,
+  "n_bundles": 209,
+  "rank_stability_runs_agree": true,
+  "reachability_pass": true
+ },
+ "core_link": "Link 3: C2 and C4 first, then C3 and C1 inputs",
+ "design_gate_commit": "fb2cdb0",
+ "geometry": {
+  "chi_down": -32,
+  "cicy": 7862,
+  "free_action": true,
+  "gamma": "Z2 x Z2",
+  "h11_down": 4,
+  "h21_down": 20,
+  "smooth": true
+ },
+ "lean": {
+  "axioms_ok": true,
+  "exit_code": 0,
+  "file": "lean/TQ22B.lean",
+  "n_errors": 0,
+  "n_lines": 1283,
+  "n_theorems_listed": 64,
+  "n_warnings": 0,
+  "sha256": "7fdd4c07a50a8eacff68886967616f77df57b11a6a46cca923704e54d098c5d7"
+ },
+ "next_computation": {
+  "cost": "local CPU, exact algebra; estimated 5-20 core-hours; $0",
+  "then_gpu_job_spec": "numerical Ricci-flat plus HYM metrics on the tetraquadric quotient at the BCL point for physical Yu normalisation: 1 x A100-80GB, about 10-20 GPU-hours, about $25-100; orchestrator launch only after an audited CPU pre-flight",
+  "what": "instanton Pfaffians (Beasley-Witten residue test) for the minimal classes of the shared Yd/QQQL charges and the QLd/udd charges of BCL-NA",
+  "why": "decides both whether down-type masses exist (C3) and whether the dimension-4/5 operators are generated at all (tier B C4); the same classes govern both"
+ },
+ "paper_comparison": {
+  "bcl_eq_4_22": true,
+  "bcl_eq_5_9": true
+ },
+ "pr_opened": false,
+ "pushed": false,
+ "recommendation": "HOLD",
+ "recommendation_reason": "C2 certified on a smooth compact quotient (6 of 10 AGLP models plus BCL-V0, published BCL spectrum reproduced), but strict tier A C4 holds only in vacua with a massless U(1)_theta or with Yu = Yd = 0; the best candidate (BCL-NA) is tier A STOP and its tier B route is in quantitative C3-C4 tension",
+ "remote_spend_usd": 0,
+ "seal_sha256": "7edb1b819de8554049d30a41dd5bee2ddd2c4e6ba8e029ccf9a7e734215485c7",
+ "track": "Wave 22 Track 22B"
+}

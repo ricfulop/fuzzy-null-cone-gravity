@@ -1,0 +1,290 @@
+{
+  "amended_ranking_audit_minimum": [
+    [
+      "Het-orbifold-Z4R",
+      18,
+      true
+    ],
+    [
+      "IIB-dP5-global",
+      16,
+      true
+    ],
+    [
+      "CICY-GS",
+      15,
+      true
+    ],
+    [
+      "IIB-dP0-global",
+      13,
+      true
+    ],
+    [
+      "PS-Het-smooth",
+      12,
+      true
+    ],
+    [
+      "SS-super-no-scale",
+      12,
+      true
+    ]
+  ],
+  "amended_ranking_if_X22B_confirms": [
+    [
+      "Het-orbifold-Z4R",
+      18,
+      true
+    ],
+    [
+      "IIB-dP5-global",
+      16,
+      true
+    ],
+    [
+      "IIB-dP0-global",
+      13,
+      true
+    ],
+    [
+      "PS-Het-smooth",
+      12,
+      true
+    ],
+    [
+      "SS-super-no-scale",
+      12,
+      true
+    ],
+    [
+      "flipped-Het-smooth",
+      11,
+      true
+    ]
+  ],
+  "asymmetric_het_score_if_C1_open": 13,
+  "audit": "X22E",
+  "audited_commit": "3cbcee38af8f54159252ccf9cab969f2c3227d5f",
+  "audited_rubric_freeze": "0f00834",
+  "audited_track": "22E",
+  "auditor_model": "claude-opus-5.5",
+  "base_sha": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "blueprint_verdict": "AMENDED",
+  "brief_sha256": "afc99746ae1449214b8a85d3dc386625a0d7601f8462f44854aa1ad9e217582c",
+  "core_links": {
+    "link3": "No PASS movement; Wave 23 construction compute is redirected to IIB dP5 (native C1 handle) and a Z4^R orbifold replay (native tier A matter parity).",
+    "link4": "No PASS movement; adds derived negative results (all-heavy 4D GUT excluded, split d = 6 beyond Hyper-K, 1 TeV split gluino excluded) and two conditional channels."
+  },
+  "dp5_corrections": [
+    "Target exponentially small W0: Table 4 needs |W0|/|A| from 3.6e-6 to 2.9e-9 at g_s = 0.1, volume 116-189",
+    "Replace the first-1e5 small-coefficient flux window by a perturbatively-flat-vacuum search; the window cannot certify STOP",
+    "Settle E3-D7 non-chiral zero modes on D3, D4 before any W_np use (paper footnote 21 versus 23C Ext1 = Ext2 = 8)",
+    "Keep the Sp(1) branch (Q_D3 = -(176 - 16 m2^2) or -(272 - 16 m2^2)) as the tadpole fallback",
+    "State two-loop unification of the left-right quiver as an open C4 requirement",
+    "Budget 32-100 core-hours as construction-side, under a separate authorization with a STOP rule"
+  ],
+  "lean": {
+    "axioms": [],
+    "file": "Audit.lean",
+    "live_mutations": 5,
+    "sorry": 0,
+    "theorems": 11,
+    "warnings": 0
+  },
+  "missed_architectures": [
+    {
+      "conservative_score": 18,
+      "first_stage": "<= 8 core-hour replay of the 1012.4574 shifts and Wilson lines: spectrum, Z4^R charges, mu and QQQL/LQD forbidden; requires a logged post-freeze amendment",
+      "id": "Het-orbifold-Z4R",
+      "sources": [
+        "1009.0905",
+        "1012.4574",
+        "0708.2691",
+        "1110.5229"
+      ]
+    }
+  ],
+  "missed_falsifiers": [
+    {
+      "id": "split-gluino-lifetime",
+      "sources": [
+        "hep-ph/0506214",
+        "2502.06694"
+      ],
+      "status": "conditional on m_gluino; 1 TeV benchmark already excluded"
+    },
+    {
+      "id": "all-heavy-4D-GUT-d6",
+      "sources": [
+        "1407.4081"
+      ],
+      "status": "derived negative: excluded by Super-K by about 7 orders"
+    },
+    {
+      "id": "split-d6-at-M12",
+      "sources": [
+        "1805.04163"
+      ],
+      "status": "beyond Hyper-K design reach; not a 2026-2035 falsifier"
+    },
+    {
+      "id": "LVS-dark-radiation",
+      "sources": [
+        "1208.3562",
+        "2106.11964"
+      ],
+      "status": "conditional; needs computed visible-sector couplings"
+    }
+  ],
+  "modal": {
+    "HET_exact_usd": 125.592,
+    "IIB_exact_usd": 81.02707,
+    "YUK_exact_usd": 305.1821,
+    "peak_job_22e_usd": 38.15,
+    "total_22e_usd": 511.76,
+    "total_exact_usd": 511.8011,
+    "within_user_limits": true
+  },
+  "pending_audits": [
+    "X22B",
+    "X23B",
+    "X23C"
+  ],
+  "per_22e_finding": {
+    "C01": "VERIFIED_PASS",
+    "M01": "VERIFIED_PASS",
+    "M02": "VERIFIED_PASS",
+    "M03": "VERIFIED_PASS",
+    "M04": "VERIFIED_PASS",
+    "M05": "VERIFIED_PASS",
+    "O01": "OPEN",
+    "O02": "OPEN",
+    "O03": "OPEN",
+    "O04": "MAJOR",
+    "O05": "VERIFIED_PASS",
+    "V01": "VERIFIED_PASS",
+    "V02": "VERIFIED_PASS",
+    "V03": "VERIFIED_PASS",
+    "V04": "VERIFIED_PASS",
+    "V05": "MINOR",
+    "V06": "MAJOR",
+    "m01": "VERIFIED_PASS"
+  },
+  "pillar1": {
+    "MX_min_SuperK_GeV": 4277400000000000.0,
+    "SM_lambda_zero_GeV": 26416000000.0,
+    "bhop_ratio_at_high": 4.64e-13,
+    "bhop_ratio_at_split": 2.83e-07,
+    "bhop_unity_TeV": 64.45,
+    "d6_tau_high_M12_yr": [
+      8.5234e+26,
+      2.6103e+27
+    ],
+    "d6_tau_split_M12_yr": [
+      2.5388e+36,
+      7.7751e+36
+    ],
+    "dlog10MS_dmt_2loop": {
+      "high": -1.8638,
+      "split": -0.46152
+    },
+    "gluino_ctau_m_2p3TeV": 4584.5,
+    "gluino_tau_s_1TeV": 0.00086331,
+    "high_BGSS2014_3loop_GeV": 18030000000.0,
+    "high_M12_GeV": 55821000000000.0,
+    "high_PDG2024_2loop_GeV": 116370000000.0,
+    "high_PDG2024_3loop_GeV": 176090000000.0,
+    "high_alphas_band_GeV": [
+      30703000000.0,
+      372790000000.0
+    ],
+    "high_delta3": -3.7911,
+    "high_mt_band_GeV": [
+      14121000000.0,
+      1311700000000.0
+    ],
+    "high_tb1_2loop_GeV": 94576000000.0,
+    "high_tb1_3loop_GeV": 141360000000.0,
+    "high_without_ino_finite_terms_GeV": 32023000000.0,
+    "inputs_22e": {
+      "alphas": 0.118,
+      "mh": 125.1,
+      "mt": 172.57,
+      "mw": 80.384
+    },
+    "split_BGSS2014_3loop_GeV": 69240000.0,
+    "split_M12_GeV": 1.4983e+16,
+    "split_all_inos_2p3TeV_GeV": 125250000.0,
+    "split_delta3": -0.33116,
+    "split_mt_band_GeV": [
+      66979000.0,
+      229530000.0
+    ],
+    "split_one_loop_above_1TeV_GeV": 39698000.0,
+    "split_tb1_2loop_GeV": 121210000.0,
+    "split_tb1_3loop_GeV": 128450000.0,
+    "split_without_two_loop_stop_GeV": 120430000.0
+  },
+  "pull_request": false,
+  "push": false,
+  "ranking_check": {
+    "mismatches": [],
+    "reachability_extrema": [
+      75,
+      -62
+    ],
+    "rows": 20,
+    "sort_test_isolates_eligibility": false,
+    "top6_22e": [
+      [
+        "CICY-GS",
+        17
+      ],
+      [
+        "asymmetric-Het",
+        17
+      ],
+      [
+        "IIB-dP5-global",
+        16
+      ],
+      [
+        "IIB-dP0-global",
+        13
+      ],
+      [
+        "PS-Het-smooth",
+        12
+      ],
+      [
+        "SS-super-no-scale",
+        12
+      ]
+    ]
+  },
+  "remote_spend_usd": 0,
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 4,
+    "MINOR": 7,
+    "OPEN": 1,
+    "VERIFIED_PASS": 9
+  },
+  "track_notes": {
+    "CICY-GS": "Fold into the 22B/X22B continuation (instanton-Pfaffian test); no independent Wave 23 track.",
+    "IIB-dP5-global": "Pre-flight order: E3-D7 zero modes, then a small-W0 flux search, then the Sp(1) fallback.",
+    "asymmetric-Het": "At most a <= 2 core-hour CFT control; X23B already covers Table 14."
+  },
+  "track_verdicts": {
+    "CICY-GS": "NO-GO",
+    "IIB-dP5-global": "GO WITH CORRECTIONS",
+    "asymmetric-Het": "NO-GO"
+  },
+  "user_decisions": [
+    "Whether to admit Het-orbifold-Z4R by a logged post-freeze amendment",
+    "Whether the EFT-based C4 option (22E M02) replaces strict C4",
+    "Authorization of any dP5 work beyond the 8 core-hour pre-flight"
+  ],
+  "verdict_line": "AMENDED: 22E's arithmetic and Pillar 1 physics reproduce, but rank 1 (CICY-GS) repeats 22B, rank 2 (asymmetric-Het) is graded inconsistently with 22E's own dilaton no-go, and a heterotic Z4^R orbifold route was missed; only IIB dP5 goes ahead, with corrections"
+}

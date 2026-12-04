@@ -1,0 +1,85 @@
+{
+  "track": "22C",
+  "brief_sha256": "09a5e4119a741664925e2a9a72043d749fe2fef4ccbee77ae83a3ebcba0cc809",
+  "base_sha": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "core_link": 3,
+  "criteria": {
+    "a": "One compact space defined explicitly or rigorously proven to exist, with a torsion-free G2 structure and G2 holonomy on the regular locus, a codimension-4 ADE gauge stratum along an associative Q giving SU(5) or the SM, marked codimension-7 chiral conical enhancements on Q, and a freely acting symmetry and/or flat Wilson-line data on Q realizing the required visible breaking and doublet–triplet projection or selection.",
+    "b": "On that same space with its chosen breaking data, compute three chiral families, one light Higgs doublet pair and zero light exotics. A net chiral index alone cannot establish vectorlike multiplicities.",
+    "c": "On that same space derive the discrete action on light fields and its unbroken selection rule, with explicit forbidden dimension-4 and dimension-5 proton operators, including a check against masses, expectation values and allowed dressing. Parent SU(5), matter parity alone, and qualitative suppression are insufficient.",
+    "d": "On that same space derive the relevant Kähler potential and superpotential (including hidden gauge/associative and nonperturbative inputs), give a controlled stabilized vacuum and verify positive Hessian on all physical moduli."
+  },
+  "operator_probe": [
+    "QLd^c",
+    "LLe^c",
+    "u^cd^cd^c",
+    "LH_u",
+    "QQQL",
+    "u^cu^cd^ce^c"
+  ],
+  "spectrum_target": {
+    "families": 3,
+    "higgs_pairs": 1,
+    "light_exotics": 0
+  },
+  "verdict_rules": {
+    "GO": "A single evidence row passes a, b and c. d remains separately scored and can be the next computation.",
+    "STOP": "At planned search closure no screened row passes a. This is scoped to the screened literature and is reopened by new mathematics.",
+    "OPEN": "Some row passes a but none passes a–c together, or search coverage is materially incomplete and GO is unestablished."
+  },
+  "recommendation_map": {
+    "GO": "PASS (to follow-up only)",
+    "OPEN": "HOLD",
+    "STOP": "HOLD (bank scoped STOP; no routine follow-up)"
+  },
+  "reachability_erratum_33": {
+    "hypothetical_finding": "A paper glues a compact full-holonomy torsion-free G2 space with an associative gauge locus whose underlying Q is L(7,1), transverse A4 type away from marked chiral cone points on Q, and the flat SU(5) representation sending a generator of pi_1(Q) to diag(z^2,z^2,z^2,z^-3,z^-3) for z a primitive seventh root. The construction realizes doublet–triplet splitting, computes the equivariant massless kernel and mass maps with 3 families, one Higgs doublet pair and zero light exotics, and derives a surviving geometric discrete action forbidding the six listed operators after all required symmetry-breaking vevs and massive-field elimination. Moduli stabilization can remain open.",
+    "synthetic_input": {
+      "case": "hypothetical compact SU(5) theorem and equivariant matter/operator calculation",
+      "a": true,
+      "b": true,
+      "c": true,
+      "d": false
+    },
+    "expected": "GO"
+  },
+  "search": {
+    "cutoff": "2026-12-03",
+    "sources": [
+      "alphaXiv discovery and exact-ID PDF lookup",
+      "original arXiv/journal full text",
+      "direct references and citing/closely related papers",
+      "scholarly web search when needed for publication or indexing gaps"
+    ],
+    "seed_ids": [
+      "hep-th/0109152",
+      "hep-ph/0201018",
+      "hep-th/0701034",
+      "1204.2795",
+      "math/0012189",
+      "1207.4470"
+    ],
+    "seed_names": [
+      "Joyce orbifold resolutions",
+      "Joyce–Karigiannis codimension-four singularity resolution"
+    ],
+    "discovery_question": "Which explicit compact torsion-free G2 holonomy spaces or rigorous theorems have both associative codimension-four ADE gauge singularities and codimension-seven chiral conical singularities, with SU(5) Wilson lines, doublet–triplet splitting or discrete proton protection, and which results only construct local, orbifold or smooth models? Include recent developments and the Acharya–Kane–Kumar moduli inputs.",
+    "discovery_keywords": [
+      "compact G2",
+      "ADE",
+      "conical singularities",
+      "chiral matter",
+      "Wilson lines",
+      "Joyce",
+      "gaugino condensation"
+    ],
+    "focused_queries": [
+      "compact torsion-free G2 singular associative ADE codimension 4 and isolated conical singularities chirality",
+      "compact G2 holonomy isolated conical singularities gluing theorem orbifold singular G2 recent",
+      "compact singular G2 chiral matter SU(5) explicit example Wilson line doublet triplet discrete symmetry",
+      "Acharya Kane Kumar fluxless G2 stabilization volume Kahler potential hidden sector proton decay triplet discrete symmetry"
+    ],
+    "inclusion": "Retain primary named mathematical or physical candidates plausibly touching a–d and close exclusions, plus reviews as leads, up to the cutoff. Require original theorem, construction or derivation for clause-level evidence and alphaXiv exact-ID verification for each retained arXiv paper. Record non-arXiv primary sources by stable journal link. Track explicit local, compact smooth, compact orbifold, compact analytic cone, conjectural compact and conditional EFT separately.",
+    "closure": "Screen all brief seeds (including corrected identification if a seed is wrong), repeat with focused queries and at most two targeted follow-up rounds through primary references and recent near-matches. Explicitly log the closest apparent counterexamples and the missing conjunct. Treat a scoped negative after this search as STOP only if no material coverage gap remains."
+  }
+}

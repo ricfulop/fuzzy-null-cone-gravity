@@ -1,0 +1,19 @@
+id	probe	severity	disposition	evidence
+F1	Power	MAJOR	Confirmed for design forecast	Mode C bridge-kill frequencies 0.04617, 0.03446, 0.01998 below 0.5 at the three CPL fits.
+F2	DR2 inheritance	MAJOR	Confirmed with disclosure	Mode C Lambda false bridge kill 134/100000; Lambda test rejects 3863/100000; Lambda-only outcome 3729/100000.
+F3	Lensing sensitivity	MAJOR	Confirmed with precision	Every central mode-C bridge kill at the three fits had a C4 Q rejection. Some draws also had non-C4 Q rejections.
+F4	Calibration and size	MAJOR	Amend the size-control claim	Q and Q_Lambda exceedances 365 and 367 over 15 million archived independent-stream draws; one frozen stream replayed. Corner tail ordering is a diagnostic at sampled nulls.
+F5	DR2 reproduction	VERIFIED_PASS	Confirmed for the archived emulator	18 CMB/SN cells agree with 17F Q to 1.82e-12 from archived values. C4 Q 12.12, 11.82, 6.39; p_prog=0.119994 for context only.
+F6	Independent implementation	VERIFIED_PASS	Confirmed at the reproduced mapping sample	Archived live covariance-map test passed and rejects wrong whitening; archived 840-draw comparison bounds 2.31e-14, 3.81e-6, 0.03671 were inspected.
+F7	Lean bridge	VERIFIED_PASS	Confirmed for conditional algebra	26 archived theorems, pure Init, 10/10 live mutations, zero warnings or sorry; matched-template premise explicit.
+F8	Freeze custody	VERIFIED_PASS	Confirmed from available record	Both freeze files unchanged. Commit 02:06:41Z precedes all ledger entries and cache modification times; K=8 and alpha-prime=2.25e-5 agree.
+F9	Chi-bar critical values	MINOR	Confirmed approximation	Chi-bar minus MC critical Q runs from -0.77168 to +0.49179. Volume-sensitivity rows use the asymptotic calibration.
+F10	All-fresh mode U	MINOR	Confirm rounded bound and label its estimand	At Union3 estimates bound program Q in [0.5898,1] and bridge kill in [0.5894,1]; neither is a confidence interval nor the release forecast.
+F11	Process deviations	MINOR	Confirmed in archive provenance	200k C1 partial outputs discarded and all C1 calibration caches now 1M; C5/Union3 partial timeout rerun from frozen cell seed.
+F12	Real-data qualifications	OPEN	Deferred	Q1-Q4 require released BAO; Q5 simulation edge condition sampled, observed-minimum check unavailable.
+F13	Template identity	OPEN	Explicit premise	hTmpl assumes equality to the true standard density; analytic uniqueness from common evolution and a matched anchor is outside Lean.
+X01	Frozen interval adjudication	MAJOR	Amend Lean and power wording	Point and upper-bound flags cannot identify straddles from below when the point p is above threshold. Power frequencies use fixed critical values, without adaptive intervals or release qualifications.
+X02	Handoff validation	MAJOR	Amend hygiene claim	Archived pytest 21/21 passed, but 59/206 altered leaves escaped, including the DR3 flag, K and threshold.
+X03	DR3 blindness	VERIFIED_PASS	Dormant at metadata check	Official metadata only, 2026-12-04T06:05:34Z; no public DR3 BAO listed.
+X04	Close-out scope	VERIFIED_PASS	Conditional-only confirmed	Added B1-B3 and CPL, missing dark-stress and entropy bridge, distinct Paper I/II regulators, bonus link only.
+X05	Necessity wording	MINOR	Amend witness count	Six archived drop certificates omit hEos. Its necessity for the w sign follows from a direct rational witness.

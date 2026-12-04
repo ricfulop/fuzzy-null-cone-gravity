@@ -1,0 +1,19 @@
+id	source	severity	label	finding	evidence
+F1	21G	VERIFIED_PASS	CERTIFIED	Class V row identity b2-q^2 b3=0 for all four MHV contacts; g0 pairing 1 at tree and 0.99408 dressed	results/residues.json; results/one_loop.json
+F2	21G	VERIFIED_PASS	CERTIFIED	k=1 all-spin tail and contact retention hold; sampled tail constants within 21G first-cell enclosures; pole part qualified by A1	results/support.json; results/replay.json
+F3	21G	VERIFIED_PASS	CERTIFIED	All certificate classifications, targets, Farkas margins and T6 witnesses recheck exactly (0 mismatches)	results/certs.json; lean/X21G.lean
+F4	21G	MAJOR	ANALYTIC	Confirmed and strengthened: nearby-control separation is structurally impossible in the capped IR-safe class (see A3)	results/reach.json
+F5	21G	MINOR	NUMERICAL	Confirmed: numerical support under-resolved by at least 1.7 percent (6.352 to 6.463 per lambda from beta 64 to 128)	results/support.json
+F6	21G	OPEN	NUMERICAL	Confirmed open; joint LP predicts a negative outcome (N about 875 per unit g0 pairing against 0.125)	results/joint_lp.json
+F7	21G	MAJOR	NUMERICAL	Confirmed: finite matching and the error budget are open; the IR scale E was never scanned (A2)	results/one_loop.json
+F8	21G	VERIFIED_PASS	NUMERICAL	Powers, log sizes and LVK limits reproduce; sources verified; ET extrapolation amended	results/observable.json
+F9	21G	MINOR	NUMERICAL	Should be closed negative for high gaps: no Link 1 coefficient yields a falsifier above about 1e-18 GeV	results/observable.json
+A1	audit	MINOR	CERTIFIED	Einstein-pole cancellation is TREE-ONLY: residues cancel only with the u-pole; one-loop IR coefficient S_B is nonzero and E is hard-coded	results/residues.json; results/one_loop.json
+A2	audit	MAJOR	NUMERICAL	reverse_T6 (allowance 1.57x violation) and g2-only (11.1x in cf5) are not valid one-loop controls at E=1/100; g0/8 valid only for E above 2.3e-4	results/reach.json
+A3	audit	MAJOR	ANALYTIC	Reflection lemma: islands of IR-safe capped rows are symmetric under c to -c at tree level; PASS unreachable for the frozen family; minimum excludable g0 lambda 0.313 certified, about 1.09 joint numerical	results/reach.json; results/support.json; results/joint_lp.json
+A4	audit	MINOR	CERTIFIED	The PARTIAL label comes from the gate outside flag set by the plus and minus 1e6 T6 stress rejections, which D17 says do not qualify	audited_inputs/wave23_handoff.json; results/certs.json
+A5	audit	MINOR	NUMERICAL	The g4 column sign is set by the one-loop dressing (2.07 times the tree term); g2 to g4 dressings not independently recomputed	results/certs.json
+A6	audit	MINOR	ANALYTIC	C5 validation clause cannot be met in this method class; interface lacks E, perturbativity and cap-normalization records	audited_inputs/c5_interface.json; results/reach.json
+A7	audit	MINOR	CERTIFIED	T6 ray outside end is one integer conservative (ceil+1); Lean theorem controlFarkas names the +1e6 stress point	results/certs.json
+A8	audit	VERIFIED_PASS	CERTIFIED	21G replays byte-identically from a fresh clone; 59 passed; Lean 8 theorems exit 0; D18 prose-only; S3-Beta22 frozen at gate	results/replay.json; results/gate.json
+A9	audit	VERIFIED_PASS	NUMERICAL	Independent N=8 one-loop source 0.0593746951 and g0 column 0.99408185425 lie inside 21G intervals (D09 verified at frozen E)	results/one_loop.json; results/certs.json

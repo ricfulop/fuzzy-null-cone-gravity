@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "NOT-READY",
+  "core_link": "Link 3 C5 uses Link 1 Gate 3",
+  "required_vacuum_records": {
+    "gap": {
+      "value_units_frame_and_covariance": "M_gap in the common four-dimensional Einstein frame, values and errors before and after rescaling",
+      "definition": "first omitted physical pole or threshold of the applicable dispersive channels after specified light subtraction; evaluate string, KK, winding, moduli, brane, hidden and other spectra as appropriate",
+      "validity": "species, perturbative and EFT validity scales, mass ratios, threshold degeneracies and proof none omitted below the declared gap"
+    },
+    "light": {
+      "lambda": "G_N M_gap^2 and uncertainty; state G_N normalization",
+      "spectrum": "counts, helicities, masses, gauge representations and interactions determining graviton and matter light cuts, including supersymmetry breaking if applicable",
+      "dressing": "explicit light amplitudes and tree/contact interference in every helicity and external-state channel, with finite-resolution and threshold conventions"
+    },
+    "matching": {
+      "coordinate_order": ["g0", "g2", "g3", "g4"],
+      "mass_powers": [6, 10, 12, 14],
+      "basis": ["1", "s^2+t^2+u^2", "stu", "(s^2+t^2+u^2)^2"],
+      "normalization": "strip 8 pi G_N and the MHV spinor factor, reference invariants in M_gap^2; supply common conventions and signs",
+      "additional_channels": "a3, f0, same-vacuum matter coefficients and coupled helicity or flavor amplitudes; document any vanishing from applicable Ward identities",
+      "amplitude": "tree plus threshold and finite analytic loop matching of the actual compact background, with subtractions and cross-checks"
+    },
+    "scheme_conversion": {
+      "input": "delta g_scheme between UV matching prescription (e.g. keyhole) and the requested finite-transfer light subtraction, including all local analytic finite differences",
+      "method": "cross-evaluate finite light amplitudes at shared kinematics, including transferable pole and logarithm conventions",
+      "status": "OPEN. A cusp log slope alone does not supply a finite conversion."
+    },
+    "error_set": {
+      "inputs": ["gap and scales", "geometry and moduli", "finite matching", "scheme conversion",
+                 "light thresholds", "loop truncation and higher local terms", "basis and conventions",
+                 "numeric interval error", "continuum mass and spin enclosures", "cross-channel correlations"],
+      "representation": "joint certified enclosure or equivalent support oracle for parameter and coefficient shifts; preserve correlations and specify coverage"
+    }
+  },
+  "acceptance_test": {
+    "object": "promotion-approved continuum mass and complete-spin island for the same spectrum, lambda and finite-transfer scheme, with jointly imposed MHV, other helicity and matter rows",
+    "membership": "Provide common positive capped spectral witnesses valid for the entire stated joint error set; convex witness interpolation is allowed where normalization, problem parameters and convexity justify it. Recheck all row equalities and both PSD caps.",
+    "validation": "Require physical nearby-control discrimination with margins in the same scheme; checks of a relaxed projection can only reject within their bounded assumptions",
+    "outcomes": {"PASS":"joint robust inclusion certified", "REJECT":"a valid separator excludes the matched error set",
+                 "OPEN":"missing inputs, uncertified overlap, or inadequate test object"},
+    "current_blockers": ["rank-one projected screen admits all three nearby controls",
+                         "joint helicity and matter rows and shared density open",
+                         "finite scheme conversion and full error set open"]
+  }
+}
