@@ -1,0 +1,489 @@
+{
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "branch": "research/wave24-track24j-link1-a3-quadratic-mhv-pilot-2026-12-04",
+  "c5_v21": {
+    "crashed": [],
+    "grade": "READY",
+    "mismatched": [],
+    "records": 85,
+    "scope": "N=8 MHV slice on the frozen 24E rows; replay benchmarks are literal only",
+    "unverified_fixes": []
+  },
+  "controls": {
+    "N8_recovery": "PASS",
+    "NC_beyond_certified_bound": "NOT-APPLICABLE",
+    "NC_beyond_on_null_ray_P1": "PASS",
+    "NC_beyond_on_null_ray_P2": "PASS",
+    "NC_beyond_on_null_ray_P3": "PASS",
+    "NC_beyond_on_null_ray_P4": "PASS",
+    "NC_beyond_slice_P1": "PASS",
+    "NC_beyond_slice_P2": "PASS",
+    "NC_beyond_slice_P3": "PASS",
+    "NC_beyond_slice_P4": "PASS",
+    "NC_factor2_G1": "PASS",
+    "NC_x24h_pattern_G2": "PASS",
+    "PC_DGV_certified_bound": "NOT-APPLICABLE",
+    "PC_DGV_conditional_P1": "PASS",
+    "PC_DGV_conditional_P2": "PASS",
+    "PC_DGV_conditional_P3": "PASS",
+    "PC_DGV_conditional_P4": "PASS",
+    "PC_bosonic_certified_bound": "NOT-APPLICABLE",
+    "PC_bosonic_conditional_P1": "PASS",
+    "PC_bosonic_conditional_P2": "PASS",
+    "PC_bosonic_conditional_P3": "PASS",
+    "PC_bosonic_conditional_P4": "PASS"
+  },
+  "controls_raw": {
+    "N8_recovery": {
+      "expected": "RECOVERED",
+      "observed": "RECOVERED"
+    },
+    "NC_beyond_certified_bound": {
+      "applicable": false
+    },
+    "NC_beyond_on_null_ray_P1": {
+      "expected": "NOT-EXCLUDED",
+      "observed": "NOT-EXCLUDED"
+    },
+    "NC_beyond_on_null_ray_P2": {
+      "expected": "NOT-EXCLUDED",
+      "observed": "NOT-EXCLUDED"
+    },
+    "NC_beyond_on_null_ray_P3": {
+      "expected": "NOT-EXCLUDED",
+      "observed": "NOT-EXCLUDED"
+    },
+    "NC_beyond_on_null_ray_P4": {
+      "expected": "NOT-EXCLUDED",
+      "observed": "NOT-EXCLUDED"
+    },
+    "NC_beyond_slice_P1": {
+      "expected": "EXCLUDED",
+      "observed": "EXCLUDED"
+    },
+    "NC_beyond_slice_P2": {
+      "expected": "EXCLUDED",
+      "observed": "EXCLUDED"
+    },
+    "NC_beyond_slice_P3": {
+      "expected": "EXCLUDED",
+      "observed": "EXCLUDED"
+    },
+    "NC_beyond_slice_P4": {
+      "expected": "EXCLUDED",
+      "observed": "EXCLUDED"
+    },
+    "NC_factor2_G1": {
+      "expected": "FAIL",
+      "observed": "FAIL"
+    },
+    "NC_x24h_pattern_G2": {
+      "expected": "PASS",
+      "observed": "PASS"
+    },
+    "PC_DGV_certified_bound": {
+      "applicable": false
+    },
+    "PC_DGV_conditional_P1": {
+      "expected": "SATISFIED",
+      "observed": "SATISFIED"
+    },
+    "PC_DGV_conditional_P2": {
+      "expected": "SATISFIED",
+      "observed": "SATISFIED"
+    },
+    "PC_DGV_conditional_P3": {
+      "expected": "SATISFIED",
+      "observed": "SATISFIED"
+    },
+    "PC_DGV_conditional_P4": {
+      "expected": "SATISFIED",
+      "observed": "SATISFIED"
+    },
+    "PC_bosonic_certified_bound": {
+      "applicable": false
+    },
+    "PC_bosonic_conditional_P1": {
+      "expected": "SATISFIED",
+      "observed": "SATISFIED"
+    },
+    "PC_bosonic_conditional_P2": {
+      "expected": "SATISFIED",
+      "observed": "SATISFIED"
+    },
+    "PC_bosonic_conditional_P3": {
+      "expected": "SATISFIED",
+      "observed": "SATISFIED"
+    },
+    "PC_bosonic_conditional_P4": {
+      "expected": "SATISFIED",
+      "observed": "SATISFIED"
+    }
+  },
+  "cpu": {
+    "by_part_cpu_s": {
+      "A": 261.99,
+      "B": 487.32,
+      "C": 0.35,
+      "R": 5.77
+    },
+    "core_hours": 0.2098,
+    "remote_usd": 0,
+    "total_cpu_s": 755.43
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "MAJOR",
+      "text": "a3^2 channel: the term sits in the dispersion channel s = t_B, so cf3 rows carry <q> (R1 313/2500, R2 629/20000) and cf5 rows vanish exactly; X24H X01 and the brief's G2 premise (R3/R4 <1/q> = 9.95/39.3, R1/R2 = 0) use the swapped map. G2 as worded FAILS (structural)."
+    },
+    {
+      "id": "F02",
+      "severity": "MAJOR",
+      "text": "No finite joint |a3| bound exists on the frozen four rows on any lambda piece: [C] is certified regular (G3 Krawczyk tiling), c != 0 and the pure-GR origin is inner (G0), so the null ray (-A C^-1 c, A) lies in the island for every A >= 0. G4 OPEN-structural on P1-P4, in either transcription."
+    },
+    {
+      "id": "F03",
+      "severity": "VERIFIED_PASS",
+      "text": "H10 closed: rigorous arb cell enclosure of the F35 hard remainder; the pure-GR origin is strictly inside B1/lambda_hi on P1-P4 (G0 PASS)."
+    },
+    {
+      "id": "F04",
+      "severity": "MINOR",
+      "text": "24H controls.hard_numeric and X24H h10_numeric integrate F35 with kernel s^-(k+2); the 24E row kernel is s^-k. Both conventions close H10; the X24H table is reproduced under its own kernel."
+    },
+    {
+      "id": "F05",
+      "severity": "VERIFIED_PASS",
+      "text": "G1: exact transcription; BKZ (6.12) a3^2 coefficient -1; bosonic (6.7) inside (6.13); the factor-2 mis-normalization fails G1."
+    },
+    {
+      "id": "F06",
+      "severity": "VERIFIED_PASS",
+      "text": "G3: 24E's four Krawczyk boxes (83,234 leaves) and 24H's Wilson widths replay exactly; N=8 recovery control holds."
+    },
+    {
+      "id": "F07",
+      "severity": "VERIFIED_PASS",
+      "text": "C5 v2.1: all pre-registered classes met on 17 + 20 + 15 + 25 + 8 records; X02, X03, X04 and X06 each verified by a measured check."
+    },
+    {
+      "id": "F08",
+      "severity": "MINOR",
+      "text": "X04 confirmed: 24H's replay provenance path inputs/24e/c5_runs.json does not exist at 1c9930b; v2.1 binds (commit, repo_path) verified by git or an explicit sha256-only binding."
+    },
+    {
+      "id": "F09",
+      "severity": "OPEN",
+      "text": "Conditional |a3| ranges (g = 0 slice, box-conditional) are diagnostics, not certificates."
+    },
+    {
+      "id": "F10",
+      "severity": "OPEN",
+      "text": "L1-g stays OPEN (no Standard Model content, no a3 entry); next computation selected by rule."
+    },
+    {
+      "id": "F11",
+      "severity": "MINOR",
+      "text": "X24H's indicative |a3| 52.7 (lambda 1/1600) to 13.2 (1/100) is a g = 0 slice bound on R3 under the swapped map. Under the frozen convention the same slice gives |a3| <= 508.8 (P1) to 179.9 (P4) through R1, with certified inner reach 24.3 to 8.0; none of these is a joint bound."
+    }
+  ],
+  "g1": {
+    "bkz_612_a3sq_coefficient": "-1",
+    "bosonic_613_slack_lower": "2202056903097/500000000000",
+    "label_map_24e_bkz": true,
+    "n8_slice_a3_zero": true,
+    "row_residue_identity": true,
+    "soft_part_matches_24e_f_A": true,
+    "unit_coefficient": true
+  },
+  "g1_factor2": {
+    "bkz_612_a3sq_coefficient": "-2",
+    "bosonic_613_slack_lower": "1702056903097/500000000000",
+    "label_map_24e_bkz": true,
+    "n8_slice_a3_zero": true,
+    "row_residue_identity": true,
+    "soft_part_matches_24e_f_A": true,
+    "unit_coefficient": false
+  },
+  "g2": {
+    "coefficients": {
+      "R1": "313/2500",
+      "R2": "629/20000",
+      "R3": "0",
+      "R4": "0"
+    },
+    "x24h_pattern_swapped_map": {
+      "R1": {
+        "residue": "0",
+        "smeared_float": 0.0
+      },
+      "R2": {
+        "residue": "0",
+        "smeared_float": 0.0
+      },
+      "R3": {
+        "residue": "1/q",
+        "smeared_float": 9.953350409792296
+      },
+      "R4": {
+        "residue": "1/q",
+        "smeared_float": 39.29277671854758
+      }
+    }
+  },
+  "g3": {
+    "P1": {
+      "equal": true,
+      "sub_boxes_replayed": 4096,
+      "tiled": true,
+      "worst_rho_bound": 0.23509358172369846
+    },
+    "P2": {
+      "equal": true,
+      "sub_boxes_replayed": 12673,
+      "tiled": true,
+      "worst_rho_bound": 0.24999930335420076
+    },
+    "P3": {
+      "equal": true,
+      "sub_boxes_replayed": 20492,
+      "tiled": true,
+      "worst_rho_bound": 0.24999811001450095
+    },
+    "P4": {
+      "equal": true,
+      "sub_boxes_replayed": 45973,
+      "tiled": true,
+      "worst_rho_bound": 0.24999996936037852
+    }
+  },
+  "g3_leaves_total": 83234,
+  "g3_widths_24h_equal": true,
+  "g4": {
+    "P1": {
+      "box_conditional_A_upper": "4111406527769/1000000",
+      "box_conditional_abs_a3_upper": "2027660359/1000000",
+      "label": "CONDITIONAL: slice bounds fix g = 0; box bound assumes 24E's a3 = 0 boxes",
+      "ray": true,
+      "slice_g0_inner_A_reach": "294231167/500000",
+      "slice_g0_inner_abs_a3_reach": "12129121/500000",
+      "slice_g0_inner_rows_without_a3_clear": true,
+      "slice_g0_outer_A_upper": "258869391781/1000000",
+      "slice_g0_outer_abs_a3_upper": "508792091/1000000",
+      "slice_g0_outer_row": "R1"
+    },
+    "P2": {
+      "box_conditional_A_upper": "484831573103/125000",
+      "box_conditional_abs_a3_upper": "492357377/250000",
+      "label": "CONDITIONAL: slice bounds fix g = 0; box bound assumes 24E's a3 = 0 boxes",
+      "ray": true,
+      "slice_g0_inner_A_reach": "36549601/125000",
+      "slice_g0_inner_abs_a3_reach": "8549807/500000",
+      "slice_g0_inner_rows_without_a3_clear": true,
+      "slice_g0_outer_A_upper": "129436530249/1000000",
+      "slice_g0_outer_abs_a3_upper": "44971611/125000",
+      "slice_g0_outer_row": "R1"
+    },
+    "P3": {
+      "box_conditional_A_upper": "3312468977617/1000000",
+      "box_conditional_abs_a3_upper": "36400379/20000",
+      "label": "CONDITIONAL: slice bounds fix g = 0; box bound assumes 24E's a3 = 0 boxes",
+      "ray": true,
+      "slice_g0_inner_A_reach": "142529687/1000000",
+      "slice_g0_inner_abs_a3_reach": "11938579/1000000",
+      "slice_g0_inner_rows_without_a3_clear": true,
+      "slice_g0_outer_A_upper": "32360966921/500000",
+      "slice_g0_outer_abs_a3_upper": "254405059/1000000",
+      "slice_g0_outer_row": "R1"
+    },
+    "P4": {
+      "box_conditional_A_upper": "2526159474159/1000000",
+      "box_conditional_abs_a3_upper": "317877931/200000",
+      "label": "CONDITIONAL: slice bounds fix g = 0; box bound assumes 24E's a3 = 0 boxes",
+      "ray": true,
+      "slice_g0_inner_A_reach": "6392741/100000",
+      "slice_g0_inner_abs_a3_reach": "7995461/1000000",
+      "slice_g0_inner_rows_without_a3_clear": true,
+      "slice_g0_outer_A_upper": "16184152177/500000",
+      "slice_g0_outer_abs_a3_upper": "35982387/200000",
+      "slice_g0_outer_row": "R1"
+    }
+  },
+  "gate_commit": "4424097df18f6f40ae33ff6b90c94d8a8cc8087e",
+  "grades": {
+    "G0": {
+      "grade": "PASS",
+      "kind": null,
+      "reason": "origin inside on all pieces"
+    },
+    "G1": {
+      "grade": "PASS",
+      "kind": null,
+      "reason": "transcription exact"
+    },
+    "G2": {
+      "grade": "FAIL",
+      "kind": "structural",
+      "reason": "channel-swapped pattern: the a3^2 pole sits in the dispersion channel s = t_B, so cf5 rows vanish exactly and cf3 rows carry <q>"
+    },
+    "G2_channel": {
+      "grade": "PASS",
+      "kind": null,
+      "reason": "a3^2 enters at least one frozen row"
+    },
+    "G3": {
+      "grade": "PASS",
+      "kind": null,
+      "reason": "exact replay"
+    },
+    "G4": {
+      "P1": {
+        "grade": "OPEN",
+        "kind": "structural",
+        "reason": "certified unbounded null ray (4 rows, 5 unknowns)"
+      },
+      "P2": {
+        "grade": "OPEN",
+        "kind": "structural",
+        "reason": "certified unbounded null ray (4 rows, 5 unknowns)"
+      },
+      "P3": {
+        "grade": "OPEN",
+        "kind": "structural",
+        "reason": "certified unbounded null ray (4 rows, 5 unknowns)"
+      },
+      "P4": {
+        "grade": "OPEN",
+        "kind": "structural",
+        "reason": "certified unbounded null ray (4 rows, 5 unknowns)"
+      }
+    }
+  },
+  "h10": {
+    "H_diagnostic": {
+      "R1": [
+        "-3766668877851/1000000000000",
+        "392419953333/200000000000"
+      ],
+      "R2": [
+        "-353158501913/125000000000",
+        "763967710979/1000000000000"
+      ],
+      "R3": [
+        "-2215756119851/500000000000",
+        "36282928479/12500000000"
+      ],
+      "R4": [
+        "-2642928078231/1000000000000",
+        "609125206477/500000000000"
+      ]
+    },
+    "H_primary": {
+      "R1": [
+        "-1944286691851/500000000000",
+        "200535276517/250000000000"
+      ],
+      "R2": [
+        "-3813542554799/1000000000000",
+        "-368251240319/1000000000000"
+      ],
+      "R3": [
+        "-3766668877851/1000000000000",
+        "392419953333/200000000000"
+      ],
+      "R4": [
+        "-353158501913/125000000000",
+        "763967710979/1000000000000"
+      ]
+    },
+    "admissible_hard_float": {
+      "P1": 42446.28791205995,
+      "P2": 10576.572712059948,
+      "P3": 2609.1439120599475,
+      "P4": 617.2867120599475
+    },
+    "min_slack": {
+      "P1": "10611081453/200000000",
+      "P2": "2643652653/100000000",
+      "P3": "13035909061/1000000000",
+      "P4": "3076623061/500000000"
+    },
+    "min_slack_diagnostic_kernel": {
+      "P1": "53054231597/1000000000",
+      "P2": "13217087597/500000000",
+      "P3": "3257801597/250000000",
+      "P4": "6143840777/1000000000"
+    }
+  },
+  "l1g": {
+    "grade": "OPEN",
+    "progress": "NO-A3-ENTRY: scoped structural obstruction banked"
+  },
+  "link1_grades_input": {
+    "L1-a": "CERTIFIED",
+    "L1-b": "CERTIFIED",
+    "L1-c": "CERTIFIED",
+    "L1-d": "CONDITIONAL",
+    "L1-e": "CONDITIONAL",
+    "L1-f": "CONDITIONAL",
+    "L1-g": "OPEN"
+  },
+  "link1_verdict": {
+    "reason": "criteria not all certified or artifacts unapproved",
+    "verdict": "LINK1-CONDITIONAL"
+  },
+  "next_step": {
+    "addresses": "G4",
+    "cost_core_h": [
+      "3/10",
+      "1/2"
+    ],
+    "name": "R5 lift: one more cf3 row on [1/2500, 1/64], 5x5 joint Krawczyk with the a3^2 column"
+  },
+  "pilot_label": "PILOT-FAIL [G2-structural, G4-structural]",
+  "pilot_verdict": {
+    "failures": [
+      [
+        "G2",
+        "structural"
+      ],
+      [
+        "G4",
+        "structural"
+      ]
+    ],
+    "g4_pass_pieces": [],
+    "stop_rule": false,
+    "verdict": "PILOT-FAIL"
+  },
+  "sensitivity_label": "PILOT-FAIL [G4-structural]",
+  "sensitivity_verdict": {
+    "failures": [
+      [
+        "G4",
+        "structural"
+      ]
+    ],
+    "g4_pass_pieces": [],
+    "stop_rule": false,
+    "verdict": "PILOT-FAIL"
+  },
+  "severity_tally": {
+    "MAJOR": 2,
+    "MINOR": 3,
+    "OPEN": 2,
+    "VERIFIED_PASS": 4
+  },
+  "track": "24J",
+  "x5_float_probe": {
+    "N5_assumed": 51.916810971,
+    "N5_rule": "assumed equal to the largest frozen N_f (no R5 support certificate exists)",
+    "abs_a3_bound_lambda_1/100": 704.6205544083796,
+    "abs_a3_bound_lambda_1/1600": 2818.4822176335183,
+    "b5": "1/64",
+    "cond": 17359.695339136262,
+    "finite": true,
+    "label": "NUMERICAL float probe at tree level with an assumed N5; not a certificate"
+  }
+}

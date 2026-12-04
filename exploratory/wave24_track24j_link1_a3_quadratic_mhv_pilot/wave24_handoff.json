@@ -1,0 +1,123 @@
+{
+  "a3_abs_box_conditional_upper": {
+    "P1": "2027660359/1000000",
+    "P2": "492357377/250000",
+    "P3": "36400379/20000",
+    "P4": "317877931/200000"
+  },
+  "a3_abs_slice_inner_reach_certified": {
+    "P1": "12129121/500000",
+    "P2": "8549807/500000",
+    "P3": "11938579/1000000",
+    "P4": "7995461/1000000"
+  },
+  "a3_abs_slice_outer_upper_conditional": {
+    "P1": "508792091/1000000",
+    "P2": "44971611/125000",
+    "P3": "254405059/1000000",
+    "P4": "35982387/200000"
+  },
+  "a3sq_row_coefficients": {
+    "R1": "313/2500",
+    "R2": "629/20000",
+    "R3": "0",
+    "R4": "0"
+  },
+  "branch": "research/wave24-track24j-link1-a3-quadratic-mhv-pilot-2026-12-04",
+  "c5_v21_grade": "READY",
+  "c5_v21_records": 85,
+  "cpu_core_hours": 0.2098,
+  "files": {
+    "c5": [
+      "c5_interface_v21.py",
+      "c5/replay_v21.json",
+      "c5/records/"
+    ],
+    "cpu_ledger": "results/cpu_ledger.json",
+    "decisions": "decisions.tsv",
+    "design_gate": "design_gate.json",
+    "figures": [
+      "figures/fig_h10_enclosure.pdf",
+      "figures/fig_a3_conditional.pdf",
+      "figures/fig_null_ray.pdf"
+    ],
+    "h10": "h10/enclosure.json",
+    "lean": [
+      "lean/Pilot24J.lean",
+      "lean/status.json"
+    ],
+    "pilot": [
+      "pilot/transcription.json",
+      "pilot/g3_replay.json",
+      "pilot/g4.json"
+    ],
+    "report": "report.md",
+    "reproduce": "reproduce.py",
+    "results": "results.json",
+    "tests": "test_wave24j.py",
+    "verdict_code": "verdict.py"
+  },
+  "g3_leaves_total": 83234,
+  "gate_commit": "4424097df18f6f40ae33ff6b90c94d8a8cc8087e",
+  "gate_grades": {
+    "G0": "PASS",
+    "G1": "PASS",
+    "G2": "FAIL-structural",
+    "G2_channel": "PASS",
+    "G3": "PASS",
+    "G4": {
+      "P1": "OPEN-structural",
+      "P2": "OPEN-structural",
+      "P3": "OPEN-structural",
+      "P4": "OPEN-structural"
+    }
+  },
+  "h10_H_enclosure": {
+    "R1": [
+      "-1944286691851/500000000000",
+      "200535276517/250000000000"
+    ],
+    "R2": [
+      "-3813542554799/1000000000000",
+      "-368251240319/1000000000000"
+    ],
+    "R3": [
+      "-3766668877851/1000000000000",
+      "392419953333/200000000000"
+    ],
+    "R4": [
+      "-353158501913/125000000000",
+      "763967710979/1000000000000"
+    ]
+  },
+  "h10_min_origin_slack": {
+    "P1": "10611081453/200000000",
+    "P2": "2643652653/100000000",
+    "P3": "13035909061/1000000000",
+    "P4": "3076623061/500000000"
+  },
+  "l1g": "OPEN",
+  "l1g_progress": "NO-A3-ENTRY: scoped structural obstruction banked",
+  "link1_verdict": "LINK1-CONDITIONAL",
+  "next_step": "R5 lift: one more cf3 row on [1/2500, 1/64], 5x5 joint Krawczyk with the a3^2 column",
+  "next_step_cost_core_h": [
+    "3/10",
+    "1/2"
+  ],
+  "null_ray_certified": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true
+  },
+  "pilot_verdict": "PILOT-FAIL [G2-structural, G4-structural]",
+  "remote_usd": 0,
+  "sensitivity_verdict": "PILOT-FAIL [G4-structural]",
+  "severity_tally": {
+    "MAJOR": 2,
+    "MINOR": 3,
+    "OPEN": 2,
+    "VERIFIED_PASS": 4
+  },
+  "track": "24J"
+}
