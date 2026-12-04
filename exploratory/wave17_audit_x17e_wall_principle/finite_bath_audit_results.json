@@ -1,0 +1,96 @@
+{
+ "parameters": {
+  "step_M": 0.0001220703125,
+  "eta_M": 0.000244140625,
+  "cutoff_M": 512,
+  "lines": 4194304,
+  "frequencies_per_band": 24
+ },
+ "events": {
+  "GW150914": {
+   "families": {
+    "Ohmic": {
+     "direct_max_relative_error": 0.002490013074406837,
+     "argmax_detuning": 1.9993405426195365,
+     "t17e_bound": 0.002492988653948905,
+     "t17e_sampled_max": 0.002491164984560352,
+     "within_bound": true,
+     "below_0p26_percent": true,
+     "min_Re_Z_windowed": 0.9999927217756478,
+     "n_frequencies": 24
+    },
+    "Drude_W0.1": {
+     "direct_max_relative_error": 0.002442435003962684,
+     "argmax_detuning": 0.0,
+     "t17e_bound": 0.002442453979228053,
+     "t17e_sampled_max": 0.0024420320173329122,
+     "within_bound": true,
+     "below_0p26_percent": true,
+     "min_Re_Z_windowed": 0.0025014828392102904,
+     "n_frequencies": 24
+    },
+    "Drude_W1": {
+     "direct_max_relative_error": 0.00025105569609484846,
+     "argmax_detuning": 0.0,
+     "t17e_bound": 0.0002510786470774217,
+     "t17e_sampled_max": 0.0002510531047150668,
+     "within_bound": true,
+     "below_0p26_percent": true,
+     "min_Re_Z_windowed": 0.20013598912705646,
+     "n_frequencies": 24
+    }
+   },
+   "sec_per_M": 0.00033877034184371307,
+   "recurrence_M_4pi_over_Delta": 102943.70807283034,
+   "recurrence_s_recomputed": 34.87427517449214,
+   "sign_reversed_revival_s_2pi_over_Delta": 17.43713758724607,
+   "train_end_M": 2685.801671343285,
+   "first_revival_over_train_end": 19.164428477949336,
+   "window_weight_at_train_end": 0.5190716773691539,
+   "unwindowed_lattice_factor_at_train_end_minus_1": 0.004492830604011511
+  },
+  "GW190519_153544": {
+   "families": {
+    "Ohmic": {
+     "direct_max_relative_error": 0.002381645172483141,
+     "argmax_detuning": 1.9098786477050442,
+     "t17e_bound": 0.0023817470497634833,
+     "t17e_sampled_max": 0.002381645172483023,
+     "within_bound": true,
+     "below_0p26_percent": true,
+     "min_Re_Z_windowed": 0.9999927217756478,
+     "n_frequencies": 24
+    },
+    "Drude_W0.1": {
+     "direct_max_relative_error": 0.002442435003962684,
+     "argmax_detuning": 0.0,
+     "t17e_bound": 0.002442453813341417,
+     "t17e_sampled_max": 0.0024422019062653576,
+     "within_bound": true,
+     "below_0p26_percent": true,
+     "min_Re_Z_windowed": 0.002740647072153478,
+     "n_frequencies": 24
+    },
+    "Drude_W1": {
+     "direct_max_relative_error": 0.00025105569609484846,
+     "argmax_detuning": 0.0,
+     "t17e_bound": 0.0002510769769800867,
+     "t17e_sampled_max": 0.0002510500951271383,
+     "within_bound": true,
+     "below_0p26_percent": true,
+     "min_Re_Z_windowed": 0.21519327475337607,
+     "n_frequencies": 24
+    }
+   },
+   "sec_per_M": 0.00071636340333168,
+   "recurrence_M_4pi_over_Delta": 102943.70807283034,
+   "recurrence_s_recomputed": 73.74510506663569,
+   "sign_reversed_revival_s_2pi_over_Delta": 36.872552533317844,
+   "train_end_M": 2975.6936215237442,
+   "first_revival_over_train_end": 17.297430644105862,
+   "window_weight_at_train_end": 0.4836045747200706,
+   "unwindowed_lattice_factor_at_train_end_minus_1": 0.005518985497224405
+  }
+ },
+ "passivity_min_Re_Z_Drude_W0p1_over_real_k": 0.0011125737984769364
+}

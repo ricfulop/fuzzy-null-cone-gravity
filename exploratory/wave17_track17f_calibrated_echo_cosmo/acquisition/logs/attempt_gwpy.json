@@ -1,0 +1,62 @@
+[
+ {
+  "route": "gwpy",
+  "event": "GW150914",
+  "detector": "H1",
+  "utc": "2026-12-03T13:24:25Z",
+  "client_version": "4.1.0",
+  "outcome": "error",
+  "error": "GetExceptionGroup: failed to get data from any source (1 sub-exception)",
+  "trace_tail": [
+   "    | tenacity.RetryError: RetryError[<Future at 0x10ab9aae0 state=finished raised ReadTimeout>]",
+   "    | Error getting data from gwosc [1/1]",
+   "    +------------------------------------"
+  ],
+  "seconds": 180.8
+ },
+ {
+  "route": "gwpy",
+  "event": "GW150914",
+  "detector": "L1",
+  "utc": "2026-12-03T13:27:26Z",
+  "client_version": "4.1.0",
+  "outcome": "error",
+  "error": "GetExceptionGroup: failed to get data from any source (1 sub-exception)",
+  "trace_tail": [
+   "    | tenacity.RetryError: RetryError[<Future at 0x10ebc9cd0 state=finished raised ReadTimeout>]",
+   "    | Error getting data from gwosc [1/1]",
+   "    +------------------------------------"
+  ],
+  "seconds": 135.1
+ },
+ {
+  "route": "gwpy",
+  "event": "GW190519_153544",
+  "detector": "H1",
+  "utc": "2026-12-03T13:29:41Z",
+  "client_version": "4.1.0",
+  "outcome": "error",
+  "error": "GetExceptionGroup: failed to get data from any source (1 sub-exception)",
+  "trace_tail": [
+   "    | tenacity.RetryError: RetryError[<Future at 0x10eabf440 state=finished returned Response>]",
+   "    | Error getting data from gwosc [1/1]",
+   "    +------------------------------------"
+  ],
+  "seconds": 90.1
+ },
+ {
+  "route": "gwpy",
+  "event": "GW190519_153544",
+  "detector": "L1",
+  "utc": "2026-12-03T13:31:11Z",
+  "client_version": "4.1.0",
+  "outcome": "error",
+  "error": "GetExceptionGroup: failed to get data from any source (1 sub-exception)",
+  "trace_tail": [
+   "    | tenacity.RetryError: RetryError[<Future at 0x10e651ac0 state=finished returned Response>]",
+   "    | Error getting data from gwosc [1/1]",
+   "    +------------------------------------"
+  ],
+  "seconds": 12.5
+ }
+]

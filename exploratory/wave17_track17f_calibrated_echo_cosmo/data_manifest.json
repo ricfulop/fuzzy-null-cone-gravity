@@ -1,0 +1,590 @@
+{
+ "cache_root": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/observational_datasets_cache",
+ "note": "Paths are relative to cache_root unless an entry names another root (scratch = the artifacts directory, cache = the Track 17F cache). No raw strain is committed.",
+ "inputs": {
+  "strain_GW150914_H1_4096": {
+   "relative_path": "gwosc_long_strain_w17f/GW150914_H1/H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+   "gwosc_url": "https://www.gw-openscience.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+   "retrieved_from": "https://web.archive.org/web/20221227190330id_/https://www.gw-openscience.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+   "route": "Internet Archive capture (2022-12-27) of the GWOSC event-API 4,096 s file; payload SHA-1 equals the capture's CDX digest W62F2WSHOCMOMDMO4SW6YJ4O637K5DAI",
+   "role": "primary echo data",
+   "sha256": "8ef8b762cff53b422429c474b1e35a6d9bfa86f3ed0c0d3e855f599781390a27",
+   "bytes": 130158262,
+   "status": "present"
+  },
+  "strain_GW150914_L1_4096": {
+   "relative_path": "gwosc_long_strain_w17f/GW150914_L1/L-L1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+   "gwosc_url": "https://www.gw-openscience.org/eventapi/json/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+   "retrieved_from": "https://web.archive.org/web/20221227193004id_/https://www.gw-openscience.org/eventapi/json/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+   "route": "Internet Archive capture (2022-12-27) of the GWOSC event-API 4,096 s file; payload SHA-1 equals the capture's CDX digest SPMYFDLXW3PN2Z644FNVD4IBO5YQM434",
+   "role": "primary echo data",
+   "sha256": "bdd2dca270ad5205355b35d1a0da764c3927650917d971a10ecc6113efe4ebf4",
+   "bytes": 125865927,
+   "status": "present"
+  },
+  "strain_GW190519_H1_4096": {
+   "relative_path": "gwosc_long_strain_w17f/GW190519_H1_osdf/H-H1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5",
+   "gwosc_url": "https://gwosc.org/archive/data/O3a_4KHZ_R1/1241513984/H-H1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5",
+   "retrieved_from": "OSDF caches, namespace /gwdata/O3a/strain.4k/hdf.v1/H1/1241513984/ (see strain_acquisition.json)",
+   "route": "GWOSC O3a bulk 4 kHz file served by OSDF caches (origin unreachable)",
+   "role": "primary echo data",
+   "sha256": "f4cf23e2231026afd29f240001ce687c842b54fc0d33df438e446ae2055c5887",
+   "bytes": 129679303,
+   "status": "present"
+  },
+  "strain_GW190519_L1_4096": {
+   "relative_path": "gwosc_long_strain_w17f/GW190519_L1_osdf/L-L1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5",
+   "gwosc_url": "https://gwosc.org/archive/data/O3a_4KHZ_R1/1241513984/L-L1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5",
+   "retrieved_from": "OSDF caches, namespace /gwdata/O3a/strain.4k/hdf.v1/L1/1241513984/ (see strain_acquisition.json)",
+   "route": "GWOSC O3a bulk 4 kHz file served by OSDF caches (origin unreachable)",
+   "role": "primary echo data",
+   "sha256": "669cbdd31823c516c34556cb39b14842dfc6547325731f8c472a44f109ec6239",
+   "bytes": 114033381,
+   "status": "present"
+  },
+  "mirror_GW190519_H1_16k": {
+   "relative_path": "gwosc_long_strain_w17f/GW190519_hf_parquet_extract/H1_1242312704_1242316800_16k.npy",
+   "gwosc_url": "https://gwosc.org/archive/data/O3a_16KHZ_R1/1241513984/H-H1_GWOSC_O3a_16KHZ_R1-1242312704-4096.hdf5",
+   "retrieved_from": "https://huggingface.co/datasets/astro-legacy-archive/gwosc-o3a-strain (H1-1242177536-1242488832-Strain.parquet, row groups 2112-2175, dataset sha c170a66f0768ea9aeaa97c65ba5a8e1d8bda8906)",
+   "route": "third-party parquet re-encoding of the GWOSC 16 kHz bulk files; cross-check only",
+   "role": "cross-check",
+   "sha256": "663583ee989d6423c2ea704e1f1dc819c7e6687de2b14d97cdf1a973391e83ae",
+   "bytes": 536871040,
+   "status": "present"
+  },
+  "mirror_GW190519_L1_16k": {
+   "relative_path": "gwosc_long_strain_w17f/GW190519_hf_parquet_extract/L1_1242312704_1242316800_16k.npy",
+   "gwosc_url": "https://gwosc.org/archive/data/O3a_16KHZ_R1/1241513984/L-L1_GWOSC_O3a_16KHZ_R1-1242312704-4096.hdf5",
+   "retrieved_from": "https://huggingface.co/datasets/astro-legacy-archive/gwosc-o3a-strain (L1-1242275840-1242316800-Strain.parquet, row groups 576-639)",
+   "route": "third-party parquet re-encoding of the GWOSC 16 kHz bulk files; cross-check only",
+   "role": "cross-check",
+   "sha256": "755ebb1214a3ad1da28fd5f4d37cfec30fabe90b0e57de43f4d00a389ace6ba9",
+   "bytes": 536871040,
+   "status": "present"
+  },
+  "gwosc32_GW150914_H1": {
+   "relative_path": "ligo_gwosc/GW150914_H1_32s_4khz.hdf5",
+   "gwosc_url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5",
+   "role": "validation of the long files",
+   "sha256": "c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9",
+   "bytes": 1040781,
+   "status": "present"
+  },
+  "gwosc32_GW150914_L1": {
+   "relative_path": "ligo_gwosc/GW150914_L1_32s_4khz.hdf5",
+   "gwosc_url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126259447-32.hdf5",
+   "role": "validation of the long files",
+   "sha256": "9d65bde82f7ec035bea4c02228bce4acb3dcaae774c047edce71ef2ad64f1cc4",
+   "bytes": 1007262,
+   "status": "present"
+  },
+  "gwosc32_GW190519_H1": {
+   "relative_path": "wave14_echo/GW190519_153544_H1.h5",
+   "gwosc_url": "https://gwosc.org/eventapi/json/GWTC-2.1-confident/GW190519_153544/v2/H-H1_GWOSC_4KHZ_R1-1242315347-32.hdf5",
+   "role": "validation of the long files",
+   "sha256": "148b1ee22c37cdf432f2c3cf1aabe62115e1e349133d66ce48438f07e1172c2d",
+   "bytes": 1036985,
+   "status": "present"
+  },
+  "gwosc32_GW190519_L1": {
+   "relative_path": "wave14_echo/GW190519_153544_L1.h5",
+   "gwosc_url": "https://gwosc.org/eventapi/json/GWTC-2.1-confident/GW190519_153544/v2/L-L1_GWOSC_4KHZ_R1-1242315347-32.hdf5",
+   "role": "validation of the long files",
+   "sha256": "148e6bf0b7dd65f020d44840f9b7be03a5785ff22dd557fc872d7d6fdfdb0548",
+   "bytes": 1038298,
+   "status": "present"
+  },
+  "gwosc_meta_GW150914": {
+   "relative_path": "ligo_gwosc/GW150914_meta.json",
+   "gwosc_url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3",
+   "role": "event GPS",
+   "sha256": "1ce014e3277cc6ef491daa48250465eefda026f2b974d2a15bb8c6ea5596e37e",
+   "bytes": 13903,
+   "status": "present"
+  },
+  "gwosc_meta_GW190519": {
+   "relative_path": "wave14_echo/GW190519_153544.json",
+   "gwosc_url": "https://gwosc.org/eventapi/json/GWTC-2.1-confident/GW190519_153544/v2",
+   "role": "event GPS",
+   "sha256": "9f560f5a483bac9c24b46dd401f3986d723bcb5580b6806cf48c2a8d5ebbd5a3",
+   "bytes": 18746,
+   "status": "present"
+  },
+  "pe_GW190519_gwtc2p1_mixed_cosmo": {
+   "relative_path": "pe_samples_w17f/GW190519_gwtc2p1/IGWN-GWTC2p1-v2-GW190519_153544_PEDataRelease_mixed_cosmo.h5",
+   "gwosc_url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190519_153544_PEDataRelease_mixed_cosmo.h5/content",
+   "md5_published": "11bd2027d08efa5f5070327f54451053",
+   "role": "joint remnant posterior",
+   "sha256": "f91c002bf821b1614446628bd00b866c7b99f0a848043edf81114f57756e4315",
+   "bytes": 54066987,
+   "status": "present"
+  },
+  "pe_GW150914_gwtc1": {
+   "relative_path": "pe_samples_w17f/GW150914_gwtc1/GW150914_GWTC-1.hdf5",
+   "gwosc_url": "https://dcc.ligo.org/public/0157/P1800370/005/GW150914_GWTC-1.hdf5",
+   "role": "joint remnant posterior",
+   "sha256": "21fc54453e73df01340fcfe11fa69972699e68f4196a04fbb04e5e8907e874cb",
+   "bytes": 7026464,
+   "status": "present"
+  },
+  "desi_dr2_mean": {
+   "relative_path": "bao/desi_dr2_bao_mean.txt",
+   "gwosc_url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/master/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+   "role": "DESI DR2 BAO",
+   "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+   "bytes": 472,
+   "status": "present"
+  },
+  "desi_dr2_cov": {
+   "relative_path": "bao/desi_dr2_bao_cov.txt",
+   "gwosc_url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/master/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+   "role": "DESI DR2 BAO",
+   "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+   "bytes": 2547,
+   "status": "present"
+  },
+  "desy5_hd": {
+   "relative_path": "sn/DES-SN5YR_HD.csv",
+   "gwosc_url": "https://raw.githubusercontent.com/CobayaSampler/sn_data/master/DESY5/DES-SN5YR_HD.csv",
+   "role": "SN",
+   "sha256": "95ab1e9f5460a056de37d2b4e28df73ce0c7fd471baba9fb37f1667f41b7901c",
+   "bytes": 91860,
+   "status": "present"
+  },
+  "desy5_cov": {
+   "relative_path": "sn/DES-SN5YR_covsys_000.txt",
+   "gwosc_url": "https://raw.githubusercontent.com/CobayaSampler/sn_data/master/DESY5/covsys_000.txt",
+   "role": "SN",
+   "sha256": "a9e8deeb219375dcb507eaff261eede8314175729be41dae18235a817f68a474",
+   "bytes": 53523861,
+   "status": "present"
+  },
+  "pantheon_dat": {
+   "relative_path": "sn/Pantheon+SH0ES.dat",
+   "gwosc_url": "https://raw.githubusercontent.com/CobayaSampler/sn_data/master/PantheonPlus/Pantheon+SH0ES.dat",
+   "role": "SN",
+   "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+   "bytes": 579283,
+   "status": "present"
+  },
+  "pantheon_cov": {
+   "relative_path": "sn/Pantheon+SH0ES_STAT+SYS.cov",
+   "gwosc_url": "https://raw.githubusercontent.com/CobayaSampler/sn_data/master/PantheonPlus/Pantheon+SH0ES_STAT+SYS.cov",
+   "role": "SN",
+   "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+   "bytes": 33284960,
+   "status": "present"
+  },
+  "plik_lite_cobaya": {
+   "root": "scratch",
+   "relative_path": "wave16-audit-x16f-downloads/cobaya_pliklite/plik_lite_2018_AL.zip",
+   "url": "https://github.com/CobayaSampler/planck_native_data/releases/download/v1/plik_lite_2018_AL.zip",
+   "role": "Planck 2018 plik-lite TTTEEE (X16F hash-pinned copy)",
+   "sha256": "06304103221bc692e280fb4ac92b9834fd3f6e2e27a7926fed71aadfabc08fe7",
+   "bytes": 1546224,
+   "status": "present"
+  },
+  "plik_lite_prince": {
+   "root": "scratch",
+   "relative_path": "wave16-audit-x16f-downloads/prince/planck-lite.zip",
+   "url": "https://codeload.github.com/heatherprince/planck-lite-py/zip/2c0d0f67e59ce781654cf62dd7fb10757b0e60be",
+   "role": "two low-l TT bins (X16F hash-pinned copy)",
+   "sha256": "86c511792c6d09fcbd9b19e6c6ca862b97b1cfc8061b59415a5508f2812242fb",
+   "bytes": 3204121,
+   "status": "present"
+  },
+  "simall_lowE": {
+   "root": "scratch",
+   "relative_path": "wave16-audit-x16f-downloads/native/planck_2018_lowE.zip",
+   "url": "https://github.com/CobayaSampler/planck_native_data/releases/download/v1/planck_2018_lowE.zip",
+   "role": "SimAll low-l EE (X16F hash-pinned copy)",
+   "sha256": "7537a97805952b862198b4319bf2dbc286200b945631f96583f254fd42a4183c",
+   "bytes": 841455,
+   "status": "present"
+  },
+  "pr4_lensing_src": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/pr4_lensing_src/e08f1dc256f0c442662a708eb22e2cb488408fee",
+   "url": "https://codeload.github.com/carronj/planck_PR4_lensing/zip/e08f1dc256f0c442662a708eb22e2cb488408fee",
+   "role": "Planck PR4 lensing reconstruction (PS1 dataset, CMBlikes format)",
+   "sha256": "23cef40930ffc0432a3b4465ffba1e52daafeccac7c633d0febdb95615eca4c6",
+   "bytes": 15674789,
+   "status": "present"
+  },
+  "sn_data_union3": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/sn_union3/61d96434cafc2770928322c38e5a750e686368ae",
+   "url": "https://codeload.github.com/CobayaSampler/sn_data/zip/61d96434cafc2770928322c38e5a750e686368ae",
+   "role": "Union3 (UNITY1.5) binned SN distance moduli and covariance",
+   "sha256": "6936cee25f63d087d44948cc98a653e068750f2f24efb195d5c41c3b7bceb324",
+   "bytes": 60725538,
+   "status": "present"
+  },
+  "act_dr6_lenslike_src": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/act_dr6_lenslike_src/5d54308ec60acbf545fd4e46a10091cc6f8a2237",
+   "url": "https://codeload.github.com/ACTCollaboration/act_dr6_lenslike/zip/5d54308ec60acbf545fd4e46a10091cc6f8a2237",
+   "role": "ACT DR6 lensing likelihood code (read as reference, not run)",
+   "sha256": "1e2d6b1124216e95ed80945c312fe164ec86e9e4582be8f305e5b74e6ea594ef",
+   "bytes": 19241,
+   "status": "present"
+  },
+  "act_dr6_lite_src": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/act_dr6_lite_src/627aeafb88ae5ad1aa66b406bea2d65cfa66a27d",
+   "url": "https://codeload.github.com/ACTCollaboration/DR6-ACT-lite/zip/627aeafb88ae5ad1aa66b406bea2d65cfa66a27d",
+   "role": "ACT DR6 CMB-only likelihood code (read as reference, not run)",
+   "sha256": "1cef87a6e55db193c113175373c8638f0f2b3cbec3b4f80b049cb8558da5431f",
+   "bytes": 230015,
+   "status": "present"
+  },
+  "cobaya_src": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/cobaya_src/b76b6fed2a6c8c5594c6f92d5058bef10079746a",
+   "url": "https://codeload.github.com/CobayaSampler/cobaya/zip/b76b6fed2a6c8c5594c6f92d5058bef10079746a",
+   "role": "Cobaya likelihood code and reference tests (read, not run)",
+   "sha256": "30499a9422a82ff9aedfddae966ae5ebeaa176e7a4f5ec389f1885b9f1af7eaf",
+   "bytes": 2062234,
+   "status": "present"
+  },
+  "camspec_npipe": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/camspec_npipe/CamSpec_NPIPE.zip",
+   "url": "https://github.com/CobayaSampler/planck_native_data/releases/download/v1/CamSpec_NPIPE.zip",
+   "role": "Planck PR4 CamSpec 12.6cl TTTEEE data",
+   "sha256": "1978dd0c148a87678b4cf07340401814a3bc81b5cb87dbdccb76565a3a883e15",
+   "bytes": 85421478,
+   "status": "present"
+  },
+  "act_dr6_lensing_data": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/act_dr6_lensing_data/ACT_dr6_likelihood_v1.2.tgz",
+   "url": "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_dr6/likelihood/data/ACT_dr6_likelihood_v1.2.tgz",
+   "role": "ACT DR6 lensing bandpowers, covariances and correction matrices",
+   "sha256": "bbcde3bcacd7c9a97138c4873c8a1217635a18504d15c4f86b1fba39d3601085",
+   "bytes": 361306879,
+   "status": "present"
+  },
+  "act_dr6_cmbonly_data": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/act_dr6_cmbonly_data/dr6_data_cmbonly.tar.gz",
+   "url": "https://lambda.gsfc.nasa.gov/data/act/pspipe/sacc_files/dr6_data_cmbonly.tar.gz",
+   "role": "ACT DR6 CMB-only (foreground-marginalised) SACC file",
+   "sha256": "3f057c2569211ada03759530b74848b322edc3d68d66b6b8c2db0679547dbbd8",
+   "bytes": 286990,
+   "status": "present"
+  },
+  "act_dr6_cmbonly_arrays": {
+   "root": "scratch",
+   "relative_path": "wave17-track17f-downloads/act_dr6_cmbonly_data/act_dr6_cmbonly_arrays.npz",
+   "derived_by": "acquisition/act_lite_to_npz.py (sacc 2.4) from dr6_data_cmbonly.fits",
+   "role": "ACT DR6 CMB-only arrays (data, windows, covariance)",
+   "sha256": "0da6833ca42c380bd5df89bf80b98d9d30ac99d0b0224c36e300404b657c3366",
+   "bytes": 9538496,
+   "status": "present"
+  },
+  "act_dr6_lens_compact": {
+   "root": "cache",
+   "relative_path": "cosmo/act_dr6_lens_compact.npz",
+   "derived_by": "acquisition/act_lens_to_npz.py (log acquisition/logs/act_lens_compact.json)",
+   "role": "ACT DR6 lensing pre-multiplied correction matrices",
+   "sha256": "65663e346437c3277c10a8a44fa742948cc4ad95e36cd322cb1dba7c4e51f821",
+   "bytes": 2894196,
+   "status": "present"
+  },
+  "camspec_npipe_data": {
+   "root": "cache",
+   "relative_path": "cosmo/camspec_npipe_data.npz",
+   "derived_by": "acquisition/camspec_to_npz.py (log acquisition/logs/camspec_npipe_cut.json)",
+   "role": "CamSpec PR4 TTTEEE cut data vector",
+   "sha256": "abdaca953b4197334a76793a4d58c08a06fcd538e3243a5e9ee32d0c2188a796",
+   "bytes": 81280,
+   "status": "present"
+  },
+  "camspec_npipe_chol": {
+   "root": "cache",
+   "relative_path": "cosmo/camspec_npipe_chol.npy",
+   "derived_by": "acquisition/camspec_to_npz.py (log acquisition/logs/camspec_npipe_cut.json)",
+   "role": "Cholesky factor of the cut CamSpec PR4 covariance",
+   "sha256": "8c5b5eee2977935e7de0f11d935ac00fc2a5b3981d2f34004477ed2e62fc18c8",
+   "bytes": 786457928,
+   "status": "present"
+  }
+ },
+ "local_inputs": {
+  "inputs/imr_waveforms_x16f.json": {
+   "source": "git show 847b6f4:exploratory/wave16_audit_x16f_cosmo_echo/imr_waveforms.json",
+   "commit": "847b6f4 (Wave 16 X16F audit; not a descendant of c3c4dca, a0a5f68 or 417c8be)",
+   "content": "IMRPhenomXPHM h+, hx at mass scales 0.95, 1.0, 1.05 (lalsimulation 6.2.0), catalogue medians",
+   "sha256": "96a2ba7fcaaf2f4a561458b5501fa4c9d8b64e5a5e7fbed9510f6c503779b18a",
+   "bytes": 1816257
+  },
+  "kerr16e/echo.py": {
+   "source": "exploratory/wave16_track16e_kerr_wall_response/echo.py",
+   "source_sha256_without_provenance_line": "ff0f2b2f3c03b034eed3838e605afa279782fbbcf52c2df35f39699e47725003",
+   "commit": "7ae8031",
+   "sha256": "54dc993b6b55733da4f2a524f70b605cd06bed6ed63f37bb01b1d3567ca1dc44",
+   "bytes": 13800
+  },
+  "kerr16e/kerr_core.py": {
+   "source": "exploratory/wave16_track16e_kerr_wall_response/kerr_core.py",
+   "source_sha256_without_provenance_line": "cc7815e44e55558d80bd37036d48b344e907ac8c71ef6f2f230404cc90bdde51",
+   "commit": "7ae8031",
+   "sha256": "8ef17e4c3a35bfc2610a451d8c8bb26a9191b4df7f951d9244a446899153343c",
+   "bytes": 6739
+  },
+  "kerr16e/wall_model.py": {
+   "source": "exploratory/wave16_track16e_kerr_wall_response/wall_model.py",
+   "source_sha256_without_provenance_line": "3b02e3c8671ec45de3181ff251b2739bda93f118f974866ef235ccd1547ecb62",
+   "commit": "7ae8031",
+   "sha256": "19883c8702d2d89957c42a3dbf40c5e3597a886bc4cecee73dcffab510d01cf3",
+   "bytes": 14814
+  },
+  "kerr16e/echo_template.json": {
+   "source": "exploratory/wave16_track16e_kerr_wall_response/echo_template.json",
+   "source_sha256": "d0c157a7792198c396bb3cea40b6a88bf7b0060c05975bb5816a9f54a2c3bf4f",
+   "commit": "7ae8031",
+   "sha256": "d0c157a7792198c396bb3cea40b6a88bf7b0060c05975bb5816a9f54a2c3bf4f",
+   "bytes": 238836
+  },
+  "kerr16e/data/bh_grid_a0p69.json": {
+   "source": "exploratory/wave16_track16e_kerr_wall_response/data/bh_grid_a0p69.json",
+   "source_sha256": "c3701e11fecb063577b269ff3c365b171d882b476abd0216857da6ab75f66ad8",
+   "commit": "7ae8031",
+   "sha256": "c3701e11fecb063577b269ff3c365b171d882b476abd0216857da6ab75f66ad8",
+   "bytes": 161736
+  },
+  "kerr16e/data/bh_grid_a0p79.json": {
+   "source": "exploratory/wave16_track16e_kerr_wall_response/data/bh_grid_a0p79.json",
+   "source_sha256": "545b426d3fa4d485356d1b39cb3de073d852e3e202b81273a71e6dff6cdf6d21",
+   "commit": "7ae8031",
+   "sha256": "545b426d3fa4d485356d1b39cb3de073d852e3e202b81273a71e6dff6cdf6d21",
+   "bytes": 161577
+  }
+ },
+ "acquisition_routes": {
+  "brief_order": [
+   "gwosc python client",
+   "gwpy TimeSeries.fetch_open_data",
+   "direct GWOSC bulk URLs",
+   "fallbacks: OSDF caches, Internet Archive, third-party mirror (cross-check only)"
+  ],
+  "route_1_gwosc_client": {
+   "attempts": 4,
+   "succeeded": 0,
+   "client_version": [
+    "0.8.3"
+   ],
+   "errors": [
+    {
+     "event": "GW150914",
+     "detector": "H1",
+     "utc": "2026-12-03T13:13:12Z",
+     "error": "RetryError: RetryError[<Future at 0x10374baa0 state=finished raised ReadTimeout>]",
+     "seconds": 184.3
+    },
+    {
+     "event": "GW150914",
+     "detector": "L1",
+     "utc": "2026-12-03T13:16:16Z",
+     "error": "RetryError: RetryError[<Future at 0x1092d0e60 state=finished raised ReadTimeout>]",
+     "seconds": 173.9
+    },
+    {
+     "event": "GW190519_153544",
+     "detector": "H1",
+     "utc": "2026-12-03T13:19:10Z",
+     "error": "RetryError: RetryError[<Future at 0x103c931d0 state=finished raised ReadTimeout>]",
+     "seconds": 158.6
+    },
+    {
+     "event": "GW190519_153544",
+     "detector": "L1",
+     "utc": "2026-12-03T13:21:49Z",
+     "error": "RetryError: RetryError[<Future at 0x1092e4470 state=finished raised ReadTimeout>]",
+     "seconds": 154.6
+    }
+   ]
+  },
+  "route_2_gwpy_fetch_open_data": {
+   "attempts": 4,
+   "succeeded": 0,
+   "client_version": [
+    "4.1.0"
+   ],
+   "errors": [
+    {
+     "event": "GW150914",
+     "detector": "H1",
+     "utc": "2026-12-03T13:24:25Z",
+     "error": "GetExceptionGroup: failed to get data from any source (1 sub-exception)",
+     "seconds": 180.8
+    },
+    {
+     "event": "GW150914",
+     "detector": "L1",
+     "utc": "2026-12-03T13:27:26Z",
+     "error": "GetExceptionGroup: failed to get data from any source (1 sub-exception)",
+     "seconds": 135.1
+    },
+    {
+     "event": "GW190519_153544",
+     "detector": "H1",
+     "utc": "2026-12-03T13:29:41Z",
+     "error": "GetExceptionGroup: failed to get data from any source (1 sub-exception)",
+     "seconds": 90.1
+    },
+    {
+     "event": "GW190519_153544",
+     "detector": "L1",
+     "utc": "2026-12-03T13:31:11Z",
+     "error": "GetExceptionGroup: failed to get data from any source (1 sub-exception)",
+     "seconds": 12.5
+    }
+   ]
+  },
+  "route_3_direct_gwosc": {
+   "this_track": [
+    {
+     "utc": "2026-12-03T13:36:33Z",
+     "url": "https://gwosc.org/archive/data/O3a_4KHZ_R1/1241513984/H-H1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5",
+     "http_code": "000",
+     "curl_exit": "28",
+     "seconds": "30"
+    },
+    {
+     "utc": "2026-12-03T13:37:03Z",
+     "url": "https://gwosc.org/archive/data/O3a_4KHZ_R1/1241513984/L-L1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5",
+     "http_code": "000",
+     "curl_exit": "28",
+     "seconds": "30"
+    },
+    {
+     "utc": "2026-12-03T13:37:33Z",
+     "url": "https://gwosc.org/eventapi/json/GWTC-2.1-confident/GW190519_153544/v2/H-H1_GWOSC_4KHZ_R1-1242313315-4096.hdf5",
+     "http_code": "000",
+     "curl_exit": "28",
+     "seconds": "30"
+    },
+    {
+     "utc": "2026-12-03T13:38:03Z",
+     "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+     "http_code": "000",
+     "curl_exit": "28",
+     "seconds": "30"
+    },
+    {
+     "utc": "2026-12-03T13:38:33Z",
+     "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+     "http_code": "000",
+     "curl_exit": "28",
+     "seconds": "30"
+    },
+    {
+     "utc": "2026-12-03T13:38:41Z",
+     "url": "https://www.gw-openscience.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+     "http_code": "000",
+     "curl_exit": "60",
+     "seconds": "8"
+    },
+    {
+     "utc": "2026-12-03T13:39:11Z",
+     "url": "https://gwosc.org/archive/data/O1/1125122048/H-H1_LOSC_4_V1-1126256640-4096.hdf5",
+     "http_code": "000",
+     "curl_exit": "28",
+     "seconds": "30"
+    },
+    {
+     "utc": "2026-12-03T13:39:41Z",
+     "url": "https://gwosc.org/api/v2/event-versions/GW150914-v3",
+     "http_code": "000",
+     "curl_exit": "28",
+     "seconds": "30"
+    }
+   ],
+   "succeeded": 0,
+   "x16f_record": {
+    "window_utc": [
+     "2026-12-03T03:53:37Z",
+     "2026-12-03T05:18:45Z"
+    ],
+    "total_probes": 160,
+    "obtained": []
+   },
+   "note": "curl exit 28 = timeout, 60 = TLS certificate failure on the legacy host"
+  },
+  "fallback_osdf": {
+   "director_cache_list": "acquisition/logs/osdf_director_caches.json",
+   "range_probes": 258,
+   "range_probe_codes": {
+    "500": 213,
+    "000": 31,
+    "206": 8,
+    "504": 6
+   },
+   "caches_serving_bytes_206": [
+    "AMSTERDAM_ESNET_OSDF_CACHE",
+    "IN2P3_CC_PELICAN_OSDF_CACHE",
+    "JACKSONVILLE_INTERNET2_OSDF_CACHE",
+    "MGHPCC_NRP_OSDF_CACHE",
+    "SINGAPORE_INTERNET2_OSDF_CACHE",
+    "Stashcache-UofAP"
+   ],
+   "block_probe_206_fraction": {
+    "AMSTERDAM_ESNET_OSDF_CACHE|H1": "31/35",
+    "AMSTERDAM_ESNET_OSDF_CACHE|L1": "28/35",
+    "JACKSONVILLE_INTERNET2_OSDF_CACHE|H1": "0/35",
+    "JACKSONVILLE_INTERNET2_OSDF_CACHE|L1": "0/35",
+    "MGHPCC_NRP_OSDF_CACHE|H1": "0/35",
+    "MGHPCC_NRP_OSDF_CACHE|L1": "0/35",
+    "SINGAPORE_INTERNET2_OSDF_CACHE|H1": "31/35",
+    "SINGAPORE_INTERNET2_OSDF_CACHE|L1": "28/35",
+    "Stashcache-UofAP|H1": "0/35",
+    "Stashcache-UofAP|L1": "0/35"
+   },
+   "downloads": [
+    "2026-12-03T13:07:16Z attempt=1 curl_exit=0 bytes=130158262",
+    "2026-12-03T13:07:16Z DONE file=/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/observational_datasets_cache/gwosc_long_strain_w17f/GW150914_H1/H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5 sha256=8ef8b762cff53b422429c474b1e35a6d9bfa86f3ed0c0d3e855f599781390a27 sha1=b7b45d5a477098e60d8ee4adec278ef6feae8c08",
+    "2026-12-03T13:08:31Z attempt=1 curl_exit=0 bytes=125865927",
+    "2026-12-03T13:08:31Z DONE file=/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/observational_datasets_cache/gwosc_long_strain_w17f/GW150914_L1/L-L1_GWOSC_4KHZ_R1-1126257415-4096.hdf5 sha256=bdd2dca270ad5205355b35d1a0da764c3927650917d971a10ecc6113efe4ebf4 sha1=93d9828d77b6dedd67dce15b51f101777106737c",
+    "2026-12-03T13:19:57Z attempt=1 curl_exit=18 bytes=25165824",
+    "2026-12-03T13:20:22Z attempt=2 curl_exit=18 bytes=25165824",
+    "2026-12-03T13:20:46Z attempt=3 curl_exit=18 bytes=25165824",
+    "2026-12-03T13:21:10Z attempt=4 curl_exit=18 bytes=25165824",
+    "2026-12-03T13:21:35Z attempt=5 curl_exit=18 bytes=25165824",
+    "2026-12-03T13:21:59Z attempt=6 curl_exit=18 bytes=25165824",
+    "2026-12-03T13:22:14Z FAILED url=https://amst-osdf-xcache01.es.net:8443/gwdata/O3a/strain.4k/hdf.v1/H1/1241513984/H-H1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5",
+    "2026-12-03T13:22:27Z attempt=1 curl_exit=0 bytes=129679303",
+    "2026-12-03T13:22:27Z DONE file=/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/observational_datasets_cache/gwosc_long_strain_w17f/GW190519_H1_osdf/H-H1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5 sha256=f4cf23e2231026afd29f240001ce687c842b54fc0d33df438e446ae2055c5887",
+    "2026-12-03T13:22:39Z attempt=1 curl_exit=18 bytes=25165824",
+    "2026-12-03T13:23:03Z attempt=2 curl_exit=18 bytes=25165824",
+    "2026-12-03T13:23:27Z attempt=3 curl_exit=18 bytes=25165824",
+    "2026-12-03T13:23:52Z attempt=4 curl_exit=18 bytes=25165824",
+    "2026-12-03T13:24:16Z attempt=5 curl_exit=18 bytes=25165824",
+    "2026-12-03T13:24:40Z attempt=6 curl_exit=18 bytes=25165824",
+    "2026-12-03T13:24:55Z FAILED url=https://amst-osdf-xcache01.es.net:8443/gwdata/O3a/strain.4k/hdf.v1/L1/1241513984/L-L1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5",
+    "2026-12-03T13:25:10Z attempt=1 curl_exit=0 bytes=114033381",
+    "2026-12-03T13:25:10Z DONE file=/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/observational_datasets_cache/gwosc_long_strain_w17f/GW190519_L1_osdf/L-L1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5 sha256=669cbdd31823c516c34556cb39b14842dfc6547325731f8c472a44f109ec6239"
+   ],
+   "assembly": "Amsterdam cache delivered the first 25,165,824 bytes of each GW190519 file, then closed (curl exit 18, six attempts each); the transfer resumed byte-exact (curl -C -) from the Singapore cache, whose block map covers the same range. Integrity is checked against the independent mirror and the 32 s event file (strain_validation.json)."
+  },
+  "fallback_internet_archive": {
+   "GW150914": "CDX listing (acquisition/logs/cdx_gw150914_listing.txt) holds 2022-12-27 captures of the GWOSC event-API 4,096 s HDF5 files; both payload SHA-1 values equal the CDX digests.",
+   "GW190519_153544": "CDX hits are 302 redirects whose targets were never captured (78 hits, 22 misses)."
+  },
+  "fallback_third_party_mirror": {
+   "dataset": "huggingface.co/datasets/astro-legacy-archive/gwosc-o3a-strain (16 kHz parquet)",
+   "use": "cross-check of the GW190519 OSDF files only; never the analysis input",
+   "extract_logs": [
+    "acquisition/logs/hf_H1_extract.json",
+    "acquisition/logs/hf_L1_extract.json"
+   ],
+   "comparison": "acquisition/logs/validate_hf.json and strain_validation.json"
+  },
+  "outcome": {
+   "GW150914": "acquired (Internet Archive capture; CDX digest verified)",
+   "GW190519_153544": "acquired (OSDF caches; mirror and 32 s file verified)",
+   "remote_spend_usd": 0
+  }
+ }
+}

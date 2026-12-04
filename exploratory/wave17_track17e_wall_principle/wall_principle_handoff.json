@@ -1,0 +1,2661 @@
+{
+  "schema": "wave17_track17e_wall_principle_handoff_v1",
+  "source_commit": "7ae8031a5e100f925038c4944a8cf8ba3e92a8ed",
+  "source_path": "exploratory/wave16_track16e_kerr_wall_response/echo_template.json",
+  "status": "HOLD",
+  "derived_echo": false,
+  "offset_selected": false,
+  "gamma_notes": "Only the 2,2 inputs and gains were in the parent bank. For the null rows the other channels are conditional predictions of a matched ingoing port, not Kerr fits. Gamma is the catalog scale, rather than Z(0), for C and D.",
+  "gain_margin_notes": "1 minus the inherited sampled maximum |L| on the 2,2 superradiant band at median remnant spins. Thermal rows approach unity at corotation. Gain flags are not mode counts.",
+  "classification_counts": {
+    "exclude_gain_flagged": 24,
+    "conditional_injection": 64,
+    "null_control": 8,
+    "separate_threshold_sensitive": 16
+  },
+  "new_rows": [],
+  "new_rows_reason": "The classical matched response is already present as the eight null controls. No candidate selects a non-null row and a matching surface.",
+  "search_contract": "Use these as conditional injections only. Gate whitened or line-notched strain with the same geometry at each anchor relative to each detector's fitted IMR peak.",
+  "rows": [
+    {
+      "id": "GW150914|A_ohmic(gamma=0)|eps=1e-10",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.0
+      },
+      "gamma_lm": {
+        "2,2": 0.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": -0.0011745546212924562,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=0)|eps=1e-20",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.0
+      },
+      "gamma_lm": {
+        "2,2": 0.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": -0.0011745546212924562,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=0)|eps=1e-40",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.0
+      },
+      "gamma_lm": {
+        "2,2": 0.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": -0.0011745546212924562,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=0)|eps=1e-80",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.0
+      },
+      "gamma_lm": {
+        "2,2": 0.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": -0.0011745546212924562,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=0.1)|eps=1e-10",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.1,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.180857182582579,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=0.1)|eps=1e-20",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.1,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.180857182582579,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=0.1)|eps=1e-40",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.1,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.180857182582579,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=0.1)|eps=1e-80",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.1,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.180857182582579,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=0.5)|eps=1e-10",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.5
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.6662751484595693,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=0.5)|eps=1e-20",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.5
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.6662751484595693,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=0.5)|eps=1e-40",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.5
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.6662751484595693,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=0.5)|eps=1e-80",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.5
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.6662751484595693,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=1)|eps=1e-10",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": 1,
+        "3,3": 1
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 1.0,
+      "use": "null_control",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "matched_null",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=1)|eps=1e-20",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": 1,
+        "3,3": 1
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 1.0,
+      "use": "null_control",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "matched_null",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=1)|eps=1e-40",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": 1,
+        "3,3": 1
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 1.0,
+      "use": "null_control",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "matched_null",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=1)|eps=1e-80",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": 1,
+        "3,3": 1
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 1.0,
+      "use": "null_control",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "matched_null",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=2)|eps=1e-10",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 2.0
+      },
+      "gamma_lm": {
+        "2,2": 2.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.6662751484595693,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=2)|eps=1e-20",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 2.0
+      },
+      "gamma_lm": {
+        "2,2": 2.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.6662751484595693,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=2)|eps=1e-40",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 2.0
+      },
+      "gamma_lm": {
+        "2,2": 2.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.6662751484595693,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=2)|eps=1e-80",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 2.0
+      },
+      "gamma_lm": {
+        "2,2": 2.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.6662751484595693,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=10)|eps=1e-10",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 10.0
+      },
+      "gamma_lm": {
+        "2,2": 10.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.18085718258257888,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=10)|eps=1e-20",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 10.0
+      },
+      "gamma_lm": {
+        "2,2": 10.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.18085718258257888,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=10)|eps=1e-40",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 10.0
+      },
+      "gamma_lm": {
+        "2,2": 10.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.18085718258257888,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|A_ohmic(gamma=10)|eps=1e-80",
+      "event": "GW150914",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 10.0
+      },
+      "gamma_lm": {
+        "2,2": 10.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.18085718258257888,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=0.5, W=0.1)|eps=1e-10",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.05760532825186526,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=0.5, W=0.1)|eps=1e-20",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.05760532825186526,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=0.5, W=0.1)|eps=1e-40",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.05760532825186526,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=0.5, W=0.1)|eps=1e-80",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.05760532825186526,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=0.5, W=1)|eps=1e-10",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.5891120988346011,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=0.5, W=1)|eps=1e-20",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.5891120988346011,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=0.5, W=1)|eps=1e-40",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.5891120988346011,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=0.5, W=1)|eps=1e-80",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.5891120988346011,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=1, W=0.1)|eps=1e-10",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.10771561497469884,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=1, W=0.1)|eps=1e-20",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.10771561497469884,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=1, W=0.1)|eps=1e-40",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.10771561497469884,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=1, W=0.1)|eps=1e-80",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.10771561497469884,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=1, W=1)|eps=1e-10",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.8061122950637298,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=1, W=1)|eps=1e-20",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.8061122950637298,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=1, W=1)|eps=1e-40",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.8061122950637298,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|B_drude(gamma=1, W=1)|eps=1e-80",
+      "event": "GW150914",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.8061122950637298,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|C_thermal_ohmic(gamma=0.5, T=0.0334137)|eps=1e-10",
+      "event": "GW150914",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 0.5,
+        "T": 0.0334137407636467
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 7.399224585591391e-06,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|C_thermal_ohmic(gamma=0.5, T=0.0334137)|eps=1e-20",
+      "event": "GW150914",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 0.5,
+        "T": 0.0334137407636467
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 7.399224585591391e-06,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|C_thermal_ohmic(gamma=0.5, T=0.0334137)|eps=1e-40",
+      "event": "GW150914",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 0.5,
+        "T": 0.0334137407636467
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 7.399224585591391e-06,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|C_thermal_ohmic(gamma=0.5, T=0.0334137)|eps=1e-80",
+      "event": "GW150914",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 0.5,
+        "T": 0.0334137407636467
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 7.399224585591391e-06,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|C_thermal_ohmic(gamma=1, T=0.0334137)|eps=1e-10",
+      "event": "GW150914",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 1.0,
+        "T": 0.0334137407636467
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 1.4881093077456775e-05,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|C_thermal_ohmic(gamma=1, T=0.0334137)|eps=1e-20",
+      "event": "GW150914",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 1.0,
+        "T": 0.0334137407636467
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 1.4881093077456775e-05,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|C_thermal_ohmic(gamma=1, T=0.0334137)|eps=1e-40",
+      "event": "GW150914",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 1.0,
+        "T": 0.0334137407636467
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 1.4881093077456775e-05,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|C_thermal_ohmic(gamma=1, T=0.0334137)|eps=1e-80",
+      "event": "GW150914",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 1.0,
+        "T": 0.0334137407636467
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 1.4881093077456775e-05,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|D_gapped(gamma=1, nu_th=0.05)|eps=1e-10",
+      "event": "GW150914",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.05
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": -0.0011745546212924562,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|D_gapped(gamma=1, nu_th=0.05)|eps=1e-20",
+      "event": "GW150914",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.05
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": -0.0011745546212924562,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|D_gapped(gamma=1, nu_th=0.05)|eps=1e-40",
+      "event": "GW150914",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.05
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": -0.0011745546212924562,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|D_gapped(gamma=1, nu_th=0.05)|eps=1e-80",
+      "event": "GW150914",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.05
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": -0.0011745546212924562,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|D_gapped(gamma=1, nu_th=0.2)|eps=1e-10",
+      "event": "GW150914",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.2
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": -0.0011745546212922342,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|D_gapped(gamma=1, nu_th=0.2)|eps=1e-20",
+      "event": "GW150914",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.2
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": -0.0011745546212922342,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|D_gapped(gamma=1, nu_th=0.2)|eps=1e-40",
+      "event": "GW150914",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.2
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": -0.0011745546212922342,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW150914|D_gapped(gamma=1, nu_th=0.2)|eps=1e-80",
+      "event": "GW150914",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.2
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": -0.0011745546212922342,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=0)|eps=1e-10",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.0
+      },
+      "gamma_lm": {
+        "2,2": 0.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": -0.005318876999649502,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=0)|eps=1e-20",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.0
+      },
+      "gamma_lm": {
+        "2,2": 0.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": -0.005318876999649502,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=0)|eps=1e-40",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.0
+      },
+      "gamma_lm": {
+        "2,2": 0.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": -0.005318876999649502,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=0)|eps=1e-80",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.0
+      },
+      "gamma_lm": {
+        "2,2": 0.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": -0.005318876999649502,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=0.1)|eps=1e-10",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.1,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.17746637336392324,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=0.1)|eps=1e-20",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.1,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.17746637336392324,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=0.1)|eps=1e-40",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.1,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.17746637336392324,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=0.1)|eps=1e-80",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.1,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.17746637336392324,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=0.5)|eps=1e-10",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.5
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.6648937076667836,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=0.5)|eps=1e-20",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.5
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.6648937076667836,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=0.5)|eps=1e-40",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.5
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.6648937076667836,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=0.5)|eps=1e-80",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 0.5
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.6648937076667836,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=1)|eps=1e-10",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": 1,
+        "3,3": 1
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 1.0,
+      "use": "null_control",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "matched_null",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=1)|eps=1e-20",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": 1,
+        "3,3": 1
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 1.0,
+      "use": "null_control",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "matched_null",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=1)|eps=1e-40",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": 1,
+        "3,3": 1
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 1.0,
+      "use": "null_control",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "matched_null",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=1)|eps=1e-80",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": 1,
+        "3,3": 1
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 1.0,
+      "use": "null_control",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "matched_null",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=2)|eps=1e-10",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 2.0
+      },
+      "gamma_lm": {
+        "2,2": 2.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.6648937076667836,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=2)|eps=1e-20",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 2.0
+      },
+      "gamma_lm": {
+        "2,2": 2.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.6648937076667836,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=2)|eps=1e-40",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 2.0
+      },
+      "gamma_lm": {
+        "2,2": 2.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.6648937076667836,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=2)|eps=1e-80",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 2.0
+      },
+      "gamma_lm": {
+        "2,2": 2.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.6648937076667836,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=10)|eps=1e-10",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 10.0
+      },
+      "gamma_lm": {
+        "2,2": 10.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.17746637336392312,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=10)|eps=1e-20",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 10.0
+      },
+      "gamma_lm": {
+        "2,2": 10.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.17746637336392312,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=10)|eps=1e-40",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 10.0
+      },
+      "gamma_lm": {
+        "2,2": 10.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.17746637336392312,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|A_ohmic(gamma=10)|eps=1e-80",
+      "event": "GW190519_153544",
+      "family": "A_ohmic",
+      "params_M_units": {
+        "gamma": 10.0
+      },
+      "gamma_lm": {
+        "2,2": 10.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.17746637336392312,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "compatible",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=0.5, W=0.1)|eps=1e-10",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.03962435563344979,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=0.5, W=0.1)|eps=1e-20",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.03962435563344979,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=0.5, W=0.1)|eps=1e-40",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.03962435563344979,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=0.5, W=0.1)|eps=1e-80",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.03962435563344979,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=0.5, W=1)|eps=1e-10",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.5582289446761917,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=0.5, W=1)|eps=1e-20",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.5582289446761917,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=0.5, W=1)|eps=1e-40",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.5582289446761917,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=0.5, W=1)|eps=1e-80",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 0.5,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.5582289446761917,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=1, W=0.1)|eps=1e-10",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.07559199171772801,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=1, W=0.1)|eps=1e-20",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.07559199171772801,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=1, W=0.1)|eps=1e-40",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.07559199171772801,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=1, W=0.1)|eps=1e-80",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 0.1
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.07559199171772801,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=1, W=1)|eps=1e-10",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 0.7644506026160629,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=1, W=1)|eps=1e-20",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 0.7644506026160629,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=1, W=1)|eps=1e-40",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 0.7644506026160629,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|B_drude(gamma=1, W=1)|eps=1e-80",
+      "event": "GW190519_153544",
+      "family": "B_drude",
+      "params_M_units": {
+        "gamma": 1.0,
+        "W": 1.0
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 0.7644506026160629,
+      "use": "conditional_injection",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|C_thermal_ohmic(gamma=0.5, T=0.0302457)|eps=1e-10",
+      "event": "GW190519_153544",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 0.5,
+        "T": 0.030245666942413194
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 7.910890166606954e-06,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|C_thermal_ohmic(gamma=0.5, T=0.0302457)|eps=1e-20",
+      "event": "GW190519_153544",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 0.5,
+        "T": 0.030245666942413194
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 7.910890166606954e-06,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|C_thermal_ohmic(gamma=0.5, T=0.0302457)|eps=1e-40",
+      "event": "GW190519_153544",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 0.5,
+        "T": 0.030245666942413194
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 7.910890166606954e-06,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|C_thermal_ohmic(gamma=0.5, T=0.0302457)|eps=1e-80",
+      "event": "GW190519_153544",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 0.5,
+        "T": 0.030245666942413194
+      },
+      "gamma_lm": {
+        "2,2": 0.5,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 7.910890166606954e-06,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|C_thermal_ohmic(gamma=1, T=0.0302457)|eps=1e-10",
+      "event": "GW190519_153544",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 1.0,
+        "T": 0.030245666942413194
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": 1.6176437382942055e-05,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|C_thermal_ohmic(gamma=1, T=0.0302457)|eps=1e-20",
+      "event": "GW190519_153544",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 1.0,
+        "T": 0.030245666942413194
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": 1.6176437382942055e-05,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|C_thermal_ohmic(gamma=1, T=0.0302457)|eps=1e-40",
+      "event": "GW190519_153544",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 1.0,
+        "T": 0.030245666942413194
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": 1.6176437382942055e-05,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|C_thermal_ohmic(gamma=1, T=0.0302457)|eps=1e-80",
+      "event": "GW190519_153544",
+      "family": "C_thermal_ohmic",
+      "params_M_units": {
+        "gamma": 1.0,
+        "T": 0.030245666942413194
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": 1.6176437382942055e-05,
+      "use": "separate_threshold_sensitive",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|D_gapped(gamma=1, nu_th=0.05)|eps=1e-10",
+      "event": "GW190519_153544",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.05
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": -0.005318876999649502,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|D_gapped(gamma=1, nu_th=0.05)|eps=1e-20",
+      "event": "GW190519_153544",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.05
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": -0.005318876999649502,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|D_gapped(gamma=1, nu_th=0.05)|eps=1e-40",
+      "event": "GW190519_153544",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.05
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": -0.005318876999649502,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|D_gapped(gamma=1, nu_th=0.05)|eps=1e-80",
+      "event": "GW190519_153544",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.05
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": -0.005318876999649502,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|D_gapped(gamma=1, nu_th=0.2)|eps=1e-10",
+      "event": "GW190519_153544",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.2
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-10,
+      "gain_margin": -0.005318876999649502,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|D_gapped(gamma=1, nu_th=0.2)|eps=1e-20",
+      "event": "GW190519_153544",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.2
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-20,
+      "gain_margin": -0.005318876999649502,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|D_gapped(gamma=1, nu_th=0.2)|eps=1e-40",
+      "event": "GW190519_153544",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.2
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-40,
+      "gain_margin": -0.005318876999649502,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    },
+    {
+      "id": "GW190519_153544|D_gapped(gamma=1, nu_th=0.2)|eps=1e-80",
+      "event": "GW190519_153544",
+      "family": "D_gapped",
+      "params_M_units": {
+        "gamma": 1.0,
+        "nu_th": 0.2
+      },
+      "gamma_lm": {
+        "2,2": 1.0,
+        "2,1": null,
+        "3,3": null
+      },
+      "epsilon": 1e-80,
+      "gain_margin": -0.005318876999649502,
+      "use": "exclude_gain_flagged",
+      "principle_tags": {
+        "dilatation": "excluded_shape",
+        "classical_ingoing_port_match": "excluded",
+        "kms_budget_only": "kinematically_unselected",
+        "flat_prior_max_entropy_finite_band": "no_exact_catalog_match",
+        "area_quantization": "external_comparison_only"
+      }
+    }
+  ]
+}

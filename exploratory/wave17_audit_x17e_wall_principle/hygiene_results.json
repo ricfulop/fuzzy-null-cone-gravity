@@ -1,0 +1,143 @@
+{
+ "t17e_commit": "582dc8e8c4a9710f978e8d54160fccd67a3a412c",
+ "ancestry": {
+  "base_35f67a9_is_ancestor": true,
+  "frozen_37eb226_is_ancestor": true,
+  "quarantined_c3c4dca_is_ancestor": false,
+  "quarantined_a0a5f68_is_ancestor": false,
+  "quarantined_417c8be_is_ancestor": false
+ },
+ "handoff_unchanged_since_37eb226": true,
+ "clean_extraction_files": [
+  "FiniteWall.lean",
+  "bank.py",
+  "decisions.tsv",
+  "exterior.py",
+  "finite_bath.py",
+  "finite_bath_results.json",
+  "input/bh_grid_a0p69.json",
+  "input/bh_grid_a0p79.json",
+  "input/echo_template.json",
+  "lean_check.py",
+  "lean_results.json",
+  "make_figure.py",
+  "principle_results.json",
+  "principles.py",
+  "provenance.md",
+  "report.md",
+  "reproduce.py",
+  "test_track17e.py",
+  "wall_principle_handoff.json",
+  "winding.pdf",
+  "winding.png",
+  "winding.py",
+  "winding_results.json"
+ ],
+ "mirror_diff_r_returncode": 0,
+ "mirror_diff_r_output_lines": 0,
+ "static": {
+  "control_character_files": {},
+  "banned_token_files": [],
+  "strict_json": {
+   "finite_bath_results.json": true,
+   "principle_results.json": true,
+   "winding_results.json": true,
+   "wall_principle_handoff.json": true,
+   "lean_results.json": true,
+   "input/echo_template.json": true,
+   "input/bh_grid_a0p79.json": true,
+   "input/bh_grid_a0p69.json": true
+  },
+  "pdf_fonts": [
+   "ArialMT"
+  ],
+  "pdf_fonts_arial_only": true
+ },
+ "baseline_pytest": {
+  "returncode": 0,
+  "summary": "============================= 23 passed in 59.87s ==============================",
+  "counts": {
+   "passed": 23
+  },
+  "failed_tests": []
+ },
+ "json_mutations": {
+  "handoff_row17_gain_margin": {
+   "file": "wall_principle_handoff.json",
+   "fields": [
+    [
+     "rows",
+     "17",
+     "gain_margin"
+    ]
+   ],
+   "caught": true,
+   "failed_tests": [
+    "test_track17e.py::test_handoff_and_frozen_totals"
+   ]
+  },
+  "finite_bath_recurrence_s": {
+   "file": "finite_bath_results.json",
+   "fields": [
+    [
+     "events",
+     "GW190519_153544",
+     "recurrence_s"
+    ]
+   ],
+   "caught": true,
+   "failed_tests": [
+    "test_track17e.py::test_finite_bath_bounds_and_recurrence"
+   ]
+  },
+  "lean_theorem_count": {
+   "file": "lean_results.json",
+   "fields": [
+    [
+     "theorems"
+    ]
+   ],
+   "caught": true,
+   "failed_tests": [
+    "test_track17e.py::test_lean_and_live_mutations"
+   ]
+  },
+  "winding_h0p05_count_both_methods": {
+   "file": "winding_results.json",
+   "fields": [
+    [
+     "events",
+     "GW150914",
+     "by_offset",
+     "0",
+     "counts",
+     "2",
+     "numerical_winding"
+    ],
+    [
+     "events",
+     "GW150914",
+     "by_offset",
+     "0",
+     "counts",
+     "2",
+     "alt_winding"
+    ]
+   ],
+   "caught": false,
+   "failed_tests": []
+  },
+  "principle_entropy_loop_gain": {
+   "file": "principle_results.json",
+   "fields": [
+    [
+     "GW150914",
+     "2,2",
+     "max_loop_entropy_example"
+    ]
+   ],
+   "caught": false,
+   "failed_tests": []
+  }
+ }
+}
