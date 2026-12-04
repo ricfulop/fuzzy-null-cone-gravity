@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+rootdir: /Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_be0f9a47-c19f-83de-a6a7-f1e17056d883/exploratory/wave22_audit_x22d_rigid_e7_compact_gate/.replay
+plugins: anyio-4.12.1, timeout-2.4.0, dash-3.2.0, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 42 items
+
+test_gate.py::test_reachability_tier_a_pass PASSED                       [  2%]
+test_gate.py::test_reachability_tier_a_conditional PASSED                [  4%]
+test_gate.py::test_reachability_stop PASSED                              [  7%]
+test_gate.py::test_reachability_open PASSED                              [  9%]
+test_gate.py::test_stop_dominates_open PASSED                            [ 11%]
+test_gate.py::test_illegal_status_rejected PASSED                        [ 14%]
+test_gate.py::test_coset_best_over_lifts PASSED                          [ 16%]
+test_gate.py::test_c2_all_labels PASSED                                  [ 19%]
+test_gate.py::test_second_strike_and_recommendation PASSED               [ 21%]
+test_gate.py::test_z4_all_labels PASSED                                  [ 23%]
+test_gate.py::test_mu_window_all_labels PASSED                           [ 26%]
+test_gate.py::test_decisions_tsv_rows_unique PASSED                      [ 28%]
+test_gate.py::test_design_gate_json_strict_and_consistent PASSED         [ 30%]
+test_track22d.py::test_banned_token_absent_everywhere PASSED             [ 33%]
+test_track22d.py::test_no_control_bytes_in_text_files PASSED             [ 35%]
+test_track22d.py::test_json_strict_rfc8259 PASSED                        [ 38%]
+test_track22d.py::test_no_log_files_committed PASSED                     [ 40%]
+test_track22d.py::test_decisions_tsv_unique_and_well_formed PASSED       [ 42%]
+test_track22d.py::test_regulator_rule_not_violated PASSED                [ 45%]
+test_track22d.py::test_task2_smoothness_headlines PASSED                 [ 47%]
+test_track22d.py::test_task3_headlines PASSED                            [ 50%]
+test_track22d.py::test_task3_quantization_and_mutations PASSED           [ 52%]
+test_track22d.py::test_j2e_control_nonvacuous PASSED                     [ 54%]
+test_track22d.py::test_c09_parity_reduction PASSED                       [ 57%]
+test_track22d.py::test_c09_scan_no_z4_correction PASSED                  [ 59%]
+test_track22d.py::test_sigma_parity_recomputed PASSED                    [ 61%]
+test_track22d.py::test_z4_headlines PASSED                               [ 64%]
+test_track22d.py::test_class2_correction_logic PASSED                    [ 66%]
+test_track22d.py::test_mu_headlines PASSED                               [ 69%]
+test_track22d.py::test_mu_upper_bound_charge_and_volume PASSED           [ 71%]
+test_track22d.py::test_simplex_exact_small_lp_and_mutation PASSED        [ 73%]
+test_track22d.py::test_sigma_nef_cone_rays PASSED                        [ 76%]
+test_track22d.py::test_verdicts_and_handoff_consistent PASSED            [ 78%]
+test_track22d.py::test_report_structure PASSED                           [ 80%]
+test_track22d.py::test_lean_generator_in_sync PASSED                     [ 83%]
+test_track22d.py::test_lean_compiles_clean_no_sorry_axioms PASSED        [ 85%]
+test_track22d.py::test_lean_mutation_is_live[character_C45] PASSED       [ 88%]
+test_track22d.py::test_lean_mutation_is_live[degree_matrix] PASSED       [ 90%]
+test_track22d.py::test_lean_mutation_is_live[euler_number] PASSED        [ 92%]
+test_track22d.py::test_lean_mutation_is_live[exotic_blocks_B45] PASSED   [ 95%]
+test_track22d.py::test_lean_mutation_is_live[half_square_B45] PASSED     [ 97%]
+test_track22d.py::test_lean_mutation_is_live[z4_rows_B45] PASSED         [100%]
+
+============================= 42 passed in 30.12s ==============================
