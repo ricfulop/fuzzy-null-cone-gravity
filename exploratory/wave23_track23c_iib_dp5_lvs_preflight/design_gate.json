@@ -1,0 +1,43 @@
+{
+  "track": "23C",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "brief_sha256": "450295e34a211bbd6f9609903afb3381b48513afb45d9fed9a94061ba1c8fef2",
+  "sources": {
+    "model": "https://www.alphaxiv.org/abs/2106.11964v2",
+    "control": "https://www.alphaxiv.org/abs/1312.0014v2",
+    "toric": "2106.11964v2 Table 3, SR following Table 3, and Eq. 4.1 basis",
+    "orientifold_and_brane": "2106.11964v2 Eqs. 4.6-4.7, 4.12, 4.15-4.18, 4.25-4.30, and Appendix C.2"
+  },
+  "model": {
+    "weight_rows": [[1,0,0,0,2,2,1,1,1],[0,1,0,0,1,1,0,0,1],[0,0,1,0,1,1,0,1,0],[0,0,0,1,1,1,1,0,0]],
+    "equation_degrees": [[4,2,2,2],[4,2,2,2]],
+    "sr": [[2,3],[2,4],[2,9],[3,4],[4,7],[1,7,9],[3,5,6,8],[1,5,6,7,8],[1,5,6,8,9]],
+    "basis_rows": [[1,1,1,1],[0,1,0,0],[0,0,1,0],[0,0,0,1]],
+    "visible": 2,
+    "e3": [3,4],
+    "orientifold_flip": 5,
+    "o7_d7_coordinate": 5,
+    "d7_stack_and_image_multiplicities": [4,4],
+    "d7_flux_row": [1,0,0,0],
+    "twice_B_in_basis": [1,0,-1,-1],
+    "d7_flux_shift_twice_in_basis": [-1,-1,0,0],
+    "visible_charge_normalization": "Appendix C.2 and Eq. 4.30. Check the bulk D3 normalization and the local row separately.",
+    "specialization": "Generic smooth invariant resolved member for the geometric certificate. Visible orbifold specialization and contraction are distinct checks."
+  },
+  "reachability": {
+    "quintic": {"weight_rows": [[1,1,1,1,1]], "equation_degrees": [[5]], "sr": [[1,2,3,4,5]], "basis_rows": [[1]], "expected_h11_h21": [1,101], "expected_cube": 5},
+    "wrong_input": "Change quintic degree 5 to 4; same routine must return FAIL.",
+    "classification_positive_controls": "Distinct labelled synthetic complete packets exercise every PASS or REPRODUCED path, including a toy elliptic charged bundle with dimension-zero H0 and H1. Geometry also has an actual calculation on the textbook quintic. OPEN represents missing evidence and must be reachable independently.",
+    "qualification": "Full primitive odd lattice and full non-invariant complex-structure stabilization may exceed the cap. C1 and C2 PASS are outside this pre-flight."
+  },
+  "checks": {
+    "geometry_orientifold": {"pass": "Exact smooth fan and base-point-free invariant smooth-family certificate, CY adjunction, recovered Hodge and intersection/Chern data, dP charts, complete fixed-stratum calculation and even Picard basis, and geometric LVS conditions.", "fail": "Exact contradiction to any marked geometric requirement.", "open": "An essential item remains underived."},
+    "tadpole": {"pass": "Rebuild both charge conventions from geometry and actual stacks, cancel D7/D5, and obtain nonnegative matched D3 with residual 40 for the frozen row.", "fail": "Exact negative residual or mismatch with the specified charge target after matching units.", "open": "A localized contribution or unit conversion is unresolved."},
+    "freed_witten": {"pass": "Exhibit actual integral lifts of the shifted class on all marked divisors, and the D7 stack and image; use restriction and adjunction, not merely pairings.", "fail": "Show marked assignment lacks a lift; close the tested row only if no consistent marked assignment exists.", "open": "Required divisor class or lift is unresolved."},
+    "e3": {"pass": "Both candidate E3s have O(1) neutral universal spectrum and no surviving charged cohomology including vectorlike modes in the actual background.", "fail": "Show a surviving disallowed mode for the stated background or a nonzero chiral index.", "open": "Index alone or a partial spectrum; if split modes survive, distinguish split tachyon, deformed tachyon, projection, and possible lifting."},
+    "odd_lattice": {"pass": "Supply a primitive integral odd H3 basis with pairing and flux quantization/convention.", "fail": "Concrete nonintegrality or parity counterexample to a proposed basis.", "open": "Give the rational rank and deferred integral data."},
+    "solver": {"pass": "REPRODUCED for source dP6 last Table 2 row if IQ tadpole is exact, complex F-term residual below 1e-8 in the named finite instanton truncation, g_s within 0.006 and complex W0 within 0.5 of the printed row, and the stated reduced LVS point is recovered with a positive two-variable Hessian. Compare polynomial and instanton truncations and check higher retained orders.", "fail": "NOT if a required threshold fails or stationary point is truncation-unstable.", "open": "NOT with an explicit coverage limit if source data or a qualifying root are unavailable."}
+  },
+  "stop_criteria": ["Negative remaining tadpole with all units matched", "No Freed-Witten-consistent assignment on the marked divisor set", "Exact obstructing rank bound on the allowed Higgs branch", "Reject claims about truncation-unstable extrema"],
+  "budget": {"positive_construction_core_hours": 6, "replay_obstruction_core_hours": 2, "cap_core_hours": 8, "threads": 2, "compute_processes": 1, "max_job_core_minutes": 30, "backoff_load_1m_above": 16, "remote_spend_usd": 0}
+}
