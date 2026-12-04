@@ -1,0 +1,66 @@
+{
+ "track": "Wave 22 Track 22D: rigid E7 compact gate",
+ "frozen_before": "any computation of Tasks 2-5",
+ "branch": "research/wave22-track22d-rigid-e7-compact-gate-2026-12-03",
+ "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "brief_sha256": "1335a901f9e2344f0a49676b80ac5c2a741991812c7933a6df372c2f711dcc6f",
+ "inputs": {
+  "model": "arXiv:2401.00040v1 (Li, Taylor), section 5 rigid E7 model, Appendix B resolution",
+  "track_21C": "f82aad1 (flux search, Z4 cosets P0/B45/C45, frozen half-squares 32/45/45, remainder 4)",
+  "audit_X21C": "cf34fdc (forced A2/A1 base singularity, Z4 CONDITIONAL, mu bracket [5.15, 311.97])"
+ },
+ "lift_class": {
+  "base_singular_curves": {
+   "Gamma3": "{wA = u6 = Q = 0}, transverse A2 (xy + s^3 = 0)",
+   "Gamma2": "{wA = u4 = Q = 0}, transverse A1 (E1 fixed with multiplicity 2)"
+  },
+  "new_rays": {"r1": "wA + u6", "r2": "2 wA + u6", "r3": "wA + u4"},
+  "lifts": {
+   "L1": [["wA", "u6", "r1"], ["wA", "r1", "r2"], ["wA", "u4", "r3"]],
+   "L2": [["wA", "u4", "r3"], ["wA", "u6", "r1"], ["wA", "r1", "r2"]],
+   "L3": [["wA", "u6", "r1"], ["wA", "u4", "r3"], ["wA", "r1", "r2"]]
+  },
+  "lift_format": "each step is [face ray, face ray, new ray]: star subdivision of the 2-face",
+  "primary": "L1",
+  "crepancy_criterion": "multiplicity of the proper transform of B along every centre equals 1 (generic member, exact monomial exponents)",
+  "fibre_resolution": "Appendix B seven blowups (x,y,s|e1),(y,e1|e2),(x,e2|e3),(y,e3|e4),(e2,e3|e5),(e2,e4|e6),(e4,e5|e7), s = zA, in P(O + L^2 + L^3) over the lift",
+  "out_of_class": ["non-toric small resolutions (Weil-divisor centres such as {wA = Q = 0})", "other fibre resolutions or flops", "non-generic complex structure"]
+ },
+ "members": {"seeds": [22041, 22042, 22043], "primary_seed": 22041, "coefficient_range": [-50, 50], "prime": 32003},
+ "checks": {
+  "C01_base_lift_smooth": {"PASS": "unit Jacobian ideal of B~ on every chart (GF(32003), seed 22041)", "FAIL": "certified forced singular locus", "OPEN": "anything else"},
+  "C02_crepant": {"PASS": "all centre multiplicities 1", "FAIL": "some multiplicity != 1"},
+  "C03_stack_untouched": {"PASS": "all centres in {wA = 0}, disjoint from {zA = 0}", "FAIL": "otherwise"},
+  "C04_Y4_smooth": {"PASS": "J0 argument + unit ideals on J2 and J3 charts (GF(32003), seed 22041)", "FAIL": "certified forced singularity", "OPEN": "anything else"},
+  "C05_new_fibres": {"type": "descriptive", "content": "Kodaira types and non-flat fibres over the base exceptional divisors"},
+  "C06_euler_two_routes": {"PASS": "E1 (toric SR integration on V) equals E2 (symbolic pushforward)", "FAIL": "disagreement"},
+  "C07_ND3_nonneg_integer": {"formula": "chi/24 - halfsq_vert - halfsq_rem", "frozen_half_squares": {"P0": 32, "B45": 45, "C45": 45}, "frozen_remainder_half_square": 4, "PASS": "non-negative integer", "FAIL": "negative or non-integer (exact)"},
+  "C08_shifted_quantization": {"PASS": "G_vert + c2/2 in L_amb = i^* H^4(V, Z) by an exact integer solve", "FAIL": "exact integral 4-cycle with non-integer pairing", "OPEN": "neither"},
+  "C09_correction_search": {"run_if": "C08 not PASS for B45 or C45", "family": "21C F001 ansatz, entries in Z/2, |n| <= 4, |phi5|,|phi6| <= 8, copies A/B/C, F003, F004, half-tadpole <= 45, C08 PASS on L1", "keeps_Z4": "Smith (1,1,4) and 21C T002 (i)-(iv)", "order": "half-tadpole, then l1 distance to B45"},
+  "C10_point_fibre_screen": {"PASS": "x.S integral for all surfaces over all codim-3 two-dimensional fibres", "FAIL": "some x.S not integral"},
+  "C11_vertical_transversal": {"PASS": "int G D_a D_b = 0 and int G Z D_a = 0 for all base divisors incl. r1, r2, r3; G_rem orthogonal to ambient classes", "FAIL": "otherwise (exact)"},
+  "C12_Z4": {"EXACT": "new divisors uncharged, H^2(B~) generated, fluxed sector derived", "CONDITIONAL": "first two hold, fluxed sector from literature", "BROKEN": "certified charge outside L with Z4 class 1, 2 or 3", "OPEN": "first two not established"},
+  "C13_hypercharge_massless": {"PASS": "x3 - x4 pushes forward to 0 in H_2(B~, Z)", "FAIL": "otherwise"},
+  "G01_fluxed_gauge_coupling_equality": {"PASS": "established tree-level equality with remainder flux", "status_expected": "OPEN (no method known for strongly coupled E7)"}
+ },
+ "verdict_rules": {
+  "module": "verdict.py",
+  "V001_lift": "STOP > OPEN > TIER-A-CONDITIONAL > TIER-A-PASS as in verdict.lift_verdict",
+  "V002_coset": "best label over L1-L3",
+  "V003_C2": "PASS / FAIL / OPEN as in verdict.c2_verdict",
+  "V004_second_strike": "B45, C45 and every certified correction STOP",
+  "V005_recommendation": "KILL / PASS / HOLD; the orchestrator decides",
+  "V006_Z4": "EXACT / CONDITIONAL / BROKEN / OPEN",
+  "V007_mu_window": [22.39, 41.7]
+ },
+ "reachability": {
+  "TIER-A-PASS": "reachable on synthetic input only: on the real inputs G01 cannot PASS in this wave (no fluxed gauge-coupling computation for strongly coupled E7 exists), and Z4 EXACT needs a derived fluxed-instanton sector",
+  "TIER-A-CONDITIONAL": "reachable on real inputs",
+  "STOP": "reachable on real inputs (P0 enters with the charge rule failed; any certified FAIL)",
+  "OPEN": "reachable on real inputs",
+  "C2_PASS": "reachable on synthetic input only (no mass computation for the vector-like pairs)",
+  "demonstration": "test_track22d.py::test_reachability_* (synthetic inputs emit every label)"
+ },
+ "pre_freeze_disclosure": "see decisions.tsv D002",
+ "conditional_falsifier_tests_added": 0
+}
