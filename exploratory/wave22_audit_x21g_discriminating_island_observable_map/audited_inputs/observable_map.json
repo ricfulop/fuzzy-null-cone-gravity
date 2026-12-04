@@ -1,0 +1,140 @@
+{
+  "independent_of_membership": true,
+  "gaps_GeV": {
+    "illustrative_string": 1e+16,
+    "unreduced_Planck": 1.22089e+19
+  },
+  "gravity_assumptions": "Local weak-curvature EFT with E well below M, unit Wilson coefficients for sizes and no secular enhancement assumed.",
+  "scattering_energy_GeV": 10000.0,
+  "binary_curvature_length_km": 10.0,
+  "wave_1kHz_GeV": 4.135667696e-21,
+  "coefficient_maps": {
+    "g0": {
+      "power": 6,
+      "operator_symbol": "R^4",
+      "amplitude_basis": "constant MHV contact",
+      "log10_fractional_for_unit_coefficient": {
+        "lab_kinematic_10TeV": {
+          "illustrative_string": -72.0,
+          "unreduced_Planck": -90.52005921932016
+        },
+        "binary_10km_single_scale": {
+          "illustrative_string": -214.22888117917887,
+          "unreduced_Planck": -232.748940398499
+        }
+      },
+      "high_gap_status": "UNMEASURABLE"
+    },
+    "g2": {
+      "power": 10,
+      "operator_symbol": "D^4 R^4",
+      "amplitude_basis": "(s^2+t^2+u^2) MHV contact",
+      "log10_fractional_for_unit_coefficient": {
+        "lab_kinematic_10TeV": {
+          "illustrative_string": -120.0,
+          "unreduced_Planck": -150.86676536553358
+        },
+        "binary_10km_single_scale": {
+          "illustrative_string": -357.04813529863145,
+          "unreduced_Planck": -387.914900664165
+        }
+      },
+      "high_gap_status": "UNMEASURABLE"
+    },
+    "g3": {
+      "power": 12,
+      "operator_symbol": "D^6 R^4",
+      "amplitude_basis": "stu MHV contact",
+      "log10_fractional_for_unit_coefficient": {
+        "lab_kinematic_10TeV": {
+          "illustrative_string": -144.0,
+          "unreduced_Planck": -181.04011843864032
+        },
+        "binary_10km_single_scale": {
+          "illustrative_string": -428.45776235835774,
+          "unreduced_Planck": -465.497880796998
+        }
+      },
+      "high_gap_status": "UNMEASURABLE"
+    },
+    "g4": {
+      "power": 14,
+      "operator_symbol": "D^8 R^4",
+      "amplitude_basis": "(s^2+t^2+u^2)^2 MHV contact",
+      "log10_fractional_for_unit_coefficient": {
+        "lab_kinematic_10TeV": {
+          "illustrative_string": -168.0,
+          "unreduced_Planck": -211.21347151174703
+        },
+        "binary_10km_single_scale": {
+          "illustrative_string": -499.86738941808403,
+          "unreduced_Planck": -543.080860929831
+        }
+      },
+      "high_gap_status": "UNMEASURABLE"
+    },
+    "a3": {
+      "power": 4,
+      "operator_symbol": "R^3",
+      "amplitude_basis": "all-equal three-point helicity",
+      "log10_fractional_for_unit_coefficient": {
+        "lab_kinematic_10TeV": {
+          "illustrative_string": -48.0,
+          "unreduced_Planck": -60.346706146213435
+        },
+        "binary_10km_single_scale": {
+          "illustrative_string": -142.81925411945258,
+          "unreduced_Planck": -155.165960265666
+        }
+      },
+      "high_gap_status": "UNMEASURABLE"
+    },
+    "f0": {
+      "power": 6,
+      "operator_symbol": "R^4",
+      "amplitude_basis": "independent all-plus four-point contact",
+      "log10_fractional_for_unit_coefficient": {
+        "lab_kinematic_10TeV": {
+          "illustrative_string": -72.0,
+          "unreduced_Planck": -90.52005921932016
+        },
+        "binary_10km_single_scale": {
+          "illustrative_string": -214.22888117917887,
+          "unreduced_Planck": -232.748940398499
+        }
+      },
+      "high_gap_status": "UNMEASURABLE"
+    }
+  },
+  "current_curvature_example": {
+    "preprint": "https://www.alphaxiv.org/abs/2610.36728",
+    "GW_event": "GW230627_015337",
+    "90_percent_length_limits_km": {
+      "cubic_model_1_km": 17.1,
+      "cubic_model_2_km": 11.1,
+      "quartic_model_km": 18.3
+    },
+    "associated_inverse_lengths_GeV": {
+      "cubic_model_1_km": 1.1539589497076022e-20,
+      "cubic_model_2_km": 1.7777205441441442e-20,
+      "quartic_model_km": 1.0782895103825136e-20
+    },
+    "reach_label": "MEASURABLE-ONLY-IF-M-BELOW",
+    "threshold_rule": "M <= (hbar c / length_limit) * |c_operator|^(1/p), after operator matching and subject to EFT validity."
+  },
+  "planned_ET_proxy": {
+    "preprint": "https://www.alphaxiv.org/abs/2511.07520",
+    "verified_scope": "Phenomenological PN forecast, not a coefficient-specific reach or a forecast for all higher-curvature orders.",
+    "illustrative_fractional_precision": 0.0001,
+    "illustrative_10km_unit_coefficient_gap_GeV": {
+      "g0": 9.159107087951675e-20,
+      "g2": 4.9566296463751686e-20,
+      "g3": 4.2512809185300156e-20,
+      "g4": 3.8097875290566956e-20,
+      "a3": 1.973269804e-19,
+      "f0": 9.159107087951675e-20
+    }
+  },
+  "matter_rows": "Absent. No photon or gauge contact coefficient or sensitivity is assigned.",
+  "link4": "No derived high-power test of these coefficients for the illustrative string or Planck gap."
+}
