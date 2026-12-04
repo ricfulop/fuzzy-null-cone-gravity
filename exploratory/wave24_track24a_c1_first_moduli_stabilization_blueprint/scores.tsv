@@ -1,0 +1,97 @@
+candidate	gate	grade	number	evidence	missing_computation	certified_or_numerical
+K1	G1	PASS	g_s = 0.04033	2107.09064 Section 6.2 g_s; PFV formula 2 pi/(c_tau log 1/W0) = 0.0403315		literature
+K1	G2	CONDITIONAL	t_min = 0.000488; GV ratio max 0.0165; eps a' 0.0015, warping 0.0446	our toric rebuild matches published curve volumes; alpha' series convergent on published GV data	genuine N = 1 string-loop corrections to K for curves meeting seven-branes (2107.09064 Section 4: not computed)	numerical
+K1	G3	CONDITIONAL	N_D3 = Q_D3 - N_flux = 30 - 25 = 5	-M.K/2 recomputed; Q_D3 = (h11+h21)/2 + 1 on our Hodge numbers (2107.09064 Section 6)	fixed-locus chi_f/4 not re-derived	certified
+K1	G4	FAIL	toric Kahler min eig 0.0891 |V0| (48 moduli); non-toric classes 3 (h11 = 51, published vector length 48)	D51 splits into 2 components, not in the KKLT basis; component action with c = 6 is 297.6 = 6.34 log(1/W0): its relative modulus has no W term at the KKLT scale (axion massless, saxion m^2 L^2 = -2, BF-allowed) - inference	a superpotential term for the D51 relative modulus, or a favorable geometry	numerical
+K1	G5	OPEN		so(8) stacks only (non-chiral); no chiral sector in this orientifold	chiral sector in the same orientifold (see K3)	literature
+K1	G6	OPEN		no matter sector	Yukawa computation after G5	literature
+K1	G7	FAIL	m_3/2 = 7.83e-11 GeV	SUSY AdS, V0 = -3.1e-57 (2107.09064 Section 6.2, (7,51) vacuum); W0 = 4.1e-21 fixes m_3/2 far below the window in this vacuum, and the vacuum has no chiral sector, hence no strict tier A path (decision D14; verdict-neutral)	reopen: W0 in the M02 window (see K2)	literature
+K1	G8	OPEN		no observable named	Link 4 observable	estimate
+K1x	G1	PASS	g_s = 0.01112	2107.09064 Section 6.1 g_s; PFV formula 2 pi/(c_tau log 1/W0) = 0.0111191		literature
+K1x	G2	CONDITIONAL	t_min = 0.00816; GV ratio max 0.0128; eps a' 0.00052, warping 0.00693	our toric rebuild matches published curve volumes; alpha' series convergent on published GV data	genuine N = 1 string-loop corrections to K for curves meeting seven-branes (2107.09064 Section 4: not computed)	numerical
+K1x	G3	CONDITIONAL	N_D3 = Q_D3 - N_flux = 60 - 56 = 4	-M.K/2 recomputed; Q_D3 = (h11+h21)/2 + 1 on our Hodge numbers (2107.09064 Section 6)	fixed-locus chi_f/4 not re-derived	certified
+K1x	G4	CONDITIONAL	Kahler min eig 0.000523 |V0| over all 113 = h11 (favorable)	positive tree-level + alpha' + GV Kahler Hessian over 4 B-field sign patterns	complex-structure/dilaton Hessian of the PFV; D3 positions and D1 adjoints	numerical
+K1x	G5	OPEN		so(8) stacks only	chiral sector	literature
+K1x	G6	OPEN			after G5	literature
+K1x	G7	FAIL	m_3/2 = 1.82e-54 GeV	V0 = -1.68e-144 (2107.09064 Section 6.1, (5,113) vacuum); no chiral sector, hence no strict tier A path (decision D14; verdict-neutral)	W0 in the M02 window	literature
+K1x	G8	OPEN			Link 4 observable	estimate
+K2	G1	PASS	g_s = 0.04038	2406.13751 data (aule)		literature
+K2	G2	CONDITIONAL	t_min(potent) = 0.795; g^X = 0.177, max g^omega = 0.363	GV-corrected Kahler potential to all orders (MMNS); warping eps 0.363 > 0.1	string loops; warping corrections at g^omega = 0.36	numerical
+K2	G3	FAIL	N_D3 = (Q_O - Q_flux)/2 = (100 - 102)/2 = -1	-M.K = 102 recomputed; one anti-D3 is the uplift by design. Frozen G3 counts mobile D3 >= 0, so the literal grade is FAIL; counting the anti-D3 as part of the configuration gives CONDITIONAL (flip)	orchestrator: confirm whether an intended anti-D3 counts in G3	certified
+K2	G4	CONDITIONAL	min m L = 18.43 (AdS), min m/H = 26.16 (dS), 196 masses	published spectra re-read	anti-D3 and D7 sectors	literature
+K2	G5	OPEN		no chiral sector	chiral sector (K3 path)	literature
+K2	G6	OPEN			after G5	literature
+K2	G7	CONDITIONAL	m_3/2 = 7.89e+10 GeV; W0 window at this geometry [0.00665, 0.665]	m_3/2 = sqrt(|V_AdS|/3) M_P inside the M02 band	soft-term spectrum at the uplifted point	numerical
+K2	G8	OPEN			Link 4 observable	estimate
+K3	G1	OPEN		no explicit vacuum	explicit small-W0 vacuum with the chiral sector	estimate
+K3	G2	OPEN		no explicit vacuum	explicit vacuum	estimate
+K3	G3	OPEN		D3 charge of the fractional branes not fixed	tadpole with the singularity sector	estimate
+K3	G4	OPEN			spectrum	estimate
+K3	G5	OPEN		chiral D3-at-singularity sectors exist in other compactifications, not built here	orientifolded singularity in a small-W0 PFV geometry	literature
+K3	G6	OPEN			Yukawas at the singularity	literature
+K3	G7	CONDITIONAL	W0 window [0.00665, 0.665] at g_s = 0.04	K2 shows m_3/2 in the band at controlled g_s	soft terms	numerical
+K3	G8	OPEN			Link 4 observable	estimate
+H1	G1	PASS	g_s = 0.285 (s = 3.850, V_str = 3.920)	SUSY AdS of W0 + A e^(-lam S) + B sum e^(-2 pi T_i) at W0 = -0.01, A = 10.0, B = 1.0; g_s^2 = V/(4 pi s) (1304.1809 conventions)		numerical
+H1	G2	CONDITIONAL	t_min = 1.252; eps a'(chi) = 0.0099; two-instanton 1.8e-05	best grid point; g_s <= 0.3 and t_min >= 1 overlap only in a narrow band	five-brane/torsion backreaction and loop corrections to K	numerical
+H1	G3	PASS	cover margins bcl_v0 0, m1 4, m2 0, m4 10, m5 8, m7 10, m8 6	c2(TX) - c2(V) on the four Mori generators of the favorable P1^4 ambient; every C2-PASS model >= 0		certified
+H1	G4	OPEN	dilaton+Kahler min eig 4.21 |V0|	full 2(h11+1) real Hessian at the SUSY point (mpmath finite differences)	bundle singlets (14-34 per model, 22B): potential not computed; tree-level slopes vanish at the symmetric stabilized point for bcl_v0, m1, m2, m7, m8 (5/7; m4, m5 have mu = +-24 t^2), one-loop FI terms not computed	numerical
+H1	G5	CONDITIONAL	7 C2-PASS models	22B three-family spectra on the same quotient	B_i != 0 needs charged singlet VEVs (Pfaffians carry U(1) charge); compatibility not computed	literature
+H1	G6	OPEN		Yukawa rank not established for the C2-PASS models	rank-3 Yukawas	literature
+H1	G7	FAIL	m_3/2 in [1.05e+15, 6.99e+16] GeV over the in-control grid	strict tier A is a scoped STOP for this bundle class (errata 40, 43); W0 >= 0.005 from fractional CS (1304.1809: 0.01-0.1) or H-flux (2605.04148: |W0| = O(1)); line bundles deform with every complex structure (H^{0,2} = 0), so h21_hol = 20 and W0 != 0 is required	reopen: holomorphy-fixed complex structure with W0 = 0 plus a racetrack	numerical
+H1	G8	OPEN			Link 4 observable	estimate
+H2	G1	PASS	g_s = 0.281 (s = 2.312, V_str = 2.286)	SUSY AdS of W0 + A e^(-lam S) + B sum e^(-2 pi T_i) at W0 = -0.01, A = 10.0, B = 1.0; g_s^2 = V/(4 pi s) (1304.1809 conventions)		numerical
+H2	G2	CONDITIONAL	t_min = 1.179; eps a'(chi) = 0; two-instanton 4.6e-05	best grid point; g_s <= 0.3 and t_min >= 1 overlap only in a narrow band	five-brane/torsion backreaction and loop corrections to K	numerical
+H2	G3	CONDITIONAL	five-brane quotient pairings ['16', '10', '0']	c2(TX) - c2(V) + c1(L)^2 with L = O(1,2,3) recomputed; pairings >= 0 with (tau1, tau2, phi)	effectiveness against the full Mori cone of the Z3 x Z3 quotient	certified
+H2	G4	OPEN	dilaton+Kahler min eig 11.5 |V0|	full 2(h11+1) real Hessian at the SUSY point (mpmath finite differences)	visible bundle (extension) moduli and hidden-sector matter: potential not computed; membership of the stabilized point in the BHOP slope-stability region not checked	numerical
+H2	G5	CONDITIONAL	3 families, one Higgs pair	BHOP spectrum on the same quotient	compatibility of bundle-moduli VEVs with the stabilized point	literature
+H2	G6	FAIL	Yukawa rank <= 2	X22A audit (scoped)	reopen: a rank-3 mechanism beyond the BHOP Yukawa texture	literature
+H2	G7	FAIL	m_3/2 in [1.73e+15, 6.6e+16] GeV over the in-control grid	strict tier A is a scoped STOP for this bundle class (errata 40, 43); W0 >= 0.005 from fractional CS (1304.1809: 0.01-0.1) or H-flux (2605.04148: |W0| = O(1)); single E7 condensate, no racetrack	reopen: holomorphy-fixed complex structure with W0 = 0 plus a racetrack	numerical
+H2	G8	OPEN			Link 4 observable	estimate
+H3	G1	OPEN		no explicit compact torsional vacuum with a 4D potential in the record	explicit Strominger-system solution with flux quantization and its 4D EFT	estimate
+H3	G2	OPEN		no explicit compact torsional vacuum with a 4D potential in the record	explicit Strominger-system solution with flux quantization and its 4D EFT	estimate
+H3	G3	OPEN		no explicit compact torsional vacuum with a 4D potential in the record	explicit Strominger-system solution with flux quantization and its 4D EFT	estimate
+H3	G4	OPEN		no explicit compact torsional vacuum with a 4D potential in the record	explicit Strominger-system solution with flux quantization and its 4D EFT	estimate
+H3	G5	OPEN		no explicit compact torsional vacuum with a 4D potential in the record	explicit Strominger-system solution with flux quantization and its 4D EFT	estimate
+H3	G6	OPEN		no explicit compact torsional vacuum with a 4D potential in the record	explicit Strominger-system solution with flux quantization and its 4D EFT	estimate
+H3	G7	OPEN		no explicit compact torsional vacuum with a 4D potential in the record	explicit Strominger-system solution with flux quantization and its 4D EFT	estimate
+H3	G8	OPEN		no explicit compact torsional vacuum with a 4D potential in the record	explicit Strominger-system solution with flux quantization and its 4D EFT	estimate
+A1	G1	PASS	g_s ~ N^(-3/4) (0.032 at N = 100, unit prefactor)	hep-th/0505160 scaling		estimate
+A1	G2	CONDITIONAL	t ~ N^(1/2) (10 at N = 100)	first-order localized O6 corrections computed and suppressed (2003.06274, 2003.13578)	O6 core (strong coupling) not controlled	estimate
+A1	G3	PASS	D6 charge left = 0	m0 h = -2 mu_O6 cancels the O6 charge with no D6		literature
+A1	G4	PASS	m^2 L^2 in [10, 18, 70, 88]	rigid (h21 = 0): no Delta = 2, 3 modes (2607.00789 Table 1)		certified
+A1	G5	FAIL	chiral index 0	b3 = 2: every SUSY D6 class is proportional to the O6 class, so all intersection numbers vanish (scoped to SUSY D6-branes on the rigid orbifold); h21 > 0 restores chirality but brings m^2 L^2 = 0 and -2 modes and fails the 2607.00789 holographic test	reopen: chirality from a non-rigid geometry with a positive Hessian	certified
+A1	G6	OPEN			after G5	literature
+A1	G7	CONDITIONAL	m_3/2 = 1/L_AdS falls with N	window reachable at large N (scaling only)	m_3/2(N) with prefactors	estimate
+A1	G8	OPEN			Link 4 observable	estimate
+A2	G1	PASS	g_s ~ N^(-3/4)	unbounded F4 (hep-th/0506066 no-metric-flux branch)		estimate
+A2	G2	CONDITIONAL	t ~ N^(1/2)	as A1	O6 core; brane backreaction	estimate
+A2	G3	CONDITIONAL		chiral D6 tadpole satisfied in the source models	not re-derived	literature
+A2	G4	FAIL	h21 = 3: m^2 L^2 = 0 (3 C3 axions) and -2 (3, BF-allowed)	2607.00789 Table 1 applied to the untwisted Z2 x Z2 sector	reopen: lift the h21 sector (metric-flux branch, unscored here)	certified
+A2	G5	CONDITIONAL	MSSM-like	chiral D6 spectra with extra U(1)s/exotics (source)	exotics and Higgs pair	literature
+A2	G6	OPEN			Yukawas	literature
+A2	G7	OPEN			m_3/2(N)	estimate
+A2	G8	OPEN			Link 4 observable	estimate
+A3	G1	FAIL	g_s >= 1 (2^6), >= 1.155 (1^9)	tau in the SL(2,Z) orbit of omega (2407.16758); |c omega + d|^2 >= 1	none inside LG flux vacua (exact bound); a different worldsheet model	certified
+A3	G2	OPEN		no geometric regime (h11 = 0)	a control parameter for the LG point (none: Fermat point, g_s >= 1)	literature
+A3	G3	PASS	N_flux = 40 = |Q_O3|	2407.16758		literature
+A3	G4	OPEN	fully massive (source)	2407.16758 reports all moduli massive; the mass matrix is not recomputed here, so the frozen rule has no computed sector	recompute the LG mass matrix	literature
+A3	G5	OPEN		no D-brane gauge sector in these flux vacua	chiral Gepner-orientifold branes with the same fluxes	literature
+A3	G6	OPEN			Yukawas of a chiral brane sector (none exists)	literature
+A3	G7	FAIL	m_3/2 = 0	SUSY Minkowski, W = 0		literature
+A3	G8	OPEN			Link 4 observable	estimate
+A4	G1	OPEN		N = 1: dilaton flat perturbatively, needs a racetrack (not built); N = 0: a single one-loop source has no finite dilaton stationary point (erratum 44, X22E M03)	N = 1 asymmetric model with two condensates	literature
+A4	G2	OPEN		exact CFT at self-dual radii	g_s at the racetrack dilaton point, once built	literature
+A4	G3	PASS	0	modular invariance of a consistent worldsheet theory		literature
+A4	G4	OPEN			dilaton potential	literature
+A4	G5	OPEN		Class 3 cannot give three generations (erratum 49); none outside Class 3 in the record	three-generation asymmetric model outside Class 3	literature
+A4	G6	OPEN			Yukawas of a three-family model	literature
+A4	G7	OPEN			SUSY-breaking scale of the racetrack point	estimate
+A4	G8	OPEN			Link 4 observable	estimate
+L0	G1	PASS		dP5 Model I (erratum 51 numbers)		literature
+L0	G2	FAIL	t_min = 0.374	negative control	alpha'-complete treatment (erratum 51 reopen condition 1)	numerical
+L0	G3	OPEN		not scored (D2 closed)	none: negative control only (user decision D2)	estimate
+L0	G4	OPEN		not scored (D2 closed)	none: negative control only (user decision D2)	estimate
+L0	G5	OPEN		not scored (D2 closed)	none: negative control only (user decision D2)	estimate
+L0	G6	OPEN		not scored (D2 closed)	none: negative control only (user decision D2)	estimate
+L0	G7	OPEN		not scored (D2 closed)	none: negative control only (user decision D2)	estimate
+L0	G8	OPEN		not scored (D2 closed)	none: negative control only (user decision D2)	estimate

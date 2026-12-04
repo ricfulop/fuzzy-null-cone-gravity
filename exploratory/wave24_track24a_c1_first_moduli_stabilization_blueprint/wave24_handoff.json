@@ -1,0 +1,358 @@
+{
+ "track": "24A",
+ "branch": "research/wave24-track24a-c1-first-moduli-stabilization-blueprint-2026-12-04",
+ "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "design_gate_commit": "d8c297fc92701be3151723661dd758535cfb83d1",
+ "design_gate_sha256": "25e432b6effe59513fb5c780905f2753fe85e47ee587bcd43cb8de8ece5d2d60",
+ "rubric_sha256": "67089e6852f7029ff1be11a4656fcd2e147f941769586d12e57fd2fabb9ca99e",
+ "verdict_line": "No candidate reaches C1; mechanisms KKLT HOLD, HET HOLD, IIA_NG HOLD; no GO; best route K3",
+ "mechanism_verdicts": {
+  "KKLT": "HOLD",
+  "HET": "HOLD",
+  "IIA_NG": "HOLD"
+ },
+ "candidates": {
+  "K1": {
+   "family": "KKLT",
+   "grades": {
+    "G1": "PASS",
+    "G2": "CONDITIONAL",
+    "G3": "CONDITIONAL",
+    "G4": "FAIL",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "FAIL",
+    "G8": "OPEN"
+   },
+   "verdict": "NO-GO (scoped)",
+   "score": 21,
+   "named_computation": "G4 FAIL: a superpotential term for the D51 relative modulus, or a favorable geometry",
+   "scored": true
+  },
+  "K1x": {
+   "family": "KKLT",
+   "grades": {
+    "G1": "PASS",
+    "G2": "CONDITIONAL",
+    "G3": "CONDITIONAL",
+    "G4": "CONDITIONAL",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "FAIL",
+    "G8": "OPEN"
+   },
+   "verdict": "HOLD",
+   "score": 27,
+   "named_computation": "G5: chiral sector",
+   "scored": false
+  },
+  "K2": {
+   "family": "KKLT",
+   "grades": {
+    "G1": "PASS",
+    "G2": "CONDITIONAL",
+    "G3": "FAIL",
+    "G4": "CONDITIONAL",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "CONDITIONAL",
+    "G8": "OPEN"
+   },
+   "verdict": "NO-GO (scoped)",
+   "score": 27,
+   "named_computation": "G3 FAIL: orchestrator: confirm whether an intended anti-D3 counts in G3",
+   "scored": true
+  },
+  "K3": {
+   "family": "KKLT",
+   "grades": {
+    "G1": "OPEN",
+    "G2": "OPEN",
+    "G3": "OPEN",
+    "G4": "OPEN",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "CONDITIONAL",
+    "G8": "OPEN"
+   },
+   "verdict": "HOLD",
+   "score": 19,
+   "named_computation": "G1: explicit small-W0 vacuum with the chiral sector",
+   "scored": true
+  },
+  "H1": {
+   "family": "HET",
+   "grades": {
+    "G1": "PASS",
+    "G2": "CONDITIONAL",
+    "G3": "PASS",
+    "G4": "OPEN",
+    "G5": "CONDITIONAL",
+    "G6": "OPEN",
+    "G7": "FAIL",
+    "G8": "OPEN"
+   },
+   "verdict": "HOLD",
+   "score": 29,
+   "named_computation": "G4: bundle singlets (14-34 per model, 22B): potential not computed; tree-level slopes vanish at the symmetric stabilized point for bcl_v0, m1, m2, m7, m8 (5/7; m4, m5 have mu = +-24 t^2), one-loop FI terms not computed",
+   "scored": true
+  },
+  "H2": {
+   "family": "HET",
+   "grades": {
+    "G1": "PASS",
+    "G2": "CONDITIONAL",
+    "G3": "CONDITIONAL",
+    "G4": "OPEN",
+    "G5": "CONDITIONAL",
+    "G6": "FAIL",
+    "G7": "FAIL",
+    "G8": "OPEN"
+   },
+   "verdict": "HOLD",
+   "score": 26,
+   "named_computation": "G4: visible bundle (extension) moduli and hidden-sector matter: potential not computed; membership of the stabilized point in the BHOP slope-stability region not checked",
+   "scored": true
+  },
+  "H3": {
+   "family": "HET",
+   "grades": {
+    "G1": "OPEN",
+    "G2": "OPEN",
+    "G3": "OPEN",
+    "G4": "OPEN",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "OPEN",
+    "G8": "OPEN"
+   },
+   "verdict": "HOLD",
+   "score": 17,
+   "named_computation": "G1: explicit Strominger-system solution with flux quantization and its 4D EFT",
+   "scored": true
+  },
+  "A1": {
+   "family": "IIA_NG",
+   "grades": {
+    "G1": "PASS",
+    "G2": "CONDITIONAL",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "FAIL",
+    "G6": "OPEN",
+    "G7": "CONDITIONAL",
+    "G8": "OPEN"
+   },
+   "verdict": "NO-GO (scoped)",
+   "score": 33,
+   "named_computation": "G5 FAIL: reopen: chirality from a non-rigid geometry with a positive Hessian",
+   "scored": true
+  },
+  "A2": {
+   "family": "IIA_NG",
+   "grades": {
+    "G1": "PASS",
+    "G2": "CONDITIONAL",
+    "G3": "CONDITIONAL",
+    "G4": "FAIL",
+    "G5": "CONDITIONAL",
+    "G6": "OPEN",
+    "G7": "OPEN",
+    "G8": "OPEN"
+   },
+   "verdict": "NO-GO (scoped)",
+   "score": 26,
+   "named_computation": "G4 FAIL: reopen: lift the h21 sector (metric-flux branch, unscored here)",
+   "scored": true
+  },
+  "A3": {
+   "family": "IIA_NG",
+   "grades": {
+    "G1": "FAIL",
+    "G2": "OPEN",
+    "G3": "PASS",
+    "G4": "OPEN",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "FAIL",
+    "G8": "OPEN"
+   },
+   "verdict": "NO-GO (scoped)",
+   "score": 17,
+   "named_computation": "G1 FAIL: none inside LG flux vacua (exact bound); a different worldsheet model",
+   "scored": true
+  },
+  "A4": {
+   "family": "IIA_NG",
+   "grades": {
+    "G1": "OPEN",
+    "G2": "OPEN",
+    "G3": "PASS",
+    "G4": "OPEN",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "OPEN",
+    "G8": "OPEN"
+   },
+   "verdict": "HOLD",
+   "score": 21,
+   "named_computation": "G1: N = 1 asymmetric model with two condensates",
+   "scored": true
+  },
+  "L0": {
+   "family": "LVS_control",
+   "grades": {
+    "G1": "PASS",
+    "G2": "FAIL",
+    "G3": "OPEN",
+    "G4": "OPEN",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "OPEN",
+    "G8": "OPEN"
+   },
+   "verdict": "NO-GO (scoped)",
+   "score": 18,
+   "named_computation": "G2 FAIL: alpha'-complete treatment (erratum 51 reopen condition 1)",
+   "scored": false
+  }
+ },
+ "ranked": [
+  "H1",
+  "H2",
+  "A4",
+  "K3",
+  "H3",
+  "A1",
+  "K2",
+  "A2",
+  "K1",
+  "A3"
+ ],
+ "c1_witness": false,
+ "best_route": {
+  "candidate": "K3",
+  "variant": "K3a (MMNS-type moderate W0, SUSY AdS for C1)",
+  "preflight_core_hours": 6.0,
+  "preflight_cap_core_hours": 10.0,
+  "stop_rule": "wave25_blueprint.md, section 'Stop rule'",
+  "gpu": false
+ },
+ "tier_compatibility": {
+  "M02_reachable": [
+   "A1",
+   "K2",
+   "K3"
+  ],
+  "M02_incompatible_in_control": [
+   "A3",
+   "H1",
+   "H2",
+   "K1",
+   "K1x"
+  ],
+  "strict_tier_A": []
+ },
+ "grade_flips": [
+  {
+   "candidate": "K2",
+   "gate": "G3",
+   "to": "CONDITIONAL",
+   "reason": "count the intended uplift anti-D3 in G3",
+   "from": "FAIL",
+   "verdict_before": "NO-GO (scoped)",
+   "verdict_after": "HOLD"
+  },
+  {
+   "candidate": "H1",
+   "gate": "G2",
+   "to": "FAIL",
+   "reason": "B_i = 0 (Beasley-Witten cancellation)",
+   "from": "CONDITIONAL",
+   "verdict_before": "HOLD",
+   "verdict_after": "NO-GO (scoped)"
+  },
+  {
+   "candidate": "H1",
+   "gate": "G1",
+   "to": "CONDITIONAL",
+   "reason": "W0 = -0.005 gives g_s = 0.316",
+   "from": "PASS",
+   "verdict_before": "HOLD",
+   "verdict_after": "HOLD"
+  },
+  {
+   "candidate": "A1",
+   "gate": "G5",
+   "to": "CONDITIONAL",
+   "reason": "if a chiral sector existed",
+   "from": "FAIL",
+   "verdict_before": "NO-GO (scoped)",
+   "verdict_after": "GO"
+  },
+  {
+   "candidate": "K1",
+   "gate": "G4",
+   "to": "CONDITIONAL",
+   "reason": "if the D51 relative modulus were lifted",
+   "from": "FAIL",
+   "verdict_before": "NO-GO (scoped)",
+   "verdict_after": "HOLD"
+  }
+ ],
+ "severity_tally": {
+  "CRITICAL": 0,
+  "MAJOR": 8,
+  "MINOR": 8,
+  "VERIFIED_PASS": 9,
+  "OPEN": 8
+ },
+ "core_link_3": "OPEN: C1 not met by any candidate; no C1 witness. Mechanism verdicts KKLT HOLD, HET HOLD, IIA_NG HOLD (verdict.py).",
+ "dod_gate_moved": "Core Link 3 (C1) moved on mechanism only: the K3 route (favorable small-W0 KKLT plus a sequestered chiral D3 sector) is identified with a costed pre-flight and stop rule; scoped NO-GOs recorded for K1, K2 (literal G3), A1, A2, A3; no vacuum-level gate moved.",
+ "uplift_status": {
+  "K1": "AdS_only_uplift_named",
+  "K1x": "AdS_only_uplift_named",
+  "K2": "dS_candidate_published_control_open",
+  "K3": "OPEN",
+  "H1": "AdS_only_no_uplift_known",
+  "H2": "AdS_only_no_uplift_known",
+  "H3": "OPEN",
+  "A1": "AdS_only_no_uplift_known",
+  "A2": "AdS_only_no_uplift_known",
+  "A3": "not_applicable",
+  "A4": "OPEN",
+  "L0": "not_applicable"
+ },
+ "lean": {
+  "file": "lean/W24A_exact.lean",
+  "sha256": "bede3a9f42d27a3f03dbacead1cb9fb43b13a039abdc03d0f1f2eba6ff379767",
+  "n_theorems": 26,
+  "n_mutations": 8,
+  "n_mutations_killed": 8,
+  "warnings": 0,
+  "sorry": 0,
+  "axioms_ok": true,
+  "ok": true
+ },
+ "cpu_core_hours": 0.308,
+ "remote_spend_usd": 0,
+ "pushed": false,
+ "pr_opened": false,
+ "gpu_spec": null,
+ "duplicates_track_24c": false,
+ "results_sha256": {
+  "heterotic.json": "9298b8c373ec3da9c5ccd8ef5f0c29a1e4359524dba370a8488b034e5480550b",
+  "iia_ng.json": "981e3677966f0acd87a2b0a328042d8ee27d3c04a8c7dc9c6a1e688ca9167823",
+  "k1_5-113-4627-main.json": "835bbac7812e71ce5139a9a84c772d7a89401b0f494d9e598b5042ea1a16c051",
+  "k1_7-51-13590.json": "8c7b96577216810e40fabed1785e3a3ea74b23b5f8b29b097f214840c86a1463",
+  "k1_chirality_tension.json": "5e4c93014edd983e79ffacdd2192c0fbbcb71b1570bac6ddb86ef53cb58e8ca0",
+  "k1_volume_check.json": "36c22e8765bc17fd5551672e3d7c7c359c13d90113ad845a973b9ac5e9bccc60",
+  "k2_aule.json": "f530ab1615d52b3eadc1fcccf6f115a4f6d0cf6278fd95f6e93bc6001c0d494f",
+  "lean_check.json": "0be2efacea7b0437e91c91a6399a7c4303e206e93ee747c7999f787be9f7d87c",
+  "summary.json": "ed372aea1757d853093294766b81abc8058f04b1d664cb1f13505d6967ea389f"
+ },
+ "scores_tsv_sha256": "0129288425d0e898feb5f79b0ab8d4ecd0cf472ac6af955502641097efe90967",
+ "report_sha256": "546a3a192a95af2d19c135eda225fd6855a6608a0a21068ac6225cda0a6b2b9f",
+ "blueprint_sha256": "0ffc0cf8f38eda954232dbaae20c1e3a42e96616bb582656fbf481910bec32b0",
+ "decisions_sha256": "a7289b3f169815d7c6218d6a2d411f18a75dbcd8dff5ad926cb8e4682942f913"
+}
