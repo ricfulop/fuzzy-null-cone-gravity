@@ -1,0 +1,36 @@
+id	grade	disposition	evidence
+M1	MAJOR	CONFIRMED	Ω=8 archive production selected irreducible starts and has strong metastability in extended starts
+M2	MAJOR	CONFIRMED	At Ω=4.2 B has 4.21% and 6.39% uncertainty and A supplies over 90% of the weight on both traces
+m1	MINOR	CONFIRMED	Archived W1 at Ω=2 is −2.20 standard errors and W2 at Ω=8 is −2.87 with independent estimation
+m2	MINOR	CONFIRMED	Ω=2 classical flow occupation and localized sector weights differ strongly
+m3	MINOR	CONFIRMED	Ω=2 recalculated protected gate is +1.77 standard errors from target
+m4	MINOR	CONFIRMED	D35 increases B headline errors above original short-block plateaus
+m5	MINOR	CONFIRMED	A rank-specific sampler B Jacobian bug was fixed before affected SU(3) sampling and the rerun passes SU(2)
+m6	MINOR	CONFIRMED	Digitization matches to under 0.8%, while Ω=4.2 interpolation has visible curvature sensitivity
+m7	MINOR	CONFIRMED	Runner ledger ends at 12.035 core-hours and D41 records the precision-only stop
+V1	VERIFIED_PASS	CONFIRMED_CONDITIONAL	Ω=8 archive gate 17.9770 ± 0.0299 in the irreducible-start pool
+V2	VERIFIED_PASS	CONFIRMED	Ω=4.2 archive gate 2.3509 ± 0.0828
+V3	VERIFIED_PASS	CONFIRMED	Ω=2 archive gate −8.2254 ± 0.1331
+V4	VERIFIED_PASS	CONFIRMED	33 A–B public comparisons have maximum absolute z 1.73 under independent errors
+V5	VERIFIED_PASS	CONFIRMED	4 of 4 SU(2) validations agree within 1.6 standard errors with independent Eq. 4.2 quadrature
+V6	VERIFIED_PASS	CONFIRMED	Archived trace estimates agree with all three recalculated central values and retain relative errors below 2%
+V7	VERIFIED_PASS	CONFIRMED	Protected irreducible rational part and Gaussian SO(7) coefficient independently derived
+V8	VERIFIED_PASS	CONFIRMED_SCOPED	Ω=4.2 archived classical basin fractions checked on an independently flowed subset
+V9	VERIFIED_PASS	CONFIRMED	Cosine averages remain near unity and sine is consistent with zero for each sampler
+V10	MINOR	INDICATIVE	Fig. 8 Ω=2 corroborates the points directly but Ω=4.2 has interpolation model uncertainty
+V11	VERIFIED_PASS	CONFIRMED	39 archived tests, 8 Lean theorems and 5 of 5 live mutations independently replayed
+O1	OPEN	OPEN	Both forward crossings are reproduced. Start-independent stationary weights remain OPEN
+O2	OPEN	OPEN	Ward residuals unresolved and no shared systematic was identified
+O3	OPEN	OPEN	The Ω=8 transverse residual has no independently computed two-loop coefficient
+O4	OPEN	OPEN	There is no N-dependence result from the SU(3) production
+A01	OPEN	OPEN	The new Ω=8 start histories do not demonstrate independent global equilibration
+A02	VERIFIED_PASS	CONFIRMED	The independent Ω=4.2 mixed-start panel meets the 4% trace target and agrees with the archive
+A03	VERIFIED_PASS	CONFIRMED_CONDITIONAL	Independent irreducible-start Ω=8 control agrees with archived gate and both traces
+A04	VERIFIED_PASS	CONFIRMED	Both independent non-irreducible starts spend over 12000 trajectories in the smaller-radius region before forward crossings
+A05	VERIFIED_PASS	CONFIRMED	The independent archive error analysis reproduces the B precision limitation
+A06	MINOR	CONFIRMED	D32 diagnostics have zero weight in production. D33/D35/D38 are retrospective analyses
+A07	OPEN	OPEN	The first archived gate output is after production. The private evaluation count cannot be certified
+A08	MINOR	CORRECTED	A two-loop saddle trace correction scales as Ω⁻⁶, while 18D reports an Ω⁻⁴ coefficient
+A09	VERIFIED_PASS	CONFIRMED	The producer recommendation and audit verdict are derived and the handoff field tests reject mutations
+A10	OPEN	OPEN	SU(4) GPU need and end-to-end CPU precision throughput have not been demonstrated
+A11	MINOR	CONFIRMED	Including Ω=8 between-chain variation enlarges the archived combined gate error by about 72%

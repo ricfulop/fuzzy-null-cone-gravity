@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+rootdir: /Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_676e83a8-e605-b789-6a12-7cf17013de9f/exploratory/wave23_audit_x18d_ikkt_unprotected_mc/tmpsziw1jaf/tmprm18osl4/exploratory/wave18_track18d_ikkt_unprotected_mc
+plugins: anyio-4.12.1, timeout-2.4.0, dash-3.2.0, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 39 items
+
+test_track18d.py::test_clifford_algebra_both_transcriptions PASSED       [  2%]
+test_track18d.py::test_models_agree_on_action_and_pfaffian PASSED        [  5%]
+test_track18d.py::test_pfaffian_at_origin_and_symmetries PASSED          [  7%]
+test_track18d.py::test_pfaffian_methods_agree_with_determinant PASSED    [ 10%]
+test_track18d.py::test_effective_action_gradient PASSED                  [ 12%]
+test_track18d.py::test_gibbs_conditional_is_exact_quadratic PASSED       [ 15%]
+test_track18d.py::test_localization_targets_reproduce_x17d PASSED        [ 17%]
+test_track18d.py::test_input_hashes_match_sources PASSED                 [ 20%]
+test_track18d.py::test_oneloop_cancellation_exact PASSED                 [ 23%]
+test_track18d.py::test_oneloop_fermion_mass_mutations_break_cancellation[-1.0-20.3844155844156] PASSED [ 25%]
+test_track18d.py::test_oneloop_fermion_mass_mutations_break_cancellation[2.0-18.77] PASSED [ 28%]
+test_track18d.py::test_oneloop_fermion_mass_mutations_break_cancellation[0.0-18.21] PASSED [ 30%]
+test_track18d.py::test_gamma_method_on_ar1 PASSED                        [ 33%]
+test_track18d.py::test_combine_and_gate_mutation PASSED                  [ 35%]
+test_track18d.py::test_headline_recomputed_from_runs[8.0] PASSED         [ 38%]
+test_track18d.py::test_headline_recomputed_from_runs[4.2] PASSED         [ 41%]
+test_track18d.py::test_headline_recomputed_from_runs[2.0] PASSED         [ 43%]
+test_track18d.py::test_production_settings_match_manifest PASSED         [ 46%]
+test_track18d.py::test_su2_validation PASSED                             [ 48%]
+test_track18d.py::test_superseded_su2_run_shows_the_bug PASSED           [ 51%]
+test_track18d.py::test_ward_identities_reported PASSED                   [ 53%]
+test_track18d.py::test_handoff_consistent PASSED                         [ 56%]
+test_track18d.py::test_handoff_mutation_detected[path0] PASSED           [ 58%]
+test_track18d.py::test_handoff_mutation_detected[path1] PASSED           [ 61%]
+test_track18d.py::test_handoff_mutation_detected[path2] PASSED           [ 64%]
+test_track18d.py::test_handoff_mutation_detected[path3] PASSED           [ 66%]
+test_track18d.py::test_handoff_mutation_detected[path4] PASSED           [ 69%]
+test_track18d.py::test_every_handoff_field_is_guarded PASSED             [ 71%]
+test_track18d.py::test_recommendation_rule_mutation PASSED               [ 74%]
+test_track18d.py::test_lean_checks_record PASSED                         [ 76%]
+test_track18d.py::test_lean_live_compile_and_mutation PASSED             [ 79%]
+test_track18d.py::test_banned_token_absent_everywhere PASSED             [ 82%]
+test_track18d.py::test_banned_token_absent_from_commit_messages PASSED   [ 84%]
+test_track18d.py::test_json_files_strict PASSED                          [ 87%]
+test_track18d.py::test_decisions_unique PASSED                           [ 89%]
+test_track18d.py::test_text_files_have_no_control_bytes PASSED           [ 92%]
+test_track18d.py::test_report_structure PASSED                           [ 94%]
+test_track18d.py::test_report_quotes_handoff_verdicts PASSED             [ 97%]
+test_track18d.py::test_figures_fonts_dpi_and_pairs PASSED                [100%]
+
+============================== 39 passed in 4.54s ==============================
