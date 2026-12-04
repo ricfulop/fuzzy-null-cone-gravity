@@ -1,0 +1,299 @@
+{
+  "audit": "Wave 15 Track 15A sub-audit of Wave 14 Gates 5a and 6",
+  "audited_commit": "90ccf207dba76260721ac9f98326e2b9e073a5d5",
+  "gate0_commit": "2e64ac64e1ea8be85bcbd61117dd4b0f1fe780dd",
+  "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "remote_gpu_usd": 0,
+  "severity_counts": {
+    "CRITICAL": 0,
+    "MAJOR": 2,
+    "MINOR": 10,
+    "VERIFIED_PASS": 15
+  },
+  "release_blockers": [
+    "G6G-04: the GW190519 / GW200208 nominal echo p-values and the headline 'no significant first-echo excess' are not reproduced by an independent filter and are not calibrated near the merger",
+    "G6T-01: the audited test suite must not be cited as verification of the Gate 6 chi2 table, the SU(2) spectral values or the GW p-values"
+  ],
+  "fix_before_reuse": [
+    "G5A-05: restate the SU(2) agreement as complex (Re -0.10 SE, Im -0.65 SE, complex relative error 1.4e-4) and make the pass flag test both parts",
+    "G5A-06: drop the HMC 2% pass/miss statements or replace them with SE-based comparisons",
+    "G6F-04: reuse Gate 6 posterior intervals only with the R-hat > 1.01 caveat"
+  ],
+  "recommendation": {
+    "gate_5a": "HOLD",
+    "gate_6_cosmology_chi2_table": "reproduced",
+    "gate_6_gw_echo_p_values": "not certified"
+  },
+  "findings": [
+    {
+      "id": "G5A-01",
+      "probe": "P1 Gate 5a pole bound",
+      "severity": "VERIFIED_PASS",
+      "claim": "y . grad log Pf = P = 8(N^2-1) exactly, so the radial log drift is at least P/r - O(r)",
+      "audited_value": "P = 24 (SU(2)), 64 (SU(3))",
+      "recomputed_value": "Euler residual <= 9.2e-15; min r|grad log Pf|/P = 1.179 (SU2), 1.232 (SU3); r x radial drift at r = 0.1: 23.98, 63.97",
+      "evidence_file": "p1_ikkt_results.json",
+      "notes": "Own octonion SO(9) gammas, randomly rotated su(N) basis and Parlett-Reid Pfaffian; random linear pencils also obey the identity."
+    },
+    {
+      "id": "G5A-02",
+      "probe": "P1 Gate 5a drift tail exponent",
+      "severity": "MINOR",
+      "claim": "The pole supplies an algebraic lower bound on the physical drift-tail probability",
+      "audited_value": "tail exponent D + P = 54 (SU(2)), 144 (SU(3))",
+      "recomputed_value": "bound reproduced: P(|drift| > K) >~ K^-54 and K^-144",
+      "evidence_file": "p1_ikkt_results.json",
+      "notes": "Mathematically correct but invisible at any feasible sample size; it cannot account for the fitted positive Pareto shapes, which remain descriptive (the audited text says so). Wording should not suggest the bound explains the observed tails."
+    },
+    {
+      "id": "G5A-03",
+      "probe": "P1 Gate 5a SU(2) exact reference and spectral rule (real part)",
+      "severity": "VERIFIED_PASS",
+      "claim": "Deformed SU(2) spectral rule reproduces the exact finite-regulator temporal extent",
+      "audited_value": "reference 0.0538362979 (SE 9.9e-9); tilted 8 x 2^17 rule 0.05383298 +- 3.28e-5",
+      "recomputed_value": "exact 0.0538362971133 (quadrature spread 8.2e-13); reference - exact = 7.7e-10; rule - exact = -0.101 SE; own raw 27-dim spatial sampling 0.053877 +- 7.3e-05 (+0.55 SE)",
+      "evidence_file": "p1_ikkt_results.json",
+      "notes": "Closed form Pf = c det(G_s - t t^T)^4 checked against the 48x48 Pfaffian (spread 9e-15). The audited reference differs from this audit's converged value by 7.7e-10, which matches this audit's order-80 truncation error; immaterial at the 3.3e-5 test precision."
+    },
+    {
+      "id": "G5A-04",
+      "probe": "P1 Gate 5a complex N=2 reference (lead's added probe)",
+      "severity": "VERIFIED_PASS",
+      "claim": "Gate 5a '0.00616% match' of the deformed spectral rule to the exact N=2 reference <Tr X0^2/N>",
+      "audited_value": "0.053833 +- 0.000033 vs 0.05383630 (real parts); stored Im -0.0401222 +- 0.0000136 vs reference -0.0401134",
+      "recomputed_value": "(1) exact value is complex: 0.0538362971 -0.0401134223i, |Im/Re| = 0.745, arg = -36.69 deg; contour independence 1.6e-12; opposite e^(iS) sign gives the conjugate to 1.6e-12. (2) the tilted rule reports Im and matches it: z_re = -0.101, z_im = -0.646, joint chi2(2) p = 0.81, complex relative error 1.40e-04; HMC arms also report Im (floor 0.30 z_im +0.68, floor 0.16 z_im +1.33 block SE). (3) four phase-dropping estimators miss the real part by 18-90% (290-1485 tilted-rule SE); none passes the audited rule even at HMC-size SE.",
+      "evidence_file": "p1b_complex_reference.json",
+      "notes": "Own convention: Pf(M) exp(-S_b), c_ss = 1-i, c_0s = 1+i, m^2 = 1 (e^{+iS_L} with damping), real or tilted contour. The real-part agreement at SE 3.3e-5 is a discriminating test, and the imaginary part is reported and agrees, so the complex match is verified; the pass flag itself is real-only (G5A-05). Track 15E's quoted value differs from this audit's by 7.9e-10 (Re), 3.0e-10 (Im); 15E's own replay (0.0538362820 - 0.0401134069i) differs by 1.6e-8, consistent with quadrature truncation. Compared only after recomputation."
+    },
+    {
+      "id": "G5A-05",
+      "probe": "P1 Gate 5a pass rule uses the real part only",
+      "severity": "MINOR",
+      "claim": "su2_independent_spectral_crosscheck = pass; headline '0.00616%' relative error",
+      "audited_value": "contours.py comparison(): relative = |re - target|/|target| <= 0.02 and |re - target|/SE < 1.5",
+      "recomputed_value": "real-part relative error 6.16e-5 for an observable with |Im/Re| = 0.75; complex relative error 1.40e-04; the HMC comparison_to_exact flags use the same real-only rule",
+      "evidence_file": "p1b_complex_reference.json",
+      "notes": "Latent: an estimator with a wrong imaginary part would still set the flag, and the audited test asserts only the stored flag (G6T-01). Fix: state the agreement as complex (Re -0.10 SE, Im -0.65 SE) and make the flag test both components."
+    },
+    {
+      "id": "G5A-06",
+      "probe": "P1 Gate 5a HMC 2% criterion",
+      "severity": "MINOR",
+      "claim": "Floor 0.30 HMC passes and floor 0.16 misses the 2% point criterion",
+      "audited_value": "floor 0.16: 2.94% off (SE/mean 0.20); floor 0.30: 0.50% off (SE/mean 0.16)",
+      "recomputed_value": "probability that an unbiased estimator with these SEs lands within 2%: 0.078 and 0.098",
+      "evidence_file": "p1_ikkt_results.json",
+      "notes": "The 2% criterion cannot discriminate at this precision; both arms agree with the exact value within 0.2 SE (real) and 1.4 SE (imaginary, block SE). Neither 'pass' nor 'miss' carries information."
+    },
+    {
+      "id": "G5A-07",
+      "probe": "P1 Gate 5a SU(4) spin-3/2 saddles",
+      "severity": "VERIFIED_PASS",
+      "claim": "Two non-Abelian SU(4) stationary orbits pass the full-gradient test (RMS ~1.7e-15)",
+      "audited_value": "gradient RMS 2.57e-15 and 1.70e-15; 33 near-null Hessian directions; Delta Re S_eff = 46.7563424067",
+      "recomputed_value": "own construction: gradient RMS 8.2e-15 and 6.3e-15 (1e-3 perturbation of u raises it to 6.2e-03); 33 and 33 null directions, gap ratio > 1e9; min resolved SV 2.34053, 6.98650; Delta Re S_eff = 46.7563424067",
+      "evidence_file": "p1_ikkt_results.json",
+      "notes": "Saddle equation 2(1-i)u^2 + u - 2 = 0 and orbit dimension 15+36-15-3 = 33 rederived. Im S_eff of both saddles differs from the audited value by the same pi (Pfaffian sign branch); the difference 7.0825 agrees. Stationarity only: intersection numbers and dominance of the full integral are not established."
+    },
+    {
+      "id": "G5A-08",
+      "probe": "P1 Gate 5a 1D thimble / Stokes argument",
+      "severity": "VERIFIED_PASS",
+      "claim": "On the radial slice the positive line has intersection numbers (1, 0) with the two roots for 0 <= s <= 1",
+      "audited_value": "|u| < 1.3; Im-gap change <= 2 x 30 x 1.3^2 = 101.4 < 60 pi",
+      "recomputed_value": "max |u| = 1.2808; actual max gap change 19.65; min |Im S gap| over s and sheets 168.85; line integral / thimble integral - 1 = 2.4e-06",
+      "evidence_file": "p1_ikkt_results.json",
+      "notes": "Numerical steepest-descent integration confirms the coefficient on the slice; track15a_restatements.lean proves 2x^2 <= 2 + x, x >= 0 => x < 13/10 and 101.4 < 60 pi from pi >= 3. Transverse gauge-fixed flows of the full IKKT integral remain open, as the audited text states."
+    },
+    {
+      "id": "G5A-09",
+      "probe": "P1 Gate 5a provenance consistency",
+      "severity": "MINOR",
+      "claim": "Report prose resolves the radial-slice intersection; ledger and JSON say unresolved; ledger quotes the SU(2) pass in real parts",
+      "audited_value": "ikkt_results.json su4.intersection_numbers = null; decisions.tsv: 'intersection unresolved'; 'real extent 0.05383298 vs 0.05383630'",
+      "recomputed_value": "radial-slice result reproduced (G5A-08); full-integral intersection indeed unresolved",
+      "evidence_file": "p1_ikkt_results.json",
+      "notes": "Wording: label the radial-slice coefficient explicitly in JSON and the ledger, and quote the complex comparison."
+    },
+    {
+      "id": "G5A-10",
+      "probe": "P1 Gate 5a status",
+      "severity": "VERIFIED_PASS",
+      "claim": "Gate 5a holds (not pass); Gate 5b stays locked",
+      "audited_value": "gate_5a.verdict = hold; su3_certified_exact_reference = false; su4_intersection_and_dominance_resolved = false",
+      "recomputed_value": "every reproduced piece supports hold: SU(2) passes, the SU(4) saddles are stationary only, the HMC 2% criterion is uninformative, the drift pole is real",
+      "evidence_file": "p1_ikkt_results.json",
+      "notes": "SU(3) spectral overlap (ESS 2.76) and the HMC chains were not recomputed here; the SU(3) flag is stored false by the audited run. Recommendation: HOLD."
+    },
+    {
+      "id": "G6D-01",
+      "probe": "P2 Gate 6 loader and manifest vs Gate 0",
+      "severity": "VERIFIED_PASS",
+      "claim": "The 27-file Gate 0 manifest and its loader are byte-identical to the requested source",
+      "audited_value": "SHA-256 4ede505d... (loader), 7a7e3271... (manifest)",
+      "recomputed_value": "byte-identical: True / True; 27/27 cached files match SHA-256 and size",
+      "evidence_file": "p2_data_fidelity_results.json",
+      "notes": "Cache present; nothing re-downloaded. DESI DR2 means agree with the published table."
+    },
+    {
+      "id": "G6D-02",
+      "probe": "P2 Gate 6 tamper detection",
+      "severity": "VERIFIED_PASS",
+      "claim": "The hardened loader rejects modified or missing files",
+      "audited_value": "loader asserts SHA-256 and size",
+      "recomputed_value": "flipped byte -> AssertionError; missing file -> FileNotFoundError; untouched file -> accepted",
+      "evidence_file": "p2_data_fidelity_results.json",
+      "notes": "Run on a temporary copy of the cache."
+    },
+    {
+      "id": "G6D-03",
+      "probe": "P2 Gate 6 DES-SN5YR covariance handling",
+      "severity": "VERIFIED_PASS",
+      "claim": "Fits use a valid full SN covariance (1,829 DES-SN5YR or 1,590 Pantheon+ rows)",
+      "audited_value": "cov_tot = cov_sys + diag(MUERR_FINAL^2); Pantheon+ zHD > 0.01",
+      "recomputed_value": "cov_sys is indefinite (832 negative eigenvalues, min -6.51e-04 = -0.30 x smallest err^2) but cov_tot is positive definite (min eig 2.23e-03, condition 9.07e+07); Pantheon+ subset 1590 rows, min eig 8.07e-04",
+      "evidence_file": "p2_data_fidelity_results.json",
+      "notes": "Only cov_tot enters the likelihood; the indefinite systematic block is harmless there but must not be used on its own."
+    },
+    {
+      "id": "G6D-04",
+      "probe": "P2 GWOSC supplement provenance",
+      "severity": "MINOR",
+      "claim": "H1/L1 strain placed in a separate SHA-256 pinned cache",
+      "audited_value": "gwosc_supplement.json (outside the Gate 0 manifest)",
+      "recomputed_value": "6/6 SHA-256 matches; 4/4 strain URLs listed in the pinned event JSON",
+      "evidence_file": "p2_data_fidelity_results.json",
+      "notes": "Pinned outside the Gate 0 manifest and loader; remote bytes were not re-fetched here."
+    },
+    {
+      "id": "G6F-01",
+      "probe": "P3 Gate 6 best-fit chi2 table",
+      "severity": "VERIFIED_PASS",
+      "claim": "chi2 Lambda/CPL/thawing for DESI DR2/DR1 x DES-SN5YR/Pantheon+ with SDSS f sigma8 and Planck compressed prior",
+      "audited_value": "DR2 DES-SN5YR: 1667.01/1649.07/1656.39; DR1 DES-SN5YR: 1666.91/1651.76/1658.50; DR2 Pantheon+: 1423.27/1415.76/1420.21; DR1 Pantheon+: 1424.22/1418.07/1422.28",
+      "recomputed_value": "own likelihood reproduces all 12 best fits within 9.1e-07; Delta AIC / Delta BIC within 1.1e-07; ordering Lambda > thawing > CPL in every combination: True",
+      "evidence_file": "p3c_fit_analysis.json",
+      "notes": "Own distances, growth ODE, analytic SN intercept and sigma8 profiling; Planck R, l_A, omega_b means, errors and correlations equal Chen-Huang-Wang 2018 Table I (arXiv 1808.05724). BIC uses n = scalar data-vector length (1848 / 1847 / 1609 / 1608) and is heuristic for correlated data, as disclosed."
+    },
+    {
+      "id": "G6F-02",
+      "probe": "P3 Gate 6 thawing amplitude",
+      "severity": "VERIFIED_PASS",
+      "claim": "Thawing best fit and posterior interval of A",
+      "audited_value": "DR2 DES-SN5YR: best 0.1470, median 0.1475 [0.1028, 0.1921]; DR1 Pantheon+: best 0.0676, median 0.0730 [0.0319, 0.1183]",
+      "recomputed_value": "profile likelihood: DR2 DES-SN5YR A = 0.1470, Delta chi2 = 1 interval [0.1023, 0.1912]; DR1 Pantheon+ A = 0.0676 [0.0192, 0.1156]; Delta chi2(A = 0) = 10.62, 1.94",
+      "evidence_file": "p3c_fit_analysis.json",
+      "notes": "Profile and posterior agree for DR2 DES-SN5YR; for DR1 Pantheon+ the posterior lower edge sits above the profile edge, as expected near the A >= 0 boundary. Delta chi2 of 1.94-10.62 is a preference of 1.4-3.3 sigma for one extra parameter, not a detection."
+    },
+    {
+      "id": "G6F-03",
+      "probe": "P3 Gate 6 SDSS f sigma8 / DESI BAO double counting",
+      "severity": "MINOR",
+      "claim": "Primary likelihood adds SDSS DR12 f sigma8 to DESI BAO with no cross-covariance (disclosed)",
+      "audited_value": "no DESI-SDSS cross-covariance; SDSS BAO not re-added",
+      "recomputed_value": "dropping f sigma8 shifts Delta chi2 vs Lambda by at most 0.28 (thawing <= 0.014); an assumed cross-correlation rho = +-0.3 shifts it by at most 1.16",
+      "evidence_file": "p3c_fit_analysis.json",
+      "notes": "The overlap is real (BOSS volume) but does not drive the model preference. rho = +-0.3 is a stress assumption, not a published covariance."
+    },
+    {
+      "id": "G6F-04",
+      "probe": "P3 Gate 6 MCMC convergence",
+      "severity": "MINOR",
+      "claim": "Largest split ensemble-mean R-hat 1.072; minimum 43.1 steps per autocorrelation time",
+      "audited_value": "R-hat 1.072; N/tau 43.1 (four CPL fits < 50)",
+      "recomputed_value": "audited statistic reimplemented: 1.0724; rank-normalised split R-hat max 1.033 (60/60 above 1.01, 0 above 1.05); min N/tau 43.1; ensemble medians agree within 0.106 posterior SD",
+      "evidence_file": "p3b_chain_diagnostics.json",
+      "notes": "Every parameter fails the modern 1.01 R-hat target, so posterior intervals carry finite-chain error of order 0.1 SD; disclosed in the audited text. The best-fit chi2 table does not depend on the chains (G6F-01)."
+    },
+    {
+      "id": "G6G-01",
+      "probe": "P4 GWOSC event parameters",
+      "severity": "VERIFIED_PASS",
+      "claim": "Templates use the catalog remnants of GW190519_153544 (GWTC-2.1) and GW200208_222617 (GWTC-3)",
+      "audited_value": "detector masses 145.0, 101.26; spins 0.82 (declared benchmark), 0.83",
+      "recomputed_value": "pinned JSON = catalog tables: GW190519 M_f 100.0, z 0.45, chi_f 0.79 [0.67, 0.86]; GW200208 M_f 61.0, z 0.66, chi_f 0.83 [0.57, 0.97]; detector masses 145.00, 101.26",
+      "evidence_file": "p4_gwosc_results.json",
+      "notes": "Checked against GWTC-2.1 Table VIII and GWTC-3 Table IV. GWTC-3 flags GW200208_222617 as multimodal with network SNR 7.4, so its medians are a weak template anchor."
+    },
+    {
+      "id": "G6G-02",
+      "probe": "P4 GWOSC echo delays",
+      "severity": "VERIFIED_PASS",
+      "claim": "First-arrival delays 0.7305 s and 0.5159 s for a wall one Planck proper length outside the horizon",
+      "audited_value": "0.730457 s, 0.515871 s",
+      "recomputed_value": "0.730457 s, 0.515871 s from an independent Kerr tortoise integration",
+      "evidence_file": "p4_gwosc_results.json",
+      "notes": "Spin-control delays (0.79, 0.57, 0.97) also reproduced to < 1e-11 s."
+    },
+    {
+      "id": "G6G-03",
+      "probe": "P4 GWOSC ringdown frequency and delay convention",
+      "severity": "MINOR",
+      "claim": "Ringdown frequencies 133.30 Hz and 193.06 Hz",
+      "audited_value": "133.30 Hz, 193.06 Hz (Berti-Cardoso-Will fit)",
+      "recomputed_value": "Leaver continued fraction: 133.61 Hz, 193.65 Hz (fit -0.23%, -0.31%); fit error +0.72% at a = 0.57 and -0.44% at a = 0.97; delay measured from the photon orbit instead of r* = 0 is shorter by 6.2 ms and 4.6 ms",
+      "evidence_file": "p4_gwosc_results.json",
+      "notes": "Both are unstated conventions; the offsets are inside the +-98.7 / +-72.9 ms search windows, so they move but do not invalidate the window placement. Template spectral peak M omega 0.606 / 0.614 vs Leaver 0.600 / 0.607."
+    },
+    {
+      "id": "G6G-04",
+      "probe": "P4 GWOSC nominal echo p-values",
+      "severity": "MAJOR",
+      "claim": "Both events 'showed no significant first-echo excess'; nominal off-source p = 0.151 and 0.945",
+      "audited_value": "p = 0.151 (GW190519), 0.945 (GW200208), 72 off-source windows",
+      "recomputed_value": "independent matched filter (4 s Welch PSD): p = 0.041 and 0.959; over 16 analysis variants p ranges 0.014-0.110 (GW190519) and 0.288-0.959 (GW200208); near-merger control windows reach p = 0.014 and 0.014",
+      "evidence_file": "p4_gwosc_results.json",
+      "notes": "The audited GW190519 value lies outside every variant of an independent implementation, and the result moves across 0.05 with the PSD segment length. Off-source windows far from the merger do not calibrate the near-merger region. 'No significant excess' is not established as a calibrated statement; injection recovery (90.3% / 88.9%) was not audited."
+    },
+    {
+      "id": "G6G-05",
+      "probe": "P4 GWOSC 'verified' wording and detector timing",
+      "severity": "MINOR",
+      "claim": "Two events 'passed the waveform grid control'; verified echo replay",
+      "audited_value": "grid overlaps > 0.99999999; SHA-pinned inputs",
+      "recomputed_value": "'verified' covers grid convergence and input pinning only; one common time offset is applied to H1 and L1, ignoring up to 10 ms of inter-site delay (about one damping time, 9.6 / 6.8 ms)",
+      "evidence_file": "p4_gwosc_results.json",
+      "notes": "Wording and a sensitivity loss, not a false-positive mechanism."
+    },
+    {
+      "id": "G6L-01",
+      "probe": "P5 audited Lean file",
+      "severity": "VERIFIED_PASS",
+      "claim": "Lean 4.36.0 compiles with zero warnings and no placeholders; dependencies confined to standard axioms",
+      "audited_value": "4 theorems (radial orders, saddle equivalence, passive pole, thawing factorisation)",
+      "recomputed_value": "returncode 0, warnings 0, sorry 0; axioms standard only: True; 7/7 statement mutations rejected; non-vacuity instances compile: True",
+      "evidence_file": "p5_lean_tests_results.json",
+      "notes": "Compiled offline in a temporary directory from the committed bytes."
+    },
+    {
+      "id": "G6L-02",
+      "probe": "P5 audited Lean scope",
+      "severity": "MINOR",
+      "claim": "'The Lean file certifies the cleared-denominator radial, passive-pole, and thawing algebra'",
+      "audited_value": "statements over Int / Nat",
+      "recomputed_value": "saddle equivalence is a factor-60 identity over Int with no instance at the complex root; passive_pole proves (g_n gamma)^2 <= g_d^2 (gamma^2 + delta^2) for 0 <= g_n <= g_d, i.e. |R| <= 1, with no causality (gamma > 0) hypothesis; the thawing identity is a ring identity, and monotonicity on a, t > 0 is not stated",
+      "evidence_file": "p5_lean_tests_results.json",
+      "notes": "Accurately described as algebra only in the audited text; the docstring 'causal' is not encoded."
+    },
+    {
+      "id": "G6T-01",
+      "probe": "P5 audited tests re-read stored results",
+      "severity": "MAJOR",
+      "claim": "The offline suite (12 tests) verifies the Gate 5/6 results",
+      "audited_value": "baseline: 12 passed in 13.43s",
+      "recomputed_value": "3/4 JSON mutations still pass: Lambda chi2 + 100 applied consistently, tilted-rule Re set to 0.06 with its flag kept, GW190519 p set to 0.001 with grid match 0.981; only 'thawing worse than Lambda' is caught",
+      "evidence_file": "p5_lean_tests_results.json",
+      "notes": "No Gate 6 chi2, SU(2) spectral value or GW p-value is recomputed by the suite; the R-hat bound 1.08 sits just above the observed 1.072. The suite cannot be cited as verification of these numbers."
+    },
+    {
+      "id": "G6T-02",
+      "probe": "P5 audited deliverable hygiene",
+      "severity": "VERIFIED_PASS",
+      "claim": "Both PDFs embed only ArialMT and Arial-BoldMT; zero occurrences of the prohibited token",
+      "audited_value": "audited test uses a case-sensitive byte match",
+      "recomputed_value": "case-insensitive scan of 31 committed files: 0 hits; PDF fonts Arial only: True; strict JSON: True; decisions.tsv duplicate rows: 0",
+      "evidence_file": "p6_hygiene_results.json",
+      "notes": "The case-sensitive test is a latent weakness only; nothing is currently missed."
+    }
+  ]
+}

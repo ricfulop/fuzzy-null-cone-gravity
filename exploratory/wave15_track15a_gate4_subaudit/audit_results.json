@@ -1,0 +1,301 @@
+{
+  "audited_commit": "4d63c022111e30aba61ed7f966c549e4509c4330",
+  "audited_folder": "exploratory/wave14_gate4_heterotic_z12_ftheory",
+  "severity_counts": {
+    "CRITICAL": 1,
+    "MAJOR": 1,
+    "MINOR": 4,
+    "VERIFIED_PASS": 8,
+    "OPEN": 1
+  },
+  "twist_sign": {
+    "agree_with": "-2 ntilde",
+    "paper_eq_4_16": "+2",
+    "convention": "generator g: D_i -> D_sigma(i) by Eq. (2.6), A_N v_i = v_sigma(i); (g.s)(x) = Psi(s(g^-1 x)); character n means g.s = exp(i pi n/6) s; Euler vector E_w maps to E_{Pw}, P e_i = e_sigma(i); dual bundle = contragredient (characters negate); wedge^2 and tensor products add characters; V = V_u (x) chi_ntilde with 5 ntilde + n1 + n2 = 0, so wedge^2 V^* = wedge^2 V_u^* (x) chi_(-2 ntilde)",
+    "det_sign_character": 6,
+    "det_euler_sum_mod_12": 6,
+    "track15c_read_after_own_computation": true
+  },
+  "recommendation": "HOLD the (3,4,4) visible-sector branch; KILL is the user's decision",
+  "findings": [
+    {
+      "id": "A15-01",
+      "probe": "P1 wedge-square / Higgs count",
+      "severity": "CRITICAL",
+      "claim": "H^1(wedge^2 V*) = (0,1) on (3,4,4): one visible Higgs pair, no colour triplets (report headline; G4-01 'verified')",
+      "audited_value": {
+        "wedge2_Vdual_characters": [
+          0,
+          1
+        ],
+        "higgs_pairs": 1,
+        "triplet_pairs": 0
+      },
+      "recomputed_value": {
+        "raw_kernel": [
+          10,
+          11
+        ],
+        "twist_on_wedge2_Vdual": "-2 ntilde",
+        "wedge2_Vdual_characters": [
+          8,
+          9
+        ],
+        "higgs_pairs": 0,
+        "triplet_pairs": 1,
+        "full_five_sector_k4": {
+          "dc_like_triplets": 4,
+          "L_or_Hd_doublets": 3,
+          "Hu_doublets": 0,
+          "five_triplets": 1
+        },
+        "table3_models_under_consistent_rule": 0
+      },
+      "evidence_file": "cohomology_results.json; Gate4AuditTwist.lean; lean_results.json (M2)",
+      "notes": "One convention end to end: det V_u = n1+n2 from the defining sequences on all branches, so V = V_u (x) chi_ntilde and wedge^2 V* = wedge^2 V_u* (x) chi_(-2 ntilde); BCDD Eq. (4.16) applies +2. Serre test on the 10 sector: minus twist reproduces = True, plus = False. Agrees with Track 15C, read only after this computation was fingerprinted."
+    },
+    {
+      "id": "A15-02",
+      "probe": "P1 evidence quality",
+      "severity": "MAJOR",
+      "claim": "Higgs count 'verified' (G4-01) by spectrum.py and Lean doublet_triplet_splitting",
+      "audited_value": "published kernel [10, 11] and +2(n1+n2) shift hard-coded in both",
+      "recomputed_value": "Lean theorem decides the arithmetic of its inputs; mutation M2 (the -2 rule) makes it false",
+      "evidence_file": "lean_results.json; probe_lean.py",
+      "notes": "The Gate 4 report discloses the imported character-10 kernel but not that the twist sign is inherited unchecked; the evidence certifies the input choice, not the Higgs count."
+    },
+    {
+      "id": "A15-03",
+      "probe": "P1 characters / Table 2",
+      "severity": "VERIFIED_PASS",
+      "claim": "Z12 characters, H^0(F), H^1(V) extras and Table 2 of BCDD for (3,4,4)",
+      "audited_value": {
+        "h1V_extras": true
+      },
+      "recomputed_value": {
+        "table2_matches_paper": true,
+        "h1V_extra_34": [
+          1,
+          3,
+          7,
+          9,
+          10,
+          11
+        ],
+        "table3_paper_rule_matches_paper": true
+      },
+      "evidence_file": "cohomology_results.json",
+      "notes": "Recomputed from the deck permutation (2.6) and the Q' relations; matches transcription."
+    },
+    {
+      "id": "A15-04",
+      "probe": "P1 18->21 map raw kernel",
+      "severity": "VERIFIED_PASS",
+      "claim": "raw kernel of the 18->21 map is {10, 11} (imported from BCDD Sec. 4.4)",
+      "audited_value": true,
+      "recomputed_value": {
+        "kernel_matches_paper": true,
+        "target_matches_paper": true
+      },
+      "evidence_file": "cohomology_results.json",
+      "notes": "Map derived as c_ij -> lambda_ij l_i l_j and evaluated exactly in Z[zeta_12]; the dispute is only the twist sign."
+    },
+    {
+      "id": "A15-05",
+      "probe": "P1 Smith form / torsion",
+      "severity": "VERIFIED_PASS",
+      "claim": "Smith form of g - I on the toric H_2 lattice is (1^7, 0): coinvariants Z, torsion-free; H^4 = Z",
+      "audited_value": {
+        "smith": true
+      },
+      "recomputed_value": {
+        "smith_g_minus_I": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "action_equal_up_to_transpose": true
+      },
+      "evidence_file": "cohomology_results.json",
+      "notes": "Gate 4's matrix is the transpose of this script's (column vs row images)."
+    },
+    {
+      "id": "A15-06",
+      "probe": "P1 hidden E8' -> D8",
+      "severity": "VERIFIED_PASS",
+      "claim": "order-2 shift (0^7,1): 112 surviving roots (D8), 128 projected; 480 / 992 helicities; Kac census 270/262/236/7",
+      "audited_value": {
+        "surviving": 112,
+        "projected": 128
+      },
+      "recomputed_value": {
+        "surviving": 112,
+        "projected": 128,
+        "d8": true,
+        "classes": 270,
+        "with_u1": 262,
+        "faithful": 236,
+        "semisimple": 7,
+        "lambda_over_M_D8": 0.023754310879101185
+      },
+      "evidence_file": "cohomology_results.json",
+      "notes": "All 240 roots enumerated; Kac labels with marks (1,2,3,4,6,5,4,3,2)."
+    },
+    {
+      "id": "A15-07",
+      "probe": "P1 two-loop running",
+      "severity": "VERIFIED_PASS",
+      "claim": "alpha_s(MZ) = 0.120748, alpha1-alpha2 crossing 1.5613e16 GeV, a3^-1 - a1^-1 = 0.19457",
+      "audited_value": {
+        "alpha_s_MZ": 0.120748,
+        "sin2w_MZ": 0.231225,
+        "crossing_GeV": 1.5613e+16,
+        "a3_minus_a1_at_crossing": 0.19457
+      },
+      "recomputed_value": {
+        "alpha_s_MZ": 0.12074818386972479,
+        "sin2w_MZ": 0.23122512555602162,
+        "crossing_GeV": 1.5612818619045268e+16,
+        "a3_minus_a1_at_crossing": 0.19456854600825224
+      },
+      "evidence_file": "rge_results.json; probe_rge.py",
+      "notes": "Own coefficients (b re-derived from field content) and own RK4; |d alpha_s| = 1.8e-07. Assumption-driven control: alpha_s spans 0.1104-0.1230 over M_SUSY, tan beta, Yukawas, loop order; the Z12 vacuum fixes none of the inputs."
+    },
+    {
+      "id": "A15-08",
+      "probe": "P1 no-scale algebra",
+      "severity": "VERIFIED_PASS",
+      "claim": "V = F(S,U)/(2t)^3, stationary only at F = 0 with zero t-curvature; dilaton runaway -(4a^2s^2+1)/[s(2as+1)]",
+      "audited_value": "posited V = u/(2t)^3",
+      "recomputed_value": {
+        "t_block_equals_3WWb": true,
+        "V_times_(T+Tb)^3_T_independent": true,
+        "F_matches_sum_of_squares": true,
+        "stationary_forces_F_zero": true,
+        "log_derivative_matches_gate4": true
+      },
+      "evidence_file": "noscale_results.json; probe_noscale.py",
+      "notes": "tree-level K with one overall T, W independent of T, no D-terms, no T-dependent uplift or threshold/alpha' corrections; says nothing about stabilisation once those are added"
+    },
+    {
+      "id": "A15-09",
+      "probe": "P1 no-scale evidence",
+      "severity": "MINOR",
+      "claim": "'exact T derivatives' (G4-04)",
+      "audited_value": "hidden_moduli.py posits potential = u/(2t)^3",
+      "recomputed_value": "cancellation derived from K and W in probe_noscale.py",
+      "evidence_file": "noscale_results.json",
+      "notes": "Conclusion stands; Gate 4's own code assumed the form it reports as derived."
+    },
+    {
+      "id": "A15-10",
+      "probe": "P2 finite-cone near-feasibility",
+      "severity": "VERIFIED_PASS",
+      "claim": "heterotic tree point numerically near-feasible at R=6 (Solved) and R=8 (AlmostSolved); g0=50 exactly outside",
+      "audited_value": {
+        "R6": {
+          "status": "Solved",
+          "equality_residual": 5.96e-07
+        },
+        "R8_two_grids": {
+          "status": "AlmostSolved",
+          "equality_residuals": [
+            5.16e-05,
+            3.82e-06
+          ],
+          "fine_grid_min_scalar_weight": -1.45e-06,
+          "fine_grid_min_psd_eig": -6.35e-07
+        },
+        "gate4_own_hedge": "numerical near-feasibility, not exact primal witnesses or a continuum certificate"
+      },
+      "recomputed_value": {
+        "max_phase1_relative_tree": 3.09694193693251e-08,
+        "g0_50_exact_b_dot_y": {
+          "R6_gate4grid": -45.55578619511313,
+          "R8_gate4fine": -86.58812820950216,
+          "R8_default": -104.56595778951095
+        }
+      },
+      "evidence_file": "sdp_results.json; probe_sdp.py; sdp_exact.py",
+      "notes": "Gate 4 itself says these are not exact witnesses; that hedge is correct."
+    },
+    {
+      "id": "A15-11",
+      "probe": "P2 right-hand side",
+      "severity": "MINOR",
+      "claim": "Gate 4's 'heterotic point' is v_pole + g0 v_g0 with g0 = 2 zeta(3) + 1",
+      "audited_value": "no massless-dilaton term",
+      "recomputed_value": {
+        "v_dil_over_b": [
+          0.03476786738860546,
+          0.08619427459839489,
+          0.07343375719631669
+        ]
+      },
+      "evidence_file": "sdp_results.json; sdp_build_cache.py",
+      "notes": "main's build_heterotic_uv_mp adds v_dil (c1 += int p^2/2, c5 += 1); both RHS are equally near-feasible, so no verdict changes, but the tested point is mislabelled."
+    },
+    {
+      "id": "A15-12",
+      "probe": "P2 inside vs outside",
+      "severity": "OPEN",
+      "claim": "(question of this audit; Gate 4 makes no inside/outside claim)",
+      "audited_value": null,
+      "recomputed_value": {
+        "call": "UNDECIDED: boundary-degenerate (no exact certificate either way)",
+        "max_margin_tau_tree": -1.4256636516675304e-05,
+        "strict_farkas_min_bhat_dot_y": 1.5591174787744737e-07,
+        "exact_correction_rel_size_min": 12.86681681172005
+      },
+      "evidence_file": "sdp_results.json",
+      "notes": "No exact Farkas separator (strict LP optimum b_hat.y > 0), no uniform interior margin (tau* < 0), and exact rational correction of the phase-1 point fails (corrections exceed weights): boundary-degenerate at 1e-8."
+    },
+    {
+      "id": "A15-13",
+      "probe": "P3 Lean mechanics",
+      "severity": "VERIFIED_PASS",
+      "claim": "Gate4.lean: nine theorems, pure Init, clean axioms",
+      "audited_value": "nine checked declarations",
+      "recomputed_value": {
+        "returncode": 0,
+        "warnings": 0,
+        "axioms_clean": true,
+        "mutations_killed": "10/10"
+      },
+      "evidence_file": "lean_results.json; probe_lean.py",
+      "notes": "Offline v4.36.0; every theorem is live under a targeted mutation."
+    },
+    {
+      "id": "A15-14",
+      "probe": "P3 integral_chern_anomaly scope",
+      "severity": "MINOR",
+      "claim": "Lean checks the integral Chern anomaly",
+      "audited_value": "hypotheses 12*x = 0 over Int",
+      "recomputed_value": "premise encodes x = 0",
+      "evidence_file": "lean_results.json",
+      "notes": "hypotheses 12*x = 0 over Int encode the conclusion x = 0; the geometric content (H^4 torsion-free, flat class 12-torsion) is assumed, not proved; H_2 = Z is supported by A15-05."
+    },
+    {
+      "id": "A15-15",
+      "probe": "P1 string scale side check",
+      "severity": "MINOR",
+      "claim": "illustrative M_string = 1.73e18 GeV and v < 6.25 from G_N = alpha' g^2/(8 pi)",
+      "audited_value": {
+        "M_s_GeV": 1.73e+18,
+        "v_upper": 6.25
+      },
+      "recomputed_value": {
+        "M_s_GeV": 8.631850253909864e+17,
+        "v_upper": 24.999999999999996,
+        "standard_reproduces_kaplunovsky_5.27e17": true
+      },
+      "evidence_file": "string_scale_results.json; probe_string_scale.py",
+      "notes": "factor 2 in M_s (8.6e17 GeV, not 1.73e18) and factor 4 in the volume bound (v < 25, not 6.25); illustrative numbers only, no Gate 4 verdict depends on them"
+    }
+  ]
+}

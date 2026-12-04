@@ -1,0 +1,125 @@
+{
+  "python": "3.13.7",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "numpy": "2.3.3",
+    "scipy": "1.16.2",
+    "pytest": "8.4.2"
+  },
+  "source_commit": "08845d8",
+  "faulthandler": true,
+  "runs": [
+    {
+      "seed": 0,
+      "strict_warnings": true,
+      "exit_code": 1,
+      "passed": 89,
+      "failed": 2,
+      "skipped": 0,
+      "warnings": 0,
+      "errors": 0,
+      "fatal_interpreter_message": false,
+      "test_markers_before_abort": null,
+      "failing_tests": [
+        "test_recipe_refusals_and_shared_worktree_guard",
+        "test_results_json_is_strict_and_matches_a_live_rerun"
+      ],
+      "reported_duration_seconds": 703.23
+    },
+    {
+      "seed": 7,
+      "strict_warnings": false,
+      "exit_code": 1,
+      "passed": 89,
+      "failed": 2,
+      "skipped": 0,
+      "warnings": 0,
+      "errors": 0,
+      "fatal_interpreter_message": false,
+      "test_markers_before_abort": null,
+      "failing_tests": [
+        "test_recipe_refusals_and_shared_worktree_guard",
+        "test_results_json_is_strict_and_matches_a_live_rerun"
+      ],
+      "reported_duration_seconds": 661.84
+    },
+    {
+      "seed": 23,
+      "strict_warnings": false,
+      "exit_code": 139,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 0,
+      "errors": 0,
+      "fatal_interpreter_message": true,
+      "test_markers_before_abort": {
+        "passed": 50,
+        "failed": 2,
+        "skipped": 0
+      },
+      "failing_tests": [],
+      "reported_duration_seconds": null,
+      "relevant_crash_frames": [
+        "scipy/linalg/blas.py:373 in _get_funcs",
+        "scipy/linalg/lapack.py:1007 in get_lapack_funcs",
+        "scipy/linalg/blas.py:412 in getter",
+        "scipy/linalg/_decomp_cholesky.py:250 in _cho_solve",
+        "scipy/_lib/_util.py:1233 in wrapper",
+        "scipy/linalg/_decomp_cholesky.py:225 in cho_solve",
+        "audit_track4_front_bc/probes_front_bc.py:259 in __init__",
+        "audit_track4_front_bc/test_front_bc.py:118 in test_sn_only_controls_reproduce_live"
+      ]
+    }
+  ],
+  "isolated_supernova_test": [
+    {
+      "seed": 0,
+      "strict_warnings": true,
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 0,
+      "errors": 0,
+      "fatal_interpreter_message": false,
+      "test_markers_before_abort": null,
+      "failing_tests": [],
+      "reported_duration_seconds": 15.49
+    },
+    {
+      "seed": 7,
+      "strict_warnings": true,
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 0,
+      "errors": 0,
+      "fatal_interpreter_message": false,
+      "test_markers_before_abort": null,
+      "failing_tests": [],
+      "reported_duration_seconds": 11.5
+    },
+    {
+      "seed": 23,
+      "strict_warnings": true,
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 0,
+      "errors": 0,
+      "fatal_interpreter_message": false,
+      "test_markers_before_abort": null,
+      "failing_tests": [],
+      "reported_duration_seconds": 9.12
+    }
+  ],
+  "guard_portability": {
+    "recipe_bakes_absolute_author_path": true,
+    "marker_uses_checkout_path": true,
+    "marker_matches_detached_checkout": false,
+    "guard_patch_changes_copied_recipe": false
+  }
+}

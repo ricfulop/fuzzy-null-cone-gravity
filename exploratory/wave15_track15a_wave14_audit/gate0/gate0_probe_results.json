@@ -1,0 +1,241 @@
+{
+  "audited_commit": "2e64ac64e1ea8be85bcbd61117dd4b0f1fe780dd",
+  "timings_sec": {
+    "farkas": 8.801192045211792,
+    "datasets": 5.3780341148376465
+  },
+  "farkas": {
+    "system": {
+      "R": 6,
+      "n_m2": 6,
+      "n_b": 8,
+      "j_max_discrete": 8,
+      "nvar": 45,
+      "n_scalar": 1867,
+      "n_psd": 783
+    },
+    "max_abs_literal_minus_SA_times_equilibrated_float": 0.5,
+    "certificates": {
+      "neg_wrong_sign_pole": {
+        "raw_unequilibrated_b_dot_y_negative": true,
+        "raw_b_dot_y": -305796100757744.8,
+        "raw_min_scalar_pairing_positive": true,
+        "raw_min_scalar_pairing": 21375.76570868528,
+        "raw_psd_soc_all_strict": true,
+        "raw_psd_min_relative_slack": 0.05517135424382854,
+        "n_scalar_rows": 1869,
+        "n_psd": 783,
+        "eA_literal": 1,
+        "eB_literal": 1,
+        "b_literal_matches_quantised_normalised_rhs": true
+      },
+      "neg_outside_g0_50": {
+        "raw_unequilibrated_b_dot_y_negative": true,
+        "raw_b_dot_y": -2333754980.327622,
+        "raw_min_scalar_pairing_positive": true,
+        "raw_min_scalar_pairing": 48879.60175882903,
+        "raw_psd_soc_all_strict": true,
+        "raw_psd_min_relative_slack": 0.0020021142430426825,
+        "n_scalar_rows": 1867,
+        "n_psd": 783,
+        "eA_literal": 1,
+        "eB_literal": 1,
+        "b_literal_matches_quantised_normalised_rhs": true
+      }
+    },
+    "scope_note": "both certificates are negative controls (wrong-sign pole; g0 = 50 outside); neither certifies a physical exclusion"
+  },
+  "dataset_hub": {
+    "cache_root_exists": true,
+    "files": {
+      "gwosc_catalogs": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "gwosc_GW150914_meta": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "gwosc_GW150914_H1_hdf5": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "gwosc_GW150914_L1_hdf5": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "gwosc_GW190521_meta": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "gwosc_GW190521_H1_hdf5": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "gwosc_GW190521_L1_hdf5": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "gwosc_GW190517_055101_meta": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "gwosc_GW190517_055101_H1_hdf5": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "gwosc_GW190517_055101_L1_hdf5": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "desi_dr2_mean": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "desi_dr2_cov": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "desi_dr1_mean": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "desi_dr1_cov": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "sdss_dr12_fs_mean": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "sdss_dr12_fs_cov": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "desy5_hd": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "desy5_cov": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "pantheon_dat": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "pantheon_cov": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "planck_tt": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "planck_te": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "planck_ee": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "irsa_euclid_planck_tap": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "heasarc_ixpe_master": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "heasarc_fermi_gbm_bright": {
+        "present": true,
+        "sha256_and_size_match": true
+      },
+      "heasarc_nicer_master_deep": {
+        "present": true,
+        "sha256_and_size_match": true
+      }
+    },
+    "all_27_match": true,
+    "covariances": {
+      "desi_dr2": {
+        "n": 13,
+        "max_asym": 0.0,
+        "min_eig": 0.00578998687
+      },
+      "desi_dr1": {
+        "n": 12,
+        "max_asym": 0.0,
+        "min_eig": 0.02235989993006812
+      },
+      "sdss_dr12_fs": {
+        "n": 9,
+        "max_asym": 0.0,
+        "min_eig": 0.00040787643734927084
+      },
+      "des_sn5yr": {
+        "n": 1829,
+        "cov_sys_min_eig": -0.00065141469441016,
+        "cov_sys_negative_eigs": 832,
+        "cov_tot_min_eig": 0.002229919283343621,
+        "cov_sys_max_asym": 0.0
+      },
+      "pantheon_plus": {
+        "n": 1701,
+        "max_asym": 3.0000000000038676e-08,
+        "sym_min_eig": 0.0008027816532256202
+      },
+      "claims_reproduced": {
+        "desi_dr2": true,
+        "desi_dr1": true,
+        "sdss": true,
+        "des_negative_count": true,
+        "des_cov_tot": true,
+        "pantheon": true
+      }
+    }
+  },
+  "photon_bound_a3_statements": [
+    {
+      "file": "parallel_chat_briefs/brief1_phase1_cross_family_audit_and_lattice_v2.md",
+      "line": 36,
+      "text": "- Strict `a_3 = 0` parity/Lorentz symmetry forced by `GRB 221009A` + IXPE birefringence bounds;"
+    },
+    {
+      "file": "parallel_chat_briefs/brief2_phase2a_1loop_4d_graviton_dispersion_resolution.md",
+      "line": 24,
+      "text": "- **Hypothesis H4 (Real UV spectrum constraint):** Test explicit heterotic `Z_12` `(3,4,4)` / Type I / Type IIB tree+1-loop shifted `(g_0, g_2, a_3 = 0)` \u2014 remembering Track 4's `GRB 221009A` + IXPE proof forces **`a_3 = 0`**, NOT nonzero `"
+    },
+    {
+      "file": "parallel_chat_briefs/brief4_phase2c_heterotic_z12_and_ftheory_flavor.md",
+      "line": 31,
+      "text": "- Extract the low-energy species scale `M_s(N_sp, g_s)`, Planck mass `M_Pl`, Einstein-frame higher-curvature coefficients `(c_{R^3}, c_{R^4}, c_{RF^2})` with **`a_3 = 0` exact Lorentz invariance** (forced by Wave 13 Track 4 `GRB 221009A` `E"
+    },
+    {
+      "file": "parallel_chat_briefs/brief5_phase3_non_cl_ikkt_contours_and_evolving_de.md",
+      "line": 17,
+      "text": "- Meanwhile `GRB 221009A` (`E_QG,1 >= 1.00e20 GeV`) and IXPE (`|xi| < 3.27e-12`) exclude dim-5 LIV (`a_3 = 0` mandatory), and live O1/O3 LIGO bounds `|R_B| < 0.643` (90% CL) leave Wave 12 Boltzmann echoes (`|R_B| = 0.145\u20130.334`) unexcluded "
+    },
+    {
+      "file": "parallel_chat_briefs/brief5_phase3_non_cl_ikkt_contours_and_evolving_de.md",
+      "line": 35,
+      "text": "3. **Multi-Messenger Prediction Ledger:** Combine Track 4's `(2+1)D` Kerr Teukolsky solver with **Gate 3's positive regulator** to extend live GWOSC checks onto additional GWTC-2.1/GWTC-3 high-spin events and freeze falsifiable forecasts fo"
+    },
+    {
+      "file": "toe_master_roadmap.md",
+      "line": 58,
+      "text": "- Lorentz invariance `a_3 = 0` forced by `GRB 221009A` + IXPE birefringence;"
+    },
+    {
+      "file": "toe_master_roadmap.md",
+      "line": 93,
+      "text": "- Dimension-5 and dimension-6 proton lifetime (`tau_p > 1.6e34 yr`), exact `a_3 = 0` (dim-5 LIV absence), and explicit matching of Low-Energy 4D EFT Wilson coefficients `(c_{R^3}, c_{R^4}, c_{RF^2})` against Gate 2's certified SDP island (*"
+    },
+    {
+      "file": "toe_master_roadmap.md",
+      "line": 108,
+      "text": "- **Blocker Targeted:** Wave 11 `Model C` falsified at `5.12\u20138.57 sigma` (algebraically constant-`w`CDM); `GRB 221009A` + IXPE rule out dim-5 LIV (`a_3 = 0`); O1/O3 LIGO leaves Wave 12 Boltzmann echoes untested below `|R_B| = 0.643`."
+    }
+  ]
+}

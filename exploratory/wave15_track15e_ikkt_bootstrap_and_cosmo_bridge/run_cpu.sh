@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 TORCH_NUM_THREADS=4
+export ELAN_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
+cd "$(dirname "$0")"
+exec "${WAVE15_PYTHON:-python3}" run_cpu.py "$@"
