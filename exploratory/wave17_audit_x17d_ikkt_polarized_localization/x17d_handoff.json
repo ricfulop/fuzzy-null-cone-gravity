@@ -1,0 +1,321 @@
+{
+ "audit": "X17D",
+ "auditor_model": "claude-opus-5.5",
+ "branch": "research/wave17-audit-x17d-ikkt-polarized-localization-2026-12-03",
+ "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "audited_track": "17D",
+ "audited_commit": "7b7c4ac1a5a345471edb6777768ae80fc818e019",
+ "audited_branch": "research/wave17-track17d-ikkt-polarized-localization-2026-12-03",
+ "verdict_on_17d_pass": "CONFIRMED",
+ "severity_tally": {
+  "CRITICAL": 0,
+  "MAJOR": 0,
+  "MINOR": 4,
+  "VERIFIED_PASS": 8,
+  "OPEN": 2
+ },
+ "findings": [
+  {
+   "id": "C1",
+   "severity": "VERIFIED_PASS",
+   "item": "17D task 1: localized measure, normalization and N=2 anchors",
+   "statement": "Independent re-derivation: C_R chain to 2.8e-14, prefactor chain to 5.7e-14, first-principles eigenvalue product to 3e-14, five 16D anchors reproduced (T1 <= 3.7e-13, T2 root to 2.5e-13, T3 = 5/4 exact)."
+  },
+  {
+   "id": "C2",
+   "severity": "VERIFIED_PASS",
+   "item": "17D task 2: SU(3) every sector, two quadratures",
+   "statement": "Audit trapezoid (unsorted R^(k-1), different coordinates/nodes/error control) agrees with 17D's tensor rule to <= 1.0e-12 per sector Z and with its adaptive rule to <= 2.5e-7, inside 17D's own error estimates."
+  },
+  {
+   "id": "C2b",
+   "severity": "VERIFIED_PASS",
+   "item": "17D task 2: SU(3) exact residues 10/9 and published sectors",
+   "statement": "Independent exact engine: 1000/1029 + 499/51450 + 20003/154350 = 10/9; every coordinate choice identical."
+  },
+  {
+   "id": "C3",
+   "severity": "VERIFIED_PASS",
+   "item": "17D task 3: SU(4) every sector, two quadratures",
+   "statement": "Same agreement as C2 for all 15 SU(4) sector-mass rows; totals agree to 2.0e-13 (tensor) and 3.2e-8 (adaptive)."
+  },
+  {
+   "id": "C3b",
+   "severity": "VERIFIED_PASS",
+   "item": "17D task 3: SU(4) residue sum 21/16",
+   "statement": "Identical five sector rationals; all 768 tree/order/orientation choices for (1,1,1,1) give one value; pole-splitting deformation limit agrees to 6.7e-14."
+  },
+  {
+   "id": "C4",
+   "severity": "VERIFIED_PASS",
+   "item": "17D task 4: CPU budget 6.63 CPU-s",
+   "statement": "Consistent with this audit's replays of 17D's code (about 6.8 CPU-s per full real-sector pass under load)."
+  },
+  {
+   "id": "C5",
+   "severity": "VERIFIED_PASS",
+   "item": "17D Lean: 10 theorems, empty axiom list, 3 live mutations",
+   "statement": "Replayed from a clean clone: lean_results.json reproduced byte-identical; scope statement is accurate."
+  },
+  {
+   "id": "C6",
+   "severity": "VERIFIED_PASS",
+   "item": "17D Gate-4 bridge note (labelled OPEN by 17D)",
+   "statement": "Scoped correctly: no equation of polarized localization with full-phase IKKT, no regulator equation, no promotion to gravitational consistency; 17D's OPEN label stands."
+  },
+  {
+   "id": "C7",
+   "severity": "MINOR",
+   "item": "17D MINOR: printed minimum 4.2046(5)",
+   "statement": "Confirmed: root 4.204650425067, central printed value off by 1.2e-5 relative, within its quoted digit."
+  },
+  {
+   "id": "C8",
+   "severity": "MINOR",
+   "item": "17D MINOR: Eq. (4.53) transcription",
+   "statement": "Confirmed: 49/3 should be 49/4, the pole 9i/4 should be 9i/2, and C_(1,2) is redundant (the explicit constant already reproduces Eq. (4.54) exactly)."
+  },
+  {
+   "id": "F1",
+   "severity": "MINOR",
+   "item": "new: report.md byte corruption",
+   "statement": "report.md holds 8 FF, 4 CR, 1 BS and 0 of 69 inline-math spans keep a backslash; all other 17D files are clean; 17D's hygiene test has no control-byte check and should have had one."
+  },
+  {
+   "id": "F2",
+   "severity": "MINOR",
+   "item": "new: common-mode blind spot of 17D's real-Omega validation",
+   "statement": "5 of 8 injected N>=3 normalization mutations (M4-M8, total-Z errors 0.4% to 3600%) pass every 17D check; disclosed sharing, numbers verified correct by the independent table."
+  },
+  {
+   "id": "O1",
+   "severity": "OPEN",
+   "item": "residue prescription beyond the tested N",
+   "statement": "Exact sums match sum_{d|N} 1/d^2 for N = 2..5; at N = 6, 10 of 11 sectors are exact and the trivial sector (1,1,1,1,1,1) stopped at the 1200 CPU-s cap, so its required value is a prediction; a proof of the prescription and of coordinate independence for general N is open."
+  },
+  {
+   "id": "O2",
+   "severity": "OPEN",
+   "item": "rigorous error enclosure of the real-Omega values",
+   "statement": "Agreement of two independent implementations is numerical evidence, not an interval enclosure."
+  }
+ ],
+ "units": "Z_SU / P_N, P_N = (2 pi)^((10N+11)(N-1)/2) / (sqrt(N) prod_{k<N} k!)",
+ "totals": [
+  {
+   "N": 3,
+   "omega": 2.0,
+   "Z_SU_over_PN": 44.35146554877905,
+   "trphi2_SU": -8.461284859041179,
+   "rel_dev_Z_17d_gauss": 1.3072913492397617e-13,
+   "rel_dev_Z_17d_adaptive": 3.2468206441777825e-08,
+   "rel_dev_trphi2_17d_gauss": 6.256193320044544e-14,
+   "rel_dev_trphi2_17d_adaptive": 1.1466783802025714e-08
+  },
+  {
+   "N": 3,
+   "omega": 4.2,
+   "Z_SU_over_PN": 13.891437369909273,
+   "trphi2_SU": 2.36040006537167,
+   "rel_dev_Z_17d_gauss": 1.956475699317884e-13,
+   "rel_dev_Z_17d_adaptive": 6.2921520608700556e-09,
+   "rel_dev_trphi2_17d_gauss": 1.578507188380094e-13,
+   "rel_dev_trphi2_17d_adaptive": 1.4767998311197559e-08
+  },
+  {
+   "N": 3,
+   "omega": 8.0,
+   "Z_SU_over_PN": 517053684325.6949,
+   "trphi2_SU": 17.99999998517083,
+   "rel_dev_Z_17d_gauss": 2.3608827516468726e-16,
+   "rel_dev_Z_17d_adaptive": 2.3608827516468726e-16,
+   "rel_dev_trphi2_17d_gauss": 0.0,
+   "rel_dev_trphi2_17d_adaptive": 0.0
+  },
+  {
+   "N": 4,
+   "omega": 2.0,
+   "Z_SU_over_PN": 188.81539862871412,
+   "trphi2_SU": -12.036447285102023,
+   "rel_dev_Z_17d_gauss": 4.922214528708857e-14,
+   "rel_dev_Z_17d_adaptive": 1.9316173469689647e-08,
+   "rel_dev_trphi2_17d_gauss": 4.3979284385391446e-14,
+   "rel_dev_trphi2_17d_adaptive": 2.046902301551292e-08
+  },
+  {
+   "N": 4,
+   "omega": 4.2,
+   "Z_SU_over_PN": 193.86762907554012,
+   "trphi2_SU": 10.786705975296842,
+   "rel_dev_Z_17d_gauss": 6.861052604221114e-14,
+   "rel_dev_Z_17d_adaptive": 1.8785233638096013e-09,
+   "rel_dev_trphi2_17d_gauss": 4.298153079774724e-14,
+   "rel_dev_trphi2_17d_adaptive": 3.092975658235085e-10
+  },
+  {
+   "N": 4,
+   "omega": 8.0,
+   "Z_SU_over_PN": 2.003094657202916e+29,
+   "trphi2_SU": 45.0,
+   "rel_dev_Z_17d_gauss": 0.0,
+   "rel_dev_Z_17d_adaptive": 0.0,
+   "rel_dev_trphi2_17d_gauss": 0.0,
+   "rel_dev_trphi2_17d_adaptive": 0.0
+  }
+ ],
+ "sector_agreement": {
+  "n_sector_rows": 24,
+  "max_rel_dev_z_gauss": 1.0007890558544044e-12,
+  "max_rel_dev_z_adaptive": 2.4763147017501976e-07,
+  "max_rel_dev_trphi2_gauss": 2.1470118100501273e-11,
+  "max_rel_dev_trphi2_adaptive": 5.977463579775445e-07,
+  "max_rel_dev_Z_total_gauss": 1.956475699317884e-13,
+  "max_rel_dev_Z_total_adaptive": 3.2468206441777825e-08,
+  "max_rel_dev_trphi2_total_gauss": 1.578507188380094e-13,
+  "max_rel_dev_trphi2_total_adaptive": 2.046902301551292e-08,
+  "max_audit_step_change": 8.305687425084384e-08,
+  "max_dev_over_17d_error_z_gauss": 0.5821385385304133,
+  "max_dev_over_17d_error_z_adaptive": 0.024831610756546794
+ },
+ "omega8_refinement_max_rel_17d_gauss_vs_reference": 2.0095036745715333e-14,
+ "omega8_primary_grid_max_rel_error": 1.7642276528562206e-10,
+ "identity_dlogZ_eq_3Om_over_32_trphi2": {
+  "audit_max_rel_diff": 1.4942789263854483e-09,
+  "track17d_gauss_max_rel_diff": 8.49951324269656e-12,
+  "track17d_adaptive_max_rel_diff": 1.6352491980243842e-06
+ },
+ "residues": {
+  "N2": {
+   "total": "5/4",
+   "match": true
+  },
+  "N3": {
+   "total": "10/9",
+   "match": true
+  },
+  "N4": {
+   "total": "21/16",
+   "match": true
+  },
+  "N5": {
+   "total": "26/25",
+   "match": true
+  },
+  "N6": {
+   "total": null,
+   "match": null,
+   "unfinished_sectors": [
+    "(1,1,1,1,1,1)"
+   ]
+  }
+ },
+ "residue_coordinate_choices": {
+  "N3(1,2)": {
+   "n_choices": 2,
+   "n_distinct": 1
+  },
+  "N3(1,1,1)": {
+   "n_choices": 24,
+   "n_distinct": 1
+  },
+  "N4(1,3)": {
+   "n_choices": 2,
+   "n_distinct": 1
+  },
+  "N4(2,2)": {
+   "n_choices": 2,
+   "n_distinct": 1
+  },
+  "N4(1,1,2)": {
+   "n_choices": 24,
+   "n_distinct": 1
+  },
+  "N4(1,1,1,1)": {
+   "n_choices": 768,
+   "n_distinct": 1
+  }
+ },
+ "residue_deformation_max_rel_dev": 6.676341841383883e-14,
+ "n2_anchors": {
+  "T1_max_rel_err": 3.694822225952521e-13,
+  "T2_zero_of_trphi2": 4.204650425067371,
+  "T3_total": "5/4",
+  "T4_rel_dev_omega8": 0.0005514196361681156,
+  "T5_rel_dev_omega0p05": 0.00011241339358680769
+ },
+ "common_mode_mutations": {
+  "M1_J_range_upper_plus1_shared": {
+   "caught_by_17d": true,
+   "caught_by_audit_table": true
+  },
+  "M2_exponent_swap_3_1": {
+   "caught_by_17d": true,
+   "caught_by_audit_table": true
+  },
+  "M3_h_without_1_over_a": {
+   "caught_by_17d": true,
+   "caught_by_audit_table": true
+  },
+  "M4_kfactorial_for_prod_n_factorial_in_coefficient": {
+   "caught_by_17d": false,
+   "caught_by_audit_table": true
+  },
+  "M5_jacobian_8_once_not_per_modulus": {
+   "caught_by_17d": false,
+   "caught_by_audit_table": true
+  },
+  "M6_chamber_reflection_factor_dropped": {
+   "caught_by_17d": false,
+   "caught_by_audit_table": true
+  },
+  "M7_pair_uses_2J_for_J": {
+   "caught_by_17d": false,
+   "caught_by_audit_table": true
+  },
+  "M8_Q_weight_mean_not_product": {
+   "caught_by_17d": false,
+   "caught_by_audit_table": true
+  }
+ },
+ "track17d_json_mutations_caught": "5/5",
+ "track17d_report_md_control_bytes": {
+  "BS": 1,
+  "FF": 8,
+  "CR": 4
+ },
+ "track17d_report_md_math_spans_with_backslash": "0/69",
+ "track17d_files_with_control_bytes": [
+  "report.md"
+ ],
+ "track17d_rerun": {
+  "pytest": "============================= 18 passed in 14.60s ==============================",
+  "lean_theorems": 10,
+  "lean_axioms": [],
+  "lean_mutations_rejected": 3,
+  "lean_results_byte_identical": true,
+  "mirror_identical_to_commit": true,
+  "ancestry_exit_codes": {
+   "35f67a9": 0,
+   "c3c4dca": 1,
+   "a0a5f68": 1,
+   "417c8be": 1
+  }
+ },
+ "audit_lean": {
+  "theorems": 9,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "warnings": 0,
+  "sorry": 0,
+  "mutations_rejected": 5
+ },
+ "wave18_recommendation": "Unprotected observable: <Tr X3^2> and <Tr X10^2> separately for SU(3) polarized IKKT at Omega = 4.2 and 8 by CPU RHMC with Pfaffian-phase reweighting, using this audit's localized <Tr phi^2> = <Tr X3^2> - <Tr X10^2> (sector-resolved, two independent implementations) as a hard in-run acceptance gate.",
+ "gpu_eligible": false,
+ "gpu_job_spec": null,
+ "remote_spend_usd": 0,
+ "pushed": false,
+ "pull_request": false
+}

@@ -1,0 +1,16 @@
+id	decision	reason
+A01	Write ikkt_core.py, residues.py and the trapezoid driver before opening any 17D code.	Probe 1 requires an implementation that cannot inherit 17D's choices.
+A02	Integrate the full unsorted R^(k-1) in Gaussian eigen-coordinates with the trapezoid rule.	17D sorts moduli into chambers with Gauss-Legendre and adaptive cubature; the trapezoid on R^(k-1) shares no nodes, chambers, multiplicities or reflection logic.
+A03	Remove the weighted centre of mass analytically and use y = 8 m.	Same variable as the paper's x; the remaining Gaussian is a quadratic form diagonalized numerically.
+A04	Step = min(2 pi d / L, pi / sqrt(L)), L = 34, spherical cut r <= 6.4.	Strip-of-analyticity error law; the Gaussian cap was added after the first run showed 4.5e-5 changes at Omega = 8.
+A05	Refine the Omega = 8 multi-modulus sectors at step x0.65 and check two-block sectors with 40-digit mpmath.	17D's tensor error estimates (about 1e-12) were tighter than the audit's primary deviation (1.8e-10); the refinement shows that the audit's primary grid carried that error.
+A06	Exact residues in Gaussian-rational arithmetic, colliding poles expanded on a common enclosing contour, real locations excluded consistently.	Independent of 17D's linear-factor engine; prescription of Komatsu et al. Sec. 4.4.
+A07	Test every spanning tree x elimination order x orientation at N = 3, 4 plus a pole-splitting deformation limit.	17D tested two anchor/order choices; coordinate dependence is the obvious failure mode of an iterated residue prescription.
+A08	Extend the residue test to N = 5 and a CPU-capped N = 6.	N = 6 is the first rank with two nontrivial divisors; the cap keeps the audit under 2 CPU-hours.
+A09	Inject nine textual mutations into extracted copies of 17D's localization.py and run 17D's own checks in child processes with a 300 s limit.	Separates the checks that are independent of the shared integrand from the common-mode ones.
+A10	Rerun 17D's pytest and Lean in a shared sparse clone on 17D's branch name.	17D's provenance test needs the branch name and the quarantined commits for its ancestry assertion.
+A11	Mutate five 17D JSON ledgers inside the clone, then restore each file from the clone's index.	Measures whether 17D's handoff and ledger tests catch silent edits.
+A12	Grade the report.md byte corruption MINOR.	Human-facing record only; numbers, JSON, code and Lean are unaffected; a one-line control-byte test would have caught it.
+A13	Grade the common-mode blind spot MINOR, not MAJOR.	17D disclosed the shared evaluator and chambers and its numbers are independently confirmed; the gap is in validation design, not in results.
+A14	Recommend an unprotected observable gated by the localized trace for Wave 18.	The protected sector is saturated by two independent implementations and exact residues through N = 5.
+A15	GPU not eligible; no job spec.	The recommended step is CPU-feasible at N = 3 and has no audited CPU pre-flight yet; Complex Langevin and linear-contour IKKT stay excluded.
