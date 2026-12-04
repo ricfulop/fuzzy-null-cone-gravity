@@ -68,7 +68,7 @@ def load():
 
 
 def fig_observables(R):
-    fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.9))
+    fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.9))
     ax = axs[0]
     om_line = np.exp(np.linspace(np.log(2.5), np.log(10), 100))
     ax.plot(om_line, 9 * om_line ** 2 / 32 + (536 / 35) / om_line ** 2, color=COL['one'], lw=0.9, ls='-',
@@ -97,7 +97,7 @@ def fig_observables(R):
         a.set_major_formatter(PLAIN)
         a.set_minor_formatter(ticker.NullFormatter())
     ax.set_xticks([1, 2, 3, 4, 6, 8, 10])
-    ax.legend(frameon=False, loc='upper center', ncol=1, fontsize=5.5)
+    ax.legend(frameon=False, loc='upper center', bbox_to_anchor=(0.5, -0.17), ncol=2, fontsize=5.5)
     letter(ax, 'a')
 
     ax = axs[1]
@@ -134,7 +134,9 @@ def fig_observables(R):
     ax.set_xticks([1, 2, 3, 4, 6, 8, 10])
     ax.set_xlabel('Omega')
     ax.set_ylabel('<Tr phi^2> = <Tr X3^2> - <Tr X10^2>')
-    ax.legend(frameon=False, fontsize=5.5, loc='upper left')
+    ax.set_xlim(1.5, 10.5)
+    ax.set_ylim(-25, 32)
+    ax.legend(frameon=False, loc='upper center', bbox_to_anchor=(0.5, -0.17), ncol=2, fontsize=5.5)
     letter(ax, 'b')
     fig.tight_layout()
     save(fig, 'fig1_observables_vs_omega')
@@ -205,6 +207,7 @@ def fig_sectors(R):
     ax.set_xlabel('measurement index (no thermalization discarded)')
     ax.set_ylabel('Tr X3^2 (symmetrized), Omega = 8')
     ax.set_xscale('symlog', linthresh=10)
+    ax.set_xlim(left=0)
     ax.xaxis.set_major_formatter(PLAIN)
     ax.legend(frameon=False, fontsize=5.5)
     letter(ax, 'a')
@@ -216,14 +219,16 @@ def fig_sectors(R):
         for j, s in enumerate(SECTORS):
             x = i * 4 + j
             xt.append(x)
-            xl.append(f'{s}\nOmega={k}')
+            xl.append(s)
             ax.bar(x - w, ent['x17d_sector_weights'][s], w, color=COL['loc'], label='X17D weight z_R/Z' if (i, j) == (0, 0) else None)
             for dx, samp in ((0, 'A'), (w, 'B')):
                 occ = ent['samplers'][samp]['basin_occupation'].get(s, {'frac_reweighted': 0.0})
                 ax.bar(x + dx, occ['frac_reweighted'], w, color=COL[samp],
                        label=f'sampler {samp} basin occupation (reweighted)' if (i, j) == (0, 0) else None)
     ax.set_xticks(xt)
-    ax.set_xticklabels(xl, fontsize=5.5)
+    ax.set_xticklabels(xl, fontsize=6)
+    for i, k in enumerate(('4.2', '2')):
+        ax.text(i * 4 + 1, -0.13, f'Omega = {k}', transform=ax.get_xaxis_transform(), ha='center', va='top', fontsize=7)
     ax.set_ylabel('fraction')
     ax.legend(frameon=False, fontsize=5.5)
     letter(ax, 'b')
@@ -238,7 +243,7 @@ def fig_phase(R):
             h = R['omegas'][k]['samplers'][samp]['cos_hist']
             b = np.array(h['bins'])
             c = np.array(h['counts'], float)
-            ax.step(b[:-1], np.maximum(c / c.sum(), 1e-6), where='post', color=COL[samp], lw=0.9,
+            ax.stairs(np.maximum(c / c.sum(), 1e-6), b, color=COL[samp], lw=0.9,
                     label=f"sampler {samp}: <cos theta> = {R['omegas'][k]['samplers'][samp]['estimates']['cos_theta']['value']:.3f}")
         ax.set_yscale('log')
         ax.yaxis.set_major_formatter(PLAIN)
