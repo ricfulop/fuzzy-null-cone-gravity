@@ -1,0 +1,64 @@
+{
+ "commit": "9d647f0214d6e46dbe0d868229cd668ea4af1c53",
+ "every_handoff_field_mutated": true,
+ "gv_file_equals_arxiv_raw": false,
+ "gv_file_nonblank_lines": 259,
+ "gv_file_sha256": "272fadcb2a6d357beff77eddd05c0278985b88094881decb8c6c0fdcb5adcc40",
+ "handoff_field_paths": 47,
+ "handoff_mutation_tests_passed": 47,
+ "lean_rerun": {
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutations": {
+   "ambient_integration": {
+    "exit_code": 1,
+    "expected_failed_theorem": "chowFunctionalChecks",
+    "first_error": "109:58: error: Tactic `decide` proved that the proposition"
+   },
+   "del_pezzo_h11": {
+    "exit_code": 1,
+    "expected_failed_theorem": "delPezzoNumericalChecks",
+    "first_error": "139:36: error: Tactic `decide` proved that the proposition"
+   },
+   "visible_ch2": {
+    "exit_code": 1,
+    "expected_failed_theorem": "coveringTadpoleChecks",
+    "first_error": "151:29: error: Tactic `decide` proved that the proposition"
+   }
+  },
+  "sorry": 0,
+  "theorems": {
+   "c2Pairings": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "chowFunctionalChecks": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "coveringTadpoleChecks": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "delPezzoNumericalChecks": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "tripleIntersectionChecks": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "warnings": 0
+ },
+ "lean_rerun_identical_to_committed": true,
+ "pytest_counts": {
+  "passed": 67
+ },
+ "pytest_exit": 0,
+ "pytest_lean_test_reads_stored_json_only": true
+}
