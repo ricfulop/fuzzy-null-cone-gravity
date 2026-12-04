@@ -98,19 +98,33 @@ def estimate(chains, Om, block=None, names=None):
             block = max(1, nmin // 8)
             capped = True
     out['_block_capped'] = capped
+    # D35: when the block is capped below 20 tau_int and there are >= 4 chains, also form the
+    # delete-one-chain jackknife (each chain one block, length >= 20 tau_int) and quote the larger error.
+    use_chain_jk = capped and len(qs) >= 4
+    out['_chain_jackknife_considered'] = use_chain_jk
     for name in names:
         bl = [block_means(_pairs(q, name), block) for q in qs]
         val, err, nb = pooled_jackknife(bl, an.ratio)
-        out[name] = {'value': val, 'error': err, 'tau_int_per_chain': taus[name], 'nblocks': nb}
-    bl = [block_means(q['c'][None, :], block) for q in qs]
-    v, e, nb = pooled_jackknife(bl, lambda m: m[0])
-    out['cos_theta'] = {'value': v, 'error': e, 'tau_int_per_chain': taus['cos'], 'nblocks': nb}
-    bl = [block_means(q['s'][None, :], block) for q in qs]
-    v, e, nb = pooled_jackknife(bl, lambda m: m[0])
-    out['sin_theta'] = {'value': v, 'error': e, 'nblocks': nb}
-    bl = [block_means(np.vstack([OBS['Trphi2_sym'](q) * q['s'], q['c']]), block) for q in qs]
-    v, e, nb = pooled_jackknife(bl, an.ratio)
-    out['Trphi2_sin_over_cos'] = {'value': v, 'error': e, 'nblocks': nb}
+        entry = {'value': val, 'error': err, 'tau_int_per_chain': taus[name], 'nblocks': nb, 'error_capped_block': err}
+        if use_chain_jk:
+            blc = [block_means(_pairs(q, name), _pairs(q, name).shape[1]) for q in qs]
+            _, errc, _ = pooled_jackknife(blc, an.ratio)
+            entry['error_chain_jackknife'] = errc
+            entry['error'] = max(err, errc)
+        out[name] = entry
+    def _extra(arrs, f):
+        bl = [block_means(a, block) for a in arrs]
+        v, e, nb = pooled_jackknife(bl, f)
+        d = {'value': v, 'error': e, 'nblocks': nb, 'error_capped_block': e}
+        if use_chain_jk:
+            _, ec, _ = pooled_jackknife([block_means(a, a.shape[1]) for a in arrs], f)
+            d['error_chain_jackknife'] = ec
+            d['error'] = max(e, ec)
+        return d
+
+    out['cos_theta'] = {**_extra([q['c'][None, :] for q in qs], lambda m: m[0]), 'tau_int_per_chain': taus['cos']}
+    out['sin_theta'] = _extra([q['s'][None, :] for q in qs], lambda m: m[0])
+    out['Trphi2_sin_over_cos'] = _extra([np.vstack([OBS['Trphi2_sym'](q) * q['s'], q['c']]) for q in qs], an.ratio)
     out['_block'] = block
     out['_n_meas'] = int(sum(len(q['c']) for q in qs))
     out['_tau_max'] = float(tmax)

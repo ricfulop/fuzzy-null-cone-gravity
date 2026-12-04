@@ -53,19 +53,30 @@ def command(r):
             f"{r['delta']:g}", str(r['seed']), r['file'], str(r['save_every']), str(r['N']), str(r['meas_every'])]
 
 
-def main():
+def next_run():
+    """Re-read the manifest (passes may be appended while this runner works) and return the first
+    incomplete run, or None."""
     with open(os.path.join(HERE, 'runs', 'manifest.json')) as fh:
         man = json.load(fh)
+    for r in man['runs']:
+        if not complete(r):
+            return r
+    return None
+
+
+def main():
     log = open(os.path.join(HERE, 'logs', 'production_log.txt'), 'a')
 
     def say(msg):
         log.write(time.strftime('%Y-%m-%d %H:%M:%S ') + msg + '\n')
         log.flush()
 
-    say(f'start: {len(man["runs"])} runs in manifest')
-    for r in man['runs']:
-        if complete(r):
-            continue
+    say('start (manifest re-read before each launch)')
+    failed = set()
+    while True:
+        r = next_run()
+        if r is None or r['id'] in failed:
+            break
         spent = cpu_spent()
         if spent > CAP_CORE_S - MARGIN_S:
             say(f'budget stop before {r["id"]}: {spent / 3600:.2f} core-h spent')
@@ -76,7 +87,9 @@ def main():
         say(f'launch {r["id"]} (load {os.getloadavg()[0]:.1f}, spent {spent / 3600:.2f} core-h): {" ".join(cmd[1:])}')
         p = subprocess.run(cmd, cwd=HERE, env=ENV, capture_output=True, text=True)
         say(f'exit {p.returncode} {r["id"]}: {p.stdout.strip()[-300:]} {p.stderr.strip()[-500:]}')
-        if p.returncode == 0 and npzclean.clean_file(os.path.join(HERE, r['file'])):
+        if p.returncode != 0:
+            failed.add(r['id'])
+        elif npzclean.clean_file(os.path.join(HERE, r['file'])):
             say(f'npzclean re-encoded {r["file"]} (lossless)')
     say(f'done; total CPU spent {cpu_spent() / 3600:.3f} core-h')
     log.close()
