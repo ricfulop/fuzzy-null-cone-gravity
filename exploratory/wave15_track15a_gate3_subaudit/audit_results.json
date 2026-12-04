@@ -1,0 +1,134 @@
+{
+  "findings": [
+    {
+      "id": "G3-1V",
+      "probe": "1. Projector rigidity",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Universal optical and Ward split rigidity for linear real partial-wave weights with complete probes.",
+      "audited_value": "Projectors pass; positive nonprojector filters leave a defect.",
+      "recomputed_value": "Symbolic Ward defect R†R−R†. Optical defects: sharp 2.10e-13 in absolute value, smooth spectral 0.00329, sigmoid 0.04012, Gaussian smear 0.00837, random contraction 0.58463.",
+      "evidence_file": "algebra_results.json",
+      "notes": "The optical input must excite every tested channel; the Ward split uses the complementary quadratic flux."
+    },
+    {
+      "id": "G3-1M",
+      "probe": "1. Projector rigidity",
+      "severity": "MAJOR",
+      "claim_audited": "The physical Ward-only converse.",
+      "audited_value": "Vanishing for all physical fields forces a projector.",
+      "recomputed_value": "R=diag(1,1/2) gives zero on probes restricted to the first mode with full defect diag(0,1/4).",
+      "evidence_file": "algebra_results.json",
+      "notes": "The reachable physical Ward pairings need a separation argument. One packet and unrestricted algebra do not supply it."
+    },
+    {
+      "id": "G3-2V",
+      "probe": "2. Attack 1 threshold",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Coarse finite-grid transition and inverted-pole exclusion.",
+      "audited_value": "5543 scalars, 2591 blocks, 57 equations. Physical distances 0.0145 at 40 and about 2e-8 at 45.",
+      "recomputed_value": "0.01451133 at 40, 6.74e-9 at 41, 1.21e-8 at 45. Exact raw float64 rational separators at 40 for the physical pole and on the full grid for the inverted pole.",
+      "evidence_file": "farkas_results.json",
+      "notes": "See attack1_results.json for phase-1 distances. Numerical scans sharpen the bracket to (40,41]; the positive endpoint is numerical."
+    },
+    {
+      "id": "G3-2C",
+      "probe": "2. Attack 1 coupling bound",
+      "severity": "CRITICAL",
+      "claim_audited": "Fixed-a3 bisection bracket and the precision interpretation of the Schur estimate.",
+      "audited_value": "Schur ~2.995; fixed bracket [3.00625,3.009375].",
+      "recomputed_value": "Schur estimate 2.9954352. Exact rational separators exclude 3.00625 and 3.009375, and the first excludes all relaxed values at or above 3.00625.",
+      "evidence_file": "farkas_results.json",
+      "notes": "An invertible equality preconditioning yields the dual candidate that passes exact verification against raw inputs. The common-metric distance 5.57e-7 at 3.00625 passes the numerical screen despite its exact exclusion."
+    },
+    {
+      "id": "G3-3M",
+      "probe": "3. Single operator",
+      "severity": "MAJOR",
+      "claim_audited": "Reading the shared pass table as evidence for one concrete positive regulator.",
+      "audited_value": "Five projectors, all_pass=true; report caveat acknowledges no common operator.",
+      "recomputed_value": "Exact examples have nonprojector product, zero meet, or rank-two non-invariant meet with Gibbs mismatch 0.02861. Toy oscillator product defect 0.37280.",
+      "evidence_file": "algebra_results.json",
+      "notes": "A common Hilbert-space identification and an invariant nontrivial meet remain open."
+    },
+    {
+      "id": "G3-4V",
+      "probe": "4. Lean compilation",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Clean pure Init suite with 29 theorems and allowed axioms.",
+      "audited_value": "29 theorems, 0 sorry, 0 warnings.",
+      "recomputed_value": "Lean 4.36.0; all 29 axiom reports checked; only propext, Classical.choice and Quot.sound; all 3 mutations rejected.",
+      "evidence_file": "lean_results.json",
+      "notes": "Numeral and hypothesis mutations compiled on copies of the git-pinned source."
+    },
+    {
+      "id": "G3-4M",
+      "probe": "4. Lean statement coverage",
+      "severity": "MAJOR",
+      "claim_audited": "Extrapolating arithmetic certificates to operators, all finite-k systems or cosmology.",
+      "audited_value": "Report lists finite integer algebra under several physics claims.",
+      "recomputed_value": "Integer formulas, 2–3-term models and sign implications. Quantum-dimension theorem adds literals; TL proof is one-directional. No PSD threshold or cosmological model is linked.",
+      "evidence_file": "lean_results.json",
+      "notes": "The meaningful arithmetic implications have satisfiable premises; their connection to continuum physics is external."
+    },
+    {
+      "id": "G3-5V",
+      "probe": "5. Gate 6 calibrated arithmetic",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Calibrated thermal ratio, area RMS and conditional non-phantom implication.",
+      "audited_value": "Gamma 12.851, quoted amplitude 1.236800271619847e-61, conditional w >= -1.",
+      "recomputed_value": "Gamma 12.8509622699751365. Area RMS 1.2368002719987533e-61 at H0=70. Entropy sign follows exactly for H>0, rho_DE>0 and nondecreasing specified entropy.",
+      "evidence_file": "algebra_results.json",
+      "notes": "RMS needs both calibrations and the horizon extrapolation. The entropy sign requires continuity and separate conservation."
+    },
+    {
+      "id": "G3-5C",
+      "probe": "5. Gate 6 fluctuation observable",
+      "severity": "CRITICAL",
+      "claim_audited": "Handoff reports a derived fluctuation amplitude for w.",
+      "audited_value": "fluctuation_amplitude_delta_w = 1.236800271619847e-61.",
+      "recomputed_value": "Constant random density offsets have nonzero fractional density RMS and delta w=0 in every realization. Continuity involves the time derivative of the fractional perturbation.",
+      "evidence_file": "algebra_results.json",
+      "notes": "Relabel as area RMS. A delta w amplitude requires a dynamical response or specified time correlations."
+    },
+    {
+      "id": "G3-5M",
+      "probe": "5. Gate 6 falsification scope",
+      "severity": "MAJOR",
+      "claim_audited": "Evidence for using the conditional sign result as an empirical test of the gravitational regulator.",
+      "audited_value": "Monotone branch falsified by any phantom epoch; total NEC statement with exchange.",
+      "recomputed_value": "Conserved-sector sign requires a dynamically nondecreasing dark de Sitter entropy. The total bound requires flat GR and nondecreasing geometric area or an independent total NEC assumption.",
+      "evidence_file": "algebra_results.json",
+      "notes": "Generalized entropy includes matter contributions. Finite entropy comparisons do not establish cosmological monotonicity."
+    },
+    {
+      "id": "G3-6V",
+      "probe": "6. Corner spectrum",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Gate 3 numerical formulas, asymptotic limit and range usage.",
+      "audited_value": "nu_l≥1, nu_2≈1.1371, nu_inf=1.0395957349782348.",
+      "recomputed_value": "Exact envelope (8/(sqrt(6)π),105/(π sqrt(864))]; monotone for l≥2, sampled through 10,000. Literal floors 1.0396 and 1.039596 first fail at l=302 and 1213.",
+      "evidence_file": "spectrum_results.json",
+      "notes": "Use symbolic endpoints. The rounded half-open interval fails if its lower decimal is treated literally."
+    },
+    {
+      "id": "G3-6I",
+      "probe": "6. Import provenance",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Specified Track 2/4 and Wave 12 runtime imports.",
+      "audited_value": "Main Attack 1 builder imported; Track 1 port is local.",
+      "recomputed_value": "Pinned Python AST and call-site inspection show only the main Attack 1 external dynamic target. No specified commit or folder matches.",
+      "evidence_file": "spectrum_results.json",
+      "notes": "The local Track 1 port and provenance literals are recorded separately."
+    },
+    {
+      "id": "G3-6P",
+      "probe": "6. Track 1 data provenance",
+      "severity": "MAJOR",
+      "claim_audited": "Quoted Track 1 values are used only as reproduction targets.",
+      "audited_value": "Wave 10 comparison uses quoted ratio 0.07587116699689006 and gamma_J=4. Track 1 has quarantined ancestry per the lead.",
+      "recomputed_value": "Wave 10 equivalent gamma_J=9.68232665516469e-7 and its Module 1 check depend on both literals. Doubling the ratio quadruples the comparison. Gamma and area RMS stay identical in every replay.",
+      "evidence_file": "spectrum_results.json",
+      "notes": "Treat the stated comparison and Module 1 pass aggregate as dependent on the quoted inputs; the Gate 6 area RMS is independent of those literals, conditional on the locally ported spectrum and calibration. The delta w mislabel remains critical."
+    }
+  ]
+}
