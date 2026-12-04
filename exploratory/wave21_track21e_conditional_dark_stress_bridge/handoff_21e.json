@@ -1,0 +1,344 @@
+{
+ "track": "Wave 21 Track 21E: the conditional dark-stress bridge",
+ "label": {
+  "status": "CONDITIONAL",
+  "derived_gate5_credit": false,
+  "statement": "Power analysis of the frozen CONDITIONAL falsifier of the added axioms B1-B3 with M. It earns no derived Gate 5 credit. DR3 BAO is not public; the falsifier is DORMANT."
+ },
+ "falsifier_status": "DORMANT",
+ "dr3_bao_public": false,
+ "dr3_metadata_checks_utc": [
+  "2026-12-04T02:00:00Z",
+  "2026-12-04T05:23Z"
+ ],
+ "recommendation": "HOLD",
+ "recommendation_scope": "Keep the 21E freeze in the Gate 5 record, DORMANT, labeled CONDITIONAL and UNDERPOWERED (mode-C kill power <= 0.046 at every DR2 CPL best fit); evaluate it once when DR3 BAO is public; give a non-rejection no evidential weight and do not count 21E as an effective Gate 5 falsifier. No derived Gate 5 credit. Any DR3 verdict carries the DR2-inheritance disclosure (conditional false kill under Lambda 1.3e-3; Lambda-variant 3.9%). The orchestrator decides.",
+ "prereg": {
+  "file": "prereg_21e.json",
+  "sha256": "cdf29a1935787e1dbafd8b67a45d6c7797f1120bbb78f73e0d3953e33251408a",
+  "freeze_commit": "366e2db1e02376aaad0ffcec3e2d5c3bc359c03d",
+  "freeze_time_utc": "2026-12-04T02:06:29Z",
+  "precedes_results_commit": true
+ },
+ "frozen_rule": {
+  "statistic": "17F Q (A_L free) and Q_Lambda, closed testing",
+  "threshold_program_familywise_p": 0.0027,
+  "K_program": 8,
+  "per_cell_alpha": 2.25e-05,
+  "familywise": "union bound x5 (C2-C6), Bonferroni x3 (SN), x K",
+  "outcome_labels": [
+   "KILL_BRIDGE",
+   "KILL_LAMBDA_ONLY",
+   "NOT_REJECTED",
+   "HOLD",
+   "DORMANT"
+  ]
+ },
+ "dr3_precision": {
+  "model": "C3 = (V2/V3) C2",
+  "V3_over_V2_central": 1.6666666666666667,
+  "sensitivity": [
+   1.4,
+   2.0
+  ],
+  "sources": [
+   "arXiv:2503.14738",
+   "arXiv:1611.00036",
+   "desi.lbl.gov/for-scientists",
+   "19F 32bc5ed / X19F 4f1a30f"
+  ]
+ },
+ "headline": {
+  "mode_C_K8": {
+   "T_Union3": {
+    "KILL_BRIDGE": 0.04617,
+    "KILL_BRIDGE_cp95": [
+     0.0448775191228974,
+     0.04748888470798709
+    ],
+    "program_Q": 0.04617,
+    "program_Q_Lambda": 0.4952,
+    "family_Q": {
+     "DES-SN5YR": 0.04071,
+     "Pantheon+": 0.0,
+     "Union3": 0.02736
+    },
+    "crit_band_KILL_BRIDGE": [
+     0.08711,
+     0.03262
+    ]
+   },
+   "T_DES": {
+    "KILL_BRIDGE": 0.03446,
+    "KILL_BRIDGE_cp95": [
+     0.033337966056651895,
+     0.035609139653913414
+    ],
+    "program_Q": 0.03446,
+    "program_Q_Lambda": 0.3768,
+    "family_Q": {
+     "DES-SN5YR": 0.03149,
+     "Pantheon+": 0.0,
+     "Union3": 0.01811
+    },
+    "crit_band_KILL_BRIDGE": [
+     0.0667,
+     0.02403
+    ]
+   },
+   "T_PantheonPlus": {
+    "KILL_BRIDGE": 0.01998,
+    "KILL_BRIDGE_cp95": [
+     0.019121655487672376,
+     0.020866342534635665
+    ],
+    "program_Q": 0.01998,
+    "program_Q_Lambda": 0.23962,
+    "family_Q": {
+     "DES-SN5YR": 0.01835,
+     "Pantheon+": 0.0,
+     "Union3": 0.00961
+    },
+    "crit_band_KILL_BRIDGE": [
+     0.04165,
+     0.01344
+    ]
+   },
+   "N_Lambda": {
+    "KILL_BRIDGE": 0.00134,
+    "KILL_BRIDGE_cp95": [
+     0.0011228489301737788,
+     0.0015868498424054852
+    ],
+    "program_Q": 0.00134,
+    "program_Q_Lambda": 0.03863,
+    "family_Q": {
+     "DES-SN5YR": 0.00117,
+     "Pantheon+": 0.0,
+     "Union3": 0.00066
+    },
+    "crit_band_KILL_BRIDGE": [
+     0.00383,
+     0.00083
+    ]
+   },
+   "N_face_sum": {
+    "KILL_BRIDGE": 3e-05,
+    "KILL_BRIDGE_cp95": [
+     6.18676395892203e-06,
+     8.7670202566362e-05
+    ],
+    "program_Q": 3e-05,
+    "program_Q_Lambda": 0.05734,
+    "family_Q": {
+     "DES-SN5YR": 2e-05,
+     "Pantheon+": 0.0,
+     "Union3": 2e-05
+    },
+    "crit_band_KILL_BRIDGE": [
+     0.00021,
+     2e-05
+    ]
+   },
+   "N_face_w0": {
+    "KILL_BRIDGE": 0.0,
+    "KILL_BRIDGE_cp95": [
+     0.0,
+     3.68881141579242e-05
+    ],
+    "program_Q": 0.0,
+    "program_Q_Lambda": 0.00368,
+    "family_Q": {
+     "DES-SN5YR": 0.0,
+     "Pantheon+": 0.0,
+     "Union3": 0.0
+    },
+    "crit_band_KILL_BRIDGE": [
+     0.0,
+     0.0
+    ]
+   },
+   "N_constrained_Union3": {
+    "KILL_BRIDGE": 0.00051,
+    "KILL_BRIDGE_cp95": [
+     0.0003797513375703946,
+     0.0006705019792502633
+    ],
+    "program_Q": 0.00051,
+    "program_Q_Lambda": 0.04271,
+    "family_Q": {
+     "DES-SN5YR": 0.0004,
+     "Pantheon+": 0.0,
+     "Union3": 0.00026
+    },
+    "crit_band_KILL_BRIDGE": [
+     0.0013,
+     0.00028
+    ]
+   },
+   "N_constrained_DES": {
+    "KILL_BRIDGE": 0.00036,
+    "KILL_BRIDGE_cp95": [
+     0.0002521519129719818,
+     0.0004983572568770411
+    ],
+    "program_Q": 0.00036,
+    "program_Q_Lambda": 0.04404,
+    "family_Q": {
+     "DES-SN5YR": 0.00018,
+     "Pantheon+": 0.0,
+     "Union3": 0.00026
+    },
+    "crit_band_KILL_BRIDGE": [
+     0.00104,
+     0.00015
+    ]
+   },
+   "N_constrained_PantheonPlus": {
+    "KILL_BRIDGE": 0.00074,
+    "KILL_BRIDGE_cp95": [
+     0.0005811024445553794,
+     0.0009289144331278223
+    ],
+    "program_Q": 0.00074,
+    "program_Q_Lambda": 0.04127,
+    "family_Q": {
+     "DES-SN5YR": 0.00053,
+     "Pantheon+": 0.0,
+     "Union3": 0.00047
+    },
+    "crit_band_KILL_BRIDGE": [
+     0.00194,
+     0.00041
+    ]
+   }
+  },
+  "max_mode_C_K8_KILL_BRIDGE_at_CPL_truths": 0.04617,
+  "max_mode_C_K8_program_Q_at_CPL_truths": 0.04617,
+  "max_mode_C_K8_false_kill_at_nulls": 0.00134,
+  "max_mode_C_K8_program_Q_at_nulls": 0.00134,
+  "max_size_corner_K8_decision_cells": 3.4e-05,
+  "alpha_prime_K8": 2.25e-05,
+  "underpowered": true,
+  "underpowered_N_alone": true,
+  "mode_U_K8_program_Q_bounds": {
+   "T_Union3": {
+    "lower_max": 0.5898,
+    "upper_min1_sum": 1.0
+   },
+   "T_DES": {
+    "lower_max": 0.25274,
+    "upper_min1_sum": 1.0
+   },
+   "T_PantheonPlus": {
+    "lower_max": 0.03998,
+    "upper_min1_sum": 0.27386
+   },
+   "N_Lambda": {
+    "lower_max": 4e-05,
+    "upper_min1_sum": 0.00024000000000000003
+   },
+   "N_face_sum": {
+    "lower_max": 2e-05,
+    "upper_min1_sum": 0.00012000000000000002
+   },
+   "N_face_w0": {
+    "lower_max": 4e-05,
+    "upper_min1_sum": 8e-05
+   },
+   "N_constrained_Union3": {
+    "lower_max": 2e-05,
+    "upper_min1_sum": 0.0001
+   },
+   "N_constrained_DES": {
+    "lower_max": 6e-05,
+    "upper_min1_sum": 0.0001
+   },
+   "N_constrained_PantheonPlus": {
+    "lower_max": 2e-05,
+    "upper_min1_sum": 6.000000000000001e-05
+   }
+  }
+ },
+ "mode_C_K8_family_power_at_CPL_truths": {
+  "T_Union3": {
+   "DES-SN5YR": 0.04071,
+   "Pantheon+": 0.0,
+   "Union3": 0.02736
+  },
+  "T_DES": {
+   "DES-SN5YR": 0.03149,
+   "Pantheon+": 0.0,
+   "Union3": 0.01811
+  },
+  "T_PantheonPlus": {
+   "DES-SN5YR": 0.01835,
+   "Pantheon+": 0.0,
+   "Union3": 0.00961
+  }
+ },
+ "lean": {
+  "theorems": {
+   "Prereg21E.lean": 10,
+   "Bridge21E.lean": 16
+  },
+  "warnings": 0,
+  "sorry": false,
+  "axioms_ok": true,
+  "n_live_mutations": 10,
+  "certified": [
+   "Bridge21E.bridgeNonPhantom",
+   "Bridge21E.bridgeNonPhantomEverywhere",
+   "Bridge21E.measuredEqualsDark",
+   "Bridge21E.measuredNonPhantom",
+   "Bridge21E.cplNonPhantomIff",
+   "Bridge21E.lambdaImpliesBridge"
+  ],
+  "premise_not_certified": "hTmpl: the separately conserved template equals the true standard density (B2 plus a matched anchor, by ODE uniqueness)"
+ },
+ "crosscheck": {
+  "map_max_abs_difference": 2.3092638912203256e-14,
+  "max_node_chi2_difference": 3.809795089182444e-06,
+  "max_abs_Q_continuous_minus_grid": 0.036705841507369996
+ },
+ "task3_dr2_context_only": {
+  "min_decision_sup_p_17f": {
+   "DES-SN5YR": 0.0014499275036248187,
+   "Pantheon+": 0.02384880755962202,
+   "Union3": 0.000999950002499875
+  },
+  "p_s_union_bound": {
+   "DES-SN5YR": 0.007249637518124094,
+   "Pantheon+": 0.11924403779811009,
+   "Union3": 0.004999750012499375
+  },
+  "p_track": 0.014999250037498125,
+  "p_prog_K8": 0.119994000299985,
+  "meets_0.0027": false,
+  "note": "17F sup p from 20,000 simulations each; context only, never a verdict."
+ },
+ "budget_cpu_core_hours": 2.775,
+ "files_sha256": {
+  "prereg_21e.json": "cdf29a1935787e1dbafd8b67a45d6c7797f1120bbb78f73e0d3953e33251408a",
+  "Prereg21E.lean": "7bc70320d43ead922fd5655249d2e97b46b37813c066ca1ec51dcb7afe086b88",
+  "Bridge21E.lean": "dd5ddc6d5498ade0029192a3d76e0335bc4b33955c7e9de2faa2b1f75d5d0058",
+  "emu21e.py": "01ff19b7f3b265f82e10e0e55159f518ad9f7014265685c7509fe556d79f8a0b",
+  "power21e.py": "dbc44ce8db4ab695fe84fe769f1b3ff17bd40e450dce03d358d079f66a6371ff",
+  "crosscheck21e.py": "d1ec9e4fa280513587a912449facf7c9f6fbce651137ce81dcc469ecf0b25dac",
+  "summarize21e.py": "b42bf2a270af96eef1f475535934d303436f5d0a516732c92e42104d91bddcee",
+  "make_figures.py": "53a3aade685dd21d751b611b552e49cdcd7120867823ffd79d4c52dc4f5064ab",
+  "lean_check.py": "05b716b23193e5b7e19d968b3123a27b3ad5f8b9023aae011d143acd91be2b2a",
+  "reproduce.py": "78683dc5c932f114a0bdbc3e5e2c241066932c5d67284be3941366d631d15ef9",
+  "test_21e.py": "3416860b642a2af91a27d895f4b145e6f59ef0c96056c78ba106e98fecd53598",
+  "decisions.tsv": "25e0b3accc29c9b897578ffa1cb7a09837859abda878d0e642205415adc5ec45",
+  "report.md": "6fb0bcc7837989c9a7a5098ec2391e59ef127f23b217c874c91ddb69fb6e96c3",
+  "power_results.json": "529438bad8df5677cb8b386804c33fc37c7fafb308f864bce5f2e78b79178902",
+  "cells_results.json": "e8367ac5c4b185d42190d3b40fcdbdd7a99864df1b945f9ed66c1e58d4281c15",
+  "joint_results.json": "8b76f8f170197f0ab1a36f07f8eca020b89e15c14e16affd4eab6dc26c66f6ce",
+  "sens_results.json": "7c9cac10e7207ef89d0afa547b8dc5485d482294ac569fb3b4f76de33425e853",
+  "crosscheck_results.json": "57e72ff3ee7c0c8d1f92000a9ba88ac715c5224f29373fbfff2a0316d8e8e77e",
+  "dr2_check.json": "114938a456238d3fa0e38d5c5152c4483c9ed9057810d0ea85bbf1d153be33fd",
+  "lean_check.json": "ac428cb4d49ce934bf8a0abc1928ff1110a1215c2745216c7b49f1b1e040ea83",
+  "budget_ledger.json": "6fb53ce0948f70c530bc3b49a6e077f56987a162e7b59f5b87eb376e2b3845d9"
+ }
+}
