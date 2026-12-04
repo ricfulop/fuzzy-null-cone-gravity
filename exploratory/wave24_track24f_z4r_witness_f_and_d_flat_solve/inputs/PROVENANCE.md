@@ -1,0 +1,7 @@
+# Frozen inputs
+
+- `witness.json` is byte-identical to `certificates/witness.json` at 24B commit `a629f322bcc12dcc50f5a15f42f97969387ea51c`. The 24B gate is `a3a58637a959ccd7642ceeb7d218cfc58fe10602`.
+- `spectrum.json` exports the exact X24B spectrum from the matching code and its E.2 transcription at `52a50bacafa5a1bae514d8255b01a3b78533d9c1`. The source folder was read and temporarily extracted with Git. No upstream F probe is used to build the system.
+- `audited_sources.json` and `mass_dressings.json` and `inherited_grades.json` are exact JSON selections from X24B's `outputs/audit_results.json`, keys `robust.f_screen.linear_terms`, `masses.dressings`, and the grade and verdict objects. The first is used as an independent comparison, and the third records tier A provenance. The second supplies candidate mass terms, with charges and restricted determinant minima checked independently.
+- 23F `aa6aaba`, X23F `e3fe477` and X23D `6030ce7` were read through Git for the earlier support obstruction and spectrum conventions. The E.2 reading uses the negated printed weights and hypercharge and the hidden doublet order z, y. These three sources are contextual here.
+- Kappl, Petersen, Raby, Ratz, Schieren and Vaudrevange, *String-derived MSSM vacua with residual R symmetries*, arXiv:1012.4574v1. Section 2.2 motivates neutral T/U dependence for F-term counting, section 3 flags large-VEV control, and Appendix E gives the model and spectrum. The source does not derive the affine coefficient jet used here. [alphaXiv source](https://www.alphaxiv.org/abs/1012.4574)
