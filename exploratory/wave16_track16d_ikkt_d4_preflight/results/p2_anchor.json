@@ -1,0 +1,78 @@
+{
+ "omega": 1.0,
+ "resolution_lo": [
+  64,
+  64
+ ],
+ "resolution_hi": [
+  128,
+  128
+ ],
+ "TrX1sq_over_N_lo": 0.4369909949710769,
+ "TrX1sq_over_N_hi": 0.43699099497108457,
+ "abs_diff": 7.66053886991358e-15,
+ "TrX1sq_over_N_tensor128": 0.43699099497110444,
+ "abs_diff_tensor_vs_hi": 1.9872992140790302e-14,
+ "moments_hi": {
+  "Z_chamber": 4.936132103453908,
+  "e1": 3.4959279597686765,
+  "e1sq": 14.01500787725253,
+  "e2": 1.8780540301732567,
+  "trK": 0.8739819899421959,
+  "invP": 0.002399721942721565
+ },
+ "moments_lo": {
+  "Z_chamber": 4.936132103454472,
+  "e1": 3.4959279597686153,
+  "e1sq": 14.015007877252074,
+  "e2": 1.878054030173251,
+  "trK": 0.8739819899421979,
+  "invP": 0.0023997219427215857
+ },
+ "cpu_seconds": 0.15696200000000005,
+ "limit_checks": {
+  "rows": [
+   {
+    "omega": 0.02,
+    "two_omega2_TrX1sq_res1": 0.9998833012566477,
+    "two_omega2_TrX1sq_res2": 0.9998553497689906
+   },
+   {
+    "omega": 0.05,
+    "two_omega2_TrX1sq_res1": 0.9975357576758886,
+    "two_omega2_TrX1sq_res2": 0.9975003635290189
+   },
+   {
+    "omega": 0.1,
+    "two_omega2_TrX1sq_res1": 0.9927337158358498,
+    "two_omega2_TrX1sq_res2": 0.9927927579304421
+   },
+   {
+    "omega": 0.2,
+    "two_omega2_TrX1sq_res1": 0.9828101366090356,
+    "two_omega2_TrX1sq_res2": 0.9828104427659763
+   },
+   {
+    "omega": 0.5,
+    "two_omega2_TrX1sq_res1": 1.093439778994531,
+    "two_omega2_TrX1sq_res2": 1.0934397790147719
+   },
+   {
+    "omega": 5.0,
+    "two_omega2_TrX1sq_res1": 2.9904834808131686,
+    "two_omega2_TrX1sq_res2": 2.9904834808131904
+   },
+   {
+    "omega": 20.0,
+    "two_omega2_TrX1sq_res1": 2.999962501288922,
+    "two_omega2_TrX1sq_res2": 2.9999625012889424
+   }
+  ],
+  "expected_small_omega": 1.0,
+  "expected_large_omega": 3.0
+ },
+ "criterion": {
+  "tolerance": 1e-08,
+  "pass": true
+ }
+}

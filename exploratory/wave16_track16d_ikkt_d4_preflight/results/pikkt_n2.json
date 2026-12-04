@@ -1,0 +1,90 @@
+{
+ "source": "arXiv:2411.18678v2 (KMPVZ-II), printed page numbers",
+ "tests": [
+  {
+   "id": "T1",
+   "what": "Eq. (4.2) direct quadrature vs Eq. (4.3) erfc closed form, p. 19",
+   "rows": [
+    {
+     "omega": 0.3,
+     "Z_eq42": 516140336121585.94,
+     "Z_eq43": 516140336121585.94,
+     "rel_diff": 0.0
+    },
+    {
+     "omega": 1.0,
+     "Z_eq42": 48347817410908.39,
+     "Z_eq43": 48347817410908.39,
+     "rel_diff": 0.0
+    },
+    {
+     "omega": 2.0,
+     "Z_eq42": 13678872610090.355,
+     "Z_eq43": 13678872610090.355,
+     "rel_diff": 1.4763526022430373e-41
+    },
+    {
+     "omega": 4.2,
+     "Z_eq42": 5658968805119.474,
+     "Z_eq43": 5658968805119.474,
+     "rel_diff": 0.0
+    },
+    {
+     "omega": 8.0,
+     "Z_eq42": 1388920004879306.5,
+     "Z_eq43": 1388920004879306.5,
+     "rel_diff": 1.8611146827371356e-41
+    }
+   ],
+   "max_rel_diff": 1.8611146827371356e-41
+  },
+  {
+   "id": "T2",
+   "what": "argmin of log Z(Omega), Fig. 2 caption p. 20 quotes 4.2046(5)",
+   "paper_value": 4.2046,
+   "argmin_SU2": 4.204650425067124,
+   "logZ_SU2_at_min": 29.364258086065544,
+   "argmin_U2": 4.949701067656111,
+   "logZ_U2_at_min": 40.085441529195045,
+   "rel_dev_SU2": 1.1992833354815117e-05,
+   "rel_dev_U2": 0.17721092794941523
+  },
+  {
+   "id": "T3",
+   "what": "Omega -> 0 residue prescription, Eqs. (4.44)-(4.46) pp. 26-27",
+   "sum_residues": "-105*I/512",
+   "Z_trivial": "8960*pi**(31/2)",
+   "Z_irrep": "32000*pi**(31/2)",
+   "sum": "40960*pi**(31/2)",
+   "Z_IKKT_eq_2_4": "40960*pi**(31/2)",
+   "exact_match_trivial": true,
+   "exact_match_total": true
+  },
+  {
+   "id": "T4",
+   "what": "<Tr phi^2> -> 2 (3 Omega/16)^2, Eq. (4.6) p. 20",
+   "omega": 8.0,
+   "value": 4.497518611637232,
+   "limit": 4.5,
+   "rel_dev": 0.0005514196361706422
+  },
+  {
+   "id": "T5",
+   "what": "<Tr phi^2>_SU(2) -> -2^6/(3 Omega^2), Eqs. (4.29), (4.4)",
+   "omega": 0.05,
+   "value": -8532.374072374723,
+   "limit": -8533.333333333332,
+   "rel_dev": 0.00011241339358699041
+  }
+ ],
+ "derived_not_in_paper": {
+  "omega_zero_of_TrPhi2_SU2": 4.204650425067124
+ },
+ "Z_IKKT_exact": {
+  "2": "40960*pi**(31/2)",
+  "3": "10995116277760*sqrt(3)*pi**41/27",
+  "4": "4132070672510939561984*sqrt(2)*pi**(153/2)"
+ },
+ "cpu_seconds": 16.711622000000002,
+ "all_within_1pct": true
+}
