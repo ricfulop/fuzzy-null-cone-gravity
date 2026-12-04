@@ -1,0 +1,15 @@
+id	decision	rationale	evidence
+D01	Fix conventions C1-C5 before reading any 15C number	one explicit convention used end to end avoids silent sign mixing	x15c_core.py module docstring
+D02	Recompute the raw kernel by isotypic projection in exact Q(zeta12)	independent of 15C's projector and basis choices	x15c_core.py raw_kernel_characters; AuditX15C.lean raw_kernel_34
+D03	Check the kernel-map inputs by exact weight-0 Cech cohomology on dP6	uniform kappa and the half-turn sign decide Reg12+Reg6	cech_dp6.py summary
+D04	Classify the discrepancy as case (a), a paper sign error at Eq. (4.16)	no self-consistent convention reproduces Eqs. (4.3) and (4.16) together; the +2 rule alone reproduces the published table	audit_results.json convention_alternatives and family_scan
+D05	Treat the page-22 kernel label as a mislabel	h1(wedge^2 V) is at least 36 by the index theorem, the kernel is 2-dimensional	audit_results.json kernel_as_H1_wedge2V_dimension_contradiction
+D06	Run the generic witness on all 28 branches with p = 2147483497	p = 1 mod 12 carries zeta12; a large prime and fresh seeds make an accidental rank drop unlikely; the lift is by nonzero minors	generic_witness.py; audit_results.json generic_witness
+D07	Headline verdict CONFIRMED_CERTIFIED_OBSTRUCTION	M1-M4 pass with independent scripts and Lean; no CRITICAL or MAJOR defect in 15C	report.md executive verdict
+D08	Grade the per-conic Pfaffian nonvanishing as MINOR	count and 2-to-2 bookkeeping reproduced, determinant nonvanishing not reproduced	secondary_checks.py pfaffian_bookkeeping
+D09	Accept the stationary-point claim only on x = Re(S - bT) > 0	an explicit x < 0 example has an interior critical point	secondary_checks.py stationary_point_check
+D10	Recommend no nearby rescue	0 of 308 models give the MSSM at generic points; (2,8,6) and (4,10,6) keep a vectorlike triplet pair	calculate_audit.py family_scan; AuditX15C.lean higgs_bearing_consistent
+D11	Record jumping loci as an open limit, not as a rescue	no point with a rank drop in the needed isotypic block was exhibited	report.md Honest Open Limits
+D12	Leave the branch-kill action to the orchestrator	human escalation gate in the brief	report.md opening paragraph
+D13	Produce no figures	figures are optional and the verdict rests on tables	report.md
+D14	Local CPU only with zero GPU spend; commit without push or PR	compute and repository constraints of the brief	git log of this branch
