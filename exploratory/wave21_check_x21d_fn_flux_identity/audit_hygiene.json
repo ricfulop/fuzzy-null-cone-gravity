@@ -1,0 +1,52 @@
+{
+  "audit_commit": "c2682f335f6e88d227ae24684f6c16e28403ee19",
+  "ancestor_exit_codes": {
+    "35f67a9beda43ede9f3e26620517ffbb4a975e1b": 0,
+    "c3c4dca": 1,
+    "a0a5f68": 1,
+    "417c8be": 1
+  },
+  "archive_vs_audit_mirror_diff": {
+    "exit": 0,
+    "output": ""
+  },
+  "pytest": {
+    "passed": 39,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 0
+  },
+  "lean": {
+    "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "theorems": 18,
+    "warnings": 0,
+    "sorry": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "live_mutations_rejected": 5,
+    "axiom_checks": [
+      "'AuditX21D.passUnreachableInCode' does not depend on any axioms",
+      "'AuditX21D.noPassWithoutWellPosedness' does not depend on any axioms",
+      "'AuditX21D.pfnConvertedStillUndetermined' does not depend on any axioms",
+      "'AuditX21D.floorFrozenLocal' does not depend on any axioms",
+      "'AuditX21D.pfnClearsAnyKerr' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'AuditX21D.fnDissipative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'AuditX21D.bathConstant' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "reproduce_exit": 0,
+  "reproduced_audit_vs_mirror_diff": {
+    "exit": 0,
+    "output": ""
+  },
+  "byte_identical_regenerated_sha256": {
+    "audit_results.json": "64a84ec8c23dfddd59092f9a6ea0aed69f840f47f89e7c5d82d3e4d05921e721",
+    "probe4_rows.json": "930df75ae49c2de281b73216f7d5983752f62d87c8baa2c7607b144524c91f7d",
+    "wave22_audit_handoff.json": "41d3388228deea340192cb8fd031e518aa6b03b3bd80b65d1ef1e648dc70d095",
+    "fig_probe4_fn_conversion.pdf": "d2230fe6af2981473d5bcdb913d9b513191e2131e45e314d4e1781b7992fbd24",
+    "fig_probe4_fn_conversion.png": "1a5f3614545b20b31df5aa0e7cf1992e5253a34c27af9ca7f6077ee7fd0f5e75"
+  }
+}
