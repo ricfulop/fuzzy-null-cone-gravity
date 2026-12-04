@@ -1,0 +1,63 @@
+{
+  "brief_sha256": "0f5f8aa55f3f2590f3f9dc6dfb7de6f988782134ce7b3e4face4ac217ac767a0",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "pre_gate_float_looks": [],
+  "scope": "Parity-even, pure-GR nonmaximal candidate joined to the frozen four-row model for a proposed test only. A common light spectrum and common UV target set must be verified before a joint physical inference.",
+  "channels": {
+    "map": ["t", "s", "u"],
+    "coordinates": "Gap units. Fixed t=-q, s=q/2+z, u=q/2-z. Remove 8 pi G and BKZ Eq. (3.3) helicity factors. a3=beta_R3 M_gap^4/(kappa/2).",
+    "MHV": "f with A*t*u/s; A=a3^2.",
+    "all_plus": "Use h. Born term 10*a3*stu.",
+    "single_minus": "Use 2*(stu)^2*g in parity-even real polarization convention. Born term 2*a3*stu.",
+    "lambda_pieces": [["1/1600","1/800"],["1/800","1/400"],["1/400","1/200"],["1/200","1/100"]],
+    "lnE": ["-10","-42587/10000"],
+    "ir": "Use 24E units, ell=2 ln E, L_i=log(-invariant_i)-ell on the correct cut lips, E<=p_min and q>=2E^2. Keep s and u cuts. Match full cut with one insertion, strip helicity and normalize each cut by its own Born coefficient. Universal dressing in 24E scheme is -lambda/pi * Born/2 * sum_i invariant_i L_i^2. Its ell-dependent part is +lambda/pi * ell * Born * sum_i invariant_i log(-invariant_i). The affine ell-independent part and the nonuniversal cut and rational terms must be matched before use."
+  },
+  "counting": {
+    "base_contacts": ["g0","g2","g3","g4"],
+    "added_all_plus": ["h_x2 (f0/2 times x^2)","h_xy","h_x3","h_y2","h_x2y","h_x4","h_xy2"],
+    "added_single_minus": ["g_nm_0","g_nm_x"],
+    "basis": "x=s^2+t^2+u^2 and y=stu; all independent parity-even nonmaximal local structures through invariant degree 8 in physical helicity amplitudes, matching the highest tree degree of the retained MHV contact model. Keep their dressing at the order used for the frozen MHV contacts. Terms beyond this truncation require an error bound.",
+    "a3_columns": ["a3","A"], "physical_relation": "A=a3^2",
+    "independent_dressing_parameters": [],
+    "why": "The soft coefficient is fixed by the tree normalization. An unknown nonlocal matching coefficient is missing input, not a knob to fit. Finite local subtraction coefficients are included among the contacts.",
+    "constraints": ["R1","R2","R3","R4","C1","A=a3^2"],
+    "target_scope": "Four regular MHV target equations and at most one new independent target equation. The seven h and two g contacts do not enter R1-R4 in the frozen model. The joint heavy target set is an additional necessary input, and zero-slice contact boxes supply no independent constraints.",
+    "identifiability": "Generic fifth row with a nonzero independent contact is absorbable, for each fixed a3. An isolated a3 entry is possible only if the full dressed C1 annihilates every independent new-contact direction and the remaining Schur response is nonzero. Tree contact cancellation alone does not establish this."
+  },
+  "candidates": [{
+    "id": "C1",
+    "order": 1,
+    "moment": "k=3 centered physical even kernel z^-7 on |z|=1-q/2, including both crossed sides. One signed transfer combination of all-plus and single-minus with equal weights between helicity amplitudes.",
+    "q": "q=1/2500+(1/4-1/2500)v with v in [0,1]. Weight d^3[v^5(1-v)^5]/dv^3 dv. This is a signed Beta(3,3) smearing and kills q polynomials through degree 2. Unit relative weight between h and 2(stu)^2g.",
+    "source": "Certify BKZ F33 and F34 rational source by coefficient extraction for physical helicity entries.",
+    "cut": "Start with Dunbar et al. Eq. (43)-(48) for h and Eq. (50)-(54) for g, convert each by its own tree ratio, subtract the universal 24E soft term with correct branch lips, and match remaining discontinuities and rational terms to 24E finite transfer. Require full single-minus finite cuts, rational normalization or proof it is in profiled local basis, and dressed contact columns. Enclose by exact rational residues and outward interval contour and transfer integration where needed. If any matching input remains missing, stop at N2. A local Taylor coefficient is not the full contour result.",
+    "pieces": ["P1","P2","P3","P4"]
+  }],
+  "gates": {
+    "N1": "All exact normalization, controls and a3=0 N=8 affine row recovery checks pass. Negative controls require failure for factor two, dropped crossed pole, wrong map and circular zero-slice input.",
+    "N2": "Candidate source and hard cut/rational remainder certified in common scheme. Missing data fail N2-data.",
+    "N3": "Profile every new contact. A linear a3 direction must survive on a full ln E window in one piece, with exclusion margin > 1e-8; record A separately.",
+    "N4": "Same piece as N3, certified nonzero joint Schur direction after eliminating R1-R4 with no remaining null family and a common target set.",
+    "N5": "First N3/N4 survivor only. Upper float estimate of the two-sided absolute bound <=10 sqrt(f00) at a matched control, or demonstrable exclusion of a specified matched point outside the applicability of BKZ. Report both controls wherever bounds are defined."
+  },
+  "controls": {"separation": "1/100000000", "tree_comparator_multiplier": 10, "conditional_falsifiers_frozen": 0},
+  "stop": "Stop Part B at the first failure or missing ingredient. The first candidate that passes N3 and N4 advances to N5. No more than 2 local core-hours for Part B, 0.25 for Part C, and 2.5 total. Synthetic all-pass gates must reach PILOT-PASS.",
+  "c5": {
+    "legacy_expected": "Use the per-record keys/classes in inputs/24j/design_gate.json:c5_v21.expected for the 85+37 original cases in Git. In archive mode, parse-invalid records remain INVALID; otherwise historically valid commit-backed records become UNDECIDED. SHA-only policy should preserve V02. Run each archived reviewed original also with an explicit byte-only reference; expect the legacy reviewed class in both modes.",
+    "audit_expected": "Use inputs/x24j/c5_adversaries.json:records.*.expected except empty_converted_box, truncated_shift and reversed_conversion_interval must be INVALID[CONVERSION]. Preserve the three upstream PASS-definition expectations.",
+    "new_expected": {
+      "four_scalar_shifts": "INVALID[CONVERSION]",
+      "five_shift_components": "INVALID[CONVERSION]",
+      "nonvector_converted": "INVALID[CONVERSION]",
+      "reversed_shift": "INVALID[CONVERSION]",
+      "nonnumeric_shift": "INVALID[CONVERSION]",
+      "bool_converted_bound": "INVALID[CONVERSION]",
+      "missing_converted": "INVALID[CONVERSION]",
+      "nonobject_record": "INVALID[PARSE]",
+      "bare_byte_reference_without_authored_payload": "UNDECIDED[UNVERIFIED]",
+      "nonzero_tolerance_conversion": "UNDECIDED[UNVERIFIED]"
+    },
+    "policies": "Infer the policy from the submitted reference schema. Byte-only benchmark requires both locally verified pinned artifact bytes and authorized source-plus-payload from those bytes; commit-backed additionally requires the owning commit blob. Both dependencies and policy must be returned in each result. Reviewed admissions use an independently reviewed payload registry in place of the benchmark source-plus-payload authorization; production registry is empty. No Git required by the CLI."
+  }
+}
