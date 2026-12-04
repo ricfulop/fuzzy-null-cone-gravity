@@ -1,0 +1,136 @@
+{
+  "commit": "d810bb3158e46a3bab622f5aadf2d7df1d2b3fd4",
+  "files": 36,
+  "mirror_diff_rc": 0,
+  "mirror_diff": "",
+  "control_characters": [],
+  "baseline_rc": 0,
+  "baseline_summary": "24 passed in 38.79s",
+  "lean_rc": 0,
+  "lean": {
+    "baseline": {
+      "returncode": 0,
+      "warnings": 0,
+      "errors": 0,
+      "sorry": 0,
+      "native_decide": 0,
+      "theorems": 15,
+      "axiom_lines": [
+        "'class_i_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'class_i_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'y31_slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'class_ii_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'class_iii_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'no_sm_lambda' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'class_i_lambda' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'qsm_normalisation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'f5_unique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'f5_point' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'d3_off_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'d3_off_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'threshold_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'p3_nonflat' depends on axioms: [propext, Quot.sound]"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_within_allowed": true
+    },
+    "mutations": [
+      {
+        "mutation": "class_i_bound: 11/5 -> 12/5",
+        "returncode": 1,
+        "broke_compilation": true
+      },
+      {
+        "mutation": "class_i_sharp: vertex v9 = 1 -> 9/10 (v(d8) < 0)",
+        "returncode": 1,
+        "broke_compilation": true
+      },
+      {
+        "mutation": "no_sm_lambda: add a doublet of charge 1/2",
+        "returncode": 1,
+        "broke_compilation": true
+      },
+      {
+        "mutation": "f5_unique: drop hypothesis d2",
+        "returncode": 1,
+        "broke_compilation": true
+      },
+      {
+        "mutation": "d3_off_bound: 8/5 -> 17/10",
+        "returncode": 1,
+        "broke_compilation": true
+      },
+      {
+        "mutation": "p3_nonflat: drop the c4 effectivity hypothesis",
+        "returncode": 1,
+        "broke_compilation": true
+      }
+    ],
+    "n_live_mutations_breaking": 6
+  },
+  "reproduction_rc": 0,
+  "reproduction_delta": [],
+  "mutations": [
+    {
+      "file": "handoff.json",
+      "field": [
+        "class_i_min_ratio"
+      ],
+      "value": "12/5",
+      "rc": 1,
+      "summary": "1 failed, 23 deselected in 2.05s"
+    },
+    {
+      "file": "handoff.json",
+      "field": [
+        "f5_canonical_point",
+        "S7"
+      ],
+      "value": "3Kbar",
+      "rc": 1,
+      "summary": "1 failed, 23 deselected in 1.48s"
+    },
+    {
+      "file": "handoff.json",
+      "field": [
+        "toric_gut_divisors_with_flux"
+      ],
+      "value": 1,
+      "rc": 1,
+      "summary": "1 failed, 23 deselected in 1.02s"
+    },
+    {
+      "file": "results/s3_gut_screen.json",
+      "field": [
+        "bases",
+        0,
+        "toric_lemma",
+        0,
+        "gram_rank"
+      ],
+      "value": 99,
+      "rc": 0,
+      "summary": "3 passed, 21 deselected in 1.37s"
+    }
+  ],
+  "start_loads": [
+    22.11,
+    21.96,
+    23.7,
+    20.59,
+    21.96,
+    21.96,
+    21.96
+  ],
+  "ancestry": {
+    "35f67a9beda43ede9f3e26620517ffbb4a975e1b": 0,
+    "c3c4dca": 1,
+    "a0a5f68": 1,
+    "417c8be": 1
+  }
+}
