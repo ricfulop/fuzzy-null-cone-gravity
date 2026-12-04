@@ -12,7 +12,7 @@ full-phase IKKT, and it is not evidence of full gravitational consistency.
 
 | Path | Contents |
 | --- | --- |
-| `decisions.tsv` | Pre-registered conventions, gate, settings and amendments D01–D31. All were committed before the data they govern; see the git history. |
+| `decisions.tsv` | Pre-registered conventions, gate, settings and amendments D01–D41. All were committed before the data they govern; see the git history. |
 | `sources.tsv`, `inputs/` | Papers (sha256) and X17D's audited sector table and localization core, byte-identical to commit 8cdf148. |
 | `ikkt_a.py`, `run_a.py` | Sampler A: phase-quenched HMC (Omelyan 2MN), Householder Pfaffian. |
 | `ikkt_b.py`, `run_b.py` | Sampler B: Metropolis-within-Gibbs with exact bosonic conditionals plus a dilatation move, Parlett–Reid Pfaffian. Separate su(3) basis and gamma transcription. |
@@ -22,7 +22,10 @@ full-phase IKKT, and it is not evidence of full gravitational consistency.
 | `pilots/`, `logs/pilot*_log.txt` | Tuning runs. They are excluded from every estimate. |
 | `make_manifest.py`, `runs/manifest.json`, `run_manifest.py` | Frozen production plan, plus the sequential runner (load ≤ 24, one process at a time, 48 core-hour cap). |
 | `runs/` | Production, sector-start and SU(2)-validation chains (`.npz`). `runs/superseded/` holds the one SU(2) run made before the D31 fix. |
-| `progress.py` | Error-only progress report used for the extension rule (D27). |
+| `progress.py` | Error-only progress report used for the extension rule (D27, D34, D40). |
+| `report_tables.py` | Prints the Markdown tables quoted in `report.md` from `results/results.json` and the handoff. |
+| `reproduce.py` | Rebuilds every derived output; `--rerun` also re-runs missing chains. |
+| `logs/` | Production runner log (every launch, exit and re-encoding) and the analysis log. |
 | `analyze.py` → `results/results.json` | Every quoted number: estimates, gate, Ward identities, occupations, error scaling, CPU ledger. |
 | `make_figures.py` → `figures/` | Figures, 300-dpi PNG plus PDF, Arial. |
 | `build_handoff.py` → `track18d_handoff.json` | Headline fields and the D29 recommendation rule. |

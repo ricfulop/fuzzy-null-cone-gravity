@@ -244,7 +244,11 @@ def test_headline_recomputed_from_runs(results, manifest, Om):
     names = ['TrX3sq_sym', 'TrX10sq_sym', 'Trphi2_sym', 'cos_theta']
     per = {}
     for samp in ('A', 'B'):
-        est = sm.estimate(_prod(manifest, samp, Om), Om, names=names[:3])
+        # all observables, as in analyze.py: the D13 block length follows tau_max over every monitored observable,
+        # and the block length fixes how many trailing measurements of each chain fall outside whole blocks
+        est = sm.estimate(_prod(manifest, samp, Om), Om)
+        assert est['_block'] == ent['samplers'][samp]['block']
+        assert est['_block_capped'] == ent['samplers'][samp]['block_capped']
         per[samp] = est
         for k in names:
             ref = ent['samplers'][samp]['estimates'][k]
@@ -301,7 +305,7 @@ def test_ward_identities_reported(results):
 
 def _handoff_consistent(H, R, L):
     hd = bh.headline(R, L)
-    return (H['headline'] == hd and H['recommendation'] == bh.recommendation(hd)
+    return (H == bh.build() and H['headline'] == hd and H['recommendation'] == bh.recommendation(hd)
             and H['results_sha256'] == bh.sha256(os.path.join(HERE, 'results', 'results.json'))
             and H['lean_checks_sha256'] == bh.sha256(os.path.join(HERE, 'results', 'lean_checks.json')))
 
@@ -309,6 +313,35 @@ def _handoff_consistent(H, R, L):
 def test_handoff_consistent(handoff, results):
     L = _json(os.path.join(HERE, 'results', 'lean_checks.json'))
     assert _handoff_consistent(handoff, results, L)
+
+
+def _mutate(v):
+    if isinstance(v, bool):
+        return not v
+    if isinstance(v, str):
+        return {'PASS': 'FAIL', 'FAIL': 'PASS', 'HOLD': 'KILL'}.get(v, v + ' (altered)')
+    if isinstance(v, int):
+        return v + 1
+    if isinstance(v, float):
+        return v * 1.001 + 1e-6
+    if v is None:
+        return 0
+    if isinstance(v, list):          # empty list (e.g. no flagged comparisons)
+        return ['altered']
+    if isinstance(v, dict):          # empty dict
+        return {'altered': 1}
+    raise TypeError(type(v))
+
+
+def _leaves(d, path=()):
+    if isinstance(d, dict):
+        for k, v in d.items():
+            yield from _leaves(v, path + (k,))
+    elif isinstance(d, list) and d:
+        for i, v in enumerate(d):
+            yield from _leaves(v, path + (i,))
+    else:
+        yield path
 
 
 @pytest.mark.parametrize('path', [('gate', '4.2', 'verdict'), ('gate', '8', 'combined_Trphi2'),
@@ -320,9 +353,22 @@ def test_handoff_mutation_detected(handoff, results, path):
     d = H['headline']
     for k in path[:-1]:
         d = d[k]
-    v = d[path[-1]]
-    d[path[-1]] = ('FAIL' if v == 'PASS' else 'PASS') if isinstance(v, str) else v * 1.001 + 1e-6
+    d[path[-1]] = _mutate(d[path[-1]])
     assert not _handoff_consistent(H, results, L)
+
+
+def test_every_handoff_field_is_guarded(handoff, results):
+    """Exhaustive: altering any single serialized leaf of the handoff (headline or metadata) is detected."""
+    L = _json(os.path.join(HERE, 'results', 'lean_checks.json'))
+    paths = list(_leaves(handoff))
+    assert len(paths) > 100
+    for path in paths:
+        H = copy.deepcopy(handoff)
+        d = H
+        for k in path[:-1]:
+            d = d[k]
+        d[path[-1]] = _mutate(d[path[-1]])
+        assert not _handoff_consistent(H, results, L), path
 
 
 def test_recommendation_rule_mutation():

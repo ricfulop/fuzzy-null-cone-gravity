@@ -1,0 +1,238 @@
+{
+ "track": "Wave 18 Track 18D",
+ "title": "Polarized IKKT SU(3) Monte Carlo of <Tr X3^2> and <Tr X10^2>",
+ "branch": "research/wave18-track18d-ikkt-unprotected-mc-2026-12-03",
+ "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "results_sha256": "b172e0cb69c45d73f0bfe7da43837cfdead759b2a8564e8ab45d6b0440b43bd7",
+ "lean_checks_sha256": "f3ed9ff99264693dad6bb3a4bca6d09dbc4cebfc9851103ad4cd40c282d530ab",
+ "scope_note": "Polarized (mass-deformed) IKKT at SU(3); a localization cross-check, not full-phase IKKT and not evidence of full gravitational consistency.",
+ "headline": {
+  "gate": {
+   "8": {
+    "verdict": "PASS",
+    "combined_Trphi2": 17.986531752321195,
+    "error": 0.01743232572604005,
+    "target_x17d": 17.9999999852,
+    "z": -0.7726010338761203,
+    "z_A": -0.5316508178678035,
+    "z_B": -0.7421635919259166
+   },
+   "4.2": {
+    "verdict": "PASS",
+    "combined_Trphi2": 2.3530453214338976,
+    "error": 0.07538547534939148,
+    "target_x17d": 2.36040006537,
+    "z": -0.09756181680907484,
+    "z_A": -0.0726904872915308,
+    "z_B": -0.10228123528183927
+   },
+   "2": {
+    "verdict": "PASS",
+    "combined_Trphi2": -8.230591908553228,
+    "error": 0.13180798281999404,
+    "target_x17d": -8.46128485904,
+    "z": 1.7502198694734705,
+    "z_A": 1.7223887859809663,
+    "z_B": 0.3980523171572527
+   }
+  },
+  "unprotected": {
+   "8": {
+    "TrX3sq": {
+     "combined": 18.222632271263002,
+     "error": 0.016797356381345337,
+     "rel_err": 0.0009217854002264361,
+     "A": 18.2257605278835,
+     "A_err": 0.018089476341451857,
+     "B": 18.203051947563853,
+     "B_err": 0.04525689374841202,
+     "z_AB": 0.465929473064517
+    },
+    "TrX10sq": {
+     "combined": 0.2364705850176897,
+     "error": 0.0009537079748143442,
+     "rel_err": 0.0040330934807092395,
+     "A": 0.23576999275300278,
+     "A_err": 0.0012942360110237267,
+     "B": 0.23730303434577826,
+     "B_err": 0.0014107813639698352,
+     "z_AB": -0.800748545238187
+    }
+   },
+   "4.2": {
+    "TrX3sq": {
+     "combined": 4.055530922592339,
+     "error": 0.048353572529684016,
+     "rel_err": 0.011922871124053937,
+     "A": 4.05601722436483,
+     "A_err": 0.0504270839078267,
+     "B": 4.04997975095764,
+     "B_err": 0.17037397496345452,
+     "z_AB": 0.033979476769503705
+    },
+    "TrX10sq": {
+     "combined": 1.702371511530388,
+     "error": 0.027574041566053344,
+     "rel_err": 0.016197428927405506,
+     "A": 1.7013074269983148,
+     "A_err": 0.02848608101401328,
+     "B": 1.718195257998237,
+     "B_err": 0.10984980693291772,
+     "z_AB": -0.14881348834537758
+    }
+   },
+   "2": {
+    "TrX3sq": {
+     "combined": 4.597269082649484,
+     "error": 0.04286574446659628,
+     "rel_err": 0.009324175656451248,
+     "A": 4.587473919972751,
+     "A_err": 0.04514618460080419,
+     "B": 4.686944246469353,
+     "B_err": 0.13660019391854736,
+     "z_AB": -0.6914034546773117
+    },
+    "TrX10sq": {
+     "combined": 12.828336622841329,
+     "error": 0.16979147631581537,
+     "rel_err": 0.013235658005223791,
+     "A": 12.805424259046903,
+     "A_err": 0.18061709028507994,
+     "B": 13.002466949078164,
+     "B_err": 0.49792175336863354,
+     "z_AB": -0.3720114186594784
+    }
+   }
+  },
+  "phase_average": {
+   "8": {
+    "A": 0.9999999999999858,
+    "B": 0.9999999999999877,
+    "combined": 0.999999999999987
+   },
+   "4.2": {
+    "A": 0.975222189669731,
+    "B": 0.9686932553635881,
+    "combined": 0.9720276021827666
+   },
+   "2": {
+    "A": 0.9871521874212021,
+    "B": 0.9824048679799977,
+    "combined": 0.9867147058909884
+   }
+  },
+  "sampler_agreement": {
+   "8": {
+    "max_abs_z_AB": 1.4288404534085148,
+    "flags_gt2": [],
+    "disagreements_gt3": []
+   },
+   "4.2": {
+    "max_abs_z_AB": 1.7494964802842672,
+    "flags_gt2": [],
+    "disagreements_gt3": []
+   },
+   "2": {
+    "max_abs_z_AB": 1.9159019435982605,
+    "flags_gt2": [],
+    "disagreements_gt3": []
+   }
+  },
+  "ward_z": {
+   "8": {
+    "W1_SB_plus_3Om2_128_Trphi2": -2.2729513990268075,
+    "W2_virial_plus_tm": -2.913974060778876,
+    "TrX3X10_cos": -0.33795795630049635
+   },
+   "4.2": {
+    "W1_SB_plus_3Om2_128_Trphi2": -0.19358236147877492,
+    "W2_virial_plus_tm": -0.48239189676120836,
+    "TrX3X10_cos": -0.005062531651249076
+   },
+   "2": {
+    "W1_SB_plus_3Om2_128_Trphi2": -2.334224800610467,
+    "W2_virial_plus_tm": -1.8682776643554047,
+    "TrX3X10_cos": 0.6599853722501382
+   }
+  },
+  "validation_su2": {
+   "A_2": {
+    "Trphi2": -4.816406559446248,
+    "error": 0.3649493281229727,
+    "target": -4.483561981098653,
+    "z": -0.9120295687609556,
+    "within3": true
+   },
+   "B_2": {
+    "Trphi2": -4.260463310078817,
+    "error": 0.5320063882753425,
+    "target": -4.483561981098653,
+    "z": 0.4193533685621265,
+    "within3": true
+   },
+   "A_4.2": {
+    "Trphi2": -0.16060662274162335,
+    "error": 0.09779130415336643,
+    "target": -0.005148354813929143,
+    "z": -1.5896941887991236,
+    "within3": true
+   },
+   "B_4.2": {
+    "Trphi2": -0.22499249380146755,
+    "error": 0.1781241697420524,
+    "target": -0.005148354813929143,
+    "z": -1.234218462917762,
+    "within3": true
+   }
+  },
+  "sector_start_omega8": [
+   {
+    "sampler": "A",
+    "start": "fs12",
+    "first_measurement_in_(3)": null,
+    "frac_(3)_after_first": 0.0
+   },
+   {
+    "sampler": "A",
+    "start": "triv",
+    "first_measurement_in_(3)": null,
+    "frac_(3)_after_first": 0.0
+   },
+   {
+    "sampler": "B",
+    "start": "fs12",
+    "first_measurement_in_(3)": null,
+    "frac_(3)_after_first": 0.0
+   },
+   {
+    "sampler": "B",
+    "start": "triv",
+    "first_measurement_in_(3)": null,
+    "frac_(3)_after_first": 0.0
+   },
+   {
+    "sampler": "A",
+    "start": "triv",
+    "first_measurement_in_(3)": 7300,
+    "frac_(3)_after_first": 1.0
+   },
+   {
+    "sampler": "B",
+    "start": "triv",
+    "first_measurement_in_(3)": null,
+    "frac_(3)_after_first": 0.0
+   }
+  ],
+  "cpu_core_h_total": 12.035456065833333,
+  "lean": {
+   "n_theorems": 8,
+   "n_warnings": 0,
+   "n_sorry": 0,
+   "axioms_ok": true,
+   "n_mutations_rejected": 5,
+   "n_mutations": 5
+  }
+ },
+ "recommendation": "PASS",
+ "recommendation_rule": "(fixed before the gate was evaluated, decision D29):\n  PASS : gate PASS at every Omega, no sampler disagreement (|z_AB| > 3) on a reported observable,\n         SU(2) validation within 3 sigma for both samplers, and <= 2% on both unprotected\n         observables at Omega = 4.2 and 8 (combined estimator).\n  KILL : gate FAIL at every Omega.\n  HOLD : anything else."
+}

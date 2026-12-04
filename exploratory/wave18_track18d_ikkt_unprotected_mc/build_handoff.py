@@ -68,7 +68,8 @@ def recommendation(H):
     return 'PASS' if ok else 'HOLD'
 
 
-def main():
+def build():
+    """The complete handoff dict, rebuilt from results.json and lean_checks.json (the tests compare every field)."""
     rp = os.path.join(HERE, 'results', 'results.json')
     lp = os.path.join(HERE, 'results', 'lean_checks.json')
     with open(rp) as fh:
@@ -84,6 +85,11 @@ def main():
     H['headline'] = headline(R, L)
     H['recommendation'] = recommendation(H['headline'])
     H['recommendation_rule'] = __doc__.split('Recommendation rule')[1].strip()
+    return H
+
+
+def main():
+    H = build()
     with open(os.path.join(HERE, 'track18d_handoff.json'), 'w') as fh:
         json.dump(H, fh, indent=1, allow_nan=False)
     print(json.dumps({'recommendation': H['recommendation'],
