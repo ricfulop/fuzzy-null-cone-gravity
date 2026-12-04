@@ -1,0 +1,9 @@
+path	kind	source	sha256	note
+inputs/hit_bases_17b.json	file	git 33e9d78:exploratory/wave17_track17b_p39_stopgo_tau_scan/results/hit_bases.json	1969e65b2e1694accdeb0a1b803c02b2b96a29c65dca5df2084fee666f53bbff	Sage 356/410/420 hit-base rows; byte-identical to the 18A input copy
+inputs/x18a_geometry_410_4_6_graph5.json	file	git 47eea863d50ee55289a53c71a212776c29d65aab:exploratory/wave18_track18a_matter_parity_sage410/geometry_410_4_6_graph5.json	149d1d3f5f37b3111eade438f0fa30b37e8413f29cbe92e9626c6f613865d214	18A integer coefficient table, read as data by smooth_check.py only
+inputs/x18a_geometry_410_4_6_graph1.json	file	git 47eea863d50ee55289a53c71a212776c29d65aab:exploratory/wave18_track18a_matter_parity_sage410/geometry_410_4_6_graph1.json	7e96e294cc2e553a01203d29372d6e61b8490ce18b227947af0a6c8cacf2a803	18A integer coefficient table, read as data by smooth_check.py only
+inputs/x18a_geometry_410_2_3_graph1.json	file	git 47eea863d50ee55289a53c71a212776c29d65aab:exploratory/wave18_track18a_matter_parity_sage410/geometry_410_2_3_graph1.json	3d5c4ddce461c83053e1db2509d9caa9aa7651a525053212cfd4edd9ecdf07a9	18A integer coefficient table, read as data by smooth_check.py only
+-	reference	https://arxiv.org/abs/1807.01320	-	Cvetic, Lin, Liu, Oehlmann v2: Eqs. (3.1)-(3.22), Tables 3.1 and A.1 transcribed in core.py and fivefold.py; no file downloaded
+-	tool	PyPI passagemath-singular==10.8.15 via uv run --isolated --no-project --python 3.12	-	GF(32003) Groebner bases in smooth_check.py; no data downloaded
+-	tool	Lean 4.36.0 pure Init (~/.elan/toolchains/leanprover--lean4---v4.36.0)	-	Audit.lean and the 18A Arithmetic.lean replay
+-	audited	git 47eea863d50ee55289a53c71a212776c29d65aab	-	read via git show / shared clone in a scratch directory; never merged or imported

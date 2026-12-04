@@ -1,0 +1,126 @@
+{
+ "Kbar3": "30",
+ "n_walls": 21,
+ "n_distinct_wall_classes": 13,
+ "stretched_vertices": [
+  [
+   "0",
+   "0",
+   "0",
+   "1",
+   "1",
+   "2",
+   "2",
+   "3",
+   "3"
+  ],
+  [
+   "0",
+   "0",
+   "0",
+   "2",
+   "1",
+   "3",
+   "2",
+   "3",
+   "3"
+  ]
+ ],
+ "J_eq": {
+  "J": [
+   "0",
+   "0",
+   "0",
+   "1",
+   "3/2",
+   "5/2",
+   "5/2",
+   "3",
+   "7/2"
+  ],
+  "min_wall_area": "1",
+  "all_walls_ge_1": true,
+  "tau_W2": "3/2",
+  "tau_W3": "3/2",
+  "tau_Kbar": "111/4",
+  "b_J2": "215/2",
+  "alpha1_inv_over_alpha2_inv": "43",
+  "tau_Kbar_minus_W2_minus_W3_positive": true
+ },
+ "J_star_D2_D3": {
+  "tau_W2": "5",
+  "tau_W3": "5",
+  "tau_Kbar": "21",
+  "alpha1_inv_over_alpha2_inv": "217/25"
+ },
+ "assignments": {
+  "4_6": {
+   "tau_W2_vertex_matrix": [
+    [
+     "3/2",
+     "3/2"
+    ],
+    [
+     "3/2",
+     "3/2"
+    ]
+   ],
+   "tau_W3_vertex_matrix": [
+    [
+     "1",
+     "3/2"
+    ],
+    [
+     "3/2",
+     "2"
+    ]
+   ],
+   "lower_bound_W2": "3/2",
+   "lower_bound_W3": "1"
+  },
+  "2_3": {
+   "tau_W2_vertex_matrix": [
+    [
+     "5",
+     "6"
+    ],
+    [
+     "6",
+     "13/2"
+    ]
+   ],
+   "tau_W3_vertex_matrix": [
+    [
+     "5",
+     "6"
+    ],
+    [
+     "6",
+     "13/2"
+    ]
+   ],
+   "lower_bound_W2": "5",
+   "lower_bound_W3": "5"
+  }
+ },
+ "QSM_like_check_b_over_Kbar": "5/6",
+ "QSM_like_check_alpha1_over_alpha2": "1",
+ "unification_LP": {
+  "general_S7_S9_min_tauK_over_tau": "3/2",
+  "general_min_ratio": "11/5",
+  "slice_S7_S9_Kbar_min_tauK_over_tau": "3",
+  "slice_min_ratio": "29/5",
+  "unification_needs_tauK_over_tau": "1",
+  "min_ratio_if_d_i_identically_zero": {
+   "1": "11/5",
+   "2": "11/5",
+   "3": "8/5",
+   "5": "11/5",
+   "6": "11/5",
+   "7": "11/5",
+   "8": "1",
+   "9": "11/5",
+   "10": "11/5"
+  }
+ }
+}
