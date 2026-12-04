@@ -1,0 +1,53 @@
+\subsection{Fields, scales, and the occupation sector}
+
+We use $c=\hbar=1$, $\lP^2 = G_{\mathrm{R}}$, and $\kappa^2 = 32\pi G_{\mathrm{R}}$. For a round corner of areal radius $R$,
+\begin{equation}\label{eq:area}
+A = 4\pi R^2, \qquad s = \frac{A}{4\lP^2} = \frac{\pi R^2}{\lP^2}.
+\end{equation}
+Here $s$ is dimensionless area, while Mandelstam invariants are denoted $s_{ij} = -(p_i + p_j)^2$ in mostly-plus signature $(-,+,+,+)$. At fuzzy-sphere matrix rank $N$, a spin-weight $w \in \{0,\pm 1,\pm 2\}$ field belongs to the $SU(2)$-equivariant monopole bundle
+\begin{equation}\label{eq:bundle}
+\calB_w^{(N)} = \mathrm{Hom}\!\left(V_{(N-1-w)/2},\, V_{(N-1+w)/2}\right) \simeq \bigoplus_{j=|w|}^{N-1} V_j,
+\end{equation}
+of dimension $N^2 - w^2$. Paper~I imposes the dimensionless occupation-cost operator
+\begin{equation}\label{eq:cost}
+\widehat{Q}_N = \sum_{\alpha} \omega_{k,j}\,a_\alpha^\dagger a_\alpha, \qquad
+\omega_{k,j} = k + \frac{t_j^2}{k}, \qquad t_j^2 = \frac{(j-1)(j+2)}{2},
+\end{equation}
+and the total-budget projector $P_{N,B} = \mathbf{1}_{[0,B]}(\widehat{Q}_N)$ with $B(s) = s Q_*$, $Q_* > 0$, yielding the finite Hilbert space $\calH_{N,B} = \calH_{\mathrm{corner}} \otimes \mathrm{im}\,P_{N,B}$. All many-body intermediate states obey the total cost constraint; a two-graviton state in mode $(k,j)$ requires $2\omega_{k,j} \le B$.
+
+To map scalar matrices between adjacent ranks, Paper~I uses orthonormal scalar fuzzy harmonics $T_{jm}^{(M)}$ satisfying $M^{-1}\Tr_M(T_{jm}^{(M)\dagger} T_{j'm'}^{(M)}) = \delta_{jj'}\delta_{mm'}$ to define the map $\iota_{N\to M} : \mathrm{End}(\mathbb{C}^N)\to\mathrm{End}(\mathbb{C}^M)$,
+\begin{equation}\label{eq:iota}
+\iota_{N\to M}(F) = \sum_{j=0}^{\min(N,M)-1}\sum_{m=-j}^{j} \frac{\Tr_N(T_{jm}^{(N)\dagger} F)}{N}\,T_{jm}^{(M)},
+\end{equation}
+and the parity-symmetrized scalar--shear contraction
+\begin{equation}\label{eq:cubic_vertex}
+\calV_3^{(N)}[F; Z_2, Z_3] = \frac{1}{2\sqrt{N^2 - 4}}\Big\{\Tr_{N-2}[\iota_{N\to N-2}(F) Z_2^\dagger Z_3] + \Tr_{N+2}[\iota_{N\to N+2}(F) Z_3 Z_2^\dagger]\Big\}.
+\end{equation}
+
+\section{Projected dynamics and symmetry compression}\label{sec:projection}
+
+At fixed $(N, B)$ let $P = P_{N,B}$ and $Q = 1 - P$. While $H_P = PHP$ preserves $P\calH$ unitarily ($Qe^{-itH_P}P = 0$), two exact finite-operator identities govern its departure from an unprojected parent theory.
+
+\begin{proposition}[Resolvent comparison]\label{prop:resolvent}
+For a finite Hermitian parent $H$ and complex $z$ where the inverses exist,
+\begin{equation}\label{eq:resolvent}
+P(z - H)^{-1}P = \big[z - PHP - \Sigma_P(z)\big]_{P\calH}^{-1}, \qquad
+\Sigma_P(z) = PHQ(z - QHQ)^{-1}QHP.
+\end{equation}
+If $d = \mathrm{dist}(z, \mathrm{spec}\,QHQ) > 0$, then $\|\Sigma_P(z)\| \le \|PHQ\|\|QHP\| / d$.
+\end{proposition}
+
+\begin{proposition}[Compression defect]\label{prop:compression}
+For any finite operators $C_a, C_b$ and orthogonal projector $P$,
+\begin{equation}\label{eq:comp_defect}
+[PC_a P, PC_b P] - P[C_a, C_b]P = -P C_a Q C_b P + P C_b Q C_a P.
+\end{equation}
+\end{proposition}
+
+Beyond the elementary $2\times 2$ and $3\times 3$ illustrations verified symbolically in Appendix~\ref{app:analytic}, we evaluate Propositions~\ref{prop:resolvent} and~\ref{prop:compression} directly on operators from the finite-state causal-diamond model (\path{verification/projection_and_constraint_defects.py}, Fig.~\ref{fig:projection}):
+
+\begin{itemize}
+\item \textbf{Interacting Wigner-$6j$ occupation-budget sector (Proposition~\ref{prop:resolvent}):} We construct an interacting $1\leftrightarrow 2$ graviton Hamiltonian $H = H_0 + g\widehat{\calV}_3^{(N)}$ at $N=32$ ($g=0.08$, extended cutoff $B_{\mathrm{ext}}=26$, $n_{\mathrm{ext}}=2{,}497$ Fock states) coupling the lowest probe graviton $|Z(j=2,k=1)\rangle$ ($E_0 = 3.0$) to two-particle states via exact Wigner-$6j$ vertices with gravitational derivative scaling $\sqrt{k_1 k_2 / (\omega_1\omega_2)}$. Sweeping $B \in [6, 24]$ verifies Eq.~\eqref{eq:resolvent} to $<10^{-12}$ at every budget. At $B=6$ ($n_P=1, d=3.5$), $\|\Sigma_P(E_0)\| = 0.1605$ and $|E_{\mathrm{exact}} - E_{PHP}| = 0.1587$ (bound $0.7334$); at $B=14$ ($n_P=277, d=11.1$), $\|\Sigma_P\| = 0.1321$ and $|E_{\mathrm{exact}} - E_{PHP}| = 0.1304$ (bound $0.2092$); at $B=24$ ($n_P=2{,}029, d=21.0$), $\|\Sigma_P\| = 0.0253$ (bound $0.0265$). Because derivative vertices couple to a growing multiplicity of excluded two-particle states, large $B$ does not automatically suppress $\Sigma_P(z)$ without UV renormalization as $B_{\mathrm{ext}}\to\infty$.
+
+\item \textbf{Spin-2 Lorentz boost generators and two-body total-budget leakage (Proposition~\ref{prop:compression}):} On Paper~I's unitary Gel'fand--Naimark spin-2 generators $(L_i, K_i)$ ($j \le 10$, parent interior boost closure $[K_x, K_y] + iL_z = 0$ verified to $2.57\times 10^{-13}$), single-particle angular truncation $j \le j_{\mathrm{cut}}$ keeps the interior defect strictly zero ($j < j_{\mathrm{cut}}$) while concentrating a defect $\|D_{xy}\|_2 = 5.14, 9.33, 14.55, 20.77, 28.00, 36.24$ on the boundary shell $j_{\mathrm{cut}} = 3,\dots,8$ (growing quadratically with $j_{\mathrm{cut}}$). On a two-graviton Fock sector under Paper~I's \emph{total} budget $\omega_{1,j_1} + \omega_{1,j_2} \le B$, however, the defect leaks directly into the lowest infrared graviton shell $j_1=2$: on $|(j_1=2),(j_2=3)\rangle$ (total cost $3+6=9$), $\|D_{xy}\|_2 = 7.1429$ at $B=9$ and $5.1429$ at $B=12$, dropping to $0$ only once $B \ge 13$ clears both single-particle boost steps. Thus many-body budget projection couples infrared and ultraviolet Lorentz-algebra defects whenever spectator excitations approach $B(s)$.
+\end{itemize}

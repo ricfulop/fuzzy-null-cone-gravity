@@ -1,0 +1,105 @@
+{
+ "audited_commit": "47eea863d50ee55289a53c71a212776c29d65aab",
+ "banned_token_in_commit_messages": false,
+ "clone_clean_after_mutations": true,
+ "commits_main_to_audited": "1",
+ "files_changed_outside_18A_folder": [],
+ "files_with_banned_token": [],
+ "files_with_control_characters": [],
+ "head": "47eea863d50ee55289a53c71a212776c29d65aab",
+ "json_mutations": [
+  {
+   "after": "\"shift\": \"-75972/96456\"",
+   "before": "\"shift\": \"-75973/96456\"",
+   "caught": true,
+   "failed_tests": [
+    "test_split_witness_and_selection_rule"
+   ],
+   "file": "probes.json",
+   "pytest_returncode": 1,
+   "restored_byte_identical": true,
+   "what": "x.T12 shifted pairing"
+  },
+  {
+   "after": "\"G_squared\": \"654254/64304\"",
+   "before": "\"G_squared\": \"654253/64304\"",
+   "caught": true,
+   "failed_tests": [
+    "test_flux_and_family"
+   ],
+   "file": "intersection_410_4_6.json",
+   "pytest_returncode": 1,
+   "restored_byte_identical": true,
+   "what": "flux square"
+  },
+  {
+   "after": "\"chi\": 841",
+   "before": "\"chi\": 840",
+   "caught": true,
+   "failed_tests": [
+    "test_euler_hodge_and_gram"
+   ],
+   "file": "intersection_410_4_6.json",
+   "pytest_returncode": 1,
+   "restored_byte_identical": true,
+   "what": "Euler number"
+  }
+ ],
+ "lean": {
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ],
+  "axioms_standard": true,
+  "mutations": {
+   "(1050333 : Int) = 0": "rejected",
+   "35*128608 - 654253 = 3847026": "rejected",
+   "578737 \u2264 n := by": "rejected"
+  },
+  "native_decide": false,
+  "returncode": 0,
+  "sorry": 0,
+  "theorems": [
+   "graph_obstruction",
+   "split_obstruction",
+   "family_congruence",
+   "family_lower_bound",
+   "family_attains",
+   "tadpole_arithmetic",
+   "budget_bound"
+  ],
+  "warnings": 0
+ },
+ "main_is_ancestor": true,
+ "mirror_diff_r_output": "",
+ "mirror_diff_r_returncode": 0,
+ "pytest": {
+  "counts": {
+   "passed": 13
+  },
+  "returncode": 0,
+  "seconds": 20.9,
+  "tests": [
+   "test_base_and_equal_volume",
+   "test_ks_input_mutation",
+   "test_chart_certificates[args0]",
+   "test_chart_certificates[args1]",
+   "test_chart_certificates[args2]",
+   "test_chart_certificates[args3]",
+   "test_euler_hodge_and_gram",
+   "test_flux_and_family",
+   "test_split_witness_and_selection_rule",
+   "test_lean_replay",
+   "test_handoff_all_fields",
+   "test_handoff_headline_mutations",
+   "test_hygiene"
+  ]
+ },
+ "quarantined_not_ancestors": true,
+ "reproduce_check": {
+  "counts": {
+   "passed": 13
+  },
+  "returncode": 0
+ }
+}

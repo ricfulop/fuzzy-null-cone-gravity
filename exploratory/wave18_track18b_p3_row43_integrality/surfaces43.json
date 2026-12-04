@@ -1,0 +1,8849 @@
+{
+ "n_z_free_charts": 39,
+ "splits": {
+  "C_s+C_s_sheet2": {
+   "identity_holds": true,
+   "member": "tun",
+   "surfaces": [
+    "C_s",
+    "C_s_sheet2"
+   ],
+   "union_generators": [
+    "Q",
+    "P",
+    "ps",
+    "s"
+   ]
+  },
+  "C_t+C_t_sheet2": {
+   "identity_holds": true,
+   "member": "tun",
+   "surfaces": [
+    "C_t",
+    "C_t_sheet2"
+   ],
+   "union_generators": [
+    "Q",
+    "P",
+    "pt",
+    "t"
+   ]
+  },
+  "C_x+C_x_sheet2": {
+   "identity_holds": true,
+   "member": "tun",
+   "surfaces": [
+    "C_x",
+    "C_x_sheet2"
+   ],
+   "union_generators": [
+    "Q",
+    "P",
+    "p0",
+    "x"
+   ]
+  },
+  "C_y+C_y_sheet2": {
+   "identity_holds": true,
+   "member": "tun",
+   "surfaces": [
+    "C_y",
+    "C_y_sheet2"
+   ],
+   "union_generators": [
+    "Q",
+    "P",
+    "py",
+    "y"
+   ]
+  },
+  "E0y_section+E0y_residual": {
+   "identity_holds": true,
+   "member": "e0y",
+   "surfaces": [
+    "E0y_section",
+    "E0y_residual"
+   ],
+   "union_generators": [
+    "e0",
+    "L1",
+    "L2",
+    "P"
+   ]
+  },
+  "E1_line+E0_line": {
+   "identity_holds": true,
+   "member": "gen",
+   "surfaces": [
+    "E1_line",
+    "E0_line"
+   ],
+   "union_generators": [
+    "Q",
+    "P",
+    "L1",
+    "L2"
+   ]
+  },
+  "E1s_section+E1s_residual": {
+   "identity_holds": true,
+   "member": "e1s",
+   "surfaces": [
+    "E1s_section",
+    "E1s_residual"
+   ],
+   "union_generators": [
+    "e1",
+    "L1",
+    "L2",
+    "P"
+   ]
+  }
+ },
+ "surfaces": {
+  "C_s": {
+   "certified": true,
+   "charts": [
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    }
+   ],
+   "generators": [
+    "Q",
+    "ps",
+    "s",
+    "e0*x - mu*z*f2*t"
+   ],
+   "in_Y_proper": true,
+   "member": "tun",
+   "n_charts_met": 12,
+   "seconds": 0.4,
+   "smooth": true
+  },
+  "C_s_sheet2": {
+   "certified": true,
+   "charts": [
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    }
+   ],
+   "generators": [
+    "Q",
+    "ps",
+    "s",
+    "d1*x - mu*d8*e1*f2*t"
+   ],
+   "in_Y_proper": true,
+   "member": "tun",
+   "n_charts_met": 12,
+   "seconds": 0.4,
+   "smooth": true
+  },
+  "C_t": {
+   "certified": true,
+   "charts": [
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    }
+   ],
+   "generators": [
+    "Q",
+    "pt",
+    "t",
+    "y - lam*f0*s"
+   ],
+   "in_Y_proper": true,
+   "member": "tun",
+   "n_charts_met": 11,
+   "seconds": 0.3,
+   "smooth": true
+  },
+  "C_t_sheet2": {
+   "certified": true,
+   "charts": [
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.06,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.06,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.06,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    }
+   ],
+   "generators": [
+    "Q",
+    "pt",
+    "t",
+    "d1*y + (lam*d1 + d2)*f0*s"
+   ],
+   "in_Y_proper": true,
+   "member": "tun",
+   "n_charts_met": 11,
+   "seconds": 0.6,
+   "smooth": true
+  },
+  "C_x": {
+   "certified": true,
+   "charts": [
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.03
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    }
+   ],
+   "generators": [
+    "Q",
+    "p0",
+    "x",
+    "y*f1*f2 - ell*s"
+   ],
+   "in_Y_proper": true,
+   "member": "tun",
+   "n_charts_met": 11,
+   "seconds": 0.5,
+   "smooth": true
+  },
+  "C_x_sheet2": {
+   "certified": true,
+   "charts": [
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.01
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    }
+   ],
+   "generators": [
+    "Q",
+    "p0",
+    "x",
+    "d8*y - m*f0*s"
+   ],
+   "in_Y_proper": true,
+   "member": "tun",
+   "n_charts_met": 11,
+   "seconds": 0.4,
+   "smooth": true
+  },
+  "C_y": {
+   "certified": true,
+   "charts": [
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    }
+   ],
+   "generators": [
+    "Q",
+    "py",
+    "y",
+    "e0*f0*f1*x - d10*z*t"
+   ],
+   "in_Y_proper": true,
+   "member": "tun",
+   "n_charts_met": 15,
+   "seconds": 0.5,
+   "smooth": true
+  },
+  "C_y_sheet2": {
+   "certified": true,
+   "charts": [
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    }
+   ],
+   "generators": [
+    "Q",
+    "py",
+    "y",
+    "d3*x - e1*f2*t"
+   ],
+   "in_Y_proper": true,
+   "member": "tun",
+   "n_charts_met": 15,
+   "seconds": 0.6,
+   "smooth": true
+  },
+  "E0_line": {
+   "certified": true,
+   "charts": [
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.06,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.07,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.08,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.07,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    }
+   ],
+   "generators": [
+    "e0",
+    "L1",
+    "L2",
+    "P"
+   ],
+   "in_Y_proper": true,
+   "member": "gen",
+   "n_charts_met": 22,
+   "seconds": 0.9,
+   "smooth": true
+  },
+  "E0y_residual": {
+   "certified": true,
+   "charts": [
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.01
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    }
+   ],
+   "generators": [
+    "e0",
+    "L1",
+    "L2",
+    "x*(d5*f1*f2*y + d6*s) + e1*f2*t*(d8*f1*f2*y + d9*s)"
+   ],
+   "in_Y_proper": true,
+   "member": "e0y",
+   "n_charts_met": 22,
+   "seconds": 0.9,
+   "smooth": true
+  },
+  "E0y_section": {
+   "certified": true,
+   "charts": [
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.01
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.01
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    }
+   ],
+   "generators": [
+    "e0",
+    "L1",
+    "L2",
+    "y"
+   ],
+   "in_Y_proper": true,
+   "member": "e0y",
+   "n_charts_met": 8,
+   "seconds": 0.3,
+   "smooth": true
+  },
+  "E1_line": {
+   "certified": true,
+   "charts": [
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.11,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.46,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.09,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.39,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.14,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.16,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 4.57,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.55,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 4.41,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.29,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.09,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.45,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.17,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.18,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 5.79,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.7,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 5.2,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.32,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.1,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.35,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.14,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.14,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 3.99,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.48,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 3.77,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.25,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.09,
+     "smooth_ci": true
+    }
+   ],
+   "generators": [
+    "e1",
+    "L1",
+    "L2",
+    "P"
+   ],
+   "in_Y_proper": true,
+   "member": "gen",
+   "n_charts_met": 28,
+   "seconds": 33.5,
+   "smooth": true
+  },
+  "E1s_residual": {
+   "certified": true,
+   "charts": [
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.11,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.92,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.06,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.06,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.07,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.11,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.98,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.06,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.08,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.07,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.11,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.83,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.06,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.06,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    }
+   ],
+   "generators": [
+    "e1",
+    "L1",
+    "L2",
+    "e0*f0*f1*x*(d2*y + d3*f0*s) + z*t*(d6*y + d7*f0*s)"
+   ],
+   "in_Y_proper": true,
+   "member": "e1s",
+   "n_charts_met": 28,
+   "seconds": 4.2,
+   "smooth": true
+  },
+  "E1s_section": {
+   "certified": true,
+   "charts": [
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.01
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.01
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.02,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.03,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    }
+   ],
+   "generators": [
+    "e1",
+    "L1",
+    "L2",
+    "s"
+   ],
+   "in_Y_proper": true,
+   "member": "e1s",
+   "n_charts_met": 8,
+   "seconds": 0.3,
+   "smooth": true
+  },
+  "S32_xline": {
+   "certified": true,
+   "charts": [
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 1.17,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.12,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.65,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.27,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 6.16,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.91,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 1.11,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.13,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.66,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.28,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 6.2,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.92,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 2.08,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.38,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.38,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.3,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 7.6,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.86,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    }
+   ],
+   "generators": [
+    "Q",
+    "f1",
+    "d6*x + d9*e1*f2*t",
+    "d7*x + d10*e1*f2*t"
+   ],
+   "in_Y_proper": true,
+   "member": "gen",
+   "n_charts_met": 18,
+   "seconds": 30.2,
+   "smooth": true
+  },
+  "S32_yline": {
+   "certified": true,
+   "charts": [
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e0",
+      "x",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "c",
+      "e1",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.06,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.08,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.04,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "b",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.07,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.09,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.01
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.06,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "a",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "f1"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.07,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f0",
+      "s"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "e1",
+      "f1",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.09,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "f1",
+      "x"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f0",
+      "s",
+      "x"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e0",
+      "f1",
+      "x",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.06,
+     "smooth_ci": true
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f1",
+      "f2"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "f2",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f0",
+      "s",
+      "t"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    },
+    {
+     "P_in_J": true,
+     "Q_in_J": true,
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f1",
+      "f2",
+      "y"
+     ],
+     "dimension": 2,
+     "meets": true,
+     "seconds": 0.05,
+     "smooth_ci": true
+    },
+    {
+     "cone": [
+      "b",
+      "c",
+      "e1",
+      "f2",
+      "t",
+      "y"
+     ],
+     "meets": false,
+     "seconds": 0.0
+    }
+   ],
+   "generators": [
+    "Q",
+    "f1",
+    "d6*y + d7*f0*s",
+    "d9*y + d10*f0*s"
+   ],
+   "in_Y_proper": true,
+   "member": "gen",
+   "n_charts_met": 18,
+   "seconds": 1.1,
+   "smooth": true
+  }
+ }
+}
