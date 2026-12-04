@@ -1,0 +1,172 @@
+{
+  "audit": "X22C",
+  "audited_track": "22C",
+  "core_link": 3,
+  "base_sha": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "audited_commits": {
+    "design_gate": "4eb8e94987b5d6c0b1f3375c54337dca554447dd",
+    "results": "1311fad0dbd270aa6a4dfb5e96a31ed1533254e8"
+  },
+  "stop_status": "CONFIRMED",
+  "stop_scope": "G2 strike one, literature-scoped: through 2026-12-03 no compact G2 space (smooth, orbifold or conically singular) with a proven torsion-free structure is known that carries a codimension-four SU(5) or SM gauge locus together with codimension-seven chiral conical points on it (22C screen of 34 arXiv sources plus 2 originals; X22C re-check and 29 further sources). Two structural sub-obstructions are certified: the screened compact orbifold classes cannot supply the chiral points (orbifold singular sets are never isolated points in dimension seven, orbifold-TCS strata contain no points, flat T7 quotients admit no A4 stratum), and in the uniform-lift Witten/AKKL charge class any residual symmetry that allows mu also allows QQQL. This is not a no-go theorem for compact singular G2 compactifications.",
+  "recommendation": "HOLD",
+  "g2_strikes_recommended": 1,
+  "per_claim": {
+    "F01": "VERIFIED_PASS",
+    "F02": "VERIFIED_PASS",
+    "F03": "CRITICAL",
+    "F04": "VERIFIED_PASS",
+    "F05": "MINOR",
+    "F06": "MAJOR",
+    "F07": "MAJOR",
+    "F08": "MAJOR",
+    "F09": "OPEN",
+    "F10": "OPEN"
+  },
+  "per_claim_tally": {
+    "CRITICAL": 1,
+    "MAJOR": 3,
+    "MINOR": 1,
+    "VERIFIED_PASS": 3,
+    "OPEN": 2
+  },
+  "per_claim_changed_from_22c": 0,
+  "audit_findings_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 1,
+    "MINOR": 4,
+    "VERIFIED_PASS": 4,
+    "OPEN": 2
+  },
+  "literature": {
+    "22c_ids_opened_via_alphaxiv": 14,
+    "22c_ids_reference_list_crosscheck": 13,
+    "22c_ids_title_id_only": 7,
+    "22c_institutional_originals_read": 2,
+    "22c_rows_corrected": 1,
+    "new_ids_opened_via_alphaxiv": 9,
+    "new_ids_abstract_screen": 20,
+    "new_ids_meeting_criterion_a": 0,
+    "rows_total": 65
+  },
+  "exact_checks": {
+    "joyce_a1_tori": 12,
+    "joyce_resolved_b2_b3": [
+      12,
+      43
+    ],
+    "barbuta": {
+      "a4_curve_transverse_weights": [
+        1,
+        4
+      ],
+      "a4_curve_ade_rank": 4,
+      "a4_curve_k3_crossings": 2,
+      "a1_curve_ade_rank": 1,
+      "a1_curve_k3_crossings": 1,
+      "k3_singularities": [
+        "A1",
+        "A4",
+        "A4"
+      ],
+      "jump_point_orders": [
+        4,
+        10
+      ],
+      "coordinate_points_on_generic_k3": 0,
+      "gauge_stratum_codimension": 4,
+      "jump_stratum_codimension": 6
+    },
+    "locus_topology_inference": {
+      "a4_locus_monodromy": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "a4_locus_b1": 1,
+      "a4_locus_h1_torsion": [
+        2,
+        2
+      ],
+      "a1_locus_h1_order": 1
+    },
+    "allowed_lattice_cyclic_orders_le_12": [
+      2,
+      3,
+      4,
+      6
+    ],
+    "z5_complex_weight_sums_mod_5": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "so7_element_fixes_a_line": true,
+    "akkl_z4_sigma1": {
+      "up_yukawa": 0,
+      "down_yukawa": 0,
+      "triplet_mass": 0,
+      "mu": 1,
+      "d5_qqql": 3,
+      "d3_lhu": 2,
+      "d4_trilinear": 1
+    },
+    "akkl_z6_sigma1": {
+      "up_yukawa": 0,
+      "down_yukawa": 0,
+      "triplet_mass": 0,
+      "mu": 4,
+      "d5_qqql": 2,
+      "d3_lhu": 3,
+      "d4_trilinear": 5
+    },
+    "akkl_z6_residual_z2": {
+      "up_yukawa": 0,
+      "down_yukawa": 0,
+      "triplet_mass": 0,
+      "mu": 0,
+      "d5_qqql": 0,
+      "d3_lhu": 1,
+      "d4_trilinear": 1
+    },
+    "identity_charge_tuples_checked": 60709,
+    "identity_violations": 0,
+    "akkl_subgroup_cases_checked": 828,
+    "akkl_subgroups_allowing_mu_but_forbidding_d5": 0,
+    "twisted_deviation_coefficient": "5/6",
+    "local_su5_index_and_cubic_anomaly": [
+      2,
+      1
+    ],
+    "synthetic_witness_det_one_and_sm_commutant": [
+      true,
+      true
+    ]
+  },
+  "reported_22c_exact_checks_reproduced": true,
+  "hygiene_22c_rerun": {
+    "pytest_passed": 62,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "git_scope_test_ran_with_git": true,
+    "lean_theorems": 4,
+    "lean_mutations_rejected": 4,
+    "frozen_files_unchanged_after_gate": true
+  },
+  "c1": "OPEN",
+  "c2": "UNESTABLISHED",
+  "c4_tier_a": "UNESTABLISHED",
+  "c4_tier_b": "UNDECIDED",
+  "gate_passes_earned": 0,
+  "new_conditional_falsifiers": 0,
+  "reopen_on": "A proven compact torsion-free G2 space with an SU(5), SO(10) or SM codimension-four locus and codimension-seven chiral conical points on it (non-orbifold cones in every known model), plus the flat-connection or symmetry data for breaking and doublet-triplet splitting. The nearest mathematical route is a Joyce-Karigiannis gluing that allows zeros of the harmonic 1-form, generalized from A1 to A4 (Joyce-Karigiannis future-work items (i) and (vi)); an A1-only zero theorem would give U(1)-charged chirality, not (a).",
+  "first_computation_if_reopened": "If the trigger fires: verify the construction's charts, cone links and gauge-locus topology (b1 and pi1 of Q), then the Wilson-line commutant and the uniform-lift charge identity, before any spectrum or stabilization work; about one researcher-day and at most 8 local CPU core-hours.",
+  "cpu_core_hours_upper_bound": 0.1,
+  "spend_remote_usd": 0
+}
