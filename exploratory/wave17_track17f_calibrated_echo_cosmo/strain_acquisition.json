@@ -1,0 +1,225 @@
+{
+ "brief_order": [
+  "gwosc python client",
+  "gwpy TimeSeries.fetch_open_data",
+  "direct GWOSC bulk URLs",
+  "fallbacks: OSDF caches, Internet Archive, third-party mirror (cross-check only)"
+ ],
+ "route_1_gwosc_client": {
+  "attempts": 4,
+  "succeeded": 0,
+  "client_version": [
+   "0.8.3"
+  ],
+  "errors": [
+   {
+    "event": "GW150914",
+    "detector": "H1",
+    "utc": "2026-12-03T13:13:12Z",
+    "error": "RetryError: RetryError[<Future at 0x10374baa0 state=finished raised ReadTimeout>]",
+    "seconds": 184.3
+   },
+   {
+    "event": "GW150914",
+    "detector": "L1",
+    "utc": "2026-12-03T13:16:16Z",
+    "error": "RetryError: RetryError[<Future at 0x1092d0e60 state=finished raised ReadTimeout>]",
+    "seconds": 173.9
+   },
+   {
+    "event": "GW190519_153544",
+    "detector": "H1",
+    "utc": "2026-12-03T13:19:10Z",
+    "error": "RetryError: RetryError[<Future at 0x103c931d0 state=finished raised ReadTimeout>]",
+    "seconds": 158.6
+   },
+   {
+    "event": "GW190519_153544",
+    "detector": "L1",
+    "utc": "2026-12-03T13:21:49Z",
+    "error": "RetryError: RetryError[<Future at 0x1092e4470 state=finished raised ReadTimeout>]",
+    "seconds": 154.6
+   }
+  ]
+ },
+ "route_2_gwpy_fetch_open_data": {
+  "attempts": 4,
+  "succeeded": 0,
+  "client_version": [
+   "4.1.0"
+  ],
+  "errors": [
+   {
+    "event": "GW150914",
+    "detector": "H1",
+    "utc": "2026-12-03T13:24:25Z",
+    "error": "GetExceptionGroup: failed to get data from any source (1 sub-exception)",
+    "seconds": 180.8
+   },
+   {
+    "event": "GW150914",
+    "detector": "L1",
+    "utc": "2026-12-03T13:27:26Z",
+    "error": "GetExceptionGroup: failed to get data from any source (1 sub-exception)",
+    "seconds": 135.1
+   },
+   {
+    "event": "GW190519_153544",
+    "detector": "H1",
+    "utc": "2026-12-03T13:29:41Z",
+    "error": "GetExceptionGroup: failed to get data from any source (1 sub-exception)",
+    "seconds": 90.1
+   },
+   {
+    "event": "GW190519_153544",
+    "detector": "L1",
+    "utc": "2026-12-03T13:31:11Z",
+    "error": "GetExceptionGroup: failed to get data from any source (1 sub-exception)",
+    "seconds": 12.5
+   }
+  ]
+ },
+ "route_3_direct_gwosc": {
+  "this_track": [
+   {
+    "utc": "2026-12-03T13:36:33Z",
+    "url": "https://gwosc.org/archive/data/O3a_4KHZ_R1/1241513984/H-H1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5",
+    "http_code": "000",
+    "curl_exit": "28",
+    "seconds": "30"
+   },
+   {
+    "utc": "2026-12-03T13:37:03Z",
+    "url": "https://gwosc.org/archive/data/O3a_4KHZ_R1/1241513984/L-L1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5",
+    "http_code": "000",
+    "curl_exit": "28",
+    "seconds": "30"
+   },
+   {
+    "utc": "2026-12-03T13:37:33Z",
+    "url": "https://gwosc.org/eventapi/json/GWTC-2.1-confident/GW190519_153544/v2/H-H1_GWOSC_4KHZ_R1-1242313315-4096.hdf5",
+    "http_code": "000",
+    "curl_exit": "28",
+    "seconds": "30"
+   },
+   {
+    "utc": "2026-12-03T13:38:03Z",
+    "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+    "http_code": "000",
+    "curl_exit": "28",
+    "seconds": "30"
+   },
+   {
+    "utc": "2026-12-03T13:38:33Z",
+    "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+    "http_code": "000",
+    "curl_exit": "28",
+    "seconds": "30"
+   },
+   {
+    "utc": "2026-12-03T13:38:41Z",
+    "url": "https://www.gw-openscience.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+    "http_code": "000",
+    "curl_exit": "60",
+    "seconds": "8"
+   },
+   {
+    "utc": "2026-12-03T13:39:11Z",
+    "url": "https://gwosc.org/archive/data/O1/1125122048/H-H1_LOSC_4_V1-1126256640-4096.hdf5",
+    "http_code": "000",
+    "curl_exit": "28",
+    "seconds": "30"
+   },
+   {
+    "utc": "2026-12-03T13:39:41Z",
+    "url": "https://gwosc.org/api/v2/event-versions/GW150914-v3",
+    "http_code": "000",
+    "curl_exit": "28",
+    "seconds": "30"
+   }
+  ],
+  "succeeded": 0,
+  "x16f_record": {
+   "window_utc": [
+    "2026-12-03T03:53:37Z",
+    "2026-12-03T05:18:45Z"
+   ],
+   "total_probes": 160,
+   "obtained": []
+  },
+  "note": "curl exit 28 = timeout, 60 = TLS certificate failure on the legacy host"
+ },
+ "fallback_osdf": {
+  "director_cache_list": "acquisition/logs/osdf_director_caches.json",
+  "range_probes": 258,
+  "range_probe_codes": {
+   "500": 213,
+   "000": 31,
+   "206": 8,
+   "504": 6
+  },
+  "caches_serving_bytes_206": [
+   "AMSTERDAM_ESNET_OSDF_CACHE",
+   "IN2P3_CC_PELICAN_OSDF_CACHE",
+   "JACKSONVILLE_INTERNET2_OSDF_CACHE",
+   "MGHPCC_NRP_OSDF_CACHE",
+   "SINGAPORE_INTERNET2_OSDF_CACHE",
+   "Stashcache-UofAP"
+  ],
+  "block_probe_206_fraction": {
+   "AMSTERDAM_ESNET_OSDF_CACHE|H1": "31/35",
+   "AMSTERDAM_ESNET_OSDF_CACHE|L1": "28/35",
+   "JACKSONVILLE_INTERNET2_OSDF_CACHE|H1": "0/35",
+   "JACKSONVILLE_INTERNET2_OSDF_CACHE|L1": "0/35",
+   "MGHPCC_NRP_OSDF_CACHE|H1": "0/35",
+   "MGHPCC_NRP_OSDF_CACHE|L1": "0/35",
+   "SINGAPORE_INTERNET2_OSDF_CACHE|H1": "31/35",
+   "SINGAPORE_INTERNET2_OSDF_CACHE|L1": "28/35",
+   "Stashcache-UofAP|H1": "0/35",
+   "Stashcache-UofAP|L1": "0/35"
+  },
+  "downloads": [
+   "2026-12-03T13:07:16Z attempt=1 curl_exit=0 bytes=130158262",
+   "2026-12-03T13:07:16Z DONE file=/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/observational_datasets_cache/gwosc_long_strain_w17f/GW150914_H1/H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5 sha256=8ef8b762cff53b422429c474b1e35a6d9bfa86f3ed0c0d3e855f599781390a27 sha1=b7b45d5a477098e60d8ee4adec278ef6feae8c08",
+   "2026-12-03T13:08:31Z attempt=1 curl_exit=0 bytes=125865927",
+   "2026-12-03T13:08:31Z DONE file=/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/observational_datasets_cache/gwosc_long_strain_w17f/GW150914_L1/L-L1_GWOSC_4KHZ_R1-1126257415-4096.hdf5 sha256=bdd2dca270ad5205355b35d1a0da764c3927650917d971a10ecc6113efe4ebf4 sha1=93d9828d77b6dedd67dce15b51f101777106737c",
+   "2026-12-03T13:19:57Z attempt=1 curl_exit=18 bytes=25165824",
+   "2026-12-03T13:20:22Z attempt=2 curl_exit=18 bytes=25165824",
+   "2026-12-03T13:20:46Z attempt=3 curl_exit=18 bytes=25165824",
+   "2026-12-03T13:21:10Z attempt=4 curl_exit=18 bytes=25165824",
+   "2026-12-03T13:21:35Z attempt=5 curl_exit=18 bytes=25165824",
+   "2026-12-03T13:21:59Z attempt=6 curl_exit=18 bytes=25165824",
+   "2026-12-03T13:22:14Z FAILED url=https://amst-osdf-xcache01.es.net:8443/gwdata/O3a/strain.4k/hdf.v1/H1/1241513984/H-H1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5",
+   "2026-12-03T13:22:27Z attempt=1 curl_exit=0 bytes=129679303",
+   "2026-12-03T13:22:27Z DONE file=/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/observational_datasets_cache/gwosc_long_strain_w17f/GW190519_H1_osdf/H-H1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5 sha256=f4cf23e2231026afd29f240001ce687c842b54fc0d33df438e446ae2055c5887",
+   "2026-12-03T13:22:39Z attempt=1 curl_exit=18 bytes=25165824",
+   "2026-12-03T13:23:03Z attempt=2 curl_exit=18 bytes=25165824",
+   "2026-12-03T13:23:27Z attempt=3 curl_exit=18 bytes=25165824",
+   "2026-12-03T13:23:52Z attempt=4 curl_exit=18 bytes=25165824",
+   "2026-12-03T13:24:16Z attempt=5 curl_exit=18 bytes=25165824",
+   "2026-12-03T13:24:40Z attempt=6 curl_exit=18 bytes=25165824",
+   "2026-12-03T13:24:55Z FAILED url=https://amst-osdf-xcache01.es.net:8443/gwdata/O3a/strain.4k/hdf.v1/L1/1241513984/L-L1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5",
+   "2026-12-03T13:25:10Z attempt=1 curl_exit=0 bytes=114033381",
+   "2026-12-03T13:25:10Z DONE file=/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/observational_datasets_cache/gwosc_long_strain_w17f/GW190519_L1_osdf/L-L1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5 sha256=669cbdd31823c516c34556cb39b14842dfc6547325731f8c472a44f109ec6239"
+  ],
+  "assembly": "Amsterdam cache delivered the first 25,165,824 bytes of each GW190519 file, then closed (curl exit 18, six attempts each); the transfer resumed byte-exact (curl -C -) from the Singapore cache, whose block map covers the same range. Integrity is checked against the independent mirror and the 32 s event file (strain_validation.json)."
+ },
+ "fallback_internet_archive": {
+  "GW150914": "CDX listing (acquisition/logs/cdx_gw150914_listing.txt) holds 2022-12-27 captures of the GWOSC event-API 4,096 s HDF5 files; both payload SHA-1 values equal the CDX digests.",
+  "GW190519_153544": "CDX hits are 302 redirects whose targets were never captured (78 hits, 22 misses)."
+ },
+ "fallback_third_party_mirror": {
+  "dataset": "huggingface.co/datasets/astro-legacy-archive/gwosc-o3a-strain (16 kHz parquet)",
+  "use": "cross-check of the GW190519 OSDF files only; never the analysis input",
+  "extract_logs": [
+   "acquisition/logs/hf_H1_extract.json",
+   "acquisition/logs/hf_L1_extract.json"
+  ],
+  "comparison": "acquisition/logs/validate_hf.json and strain_validation.json"
+ },
+ "outcome": {
+  "GW150914": "acquired (Internet Archive capture; CDX digest verified)",
+  "GW190519_153544": "acquired (OSDF caches; mirror and 32 s file verified)",
+  "remote_spend_usd": 0
+ }
+}

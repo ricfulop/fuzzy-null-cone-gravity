@@ -1,0 +1,277 @@
+{
+ "camb_version": "2.0.5",
+ "camb_alens_check": {
+  "pp_ratio_at_L_50_200_800_for_Alens_1p3": [
+   1.3000000000000003,
+   1.3,
+   1.3
+  ],
+  "TT_ratio_at_l_1500": 0.9934209965245262,
+  "conclusion": "CAMB's lensing-potential output is Alens x physical C^pp"
+ },
+ "plik_lite": {
+  "TTTEEE": {
+   "value": -291.33481235418026,
+   "reference": -291.33481235418,
+   "difference": -2.8421709430404007e-13,
+   "tolerance": 0.001,
+   "tolerance_rule": "|diff| < tolerance",
+   "pass": true,
+   "camb_settings": "spectrum file",
+   "note": "planck-lite-py README value"
+  },
+  "TTTEEE_plus_lowTT": {
+   "value": -293.9558650179513,
+   "reference": -293.955865017951,
+   "difference": -2.8421709430404007e-13,
+   "tolerance": 0.001,
+   "tolerance_rule": "|diff| < tolerance",
+   "pass": true,
+   "camb_settings": "spectrum file",
+   "note": "planck-lite-py README value"
+  }
+ },
+ "pr4_lensing": {
+  "PlanckPR4Lensing": {
+   "value": 8.689148984761392,
+   "reference": 8.705,
+   "difference": -0.015851015238608213,
+   "tolerance": 0.05,
+   "tolerance_rule": "round(diff, 1) == 0 (assertAlmostEqual places=1)",
+   "pass": true,
+   "camb_settings": "camb.set_params(ombh2=0.022274, omch2=0.11913, cosmomc_theta=0.01040867, As=2.132755716e-09, ns=0.96597, tau=0.0639, lens_potential_accuracy=1, lmax=2500, halofit_version=mead)",
+   "note": ""
+  },
+  "PlanckPR4LensingMarged": {
+   "value": 8.362458775849358,
+   "reference": 8.368,
+   "difference": -0.005541224150642066,
+   "tolerance": 0.05,
+   "tolerance_rule": "round(diff, 1) == 0 (assertAlmostEqual places=1)",
+   "pass": true,
+   "camb_settings": "camb.set_params(ombh2=0.022274, omch2=0.11913, cosmomc_theta=0.01040867, As=2.132755716e-09, ns=0.96597, tau=0.0639, lens_potential_accuracy=1, lmax=2500, halofit_version=mead)",
+   "note": ""
+  }
+ },
+ "camspec_npipe": {
+  "CamSpec_NPIPE_TTTEEE": {
+   "value": 11337.337278353234,
+   "reference": 11337.34,
+   "difference": -0.0027216467660764465,
+   "tolerance": 0.1,
+   "tolerance_rule": "|diff| < tolerance",
+   "pass": true,
+   "camb_settings": "CAMBparams: cosmomc_theta, mnu 0.06 (1 massive), nnu 3.044, bbn PArthENoPE_880.2_standard.dat, set_for_lmax(2500, lens_potential_accuracy=1), halofit mead2020, Recomb recfast_approx_model = recfast_planck (the test's recfast_approx_model='planck')",
+   "note": ""
+  },
+  "CamSpec_NPIPE_TTTEEE_camb_2.0.5_default_recombination": {
+   "value": 11346.955128139267,
+   "reference": 11337.34,
+   "difference": 9.615128139266744,
+   "tolerance": 0.1,
+   "tolerance_rule": "|diff| < tolerance",
+   "pass": false,
+   "camb_settings": "CAMBparams: cosmomc_theta, mnu 0.06 (1 massive), nnu 3.044, bbn PArthENoPE_880.2_standard.dat, set_for_lmax(2500, lens_potential_accuracy=1), halofit mead2020, Recomb recfast_approx_model = recfast_cosmorec (the test's recfast_approx_model='planck')",
+   "note": "record only: the package test fixes the Planck RECFAST model"
+  },
+  "planckpr4lensing_at_NPIPE_point": {
+   "value": 13.65717403649496,
+   "reference": 13.66,
+   "difference": -0.0028259635050407184,
+   "tolerance": 0.1,
+   "tolerance_rule": "|diff| < tolerance",
+   "pass": true,
+   "camb_settings": "CAMBparams: cosmomc_theta, mnu 0.06 (1 massive), nnu 3.044, bbn PArthENoPE_880.2_standard.dat, set_for_lmax(2500, lens_potential_accuracy=1), halofit mead2020, Recomb recfast_approx_model = recfast_planck (the test's recfast_approx_model='planck')",
+   "note": ""
+  }
+ },
+ "act_dr6_lensing": {
+  "camb_2.0.5_default": {
+   "act_baseline_lens_only": {
+    "value": 13.977647677901308,
+    "reference": 14.0,
+    "difference": -0.022352322098692312,
+    "tolerance": 0.05,
+    "tolerance_rule": "round(diff, 1) == 0 (assertAlmostEqual places=1)",
+    "pass": true,
+    "camb_settings": "CAMBparams: H0, mnu 0.06, set_for_lmax(10000, lens_potential_accuracy=4), mead2016, camb_2.0.5_default",
+    "note": ""
+   },
+   "act_baseline_with_corrections": {
+    "value": 13.947533090919151,
+    "reference": 14.0,
+    "difference": -0.05246690908084872,
+    "tolerance": 0.05,
+    "tolerance_rule": "round(diff, 1) == 0 (assertAlmostEqual places=1)",
+    "pass": false,
+    "camb_settings": "CAMBparams: H0, mnu 0.06, set_for_lmax(10000, lens_potential_accuracy=4), mead2016, camb_2.0.5_default",
+    "note": ""
+   },
+   "actplanck_baseline_lens_only": {
+    "value": 20.906436163571886,
+    "reference": 20.97,
+    "difference": -0.06356383642811281,
+    "tolerance": 0.05,
+    "tolerance_rule": "round(diff, 1) == 0 (assertAlmostEqual places=1)",
+    "pass": false,
+    "camb_settings": "CAMBparams: H0, mnu 0.06, set_for_lmax(10000, lens_potential_accuracy=4), mead2016, camb_2.0.5_default",
+    "note": ""
+   },
+   "actplanck_baseline_with_corrections": {
+    "value": 21.094644761827233,
+    "reference": 21.2,
+    "difference": -0.10535523817276626,
+    "tolerance": 0.05,
+    "tolerance_rule": "round(diff, 1) == 0 (assertAlmostEqual places=1)",
+    "pass": false,
+    "camb_settings": "CAMBparams: H0, mnu 0.06, set_for_lmax(10000, lens_potential_accuracy=4), mead2016, camb_2.0.5_default",
+    "note": ""
+   }
+  },
+  "recfast_planck": {
+   "act_baseline_lens_only": {
+    "value": 13.977742265059335,
+    "reference": 14.0,
+    "difference": -0.02225773494066452,
+    "tolerance": 0.05,
+    "tolerance_rule": "round(diff, 1) == 0 (assertAlmostEqual places=1)",
+    "pass": true,
+    "camb_settings": "CAMBparams: H0, mnu 0.06, set_for_lmax(10000, lens_potential_accuracy=4), mead2016, recfast_planck",
+    "note": ""
+   },
+   "act_baseline_with_corrections": {
+    "value": 13.928830603318232,
+    "reference": 14.0,
+    "difference": -0.0711693966817677,
+    "tolerance": 0.05,
+    "tolerance_rule": "round(diff, 1) == 0 (assertAlmostEqual places=1)",
+    "pass": false,
+    "camb_settings": "CAMBparams: H0, mnu 0.06, set_for_lmax(10000, lens_potential_accuracy=4), mead2016, recfast_planck",
+    "note": ""
+   },
+   "actplanck_baseline_lens_only": {
+    "value": 20.906543242194566,
+    "reference": 20.97,
+    "difference": -0.06345675780543303,
+    "tolerance": 0.05,
+    "tolerance_rule": "round(diff, 1) == 0 (assertAlmostEqual places=1)",
+    "pass": false,
+    "camb_settings": "CAMBparams: H0, mnu 0.06, set_for_lmax(10000, lens_potential_accuracy=4), mead2016, recfast_planck",
+    "note": ""
+   },
+   "actplanck_baseline_with_corrections": {
+    "value": 21.049573979538554,
+    "reference": 21.2,
+    "difference": -0.15042602046144538,
+    "tolerance": 0.05,
+    "tolerance_rule": "round(diff, 1) == 0 (assertAlmostEqual places=1)",
+    "pass": false,
+    "camb_settings": "CAMBparams: H0, mnu 0.06, set_for_lmax(10000, lens_potential_accuracy=4), mead2016, recfast_planck",
+    "note": ""
+   }
+  }
+ },
+ "act_dr6_cmbonly": {
+  "package_settings_camb_2.0.5_default": {
+   "ACT_TTTEEE_lnL": {
+    "value": -392.90078022476746,
+    "reference": -395.48,
+    "difference": 2.579219775232559,
+    "tolerance": 0.01,
+    "tolerance_rule": "|diff| < tolerance",
+    "pass": false,
+    "camb_settings": "CAMBparams: cosmomc_theta, set_for_lmax(9000, lens_potential_accuracy=8), min_l_logl_sampling=6000, recombination default",
+    "note": ""
+   },
+   "ACT_plus_PlanckActCut_lnL": {
+    "value": -957.5228315618167,
+    "reference": -962.27,
+    "difference": 4.74716843818328,
+    "tolerance": 0.01,
+    "tolerance_rule": "|diff| < tolerance",
+    "pass": false,
+    "camb_settings": "CAMBparams: cosmomc_theta, set_for_lmax(9000, lens_potential_accuracy=8), min_l_logl_sampling=6000, recombination default",
+    "note": ""
+   }
+  },
+  "package_settings_recfast_planck": {
+   "ACT_TTTEEE_lnL": {
+    "value": -395.3293578170287,
+    "reference": -395.48,
+    "difference": 0.15064218297129628,
+    "tolerance": 0.01,
+    "tolerance_rule": "|diff| < tolerance",
+    "pass": false,
+    "camb_settings": "CAMBparams: cosmomc_theta, set_for_lmax(9000, lens_potential_accuracy=8), min_l_logl_sampling=6000, recombination planck",
+    "note": ""
+   },
+   "ACT_plus_PlanckActCut_lnL": {
+    "value": -961.9146810493189,
+    "reference": -962.27,
+    "difference": 0.3553189506810668,
+    "tolerance": 0.01,
+    "tolerance_rule": "|diff| < tolerance",
+    "pass": false,
+    "camb_settings": "CAMBparams: cosmomc_theta, set_for_lmax(9000, lens_potential_accuracy=8), min_l_logl_sampling=6000, recombination planck",
+    "note": ""
+   }
+  },
+  "fit_settings_C6_camb_2.0.5_default": {
+   "ACT_TTTEEE_lnL": {
+    "value": -389.36758405379567,
+    "reference": -395.48,
+    "difference": 6.112415946204351,
+    "tolerance": 0.01,
+    "tolerance_rule": "|diff| < tolerance",
+    "pass": false,
+    "camb_settings": "CAMBparams: cosmomc_theta, set_for_lmax(6400, lens_potential_accuracy=1), min_l_logl_sampling=None, recombination default",
+    "note": ""
+   },
+   "ACT_plus_PlanckActCut_lnL": {
+    "value": -952.8883209433264,
+    "reference": -962.27,
+    "difference": 9.381679056673534,
+    "tolerance": 0.01,
+    "tolerance_rule": "|diff| < tolerance",
+    "pass": false,
+    "camb_settings": "CAMBparams: cosmomc_theta, set_for_lmax(6400, lens_potential_accuracy=1), min_l_logl_sampling=None, recombination default",
+    "note": ""
+   }
+  }
+ },
+ "supernovae": {
+  "Union3": {
+   "value": 26.30462019075716,
+   "reference": 26.31,
+   "difference": -0.005379809242839428,
+   "tolerance": 0.1,
+   "tolerance_rule": "|diff| < tolerance",
+   "pass": true,
+   "camb_settings": "camb.get_background at params_lowTEB_highTTTEEE (theta_MC_100 1.040778)",
+   "note": ""
+  },
+  "DES-SN5YR": {
+   "value": 1644.91496543021,
+   "reference": 1644.94,
+   "difference": -0.025034569790022942,
+   "tolerance": 0.1,
+   "tolerance_rule": "|diff| < tolerance",
+   "pass": true,
+   "camb_settings": "camb.get_background at params_lowTEB_highTTTEEE (theta_MC_100 1.040778)",
+   "note": ""
+  },
+  "Pantheon+": {
+   "value": 1403.6815667822439,
+   "reference": 1403.69,
+   "difference": -0.00843321775619188,
+   "tolerance": 0.1,
+   "tolerance_rule": "|diff| < tolerance",
+   "pass": true,
+   "camb_settings": "camb.get_background at params_lowTEB_highTTTEEE (theta_MC_100 1.040778)",
+   "note": ""
+  }
+ },
+ "not_attempted": {
+  "HiLLiPoP/LoLLiPoP (Planck PR4)": "not attempted: the registered PR4 high-l combination (C5) uses CamSpec PR4; HiLLiPoP needs its own foreground model and multi-GB data package"
+ }
+}

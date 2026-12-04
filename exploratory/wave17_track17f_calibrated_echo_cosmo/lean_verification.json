@@ -1,0 +1,174 @@
+{
+ "lean": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+ "source": "lean/Track17FArithmetic.lean",
+ "source_sha256": "2284873006a454cee2a4a6effac4fe977e0a1cf3527219baa303ae1e39d246e6",
+ "exit_code": 0,
+ "warnings": 0,
+ "errors": 0,
+ "sorry_in_source": false,
+ "native_decide_in_source": false,
+ "theorems": 32,
+ "axioms": {
+  "Track17F.rankP_iff_rat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.attainable_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.fw_floor_GW150914": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.fw_floor_GW190519": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.fw_floor_GW190519_vetoed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.mc_threshold_20000": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.mc_3sigma_one_sided": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.mc_2sigma_one_sided": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.mc_3sigma_200k": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.mc_2sigma_200k": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.bonf_64_needs": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.window_count": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.span_for_370": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.max_windows_4096": [],
+  "Track17F.sidak_le_bonferroni": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.sidak_mono": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.sidak_two_pass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.sidak_two_fail": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.sidak_two_pass_below": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.sidak_two_floor_GW150914": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Track17F.sidak_two_floor_GW190519": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "axioms_ok": true,
+ "mutations": [
+  {
+   "name": "floor_370_to_371",
+   "exit_code": 1,
+   "killed": true
+  },
+  {
+   "name": "GW190519_floor_m1_to_m2",
+   "exit_code": 1,
+   "killed": true
+  },
+  {
+   "name": "GW190519_vetoed_floor_m1_to_m2",
+   "exit_code": 1,
+   "killed": true
+  },
+  {
+   "name": "GW150914_floor_m9_to_m10",
+   "exit_code": 1,
+   "killed": true
+  },
+  {
+   "name": "mc_53_to_54",
+   "exit_code": 1,
+   "killed": true
+  },
+  {
+   "name": "mc_3sigma_26_to_27",
+   "exit_code": 1,
+   "killed": true
+  },
+  {
+   "name": "mc_200k_3sigma_269_to_270",
+   "exit_code": 1,
+   "killed": true
+  },
+  {
+   "name": "bonferroni_23703_to_23702",
+   "exit_code": 1,
+   "killed": true
+  },
+  {
+   "name": "sidak_pass_13509_to_13510",
+   "exit_code": 1,
+   "killed": true
+  },
+  {
+   "name": "span_GW190519_off_by_one",
+   "exit_code": 1,
+   "killed": true
+  },
+  {
+   "name": "sidak_bonferroni_reversed",
+   "exit_code": 1,
+   "killed": true
+  }
+ ],
+ "mutations_killed": 11,
+ "pass": true
+}

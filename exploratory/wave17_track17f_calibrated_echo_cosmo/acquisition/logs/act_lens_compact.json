@@ -1,0 +1,61 @@
+{
+ "input": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave17-track17f-downloads/act_dr6_lensing_data/ACT_dr6_likelihood_v1.2.tgz",
+ "input_sha256": "bbcde3bcacd7c9a97138c4873c8a1217635a18504d15c4f86b1fba39d3601085",
+ "output": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave17-track17f-cache/cosmo/act_dr6_lens_compact.npz",
+ "output_sha256": "65663e346437c3277c10a8a44fa742948cc4ad95e36cd322cb1dba7c4e51f821",
+ "trim_lmax": 2998,
+ "fAL_first_multipole": {
+  "act": 0.0,
+  "planck": 0.0
+ },
+ "compact_vs_direct": {
+  "act": {
+   "max_abs_diff": 5.293955920339377e-23,
+   "max_abs_model": 2.1980958237360717e-07,
+   "max_abs_correction": 3.7629733944715154e-10
+  },
+  "planck": {
+   "max_abs_diff": 7.940933880509066e-23,
+   "max_abs_model": 2.1881038311869258e-07,
+   "max_abs_correction": 1.6654789111726202e-09
+  }
+ },
+ "package_fiducial_tests": [
+  {
+   "variant": "act_baseline",
+   "lens_only": true,
+   "chi2": 14.057911788739437,
+   "package_test_value": 14.06,
+   "abs_diff": 0.002088211260563355,
+   "pass_places_1": true
+  },
+  {
+   "variant": "act_baseline",
+   "lens_only": false,
+   "chi2": 14.131500477366712,
+   "package_test_value": 14.13,
+   "abs_diff": 0.00150047736671155,
+   "pass_places_1": true
+  },
+  {
+   "variant": "actplanck_baseline",
+   "lens_only": true,
+   "chi2": 21.071631273582096,
+   "package_test_value": 21.07,
+   "abs_diff": 0.0016312735820953606,
+   "pass_places_1": true
+  },
+  {
+   "variant": "actplanck_baseline",
+   "lens_only": false,
+   "chi2": 21.461799300448114,
+   "package_test_value": 21.46,
+   "abs_diff": 0.0017993004481127173,
+   "pass_places_1": true
+  }
+ ],
+ "n_bins": {
+  "act": 10,
+  "planck": 9
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "det": "L1",
+ "stem": "L1-1242275840-1242316800",
+ "gps_lo": 1242312704,
+ "gps_hi": 1242316800,
+ "base_url": "https://huggingface.co/datasets/astro-legacy-archive/gwosc-o3a-strain/resolve/main/",
+ "started_utc": "2026-12-03T13:12:58Z",
+ "sources": [
+  {
+   "url": "https://gwosc.org/archive/data/O3a_16KHZ_R1/1241513984/L-L1_GWOSC_O3a_16KHZ_R1-1242312704-4096.hdf5",
+   "sha256": "af6d878aeafc7cc00f8484db895a232e4e510a70d9d22005a873f14f691274cf",
+   "size_bytes": 453835521,
+   "gps_start": 1242312704,
+   "duration_seconds": 4096,
+   "checked_at": "2026-09-01"
+  }
+ ],
+ "row_groups": [
+  576,
+  640
+ ],
+ "sample_rate_hz": 16384,
+ "provenance": {
+  "tool": "astro-legacy-archive tools/timestream.py",
+  "regenerate_with": {
+   "repository": "astro-legacy-archive conversion-tools repository (unpublished; see org card)",
+   "commit": "05d2ab15a052fe21eb1cb91e2d4c3eaf6c927978",
+   "cwd": "repository root",
+   "command": "python tools/build_gwosc_run_16k.py SOURCE_DIR data/gwosc-o3a-strain L1 --provenance-commit 05d2ab15a052fe21eb1cb91e2d4c3eaf6c927978 --span-start 1242275840"
+  }
+ },
+ "strain_attrs": [
+  [
+   {
+    "name": "Npoints",
+    "value": {
+     "encoding": "numpy-bytes",
+     "dtype": {
+      "str": "<i8"
+     },
+     "shape": [],
+     "data_base64": "AAAABAAAAAA="
+    }
+   },
+   {
+    "name": "Xlabel",
+    "value": {
+     "encoding": "hdf5-vlen-string",
+     "character_set": "utf-8",
+     "shape": [],
+     "values_base64": [
+      "R1BTIHRpbWU="
+     ]
+    }
+   },
+   {
+    "name": "Xspacing",
+    "value": {
+     "encoding": "numpy-bytes",
+     "dtype": {
+      "str": "<f8"
+     },
+     "shape": [],
+     "data_base64": "AAAAAAAAED8="
+    }
+   },
+   {
+    "name": "Xstart",
+    "value": {
+     "encoding": "numpy-bytes",
+     "dtype": {
+      "str": "<i8"
+     },
+     "shape": [],
+     "data_base64": "ADAMSgAAAAA="
+    }
+   },
+   {
+    "name": "Xunits",
+    "value": {
+     "encoding": "hdf5-vlen-string",
+     "character_set": "utf-8",
+     "shape": [],
+     "values_base64": [
+      "c2Vjb25k"
+     ]
+    }
+   },
+   {
+    "name": "Ylabel",
+    "value": {
+     "encoding": "hdf5-vlen-string",
+     "character_set": "utf-8",
+     "shape": [],
+     "values_base64": [
+      "U3RyYWlu"
+     ]
+    }
+   },
+   {
+    "name": "Yunits",
+    "value": {
+     "encoding": "hdf5-vlen-string",
+     "character_set": "utf-8",
+     "shape": [],
+     "values_base64": [
+      ""
+     ]
+    }
+   }
+  ]
+ ],
+ "npy": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/observational_datasets_cache/gwosc_long_strain_w17f/GW190519_hf_parquet_extract/L1_1242312704_1242316800_16k.npy",
+ "npy_sha256": "755ebb1214a3ad1da28fd5f4d37cfec30fabe90b0e57de43f4d00a389ace6ba9",
+ "n_samples": 67108864,
+ "n_nan": 8192000,
+ "finished_utc": "2026-12-03T13:13:36Z"
+}
