@@ -68,6 +68,9 @@ def next_computation(pl):
             'su4_projected_core_hours': need4, 'su5_projected_core_hours': need4 * factor}
 
 
+WARD_KEYS = ('W1_residual', 'W1_error', 'W1_z', 'W2_residual', 'W2_error', 'W2_z', 'W1_target', 'W2_target')
+
+
 def expected():
     d = CM.design()
     s1 = jload('results', 'stage1a.json')
@@ -75,6 +78,7 @@ def expected():
     kc = jload('results', 'kernel_checks.json')
     lc = jload('results', 'lean_checks.json')
     ol = jload('results', 'oneloop.json')
+    wp = jload('results', 'ward_pilot.json')
     s2 = jload('results', 'stage2.json') if os.path.exists(os.path.join(HERE, 'results', 'stage2.json')) else None
     g1a = verdicts.grade_1a(s1['metrics_1a'])
     v1a = verdicts.verdict_1a(g1a)
@@ -133,6 +137,12 @@ def expected():
                      'P_C': mob_summary(pl['ladders']['P_C']['mobility'])},
         'ladders': {'S1a_A': s1['omegas'], 'P_A': pl['ladders']['P_A']['omegas'], 'P_C': pl['ladders']['P_C']['omegas']},
         'projection': {k: pl['projection'][k] for k in ('target_rel_err', 'required_core_hours', 'available_core_hours')},
+        'ward_diagnostics': {
+            'note': 'diagnostic only; no verdict depends on these. SU(4) Omega 4.2 errors use blocks shorter than three '
+                    'round-trip times.',
+            'su3': {'8': {k: s1['ward_top'][k] for k in WARD_KEYS}, '4.2': {k: s1['ward_bottom'][k] for k in WARD_KEYS}},
+            'su4_pilot': {lad: {n: {k: wp['ladders'][lad][n][k] for k in WARD_KEYS} for n in ('4.2', '8')}
+                          for lad in ('P_A', 'P_C')}},
         'oneloop_check': {'max_X10_rel_dev': ol['max_X10_rel_dev'], 'max_diff_rel_dev': ol['max_diff_rel_dev']},
         'kernel_checks_max': kc['max'],
         'lean': {k: lc[k] for k in ('theorems', 'errors', 'warnings', 'sorry', 'native_decide', 'axioms', 'mutations_live')},

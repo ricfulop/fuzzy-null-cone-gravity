@@ -86,7 +86,7 @@ def fig_swap(R):
     ax.set_xlabel('Omega (edge midpoint; ticks below: rungs)')
     ax.set_ylabel('swap acceptance')
     ax.set_ylim(-0.08, 1.0)
-    ax.legend(frameon=False, loc='lower left')
+    ax.legend(frameon=False, loc='upper right', ncol=2)
     fig.tight_layout()
     save(fig, 'fig1_swap_acceptance')
 
@@ -102,13 +102,15 @@ def fig_walkers(R):
         sw = np.array(tr['sweeps'])
         slots = np.array(tr['slot_of_walker'])  # (n, K)
         K = slots.shape[1]
-        cmap = plt.get_cmap('viridis')
         for w in range(K):
-            ax.plot(sw, slots[:, w], lw=0.5, color=cmap(w / max(1, K - 1)), alpha=0.8)
+            ax.plot(sw, slots[:, w], lw=0.4, color='#BBBBBB', alpha=0.6)
+        for w, c in ((0, '#0072B2'), (K // 2, '#D55E00')):
+            ax.plot(sw, slots[:, w], lw=0.8, color=c)
         ax.set_ylabel('slot')
         ax.set_yticks([0, K - 1])
         ax.set_yticklabels(['4.2', '8'])
-        ax.set_title(f"{LADLAB[lad]}: {tr['n_round_trips']} round trips", fontsize=7.5, loc='left')
+        ax.set_title(f"{LADLAB[lad]}: {tr['n_round_trips']} round trips (grey: all walkers, every {tr['stride']}th sweep; "
+                     f"two walkers highlighted)", fontsize=7.5, loc='left')
         letter(ax, 'abc'[i])
     axs[-1].set_xlabel('sweep')
     fig.tight_layout()
@@ -146,36 +148,41 @@ def fig_su3(R):
     ax.axvspan(-2, 2, color='#DDDDDD', zorder=0)
     ax.axvline(0, color='#7F7F7F', lw=0.6)
     ax.set_xlabel('z (shaded: |z| <= 2)')
-    ax.set_title('SU(3) ladder: start independence at Omega 8 and positive control', fontsize=7.5, loc='left')
+    ax.set_title('SU(3) ladder: Omega 8 (black), positive control (blue)', fontsize=7.5, loc='left')
     fig.tight_layout()
     save(fig, 'fig3_su3_stage1a')
 
 
 def fig_su4(R):
-    """SU(4): X3 and X10 per ladder at Omega 4.2 and 8 against classical and one-loop values; gate z."""
+    """SU(4): X3 and X10 per ladder and combined at Omega 4.2 and 8, against classical and one-loop values."""
     T = R['task4']
-    fig, axs = plt.subplots(1, 2, figsize=(6.8, 2.9))
-    src = T['su4_source']
-    for j, name in enumerate(('4.2', '8')):
-        ax = axs[j]
+    fig, axs = plt.subplots(1, 4, figsize=(7.2, 2.6))
+    k = 0
+    for name in ('4.2', '8'):
         rows = T['su4'][name]
-        labels = []
-        for i, (key, d) in enumerate(rows['per_ladder'].items()):
-            for k, (o, mk) in enumerate((('X3', 'o'), ('X10', 's'))):
-                ax.errorbar([i + 0.15 * k], [d[o]['value']], yerr=[d[o]['error']], marker=mk, ms=4, lw=0.9,
-                            color=COL.get(key, '#000000'), capsize=2, ls='none')
-            labels.append(key)
-        ax.axhline(rows['classical_X3'], color=COL['cls'], lw=0.9, ls='--', label='classical fuzzy sphere, X3')
-        ax.axhline(rows['oneloop_X10'], color=COL['one'], lw=0.9, ls=':', label='one-loop (4) sector, X10')
-        ax.axhline(rows['oneloop_X3'], color=COL['one'], lw=0.9, ls='-.', label='one-loop (4) sector, X3')
-        ax.set_xticks(range(len(labels)))
-        ax.set_xticklabels(labels)
-        ax.set_xlim(-0.6, len(labels) - 0.2)
-        ax.set_ylabel('per-matrix trace')
-        ax.set_title(f'SU(4), Omega {name} ({src}); circles X3, squares X10', fontsize=7, loc='left')
-        letter(ax, 'ab'[j])
-    axs[0].legend(frameon=False, fontsize=6)
-    fig.tight_layout()
+        for o in ('X3', 'X10'):
+            ax = axs[k]
+            pts = [(lad, rows['per_ladder'][lad][o]) for lad in ('P_A', 'P_C')] + [('comb', rows['combined'][o])]
+            names = {'P_A': 'ladder 1 (sampler A)', 'P_C': 'ladder 2 (kernel C)', 'comb': 'combined'}
+            for i, (lab, d) in enumerate(pts):
+                ax.errorbar([i], [d['value']], yerr=[d['error']], marker='o' if lab != 'comb' else 'D', ms=4, lw=0.9,
+                            capsize=2, ls='none', color=COL.get(lab, '#000000'), label=names[lab])
+            if o == 'X3':
+                ax.axhline(rows['classical_X3'], color=COL['cls'], lw=0.9, ls='--', label='classical')
+                ax.axhline(rows['oneloop_X3'], color=COL['one'], lw=0.9, ls='-.', label='one loop, (4)')
+            else:
+                ax.axhline(rows['oneloop_X10'], color=COL['one'], lw=0.9, ls='-.', label='one loop, (4)')
+            ax.set_xticks([0, 1, 2])
+            ax.set_xticklabels(['lad. 1', 'lad. 2', 'comb.'])
+            ax.set_xlim(-0.6, 2.6)
+            ax.set_title(f'Tr {o}^2, Omega {name}', fontsize=7.5, loc='left')
+            letter(ax, 'abcd'[k])
+            k += 1
+    axs[0].set_ylabel('per-matrix trace')
+    h, lb = axs[0].get_legend_handles_labels()
+    fig.legend(h, lb, frameon=False, fontsize=6.5, loc='lower center', ncol=len(lb), bbox_to_anchor=(0.5, 0.0))
+    fig.suptitle(f"SU(4), {T['su4_source']}; Omega 4.2 errors use blocks shorter than a round trip", fontsize=7.5)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     save(fig, 'fig4_su4_traces')
 
 
@@ -202,7 +209,8 @@ def fig_task4(R):
         ax.set_xlabel('N (two points: not a large-N trend)')
         ax.set_ylabel(lab)
         letter(ax, 'ab'[j])
-    axs[0].legend(frameon=False)
+    axs[0].legend(frameon=False, loc='center left')
+    fig.suptitle('N = 3: erratum 52 (18D production); N = 4: Stage 1b pilot, two ladders combined', fontsize=7.5)
     fig.tight_layout()
     save(fig, 'fig5_task4_blocks')
 

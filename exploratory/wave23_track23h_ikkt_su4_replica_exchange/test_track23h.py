@@ -541,14 +541,105 @@ def test_figures_arial_only_and_present():
     assert '$' not in src
 
 
-def test_ladder_json_frozen_before_stage2():
-    """ladder.json exists iff Stage 2 was allowed to run; its ladders equal the pilot's final ladders."""
+def test_ladder_json_frozen_and_stage2_rule():
+    """ladder.json records the pilot's final ladders and verdict; Stage 2 output exists only after PILOT-PASS."""
+    import build_results as BR
     pl = _j('pilot.json')
-    has = os.path.exists(os.path.join(HERE, 'ladder.json'))
-    if pl['verdict'] == 'PILOT-PASS':
-        L = _j('ladder.json')
-        for lad in ('P_A', 'P_C'):
-            assert L['ladders'][lad]['omegas'] == pl['ladders'][lad]['omegas']
-    else:
-        assert not has
-        assert not os.path.exists(os.path.join(HERE, 'results', 'stage2.json'))
+    L = _j('ladder.json')
+    assert L['frozen'] is True and L['pilot_verdict'] == pl['verdict']
+    assert L['stage2_authorized_by_frozen_rule'] == (pl['verdict'] == 'PILOT-PASS')
+    assert L['pilot_sha256'] == BR.sha256(os.path.join(HERE, 'pilot.json'))
+    for lad in ('P_A', 'P_C'):
+        assert L['ladders'][lad]['omegas'] == pl['ladders'][lad]['omegas']
+        fin = _j(f'runs/{lad}/final_ladder.json')
+        assert L['ladders'][lad]['eps'] == fin['eps']
+        assert L['ladders'][lad]['checkpoint_sha256'] == BR.sha256(os.path.join(HERE, 'runs', lad, 'state_measure.json'))
+    ran = os.path.exists(os.path.join(HERE, 'results', 'stage2.json'))
+    prod = any(f.startswith('prod_') for lad in ('P_A', 'P_C') for f in os.listdir(os.path.join(HERE, 'runs', lad)))
+    if pl['verdict'] != 'PILOT-PASS':
+        assert not ran and not prod
+        assert _j('wave24_handoff.json')['verdicts']['stage2'] == 'NOT-RUN'
+    with open(os.path.join(HERE, 'run_stage2.py')) as f:
+        assert "pilot['verdict'] != 'PILOT-PASS'" in f.read()
+
+
+def _report_tally(text):
+    sec = text.split('## Findings', 1)[1].split('\n## ', 1)[0]
+    labels = re.findall(r'^\| [A-Za-z]\d+ \| (CRITICAL|MAJOR|MINOR|VERIFIED_PASS|OPEN) \|', sec, flags=re.M)
+    return {k: labels.count(k) for k in ('CRITICAL', 'MAJOR', 'MINOR', 'VERIFIED_PASS', 'OPEN')}
+
+
+def test_report_complete_and_tally_consistent():
+    """report.md: no placeholders, a verdict per task, a findings tally that matches the table, Honest Open Limits last."""
+    text = _read('report.md')
+    assert 'PENDING' not in text
+    heads = re.findall(r'^## (.+)$', text, flags=re.M)
+    assert heads[-1] == 'Honest Open Limits'
+    for t, v in (('Task 0.', 'VERIFIED_PASS'), ('Task 1.', 'M1(SU(3)) RESOLVED'), ('Task 2.', 'PILOT-STOP'),
+                 ('Task 3.', 'NOT RUN'), ('Route recommendation', 'HOLD')):
+        h = [x for x in heads if x.startswith(t)]
+        assert len(h) == 1 and v in h[0], (t, h)
+    tally = _report_tally(text)
+    line = ', '.join(f'{k} {tally[k]}' for k in ('CRITICAL', 'MAJOR', 'MINOR', 'VERIFIED_PASS', 'OPEN'))
+    assert text.count(f'Tally: {line}.') == 1
+    assert text.count(f'**{line}.**') == 1
+    assert tally['CRITICAL'] == 0 and sum(tally.values()) == 18
+
+
+def test_report_tally_mutation_detected():
+    text = _read('report.md')
+    bad = text.replace('| m4 | MINOR |', '| m4 | OPEN |')
+    assert bad != text and _report_tally(bad) != _report_tally(text)
+
+
+def test_report_headline_numbers_match_results():
+    """Headline numbers quoted in report.md are the values in results.json / pilot.json / the handoff."""
+    text = _read('report.md')
+    R, h, pl = _j('results.json'), _j('wave24_handoff.json'), _j('pilot.json')
+    o8 = R['stage1a']['omega8_outside_arrived']
+    expect = [
+        f"{o8['gate']['value']:.4f} ± {o8['gate']['error']:.4f}",
+        f"{o8['X3']['value']:.4f} ± {o8['X3']['error']:.4f}",
+        f"{o8['X10']['value']:.5f} ± {o8['X10']['error']:.5f}",
+        f"{pl['projection']['required_core_hours']:.2f} core-h",
+        f"{pl['projection']['available_core_hours']:.2f} core-h",
+        f"{R['budget']['total_core_hours']:.3f} of 30",
+        f"**{pl['ladders']['P_A']['mobility']['n_round_trips']}** (14 walkers)",
+        f"**{pl['ladders']['P_C']['mobility']['n_round_trips']}** ({pl['ladders']['P_C']['mobility']['walkers_with_round_trip']} walkers)",
+        f"min {pl['ladders']['P_A']['mobility']['min_edge_acc']:.3f}",
+        f"min {pl['ladders']['P_C']['mobility']['min_edge_acc']:.3f}",
+        f"{pl['ladders']['P_A']['mobility']['arrivals']} of 11", f"{pl['ladders']['P_C']['mobility']['arrivals']} of 11",
+        f"{R['chains']['total_bytes'] / 1e6:.1f} MB",
+        f"z = {h['su4']['z_gate']['4.2']:+.2f}".replace('-', '−'),
+        f"z = {h['su4']['z_gate']['8']:+.2f}".replace('-', '−'),
+    ]
+    c = h['su4']['combined']
+    expect += [f"{c['8']['gate']['value']:.3f} ± {c['8']['gate']['error']:.3f}",
+               f"{c['8']['X10']['value']:.5f} ± {c['8']['X10']['error']:.5f}",
+               f"{c['4.2']['gate']['value']:.2f} ± {c['4.2']['gate']['error']:.2f}"]
+    r = R['task4']['ratios']
+    expect += [f"{r['3']['8']['ratio_X10_oneloop']['value']:.4f} ± {r['3']['8']['ratio_X10_oneloop']['error']:.4f}",
+               f"{r['4']['8']['ratio_X10_oneloop']['value']:.4f} ± {r['4']['8']['ratio_X10_oneloop']['error']:.4f}",
+               f"{r['4']['4.2']['ratio_X3_classical']['value']:.3f} ± {r['4']['4.2']['ratio_X3_classical']['error']:.3f}"]
+    nc = h['next_computation']
+    expect += [f"≈ {nc['su5_projected_core_hours']:.0f} core-h", f"{nc['factors']['total']:.1f}×"]
+    for w in ('P_A', 'P_C'):
+        for n in ('4.2', '8'):
+            z = h['ward_diagnostics']['su4_pilot'][w][n]['W1_z']
+            expect.append(f"(z = {z:+.2f})".replace('-', '−'))
+    missing = [e for e in expect if e not in text]
+    assert not missing, missing
+    assert h['verdicts']['pilot'] == 'PILOT-STOP' and h['verdicts']['route_recommendation'] == 'HOLD'
+
+
+def test_ward_pilot_recomputed_from_chains():
+    import common as CM
+    wp = _j('results/ward_pilot.json')
+    for lad in ('P_A', 'P_C'):
+        info = CM.ladder_info(lad)
+        got = {'4.2': CM.ward(info, 0, wp['burn_sweeps'], 4, info['omegas'][0]),
+               '8': CM.ward(info, info['K'] - 1, wp['burn_sweeps'], 4, info['omegas'][-1])}
+        for n in ('4.2', '8'):
+            for k, v in got[n].items():
+                assert v == pytest.approx(wp['ladders'][lad][n][k], rel=1e-12, abs=1e-12), (lad, n, k)
+    assert wp['ladders']['P_A']['8']['W1_target'] == 67.5 and wp['ladders']['P_A']['8']['W2_target'] == 270.0

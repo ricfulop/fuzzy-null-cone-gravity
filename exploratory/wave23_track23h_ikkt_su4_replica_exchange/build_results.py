@@ -126,6 +126,7 @@ def run():
     pl = jload('pilot.json')
     kc = jload('results', 'kernel_checks.json')
     lc = jload('results', 'lean_checks.json')
+    wp = jload('results', 'ward_pilot.json')
     s2p = os.path.join(HERE, 'results', 'stage2.json')
     s2 = jload('results', 'stage2.json') if os.path.exists(s2p) else None
     # ---- recompute grades and verdicts (erratum 51)
@@ -219,6 +220,7 @@ def run():
             'ladders': {lad: {k: (strip_mob(v) if k == 'mobility' else v) for k, v in pl['ladders'][lad].items()}
                         for lad in ('P_A', 'P_C')},
             'projection': pl['projection'], 'kernel_checks_max': kc['max'], 'grades': gp, 'verdict': vp,
+            'ward_diagnostic': wp['ladders'],
         },
         'stage2': ({k: v for k, v in s2.items() if k != 'ladders'} | {'ladders': {
             lad: {k: (strip_mob(v) if k == 'mobility' else v) for k, v in s2['ladders'][lad].items()}
