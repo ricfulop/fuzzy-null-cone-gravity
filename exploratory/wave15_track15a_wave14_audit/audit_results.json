@@ -1,0 +1,2277 @@
+{
+  "track": "Wave 15 Track 15A cross-family audit of Wave 14 Gates 0-6",
+  "lead_model": "claude-opus-5.5",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "audited_commits": {
+    "gate0": "2e64ac64e1ea8be85bcbd61117dd4b0f1fe780dd",
+    "gate1": "08845d80b943a53460304ce7f55a5ae74df881cb",
+    "gate2": "285d3e7a674d27415b352fa88989df91f90cade2",
+    "gate3": "89cf71b102ab93445035fc9917d84d5a8a8e188f",
+    "gate4": "4d63c022111e30aba61ed7f966c549e4509c4330",
+    "gate5a_6": "90ccf207dba76260721ac9f98326e2b9e073a5d5"
+  },
+  "gpu_spend_usd": 0.0,
+  "taxonomy": [
+    "CRITICAL",
+    "MAJOR",
+    "MINOR",
+    "VERIFIED_PASS",
+    "PENDING_LIVE"
+  ],
+  "gate_recommendations": {
+    "gate0": "PASS for certificates and data hub; HOLD the a3 = 0 dispatch wording (G0-04)",
+    "gate1": "HOLD (sub-audit)",
+    "gate2": "HOLD: withdraw the no-go headline and its convergence claim (G2-04, G2-05)",
+    "gate3": "HOLD (sub-audit; lead spot-check confirms the fixed-a3 CRITICAL)",
+    "gate4": "HOLD the (3,4,4) visible-sector branch (sub-audit); KILL is the user's decision",
+    "gate5a_6": "Gate 5a HOLD (as Gate 5a itself states); Gate 6 chi2 table PASS; Gate 6 GW echo p-values HOLD (not certified)"
+  },
+  "findings": [
+    {
+      "id": "G0-01",
+      "gate": "gate0",
+      "probe": "Farkas certificates on the raw system",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Both rational Farkas certificates separate the Attack 1 R=6 system",
+      "audited_value": "Lean-checked integer certificates on the equilibrated system",
+      "recomputed_value": {
+        "neg_wrong_sign_pole": {
+          "raw_b_dot_y": -305796100757744.8,
+          "raw_min_scalar_pairing": 21375.76570868528,
+          "raw_psd_min_relative_slack": 0.05517135424382854
+        },
+        "neg_outside_g0_50": {
+          "raw_b_dot_y": -2333754980.327622,
+          "raw_min_scalar_pairing": 48879.60175882903,
+          "raw_psd_min_relative_slack": 0.0020021142430426825
+        }
+      },
+      "evidence_file": "gate0/gate0_probe_results.json",
+      "notes": "Re-verified in exact rationals on main's raw un-equilibrated builder output via y_raw = inv_c * y; Lean literals within 0.5 units of S_A times the float values.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "G0-02",
+      "gate": "gate0",
+      "probe": "Lean certificate file",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Lean 4.36 pure-Init certificate compiles with clean axioms",
+      "audited_value": "0 warnings, 0 sorry, standard axioms",
+      "recomputed_value": {
+        "control_returncode": 0,
+        "warnings": 0,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mutants_rejected": "5/5",
+        "mutants": [
+          "eA_neg1_zero",
+          "y_neg1_x0_negated",
+          "b_neg2_x0_shifted_positive",
+          "sc_0_x0_large_negative",
+          "D_lower_bound_zero"
+        ]
+      },
+      "evidence_file": "lean_mutation_results.json",
+      "notes": "Each mutant changes one certificate literal or premise and fails to elaborate.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "G0-03",
+      "gate": "gate0",
+      "probe": "Dataset hub",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "27 cached files with SHA-256 manifest; covariance spectra as reported",
+      "audited_value": "27 files, stated eigenvalue claims",
+      "recomputed_value": {
+        "all_27_match": true,
+        "covariances": {
+          "desi_dr2": {
+            "n": 13,
+            "max_asym": 0.0,
+            "min_eig": 0.00578998687
+          },
+          "desi_dr1": {
+            "n": 12,
+            "max_asym": 0.0,
+            "min_eig": 0.02235989993006812
+          },
+          "sdss_dr12_fs": {
+            "n": 9,
+            "max_asym": 0.0,
+            "min_eig": 0.00040787643734927084
+          },
+          "des_sn5yr": {
+            "n": 1829,
+            "cov_sys_min_eig": -0.00065141469441016,
+            "cov_sys_negative_eigs": 832,
+            "cov_tot_min_eig": 0.002229919283343621,
+            "cov_sys_max_asym": 0.0
+          },
+          "pantheon_plus": {
+            "n": 1701,
+            "max_asym": 3.0000000000038676e-08,
+            "sym_min_eig": 0.0008027816532256202
+          },
+          "claims_reproduced": {
+            "desi_dr2": true,
+            "desi_dr1": true,
+            "sdss": true,
+            "des_negative_count": true,
+            "des_cov_tot": true,
+            "pantheon": true
+          }
+        }
+      },
+      "evidence_file": "gate0/gate0_probe_results.json",
+      "notes": "DES-SN5YR cov_sys alone is indefinite (832 negative eigenvalues); only cov_tot is SPD, as Gate 0 states.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "G0-04",
+      "gate": "gate0",
+      "probe": "Photon bounds and a3",
+      "severity": "MAJOR",
+      "claim_audited": "GRB 221009A and IXPE birefringence bounds force the Lorentz-invariant cubic coupling a3 = 0",
+      "audited_value": "8 dispatch lines state it",
+      "recomputed_value": [
+        "parallel_chat_briefs/brief1_phase1_cross_family_audit_and_lattice_v2.md:36",
+        "parallel_chat_briefs/brief2_phase2a_1loop_4d_graviton_dispersion_resolution.md:24",
+        "parallel_chat_briefs/brief4_phase2c_heterotic_z12_and_ftheory_flavor.md:31",
+        "parallel_chat_briefs/brief5_phase3_non_cl_ikkt_contours_and_evolving_de.md:17",
+        "parallel_chat_briefs/brief5_phase3_non_cl_ikkt_contours_and_evolving_de.md:35",
+        "toe_master_roadmap.md:58",
+        "toe_master_roadmap.md:93",
+        "toe_master_roadmap.md:108"
+      ],
+      "evidence_file": "gate0/gate0_probe_results.json",
+      "notes": "False: photon time-of-flight and birefringence constrain Lorentz-violating photon dispersion, not the on-shell Lorentz-invariant R^3 coefficient. Independently confirmed by the Gate 1 sub-audit (G1-01) with an explicit two-EFT countermodel. Release blocker for every Wave 15+ brief that cites these lines.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "G0-05",
+      "gate": "gate0",
+      "probe": "Scope of the certificates",
+      "severity": "MINOR",
+      "claim_audited": "Certificates harden the Attack 1 pipeline",
+      "audited_value": "two certificates",
+      "recomputed_value": "both are negative controls (wrong-sign pole; g0 = 50 outside the island) on the coarse R=6 grid",
+      "evidence_file": "gate0/gate0_probe_results.json",
+      "notes": "Neither certifies a physical exclusion; Gate 0 says so in its scope note.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "G2-01",
+      "gate": "gate2",
+      "probe": "Independent reproduction of the certificate",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Separator y pairs to -0.044909408647 with the arc vector; margins 0.044651/0.044667/0.044668",
+      "audited_value": {
+        "published_b_over_S": -0.044909408647,
+        "published_margins_with_ball": [
+          0.04465113297754084,
+          0.04466701726663224,
+          0.04466784520964495
+        ]
+      },
+      "recomputed_value": {
+        "y_dot_b": -0.044909408647047816,
+        "pieces": {
+          "soft": -0.04475041429799666,
+          "gr_remainder": -0.00015944755550213228,
+          "matter": 4.532064509751751e-07
+        },
+        "margins_no_ball": [
+          0.04465126268943551,
+          0.04466711545277945,
+          0.044667938712530025
+        ],
+        "max_abs_row_difference": 4.999925441121628e-13,
+        "lean_kept_rows": [
+          121,
+          997,
+          3226
+        ]
+      },
+      "evidence_file": "gate2/gate2_probe_results.json",
+      "notes": "Kernels, smearing, caps and arcs re-implemented from the stated definitions (gate2/g2_kernels.py, g2_arcs.py); caps are rounded outward; contacts annihilated to 1.3e-18.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "G2-02",
+      "gate": "gate2",
+      "probe": "Soft arc integrand",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Soft integrand 2(s Lt Lu + t Ls Lu + u Ls Lt)/(stu) is the IR-finite box-sum part",
+      "audited_value": "used at q0 = 1e-4",
+      "recomputed_value": {
+        "double_pole_vanishes_on_shell": true,
+        "single_pole_equals_2(sLs+tLt+uLu)": true,
+        "finite_part_equals_soft_numerator": true
+      },
+      "evidence_file": "gate2/gate2_soft_structure.json",
+      "notes": "Symbolic: double pole cancels on shell, single pole is the Weinberg structure. Overall G/(2 pi) normalisation taken from the cited source, not re-derived.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "G2-03",
+      "gate": "gate2",
+      "probe": "Lean no-go file",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Integer certificate theorems for all D >= 1 and Q >= 1 (ball and exchange variants)",
+      "audited_value": "131 theorem lines",
+      "recomputed_value": {
+        "control_returncode": 0,
+        "warnings": 0,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mutants_rejected": "6/6",
+        "mutants": [
+          "rhs_too_small",
+          "chunk_coefficient_changed",
+          "D_lower_bound_zero",
+          "Q_lower_bound_zero",
+          "upper_deficit_understated",
+          "eA_zero"
+        ],
+        "ball_theorems": [
+          "refine1_ball_infeasible",
+          "refine1_with_exchange_infeasible",
+          "refine4_ball_infeasible",
+          "refine4_with_exchange_infeasible",
+          "refine8_ball_infeasible",
+          "refine8_with_exchange_infeasible"
+        ]
+      },
+      "evidence_file": "lean_mutation_results.json",
+      "notes": "Premises satisfiable (non-vacuous); weakening D >= 1 or Q >= 1 to >= 0 breaks the proof. Formal level only: see G2-04 for what the theorem does not cover.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "G2-04",
+      "gate": "gate2",
+      "probe": "No-go after completing the spin sum",
+      "severity": "CRITICAL",
+      "claim_audited": "The restricted one-loop dispersion system (38 rows, R=8, q0=1e-4) is infeasible",
+      "audited_value": "infeasible at published spin cutoffs 81 (1x, 4x) and 96 (8x)",
+      "recomputed_value": {
+        "first_spin_cutoff_where_published_separator_fails": 124,
+        "cumulative_cap_budget_4x": {
+          "120": 0.0007449698702774143,
+          "125": 0.1442426633227663,
+          "130": 1.0135499268284085,
+          "150": 17.22497859453838,
+          "200": 168.3538002042053
+        },
+        "a_x1_J": {
+          "80": 0.0014700453804947441,
+          "96": 0.0008644990177902051,
+          "110": 0.00034453233051769756,
+          "120": -5.316427202136776e-06,
+          "130": -0.0003267669902848053,
+          "150": -0.0008533587334778871,
+          "200": -0.0012867205032525474
+        },
+        "best_capped_B3_separator_4x": {
+          "published_spins": 0.04469505668932018,
+          "all_J_le_96": 0.04469505668932018,
+          "all_J_le_110": 0.04469505668932018,
+          "all_J_le_120": 0.043758878456747904,
+          "all_J_le_125": 0.012588731438145066,
+          "all_J_le_130": 0.0,
+          "all_J_le_140": 0.0,
+          "all_J_le_150": 0.0,
+          "all_J_le_200": 0.0
+        },
+        "joint_phase1_1x": {
+          "1x_published_spins": 0.9425197252205172,
+          "1x_all_J_le_110": 0.9425197113327699,
+          "1x_all_J_le_120": 0.9330622498062259,
+          "1x_all_J_le_130": 3.885307832705324e-07,
+          "1x_all_J_le_140": 3.8554895365230965e-08,
+          "1x_all_J_le_150": 5.8318325457644e-08
+        },
+        "exact_feasible_points": {
+          "1x_all_J_le_150_gate2_rule": {
+            "ok": true,
+            "max_spin": 150,
+            "free": {
+              "g0": 23.87704698111264,
+              "g2": 449.6983757240345
+            },
+            "basic_cap_fraction_min": 0.07111554292830208
+          },
+          "1x_all_J_le_150_dense_rule": {
+            "ok": true,
+            "max_spin": 150,
+            "free": {
+              "g0": 23.87847263249693,
+              "g2": 449.7098859111826
+            },
+            "basic_cap_fraction_min": 0.07111137730300371
+          },
+          "4x_published_spins_plus_97_150": {
+            "ok": true,
+            "max_spin": 150,
+            "free": {
+              "g0": 18.581464076524846,
+              "g2": 458.98959595463134
+            },
+            "basic_cap_fraction_min": 0.04248041127172933
+          },
+          "8x_published_spins_plus_97_150": {
+            "ok": true,
+            "max_spin": 150,
+            "free": {
+              "g0": 18.36936279165883,
+              "g2": 517.0596178228964
+            },
+            "basic_cap_fraction_min": 0.09652840215566148
+          }
+        },
+        "exact_feasible_16x_gate2_spin_rule": {
+          "ok": true,
+          "max_spin": 192,
+          "free": {
+            "g0": 75.84665801758499,
+            "g2": 1288.6943931664673
+          },
+          "basic_cap_fraction_min": 0.21518494242822578,
+          "basis_condition": 1201322103.965984
+        }
+      },
+      "evidence_file": "gate2/gate2_probe_results.json",
+      "notes": "The unsmeared reference rows carry P_J(1 - 2 q0/x), which first turns negative near J = 120 at x = 1; no published grid reaches it. With all spins J <= 150 at unchanged masses, caps and arcs the full system has exact rational primal points (all 38 equalities with zero residual, exact cone and cap checks) on 1x, 4x and 8x masses. Adding spins at a fixed mass grid only adds columns, so no further spin cutoff can restore the no-go at that grid. Mass refinement is not monotone (caps scale with cell width), so 16x was certified separately: Gate 2's own spin rule there (all J <= 192) already gives an exact point (gate2/gate2_exact_feasible_16x.json). The Lean theorem remains true for the truncated grids.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "G2-05",
+      "gate": "gate2",
+      "probe": "Refinement-convergence claim",
+      "severity": "CRITICAL",
+      "claim_audited": "The certificate margin converges under refinement (0.044651 -> 0.044667 -> 0.044668)",
+      "audited_value": "mass refinement at fixed spin truncation",
+      "recomputed_value": {
+        "16x_spin_support_max": 192,
+        "J192_worst_mass_squared": 1.004214760180797,
+        "J192_impact": 383.1933151389604,
+        "a_same": -0.001295911305122116,
+        "a_opp": -0.0012942192405925167,
+        "cost_same": 0.06068815865508364,
+        "cost_opp": 0.06060891844765503,
+        "deficit": 0.044909408647047816,
+        "total_J192_cost": 5.273996584860758
+      },
+      "evidence_file": "gate2/gate2_high_spin_16x.json",
+      "notes": "Gate 2's own spin rule reaches J = 192 at 16x; one J = 192 ray costs 0.0607 per diagonal, more than the 0.0449 deficit, so the 4x separator fails at the next refinement level. Track 15B reached the same conclusion (high_spin.json); this check was computed independently and agrees to the qualitative result.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "G2-06",
+      "gate": "gate2",
+      "probe": "H2 evasion (q0 = 4e-4)",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Raising q0 to 4e-4 evades the no-go (residual 7.95e-8); 8x unresolved",
+      "audited_value": "numerical residual only",
+      "recomputed_value": {
+        "H2_4x_q0_4e-4_published_spins": {
+          "ok": true,
+          "free": {
+            "g0": -12.54572194184847,
+            "g2": 27.675021065842078
+          }
+        },
+        "H2_8x_q0_4e-4_published_spins": {
+          "ok": true,
+          "free": {
+            "g0": 11.157442996703702,
+            "g2": 228.4475081973812
+          }
+        }
+      },
+      "evidence_file": "gate2/gate2_probe_results.json",
+      "notes": "Exact rational primal points at 4x and 8x; resolves Gate 2's open 8x status.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "G2-07",
+      "gate": "gate2",
+      "probe": "H1 evasion (soft-dressed g0..g4)",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Freeing soft-dressed Wilson columns evades the no-go (residual <= 1.1e-6)",
+      "audited_value": "numerical residual only",
+      "recomputed_value": {
+        "H1_4x_soft_dressed_g0_g4_published_spins": {
+          "ok": true,
+          "free": {
+            "g0": -444.0750022226957,
+            "g2": -135.498398222597,
+            "g3": 12266.015842860897,
+            "g4": -6469.706934718558
+          }
+        },
+        "H1_8x_soft_dressed_g0_g4_published_spins": {
+          "ok": true,
+          "free": {
+            "g0": -972.8389728629851,
+            "g2": -306.50673938097486,
+            "g3": 26807.860461802393,
+            "g4": -14401.004301519812
+          }
+        }
+      },
+      "evidence_file": "gate2/gate2_probe_results.json",
+      "notes": "Exact rational primal points at 4x and 8x.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "G2-08",
+      "gate": "gate2",
+      "probe": "H1 Wilson magnitudes",
+      "severity": "MAJOR",
+      "claim_audited": "H1 is a physical evasion",
+      "audited_value": "residual-level statement",
+      "recomputed_value": {
+        "g3_4x": 12266.015842860897,
+        "g3_8x": 26807.860461802393,
+        "g4_4x": -6469.706934718558,
+        "g4_8x": -14401.004301519812
+      },
+      "evidence_file": "gate2/gate2_probe_results.json",
+      "notes": "The exact H1 points need |g3| ~ 1e4 and roughly double from 4x to 8x; no evidence of a refinement-stable evasion. Feasibility is exact, the physical reading is not supported.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "G2-09",
+      "gate": "gate2",
+      "probe": "Lean scope",
+      "severity": "MINOR",
+      "claim_audited": "Lean certifies the no-go",
+      "audited_value": "integer inequality per grid",
+      "recomputed_value": "row generation, quadrature and Fraction.from_float balls are in Python",
+      "evidence_file": "gate2/gate2_probe_results.json",
+      "notes": "The 38-row to scalar-inequality reduction is not formalised; the Lean kept rows equal the exporter's rows.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "G2-10",
+      "gate": "gate2",
+      "probe": "Cross-check of Track 15B's J=192 number",
+      "severity": "MINOR",
+      "claim_audited": "Track 15B: J=192 ray at b ~ 383.19 costs 0.06238 against the 4x separator",
+      "audited_value": {
+        "15b_coefficient": -0.0013320568599969756,
+        "15b_cost": 0.062380872624206225
+      },
+      "recomputed_value": {
+        "independent_coefficient": -0.001295911305122116,
+        "independent_cost_same": 0.06068815865508364,
+        "relative_difference_coefficient": -0.027891997493959323,
+        "cap_relative_difference": 3.186257100799735e-14
+      },
+      "evidence_file": "gate2/gate2_high_spin_16x.json",
+      "notes": "Same mass and cap; the pairing differs by 2.8 percent (two smearing rules agree to 1e-15 here). Conclusion unchanged; forwarded to the X15B audit.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "X-01",
+      "gate": "all",
+      "probe": "Quarantine ancestry",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "No Wave 14 gate commit descends from c3c4dca",
+      "audited_value": "6 gate commits",
+      "recomputed_value": "c3c4dca is an ancestor of none of 2e64ac6, 08845d8, 285d3e7, 89cf71b, 4d63c022, 90ccf20; it is an ancestor of a0a5f68, 417c8be and 4cea7e9",
+      "evidence_file": "test_wave15_track15a.py",
+      "notes": "git merge-base --is-ancestor on the local object store.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "X-02",
+      "gate": "gate5a_6",
+      "probe": "Copied code from quarantined lineage",
+      "severity": "MINOR",
+      "claim_audited": "Gate 5/6 Kerr ringdown code is clean",
+      "audited_value": "kerr_track4.py",
+      "recomputed_value": "96 percent of its non-comment lines appear verbatim in a0a5f68 front_a_kerr_teukolsky_gwosc.py",
+      "evidence_file": "test_wave15_track15a.py",
+      "notes": "Ancestry is clean but the code was copied from a commit whose history contains c3c4dca.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "X-03",
+      "gate": "gate1",
+      "probe": "Runtime imports from quarantined lineage",
+      "severity": "MAJOR",
+      "claim_audited": "Gate 1 is quarantine-clean",
+      "audited_value": "clean ancestry",
+      "recomputed_value": "Gate 1's Front A/C replay harness archives a0a5f68 and imports Track 4 plus a Wave 12 Kerr module at runtime",
+      "evidence_file": "../wave15_track15a_gate1_subaudit/report.md",
+      "notes": "Found by the Gate 1 sub-audit (G1-24); conclusions that rest on these replays inherit the provenance issue. The sub-audit's independently graded checks do not use them.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "X-04",
+      "gate": "gate3",
+      "probe": "Quoted Track 1 inputs",
+      "severity": "MAJOR",
+      "claim_audited": "Gate 3's Wave 10 equivalence is quarantine-independent",
+      "audited_value": "Module 1 aggregate pass",
+      "recomputed_value": "two literals from Track 1 (4cea7e9, quarantined ancestry) drive the comparison; Gamma and area RMS are independent of them",
+      "evidence_file": "../wave15_track15a_gate3_subaudit/spectrum_results.json",
+      "notes": "Sub-audit G3-6P after the lead's ancestry note.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "S3-01",
+      "gate": "gate3",
+      "probe": "Spot-check: fixed a3 = 3.00625 exclusion",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Gate 3 sub-audit G3-2C: a3 = 3.00625 is exactly excluded, so Gate 3's bracket [3.00625, 3.009375] is false",
+      "audited_value": "Gate 3 bracket lower end reported feasible (AlmostSolved)",
+      "recomputed_value": {
+        "fixed_3.00625": {
+          "cone_conditions_exact": true,
+          "fixed_a": {
+            "a_decimal_481_over_160": {
+              "rhs_pairing": -1.000000148632381,
+              "negative": true
+            },
+            "a_binary64": {
+              "rhs_pairing": -1.0000001486969885,
+              "negative": true
+            }
+          },
+          "extends_to_all_a_ge_fixed_and_t_ge_a2": true,
+          "separates": true
+        },
+        "full_inverted_separates": true,
+        "system_shape": {
+          "nvar": 57,
+          "scalars": 5543,
+          "blocks": 2591
+        },
+        "builder_blob_matches_main": true
+      },
+      "evidence_file": "subaudit_spotchecks/spotcheck_results.json",
+      "notes": "Own verifier from main's primal convention (u v >= r^2 blocks, g0 >= 0, f0 free); separator read as data.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "S3-02",
+      "gate": "gate3",
+      "probe": "Spot-check: corner spectrum, Gamma, area RMS",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "nu_l in (8/(sqrt6 pi), 105/(sqrt864 pi)]; floors 1.0396 / 1.039596 fail at l = 302 / 1213; Gamma = 12.85096227; area RMS 1.2368e-61 at 70 km/s/Mpc",
+      "audited_value": "Gate 3 and Gate 1 rounded floors",
+      "recomputed_value": {
+        "spectrum": {
+          "nu_2": "1.137057835132444324",
+          "nu_2_closed_form_105_over_sqrt864_pi": "1.137057835132444324",
+          "nu_inf_8_over_sqrt6_pi": "1.0395957349782348105",
+          "strictly_decreasing_l2_to_lmax": true,
+          "all_above_nu_inf": true,
+          "lmax": 20000,
+          "first_l_below_floor": {
+            "1.0396": 302,
+            "1.039596": 1213
+          },
+          "upper_bound_1.1370578_excludes_l2": true
+        },
+        "gamma_area": {
+          "S": "0.0976433852953",
+          "C": "0.313702865086",
+          "Gamma": "12.8509622699751365",
+          "area_rms": {
+            "H0_67": "1.183794528e-61",
+            "H0_70": "1.236800253e-61",
+            "H0_73": "1.289805978e-61"
+          },
+          "note": "dimensionless RMS sqrt(Gamma/(4 pi)) l_P H0/c of the flat-FLRW apparent-horizon area"
+        }
+      },
+      "evidence_file": "subaudit_spotchecks/spotcheck_results.json",
+      "notes": "Agrees with both sub-audits; the area RMS agrees to 8 significant digits (constants rounding).",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "S4-01",
+      "gate": "gate4",
+      "probe": "Spot-check: H2 coinvariants, E8 -> D8, twist arithmetic",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Gate 4 sub-audit: Smith form (1^7, 0) so H2 coinvariants = Z; 112/128 root split; with -2 ntilde the (3,4) wedge^2 V* characters are {8, 9}, giving 0 Higgs pairs and 1 triplet pair at k = 4",
+      "audited_value": "Gate 4: (0, 1) characters and one Higgs pair under +2 ntilde",
+      "recomputed_value": {
+        "action_order": 12,
+        "smith_invariants_from_divisors": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "smith_matches_gate4": true,
+        "coinvariants": "Z",
+        "d8_surviving_roots": 112,
+        "projected_roots": 128,
+        "twist": {
+          "branch": [
+            3,
+            4,
+            4
+          ],
+          "ntilde_from_5n_plus_n1_plus_n2_eq_0": 1,
+          "su5_condition_holds": true,
+          "gate4_determinant_twist": 1,
+          "gate4_published_wedge2_dual_with_plus2": [
+            0,
+            1
+          ],
+          "raw_characters_before_twist": [
+            10,
+            11
+          ],
+          "with_minus2": [
+            8,
+            9
+          ],
+          "gate4_h1_v_dual": [
+            1,
+            2,
+            3,
+            5,
+            9,
+            11
+          ],
+          "negated_h1_v_extra": [
+            1,
+            2,
+            3,
+            5,
+            9,
+            11
+          ],
+          "gate4_ten_sector_uses_dual_negates_rule": true
+        }
+      },
+      "evidence_file": "subaudit_spotchecks/spotcheck_gate4_results.json",
+      "notes": "Lead position on the twist: -2 ntilde (agrees with the sub-audit and Track 15C). -2 ntilde: V = V_u (x) chi(ntilde) with the SU(5) condition fixing ntilde; dualising negates characters (as Gate 4's own 10 sector does), and wedge^2 doubles, so wedge^2 V* carries chi(-2 ntilde). The sign of det V_u (n1 + n2) is taken from the sub-audit's defining-sequence computation and not recomputed here.",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "S56-01",
+      "gate": "gate5a_6",
+      "probe": "Spot-check: complex SU(2) reference and Gate 6 data fidelity",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Gate 5/6 sub-audit G5A-04: the exact N=2 reference is complex and Gate 5a's Monte Carlo matches both parts; G6D-01: Gate 6 loader and manifest are byte-identical to Gate 0",
+      "audited_value": "Gate 5a headline: 0.00616 percent real-part match (0.05383298 vs 0.05383630)",
+      "recomputed_value": {
+        "score_vs_15e_reference": {
+          "z_re": -0.10116541719118287,
+          "z_im": -0.6455090659610515,
+          "chi2_2dof": 0.4269163958733752,
+          "p_value_2dof": 0.8077859265632501
+        },
+        "score_vs_subaudit_reference": {
+          "z_re": -0.10114142577743529,
+          "z_im": -0.6455312627356709,
+          "chi2_2dof": 0.42694019917740217,
+          "p_value_2dof": 0.8077763126334617
+        },
+        "references_agree_abs": 8.425688928671403e-10,
+        "im_over_re": -0.7450999449202467,
+        "real_part_relative_error": 6.161950250929808e-05,
+        "complex_relative_error": 0.00013969994373953004,
+        "loader_manifest_blobs_identical": true
+      },
+      "evidence_file": "subaudit_spotchecks/spotcheck_gate56_results.json",
+      "notes": "Gate 5a's own ikkt_results.json reports Im with its SE and its report states the 0.646 SE imaginary agreement; only the headline percentage and the pass flag are real-part-only (sub-audit G5A-05, MINOR).",
+      "source": "lead (claude-opus-5.5)"
+    },
+    {
+      "id": "SUB-G3-1V",
+      "probe": "1. Projector rigidity",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Universal optical and Ward split rigidity for linear real partial-wave weights with complete probes.",
+      "audited_value": "Projectors pass; positive nonprojector filters leave a defect.",
+      "recomputed_value": "Symbolic Ward defect R\u2020R\u2212R\u2020. Optical defects: sharp 2.10e-13 in absolute value, smooth spectral 0.00329, sigmoid 0.04012, Gaussian smear 0.00837, random contraction 0.58463.",
+      "evidence_file": "../wave15_track15a_gate3_subaudit/algebra_results.json",
+      "notes": "The optical input must excite every tested channel; the Ward split uses the complementary quadratic flux.",
+      "gate": "gate3",
+      "source": "sub-audit chat_2ff7acdd-5ea3-2fff-5d5c-39e14969870e (gpt-6.2-sol) at e5abf442f40365783af180314b6cc04d45d56a8e"
+    },
+    {
+      "id": "SUB-G3-1M",
+      "probe": "1. Projector rigidity",
+      "severity": "MAJOR",
+      "claim_audited": "The physical Ward-only converse.",
+      "audited_value": "Vanishing for all physical fields forces a projector.",
+      "recomputed_value": "R=diag(1,1/2) gives zero on probes restricted to the first mode with full defect diag(0,1/4).",
+      "evidence_file": "../wave15_track15a_gate3_subaudit/algebra_results.json",
+      "notes": "The reachable physical Ward pairings need a separation argument. One packet and unrestricted algebra do not supply it.",
+      "gate": "gate3",
+      "source": "sub-audit chat_2ff7acdd-5ea3-2fff-5d5c-39e14969870e (gpt-6.2-sol) at e5abf442f40365783af180314b6cc04d45d56a8e"
+    },
+    {
+      "id": "SUB-G3-2V",
+      "probe": "2. Attack 1 threshold",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Coarse finite-grid transition and inverted-pole exclusion.",
+      "audited_value": "5543 scalars, 2591 blocks, 57 equations. Physical distances 0.0145 at 40 and about 2e-8 at 45.",
+      "recomputed_value": "0.01451133 at 40, 6.74e-9 at 41, 1.21e-8 at 45. Exact raw float64 rational separators at 40 for the physical pole and on the full grid for the inverted pole.",
+      "evidence_file": "../wave15_track15a_gate3_subaudit/farkas_results.json",
+      "notes": "See attack1_results.json for phase-1 distances. Numerical scans sharpen the bracket to (40,41]; the positive endpoint is numerical.",
+      "gate": "gate3",
+      "source": "sub-audit chat_2ff7acdd-5ea3-2fff-5d5c-39e14969870e (gpt-6.2-sol) at e5abf442f40365783af180314b6cc04d45d56a8e"
+    },
+    {
+      "id": "SUB-G3-2C",
+      "probe": "2. Attack 1 coupling bound",
+      "severity": "CRITICAL",
+      "claim_audited": "Fixed-a3 bisection bracket and the precision interpretation of the Schur estimate.",
+      "audited_value": "Schur ~2.995; fixed bracket [3.00625,3.009375].",
+      "recomputed_value": "Schur estimate 2.9954352. Exact rational separators exclude 3.00625 and 3.009375, and the first excludes all relaxed values at or above 3.00625.",
+      "evidence_file": "../wave15_track15a_gate3_subaudit/farkas_results.json",
+      "notes": "An invertible equality preconditioning yields the dual candidate that passes exact verification against raw inputs. The common-metric distance 5.57e-7 at 3.00625 passes the numerical screen despite its exact exclusion.",
+      "gate": "gate3",
+      "source": "sub-audit chat_2ff7acdd-5ea3-2fff-5d5c-39e14969870e (gpt-6.2-sol) at e5abf442f40365783af180314b6cc04d45d56a8e"
+    },
+    {
+      "id": "SUB-G3-3M",
+      "probe": "3. Single operator",
+      "severity": "MAJOR",
+      "claim_audited": "Reading the shared pass table as evidence for one concrete positive regulator.",
+      "audited_value": "Five projectors, all_pass=true; report caveat acknowledges no common operator.",
+      "recomputed_value": "Exact examples have nonprojector product, zero meet, or rank-two non-invariant meet with Gibbs mismatch 0.02861. Toy oscillator product defect 0.37280.",
+      "evidence_file": "../wave15_track15a_gate3_subaudit/algebra_results.json",
+      "notes": "A common Hilbert-space identification and an invariant nontrivial meet remain open.",
+      "gate": "gate3",
+      "source": "sub-audit chat_2ff7acdd-5ea3-2fff-5d5c-39e14969870e (gpt-6.2-sol) at e5abf442f40365783af180314b6cc04d45d56a8e"
+    },
+    {
+      "id": "SUB-G3-4V",
+      "probe": "4. Lean compilation",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Clean pure Init suite with 29 theorems and allowed axioms.",
+      "audited_value": "29 theorems, 0 sorry, 0 warnings.",
+      "recomputed_value": "Lean 4.36.0; all 29 axiom reports checked; only propext, Classical.choice and Quot.sound; all 3 mutations rejected.",
+      "evidence_file": "../wave15_track15a_gate3_subaudit/lean_results.json",
+      "notes": "Numeral and hypothesis mutations compiled on copies of the git-pinned source.",
+      "gate": "gate3",
+      "source": "sub-audit chat_2ff7acdd-5ea3-2fff-5d5c-39e14969870e (gpt-6.2-sol) at e5abf442f40365783af180314b6cc04d45d56a8e"
+    },
+    {
+      "id": "SUB-G3-4M",
+      "probe": "4. Lean statement coverage",
+      "severity": "MAJOR",
+      "claim_audited": "Extrapolating arithmetic certificates to operators, all finite-k systems or cosmology.",
+      "audited_value": "Report lists finite integer algebra under several physics claims.",
+      "recomputed_value": "Integer formulas, 2\u20133-term models and sign implications. Quantum-dimension theorem adds literals; TL proof is one-directional. No PSD threshold or cosmological model is linked.",
+      "evidence_file": "../wave15_track15a_gate3_subaudit/lean_results.json",
+      "notes": "The meaningful arithmetic implications have satisfiable premises; their connection to continuum physics is external.",
+      "gate": "gate3",
+      "source": "sub-audit chat_2ff7acdd-5ea3-2fff-5d5c-39e14969870e (gpt-6.2-sol) at e5abf442f40365783af180314b6cc04d45d56a8e"
+    },
+    {
+      "id": "SUB-G3-5V",
+      "probe": "5. Gate 6 calibrated arithmetic",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Calibrated thermal ratio, area RMS and conditional non-phantom implication.",
+      "audited_value": "Gamma 12.851, quoted amplitude 1.236800271619847e-61, conditional w >= -1.",
+      "recomputed_value": "Gamma 12.8509622699751365. Area RMS 1.2368002719987533e-61 at H0=70. Entropy sign follows exactly for H>0, rho_DE>0 and nondecreasing specified entropy.",
+      "evidence_file": "../wave15_track15a_gate3_subaudit/algebra_results.json",
+      "notes": "RMS needs both calibrations and the horizon extrapolation. The entropy sign requires continuity and separate conservation.",
+      "gate": "gate3",
+      "source": "sub-audit chat_2ff7acdd-5ea3-2fff-5d5c-39e14969870e (gpt-6.2-sol) at e5abf442f40365783af180314b6cc04d45d56a8e"
+    },
+    {
+      "id": "SUB-G3-5C",
+      "probe": "5. Gate 6 fluctuation observable",
+      "severity": "CRITICAL",
+      "claim_audited": "Handoff reports a derived fluctuation amplitude for w.",
+      "audited_value": "fluctuation_amplitude_delta_w = 1.236800271619847e-61.",
+      "recomputed_value": "Constant random density offsets have nonzero fractional density RMS and delta w=0 in every realization. Continuity involves the time derivative of the fractional perturbation.",
+      "evidence_file": "../wave15_track15a_gate3_subaudit/algebra_results.json",
+      "notes": "Relabel as area RMS. A delta w amplitude requires a dynamical response or specified time correlations.",
+      "gate": "gate3",
+      "source": "sub-audit chat_2ff7acdd-5ea3-2fff-5d5c-39e14969870e (gpt-6.2-sol) at e5abf442f40365783af180314b6cc04d45d56a8e"
+    },
+    {
+      "id": "SUB-G3-5M",
+      "probe": "5. Gate 6 falsification scope",
+      "severity": "MAJOR",
+      "claim_audited": "Evidence for using the conditional sign result as an empirical test of the gravitational regulator.",
+      "audited_value": "Monotone branch falsified by any phantom epoch; total NEC statement with exchange.",
+      "recomputed_value": "Conserved-sector sign requires a dynamically nondecreasing dark de Sitter entropy. The total bound requires flat GR and nondecreasing geometric area or an independent total NEC assumption.",
+      "evidence_file": "../wave15_track15a_gate3_subaudit/algebra_results.json",
+      "notes": "Generalized entropy includes matter contributions. Finite entropy comparisons do not establish cosmological monotonicity.",
+      "gate": "gate3",
+      "source": "sub-audit chat_2ff7acdd-5ea3-2fff-5d5c-39e14969870e (gpt-6.2-sol) at e5abf442f40365783af180314b6cc04d45d56a8e"
+    },
+    {
+      "id": "SUB-G3-6V",
+      "probe": "6. Corner spectrum",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Gate 3 numerical formulas, asymptotic limit and range usage.",
+      "audited_value": "nu_l\u22651, nu_2\u22481.1371, nu_inf=1.0395957349782348.",
+      "recomputed_value": "Exact envelope (8/(sqrt(6)\u03c0),105/(\u03c0 sqrt(864))]; monotone for l\u22652, sampled through 10,000. Literal floors 1.0396 and 1.039596 first fail at l=302 and 1213.",
+      "evidence_file": "../wave15_track15a_gate3_subaudit/spectrum_results.json",
+      "notes": "Use symbolic endpoints. The rounded half-open interval fails if its lower decimal is treated literally.",
+      "gate": "gate3",
+      "source": "sub-audit chat_2ff7acdd-5ea3-2fff-5d5c-39e14969870e (gpt-6.2-sol) at e5abf442f40365783af180314b6cc04d45d56a8e"
+    },
+    {
+      "id": "SUB-G3-6I",
+      "probe": "6. Import provenance",
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Specified Track 2/4 and Wave 12 runtime imports.",
+      "audited_value": "Main Attack 1 builder imported; Track 1 port is local.",
+      "recomputed_value": "Pinned Python AST and call-site inspection show only the main Attack 1 external dynamic target. No specified commit or folder matches.",
+      "evidence_file": "../wave15_track15a_gate3_subaudit/spectrum_results.json",
+      "notes": "The local Track 1 port and provenance literals are recorded separately.",
+      "gate": "gate3",
+      "source": "sub-audit chat_2ff7acdd-5ea3-2fff-5d5c-39e14969870e (gpt-6.2-sol) at e5abf442f40365783af180314b6cc04d45d56a8e"
+    },
+    {
+      "id": "SUB-G3-6P",
+      "probe": "6. Track 1 data provenance",
+      "severity": "MAJOR",
+      "claim_audited": "Quoted Track 1 values are used only as reproduction targets.",
+      "audited_value": "Wave 10 comparison uses quoted ratio 0.07587116699689006 and gamma_J=4. Track 1 has quarantined ancestry per the lead.",
+      "recomputed_value": "Wave 10 equivalent gamma_J=9.68232665516469e-7 and its Module 1 check depend on both literals. Doubling the ratio quadruples the comparison. Gamma and area RMS stay identical in every replay.",
+      "evidence_file": "../wave15_track15a_gate3_subaudit/spectrum_results.json",
+      "notes": "Treat the stated comparison and Module 1 pass aggregate as dependent on the quoted inputs; the Gate 6 area RMS is independent of those literals, conditional on the locally ported spectrum and calibration. The delta w mislabel remains critical.",
+      "gate": "gate3",
+      "source": "sub-audit chat_2ff7acdd-5ea3-2fff-5d5c-39e14969870e (gpt-6.2-sol) at e5abf442f40365783af180314b6cc04d45d56a8e"
+    },
+    {
+      "id": "SUB-G1-01",
+      "probe": 1,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Photon propagation does not force the cubic graviton coupling to vanish",
+      "audited_value": "a3 independent without matching",
+      "recomputed_value": {
+        "flat_graviton_quadratic_variation_of_curvature_cubed": "0",
+        "photon_group_velocities": [
+          "1 + 2*k*xi/M",
+          "1 - 2*k*xi/M"
+        ],
+        "differential_polarization_rotation": "-Dist*k1**2*xi/M + Dist*k2**2*xi/M",
+        "a3_zero_and_nonzero_share_observables": [
+          "1",
+          "1",
+          "0"
+        ],
+        "nonzero_xi_under_literal_bound": "327/200000000000000"
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "Two EFT choices with identical leading photon observables and different cubic graviton couplings.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-02",
+      "probe": 2,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "L-m1 crossing of the dispatch floor",
+      "audited_value": 302,
+      "recomputed_value": 302,
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "First mode below the dispatch floor 1.0396 is 302.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-03",
+      "probe": 2,
+      "severity": "CRITICAL",
+      "claim_audited": "Executive and lead range claims for all angular modes",
+      "audited_value": [
+        "(1.039596, 1.137058]",
+        "(1.0395957, 1.1370578]"
+      ],
+      "recomputed_value": {
+        "first_below_1.039596": 1213,
+        "exact_limit": "1.03959573497823481054115740036434234792462262",
+        "maximum_at_l2": "1.13705783513244432402939090664849944304255599"
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "The executive floor fails at 1213 and the alternate upper endpoint misses l = 2.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-04",
+      "probe": 3,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Projected Jacobiator and projected bracket flux are negatives",
+      "audited_value": "J + Q = 0",
+      "recomputed_value": {
+        "general_projected_jacobiator_plus_flux": [
+          "0",
+          "0",
+          "0"
+        ],
+        "example_projector": [
+          [
+            1,
+            0,
+            -2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "example_jacobiator": [
+          2,
+          2,
+          0
+        ],
+        "example_flux": [
+          -2,
+          -2,
+          0
+        ],
+        "action_remainder": "0",
+        "action_without_full_ward_hypothesis_example": {
+          "finite_W3": 1,
+          "Q_flux": 0
+        }
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "Bilinearity plus Jacobi gives the identity, including a witness with both terms nonzero.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-05",
+      "probe": 3,
+      "severity": "MAJOR",
+      "claim_audited": "Ward residual naming and scope of L-V2",
+      "audited_value": "W3 + Q-flux = 0 in every model",
+      "recomputed_value": {
+        "jacobiator_sum": 0,
+        "action_sum": "unprojected Ward residual"
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "The action Ward residual needs its full-action invariance premise.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-06",
+      "probe": 4,
+      "severity": "CRITICAL",
+      "claim_audited": "Track 4 Pantheon+ 95% exclusion flag (T4B-C1)",
+      "audited_value": {
+        "track4_q95": 0.0973,
+        "gate1_profile": 0.108
+      },
+      "recomputed_value": {
+        "delta_chi2_at_0p10": 2.2719829351669887,
+        "profile_95": 0.1083304465511774,
+        "deterministic_q95_beta_0p45": 0.10225239835952983
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/pantheon_results.json",
+      "notes": "Independent 95% profile bound 0.10833, with \u0394\u03c7\u00b2(0.10) = 2.2720.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-07",
+      "probe": 4,
+      "severity": "MAJOR",
+      "claim_audited": "Model dependence of the amplitude anchor (T4B-M1)",
+      "audited_value": {
+        "profile_without_planck_sigma8": 0.134
+      },
+      "recomputed_value": {
+        "beta_best": 0.0,
+        "chi2_min": 1422.3591899239398,
+        "delta_chi2_at_0p10": 1.5549860789988088,
+        "profile_95": 0.1340332572276644,
+        "profile_95_chi2_3p84": 0.1587665632422933
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/pantheon_results.json",
+      "notes": "Free amplitude moves the profile upper bound to 0.13403.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-08",
+      "probe": 5,
+      "severity": "CRITICAL",
+      "claim_audited": "Track 4 a3 measured verdict (T4C-C1)",
+      "audited_value": "data requires a3 = 0",
+      "recomputed_value": {
+        "dim5_linear_LIV_at_Wave10_Ms_falsified_by_GRB221009A": {
+          "value": true,
+          "line": 603
+        },
+        "dim5_linear_LIV_at_BridgeB_Mnew_falsified_by_GRB221009A": {
+          "value": true,
+          "line": 604
+        },
+        "dim6_quadratic_LIV_at_Wave10_Ms_compatible": {
+          "value": true,
+          "line": 605
+        },
+        "lorentz_invariant_a3_eq_0_required_by_data": {
+          "value": true,
+          "line": 607
+        }
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "The critical flag at Front C line 607 is literal True.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-09",
+      "probe": 6,
+      "severity": "CRITICAL",
+      "claim_audited": "v1 spin-cap and entropy claims (RPL-C1/C3)",
+      "audited_value": "P1 eliminated; Double Entropic Bound refutes volume law",
+      "recomputed_value": [
+        "spin cap and puncture inequality in premises; auxiliary Nat division is general",
+        "size comparison of two monomials with no entropy or physical state input"
+      ],
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "T1 assumes the spin cap and T7 has no entropy-bound premise or conclusion.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-10",
+      "probe": 6,
+      "severity": "CRITICAL",
+      "claim_audited": "v1 entropy-factor and regulator evidence (RPL-C2/C4)",
+      "audited_value": "Type II\u2081 cures entropy; four walls constrain induced alpha_CS",
+      "recomputed_value": {
+        "8": "existential S=0 and rank-one flag=false, both independent of any operator algebra",
+        "10": "free Pfaffian labels paired with two legitimate model witnesses"
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "Free labels and existential witnesses cannot demonstrate a physical factor or Pfaffian restriction.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-11",
+      "probe": 6,
+      "severity": "CRITICAL",
+      "claim_audited": "v1 reduction ledger (RPL-C5)",
+      "audited_value": "Physical input reduction 6 to 5 before uplift",
+      "recomputed_value": [
+        {
+          "k_BY": 36,
+          "alpha_prime": 20736,
+          "alpha_CS": 1,
+          "pfaff_D": 10,
+          "static_label": false
+        },
+        {
+          "k_BY": 1,
+          "alpha_prime": 576,
+          "alpha_CS": 1,
+          "pfaff_D": 4,
+          "static_label": true
+        }
+      ],
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "The ledger reduces literal counts. The named closure admits k_BY = 36 and 1 at fixed other locks.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-12",
+      "probe": 6,
+      "severity": "CRITICAL",
+      "claim_audited": "Four v1 reported negative controls (RPP-C1)",
+      "audited_value": "4/4 negative controls",
+      "recomputed_value": [
+        true,
+        true,
+        100,
+        4
+      ],
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "Two True literals, the inverse-scale ratio 100 and the radius ratio 4 are constructed to pass.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-13",
+      "probe": 6,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Gate 1 headline-level classification of lattice v1",
+      "audited_value": "6 outright in 17, 2 mixed cases",
+      "recomputed_value": {
+        "outright": {
+          "1": "spin cap and puncture inequality in premises; auxiliary Nat division is general",
+          "7": "size comparison of two monomials with no entropy or physical state input",
+          "12": "clock order can vary freely subject to sign, no clock observable tested",
+          "14": "injectivity carried by tag stored in the record",
+          "15": "definition expansion; no Pfaffian or interaction coefficient in conclusion",
+          "17": "arithmetic over six unconnected local numeral bindings"
+        },
+        "mixed": {
+          "8": "existential S=0 and rank-one flag=false, both independent of any operator algebra",
+          "10": "free Pfaffian labels paired with two legitimate model witnesses"
+        },
+        "also_contains_assumed_conjunct": [
+          16
+        ]
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "Six headline defects reproduce. T16 adds a partial restatement if every conjunct counts.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-14",
+      "probe": 7,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Lattice v2 Lean syntax, axioms, original mutations and link record count",
+      "audited_value": {
+        "theorems": 57,
+        "records": 21,
+        "mutants_rejected": 8
+      },
+      "recomputed_value": {
+        "theorems": 57,
+        "links": 21,
+        "unique_targets": 20,
+        "original_mutants": 8,
+        "new_rejected_mutants": 3,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/lean_results.json",
+      "notes": "57 clean declarations, 21 records targeting 20 declarations, and 11 false mutations rejected.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-15",
+      "probe": 7,
+      "severity": "MAJOR",
+      "claim_audited": "Lattice v2 edge typing and Ward/purity claim",
+      "audited_value": "21 checked typed edges including mixedness independence",
+      "recomputed_value": {
+        "mutation": "erase_monopole_to_purity_link",
+        "original": "m3.spec.C0 = 0 \u2227 m3.pure_corner = true",
+        "replacement": "m3.spec.C0 = 0 \u2227 m3.pure_corner = false",
+        "returncode": 0,
+        "warning_count": 0,
+        "error_count": 0,
+        "first_error": null
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/lean_results.json",
+      "notes": "Changing the purity witness still compiles. Named theorem checks give no physical purity link.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-16",
+      "probe": 8,
+      "severity": "CRITICAL",
+      "claim_audited": "Paper II v0.5.3 source mismatches (CIT-1/CIT-2)",
+      "audited_value": "Entropy nonnegativity equivalence and removal of rank-one projections",
+      "recomputed_value": {
+        "arxiv": "2608.27543v2",
+        "paper2_commit": "d0e2d6f",
+        "thm_7": [
+          "BR-BORN",
+          "BR-ENT",
+          "BR-ORME"
+        ],
+        "thm_9": [
+          "EQ-MEAS",
+          "EQ-LIND",
+          "EQ-HS"
+        ],
+        "thm_11": [
+          "CL-HBAR: small hbar",
+          "CL-HENT: high entropy",
+          "CL-CST: classical approximation"
+        ],
+        "paper2_conflicting_lines": [
+          583,
+          758,
+          762
+        ]
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "Theorems 7, 9 and 11 address orthogonal exclusivity, nonselective measurement and the classical limit.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-17",
+      "probe": 8,
+      "severity": "CRITICAL",
+      "claim_audited": "Paper II v0.5.3 Type II\u2081 claim (P2V-C2)",
+      "audited_value": "Finite block analogue certifies absence of rank-one projections",
+      "recomputed_value": 1,
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "The finite matrix block has a rank-one idempotent.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-18",
+      "probe": 8,
+      "severity": "MAJOR",
+      "claim_audited": "Gate 1 direct entropy contradiction subclaim (P2V-C1)",
+      "audited_value": "S_phys \u2265 0 contradicts negative \u0394S_II1",
+      "recomputed_value": "No equality of entropy variables in the manuscript",
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "Downgrade the contradiction component, while keeping the unsupported entropy bound CRITICAL.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-19",
+      "probe": 8,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "T4B-V2 and T4B-V1 supernova handling",
+      "audited_value": {
+        "pantheon_omega_m": 0.3314,
+        "des_omega_m": 0.3518
+      },
+      "recomputed_value": {
+        "pantheon": {
+          "omega_m": 0.33143081429699356,
+          "chi2": 1402.920825831463
+        },
+        "pantheon_legacy": {
+          "omega_m": 0.33170076246230507,
+          "chi2": 1402.9262814709293
+        },
+        "des_legacy": {
+          "omega_m": 0.35185689960323596,
+          "chi2": 1640.0999070008422
+        }
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/pantheon_results.json",
+      "notes": "Pantheon+ 1,590 selected rows and \u03a9m = 0.33143. DES total covariance yields 0.35186.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-20",
+      "probe": 8,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "T4B-V3 Model C background and corner portion of L-V2",
+      "audited_value": "Constant w_shift and full-sphere monopole",
+      "recomputed_value": {
+        "w_shift": "beta/3 + w",
+        "cap_factorization": "-u*(u - 2)*(3*u**2 - 6*u + 4)",
+        "full_sphere_legendre_integrals": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "Independent continuity equations and cap/monopole algebra reproduce.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-21",
+      "probe": 8,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "RPL-V1 v1 compile and T4B-V5 Planck distance constants",
+      "audited_value": "17 public declarations; CHW19 base flat LCDM constants",
+      "recomputed_value": {
+        "lean": 17,
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "cmb": {
+          "id": "CHW-2019",
+          "url": "https://arxiv.org/abs/1808.05724",
+          "locator": "Table 1, base flat LCDM, TT + TE + EE + lowE",
+          "means": [
+            1.7502,
+            301.471,
+            0.02236
+          ],
+          "errors_minus": [
+            0.0046,
+            0.09,
+            0.00015
+          ],
+          "errors_plus": [
+            0.0046,
+            0.089,
+            0.00015
+          ],
+          "correlations": [
+            [
+              1,
+              0.46,
+              -0.66
+            ],
+            [
+              0.46,
+              1,
+              -0.33
+            ],
+            [
+              -0.66,
+              -0.33,
+              1
+            ]
+          ]
+        }
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/lean_results.json",
+      "notes": "The v1 declarations compile cleanly. The base Planck means and correlations match CHW19 Table 1.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-22",
+      "probe": 8,
+      "severity": "MAJOR",
+      "claim_audited": "L-V1 physical SDP proof and description of the abstract triangle",
+      "audited_value": "P2S-C1 reproduced formally; reported triangle rejects (1,3)",
+      "recomputed_value": {
+        "box_count": 289,
+        "excluded_by_lean_triangle": 136,
+        "excluded_by_report_triangle": 136,
+        "point_1_3_passes_lean": false,
+        "point_1_3_passes_report": true
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/lean_results.json",
+      "notes": "Lean certifies a different toy triangle and conditional physical slice arithmetic. Regrade the physical proof.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-23",
+      "probe": 1,
+      "severity": "MAJOR",
+      "claim_audited": "Track 4 and Gate 1 IXPE interpretation (T4C-m2 subclaim)",
+      "audited_value": "7.6% detection at 2\u20138 keV, attributed to 2023 or alternatively 2025",
+      "recomputed_value": {
+        "Peirson_2023": "21.7% detection in selected 2\u20134 keV bin",
+        "Agudo_2025": "7.4% upper limit at 3 sigma in 2\u20138 keV"
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/literature_evidence.json",
+      "notes": "Neither primary source supports that detection-based bound.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-24",
+      "probe": 9,
+      "severity": "VERIFIED_PASS",
+      "claim_audited": "Ancestry of Gate 1 and the audited branches",
+      "audited_value": "Final and parent clean. Track 4 and Track 2 descend from quarantine.",
+      "recomputed_value": {
+        "quarantine_is_ancestor": {
+          "08845d8": false,
+          "bae4bee": false,
+          "a0a5f68": true,
+          "417c8be": true,
+          "d0e2d6f": false
+        },
+        "gate0_is_ancestor_of_final": true,
+        "final_parent": "bae4bee89e2826e11a491fa9f35ab43f1a2ce122",
+        "code_reference_lines": {
+          "test_wave14_gate1.py": [
+            354
+          ],
+          "audit_track4_front_bc/probes_front_bc.py": [
+            4,
+            60
+          ],
+          "audit_track4_front_bc/test_front_bc.py": [
+            3,
+            66
+          ],
+          "audit_lead/track4_split_probe.py": [
+            2,
+            35,
+            40
+          ],
+          "audit_revphys_paper2/probes_revphys_paper2.py": [
+            56,
+            57,
+            58,
+            77,
+            117,
+            156,
+            157,
+            267,
+            268,
+            269,
+            271,
+            272,
+            273,
+            274,
+            367,
+            372,
+            651,
+            681,
+            916,
+            977,
+            980,
+            985,
+            993,
+            1020,
+            1023,
+            1070,
+            1110,
+            1111,
+            1112,
+            1149,
+            1474,
+            1504,
+            1506,
+            1507
+          ],
+          "audit_revphys_paper2/test_revphys_paper2.py": [
+            316,
+            318,
+            319,
+            348,
+            361,
+            364,
+            492,
+            498,
+            499,
+            501
+          ],
+          "lattice_v2/build_lattice_v2.py": [
+            37,
+            96
+          ],
+          "audit_track4_front_a/probes_front_a.py": [
+            2,
+            5,
+            64,
+            66,
+            86,
+            974,
+            981,
+            982,
+            1004
+          ],
+          "audit_track4_front_a/test_front_a.py": [
+            78,
+            232
+          ],
+          "lattice_v2/wave14_reverse_physics_lattice_v2.lean": [
+            7
+          ],
+          "audit_revphys_paper2/paper2_only_cherry_pick_recipe.sh": [
+            42,
+            109,
+            110
+          ]
+        }
+      },
+      "evidence_file": "../wave15_track15a_gate1_subaudit/math_results.json",
+      "notes": "Pinned ancestry confirmed. No Track 2 dependency located.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-G1-25",
+      "probe": 9,
+      "severity": "MAJOR",
+      "claim_audited": "Portable suite and interpreter flakiness",
+      "audited_value": "91/91 on author's host; fatal crash on one earlier attempt",
+      "recomputed_value": [
+        {
+          "seed": 0,
+          "strict_warnings": true,
+          "exit_code": 1,
+          "passed": 89,
+          "failed": 2,
+          "skipped": 0,
+          "warnings": 0,
+          "errors": 0,
+          "fatal_interpreter_message": false,
+          "test_markers_before_abort": null,
+          "failing_tests": [
+            "test_recipe_refusals_and_shared_worktree_guard",
+            "test_results_json_is_strict_and_matches_a_live_rerun"
+          ],
+          "reported_duration_seconds": 703.23
+        },
+        {
+          "seed": 7,
+          "strict_warnings": false,
+          "exit_code": 1,
+          "passed": 89,
+          "failed": 2,
+          "skipped": 0,
+          "warnings": 0,
+          "errors": 0,
+          "fatal_interpreter_message": false,
+          "test_markers_before_abort": null,
+          "failing_tests": [
+            "test_recipe_refusals_and_shared_worktree_guard",
+            "test_results_json_is_strict_and_matches_a_live_rerun"
+          ],
+          "reported_duration_seconds": 661.84
+        },
+        {
+          "seed": 23,
+          "strict_warnings": false,
+          "exit_code": 139,
+          "passed": 0,
+          "failed": 0,
+          "skipped": 0,
+          "warnings": 0,
+          "errors": 0,
+          "fatal_interpreter_message": true,
+          "test_markers_before_abort": {
+            "passed": 50,
+            "failed": 2,
+            "skipped": 0
+          },
+          "failing_tests": [],
+          "reported_duration_seconds": null,
+          "relevant_crash_frames": [
+            "scipy/linalg/blas.py:373 in _get_funcs",
+            "scipy/linalg/lapack.py:1007 in get_lapack_funcs",
+            "scipy/linalg/blas.py:412 in getter",
+            "scipy/linalg/_decomp_cholesky.py:250 in _cho_solve",
+            "scipy/_lib/_util.py:1233 in wrapper",
+            "scipy/linalg/_decomp_cholesky.py:225 in cho_solve",
+            "audit_track4_front_bc/probes_front_bc.py:259 in __init__",
+            "audit_track4_front_bc/test_front_bc.py:118 in test_sn_only_controls_reproduce_live"
+          ]
+        }
+      ],
+      "evidence_file": "../wave15_track15a_gate1_subaudit/suite_results.json",
+      "notes": "Detached replay exposes the baked path guard defect and captures a native crash.",
+      "gate": "gate1",
+      "source": "sub-audit chat_cc08d82f-f6e4-70be-697c-3a243daee5ff (gpt-6.2-sol) at 5e78325d6c4d42b370f2b5c2a9afd8083443c42e"
+    },
+    {
+      "id": "SUB-A15-01",
+      "probe": "P1 wedge-square / Higgs count",
+      "severity": "CRITICAL",
+      "claim": "H^1(wedge^2 V*) = (0,1) on (3,4,4): one visible Higgs pair, no colour triplets (report headline; G4-01 'verified')",
+      "audited_value": {
+        "wedge2_Vdual_characters": [
+          0,
+          1
+        ],
+        "higgs_pairs": 1,
+        "triplet_pairs": 0
+      },
+      "recomputed_value": {
+        "raw_kernel": [
+          10,
+          11
+        ],
+        "twist_on_wedge2_Vdual": "-2 ntilde",
+        "wedge2_Vdual_characters": [
+          8,
+          9
+        ],
+        "higgs_pairs": 0,
+        "triplet_pairs": 1,
+        "full_five_sector_k4": {
+          "dc_like_triplets": 4,
+          "L_or_Hd_doublets": 3,
+          "Hu_doublets": 0,
+          "five_triplets": 1
+        },
+        "table3_models_under_consistent_rule": 0
+      },
+      "evidence_file": "../wave15_track15a_gate4_subaudit/cohomology_results.json",
+      "notes": "One convention end to end: det V_u = n1+n2 from the defining sequences on all branches, so V = V_u (x) chi_ntilde and wedge^2 V* = wedge^2 V_u* (x) chi_(-2 ntilde); BCDD Eq. (4.16) applies +2. Serre test on the 10 sector: minus twist reproduces = True, plus = False. Agrees with Track 15C, read only after this computation was fingerprinted.",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3"
+    },
+    {
+      "id": "SUB-A15-02",
+      "probe": "P1 evidence quality",
+      "severity": "MAJOR",
+      "claim": "Higgs count 'verified' (G4-01) by spectrum.py and Lean doublet_triplet_splitting",
+      "audited_value": "published kernel [10, 11] and +2(n1+n2) shift hard-coded in both",
+      "recomputed_value": "Lean theorem decides the arithmetic of its inputs; mutation M2 (the -2 rule) makes it false",
+      "evidence_file": "../wave15_track15a_gate4_subaudit/lean_results.json",
+      "notes": "The Gate 4 report discloses the imported character-10 kernel but not that the twist sign is inherited unchecked; the evidence certifies the input choice, not the Higgs count.",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3"
+    },
+    {
+      "id": "SUB-A15-03",
+      "probe": "P1 characters / Table 2",
+      "severity": "VERIFIED_PASS",
+      "claim": "Z12 characters, H^0(F), H^1(V) extras and Table 2 of BCDD for (3,4,4)",
+      "audited_value": {
+        "h1V_extras": true
+      },
+      "recomputed_value": {
+        "table2_matches_paper": true,
+        "h1V_extra_34": [
+          1,
+          3,
+          7,
+          9,
+          10,
+          11
+        ],
+        "table3_paper_rule_matches_paper": true
+      },
+      "evidence_file": "../wave15_track15a_gate4_subaudit/cohomology_results.json",
+      "notes": "Recomputed from the deck permutation (2.6) and the Q' relations; matches transcription.",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3"
+    },
+    {
+      "id": "SUB-A15-04",
+      "probe": "P1 18->21 map raw kernel",
+      "severity": "VERIFIED_PASS",
+      "claim": "raw kernel of the 18->21 map is {10, 11} (imported from BCDD Sec. 4.4)",
+      "audited_value": true,
+      "recomputed_value": {
+        "kernel_matches_paper": true,
+        "target_matches_paper": true
+      },
+      "evidence_file": "../wave15_track15a_gate4_subaudit/cohomology_results.json",
+      "notes": "Map derived as c_ij -> lambda_ij l_i l_j and evaluated exactly in Z[zeta_12]; the dispute is only the twist sign.",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3"
+    },
+    {
+      "id": "SUB-A15-05",
+      "probe": "P1 Smith form / torsion",
+      "severity": "VERIFIED_PASS",
+      "claim": "Smith form of g - I on the toric H_2 lattice is (1^7, 0): coinvariants Z, torsion-free; H^4 = Z",
+      "audited_value": {
+        "smith": true
+      },
+      "recomputed_value": {
+        "smith_g_minus_I": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "action_equal_up_to_transpose": true
+      },
+      "evidence_file": "../wave15_track15a_gate4_subaudit/cohomology_results.json",
+      "notes": "Gate 4's matrix is the transpose of this script's (column vs row images).",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3"
+    },
+    {
+      "id": "SUB-A15-06",
+      "probe": "P1 hidden E8' -> D8",
+      "severity": "VERIFIED_PASS",
+      "claim": "order-2 shift (0^7,1): 112 surviving roots (D8), 128 projected; 480 / 992 helicities; Kac census 270/262/236/7",
+      "audited_value": {
+        "surviving": 112,
+        "projected": 128
+      },
+      "recomputed_value": {
+        "surviving": 112,
+        "projected": 128,
+        "d8": true,
+        "classes": 270,
+        "with_u1": 262,
+        "faithful": 236,
+        "semisimple": 7,
+        "lambda_over_M_D8": 0.023754310879101185
+      },
+      "evidence_file": "../wave15_track15a_gate4_subaudit/cohomology_results.json",
+      "notes": "All 240 roots enumerated; Kac labels with marks (1,2,3,4,6,5,4,3,2).",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3"
+    },
+    {
+      "id": "SUB-A15-07",
+      "probe": "P1 two-loop running",
+      "severity": "VERIFIED_PASS",
+      "claim": "alpha_s(MZ) = 0.120748, alpha1-alpha2 crossing 1.5613e16 GeV, a3^-1 - a1^-1 = 0.19457",
+      "audited_value": {
+        "alpha_s_MZ": 0.120748,
+        "sin2w_MZ": 0.231225,
+        "crossing_GeV": 1.5613e+16,
+        "a3_minus_a1_at_crossing": 0.19457
+      },
+      "recomputed_value": {
+        "alpha_s_MZ": 0.12074818386972479,
+        "sin2w_MZ": 0.23122512555602162,
+        "crossing_GeV": 1.5612818619045268e+16,
+        "a3_minus_a1_at_crossing": 0.19456854600825224
+      },
+      "evidence_file": "../wave15_track15a_gate4_subaudit/rge_results.json",
+      "notes": "Own coefficients (b re-derived from field content) and own RK4; |d alpha_s| = 1.8e-07. Assumption-driven control: alpha_s spans 0.1104-0.1230 over M_SUSY, tan beta, Yukawas, loop order; the Z12 vacuum fixes none of the inputs.",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3"
+    },
+    {
+      "id": "SUB-A15-08",
+      "probe": "P1 no-scale algebra",
+      "severity": "VERIFIED_PASS",
+      "claim": "V = F(S,U)/(2t)^3, stationary only at F = 0 with zero t-curvature; dilaton runaway -(4a^2s^2+1)/[s(2as+1)]",
+      "audited_value": "posited V = u/(2t)^3",
+      "recomputed_value": {
+        "t_block_equals_3WWb": true,
+        "V_times_(T+Tb)^3_T_independent": true,
+        "F_matches_sum_of_squares": true,
+        "stationary_forces_F_zero": true,
+        "log_derivative_matches_gate4": true
+      },
+      "evidence_file": "../wave15_track15a_gate4_subaudit/noscale_results.json",
+      "notes": "tree-level K with one overall T, W independent of T, no D-terms, no T-dependent uplift or threshold/alpha' corrections; says nothing about stabilisation once those are added",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3"
+    },
+    {
+      "id": "SUB-A15-09",
+      "probe": "P1 no-scale evidence",
+      "severity": "MINOR",
+      "claim": "'exact T derivatives' (G4-04)",
+      "audited_value": "hidden_moduli.py posits potential = u/(2t)^3",
+      "recomputed_value": "cancellation derived from K and W in probe_noscale.py",
+      "evidence_file": "../wave15_track15a_gate4_subaudit/noscale_results.json",
+      "notes": "Conclusion stands; Gate 4's own code assumed the form it reports as derived.",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3"
+    },
+    {
+      "id": "SUB-A15-10",
+      "probe": "P2 finite-cone near-feasibility",
+      "severity": "VERIFIED_PASS",
+      "claim": "heterotic tree point numerically near-feasible at R=6 (Solved) and R=8 (AlmostSolved); g0=50 exactly outside",
+      "audited_value": {
+        "R6": {
+          "status": "Solved",
+          "equality_residual": 5.96e-07
+        },
+        "R8_two_grids": {
+          "status": "AlmostSolved",
+          "equality_residuals": [
+            5.16e-05,
+            3.82e-06
+          ],
+          "fine_grid_min_scalar_weight": -1.45e-06,
+          "fine_grid_min_psd_eig": -6.35e-07
+        },
+        "gate4_own_hedge": "numerical near-feasibility, not exact primal witnesses or a continuum certificate"
+      },
+      "recomputed_value": {
+        "max_phase1_relative_tree": 3.09694193693251e-08,
+        "g0_50_exact_b_dot_y": {
+          "R6_gate4grid": -45.55578619511313,
+          "R8_gate4fine": -86.58812820950216,
+          "R8_default": -104.56595778951095
+        }
+      },
+      "evidence_file": "../wave15_track15a_gate4_subaudit/sdp_results.json",
+      "notes": "Gate 4 itself says these are not exact witnesses; that hedge is correct.",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3"
+    },
+    {
+      "id": "SUB-A15-11",
+      "probe": "P2 right-hand side",
+      "severity": "MINOR",
+      "claim": "Gate 4's 'heterotic point' is v_pole + g0 v_g0 with g0 = 2 zeta(3) + 1",
+      "audited_value": "no massless-dilaton term",
+      "recomputed_value": {
+        "v_dil_over_b": [
+          0.03476786738860546,
+          0.08619427459839489,
+          0.07343375719631669
+        ]
+      },
+      "evidence_file": "../wave15_track15a_gate4_subaudit/sdp_results.json",
+      "notes": "main's build_heterotic_uv_mp adds v_dil (c1 += int p^2/2, c5 += 1); both RHS are equally near-feasible, so no verdict changes, but the tested point is mislabelled.",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3"
+    },
+    {
+      "id": "SUB-A15-12",
+      "probe": "P2 inside vs outside",
+      "severity": "MINOR",
+      "claim": "(question of this audit; Gate 4 makes no inside/outside claim)",
+      "audited_value": null,
+      "recomputed_value": {
+        "call": "UNDECIDED: boundary-degenerate (no exact certificate either way)",
+        "max_margin_tau_tree": -1.4256636516675304e-05,
+        "strict_farkas_min_bhat_dot_y": 1.5591174787744737e-07,
+        "exact_correction_rel_size_min": 12.86681681172005
+      },
+      "evidence_file": "../wave15_track15a_gate4_subaudit/sdp_results.json",
+      "notes": "No exact Farkas separator (strict LP optimum b_hat.y > 0), no uniform interior margin (tau* < 0), and exact rational correction of the phase-1 point fails (corrections exceed weights): boundary-degenerate at 1e-8. [Sub-audit grade OPEN carried as MINOR: the audited claim stands; the question stays open.]",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3",
+      "sub_audit_severity": "OPEN"
+    },
+    {
+      "id": "SUB-A15-13",
+      "probe": "P3 Lean mechanics",
+      "severity": "VERIFIED_PASS",
+      "claim": "Gate4.lean: nine theorems, pure Init, clean axioms",
+      "audited_value": "nine checked declarations",
+      "recomputed_value": {
+        "returncode": 0,
+        "warnings": 0,
+        "axioms_clean": true,
+        "mutations_killed": "10/10"
+      },
+      "evidence_file": "../wave15_track15a_gate4_subaudit/lean_results.json",
+      "notes": "Offline v4.36.0; every theorem is live under a targeted mutation.",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3"
+    },
+    {
+      "id": "SUB-A15-14",
+      "probe": "P3 integral_chern_anomaly scope",
+      "severity": "MINOR",
+      "claim": "Lean checks the integral Chern anomaly",
+      "audited_value": "hypotheses 12*x = 0 over Int",
+      "recomputed_value": "premise encodes x = 0",
+      "evidence_file": "../wave15_track15a_gate4_subaudit/lean_results.json",
+      "notes": "hypotheses 12*x = 0 over Int encode the conclusion x = 0; the geometric content (H^4 torsion-free, flat class 12-torsion) is assumed, not proved; H_2 = Z is supported by A15-05.",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3"
+    },
+    {
+      "id": "SUB-A15-15",
+      "probe": "P1 string scale side check",
+      "severity": "MINOR",
+      "claim": "illustrative M_string = 1.73e18 GeV and v < 6.25 from G_N = alpha' g^2/(8 pi)",
+      "audited_value": {
+        "M_s_GeV": 1.73e+18,
+        "v_upper": 6.25
+      },
+      "recomputed_value": {
+        "M_s_GeV": 8.631850253909864e+17,
+        "v_upper": 24.999999999999996,
+        "standard_reproduces_kaplunovsky_5.27e17": true
+      },
+      "evidence_file": "../wave15_track15a_gate4_subaudit/string_scale_results.json",
+      "notes": "factor 2 in M_s (8.6e17 GeV, not 1.73e18) and factor 4 in the volume bound (v < 25, not 6.25); illustrative numbers only, no Gate 4 verdict depends on them",
+      "gate": "gate4",
+      "source": "sub-audit chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0 (claude-opus-5.5) at e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3"
+    },
+    {
+      "id": "SUB-G5A-01",
+      "probe": "P1 Gate 5a pole bound",
+      "severity": "VERIFIED_PASS",
+      "claim": "y . grad log Pf = P = 8(N^2-1) exactly, so the radial log drift is at least P/r - O(r)",
+      "audited_value": "P = 24 (SU(2)), 64 (SU(3))",
+      "recomputed_value": "Euler residual <= 9.2e-15; min r|grad log Pf|/P = 1.179 (SU2), 1.232 (SU3); r x radial drift at r = 0.1: 23.98, 63.97",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p1_ikkt_results.json",
+      "notes": "Own octonion SO(9) gammas, randomly rotated su(N) basis and Parlett-Reid Pfaffian; random linear pencils also obey the identity.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G5A-02",
+      "probe": "P1 Gate 5a drift tail exponent",
+      "severity": "MINOR",
+      "claim": "The pole supplies an algebraic lower bound on the physical drift-tail probability",
+      "audited_value": "tail exponent D + P = 54 (SU(2)), 144 (SU(3))",
+      "recomputed_value": "bound reproduced: P(|drift| > K) >~ K^-54 and K^-144",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p1_ikkt_results.json",
+      "notes": "Mathematically correct but invisible at any feasible sample size; it cannot account for the fitted positive Pareto shapes, which remain descriptive (the audited text says so). Wording should not suggest the bound explains the observed tails.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G5A-03",
+      "probe": "P1 Gate 5a SU(2) exact reference and spectral rule (real part)",
+      "severity": "VERIFIED_PASS",
+      "claim": "Deformed SU(2) spectral rule reproduces the exact finite-regulator temporal extent",
+      "audited_value": "reference 0.0538362979 (SE 9.9e-9); tilted 8 x 2^17 rule 0.05383298 +- 3.28e-5",
+      "recomputed_value": "exact 0.0538362971133 (quadrature spread 8.2e-13); reference - exact = 7.7e-10; rule - exact = -0.101 SE; own raw 27-dim spatial sampling 0.053877 +- 7.3e-05 (+0.55 SE)",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p1_ikkt_results.json",
+      "notes": "Closed form Pf = c det(G_s - t t^T)^4 checked against the 48x48 Pfaffian (spread 9e-15). The audited reference differs from this audit's converged value by 7.7e-10, which matches this audit's order-80 truncation error; immaterial at the 3.3e-5 test precision.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G5A-04",
+      "probe": "P1 Gate 5a complex N=2 reference (lead's added probe)",
+      "severity": "VERIFIED_PASS",
+      "claim": "Gate 5a '0.00616% match' of the deformed spectral rule to the exact N=2 reference <Tr X0^2/N>",
+      "audited_value": "0.053833 +- 0.000033 vs 0.05383630 (real parts); stored Im -0.0401222 +- 0.0000136 vs reference -0.0401134",
+      "recomputed_value": "(1) exact value is complex: 0.0538362971 -0.0401134223i, |Im/Re| = 0.745, arg = -36.69 deg; contour independence 1.6e-12; opposite e^(iS) sign gives the conjugate to 1.6e-12. (2) the tilted rule reports Im and matches it: z_re = -0.101, z_im = -0.646, joint chi2(2) p = 0.81, complex relative error 1.40e-04; HMC arms also report Im (floor 0.30 z_im +0.68, floor 0.16 z_im +1.33 block SE). (3) four phase-dropping estimators miss the real part by 18-90% (290-1485 tilted-rule SE); none passes the audited rule even at HMC-size SE.",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p1b_complex_reference.json",
+      "notes": "Own convention: Pf(M) exp(-S_b), c_ss = 1-i, c_0s = 1+i, m^2 = 1 (e^{+iS_L} with damping), real or tilted contour. The real-part agreement at SE 3.3e-5 is a discriminating test, and the imaginary part is reported and agrees, so the complex match is verified; the pass flag itself is real-only (G5A-05). Track 15E's quoted value differs from this audit's by 7.9e-10 (Re), 3.0e-10 (Im); 15E's own replay (0.0538362820 - 0.0401134069i) differs by 1.6e-8, consistent with quadrature truncation. Compared only after recomputation.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G5A-05",
+      "probe": "P1 Gate 5a pass rule uses the real part only",
+      "severity": "MINOR",
+      "claim": "su2_independent_spectral_crosscheck = pass; headline '0.00616%' relative error",
+      "audited_value": "contours.py comparison(): relative = |re - target|/|target| <= 0.02 and |re - target|/SE < 1.5",
+      "recomputed_value": "real-part relative error 6.16e-5 for an observable with |Im/Re| = 0.75; complex relative error 1.40e-04; the HMC comparison_to_exact flags use the same real-only rule",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p1b_complex_reference.json",
+      "notes": "Latent: an estimator with a wrong imaginary part would still set the flag, and the audited test asserts only the stored flag (G6T-01). Fix: state the agreement as complex (Re -0.10 SE, Im -0.65 SE) and make the flag test both components.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G5A-06",
+      "probe": "P1 Gate 5a HMC 2% criterion",
+      "severity": "MINOR",
+      "claim": "Floor 0.30 HMC passes and floor 0.16 misses the 2% point criterion",
+      "audited_value": "floor 0.16: 2.94% off (SE/mean 0.20); floor 0.30: 0.50% off (SE/mean 0.16)",
+      "recomputed_value": "probability that an unbiased estimator with these SEs lands within 2%: 0.078 and 0.098",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p1_ikkt_results.json",
+      "notes": "The 2% criterion cannot discriminate at this precision; both arms agree with the exact value within 0.2 SE (real) and 1.4 SE (imaginary, block SE). Neither 'pass' nor 'miss' carries information.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G5A-07",
+      "probe": "P1 Gate 5a SU(4) spin-3/2 saddles",
+      "severity": "VERIFIED_PASS",
+      "claim": "Two non-Abelian SU(4) stationary orbits pass the full-gradient test (RMS ~1.7e-15)",
+      "audited_value": "gradient RMS 2.57e-15 and 1.70e-15; 33 near-null Hessian directions; Delta Re S_eff = 46.7563424067",
+      "recomputed_value": "own construction: gradient RMS 8.2e-15 and 6.3e-15 (1e-3 perturbation of u raises it to 6.2e-03); 33 and 33 null directions, gap ratio > 1e9; min resolved SV 2.34053, 6.98650; Delta Re S_eff = 46.7563424067",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p1_ikkt_results.json",
+      "notes": "Saddle equation 2(1-i)u^2 + u - 2 = 0 and orbit dimension 15+36-15-3 = 33 rederived. Im S_eff of both saddles differs from the audited value by the same pi (Pfaffian sign branch); the difference 7.0825 agrees. Stationarity only: intersection numbers and dominance of the full integral are not established.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G5A-08",
+      "probe": "P1 Gate 5a 1D thimble / Stokes argument",
+      "severity": "VERIFIED_PASS",
+      "claim": "On the radial slice the positive line has intersection numbers (1, 0) with the two roots for 0 <= s <= 1",
+      "audited_value": "|u| < 1.3; Im-gap change <= 2 x 30 x 1.3^2 = 101.4 < 60 pi",
+      "recomputed_value": "max |u| = 1.2808; actual max gap change 19.65; min |Im S gap| over s and sheets 168.85; line integral / thimble integral - 1 = 2.4e-06",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p1_ikkt_results.json",
+      "notes": "Numerical steepest-descent integration confirms the coefficient on the slice; track15a_restatements.lean proves 2x^2 <= 2 + x, x >= 0 => x < 13/10 and 101.4 < 60 pi from pi >= 3. Transverse gauge-fixed flows of the full IKKT integral remain open, as the audited text states.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G5A-09",
+      "probe": "P1 Gate 5a provenance consistency",
+      "severity": "MINOR",
+      "claim": "Report prose resolves the radial-slice intersection; ledger and JSON say unresolved; ledger quotes the SU(2) pass in real parts",
+      "audited_value": "ikkt_results.json su4.intersection_numbers = null; decisions.tsv: 'intersection unresolved'; 'real extent 0.05383298 vs 0.05383630'",
+      "recomputed_value": "radial-slice result reproduced (G5A-08); full-integral intersection indeed unresolved",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p1_ikkt_results.json",
+      "notes": "Wording: label the radial-slice coefficient explicitly in JSON and the ledger, and quote the complex comparison.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G5A-10",
+      "probe": "P1 Gate 5a status",
+      "severity": "VERIFIED_PASS",
+      "claim": "Gate 5a holds (not pass); Gate 5b stays locked",
+      "audited_value": "gate_5a.verdict = hold; su3_certified_exact_reference = false; su4_intersection_and_dominance_resolved = false",
+      "recomputed_value": "every reproduced piece supports hold: SU(2) passes, the SU(4) saddles are stationary only, the HMC 2% criterion is uninformative, the drift pole is real",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p1_ikkt_results.json",
+      "notes": "SU(3) spectral overlap (ESS 2.76) and the HMC chains were not recomputed here; the SU(3) flag is stored false by the audited run. Recommendation: HOLD.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6D-01",
+      "probe": "P2 Gate 6 loader and manifest vs Gate 0",
+      "severity": "VERIFIED_PASS",
+      "claim": "The 27-file Gate 0 manifest and its loader are byte-identical to the requested source",
+      "audited_value": "SHA-256 4ede505d... (loader), 7a7e3271... (manifest)",
+      "recomputed_value": "byte-identical: True / True; 27/27 cached files match SHA-256 and size",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p2_data_fidelity_results.json",
+      "notes": "Cache present; nothing re-downloaded. DESI DR2 means agree with the published table.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6D-02",
+      "probe": "P2 Gate 6 tamper detection",
+      "severity": "VERIFIED_PASS",
+      "claim": "The hardened loader rejects modified or missing files",
+      "audited_value": "loader asserts SHA-256 and size",
+      "recomputed_value": "flipped byte -> AssertionError; missing file -> FileNotFoundError; untouched file -> accepted",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p2_data_fidelity_results.json",
+      "notes": "Run on a temporary copy of the cache.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6D-03",
+      "probe": "P2 Gate 6 DES-SN5YR covariance handling",
+      "severity": "VERIFIED_PASS",
+      "claim": "Fits use a valid full SN covariance (1,829 DES-SN5YR or 1,590 Pantheon+ rows)",
+      "audited_value": "cov_tot = cov_sys + diag(MUERR_FINAL^2); Pantheon+ zHD > 0.01",
+      "recomputed_value": "cov_sys is indefinite (832 negative eigenvalues, min -6.51e-04 = -0.30 x smallest err^2) but cov_tot is positive definite (min eig 2.23e-03, condition 9.07e+07); Pantheon+ subset 1590 rows, min eig 8.07e-04",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p2_data_fidelity_results.json",
+      "notes": "Only cov_tot enters the likelihood; the indefinite systematic block is harmless there but must not be used on its own.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6D-04",
+      "probe": "P2 GWOSC supplement provenance",
+      "severity": "MINOR",
+      "claim": "H1/L1 strain placed in a separate SHA-256 pinned cache",
+      "audited_value": "gwosc_supplement.json (outside the Gate 0 manifest)",
+      "recomputed_value": "6/6 SHA-256 matches; 4/4 strain URLs listed in the pinned event JSON",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p2_data_fidelity_results.json",
+      "notes": "Pinned outside the Gate 0 manifest and loader; remote bytes were not re-fetched here.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6F-01",
+      "probe": "P3 Gate 6 best-fit chi2 table",
+      "severity": "VERIFIED_PASS",
+      "claim": "chi2 Lambda/CPL/thawing for DESI DR2/DR1 x DES-SN5YR/Pantheon+ with SDSS f sigma8 and Planck compressed prior",
+      "audited_value": "DR2 DES-SN5YR: 1667.01/1649.07/1656.39; DR1 DES-SN5YR: 1666.91/1651.76/1658.50; DR2 Pantheon+: 1423.27/1415.76/1420.21; DR1 Pantheon+: 1424.22/1418.07/1422.28",
+      "recomputed_value": "own likelihood reproduces all 12 best fits within 9.1e-07; Delta AIC / Delta BIC within 1.1e-07; ordering Lambda > thawing > CPL in every combination: True",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p3c_fit_analysis.json",
+      "notes": "Own distances, growth ODE, analytic SN intercept and sigma8 profiling; Planck R, l_A, omega_b means, errors and correlations equal Chen-Huang-Wang 2018 Table I (arXiv 1808.05724). BIC uses n = scalar data-vector length (1848 / 1847 / 1609 / 1608) and is heuristic for correlated data, as disclosed.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6F-02",
+      "probe": "P3 Gate 6 thawing amplitude",
+      "severity": "VERIFIED_PASS",
+      "claim": "Thawing best fit and posterior interval of A",
+      "audited_value": "DR2 DES-SN5YR: best 0.1470, median 0.1475 [0.1028, 0.1921]; DR1 Pantheon+: best 0.0676, median 0.0730 [0.0319, 0.1183]",
+      "recomputed_value": "profile likelihood: DR2 DES-SN5YR A = 0.1470, Delta chi2 = 1 interval [0.1023, 0.1912]; DR1 Pantheon+ A = 0.0676 [0.0192, 0.1156]; Delta chi2(A = 0) = 10.62, 1.94",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p3c_fit_analysis.json",
+      "notes": "Profile and posterior agree for DR2 DES-SN5YR; for DR1 Pantheon+ the posterior lower edge sits above the profile edge, as expected near the A >= 0 boundary. Delta chi2 of 1.94-10.62 is a preference of 1.4-3.3 sigma for one extra parameter, not a detection.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6F-03",
+      "probe": "P3 Gate 6 SDSS f sigma8 / DESI BAO double counting",
+      "severity": "MINOR",
+      "claim": "Primary likelihood adds SDSS DR12 f sigma8 to DESI BAO with no cross-covariance (disclosed)",
+      "audited_value": "no DESI-SDSS cross-covariance; SDSS BAO not re-added",
+      "recomputed_value": "dropping f sigma8 shifts Delta chi2 vs Lambda by at most 0.28 (thawing <= 0.014); an assumed cross-correlation rho = +-0.3 shifts it by at most 1.16",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p3c_fit_analysis.json",
+      "notes": "The overlap is real (BOSS volume) but does not drive the model preference. rho = +-0.3 is a stress assumption, not a published covariance.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6F-04",
+      "probe": "P3 Gate 6 MCMC convergence",
+      "severity": "MINOR",
+      "claim": "Largest split ensemble-mean R-hat 1.072; minimum 43.1 steps per autocorrelation time",
+      "audited_value": "R-hat 1.072; N/tau 43.1 (four CPL fits < 50)",
+      "recomputed_value": "audited statistic reimplemented: 1.0724; rank-normalised split R-hat max 1.033 (60/60 above 1.01, 0 above 1.05); min N/tau 43.1; ensemble medians agree within 0.106 posterior SD",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p3b_chain_diagnostics.json",
+      "notes": "Every parameter fails the modern 1.01 R-hat target, so posterior intervals carry finite-chain error of order 0.1 SD; disclosed in the audited text. The best-fit chi2 table does not depend on the chains (G6F-01).",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6G-01",
+      "probe": "P4 GWOSC event parameters",
+      "severity": "VERIFIED_PASS",
+      "claim": "Templates use the catalog remnants of GW190519_153544 (GWTC-2.1) and GW200208_222617 (GWTC-3)",
+      "audited_value": "detector masses 145.0, 101.26; spins 0.82 (declared benchmark), 0.83",
+      "recomputed_value": "pinned JSON = catalog tables: GW190519 M_f 100.0, z 0.45, chi_f 0.79 [0.67, 0.86]; GW200208 M_f 61.0, z 0.66, chi_f 0.83 [0.57, 0.97]; detector masses 145.00, 101.26",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p4_gwosc_results.json",
+      "notes": "Checked against GWTC-2.1 Table VIII and GWTC-3 Table IV. GWTC-3 flags GW200208_222617 as multimodal with network SNR 7.4, so its medians are a weak template anchor.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6G-02",
+      "probe": "P4 GWOSC echo delays",
+      "severity": "VERIFIED_PASS",
+      "claim": "First-arrival delays 0.7305 s and 0.5159 s for a wall one Planck proper length outside the horizon",
+      "audited_value": "0.730457 s, 0.515871 s",
+      "recomputed_value": "0.730457 s, 0.515871 s from an independent Kerr tortoise integration",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p4_gwosc_results.json",
+      "notes": "Spin-control delays (0.79, 0.57, 0.97) also reproduced to < 1e-11 s.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6G-03",
+      "probe": "P4 GWOSC ringdown frequency and delay convention",
+      "severity": "MINOR",
+      "claim": "Ringdown frequencies 133.30 Hz and 193.06 Hz",
+      "audited_value": "133.30 Hz, 193.06 Hz (Berti-Cardoso-Will fit)",
+      "recomputed_value": "Leaver continued fraction: 133.61 Hz, 193.65 Hz (fit -0.23%, -0.31%); fit error +0.72% at a = 0.57 and -0.44% at a = 0.97; delay measured from the photon orbit instead of r* = 0 is shorter by 6.2 ms and 4.6 ms",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p4_gwosc_results.json",
+      "notes": "Both are unstated conventions; the offsets are inside the +-98.7 / +-72.9 ms search windows, so they move but do not invalidate the window placement. Template spectral peak M omega 0.606 / 0.614 vs Leaver 0.600 / 0.607.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6G-04",
+      "probe": "P4 GWOSC nominal echo p-values",
+      "severity": "MAJOR",
+      "claim": "Both events 'showed no significant first-echo excess'; nominal off-source p = 0.151 and 0.945",
+      "audited_value": "p = 0.151 (GW190519), 0.945 (GW200208), 72 off-source windows",
+      "recomputed_value": "independent matched filter (4 s Welch PSD): p = 0.041 and 0.959; over 16 analysis variants p ranges 0.014-0.110 (GW190519) and 0.288-0.959 (GW200208); near-merger control windows reach p = 0.014 and 0.014",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p4_gwosc_results.json",
+      "notes": "The audited GW190519 value lies outside every variant of an independent implementation, and the result moves across 0.05 with the PSD segment length. Off-source windows far from the merger do not calibrate the near-merger region. 'No significant excess' is not established as a calibrated statement; injection recovery (90.3% / 88.9%) was not audited.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6G-05",
+      "probe": "P4 GWOSC 'verified' wording and detector timing",
+      "severity": "MINOR",
+      "claim": "Two events 'passed the waveform grid control'; verified echo replay",
+      "audited_value": "grid overlaps > 0.99999999; SHA-pinned inputs",
+      "recomputed_value": "'verified' covers grid convergence and input pinning only; one common time offset is applied to H1 and L1, ignoring up to 10 ms of inter-site delay (about one damping time, 9.6 / 6.8 ms)",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p4_gwosc_results.json",
+      "notes": "Wording and a sensitivity loss, not a false-positive mechanism.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6L-01",
+      "probe": "P5 audited Lean file",
+      "severity": "VERIFIED_PASS",
+      "claim": "Lean 4.36.0 compiles with zero warnings and no placeholders; dependencies confined to standard axioms",
+      "audited_value": "4 theorems (radial orders, saddle equivalence, passive pole, thawing factorisation)",
+      "recomputed_value": "returncode 0, warnings 0, sorry 0; axioms standard only: True; 7/7 statement mutations rejected; non-vacuity instances compile: True",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p5_lean_tests_results.json",
+      "notes": "Compiled offline in a temporary directory from the committed bytes.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6L-02",
+      "probe": "P5 audited Lean scope",
+      "severity": "MINOR",
+      "claim": "'The Lean file certifies the cleared-denominator radial, passive-pole, and thawing algebra'",
+      "audited_value": "statements over Int / Nat",
+      "recomputed_value": "saddle equivalence is a factor-60 identity over Int with no instance at the complex root; passive_pole proves (g_n gamma)^2 <= g_d^2 (gamma^2 + delta^2) for 0 <= g_n <= g_d, i.e. |R| <= 1, with no causality (gamma > 0) hypothesis; the thawing identity is a ring identity, and monotonicity on a, t > 0 is not stated",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p5_lean_tests_results.json",
+      "notes": "Accurately described as algebra only in the audited text; the docstring 'causal' is not encoded.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6T-01",
+      "probe": "P5 audited tests re-read stored results",
+      "severity": "MAJOR",
+      "claim": "The offline suite (12 tests) verifies the Gate 5/6 results",
+      "audited_value": "baseline: 12 passed in 13.43s",
+      "recomputed_value": "3/4 JSON mutations still pass: Lambda chi2 + 100 applied consistently, tilted-rule Re set to 0.06 with its flag kept, GW190519 p set to 0.001 with grid match 0.981; only 'thawing worse than Lambda' is caught",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p5_lean_tests_results.json",
+      "notes": "No Gate 6 chi2, SU(2) spectral value or GW p-value is recomputed by the suite; the R-hat bound 1.08 sits just above the observed 1.072. The suite cannot be cited as verification of these numbers.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    },
+    {
+      "id": "SUB-G6T-02",
+      "probe": "P5 audited deliverable hygiene",
+      "severity": "VERIFIED_PASS",
+      "claim": "Both PDFs embed only ArialMT and Arial-BoldMT; zero occurrences of the prohibited token",
+      "audited_value": "audited test uses a case-sensitive byte match",
+      "recomputed_value": "case-insensitive scan of 31 committed files: 0 hits; PDF fonts Arial only: True; strict JSON: True; decisions.tsv duplicate rows: 0",
+      "evidence_file": "../wave15_track15a_gate56_subaudit/p6_hygiene_results.json",
+      "notes": "The case-sensitive test is a latent weakness only; nothing is currently missed.",
+      "gate": "gate5a_6",
+      "source": "sub-audit chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1 (claude-opus-5.5) at 3386a51adb4ae288a2d6f403dff9ca5f9260825b"
+    }
+  ],
+  "sub_audits": [
+    {
+      "gate": "gate3",
+      "chat_id": "chat_2ff7acdd-5ea3-2fff-5d5c-39e14969870e",
+      "model": "gpt-6.2-sol",
+      "branch": "research/wave15-track15a-gate3-subaudit-2026-12-02",
+      "sha": "e5abf442f40365783af180314b6cc04d45d56a8e",
+      "folder": "../wave15_track15a_gate3_subaudit",
+      "mirror": "wave15-track15a-gate3-subaudit-2026-12-02",
+      "pytest": "11 passed, 0 failed, 0 skipped, 0 warnings",
+      "recommendation": "HOLD",
+      "status": "imported"
+    },
+    {
+      "gate": "gate1",
+      "chat_id": "chat_cc08d82f-f6e4-70be-697c-3a243daee5ff",
+      "model": "gpt-6.2-sol",
+      "branch": "research/wave15-track15a-gate1-subaudit-2026-12-02",
+      "sha": "5e78325d6c4d42b370f2b5c2a9afd8083443c42e",
+      "folder": "../wave15_track15a_gate1_subaudit",
+      "mirror": "wave15-track15a-gate1-subaudit-2026-12-02",
+      "pytest": "10 passed, 0 failed, 0 skipped, 0 warnings",
+      "recommendation": "HOLD",
+      "status": "imported"
+    },
+    {
+      "gate": "gate4",
+      "chat_id": "chat_cea25f53-cbe4-a7be-762f-7acfe45eafa0",
+      "model": "claude-opus-5.5",
+      "branch": "research/wave15-track15a-gate4-subaudit-2026-12-02",
+      "sha": "e1c70d6fb30e86b01dcb1f127bcada5785a7e8b3",
+      "folder": "../wave15_track15a_gate4_subaudit",
+      "mirror": "wave15-track15a-gate4-subaudit-2026-12-02",
+      "pytest": "17 passed, 0 failed, 0 skipped, 0 warnings",
+      "recommendation": "HOLD the (3,4,4) visible-sector branch (sub-audit); KILL is the user's decision",
+      "lean": "Gate4.lean: 0 warnings, no sorry, axioms propext and Quot.sound, 10/10 mutations rejected; Gate4AuditTwist.lean: pure Init, no axioms",
+      "twist_sign_lead_position": "-2 ntilde",
+      "status": "imported"
+    },
+    {
+      "gate": "gate5a_6",
+      "chat_id": "chat_e46e8bd5-dfbb-39fe-3c19-ccf8f2ad25d1",
+      "model": "claude-opus-5.5",
+      "branch": "research/wave15-track15a-gate56-subaudit-2026-12-02",
+      "sha": "3386a51adb4ae288a2d6f403dff9ca5f9260825b",
+      "folder": "../wave15_track15a_gate56_subaudit",
+      "mirror": "wave15-track15a-gate56-subaudit-2026-12-02",
+      "pytest": "21 passed, 0 failed, 0 skipped, 0 warnings",
+      "recommendation": "Gate 5a HOLD (as Gate 5a itself states); Gate 6 chi2 table PASS; Gate 6 GW echo p-values HOLD (not certified)",
+      "lean": "audited wave14_gate5_6.lean: 0 warnings, 0 sorry, standard axioms, 7/7 mutations rejected; own restatements compile",
+      "status": "imported"
+    }
+  ]
+}
