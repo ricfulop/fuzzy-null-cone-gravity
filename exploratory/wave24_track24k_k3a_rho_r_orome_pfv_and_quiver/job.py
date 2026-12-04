@@ -1,9 +1,11 @@
 """Wait for local load, then run one bounded job with inherited thread caps."""
 
+import fcntl
 import json
 import os
 from pathlib import Path
 import resource
+import signal
 import subprocess
 import sys
 import time
@@ -17,6 +19,14 @@ THREADS = {
 
 
 def main(label, command):
+    scratch = ROOT / "scratch"
+    scratch.mkdir(exist_ok=True)
+    with (scratch / "job.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return run_locked(label,command,scratch)
+
+
+def run_locked(label, command, scratch):
     load = os.getloadavg()[0]
     while load > 16:
         print(f"{label}: load {load:.2f}; waiting for <= 16", flush=True)
@@ -25,14 +35,20 @@ def main(label, command):
     print(f"{label}: starting at load {load:.2f}", flush=True)
     # At two threads, 15 minutes of wall time caps the job at 30 core-minutes.
     start = time.monotonic()
-    result = subprocess.run(command, cwd=ROOT, timeout=895, env=os.environ | THREADS)
+    with subprocess.Popen(command, cwd=ROOT, env=os.environ | THREADS,
+                          start_new_session=True) as process:
+        try:
+            exit_code=process.wait(timeout=895)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid,signal.SIGKILL)
+            process.wait()
+            exit_code=124
     usage = resource.getrusage(resource.RUSAGE_CHILDREN)
     row = {"job": label, "start_load": load, "elapsed_seconds": time.monotonic() - start,
-           "cpu_seconds": usage.ru_utime + usage.ru_stime, "exit_code": result.returncode}
-    (ROOT / "scratch").mkdir(exist_ok=True)
-    with (ROOT / "scratch" / "jobs.jsonl").open("a") as log:
+           "cpu_seconds": usage.ru_utime + usage.ru_stime, "exit_code": exit_code}
+    with (scratch / "jobs.jsonl").open("a") as log:
         log.write(json.dumps(row, allow_nan=False) + "\n")
-    return result.returncode
+    return exit_code
 
 
 if __name__ == "__main__":

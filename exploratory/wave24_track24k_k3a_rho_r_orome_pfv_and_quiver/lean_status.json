@@ -1,0 +1,76 @@
+{
+  "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "theorems": [
+    "tadpole_orome_AdS",
+    "tadpole_orome_dS",
+    "tadpole_aule_AdS",
+    "tadpole_aule_dS",
+    "charge_orome",
+    "flat_orome",
+    "charge_aule",
+    "flat_aule",
+    "charge_dkmmr",
+    "flat_dkmmr",
+    "charge_orome_survivor",
+    "flat_orome_survivor",
+    "charge_aule_survivor",
+    "flat_aule_survivor",
+    "gram_nonzero_AdS_82",
+    "gram_upper_AdS_82",
+    "local_pair_rank_AdS_82",
+    "compact_rank_AdS_82",
+    "gram_nonzero_AdS_86",
+    "gram_upper_AdS_86",
+    "local_pair_rank_AdS_86",
+    "compact_rank_AdS_86",
+    "gram_nonzero_AdS_87",
+    "gram_upper_AdS_87",
+    "local_pair_rank_AdS_87",
+    "compact_rank_AdS_87",
+    "gram_nonzero_dS_82",
+    "gram_upper_dS_82",
+    "local_pair_rank_dS_82",
+    "compact_rank_dS_82",
+    "gram_nonzero_dS_86",
+    "gram_upper_dS_86",
+    "local_pair_rank_dS_86",
+    "compact_rank_dS_86",
+    "gram_nonzero_dS_87",
+    "gram_upper_dS_87",
+    "local_pair_rank_dS_87",
+    "compact_rank_dS_87"
+  ],
+  "warnings": 0,
+  "sorry": 0,
+  "axioms": [],
+  "mutations": [
+    {
+      "name": "curvature",
+      "before": "(34 + 166 : Nat)",
+      "after": "(35 + 166 : Nat)",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "charge",
+      "before": "charge m_orome k_orome = 51",
+      "after": "charge m_orome k_orome = 50",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "orthogonality",
+      "before": "dot k_orome pNum_orome = 0",
+      "after": "dot k_orome pNum_orome = 1",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "name": "restriction_minor",
+      "before": "det 4 minor_AdS_82 = (-4)",
+      "after": "det 4 minor_AdS_82 = (-3)",
+      "exit_code": 1,
+      "rejected": true
+    }
+  ]
+}

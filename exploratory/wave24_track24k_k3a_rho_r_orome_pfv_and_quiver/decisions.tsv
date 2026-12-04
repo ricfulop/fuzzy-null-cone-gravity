@@ -11,3 +11,6 @@ D09	Grade the compact rank obstruction before treating a local charge or quiver 
 D10	Use fixed time and thread caps with guarded local jobs	One job, 2 threads maximum, 16 load threshold, 895 s per command
 D11	Match the inherited DKMMR control to its exact algebra and monodromy scope	First preflight halted before enumeration when it incorrectly required a full ambient cone witness. 24G had explicitly left that witness OPEN. Restore the inherited requirement before any production look
 D12	Move the same exact effective curve and throat filters ahead of raw row serialization	First production attempt stopped after the orome kernel emitted 33066564 algebraic rows. No survivor output was read. Keep the original search bounds and grading criteria and cross-check against brute force
+D13	Use basis-sized node permutation only as a conditional FI cap	The compact obstruction already follows from the upper bound by restriction rank even if flavor changes local pairing
+D14	Keep the aule flux arm separate at Stage 2	The task specified three orome marks and froze no aule contraction. Preserve all aule margins for a new freeze
+D15	Serialize validation jobs with a local file lock	An initial pytest launch overlapped plot generation for 6.49 seconds. Stopped it and reran serially. Production scientific jobs were sequential
