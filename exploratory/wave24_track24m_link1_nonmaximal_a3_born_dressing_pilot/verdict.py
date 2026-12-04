@@ -28,7 +28,11 @@ def pilot_grades(m):
     if grades["N1"] != "PASS" or "N2" not in m:
         return grades
     n2 = m["N2"]
-    certified = all(n2["cut_requirements"]["remainder_checks"].values())
+    checks = n2["cut_requirements"]["remainder_checks"]
+    certified = all(checks.get(key) is True for key in (
+        "complete_single_minus_finite_cut", "rational_remainder_certified_or_proven_local",
+        "common_finite_transfer_conversion_certified", "dressed_nonmaximal_contact_columns_certified",
+    ))
     valid_source = n2["source_residues_per_lambda_over_2pi"] == ["0", "0"]
     grades["N2"] = "PASS" if certified and valid_source else "FAIL-data"
     if grades["N2"] != "PASS":

@@ -1,0 +1,179 @@
+[
+  {
+    "job": "pilot_gates",
+    "part": "B",
+    "command": [
+      "python3",
+      "-B",
+      "pilot_checks.py",
+      "--write"
+    ],
+    "load_1m": 6.172,
+    "parent_cpu_seconds": 0.001435,
+    "job_and_descendants_cpu_seconds": 0.071181,
+    "core_seconds": 0.072616,
+    "exit": 0,
+    "wall_seconds": 0.133431
+  },
+  {
+    "job": "replay_git",
+    "part": "C",
+    "command": [
+      "python3",
+      "-B",
+      "replay_c5.py",
+      "--mode",
+      "git"
+    ],
+    "load_1m": 6.078,
+    "parent_cpu_seconds": 0.002161,
+    "job_and_descendants_cpu_seconds": 0.416771,
+    "core_seconds": 0.418932,
+    "exit": 0,
+    "wall_seconds": 0.571307
+  },
+  {
+    "job": "replay_archive",
+    "part": "C",
+    "command": [
+      "python3",
+      "-B",
+      "archive_replay.py",
+      "6f24604b3a0a8cd57c2de96375289c6314a8ad7c"
+    ],
+    "load_1m": 6.274,
+    "parent_cpu_seconds": 0.001476,
+    "job_and_descendants_cpu_seconds": 0.079924,
+    "core_seconds": 0.0814,
+    "exit": 1,
+    "wall_seconds": 0.181926
+  },
+  {
+    "job": "replay_archive_retry",
+    "part": "C",
+    "command": [
+      "python3",
+      "-B",
+      "archive_replay.py",
+      "6f24604b3a0a8cd57c2de96375289c6314a8ad7c"
+    ],
+    "load_1m": 10.562,
+    "parent_cpu_seconds": 0.001844,
+    "job_and_descendants_cpu_seconds": 0.384061,
+    "core_seconds": 0.385905,
+    "exit": 0,
+    "wall_seconds": 0.667578
+  },
+  {
+    "job": "lean_and_mutations",
+    "part": "reserve",
+    "command": [
+      "python3",
+      "-B",
+      "lean_check.py",
+      "--write"
+    ],
+    "load_1m": 7.208,
+    "parent_cpu_seconds": 0.002485,
+    "job_and_descendants_cpu_seconds": 1.596372,
+    "core_seconds": 1.598857,
+    "exit": 0,
+    "wall_seconds": 3.75101
+  },
+  {
+    "job": "figure",
+    "part": "reserve",
+    "command": [
+      "python3",
+      "-B",
+      "figures/replay_policy.py"
+    ],
+    "load_1m": 8.605,
+    "parent_cpu_seconds": 0.006635,
+    "job_and_descendants_cpu_seconds": 16.201015,
+    "core_seconds": 16.20765,
+    "exit": 0,
+    "wall_seconds": 19.021562
+  },
+  {
+    "job": "build_results",
+    "part": "reserve",
+    "command": [
+      "python3",
+      "-B",
+      "build_results.py"
+    ],
+    "load_1m": 6.473,
+    "parent_cpu_seconds": 0.001372,
+    "job_and_descendants_cpu_seconds": 0.067171,
+    "core_seconds": 0.068543,
+    "exit": 0,
+    "wall_seconds": 0.130059
+  },
+  {
+    "job": "pytest_first",
+    "part": "reserve",
+    "command": [
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-W",
+      "error",
+      "-v"
+    ],
+    "load_1m": 5.442,
+    "parent_cpu_seconds": 0.002307,
+    "job_and_descendants_cpu_seconds": 0.945468,
+    "core_seconds": 0.947775,
+    "exit": 1,
+    "wall_seconds": 1.766315
+  },
+  {
+    "job": "build_results_after_hygiene",
+    "part": "reserve",
+    "command": [
+      "python3",
+      "-B",
+      "build_results.py"
+    ],
+    "load_1m": 5.022,
+    "parent_cpu_seconds": 0.001269,
+    "job_and_descendants_cpu_seconds": 0.066418,
+    "core_seconds": 0.067687,
+    "exit": 0,
+    "wall_seconds": 0.131396
+  },
+  {
+    "job": "pytest_final",
+    "part": "reserve",
+    "command": [
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-W",
+      "error",
+      "-v"
+    ],
+    "load_1m": 5.022,
+    "parent_cpu_seconds": 0.001579,
+    "job_and_descendants_cpu_seconds": 0.906986,
+    "core_seconds": 0.908565,
+    "exit": 0,
+    "wall_seconds": 1.322594
+  },
+  {
+    "job": "build_release",
+    "part": "reserve",
+    "command": [
+      "python3",
+      "-B",
+      "build_results.py"
+    ],
+    "load_1m": 5.652,
+    "parent_cpu_seconds": 0.001913,
+    "job_and_descendants_cpu_seconds": 0.070075,
+    "core_seconds": 0.071988,
+    "exit": 0,
+    "wall_seconds": 0.129943
+  }
+]

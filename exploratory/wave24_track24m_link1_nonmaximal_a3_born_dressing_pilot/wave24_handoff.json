@@ -1,0 +1,111 @@
+{
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "brief_sha256": "0f5f8aa55f3f2590f3f9dc6dfb7de6f988782134ce7b3e4face4ac217ac767a0",
+  "measurement_files": {
+    "c5/replay_archive.json": "8e1b581024f7c57aed195353c2c44849818b24aa48dcb0e0d376b020b26ad1c1",
+    "c5/replay_git.json": "37f96f01e4f967c81915cbc81b03db19ff98251c220337cecda5c82a6afa6625",
+    "c5_interface_v22.py": "492841ea35d9a95feb6f52bc3b882a720e3e1898c5d2385f83fe0d6d33715943",
+    "design_gate.json": "a44700c556d9e1d01afc3ac1572a90b837f4d803997d9408a16d42d031fae360",
+    "lean/status.json": "d3766b731a27de8d91941709dde9fcd0a76081df4ce713627933c02e0702ffca",
+    "pilot/checks.json": "60fb94e2f30ec9b5c13eacd161a6ce17b128acec6d678b520ae56e645b347a39",
+    "pilot/cut_inventory.json": "5a54dd1a05907c7bd0fad6bb55483ef41b48a7b610c7f5ad7ac8ec8ff438a983",
+    "pilot/transcription.md": "87181d9ba212ca8ca0d7c474971fe6f5b96f63e3d132ea6ef46b9efe57f2a3e4",
+    "report.md": "20ec19add3b9a9493dbd17e4156d00c67706a28da9e188d9f6ad48b9f123dbe3",
+    "reproduce.py": "8872e8781c84df188eb7f5958e4a088fce5c7065df7ca07552d08f82b46ba63f"
+  },
+  "pull_request": false,
+  "push": false,
+  "remote_spend_usd": 0,
+  "schema": 1,
+  "scope_limits": [
+    "No measured nonmaximal response or certified two-sided a3 bound",
+    "C5 benchmark only on the capped N=8 MHV model",
+    "No approved Standard Model or L1-d matching evidence"
+  ],
+  "summary": {
+    "c5_link3": "NOT-READY",
+    "c5_scope": "Frozen N=8 MHV slice",
+    "c5_v2_2": "READY",
+    "candidate": "C1",
+    "continuation_authorized": false,
+    "controls": {
+      "bosonic": {
+        "a3_squared": 1,
+        "f00": [
+          "2702056903159/500000000000",
+          "67551422579/12500000000"
+        ],
+        "pilot_abs_a3_bound": null,
+        "ten_sqrt_f00_display": 23.246749893950764,
+        "tree_slack_lower": "2202056903159/500000000000"
+      },
+      "type_II": {
+        "a3_squared": 0,
+        "f00": [
+          "1202056903159/500000000000",
+          "30051422579/12500000000"
+        ],
+        "pilot_abs_a3_bound": null,
+        "ten_sqrt_f00_display": 15.505204952915006,
+        "tree_slack_lower": "1202056903159/500000000000"
+      }
+    },
+    "counts": {
+      "a3_coordinates": 2,
+      "a3_relation": 1,
+      "additional_contacts": 9,
+      "base_contacts": 4,
+      "free_dressing_parameters": 0,
+      "row_equations": 5
+    },
+    "link1": "LINK1-CONDITIONAL",
+    "link1_grades": {
+      "L1-a": "CERTIFIED",
+      "L1-b": "CERTIFIED",
+      "L1-c": "CERTIFIED",
+      "L1-d": "CONDITIONAL",
+      "L1-e": "CONDITIONAL",
+      "L1-f": "CONDITIONAL",
+      "L1-g": "OPEN"
+    },
+    "next_recommendation": {
+      "computation": "graviton\u2013photon rows",
+      "estimated_core_hours": [
+        6,
+        12
+      ],
+      "gate": "Freeze mixed-channel normalization, light spectrum and finite-transfer scheme, recover diagonal controls and certify a joint heavy-support enclosure with all new contacts profiled."
+    },
+    "pilot": "PILOT-FAIL [N2-data]",
+    "pilot_gates": {
+      "N1": "PASS",
+      "N2": "FAIL-data",
+      "N3": "NOT-RUN",
+      "N4": "NOT-RUN",
+      "N5": "NOT-RUN"
+    },
+    "replay_policy_benchmarks": {
+      "archive": {
+        "byte-only": 21
+      },
+      "git": {
+        "byte-only": 21,
+        "commit-backed": 21
+      }
+    },
+    "replay_records_per_environment": 184,
+    "row_recovery": {
+      "comparisons": 320,
+      "inherited_leaves": 83234,
+      "matches": 320
+    },
+    "severity": {
+      "CRITICAL": 0,
+      "MAJOR": 0,
+      "MINOR": 1,
+      "OPEN": 3,
+      "VERIFIED_PASS": 5
+    }
+  },
+  "track": "24M"
+}
