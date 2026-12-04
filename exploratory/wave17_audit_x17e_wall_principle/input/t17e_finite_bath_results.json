@@ -1,0 +1,105 @@
+{
+  "parameters": {
+    "step_M": 0.0001220703125,
+    "eta_M": 0.000244140625,
+    "cutoff_M": 512,
+    "positive_transition_count": 4194304,
+    "star_states_per_channel": 4194305,
+    "recurrence_M": 102943.70807283034,
+    "max_wall_passivity_violation_all_frequencies": 0
+  },
+  "events": {
+    "GW150914": {
+      "source_band_Momega": [
+        0.03,
+        2.399616822086344
+      ],
+      "band_Mdetuning_22": [
+        -0.3702762794668074,
+        1.9993405426195365
+      ],
+      "band_Hz": [
+        14.094056365062727,
+        1127.3444915012542
+      ],
+      "train_end_s": 0.9098699503253805,
+      "recurrence_s": 34.87427517449214,
+      "recurrence_over_train": 38.32885695589867,
+      "families": {
+        "Ohmic": {
+          "bound_relative": {
+            "alias": 6.974709035616237e-06,
+            "cutoff": 0.0024860139449132887,
+            "window": 0,
+            "total": 0.002492988653948905
+          },
+          "sampled_max_relative": 0.002491164984560352
+        },
+        "Drude_W0.1": {
+          "bound_relative": {
+            "alias": 6.991778808096943e-06,
+            "cutoff": 1.898422878650813e-09,
+            "window": 0.0024354603019970775,
+            "total": 0.002442453979228053
+          },
+          "sampled_max_relative": 0.0024420320173329122
+        },
+        "Drude_W1": {
+          "bound_relative": {
+            "alias": 6.97641226126596e-06,
+            "cutoff": 2.1199912567738206e-08,
+            "window": 0.000244081034903588,
+            "total": 0.0002510786470774217
+          },
+          "sampled_max_relative": 0.0002510531047150668
+        }
+      }
+    },
+    "GW190519_153544": {
+      "source_band_Momega": [
+        0.03,
+        2.399616822086344
+      ],
+      "band_Mdetuning_22": [
+        -0.4597381743812997,
+        1.9098786477050442
+      ],
+      "band_Hz": [
+        6.6651203433212975,
+        533.1244965687897
+      ],
+      "train_end_s": 2.1316780099871218,
+      "recurrence_s": 73.74510506663569,
+      "recurrence_over_train": 34.594861288211725,
+      "families": {
+        "Ohmic": {
+          "bound_relative": {
+            "alias": 6.974709035616237e-06,
+            "cutoff": 0.002374772340727867,
+            "window": 0,
+            "total": 0.0023817470497634833
+          },
+          "sampled_max_relative": 0.002381645172483023
+        },
+        "Drude_W0.1": {
+          "bound_relative": {
+            "alias": 6.991778808096943e-06,
+            "cutoff": 1.732536242691164e-09,
+            "window": 0.0024354603019970775,
+            "total": 0.002442453813341417
+          },
+          "sampled_max_relative": 0.0024422019062653576
+        },
+        "Drude_W1": {
+          "bound_relative": {
+            "alias": 6.97641226126596e-06,
+            "cutoff": 1.952981523277553e-08,
+            "window": 0.000244081034903588,
+            "total": 0.0002510769769800867
+          },
+          "sampled_max_relative": 0.0002510500951271383
+        }
+      }
+    }
+  }
+}

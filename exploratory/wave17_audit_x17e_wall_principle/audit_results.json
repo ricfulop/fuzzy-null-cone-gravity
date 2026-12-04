@@ -1,0 +1,119 @@
+{
+ "schema": "wave17_audit_x17e_wall_principle_v1",
+ "audited_commit": "582dc8e8c4a9710f978e8d54160fccd67a3a412c",
+ "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "verdict": "HOLD_CONFIRMED_WITH_SCOPE_CHANGES",
+ "sub_verdicts": {
+  "wall_principle": "CHANGED",
+  "finite_bath": "CONFIRMED",
+  "threshold_count": "CHANGED",
+  "echo_bank": "CONFIRMED",
+  "regulator_scope": "CONFIRMED"
+ },
+ "no_derived_kerr_echo_status": "CONDITIONAL",
+ "severity_tally": {
+  "CRITICAL": 0,
+  "MAJOR": 2,
+  "MINOR": 5,
+  "VERIFIED_PASS": 6,
+  "OPEN": 2
+ },
+ "symbolic_residuals_zero": true,
+ "critical_spin_22": {
+  "numerical": 0.7487853773095445,
+  "certified_bracket": [
+   "0.748",
+   "0.7495"
+  ]
+ },
+ "corotation_phase_rad": {
+  "GW150914": -0.19852064007031772,
+  "GW190519_153544": 0.16116102341891858
+ },
+ "radial_vs_frobenius_phase_max_abs_diff": 6.018588405432013e-13,
+ "local_small_gap_count_adopted_port": {
+  "GW150914": 0,
+  "GW190519_153544": 1
+ },
+ "local_small_gap_count_flipped_port": {
+  "GW150914": 1,
+  "GW190519_153544": 0
+ },
+ "posterior_surrogate_prob_count_differs": {
+  "GW150914": 0.026564752188436236,
+  "GW190519_153544": 0.3010172307914065
+ },
+ "critical_spin_inside_90pct": {
+  "GW150914": false,
+  "GW190519_153544": true
+ },
+ "other_channels_count_zero_on_0p60_0p90": {
+  "2,1": true,
+  "3,3": false,
+  "3,2": true,
+  "3,1": true,
+  "4,4": true,
+  "4,3": true
+ },
+ "windings_replicated": 112,
+ "windings_disagree": 0,
+ "windings_max_noninteger_residue": 2.6645352591003757e-15,
+ "finite_bath_direct_max_relative_error": {
+  "GW150914": {
+   "Ohmic": 0.002490013074406837,
+   "Drude_W0.1": 0.002442435003962684,
+   "Drude_W1": 0.00025105569609484846
+  },
+  "GW190519_153544": {
+   "Ohmic": 0.002381645172483141,
+   "Drude_W0.1": 0.002442435003962684,
+   "Drude_W1": 0.00025105569609484846
+  }
+ },
+ "finite_bath_all_within_t17e_bounds": true,
+ "first_revival_s": {
+  "GW150914": 17.43713758724607,
+  "GW190519_153544": 36.872552533317844
+ },
+ "window_weight_at_train_end": {
+  "GW150914": 0.5190716773691539,
+  "GW190519_153544": 0.4836045747200706
+ },
+ "unwindowed_lattice_factor_minus_1": {
+  "GW150914": 0.004492830604011511,
+  "GW190519_153544": 0.005518985497224405
+ },
+ "area_example_peak_abs_L_22": {
+  "GW150914": 0.9993936612001347,
+  "GW190519_153544": 1.0031542476328497
+ },
+ "handoff_integrity_pass": true,
+ "handoff_use_counts": {
+  "conditional_injection": 64,
+  "exclude_gain_flagged": 24,
+  "null_control": 8,
+  "separate_threshold_sensitive": 16
+ },
+ "t17e_pytest_counts": {
+  "passed": 23
+ },
+ "t17e_json_mutations_caught": 3,
+ "t17e_json_mutations_total": 5,
+ "t17e_uncaught_mutations": [
+  "principle_entropy_loop_gain",
+  "winding_h0p05_count_both_methods"
+ ],
+ "t17e_ancestry_ok": true,
+ "t17e_mirror_identical": true,
+ "lean": {
+  "theorems": 13,
+  "live_mutations": 6,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "recommendation": "Keep echoes as a low-priority phenomenological conditional search; move Gate 5 falsifier weight to w(z)/BAO.",
+ "wave18_bridge": "Derive the projected force from Paper II's Schur-complement self-energy and test whether the wall coefficient depends on the free budget scale Q_*."
+}
