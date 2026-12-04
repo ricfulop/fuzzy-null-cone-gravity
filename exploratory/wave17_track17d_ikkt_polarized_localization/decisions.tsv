@@ -1,0 +1,16 @@
+id	decision	reason
+D01	Use Tr(T^A T^B)=δ^AB and report Z_SU together with the U(N) conversion.	This is the measure in Eqs. (3.65)–(3.67) and (2.4).
+D02	Remove the weighted Gaussian centre of mass and scale relative differences by 8.	Weights are irrep sizes and the new units put the N=2 poles at i and 3i.
+D03	Split by order of real moduli and count labeled chambers through factorials and reflection.	Ordered spacings resolve close pairs even when the Gaussian broadens.
+D04	Use tensor composite Gauss–Legendre and rationally mapped adaptive cubature.	The rules and tail treatments are distinct. The determinant and ordered coordinates are shared.
+D05	Integrate two nonnegative components and propagate estimates through the signed observable.	Near a sign change direct integration could conceal cancellation.
+D06	Use orders 8, 12 and 16 with Gaussian-tail bounds for the tensor method.	The two adjacent refinement differences and rounding allowance expose resolution and precision.
+D07	Use embedded rtol 1e-5 in adaptive cubature with one worker.	This allocates error independently of the 1% benchmark and avoids worker contention.
+D08	Use the symmetric relative difference and retain absolute estimates.	Neither quadrature serves as a denominator standard and cancellation is visible.
+D09	Interpret the printed SU(2) minimum at its displayed precision, then compare independently computed high-precision roots.	The printed decimal cannot support a 1e-8 demand against its central value.
+D10	Replay the earlier SU(2) endpoint values and evaluate the limiting laws at Ω=11 and 0.0002.	The earlier endpoint corrections are bigger than 1e-8.
+D11	Use Eq. (3.60) for the (1,2) residues and compare with Eqs. (4.54) and (4.56).	The displayed pole location and numerator in Eq. (4.53) and its following text conflict with Eq. (3.60).
+D12	Use exact rational iterated residues after x=i t, with the anchored star of relative variables.	This implements the paper's finite upper-pole sum and keeps it independent of positive-mass quadratures.
+D13	Repeat the residue sum with the opposite anchor and reversed elimination order.	This samples prescription choices while keeping the same family of relative coordinates.
+D14	Use Lean only for the finite enumeration, factorials and rational sums.	The computed sector residues are inputs to the Lean sum theorems.
+D15	Use a single local process for reproduction and meter tasks 2 and 3 with process CPU time.	The local CPU budget is 7200 seconds with the dispatched thread caps and zero remote spend.

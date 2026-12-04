@@ -1,0 +1,7 @@
+# Definition-of-Done Gate 4
+
+**VERIFIED_PASS, numerical.** The benchmark gives finite-N reference values for the Euclidean, mass-deformed, polarized D=10 IKKT integral. For SU(3) and SU(4) it covers each partition sector and compares two numerical methods for both Z and the supersymmetry-protected quadratic trace at three positive Ω values. It gives a finite CPU benchmark for future methods on the same deformation, with the U(N) values obtainable by reinstating the trace Gaussian.
+
+**VERIFIED_PASS, exact arithmetic for the tested prescription.** At N=3 and N=4 the specified finite upper-half-plane residue sums reproduce the analytic Euclidean IKKT partition-function targets in the paper's measure. This check sets Ω to zero in the relative integrand after removing the trace Gaussian and retains the prescribed finite poles. The ordinary real-moduli Ω→0 limit diverges. The residue equality applies to Z, while the finite positive-mass observable agreement applies to the protected trace. [Komatsu et al., §4.4 and Eq. (2.4)](https://arxiv.org/pdf/2411.18678v2#page=27)
+
+**OPEN.** Gate 4 now has a checked finite-N non-perturbative benchmark prerequisite. Its larger objective remains open. The calculations do not construct a causal-diamond bridge, determine unprotected observables, establish prescription independence or large-N convergence, or address full-phase unpolarized IKKT. The D=4 positivity tests retain their role as prior CPU controls. GPU eligibility remains unchanged.

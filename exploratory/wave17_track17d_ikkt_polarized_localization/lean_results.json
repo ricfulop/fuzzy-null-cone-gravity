@@ -1,0 +1,42 @@
+{
+  "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "theorems": [
+    "sectors3",
+    "sectors4",
+    "counts",
+    "symmetry3",
+    "symmetry4",
+    "irreducibles",
+    "sum2",
+    "sum3",
+    "sum4",
+    "exactTargets"
+  ],
+  "warnings": 0,
+  "sorry": 0,
+  "axioms": [],
+  "compiler_output": "'PolarizedIKKT.sectors3' does not depend on any axioms\n'PolarizedIKKT.sectors4' does not depend on any axioms\n'PolarizedIKKT.counts' does not depend on any axioms\n'PolarizedIKKT.symmetry3' does not depend on any axioms\n'PolarizedIKKT.symmetry4' does not depend on any axioms\n'PolarizedIKKT.irreducibles' does not depend on any axioms\n'PolarizedIKKT.sum2' does not depend on any axioms\n'PolarizedIKKT.sum3' does not depend on any axioms\n'PolarizedIKKT.sum4' does not depend on any axioms\n'PolarizedIKKT.exactTargets' does not depend on any axioms\n",
+  "mutations": [
+    {
+      "theorem": "counts",
+      "replaced": "= (3, 5) := by decide",
+      "replacement": "= (3, 6) := by decide",
+      "compiler_exit": 1,
+      "compiler_output": "Bookkeeping.lean:41:79: error: Tactic `decide` proved that the proposition\n  ((partitions 3).length, (partitions 4).length) = (3, 6)\nis false\n'PolarizedIKKT.sectors3' does not depend on any axioms\n'PolarizedIKKT.sectors4' does not depend on any axioms\n'PolarizedIKKT.counts' depends on axioms: [sorryAx]\n'PolarizedIKKT.symmetry3' does not depend on any axioms\n'PolarizedIKKT.symmetry4' does not depend on any axioms\n'PolarizedIKKT.irreducibles' does not depend on any axioms\n'PolarizedIKKT.sum2' does not depend on any axioms\n'PolarizedIKKT.sum3' does not depend on any axioms\n'PolarizedIKKT.sum4' does not depend on any axioms\n'PolarizedIKKT.exactTargets' does not depend on any axioms\n"
+    },
+    {
+      "theorem": "symmetry4",
+      "replaced": "= [1, 1, 2, 2, 24] := by decide",
+      "replacement": "= [1, 1, 2, 2, 23] := by decide",
+      "compiler_exit": 1,
+      "compiler_output": "Bookkeeping.lean:43:73: error: Tactic `decide` proved that the proposition\n  List.map symmetry (partitions 4) = [1, 1, 2, 2, 23]\nis false\n'PolarizedIKKT.sectors3' does not depend on any axioms\n'PolarizedIKKT.sectors4' does not depend on any axioms\n'PolarizedIKKT.counts' does not depend on any axioms\n'PolarizedIKKT.symmetry3' does not depend on any axioms\n'PolarizedIKKT.symmetry4' depends on axioms: [sorryAx]\n'PolarizedIKKT.irreducibles' does not depend on any axioms\n'PolarizedIKKT.sum2' does not depend on any axioms\n'PolarizedIKKT.sum3' does not depend on any axioms\n'PolarizedIKKT.sum4' does not depend on any axioms\n'PolarizedIKKT.exactTargets' does not depend on any axioms\n"
+    },
+    {
+      "theorem": "sum4",
+      "replaced": "(21559315153, 280985600000)",
+      "replacement": "(21559315154, 280985600000)",
+      "compiler_exit": 1,
+      "compiler_output": "Bookkeeping.lean:55:80: error: Tactic `decide` proved that the proposition\n  qeq\n    (List.foldl qadd (0, 1)\n      [(21559315154, 280985600000), (638072111, 140492800000), (403, 351232), (23375021, 89915392), irrep 4])\n    (divisorWeight 4)\nis false\n'PolarizedIKKT.sectors3' does not depend on any axioms\n'PolarizedIKKT.sectors4' does not depend on any axioms\n'PolarizedIKKT.counts' does not depend on any axioms\n'PolarizedIKKT.symmetry3' does not depend on any axioms\n'PolarizedIKKT.symmetry4' does not depend on any axioms\n'PolarizedIKKT.irreducibles' does not depend on any axioms\n'PolarizedIKKT.sum2' does not depend on any axioms\n'PolarizedIKKT.sum3' does not depend on any axioms\n'PolarizedIKKT.sum4' depends on axioms: [sorryAx]\n'PolarizedIKKT.exactTargets' does not depend on any axioms\n"
+    }
+  ]
+}
