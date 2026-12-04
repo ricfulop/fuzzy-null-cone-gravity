@@ -1,0 +1,161 @@
+{
+ "audit": "X24B",
+ "audited_commits": {
+  "gate": "a3a58637a959ccd7642ceeb7d218cfc58fe10602",
+  "result": "a629f322bcc12dcc50f5a15f42f97969387ea51c"
+ },
+ "audited_track": "24B",
+ "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "branch": "research/wave24-audit-x24b-heterotic-z4r-nonaligned-search-2026-12-04",
+ "corrections_parity_odd_higgs_type": [
+  "delta1",
+  "deltab1",
+  "h4",
+  "hb4"
+ ],
+ "definition_of_done": {
+  "Core Link 3": "C2 plus strict-C4 tier A checkpoint advanced at leading order (not the full link); C1, C3, C4 tier B, F-flatness open"
+ },
+ "erratum_54_amendment": "Erratum 54's second strike is withdrawn as a model-level strike and recorded as a sampling miss. Keep: S1 for supports containing both x1x2x3 and x1x4x5; the 137 X23F component witnesses failing C2. Replace the strike sentence with: '24B found, and X24B confirmed with corrections, a leading-order D-flat, rank-8 point with only hypercharge unbroken, an exact anomaly-free non-R Z2 matter parity and perturbative C2 on the full SM-charged spectrum (Higgs rank 5, triplet rank 3, N_H = 1). It is gauge-equivalent to an aligned one-component-per-field support, inside the class X23F sampled, so the miss was a sampling miss of a randomized search whose targeted campaigns required prescribed Z4^R matter phases. F-flatness, small-VEV control, C1, C3, C4 tier B and Link 4 are open.' The two-strike rule no longer blocks this model; any further step is the user's decision under erratum 55 (D3).",
+ "findings_24b": {
+  "24B-F01": "VERIFIED_PASS",
+  "24B-F02": "VERIFIED_PASS",
+  "24B-F03": "VERIFIED_PASS",
+  "24B-F04": "VERIFIED_PASS",
+  "24B-F05": "OPEN",
+  "24B-F06": "OPEN",
+  "24B-F07": "VERIFIED_PASS"
+ },
+ "grades": {
+  "C2": "PASS",
+  "C4_TIER_B": "OPEN",
+  "D1": "PASS",
+  "FI_SIGN_ROBUST": "PASS",
+  "F_FLAT": "OPEN",
+  "ODD": "PASS",
+  "PARITY": "PASS",
+  "SMALL_VEV": "OPEN",
+  "SPECTRUM": "PASS",
+  "TIER_A_OPERATORS": "PASS"
+ },
+ "key_numbers": {
+  "abelian_rank": 8,
+  "dim5_np_ratio_to_bound": [
+   0.0026,
+   0.5913
+  ],
+  "f_linear_terms": 22,
+  "higgs_edges_6x6": 15,
+  "higgs_ranks_upper_lower_np": [
+   5,
+   5,
+   6
+  ],
+  "n_active_invariants": 27,
+  "np_extra_edges_6x6": 11,
+  "ns_equations": 16,
+  "ns_matter_moduli": 15,
+  "odd_lift_matter_phases": [
+   "1/6",
+   "1/3",
+   "1/3",
+   "1/2",
+   "0"
+  ],
+  "odd_lift_mixed_phases": [
+   "1/2"
+  ],
+  "parity_mixed_phases": [
+   "0"
+  ],
+  "spectrum_states": 178,
+  "stabiliser_complex_dim": 15,
+  "stratum_min_max_norm2": 24.011,
+  "triplet_edges_3x3": 5,
+  "triplet_ranks_upper_lower_np": [
+   3,
+   3,
+   3
+  ],
+  "witness_max_norm2": 77.0,
+  "yukawa_rank_upper_up_down_lepton": [
+   3,
+   3,
+   3
+  ]
+ },
+ "lean": {
+  "mutations_rejected": 4,
+  "native_decide": 0,
+  "returncode": 0,
+  "sorry": 0,
+  "theorems": 6,
+  "warnings": 0
+ },
+ "next_computation": {
+  "cost": "about 2 local CPU core-hours, $0",
+  "what": "Joint F- and D-flatness on the (parity, odd-lift) joint fixed space: truncated superpotential through degree 4 in the 27 active invariants plus the 18 R-charge-2 directions, random O(1) and T/U-dependent couplings, Newton/homotopy for F = D = 0 with all 28 components nonzero; then re-run the rank-8, stabiliser and C2 checks of this folder on the solution and minimise the largest VEV"
+ },
+ "pushed_or_pr": false,
+ "remote_gpu_or_cloud": false,
+ "replay_24b": {
+  "date": "2026-12-04",
+  "frozen_files_unchanged": true,
+  "gate_commit": "a3a58637a959ccd7642ceeb7d218cfc58fe10602",
+  "gate_is_ancestor": true,
+  "gate_parent_is_base": true,
+  "lean": {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "cpu_s": 24.3,
+   "mutations_rejected": 5,
+   "native_decide": 0,
+   "regenerated_identical": true,
+   "returncode": 0,
+   "sorry": 0,
+   "theorems": 6,
+   "warnings": 0
+  },
+  "n_files": 41,
+  "pdf_files": [],
+  "pytest": {
+   "cpu_s": 17.6,
+   "failed": false,
+   "passed": 79,
+   "returncode": 0,
+   "skipped": false
+  },
+  "quarantine_free": true,
+  "reproduce": {
+   "cpu_s": 162.6,
+   "last_line": "WITNESS [512, 1536]",
+   "returncode": 0
+  },
+  "result_commit": "a629f322bcc12dcc50f5a15f42f97969387ea51c",
+  "total_cpu_s": 215.0,
+  "verify_witness": {
+   "cpu_s": 10.5,
+   "line": "WITNESS {'C2': 'PASS', 'D1': 'PASS', 'S1': 'PASS', 'rank': 'PASS'}",
+   "returncode": 0
+  }
+ },
+ "severity_tally": {
+  "CRITICAL": 0,
+  "MAJOR": 0,
+  "MINOR": 2,
+  "OPEN": 7,
+  "VERIFIED_PASS": 14
+ },
+ "spend_usd": 0,
+ "verdicts": {
+  "C2_completeness": "PASS",
+  "auxiliary_lift": "CONFIRMED",
+  "model": "REOPEN",
+  "parity": "CONFIRMED",
+  "strict_tier_A_operator_level": "PASS",
+  "witness": "CONFIRMED-WITH-CORRECTIONS"
+ }
+}
