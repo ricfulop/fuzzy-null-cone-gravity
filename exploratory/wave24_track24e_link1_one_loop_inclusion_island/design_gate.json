@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN",
+  "track": "24E",
+  "title": "Link 1 one-loop inclusion island under the inclusion-only C5 re-scope (decision D5)",
+  "frozen_before_any_new_certificate": true,
+  "brief": {
+    "path": "scratch-db17dab4/wave24-briefs-2026-12-04/dispatched/task_24e.md",
+    "sha256": "b01753db6cab6ccbee5f94f97e734619e9ff831022210cbf7f5dade201f45b79"
+  },
+  "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "core_link": "Link 1 (erratum 36); informs Link 3 C5 (D5, inclusion-only) and Link 4",
+  "scope_statement": [
+    "The object is the capped linear relaxation of the 16C finite-transfer one-loop MHV moment system, projected onto the frozen row family F below. It is an outer approximation of unitarity: real parts of partial waves are not imposed.",
+    "Consequently an exact outside certificate is a valid exclusion, while inclusion (a positive capped witness) is a necessary condition for unitarity only, never a sufficient one.",
+    "Under D5 the C5 test is inclusion-only. Sign discrimination is not required and is not attempted (erratum 41, X21G reflection lemma). Nearby sign-reversed points are expected to be included and are not negative controls.",
+    "The island is not a proof of full gravitational consistency. The Paper I nonlinear regulator and the Paper II causal-diamond projector are distinct constructions and are not used or equated here (errata 8, 36 rule 5)."
+  ],
+  "link1_pass_definition_D5": {
+    "rule": "LINK1-PASS iff every criterion L1-a..L1-g is graded CERTIFIED by verdict.py from results.json evidence. LINK1-FAIL iff some criterion is OBSTRUCTED (a certified obstruction). Otherwise LINK1-CONDITIONAL with each missing item and its frozen cost.",
+    "criteria": [
+      {
+        "id": "L1-a",
+        "name": "the island",
+        "statement": "For the stated coefficient set W = (g0, g2, g3, g4) (fully crossing-symmetric MHV contacts, maximally supersymmetric slice, N8 light content), the joint island I_F(lambda, E) of the frozen rows is contained, for every (lambda, ln E) in each frozen lambda piece times the frozen L window, in an explicit rational box. Every facet of each box is excluded by an exact Farkas separator whose support bound is valid for every spin J >= 0 and every continuum mass x >= 1.",
+        "machine_check": "evidence L1-a: support_rows[R].method == 'arb_parseval_continuum_all_spin' for R1..R4, and for each frozen lambda piece a bounding box with L == frozen L window and exact_facet_checks == true. OBSTRUCTED if certified_unbounded_direction.",
+        "real_part_linkage_required": false,
+        "why": "Outside certificates of an outer relaxation remain valid when real-part (nonlinear) unitarity is added, since adding constraints only shrinks the feasible set."
+      },
+      {
+        "id": "L1-b",
+        "name": "inclusion",
+        "statement": "Every frozen positive control has an exact capped witness (rational density, exact row integrals, rational enclosures of the one-loop terms) for every point of its coefficient box and every ln E in the frozen L window at its stated lambda.",
+        "machine_check": "evidence L1-b: positive[name].class == 'PASS', exact == true and L == frozen L window for every frozen positive control. OBSTRUCTED if a positive control has an exact REJECT certificate (a UV-complete amplitude certified outside means the island is inconsistent).",
+        "real_part_linkage_required": false,
+        "why": "Required only for a sufficiency claim (membership in the true unitary island). The D5 test is defined as membership in the certified outer relaxation, which is a necessary condition; the definition says so."
+      },
+      {
+        "id": "L1-c",
+        "name": "the one loop",
+        "statement": "The one-loop light-cut source (BKZ arXiv:2103.12728 eq. F35, N8 content, mu -> E) and the cut-matched contact dressings enter every certificate as explicit rigorous enclosures of S = lambda (S_A + l S_B) and C = C_tree + lambda (D_A + l D_B), l = 2 ln E, and every certificate holds on the whole frozen window by the corner lemma.",
+        "machine_check": "evidence L1-c: source_split, dressing_split, rigorous and corner_argument true; window_criteria contains W1-IR and W2-PT. OBSTRUCTED if window_nonempty is false.",
+        "real_part_linkage_required": false,
+        "why": "The source is linear data in the sum rules; light-loop real parts are O(lambda^2) and enter only a real-part linkage, which no D5 criterion uses."
+      },
+      {
+        "id": "L1-d",
+        "name": "matching",
+        "statement": "The genus-one scheme-conversion shifts Delta g_k (keyhole -> finite-transfer at mu = E) are computed, rigorously bounded, or proven zero for k = 0, 2, 3, 4, and the resulting tolerance is propagated into the T6 membership certificates.",
+        "machine_check": "evidence L1-d: delta[k] in {COMPUTED, RIGOROUS_BOUND, ANALYTIC_ZERO} for every k and propagated == true gives CERTIFIED; HYPOTHESIS_BOUND for some k (none OPEN) with propagation gives CONDITIONAL; otherwise OPEN.",
+        "real_part_linkage_required": false,
+        "why": "Matching shifts the analytic coefficients only; it does not involve partial-wave real parts."
+      },
+      {
+        "id": "L1-e",
+        "name": "the C5 interface",
+        "statement": "c5_interface.py takes the record (lambda, E or ln E, light content, normalization, cap normalization, slice, scheme tolerance, coefficient box), checks W1, W2, the lambda window and the declared conventions, and returns PASS (exact positive capped witness for the whole box over the record window), REJECT (exact separator excluding the whole box over the record window; reachable only at strong-coupling sizes |g| lambda >~ 0.3, X21G floor), UNDECIDED (neither, with the bracket) or INVALID, with the certificate attached.",
+        "machine_check": "evidence L1-e: every frozen positive control returns PASS, every frozen negative control returns REJECT, and all four classes are reachable on frozen probes. OBSTRUCTED if a frozen negative control has an exact inside witness (the REJECT rule could not fire).",
+        "real_part_linkage_required": false,
+        "why": "REJECT certificates are valid without it (outer relaxation); PASS is declared necessary-only."
+      },
+      {
+        "id": "L1-f",
+        "name": "the observable map",
+        "statement": "Committed code maps each coefficient to its operator, mass power and dimensionful size, to the current verified bounds (GW230627 limits of arXiv:2610.36728) and to the gap below which a bound could bite, and states what Link 4 can and cannot get from Link 1.",
+        "machine_check": "evidence L1-f: computed_by_code true and sources[id].verified true for 2610.36728, 2103.12728 and 1502.06698.",
+        "real_part_linkage_required": false,
+        "why": "A mapping of coefficients to bounds; no unitarity input."
+      },
+      {
+        "id": "L1-g",
+        "name": "coverage",
+        "statement": "The stated set covers every four-graviton coefficient a Link 3 record must match: a3 and f0 off the supersymmetric slice (erratum 1), the non-maximally-supersymmetric MHV contact basis, and general light content in the one-loop source.",
+        "machine_check": "evidence L1-g: a3_f0_rows, general_light_content and nonmaximal_susy_basis all true.",
+        "real_part_linkage_required": false,
+        "why": "Coverage of the coefficient set; the new rows would again be linear capped rows."
+      }
+    ],
+    "real_part_linkage_summary": "No D5 criterion requires the real-part (nonlinear) unitarity linkage. It would be required (i) to claim that an included point lies in the true unitary island rather than in its outer relaxation, and (ii) for sign discrimination, which the X21G reflection lemma shows the linear capped IR-safe class cannot provide."
+  },
+  "model": {
+    "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2",
+    "contacts": {
+      "coordinate_order": ["g0", "g2", "g3", "g4"],
+      "basis": ["1", "s^2+t^2+u^2", "stu", "(s^2+t^2+u^2)^2"],
+      "mass_powers": [6, 10, 12, 14]
+    },
+    "light_content": {"label": "N8", "gravitons": 1, "gravitinos": 8, "vectors": 28, "weyl": 56, "scalars": 70},
+    "one_loop_source": "Only the soft (IR-pole) part of the BKZ F35 N8 amplitude survives: the pure-GR hard terms cancel the N8 matter combination (21G n8_identity.py, re-run here). f1/lambda = f_A + l f_B, f_A = (1/pi) sum_cyc u ls lt/(stu), f_B = (1/pi)(s ls + t lt + u lu)/(stu), l = 2 ln E.",
+    "dressing": "16C cut-matched dressing D[P] = -(1/pi)[P/2 sum_x x L_x^2 + sum_x x L_x H_x[P]], L_x = log(-x) - l. It is affine in l: D = D_A + l D_B with D_B = (1/pi)[P sum_x x lx + sum_x x H_x[P]].",
+    "cap": "0 <= Im a_J <= 1 in the X17C normalization: each equal (even J) and opposite (J >= 4) diagonal density lies in [0, 2(2J+1)/(pi lambda x^3)] per unit x; blocks 0 <= W <= cap I with rows blind to the off-diagonal entry",
+    "rows": {
+      "weight": "w(q) = 30 t^2 (1-t)^2/(b-a), t = (q-a)/(b-a), zero outside [a, b]",
+      "kernels": "cf3: equal P_J(z)/x^2, opposite P^(0,8)_{J-4}(z)/(x(x-q)); cf5: equal P_J(z)/x^4, opposite P^(0,8)_{J-4}(z)/(x(x-q)^3); z = 1 - 2q/x; contour |s - q/2| = 1 - q/2",
+      "bare_columns": "cf3: (1, 2<q^2>, 0, 4<q^4>); cf5: (0, 2, <q>, 12<q^2>)",
+      "family": [
+        {"id": "R1", "moment": "cf3", "a": "1/2500", "b": "1/4", "note": "21G S3-Beta22 at its nominal a = 4 (1/100)^2"},
+        {"id": "R2", "moment": "cf3", "a": "1/2500", "b": "1/16"},
+        {"id": "R3", "moment": "cf5", "a": "1/2500", "b": "1/4"},
+        {"id": "R4", "moment": "cf5", "a": "1/2500", "b": "1/16"}
+      ],
+      "bare_matrix_det_float": 0.0005183402306972258,
+      "why_these_rows": "Smallest IR-safe family whose bare columns span W; every weight vanishes to second order at both ends, so the Parseval spin-tail bound and the reflection lemma apply."
+    },
+    "island": "I_F(lambda, E) = { g : exists capped density rho with sum over states of rho times row_f = S_f(lambda, E) + C_f(lambda, E) . g for f in F }"
+  },
+  "windows": {
+    "lambda": ["1/1600", "1/100"],
+    "lambda_pieces": [["1/1600", "1/800"], ["1/800", "1/400"], ["1/400", "1/200"], ["1/200", "1/100"]],
+    "E_criteria": {
+      "W1-IR": "IR-safe prescription of erratum 2: every transfer in every row satisfies q >= 2 E^2, i.e. 2 E^2 <= a_min = 1/2500, and E <= p_min = sqrt(a_min). Upper end E_hi = 1/(50 sqrt 2), ln E_hi = -4.2585966.",
+      "W2-PT": "Perturbative control of the one-loop IR logarithm: lambda ln(1/E) <= 1/10 for every lambda in the window, i.e. ln E >= -1/(10 lambda_hi) = -10."
+    },
+    "L_window": ["-10", "-42587/10000"],
+    "L_window_note": "The frozen certification interval for L = ln E. Its upper end is just inside W1 (2 exp(2 L_hi) = 3.99952e-4 <= 1/2500). It contains the erratum-2 band q0/E^2 in [2, 16] at q0 = a_min and the X21G points E = 1e-4 and 2.3e-4.",
+    "corner_lemma": "For a fixed rational separator y and a fixed coefficient point or box, y.t(lambda, l) - sigma(y)/lambda is affine in l for fixed lambda and concave in lambda for fixed l (sigma >= 0); its minimum over a (lambda, l) box is attained at one of the four corners. Targets t(lambda, l) are bilinear in (lambda, l), so every window target lies in the convex hull of the four corner targets, and a witness valid for the hull of the corner enclosures is valid on the whole window (caps checked at the largest lambda)."
+  },
+  "certificate_methods": {
+    "support": "21G separator proof generalized to R1..R4: per row, (1/2) sum_J int cap |a_J| over the equal and opposite channels (reflection lemma: the half-cap density contributes zero to every IR-safe row), bounded by (beta+1)^2 B + C/beta per mass cell with Arb enclosures of x^m ||h||_1 and the Parseval tail constant, integrated exactly against x^-4 (cf3) or x^-6 (cf5) on the 21G mass cells [1, 9/8, 5/4, 3/2, 2, 3, 4, 8, 16, 32, 128, 62710, infinity). Valid for every J >= 0 and every measurable capped density on x >= 1.",
+    "one_loop": "Nested acb.integral (python-flint) on the upper half contour, Beta weight in q, A and B parts integrated separately; rational outward rounding; independent float quadrature cross-check.",
+    "witness": "Constant densities on equal-helicity cells (even J, rational mass intervals). Row integrals are exact rationals (shifted-Legendre expansion with exact Beta moments, exact x-integration). LP (HiGHS) only proposes a basis; feasibility is re-verified exactly over the hull of corner target enclosures.",
+    "separators": "Any rational y; validity is checked exactly with sigma(y) <= sum_f |y_f| N_f(lambda)."
+  },
+  "controls": {
+    "positive": {
+      "PC1_T6": {"point": ["309/8192", "17/16384", "3/4096", "1/16384"], "lambda": "1/800", "expected": "PASS", "source": "17C/X17C dyadic T6 type II tree plus genus one at M_gap = M_KK = M_s/2, g_s = 0.1"},
+      "PC2_T6_box": {"center": ["309/8192", "17/16384", "3/4096", "1/16384"], "half_width": "1/4", "lambda": "1/800", "expected": "PASS", "source": "17C T6 membership box"},
+      "PC3_string_tree_box": {"center": ["39389/16384", "16989/16384", "11837/4096", "2065/4096"], "half_width": "1/4", "lambda": "1/200", "expected": "PASS", "source": "type II Virasoro-Shapiro tree normalized at a gap equal to M_s: (2 zeta3, zeta5, 2 zeta3^2, zeta7/2) (17C tree table), lambda = G M_s^2 = g_s^2/2 at g_s = 0.1; the box covers the 2^-14 rounding and genus-one shifts"},
+      "PC4_origin": {"point": ["0", "0", "0", "0"], "lambda": "1/800", "expected": "PASS", "source": "N8 supergravity at one loop with no heavy contact"}
+    },
+    "negative": {
+      "NC1_strong_negative_g0": {"point": ["-80000", "0", "0", "0"], "lambda": "1/800", "expected": "REJECT", "note": "|g0| lambda = 100, positivity-violating sign"},
+      "NC2_minus_1e6_T6": {"point": ["-309000000/8192", "-17000000/16384", "-3000000/4096", "-1000000/16384"], "lambda": "1/800", "expected": "REJECT", "note": "|g0| lambda = 47.15, sign-reversed T6 direction (21G stress point)"},
+      "NC3_plus_1e6_T6": {"point": ["309000000/8192", "17000000/16384", "3000000/4096", "1000000/16384"], "lambda": "1/800", "expected": "REJECT", "note": "strong coupling with the tree-positive sign; the inclusion-only island is symmetric about its centre"}
+    },
+    "nearby_sign_points_not_controls": {
+      "reverse_T6": ["-309/8192", "-17/16384", "-3/4096", "-1/16384"],
+      "negative_g0_eighth": ["-1/8", "0", "0", "0"],
+      "negative_g2_only": ["0", "-17/16384", "0", "0"],
+      "expected": "PASS (non-discriminated; erratum 41)",
+      "lambda": "1/800"
+    },
+    "undecided_probe": {"U1": {"point": ["4000", "0", "0", "0"], "lambda": "1/800", "expected": "UNDECIDED", "note": "|g0| lambda = 5; reachability probe for the UNDECIDED class"}},
+    "invalid_probes": {
+      "I1_E_above_W1": "PC1 record with ln E in [-3, -3] (E = 0.0498 violates W1)",
+      "I2_lambda_outside": "PC1 record with lambda = 1/50",
+      "I3_cap_x4": "PC1 record declaring the historical x^-4 cap",
+      "I4_light_SM": "PC1 record with SM light content (outside the certified N8 domain)",
+      "I5_off_slice": "PC1 record with a3 = 1/1000"
+    },
+    "all_controls_window": {"L": ["-10", "-42587/10000"]}
+  },
+  "c5_interface": {
+    "record_fields": ["lambda [lo, hi]", "IR scale: lnE [lo, hi] or E [lo, hi]", "light_content label and counts", "normalization (units, stripping, basis, mass powers)", "cap_normalization", "slice (susy_slice, a3, f0)", "scheme (name, conversion tolerance per coefficient)", "coefficients [lo, hi] per coefficient"],
+    "INVALID": "a required field is missing or malformed; lambda outside [1/1600, 1/100]; W1 or W2 fails; light content not N8; normalization or cap differs from the frozen conventions; slice not supersymmetric (a3 or f0 nonzero)",
+    "PASS": "the coefficient box widened by the scheme tolerance lies in a certified inner set for the record's lambda range over the record's L range, or every vertex of the widened box has an exact capped witness over the hull of corner targets",
+    "REJECT": "some rational separator y gives min over the widened box and over the four (lambda, l) corners of y.t - sigma(y)/lambda > 0, checked exactly",
+    "UNDECIDED": "neither; the record receives the inner and outer brackets",
+    "certificate": "every outcome carries the exact data needed to replay it"
+  },
+  "verdict_code": {"file": "verdict.py", "rule": "see link1_pass_definition_D5.rule", "grade_flip_test": "tests flip one criterion grade and one evidence field and require the verdict to change"},
+  "task2_order": [
+    "1. one-loop A/B enclosures per row (L1-c), since every certificate needs them",
+    "2. continuum all-spin support per row and window bounding boxes (L1-a)",
+    "3. exact witnesses and inner sets over the window (L1-b); the Attack 1 exposed face is a tree-level (g0, a3, f0) object and is recorded under L1-g, not on the D5 critical path",
+    "4. scheme conversion (L1-d): degree argument for g0 and g2, tolerance propagation for g3 and g4"
+  ],
+  "costs_if_missing": {
+    "L1-a": "about 1 local core-hour",
+    "L1-b": "about 0.5 local core-hour",
+    "L1-c": "about 0.5 local core-hour",
+    "L1-d": "one track: finite parts of the Einstein x g2, Einstein x g3 and g0 x g0 one-loop terms in both schemes; about 4 local core-hours plus analytic work",
+    "L1-e": "about 0.2 local core-hour",
+    "L1-f": "about 0.2 local core-hour",
+    "L1-g": "multi-wave: all-plus and one-minus rows, a3 factorization, f0, non-maximal-SUSY basis, per-species sources; at least 16 local core-hours plus analytic work"
+  },
+  "budget": {"local_cpu_core_hours_cap": 8, "remote_usd": 0, "load_rule": "one compute process, at most 2 threads, no job over 30 core-minutes, wait while the 1-minute load average exceeds 16, checked inside the process before each job"}
+}
