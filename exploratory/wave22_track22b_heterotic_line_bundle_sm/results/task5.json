@@ -1,0 +1,2732 @@
+{
+"conventions": "Task 5 and amendment A03: Yukawa ranks, minimal instanton classes, proton-lifetime conditions, moduli.",
+"dim6": {
+"M_X_min_GeV_for_SK_epi0": 6048926415064836.0,
+"SK_epi0_yr": 2.4e+34,
+"SK_nuK_yr": 5.9e+33,
+"alpha_GUT": 0.04,
+"formula": "tau ~ M_X^4 / (alpha_GUT^2 m_p^5), hadronic matrix element and RG factors = 1",
+"tau_yr_at_M_X_1e16": 1.7926604464718746e+35
+},
+"moduli": {
+"bcl_v0": {
+"bundle_singlets_downstairs": 15,
+"h11_down": 4,
+"h21_down": 20,
+"singlet_sectors": [
+[
+-1,
+0,
+0,
+1,
+0
+],
+[
+-1,
+1,
+0,
+0,
+0
+],
+[
+0,
+0,
+-1,
+1,
+0
+],
+[
+0,
+1,
+-1,
+0,
+0
+],
+[
+0,
+1,
+0,
+0,
+-1
+]
+]
+},
+"m1": {
+"bundle_singlets_downstairs": 23,
+"h11_down": 4,
+"h21_down": 20,
+"singlet_sectors": [
+[
+0,
+0,
+1,
+-1,
+0
+],
+[
+0,
+1,
+0,
+-1,
+0
+],
+[
+1,
+-1,
+0,
+0,
+0
+],
+[
+1,
+0,
+-1,
+0,
+0
+],
+[
+1,
+0,
+0,
+-1,
+0
+],
+[
+1,
+0,
+0,
+0,
+-1
+]
+]
+},
+"m2": {
+"bundle_singlets_downstairs": 15,
+"h11_down": 4,
+"h21_down": 20,
+"singlet_sectors": [
+[
+-1,
+0,
+0,
+1,
+0
+],
+[
+0,
+0,
+-1,
+1,
+0
+],
+[
+0,
+0,
+0,
+1,
+-1
+],
+[
+0,
+1,
+-1,
+0,
+0
+],
+[
+0,
+1,
+0,
+0,
+-1
+]
+]
+},
+"m4": {
+"bundle_singlets_downstairs": 34,
+"h11_down": 4,
+"h21_down": 20,
+"singlet_sectors": [
+[
+-1,
+0,
+0,
+0,
+1
+],
+[
+-1,
+0,
+0,
+1,
+0
+],
+[
+-1,
+1,
+0,
+0,
+0
+],
+[
+0,
+1,
+-1,
+0,
+0
+],
+[
+0,
+1,
+0,
+-1,
+0
+],
+[
+0,
+1,
+0,
+0,
+-1
+],
+[
+1,
+0,
+-1,
+0,
+0
+]
+]
+},
+"m5": {
+"bundle_singlets_downstairs": 33,
+"h11_down": 4,
+"h21_down": 20,
+"singlet_sectors": [
+[
+-1,
+0,
+0,
+0,
+1
+],
+[
+-1,
+0,
+0,
+1,
+0
+],
+[
+-1,
+1,
+0,
+0,
+0
+],
+[
+0,
+1,
+-1,
+0,
+0
+],
+[
+0,
+1,
+0,
+-1,
+0
+],
+[
+0,
+1,
+0,
+0,
+-1
+],
+[
+1,
+0,
+-1,
+0,
+0
+]
+]
+},
+"m7": {
+"bundle_singlets_downstairs": 14,
+"h11_down": 4,
+"h21_down": 20,
+"singlet_sectors": [
+[
+0,
+0,
+1,
+-1,
+0
+],
+[
+0,
+0,
+1,
+0,
+-1
+],
+[
+0,
+1,
+-1,
+0,
+0
+],
+[
+0,
+1,
+0,
+-1,
+0
+],
+[
+1,
+-1,
+0,
+0,
+0
+]
+]
+},
+"m8": {
+"bundle_singlets_downstairs": 34,
+"h11_down": 4,
+"h21_down": 20,
+"singlet_sectors": [
+[
+-1,
+0,
+0,
+0,
+1
+],
+[
+-1,
+1,
+0,
+0,
+0
+],
+[
+0,
+0,
+0,
+1,
+-1
+],
+[
+0,
+0,
+1,
+0,
+-1
+],
+[
+0,
+1,
+-1,
+0,
+0
+],
+[
+0,
+1,
+0,
+-1,
+0
+],
+[
+0,
+1,
+0,
+0,
+-1
+],
+[
+1,
+-1,
+0,
+0,
+0
+]
+]
+}
+},
+"stabilization_literature": {
+"1102.0011": "three-stage heterotic moduli stabilization scenario; no complete example; bundle moduli not addressed",
+"1107.5076": "stabilizing complex structure moduli with holomorphic bundles (verified ID)",
+"1304.2704": "vacuum varieties: holomorphic bundles fix complex-structure moduli (verified ID)",
+"1512.05322": "holomorphic Yukawas on the tetraquadric; type-1 x type-1 x type-1 couplings vanish (Sec. 2.4)",
+"1906.09373": "jumping spectra and topological vanishing of Yukawa couplings (17.9% of allowed couplings vanish)",
+"2402.01615": "numerical physical up-Yukawas for a tetraquadric Z2xZ2 line bundle model; ~half a day per moduli point on one 12-core CPU"
+},
+"unification_thresholds": [
+"Wilson-line splitting: X/Y and triplet KK towers split from doublets at the compactification scale 1/R",
+"hidden-sector bundle and M5-brane moduli (c2(TX) - c2(V) > 0 must be filled; threshold depends on that choice)",
+"singlet VEVs of the theta-breaking vacuum (scale set by FI/D-terms at the Kahler point; unknown)",
+"massive S(U(1)^5) vector multiplets at the Green-Schwarz mass scale",
+"heavy vector-like pairs lifted by singlet VEVs (none required in C2-PASS configurations)",
+"Kahler-moduli dependent one-loop threshold (Kaplunovsky-Louis type); no numerical claim made"
+],
+"vacua": {
+"bcl_na_monad": {
+"hd": [
+0,
+1,
+0,
+1,
+0
+],
+"kahler_point": [
+"2",
+"1",
+"3",
+"2/3"
+],
+"label": "BCL S(U(4)xU(1)) locus, monad VEVs 1_{2,1},1_{4,1},1_{4,3} (BCL labels)",
+"model": "bcl_v0",
+"operators": {
+"LHu": [
+{
+"charge": [
+0,
+0,
+0,
+-1,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "14/3",
+"w": [
+"2",
+"0",
+"0",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"0",
+"2",
+"0",
+"3"
+]
+}
+},
+{
+"charge": [
+0,
+-1,
+0,
+0,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"1",
+"0",
+"0",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "7/3",
+"w": [
+"0",
+"1",
+"0",
+"2"
+]
+}
+}
+],
+"LLe": [
+{
+"charge": [
+0,
+1,
+0,
+2,
+2
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "7",
+"w": [
+"2",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"0",
+"2",
+"0",
+"3"
+]
+}
+},
+{
+"charge": [
+0,
+0,
+0,
+3,
+2
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "7",
+"w": [
+"2",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "7/3",
+"w": [
+"0",
+"1",
+"0",
+"2"
+]
+}
+},
+{
+"charge": [
+0,
+2,
+0,
+1,
+2
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "29/3",
+"w": [
+"3",
+"0",
+"1",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "17/3",
+"w": [
+"0",
+"3",
+"0",
+"4"
+]
+}
+}
+],
+"QLd": [
+{
+"charge": [
+0,
+3,
+0,
+0,
+2
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "37/3",
+"w": [
+"4",
+"0",
+"1",
+"2"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "22/3",
+"w": [
+"0",
+"4",
+"0",
+"5"
+]
+}
+},
+{
+"charge": [
+0,
+2,
+0,
+1,
+2
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "29/3",
+"w": [
+"3",
+"0",
+"1",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "17/3",
+"w": [
+"0",
+"3",
+"0",
+"4"
+]
+}
+},
+{
+"charge": [
+0,
+1,
+0,
+2,
+2
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "7",
+"w": [
+"2",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"0",
+"2",
+"0",
+"3"
+]
+}
+},
+{
+"charge": [
+0,
+0,
+0,
+3,
+2
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "7",
+"w": [
+"2",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "7/3",
+"w": [
+"0",
+"1",
+"0",
+"2"
+]
+}
+}
+],
+"QQQL": [
+{
+"charge": [
+0,
+2,
+0,
+2,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "5",
+"w": [
+"1",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "5/3",
+"w": [
+"0",
+"1",
+"0",
+"1"
+]
+}
+},
+{
+"charge": [
+0,
+1,
+0,
+3,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "9",
+"w": [
+"1",
+"1",
+"2",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "13/3",
+"w": [
+"1",
+"1",
+"0",
+"2"
+]
+}
+},
+{
+"charge": [
+0,
+3,
+0,
+1,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "23/3",
+"w": [
+"2",
+"0",
+"1",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "10/3",
+"w": [
+"0",
+"2",
+"0",
+"2"
+]
+}
+},
+{
+"charge": [
+0,
+4,
+0,
+0,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "31/3",
+"w": [
+"3",
+"0",
+"1",
+"2"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "5",
+"w": [
+"0",
+"3",
+"0",
+"3"
+]
+}
+}
+],
+"Yd": [
+{
+"charge": [
+0,
+3,
+0,
+1,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "23/3",
+"w": [
+"2",
+"0",
+"1",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "10/3",
+"w": [
+"0",
+"2",
+"0",
+"2"
+]
+}
+},
+{
+"charge": [
+0,
+2,
+0,
+2,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "5",
+"w": [
+"1",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "5/3",
+"w": [
+"0",
+"1",
+"0",
+"1"
+]
+}
+},
+{
+"charge": [
+0,
+1,
+0,
+3,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "9",
+"w": [
+"1",
+"1",
+"2",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "13/3",
+"w": [
+"1",
+"1",
+"0",
+"2"
+]
+}
+}
+],
+"Ye": [
+{
+"charge": [
+0,
+3,
+0,
+1,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "23/3",
+"w": [
+"2",
+"0",
+"1",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "10/3",
+"w": [
+"0",
+"2",
+"0",
+"2"
+]
+}
+},
+{
+"charge": [
+0,
+2,
+0,
+2,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "5",
+"w": [
+"1",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "5/3",
+"w": [
+"0",
+"1",
+"0",
+"1"
+]
+}
+},
+{
+"charge": [
+0,
+1,
+0,
+3,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "9",
+"w": [
+"1",
+"1",
+"2",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "13/3",
+"w": [
+"1",
+"1",
+"0",
+"2"
+]
+}
+}
+],
+"Yu": [
+{
+"charge": [
+0,
+1,
+0,
+-1,
+0
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "8/3",
+"w": [
+"1",
+"0",
+"0",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "5/3",
+"w": [
+"0",
+"1",
+"0",
+"1"
+]
+}
+},
+{
+"charge": [
+0,
+0,
+0,
+0,
+0
+],
+"exact_allowed": true,
+"perturbative": true
+},
+{
+"charge": [
+0,
+-1,
+0,
+1,
+0
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"0",
+"1",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "8/3",
+"w": [
+"1",
+"0",
+"0",
+"1"
+]
+}
+}
+],
+"mu": [
+{
+"charge": [
+0,
+0,
+0,
+0,
+0
+],
+"exact_allowed": true,
+"perturbative": true
+}
+],
+"udd": [
+{
+"charge": [
+0,
+1,
+0,
+2,
+2
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "7",
+"w": [
+"2",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"0",
+"2",
+"0",
+"3"
+]
+}
+},
+{
+"charge": [
+0,
+2,
+0,
+1,
+2
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "29/3",
+"w": [
+"3",
+"0",
+"1",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "17/3",
+"w": [
+"0",
+"3",
+"0",
+"4"
+]
+}
+},
+{
+"charge": [
+0,
+0,
+0,
+3,
+2
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "7",
+"w": [
+"2",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "7/3",
+"w": [
+"0",
+"1",
+"0",
+"2"
+]
+}
+}
+],
+"udue": [
+{
+"charge": [
+0,
+3,
+0,
+1,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "23/3",
+"w": [
+"2",
+"0",
+"1",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "10/3",
+"w": [
+"0",
+"2",
+"0",
+"2"
+]
+}
+},
+{
+"charge": [
+0,
+2,
+0,
+2,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "5",
+"w": [
+"1",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "5/3",
+"w": [
+"0",
+"1",
+"0",
+"1"
+]
+}
+},
+{
+"charge": [
+0,
+1,
+0,
+3,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "9",
+"w": [
+"1",
+"1",
+"2",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "13/3",
+"w": [
+"1",
+"1",
+"0",
+"2"
+]
+}
+},
+{
+"charge": [
+0,
+4,
+0,
+0,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "31/3",
+"w": [
+"3",
+"0",
+"1",
+"2"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "5",
+"w": [
+"0",
+"3",
+"0",
+"3"
+]
+}
+}
+]
+},
+"proton": {
+"dim5_cutoff_GeV": 1e+16,
+"m_squark_GeV": 1000.0,
+"required_action_dim4_product": 56.8714801442912,
+"required_action_dim5": 23.025850929940457,
+"sigma_minus": {
+"dim4_channel": "tree-level d_R-squark exchange, p -> e+ pi0 / K+ nubar (lambda' lambda'')",
+"lambda_min_dim4": 4.062248581735085,
+"lambda_min_dim5": 4.605170185988092,
+"tw_QLd": "7",
+"tw_QQQL": "5",
+"tw_udd": "7"
+},
+"sigma_plus": {
+"dim4_channel": "tree-level d_R-squark exchange, p -> e+ pi0 / K+ nubar (lambda' lambda'')",
+"lambda_min_dim4": 12.186745745205256,
+"lambda_min_dim5": 13.815510557964274,
+"tw_QLd": "7/3",
+"tw_QQQL": "5/3",
+"tw_udd": "7/3"
+}
+},
+"slopes_at_point": [
+"64/3",
+"-44/3",
+"64/3",
+"-28",
+"0"
+],
+"vev_charges": [
+[
+-1,
+1,
+0,
+0,
+0
+],
+[
+-1,
+0,
+0,
+1,
+0
+],
+[
+0,
+0,
+-1,
+1,
+0
+]
+],
+"vev_edges_0indexed": [
+[
+1,
+0
+],
+[
+3,
+0
+],
+[
+3,
+2
+]
+],
+"yukawa": {
+"Yd_exact": 3,
+"Yd_pert": 0,
+"Yu_exact": 3,
+"Yu_pert": 2
+}
+},
+"bcl_v0_P0": {
+"hd": [
+0,
+1,
+0,
+1,
+0
+],
+"kahler_point": [
+"1",
+"1",
+"1",
+"1"
+],
+"label": "BCL-V0 Abelian locus, P = empty (massless U(1)_theta; not realistic)",
+"model": "bcl_v0",
+"operators": {
+"LHu": [
+{
+"charge": [
+0,
+0,
+0,
+-1,
+1
+],
+"exact_allowed": false
+},
+{
+"charge": [
+0,
+-1,
+0,
+0,
+1
+],
+"exact_allowed": false
+}
+],
+"LLe": [
+{
+"charge": [
+0,
+1,
+0,
+2,
+2
+],
+"exact_allowed": false
+},
+{
+"charge": [
+0,
+0,
+0,
+3,
+2
+],
+"exact_allowed": false
+},
+{
+"charge": [
+0,
+2,
+0,
+1,
+2
+],
+"exact_allowed": false
+}
+],
+"QLd": [
+{
+"charge": [
+0,
+3,
+0,
+0,
+2
+],
+"exact_allowed": false
+},
+{
+"charge": [
+0,
+2,
+0,
+1,
+2
+],
+"exact_allowed": false
+},
+{
+"charge": [
+0,
+1,
+0,
+2,
+2
+],
+"exact_allowed": false
+},
+{
+"charge": [
+0,
+0,
+0,
+3,
+2
+],
+"exact_allowed": false
+}
+],
+"QQQL": [
+{
+"charge": [
+0,
+2,
+0,
+2,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"1",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"0",
+"1",
+"0",
+"1"
+]
+}
+},
+{
+"charge": [
+0,
+1,
+0,
+3,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"1",
+"1",
+"2",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"1",
+"1",
+"0",
+"2"
+]
+}
+},
+{
+"charge": [
+0,
+3,
+0,
+1,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"2",
+"0",
+"1",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"0",
+"2",
+"1",
+"1"
+]
+}
+},
+{
+"charge": [
+0,
+4,
+0,
+0,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "6",
+"w": [
+"3",
+"0",
+"1",
+"2"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "6",
+"w": [
+"0",
+"3",
+"2",
+"1"
+]
+}
+}
+],
+"Yd": [
+{
+"charge": [
+0,
+3,
+0,
+1,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"2",
+"0",
+"1",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"0",
+"2",
+"1",
+"1"
+]
+}
+},
+{
+"charge": [
+0,
+2,
+0,
+2,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"1",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"0",
+"1",
+"0",
+"1"
+]
+}
+},
+{
+"charge": [
+0,
+1,
+0,
+3,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"1",
+"1",
+"2",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"1",
+"1",
+"0",
+"2"
+]
+}
+}
+],
+"Ye": [
+{
+"charge": [
+0,
+3,
+0,
+1,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"2",
+"0",
+"1",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"0",
+"2",
+"1",
+"1"
+]
+}
+},
+{
+"charge": [
+0,
+2,
+0,
+2,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"1",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"0",
+"1",
+"0",
+"1"
+]
+}
+},
+{
+"charge": [
+0,
+1,
+0,
+3,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"1",
+"1",
+"2",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"1",
+"1",
+"0",
+"2"
+]
+}
+}
+],
+"Yu": [
+{
+"charge": [
+0,
+1,
+0,
+-1,
+0
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"1",
+"0",
+"0",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"0",
+"1",
+"1",
+"0"
+]
+}
+},
+{
+"charge": [
+0,
+0,
+0,
+0,
+0
+],
+"exact_allowed": true,
+"perturbative": true
+},
+{
+"charge": [
+0,
+-1,
+0,
+1,
+0
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"0",
+"1",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"1",
+"0",
+"0",
+"1"
+]
+}
+}
+],
+"mu": [
+{
+"charge": [
+0,
+0,
+0,
+0,
+0
+],
+"exact_allowed": true,
+"perturbative": true
+}
+],
+"udd": [
+{
+"charge": [
+0,
+1,
+0,
+2,
+2
+],
+"exact_allowed": false
+},
+{
+"charge": [
+0,
+2,
+0,
+1,
+2
+],
+"exact_allowed": false
+},
+{
+"charge": [
+0,
+0,
+0,
+3,
+2
+],
+"exact_allowed": false
+}
+],
+"udue": [
+{
+"charge": [
+0,
+3,
+0,
+1,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"2",
+"0",
+"1",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"0",
+"2",
+"1",
+"1"
+]
+}
+},
+{
+"charge": [
+0,
+2,
+0,
+2,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"1",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"0",
+"1",
+"0",
+"1"
+]
+}
+},
+{
+"charge": [
+0,
+1,
+0,
+3,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"1",
+"1",
+"2",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "4",
+"w": [
+"1",
+"1",
+"0",
+"2"
+]
+}
+},
+{
+"charge": [
+0,
+4,
+0,
+0,
+1
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "6",
+"w": [
+"3",
+"0",
+"1",
+"2"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "6",
+"w": [
+"0",
+"3",
+"2",
+"1"
+]
+}
+}
+]
+},
+"proton": {
+"dim5_cutoff_GeV": 1e+16,
+"m_squark_GeV": 1000.0,
+"required_action_dim4_product": 56.8714801442912,
+"required_action_dim5": 23.025850929940457,
+"sigma_minus": {
+"dim4_channel": "QLd x udd product not generated by effective worldsheet instantons",
+"lambda_min_dim4": 0.0,
+"lambda_min_dim5": 11.512925464970229,
+"tw_QLd": null,
+"tw_QQQL": "2",
+"tw_udd": null
+},
+"sigma_plus": {
+"dim4_channel": "QLd x udd product not generated by effective worldsheet instantons",
+"lambda_min_dim4": 0.0,
+"lambda_min_dim5": 11.512925464970229,
+"tw_QLd": null,
+"tw_QQQL": "2",
+"tw_udd": null
+}
+},
+"slopes_at_point": [
+"0",
+"0",
+"0",
+"0",
+"0"
+],
+"vev_charges": [],
+"vev_edges_0indexed": [],
+"yukawa": {
+"Yd_exact": 3,
+"Yd_pert": 0,
+"Yu_exact": 3,
+"Yu_pert": 2
+}
+},
+"m8_P0": {
+"hd": [
+0,
+0,
+1,
+1,
+0
+],
+"kahler_point": [
+"1",
+"1",
+"1",
+"1"
+],
+"label": "m8 Abelian locus, P = empty (massless U(1)_theta; not realistic)",
+"model": "m8",
+"operators": {
+"LHu": [
+{
+"charge": [
+1,
+1,
+-1,
+-1,
+0
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"1",
+"0",
+"0",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"0",
+"1",
+"1",
+"0"
+]
+}
+}
+],
+"LLe": [
+{
+"charge": [
+2,
+3,
+0,
+0,
+0
+],
+"exact_allowed": false
+}
+],
+"QLd": [
+{
+"charge": [
+2,
+3,
+0,
+0,
+0
+],
+"exact_allowed": false
+}
+],
+"QQQL": [
+{
+"charge": [
+1,
+4,
+0,
+0,
+0
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "3",
+"w": [
+"1",
+"0",
+"1",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "1",
+"w": [
+"0",
+"1",
+"0",
+"0"
+]
+}
+}
+],
+"Yd": [
+{
+"charge": [
+1,
+2,
+1,
+1,
+0
+],
+"exact_allowed": false
+}
+],
+"Ye": [
+{
+"charge": [
+1,
+2,
+1,
+1,
+0
+],
+"exact_allowed": false
+}
+],
+"Yu": [
+{
+"charge": [
+0,
+2,
+-1,
+-1,
+0
+],
+"exact_allowed": false
+}
+],
+"mu": [
+{
+"charge": [
+0,
+0,
+0,
+0,
+0
+],
+"exact_allowed": true,
+"perturbative": true
+}
+],
+"udd": [
+{
+"charge": [
+2,
+3,
+0,
+0,
+0
+],
+"exact_allowed": false
+}
+],
+"udue": [
+{
+"charge": [
+1,
+4,
+0,
+0,
+0
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "3",
+"w": [
+"1",
+"0",
+"1",
+"1"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "1",
+"w": [
+"0",
+"1",
+"0",
+"0"
+]
+}
+}
+]
+},
+"proton": {
+"dim5_cutoff_GeV": 1e+16,
+"m_squark_GeV": 1000.0,
+"required_action_dim4_product": 56.8714801442912,
+"required_action_dim5": 23.025850929940457,
+"sigma_minus": {
+"dim4_channel": "QLd x udd product not generated by effective worldsheet instantons",
+"lambda_min_dim4": 0.0,
+"lambda_min_dim5": 7.6752836433134854,
+"tw_QLd": null,
+"tw_QQQL": "3",
+"tw_udd": null
+},
+"sigma_plus": {
+"dim4_channel": "QLd x udd product not generated by effective worldsheet instantons",
+"lambda_min_dim4": 0.0,
+"lambda_min_dim5": 23.025850929940457,
+"tw_QLd": null,
+"tw_QQQL": "1",
+"tw_udd": null
+}
+},
+"slopes_at_point": [
+"0",
+"0",
+"0",
+"0",
+"0"
+],
+"vev_charges": [],
+"vev_edges_0indexed": [],
+"yukawa": {
+"Yd_exact": 0,
+"Yd_pert": 0,
+"Yu_exact": 0,
+"Yu_pert": 0
+}
+},
+"m8_theta_broken": {
+"dflat_at_point": {
+"c": [
+"4",
+"4"
+],
+"mu": [
+"0",
+"0",
+"-4",
+"-4",
+"8"
+],
+"ok": true
+},
+"hd": [
+0,
+0,
+1,
+1,
+0
+],
+"kahler_point": [
+"1",
+"1",
+"1",
+"1/2"
+],
+"label": "m8 theta-broken vacuum S = {e3-e5, e4-e5} (1-indexed), the only tier-A PASS of the A02 scan",
+"model": "m8",
+"operators": {
+"LHu": [
+{
+"charge": [
+1,
+1,
+-1,
+-1,
+0
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "1",
+"w": [
+"1",
+"0",
+"0",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"0",
+"1",
+"1",
+"0"
+]
+}
+}
+],
+"LLe": [
+{
+"charge": [
+2,
+3,
+0,
+0,
+0
+],
+"exact_allowed": false
+}
+],
+"QLd": [
+{
+"charge": [
+2,
+3,
+0,
+0,
+0
+],
+"exact_allowed": false
+}
+],
+"QQQL": [
+{
+"charge": [
+1,
+4,
+0,
+0,
+0
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"1",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "1",
+"w": [
+"0",
+"1",
+"0",
+"0"
+]
+}
+}
+],
+"Yd": [
+{
+"charge": [
+1,
+2,
+1,
+1,
+0
+],
+"exact_allowed": false
+}
+],
+"Ye": [
+{
+"charge": [
+1,
+2,
+1,
+1,
+0
+],
+"exact_allowed": false
+}
+],
+"Yu": [
+{
+"charge": [
+0,
+2,
+-1,
+-1,
+0
+],
+"exact_allowed": false
+}
+],
+"mu": [
+{
+"charge": [
+0,
+0,
+0,
+0,
+0
+],
+"exact_allowed": true,
+"perturbative": true
+}
+],
+"udd": [
+{
+"charge": [
+2,
+3,
+0,
+0,
+0
+],
+"exact_allowed": false
+}
+],
+"udue": [
+{
+"charge": [
+1,
+4,
+0,
+0,
+0
+],
+"exact_allowed": true,
+"perturbative": false,
+"sigma_minus": {
+"integer_class": true,
+"t_dot_w": "2",
+"w": [
+"1",
+"0",
+"1",
+"0"
+]
+},
+"sigma_plus": {
+"integer_class": true,
+"t_dot_w": "1",
+"w": [
+"0",
+"1",
+"0",
+"0"
+]
+}
+}
+]
+},
+"proton": {
+"dim5_cutoff_GeV": 1e+16,
+"m_squark_GeV": 1000.0,
+"required_action_dim4_product": 56.8714801442912,
+"required_action_dim5": 23.025850929940457,
+"sigma_minus": {
+"dim4_channel": "QLd x udd product not generated by effective worldsheet instantons",
+"lambda_min_dim4": 0.0,
+"lambda_min_dim5": 11.512925464970229,
+"tw_QLd": null,
+"tw_QQQL": "2",
+"tw_udd": null
+},
+"sigma_plus": {
+"dim4_channel": "QLd x udd product not generated by effective worldsheet instantons",
+"lambda_min_dim4": 0.0,
+"lambda_min_dim5": 23.025850929940457,
+"tw_QLd": null,
+"tw_QQQL": "1",
+"tw_udd": null
+}
+},
+"slopes_at_point": [
+"0",
+"0",
+"-4",
+"-4",
+"8"
+],
+"vev_charges": [
+[
+0,
+0,
+1,
+0,
+-1
+],
+[
+0,
+0,
+0,
+1,
+-1
+]
+],
+"vev_edges_0indexed": [
+[
+2,
+4
+],
+[
+3,
+4
+]
+],
+"yukawa": {
+"Yd_exact": 0,
+"Yd_pert": 0,
+"Yu_exact": 0,
+"Yu_pert": 0
+}
+}
+},
+"yukawa_frozen_rule": {
+"bcl_v0": {
+"[0, 1, 0, 1, 0]": {
+"PERT0": {
+"Yd_exact": 3,
+"Yd_pert": 0,
+"Yu_exact": 3,
+"Yu_pert": 2
+},
+"PERTP_Pmax": {
+"Yd_exact": 3,
+"Yd_pert": 0,
+"Yu_exact": 3,
+"Yu_pert": 2
+}
+}
+},
+"m1": {
+"[0, 1, 1, 0, 0]": {
+"PERT0": {
+"Yd_exact": 1,
+"Yd_pert": 0,
+"Yu_exact": 3,
+"Yu_pert": 0
+},
+"PERTP_Pmax": {
+"Yd_exact": 1,
+"Yd_pert": 0,
+"Yu_exact": 3,
+"Yu_pert": 0
+}
+}
+},
+"m10": "no C2-PASS configuration",
+"m2": {
+"[0, 1, 0, 1, 0]": {
+"PERT0": {
+"Yd_exact": 3,
+"Yd_pert": 0,
+"Yu_exact": 3,
+"Yu_pert": 2
+},
+"PERTP_Pmax": {
+"Yd_exact": 3,
+"Yd_pert": 0,
+"Yu_exact": 3,
+"Yu_pert": 2
+}
+}
+},
+"m3": "no C2-PASS configuration",
+"m4": {
+"[0, 0, 0, 1, 1]": {
+"PERT0": {
+"Yd_exact": 3,
+"Yd_pert": 0,
+"Yu_exact": 3,
+"Yu_pert": 0
+},
+"PERTP_Pmax": {
+"Yd_exact": 3,
+"Yd_pert": 0,
+"Yu_exact": 3,
+"Yu_pert": 0
+}
+}
+},
+"m5": {
+"[1, 1, 0, 0, 0]": {
+"PERT0": {
+"Yd_exact": 3,
+"Yd_pert": 0,
+"Yu_exact": 3,
+"Yu_pert": 0
+},
+"PERTP_Pmax": {
+"Yd_exact": 3,
+"Yd_pert": 0,
+"Yu_exact": 3,
+"Yu_pert": 0
+}
+}
+},
+"m6": "no C2-PASS configuration",
+"m7": {
+"[1, 0, 0, 0, 1]": {
+"PERT0": {
+"Yd_exact": 1,
+"Yd_pert": 0,
+"Yu_exact": 1,
+"Yu_pert": 0
+},
+"PERTP_Pmax": {
+"Yd_exact": 1,
+"Yd_pert": 0,
+"Yu_exact": 1,
+"Yu_pert": 0
+}
+}
+},
+"m8": {
+"[0, 0, 1, 1, 0]": {
+"PERT0": {
+"Yd_exact": 0,
+"Yd_pert": 0,
+"Yu_exact": 0,
+"Yu_pert": 0
+},
+"PERTP_Pmax": {
+"Yd_exact": 3,
+"Yd_pert": 3,
+"Yu_exact": 3,
+"Yu_pert": 3
+}
+}
+},
+"m9": "no C2-PASS configuration"
+}
+}
