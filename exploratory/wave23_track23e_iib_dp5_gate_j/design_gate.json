@@ -1,0 +1,65 @@
+{
+  "brief_sha256": "07dba500a037a6773a1ccdd7dfd54ff0145f456f69637f689771d12fe301864d",
+  "targets": {
+    "a": "Model I published SO(8)-origin hidden-stack T-brane uplift to dS or Minkowski",
+    "b": "Model I AdS LVS using two fluxed O(1) E3 terms; examine published hidden-stack truncation and the D-flat avoidance option"
+  },
+  "criteria": {
+    "fluxed_e3": {
+      "PASS": "24 odd integral roots per divisor, acyclic relative bundles, rigid rank-one object and compatible O(1)/FW lift",
+      "FAIL": "a required arithmetic or geometric property is contradicted",
+      "OPEN": "a required premise is unresolved"
+    },
+    "root_sum": {
+      "PASS": "prove nonzero at the target point",
+      "FAIL": "prove cancellation at the target point",
+      "OPEN": "Pfaffians or their relative phases are unknown"
+    },
+    "tbrane_endpoint": {
+      "PASS": "explicit Model I rebuttal deriving a controlled nonnegative minimum in a consistent normalization",
+      "FAIL": "published sector has only string-scale volume under its assumptions and no evidenced Model I rebuttal",
+      "OPEN": "bound cannot be evaluated or its applicability to the specified sector is undetermined"
+    },
+    "ads_volumes": {
+      "PASS": "positive stationary volumes in a declared potential and chamber (diagnostic); for physical PASS supply a stabilized compact point",
+      "FAIL": "no positive stationary volumes in the specified approximation",
+      "OPEN": "formal stationary volumes exist but the actual chamber or vacuum is unknown"
+    },
+    "ads_control": {
+      "PASS": "uniform bulk and local corrections controlled at a candidate, including all intentional singular sectors",
+      "FAIL": "a proposed trajectory or point violates a necessary hierarchy or fails the declared parametric stretch diagnostic",
+      "OPEN": "no complete correction estimates or controlled alternative point"
+    },
+    "ads_open_sector": {
+      "PASS": "D-flat tadpole-consistent bundle/brane data and positive Hessian for all physical moduli",
+      "FAIL": "explicit flat or unstable physical direction in the claimed truncation with no lift in that truncation",
+      "OPEN": "additional lifting or a distinct D-flat configuration needs a computation"
+    },
+    "pfv_budget": {
+      "PASS": "quantized, period-validated PFV under covering charge cap that hits the self-consistent LVS window",
+      "FAIL": "certified infeasibility under the cap within a declared frame and cone",
+      "OPEN": "no complete period frame, exhaustive bound, or witness"
+    },
+    "control_data": {
+      "PASS": "published explicit flux and full reconstructible period and instanton data in declared frame; reproducible benchmark",
+      "FAIL": "no eligible published control",
+      "OPEN": "candidate inputs or frame still unverified"
+    }
+  },
+  "reachability": {
+    "expected_corrected_rounded": 0.0086,
+    "expected_original_rounded": 4.4,
+    "deliberate_fail_volume": 100,
+    "synthetic_pass_volume": 0.001,
+    "scope": "Synthetic PASS is the necessary bound predicate only. No Model I physical C1 PASS is reachable with available inputs; it requires a full controlled vacuum and Hessian.",
+    "synthetic_pilot_go": "a=FAIL, b=OPEN, named computable step and published control",
+    "synthetic_pilot_stop": "a=FAIL, b=FAIL, even with a named control"
+  },
+  "method": {
+    "ads_diagnostic": "Leading two-hole LVS with min of small axions and no uplift, tree bulk plus leading alpha prime; g_s=0.1 benchmark. Local string-frame areas and bulk BBHL hierarchy separately. A resolved-area below one fails the unit-stretch diagnostic only.",
+    "reference_target": "Compare the inherited g_s=0.1 W0/A interval to a fresh AdS result. Isolate the flux factor and discuss the curvature term separately in both superpotential conventions.",
+    "pfv": "Use explicit comparators normalized to covering units, and state the required leading GV actions and gaps at g_s=0.1; no landscape probability transfer.",
+    "forking_paths": "Two frozen endpoints, one AdS stabilization/avoidance alternative, one reproducible-control choice. Zero conditional falsifiers tested."
+  },
+  "stop_rule": "If both targets fail, recommend STOP. If AdS passes or is OPEN with a named computable step and control, recommend GO for the separate <=8 core-hour integral period-frame pilot. Stop at 8 core-hours without an integral frame; a separately authorized <=32 core-hour PFV search stops without a qualifying solution at covering N_flux<=40, g_s<=0.3. No random window."
+}
