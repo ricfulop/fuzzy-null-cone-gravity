@@ -79,9 +79,23 @@ LIFT_ORDERS = {
 }
 
 
+# AMD001 (appended after the gate, decisions.tsv): every frozen lift leaves four forced
+# ordinary double points of B~ (one over Gamma3 n C_R on {wA = r2 = 0}, two over Gamma2 n C_R on
+# {wA = r3 = 0}, one over Gamma3 n Gamma2 on {wA = r2 = r3 = 0}; J1 in task2_smooth.py). The amended lift
+# "Lk+" appends two crepant small-resolution steps along the toric surfaces {wA = r2 = 0} and
+# {wA = r3 = 0}: r4 = wA + r2, r5 = wA + r3.
+AMD_EXTRA = [(("wA", "r2"), "r4"), (("wA", "r3"), "r5")]
+
+
+def lift_steps(name):
+    if name.endswith("+"):
+        return LIFT_ORDERS[name[:-1]] + AMD_EXTRA
+    return LIFT_ORDERS[name]
+
+
 def fan_lift(name):
     fan = fan_x()
-    for face, new in LIFT_ORDERS[name]:
+    for face, new in lift_steps(name):
         fan = fan.star_subdivide(face, new)
     fan.check_smooth()
     fan.check_complete()
@@ -117,10 +131,6 @@ def transform_monomials(coarse, fine_steps, monos, proper=True):
         mults.append(m)
         names.append(new)
     return [tuple(d.get(n, 0) for n in names) for d in cur], mults, names
-
-
-def lift_steps(name):
-    return LIFT_ORDERS[name]
 
 
 if __name__ == "__main__":
