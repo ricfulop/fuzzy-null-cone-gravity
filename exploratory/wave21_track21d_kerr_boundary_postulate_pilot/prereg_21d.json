@@ -1,0 +1,116 @@
+{
+  "schema": "wave21.track21d.preregistration.1",
+  "label": "POSTULATED-extension",
+  "dispatch_sha256": "1a389e73dda8aa6af9eb0f8f473670afe5f2157729a8eaa66b87678c22949241",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "cpu_core_hour_cap": 32,
+  "scope": {
+    "port": "Inherit 19E's corotating spin -2, absolute unit Kerr flux basis, three modes (2,1), (2,2), (3,3), 7 remnant draws, and leading equatorial one-Planck-proper-length Boyer–Lindquist cylinder.",
+    "convention": "k=omega-m*Omega_H, s=-i*k/kappa_H, retarded functions analytic in Re(s)>0, incident/returned amplitudes (v +/- F)/sqrt(2), power difference divided by 2 equals Re(conj(v)*F), R=(1-Z)/(1+Z), v=corotating source velocity, F=load force in normalized units.",
+    "retarded_reduced_action": "S_inf=-integral U_a (Z*D_t U_r) dt per flux-normalized shear; U_a is the difference source, U_r the mean, v=D_t U_r, F=-delta S_inf/delta U_a. This is the retarded part of a doubled quadratic action after integrating out a passive bath, with zero coherent incoming bath drive, using the stationary unexcited reservoir response and retarded initial conditions. This defines only a reduced action and map. For an LTI positive-real impedance the response is fixed by the kernel, independent of stationary occupation; noise is outside this deterministic screen.",
+    "bath": "Primary evaluation at Lambda=0 for P-M, P-B, P-AQ and P-FN (independent load, no Lehmann bath). P-D lossless control and separately inherited bath-only all-Lambda X20E result. P-II reduced action with Lambda in {0, 1, 10^60, 10^66} from 20E, with every inherited regulator, clock and coupling row. Apply 19E/20E all-line envelopes to every candidate as a separately marked additive-bath sensitivity diagnostic on the same finite grid. These are diagnostic source choices, not Paper II normalizations.",
+    "inputs": {
+      "19E": "84b24aca74345bd61456e142de537f4b0aa74459 response.csv",
+      "X19E": "427b03c50394bff0087066263c9c2d97283c66d9 kerr_gains_own.json, response_rows_own.csv.gz, posterior_audit.json",
+      "20E_freeze": "12bc495ddcbf54223183d2e0580ad19370ed8afb prereg_20e.json",
+      "20E": "167a62c9d6ea12c9fb7b8e86b5d0aee7dacc3aaf port_table.csv.gz, geometry.json",
+      "X20E": "3a2227deff44fbebd737f52b9943bf7fde8d6a4f audit_results.json, wave21_audit_handoff.json"
+    }
+  },
+  "candidates": [
+    {
+      "id": "P-M",
+      "action": "Parikh–Wilczek exterior plus stretched-surface Brown–York cancellation, projected to shear with classical viscosity 1/(16 pi G). Implement the absorbing shear control by the reduced retarded functional with Z=1.",
+      "state": "Regular ingoing continuation on the classical future horizon. At the finite diagnostic surface implement exact characteristic matching as the control.",
+      "map": "Normalized characteristic velocity and traction F=v. The classical horizon supports the control limit; exact finite-offset frequency-independent matching is imposed for this control.",
+      "law": "Z=1, R=0",
+      "free": {},
+      "fixed": "Unit matched impedance and zero reflection; the wall coordinate is a shared pilot convention.",
+      "sources": ["gr-qc/9712077v2 gravitational action and shear stress", "2208.12001v2 Eq. (32)", "1905.00464v3 Appendix B"]
+    },
+    {
+      "id": "P-D",
+      "action": "Einstein–Hilbert plus GHY with joints. Transplant the fixed induced-metric type of the IR cavity condition, with Kerr cylinder data replacing the round cavity. Reduced clamp U=0 with a nondynamical reaction force, giving zero power.",
+      "state": "Retarded homogeneous wall data with compatible initial data, no active wall drive.",
+      "map": "Clamp in diagnostic flux basis gives R=-1. Only |R|=1 is used for the diagonal conservative verdict. The metric-to-spin-2 phase is not identified by the clamp.",
+      "law": "R=-1 reduced phase convention; X20E bath-only variant uses Z=Lambda*Z_b with zero real contact",
+      "free": {"bath_normalization_in_separate_X20E_variant": "All Lambda >= 0 under the frozen bath-only phase and hole assumptions"},
+      "fixed": "Zero flux through the Dirichlet wall. An–Anderson fixed-offset theorem gives qualitative local result under its compatibility and signature hypotheses.",
+      "sources": ["20E/X20E boundary ensemble", "2505.07128v2 Theorems 1.1 and 4.1, Remark 6.3, Section 8"]
+    },
+    {
+      "id": "P-B",
+      "action": "Use the reduced retarded functional with Cayley impedance of a continuum cascade of first-order passive low-pass factors and a pure delay. R(s)=exp[-2*int_0^L log(1+s/t) dt - tau*s], L=32, tau=-2*ln(gamma).",
+      "state": "Causal unforced reservoir, and zero wave entering from the far end of the delay line.",
+      "map": "Direct reduced unit-flux Cayley map at the shared cylinder. The logarithmic gamma delay is a pilot prescription in kappa_H units with dimensionless reference frequency 1. It is in addition to propagation to the cylinder; no double use of the literature's full effective location.",
+      "law": "Bounded causal completion. log|R(ix)|=-int_0^L log(1+x^2/t^2)dt, within x^2/L of -pi*|x|. Power-law tail; exact full-axis Boltzmann modulus excluded.",
+      "free": {"gamma": ["0.01", "0.1", "1"]},
+      "fixed": "The pilot fixes L=32 and the thermal scale via T_H=kappa_H/(2*pi). The literature does not fix gamma, the UV completion, or its phase.",
+      "sources": ["1905.00464v3 Sections 2.1–2.4 and Appendix A", "1905.00446v2 Sections II–III, Eqs. (12)–(15)", "L and gamma grid are pilot choices, logarithm motivated by 1905.00446"]
+    },
+    {
+      "id": "P-AQ",
+      "action": "Use the reduced retarded action with Cayley impedance from a finite cascade of damped single-pole absorption notches. For positive m the n-th factor is (s+i*n*h)/(s+w+i*n*h), h=alpha/(8*pi), w=r*h, n=1..8, optionally also n=0.",
+      "state": "Retarded relaxation with unexcited internal modes and no injected radiation. For the zero-width limit use the unit mirror on the open superradiant band.",
+      "map": "Cayley flux map with paired pole signs for -m, so the real field obeys R_-m(conj(s))=conj(R_m(s)). This is a phenomenological line realization. The same diagonal structure for (2,1) and (3,3) is an added choice.",
+      "law": "R is a product of causal Schur factors for w>0; centers apply for positive m. Strict zero in-band absorption at w=0; finite-width tails and the optional corotation line are screened explicitly.",
+      "free": {"alpha": ["1", "4log2", "10", "8pi", "30"], "width_to_spacing_HWHM": ["0", "1/30", "1/10", "1/3", "1"], "include_n_zero": [false, true]},
+      "fixed": "Line spacing conditional on alpha, and pilot truncation to eight positive lines. Widths, line-edge weights, truncation and scalar phase are implementation choices. Ratio 1 includes deliberately overlapping lines.",
+      "sources": ["1902.10164v1 Sections 1.1 and 2.2–2.3", "2007.13761v2 Eq. (4) and Fig. 1", "2404.10742v3 Section II. Ratio 1/30 motivated by 1902.10164; other widths are pilot stress choices."]
+    },
+    {
+      "id": "P-II",
+      "action": "EH plus signed joints and York trace term (coefficient 2/3 of integral sqrt(|h|) H in units 1/(16*pi*G)). Freeze the mean-curvature trace datum and the complementary constraint/gauge data to Kerr at zeroth order, vary the independent reduced shear, identify its traction with a retarded doubled corner bath action. York coefficient follows from subtracting 4/3 of the trace term from GHY. The complementary perturbed boundary equations and covariant source map are proof obligations.",
+      "state": "Zero coherent forcing and retarded relaxation. At nonzero Lambda, append the stationary KMS paired positive measure using the inherited diagnostic clock and couplings. This reservoir extension is independent of either paper's regulator.",
+      "map": "Postulate shear identification as an isometry in the reduced unit-energy-flux norm; read F from the boundary derivative. If the diagnostic bath is attached, Z=Z_contact+Lambda*Z_b using 20E's convention. No metric-level Schur complement or physical Lambda is assumed.",
+      "law": "Z_contact=d/(1+s/sigma), with sigma=infinity denoting Ohmic. For finite sigma a first-order retarded auxiliary relaxation realizes F+dot(F)/(sigma*kappa_H)=d*v. One independent load for each retained shear channel, common d and sigma.",
+      "free": {"d": ["0.001", "0.003", "0.01", "0.1"], "sigma": ["1", "4", "infinity"], "Lambda": ["0", "1", "1e60", "1e66"], "bath_clock_and_coupling": "Use every 19E row, including the 20E geometry and stress distinction, without choosing a physical regulator or source coupling."},
+      "fixed": "Trace ensemble, reduced canonical power and kernel form by the extension; no paper selects the relaxation, contact strength, or physical bath clock and normalization.",
+      "sources": ["Paper II corner/cavity via 20E and X20E", "20E contact anchors and X16E passive Ohmic/Drude families", "sigma grid is a pilot choice"]
+    },
+    {
+      "id": "P-FN",
+      "action": "Add fixed Friedrich–Nagy curvature data alpha_FN=0, beta_FN=1/2, Q=Q_Kerr in a boundary-adapted frame with Kerr mean curvature and compatible initial/gauge data. The putative reduced retarded boundary action uses Z=1/3. Its derivation from the geometric curvature prescription is a proof obligation, not assumed.",
+      "state": "Retarded homogeneous perturbations of the curvature datum in the chosen boundary gauge, no injected shear. Background boundary frame tied at the corner to the cylinder slice normal and Fermi-transported as in Friedrich–Nagy.",
+      "map": "Use |R|=1/2 in the reduced unit-flux load as a fixed diagnostic. Identification of FN curvature amplitudes, including conjugation and tetrad boost, with Teukolsky absolute energy-flux characteristics including phase is an explicit proof obligation.",
+      "law": "R=1/2 diagnostic, conforming to squared strict contraction 1/4 in the FN principal boundary norm",
+      "free": {},
+      "fixed": "The arbitrary rational 1/2 is fixed as part of this added postulate before screening. Friedrich–Nagy does not select it. No fit, prior width, or grid for it.",
+      "sources": ["Friedrich–Nagy CMP 201 (1999), Eqs. (7.14)–(7.26), Theorem 8.1", "X20E local existence scope", "2301.05778v2 Sections I–II for a complementary spherical-scalar framework, excluded as a Kerr spin-2 candidate"]
+    }
+  ],
+  "screen": {
+    "D_need_weakest_witness": "9.991054975e-7",
+    "D_need_largest_empirical_band_peak": "2.652368271342e-3",
+    "gain_rule": "G=absolute-amplitude Kerr barrier gain; require G*|R|<=1 over open 0<omega<m*Omega_H. Pass needs a justified whole-band Kerr bound, with the finite grid reported distinctly. Strict excess at a guarded witness suffices for pilot failure. Compare rational intervals using G minus/plus 5e-10 on archived gains as a numerical guard, not a verified Teukolsky enclosure. Label amplification input numerical. For whole-band empirical comparisons use inherited peak plus guard and analytic wall supremum. Nonzero reflectivity in the open band is required.",
+    "arithmetic": "Exact rational comparison of squared gains for rational reflection laws, bracket pi/log(2)/square roots for line screens, rigorous lower bound 3*x-x^2/L on Boltzmann attenuation at x=|k|/kappa_H, |R| <= 1/(1+3*x-x^2/L) when attenuation positive. Numeric complex responses for margins only as marked.",
+    "datasets": "All 8,064 X19E/19E rows (6,048 geometric, 2,016 stress) and 9,072 20E aggregates (217,728 underlying comparisons). Apply candidate contact/bath envelopes to those keyed rows using 20E's Lambdas and classify original versus pilot diagnostics separately. Also test all 120 distinct X19E gain samples (7-point set plus empirical peak), yielding 168 draw/channel/frequency evaluations.",
+    "passivity": "Positive-real impedance or Schur reflection in Re(s)>0, corotating power, with conservative clamp treated explicitly.",
+    "causality": "Hermitian reality with opposite m where needed; Kramers–Kronig with subtractions or instantaneous feedthrough as required. Do not impose an exact full-real-axis Boltzmann modulus.",
+    "constraints": "Document the full Kerr gravity constraints/characteristic gauge and a geometric source-to-flux map. A scalar reduced law or principal-symbol contractivity alone is insufficient.",
+    "well_posedness": "Supply an estimate or theorem applicable to the actual Kerr boundary problem at the ~1e-80 Brown–York eigenvalue ratio and yielding control over the relevant response time and perturbations. A fixed-offset unquantified local Dirichlet theorem or a scalar energy estimate is insufficient. Separate coordinate/gauge uniqueness from geometric uniqueness.",
+    "outcomes": {
+      "PARAMETER-FIXED-PASS": "A nonzero-echo candidate with all physical parameters fixed by the postulate and all full screen gates demonstrated.",
+      "FAMILY-PASS": "A nonempty pre-frozen parameter region satisfies all full screen gates, without a selection principle fixing an element.",
+      "FAIL": "A decisive gate failure for the candidate on its full frozen set, including exact zero echo; per-member failures also recorded.",
+      "UNDETERMINED": "No full pass and at least one frozen member remains without a decisive failure, with any reduced passes explicitly marked."
+    },
+    "decision": "GO iff at least one PARAMETER-FIXED-PASS, otherwise STOP. A scoped KILL recommendation records the tested pilot and present Paper II underdetermination; the user decides on any retirement."
+  },
+  "conditional_template": {
+    "trigger": "PARAMETER-FIXED-PASS only. Otherwise no template is frozen, no search cost estimate is triggered, and no data is opened.",
+    "spectrum": "For each event/draw and each frozen mode serialize complex R_lm(omega), amplitude/phase/enclosures, fixed wall coordinate, and exterior complex scattering phase and transfer in the same unit horizon flux basis. Use the first-echo term and feedback kernel R_bh*R*exp(-2 i k r_star_w); define a signed, consistently phased barrier reference, compute the derivative of total loop phase with respect to omega for group delays in e^(-i omega t). Separate internal wall dispersion from geometric round trip. Use detector-frame mass to convert angular frequency and delay, source mass for l_P/M. Reference data windows to fitted detector IMR peak, not event GPS.",
+    "events": ["GW150914", "GW190519_153544", "GW250114_082203"],
+    "GW250114_spin_q05_q50_q95": ["0.6663975724242576", "0.6787392437573332", "0.6896642708483579"],
+    "detectability": "Require matched gate-specific injections to measure the 50% recovery amplitude at the corrected threshold and show that the physically calibrated template reaches it. No proxy from earlier banks or upper limit on |R| alone. Common whitening or line notching before applying identical gates at every background anchor. Max over three modes within each event/postulate must be calibrated on that channel's joint background. Use (b+1)/(N+1) for independent windows; window/trial counts exclude overlapping slides. Require uncertainty and power accounting beyond the resolution floor. The audited matched GW250114 floor is unknown.",
+    "familywise": {
+      "overall_alpha_fraction": "27/10000",
+      "local_number_of_postulates_including_controls": 6,
+      "events": 3,
+      "program_reserved_slots": 8,
+      "program_currently_frozen_postulate_level_protocols_prior_to_this_freeze": 1,
+      "registry": "O58 and ledger snapshot at dispatch. One earlier explicit added-postulate protocol, 21F dormant; 21C, 21E, 21G dispatched or queued with no visible protocol freeze. Reserve all four O58 routes (including 21D), 21F, and three earlier empirical protocol groups (17F echo, 17F CPL, 19F BAO including its consistency variants). Historical 16F prescriptions are superseded. Count all six candidate trials including controls inside 21D. Confirm registry before any later look. Any routes outside these slots require a pre-look correction across all actual slots with a denominator >=8.",
+      "rule": "Bonferroni over all eight reserved program slots, over all six postulates and three events in the echo slot, even if only one survives. Local alpha=27/(10000*8*6*3). Independent-window floor without multiplicity is 370. At the frozen local threshold it is 53333 per tested event with zero exceedances."
+    }
+  }
+}

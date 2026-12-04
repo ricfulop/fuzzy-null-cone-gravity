@@ -1,0 +1,1494 @@
+{
+ "CR1": {
+  "P0_equals_5_24": true,
+  "any_relabeling_rescues_printed": false,
+  "appendixA_forbidden_after_repair_count": 24,
+  "appendixA_terms": 51,
+  "curves_not_eigen_with_printed_sign": [
+   "5_13",
+   "5_15"
+  ],
+  "forced_passes_all_8": true,
+  "paper_5_17_gives_minus_ijk": true,
+  "phi_zero_reading": {
+   "cover_equivariant_with_ijk": true,
+   "table10_higgs_and_5_3_separable": false,
+   "table_rows_broken": [
+    "5_3",
+    "a8 (Table 7)"
+   ]
+  },
+  "printed_fails_all_8": true,
+  "table10_curve_labels_repaired": {
+   "10_1": -1,
+   "10_3": 1,
+   "10_5": -1,
+   "5_1": -1,
+   "5_13": 1,
+   "5_15": -1,
+   "5_3": -1,
+   "5_35": 1
+  },
+  "table10_odd_singlets_printed": [
+   7
+  ],
+  "table10_odd_singlets_repaired": [
+   3,
+   6,
+   7
+  ],
+  "table5_matches_forced_sign": true,
+  "table7_rows_changed_by_repair": [
+   "theta3_c",
+   "theta6"
+  ]
+ },
+ "CR2": {
+  "escapes": [
+   {
+    "escape": "Ruling exchange",
+    "evidence": "sends F_Y to -F_Y and (8,7) to (7,8)",
+    "outcome": "excluded by certificate"
+   },
+   {
+    "escape": "Second-ruling flip (id, flip)",
+    "evidence": "O(2,0) has no odd section, so c = 0, a2 = a3 = 0, b0 = 0; non-coprime solutions merge matter curves",
+    "outcome": "excluded by certificate"
+   },
+   {
+    "escape": "R-parity lift lambda = -1, first ruling (type B)",
+    "evidence": "every b_k vanishes along u0 u1 = 0: codimension-two (4,6,12)",
+    "outcome": "excluded by certificate"
+   },
+   {
+    "escape": "R-parity lift lambda = -1, both rulings (type C)",
+    "evidence": "admissible member exists; Lefschetz bound 2 < 6; fixed points are SO(12) points; non-minimal points are free orbits",
+    "outcome": "excluded by certificate"
+   },
+   {
+    "escape": "Z4^R",
+    "evidence": "its order-two element is a non-R involution of type A or D (bound 4 or 2), or a fibre inversion that does not commute with SU(5)",
+    "outcome": "excluded by argument"
+   },
+   {
+    "escape": "Non-R lift on both rulings (type D)",
+    "evidence": "admissible member exists; Lefschetz bound 2 < 6; its fixed points on both ten-curves are the same two (4,6,12) points of V(a1, a7, a8), which fall under the open row below",
+    "outcome": "excluded by certificate"
+   },
+   {
+    "escape": "Non-diagonal Tate lift or fibre automorphism",
+    "evidence": "j is not identically 0 or 1728 and the generic Tate SU(5) model has no Mordell-Weil sections, so the only zero-section-preserving lifts are the diagonal one and its composite with the elliptic inversion (outer, folds SU(5))",
+    "outcome": "excluded by certificate and argument"
+   },
+   {
+    "escape": "Composition with a U(1)_perp, hypercharge or SU(2)-centre element",
+    "evidence": "acts by a sign per curve or flips Q against u^c, e^c; |Tr_Q| + |Tr_u| is invariant",
+    "outcome": "excluded by certificate"
+   },
+   {
+    "escape": "Spin, ramification or flux twist of L_u^c",
+    "evidence": "the Lefschetz number does not depend on the degree",
+    "outcome": "excluded by certificate"
+   },
+   {
+    "escape": "Different assignment of Table 10 fields to curves",
+    "evidence": "the bound sums over all ten-curves",
+    "outcome": "excluded by certificate"
+   },
+   {
+    "escape": "Gluing or point modes at the ordinary points of 10_5 meet 10_1",
+    "evidence": "types A and C: two free orbits, so every module there has trace 0; type D: one free orbit, and its two fixed points are the non-minimal points of the next row",
+    "outcome": "excluded by certificate"
+   },
+   {
+    "escape": "Point-supported modes at the non-minimal fixed points (a7 = a8 = 0 and a1 = c = 0)",
+    "evidence": "8 fixed (4,6,12) points in type A, 2 in type D, 0 in type C; in types A and D every fixed point on a ten-curve is one of them; needs at least 2 extra trace units (A) or 4 (D); one analysed SU(5) example (arXiv:1806.05612) finds higher-order couplings, not extra chiral matter, at codimension-three non-flat points",
+    "outcome": "genuinely open"
+   },
+   {
+    "escape": "Base blow-up of the non-minimal points",
+    "evidence": "changes S to a blow-up of P1 x P1 with K^2 <= 0 and changes eta, c1 and the kernel",
+    "outcome": "outside the quadric (open)"
+   },
+   {
+    "escape": "Other GUT divisors with ker(i_*) != 0",
+    "evidence": "the (1,1) split is specific to a rational ten-curve with two fixed points; the general requirement is sum max(F+, F-) >= 6 over ten-curves (F <= 2g + 2) or a pointwise-fixed ten-curve component, together with N_nm",
+    "outcome": "genuinely open"
+   }
+  ],
+  "general_screen_rows": [
+   {
+    "N": [
+     0,
+     0
+    ],
+    "N_nonminimal": 6,
+    "a1.c": 0,
+    "a7.a8": 6,
+    "chi1": [
+     7,
+     7
+    ],
+    "chi2": [
+     4,
+     4
+    ]
+   },
+   {
+    "N": [
+     0,
+     -1
+    ],
+    "N_nonminimal": 2,
+    "a1.c": 0,
+    "a7.a8": 2,
+    "chi1": [
+     7,
+     7
+    ],
+    "chi2": [
+     4,
+     5
+    ]
+   },
+   {
+    "N": [
+     0,
+     1
+    ],
+    "N_nonminimal": 2,
+    "a1.c": 0,
+    "a7.a8": 2,
+    "chi1": [
+     7,
+     7
+    ],
+    "chi2": [
+     5,
+     4
+    ]
+   },
+   {
+    "N": [
+     0,
+     0
+    ],
+    "N_nonminimal": 0,
+    "a1.c": 0,
+    "a7.a8": 0,
+    "chi1": [
+     7,
+     7
+    ],
+    "chi2": [
+     5,
+     5
+    ]
+   },
+   {
+    "N": [
+     -1,
+     0
+    ],
+    "N_nonminimal": 8,
+    "a1.c": 6,
+    "a7.a8": 2,
+    "chi1": [
+     7,
+     8
+    ],
+    "chi2": [
+     4,
+     4
+    ]
+   },
+   {
+    "N": [
+     -1,
+     1
+    ],
+    "N_nonminimal": 6,
+    "a1.c": 6,
+    "a7.a8": 0,
+    "chi1": [
+     7,
+     8
+    ],
+    "chi2": [
+     5,
+     4
+    ]
+   },
+   {
+    "N": [
+     1,
+     0
+    ],
+    "N_nonminimal": 8,
+    "a1.c": 6,
+    "a7.a8": 2,
+    "chi1": [
+     8,
+     7
+    ],
+    "chi2": [
+     4,
+     4
+    ]
+   },
+   {
+    "N": [
+     1,
+     -1
+    ],
+    "N_nonminimal": 6,
+    "a1.c": 6,
+    "a7.a8": 0,
+    "chi1": [
+     8,
+     7
+    ],
+    "chi2": [
+     4,
+     5
+    ]
+   },
+   {
+    "N": [
+     0,
+     0
+    ],
+    "N_nonminimal": 16,
+    "a1.c": 16,
+    "a7.a8": 0,
+    "chi1": [
+     8,
+     8
+    ],
+    "chi2": [
+     4,
+     4
+    ]
+   }
+  ],
+  "inner_outer": {
+   "diagonal_lambda_-1": {
+    "node_branches_preserved": true,
+    "omega_factor": -1,
+    "tate_invariant": true
+   },
+   "diagonal_lambda_1": {
+    "node_branches_preserved": true,
+    "omega_factor": 1,
+    "tate_invariant": true
+   },
+   "elliptic_inversion": {
+    "node_branches_swapped": true,
+    "omega_factor": -1,
+    "tate_invariant": true
+   }
+  },
+  "isolated_fixed_point_lemma": {
+   "type_C_lambda_-1": {
+    "00": [
+     3,
+     5
+    ],
+    "01": [
+     3,
+     5
+    ],
+    "10": [
+     3,
+     5
+    ],
+    "11": [
+     3,
+     5
+    ]
+   },
+   "type_D_lambda_+1": {
+    "00": [],
+    "01": [],
+    "10": [],
+    "11": []
+   }
+  },
+  "lift_rows": [
+   {
+    "base": "identity",
+    "lambda": 1,
+    "mu3": 1,
+    "rho": 1,
+    "status": "trivial",
+    "type": "-"
+   },
+   {
+    "base": "identity",
+    "lambda": -1,
+    "mu3": 1,
+    "rho": -1,
+    "status": "degenerate",
+    "type": "-"
+   },
+   {
+    "base": "flip_first",
+    "lambda": 1,
+    "mu3": 1,
+    "rho": -1,
+    "status": "admissible",
+    "type": "A"
+   },
+   {
+    "base": "flip_first",
+    "lambda": -1,
+    "mu3": 1,
+    "rho": 1,
+    "status": "degenerate",
+    "type": "B"
+   },
+   {
+    "base": "flip_second",
+    "lambda": 1,
+    "mu3": -1,
+    "rho": -1,
+    "status": "degenerate",
+    "type": "-"
+   },
+   {
+    "base": "flip_second",
+    "lambda": 1,
+    "mu3": 1,
+    "rho": -1,
+    "status": "degenerate",
+    "type": "-"
+   },
+   {
+    "base": "flip_second",
+    "lambda": -1,
+    "mu3": -1,
+    "rho": 1,
+    "status": "degenerate",
+    "type": "-"
+   },
+   {
+    "base": "flip_second",
+    "lambda": -1,
+    "mu3": 1,
+    "rho": 1,
+    "status": "degenerate",
+    "type": "-"
+   },
+   {
+    "base": "flip_both",
+    "lambda": 1,
+    "mu3": -1,
+    "rho": 1,
+    "status": "admissible",
+    "type": "D"
+   },
+   {
+    "base": "flip_both",
+    "lambda": 1,
+    "mu3": 1,
+    "rho": 1,
+    "status": "admissible",
+    "type": "D"
+   },
+   {
+    "base": "flip_both",
+    "lambda": -1,
+    "mu3": -1,
+    "rho": -1,
+    "status": "admissible",
+    "type": "C"
+   },
+   {
+    "base": "flip_both",
+    "lambda": -1,
+    "mu3": 1,
+    "rho": -1,
+    "status": "admissible",
+    "type": "C"
+   }
+  ],
+  "lift_summary": {
+   "R_with_s_to_minus_s": [
+    "flip_both"
+   ],
+   "admissible_types": [
+    "A",
+    "C",
+    "D"
+   ],
+   "c_character_equals_p_w_in_every_row": true,
+   "non_R_with_s_to_minus_s": [
+    "flip_first"
+   ],
+   "non_R_with_trivial_s": [
+    "flip_both"
+   ],
+   "ruling_swap_maps_FY_to_minus_FY": true,
+   "ruling_swap_preserves_target_classes": false
+  },
+  "max_total_bound_by_type": {
+   "A": 4,
+   "C": 2,
+   "D": 2
+  },
+  "members": {
+   "A_21A_witness": {
+    "10_1_smooth": true,
+    "brute_force_max": "4",
+    "euler_check": true,
+    "every_ten_curve_fixed_point_nonminimal": true,
+    "fixed_point_types": [
+     "all b_k vanish: (4,6,12)"
+    ],
+    "fixed_points_per_curve": {
+     "10_1": 6,
+     "10_5": 2
+    },
+    "orbits": {
+     "V(a1,a7) = 10_1 meet 10_5": {
+      "fixed": 0,
+      "free_pairs": 2,
+      "points": 4,
+      "squarefree": true
+     },
+     "V(a1,c)": {
+      "c_lines": "u0 u1: the two fixed lines",
+      "fixed": 6,
+      "free_pairs": 0,
+      "points": 6
+     },
+     "V(a7,a8)": {
+      "fixed": 2,
+      "free_pairs": 0,
+      "points": 2,
+      "squarefree": true
+     }
+    },
+    "per_curve_bound": {
+     "10_1": 3,
+     "10_5": 1
+    },
+    "three_families_reachable": false,
+    "total_bound": 4
+   },
+   "A_seed101": {
+    "10_1_smooth": true,
+    "brute_force_max": "4",
+    "euler_check": true,
+    "every_ten_curve_fixed_point_nonminimal": true,
+    "fixed_point_types": [
+     "all b_k vanish: (4,6,12)"
+    ],
+    "fixed_points_per_curve": {
+     "10_1": 6,
+     "10_5": 2
+    },
+    "orbits": {
+     "V(a1,a7) = 10_1 meet 10_5": {
+      "fixed": 0,
+      "free_pairs": 2,
+      "points": 4,
+      "squarefree": true
+     },
+     "V(a1,c)": {
+      "c_lines": "u0 u1: the two fixed lines",
+      "fixed": 6,
+      "free_pairs": 0,
+      "points": 6
+     },
+     "V(a7,a8)": {
+      "fixed": 2,
+      "free_pairs": 0,
+      "points": 2,
+      "squarefree": true
+     }
+    },
+    "per_curve_bound": {
+     "10_1": 3,
+     "10_5": 1
+    },
+    "three_families_reachable": false,
+    "total_bound": 4
+   },
+   "C_mu3_minus_seed606": {
+    "10_1_smooth": true,
+    "brute_force_max": "2",
+    "euler_check": true,
+    "every_ten_curve_fixed_point_nonminimal": false,
+    "fixed_point_types": [
+     "b5 = b3 = 0: SO(12) or worse"
+    ],
+    "fixed_points_per_curve": {
+     "10_1": 2,
+     "10_5": 2
+    },
+    "orbits": {
+     "V(a1,a7) = 10_1 meet 10_5": {
+      "fixed": 0,
+      "free_pairs": 2,
+      "points": 4,
+      "squarefree": true
+     },
+     "V(a1,c)": {
+      "c_lines": "two lines exchanged by u1 -> -u1",
+      "c_roots": {
+       "degree": 2,
+       "free_roots": 2,
+       "root_at_01": 0,
+       "root_at_10": 0,
+       "squarefree": true,
+       "zero": false
+      },
+      "fixed": 0,
+      "free_pairs": 3,
+      "points": 6
+     },
+     "V(a7,a8)": {
+      "fixed": 0,
+      "free_pairs": 1,
+      "points": 2,
+      "squarefree": true
+     }
+    },
+    "per_curve_bound": {
+     "10_1": 1,
+     "10_5": 1
+    },
+    "three_families_reachable": false,
+    "total_bound": 2
+   },
+   "C_seed404": {
+    "10_1_smooth": true,
+    "brute_force_max": "2",
+    "euler_check": true,
+    "every_ten_curve_fixed_point_nonminimal": false,
+    "fixed_point_types": [
+     "b5 = b3 = 0: SO(12) or worse"
+    ],
+    "fixed_points_per_curve": {
+     "10_1": 2,
+     "10_5": 2
+    },
+    "orbits": {
+     "V(a1,a7) = 10_1 meet 10_5": {
+      "fixed": 0,
+      "free_pairs": 2,
+      "points": 4,
+      "squarefree": true
+     },
+     "V(a1,c)": {
+      "c_lines": "two lines exchanged by u1 -> -u1",
+      "c_roots": {
+       "degree": 2,
+       "free_roots": 2,
+       "root_at_01": 0,
+       "root_at_10": 0,
+       "squarefree": true,
+       "zero": false
+      },
+      "fixed": 0,
+      "free_pairs": 3,
+      "points": 6
+     },
+     "V(a7,a8)": {
+      "fixed": 0,
+      "free_pairs": 1,
+      "points": 2,
+      "squarefree": true
+     }
+    },
+    "per_curve_bound": {
+     "10_1": 1,
+     "10_5": 1
+    },
+    "three_families_reachable": false,
+    "total_bound": 2
+   },
+   "D_mu3_minus_seed606": {
+    "10_1_smooth": true,
+    "brute_force_max": "2",
+    "euler_check": true,
+    "every_ten_curve_fixed_point_nonminimal": true,
+    "fixed_point_types": [
+     "all b_k vanish: (4,6,12)"
+    ],
+    "fixed_points_per_curve": {
+     "10_1": 2,
+     "10_5": 2
+    },
+    "orbits": {
+     "V(a1,a7) = 10_1 meet 10_5": {
+      "fixed": 2,
+      "free_pairs": 1,
+      "points": 4,
+      "squarefree": true
+     },
+     "V(a1,c)": {
+      "c_lines": "two lines exchanged by u1 -> -u1",
+      "c_roots": {
+       "degree": 2,
+       "free_roots": 2,
+       "root_at_01": 0,
+       "root_at_10": 0,
+       "squarefree": true,
+       "zero": false
+      },
+      "fixed": 0,
+      "free_pairs": 3,
+      "points": 6
+     },
+     "V(a7,a8)": {
+      "fixed": 2,
+      "free_pairs": 0,
+      "points": 2,
+      "squarefree": true
+     }
+    },
+    "per_curve_bound": {
+     "10_1": 1,
+     "10_5": 1
+    },
+    "three_families_reachable": false,
+    "total_bound": 2
+   },
+   "D_seed505": {
+    "10_1_smooth": true,
+    "brute_force_max": "2",
+    "euler_check": true,
+    "every_ten_curve_fixed_point_nonminimal": true,
+    "fixed_point_types": [
+     "all b_k vanish: (4,6,12)"
+    ],
+    "fixed_points_per_curve": {
+     "10_1": 2,
+     "10_5": 2
+    },
+    "orbits": {
+     "V(a1,a7) = 10_1 meet 10_5": {
+      "fixed": 2,
+      "free_pairs": 1,
+      "points": 4,
+      "squarefree": true
+     },
+     "V(a1,c)": {
+      "c_lines": "two lines exchanged by u1 -> -u1",
+      "c_roots": {
+       "degree": 2,
+       "free_roots": 2,
+       "root_at_01": 0,
+       "root_at_10": 0,
+       "squarefree": true,
+       "zero": false
+      },
+      "fixed": 0,
+      "free_pairs": 3,
+      "points": 6
+     },
+     "V(a7,a8)": {
+      "fixed": 2,
+      "free_pairs": 0,
+      "points": 2,
+      "squarefree": true
+     }
+    },
+    "per_curve_bound": {
+     "10_1": 1,
+     "10_5": 1
+    },
+    "three_families_reachable": false,
+    "total_bound": 2
+   }
+  },
+  "p1_index_2_splits": [
+   [
+    1,
+    1
+   ]
+  ],
+  "p1_lefschetz_holds": true,
+  "p1_max_abs_trace": 1,
+  "required_trace_sum": 6,
+  "selection_rules": {
+   "Higgs_mass_charge_needs": [
+    3,
+    2
+   ],
+   "Higgs_mass_parity_with_theta2": 1,
+   "Higgs_mass_uses_t1_minus_t5": true,
+   "UDD_charge": [
+    -3,
+    -2
+   ],
+   "UDD_charge_equals_t5_minus_t1": true,
+   "UDD_theta2_neutral": true,
+   "UDD_theta2_parity_with_even_uc": 1,
+   "UDD_theta2_parity_with_odd_uc": -1,
+   "even_singlets_with_charge_t1_minus_t5": [
+    "theta2 (a8)"
+   ],
+   "odd_singlets_with_charge_t1_minus_t5": [
+    "theta7"
+   ],
+   "relation_2t1_2t3_t5_zero": true
+  }
+ },
+ "M1": {
+  "5_13_is_the_quadratic_form": true,
+  "a5_is_multiple_of_u0u1": true,
+  "a8_is_multiple_of_u0u1": true,
+  "c_is_multiple_of_u0u1": true,
+  "eight_points_distinct": true,
+  "no_other_all_b_zero_points": true,
+  "nonminimal_point_count": 8,
+  "six_ordinary_nodes": true
+ },
+ "M1_ruling_polynomials": [
+  "5*y**3 + 3*y**2 + 2*y + 1",
+  "2*y**3 + y + 4"
+ ],
+ "M2": {
+  "a5_divisible_by_u0u1_in_whole_family": true,
+  "q2": "v0**2 + v0*v1 + v1**2",
+  "q2_distinct_roots": true,
+  "restrictions_sorted": [
+   -1,
+   -1,
+   1,
+   1
+  ],
+  "total_restriction": 0
+ },
+ "M3": {
+  "anomaly_rank": 1,
+  "matrix_equals_minus2_9664": true,
+  "mixed_anomaly_matrix": [
+   [
+    -18,
+    -12
+   ],
+   [
+    -12,
+    -8
+   ]
+  ],
+  "null_vector": [
+   2,
+   -3
+  ]
+ },
+ "V1": {
+  "FY_dot_H": 0,
+  "FY_dot_c1": 0,
+  "FY_dot_eta": 0,
+  "FY_square": -2,
+  "bulk_cohomology_O(-FY)": [
+   0,
+   0,
+   0
+  ],
+  "bulk_cohomology_O(FY)": [
+   0,
+   0,
+   0
+  ],
+  "kernel_generator": [
+   1,
+   -1
+  ],
+  "kernel_is_pm_FY": true,
+  "pushforward_row": [
+   1,
+   1
+  ],
+  "smith": [
+   1,
+   0
+  ],
+  "unimodular_det": -1
+ },
+ "V2": {
+  "all_effective_rows_count": 9,
+  "eigen_dims_typeA": {
+   "a1": 12,
+   "a2": 18,
+   "a3": 40,
+   "a4": 1,
+   "a5": 3,
+   "a6": 15,
+   "a7": 2,
+   "a8": 4,
+   "c": 1
+  },
+  "rows_N1_1_N2_0": [
+   [
+    [
+     8,
+     7
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  ],
+  "rows_flipped_orientation": [
+   [
+    [
+     7,
+     8
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  ]
+ },
+ "V3": {
+  "A_21A_witness": {
+   "equivariant": true,
+   "klein_V4": true,
+   "minimal_orders_all_b_zero": [
+    4,
+    6,
+    12
+   ],
+   "odd_part_degrees": [
+    18,
+    8,
+    26
+   ],
+   "split_I5": true,
+   "tate_degrees": [
+    4,
+    8,
+    12,
+    16,
+    24
+   ]
+  },
+  "A_seed101": {
+   "equivariant": true,
+   "klein_V4": true,
+   "minimal_orders_all_b_zero": [
+    4,
+    6,
+    12
+   ],
+   "odd_part_degrees": [
+    18,
+    8,
+    26
+   ],
+   "split_I5": true,
+   "tate_degrees": [
+    4,
+    8,
+    12,
+    16,
+    24
+   ]
+  },
+  "A_seed202": {
+   "equivariant": true,
+   "klein_V4": true,
+   "minimal_orders_all_b_zero": [
+    4,
+    6,
+    12
+   ],
+   "odd_part_degrees": [
+    18,
+    8,
+    26
+   ],
+   "split_I5": true,
+   "tate_degrees": [
+    4,
+    8,
+    12,
+    16,
+    24
+   ]
+  },
+  "A_seed303": {
+   "equivariant": true,
+   "klein_V4": true,
+   "minimal_orders_all_b_zero": [
+    4,
+    6,
+    12
+   ],
+   "odd_part_degrees": [
+    18,
+    8,
+    26
+   ],
+   "split_I5": true,
+   "tate_degrees": [
+    4,
+    8,
+    12,
+    16,
+    24
+   ]
+  },
+  "C_seed404": {
+   "equivariant": true,
+   "klein_V4": true,
+   "minimal_orders_all_b_zero": [
+    4,
+    6,
+    12
+   ],
+   "odd_part_degrees": [
+    22,
+    8,
+    30
+   ],
+   "split_I5": true,
+   "tate_degrees": [
+    4,
+    8,
+    12,
+    16,
+    24
+   ]
+  },
+  "D_seed505": {
+   "equivariant": true,
+   "klein_V4": true,
+   "minimal_orders_all_b_zero": [
+    4,
+    6,
+    12
+   ],
+   "odd_part_degrees": [
+    22,
+    8,
+    30
+   ],
+   "split_I5": true,
+   "tate_degrees": [
+    4,
+    8,
+    12,
+    16,
+    24
+   ]
+  }
+ },
+ "V4": {
+  "FY_matches_table6": true,
+  "FY_restrictions": {
+   "10_1": 1,
+   "10_3": 0,
+   "10_5": -1,
+   "5_1": -1,
+   "5_13": 2,
+   "5_15": 1,
+   "5_3": 0,
+   "5_35": -2
+  },
+  "index_rows": {
+   "10_1": {
+    "Q": 2,
+    "e^c": 3,
+    "u^c": 1
+   },
+   "10_3": {
+    "Q": 0,
+    "e^c": 0,
+    "u^c": 0
+   },
+   "10_5": {
+    "Q": 1,
+    "e^c": 0,
+    "u^c": 2
+   },
+   "5_1": {
+    "doublet": -1,
+    "triplet": 0
+   },
+   "5_13": {
+    "doublet": 2,
+    "triplet": 0
+   },
+   "5_15": {
+    "doublet": -1,
+    "triplet": -2
+   },
+   "5_3": {
+    "doublet": -1,
+    "triplet": -1
+   },
+   "5_35": {
+    "doublet": -2,
+    "triplet": 0
+   }
+  },
+  "totals": {
+   "H_d_doublets": 2,
+   "H_u_doublets": 2,
+   "Higgs_triplet_indices": [
+    0,
+    0
+   ],
+   "L": 3,
+   "Q": 3,
+   "d^c": 3,
+   "e^c": 3,
+   "sum_M_all_curves": 0,
+   "u^c": 3
+  }
+ },
+ "audit": "X21A",
+ "audit_new_findings": [
+  {
+   "finding": "21A's lift classification omits flip-both lifts (types C and D). Both are admissible (Klein V4, equivariant Tate, split I5) but obstructed by the Lefschetz bound (2 < 6). 'Exactly one ruling flips' holds only for the non-R lift with s -> -s.",
+   "id": "N1",
+   "label": "MINOR"
+  },
+  {
+   "finding": "Global holomorphic-Lefschetz obstruction: sum over ten-curves of |Tr_Q| + |Tr_u| is at most max(F+, F-) per curve, giving 4 (type A) and 2 (types C, D) against the 6 needed for three uniform-parity Q and u^c families. Independent of flux, linearization, spin and ramification twists, gauge-centre composition and the assignment of Table 10 fields to curves.",
+   "id": "N2",
+   "label": "VERIFIED_PASS"
+  },
+  {
+   "finding": "21A's proposed next computation includes gluing at 10_5 meet 10_1. In 21A's lift (type A) those four points are two free orbits, so no module there changes a trace. The only loophole is point-supported modes at the non-minimal fixed points (8 in type A, 2 in type D, none in type C).",
+   "id": "N3",
+   "label": "MINOR"
+  },
+  {
+   "finding": "Outer lifts (composition with the elliptic inversion) swap the node branches of the I5 fibre, reverse the A4 chain and do not commute with SU(5); the R-parity lift exists inner only for flip-both (type C) and is obstructed.",
+   "id": "N4",
+   "label": "VERIFIED_PASS"
+  },
+  {
+   "finding": "General screen for other GUT divisors: N_nm = [a1].[c] + [a7].[a8] forced (4,6,12) points in every 2+2+1 traceless model, positive on every quadric row with N != 0. At an isolated fixed point (tangent action -1, normal eigenvalue nu) b_k has fibre character nu but must carry lambda rho^(5-k), so it vanishes there whenever nu != lambda rho^(5-k). With rho = lambda (flip-both lifts of the quadric) a non-R lift with nu = -1 forces all b_k = 0, an R lift with nu = +1 forces b5 = b3 = 0 (type C) and an R lift with nu = -1 forces b4 = b2 = b0 = 0. Other divisors are not screened.",
+   "id": "N5",
+   "label": "OPEN"
+  }
+ ],
+ "audit_tally": {
+  "CRITICAL": 1,
+  "MAJOR": 2,
+  "MINOR": 6,
+  "OPEN": 5,
+  "VERIFIED_PASS": 6
+ },
+ "audited_commits": {
+  "gate": "e5b9434",
+  "results": "18958160920e221f2de68a97f4c4afd126867b79"
+ },
+ "design_gate": {
+  "commit_times": {
+   "18958160920e221f2de68a97f4c4afd126867b79": "2026-12-03T18:43:17-05:00",
+   "e5b9434": "2026-12-03T18:31:18-05:00"
+  },
+  "decisions_appended_ids": [
+   "D12",
+   "D13",
+   "D14",
+   "D15"
+  ],
+  "decisions_gate_rows": 12,
+  "decisions_gate_rows_unchanged_in_results": true,
+  "decisions_results_rows": 16
+ },
+ "lean": {
+  "axioms_allowed": true,
+  "axioms_union": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "errors": 0,
+  "file": "lean/X21A.lean",
+  "imports": [],
+  "lean_version": "4.36.0",
+  "live_mutations": 6,
+  "mutations": {
+   "anomaly_entry": {
+    "compile_fails": true
+   },
+   "effectivity_q_8": {
+    "compile_fails": true
+   },
+   "odd_section_of_O20_under_second_flip": {
+    "compile_fails": true
+   },
+   "printed_6_1_reading_of_M": {
+    "compile_fails": true
+   },
+   "printed_sign_in_cr1_forced": {
+    "compile_fails": true
+   },
+   "uniform_chi_Y_on_type_A": {
+    "compile_fails": true
+   }
+  },
+  "native_decide": 0,
+  "print_axioms_lines": 11,
+  "returncode": 0,
+  "sorry": 0,
+  "theorems": 33,
+  "warnings": 0
+ },
+ "routes": [
+  {
+   "cpu": "4-16 core-hours",
+   "decisive_computation": "effective compact charge/height assignment at tree equality with both Higgs curves, all three dimension-four exclusions and an integral three-index flux witness",
+   "mechanism": "discrete gauge charge, uniform on each curve",
+   "one_wave_chance": "3-7%",
+   "rank": 1,
+   "route": "Rank-two U(1)^2 or U(1) x Z2 (gauge-charge parity)"
+  },
+  {
+   "cpu": "2-8 core-hours",
+   "decisive_computation": "primitive Stuckelberg and instanton charge lattice with marked 56 and 133 charges, Smith normal form across the shifted flux options",
+   "mechanism": "Stuckelberg/centre remnant",
+   "one_wave_chance": "3-6%",
+   "rank": 2,
+   "route": "Rigid E7 with an exact discrete remnant (2401.00040)"
+  },
+  {
+   "cpu": "4-12 core-hours",
+   "decisive_computation": "nonzero integral GUT-kernel class with family and Higgs pairings on a flat-compatible non-nef candidate, plus the point-fibre screen",
+   "mechanism": "genus-one Z2 charge",
+   "one_wave_chance": "2-5%",
+   "rank": 3,
+   "route": "G01 SU(5) x Z2 on a non-nef movable or non-toric divisor"
+  },
+  {
+   "cpu": "4-12 core-hours",
+   "decisive_computation": "saturated top and height pairing with simultaneous normalized equality, charge and point-fibre conditions",
+   "mechanism": "genus-one Z2 charge",
+   "one_wave_chance": "2-4%",
+   "rank": 4,
+   "route": "Non-minimal F2 tops"
+  },
+  {
+   "cpu": "2-6 core-hours",
+   "decisive_computation": "equivariant mass matrix lifting the bulk exotic pair on an actual split I5",
+   "mechanism": "free quotient plus Wilson line",
+   "one_wave_chance": "1-3%",
+   "rank": 5,
+   "route": "Split inner Enriques Wilson line"
+  },
+  {
+   "cpu": "about 1 core-hour",
+   "decisive_computation": "Lefschetz fixed-point screen on a compact lift: sum max(F+, F-) >= 6 over ten-curves",
+   "mechanism": "geometric involution with fixed points",
+   "one_wave_chance": "0.5-2%",
+   "rank": 6,
+   "route": "Semi-local D4 geometric parity"
+  },
+  {
+   "cpu": "under 1 core-hour per candidate",
+   "decisive_computation": "three-line screen: nonzero kernel class with N = (1,0); fixed points on ten-curves with sum max(F+, F-) >= 6 away from N_nm non-minimal points; then the Klein and Tate checks",
+   "mechanism": "geometric involution with fixed points",
+   "one_wave_chance": "0.5-2%",
+   "rank": 7,
+   "route": "Generalized Klein 2+2+1 (other divisors or bases)"
+  }
+ ],
+ "severity_21A_claims": [
+  {
+   "21A": "VERIFIED_PASS",
+   "audit_outcome": "CONFIRMED",
+   "audit_severity": "VERIFIED_PASS",
+   "claim": "V1 kernel, pairings, acyclicity",
+   "note": "Smith row (1 0), kernel (1,-1) = -F_Y, F_Y^2 = -2, pairings 0, bulk cohomology [0,0,0]"
+  },
+  {
+   "21A": "VERIFIED_PASS",
+   "audit_outcome": "CONFIRMED",
+   "audit_severity": "VERIFIED_PASS",
+   "claim": "V2 unique effective row",
+   "note": "complete box search: 9 effective rows, unique row for N = (1,0); three inequalities suffice"
+  },
+  {
+   "21A": "CRITICAL",
+   "audit_outcome": "CONFIRMED",
+   "audit_severity": "MAJOR",
+   "claim": "CR1 printed p(c) contradicts tracelessness",
+   "note": "exact; a one-sign repair keeps every Table 10 matter label, so it alone does not stop the route"
+  },
+  {
+   "21A": "VERIFIED_PASS",
+   "audit_outcome": "CONFIRMED",
+   "audit_severity": "VERIFIED_PASS",
+   "claim": "V3 repaired member: Klein V4, Tate lift, split I5",
+   "note": "21A witness plus 5 random members of lift types A, C, D"
+  },
+  {
+   "21A": "MAJOR",
+   "audit_outcome": "CONFIRMED",
+   "audit_severity": "MAJOR",
+   "claim": "M1 eight (4,6,12) points, six 5_13 nodes",
+   "note": "the eight points are exactly the fixed points of the involution on the ten-curves"
+  },
+  {
+   "21A": "VERIFIED_PASS",
+   "audit_outcome": "CONFIRMED",
+   "audit_severity": "VERIFIED_PASS",
+   "claim": "V4 target index arithmetic",
+   "note": "F_Y restrictions match Table 6 at (N1,N2) = (1,0); three families, two Higgs pairs"
+  },
+  {
+   "21A": "MAJOR",
+   "audit_outcome": "CONFIRMED",
+   "audit_severity": "MINOR",
+   "claim": "M2 5_3 four components (-1,-1,+1,+1)",
+   "note": "forced in every type-A member (a5 = u0 u1 q2); two components are the fixed lines"
+  },
+  {
+   "21A": "CRITICAL",
+   "audit_outcome": "CONFIRMED (scope widened)",
+   "audit_severity": "CRITICAL",
+   "claim": "CR2 ordinary 10_5 equivariant-index obstruction",
+   "note": "global Lefschetz bound 4 (A), 2 (C, D) < 6 for every lift, flux, linearization and assignment"
+  },
+  {
+   "21A": "MAJOR",
+   "audit_outcome": "CONFIRMED",
+   "audit_severity": "MINOR",
+   "claim": "M3 conditional mixed anomaly",
+   "note": "-2[[9,6],[6,4]], rank 1, null (2,-3); bears on continuous U(1)s only"
+  },
+  {
+   "21A": "MINOR",
+   "audit_outcome": "CONFIRMED",
+   "audit_severity": "MINOR",
+   "claim": "m1 volume ray tau_S = j^2",
+   "note": "(1/2)[S].J^2 = j^2"
+  },
+  {
+   "21A": "MINOR",
+   "audit_outcome": "CONFIRMED",
+   "audit_severity": "MINOR",
+   "claim": "m2 Eq. (6.1) repair",
+   "note": "M_{5_15} = -2, M_{5_13} = 0 reproduces Table 10"
+  },
+  {
+   "21A": "OPEN",
+   "audit_outcome": "AGREED",
+   "audit_severity": "OPEN",
+   "claim": "O1 parity-preserving singlet vacuum",
+   "note": "no compact F- and D-flat vacuum"
+  },
+  {
+   "21A": "OPEN",
+   "audit_outcome": "RE-SCOPED",
+   "audit_severity": "OPEN",
+   "claim": "O2 next computation: 10_5 complex at two points plus gluing",
+   "note": "10_1 meet 10_5 is two free orbits (trace 0); the only loophole is the eight non-minimal fixed points"
+  },
+  {
+   "21A": "OPEN",
+   "audit_outcome": "AGREED",
+   "audit_severity": "OPEN",
+   "claim": "O3 compact resolution, shifted flux, point surfaces",
+   "note": "not attempted"
+  },
+  {
+   "21A": "OPEN",
+   "audit_outcome": "AGREED",
+   "audit_severity": "OPEN",
+   "claim": "O4 flux-sensitive unification",
+   "note": "not attempted"
+  }
+ ],
+ "upstream": {
+  "all_mutations_caught": true,
+  "ancestry": {
+   "gate_is_ancestor_of_results": true,
+   "main_is_ancestor_of_audit_HEAD": true,
+   "main_is_ancestor_of_gate": true,
+   "main_is_ancestor_of_results": true,
+   "quarantine_not_ancestor_of_audit_HEAD": {
+    "417c8be": true,
+    "a0a5f68": true,
+    "c3c4dca": true
+   },
+   "quarantine_not_ancestor_of_results": {
+    "417c8be": true,
+    "a0a5f68": true,
+    "c3c4dca": true
+   },
+   "results_parent_is_gate": true
+  },
+  "clean_pytest": {
+   "error": 0,
+   "errors": 0,
+   "failed": 0,
+   "passed": 8,
+   "returncode": 0,
+   "skipped": 0,
+   "warnings": 0
+  },
+  "commit_times": {
+   "18958160920e221f2de68a97f4c4afd126867b79": "2026-12-03T18:43:17-05:00",
+   "e5b9434": "2026-12-03T18:31:18-05:00"
+  },
+  "control_bytes": {
+   "decisions.tsv": 0,
+   "handoff.json": 0,
+   "report.md": 0,
+   "reproduce.py": 0,
+   "test_reproduce.py": 0
+  },
+  "decisions_appended_ids": [
+   "D12",
+   "D13",
+   "D14",
+   "D15"
+  ],
+  "decisions_gate_rows": 12,
+  "decisions_gate_rows_unchanged_in_results": true,
+  "decisions_results_rows": 16,
+  "gate_to_results_changed_files": [
+   "exploratory/wave21_track21a_klein_221_compact_stopgo/decisions.tsv",
+   "exploratory/wave21_track21a_klein_221_compact_stopgo/handoff.json",
+   "exploratory/wave21_track21a_klein_221_compact_stopgo/report.md",
+   "exploratory/wave21_track21a_klein_221_compact_stopgo/reproduce.py",
+   "exploratory/wave21_track21a_klein_221_compact_stopgo/test_reproduce.py"
+  ],
+  "handoff_restored": true,
+  "handoff_sha256": "0b3bc7a861e179facaf3ead362f940929c036f14fdeeb573931cca92df2df9df",
+  "mirror_extra_files": [],
+  "mirror_identical": {
+   "decisions.tsv": true,
+   "handoff.json": true,
+   "report.md": true,
+   "reproduce.py": true,
+   "test_reproduce.py": true
+  },
+  "mutations": {
+   "10_5_index": {
+    "caught": true,
+    "failed_tests": [
+     "test_handoff_recomputes_all_fields"
+    ],
+    "new": [
+     1,
+     0,
+     2
+    ],
+    "old": [
+     1,
+     2,
+     0
+    ],
+    "path": [
+     "curve_data",
+     "10_5",
+     "index"
+    ],
+    "returncode": 1
+   },
+   "FY_square": {
+    "caught": true,
+    "failed_tests": [
+     "test_handoff_recomputes_all_fields"
+    ],
+    "new": -1,
+    "old": -2,
+    "path": [
+     "topology",
+     "kernel_square"
+    ],
+    "returncode": 1
+   },
+   "q_in_chi1": {
+    "caught": true,
+    "failed_tests": [
+     "test_handoff_recomputes_all_fields"
+    ],
+    "new": [
+     8,
+     8
+    ],
+    "old": [
+     8,
+     7
+    ],
+    "path": [
+     "chi1"
+    ],
+    "returncode": 1
+   },
+   "r_in_chi2": {
+    "caught": true,
+    "failed_tests": [
+     "test_handoff_recomputes_all_fields"
+    ],
+    "new": [
+     5,
+     5
+    ],
+    "old": [
+     4,
+     4
+    ],
+    "path": [
+     "chi2"
+    ],
+    "returncode": 1
+   },
+   "u_c_even_odd_multiplicity": {
+    "caught": true,
+    "failed_tests": [
+     "test_handoff_recomputes_all_fields"
+    ],
+    "new": [
+     0,
+     2
+    ],
+    "old": [
+     1,
+     1
+    ],
+    "path": [
+     "equivariant_10_5",
+     "u_c_on_10_5",
+     "even_odd_multiplicity"
+    ],
+    "returncode": 1
+   }
+  },
+  "post_restore_pytest": {
+   "error": 0,
+   "errors": 0,
+   "failed": 0,
+   "passed": 8,
+   "returncode": 0,
+   "skipped": 0,
+   "warnings": 0
+  },
+  "reproduce_byte_identical": true,
+  "reproduce_returncode": 0,
+  "upstream_files": [
+   "decisions.tsv",
+   "handoff.json",
+   "report.md",
+   "reproduce.py",
+   "test_reproduce.py"
+  ]
+ },
+ "verdicts": {
+  "a_design_gate": "CLEAN",
+  "b_CR1": "CONFIRMED",
+  "c_V1_V4": "CONFIRMED",
+  "d_CR2": "CONFIRMED (scope widened)",
+  "e_Klein_route": "STOP (quadric in P3, every lift, ordinary rank-one matter)",
+  "f_recommendation_Klein": "KILL scoped to the quadric embedding; wider Klein route HOLD at <= 2%, no Wave 22 compute before its screen passes",
+  "program": "record the scoped obstruction and put the broadening of C4 to the user; at most one bounded strict-C4 stop/go (rank-two gauge-charge route) in Wave 22"
+ }
+}

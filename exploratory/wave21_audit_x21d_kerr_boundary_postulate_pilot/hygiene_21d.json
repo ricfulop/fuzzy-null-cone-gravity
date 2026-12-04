@@ -1,0 +1,94 @@
+{
+  "ancestry": {
+    "main_35f67a9_ancestor_of_66f69d9": true,
+    "ef0db23_ancestor_of_66f69d9": true,
+    "main_35f67a9_ancestor_of_audit_HEAD": true,
+    "quarantined_ancestor_of_66f69d9": {
+      "c3c4dca": false,
+      "a0a5f68": false,
+      "417c8be": false
+    },
+    "quarantined_ancestor_of_audit_HEAD": {
+      "c3c4dca": false,
+      "a0a5f68": false,
+      "417c8be": false
+    }
+  },
+  "fresh_reproduce": {
+    "exit": 0,
+    "byte_identical": {
+      "screen_21d.json": true,
+      "wave22_handoff.json": true
+    }
+  },
+  "pytest_unmutated": {
+    "exit": 0,
+    "summary": "13 passed"
+  },
+  "mutations": [
+    {
+      "file": "wave22_handoff.json",
+      "mutation": "\"verdict\": \"STOP\" -> \"verdict\": \"GO\"",
+      "pytest_exit": 1,
+      "summary": "1 failed, 12 passed",
+      "caught": true,
+      "restored_clean": true
+    },
+    {
+      "file": "wave22_handoff.json",
+      "mutation": "\"outcome\": \"UNDETERMINED\",\n      \"members\": 50 -> \"outcome\": \"FAMILY-PASS\",\n      \"members\": 50",
+      "pytest_exit": 1,
+      "summary": "1 failed, 12 passed",
+      "caught": true,
+      "restored_clean": true
+    },
+    {
+      "file": "screen_21d.json",
+      "mutation": "\"worst_sampled_signed_loop_margin_numerical\": -0.497340577962024 -> \"worst_sampled_signed_loop_margin_numerical\": 0.002659422037976",
+      "pytest_exit": 1,
+      "summary": "1 failed, 12 passed",
+      "caught": true,
+      "restored_clean": true
+    }
+  ],
+  "lean_freeze21d": {
+    "exit": 0,
+    "stderr_empty": true,
+    "warnings": 0,
+    "theorems": 11,
+    "print_axioms_lines": 11,
+    "sorry_or_native_decide_in_source": false,
+    "axioms_used": [
+      "propext"
+    ],
+    "mutations": [
+      {
+        "mutation": "weakest : Nat := 9991054975 -> weakest : Nat := 9991054976",
+        "exit": 1,
+        "breaks": true
+      },
+      {
+        "mutation": "programSlots : Nat := 8 -> programSlots : Nat := 7",
+        "exit": 1,
+        "breaks": true
+      },
+      {
+        "mutation": "decide (o = .fixedPass) -> decide (o = .familyPass)",
+        "exit": 1,
+        "breaks": true
+      }
+    ]
+  },
+  "mirror_diff_r": {
+    "exit": 0,
+    "output": ""
+  },
+  "report_control_bytes": 0,
+  "text_files_scanned": 16,
+  "text_files_with_control_bytes": [],
+  "strain": {
+    "strain_like_files": [],
+    "code_mentions_gwosc_or_hdf5": false,
+    "handoff_flag": false
+  }
+}
