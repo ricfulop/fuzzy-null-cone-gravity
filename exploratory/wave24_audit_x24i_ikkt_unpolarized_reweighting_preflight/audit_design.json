@@ -1,0 +1,69 @@
+{
+ "audit": "X24I cross-family audit of Track 24I (gpt-6.2-sol), auditor claude-opus-5.5",
+ "task_file_sha256": "2d287681629bccb8edd13f89c480921a32ed298ae23e7ed69e9bb498cee636ed",
+ "audited_commit": "eefeaf0b054e809864cac72757271c0107540127",
+ "base_main": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "frozen_before_first_chain": true,
+ "budget": {
+  "hard_cap_core_s": 14400,
+  "kernel_checks_core_s": 1800,
+  "su3_core_s": 3600,
+  "su4_core_s": 7200,
+  "chunk_cpu_s": 1500,
+  "threads": "VECLIB/OMP/OPENBLAS/MKL = 1 for chains (measured cheaper in CPU time than 2); never above 2",
+  "processes": 1,
+  "max_load1": 16,
+  "remote_usd": 0
+ },
+ "independence": {
+  "kernel": "inputs/ikkt_a.py (23H kernel A, eaab119, sha256 8344571a...) at Omega = 0 by parameter; phase by Parlett-Reid from inputs/ikkt_b.py, cross-checked by Householder from ikkt_a.py",
+  "second_sampler": "inputs/ikkt_b.py sampler B (Metropolis-within-Gibbs, bosonic-conditional Gaussian proposals, anisotropic dilatation), different su(N) basis and Kronecker adjoint; LU modulus for acceptance, Parlett-Reid phase once per sweep",
+  "hmc": "Omelyan 2MN integrator (23H), randomized length in [0.5, 1.5] x traj_len, plus an isotropic Metropolis dilatation (exact Jacobian 10d and Pf degree 8d). No Gibbs radial refresh (24I's), so Ward is not enforced by construction.",
+  "not_used": "24I sampler.py, kernel/model.py, kernel/reference.py are never imported by audit code. 24I's kernel is executed only inside kernel_checks.py from a git-archive extraction, to read its outputs on regenerated fixed configurations."
+ },
+ "chains": {
+  "su3_hmc_plus": {"stage": "su3", "N": 3, "sampler": "hmc", "seed": 24931, "start": "plus", "eps0": 0.15, "traj_len": 1.0, "delta": 0.0833, "adapt_sweeps": 300, "target_accept": 0.8, "eps_clip": [0.02, 0.4], "burn": 500, "cpu_target_s": 900},
+  "su3_hmc_minus": {"stage": "su3", "N": 3, "sampler": "hmc", "seed": 24932, "start": "minus", "eps0": 0.15, "traj_len": 1.0, "delta": 0.0833, "adapt_sweeps": 300, "target_accept": 0.8, "eps_clip": [0.02, 0.4], "burn": 500, "cpu_target_s": 900},
+  "su3_gibbs": {"stage": "su3", "N": 3, "sampler": "gibbs", "seed": 24933, "start": "spread", "delta": 0.05, "adapt_sweeps": 0, "burn": 500, "cpu_target_s": 1200},
+  "su4_hmc_spread": {"stage": "su4", "N": 4, "sampler": "hmc", "seed": 24941, "start": "spread", "eps0": 0.1, "traj_len": 1.0, "delta": 0.0609, "adapt_sweeps": 300, "target_accept": 0.8, "eps_clip": [0.02, 0.3], "burn": 500, "cpu_target_s": 3300},
+  "su4_hmc_commuting": {"stage": "su4", "N": 4, "sampler": "hmc", "seed": 24942, "start": "commuting", "eps0": 0.1, "traj_len": 1.0, "delta": 0.0609, "adapt_sweeps": 300, "target_accept": 0.8, "eps_clip": [0.02, 0.3], "burn": 500, "cpu_target_s": 3300}
+ },
+ "precision_targets_stated_before_running": {
+  "su4_phase_modulus_se_pooled": "0.008-0.013 (estimate: var|w| ~0.71, tau_w 3-5 sweeps, ~25k-35k post-burn sweeps per chain at ~0.10 CPU s/sweep). Resolves a shift of ~0.04-0.05 against 24I's pooled 0.539 +- 0.012 at |z| = 3.",
+  "su4_reweighted_ward_se_pooled": "0.4-0.8 against 270",
+  "su3_sign_average_se_pooled": "<= 0.03 over the three independent SU(3) chains (24I: 0.040)",
+  "statement": "If the achieved precision is worse, the comparisons are reported at the achieved precision; no threshold is loosened."
+ },
+ "statistics": {
+  "tau": "Own implementation: Sokal automatic window (c = 6) on each column; Geyer initial-monotone sequence reported alongside. Columns: phase re/im, S_B, radius, gaps, lambda_k, and influence w_re*(O - <O>_rw) for every observable.",
+  "blocks": "B = max(50, ceil(20 tau_max)); delete-one-block jackknife on the complete doubled-block prefix; phase SE = sqrt(var re + var im) (24I convention) and real-only SE.",
+  "replication_of_24I": "24I's frozen estimator (Geyer IPS pairs, B rule, doubled prefix, reflection-improved real ratios, synchronized cutoff jackknife) is re-implemented from the design_gate.json text, not imported, and run on 24I's committed chain rows. Exact quantities must match 24I's su4.json / calibration.json to 1e-9 relative.",
+  "ward_both_definitions": "Cutoff Ward comparison computed with the pre-refresh action (column 6) and with the aligned post-refresh action 4*ratio*(N*R^2)^2."
+ },
+ "probes": {
+  "P1_conventions": "Exact derivation of 4<S_B> = 18(N^2-1) in both ensembles; Z(beta) scaling; exactness of the Gamma(18d/4) conditional radial law and invariance of the refresh; admissibility (Austing-Wheater, Krauth-Staudacher) verified through alphaXiv.",
+  "P2_kernel": {
+   "regenerated_24I_configs": "All nine fixed configurations regenerated from 24I's frozen seed 24000 and draw order; my force, log|Pf| (LU), phase (Parlett-Reid and Householder) vs 24I's two implementations.",
+   "chain_endpoints": "All 79 stored 24I chunk final positions: phase vs the stored last-row phase, S_B vs 4*ratio*(N R^2)^2 / 4, radius.",
+   "tolerances": {"force_rel": 1e-08, "logabs_abs": 1e-08, "phase_abs": 1e-08, "sb_rel": 1e-10},
+   "reflection": "Pf(PX) = conj Pf(X) for P = diag(1,...,1,-1) and for random reflections R_n, SO(10) invariance, N = 2, 3, 4; tolerance 1e-10 relative",
+   "su3_reality": "Proof (d = 8 < 10 null direction) plus numerics on >= 300 SU(3) configurations of four kinds; REAL if max |Im w| <= 1e-8"
+  },
+  "P3_statistics": "Recompute 24I's frozen grades from committed rows; SU(3) sign flips, Sokal tau of the sign, SE ratio; independent SU(3) (HMC plus and minus sign-domain starts, sampler B) and SU(4) (two HMC starts) chains.",
+  "P3_winding": "Leapfrog trajectories at 24I's settings from stored 24I endpoints (SU(3) and SU(4)) with node phases; reversibility residual (forward, flip, back) and dH on the largest-phase-step trajectories. PASS if every reversibility residual <= 1e-8 relative.",
+  "P4_change": "git forensics on 6ff03d8 vs chunk files present in every 24I commit and mirror timestamps; both cutoff definitions graded with the frozen reducer.",
+  "P5_shape": "Rank cap, Gaussian-control construction, method-only labelling.",
+  "P6_cost": "Phase-decay fits (three model forms) with Monte Carlo error propagation, cost projection at N = 5, 6, 8 with cubic matrix scaling, check of 24I's 2 h / 24 h / 80 h design."
+ },
+ "grade_rules": {
+  "indep_phase": "z = (|m|_mine - |m|_24I pooled)/hypot(SE); OK |z| <= 3, TENSION 3 < |z| <= 4, BAD |z| > 4",
+  "indep_ward": "PASS iff every independent SU(4) chain has pq and reweighted Ward within 3.5 SE of 270",
+  "indep_dist": "pq means of radius, R^2, g3, g4, lambda1..lambda10 vs 24I pooled: OK if all |z| <= 3.5, BAD if any |z| > 4.5, else TENSION",
+  "winding": "PASS iff all reversibility residuals <= 1e-8",
+  "su3_calibration": "verdict.su3_calibration",
+  "change": "verdict.change_6ff03d8",
+  "reweight_go": "verdict.reweight_go",
+  "recommendation": "verdict.recommend; named changes are measured defects of 24I's next-step design (cost model timing ratio > 1.5, SU(6) central SNR-5 cost above 80 core-h per start, SU(3)-only projection, missing stop rule)"
+ },
+ "forbidden": "Complex Langevin, linear contour deformation, GPU, remote compute, DGX Spark (erratum 66)"
+}
