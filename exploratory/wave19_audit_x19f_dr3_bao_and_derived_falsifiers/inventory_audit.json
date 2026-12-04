@@ -1,0 +1,209 @@
+{
+ "schema": "x19f_inventory_audit_v1",
+ "n_rows": 17,
+ "n_ready": 0,
+ "row_ids": [
+  "c5",
+  "c5_control",
+  "paper4_ceiling",
+  "paper1_clock",
+  "paper1_fuzzy",
+  "paper1_bh",
+  "diamond_amplitudes",
+  "diamond_endpoint",
+  "paper2_gr",
+  "echo_derived",
+  "ikkt_polarized",
+  "ikkt_other",
+  "paper3_kms",
+  "cosmo",
+  "proton_plain",
+  "proton_parity",
+  "uv_spectrum"
+ ],
+ "n_distinct_class_labels": 17,
+ "criteria_19F": "A distinctive theory-derived physical observable, with normalized physical scale, defensible total error, a specified external dataset, and a predeclared discrimination threshold.",
+ "spot_checks": [
+  {
+   "inventory_id": "c5",
+   "claim": "tree g0 = 0.0375643 at M_gap/M_s = 0.5",
+   "commit": "33bf4aa",
+   "path": "exploratory/wave16_audit_x16c_one_loop_island/report.md",
+   "literal": "0.0375643 at r = 0.5",
+   "line": 254,
+   "found": true
+  },
+  {
+   "inventory_id": "c5",
+   "claim": "X16C: witnesses VALIDATED_FINITE_ONLY, outside endpoints refuted",
+   "commit": "33bf4aa",
+   "path": "exploratory/wave16_audit_x16c_one_loop_island/report.md",
+   "literal": "VALIDATED_FINITE_ONLY",
+   "line": 13,
+   "found": true
+  },
+  {
+   "inventory_id": "ikkt_polarized",
+   "claim": "SU(3) Omega=4.2: 2.36040006537",
+   "commit": "8cdf148",
+   "path": "exploratory/wave17_audit_x17d_ikkt_polarized_localization/report.md",
+   "literal": "2.36040006537",
+   "line": 104,
+   "found": true
+  },
+  {
+   "inventory_id": "ikkt_polarized",
+   "claim": "SU(3) Omega=8: 17.9999999852",
+   "commit": "8cdf148",
+   "path": "exploratory/wave17_audit_x17d_ikkt_polarized_localization/report.md",
+   "literal": "17.9999999852",
+   "line": 105,
+   "found": true
+  },
+  {
+   "inventory_id": "ikkt_polarized",
+   "claim": "SU(4) Omega=4.2: 10.7867059753",
+   "commit": "8cdf148",
+   "path": "exploratory/wave17_audit_x17d_ikkt_polarized_localization/report.md",
+   "literal": "10.7867059753",
+   "line": 107,
+   "found": true
+  },
+  {
+   "inventory_id": "ikkt_polarized",
+   "claim": "SU(3) Omega=2: -8.46128485904",
+   "commit": "8cdf148",
+   "path": "exploratory/wave17_audit_x17d_ikkt_polarized_localization/results/comparison.json",
+   "literal": "-8.461284859041",
+   "line": 552,
+   "found": true
+  },
+  {
+   "inventory_id": "echo_derived",
+   "claim": "pair-triple edge 2.74 at B_ext=104",
+   "commit": "d6ece4d",
+   "path": "exploratory/wave18_audit_x18e_paper2_sigma_p_kerr_bridge/audit_results.json",
+   "literal": "2.7397263496",
+   "line": 933,
+   "found": true
+  },
+  {
+   "inventory_id": "echo_derived",
+   "claim": "pair-triple edge 2.14 at B_ext=112",
+   "commit": "d6ece4d",
+   "path": "exploratory/wave18_audit_x18e_paper2_sigma_p_kerr_bridge/audit_results.json",
+   "literal": "2.1409256685",
+   "line": 938,
+   "found": true
+  },
+  {
+   "inventory_id": "echo_derived",
+   "claim": "lossless wall fails gain screen 6/6",
+   "commit": "785bef6",
+   "path": "exploratory/wave18_track18e_paper2_sigma_p_kerr_bridge/report.md",
+   "literal": "gain screen in 6/6",
+   "line": 34,
+   "found": true
+  },
+  {
+   "inventory_id": "proton_plain",
+   "claim": "pion |lambda' lambda''| < 3.506e-25 at 2 TeV (2.87-4.51e-25)",
+   "commit": "dd4807d",
+   "path": "exploratory/wave16_audit_x16b_ftheory_p39_moduli/report.md",
+   "literal": "3.506 × 10⁻²⁵ at 2 TeV (W₀ 1σ band 2.87–4.51",
+   "line": 145,
+   "found": true
+  },
+  {
+   "inventory_id": "proton_plain",
+   "claim": "kaon < 2.43e-24",
+   "commit": "8b739c2",
+   "path": "exploratory/wave16_track16b_ftheory_p39_moduli/gauge_and_proton.json",
+   "literal": "2.430032570132854e-24",
+   "line": 367,
+   "found": true
+  },
+  {
+   "inventory_id": "proton_parity",
+   "claim": "gauge-exchange benchmark 8.40e35 yr (M_X assumed)",
+   "commit": "2d9ff53",
+   "path": "exploratory/wave15_audit_x15d_ftheory/audit_results.json",
+   "literal": "8.403283801104542e+35",
+   "line": 2752,
+   "found": true
+  },
+  {
+   "inventory_id": "proton_parity",
+   "claim": "Y31 tree ratio >= 11/5",
+   "commit": "3dd2915",
+   "path": "exploratory/wave18_audit_x18a_matter_parity_sage410/Audit.lean",
+   "literal": "(11/5) alpha2^-1",
+   "line": 64,
+   "found": true
+  },
+  {
+   "inventory_id": "cosmo",
+   "claim": "1 + w >= 0 holds by construction of the relaxation ansatz (X15E)",
+   "commit": "47eb843",
+   "path": "exploratory/wave15_audit_x15e_ikkt_cosmo_diamond/report.md",
+   "literal": "1 + w ≥ 0 by construction",
+   "line": 137,
+   "found": true
+  },
+  {
+   "inventory_id": "echo (m2)",
+   "claim": "X17F primary rank GW150914 0.870623",
+   "commit": "ef74368",
+   "path": "exploratory/wave17_audit_x17f_calibrated_echo_cosmo/report.md",
+   "literal": "**0.870623**",
+   "line": 41,
+   "found": true
+  },
+  {
+   "inventory_id": "echo (m2)",
+   "claim": "X17F primary rank GW190519_153544 0.987885",
+   "commit": "ef74368",
+   "path": "exploratory/wave17_audit_x17f_calibrated_echo_cosmo/report.md",
+   "literal": "**0.987885**",
+   "line": 42,
+   "found": true
+  },
+  {
+   "inventory_id": "cosmo",
+   "claim": "C4 Union3 (w0, wa, A_L) = (-0.695719, -0.930219, 1.121018)",
+   "commit": "7623682",
+   "path": "exploratory/wave17_track17f_calibrated_echo_cosmo/cosmo_fit_results.json (copied to inputs/)",
+   "literal": "[-0.6957185257501458, -0.9302188704426798, 1.1210177109033355]",
+   "line": null,
+   "found": true
+  },
+  {
+   "inventory_id": "cosmo",
+   "claim": "C4 DES-SN5YR (w0, wa, A_L) = (-0.770348, -0.736233, 1.122533)",
+   "commit": "7623682",
+   "path": "exploratory/wave17_track17f_calibrated_echo_cosmo/cosmo_fit_results.json (copied to inputs/)",
+   "literal": "[-0.7703482354883, -0.7362327218029768, 1.1225328278969164]",
+   "line": null,
+   "found": true
+  },
+  {
+   "inventory_id": "cosmo",
+   "claim": "C4 Pantheon+ (w0, wa, A_L) = (-0.852737, -0.506074, 1.125083)",
+   "commit": "7623682",
+   "path": "exploratory/wave17_track17f_calibrated_echo_cosmo/cosmo_fit_results.json (copied to inputs/)",
+   "literal": "[-0.8527373587489399, -0.5060742191892459, 1.1250834125280194]",
+   "line": null,
+   "found": true
+  }
+ ],
+ "spot_checks_found": 19,
+ "spot_checks_total": 19,
+ "verdict": "NONE-READY CONFIRMED",
+ "closest_to_ready": {
+  "id": "cosmo",
+  "why": "It is the only class that already has a frozen statistic (17F A_L-free CPL comparison, Q), public data (DESI DR2, SN samples, Planck) and a sign-level discriminant: the 15A/15E relaxation ansatz has 1 + w >= 0 by construction, so a verified phantom epoch of a non-interacting component would falsify it (X15E report line cited above).",
+  "missing": "Not a cheap computation. The sign is a property of an ansatz, not a derived identity: the derivation that Paper I/II dark entropy is the dark-energy component, that it is non-interacting, and that its real-time law is monotone is open (19F row 'cosmo'). With that derivation in hand, the existing 17F A_L-free test would become a theory-derived falsifier.",
+  "wording_issue": "19F's row calls this a 'Conditional identity'; X15E's source wording is 'by construction' of the relaxation ansatz. MINOR.",
+  "cheap_computation_that_would_make_any_entry_ready": null
+ }
+}
