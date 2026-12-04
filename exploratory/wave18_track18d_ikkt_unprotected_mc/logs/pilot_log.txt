@@ -1,0 +1,29 @@
+== 12:40:19 run_a.py 8.0 fs3 50 400 0.10 1.1 101 pilots/a_om8.npz 5
+{"out": "pilots/a_om8.npz", "acc": 0.975, "cpu_s": 12.78785}
+exit 0
+== 12:40:33 run_b.py 8.0 fs3 100 400 -1 -1 201 pilots/b_om8.npz 5
+{"out": "pilots/b_om8.npz", "acc": [0.4975, 0.59, 0.5125, 0.975, 0.9825, 0.975, 0.9525, 0.9675, 0.975, 0.9775], "rho": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "cpu_s": 24.684731}
+exit 0
+== 12:40:59 run_a.py 4.2 rand 100 1000 0.06 2.1 102 pilots/a_om42.npz 5
+{"out": "pilots/a_om42.npz", "acc": 0.981, "cpu_s": 96.70065199999999}
+exit 0
+== 12:43:53 run_b.py 4.2 rand 200 1500 -1 -1 202 pilots/b_om42.npz 5
+{"out": "pilots/b_om42.npz", "acc": [0.9413333333333334, 0.0, 0.9426666666666667, 0.9526666666666667, 0.0, 0.0, 0.9373333333333334, 0.9426666666666667, 0.0, 0.9406666666666667], "rho": [0.0, 0.0, 0.0, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3], "cpu_s": 86.786899}
+exit 0
+== 12:45:28 run_a.py 2.0 rand 100 600 0.06 4.4 103 pilots/a_om2_tl44.npz 5
+{"out": "pilots/a_om2_tl44.npz", "acc": 0.685, "cpu_s": 129.81009600000002}
+exit 0
+== 12:47:53 run_a.py 2.0 rand 100 1000 0.06 2.2 104 pilots/a_om2_tl22.npz 5
+{"out": "pilots/a_om2_tl22.npz", "acc": 0.0, "cpu_s": 97.260797}
+exit 0
+== 12:49:41 run_b.py 2.0 rand 200 1500 -1 -1 203 pilots/b_om2.npz 5
+Traceback (most recent call last):
+  File "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_e7be3598-59dc-5aca-0a98-4d1e4d0ae483/exploratory/wave18_track18d_ikkt_unprotected_mc/run_b.py", line 123, in <module>
+    main(sys.argv)
+    ~~~~^^^^^^^^^^
+  File "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_e7be3598-59dc-5aca-0a98-4d1e4d0ae483/exploratory/wave18_track18d_ikkt_unprotected_mc/run_b.py", line 83, in main
+    save_every = int(argv[8]) if len(argv) > 8 else 10
+                 ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'pilots/b_om2.npz'
+exit 1
+ALL DONE 12:49:42
