@@ -1,5 +1,4 @@
 """Check frozen evidence, controls, exhaustive handoff mutations and hygiene."""
-from collections import Counter
 from copy import deepcopy
 import csv
 import json
@@ -120,7 +119,7 @@ def test_hygiene():
         ROOT/"report.md").read_text().index("## Honest Open Limits")
     status = read("solutions/lean_status.json")
     assert status["warning_count"] == status["sorry_count"] == 0
-    assert len(status["theorems"]) == 4 and len(status["mutations"]) == 3
+    assert len(status["theorems"]) == 60 and len(status["mutations"]) == 3
     fonts = subprocess.check_output(["/opt/homebrew/bin/pdffonts",
                                      str(ROOT/"figures/constraint_counts.pdf")], text=True)
     actual = {line.split()[0].split("+")[-1] for line in fonts.splitlines()[2:] if line.strip()}
@@ -128,3 +127,40 @@ def test_hygiene():
     from PIL import Image
     with Image.open(ROOT/"figures/constraint_counts.png") as image:
         assert abs(image.info["dpi"][0]-300)<0.1
+
+
+def test_archived_residuals_with_scalar_evaluation():
+    from math import prod
+
+    from algebra import coefficient_draw
+    from solver import chart, system
+
+    model = Model()
+    polys = load_terms(model)
+    _, quotient, reference = chart(model)
+    operator_count = len(read("inputs/truncation.json")["rows"])
+    for variant_name, num_moduli in (("V1", 0), ("V2", 6)):
+        for draw_record in read(f"solutions/{variant_name}_search.json"):
+            draw = coefficient_draw(draw_record["seed"], operator_count, num_moduli)
+            rows, _ = system(model, polys, draw, num_moduli, quotient, reference, laurent=True)
+            for candidate in draw_record["trials"]:
+                point = [complex(*z) for z in candidate["z"]]
+                f = [sum(complex(*c) * prod(z**k for z,k in zip(point,p))
+                         for p,c in row.items()) for row in rows]
+                residual = max(max(abs(v.real),abs(v.imag)) for v in f)
+                assert residual == pytest.approx(candidate["residual"], rel=2e-8, abs=1e-9)
+
+
+def test_v1_unit_ideal_replay():
+    from algebra import coefficient_draw, eliminate
+
+    model = Model()
+    polys = load_terms(model)
+    evidence = read("solutions/V1_elimination.json")
+    noperators = len(read("inputs/truncation.json")["rows"])
+    assert len(evidence["rational_draws"]) == 3
+    for saved in evidence["rational_draws"]:
+        sample = coefficient_draw(saved["seed"], noperators, 0, imaginary=False)
+        fresh = eliminate(polys, saved["support_rows"], sample, 0)
+        assert fresh == {key: value for key,value in saved.items() if key != "seed"}
+        assert fresh["basis"] == ["1"]

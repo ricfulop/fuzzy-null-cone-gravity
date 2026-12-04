@@ -1,11 +1,49 @@
 # Wave 24F | Joint F- and D-flatness of the Kappl orbifold witness
 
-**Run status** — Design and canonical gauge chart prepared. The solver requires a committed, enumerated design gate.
+**HOLD.** V1 is F-OBSTRUCTED for generic constant couplings in the frozen polynomial. V2 is UNDECIDED. No certified joint vacuum triggered Stage 2.
 
 | Core link | Track status | Scope |
 |---|---|---|
-| 3 | PARTIAL | C2 and strict C4 tier A at the operator level, leading order, inherited from X24B. Joint F-flatness is the next condition. |
+| 3 | PARTIAL | V1 is excluded under the frozen coupling model. V2 remains open. The inherited leading-order result combines C2 with strict C4 tier A at the operator level. |
 | 1, 2, 4 and bonus | Outside 24F | This track evaluates the heterotic singlet system. |
+
+## Task verdicts
+
+| Task | Severity | Verdict and evidence |
+|---|---|---|
+| 0 · Design gate | VERIFIED_PASS | Frozen in commit `551730e33abf0c7ef3f49911d7d28cd1e6227e14` before Stage 1. The 57 operators (49 through order four and eight above it) cover all 22 audited linear cores, and two Ward identities reduce 18 F-components to 16 equations. The canonical gauge orbit has dimension 13, leaving 15 matter moduli or 21 including T/U. |
+| 0 · Controls and replay | VERIFIED_PASS | The positive control passes strict Krawczyk inclusion on three toy draws. The negative control gives the exact unit ideal, and the residual trap at $5×10^{-13}$ fails certification. The exported witness has exact canonical D=0 and a nonzero trilinear coefficient in $F_{n_1}$. |
+| 1 · V1 | VERIFIED_PASS | F-OBSTRUCTED, with an exact normalized monomial contradiction, three rational unit ideals and a separate generic incidence deficit of 6. |
+| 1 · V2 | OPEN | UNDECIDED. The certificate subset closes its dimension deficit when six affine moduli are included. No interval-certified root in 39 starts over three frozen draws. |
+| 2 · Phenomenology | OPEN | NOT-TRIGGERED. Joint-point C2, mass scales, VEV control, tier B and C3 were not evaluated. |
+| 3 · Recommendation | OPEN | HOLD. Strict tier A at the operator level retains its inherited leading-order pass. Tier B and M02 are unassessed at a joint point. |
+
+**Tally** — 0 CRITICAL, 0 MAJOR, 0 MINOR, 3 VERIFIED_PASS, 3 OPEN. C1, physical C2, and C3–C5 have no new pass. The work advances Link 3 by restricting the conditions a supersymmetric continuation of the witness would have to meet.
+
+![Exact counts on the symmetry-preserving stratum](figures/constraint_counts.png)
+
+## Stage 1 evidence
+
+### Certified results
+
+In V1, $F_{\bar\phi_2}$ in the frozen polynomial is a single nonzero chart monomial times coupling W019. Its matter part contains powers of $n_3$, $\phi_{11}$, $\phi_{12}$, $\phi_3$, $\phi_6$, the $x_1\bar x_2$ pairing and the $x_1x_4x_5$ baryon. Canonical D-flatness and the all-nonzero requirement make each factor nonzero. After division, the exact rational draws give coefficients −7, −3 and 2 in units of 1/8, so each saturated ideal is the unit ideal. In V1 the coupling ensemble also excludes zero for W019 by construction. [Exact elimination](solutions/V1_elimination.json)
+
+Independently, for an 11-row subset of F-equations the normalized exponent lattice has rank 5. A different coefficient appears in each row of that subset with a nonzero evaluation and contributes to no other retained row. This gives a coefficient incidence deficit of 6 with T/U frozen. Adding six independent affine T/U directions removes this deficit. The result describes the inspected subset and gives neither an existence proof nor a no-go for V2. [V2 incidence screen](solutions/V2_elimination.json)
+
+There is also a cutoff-independent V1 argument conditional on freely variable coefficients. Each of the 16 retained component equations has a distinct pivot coefficient that appears in no other retained row and multiplies a nonzero chart monomial. For the four independent y-equations the pivot terms are the four low-order brackets involving y₁ or y₂ whose second Ward-dependent equation was omitted. For the isolated scalar and x-equations the pivots are single-row monomials. This still gives codimension 16 on the 15-complex-dimensional matter quotient after any finite polynomial augmentation with independent coefficients. This argument does not require the additional terms to be small. Actual string amplitudes with coefficient relations are outside its scope.
+
+### Numerical diagnostics
+
+The pre-registered search used the exported gauge orbit and twelve seeded nonzero starts per draw. The supremum residual is for the monomial-normalized, row-scaled equations in the search coordinates. Residual magnitudes across independently scaled draws are diagnostics. The Krawczyk intake threshold was $10^{-8}$.
+
+| Variant | Draw 240601 | Draw 240602 | Draw 240603 | Joint certificates |
+|---|---:|---:|---:|---:|
+| V1 | 0.777778 | 0.558493 | 0.771106 | 0 |
+| V2 | 0.169493 | 0.160024 | 0.073103 | 0 |
+
+No VEV minimum was measured over certified joint points, since the certified set was empty. Stage 1 took 11.234 local CPU seconds in the guarded run. The search artifacts preserve every attempt. [V1 starts](solutions/V1_search.json), [V2 starts](solutions/V2_search.json)
+
+**Single next computation on HOLD** — A C1 input preflight, estimated at 4 local core-hours after receipt of the needed string amplitude data. Derive the allowed leading T/U dependence for this stratum, keep S and the blow-up modes explicit, and test the resulting sparse coefficient equations for a joint root in the physical modulus patch. A small first problem is the eight-equation block involving two neutral matter products and six T/U offsets. Check its projected elimination before attempting the remaining equations and the positive Hessian. This is an estimate for the preflight. Computing string amplitudes or establishing complete stabilization has no validated cost here.
 
 ## Frozen construction
 
@@ -46,6 +84,8 @@ python3 -B job.py lean_replay.py
 python3 -B job.py figures/plot_counts.py
 python3 -B job.py -m pytest -p no:cacheprovider -W error -v
 ```
+
+Lean 4.36.0 checks 57 individual operator charge sums, the modulus and equation arithmetic, and the rational inequality for the toy interval. Four-dimensional gauge geometry, coefficient incidence, and the genericity interpretation are written arguments supported by the machine-readable input checks. Three live Lean mutations of a charge sum, a count, and the strict inequality fail compilation.
 
 ## Honest Open Limits
 
