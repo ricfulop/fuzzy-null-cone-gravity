@@ -1,6 +1,6 @@
 # MIT Quantum Gravity Talk Bundle (December 1, 2026)
 
-Visually verified 33-slide presentation bundle summarizing the autonomous & human-guided quantum gravity research campaign (`Paper I`, `Paper II v0.5.2`, `Paper III`, `Paper IV`, `Attacks 1–4`, `Sprint 2 Fronts 1–4`, `Moonshots 1–5`, `Grand ToE Bridges A–F`, and interactive Campaign Explorers through `Waves 1–13`).
+Visually verified 33-slide presentation bundle summarizing the autonomous & human-guided quantum gravity research campaign (`Paper I`, `Paper II v0.5.2`, `Paper III`, `Paper IV`, `Attacks 1–4`, `Sprint 2 Fronts 1–4`, `Moonshots 1–5`, `Grand ToE Bridges A–F`, and interactive Campaign Explorers through `Waves 1–23`).
 
 ## Files
 
@@ -10,7 +10,9 @@ Visually verified 33-slide presentation bundle summarizing the autonomous & huma
 | [`MIT_Quantum_Gravity_Talk_2026-12-01_v2.pdf`](MIT_Quantum_Gravity_Talk_2026-12-01_v2.pdf) | 33-page visually audited PDF deck (`pdffonts` Arial-only) |
 | [`MIT_Quantum_Gravity_Talk_2026-12-01_v2.pptx`](MIT_Quantum_Gravity_Talk_2026-12-01_v2.pptx) | Editable 16:9 PowerPoint deck (33 slides) with full speaker notes |
 | [`mit_presentation_slides_v2.html`](mit_presentation_slides_v2.html) | Self-contained 33-slide interactive HTML viewer with speaker-notes drawer |
-| [`campaign_visual_map_v6.html`](campaign_visual_map_v6.html) | **Interactive 53-node SVG campaign explorer (Waves 1–13)** integrating PRs #1–#45 (`Papers I–IV`, `Bridges A–E`, `Waves 7–11`), `PR #41` (`Wave 9 W1B` & `R3`), and completed local suites `Bridge F`, `Wave 12` (Pillars 1–4 & Reverse-Physics Lattice + Paper II `v0.5.3`), and `Wave 13` (Gate 0, Cross-Family Opus 5.5 Audit, Tracks 1–4; `131.0h`, `12.45B` tokens, `88` sessions, `$0` GPU in Waves 10–13) |
+| [`campaign_visual_map_v8.html`](campaign_visual_map_v8.html) | **Interactive 115-node SVG campaign explorer (Waves 1–23)** adding Wave 18 results, Waves 19–23 tracks with their cross-family audits (Z2 parity catalog, G05 and Klein kills, rigid E7, Kerr echo retirement, heterotic/G2/IIB LVS Link 3 sweep, polarized IKKT SU(3) Monte Carlo and SU(4) replica exchange), the user's four-Core-Link reset, the Link 3 decision memo with the user's answers (D1–D6, decisions O101–O106), a Core Links status lane (`$0` GPU across Waves 10–23), and per-wave Lean 4 proof tallies (435 public theorems on `main` + 3,472 in 106 Wave 12–23 files, all recompiled Dec 4 with 0 sorry; mutation fixtures excluded). The Wave 14–23 suites it maps were merged to `main` via PRs #46–#56 |
+| [`campaign_visual_map_v7.html`](campaign_visual_map_v7.html) | Earlier 82-node SVG campaign explorer (Waves 1–18; preserved unmodified) |
+| [`campaign_visual_map_v6.html`](campaign_visual_map_v6.html) | Earlier 53-node SVG campaign explorer (Waves 1–13; preserved unmodified) |
 | [`campaign_visual_map_v5.html`](campaign_visual_map_v5.html) | Earlier 39-node SVG campaign explorer (Waves 1–11; preserved unmodified) |
 | [`campaign_visual_map_v4.html`](campaign_visual_map_v4.html) | Earlier 35-node SVG campaign explorer integrating Papers I–B, Bridges A–E, and Waves 7–10 (preserved unmodified) |
 | [`campaign_visual_map_v3.html`](campaign_visual_map_v3.html) | Updated 31-node SVG campaign explorer integrating Papers I–B, Bridges A–E, and Waves 7–9 |
