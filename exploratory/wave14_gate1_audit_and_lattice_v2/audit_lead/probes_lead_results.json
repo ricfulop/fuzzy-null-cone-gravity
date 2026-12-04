@@ -1,0 +1,156 @@
+{
+  "main": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "gate0_w14": "2e64ac64e1ea8be85bcbd61117dd4b0f1fe780dd",
+  "track4": "a0a5f68",
+  "revphys": "d0e2d6f",
+  "ancestry": {
+    "track4_merge_base_with_main": "9bc6a7f",
+    "revphys_merge_base_with_main": "9bc6a7f",
+    "track4_contains_quarantined": true,
+    "revphys_contains_quarantined": false,
+    "main_contains_quarantined": false
+  },
+  "track4_diff_vs_merge_base_by_folder": {
+    "exploratory/wave12_pillar1_bh_interior_and_echoes": 26,
+    "exploratory/wave12_pillar2_loop_positivity_and_modular_gravity": 26,
+    "exploratory/wave12_pillar3_matrix_chaos_and_eth": 26,
+    "exploratory/wave12_pillar4_qec_holography_and_mmi": 26,
+    "exploratory/wave12_synthesis": 3,
+    "exploratory/wave13_gate0_farkas_and_datasets": 22,
+    "exploratory/wave13_track4_live_observational_tests": 21
+  },
+  "main_has_dirs": {
+    "exploratory/wave12_pillar1_bh_interior_and_echoes": false,
+    "exploratory/wave13_gate0_farkas_and_datasets": false,
+    "exploratory/wave13_track4_live_observational_tests": false
+  },
+  "static_calls": {
+    "common_track4": {
+      "dl_calls": [],
+      "m1d_calls": [],
+      "imports_module1d": false
+    },
+    "front_a_kerr_teukolsky_gwosc": {
+      "dl_calls": [
+        "load_gwosc_strain",
+        "verified_path"
+      ],
+      "m1d_calls": [
+        "compute_kerr_sn_scattering",
+        "solve_leaver_kerr_qnm_220"
+      ],
+      "imports_module1d": true
+    },
+    "front_b_cosmology_mcmc_model_c": {
+      "dl_calls": [
+        "load_desi_dr2_bao",
+        "load_desy5_sn",
+        "load_pantheon_plus_sn",
+        "load_planck_pr3_spectra",
+        "load_sdss_dr12_fs8",
+        "verified_path"
+      ],
+      "m1d_calls": [],
+      "imports_module1d": false
+    },
+    "front_c_heasarc_multimessenger_bounds": {
+      "dl_calls": [
+        "load_heasarc_table"
+      ],
+      "m1d_calls": [
+        "solve_leaver_kerr_qnm_220"
+      ],
+      "imports_module1d": true
+    }
+  },
+  "gate0_w14_loader_defs": [
+    "_assert_sym_spd",
+    "_load_bao_text_and_cov",
+    "get_cache_root",
+    "load_desi_dr1_bao",
+    "load_desi_dr2_bao",
+    "load_desy5_sn",
+    "load_gwosc_strain",
+    "load_heasarc_table",
+    "load_manifest",
+    "load_pantheon_plus_sn",
+    "load_planck_pr3_spectra",
+    "load_sdss_dr12_fs8",
+    "verified_path"
+  ],
+  "dl_calls_missing_from_gate0_w14": {
+    "common_track4": [],
+    "front_a_kerr_teukolsky_gwosc": [],
+    "front_b_cosmology_mcmc_model_c": [],
+    "front_c_heasarc_multimessenger_bounds": []
+  },
+  "import_matrix": {
+    "track4_only": {
+      "track4_files": 21,
+      "imports": {
+        "common_track4": {
+          "ok": false,
+          "returncode": 1,
+          "missing_module": "dataset_loaders",
+          "last_error_line": "ModuleNotFoundError: No module named 'dataset_loaders'"
+        },
+        "front_a_kerr_teukolsky_gwosc": {
+          "ok": false,
+          "returncode": 1,
+          "missing_module": "dataset_loaders",
+          "last_error_line": "ModuleNotFoundError: No module named 'dataset_loaders'"
+        },
+        "front_b_cosmology_mcmc_model_c": {
+          "ok": false,
+          "returncode": 1,
+          "missing_module": "dataset_loaders",
+          "last_error_line": "ModuleNotFoundError: No module named 'dataset_loaders'"
+        },
+        "front_c_heasarc_multimessenger_bounds": {
+          "ok": false,
+          "returncode": 1,
+          "missing_module": "dataset_loaders",
+          "last_error_line": "ModuleNotFoundError: No module named 'dataset_loaders'"
+        }
+      }
+    },
+    "rewired_gate0": {
+      "track4_files": 21,
+      "gate0_files": 19,
+      "source_edit": "common_track4.GATE0_DIR -> wave14_gate0_hardening_and_dispatch",
+      "imports": {
+        "common_track4": {
+          "ok": true,
+          "returncode": 0,
+          "missing_module": null,
+          "last_error_line": ""
+        },
+        "front_a_kerr_teukolsky_gwosc": {
+          "ok": false,
+          "returncode": 1,
+          "missing_module": "module1d_kerr_superradiant_echo_phase",
+          "last_error_line": "ModuleNotFoundError: No module named 'module1d_kerr_superradiant_echo_phase'"
+        },
+        "front_b_cosmology_mcmc_model_c": {
+          "ok": true,
+          "returncode": 0,
+          "missing_module": null,
+          "last_error_line": ""
+        },
+        "front_c_heasarc_multimessenger_bounds": {
+          "ok": false,
+          "returncode": 1,
+          "missing_module": "module1d_kerr_superradiant_echo_phase",
+          "last_error_line": "ModuleNotFoundError: No module named 'module1d_kerr_superradiant_echo_phase'"
+        }
+      }
+    }
+  },
+  "verdict": {
+    "track4_cherry_pickable_as_is": false,
+    "front_b_splittable_with_gate0_rewire": true,
+    "front_a_blocked_by": "module1d_kerr_superradiant_echo_phase",
+    "front_c_blocked_by": "module1d_kerr_superradiant_echo_phase",
+    "blocking_module_lives_only_in": "exploratory/wave12_pillar1_bh_interior_and_echoes"
+  }
+}
