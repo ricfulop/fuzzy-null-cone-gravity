@@ -1,0 +1,97 @@
+{
+ "checkout_head": "167a62c9d6ea12c9fb7b8e86b5d0aee7dacc3aaf",
+ "clean_after": true,
+ "lean": {
+  "native_decide": false,
+  "no_axioms_lines": 4,
+  "returncode": 0,
+  "sorry": false,
+  "stderr": "",
+  "theorems": 4,
+  "warning": false
+ },
+ "mutations": [
+  {
+   "caught": true,
+   "counts": {
+    "failed": 2,
+    "passed": 11
+   },
+   "failed_tests": [
+    "test_freeze_ancestry",
+    "test_frozen_inputs_from_pins"
+   ],
+   "file": "prereg_20e.json",
+   "mutation": "D_need_value"
+  },
+  {
+   "caught": true,
+   "counts": {
+    "failed": 2,
+    "passed": 11
+   },
+   "failed_tests": [
+    "test_freeze_ancestry",
+    "test_frozen_inputs_from_pins"
+   ],
+   "file": "prereg_20e.json",
+   "mutation": "mirror_Lambda_bound"
+  },
+  {
+   "caught": true,
+   "counts": {
+    "failed": 1,
+    "passed": 12
+   },
+   "failed_tests": [
+    "test_handoff_regeneration_and_headlines"
+   ],
+   "file": "wave21_handoff.json",
+   "mutation": "handoff_outcome"
+  },
+  {
+   "caught": true,
+   "counts": {
+    "failed": 1,
+    "passed": 12
+   },
+   "failed_tests": [
+    "test_handoff_regeneration_and_headlines"
+   ],
+   "file": "wave21_handoff.json",
+   "mutation": "handoff_D_need_band"
+  },
+  {
+   "caught": false,
+   "counts": {
+    "passed": 13
+   },
+   "failed_tests": [],
+   "file": "report.md",
+   "mutation": "report_headline_outcome"
+  },
+  {
+   "caught": false,
+   "counts": {
+    "passed": 13
+   },
+   "failed_tests": [],
+   "file": "report.md",
+   "mutation": "report_D_need_value"
+  }
+ ],
+ "pytest_clean": {
+  "counts": {
+   "passed": 13
+  },
+  "failed_tests": [],
+  "returncode": 0,
+  "seconds": 16.0,
+  "summary": "============================= 13 passed in 13.77s =============================="
+ },
+ "reproduce": {
+  "returncode": 0,
+  "seconds": 4.1,
+  "tracked_changes_after": []
+ }
+}
