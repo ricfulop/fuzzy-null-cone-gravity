@@ -181,9 +181,14 @@ def run(args):
             break
         p = rng.standard_normal(x.shape)
         length = int(rng.integers(args.min_steps, args.max_steps + 1))
-        trial, q, update = verlet(model, x, p, state, args.step, length)
-        delta = update[0] - state[0] + (np.sum(q*q) - np.sum(p*p)) / 2
-        accepted = np.log(rng.random()) < -delta
+        try:
+            with np.errstate(over="raise", invalid="raise", divide="raise"):
+                trial, q, update = verlet(model, x, p, state, args.step, length)
+                delta = update[0] - state[0] + (np.sum(q*q) - np.sum(p*p)) / 2
+        except FloatingPointError:
+            delta = math.inf
+        # Draw the uniform variate even when the proposal overflowed.
+        accepted = np.log(rng.random()) < -delta and np.isfinite(delta)
         if accepted:
             x, state = trial, update
         rows.append(np.r_[model.measure(x, state), int(accepted), delta])
