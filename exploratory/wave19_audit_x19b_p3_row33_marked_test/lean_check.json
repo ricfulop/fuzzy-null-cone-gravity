@@ -1,0 +1,93 @@
+{
+ "lean": "leanprover--lean4---v4.36.0",
+ "file": "AuditPointFibre.lean",
+ "compiles": true,
+ "warnings": 0,
+ "errors": 0,
+ "sorry": 0,
+ "native_decide": false,
+ "imports": [
+  "Init"
+ ],
+ "theorems": [
+  "c_TY_on_S",
+  "c_NSY",
+  "wu_parity",
+  "fourG_on_S",
+  "fourX_on_S",
+  "witness_not_integral",
+  "witness_residue",
+  "six_family_on_S",
+  "second_witness",
+  "row38_witness",
+  "row43_norms",
+  "row43_on_Z",
+  "row33_discriminant"
+ ],
+ "theorem_count": 13,
+ "axioms_by_theorem": {
+  "c_TY_on_S": [],
+  "c_NSY": [],
+  "wu_parity": [],
+  "fourG_on_S": [],
+  "fourX_on_S": [],
+  "witness_not_integral": [
+   "Quot.sound",
+   "propext"
+  ],
+  "witness_residue": [],
+  "six_family_on_S": [],
+  "second_witness": [
+   "Quot.sound",
+   "propext"
+  ],
+  "row38_witness": [
+   "Quot.sound",
+   "propext"
+  ],
+  "row43_norms": [],
+  "row43_on_Z": [
+   "Quot.sound",
+   "propext"
+  ],
+  "row33_discriminant": []
+ },
+ "axioms_used": [
+  "Quot.sound",
+  "propext"
+ ],
+ "axioms_allowed": true,
+ "mutations": [
+  {
+   "target": "c_TY_on_S",
+   "meaning": "c2 . S changed from -1 to -2",
+   "rejected": true,
+   "first_error": "<stdin>:38:74: error: Tactic `decide` proved that the proposition"
+  },
+  {
+   "target": "row43_norms",
+   "meaning": "9 U^2 changed from 82 to 83",
+   "rejected": true,
+   "first_error": "<stdin>:77:2: error: Tactic `decide` proved that the proposition"
+  },
+  {
+   "target": "witness_not_integral",
+   "meaning": "non-integrality claimed for -4 (which is divisible by 4)",
+   "rejected": true,
+   "first_error": "<stdin>:54:58: error: omega could not prove the goal:"
+  },
+  {
+   "target": "invNYX",
+   "meaning": "sign of P|S in 1/c(N_{Y/X}) flipped",
+   "rejected": true,
+   "first_error": "<stdin>:38:74: error: Tactic `decide` proved that the proposition"
+  },
+  {
+   "target": "six_family_on_S",
+   "meaning": "six-family c2 . S sign flipped",
+   "rejected": true,
+   "first_error": "<stdin>:60:58: error: Tactic `decide` proved that the proposition"
+  }
+ ],
+ "mutations_rejected": 5
+}

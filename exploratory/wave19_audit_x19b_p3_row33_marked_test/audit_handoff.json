@@ -1,0 +1,660 @@
+{
+ "audit": "X19B",
+ "audited_commit": "89ed22250c1cde7cbc779f22bea95f8b90be5031",
+ "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "verdicts": {
+  "row33": "OBSTRUCTED CONFIRMED",
+  "row43_a3": "OBSTRUCTED CONFIRMED",
+  "row38": "OBSTRUCTED (decided by this audit)",
+  "p3_backup_recommendation": "KILL within audited scope",
+  "add_point_fibre_screen_to_19A": true
+ },
+ "claims_19B": {
+  "F1": "VERIFIED_PASS",
+  "F2": "VERIFIED_PASS",
+  "F3": "VERIFIED_PASS",
+  "F4": "VERIFIED_PASS",
+  "F5": "VERIFIED_PASS",
+  "F6": "MINOR",
+  "F7": "OPEN"
+ },
+ "severity_tally": {
+  "CRITICAL": 0,
+  "MAJOR": 0,
+  "MINOR": 2,
+  "VERIFIED_PASS": 8,
+  "OPEN": 1
+ },
+ "findings": [
+  {
+   "id": "A01",
+   "label": "VERIFIED_PASS",
+   "claim": "F1",
+   "title": "Row-33 reference invariants, lattice and flux uniqueness"
+  },
+  {
+   "id": "A02",
+   "label": "VERIFIED_PASS",
+   "claim": "F2",
+   "title": "Witness member smooth at 32003 and S = P1 x P1 contained, reduced, irreducible"
+  },
+  {
+   "id": "A03",
+   "label": "VERIFIED_PASS",
+   "claim": "F2",
+   "title": "G.S = 1/4, c2.S = -1, x.S = -1/4 recomputed three ways"
+  },
+  {
+   "id": "A04",
+   "label": "VERIFIED_PASS",
+   "claim": "F2",
+   "title": "Transport to the reference with stated hypotheses; non-flat fibre irrelevant"
+  },
+  {
+   "id": "A05",
+   "label": "VERIFIED_PASS",
+   "claim": "F2",
+   "title": "Second witness V(e0,f1) on a new smooth member: x.S' = 1/4"
+  },
+  {
+   "id": "A06",
+   "label": "VERIFIED_PASS",
+   "claim": "F5",
+   "title": "Row 43, a = 3: definition, N_D3' = 2 and x'.Z = -1/4"
+  },
+  {
+   "id": "A07",
+   "label": "VERIFIED_PASS",
+   "claim": "F3/F4",
+   "title": "Integral controls agree at class level"
+  },
+  {
+   "id": "A08",
+   "label": "MINOR",
+   "claim": "F6",
+   "title": "Row 38 is decidable: a smooth tuned member carries x.S = -1/8"
+  },
+  {
+   "id": "A09",
+   "label": "MINOR",
+   "claim": "errata",
+   "title": "Positive-singlet residual differs from literal Table A.1 by k H^2 with k row-dependent"
+  },
+  {
+   "id": "A10",
+   "label": "VERIFIED_PASS",
+   "claim": "hygiene",
+   "title": "19B clean replay, ancestry, mirror and JSON mutations"
+  },
+  {
+   "id": "A11",
+   "label": "OPEN",
+   "claim": "F7",
+   "title": "Scope: other chambers, Hodge fluxes, lifts; mechanism generic across rows"
+  }
+ ],
+ "agreement_with_19B": {
+  "row33": true,
+  "point_fibre": true,
+  "row43": true,
+  "controls": true
+ },
+ "row33": {
+  "chi": "864",
+  "G_squared": "6",
+  "N_D3": "33",
+  "rank_L_gram": 10,
+  "rank_conditions": 10,
+  "rank_upper_bound_relations": 10,
+  "smith": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   3,
+   3,
+   3,
+   48,
+   144
+  ],
+  "discriminant": 186624,
+  "x_order_mod_L": 4,
+  "x_square": "192",
+  "c2_square": "768",
+  "x_c2": "378",
+  "six_family_order_mod_L": 1,
+  "six_family_N_D3": "24",
+  "published_residual_1p_equals_solved": true,
+  "published_literal_1p_equals_solved": false,
+  "onep_residual_minus_literal_equals_kH2_in_L": [
+   3
+  ],
+  "solution_independent_of_2_1_reading": true,
+  "all_cones_degree_one": true,
+  "c1_restricts_to_zero": true
+ },
+ "witness": {
+  "pair": [
+   "e1",
+   "f1"
+  ],
+  "class": "H^3 E1 F1",
+  "point": [
+   0,
+   0,
+   1,
+   -1
+  ],
+  "G": "1/4",
+  "G_toric_restriction": "1/4",
+  "G_published_representative": "1/4",
+  "c2": "-1",
+  "c2_normal_bundle": "-1",
+  "c2_toric_restriction": "-1",
+  "x": "-1/4",
+  "four_x": "-1",
+  "marked_residue_mod4": 3,
+  "S_dot_S": "3",
+  "euler_S": "4",
+  "wu_parity_ok": true,
+  "star_cycle": [
+   "e0",
+   "f0",
+   "f2",
+   "y"
+  ],
+  "values_at_point": {
+   "W2": 0,
+   "W3": 0,
+   "d6": 0,
+   "d7": 0
+  },
+  "reference_values_at_point": {
+   "W2": 0,
+   "W3": 0,
+   "d6": 29,
+   "d7": 0
+  },
+  "det_dW3_dd6_dd7": 6051,
+  "same_W2_W3_as_reference": true,
+  "d8_witness": [
+   [
+    0,
+    0,
+    0,
+    0,
+    15
+   ]
+  ],
+  "d8_reference": [
+   [
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  ],
+  "surface_charts": 8,
+  "surface_charts_linear_prime_contained": true,
+  "reference_contains_surface": false,
+  "smoothness": {
+   "prime": 32003,
+   "charts_unit": 44,
+   "charts_checked": 44,
+   "all_maximal_cones": 116,
+   "cover_ok": true,
+   "smooth": true,
+   "member_file": "inputs/witness33_19b.json"
+  }
+ },
+ "second_witness": {
+  "pair": [
+   "e0",
+   "f1"
+  ],
+  "point": [
+   1,
+   -1,
+   0,
+   0
+  ],
+  "needed_d": [
+   6,
+   7,
+   9,
+   10
+  ],
+  "values_at_point": {
+   "W2": 0,
+   "W3": 0,
+   "d6": 0,
+   "d7": 0,
+   "d9": 0,
+   "d10": 0
+  },
+  "same_W2_W3": true,
+  "G": "-1/4",
+  "c2": "1",
+  "c2_normal_bundle": "1",
+  "x": "1/4",
+  "four_x": "1",
+  "marked_residue_mod4": 1,
+  "surface_charts": 8,
+  "surface_charts_linear_prime_contained": true,
+  "smoothness": {
+   "prime": 32003,
+   "charts_unit": 44,
+   "charts_checked": 44,
+   "all_maximal_cones": 116,
+   "cover_ok": true,
+   "smooth": true,
+   "member_file": "second_witness33.json"
+  }
+ },
+ "row33_other_point_surfaces": {
+  "e0,f0": {
+   "needed_d": [
+    5,
+    6,
+    8,
+    9
+   ],
+   "x": "5/2",
+   "realizable_with_d8_nonzero": false,
+   "published_equals_solved_on_surface": false
+  },
+  "e0,f1": {
+   "needed_d": [
+    6,
+    7,
+    9,
+    10
+   ],
+   "x": "1/4",
+   "realizable_with_d8_nonzero": true,
+   "published_equals_solved_on_surface": true
+  },
+  "e1,f0": {
+   "needed_d": [
+    1,
+    5,
+    6
+   ],
+   "x": "-1",
+   "realizable_with_d8_nonzero": true,
+   "published_equals_solved_on_surface": true
+  },
+  "e1,f1": {
+   "needed_d": [
+    6,
+    7
+   ],
+   "x": "-1/4",
+   "realizable_with_d8_nonzero": true,
+   "published_equals_solved_on_surface": true
+  },
+  "e1,f2": {
+   "needed_d": [
+    1,
+    2,
+    3,
+    6,
+    7
+   ],
+   "x": "3/4",
+   "realizable_with_d8_nonzero": true,
+   "published_equals_solved_on_surface": true
+  }
+ },
+ "reference33_smoothness": {
+  "prime": 32003,
+  "charts_unit": 44,
+  "charts_checked": 44,
+  "all_maximal_cones": 116,
+  "cover_ok": true,
+  "smooth": true,
+  "member_file": "inputs/reference33_x18b_trial33.json"
+ },
+ "transport_hypotheses_met": true,
+ "row43_a3": {
+  "N_D3": "43",
+  "G_squared": "2",
+  "rank_L_gram": 10,
+  "rank_upper_bound_relations": 10,
+  "smith": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   3,
+   3,
+   144,
+   144
+  ],
+  "x_order_mod_L": 12,
+  "corrected_vector_equals_solved": true,
+  "printed_vector_equals_solved": false,
+  "S43": {
+   "class": "E1 H^2 [s]",
+   "S_dot_S": "10",
+   "charge_q": "-1",
+   "pi_L_S_square": "2/9",
+   "G": "2/3",
+   "c2": "6",
+   "x": "11/3"
+  },
+  "U_square": "82/9",
+  "Gprime_square": "84",
+  "N_D3_prime": "2",
+  "x_prime_dot_S": "31",
+  "G_prime_dot_S": "28",
+  "T_H_square": "-6",
+  "Z_G": "1/4",
+  "Z_c2": "-1",
+  "Z_c2_normal_bundle": "-1",
+  "Z_piS": "0",
+  "Z_E1H": "0",
+  "x_prime_dot_Z": "-1/4",
+  "four_x_prime_dot_Z": "-1",
+  "marked_residue_mod4": 3,
+  "vertical_part_order_mod_L": 4,
+  "p_prime_off_line": [
+   1,
+   -2
+  ],
+  "same_line": true,
+  "tuned_values_at_p_prime": {
+   "W2": 0,
+   "d6": 0,
+   "d7": 0
+  },
+  "tuned_line_conditions": {
+   "W2_on_line": true,
+   "d1_on_line": true,
+   "d5_on_line": true
+  },
+  "reference_line_conditions": {
+   "W2_on_line": true,
+   "d1_on_line": true,
+   "d5_on_line": true
+  },
+  "Z_charts": 4,
+  "Z_charts_linear_prime_contained": true,
+  "S43_charts_in_tuned": 8,
+  "S43_contained_in_tuned": true,
+  "smoothness_tuned": {
+   "prime": 32003,
+   "charts_unit": 39,
+   "charts_checked": 39,
+   "all_maximal_cones": 67,
+   "cover_ok": true,
+   "smooth": true,
+   "member_file": "inputs/row43_tuned_19b.json"
+  },
+  "smoothness_reference": {
+   "prime": 32003,
+   "charts_unit": 39,
+   "charts_checked": 39,
+   "all_maximal_cones": 67,
+   "cover_ok": true,
+   "smooth": true,
+   "member_file": "inputs/row43_reference_19b.json"
+  }
+ },
+ "row38": {
+  "x": "-1/8",
+  "G": "3/8",
+  "c2": "-1",
+  "S_dot_S": "3",
+  "eight_x": "-1",
+  "values_at_point": {
+   "W2": 0,
+   "W3": 0,
+   "d6": 0,
+   "d7": 0
+  },
+  "surface_charts": 8,
+  "surface_charts_linear_prime_contained": true,
+  "smoothness": {
+   "prime": 32003,
+   "charts_unit": 44,
+   "charts_checked": 44,
+   "all_maximal_cones": 116,
+   "cover_ok": true,
+   "smooth": true,
+   "member_file": "row38_tuned.json"
+  }
+ },
+ "scope": {
+  "1,3,7,3": {
+   "N_D3": "33",
+   "rank_L_gram": 10,
+   "rank_upper_bound_relations": 10,
+   "table_vector_equals_solved": true,
+   "table_vector_equals_solved_with_literal_1p": false,
+   "onep_residual_minus_literal_equals_kH2_in_L": [
+    3
+   ],
+   "x_e1_f1": "-1/4",
+   "nonintegral_realizable_point_surfaces": [
+    "e0,f1",
+    "e1,f1",
+    "e1,f2"
+   ]
+  },
+  "3,1,5,1": {
+   "N_D3": "43",
+   "rank_L_gram": 10,
+   "rank_upper_bound_relations": 10,
+   "table_vector_equals_solved": true,
+   "table_vector_equals_solved_with_literal_1p": false,
+   "onep_residual_minus_literal_equals_kH2_in_L": [
+    3
+   ],
+   "x_e1_f1": "-1/4",
+   "nonintegral_realizable_point_surfaces": [
+    "e0,f1",
+    "e1,f0",
+    "e1,f1",
+    "e1,f2"
+   ]
+  },
+  "1,2,5,3": {
+   "N_D3": "38",
+   "rank_L_gram": 11,
+   "rank_upper_bound_relations": 11,
+   "table_vector_equals_solved": true,
+   "table_vector_equals_solved_with_literal_1p": false,
+   "onep_residual_minus_literal_equals_kH2_in_L": [
+    3
+   ],
+   "x_e1_f1": "-1/8",
+   "nonintegral_realizable_point_surfaces": [
+    "e0,f0",
+    "e0,f1",
+    "e1,f0",
+    "e1,f1",
+    "e1,f2"
+   ]
+  },
+  "2,1,5,2": {
+   "N_D3": "44",
+   "rank_L_gram": 11,
+   "rank_upper_bound_relations": 11,
+   "table_vector_equals_solved": true,
+   "table_vector_equals_solved_with_literal_1p": false,
+   "onep_residual_minus_literal_equals_kH2_in_L": [
+    4
+   ],
+   "x_e1_f1": "-1/8",
+   "nonintegral_realizable_point_surfaces": [
+    "e0,f1",
+    "e1,f0",
+    "e1,f1",
+    "e1,f2"
+   ]
+  },
+  "3,1,5,2": {
+   "N_D3": "39",
+   "rank_L_gram": 11,
+   "rank_upper_bound_relations": 11,
+   "table_vector_equals_solved": true,
+   "table_vector_equals_solved_with_literal_1p": false,
+   "onep_residual_minus_literal_equals_kH2_in_L": [
+    6
+   ],
+   "x_e1_f1": "-1/4",
+   "nonintegral_realizable_point_surfaces": [
+    "e0,f0",
+    "e0,f1",
+    "e1,f0",
+    "e1,f1",
+    "e1,f2"
+   ]
+  }
+ },
+ "controls_class_marks": {
+  "graph_x_1": "10",
+  "graph_x_2": "1",
+  "graph_t_1": "-3",
+  "split_x_total": "63",
+  "split_y_total": "84",
+  "split_y_line": "4",
+  "split_x_line": "3",
+  "split_x_residual": "60",
+  "split_y_residual": "80"
+ },
+ "split_base_reference": {
+  "prime": 32003,
+  "line_in_W3_and_g": true,
+  "saturation_exponent": 1,
+  "residual_affine_cone_dimension": 2,
+  "residual_smooth": true,
+  "no_d6_d7_zero_on_W2_W3": true
+ },
+ "lean": {
+  "theorem_count": 13,
+  "compiles": true,
+  "warnings": 0,
+  "sorry": 0,
+  "native_decide": false,
+  "axioms_used": [
+   "Quot.sound",
+   "propext"
+  ],
+  "axioms_allowed": true,
+  "mutations_rejected": 5,
+  "mutation_count": 5
+ },
+ "replay_19B": {
+  "head": "89ed22250c1cde7cbc779f22bea95f8b90be5031",
+  "status_clean": true,
+  "base_is_ancestor": true,
+  "quarantine_not_ancestor": {
+   "c3c4dca": true,
+   "a0a5f68": true,
+   "417c8be": true
+  },
+  "file_count": 31,
+  "mirror_byte_identical": true,
+  "control_character_files": [],
+  "banned_token_files": [],
+  "banned_token_in_commit_message": false,
+  "pytest": {
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "warnings": 0,
+   "errors": 0
+  },
+  "pytest_test_count": 10,
+  "lean_19b": {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "mutations": {
+    "fibre_flux": "rejected",
+    "chern_pairing": "rejected",
+    "target_residue": "rejected"
+   },
+   "sorry": 0,
+   "theorems": 4,
+   "version": "4.36.0",
+   "warnings": 0
+  },
+  "reproduce_light_returncode": 0,
+  "reproduce_light_changed_files": [],
+  "reproduce_full_returncode": 0,
+  "reproduce_full_changed_files": [],
+  "reproduce_full_seconds": 383.0,
+  "mutations": [
+   {
+    "file": "science.json",
+    "path": [
+     "point_fibre",
+     "G"
+    ],
+    "caught": true,
+    "failed_tests": 1
+   },
+   {
+    "file": "science.json",
+    "path": [
+     "point_fibre",
+     "c2"
+    ],
+    "caught": true,
+    "failed_tests": 1
+   },
+   {
+    "file": "science.json",
+    "path": [
+     "row43",
+     "x_prime_pairing"
+    ],
+    "caught": true,
+    "failed_tests": 1
+   },
+   {
+    "file": "handoff.json",
+    "path": [
+     "point_fibre",
+     "x"
+    ],
+    "caught": true,
+    "failed_tests": 1
+   },
+   {
+    "file": "handoff.json",
+    "path": [
+     "row43_optional",
+     "x_prime_pairing"
+    ],
+    "caught": true,
+    "failed_tests": 1
+   },
+   {
+    "file": "witness_member.json",
+    "path": [
+     "coefficients",
+     "6",
+     "0",
+     "4"
+    ],
+    "caught": true,
+    "failed_tests": 1
+   }
+  ],
+  "all_mutations_caught": true,
+  "full_run_mutations_caught": true,
+  "clone_clean_after": true
+ },
+ "remote_spend_usd": 0,
+ "pushed": false,
+ "pull_request": false
+}
