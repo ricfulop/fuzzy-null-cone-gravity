@@ -1,0 +1,214 @@
+{
+  "q_exponent_denominator": 16,
+  "q_coefficients_through_each_exponent_1": [
+    [
+      -4,
+      12,
+      10240
+    ],
+    [
+      0,
+      -16,
+      2
+    ],
+    [
+      0,
+      0,
+      296
+    ],
+    [
+      0,
+      16,
+      183168
+    ],
+    [
+      8,
+      -8,
+      -32
+    ],
+    [
+      8,
+      8,
+      -45568
+    ],
+    [
+      12,
+      12,
+      -20480
+    ],
+    [
+      16,
+      -16,
+      24
+    ],
+    [
+      16,
+      0,
+      3552
+    ],
+    [
+      16,
+      16,
+      2198016
+    ]
+  ],
+  "massless_NB_minus_NF": 296,
+  "printed_coefficients_match": true,
+  "normalization": "-1/(2(2pi)^4) times the raw integral, arXiv:2408.03928 Eq. (5.1)",
+  "raw_integral": 98.37222221905938,
+  "raw_integral_numerical_allowance": 2e-07,
+  "Lambda_over_M4": -0.03155898398921025,
+  "Lambda_over_M4_numerical_allowance": 6.41623890917771e-11,
+  "printed_Lambda_over_M4": -0.028,
+  "rounding_comparison": "FAIL",
+  "difference": -0.0035589839892102466,
+  "printed_series_only_Lambda_over_M4": -0.02980007287447594,
+  "coefficient_integrations": [
+    {
+      "cut": 4,
+      "raw": 98.37331959997772,
+      "curved": -40.51785779595926,
+      "cusp": 138.89117739593698,
+      "off_shell": -50.03614172713362,
+      "quadrature_error_estimate": 3.857675638449796e-11,
+      "absolute_tail_bound": 3344116.9864726225
+    },
+    {
+      "cut": 8,
+      "raw": 98.37222222010584,
+      "curved": -40.5189551758307,
+      "cusp": 138.89117739593655,
+      "off_shell": -50.0372391069229,
+      "quadrature_error_estimate": 3.842736828711944e-11,
+      "absolute_tail_bound": 10.023253144616683
+    },
+    {
+      "cut": 12,
+      "raw": 98.37222221905938,
+      "curved": -40.51895517687717,
+      "cusp": 138.89117739593655,
+      "off_shell": -50.037239107969405,
+      "quadrature_error_estimate": 3.808630777395459e-11,
+      "absolute_tail_bound": 3.0042490740444834e-05
+    },
+    {
+      "cut": 16,
+      "raw": 98.37222221905935,
+      "curved": -40.51895517687719,
+      "cusp": 138.89117739593655,
+      "off_shell": -50.037239107969384,
+      "quadrature_error_estimate": 3.81218349107426e-11,
+      "absolute_tail_bound": 9.00457403267782e-11
+    },
+    {
+      "cut": 20,
+      "raw": 98.37222221905938,
+      "curved": -40.51895517687717,
+      "cusp": 138.89117739593655,
+      "off_shell": -50.03723910796941,
+      "quadrature_error_estimate": 3.807920234659699e-11,
+      "absolute_tail_bound": 2.698922476518175e-16
+    }
+  ],
+  "independent_theta_integrations": [
+    {
+      "order": 24,
+      "ymax": 4.5,
+      "curved": -40.51895517687711,
+      "cusp": 138.8911773959742,
+      "raw": 98.3722222190971
+    },
+    {
+      "order": 32,
+      "ymax": 5,
+      "curved": -40.518955176876716,
+      "cusp": 138.89117739593794,
+      "raw": 98.37222221906123
+    }
+  ],
+  "modular_covariance_sampling": [
+    {
+      "x": 0.19,
+      "y": 1.11,
+      "T_relative_error": 7.696970140202276e-16,
+      "S_relative_error": 3.1461046102856413e-15
+    },
+    {
+      "x": -0.24,
+      "y": 0.87,
+      "T_relative_error": 1.4326728505388854e-15,
+      "S_relative_error": 8.443486766525986e-15
+    },
+    {
+      "x": 0.37,
+      "y": 1.01,
+      "T_relative_error": 2.249499255070438e-15,
+      "S_relative_error": 1.7295128243613467e-15
+    }
+  ],
+  "integration_note": "Integrate real part on half the cell times two. In the cusp Fourier average at fixed y precedes the improper y integral.",
+  "dilaton": {
+    "genus_one_Einstein_potential": "Lambda_1 exp(4 phi_4)",
+    "direction_of_decreasing_potential": "increasing phi_4, toward stronger coupling",
+    "status": "KILL in the torus-truncated origin patch; corrected potential OPEN",
+    "genus_two_positive_coefficient_needed_if_gs_at_most_0.1": 2.10393226594735,
+    "matter_screens": {
+      "massless_weyl_trace_of_doubled_abelian_charges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hidden_SU2_beta": [
+        {
+          "weyl_dynkin_index": "10",
+          "real_scalar_dynkin_index": "28",
+          "b0": "-4"
+        },
+        {
+          "weyl_dynkin_index": "10",
+          "real_scalar_dynkin_index": "28",
+          "b0": "-4"
+        },
+        {
+          "weyl_dynkin_index": "10",
+          "real_scalar_dynkin_index": "28",
+          "b0": "-4"
+        },
+        {
+          "weyl_dynkin_index": "10",
+          "real_scalar_dynkin_index": "28",
+          "b0": "-4"
+        },
+        {
+          "weyl_dynkin_index": "10",
+          "real_scalar_dynkin_index": "28",
+          "b0": "-4"
+        },
+        {
+          "weyl_dynkin_index": "10",
+          "real_scalar_dynkin_index": "28",
+          "b0": "-4"
+        },
+        {
+          "weyl_dynkin_index": "10",
+          "real_scalar_dynkin_index": "28",
+          "b0": "-4"
+        },
+        {
+          "weyl_dynkin_index": "10",
+          "real_scalar_dynkin_index": "28",
+          "b0": "-4"
+        }
+      ]
+    }
+  },
+  "dependency_versions": {
+    "numpy": "2.3.3",
+    "scipy": "1.16.2",
+    "mpmath": "1.3.0",
+    "sympy": "1.14.0"
+  }
+}
