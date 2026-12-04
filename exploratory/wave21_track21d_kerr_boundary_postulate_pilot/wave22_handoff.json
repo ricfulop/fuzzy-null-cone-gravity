@@ -1,0 +1,167 @@
+{
+  "schema": "wave21.track21d.handoff.1",
+  "label": "POSTULATED-extension",
+  "prereg_commit": "ef0db239a3c4f70b442590cbb686d7515d62755a",
+  "verdict": "STOP",
+  "recommendation": "KILL (scoped)",
+  "candidate_results": {
+    "P-M": {
+      "label": "POSTULATED-extension",
+      "outcome": "FAIL",
+      "members": 1,
+      "members_with_a_guarded_failure_in_168_samples": 0,
+      "members_clearing_all_168_guarded_samples": 1,
+      "members_clearing_all_21_empirical_peak_envelopes": 1,
+      "best_to_worst_member_max_sampled_signed_loop_margin_numerical": [
+        -1.0,
+        -1.0
+      ],
+      "best_to_worst_empirical_peak_envelope_signed_loop_margin": [
+        -1.0,
+        -1.0
+      ],
+      "disposition": "Exact null echo control; physical continuation is used only in the classical horizon limit."
+    },
+    "P-D": {
+      "label": "POSTULATED-extension",
+      "outcome": "FAIL",
+      "members": 1,
+      "members_with_a_guarded_failure_in_168_samples": 1,
+      "members_clearing_all_168_guarded_samples": 0,
+      "members_clearing_all_21_empirical_peak_envelopes": 0,
+      "best_to_worst_member_max_sampled_signed_loop_margin_numerical": [
+        0.005318844075951956,
+        0.005318844075951956
+      ],
+      "best_to_worst_empirical_peak_envelope_signed_loop_margin": [
+        0.005318844575952,
+        0.005318844575952
+      ],
+      "disposition": "Fixed-offset qualitative Dirichlet result; unquantified data and time at extreme Brown\u2013York conditioning."
+    },
+    "P-B": {
+      "label": "POSTULATED-extension",
+      "outcome": "UNDETERMINED",
+      "members": 3,
+      "members_with_a_guarded_failure_in_168_samples": 0,
+      "members_clearing_all_168_guarded_samples": 3,
+      "members_clearing_all_21_empirical_peak_envelopes": 0,
+      "best_to_worst_member_max_sampled_signed_loop_margin_numerical": [
+        -2.8078414366916604e-06,
+        -2.807841436580638e-06
+      ],
+      "best_to_worst_empirical_peak_envelope_signed_loop_margin": [
+        0.005318844575952,
+        0.005318844575952
+      ],
+      "disposition": "Reduced causal load only; covariant boundary constraints, Kerr map and quantitative finite-offset gravity IBVP open."
+    },
+    "P-AQ": {
+      "label": "POSTULATED-extension",
+      "outcome": "UNDETERMINED",
+      "members": 50,
+      "members_with_a_guarded_failure_in_168_samples": 28,
+      "members_clearing_all_168_guarded_samples": 22,
+      "members_clearing_all_21_empirical_peak_envelopes": 12,
+      "best_to_worst_member_max_sampled_signed_loop_margin_numerical": [
+        -0.13438792704973235,
+        0.005318844075951956
+      ],
+      "best_to_worst_empirical_peak_envelope_signed_loop_margin": [
+        -0.1256952560014184,
+        0.005318844575952
+      ],
+      "disposition": "Reduced causal load only; Kerr tensor action and constraints, physical width and profile, quantitative gravity IBVP open."
+    },
+    "P-II": {
+      "label": "POSTULATED-extension",
+      "outcome": "UNDETERMINED",
+      "members": 12,
+      "members_with_a_guarded_failure_in_168_samples": 3,
+      "members_clearing_all_168_guarded_samples": 9,
+      "members_clearing_all_21_empirical_peak_envelopes": 6,
+      "best_to_worst_member_max_sampled_signed_loop_margin_numerical": [
+        -0.17746640030149397,
+        0.0034071974876472844
+      ],
+      "best_to_worst_empirical_peak_envelope_signed_loop_margin": [
+        -0.1774663998924029,
+        0.005055745414157867
+      ],
+      "disposition": "Reduced traction and trace ensemble fixed by fiat; perturbed York/mixed constraint closure, canonical Kerr map and quantitative IBVP open."
+    },
+    "P-FN": {
+      "label": "POSTULATED-extension",
+      "outcome": "UNDETERMINED",
+      "members": 1,
+      "members_with_a_guarded_failure_in_168_samples": 0,
+      "members_clearing_all_168_guarded_samples": 1,
+      "members_clearing_all_21_empirical_peak_envelopes": 1,
+      "best_to_worst_member_max_sampled_signed_loop_margin_numerical": [
+        -0.497340577962024,
+        -0.497340577962024
+      ],
+      "best_to_worst_empirical_peak_envelope_signed_loop_margin": [
+        -0.497340577712024,
+        -0.497340577712024
+      ],
+      "disposition": "FN constraint-compatible curvature data and local existence in the original gauge theorem; finite-offset quantitative lifetime and curvature-to-Kerr-flux/action match open."
+    }
+  },
+  "fixed_passes": [],
+  "family_passes": [],
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 0,
+    "VERIFIED_PASS": 5,
+    "OPEN": 4
+  },
+  "task0": "FROZEN",
+  "task1": "SCREENED",
+  "task2": "NOT TRIGGERED",
+  "task3": "STOP",
+  "gate5": "NO DERIVED CREDIT",
+  "gate5_frozen_test_accounting": {
+    "overall_alpha_fraction": "27/10000",
+    "local_number_of_postulates_including_controls": 6,
+    "events": 3,
+    "program_reserved_slots": 8,
+    "program_currently_frozen_postulate_level_protocols_prior_to_this_freeze": 1,
+    "registry": "O58 and ledger snapshot at dispatch. One earlier explicit added-postulate protocol, 21F dormant; 21C, 21E, 21G dispatched or queued with no visible protocol freeze. Reserve all four O58 routes (including 21D), 21F, and three earlier empirical protocol groups (17F echo, 17F CPL, 19F BAO including its consistency variants). Historical 16F prescriptions are superseded. Count all six candidate trials including controls inside 21D. Confirm registry before any later look. Any routes outside these slots require a pre-look correction across all actual slots with a denominator >=8.",
+    "rule": "Bonferroni over all eight reserved program slots, over all six postulates and three events in the echo slot, even if only one survives. Local alpha=27/(10000*8*6*3). Independent-window floor without multiplicity is 370. At the frozen local threshold it is 53333 per tested event with zero exceedances."
+  },
+  "context": {
+    "distinct_gain_samples": 120,
+    "draw_gain_samples": 168,
+    "draw_mode_pairs": 21,
+    "19E_rows": {
+      "lead_g2": 6048,
+      "stress_exact": 2016
+    },
+    "20E_aggregates": 9072,
+    "20E_underlying_comparisons": 217728,
+    "D_need_weakest_witness": "9.991054975e-7",
+    "D_need_largest_empirical_band_peak": "2.652368271342e-3",
+    "minimum_geometric_mirror_guarded_loop_minus_one_at_unit_overlap": 1.9977129915e-06,
+    "X20E_geometric_all_Lambda_bath_only": {
+      "holes": 5985,
+      "phase": 63
+    },
+    "Brown_York_numerical_ratio_range": [
+      2.7672377750321616e-81,
+      1.0551224320860385e-80
+    ],
+    "maximum_19E_geometric_all_line_A_with_rounding_pad": 4.729281709601864e-73,
+    "GW250114_spin_q05_q50_q95": [
+      "0.6663975724242576",
+      "0.6787392437573332",
+      "0.6896642708483579"
+    ],
+    "independent_max_absolute_amplitude_discrepancy": 7.771561172376096e-16
+  },
+  "scope": "The tested pilot has no fully screened fixed response. Paper II's present postulates leave the Kerr port response undetermined. The added load models are reopenable.",
+  "reopen_trigger": "A constraint-compatible Kerr boundary action, retarded state, canonical source and flux map, and quantitative well-posedness at the chosen radius, plus a certified gain bound. A matched detectability floor would be required before a data-facing test.",
+  "strain_data_opened": false,
+  "remote_spend_usd": 0
+}
