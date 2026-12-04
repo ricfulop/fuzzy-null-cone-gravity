@@ -1,0 +1,218 @@
+{
+  "schema": "wave21.check_x21d.handoff.1",
+  "label": "POSTULATED-extension",
+  "audit_verdict": "PROMOTABLE-WITH-CORRECTIONS",
+  "echo_line": "HOLD_PENDING_USER_DECISION",
+  "derived_gate_5_credit": false,
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 4,
+    "MINOR": 1,
+    "VERIFIED_PASS": 2,
+    "OPEN": 2
+  },
+  "findings": {
+    "flux": {
+      "severity": "MAJOR",
+      "verdict": "CORRECTED",
+      "scope": "Exact total flux identity in the leading real-frequency model only. Remove the spin phase from the Weyl-scalar equation. Retain its phase in the Teukolsky master variable. Correct the rounded sampled ceiling."
+    },
+    "units": {
+      "severity": "MINOR",
+      "verdict": "CORRECTED",
+      "scope": "In the leading flux model, amplitude 1/2 and energy fraction 1/4."
+    },
+    "transfer": {
+      "severity": "MAJOR",
+      "verdict": "PARTIAL",
+      "scope": "Conjugate channel included under the paper's equatorial symmetry. Dominant-channel equivalent amplitude is a projection estimate only."
+    },
+    "reachability": {
+      "severity": "VERIFIED_PASS",
+      "verdict": "CONFIRMED",
+      "scope": "Both PASS branches absent in 21D code, quantitative gate open in the freeze."
+    },
+    "completeness": {
+      "severity": "MAJOR",
+      "verdict": "CONTESTED_AS_UNIVERSAL",
+      "scope": "No qualifying counterexample found in a bounded search. Restrict the conclusion to screened complete Kerr responses."
+    },
+    "retirement": {
+      "severity": "MAJOR",
+      "verdict": "CORRECTED",
+      "scope": "Use the scoped replacement. HOLD pending a user decision."
+    },
+    "hygiene": {
+      "severity": "VERIFIED_PASS",
+      "verdict": "CONFIRMED",
+      "scope": "Pinned audit rerun and mirrors are byte-identical."
+    },
+    "finite_wall": {
+      "severity": "OPEN",
+      "verdict": "OPEN",
+      "scope": "Exact finite-offset constrained curvature-to-flux map and quantitative well-posedness."
+    },
+    "mixed_mode_likelihood": {
+      "severity": "OPEN",
+      "verdict": "OPEN",
+      "scope": "Phase, higher modes and detector covariance in the full FN waveform, including a matched limit at its delay."
+    }
+  },
+  "retirement_statement": "If the user elects to close this route, record that Paper II\u2019s current postulates leave the Kerr wall response undetermined. The six added models in 21D produced no certified pass under the frozen criteria. The tested diagonal lossless wall fails the sampled gain screen, and the matched absorbing control gives no echo. The partially reflecting families remain open as added postulates. GW250114 constrains the specific constant-reflectivity equatorial-plunge first-echo template over 12\u2013300 ms. FN reflection keeps a large overlap in the dominant angular channel in a simplified calculation. Its mixed-mode waveform and likelihood remain open. This closes only the current derivation route, if approved, and can be reopened by a derived Kerr wall response.",
+  "headline_numbers": {
+    "sample_count": 168,
+    "max_flux_ratio_error": 1.1102230246251565e-15,
+    "max_partner_TS_relative_gap": 0.0,
+    "max_partner_flux_weight_relative_gap": 0.0,
+    "max_lambda_abs_error": 1.4876988529977098e-14,
+    "max_refinement_diagonal_change": 7.216449660063518e-16,
+    "max_tangential_speed": 1.4876659945453562e-41,
+    "max_ZAMO_boost_projection_relative_square_error": 1.1065750556633118e-82,
+    "diagonal_flux_ratio_range": [
+      0.15832756060229372,
+      0.21608282500875522
+    ],
+    "abs_D_over_4C_range": [
+      2.65350659260172e-07,
+      5.231735858858724
+    ],
+    "sample_peak": {
+      "draw": "GW190519_153544/median",
+      "mode": [
+        2,
+        2
+      ],
+      "sample": "band_max",
+      "gain": 1.005318844075952
+    },
+    "diagnostic_half_amplitude_margin": -0.497340577962024,
+    "diagnostic_half_amplitude_guarded_margin": -0.497340577712024,
+    "same_multipole_only_worst_sample_margin": -0.5351528910315974,
+    "tracked_mode_sampled_threshold": 0.9947092963518048,
+    "tracked_mode_guarded_threshold": 0.9947092958570816,
+    "margin_at_quoted_0_99471": 7.073907901666843e-07,
+    "guarded_margin_at_quoted_0_99471": 7.078881452127206e-07,
+    "conditional_any_spin_threshold_from_138_percent": 0.6482037235521644,
+    "conditional_margin_at_0_6482": -5.744416499253724e-06,
+    "GW250114_delays_ms": [
+      293.65578954682036,
+      296.1086689896078,
+      296.00167140003134,
+      291.1567999165036,
+      291.05158913612433
+    ],
+    "GW250114_limit_model_specific_amplitude": 0.059,
+    "GW250114_limit_model_specific_energy_fraction": 0.0034809999999999997,
+    "GW250114_projection_50_to_2000_Hz": {
+      "grid_hz": [
+        50,
+        2000,
+        10
+      ],
+      "M22_abs_range": [
+        0.9216473161039869,
+        0.9816042157626653
+      ],
+      "M22_phase_rad_range": [
+        -1.2839032971317639,
+        -1.0252815317917714
+      ],
+      "scalar_fit_amplitude_estimate_range": [
+        0.4569762373697575,
+        0.49080210788133266
+      ],
+      "leakage_fraction_range": [
+        0.036453163596984674,
+        0.150566224718318
+      ]
+    },
+    "GW250114_projection_250_to_700_Hz": {
+      "grid_hz": [
+        250,
+        700,
+        10
+      ],
+      "M22_abs_range": [
+        0.9316364845225745,
+        0.9510645291807818
+      ],
+      "M22_phase_rad_range": [
+        -1.14456287101652,
+        -1.0655623819497848
+      ],
+      "scalar_fit_amplitude_estimate_range": [
+        0.4654548885534819,
+        0.4755322645903909
+      ],
+      "leakage_fraction_range": [
+        0.09547626133414396,
+        0.13205346070642118
+      ]
+    }
+  },
+  "audit_hygiene": {
+    "audit_commit": "c2682f335f6e88d227ae24684f6c16e28403ee19",
+    "ancestor_exit_codes": {
+      "35f67a9beda43ede9f3e26620517ffbb4a975e1b": 0,
+      "c3c4dca": 1,
+      "a0a5f68": 1,
+      "417c8be": 1
+    },
+    "archive_vs_audit_mirror_diff": {
+      "exit": 0,
+      "output": ""
+    },
+    "pytest": {
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 0
+    },
+    "lean": {
+      "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "theorems": 18,
+      "warnings": 0,
+      "sorry": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "live_mutations_rejected": 5,
+      "axiom_checks": [
+        "'AuditX21D.passUnreachableInCode' does not depend on any axioms",
+        "'AuditX21D.noPassWithoutWellPosedness' does not depend on any axioms",
+        "'AuditX21D.pfnConvertedStillUndetermined' does not depend on any axioms",
+        "'AuditX21D.floorFrozenLocal' does not depend on any axioms",
+        "'AuditX21D.pfnClearsAnyKerr' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AuditX21D.fnDissipative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'AuditX21D.bathConstant' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "reproduce_exit": 0,
+    "reproduced_audit_vs_mirror_diff": {
+      "exit": 0,
+      "output": ""
+    },
+    "byte_identical_regenerated_sha256": {
+      "audit_results.json": "64a84ec8c23dfddd59092f9a6ea0aed69f840f47f89e7c5d82d3e4d05921e721",
+      "probe4_rows.json": "930df75ae49c2de281b73216f7d5983752f62d87c8baa2c7607b144524c91f7d",
+      "wave22_audit_handoff.json": "41d3388228deea340192cb8fd031e518aa6b03b3bd80b65d1ef1e648dc70d095",
+      "fig_probe4_fn_conversion.pdf": "d2230fe6af2981473d5bcdb913d9b513191e2131e45e314d4e1781b7992fbd24",
+      "fig_probe4_fn_conversion.png": "1a5f3614545b20b31df5aa0e7cf1992e5253a34c27af9ca7f6077ee7fd0f5e75"
+    }
+  },
+  "statistical_scope": {
+    "postulates_frozen_in_21D": 6,
+    "program_slots_reserved": 8,
+    "events": 3,
+    "prior_added_postulate_protocols_at_21D_freeze": 1,
+    "new_empirical_tests": 0,
+    "local_alpha_exact": "3/160000",
+    "independent_window_floor_at_zero_exceedances": 53333
+  },
+  "remote_spend_usd": 0,
+  "strain_data_opened": false,
+  "pushed": false,
+  "pr_opened": false
+}
