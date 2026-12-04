@@ -1,0 +1,406 @@
+{
+  "freeze": {
+    "git_commit_utc": "2026-12-04T02:06:41+00:00",
+    "declared_utc": "2026-12-04T02:06:29Z",
+    "oldest_cache_mtime_utc": "2026-12-04T02:13:28.283298+00:00",
+    "earliest_ledger_utc": "2026-12-04T02:12:00Z",
+    "cache_files": 199,
+    "prereg_sha256": "cdf29a1935787e1dbafd8b67a45d6c7797f1120bbb78f73e0d3953e33251408a"
+  },
+  "levels": {
+    "program_threshold": 0.0027,
+    "K": 8,
+    "cell_alpha": 2.25e-05,
+    "track_nominal_alpha": 0.0003375,
+    "critical_rank_high_to_low": 22,
+    "nominal_corner_rank_size": 2.1999978000022e-05
+  },
+  "size": {
+    "draws": 15000000,
+    "counts": {
+      "Q": 365,
+      "Q_Lambda": 367,
+      "both": 186
+    },
+    "pooled_rates": {
+      "Q": 2.4333333333333333e-05,
+      "Q_Lambda": 2.4466666666666667e-05,
+      "both": 1.24e-05
+    },
+    "empirical_sum_of_marginal_rates": {
+      "Q": 0.000365,
+      "Q_Lambda": 0.000367,
+      "both": 0.000186
+    },
+    "max_decision_q_rate": 3.4e-05,
+    "corner_min_0999_tail": 0.00097,
+    "other_null_max_0999_tail": 0.00033,
+    "max_calibration_corner_edge_rate": 0.000519,
+    "chi_bar_minus_mc_range": [
+      -0.7716832799702367,
+      0.4917880200010103
+    ],
+    "other_null_max_k8_count": 2
+  },
+  "mode_C": {
+    "T_Union3": {
+      "draws": 100000,
+      "counts": {
+        "Q": 4617,
+        "Q_Lambda": 49520,
+        "KILL_BRIDGE": 4617,
+        "KILL_LAMBDA_ONLY": 44903
+      },
+      "kill_rate": 0.04617,
+      "kill_cp95": [
+        0.04487751912289747,
+        0.04748888470798706
+      ],
+      "lambda_rejection_rate": 0.4952,
+      "lambda_only_rate": 0.44903,
+      "critical_band_kill_rates": [
+        0.03262,
+        0.08711
+      ],
+      "kill_without_C4_Q_witness": 0,
+      "kill_with_non_C4_Q_witness": 176,
+      "q_by_cell": {
+        "C2|DES-SN5YR": 9,
+        "C2|Pantheon+": 0,
+        "C2|Union3": 5,
+        "C3|DES-SN5YR": 6,
+        "C3|Pantheon+": 0,
+        "C3|Union3": 2,
+        "C4|DES-SN5YR": 4071,
+        "C4|Pantheon+": 0,
+        "C4|Union3": 2736,
+        "C5|DES-SN5YR": 132,
+        "C5|Pantheon+": 0,
+        "C5|Union3": 119,
+        "C6|DES-SN5YR": 15,
+        "C6|Pantheon+": 0,
+        "C6|Union3": 3
+      }
+    },
+    "T_DES": {
+      "draws": 100000,
+      "counts": {
+        "Q": 3446,
+        "Q_Lambda": 37681,
+        "KILL_BRIDGE": 3446,
+        "KILL_LAMBDA_ONLY": 34235
+      },
+      "kill_rate": 0.03446,
+      "kill_cp95": [
+        0.033337966056652055,
+        0.03560913965391353
+      ],
+      "lambda_rejection_rate": 0.37681,
+      "lambda_only_rate": 0.34235,
+      "critical_band_kill_rates": [
+        0.02403,
+        0.0667
+      ],
+      "kill_without_C4_Q_witness": 0,
+      "kill_with_non_C4_Q_witness": 141,
+      "q_by_cell": {
+        "C2|DES-SN5YR": 15,
+        "C2|Pantheon+": 0,
+        "C2|Union3": 6,
+        "C3|DES-SN5YR": 15,
+        "C3|Pantheon+": 0,
+        "C3|Union3": 3,
+        "C4|DES-SN5YR": 3149,
+        "C4|Pantheon+": 0,
+        "C4|Union3": 1811,
+        "C5|DES-SN5YR": 111,
+        "C5|Pantheon+": 0,
+        "C5|Union3": 81,
+        "C6|DES-SN5YR": 17,
+        "C6|Pantheon+": 0,
+        "C6|Union3": 3
+      }
+    },
+    "T_PantheonPlus": {
+      "draws": 100000,
+      "counts": {
+        "Q": 1998,
+        "Q_Lambda": 23962,
+        "KILL_BRIDGE": 1998,
+        "KILL_LAMBDA_ONLY": 21964
+      },
+      "kill_rate": 0.01998,
+      "kill_cp95": [
+        0.01912165548767235,
+        0.02086634253463569
+      ],
+      "lambda_rejection_rate": 0.23962,
+      "lambda_only_rate": 0.21964,
+      "critical_band_kill_rates": [
+        0.01344,
+        0.04165
+      ],
+      "kill_without_C4_Q_witness": 0,
+      "kill_with_non_C4_Q_witness": 68,
+      "q_by_cell": {
+        "C2|DES-SN5YR": 5,
+        "C2|Pantheon+": 0,
+        "C2|Union3": 2,
+        "C3|DES-SN5YR": 5,
+        "C3|Pantheon+": 0,
+        "C3|Union3": 2,
+        "C4|DES-SN5YR": 1835,
+        "C4|Pantheon+": 0,
+        "C4|Union3": 961,
+        "C5|DES-SN5YR": 53,
+        "C5|Pantheon+": 0,
+        "C5|Union3": 39,
+        "C6|DES-SN5YR": 5,
+        "C6|Pantheon+": 0,
+        "C6|Union3": 2
+      }
+    },
+    "N_Lambda": {
+      "draws": 100000,
+      "counts": {
+        "Q": 134,
+        "Q_Lambda": 3863,
+        "KILL_BRIDGE": 134,
+        "KILL_LAMBDA_ONLY": 3729
+      },
+      "kill_rate": 0.00134,
+      "kill_cp95": [
+        0.0011228489301737786,
+        0.0015868498424054854
+      ],
+      "lambda_rejection_rate": 0.03863,
+      "lambda_only_rate": 0.03729,
+      "critical_band_kill_rates": [
+        0.00083,
+        0.00383
+      ],
+      "kill_without_C4_Q_witness": 0,
+      "kill_with_non_C4_Q_witness": 4,
+      "q_by_cell": {
+        "C2|DES-SN5YR": 0,
+        "C2|Pantheon+": 0,
+        "C2|Union3": 0,
+        "C3|DES-SN5YR": 0,
+        "C3|Pantheon+": 0,
+        "C3|Union3": 0,
+        "C4|DES-SN5YR": 117,
+        "C4|Pantheon+": 0,
+        "C4|Union3": 66,
+        "C5|DES-SN5YR": 1,
+        "C5|Pantheon+": 0,
+        "C5|Union3": 3,
+        "C6|DES-SN5YR": 0,
+        "C6|Pantheon+": 0,
+        "C6|Union3": 0
+      }
+    }
+  },
+  "mode_F": {
+    "T_Union3": {
+      "draws": 50000,
+      "counts": {
+        "Q": 11096,
+        "Q_Lambda": 26113,
+        "KILL_BRIDGE": 11082,
+        "KILL_LAMBDA_ONLY": 15031
+      },
+      "kill_rate": 0.22164,
+      "kill_cp95": [
+        0.21800560155400583,
+        0.2253067411886047
+      ],
+      "lambda_rejection_rate": 0.52226,
+      "lambda_only_rate": 0.30062,
+      "critical_band_kill_rates": [
+        0.19188,
+        0.28498
+      ],
+      "kill_without_C4_Q_witness": 0,
+      "kill_with_non_C4_Q_witness": 2863,
+      "q_by_cell": {
+        "C2|DES-SN5YR": 1448,
+        "C2|Pantheon+": 29,
+        "C2|Union3": 586,
+        "C3|DES-SN5YR": 1399,
+        "C3|Pantheon+": 26,
+        "C3|Union3": 499,
+        "C4|DES-SN5YR": 10907,
+        "C4|Pantheon+": 495,
+        "C4|Union3": 5416,
+        "C5|DES-SN5YR": 2758,
+        "C5|Pantheon+": 100,
+        "C5|Union3": 1324,
+        "C6|DES-SN5YR": 1871,
+        "C6|Pantheon+": 42,
+        "C6|Union3": 601
+      }
+    },
+    "T_DES": {
+      "draws": 50000,
+      "counts": {
+        "Q": 8253,
+        "Q_Lambda": 17786,
+        "KILL_BRIDGE": 8219,
+        "KILL_LAMBDA_ONLY": 9567
+      },
+      "kill_rate": 0.16438,
+      "kill_cp95": [
+        0.1611409828495631,
+        0.16765802999195942
+      ],
+      "lambda_rejection_rate": 0.35572,
+      "lambda_only_rate": 0.19134,
+      "critical_band_kill_rates": [
+        0.13672,
+        0.2188
+      ],
+      "kill_without_C4_Q_witness": 0,
+      "kill_with_non_C4_Q_witness": 2146,
+      "q_by_cell": {
+        "C2|DES-SN5YR": 1136,
+        "C2|Pantheon+": 27,
+        "C2|Union3": 382,
+        "C3|DES-SN5YR": 1088,
+        "C3|Pantheon+": 25,
+        "C3|Union3": 319,
+        "C4|DES-SN5YR": 8128,
+        "C4|Pantheon+": 290,
+        "C4|Union3": 3491,
+        "C5|DES-SN5YR": 2085,
+        "C5|Pantheon+": 63,
+        "C5|Union3": 886,
+        "C6|DES-SN5YR": 1355,
+        "C6|Pantheon+": 28,
+        "C6|Union3": 336
+      }
+    },
+    "T_PantheonPlus": {
+      "draws": 50000,
+      "counts": {
+        "Q": 4690,
+        "Q_Lambda": 8921,
+        "KILL_BRIDGE": 4621,
+        "KILL_LAMBDA_ONLY": 4300
+      },
+      "kill_rate": 0.09242,
+      "kill_cp95": [
+        0.08989514598878733,
+        0.0949922852696902
+      ],
+      "lambda_rejection_rate": 0.17842,
+      "lambda_only_rate": 0.086,
+      "critical_band_kill_rates": [
+        0.06984,
+        0.12758
+      ],
+      "kill_without_C4_Q_witness": 0,
+      "kill_with_non_C4_Q_witness": 1168,
+      "q_by_cell": {
+        "C2|DES-SN5YR": 679,
+        "C2|Pantheon+": 8,
+        "C2|Union3": 174,
+        "C3|DES-SN5YR": 652,
+        "C3|Pantheon+": 8,
+        "C3|Union3": 145,
+        "C4|DES-SN5YR": 4612,
+        "C4|Pantheon+": 125,
+        "C4|Union3": 1726,
+        "C5|DES-SN5YR": 1147,
+        "C5|Pantheon+": 26,
+        "C5|Union3": 433,
+        "C6|DES-SN5YR": 744,
+        "C6|Pantheon+": 9,
+        "C6|Union3": 133
+      }
+    },
+    "N_Lambda": {
+      "draws": 50000,
+      "counts": {
+        "Q": 123,
+        "Q_Lambda": 247,
+        "KILL_BRIDGE": 110,
+        "KILL_LAMBDA_ONLY": 137
+      },
+      "kill_rate": 0.0022,
+      "kill_cp95": [
+        0.001808468866472625,
+        0.00265099598739086
+      ],
+      "lambda_rejection_rate": 0.00494,
+      "lambda_only_rate": 0.00274,
+      "critical_band_kill_rates": [
+        0.00122,
+        0.00374
+      ],
+      "kill_without_C4_Q_witness": 0,
+      "kill_with_non_C4_Q_witness": 28,
+      "q_by_cell": {
+        "C2|DES-SN5YR": 17,
+        "C2|Pantheon+": 0,
+        "C2|Union3": 5,
+        "C3|DES-SN5YR": 17,
+        "C3|Pantheon+": 0,
+        "C3|Union3": 2,
+        "C4|DES-SN5YR": 119,
+        "C4|Pantheon+": 1,
+        "C4|Union3": 37,
+        "C5|DES-SN5YR": 27,
+        "C5|Pantheon+": 0,
+        "C5|Union3": 8,
+        "C6|DES-SN5YR": 11,
+        "C6|Pantheon+": 0,
+        "C6|Union3": 2
+      }
+    }
+  },
+  "mode_U": {
+    "truth": "T_Union3",
+    "Q_bounds": [
+      0.5898,
+      1.0
+    ],
+    "lambda_bounds": [
+      0.92096,
+      1.0
+    ],
+    "kill_bounds": [
+      0.5894,
+      1.0
+    ],
+    "draws_per_cell": 50000
+  },
+  "archived_volume_sensitivity": {
+    "1.4000": {
+      "T_Union3": 0.00681,
+      "T_DES": 0.00572,
+      "T_PantheonPlus": 0.00292,
+      "N_Lambda": 0.00025
+    },
+    "1.6667": {
+      "T_Union3": 0.04154,
+      "T_DES": 0.03103,
+      "T_PantheonPlus": 0.01843,
+      "N_Lambda": 0.00132
+    },
+    "2.0000": {
+      "T_Union3": 0.11064,
+      "T_DES": 0.08393,
+      "T_PantheonPlus": 0.0467,
+      "N_Lambda": 0.00258
+    }
+  },
+  "dr2": {
+    "max_emulator_Q_error": 1.8189894035458565e-12,
+    "q_by_sample": {
+      "DES-SN5YR": 11.8151347362068,
+      "Pantheon+": 6.38555882217247,
+      "Union3": 12.122113769954126
+    },
+    "program_p": 0.119994000299985
+  }
+}
