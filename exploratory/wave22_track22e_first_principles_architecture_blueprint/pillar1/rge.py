@@ -7,6 +7,7 @@ SM two-loop top/quartic. Finite quartic matching is a profiled input.
 MSSM: two-loop gauge and one-loop third-family Yukawas.
 """
 import json
+from functools import lru_cache
 from math import atan, cos, exp, log, pi, sin, sqrt
 from pathlib import Path
 
@@ -123,7 +124,12 @@ def split(ms, tanbeta, sm_run):
     factors = np.array([sqrt(3/5)*sb, sqrt(3/5)*cb, sb, cb])
 
     def end(inos):
-        return flow(MFERMION, ms, np.r_[low, inos], 1)(ms)
+        matched = low.copy()
+        p, q, r, s = inos
+        # Degenerate finite MS-bar thresholds, 1108.6077 Eqs. (24)-(25).
+        matched[3] *= 1-( (p*p+q*q)/12+(r*r+s*s)/4+p*q/6+r*s/2 )/LOOP
+        matched[6] -= ino_delta(2*low[6], inos)/2
+        return flow(MFERMION, ms, np.r_[matched, inos], 1)(ms)
 
     def target(state):
         return state[[0, 0, 1, 1]]*factors
@@ -137,6 +143,31 @@ def split(ms, tanbeta, sm_run):
 def quartic_residual(state, tanbeta):
     cos2 = cos(2*atan(tanbeta))
     return 2*state[6] - (state[1]**2+3*state[0]**2/5)*cos2**2/4
+
+
+def ino_delta(quartic, inos):
+    """Degenerate limit of 1407.4081 Eq. (11), in 2*lambda_SM units."""
+    p, q, r, s = inos
+    pp, qq, rr, ss = inos**2
+    return (-7*(pp**2+qq**2)/12-9*(rr**2+ss**2)/4-1.5*pp*qq-3.5*rr*ss
+            -8*p*q*r*s/3-7*(qq*ss+pp*rr)/6-(qq*rr+pp*ss)/6
+            -4*(q*r+p*s)*(q*s+p*r)/3
+            +2*p*q*(quartic-2*(pp+qq))/3+2*r*s*(quartic-2*(rr+ss))
+            +quartic*(pp+qq)/3+quartic*(rr+ss))/LOOP
+
+
+def scalar_match(state, tanbeta, full):
+    """1407.4081 Eqs. (9)-(11), degenerate scalars and X_t=0."""
+    a,b = state[:2]**2
+    angle = atan(tanbeta)
+    cos2sq = cos(2*angle)**2
+    delta = (-9*a*a/100-3*a*b/10-(3/4-cos2sq/6)*b*b
+             -3*(3*a/5+b)**2*sin(4*angle)**2/16)/LOOP
+    if full:
+        inos = np.array([sqrt(3*a/5)*sin(angle),sqrt(3*a/5)*cos(angle),
+                         sqrt(b)*sin(angle),sqrt(b)*cos(angle)])
+        delta += ino_delta((3*a/5+b)*cos2sq/4, inos)
+    return delta
 
 
 def gauge_match(ms, tanbeta, state):
@@ -184,10 +215,15 @@ def results():
         step = sm_run if model == "high" else lambda mu, tb: split(mu, tb, sm_run)
         rows = []
         for tb in (1., 1.5, 2., 3.):
-            state = (lambda mu: step(mu)) if model == "high" else (lambda mu: step(mu, tb))
+            state = lru_cache(maxsize=None)((lambda mu: step(mu)) if model == "high" else (lambda mu: step(mu, tb)))
             points = np.geomspace(4000, 1e14, 24)
             residual = {float(mu): quartic_residual(state(mu), tb) for mu in points}
+            matched = lambda mu: quartic_residual(state(mu), tb)-scalar_match(state(mu), tb, model=="high")
+            finite_crossings = [exp(brentq(lambda t: matched(exp(t)), log(a), log(b)))
+                                for a,b in zip(points[:-1], points[1:]) if matched(a)*matched(b)<0]
             rows.append({"tan_beta": tb,
+                         "degenerate_finite_crossings_GeV": finite_crossings,
+                         "gauge_at_finite_crossings": [gauge_match(mu,tb,state(mu)) for mu in finite_crossings],
                          "required_delta_lambda_at_1e9_1e11_1e13": [quartic_residual(state(mu), tb) for mu in (1e9, 1e11, 1e13)],
                          "crossings_GeV_by_delta_lambda": {
                              str(delta): [exp(brentq(lambda t: quartic_residual(state(exp(t)), tb)-delta, log(a), log(b)))

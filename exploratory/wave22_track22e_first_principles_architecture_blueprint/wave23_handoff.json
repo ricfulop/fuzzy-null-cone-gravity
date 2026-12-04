@@ -1,0 +1,150 @@
+{
+  "track": "22E",
+  "verdict": "HOLD_VACUA_RECOMMEND_WAVE23_PREFLIGHTS",
+  "base_sha": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "rubric_freeze_sha": "0f00834b268bed035e309dcc5d7013e9ff34c0b3",
+  "brief_sha256": "e53fc65a1bd8629c843df6954cfef6c1c0c590ab1a11c856d7421d870af0cf55",
+  "tasks": [
+    {
+      "id": 0,
+      "verdict": "PASS",
+      "key": "Frozen rubric reaches 75 and \u221262 on synthetic extrema."
+    },
+    {
+      "id": 1,
+      "verdict": "HOLD",
+      "key": "Heavy scalars suppress the fixed BHOP exchange; Tier A remains structurally obstructed."
+    },
+    {
+      "id": 2,
+      "verdict": "HOLD",
+      "key": "Exact dP5 charge and heterotic index controls, with full stabilization open."
+    },
+    {
+      "id": 3,
+      "verdict": "PASS_SPECIFICATION",
+      "key": "Three bounded plans with exact partial controls. No jobs launched."
+    },
+    {
+      "id": 4,
+      "verdict": "HOLD",
+      "key": "No derived >5\u03c3 signal from a surviving compact vacuum."
+    },
+    {
+      "id": 5,
+      "verdict": "PASS_BLUEPRINT",
+      "key": "Three ranked starts with audited 22B/22D decision branches."
+    }
+  ],
+  "severity_tally": {
+    "CRITICAL": 1,
+    "MAJOR": 5,
+    "MINOR": 1,
+    "VERIFIED_PASS": 6,
+    "OPEN": 5
+  },
+  "gates": {
+    "Core Link 3": "Gate 4 construction pre-flight only",
+    "Core Link 4": "Gate 5 power map only; open"
+  },
+  "candidates": 20,
+  "conditional": 13,
+  "viable": 0,
+  "ranked": [
+    {
+      "architecture": "CICY-GS",
+      "score": 17,
+      "wave23_cpu_cap_core_hours": 8,
+      "gates": [
+        "C2",
+        "C3",
+        "C4"
+      ]
+    },
+    {
+      "architecture": "asymmetric-Het",
+      "score": 17,
+      "wave23_cpu_cap_core_hours": 8,
+      "gates": [
+        "C1",
+        "C2",
+        "C4"
+      ]
+    },
+    {
+      "architecture": "IIB-dP5-global",
+      "score": 16,
+      "wave23_cpu_cap_core_hours": 8,
+      "gates": [
+        "C1",
+        "C2",
+        "C4",
+        "Link4"
+      ]
+    }
+  ],
+  "branches": {
+    "22B": {
+      "GO": "Advance audited survivor instead of repeat search",
+      "HOLD": "Only independent gap repair",
+      "STOP": "Respect second strike and require distinct mechanism for any new GS search"
+    },
+    "22D": {
+      "GO": "Continue audited compact phase and stage independent IIB CPU option",
+      "HOLD": "Do not treat compactness or flux as established",
+      "STOP": "Stand down same mechanism after second strike"
+    }
+  },
+  "reviewed_channels": 65,
+  "derived_falsifiers_5sigma": 0,
+  "conditional_tests_added": 0,
+  "legacy_reserved_slots": 8,
+  "SM_quartic_zero_GeV": 26417393250.91279,
+  "finite_high_crossing_tb1_GeV": 94582695874.28227,
+  "finite_split_crossing_tb1_GeV": 120463917.33267814,
+  "BHOP_single_exchange_saturation_GeV": 64450.33866354896,
+  "BHOP_tier_A": "STOP_WITHIN_AB_WILSON_B_MINUS_L_CLASS",
+  "BHOP_tier_B": "OPEN",
+  "IIB_dp5_partial_covering_capacity": 40,
+  "proposed_modal_total_usd": 511.76,
+  "proposed_modal_peak_job_usd": 38.15,
+  "remote_spend_usd": 0,
+  "remote_jobs_launched": 0,
+  "push": false,
+  "pull_request": false,
+  "lean": {
+    "version": "4.36.0",
+    "theorems": 7,
+    "warnings": 0,
+    "sorry": 0,
+    "axioms": [],
+    "mutations": 3
+  },
+  "user_decisions": [
+    "Change low-scale SUSY premise",
+    "Adopt high-scale EFT C4",
+    "Adopt inclusion-only C5"
+  ],
+  "open_limits": [
+    "No complete compact C1\u2013C5 row",
+    "Incomplete split-specific higher-loop matching",
+    "Partial geometry and charge controls",
+    "No derived significance",
+    "Full pipeline solvers and external audit pending"
+  ],
+  "files": {
+    "report.md": "160da96adbe3721867e4be6f0c35c6b47ff80c1464837cbe00185ab6f9b4260e",
+    "rubric.json": "abefbb6acc1cecaf3b5d6dc92a0840165d8da43da4e5879d1a9987a015411972",
+    "architectures.tsv": "f12171a571df8a9542b9089e54132fc9f9f88ed8056745badc493ce6810044f0",
+    "wave23_blueprint.md": "f6f559680c3ce84100b86de4988d220fe504c909d845b4f40fabff0eeebae9d4",
+    "modal_pipelines.json": "708a76833381134faa54e2115b73cd8609593236fe25ebceb3ededd51e6e3448",
+    "falsifier_map.json": "35108854b36894d3ef5b8686c18218c0ff1b29c507bbefdb7dff6ddc6559e5e5",
+    "literature.tsv": "11cd17b9f1727eb30ce89ae0f22b5fb25df9dbbaf2965976bcfc1e759eef1e9f",
+    "preflight_results.json": "61e943a875fe24b6b246bfe4c01f003b5857f610876dc75edd6009bd75e6f15b",
+    "pillar1/rge_results.json": "b8c34ff91d4fe5aa9340e343536a5a1ca0f05cd440105f618492529994bdf5c0",
+    "pillar1/proton_results.json": "05a6767384aca2b1ab681eea7066d5d373a279a0feebfd7cad76da87e07f2faf",
+    "pillar1/sm_crosscheck.json": "84731f3f51b6f749b505e92e1dded7b57d681aaf8e0b9f551787f01e196d9f3c",
+    "Certificates.lean": "9f99db55dc5254c27183dae8a7c87703f8c9a23e1b1adc8f4731345ecbcb123a",
+    "lean_status.json": "d3e745f2542d59dd5d42e6450908250648ffcc00e7c86cf454ca9b7dab90ae5e"
+  }
+}

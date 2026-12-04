@@ -1,0 +1,654 @@
+{
+  "window": [
+    2026,
+    2035
+  ],
+  "eligibility": "Per surviving review-level architecture, every channel needs a fixed vacuum, EFT and theoretical error model before a significance is assigned. Tunable means underived at the stated point, including unknown rather than adjustable parameters.",
+  "statistical_rule": {
+    "gaussian": "Use Z=|prediction−null|/sqrt(sigma_exp²+sigma_th²) for a single independent approximately Gaussian scalar; for exclusion test worst allowed nuisance/hypothesis values. Require global one-sided p<2.8665157188e-7 with reference experiment likelihood.",
+    "counts": "Use exact background-only Poisson tail or the collaboration's calibrated likelihood with efficiency, nuisances and exposures. For falsification by absence compute the signal-plus-background low-tail probability throughout the theory uncertainty interval and quote test power. Design median 90% limits cannot be converted to 5σ discovery reach.",
+    "multiple_tests": "Eight legacy reserved conditional slots. This track registers zero new conditional tests; verify program-wide count before using familywise threshold. For m adopted tests, Bonferroni p<2.8665157188e-7/m."
+  },
+  "derived_vacuum_predictions": 0,
+  "above_5sigma": 0,
+  "best_future_target": "IIB-dP5-global, exact proton operator and rare-event map if the compact C2/C4/Hessian row survives; best quantitative sensitivity illustration is fibre r but with no common vacuum and no >5σ reach.",
+  "experiments": {
+    "proton": [
+      {
+        "name": "Hyper-K",
+        "date": "2028 planned start; 2035 is an illustrative seven-year exposure endpoint",
+        "sensitivity": "Hyper-K design at 1.9 Mton yr, 90% CL limits 7.8e34 yr (eπ) and 3.2e34 yr (νK); 3σ discovery 6.3e34 and 2.0e34 yr respectively.",
+        "url": "https://www.alphaxiv.org/abs/1805.04163",
+        "schedule": "https://www.ppd.stfc.ac.uk/experiment/hyper-kamiokande-hyper-k/"
+      },
+      {
+        "name": "DUNE",
+        "date": "early-to-mid 2030s staged running projection; 400 kt yr by 2035 not assumed",
+        "sensitivity": "90% CL τ/B=1.3e34 yr for 400 kt yr in νK if zero candidates.",
+        "url": "https://lss.fnal.gov/archive/design/fermilab-design-2020-01.pdf#page=64"
+      }
+    ],
+    "cosmology": [
+      {
+        "name": "Simons Observatory",
+        "date": "late 2020s to early 2030s forecast window",
+        "sensitivity": "Design σ(r)≈0.003, σ(N_eff) around 0.05–0.07, dependent on survey and foregrounds.",
+        "url": "https://www.alphaxiv.org/abs/1808.07445"
+      },
+      {
+        "name": "LiteBIRD",
+        "date": "JFY2036 aimed launch, outside 2026–2035",
+        "sensitivity": "σ(r) around 0.001 instrument-plus-analysis goal.",
+        "url": "https://www.isas.jaxa.jp/en/missions/spacecraft/future/litebird.html"
+      },
+      {
+        "name": "CMB-S4",
+        "date": null,
+        "sensitivity": "Proposed design only. No bankable exposure by 2035 in this review.",
+        "url": "https://cmb-s4.org/"
+      }
+    ],
+    "neutrino": [
+      {
+        "name": "JUNO",
+        "date": "operating in 2026; multi-year ordering statistic",
+        "sensitivity": "Ordering sensitivity depends on exposure and discrimination likelihood.",
+        "url": "https://conference-indico.kek.jp/event/361/contributions/7918/attachments/5267/8533/NPN2026-Mahn-DUNE.pdf#page=51"
+      },
+      {
+        "name": "DUNE",
+        "date": "early-to-mid 2030s staged projection",
+        "sensitivity": "Possible >5σ ordering discrimination with adequate exposure and controlled systematics.",
+        "url": "https://conference-indico.kek.jp/event/361/contributions/7918/attachments/5267/8533/NPN2026-Mahn-DUNE.pdf#page=51"
+      },
+      {
+        "name": "nEXO / LEGEND-class 0νββ",
+        "date": null,
+        "sensitivity": "nEXO design 1.35e28 yr median 90% CL after ten live years; no assigned calendar commitment.",
+        "url": "https://www.alphaxiv.org/abs/2106.16243"
+      }
+    ],
+    "axion": [
+      {
+        "name": "ADMX",
+        "date": "operating in the 2026–2035 window",
+        "sensitivity": "Microwave haloscope; limited stepped mass windows and sensitivity depends on local abundance.",
+        "url": "https://a2c.ijclab.in2p3.fr/a2c-home-fr/ddm-home-fr/ddm-madmax/"
+      },
+      {
+        "name": "MADMAX",
+        "date": "prototype operating; full-scale date not used",
+        "sensitivity": "Dielectric haloscope targets higher masses than standard ADMX; use prototype likelihood only for tested bands.",
+        "url": "https://www.mpp.mpg.de/en/research/madmax"
+      },
+      {
+        "name": "CASPEr and DMRadio",
+        "date": null,
+        "sensitivity": "NMR/LC searches for complementary couplings and ultralight masses; dates and reach vary by configuration.",
+        "url": "https://indico.cern.ch/event/982757/attachments/2165399/3654500/appec_dm_report_v1.02_notfordistribution.pdf#page=63"
+      }
+    ],
+    "flavour": [
+      {
+        "name": "LHCb / Belle II",
+        "date": "running; Run-4 and 2030s exposure are scenario dependent",
+        "sensitivity": "Mode-specific rare-decay and flavour-combination likelihoods, not a single discovery number.",
+        "url": "https://cds.cern.ch/record/2927944/files/LHCb-PUB-2025-008.pdf"
+      },
+      {
+        "name": "Mu2e",
+        "date": "2027 Run I start reported, subject to operations",
+        "sensitivity": "Published Run I median 5σ R_mu e=1.2e-15, design b=0.11±0.03.",
+        "url": "https://www.alphaxiv.org/abs/2210.11380"
+      }
+    ]
+  },
+  "by_architecture": {
+    "IIB-dP5-global": [
+      {
+        "channel": "proton",
+        "prediction_status": "tunable",
+        "prediction": "No explicit chiral compact surviving EFT determines triplet mass/overlap and baryon operators; local brane U(1) may be violated by allowed instantons. First compute allowed operators after lifting the extra bidoublet and breaking U(2)R, with the same Higgs and instanton data used for C2.",
+        "experiment_catalog_key": "proton",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "cosmology",
+        "prediction_status": "tunable",
+        "prediction": "Need dP geometry with explicit inflaton trajectory and shift-protecting couplings, reheating and relativistic states. A modulus with hidden branching gives ΔN_eff=(43/7)(g_*(Tνdec)/g_*(Trh))^(1/3) B_dr/(1−B_dr) under instantaneous reheating.",
+        "experiment_catalog_key": "cosmology",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "neutrino",
+        "prediction_status": "tunable",
+        "prediction": "D3/dP quiver permits model-dependent lepton sectors; instantons and surviving singlets must fix m_D and M_R.",
+        "experiment_catalog_key": "neutrino",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "axion",
+        "prediction_status": "tunable",
+        "prediction": "Compute orientifold-even/odd surviving axions, K metrics and instantons. Need relic density history; axions lifted by LVS are absent below their masses.",
+        "experiment_catalog_key": "axion",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "flavour",
+        "prediction_status": "tunable",
+        "prediction": "Need physical dP Yukawas, soft terms and symmetry breaking. Sequestering scaling alone does not fix EDMs.",
+        "experiment_catalog_key": "flavour",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      }
+    ],
+    "CICY-GS": [
+      {
+        "channel": "proton",
+        "prediction_status": "tunable",
+        "prediction": "Compute dressed operators from the same VEV/instanton lattice as the exact GS remnant. Neither X-vector/triplet matrix nor lifetime is fixed.",
+        "experiment_catalog_key": "proton",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "cosmology",
+        "prediction_status": "tunable",
+        "prediction": "No inflaton and reheating are identified in the frozen bundle search.",
+        "experiment_catalog_key": "cosmology",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "neutrino",
+        "prediction_status": "tunable",
+        "prediction": "Singlets exist on tetra-quadric seed; their Majorana and Dirac couplings and stabilization values are open.",
+        "experiment_catalog_key": "neutrino",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "axion",
+        "prediction_status": "tunable",
+        "prediction": "Need axionic kinetic and instanton matrices plus misalignment and density.",
+        "experiment_catalog_key": "axion",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "flavour",
+        "prediction_status": "tunable",
+        "prediction": "Bundle cup products and metrics do not fix soft flavour phases without stabilized EFT.",
+        "experiment_catalog_key": "flavour",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      }
+    ],
+    "IIB-dP0-global": [
+      {
+        "channel": "proton",
+        "prediction_status": "tunable",
+        "prediction": "No explicit chiral compact surviving EFT determines triplet mass/overlap and baryon operators; local brane U(1) may be violated by allowed instantons.",
+        "experiment_catalog_key": "proton",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "cosmology",
+        "prediction_status": "tunable",
+        "prediction": "Need dP geometry with explicit inflaton trajectory and shift-protecting couplings, reheating and relativistic states. A modulus with hidden branching gives ΔN_eff=(43/7)(g_*(Tνdec)/g_*(Trh))^(1/3) B_dr/(1−B_dr) under instantaneous reheating.",
+        "experiment_catalog_key": "cosmology",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "neutrino",
+        "prediction_status": "tunable",
+        "prediction": "D3/dP quiver permits model-dependent lepton sectors; instantons and surviving singlets must fix m_D and M_R.",
+        "experiment_catalog_key": "neutrino",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "axion",
+        "prediction_status": "tunable",
+        "prediction": "Compute orientifold-even/odd surviving axions, K metrics and instantons. Need relic density history; axions lifted by LVS are absent below their masses.",
+        "experiment_catalog_key": "axion",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "flavour",
+        "prediction_status": "tunable",
+        "prediction": "Need physical dP Yukawas, soft terms and symmetry breaking. Sequestering scaling alone does not fix EDMs.",
+        "experiment_catalog_key": "flavour",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      }
+    ],
+    "IIB-dP6-global": [
+      {
+        "channel": "proton",
+        "prediction_status": "tunable",
+        "prediction": "No explicit chiral compact surviving EFT determines triplet mass/overlap and baryon operators; local brane U(1) may be violated by allowed instantons.",
+        "experiment_catalog_key": "proton",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "cosmology",
+        "prediction_status": "tunable",
+        "prediction": "Need dP geometry with explicit inflaton trajectory and shift-protecting couplings, reheating and relativistic states. A modulus with hidden branching gives ΔN_eff=(43/7)(g_*(Tνdec)/g_*(Trh))^(1/3) B_dr/(1−B_dr) under instantaneous reheating. The explicit flux point with gs=0.29 and |W0|=126.5 is a period benchmark. It does not supply the reheating branches of a realistic EFT.",
+        "experiment_catalog_key": "cosmology",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "neutrino",
+        "prediction_status": "tunable",
+        "prediction": "D3/dP quiver permits model-dependent lepton sectors; instantons and surviving singlets must fix m_D and M_R.",
+        "experiment_catalog_key": "neutrino",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "axion",
+        "prediction_status": "tunable",
+        "prediction": "Compute orientifold-even/odd surviving axions, K metrics and instantons. Need relic density history; axions lifted by LVS are absent below their masses.",
+        "experiment_catalog_key": "axion",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "flavour",
+        "prediction_status": "tunable",
+        "prediction": "Need physical dP Yukawas, soft terms and symmetry breaking. Sequestering scaling alone does not fix EDMs.",
+        "experiment_catalog_key": "flavour",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      }
+    ],
+    "flipped-Het-smooth": [
+      {
+        "channel": "proton",
+        "prediction_status": "tunable",
+        "prediction": "A no-scale flipped reference can give muπ/eπ ≈0.10 (normal) or 22.9 (inverted) versus a CKM-suppressed standard illustration, conditional on its flavour relations. Compact mass/rotations and competing operators are free here.",
+        "experiment_catalog_key": "proton",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "cosmology",
+        "prediction_status": "tunable",
+        "prediction": "No compact inflation/reheating prediction: a field-theory hybrid-inflation scenario would require a derived potential.",
+        "experiment_catalog_key": "cosmology",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "neutrino",
+        "prediction_status": "tunable",
+        "prediction": "νR is contained in the 10. A singlet seesaw or F F Hbar Hbar / M remains coefficient- and VEV-dependent.",
+        "experiment_catalog_key": "neutrino",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "axion",
+        "prediction_status": "tunable",
+        "prediction": "X breaking and hidden instanton matrices leave axion mass and abundance undetermined.",
+        "experiment_catalog_key": "axion",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "flavour",
+        "prediction_status": "tunable",
+        "prediction": "Dimension-six proton flavour ratios and flavour/EDM Wilson coefficients need kinetic matrices and phases.",
+        "experiment_catalog_key": "flavour",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      }
+    ],
+    "asymmetric-Het": [
+      {
+        "channel": "proton",
+        "prediction_status": "tunable",
+        "prediction": "Need modular-invariant level projection and exact discrete charges on the broken PS vacuum; worldsheet flat-background rules alone are insufficient.",
+        "experiment_catalog_key": "proton",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "cosmology",
+        "prediction_status": "tunable",
+        "prediction": "No controlled dilaton potential or exit; one-loop vacuum energy is not an inflation prediction.",
+        "experiment_catalog_key": "cosmology",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "neutrino",
+        "prediction_status": "tunable",
+        "prediction": "PS multiplets contain νR; heavy Higgs and singlet VEVs determine rank and phases.",
+        "experiment_catalog_key": "neutrino",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "axion",
+        "prediction_status": "tunable",
+        "prediction": "Geometric axion projection does not fix universal axion, hidden confinement, or DM.",
+        "experiment_catalog_key": "axion",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "flavour",
+        "prediction_status": "tunable",
+        "prediction": "GGSO gives string selection rules, with no physical light CKM or CP-odd Wilson coefficients fixed.",
+        "experiment_catalog_key": "flavour",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      }
+    ],
+    "PS-Het-smooth": [
+      {
+        "channel": "proton",
+        "prediction_status": "tunable",
+        "prediction": "PS gauge algebra alone does not give an SU(5) X-mediated eπ rate. Heavy Higgs, triplet/sextet and string-mediated Wilson operators are missing.",
+        "experiment_catalog_key": "proton",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "cosmology",
+        "prediction_status": "tunable",
+        "prediction": "No stabilized inflaton and relic branching fractions in the PS benchmark.",
+        "experiment_catalog_key": "cosmology",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "neutrino",
+        "prediction_status": "tunable",
+        "prediction": "νR appears in (4bar,1,2); 126-like B−L=2 breaking or a higher operator/neutral singlet is necessary for a computable Majorana scale.",
+        "experiment_catalog_key": "neutrino",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "axion",
+        "prediction_status": "tunable",
+        "prediction": "Undetermined hidden charges, axion potential and population.",
+        "experiment_catalog_key": "axion",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "flavour",
+        "prediction_status": "tunable",
+        "prediction": "Bidoublet and PS-breaking VEVs plus mass operators control flavour; allowed texture is not a coupling value.",
+        "experiment_catalog_key": "flavour",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      }
+    ],
+    "PS-F": [
+      {
+        "channel": "proton",
+        "prediction_status": "tunable",
+        "prediction": "PS gauge algebra alone does not give an SU(5) X-mediated eπ rate. Heavy Higgs, triplet/sextet and string-mediated Wilson operators are missing.",
+        "experiment_catalog_key": "proton",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "cosmology",
+        "prediction_status": "tunable",
+        "prediction": "No stabilized inflaton and relic branching fractions in the PS benchmark.",
+        "experiment_catalog_key": "cosmology",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "neutrino",
+        "prediction_status": "tunable",
+        "prediction": "νR appears in (4bar,1,2); 126-like B−L=2 breaking or a higher operator/neutral singlet is necessary for a computable Majorana scale.",
+        "experiment_catalog_key": "neutrino",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "axion",
+        "prediction_status": "tunable",
+        "prediction": "Undetermined hidden charges, axion potential and population.",
+        "experiment_catalog_key": "axion",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "flavour",
+        "prediction_status": "tunable",
+        "prediction": "Bidoublet and PS-breaking VEVs plus mass operators control flavour; allowed texture is not a coupling value.",
+        "experiment_catalog_key": "flavour",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      }
+    ],
+    "PS-IIB": [
+      {
+        "channel": "proton",
+        "prediction_status": "tunable",
+        "prediction": "PS gauge algebra alone does not give an SU(5) X-mediated eπ rate. Heavy Higgs, triplet/sextet and string-mediated Wilson operators are missing.",
+        "experiment_catalog_key": "proton",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "cosmology",
+        "prediction_status": "tunable",
+        "prediction": "No stabilized inflaton and relic branching fractions in the PS benchmark.",
+        "experiment_catalog_key": "cosmology",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "neutrino",
+        "prediction_status": "tunable",
+        "prediction": "νR appears in (4bar,1,2); 126-like B−L=2 breaking or a higher operator/neutral singlet is necessary for a computable Majorana scale.",
+        "experiment_catalog_key": "neutrino",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "axion",
+        "prediction_status": "tunable",
+        "prediction": "Undetermined hidden charges, axion potential and population.",
+        "experiment_catalog_key": "axion",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "flavour",
+        "prediction_status": "tunable",
+        "prediction": "Bidoublet and PS-breaking VEVs plus mass operators control flavour; allowed texture is not a coupling value.",
+        "experiment_catalog_key": "flavour",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      }
+    ],
+    "flipped-IIB": [
+      {
+        "channel": "proton",
+        "prediction_status": "tunable",
+        "prediction": "A no-scale flipped reference can give muπ/eπ ≈0.10 (normal) or 22.9 (inverted) versus a CKM-suppressed standard illustration, conditional on its flavour relations. Compact mass/rotations and competing operators are free here.",
+        "experiment_catalog_key": "proton",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "cosmology",
+        "prediction_status": "tunable",
+        "prediction": "No compact inflation/reheating prediction: a field-theory hybrid-inflation scenario would require a derived potential.",
+        "experiment_catalog_key": "cosmology",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "neutrino",
+        "prediction_status": "tunable",
+        "prediction": "νR is contained in the 10. A singlet seesaw or F F Hbar Hbar / M remains coefficient- and VEV-dependent.",
+        "experiment_catalog_key": "neutrino",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "axion",
+        "prediction_status": "tunable",
+        "prediction": "X breaking and hidden instanton matrices leave axion mass and abundance undetermined.",
+        "experiment_catalog_key": "axion",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "flavour",
+        "prediction_status": "tunable",
+        "prediction": "Dimension-six proton flavour ratios and flavour/EDM Wilson coefficients need kinetic matrices and phases.",
+        "experiment_catalog_key": "flavour",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      }
+    ],
+    "IIB-dP0-fibre": [
+      {
+        "channel": "proton",
+        "prediction_status": "tunable",
+        "prediction": "No explicit chiral compact surviving EFT determines triplet mass/overlap and baryon operators; local brane U(1) may be violated by allowed instantons.",
+        "experiment_catalog_key": "proton",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "cosmology",
+        "prediction_status": "tunable",
+        "prediction": "Need dP geometry with explicit inflaton trajectory and shift-protecting couplings, reheating and relativistic states. A modulus with hidden branching gives ΔN_eff=(43/7)(g_*(Tνdec)/g_*(Trh))^(1/3) B_dr/(1−B_dr) under instantaneous reheating. Published fibre illustration r≈0.005, ns≈0.970, giving at most 1.67σ versus zero at SO baseline even before theory error; r≈0.01 illustration gives at most 3.33σ.",
+        "experiment_catalog_key": "cosmology",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "neutrino",
+        "prediction_status": "tunable",
+        "prediction": "D3/dP quiver permits model-dependent lepton sectors; instantons and surviving singlets must fix m_D and M_R.",
+        "experiment_catalog_key": "neutrino",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "axion",
+        "prediction_status": "tunable",
+        "prediction": "Compute orientifold-even/odd surviving axions, K metrics and instantons. Need relic density history; axions lifted by LVS are absent below their masses.",
+        "experiment_catalog_key": "axion",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "flavour",
+        "prediction_status": "tunable",
+        "prediction": "Need physical dP Yukawas, soft terms and symmetry breaking. Sequestering scaling alone does not fix EDMs.",
+        "experiment_catalog_key": "flavour",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      }
+    ],
+    "SS-super-no-scale": [
+      {
+        "channel": "proton",
+        "prediction_status": "tunable",
+        "prediction": "PS gauge algebra alone does not give an SU(5) X-mediated eπ rate. Heavy Higgs, triplet/sextet and string-mediated Wilson operators are missing.",
+        "experiment_catalog_key": "proton",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "cosmology",
+        "prediction_status": "tunable",
+        "prediction": "Scherk–Schwarz radius and one-loop energy are specified only in models before full stabilization. The two-loop and dilaton potential, trajectory, and reheating have not been fixed.",
+        "experiment_catalog_key": "cosmology",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "neutrino",
+        "prediction_status": "tunable",
+        "prediction": "νR appears in (4bar,1,2); 126-like B−L=2 breaking or a higher operator/neutral singlet is necessary for a computable Majorana scale.",
+        "experiment_catalog_key": "neutrino",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "axion",
+        "prediction_status": "tunable",
+        "prediction": "Undetermined hidden charges, axion potential and population.",
+        "experiment_catalog_key": "axion",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "flavour",
+        "prediction_status": "tunable",
+        "prediction": "Bidoublet and PS-breaking VEVs plus mass operators control flavour; allowed texture is not a coupling value.",
+        "experiment_catalog_key": "flavour",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      }
+    ],
+    "E7-compact": [
+      {
+        "channel": "proton",
+        "prediction_status": "tunable",
+        "prediction": "If 22D and audit give compact B45-equivalent remnant, QQQL remains allowed. Need triplet mixing, dressing and heavy gauge spectrum to separate eπ/νK.",
+        "experiment_catalog_key": "proton",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "cosmology",
+        "prediction_status": "tunable",
+        "prediction": "No compact stabilized inflation/reheating data supplied.",
+        "experiment_catalog_key": "cosmology",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "neutrino",
+        "prediction_status": "tunable",
+        "prediction": "The Weinberg and alternative Dirac operators are both allowed in the prior local witness. Neither ordering nor Majorana follows.",
+        "experiment_catalog_key": "neutrino",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "axion",
+        "prediction_status": "tunable",
+        "prediction": "Axion and DM sectors require integral lattice, moduli stabilization and populations.",
+        "experiment_catalog_key": "axion",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      },
+      {
+        "channel": "flavour",
+        "prediction_status": "tunable",
+        "prediction": "Need exotic lifting and local overlaps converted to physical couplings with controlled thresholds.",
+        "experiment_catalog_key": "flavour",
+        "theory_uncertainty": "Unquantified because compact coefficients or history are missing.",
+        "projected_significance": null
+      }
+    ]
+  }
+}

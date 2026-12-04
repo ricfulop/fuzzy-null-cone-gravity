@@ -1,0 +1,166 @@
+{
+  "policy": {
+    "launch": "SPECIFICATION ONLY. No launch until audited CPU pre-flight and the orchestrator alerts the user. Ask before single job exceeds $250 or cumulative planned spend exceeds $1000.",
+    "pricing": {
+      "cpu_core_hour": 0.04716,
+      "memory_gib_hour": 0.007992,
+      "A100_40GB_hour": 2.0988,
+      "price_source": "https://modal.com/pricing"
+    },
+    "caps": "Hard timeouts and capped retries inside the same allocation; record actual billed compute, memory and storage. Run IDs, image digest, git SHA, seeds, CPU/GPU time, certificate hashes and tested/invalid/unknown counts are persisted. Cancel unneeded shards and release the volume after exporting checksummed certificates. Estimates exclude taxes and are contingent on rate verification.",
+    "common_hard_predicates": [
+      "Candidate record is an immutable tuple (geometry+chamber+equivariant lift, quantized background and branes, Higgs VEV branch, stabilized point, EFT thresholds and operator uncertainties). Validate certificate schemas before ranking.",
+      "PASS_IFF conjunction of all hard predicates with a replayable certificate for every predicate. FAIL only with a countercertificate on that row; uncomputed/timeouts/truncation-sensitive predicates give UNKNOWN and cannot enter the passing sample.",
+      "C2 is cohomology plus VEV-dependent mass-kernel counts (3 chiral net for each species, exactly one Higgs pair or explicitly user-approved EFT reinterpretation, no unwanted charged light fields or extra long-range vectors). An index is only a cheap screen.",
+      "C4 uses current Tier A: exact dressed LQD, LLE, UDD forbidden, primitive massless Y, predicted common tree kinetic normalization (compare physical gauge kinetic functions), two-loop matching within computed threshold uncertainties, and lower lifetime limits >2.4e34 and >5.9e33 yr in pi0 e and K nu. Record Tier B separately per erratum 32. Numerical thresholds cannot repair a Tier A charge failure.",
+      "Physical rank requires a nonzero exact cup-product determinant in a stabilized chart and positive, nonsingular kinetic matrices. For flavour acceptance compare mass and CKM joint confidence regions with specified matching/RG and theory covariance.",
+      "Where a validated EFT exists require an interval-enclosed stationary point in an interior physical domain and a strictly positive lower eigenvalue on the gauge-quotiented canonical physical scalar Hessian (including open fields), above the uncertainty from truncations. Missing EFT or unsigned tails yield UNKNOWN."
+    ]
+  },
+  "pipelines": [
+    {
+      "id": "HET",
+      "catalog": {
+        "base_count": 14,
+        "source_ids": [
+          "1202.1757",
+          "1404.2767",
+          "hep-th/0603015",
+          "1801.03684"
+        ],
+        "definition": "Thirteen unique geometries in the 202 published SU(5) parent-bundle rows (the tetra-quadric control is in this family) plus Otsuka Eq. (36) PS-like CICY. Require a marked smooth free quotient for each row. A separate one-row non-CICY flipped spectral-cover control, Blumenhagen et al. Sec. 4 first dP4 row, is added as an adapter validation, outside the 14-base enumeration.",
+        "upper_bounds": "At each CICY, replay published rows first; then generate sorted charge tuples in [-2,2]^h with sum zero for SU(5), and SO(32) (L1,L2,L4), L3=0, L5=-L4, on Eq. (36). Use a persisted lexicographic cursor and fixed first 100000 aggregated viable Boolean pre-screen hits or exhaustion. Flipped split/monad extension only on the published spectral-cover control: replay the single frozen bundle, no claim of CICY flipped completeness. In a bounded flipped spectral-cover adapter, hold the Table 5 first dP4 geometry, eta, lambda and five-brane topology fixed, and enumerate at most 3^5 nearby base line classes c1(zeta)+delta with coefficients delta_i in {-1,0,1} in (l,E1,...,E4). Reject via cover irreducibility, integrality, supersymmetry, chirality, FW/Bianchi where applicable, and identical broken-phase checks. Other monads are deferred."
+      },
+      "constraints": [
+        "Certify a smooth free invariant complete intersection via saturated Jacobian and group-fixed ideals on charts. Verify equivariant cocycle and representation matrices. Prove bundle local-freeness by maximal-rank minors for monads.",
+        "Exact Bianchi c2(T)-c2(Vvis)-c2(Vhid) in effective integral five-brane semigroup with K-theory constraints; each slope zero in interior for direct sums, or stable extension with corrected FI and no forbidden massless directions. Keep visible and hidden contributions and four-dimensional dilaton EFT.",
+        "Build primitive axion/VEV integer map K including universal axion and any torsion. Smith invariants and pairing with operators in the character lattice test strict exact forbidding after VEVs, including axion dressing. Verify anomalies, levels, kinetic mixing, and that Y lies in the massless primitive kernel.",
+        "Compute Koszul equivariant cohomology and cup products on the same smooth specialization, then two-loop thresholds/rates with measured intervals and the physical C1 Hessian predicate."
+      ],
+      "tools": [
+        "Singular/Sage pinned container for ideal arithmetic and spectral sequences",
+        "Python integer lattice, SMT/interval replay certificates",
+        "New cross-family bundle-to-primitives adapter, threshold solver and evidence logger"
+      ],
+      "preflight": {
+        "cap_core_hours": 8,
+        "track22e": "Exact tetra-quadric index, tree slopes and c2 replay, plus SO(32) first-row Q index. Partial controls ran; geometry/cohomology/remnant replay remains for Wave 23.",
+        "stop": "At cap with missing primitive charges, mark UNKNOWN, do not infer a no-go."
+      },
+      "modal": {
+        "jobs": 16,
+        "wall_hours_per_job": 8,
+        "physical_cores_per_job": 8,
+        "memory_gib": 32,
+        "gpu": null,
+        "aggregate_job_hours": 128,
+        "aggregate_core_hours": 1024,
+        "aggregate_gpu_hours": 0,
+        "rate_contingency_multiplier": 1.55,
+        "peak_job_usd": 7.85,
+        "aggregate_usd": 125.6
+      },
+      "success_probability": {
+        "kind": "subjective estimate",
+        "percent": 0.3,
+        "event": "At least one fully C1–C5-passing vacuum in this bounded campaign",
+        "reason": "Index controls are plentiful, but stabilization of all fields, a rank-three texture with parity, and presently unresolved C5 are conjunctive bottlenecks. Actual pipeline completes at most C1–C4 before an externally certified C5 match."
+      },
+      "receipt_gate": "pipeline_gate.py returns GO only with certified-pass receipts from all required predicates. Synthetic controls exercise GO; this validation gate does not verify the physics certificates or execute searches."
+    },
+    {
+      "id": "IIB",
+      "catalog": {
+        "geometry_count": 3,
+        "source_ids": [
+          "1304.0022",
+          "1312.0014",
+          "2106.11964"
+        ],
+        "definition": "Use only Sec. 3 dP0 left/right, Sec. 2.2.2 dP6 with Table 2 last flux row as control, and Sec. 4/Table 3 dP5 Model I on its SO(8) branch. No use of the unenumerated KS database in this stage.",
+        "upper_bounds": "For dP5 freeze nb in {0,1}, n2 in {-1,0,1,2}, n3=n4=0; after fixed O-plane convention, enumerate all marked H,F components in [-2,2] in the chosen primitive integral odd basis, upper bound 5^(2*b3minus) per worldvolume row, cut at first 100000 coefficient pairs on increasing squared integer coordinate norm in the frozen basis, then lexicographic. A dP6 last-row replay is admitted even outside this search window."
+      },
+      "constraints": [
+        "Smooth resolved anticanonical/member on all saturated charts, involution and controlled contraction only at intended del Pezzo. Verify SR/GLSM ideal and exceptional-collection orientifold action. Restrict hypersurface coefficients so the brane incidence and neutral E3 condition hold.",
+        "Compute D7, D5, D3, K-theory and FW, including exact cover/quotient convention, all O-planes, signs, and primitive flux periods. Require 0<=Nflux<=Lavailable and Nmobile integer >=0 in a common unit. No double-count of visible fractional branes.",
+        "Compute D3/D7 Ext degrees, anomaly-free quiver, physical invariant quiver potential and exact F/D-flat Higgs branch with C2/C4 checks. Require absence or explicit lifting of charged E3 zero modes including nonchiral pairs.",
+        "Evaluate all-period D_SW=D_UW=0 and LVS/uplift corrections, test interval error budget for non-invariant modes, positive Hessian, full rank and physical gauge thresholds and lifetime as common predicates."
+      ],
+      "tools": [
+        "PALP and Singular for geometry",
+        "Picard–Fuchs period solver, arb/mpmath intervals, and exact quiver charge and K lattice verifier",
+        "New brane charge adapter, dP0/dP5/dP6 Ext and Hessian dispatcher"
+      ],
+      "preflight": {
+        "cap_core_hours": 8,
+        "track22e": "Exact diagonal D7/O7 curvature and flux charge of the dP5 SO(8) branch rerun, covering-space residual capacity 8 or 40 after visible charge. No period solve or quiver-rank computation."
+      },
+      "modal": {
+        "jobs": 16,
+        "wall_hours_per_job": 4,
+        "physical_cores_per_job": 8,
+        "memory_gib": 32,
+        "gpu": null,
+        "aggregate_job_hours": 64,
+        "aggregate_core_hours": 512,
+        "aggregate_gpu_hours": 0,
+        "rate_contingency_multiplier": 2,
+        "peak_job_usd": 5.06,
+        "aggregate_usd": 80.96
+      },
+      "success_probability": {
+        "kind": "subjective estimate",
+        "percent": 0.2,
+        "event": "At least one fully C1–C5-passing vacuum within these three geometries and marked flux bounds",
+        "reason": "Known structures aid replay, but a full primitive flux solution and controlled string corrections on the same rank-three proton-safe quiver are absent. C5 further limits this outcome."
+      },
+      "receipt_gate": "pipeline_gate.py returns GO only with certified-pass receipts from all required predicates. Synthetic controls exercise GO; this validation gate does not verify the physics certificates or execute searches."
+    },
+    {
+      "id": "YUK",
+      "catalog": {
+        "benchmark_count": 1,
+        "admitted_candidate_limit": 2,
+        "source_ids": [
+          "2402.01615",
+          "2401.15078",
+          "2111.01436"
+        ],
+        "definition": "Tetra-quadric and bundle of 2402.01615 Sec. III with psi=0 if smooth under the chart verifier, otherwise reject the point and use a single separately logged smooth tested reference. It is the rank-two negative control. Admit at most two separately frozen smooth heterotic rows with certified C2, C4, exact rank-three cups and a specified stable HYM chamber."
+      },
+      "constraints": [
+        "Read-only admission certificates for smoothness, Bianchi/effectivity, HYM stability, C2, C4 and full exact rank. Same Kähler moduli, complex structure, equivariant linearization and flavour frame as spectrum and operators.",
+        "Match normalization with independently integrated periods and kinetic Gram matrices. Train Ricci-flat and HYM metrics and harmonic representatives. Test holdout volume forms, Kahler closure, curvature, HYM, harmonicity and phase/convention in at least two charts. Quantify remaining approximation bias by cross-check and resolution extrapolation.",
+        "Positive definite kinetic confidence region, sigma_min(Yp)>total operator-norm error across all three charged sectors, independently normalized masses and CKM agreement under physically matched running. Training residual alone cannot certify HYM convergence."
+      ],
+      "tools": [
+        "cymetric/TensorFlow, harmonic forms and quadrature code",
+        "New independent integration and matrix perturbation checker; no geometry or RPV parameters tuned on target masses"
+      ],
+      "preflight": {
+        "cap_core_hours": 6,
+        "track22e": "Deferred. Use bundle cup-product selection/negative rank controls, one independent volume normalization and a few CPU training steps on no more than 2^12 held-out samples. Audit before any larger job."
+      },
+      "modal": {
+        "jobs": 8,
+        "wall_hours_per_job": 12,
+        "physical_cores_per_job": 4,
+        "memory_gib": 32,
+        "gpu": "A100 40GB",
+        "aggregate_job_hours": 96,
+        "aggregate_core_hours": 384,
+        "aggregate_gpu_hours": 96,
+        "rate_contingency_multiplier": 1.25,
+        "peak_job_usd": 38.15,
+        "aggregate_usd": 305.2
+      },
+      "success_probability": {
+        "kind": "subjective estimate",
+        "percent": 10,
+        "event": "Recover a rank-three physical mass and CKM match with validated uncertainty conditional on an admitted rank-three survivor and stable HYM data",
+        "reason": "Demonstrated numerical ingredients, but metric and flavour uncertainties compound. Pipeline alone cannot produce a C1–C5 vacuum."
+      },
+      "receipt_gate": "pipeline_gate.py returns GO only with certified-pass receipts from all required predicates. Synthetic controls exercise GO; this validation gate does not verify the physics certificates or execute searches."
+    }
+  ]
+}
