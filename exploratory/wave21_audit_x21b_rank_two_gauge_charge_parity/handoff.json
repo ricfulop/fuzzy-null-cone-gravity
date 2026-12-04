@@ -1,0 +1,93 @@
+{
+ "audit": "X21B",
+ "audited_commits": {
+  "gate": "1679075bf13883a527907ecbb4b5e9efc3f14763",
+  "results": "254adb9c40d5b262368a6105639ab538f79dc149"
+ },
+ "binding_reading": "brief kill criterion 5 (both Higgs curves); D08 is a weakening",
+ "verdicts": {
+  "a_gate": "COMPROMISED (D08 only)",
+  "b_class": "COMPLETE for F5/F6 alternative; INCOMPLETE for every-rank-two-top alternative",
+  "c_charges_C04": "CONFIRMED",
+  "d_survivors_anomalies": "CONFIRMED with corrections",
+  "e_probe6": "EXCLUDED for vertical flux on every tested row: EXCLUDED-ON-LATTICE on P3, the 27 product rows and 34 massless + 22 massive Sage 410 T2 systems; lattice plus D3 tadpole on the 12 other massive 410 T2 rows; OPEN for non-vertical glue",
+  "f_tier_A": "STOP (scoped)",
+  "f_tier_B": "NOT ASSESSED",
+  "recommendation": "KILL (scoped)"
+ },
+ "severity_tally": {
+  "CRITICAL": 0,
+  "MAJOR": 6,
+  "MINOR": 3,
+  "VERIFIED_PASS": 5,
+  "OPEN": 2
+ },
+ "embeddings": 17,
+ "equality_faces": 7,
+ "C04_min_vYY": "5/6",
+ "C05_ratio_bound": "8/5",
+ "assignments": 2180,
+ "stueckelberg_cases": 13080,
+ "C04_assignments": 900,
+ "C04_survivors": 0,
+ "charge_survivors": 4,
+ "survivors_with_distinct_Higgs_curves": 0,
+ "dim5_safe_survivors": 2,
+ "z3_group_IIIxB": "R3 L3^2",
+ "theta_dim": {
+  "P3": 0,
+  "product_rows_with_theta": [
+   2,
+   5,
+   21
+  ],
+  "KS410_row0": 3
+ },
+ "P3_SQ_gcd": 9,
+ "P3_SQ_self": -18,
+ "P3_lambda0_sq": "389/2",
+ "KS410_rank_M": 44,
+ "KS410_row0_lambda0_sq": "1179407/6608",
+ "sweep_rows": 27,
+ "sweep_vertical_candidates": 0,
+ "ks410_rows_tested": 34,
+ "ks410_lattice_candidates": {
+  "massless": 0,
+  "massive": 12
+ },
+ "ks410_massive_lattice_candidate_rows": [
+  3,
+  6,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  23,
+  25,
+  30,
+  31
+ ],
+ "ks410_undecided": 0,
+ "ks410_tadpole_filter": {
+  "rows_with_tadpole_compatible_points": [],
+  "rows_not_exhaustive": [],
+  "all_family_forms_positive_definite": true,
+  "min_glue_window_points": 602
+ },
+ "vertical_flux_rows_surviving_all_filters": 0,
+ "iiib_kbar_trivial_pairs": 285,
+ "replay_21b": {
+  "passed": 14,
+  "handoff_mutations_caught": "5/5",
+  "sweep_mutations_caught": "2/3"
+ },
+ "lean": {
+  "theorems": 17,
+  "mutations_caught": "6/6"
+ },
+ "probe6_cpu_core_hours_upper_bound": 5,
+ "scope": "Generic minimal F5 rank-two tops at tree equality (21B's F5/F6 branch); flux tests on I x A rows only.",
+ "next_gap": "Under D08 only: G4 with non-vertical glue (H^4(Y,Z) or non-product algebraic cycles), III x A flux, III x B rows with Kbar.W2.W3 = 0; new classes F9+SU(3) and non-minimal F5 tops."
+}

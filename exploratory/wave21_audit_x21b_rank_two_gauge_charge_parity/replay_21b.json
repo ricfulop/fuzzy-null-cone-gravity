@@ -1,0 +1,110 @@
+{
+ "commit": "254adb9c40d5b262368a6105639ab538f79dc149",
+ "baseline": {
+  "exit": 0,
+  "summary": "14 passed",
+  "counts": {
+   "passed": 14
+  },
+  "failed": []
+ },
+ "mutations": [
+  {
+   "field": "C04_survivors",
+   "from": 0,
+   "to": 1,
+   "caught": true,
+   "failed_tests": [
+    "test_every_serialized_handoff_field_is_covered"
+   ]
+  },
+  {
+   "field": "P3_Q_gcd",
+   "from": 9,
+   "to": 3,
+   "caught": true,
+   "failed_tests": [
+    "test_every_serialized_handoff_field_is_covered"
+   ]
+  },
+  {
+   "field": "surviving_rows_with_distinct_Higgs_curves",
+   "from": 0,
+   "to": 1,
+   "caught": true,
+   "failed_tests": [
+    "test_every_serialized_handoff_field_is_covered"
+   ]
+  },
+  {
+   "field": "selection_survivors",
+   "from": {
+    "massless": 4,
+    "Stueckelberg": 6
+   },
+   "to": {
+    "massless": 5,
+    "Stueckelberg": 6
+   },
+   "caught": true,
+   "failed_tests": [
+    "test_every_serialized_handoff_field_is_covered"
+   ]
+  },
+  {
+   "field": "verdict",
+   "from": "OPEN",
+   "to": "GO",
+   "caught": true,
+   "failed_tests": [
+    "test_every_serialized_handoff_field_is_covered"
+   ]
+  }
+ ],
+ "restored_sha256": "05df93eb937d854e3367e5ed454fda53af99a69d6c209e86cd78f61999ba3048",
+ "sweep_mutations": [
+  {
+   "mutation": "row 0 input W2 [1,2,1] -> [1,2,2]",
+   "from": [
+    1,
+    2,
+    1
+   ],
+   "to": [
+    1,
+    2,
+    2
+   ],
+   "caught": true,
+   "failed_tests": [
+    "test_sweep_inputs_and_headline"
+   ]
+  },
+  {
+   "mutation": "row 5 integer_image_contains_partial_target false -> true",
+   "from": false,
+   "to": true,
+   "caught": true,
+   "failed_tests": [
+    "test_sweep_inputs_and_headline"
+   ]
+  },
+  {
+   "mutation": "row 7 integral_separator modulus 35407560 -> 3 (content not re-derived)",
+   "from": 35407560,
+   "to": 3,
+   "caught": false,
+   "failed_tests": [],
+   "label_corrected_after_run": "label text only; the run used the same row, key and new value"
+  }
+ ],
+ "sweep_restored_sha256": "61bd967bb05321278eb8dcd954e68596e2de8ccc22c251e283cb885cc46eaffc",
+ "after_restore": {
+  "exit": 0,
+  "summary": "14 passed",
+  "counts": {
+   "passed": 14
+  },
+  "failed": []
+ }
+}
