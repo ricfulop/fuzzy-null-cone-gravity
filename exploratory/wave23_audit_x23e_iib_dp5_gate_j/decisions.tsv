@@ -1,0 +1,18 @@
+id	decision	rationale
+D01	Grade each 23E finding by whether its claim survives (VERIFIED_PASS) or carries a defect (CRITICAL/MAJOR/MINOR by impact on the gate); OPEN when neither can be settled	23E used the labels for physics outcomes; the audit needs defect severities, so both columns are kept in findings.tsv
+D02	Apply 23E's own frozen design_gate.json (96276c1) criteria and stop rule, not a new rule	the brief asks whether GO is consistent with the frozen gate; the gate is byte-identical at 69abfc4
+D03	Read the E3-D7 Ext through the X23C restricted complex [K_S^8 -> O_S^8] twisted by O(-f)	X23C (cross-family to 23C) derived and audited it; 24 roots are closed under f -> -f so orientation does not matter
+D04	Enumerate the odd lattice in [-3,3]^6 (Python) and [-2,2]^4 (Lean) and prove completeness by the norm identity x^2 = -(x2^2+...+x5^2)	a box result alone is not a proof; the identity bounds every root inside |x_i| <= 1
+D05	Build the Model I potential symbolically from Eqs. (5.20)-(5.23), (5.29) and solve with 50-digit Newton in (ln V, tau3, tau4)	independent of 23E's reduced P/Q algebra; derivatives exact via sympy
+D06	Uplift coefficient F_up = c2/q_phi from Eq. (5.14) with n_b = 1, q_phi = 2; test the printed (5.48) symbolic value as a control	only the (5.14) value reproduces Table 4; (5.48) symbolic is low by sqrt 2
+D07	Full potential (5.22) cross term evaluated with cosine +1 at the single-instanton minima	the printed phase a3 rho3 - a4 rho4 + theta0 - theta3 - theta4 is not fixed by (5.24); the term is 1/V-suppressed and moves tau_string by < 1e-3 at V_E >= 100
+D08	Unit-stretch threshold tau_string >= 2 (unit-area (-1)-curves, area = sqrt(tau_string/2)) in l_s = 2 pi sqrt(alpha') units	declared by 23E's frozen method; same units as Junghans' V_s and the E3 action 2 pi tau
+D09	Report both chi-hat = -56 and chi = -96 everywhere	23E and Model I Table 4 use both; the verdict must not depend on the convention
+D10	Fluxed-E3 prefactor A_eff = exp(-2 pi/g_s) times exp(+2 pi chi(S)/(24 g_s)) (dressed) or without the curvature factor (bare)	23E's two superpotential conventions; required slopes are quoted for both
+D11	PFV reach estimated from rho = r1/Q of published vacua, with Q recomputed from printed vectors and r1 exact where kappa is printed	rho is scale invariant in K and maximal for primitive M; a labelled estimate, not a no-go
+D12	Use the moderate target V_string = 100 for the required slope, as 23E did	keeps the comparison with 23E's -21.0/-24.3 decades like-for-like
+D13	Read the 2107.09064 source tar with tarfile after a sha256 check; never extract or execute; run reproduce with python -I when the tar is used	downloads are untrusted data
+D14	Rerun 23E in a scratch clone checked out at 69abfc4, including its --control-archive solve, and require a clean git status afterwards	shows 23E's committed outputs are byte-reproducible without touching this worktree
+D15	Handoff floats rounded to 10 significant digits; each of the 98 leaves mutated by a type-aware perturbation	catches value edits, not only deletions
+D16	Recommend scoped KILL of the Model I route rather than HOLD	both endpoints fail for geometric reasons fixed by chi-hat; every reopen condition lies outside Model I or outside current methods
+D17	No figures	all results are tables; avoids font and token risks in binaries
