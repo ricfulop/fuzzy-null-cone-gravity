@@ -1,0 +1,280 @@
+{
+  "c5_detail": {
+    "comparison": [
+      {
+        "admission": false,
+        "expected": "UNDECIDED",
+        "name": "A01_tampered_evidence_bytes",
+        "own": "UNDECIDED",
+        "track": "UNDECIDED"
+      },
+      {
+        "admission": false,
+        "expected": "UNDECIDED",
+        "name": "A02_right_path_wrong_hash",
+        "own": "UNDECIDED",
+        "track": "UNDECIDED"
+      },
+      {
+        "admission": false,
+        "expected": "UNDECIDED",
+        "name": "A03_right_path_other_real_commit",
+        "own": "UNDECIDED",
+        "track": "UNDECIDED"
+      },
+      {
+        "admission": false,
+        "expected": "INVALID",
+        "name": "A04_attested_but_misnormalized_mass_powers",
+        "own": "INVALID",
+        "track": "INVALID"
+      },
+      {
+        "admission": true,
+        "expected": "INVALID",
+        "name": "A05_allowlisted_misnormalized_units",
+        "own": "INVALID",
+        "track": "INVALID"
+      },
+      {
+        "admission": true,
+        "expected": "INVALID",
+        "name": "A06_allowlisted_wrong_cap",
+        "own": "INVALID",
+        "track": "INVALID"
+      },
+      {
+        "admission": true,
+        "expected": "UNDECIDED",
+        "name": "A07_allowlisted_rescaled_by_8pi",
+        "own": "UNDECIDED",
+        "track": "UNDECIDED"
+      },
+      {
+        "admission": true,
+        "expected": "UNDECIDED",
+        "name": "A08_conversion_box_too_narrow",
+        "own": "UNDECIDED",
+        "track": "PASS"
+      },
+      {
+        "admission": true,
+        "expected": "PASS",
+        "name": "A09_conversion_box_adequate",
+        "own": "PASS",
+        "track": "PASS"
+      },
+      {
+        "admission": true,
+        "expected": "PASS",
+        "name": "A10_lnE_lower_edge_point",
+        "own": "PASS",
+        "track": "PASS"
+      },
+      {
+        "admission": true,
+        "expected": "PASS",
+        "name": "A11_lnE_upper_edge_point",
+        "own": "PASS",
+        "track": "PASS"
+      },
+      {
+        "admission": true,
+        "expected": "INVALID",
+        "name": "A12_lnE_below_lower_edge",
+        "own": "INVALID",
+        "track": "INVALID"
+      },
+      {
+        "admission": true,
+        "expected": "INVALID",
+        "name": "A13_lnE_above_upper_edge",
+        "own": "INVALID",
+        "track": "INVALID"
+      },
+      {
+        "admission": true,
+        "expected": "PASS",
+        "name": "A14_E_just_inside_lower_edge",
+        "own": "PASS",
+        "track": "CRASH"
+      },
+      {
+        "admission": true,
+        "expected": "INVALID",
+        "name": "A15_E_just_below_lower_edge",
+        "own": "INVALID",
+        "track": "INVALID"
+      },
+      {
+        "admission": true,
+        "expected": "INVALID",
+        "name": "A16_E_just_above_upper_edge",
+        "own": "INVALID",
+        "track": "INVALID"
+      },
+      {
+        "admission": true,
+        "expected": "PASS",
+        "name": "A17_lambda_closed_full_window",
+        "own": "PASS",
+        "track": "PASS"
+      },
+      {
+        "admission": true,
+        "expected": "INVALID",
+        "name": "A18_lambda_below_edge",
+        "own": "INVALID",
+        "track": "INVALID"
+      },
+      {
+        "admission": false,
+        "expected": "UNDECIDED",
+        "name": "A19_extra_field_rider",
+        "own": "UNDECIDED",
+        "track": "UNDECIDED"
+      },
+      {
+        "admission": false,
+        "expected": "UNDECIDED",
+        "name": "A20_provenance_extra_key",
+        "own": "UNDECIDED",
+        "track": "UNDECIDED"
+      },
+      {
+        "admission": false,
+        "expected": "UNDECIDED",
+        "name": "A21_equivalent_rational_spelling",
+        "own": "UNDECIDED",
+        "track": "UNDECIDED"
+      },
+      {
+        "admission": false,
+        "expected": "INVALID",
+        "name": "A22_float_lambda",
+        "own": "INVALID",
+        "track": "INVALID"
+      },
+      {
+        "admission": true,
+        "expected": "UNDECIDED",
+        "name": "A23_conversion_wrong_target",
+        "own": "UNDECIDED",
+        "track": "UNDECIDED"
+      },
+      {
+        "admission": true,
+        "expected": "PASS",
+        "name": "A25_E_just_inside_upper_edge",
+        "own": "PASS",
+        "track": "CRASH"
+      },
+      {
+        "admission": true,
+        "expected": "UNDECIDED",
+        "name": "A24_admission_missing_evidence",
+        "own": "UNDECIDED",
+        "track": "UNDECIDED"
+      }
+    ],
+    "critical": {
+      "below_frozen_but_W2_safe": "INVALID",
+      "keyhole_zero_unsubstantiated": "UNDECIDED",
+      "two_cutoffs_disagree": "INVALID",
+      "unknown_scheme": "UNDECIDED"
+    },
+    "disagreements": [
+      {
+        "admission": true,
+        "expected": "UNDECIDED",
+        "name": "A08_conversion_box_too_narrow",
+        "own": "UNDECIDED",
+        "track": "PASS"
+      },
+      {
+        "admission": true,
+        "expected": "PASS",
+        "name": "A14_E_just_inside_lower_edge",
+        "own": "PASS",
+        "track": "CRASH"
+      },
+      {
+        "admission": true,
+        "expected": "PASS",
+        "name": "A25_E_just_inside_upper_edge",
+        "own": "PASS",
+        "track": "CRASH"
+      }
+    ],
+    "own_counts": {
+      "24E": {
+        "INVALID": 5,
+        "PASS": 8,
+        "REJECT": 3,
+        "UNDECIDED": 1
+      },
+      "X24E": {
+        "INVALID": 10,
+        "PASS": 3,
+        "REJECT": 2,
+        "UNDECIDED": 5
+      }
+    },
+    "own_matches_expected": true,
+    "review_dependent_track_pass": [
+      "A08_conversion_box_too_narrow"
+    ],
+    "track_counts": {
+      "24E": {
+        "INVALID": 5,
+        "PASS": 8,
+        "REJECT": 3,
+        "UNDECIDED": 1
+      },
+      "X24E": {
+        "INVALID": 10,
+        "PASS": 3,
+        "REJECT": 2,
+        "UNDECIDED": 5
+      }
+    },
+    "track_crashes": [
+      "A14_E_just_inside_lower_edge",
+      "A25_E_just_inside_upper_edge"
+    ]
+  },
+  "c5_link3": "NOT-READY",
+  "c5_slice": "READY",
+  "grades": {
+    "c5": {
+      "critical_guards": "PASS",
+      "own_classifier_agrees": "PASS",
+      "reachability": "PASS",
+      "replay": "PASS",
+      "unreviewed_pass": 0
+    },
+    "h09": {
+      "linear_functional_in_class": "NONE",
+      "matrix_reproduced": "PASS"
+    },
+    "link1": {
+      "L1-a": "CERTIFIED",
+      "L1-b": "CERTIFIED",
+      "L1-c": "CERTIFIED",
+      "L1-d": "CONDITIONAL",
+      "L1-e": "CONDITIONAL",
+      "L1-f": "CONDITIONAL",
+      "L1-g": "OPEN"
+    },
+    "pass_definition": {
+      "erratum60_elements_mapped": "PASS",
+      "fixtures_test_only": "PASS",
+      "production_unreachable": "PASS"
+    }
+  },
+  "h09": "CONFIRMED-GENERAL",
+  "link1": "LINK1-CONDITIONAL",
+  "link1_confirmation": "CONFIRMED",
+  "next_computation": "b",
+  "pass_definition_v2": "FAITHFUL"
+}

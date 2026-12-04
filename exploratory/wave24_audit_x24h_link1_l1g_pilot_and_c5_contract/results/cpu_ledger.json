@@ -1,0 +1,120 @@
+{
+  "jobs": [
+    {
+      "cpu_seconds": 4.037,
+      "exit": 0,
+      "job": "24H pytest",
+      "load_at_check": 4.93,
+      "load_at_launch": 4.93,
+      "wall_seconds": 6.3
+    },
+    {
+      "cpu_seconds": 3.34,
+      "exit": 0,
+      "job": "24H reproduce.py all",
+      "load_at_check": 5.02,
+      "load_at_launch": 5.02,
+      "wall_seconds": 6.754
+    },
+    {
+      "cpu_seconds": 0.094,
+      "exit": 0,
+      "job": "24H classifier: archived",
+      "load_at_check": 4.87,
+      "load_at_launch": 4.87,
+      "wall_seconds": 0.143
+    },
+    {
+      "cpu_seconds": 0.2,
+      "exit": 0,
+      "job": "24H classifier: adversarial",
+      "load_at_check": 4.87,
+      "load_at_launch": 4.87,
+      "wall_seconds": 0.236
+    },
+    {
+      "cpu_seconds": 0.047,
+      "exit": 0,
+      "job": "24H classifier: tampered",
+      "load_at_check": 4.87,
+      "load_at_launch": 4.87,
+      "wall_seconds": 0.098
+    },
+    {
+      "cpu_seconds": 1.278,
+      "exit": 0,
+      "job": "24H verdict harness",
+      "load_at_check": 4.87,
+      "load_at_launch": 4.87,
+      "wall_seconds": 2.022
+    },
+    {
+      "cpu_seconds": 0.425,
+      "exit": 0,
+      "job": "lean AuditX24H.lean",
+      "load_at_check": 4.87,
+      "load_at_launch": 4.87,
+      "wall_seconds": 0.672
+    },
+    {
+      "cpu_seconds": 0.34,
+      "exit": 0,
+      "job": "lean AuditVertices.lean",
+      "load_at_check": 4.87,
+      "load_at_launch": 4.87,
+      "wall_seconds": 0.615
+    },
+    {
+      "cpu_seconds": 0.422,
+      "exit": 1,
+      "job": "lean mutation: loop residue",
+      "load_at_check": 5.12,
+      "load_at_launch": 5.12,
+      "wall_seconds": 0.667
+    },
+    {
+      "cpu_seconds": 0.421,
+      "exit": 1,
+      "job": "lean mutation: response f0 entry",
+      "load_at_check": 5.12,
+      "load_at_launch": 5.12,
+      "wall_seconds": 0.665
+    },
+    {
+      "cpu_seconds": 0.405,
+      "exit": 1,
+      "job": "lean mutation: cap determinant",
+      "load_at_check": 5.12,
+      "load_at_launch": 5.12,
+      "wall_seconds": 0.65
+    },
+    {
+      "cpu_seconds": 0.398,
+      "exit": 1,
+      "job": "lean mutation: dressed coefficient",
+      "load_at_check": 5.12,
+      "load_at_launch": 5.12,
+      "wall_seconds": 0.644
+    },
+    {
+      "cpu_seconds": 0.339,
+      "exit": 1,
+      "job": "lean mutation: tight vertex radius",
+      "load_at_check": 5.12,
+      "load_at_launch": 5.12,
+      "wall_seconds": 0.616
+    }
+  ],
+  "parent_cpu_seconds": 2.48,
+  "volatile": {
+    "cpu_reported": [
+      "Part A CPU seconds: 0.1917",
+      "Stage 1 CPU seconds: 0.1007; PILOT-FAIL-STRUCTURAL"
+    ],
+    "pytest_tail": "24 passed in 6.00s",
+    "reproduce_stdout": [
+      "Part A CPU seconds: 0.1917",
+      "Stage 1 CPU seconds: 0.1007; PILOT-FAIL-STRUCTURAL"
+    ]
+  }
+}
