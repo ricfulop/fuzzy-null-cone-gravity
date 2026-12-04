@@ -85,6 +85,48 @@ def test_measurement_data():
             np.testing.assert_allclose(raw[:, 12:].sum(axis=1), raw[:, 8], atol=1e-12)
             rank = min(10, cfg["N"]**2 - 1)
             np.testing.assert_allclose(raw[:, 12 + rank:], 0, atol=1e-12)
+            # The stored commutator/radius recover the coincident action for the cutoff analysis.
+            unchanged = np.arange(1, len(raw) + 1) % 8 != 0
+            reconstructed = 4 * raw[:, 9] * (cfg["N"] * raw[:, 8])**2
+            np.testing.assert_allclose(reconstructed[unchanged], raw[unchanged, 6], atol=1e-10, rtol=1e-12)
+
+
+def test_independent_blocked_phase_and_ward(evidence):
+    calibration, su4, _ = evidence
+    records = {name: calibration[name] for name in ("su2", "su3")} | su4["chains"]
+    for name, record in records.items():
+        estimate = record["double"]
+        if estimate is None:
+            continue
+        raw, _ = read_chain(name)
+        n = estimate["n"]
+        h = 2 * record["block_size"]
+        assert h * estimate["count"] == n
+        phase = raw[:n, 0] + 1j * raw[:n, 1]
+        action = raw[:n, 6]
+        phase_mean = phase.mean()
+        omitted_means = [(phase.sum() - phase[k:k + h].sum()) / (n - h)
+                         for k in range(0, n, h)]
+        phase_error = np.sqrt(sum(abs(z - phase_mean)**2 for z in omitted_means)
+                              * (estimate["count"] - 1) / estimate["count"])
+        assert abs(phase_mean - complex(*estimate["phase"])) < 1e-12
+        assert abs(phase_error - estimate["phase_se"]) < 1e-12
+        ward = estimate["observables"]["ward"]
+        assert abs(action.mean() - ward["pq"][0]) < 1e-10
+        if ward["rw"] is not None:
+            assert abs(np.dot(phase.real, action) / phase.real.sum() - ward["rw"][0]) < 1e-9
+
+
+def test_distribution_normalizations():
+    shape = read("shape.json")
+    for entry in shape.values():
+        for record in entry["distributions"].values():
+            assert len(record["edges"]) == 65
+            for name in ("pq_mass", "control_mass", "rw_mass"):
+                mass = record[name]
+                if mass is not None:
+                    assert len(mass) == 64 and abs(sum(mass) - 1) < 1e-10
+                    assert name == "rw_mass" or min(mass) >= 0
 
 
 def test_su2_analytic_phase_and_relative_modulus():

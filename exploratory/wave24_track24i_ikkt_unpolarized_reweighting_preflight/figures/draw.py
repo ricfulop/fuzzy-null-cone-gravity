@@ -22,6 +22,7 @@ def draw(shape, names, title, file):
     keys = ["gap3", "gap4", "radius"]
     fig, ax = plt.subplots(len(names), len(keys), figsize=(7.1, 2.1 * len(names) + .55),
                            squeeze=False, constrained_layout=True)
+    low, high = 0., 1.
     for row, (key, chain_name) in enumerate(names):
         for column, (observable, label) in enumerate(zip(keys, ["Normalized gap g3",
                                                               "Normalized gap g4", "Radius R"])):
@@ -31,6 +32,8 @@ def draw(shape, names, title, file):
                 if entry[data] is None:
                     continue
                 cumulative = np.r_[0., np.cumsum(entry[data])]
+                low = min(low, float(cumulative.min()))
+                high = max(high, float(cumulative.max()))
                 a.step(entry["edges"], cumulative, where="post", c=color, linestyle=line,
                        linewidth=1.3, label=legend)
             a.set_xlabel(label)
@@ -39,7 +42,9 @@ def draw(shape, names, title, file):
             a.text(.04, .92, f"({chr(97 + 3*row + column)}) {chain_name}", transform=a.transAxes,
                    va="top", fontsize=8)
             a.grid(alpha=.15)
-            a.set_ylim(-.025, 1.16)
+    for a in ax.flat:
+        span = high - low
+        a.set_ylim(low - .025 * span, high + .16 * span)
     handles, labels = ax[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="outside lower center", frameon=False, ncols=3)
     for extension in ("png", "pdf"):

@@ -1,4 +1,6 @@
 """Write the scoped report from the saved evidence and Lean verification."""
+from math import sqrt
+
 from reproduce import DESIGN_SHA, read
 from storage import ROOT
 
@@ -137,9 +139,11 @@ def build():
     projection = cal["projection"]
     if projection["grade"] in ("STOP", "PROCEED"):
         p = projection["sensitivities"][0]
+        target_snr = p["snr"] * sqrt(23400 / projection["per_start_measurements"])
         lines.extend([f"The two-point projection gives $|m_4|={p['m4']:.6f}$ and SNR **{p['snr']:.2f}** per full 2.5-core-hour start "
                       f"at the reference timing. The resulting projection grade is **{projection['grade']}**. "
                       "The fit assumes log-linear decay with color dimension and a specified phase autocorrelation proxy. "
+                      f"Using the same model at the configured target of 23,400 post-burn rows gives SNR {target_snr:.2f}. "
                       "The direct SU(4) estimates take precedence whenever available and qualified.",
                       ""])
     else:
@@ -173,6 +177,12 @@ def build():
                     bad = ", ".join(k for k, v in item["details"].items() if not v[2]) or "none"
                     lines.append(f"- {name}, $R\\le {item['cutoff']:.4f}$, omitted {item['removed']} prefix rows. Out-of-tolerance shifts {bad}.")
         lines.append("")
+        lines.extend([
+            "The primary Ward control uses the pre-refresh quartic action. The paired cutoff Ward comparison uses the action at the same "
+            "post-refresh configuration as the radius, reconstructed as four times the saved commutator ratio times $(N R^2)^2$. "
+            "This coordinate alignment was corrected before inspecting SU(4) estimates and leaves the frozen cutoffs and thresholds intact.",
+            "",
+        ])
     lines.extend([
         "## Findings and Definition-of-Done",
         "",

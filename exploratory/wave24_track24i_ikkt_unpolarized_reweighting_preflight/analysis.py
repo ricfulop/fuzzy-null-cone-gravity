@@ -82,21 +82,28 @@ def analyze_chain(raw, metas, n, cutoffs=None, bands=None):
             ratios = dict(zip(["phase"] + ["pq_" + s for s in NAMES] + ["rw_" + s for s in NAMES],
                               [None if e <= 1e-12 else float(f/e) for e, f in zip(smaller, larger)]))
         if cutoffs is not None:
+            # The unrestricted Ward stationarity control keeps the pre-refresh action.
+            # A radial cut needs the Ward value at the same configuration as the radius.
+            aligned = shared.copy()
+            aligned[:, 6] = 4 * shared[:, 9] * (n * shared[:, 8])**2
+            aligned_full = blocks(aligned, 2 * size)
             for cutoff in cutoffs:
-                restricted = blocks(shared, 2 * size, shared[:, 7] <= cutoff)
-                if restricted is None or restricted["rw"] is None or double["rw"] is None:
+                restricted = blocks(aligned, 2 * size, aligned[:, 7] <= cutoff)
+                if restricted is None or restricted["rw"] is None or aligned_full["rw"] is None:
                     radial.append({"cutoff": cutoff, "pass": None})
                     continue
-                delta = np.r_[restricted["phase"].real - double["phase"].real,
-                              restricted["rw"] - double["rw"]]
-                differences = np.column_stack((restricted["phase_del"].real - double["phase_del"].real,
-                                                restricted["rw_del"] - double["rw_del"]))
+                delta = np.r_[restricted["phase"].real - aligned_full["phase"].real,
+                              restricted["rw"] - aligned_full["rw"]]
+                differences = np.column_stack((
+                    restricted["phase_del"].real - aligned_full["phase_del"].real,
+                    restricted["rw_del"] - aligned_full["rw_del"]))
                 error = jack_error(differences)
-                scale = np.r_[double["phase"].real, double["rw"]]
+                scale = np.r_[aligned_full["phase"].real, aligned_full["rw"]]
                 passes = compare_delta(delta, error, scale)
                 radial.append({"cutoff": cutoff, "removed": restricted["n"] - restricted["used"],
                                "pass": bool(passes.all()), "details": dict(zip(["phase"] + NAMES,
                                [[float(a), float(b), bool(c)] for a, b, c in zip(delta, error, passes)])),
+                               "ward_aligned_uncut": float(aligned_full["rw"][0]),
                                "estimate": summary(restricted, target)})
     return {
         "N": n, "measurements": len(raw), "chunks": len(metas), "cpu_seconds": timing,
@@ -201,7 +208,6 @@ def shape_evidence():
         if len(raw):
             w = raw[:, 0] + 1j * raw[:, 1]
             v = raw[:, 6:]
-            # Match the post-HMC/pre-refresh Ward observation only in dimensional observables.
             c = iso_rows(Model(cfg["N"]), v[:, 1], 24011)
             output[name] = {"count": len(v), "distributions": distribution(v, w, c)}
     return output
