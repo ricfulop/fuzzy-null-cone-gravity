@@ -1,0 +1,63 @@
+{
+  "brief_sha256": "bb5c05a48623bf8b73bf8147e7aef336bbb90aace918bed0c5179d52140841c9",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "provenance": {
+    "X24C": "f1204b62d6071c3236149a2da9271d19e6a840e0",
+    "24C": "a52a69b8a7e3fded14c5124961e6089502ddfe5e",
+    "22A": "59057df3071b26d4353895ac8c842176f84aeb20",
+    "X22A": "e61f87c32ddef7b0eca56559013ad94a4357de92",
+    "24A_context_under_audit": "b7c3df6c02d5a1c54cf1f229498ca6e5b22897d7"
+  },
+  "matching": {
+    "equation": "sum(v_c ell_c) - sum(w_s x_s) = t = 2 pi (delta1-delta2, delta3-delta2)",
+    "ell": "ln(M_str/M_c) >= 0",
+    "splits": "|x_s| <= ln(10); diagnostic freedom for necessary conditions only",
+    "vector_multiplet_b_over_T": -3,
+    "vector_sensitivity_b_over_T": -2,
+    "MZ_GeV": 91.1876,
+    "MS_GeV": [10000000000, 1000000000000],
+    "g_str": [0.5, 1.2],
+    "g_str_reference": 0.7,
+    "alpha_s_centre_sigma": [0.118, 0.0009],
+    "mt_centre_sigma_GeV": [172.57, 0.29],
+    "mh_GeV": 125.1,
+    "MW_GeV": 80.3692,
+    "tan_beta_diagnostic": 1,
+    "running": "Top-matched two-loop SM and MSSM gauge, dominant third-family Yukawas, one-loop MS to DR. Compare X24C 1e11 one-variable replay and separately sample the joint end-point/crossed envelope including the M_S endpoints. Keep numerical coverage distinct from a rigorous continuum enclosure.",
+    "X24C_legacy_t_box": [["-13197/250", "-5977/125"], ["10931/1000", "583/40"]],
+    "X24C_exact_split_guard": "288/125"
+  },
+  "control": {
+    "g_s_primary": 1,
+    "g_s_sensitivity": 2,
+    "context_g_s": 0.3,
+    "context_min_curve_string_units": 1,
+    "Kaplunovsky_kappa": 0.43242,
+    "M_str_over_g_str_GeV": 527000000000000000,
+    "reference_supply": "X24C's flat shifted lattice and rho=(4 pi g_s^2/g_str^2)^(1/d). Keep separate from a calculated physical threshold or universal upper bound.",
+    "limits": ["E1", "E2", "P1", "E1+E2", "E1+P1", "E2+P1", "E1+E2+P1"],
+    "real_1D": "Separate sensitivity. No implied controlled Schoen Kähler trajectory.",
+    "coefficients": "Use equivariant projection of the relevant operators. Distinguish exact factor surrogates from full CY physical spectral data. No threshold parametrization fitted to the target.",
+    "positive": ["22B rational bound and independent LP", "BHOP legacy minmax via independent LP", "DKL eta product and asymptote", "Ross shifted-lattice relative case"],
+    "negative": ["uniform-scaling no-match", "fitted threshold rejected"]
+  },
+  "decision": {
+    "fail": "All enumerated complex degenerations have certified threshold bounds excluding matching at g_s <= 1. A joint separator with certified domain and spectral bounds counts as an exclusion.",
+    "pass": "One enumerated degeneration has derived thresholds and an explicit g_s <= 1 and moduli point that matches within the input envelope with no fitted spectrum, splittings or thresholds.",
+    "open": "All other cases including a massless/sector kernel without its required spectral limit, a heuristic cap, and a numeric apparent solution with unfrozen masses.",
+    "stage2": "Only after the Stage 1 result is available and is not GAUGE-FAIL (scoped). Screen gauge and character selection; separate absence of harmonic triplets from massive exchange.",
+    "strict_tier_A": "Grade from inherited exact obstruction to matter parity for the marked B-L-breaking spectrum (erratum 40).",
+    "M02": "Five evidence grades (freeze, operators, lifetimes, gauge, Higgs). Any FAIL gives M02-FAIL (scoped); all PASS gives M02-PASS; otherwise M02-CONDITIONAL.",
+    "reachability": "Synthetic derived explicit simultaneous match gives gauge PASS; all five PASS gives M02-PASS. Mutate one OPEN grade to FAIL to flip M02 verdict. Test rejection of fitted thresholds with every other witness field satisfied."
+  },
+  "budget": {
+    "local_core_hours": 3,
+    "stage1_core_hours": 2,
+    "stage2_core_hours": 1,
+    "max_job_core_minutes": 30,
+    "processes": 1,
+    "threads": 2,
+    "load_1m_max": 16,
+    "remote_USD": 0
+  }
+}
