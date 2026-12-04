@@ -1,0 +1,96 @@
+{
+ "cap36_Bprime": {
+  "log10_W0_unit_amplitude": {
+   "0.1": -2.117135721478719,
+   "0.2": -1.0585678607393596,
+   "0.3": -0.7057119071595731
+  },
+  "r1_max": 0.07758620689655173
+ },
+ "cap40": {
+  "log10_W0_unit_amplitude": {
+   "0.1": -2.352373023865243,
+   "0.2": -1.1761865119326216,
+   "0.3": -0.7841243412884146
+  },
+  "r1_max": 0.08620689655172414
+ },
+ "comparators": {
+  "1912.10047": {
+   "Q_covering": 248,
+   "provenance": "Q from printed M=(-16,50), K=(3,-4); r1 = smaller racetrack exponent as printed",
+   "r1": "3/10",
+   "rho": 0.0012096774193548388
+  },
+  "2107.09064_alternative": {
+   "Q_covering": 85,
+   "provenance": "exact; paper prints -M.K/2 = 83/2, vectors give 85/2",
+   "r1": "17/140",
+   "rho": 0.0014285714285714286
+  },
+  "2107.09064_main": {
+   "Q_covering": 112,
+   "provenance": "exact from printed kappa, M, K (Lean controlMain)",
+   "r1": "7/29",
+   "rho": 0.0021551724137931034
+  },
+  "2201.10581_eq_3_3": {
+   "Q_covering": 970,
+   "provenance": "Q from printed F=(39,-10), H=(-20,19); r1 as printed",
+   "r1": "19/60",
+   "rho": 0.00032646048109965636
+  }
+ },
+ "context": {
+  "denef_douglas_L_over_K": 0.21739130434782608,
+  "quotient_cap": 20,
+  "tadpole_conjecture_n_over_3": {
+   "complex_46": 15.333333333333334,
+   "real_92": 30.666666666666668
+  }
+ },
+ "required": {
+  "decades_short_at_gs_0p1": [
+   21.647626976134756,
+   33.64762697613476
+  ],
+  "min_r1_gs_le_0p3": 0.47550708035621003,
+  "r1_for_V_string_100": {
+   "chi_96_bare_gs0.05": 1.3033536143285445,
+   "chi_96_bare_gs0.1": 1.2242549720058309,
+   "chi_96_bare_gs0.2": 1.0767430834350213,
+   "chi_96_bare_gs0.3": 0.9370872251042902,
+   "chi_96_dressed_gs0.05": 0.970020280995211,
+   "chi_96_dressed_gs0.1": 0.8909216386724976,
+   "chi_96_dressed_gs0.2": 0.7434097501016881,
+   "chi_96_dressed_gs0.3": 0.6037538917709568,
+   "chi_hat_56_bare_gs0.05": 1.1831578393888267,
+   "chi_hat_56_bare_gs0.1": 1.1025550177360812,
+   "chi_hat_56_bare_gs0.2": 0.951878536091651,
+   "chi_hat_56_bare_gs0.3": 0.8088404136895433,
+   "chi_hat_56_dressed_gs0.05": 0.8498245060554932,
+   "chi_hat_56_dressed_gs0.1": 0.7692216844027477,
+   "chi_hat_56_dressed_gs0.2": 0.6185452027583176,
+   "chi_hat_56_dressed_gs0.3": 0.47550708035621003
+  },
+  "r1_for_brief_window_gs_0p1": [
+   0.8795227186553135,
+   1.3192840779829702
+  ],
+  "rho_needed_factor_over_best": {
+   "brief_window_high": 15.303695304602453,
+   "brief_window_low": 10.202463536401636,
+   "most_favourable": 5.515882132132036
+  }
+ },
+ "rho_max": 0.0021551724137931034,
+ "scaling": {
+  "K_doubled_rho": "1/464",
+  "K_scaling_invariant": true,
+  "M_doubled_rho": "1/1856",
+  "M_scaling_quarter": true,
+  "pfv_preserved": true,
+  "rho": "1/464"
+ },
+ "verdict": "OPEN (no certified infeasibility); comparator estimate disfavours the needed slope by a factor >= 5.5 in rho"
+}

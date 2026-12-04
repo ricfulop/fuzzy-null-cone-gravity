@@ -1,0 +1,18 @@
+id	methodological_decision	basis_or_limit
+X01	Transcribe Eq. (11.5), Table 14 rows 1-5 (with printed q-expansions) and Table 15 rows 1-3 directly from the arXiv:2604.07950v2 LaTeX source	Independent of the 23B inputs; eprint and PDF hashes recorded in x23b_results.json provenance
+X02	Fix the row/column orientation of every printed matrix by reproducing the printed q-expansion	The transposed reading also passes the basis rules but fails the printed coefficients for all five Table 14 rows
+X03	Project Ramond zero modes by explicit state enumeration with Clifford blocks for unpaired periodic reals, in a new core (ffcore.py)	No 23B code imported or copied; 23B's character projection is a separate method
+X04	Explain the factor of two by the F2-rank of the nine generators restricted to the 24 periodic reals of each b_i	Rank 6 gives 2^(12-6) = 64 states; the Eq. (11.1) basis gives rank 7 and 32 states; certified in X23B.lean
+X05	Run the family count on all eight printed matrices and on random consistent GGSO matrices of the same basis	Covers the orchestrator's A13 request (T14-1, T14-2, T15-1) and the basis-wide question
+X06	Count gauge vectors in every massless sector rather than in NS only	Detects the hidden SO(8)^2 enhancement supplied by the 1+b1+b2+b3+alpha+beta+gamma+delta sector in T14-2..5
+X07	Evaluate Lambda as width-one strip with x-average before the cusp integral plus the curved cell, coefficient cut 10, cross-checked by Gauss-Legendre on the curved cell	Prefactor -1/(2(2pi)^4) from arXiv:2408.03928 Eq. (5.1); numerical, not interval-certified
+X08	Test the printed Lambda convention by truncation to the printed q-expansion terms and by exhaustive subset and sign-flip searches for row 1	Display truncation reproduces T14-2..4, T15-2 and T15-3 to four decimals and T14-5 within 8.2e-5; row 1 misses by 1.8e-3 and no subset or flip of up to three terms gives its -0.0280
+X09	Use the 23B breaking-lattice data as data only, copied with a provenance line, and recompute Smith and Hermite forms with own code	The brief allows copying data with provenance; no 23B module is imported
+X10	Test NS-sector neutral scalars for phase independence over 60 random consistent GGSO matrices	One NS signature across all samples makes the six marginal directions basis-wide
+X11	Separate N=1 from N=0 in the a00 scan by counting massless gravitino helicity states in the S sector	Coefficient vanishing alone does not identify supersymmetry
+X12	Keep the dilaton verdict scoped to the one-loop origin patch and treat genus-two terms as not computable here	The stop criterion asks for an explicit closed potential; tadpoles and Fischler-Susskind shifts are not derived
+X13	Lean certifies finite arithmetic only, with its input block regenerated from Python and compared byte for byte	Lean proves no projection formula, amplitude or gravitational statement
+X14	Grade M2 as MINOR and relabel 23B's m1 as VERIFIED_PASS	23B's Lambda is correct and the sign is robust; m1 records a verified result, not a defect
+X15	Recommend KILL for the Eq. (11.5) Class 3 sub-family with no HOLD computation	C2 fails for every consistent GGSO matrix of the basis by a certified parity argument; banking the strike is the orchestrator's decision
+X16	Replay the 23B suite in a separate scratch clone of a1c112b and never in this folder	Keeps the audit code free of 23B code while still checking 67 tests, Lean and 3 mutations
+X17	One local process, at most two BLAS threads, load checked before each job	Brief section B: 8 core-hour cap, no job over 30 core-minutes, zero remote spend

@@ -1,0 +1,49 @@
+{
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "theorems": {
+    "chowFunctionalChecks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "tripleIntersectionChecks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "c2Pairings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "delPezzoNumericalChecks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coveringTadpoleChecks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "sorry": 0,
+  "mutations": {
+    "ambient_integration": {
+      "expected_failed_theorem": "chowFunctionalChecks",
+      "exit_code": 1,
+      "first_error": "109:58: error: Tactic `decide` proved that the proposition"
+    },
+    "del_pezzo_h11": {
+      "expected_failed_theorem": "delPezzoNumericalChecks",
+      "exit_code": 1,
+      "first_error": "139:36: error: Tactic `decide` proved that the proposition"
+    },
+    "visible_ch2": {
+      "expected_failed_theorem": "coveringTadpoleChecks",
+      "exit_code": 1,
+      "first_error": "151:29: error: Tactic `decide` proved that the proposition"
+    }
+  }
+}

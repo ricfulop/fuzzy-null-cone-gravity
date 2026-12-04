@@ -1,0 +1,20 @@
+id	subject	label_23E	audit_label	evidence	statement
+J00	design gate and reachability	VERIFIED_PASS	VERIFIED_PASS	certified	Frozen gate unchanged 96276c1..69abfc4; synthetic PASS/FAIL/OPEN/GO/STOP all reachable.
+J01	smooth dP5 slices	VERIFIED_PASS	VERIFIED_PASS	certified	Inherited from X23C 985ce89 (independent); Picard/involution data recomputed here.
+J02	root sum	OPEN	OPEN	heuristic	Still OPEN; sharpened by A03 (3 x 8 spin-structure split, Jacobi cancellation risk).
+J03	Junghans bound for Model I	MAJOR	VERIFIED_PASS	certified	Eq. (3.1) replayed: V_s < 0.0085962 / 4.4013 (|chi-hat| 56), 0.014736 / 7.5450 (|chi| 96).
+J04	Table 4 replay and Eq. (5.48)	MINOR	VERIFIED_PASS	numerical	All 10 Table 4 rows replayed from the explicit potential; (5.48) symbolic F_up is low by sqrt 2.
+J05	AdS stationarity and Hessian	VERIFIED_PASS	VERIFIED_PASS	numerical	tau_E 2.80154 / 3.98829; scaled Hessian diag 121.79 / 211.41, Schur 0.8147 / 0.9840, all eigenvalues > 0.
+J06	AdS control grading	MAJOR	MAJOR	certified	Numbers verified, grading wrong: W0-inherited FAIL is self-inflicted (V ~ W0); the parametric stretch failure is decisive and meets the frozen ads_control FAIL text, yet was rolled to OPEN.
+J07	published hidden-sector Hessian	MAJOR	VERIFIED_PASS	certified	FI ~ (2 n_b - 1) t_b never vanishes for integral n_b; brane moduli flat (Junghans Sec. 7).
+J08	D-flat alternative B' = D5/2	OPEN	OPEN	certified	Genuine (gauge-invariant worldvolume flux changes), costs 4 covering units, inherits the stretch FAIL.
+J09	PFV conditions and reach	OPEN	OPEN	estimate	Conditions correctly stated; reach uncertified; see A02 for the quantitative estimate.
+J10	2107.09064 control	VERIFIED_PASS	VERIFIED_PASS	numerical	Exact PFV data, Lean-checked; one-field solve reproduces 23E's |W0| to 1e-7 and anc W_0 to 7.7e-7.
+J11	housekeeping and C4 tiers	MINOR	VERIFIED_PASS	certified	15 committed files, no ancillary data or PDFs; C4 tiers A/B OPEN; caps stated.
+A01	target-b rollup and GO	-	CRITICAL	certified	ads_verdict 'OPEN' is a hard-coded literal; under the frozen criteria target b is FAIL, and FAIL/FAIL gives STOP, so the GO recommendation contradicts 23E's own stop rule.
+A02	PFV reachability estimate	-	MAJOR	estimate	Best published rho = r1/Q = 2.16e-3 gives r1 <= 0.086 at Q <= 40; the AdS branch needs r1 >= 0.48 (g_s <= 0.3): 5.5x-15x beyond every comparator. 23E's 'weak evidence for reachability' is inverted.
+A03	root-sum cancellation risk	-	OPEN	heuristic	Roots split 8:8:8 onto the three nontrivial 2-torsion points of C (even spin structures); Jacobi's identity cancels GSO-signed theta^4 sums and no nonzero combination is SL(2,Z)-covariant.
+A04	2107.09064 second-vacuum charge	-	MINOR	certified	Printed -M.K/2 = 83/2 is a misprint; the vectors give 85/2 (17 mobile + half D3). 23E copied 83.
+A05	ancillary W_0 / g_s convention	-	MINOR	numerical	W_0.dat and g_s.dat equal the dW = 0 flux solve (7.7e-7, 0.0111191); the 1.03e-4 offset is the Kaehler-derivative convention, not a KKLT shift as 23E states.
+A06	Model I Table 4 rounding	-	MINOR	numerical	Row chi = -96, g_s = 0.05 prints W0/A = 1.05e-19; replay gives 1.041e-19 (all other entries <= 0.19%).
+A07	integral monodromy of the control frame	-	VERIFIED_PASS	certified	T_b in Sp(12, Z) for b = 1..5 with a_ab, c_a/24 of Eq. (2.5); exact, about 1 CPU-second.

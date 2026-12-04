@@ -1,0 +1,88 @@
+{
+  "09d4eb3": {
+    "subject_sha": "09d4eb355671b97fb4e11a87448c7aac029cee25",
+    "files": 14,
+    "publisher_pdfs": 0,
+    "base_data_sha256": null,
+    "pytest_passed": 6,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "pytest_warnings": 0,
+    "pytest_tests": [
+      "test_c04_edge_cases.py::test_geometry_method1_equals_method2",
+      "test_c04_edge_cases.py::test_tests_a_b_c_d_exact_replay",
+      "test_c04_edge_cases.py::test_rem310_survivor_exact_replay",
+      "test_c04_edge_cases.py::test_handoff_field_mutations_rejected",
+      "test_c04_edge_cases.py::test_lean_compiles_cleanly_and_rejects_mutations",
+      "test_c04_edge_cases.py::test_hygiene_and_quarantine"
+    ],
+    "lean_theorems": 18,
+    "lean_warnings": 0,
+    "lean_sorry": 0,
+    "lean_live_mutations": 6,
+    "lean_axiom_lines": [
+      "'c04_neg1_neg1_farkas' depends on axioms: [propext, Quot.sound]",
+      "'c04_qline_quadratic_min' depends on axioms: [propext, Quot.sound]",
+      "'c04_tree_yukawa_udd_dichotomy' depends on axioms: [propext, Quot.sound]",
+      "'fn_s_minus_down_forces_udd_tree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'y31_rem1_farkas' depends on axioms: [propext, Quot.sound]",
+      "'y31_rem3_farkas' depends on axioms: [propext, Quot.sound]",
+      "'y31_rem8_farkas' depends on axioms: [propext, Quot.sound]",
+      "'y31_rem310_farkas' depends on axioms: [propext, Quot.sound]",
+      "'rem310_selection_rules' does not depend on any axioms",
+      "'rem310_anomaly_cancellation' does not depend on any axioms"
+    ],
+    "handoff_coverage": {
+      "leaves_tested": 29,
+      "escaped": [
+        "base_commit",
+        "lean_verification.stdout",
+        "test_c_s_minus_fails_c4_reason",
+        "track"
+      ]
+    }
+  },
+  "a82e93e": {
+    "subject_sha": "a82e93e60a5dc447001f8ffa71c2ba464d513e97",
+    "files": 12,
+    "publisher_pdfs": 0,
+    "base_data_sha256": "1969e65b2e1694accdeb0a1b803c02b2b96a29c65dca5df2084fee666f53bbff",
+    "pytest_passed": 4,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "pytest_warnings": 0,
+    "pytest_tests": [
+      "test_rem310_flux_screen.py::test_chow_flux_and_pointfibre_exact_replay",
+      "test_rem310_flux_screen.py::test_handoff_field_mutations_rejected",
+      "test_rem310_flux_screen.py::test_lean_compiles_cleanly_and_rejects_mutations",
+      "test_rem310_flux_screen.py::test_hygiene_and_quarantine"
+    ],
+    "lean_theorems": 10,
+    "lean_warnings": 0,
+    "lean_sorry": 0,
+    "lean_live_mutations": 6,
+    "lean_axiom_lines": [
+      "'rem310_chi_formula_sage410' does not depend on any axioms",
+      "'rem310_chi_formula_p3' does not depend on any axioms",
+      "'rem310_hirzebruch_f1_normal_and_wu' does not depend on any axioms",
+      "'rem310_sage410_erratum26_obstructed' depends on axioms: [propext, Quot.sound]",
+      "'rem310_p3_erratum26_obstructed' depends on axioms: [propext, Quot.sound]",
+      "'rem310_sage410_tadpole_univ_obstructed' depends on axioms: [propext, Quot.sound]",
+      "'rem310_exotic_chi_lower_bound' depends on axioms: [propext, Quot.sound]",
+      "'rem310_exotic_pair_constraint' depends on axioms: [propext, Quot.sound]",
+      "'rem310_universal_k3_erratum26_divisors' depends on axioms: [propext, Quot.sound]",
+      "'rem310_universal_k3_erratum26_and_tadpole' depends on axioms: [propext, Quot.sound]"
+    ],
+    "handoff_coverage": {
+      "leaves_tested": 41,
+      "escaped": [
+        "base_commit",
+        "erratum26_surface",
+        "input_source_commit",
+        "lean_verification.stdout",
+        "model",
+        "track"
+      ]
+    }
+  }
+}
