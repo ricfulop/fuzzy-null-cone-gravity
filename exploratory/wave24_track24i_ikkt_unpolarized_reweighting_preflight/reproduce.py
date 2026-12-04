@@ -14,6 +14,7 @@ from verdict import task_verdicts, verdict
 
 DESIGN_SHA = "1915194b37e28138fa8b65293c31a72b4fb8b1d3"
 SOURCE_SHA = "0dc29b764808b2cd6db79496c00183ec5750771a"
+RUN_ID = "b2316883-8791-455f-8325-1579ee147d00"
 ALL_SEVERITIES = ("CRITICAL", "MAJOR", "MINOR", "VERIFIED_PASS", "OPEN")
 
 
@@ -111,8 +112,9 @@ def checksums():
 
 
 def build_handoff(cal, su4, result, chain_hashes):
-    sources = ["design_gate.json", "kernel/cross_checks.json", "calibration.json", "su4.json",
-               "shape.json", "results.json", "next_step.md", "provenance.json", "literature.tsv"]
+    sources = ["design_gate.json", "archive_log.json", "kernel/cross_checks.json", "calibration.json",
+               "runtime_projection.json", "su4.json", "shape.json", "results.json", "next_step.md",
+               "provenance.json", "literature.tsv"]
     citations = {path: digest(ROOT / path) for path in sources if (ROOT / path).is_file()}
     summaries = {}
     for key, record in ({n: cal[n] for n in ("su2", "su3")} | su4["chains"]).items():
@@ -126,6 +128,7 @@ def build_handoff(cal, su4, result, chain_hashes):
     return {
         "track": "24I", "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
         "design_commit": DESIGN_SHA, "kernel_source_commit": SOURCE_SHA,
+        "measurement_run": RUN_ID,
         "verdict": result["verdict"], "grades": result["grades"], "tasks": result["tasks"],
         "severity": result["severity"], "link2_status": result["link2_status"],
         "gate4_scope": "Massless finite-N method evidence; no closure of the nonperturbative UV gate",

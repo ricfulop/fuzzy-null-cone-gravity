@@ -185,12 +185,18 @@ def distribution(values, w, control):
             low, high = low - .005, high + .005
         bins = np.linspace(low, high, 65)
         real_total = w.real.sum()
+        pq = np.histogram(values[:, j], bins=bins)[0] / len(values)
+        iso = np.histogram(control[:, j], bins=bins)[0] / len(control)
+        rw = (np.histogram(values[:, j], bins=bins, weights=w.real)[0] / real_total
+              if abs(real_total) > 1e-12 else None)
         out[name] = {
             "edges": bins.tolist(),
-            "pq_mass": (np.histogram(values[:, j], bins=bins)[0]/len(values)).tolist(),
-            "control_mass": (np.histogram(control[:, j], bins=bins)[0]/len(control)).tolist(),
-            "rw_mass": (np.histogram(values[:, j], bins=bins, weights=w.real)[0] / real_total).tolist()
-            if abs(real_total) > 1e-12 else None,
+            "pq_mass": pq.tolist(), "control_mass": iso.tolist(),
+            "rw_mass": rw.tolist() if rw is not None else None,
+            "max_cumulative_difference_from_control": {
+                "pq": float(np.max(np.abs(np.cumsum(pq - iso)))),
+                "rw": float(np.max(np.abs(np.cumsum(rw - iso)))) if rw is not None else None,
+            },
         }
     return out
 

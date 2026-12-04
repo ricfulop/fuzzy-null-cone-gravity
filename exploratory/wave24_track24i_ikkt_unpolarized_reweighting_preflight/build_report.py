@@ -149,13 +149,30 @@ def build():
     else:
         lines.extend([f"Calibration projection **OPEN**. {projection['reason']}.", ""])
     if any(c["measurements"] for _, c in chain_names[2:]):
+        shape = read("shape.json")
         lines.extend([
             "![Massless SU(4) cumulative gap and radius distributions](figures/massless_su4_shapes.png)",
             "",
             "The figures are descriptive empirical cumulative masses, with a single separate series per start. "
             "The underlying 64-bin histograms include all ten ordered eigenvalues, both gaps and the commutator ratio. "
             "Their raw row data are hashed, and dispersion of each ensemble mean is given in the chain summaries. "
-            "The synthetic control matches the radius of each observed configuration by construction.",
+            "The synthetic control matches the radius of each observed configuration by construction. "
+            "For every observable the shape file includes the largest absolute cumulative difference from the control at the common bin edges. "
+            "The gap examples below are descriptive distances without a significance test.",
+            "",
+            "| Shape data | Gap 3 distance, pq / reweighted | Gap 4 distance, pq / reweighted |",
+            "|---|---:|---:|",
+        ])
+        for key, name in (("polarized_su3", "Polarized SU(3)"), ("polarized_su4", "Polarized SU(4)"),
+                          ("su4_spread", "Massless SU(4), spread"),
+                          ("su4_commuting", "Massless SU(4), near commuting")):
+            if key in shape:
+                differences = [shape[key]["distributions"][gap]["max_cumulative_difference_from_control"]
+                               for gap in ("gap3", "gap4")]
+                entries = [" / ".join(f"{s[method]:.3f}" if s[method] is not None else "—"
+                                      for method in ("pq", "rw")) for s in differences]
+                lines.append(f"| {name} | {entries[0]} | {entries[1]} |")
+        lines.extend([
             "",
             "| Chain | Split-half traversals | Radius median | Radius 99% | Maximum radius | Max accepted-path step phase |",
             "|---|---|---:|---:|---:|---:|",
@@ -166,6 +183,14 @@ def build():
                 lines.append(f"| {name} | {c['traversals_by_half']} | {q['0.5']:.4f} | {q['0.99']:.4f} | "
                              f"{q['1']:.4f} | {c['path_steps']['abs_max_increment']:.3f} rad |")
         lines.append("")
+        path_counts = [c.get("path_steps", {}).get("accepted_paths_with_increment_ge_pi_over_two", 0)
+                       for _, c in chain_names[2:]]
+        lines.extend([
+            f"Production monitoring found {path_counts[0]} and {path_counts[1]} accepted SU(4) paths with a "
+            "$\\pi/2$ or larger increment between integration nodes. These intervals do not resolve winding. "
+            "Every measurement uses its directly evaluated endpoint Pfaffian, so the weights do not depend on discrete winding.",
+            "",
+        ])
         paired = su4["start_z"]
         if paired:
             worst = max((v, k) for k, v in paired.items() if v is not None)

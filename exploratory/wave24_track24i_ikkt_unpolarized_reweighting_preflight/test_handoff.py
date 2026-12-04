@@ -15,18 +15,18 @@ from storage import DESIGN, ROOT, TOKEN
 from verdict import verdict
 
 
-def leaf_paths(doc, path=()):
+def field_paths(doc, path=()):
+    if path:
+        yield path
     if isinstance(doc, dict) and doc:
         for key, value in doc.items():
-            yield from leaf_paths(value, path + (key,))
+            yield from field_paths(value, path + (key,))
     elif isinstance(doc, list) and doc:
         for index, value in enumerate(doc):
-            yield from leaf_paths(value, path + (index,))
-    else:
-        yield path
+            yield from field_paths(value, path + (index,))
 
 
-PATHS = list(leaf_paths(read("wave24_handoff.json")))
+PATHS = list(field_paths(read("wave24_handoff.json")))
 
 
 @pytest.fixture(scope="session")
@@ -46,7 +46,7 @@ def match(given, recomputed):
 
 
 @pytest.mark.parametrize("path", PATHS, ids=["/".join(map(str, p)) for p in PATHS])
-def test_reject_every_handoff_leaf_mutation(expected, path):
+def test_reject_every_handoff_field_mutation(expected, path):
     handoff = read("wave24_handoff.json")
     mutated = copy.deepcopy(handoff)
     parent = mutated
@@ -63,6 +63,10 @@ def test_replay_headlines(evidence, expected):
                       ("wave24_handoff", expected), ("chain_sha256", checksums())):
         match(read(name + ".json"), doc)
     assert results["verdict"] == verdict(results["grades"])
+    assert cal["projection"] == read("runtime_projection.json")
+    if results["verdict"] == "REWEIGHT-GO":
+        assert verdict(results["grades"] | {"phase": "FAIL"}) == "REWEIGHT-NO-GO"
+        assert verdict(results["grades"] | {"blocks": "FAIL"}) == "REWEIGHT-MARGINAL"
     assert results["budget"]["caps_pass"]
     if results["grades"]["shape"] == "PASS":
         shape = read("shape.json")
@@ -127,6 +131,12 @@ def test_distribution_normalizations():
                 if mass is not None:
                     assert len(mass) == 64 and abs(sum(mass) - 1) < 1e-10
                     assert name == "rw_mass" or min(mass) >= 0
+            for name in ("pq", "rw"):
+                mass = record[name + "_mass"]
+                if mass is not None:
+                    distance = max(abs(x) for x in np.cumsum(
+                        np.array(mass) - record["control_mass"]))
+                    assert abs(distance - record["max_cumulative_difference_from_control"][name]) < 1e-12
 
 
 def test_su2_analytic_phase_and_relative_modulus():
