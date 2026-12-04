@@ -1,0 +1,18 @@
+id	choice	rationale
+D01	Read Track 23F and Audit X23D only as data through git show (witness supports, D1 exponents); import none of their code	Brief rule; independence of the audit engine
+D02	Rebuild the spectrum from Eqs. (E.1)-(E.5) with vacuum coefficient 1/2 and the trace T as the anomalous direction (q_anom(phi1) = 4)	Gives 92 irreps and 178 weights and reproduces every printed U(1) column of Table E.2 with one global sign; erratum 4 (never trust a printed table)
+D03	Scan all 4096 discrete parts and all Cartan lifts for each distinct frozen stratum and both prescriptions	Stronger than the recorded-element check; integer left-kernel solvability is exact for every lift at once
+D04	Test the complete invariant condition by adding the two Pluecker-forced cross-baryon pairs	Invariants separate closed orbits, so every nonzero invariant must be neutral; the three-term Pluecker relation forces one cross pair to be nonzero
+D05	Component-level search: one weight component per field over the 91 Y-neutral SM-singlet components, FI-seeded randomised greedy, seeds recorded	Off-diagonal D-terms vanish with one component per field, so D-flatness with the FI term is an exact Cartan statement; the remnant condition becomes elementary and exact
+D06	Grade C2 (N_H = 1, no light triplets) on witnesses by exact stabiliser-lattice bounds (all orders), plus dressed numeric ranks to degree 6 for Higgs bound 6	A non-membership in the integer span of the support characters forbids an entry at every order; a bound of 6 needs the dressed rank to decide whether a Higgs pair stays light
+D07	Run a vacuum-independent remnant-level C2 screen over every remnant element of the group	Separates obstructions forced by the symmetry group from obstructions of the particular supports found
+D08	Run two C2-targeted Z4R campaigns that force the remnant to allow a rank-(5,3) Higgs and triplet pattern	The remnant-level screen allows such patterns, so the targeted search is the cheapest direct test of the escape
+D09	Regrade F04 from MAJOR to MINOR	The degree-7 triplet mass is confirmed and matches the source's (3.5); its only consequence (the frozen total-degree-6 M2 rule fails the published control) is moot because S1 fails first
+D10	Grade F06 OPEN, replayed but not re-derived	Anomaly residues of lifts that cannot fix the frozen VEVs do not affect any verdict; the budget went to the escape search
+D11	Treat D4 fixed-point permutations as unable to supply a strict matter parity or Z4R	A matter parity or Z4R acts as one scalar on all 15 matter multiplets, so its permutation part is trivial and it lies in X23D's abelian group
+D12	Read the 1102.3595 Z2 charges from its printed Table 3.2 and derive the rank-2 bound from the block structure	The bound follows from the parity pattern alone; the table itself is not recomputed (erratum 4 caveat recorded in the report)
+D13	Lean checks integer arithmetic on exported data, the Pluecker identity by grind and explicit forbidding elements; five live mutations	Physics content (rows, characters) is established in Python and the report, as in Track 23F
+D14	Compute every top-level verdict in verdict.py from per-item grades and measured counts, with grade-flip and count-flip tests	Erratum 51
+D15	Replay Track 23F serially in a throwaway clone at aa6aaba	Hygiene probe; one compute process at a time
+D16	Recommend, do not decide	Brief rule; the orchestrator adopts or rejects the scoped strike and the user owns any heterotic-branch pivot
+D17	Use the program Core Link 3 gate labels: C2 = three generations, N_H = 1 and zero light exotics; C3 = rank-3 Yukawas, hierarchies and CKM	The Higgs and triplet mass tests on witnesses are C2 tests; the 1102.3595 rank-2 handicap is a C3 question (brief, Core Links)
