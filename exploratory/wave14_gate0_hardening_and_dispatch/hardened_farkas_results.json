@@ -1,0 +1,68 @@
+{
+  "module": "export_hardened_farkas_wave14",
+  "elapsed_sec": 55.812158823013306,
+  "lean_compile_sec": 49.847553730010986,
+  "S_A": 1000000000000000,
+  "S_Y": 1000000000000,
+  "system_dims": {
+    "m": 45,
+    "n_sc": 1867,
+    "n_cp": 783
+  },
+  "positive_feasible_vs_control": {
+    "status": "Solved",
+    "t_margin": -0.17128914652470886,
+    "min_sc": -0.17128914679309032,
+    "min_psd": -0.34257831460977606,
+    "primal_infeasible_certificate_exists": false
+  },
+  "certificates": {
+    "neg_wrong_sign_pole": {
+      "clarabel_status": "AlmostSolved",
+      "clarabel_t_margin": 0.005037464495797922,
+      "n_nn": 1869,
+      "n_psd": 783,
+      "eA_int": 1,
+      "eB_int": 1,
+      "exact_max_frac_err_A": 0.9704585075960495,
+      "exact_max_frac_err_B": 0.46514052250086024,
+      "y_l1_str": "3700919332000",
+      "b_dot_y_str": "-154856655591609901284530845",
+      "b_ball_margin_str": "3700919332000",
+      "rhs_headroom_over_ball": 41842753570076.98,
+      "min_sc_safety_over_ball": 210781385070.0297,
+      "min_psd_safety_over_ball": 210781385608.4273,
+      "raw_fraction_verified": {
+        "raw_exact_b_dot_y": -154856655591.60986,
+        "raw_exact_min_nn": 780084902.8313425,
+        "raw_exact_min_psd_u": 1560175352.7432568,
+        "raw_exact_min_psd_rel_slack": 0.05517135424382754
+      },
+      "lean_theorem": "Wave14Farkas.neg_wrong_sign_pole_ball_infeasible"
+    },
+    "neg_outside_g0_50": {
+      "clarabel_status": "Solved",
+      "clarabel_t_margin": 133.81320092572656,
+      "n_nn": 1867,
+      "n_psd": 783,
+      "eA_int": 1,
+      "eB_int": 1,
+      "exact_max_frac_err_A": 0.9704585075960495,
+      "exact_max_frac_err_B": 0.5585393816691067,
+      "y_l1_str": "8735632406343",
+      "b_dot_y_str": "-1000000290443590273661",
+      "b_ball_margin_str": "8735632406343",
+      "rhs_headroom_over_ball": 114473714.54383583,
+      "min_sc_safety_over_ball": 15318089722.351313,
+      "min_psd_safety_over_ball": 15318089720.351313,
+      "raw_fraction_verified": {
+        "raw_exact_b_dot_y": -1000000.2900117895,
+        "raw_exact_min_nn": 133813200.98181939,
+        "raw_exact_min_psd_u": 284279795.7199165,
+        "raw_exact_min_psd_rel_slack": 0.0020021142430420766
+      },
+      "lean_theorem": "Wave14Farkas.neg_outside_g0_50_ball_infeasible"
+    }
+  },
+  "lean_axioms_stdout": "'Wave14Farkas.neg_wrong_sign_pole_ball_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Wave14Farkas.neg_outside_g0_50_ball_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}

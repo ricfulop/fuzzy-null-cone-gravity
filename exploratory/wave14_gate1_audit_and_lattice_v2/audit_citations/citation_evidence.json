@@ -1,0 +1,77 @@
+{
+  "retrieved_utc": "2026-12-02",
+  "audited_commit": "d0e2d6f",
+  "audited_file": "paper2/paper2_einstein_gravity.tex",
+  "sources": {
+    "arXiv:2608.27543v2": {
+      "exists": true,
+      "title": "Reverse Physics for Quantum Mechanics",
+      "authors": "G. Carcassi, T. Thrien, C. A. Aidala",
+      "version_stamp": "arXiv:2608.27543v2 [quant-ph] 20 Sep 2026 2",
+      "retrieval": "alphaXiv full text"
+    },
+    "arXiv:2611.40005v1": {
+      "exists": true,
+      "title": "A unified variational framework for conservative and nonconservative dynamics of classical systems",
+      "authors": "G. Carcassi, J. J. Kolumban, C. A. Aidala",
+      "retrieval": "alphaXiv full text"
+    },
+    "AidalaWayneState2026": {
+      "exists": true,
+      "title_page": "From Laws to Physical Assumptions / Christine A. Aidala / Physics and Astronomy Department Colloquium, Wayne State University",
+      "pdf_creation_date": "2026-10-23",
+      "pdf_sha256": "90e185386211b46bb2646fb0883df9fac53ece59bc2a69629dd3fa776e19ccdf",
+      "retrieval": "https://assumptionsofphysics.org/presentations/20261022-WayneState.pdf, pdftotext"
+    }
+  },
+  "source_quotes": {
+    "Thm11": "Condition CL-HBAR (Small ¯h). The value of the constant ¯h can be considered small for the problems at hand. Condition CL-HENT (High entropy). The entropy can be considered high for the problems at hand. Condition CL-CST (Classical limit). The system can be approximated by a classical system for the problems at hand. Theorem 11. Over QSTO:H+1DOF, the conditions CL-HBAR, CL-HENT and CL-CST are equivalent. This is an e",
+    "Thm7_and_BR_defs": "Condition BR-BORN (Conditional expectation from Born rule). The conditional probability p : P × P → [0, 1] is given by the Born rule. That is, p(ψ|ϕ) = 〈ϕ|ψ〉〈ψ|ϕ〉 〈ψ|ψ〉〈ϕ|ϕ〉 . Condition BR-ENT (Von Neumann entropy). The entropy function S : D → [0, +∞] is given by the von Neumann entropy S(ρ) = − tr(ρ log ρ). Condition BR-ORME (Orthogonality is mutual exclusivity). Orthogonal states are mutually exclusive. Theorem 7. Over QE-DENS+[B]MUTEX+[B]PMIX, conditions BR-BORN, BR-ENT and BR-ORME are equivalent. Moreover, BR-BORN is independent of QE-DENS+[B]MUTEX+[B]PMIX. This type of result is charac",
+    "Thm9": "Theorem 9. Over QSTO:H, conditions EQ-MEAS, EQ-LIND and EQ-HS are equivalent. Over QSTO:H constrained by [B]FINENT, condition EQ-KL is also equivalent to the others. 11 of 17 A nonselective",
+    "QSTO_H": "Condition QSTO:H (Quantum states and observables). The state space of a quantum system is repre- sented by the projective space P (H) of a separable complex Hilbert space H. The ensemble space is represented by the density operators D(H). Observables are represented by self-adjoint operators. The conditional prob- ability is giv",
+    "B_conditions": "Condition [B]COBS (Continuity of measurable quantities). Small state changes lead to small changes of measurable quantities. That is, the expectation of a quantity is a continuous function of the state. Condition [B]WDQ (Measurable quantities well-defined in all frames). All states can equivalently be expressed in all frames. That is, if a quantity is well-defined in one frame, the corresponding quantity in another frame will be well-defined. Condition [B]STDIST (Distinguishability of different systems). Different physical systems have a differ- ent math",
+    "Thm3": "Theorem 3 (Unphysicality of Hilbert spaces in quantum mechanics). Condition QSTO:H is inconsistent with [B]COBS, [B]WDQ and [B]STDIST. Since",
+    "Thm4": "Theorem 4 (Partial physicality of quantum vector spaces). Condition QSTO:V implies [B]COBS, [B]WDQ and [B]STDIST. Note t",
+    "CKA_abstract": "In previous work we showed how the principle of stationary action can be understood both phys- ically and geometrically as requiring the count of configurations to be conserved over phase space extended by time. In this work we show that the variational principle can be extended to the non- conservative case by noticing that, even in this case, the two-form that quantifies the configuration flux must always give zero",
+    "slide67": "The problem with counting on the continuum ... Quantum mechanics => lower bound on #conf (entropy) on continuous DOF",
+    "slide68": "Conjecture: quantum gravity => lower bound on DOF count ... #DOFs ~ Spatial volume ... Distant points: additive, independent DOFs ... Close points: DOFs not independent (sub-additive) ... Does lower bound on DOF count require an equally severe revisitation of space-time?"
+  },
+  "paper2_claims": {
+    "line314": "\\paragraph{Reverse-Physics positioning: resolving \\texttt{QSTO:H} frame-dependence (\\texttt{[B]WDQ}).} In the Reverse-Physics axiomatization of quantum mechanics due to Carcassi, Thrien, and Aidala~\\cite{CarcassiThrienAidala2026} (Theorems~3 and~4, pp.~5--6), combining deterministic classical state evolution with Heisenberg-picture discrete-spectrum quantization (\\texttt{QSTO:H}) is mutually inconsistent with classical observation (\\texttt{[B]COBS}), frame-covariance under boost/canonical transformations (\\texttt{[B]WDQ}), and sharp-state distinguishability (\\texttt{[B]STDIST}), forcing either non-covariant frame selection or infinite state entropy unless one passes to the smooth/continuous ",
+    "line583": "\\paragraph{Reverse-Physics positioning: Type~$\\mathrm{II}_1$ resolution of \\texttt{[B]FINENT} without \\texttt{BR-ORME}.} Seen through Theorems~7 and~9 of~\\cite{CarcassiThrienAidala2026} (pp.~8--10), non-gravitational Hilbert-space quantization isolates an infinite-entropy instability whenever Born-rule / pure minimal rank-1 assumptions (\\texttt{BR-BORN}, \\texttt{BR-ORME}) are combined with finite-entropy regularity (\\texttt{[B]FINENT}) across unbounded radiation modes, directly mirrored in the $3.79\\times$ linear divergence $S_{\\mathrm{bare}} = 4.094 \\to 15.525$ above. Dressing the multi-mode algebra by our smooth-Gamma Type~$\\mathrm{II}_1$ observer-clock crossed product cures this pathology identically ($\\Delta S_{\\mathrm{II}_1} = -0.08854 \\le 0$): ",
+    "line758": "Carcassi, Thrien, and Aidala~\\cite{CarcassiThrienAidala2026} (Theorem~11, p.~12; together with the conservative/nonconservative variational framework~\\cite{CarcassiKolumbanAidala2026}) establish an exact logical equivalence between Planck-scale quantization (\\texttt{CL-HBAR}) and strict non-negativity of continuous phase-space entropy (\\texttt{CL-HENT}, $S \\ge 0$, forcing the Moyal bracket), while Aidala's colloquium synthesis~\\cite{AidalaWayneState2026} (slides~67--68) conjectures that holographic quantum gravity could still scale extensively in bulk volume ($\\#\\mathrm{DOFs} \\sim \\mathrm{Volume}$). Paper~II's horizon, corner, and T",
+    "line762_tail": ", leaving only embedded spatial horizon $S^2_{n+1}$ modes compatible with area-law capacity. Thus, adding the upper Bekenstein--Hawking / Type~$\\mathrm{II}_1$ tracial ceiling alongside the lower Moyal positivity bound~\\cite{CarcassiThrienAidala2026} is what algebraically drives standard QM into finite-horizon 4D quantum gravity."
+  },
+  "findings": [
+    {
+      "id": "CIT-1",
+      "severity": "CRITICAL",
+      "tex_line": 758,
+      "summary": "Thm 11 is a classical-limit equivalence (small hbar <=> high entropy <=> classical limit); Paper II presents it as 'Planck-scale quantization <=> S >= 0, forcing the Moyal bracket'. The lower half of the Double Entropic Bound (line 762) has no support in the cited source."
+    },
+    {
+      "id": "CIT-2",
+      "severity": "CRITICAL",
+      "tex_line": 583,
+      "summary": "BR-ORME means 'orthogonal states are mutually exclusive'; by Thm 7 it is equivalent to the Born rule and von Neumann entropy over QE-DENS+[B]MUTEX+[B]PMIX. Paper II redefines not-BR-ORME as 'relinquishing pure minimal rank-1 projections' and attributes an infinite-entropy instability to Thms 7 and 9 that they do not state."
+    },
+    {
+      "id": "CIT-3",
+      "severity": "MAJOR",
+      "tex_line": 314,
+      "summary": "QSTO:H is the separable-Hilbert-space formulation, not 'deterministic classical state evolution with Heisenberg-picture discrete-spectrum quantization'; [B]WDQ is 'quantities well-defined in all frames', and the 'infinite state entropy' alternative is not in Thms 3-4."
+    },
+    {
+      "id": "CIT-4",
+      "severity": "MAJOR",
+      "tex_line": 758,
+      "summary": "Slides 67-68 conjecture that quantum gravity implies a LOWER bound on DOF count; volume scaling appears only as the additive count for distant points, with close points sub-additive; 'holographic' does not appear."
+    },
+    {
+      "id": "CIT-5",
+      "severity": "MINOR",
+      "tex_line": 758,
+      "summary": "arXiv:2611.40005 (classical nonconservative variational principle) is cited for the CL-HBAR/CL-HENT claim; it does not address it."
+    }
+  ]
+}

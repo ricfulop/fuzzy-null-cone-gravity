@@ -1,0 +1,202 @@
+{
+  "commands": {
+    "01_audit_paper1_action": "python3 verification/audit_paper1_action.py",
+    "02_bondi_sachs_4pt": "python3 verification/bondi_sachs_4pt_scattering.py",
+    "03_fuzzy_scaling": "python3 verification/fuzzy_scaling_resolution.py",
+    "04_projection_defects": "python3 verification/projection_and_constraint_defects.py",
+    "05_fig_generate": "python3 figs/generate_figures.py",
+    "06_fig_unified": "python3 figs/generate_unified_figures.py",
+    "07_fig_wave4": "python3 figs/generate_wave4_figures.py",
+    "08_fig_wave5": "python3 figs/generate_wave5_figures.py",
+    "09_fig_wave5_curated": "python3 figs/generate_wave5_curated_figures.py",
+    "10_unittest_unified": "OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/unified_20261129 -p 'test_*.py' -v",
+    "11_pytest_wave4": "OMP_NUM_THREADS=1 python3 -B -m pytest -p no:cacheprovider -v verification/wave4_20261129/",
+    "12_unittest_wave4": "OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/wave4_20261129 -p 'test_*.py' -v",
+    "13_pytest_wave5": "OMP_NUM_THREADS=1 python3 -B -m pytest -p no:cacheprovider -v verification/wave5_20261129/",
+    "14_uv_curated": "OMP_NUM_THREADS=1 uv run --offline --isolated --no-project --with cvxpy --with clarabel --with sympy --with mpmath --with scipy --with pytest pytest -p no:cacheprovider -v verification/wave5_20261129/test_*_curated.py",
+    "15_unittest_wave5": "OMP_NUM_THREADS=1 python3 -B -m unittest discover -s verification/wave5_20261129 -p 'test_*.py' -v"
+  },
+  "deviations_from_readme": [
+    "MPLBACKEND=Agg set for all steps",
+    "OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=2 set for all steps",
+    "--offline added to the uv command (packages resolved from the local cache)"
+  ],
+  "exported_tree": {
+    "01_audit_paper1_action": {
+      "returncode": 0,
+      "seconds": 11
+    },
+    "02_bondi_sachs_4pt": {
+      "returncode": 0,
+      "seconds": 20
+    },
+    "03_fuzzy_scaling": {
+      "returncode": 0,
+      "seconds": 0
+    },
+    "04_projection_defects": {
+      "returncode": 0,
+      "seconds": 31
+    },
+    "05_fig_generate": {
+      "returncode": 0,
+      "seconds": 8
+    },
+    "06_fig_unified": {
+      "returncode": 0,
+      "seconds": 10
+    },
+    "07_fig_wave4": {
+      "returncode": 0,
+      "seconds": 7
+    },
+    "08_fig_wave5": {
+      "returncode": 0,
+      "seconds": 7
+    },
+    "09_fig_wave5_curated": {
+      "returncode": 0,
+      "seconds": 15
+    },
+    "10_unittest_unified": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "framework": "unittest",
+        "ok": 85,
+        "parsed": true,
+        "ran": 85,
+        "skipped": 0,
+        "verdict_ok": true
+      },
+      "returncode": 0,
+      "seconds": 644
+    },
+    "11_pytest_wave4": {
+      "counts": {
+        "errors": 0,
+        "failed": 1,
+        "framework": "pytest",
+        "parsed": true,
+        "passed": 25,
+        "skipped": 0,
+        "warnings": 0
+      },
+      "returncode": 1,
+      "seconds": 106
+    },
+    "12_unittest_wave4": {
+      "counts": {
+        "errors": 1,
+        "failures": 0,
+        "framework": "unittest",
+        "ok": 25,
+        "parsed": true,
+        "ran": 26,
+        "skipped": 0,
+        "verdict_ok": false
+      },
+      "returncode": 1,
+      "seconds": 105
+    },
+    "13_pytest_wave5": {
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "framework": "pytest",
+        "parsed": true,
+        "passed": 88,
+        "skipped": 1,
+        "warnings": 0
+      },
+      "returncode": 0,
+      "seconds": 812
+    },
+    "14_uv_curated": {
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "framework": "pytest",
+        "parsed": true,
+        "passed": 52,
+        "skipped": 0,
+        "warnings": 1
+      },
+      "returncode": 0,
+      "seconds": 94
+    },
+    "15_unittest_wave5": {
+      "counts": {
+        "errors": 7,
+        "failures": 2,
+        "framework": "unittest",
+        "ok": 28,
+        "parsed": true,
+        "ran": 37,
+        "skipped": 0,
+        "verdict_ok": false
+      },
+      "returncode": 1,
+      "seconds": 209
+    }
+  },
+  "git_checkout": {
+    "g00_modal_import_trace": {
+      "returncode": 0,
+      "seconds": 4,
+      "trace": {
+        "covariant_adm_oneloop_resolves_to_package_init": true,
+        "first_importer_chain": [
+          "verification/wave5_20261129/covariant_adm_oneloop/test_covariant_adm_oneloop.py:29",
+          "verification/unified_20261129/oneloop_4pt_amplitude.py:3246"
+        ],
+        "modal_client_imported_during_discovery": true,
+        "package_has_pv_5ghost_params": false,
+        "tests_discovered": 37
+      }
+    },
+    "g11_pytest_wave4": {
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "framework": "pytest",
+        "parsed": true,
+        "passed": 26,
+        "skipped": 0,
+        "warnings": 0
+      },
+      "returncode": 0,
+      "seconds": 108
+    },
+    "g12_unittest_wave4": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "framework": "unittest",
+        "ok": 26,
+        "parsed": true,
+        "ran": 26,
+        "skipped": 0,
+        "verdict_ok": true
+      },
+      "returncode": 0,
+      "seconds": 99
+    },
+    "g15_unittest_wave5": {
+      "counts": {
+        "errors": 7,
+        "failures": 2,
+        "framework": "unittest",
+        "ok": 28,
+        "parsed": true,
+        "ran": 37,
+        "skipped": 0,
+        "verdict_ok": false
+      },
+      "returncode": 1,
+      "seconds": 217
+    }
+  },
+  "gpu_or_modal_launches": 0,
+  "what": "Paper II README reproduction commands run once at commit d0e2d6f on local CPU"
+}

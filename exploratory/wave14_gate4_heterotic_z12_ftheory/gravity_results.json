@@ -1,0 +1,419 @@
+{
+  "scope": "Generic dilaton-subtracted tree controls; standard finite Attack 1 cone",
+  "attack_kernel_sha256": "71261fffbd47876a2efdb9fdcae86e8085dae8f308e56b276eda8ba96131bc44",
+  "gate0_verifier_sha256": "8a52b1d76e527210004ae8910939b8c705f7010a37f6026d4747dc2601414ce9",
+  "coordinates": {
+    "g0": "2*zeta(3)+1",
+    "a3": 0,
+    "f0": 0
+  },
+  "on_shell_tree_reference_in_gap_units": {
+    "alpha3_times_gap4": "0",
+    "alpha4_times_gap6": "zeta(3)+1/2",
+    "alpha4_prime_times_gap6": "zeta(3)+1/2",
+    "alpha4_tilde_times_gap6": "0 (parity-even benchmark)"
+  },
+  "finite_grid_solves": [
+    {
+      "settings": {
+        "R": 6,
+        "p_max": 0.995,
+        "p_ir": 0.01,
+        "n_m2": 6,
+        "n_b": 8,
+        "j_max": 8
+      },
+      "points": {
+        "heterotic": {
+          "g0": 3.4041138063191885,
+          "status": "Solved",
+          "scalar_rows": 1867,
+          "psd_blocks": 783,
+          "equalities": 45,
+          "scaled_residual_inf": 5.958786566395702e-07,
+          "minimum_scalar_weight": -4.420774850646726e-09,
+          "minimum_psd_eigenvalue": -1.7221024275869447e-09,
+          "gate0_dual": {
+            "status": "Solved",
+            "t_margin": -0.1702809598393017,
+            "min_sc": -0.1702809598474843,
+            "min_psd": -0.34056191969950045
+          }
+        },
+        "type_ii": {
+          "g0": 2.4041138063191885,
+          "status": "Solved",
+          "scalar_rows": 1867,
+          "psd_blocks": 783,
+          "equalities": 45,
+          "scaled_residual_inf": 7.957244133827146e-06,
+          "minimum_scalar_weight": -1.518398134108827e-09,
+          "minimum_psd_eigenvalue": -1.3808747305535387e-09,
+          "gate0_dual": {
+            "status": "Solved",
+            "t_margin": -0.17128914652470886,
+            "min_sc": -0.17128914679309032,
+            "min_psd": -0.34257831460977606
+          }
+        },
+        "g0_50": {
+          "g0": 50.0,
+          "status": "NumericalError",
+          "scalar_rows": 1867,
+          "psd_blocks": 783,
+          "equalities": 45,
+          "scaled_residual_inf": null,
+          "minimum_scalar_weight": null,
+          "minimum_psd_eigenvalue": null,
+          "gate0_dual": {
+            "status": "Solved",
+            "t_margin": 133.81320092572656,
+            "min_sc": 133.81320093788895,
+            "min_psd": 267.6264018636782,
+            "exact_raw_fraction_check": {
+              "raw_exact_b_dot_y": -2333754980.3480096,
+              "raw_exact_min_nn": 133813200.98181939,
+              "raw_exact_min_psd_u": 284279795.7199165,
+              "raw_exact_min_psd_rel_slack": 0.0020021142430420766
+            },
+            "integer_dual": [
+              39143741476,
+              44158330427,
+              184698969062,
+              186712803869,
+              576166369062,
+              343524289479,
+              999999999024,
+              0,
+              -442143150,
+              308888361,
+              -2036740102,
+              4366324257,
+              -2570403198,
+              4272534351,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              10509530589,
+              806608360,
+              -8319038196,
+              -9208688938,
+              -21202215000,
+              -35311875032,
+              -26792807667,
+              101848857183,
+              -18482296550,
+              -47488713668,
+              -30050488377,
+              59921811295,
+              110496723073,
+              -54247203261,
+              1000000000000,
+              946085102347,
+              -518201098344,
+              -477624879114,
+              -866640634658,
+              -260925571102,
+              439811206081,
+              701690732048,
+              11636929077,
+              -589927860565
+            ]
+          }
+        }
+      }
+    },
+    {
+      "settings": {
+        "R": 8,
+        "p_max": 0.995,
+        "p_ir": 0.01,
+        "n_m2": 24,
+        "n_b": 36,
+        "j_max": 20
+      },
+      "points": {
+        "heterotic": {
+          "g0": 3.4041138063191885,
+          "status": "AlmostSolved",
+          "scalar_rows": 2863,
+          "psd_blocks": 1281,
+          "equalities": 57,
+          "scaled_residual_inf": 5.1568742322816163e-05,
+          "minimum_scalar_weight": -1.7092271621004665e-05,
+          "minimum_psd_eigenvalue": -9.481512401775591e-06,
+          "gate0_dual": {
+            "status": "AlmostSolved",
+            "t_margin": -0.026360753202928345,
+            "min_sc": -0.02636075321800055,
+            "min_psd": -0.05272150727594127
+          }
+        },
+        "type_ii": {
+          "g0": 2.4041138063191885,
+          "status": "AlmostSolved",
+          "scalar_rows": 2863,
+          "psd_blocks": 1281,
+          "equalities": 57,
+          "scaled_residual_inf": 5.883386850147332e-06,
+          "minimum_scalar_weight": -1.2143195192989132e-05,
+          "minimum_psd_eigenvalue": -6.886450230104519e-06,
+          "gate0_dual": {
+            "status": "AlmostSolved",
+            "t_margin": -0.026378906656940333,
+            "min_sc": -0.026378906657007928,
+            "min_psd": -0.05275782282453134
+          }
+        },
+        "g0_50": {
+          "g0": 50.0,
+          "status": "NumericalError",
+          "scalar_rows": 2863,
+          "psd_blocks": 1281,
+          "equalities": 57,
+          "scaled_residual_inf": null,
+          "minimum_scalar_weight": null,
+          "minimum_psd_eigenvalue": null,
+          "gate0_dual": {
+            "status": "AlmostSolved",
+            "t_margin": 0.13545320998649948,
+            "min_sc": 0.13545321487001827,
+            "min_psd": 0.2709045278315898,
+            "exact_raw_fraction_check": {
+              "raw_exact_b_dot_y": -2606482036.7335615,
+              "raw_exact_min_nn": 135453.21585136975,
+              "raw_exact_min_psd_u": 270906.45534323633,
+              "raw_exact_min_psd_rel_slack": 9.19962584655032e-06
+            },
+            "integer_dual": [
+              465969705,
+              916869266,
+              3299758827,
+              3578634270,
+              9549618456,
+              7598626189,
+              17781346770,
+              10423892661,
+              21530985117,
+              0,
+              -373852,
+              -5697822,
+              6561231,
+              -14528292,
+              54830260,
+              -171412584,
+              69857578,
+              -46353766,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -818867036,
+              -3008709605,
+              -7840833394,
+              -11001382625,
+              -19981107495,
+              -25537129322,
+              -32566284311,
+              -35059998581,
+              -40377015524,
+              -4629787312,
+              139722767,
+              -48508343,
+              3535892634,
+              -1947799469,
+              -1668672035,
+              5386547332,
+              -635367804,
+              -485189370,
+              600088509408,
+              791323217778,
+              370560919479,
+              307676667091,
+              -394547704076,
+              -803340631035,
+              -552346087918,
+              154221889199,
+              262616622364,
+              1000000000000,
+              22667183030,
+              -4924189861
+            ]
+          }
+        }
+      }
+    },
+    {
+      "settings": {
+        "R": 8,
+        "p_max": 0.995,
+        "p_ir": 0.01,
+        "n_m2": 48,
+        "n_b": 72,
+        "j_max": 40
+      },
+      "points": {
+        "heterotic": {
+          "g0": 3.4041138063191885,
+          "status": "AlmostSolved",
+          "scalar_rows": 4523,
+          "psd_blocks": 2111,
+          "equalities": 57,
+          "scaled_residual_inf": 3.819680193473118e-06,
+          "minimum_scalar_weight": -1.449744687390749e-06,
+          "minimum_psd_eigenvalue": -6.351330695338339e-07,
+          "gate0_dual": {
+            "status": "Solved",
+            "t_margin": -0.04292892360428902,
+            "min_sc": -0.042928923614127645,
+            "min_psd": -0.08585786213221369
+          }
+        },
+        "type_ii": {
+          "g0": 2.4041138063191885,
+          "status": "AlmostSolved",
+          "scalar_rows": 4523,
+          "psd_blocks": 2111,
+          "equalities": 57,
+          "scaled_residual_inf": 1.0401037176421823e-05,
+          "minimum_scalar_weight": -2.2776030001792367e-06,
+          "minimum_psd_eigenvalue": -1.2876857103290215e-06,
+          "gate0_dual": {
+            "status": "Solved",
+            "t_margin": -0.04307722418560432,
+            "min_sc": -0.043077224162215266,
+            "min_psd": -0.08615444845427978
+          }
+        },
+        "g0_50": {
+          "g0": 50.0,
+          "status": "NumericalError",
+          "scalar_rows": 4523,
+          "psd_blocks": 2111,
+          "equalities": 57,
+          "scaled_residual_inf": null,
+          "minimum_scalar_weight": null,
+          "minimum_psd_eigenvalue": null,
+          "gate0_dual": {
+            "status": "Solved",
+            "t_margin": 0.30834286766155955,
+            "min_sc": 0.3083428606933012,
+            "min_psd": 0.6166712438830473,
+            "exact_raw_fraction_check": {
+              "raw_exact_b_dot_y": -2838440514.3076234,
+              "raw_exact_min_nn": 308342.6841605647,
+              "raw_exact_min_psd_u": 623010.6057806949,
+              "raw_exact_min_psd_rel_slack": 6.696368403113114e-05
+            },
+            "integer_dual": [
+              616580332,
+              1162865799,
+              3426396781,
+              4504861937,
+              10597517700,
+              9364505205,
+              17321245366,
+              12509039440,
+              20621464129,
+              0,
+              1949738,
+              -9925979,
+              81869176,
+              -383516819,
+              379833344,
+              -838381201,
+              647869211,
+              -2591126805,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -3144189590,
+              -13284984483,
+              -29888353627,
+              -57707817646,
+              -84867670141,
+              -116151167954,
+              -135177611418,
+              -131980291029,
+              -113107741979,
+              -8184829647,
+              -802178636,
+              -2145812362,
+              3429848155,
+              -1151883514,
+              -811242177,
+              3540147067,
+              -925818240,
+              -375776908,
+              734446870097,
+              1000000000000,
+              532728131688,
+              297711976768,
+              -352666590312,
+              -953013383236,
+              -633836654504,
+              221031420788,
+              295173224590,
+              839277585040,
+              26775990089,
+              -2586858552
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "track4_anchors": {
+    "linear_photon_liv_scale_lower_GeV": 1e+20,
+    "photon_birefringence_parameter_upper": 3.27e-12,
+    "imply_a3_zero": false
+  },
+  "scales": {
+    "partial_helicity_counts": {
+      "visible_mssm": 244,
+      "gravity_multiplet": 4,
+      "geometric_and_dilaton_chiral_multiplets": 24
+    },
+    "unbroken_e8_increment": 992,
+    "d8_increment_above_confinement": 480,
+    "heuristic_species_scale_GeV": {
+      "visible_geometry_gravity_only": 1.476435617408677e+17,
+      "with_e8": 6.8489725968871704e+16,
+      "with_d8": 8.879531357434331e+16
+    },
+    "input_reduced_planck_GeV": 2.435e+18,
+    "tree_string_scale_over_planck": "g_s*sqrt(pi/v) = g_4_string",
+    "reference_tree_level_one_alpha4": "1/25",
+    "reference_tree_oscillator_GeV": 1.7263700507819725e+18,
+    "reference_volume_upper_if_g_s_below_one": 6.25,
+    "volume_convention": "V_string=(2*pi*sqrt(alpha_prime))^6*v; M_string=1/sqrt(alpha_prime)",
+    "compactification_scales_GeV": null,
+    "unbroken_n1_minkowski_on_shell_only": {
+      "R3_cubic": 0,
+      "weyl_F2_cubic": 0,
+      "all_plus_R4": 0,
+      "mixed_helicity_R4": null
+    },
+    "matched_vacuum_wilson_coefficients": {
+      "R3": null,
+      "R4": null,
+      "RF2": null
+    }
+  },
+  "gate2_matched_point": null
+}

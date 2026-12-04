@@ -1,0 +1,584 @@
+{
+  "taxonomy": [
+    "CRITICAL",
+    "MAJOR",
+    "MINOR",
+    "VERIFIED_PASS"
+  ],
+  "areas": [
+    {
+      "name": "Track 4 Front A: Kerr Teukolsky and GWOSC echoes",
+      "short": "T4 Front A",
+      "auditor": "claude-opus-5.5 sub-audit",
+      "source": "audit_track4_front_a/findings_front_a.md",
+      "finding_ids": [
+        "T4A-M1",
+        "T4A-M2",
+        "T4A-M3",
+        "T4A-M4",
+        "T4A-m1",
+        "T4A-m2",
+        "T4A-m3",
+        "T4A-m4",
+        "T4A-m5",
+        "T4A-V1",
+        "T4A-V2",
+        "T4A-V3",
+        "T4A-V4",
+        "T4A-V5",
+        "T4A-V6"
+      ],
+      "findings": [
+        {
+          "id": "T4A-M1",
+          "severity": "MAJOR",
+          "title": "The echo calibration slope (expected echo SNR per unit `"
+        },
+        {
+          "id": "T4A-M2",
+          "severity": "MAJOR",
+          "title": "\"`"
+        },
+        {
+          "id": "T4A-M3",
+          "severity": "MAJOR",
+          "title": "\"Boltzmann loop gain stays below 1\" is a frequency-grid artifact. At `omega = 2 Omega_H` the loop gain is exactly 1, so the stability is marginal, not strict."
+        },
+        {
+          "id": "T4A-M4",
+          "severity": "MAJOR",
+          "title": "The Front A tests mostly re-read stored flags. Their tolerances would let the extraction floor (m2) and the mixing error (m1) through."
+        },
+        {
+          "id": "T4A-m1",
+          "severity": "MINOR",
+          "title": "The \"l=3/l=2 mixing\" values 5.46/5.69/8.17 % are not spheroidal mixing coefficients. The true values are 6.90/7.45/10.57 %, and the audited PDE reproduces them."
+        },
+        {
+          "id": "T4A-m2",
+          "severity": "MINOR",
+          "title": "The \"Rel. Err vs Leaver 0.6-1.1 %\" is an extraction floor, not solver accuracy. The same PDE output gives errors of 3e-6 to 1.7e-5."
+        },
+        {
+          "id": "T4A-m3",
+          "severity": "MINOR",
+          "title": "The whitening check (off-source RMS close to `sqrt 2`) is in-sample and holds largely by construction. Out-of-sample (on-source) `"
+        },
+        {
+          "id": "T4A-m4",
+          "severity": "MINOR",
+          "title": "The time-slide p-values and the Fisher p = 0.506 are not reproducible, because the seed uses Python's per-process `hash()`."
+        },
+        {
+          "id": "T4A-m5",
+          "severity": "MINOR",
+          "title": "\"Physically valid H1-L1 delays `"
+        },
+        {
+          "id": "T4A-V1",
+          "severity": "VERIFIED_PASS",
+          "title": "The (2+1)D BL Teukolsky operator, the `e^{i m phi}` convention, the spin terms, the Gauss-Jacobi factors `alpha ="
+        },
+        {
+          "id": "T4A-V2",
+          "severity": "VERIFIED_PASS",
+          "title": "The PDE's QNMs and Kerr spheroidal mixing are physically right to about 1e-5. The independent Leaver solver matches the Berti-Cardoso-Will values."
+        },
+        {
+          "id": "T4A-V3",
+          "severity": "VERIFIED_PASS",
+          "title": "The s=0 energy/flux balance converges at O(`drs^2`). The Robin-wall echo scales linearly in `r_robin`, and the 0.8 % excess (1.8145 vs 1.8000) comes from a mismatched baseline."
+        },
+        {
+          "id": "T4A-V4",
+          "severity": "VERIFIED_PASS",
+          "title": "The injection matched filter is linear, and the noisy SNR-8 recovery of 5.62 at GW150914 is a noise realization."
+        },
+        {
+          "id": "T4A-V5",
+          "severity": "VERIFIED_PASS",
+          "title": "The Fisher arithmetic and the Rice combined bounds reproduce exactly. Given the slope, the Rice limit applied to the window maximum is conservative."
+        },
+        {
+          "id": "T4A-V6",
+          "severity": "VERIFIED_PASS",
+          "title": "All three primary ringdown detections are significant against an off-source background of the identical maximized statistic."
+        }
+      ],
+      "counts": {
+        "CRITICAL": 0,
+        "MAJOR": 4,
+        "MINOR": 5,
+        "VERIFIED_PASS": 6
+      }
+    },
+    {
+      "name": "Track 4 Fronts B+C and Track 4 Lean",
+      "short": "T4 Fronts B+C",
+      "auditor": "claude-opus-5.5 sub-audit",
+      "source": "audit_track4_front_bc/findings_front_bc.md",
+      "finding_ids": [
+        "T4C-C1",
+        "T4B-C1",
+        "T4B-M1",
+        "T4C-M1",
+        "T4B-m1",
+        "T4B-m2",
+        "T4B-m3",
+        "T4B-m4",
+        "T4B-m5",
+        "T4C-m1",
+        "T4C-m2",
+        "T4C-m3",
+        "T4C-m4",
+        "T4L-m1",
+        "T4B-V1",
+        "T4B-V2",
+        "T4B-V3",
+        "T4B-V4",
+        "T4B-V5",
+        "T4B-V6",
+        "T4C-V1",
+        "T4L-V1"
+      ],
+      "findings": [
+        {
+          "id": "T4C-C1",
+          "severity": "CRITICAL",
+          "title": "\"Lorentz invariance `a_3 = 0` required by data\" (report:17, 186, 258)"
+        },
+        {
+          "id": "T4B-C1",
+          "severity": "CRITICAL",
+          "title": "\"`beta >= 0.10` falsified at 95% CL on Pantheon+\" (report:16, 134, 257)"
+        },
+        {
+          "id": "T4B-M1",
+          "severity": "MAJOR",
+          "title": "β bounds 0.0973 / 0.0934 / 0.1244"
+        },
+        {
+          "id": "T4C-M1",
+          "severity": "MAJOR",
+          "title": "dim-5 \"FALSIFIED\" / dim-6 \"compatible\" verdicts"
+        },
+        {
+          "id": "T4B-m1",
+          "severity": "MINOR",
+          "title": "\"falsified at 5.12-8.57 sigma\""
+        },
+        {
+          "id": "T4B-m2",
+          "severity": "MINOR",
+          "title": "Planck prior \"cross-calibrated against the 215 live spectra\""
+        },
+        {
+          "id": "T4B-m3",
+          "severity": "MINOR",
+          "title": "z_* fitting formula"
+        },
+        {
+          "id": "T4B-m4",
+          "severity": "MINOR",
+          "title": "\"seed=101..303\" MCMC provenance"
+        },
+        {
+          "id": "T4B-m5",
+          "severity": "MINOR",
+          "title": "\"z_HD > 0.01 ... to exclude Cepheid calibrators\" (report:30)"
+        },
+        {
+          "id": "T4C-m1",
+          "severity": "MINOR",
+          "title": "IXPE `\\|xi\\| < 3.27e-12`"
+        },
+        {
+          "id": "T4C-m2",
+          "severity": "MINOR",
+          "title": "Layer-2 literature anchors"
+        },
+        {
+          "id": "T4C-m3",
+          "severity": "MINOR",
+          "title": "\"Layer-1 pure catalog E_QG,1 = 3.53e16 GeV\""
+        },
+        {
+          "id": "T4C-m4",
+          "severity": "MINOR",
+          "title": "magnetar ratio 2.43e-72"
+        },
+        {
+          "id": "T4L-m1",
+          "severity": "MINOR",
+          "title": "Lean theorems 4, 5, 7, 8 \"formalise\" Model C, the ghost-free ceiling, growth and LIV"
+        },
+        {
+          "id": "T4B-V1",
+          "severity": "VERIFIED_PASS",
+          "title": "DES-SN5YR covariance, BEAMS, zHEL/zHD, SN-only control"
+        },
+        {
+          "id": "T4B-V2",
+          "severity": "VERIFIED_PASS",
+          "title": "Pantheon+ cut, slicing, M marginalisation, d_L convention, SN-only control"
+        },
+        {
+          "id": "T4B-V3",
+          "severity": "VERIFIED_PASS",
+          "title": "Model C ↔ constant-w wCDM identity, sign of Q, no phantom crossing"
+        },
+        {
+          "id": "T4B-V4",
+          "severity": "VERIFIED_PASS",
+          "title": "χ² reproduction on hardened loaders"
+        },
+        {
+          "id": "T4B-V5",
+          "severity": "VERIFIED_PASS",
+          "title": "CHW19 compressed-prior constants"
+        },
+        {
+          "id": "T4B-V6",
+          "severity": "VERIFIED_PASS",
+          "title": "Wave 11 apparent-phantom benchmarks excluded"
+        },
+        {
+          "id": "T4C-V1",
+          "severity": "VERIFIED_PASS",
+          "title": "JP dim-5/dim-6 delays, IXPE E_QG,biref, magnetar arithmetic, detected-PD gating"
+        },
+        {
+          "id": "T4L-V1",
+          "severity": "VERIFIED_PASS",
+          "title": "Lean compiles offline with clean axioms"
+        }
+      ],
+      "counts": {
+        "CRITICAL": 2,
+        "MAJOR": 2,
+        "MINOR": 10,
+        "VERIFIED_PASS": 8
+      }
+    },
+    {
+      "name": "Paper II v0.5.3 citations (Reverse Physics sources)",
+      "short": "P2 citations",
+      "auditor": "lead (claude-opus-5.5)",
+      "source": "audit_citations/citation_evidence.json",
+      "finding_ids": [
+        "CIT-1",
+        "CIT-2",
+        "CIT-3",
+        "CIT-4",
+        "CIT-5"
+      ],
+      "findings": [
+        {
+          "id": "CIT-1",
+          "severity": "CRITICAL",
+          "title": "Thm 11 is a classical-limit equivalence (small hbar <=> high entropy <=> classical limit); Paper II presents it as 'Planck-scale quantization <=> S >= 0, forcing the Moyal bracket'. The lower half of the Double Entropic Bound (line 762) has"
+        },
+        {
+          "id": "CIT-2",
+          "severity": "CRITICAL",
+          "title": "BR-ORME means 'orthogonal states are mutually exclusive'; by Thm 7 it is equivalent to the Born rule and von Neumann entropy over QE-DENS+[B]MUTEX+[B]PMIX. Paper II redefines not-BR-ORME as 'relinquishing pure minimal rank-1 projections' an"
+        },
+        {
+          "id": "CIT-3",
+          "severity": "MAJOR",
+          "title": "QSTO:H is the separable-Hilbert-space formulation, not 'deterministic classical state evolution with Heisenberg-picture discrete-spectrum quantization'; [B]WDQ is 'quantities well-defined in all frames', and the 'infinite state entropy' alt"
+        },
+        {
+          "id": "CIT-4",
+          "severity": "MAJOR",
+          "title": "Slides 67-68 conjecture that quantum gravity implies a LOWER bound on DOF count; volume scaling appears only as the additive count for distant points, with close points sub-additive; 'holographic' does not appear."
+        },
+        {
+          "id": "CIT-5",
+          "severity": "MINOR",
+          "title": "arXiv:2611.40005 (classical nonconservative variational principle) is cited for the CL-HBAR/CL-HENT claim; it does not address it."
+        }
+      ],
+      "counts": {
+        "CRITICAL": 2,
+        "MAJOR": 2,
+        "MINOR": 1,
+        "VERIFIED_PASS": 0
+      }
+    },
+    {
+      "name": "Reverse-Physics lattice v1 and Paper II v0.5.3",
+      "short": "RevPhys + P2",
+      "auditor": "claude-fable-5.2 sub-audit",
+      "source": "audit_revphys_paper2/findings_revphys_paper2.md",
+      "finding_ids": [
+        "RPL-C1",
+        "RPL-C2",
+        "RPL-C3",
+        "RPL-C4",
+        "RPL-C5",
+        "RPP-C1",
+        "P2V-C1",
+        "P2V-C2",
+        "RPL-M1",
+        "RPL-M2",
+        "RPL-M3",
+        "RPP-M1",
+        "RPP-M2",
+        "P2V-M1",
+        "P2V-M2",
+        "P2V-M3",
+        "HYG-M1",
+        "HYG-M2",
+        "RPL-m1",
+        "RPP-m1",
+        "RPP-m2",
+        "RPP-m3",
+        "P2V-m1",
+        "P2V-m2",
+        "HYG-m1",
+        "HYG-m2",
+        "RPL-V1",
+        "RPL-V2",
+        "RPP-V1",
+        "RPP-V2",
+        "P2V-V1",
+        "P2V-V2",
+        "P2V-V3",
+        "HYG-V1"
+      ],
+      "findings": [
+        {
+          "id": "RPL-C1",
+          "severity": "CRITICAL",
+          "title": "\"P1 derived / eliminated\" is circular: the spin cap `2*j_max = k_BY` is a hypothesis"
+        },
+        {
+          "id": "RPL-C2",
+          "severity": "CRITICAL",
+          "title": "\"[B]FINENT via Type II_1\" conjunct is `∃ S : Int, S ≤ 0`; the boost-defect conclusion is assumed by the floor hypotheses"
+        },
+        {
+          "id": "RPL-C3",
+          "severity": "CRITICAL",
+          "title": "\"Double Entropic Bound refutes volume law\" is \"a cubic beats a quadratic\"; the bound is never used"
+        },
+        {
+          "id": "RPL-C4",
+          "severity": "CRITICAL",
+          "title": "The four-wall \"iff\" is `Iff.rfl` on a definition; a static, sub-10D model with `alpha_CS != 0` is valid"
+        },
+        {
+          "id": "RPL-C5",
+          "severity": "CRITICAL",
+          "title": "The reduction ledger is `decide` on six typed numerals and undercounts the file's own model"
+        },
+        {
+          "id": "RPP-C1",
+          "severity": "CRITICAL",
+          "title": "\"4/4 negative controls\" cannot fail: 2 are literal `True`, 2 are constant arithmetic"
+        },
+        {
+          "id": "P2V-C1",
+          "severity": "CRITICAL",
+          "title": "The Double Entropic Bound is asserted, not derived; its lower bound contradicts the Type II_1 claim made in the same commit"
+        },
+        {
+          "id": "P2V-C2",
+          "severity": "CRITICAL",
+          "title": "Type II_1 \"cure without rank-1 projections\" rests on a finite-dimensional analogue that has rank-1 projections"
+        },
+        {
+          "id": "RPL-M1",
+          "severity": "MAJOR",
+          "title": "Independence results are equation counting on a hand-built predicate; `k_cl` is unconstrained; all six witnesses break the driver's own P2-M_s lock"
+        },
+        {
+          "id": "RPL-M2",
+          "severity": "MAJOR",
+          "title": "Regulator \"non-equivalence\" proves only that the embedded `tag` field is injective; 2 of 6 regulators share all four booleans"
+        },
+        {
+          "id": "RPL-M3",
+          "severity": "MAJOR",
+          "title": "\"Equivalences\" are injectivity of hypothesised relations; the single class P2-P4-M_s-g_s/v_6 is not proved and fails in-model"
+        },
+        {
+          "id": "RPP-M1",
+          "severity": "MAJOR",
+          "title": "The 4x4 \"QSTO:V + Type II_1 witness\" is trivial: the generators commute with the projector exactly; `0.3997 = 0.65*0.55*sqrt(1.25)`"
+        },
+        {
+          "id": "RPP-M2",
+          "severity": "MAJOR",
+          "title": "The gate accepts a public proof of `False` from a custom axiom, misses 5 of 6 regulator-conflation phrasings, and never compiles 30 of the 31 files it counts"
+        },
+        {
+          "id": "P2V-M1",
+          "severity": "MAJOR",
+          "title": "\"Exact gravitational QSTO:V cure\" restates the already-known interior zero; the paper's own boundary-shell defect is 5.14 to 36.24"
+        },
+        {
+          "id": "P2V-M2",
+          "severity": "MAJOR",
+          "title": "Table inherits RPL-C1..C5, relabels P1-P4 against the paper's own definitions, and puts three regulator tags in one \"Equivalent\" row"
+        },
+        {
+          "id": "P2V-M3",
+          "severity": "MAJOR",
+          "title": "Paper II now cites a Lean file and a \"452 / 31\" count that do not exist on main"
+        },
+        {
+          "id": "HYG-M1",
+          "severity": "MAJOR",
+          "title": "One commit on a non-paper branch mixes 19 files in four areas and couples a paper release to exploratory work"
+        },
+        {
+          "id": "HYG-M2",
+          "severity": "MAJOR",
+          "title": "\"Gate 6 integrated into the gatekeeper skill\" exists in 1 of 60 worktree copies and not in the global skill, outside git"
+        },
+        {
+          "id": "RPL-m1",
+          "severity": "MINOR",
+          "title": "Witness values quoted in report, JSON and paper do not match the Lean file; a theorem is misnamed; hypotheses are unused"
+        },
+        {
+          "id": "RPP-m1",
+          "severity": "MINOR",
+          "title": "3 of 8 tests only read the committed JSON; the suite gives 7/8 outside a full checkout"
+        },
+        {
+          "id": "RPP-m2",
+          "severity": "MINOR",
+          "title": "\"452 theorems / 31 files\" holds only on `d0e2d6f`; it is a regex count, not a compile"
+        },
+        {
+          "id": "RPP-m3",
+          "severity": "MINOR",
+          "title": "Six regulators in Lean, seven in Python, report and paper; report lacks \"Honest Open Limits\"; decision rows are hard-coded"
+        },
+        {
+          "id": "P2V-m1",
+          "severity": "MINOR",
+          "title": "Section numbers in commit message, report and README are wrong; Table 7 floats four pages away"
+        },
+        {
+          "id": "P2V-m2",
+          "severity": "MINOR",
+          "title": "The documented wave5 `unittest discover` command gives 28/37 (7 errors, 2 failures); one wave4 test needs a git checkout"
+        },
+        {
+          "id": "HYG-m1",
+          "severity": "MINOR",
+          "title": "Stale base: main is 4 commits ahead; a whole-file pick of `README.md` would drop main's v6 map line"
+        },
+        {
+          "id": "HYG-m2",
+          "severity": "MINOR",
+          "title": "The scratch mirror holds 5 of the 8 top-level files; driver, figure script and tests are missing"
+        },
+        {
+          "id": "RPL-V1",
+          "severity": "VERIFIED_PASS",
+          "title": "Compiles offline: exit 0, 0 errors, 0 warnings, 17/17 axiom lines standard, no escape hatch"
+        },
+        {
+          "id": "RPL-V2",
+          "severity": "VERIFIED_PASS",
+          "title": "12/12 live mutations rejected; 13/13 auditor probes compile"
+        },
+        {
+          "id": "RPP-V1",
+          "severity": "VERIFIED_PASS",
+          "title": "Every headline number reproduces; regenerated JSON is byte-identical to the committed one"
+        },
+        {
+          "id": "RPP-V2",
+          "severity": "VERIFIED_PASS",
+          "title": "The 6 self-tests are live (they fail when the regex they guard is disabled); 8/8 tests pass in a full tree"
+        },
+        {
+          "id": "P2V-V1",
+          "severity": "VERIFIED_PASS",
+          "title": "200/200 reproduces by the pytest + uv route in a git checkout; zero GPU or Modal launches"
+        },
+        {
+          "id": "P2V-V2",
+          "severity": "VERIFIED_PASS",
+          "title": "Two-pass build: 63 pages, 0 undefined references, 7 overfull boxes (all pre-existing); committed PDF text identical"
+        },
+        {
+          "id": "P2V-V3",
+          "severity": "VERIFIED_PASS",
+          "title": "The seven new numbers in Sec. 13.1 are arithmetically right"
+        },
+        {
+          "id": "HYG-V1",
+          "severity": "VERIFIED_PASS",
+          "title": "Three-branch split and paper2-only recipe tested in throwaway clones: 14 + 3 + 2 = 19 files, lossless"
+        }
+      ],
+      "counts": {
+        "CRITICAL": 8,
+        "MAJOR": 10,
+        "MINOR": 8,
+        "VERIFIED_PASS": 8
+      }
+    },
+    {
+      "name": "Lead: ancestry, lattice obligations, brief framing",
+      "short": "Lead",
+      "auditor": "lead (claude-opus-5.5)",
+      "source": "audit_lead/findings_lead.md",
+      "finding_ids": [
+        "L-M1",
+        "L-m1",
+        "L-m2",
+        "L-V1",
+        "L-V2"
+      ],
+      "findings": [
+        {
+          "id": "L-M1",
+          "severity": "MAJOR",
+          "title": "Track 4 `a0a5f68` descends from quarantined `c3c4dca`. Fronts A and C import a module that exists only in the quarantined Wave 12 Pillar 1 folder, so Track 4 cannot be cherry-picked onto `main` as is."
+        },
+        {
+          "id": "L-m1",
+          "severity": "MINOR",
+          "title": "The dispatch brief's closed interval `nu_l in [1.0396, 1.1371]` is false at 4-decimal rounding for every `l >= 302`. Track 1's own wording (\"decreasing to 1.0396\") is correct."
+        },
+        {
+          "id": "L-m2",
+          "severity": "MINOR",
+          "title": "The brief lists Track 2's \"119/132 PrimalInfeasible\" as an obstruction. These are solver status codes with no exported certificate, and 13 of the 132 solves are inconclusive. Lattice v2 keeps it as an unchecked status node."
+        },
+        {
+          "id": "L-V1",
+          "severity": "VERIFIED_PASS",
+          "title": "P2S-C1 reproduced formally. The benchmark passes the per-coordinate bounding box but is excluded by the slice certificate."
+        },
+        {
+          "id": "L-V2",
+          "severity": "VERIFIED_PASS",
+          "title": "The corner pullback holds: zero full-sphere variance iff the monopole is empty, and the Wave 10 ladder fails it. `nu_l` strictly decreases to `sqrt(32/(3 pi^2)) = 1.0395957 > 1`. `W3 <-> Q-flux = 0` is an identity, independent of the corner"
+        }
+      ],
+      "counts": {
+        "CRITICAL": 0,
+        "MAJOR": 1,
+        "MINOR": 2,
+        "VERIFIED_PASS": 2
+      }
+    }
+  ],
+  "totals": {
+    "CRITICAL": 12,
+    "MAJOR": 19,
+    "MINOR": 26,
+    "VERIFIED_PASS": 24
+  },
+  "n_findings": 81,
+  "duplicates_dropped": []
+}
