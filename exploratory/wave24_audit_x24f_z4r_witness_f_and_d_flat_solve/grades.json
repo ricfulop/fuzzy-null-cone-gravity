@@ -1,0 +1,134 @@
+{
+ "model": {
+  "counts": "PASS",
+  "v1_incidence_independent": "PASS",
+  "v1_all_order_deficit": 1,
+  "v1_string_relations": "NUMERIC",
+  "v2_certified_root": "NO",
+  "preflight_route_published": "PARTIAL",
+  "v2_single_trilinear_rows": 11,
+  "v2_first_tu_degree_min": 9,
+  "new_stratum_candidates": "UNKNOWN"
+ },
+ "findings": {
+  "F1": {
+   "item": "Design: 57 operators, 22 cores, Ward 16, orbit 13, moduli 15/21",
+   "claim_holds": "PASS-SCOPED",
+   "claimed_status": "VERIFIED_PASS",
+   "changes_verdict": "NO",
+   "changes_scope": "YES"
+  },
+  "F2": {
+   "item": "D-flatness by moment-map convexity; x4, x5 orthogonal and equal norm",
+   "claim_holds": "PASS",
+   "claimed_status": "VERIFIED_PASS",
+   "changes_verdict": "NO",
+   "changes_scope": "NO"
+  },
+  "F3": {
+   "item": "V1 certificate 1: F_phib2 single monomial, unit ideal",
+   "claim_holds": "FAIL",
+   "claimed_status": "VERIFIED_PASS",
+   "changes_verdict": "NO",
+   "changes_scope": "YES"
+  },
+  "F4": {
+   "item": "V1 certificate 2: 11-row exponent rank 5, deficit 6",
+   "claim_holds": "FAIL",
+   "claimed_status": "VERIFIED_PASS",
+   "changes_verdict": "NO",
+   "changes_scope": "YES"
+  },
+  "F5": {
+   "item": "V1 certificate 3: distinct pivots, codim 16 on a 15-dim quotient (independent coefficients)",
+   "claim_holds": "PASS",
+   "claimed_status": "VERIFIED_PASS",
+   "changes_verdict": "NO",
+   "changes_scope": "NO"
+  },
+  "F6": {
+   "item": "V2: T/U offsets close the deficit; no certified root; no exclusion",
+   "claim_holds": "OPEN",
+   "claimed_status": "OPEN",
+   "changes_verdict": "NO",
+   "changes_scope": "NO"
+  },
+  "F7": {
+   "item": "Next computation: C1 input preflight, 4 core-hours, first the 8-equation block",
+   "claim_holds": "FAIL",
+   "claimed_status": "OPEN",
+   "changes_verdict": "NO",
+   "changes_scope": "YES"
+  },
+  "A01": {
+   "item": "Independent recount of the fixed space, orbit, Ward identities and moduli",
+   "claim_holds": "PASS",
+   "claimed_status": "VERIFIED_PASS",
+   "changes_verdict": "NO",
+   "changes_scope": "NO"
+  },
+  "A02": {
+   "item": "Rule 5 / H-momentum removes operators of the frozen 57",
+   "claim_holds": "FAIL",
+   "claimed_status": "VERIFIED_PASS",
+   "changes_verdict": "NO",
+   "changes_scope": "NO"
+  },
+  "A03": {
+   "item": "Exact D4 coefficient ties and sigma-odd vanishing",
+   "claim_holds": "PASS-SCOPED",
+   "claimed_status": "VERIFIED_PASS",
+   "changes_verdict": "NO",
+   "changes_scope": "YES"
+  },
+  "A04": {
+   "item": "V2 moduli structure: leading trilinears moduli-independent",
+   "claim_holds": "OPEN",
+   "claimed_status": "OPEN",
+   "changes_verdict": "NO",
+   "changes_scope": "NO"
+  },
+  "A05": {
+   "item": "Pre-registration: gate before results, frozen files unchanged, verdict from grades",
+   "claim_holds": "PASS",
+   "claimed_status": "VERIFIED_PASS",
+   "changes_verdict": "NO",
+   "changes_scope": "NO"
+  },
+  "A06": {
+   "item": "Controls: Krawczyk positive, unit-ideal negative, 5e-13 residual trap, witness replay",
+   "claim_holds": "PASS",
+   "claimed_status": "VERIFIED_PASS",
+   "changes_verdict": "NO",
+   "changes_scope": "NO"
+  },
+  "A07": {
+   "item": "Replay: pytest 130, Lean 60 theorems and 3 mutations, reproduce byte-identical",
+   "claim_holds": "PASS",
+   "claimed_status": "VERIFIED_PASS",
+   "changes_verdict": "NO",
+   "changes_scope": "NO"
+  },
+  "A08": {
+   "item": "Hygiene: 36 files, mirror identical, Arial-only figure, no banned token",
+   "claim_holds": "PASS",
+   "claimed_status": "VERIFIED_PASS",
+   "changes_verdict": "NO",
+   "changes_scope": "NO"
+  },
+  "A09": {
+   "item": "Audit process: one exploratory read ran at load 26 before the guard existed",
+   "claim_holds": "FAIL",
+   "claimed_status": "VERIFIED_PASS",
+   "changes_verdict": "NO",
+   "changes_scope": "NO"
+  },
+  "A10": {
+   "item": "Other strata: scope only, no search",
+   "claim_holds": "OPEN",
+   "claimed_status": "OPEN",
+   "changes_verdict": "NO",
+   "changes_scope": "NO"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+id	choice	reason
+D01	Branch from clean main 35f67a9 and copy the X24B engine from 52a50ba byte-identically, with sha256 in engine/PROVENANCE.md	The task requires a clean base, and the counts must use the audited spectrum, not 24F's export.
+D02	Read 24F only as data (TSV, JSON) and replay its code in a throwaway git-archive copy	The task forbids importing 24F's code; a replay must not write into the audit folder.
+D03	Recount the fixed space with a scan of all 16 Cartan directions and every root	The Ward-identity question covers SU(3)_h, both SU(2)s, all abelian charges and the anomalous U(1).
+D04	Use the 26-coordinate aligned chart and the first-fundamental-theorem generators	The 27 active invariants are signed monomials on the chart, so exponent lattices are exact integer objects.
+D05	Decide all-order questions by lattices, not by truncation: rank of E(Lambda0) and a strictly positive neutral vector (MILP, re-verified exactly)	A positive neutral vector makes the neutral monoid group-generate Lambda0, so every row's all-order exponent differences span E(Lambda0).
+D06	Enumerate every minimal-order dressing of each uncovered core with a binary-expanded MILP and no-good cuts	24F kept one tie per core by solver order; certificate 1 depends on whether ties exist.
+D07	Apply H-momentum and Rule 5 of arXiv:1107.2137 as extra filters (Z2 planes: instantons iff t_i >= 3)	The task asks about H-momentum with oscillators and Rule 4; no stratum field carries oscillators, so Nbar_R from picture changing decides.
+D08	Treat the D4 swap n1 <-> 1 - n1 as exact (W1 = 0) and tie coefficients up to the contraction sign	Kappl et al. Table E.2 records the D4 doublets; translation by e1/2 is a symmetry for every T1, U1 when W1 = 0.
+D09	Flag Rule 4 only, since it needs a square-lattice point of a plane	Kappl et al. use six orthogonal lattice vectors with free radii, so the Z4 lattice symmetry is moduli-special.
+D10	Check the D4-tied coefficient rank numerically on all 4^6 ratio components of the D4-symmetric locus	The stratified incidence argument needs rank greater than the locus dimension (9) wherever the rank drops.
+D11	Count T/U dependence by instanton planes (t_i >= 3) and find each trilinear-led row's first Rule-5-allowed higher term by MILP	Trilinears with t_i <= 2 have no worldsheet instantons, so they are moduli-independent constants.
+D12	Verify D-flatness exactly on the aligned witness and numerically by convex minimisation at five seeded points	Kempf-Ness needs -T in the relative interior of the chart weight cone; the exact witness shows it.
+D13	Prove the exact arithmetic in pure-Init Lean with adjugate certificates for the rank bounds	Kernel decide checks A X = d I directly, with no linear-algebra library.
+D14	Compute every verdict and severity from grades in verdict.py with flip tests	Erratum 51.
+D15	Run every compute job through guard.py (1-minute load <= 16, two threads, one process)	The light-load rules of the task; explore1.py ran once at load 26 before the guard existed (A09).
+D16	Do not search other strata	D3 made 24B the last strict-tier-A search on this model; a new search needs the user.
+D17	Grade the C1 preflight data as PARTIAL: the L-point framework is published (0711.4894), the integrated >= 9-point Z2-plane couplings with picture changing are not	Read through alphaXiv: hep-th/9211027, 0711.4894, hep-th/0310257, hep-ph/9504371, 1107.2137, 1301.2322, 1401.6162, hep-th/0612044; hep-th/9207049 could not be fetched and is marked unverified
+D18	Leading terms of a row skip Rule-5-forbidden and sigma-odd self-conjugate terms; the first T/U-dependent term is a separate MILP with at least one instanton plane forced	W043 (x3 x4 x5) maps to minus itself under D4 and vanishes; the next higher term need not carry T/U dependence
+D19	Replay 24F in two git-archive copies in the session scratchpad (one run, one pristine); diff the mirror and read the figure from the pristine copy	24F's folder is not on this branch, and the replayed copy is overwritten by 24F's own regeneration
+D20	Use X24B-A11's stratum VEV bound (0.16-0.52 M_str) in the V2 control argument rather than assuming small VEVs	The leading-order dominance behind PLAUSIBLY-OBSTRUCTED holds only at the controlled end of that range; stated as a dichotomy
