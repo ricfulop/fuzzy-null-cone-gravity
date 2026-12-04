@@ -1,0 +1,70 @@
+{
+ "units": "8 pi G = 1, M_gap = 1 (string scale)",
+ "g0": 2.4041138063191885,
+ "g2": 2.07385551028674,
+ "g3": 2.8898815968672684,
+ "a3": 0.0,
+ "f0": 0.0,
+ "exact": {
+  "g0": "2 zeta(3)",
+  "g2": "2 zeta(5)",
+  "g3": "2 zeta(3)^2",
+  "a3": "0",
+  "f0": "0"
+ },
+ "a3_justification": "unbroken 4D N=1 SUSY Ward identity (tree and loops); NOT photon LIV data",
+ "one_loop_supertrace_per_multiplet_a3_over_G": {
+  "chiral": "0",
+  "vector": "0",
+  "gravitino": "0",
+  "massive_spin2": "0"
+ },
+ "a3_after_susy_breaking_estimate": {
+  "formula": "|a3| <~ G N_split max|c_s| (m_3/2/M_gap)^2",
+  "N_split": 1504,
+  "m32_over_Mgap_sq": 7.492170528311642e-20,
+  "value": 7.116641369042044e-20
+ },
+ "missing": [
+  "KK-graviton and KK-mode exchange (LVS: M_KK < M_s) not computed",
+  "flux/orientifold alpha'^3 and g_s corrections to g0 beyond the tree level not computed",
+  "the 315 U(1)_X singlets and moduli loops enter g0 with positive sign (O(N G^2)); not included"
+ ],
+ "a3_estimate_points": {
+  "gut_on_big_cycle": {
+   "formula": "|a3| <~ G N_split max|c_s| (m_3/2/M_gap)^2",
+   "N_split": 1504,
+   "m32_over_Mgap_sq": 7.492170528311642e-20,
+   "value": 7.116641369042044e-20
+  },
+  "representative_lvs": {
+   "formula": "|a3| <~ G N_split max|c_s| (m_3/2/M_gap)^2",
+   "N_split": 1504,
+   "m32_over_Mgap_sq": 1.7556607440108917e-11,
+   "value": 1.6676619724039644e-11
+  }
+ },
+ "species_scale": {
+  "counts": {
+   "MSSM_helicity_states": 244,
+   "U1X_singlets_1_-5": 1260,
+   "moduli_chiral_KMW_lower_bound": 328,
+   "gravity": 4
+  },
+  "N_fields": 1836,
+  "Lambda_fields_GeV": 5.682803341013674e+16,
+  "gut_on_big_cycle": {
+   "M_KK_GeV": 4.3047264710445126e+17,
+   "M_string_GeV": 6.926949490671195e+17,
+   "Lambda_KK_tower_GeV": 6.638713277161332e+17,
+   "Lambda_species_GeV": 5.682803341013674e+16
+  },
+  "representative_lvs": {
+   "M_KK_GeV": 1135189539963.8145,
+   "M_string_GeV": 45329834740334.305,
+   "Lambda_KK_tower_GeV": 43443622065883.91,
+   "Lambda_species_GeV": 43443622065883.91
+  }
+ },
+ "a3_cone_window_reference": "cone_membership.json: |a3| < ~1.3 at R = 6, 8 (breaking estimate <= 2e-11)"
+}
