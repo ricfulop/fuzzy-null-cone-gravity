@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "entrypoint": "genus1.match",
+  "joint_test": "membership.check_point",
+  "status": "finite 4D thresholds and physical point membership pending",
+  "fixed_scheme_for_joint_test": "endpoint_E0.01_gap_Gate2",
+  "normalization": {
+    "oscillator": "M_osc = 1/sqrt(alpha_prime)",
+    "v": "V_6/(2*pi*sqrt(alpha_prime))^6 in string frame",
+    "mhv": "Strip 8*pi*G_N and the equal-helicity invariant to the fourth power",
+    "contact_basis": {"g0":"1","g2":"s^2+t^2+u^2","g3":"s*t*u","g4":"(s^2+t^2+u^2)^2"},
+    "gap_powers": {"g0":6,"g2":10,"g3":12,"g4":14,"f0":6},
+    "threshold_convention": "Finite IR-subtracted reduced coefficient in oscillator units, with its gs^2 relative to the sphere factored out. Include finite Einstein normalization, tensor projection and finite scheme conversion. Pass a tree coefficient already incorporating all lower-order topologies.",
+    "higher_independent_tensors": "Supply an enlarged dispersion basis if the matching contains contact tensors outside this basis."
+  },
+  "vacuum_requirements": {
+    "all_families": ["4D unbroken N=1 Minkowski scattering vacuum", "actual first omitted threshold or explicit finite-mass lower arc contributions", "normalized four-graviton correlators", "light on-shell amplitudes for nonminimal states", "scale-matched spectrum for the full low arc", "physical G_N*M_osc^2", "all finite contact coefficients at the same subtraction", "massless exchange terms other than Einstein if present"],
+    "heterotic": ["free Z12 Calabi-Yau quotient of Braun-Candelas-Davies-Donagi (3,4,4)", "bundle and complex structure moduli", "Kahler modulus and hidden Wilson holonomy", "masses and form factors for hidden bound states if sampled by the low arc", "torus amplitude"],
+    "iib_closed": ["specified compactification and gauge matching sector", "torus amplitude"],
+    "iib_orientifold": ["weak-coupling orientifold representative of an F-theory limit", "brane divisor, bulk and brane spectra, and fluxes", "torus, annulus, Mobius and Klein-bottle amplitudes"],
+    "type_i": ["orientifold and open-string Chan-Paton data", "torus, annulus, Mobius and Klein-bottle amplitudes"]
+  },
+  "tree_gauge_line": "heterotic_tree_gauge_line(v); alpha=1/25, gs=sqrt(4v/25), 0<v<6.25; physical inverse alpha includes the gauge threshold",
+  "alternative_heterotic_control": "heterotic_linear_threshold_line(t) implements Track 15C's distinct convention: v=3*t^3, alpha_inverse=v/gs^2+6*t=25, 1<t<1.701904. Use coefficient 1 and visible threshold 6*t. No stabilized values.",
+  "visible_counts": "Use an explicit visible_chirals and visible_vectors count with heterotic_light_counts. Benchmarks use 49 and 12 (published MSSM) or 51 and 12 (Track 15C, under audit).",
+  "missing_values": {"heterotic":null,"iib_closed":null,"iib_orientifold":null,"type_i":null}
+}
