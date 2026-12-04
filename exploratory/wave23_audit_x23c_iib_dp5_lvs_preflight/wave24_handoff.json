@@ -1,0 +1,249 @@
+{
+ "a16": {
+  "a_small_W0": "AGREE: enumeration cannot certify STOP; PFV required, target scaled by exp(-2 pi/g_s)",
+  "b_e3_zero_modes": "SETTLED_EXACT_AT_HOLOMORPHIC_LEVEL",
+  "c_sp1_branch": "WORSENS_E3_QUESTION",
+  "d_two_loop_unification": "OPEN",
+  "e_followup": "STOP_RULE_AND_ORDER_PROPOSED"
+ },
+ "a19_dark_radiation": "CONDITIONAL_LINK4_CHANNEL_REQUIRES_DERIVED_VISIBLE_COUPLINGS",
+ "audit": "X23C",
+ "audit_findings": {
+  "A01": "MAJOR",
+  "A02": "MAJOR",
+  "A03": "MAJOR",
+  "A04": "MAJOR",
+  "A05": "MINOR",
+  "A06": "MINOR",
+  "A07": "MINOR",
+  "A08": "MINOR",
+  "A09": "OPEN",
+  "A10": "OPEN"
+ },
+ "audited_commit": "9d647f0214d6e46dbe0d868229cd668ea4af1c53",
+ "audited_track": "23C",
+ "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "brief_sha256": "1a1e3144883603227e9b9f236c6873f67ab1a462a34d458007906d3b21d9d48e",
+ "core_link": 3,
+ "core_link_criterion": "C1",
+ "e3": {
+  "curve_bundle_trivializing_monomials": {
+   "D3": [
+    {
+     "x2": 1,
+     "x8": 1
+    },
+    {
+     "x2": 1,
+     "x4": 1,
+     "x8": 2
+    }
+   ],
+   "D4": [
+    {
+     "x2": 1,
+     "x7": 1
+    },
+    {
+     "x2": 1,
+     "x3": 1,
+     "x7": 2
+    }
+   ]
+  },
+  "every_d7_deformation_is_a_tachyon_map": true,
+  "map_independent": true,
+  "mass_matrix_rank_for_every_holomorphic_d7_vev": 0,
+  "odd_flux_witness": {
+   "ext_dims_all_roots": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "extra_action_over_2pi": "1/g_s",
+   "n_roots_per_dp5": 24,
+   "rigid_ext1_E_E": 0,
+   "root_lattice_gram_det": 4,
+   "suppression_exp_minus_2pi_over_gs": {
+    "g_s=0.05": 2.66e-55,
+    "g_s=0.1": 5.16e-28,
+    "g_s=0.29": 3.9e-10
+   }
+  },
+  "sp1_rank2_omega_S": {
+   "ext1_E_E_lower_bound": 25,
+   "ext_dims_D3": [
+    0,
+    20,
+    20,
+    0
+   ],
+   "ext_dims_D4": [
+    0,
+    20,
+    20,
+    0
+   ],
+   "h0_T_S_1": 10,
+   "intersection_curve_genus": 25
+  },
+  "tbrane_sections_h0_D5_O_Db_minus_D3_minus_D4": 2,
+  "unfluxed_ext_dims_D3": [
+   0,
+   8,
+   8,
+   0
+  ],
+  "unfluxed_ext_dims_D4": [
+   0,
+   8,
+   8,
+   0
+  ]
+ },
+ "geometry": {
+  "D5_cubed": 20,
+  "c2_dot_D5": 68,
+  "c2_dot_J": [
+   40,
+   4,
+   4,
+   4
+  ],
+  "character_2_2_1_1_degree_on_D2_D3_D4": [
+   0,
+   1,
+   1
+  ],
+  "chi_O7": 88,
+  "dim_H3_minus": 92,
+  "euler": -96,
+  "h11": 4,
+  "h11_plus_minus": [
+   4,
+   0
+  ],
+  "h21": 52,
+  "h21_plus_minus": [
+   7,
+   45
+  ],
+  "kappa_bbb_222_333_444": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "o3_count": 0
+ },
+ "hygiene_23c": {
+  "gv_file_equals_arxiv_raw": false,
+  "gv_file_recommendation": "remove from repo; fetch with sha256 manifest (arXiv non-exclusive licence, no redistribution grant)",
+  "handoff_fields": 47,
+  "handoff_mutations_passed": 47,
+  "lean_mutations": 3,
+  "lean_rerun_identical": true,
+  "lean_theorems": 5,
+  "pytest_passed": 67
+ },
+ "lean": {
+  "axioms_standard": true,
+  "live_mutations": 6,
+  "sorry": false,
+  "theorems": 7,
+  "warnings": 0
+ },
+ "lvs_control": {
+  "bare_E3_S_over_2pi_gs_0p1": {
+   "chi_eff": -0.1033,
+   "chi_full": 1.0867
+  },
+  "dp6_tau_s": 2.41906,
+  "junghans_V_s_bound_corrected": {
+   "chi_eff": 0.0086,
+   "chi_full": 0.0147
+  },
+  "junghans_V_s_bound_source_normalization": {
+   "chi_eff": 4.4,
+   "chi_full": 7.55
+  },
+  "log10_W0_over_A_needed_odd_flux_gs_0p1": {
+   "chi_eff": -32.735,
+   "chi_full": -35.828
+  },
+  "max_V_s_table4": 5.964
+ },
+ "next": {
+  "budget_cap_core_hours": 42,
+  "modal_candidate": false,
+  "six_core_hour_computation": {
+   "reason": "rank 0 for every holomorphic D7 VEV is forced (map-independent Ext, all D7 deformations are tachyon maps); replaced by the exact odd-flux witness already executed",
+   "replacement_cpu_core_hours": 0.01,
+   "verdict": "NO-GO"
+  },
+  "step_order": [
+   "1 DONE: E3-D7 zero modes (unfluxed obstructed for all VEVs; 24 odd-root fluxed E3 per dP5 clean)",
+   "2 Gate J (<=2 core-h, analytic): choose the C1 target; STOP the dS endpoint unless the 2609.35985 Sec. 3/6 bound is rebutted for Model I; for an AdS target show the T-brane brane moduli (2609.35985 Sec. 7) are stabilized",
+   "3 Integral period pilot (<=8 core-h): integral symplectic frame for the 45 h21- moduli, validated on 1312.0014 Table 2 or a documented source correction",
+   "4 PFV small-W0 search (<=32 core-h, own authorization): target |W0|/|A| scaled by exp(-2 pi/g_s)",
+   "5 Sp(1) fallback last or dropped"
+  ],
+  "stop_rule": "STOP before step 3 if Gate J fails; STOP before step 4 if no integral period frame within 8 core-h; STOP step 4 if no perturbatively flat vacuum with covering N_flux <= 40 and g_s <= 0.3 is found within 32 core-h; never substitute a random [-2,2] flux enumeration for step 4"
+ },
+ "per_finding": {
+  "F01": "VERIFIED_PASS",
+  "F02": "VERIFIED_PASS",
+  "F03": "VERIFIED_PASS",
+  "F04": "VERIFIED_PASS",
+  "F05": "VERIFIED_PASS",
+  "F06": "MAJOR",
+  "F07": "VERIFIED_PASS",
+  "F08": "OPEN",
+  "F09": "OPEN",
+  "F10": "OPEN"
+ },
+ "pull_request": false,
+ "push": false,
+ "recommendation": "HOLD",
+ "remote_spend_usd": 0,
+ "schema": 1,
+ "severity_tally": {
+  "CRITICAL": 0,
+  "MAJOR": 5,
+  "MINOR": 4,
+  "OPEN": 5,
+  "VERIFIED_PASS": 6
+ },
+ "solver": {
+  "baseline_max_abs_F": 522.78,
+  "flux_charge_Q": 18,
+  "gv_table_ratios_favour": "(2 pi i)^-3",
+  "min_max_abs_F_over_variants": 42.71,
+  "multistart_closest_g_s": 0.1476,
+  "n_source_issues": 6,
+  "n_variants": 72,
+  "verdict": "NOT_REPRODUCED"
+ },
+ "tadpole": {
+  "flux_plus_mobile_D3_covering": 40,
+  "flux_plus_mobile_D3_quotient": 20,
+  "freed_witten_integral": true,
+  "hidden_covering": -48,
+  "normalization": "covering",
+  "sp1_flux_room_covering": [
+   184,
+   280
+  ],
+  "visible_covering": 8
+ },
+ "tbrane_ds_endpoint_recommendation": "KILL_SCOPED_UNLESS_GATE_J_REBUTS_2609.35985",
+ "verdicts": {
+  "e3_obstruction": "CONFIRMED_SCOPED_TO_UNFLUXED_E3",
+  "geometry_and_orientifold": "CONFIRMED",
+  "route": "HOLD",
+  "six_core_hour_e3_computation": "NO-GO",
+  "solver_cause": "SOURCE_INCONSISTENCY_AND_AMBIGUITY_NOT_23C_CONVENTION_ERROR",
+  "solver_control": "NOT_REPRODUCED"
+ }
+}

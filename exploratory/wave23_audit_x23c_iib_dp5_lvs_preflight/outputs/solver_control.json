@@ -1,0 +1,155 @@
+{
+ "classical_multistart": {
+  "closest_physical_root": {
+   "abs_W": 21.579165288126255,
+   "g_s": 0.14755051528600305,
+   "kij": "grad",
+   "norm": 4.075110774750587,
+   "positive_cone": true,
+   "sign": 1,
+   "tau": [
+    7.0909424351513355,
+    6.777339937184633
+   ],
+   "u": [
+    [
+     1.482923766411564,
+     0.4657894390821545
+    ],
+    [
+     -0.17940428439823491,
+     0.07775022216769209
+    ],
+    [
+     -0.17940428439823547,
+     0.07775022216769199
+    ],
+    [
+     -0.5814051703143696,
+     0.2543052382124808
+    ]
+   ],
+   "wsign": 1
+  },
+  "closest_score": 1.3206188328407795,
+  "matches_published_within_5pct": false,
+  "n_converged": 117,
+  "n_distinct": 29,
+  "n_physical_positive_cone": 36,
+  "n_starts_per_variant": 40,
+  "n_variants": 12
+ },
+ "flux_charge_Q": 18,
+ "gv": {
+  "(2 pi i)^-3": {
+   "leading_ratio_max": 0.020810183894327112,
+   "ratio_inst_total": 0.011911601216125587
+  },
+  "literal": {
+   "leading_ratio_max": 1.3061082144945948,
+   "ratio_inst_total": 0.7476070502388269
+  },
+  "n_entries": 259,
+  "n_nonzero": 232,
+  "table_ratios_favour": "(2 pi i)^-3"
+ },
+ "published": {
+  "Q": 18,
+  "W0": [
+   -120.3,
+   -38.86
+  ],
+  "abs_W0": 126.5,
+  "g_s": 0.29,
+  "ratio_inst_leading_max": 0.0257,
+  "ratio_inst_total": 0.014,
+  "tau": [
+   -1.5,
+   3.44
+  ],
+  "tuple": [
+   1,
+   2,
+   0,
+   2,
+   2,
+   2,
+   0,
+   -1
+  ],
+  "u": [
+   [
+    1.13,
+    0.473
+   ],
+   [
+    -0.327,
+    2.02
+   ],
+   [
+    -0.327,
+    2.02
+   ],
+   [
+    -0.583,
+    0.103
+   ]
+  ]
+ },
+ "published_point": {
+  "baseline_23C_frame": {
+   "W": [
+    -72.61302733203688,
+    -59.184721845567495
+   ],
+   "dist_W0": 51.83764732638577,
+   "kij": "grad",
+   "max_abs_F": 522.7776267057833,
+   "norm": 17.597575242896255,
+   "order": [
+    0,
+    1,
+    4
+   ],
+   "sign": 1,
+   "wsign": -1
+  },
+  "min_dist_W0": 13.683975457267998,
+  "min_max_abs_F": 42.70961168893305,
+  "n_variants": 72
+ },
+ "source_issues": [
+  {
+   "issue": "F_i uses -K_ij u^j with the nonsymmetric K_ij of the example; this is not dF/du^i",
+   "where": "modstab37.tex l.2052 (eq. periodVectorCY3LV)"
+  },
+  {
+   "issue": "W = N.X + M.F, opposite relative sign to eq. (2.9) W = (f - tau h).Pi = N.X - M.F",
+   "where": "modstab37.tex l.2055 (eq. flux_ori)"
+  },
+  {
+   "issue": "commented author note: 'Check! ... I think it should be +M^i K_i and there might be an opposite sign with respect to the N_K contributions'",
+   "where": "modstab37.tex l.2064"
+  },
+  {
+   "issue": "GV sum written n_beta Li3 without (2 pi i)^-3",
+   "where": "eq. (2.25) vs K_0"
+  },
+  {
+   "issue": "C_0 printed with 1/6! instead of 1/3!",
+   "where": "modstab37.tex l.736"
+  },
+  {
+   "issue": "K_ij shifted by 8 for the conifold period",
+   "where": "footnote to the example"
+  }
+ ],
+ "tau_from_eq_4_3_baseline": {
+  "max_abs_F": 1483.1440867146448,
+  "tau": [
+   4.167041374097537,
+   20.946082831807054
+  ]
+ },
+ "verdict": "NOT_REPRODUCED"
+}
