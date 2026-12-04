@@ -47,7 +47,8 @@ def save(fig, name):
                 fig.savefig(buf, format='png', dpi=300, pil_kwargs={'compress_level': lvl})
             else:
                 with plt.rc_context({'pdf.compression': lvl}):
-                    fig.savefig(buf, format='pdf', metadata={'Creator': 'Track18D make_figures', 'Producer': 'matplotlib'})
+                    fig.savefig(buf, format='pdf', metadata={'Creator': 'Track18D make_figures', 'Producer': 'matplotlib',
+                                                       'CreationDate': None, 'ModDate': None})
             data = buf.getvalue()
             if _clean(data):
                 with open(path, 'wb') as fh:
