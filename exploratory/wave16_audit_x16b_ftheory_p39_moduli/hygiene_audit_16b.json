@@ -1,0 +1,119 @@
+{
+ "commit": "8b739c2ef7e5b89cfa3e622a19634064a185147b",
+ "clone_head": "8b739c2ef7e5b89cfa3e622a19634064a185147b",
+ "quarantine_c3c4dca_is_ancestor_exit": 1,
+ "base_35f67a9_is_ancestor_exit": 0,
+ "mirror_diff_exit": 0,
+ "pytest": {
+  "exit": 0,
+  "summary": "============================== 10 passed in 2.24s ==============================",
+  "counts": {
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "warnings": 0,
+   "errors": 0,
+   "error": 0
+  }
+ },
+ "reproduce": {
+  "exit": 0,
+  "git_status_after": []
+ },
+ "lean": {
+  "exit": 0,
+  "warnings": 0,
+  "errors": 0,
+  "theorems": 19,
+  "axioms_union": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "sorry": 0,
+  "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+ },
+ "lean_audit_rerun": {
+  "exit": 0,
+  "git_status_after": []
+ },
+ "mutations": [
+  {
+   "mutation": "M1 geometry JSON K3 18->19",
+   "file": "p39_geometry_16b.json",
+   "pytest_exit": 1,
+   "caught": true,
+   "summary": "1 failed in 2.27s",
+   "first_failing": [
+    "test_deliverable.py::test_geometry_replays"
+   ]
+  },
+  {
+   "mutation": "M2 frozen benchmark delta3-delta2",
+   "file": "gauge_and_proton.json",
+   "pytest_exit": 0,
+   "caught": false,
+   "summary": "10 passed in 3.25s",
+   "first_failing": []
+  },
+  {
+   "mutation": "M3 frozen pion RPV bound",
+   "file": "gauge_and_proton.json",
+   "pytest_exit": 0,
+   "caught": false,
+   "summary": "10 passed in 1.89s",
+   "first_failing": []
+  },
+  {
+   "mutation": "M4 handoff tau_min 84->85",
+   "file": "moduli_handoff.json",
+   "pytest_exit": 1,
+   "caught": true,
+   "summary": "1 failed, 3 passed in 1.67s",
+   "first_failing": [
+    "test_deliverable.py::test_control_replays_and_headlines"
+   ]
+  },
+  {
+   "mutation": "M5 wall certificate weight",
+   "file": "control.py",
+   "pytest_exit": 1,
+   "caught": true,
+   "summary": "3 passed, 1 error in 2.25s",
+   "first_failing": []
+  },
+  {
+   "mutation": "M6 report headline number",
+   "file": "report.md",
+   "pytest_exit": 0,
+   "caught": false,
+   "summary": "10 passed in 2.47s",
+   "first_failing": []
+  },
+  {
+   "mutation": "M7 sources.tsv digest digit",
+   "file": "sources.tsv",
+   "pytest_exit": 0,
+   "caught": false,
+   "summary": "10 passed in 2.02s",
+   "first_failing": []
+  },
+  {
+   "mutation": "M8 central alpha_s",
+   "file": "phenomenology.py",
+   "pytest_exit": 0,
+   "caught": false,
+   "summary": "10 passed in 1.96s",
+   "first_failing": []
+  },
+  {
+   "mutation": "M9 SR ideal drop x1x3",
+   "file": "geometry.py",
+   "pytest_exit": 1,
+   "caught": true,
+   "summary": "1 error in 1.49s",
+   "first_failing": []
+  }
+ ],
+ "clone_clean_after_mutations": true
+}

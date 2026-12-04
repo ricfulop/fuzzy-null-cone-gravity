@@ -1,0 +1,1289 @@
+{
+ "coordinate_basis": {
+  "g0": "MHV constant",
+  "a3": "Attack 1 all-plus cubic graviton residue, one-minus pole factor",
+  "f0": "Re all-plus R4 coefficient",
+  "g2": "MHV coefficient of s^2+t^2+u^2",
+  "g3": "MHV coefficient of s*t*u"
+ },
+ "units": "4D common frame. M_s=2/sqrt(alpha'), invariants in M_gap^2, 8*pi*G_N stripped. V in string units.",
+ "powers": {
+  "g0": 6,
+  "a3": 4,
+  "f0": 6,
+  "g2": 10,
+  "g3": 12
+ },
+ "m_gap": "min(M_s,M_KK,other omitted thresholds); apply where the EFT is below the species scale",
+ "source": "Light massless nonanalytic/rational terms go into the 4R+6 moment RHS, not into Wilson coefficients",
+ "kk": "sum_level degeneracy*per-state-projected-residue*(M_gap/mass)^power; zero for two unwarped pure Einstein graviton zero modes by internal orthogonality. Nonzero-residue control is synthetic.",
+ "genus1": "Add finite analytic compactified amplitude in the same subtraction scheme. The T6 modular finite part needs the finite cusp-to-dispersive conversion before numerical island testing.",
+ "type_II_tree": {
+  "g0": 2.4041138063191885,
+  "a3": 0.0,
+  "f0": 0.0,
+  "g2": 1.03692775514337,
+  "g3": 2.8898815968672684
+ },
+ "parametrized_controls": [
+  {
+   "MKK_over_Ms": 0.01,
+   "geometry": "unwarped product KK-exchange control",
+   "input": {
+    "M_s": 1.0,
+    "M_KK": 0.01,
+    "g_s": 0.1,
+    "volume_string_units": 15625000000.0,
+    "G_N": 0.001,
+    "species_scale": 2.0,
+    "unbroken_4d_susy": true,
+    "tree_at_string_gap": {
+     "g0": 2.4041138063191885,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 1.03692775514337,
+     "g3": 2.8898815968672684
+    },
+    "light_levels": [
+     {
+      "mass": 0.0,
+      "scalars": 70,
+      "weyl": 56,
+      "vectors": 28,
+      "gravitinos": 8
+     }
+    ],
+    "massless_spectrum_complete": true,
+    "kk_exchange_complete": true
+   },
+   "output": {
+    "M_gap": 0.01,
+    "ratio_gap_to_string": 0.01,
+    "prescription": {
+     "E_over_gap": 0.01,
+     "p_min": 0.01,
+     "q0": 0.0004
+    },
+    "tree": {
+     "g0": 2.404113806319189e-12,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 1.0369277551433702e-20,
+     "g3": 2.8898815968672694e-24
+    },
+    "kk_tree": {
+     "g0": 0.0,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 0.0,
+     "g3": 0.0
+    },
+    "light": {
+     "levels": [
+      {
+       "mass": 0.0,
+       "counts": {
+        "scalars": 70,
+        "weyl": 56,
+        "vectors": 28,
+        "gravitinos": 8
+       },
+       "listed_boson_minus_fermion": -2,
+       "massless_supertrace_with_gravity": 0,
+       "treatment": "massless cut"
+      }
+     ],
+     "total_massless_matter": {
+      "scalars": 70,
+      "weyl": 56,
+      "vectors": 28,
+      "gravitinos": 8
+     },
+     "massless_supertrace": 0,
+     "R": 8,
+     "lambda_GN_Mgap2": 1.0000000000000001e-07,
+     "bmf_rational_coefficient": 0.0,
+     "moment_rows": {
+      "grav": [
+       -4.889489640309119e-07,
+       3.5984355824924057e-07,
+       -1.0564441806257554e-07,
+       -8.722020520490207e-08,
+       1.7188373454509754e-07,
+       -1.733685144192539e-07,
+       1.4226107954267993e-07,
+       -1.1373944413189108e-07,
+       8.596816999638261e-08,
+       -1.3298670329100184e-08,
+       6.951625497763318e-09,
+       3.5531455853852817e-09,
+       -6.757244623920368e-09,
+       3.725261549499288e-09,
+       -8.216382247468117e-10,
+       -1.0614842683649022e-10,
+       1.8952565198097713e-10,
+       -1.4543978777273758e-10,
+       4.262486505541613e-07,
+       -3.7014155074425356e-07,
+       1.551235940568762e-07,
+       1.061415494242612e-07,
+       -1.933048966838082e-07,
+       1.5985645428927195e-07,
+       -1.3821892800803626e-07,
+       1.1891560367137584e-07,
+       -8.677908388571286e-08,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0002205055261134272,
+       7.350608243129379e-05
+      ],
+      "matter": [
+       -2.429540454628319e-08,
+       1.4326406164604115e-08,
+       3.281556930851158e-09,
+       -1.0905130128303292e-08,
+       8.133038614768451e-09,
+       -3.766700943386827e-09,
+       1.5492639442041736e-09,
+       -6.630282029660616e-10,
+       2.6338377243586127e-10,
+       1.3298670329100184e-08,
+       -6.951625497763319e-09,
+       -3.5531455853852833e-09,
+       6.75724462392037e-09,
+       -3.7252615494992886e-09,
+       8.216382247468098e-10,
+       1.0614842683649105e-10,
+       -1.8952565198097874e-10,
+       1.4543978777273779e-10,
+       7.086377056993941e-09,
+       -3.245268204968307e-09,
+       -2.4353853083490705e-09,
+       3.2273053526302373e-09,
+       -1.2736710525152326e-09,
+       2.41780486211863e-10,
+       -7.229929301428161e-11,
+       -1.616022291147433e-11,
+       5.973154295774529e-11,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.613462871509758e-07,
+       2.2291495148778898e-07
+      ],
+      "one_minus_rational": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "genus1_finite_transfer": {
+     "g0": null,
+     "a3": null,
+     "f0": null,
+     "g2": null,
+     "g3": null
+    },
+    "other_local_finite_transfer": {
+     "g0": null,
+     "a3": null,
+     "f0": null,
+     "g2": null,
+     "g3": null
+    },
+    "coordinates": {
+     "g0": null,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": null,
+     "g3": null
+    }
+   }
+  },
+  {
+   "MKK_over_Ms": 0.1,
+   "geometry": "unwarped product KK-exchange control",
+   "input": {
+    "M_s": 1.0,
+    "M_KK": 0.1,
+    "g_s": 0.1,
+    "volume_string_units": 15625.0,
+    "G_N": 0.001,
+    "species_scale": 2.0,
+    "unbroken_4d_susy": true,
+    "tree_at_string_gap": {
+     "g0": 2.4041138063191885,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 1.03692775514337,
+     "g3": 2.8898815968672684
+    },
+    "light_levels": [
+     {
+      "mass": 0.0,
+      "scalars": 70,
+      "weyl": 56,
+      "vectors": 28,
+      "gravitinos": 8
+     }
+    ],
+    "massless_spectrum_complete": true,
+    "kk_exchange_complete": true
+   },
+   "output": {
+    "M_gap": 0.1,
+    "ratio_gap_to_string": 0.1,
+    "prescription": {
+     "E_over_gap": 0.01,
+     "p_min": 0.01,
+     "q0": 0.0004
+    },
+    "tree": {
+     "g0": 2.4041138063191894e-06,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 1.0369277551433705e-10,
+     "g3": 2.8898815968672702e-12
+    },
+    "kk_tree": {
+     "g0": 0.0,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 0.0,
+     "g3": 0.0
+    },
+    "light": {
+     "levels": [
+      {
+       "mass": 0.0,
+       "counts": {
+        "scalars": 70,
+        "weyl": 56,
+        "vectors": 28,
+        "gravitinos": 8
+       },
+       "listed_boson_minus_fermion": -2,
+       "massless_supertrace_with_gravity": 0,
+       "treatment": "massless cut"
+      }
+     ],
+     "total_massless_matter": {
+      "scalars": 70,
+      "weyl": 56,
+      "vectors": 28,
+      "gravitinos": 8
+     },
+     "massless_supertrace": 0,
+     "R": 8,
+     "lambda_GN_Mgap2": 1.0000000000000003e-05,
+     "bmf_rational_coefficient": 0.0,
+     "moment_rows": {
+      "grav": [
+       -4.889489640309121e-05,
+       3.5984355824924063e-05,
+       -1.0564441806257556e-05,
+       -8.722020520490206e-06,
+       1.718837345450976e-05,
+       -1.73368514419254e-05,
+       1.4226107954267996e-05,
+       -1.1373944413189113e-05,
+       8.596816999638261e-06,
+       -1.3298670329100183e-06,
+       6.95162549776332e-07,
+       3.5531455853852824e-07,
+       -6.75724462392037e-07,
+       3.725261549499288e-07,
+       -8.216382247468119e-08,
+       -1.0614842683649022e-08,
+       1.895256519809772e-08,
+       -1.454397877727379e-08,
+       4.262486505541614e-05,
+       -3.7014155074425355e-05,
+       1.5512359405687618e-05,
+       1.0614154942426125e-05,
+       -1.9330489668380824e-05,
+       1.5985645428927196e-05,
+       -1.3821892800803626e-05,
+       1.1891560367137583e-05,
+       -8.677908388571288e-06,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.022050552611342724,
+       0.007350608243129379
+      ],
+      "matter": [
+       -2.429540454628319e-06,
+       1.4326406164604118e-06,
+       3.281556930851157e-07,
+       -1.0905130128303292e-06,
+       8.133038614768453e-07,
+       -3.7667009433868286e-07,
+       1.549263944204174e-07,
+       -6.630282029660618e-08,
+       2.6338377243586127e-08,
+       1.3298670329100183e-06,
+       -6.95162549776332e-07,
+       -3.553145585385284e-07,
+       6.757244623920371e-07,
+       -3.725261549499289e-07,
+       8.2163822474681e-08,
+       1.0614842683649118e-08,
+       -1.8952565198097876e-08,
+       1.454397877727379e-08,
+       7.086377056993944e-07,
+       -3.2452682049683074e-07,
+       -2.4353853083490707e-07,
+       3.227305352630238e-07,
+       -1.2736710525152327e-07,
+       2.417804862118631e-08,
+       -7.229929301428147e-09,
+       -1.6160222911474373e-09,
+       5.973154295774528e-09,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.613462871509762e-05,
+       2.2291495148778913e-05
+      ],
+      "one_minus_rational": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "genus1_finite_transfer": {
+     "g0": null,
+     "a3": null,
+     "f0": null,
+     "g2": null,
+     "g3": null
+    },
+    "other_local_finite_transfer": {
+     "g0": null,
+     "a3": null,
+     "f0": null,
+     "g2": null,
+     "g3": null
+    },
+    "coordinates": {
+     "g0": null,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": null,
+     "g3": null
+    }
+   }
+  },
+  {
+   "MKK_over_Ms": 0.25,
+   "geometry": "unwarped product KK-exchange control",
+   "input": {
+    "M_s": 1.0,
+    "M_KK": 0.25,
+    "g_s": 0.1,
+    "volume_string_units": 64.0,
+    "G_N": 0.001,
+    "species_scale": 2.0,
+    "unbroken_4d_susy": true,
+    "tree_at_string_gap": {
+     "g0": 2.4041138063191885,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 1.03692775514337,
+     "g3": 2.8898815968672684
+    },
+    "light_levels": [
+     {
+      "mass": 0.0,
+      "scalars": 70,
+      "weyl": 56,
+      "vectors": 28,
+      "gravitinos": 8
+     }
+    ],
+    "massless_spectrum_complete": true,
+    "kk_exchange_complete": true
+   },
+   "output": {
+    "M_gap": 0.25,
+    "ratio_gap_to_string": 0.25,
+    "prescription": {
+     "E_over_gap": 0.01,
+     "p_min": 0.01,
+     "q0": 0.0004
+    },
+    "tree": {
+     "g0": 0.0005869418472458956,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 9.888913680490208e-07,
+     "g3": 1.7225036602421215e-07
+    },
+    "kk_tree": {
+     "g0": 0.0,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 0.0,
+     "g3": 0.0
+    },
+    "light": {
+     "levels": [
+      {
+       "mass": 0.0,
+       "counts": {
+        "scalars": 70,
+        "weyl": 56,
+        "vectors": 28,
+        "gravitinos": 8
+       },
+       "listed_boson_minus_fermion": -2,
+       "massless_supertrace_with_gravity": 0,
+       "treatment": "massless cut"
+      }
+     ],
+     "total_massless_matter": {
+      "scalars": 70,
+      "weyl": 56,
+      "vectors": 28,
+      "gravitinos": 8
+     },
+     "massless_supertrace": 0,
+     "R": 8,
+     "lambda_GN_Mgap2": 6.25e-05,
+     "bmf_rational_coefficient": 0.0,
+     "moment_rows": {
+      "grav": [
+       -0.00030559310251931996,
+       0.00022490222390577532,
+       -6.60277612891097e-05,
+       -5.451262825306377e-05,
+       0.00010742733409068597,
+       -0.00010835532151203369,
+       8.891317471417497e-05,
+       -7.108715258243194e-05,
+       5.373010624773913e-05,
+       -8.311668955687614e-06,
+       4.344765936102074e-06,
+       2.2207159908658006e-06,
+       -4.223277889950231e-06,
+       2.328288468437055e-06,
+       -5.135238904667572e-07,
+       -6.634276677280631e-08,
+       1.1845353248811063e-07,
+       -9.089986735796094e-08,
+       0.0002664054065963508,
+       -0.00023133846921515844,
+       9.69522462855476e-05,
+       6.633846839016327e-05,
+       -0.00012081556042738012,
+       9.991028393079497e-05,
+       -8.638683000502266e-05,
+       7.43222522946099e-05,
+       -5.423692742857053e-05,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.13781595382089198,
+       0.045941301519558636
+      ],
+      "matter": [
+       -1.5184627841426993e-05,
+       8.954003852877574e-06,
+       2.0509730817819728e-06,
+       -6.815706330189556e-06,
+       5.083149134230281e-06,
+       -2.354188089616767e-06,
+       9.682899651276085e-07,
+       -4.1439262685378866e-07,
+       1.6461485777241337e-07,
+       8.311668955687614e-06,
+       -4.344765936102074e-06,
+       -2.220715990865802e-06,
+       4.223277889950231e-06,
+       -2.328288468437055e-06,
+       5.135238904667561e-07,
+       6.6342766772807e-08,
+       -1.1845353248811165e-07,
+       9.089986735796113e-08,
+       4.4289856606212135e-06,
+       -2.028292628105192e-06,
+       -1.522115817718169e-06,
+       2.0170658453938985e-06,
+       -7.960444078220202e-07,
+       1.5111280388241437e-07,
+       -4.518705813392597e-08,
+       -1.0100139319671421e-08,
+       3.7332214348590767e-08,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.00028834142946936,
+       0.00013932184467986813
+      ],
+      "one_minus_rational": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "genus1_finite_transfer": {
+     "g0": null,
+     "a3": null,
+     "f0": null,
+     "g2": null,
+     "g3": null
+    },
+    "other_local_finite_transfer": {
+     "g0": null,
+     "a3": null,
+     "f0": null,
+     "g2": null,
+     "g3": null
+    },
+    "coordinates": {
+     "g0": null,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": null,
+     "g3": null
+    }
+   }
+  },
+  {
+   "MKK_over_Ms": 0.5,
+   "geometry": "unwarped product KK-exchange control",
+   "input": {
+    "M_s": 1.0,
+    "M_KK": 0.5,
+    "g_s": 0.1,
+    "volume_string_units": 1.0,
+    "G_N": 0.001,
+    "species_scale": 2.0,
+    "unbroken_4d_susy": true,
+    "tree_at_string_gap": {
+     "g0": 2.4041138063191885,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 1.03692775514337,
+     "g3": 2.8898815968672684
+    },
+    "light_levels": [
+     {
+      "mass": 0.0,
+      "scalars": 70,
+      "weyl": 56,
+      "vectors": 28,
+      "gravitinos": 8
+     }
+    ],
+    "massless_spectrum_complete": true,
+    "kk_exchange_complete": true
+   },
+   "output": {
+    "M_gap": 0.5,
+    "ratio_gap_to_string": 0.5,
+    "prescription": {
+     "E_over_gap": 0.01,
+     "p_min": 0.01,
+     "q0": 0.0004
+    },
+    "tree": {
+     "g0": 0.03756427822373732,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 0.0010126247608821973,
+     "g3": 0.000705537499235173
+    },
+    "kk_tree": {
+     "g0": 0.0,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 0.0,
+     "g3": 0.0
+    },
+    "light": {
+     "levels": [
+      {
+       "mass": 0.0,
+       "counts": {
+        "scalars": 70,
+        "weyl": 56,
+        "vectors": 28,
+        "gravitinos": 8
+       },
+       "listed_boson_minus_fermion": -2,
+       "massless_supertrace_with_gravity": 0,
+       "treatment": "massless cut"
+      }
+     ],
+     "total_massless_matter": {
+      "scalars": 70,
+      "weyl": 56,
+      "vectors": 28,
+      "gravitinos": 8
+     },
+     "massless_supertrace": 0,
+     "R": 8,
+     "lambda_GN_Mgap2": 0.00025,
+     "bmf_rational_coefficient": 0.0,
+     "moment_rows": {
+      "grav": [
+       -0.0012223724100772799,
+       0.0008996088956231013,
+       -0.0002641110451564388,
+       -0.0002180505130122551,
+       0.0004297093363627439,
+       -0.00043342128604813475,
+       0.00035565269885669986,
+       -0.00028434861032972775,
+       0.00021492042499095653,
+       -3.324667582275046e-05,
+       1.7379063744408295e-05,
+       8.882863963463202e-06,
+       -1.6893111559800923e-05,
+       9.31315387374822e-06,
+       -2.0540955618670287e-06,
+       -2.6537106709122524e-07,
+       4.738141299524425e-07,
+       -3.6359946943184374e-07,
+       0.0010656216263854033,
+       -0.0009253538768606338,
+       0.0003878089851421904,
+       0.0002653538735606531,
+       -0.0004832622417095205,
+       0.0003996411357231799,
+       -0.00034554732002009064,
+       0.0002972890091784396,
+       -0.00021694770971428213,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.5512638152835679,
+       0.18376520607823454
+      ],
+      "matter": [
+       -6.073851136570797e-05,
+       3.5816015411510295e-05,
+       8.203892327127891e-06,
+       -2.7262825320758225e-05,
+       2.0332596536921126e-05,
+       -9.416752358467069e-06,
+       3.873159860510434e-06,
+       -1.6575705074151546e-06,
+       6.584594310896535e-07,
+       3.324667582275046e-05,
+       -1.7379063744408295e-05,
+       -8.882863963463208e-06,
+       1.6893111559800923e-05,
+       -9.31315387374822e-06,
+       2.0540955618670245e-06,
+       2.65371067091228e-07,
+       -4.738141299524466e-07,
+       3.6359946943184453e-07,
+       1.7715942642484854e-05,
+       -8.113170512420767e-06,
+       -6.088463270872676e-06,
+       8.068263381575594e-06,
+       -3.1841776312880808e-06,
+       6.044512155296575e-07,
+       -1.807482325357039e-07,
+       -4.0400557278685685e-08,
+       1.4932885739436307e-07,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.00115336571787744,
+       0.0005572873787194725
+      ],
+      "one_minus_rational": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "genus1_finite_transfer": {
+     "g0": null,
+     "a3": null,
+     "f0": null,
+     "g2": null,
+     "g3": null
+    },
+    "other_local_finite_transfer": {
+     "g0": null,
+     "a3": null,
+     "f0": null,
+     "g2": null,
+     "g3": null
+    },
+    "coordinates": {
+     "g0": null,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": null,
+     "g3": null
+    }
+   }
+  },
+  {
+   "MKK_over_Ms": 1.0,
+   "geometry": "unwarped product KK-exchange control",
+   "input": {
+    "M_s": 1.0,
+    "M_KK": 1.0,
+    "g_s": 0.1,
+    "volume_string_units": 0.015625,
+    "G_N": 0.001,
+    "species_scale": 2.0,
+    "unbroken_4d_susy": true,
+    "tree_at_string_gap": {
+     "g0": 2.4041138063191885,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 1.03692775514337,
+     "g3": 2.8898815968672684
+    },
+    "light_levels": [
+     {
+      "mass": 0.0,
+      "scalars": 70,
+      "weyl": 56,
+      "vectors": 28,
+      "gravitinos": 8
+     }
+    ],
+    "massless_spectrum_complete": true,
+    "kk_exchange_complete": true
+   },
+   "output": {
+    "M_gap": 1.0,
+    "ratio_gap_to_string": 1.0,
+    "prescription": {
+     "E_over_gap": 0.01,
+     "p_min": 0.01,
+     "q0": 0.0004
+    },
+    "tree": {
+     "g0": 2.4041138063191885,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 1.03692775514337,
+     "g3": 2.8898815968672684
+    },
+    "kk_tree": {
+     "g0": 0.0,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": 0.0,
+     "g3": 0.0
+    },
+    "light": {
+     "levels": [
+      {
+       "mass": 0.0,
+       "counts": {
+        "scalars": 70,
+        "weyl": 56,
+        "vectors": 28,
+        "gravitinos": 8
+       },
+       "listed_boson_minus_fermion": -2,
+       "massless_supertrace_with_gravity": 0,
+       "treatment": "massless cut"
+      }
+     ],
+     "total_massless_matter": {
+      "scalars": 70,
+      "weyl": 56,
+      "vectors": 28,
+      "gravitinos": 8
+     },
+     "massless_supertrace": 0,
+     "R": 8,
+     "lambda_GN_Mgap2": 0.001,
+     "bmf_rational_coefficient": 0.0,
+     "moment_rows": {
+      "grav": [
+       -0.004889489640309119,
+       0.003598435582492405,
+       -0.0010564441806257552,
+       -0.0008722020520490203,
+       0.0017188373454509755,
+       -0.001733685144192539,
+       0.0014226107954267994,
+       -0.001137394441318911,
+       0.0008596816999638261,
+       -0.00013298670329100183,
+       6.951625497763318e-05,
+       3.553145585385281e-05,
+       -6.757244623920369e-05,
+       3.725261549499288e-05,
+       -8.216382247468115e-06,
+       -1.061484268364901e-06,
+       1.89525651980977e-06,
+       -1.454397877727375e-06,
+       0.004262486505541613,
+       -0.003701415507442535,
+       0.0015512359405687615,
+       0.0010614154942426123,
+       -0.001933048966838082,
+       0.0015985645428927195,
+       -0.0013821892800803626,
+       0.0011891560367137584,
+       -0.0008677908388571285,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       2.2050552611342717,
+       0.7350608243129382
+      ],
+      "matter": [
+       -0.00024295404546283188,
+       0.00014326406164604118,
+       3.2815569308511564e-05,
+       -0.0001090513012830329,
+       8.13303861476845e-05,
+       -3.7667009433868275e-05,
+       1.5492639442041736e-05,
+       -6.6302820296606186e-06,
+       2.633837724358614e-06,
+       0.00013298670329100183,
+       -6.951625497763318e-05,
+       -3.553145585385283e-05,
+       6.757244623920369e-05,
+       -3.725261549499288e-05,
+       8.216382247468098e-06,
+       1.061484268364912e-06,
+       -1.8952565198097864e-06,
+       1.4543978777273781e-06,
+       7.086377056993942e-05,
+       -3.245268204968307e-05,
+       -2.4353853083490705e-05,
+       3.2273053526302376e-05,
+       -1.2736710525152323e-05,
+       2.41780486211863e-06,
+       -7.229929301428156e-07,
+       -1.6160222911474274e-07,
+       5.973154295774523e-07,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.00461346287150976,
+       0.00222914951487789
+      ],
+      "one_minus_rational": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "genus1_finite_transfer": {
+     "g0": null,
+     "a3": null,
+     "f0": null,
+     "g2": null,
+     "g3": null
+    },
+    "other_local_finite_transfer": {
+     "g0": null,
+     "a3": null,
+     "f0": null,
+     "g2": null,
+     "g3": null
+    },
+    "coordinates": {
+     "g0": null,
+     "a3": 0.0,
+     "f0": 0.0,
+     "g2": null,
+     "g3": null
+    }
+   }
+  }
+ ],
+ "tower_test": {
+  "g0": 2.046875,
+  "a3": 0.0,
+  "f0": 0.0,
+  "g2": 4.005859375,
+  "g3": 6.00146484375
+ },
+ "species_proxy_test": {
+  "Mpl": 50.0,
+  "Mkk": 0.5,
+  "dimensions": 6,
+  "degeneracy": 1,
+  "value": 1.2876792824894339
+ },
+ "torus_genus1": {
+  "radius_over_sqrt_alpha": 1.0,
+  "B": 0.0,
+  "cutoff": 12.0,
+  "order": 56,
+  "lattice_half_width": 5,
+  "g_s": 0.1,
+  "volume_string_units": 1.0,
+  "modular_finite_parts": {
+   "E00": 0.9413495278451567,
+   "E10": 0.12764204983132815,
+   "E01": 1.825691667816241
+  },
+  "coefficients_at_Ms_modular_scheme": {
+   "g0": 0.009413495278451568,
+   "a3": 0.0,
+   "f0": 0.0,
+   "g2": 0.0012764204983132816,
+   "g3": 0.054770750034487226
+  },
+  "refined": {
+   "radius_over_sqrt_alpha": 1.0,
+   "B": 0.0,
+   "cutoff": 14.0,
+   "order": 68,
+   "lattice_half_width": 6,
+   "g_s": 0.1,
+   "volume_string_units": 1.0,
+   "modular_finite_parts": {
+    "E00": 0.9413495278448749,
+    "E10": 0.1276420498320421,
+    "E01": 1.8256916678282202
+   },
+   "coefficients_at_Ms_modular_scheme": {
+    "g0": 0.009413495278448751,
+    "a3": 0.0,
+    "f0": 0.0,
+    "g2": 0.0012764204983204213,
+    "g3": 0.054770750034846605
+   }
+  },
+  "coefficients_at_gap_modular_scheme": {
+   "g0": 0.00014708586372580575,
+   "a3": 0.0,
+   "f0": 0.0,
+   "g2": 1.246504392884064e-06,
+   "g3": 1.3371765145138483e-05
+  }
+ },
+ "P39": {
+  "name": "p39_moduli_snapshot.json",
+  "sha256": "62e04345224d5a611dbf98cae45049b6f36cc18ee69c348b84690802abdf9d08",
+  "status": "HOLD full P39 route. KILL recommendation for classical weak-coupling unit-stretched KKLT/LVS at the specified tree coupling.",
+  "provenance": "16B 8b739c2ef7e5b89cfa3e622a19634064a185147b (provisional cross-family audit)",
+  "geometry_only": true,
+  "geometry_scope": "Smooth Appendix B.4 base, Einstein volumes in ell_s=2pi sqrt(alpha') units, tree alpha_inv=tau_K and no large thresholds.",
+  "control_scan": [
+   {
+    "alpha_inv_tree": 24,
+    "volume_supremum": 13.063945294843617,
+    "volume_supremum_squared": "512/3",
+    "gks_ratio_infimum": 0.005936788104043229,
+    "ratio_times_4pi2": "15/64",
+    "infimum_rational_bracket": [
+     "735/123904",
+     "9375/1577536"
+    ],
+    "has_points_below": [
+     0.05,
+     0.1,
+     0.15,
+     0.2
+    ]
+   },
+   {
+    "alpha_inv_tree": 25,
+    "volume_supremum": 13.88888888888889,
+    "volume_supremum_squared": "15625/81",
+    "gks_ratio_infimum": 0.0056993165798815,
+    "ratio_times_4pi2": "9/40",
+    "infimum_rational_bracket": [
+     "441/77440",
+     "1125/197192"
+    ],
+    "has_points_below": [
+     0.05,
+     0.1,
+     0.15,
+     0.2
+    ]
+   },
+   {
+    "alpha_inv_tree": 26,
+    "volume_supremum": 14.730500817045822,
+    "volume_supremum_squared": "17576/81",
+    "gks_ratio_infimum": 0.005480112096039904,
+    "ratio_times_4pi2": "45/208",
+    "infimum_rational_bracket": [
+     "2205/402688",
+     "28125/5126992"
+    ],
+    "has_points_below": [
+     0.05,
+     0.1,
+     0.15,
+     0.2
+    ]
+   }
+  ],
+  "reported_vacuum": {
+   "g_s": null,
+   "V_E_vacuum": null,
+   "M_s_GeV": null,
+   "M_KK_lowest_GeV": null,
+   "species_scale_GeV": null,
+   "m_3_over_2_GeV": null,
+   "full_hessian_spectrum": null,
+   "C5_matching_gap_GeV": null
+  },
+  "evaluation": null,
+  "species_rule": "Count species below Lambda including KK multiplicities. If one tower has d equal-radius directions, N(Lambda)=g A_d (Lambda/M_KK)^d and Lambda=[M_Pl^2 M_KK^d/(g A_d)]^(1/(d+2)) until another tower enters. For isotropic torus Weyl proxy d=6 and A_6=pi^3/6 up to spectrum and lattice conventions. No numerical tower inference from V alone.",
+  "symbolic_g0": "2*zeta(3)*(M_gap/M_s)^6 + Delta_g0_KK + Delta_g0_genus1_finite + Delta_g0_other",
+  "missing": "Vacuum scales and common frame, finite analytic compactified genus-one four-graviton amplitude and its subtraction, interactions and KK residues, SUSY and complete light spin spectrum."
+ },
+ "references": [
+  "https://arxiv.org/abs/1810.11343",
+  "https://arxiv.org/abs/0801.0322",
+  "https://arxiv.org/abs/2103.12728",
+  "https://arxiv.org/abs/2201.06602"
+ ]
+}

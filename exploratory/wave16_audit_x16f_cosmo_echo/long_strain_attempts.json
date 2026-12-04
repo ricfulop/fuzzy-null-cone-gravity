@@ -1,0 +1,91 @@
+{
+ "window_utc": [
+  "2026-12-03T03:53:37Z",
+  "2026-12-03T05:18:45Z"
+ ],
+ "probe_command": "curl -sS -L -r 0-1023 --max-time 30 (range probe before a full download)",
+ "urls": [
+  {
+   "key": "GW150914_H1",
+   "url": "https://gwosc.org/archive/data/O1/1126170624/H-H1_LOSC_4_V1-1126256640-4096.hdf5",
+   "http_codes": {
+    "000": 15,
+    "503": 1
+   }
+  },
+  {
+   "key": "GW150914_H1",
+   "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+   "http_codes": {
+    "000": 15,
+    "503": 1
+   }
+  },
+  {
+   "key": "GW150914_H1",
+   "url": "https://osdf-director.osg-htc.org/gwdata/O1/strain.4k/hdf.v1/H1/1126170624/H-H1_LOSC_4_V1-1126256640-4096.hdf5",
+   "http_codes": {
+    "500": 15,
+    "307": 1
+   }
+  },
+  {
+   "key": "GW150914_L1",
+   "url": "https://gwosc.org/archive/data/O1/1126170624/L-L1_LOSC_4_V1-1126256640-4096.hdf5",
+   "http_codes": {
+    "000": 14,
+    "503": 2
+   }
+  },
+  {
+   "key": "GW150914_L1",
+   "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+   "http_codes": {
+    "000": 15,
+    "503": 1
+   }
+  },
+  {
+   "key": "GW150914_L1",
+   "url": "https://osdf-director.osg-htc.org/gwdata/O1/strain.4k/hdf.v1/L1/1126170624/L-L1_LOSC_4_V1-1126256640-4096.hdf5",
+   "http_codes": {
+    "500": 15,
+    "307": 1
+   }
+  },
+  {
+   "key": "GW190519_H1",
+   "url": "https://gwosc.org/eventapi/json/GWTC-2.1-confident/GW190519_153544/v2/H-H1_GWOSC_4KHZ_R1-1242313315-4096.hdf5",
+   "http_codes": {
+    "000": 14,
+    "503": 2
+   }
+  },
+  {
+   "key": "GW190519_H1",
+   "url": "https://osdf-director.osg-htc.org/gwdata/O3a/strain.4k/hdf.v1/H1/1241513984/H-H1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5",
+   "http_codes": {
+    "500": 15,
+    "307": 1
+   }
+  },
+  {
+   "key": "GW190519_L1",
+   "url": "https://gwosc.org/eventapi/json/GWTC-2.1-confident/GW190519_153544/v2/L-L1_GWOSC_4KHZ_R1-1242313315-4096.hdf5",
+   "http_codes": {
+    "000": 14,
+    "503": 2
+   }
+  },
+  {
+   "key": "GW190519_L1",
+   "url": "https://osdf-director.osg-htc.org/gwdata/O3a/strain.4k/hdf.v1/L1/1241513984/L-L1_GWOSC_O3a_4KHZ_R1-1242312704-4096.hdf5",
+   "http_codes": {
+    "500": 15,
+    "307": 1
+   }
+  }
+ ],
+ "total_probes": 160,
+ "obtained": []
+}
