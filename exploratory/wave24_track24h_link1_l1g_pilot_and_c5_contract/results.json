@@ -1,0 +1,89 @@
+{
+  "link1": "LINK1-CONDITIONAL",
+  "archived_link1_v2": "LINK1-CONDITIONAL",
+  "link1_grades": {
+    "L1-a": "CERTIFIED",
+    "L1-b": "CERTIFIED",
+    "L1-c": "CERTIFIED",
+    "L1-d": "CONDITIONAL",
+    "L1-e": "CONDITIONAL",
+    "L1-f": "CONDITIONAL",
+    "L1-g": "OPEN"
+  },
+  "coverage_grades": {
+    "nonmaximal_rows": "STRUCTURAL",
+    "sm_light_content": "OPEN",
+    "mixed_external_channels": "OPEN"
+  },
+  "l1_g": "OPEN",
+  "l1_d": "CONDITIONAL",
+  "c5_slice": "READY",
+  "c5_link3": "NOT-READY",
+  "c5_grades": {
+    "replay": "PASS",
+    "reachability": "PASS",
+    "critical_guards": "PASS",
+    "adversarial": "PASS"
+  },
+  "c5_counts": {
+    "24E": {
+      "INVALID": 5,
+      "PASS": 8,
+      "REJECT": 3,
+      "UNDECIDED": 1
+    },
+    "X24E": {
+      "INVALID": 10,
+      "PASS": 3,
+      "REJECT": 2,
+      "UNDECIDED": 5
+    }
+  },
+  "new_adversaries": 15,
+  "critical_classes": {
+    "two_cutoffs_disagree": "INVALID",
+    "below_frozen_but_W2_safe": "INVALID",
+    "keyhole_zero_unsubstantiated": "UNDECIDED"
+  },
+  "pilot": "PILOT-FAIL-STRUCTURAL",
+  "stage1_grades": {
+    "transcription": "PASS",
+    "poles": "PASS",
+    "tree_parity": "PASS",
+    "coupled_caps": "PASS",
+    "rank": "STRUCTURAL",
+    "consistency": "OPEN",
+    "positive_controls": "PASS",
+    "negative_controls": "PASS"
+  },
+  "stage2_grades": {
+    "support": "NOT_RUN",
+    "enclosures": "NOT_RUN"
+  },
+  "rank": 1,
+  "rank_det": "0",
+  "coefficient_pieces": 4,
+  "piece_vertices": 64,
+  "g2_overshoot": {
+    "lambda": "1/800",
+    "lnE": "-6",
+    "false_g2_width": "5355967/31250",
+    "R3_target": [
+      "8491201980650686237368013/25000000000000000000000",
+      "1061400247582401177689259/3125000000000000000000"
+    ],
+    "R3_inner_radius": "1659881/31250",
+    "overshoot": "7163297180650686237368013/25000000000000000000000"
+  },
+  "gap_GeV": [
+    305222500000000000,
+    1220890000000000000
+  ],
+  "dimensional_proxy_GeV": 7.223122973975274e-20,
+  "link4_finding": "No derived Link 4 falsifier from Link 1.",
+  "severity_tally": {
+    "MAJOR": 1,
+    "OPEN": 3,
+    "VERIFIED_PASS": 8
+  }
+}

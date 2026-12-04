@@ -1,0 +1,80 @@
+# Wave 24H — Link 1 after X24E
+
+**LINK1-CONDITIONAL / PARTIAL.** C5 v2 is **READY for admitted finite-transfer inputs on the four-row N=8 MHV slice**; general Link 3 deployment remains **NOT-READY**. Stage 1 is **PILOT-FAIL-STRUCTURAL**: the frozen contour pair has rank one in $(a_3,f_0)$. Stage 2 stopped at the gate.
+
+| Core link | Track outcome | Sharpest relevant blocker |
+|---|---|---|
+| 1 — one-loop gravity and SM EFT | **PARTIAL**, unchanged. Exact Wilson boxes and a hardened evidence gate; scoped obstruction for the pilot stencil. | A nonzero matched $a_3$ response beyond the N=8 MHV rows, followed by the SM light spectrum, mixed amplitudes and one common certificate. |
+| 2 — emergent spacetime | Outside 24H; no status change proposed. | This track supplies no emergence result. |
+| 3 — compact SM-plus-gravity vacuum | No status change proposed. C5 on admitted N=8 benchmarks is operational. | Matched mixed Wilson coefficients and a rigorous finite-part enclosure for a real vacuum. |
+| 4 — experimental falsifiability | **OPEN** in this channel. | The quartic waveform operator differs and there is no derived falsifier. |
+| Bonus — Paper I/II | Outside 24H; no status change proposed. | No dependency on either regulator. |
+
+The frozen brief hash is `e80279813eade5c9cebf4f98c7f9e26c6fe51cf47ad2ef624d844a11da5e3764`. The gate commit is `20c92e6ad388a61280b4474ac8a86289618ba3a4`, directly on the frozen base `35f67a9beda43ede9f3e26620517ffbb4a975e1b`. The design, PASS definition and verdict code are unchanged from that commit. The input manifest identifies every copied Git object by full commit, path and SHA-256. The verifications and mathematical claims here are scoped to the declared capped relaxation.
+
+## Task 0 — Erratum 60 and reachability
+
+**VERIFIED_PASS H01.** [The v2 definition](link1_pass_definition_v2.json) retains all seven Link 1 grades and requires six separately reviewed artifact roles: SM spectrum with thresholds and IR scheme; normalization; three-channel matched Wilson boxes; one joint certificate; the rigorous L1-d matching enclosure; and a reachable SM control. References are bound by role and contract ID; the production rule requires an approved path, SHA-256 and full commit and reads the committed bytes. Evidence review establishes the physics of an artifact, while the hash binds what was reviewed. The committed synthetic fixtures exercise `LINK1-PASS`; mutating a grade or stripping one required artifact removes it. The production gate has no approved SM artifact. Both the archived 24E grades and this track's grades give **LINK1-CONDITIONAL**, even on this track's optimistic all-certified grade mutation. L1-a/b/c retain their archived N=8 MHV scope; L1-d stays CONDITIONAL.
+
+## Task 1 — C5, coefficient widths and observable map
+
+**VERIFIED_PASS H02 (C5).** Exact interval arithmetic checks the whole closed rectangle, $\lambda\in[1/1600,1/100]$ and $\ln E\in[-10,-4.2587]$. Exactly one cutoff encoding is allowed. A rational $E$ is logarithm-enclosed by a direct series with a geometric remainder. The verifier-owned registry binds the entire input payload and an exact proof digest. For a reviewed conversion the geometry sees the enclosed finite-transfer coefficients supplied by the proof. Present admissions are literal native benchmark records; their provenance does not prove a real vacuum's conversion. Unreviewed native and unconverted records get UNDECIDED after structural validation. PASS is exact inner-witness inclusion over the input box, and REJECT requires one row and sign separating the entire approved box. Neither outcome establishes full nonlinear unitarity.
+
+| Input | PASS | REJECT | UNDECIDED | INVALID |
+|---|---:|---:|---:|---:|
+| 24E, with literal benchmark attestations (17) | 8 | 3 | 1 | 5 |
+| X24E, with applicable benchmark attestations (20) | 3 | 2 | 5 | 10 |
+
+The archive replay preserves the inputs and reports raw and attested outcomes. In the guarded replay the contradictory dual cutoff and $\ln E=-11$ are **INVALID**, and the bare keyhole record declaring zero tolerance is **UNDECIDED**. X24E's otherwise valid unknown-scheme record also becomes UNDECIDED under the unconverted-record rule. All 15 added adversarial records behave as expected, including coefficient, cutoff and proof-digest substitution. The synthetic conversion test distinguishes the supplied box from the verifier-reviewed finite-transfer box. The default registry does not trust that synthetic test.
+
+A new verified input can be admitted after reviewing its normalization, domain and finite-transfer enclosure. The registry key is `payload_hash(record)`; its entry pins the `matching_provenance` object (source locator, path, SHA-256, and full commit or alphaXiv equation), the evidence scope, and the kind (`native` or `conversion`). Conversion entries also pin the `target_scheme` and all four `finite_transfer_coefficients` intervals. The registry is verifier-maintained; it is not a field on a Link 3 submission.
+
+**VERIFIED_PASS H03 (widths).** The archive supplies an inner target box $[-r,r]/\lambda$ and interval enclosures of $S+Cg$. For each piece use $r/\lambda_{\rm hi}$ as a common cap. With centre $g=0$, form the four exact robust one-axis reaches $v_i$ using the corners of the bilinear $(\lambda,\ln E)$ model. Solve a one-variable rational LP for the largest $\rho\ge0$ with half-widths $\rho v_i$: each corner and row imposes $|S|_{\max}+\rho\sum_i |C_i|_{\max}v_i\le r/\lambda_{\rm hi}$. Because $g=0$ is feasible for all four pieces, the midpoint-inverse fallback is unused. All 16 vertices of each box satisfy the interval constraints at all four window corners. Convexity gives all coefficient points and bilinear interpolation gives the whole piece. These are simultaneous boxes of the frozen shape, not axis projection widths or optimizers over all shapes.
+
+| $\lambda$ piece | $g_0$ half-width | $g_2$ half-width | $g_3$ half-width | $g_4$ half-width |
+|---|---:|---:|---:|---:|
+| $[1/1600,1/800]$ | 24.6252 | 8.8618 | 141.5320 | 83.7212 |
+| $[1/800,1/400]$ | 12.3116 | 4.4337 | 70.7962 | 42.5142 |
+| $[1/400,1/200]$ | 6.1414 | 2.2172 | 35.3874 | 21.9216 |
+| $[1/200,1/100]$ | 3.0086 | 1.1039 | 17.6030 | 11.6524 |
+
+The **exact rational** certificates are in [the Wilson data](wilson_box_widths.json); display values above are rounded. At $\lambda=1/800$, $\ln E=-6$, plugging in the purported $g_2$ width $171.390944$ on that axis gives R3 target $339.6480792260\ldots$ versus inner radius $53.116192$, an overshoot of at least $286.5318872260\ldots$. The old entries now have the proper name, row-target radii.
+
+![Simultaneous Wilson half-widths by coupling interval](figures/wilson_widths.png)
+
+*Figure. The 16 exact vertex checks per interval give simultaneous half-widths over the entire cutoff range. There is no sampling uncertainty. [Vector PDF](figures/wilson_widths.pdf).*
+
+**VERIFIED_PASS H04 (map).** The archived gaps run from $3.052225\times10^{17}$ to $1.22089\times10^{18}$ GeV. The GW230627 17.1 / 11.1 / 18.3 km bounds belong to that study's 6PN, 5PN and 8PN couplings. At 18.3 km the largest scaling estimate is $7.2231\times10^{-20}$ GeV (from $g_0$); this is a dimensional proxy. For the two Weyl chiralities $X,Y$, the quartic template is $(X+Y)^2=X^2+2XY+Y^2$, tying the two all-plus structures to MHV; an MHV-only contact selects $XY$. No waveform operator match or derived Link 4 falsifier follows. See the [map](observable_map_v2.json) and [alphaXiv verification](pilot/sources.md).
+
+## Task 2 — pure-GR pilot
+
+**VERIFIED_PASS H05–H06 (transcription and poles).** With $P=stu$ and $\Sigma_2=s^2+t^2+u^2$, BKZ F33 and F34 are $-K\Phi_h\Sigma_2/120$ and $K\Phi_g\Sigma_2/(360P^2)$, where $K=(\kappa/2)^4/(4\pi)^2$, $\Phi_h=([12][34]/(\langle12\rangle\langle34\rangle))^2$ and $\Phi_g=([12]\langle13\rangle[14])^4$. The rational spinors yield $(s,t,u)=(5,-15,10)$, stripped values $-35/12$ and $7/4050000$, and 24 all-plus and six single-minus Bose checks. The scalar massless limit of F26 and F30–F32 times the two-state factor reproduces both normalizations. F34 has no dimensional IR pole; with $t=-q$, $u=q-s$ its stripped amplitude has double poles at both channel ends. Restoring the phase-stripped physical factor $P^2$ recovers the polynomial, as in BKZ (4.5).
+
+For $c=q/2$, the $g$ contour integrates $g(s)/(s-c)$. In units of the loop prefactor the F34 residues at $0,c,q$ are $(-1,2,-1)/(30q^4)$, and those of $1/P$ per unit $a_3$ are $(2,-4,2)/q^3$. Both sums vanish. At $q=1/4$ the F34 triple is $(-128/15,256/15,-128/15)$ and the tree triple is $(128,-256,128)$. The partial fraction identity and nonzero sampled stripped poles are checked separately. A center-only Taylor value would give a spurious nonzero $a_3$ response.
+
+**VERIFIED_PASS H07 (tree and parity).** The BKZ single-insertion structures are $a_3/P$ in $g$ and $10a_3 P$ in $h$; the double insertion is $a_3^2su/t$ in stripped MHV. Complex rational sewing at $t=0$ gives the same residue $-15625$ for the tested single and double insertions at unit coefficient. Equivalent channels are permutations. The all-plus exchange rebuild evaluates 24 terms of the parity-conjugate Broedel–Dixon all-line shift for each of two reference spinors, reproducing the pure-graviton coefficient 10 after convention conversion. The $f_0$ contact is the pole-free sum of the three $[ij]^4[kl]^4$ pairings; its parity conjugate is the angle-bracket sum. The scalar control uses a parity-even massive $\phi C$ coupling: $h=\alpha\sum_x x^4/(m^2-x)$ and $f=\alpha/(m^2-t)$ at tree level, so the massless specialization agrees with BKZ (3.14) and the forward contact saturates BKZ (6.2) at $k=2$. At $m^2=2,\alpha=1/1000$ it gives $g_0=1/2000$, $h_{4,0}=1/1000$ and a positive rank-one spin-zero spectral Gram matrix. The narrow pole is a tree matching control; it is not admitted as a bounded continuum density.
+
+**VERIFIED_PASS H08 (coupled cap).** On the real parity-even, even-$J\ge4$ subspace, the normalized Gram matrix from BKZ (4.8) decomposes into an odd-helicity eigenvalue $d-h$, a symmetric block $\begin{psmallmatrix}d+h&2g\\2g&2e\end{psmallmatrix}$, and a zero eigenvalue. We impose both $0\preceq W$ and $W\preceq B I$ on the same density, with all-plus and mixed Wigner factors $d^J_{00}$ and $d^J_{40}$. At the pilot mass $x=2$, $q=1/4$, the mixed zeroth-moment kernel divided by $\sqrt{70}$ is $1/60$. The exact example $(d,e,h,g,B)=(1/2,1/4,-1/4,1/5,1)$ passes the original entry-pair minors but fails the coupled determinant by $-7/200$. This is a finite stencil check of the coupling; a continuum cap and support certificate would be Stage 2.
+
+**MAJOR H09 (rank, structural).** The $h$ fourth moment kills $10a_3stu$, quadratic in $s-c$ at fixed $t$, and responds with coefficient 2 to $f_0(s^4+t^4+u^4)$. The $g$ zeroth contour kills $a_3/P$ by the two-channel residue identity and has no $f_0$ contact. The frozen matrix is $\begin{psmallmatrix}0&2\\0&0\end{psmallmatrix}$ exactly, including after transfer smearing. The MHV term $a_3^2$ also has zero derivative at $a_3=0$. The determinant is zero against the frozen $10^{-8}$ margin, so the required two-direction bound is unavailable even with tighter arithmetic. The obstruction is to the frozen moment pair at the tested order; a different moment/derivative, or the as-yet uncomputed $a_3$-dependent dressing, requires its own rank test.
+
+**OPEN H10 (MHV consistency).** We used the pure-GR hard remainder of F35 rather than setting it to the N=8 cancellation. A rational modulus bound on the F35 contour gives a positive margin against every archived row support over all four redesigned Wilson pieces. At the origin it also yields a joint capped pilot witness throughout P1, with all-plus and single-minus off-diagonal moments zero and the archived equal-helicity witnesses providing the diagonals. The other pieces' origin checks are numerical: 48- versus 80-node quadrature differs by at most $2.49\times10^{-14}$ per unit $\lambda$ and their minimum inner slack ranges from 6.18 to 26.44 row units. Quadrature agreement is not an enclosure. These checks give no full-window re-certification of the pure-GR MHV boxes.
+
+**Controls.** DGV's Gamma-series string point is inside the archived tree-control box after an independent zeta remainder check. The weak scalar exchange passes its tree Gram and contact benchmark. Its $f_0$ sign mutation is inconsistent with the specified even scalar residue, without a general sign exclusion. Strong coupling $|g_0|\lambda=100$ is flagged (and the corresponding verified archived stress point rejected); contradictory cutoff encodings are INVALID. No capped sign-discrimination search was run.
+
+## Tasks 3–4 — stop, grades and handoff
+
+**OPEN H11. Stage 2 not run.** Corrected rank-one response fails the frozen Stage 1 gate. No new all-spin/continuum support, $(a_3,f_0)$ corner ranges or joint Wilson enclosures were computed, and the Born-sourced $a_3$ dressing is still required for any such result.
+
+**OPEN H12.** The grade-driven results are **PILOT-FAIL-STRUCTURAL**, **L1-g OPEN**, **L1-d CONDITIONAL**, **LINK1-CONDITIONAL**, **C5 READY on the verified slice** and **C5 NOT-READY for general Link 3 deployment**. Severity: **0 CRITICAL / 1 MAJOR / 0 MINOR / 8 VERIFIED_PASS / 3 OPEN**. Definition-of-Done Gate 3 advances on exact coefficient-space inclusion and evidence hygiene; it stays partial. Link 3 gets a scoped necessary-condition interface. Gate 5 gets no derived falsifier credit.
+
+**Recommendation: HOLD Link 1 at PARTIAL.** The single next computation is the **nonmaximal graviton contacts and $a_3$ Born dressings**, planning estimate **4–8 local CPU core-hours**. Freeze a moment or transfer derivative sensitive to $a_3$ after all crossed pole terms are included, and include its cut-matched Born term before a joint cap and rank check. BKZ (6.12)–(6.13) is a tree benchmark for a squared $a_3$ bound, not a loop certificate. This targeted repair precedes adding matter channels; the finite-part comparison also needs compatible amplitudes that are not yet available. The recommendation is for the orchestrator and user to decide.
+
+Reproduce from this folder using `python3 -B guarded.py python3 -B reproduce.py a`, then `pilot`, `figure`, and `lean` as separate guarded jobs. Run `python3 -B guarded.py pytest -p no:cacheprovider -W error -v` after generation. The arithmetic, code-driven grades, certificates and machine handoff are linked in [results](results.json) and [handoff](wave24_handoff.json). Pytest covers all fields of the serialized handoff by mutation. The [13 pure-Init Lean checks](lean/status.json) cover sample rational transcriptions, loop/tree residues, rank, two sample Wilson vertices, the three deployment edge cases and the artifact-count/grade logic. Three live mutations fail compilation. Lean does not verify the Python parser, provenance semantics, partial-wave proof or complete certificates. Initial Part A and pilot calculations used 0.1997 and 0.1047 measured CPU seconds, respectively, after load-guard checks; figure generation and verification were also guarded. Remote spend was zero; no push or pull request was made.
+
+## Honest Open Limits
+
+- The rank obstruction is confined to the frozen contour pair and order. It does not rule out a different dispersive representation or $R^3$ in pure GR. No new coefficient range is certified beyond the four archived MHV rows.
+- Physical compactified genus-one finite parts, $a_3$ soft dressing and other nonmaximal contacts, SM thresholds, mixed amplitudes, and an actual joint SM control remain open. A benchmark-attested C5 PASS is an inclusion claim on its input slice.
+- The hard-remainder bound certifies the scoped P1 origin check and necessary row-wise compatibility. The other origin checks remain numerical. Underlying 24E support and witness certificates are pinned, not independently regenerated by this track.
+- The map does not identify a waveform-level operator or supply an experimental prediction from a surviving vacuum.
