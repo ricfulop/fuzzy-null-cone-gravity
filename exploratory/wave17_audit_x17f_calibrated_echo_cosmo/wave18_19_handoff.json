@@ -1,0 +1,140 @@
+{
+  "schema": "wave17_cross_family_audit_x17f",
+  "audited_tip": "7623682c05750d4c246947bbdcd9064ef79a4e57",
+  "label": "phenomenological",
+  "preregistration": "Frozen committed rule retained. Secondary veto background-adaptive before echo statistic. D32-D37 p-input and sensitivity reporting post-fit.",
+  "echo": {
+    "GW150914": {
+      "verdict": "NULL_CONFIRMED",
+      "N": 3740,
+      "P": 0.8706228281208233,
+      "P95": [
+        0.8594071239566171,
+        0.8811865962853537
+      ],
+      "primary_exactly_one_row_floor": 0.0021384656508954825,
+      "secondary_exactly_one_row_floor": 0.0021384656508954825,
+      "N_above_25_removed": 0
+    },
+    "GW190519_153544": {
+      "verdict": "NULL_RANK_CONFIRMED_SENSITIVITY_HOLD",
+      "N": 907,
+      "P": 0.987885462555066,
+      "P95": [
+        0.9784036671322136,
+        0.9939306777296746
+      ],
+      "primary_exactly_one_row_floor": 0.004405286343612335,
+      "secondary_exactly_one_row_floor": 0.0022522522522522522,
+      "N_above_25_removed": 20
+    }
+  },
+  "two_event_sidak": 0.9832615473965459,
+  "replayed_injections_GW150914": {
+    "GW150914|A_ohmic(gamma=0.1)|eps=1e-40": 1.1566773913053592,
+    "GW150914|A_ohmic(gamma=10)|eps=1e-40": 1.1861611292898016
+  },
+  "cosmology": {
+    "Union3": {
+      "verdict": "C4-only marginal preference on frozen supplement; familywise preference undetermined",
+      "caveat": "A_L is free and profiled. C4 uses smoothing-only A_L. This is not a detection.",
+      "registered_C4_p": 0.000999950002499875,
+      "registered_C4_p95": [
+        0.0005720559043738817,
+        0.0014831468941549724
+      ],
+      "supplement_C4_p": 0.0011499942500287498,
+      "registered_outcome": "A_L-robust preference for phantom crossing (phenomenological; not a detection)",
+      "supplement_outcome": "A_L-robust preference for phantom crossing (phenomenological; not a detection)",
+      "conditional_joint_corner_p_ranges": [
+        0.002216997783002217,
+        0.003095996904003096
+      ],
+      "conditional_joint_corner_p_scenarios": {
+        "0.0": 0.003095996904003096,
+        "0.5": 0.002612997387002613,
+        "0.9": 0.002216997783002217
+      },
+      "dependence_free_bounds_at_marginal_point_estimates": [
+        0.0011499942500287498,
+        0.005749971250143749
+      ]
+    },
+    "DES-SN5YR": {
+      "verdict": "undetermined",
+      "caveat": "A_L is free and profiled. C4 uses smoothing-only A_L. This is not a detection.",
+      "registered_C4_p": 0.0014499275036248187,
+      "registered_C4_p95": [
+        0.0009304851573495391,
+        0.002022759038921646
+      ],
+      "supplement_C4_p": 0.0014449927750361249,
+      "registered_outcome": "undetermined (between 2 and 3 sigma one-sided)",
+      "supplement_outcome": "undetermined (between 2 and 3 sigma one-sided)",
+      "conditional_joint_corner_p_ranges": [
+        0.002758997241002759,
+        0.003781996218003782
+      ],
+      "conditional_joint_corner_p_scenarios": {
+        "0.0": 0.003781996218003782,
+        "0.5": 0.003198996801003199,
+        "0.9": 0.002758997241002759
+      },
+      "dependence_free_bounds_at_marginal_point_estimates": [
+        0.0014449927750361249,
+        0.007224963875180624
+      ]
+    },
+    "Pantheon+": {
+      "verdict": "frozen rule says falsified; supplement gives undetermined",
+      "caveat": "A_L is free and profiled. C4 uses smoothing-only A_L. This is not a detection.",
+      "registered_C4_p": 0.02384880755962202,
+      "registered_C4_p95": [
+        0.02173197403023111,
+        0.026007992950110054
+      ],
+      "supplement_C4_p": 0.02150489247553762,
+      "registered_outcome": "A_L-robust preference falsified",
+      "supplement_outcome": "undetermined (between 2 and 3 sigma one-sided)",
+      "conditional_joint_corner_p_ranges": [
+        0.0361039638960361,
+        0.04805995194004806
+      ],
+      "conditional_joint_corner_p_scenarios": {
+        "0.0": 0.04805995194004806,
+        "0.5": 0.04077095922904077,
+        "0.9": 0.0361039638960361
+      },
+      "dependence_free_bounds_at_marginal_point_estimates": [
+        0.02150489247553762,
+        0.1075244623776881
+      ]
+    }
+  },
+  "independent_C4_Union3_Q": 12.151603995297478,
+  "independent_C4_Union3_lambda_corner": {
+    "exceedances": 29,
+    "n": 20000,
+    "p": 0.0014999250037498126,
+    "p95": [
+      0.0009712961210016121,
+      0.0020817832728125913
+    ]
+  },
+  "C4_Union3_observed_fixed_coordinate_delta_Q": -0.021201066821049608,
+  "C4_Union3_tail_full_minus_grid_Q": -0.030705894636906095,
+  "profiled_A_L_range_CPL_and_nonphantom": [
+    1.03133,
+    1.22977
+  ],
+  "gate_5": "OPEN_PHENOMENOLOGICAL_ONLY",
+  "BAO_DR3": {
+    "frozen_LCDM_DM_over_rd": 21.9984,
+    "sigma_pred": 0.10697,
+    "desi_dr2_DM_over_rd": 21.5756,
+    "desi_dr2_sigma": 0.161782,
+    "residual_sigma": -2.17973,
+    "falsifier_threshold_abs": 0.494252
+  },
+  "recommended_next_computation": "Pre-register a same-kernel DESI DR3 test using an independent increment or a DR2-conditional prediction."
+}
