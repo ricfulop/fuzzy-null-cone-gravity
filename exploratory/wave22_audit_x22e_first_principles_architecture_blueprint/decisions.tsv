@@ -1,0 +1,17 @@
+id	decision	reason
+D01	Three input sets: 22E's frozen (172.57, 0.1180, 125.10, 80.384); PDG 2024 as recalled (172.57, 0.1180, 125.20, 80.3692); BGSS 2014 (173.34, 0.1184, 125.15, 80.384)	Reproduce 22E exactly, test input drift, and calibrate against the 1407.4081 published scales.
+D02	Weak-scale matching by the 1307.3536 affine fits at mu = M_t; SM running at two loops (three loops as a variant), g3 at four loops	Same convention as 22E, so differences isolate the high-scale side.
+D03	Quartic boundary in the 1407.4081 convention (lambda_BGSS = 2 lambda_SM), halved before use	1407.4081, 1108.6077 and hep-ph/0406088 normalize V with lambda|H|^4 / 2.
+D04	Split running: Giudice-Romanino two-loop gauge matrices, one-loop split Yukawa/ino/quartic terms plus SM two-loop yt and lambda pieces (hybrid)	Matches 22E's stated scheme; the full two-loop split RGEs (1108.6077) are not reimplemented. The truncation variant measures the sensitivity.
+D05	Split ino couplings solved by three multiplicative passes then scipy root (hybr, xtol 1e-13), residual required below 1e-10	The plain fixed point converges linearly (rate about 0.37 at 1e12 GeV).
+D06	Gluino-limit variant: all inos degenerate at 2.3 TeV	The code supports one common ino mass; this brackets the gluino-only shift from above.
+D07	Gluino lifetime from hep-ph/0506214 Eq. (63) with N = 1	N is of order one in that paper (Fig. 5); the conclusion needs only a factor-of-1e3 margin.
+D08	d = 6 rate: SU(5)-type X,Y exchange with W0 = 0.131 GeV^2, |V_ud| = 0.974, A from 2 to 3.5, alpha_GUT = alpha_1(M12)	Order-of-magnitude illustration only, as in 22E's own proton.py.
+D09	Rescoring inputs are byte copies of 22E's architecture_inputs.json, architectures.tsv and rubric.json from commit 3cbcee3 (sha256 e3827ef0..., f12171a5..., abefbb6a...)	Probe 1 checks 22E's arithmetic, not its grades; the copies carry provenance.
+D10	Re-grades applied as named scenarios with overrides only on CICY-GS and asymmetric-Het, plus one added row	Keep the audit's judgment separable from the frozen rubric.
+D11	Het-orbifold-Z4R graded conservatively: C1 open, C2 plausible, C3 open, C4 plausible, C5 open, 8 CPU core-hours, 0 USD, new handle	Published claims are not replayed here (erratum 4), so nothing is graded demonstrated.
+D12	GGSO modular-consistency replay of 2604.07950 Tables 14-15 not run	X23B is dispatched on exactly this check; this audit only reads the tables.
+D13	Modal list prices taken as recalled (0.04716 USD per core-hour, 0.007992 USD per GiB-hour, 2.0988 USD per A100-40GB hour)	Only arithmetic consistency is audited; no remote calls.
+D14	Handoff validated by equality with a deterministic rebuild from the scripts' outputs, and each leaf field mutated in tests	X16A found handoff fields escaping detection; equality covers every field.
+D15	Load guard: start heavy jobs only when the 1-minute load is <= 16; one process, two threads	Brief light-load rule; the maximum load seen was about 9.
+D16	Lean scope: integer identities only, by decide, pure Init	Scores, costs, tadpole, Chern sums, brackets and anomaly sums are exact integers.

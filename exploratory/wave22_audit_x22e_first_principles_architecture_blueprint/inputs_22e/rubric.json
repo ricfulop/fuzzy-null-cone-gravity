@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "candidates": [
+    "IIB-dP0-global",
+    "IIB-dP0-fibre",
+    "BHOP-high",
+    "BHOP-split",
+    "CICY-GS",
+    "E7-compact",
+    "SO16",
+    "SS-super-no-scale",
+    "nonSUSY-orientifold",
+    "flipped-Het-smooth",
+    "PS-Het-smooth",
+    "flipped-F",
+    "PS-F",
+    "flipped-IIB",
+    "PS-IIB",
+    "asymmetric-Het",
+    "G2-uniform",
+    "F258"
+  ],
+  "grades": {
+    "obstructed": -3,
+    "open": 0,
+    "plausible": 1,
+    "demonstrated": 2,
+    "native": 3
+  },
+  "grade_policy": "Native is a satisfied criterion enforced by identified construction data. Demonstrated requires evidence for the full criterion on the named example, plausible requires positive scoped evidence with outstanding predicates, open indicates missing affirmative evidence, obstructed means fails within the declared scope. C4 grades the current definition; alternate EFT tests do not improve it. C5 gets no credit for nondiscriminating island membership.",
+  "weights": {
+    "C1": 4,
+    "C2": 4,
+    "C3": 3,
+    "C4": 5,
+    "C5": 2,
+    "L4": 4
+  },
+  "link4": "0 absent or tunable, 1 derived quantitative with missing calibrated reach, 2 derived with calibrated reach at most 5 sigma, 3 derived above 5 sigma with uncertainty and exposure by end 2035",
+  "executability": {
+    "compact_bonus": 3,
+    "cpu": "2 at <=8 core-hours; 1 at <=32; 0 otherwise/unknown",
+    "modal": "2 at $0, 1 up to $1000 total and $250/job, 0 otherwise/unknown",
+    "meaning": "Cost of first decisive bounded stage, not projected full completion."
+  },
+  "anti_drift": {
+    "strike_penalty": 4,
+    "structural_handle_bonus": 2,
+    "eligibility": "Two strikes on same mechanism or known structural stop on named required criterion, without structurally new handle, rank below active candidates. Rank all rows regardless."
+  },
+  "aggregation": "Lexicographic: eligible first, then descending weighted sum with executability and anti-drift terms, then decreasing C4 grade, then candidate ID ascending. Ranks are decision aids, not verifier passes.",
+  "verdicts": {
+    "VIABLE": "Eligible and all C1–C5 demonstrated or native",
+    "CONDITIONAL": "Eligible with named dependency and at least one plausible-or-better C criterion",
+    "BLOCKED": "All other named routes, with scoped reason"
+  },
+  "probability": "Explicit subjective estimate conditional on exact deliverable, search bound and stated prerequisite; never a computed frequency. No rank input.",
+  "conditional_tests": "No conditional discovery claim in this track. Eight reserved historical program slots per errata 24/33; current ledger total for other families must be checked before claiming any conditional 5 sigma. Bonferroni over adopted test family; no conditional result earns Link 4.",
+  "amendment_policy": "Any architecture added after freeze is logged with reason and separate commit. Instantiating an existing named route is not adding an architecture."
+}
