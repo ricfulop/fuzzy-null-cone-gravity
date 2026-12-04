@@ -1,0 +1,64 @@
+{
+  "enriques_cohomology": {
+    "K3_cover_h0i": [
+      1,
+      0,
+      1
+    ],
+    "h0_K": 0,
+    "h0_K_eps": 1,
+    "h_O": [
+      1,
+      0,
+      0
+    ],
+    "h_eps": [
+      0,
+      0,
+      1
+    ]
+  },
+  "enriques_consistent_with_K3_cover": true,
+  "geometry_forces_outer": true,
+  "inner_twist": {
+    "ad_minus": 12,
+    "ad_plus": 12,
+    "bulk": {
+      "chirals": 12,
+      "vectors": 12
+    },
+    "fixed_algebra_dim": 12,
+    "fixed_algebra_rank": 4,
+    "interpretation": "SU(3)xSU(2)xU(1) vectors plus one (3,2)_{-5/6} + (3bar,2)_{5/6} vector-like pair, as in 1206.6132",
+    "odd_generator_hypercharges": {
+      "-5/6": 6,
+      "5/6": 6
+    },
+    "theta_involution": true
+  },
+  "outer_twist": {
+    "J_symmetric": true,
+    "ad_minus": 14,
+    "ad_plus": 10,
+    "bulk": {
+      "chirals": 14,
+      "vectors": 10
+    },
+    "cartan_action_reverses_and_negates": true,
+    "fixed_algebra_dim": 10,
+    "fixed_algebra_rank": 2,
+    "interpretation": "so(5) = sp(2) vector multiplet plus 14 chiral multiplets in the 14 of so(5) (traceless symmetric)",
+    "theta_involution": true
+  },
+  "parity_and_higgs": {
+    "N_H": "not applicable",
+    "dimension_5": "not applicable",
+    "doublet_triplet_splitting": "not applicable: so(5) contains no su(3)+su(2)",
+    "lqd_lle_udd": "not applicable: no SM gauge group on the quotient",
+    "mu_term": "not applicable",
+    "r_parity_z4r": "CITED only (1908.01913 lines 164-178: U(1)_X charges 10: +1, 5bar: -3, Higgs: +-2; Z4^R in the semi-stable limit); not derived on the quotient because the quotient carries no SU(5) or SM multiplets",
+    "u1_x_on_quotient": "projected out: beta4 sends the Mordell-Weil generator tau - zeta to zeta - tau; at most a Z2 remnant of the bisection survives (Morrison-Taylor 1404.1527, CITED)"
+  },
+  "reason_exotics_persist": "h^0(S, K eps) = h^0(S, O) = 1 is topological on an Enriques surface and does not depend on the fibration's sections; the section exchange only turns the inner twist into the outer one, which also breaks SU(5) to sp(2)",
+  "two_section_translation_removes_exotics": false
+}
