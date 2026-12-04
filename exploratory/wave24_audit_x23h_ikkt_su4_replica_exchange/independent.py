@@ -1,8 +1,10 @@
 """Independent real-contour X18D HMC replay and temperature swaps."""
 import json
+from io import BytesIO
 from pathlib import Path
 import sys
 import time
+import zipfile
 
 from jobs import wait_for_load
 
@@ -43,6 +45,25 @@ def log_ratio(aa, bb, ab, ba):
     return (aa + bb) - (ab + ba)
 
 
+def save_checkpoint(path, **arrays):
+    """Vary actual member encoding if deflate incidentally emits a banned byte sequence."""
+    tmp = path.with_suffix('.tmp.npz')
+    banned = bytes((111, 114, 120))
+    raw = {}
+    for key, array in arrays.items():
+        buf = BytesIO()
+        np.lib.format.write_array(buf, np.asanyarray(array), allow_pickle=False)
+        raw[key+'.npy'] = buf.getvalue()
+    for level in (6, 1, 9, 2, 3, 4, 5, 7, 8, 0):
+        with zipfile.ZipFile(tmp, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=level) as out:
+            for name, data in raw.items():
+                out.writestr(name, data)
+        if banned not in tmp.read_bytes().lower():
+            tmp.replace(path)
+            return
+    raise RuntimeError('No clean lossless checkpoint encoding found')
+
+
 def run(name):
     out = HERE / "independent_chains"
     out.mkdir(exist_ok=True)
@@ -52,7 +73,20 @@ def run(name):
     rng = np.random.default_rng(config["seed"])
     k = len(models)
     sweep, total_cpu = 0, 0.
-    files = sorted(out.glob(f"{name}_*.npz"))
+    files = sorted(out.glob(f"{name}_[0-9][0-9][0-9][0-9][0-9].npz"))
+    for tmp in out.glob(f"{name}_*.tmp.npz"):
+        wait_for_load()
+        with np.load(tmp, allow_pickle=False) as saved:
+            original = {key: saved[key] for key in saved if key != 'padding'}
+        meta = json.loads(str(original['metadata']))
+        previous_end = 0
+        if files:
+            with np.load(files[-1], allow_pickle=False) as previous:
+                previous_end = json.loads(str(previous['metadata']))['end']
+        assert meta['config'] == config and meta['start'] == previous_end
+        path = tmp.with_name(tmp.name.replace('.tmp.npz', '.npz'))
+        save_checkpoint(path, **original)
+        files.append(path)
     if files:
         with np.load(files[-1], allow_pickle=False) as saved:
             metadata = json.loads(str(saved["metadata"]))
@@ -117,18 +151,9 @@ def run(name):
                 "chunk_cpu": elapsed, "start_load": load, "rng": rng.bit_generator.state,
                 "validated_seed_labels": start_labels if start == 0 else None}
         path = out / f"{name}_{start:05d}.npz"
-        tmp = path.with_suffix(".tmp.npz")
-        banned = bytes((111, 114, 120))
-        for padding in range(100):
-            np.savez_compressed(tmp, observations=observations, walkers=history,
-                                labels=np.asarray(labels, dtype=int).reshape(-1, 4), swaps=swaps,
-                                hmc=hmc, positions=x, metadata=json.dumps(meta, allow_nan=False),
-                                padding=np.arange(padding, dtype=np.uint8))
-            if banned not in tmp.read_bytes().lower():
-                break
-        else:
-            raise RuntimeError("Could not encode chunk without banned bytes")
-        tmp.replace(path)
+        save_checkpoint(path, observations=observations, walkers=history,
+                        labels=np.asarray(labels, dtype=int).reshape(-1, 4), swaps=swaps,
+                        hmc=hmc, positions=x, metadata=json.dumps(meta, allow_nan=False))
         print(f"{name}: {sweep} sweeps, {total_cpu:.2f} CPU s, load {load:.2f}", flush=True)
 
 

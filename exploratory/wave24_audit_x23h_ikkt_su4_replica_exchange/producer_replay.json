@@ -1,0 +1,117 @@
+{
+  "pytest": {
+    "passed": 35,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 0
+  },
+  "lean": {
+    "lean": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "theorems": 18,
+    "sorry": 0,
+    "native_decide": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "axioms_ok": true,
+    "mutations": [
+      {
+        "from": "theorem classical_su4_omega8 : classicalTrace 4 8 = 45",
+        "to": "theorem classical_su4_omega8 : classicalTrace 4 8 = 46",
+        "exit_code": 1,
+        "broke": true
+      },
+      {
+        "from": "= 7464 / 385",
+        "to": "= 7465 / 385",
+        "exit_code": 1,
+        "broke": true
+      },
+      {
+        "from": "= 3136 / 625",
+        "to": "= 3137 / 625",
+        "exit_code": 1,
+        "broke": true
+      },
+      {
+        "from": "theorem barrier_su4_omega8 : radialV 15 8 1 = 25 / 2",
+        "to": "theorem barrier_su4_omega8 : radialV 15 8 1 = 13",
+        "exit_code": 1,
+        "broke": true
+      },
+      {
+        "from": "radialV C Om (Om / 8) = 5 * C",
+        "to": "radialV C Om (Om / 8) = 6 * C",
+        "exit_code": 1,
+        "broke": true
+      }
+    ],
+    "mutations_live": 5
+  },
+  "n4_max": {
+    "force_rel_err_A": 7.508736965533558e-09,
+    "force_rel_err_C": 1.3863535652802739e-08,
+    "SB_abs_diff_A_C": 4.058165223523581e-15,
+    "logpf_abs_diff_householder_parlett": 5.684341886080802e-14,
+    "logpf_abs_diff_lu_parlett": 2.842170943040401e-14,
+    "phase_abs_diff_A_C": 1.2731388601350648e-15,
+    "reflection_conj_err": 0.0,
+    "reversibility_A": 1.7098769364145936e-16,
+    "reversibility_C": 1.587290952045656e-16
+  },
+  "n4_cases": 4,
+  "fonts": {
+    "fig1_swap_acceptance.pdf": [
+      "ArialMT"
+    ],
+    "fig2_walker_traces.pdf": [
+      "Arial-BoldMT",
+      "ArialMT"
+    ],
+    "fig3_su3_stage1a.pdf": [
+      "ArialMT"
+    ],
+    "fig4_su4_traces.pdf": [
+      "Arial-BoldMT",
+      "ArialMT"
+    ],
+    "fig5_task4_blocks.pdf": [
+      "Arial-BoldMT",
+      "ArialMT"
+    ]
+  },
+  "png_dpi": {
+    "fig1_swap_acceptance.png": 300,
+    "fig2_walker_traces.png": 300,
+    "fig3_su3_stage1a.png": 300,
+    "fig4_su4_traces.png": 300,
+    "fig5_task4_blocks.png": 300
+  },
+  "commands": {
+    "pytest": {
+      "exit": 0,
+      "cpu_seconds": 4.989729,
+      "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3\nrootdir: <pinned producer archive>\nplugins: anyio-4.12.1, timeout-2.4.0, dash-3.2.0, asyncio-1.3.0\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 35 items\n\ntest_track23h.py::test_reused_18d_files_byte_identical PASSED            [  2%]\ntest_track23h.py::test_x17d_table_byte_identical PASSED                  [  5%]\ntest_track23h.py::test_design_gate_mirrors_thresholds_and_hashes PASSED  [  8%]\ntest_track23h.py::test_design_gate_regenerates_identically PASSED        [ 11%]\ntest_track23h.py::test_1a_reachability PASSED                            [ 14%]\ntest_track23h.py::test_1a_grade_flips PASSED                             [ 17%]\ntest_track23h.py::test_1a_threshold_edges PASSED                         [ 20%]\ntest_track23h.py::test_controls_reachability_and_flips PASSED            [ 22%]\ntest_track23h.py::test_pilot_reachability_and_flips PASSED               [ 25%]\ntest_track23h.py::test_stage2_reachability_and_flips PASSED              [ 28%]\ntest_track23h.py::test_route_reachability_and_flips PASSED               [ 31%]\ntest_track23h.py::test_kernel_checks_live_small PASSED                   [ 34%]\ntest_track23h.py::test_kernel_c_force_mutation_detected PASSED           [ 37%]\ntest_track23h.py::test_swap_logratio_antisymmetric_and_misspecified_breaks_it PASSED [ 40%]\ntest_track23h.py::test_banned_token_absent_everywhere PASSED             [ 42%]\ntest_track23h.py::test_json_strict PASSED                                [ 45%]\ntest_track23h.py::test_decisions_tsv_unique PASSED                       [ 48%]\ntest_track23h.py::test_handoff_matches_recomputation PASSED              [ 51%]\ntest_track23h.py::test_handoff_every_field_mutation_detected PASSED      [ 54%]\ntest_track23h.py::test_results_and_handoff_agree PASSED                  [ 57%]\ntest_track23h.py::test_verdicts_independent_reimplementation PASSED      [ 60%]\ntest_track23h.py::test_grade_flip_on_measured_data PASSED                [ 62%]\ntest_track23h.py::test_headline_z_scores_from_literals PASSED            [ 65%]\ntest_track23h.py::test_budget_from_raw_ledger PASSED                     [ 68%]\ntest_track23h.py::test_round_trips_independent_count PASSED              [ 71%]\ntest_track23h.py::test_chain_hashes_match_present_files PASSED           [ 74%]\ntest_track23h.py::test_lean_checks_live PASSED                           [ 77%]\ntest_track23h.py::test_exact_values_match_lean_statements PASSED         [ 80%]\ntest_track23h.py::test_oneloop_closed_forms PASSED                       [ 82%]\ntest_track23h.py::test_figures_arial_only_and_present PASSED             [ 85%]\ntest_track23h.py::test_ladder_json_frozen_and_stage2_rule PASSED         [ 88%]\ntest_track23h.py::test_report_complete_and_tally_consistent PASSED       [ 91%]\ntest_track23h.py::test_report_tally_mutation_detected PASSED             [ 94%]\ntest_track23h.py::test_report_headline_numbers_match_results PASSED      [ 97%]\ntest_track23h.py::test_ward_pilot_recomputed_from_chains PASSED          [100%]\n\n============================== 35 passed in 7.47s ==============================\n"
+    },
+    "lean": {
+      "exit": 0,
+      "cpu_seconds": 4.03716,
+      "stdout": "{\n \"lean\": \"/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean\",\n \"exit_code\": 0,\n \"errors\": 0,\n \"warnings\": 0,\n \"theorems\": 18,\n \"sorry\": 0,\n \"native_decide\": 0,\n \"axioms\": [\n  \"Classical.choice\",\n  \"Quot.sound\",\n  \"propext\"\n ],\n \"axioms_ok\": true,\n \"mutations_live\": 5\n}\n"
+    },
+    "check": {
+      "exit": 0,
+      "cpu_seconds": 3.763483000000001,
+      "stdout": "$ /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -B design_gate.py\n{\"chains_verified\": 15, \"chains_missing\": 0}\n$ /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -B lean_checks.py\n{\n \"lean\": \"/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean\",\n \"exit_code\": 0,\n \"errors\": 0,\n \"warnings\": 0,\n \"theorems\": 18,\n \"sorry\": 0,\n \"native_decide\": 0,\n \"axioms\": [\n  \"Classical.choice\",\n  \"Quot.sound\",\n  \"propext\"\n ],\n \"axioms_ok\": true,\n \"mutations_live\": 5\n}\ncheck: OK\n"
+    },
+    "kernels": {
+      "exit": 0,
+      "cpu_seconds": 2.892469,
+      "stdout": "{\n \"force_rel_err_A\": 7.508736965533558e-09,\n \"force_rel_err_C\": 1.3863535652802739e-08,\n \"SB_abs_diff_A_C\": 2.5852775893779867e-14,\n \"logpf_abs_diff_householder_parlett\": 5.684341886080802e-14,\n \"logpf_abs_diff_lu_parlett\": 4.263256414560601e-14,\n \"phase_abs_diff_A_C\": 2.223662759779365e-15,\n \"reflection_conj_err\": 0.0,\n \"reversibility_A\": 2.174940628492959e-16,\n \"reversibility_C\": 1.9559143462802194e-16\n}\n"
+    }
+  }
+}
