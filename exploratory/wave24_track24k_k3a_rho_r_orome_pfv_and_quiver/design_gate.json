@@ -1,0 +1,73 @@
+{
+  "frozen_task_sha256": "6946ac65268ba4beea1cd518482965fb6014675cc068b69162c06c080b9c4063",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "geometry": {
+    "record": "inputs/period_geometry.json",
+    "record_sha256": "c209384b2b727145b2d26e249dfcc0cd330d2bb7b62fb8b27fc11066f0977ea9",
+    "seeds_in_order": ["orome", "aule"],
+    "physical_chambers": ["AdS", "dS"],
+    "excluded_condensers": [82, 86, 87],
+    "exclusion_scope": "All three excluded from the orome supply simultaneously, then only disjoint condensers are counted for each alternative. Aule is a secondary flux seed with no proposed 24K mark.",
+    "orome_marks": [82, 86, 87],
+    "neutral_ranks_both_orome_chambers": {"82": 88, "86": 88, "87": 88},
+    "required_neutral_ranks": {"82": 89, "86": 89, "87": 90},
+    "qualification": "X24G's selected geometry and contraction certificates are inputs. Exact class ranks are replayed using the published support and the four principal relations. A per-target-only exclusion is a labelled sensitivity."
+  },
+  "tadpole": {
+    "convention": "L=(N_O3+sum chi(O7))/4=(2+h11+h21)/2; MMNS Eq. (2.29) divided by two; Q=-M dot K_published/2",
+    "orome_N_O3": 34,
+    "orome_sum_chi_O7": 166,
+    "aule_N_O3": 40,
+    "aule_sum_chi_O7": 160,
+    "L": 50,
+    "charge_allowance_planning_interval": [0, 12],
+    "allowance_scope": "Positive charge draw in mobile-D3 units, planning interval only. Includes room around the 11/2 local dP0 reference charge and additional flavor consumption, never used as a universal upper or lower bound for an actual signed compact configuration."
+  },
+  "stage1": {
+    "M_max_abs": 32,
+    "M_max_L1": 90,
+    "K_max_abs": 5,
+    "K_squared_L2_max": 49,
+    "M_rule": "M in (2Z)^5 with M0>0; convenient sublattice containing both published controls; not a quantization theorem",
+    "K_rule": "Integral in the source's period frame, with mixed parity allowed as in MMNS Appendix C.2; all-even K flagged, true exotic O3 restrictions open",
+    "bounds_reason": "Both published M fit with two units of L-infinity headroom relative to 30, and L1 headroom of eight relative to 82. K radius seven covers both controls and elementary integer K0 changes. These caps define a deterministic lattice pilot, no global charge-derived bound.",
+    "order": "Seed order as above. Even M in lex order; K1,K2,K3 in increasing order; K4 algebraic roots in the fixed minus-root then plus-root numerator order; K0 increasing per bulk solution.",
+    "coverage": "Bounded. Archived p is used solely for frame verification and the cone certificate. No proof that Q alone bounds M or K near cone degenerations.",
+    "record_to_L_plus": 2,
+    "conditions": [
+      "N = kappa(M) restricted to indices 1..4 in zero-based conifold frame, invertible",
+      "p_cf=0, p_bulk=-N^-1 K_minus=N^-1 K_published_bulk",
+      "K dot p=0 exactly",
+      "p in relative interior of the conifold face. Test effective toric complete-intersection curves plus two-face rows, then require an exact ambient certificate. Cone-open rows are retained as uncertainty.",
+      "A M/2 integral and (c2 + ncf e_cf) dot M/24 integral. First linear shift also tested for this even-M sublattice.",
+      "Q_bulk=-M dot kappa(M) p/2>0, M0>0 and K_prime=(kappa(M)p)_0-K_published_0>0",
+      "0 < Q <= L for PASS; L+1 and L+2 retained as controls and diagnostics"
+    ],
+    "pass_rule": "Any flux with all items PASS and a nonnegative mobile margin before fractional charges after the published controls pass.",
+    "published_controls": {
+      "orome_L": 50, "orome_Q": 51, "aule_Q": 51,
+      "dkmmr_Q": 56, "dkmmr_det_N": 107648,
+      "negative_K_delta": [0,1,0,0,0],
+      "negative_mirror_cone": "Negate K at fixed M. K dot p remains zero; p reverses orientation."
+    },
+    "verdicts": ["A2-PFV-FOUND", "SEARCH-EXHAUSTED", "STRUCTURAL-OBSTRUCTION", "INCOMPLETE"]
+  },
+  "stage2": {
+    "require": "Frozen Stage 1 A2-PFV-FOUND",
+    "rows": "Every orome Stage 1 survivor times both physical chambers times all three marked alternative rays; aule survivor rows are seed-level INCOMPLETE because the task freezes no aule mark.",
+    "checks": [
+      "Certified contraction, integral period-frame replay and full neutral rank after all exclusions",
+      "Local orientifold and numerical fractional charges, gauge group and possible number of independent FI terms on the restricted Picard lattice",
+      "Exact rank screen r + neutral_rank >= h11 even before orientifold projection",
+      "For the conventional basis-sized stable fractional-brane heart, odd FI rows are paired node differences. One unitary diagonal per pair and none per fixed SO/USp node. This gives an upper bound floor((rho(S)+2)/2), subject to node-permutation and basis assumptions.",
+      "Local non-Abelian anomalies, full Freed-Witten lift, chiral and vectorlike condensate zero modes, and actual fractional plus flavor D3 charge need a physical orientifolded assignment. When missing, mark OPEN and give the provisional margin screen."
+    ],
+    "verdicts": ["QUIVER-CONSISTENT", "QUIVER-OBSTRUCTED", "INCOMPLETE"]
+  },
+  "reachability": {
+    "stage1": "Relax L from 50 to 51 on the published orome measurement. The same measured input reaches PASS under the identical inequality.",
+    "stage2": "Synthetic check record with rank-complete neutral and FI blocks, certified contraction, exact charge margin, a matched projection and true anomaly/Freed-Witten/zero-mode items reaches QUIVER-CONSISTENT. With all-three exclusion the actual frozen orome rank obstruction makes it physically unreachable for the marked stencil."
+  },
+  "compute": {"stage1_core_hours": 1.5, "stage2_core_hours": 1.5, "single_job_core_minutes": 30, "back_off_load": 16, "remote_usd": 0},
+  "gv": "Specification only. No GV stage, no model decision, no remote job."
+}
