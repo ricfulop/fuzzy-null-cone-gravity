@@ -11,25 +11,27 @@ theorem absentAtSixAndTen :
     ¬ ((powers.map (einstein + ·)).contains 6) ∧
     ¬ ((powers.map (einstein + ·)).contains 10) := by decide
 
--- Equal-helicity J=0, cf3. Divide by the same pi upper bound on both
--- sides. For the cell [1,33/32], integrate the x^-5 capped kernel.
-def cell (theta : Rat) : Rat := theta * (1 - (32 / 33 : Rat)^4) / 2
-def d : Rat := 1 / 1000000
+-- In the equal-helicity J=0, cf3 cell [1,33/32] the integrated weight
+-- times pi is theta * (1 - (32 / 33)^4) / 2. Clear positive denominators.
+def cellDenominator : Nat := 2 * 1000000 * 33^4
+def cellNumerator : Nat := 33^4 - 32^4
 
-theorem sampleLowerVertex : cell d = 137345 / 2371842000000 := by decide
+theorem sampleLowerVertex :
+    cellNumerator * 2371842000000 = 137345 * cellDenominator := by decide
 
-theorem sampleUpperVertex : cell (1-d) = 137344862655 / 2371842000000 := by decide
+theorem sampleUpperVertex :
+    (1000000 - 1) * cellNumerator * 2371842000000 =
+    137344862655 * cellDenominator := by decide
 
-theorem ladderOrdering : (1/4 : Rat) < 1 ∧ (1 : Rat) < 4 ∧ (4 : Rat) < 16 ∧
-    (16 : Rat) < 64 ∧ (64 : Rat) < 256 := by decide
+theorem ladderOrdering : (1 : Nat) < 1 * 4 ∧ (1 : Nat) < 4 ∧
+    (4 : Nat) < 16 ∧ (16 : Nat) < 64 ∧ (64 : Nat) < 256 := by decide
 
--- The row coefficient and central-target bounds used here are checked in Python.
-theorem budget64FitsInner :
-    (1 : Rat) + 64 / 20 < 73 ∧ (1 : Rat) + 64 / 20 < 171 ∧
-    (1 : Rat) + 64 / 2 < 53 ∧ (1 : Rat) + 64 / 10 < 129 := by decide
+-- The rational coefficient and central-target bounds are checked in Python.
+-- Here the projected ladder comparisons are cross-multiplied by 20, 2, or 10.
+theorem budget64FitsInner : 20 + 64 < 73 * 20 ∧ 20 + 64 < 171 * 20 ∧
+    2 + 64 < 53 * 2 ∧ 10 + 64 < 129 * 10 := by decide
 
-theorem budget256LeavesThirdInnerRow :
-    (256 : Rat) * (3 / 10) - 1 > 54 := by decide
+theorem budget256LeavesThirdInnerRow : 256 * 3 > 54 * 10 + 10 := by decide
 
 #print axioms budget64FitsInner
 #print axioms budget256LeavesThirdInnerRow

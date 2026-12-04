@@ -147,7 +147,7 @@ def check_boxes(model, ns, archived):
             assert len(found)==1
             corners.extend(found)
         sampled = rng.sample(range(len(leaves)), 55)
-        targets = set(sampled)|set(corners)|set(max_indices)
+        targets = set(sampled)|set(corners)|set(max_indices.tolist())
         evaluations = []
         for j in sorted(targets):
             bounds = endpoints_grid(*leaves[j])

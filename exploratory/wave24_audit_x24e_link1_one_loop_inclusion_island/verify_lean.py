@@ -28,7 +28,7 @@ def verify():
     assert set(axioms)<={"propext","Classical.choice","Quot.sound"}
     mutations = {}
     for old,new in (("[8, 12, 14, 16]","[8, 10, 14, 16]"),
-                    ("137345 /","137346 /"),("(64 : Rat) < 256","(64 : Rat) < 32")):
+                    ("137345 *","137346 *"),("(64 : Nat) < 256","(64 : Nat) < 32")):
         assert source.count(old)==1
         altered = compile_text(source.replace(old,new))
         assert altered.returncode!=0 and "error:" in altered.stdout+altered.stderr

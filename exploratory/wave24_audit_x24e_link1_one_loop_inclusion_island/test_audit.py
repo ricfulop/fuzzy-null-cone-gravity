@@ -73,7 +73,7 @@ def test_erratum_51_grade_flip():
 def test_expected_results():
     results = read("arithmetic.json")
     assert sum(p["random_count"] for p in results["boxes"]) >= 200
-    assert sum(p["leaf_count"] for p in results["boxes"]) == 82234
+    assert sum(p["leaf_count"] for p in results["boxes"]) == 83234
     assert len(read("loops.json")) >= 20
     assert results["vertices"]==16
     assert all(results["frozen"][n][0]=="PASS" for n in

@@ -1,19 +1,54 @@
 {
-  "state": "INCOMPLETE_LOAD_BLOCKED",
-  "track_pytest": {"passed": 53, "failed": 0, "skipped": 0, "warnings": 0},
-  "track_lean": {
-    "theorems": 10,
-    "warnings": 0,
-    "sorry": 0,
-    "axioms": ["Classical.choice", "Quot.sound", "propext"],
-    "mutations": 5,
-    "mode": "replayed within archived pytest"
+  "archive_replay_cpu_seconds": {
+    "arithmetic": 3.1599999999999997,
+    "arithmetic-fixed": 2.8200000000000003,
+    "audit-lean": 1.07,
+    "audit-lean-fixed": 2.33,
+    "compare": 2.05,
+    "loops": 124.22,
+    "pytest": 38.74,
+    "reproduce": 28.61
   },
-  "audit_pytest": "PENDING",
-  "audit_lean": "PENDING",
-  "archived_reproduce": "C5, matching, observable map, results and figures regenerated. Repeat standalone Lean stage pending.",
-  "archived_figure_fonts": ["ArialMT", "Arial-BoldMT"],
+  "archived_figure_fonts": [
+    "ArialMT",
+    "Arial-BoldMT"
+  ],
   "archived_files": 48,
-  "archived_pytest_cpu_seconds": [40.52, 38.74],
-  "remaining_cpu_jobs": ["Independent support, vertices and box sample", "Adversarial archived classifier", "Independent interval integrals", "Own Lean and mutations", "Own pytest and handoff mutations", "Repeated Lean stage of archived reproduction"]
+  "archived_reproduce": "PASS",
+  "audit_lean": {
+    "axioms": [],
+    "mutations": {
+      "(64 : Nat) < 256": "<stdin>:27:61: error: Tactic `decide` proved that the proposition",
+      "137345 *": "<stdin>:20:67: error: Tactic `decide` proved that the proposition",
+      "[8, 12, 14, 16]": "<stdin>:6:80: error: Tactic `decide` proved that the proposition"
+    },
+    "sorry": 0,
+    "theorems": 8,
+    "warnings": 0
+  },
+  "audit_pytest": {
+    "failed": 0,
+    "passed": 120,
+    "skipped": 0,
+    "warnings": 0
+  },
+  "state": "AUDIT_TESTS_COMPLETE",
+  "track_lean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mutations": 5,
+    "sorry": 0,
+    "theorems": 10,
+    "warnings": 0
+  },
+  "track_pytest": {
+    "failed": 0,
+    "passed": 53,
+    "skipped": 0,
+    "warnings": 0
+  },
+  "tracked_vendor_items": 8
 }
