@@ -1,0 +1,97 @@
+{
+  "normalization": "Tr X_mu^2 / N",
+  "lorentzian_damping_path": [
+    {
+      "epsilon_quartic_damping": 1.0,
+      "mass2": 1.0,
+      "temporal": [
+        0.05383629540297359,
+        -0.040113422947310996
+      ],
+      "spatial_single_axis": [
+        0.19567578422906615,
+        0.06945583929513385
+      ],
+      "temporal_rule_difference": 9.025636338789155e-07
+    },
+    {
+      "epsilon_quartic_damping": 0.5,
+      "mass2": 1.0,
+      "temporal": [
+        0.1828476422286031,
+        -0.09691339734773242
+      ],
+      "spatial_single_axis": [
+        0.20992173914803428,
+        0.09256695031397036
+      ],
+      "temporal_rule_difference": 6.774973561509339e-07
+    },
+    {
+      "epsilon_quartic_damping": 0.2,
+      "mass2": 1.0,
+      "temporal": [
+        0.08123339989288408,
+        -0.291751031772707
+      ],
+      "spatial_single_axis": [
+        0.19470303476233491,
+        0.11691144226774837
+      ],
+      "temporal_rule_difference": 2.298160665165889e-07
+    },
+    {
+      "epsilon_quartic_damping": 0.05,
+      "mass2": 1.0,
+      "temporal": [
+        -0.03942605472158318,
+        -0.33696656863388863
+      ],
+      "spatial_single_axis": [
+        0.18300615201375744,
+        0.13150719603386557
+      ],
+      "temporal_rule_difference": 1.2447855579089403e-07
+    },
+    {
+      "epsilon_quartic_damping": 0.0,
+      "mass2": 1.0,
+      "temporal": [
+        -0.08561981655195919,
+        -0.34072790820702464
+      ],
+      "spatial_single_axis": [
+        0.17845953384776467,
+        0.1362516600130374
+      ],
+      "temporal_rule_difference": 1.1276321638755396e-07
+    }
+  ],
+  "damping_one_difference_to_reference": 2.089695630512798e-08,
+  "scope": "Damping path keeps the Gaussian mass. Rule differences are refinement checks, not interval bounds.",
+  "source_test": {
+    "observable": "mean of axes 1\u20133 minus mean of axes 4\u20139",
+    "unsourced_finite_N": 0,
+    "spin_three_halves_saddles": [
+      {
+        "fixed_triplet_anisotropy_at_saddle": [
+          -1.1363403161589507,
+          -0.5797202207104442
+        ],
+        "orientation_averaged_fixed_triplet_anisotropy": 0,
+        "full_gradient_rms_gate5a": 2.5689518899203295e-15,
+        "zero_modes_gate5a": 33
+      },
+      {
+        "fixed_triplet_anisotropy_at_saddle": [
+          0.8238403161589508,
+          0.2672202207104442
+        ],
+        "orientation_averaged_fixed_triplet_anisotropy": 0,
+        "full_gradient_rms_gate5a": 1.6991285771151764e-15,
+        "zero_modes_gate5a": 33
+      }
+    ],
+    "source_selected_planar_value": null
+  }
+}
