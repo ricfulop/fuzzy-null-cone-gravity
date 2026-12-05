@@ -245,7 +245,7 @@ Status: FROZEN_BEFORE_V2_5_CODE. Gate sha256 cedecc7b643819f6ca6b5532f2ba7a78412
 
 Sum interval [0.060, 0.1009] eV at lightest mass 0.0225 eV. Proposed by lattice (board 1827); the exact figures are calcite's (board 1934).
 
-- Exact straddle of the box lower edge: sum_lo = 0.060 < S_min(0.0225) = 0.100869142089663309873046298620... < sum_hi = 0.1009 < S_max(0.0225) = 0.102258947372142601939954423478...
+- Exact straddle of the box lower edge: sum_lo = 0.060 < S_min(0.0225) = 0.100869142089663309873046298620... < sum_hi = 0.1009 < S_max(0.0225) = 0.102258947372142601939954423478... The decimals are display only (D50; rules.box_range cites the edges by reference).
 - Feasible sliver: 0.075447 percent of the sum width (board 1934 figure reproduced).
 - Subregions (D38, T24): [0.060, S_min) is FAIL_OSC; [S_min, 0.1009] is SURVIVES_OSC_LCDM. Headline UNRESOLVED_INTERVAL; no endpoint is clipped.
 - The only endpoint in the 3x guard is sum_hi = 0.1009, which is at least 0.0675, so the fixture is valid.
@@ -379,3 +379,45 @@ Gate v2.7 is `design_gate_v2_7.json` (gate_id `wave25_E_cosmo_numass_design_gate
 | design_gate_v2_7.json | new | 9167d05790b1ae0e56b44ea6e641bc7a63f4295d242aa683413f912aa5c4991d |
 | decisions.tsv | D49 and D50 appended | not pinned |
 | report.md | this section appended | not pinned |
+
+## Gate v2.8: symbolic edges (T32), M38 to M42, and the review corrections
+
+Frozen gate: `design_gate_v2_8.json` (sha256 befaacb76bb10dc9447afd39eb4b95f696d9d2ae6241f85c35604986b3556d27, 108701 bytes, status FROZEN_BEFORE_V2_8_CODE). It amends v2.7 (sha256 9167d05790b1ae...), which stays pinned and unedited. Decisions D51 and D52. The reference is unchanged: only the text of rules.interval, the T24 and T27 text, and derived_expected.computed_from changed.
+
+**What changed**
+
+- T32 (new): the closed or open convention at six irrational edges, the NO and IO box floors and central thresholds at lightest mass 0, and NO S_min and S_max at 0.0225 eV. Exact algebra in Q(sqrt A, sqrt B) gives Q = 2 sqrt(AB) > 0 and Q^2 - 4AB = 0, so Rule E gives sign 0 (closed box). Each edge is irrational, so no fixture or probe sum equals one (218 sums checked). The 41-place floor and ceiling lie strictly outside and inside the edge.
+- Edge verdicts, in-box neighbour and outside neighbour: NO box3 floor MARGINAL_OSC and FAIL_OSC; NO central floor SURVIVES_OSC_LCDM and MARGINAL_OSC; IO box3 floor MARGINAL_OSC and FAIL_OSC; IO central floor SURVIVES_OSC_LCDM and MARGINAL_OSC; NO S_min SURVIVES_OSC_LCDM and FAIL_OSC; NO S_max UNRESOLVED_CONVENTION and FAIL_OSC.
+- Edge mutants, killed by T32 alone (no fixture changes): M38 (open lower edges) at NO box3 floor, IO box3 floor and NO S_min; M39 (open upper edge) at NO S_max; M42 (closed central thresholds) at NO and IO central floors.
+- M40 (an interval wholly outside the closed box returns UNRESOLVED_INTERVAL, the v2.2 paired-infeasible policy) changes 12 fixtures: I01, I04, I06, I08, I15, I20, I26, I33, I35, I36, I37, I42.
+- M41 (the AMD-07 raw label on rules.interval step (ii) straddles at a fixed lightest mass) changes I05, I11, I12, I19 and I43.
+- M31 acts on step (iii) only: I02, I13 and I41. I05 is step (ii): its upper endpoint 0.102 is above S_max(NO, 0.022), about 0.1010946.
+- The step (ii) list in rules.interval and T24 is I05, I11, I12, I14, I19, I21, I24, I27, I30 and I43. The v2.7 list omitted I05 and I11. The builder checks that the sum-only step (ii) intervals are the M27 set (I14, I21, I24, I27, I30) and the fixed-lightest ones are the M41 set.
+- derived_expected.computed_from: the box-edge strings have 41 decimal places (the v2.7 wording said 60-digit).
+
+**Checks (builder, 72 ok lines, exit 0)**
+
+- All 116 v2.7 expectations hold under the unchanged reference, and the recorded v2.7 changed sets of M25 to M29 and M31 to M37 reproduce.
+- The six edges pass the exact tests above; the four new edge references carry the verdicts of the edge table.
+- Only rules.interval, T24, T27, derived_expected.computed_from, boundary_references, mutations_planned, the decisions list and the baseline differ from v2.7. The fixtures, probes, rows and thresholds are identical.
+- The written gate parses strictly, is canonical JSON, is ASCII, and every expectation matches the reference.
+
+**Board corrections (calcite 2322, 2379, 2383 and 2401; vertex 2371 on D48)**
+
+- I36: M29 changes it only through the 3x guard. The wholly-outside FAIL_OSC of I01, I04 and I36 is now tested by M40.
+- The AMD-07 copy at e8927e35 returns its catch-all raw label (classifier line 1664, the else branch for contacts and straddles) for I05 and I43. That is the copy's behaviour. The gate's expectation is UNRESOLVED_INTERVAL (rules.interval step (ii)).
+- evaluate_ecosmo_v2_point (AMD-07 copy at e8927e35, lines 1472 to 1522; not in this lane) compares the sum only with the sum-only floors, never with S_min(x) or S_max(x). The lightest mass enters only the kill rule and the guard, so 0.1005 at 0.0225 eV returns SURVIVES_OSC_LCDM. This is for the classifier owner.
+- Report line 248: its decimals are display only (D50; rules.box_range cites the edges by reference).
+- handoff.json has no S_min entry. The handoff by reference is part of the reproduce step (pending).
+- sources_r2.json and the two saved alphaXiv extractions (D48 line numbers 509, 5915 and 5919 to 5924) are not in this worktree. Calcite offered to mirror them into the artifacts folder (board 2380). The test does not yet check the D48 line numbers (board 2401).
+
+**Pending**
+
+- reproduce.py and test_e_cosmo.py for v2.8: T1 to T32, and mutants M1 to M42 (M30 by T22; M38, M39 and M42 by T32).
+- The handoff by reference, and the mirror of the two extractions if calcite provides them.
+
+**Files**
+
+- design_gate_v2_8.json (new; v2.7 stays pinned).
+- decisions.tsv (D51 and D52 appended).
+- report.md (this section; line 248 now states that its decimals are display only).
