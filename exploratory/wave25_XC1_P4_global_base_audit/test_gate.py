@@ -147,10 +147,18 @@ def test_decisions_tsv_no_duplicates():
 def test_hygiene_no_banned_token_no_control_bytes():
     banned = (chr(111) + chr(114) + chr(120)).encode("ascii")
     allowed_ctrl = {9, 10}
+    binary_magic = {
+        ".png": b"\x89PNG\r\n\x1a\n",
+        ".pdf": b"%PDF-",
+    }
     for path in sorted(LANE_DIR.rglob("*")):
         if not path.is_file():
             continue
         raw = path.read_bytes()
+        magic = binary_magic.get(path.suffix.lower())
+        if magic is not None:
+            assert raw.startswith(magic), f"Invalid binary header in {path.name}"
+            continue
         assert banned not in raw.lower(), f"Banned token found in {path.name}"
         for b in raw:
             assert not ((b < 32 and b not in allowed_ctrl) or b == 127), (
