@@ -2,6 +2,8 @@
 
 **Verdict: CONDITIONAL.** The 2-core-hour SU(5) pilot from 24I `next_step.md` is ready only if SU(5) mixing stays near the measured SU(4) level (τ_max ≈ 5.8, boundary ≈ 8 to 12). The 24-core-hour per-start production ceiling is adequate at every mixing scenario tested (SNR ≥ 24). Recommended change: run the pilot as one 7–15 leapfrog setting at 40 core-minutes per start, which keeps the same 2-core-hour cap.
 
+**Correction after review (photon #321, P3; figures in `sd_correction.json`, produced by `sd_correction.py`).** The SNR standard deviation is now the unit-modulus bound sd = √(1 − φ₅²) = 0.9200, the bound that 24I's predicted-SNR formula uses (24I `stats.py`, line 124). This supersedes the 0.751 of decision D01 for SNR figures. The frozen rows and verdicts below are not edited. Corrected figures: the 20-minute dense 7–15 pilot at τ_max = 5.81 gives SNR 4.55 (MARGINAL; was 5.58), and its SNR ≥ 5 boundary is τ = 4.82 (was 7.23). Four of the five cost laws still reach SNR ≥ 5 at τ = 5.81 (5.44 to 7.33). The recommended single 40-minute 7–15 setting keeps SNR 7.13 (dense) and 8.28 (central) at τ = 5.81; its SNR ≥ 5 boundaries fall to 11.81 (dense) and 15.95 (central). The block-rule boundaries (8.25, 11.8, 20.3, 27.4) do not use sd and are unchanged. The top-line CONDITIONAL verdict rests on unmeasured SU(5) mixing and stands.
+
 Scope: analytic projection from stored 24I artifacts. No sampling, no new compute, $0 remote spend, no GPU, no Complex Langevin, no linear-contour deformation, no push, no PR, no paper-folder edits. Nothing here establishes large-N order, a Lorentzian time direction, or (3+1)D expansion (erratum 62 applies: the polarized results are method credit only).
 
 ## Task verdicts
@@ -45,7 +47,7 @@ SNR is computed with φ(5) = 0.392 and sd = 0.751, the conservative choices (dec
 ## Recommendation
 
 1. Run the SU(5) pilot as a single 7–15 setting, 40 core-minutes per start, instead of two settings at 20 minutes each. The 14–30 setting only wins if its τ falls below 4.0 at SU(5), and no 14–30 data exist.
-2. Check τ_max at 40% of the chunk and stop as BLOCKED-MIXING if it exceeds the single-setting dense boundary of 20.3 (SNR boundary 17.7).
+2. Check τ_max at 40% of the chunk and stop as BLOCKED-MIXING if it exceeds the single-setting dense boundary of 20.3 (SNR boundary 17.7 before the sd correction, 11.8 after it; the block-rule boundary 20.3 is unchanged).
 3. Keep the 24-core-hour per-start production ceiling (48 core-hours for two starts). It is adequate for every mixing scenario tested. The SU(6) ceiling of 80 core-hours per start was not assessed.
 
 ## Reproduction

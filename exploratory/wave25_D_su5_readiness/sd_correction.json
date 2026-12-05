@@ -1,0 +1,374 @@
+{
+  "boundaries_and_alternatives": [
+    {
+      "n_post_burn": 1326,
+      "name": "7-15 dense boundary, 20 min",
+      "tau_star_qualify_block_rule": 8.25,
+      "tau_star_recomputed_old": 7.22555261521968,
+      "tau_star_snr5_new": 4.815450175574351,
+      "tau_star_snr5_stored": 7.225552615219678
+    },
+    {
+      "n_post_burn": 1895,
+      "name": "7-15 central boundary, 20 min",
+      "tau_star_qualify_block_rule": 11.8,
+      "tau_star_recomputed_old": 10.326110260815456,
+      "tau_star_snr5_new": 6.881808508833632,
+      "tau_star_snr5_stored": 10.326110260815453
+    },
+    {
+      "n_post_burn": 363,
+      "name": "14-30 dense",
+      "tau_star_qualify_block_rule": null,
+      "tau_star_recomputed_old": 1.9780358969266545,
+      "tau_star_snr5_new": 1.3182567222726165,
+      "tau_star_snr5_stored": 1.9780358969266538
+    },
+    {
+      "n_post_burn": 647,
+      "name": "14-30 central",
+      "tau_star_qualify_block_rule": 4.0,
+      "tau_star_recomputed_old": 3.525590152373403,
+      "tau_star_snr5_new": 2.3496201082930654,
+      "tau_star_snr5_stored": 3.5255901523734026
+    },
+    {
+      "n_post_burn": 3253,
+      "name": "single 40-min 7-15 dense",
+      "tau_star_qualify_block_rule": 20.3,
+      "tau_star_recomputed_old": 17.726035186508003,
+      "tau_star_snr5_new": 11.813468643396199,
+      "tau_star_snr5_stored": 17.726035186508003
+    },
+    {
+      "n_post_burn": 4391,
+      "name": "single 40-min 7-15 central",
+      "tau_star_qualify_block_rule": 27.4,
+      "tau_star_recomputed_old": 23.927150477699556,
+      "tau_star_snr5_new": 15.94618530991476,
+      "tau_star_snr5_stored": 23.927150477699552
+    }
+  ],
+  "correction": "SNR standard deviation = sqrt(1 - phi5_min^2), the unit-modulus bound of 24I stats.py (line 124)",
+  "headline": {
+    "pilot_20min_dense_7_15_at_measured_tau": {
+      "band_new": "MARGINAL",
+      "flipped": true,
+      "snr_new": 4.552685382908738,
+      "snr_old": 5.57679558810261
+    },
+    "pilot_20min_dense_tau_star_snr5": {
+      "new": 4.815450175574351,
+      "old": 7.225552615219678
+    },
+    "single_40min_central_at_measured_tau": {
+      "n_post_burn": 4391,
+      "snr_new": 8.284715431227976
+    },
+    "single_40min_central_tau_star_snr5": {
+      "new": 15.94618530991476,
+      "old": 23.927150477699552
+    },
+    "single_40min_dense_at_measured_tau": {
+      "n_post_burn": 3253,
+      "snr_new": 7.130794300217847
+    },
+    "single_40min_dense_tau_star_snr5": {
+      "new": 11.813468643396199,
+      "old": 17.726035186508003
+    }
+  },
+  "input_sha256_results_json": "1ee5fac53361ae9a421b87351364fe9f260a86f6874d1f6e0cf3803c966119c4",
+  "lane": "wave25_D_su5_readiness",
+  "not_reproduced": [
+    {
+      "photon_quoted": 6.04,
+      "quantity": "SNR at 1-SE adversarial phi5 = 0.3397, single 40-min 7-15 setting, dense cubic law, tau = measured SU(4) spread",
+      "recomputed": 6.179210326208121,
+      "source": "photon #321, P3",
+      "status": "OPEN: the stated formula gives this value; the definition behind 6.04 needs confirming"
+    }
+  ],
+  "phi5_min_spread": 0.3920130074728284,
+  "pilot_rows_7_15": [
+    {
+      "band_new": "PASS",
+      "band_old": "PASS",
+      "block_size": 117,
+      "cost_law": "D_law_q23",
+      "flipped": false,
+      "n_post_burn": 3269,
+      "qualifies_on_blocks": true,
+      "snr_new": 7.148309326419513,
+      "snr_recomputed_old": 8.756295803708559,
+      "snr_stored_old": 8.756295803708559,
+      "tau_max": 5.808200825572661,
+      "tau_scenario": "measured_su4_spread",
+      "verdict_stored": "QUALIFIES"
+    },
+    {
+      "band_new": "MARGINAL",
+      "band_old": "MARGINAL",
+      "block_size": 400,
+      "cost_law": "D_law_q23",
+      "flipped": false,
+      "n_post_burn": 3269,
+      "qualifies_on_blocks": true,
+      "snr_new": 3.8522028799912507,
+      "snr_recomputed_old": 4.718742065125042,
+      "snr_stored_old": 4.718742065125042,
+      "tau_max": 20.0,
+      "tau_scenario": "stress_20",
+      "verdict_stored": "MARGINAL"
+    },
+    {
+      "band_new": "MARGINAL",
+      "band_old": "MARGINAL",
+      "block_size": 653,
+      "cost_law": "D_law_q23",
+      "flipped": false,
+      "n_post_burn": 3269,
+      "qualifies_on_blocks": false,
+      "snr_new": 3.015621504154864,
+      "snr_recomputed_old": 3.6939747171840365,
+      "snr_stored_old": 3.6939747171840365,
+      "tau_max": 32.635828007644974,
+      "tau_scenario": "measured_su3",
+      "verdict_stored": "BLOCKED-MIXING"
+    },
+    {
+      "band_new": "PASS",
+      "band_old": "PASS",
+      "block_size": 117,
+      "cost_law": "D_law_q34_commuting",
+      "flipped": false,
+      "n_post_burn": 2259,
+      "qualifies_on_blocks": true,
+      "snr_new": 5.942292048950772,
+      "snr_recomputed_old": 7.278989276573557,
+      "snr_stored_old": 7.278989276573557,
+      "tau_max": 5.808200825572661,
+      "tau_scenario": "measured_su4_spread",
+      "verdict_stored": "QUALIFIES"
+    },
+    {
+      "band_new": "MARGINAL",
+      "band_old": "MARGINAL",
+      "block_size": 400,
+      "cost_law": "D_law_q34_commuting",
+      "flipped": false,
+      "n_post_burn": 2259,
+      "qualifies_on_blocks": false,
+      "snr_new": 3.202283714851916,
+      "snr_recomputed_old": 3.922625920930453,
+      "snr_stored_old": 3.922625920930453,
+      "tau_max": 20.0,
+      "tau_scenario": "stress_20",
+      "verdict_stored": "BLOCKED-MIXING"
+    },
+    {
+      "band_new": "MARGINAL",
+      "band_old": "MARGINAL",
+      "block_size": 653,
+      "cost_law": "D_law_q34_commuting",
+      "flipped": false,
+      "n_post_burn": 2259,
+      "qualifies_on_blocks": false,
+      "snr_new": 2.50684502705483,
+      "snr_recomputed_old": 3.0707508011468025,
+      "snr_stored_old": 3.0707508011468025,
+      "tau_max": 32.635828007644974,
+      "tau_scenario": "measured_su3",
+      "verdict_stored": "BLOCKED-MIXING"
+    },
+    {
+      "band_new": "PASS",
+      "band_old": "PASS",
+      "block_size": 117,
+      "cost_law": "D_law_q34_spread_central",
+      "flipped": false,
+      "n_post_burn": 1895,
+      "qualifies_on_blocks": true,
+      "snr_new": 5.442525646053924,
+      "snr_recomputed_old": 6.666802218530824,
+      "snr_stored_old": 6.666802218530824,
+      "tau_max": 5.808200825572661,
+      "tau_scenario": "measured_su4_spread",
+      "verdict_stored": "QUALIFIES"
+    },
+    {
+      "band_new": "MARGINAL",
+      "band_old": "MARGINAL",
+      "block_size": 400,
+      "cost_law": "D_law_q34_spread_central",
+      "flipped": false,
+      "n_post_burn": 1895,
+      "qualifies_on_blocks": false,
+      "snr_new": 2.932961069643107,
+      "snr_recomputed_old": 3.592720115180045,
+      "snr_stored_old": 3.592720115180045,
+      "tau_max": 20.0,
+      "tau_scenario": "stress_20",
+      "verdict_stored": "BLOCKED-MIXING"
+    },
+    {
+      "band_new": "MARGINAL",
+      "band_old": "MARGINAL",
+      "block_size": 653,
+      "cost_law": "D_law_q34_spread_central",
+      "flipped": false,
+      "n_post_burn": 1895,
+      "qualifies_on_blocks": false,
+      "snr_new": 2.2960110741843627,
+      "snr_recomputed_old": 2.8124905087478917,
+      "snr_stored_old": 2.8124905087478917,
+      "tau_max": 32.635828007644974,
+      "tau_scenario": "measured_su3",
+      "verdict_stored": "BLOCKED-MIXING"
+    },
+    {
+      "band_new": "MARGINAL",
+      "band_old": "PASS",
+      "block_size": 117,
+      "cost_law": "D_law_dense_cubic",
+      "flipped": true,
+      "n_post_burn": 1326,
+      "qualifies_on_blocks": true,
+      "snr_new": 4.552685382908738,
+      "snr_recomputed_old": 5.57679558810261,
+      "snr_stored_old": 5.57679558810261,
+      "tau_max": 5.808200825572661,
+      "tau_scenario": "measured_su4_spread",
+      "verdict_stored": "QUALIFIES"
+    },
+    {
+      "band_new": "MARGINAL",
+      "band_old": "MARGINAL",
+      "block_size": 400,
+      "cost_law": "D_law_dense_cubic",
+      "flipped": false,
+      "n_post_burn": 1326,
+      "qualifies_on_blocks": false,
+      "snr_new": 2.4534287679628966,
+      "snr_recomputed_old": 3.005318746659761,
+      "snr_stored_old": 3.005318746659761,
+      "tau_max": 20.0,
+      "tau_scenario": "stress_20",
+      "verdict_stored": "BLOCKED-MIXING"
+    },
+    {
+      "band_new": "FAIL",
+      "band_old": "MARGINAL",
+      "block_size": 653,
+      "cost_law": "D_law_dense_cubic",
+      "flipped": true,
+      "n_post_burn": 1326,
+      "qualifies_on_blocks": false,
+      "snr_new": 1.9206186127969174,
+      "snr_recomputed_old": 2.3526548631019932,
+      "snr_stored_old": 2.3526548631019932,
+      "tau_max": 32.635828007644974,
+      "tau_scenario": "measured_su3",
+      "verdict_stored": "BLOCKED-MIXING"
+    },
+    {
+      "band_new": "PASS",
+      "band_old": "PASS",
+      "block_size": 117,
+      "cost_law": "N_law_planning_cubic",
+      "flipped": false,
+      "n_post_burn": 3440,
+      "qualifies_on_blocks": true,
+      "snr_new": 7.332888785719294,
+      "snr_recomputed_old": 8.98239574862057,
+      "snr_stored_old": 8.98239574862057,
+      "tau_max": 5.808200825572661,
+      "tau_scenario": "measured_su4_spread",
+      "verdict_stored": "QUALIFIES"
+    },
+    {
+      "band_new": "MARGINAL",
+      "band_old": "MARGINAL",
+      "block_size": 400,
+      "cost_law": "N_law_planning_cubic",
+      "flipped": false,
+      "n_post_burn": 3440,
+      "qualifies_on_blocks": true,
+      "snr_new": 3.951672207944633,
+      "snr_recomputed_old": 4.840586660704704,
+      "snr_stored_old": 4.840586660704704,
+      "tau_max": 20.0,
+      "tau_scenario": "stress_20",
+      "verdict_stored": "MARGINAL"
+    },
+    {
+      "band_new": "MARGINAL",
+      "band_old": "MARGINAL",
+      "block_size": 653,
+      "cost_law": "N_law_planning_cubic",
+      "flipped": false,
+      "n_post_burn": 3440,
+      "qualifies_on_blocks": false,
+      "snr_new": 3.09348911749841,
+      "snr_recomputed_old": 3.789358370133259,
+      "snr_stored_old": 3.789358370133259,
+      "tau_max": 32.635828007644974,
+      "tau_scenario": "measured_su3",
+      "verdict_stored": "BLOCKED-MIXING"
+    }
+  ],
+  "production_rows": [
+    {
+      "band_new": "PASS",
+      "band_old": "PASS",
+      "block_size": 117,
+      "flipped": false,
+      "n_post_burn": 138132,
+      "qualifies_on_blocks": true,
+      "snr_new": 46.466828010042036,
+      "snr_recomputed_old": 56.91937387379087,
+      "snr_stored_old": 56.91937387379087,
+      "tau_max": 5.808200825572661,
+      "tau_scenario": "measured_su4_spread",
+      "verdict_stored": "QUALIFIES"
+    },
+    {
+      "band_new": "PASS",
+      "band_old": "PASS",
+      "block_size": 400,
+      "flipped": false,
+      "n_post_burn": 138132,
+      "qualifies_on_blocks": true,
+      "snr_new": 25.04083700222308,
+      "snr_recomputed_old": 30.67368323773178,
+      "snr_stored_old": 30.67368323773178,
+      "tau_max": 20.0,
+      "tau_scenario": "stress_20",
+      "verdict_stored": "QUALIFIES"
+    },
+    {
+      "band_new": "PASS",
+      "band_old": "PASS",
+      "block_size": 653,
+      "flipped": false,
+      "n_post_burn": 138132,
+      "qualifies_on_blocks": true,
+      "snr_new": 19.602728334524333,
+      "snr_recomputed_old": 24.01229158095345,
+      "snr_stored_old": 24.01229158095345,
+      "tau_max": 32.635828007644974,
+      "tau_scenario": "measured_su3",
+      "verdict_stored": "QUALIFIES"
+    }
+  ],
+  "review": "photon #321, P3",
+  "sd_new": 0.919959674101049,
+  "sd_old": 0.7510203476133345,
+  "sd_ratio_old_over_new": 0.8163622479944072,
+  "supersedes": "decision D01 sd choice (0.751) for SNR purposes only; results.json and design_gate.json are frozen and unchanged",
+  "unchanged": [
+    "qualifies_on_blocks and the block-rule boundaries 8.25, 11.8, 20.3, 27.4: functions of n_post, tau and the block rule, not of sd",
+    "pilot frozen gate bedd0ae: verdicts use measured blocked SEs; its freeze note quotes the old prior 0.751 as documentation only",
+    "top-line verdict CONDITIONAL: rests on unmeasured SU(5) mixing"
+  ]
+}
