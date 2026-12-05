@@ -1,14 +1,18 @@
-# E-Schema v3.3.5 handoff audit
+# E-Schema v3.3.6 handoff audit
 
 Date: 2026-12-04  
-Scope: explicitly method-bound exact-rational direct BHSR exclusions added after the v3.3.4 review. No Link 3 candidate was scored and no compute job was launched.
+Scope: named-witness provenance for exact-rational direct BHSR exclusions added after the v3.3.5 review. No Link 3 candidate was scored and no compute job was launched.
 
-## v3.3.5 change
+## v3.3.6 change
 
-- Added optional `evaluation_method` to typed candidate axiverse evidence. For compatibility, records without the field continue through the existing pinned-owner/replay adapters and retain their existing claim.
-- Added `exact_rational_direct_bhsr_v1`, bound in both the hashed BHSR candidate subcorridor and typed evidence. This path bypasses binary64 conversion, recomputes the exact strict inequalities against every conservative binary in the pinned catalog, and can return only `EXCLUDED` or `OPEN`.
-- Exact method evidence uses a distinct claim. The method is rejected for QCD, ULA, IIB, or survival classifications. Broad direct boxes and strict boundary contact remain governed by the full exact box checks.
-- The design gate and byte-pinned owner files are unchanged. The v3.3.4 suite results below are historical; tests were not run for this v3.3.5 edit.
+- Exact direct-BHSR replay now evaluates every conservative catalog entry independently and produces a deterministic named witness list.
+- Decisive candidate data and typed evidence must carry the same complete, duplicate-free `exact_excluding_bhs` list under `exact_rational_direct_bhsr_v1`; omission, duplication, a role mismatch, or an unsupported name leaves the result open. The list is covered by the candidate parameter digest.
+- The legacy pinned-owner path remains the default when the method field is absent. The exact method is restricted to direct BHSR and returns only `EXCLUDED` or `OPEN`.
+- The design gate and byte-pinned owner files are unchanged. No tests were run for v3.3.6; v3.3.4 test results below are historical.
+
+## Prior v3.3.5 change
+
+Version 3.3.5 introduced an explicitly tagged exact-rational direct-BHSR path and distinct evidence claim. That version did not yet carry the exact named witness list and was not test-run.
 
 ## Prior v3.3.4 changes and verification
 
@@ -20,7 +24,7 @@ The lane previously declared semantic rule version `3.3.4`. At that revision, th
 - **Geometry-derived BHSR:** Decisive `WITHIN_SCREEN` and `EXCLUDED_95` owner statuses remain `OPEN` until the transcendental mass map and classification have a certified enclosure. This also prevents nearest-rounded owner values from creating an unsupported stellar exclusion.
 - **Existing QCD rules retained:** Exact rational KSVZ/DFSZ mass-edge comparisons, strict KSVZ contact, inclusive DFSZ band containment, explicit ADMX applicability, and exact `[1,1]` local-DM fraction remain active.
 
-## Verification record
+## Historical v3.3.4 verification record
 
 - `python3 -B -m pytest -p no:cacheprovider -W error exploratory/wave25_E_survival_schema/test_schema.py`: **106 passed**.
 - `python3 exploratory/wave25_E_survival_schema/validate.py exploratory/wave25_E_survival_schema/template.json`: valid.

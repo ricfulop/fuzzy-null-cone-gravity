@@ -588,6 +588,17 @@ def _direct_bhsr_exclusion_certified(
     return False
 
 
+def _direct_bhsr_exclusion_witnesses(
+    data: dict[str, Any], candidate_bhs: list[str], gate: dict[str, Any]
+) -> list[str]:
+    """Return each pinned conservative binary that independently certifies exclusion."""
+    return [
+        name
+        for name in sorted(candidate_bhs)
+        if _direct_bhsr_exclusion_certified(data, [name], gate)
+    ]
+
+
 def _replay_axiverse_subcorridor(subcorridor_id: str, data: dict[str, Any], scope_verified: Any) -> str:
     """Recompute one claimed status through the pinned owner or named exact path."""
     owner, gate = _load_pinned_axiverse_owner()
@@ -608,11 +619,16 @@ def _replay_axiverse_subcorridor(subcorridor_id: str, data: dict[str, Any], scop
             for name, binary in catalog.items()
             if isinstance(binary, dict) and binary.get("role") == "conservative_day0_screen"
         ]
-        return (
-            "EXCLUDED"
-            if _direct_bhsr_exclusion_certified(data, candidate_bhs, gate)
-            else "OPEN"
-        )
+        witnesses = _direct_bhsr_exclusion_witnesses(data, candidate_bhs, gate)
+        submitted_witnesses = data.get("exact_excluding_bhs")
+        if (
+            not isinstance(submitted_witnesses, list)
+            or any(not isinstance(name, str) for name in submitted_witnesses)
+            or len(set(submitted_witnesses)) != len(submitted_witnesses)
+            or submitted_witnesses != witnesses
+        ):
+            return "OPEN"
+        return "EXCLUDED" if witnesses else "OPEN"
     cfg: dict[str, Any] = {"applicable": True, "scope_verified": scope_verified}
     if subcorridor_id == "bhsr":
         route = data.get("route")
@@ -836,6 +852,8 @@ def _axiverse_assessment_errors(
             }
             if "evaluation_method" in data or (isinstance(typed, dict) and "evaluation_method" in typed):
                 expected_typed["evaluation_method"] = evaluation_method
+            if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD:
+                expected_typed["exact_excluding_bhs"] = data.get("exact_excluding_bhs")
             expected_claim = (
                 EXACT_RATIONAL_DIRECT_BHSR_CLAIM
                 if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD
