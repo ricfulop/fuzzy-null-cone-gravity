@@ -92,6 +92,12 @@ def one(E, lam, lt, name, hels, rel_r):
         abs(R[1] + R[-1] - 2 * R[0]) / scale
 
 
+def rows_pass(cs, worst, tol):
+    """D84 (@argon #4250 G0B-F01): every row must give c = +1 itself (signed, phase-checked), not only a common unit
+    modulus, so (-1, -1) and (i, i) fail; and the beta^0 / beta^2 residues must match to tol."""
+    return bool(all(abs(c - 1) < tol for c in cs) and worst < tol)
+
+
 def build(dps=30, seed=11, rel_r="1e-5"):
     E, _ = M.build()
     mp.mp.dps = dps
@@ -103,10 +109,9 @@ def build(dps=30, seed=11, rel_r="1e-5"):
         cs.append(c)
         worst = max(worst, r0, r2)
     tol = mp.mpf(10) ** -20
-    c_ok = all(abs(c - cs[0]) < tol for c in cs) and abs(abs(cs[0]) - 1) < tol
     return {"unit": "A3b G0b: beta-split graviton-pole residues vs kit beta 3-point cuts", "dps": dps, "seed": seed,
             "circle_radius_rel": rel_r, "rows": rows, "c_common": mp.nstr(mp.re(cs[0]), 25),
-            "max_beta0_beta2_rel": mp.nstr(worst, 5), "pass_1e-20": bool(c_ok and worst < tol)}
+            "max_beta0_beta2_rel": mp.nstr(worst, 5), "pass_1e-20": rows_pass(cs, worst, tol)}
 
 
 def record_name(stem, dps, seed):

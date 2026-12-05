@@ -31,7 +31,9 @@ def test_graviton_pole_record():
 
 def test_graviton_pole_record_dps40():
     """D73 trend: dps 40, r = 1e-4. |c - 1| fell from 2.0e-19 (dps 30, r = 1e-5) to below the 25-digit display, so the
-    D64 miss was working precision, not an r^4 circle systematic (which would grow from 2.0e-19 to about 2e-15 at r = 1e-4)."""
+    D64 miss was working precision, not a circle systematic. D84 (@argon #4250 G0B-F02): with N = 8 points the discrete
+    Fourier sum cancels orders r^1..r^7 exactly, so the circle error is O((r/rho)^8) aliasing; scaled from 2.0e-19 at
+    r = 1e-5 it would be about 2e-11 at r = 1e-4 (the D73/D75 r^4 figure, 2e-15, understated the refutation by 1e4)."""
     import hashlib
     name = "a3b_g0b_beta_graviton_pole_dps40.json"
     with open(os.path.join(HERE, "results", name), "rb") as f:
@@ -281,3 +283,24 @@ def test_photon_pole_record_dps40_after_d77():
     assert not g_old["pass_1e-20"] and not g_old["c2_consistent_with_graviton_1e-18"]
     assert old["pass_1e-20"] is False and old["c2_consistent_with_graviton_1e-18"] is False
     assert old["beta_linear_rel"] == d["beta_linear_rel"] and old["c2_imag"] == d["c2_imag"].lstrip("-")
+
+
+def _graviton_record_strict_pass(d):
+    """D84: regrade a stored graviton record with the signed rule (every row c = +1 to 1e-20), from its printed fields."""
+    mp.mp.dps = max(40, int(d["dps"]))
+    cs = [mp.mpc(mp.mpf(r["c_real"]), mp.mpf(r["c_imag"])) for r in d["rows"]]
+    worst = max(max(mp.mpf(r["beta0_residue_rel"]), mp.mpf(r["beta2_residue_rel"])) for r in d["rows"])
+    return GP.rows_pass(cs, worst, mp.mpf(10) ** -20)
+
+
+def test_graviton_rows_pass_is_signed_and_phase_checked():
+    """D84 (@argon #4250 G0B-F01): (-1, -1) and (i, i) share a unit modulus but fail; only (+1, +1) passes."""
+    one, z, i, tol = mp.mpf(1), mp.mpf(0), mp.mpc(0, 1), mp.mpf(10) ** -20
+    assert GP.rows_pass([one, one], z, tol)
+    for cs in ([-one, -one], [i, i], [-i, -i], [one, -one], [one, one + mp.mpf("1e-19")]):
+        assert not GP.rows_pass(cs, z, tol), cs
+    assert not GP.rows_pass([one, one], mp.mpf("1e-19"), tol)
+    for name, expect in (("a3b_g0b_beta_graviton_pole.json", False), ("a3b_g0b_beta_graviton_pole_dps40.json", True)):
+        with open(os.path.join(HERE, "results", name)) as f:
+            d = strict_json.load(f)
+        assert _graviton_record_strict_pass(d) is expect and d["pass_1e-20"] is expect  # D64 miss, D73 pass unchanged
