@@ -153,6 +153,27 @@ Selection rules measured for γh→γh:
 
 Scope: float precision, tree level. The frozen G0b test (pole factorization to 1e-20 at 60 digits) still needs a high-precision engine and is not claimed here.
 
+## Unit A3b-G0c: dimension-8 γγhh local contact basis: VERIFIED_PASS (exact)
+
+Method: `src/contact_basis.py`, all in exact Gaussian-rational arithmetic. Entry point: `python3 a3b/run_g0c.py` (about 1 CPU-min). Output: `results/a3b_g0c.json`.
+- **Little-group and Bose enumeration.** A dimension-8 contact amplitude is a product of six spinor brackets (12 spinors = Σ2|h_i|). So a negative-helicity leg carries only λ's and a positive one only λ̃'s. For each of the 16 helicity configurations (all outgoing; photons 1, 2; gravitons 3, 4), every bracket monomial is listed and symmetrized under 1↔2 and 3↔4 where helicities agree. The rank is then computed on 8 random rational on-shell points.
+- **Operators.** On shell, the linearized Riemann tensor is G⊗G with G = k∧ε. So R²F² operators are contractions of the 2-forms G3, G3, G4, G4, F1, F2. There are 9 Bose-summed contractions, built with and without Levi-Civita duals, and evaluated with vector polarizations.
+
+| sector (h1 h2 h3 h4) | basis rank | operator rank |
+|---|---|---|
+| −1 −1 −2 −2 | 2 | 2 |
+| +1 +1 +2 +2 | 2 | 2 |
+| −1 −1 +2 +2 | 1 (⟨12⟩²[34]⁴) | 1 |
+| +1 +1 −2 −2 | 1 ([12]²⟨34⟩⁴) | 1 |
+| other 12 | 0 | 0 |
+
+- **Total dimension: 6.** The 9 operators span all 6 and lie in the basis span in every sector, so each basis element is matched by at least one operator. The operator amplitudes do not depend on the reference spinors, checked exactly.
+- **Controls.**
+  - Without Bose symmetrization the all-minus rank is 3, consistent with V2⊗V2⊗V4⊗V4 having 3 SL(2) invariants, one of them Bose-odd.
+  - A raw polarization contraction depends on the reference spinors.
+  - @basalt's O(β²) all-minus tree structure ⟨34⟩²(⟨13⟩²⟨24⟩² + ⟨14⟩²⟨23⟩²) (#1566) lies in the all-minus contact span.
+- **Consequence for G1.** The like-helicity-photon sectors contain only contact structures at this order. The sum rule's contact term d_contact therefore lives in the 2 + 2 all-like sectors and the two (∓∓±±) sectors. In the elastic γh→γh crossing (−1 −1 +2 +2 and its parity image), there is a single coefficient.
+
 ## Plan (not yet run)
 
 - **A2:** a frozen `design_gate.json` for the IR-regulated, impact-parameter-smeared mixed hγ positivity functional. It adds the EFT data: RF F non-minimal γγh coupling, F⁴ (a₁, a₂), R²F², and R³ (a₃ enters only quadratically; see H09 and errata 63/65). It also adds an SM positive control: the electron-loop Euler–Heisenberg and Drummond–Hathrell coefficients.
