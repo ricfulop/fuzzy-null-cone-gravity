@@ -20,6 +20,7 @@ from toric_frst import (
     dot_int,
     enumerate_p2_triangles,
     exact_surface_screen,
+    p2_ads_background_heights,
     p2_lifting_heights,
     star_triangulation_int,
     verify_p2_star_in_frst,
@@ -148,6 +149,7 @@ def run_stage0_calibration(df, gate: dict) -> dict:
             "op": op,
             "o7s": o7s,
             "o3_sum": o3_sum,
+            "h_ads": h_ads,
             "h11": h11c,
             "h21": h21c,
             "Q_flux": str(Q_flux),
@@ -198,14 +200,18 @@ def run_stage1_and_stage2(stage0: dict, report=None) -> dict:
 
         stats = {
             "strict_ready_triangles": len(tris),
+            "distinct_rays": len({t["ray"] for t in tris}),
+            "distinct_2faces": len({tuple(t["tight_facets"]) for t in tris}),
             "frst_certified": 0,
             "p2_star_verified": 0,
             "condenser_rank_full_v0": 0,
             "condenser_rank_full_v1": 0,
             "o7_2skel_disjoint_any": 0,
+            "star_4_disjoint_o7_count": sum(1 for t in tris if t["ray"] not in o7_set and not (set(t["triangle"]) & o7_set)),
             "max_d_pub_2skel": 0,
             "min_condenser_nbrs": 999,
             "s_in_o7s_count": 0,
+            "max_tie_seed": 0,
         }
 
         for idx_t, t in enumerate(tris):
@@ -218,10 +224,18 @@ def run_stage1_and_stage2(stage0: dict, report=None) -> dict:
             best_dp = -1
             variant_summaries = {}
 
-            # Variant 0: standard X24G quadratic lift; Variant 1: condenser-avoiding lift
+            # Variant 0 & Variant 1: distinct strictly-convex quadratic perturbations off F2
             for var in (0, 1):
-                h = p2_lifting_heights(P, s, tri, variant=var, op_set=op_set)
-                cones, walls = star_triangulation_int(P, h)
+                cones = walls = None
+                for tie_seed in range(8):
+                    h = p2_lifting_heights(P, s, tri, variant=var, op_set=op_set, tie_seed=tie_seed)
+                    try:
+                        cones, walls = star_triangulation_int(P, h)
+                        stats["max_tie_seed"] = max(stats["max_tie_seed"], tie_seed)
+                        break
+                    except ValueError:
+                        if tie_seed == 7:
+                            raise
                 ok_star, nbrs = verify_p2_star_in_frst(cones, s, tri)
                 f2_nbrs = set(nbrs) & f2_set
                 ok_p2_2face = ok_star and (f2_nbrs == set(tri))
@@ -359,6 +373,51 @@ def run_stage1_and_stage2(stage0: dict, report=None) -> dict:
         if r["p2_topology_exact"] and r["isolated"] and r["strict_condenser_pass"]
         and r["o7_disjoint_exact"] and r["fw_compatible_gf2"]
     )
+    n_contraction_cert = sum(1 for r in s2_results if r["contraction_status"] == "CERTIFIED")
+    n_fw_compat = sum(1 for r in s2_results if r["fw_compatible_gf2"])
+    n_o7_disj = sum(1 for r in s2_results if r["o7_disjoint_exact"])
+
+    # Published AdS-background sensitivity control: 1 representative triangle per distinct 2-face
+    ads_bg_rows = []
+    for name, info in poly_cache.items():
+        P = info["P"]
+        h_ads = info["h_ads"]
+        seen_f2 = set()
+        for idx_t, t in enumerate(info["strict_tris"]):
+            f2 = tuple(t["tight_facets"])
+            if f2 in seen_f2:
+                continue
+            seen_f2.add(f2)
+            s = t["ray"]
+            tri = t["triangle"]
+            cones = walls = None
+            for tie_seed in range(8):
+                h_loc = p2_ads_background_heights(P, s, tri, h_ads, tie_seed=tie_seed)
+                try:
+                    cones, walls = star_triangulation_int(P, h_loc)
+                    break
+                except ValueError:
+                    if tie_seed == 7:
+                        raise
+            ring = Ring(P.points, cones)
+            cert = contraction_and_isolation_cert(P, cones, walls, ring, s, info["op"], info["o7s"])
+            ads_bg_rows.append({
+                "polytope": name,
+                "tri_idx": idx_t,
+                "tight_facets": list(f2),
+                "ray": s,
+                "triangle": tri,
+                "S3": cert["S3"],
+                "c2S": cert["c2S"],
+                "rank_G": cert["rank_G"],
+                "d_pub": cert["d_pub"],
+                "h11_minus_1": info["h11"] - 1,
+                "contraction_status": cert["contraction_status"],
+                "n_killed_surfaces": len(cert["killed_surfaces"]),
+                "isolated": cert["isolated"],
+                "o7_nonzero_pairings": cert["o7_nonzero_pairings"],
+                "fw_compatible_gf2": cert["fw_compatible_gf2"],
+            })
 
     return {
         "s1_total_triangles": total_tris,
@@ -368,15 +427,22 @@ def run_stage1_and_stage2(stage0: dict, report=None) -> dict:
         "s1_rows": s1_rows,
         "s2_checked_count": len(s2_results),
         "s2_results": s2_results,
+        "ads_background_2face_control": ads_bg_rows,
         "summary": {
             "s0_calibration": stage0["status"],
             "s1_frst_complete": (done_tris == total_tris),
             "n_controls_verified": len(stage0["controls"]),
             "n_full_ring_checked": len(s2_results),
             "n_p2_topology_exact": n_p2_exact,
+            "n_contraction_certified": n_contraction_cert,
             "n_isolated_contraction_certified": n_iso,
             "n_disjoint_condensers_full": n_disj,
             "n_strict_isolated_candidates": n_strict_iso,
+            "n_o7_disjoint_exact": n_o7_disj,
+            "n_fw_compatible_gf2": n_fw_compat,
             "n_o7_disjoint_and_fw_compatible": n_o7_fw,
+            "n_ads_bg_2face_controls": len(ads_bg_rows),
+            "n_ads_bg_isolated": sum(1 for r in ads_bg_rows if r["isolated"]),
+            "n_ads_bg_o7_disjoint": sum(1 for r in ads_bg_rows if not r["o7_nonzero_pairings"] and r["ray"] not in set(poly_cache[r["polytope"]]["o7s"])),
         },
     }

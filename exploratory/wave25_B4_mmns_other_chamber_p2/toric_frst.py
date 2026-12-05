@@ -141,29 +141,48 @@ def solve_q(a, b):
 
 
 def nullspace_q(rows, ncols):
-    m = [[Fraction(x) for x in r] for r in rows]
+    """Exact nullspace over Q via incremental sparse-pivot RREF."""
     pivots = []
-    rank = 0
-    for col in range(ncols):
-        piv = next((r for r in range(rank, len(m)) if m[r][col] != 0), None)
-        if piv is None:
+    rref_rows = []
+    rref_nz = []
+    for raw in rows:
+        row = [Fraction(x) for x in raw]
+        for prow, pcol, pnz in zip(rref_rows, pivots, rref_nz):
+            f = row[pcol]
+            if f:
+                for c in pnz:
+                    row[c] -= f * prow[c]
+        pcol = next((c for c in range(ncols) if row[c] != 0), None)
+        if pcol is None:
             continue
-        m[rank], m[piv] = m[piv], m[rank]
-        p = m[rank][col]
-        m[rank] = [x / p for x in m[rank]]
-        for r in range(len(m)):
-            if r != rank and m[r][col]:
-                f = m[r][col]
-                m[r] = [x - f * y for x, y in zip(m[r], m[rank])]
-        pivots.append(col)
-        rank += 1
-    free = [c for c in range(ncols) if c not in pivots]
+        p = row[pcol]
+        if p != 1:
+            row = [x / p if x else Fraction(0) for x in row]
+        nz = [c for c in range(ncols) if row[c] != 0]
+        # Back-substitute into existing RREF rows
+        for idx_r, (prow, pnz) in enumerate(zip(rref_rows, rref_nz)):
+            f = prow[pcol]
+            if f:
+                for c in nz:
+                    prow[c] -= f * row[c]
+                rref_nz[idx_r] = [c for c in range(ncols) if prow[c] != 0]
+        # Insert keeping pivots sorted
+        ins = 0
+        while ins < len(pivots) and pivots[ins] < pcol:
+            ins += 1
+        pivots.insert(ins, pcol)
+        rref_rows.insert(ins, row)
+        rref_nz.insert(ins, nz)
+
+    piv_set = set(pivots)
+    free = [c for c in range(ncols) if c not in piv_set]
     basis = []
     for f in free:
         vec = [Fraction(0)] * ncols
         vec[f] = Fraction(1)
-        for r, pc in enumerate(pivots):
-            vec[pc] = -m[r][f]
+        for prow, pc in zip(rref_rows, pivots):
+            if prow[f]:
+                vec[pc] = -prow[f]
         basis.append(vec)
     return basis
 
@@ -203,29 +222,46 @@ def inertia_q(matrix):
 
 
 def rank_gf2(rows, ncols):
-    """Exact rank of a binary matrix over GF(2)."""
+    """Exact rank of a binary matrix over GF(2) using integer bitmasks."""
     if not rows:
         return 0
-    m = [[int(x) & 1 for x in r] for r in rows]
-    rank = 0
-    for col in range(ncols):
-        piv = next((r for r in range(rank, len(m)) if m[r][col]), None)
-        if piv is None:
-            continue
-        m[rank], m[piv] = m[piv], m[rank]
-        for r in range(rank + 1, len(m)):
-            if m[r][col]:
-                m[r] = [a ^ b for a, b in zip(m[r], m[rank])]
-        rank += 1
-        if rank == len(m):
-            break
-    return rank
+    pivots = {}
+    for r in rows:
+        mask = 0
+        for c, v in enumerate(r):
+            if int(v) & 1:
+                mask |= 1 << c
+        while mask:
+            lsb = mask & -mask
+            piv = pivots.get(lsb)
+            if piv is None:
+                pivots[lsb] = mask
+                break
+            mask ^= piv
+    return len(pivots)
 
 
 def is_consistent_gf2(rows, rhs, ncols):
     """Return True iff A x = rhs (mod 2) has a solution over GF(2)."""
-    aug = [[int(x) & 1 for x in r] + [int(b) & 1] for r, b in zip(rows, rhs)]
-    return rank_gf2(aug, ncols + 1) == rank_gf2(rows, ncols)
+    pivots = {}
+    rhs_bit = 1 << ncols
+    for r, b in zip(rows, rhs):
+        mask = 0
+        for c, v in enumerate(r):
+            if int(v) & 1:
+                mask |= 1 << c
+        if int(b) & 1:
+            mask |= rhs_bit
+        while mask:
+            lsb = mask & -mask
+            if lsb == rhs_bit:
+                return False
+            piv = pivots.get(lsb)
+            if piv is None:
+                pivots[lsb] = mask
+                break
+            mask ^= piv
+    return True
 
 
 class ReflexivePolytope:
@@ -372,6 +408,7 @@ def enumerate_p2_triangles(P: ReflexivePolytope, op: list[int], h11: int):
             groups.setdefault(P.tight[i], []).append(i)
     out = []
     op_set = set(op)
+    rank_cache = {}
     for tight_set, interior in sorted(groups.items(), key=lambda kv: min(kv[1])):
         members = [i for i in P.active if tight_set <= P.tight[i]]
         base = P.points[members[0]]
@@ -403,8 +440,11 @@ def enumerate_p2_triangles(P: ReflexivePolytope, op: list[int], h11: int):
                         clean = False
                         break
                 if clean:
-                    rest = sorted(op_set - {a, b, c, s})
-                    rk = class_rank(P.active, P.points, rest)
+                    hit_key = frozenset(op_set & {a, b, c, s})
+                    if hit_key not in rank_cache:
+                        rest = sorted(op_set - hit_key)
+                        rank_cache[hit_key] = class_rank(P.active, P.points, rest)
+                    rk = rank_cache[hit_key]
                     is_bary = all(
                         3 * x == y1 + y2 + y3
                         for x, y1, y2, y3 in zip(P.points[s], P.points[a], P.points[b], P.points[c])
@@ -427,13 +467,14 @@ def p2_lifting_heights(
     tri: list[int],
     variant: int = 0,
     op_set: set[int] | None = None,
+    tie_seed: int = 0,
 ) -> dict[int, int]:
     """Construct exact integer heights forcing (a,b,s),(b,c,s),(c,a,s) inside the 2-face of s.
 
     Uses integer barycentric slack on the 2-face F2 containing s and separation off F2,
-    plus a convex quadratic perturbation to break coplanarities cleanly while keeping
-    floating-point dynamic range <= 1e8 for ConvexHull stability.
-    variant=0: standard isotropic convex quadratic perturbation.
+    plus a non-diagonal strictly convex quadratic perturbation and deterministic nonlinear
+    jitter to break axis-aligned parallelogram coplanarities cleanly.
+    variant=0: standard anisotropic convex quadratic perturbation.
     variant=1: condenser-avoiding lift (pushes published condensers off F2 higher).
     """
     a, b, c = tri
@@ -457,25 +498,86 @@ def p2_lifting_heights(
         num0 = denom - num1 - num2
         h_tri[p] = max(0, -num0, -num1, -num2)
 
-    w = (1, 2, 3, 5) if variant == 0 else (5, 3, 2, 1)
-    max_q = max(sum(w[d] * P.points[i][d] ** 2 for d in range(4)) for i in P.active) + 1
+    # Exact interior barycentric numerators of s inside (a, b, c)
+    s_dx = P.points[s][i0] - pa[i0]
+    s_dy = P.points[s][i1] - pa[i1]
+    s_num1 = sgn2 * (s_dx * e2[i1] - s_dy * e2[i0])
+    s_num2 = sgn2 * (e1[i0] * s_dy - e1[i1] * s_dx)
+    s_num0 = denom - s_num1 - s_num2
+    min_num_s = max(1, min(s_num0, s_num1, s_num2))
+
+    if variant == 0:
+        w = (1, 2, 3, 5)
+        lw = (1, 2, 3, 5)
+    else:
+        w = (11, 7, 3, 2)
+        lw = (5, -3, 2, -1)
+
+    def _qform(pt):
+        lin = lw[0] * pt[0] + lw[1] * pt[1] + lw[2] * pt[2] + lw[3] * pt[3]
+        return sum(w[d] * pt[d] * pt[d] for d in range(4)) + lin * lin
+
+    max_q = max(_qform(P.points[i]) for i in P.active) + 1
     tri_scale = max(10**5, 8 * 2000 * max_q)
-    delta_s = tri_scale // 4
+    delta_s = min(tri_scale // 4, (tri_scale * min_num_s) // 2)
     max_tri_h = max(h_tri.values(), default=1)
     off_scale = max(10**7, 8 * tri_scale * (max_tri_h + 1))
-    cond_penalty = off_scale // 4 if (variant == 1 and op_set) else 0
 
     heights = {}
     star_four = {a, b, c, s}
     for i in P.active:
         pt = P.points[i]
         g_f2 = sum(dot_int(P.normals[k], pt) + 1 for k in t_set)
-        q_val = sum(w[d] * pt[d] * pt[d] for d in range(4))
-        jitter = 0 if i in star_four else ((i * 131 + 17) % 997) + 1
-        c_pen = cond_penalty if (cond_penalty and g_f2 > 0 and i in op_set) else 0
+        q_val = _qform(pt)
+        x = i + 1 + 17 * tie_seed
+        jitter = 0 if i in star_four else ((x * x * 131 + x * 73 + (x * x * x) % 1993) % 1997) + 1
         s_drop = -delta_s if i == s else 0
-        val = off_scale * g_f2 + tri_scale * h_tri.get(i, 0) + s_drop + (2000 * q_val + jitter) + c_pen
+        val = off_scale * g_f2 + tri_scale * h_tri.get(i, 0) + s_drop + (2000 * q_val + jitter)
         heights[i] = int(val)
+    return heights
+
+
+def p2_ads_background_heights(
+    P: ReflexivePolytope,
+    s: int,
+    tri: list[int],
+    h_ads: dict[int, int],
+    tie_seed: int = 0,
+) -> dict[int, int]:
+    """Local P2 lifting atop the published MMNS AdS height vector off F2."""
+    a, b, c = tri
+    t_set = P.tight[s]
+    f2_members = [i for i in P.active if t_set <= P.tight[i]]
+    pa, pb, pc = P.points[a], P.points[b], P.points[c]
+    e1 = [pb[k] - pa[k] for k in range(4)]
+    e2 = [pc[k] - pa[k] for k in range(4)]
+    i0, i1 = next((i, j) for i, j in combinations(range(4), 2) if e1[i] * e2[j] - e1[j] * e2[i] != 0)
+    det2 = e1[i0] * e2[i1] - e1[i1] * e2[i0]
+    denom = abs(det2)
+    sgn2 = 1 if det2 > 0 else -1
+    h_tri = {}
+    for p in f2_members:
+        dx, dy = P.points[p][i0] - pa[i0], P.points[p][i1] - pa[i1]
+        n1 = sgn2 * (dx * e2[i1] - dy * e2[i0])
+        n2 = sgn2 * (e1[i0] * dy - e1[i1] * dx)
+        n0 = denom - n1 - n2
+        h_tri[p] = max(0, -n0, -n1, -n2)
+    s_dx, s_dy = P.points[s][i0] - pa[i0], P.points[s][i1] - pa[i1]
+    sn1 = sgn2 * (s_dx * e2[i1] - s_dy * e2[i0])
+    sn2 = sgn2 * (e1[i0] * s_dy - e1[i1] * s_dx)
+    sn0 = denom - sn1 - sn2
+    min_ns = max(1, min(sn0, sn1, sn2))
+    max_ads = max(abs(int(v)) for v in h_ads.values()) + 1
+    tri_scale = max(10**5, 8 * max_ads)
+    delta_s = min(tri_scale // 4, (tri_scale * min_ns) // 2)
+    off_scale = max(10**7, 8 * tri_scale * (max(h_tri.values(), default=1) + 1))
+
+    heights = {}
+    star_four = {a, b, c, s}
+    for i in P.active:
+        g_f2 = sum(dot_int(P.normals[k], P.points[i]) + 1 for k in t_set)
+        jitter = 0 if (tie_seed == 0 or i in star_four) else ((i + 1 + 17 * tie_seed) ** 2 * 131) % 997 + 1
+        heights[i] = int(off_scale * g_f2 + tri_scale * h_tri.get(i, 0) + (-delta_s if i == s else 0) + int(h_ads[i]) + jitter)
     return heights
 
 
@@ -496,10 +598,11 @@ def _lift_certified_int(points, F, h, cell):
 
 
 _HULL_STRATEGIES = (
-    ("plain", False, None),
     ("affine_reduced", True, None),
-    ("affine_reduced_Q12", True, "Qt Qbb Qc Qz Q12"),
-    ("affine_reduced_QJ", True, "QJ Qbb Qc Qz"),
+    ("affine_reduced_Qt", True, "Qt Qbb Qc"),
+    ("affine_reduced_Q12", True, "Qt Qbb Qc Q12"),
+    ("plain", False, None),
+    ("affine_reduced_QJ", True, "QJ Qbb Qc"),
 )
 
 
@@ -639,14 +742,16 @@ class Ring:
                 for sub in combinations(cone, k):
                     self.link.setdefault(frozenset(sub), set()).update(set(cone) - set(sub))
         self._A = lru_cache(maxsize=None)(self._ambient)
+        self._m_vec_cache = lru_cache(maxsize=None)(self._m_vector_uncached)
         self._kappa = {}
 
-    def _m_vector(self, i, others):
+    def _m_vector_uncached(self, i, others):
         rows = [self.v[u] for u in others]
         basis = nullspace_q(rows, 4) if rows else [[Fraction(int(k == j)) for k in range(4)] for j in range(4)]
+        vi = self.v[i]
         for m in basis:
-            if dot_q(m, self.v[i]) != 0:
-                return m
+            if m[0] * vi[0] + m[1] * vi[1] + m[2] * vi[2] + m[3] * vi[3] != 0:
+                return tuple(m)
         raise ValueError("non-simplicial cone")
 
     def _ambient(self, mono):
@@ -657,15 +762,19 @@ class Ring:
             return Fraction(1, self.mult[support])
         counts = {x: mono.count(x) for x in support}
         i = min(x for x, cnt in counts.items() if cnt >= 2)
-        m = self._m_vector(i, sorted(support - {i}))
+        m = self._m_vec_cache(i, tuple(sorted(support - {i})))
+        m0, m1, m2, m3 = m
         rest = list(mono)
         rest.remove(i)
         total = Fraction(0)
         for rho in self.link[support]:
-            c = dot_q(m, self.v[rho])
+            vr = self.v[rho]
+            c = m0 * vr[0] + m1 * vr[1] + m2 * vr[2] + m3 * vr[3]
             if c:
                 total += c * self._A(tuple(sorted(rest + [rho])))
-        return -total / dot_q(m, self.v[i])
+        vi = self.v[i]
+        denom = m0 * vi[0] + m1 * vi[1] + m2 * vi[2] + m3 * vi[3]
+        return -total / denom
 
     def A(self, *mono):
         return self._A(tuple(sorted(mono)))
@@ -733,29 +842,59 @@ def contraction_and_isolation_cert(
     # Exact GF(2) Freed-Witten check: can B = (1/2) sum_a b_a D_a satisfy:
     # (2B + D_s) . D_s . D_j == 0 (mod 2) for j in idx, AND
     # (2B + D_k) . D_k . D_j == 0 (mod 2) for all disjoint_pub condensers k?
-    # Note: kappa_{ijk} is integer; compute only on neighbours of s and disjoint_pub
     fw_rows, fw_rhs = [], []
+    fw_integral = True
+
+    def _kappa_mod2(a, b, c):
+        nonlocal fw_integral
+        val = ring.kappa(a, b, c)
+        if val.denominator != 1:
+            fw_integral = False
+            return None
+        return int(val) & 1
+
     # Check S parity condition
     for j in idx:
         if any(ring.kappa(a, j, s) != 0 for a in idx):
-            row = [int(ring.kappa(a, j, s)) & 1 for a in active]
+            row = [0] * n
+            for a in idx:
+                bit = _kappa_mod2(a, j, s)
+                if bit is None:
+                    break
+                if bit:
+                    row[pos[a]] = 1
+            rhs_b = _kappa_mod2(s, j, s)
+            if not fw_integral:
+                break
             fw_rows.append(row)
-            fw_rhs.append(int(ring.kappa(s, j, s)) & 1)
+            fw_rhs.append(rhs_b)
     # Check disjoint condensers
-    for k in disjoint_pub:
-        nbk = [k] + ring.neighbours(k)
-        for j in nbk:
-            row = [int(ring.kappa(a, j, k)) & 1 for a in active]
-            if any(row) or (int(ring.kappa(k, j, k)) & 1):
-                fw_rows.append(row)
-                fw_rhs.append(int(ring.kappa(k, j, k)) & 1)
-    fw_compatible = is_consistent_gf2(fw_rows, fw_rhs, n)
+    if fw_integral:
+        for k in disjoint_pub:
+            nbk = [k] + ring.neighbours(k)
+            for j in nbk:
+                row = [0] * n
+                for a in nbk:
+                    bit = _kappa_mod2(a, j, k)
+                    if bit is None:
+                        break
+                    if bit:
+                        row[pos[a]] = 1
+                rhs_b = _kappa_mod2(k, j, k)
+                if not fw_integral:
+                    break
+                if any(row) or rhs_b:
+                    fw_rows.append(row)
+                    fw_rhs.append(rhs_b)
+            if not fw_integral:
+                break
+    fw_compatible = is_consistent_gf2(fw_rows, fw_rhs, n) if fw_integral else False
 
     # Ambient-nef contraction LP
     eq_rows = []
     for j in idxk:
         row = [Fraction(0)] * n
-        for rho in active:
+        for rho in idx:
             v = ring.kappa(rho, j, s)
             if v:
                 row[pos[rho]] += v
@@ -779,21 +918,21 @@ def contraction_and_isolation_cert(
     killed_surfaces = []
     forced_surfaces = []
     if basis:
+        from scipy.sparse import csc_matrix, eye as sp_eye, hstack as sp_hstack, vstack as sp_vstack
+
         Nmat = np.array([[float(x) for x in b] for b in basis]).T
         Bmat = np.array([[float(x) for x in r] for r in wrows]) @ Nmat
         kdim = Nmat.shape[1]
         m = len(wrows)
-        A_ub = []
-        b_ub = []
-        for i, r in enumerate(Bmat):
-            A_ub.append(list(-r) + [0.0] * m)
-            b_ub.append(0.0)
-            A_ub.append(list(-r) + [1.0 if q == i else 0.0 for q in range(m)])
-            b_ub.append(0.0)
+        B_sp = csc_matrix(-Bmat)
+        Z_sp = csc_matrix((m, m))
+        I_sp = sp_eye(m, format="csc")
+        A_ub = sp_vstack([sp_hstack([B_sp, Z_sp]), sp_hstack([B_sp, I_sp])], format="csc")
+        b_ub = np.zeros(2 * m, dtype=float)
         res = linprog(
             [0.0] * kdim + [-1.0] * m,
-            A_ub=np.array(A_ub),
-            b_ub=np.array(b_ub),
+            A_ub=A_ub,
+            b_ub=b_ub,
             bounds=[(None, None)] * kdim + [(0.0, 1.0)] * m,
             method="highs",
         )
@@ -818,24 +957,37 @@ def contraction_and_isolation_cert(
                         method="highs",
                     )
                     if res2.status == 0:
-                        c2_exact = [Fraction(float(x)).limit_denominator(10**5) for x in res2.x]
-                        psi = [
-                            sum((basis2[a][i] * c2_exact[a] for a in range(len(basis2))), Fraction(0))
-                            for i in range(n)
-                        ]
-                        # Verify exact nefness (non-trivial) and J|S == 0
-                        ok_j = all(dot_q(r, psi) == 0 for r in eq_rows)
-                        ok_w = all(dot_q(r, psi) >= 0 for r in wrows) and any(dot_q(r, psi) > 0 for r in wrows)
-                        if ok_j and ok_w:
+                        psi = None
+                        ok_j = ok_w = False
+                        for lim in (10**4, 10**6, 10**9):
+                            c2_exact = [Fraction(float(x)).limit_denominator(lim) for x in res2.x]
+                            cand_psi = [
+                                sum((basis2[a][i] * c2_exact[a] for a in range(len(basis2))), Fraction(0))
+                                for i in range(n)
+                            ]
+                            ok_j = all(dot_q(r, cand_psi) == 0 for r in eq_rows)
+                            ok_w = all(dot_q(r, cand_psi) >= 0 for r in wrows) and any(dot_q(r, cand_psi) > 0 for r in wrows)
+                            if ok_j and ok_w:
+                                psi = cand_psi
+                                break
+                        if ok_j and ok_w and psi is not None:
                             # Orbit finiteness check: every face sigma with s not in sigma and dim <= 2
-                            mC = {
-                                cone: solve_q([P.points[i] for i in cone], [-psi[pos[i]] for i in cone])
-                                for cone in cones
-                            }
                             zero_w_set = {wall_list[i] for i in zero_walls if s not in wall_list[i] and wall_face_dim[wall_list[i]] <= 2}
                             if not zero_w_set:
                                 contraction_status = "CERTIFIED"
                             else:
+                                mC = {}
+
+                                def get_mC(cone):
+                                    if cone not in mC:
+                                        if all(psi[pos[i]].denominator == 1 for i in cone):
+                                            denom, num = solve_4x4_int([P.points[i] for i in cone], [-int(psi[pos[i]]) for i in cone])
+                                            mC[cone] = [Fraction(num[k], denom) for k in range(4)]
+                                        else:
+                                            mC[cone] = solve_q([P.points[i] for i in cone], [-psi[pos[i]] for i in cone])
+                                    return mC[cone]
+
+                                cone_sets = [(c, set(c)) for c in cones]
                                 # Check dual-face rank on orbits of zero walls
                                 sigmas = set()
                                 for w in zero_w_set:
@@ -844,16 +996,17 @@ def contraction_and_isolation_cert(
                                             sigmas.add(sub)
                                 orbit_ok = True
                                 for sigma in sigmas:
-                                    cs = [c for c in cones if set(sigma) <= set(c)]
+                                    sig_set = set(sigma)
+                                    cs = [c for c, cset in cone_sets if sig_set <= cset]
                                     common = frozenset.intersection(*(P.tight[i] for i in sigma))
                                     fdim = 4 - rank_int_fast([P.normals[k] for k in common]) if common else 4
                                     if fdim > 2:
                                         continue
-                                    diffs = [[x - y for x, y in zip(mC[c], mC[cs[0]])] for c in cs[1:]]
+                                    m0 = get_mC(cs[0])
+                                    diffs = [[x - y for x, y in zip(get_mC(c), m0)] for c in cs[1:]]
                                     if (rank_q(diffs) if diffs else 0) < 4 - len(sigma):
                                         # Check 2-face escape
                                         if fdim == 2:
-                                            # Check span of 2-face + dual edge
                                             t2 = common
                                             f2_vecs = [
                                                 [P.points[j][k] - P.points[sigma[0]][k] for k in range(4)]
@@ -900,7 +1053,6 @@ def contraction_and_isolation_cert(
         "inertia": [npos, nneg, nzero],
         "n_meet": len(meet),
         "d_pub": d_pub,
-        "strict_deficit": (len(op) + 1 - 4 if False else None),
         "o7_meet_rays": o7_meet,
         "o7_nonzero_pairings": o7_nonzero_pairings,
         "fw_compatible_gf2": fw_compatible,

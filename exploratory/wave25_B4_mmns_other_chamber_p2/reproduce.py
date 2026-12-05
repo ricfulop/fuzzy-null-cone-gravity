@@ -40,7 +40,7 @@ def emit_plan(stages):
 
 
 def make_figure(results: dict, out_dir: Path):
-    """Generate Arial-only 300-dpi PNG + PDF summary figure."""
+    """Generate Arial-only 300-dpi PNG + PDF summary figures."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -58,17 +58,18 @@ def make_figure(results: dict, out_dir: Path):
                      results["stage1"]["s1_by_polytope"][n]["condenser_rank_full_v1"]) for n in poly_names]
     o7_ok = [results["stage1"]["s1_by_polytope"][n]["o7_2skel_disjoint_any"] for n in poly_names]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.4), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.8, 4.6), dpi=300)
 
     x = list(range(len(poly_names)))
     w = 0.2
     ax1.bar([i - 1.5 * w for i in x], totals, width=w, label="Strict-ready P2 triangles", color="#4C72B0")
-    ax1.bar([i - 0.5 * w for i in x], p2_ok, width=w, label="Certified FRST realized", color="#55A868")
-    ax1.bar([i + 0.5 * w for i in x], o7_ok, width=w, label="O7 2-skel disjoint", color="#DD8452")
-    ax1.bar([i + 1.5 * w for i in x], full_cond, width=w, label="Full h11-1 condenser rank", color="#C44E52")
+    ax1.bar([i - 0.5 * w for i in x], p2_ok, width=w, label="Certified FRST realized (S3=9, r=1)", color="#55A868")
+    ax1.bar([i + 0.5 * w for i in x], full_cond, width=w, label="Full h11-1 condenser rank", color="#8172B3")
+    ax1.bar([i + 1.5 * w for i in x], o7_ok, width=w, label="O7-disjoint on X", color="#C44E52")
     ax1.set_xticks(x)
     ax1.set_xticklabels([f"{n}\n(h11={results['stage0']['controls'][i]['h11']})" for i, n in enumerate(poly_names)], fontsize=9)
     ax1.set_ylabel("Triangle count", fontsize=10)
+    ax1.set_ylim(0, max(totals) * 1.28)
     ax1.set_title("Other-Chamber P2 FRST Survival Funnel", fontsize=11, fontweight="bold")
     ax1.legend(frameon=False, fontsize=8, loc="upper right")
     ax1.spines["top"].set_visible(False)
@@ -79,12 +80,13 @@ def make_figure(results: dict, out_dir: Path):
     max_dp = [results["stage1"]["s1_by_polytope"][n]["max_d_pub_2skel"] for n in poly_names]
     min_nbrs = [results["stage1"]["s1_by_polytope"][n]["min_condenser_nbrs"] for n in poly_names]
     ax2.bar([i - 0.18 for i in x], h11_m1, width=0.34, label="Required d_pub = h11 - 1", color="#8172B3")
-    ax2.bar([i + 0.18 for i in x], max_dp, width=0.34, label="Best achieved d_pub (other chamber)", color="#C44E52")
+    ax2.bar([i + 0.18 for i in x], max_dp, width=0.34, label="Best achieved d_pub (other chamber)", color="#55A868")
     for i, (req, got, mn) in enumerate(zip(h11_m1, max_dp, min_nbrs)):
-        ax2.text(i + 0.18, got + 2, f"{got}\n(min hits={mn})", ha="center", va="bottom", fontsize=8)
+        ax2.text(i + 0.18, got + 3, f"{got}/{req}\n(min hits={mn})", ha="center", va="bottom", fontsize=8)
     ax2.set_xticks(x)
     ax2.set_xticklabels(poly_names, fontsize=9)
     ax2.set_ylabel("Disjoint condenser lattice rank", fontsize=10)
+    ax2.set_ylim(0, max(h11_m1) * 1.32)
     ax2.set_title("Disjoint Published Condenser Rank vs Target", fontsize=11, fontweight="bold")
     ax2.legend(frameon=False, fontsize=8, loc="upper left")
     ax2.spines["top"].set_visible(False)
@@ -94,6 +96,47 @@ def make_figure(results: dict, out_dir: Path):
     fig.savefig(out_dir / "fig1_other_chamber_p2_screen.png", dpi=300)
     fig.savefig(out_dir / "fig1_other_chamber_p2_screen.pdf")
     plt.close(fig)
+
+    # Figure 2: Stage 2 obstruction diagnostics (killed divisor counts across full Stage 2 vs AdS-bg)
+    s2_rows = results["stage2"]["s2_results"]
+    ads_rows = results.get("ads_background_2face_control", [])
+    fig2, (bx1, bx2) = plt.subplots(1, 2, figsize=(10.8, 4.4), dpi=300)
+    colors = {"aule": "#4C72B0", "orome": "#55A868", "manwe": "#DD8452"}
+    for n in poly_names:
+        vals = [len(r["killed_surfaces"]) for r in s2_rows if r["polytope"] == n]
+        if vals:
+            bx1.hist(vals, bins=15, alpha=0.65, label=f"{n} (n={len(vals)}, min={min(vals)})", color=colors.get(n, "#4C72B0"))
+    bx1.axvline(0, color="#C44E52", linestyle="--", linewidth=1.2, label="Isolated target (0 killed)")
+    bx1.set_xlabel("Co-contracted ambient-nef divisors (n_killed)", fontsize=10)
+    bx1.set_ylabel("Stage 2 chambers", fontsize=10)
+    bx1.set_title("Ambient-Nef Isolation Failure (J|_S = 0)", fontsize=11, fontweight="bold")
+    bx1.legend(frameon=False, fontsize=8, loc="upper right")
+    bx1.spines["top"].set_visible(False)
+    bx1.spines["right"].set_visible(False)
+
+    # Panel 2: AdS-background control vs quadratic chambers (min n_killed & O7 pairings)
+    if ads_rows:
+        y_q = [min(len(r["killed_surfaces"]) for r in s2_rows if r["polytope"] == n) for n in poly_names]
+        y_ads = [min(r["n_killed_surfaces"] for r in ads_rows if r["polytope"] == n) for n in poly_names]
+        o7_min = [min(len(r["o7_nonzero_pairings"]) + int(r["ray"] in [x for x in r["o7_nonzero_pairings"]]) for r in s2_rows if r["polytope"] == n) for n in poly_names]
+        bx2.bar([i - 0.18 for i in x], y_q, width=0.34, label="Min n_killed (quadratic lift)", color="#4C72B0")
+        bx2.bar([i + 0.18 for i in x], y_ads, width=0.34, label="Min n_killed (AdS-bg lift)", color="#DD8452")
+        for i, (vq, va) in enumerate(zip(y_q, y_ads)):
+            bx2.text(i - 0.18, vq + 0.6, str(vq), ha="center", va="bottom", fontsize=8)
+            bx2.text(i + 0.18, va + 0.6, str(va), ha="center", va="bottom", fontsize=8)
+        bx2.set_ylim(0, max(y_q + y_ads) * 1.25 + 2)
+    bx2.set_xticks(x)
+    bx2.set_xticklabels(poly_names, fontsize=9)
+    bx2.set_ylabel("Minimum co-contracted divisors", fontsize=10)
+    bx2.set_title("Background Independence of Non-Isolation", fontsize=11, fontweight="bold")
+    bx2.legend(frameon=False, fontsize=8, loc="upper right")
+    bx2.spines["top"].set_visible(False)
+    bx2.spines["right"].set_visible(False)
+
+    plt.tight_layout()
+    fig2.savefig(out_dir / "fig2_stage2_obstruction_mechanisms.png", dpi=300)
+    fig2.savefig(out_dir / "fig2_stage2_obstruction_mechanisms.pdf")
+    plt.close(fig2)
 
 
 def run_all(tracked: bool = False, with_figures: bool = False) -> dict:
@@ -151,6 +194,7 @@ def run_all(tracked: bool = False, with_figures: bool = False) -> dict:
             "s2_checked_count": stage12["s2_checked_count"],
             "s2_results": stage12["s2_results"],
         },
+        "ads_background_2face_control": stage12["ads_background_2face_control"],
     }
 
     handoff = {
@@ -162,6 +206,7 @@ def run_all(tracked: bool = False, with_figures: bool = False) -> dict:
         "by_polytope": stage12["s1_by_polytope"],
         "controls": stage0["controls"],
         "stage2_sample": stage12["s2_results"][:15],
+        "ads_background_2face_control": stage12["ads_background_2face_control"],
         "elapsed_seconds": elapsed_s,
     }
 

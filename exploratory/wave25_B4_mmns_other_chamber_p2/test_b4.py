@@ -17,6 +17,7 @@ from toric_frst import (
     enumerate_p2_triangles,
     exact_surface_screen,
     is_consistent_gf2,
+    p2_ads_background_heights,
     p2_lifting_heights,
     solve_4x4_int,
     star_triangulation_int,
@@ -98,6 +99,13 @@ def test_p2_blowup_synthetic_lifting_and_contraction():
 
     cert = contraction_and_isolation_cert(P_irr, cones, walls, ring_full, s, P_irr.active, [])
     assert cert["isolated"] is True and cert["contraction_status"] == "CERTIFIED"
+
+    # AdS-background local lift control on P(1,1,1,6,9)[18]
+    h_bg = {i: i * i for i in P_irr.active}
+    h_loc = p2_ads_background_heights(P_irr, s, t["triangle"], h_bg)
+    cones_loc, walls_loc = star_triangulation_int(P_irr, h_loc)
+    cert_loc = contraction_and_isolation_cert(P_irr, cones_loc, walls_loc, Ring(P_irr.points, cones_loc), s, P_irr.active, [])
+    assert cert_loc["S3"] == 9 and cert_loc["rank_G"] == 1 and cert_loc["isolated"] is True
 
     # Split 2-component control P(1,1,1,3,6)[12]
     P_split = build_weighted((1, 1, 1, 3, 6))
