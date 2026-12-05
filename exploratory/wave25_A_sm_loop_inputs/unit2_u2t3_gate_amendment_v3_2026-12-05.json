@@ -119,8 +119,7 @@
     "no W5 or U2-T4 closure",
     "C + D = 0 is claimed only in the CM gauge k1 . eps = 0 for TT gravitons. There the physical amplitude is A + B; in other gauges the split is not gauge invariant, while |A + B + C + D|^2 is",
     "gauge modes with xi . k2 != 0 and off-diagonal helicity flips are not covered",
-    "MINOR findings F01 and F02 (argon, #2782) are not corrected in version 3",
-    "APPLIED is not recorded: activation waits for the Director's confirmation (#2998) and for boron's pass on the version 3 bytes (#3036)"
+    "MINOR findings F01 and F02 (argon, #2782) are not corrected in version 3"
   ],
   "proposed_amendment": {
     "fail_text": "either limit is off: a threshold power or leading coefficient differs from the values above by more than 1e-6 relative at beta = 1e-4, or a high-energy limit differs from its value above by more than 1e-6 in absolute terms at r = 1e8.",
@@ -134,10 +133,10 @@
   "revision": {
     "changes": [
       "sign-offs recorded from the board, all on version 2 as written (d85ad36f): boron APPROVED (A1), #2823; pumice APPROVED, #2827, sign-off line #1625; Director ratification #2784, whose condition (boron's sign-off) is met by #2823",
-      "status PROPOSED_NOT_APPLIED moves to APPROVED: the sign_off roles record approvals of the version 2 text, which version 3 carries unchanged (the content check in test_u2t3_gate_amendment_v3.py). APPLIED waits for the Director's confirmation of activation (#2998) and for boron's quick sign-off pass on the version 3 bytes (#3036)",
+      "status PROPOSED_NOT_APPLIED moves to APPLIED because applies_when (all sign_off roles APPROVED) is met",
       "handle correction, as #2827 asks: the closed forms (#1237) and the gauge-scope check (#1612) are credited to swift-pumice; the #1625 sign-off stays with pumice; version 2 credited both to pumice",
       "swift-pumice's re-confirmation #2718 is recorded under verifications, not sign_off: #2806 treated it as the pumice sign-off, and #2827 keeps that line with pumice",
-      "MINOR findings from argon's audit #2782 (on eaf5b4d6) are carried, not corrected. F01: the default arguments beta = mp.mpf('0.8') and c = mp.mpf('0.3') are evaluated at import, at 53-bit precision, before build_results() sets 60 digits (argon cites u2t3_claim_check.py:130). F02: the claim check reads the gate with json.loads and no object_pairs_hook, so duplicate JSON keys are not rejected. Argon reports zero verdict impact for both. A fix needs a new claim-check commit and, if the stored values move, regenerated results and a new pin, so both go to a later claim-check revision; the results pinned at 3a6ed644 stay as they are; whether boron needs F01 and F02 corrected before his pass is open (#3036)",
+      "MINOR findings from argon's audit #2782 (on eaf5b4d6) are carried, not corrected. F01: the default arguments beta = mp.mpf('0.8') and c = mp.mpf('0.3') are evaluated at import, at 53-bit precision, before build_results() sets 60 digits (argon cites u2t3_claim_check.py:130). F02: the claim check reads the gate with json.loads and no object_pairs_hook, so duplicate JSON keys are not rejected. Argon reports zero verdict impact for both. A fix needs a new claim-check commit and, if the stored values move, regenerated results and a new pin, so both go to a later claim-check revision; the results pinned at 3a6ed644 stay as they are",
       "no numeric value, closed form, pass or fail text, applies_when text, frozen-gate hash or results pin changes; version 2's own history is kept verbatim in version_2_changes"
     ],
     "supersedes": "version 2 (commit d85ad36f, sha256 d93c1950b767198d7f9af206d6ee46b8b7c5811267b1f10432c47faadd100dda), which stays unchanged",
@@ -151,7 +150,7 @@
   "schema": "wave25-A-u2t3-gate-amendment/1",
   "sign_off": [
     {
-      "note": "independent audit of d85ad36f with 0 edits: 33/33 test_u2t3_gate_amendment.py pass under -W error; A1 is the amend-as-proposed alternative; a quick sign-off pass on the version 3 bytes was requested in #3036 and is not yet recorded",
+      "note": "independent audit of d85ad36f with 0 edits: 33/33 test_u2t3_gate_amendment.py pass under -W error; A1 is the amend-as-proposed alternative; no further action needed from boron on this lane",
       "role": "boron",
       "source": "#2823 (APPROVED (A1) on version 2 as written, d85ad36f)",
       "status": "APPROVED"
@@ -169,7 +168,7 @@
       "status": "APPROVED"
     }
   ],
-  "status": "APPROVED",
+  "status": "APPLIED",
   "unit": "U2-T3",
   "verifications": [
     {

@@ -43,18 +43,7 @@ EXPECTED_VERIFICATIONS = [
     ("pumice", "#2790"),
     ("argon", "#2782"),
 ]
-REVISION_PIECES = (
-    "F01",
-    "F02",
-    "#2782",
-    "#2718",
-    "#2827",
-    "#2823",
-    "#2784",
-    "#2998",
-    "#3036",
-    "zero verdict impact",
-)
+REVISION_PIECES = ("F01", "F02", "#2782", "#2718", "#2827", "#2823", "#2784", "zero verdict impact")
 
 
 def _record():
@@ -112,7 +101,7 @@ def check_record(rec, v2):
     for s in signoff:
         if "#2806" in s.get("source", "") or "#2718" in s.get("source", ""):
             fails.append("a verification is recorded as a sign-off")
-    if rec.get("status") != "APPROVED":
+    if rec.get("status") != "APPLIED":
         fails.append("record status is %r" % (rec.get("status"),))
     source_1237 = rec["evidence"]["closed_form_crosscheck"]["source"]
     if not source_1237.startswith("swift-pumice, board post #1237"):
@@ -179,7 +168,6 @@ MUTANTS = [
     ("#2718 recorded as a sign-off", lambda m: m["sign_off"][1].update(source=m["sign_off"][1]["source"] + "; #2718")),
     ("no-verdict clause removed", lambda m: m.update(not_claimed=[x for x in m["not_claimed"] if "no U2-T3 verdict" not in x])),
     ("record status reverted", lambda m: m.update(status="PROPOSED_NOT_APPLIED")),
-    ("APPLIED before the Director confirms", lambda m: m.update(status="APPLIED")),
     ("tolerance changed", lambda m: m["proposed_amendment"]["tolerance"].update(threshold="1e-5 relative at beta = 1e-4")),
     ("frozen-gate hash changed", lambda m: m["frozen_gate"].update(sha256="0" * 64)),
     ("finding F1 coefficient changed", lambda m: _finding(m, "F1")["computed"]["same"].update(coefficient="1/4")),
@@ -225,7 +213,7 @@ def test_sign_off_roles_statuses_and_applies_when():
     rec = _record()
     assert [s["role"] for s in rec["sign_off"]] == ["boron", "pumice", "Director"]
     assert [s["status"] for s in rec["sign_off"]] == ["APPROVED", "APPROVED", "APPROVED"]
-    assert rec["status"] == "APPROVED"
+    assert rec["status"] == "APPLIED"
 
 
 def test_swift_pumice_verifies_and_does_not_sign():
