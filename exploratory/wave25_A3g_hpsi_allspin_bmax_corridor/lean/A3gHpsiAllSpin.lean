@@ -368,27 +368,49 @@ theorem thm12_seam_k55_exact_weights_beta3 :
 
 /-! ### Section 3: Exact IR Excision Kernel Bounds & G2 Integer-Cube Ceilings on All 3 A5 C3 Scales -/
 
-/-- 13. Exact IR excision kernel bound 0 < F_ortho(x, p) <= 1 for p^2 <= 1/25, x^2 <= 1 (scaled by integers). -/
-theorem thm13_ir_kernel_ortho_unit_bound (p2_num p2_den x2_num x2_den : Nat)
-    (hp_den : 0 < p2_den) (hx_den : 0 < x2_den)
-    (hp_le : 25 * p2_num ≤ p2_den) (hx_le : x2_num ≤ x2_den) :
+/-- 13. Exact IR excision kernel bound 0 < F_ortho(x, p) <= 1 for p^2 <= 1/25, x in [0, 1]
+    with exact denominator 1 - x*p^2 (clearing x_den^2 * p2_den > 0; @swift-quasar #9285). -/
+theorem thm13_ir_kernel_ortho_unit_bound (p2_num p2_den x_num x_den : Nat)
+    (hp_den : 0 < p2_den) (hx_den : 0 < x_den)
+    (hp_le : 25 * p2_num ≤ p2_den) (hx_le : x_num ≤ x_den) :
     18 * p2_num ≤ p2_den ∧
-    84 * (p2_den - 18 * p2_num) * x2_num < 145 * (x2_den * p2_den - x2_num * p2_num) := by
+    x_num * p2_num < x_den * p2_den ∧
+    84 * (p2_den - 18 * p2_num) * (x_num * x_num) <
+      145 * x_den * (x_den * p2_den - x_num * p2_num) := by
   have h1 : 18 * p2_num ≤ p2_den := by omega
-  have hxp : x2_num * p2_num ≤ x2_den * p2_num := Nat.mul_le_mul_right p2_num hx_le
-  have h25xp : 25 * (x2_num * p2_num) ≤ x2_den * p2_den := by
-    calc 25 * (x2_num * p2_num)
-        ≤ 25 * (x2_den * p2_num) := Nat.mul_le_mul_left 25 hxp
-      _ = x2_den * (25 * p2_num) := by simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
-      _ ≤ x2_den * p2_den := Nat.mul_le_mul_left x2_den hp_le
-  have hL : 84 * (p2_den - 18 * p2_num) * x2_num ≤ 84 * (x2_den * p2_den) := by
+  let P := x_den * x_den * p2_den
+  let Q := x_den * x_num * p2_num
+  have hP : 0 < P := Nat.mul_pos (Nat.mul_pos hx_den hx_den) hp_den
+  have hxp_le : x_num * p2_num ≤ x_den * p2_num := Nat.mul_le_mul_right p2_num hx_le
+  have h25xp : 25 * (x_num * p2_num) ≤ x_den * p2_den := by
+    calc 25 * (x_num * p2_num)
+        ≤ 25 * (x_den * p2_num) := Nat.mul_le_mul_left 25 hxp_le
+      _ = x_den * (25 * p2_num) := by simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      _ ≤ x_den * p2_den := Nat.mul_le_mul_left x_den hp_le
+  have hden_pos : x_num * p2_num < x_den * p2_den := by
+    have hxdp : 0 < x_den * p2_den := Nat.mul_pos hx_den hp_den
+    omega
+  have h25Q : 25 * Q ≤ P := by
+    calc 25 * (x_den * x_num * p2_num)
+        = x_den * (25 * (x_num * p2_num)) := by simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      _ ≤ x_den * (x_den * p2_den) := Nat.mul_le_mul_left x_den h25xp
+      _ = P := by simp [P, Nat.mul_assoc]
+  have hx2 : x_num * x_num ≤ x_den * x_den := Nat.mul_le_mul hx_le hx_le
+  have hL : 84 * (p2_den - 18 * p2_num) * (x_num * x_num) ≤ 84 * P := by
     have hsub : p2_den - 18 * p2_num ≤ p2_den := Nat.sub_le _ _
-    calc 84 * (p2_den - 18 * p2_num) * x2_num
-        ≤ 84 * p2_den * x2_num := Nat.mul_le_mul_right x2_num (Nat.mul_le_mul_left 84 hsub)
-      _ ≤ 84 * p2_den * x2_den := Nat.mul_le_mul_left (84 * p2_den) hx_le
-      _ = 84 * (x2_den * p2_den) := by simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
-  have hpos : 0 < x2_den * p2_den := Nat.mul_pos hx_den hp_den
-  exact ⟨h1, by omega⟩
+    calc 84 * (p2_den - 18 * p2_num) * (x_num * x_num)
+        ≤ 84 * p2_den * (x_num * x_num) := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 84 hsub)
+      _ ≤ 84 * p2_den * (x_den * x_den) := Nat.mul_le_mul_left (84 * p2_den) hx2
+      _ = 84 * P := by simp [P, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+  have hR : 145 * x_den * (x_den * p2_den - x_num * p2_num) = 145 * P - 145 * Q := by
+    rw [Nat.mul_sub_left_distrib]
+    have h1r : 145 * x_den * (x_den * p2_den) = 145 * P := by
+      simp [P, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+    have h2r : 145 * x_den * (x_num * p2_num) = 145 * Q := by
+      simp [Q, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+    rw [h1r, h2r]
+  rw [hR]
+  exact ⟨h1, hden_pos, by omega⟩
 
 /-- 14. Exact IR excision kernel bound 0 < F_pure(x, p) <= 1 for u = x*p^2 <= 1/4, x^2 <= 1. -/
 theorem thm14_ir_kernel_pure_unit_bound (u_num u_den x2_num x2_den : Nat)
@@ -497,8 +519,9 @@ theorem thm20_tail_crossover_branch_bounds (bTilde : Nat) (hTail : 4005 ≤ bTil
 
 /-! ### Section 4: @pumice #3185 J_0(4) < 0 Counterexample, Naive Ring Separation & Seam Bounds -/
 
-/-- 21. Exact alternating partial sum S_8 of J_0(4) = sum_{m=0}^8 (-4)^m/(m!)^2 = -39407/99225 < 0,
-    with strict term-decay ratio 4 < 9^2 for m >= 8 ensuring J_0(4) < S_8 < 0 (@pumice #3185). -/
+/-- 21. Exact rational alternating partial sum S_8 = sum_{m=0}^8 (-4)^m/(m!)^2 = -39407/99225 < 0
+    plus strict term-decay condition 4 < (m + 1)^2 for all m >= 8 (@pumice #3185; real-analytic
+    evaluation J_0(4) < S_8 is independently certified via python-flint Arb in G2, @swift-quasar #9285). -/
 theorem thm21_j0_4_exact_alternating_upper_bound :
     let d : Int := 1625702400  -- (8!)^2 = 40320^2
     let s8Num : Int :=
@@ -511,8 +534,12 @@ theorem thm21_j0_4_exact_alternating_upper_bound :
       + 4096 * (d / 518400)
       - 16384 * (d / 25401600)
       + 65536
-    s8Num * 99225 = -39407 * d ∧ s8Num < 0 ∧ (4 : Nat) < 9 * 9 := by
-  decide
+    s8Num * 99225 = -39407 * d ∧ s8Num < 0 ∧ (∀ m : Nat, 8 ≤ m → 4 < (m + 1) * (m + 1)) := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro m hm
+  have h9 : 9 ≤ m + 1 := Nat.succ_le_succ hm
+  have h81 : 9 * 9 ≤ (m + 1) * (m + 1) := Nat.mul_le_mul h9 h9
+  exact Nat.lt_of_lt_of_le (by decide : 4 < 9 * 9) h81
 
 /-- 22. Strict separation from @pumice #3185 naive cutoff ring: b_max * (m_IR/M) < 1/20 on ALL 3 scales. -/
 theorem thm22_strict_separation_below_naive_ring_all_3_scales :
