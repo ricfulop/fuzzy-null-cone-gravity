@@ -138,6 +138,8 @@ def test_progress_lines_are_orx_json(capsys):
     assert len(lines) == 2
     assert all(line.startswith("::orx:: ") for line in lines)
     step = _json.loads(lines[0][len("::orx:: "):])
-    assert step == {"phase": "ladder", "step": run_p4._EMITTED["ladder"], "of": 1500, "unit": "polynomials"}
+    assert step["phase"] == "ladder" and step["step"] == run_p4._EMITTED["ladder"]
+    assert step["of"] == 1500 and step["unit"] == "polynomials"
+    assert step["m"]["certified_share"] == round(run_p4._CERT["ladder"] / run_p4._EMITTED["ladder"], 4)
     row = _json.loads(lines[1][len("::orx:: "):])
     assert row["row"] == "ladder" and row["m"]["certified"] == 1 and row["m"]["l"] == 4

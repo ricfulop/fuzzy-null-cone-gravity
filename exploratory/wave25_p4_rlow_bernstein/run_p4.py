@@ -16,6 +16,7 @@ BUDGET_S = 3600.0
 T0 = time.time()
 PLAN_TOTAL = {"ladder": 1500, "controls": 309}
 _EMITTED = {"ladder": 0, "controls": 0}
+_CERT = {"ladder": 0, "controls": 0}
 
 
 def orx_line(obj):
@@ -26,10 +27,14 @@ def orx_line(obj):
 def emit(phase, of, rec):
     """Step and row reports for one polynomial (or self-test) in a phase."""
     _EMITTED[phase] += 1
-    orx_line({"phase": phase, "step": _EMITTED[phase], "of": of, "unit": "polynomials"})
+    certified = 1 if rec["verdict"] == "CERTIFIED" else 0
+    _CERT[phase] += certified
+    share = _CERT[phase] / _EMITTED[phase]
+    orx_line({"phase": phase, "step": _EMITTED[phase], "of": of, "unit": "polynomials",
+              "t": round(time.time() - T0, 1), "m": {"certified_share": round(share, 4)}})
     orx_line({"row": phase, "m": {"l": rec["l"],
                                   "c1": float(F(rec["c1"])),
-                                  "certified": 1 if rec["verdict"] == "CERTIFIED" else 0,
+                                  "certified": certified,
                                   "seconds": float(rec.get("seconds") or 0.0)}})
 
 
