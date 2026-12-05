@@ -60,7 +60,7 @@ def synthetic_candidate() -> dict:
             }
         )
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "candidate": {
             "candidate_id": "SYNTHETIC-ONLY",
             "model_class": "test-fixture",
@@ -77,7 +77,7 @@ def synthetic_candidate() -> dict:
         "corridors": corridors,
         "aggregate": {
             "status": "survives_day0",
-            "rule_version": "2.0.0",
+            "rule_version": "3.0.0",
             "required_corridors": sorted(CORRIDOR_IDS),
         },
         "limitations": ["Synthetic fixture only; no physics claim."],
@@ -92,9 +92,9 @@ def test_synthetic_complete_candidate_reaches_day0_pass() -> None:
     validate_document(synthetic_candidate())
 
 
-def test_schema_version_is_integer_v2() -> None:
+def test_schema_version_is_integer_v3() -> None:
     document = synthetic_candidate()
-    document["schema_version"] = "2"
+    document["schema_version"] = "3"
     with pytest.raises(ValueError, match="schema validation failed"):
         validate_document(document)
 
@@ -159,19 +159,30 @@ def _install_yukawa_box(document: dict, status: str) -> dict:
     check = row["checks"][0]
     check.pop("comparison", None)
     check["status"] = status
+    match_evidence_id = "synthetic-short-range-match"
+    row["evidence"].append(
+        {
+            "kind": "internal_derivation",
+            "identifier": match_evidence_id,
+            "locator": "unit-test fixture",
+            "claim": "Synthetic apparatus and response match record for this candidate only.",
+        }
+    )
+    check["evidence_ids"] = [row["evidence"][0]["identifier"], match_evidence_id]
     if status == "unresolved":
-        check["unresolved_reason"] = "missing_prediction"
+        check["unresolved_reason"] = "interval_straddle"
     else:
         check.pop("unresolved_reason", None)
     check["box_exclusion"] = {
-        "rule_id": "lee_2020_single_yukawa_abs_alpha",
+        "reference_id": "lee_2020_single_yukawa_v3",
+        "reference_sha256": "9e5620a9d70c9f97fa1594f16aaa251b32ea079bb8091a175383f14ac6dd3b06",
+        "experiment": "lee_2020",
+        "construction": "gaussian_window_2sigma",
         "likelihood_convention": "abs_alpha",
-        "candidate_sign_convention": "attractive_positive",
-        "coverage": {
-            "alpha_min_inclusive": 1.0,
-            "lambda_um_lower_exclusive": 38.6,
-            "lambda_um_upper_inclusive": 100.0,
-        },
+        "candidate_sign_convention": "positive_is_attractive",
+        "apparatus_match": "matched",
+        "candidate_model_id": document["candidate"]["candidate_id"],
+        "match_evidence_id": match_evidence_id,
     }
     if status == "incompatible":
         document["aggregate"]["status"] = "excluded"
@@ -187,11 +198,16 @@ def _install_yukawa_box(document: dict, status: str) -> dict:
     [
         (1.0, {"lower": 38.601, "upper": 100.0}, "incompatible"),
         (1.0, {"lower": 100.0, "upper": 100.0}, "incompatible"),
+        (5.0, {"lower": 20.0, "upper": 20.0}, "open_not_excluded_by_bounded_window"),
+        (5.0, {"lower": 20.0, "upper": 38.6}, "open_not_excluded_by_bounded_window"),
         (1.0, {"lower": 38.6, "upper": 38.6}, "open_not_excluded_by_bounded_window"),
-        (1.0, {"lower": 38.6, "upper": 50.0}, "open_not_excluded_by_bounded_window"),
-        (1.0, {"lower": 99.0, "upper": 100.001}, "open_not_excluded_by_bounded_window"),
+        (5.0, {"lower": 38.6, "upper": 50.0}, "unresolved"),
+        (1.0, {"lower": 100.0, "upper": 120.0}, "unresolved"),
+        (1.0, {"lower": 100.001, "upper": 120.0}, "open_not_excluded_by_bounded_window"),
         (0.01, {"lower": 50.0, "upper": 50.0}, "open_not_excluded_by_bounded_window"),
-        ({"lower": 0.99, "upper": 2.0}, {"lower": 40.0, "upper": 50.0}, "open_not_excluded_by_bounded_window"),
+        ({"lower": 0.99, "upper": 1.0}, {"lower": 50.0, "upper": 50.0}, "unresolved"),
+        ({"lower": 1.0, "upper": 2.0}, {"lower": 50.0, "upper": 50.0}, "incompatible"),
+        ({"lower": 0.99, "upper": 2.0}, {"lower": 38.6, "upper": 120.0}, "unresolved"),
     ],
 )
 def test_short_range_exclusion_requires_the_whole_yukawa_box(alpha: object, lambda_um: object, expected: str) -> None:
@@ -203,13 +219,13 @@ def test_short_range_exclusion_requires_the_whole_yukawa_box(alpha: object, lamb
     validate_document(document)
 
 
-def test_short_range_rule_cannot_change_its_likelihood_or_coverage() -> None:
+def test_short_range_reference_metadata_cannot_be_spoofed() -> None:
     document = synthetic_candidate()
     document["candidate"]["parameters"]["short_range_alpha"] = 1.0
     document["candidate"]["parameters"]["short_range_lambda_um"] = {"lower": 40.0, "upper": 50.0}
     row = _install_yukawa_box(document, "incompatible")
-    row["checks"][0]["box_exclusion"]["coverage"]["lambda_um_lower_exclusive"] = 38.5
-    with pytest.raises(ValueError, match="schema validation failed"):
+    row["checks"][0]["box_exclusion"]["construction"] = "profile_dchi2_6p17"
+    with pytest.raises(ValueError, match="box outcome must be unresolved"):
         validate_document(document)
 
 
@@ -219,6 +235,35 @@ def test_short_range_box_without_complete_prediction_stays_unresolved() -> None:
     row = _install_yukawa_box(document, "unresolved")
     row["checks"][0]["unresolved_reason"] = "missing_prediction"
     validate_document(document)
+
+
+def test_short_range_unmatched_apparatus_cannot_exclude_a_candidate() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["short_range_alpha"] = 5.0
+    document["candidate"]["parameters"]["short_range_lambda_um"] = 50.0
+    row = _install_yukawa_box(document, "incompatible")
+    row["checks"][0]["box_exclusion"]["apparatus_match"] = "unmatched"
+    row["checks"][0]["box_exclusion"].pop("match_evidence_id")
+    with pytest.raises(ValueError, match="box outcome must be unresolved"):
+        validate_document(document)
+
+
+def test_raw_json_short_range_contacts_preserve_decimal_precision() -> None:
+    alpha_document = synthetic_candidate()
+    alpha_document["candidate"]["parameters"]["short_range_alpha"] = 0.5
+    alpha_document["candidate"]["parameters"]["short_range_lambda_um"] = 50.0
+    _install_yukawa_box(alpha_document, "open_not_excluded_by_bounded_window")
+    alpha_payload = json.dumps(alpha_document, separators=(",", ":"))
+    alpha_payload = alpha_payload.replace('"short_range_alpha":0.5', '"short_range_alpha":0.99999999999999999')
+    validate_document(strict_json_loads(alpha_payload))
+
+    lambda_document = synthetic_candidate()
+    lambda_document["candidate"]["parameters"]["short_range_alpha"] = 1.0
+    lambda_document["candidate"]["parameters"]["short_range_lambda_um"] = 100.1
+    _install_yukawa_box(lambda_document, "open_not_excluded_by_bounded_window")
+    lambda_payload = json.dumps(lambda_document, separators=(",", ":"))
+    lambda_payload = lambda_payload.replace('"short_range_lambda_um":100.1', '"short_range_lambda_um":100.000000000000001')
+    validate_document(strict_json_loads(lambda_payload))
 
 
 def test_short_range_label_mismatch_is_rejected() -> None:

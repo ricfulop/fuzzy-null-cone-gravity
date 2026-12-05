@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -41,12 +42,19 @@ def strict_json_loads(text: str) -> Any:
             result[key] = value
         return result
 
-    return json.loads(text, parse_constant=reject_constant, object_pairs_hook=reject_duplicate_keys)
+    return json.loads(
+        text,
+        parse_float=Decimal,
+        parse_constant=reject_constant,
+        object_pairs_hook=reject_duplicate_keys,
+    )
 
 
 def _contains_nonfinite(value: Any) -> bool:
     if isinstance(value, float):
         return not math.isfinite(value)
+    if isinstance(value, Decimal):
+        return not value.is_finite()
     if isinstance(value, dict):
         return any(_contains_nonfinite(item) for item in value.values())
     if isinstance(value, list):
@@ -87,7 +95,7 @@ def _comparison_outcome(comparison: dict[str, Any]) -> str:
             raise ValueError(f"unsupported comparison operator: {operator}")
         return "satisfied" if holds else "violated"
 
-    if isinstance(lhs, (int, float)):
+    if isinstance(lhs, (int, float, Decimal)) and not isinstance(lhs, bool):
         return scalar_outcome(lhs)
 
     lower, upper = lhs["lower"], lhs["upper"]
@@ -137,33 +145,50 @@ def _comparison_outcome(comparison: dict[str, Any]) -> str:
 
 
 def _same_numeric_value(left: Any, right: Any) -> bool:
+    if isinstance(left, bool) or isinstance(right, bool):
+        return left is right
     if isinstance(left, dict) and isinstance(right, dict):
-        return left == right
-    if isinstance(left, (int, float)) and isinstance(right, (int, float)):
+        return set(left) == set(right) and all(_same_numeric_value(left[key], right[key]) for key in left)
+    if left is None or right is None:
+        return left is right
+    if (
+        isinstance(left, (int, float, Decimal))
+        and not isinstance(left, bool)
+        and isinstance(right, (int, float, Decimal))
+        and not isinstance(right, bool)
+    ):
+        if isinstance(left, Decimal) or isinstance(right, Decimal):
+            try:
+                return Decimal(str(left)) == Decimal(str(right))
+            except Exception:
+                return False
         return math.isclose(left, right, rel_tol=1e-12, abs_tol=0.0)
     return False
 
 
-def _numeric_interval(value: Any) -> tuple[float | None, float | None] | None:
+def _is_finite_number(value: Any) -> bool:
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, Decimal):
+        return value.is_finite()
+    return isinstance(value, (int, float)) and math.isfinite(value)
+
+
+def _numeric_interval(value: Any) -> tuple[Decimal | None, Decimal | None] | None:
     """Return a validated closed scalar/interval, or None for missing/malformed data."""
     if isinstance(value, bool):
         return None
-    if isinstance(value, (int, float)) and math.isfinite(value):
-        return float(value), float(value)
+    if _is_finite_number(value):
+        exact = value if isinstance(value, Decimal) else Decimal(str(value))
+        return exact, exact
     if (
         isinstance(value, dict)
         and set(value) == {"lower", "upper"}
-        and all(
-            endpoint is None
-            or (
-                isinstance(endpoint, (int, float))
-                and not isinstance(endpoint, bool)
-                and math.isfinite(endpoint)
-            )
-            for endpoint in value.values()
-        )
+        and all(endpoint is None or _is_finite_number(endpoint) for endpoint in value.values())
     ):
         lower, upper = value["lower"], value["upper"]
+        lower = None if lower is None else (lower if isinstance(lower, Decimal) else Decimal(str(lower)))
+        upper = None if upper is None else (upper if isinstance(upper, Decimal) else Decimal(str(upper)))
         if lower is None and upper is None:
             return None
         if lower is not None and upper is not None and lower > upper:
@@ -172,8 +197,14 @@ def _numeric_interval(value: Any) -> tuple[float | None, float | None] | None:
     return None
 
 
+def _load_short_range_reference() -> dict[str, Any]:
+    return strict_json_loads((HERE / "short_range_reference.json").read_text(encoding="utf-8"))
+
+
 def _semantic_errors(document: dict[str, Any]) -> list[str]:
     errors: list[str] = []
+    short_reference = _load_short_range_reference()
+    short_rule = short_reference["rule"]
     corridors = document["corridors"]
     ids = [corridor["corridor_id"] for corridor in corridors]
     if set(ids) != CORRIDOR_IDS or len(ids) != len(CORRIDOR_IDS):
@@ -193,6 +224,7 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
         checks = corridor["checks"]
         source_id_list = [source["identifier"] for source in corridor["evidence"]]
         source_ids = set(source_id_list)
+        source_by_id = {source["identifier"]: source for source in corridor["evidence"]}
         if len(source_id_list) != len(source_ids):
             errors.append(f"{cid}: evidence identifiers must be unique within a corridor")
         check_statuses = [check["status"] for check in checks]
@@ -245,24 +277,61 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                 alpha_interval = _numeric_interval(document["candidate"]["parameters"].get("short_range_alpha"))
                 lambda_interval = _numeric_interval(document["candidate"]["parameters"].get("short_range_lambda_um"))
                 expected_box_status = "unresolved"
-                reason = "missing_prediction"
-                if box_exclusion["likelihood_convention"] != "abs_alpha":
-                    reason = "unsupported_likelihood_convention"
-                elif box_exclusion["candidate_sign_convention"] != "attractive_positive":
-                    reason = "template_scope"
-                elif alpha_interval is not None and lambda_interval is not None:
-                    alpha_lower, alpha_upper = alpha_interval
-                    lambda_lower, lambda_upper = lambda_interval
-                    if alpha_lower is None or alpha_upper is None or lambda_lower is None or lambda_upper is None:
-                        reason = "partial_coverage"
-                    elif alpha_lower <= 0:
-                        reason = "template_scope"
+                reason = "template_scope"
+                reference_matches = (
+                    box_exclusion.get("reference_id") == short_reference["reference_id"]
+                    and box_exclusion.get("reference_sha256") == short_reference["source_handoff_sha256"]
+                    and box_exclusion.get("experiment") == short_rule["experiment"]
+                    and box_exclusion.get("construction") == short_rule["construction"]
+                    and box_exclusion.get("likelihood_convention") == short_rule["likelihood_convention"]
+                    and box_exclusion.get("candidate_sign_convention") == short_rule["candidate_sign_convention"]
+                )
+                match_evidence_id = box_exclusion.get("match_evidence_id")
+                matched_record = source_by_id.get(match_evidence_id)
+                has_candidate_match_evidence = (
+                    box_exclusion.get("apparatus_match") == "matched"
+                    and box_exclusion.get("candidate_model_id") == document["candidate"]["candidate_id"]
+                    and match_evidence_id in check.get("evidence_ids", [])
+                    and matched_record is not None
+                )
+                if applicability == "in_scope" and reference_matches and has_candidate_match_evidence:
+                    if alpha_interval is None or lambda_interval is None:
+                        reason = "missing_prediction"
                     else:
-                        if alpha_lower >= 1.0 and lambda_lower > 38.6 and lambda_upper <= 100.0:
-                            expected_box_status = "incompatible"
+                        alpha_lower, alpha_upper = alpha_interval
+                        lambda_lower, lambda_upper = lambda_interval
+                        if alpha_lower is None or alpha_lower <= 0:
+                            reason = "template_scope"
                         else:
-                            expected_box_status = "open_not_excluded_by_bounded_window"
-                        reason = ""
+                            alpha_min = Decimal(str(short_rule["alpha_at_least"]))
+                            lambda_min = Decimal(str(short_rule["lambda_strictly_above_um"]))
+                            lambda_max = Decimal(str(short_rule["lambda_upper_um"]))
+                            alpha_contained = alpha_lower >= alpha_min
+                            lambda_contained = (
+                                lambda_lower is not None
+                                and lambda_upper is not None
+                                and lambda_lower > lambda_min
+                                and lambda_upper <= lambda_max
+                            )
+                            alpha_disjoint = alpha_upper is not None and alpha_upper < alpha_min
+                            lambda_disjoint = (
+                                (lambda_upper is not None and lambda_upper <= lambda_min)
+                                or (lambda_lower is not None and lambda_lower > lambda_max)
+                            )
+                            if alpha_disjoint or lambda_disjoint:
+                                expected_box_status = "open_not_excluded_by_bounded_window"
+                                reason = ""
+                            elif alpha_contained and lambda_contained:
+                                expected_box_status = "incompatible"
+                                reason = ""
+                            else:
+                                reason = (
+                                    "partial_coverage"
+                                    if lambda_lower is None or lambda_upper is None
+                                    else "interval_straddle"
+                                )
+                elif reference_matches and box_exclusion.get("apparatus_match") == "matched" and not has_candidate_match_evidence:
+                    reason = "missing_match_evidence"
                 if check_status != expected_box_status:
                     errors.append(f"{cid}/{check_id}: box outcome must be {expected_box_status}")
                 if expected_box_status == "unresolved" and check.get("unresolved_reason") != reason:
@@ -320,30 +389,13 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
     if alpha_bound_checks and short_alpha is None:
         errors.append("decisive alpha bounds require candidate.parameters.short_range_alpha")
     if short_alpha is not None:
-        if isinstance(short_alpha, bool):
+        alpha_interval = _numeric_interval(short_alpha)
+        if alpha_interval is None:
             errors.append("short_range_alpha must be a number or a lower/upper interval")
             alpha_lower = None
             alpha_upper = None
-        elif isinstance(short_alpha, (int, float)):
-            alpha_lower = short_alpha
-            alpha_upper = short_alpha
-        elif (
-            isinstance(short_alpha, dict)
-            and set(short_alpha) == {"lower", "upper"}
-            and all(
-                endpoint is None
-                or (isinstance(endpoint, (int, float)) and not isinstance(endpoint, bool))
-                for endpoint in short_alpha.values()
-            )
-        ):
-            alpha_lower = short_alpha["lower"]
-            alpha_upper = short_alpha["upper"]
-            if alpha_lower is not None and alpha_upper is not None and alpha_lower > alpha_upper:
-                errors.append("short_range_alpha interval lower bound exceeds upper bound")
         else:
-            errors.append("short_range_alpha must be a number or a lower/upper interval")
-            alpha_lower = None
-            alpha_upper = None
+            alpha_lower, alpha_upper = alpha_interval
         if alpha_bound_checks and alpha_lower is not None and alpha_lower > 0:
             for check in alpha_bound_checks:
                 if not _same_numeric_value(check["comparison"]["lhs"], short_alpha):

@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:fuzzy-null-cone-gravity:wave25:day0-survival-filter:2",
-  "title": "Wave 25 Link 4 Day-0 Survival Filter v2",
+  "$id": "urn:fuzzy-null-cone-gravity:wave25:day0-survival-filter:3",
+  "title": "Wave 25 Link 4 Day-0 Survival Filter v3",
   "description": "Evidence-bearing envelope for model-class-specific Link 4 corridors. Scientific limits are supplied by corridor owners; this schema does not invent or combine them.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "candidate", "protocol", "corridors", "aggregate", "limitations"],
   "properties": {
-    "schema_version": {"const": 2},
+    "schema_version": {"const": 3},
     "candidate": {"$ref": "#/$defs/candidate"},
     "protocol": {"$ref": "#/$defs/protocol"},
     "corridors": {
@@ -22,7 +22,7 @@
       "required": ["status", "rule_version", "required_corridors"],
       "properties": {
         "status": {"enum": ["excluded", "survives_day0", "unresolved"]},
-        "rule_version": {"const": "2.0.0"},
+        "rule_version": {"const": "3.0.0"},
         "required_corridors": {
           "type": "array",
           "minItems": 1,
@@ -189,22 +189,24 @@
     "yukawa_box_exclusion": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["rule_id", "likelihood_convention", "candidate_sign_convention", "coverage"],
+      "required": ["reference_id", "reference_sha256", "experiment", "construction", "likelihood_convention", "candidate_sign_convention", "apparatus_match", "candidate_model_id"],
       "properties": {
-        "rule_id": {"const": "lee_2020_single_yukawa_abs_alpha"},
-        "likelihood_convention": {"const": "abs_alpha"},
-        "candidate_sign_convention": {"enum": ["attractive_positive", "repulsive_negative", "unknown"]},
-        "coverage": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["alpha_min_inclusive", "lambda_um_lower_exclusive", "lambda_um_upper_inclusive"],
-          "properties": {
-            "alpha_min_inclusive": {"const": 1.0},
-            "lambda_um_lower_exclusive": {"const": 38.6},
-            "lambda_um_upper_inclusive": {"const": 100.0}
-          }
+        "reference_id": {"type": "string", "minLength": 1},
+        "reference_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "experiment": {"type": "string", "minLength": 1},
+        "construction": {"type": "string", "minLength": 1},
+        "likelihood_convention": {"type": "string", "minLength": 1},
+        "candidate_sign_convention": {"type": "string", "minLength": 1},
+        "apparatus_match": {"enum": ["matched", "unmatched", "unknown"]},
+        "candidate_model_id": {"type": "string", "minLength": 1},
+        "match_evidence_id": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"apparatus_match": {"const": "matched"}}, "required": ["apparatus_match"]},
+          "then": {"required": ["match_evidence_id"]}
         }
-      }
+      ]
     },
     "comparison": {
       "type": "object",

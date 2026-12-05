@@ -5,15 +5,16 @@ This lane defines the integration envelope for Link 4 observational corridors as
 ## Files
 
 - `design_gate.json` freezes the scope and acceptance rules before implementation.
-- `schema.json` is the RFC-8259 JSON Schema Draft 2020-12 contract. Version 2 uses an integer `schema_version` and adds the candidate axion-decay/superradiance slot that arrived after the frozen five-slot gate.
+- `schema.json` is the RFC-8259 JSON Schema Draft 2020-12 contract. Version 3 uses an integer `schema_version`, retains the sixth axion-decay/superradiance slot, and requires registered short-range construction plus candidate-specific apparatus-match evidence.
 - `template.json` is deliberately unresolved; its zero hash and placeholder identifiers must be replaced before use.
 - `validate.py` checks syntax, evidence references, labeled comparisons, interval outcomes, the short-range exclusion box, and aggregate decision consistency.
 - `test_schema.py` contains synthetic fixtures and mutation tests. Synthetic thresholds are test-only and are not observational limits.
 - `decisions.tsv` records post-freeze interface and scope amendments.
+- `short_range_reference.json` pins the active Lee v3 single-Yukawa construction and its source-handoff SHA-256.
 
 ## Corridor slots
 
-The v2 contract has six required slots. The original five are frozen in `design_gate.json`; the sixth was added after the E-Axiverse-fa handoff made a candidate-specific requirement explicit:
+The v3 contract has six required slots. The original five are frozen in `design_gate.json`; the sixth was added after the E-Axiverse-fa handoff made a candidate-specific requirement explicit:
 
 1. Proton decay, with dimension-6 and dimension-5 channels kept as separate checks.
 2. Primordial tensor-to-scalar ratio and axion isocurvature.
@@ -30,7 +31,7 @@ Each numerical check declares either `current_exclusion` or `future_sensitivity`
 
 A candidate interval is compatible only when its full interval satisfies the comparison, incompatible only when its full interval violates it, and unresolved when it straddles a boundary. Exact contact with a strict `<` or `>` bound remains unresolved. Every unresolved check records an `unresolved_reason`. When a source threshold is known but the candidate prediction is absent, store the threshold as `rhs`, set `lhs` to `null`, cite its source, and keep the check unresolved. Future sensitivity checks use `projected_test_priority` or `beyond_projected_sensitivity`; neither status is a present-day exclusion. `open_not_excluded_by_bounded_window` records a rule that does not cover the full candidate region. Decided checks need evidence identifiers, and every identifier must resolve to a source record in that corridor.
 
-Short-range gravity uses one conjunctive `box_exclusion` check for the matched attractive single-Yukawa `abs_alpha` template: the entire candidate box must satisfy $\alpha_{\min}\ge1$ and $38.6<\lambda\le100\,\mu$m to return `incompatible`. The rule ID fixes both the likelihood convention and its coverage. A finite candidate outside that box returns `open_not_excluded_by_bounded_window`, never compatibility; missing predictions, sign ambiguity, or an unsupported template remain unresolved. Separate alpha and wavelength checks cannot be combined as independent exclusions.
+Short-range gravity uses one conjunctive `box_exclusion` check. The validator looks up the construction, likelihood, sign scope, and endpoint rules in the pinned Lee v3 reference, and requires a candidate ID plus evidence ID for the apparatus/response match. It compares the full closed candidate rectangle in $(\alpha,\lambda)$ with $[1,\infty)\times(38.6,100]$ $\mu$m: containment is `incompatible`, partial overlap is `unresolved`, and disjointness is `open_not_excluded_by_bounded_window`. Missing wavelength data, an unmatched apparatus/tower, or another construction remains unresolved. Raw JSON decimals are preserved through this boundary comparison. Separate alpha and wavelength checks cannot be combined as independent exclusions.
 
 For the required corridor set:
 
