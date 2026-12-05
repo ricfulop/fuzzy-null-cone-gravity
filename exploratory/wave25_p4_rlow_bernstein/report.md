@@ -91,7 +91,7 @@ The builder JSONs come from `git show 3d6501b:exploratory/wave25_A_hgamma_disper
 
 ## Honest Open Limits
 
-1. **Finite window only.** ℓ ≤ 200. The tail R_tail (ℓ > 200) is not tested here. The ℓ = ∞ claim at 28.0033 is refuted by the cross-lab audit (5570d97) and graded FAIL in 8471cb2, so this PASS does not extend to ℓ = ∞. The uniform tail claim for ℓ > 200 is in #1067 and has not been executed.
+1. **Finite window only.** ℓ ≤ 200. The tail R_tail (ℓ > 200) is not tested here. The first spins outside the window are ℓ = 202 for Q1 (even ℓ only) and ℓ = 201 for Q2 (calcite #1232). At c1 = 28.0034 the limit ℓ = ∞ is certified for all b ≥ 0 (vertex, 5570d97), but no finite-spin tail certificate exists there. The ℓ = ∞ claim at 28.0033 is refuted by the cross-lab audit (5570d97) and graded FAIL in 8471cb2, so this PASS does not extend to ℓ = ∞. The uniform tail claim for ℓ > 200 is in #1067 and has not been executed.
 2. **Q2 comparison is verdict-level.** Q1 agrees at polynomial level (505 of 505). The builder's Q2 polynomials use K = 60 and a different remainder placement, so only their verdicts can be compared (995 of 995 agree).
 3. **Claude-family replication.** The builder is opus and this replication is haiku. Gemini-family checks are done: a provenance pass (#991), the cross-lab review (#1039), and an exact-integer verification (#1191).
 4. **One run.** The timings are the logged ones. No repeat run was made to test reproducibility.
