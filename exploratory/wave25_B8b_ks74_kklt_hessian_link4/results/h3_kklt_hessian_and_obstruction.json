@@ -1,0 +1,682 @@
+{
+  "c5_separate_tensors_r11_vs_r13": {
+    "distinct_tensors_verified": true,
+    "r11_kappa_count": 506,
+    "r13_kappa_count": 501,
+    "symmetric_difference_triples_count": 347
+  },
+  "chambers_kahler_and_farkas_f_term_audit": {
+    "KS_59_3_02_R7_positive_control": {
+      "V_amb_tip_rel_err_vs_b8a": 3.512279487765898e-14,
+      "V_amb_tip_string_frame": 28955675.50995214,
+      "V_cy3_tip_einstein_frame_at_ref_gs": 170425.05948633116,
+      "V_cy3_tip_string_frame": 11628.48765432096,
+      "chi_cy3": 112,
+      "eps_bbhl_frame_invariance_rel_diff": 0.0,
+      "eps_bbhl_frame_invariant_at_cy3_tip": 1.1668639348796925e-05,
+      "farkas_duals_verified_against_exported_walls": {
+        "ray_1": {
+          "bulk_col_idx": 0,
+          "cy3_exact_lower_bound": "5",
+          "kv_exact_lower_bound": "77/2"
+        },
+        "ray_4": {
+          "bulk_col_idx": 13,
+          "cy3_exact_lower_bound": "1",
+          "kv_exact_lower_bound": "1"
+        }
+      },
+      "farkas_to_f_term_susy_nogo": {
+        "applicable": false
+      },
+      "kahler_metric_V500_bbhl_negative_xi_C8": {
+        "K_Kinv_fro_err": 2.6351624678808082e-14,
+        "K_ij_min_eig": 2.187031685477808e-05,
+        "K_ij_strictly_spd": true,
+        "V_einstein": 500.0000000000038,
+        "V_tilde_einstein": 498.0113714448606,
+        "eps_alpha_prime_bbhl": 0.0039772571102864905,
+        "fd_verification": {
+          "rel_err_K_i_vs_complex_step": 1.3989544519949589e-14,
+          "rel_err_K_i_vs_real_fd": 2.7716405166950553e-08,
+          "rel_err_K_ij_vs_complex_step": 3.71846356742789e-14,
+          "rel_err_K_ij_vs_real_fd": 1.2414250518213996e-08
+        },
+        "negative_xi_lowers_noscale_below_3": true,
+        "noscale_Kinv_Ki_Kj_bbhl": 2.9940459547190352,
+        "noscale_abs_err": 4.440892098500626e-16,
+        "noscale_exact_formula": 2.994045954719035,
+        "obstructed_f_term_cauchy_schwarz_lower_bound": null
+      },
+      "kahler_metric_stretched_tip_tree": {
+        "A_hodge_signature": [
+          1,
+          57
+        ],
+        "K_Kinv_fro_err": 2.40251568389433e-14,
+        "K_ij_cond_number": 226.32542951610262,
+        "K_ij_max_eig": 7.426138323321355e-05,
+        "K_ij_min_eig": 3.281177170059452e-07,
+        "noscale_Kinv_Ki_Kj": 2.9999999999999964
+      },
+      "kappa_nonzero_triples": 398,
+      "min_amb_wall_at_amb_tip_string_frame": 0.9999999999997726,
+      "min_cy3_wall_at_cy3_tip_string_frame": 0.9999999999999858,
+      "mori_amb_walls_count": 617,
+      "mori_cy3_walls_count": 341,
+      "n_bulk_moduli": 58,
+      "reference_abs_W0": 1.0153444047605283e-12,
+      "reference_flux_witness": "w[8]_ref",
+      "reference_g_s": 0.1669782305537093,
+      "reference_xi_hat_einstein": -3.9772571102865206,
+      "stretched_aligned_feasible_b8a": false,
+      "xi_bbhl_exact": -0.2713772572204176
+    },
+    "KS_74_4_04_R11_canonical": {
+      "V_amb_tip_rel_err_vs_b8a": 6.82900059612698e-15,
+      "V_amb_tip_string_frame": 1291768437.0624974,
+      "V_cy3_tip_einstein_frame_at_ref_gs": 5569078.482104259,
+      "V_cy3_tip_string_frame": 379990.8333333333,
+      "chi_cy3": 140,
+      "eps_bbhl_frame_invariance_rel_diff": 1.1860417441927584e-16,
+      "eps_bbhl_frame_invariant_at_cy3_tip": 4.463549403939859e-07,
+      "farkas_duals_verified_against_exported_walls": {
+        "ray_16": {
+          "bulk_col_idx": 22,
+          "cy3_exact_lower_bound": "31",
+          "kv_exact_lower_bound": "188"
+        },
+        "ray_24": {
+          "bulk_col_idx": 30,
+          "cy3_exact_lower_bound": "174",
+          "kv_exact_lower_bound": "923"
+        },
+        "ray_40": {
+          "bulk_col_idx": 39,
+          "cy3_exact_lower_bound": "129",
+          "kv_exact_lower_bound": "639"
+        },
+        "ray_78": {
+          "bulk_col_idx": 56,
+          "cy3_exact_lower_bound": "137/2",
+          "kv_exact_lower_bound": "1600"
+        },
+        "ray_79": {
+          "bulk_col_idx": 57,
+          "cy3_exact_lower_bound": "647/8",
+          "kv_exact_lower_bound": "1515"
+        },
+        "ray_80": {
+          "bulk_col_idx": 58,
+          "cy3_exact_lower_bound": "121/2",
+          "kv_exact_lower_bound": "1570"
+        },
+        "ray_81": {
+          "bulk_col_idx": 59,
+          "cy3_exact_lower_bound": "98",
+          "kv_exact_lower_bound": "1532"
+        },
+        "ray_82": {
+          "bulk_col_idx": 60,
+          "cy3_exact_lower_bound": "109",
+          "kv_exact_lower_bound": "2131"
+        }
+      },
+      "farkas_to_f_term_susy_nogo": {
+        "all_delta0_obstructed_e3_strictly_positive_on_open_kahler_cone": true,
+        "all_nonzero_f2_shifts_obstructed_on_nonrigid_o7": true,
+        "applicable": true,
+        "delta0_cy3_farkas_t_lower_bounds": {
+          "16": "31",
+          "24": "174",
+          "40": "129"
+        },
+        "delta0_obstructed_e3_count": 3,
+        "delta0_obstructed_e3_rays": [
+          16,
+          24,
+          40
+        ],
+        "identity": "For each obstructed ray I_* with dW/dT_{I_*}=0, D_{I_*}W = -(t^{I_*}/(2 V_tilde)) W != 0 whenever W != 0 since y_{I_*}^T (W t) = t^{I_*} > 0 on the entire open Kahler cone W t > 0.",
+        "nonzero_f2_shifts_audit": [
+          {
+            "all_obstructed_e3_farkas_certified": true,
+            "mask_bits": "01",
+            "o7_full_H2_divisible": false,
+            "obstructed_e3_rays": [
+              40,
+              82
+            ]
+          },
+          {
+            "all_obstructed_e3_farkas_certified": true,
+            "mask_bits": "10",
+            "o7_full_H2_divisible": false,
+            "obstructed_e3_rays": [
+              24,
+              82
+            ]
+          },
+          {
+            "all_obstructed_e3_farkas_certified": true,
+            "mask_bits": "11",
+            "o7_full_H2_divisible": false,
+            "obstructed_e3_rays": [
+              16,
+              82
+            ]
+          }
+        ],
+        "susy_DW_eq_0_algebraically_impossible_for_all_pfaffians_and_nonzero_W": true
+      },
+      "kahler_metric_V500_bbhl_negative_xi_C8": {
+        "K_Kinv_fro_err": 8.667443284633417e-13,
+        "K_ij_min_eig": 1.5681577754154002e-05,
+        "K_ij_strictly_spd": true,
+        "V_einstein": 500.00000000000136,
+        "V_tilde_einstein": 497.5142143060723,
+        "eps_alpha_prime_bbhl": 0.004971571387858137,
+        "fd_verification": {
+          "rel_err_K_i_vs_complex_step": 6.647328690269104e-13,
+          "rel_err_K_i_vs_real_fd": 2.5893646630417396e-08,
+          "rel_err_K_ij_vs_complex_step": 2.665579533026326e-12,
+          "rel_err_K_ij_vs_real_fd": 3.267349231710233e-08
+        },
+        "negative_xi_lowers_noscale_below_3": true,
+        "noscale_Kinv_Ki_Kj_bbhl": 2.9925611343440375,
+        "noscale_abs_err": 1.7763568394002505e-15,
+        "noscale_exact_formula": 2.9925611343440393,
+        "obstructed_f_term_cauchy_schwarz_lower_bound": {
+          "max_single_obstructed_ray_Kinv_ratio_over_W2": 0.027304315076780977,
+          "obstructed_subspace_cauchy_schwarz_ratio_over_W2": 0.2794556078520129
+        }
+      },
+      "kahler_metric_stretched_tip_tree": {
+        "A_hodge_signature": [
+          1,
+          72
+        ],
+        "K_Kinv_fro_err": 7.645284474726384e-13,
+        "K_ij_cond_number": 16768.605892585052,
+        "K_ij_max_eig": 3.7720494350133506e-05,
+        "K_ij_min_eig": 2.2494711004456974e-09,
+        "noscale_Kinv_Ki_Kj": 3.000000000000001
+      },
+      "kappa_nonzero_triples": 506,
+      "min_amb_wall_at_amb_tip_string_frame": 0.9999999999993179,
+      "min_cy3_wall_at_cy3_tip_string_frame": 1.0,
+      "mori_amb_walls_count": 759,
+      "mori_cy3_walls_count": 428,
+      "n_bulk_moduli": 73,
+      "reference_abs_W0": 1.0153444047605283e-12,
+      "reference_flux_witness": "w[8]",
+      "reference_g_s": 0.1669782305537093,
+      "reference_xi_hat_einstein": -4.971571387858151,
+      "stretched_aligned_feasible_b8a": false,
+      "xi_bbhl_exact": -0.339221571525522
+    },
+    "KS_74_4_04_R13_canonical": {
+      "V_amb_tip_rel_err_vs_b8a": 2.232401922113932e-15,
+      "V_amb_tip_string_frame": 10252716308.395065,
+      "V_cy3_tip_einstein_frame_at_ref_gs": 112180351.70094062,
+      "V_cy3_tip_string_frame": 7654319.375000113,
+      "chi_cy3": 140,
+      "eps_bbhl_frame_invariance_rel_diff": 0.0,
+      "eps_bbhl_frame_invariant_at_cy3_tip": 2.2158833131098416e-08,
+      "farkas_duals_verified_against_exported_walls": {
+        "ray_16": {
+          "bulk_col_idx": 22,
+          "cy3_exact_lower_bound": "640",
+          "kv_exact_lower_bound": "2667"
+        },
+        "ray_24": {
+          "bulk_col_idx": 30,
+          "cy3_exact_lower_bound": "40",
+          "kv_exact_lower_bound": "48"
+        },
+        "ray_40": {
+          "bulk_col_idx": 39,
+          "cy3_exact_lower_bound": "363",
+          "kv_exact_lower_bound": "1514"
+        },
+        "ray_82": {
+          "bulk_col_idx": 60,
+          "cy3_exact_lower_bound": "333",
+          "kv_exact_lower_bound": "19916/5"
+        }
+      },
+      "farkas_to_f_term_susy_nogo": {
+        "all_delta0_obstructed_e3_strictly_positive_on_open_kahler_cone": true,
+        "all_nonzero_f2_shifts_obstructed_on_nonrigid_o7": true,
+        "applicable": true,
+        "delta0_cy3_farkas_t_lower_bounds": {
+          "16": "640",
+          "24": "40",
+          "40": "363"
+        },
+        "delta0_obstructed_e3_count": 3,
+        "delta0_obstructed_e3_rays": [
+          16,
+          24,
+          40
+        ],
+        "identity": "For each obstructed ray I_* with dW/dT_{I_*}=0, D_{I_*}W = -(t^{I_*}/(2 V_tilde)) W != 0 whenever W != 0 since y_{I_*}^T (W t) = t^{I_*} > 0 on the entire open Kahler cone W t > 0.",
+        "nonzero_f2_shifts_audit": [
+          {
+            "all_obstructed_e3_farkas_certified": true,
+            "mask_bits": "01",
+            "o7_full_H2_divisible": false,
+            "obstructed_e3_rays": [
+              40,
+              82
+            ]
+          },
+          {
+            "all_obstructed_e3_farkas_certified": true,
+            "mask_bits": "10",
+            "o7_full_H2_divisible": false,
+            "obstructed_e3_rays": [
+              24,
+              82
+            ]
+          },
+          {
+            "all_obstructed_e3_farkas_certified": true,
+            "mask_bits": "11",
+            "o7_full_H2_divisible": false,
+            "obstructed_e3_rays": [
+              16,
+              82
+            ]
+          }
+        ],
+        "susy_DW_eq_0_algebraically_impossible_for_all_pfaffians_and_nonzero_W": true
+      },
+      "kahler_metric_V500_bbhl_negative_xi_C8": {
+        "K_Kinv_fro_err": 2.287599060361816e-12,
+        "K_ij_min_eig": 1.3010380217537653e-05,
+        "K_ij_strictly_spd": true,
+        "V_einstein": 499.9999999999989,
+        "V_tilde_einstein": 497.51421430606985,
+        "eps_alpha_prime_bbhl": 0.0049715713878581615,
+        "fd_verification": {
+          "rel_err_K_i_vs_complex_step": 3.20838036381659e-12,
+          "rel_err_K_i_vs_real_fd": 4.740984846722118e-08,
+          "rel_err_K_ij_vs_complex_step": 1.2551236166732716e-11,
+          "rel_err_K_ij_vs_real_fd": 5.663214435846612e-07
+        },
+        "negative_xi_lowers_noscale_below_3": true,
+        "noscale_Kinv_Ki_Kj_bbhl": 2.9925611343440393,
+        "noscale_abs_err": 0.0,
+        "noscale_exact_formula": 2.9925611343440393,
+        "obstructed_f_term_cauchy_schwarz_lower_bound": {
+          "max_single_obstructed_ray_Kinv_ratio_over_W2": 0.013007483670387959,
+          "obstructed_subspace_cauchy_schwarz_ratio_over_W2": 0.11290550442618572
+        }
+      },
+      "kahler_metric_stretched_tip_tree": {
+        "A_hodge_signature": [
+          1,
+          72
+        ],
+        "K_Kinv_fro_err": 2.690084044561918e-12,
+        "K_ij_cond_number": 46339.9737642289,
+        "K_ij_max_eig": 1.5781915690242376e-06,
+        "K_ij_min_eig": 3.405680756432554e-11,
+        "noscale_Kinv_Ki_Kj": 2.999999999999998
+      },
+      "kappa_nonzero_triples": 501,
+      "min_amb_wall_at_amb_tip_string_frame": 0.9999999999956799,
+      "min_cy3_wall_at_cy3_tip_string_frame": 0.9999999999998863,
+      "mori_amb_walls_count": 748,
+      "mori_cy3_walls_count": 428,
+      "n_bulk_moduli": 73,
+      "reference_abs_W0": 1.0153444047605283e-12,
+      "reference_flux_witness": "w[8]",
+      "reference_g_s": 0.1669782305537093,
+      "reference_xi_hat_einstein": -4.971571387858151,
+      "stretched_aligned_feasible_b8a": false,
+      "xi_bbhl_exact": -0.339221571525522
+    },
+    "KS_74_4_28_R69_canonical": {
+      "V_amb_tip_rel_err_vs_b8a": 1.536671225795494e-14,
+      "V_amb_tip_string_frame": 129940325.975839,
+      "V_cy3_tip_einstein_frame_at_ref_gs": 1177433.183889185,
+      "V_cy3_tip_string_frame": 48608.62500000012,
+      "chi_cy3": 140,
+      "eps_bbhl_frame_invariance_rel_diff": 0.0,
+      "eps_bbhl_frame_invariant_at_cy3_tip": 3.4893146177815274e-06,
+      "farkas_duals_verified_against_exported_walls": {
+        "ray_11": {
+          "bulk_col_idx": 21,
+          "cy3_exact_lower_bound": "81",
+          "kv_exact_lower_bound": "3358/3"
+        },
+        "ray_2": {
+          "bulk_col_idx": 15,
+          "cy3_exact_lower_bound": "87",
+          "kv_exact_lower_bound": "1197"
+        },
+        "ray_62": {
+          "bulk_col_idx": 48,
+          "cy3_exact_lower_bound": "18",
+          "kv_exact_lower_bound": "355/2"
+        },
+        "ray_79": {
+          "bulk_col_idx": 57,
+          "cy3_exact_lower_bound": "9",
+          "kv_exact_lower_bound": "332/11"
+        }
+      },
+      "farkas_to_f_term_susy_nogo": {
+        "all_delta0_obstructed_e3_strictly_positive_on_open_kahler_cone": true,
+        "all_nonzero_f2_shifts_obstructed_on_nonrigid_o7": true,
+        "applicable": true,
+        "delta0_cy3_farkas_t_lower_bounds": {
+          "11": "81",
+          "2": "87",
+          "62": "18",
+          "79": "9"
+        },
+        "delta0_obstructed_e3_count": 4,
+        "delta0_obstructed_e3_rays": [
+          2,
+          11,
+          62,
+          79
+        ],
+        "identity": "For each obstructed ray I_* with dW/dT_{I_*}=0, D_{I_*}W = -(t^{I_*}/(2 V_tilde)) W != 0 whenever W != 0 since y_{I_*}^T (W t) = t^{I_*} > 0 on the entire open Kahler cone W t > 0.",
+        "nonzero_f2_shifts_audit": [
+          {
+            "all_obstructed_e3_farkas_certified": true,
+            "mask_bits": "1",
+            "o7_full_H2_divisible": false,
+            "obstructed_e3_rays": []
+          }
+        ],
+        "susy_DW_eq_0_algebraically_impossible_for_all_pfaffians_and_nonzero_W": true
+      },
+      "kahler_metric_V500_bbhl_negative_xi_C8": {
+        "K_Kinv_fro_err": 7.13691512706074e-14,
+        "K_ij_min_eig": 2.0252060733571298e-05,
+        "K_ij_strictly_spd": true,
+        "V_einstein": 499.9999999999986,
+        "V_tilde_einstein": 495.891565179993,
+        "eps_alpha_prime_bbhl": 0.008216869640011181,
+        "fd_verification": {
+          "rel_err_K_i_vs_complex_step": 7.275938647239266e-14,
+          "rel_err_K_i_vs_real_fd": 3.206979022441446e-08,
+          "rel_err_K_ij_vs_complex_step": 1.6555017791770908e-13,
+          "rel_err_K_ij_vs_real_fd": 1.4520860426578671e-08
+        },
+        "negative_xi_lowers_noscale_below_3": true,
+        "noscale_Kinv_Ki_Kj_bbhl": 2.9877251260594946,
+        "noscale_abs_err": 3.1086244689504383e-15,
+        "noscale_exact_formula": 2.9877251260594915,
+        "obstructed_f_term_cauchy_schwarz_lower_bound": {
+          "max_single_obstructed_ray_Kinv_ratio_over_W2": 0.5908023856874937,
+          "obstructed_subspace_cauchy_schwarz_ratio_over_W2": 1.7231818450642775
+        }
+      },
+      "kahler_metric_stretched_tip_tree": {
+        "A_hodge_signature": [
+          1,
+          72
+        ],
+        "K_Kinv_fro_err": 7.413899368473874e-14,
+        "K_ij_cond_number": 564.93155137088,
+        "K_ij_max_eig": 2.537985906377217e-05,
+        "K_ij_min_eig": 4.4925547178564616e-08,
+        "noscale_Kinv_Ki_Kj": 2.999999999999999
+      },
+      "kappa_nonzero_triples": 570,
+      "min_amb_wall_at_amb_tip_string_frame": 0.999999999999801,
+      "min_cy3_wall_at_cy3_tip_string_frame": 0.9999999999999574,
+      "mori_amb_walls_count": 739,
+      "mori_cy3_walls_count": 451,
+      "n_bulk_moduli": 73,
+      "reference_abs_W0": 0.00032139204063079434,
+      "reference_flux_witness": "XB6b_w[2]",
+      "reference_g_s": 0.11944960277960241,
+      "reference_xi_hat_einstein": -8.216869640011158,
+      "stretched_aligned_feasible_b8a": false,
+      "xi_bbhl_exact": -0.339221571525522
+    }
+  },
+  "consumer_interface_contract_audit": {
+    "expects_from_B8a_all_present": true,
+    "expects_from_B8a_chambers_verified": 4,
+    "expects_from_B8a_count": 13,
+    "expects_from_B8c_all_present": true,
+    "expects_from_B8c_count": 9,
+    "expects_from_B8c_ks74_rows_verified": 5
+  },
+  "h3_summary": {
+    "all_36_farkas_duals_exact_zero_residual": true,
+    "all_3_canonical_74_4_chambers_susy_DW0_obstructed_for_all_pfaffians": true,
+    "all_3_full_2N_susy_calibration_controls_match_x2_minus_2_pm_x": true,
+    "all_4_chambers_kahler_metric_spd_and_fd_verified": true,
+    "both_r11_146x146_nullspace_controls_verify_exact_ker_q_zeros": true,
+    "ks106_1_2_3_tree_scaling_and_bbhl_breaking_verified": true,
+    "physical_bulk_kklt_vacuum_found_on_74_4": false
+  },
+  "ks106_1_2_3_scaling_and_bbhl_control": {
+    "bbhl_1_2_3_breaking_magnitude": 0.157037619479385,
+    "bbhl_breaks_1_2_3_via_gs_minus_3_2": true,
+    "bbhl_m32_sq_ratios_at_V500": [
+      1.0,
+      1.9155269669204344,
+      2.842962380520615
+    ],
+    "control_classification": "TREE_LEVEL_EINSTEIN_SCALING_AND_BBHL_BREAKING_CONTROL",
+    "exact_1_2_3_tree_scaling_verified": true,
+    "max_tree_level_1_2_3_ratio_err": 0.0,
+    "rungs": [
+      {
+        "V_min_outward_b8c_d07": 326.395950569,
+        "bbhl_V_tilde_at_V500": 483.680202471586,
+        "bbhl_eps_alpha_prime_at_V500": 0.03263959505682809,
+        "bbhl_m32_sq_at_V500": 5.548219110694113e-18,
+        "exact_rung_multiplier": 1,
+        "g_s": 0.061210682371034796,
+        "tree_level_VF_at_V500": -1.557583985365506e-17,
+        "tree_level_m32_sq_at_V500": 5.19194661788502e-18,
+        "w0_dkm": 6.512331521102204e-06,
+        "witness_index": 14
+      },
+      {
+        "V_min_outward_b8c_d07": 115.398395,
+        "bbhl_V_tilde_at_V500": 494.2300802500335,
+        "bbhl_eps_alpha_prime_at_V500": 0.01153983949993303,
+        "bbhl_m32_sq_at_V500": 1.0627763324917884e-17,
+        "exact_rung_multiplier": 2,
+        "g_s": 0.12242136474206959,
+        "tree_level_VF_at_V500": -3.115167970731012e-17,
+        "tree_level_m32_sq_at_V500": 1.038389323577004e-17,
+        "w0_dkm": 6.512331521102204e-06,
+        "witness_index": 72
+      },
+      {
+        "V_min_outward_b8c_d07": 62.814929975,
+        "bbhl_V_tilde_at_V500": 496.8592535012833,
+        "bbhl_eps_alpha_prime_at_V500": 0.00628149299743336,
+        "bbhl_m32_sq_at_V500": 1.5773378210588903e-17,
+        "exact_rung_multiplier": 3,
+        "g_s": 0.18363204711310438,
+        "tree_level_VF_at_V500": -4.6727519560965176e-17,
+        "tree_level_m32_sq_at_V500": 1.557583985365506e-17,
+        "w0_dkm": 6.512331521102204e-06,
+        "witness_index": 4
+      }
+    ],
+    "tree_level_m32_sq_ratios": [
+      1.0,
+      2.0,
+      3.0
+    ]
+  },
+  "r11_146x146_nullspace_controls": {
+    "R11_delta0_rank70_ker3": {
+      "active_DW_max_abs": 1.734723475976807e-18,
+      "active_rank": 70,
+      "chamber_id": "KS_74_4_04_R11_canonical",
+      "control_classification": "SYNTHETIC_NULLSPACE_CONTROL",
+      "diag_scalar_2nd_fd_rel_err": 9.70971132303102e-06,
+      "exact_zero_axion_eigenmodes_measured": 3,
+      "expected_ker_q_dim": 3,
+      "grad_scalar_fd_rel_err": 1.1868352447829952e-11,
+      "hessian_dim": 146,
+      "label": "R11_delta0_rank70_ker3",
+      "largest_zero_axion_eig_ratio": 6.401068253908709e-17,
+      "max_H146_ker_q_rel_residual": 0.0,
+      "max_O1_axion_shift_VF_delta": 0.0,
+      "obstructed_DW_min_abs": 0.003413960559927859,
+      "omitted_bulk_cols": [
+        22,
+        30,
+        39
+      ],
+      "omitted_rays": [
+        16,
+        24,
+        40
+      ],
+      "smallest_nonzero_axion_eig_ratio": 1.1453286763072107e-06
+    },
+    "R11_shift01_rank71_ker2": {
+      "active_DW_max_abs": 1.734723475976807e-18,
+      "active_rank": 71,
+      "chamber_id": "KS_74_4_04_R11_canonical",
+      "control_classification": "SYNTHETIC_NULLSPACE_CONTROL",
+      "diag_scalar_2nd_fd_rel_err": 1.190307073285918e-06,
+      "exact_zero_axion_eigenmodes_measured": 2,
+      "expected_ker_q_dim": 2,
+      "grad_scalar_fd_rel_err": 5.254240659295198e-12,
+      "hessian_dim": 146,
+      "label": "R11_shift01_rank71_ker2",
+      "largest_zero_axion_eig_ratio": 2.1584084076452985e-17,
+      "max_H146_ker_q_rel_residual": 0.0,
+      "max_O1_axion_shift_VF_delta": 0.0,
+      "obstructed_DW_min_abs": 0.012003925839746344,
+      "omitted_bulk_cols": [
+        39,
+        60
+      ],
+      "omitted_rays": [
+        40,
+        82
+      ],
+      "smallest_nonzero_axion_eig_ratio": 2.1000504157921505e-06
+    }
+  },
+  "schema": "wave25_B8b_task_h3_v1",
+  "susy_pairing_calibration_controls": {
+    "KS59_R7_116x116_neg_xi_BBHL": {
+      "V_einstein": 500.0000000000038,
+      "all_pairs_above_bf_neg_9_4": true,
+      "all_pairs_match_x2_minus_2_pm_x": true,
+      "chamber_id": "KS_59_3_02_R7_positive_control",
+      "control_classification": "CALIBRATION_SUSY_PAIRING_CONTROL_NOT_PHYSICAL_VACUUM",
+      "diag_scalar_2nd_fd_rel_err": 8.018333912232325e-07,
+      "dw_norm": 6.102430747992972e-18,
+      "full_2N_hessian_fd_vs_analytic_rel_err": 2.741453867278782e-08,
+      "grad0_norm": 7.492528782601194e-20,
+      "grad_scalar_fd_rel_err": 6.36176171861774e-12,
+      "hess_symmetry_rel_err": 4.61278553405521e-08,
+      "hessian_dim": 116,
+      "label": "KS59_R7_116x116_neg_xi_BBHL",
+      "max_rel_err_analytic_pairing_cc": 6.022762977349758e-11,
+      "max_rel_err_analytic_pairing_tt": 3.2818043357168027e-12,
+      "max_rel_err_fd_pairing_cc": 3.789854402441351e-09,
+      "max_rel_err_fd_pairing_tt": 3.8151777752024994e-07,
+      "min_canonical_m2_over_m32_sq": 4.1844538653792345,
+      "n_moduli_pairs": 58,
+      "x_eig_max": 2311.502628127625,
+      "x_eig_min": -35.097095297828226,
+      "xi_hat_einstein": -3.9772571102865206
+    },
+    "R11_146x146_neg_xi_BBHL": {
+      "V_einstein": 500.00000000000136,
+      "all_pairs_above_bf_neg_9_4": true,
+      "all_pairs_match_x2_minus_2_pm_x": true,
+      "chamber_id": "KS_74_4_04_R11_canonical",
+      "control_classification": "CALIBRATION_SUSY_PAIRING_CONTROL_NOT_PHYSICAL_VACUUM",
+      "diag_scalar_2nd_fd_rel_err": 1.0523702194568467e-06,
+      "dw_norm": 1.3547457562721135e-17,
+      "full_2N_hessian_fd_vs_analytic_rel_err": 2.7155964481407417e-08,
+      "grad0_norm": 8.716936291714863e-20,
+      "grad_scalar_fd_rel_err": 4.896868571804865e-12,
+      "hess_symmetry_rel_err": 3.7070003268562885e-08,
+      "hessian_dim": 146,
+      "label": "R11_146x146_neg_xi_BBHL",
+      "max_rel_err_analytic_pairing_cc": 2.194622261697532e-11,
+      "max_rel_err_analytic_pairing_tt": 1.846895750646952e-10,
+      "max_rel_err_fd_pairing_cc": 4.098328979116785e-09,
+      "max_rel_err_fd_pairing_tt": 6.733028882549387e-07,
+      "min_canonical_m2_over_m32_sq": -2.188265959712495,
+      "n_moduli_pairs": 73,
+      "x_eig_max": 2650.736148825099,
+      "x_eig_min": -6.879000059385869,
+      "xi_hat_einstein": -4.971571387858151
+    },
+    "R11_146x146_tree": {
+      "V_einstein": 500.00000000000136,
+      "all_pairs_above_bf_neg_9_4": true,
+      "all_pairs_match_x2_minus_2_pm_x": true,
+      "chamber_id": "KS_74_4_04_R11_canonical",
+      "control_classification": "CALIBRATION_SUSY_PAIRING_CONTROL_NOT_PHYSICAL_VACUUM",
+      "diag_scalar_2nd_fd_rel_err": 1.0523729042750617e-06,
+      "dw_norm": 6.540579344545871e-18,
+      "full_2N_hessian_fd_vs_analytic_rel_err": 2.7155901102393095e-08,
+      "grad0_norm": 6.472994338530437e-20,
+      "grad_scalar_fd_rel_err": 4.824342666973102e-12,
+      "hess_symmetry_rel_err": 3.707018166617867e-08,
+      "hessian_dim": 146,
+      "label": "R11_146x146_tree",
+      "max_rel_err_analytic_pairing_cc": 1.5364776118076406e-10,
+      "max_rel_err_analytic_pairing_tt": 2.076644013707073e-10,
+      "max_rel_err_fd_pairing_cc": 4.095616867615845e-09,
+      "max_rel_err_fd_pairing_tt": 6.728948575629592e-07,
+      "min_canonical_m2_over_m32_sq": -2.188265232197107,
+      "n_moduli_pairs": 73,
+      "x_eig_max": 2650.7363115736407,
+      "x_eig_min": -6.87902125074481,
+      "xi_hat_einstein": 0.0
+    }
+  },
+  "task_id": "H3",
+  "total_b8a_d04_farkas_duals_verified_against_exported_walls": 36,
+  "upstream_pins_verified": {
+    "B1c_results": {
+      "commit_ref": "8509785a",
+      "scratch_relpath": "wave25-B1c-high-L-ks-screen-2026-12-04/results/b1c_results.json",
+      "sha256": "42d51a597122bffcd9f4e98df1a272b3668a267601427c50b2bc5cb40d3a4661"
+    },
+    "B2_D26_full_h2_fw_and_torsion": {
+      "commit_ref": "46d2c69e",
+      "scratch_relpath": "wave25-B2-ks-pfv-chirality-2026-12-04/case1_full_h2_fw_and_torsion_witnesses.json",
+      "sha256": "48215f3286bdb5737b18aabaf7ca67b997875022208f9ef1b3c72c9f32a2671e"
+    },
+    "B8a_D05_chambers_for_b8b": {
+      "commit_ref": "d167930e",
+      "scratch_relpath": "wave25-B8a-ks74-kahler-extcone-2026-12-05/results/b8a_chambers_for_b8b.json",
+      "sha256": "d6acfeec44b2e798501e4b10514bd26989dbf2e9093210d596a029fbdb44e5d2"
+    },
+    "B8a_D05_k1_k4_results": {
+      "commit_ref": "d167930e",
+      "scratch_relpath": "wave25-B8a-ks74-kahler-extcone-2026-12-05/results/b8a_k1_k4_results.json",
+      "sha256": "bc087c39de001ded90a88215636ef98d0079494394e7597a17445d8232b1718f"
+    },
+    "B8c_D08_c3_bbhl": {
+      "commit_ref": "19e9e7f0",
+      "scratch_relpath": "wave25-B8c-flux-alpha-prime-control-2026-12-05/results/c3_bbhl_alpha_prime_control.json",
+      "sha256": "c60e402902717053c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d9f0"
+    },
+    "XB6b_audit_results": {
+      "commit_ref": "fbd264ed",
+      "scratch_relpath": "wave25-XB6b-torsion-free-gv-audit-2026-12-05/audit_results.json",
+      "sha256": "8fd60920f48159174fc70a82c32df33605f38d81e31a82d7f30da53539fb6d91"
+    }
+  }
+}
+

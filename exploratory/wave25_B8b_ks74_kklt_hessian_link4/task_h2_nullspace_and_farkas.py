@@ -47,20 +47,20 @@ UPSTREAM_PINS: dict[str, dict[str, str]] = {
         "scratch_relpath": "wave25-B2-ks-pfv-chirality-2026-12-04/case1_full_h2_fw_and_torsion_witnesses.json",
         "sha256": "48215f3286bdb5737b18aabaf7ca67b997875022208f9ef1b3c72c9f32a2671e",
     },
-    "B8a_D01_k2a_lin_equiv_all11": {
-        "commit_ref": "1525acb1",
+    "B8a_D05_k2a_lin_equiv_all11": {
+        "commit_ref": "d167930e",
         "scratch_relpath": "wave25-B8a-ks74-kahler-extcone-2026-12-05/results/k2a_lin_equiv_all11.json",
-        "sha256": "a58a1cda91cf0ee84dea0b7798bbac7180780867dcba391b67a771e6fb7daab7",
+        "sha256": "4b3aa2c8678841812c5b5d2cdb46c8831fc03707b972b3f24b3162247f143b8e",
     },
-    "B8c_D03_c2_m_lattice": {
-        "commit_ref": "0b344f83",
+    "B8c_D08_c2_m_lattice": {
+        "commit_ref": "19e9e7f0",
         "scratch_relpath": "wave25-B8c-flux-alpha-prime-control-2026-12-05/results/c2_m_lattice_obstructions.json",
-        "sha256": "4dcb964ee05d6ffd85a0d8907f9b0ec919ec5f40573265bf2f4419f925fad0d9",
+        "sha256": "cec88b1b8a1b21819be4702c9668e5e4482c6a4cd5a4b29a6dadfdc9a3c4d6a7",
     },
-    "B8c_D05_c3_bbhl": {
-        "commit_ref": "eaca4d20",
+    "B8c_D08_c3_bbhl": {
+        "commit_ref": "19e9e7f0",
         "scratch_relpath": "wave25-B8c-flux-alpha-prime-control-2026-12-05/results/c3_bbhl_alpha_prime_control.json",
-        "sha256": "fe76dbedcc50d675af6d05aa89c01c3d0fba56a9ec44d153973ff90a1a840849",
+        "sha256": "c60e402902717053c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d9f0",
     },
     "B1c_results": {
         "commit_ref": "8509785a",
@@ -374,9 +374,9 @@ def run_task_h2(scratch_root: Path = SCRATCH_ROOT, write_output: bool = True) ->
     b1b = _load_verified_json("B1b_case1_p2_marks", scratch_root)
     b2c = _load_verified_json("B2_case1_crosswalk", scratch_root)
     b2d26 = _load_verified_json("B2_D26_full_h2_fw_and_torsion", scratch_root)
-    k2a = _load_verified_json("B8a_D01_k2a_lin_equiv_all11", scratch_root)
-    c2 = _load_verified_json("B8c_D03_c2_m_lattice", scratch_root)
-    c3 = _load_verified_json("B8c_D05_c3_bbhl", scratch_root)
+    k2a = _load_verified_json("B8a_D05_k2a_lin_equiv_all11", scratch_root)
+    c2 = _load_verified_json("B8c_D08_c2_m_lattice", scratch_root)
+    c3 = _load_verified_json("B8c_D08_c3_bbhl", scratch_root)
     b1c_res = _load_verified_json("B1c_results", scratch_root)
     _load_verified_json("B1c_handoff", scratch_root)
 
@@ -744,6 +744,9 @@ def run_task_h2(scratch_root: Path = SCRATCH_ROOT, write_output: bool = True) ->
         rounded_inward = (exported_dec_q * exported_dec_q) < v_min_sq_lower
         if rounded_inward:
             inward_rounded_display_count += 1
+        # Also verify B8c D07 outward_upper field is strictly >= V_min_upper (#3973)
+        outward_d07_q = to_exact_fraction(Decimal(repr(c3_row["V_min_for_alpha_prime_0p05_outward_upper"])))
+        assert (outward_d07_q * outward_d07_q) >= v_min_sq_upper, f"B8c D07 outward_upper not outward on w[{w_idx}]"
 
         # Frame-tagged Einstein-frame worldsheet cutoff t_E > -ln(0.01) / (2*pi*sqrt(g_s)) (#3975)
         with mp.workdps(60):

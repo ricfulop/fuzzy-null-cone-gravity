@@ -1,0 +1,68 @@
+{
+  "schema": "wave25_B8b_amendment_05_v1",
+  "amendment_id": "B8b-AMD-05",
+  "utc_date": "2026-12-05",
+  "additive_only_no_base_mutation": true,
+  "base_design_gate_commit": "0b477a6c",
+  "base_design_gate_sha256": "061b64977bff10e265fcad34f051f28ab8c4574e7d178187d7d4c784cec1fad4",
+  "base_verdict_py_sha256": "ffba3fa97aaf86107480a0b673e3b34e45fe58e331c9bbaf186f564dcda00feb",
+  "prior_amendment_01_sha256": "7c55ce30817cdc68424726ee3df961bd4ba0daba27723472ea63c15ccf4b3483",
+  "prior_amendment_02_sha256": "69250cf3e09b38392b127ab5e89cb3f887036509e04fb0f3c373f3f390426ff4",
+  "prior_amendment_03_sha256": "c898ae75e1ab2d63b8ea017af4ffc6a3c66b6cbda0b55e52cc7760d77cf818d8",
+  "prior_amendment_04_sha256": "66fca87e1220c044558d5c8c6c1cfa674ddefff24468f64a7d73ce0eb6dfccc5",
+  "co_lane_final_upstream_pins": {
+    "B8a_D05_chambers_for_b8b": {
+      "owner": "pyrite",
+      "commit_ref": "d167930e",
+      "repo_relpath": "exploratory/wave25_B8a_ks74_kahler_extcone/results/b8a_chambers_for_b8b.json",
+      "scratch_relpath": "wave25-B8a-ks74-kahler-extcone-2026-12-05/results/b8a_chambers_for_b8b.json",
+      "sha256": "d6acfeec44b2e798501e4b10514bd26989dbf2e9093210d596a029fbdb44e5d2"
+    },
+    "B8a_D05_k1_k4_results": {
+      "owner": "pyrite",
+      "commit_ref": "d167930e",
+      "repo_relpath": "exploratory/wave25_B8a_ks74_kahler_extcone/results/b8a_k1_k4_results.json",
+      "scratch_relpath": "wave25-B8a-ks74-kahler-extcone-2026-12-05/results/b8a_k1_k4_results.json",
+      "sha256": "bc087c39de001ded90a88215636ef98d0079494394e7597a17445d8232b1718f"
+    },
+    "B8a_D05_k2a_lin_equiv_all11": {
+      "owner": "pyrite",
+      "commit_ref": "d167930e",
+      "repo_relpath": "exploratory/wave25_B8a_ks74_kahler_extcone/results/k2a_lin_equiv_all11.json",
+      "scratch_relpath": "wave25-B8a-ks74-kahler-extcone-2026-12-05/results/k2a_lin_equiv_all11.json",
+      "sha256": "4b3aa2c8678841812c5b5d2cdb46c8831fc03707b972b3f24b3162247f143b8e"
+    },
+    "B8c_D08_c2_m_lattice_obstructions": {
+      "owner": "swift-photon",
+      "commit_ref": "19e9e7f0",
+      "repo_relpath": "exploratory/wave25_B8c_flux_alpha_prime_control/results/c2_m_lattice_obstructions.json",
+      "scratch_relpath": "wave25-B8c-flux-alpha-prime-control-2026-12-05/results/c2_m_lattice_obstructions.json",
+      "sha256": "cec88b1b8a1b21819be4702c9668e5e4482c6a4cd5a4b29a6dadfdc9a3c4d6a7"
+    },
+    "B8c_D08_c3_bbhl_alpha_prime_control": {
+      "owner": "swift-photon",
+      "commit_ref": "19e9e7f0",
+      "repo_relpath": "exploratory/wave25_B8c_flux_alpha_prime_control/results/c3_bbhl_alpha_prime_control.json",
+      "scratch_relpath": "wave25-B8c-flux-alpha-prime-control-2026-12-05/results/c3_bbhl_alpha_prime_control.json",
+      "sha256": "c60e402902717053c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d9f0"
+    },
+    "B2_D26_full_h2_fw_and_torsion_witnesses": {
+      "owner": "pulsar",
+      "commit_ref": "46d2c69e",
+      "repo_relpath": "exploratory/wave25_B2_ks_pfv_chirality/case1_full_h2_fw_and_torsion_witnesses.json",
+      "scratch_relpath": "wave25-B2-ks-pfv-chirality-2026-12-04/case1_full_h2_fw_and_torsion_witnesses.json",
+      "sha256": "48215f3286bdb5737b18aabaf7ca67b997875022208f9ef1b3c72c9f32a2671e"
+    },
+    "XB6b_audit_results": {
+      "owner": "cobalt",
+      "commit_ref": "fbd264ed",
+      "repo_relpath": "exploratory/wave25_XB6b_torsion_free_gv_audit/audit_results.json",
+      "scratch_relpath": "wave25-XB6b-torsion-free-gv-audit-2026-12-05/audit_results.json",
+      "sha256": "8fd60920f48159174fc70a82c32df33605f38d81e31a82d7f30da53539fb6d91"
+    }
+  },
+  "added_contracts": {
+    "C7f_post_d10_nonlinear_tube_and_binomial_binding": "Binds finite_time_trajectory_certified in certify_divisor_coord_fourier_isolation_exact to BOTH the linearized axis-response bound AND the exact nonlinear Fourier tube curvature + bootstrap on the same merged Fourier potential (#4478, blocking separable cosine-barrier escape false passes), marks scalar certify_centered_binomial_bucket_quadrature_exact as conditional while binding both anchor and spacing to exact merged arithmetic progressions and the angle cone in certify_binomial_bucket_from_terms_exact (#4328/#4330/#4485), adds nonuniform order-n moment fallback (#4351), even-moment/Chebyshev-u cosine tube factorization (#4288/#4337/#4363), and pins the #3248/#4324/#4354/#4433 Cyg_X1_Cnsrv exact quench edge.",
+    "H3_final_colane_intake_and_frame_tagged_controls": "Ingests final completed co-lane outputs B8a D04 (47df4a15, 13-field contract with exact Mori CY3/ambient walls & separate R11/R13/R69/KS59 tensors), B8c D07 (48d08cb8, Einstein/string-frame BBHL tags & 730/730 exact homogeneous duals), B2 D26 (46d2c69e, 775/775 B1b + 210/210 B1c surface witnesses), and X-B6b (fbd264ed, KS_74_4_28 w[2] Re(tau)=10 g_s=0.119450 |W_0|=3.214e-4 with R69 ambient chirality-clean no-go strictly preserved as non-ambient open scope)."
+  }
+}

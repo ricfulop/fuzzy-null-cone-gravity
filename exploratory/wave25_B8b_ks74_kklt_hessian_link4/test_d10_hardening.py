@@ -14,6 +14,11 @@ if str(HERE) not in sys.path:
 from b8b_exact_h4 import (
     certify_angle_cone_anchor_upper_exact,
     certify_angle_cone_dc_lower_exact,
+    certify_binomial_bucket_from_terms_exact,
+    certify_centered_binomial_bucket_quadrature_exact,
+    certify_charge_lattice_bucket_second_order_exact,
+    certify_conservative_tube_energy_barriers_exact,
+    certify_cosine_even_moment_and_chebyshev_tube_exact,
     certify_divisor_coord_fourier_isolation_exact,
     certify_divisor_coord_saxion_exact,
     certify_eigenpair_residual_and_drift_exact,
@@ -21,7 +26,9 @@ from b8b_exact_h4 import (
     certify_fourier_tube_curvature_bounds_exact,
     certify_lmi_bound_exact,
     certify_nonlinear_spectator_tube_bootstrap_exact,
+    certify_nonuniform_higher_order_bucket_exact,
     certify_relative_phase_bucket_exact,
+    evaluate_bhsr_exact_rational,
     fold_real_harmonic_sign,
     load_pinned_upstream_geometry_registry,
     mat_is_exact_psd,
@@ -244,3 +251,206 @@ def test_upstream_geometry_registry_integrity_4067_4176_4273() -> None:
     assert any(k[0] == "KS_114_4_03_CASE1_P2_R23_1e269ee5" and v["h11"] == 114 for k, v in reg.items())
     assert any(k[0] == "KS_114_4_05_CASE1_P2_R20_e4fdfaa6" and v["h11"] == 114 for k, v in reg.items())
     assert any(k[0] == "KS_74_4_04_CASE1_R11_782c8242" and v["h11"] == 74 for k, v in reg.items())
+
+
+def test_voxel_4275_krypton_4314_nickel_4328_calcite_4330_voxel_4351_and_4288_4337_4363_4433() -> None:
+    # #4275: 2nd-order bucket with B=T1=0 MUST reject unchecked anchor_freq_upper=0 and accept verified 100!
+    with pytest.raises(ValueError, match="fails exact angle-cone upper bound"):
+        certify_charge_lattice_bucket_second_order_exact(
+            [[1]], [1], [([99], 1), ([100], -2), ([101], 1)], [100], 1, 0, 1, anchor_freq_upper=0
+        )
+    ok_4275 = certify_charge_lattice_bucket_second_order_exact(
+        [[1]], [1], [([99], 1), ([100], -2), ([101], 1)], [100], 1, 0, 1, anchor_freq_upper=100
+    )
+    assert ok_4275["derivative_upper"] == Fraction(102)
+
+    # #4314: overlong charge vector (0, 1) on 1D G=[[1]] MUST raise ValueError!
+    with pytest.raises(ValueError, match="length mismatch"):
+        certify_charge_lattice_bucket_second_order_exact(
+            [[1]], [1], [([0, 1], 1), ([0, 0], -1)], [0], 1, 0, 1, anchor_freq_upper=0
+        )
+
+    # #4328: moving last charge of (99,100,101)/(1,-2,1) by 2^-80 MUST be rejected by binomial progression check!
+    with pytest.raises(ValueError, match="exact centered arithmetic progression"):
+        certify_binomial_bucket_from_terms_exact(
+            [[1]],
+            [1],
+            [([99], 1), ([100], -2), ([101 + Fraction(1, 1 << 80)], 1)],
+            [100],
+            [1],
+            2,
+            Fraction(1, 1 << 90),
+            0,
+            1,
+            anchor_freq_upper=100,
+        )
+
+    # #4330 & #4485: (99,101,103,105)/(-1,3,-3,1), q*=102, dq=2, n=3, L=1/2 -> rejects w*=0 AND spacing_d_upper=0!
+    terms_4330 = [([99], -1), ([101], 3), ([103], -3), ([105], 1)]
+    raw_quad = certify_centered_binomial_bucket_quadrature_exact(3, 1, 0, 2, Fraction(1, 2))
+    assert raw_quad["conditional_on_certified_anchor_and_spacing"] is True
+    assert raw_quad["decisive_certificate"] is False
+    with pytest.raises(ValueError, match="fails exact angle-cone upper bound"):
+        certify_binomial_bucket_from_terms_exact(
+            [[1]], [1], terms_4330, [102], [2], 3, Fraction(1, 2), 0, 1, anchor_freq_upper=0
+        )
+    with pytest.raises(ValueError, match="Supplied spacing_d_upper"):
+        certify_binomial_bucket_from_terms_exact(
+            [[1]], [1], terms_4330, [102], [2], 3, Fraction(1, 2), 0, 1, anchor_freq_upper=102, spacing_d_upper=0
+        )
+    ok_4330 = certify_binomial_bucket_from_terms_exact(
+        [[1]], [1], terms_4330, [102], [2], 3, Fraction(1, 2), 0, 1, anchor_freq_upper=102, spacing_d_upper=2
+    )
+    assert ok_4330["conditional_on_certified_anchor_and_spacing"] is False
+    assert ok_4330["decisive_certificate"] is True
+    assert ok_4330["derivative_sq_upper_exact"] == Fraction(10431)
+
+    # #4351: nonuniform offsets (0,1,2,4) weights (-3,8,-6,1) at anchor 100, n=3, L=1/100 -> D3=120, 1/50000, 1/125!
+    nu_4351 = certify_nonuniform_higher_order_bucket_exact(
+        [[1]],
+        [1],
+        [([100], -3), ([101], 8), ([102], -6), ([104], 1)],
+        [100],
+        3,
+        Fraction(1, 100),
+        0,
+        1,
+        anchor_freq_upper=100,
+    )
+    assert nu_4351["D_n_exact"] == Fraction(120)
+    assert nu_4351["bucket_norm_upper"] == Fraction(1, 50000)
+    assert nu_4351["derivative_upper"] == Fraction(1, 125)
+
+    # #4288 (quartic T4=0) & #4337/#4363 (sextic T4=T6=0 + exact Chebyshev-u 180 - 72 u^3 -> 1/1280!)
+    # V = cos(2y) - 16 cos(y): H0 = 12, T4 = 16 - 16 = 0; at |y| <= 1/2 -> d^2 = H0*y^2 = 3 -> wait: d_H0 = sqrt(H0)*|y| = sqrt(3)
+    # Using H0 = [[1]] (coordinate metric where |y| <= 1/2 => d = 1/2): abs bound = 5/24, Chebyshev = 1/8!
+    c_4288 = certify_cosine_even_moment_and_chebyshev_tube_exact(
+        [([1], -16), ([2], 1)], H0_spec=[[1]], d_radius=Fraction(1, 2), max_even_m=3
+    )
+    assert c_4288["highest_consecutive_vanishing_even_m"] == 2
+    assert c_4288["even_moment_rel_bound_exact"] == Fraction(5, 24)
+    assert c_4288["chebyshev_poly_u_exact"] == [Fraction(12), Fraction(0), Fraction(-8)]
+    assert c_4288["chebyshev_abs_bound_exact"] == Fraction(1, 8)
+
+    # #4337 & #4363: V = -270 cos(y) + 27 cos(2y) - 2 cos(3y): H0 = 180, T4=T6=0;
+    # at |y| <= 1/2 (H0_spec=[[1]], d=1/2 -> abs bound 141/320, rel 141/(320*180) = 47/19200; Cheb H=180-72u^3 -> abs 9/64, rel 1/1280!)
+    c_4363 = certify_cosine_even_moment_and_chebyshev_tube_exact(
+        [([1], -270), ([2], 27), ([3], -2)], H0_spec=[[1]], d_radius=Fraction(1, 2), max_even_m=3
+    )
+    assert c_4363["highest_consecutive_vanishing_even_m"] == 3
+    assert c_4363["even_moment_rel_bound_exact"] == Fraction(141, 320)
+    assert c_4363["even_moment_rel_bound_exact"] / 180 == Fraction(47, 19200)
+    assert c_4363["chebyshev_poly_u_exact"] == [Fraction(180), Fraction(0), Fraction(0), Fraction(-72)]
+    assert c_4363["chebyshev_abs_bound_exact"] == Fraction(9, 64)
+    assert c_4363["chebyshev_abs_bound_exact"] / 180 == Fraction(1, 1280)
+
+    # #3248 / #4324 / #4354 / #4433: exact Cyg_X1_Cnsrv 0.05*f_CD quench edge at m = 6.5e-13 eV!
+    q_below = "451886461784.481345479206084931754635811727"
+    q_exact = "451886461784.481345479206084931764635811727"
+    q_above = "451886461784.481345479206084931774635811727"
+    assert float(q_below) == float(q_exact) == float(q_above)
+    assert evaluate_bhsr_exact_rational("6.5e-13", q_below)["status"] == "WITHIN_SCREEN"
+    assert evaluate_bhsr_exact_rational("6.5e-13", q_exact)["status"] == "WITHIN_SCREEN"
+    r_qa = evaluate_bhsr_exact_rational("6.5e-13", q_above)
+    assert r_qa["status"] == "OPEN" and r_qa["straddling_bhs"] == ["Cyg_X1_Cnsrv"]
+
+
+def test_voxel_4478_nonlinear_escape_control_and_amd05_final_colane_custody() -> None:
+    import hashlib
+    from b8b_ledger_guard import verify_git_and_scratch_custody
+    from verdict import loads_strict_json
+
+    # #4478: V = 3(1 - cos x) + (1 - cos(100 y))/10000, unit metric, x=0, y(0)=0, ydot(0)=1/20, T=3, d=1/10.
+    # Axis-linear bound passes (1/20 < 1/10), yet true nonlinear spectator rolls over cosine hill (y(3) > 3/25 > 1/10)!
+    r_4478 = certify_divisor_coord_fourier_isolation_exact(
+        [([1, 0], -3, 0), ([0, 100], Fraction(-1, 10000), 0)],
+        [[1, 0], [0, 1]],
+        [1, 0],
+        s_variation_L1=0,
+        T_forced=3,
+        u0_forced=Fraction(1, 20),
+        u_budget_forced=Fraction(1, 10),
+        y0_H0_sq_forced=0,
+        ydot0_G_sq_forced=Fraction(1, 400),
+    )
+    assert r_4478["linearized_axis_response_pass"] is True
+    assert r_4478["nonlinear_tube_bootstrap_pass"] is False
+    assert r_4478["finite_time_trajectory_certified"] is False
+    assert r_4478["decisive_certificate"] is False
+    assert "nonlinear_spectator_tube_curvature_nonpositive" in r_4478["failure_reasons"]
+
+    # Positive nonlinear control: V = 3(1 - cos x) + (1 - cos y), y(0)=0, ydot(0)=1/4, T=3, d=1/2 -> BOTH pass!
+    r_pos = certify_divisor_coord_fourier_isolation_exact(
+        [([1, 0], -3, 0), ([0, 1], -1, 0)],
+        [[1, 0], [0, 1]],
+        [1, 0],
+        s_variation_L1=0,
+        T_forced=3,
+        u0_forced=Fraction(1, 4),
+        u_budget_forced=Fraction(1, 2),
+        y0_H0_sq_forced=0,
+        ydot0_G_sq_forced=Fraction(1, 16),
+    )
+    assert r_pos["linearized_axis_response_pass"] is True
+    assert r_pos["nonlinear_tube_bootstrap_pass"] is True
+    assert r_pos["finite_time_trajectory_certified"] is True
+    assert r_pos["decisive_certificate"] is True
+
+    # B8b-AMD-05 immutability & live final co-lane custody (7/7 git == scratch == sha256)
+    amd5 = loads_strict_json((HERE / "amendment_05.json").read_text(encoding="utf-8"))
+    assert amd5["amendment_id"] == "B8b-AMD-05"
+    assert amd5["additive_only_no_base_mutation"] is True
+    assert hashlib.sha256((HERE / "design_gate.json").read_bytes()).hexdigest() == amd5["base_design_gate_sha256"]
+    assert hashlib.sha256((HERE / "verdict.py").read_bytes()).hexdigest() == amd5["base_verdict_py_sha256"]
+    for idx in range(1, 5):
+        assert hashlib.sha256((HERE / f"amendment_0{idx}.json").read_bytes()).hexdigest() == amd5[
+            f"prior_amendment_0{idx}_sha256"
+        ]
+    repo_root = HERE.parents[1]
+    scratch_root = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+    has_git = (repo_root / ".git").exists()
+    for slot, info in amd5["co_lane_final_upstream_pins"].items():
+        if has_git:
+            res = verify_git_and_scratch_custody(
+                repo_root=repo_root,
+                scratch_root=scratch_root,
+                commit_ref=info["commit_ref"],
+                repo_relpath=info["repo_relpath"],
+                scratch_relpath=info["scratch_relpath"],
+                expected_sha256=info["sha256"],
+            )
+            assert res["custody_verified"] is True, f"AMD-05 custody failed for {slot}"
+        else:
+            sp = scratch_root / info["scratch_relpath"]
+            assert sp.exists() and hashlib.sha256(sp.read_bytes()).hexdigest() == info["sha256"]
+
+    # #4616 / #4625 / #4651 / #4666 / #4668: conservative tube face & radial energy barriers (isotropic + signed Schur)
+    iso_ok = certify_conservative_tube_energy_barriers_exact(V0=1, E0=Fraction(1, 2), d_radius=Fraction(1, 4), kappa_iso=1, Q_iso=4)
+    assert iso_ok["barrier_certified"] is True
+    assert iso_ok["a_sq_minus_d2_Q_exact"] == Fraction(33, 1024)
+    assert iso_ok["s_proc_lambda_exact"] == Fraction(15, 2)
+    assert iso_ok["margin_exact"] == Fraction(33, 1088)
+    iso_edge = certify_conservative_tube_energy_barriers_exact(V0=1, E0=Fraction(17, 32), d_radius=Fraction(1, 4), kappa_iso=1, Q_iso=4)
+    assert iso_edge["barrier_certified"] is False
+    iso_neg = certify_conservative_tube_energy_barriers_exact(V0=1, E0=2, d_radius=Fraction(1, 4), kappa_iso=1, Q_iso=4)
+    assert iso_neg["barrier_certified"] is False
+
+    # Signed radial multiplier (#4666 & #4668): lam < 0 refused on axial_disk, certified on radial_sphere!
+    with pytest.raises(ValueError, match="axial_disk S-procedure requires s_proc_lambda >= 0"):
+        certify_conservative_tube_energy_barriers_exact(
+            V0=2, E0=2, d_radius=Fraction(1, 2), K_mat=[[1, 0], [0, 100]], H0_spec=[[1, 0], [0, 1]], F_vec=[0, 2],
+            s_proc_lambda=Fraction(-1, 2), boundary_type="axial_disk",
+        )
+    rad_4668 = certify_conservative_tube_energy_barriers_exact(
+        V0=2, E0=2, d_radius=Fraction(1, 2), K_mat=[[1, 0], [0, 100]], H0_spec=[[1, 0], [0, 1]], F_vec=[0, 2],
+        s_proc_lambda=Fraction(-1, 2), boundary_type="radial_sphere",
+    )
+    assert rad_4668["barrier_certified"] is True
+    assert rad_4668["margin_exact"] == Fraction(135, 3184)
+
+    rad_4666 = certify_conservative_tube_energy_barriers_exact(
+        V0=2, E0=Fraction(21, 10), d_radius=Fraction(1, 2), K_mat=[[1, 0], [0, 100]], H0_spec=[[1, 0], [0, 1]], F_vec=[0, 2],
+        s_proc_lambda=Fraction(-99, 100), boundary_type="radial_sphere",
+    )
+    assert rad_4666["barrier_certified"] is True
+    assert rad_4666["margin_exact"] == Fraction(28119, 7920800)

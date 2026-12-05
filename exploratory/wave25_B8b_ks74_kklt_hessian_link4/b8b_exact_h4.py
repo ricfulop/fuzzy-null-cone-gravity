@@ -617,6 +617,9 @@ def certify_divisor_coord_fourier_isolation_exact(
     T_forced: Any | None = None,
     u0_forced: Any = Fraction(0),
     u_budget_forced: Any | None = None,
+    y0_H0_sq_forced: Any | None = None,
+    ydot0_G_sq_forced: Any | None = None,
+    d_tube_nonlinear: Any | None = None,
 ) -> dict[str, Any]:
     """100% Exact-Fraction, Divisor-Coordinate, Sqrt-Free Fixed-Saxion H4 Certificate (#4170/#4174/#4193)."""
     G_f = _normalize_exact_matrix(G_metric, require_square=True, require_symmetric=True, name="G_metric")
@@ -737,14 +740,18 @@ def certify_divisor_coord_fourier_isolation_exact(
 
     B_gronwall: Fraction | None = None
     forced_u_upper_exact: Fraction | None = None
+    linearized_axis_response_pass = False
+    nonlinear_tube_bootstrap_pass = False
+    nonlinear_tube_certificate: dict[str, Any] | None = None
     finite_time_trajectory_certified = False
     if s_variation_L1 is not None and lmi_pass and delta_H < 1:
         s_var_q = to_exact_fraction(s_variation_L1)
         if s_var_q < 0:
             raise ValueError("s_variation_L1 must be non-negative")
         B_gronwall = (L_s_hat * s_var_q) / (Fraction(1) - delta_H)
-    if T_forced is not None or u_budget_forced is not None:
-        # Finite-time forced spectator response gate (#4170/#4174/#4193): 100% exact rational exp(B/2) & strict containment!
+    if T_forced is not None or u_budget_forced is not None or y0_H0_sq_forced is not None or ydot0_G_sq_forced is not None:
+        # Finite-time spectator trajectory gate (#4170/#4174/#4193/#4478):
+        # requires BOTH linearized axis-response bound AND nonlinear Fourier tube bootstrap on the same potential!
         if T_forced is None or s_variation_L1 is None or u_budget_forced is None:
             reasons.append("incomplete_finite_time_trajectory_specification")
         elif B_gronwall is None or delta_H >= 1:
@@ -755,12 +762,112 @@ def certify_divisor_coord_fourier_isolation_exact(
             u_bud_q = to_exact_fraction(u_budget_forced)
             if T_q < 0 or u0_q < 0 or u_bud_q <= 0:
                 raise ValueError("Require T_forced >= 0, u0_forced >= 0, u_budget_forced > 0")
+            if (y0_H0_sq_forced is None) != (ydot0_G_sq_forced is None):
+                raise ValueError("Provide both y0_H0_sq_forced and ydot0_G_sq_forced, or neither")
+            if y0_H0_sq_forced is not None:
+                y0_sq_q = to_exact_fraction(y0_H0_sq_forced)
+                ydot0_sq_q = to_exact_fraction(ydot0_G_sq_forced)
+                if y0_sq_q < 0 or ydot0_sq_q < 0:
+                    raise ValueError("Initial squared energy components must be non-negative")
+                if u0_q == 0 and (y0_sq_q > 0 or ydot0_sq_q > 0):
+                    u0_q = rational_sqrt_upper(y0_sq_q + ydot0_sq_q, bits=60)
+                elif y0_sq_q + ydot0_sq_q > u0_q * u0_q:
+                    raise ValueError("y0_H0_sq_forced + ydot0_G_sq_forced exceeds u0_forced^2")
+            else:
+                # Conservative worst-case split: y0_H0^2 <= u0^2 and 2U(0) + ydot0_G^2 <= kappa_hi * u0^2 (since kappa_hi >= 1)
+                y0_sq_q = u0_q * u0_q
+                ydot0_sq_q = Fraction(0)
+
             exp_hi = rational_exp_upper_exact(B_gronwall / 2)
             forced_u_upper_exact = exp_hi * (u0_q + T_q * R_force)
             if (forced_u_upper_exact * forced_u_upper_exact) >= (Fraction(1) - delta_H) * (u_bud_q * u_bud_q):
                 reasons.append("finite_time_spectator_response_budget_exceeded")
             else:
-                finite_time_trajectory_certified = True
+                linearized_axis_response_pass = True
+
+            # Bind exact nonlinear Fourier tube curvature + bootstrap directly to the same merged terms (#4478)!
+            if n == 1:
+                nonlinear_tube_bootstrap_pass = True
+            else:
+                d_eval = to_exact_fraction(d_tube_nonlinear) if d_tube_nonlinear is not None else u_bud_q
+                if d_eval <= 0 or d_eval > u_bud_q:
+                    raise ValueError("d_tube_nonlinear must satisfy 0 < d_tube_nonlinear <= u_budget_forced")
+
+                harmonic_terms_tube: list[tuple[Any, ...]] = []
+                deriv_terms_tube: list[tuple[Any, ...]] = []
+                for q_tup, c, s in merged:
+                    q = list(q_tup)
+                    p = [_vec_dot(bcol, q) for bcol in B_perp_cols]
+                    if all(x == 0 for x in p):
+                        continue
+                    qv = _vec_dot(q, v)
+                    if qv == 0:
+                        # Exact s-independent spectator term: A = -c (cos), B = -s (signed sin)
+                        harmonic_terms_tube.append((p, abs(c), -s, True))
+                    else:
+                        amp = rational_sqrt_upper(c * c + s * s, bits=40)
+                        harmonic_terms_tube.append((p, amp, amp, False))
+                        d_amp = abs(qv) * amp
+                        deriv_terms_tube.append((p, d_amp, d_amp, False))
+
+                # For exact trivial equilibrium (y0=0, ydot0=0, R_force=0 -> y(t) == 0 identically),
+                # constructively find d_cert <= d_eval where kappa_lo(d_cert) > 0; otherwise test d_eval directly.
+                d_cert = d_eval
+                curv_res = certify_fourier_tube_curvature_bounds_exact(
+                    H_perp_0,
+                    d_cert,
+                    harmonic_terms_tube,
+                    axis_delta_H0=delta_H,
+                    axis_deriv_L0=L_s_hat,
+                    axis_deriv_terms=deriv_terms_tube,
+                )
+                if y0_sq_q == 0 and ydot0_sq_q == 0 and R_force == 0 and not curv_res["kappa_positive"]:
+                    for _ in range(120):
+                        d_cert = d_cert / 2
+                        curv_res = certify_fourier_tube_curvature_bounds_exact(
+                            H_perp_0,
+                            d_cert,
+                            harmonic_terms_tube,
+                            axis_delta_H0=delta_H,
+                            axis_deriv_L0=L_s_hat,
+                            axis_deriv_terms=deriv_terms_tube,
+                        )
+                        if curv_res["kappa_positive"]:
+                            break
+
+                if not curv_res["kappa_positive"]:
+                    nonlinear_tube_certificate = {
+                        "d_radius_evaluated": d_cert,
+                        "curvature": curv_res,
+                        "bootstrap": None,
+                        "passed": False,
+                    }
+                    reasons.append("nonlinear_spectator_tube_curvature_nonpositive")
+                else:
+                    kappa_hi = Fraction(1) + delta_H + curv_res["curvature_tube_change_exact"]
+                    boot_res = certify_nonlinear_spectator_tube_bootstrap_exact(
+                        d_radius=d_cert,
+                        kappa_lo=curv_res["kappa_lo_exact"],
+                        L_tube=curv_res["L_tube_exact"],
+                        s_variation_L1=s_var_q,
+                        T_duration=T_q,
+                        R_force_sq_upper=R_force * R_force,
+                        y0_H0_sq=y0_sq_q,
+                        ydot0_G_sq=ydot0_sq_q,
+                        kappa_hi=kappa_hi,
+                    )
+                    nonlinear_tube_certificate = {
+                        "d_radius_evaluated": d_cert,
+                        "curvature": curv_res,
+                        "bootstrap": boot_res,
+                        "passed": bool(boot_res["no_exit_certified"]),
+                    }
+                    if boot_res["no_exit_certified"]:
+                        nonlinear_tube_bootstrap_pass = True
+                    else:
+                        reasons.append("nonlinear_spectator_tube_bootstrap_failed")
+
+            finite_time_trajectory_certified = bool(linearized_axis_response_pass and nonlinear_tube_bootstrap_pass)
 
     isolated = len(reasons) == 0
     return {
@@ -776,6 +883,9 @@ def certify_divisor_coord_fourier_isolation_exact(
         "lmi_positivity_pass": lmi_pass,
         "B_gronwall_exact": B_gronwall,
         "forced_u_upper_exact": forced_u_upper_exact,
+        "linearized_axis_response_pass": linearized_axis_response_pass,
+        "nonlinear_tube_bootstrap_pass": nonlinear_tube_bootstrap_pass,
+        "nonlinear_tube_certificate": nonlinear_tube_certificate,
         "finite_time_trajectory_certified": finite_time_trajectory_certified,
         "fixed_saxion_potential_isolated": isolated,
         "failure_reasons": reasons,
@@ -1589,12 +1699,286 @@ def certify_centered_binomial_bucket_quadrature_exact(
     deriv_sq = max(_f(u) for u in cand_u)
     return {
         "exact_fraction_zero_sqrt": True,
+        "conditional_on_certified_anchor_and_spacing": True,
+        "decisive_certificate": False,
         "order_n": order_n,
         "u_max_exact": u_max,
         "variation_sq_upper_exact": var_sq,
         "variation_upper_rational": rational_sqrt_upper(var_sq, bits=60),
         "derivative_sq_upper_exact": deriv_sq,
         "derivative_upper_rational": rational_sqrt_upper(deriv_sq, bits=60),
+    }
+
+
+def certify_binomial_bucket_from_terms_exact(
+    G: list[list[Any]],
+    v_approx: list[Any],
+    bucket_terms: list[tuple[list[Any], Any]],
+    q_anchor: list[Any],
+    dq_step: list[Any],
+    order_n: int,
+    L_max: Any,
+    sin_upper: Any,
+    cos_lower: Any,
+    anchor_freq_upper: Any | None = None,
+    spacing_d_upper: Any | None = None,
+) -> dict[str, Any]:
+    """Verify exact merged signed centered-binomial progression + angle-cone anchor before quadrature (#4328/#4330)."""
+    if type(order_n) is not int or order_n < 1:
+        raise ValueError(f"order_n must be native int >= 1, got {order_n!r}")
+    G_f = _normalize_exact_matrix(G, require_square=True, require_symmetric=True, name="G")
+    dim = len(G_f)
+    if not mat_is_exact_spd(G_f):
+        raise ValueError("G must be exact SPD")
+    v = _normalize_exact_vector(v_approx, expected_len=dim, require_nonzero=True, name="v_approx")
+    q_star = _normalize_exact_vector(q_anchor, expected_len=dim, name="q_anchor")
+    dq = _normalize_exact_vector(dq_step, expected_len=dim, require_nonzero=True, name="dq_step")
+    L = to_exact_fraction(L_max)
+    if L < 0:
+        raise ValueError("Require L_max >= 0")
+
+    # Certify or derive anchor_freq_upper on angle cone (#4110/#4330)
+    cone_anchor = certify_angle_cone_anchor_upper_exact(G_f, v, q_star, sin_upper, anchor_freq_upper)
+    if anchor_freq_upper is None:
+        w_star_hi = cone_anchor["derived_anchor_upper_rational"]
+    else:
+        if cone_anchor["anchor_upper_certified"] is not True:
+            raise ValueError(
+                f"Supplied anchor_freq_upper={anchor_freq_upper!r} fails exact angle-cone upper bound (#4330)"
+            )
+        w_star_hi = to_exact_fraction(anchor_freq_upper)
+
+    # Merge duplicate charges in divisor coordinates
+    merged: dict[tuple[Fraction, ...], Fraction] = defaultdict(Fraction)
+    for q_raw, B_raw in bucket_terms:
+        qj = tuple(_normalize_exact_vector(q_raw, expected_len=dim, name="bucket_q"))
+        merged[qj] += to_exact_fraction(B_raw)
+    merged_nz = {q: b for q, b in merged.items() if b != 0}
+    if not merged_nz:
+        return {
+            "exact_fraction_zero_sqrt": True,
+            "binomial_pattern_verified": True,
+            "order_n": order_n,
+            "variation_sq_upper_exact": Fraction(0),
+            "derivative_sq_upper_exact": Fraction(0),
+            "certified_anchor_freq_upper": w_star_hi,
+        }
+
+    # Check exact centered arithmetic progression q_k = q_star + (k - n/2) * dq & signed binomial weights (-1)^(n-k) C(n,k) B
+    expected_qs = [
+        tuple(q_star[i] + Fraction(2 * k - order_n, 2) * dq[i] for i in range(dim))
+        for k in range(order_n + 1)
+    ]
+    if set(merged_nz.keys()) != set(expected_qs):
+        raise ValueError("Bucket charges do not match exact centered arithmetic progression (#4328)")
+    B_base = merged_nz[expected_qs[order_n]]
+    for k, qk in enumerate(expected_qs):
+        expected_bk = ((-1) ** (order_n - k)) * math.comb(order_n, k) * B_base
+        if merged_nz[qk] != expected_bk:
+            raise ValueError(
+                f"Bucket coefficient at progression step {k} fails exact signed binomial match (#4328)"
+            )
+
+    d_cone = certify_angle_cone_anchor_upper_exact(G_f, v, dq, sin_upper, spacing_d_upper)
+    if spacing_d_upper is None:
+        d_hi = d_cone["derived_anchor_upper_rational"]
+    else:
+        if d_cone["anchor_upper_certified"] is not True:
+            raise ValueError(
+                f"Supplied spacing_d_upper={spacing_d_upper!r} fails exact angle-cone upper bound (#4485)"
+            )
+        d_hi = to_exact_fraction(spacing_d_upper)
+    quad = certify_centered_binomial_bucket_quadrature_exact(order_n, abs(B_base), w_star_hi, d_hi, L)
+    quad["conditional_on_certified_anchor_and_spacing"] = False
+    quad["decisive_certificate"] = True
+    quad["binomial_pattern_verified"] = True
+    quad["certified_anchor_freq_upper"] = w_star_hi
+    quad["certified_spacing_upper"] = d_hi
+    return quad
+
+
+def certify_nonuniform_higher_order_bucket_exact(
+    G: list[list[Any]],
+    v_approx: list[Any],
+    bucket_terms: list[tuple[list[Any], Any]],
+    q_anchor: list[Any],
+    order_n: int,
+    L_max: Any,
+    sin_upper: Any,
+    cos_lower: Any,
+    anchor_freq_upper: Any | None = None,
+) -> dict[str, Any]:
+    """Nonuniform order-n Taylor integral bucket fallback when sum B_j (q_j - q_*)^(otimes k) == 0 for k < n (#4351)."""
+    from itertools import combinations_with_replacement
+
+    if type(order_n) is not int or order_n < 1:
+        raise ValueError(f"order_n must be native int >= 1, got {order_n!r}")
+    G_f = _normalize_exact_matrix(G, require_square=True, require_symmetric=True, name="G")
+    dim = len(G_f)
+    if not mat_is_exact_spd(G_f):
+        raise ValueError("G must be exact SPD")
+    v = _normalize_exact_vector(v_approx, expected_len=dim, require_nonzero=True, name="v_approx")
+    q_star = _normalize_exact_vector(q_anchor, expected_len=dim, name="q_anchor")
+    L = to_exact_fraction(L_max)
+    if L < 0:
+        raise ValueError("Require L_max >= 0")
+
+    cone_anchor = certify_angle_cone_anchor_upper_exact(G_f, v, q_star, sin_upper, anchor_freq_upper)
+    if anchor_freq_upper is None:
+        w_star_hi = cone_anchor["derived_anchor_upper_rational"]
+    else:
+        if cone_anchor["anchor_upper_certified"] is not True:
+            raise ValueError(
+                f"Supplied anchor_freq_upper={anchor_freq_upper!r} fails exact angle-cone upper bound (#4351)"
+            )
+        w_star_hi = to_exact_fraction(anchor_freq_upper)
+
+    merged: dict[tuple[Fraction, ...], Fraction] = defaultdict(Fraction)
+    for q_raw, B_raw in bucket_terms:
+        qj = tuple(_normalize_exact_vector(q_raw, expected_len=dim, name="bucket_q"))
+        merged[qj] += to_exact_fraction(B_raw)
+    entries = [(list(q), b) for q, b in merged.items() if b != 0]
+
+    # Verify exact divisor-coordinate moments T_k = sum B_j (q_j - q_*)^{otimes k} == 0 for k = 0..order_n-1
+    offsets = [([q[i] - q_star[i] for i in range(dim)], b) for q, b in entries]
+    for k in range(order_n):
+        if k == 0:
+            if sum((b for _, b in offsets), Fraction(0)) != 0:
+                raise ValueError("Nonzero 0-th moment tensor T_0 (#4351)")
+        else:
+            for idx_tup in combinations_with_replacement(range(dim), k):
+                acc = Fraction(0)
+                for dq, b in offsets:
+                    prod = b
+                    for idx in idx_tup:
+                        prod *= dq[idx]
+                    acc += prod
+                if acc != 0:
+                    raise ValueError(f"Nonzero divisor-coordinate moment tensor T_{k} at {idx_tup} (#4351)")
+
+    D_n = Fraction(0)
+    for dq, b in offsets:
+        dj = certify_angle_cone_anchor_upper_exact(G_f, v, dq, sin_upper)["derived_anchor_upper_rational"]
+        D_n += abs(b) * (dj**order_n)
+
+    fact_n = Fraction(math.factorial(order_n))
+    fact_nm1 = Fraction(math.factorial(order_n - 1))
+    norm_upper = (L**order_n) * D_n / fact_n
+    deriv_upper = w_star_hi * norm_upper + (L ** (order_n - 1)) * D_n / fact_nm1
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "order_n": order_n,
+        "moments_0_to_n_minus_1_zero": True,
+        "certified_anchor_freq_upper": w_star_hi,
+        "D_n_exact": D_n,
+        "bucket_norm_upper": norm_upper,
+        "derivative_upper": deriv_upper,
+    }
+
+
+def certify_cosine_even_moment_and_chebyshev_tube_exact(
+    cosine_terms: list[tuple[list[Any], Any]],
+    H0_spec: list[list[Any]],
+    d_radius: Any,
+    max_even_m: int = 3,
+) -> dict[str, Any]:
+    """Exact sqrt-free even-moment T_4=...=T_{2m}=0 cosine tube bound + 1D Chebyshev-u factorization (#4288/#4337/#4363).
+
+    Models V(y) = sum_j C_j cos(p_j^T y), so H(y) = sum_j (-C_j) p_j p_j^T cos(p_j^T y).
+    """
+    from itertools import combinations_with_replacement
+
+    if type(max_even_m) is not int or max_even_m < 2:
+        raise ValueError("max_even_m must be native int >= 2")
+    H0_f = _normalize_exact_matrix(H0_spec, require_square=True, require_symmetric=True, name="H0_spec")
+    dim = len(H0_f)
+    if not mat_is_exact_spd(H0_f):
+        raise ValueError("H0_spec must be exact SPD")
+    d = to_exact_fraction(d_radius)
+    if d < 0:
+        raise ValueError("d_radius must be non-negative")
+    d2 = d * d
+
+    norm_terms: list[tuple[list[Fraction], Fraction, Fraction]] = []
+    for p_raw, c_raw in cosine_terms:
+        p = _normalize_exact_vector(p_raw, expected_len=dim, name="p_spec")
+        c = to_exact_fraction(c_raw)
+        ell = _vec_dot(p, rational_solve(H0_f, p))
+        norm_terms.append((p, c, ell))
+
+    # Check consecutive vanishing even moment tensors T_4, T_6, ..., T_{2m}
+    vanishing_m = 1
+    for m_ord in range(2, max_even_m + 1):
+        deg = 2 * m_ord
+        all_zero = True
+        for idx_tup in combinations_with_replacement(range(dim), deg):
+            acc = Fraction(0)
+            for p, c, _ in norm_terms:
+                prod = c
+                for idx in idx_tup:
+                    prod *= p[idx]
+                acc += prod
+            if acc != 0:
+                all_zero = False
+                break
+        if all_zero:
+            vanishing_m = m_ord
+        else:
+            break
+
+    # Exact sqrt-free relative shift bound: (d^(2m)/(2m)!) sum |C_j| ell_j^(m+1) (#4288/#4337)
+    even_moment_rel_bound: Fraction | None = None
+    if vanishing_m >= 2:
+        fact_2m = Fraction(math.factorial(2 * vanishing_m))
+        even_moment_rel_bound = (
+            (d ** (2 * vanishing_m))
+            * sum((abs(c) * (ell ** (vanishing_m + 1)) for _, c, ell in norm_terms), Fraction(0))
+            / fact_2m
+        )
+
+    # 1D commensurate Chebyshev-u factorization H(y) = sum (-C_j k_j^2) T_{k_j}(1 - u), u = 1 - cos y (#4363)
+    cheb_poly_u: list[Fraction] | None = None
+    cheb_abs_bound: Fraction | None = None
+    cheb_rel_bound: Fraction | None = None
+    if dim == 1 and all(p[0].denominator == 1 and p[0] >= 0 for p, _, _ in norm_terms):
+        max_k = max((int(p[0]) for p, _, _ in norm_terms), default=0)
+        # Build exact Chebyshev T_k(1 - u) polynomials in u
+        T_u: list[list[Fraction]] = [[Fraction(1)]]
+        if max_k >= 1:
+            T_u.append([Fraction(1), Fraction(-1)])
+        for k in range(2, max_k + 1):
+            prev1 = T_u[k - 1]
+            prev2 = T_u[k - 2]
+            cur = [Fraction(0)] * (k + 1)
+            for deg_i, val in enumerate(prev1):
+                cur[deg_i] += 2 * val
+                cur[deg_i + 1] -= 2 * val
+            for deg_i, val in enumerate(prev2):
+                cur[deg_i] -= val
+            T_u.append(cur)
+
+        poly = [Fraction(0)] * (max_k + 1)
+        for p, c, _ in norm_terms:
+            k_int = int(p[0])
+            weight = (-c) * (k_int * k_int)
+            for deg_i, val in enumerate(T_u[k_int]):
+                poly[deg_i] += weight * val
+        while len(poly) > 1 and poly[-1] == 0:
+            poly.pop()
+        cheb_poly_u = poly
+        # u = 1 - cos(y) <= min(2, y^2 / 2), where y^2 = d^2 / H0_spec[0][0]
+        y_sq_max = d2 / H0_f[0][0]
+        u_max = min(Fraction(2), y_sq_max / 2)
+        cheb_abs_bound = sum((abs(poly[r]) * (u_max**r) for r in range(1, len(poly))), Fraction(0))
+        cheb_rel_bound = cheb_abs_bound / H0_f[0][0]
+
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "highest_consecutive_vanishing_even_m": vanishing_m,
+        "even_moment_rel_bound_exact": even_moment_rel_bound,
+        "chebyshev_poly_u_exact": cheb_poly_u,
+        "chebyshev_abs_bound_exact": cheb_abs_bound,
+        "chebyshev_rel_bound_exact": cheb_rel_bound,
     }
 
 
@@ -1785,6 +2169,110 @@ def certify_fourier_tube_curvature_bounds_exact(
         "kappa_positive": bool(kappa_lo_cert > 0),
         "L_tube_exact": L_tube_cert,
         "deriv_tube_info": deriv_info,
+    }
+
+
+def certify_conservative_tube_energy_barriers_exact(
+    V0: Any,
+    E0: Any,
+    d_radius: Any,
+    *,
+    K_mat: list[list[Any]] | None = None,
+    H0_spec: list[list[Any]] | None = None,
+    F_vec: list[Any] | None = None,
+    s_proc_lambda: Any | None = None,
+    boundary_type: str = "axial_disk",
+    kappa_iso: Any | None = None,
+    Q_iso: Any | None = None,
+) -> dict[str, Any]:
+    """Exact-Fraction, Sqrt-Free Conservative Tube Face & Radial Energy Barriers (#4613/#4616/#4625/#4651/#4666/#4668).
+
+    Supports BOTH:
+      1) Anisotropic S-procedure Schur check on quadratic minorant V0 + F^T y + y^T K y / 2:
+         - boundary_type == "axial_disk" (y^T H0 y <= d^2): requires s_proc_lambda >= 0 AND K + lam*H0 exact SPD!
+         - boundary_type == "radial_sphere" (y^T H0 y == d^2): allows signed s_proc_lambda (any sign, since
+           lam*(y^T H0 y - d^2)/2 == 0 on the sphere!) AND K + lam*H0 exact SPD!
+         Certifies V0 - (lam*d^2)/2 - (F^T (K + lam*H0)^{-1} F)/2 > E0.
+      2) Isotropic closed-form face/radial witness (#4616/#4625): given kappa_iso > 0, Q_iso = F^T H0^{-1} F >= 0,
+         uses exact sqrt-free boundary test a = V0 + kappa d^2 / 2 - E0 > 0 and a^2 > d^2 Q (when Q > kappa^2 d^2),
+         emitting explicit rational S-procedure multiplier lam = a/d^2 - kappa > 0 and exact margin (a^2 - d^2 Q)/(2a).
+    """
+    if boundary_type not in ("axial_disk", "radial_sphere"):
+        raise ValueError(f"boundary_type must be 'axial_disk' or 'radial_sphere', got {boundary_type!r}")
+    v0 = to_exact_fraction(V0)
+    e0 = to_exact_fraction(E0)
+    d = to_exact_fraction(d_radius)
+    if d <= 0:
+        raise ValueError("d_radius must be strictly positive")
+    d2 = d * d
+
+    if K_mat is not None or H0_spec is not None or F_vec is not None:
+        if K_mat is None or H0_spec is None or F_vec is None or s_proc_lambda is None:
+            raise ValueError("Anisotropic Schur check requires K_mat, H0_spec, F_vec, and s_proc_lambda")
+        K_f = _normalize_exact_matrix(K_mat, require_square=True, require_symmetric=True, name="K_mat")
+        H0_f = _normalize_exact_matrix(H0_spec, require_square=True, require_symmetric=True, name="H0_spec")
+        dim = len(K_f)
+        if len(H0_f) != dim:
+            raise ValueError("K_mat and H0_spec dimension mismatch")
+        if not mat_is_exact_spd(H0_f):
+            raise ValueError("H0_spec must be exact SPD")
+        F_f = _normalize_exact_vector(F_vec, expected_len=dim, name="F_vec")
+        lam = to_exact_fraction(s_proc_lambda)
+        if boundary_type == "axial_disk" and lam < 0:
+            raise ValueError("axial_disk S-procedure requires s_proc_lambda >= 0 (#4666/#4668)")
+        M_mat = [[K_f[i][j] + lam * H0_f[i][j] for j in range(dim)] for i in range(dim)]
+        if not mat_is_exact_spd(M_mat):
+            return {
+                "exact_fraction_zero_sqrt": True,
+                "mode": "anisotropic_schur",
+                "boundary_type": boundary_type,
+                "s_proc_lambda_exact": lam,
+                "shifted_matrix_spd": False,
+                "barrier_certified": False,
+                "margin_exact": None,
+            }
+        quad_pen = _vec_dot(F_f, rational_solve(M_mat, F_f))
+        margin = v0 - (lam * d2) / 2 - quad_pen / 2 - e0
+        return {
+            "exact_fraction_zero_sqrt": True,
+            "mode": "anisotropic_schur",
+            "boundary_type": boundary_type,
+            "s_proc_lambda_exact": lam,
+            "shifted_matrix_spd": True,
+            "margin_exact": margin,
+            "barrier_certified": bool(margin > 0),
+        }
+
+    # Isotropic closed-form branch (#4616 / #4625)
+    if kappa_iso is None or Q_iso is None:
+        raise ValueError("Provide either (K_mat, H0_spec, F_vec, s_proc_lambda) or (kappa_iso, Q_iso)")
+    kap = to_exact_fraction(kappa_iso)
+    Q = to_exact_fraction(Q_iso)
+    if kap <= 0 or Q < 0:
+        raise ValueError("Require kappa_iso > 0 and Q_iso >= 0")
+    if Q <= (kap * kap) * d2:
+        margin = v0 - Q / (2 * kap) - e0
+        return {
+            "exact_fraction_zero_sqrt": True,
+            "mode": "isotropic_interior",
+            "boundary_type": boundary_type,
+            "s_proc_lambda_exact": Fraction(0),
+            "margin_exact": margin,
+            "barrier_certified": bool(margin > 0),
+        }
+    a = v0 + (kap * d2) / 2 - e0
+    strict_ok = bool(a > 0 and (a * a > d2 * Q))
+    lam_witness = (a / d2) - kap if strict_ok else None
+    s_proc_margin = (a * a - d2 * Q) / (2 * a) if strict_ok else None
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "mode": "isotropic_boundary",
+        "boundary_type": boundary_type,
+        "a_exact": a,
+        "a_sq_minus_d2_Q_exact": a * a - d2 * Q,
+        "s_proc_lambda_exact": lam_witness,
+        "margin_exact": s_proc_margin,
+        "barrier_certified": strict_ok,
     }
 
 
