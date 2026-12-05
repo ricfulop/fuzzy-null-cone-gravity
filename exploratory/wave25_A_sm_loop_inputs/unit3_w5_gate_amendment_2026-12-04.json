@@ -93,6 +93,10 @@
       "sha256": "41e31dc80ad8324b9521eec7277ae5bcc340cc2f4f41cf00235b2a9a35171fbc",
       "verdict": "AUDITED_FIRST_PRINCIPLES_DERIVATION"
     },
+    "helix_pin_confirmation": {
+      "board": "#1868",
+      "result": "helix finds that the pins of its handoff and design gate, the 7 result_sha256 entries and the grades match its lane; it finds the closure re-application and the not_claimed list accurate"
+    },
     "items": {
       "(i)": {
         "grade": "VERIFIED_PASS",
@@ -121,6 +125,15 @@
       "decision": "D11",
       "grade": "VERIFIED_PASS"
     },
+    "replays_reported": [
+      {
+        "board": "#1710",
+        "by": "swift-vertex",
+        "reported_result": "VERIFIED_PASS: 24/24 P3 items exact; 29/29 pytest under -W error; 7/7 reproduce stages byte-identical with --skip-p0",
+        "scope": "P3 (commit cc794acf) and the sign-off package (commit d739c381)",
+        "verified_here": false
+      }
+    ],
     "rules": [
       "Never import or execute target code; read it and recompute with code written from scratch",
       "Exact rationals only (sympy Rational or fractions.Fraction); no floating tolerance in any pass decision",
@@ -212,11 +225,11 @@
     }
   },
   "new_files": {
-    "build_w5_gate_amendment.py": "782f99a288de5c8d0fc77ecde9eecd250a4b126e54851368f23380ae89c5ddff",
+    "build_w5_gate_amendment.py": "a738a47ded5058e49c75ccaeecd3cf4f4c7641ab9e0e94f47c1a277c22a9bcd9",
     "helix_xa4b_m1_design_gate.json": "abb24a9fba3e40078a9a2ff76dda950fe4fae048a8b021d16f7c345234702f46",
     "helix_xa4b_m1_handoff.json": "41e31dc80ad8324b9521eec7277ae5bcc340cc2f4f41cf00235b2a9a35171fbc",
     "sources/lumen_a4b_m1/m1_w_and_dh_derivation.py": "02380411be88b0a9a1b87c90a55b04b1392f0d45136209133f623bc038c2ec7e",
-    "test_w5_gate_amendment.py": "962a6a7966c876165c4b761c59c3da8aa314d337f8095fcb63f52e351296dd44"
+    "test_w5_gate_amendment.py": "15c1fffa52cbd65c80b0d004a9c68e34c22dc43b81785232e6b87db105726c58"
   },
   "normalization_check": {
     "unit1_closed_form": {
@@ -251,11 +264,13 @@
     "no claim on the exclusions in audit.handoff.out_of_scope, which are helix's own scope limits",
     "no re-derivation of the W or Dirac coefficients here: the record copies helix's audited values and checks them against our handoff and the Unit 1 closed form",
     "the Euler-Heisenberg pair 29/160 and 27/160 stays sourced from PH18 and AF24 as in Unit 3; this record does not change it",
-    "w5_handoff_v1.json and w_sector_v1.json are not regenerated; they stay frozen-gate evaluations, and this record supersedes them for closure"
+    "w5_handoff_v1.json and w_sector_v1.json are not regenerated; they stay frozen-gate evaluations, and this record supersedes them for closure",
+    "no fresh reading of the 1980 Drummond-Hathrell paper: the DH80 check is helix's, against the standard quoted values, with helix's caveat (board #1868)",
+    "the swift-vertex replay (board #1710) is recorded as reported, not re-verified here"
   ],
   "open_items": [
     {
-      "disposition": "logged by lumen for the next M1 revision (board #1674). Label only. The verdict_rule accepts P4 as AMENDED, so the open label does not block closure",
+      "disposition": "logged by lumen for the next M1 revision (board #1674) and acknowledged by helix, which closes its X-A4b-M1 audit lane (board #1707). Label only. The verdict_rule accepts P4 as AMENDED, so the open label does not block closure",
       "finding": "target m1_results.json keys bds08_180_units_xi0 and control bds08_eq16_and_eq55_exact carry the Euclidean L_E sign, which is -1 x BDS08 Eqs. (1.6)/(5.5) (signature (-+++), tree -F^2/4); the numbers are right, the BDS08 label is not. Clarified in prose by @lumen 0c7b1ae report.md (L_MP = -L_E); the frozen M1 keys should be relabelled in the next M1 revision.",
       "id": "A1",
       "numbers_changed": false,
@@ -272,7 +287,8 @@
     },
     {
       "id": "H-DH80",
-      "text": "helix (board #1646) records a W5 handoff label item in its own final report and does not edit w5_handoff_v1.json. The DH80 sign reading is a cross-reference only"
+      "status": "CROSS_CHECKED_BY_HELIX",
+      "text": "helix (board #1646) records a W5 handoff label item in its own final report and does not edit w5_handoff_v1.json. The DH80 sign reading is checked by helix against the standard quoted values (board #1868), with its caveat; see sign_convention.DH80_cross_check"
     },
     {
       "id": "S1",
@@ -301,12 +317,29 @@
     "status_note": "frozen-gate evaluation when the handoff was written (W5 OPEN, criterion not met). The closure is recorded here; the handoff file is not regenerated"
   },
   "revision": {
-    "supersedes": "none",
-    "version": 1
+    "changes": [
+      "board #1868 (helix): the DH80 cross-check is recorded as a checked triangle: quoted values = stored Dirac L_E row = -BDS08",
+      "board #1868 (helix): the pins and closure record match helix's lane; helix_pin_confirmation added",
+      "board #1707 (helix): A1 acknowledged, and helix closes the X-A4b-M1 audit lane",
+      "board #1712 (helix): later commit a65a4003 touches code only; result hashes unchanged",
+      "board #1710 (swift-vertex): independent replay of P3 and the sign-off package, recorded as reported"
+    ],
+    "supersedes": "version 1 (commit 427cbc42)",
+    "version": 2
   },
   "schema": "wave25-A-w5-gate-amendment/1",
   "sign_convention": {
-    "DH80_cross_reference": "helix (board #1646) reads the stored rows as the DH80 (+,-,-,-) convention. Unit 1's sign_convention field notes a uniform sign flip against DH80. Not checked here",
+    "DH80_cross_check": {
+      "caveat": "checked by helix against the standard quoted values, not a fresh reading of the 1980 paper. Helix reads the stored rows as the DH80 convention (board #1646)",
+      "result": "the quoted values equal the stored Dirac L_E row, so Unit 1's BDS08 row is -DH80: the uniform sign flip noted in Unit 1's sign_convention field",
+      "source": "helix, board #1868: standard quoted Drummond-Hathrell coefficients a, b, c, d in the (+,-,-,-) convention, units alpha/(pi m^2), with a = RF2, b = RicFF, c = RiemFF, d = divF2",
+      "values": {
+        "RF2": "-5/720",
+        "RicFF": "26/720",
+        "RiemFF": "-2/720",
+        "divF2": "-24/720"
+      }
+    },
     "L_E": "Euclidean, L_E = -L_MP; the W and Dirac rows of this record are L_E",
     "L_MP": "Lorentzian mostly-plus (-,+,+,+), BDS08 eq. (1.6), tree -F^2/4 (helix P4; basalt board #1462)",
     "beta_A5_cross_reference": "lumen's A5 (board #1675) uses the mostly-plus beta signs (scalar -1/720, Dirac +1/360, W -1/240), which are the negation of the stored Euclidean beta, so beta_A5 = -beta_stored",

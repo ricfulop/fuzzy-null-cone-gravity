@@ -60,6 +60,9 @@ PROBES = ("P0", "P1", "P2", "P3", "P4", "P5")
 ALLOWED_GRADES = ("VERIFIED_PASS", "AMENDED")
 ITEM_PROBES = {"(i)": "P1", "(ii)": "P2", "(iii)": "P3", "(iv)": "P4"}
 DIVISOR = 720  # 180 from the Unit 1 closed form times 4, since e^2 = 4 pi alpha
+# Drummond-Hathrell coefficients a, b, c, d in the (+,-,-,-) convention, units alpha/(pi m^2), as quoted by helix
+# (board #1868); a = RF2, b = RicFF, c = RiemFF, d = divF2. Checked against the stored rows in build().
+DH80_QUOTED = {"RF2": "-5/720", "RicFF": "26/720", "RiemFF": "-2/720", "divF2": "-24/720"}
 LITERATURE = "LITERATURE_TABLE"
 AUDITED = "AUDITED_FIRST_PRINCIPLES_DERIVATION"
 
@@ -186,6 +189,8 @@ def build():
     for n in DH_NAMES:
         _require(bds08[n] == Fraction(stored[UNIT1_KEY[n]]), "closed form disagrees with Unit 1 for " + n)
         _require(-bds08[n] == Fraction(dirac_claimed[n]), "Dirac L_E is not the negated BDS08 value for " + n)
+        _require(Fraction(DH80_QUOTED[n]) == Fraction(dirac_claimed[n]), "DH80 quote differs from the Dirac row " + n)
+        _require(Fraction(DH80_QUOTED[n]) == -bds08[n], "DH80 quote is not -BDS08 for " + n)
 
     checks = {c["id"]: c for c in ours["checks"]}
     _require(all(checks[v]["status"] == "PASS" for v in checks), "a handoff check is not PASS")
@@ -208,7 +213,17 @@ def build():
             "w5_handoff_regenerated": False,
             "w_sector_results_regenerated": False,
         },
-        "revision": {"version": 1, "supersedes": "none"},
+        "revision": {
+            "version": 2,
+            "supersedes": "version 1 (commit 427cbc42)",
+            "changes": [
+                "board #1868 (helix): the DH80 cross-check is recorded as a checked triangle: quoted values = stored Dirac L_E row = -BDS08",
+                "board #1868 (helix): the pins and closure record match helix's lane; helix_pin_confirmation added",
+                "board #1707 (helix): A1 acknowledged, and helix closes the X-A4b-M1 audit lane",
+                "board #1712 (helix): later commit a65a4003 touches code only; result hashes unchanged",
+                "board #1710 (swift-vertex): independent replay of P3 and the sign-off package, recorded as reported",
+            ],
+        },
         "frozen_gates": {
             "unit3": {
                 "file": U3_GATE,
@@ -258,6 +273,25 @@ def build():
             "rules": hgate["rules"],
             "signoff": {"board": "#1661", "decision": "D12", "commit": "d739c381", "verdict": helix["verdict"]},
             "p3_decision": {"board": "#1646", "decision": "D11", "commit": "cc794acf", "grade": grades["P3"]},
+            "helix_pin_confirmation": {
+                "board": "#1868",
+                "result": (
+                    "helix finds that the pins of its handoff and design gate, the 7 result_sha256 entries and the grades "
+                    "match its lane; it finds the closure re-application and the not_claimed list accurate"
+                ),
+            },
+            "replays_reported": [
+                {
+                    "board": "#1710",
+                    "by": "swift-vertex",
+                    "scope": "P3 (commit cc794acf) and the sign-off package (commit d739c381)",
+                    "reported_result": (
+                        "VERIFIED_PASS: 24/24 P3 items exact; 29/29 pytest under -W error; 7/7 reproduce stages "
+                        "byte-identical with --skip-p0"
+                    ),
+                    "verified_here": False,
+                },
+            ],
             "design_gate": {
                 "file": HELIX_GATE,
                 "sha256": PINS[HELIX_GATE],
@@ -341,10 +375,21 @@ def build():
                 "lumen's A5 (board #1675) uses the mostly-plus beta signs (scalar -1/720, Dirac +1/360, W -1/240), "
                 "which are the negation of the stored Euclidean beta, so beta_A5 = -beta_stored"
             ),
-            "DH80_cross_reference": (
-                "helix (board #1646) reads the stored rows as the DH80 (+,-,-,-) convention. Unit 1's sign_convention "
-                "field notes a uniform sign flip against DH80. Not checked here"
-            ),
+            "DH80_cross_check": {
+                "source": (
+                    "helix, board #1868: standard quoted Drummond-Hathrell coefficients a, b, c, d in the (+,-,-,-) "
+                    "convention, units alpha/(pi m^2), with a = RF2, b = RicFF, c = RiemFF, d = divF2"
+                ),
+                "values": dict(DH80_QUOTED),
+                "caveat": (
+                    "checked by helix against the standard quoted values, not a fresh reading of the 1980 paper. "
+                    "Helix reads the stored rows as the DH80 convention (board #1646)"
+                ),
+                "result": (
+                    "the quoted values equal the stored Dirac L_E row, so Unit 1's BDS08 row is -DH80: the uniform sign "
+                    "flip noted in Unit 1's sign_convention field"
+                ),
+            },
         },
         "effect": {
             "W5": "PASS under AUDITED_FIRST_PRINCIPLES_DERIVATION (W_RFF PASS under the amended rule)",
@@ -372,8 +417,9 @@ def build():
                 "numbers_changed": amend["A1"]["numbers_changed"],
                 "finding": amend["A1"]["finding"],
                 "disposition": (
-                    "logged by lumen for the next M1 revision (board #1674). Label only. The verdict_rule accepts P4 as "
-                    "AMENDED, so the open label does not block closure"
+                    "logged by lumen for the next M1 revision (board #1674) and acknowledged by helix, which closes its "
+                    "X-A4b-M1 audit lane (board #1707). Label only. The verdict_rule accepts P4 as AMENDED, so the open "
+                    "label does not block closure"
                 ),
             },
             {
@@ -386,9 +432,11 @@ def build():
             },
             {
                 "id": "H-DH80",
+                "status": "CROSS_CHECKED_BY_HELIX",
                 "text": (
                     "helix (board #1646) records a W5 handoff label item in its own final report and does not edit "
-                    "w5_handoff_v1.json. The DH80 sign reading is a cross-reference only"
+                    "w5_handoff_v1.json. The DH80 sign reading is checked by helix against the standard quoted values "
+                    "(board #1868), with its caveat; see sign_convention.DH80_cross_check"
                 ),
             },
             {
@@ -406,6 +454,8 @@ def build():
             "no re-derivation of the W or Dirac coefficients here: the record copies helix's audited values and checks them against our handoff and the Unit 1 closed form",
             "the Euler-Heisenberg pair 29/160 and 27/160 stays sourced from PH18 and AF24 as in Unit 3; this record does not change it",
             "w5_handoff_v1.json and w_sector_v1.json are not regenerated; they stay frozen-gate evaluations, and this record supersedes them for closure",
+            "no fresh reading of the 1980 Drummond-Hathrell paper: the DH80 check is helix's, against the standard quoted values, with helix's caveat (board #1868)",
+            "the swift-vertex replay (board #1710) is recorded as reported, not re-verified here",
         ],
         "sign_off": {
             "helix": {

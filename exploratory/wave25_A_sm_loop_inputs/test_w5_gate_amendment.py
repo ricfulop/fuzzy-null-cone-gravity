@@ -154,6 +154,12 @@ def _problems(rec):
             out.append("unit1 " + n)
         if Fraction(closed[n], 720) != Fraction(stored[UNIT1_KEY[n]]):
             out.append("closed form " + n)
+    dh80 = rec["sign_convention"]["DH80_cross_check"]["values"]
+    for n in DH_NAMES:
+        if Fraction(dh80[n]) != Fraction(rec["coefficients"]["dirac_L_E"][n]):
+            out.append("DH80 quote differs from the Dirac row " + n)
+        if Fraction(dh80[n]) != -Fraction(closed[n], 720):
+            out.append("DH80 quote is not -BDS08 " + n)
 
     if rec["frozen_gates"]["unit3"]["W5"] != {"pass": t3["W5"]["pass"], "fail": t3["W5"]["fail"]}:
         out.append("frozen W5 text")
@@ -195,6 +201,7 @@ MUTATIONS = [
     ),
     ("frozen U3 gate pin", lambda r: r["frozen_gates"]["unit3"].update(sha256="0" * 64)),
     ("item (iv) probe", lambda r: r["audit"]["items"]["(iv)"].update(probe="P3")),
+    ("DH80 quoted b", lambda r: r["sign_convention"]["DH80_cross_check"]["values"].update(RicFF="26/721")),
     ("new-file pin", lambda r: r["new_files"].update({bw.BUILDER: "0" * 64})),
 ]
 
@@ -318,6 +325,22 @@ def test_dirac_coefficients_follow_from_the_unit1_closed_form():
         assert bds08 == Fraction(stored[UNIT1_KEY[n]]), n
         assert -bds08 == Fraction(rec["coefficients"]["dirac_L_E"][n]), n
     assert rec["normalization_check"]["unit1_closed_form"]["bracket"] == bracket
+
+
+def test_dh80_cross_check_is_a_consistent_triangle():
+    rec = _strict_load(_read(bw.RECORD_FILE))
+    check = rec["sign_convention"]["DH80_cross_check"]
+    unit1 = _strict_load(_read(bw.UNIT1))
+    spec = unit1["dh_spinor_basis"]
+    stored = spec["per_unit_N_c_Q2_units_alpha_over_pi_over_m2"]
+    bracket = _bracket(spec["action"])
+    assert check["source"].startswith("helix, board #1868")
+    assert "not a fresh reading" in check["caveat"]
+    for n in DH_NAMES:
+        quoted = Fraction(check["values"][n])
+        assert quoted == Fraction(rec["coefficients"]["dirac_L_E"][n]), n  # quoted DH80 = stored Dirac L_E
+        assert quoted == -Fraction(stored[UNIT1_KEY[n]]), n  # = -BDS08 (Unit 1)
+        assert quoted == -Fraction(bracket[n], 720), n  # = -(closed-form bracket)/720
 
 
 def test_scope_statements_are_recorded():
