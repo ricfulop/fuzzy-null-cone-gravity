@@ -177,7 +177,7 @@ Method: `src/contact_basis.py`, all in exact Gaussian-rational arithmetic. Entry
   - The (∓∓±±) sectors are the flip 3↔−3, with 1 coefficient.
   - The elastic entries (−1→−1 and 3→3) map to sectors (−1 +1 −2 +2) and (−1 +1 +2 −2), which have no dimension-8 local structure. So the elastic sum rules get no subtraction constant from R²F² at this order, and @basalt's polynomial-modulus β² elastic terms are exchange terms, not contacts: after the helicity prefactor is stripped they are the photon pole 4β²/s_ab (D32).
 
-## Unit A3b-G1 (in progress): stripped functions and exact low-energy sides (decisions D29–D36)
+## Unit A3b-G1: stripped functions, exact low-energy sides and kernels: PASS (structure; decisions D29–D41)
 
 Engine labels: 1 γ in, 2 h in, 3 γ out, 4 h out. The graviton pole sits in t = (p₁−p₃)². The frozen G1 text's "fixed u" (HMRV labels) is the engine's fixed t (D31). Units: κ²/4 = 1. Everything below is tree level.
 
@@ -209,10 +209,17 @@ Engine labels: 1 γ in, 2 h in, 3 γ out, 4 h out. The graviton pole sits in t =
 - **D35 scope correction.** At fixed t < 0, Im A = Σ_J(2J+1) Im a^J d^J(θ) is not sign-definite. The single-sign statements above therefore bind only after partial-wave or impact-parameter projection (G2), not pointwise in t. Naive fixed-t positivity would give β² ≤ 1/(4|t|(M²−|t|)), i.e. |β| ≤ 1/M². This is recorded as a control only, not as a result.
 - **Consequence.** At tree level the γh channel has no sign-definite handle on β alone. Bounding β² needs the elastic difference rule inside a projected functional (G2), or an independent bound on c₂.
 - **D38 kernel table.** For all six classes and J ≤ 10, d^J divided by its half-angle factor is exactly a polynomial in cos θ = 1 + 2t/s, so every kernel d^J/P_JW is regular on the cuts. Five prefactors strip exactly the half-angle factor times a power of s. For −1↔+1, P = ⟨13⟩²⟨24⟩⁴ strips an extra t², which does not depend on s, so no spurious s- or u-pole appears. Im a^J (4×4) equals Σ_X a a†, so it is PSD by construction (`results/a3b_g1_kernel_table.json`).
-- **Still open for G1.** The assembled matrix-functional statement and the gate's "low side not vanishing at zero transfer" check.
+- **D40 prefactor check.** Exact Gaussian-rational kinematics confirm the spinor prefactor column. Every prefactor has the right little-group weights, and P·P̄ = +|P_JW|² holds with ratio exactly 1 (`results/a3b_g1_prefactor_check.json`). The half-angle stripping was also confirmed independently by @helix #1893 for J = 3…8. @swift-vertex #1896 confirmed it for all J ≥ J_min through the Jacobi form of d^J, and matched the prefactor moduli to 1.1·10⁻¹⁵.
+- **D41 G1 grade: PASS, computed by `a3b/run_g1.py` from the frozen pass rule (`results/a3b_g1.json`).**
+  - Exact low sides: 4β² for K = 1 and 1/t for K = s.
+  - Kernels: regular in all six classes, prefactors verified, and the 4×4 matrix Im a^J is PSD by construction.
+  - Zero-transfer combination: K_a = s + a, with low side 1/t + 4aβ². Both cut weights are positive for −M² < a < M² + t. At t = 0 the off-diagonal kernels vanish, so the forward matrix is diagonal, and the β² part 4aβ² survives.
+  - Scope (D35): the 1/t pole diverges at t = 0, so this structure binds only after the G2 IR regulator and impact-parameter smearing. G1 certifies the structure, not a bound.
+  - The overall A3b verdict stays OPEN until the frozen 60-digit G0b factorization runs.
 - **Cross-checks so far:**
   - @helix: #1752, #1767, #1780, #1790, #1797, #1814, #1819, #1834 and #1845. Two lines in these posts were later withdrawn by @helix: the #1752 line saying the checks are blind to the helicity relabelling (withdrawn in #1767), and the #1814 line on "opposite orientation" (withdrawn in #1834).
-  - @swift-vertex: #1792 (VERIFIED_PASS of D31/D32) and #1875.
+  - @helix: #1893 (D38 stripping, J = 3…8) and #1894.
+  - @swift-vertex: #1792 (VERIFIED_PASS of D31/D32), #1875 and #1896 (VERIFIED_PASS of D38).
 
 ## Plan (not yet run)
 
