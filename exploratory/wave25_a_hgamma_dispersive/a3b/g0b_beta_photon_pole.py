@@ -8,8 +8,9 @@ Helicity selection, internal photon P (left outgoing -P, right outgoing +P):
   left beta    (g1-, P-, h2-) x right beta    (g3+, -P+, h4+)  -> beta^2
   mixed terms need a minimal gamma gamma h vertex with equal photon helicities -> 0, so no beta-linear part.
 Checks: (R(1) - R(-1))/2 = 0; R(0) * (-8) = minimal cut / (ds12/dz); (R(1) + R(-1) - 2 R(0))/2 * (-8) = c2 * beta-cut
-/ (ds12/dz) with c2 reported; c2 = c^2 must be exactly +1 for the real map constant c = +-1. This pole fixes c^2
-only; the sign of c comes from the graviton-pole beta-linear residue (@helix #3005). The beta 3-point in kit normalization is the
+/ (ds12/dz) with c2 reported and compared with c_common^2 from the graviton record, not with a hard-coded +1: c = +-1
+real is the expected outcome, not a premise (a phase convention could give +-i, c^2 = -1). This pole fixes c^2 only;
+the sign of c comes from the graviton-pole beta-linear residue (@helix #3005, #3029). The beta 3-point in kit normalization is the
 D50 form. Writes results/a3b_g0b_beta_photon_pole.json. Untracked, single thread; run only under the #668 load guard.
 """
 from __future__ import annotations
@@ -78,13 +79,20 @@ def build(dps=30, seed=11, rel_r="1e-5"):
     r0 = R[0] * -8 / (cmin / dsdz)
     c2 = quad * -8 / (cbeta / dsdz)
     tol = mp.mpf(10) ** -20
+    with open(os.path.join(HERE, "results", "a3b_g0b_beta_graviton_pole.json")) as f:
+        grav = strict_json.load(f)
+    c_grav = mp.mpc(mp.mpf(grav["rows"][0]["c_real"]), mp.mpf(grav["rows"][0]["c_imag"]))
     return {"unit": "A3b G0b: beta-split photon-pole residue (elastic) vs kit cuts", "dps": dps, "seed": seed,
             "config_all_out": list(HELS), "shift": "[1,3>", "pole": "s12 = 0 ([12] = 0)",
             "circle_radius_rel": rel_r, "pole_bracket_abs": mp.nstr(abs(B.ang(Lt[0], Lt[1])), 5),
             "beta0_ratio_minus_1_abs": mp.nstr(abs(r0 - 1), 5),
             "beta_linear_rel": mp.nstr(abs(lin) / abs(quad), 5),
             "c2_real": mp.nstr(mp.re(c2), 25), "c2_imag": mp.nstr(mp.im(c2), 5),
-            "pass_1e-20": bool(abs(r0 - 1) < tol and abs(lin) < tol * abs(quad) and abs(c2 - 1) < tol)}
+            "c_graviton_record": mp.nstr(c_grav, 25), "c2_minus_c_graviton_sq_abs": mp.nstr(abs(c2 - c_grav ** 2), 5),
+            # three separately falsifiable statements (@helix #3029): beta^0 match, no beta-linear part, c2 = c_grav^2 with
+            # Im c2 = 0 (c real); the graviton record's own precision (D64: 2e-19) bounds the c2 comparison
+            "pass_1e-20": bool(abs(r0 - 1) < tol and abs(lin) < tol * abs(quad) and abs(mp.im(c2)) < tol),
+            "c2_consistent_with_graviton_1e-18": bool(abs(c2 - c_grav ** 2) < mp.mpf(10) ** -18)}
 
 
 if __name__ == "__main__":

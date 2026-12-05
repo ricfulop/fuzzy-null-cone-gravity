@@ -8,7 +8,8 @@ photon helicities. Same-helicity photon configurations therefore have a residue 
   photons (+,+): shift <1,2] (lam1 += z lam2, lt2 -= z lt1) reaches <13> = 0 (angle branch, anti-MHV survives).
 Residues R(beta) at beta in {-1, 0, +1} (8-point circle). Checks: R(0) = 0 (no minimal part), R(1) + R(-1) = 2 R(0)
 (no beta^2 on the graviton pole), and c = (R(1) - R(-1))/2 * (-8) / (cut_beta / (ds13/dz)), reported (not assumed);
-|c| = 1 fixes the engine-beta to A1b-4-beta map and its sign. Writes results/a3b_g0b_beta_graviton_pole.json.
+|c| = 1 fixes the engine-beta to A1b-4-beta map and its sign. The rows are parity conjugates, so a phase-valued map
+would give c_++ = conj(c_--): equality of c across the two rows (with |c| = 1) is the reality test (@helix #3029). Writes results/a3b_g0b_beta_graviton_pole.json.
 Untracked, single thread.
 """
 from __future__ import annotations
