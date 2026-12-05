@@ -998,7 +998,8 @@ def g2c_precision(h, factor):
 def g2c_diagnostics(h, k, p, inverse, eigenvalues):
     """Recorded and never graded (A15 rule 6, A16 (e), A17 (g)): K, the bound 10^(1-p) K and kappa_inf, each rounded up to six
     significant digits; the enclosure of cond(H), with lo = max_i H_ii / min_i H_ii rounded down and hi = tr(H) tr(H^-1)
-    rounded up; and the eigenvalues of H from a symmetric eigensolver, which are approximate binary64 values."""
+    rounded up; and the eigenvalues of H from a symmetric eigensolver, which are approximate binary64 values. grade_g2c derives them again from the stored Hessian and refuses a stored block
+    that disagrees (boards #3646 item 3, #4148)."""
     n = len(h)
     diag = [h[i][i] for i in range(n)]
     h_inf = max(sum((abs(entry) for entry in row), Fraction(0)) for row in h)
@@ -1012,6 +1013,44 @@ def g2c_diagnostics(h, k, p, inverse, eigenvalues):
         "cond_H_enclosure": [str(round_fraction(lo, 6, ROUND_FLOOR)), str(round_fraction(hi, 6, ROUND_CEILING))],
         "eigenvalues_H_approximate": [float(value) for value in eigenvalues],
     }
+
+
+# Relative. The eigensolver's error on this Hessian is about kappa times eps, near 3e-10, so 1e-8 leaves thirty-fold room.
+G2C_EIGENVALUE_RELATIVE_TOLERANCE = 1.0e-8
+
+
+def g2c_derived_diagnostics(fit):
+    """The G2c diagnostics, recomputed from the record's own decimal Hessian exactly as fit_wcdm_bao_only computes them (boards
+    #3646 item 3, #4148). The four exact fields come from exact arithmetic on the Hessian, and the eigenvalues from the
+    symmetric eigensolver on the same binary64 values. A Hessian that is not exactly symmetric and positive definite has no
+    diagnostics, so it raises."""
+    h_exact = [[Fraction(value) for value in row] for row in _decimal_matrix(fit["hessian"], 4, "hessian")]
+    factor = _exact_ldl(h_exact)
+    if factor is None or not _exact_symmetric(h_exact):
+        raise ValueError("G2c Hessian is not exactly symmetric and positive definite, so it has no diagnostics")
+    p, k, inverse = g2c_precision(h_exact, factor)
+    hess = np.array([[float(value) for value in row] for row in h_exact], dtype=float)
+    return g2c_diagnostics(h_exact, k, p, inverse, np.linalg.eigvalsh(hess))
+
+
+def _g2c_diagnostics_agree(stored, derived):
+    """The four exact fields must equal the derived strings, and each eigenvalue must agree with the derived one to
+    G2C_EIGENVALUE_RELATIVE_TOLERANCE relative. A block with missing or extra keys, or a value of another type, does not agree."""
+    if not isinstance(stored, dict) or set(stored) != set(derived):
+        return False
+    exact_fields = ("K", "bound_10_pow_1_minus_p_times_K", "kappa_inf", "cond_H_enclosure")
+    if any(stored[name] != derived[name] for name in exact_fields):
+        return False
+    stored_eigenvalues = stored["eigenvalues_H_approximate"]
+    derived_eigenvalues = derived["eigenvalues_H_approximate"]
+    if not isinstance(stored_eigenvalues, list) or len(stored_eigenvalues) != len(derived_eigenvalues):
+        return False
+    return all(
+        isinstance(value, float)
+        and math.isfinite(value)
+        and abs(value - reference) <= G2C_EIGENVALUE_RELATIVE_TOLERANCE * abs(reference)
+        for value, reference in zip(stored_eigenvalues, derived_eigenvalues)
+    )
 
 
 def _variance_guard_exact(cov_ii, sigma):
@@ -1371,6 +1410,9 @@ def grade_g2c(design):
     if record["grade"] != grade or record["checks"] != checks:
         raise ValueError("G2c record disagrees with its own stored numbers")
     fit = record["fit"]
+    derived = g2c_derived_diagnostics(fit)
+    if not _g2c_diagnostics_agree(record.get("diagnostics"), derived):
+        raise ValueError("G2c record disagrees with its own stored diagnostics")
     lo, hi = g2c_window(design)
     return grade, {
         "checks": checks,
@@ -1383,7 +1425,7 @@ def grade_g2c(design):
         "delta_chi2_map": chi2_g2a - fit["chi2_min"],
         "delta_chi2_window": [lo, hi],
         "p_digits": fit["p_digits"],
-        "diagnostics": record["diagnostics"],
+        "diagnostics": derived,
     }
 
 

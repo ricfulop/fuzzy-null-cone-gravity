@@ -2562,6 +2562,129 @@ def test_a_tampered_g2c_fit_cannot_grade_pass_even_with_matching_stored_checks(t
     assert evidence["checks"]["starts_are_the_frozen_starts"] is False
 
 
+def test_the_g2c_diagnostics_are_derived_from_the_stored_hessian_and_reproduce_the_block():
+    """Boards #3646 item 3 and #4148: the four exact fields regenerate from the stored Hessian, the eigenvalues agree, and the
+    evidence carries the derived block."""
+    d = _design()
+    record = _g2c_record()
+    derived = gate.g2c_derived_diagnostics(record["fit"])
+    assert gate._g2c_diagnostics_agree(record["diagnostics"], derived) is True
+    for name in ("K", "bound_10_pow_1_minus_p_times_K", "kappa_inf", "cond_H_enclosure"):
+        assert derived[name] == record["diagnostics"][name]
+    grade, evidence = gate.grade_g2c(d)
+    assert grade == "PASS"
+    assert evidence["diagnostics"] == derived
+
+
+def _k_changed(diag):
+    diag["K"] = "5767.03"
+
+
+def _bound_changed(diag):
+    diag["bound_10_pow_1_minus_p_times_K"] = "5.76703E-36"
+
+
+def _kappa_changed(diag):
+    diag["kappa_inf"] = "1.87833E+6"
+
+
+def _enclosure_lower_changed(diag):
+    diag["cond_H_enclosure"] = ["3333.22", diag["cond_H_enclosure"][1]]
+
+
+def _enclosure_upper_changed(diag):
+    diag["cond_H_enclosure"] = [diag["cond_H_enclosure"][0], "1.26381E+6"]
+
+
+def _eigenvalue_forged(diag):
+    diag["eigenvalues_H_approximate"][0] *= 1.0 + 1.0e-6
+
+
+def _eigenvalue_dropped(diag):
+    diag["eigenvalues_H_approximate"] = diag["eigenvalues_H_approximate"][:3]
+
+
+def _block_emptied(diag):
+    diag.clear()
+
+
+def _block_with_an_extra_key(diag):
+    diag["note"] = "not a field"
+
+
+G2C_DIAGNOSTIC_TAMPERS = [
+    ("K", _k_changed),
+    ("bound", _bound_changed),
+    ("kappa_inf", _kappa_changed),
+    ("enclosure lower", _enclosure_lower_changed),
+    ("enclosure upper", _enclosure_upper_changed),
+    ("eigenvalue forged by 1e-6 relative", _eigenvalue_forged),
+    ("eigenvalue dropped", _eigenvalue_dropped),
+    ("empty block", _block_emptied),
+    ("extra key", _block_with_an_extra_key),
+]
+
+
+@pytest.mark.parametrize("label, mutate", G2C_DIAGNOSTIC_TAMPERS, ids=[t[0] for t in G2C_DIAGNOSTIC_TAMPERS])
+def test_a_g2c_stored_diagnostic_that_disagrees_with_the_hessian_is_refused(label, mutate, tmp_path, monkeypatch):
+    record = _g2c_record()
+    mutate(record["diagnostics"])
+    target = tmp_path / "calibration_g2c_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_G2C_PATH", target)
+    with pytest.raises(ValueError):
+        gate.grade_g2c(_design())
+
+
+def test_an_eigenvalue_within_the_tolerance_is_accepted_and_the_evidence_reports_the_derived_value(tmp_path, monkeypatch):
+    d = _design()
+    record = _g2c_record()
+    record["diagnostics"]["eigenvalues_H_approximate"][0] *= 1.0 + 1.0e-13
+    target = tmp_path / "calibration_g2c_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_G2C_PATH", target)
+    grade, evidence = gate.grade_g2c(d)
+    assert grade == "PASS"
+    assert evidence["diagnostics"] == gate.g2c_derived_diagnostics(record["fit"])
+    assert evidence["diagnostics"]["eigenvalues_H_approximate"][0] != record["diagnostics"]["eigenvalues_H_approximate"][0]
+
+
+def test_a_g2c_hessian_without_an_exact_ldl_factor_has_no_diagnostics():
+    fit = _g2c_record()["fit"]
+    fit["hessian"][0][0] = "-1.0"
+    with pytest.raises(ValueError):
+        gate.g2c_derived_diagnostics(fit)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda fit: fit.__setitem__("h_fid", 99.0),
+        lambda fit: fit.__setitem__("omega_r", 0.5),
+        lambda fit: (fit.pop("h_fid"), fit.pop("omega_r")),
+    ],
+    ids=["h_fid changed", "omega_r changed", "both deleted"],
+)
+def test_a_tampered_g2c_fiducial_or_omega_r_cannot_grade_pass(change, tmp_path, monkeypatch):
+    """Board #3646 item 1: the G2c chi2 replay requires omega_r_is_frozen, so a changed or deleted h_fid or omega_r is refused."""
+    record = _g2c_record()
+    change(record["fit"])
+    target = tmp_path / "calibration_g2c_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_G2C_PATH", target)
+    with pytest.raises((KeyError, ValueError)):
+        gate.grade_g2c(_design())
+
+
+def test_a_g2c_double_step_sigma_equal_to_the_base_sigma_is_refused_by_its_replay_key():
+    """Board #3646 item 2: the double-step sigma is replayed, so a copy of the base sigma is refused."""
+    fit = _g2c_record()["fit"]
+    fit["sigma_at_double_step"] = [float(text) for text in fit["sigma"]]
+    checks = gate.g2c_checks(fit, _design(), _g2a_chi2())
+    assert checks["sigma_at_double_step_is_the_objective_double_step_sigma"] is False
+    assert checks["all"] is False
+
+
 def _g2c_fit_with(**changes):
     fit = _g2c_fit()
     fit.update(changes)
