@@ -38,12 +38,19 @@ def test_design_gate_strict_json_and_provenance():
 
 
 def test_quarantine_not_ancestor():
-    proc = subprocess.run(
+    proc_c3 = subprocess.run(
         ["git", "merge-base", "--is-ancestor", "c3c4dca", "HEAD"],
         cwd=HERE,
         capture_output=True,
     )
-    assert proc.returncode == 1
+    assert proc_c3.returncode == 1
+    for bad_sha in ("a0a5f68", "417c8be"):
+        proc = subprocess.run(
+            ["git", "merge-base", "--is-ancestor", bad_sha, "HEAD"],
+            cwd=HERE,
+            capture_output=True,
+        )
+        assert proc.returncode != 0, f"Quarantined commit {bad_sha} is an ancestor!"
 
 
 def test_decisions_tsv_no_duplicates():

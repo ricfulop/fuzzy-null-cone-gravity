@@ -24,7 +24,7 @@ from toric_frst import (
     verify_p2_star_in_frst,
 )
 from screen_p2 import check_runtime_guards
-from reproduce import make_figure
+from reproduce import check_outputs, make_figure
 from verdict import compute_verdict
 
 HERE = Path(__file__).resolve().parent
@@ -230,10 +230,13 @@ def test_handoff_if_present():
 
     handoff = json.loads(hp.read_text(), parse_constant=_reject_nan)
     results = json.loads(rp.read_text(), parse_constant=_reject_nan)
+    chk = check_outputs()
+    assert chk["status"] == "CHECK_PASS"
     assert handoff["verdict"] == compute_verdict(handoff["summary"])
     assert handoff["verdict"] == results["verdict"]
     assert handoff["summary"] == results["summary"]
     assert handoff["design_gate_sha256"] == results["design_gate_sha256"]
+    assert handoff["link4_readiness"]["short_range_gravity_intake"] == {"model": "unmatched"}
 
     # Every summary integer/boolean tamper must either fail equality or change verdict
     for k in list(handoff["summary"].keys()):

@@ -204,7 +204,8 @@ def run_all(tracked: bool = False, with_figures: bool = False) -> dict:
         "link4_readiness": {
             "status": "OPEN_GEOMETRY_ONLY_NO_STABILIZED_VACUUM",
             "short_range_gravity_intake": {"model": "unmatched"},
-            "e_schema_v2_note": "Geometry-only MMNS other-chamber P2 screen; supplies no stabilized KK scale, tau_a, f_a, or proton-decay parameters.",
+            "e_schema_v3_compatible": True,
+            "e_schema_v3_note": "Geometry-only MMNS other-chamber P2 screen; supplies no stabilized KK scale, tau_a, f_a, or proton-decay parameters.",
         },
         "summary": summary,
         "by_polytope": stage12["s1_by_polytope"],
@@ -239,11 +240,58 @@ def run_all(tracked: bool = False, with_figures: bool = False) -> dict:
     return results
 
 
+def _no_dup_pairs(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"Duplicate JSON key: {k}")
+        out[k] = v
+    return out
+
+
+def load_strict_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"), parse_constant=_reject_nan, object_pairs_hook=_no_dup_pairs)
+
+
+def check_outputs() -> dict:
+    """Strictly verify committed results.json & handoff.json against design_gate.json & verdict.py."""
+    gate_bytes = (HERE / "design_gate.json").read_bytes()
+    gate = json.loads(gate_bytes.decode("utf-8"), parse_constant=_reject_nan, object_pairs_hook=_no_dup_pairs)
+    gate_sha = hashlib.sha256(gate_bytes).hexdigest()
+
+    results = load_strict_json(HERE / "results.json")
+    handoff = load_strict_json(HERE / "handoff.json")
+
+    assert results["schema"] == "wave25_B4_results_v1"
+    assert handoff["schema"] == "wave25_B4_handoff_v1"
+    assert results["design_gate_sha256"] == gate_sha
+    assert handoff["design_gate_sha256"] == gate_sha
+    assert results["summary"] == handoff["summary"]
+    expected_verdict = compute_verdict(results["summary"])
+    assert results["verdict"] == expected_verdict
+    assert handoff["verdict"] == expected_verdict
+    assert results["stage1"]["s1_total_triangles"] == sum(c["strict_ready_p2_expected"] for c in gate["cohort"])
+    assert results["stage1"]["s1_frst_complete"] is True
+    assert handoff["link4_readiness"]["short_range_gravity_intake"] == {"model": "unmatched"}
+    assert handoff["link4_readiness"]["status"] == "OPEN_GEOMETRY_ONLY_NO_STABILIZED_VACUUM"
+    return {
+        "status": "CHECK_PASS",
+        "design_gate_sha256": gate_sha,
+        "verdict": expected_verdict,
+        "s1_total_triangles": results["stage1"]["s1_total_triangles"],
+        "s2_checked_count": results["stage2"]["s2_checked_count"],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tracked", action="store_true", help="Emit structured run progress and write outputs")
     parser.add_argument("--figures", action="store_true", help="Also generate 300-dpi Arial PNG+PDF figures")
+    parser.add_argument("--check", action="store_true", help="Verify committed outputs strictly without running sweeps")
     args = parser.parse_args()
+    if args.check:
+        print(json.dumps(check_outputs(), allow_nan=False))
+        return
     res = run_all(tracked=args.tracked, with_figures=args.figures)
     print(json.dumps({"verdict": res["verdict"], "summary": res["summary"], "elapsed_seconds": res["elapsed_seconds"]}, allow_nan=False))
 
