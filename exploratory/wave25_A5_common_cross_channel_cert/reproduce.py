@@ -38,6 +38,7 @@ SECURITY_TOKENS = (
 PINNED_ARTIFACTS = (
     "design_gate.json",
     "design_gate_amendment_01.json",
+    "design_gate_amendment_02.json",
     "verdict.py",
     "verdict_guarded.py",
     "decisions.tsv",
@@ -178,14 +179,48 @@ def _check_frozen_13366863_immutability() -> bool:
 
 
 def _check_vendored_provenance() -> tuple[bool, int]:
+    """Verify strict 3-way equality (vendored == manifest == frozen_or_promoted SHA) across all 18 vendored files (#3419)."""
     prov = HERE / "provenance"
+    gate = vg.load_json_strict(HERE / "design_gate.json")
+    amend1 = vg.load_json_strict(HERE / "design_gate_amendment_01.json")
+    amend2 = vg.load_json_strict(HERE / "design_gate_amendment_02.json")
     manifest = vg.load_json_strict(prov / "manifest.json")
+    promotions = amend2["upstream_pin_promotions"]
+
+    # Build authorized SHA map by mirror_rel from frozen design_gate.json + amendment_01 + amendment_02 promotions
+    authorized_by_rel: dict[str, str] = {}
+    for slot, entry in gate["upstream_provenance"].items():
+        base_sha = entry["sha256"]
+        promo = promotions.get(slot)
+        if promo is not None:
+            if promo.get("base_sha256") != base_sha:
+                return False, 0
+            authorized_by_rel[entry["mirror_rel"]] = promo["promoted_sha256"]
+        else:
+            authorized_by_rel[entry["mirror_rel"]] = base_sha
+    for slot, entry in amend1["supplemental_upstream_provenance"].items():
+        base_sha = entry["sha256"]
+        promo = promotions.get(slot)
+        if promo is not None:
+            if promo.get("base_sha256") != base_sha:
+                return False, 0
+            authorized_by_rel[entry["mirror_rel"]] = promo["promoted_sha256"]
+        else:
+            authorized_by_rel[entry["mirror_rel"]] = base_sha
+
     n = 0
     for k, entry in manifest.items():
         if k == "__external_p4_live_pins__":
+            for pk, pentry in entry.items():
+                if authorized_by_rel.get(pentry["source_mirror_rel"]) != pentry["sha256"]:
+                    return False, n
             continue
         p = prov / k
-        if not p.is_file() or _sha256(p) != entry["sha256"]:
+        if not p.is_file():
+            return False, n
+        disk_sha = _sha256(p)
+        auth_sha = authorized_by_rel.get(entry["source_mirror_rel"])
+        if disk_sha != entry["sha256"] or disk_sha != auth_sha:
             return False, n
         n += 1
     return (n == 18), n
@@ -242,6 +277,7 @@ def build_handoff(*, write: bool = True) -> dict:
         "core_link": "Link 1 (Erratum 60 Slot 6: common_cross_channel_certificate)",
         "frozen_design_gate_sha256": _sha256(HERE / "design_gate.json"),
         "amendment_01_sha256": _sha256(HERE / "design_gate_amendment_01.json"),
+        "amendment_02_sha256": _sha256(HERE / "design_gate_amendment_02.json"),
         "frozen_verdict_py_sha256": _sha256(HERE / "verdict.py"),
         "guarded_verdict_py_sha256": _sha256(HERE / "verdict_guarded.py"),
         "a5_verdict": ev["a5_verdict"],
@@ -283,12 +319,13 @@ def build_handoff(*, write: bool = True) -> dict:
             "coord_factor_lumen_region2": "96188315/100000000",
             "per_scheme_physical_GeV_inv": {
                 sc: {
-                    "conservative_5ch_min_phys": c3["per_mir_scheme"][sc]["common_bmax_physical_GeV_inv_float"],
+                    "certified_3ch_min_phys": c3["per_mir_scheme"][sc]["common_bmax_physical_GeV_inv_float"],
                     "audited_vertex_g1c_phys": c3["per_mir_scheme"][sc]["audited_vertex_g1c_physical_GeV_inv_float"],
                     "binding_channel": c3["per_mir_scheme"][sc]["binding_channel"],
                 }
                 for sc in ("H0_over_me", "1e-10", "1e-6")
             },
+            "withheld_unproved_channels": ["hpsi_u1_ir_control", "hh_a2b_dd_corridor"],
             "rn_wgc_log10_hierarchy": c3["rn_wgc_mostly_plus_audit"]["log10_hierarchy_ratio"],
             "dual_rtail_certified_rungs": c3["dual_rtail_summary"]["certified_rungs"],
             "dual_rtail_refuted_rung": c3["dual_rtail_summary"]["refuted_rung"],
@@ -298,6 +335,7 @@ def build_handoff(*, write: bool = True) -> dict:
             "mutations_total": c4["mutations_total"],
             "pumice_1702_det": c4["pumice_counterexample_det"],
             "pumice_2819_3x3_det": c4["pumice_3x3_counterexample_det"],
+            "pumice_3185_j0_4_upper_bound": c4["pumice_3185_j0_4_upper_bound"],
             "open_blocker_ids": [b["id"] for b in c4["open_link1_blockers_ledger"]],
         },
         "c5_lean_certificate": {

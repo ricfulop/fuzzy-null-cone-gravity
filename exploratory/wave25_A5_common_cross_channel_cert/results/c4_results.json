@@ -10,7 +10,7 @@
   "gate": "C4",
   "guarded_grade": {
     "grade": "CERTIFIED",
-    "reason": "all 12/12 cross-channel mutations killed and open Link 1 blockers disclosed"
+    "reason": "all 15/15 cross-channel mutations killed and open Link 1 blockers disclosed"
   },
   "link1_pass_forged": false,
   "mutation_battery": [
@@ -83,7 +83,7 @@
       "killed": true,
       "note": "Exporting a b_max above the explicit 5-channel min intersection fails closed (#1748).",
       "observed_grade": "OBSTRUCTED",
-      "observed_reason": "scheme 1e-6 common_bmax_tilde_dimless (8447/5) exceeds explicit channel min (504) or audited G1c cap (8447/5)",
+      "observed_reason": "scheme 1e-6 common_bmax_tilde_dimless (8447/5) exceeds explicit channel min (504) or upstream Lumen cap (504)",
       "target_gate": "C3"
     },
     {
@@ -121,11 +121,38 @@
       "observed_grade": "OBSTRUCTED",
       "observed_reason": "scheme 1e-6 unrecognized extra channel cap key(s) forbidden by closed key-set (#3125): ['hh_a2c_dd_corridor']",
       "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M13_pumice_3185_J0_4_ring_and_c3_upstream_fail_closed",
+      "killed": true,
+      "note": "A3f U1 grade=FAIL, electron moment=False, and A2b T6=False all fail closed to OBSTRUCTED; J_0(4) <= -39407/99225 (#3185).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "J_0(4) <= -39407/99225 < 0 verified + 3/3 upstream A3f U1/moment/A2b T6 failures OBSTRUCT (#3185)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M14_helix_3419_two_file_vendored_manifest_swap",
+      "killed": true,
+      "note": "Swapping vendored file + manifest SHA together fails 3-way frozen/promoted pin check and OBSTRUCTS (#3419).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "2/2 two-file vendored+manifest swaps (quartz_a2b_dd & quasar_a3f_u0) rejected to OBSTRUCTED (#3299/#3400/#3419)",
+      "target_gate": "C1"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M15_pumice_3421_lumen_cap_inflation_3p35x_and_plus1",
+      "killed": true,
+      "note": "Raising Lumen R2 cap to Vertex cap (3.35x) or even +1 (504->505) fails exact upstream integer-cube bound and OBSTRUCTS (#3421).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme H0_over_me gg_g1c_lumen_route (8479900000000000000000000) exceeds exact upstream Region II integer-cube ceiling (2539355299168082207482407) (#3421)",
+      "target_gate": "C3"
     }
   ],
   "mutation_escaped": false,
-  "mutations_passed": 12,
-  "mutations_total": 12,
+  "mutations_passed": 15,
+  "mutations_total": 15,
   "open_blockers_disclosed": true,
   "open_link1_blockers_ledger": [
     {
@@ -163,6 +190,12 @@
       "id": "L1-INFO-06",
       "lane": "A4b M1 Amendment A1 (lumen, label-only)",
       "status": "OPEN_LABEL_ONLY"
+    },
+    {
+      "description": "C3 certifies the 3-channel gamma-gamma+SM impact-parameter sub-corridor against exact upstream derivations, while withholding hpsi_u1_ir_control and hh_a2b_dd_corridor (leaving C3=CONDITIONAL and A5=A5-PARTIAL-CHANNELS / slot=PARTIAL) until source-bound flat-space impact-parameter upper caps exist (J_0(4) <= -39407/99225 < 0 rules out M/m_IR alone, #3185/#3421).",
+      "id": "L1-OPEN-07",
+      "lane": "A5 C3 5-channel impact-parameter caps for h-psi (A3f) & h-h (A2b/A2c)",
+      "status": "OPEN_BLOCKS_A5_FULL_SLICE"
     }
   ],
   "pumice_1702_negative_control": {
@@ -206,9 +239,29 @@
       "7/16"
     ]
   },
+  "pumice_3185_bessel_counterexample": {
+    "even_partial_sum_S8_exact": "-39407/99225",
+    "even_partial_sum_S8_float": "-0.397147896196",
+    "impact_parameter_b_times_mIR": "1/2",
+    "leibniz_tail_monotone_from_k": 2,
+    "ring_momentum_q_over_mIR": 8,
+    "strictly_negative": true,
+    "terms_k0_to_k8": [
+      "1",
+      "-4",
+      "4",
+      "-16/9",
+      "4/9",
+      "-16/225",
+      "16/2025",
+      "-64/99225",
+      "4/99225"
+    ]
+  },
+  "pumice_3185_j0_4_upper_bound": "-39407/99225",
   "pumice_3x3_counterexample_det": "-49/32",
   "pumice_counterexample_det": "-95/256",
   "pumice_neg95_over_256_negative_control_passed": true,
-  "schema_version": "wave25-a5-c4-v1",
+  "schema_version": "wave25-a5-c4-v2",
   "wrong_beta_w_attribution_rejected": true
 }

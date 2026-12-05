@@ -160,7 +160,10 @@ def build_fig2(c3: dict) -> tuple[Path, Path]:
     ]
     m_gev = float(Q(c3["common_M_primary_GeV"]))
 
-    ir_phys = [float(Q(pm[s]["channel_bmax_tilde_caps"]["hpsi_u1_ir_control"])) / m_gev for s in schemes]
+    ir_phys = [
+        float(Q(pm[s]["withheld_unproved_ir_horizon_scales"]["hpsi_u1_ir_control"]["ir_horizon_M_over_mIR"])) / m_gev
+        for s in schemes
+    ]
     vtx_phys = [float(pm[s]["audited_vertex_g1c_physical_GeV_inv_float"]) for s in schemes]
     cons_phys = [float(pm[s]["common_bmax_physical_GeV_inv_float"]) for s in schemes]
 
@@ -170,12 +173,13 @@ def build_fig2(c3: dict) -> tuple[Path, Path]:
     # --- Panel (a): Log10 Physical Impact-Parameter Caps b_max [GeV^-1] ---
     x = np.arange(len(schemes))
     w = 0.27
-    b1 = ax1.bar(x - w, [math.log10(v) for v in ir_phys], width=w, color="#9ecae1", edgecolor="#222222", linewidth=0.7,
-                 label="IR horizon 1/m_IR (U1 / hh)")
+    b1 = ax1.bar(x - w, [math.log10(v) for v in ir_phys], width=w, color="#deebf7", edgecolor="#555555",
+                 linewidth=0.8, linestyle="--", hatch="///",
+                 label="IR horizon 1/m_IR (unproved; #3185)")
     b2 = ax1.bar(x, [math.log10(v) for v in vtx_phys], width=w, color="#2b8cbe", edgecolor="#222222", linewidth=0.7,
                  label="Audited Vertex G1c (x 0.97596)")
     b3 = ax1.bar(x + w, [math.log10(v) for v in cons_phys], width=w, color="#08519c", edgecolor="#222222", linewidth=0.7,
-                 label="Conservative 5-ch min (x 0.96188)")
+                 label="Certified 3-ch min (Lumen R2, x 0.96188)")
 
     for bi, bars in enumerate((b1, b2, b3)):
         for bar in bars:
@@ -212,18 +216,20 @@ def build_fig2(c3: dict) -> tuple[Path, Path]:
     bars2 = ax2.barh(y2, m_vals, height=0.56, color=m_cols, edgecolor="#222222", linewidth=0.7)
     ax2.set_yticks(y2)
     ax2.set_yticklabels(m_labels, fontsize=8.0)
-    ax2.set_xlim(0, 58)
+    ax2.set_xlim(0, 72)
     ax2.set_xlabel("Order of Magnitude (log10)")
     ax2.set_title("(b) Cross-Channel SM Controls & Mostly-Plus RN-WGC", fontweight="bold", pad=8)
     for bar, v in zip(bars2, m_vals):
-        ax2.text(v + 0.7, bar.get_y() + bar.get_height() / 2.0,
+        ax2.text(v + 0.8, bar.get_y() + bar.get_height() / 2.0,
                  f"+{v:.2f}", va="center", ha="left", fontsize=8.0, fontweight="bold")
 
+    c3_g = c3["guarded_grade"]["grade"]
+    a5_tag = "CERTIFIED-COMMON-SLICE" if c3_g == "CERTIFIED" else "PARTIAL-CHANNELS (C3 COND.)"
     ax2.text(
-        0.98, 0.96,
-        "Scope (Erratum 60):\nA5 = CERTIFIED-COMMON-SLICE\nLink 1 Global = LINK1-CONDITIONAL\n(A3b G0b, A3f tail, hh B4 open)",
-        transform=ax2.transAxes, ha="right", va="top", fontsize=7.4,
-        bbox={"boxstyle": "round,pad=0.38", "facecolor": "#f7f7f7", "edgecolor": "#666666", "linewidth": 0.75},
+        0.98, 0.97,
+        f"Scope (Erratum 60):\nA5 = {a5_tag}\nLink 1 Global = LINK1-CONDITIONAL\n(h-psi/hh b_max, A3b G0b, A3f tail open)",
+        transform=ax2.transAxes, ha="right", va="top", fontsize=6.9,
+        bbox={"boxstyle": "round,pad=0.35", "facecolor": "#f7f7f7", "edgecolor": "#666666", "linewidth": 0.75},
     )
 
     fig.suptitle(

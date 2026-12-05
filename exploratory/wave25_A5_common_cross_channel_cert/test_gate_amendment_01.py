@@ -43,16 +43,16 @@ def _guarded_certified_fixture() -> dict:
     binding_factor = min(Q(factor_v), Q(factor_l))
     m_gev = vg.COMMON_M_PRIMARY_GEV
 
-    scheme_b_tildes = {
-        "H0_over_me": Q("8479900000000000000000000"),
-        "1e-10": Q("784160"),
-        "1e-6": Q("16894/10"),
-    }
+    scheme_vtx = vg.MAX_AUDITED_G1C_VERTEX_BTILDE
+    scheme_lumen = vg.MAX_AUDITED_LUMEN_R2_BTILDE
+    scheme_a4b = vg.MAX_AUDITED_A4B_M3_BTILDE
 
     per_scheme = {}
     for sc in verdict.REQUIRED_MIR_SCHEMES:
-        bt = scheme_b_tildes[sc]
-        mb_lin = bt * binding_factor
+        bv = scheme_vtx[sc]
+        bl = scheme_lumen[sc]
+        ba = scheme_a4b[sc]
+        mb_lin = bl * binding_factor
         phys = mb_lin / m_gev
         per_scheme[sc] = {
             "common_bmax_certified": True,
@@ -60,14 +60,17 @@ def _guarded_certified_fixture() -> dict:
             "common_M_GeV": f"{m_gev.numerator}/{m_gev.denominator}",
             "m_IR_over_M": f"{vg.EXPECTED_MIR_OVER_M[sc].numerator}/{vg.EXPECTED_MIR_OVER_M[sc].denominator}",
             "channel_bmax_tilde_caps": {
-                "gg_g1c_vertex_route": f"{bt.numerator}/{bt.denominator}",
-                "gg_g1c_lumen_route": f"{bt.numerator}/{bt.denominator}",
-                "a4b_m3_sm_corridor": f"{(bt * 10).numerator}/{(bt * 10).denominator}",
-                "hpsi_u1_ir_control": f"{(bt * 100).numerator}/{(bt * 100).denominator}",
-                "hh_a2b_dd_corridor": f"{(bt * 5).numerator}/{(bt * 5).denominator}",
+                "gg_g1c_vertex_route": f"{bv.numerator}/{bv.denominator}",
+                "gg_g1c_lumen_route": f"{bl.numerator}/{bl.denominator}",
+                "a4b_m3_sm_corridor": f"{ba.numerator}/{ba.denominator}",
+                "hpsi_u1_ir_control": f"{(bv * 10).numerator}/{(bv * 10).denominator}",
+                "hh_a2b_dd_corridor": f"{(bv * 5).numerator}/{(bv * 5).denominator}",
             },
-            "binding_channel": "gg_g1c_vertex_route",
-            "common_bmax_tilde_dimless": f"{bt.numerator}/{bt.denominator}",
+            "channel_cap_proof_status": {
+                ck: "CERTIFIED_IMPACT_PARAMETER_CAP" for ck in vg.REQUIRED_CHANNEL_CAP_KEYS
+            },
+            "binding_channel": "gg_g1c_lumen_route",
+            "common_bmax_tilde_dimless": f"{bl.numerator}/{bl.denominator}",
             "coord_factor_vertex_route": factor_v,
             "coord_factor_lumen_region2": factor_l,
             "common_bmax_Mb_linear_dimless": f"{mb_lin.numerator}/{mb_lin.denominator}",
@@ -81,6 +84,7 @@ def _guarded_certified_fixture() -> dict:
             "upstream_pins_total": 10,
             "supplemental_pins_verified": 10,
             "supplemental_pins_total": 10,
+            "all_pins_match_frozen_or_promoted": True,
             "convention_contradiction_found": False,
             "beta_w_sourced_to_helix_xa4b_and_a4b": True,
             "beta_w_cited_to_photon_v2": False,
@@ -182,23 +186,46 @@ def _guarded_certified_fixture() -> dict:
 
 def test_amendment_01_pins_and_frozen_immutability():
     amend = vg.load_json_strict(HERE / "design_gate_amendment_01.json")
+    amend2 = vg.load_json_strict(HERE / "design_gate_amendment_02.json")
     assert amend["amendment_id"] == "design_gate_amendment_01"
+    assert amend2["amendment_id"] == "design_gate_amendment_02"
     assert amend["frozen_gate_untouched"]["frozen_files_edited"] is False
+    assert amend2["frozen_gate_untouched"]["frozen_files_edited"] is False
 
-    # Frozen 13366863 files must remain byte-identical
+    # Frozen 13366863 files AND historical Amendment 01 JSON must remain byte-identical
     gate_sha = hashlib.sha256((HERE / "design_gate.json").read_bytes()).hexdigest()
     verdict_sha = hashlib.sha256((HERE / "verdict.py").read_bytes()).hexdigest()
+    amend1_sha = hashlib.sha256((HERE / "design_gate_amendment_01.json").read_bytes()).hexdigest()
     guarded_sha = hashlib.sha256((HERE / "verdict_guarded.py").read_bytes()).hexdigest()
 
     assert gate_sha == vg.FROZEN_GATE_SHA256 == amend["frozen_gate_untouched"]["design_gate_json_sha256"]
+    assert gate_sha == amend2["frozen_gate_untouched"]["design_gate_json_sha256"]
     assert verdict_sha == vg.FROZEN_VERDICT_SHA256 == amend["frozen_gate_untouched"]["verdict_py_sha256"]
-    assert guarded_sha == amend["guarded_verdict_code"]["sha256"]
+    assert verdict_sha == amend2["frozen_gate_untouched"]["verdict_py_sha256"]
+    assert amend1_sha == amend2["frozen_gate_untouched"]["design_gate_amendment_01_sha256"]
+    assert guarded_sha == amend2["guarded_verdict_code"]["sha256"]
 
     assert len(amend["supplemental_upstream_provenance"]) == 10
     for item in amend["supplemental_upstream_provenance"].values():
         assert len(item["sha256"]) == 64
 
-    # Live SHA-256 verification of all 18 vendored provenance files + numeric beta_W check (@helix #2821)
+    # Strict 3-way SHA-256 verification (vendored == manifest == frozen_or_promoted SHA, #3419) + numeric beta_W check (#2821)
+    gate = vg.load_json_strict(HERE / "design_gate.json")
+    promotions = amend2["upstream_pin_promotions"]
+    auth_by_rel: dict[str, str] = {}
+    for slot, item in gate["upstream_provenance"].items():
+        if slot in promotions:
+            assert promotions[slot]["base_sha256"] == item["sha256"]
+            auth_by_rel[item["mirror_rel"]] = promotions[slot]["promoted_sha256"]
+        else:
+            auth_by_rel[item["mirror_rel"]] = item["sha256"]
+    for slot, item in amend["supplemental_upstream_provenance"].items():
+        if slot in promotions:
+            assert promotions[slot]["base_sha256"] == item["sha256"]
+            auth_by_rel[item["mirror_rel"]] = promotions[slot]["promoted_sha256"]
+        else:
+            auth_by_rel[item["mirror_rel"]] = item["sha256"]
+
     prov = HERE / "provenance"
     manifest = vg.load_json_strict(prov / "manifest.json")
     vendored_entries = {k: v for k, v in manifest.items() if k != "__external_p4_live_pins__"}
@@ -206,9 +233,9 @@ def test_amendment_01_pins_and_frozen_immutability():
     for fname, entry in vendored_entries.items():
         fpath = prov / fname
         assert fpath.is_file(), f"missing vendored provenance file {fname}"
-        assert hashlib.sha256(fpath.read_bytes()).hexdigest() == entry["sha256"]
+        disk_sha = hashlib.sha256(fpath.read_bytes()).hexdigest()
+        assert disk_sha == entry["sha256"] == auth_by_rel[entry["source_mirror_rel"]]
 
-    gate = vg.load_json_strict(HERE / "design_gate.json")
     helix_h = vg.load_json_strict(prov / "helix_xa4b_m1_signoff.json")
     assert Q(gate["harmonized_conventions"]["beta_mostly_plus_per_alpha_pi_m2"]["w_boson"]) == (
         -Q(helix_h["beta_weyl_L_E"]["w_boson"])
@@ -326,7 +353,7 @@ def test_c3_shared_scale_intersection_and_coordinate_mutations():
 
     # Claiming common_bmax_tilde above explicit channel min -> OBSTRUCTED
     m_min = deepcopy(base)
-    m_min["C3"]["per_mir_scheme"]["1e-10"]["common_bmax_tilde_dimless"] = "784161"
+    m_min["C3"]["per_mir_scheme"]["1e-10"]["common_bmax_tilde_dimless"] = "234818"
     assert vg.evaluate_all_guarded(m_min)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # Wrong binding_channel claim -> OBSTRUCTED
@@ -341,8 +368,8 @@ def test_c3_shared_scale_intersection_and_coordinate_mutations():
 
     # Skipping coordinate conversion (setting linear M*b == b_tilde directly) -> OBSTRUCTED
     m_lin = deepcopy(base)
-    m_lin["C3"]["per_mir_scheme"]["1e-6"]["common_bmax_Mb_linear_dimless"] = "16894/10"
-    m_lin["C3"]["per_mir_scheme"]["1e-6"]["common_bmax_lower"] = "16894/10"
+    m_lin["C3"]["per_mir_scheme"]["1e-6"]["common_bmax_Mb_linear_dimless"] = "504/1"
+    m_lin["C3"]["per_mir_scheme"]["1e-6"]["common_bmax_lower"] = "504/1"
     assert vg.evaluate_all_guarded(m_lin)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # Using naive fixed-t beta bound (D35 #1817/#1825) -> OBSTRUCTED
@@ -363,6 +390,37 @@ def test_c3_shared_scale_intersection_and_coordinate_mutations():
     for fld in ("common_bmax_tilde_dimless", "common_bmax_Mb_linear_dimless", "common_bmax_lower", "common_bmax_physical_GeV_inv"):
         r[fld] = str(Q(r[fld]) * 10**6)
     assert vg.evaluate_all_guarded(m_scale)["a5_verdict"] == "A5-OBSTRUCTED"
+
+    # @pumice #3421 control 1: raising ONLY Lumen cap to Vertex cap (3.35x) + updating derived fields -> OBSTRUCTED
+    m_lum = deepcopy(base)
+    for sc in verdict.REQUIRED_MIR_SCHEMES:
+        rw = m_lum["C3"]["per_mir_scheme"][sc]
+        bv = vg.MAX_AUDITED_G1C_VERTEX_BTILDE[sc]
+        rw["channel_bmax_tilde_caps"]["gg_g1c_lumen_route"] = f"{bv.numerator}/{bv.denominator}"
+        rw["common_bmax_tilde_dimless"] = f"{bv.numerator}/{bv.denominator}"
+        mb = bv * vg.MAX_SAFE_COORD_FACTOR_LUMEN_R2
+        phys = mb / vg.COMMON_M_PRIMARY_GEV
+        rw["common_bmax_Mb_linear_dimless"] = f"{mb.numerator}/{mb.denominator}"
+        rw["common_bmax_lower"] = f"{mb.numerator}/{mb.denominator}"
+        rw["common_bmax_physical_GeV_inv"] = f"{phys.numerator}/{phys.denominator}"
+    assert vg.evaluate_all_guarded(m_lum)["a5_verdict"] == "A5-OBSTRUCTED"
+
+    # @pumice #3421 control 2: withholding unproved h-psi & h-h -> C3=CONDITIONAL, A5-PARTIAL-CHANNELS (still OBSTRUCTS on Lumen inflation!)
+    m_wh = deepcopy(base)
+    for sc in verdict.REQUIRED_MIR_SCHEMES:
+        rw = m_wh["C3"]["per_mir_scheme"][sc]
+        del rw["channel_bmax_tilde_caps"]["hpsi_u1_ir_control"]
+        del rw["channel_bmax_tilde_caps"]["hh_a2b_dd_corridor"]
+        rw["channel_cap_proof_status"]["hpsi_u1_ir_control"] = "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
+        rw["channel_cap_proof_status"]["hh_a2b_dd_corridor"] = "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
+    ev_wh = vg.evaluate_all_guarded(m_wh)
+    assert ev_wh["grades"]["C3"]["grade"] == "CONDITIONAL"
+    assert ev_wh["a5_verdict"] == "A5-PARTIAL-CHANNELS"
+    assert ev_wh["common_certificate_slot_status"] == "PARTIAL"
+    # Even when withheld, inflating Lumen by +1 (504 -> 505) MUST STILL OBSTRUCT!
+    m_wh["C3"]["per_mir_scheme"]["1e-6"]["channel_bmax_tilde_caps"]["gg_g1c_lumen_route"] = "505/1"
+    m_wh["C3"]["per_mir_scheme"]["1e-6"]["common_bmax_tilde_dimless"] = "505/1"
+    assert vg.evaluate_all_guarded(m_wh)["a5_verdict"] == "A5-OBSTRUCTED"
 
 
 def test_pumice_2819_malformed_negative_flags_and_3x3_neg49_over_32():

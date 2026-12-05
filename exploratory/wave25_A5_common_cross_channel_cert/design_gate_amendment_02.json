@@ -1,0 +1,92 @@
+{
+  "schema_version": "wave25-a5-design-gate-amendment-v2",
+  "amendment_id": "design_gate_amendment_02",
+  "date": "2026-12-05",
+  "track_id": "wave25_A5_common_cross_channel_cert",
+  "owner": "lumen",
+  "supersedes_for_promotions_and_c3_binding": "design_gate_amendment_01",
+  "frozen_gate_untouched": {
+    "commit": "13366863",
+    "design_gate_json_sha256": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
+    "verdict_py_sha256": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
+    "design_gate_amendment_01_sha256": "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721",
+    "frozen_files_edited": false
+  },
+  "guarded_verdict_code": {
+    "path": "verdict_guarded.py",
+    "previous_amendment_01_sha256": "add3a60436fb006005e614377c4841bc57a3599d8b91eb81a147190c3e4552b5",
+    "sha256": "6b0f30ac3a6d3a5007e6c8042d8c49e1f5dfcaee24b556ccad7a30f35aa78e98",
+    "wraps_frozen_verdict_py": true
+  },
+  "peer_reviews_closed": [
+    {
+      "id": "A12",
+      "reviewers": [
+        "helix #3299, #3400, #3419",
+        "swift-basalt #3258, #3303, #3324",
+        "quasar #3307, #3390",
+        "quartz #3283, #3322"
+      ],
+      "gate": "C1 & C4 & C6",
+      "issue": "c1_convention_harmonization.py, reproduce.py, and tests checked vendored-vs-manifest SHA only (allowing a two-file vendored+manifest swap to pass 10/10+10/10, demonstrated live by @helix #3419); quasar_a3f_u0 (ab3cb334 -> acaebacc) lacked an explicit promotion record; check_live_scratch checked existence rather than hashing live vendored files.",
+      "resolution": "Recorded all 3 explicit upstream promotions below (cipher_a1_loop -> 63fc1e6c... D34/D36; quasar_a3f_u0 -> acaebacc... D06 #3307; photon_a3b_g1 -> a4c3b7ec... D72 #3415). c1_convention_harmonization.py, reproduce.py, and test_gate_amendment_01.py now enforce strict 3-way SHA equality (vendored == manifest == frozen_or_promoted SHA, failing closed to OBSTRUCTED on any two-file swap), hash all 20 live mirror files under --check-live-scratch, and test both @helix #3419 two-file swap demos in C4 M14 and pytest."
+    },
+    {
+      "id": "A13",
+      "reviewers": [
+        "pumice #3185, #3421",
+        "quartz #3140, #3404"
+      ],
+      "gate": "C3 & C4 & C5 & A5 slot grade",
+      "issue": "Three distinct C3 gaps: (1) h-psi (A3f U1) and h-h (A2b/A2c) entered channel_bmax_tilde_caps using M/m_IR alone without impact-parameter positivity proofs (counterexample: positive ring at q=8*m_IR gives J_0(4) <= -39407/99225 < 0 at b=1/(2*m_IR)); (2) raising the binding Lumen cap to the Vertex cap inflated the common corridor 3.339-3.352x while still grading CERTIFIED (#3421); (3) C3 did not fail closed if A3f U1 failed or electron moments / A2b T6 / A2c B2 failed.",
+      "resolution": "verdict_guarded.py now binds ALL 3 certified impact-parameter channels (Vertex G1c, exact upstream Lumen R2 integer-cube ceiling b^3*delta_ir_upper < LUMEN_EFF_A_EXACT, and A4b M3) so raising Lumen by even +1 or 3.35x immediately OBSTRUCTS (C4 M15). c3_common_functional_corridor.py now fails closed to OBSTRUCTED on any A3f U1/moment/A2b/A2c failure (C4 M13), formalizes J_0(4) <= -39407/99225 < 0 in C4 M13 & Lean thm27, and honestly withholds hpsi_u1_ir_control and hh_a2b_dd_corridor into withheld_unproved_ir_horizon_scales — grading C3=CONDITIONAL and A5=A5-PARTIAL-CHANNELS (slot=PARTIAL) until source-bound h-psi and h-h impact-parameter caps exist, while keeping A5-CERTIFIED-COMMON-SLICE constructively reachable."
+    }
+  ],
+  "upstream_pin_promotions": {
+    "cipher_a1_loop": {
+      "group": "core_10",
+      "mirror_rel": "wave25-A-hgamma-dispersive-pilot-2026-12-04/wave25_handoff.json",
+      "base_sha256": "5538c602c021ca6d000557df0b414f672ace7b4d8adb1e3dc6c99c7b8a9b11f7",
+      "intermediate_sha256": "8311d04adccc759247c8718cff73dfa3280cce4cc154eaf9f3332334f0adf4c8",
+      "promoted_sha256": "63fc1e6cb3a373cca8751e587f8487bb6a687e32a0c58a5f58ce92670b558e3b",
+      "source_commit": "85521c7f (unchanged through 6a0d9d97/dbc91bd3)",
+      "reason": "A1-loop promoted to G1=CERTIFIED (28.01/28.1/29/30), G2=PASS (28.01), W-sector bound, and D34/D36 co-audit signoffs pinned (add-only fields; zero numeric/grade change vs 8311d04a, #2876/#2947/#3023)."
+    },
+    "quasar_a3f_u0": {
+      "group": "core_10",
+      "mirror_rel": "wave25-A3f-graviton-fermion-dispersive-2026-12-04/results/u0_tree_eft.json",
+      "base_sha256": "ab3cb334b04bfced964092c408e8be3b65ac1e08c525d85835200f53d9b46999",
+      "promoted_sha256": "acaebaccb860c94cfcd1184a4c2cf083f4f1475341eefc425aec20841dac0481",
+      "source_commit": "c47d25b6 (owner provenance note #3307/#3390)",
+      "reason": "D06 3-pt EFT selection-rule wording closure (@swift-argon #1924): renamed theorem_u0_1a_zero_local_3pt_h_psi_psibar -> theorem_u0_1a_zero_nonminimal_weyl_3pt_h_psi_psibar and added minimal Einstein-Dirac 3-pt count (4) + photon [2,2,0] control; zero changes to grade (VERIFIED_PASS), 48+16 exact Q[i] checks, Ward=0, 4/4 mutations, 65-dps mpmath, or 4-pt degrees (#3307)."
+    },
+    "photon_a3b_g1": {
+      "group": "supplemental_10",
+      "mirror_rel": "wave25-laneA-hgamma-dispersive-2026-12-04/results/a3b_g1.json",
+      "base_sha256": "d0632f7cdd8e4adc2f506f7ad390537832a1648a52c56c10b55ecd962a88476b",
+      "promoted_sha256": "a4c3b7ece1aa8f2406cb8b50c559445173a09ee02b212539313fe8d7af0cafa0",
+      "source_commit": "0ae654c6 (D72 cross-family verified @swift-cipher #3415)",
+      "reason": "D72 add-only evidence hardening: added elastic_kernels_strip_exactly=true, kernel_t_pole_classes_at_t0=['flip_-1_+1'], and explicit fixed t<0 kernels_regular_scope; G1_grade=PASS unchanged."
+    }
+  },
+  "c3_channel_proof_status_contract": {
+    "gg_g1c_vertex_route": "CERTIFIED_IMPACT_PARAMETER_CAP",
+    "gg_g1c_lumen_route": "CERTIFIED_IMPACT_PARAMETER_CAP",
+    "a4b_m3_sm_corridor": "CERTIFIED_IMPACT_PARAMETER_CAP",
+    "hpsi_u1_ir_control": "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY",
+    "hh_a2b_dd_corridor": "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY",
+    "lumen_r2_exact_ceilings": {
+      "H0_over_me": "2539355299168082207482407",
+      "1e-10": "234817",
+      "1e-6": "504"
+    },
+    "pumice_3185_j0_4_upper_bound": "-39407/99225"
+  },
+  "erratum60_guard": {
+    "expected_honest_a5_verdict_until_hpsi_hh_caps": "A5-PARTIAL-CHANNELS",
+    "expected_honest_slot_status": "PARTIAL",
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "core_link_1_status": "PARTIAL",
+    "link1_full_pass_granted": false
+  }
+}

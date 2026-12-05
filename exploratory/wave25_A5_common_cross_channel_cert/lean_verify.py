@@ -28,7 +28,7 @@ LEAN_FILE = HERE / "lean" / "CommonCrossChannel.lean"
 RESULTS_DIR = HERE / "results"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
-# 8 substantive live mutations that MUST fail Lean type-checking!
+# 9 substantive live mutations that MUST fail Lean type-checking!
 LIVE_MUTATIONS: list[tuple[str, str, str]] = [
     (
         "mut01_pumice_1702_false_psd_claim",
@@ -69,6 +69,11 @@ LIVE_MUTATIONS: list[tuple[str, str, str]] = [
         "mut08_erratum60_forge_full_pass_true",
         "link1FullPassGrantedOf g = false",
         "link1FullPassGrantedOf g = true",
+    ),
+    (
+        "mut09_pumice_3185_false_J0_4_positive",
+        "s8_num = -39407 ∧ s8_num < 0",
+        "s8_num = -39407 ∧ 0 < s8_num",
     ),
 ]
 

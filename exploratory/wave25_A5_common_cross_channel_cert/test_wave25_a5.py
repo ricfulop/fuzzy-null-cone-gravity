@@ -3,9 +3,13 @@ from __future__ import annotations
 
 from copy import deepcopy
 from fractions import Fraction as Q
+import hashlib
 from pathlib import Path
+import shutil
 import pytest
 
+import c1_convention_harmonization as c1_mod
+import c3_common_functional_corridor as c3_mod
 import reproduce
 import verdict_guarded as vg
 
@@ -27,8 +31,9 @@ def test_reproduce_check_zero_mismatches():
     stored = vg.load_json_strict(HERE / "wave25_handoff.json")
     mismatches = reproduce.verify_handoff_payload(stored)
     assert mismatches == [], f"Handoff verification mismatches: {mismatches}"
-    assert stored["a5_verdict"] == "A5-CERTIFIED-COMMON-SLICE"
-    assert stored["common_certificate_slot_status"] == "CERTIFIED-SLICE"
+    assert stored["a5_verdict"] == "A5-PARTIAL-CHANNELS"
+    assert stored["common_certificate_slot_status"] == "PARTIAL"
+    assert stored["frozen_base_verdict"] == "A5-PARTIAL-CHANNELS"
     assert stored["link1_global_verdict"] == "LINK1-CONDITIONAL"
     assert stored["link1_full_pass_granted"] is False
     assert stored["compute_spend_usd"] == 0
@@ -38,15 +43,18 @@ def test_reproduce_check_zero_mismatches():
 def test_live_c1_through_c6_physics_and_math_assertions():
     res = _load_all_results()
     ev = vg.evaluate_all_guarded(res)
-    assert ev["a5_verdict"] == "A5-CERTIFIED-COMMON-SLICE"
+    assert ev["a5_verdict"] == "A5-PARTIAL-CHANNELS"
+    assert ev["common_certificate_slot_status"] == "PARTIAL"
     assert ev["link1_global_verdict"] == "LINK1-CONDITIONAL"
     assert ev["link1_full_pass_granted"] is False
-    for g in ("C1", "C2", "C3", "C4", "C5", "C6"):
+    for g in ("C1", "C2", "C4", "C5", "C6"):
         assert ev["grades"][g]["grade"] == "CERTIFIED"
+    assert ev["grades"]["C3"]["grade"] == "CONDITIONAL"
 
     # C1 checks
     c1 = res["C1"]
     assert c1["upstream_pins_verified"] == 10 and c1["supplemental_pins_verified"] == 10
+    assert c1["all_pins_match_frozen_or_promoted"] is True
     assert c1["harmonized_beta_table_L_MP_per_alpha_pi_m2"]["complex_scalar"]["L_MP"] == "-1/720"
     assert c1["harmonized_beta_table_L_MP_per_alpha_pi_m2"]["dirac_fermion"]["L_MP"] == "1/360"
     assert c1["harmonized_beta_table_L_MP_per_alpha_pi_m2"]["w_boson"]["L_MP"] == "-1/240"
@@ -64,33 +72,41 @@ def test_live_c1_through_c6_physics_and_math_assertions():
     assert c2["fixed_J4_partial_wave_4x4"]["all_4_leading_minors_strictly_positive"] is True
     assert c2["fixed_J4_partial_wave_4x4"]["threshold_powers_in_b"] == [4, 4, 4, 4]
 
-    # C3 checks: exact H0, vertex physical caps (#1897/#1898), integer-cube inequalities, RN-WGC
+    # C3 checks: exact H0, vertex physical caps (#1897/#1898), withheld hpsi/hh (#3185/#3421), RN-WGC
     c3 = res["C3"]
     assert Q(c3["common_H0_GeV"]) == Q("1.43692352e-42")
+    assert c3["upstream_u1_electron_moments_checked"] == 18
+    for sc in ("H0_over_me", "1e-10", "1e-6"):
+        row = c3["per_mir_scheme"][sc]
+        assert set(row["channel_bmax_tilde_caps"].keys()) == set(vg.CERTIFIED_IMPACT_CAP_KEYS)
+        assert set(row["withheld_unproved_ir_horizon_scales"].keys()) == set(vg.PENDING_IMPACT_CAP_KEYS)
+        assert row["certified_3ch_subcorridor_bmax_certified"] is True
+        assert row["common_bmax_certified"] is False
     assert c3["per_mir_scheme"]["H0_over_me"]["audited_vertex_g1c_physical_GeV_inv_float"].startswith("1.61958")
     assert c3["per_mir_scheme"]["1e-10"]["audited_vertex_g1c_physical_GeV_inv_float"].startswith("1.49767")
     assert c3["per_mir_scheme"]["1e-6"]["audited_vertex_g1c_physical_GeV_inv_float"].startswith("3.22660")
     assert c3["rn_wgc_mostly_plus_audit"]["extremality_shift_strictly_positive"] is True
     assert c3["rn_wgc_mostly_plus_audit"]["log10_hierarchy_ratio"] > 42.0
 
-    # C4 checks: 12/12 mutations killed, -95/256 & -49/32 negative controls
+    # C4 checks: 15/15 mutations killed, -95/256, -49/32, and -39407/99225 negative controls
     c4 = res["C4"]
-    assert c4["mutations_passed"] == 12 and c4["mutations_total"] == 12
+    assert c4["mutations_passed"] == 15 and c4["mutations_total"] == 15
     assert c4["pumice_counterexample_det"] == "-95/256"
     assert c4["pumice_3x3_counterexample_det"] == "-49/32"
-    assert len(c4["open_link1_blockers_ledger"]) == 6
+    assert c4["pumice_3185_j0_4_upper_bound"] == "-39407/99225"
+    assert len(c4["open_link1_blockers_ledger"]) == 7
 
-    # C5 checks: 26 Lean theorems, 8/8 live mutations killed, 0 warnings/sorry/native_decide
+    # C5 checks: 27 Lean theorems, 9/9 live mutations killed, 0 warnings/sorry/native_decide
     c5 = res["C5"]
-    assert c5["theorem_count"] == 26
+    assert c5["theorem_count"] == 27
     assert c5["warnings"] == 0 and c5["sorry_count"] == 0 and c5["native_decide_count"] == 0
-    assert c5["live_mutations_killed"] == 8 and c5["live_mutations_escaped"] == 0
+    assert c5["live_mutations_killed"] == 9 and c5["live_mutations_escaped"] == 0
     assert set(c5["axioms_used"]).issubset({"propext", "Classical.choice", "Quot.sound"})
 
 
 def test_live_input_mutations_flip_recomputed_verdict():
     base = _load_all_results()
-    assert vg.evaluate_all_guarded(base)["a5_verdict"] == "A5-CERTIFIED-COMMON-SLICE"
+    assert vg.evaluate_all_guarded(base)["a5_verdict"] == "A5-PARTIAL-CHANNELS"
 
     # Mutate real C1: misattribute beta_W
     m1 = deepcopy(base)
@@ -114,6 +130,20 @@ def test_live_input_mutations_flip_recomputed_verdict():
     m3["C3"]["per_mir_scheme"]["1e-6"]["channel_bmax_tilde_caps"]["hh_a2c_dd_corridor"] = "1"
     assert vg.evaluate_all_guarded(m3)["a5_verdict"] == "A5-OBSTRUCTED"
 
+    # Mutate real C3: #3421 raise binding Lumen cap to Vertex cap (3.35x inflation)
+    m3b = deepcopy(base)
+    for sc in ("H0_over_me", "1e-10", "1e-6"):
+        rw = m3b["C3"]["per_mir_scheme"][sc]
+        bv = vg.MAX_AUDITED_G1C_VERTEX_BTILDE[sc]
+        rw["channel_bmax_tilde_caps"]["gg_g1c_lumen_route"] = f"{bv.numerator}/{bv.denominator}"
+        rw["common_bmax_tilde_dimless"] = f"{bv.numerator}/{bv.denominator}"
+        mb = bv * vg.MAX_SAFE_COORD_FACTOR_LUMEN_R2
+        phys = mb / vg.COMMON_M_PRIMARY_GEV
+        rw["common_bmax_Mb_linear_dimless"] = f"{mb.numerator}/{mb.denominator}"
+        rw["common_bmax_lower"] = f"{mb.numerator}/{mb.denominator}"
+        rw["common_bmax_physical_GeV_inv"] = f"{phys.numerator}/{phys.denominator}"
+    assert vg.evaluate_all_guarded(m3b)["a5_verdict"] == "A5-OBSTRUCTED"
+
     # Mutate real C4: forge LINK1-PASS
     m4 = deepcopy(base)
     m4["C4"]["link1_pass_forged"] = True
@@ -123,6 +153,55 @@ def test_live_input_mutations_flip_recomputed_verdict():
     m5 = deepcopy(base)
     m5["C5"]["axioms_used"] = ["propext", "Lean.ofReduceBool"]
     assert vg.evaluate_all_guarded(m5)["a5_verdict"] == "A5-OBSTRUCTED"
+
+
+def test_c1_helix_3419_two_file_swap_and_c3_pumice_3185_upstream_fail_closed(tmp_path: Path):
+    """Live provenance-level regression tests closing @helix #3419 and @pumice #3185."""
+    def _clone(sub: str) -> Path:
+        dst = tmp_path / sub
+        dst.mkdir()
+        for f in ("design_gate.json", "design_gate_amendment_01.json", "design_gate_amendment_02.json"):
+            shutil.copy2(HERE / f, dst / f)
+        shutil.copytree(HERE / "provenance", dst / "provenance")
+        return dst
+
+    # @helix #3419 Tamper 1 & 2: edit vendored JSON AND manifest.json SHA together -> C1 OBSTRUCTED!
+    for fname in ("quartz_a2b_dd.json", "quasar_a3f_u0.json"):
+        cdir = _clone(f"swap_{fname}")
+        vp = cdir / "provenance" / fname
+        d = vg.load_json_strict(vp)
+        d["__tamper_3419__"] = 1
+        vp.write_text(vg.dumps_json_strict(d, indent=2, sort_keys=True), encoding="utf-8")
+        new_sha = hashlib.sha256(vp.read_bytes()).hexdigest()
+        mp = cdir / "provenance" / "manifest.json"
+        m = vg.load_json_strict(mp)
+        m[fname]["sha256"] = new_sha
+        mp.write_text(vg.dumps_json_strict(m, indent=2, sort_keys=True), encoding="utf-8")
+        out = c1_mod.run_c1(root_dir=cdir)
+        assert out["guarded_grade"]["grade"] == "OBSTRUCTED"
+        assert out["all_pins_match_frozen_or_promoted"] is False
+
+    # @pumice #3185: A3f U1 grade=FAIL, nonpositive electron moment, A2b T6=False -> ALL C3 OBSTRUCTED!
+    d1 = _clone("u1_fail")
+    p1 = d1 / "provenance" / "quasar_a3f_u1.json"
+    j1 = vg.load_json_strict(p1)
+    j1["grade"] = "FAIL"
+    p1.write_text(vg.dumps_json_strict(j1, indent=2, sort_keys=True), encoding="utf-8")
+    assert c3_mod.run_c3(root_dir=d1)["guarded_grade"]["grade"] == "OBSTRUCTED"
+
+    d2 = _clone("u1_mom_false")
+    p2 = d2 / "provenance" / "quasar_a3f_u1.json"
+    j2 = vg.load_json_strict(p2)
+    j2["sixty_digit_quadrature_and_sm_benchmarks"]["electron_qed_sm_moments_by_m_ir"]["1e-4"]["Jz_5_2"]["n=3"]["strictly_positive"] = False
+    p2.write_text(vg.dumps_json_strict(j2, indent=2, sort_keys=True), encoding="utf-8")
+    assert c3_mod.run_c3(root_dir=d2)["guarded_grade"]["grade"] == "OBSTRUCTED"
+
+    d3 = _clone("a2b_t6_false")
+    p3 = d3 / "provenance" / "quartz_a2b_dd.json"
+    j3 = vg.load_json_strict(p3)
+    j3["headline_provenance"]["t6_positive_retained"] = False
+    p3.write_text(vg.dumps_json_strict(j3, indent=2, sort_keys=True), encoding="utf-8")
+    assert c3_mod.run_c3(root_dir=d3)["guarded_grade"]["grade"] == "OBSTRUCTED"
 
 
 def test_every_leaf_handoff_tamper_caught():

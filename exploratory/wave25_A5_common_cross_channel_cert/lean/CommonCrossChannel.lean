@@ -382,18 +382,24 @@ theorem thm20_common_bmax_intersection_lower_bound
   omega
 
 /-- Thm 21: Exact integer-cube verification for all 3 C3 conservative Lumen Region II ceilings
-    b^3 * delta_ir_upper < (1 - 1/r_min) * min_b3_C0 (cleared denominators).
+    b^3 * delta_ir_upper < (1 - 1/r_min) * min_b3_C0 (cleared denominators), PLUS exact upper
+    failure at floor+1 proving the ceiling cannot be inflated (@pumice #3421).
     lumen_eff_A = (129697/1129697) * (631793/40000000) = 81941656721 / 45187880000000. -/
 theorem thm21_c3_exact_integer_cube_ceilings :
     let numA : Int := 129697 * 631793
     let denA : Int := 1129697 * 40000000
-    -- Scheme 1e-6: b = 504, delta_ir_upper = 1400500004 / 10^20
+    let e27 : Int := 1000000000000000000000000000
+    -- Scheme 1e-6: b = 504 safe, 506 violates (delta_ir_upper = 1400500004 / 10^20)
     (504 : Int) * 504 * 504 * 1400500004 * denA < numA * 100000000000000000000 ∧
-    -- Scheme 1e-10: b = 234817, delta_ir_upper = 1400500000001 / 10^31
+    numA * 100000000000000000000 ≤ (506 : Int) * 506 * 506 * 1400500004 * denA ∧
+    -- Scheme 1e-10: b = 234817 safe, 234819 violates (delta_ir_upper = 1400500000001 / 10^31)
     (234817 : Int) * 234817 * 234817 * 1400500000001 * denA < numA * 10000000000000000000000000000000 ∧
-    -- Scheme H0/m_e: b = 2539354531495736341446656 (approx 2.539e24), delta_ir_upper = 110742 / 10^81
-    (2539354531495736341446656 : Int) * 2539354531495736341446656 * 2539354531495736341446656 * 110742 * denA <
-      numA * (1000000000000000000000000000 * 1000000000000000000000000000 * 1000000000000000000000000000) := by
+    numA * 10000000000000000000000000000000 ≤ (234819 : Int) * 234819 * 234819 * 1400500000001 * denA ∧
+    -- Scheme H0/m_e: exact c3 ceiling b = 2539355299168082207482407 safe, +2 violates (delta_ir_upper = 110742 / 10^81)
+    (2539355299168082207482407 : Int) * 2539355299168082207482407 * 2539355299168082207482407 * 110742 * denA <
+      numA * (e27 * e27 * e27) ∧
+    numA * (e27 * e27 * e27) ≤
+      (2539355299168082207482409 : Int) * 2539355299168082207482409 * 2539355299168082207482409 * 110742 * denA := by
   decide
 
 /-- Thm 22: Mostly-plus RN-WGC positivity whenever 4*alpha1*M_P^2 > beta_MP. -/
@@ -497,6 +503,21 @@ theorem thm26_erratum60_link1_global_always_conditional (g : A5Grades) :
     link1GlobalOf g = Link1Global.conditional ∧ link1FullPassGrantedOf g = false :=
   ⟨rfl, rfl⟩
 
+/-- Thm 27 (@pumice #3185 Bessel ring counterexample):
+    For J_0(4) = sum_{k=0}^inf (-1)^k * 4^k / (k!)^2:
+      1. Exact cleared-denominator even partial sum 99225 * S_8 = -39407 < 0 (so S_8 = -39407/99225 < 0).
+      2. For every k >= 2, 4 < (k + 1)^2, so the alternating tail terms strictly decrease in magnitude,
+         making S_8 a rigorous Leibniz upper bound J_0(4) <= -39407/99225 < 0.
+    Hence a positive spectral ring at q = 8*m_IR (-t >= m_IR^2) gives negative J_0(b*q) at b = 1/(2*m_IR). -/
+theorem thm27_pumice_3185_J0_4_alternating_upper_bound :
+    let s8_num : Int := 99225 - 396900 + 396900 - 176400 + 44100 - 7056 + 784 - 64 + 4
+    s8_num = -39407 ∧ s8_num < 0 ∧ (∀ k : Nat, 2 ≤ k → 4 < (k + 1) * (k + 1)) := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro k hk
+  have h1 : 3 ≤ k + 1 := by omega
+  have h2 : 9 ≤ (k + 1) * (k + 1) := Nat.mul_le_mul h1 h1
+  omega
+
 end Wave25A5
 
 #print axioms Wave25A5.thm01_psd2_quadratic_form_nonneg
@@ -525,3 +546,4 @@ end Wave25A5
 #print axioms Wave25A5.thm24_a5_verdict_obstruction_precedence
 #print axioms Wave25A5.thm25_a5_verdict_all_four_classes_reachable
 #print axioms Wave25A5.thm26_erratum60_link1_global_always_conditional
+#print axioms Wave25A5.thm27_pumice_3185_J0_4_alternating_upper_bound

@@ -48,13 +48,22 @@
   },
   "gate": "C3",
   "guarded_grade": {
-    "grade": "CERTIFIED",
-    "reason": "common-(M, m_IR, b_max, c1=28.01) smeared corridor and RN-WGC sign certified across all schemes"
+    "details": {
+      "missing": [
+        "scheme_H0_over_me",
+        "scheme_1e-10",
+        "scheme_1e-6"
+      ]
+    },
+    "grade": "CONDITIONAL",
+    "reason": "C3 common corridor incomplete: ['scheme_H0_over_me', 'scheme_1e-10', 'scheme_1e-6']"
   },
   "honest_channel_scope": {
+    "certified_3ch_subcorridor": "gg_g1c_vertex_route, gg_g1c_lumen_route (binding min), and a4b_m3_sm_corridor are source-bound to exact upstream derivations (#3421).",
     "hgamma_d35_scope": "Pointwise fixed-t positivity and the naive fixed-t control |beta| <= 1/M^2 are excluded (#1817/#1825).",
-    "hh_a2b_scope": "A2b M3 uses finite-grid x_max=16 SOCP; full 2D continuum A2c M3 stays open in the C4 blocker ledger.",
-    "p4_rlow_scope": "P4 certifies finite spins l <= 200 only (#1704); p4_core.Q2_bounds not reused outside frozen (K, c1)."
+    "hh_a2b_a2c_scope": "A2b M3 uses finite-grid x_max=16 SOCP; A2c B2 (4e740427...) b_dom is an AdS-glued lower onset (c5_sign_upgrade_ready=false, #3140), not a flat-space upper cap; B4 R^4 stays open.",
+    "p4_rlow_scope": "P4 certifies finite spins l <= 200 only (#1704); p4_core.Q2_bounds not reused outside frozen (K, c1).",
+    "withheld_hpsi_hh_5ch_intersection": "hpsi_u1_ir_control and hh_a2b_dd_corridor are withheld from certified impact-parameter caps (leaving C3=CONDITIONAL & A5=A5-PARTIAL-CHANNELS): momentum cutoff -t >= m_IR^2 does not certify b <= 1/m_IR (positive ring at q=8*m_IR gives J_0(4) <= -39407/99225 < 0 at b=1/(2*m_IR), @pumice #3185/#3421)."
   },
   "naive_fixed_t_bound_excluded": true,
   "naive_fixed_t_bound_used": false,
@@ -64,24 +73,28 @@
       "audited_vertex_g1c_Mb_linear_float": "7.653100e+05",
       "audited_vertex_g1c_physical_GeV_inv_float": "1.497674e+09",
       "binding_channel": "gg_g1c_lumen_route",
+      "certified_3ch_subcorridor_bmax_certified": true,
       "channel_bmax_tilde_caps": {
         "a4b_m3_sm_corridor": "874773/1",
         "gg_g1c_lumen_route": "234817/1",
-        "gg_g1c_vertex_route": "784160/1",
-        "hh_a2b_dd_corridor": "10000000000/1",
-        "hpsi_u1_ir_control": "10000000000/1"
+        "gg_g1c_vertex_route": "784160/1"
       },
       "channel_bmax_tilde_floats": {
         "a4b_m3_sm_corridor": "8.747730e+05",
         "gg_g1c_lumen_route": "2.348170e+05",
-        "gg_g1c_vertex_route": "7.841600e+05",
-        "hh_a2b_dd_corridor": "1.000000e+10",
-        "hpsi_u1_ir_control": "1.000000e+10"
+        "gg_g1c_vertex_route": "7.841600e+05"
+      },
+      "channel_cap_proof_status": {
+        "a4b_m3_sm_corridor": "CERTIFIED_IMPACT_PARAMETER_CAP",
+        "gg_g1c_lumen_route": "CERTIFIED_IMPACT_PARAMETER_CAP",
+        "gg_g1c_vertex_route": "CERTIFIED_IMPACT_PARAMETER_CAP",
+        "hh_a2b_dd_corridor": "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY",
+        "hpsi_u1_ir_control": "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
       },
       "common_M_GeV": "10219979/20000000000",
       "common_bmax_Mb_linear_dimless": "4517330312671/20000000",
       "common_bmax_Mb_linear_float": "2.258665e+05",
-      "common_bmax_certified": true,
+      "common_bmax_certified": false,
       "common_bmax_lower": "4517330312671/20000000",
       "common_bmax_physical_GeV_inv": "410666392061000/929089",
       "common_bmax_physical_GeV_inv_float": "4.420097e+08",
@@ -92,30 +105,48 @@
       "coord_factor_vertex_route": "19519231/20000000",
       "delta_ir_upper": "1.400500000001e-19",
       "m_IR_over_M": "1/10000000000",
-      "nu_ceiling_vertex_g1c": "12750400000"
+      "nu_ceiling_vertex_g1c": "12750400000",
+      "withheld_unproved_ir_horizon_scales": {
+        "hh_a2b_dd_corridor": {
+          "ir_horizon_M_over_mIR": "10000000000/1",
+          "ir_horizon_float": "1.000000e+10",
+          "reason": "A2b uses finite-grid x_max=16 AdS-glued DD-strip SOCP and A2c B2 b_dom is an AdS lower onset (@quartz #3140), not a flat-space impact-parameter upper cap.",
+          "status": "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
+        },
+        "hpsi_u1_ir_control": {
+          "ir_horizon_M_over_mIR": "10000000000/1",
+          "ir_horizon_float": "1.000000e+10",
+          "reason": "A3f U1 checks -t >= m_IR^2 only; positive ring at q=8*m_IR gives J_0(4) <= -39407/99225 < 0 at b=1/(2*m_IR) (@pumice #3185/#3421).",
+          "status": "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
+        }
+      }
     },
     "1e-6": {
       "audited_vertex_g1c_Mb_linear_float": "1.648789e+03",
       "audited_vertex_g1c_physical_GeV_inv_float": "3.226600e+06",
       "binding_channel": "gg_g1c_lumen_route",
+      "certified_3ch_subcorridor_bmax_certified": true,
       "channel_bmax_tilde_caps": {
         "a4b_m3_sm_corridor": "1883/1",
         "gg_g1c_lumen_route": "504/1",
-        "gg_g1c_vertex_route": "8447/5",
-        "hh_a2b_dd_corridor": "1000000/1",
-        "hpsi_u1_ir_control": "1000000/1"
+        "gg_g1c_vertex_route": "8447/5"
       },
       "channel_bmax_tilde_floats": {
         "a4b_m3_sm_corridor": "1.883000e+03",
         "gg_g1c_lumen_route": "5.040000e+02",
-        "gg_g1c_vertex_route": "1.689400e+03",
-        "hh_a2b_dd_corridor": "1.000000e+06",
-        "hpsi_u1_ir_control": "1.000000e+06"
+        "gg_g1c_vertex_route": "1.689400e+03"
+      },
+      "channel_cap_proof_status": {
+        "a4b_m3_sm_corridor": "CERTIFIED_IMPACT_PARAMETER_CAP",
+        "gg_g1c_lumen_route": "CERTIFIED_IMPACT_PARAMETER_CAP",
+        "gg_g1c_vertex_route": "CERTIFIED_IMPACT_PARAMETER_CAP",
+        "hh_a2b_dd_corridor": "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY",
+        "hpsi_u1_ir_control": "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
       },
       "common_M_GeV": "10219979/20000000000",
       "common_bmax_Mb_linear_dimless": "1211972769/2500000",
       "common_bmax_Mb_linear_float": "4.847891e+02",
-      "common_bmax_certified": true,
+      "common_bmax_certified": false,
       "common_bmax_lower": "1211972769/2500000",
       "common_bmax_physical_GeV_inv": "1385111736000/1459997",
       "common_bmax_physical_GeV_inv_float": "9.487086e+05",
@@ -126,30 +157,48 @@
       "coord_factor_vertex_route": "19519231/20000000",
       "delta_ir_upper": "1.400500004e-11",
       "m_IR_over_M": "1/1000000",
-      "nu_ceiling_vertex_g1c": "274700"
+      "nu_ceiling_vertex_g1c": "274700",
+      "withheld_unproved_ir_horizon_scales": {
+        "hh_a2b_dd_corridor": {
+          "ir_horizon_M_over_mIR": "1000000/1",
+          "ir_horizon_float": "1.000000e+06",
+          "reason": "A2b uses finite-grid x_max=16 AdS-glued DD-strip SOCP and A2c B2 b_dom is an AdS lower onset (@quartz #3140), not a flat-space impact-parameter upper cap.",
+          "status": "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
+        },
+        "hpsi_u1_ir_control": {
+          "ir_horizon_M_over_mIR": "1000000/1",
+          "ir_horizon_float": "1.000000e+06",
+          "reason": "A3f U1 checks -t >= m_IR^2 only; positive ring at q=8*m_IR gives J_0(4) <= -39407/99225 < 0 at b=1/(2*m_IR) (@pumice #3185/#3421).",
+          "status": "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
+        }
+      }
     },
     "H0_over_me": {
       "audited_vertex_g1c_Mb_linear_float": "8.276056e+24",
       "audited_vertex_g1c_physical_GeV_inv_float": "1.619584e+28",
       "binding_channel": "gg_g1c_lumen_route",
+      "certified_3ch_subcorridor_bmax_certified": true,
       "channel_bmax_tilde_caps": {
         "a4b_m3_sm_corridor": "9458627357676100000000000/1",
         "gg_g1c_lumen_route": "2539355299168082207482407/1",
-        "gg_g1c_vertex_route": "8479900000000000000000000/1",
-        "hh_a2b_dd_corridor": "798435859375000000000000000000000000000000000/2245193",
-        "hpsi_u1_ir_control": "798435859375000000000000000000000000000000000/2245193"
+        "gg_g1c_vertex_route": "8479900000000000000000000/1"
       },
       "channel_bmax_tilde_floats": {
         "a4b_m3_sm_corridor": "9.458627e+24",
         "gg_g1c_lumen_route": "2.539355e+24",
-        "gg_g1c_vertex_route": "8.479900e+24",
-        "hh_a2b_dd_corridor": "3.556201e+38",
-        "hpsi_u1_ir_control": "3.556201e+38"
+        "gg_g1c_vertex_route": "8.479900e+24"
+      },
+      "channel_cap_proof_status": {
+        "a4b_m3_sm_corridor": "CERTIFIED_IMPACT_PARAMETER_CAP",
+        "gg_g1c_lumen_route": "CERTIFIED_IMPACT_PARAMETER_CAP",
+        "gg_g1c_vertex_route": "CERTIFIED_IMPACT_PARAMETER_CAP",
+        "hh_a2b_dd_corridor": "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY",
+        "hpsi_u1_ir_control": "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
       },
       "common_M_GeV": "10219979/20000000000",
       "common_bmax_Mb_linear_dimless": "48851261482659745863842624294841/20000000",
       "common_bmax_Mb_linear_float": "2.442563e+24",
-      "common_bmax_certified": true,
+      "common_bmax_certified": false,
       "common_bmax_lower": "48851261482659745863842624294841/20000000",
       "common_bmax_physical_GeV_inv": "48851261482659745863842624294841000/10219979",
       "common_bmax_physical_GeV_inv_float": "4.779977e+27",
@@ -160,7 +209,21 @@
       "coord_factor_vertex_route": "19519231/20000000",
       "delta_ir_upper": "1.10742e-76",
       "m_IR_over_M": "2245193/798435859375000000000000000000000000000000000",
-      "nu_ceiling_vertex_g1c": "2.6002e43"
+      "nu_ceiling_vertex_g1c": "2.6002e43",
+      "withheld_unproved_ir_horizon_scales": {
+        "hh_a2b_dd_corridor": {
+          "ir_horizon_M_over_mIR": "798435859375000000000000000000000000000000000/2245193",
+          "ir_horizon_float": "3.556201e+38",
+          "reason": "A2b uses finite-grid x_max=16 AdS-glued DD-strip SOCP and A2c B2 b_dom is an AdS lower onset (@quartz #3140), not a flat-space impact-parameter upper cap.",
+          "status": "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
+        },
+        "hpsi_u1_ir_control": {
+          "ir_horizon_M_over_mIR": "798435859375000000000000000000000000000000000/2245193",
+          "ir_horizon_float": "3.556201e+38",
+          "reason": "A3f U1 checks -t >= m_IR^2 only; positive ring at q=8*m_IR gives J_0(4) <= -39407/99225 < 0 at b=1/(2*m_IR) (@pumice #3185/#3421).",
+          "status": "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
+        }
+      }
     }
   },
   "rn_wgc_mostly_plus_audit": {
@@ -181,7 +244,7 @@
     "spin_sign_physics_note": "In (-,+,+,+) mostly-plus, Dirac beta = +alpha/(360*pi*m^2) > 0 opposes 4*alpha1 (suppressed by ~1e-43 for the electron), while scalar (-1/720) and W (-1/240) add to 4*alpha1; all beta^2 dispersive bounds are invariant under L_MP = -L_E."
   },
   "rn_wgc_mostly_plus_sign_verified": true,
-  "schema_version": "wave25-a5-c3-v1",
+  "schema_version": "wave25-a5-c3-v2",
   "sm_positive_control": {
     "M_eq_2me_allowed_negativity": "-2462.184853096134",
     "M_eq_2me_g2_SM_mid_M2_MP2": "1.182616808770275e+39",
@@ -193,5 +256,7 @@
     "a3f_u1_electron_n2_1e6_strictly_positive": true,
     "reverse_SM_excluded": true
   },
-  "sm_positive_control_common_scale_pass": true
+  "sm_positive_control_common_scale_pass": true,
+  "upstream_integrity_failures": [],
+  "upstream_u1_electron_moments_checked": 18
 }

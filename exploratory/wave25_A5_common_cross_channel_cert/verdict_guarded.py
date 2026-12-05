@@ -1,7 +1,7 @@
-"""Guarded pre-code verdict wrapper for Wave 25 A5 (Design Gate Amendment 01).
+"""Guarded verdict wrapper for Wave 25 A5 (Design Gate Amendments 01 & 02).
 
 Wraps the frozen Task 0 engine (`verdict.py`, commit `13366863`, sha256 `0341e9d5...`)
-without modifying a single byte of the frozen gate, closing all pre-code peer reviews:
+without modifying a single byte of the frozen gate, closing all pre-code and post-ship peer reviews:
   - @swift-basalt #1748 (MAJOR):
       * C2 requires a single common nonnegative measure per intermediate-state / helicity
         block (or pointwise-PSD entry-weight matrix), exact recomputed Cauchy-Schwarz minors,
@@ -14,18 +14,22 @@ without modifying a single byte of the frozen gate, closing all pre-code peer re
       * Exact G2 H0 = 1.43692352e-42 GeV and H0/m_e = 2245193 / 798435859375e33 rational pin.
       * Route-specific conservative downward factors: 0.97596155 (vertex bands) and
         0.96188315 (lumen Region II 5-term component-shift convention).
-  - @photon #1719, #1730, #1811, #1817, #1916; @helix #1720, #1814, #1868, #2821;
-    @swift-basalt #1818, #1825; @swift-quasar #1860; @swift-pyrite #1704, #2829;
-    @pumice #2819, #3125:
+  - @photon #1719, #1730, #1811, #1817, #1916; @helix #1720, #1814, #1868, #2821, #3299, #3400, #3419;
+    @swift-basalt #1818, #1825, #3258, #3303, #3324; @swift-quasar #1860; @swift-pyrite #1704, #2829;
+    @quasar #3307, #3390; @quartz #3140, #3404; @pumice #2819, #3125, #3185, #3421:
       * beta_W = -1/240 (L_MP, = -beta_weyl_L_E/w_boson of 41e31dc8) attributed strictly to
         helix X-A4b-M1 handoff + lumen A4b (NOT photon v2).
       * Explicit W5 Euclidean L_E = -L_MP sign-flip record (beta_A5 = -beta_stored).
+      * C1 3-way provenance pin check (vendored == manifest == frozen_or_promoted SHA, #3299/#3400/#3419).
       * D34/D35 h-gamma scope: no elastic dim-8 contact subtraction, crossing-odd minimal flip
         kernel K = (2s+t)/(su)^2, no pointwise fixed-t positivity or naive fixed-t beta bound.
       * P4 l <= 200 finite-spin scope explicitly preserved.
       * Strict explicit False (type bool, rejecting 1/"true"/None/omitted) on all negative
         obstruction flags (#2819), exact 3x3 Sylvester PSD check (-49/32 counterexample),
-        closed C3 channel_bmax_tilde_caps key-set, and pinned audited G1c upper cap (#3125).
+        closed C3 channel_bmax_tilde_caps key-set, exact upstream-derived ceilings for ALL 3
+        certified impact-parameter channels (Vertex G1c, Lumen R2 integer-cube, A4b M3; #3125/#3421),
+        and honest CONDITIONAL grading of the 5-channel intersection while h-psi and h-h lack
+        source-bound impact-parameter limits (with @pumice #3185 J_0(4) <= -39407/99225 < 0).
 
 Every verdict is computed strictly from measured per-gate dicts (Erratum 51).
 Link 1 global verdict remains LINK1-CONDITIONAL (link1_full_pass_granted = False, Erratum 60).
@@ -64,18 +68,42 @@ MAX_AUDITED_G1C_VERTEX_BTILDE: dict[str, Q] = {
     "1e-6": Q("1689.4"),
 }
 
-REQUIRED_CHANNEL_CAP_KEYS = (
+# Pinned exact upstream derivation of Lumen Region II & A4b M3 caps (@pumice #3421 guard):
+# From lumen_a1_rtail_allspin.json (c7fdcfed...): min_b3_C0 = 631793/40000000, r_min = 1129697/1000000
+LUMEN_EFF_A_EXACT = (Q(1) - Q(1000000, 1129697)) * Q(631793, 40000000)
+AUDITED_DELTA_IR_UPPER: dict[str, Q] = {
+    "H0_over_me": Q("1.10742e-76"),
+    "1e-10": Q("1.400500000001e-19"),
+    "1e-6": Q("1.400500004e-11"),
+}
+MAX_AUDITED_LUMEN_R2_BTILDE: dict[str, Q] = {
+    "H0_over_me": Q(2539355299168082207482407),
+    "1e-10": Q(234817),
+    "1e-6": Q(504),
+}
+A4B_ASYM_A_EXACT = Q(3, 32)
+MAX_AUDITED_A4B_M3_BTILDE: dict[str, Q] = {
+    "H0_over_me": Q(9458627357676100000000000),
+    "1e-10": Q(874773),
+    "1e-6": Q(1883),
+}
+
+CERTIFIED_IMPACT_CAP_KEYS = (
     "gg_g1c_vertex_route",
     "gg_g1c_lumen_route",
     "a4b_m3_sm_corridor",
+)
+PENDING_IMPACT_CAP_KEYS = (
     "hpsi_u1_ir_control",
     "hh_a2b_dd_corridor",
 )
+REQUIRED_CHANNEL_CAP_KEYS = CERTIFIED_IMPACT_CAP_KEYS + PENDING_IMPACT_CAP_KEYS
 
 MIN_SUPPLEMENTAL_PINS = 10
 MIN_GUARDED_MUTATIONS = 10
 PUMICE_COUNTEREXAMPLE_DET = Q(-95, 256)
 PUMICE_3X3_COUNTEREXAMPLE_DET = Q(-49, 32)
+PUMICE_3185_J0_4_UPPER = Q(-39407, 99225)
 
 _GRADE_RANK = {"OBSTRUCTED": 3, "INCOMPLETE": 2, "CONDITIONAL": 1, "CERTIFIED": 0}
 
@@ -222,7 +250,20 @@ def grade_c1_guarded(m: dict | None) -> dict:
                 return _res("OBSTRUCTED", err)
             return _worse(base, _res("CONDITIONAL", err, {"missing": [neg_flag]}))
 
+    if m.get("all_pins_match_frozen_or_promoted") is False:
+        return _res(
+            "OBSTRUCTED",
+            "one or more upstream pins drifted from frozen 13366863 or explicitly recorded Amendment 02 promotions (#3299/#3400/#3419)",
+        )
+    if "all_pins_match_frozen_or_promoted" in m and m["all_pins_match_frozen_or_promoted"] is not True:
+        return _res(
+            "OBSTRUCTED",
+            f"all_pins_match_frozen_or_promoted must be bool, got {m['all_pins_match_frozen_or_promoted']!r}",
+        )
+
     missing: list[str] = []
+    if m.get("all_pins_match_frozen_or_promoted") is not True:
+        missing.append("all_pins_match_frozen_or_promoted_missing")
     if m.get("beta_w_sourced_to_helix_xa4b_and_a4b") is not True:
         missing.append("beta_w_source_attribution_missing")
     if m.get("w5_euclidean_sign_flip_explicit") is not True:
@@ -423,30 +464,66 @@ def grade_c3_guarded(m: dict | None) -> dict:
                 "OBSTRUCTED",
                 f"scheme {sc} unrecognized extra channel cap key(s) forbidden by closed key-set (#3125): {extra_ch}",
             )
-        missing_ch = [ck for ck in REQUIRED_CHANNEL_CAP_KEYS if ck not in caps]
-        if missing_ch:
-            missing.append(f"missing_channels_{sc}:{missing_ch}")
+        missing_cert = [ck for ck in CERTIFIED_IMPACT_CAP_KEYS if ck not in caps]
+        if missing_cert:
+            missing.append(f"missing_certified_channels_{sc}:{missing_cert}")
             continue
-        parsed_caps = {ck: _q(caps[ck]) for ck in REQUIRED_CHANNEL_CAP_KEYS}
+        missing_pending = [ck for ck in PENDING_IMPACT_CAP_KEYS if ck not in caps]
+        if missing_pending:
+            # Withheld unproven h-psi/hh channels keep C3 CONDITIONAL while ALL certified-cap checks below still execute (#3185/#3421)!
+            missing.append(f"unproved_impact_parameter_caps_{sc}:{missing_pending}")
+
+        # Optional proof-status cross-check: if a pending channel is present in caps without CERTIFIED_IMPACT_PARAMETER_CAP status, refuse CERTIFIED!
+        proof_status = row.get("channel_cap_proof_status")
+        if isinstance(proof_status, dict):
+            for ck in PENDING_IMPACT_CAP_KEYS:
+                if ck in caps:
+                    if proof_status.get(ck) != "CERTIFIED_IMPACT_PARAMETER_CAP":
+                        missing.append(f"unproved_status_{sc}:{ck}")
+                else:
+                    if proof_status.get(ck) == "CERTIFIED_IMPACT_PARAMETER_CAP":
+                        return _res(
+                            "OBSTRUCTED",
+                            f"scheme {sc} channel {ck!r} claimed CERTIFIED_IMPACT_PARAMETER_CAP while withheld from caps",
+                        )
+
+        present_keys = [ck for ck in REQUIRED_CHANNEL_CAP_KEYS if ck in caps]
+        parsed_caps = {ck: _q(caps[ck]) for ck in present_keys}
         if any(v <= 0 for v in parsed_caps.values()):
             return _res("OBSTRUCTED", f"non-positive channel cap in scheme {sc}")
-        # Bind vertex G1c cap and common_bmax_tilde against pinned audited G1c ceiling (#3125)
+
+        # Bind ALL 3 certified impact-parameter channels to their exact upstream derivations (#3125/#3421):
         max_g1c_tilde = MAX_AUDITED_G1C_VERTEX_BTILDE[sc]
         if parsed_caps["gg_g1c_vertex_route"] > max_g1c_tilde:
             return _res(
                 "OBSTRUCTED",
                 f"scheme {sc} gg_g1c_vertex_route ({parsed_caps['gg_g1c_vertex_route']}) exceeds audited G1c ceiling ({max_g1c_tilde}) (#3125)",
             )
+        b_lumen = parsed_caps["gg_g1c_lumen_route"]
+        max_lumen = MAX_AUDITED_LUMEN_R2_BTILDE[sc]
+        if b_lumen > max_lumen or (b_lumen ** 3) * AUDITED_DELTA_IR_UPPER[sc] >= LUMEN_EFF_A_EXACT:
+            return _res(
+                "OBSTRUCTED",
+                f"scheme {sc} gg_g1c_lumen_route ({b_lumen}) exceeds exact upstream Region II integer-cube ceiling ({max_lumen}) (#3421)",
+            )
+        b_a4b = parsed_caps["a4b_m3_sm_corridor"]
+        max_a4b = MAX_AUDITED_A4B_M3_BTILDE[sc]
+        if b_a4b > max_a4b or (sc != "H0_over_me" and (b_a4b ** 3) * AUDITED_DELTA_IR_UPPER[sc] >= A4B_ASYM_A_EXACT):
+            return _res(
+                "OBSTRUCTED",
+                f"scheme {sc} a4b_m3_sm_corridor ({b_a4b}) exceeds exact upstream A4b M3 ceiling ({max_a4b}) (#3421)",
+            )
+
         exact_min_tilde = min(parsed_caps.values())
 
         if "common_bmax_tilde_dimless" not in row:
             missing.append(f"missing_common_bmax_tilde_{sc}")
             continue
         claimed_tilde = _q(row["common_bmax_tilde_dimless"])
-        if claimed_tilde > exact_min_tilde or claimed_tilde > max_g1c_tilde:
+        if claimed_tilde > exact_min_tilde or claimed_tilde > max_g1c_tilde or claimed_tilde > max_lumen:
             return _res(
                 "OBSTRUCTED",
-                f"scheme {sc} common_bmax_tilde_dimless ({claimed_tilde}) exceeds explicit channel min ({exact_min_tilde}) or audited G1c cap ({max_g1c_tilde})",
+                f"scheme {sc} common_bmax_tilde_dimless ({claimed_tilde}) exceeds explicit channel min ({exact_min_tilde}) or upstream Lumen cap ({max_lumen})",
             )
         if claimed_tilde != exact_min_tilde:
             missing.append(f"non_exact_intersection_{sc}")
@@ -542,6 +619,11 @@ def grade_c4_guarded(m: dict | None) -> dict:
         return _res(
             "OBSTRUCTED",
             f"pumice #2819 3x3 counterexample det mismatch: got {m['pumice_3x3_counterexample_det']!r}, expected -49/32",
+        )
+    if "pumice_3185_j0_4_upper_bound" in m and _q(m["pumice_3185_j0_4_upper_bound"]) != PUMICE_3185_J0_4_UPPER:
+        return _res(
+            "OBSTRUCTED",
+            f"pumice #3185 J_0(4) alternating upper bound mismatch: got {m['pumice_3185_j0_4_upper_bound']!r}, expected -39407/99225",
         )
 
     for flag in (
@@ -642,7 +724,7 @@ def evaluate_all_guarded(measurements: dict) -> dict:
         slot_status = "PARTIAL"
 
     return {
-        "amendment": "design_gate_amendment_01",
+        "amendment": "design_gate_amendment_02",
         "grades": grades,
         "frozen_base_verdict": frozen_base_verdict,
         "a5_verdict": a5_verdict,

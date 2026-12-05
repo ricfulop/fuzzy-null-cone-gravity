@@ -9,14 +9,14 @@
   "gate": "C5",
   "guarded_grade": {
     "grade": "CERTIFIED",
-    "reason": "Lean 4.36.0 pure-Init clean (26 theorems, 8 mutations killed)"
+    "reason": "Lean 4.36.0 pure-Init clean (27 theorems, 9 mutations killed)"
   },
   "lean_file": "lean/CommonCrossChannel.lean",
-  "lean_file_sha256": "e56e37ac9a2cee8f7294d44d264f21fa0c897ed82a05f930727b319738b6e040",
+  "lean_file_sha256": "ecf29b6ad62480f866833d61441499f97bf6a4d662a98e93909e1404201be8f5",
   "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "live_mutations_escaped": 0,
-  "live_mutations_killed": 8,
-  "live_mutations_total": 8,
+  "live_mutations_killed": 9,
+  "live_mutations_total": 9,
   "mutations": [
     {
       "id": "mut01_pumice_1702_false_psd_claim",
@@ -57,6 +57,11 @@
       "id": "mut08_erratum60_forge_full_pass_true",
       "killed": true,
       "returncode": 1
+    },
+    {
+      "id": "mut09_pumice_3185_false_J0_4_positive",
+      "killed": true,
+      "returncode": 1
     }
   ],
   "native_decide_count": 0,
@@ -64,7 +69,7 @@
   "schema_version": "wave25-a5-c5-lean-v1",
   "single_weight_psd_cone_formalized": true,
   "sorry_count": 0,
-  "theorem_count": 26,
+  "theorem_count": 27,
   "theorems": [
     "thm01_psd2_quadratic_form_nonneg",
     "thm02_psd2_single_weight_scaling",
@@ -91,7 +96,8 @@
     "thm23_a5_verdict_soundness_certified_slice",
     "thm24_a5_verdict_obstruction_precedence",
     "thm25_a5_verdict_all_four_classes_reachable",
-    "thm26_erratum60_link1_global_always_conditional"
+    "thm26_erratum60_link1_global_always_conditional",
+    "thm27_pumice_3185_J0_4_alternating_upper_bound"
   ],
   "warnings": 0
 }

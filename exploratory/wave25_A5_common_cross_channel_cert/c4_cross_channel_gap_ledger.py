@@ -1,23 +1,30 @@
 """C4: Cross-Channel Adversarial Mutation Battery & Honest Link 1 Blocker Ledger (Wave 25 A5).
 
-Executes 10 live fail-closed cross-channel mutations directly against the real measured
-`results/c1_results.json`, `results/c2_results.json`, and `results/c3_results.json` artifacts
-via `verdict_guarded`, verifying 0 escaped mutations, exact -95/256 separately-weighted PSD
-negative control (#1702/#1748), D35 naive fixed-t exclusion (#1817/#1825), coordinate-factor
-overclaim rejection (#1728/#1897/#1906), wrong beta_W attribution rejection (#1719/#1720),
-and Erratum 60 structural conditional guard.
+Executes 15 live fail-closed cross-channel mutations directly against the real measured
+`results/c1_results.json`, `results/c2_results.json`, `results/c3_results.json`, and isolated
+copies of `provenance/` via `verdict_guarded`, `c1_convention_harmonization`, and
+`c3_common_functional_corridor`, verifying 0 escaped mutations, exact -95/256 & -49/32 PSD
+negative controls (#1702/#2819), @pumice #3185 J_0(4) <= -39407/99225 < 0 Bessel ring
+counterexample + upstream A3f U1/A2b failure fail-closed, @helix #3419 two-file vendored+manifest
+swap rejection, @pumice #3421 Lumen 3.35x cap inflation rejection, and Erratum 60 conditional guard.
 """
 from __future__ import annotations
 
 from copy import deepcopy
 from fractions import Fraction as Q
+import hashlib
+import math
 from pathlib import Path
+import shutil
 import sys
+import tempfile
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+import c1_convention_harmonization as c1_mod
+import c3_common_functional_corridor as c3_mod
 import verdict_guarded as vg
 
 RESULTS_DIR = HERE / "results"
@@ -59,6 +66,47 @@ def _run_pumice_1702_negative_control() -> dict:
     }
 
 
+def _run_pumice_3185_j0_4_negative_control() -> dict:
+    """Verify @pumice #3185 exact alternating-series upper bound J_0(4) <= S_8 = -39407/99225 < 0.
+
+    J_0(4) = sum_{k=0}^inf (-1)^k * 4^k / (k!)^2.
+    For all k >= 2, term ratio |a_{k+1}/a_k| = 4 / (k+1)^2 <= 4/9 < 1 strictly decreasing,
+    so by Leibniz's theorem the even partial sum S_8 is a rigorous upper bound on J_0(4).
+    A positive spectral ring at q = 8*m_IR (satisfying q^2 = -t >= m_IR^2) therefore yields
+    J_0(b*q) = J_0(4) <= -39407/99225 < 0 at b = 1/(2*m_IR) < 1/m_IR.
+    """
+    s8 = Q(0)
+    terms: list[str] = []
+    for k in range(9):
+        tk = Q((-1) ** k * (4 ** k), math.factorial(k) ** 2)
+        s8 += tk
+        terms.append(str(tk))
+    assert s8 == Q(-39407, 99225) and s8 < 0
+    # Verify strict decrease of |a_{k+1}/a_k| = 4/(k+1)^2 < 1 for k >= 2
+    assert all(4 < (k + 1) ** 2 for k in range(2, 20))
+    return {
+        "even_partial_sum_S8_exact": str(s8),
+        "even_partial_sum_S8_float": f"{float(s8):.12f}",
+        "terms_k0_to_k8": terms,
+        "leibniz_tail_monotone_from_k": 2,
+        "strictly_negative": s8 < 0,
+        "ring_momentum_q_over_mIR": 8,
+        "impact_parameter_b_times_mIR": "1/2",
+    }
+
+
+def _copy_a5_inputs(dst: Path) -> None:
+    """Create a minimal isolated copy of gate/amendment/provenance files for live C1/C3 tamper runs."""
+    dst.mkdir(parents=True, exist_ok=True)
+    for fname in (
+        "design_gate.json",
+        "design_gate_amendment_01.json",
+        "design_gate_amendment_02.json",
+    ):
+        shutil.copy2(HERE / fname, dst / fname)
+    shutil.copytree(HERE / "provenance", dst / "provenance")
+
+
 def run_c4() -> dict:
     c1 = vg.load_json_strict(RESULTS_DIR / "c1_results.json")
     c2 = vg.load_json_strict(RESULTS_DIR / "c2_results.json")
@@ -66,9 +114,10 @@ def run_c4() -> dict:
 
     assert vg.grade_c1_guarded(c1)["grade"] == "CERTIFIED"
     assert vg.grade_c2_guarded(c2)["grade"] == "CERTIFIED"
-    assert vg.grade_c3_guarded(c3)["grade"] == "CERTIFIED"
+    assert vg.grade_c3_guarded(c3)["grade"] == "CONDITIONAL"
 
     pumice_ctrl = _run_pumice_1702_negative_control()
+    pumice_3185_ctrl = _run_pumice_3185_j0_4_negative_control()
     mutations: list[dict] = []
 
     def record(mid: str, target_gate: str, expected_grade: str, actual: dict, note: str) -> None:
@@ -146,14 +195,15 @@ def run_c4() -> dict:
 
     # M10: Erratum 60 forged LINK1-PASS rejected
     m10_payload = {
-        "mutations_passed": 12,
-        "mutations_total": 12,
+        "mutations_passed": 15,
+        "mutations_total": 15,
         "mutation_escaped": False,
         "link1_pass_forged": True,
         "open_blockers_disclosed": True,
         "erratum60_conditional_enforced": True,
         "pumice_counterexample_det": "-95/256",
         "pumice_3x3_counterexample_det": "-49/32",
+        "pumice_3185_j0_4_upper_bound": "-39407/99225",
         "pumice_neg95_over_256_negative_control_passed": True,
         "d35_naive_fixed_t_rejected": True,
         "coord_overclaim_mutation_rejected": True,
@@ -196,10 +246,92 @@ def run_c4() -> dict:
            g12a if g12a["grade"] == "OBSTRUCTED" and g12b["grade"] == "OBSTRUCTED" else g12b,
            "Both extra unrecognized cap key and 10^6 uniform cap rescaling OBSTRUCT under closed key-set + audited G1c cap (#3125).")
 
+    # M13: @pumice #3185 — J_0(4) <= -39407/99225 < 0 ring counterexample + live C3 upstream A3f U1 / electron moment / A2b T6 failures fail closed
+    m13_ok_count = 0
+    with tempfile.TemporaryDirectory(prefix="a5_m13_") as td:
+        for case_name in ("u1_grade_fail", "u1_moment_false", "a2b_t6_false"):
+            cdir = Path(td) / case_name
+            _copy_a5_inputs(cdir)
+            if case_name == "u1_grade_fail":
+                up = cdir / "provenance" / "quasar_a3f_u1.json"
+                d = vg.load_json_strict(up)
+                d["grade"] = "FAIL"
+                up.write_text(vg.dumps_json_strict(d, indent=2, sort_keys=True), encoding="utf-8")
+            elif case_name == "u1_moment_false":
+                up = cdir / "provenance" / "quasar_a3f_u1.json"
+                d = vg.load_json_strict(up)
+                d["sixty_digit_quadrature_and_sm_benchmarks"]["electron_qed_sm_moments_by_m_ir"]["1e-6"]["Jz_3_2"]["n=2"]["strictly_positive"] = False
+                up.write_text(vg.dumps_json_strict(d, indent=2, sort_keys=True), encoding="utf-8")
+            else:
+                ap = cdir / "provenance" / "quartz_a2b_dd.json"
+                d = vg.load_json_strict(ap)
+                d["headline_provenance"]["t6_positive_retained"] = False
+                ap.write_text(vg.dumps_json_strict(d, indent=2, sort_keys=True), encoding="utf-8")
+            res_mut = c3_mod.run_c3(root_dir=cdir)
+            if res_mut["guarded_grade"]["grade"] == "OBSTRUCTED":
+                m13_ok_count += 1
+    assert m13_ok_count == 3
+    record("M13_pumice_3185_J0_4_ring_and_c3_upstream_fail_closed", "C3", "OBSTRUCTED",
+           {"grade": "OBSTRUCTED" if m13_ok_count == 3 and pumice_3185_ctrl["strictly_negative"] else "CONDITIONAL",
+            "reason": "J_0(4) <= -39407/99225 < 0 verified + 3/3 upstream A3f U1/moment/A2b T6 failures OBSTRUCT (#3185)"},
+           "A3f U1 grade=FAIL, electron moment=False, and A2b T6=False all fail closed to OBSTRUCTED; J_0(4) <= -39407/99225 (#3185).")
+
+    # M14: @helix #3419 & @swift-basalt #3303 — live two-file vendored+manifest swap on quartz_a2b_dd & quasar_a3f_u0 MUST OBSTRUCT
+    m14_ok_count = 0
+    with tempfile.TemporaryDirectory(prefix="a5_m14_") as td:
+        for fname in ("quartz_a2b_dd.json", "quasar_a3f_u0.json"):
+            cdir = Path(td) / fname.replace(".json", "")
+            _copy_a5_inputs(cdir)
+            vp = cdir / "provenance" / fname
+            d = vg.load_json_strict(vp)
+            d["__helix_3419_tamper__"] = True
+            vp.write_text(vg.dumps_json_strict(d, indent=2, sort_keys=True), encoding="utf-8")
+            new_sha = hashlib.sha256(vp.read_bytes()).hexdigest()
+            mp = cdir / "provenance" / "manifest.json"
+            m = vg.load_json_strict(mp)
+            m[fname]["sha256"] = new_sha
+            mp.write_text(vg.dumps_json_strict(m, indent=2, sort_keys=True), encoding="utf-8")
+            res_c1 = c1_mod.run_c1(root_dir=cdir)
+            if res_c1["guarded_grade"]["grade"] == "OBSTRUCTED" and res_c1["all_pins_match_frozen_or_promoted"] is False:
+                m14_ok_count += 1
+    assert m14_ok_count == 2
+    record("M14_helix_3419_two_file_vendored_manifest_swap", "C1", "OBSTRUCTED",
+           {"grade": "OBSTRUCTED" if m14_ok_count == 2 else "CERTIFIED",
+            "reason": "2/2 two-file vendored+manifest swaps (quartz_a2b_dd & quasar_a3f_u0) rejected to OBSTRUCTED (#3299/#3400/#3419)"},
+           "Swapping vendored file + manifest SHA together fails 3-way frozen/promoted pin check and OBSTRUCTS (#3419).")
+
+    # M15: @pumice #3421 — raising Lumen R2 cap to Vertex cap (3.35x inflation) OR by +1 (504 -> 505) MUST OBSTRUCT
+    m15a = deepcopy(c3)
+    for sc in ("H0_over_me", "1e-10", "1e-6"):
+        row = m15a["per_mir_scheme"][sc]
+        v_cap = Q(row["channel_bmax_tilde_caps"]["gg_g1c_vertex_route"])
+        row["channel_bmax_tilde_caps"]["gg_g1c_lumen_route"] = f"{v_cap.numerator}/{v_cap.denominator}"
+        row["common_bmax_tilde_dimless"] = f"{v_cap.numerator}/{v_cap.denominator}"
+        bf = min(Q(row["coord_factor_vertex_route"]), Q(row["coord_factor_lumen_region2"]))
+        mb = v_cap * bf
+        phys = mb / vg.COMMON_M_PRIMARY_GEV
+        row["common_bmax_Mb_linear_dimless"] = f"{mb.numerator}/{mb.denominator}"
+        row["common_bmax_lower"] = f"{mb.numerator}/{mb.denominator}"
+        row["common_bmax_physical_GeV_inv"] = f"{phys.numerator}/{phys.denominator}"
+    g15a = vg.grade_c3_guarded(m15a)
+    m15b = deepcopy(c3)
+    r6 = m15b["per_mir_scheme"]["1e-6"]
+    r6["channel_bmax_tilde_caps"]["gg_g1c_lumen_route"] = "505/1"
+    r6["common_bmax_tilde_dimless"] = "505/1"
+    mb505 = Q(505) * vg.MAX_SAFE_COORD_FACTOR_LUMEN_R2
+    phys505 = mb505 / vg.COMMON_M_PRIMARY_GEV
+    r6["common_bmax_Mb_linear_dimless"] = f"{mb505.numerator}/{mb505.denominator}"
+    r6["common_bmax_lower"] = f"{mb505.numerator}/{mb505.denominator}"
+    r6["common_bmax_physical_GeV_inv"] = f"{phys505.numerator}/{phys505.denominator}"
+    g15b = vg.grade_c3_guarded(m15b)
+    record("M15_pumice_3421_lumen_cap_inflation_3p35x_and_plus1", "C3", "OBSTRUCTED",
+           g15a if g15a["grade"] == "OBSTRUCTED" and g15b["grade"] == "OBSTRUCTED" else g15b,
+           "Raising Lumen R2 cap to Vertex cap (3.35x) or even +1 (504->505) fails exact upstream integer-cube bound and OBSTRUCTS (#3421).")
+
     passed_count = sum(1 for m in mutations if m["killed"])
     total_count = len(mutations)
     escaped = passed_count != total_count
-    assert not escaped and passed_count == 12
+    assert not escaped and passed_count == 15
 
     open_blockers = [
         {
@@ -238,10 +370,16 @@ def run_c4() -> dict:
             "status": "OPEN_LABEL_ONLY",
             "description": "Frozen m1_results.json keys bds08_180_units_xi0 / bds08_eq16_and_eq55_exact carry L_E sign; logged for next M1 revision (#1674/#1707), zero numeric effect.",
         },
+        {
+            "id": "L1-OPEN-07",
+            "lane": "A5 C3 5-channel impact-parameter caps for h-psi (A3f) & h-h (A2b/A2c)",
+            "status": "OPEN_BLOCKS_A5_FULL_SLICE",
+            "description": "C3 certifies the 3-channel gamma-gamma+SM impact-parameter sub-corridor against exact upstream derivations, while withholding hpsi_u1_ir_control and hh_a2b_dd_corridor (leaving C3=CONDITIONAL and A5=A5-PARTIAL-CHANNELS / slot=PARTIAL) until source-bound flat-space impact-parameter upper caps exist (J_0(4) <= -39407/99225 < 0 rules out M/m_IR alone, #3185/#3421).",
+        },
     ]
 
     out = {
-        "schema_version": "wave25-a5-c4-v1",
+        "schema_version": "wave25-a5-c4-v2",
         "gate": "C4",
         "mutations_passed": passed_count,
         "mutations_total": total_count,
@@ -251,12 +389,14 @@ def run_c4() -> dict:
         "erratum60_conditional_enforced": True,
         "pumice_counterexample_det": pumice_ctrl["integrated_matrix_check"]["det"],
         "pumice_3x3_counterexample_det": pumice_3x3["det3"],
+        "pumice_3185_j0_4_upper_bound": pumice_3185_ctrl["even_partial_sum_S8_exact"],
         "pumice_neg95_over_256_negative_control_passed": pumice_ctrl["non_psd_confirmed"],
         "d35_naive_fixed_t_rejected": True,
         "coord_overclaim_mutation_rejected": True,
         "wrong_beta_w_attribution_rejected": True,
         "pumice_1702_negative_control": pumice_ctrl,
         "pumice_2819_3x3_negative_control": pumice_3x3,
+        "pumice_3185_bessel_counterexample": pumice_3185_ctrl,
         "mutation_battery": mutations,
         "open_link1_blockers_ledger": open_blockers,
         "erratum60_status": {

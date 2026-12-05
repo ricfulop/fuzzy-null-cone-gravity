@@ -1,10 +1,10 @@
-"""C1: Common Convention Harmonization & 17-Artifact Link 1 Provenance Audit (Wave 25 A5).
+"""C1: Common Convention Harmonization & 20-Artifact Link 1 Provenance Audit (Wave 25 A5).
 
 Verifies:
-  1. All 15 vendored byte-identical Link 1 JSON snapshots under `provenance/` against
-     `provenance/manifest.json` (100% offline reproducible in worktree, mirror, or git archive),
-     plus live scratch SHA-256 verification of the 2 P4 artifacts (p4_results.json & P4 gate)
-     when the scratch mirror directory is accessible.
+  1. All 18 vendored byte-identical Link 1 JSON snapshots under `provenance/` via strict
+     3-way SHA-256 equality (`vendored == manifest == frozen_or_promoted SHA`, closing
+     @helix #3299/#3400/#3419 & @swift-basalt #3303), plus live scratch SHA-256 hashing of all
+     20 artifacts (18 vendored + 2 external P4 pins) when `--check-live-scratch` is passed.
   2. Exact sign harmonization under (-,+,+,+) MTW mostly-plus (L_MP = -L_E):
        - photon beta_g2_handoff_v2.json covers complex_scalar (-1/720) and dirac (+1/360) only
        - helix X-A4b-M1 sign-off (AUDITED_FIRST_PRINCIPLES_DERIVATION) + lumen A4b + swift-quasar
@@ -14,9 +14,9 @@ Verifies:
      and g2*M^2*M_P^2 (factor 4).
   4. Exact Planck 8*pi convention consistency (M_P = M_Pl/sqrt(8*pi), kappa = 2/M_P,
      kappa^2*e^2 = 16*pi*alpha/M_P^2, 8*pi*G_N = 1/M_P^2) across all 4 Link 1 sectors.
-  5. Cross-lane integrity of promoted A1-loop (G1=CERTIFIED, G2=PASS, D23 co-audits pinned),
-     dual R_tail (lumen 45fde00c + vertex 3fcc1d44), pumice G1c exact H0=1.43692352e-42 GeV,
-     photon A3b G1 (PASS, D35 scope), and quasar A3f U0/U1 (VERIFIED_PASS).
+  5. Cross-lane integrity of promoted A1-loop (63fc1e6c...), dual R_tail (lumen 45fde00c +
+     vertex 3fcc1d44), pumice G1c exact H0=1.43692352e-42 GeV, photon A3b G1 (D72 a4c3b7ec...)
+     & G0c (be1a873f...), quasar A3f U0 (D06 acaebacc...) / U1 / handoff, and quartz A2b / A2c.
   6. Quarantine ancestry exclusion (c3c4dca, a0a5f68, 417c8be) when running inside git.
 """
 from __future__ import annotations
@@ -103,12 +103,16 @@ def _verify_git_quarantine_or_raise() -> None:
         return
 
 
-def run_c1(check_live_scratch: Path | None = None) -> dict:
-    _verify_git_quarantine_or_raise()
-    gate = vg.load_json_strict(HERE / "design_gate.json")
-    amend = vg.load_json_strict(HERE / "design_gate_amendment_01.json")
-    manifest = vg.load_json_strict(PROVENANCE_DIR / "manifest.json")
+def run_c1(check_live_scratch: Path | None = None, *, root_dir: Path = HERE) -> dict:
+    if root_dir.resolve() == HERE.resolve():
+        _verify_git_quarantine_or_raise()
+    prov_dir = root_dir / "provenance"
+    gate = vg.load_json_strict(root_dir / "design_gate.json")
+    amend = vg.load_json_strict(root_dir / "design_gate_amendment_01.json")
+    amend2 = vg.load_json_strict(root_dir / "design_gate_amendment_02.json")
+    manifest = vg.load_json_strict(prov_dir / "manifest.json")
     ext_p4 = manifest["__external_p4_live_pins__"]
+    promotions = amend2["upstream_pin_promotions"]
 
     contradictions: list[str] = []
     pin_records: dict[str, dict] = {}
@@ -117,58 +121,76 @@ def run_c1(check_live_scratch: Path | None = None) -> dict:
     loaded: dict[str, dict] = {}
 
     def verify_slot(slot_name: str, vend_name: str | None, is_core: bool) -> bool:
+        base_sha = (
+            gate["upstream_provenance"][slot_name]["sha256"]
+            if is_core
+            else amend["supplemental_upstream_provenance"][slot_name]["sha256"]
+        )
+        promo = promotions.get(slot_name)
+        if promo is not None:
+            if promo.get("base_sha256") != base_sha:
+                contradictions.append(f"promotion_base_sha_mismatch:{slot_name}")
+                authorized_sha = base_sha
+            else:
+                authorized_sha = promo["promoted_sha256"]
+            promotion_recorded = True
+        else:
+            authorized_sha = base_sha
+            promotion_recorded = False
+
         if vend_name is not None:
-            vpath = PROVENANCE_DIR / vend_name
+            vpath = prov_dir / vend_name
             m_entry = manifest[vend_name]
             v_sha = _sha256_file(vpath)
-            ok = (v_sha == m_entry["sha256"])
+            matches_manifest = (v_sha == m_entry["sha256"])
+            matches_authorized = (v_sha == authorized_sha)
+            ok = matches_manifest and matches_authorized
             loaded[slot_name] = vg.load_json_strict(vpath)
-            frozen_sha = (
-                gate["upstream_provenance"][slot_name]["sha256"]
-                if is_core
-                else amend["supplemental_upstream_provenance"][slot_name]["sha256"]
-            )
+            if not matches_manifest:
+                contradictions.append(f"vendored_sha_mismatch:{slot_name}")
+            if not matches_authorized:
+                contradictions.append(f"unauthorized_pin_drift:{slot_name}")
             if check_live_scratch is not None:
                 live_p = check_live_scratch / m_entry["source_mirror_rel"]
-                if not live_p.exists():
-                    contradictions.append(f"live_missing:{slot_name}")
+                if not live_p.is_file() or _sha256_file(live_p) != authorized_sha:
+                    contradictions.append(f"live_scratch_sha_mismatch:{slot_name}")
                     ok = False
             rec = {
-                "group": "core_10" if is_core else "supplemental_7",
+                "group": "core_10" if is_core else "supplemental_10",
                 "source_mirror_rel": m_entry["source_mirror_rel"],
                 "vendored_path": f"provenance/{vend_name}",
                 "vendored_sha256": v_sha,
-                "frozen_gate_or_amend_sha256": frozen_sha,
-                "vendored_matches_manifest": ok,
-                "frozen_byte_equal": (v_sha == frozen_sha),
+                "frozen_gate_or_amend_sha256": base_sha,
+                "authorized_sha256": authorized_sha,
+                "promotion_recorded": promotion_recorded,
+                "vendored_matches_manifest": matches_manifest,
+                "matches_authorized_pin": matches_authorized,
+                "frozen_byte_equal": (v_sha == base_sha),
             }
             pin_records[slot_name] = rec
-            if not ok:
-                contradictions.append(f"vendored_sha_mismatch:{slot_name}")
             return ok
         else:
             p4_entry = ext_p4[slot_name]
-            frozen_sha = (
-                gate["upstream_provenance"][slot_name]["sha256"]
-                if is_core
-                else amend["supplemental_upstream_provenance"][slot_name]["sha256"]
-            )
-            ok = (p4_entry["sha256"] == frozen_sha)
+            matches_authorized = (p4_entry["sha256"] == authorized_sha)
+            ok = matches_authorized
+            if not matches_authorized:
+                contradictions.append(f"p4_pin_mismatch:{slot_name}")
             if check_live_scratch is not None:
                 live_p = check_live_scratch / p4_entry["source_mirror_rel"]
-                if not live_p.exists() or _sha256_file(live_p) != frozen_sha:
+                if not live_p.is_file() or _sha256_file(live_p) != authorized_sha:
                     contradictions.append(f"live_p4_mismatch:{slot_name}")
                     ok = False
             pin_records[slot_name] = {
-                "group": "core_10" if is_core else "supplemental_7",
+                "group": "core_10" if is_core else "supplemental_10",
                 "source_mirror_rel": p4_entry["source_mirror_rel"],
                 "vendored_path": None,
                 "pinned_manifest_sha256": p4_entry["sha256"],
-                "frozen_gate_or_amend_sha256": frozen_sha,
-                "matches_frozen_pin": (p4_entry["sha256"] == frozen_sha),
+                "frozen_gate_or_amend_sha256": base_sha,
+                "authorized_sha256": authorized_sha,
+                "promotion_recorded": promotion_recorded,
+                "matches_authorized_pin": matches_authorized,
+                "matches_frozen_pin": (p4_entry["sha256"] == base_sha),
             }
-            if not ok:
-                contradictions.append(f"p4_pin_mismatch:{slot_name}")
             return ok
 
     for slot, vend in CORE_10_SLOTS:
@@ -206,7 +228,7 @@ def run_c1(check_live_scratch: Path | None = None) -> dict:
     w_eu_helix = Q(helix["w_boson_alpha_over_pi_mW2"]["L_E_euclidean_target_standard"]["RiemFF"])
     w_mp_helix = Q(helix["w_boson_alpha_over_pi_mW2"]["bds08_mostly_plus_L_MP"]["RiemFF"])
     beta_a5_w_gate = Q(gate["harmonized_conventions"]["beta_mostly_plus_per_alpha_pi_m2"]["w_boson"])
-    assert beta_a5_w_gate == -w_eu_helix_beta == w_mp_helix == Q(-1, 240)
+    beta_a5_w_match = (beta_a5_w_gate == -w_eu_helix_beta == w_mp_helix == Q(-1, 240))
     w_eu_a4b = Q(a4b["w_boson_exact_handoff"]["beta_Lag_over_alpha_pi_mW2"])
     w_eu_w5 = Q(w5["coefficients"]["beta_weyl_L_E"]["w_boson"])
     w_mp_w5 = Q(w5["coefficients"]["L_MP_W_bds08"]["RiemFF"])
@@ -220,7 +242,8 @@ def run_c1(check_live_scratch: Path | None = None) -> dict:
     )
 
     mostly_plus_wick_ok = (
-        sc_v2 == Q(-1, 720)
+        beta_a5_w_match
+        and sc_v2 == Q(-1, 720)
         and sc_v2 == -sc_eu
         and di_v2 == Q(1, 360)
         and di_v2 == -di_eu
@@ -275,6 +298,8 @@ def run_c1(check_live_scratch: Path | None = None) -> dict:
     )
     a3_scope_ok = (
         a3b_g1["G1_grade"] == "PASS"
+        and a3b_g1["evidence"]["elastic_kernels_strip_exactly"] is True
+        and a3b_g1["evidence"]["kernel_t_pole_classes_at_t0"] == ["flip_-1_+1"]
         and a3b_g0c["certificate"] == "PASS"
         and a3b_g0c["exact"]["total"] == 6
         and a3f_u0["grade"] == "VERIFIED_PASS"
@@ -308,6 +333,7 @@ def run_c1(check_live_scratch: Path | None = None) -> dict:
     if not a3_scope_ok:
         contradictions.append("a3_scope_check_failed")
 
+    all_pins_match_authorized = all(rec["matches_authorized_pin"] for rec in pin_records.values())
     out = {
         "schema_version": "wave25-a5-c1-v1",
         "gate": "C1",
@@ -315,6 +341,7 @@ def run_c1(check_live_scratch: Path | None = None) -> dict:
         "upstream_pins_total": len(CORE_10_SLOTS),
         "supplemental_pins_verified": sup_verified,
         "supplemental_pins_total": len(SUPPLEMENTAL_10_SLOTS),
+        "all_pins_match_frozen_or_promoted": all_pins_match_authorized,
         "convention_contradiction_found": len(contradictions) > 0,
         "contradictions": contradictions,
         "beta_w_sourced_to_helix_xa4b_and_a4b": beta_w_attr_ok,
