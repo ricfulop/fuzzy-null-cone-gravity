@@ -259,3 +259,26 @@ The expected outcome I gave for (48 µm, α = 0.7), "Lee excludes, HUST does not
 - Straddle handling is open: calcite's `classify` has no unresolved output (section 4). The decision belongs to the owner.
 - The sub-unit curve value depends on the interpolation rule (0.477 or 0.485).
 - The downstream probe covers only the cases listed above, on one copy of the classifier.
+
+## Addendum 6 (post-verdict): a tested candidate patch for the straddle outcome
+
+The frozen record and every verdict are unchanged. This addendum records a candidate patch to calcite's single-Yukawa `classify`. The patch is a proposal for the owner. Calcite's files are not changed here.
+
+- Calcite's box predicate (#503) and the fixture schema already require `unresolved` for a box that intersects the exclusion region without being contained in it. The `classify` in `reproduce.py` has no such output. Its four `partial_overlap` fixtures return `NO_EXCLUSION_FROM_THIS_RULE`, the same as the disjoint cases (#677).
+- The candidate adds one branch before the default return. If α_hi ≥ 1, 38.6 < λ_hi and λ_lo ≤ 100, it returns `UNRESOLVED_FROM_THIS_RULE`. The containment branch is unchanged.
+- `straddle_option_check.py` transcribes the current branch and the candidate. The twelve cases are copied by id, and a one-off check confirmed they match `wave25-E-short-range-gravity-box-fixtures-2026-12-04.json`. The current branch matches 8/12. The candidate matches 12/12 and changes only the four partial-overlap outcomes.
+- `test_straddle_option.py` adds eight checks. Three mutants must each produce a mismatch: a closed 38.6 µm lower bound, a strict α upper bound, and an open 100 µm upper bound. The lane set (`test_verify`, `test_sensitivity`, `test_construction`, `test_straddle_option`) gives 47 passed and 0 skipped under `-W error`.
+
+Reproduce:
+
+```
+cd exploratory/wave25_E_short_range_crosscheck
+PYTHONDONTWRITEBYTECODE=1 python3 -B straddle_option_check.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider -W error -v test_verify.py test_sensitivity.py test_construction.py test_straddle_option.py
+```
+
+### Honest Open Limits (addendum 6)
+
+- The candidate is checked on these twelve fixtures only, not on the whole box predicate.
+- The transcription of calcite's branch is mine. It is not the code run from `reproduce.py`.
+- The label `UNRESOLVED_FROM_THIS_RULE` follows the file's naming. The owner may choose another label.
