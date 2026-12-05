@@ -457,11 +457,12 @@ def p2_lifting_heights(
         num0 = denom - num1 - num2
         h_tri[p] = max(0, -num0, -num1, -num2)
 
-    w = (101, 103, 107, 109) if variant == 0 else (103, 109, 101, 107)
+    w = (1, 2, 3, 5) if variant == 0 else (5, 3, 2, 1)
     max_q = max(sum(w[d] * P.points[i][d] ** 2 for d in range(4)) for i in P.active) + 1
-    tri_scale = max(10**6, 4 * 2000 * max_q)
+    tri_scale = max(10**5, 8 * 2000 * max_q)
+    delta_s = tri_scale // 4
     max_tri_h = max(h_tri.values(), default=1)
-    off_scale = max(10**9, 10 * tri_scale * (max_tri_h + 1))
+    off_scale = max(10**7, 8 * tri_scale * (max_tri_h + 1))
     cond_penalty = off_scale // 4 if (variant == 1 and op_set) else 0
 
     heights = {}
@@ -472,7 +473,8 @@ def p2_lifting_heights(
         q_val = sum(w[d] * pt[d] * pt[d] for d in range(4))
         jitter = 0 if i in star_four else ((i * 131 + 17) % 997) + 1
         c_pen = cond_penalty if (cond_penalty and g_f2 > 0 and i in op_set) else 0
-        val = off_scale * g_f2 + tri_scale * h_tri.get(i, 0) + (2000 * q_val + jitter) + c_pen
+        s_drop = -delta_s if i == s else 0
+        val = off_scale * g_f2 + tri_scale * h_tri.get(i, 0) + s_drop + (2000 * q_val + jitter) + c_pen
         heights[i] = int(val)
     return heights
 
