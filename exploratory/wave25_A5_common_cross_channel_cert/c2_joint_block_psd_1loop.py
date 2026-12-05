@@ -669,41 +669,88 @@ def arb_verify_b_integral(expr_b_L: sp.Expr, extra_1mb2_pow: int, exact_val: Q) 
 # ---------------------------------------------------------------------------
 # Part 3: Full SM 1-Loop Sum & Fixed-J (J = 4) Partial-Wave 4x4 Coupling
 # ---------------------------------------------------------------------------
+def _exact_dec_24(val: Q) -> str:
+    """Exact rounded 24-decimal-place representation via pure integer arithmetic (matches @pumice #9073)."""
+    scale = 10**24
+    # Half-to-even / nearest integer scaling
+    num = val.numerator * scale
+    den = val.denominator
+    q_int, rem = divmod(num, den)
+    if 2 * rem > den or (2 * rem == den and q_int % 2 == 1):
+        q_int += 1
+    whole, frac = divmod(q_int, scale)
+    return f"{whole}.{frac:024d}"
+
+
 def compute_sm_1loop_sums(species_moments: dict[str, dict[str, Q]]) -> dict:
     """Exact rational SM 1-loop single-measure Gram sum G^(SM) = sum_i N_{c,i} G^(s_i)(m_i, Q_i).
+
+    Exports ALL THREE Director-ratified light-hadron/quark rosters (#4588/#4646/#4677/#9055/#9073):
+      1. hadronic_piK: pi+- (0.13957039 GeV) & K+- (0.493677 GeV) complex scalars
+      2. quark_uds_msbar_2GeV: declared MS-bar(2 GeV) u/d/s (2.16e-3, 4.67e-3, 0.0934 GeV)
+         read directly from unmodified vendored provenance/sm_light_spectrum_v1.json (cd81fa85...)
+      3. quark_uds_constituent_proxy: constituent-quark proxy u=0.33, d=0.33, s=0.50 GeV
+         matching A4b m2_sm_thresholds_arb.py:144-159
+    each evaluated both charged_only and charged_plus_ZH (verifying exact-Fraction R_plus_ZH < R_charged_only).
 
     Normalization: units of (alpha^2 / GeV^4, -alpha / (8 M_P^2 GeV^4), 1 / (64 M_P^4 GeV^4)),
     so the dimensionless Cauchy-Schwarz ratio R_SM = G_cr^2 / (G_gg * G_hh) is strictly
     independent of alpha and M_P (scale & coupling invariant!).
     """
-    # Pinned PDG / sm_light_spectrum_v1 exact decimal-rational masses in GeV:
-    # (name, spin_key, N_c, Q_charge, m_GeV)
+    import hashlib
+    sm_path = PROVENANCE_DIR / "sm_light_spectrum_v1.json"
+    sm_sha = hashlib.sha256(sm_path.read_bytes()).hexdigest()
+    assert sm_sha == "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08", (
+        f"Unexpected sm_light_spectrum_v1.json SHA-256: {sm_sha}"
+    )
+    sm_spec = vg.load_json_strict(sm_path)
+    sm_by_name = {row["name"]: row for row in sm_spec["dirac_species"]}
+
+    # Common charged species: e/mu/tau/c/b/t masses read & cross-checked from sm_light_spectrum_v1.json;
+    # W+- (80.3692 GeV) from PDG / A4b (sm_light_spectrum_v1 leaves W+- OPEN).
     common_charged = [
-        ("electron", "dirac_fermion", Q(1), Q(1), Q("0.51099895e-3")),
-        ("muon", "dirac_fermion", Q(1), Q(1), Q("0.1056583755")),
-        ("tau", "dirac_fermion", Q(1), Q(1), Q("1.77686")),
-        ("charm", "dirac_fermion", Q(3), Q(2, 3), Q("1.27")),
-        ("bottom", "dirac_fermion", Q(3), Q(1, 3), Q("4.18")),
+        ("electron", "dirac_fermion", Q(sm_by_name["e"]["N_c"]), abs(Q(sm_by_name["e"]["Q"])), Q(sm_by_name["e"]["mass_GeV"])),
+        ("muon", "dirac_fermion", Q(sm_by_name["mu"]["N_c"]), abs(Q(sm_by_name["mu"]["Q"])), Q(sm_by_name["mu"]["mass_GeV"])),
+        ("tau", "dirac_fermion", Q(sm_by_name["tau"]["N_c"]), abs(Q(sm_by_name["tau"]["Q"])), Q(sm_by_name["tau"]["mass_GeV"])),
+        ("charm", "dirac_fermion", Q(sm_by_name["c"]["N_c"]), abs(Q(sm_by_name["c"]["Q"])), Q(sm_by_name["c"]["mass_GeV"])),
+        ("bottom", "dirac_fermion", Q(sm_by_name["b"]["N_c"]), abs(Q(sm_by_name["b"]["Q"])), Q(sm_by_name["b"]["mass_GeV"])),
         ("w_boson", "w_boson", Q(1), Q(1), Q("80.3692")),
-        ("top", "dirac_fermion", Q(3), Q(2, 3), Q("172.57")),
+        ("top", "dirac_fermion", Q(sm_by_name["t"]["N_c"]), abs(Q(sm_by_name["t"]["Q"])), Q(sm_by_name["t"]["mass_GeV"])),
     ]
+    assert common_charged[0][4] == Q("0.51099895e-3")
+
+    # Roster 1: hadronic pi+-, K+- (PDG / A4b M2)
     hadronic_light = [
         ("pion_pm", "complex_scalar", Q(1), Q(1), Q("0.13957039")),
         ("kaon_pm", "complex_scalar", Q(1), Q(1), Q("0.493677")),
     ]
-    quark_light = [
+    # Roster 2: declared MS-bar(2 GeV) u/d/s read directly from unmodified sm_light_spectrum_v1.json (#4588)
+    quark_msbar_light = [
+        ("up_msbar_2GeV", "dirac_fermion", Q(sm_by_name["u"]["N_c"]), abs(Q(sm_by_name["u"]["Q"])), Q(sm_by_name["u"]["mass_GeV"])),
+        ("down_msbar_2GeV", "dirac_fermion", Q(sm_by_name["d"]["N_c"]), abs(Q(sm_by_name["d"]["Q"])), Q(sm_by_name["d"]["mass_GeV"])),
+        ("strange_msbar_2GeV", "dirac_fermion", Q(sm_by_name["s"]["N_c"]), abs(Q(sm_by_name["s"]["Q"])), Q(sm_by_name["s"]["mass_GeV"])),
+    ]
+    assert [x[4] for x in quark_msbar_light] == [Q("2.16e-3"), Q("4.67e-3"), Q("0.0934")]
+    # Roster 3: constituent-quark proxy (0.33, 0.33, 0.50 GeV) matching A4b m2_sm_thresholds_arb.py:144-159
+    quark_constituent_light = [
         ("up_const", "dirac_fermion", Q(3), Q(2, 3), Q("0.33")),
         ("down_const", "dirac_fermion", Q(3), Q(1, 3), Q("0.33")),
         ("strange_const", "dirac_fermion", Q(3), Q(1, 3), Q("0.50")),
     ]
     # Neutral massive SM bosons (real vector Z0 = 1/2 complex W; real scalar H0 = 1/2 complex scalar)
-    # Q = 0 -> contribute strictly positive weight to G_hh only, strictly widening det(G^(SM))!
+    # Q = 0 -> contribute strictly positive weight to G_hh only, strictly lowering R_SM and widening det(G^(SM))!
     neutral_bosons = [
         ("z_boson", "w_boson", Q(1, 2), Q(0), Q("91.1876")),
         ("higgs_boson", "complex_scalar", Q(1, 2), Q(0), Q("125.11")),
     ]
 
-    def eval_roster(roster: list[tuple[str, str, Q, Q, Q]]) -> dict:
+    e_ratio = (
+        species_moments["dirac_fermion"]["m_cr"] ** 2
+        / (species_moments["dirac_fermion"]["m_gg"] * species_moments["dirac_fermion"]["m_hh"])
+    )
+    e_G_gg = (Q(1) / (Q("0.51099895e-3") ** 4)) * species_moments["dirac_fermion"]["m_gg"]
+
+    def eval_roster(roster: list[tuple[str, str, Q, Q, Q]]) -> tuple[dict, Q]:
         G_gg = Q(0)
         G_cr = Q(0)
         G_hh = Q(0)
@@ -715,6 +762,7 @@ def compute_sm_1loop_sums(species_moments: dict[str, dict[str, Q]]) -> dict:
             G_hh += nc * inv_m4 * mm["m_hh"]
         det = G_gg * G_hh - G_cr * G_cr
         cs_ratio = (G_cr * G_cr) / (G_gg * G_hh)
+        non_e_Ggg_share = (G_gg - e_G_gg) / G_gg
         assert G_gg > 0 and G_hh > 0 and det > 0 and Q(0) < cs_ratio < Q(1)
         return {
             "G_gg_float": f"{float(G_gg):.12e}",
@@ -722,18 +770,41 @@ def compute_sm_1loop_sums(species_moments: dict[str, dict[str, Q]]) -> dict:
             "G_hh_float": f"{float(G_hh):.12e}",
             "det_strictly_positive": det > 0,
             "cs_ratio_float": f"{float(cs_ratio):.12f}",
+            "cs_ratio_24d": _exact_dec_24(cs_ratio),
             "cs_margin_1_minus_ratio": f"{float(Q(1) - cs_ratio):.12f}",
-            "strictly_below_electron_ratio": cs_ratio < (
-                species_moments["dirac_fermion"]["m_cr"] ** 2
-                / (species_moments["dirac_fermion"]["m_gg"] * species_moments["dirac_fermion"]["m_hh"])
-            ),
-        }
+            "non_e_Ggg_share": f"{float(non_e_Ggg_share):.6e}",
+            "strictly_below_electron_ratio": cs_ratio < e_ratio,
+        }, cs_ratio
+
+    had_c, r_had_c = eval_roster(common_charged + hadronic_light)
+    had_zh, r_had_zh = eval_roster(common_charged + hadronic_light + neutral_bosons)
+    msb_c, r_msb_c = eval_roster(common_charged + quark_msbar_light)
+    msb_zh, r_msb_zh = eval_roster(common_charged + quark_msbar_light + neutral_bosons)
+    con_c, r_con_c = eval_roster(common_charged + quark_constituent_light)
+    con_zh, r_con_zh = eval_roster(common_charged + quark_constituent_light + neutral_bosons)
+
+    # Exact-Fraction monotonicity under adding neutral Z0 + H0 across ALL 3 light-hadron schemes (#9073)
+    zh_mono_ok = (r_had_zh < r_had_c) and (r_msb_zh < r_msb_c) and (r_con_zh < r_con_c)
+    assert zh_mono_ok, "Neutral Z0/H0 must strictly decrease CS ratio on all 3 schemes!"
 
     return {
-        "hadronic_piK_charged_only": eval_roster(common_charged + hadronic_light),
-        "hadronic_piK_charged_plus_ZH": eval_roster(common_charged + hadronic_light + neutral_bosons),
-        "quark_uds_charged_only": eval_roster(common_charged + quark_light),
-        "quark_uds_charged_plus_ZH": eval_roster(common_charged + quark_light + neutral_bosons),
+        "sm_light_spectrum_v1_sha256": sm_sha,
+        "hadronic_piK_charged_only": had_c,
+        "hadronic_piK_charged_plus_ZH": had_zh,
+        "quark_uds_msbar_2GeV_charged_only": msb_c,
+        "quark_uds_msbar_2GeV_charged_plus_ZH": msb_zh,
+        "quark_uds_constituent_proxy_charged_only": con_c,
+        "quark_uds_constituent_proxy_charged_plus_ZH": con_zh,
+        "exact_ZH_monotonicity_all_3_schemes": zh_mono_ok,
+        "scheme_diffs_vs_hadronic_piK_plus_ZH": {
+            "msbar_2GeV_minus_hadronic_piK": f"{float(r_msb_zh - r_had_zh):.6e}",
+            "constituent_proxy_minus_hadronic_piK": f"{float(r_con_zh - r_had_zh):.6e}",
+        },
+        "strictly_below_electron_ratio_note": (
+            "Informational and scheme-dependent (not a universal theorem): at first order "
+            "dR/R_f ~ (w_s/w_e)*[2*q_s^2*b_s/b_e - q_s^4*a_s/a_e - d_s/d_e]; scalar pi/K has "
+            "R_s > R_e while neutral Z0/H0 strictly lowers R on every scheme (#4646/#4677/#9073)."
+        ),
         "psd_cone_additivity_certified": True,
     }
 

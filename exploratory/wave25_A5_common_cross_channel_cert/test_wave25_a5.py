@@ -31,9 +31,9 @@ def test_reproduce_check_zero_mismatches():
     stored = vg.load_json_strict(HERE / "wave25_handoff.json")
     mismatches = reproduce.verify_handoff_payload(stored)
     assert mismatches == [], f"Handoff verification mismatches: {mismatches}"
-    assert stored["a5_verdict"] == "A5-PARTIAL-CHANNELS"
-    assert stored["common_certificate_slot_status"] == "PARTIAL"
-    assert stored["frozen_base_verdict"] == "A5-PARTIAL-CHANNELS"
+    assert stored["a5_verdict"] == "A5-CERTIFIED-COMMON-SLICE"
+    assert stored["common_certificate_slot_status"] == "CERTIFIED-SLICE"
+    assert stored["frozen_base_verdict"] == "A5-CERTIFIED-COMMON-SLICE"
     assert stored["link1_global_verdict"] == "LINK1-CONDITIONAL"
     assert stored["link1_full_pass_granted"] is False
     assert stored["compute_spend_usd"] == 0
@@ -43,28 +43,34 @@ def test_reproduce_check_zero_mismatches():
 def test_live_c1_through_c6_physics_and_math_assertions():
     res = _load_all_results()
     ev = vg.evaluate_all_guarded(res)
-    assert ev["a5_verdict"] == "A5-PARTIAL-CHANNELS"
-    assert ev["common_certificate_slot_status"] == "PARTIAL"
+    assert ev["a5_verdict"] == "A5-CERTIFIED-COMMON-SLICE"
+    assert ev["common_certificate_slot_status"] == "CERTIFIED-SLICE"
     assert ev["link1_global_verdict"] == "LINK1-CONDITIONAL"
     assert ev["link1_full_pass_granted"] is False
-    for g in ("C1", "C2", "C4", "C5", "C6"):
+    for g in ("C1", "C2", "C3", "C4", "C5", "C6"):
         assert ev["grades"][g]["grade"] == "CERTIFIED"
-    assert ev["grades"]["C3"]["grade"] == "CONDITIONAL"
 
-    # C1 checks
+    # C1 checks (10 core + 10 supplemental + 8 amendment_06 = 28 Link 1 pins; 26 vendored + 2 external P4)
     c1 = res["C1"]
-    assert c1["upstream_pins_verified"] == 10 and c1["supplemental_pins_verified"] == 10
+    assert c1["upstream_pins_verified"] == 10 and c1["supplemental_pins_verified"] == 10 and c1["amend06_pins_verified"] == 8
     assert c1["all_pins_match_frozen_or_promoted"] is True
+    assert c1["planck_8pi_checks"]["xa1_ex2_d07_blob_sha_matched"] is True
     assert c1["harmonized_beta_table_L_MP_per_alpha_pi_m2"]["complex_scalar"]["L_MP"] == "-1/720"
     assert c1["harmonized_beta_table_L_MP_per_alpha_pi_m2"]["dirac_fermion"]["L_MP"] == "1/360"
     assert c1["harmonized_beta_table_L_MP_per_alpha_pi_m2"]["w_boson"]["L_MP"] == "-1/240"
 
-    # C2 checks: 4D Ward + 21/21 Arb + exact CS ratios + SUSY + J=4 4x4 PD
+    # C2 checks: 4D Ward + 21/21 Arb + exact CS ratios + 3-roster SM sums (#4588/#9073) + SUSY + J=4 4x4 PD
     c2 = res["C2"]
     assert c2["direct_4d_feynman_and_ward"]["all_checks_exact_pass"] is True
     assert c2["per_species"]["complex_scalar"]["cs_ratio_exact"] == "162/175"
     assert c2["per_species"]["dirac_fermion"]["cs_ratio_exact"] == "14283/16660"
     assert c2["per_species"]["w_boson"]["cs_ratio_exact"] == "111556/164045"
+    sm = c2["sm_1loop_sums"]
+    assert sm["sm_light_spectrum_v1_sha256"] == "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08"
+    assert sm["hadronic_piK_charged_plus_ZH"]["cs_ratio_float"] == "0.857322929174"
+    assert sm["quark_uds_msbar_2GeV_charged_plus_ZH"]["cs_ratio_float"] == "0.854576883615"
+    assert sm["quark_uds_constituent_proxy_charged_plus_ZH"]["cs_ratio_float"] == "0.857322929153"
+    assert sm["exact_ZH_monotonicity_all_3_schemes"] is True
     arb_entries = [v for sp in c2["arb_55digit_verification"].values() for v in sp.values()]
     assert len(arb_entries) == 21
     assert all(e["exact_inside_arb_ball"] is True and float(e["arb_abs_diff_upper"]) < 1e-45 for e in arb_entries)
@@ -72,40 +78,50 @@ def test_live_c1_through_c6_physics_and_math_assertions():
     assert c2["fixed_J4_partial_wave_4x4"]["all_4_leading_minors_strictly_positive"] is True
     assert c2["fixed_J4_partial_wave_4x4"]["threshold_powers_in_b"] == [4, 4, 4, 4]
 
-    # C3 checks: exact H0, vertex physical caps (#1897/#1898), withheld hpsi/hh (#3185/#3421), RN-WGC
+    # C3 checks: exact H0, all 5 certified channels (Lumen R2 binding, A2d hh, A3g hpsi B-1), RN-WGC
     c3 = res["C3"]
     assert Q(c3["common_H0_GeV"]) == Q("1.43692352e-42")
     assert c3["upstream_u1_electron_moments_checked"] == 18
     for sc in ("H0_over_me", "1e-10", "1e-6"):
         row = c3["per_mir_scheme"][sc]
-        assert set(row["channel_bmax_tilde_caps"].keys()) == set(vg.CERTIFIED_IMPACT_CAP_KEYS)
-        assert set(row["withheld_unproved_ir_horizon_scales"].keys()) == set(vg.PENDING_IMPACT_CAP_KEYS)
-        assert row["certified_3ch_subcorridor_bmax_certified"] is True
-        assert row["common_bmax_certified"] is False
+        assert set(row["channel_bmax_tilde_caps"].keys()) == set(vg.REQUIRED_CHANNEL_CAP_KEYS)
+        assert set(row["channel_bmax_raw_Mb_caps"].keys()) == set(vg.REQUIRED_CHANNEL_CAP_KEYS)
+        assert row["withheld_unproved_ir_horizon_scales"] == {}
+        assert row["certified_5ch_corridor_bmax_certified"] is True
+        assert row["common_bmax_certified"] is True
+        assert row["binding_channel"] == "gg_g1c_lumen_route"
+        assert Q(row["channel_bmax_raw_Mb_caps"]["hpsi_u1_ir_control"]) == Q(row["channel_bmax_tilde_caps"]["hpsi_u1_ir_control"]) - 1
+        assert Q(row["channel_bmax_raw_Mb_caps"]["hh_a2b_dd_corridor"]) == Q(row["channel_bmax_tilde_caps"]["hh_a2b_dd_corridor"])
+        assert Q(row["common_bmax_Mb_linear_dimless"]) < Q(row["channel_bmax_raw_Mb_caps"]["hh_a2b_dd_corridor"]) < Q(row["channel_bmax_raw_Mb_caps"]["hpsi_u1_ir_control"])
     assert c3["per_mir_scheme"]["H0_over_me"]["audited_vertex_g1c_physical_GeV_inv_float"].startswith("1.61958")
     assert c3["per_mir_scheme"]["1e-10"]["audited_vertex_g1c_physical_GeV_inv_float"].startswith("1.49767")
     assert c3["per_mir_scheme"]["1e-6"]["audited_vertex_g1c_physical_GeV_inv_float"].startswith("3.22660")
     assert c3["rn_wgc_mostly_plus_audit"]["extremality_shift_strictly_positive"] is True
     assert c3["rn_wgc_mostly_plus_audit"]["log10_hierarchy_ratio"] > 42.0
 
-    # C4 checks: 19/19 mutations killed, -95/256, -49/32, and -39407/99225 negative controls
+    # C4 checks: 24/24 mutations killed, -95/256, -49/32, -39407/99225, and data-driven blocker ledgers
     c4 = res["C4"]
-    assert c4["mutations_passed"] == 19 and c4["mutations_total"] == 19
+    assert c4["mutations_passed"] == 24 and c4["mutations_total"] == 24
     assert c4["pumice_counterexample_det"] == "-95/256"
     assert c4["pumice_3x3_counterexample_det"] == "-49/32"
     assert c4["pumice_3185_j0_4_upper_bound"] == "-39407/99225"
-    assert len(c4["open_link1_blockers_ledger"]) == 7
+    assert [b["id"] for b in c4["open_link1_blockers_ledger"]] == [
+        "L1-OPEN-01", "L1-OPEN-02", "L1-OPEN-03", "L1-OPEN-05", "L1-INFO-06"
+    ]
+    assert [b["id"] for b in c4["closed_link1_blockers_ledger"]] == ["L1-OPEN-04", "L1-OPEN-07"]
+    assert c4["a3b_hgamma_scope_verbatim"] == (
+        "not vendored (A3b G0b closed D97 a00d0e65; G1 structure PASS D41; G2-G3 open; gate dual-key with @cipher not granted)"
+    )
 
-    # Handoff exact rational & downward-floored display checks (#3743/#3764)
+    # Handoff exact rational & downward-floored display checks (#3743/#3764/Amendment 06)
     h = vg.load_json_strict(HERE / "wave25_handoff.json")
+    assert h["c3_common_corridor_summary"]["withheld_unproved_channels"] == []
     for sc, blk in h["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"].items():
-        assert blk["certified_3ch_subcorridor_valid"] is True
-        q_ex = Q(blk["certified_3ch_min_phys_exact"])
-        q_fl = Q(blk["certified_3ch_min_phys_floor"])
-        assert q_fl <= q_ex and (q_ex - q_fl) * 10**6 <= q_ex
-        qv_ex = Q(blk["audited_vertex_g1c_phys_exact"])
-        qv_fl = Q(blk["audited_vertex_g1c_phys_floor"])
-        assert qv_fl <= qv_ex and (qv_ex - qv_fl) * 10**6 <= qv_ex
+        assert blk["certified_5ch_common_corridor_valid"] is True
+        for prefix in ("certified_5ch_min_phys", "audited_vertex_g1c_phys", "audited_a2d_hh_phys", "audited_a3g_hpsi_phys"):
+            q_ex = Q(blk[f"{prefix}_exact"])
+            q_fl = Q(blk[f"{prefix}_floor"])
+            assert q_fl <= q_ex and (q_ex - q_fl) * 10**6 <= q_ex
 
     # C5 checks: 27 Lean theorems, 9/9 live mutations killed, 0 warnings/sorry/native_decide
     c5 = res["C5"]
@@ -117,7 +133,7 @@ def test_live_c1_through_c6_physics_and_math_assertions():
 
 def test_live_input_mutations_flip_recomputed_verdict():
     base = _load_all_results()
-    assert vg.evaluate_all_guarded(base)["a5_verdict"] == "A5-PARTIAL-CHANNELS"
+    assert vg.evaluate_all_guarded(base)["a5_verdict"] == "A5-CERTIFIED-COMMON-SLICE"
 
     # Mutate real C1: misattribute beta_W
     m1 = deepcopy(base)
@@ -155,21 +171,15 @@ def test_live_input_mutations_flip_recomputed_verdict():
         rw["common_bmax_physical_GeV_inv"] = f"{phys.numerator}/{phys.denominator}"
     assert vg.evaluate_all_guarded(m3b)["a5_verdict"] == "A5-OBSTRUCTED"
 
-    # Mutate real C3: #3725 / #3730 / #3733 restore unpinned h-psi/hh M/m_IR + omit or relabel proof_status -> OBSTRUCTED
-    for mode in ("delete_status", "relabel_certified"):
-        m3c = deepcopy(base)
-        for sc in ("H0_over_me", "1e-10", "1e-6"):
-            rw = m3c["C3"]["per_mir_scheme"][sc]
-            rw["common_bmax_certified"] = True
-            for ck in vg.PENDING_IMPACT_CAP_KEYS:
-                rw["channel_bmax_tilde_caps"][ck] = rw["withheld_unproved_ir_horizon_scales"][ck]["ir_horizon_M_over_mIR"]
-                rw["channel_bmax_tilde_floats"][ck] = rw["withheld_unproved_ir_horizon_scales"][ck]["ir_horizon_float"]
-            if mode == "delete_status":
-                del rw["channel_cap_proof_status"]
-            else:
-                for ck in vg.PENDING_IMPACT_CAP_KEYS:
-                    rw["channel_cap_proof_status"][ck] = "CERTIFIED_IMPACT_PARAMETER_CAP"
-        assert vg.evaluate_all_guarded(m3c)["a5_verdict"] == "A5-OBSTRUCTED"
+    # Mutate real C3: #3725 / #3730 / #3733 removing code-pinned certs OR omitting proof_status OR spoofing source SHA -> OBSTRUCTED
+    assert vg.evaluate_all_guarded(base, pinned_pending_channel_certs={})["a5_verdict"] == "A5-OBSTRUCTED"
+    m3c_del = deepcopy(base)
+    for sc in ("H0_over_me", "1e-10", "1e-6"):
+        del m3c_del["C3"]["per_mir_scheme"][sc]["channel_cap_proof_status"]
+    assert vg.evaluate_all_guarded(m3c_del)["a5_verdict"] == "A5-OBSTRUCTED"
+    m3c_sha = deepcopy(base)
+    m3c_sha["C3"]["per_mir_scheme"]["1e-6"]["pending_channel_source_pins"]["hh_a2b_dd_corridor"] = "0" * 64
+    assert vg.evaluate_all_guarded(m3c_sha)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # Mutate real C3: #3743 double ONLY 1e-10 display float while exact cap stays intact -> OBSTRUCTED
     m3d = deepcopy(base)
@@ -181,6 +191,8 @@ def test_live_input_mutations_flip_recomputed_verdict():
     r10 = m3e["C3"]["per_mir_scheme"]["1e-10"]
     del r10["channel_bmax_tilde_caps"]["a4b_m3_sm_corridor"]
     del r10["channel_bmax_tilde_floats"]["a4b_m3_sm_corridor"]
+    del r10["channel_bmax_raw_Mb_caps"]["a4b_m3_sm_corridor"]
+    del r10["channel_bmax_raw_Mb_floats"]["a4b_m3_sm_corridor"]
     r10["channel_bmax_tilde_caps"]["gg_g1c_lumen_route"] = "469634/1"
     r10["channel_bmax_tilde_floats"]["gg_g1c_lumen_route"] = "4.696340e+05"
     r10["common_bmax_tilde_dimless"] = "469634/1"
@@ -195,25 +207,27 @@ def test_live_input_mutations_flip_recomputed_verdict():
     assert vg.evaluate_all_guarded(m3e)["a5_verdict"] == "A5-OBSTRUCTED"
     rebuilt_obs = reproduce.build_handoff(write=False, c3_override=m3e["C3"])
     assert rebuilt_obs["a5_verdict"] == "A5-OBSTRUCTED"
-    assert rebuilt_obs["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_subcorridor_valid"] is False
-    assert rebuilt_obs["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_min_phys_exact"] is None
+    assert rebuilt_obs["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_5ch_common_corridor_valid"] is False
+    assert rebuilt_obs["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_5ch_min_phys_exact"] is None
     assert reproduce.verify_handoff_payload(rebuilt_obs, fresh=rebuilt_obs)  # fails closed even on rebuilt handoff!
 
-    # Mutate real C3: #3764 (b) delete ONLY a4b_m3_sm_corridor -> handoff refuses certified_3ch_min_phys_* on 1e-10!
+    # Mutate real C3: #3764 (b) delete ONLY a4b_m3_sm_corridor -> handoff refuses certified_5ch_min_phys_* on 1e-10!
     m3f = deepcopy(base["C3"])
     del m3f["per_mir_scheme"]["1e-10"]["channel_bmax_tilde_caps"]["a4b_m3_sm_corridor"]
     del m3f["per_mir_scheme"]["1e-10"]["channel_bmax_tilde_floats"]["a4b_m3_sm_corridor"]
+    del m3f["per_mir_scheme"]["1e-10"]["channel_bmax_raw_Mb_caps"]["a4b_m3_sm_corridor"]
+    del m3f["per_mir_scheme"]["1e-10"]["channel_bmax_raw_Mb_floats"]["a4b_m3_sm_corridor"]
     rebuilt_part = reproduce.build_handoff(write=False, c3_override=m3f)
-    assert rebuilt_part["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_subcorridor_valid"] is False
-    assert rebuilt_part["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_min_phys_exact"] is None
+    assert rebuilt_part["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_5ch_common_corridor_valid"] is False
+    assert rebuilt_part["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_5ch_min_phys_exact"] is None
 
-    # Mutate real C3: #3948 set 1e-10.binding_channel = withheld hh_a2b_dd_corridor -> OBSTRUCTED + null export!
+    # Mutate real C3: #3948 set 1e-10.binding_channel = non-minimizer/withheld hh_a2b_dd_corridor -> OBSTRUCTED + null export!
     m3g = deepcopy(base)
     m3g["C3"]["per_mir_scheme"]["1e-10"]["binding_channel"] = "hh_a2b_dd_corridor"
     assert vg.evaluate_all_guarded(m3g)["a5_verdict"] == "A5-OBSTRUCTED"
     rebuilt_bch = reproduce.build_handoff(write=False, c3_override=m3g["C3"])
     assert rebuilt_bch["a5_verdict"] == "A5-OBSTRUCTED"
-    assert rebuilt_bch["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_subcorridor_valid"] is False
+    assert rebuilt_bch["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_5ch_common_corridor_valid"] is False
     assert rebuilt_bch["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["binding_channel"] is None
 
     # Mutate real C3: #3944 omit entire 1e-10 row OR omit common_bmax_lower -> structured CONDITIONAL + null export, zero KeyError!
@@ -221,13 +235,22 @@ def test_live_input_mutations_flip_recomputed_verdict():
     del m3h["per_mir_scheme"]["1e-10"]
     rebuilt_miss_row = reproduce.build_handoff(write=False, c3_override=m3h)
     assert rebuilt_miss_row["gate_grades"]["C3"] == "CONDITIONAL"
-    assert rebuilt_miss_row["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_subcorridor_valid"] is False
+    assert rebuilt_miss_row["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_5ch_common_corridor_valid"] is False
 
     m3i = deepcopy(base["C3"])
     del m3i["per_mir_scheme"]["1e-10"]["common_bmax_lower"]
     rebuilt_miss_low = reproduce.build_handoff(write=False, c3_override=m3i)
     assert rebuilt_miss_low["gate_grades"]["C3"] == "CONDITIONAL"
-    assert rebuilt_miss_low["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_subcorridor_valid"] is False
+    assert rebuilt_miss_low["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_5ch_common_corridor_valid"] is False
+
+    # Mutate real C3: #9136 tamper hpsi raw Mb 16811 -> 16812 (leaves common 504 untouched) -> OBSTRUCTED + null export!
+    m3j = deepcopy(base)
+    m3j["C3"]["per_mir_scheme"]["1e-6"]["channel_bmax_raw_Mb_caps"]["hpsi_u1_ir_control"] = "16812/1"
+    m3j["C3"]["per_mir_scheme"]["1e-6"]["channel_bmax_raw_Mb_floats"]["hpsi_u1_ir_control"] = "1.681200e+04"
+    assert vg.evaluate_all_guarded(m3j)["a5_verdict"] == "A5-OBSTRUCTED"
+    rebuilt_raw = reproduce.build_handoff(write=False, c3_override=m3j["C3"])
+    assert rebuilt_raw["a5_verdict"] == "A5-OBSTRUCTED"
+    assert rebuilt_raw["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-6"]["certified_5ch_common_corridor_valid"] is False
 
     # Mutate real C4: forge LINK1-PASS
     m4 = deepcopy(base)
@@ -250,6 +273,7 @@ def test_c1_helix_3419_two_file_swap_and_c3_pumice_3185_upstream_fail_closed(tmp
             "design_gate_amendment_01.json",
             "design_gate_amendment_02.json",
             "design_gate_amendment_05.json",
+            "design_gate_amendment_06.json",
         ):
             shutil.copy2(HERE / f, dst / f)
         shutil.copytree(HERE / "provenance", dst / "provenance")
@@ -350,4 +374,4 @@ def test_recursive_hygiene_figures_and_security():
     assert c6["figures_300dpi"] is True
     assert c6["frozen_gate_13366863_unchanged"] is True
     assert c6["vendored_provenance_verified"] is True
-    assert c6["vendored_provenance_count"] == 18
+    assert c6["vendored_provenance_count"] == 26

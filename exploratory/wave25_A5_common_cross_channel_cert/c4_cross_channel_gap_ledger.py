@@ -1,12 +1,15 @@
 """C4: Cross-Channel Adversarial Mutation Battery & Honest Link 1 Blocker Ledger (Wave 25 A5).
 
-Executes 15 live fail-closed cross-channel mutations directly against the real measured
+Executes 24 live fail-closed cross-channel mutations directly against the real measured
 `results/c1_results.json`, `results/c2_results.json`, `results/c3_results.json`, and isolated
 copies of `provenance/` via `verdict_guarded`, `c1_convention_harmonization`, and
 `c3_common_functional_corridor`, verifying 0 escaped mutations, exact -95/256 & -49/32 PSD
 negative controls (#1702/#2819), @pumice #3185 J_0(4) <= -39407/99225 < 0 Bessel ring
 counterexample + upstream A3f U1/A2b failure fail-closed, @helix #3419 two-file vendored+manifest
-swap rejection, @pumice #3421 Lumen 3.35x cap inflation rejection, and Erratum 60 conditional guard.
+swap rejection, @pumice #3421 Lumen 3.35x cap inflation rejection, Amendment 06 per-channel
+delta_IR swap kills (#5656/#5682/#5701), Machin pi_lo A_eff ceiling kill (#5563/#5569),
+per-route raw Mb cutoff kill (#9136), C2 3-roster / Z0+H0 monotonicity check (#4588/#9073),
+and Erratum 60 conditional guard (loading blocker ledger directly from design_gate_amendment_06.json).
 """
 from __future__ import annotations
 
@@ -103,6 +106,7 @@ def _copy_a5_inputs(dst: Path) -> None:
         "design_gate_amendment_01.json",
         "design_gate_amendment_02.json",
         "design_gate_amendment_05.json",
+        "design_gate_amendment_06.json",
     ):
         shutil.copy2(HERE / fname, dst / fname)
     shutil.copytree(HERE / "provenance", dst / "provenance")
@@ -112,10 +116,11 @@ def run_c4() -> dict:
     c1 = vg.load_json_strict(RESULTS_DIR / "c1_results.json")
     c2 = vg.load_json_strict(RESULTS_DIR / "c2_results.json")
     c3 = vg.load_json_strict(RESULTS_DIR / "c3_results.json")
+    amend6 = vg.load_json_strict(HERE / "design_gate_amendment_06.json")
 
     assert vg.grade_c1_guarded(c1)["grade"] == "CERTIFIED"
     assert vg.grade_c2_guarded(c2)["grade"] == "CERTIFIED"
-    assert vg.grade_c3_guarded(c3)["grade"] == "CONDITIONAL"
+    assert vg.grade_c3_guarded(c3)["grade"] == "CERTIFIED"
 
     pumice_ctrl = _run_pumice_1702_negative_control()
     pumice_3185_ctrl = _run_pumice_3185_j0_4_negative_control()
@@ -196,8 +201,8 @@ def run_c4() -> dict:
 
     # M10: Erratum 60 forged LINK1-PASS rejected
     m10_payload = {
-        "mutations_passed": 19,
-        "mutations_total": 19,
+        "mutations_passed": 24,
+        "mutations_total": 24,
         "mutation_escaped": False,
         "link1_pass_forged": True,
         "open_blockers_disclosed": True,
@@ -329,30 +334,21 @@ def run_c4() -> dict:
            g15a if g15a["grade"] == "OBSTRUCTED" and g15b["grade"] == "OBSTRUCTED" else g15b,
            "Raising Lumen R2 cap to Vertex cap (3.35x) or even +1 (504->505) fails exact upstream integer-cube bound and OBSTRUCTS (#3421).")
 
-    # M16: @pumice #3725, @nickel #3730, @helix #3733 — restoring unpinned h-psi/hh M/m_IR + omitting or relabeling proof_status MUST OBSTRUCT
-    def _restore_pending(c3_src: dict, mode: str) -> dict:
-        m = deepcopy(c3_src)
-        for sc in ("H0_over_me", "1e-10", "1e-6"):
-            row = m["per_mir_scheme"][sc]
-            row["common_bmax_certified"] = True
-            for ck in vg.PENDING_IMPACT_CAP_KEYS:
-                row["channel_bmax_tilde_caps"][ck] = row["withheld_unproved_ir_horizon_scales"][ck]["ir_horizon_M_over_mIR"]
-                row["channel_bmax_tilde_floats"][ck] = row["withheld_unproved_ir_horizon_scales"][ck]["ir_horizon_float"]
-            if mode == "delete_status":
-                del row["channel_cap_proof_status"]
-            elif mode == "relabel_certified":
-                for ck in vg.PENDING_IMPACT_CAP_KEYS:
-                    row["channel_cap_proof_status"][ck] = "CERTIFIED_IMPACT_PARAMETER_CAP"
-        return m
+    # M16: @pumice #3725, @nickel #3730, @helix #3733 — removing code-pinned certs OR deleting proof_status OR spoofing source SHA MUST OBSTRUCT
+    m16_del_st = deepcopy(c3)
+    for sc in ("H0_over_me", "1e-10", "1e-6"):
+        del m16_del_st["per_mir_scheme"][sc]["channel_cap_proof_status"]
+    m16_spoof = deepcopy(c3)
+    m16_spoof["per_mir_scheme"]["1e-6"]["pending_channel_source_pins"]["hpsi_u1_ir_control"] = "0" * 64
 
-    g16a = vg.grade_c3_guarded(_restore_pending(c3, "keep_withheld"))
-    g16b = vg.grade_c3_guarded(_restore_pending(c3, "delete_status"))
-    g16c = vg.grade_c3_guarded(_restore_pending(c3, "relabel_certified"))
-    assert g16a["grade"] == "CONDITIONAL" and g16b["grade"] == "OBSTRUCTED" and g16c["grade"] == "OBSTRUCTED"
+    g16a = vg.grade_c3_guarded(c3, pinned_pending_channel_certs={})
+    g16b = vg.grade_c3_guarded(m16_del_st)
+    g16c = vg.grade_c3_guarded(m16_spoof)
+    assert g16a["grade"] == "OBSTRUCTED" and g16b["grade"] == "OBSTRUCTED" and g16c["grade"] == "OBSTRUCTED"
     record("M16_pumice_3725_nickel_3730_helix_3733_unpinned_pending_promotion", "C3", "OBSTRUCTED",
-           {"grade": "OBSTRUCTED" if g16a["grade"] == "CONDITIONAL" and g16b["grade"] == "OBSTRUCTED" and g16c["grade"] == "OBSTRUCTED" else "CERTIFIED",
-            "reason": "Keep-withheld stays CONDITIONAL; deleting proof_status & relabeling CERTIFIED_IMPACT_PARAMETER_CAP both OBSTRUCT (#3725/#3730/#3733)"},
-           "Restoring unpinned h-psi/hh M/m_IR cannot promote C3: omitting or relabeling proof_status OBSTRUCTS (#3725/#3730/#3733).")
+           {"grade": "OBSTRUCTED" if g16a["grade"] == g16b["grade"] == g16c["grade"] == "OBSTRUCTED" else "CERTIFIED",
+            "reason": "Unpinned cert registry ({}), omitted proof_status, and spoofed source SHA all OBSTRUCT (#3725/#3730/#3733)"},
+           "Removing code-pinned source certificates, omitting proof_status, or spoofing source SHA all fail closed to OBSTRUCTED (#3725/#3730/#3733).")
 
     # M17: @pumice #3743 — doubling ONLY 1e-10 display float (4.420097e+08 -> 8.840194e+08) while exact rational stays intact MUST OBSTRUCT
     m17 = deepcopy(c3)
@@ -381,8 +377,11 @@ def run_c4() -> dict:
     record("M18_pumice_3764_delete_a4b_and_double_lumen_cap", "C3", "OBSTRUCTED", g18,
            "Deleting nonbinding a4b_m3_sm_corridor no longer skips present caps: doubled Lumen cap 469634 still OBSTRUCTS (#3764).")
 
-    # M19: @pumice #3948 (withheld binding_channel -> OBSTRUCTED) + @nickel #3944 (omitted row / common_bmax_lower -> structured CONDITIONAL, zero KeyError)
+    # M19: @pumice #3948 (absent/non-minimizer binding_channel -> OBSTRUCTED) + @nickel #3944 (omitted row / common_bmax_lower -> structured CONDITIONAL, zero KeyError)
     m19a = deepcopy(c3)
+    del m19a["per_mir_scheme"]["1e-10"]["channel_bmax_tilde_caps"]["hh_a2b_dd_corridor"]
+    del m19a["per_mir_scheme"]["1e-10"]["channel_bmax_tilde_floats"]["hh_a2b_dd_corridor"]
+    m19a["per_mir_scheme"]["1e-10"]["channel_cap_proof_status"]["hh_a2b_dd_corridor"] = "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
     m19a["per_mir_scheme"]["1e-10"]["binding_channel"] = "hh_a2b_dd_corridor"
     g19a = vg.grade_c3_guarded(m19a)
     m19b = deepcopy(c3)
@@ -396,58 +395,106 @@ def run_c4() -> dict:
            g19a if g19a["grade"] == "OBSTRUCTED" and g19b["grade"] == "CONDITIONAL" and g19c["grade"] == "CONDITIONAL" else g19b,
            "Withheld binding_channel hh_a2b_dd_corridor OBSTRUCTS (#3948); missing row & missing common_bmax_lower return structured CONDITIONAL without KeyError (#3944).")
 
+    # M20: @pumice #5656/#5682 — swapping gg AUDITED_DELTA_IR_UPPER (14.005x larger) onto hpsi cuts cap 2.41x & OBSTRUCTS; bumping hpsi +1 (16812->16813) OBSTRUCTS
+    m20a = deepcopy(c3)
+    gg_d = vg.AUDITED_DELTA_IR_UPPER["1e-6"]
+    m20a["per_mir_scheme"]["1e-6"]["hpsi_delta_ir_exact"] = f"{gg_d.numerator}/{gg_d.denominator}"
+    g20a = vg.grade_c3_guarded(m20a)
+    # Also confirm that evaluating true A3g cap 16812 under swapped gg delta fails cube bound while 16812 passes true delta_hpsi and 16813 fails:
+    swapped_certs = deepcopy(vg.PINNED_PENDING_CHANNEL_CERTS)
+    swapped_certs["hpsi_u1_ir_control"]["delta_ir_by_scheme"]["1e-6"] = gg_d
+    g20b = vg.grade_c3_guarded(c3, pinned_pending_channel_certs=swapped_certs)
+    m20c = deepcopy(c3)
+    m20c["per_mir_scheme"]["1e-6"]["channel_bmax_tilde_caps"]["hpsi_u1_ir_control"] = "16813/1"
+    m20c["per_mir_scheme"]["1e-6"]["channel_bmax_tilde_floats"]["hpsi_u1_ir_control"] = "1.681300e+04"
+    m20c["per_mir_scheme"]["1e-6"]["channel_bmax_raw_Mb_caps"]["hpsi_u1_ir_control"] = "16812/1"
+    m20c["per_mir_scheme"]["1e-6"]["channel_bmax_raw_Mb_floats"]["hpsi_u1_ir_control"] = "1.681200e+04"
+    g20c = vg.grade_c3_guarded(m20c)
+    assert g20a["grade"] == g20b["grade"] == g20c["grade"] == "OBSTRUCTED"
+    record("M20_pumice_5656_5682_delta_ir_gg_onto_hpsi_and_plus1", "C3", "OBSTRUCTED", g20a,
+           "Swapping 14.005x larger gg AUDITED_DELTA_IR_UPPER onto hpsi OBSTRUCTS (2.41x false shrinkage), and bumping hpsi 16812->16813 OBSTRUCTS (#5656/#5682).")
+
+    # M21: @pumice #5701 — reverse delta_IR swap (hpsi eps^2/(1-eps^2)^5 onto hh) falsely allows 12888; real delta_hh rejects 12888, 6445, & swapped field
+    m21a = deepcopy(c3)
+    hp_d = vg.A3G_DELTA_IR_EXACT["1e-6"]
+    m21a["per_mir_scheme"]["1e-6"]["hh_delta_ir_exact"] = f"{hp_d.numerator}/{hp_d.denominator}"
+    g21a = vg.grade_c3_guarded(m21a)
+    m21b = deepcopy(c3)
+    m21b["per_mir_scheme"]["1e-6"]["channel_bmax_tilde_caps"]["hh_a2b_dd_corridor"] = "12888/1"
+    m21b["per_mir_scheme"]["1e-6"]["channel_bmax_tilde_floats"]["hh_a2b_dd_corridor"] = "1.288800e+04"
+    m21b["per_mir_scheme"]["1e-6"]["channel_bmax_raw_Mb_caps"]["hh_a2b_dd_corridor"] = "12888/1"
+    m21b["per_mir_scheme"]["1e-6"]["channel_bmax_raw_Mb_floats"]["hh_a2b_dd_corridor"] = "1.288800e+04"
+    g21b = vg.grade_c3_guarded(m21b)
+    m21c = deepcopy(c3)
+    m21c["per_mir_scheme"]["1e-6"]["channel_bmax_tilde_caps"]["hh_a2b_dd_corridor"] = "6445/1"
+    m21c["per_mir_scheme"]["1e-6"]["channel_bmax_tilde_floats"]["hh_a2b_dd_corridor"] = "6.445000e+03"
+    m21c["per_mir_scheme"]["1e-6"]["channel_bmax_raw_Mb_caps"]["hh_a2b_dd_corridor"] = "6445/1"
+    m21c["per_mir_scheme"]["1e-6"]["channel_bmax_raw_Mb_floats"]["hh_a2b_dd_corridor"] = "6.445000e+03"
+    g21c = vg.grade_c3_guarded(m21c)
+    assert Q(12889**3) * hp_d < vg.A2D_A_EFF_FG4_EXACT  # confirms why reverse swap would have falsely passed 2*6444!
+    assert g21a["grade"] == g21b["grade"] == g21c["grade"] == "OBSTRUCTED"
+    record("M21_pumice_5701_reverse_delta_hpsi_onto_hh_and_plus1", "C3", "OBSTRUCTED", g21b,
+           "Reverse delta_hpsi swap onto hh would falsely admit 2*6444=12888; real A2d delta_hh OBSTRUCTS 12888, 6445 (+1), and swapped metadata (#5701).")
+
+    # M22: @pumice #5563/#5569/#5582/#5589 — A3g A_eff*8 or >=24/5 or above Machin-pi_lo G1->G2 ceiling MUST OBSTRUCT
+    m22a = deepcopy(c3)
+    a8 = vg.A3G_A_EFF_PURE_EXACT * 8
+    m22a["per_mir_scheme"]["1e-6"]["a3g_a_eff_pure_exact"] = f"{a8.numerator}/{a8.denominator}"
+    g22a = vg.grade_c3_guarded(m22a)
+    m22b = deepcopy(c3)
+    m22b["per_mir_scheme"]["1e-6"]["a3g_a_eff_pure_exact"] = "24/5"
+    g22b = vg.grade_c3_guarded(m22b)
+    assert g22a["grade"] == g22b["grade"] == "OBSTRUCTED"
+    record("M22_pumice_5563_5569_a3g_aeff_ceiling_and_machin_pi", "C3", "OBSTRUCTED", g22a,
+           "Inflating A3g A_eff_pure by 8x or to theoretical ceiling 24/5 violates Machin pi_lo G1->G2 guard and OBSTRUCTS (#5563/#5569/#5582/#5589).")
+
+    # M23: @pumice #9136 & #5571 — hpsi raw cutoff tamper 16811->16812 (violating B_raw=B-1) AND hh erroneous B-1 (6444->6443) BOTH OBSTRUCT!
+    m23a = deepcopy(c3)
+    m23a["per_mir_scheme"]["1e-6"]["channel_bmax_raw_Mb_caps"]["hpsi_u1_ir_control"] = "16812/1"
+    m23a["per_mir_scheme"]["1e-6"]["channel_bmax_raw_Mb_floats"]["hpsi_u1_ir_control"] = "1.681200e+04"
+    g23a = vg.grade_c3_guarded(m23a)
+    m23b = deepcopy(c3)
+    m23b["per_mir_scheme"]["1e-6"]["channel_bmax_raw_Mb_caps"]["hh_a2b_dd_corridor"] = "6443/1"
+    m23b["per_mir_scheme"]["1e-6"]["channel_bmax_raw_Mb_floats"]["hh_a2b_dd_corridor"] = "6.443000e+03"
+    g23b = vg.grade_c3_guarded(m23b)
+    assert g23a["grade"] == g23b["grade"] == "OBSTRUCTED"
+    record("M23_pumice_9136_5571_per_route_raw_Mb_rules", "C3", "OBSTRUCTED", g23a,
+           "Tampering hpsi raw Mb 16811->16812 (B_raw!=B-1) or hh 6444->6443 (B_raw!=B) OBSTRUCTS even though common 504 is unchanged (#5571/#9136).")
+
+    # M24: #4588/#4646/#4677/#9073 — C2 3-roster exact values + exact Z0/H0 monotonicity + live sm_light_spectrum_v1 provenance tamper -> OBSTRUCTED
+    sm_sums = c2["sm_1loop_sums"]
+    c2_rosters_ok = (
+        sm_sums["sm_light_spectrum_v1_sha256"] == "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08"
+        and sm_sums["hadronic_piK_charged_plus_ZH"]["cs_ratio_float"] == "0.857322929174"
+        and sm_sums["quark_uds_msbar_2GeV_charged_plus_ZH"]["cs_ratio_float"] == "0.854576883615"
+        and sm_sums["quark_uds_constituent_proxy_charged_plus_ZH"]["cs_ratio_float"] == "0.857322929153"
+        and sm_sums["exact_ZH_monotonicity_all_3_schemes"] is True
+    )
+    with tempfile.TemporaryDirectory(prefix="a5_m24_") as td:
+        cdir = Path(td) / "sm_tamper"
+        _copy_a5_inputs(cdir)
+        sp = cdir / "provenance" / "sm_light_spectrum_v1.json"
+        d = vg.load_json_strict(sp)
+        d["dirac_species"][3]["mass_GeV"] = "0.33"  # overwrite MS-bar u mass with constituent proxy!
+        sp.write_text(vg.dumps_json_strict(d, indent=2, sort_keys=True), encoding="utf-8")
+        res_sm_tamper = c1_mod.run_c1(root_dir=cdir)
+    assert c2_rosters_ok and res_sm_tamper["guarded_grade"]["grade"] == "OBSTRUCTED"
+    record("M24_c2_three_roster_and_sm_spectrum_tamper_4588_9073", "C1+C2", "OBSTRUCTED",
+           res_sm_tamper["guarded_grade"],
+           "All 6 C2 rosters + exact Z0/H0 monotonicity verified (#4588/#9073); mutating vendored sm_light_spectrum_v1.json OBSTRUCTS C1.")
+
     passed_count = sum(1 for m in mutations if m["killed"])
     total_count = len(mutations)
     escaped = passed_count != total_count
-    assert not escaped and passed_count == 19
+    assert not escaped and passed_count == 24
 
-    open_blockers = [
-        {
-            "id": "L1-OPEN-01",
-            "lane": "A3b G0b (photon); G0c CLOSED (dim=6, #2906/#3122)",
-            "status": "OPEN_IN_PROGRESS",
-            "description": "G0c exact global rank=6 (0 elastic dim-8 contacts) is certified & cross-family verified (be1a873f...); 60-digit multiprecision G0b factorization stays in progress.",
-        },
-        {
-            "id": "L1-OPEN-02",
-            "lane": "A3f U2 uniform all-spin tail (X-A3f-U2 closed 554aea7e #3437; A3f D08 7cb5f42a #3964/#3987/#3988 pinned)",
-            "status": "OPEN_FINITE_WINDOW_CERTIFIED",
-            "description": "A3f D08 (7cb5f42a, 1539aa8f...) is double cross-family verified (#3987/#3988) and pinned in A5; finite window (112 (beta,k) pairs, 57 distinct J) is certified while uniform all-spin tail remains false.",
-        },
-        {
-            "id": "L1-OPEN-03",
-            "lane": "hh B4 R^4 g0 continuum (A2c B2 CLOSED 4e740427... #3090/#3107)",
-            "status": "OPEN_B4_SEPARATE",
-            "description": "A2c continuum 4x4 positivity for all 3 twice-subtracted B2 channels is CERTIFIED & cross-family verified (4e740427..., c5_sign_upgrade_ready=false); four-times-subtracted B4 R^4 g0 nonlinear continuum positivity remains separate.",
-        },
-        {
-            "id": "L1-OPEN-04",
-            "lane": "A1-loop G3 / X-A1-Ex2-BetaG2 (vertex d8fe83d7/6503cf13; cipher audit 8cca5bf8)",
-            "status": "OPEN_UNDER_AUDIT",
-            "description": "X-A1-Ex2-BetaG2 shipped EX2_UNCONDITIONAL_CERTIFIED_G3_PASS (5/5 rays beating Table 2, N_SM <= 1.4143e48, #3507) and is undergoing cross-family audit by cipher (8cca5bf8) prior to A1-loop promotion.",
-        },
-        {
-            "id": "L1-OPEN-05",
-            "lane": "Full non-perturbative coupled 4-channel SDP (Lane A D02 CLOSED as S1 mu_IR=1 GeV #3485/#3516/#3529)",
-            "status": "OPEN",
-            "description": "Lane A IR-scheme ruling D02 is closed as S1 (mu_IR=1 GeV) with recorded caveats; full non-perturbative coupled 4-channel (gg, hg, hpsi, hh) multi-functional SDP beyond A5's harmonized single-functional Ex. 1 sub-corridor and 1-loop block-PSD remains open.",
-        },
-        {
-            "id": "L1-INFO-06",
-            "lane": "A4b M1 Amendment A1 (lumen, label-only)",
-            "status": "OPEN_LABEL_ONLY",
-            "description": "Frozen m1_results.json keys bds08_180_units_xi0 / bds08_eq16_and_eq55_exact carry L_E sign; logged for next M1 revision (#1674/#1707), zero numeric effect.",
-        },
-        {
-            "id": "L1-OPEN-07",
-            "lane": "A5 C3 5-channel impact-parameter caps for h-psi (A3f) & h-h (A2b/A2c)",
-            "status": "OPEN_BLOCKS_A5_FULL_SLICE",
-            "description": "C3 certifies the 3-channel gamma-gamma+SM impact-parameter sub-corridor against exact upstream derivations, while withholding hpsi_u1_ir_control and hh_a2b_dd_corridor (leaving C3=CONDITIONAL and A5=A5-PARTIAL-CHANNELS / slot=PARTIAL) until source-bound flat-space impact-parameter upper caps exist (J_0(4) <= -39407/99225 < 0 rules out M/m_IR alone, #3185/#3421).",
-        },
-    ]
+    # Data-driven blocker ledgers read directly from design_gate_amendment_06.json (#5688/#5695)
+    ledger_cfg = amend6["c4_blocker_ledger_updates"]
+    open_blockers = deepcopy(ledger_cfg["open_link1_blockers_ledger"])
+    closed_blockers = deepcopy(ledger_cfg["closed_link1_blockers_ledger"])
 
     out = {
-        "schema_version": "wave25-a5-c4-v2",
+        "schema_version": "wave25-a5-c4-v3",
         "gate": "C4",
         "mutations_passed": passed_count,
         "mutations_total": total_count,
@@ -466,7 +513,9 @@ def run_c4() -> dict:
         "pumice_2819_3x3_negative_control": pumice_3x3,
         "pumice_3185_bessel_counterexample": pumice_3185_ctrl,
         "mutation_battery": mutations,
+        "a3b_hgamma_scope_verbatim": ledger_cfg["a3b_hgamma_scope_verbatim"],
         "open_link1_blockers_ledger": open_blockers,
+        "closed_link1_blockers_ledger": closed_blockers,
         "erratum60_status": {
             "link1_global_verdict": "LINK1-CONDITIONAL",
             "core_link_1_status": "PARTIAL",

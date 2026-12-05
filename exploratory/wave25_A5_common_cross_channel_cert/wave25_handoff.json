@@ -1,15 +1,16 @@
 {
-  "a5_verdict": "A5-PARTIAL-CHANNELS",
+  "a5_verdict": "A5-CERTIFIED-COMMON-SLICE",
   "amendment_01_sha256": "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721",
   "amendment_02_sha256": "212dd3b7f180cbbd222ecc9b49ce97c62b85a795afd7d28ef4856e917ffb8fa4",
   "amendment_03_sha256": "d4ba5ef271e47d32aec289785dc804d0f21bd51f2a47d0b7d431c4bea6365822",
   "amendment_04_sha256": "2c6d3d78c305a73028ab9bf0ca93a8f9db9053938846b9c854b34e676ec9f8fc",
   "amendment_05_sha256": "c4783f41d79516515f76fc6a7b9871b638335fabacece06475db6f3f35195814",
+  "amendment_06_sha256": "5f05871739a8d228fa018c55047d254b49b01a202c35574fa74ba4a14c3634ad",
   "artifact_sha256": {
-    "c1_convention_harmonization.py": "02dc0ccb6c24563eb0e74ec9fb98d7560f85418192394256881182b01c4338cb",
-    "c2_joint_block_psd_1loop.py": "0473a524963e4ca687f9e7d70d32f68ccdd01d218d886efbd542d3678c5ad741",
-    "c3_common_functional_corridor.py": "b99dd6eda0ee225927845eb10c48ce34ad5e0b73402fb80075d8326aa98d1717",
-    "c4_cross_channel_gap_ledger.py": "984e56fd3583f1d8d8002569d42517818a19be283f19dc01463b65811be4f9b6",
+    "c1_convention_harmonization.py": "aa4f90d82ae2aa424e80712fd4f0e451f4f47e259092d238c2fe0606b87a48a4",
+    "c2_joint_block_psd_1loop.py": "b282dc6ab3afea8f5e775a051115ccec4780e08a7dbe37162d272f93f77d3955",
+    "c3_common_functional_corridor.py": "021115a3ddee82ee691bc7c66013b8979e43fae0269dcd70e835662678c1a7bf",
+    "c4_cross_channel_gap_ledger.py": "17e4ef24a78c274df45d16524fb94f816ba5f3cf289b2f7a7f24c715b13cc832",
     "conftest.py": "f042ac62b901950eee69180627ea90cb529bce537bb37372b5ff7bc62ade7fd3",
     "decisions.tsv": "e039b588c78bb5bf5d4d923e40fae906670cc29dc0bdc628da62fbe8d3b79341",
     "design_gate.json": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
@@ -18,24 +19,25 @@
     "design_gate_amendment_03.json": "d4ba5ef271e47d32aec289785dc804d0f21bd51f2a47d0b7d431c4bea6365822",
     "design_gate_amendment_04.json": "2c6d3d78c305a73028ab9bf0ca93a8f9db9053938846b9c854b34e676ec9f8fc",
     "design_gate_amendment_05.json": "c4783f41d79516515f76fc6a7b9871b638335fabacece06475db6f3f35195814",
-    "figures.py": "743b84ad0080edb93cdcb5d20bd6aeb8b30df53d54ec024a2a18ead24214b3dd",
-    "figures/fig1_a5_1loop_block_psd_and_controls.pdf": "146190233aeeac7f2ba34f1a58178dba9a085e7668c8673a2e76e0efe14e0836",
+    "design_gate_amendment_06.json": "5f05871739a8d228fa018c55047d254b49b01a202c35574fa74ba4a14c3634ad",
+    "figures.py": "2642452d0553a86393661cef410762028df1188023478de338607ce2e2deb789",
+    "figures/fig1_a5_1loop_block_psd_and_controls.pdf": "58288e2c1ed46526cdccb612b40c1fd33f9c4f24618aeeb2d71ca70060b06310",
     "figures/fig1_a5_1loop_block_psd_and_controls.png": "f18e53e7dba5d9da2aff23b20a643e7bfdda37e4b6202bc6ff38cff3f0d2f45f",
-    "figures/fig2_a5_common_corridor_and_rn_wgc.pdf": "acd9ac078e828d3b540355ddb5dff97a474a16c26f1584e62b5adceecca91d96",
-    "figures/fig2_a5_common_corridor_and_rn_wgc.png": "298004207a0411d26538c2080060d51073b9b221ba0f0d69198374c6c5fc21ef",
+    "figures/fig2_a5_common_corridor_and_rn_wgc.pdf": "3b83d1a6eba5d833b04be317ee9611e0ecb783cd09fce1351cd288605f040f6c",
+    "figures/fig2_a5_common_corridor_and_rn_wgc.png": "a40d33f63bee0a285e4b359a052ca2d3bd53549d08b84f44e73d6904e63a6d68",
     "lean/CommonCrossChannel.lean": "ecf29b6ad62480f866833d61441499f97bf6a4d662a98e93909e1404201be8f5",
     "lean_verify.py": "9eaeb28c43d556e43de27eb54520bb1b2d52f275617244efdd90dc692498ad0b",
-    "provenance/manifest.json": "68ccbdf86c9394b60d4b8990f75f74cb0034d794141004080fc81065aebac1c8",
-    "reproduce.py": "79024ade9cd301ca8970d188fde4998bd67c0718d7ca2241dac2ba2be0cd47e6",
-    "results/c1_results.json": "f059dc1791300fa77eeeaadb30da2f066cd1c3a3ce9b09b6c4e0f2836a1999b4",
-    "results/c2_results.json": "b089f52bbb43b3415d5c42b27ec52b2ed94afd0bfb348a5e3a0046f76dfdfdfd",
-    "results/c3_results.json": "43f922548012cfa90706ea2769eaa85695413a4e65dc1c1661fa22d566c94ca9",
-    "results/c4_results.json": "0ca754993e52c38a58faf36ea24b128b6002ac390ce0ea49d614c6ef149a4054",
+    "provenance/manifest.json": "4af5106ff40ce9a5bb3e6cbac23d0cd91ecd3db96e5023241e037b7f9aa12b68",
+    "reproduce.py": "c4d5d2042c61232c60cf6fdead2bc2f7684dd78af7e2a3b262d0aecf4849afb2",
+    "results/c1_results.json": "382ae1d93c2fcebb47a93b5674962b495d534ba5731c1838292fce33788596aa",
+    "results/c2_results.json": "619180e2688bd959c0ba59207de11deda79c7b54691125e044c205ba6ff45b04",
+    "results/c3_results.json": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+    "results/c4_results.json": "a4fde8f97292f2841fa3635f5eb644b47ea323e4d7bb06bce6739fed872e4e39",
     "results/c5_lean_status.json": "ac595b1b20b570227f82f2a6ae3d235f139203aca24d5f7e94d01d7efe32b56b",
     "test_gate.py": "b8e9e2bd59e1272d004b6acbe4d708b9e05a045bb50d704039165a23c20dc613",
-    "test_gate_amendment_01.py": "63a82e5c8c7d0ba0d62b1b8d923f53d5ba8c7688e71763143a41aadca45b1571",
+    "test_gate_amendment_01.py": "3f5c6d091c6980b48e522f29d49ba63acf0aaa2302d7cfa65204364d22363aa2",
     "verdict.py": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
-    "verdict_guarded.py": "bdf3713dcba67aa46bfef693a5fffe94c80ae64cf1d7bb27915ab6ad8788d723"
+    "verdict_guarded.py": "9dd959ec1442ed6d60bf20e3d8a5854d40184b0cc4e81270639d0f9a274a52e8"
   },
   "c2_1loop_block_psd_summary": {
     "arb_55digit_enclosures_passed": "21/21",
@@ -47,11 +49,21 @@
     "direct_4d_feynman_ward_and_klt_all_pass": true,
     "j4_4x4_sylvester_all_4_pd": true,
     "j4_lambda2_lambda4_cs_ratio": "0.979285900027",
+    "sm_1loop_ZH_monotonicity_all_3_schemes": true,
     "sm_1loop_hadronic_cs_ratio": "0.857322929174",
-    "sm_1loop_quark_cs_ratio": "0.857322929153",
+    "sm_1loop_quark_constituent_proxy_cs_ratio": "0.857322929153",
+    "sm_1loop_quark_msbar_2GeV_cs_ratio": "0.854576883615",
+    "sm_light_spectrum_v1_sha256": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
     "susy_n1_n2_n4_all_plus_zero": true
   },
   "c3_common_corridor_summary": {
+    "certified_channels": [
+      "gg_g1c_vertex_route",
+      "gg_g1c_lumen_route",
+      "a4b_m3_sm_corridor",
+      "hpsi_u1_ir_control",
+      "hh_a2b_dd_corridor"
+    ],
     "common_H0_GeV": "1.43692352e-42",
     "common_M_primary_GeV": "10219979/20000000000",
     "common_c1": "2801/100",
@@ -66,47 +78,59 @@
     "dual_rtail_refuted_rung": "280033/10000",
     "per_scheme_physical_GeV_inv": {
       "1e-10": {
+        "audited_a2d_hh_phys_exact": "59834120000000000/10219979",
+        "audited_a2d_hh_phys_floor": "5.854622e+09",
+        "audited_a3g_hpsi_phys_exact": "156074920000000000/10219979",
+        "audited_a3g_hpsi_phys_floor": "1.527154e+10",
         "audited_vertex_g1c_phys_exact": "15306200180960000/10219979",
         "audited_vertex_g1c_phys_floor": "1.497674e+09",
         "binding_channel": "gg_g1c_lumen_route",
-        "certified_3ch_min_phys_exact": "410666392061000/929089",
-        "certified_3ch_min_phys_floor": "4.420097e+08",
-        "certified_3ch_subcorridor_valid": true
+        "certified_5ch_common_corridor_valid": true,
+        "certified_5ch_min_phys_exact": "410666392061000/929089",
+        "certified_5ch_min_phys_floor": "4.420097e+08"
       },
       "1e-6": {
+        "audited_a2d_hh_phys_exact": "128880000000000/10219979",
+        "audited_a2d_hh_phys_floor": "1.261059e+07",
+        "audited_a3g_hpsi_phys_exact": "336220000000000/10219979",
+        "audited_a3g_hpsi_phys_floor": "3.289830e+07",
         "audited_vertex_g1c_phys_exact": "32975788851400/10219979",
         "audited_vertex_g1c_phys_floor": "3.226600e+06",
         "binding_channel": "gg_g1c_lumen_route",
-        "certified_3ch_min_phys_exact": "1385111736000/1459997",
-        "certified_3ch_min_phys_floor": "9.487086e+05",
-        "certified_3ch_subcorridor_valid": true
+        "certified_5ch_common_corridor_valid": true,
+        "certified_5ch_min_phys_exact": "1385111736000/1459997",
+        "certified_5ch_min_phys_floor": "9.487086e+05"
       },
       "H0_over_me": {
+        "audited_a2d_hh_phys_exact": "92436178800185360229405700000000000/1459997",
+        "audited_a2d_hh_phys_floor": "6.331258e+28",
+        "audited_a3g_hpsi_phys_exact": "1687812113472565714463319260000000000/10219979",
+        "audited_a3g_hpsi_phys_floor": "1.651482e+29",
         "audited_vertex_g1c_phys_exact": "15047375177900000000000000000000000/929089",
         "audited_vertex_g1c_phys_floor": "1.619583e+28",
         "binding_channel": "gg_g1c_lumen_route",
-        "certified_3ch_min_phys_exact": "48851261482659745863842624294841000/10219979",
-        "certified_3ch_min_phys_floor": "4.779976e+27",
-        "certified_3ch_subcorridor_valid": true
+        "certified_5ch_common_corridor_valid": true,
+        "certified_5ch_min_phys_exact": "48851261482659745863842624294841000/10219979",
+        "certified_5ch_min_phys_floor": "4.779976e+27"
       }
     },
     "rn_wgc_log10_hierarchy": 42.888,
-    "withheld_unproved_channels": [
-      "hpsi_u1_ir_control",
-      "hh_a2b_dd_corridor"
-    ]
+    "withheld_unproved_channels": []
   },
   "c4_adversarial_and_blockers": {
-    "mutations_killed": 19,
-    "mutations_total": 19,
+    "a3b_hgamma_scope_verbatim": "not vendored (A3b G0b closed D97 a00d0e65; G1 structure PASS D41; G2-G3 open; gate dual-key with @cipher not granted)",
+    "closed_blocker_ids": [
+      "L1-OPEN-04",
+      "L1-OPEN-07"
+    ],
+    "mutations_killed": 24,
+    "mutations_total": 24,
     "open_blocker_ids": [
       "L1-OPEN-01",
       "L1-OPEN-02",
       "L1-OPEN-03",
-      "L1-OPEN-04",
       "L1-OPEN-05",
-      "L1-INFO-06",
-      "L1-OPEN-07"
+      "L1-INFO-06"
     ],
     "pumice_1702_det": "-95/256",
     "pumice_2819_3x3_det": "-49/32",
@@ -146,24 +170,24 @@
       ]
     },
     "security_hygiene_clean": true,
-    "vendored_provenance_count": 18
+    "vendored_provenance_count": 26
   },
-  "common_certificate_slot_status": "PARTIAL",
+  "common_certificate_slot_status": "CERTIFIED-SLICE",
   "compute_spend_usd": 0,
   "core_link": "Link 1 (Erratum 60 Slot 6: common_cross_channel_certificate)",
   "core_link_1_status": "PARTIAL",
-  "frozen_base_verdict": "A5-PARTIAL-CHANNELS",
+  "frozen_base_verdict": "A5-CERTIFIED-COMMON-SLICE",
   "frozen_design_gate_sha256": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
   "frozen_verdict_py_sha256": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
   "gate_grades": {
     "C1": "CERTIFIED",
     "C2": "CERTIFIED",
-    "C3": "CONDITIONAL",
+    "C3": "CERTIFIED",
     "C4": "CERTIFIED",
     "C5": "CERTIFIED",
     "C6": "CERTIFIED"
   },
-  "guarded_verdict_py_sha256": "bdf3713dcba67aa46bfef693a5fffe94c80ae64cf1d7bb27915ab6ad8788d723",
+  "guarded_verdict_py_sha256": "9dd959ec1442ed6d60bf20e3d8a5854d40184b0cc4e81270639d0f9a274a52e8",
   "harmonized_conventions": {
     "beta_L_MP_per_alpha_pi_m2": {
       "complex_scalar": "-1/720",
@@ -172,7 +196,7 @@
     },
     "metric_signature": "(-,+,+,+) MTW mostly-plus",
     "planck_convention": "reduced M_P = M_Pl/sqrt(8*pi), kappa = 2/M_P",
-    "upstream_pins_verified": "10/10 core + 10/10 supplemental",
+    "upstream_pins_verified": "10/10 core + 10/10 supplemental + 8/8 amendment_06",
     "wick_sign": "L_MP = -L_E (beta_A5 = -beta_stored)"
   },
   "link1_full_pass_granted": false,

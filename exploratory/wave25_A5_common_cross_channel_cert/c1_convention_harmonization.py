@@ -1,10 +1,10 @@
-"""C1: Common Convention Harmonization & 20-Artifact Link 1 Provenance Audit (Wave 25 A5).
+"""C1: Common Convention Harmonization & 28-Artifact Link 1 Provenance Audit (Wave 25 A5).
 
 Verifies:
-  1. All 18 vendored byte-identical Link 1 JSON snapshots under `provenance/` via strict
-     3-way SHA-256 equality (`vendored == manifest == frozen_or_promoted SHA`, closing
+  1. All 26 vendored byte-identical Link 1 JSON snapshots under `provenance/` via strict
+     3-way SHA-256 equality (`vendored == manifest == frozen_or_promoted_or_amend06 SHA`, closing
      @helix #3299/#3400/#3419 & @swift-basalt #3303), plus live scratch SHA-256 hashing of all
-     20 artifacts (18 vendored + 2 external P4 pins) when `--check-live-scratch` is passed.
+     28 artifacts (26 vendored + 2 external P4 pins) when `--check-live-scratch` is passed.
   2. Exact sign harmonization under (-,+,+,+) MTW mostly-plus (L_MP = -L_E):
        - photon beta_g2_handoff_v2.json covers complex_scalar (-1/720) and dirac (+1/360) only
        - helix X-A4b-M1 sign-off (AUDITED_FIRST_PRINCIPLES_DERIVATION) + lumen A4b + swift-quasar
@@ -16,7 +16,10 @@ Verifies:
      kappa^2*e^2 = 16*pi*alpha/M_P^2, 8*pi*G_N = 1/M_P^2) across all 4 Link 1 sectors.
   5. Cross-lane integrity of promoted A1-loop (63fc1e6c...), dual R_tail (lumen 45fde00c +
      vertex 3fcc1d44), pumice G1c exact H0=1.43692352e-42 GeV, photon A3b G1 (D72 a4c3b7ec...)
-     & G0c (be1a873f...), quasar A3f U0 (D06 acaebacc...) / U1 / handoff, and quartz A2b / A2c.
+     & G0c (be1a873f...), quasar A3f U0/U1/D08, quartz A2b/A2c, and Amendment 06 audited intakes:
+     sm_light_spectrum_v1 (cd81fa85...), 4-auditor A2d D06 (0a64e2c9, dcc37b5b...), triple-audited
+     A3g D04/D05 (cedb7467, eeb8c9ba...), and @cipher X-A1-Ex2 D07 ledger v2 (24444f96, 33807fbc...)
+     independently cross-checked against vendored 8d28dc9d handoff (907d22a5..., #9384/#9396).
   6. Quarantine ancestry exclusion (c3c4dca, a0a5f68, 417c8be) when running inside git.
 """
 from __future__ import annotations
@@ -65,6 +68,17 @@ SUPPLEMENTAL_10_SLOTS = (
     ("photon_a3b_g0c_cert", "photon_a3b_g0c_cert.json"),
 )
 
+AMEND06_8_SLOTS = (
+    ("sm_light_spectrum_v1", "sm_light_spectrum_v1.json"),
+    ("quartz_a2d_handoff", "quartz_a2d_handoff.json"),
+    ("quartz_a2d_s4_ir_corridor", "quartz_a2d_s4_ir_corridor.json"),
+    ("quasar_a3g_handoff", "quasar_a3g_handoff.json"),
+    ("quasar_a3g_g1_allspin_cert", "quasar_a3g_g1_allspin_cert.json"),
+    ("quasar_a3g_g2_bmax_corridor", "quasar_a3g_g2_bmax_corridor.json"),
+    ("cipher_xa1_ex2_d07_reaudit_ledger", "cipher_xa1_ex2_d07_reaudit_ledger.json"),
+    ("vertex_xa1_ex2_d07_handoff", "vertex_xa1_ex2_d07_handoff.json"),
+)
+
 
 def _sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -111,23 +125,27 @@ def run_c1(check_live_scratch: Path | None = None, *, root_dir: Path = HERE) -> 
     amend = vg.load_json_strict(root_dir / "design_gate_amendment_01.json")
     amend2 = vg.load_json_strict(root_dir / "design_gate_amendment_02.json")
     amend5 = vg.load_json_strict(root_dir / "design_gate_amendment_05.json")
+    amend6 = vg.load_json_strict(root_dir / "design_gate_amendment_06.json")
     manifest = vg.load_json_strict(prov_dir / "manifest.json")
     ext_p4 = manifest["__external_p4_live_pins__"]
     promotions = {**amend2["upstream_pin_promotions"], **amend5["upstream_pin_promotions"]}
+    amend06_prov = amend6["amendment_06_upstream_provenance"]
 
     contradictions: list[str] = []
     pin_records: dict[str, dict] = {}
     core_verified = 0
     sup_verified = 0
+    amend06_verified = 0
     loaded: dict[str, dict] = {}
 
-    def verify_slot(slot_name: str, vend_name: str | None, is_core: bool) -> bool:
-        base_sha = (
-            gate["upstream_provenance"][slot_name]["sha256"]
-            if is_core
-            else amend["supplemental_upstream_provenance"][slot_name]["sha256"]
-        )
-        promo = promotions.get(slot_name)
+    def verify_slot(slot_name: str, vend_name: str | None, group: str) -> bool:
+        if group == "core_10":
+            base_sha = gate["upstream_provenance"][slot_name]["sha256"]
+        elif group == "supplemental_10":
+            base_sha = amend["supplemental_upstream_provenance"][slot_name]["sha256"]
+        else:
+            base_sha = amend06_prov[slot_name]["sha256"]
+        promo = promotions.get(slot_name) if group != "amendment_06_8" else None
         if promo is not None:
             if promo.get("base_sha256") != base_sha:
                 contradictions.append(f"promotion_base_sha_mismatch:{slot_name}")
@@ -157,7 +175,7 @@ def run_c1(check_live_scratch: Path | None = None, *, root_dir: Path = HERE) -> 
                     contradictions.append(f"live_scratch_sha_mismatch:{slot_name}")
                     ok = False
             rec = {
-                "group": "core_10" if is_core else "supplemental_10",
+                "group": group,
                 "source_mirror_rel": m_entry["source_mirror_rel"],
                 "vendored_path": f"provenance/{vend_name}",
                 "vendored_sha256": v_sha,
@@ -182,7 +200,7 @@ def run_c1(check_live_scratch: Path | None = None, *, root_dir: Path = HERE) -> 
                     contradictions.append(f"live_p4_mismatch:{slot_name}")
                     ok = False
             pin_records[slot_name] = {
-                "group": "core_10" if is_core else "supplemental_10",
+                "group": group,
                 "source_mirror_rel": p4_entry["source_mirror_rel"],
                 "vendored_path": None,
                 "pinned_manifest_sha256": p4_entry["sha256"],
@@ -195,11 +213,14 @@ def run_c1(check_live_scratch: Path | None = None, *, root_dir: Path = HERE) -> 
             return ok
 
     for slot, vend in CORE_10_SLOTS:
-        if verify_slot(slot, vend, True):
+        if verify_slot(slot, vend, "core_10"):
             core_verified += 1
     for slot, vend in SUPPLEMENTAL_10_SLOTS:
-        if verify_slot(slot, vend, False):
+        if verify_slot(slot, vend, "supplemental_10"):
             sup_verified += 1
+    for slot, vend in AMEND06_8_SLOTS:
+        if verify_slot(slot, vend, "amendment_06_8"):
+            amend06_verified += 1
 
     # --- Harmonization check 1: Mostly-plus Wick sign (L_MP = -L_E) & beta_W attribution ---
     pv2 = loaded["photon_beta_v2"]
@@ -315,6 +336,45 @@ def run_c1(check_live_scratch: Path | None = None, *, root_dir: Path = HERE) -> 
         and a2c["m4_moments_summary"]["zero_b2_b4_conflation"] is True
     )
 
+    # --- Harmonization check 4b: Amendment 06 audited upstream intakes (SM spectrum, A2d D06, A3g D05, Ex2 D07) ---
+    sm_spec = loaded["sm_light_spectrum_v1"]
+    a2d_h = loaded["quartz_a2d_handoff"]
+    a3g_h = loaded["quasar_a3g_handoff"]
+    ex2_led = loaded["cipher_xa1_ex2_d07_reaudit_ledger"]
+    ex2_h = loaded["vertex_xa1_ex2_d07_handoff"]
+
+    sm_by_name = {row["name"]: row for row in sm_spec["dirac_species"]}
+    sm_spec_ok = (
+        Q(sm_by_name["e"]["mass_GeV"]) == vg.COMMON_M_PRIMARY_GEV
+        and Q(sm_by_name["u"]["mass_GeV"]) == Q("2.16e-3")
+        and Q(sm_by_name["d"]["mass_GeV"]) == Q("4.67e-3")
+        and Q(sm_by_name["s"]["mass_GeV"]) == Q("0.0934")
+    )
+    a2d_intake_ok = (
+        a2d_h["overall_verdict"] == "A2D_HH_FLATSPACE_R3_B4_CORRIDOR_CERTIFIED"
+        and a2d_h["link1_full_pass_granted"] is False
+        and a2d_h["a5_c3_pending_channel_certificate"]["replaces_withheld_channel_slot"] == "hh_a2b_dd_corridor"
+    )
+    a3g_intake_ok = (
+        a3g_h["overall_verdict"] == "A3G_CERTIFIED_ALLSPIN_BMAX"
+        and a3g_h["link1_full_pass_granted"] is False
+        and a3g_h["a5_c3_pending_channel_certificate"]["replaces_withheld_channel_slot"] == "hpsi_u1_ir_control"
+    )
+    # Consumer-side independent SHA-256 verification of 8d28dc9d Ex2 handoff against D07 audit ledger (#9377/#9384/#9396)
+    ex2_blob_sha = pin_records["vertex_xa1_ex2_d07_handoff"]["vendored_sha256"]
+    ex2_intake_ok = (
+        ex2_led["verdict_at_d07"] == "AUDIT_CONFIRMED_WITH_NOTES"
+        and ex2_led["target_commit"] == "8d28dc9d"
+        and ex2_led["open_findings"] == []
+        and ex2_led["findings"]["F03"]["closed_at_d07"] is True
+        and ex2_led["checks"]["F03_handoff_sha_matches_blob"] is True
+        and ex2_led["handoff_sha256"] == ex2_blob_sha
+        and ex2_h["verdict"]["overall_verdict"] == "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS"
+        and ex2_h["scope_disclosure"]["link1_pass_claimed"] is False
+        and ex2_h["scope_disclosure"]["full_gravitational_consistency_claimed"] is False
+    )
+    amend06_intakes_ok = sm_spec_ok and a2d_intake_ok and a3g_intake_ok and ex2_intake_ok
+
     # --- Harmonization check 5: Quarantine ancestry (enforced above if inside git) ---
     zero_quar = (
         gate["baseline"]["ancestor_commit"] == "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca"
@@ -333,15 +393,19 @@ def run_c1(check_live_scratch: Path | None = None, *, root_dir: Path = HERE) -> 
         contradictions.append("a1loop_promotion_check_failed")
     if not a3_scope_ok:
         contradictions.append("a3_scope_check_failed")
+    if not amend06_intakes_ok:
+        contradictions.append("amendment_06_upstream_intake_check_failed")
 
     all_pins_match_authorized = all(rec["matches_authorized_pin"] for rec in pin_records.values())
     out = {
-        "schema_version": "wave25-a5-c1-v1",
+        "schema_version": "wave25-a5-c1-v2",
         "gate": "C1",
         "upstream_pins_verified": core_verified,
         "upstream_pins_total": len(CORE_10_SLOTS),
         "supplemental_pins_verified": sup_verified,
         "supplemental_pins_total": len(SUPPLEMENTAL_10_SLOTS),
+        "amend06_pins_verified": amend06_verified,
+        "amend06_pins_total": len(AMEND06_8_SLOTS),
         "all_pins_match_frozen_or_promoted": all_pins_match_authorized,
         "convention_contradiction_found": len(contradictions) > 0,
         "contradictions": contradictions,
@@ -385,6 +449,10 @@ def run_c1(check_live_scratch: Path | None = None, *, root_dir: Path = HERE) -> 
             "a3f_uniform_all_spin_tail_certified": a3f_h["unit_highlights"]["U2_uniform_all_spin_tail_certified"],
             "a2c_continuum_b2_verdict": a2c["overall_verdict"],
             "a2c_c5_sign_upgrade_ready": a2c["c5_sign_upgrade_ready"],
+            "a2d_d06_verdict": a2d_h["overall_verdict"],
+            "a3g_d05_verdict": a3g_h["overall_verdict"],
+            "xa1_ex2_d07_reaudit_verdict": ex2_led["verdict_at_d07"],
+            "xa1_ex2_d07_blob_sha_matched": (ex2_led["handoff_sha256"] == ex2_blob_sha),
         },
         "quarantined_commits_excluded": list(QUARANTINED),
         "pin_audit_table": pin_records,

@@ -150,7 +150,7 @@ def build_fig1(c2: dict, c4: dict) -> tuple[Path, Path]:
 
 
 def build_fig2(c3: dict) -> tuple[Path, Path]:
-    """Fig 2: Common-(M=m_e, c1=28.01, H0=1.43692352e-42) Physical Ceilings & SM/RN-WGC Controls."""
+    """Fig 2: Common-(M=m_e, c1=28.01, H0=1.43692352e-42) 5-Channel Physical Ceilings & SM/RN-WGC Controls."""
     pm = c3["per_mir_scheme"]
     schemes = ["H0_over_me", "1e-10", "1e-6"]
     scheme_labels = [
@@ -158,43 +158,40 @@ def build_fig2(c3: dict) -> tuple[Path, Path]:
         "m_IR / m_e\n= 1e-10",
         "m_IR / m_e\n= 1e-6",
     ]
-    m_gev = float(Q(c3["common_M_primary_GeV"]))
 
-    ir_phys = [
-        float(Q(pm[s]["withheld_unproved_ir_horizon_scales"]["hpsi_u1_ir_control"]["ir_horizon_M_over_mIR"])) / m_gev
-        for s in schemes
-    ]
+    hpsi_phys = [float(pm[s]["audited_a3g_hpsi_physical_GeV_inv_float"]) for s in schemes]
+    hh_phys = [float(pm[s]["audited_a2d_hh_physical_GeV_inv_float"]) for s in schemes]
     vtx_phys = [float(pm[s]["audited_vertex_g1c_physical_GeV_inv_float"]) for s in schemes]
     cons_phys = [float(pm[s]["common_bmax_physical_GeV_inv_float"]) for s in schemes]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.9), gridspec_kw={"width_ratios": [1.12, 1.0]})
-    fig.subplots_adjust(left=0.07, right=0.97, top=0.84, bottom=0.16, wspace=0.38)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.0), gridspec_kw={"width_ratios": [1.15, 1.0]})
+    fig.subplots_adjust(left=0.07, right=0.97, top=0.84, bottom=0.16, wspace=0.40)
 
-    # --- Panel (a): Log10 Physical Impact-Parameter Caps b_max [GeV^-1] ---
+    # --- Panel (a): Log10 Physical Impact-Parameter Caps b_max [GeV^-1] across all certified channels ---
     x = np.arange(len(schemes))
-    w = 0.27
-    b1 = ax1.bar(x - w, [math.log10(v) for v in ir_phys], width=w, color="#deebf7", edgecolor="#555555",
-                 linewidth=0.8, linestyle="--", hatch="///",
-                 label="IR horizon 1/m_IR (unproved; #3185)")
-    b2 = ax1.bar(x, [math.log10(v) for v in vtx_phys], width=w, color="#2b8cbe", edgecolor="#222222", linewidth=0.7,
-                 label="Audited Vertex G1c (x 0.97596)")
-    b3 = ax1.bar(x + w, [math.log10(v) for v in cons_phys], width=w, color="#08519c", edgecolor="#222222", linewidth=0.7,
-                 label="Certified 3-ch min (Lumen R2, x 0.96188)")
+    w = 0.20
+    b1 = ax1.bar(x - 1.5 * w, [math.log10(v) for v in hpsi_phys], width=w, color="#a6bddb", edgecolor="#222222",
+                 linewidth=0.7, label="A3g h-psi (B-1, x1; 34.6x)")
+    b2 = ax1.bar(x - 0.5 * w, [math.log10(v) for v in hh_phys], width=w, color="#67a9cf", edgecolor="#222222",
+                 linewidth=0.7, label="A2d hh R3/B4 (B, x1; 13.3x)")
+    b3 = ax1.bar(x + 0.5 * w, [math.log10(v) for v in vtx_phys], width=w, color="#2b8cbe", edgecolor="#222222",
+                 linewidth=0.7, label="Audited Vertex G1c (x0.976)")
+    b4 = ax1.bar(x + 1.5 * w, [math.log10(v) for v in cons_phys], width=w, color="#08519c", edgecolor="#222222",
+                 linewidth=0.7, label="5-ch min (Lumen R2, x0.962)")
 
-    for bi, bars in enumerate((b1, b2, b3)):
+    y_offsets = (2.8, 0.5, 2.2, 0.4)
+    for bi, bars in enumerate((b1, b2, b3, b4)):
         for bar in bars:
             h = bar.get_height()
-            dx = -0.02 if bi == 1 else (0.04 if bi == 2 else 0.0)
-            dy = 1.6 if bi == 1 else 0.6
-            ax1.text(bar.get_x() + bar.get_width() / 2.0 + dx, h + dy, f"10^{h:.1f}",
-                     ha="center", va="bottom", fontsize=7.4)
+            ax1.text(bar.get_x() + bar.get_width() / 2.0, h + y_offsets[bi], f"{h:.1f}",
+                     ha="center", va="bottom", fontsize=7.1, fontweight="bold" if bi == 3 else "normal")
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(scheme_labels, fontsize=8.5)
-    ax1.set_ylim(0, 48)
+    ax1.set_ylim(0, 39)
     ax1.set_ylabel("log10( b_max [GeV^-1] ) at M = m_e, c1 = 28.01")
-    ax1.set_title("(a) Shared-Scale Physical Impact-Parameter Ceilings", fontweight="bold", pad=8)
-    ax1.legend(loc="upper right", fontsize=7.8, frameon=True, facecolor="white", framealpha=0.92)
+    ax1.set_title("(a) Certified 5-Channel Physical Impact-Parameter Ceilings", fontweight="bold", pad=8)
+    ax1.legend(loc="upper right", fontsize=7.5, frameon=True, facecolor="white", framealpha=0.94)
 
     # --- Panel (b): Cross-Channel Positivity & Hierarchy Ratios (log10 scale) ---
     g2_margin = float(c3["sm_positive_control"]["M_eq_me_g2_SM_lower_M2_MP2"]) / float(
@@ -205,8 +202,9 @@ def build_fig2(c3: dict) -> tuple[Path, Path]:
         ("RN-WGC Hierarchy\n4*alpha1 / (beta_MP/M_P^2)", rn_log10, "#1b6ca8"),
         ("G2 SM Margin (M=2m_e)\nA4b factor-4 check", math.log10(g2_margin * 4.0), "#41ae76"),
         ("G2 SM Margin (M=m_e)\ng2_SM / |neg_allowed|", math.log10(g2_margin), "#2ca25f"),
-        ("H0/m_e Vertex G1c\nlog10(b_max [GeV^-1])", math.log10(vtx_phys[0]), "#2b8cbe"),
-        ("H0/m_e Cons. Cap\nlog10(b_max [GeV^-1])", math.log10(cons_phys[0]), "#08519c"),
+        ("H0/m_e A3g h-psi Cap\nlog10(b_max [GeV^-1])", math.log10(hpsi_phys[0]), "#67a9cf"),
+        ("H0/m_e A2d hh Cap\nlog10(b_max [GeV^-1])", math.log10(hh_phys[0]), "#2b8cbe"),
+        ("H0/m_e 5-Ch Min Cap\n(Lumen R2, GeV^-1)", math.log10(cons_phys[0]), "#08519c"),
     ]
     y2 = np.arange(len(metrics))
     m_labels = [m[0] for m in metrics]
@@ -215,26 +213,26 @@ def build_fig2(c3: dict) -> tuple[Path, Path]:
 
     bars2 = ax2.barh(y2, m_vals, height=0.56, color=m_cols, edgecolor="#222222", linewidth=0.7)
     ax2.set_yticks(y2)
-    ax2.set_yticklabels(m_labels, fontsize=8.0)
-    ax2.set_xlim(0, 72)
+    ax2.set_yticklabels(m_labels, fontsize=7.8)
+    ax2.set_xlim(0, 74)
     ax2.set_xlabel("Order of Magnitude (log10)")
     ax2.set_title("(b) Cross-Channel SM Controls & Mostly-Plus RN-WGC", fontweight="bold", pad=8)
     for bar, v in zip(bars2, m_vals):
         ax2.text(v + 0.8, bar.get_y() + bar.get_height() / 2.0,
-                 f"+{v:.2f}", va="center", ha="left", fontsize=8.0, fontweight="bold")
+                 f"+{v:.2f}", va="center", ha="left", fontsize=7.8, fontweight="bold")
 
     c3_g = c3["guarded_grade"]["grade"]
-    a5_tag = "CERTIFIED-COMMON-SLICE" if c3_g == "CERTIFIED" else "PARTIAL-CHANNELS (C3 COND.)"
+    a5_tag = "CERTIFIED-COMMON-SLICE (5/5 ch)" if c3_g == "CERTIFIED" else "PARTIAL-CHANNELS (C3 COND.)"
     ax2.text(
         0.98, 0.97,
-        f"Scope (Erratum 60):\nA5 = {a5_tag}\nLink 1 Global = LINK1-CONDITIONAL\n(h-psi/hh b_max, A3b G0b, A3f tail open)",
-        transform=ax2.transAxes, ha="right", va="top", fontsize=6.9,
+        f"Scope (Erratum 60, Amd-06):\nA5 = {a5_tag}\nLink 1 Global = LINK1-CONDITIONAL\n(A3b h-gamma, B4 R4, 4-ch SDP open)",
+        transform=ax2.transAxes, ha="right", va="top", fontsize=6.7,
         bbox={"boxstyle": "round,pad=0.35", "facecolor": "#f7f7f7", "edgecolor": "#666666", "linewidth": 0.75},
     )
 
     fig.suptitle(
-        "Wave 25 A5 (C3): Common-(M=m_e, c1=28.01, H0=1.43692352e-42 GeV) Corridor & Mostly-Plus RN-WGC",
-        fontsize=11.3, fontweight="bold", y=0.96,
+        "Wave 25 A5 (C3): Certified 5-Channel Common-(M=m_e, c1=28.01, H0=1.43692352e-42 GeV) Corridor & RN-WGC",
+        fontsize=11.0, fontweight="bold", y=0.96,
     )
 
     png_path = FIGURES_DIR / "fig2_a5_common_corridor_and_rn_wgc.png"

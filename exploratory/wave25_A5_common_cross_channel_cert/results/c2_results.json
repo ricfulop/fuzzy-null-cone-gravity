@@ -373,13 +373,16 @@
   "schema_version": "wave25-a5-c2-v1",
   "separate_entry_weights_used": false,
   "sm_1loop_sums": {
+    "exact_ZH_monotonicity_all_3_schemes": true,
     "hadronic_piK_charged_only": {
       "G_cr_float": "1.285045477526e+12",
       "G_gg_float": "2.281421318778e+12",
       "G_hh_float": "8.442810866891e+11",
       "cs_margin_1_minus_ratio": "0.142677070826",
+      "cs_ratio_24d": "0.857322929173714857894096",
       "cs_ratio_float": "0.857322929174",
       "det_strictly_positive": true,
+      "non_e_Ggg_share": "5.858688e-10",
       "strictly_below_electron_ratio": false
     },
     "hadronic_piK_charged_plus_ZH": {
@@ -387,29 +390,63 @@
       "G_gg_float": "2.281421318778e+12",
       "G_hh_float": "8.442810866891e+11",
       "cs_margin_1_minus_ratio": "0.142677070826",
+      "cs_ratio_24d": "0.857322929173714857892457",
       "cs_ratio_float": "0.857322929174",
       "det_strictly_positive": true,
+      "non_e_Ggg_share": "5.858688e-10",
       "strictly_below_electron_ratio": false
     },
     "psd_cone_additivity_certified": true,
-    "quark_uds_charged_only": {
+    "quark_uds_constituent_proxy_charged_only": {
       "G_cr_float": "1.285045477479e+12",
       "G_gg_float": "2.281421318698e+12",
       "G_hh_float": "8.442810866761e+11",
       "cs_margin_1_minus_ratio": "0.142677070847",
+      "cs_ratio_24d": "0.857322929153182618876764",
       "cs_ratio_float": "0.857322929153",
       "det_strictly_positive": true,
+      "non_e_Ggg_share": "5.507798e-10",
       "strictly_below_electron_ratio": true
     },
-    "quark_uds_charged_plus_ZH": {
+    "quark_uds_constituent_proxy_charged_plus_ZH": {
       "G_cr_float": "1.285045477479e+12",
       "G_gg_float": "2.281421318698e+12",
       "G_hh_float": "8.442810866761e+11",
       "cs_margin_1_minus_ratio": "0.142677070847",
+      "cs_ratio_24d": "0.857322929153182618875125",
       "cs_ratio_float": "0.857322929153",
       "det_strictly_positive": true,
+      "non_e_Ggg_share": "5.507798e-10",
       "strictly_below_electron_ratio": true
-    }
+    },
+    "quark_uds_msbar_2GeV_charged_only": {
+      "G_cr_float": "1.290473768340e+12",
+      "G_gg_float": "2.285668171728e+12",
+      "G_hh_float": "8.525778399317e+11",
+      "cs_margin_1_minus_ratio": "0.145423116385",
+      "cs_ratio_24d": "0.854576883614580731588928",
+      "cs_ratio_float": "0.854576883615",
+      "det_strictly_positive": true,
+      "non_e_Ggg_share": "1.858036e-03",
+      "strictly_below_electron_ratio": true
+    },
+    "quark_uds_msbar_2GeV_charged_plus_ZH": {
+      "G_cr_float": "1.290473768340e+12",
+      "G_gg_float": "2.285668171728e+12",
+      "G_hh_float": "8.525778399317e+11",
+      "cs_margin_1_minus_ratio": "0.145423116385",
+      "cs_ratio_24d": "0.854576883614580731587310",
+      "cs_ratio_float": "0.854576883615",
+      "det_strictly_positive": true,
+      "non_e_Ggg_share": "1.858036e-03",
+      "strictly_below_electron_ratio": true
+    },
+    "scheme_diffs_vs_hadronic_piK_plus_ZH": {
+      "constituent_proxy_minus_hadronic_piK": "-2.053224e-11",
+      "msbar_2GeV_minus_hadronic_piK": "-2.746046e-03"
+    },
+    "sm_light_spectrum_v1_sha256": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+    "strictly_below_electron_ratio_note": "Informational and scheme-dependent (not a universal theorem): at first order dR/R_f ~ (w_s/w_e)*[2*q_s^2*b_s/b_e - q_s^4*a_s/a_e - d_s/d_e]; scalar pi/K has R_s > R_e while neutral Z0/H0 strictly lowers R on every scheme (#4646/#4677/#9073)."
   },
   "sm_sum_block_psd_certified": true,
   "susy_benchmarks": {

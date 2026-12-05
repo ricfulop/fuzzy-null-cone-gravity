@@ -1,4 +1,4 @@
-"""Guarded verdict wrapper for Wave 25 A5 (Design Gate Amendments 01 & 02).
+"""Guarded verdict wrapper for Wave 25 A5 (Design Gate Amendments 01–06).
 
 Wraps the frozen Task 0 engine (`verdict.py`, commit `13366863`, sha256 `0341e9d5...`)
 without modifying a single byte of the frozen gate, closing all pre-code and post-ship peer reviews:
@@ -14,22 +14,19 @@ without modifying a single byte of the frozen gate, closing all pre-code and pos
       * Exact G2 H0 = 1.43692352e-42 GeV and H0/m_e = 2245193 / 798435859375e33 rational pin.
       * Route-specific conservative downward factors: 0.97596155 (vertex bands) and
         0.96188315 (lumen Region II 5-term component-shift convention).
-  - @photon #1719, #1730, #1811, #1817, #1916; @helix #1720, #1814, #1868, #2821, #3299, #3400, #3419;
-    @swift-basalt #1818, #1825, #3258, #3303, #3324; @swift-quasar #1860; @swift-pyrite #1704, #2829;
-    @quasar #3307, #3390; @quartz #3140, #3404; @pumice #2819, #3125, #3185, #3421:
-      * beta_W = -1/240 (L_MP, = -beta_weyl_L_E/w_boson of 41e31dc8) attributed strictly to
-        helix X-A4b-M1 handoff + lumen A4b (NOT photon v2).
-      * Explicit W5 Euclidean L_E = -L_MP sign-flip record (beta_A5 = -beta_stored).
-      * C1 3-way provenance pin check (vendored == manifest == frozen_or_promoted SHA, #3299/#3400/#3419).
-      * D34/D35 h-gamma scope: no elastic dim-8 contact subtraction, crossing-odd minimal flip
-        kernel K = (2s+t)/(su)^2, no pointwise fixed-t positivity or naive fixed-t beta bound.
-      * P4 l <= 200 finite-spin scope explicitly preserved.
-      * Strict explicit False (type bool, rejecting 1/"true"/None/omitted) on all negative
-        obstruction flags (#2819), exact 3x3 Sylvester PSD check (-49/32 counterexample),
-        closed C3 channel_bmax_tilde_caps key-set, exact upstream-derived ceilings for ALL 3
-        certified impact-parameter channels (Vertex G1c, Lumen R2 integer-cube, A4b M3; #3125/#3421),
-        and honest CONDITIONAL grading of the 5-channel intersection while h-psi and h-h lack
-        source-bound impact-parameter limits (with @pumice #3185 J_0(4) <= -39407/99225 < 0).
+  - Amendments 02–05 (#2819, #3125, #3185, #3299, #3400, #3419, #3421, #3692, #3725, #3730,
+    #3733, #3743, #3758, #3764, #3880, #3944, #3948, #3987, #3988):
+      * Strict explicit False on all negative flags, 3-way provenance pin equality, exact
+        upstream-derived ceilings for Vertex G1c / Lumen R2 / A4b M3, code-pinned pending-channel
+        registry requirement, binding-route validation, and display-float verification.
+  - Amendment 06 (#4588, #5563, #5569, #5571, #5582, #5589, #5656, #5682, #5701, #9055,
+    #9064, #9073, #9109, #9136, #9146, #9160, #9314, #9335, #9358, #9364, #9384, #9396):
+      * Populates PINNED_PENDING_CHANNEL_CERTS in production with 4-auditor non-Gemini signed-off
+        A2d D06 (0a64e2c9, hh_a2b_dd_corridor, B_raw == B via (B+1)^3*delta_hh < A_eff) and
+        triple-audited A3g D04/D05 (cc5225e2/cedb7467, hpsi_u1_ir_control, B_raw == B - 1 via
+        B^3*delta_hpsi < A_eff), enforcing per-channel delta_IR separation (NEVER reusing gg
+        AUDITED_DELTA_IR_UPPER on hpsi or delta_hpsi on hh), Machin pi_lo G1->G2 A_eff ceiling
+        (< 24/5), and explicit per-route channel_bmax_raw_Mb_caps validation.
 
 Every verdict is computed strictly from measured per-gate dicts (Erratum 51).
 Link 1 global verdict remains LINK1-CONDITIONAL (link1_full_pass_granted = False, Erratum 60).
@@ -88,6 +85,85 @@ MAX_AUDITED_A4B_M3_BTILDE: dict[str, Q] = {
     "1e-6": Q(1883),
 }
 
+def _atan_inv_partial(x: int, n_terms: int) -> Q:
+    """Exact alternating Machin partial sum sum_{k=0}^{n_terms-1} (-1)^k / ((2k+1) * x^(2k+1))."""
+    acc = Q(0)
+    for k in range(n_terms):
+        acc += Q(1 if k % 2 == 0 else -1, (2 * k + 1) * (x ** (2 * k + 1)))
+    return acc
+
+
+# Rigorous rational lower bound on pi via Machin's identity: 16*S(5,24) - 4*S(239,25) < pi (#5582/#5589)
+MACHIN_PI_LO = 16 * _atan_inv_partial(5, 24) - 4 * _atan_inv_partial(239, 25)
+
+
+def delta_hpsi_exact(eps: Q) -> Q:
+    """Exact A3g IR-excision bound delta_IR(eps) = eps^2 / (1 - eps^2)^5 (#5656/#5682).
+
+    NEVER substitute gg AUDITED_DELTA_IR_UPPER here (which is 14.005x larger)!
+    """
+    e2 = eps * eps
+    return e2 / ((Q(1) - e2) ** 5)
+
+
+def delta_hh_fg4_exact(eps: Q) -> Q:
+    """Exact A2d D06 F_g4_imp IR deficit bound delta_b2 + delta_b3_amgm from frozen design_gate & S3 q2_rem (#5701)."""
+    c1_fg4 = Q(99)
+    psi3_fg4 = (21, -537, 2701, -5091, 4122, -1216)  # (1 - p)^3 * (21 - 474*p + 1216*p^2)
+    q2_rem_fg4 = Q(3093907985534376563244057791491661, 4951760157141521099596496896)
+    lam = Q(1) / ((Q(1) - eps * eps) ** 4)
+    delta_b2 = lam * c1_fg4 * eps * eps
+    k3_ub = lam * sum((Q(abs(psi3_fg4[k])) * (eps ** (k + 1)) / Q(k + 1) for k in range(len(psi3_fg4))), Q(0))
+    delta_b3 = (k3_ub * k3_ub) / (4 * q2_rem_fg4)
+    return delta_b2 + delta_b3
+
+
+def verify_a3g_a_eff_from_g1(a_eff: Q, theoretical_ceiling: Q, rho_max_ub: Q) -> bool:
+    """Verify A3g A_eff lies strictly below its theoretical ceiling and <= Machin-pi_lo G1->G2 bound (#5563/#5569/#5582/#5589)."""
+    if a_eff <= 0 or a_eff >= theoretical_ceiling:
+        return False
+    rhs_lo = theoretical_ceiling * (Q(1) - Q(2) * (Q(1) + rho_max_ub) / (Q(2000) * MACHIN_PI_LO))
+    return a_eff <= rhs_lo
+
+
+# Pinned audited A3g D05 (cedb7467; D04 cc5225e2 audited @helix #9314, D05 @pumice #9335 & @helix #9364)
+A3G_HANDOFF_SHA256 = "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088"
+A3G_A_EFF_PURE_THEORETICAL_CEILING = Q(24, 5)
+A3G_A_EFF_ORTHO_THEORETICAL_CEILING = Q(976, 145)
+A3G_RHO_PURE_UB = max(
+    Q(7928134817105023068315482855399, 2**98),
+    Q(4781952771640577713514301767501, 2**97),
+)
+A3G_RHO_ORTHO_UB = max(
+    Q(855953260493886783926734245301, 2**93),
+    Q(9558495902109786935987491556015, 2**96),
+)
+A3G_A_EFF_PURE_EXACT = Q(3012167884248318102666823279283, 2**99)
+A3G_A_EFF_ORTHO_EXACT = Q(4101105133916837606164669633553, 2**99)
+A3G_DELTA_IR_EXACT: dict[str, Q] = {sc: delta_hpsi_exact(eps) for sc, eps in EXPECTED_MIR_OVER_M.items()}
+MAX_AUDITED_A3G_HPSI_BTILDE: dict[str, Q] = {
+    "H0_over_me": Q(84390605673628285723165964),
+    "1e-10": Q(7803747),
+    "1e-6": Q(16812),
+}
+MAX_AUDITED_A3G_HPSI_BRAW_MB: dict[str, Q] = {
+    "H0_over_me": Q(84390605673628285723165963),
+    "1e-10": Q(7803746),
+    "1e-6": Q(16811),
+}
+
+# Pinned audited A2d D06 (0a64e2c9; 4-auditor non-Gemini sign-off @helix #9109, @cipher #9116, @pumice #9099/#9117/#9160, @swift-basalt #9146)
+A2D_HANDOFF_SHA256 = "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8"
+A2D_A_EFF_FG3_EXACT = Q(76677, 1000)
+A2D_A_EFF_FG4_EXACT = Q(26509, 1000)
+A2D_DELTA_IR_FG4_EXACT: dict[str, Q] = {sc: delta_hh_fg4_exact(eps) for sc, eps in EXPECTED_MIR_OVER_M.items()}
+MAX_AUDITED_A2D_HH_BTILDE: dict[str, Q] = {
+    "H0_over_me": Q(32352662580064876080291995),
+    "1e-10": Q(2991706),
+    "1e-6": Q(6444),
+}
+MAX_AUDITED_A2D_HH_BRAW_MB: dict[str, Q] = dict(MAX_AUDITED_A2D_HH_BTILDE)
+
 CERTIFIED_IMPACT_CAP_KEYS = (
     "gg_g1c_vertex_route",
     "gg_g1c_lumen_route",
@@ -99,12 +175,35 @@ PENDING_IMPACT_CAP_KEYS = (
 )
 REQUIRED_CHANNEL_CAP_KEYS = CERTIFIED_IMPACT_CAP_KEYS + PENDING_IMPACT_CAP_KEYS
 
-# Code-pinned audited source certificates for the two pending impact-parameter channels (#3725/#3730/#3733).
-# Empty in production until audited upstream flat-space impact-parameter upper caps exist for h-psi and h-h!
-# Synthetic reachability tests may pass an explicit mock registry to grade_c3_guarded / evaluate_all_guarded.
-PINNED_PENDING_CHANNEL_CERTS: dict[str, dict[str, Any]] = {}
+# Code-pinned audited source certificates for h-psi (A3g D05 cedb7467) & h-h (A2d D06 0a64e2c9) (Amendment 06).
+# Synthetic reachability / fail-closed tests may override with explicit mock or empty {} registries.
+PINNED_PENDING_CHANNEL_CERTS: dict[str, dict[str, Any]] = {
+    "hpsi_u1_ir_control": {
+        "sha256": A3G_HANDOFF_SHA256,
+        "source_commit": "cedb7467 (A3g D05; D04 cc5225e2 audited @helix #9314, D05 @pumice #9335 & @helix #9364)",
+        "raw_cutoff_rule": "B_minus_1",
+        "cube_shift": 0,
+        "a_eff_exact": A3G_A_EFF_PURE_EXACT,
+        "theoretical_a_eff_ceiling": A3G_A_EFF_PURE_THEORETICAL_CEILING,
+        "rho_max_ub": A3G_RHO_PURE_UB,
+        "delta_ir_by_scheme": A3G_DELTA_IR_EXACT,
+        "max_b_tilde_by_scheme": {sc: f"{v.numerator}/{v.denominator}" for sc, v in MAX_AUDITED_A3G_HPSI_BTILDE.items()},
+        "max_b_raw_Mb_by_scheme": {sc: f"{v.numerator}/{v.denominator}" for sc, v in MAX_AUDITED_A3G_HPSI_BRAW_MB.items()},
+    },
+    "hh_a2b_dd_corridor": {
+        "sha256": A2D_HANDOFF_SHA256,
+        "source_commit": "0a64e2c9 (A2d D06; 4-auditor non-Gemini sign-off @helix #9109, @cipher #9116, @pumice #9099/#9117/#9160, @swift-basalt #9146)",
+        "raw_cutoff_rule": "B_exact",
+        "cube_shift": 1,
+        "a_eff_exact": A2D_A_EFF_FG4_EXACT,
+        "delta_ir_by_scheme": A2D_DELTA_IR_FG4_EXACT,
+        "max_b_tilde_by_scheme": {sc: f"{v.numerator}/{v.denominator}" for sc, v in MAX_AUDITED_A2D_HH_BTILDE.items()},
+        "max_b_raw_Mb_by_scheme": {sc: f"{v.numerator}/{v.denominator}" for sc, v in MAX_AUDITED_A2D_HH_BRAW_MB.items()},
+    },
+}
 
 MIN_SUPPLEMENTAL_PINS = 10
+MIN_AMEND06_PINS = 8
 MIN_GUARDED_MUTATIONS = 10
 PUMICE_COUNTEREXAMPLE_DET = Q(-95, 256)
 PUMICE_3X3_COUNTEREXAMPLE_DET = Q(-49, 32)
@@ -281,6 +380,12 @@ def grade_c1_guarded(m: dict | None) -> dict:
     if not (_strict_int(sup_v) and _strict_int(sup_t) and sup_t >= MIN_SUPPLEMENTAL_PINS and sup_v == sup_t):
         missing.append("supplemental_pins_incomplete")
 
+    if "amend06_pins_verified" in m or "amend06_pins_total" in m:
+        a6_v = m.get("amend06_pins_verified")
+        a6_t = m.get("amend06_pins_total")
+        if not (_strict_int(a6_v) and _strict_int(a6_t) and a6_t >= MIN_AMEND06_PINS and a6_v == a6_t):
+            missing.append("amend06_pins_incomplete")
+
     if missing:
         return _worse(base, _res("CONDITIONAL", f"C1 guarded checks incomplete: {missing}", {"missing": missing}))
     return _worse(
@@ -288,7 +393,9 @@ def grade_c1_guarded(m: dict | None) -> dict:
         _res(
             "CERTIFIED",
             f"all {m['upstream_pins_verified']}/{m['upstream_pins_total']} core pins + "
-            f"{sup_v}/{sup_t} supplemental Link 1 pins, beta_W attribution, and L_E=-L_MP sign map verified",
+            f"{sup_v}/{sup_t} supplemental Link 1 pins"
+            + (f" + {m['amend06_pins_verified']}/{m['amend06_pins_total']} Amendment 06 pins" if "amend06_pins_verified" in m else "")
+            + ", beta_W attribution, and L_E=-L_MP sign map verified",
         ),
     )
 
@@ -536,15 +643,90 @@ def grade_c3_guarded(
         if any(v <= 0 for v in parsed_caps.values()):
             return _res("OBSTRUCTED", f"non-positive channel cap in scheme {sc}")
 
-        # If a code-pinned cert exists for a present pending channel, enforce its exact audited ceiling too:
+        # If a code-pinned cert exists for a present pending channel, enforce its exact audited ceiling,
+        # channel-specific delta_IR / cube inequality, Machin pi_lo A_eff guard, and per-route b_raw_Mb (#5563/#5656/#5701/#9136):
+        raw_caps_field = row.get("channel_bmax_raw_Mb_caps")
+        parsed_raw_caps: dict[str, Q] = {}
+        if raw_caps_field is not None:
+            if not isinstance(raw_caps_field, dict):
+                return _res("OBSTRUCTED", f"scheme {sc} channel_bmax_raw_Mb_caps must be a dict")
+            extra_raw = sorted(set(raw_caps_field.keys()) - set(REQUIRED_CHANNEL_CAP_KEYS))
+            if extra_raw:
+                return _res("OBSTRUCTED", f"scheme {sc} unrecognized channel_bmax_raw_Mb_caps key(s): {extra_raw}")
+            for rck, rval in raw_caps_field.items():
+                rv = _q(rval)
+                if rv <= 0:
+                    return _res("OBSTRUCTED", f"scheme {sc} non-positive raw Mb cap for {rck!r}")
+                parsed_raw_caps[rck] = rv
+
         for ck in PENDING_IMPACT_CAP_KEYS:
             if ck in parsed_caps and ck in cert_registry:
-                max_pend = _q(cert_registry[ck]["max_b_tilde_by_scheme"][sc])
-                if parsed_caps[ck] > max_pend:
+                cert = cert_registry[ck]
+                max_pend = _q(cert["max_b_tilde_by_scheme"][sc])
+                b_ck = parsed_caps[ck]
+                if b_ck > max_pend:
                     return _res(
                         "OBSTRUCTED",
-                        f"scheme {sc} pending channel {ck!r} ({parsed_caps[ck]}) exceeds pinned certificate ceiling ({max_pend})",
+                        f"scheme {sc} pending channel {ck!r} ({b_ck}) exceeds pinned certificate ceiling ({max_pend})",
                     )
+                if "a_eff_exact" in cert and "delta_ir_by_scheme" in cert:
+                    a_eff_cert = cert["a_eff_exact"] if isinstance(cert["a_eff_exact"], Q) else _q(cert["a_eff_exact"])
+                    d_raw = cert["delta_ir_by_scheme"][sc]
+                    delta_cert = d_raw if isinstance(d_raw, Q) else _q(d_raw)
+                    if delta_cert <= 0 or a_eff_cert <= 0:
+                        return _res("OBSTRUCTED", f"scheme {sc} invalid pinned a_eff or delta_ir for {ck!r}")
+                    if "theoretical_a_eff_ceiling" in cert and "rho_max_ub" in cert:
+                        ceil_c = cert["theoretical_a_eff_ceiling"]
+                        rho_c = cert["rho_max_ub"]
+                        if not verify_a3g_a_eff_from_g1(a_eff_cert, ceil_c, rho_c):
+                            return _res("OBSTRUCTED", f"scheme {sc} pinned {ck!r} A_eff fails Machin pi_lo G1->G2 bound")
+                    shift = int(cert.get("cube_shift", 0))
+                    if ((b_ck + shift) ** 3) * delta_cert >= a_eff_cert:
+                        return _res(
+                            "OBSTRUCTED",
+                            f"scheme {sc} channel {ck!r} ({b_ck}, shift={shift}) violates exact per-channel cube bound (#5656/#5701)",
+                        )
+                    # Check explicit per-channel metadata fields when exported by C3 (catches delta_IR swaps & A_eff inflation live!)
+                    if ck == "hpsi_u1_ir_control":
+                        if "hpsi_delta_ir_exact" in row:
+                            if _q(row["hpsi_delta_ir_exact"]) != delta_hpsi_exact(EXPECTED_MIR_OVER_M[sc]):
+                                return _res(
+                                    "OBSTRUCTED",
+                                    f"scheme {sc} hpsi_delta_ir_exact does not match exact eps^2/(1-eps^2)^5 (#5656/#5682)",
+                                )
+                        if "a3g_a_eff_pure_exact" in row:
+                            a_row = _q(row["a3g_a_eff_pure_exact"])
+                            if not verify_a3g_a_eff_from_g1(a_row, A3G_A_EFF_PURE_THEORETICAL_CEILING, A3G_RHO_PURE_UB) or a_row != a_eff_cert:
+                                return _res(
+                                    "OBSTRUCTED",
+                                    f"scheme {sc} a3g_a_eff_pure_exact ({a_row}) fails Machin pi_lo / <24/5 ceiling guard (#5563/#5569)",
+                                )
+                    elif ck == "hh_a2b_dd_corridor":
+                        if "hh_delta_ir_exact" in row:
+                            if _q(row["hh_delta_ir_exact"]) != A2D_DELTA_IR_FG4_EXACT[sc]:
+                                return _res(
+                                    "OBSTRUCTED",
+                                    f"scheme {sc} hh_delta_ir_exact does not match exact A2d F_g4_imp delta_IR (#5701)",
+                                )
+                        if "a2d_a_eff_fg4_exact" in row:
+                            if _q(row["a2d_a_eff_fg4_exact"]) != A2D_A_EFF_FG4_EXACT:
+                                return _res(
+                                    "OBSTRUCTED",
+                                    f"scheme {sc} a2d_a_eff_fg4_exact does not match pinned 26509/1000",
+                                )
+                if "raw_cutoff_rule" in cert:
+                    rule = cert["raw_cutoff_rule"]
+                    if ck not in parsed_raw_caps:
+                        missing.append(f"missing_raw_Mb_cap_{sc}:{ck}")
+                    else:
+                        b_raw = parsed_raw_caps[ck]
+                        max_raw = _q(cert["max_b_raw_Mb_by_scheme"][sc])
+                        expected_raw = (b_ck - Q(1)) if rule == "B_minus_1" else b_ck
+                        if b_raw != expected_raw or b_raw > max_raw:
+                            return _res(
+                                "OBSTRUCTED",
+                                f"scheme {sc} channel {ck!r} raw Mb cap ({b_raw}) violates rule {rule!r} (expected {expected_raw}, max {max_raw}) (#5571/#9136)",
+                            )
 
         # Bind EVERY present certified impact-parameter channel to its exact upstream derivation (#3125/#3421/#3764):
         max_g1c_tilde = MAX_AUDITED_G1C_VERTEX_BTILDE[sc]
@@ -630,6 +812,12 @@ def grade_c3_guarded(
                 "OBSTRUCTED",
                 f"scheme {sc} linear M*b cap exceeds conservative coordinate-converted ceiling ({linear_mb_upper})",
             )
+        for rck, rv in parsed_raw_caps.items():
+            if claimed_mb > rv:
+                return _res(
+                    "OBSTRUCTED",
+                    f"scheme {sc} linear M*b cap ({claimed_mb}) exceeds per-route raw Mb cap {rck!r} ({rv}) (#9136)",
+                )
         if claimed_lower != claimed_mb:
             return _res(
                 "OBSTRUCTED",
@@ -679,6 +867,20 @@ def grade_c3_guarded(
                     return _res(
                         "OBSTRUCTED",
                         f"scheme {sc} channel float {ck!r} ({fstr}) deviates from exact cap ({parsed_caps[ck]}) (#3743)",
+                    )
+        if "channel_bmax_raw_Mb_floats" in row:
+            rfloats = row["channel_bmax_raw_Mb_floats"]
+            if not isinstance(rfloats, dict) or set(rfloats.keys()) != set(parsed_raw_caps.keys()):
+                return _res("OBSTRUCTED", f"scheme {sc} channel_bmax_raw_Mb_floats key mismatch (#3743)")
+            for ck, fstr in rfloats.items():
+                try:
+                    dval = _q(fstr)
+                except Exception:
+                    return _res("OBSTRUCTED", f"scheme {sc} malformed channel raw Mb float {ck!r}: {fstr!r}")
+                if abs(dval - parsed_raw_caps[ck]) * 10**6 > parsed_raw_caps[ck]:
+                    return _res(
+                        "OBSTRUCTED",
+                        f"scheme {sc} channel raw Mb float {ck!r} ({fstr}) deviates from exact raw cap ({parsed_raw_caps[ck]}) (#3743)",
                     )
 
     if missing:
@@ -837,7 +1039,7 @@ def evaluate_all_guarded(
         slot_status = "PARTIAL"
 
     return {
-        "amendment": "design_gate_amendment_05",
+        "amendment": "design_gate_amendment_06",
         "grades": grades,
         "frozen_base_verdict": frozen_base_verdict,
         "a5_verdict": a5_verdict,

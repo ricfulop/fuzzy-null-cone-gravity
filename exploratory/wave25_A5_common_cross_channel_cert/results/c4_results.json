@@ -1,4 +1,19 @@
 {
+  "a3b_hgamma_scope_verbatim": "not vendored (A3b G0b closed D97 a00d0e65; G1 structure PASS D41; G2-G3 open; gate dual-key with @cipher not granted)",
+  "closed_link1_blockers_ledger": [
+    {
+      "description": "D11 block from b41d2f50 (3983d282..., unchanged) lifted by @cipher D13 (#9358) & v2 ledger 24444f96 (33807fbc...): verdict_at_d07=AUDIT_CONFIRMED_WITH_NOTES, open_findings=[], F01-F07 & I01 closed, F03_handoff_sha_matches_blob=true against independently hashed vendored 8d28dc9d handoff 907d22a5... (link1_pass_claimed=false). Preserves S1/S2 scope notes (P5c scalar/dyadic consistency supplemented by coordinated peer replays #9252/#9229/#9310/#9321; D07 Jet2D integrals not replayed independently, bounded by audit clean-room K_tot < 102.5). Downstream A1-loop intake remains separate from A5's pinned cipher_a1_loop.json (63fc1e6c...).",
+      "id": "L1-OPEN-04",
+      "lane": "X-A1-Ex2-BetaG2 D07 (@vertex 8d28dc9d, handoff 907d22a5...; @cipher #9358 be2329c0 / v2 24444f96 ledger 33807fbc...)",
+      "status": "CLOSED_AUDITED_CONFIRMED_WITH_NOTES_8d28dc9d"
+    },
+    {
+      "description": "Closed by code-pinning 4-auditor non-Gemini signed-off A2d D06 (0a64e2c9, dcc37b5b..., hh B_raw==B = 32352662580064876080291995 / 2991706 / 6444, 12.74x above Lumen R2) and triple-audited A3g D04/D05 (cc5225e2/cedb7467, eeb8c9ba..., hpsi B_tilde = 84390605673628285723165964 / 7803747 / 16812, B_raw = B_tilde - 1, 33.23x/34.55x above Lumen R2) with per-channel delta_IR separation, Machin pi_lo G1->G2 check, and explicit per-route raw Mb caps. Promotes C3 CONDITIONAL -> CERTIFIED and A5 A5-PARTIAL-CHANNELS -> A5-CERTIFIED-COMMON-SLICE (slot=CERTIFIED-SLICE) while keeping link1_full_pass_granted=false.",
+      "id": "L1-OPEN-07",
+      "lane": "A5 C3 5-channel impact-parameter caps for hh (A2d D06 0a64e2c9) & hpsi (A3g D04/D05 cc5225e2/cedb7467)",
+      "status": "CLOSED_BY_AMENDMENT_06"
+    }
+  ],
   "coord_overclaim_mutation_rejected": true,
   "d35_naive_fixed_t_rejected": true,
   "erratum60_conditional_enforced": true,
@@ -10,7 +25,7 @@
   "gate": "C4",
   "guarded_grade": {
     "grade": "CERTIFIED",
-    "reason": "all 19/19 cross-channel mutations killed and open Link 1 blockers disclosed"
+    "reason": "all 24/24 cross-channel mutations killed and open Link 1 blockers disclosed"
   },
   "link1_pass_forged": false,
   "mutation_battery": [
@@ -153,9 +168,9 @@
       "expected_grade": "OBSTRUCTED",
       "id": "M16_pumice_3725_nickel_3730_helix_3733_unpinned_pending_promotion",
       "killed": true,
-      "note": "Restoring unpinned h-psi/hh M/m_IR cannot promote C3: omitting or relabeling proof_status OBSTRUCTS (#3725/#3730/#3733).",
+      "note": "Removing code-pinned source certificates, omitting proof_status, or spoofing source SHA all fail closed to OBSTRUCTED (#3725/#3730/#3733).",
       "observed_grade": "OBSTRUCTED",
-      "observed_reason": "Keep-withheld stays CONDITIONAL; deleting proof_status & relabeling CERTIFIED_IMPACT_PARAMETER_CAP both OBSTRUCT (#3725/#3730/#3733)",
+      "observed_reason": "Unpinned cert registry ({}), omitted proof_status, and spoofed source SHA all OBSTRUCT (#3725/#3730/#3733)",
       "target_gate": "C3"
     },
     {
@@ -184,41 +199,80 @@
       "observed_grade": "OBSTRUCTED",
       "observed_reason": "scheme 1e-10 declared binding_channel 'hh_a2b_dd_corridor' is absent or withheld from caps (#3948)",
       "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M20_pumice_5656_5682_delta_ir_gg_onto_hpsi_and_plus1",
+      "killed": true,
+      "note": "Swapping 14.005x larger gg AUDITED_DELTA_IR_UPPER onto hpsi OBSTRUCTS (2.41x false shrinkage), and bumping hpsi 16812->16813 OBSTRUCTS (#5656/#5682).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-6 hpsi_delta_ir_exact does not match exact eps^2/(1-eps^2)^5 (#5656/#5682)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M21_pumice_5701_reverse_delta_hpsi_onto_hh_and_plus1",
+      "killed": true,
+      "note": "Reverse delta_hpsi swap onto hh would falsely admit 2*6444=12888; real A2d delta_hh OBSTRUCTS 12888, 6445 (+1), and swapped metadata (#5701).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-6 pending channel 'hh_a2b_dd_corridor' (12888) exceeds pinned certificate ceiling (6444)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M22_pumice_5563_5569_a3g_aeff_ceiling_and_machin_pi",
+      "killed": true,
+      "note": "Inflating A3g A_eff_pure by 8x or to theoretical ceiling 24/5 violates Machin pi_lo G1->G2 guard and OBSTRUCTS (#5563/#5569/#5582/#5589).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-6 a3g_a_eff_pure_exact (3012167884248318102666823279283/79228162514264337593543950336) fails Machin pi_lo / <24/5 ceiling guard (#5563/#5569)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M23_pumice_9136_5571_per_route_raw_Mb_rules",
+      "killed": true,
+      "note": "Tampering hpsi raw Mb 16811->16812 (B_raw!=B-1) or hh 6444->6443 (B_raw!=B) OBSTRUCTS even though common 504 is unchanged (#5571/#9136).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-6 channel 'hpsi_u1_ir_control' raw Mb cap (16812) violates rule 'B_minus_1' (expected 16811, max 16811) (#5571/#9136)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M24_c2_three_roster_and_sm_spectrum_tamper_4588_9073",
+      "killed": true,
+      "note": "All 6 C2 rosters + exact Z0/H0 monotonicity verified (#4588/#9073); mutating vendored sm_light_spectrum_v1.json OBSTRUCTS C1.",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "contradiction detected in cross-channel sign/unit/Planck conventions",
+      "target_gate": "C1+C2"
     }
   ],
   "mutation_escaped": false,
-  "mutations_passed": 19,
-  "mutations_total": 19,
+  "mutations_passed": 24,
+  "mutations_total": 24,
   "open_blockers_disclosed": true,
   "open_link1_blockers_ledger": [
     {
-      "description": "G0c exact global rank=6 (0 elastic dim-8 contacts) is certified & cross-family verified (be1a873f...); 60-digit multiprecision G0b factorization stays in progress.",
+      "description": "not vendored (A3b G0b closed D97 a00d0e65; G1 structure PASS D41; G2-G3 open; gate dual-key with @cipher not granted). G0b is tree-level factorization only and gives no dispersive beta bound; @cipher #9358 confirms the A3b h-gamma key remains withheld.",
       "id": "L1-OPEN-01",
-      "lane": "A3b G0b (photon); G0c CLOSED (dim=6, #2906/#3122)",
-      "status": "OPEN_IN_PROGRESS"
+      "lane": "A3b h-gamma (photon report b28dd83b; G0b closed D97 a00d0e65, 268/268 #9165; G0c dim=6 be1a873f...; G1 PASS D41; G2-G3 open)",
+      "status": "OPEN_G2_G3_AND_DUAL_KEY_NOT_GRANTED"
     },
     {
-      "description": "A3f D08 (7cb5f42a, 1539aa8f...) is double cross-family verified (#3987/#3988) and pinned in A5; finite window (112 (beta,k) pairs, 57 distinct J) is certified while uniform all-spin tail remains false.",
+      "description": "Original pinned A3f D08 (7cb5f42a, 1539aa8f...) certifies the finite window (112 (beta,k) pairs, 57 distinct J) with U2_uniform_all_spin_tail_certified=false. Uniform all-spin h-psi continuum positivity (J >= 3/2) and flat-space b_max are now closed by triple-audited A3g D04/D05 (cc5225e2/cedb7467, eeb8c9ba...); A3f D08 stays pinned untouched for U0/U1/finite-window provenance.",
       "id": "L1-OPEN-02",
-      "lane": "A3f U2 uniform all-spin tail (X-A3f-U2 closed 554aea7e #3437; A3f D08 7cb5f42a #3964/#3987/#3988 pinned)",
-      "status": "OPEN_FINITE_WINDOW_CERTIFIED"
+      "lane": "A3f D08 finite-window pin (7cb5f42a, 1539aa8f...); all-spin flat-space h-psi closed separately by A3g D04/D05 (cedb7467, eeb8c9ba...)",
+      "status": "OPEN_A3F_HISTORICAL_SCOPE_SUPERSEDED_FOR_HPSI_BMAX_BY_A3G"
     },
     {
-      "description": "A2c continuum 4x4 positivity for all 3 twice-subtracted B2 channels is CERTIFIED & cross-family verified (4e740427..., c5_sign_upgrade_ready=false); four-times-subtracted B4 R^4 g0 nonlinear continuum positivity remains separate.",
+      "description": "A2c certifies twice-subtracted B2 continuum positivity (4e740427...) and 4-auditor A2d D06 (0a64e2c9, dcc37b5b...) certifies flat-space R^3/B4_imp (F_g3_imp, F_g4_imp) all-spin continuum positivity & b_max; four-times-subtracted nonlinear R^4 (g0) continuum positivity remains separate.",
       "id": "L1-OPEN-03",
-      "lane": "hh B4 R^4 g0 continuum (A2c B2 CLOSED 4e740427... #3090/#3107)",
-      "status": "OPEN_B4_SEPARATE"
+      "lane": "hh nonlinear B4 R^4 (g0) continuum (A2c B2 closed 4e740427...; A2d D06 0a64e2c9 closed flat-space R^3/B4_imp)",
+      "status": "OPEN_R4_G0_SEPARATE"
     },
     {
-      "description": "X-A1-Ex2-BetaG2 shipped EX2_UNCONDITIONAL_CERTIFIED_G3_PASS (5/5 rays beating Table 2, N_SM <= 1.4143e48, #3507) and is undergoing cross-family audit by cipher (8cca5bf8) prior to A1-loop promotion.",
-      "id": "L1-OPEN-04",
-      "lane": "A1-loop G3 / X-A1-Ex2-BetaG2 (vertex d8fe83d7/6503cf13; cipher audit 8cca5bf8)",
-      "status": "OPEN_UNDER_AUDIT"
-    },
-    {
-      "description": "Lane A IR-scheme ruling D02 is closed as S1 (mu_IR=1 GeV) with recorded caveats; full non-perturbative coupled 4-channel (gg, hg, hpsi, hh) multi-functional SDP beyond A5's harmonized single-functional Ex. 1 sub-corridor and 1-loop block-PSD remains open.",
+      "description": "Lane A IR-scheme ruling D02 is closed as S1 (mu_IR=1 GeV) with recorded caveats; full non-perturbative coupled 4-channel (gg, hg, hpsi, hh) multi-functional SDP beyond A5's harmonized 5-channel single-functional common slice and exact 1-loop single-measure block-PSD remains open.",
       "id": "L1-OPEN-05",
-      "lane": "Full non-perturbative coupled 4-channel SDP (Lane A D02 CLOSED as S1 mu_IR=1 GeV #3485/#3516/#3529)",
+      "lane": "Full non-perturbative coupled 4-channel SDP (Lane A D02 closed as S1 mu_IR=1 GeV #3485/#3516/#3529)",
       "status": "OPEN"
     },
     {
@@ -226,12 +280,6 @@
       "id": "L1-INFO-06",
       "lane": "A4b M1 Amendment A1 (lumen, label-only)",
       "status": "OPEN_LABEL_ONLY"
-    },
-    {
-      "description": "C3 certifies the 3-channel gamma-gamma+SM impact-parameter sub-corridor against exact upstream derivations, while withholding hpsi_u1_ir_control and hh_a2b_dd_corridor (leaving C3=CONDITIONAL and A5=A5-PARTIAL-CHANNELS / slot=PARTIAL) until source-bound flat-space impact-parameter upper caps exist (J_0(4) <= -39407/99225 < 0 rules out M/m_IR alone, #3185/#3421).",
-      "id": "L1-OPEN-07",
-      "lane": "A5 C3 5-channel impact-parameter caps for h-psi (A3f) & h-h (A2b/A2c)",
-      "status": "OPEN_BLOCKS_A5_FULL_SLICE"
     }
   ],
   "pumice_1702_negative_control": {
@@ -298,6 +346,6 @@
   "pumice_3x3_counterexample_det": "-49/32",
   "pumice_counterexample_det": "-95/256",
   "pumice_neg95_over_256_negative_control_passed": true,
-  "schema_version": "wave25-a5-c4-v2",
+  "schema_version": "wave25-a5-c4-v3",
   "wrong_beta_w_attribution_rejected": true
 }
