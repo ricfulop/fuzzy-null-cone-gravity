@@ -52,7 +52,17 @@ New amplitudes (fermion f, all outgoing; s = s₁₂, t = s₁₃, u = s₁₄):
   - sQED likewise gives 2/45, 1/30 ↔ 32/45, 8/15, matching (3.61).
   - Text extraction of Table 3 shows m_e² in the QED g₂ entry; dimensional analysis requires m_e⁴.
 - **Graviton-pole normalisation.** With κ/2 = 1/M_P (HMRV metric g = η + 2h/M_P), the kit's γ⁻γ⁻γ⁺γ⁺ amplitude has modulus exactly s³/|tu| (ratio 1 to 10⁻²⁵ at two angles). This equals HMRV's graviton term in g(s|t,u), so the −1/(M_P²u) coefficient in I_g|low is confirmed.
-- **Not covered.** The Drummond–Hathrell β̂ = −1/(180π) is not yet independently rederived (OPEN).
+- **Not covered here:** the Drummond–Hathrell β is handled in A1b-2.
+
+## Unit A1b-2: Drummond–Hathrell β cross-source check: MAJOR (flag on an external input)
+
+- **Comparison.** The C FF coefficient is compared in units of α/(πm²):
+  - Cheung–Remmen 1407.7865 eq. (3.8) gives −1/360 (fermion) and +1/720 (scalar). The charge unit is checked through its a₁ = α²/(90m⁴).
+  - Drummond–Hathrell gives |c| = 1/360, matching Cheung–Remmen.
+  - HMRV 2203.08164 (3.60)–(3.61) give −1/720 and +1/1440 at M = 2m, the unit that reproduces their g₂ and f₂ (A1b-1), or −1/180 and +1/360 at M = m.
+- **Finding.** HMRV's β̂ is a factor 2 off Drummond–Hathrell and Cheung–Remmen in either unit. Agreement would need (M/m)² = 2. The fermion:scalar ratio of −2 agrees everywhere.
+- **Status.** This is numerical bookkeeping across literature, not an independent derivation. An independent heat-kernel rederivation of the C FF coefficient is OPEN (next unit).
+- **Recommendation until then.** Gate code should carry β_QED = ∓α/(360πm²), the Drummond–Hathrell/Cheung–Remmen value, i.e. β̂ = ∓1/(90π) at M = 2m. It should also run a sensitivity row at the HMRV value.
 
 ## Plan (not yet run)
 
