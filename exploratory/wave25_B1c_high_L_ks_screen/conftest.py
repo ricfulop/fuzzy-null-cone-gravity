@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-LANE_DIR = str(Path(__file__).resolve().parent)
-if LANE_DIR not in sys.path:
-    sys.path.insert(0, LANE_DIR)
+LANE_DIR = Path(__file__).resolve().parent
+for p in (str(LANE_DIR), str(LANE_DIR / "lib")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
