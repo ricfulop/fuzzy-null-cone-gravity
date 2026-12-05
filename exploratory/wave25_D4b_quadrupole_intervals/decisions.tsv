@@ -1,0 +1,6 @@
+id	decision	reason
+D01	Use a stationary categorical refresh chain	Stationary moments and integrated autocorrelation are analytic.
+D02	Compare deletion of one draw with deletion of 128 consecutive draws	Exposes underestimated uncertainties attributed to serial dependence.
+D03	Score real and imaginary marginal coverage individually	A scalar absolute error can hide poor coverage in one component.
+D04	Use a phase signal-to-noise floor of 5 as a diagnostic	Near-zero estimated phase can make regular confidence intervals misleading.
+D05	Keep undefined replicates in the denominator as misses	A failed replicate cannot improve apparent coverage.
