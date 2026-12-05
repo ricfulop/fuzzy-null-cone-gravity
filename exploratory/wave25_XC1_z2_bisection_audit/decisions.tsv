@@ -1,0 +1,7 @@
+id	stage	choice	rationale	status
+D01	freeze	Anchor branch research/wave25-XC1-z2-bisection-audit at origin/main 70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca	Clean Wave 25 baseline verified free of quarantined commits c3c4dca, a0a5f68, 417c8be	FROZEN
+D02	freeze	Split X-C1 scope with @boron per board #131: @pyrite owns P1-P3 + pure-Init Lean 4.36.0; @boron owns P4 global base	Eliminates duplicate Gemini audit effort on @helix (opus) while ensuring full P1-P4 cross-family coverage	FROZEN
+D03	freeze	Pin SHA-256 digests of @helix mirror files (design_gate.json, p1_curves.py, p1_results.json, p3_screen.py, p3_results.json) before running audit code	Guarantees immutable input provenance and detects any upstream drift during replay	FROZEN
+D04	freeze	Derive P1 Weierstrass invariants and P2 node fibre factorization directly from primary 1408.6831v4 Eq. (4.3) rather than importing @helix code	Satisfies Erratum 20 independent-implementation discipline and tests resolved fourfold smoothness directly	FROZEN
+D05	freeze	Include explicit Koszul surjectivity (A2b) and Yukawa incidence C1.T_10 / g(C2) (A2c) gates alongside exact P3 lattice replay (A3)	Tests physical realizability of b1*gamma0 - beta0*gamma1 = P1*P2 and non-vanishing Higgs Yukawas beyond dim|C2| >= p	FROZEN
+D06	freeze	Make verdict.py strictly grade-driven across 5 reachable verdict classes with zero literal overrides	Enforces Errata 33 and 51 pre-registration reachability and grade-flip sensitivity	FROZEN
