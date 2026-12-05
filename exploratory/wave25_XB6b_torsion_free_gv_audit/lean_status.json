@@ -1,0 +1,131 @@
+{
+  "schema": "wave25_xb6b_lean_status_v1",
+  "lean_version": "4.36.0",
+  "pure_init_zero_imports": true,
+  "source_file": "AuditB6b.lean",
+  "source_sha256": "dca04a96ba6dee38a17ee373de4d3660fe8bab9ba4fdefc3e1e954dc9ad4acc9",
+  "theorem_count": 22,
+  "axiom_free_theorem_count": 13,
+  "theorems": [
+    "sl4z_bridge_det_and_inverse_exact",
+    "sl4z_bijection_dual_and_primal_vertices",
+    "sl4z_dot_transpose_universal",
+    "unimodular_det_sign_all_three_polytopes",
+    "mobius_li3_general_k2_k3_k4_k6",
+    "li2_multicover_exact_partition",
+    "ks74_28_w10_li2_c2_exact_cancellation",
+    "same_sign_axion_phase_flip_universal",
+    "ks74_28_w2_exact_pfv_and_same_sign_racetrack",
+    "ks74_28_2x2_scaling_and_alleven_racetrack",
+    "neg_gamma_residue_recursive_all_m",
+    "neg_ell_quadratic_sign_identity",
+    "ks74_04_alt_w8_w9_w17_w41_w53_exact_racetrack_ratios",
+    "ks74_04_alt_all13_case1_tadpole_margins",
+    "d06_lp_partition_13_vs_11_and_17",
+    "b1b_actual_lefschetz_160_vs_b6b_cert_drift",
+    "ks74_04_alt_fiber_tower_cancellation_k1_universal",
+    "b6b_verdict_count_hierarchy_bypass_witness",
+    "handoff_leaf_coverage_gap_exact",
+    "xb6b_audit_verdict_total_order_and_incomplete_dominance",
+    "xb6b_audit_verdict_major_dominates_minor_and_pass",
+    "xb6b_audit_verdict_open_never_upgrades_or_downgrades"
+  ],
+  "axioms": {
+    "sl4z_bridge_det_and_inverse_exact": [],
+    "sl4z_bijection_dual_and_primal_vertices": [],
+    "sl4z_dot_transpose_universal": [
+      "propext"
+    ],
+    "unimodular_det_sign_all_three_polytopes": [],
+    "mobius_li3_general_k2_k3_k4_k6": [
+      "propext"
+    ],
+    "li2_multicover_exact_partition": [
+      "propext"
+    ],
+    "ks74_28_w10_li2_c2_exact_cancellation": [],
+    "same_sign_axion_phase_flip_universal": [
+      "propext"
+    ],
+    "ks74_28_w2_exact_pfv_and_same_sign_racetrack": [],
+    "ks74_28_2x2_scaling_and_alleven_racetrack": [],
+    "neg_gamma_residue_recursive_all_m": [
+      "propext"
+    ],
+    "neg_ell_quadratic_sign_identity": [
+      "propext"
+    ],
+    "ks74_04_alt_w8_w9_w17_w41_w53_exact_racetrack_ratios": [],
+    "ks74_04_alt_all13_case1_tadpole_margins": [],
+    "d06_lp_partition_13_vs_11_and_17": [],
+    "b1b_actual_lefschetz_160_vs_b6b_cert_drift": [],
+    "ks74_04_alt_fiber_tower_cancellation_k1_universal": [
+      "propext"
+    ],
+    "b6b_verdict_count_hierarchy_bypass_witness": [],
+    "handoff_leaf_coverage_gap_exact": [],
+    "xb6b_audit_verdict_total_order_and_incomplete_dominance": [
+      "propext"
+    ],
+    "xb6b_audit_verdict_major_dominates_minor_and_pass": [
+      "propext"
+    ],
+    "xb6b_audit_verdict_open_never_upgrades_or_downgrades": []
+  },
+  "checks": {
+    "compiles": true,
+    "zero_imports": true,
+    "no_error_text": true,
+    "no_warning_text": true,
+    "no_unfinished_proof": true,
+    "no_unsafe_decide": true,
+    "axioms_cover_all_theorems": true,
+    "axioms_subset_allowed": true,
+    "zero_classical_choice": true
+  },
+  "mutations": [
+    {
+      "mutation": "M1_sl4z_det_two",
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M1_sl4z_det_two.lean:96:3: error: Application type mismatch: The argument"
+    },
+    {
+      "mutation": "M2_mobius_k6_wrong_coeff",
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M2_mobius_k6_wrong_coeff.lean:154:32: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "mutation": "M3_w2_eff_ratio_wrong",
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M3_w2_eff_ratio_wrong.lean:200:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation": "M4_2x2_tadpole_case1_flip",
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M4_2x2_tadpole_case1_flip.lean:217:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation": "M5_neg_gamma_recurrence_sign",
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M5_neg_gamma_recurrence_sign.lean:238:2: error: 'change' tactic failed, pattern"
+    },
+    {
+      "mutation": "M6_fiber_cancel_nonzero",
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M6_fiber_cancel_nonzero.lean:308:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation": "M7_handoff_gap_zero",
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M7_handoff_gap_zero.lean:325:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation": "M8_major_verdict_precedence",
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M8_major_verdict_precedence.lean:348:56: error: unsolved goals"
+    }
+  ],
+  "mutations_failed": 8,
+  "mutations_total": 8,
+  "pass": true
+}
