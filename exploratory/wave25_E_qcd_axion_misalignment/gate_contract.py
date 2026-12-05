@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 
-FROZEN_GATE_SHA256 = "7f5526c636266544bd9417532fd96c7ddc9cc201943fdbf0c0cf46ad2a61b147"
+FROZEN_GATE_SHA256 = "9140dc16c2a6875cd4642c6f59156718cb0d9bf0bbe2d6cf1d581791e1b5c669"
 DEFAULT_GATE = Path(__file__).with_name("design_gate.json")
 
 
