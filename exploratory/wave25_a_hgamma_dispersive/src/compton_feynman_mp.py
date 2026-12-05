@@ -24,6 +24,14 @@ SRC = os.path.join(HERE, "compton_feynman.py")
 SUBS = [
     ("dtype=complex", "dtype=object"),
     ("KAPPA = 2.0\n", "KAPPA = mp.mpf(2)\n"), ("XI = 1.0 ", "XI = mp.mpf(1) "), ("BETA = 0.0 ", "BETA = mp.mpf(0) "),
+    # D53 (@helix #2240, @swift-vertex #2247): metric, EH sign and identity basis as mp objects
+    ("ETA = np.diag([1.0, -1.0, -1.0, -1.0])",
+     "ETA = np.array([[mp.mpf(1 if i == j == 0 else -1 if i == j else 0) for j in range(4)] for i in range(4)], dtype=object)"),
+    ("S_EH = -1.0 ", "S_EH = mp.mpf(-1) "),
+    ("sign = np.linalg.det(np.eye(4)[list(perm)])",
+     "sign = mp.mpf((-1) ** sum(1 for a in range(4) for b in range(a + 1, 4) if perm[a] > perm[b]))"),
+    ("VB = list(np.eye(4))",
+     "VB = [np.array([mp.mpf(1 if i == j else 0) for j in range(4)], dtype=object) for i in range(4)]"),
     ("math.cos", "mp.cos"), ("math.sin", "mp.sin"), ("math.sqrt", "mp.sqrt"), ("math.pi", "mp.pi"),
     ("float(mp.binomial(0.5, n))", "mp.binomial(mp.mpf(1) / 2, n)"),
     ("tot = 0j", "tot = mp.mpc(0)"),
@@ -107,7 +115,7 @@ def build():
     return make_fast(mod), text
 
 
-NP_ALLOWED = {"array", "conj", "diag", "einsum", "eye", "linalg", "linalg.det", "outer", "trace", "zeros"}
+NP_ALLOWED = {"array", "conj", "diag", "einsum", "outer", "trace", "zeros"}  # D53: eye, linalg.det dropped
 
 
 def path_text(text):
@@ -117,7 +125,8 @@ def path_text(text):
     return text[:i] + (text[j:] if j >= 0 else "")
 
 
-FORBIDDEN_NAMES = {"math", "float", "__import__", "pow", "cmath", "numpy", "eval", "exec", "complex"}
+FORBIDDEN_NAMES = {"math", "float", "__import__", "pow", "cmath", "numpy", "eval", "exec", "complex", "getattr",
+                   "setattr", "vars", "globals"}
 
 
 def audit_constants(text):
@@ -125,7 +134,11 @@ def audit_constants(text):
     <= 16; no division of two numeric literals (folds in binary64); np attributes only from NP_ALLOWED; the names
     math and float are refused. D51 (@helix #2115): any Div/Pow whose operands are literal-only subtrees, any
     non-integer literal exponent, and the names in FORBIDDEN_NAMES are refused as well; the module constants
-    KAPPA, XI, BETA are mp by SUBS, so arithmetic on them runs in mp. Returns a list of problems (empty = clean)."""
+    KAPPA, XI, BETA are mp by SUBS, so arithmetic on them runs in mp. D53 (@helix #2240): ETA, S_EH and the identity
+    basis are mp too; getattr/setattr/vars/globals and dunder attributes are refused; negative integer exponents pass.
+    SCOPE: a static scan cannot be complete (a builtin returning a float, e.g. sum or abs, then '/', passes); it is
+    one leg. The guarantee for G0b rests on the per-channel closed-form anchors and the 1e-30 theta-probe.
+    Returns a list of problems (empty = clean)."""
     import ast
     from fractions import Fraction
 
@@ -156,11 +169,14 @@ def audit_constants(text):
         if isinstance(n, ast.BinOp) and isinstance(n.op, (ast.Div, ast.Pow)) and litonly(n.left) and litonly(n.right):
             probs.append(f"literal-only {type(n.op).__name__} at line {n.lineno}")
         if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Pow) and litonly(n.right):
-            e = n.right.value if num(n.right) else None
+            r = n.right.operand if isinstance(n.right, ast.UnaryOp) and isinstance(n.right.op, ast.USub) else n.right
+            e = r.value if num(r) else None
             if not (isinstance(e, int) and not isinstance(e, bool)):
                 probs.append(f"non-integer literal exponent at line {n.lineno}")
         if isinstance(n, ast.Name) and n.id in FORBIDDEN_NAMES:
             probs.append(f"forbidden name {n.id} at line {n.lineno}")
+        if isinstance(n, ast.Attribute) and n.attr.startswith("__"):
+            probs.append(f"dunder attribute {n.attr} at line {n.lineno}")
         if isinstance(n, ast.Attribute):
             chain, base = [], n
             while isinstance(base, ast.Attribute):

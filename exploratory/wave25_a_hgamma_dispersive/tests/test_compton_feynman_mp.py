@@ -177,3 +177,29 @@ def test_float_constant_mutation_would_leak():
     """Control: with the D51 SUBS removed, KAPPA / 3 folds in binary64 (the gap #2115 reported)."""
     with mp.workdps(60):
         assert abs(mp.mpf(2.0 / 3) - mp.mpf(2) / 3) > mp.mpf(10) ** -18
+
+
+HELIX_2240 = ["ETA[0, 0] / 3", "np.eye(4)[0, 0] / 3", "np.trace(ETA) / 3", 'getattr(np, "sqrt")(2)', "(2).__truediv__(3)",
+              "S_EH / 3"]
+
+
+def test_helix_2240_forms_closed_and_scope():
+    """D53: ETA, S_EH and the identity basis are mp; each #2240/#2247 form is refused or exact at dps 60. sum([1.0]) / 3
+    still passes the scan and folds in binary64: the static audit is one leg, not a proof (scope, @helix #2240)."""
+    mod, text = M.build()
+    assert all(isinstance(x, mp.mpf) for x in list(mod.ETA.ravel()) + [mod.S_EH] + [v for b in mod.VB for v in b])
+    anchor = "Ci = -1j * (KAPPA / 2)"
+    exact = {"ETA[0, 0] / 3": (1, 3), "np.trace(ETA) / 3": (-2, 3), "S_EH / 3": (-1, 3)}
+    refused = []
+    for inj in HELIX_2240:
+        if M.audit_constants(text.replace(anchor, f"Ci = -1j * ({inj}) * (KAPPA / 2)")):
+            refused.append(inj)
+            continue
+        with mp.workdps(60):
+            val = eval(inj, {"ETA": mod.ETA, "S_EH": mod.S_EH, "np": mod.np})  # noqa: S307 - fixed test strings
+            num, den = exact[inj]
+            assert isinstance(val, mp.mpf) and abs(val - mp.mpf(num) / den) < mp.mpf(10) ** -55, inj
+    assert sorted(refused) == sorted(['np.eye(4)[0, 0] / 3', 'getattr(np, "sqrt")(2)', "(2).__truediv__(3)"])
+    assert M.audit_constants(text.replace(anchor, "Ci = -1j * (KAPPA ** (-1)) * (KAPPA / 2)")) == []
+    # documented incompleteness: passes the scan, so the anchors / theta-probe must carry the guarantee
+    assert M.audit_constants(text.replace(anchor, "Ci = -1j * (sum([1.0]) / 3) * (KAPPA / 2)")) == []
