@@ -37,6 +37,66 @@ def z4_charge_ledger(charges: dict[str, int]) -> dict[str, int]:
     }
 
 
+def z3_charge_ledger(charges: dict[str, int]) -> dict[str, int]:
+    q10 = charges["10_matter"]
+    q5m = charges["5bar_matter"]
+    qhu = charges["5_Hu"]
+    qhd = charges["5bar_Hd"]
+    return {
+        "up_yukawa_10_10_5Hu": charge_mod(3, [q10, q10, qhu]),
+        "down_yukawa_10_5bar_5barHd": charge_mod(3, [q10, q5m, qhd]),
+        "mu_5Hu_5barHd": charge_mod(3, [qhu, qhd]),
+        "dimension4_10_5bar_5bar": charge_mod(3, [q10, q5m, q5m]),
+        "dimension4_5bar_5Hu": charge_mod(3, [q5m, qhu]),
+        "dimension5_10_10_10_5bar": charge_mod(3, [q10, q10, q10, q5m]),
+    }
+
+
+def derive_z3_witnesses(gate: dict[str, Any]) -> list[dict[str, Any]]:
+    source = gate["z3_strict_tier_a_cross_audit"]
+    results = []
+    for witness in source["witnesses"]:
+        charges = witness["charges_mod3"]
+        operators = z3_charge_ledger(charges)
+        operator_pass = (
+            all(operators[k] == 0 for k in (
+                "up_yukawa_10_10_5Hu",
+                "down_yukawa_10_5bar_5barHd",
+                "mu_5Hu_5barHd",
+            ))
+            and all(operators[k] != 0 for k in (
+                "dimension4_10_5bar_5bar",
+                "dimension4_5bar_5Hu",
+            ))
+        )
+        dirac_nu = charge_mod(3, [
+            charges["5bar_matter"],
+            charges["5_Hu"],
+            witness["right_handed_neutrino_charge_mod3"],
+        ]) == 0
+        results.append({
+            "name": witness["name"],
+            "charges_mod3": charges,
+            "operator_charge_mod3": operators,
+            "right_handed_neutrino_charge_mod3": witness["right_handed_neutrino_charge_mod3"],
+            "dirac_neutrino_allowed": dirac_nu,
+            "anomaly_free_in_cross_audit": witness["anomaly_free_in_cross_audit"],
+            "strict_tier_a_operator_gate_pass": operator_pass,
+        })
+    return results
+
+
+def derive_recommendation(z3_witnesses: list[dict[str, Any]], z4_passes: bool) -> str:
+    z3_passes = any(
+        item["strict_tier_a_operator_gate_pass"]
+        and item["dirac_neutrino_allowed"]
+        and item["anomaly_free_in_cross_audit"]
+        for item in z3_witnesses
+    )
+    z3_status = "HOLD_Z3_TIER_A_CHARGE_CLASS" if z3_passes else "OPEN_Z3_CHARGE_CLASS"
+    z4_status = "HOLD_Z4_GEOMETRY" if z4_passes else "REVISE_Z4_CHARGE_TARGET"
+    return f"{z3_status}; {z4_status}"
+
 def v5_geometry_arithmetic() -> dict[str, int]:
     return {
         "ambient_dimension": 3 + 3,
@@ -57,10 +117,16 @@ def derive_handoff(gate: dict[str, Any]) -> dict[str, Any]:
         and all(operators[k] != 0 for k in ("dimension4_10_5bar_5bar", "dimension4_5bar_5Hu"))
         and operators["dimension5_10_10_10_5bar"] == 0
     )
+    z3_witnesses = derive_z3_witnesses(gate)
+    recommendation = derive_recommendation(z3_witnesses, exact_pattern)
     return {
         "candidate_status": gate["candidate_status"],
-        "current_recommendation": gate["current_recommendation"],
+        "current_recommendation": recommendation,
         "named_candidate": gate["named_candidate"]["ambient"] + " complete intersection " + " x ".join(gate["named_candidate"]["complete_intersection_divisor_classes"]),
+        "named_z3_candidate": gate["named_z3_candidate"]["ambient"] + " hypersurface " + gate["named_z3_candidate"]["hypersurface_class"],
+        "z3_strict_tier_a_charge_witnesses": z3_witnesses,
+        "z3_strict_tier_a_charge_witness_count": sum(1 for item in z3_witnesses if item["strict_tier_a_operator_gate_pass"] and item["dirac_neutrino_allowed"] and item["anomaly_free_in_cross_audit"]),
+        "z3_literal_order_two_subgroup_available": bool(z3_nontrivial_order_two_residues()),
         "v5_geometry_arithmetic": v5_geometry_arithmetic(),
         "published_compact_4d_z4_geometry_candidate_found": True,
         "candidate_base_is_non_toric": True,

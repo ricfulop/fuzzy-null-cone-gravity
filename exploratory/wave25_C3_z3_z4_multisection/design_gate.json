@@ -4,16 +4,19 @@
   "core_link": "Link 3",
   "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
   "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD exited 1",
-  "candidate_status": "PUBLISHED_Z4_GEOMETRY_CANDIDATE; PHYSICS_UNVERIFIED",
-  "current_recommendation": "KILL_Z3_ONLY_AS_MATTER_PARITY; HOLD_Z4_GEOMETRY",
-  "goal": "Audit the published P3 x V5 four-section Calabi-Yau fourfold as a non-toric-base Z4 candidate, then determine whether its exact discrete group can support MSSM matter parity, a global chiral spectrum, quantized flux and stabilized moduli.",
-  "mechanism_to_pass": "Candidate family: Y = D1 intersect D2 in P3 x V5, with each Di in O(2,1), fibred over the smooth quintic del Pezzo threefold V5. The P3 hyperplane restricts to a degree-four multisection and the cited paper assigns Z4 to generic members. Independently verify smoothness, flatness, absence of lower-degree sections and exact Tate-Shafarevich order. The square of the Z4 generator must act as matter parity on the complete GUT spectrum; the full Z4 charges must allow required Yukawa and mu terms and forbid dimension-four baryon/lepton violating terms. A Z3-only factor is not a matter-parity candidate.",
+  "candidate_status": "Z3_STRICT_TIER_A_CHARGE_WITNESS; PUBLISHED_Z4_GEOMETRY_CANDIDATE; PHYSICS_UNVERIFIED",
+  "current_recommendation": "HOLD_Z3_TIER_A_CHARGE_CLASS; HOLD_Z4_GEOMETRY",
+  "goal": "Audit Z3 and Z4 operator-safe discrete charge classes against compact non-toric genus-one geometries, then determine whether either admits a global chiral spectrum, quantized flux and stabilized moduli.",
+  "mechanism_to_pass": "A Z3 factor has no order-two subgroup and is not literal matter parity, but can still realize a strict Tier A operator-safe charge rule. A cross-family audit found anomaly-free SU(5) x Z3 charge witnesses. Keep these charge-level results separate from matter-surface realization. The published P3 x V5 four-section is a Z4 geometry lead; exact group, GUT spectrum, flux and moduli stabilization remain open.",
   "named_candidate": {
     "paper": "1608.07219",
     "source_sections": "2.5 and 3.5",
     "base": "V5 smooth quintic del Pezzo threefold",
     "ambient": "P3 x V5",
-    "complete_intersection_divisor_classes": ["O(2,1)", "O(2,1)"],
+    "complete_intersection_divisor_classes": [
+      "O(2,1)",
+      "O(2,1)"
+    ],
     "fiber": "complete intersection of two quadrics in P3",
     "published_multisection_degree": 4,
     "published_generic_discrete_group": "Z4",
@@ -30,7 +33,7 @@
     "z3": {
       "paper": "1502.06953",
       "construction_scope": "general cubic genus-one fibration; explicit analysis of the order-three Tate-Shafarevich case and five-dimensional M-theory vacua; not a four-dimensional chiral GUT witness",
-      "parity_consequence": "a Z3-only factor has no subgroup of order two"
+      "parity_consequence": "Z3 has no order-two subgroup and is not literal matter parity; this does not exclude strict Tier A operator-safe Z3 charge assignments (see cross-family charge witnesses)."
     },
     "z4": {
       "paper": "1608.07219",
@@ -67,15 +70,15 @@
     {
       "id": "G0",
       "name": "Discrete-group and charge gate",
-      "task": "Compute the exact Tate-Shafarevich order and the full discrete charge lattice, including any non-Abelian center quotient. For Z4, verify that the squared generator acts as the required parity on every matter and Higgs representation.",
-      "pass": "exact Z4 order and matter-parity restriction are derived from the geometry and corrected intersection charges",
-      "kill": "Z3-only is offered as matter parity, or the exact group/charge lattice contradicts the claimed parity"
+      "task": "Classify exact discrete groups and charge lattices, including center quotients and anomalies. Distinguish literal order-two matter parity from strict Tier A operator safety; screen both Z3 and Z4 operator classes.",
+      "pass": "an anomaly-consistent charge class passes the selected operator criterion, with charge-level results kept distinct from geometric matter-surface assignments",
+      "kill": "reject a claim that a Z3 generator itself is order two; absence of an order-two subgroup alone is not a Tier A or proton-safety kill"
     },
     {
       "id": "G1",
       "name": "Compact non-toric Calabi-Yau fourfold",
-      "task": "Instantiate the published Y = D1 intersect D2 in P3 x V5 family with Di in O(2,1). Independently check adjunction, generic smoothness, flatness, no section or bisection, that the P3 hyperplane is a four-section, and exact order-four Tate-Shafarevich class; determine whether the total fourfold/fibration is non-toric, not only its base.",
-      "pass": "explicit compact non-toric fourfold with exact order-four torsor and flat resolved fibration",
+      "task": "Audit both published V5 leads: Y=(2,1) intersect (2,1) in P3 x V5 (Z4) and a O(3,2) hypersurface in P2 x V5 (Z3). For each, check smoothness, flatness, minimal multisection and exact torsor order; analyze the GUT divisor and restricted-curve hypercharge map.",
+      "pass": "explicit compact non-toric geometry with exact discrete group and a viable GUT-divisor/operator route; tuned/resolved Chern and flux data checked separately",
       "kill": "candidate is toric duplicate, has smaller multisection order, or is non-flat/non-crepant in every allowed phase"
     },
     {
@@ -101,16 +104,17 @@
     }
   ],
   "verdict_rules": {
-    "KILL_Z3_ONLY_AS_MATTER_PARITY": "the discrete gauge group is Z3 with no independent Z2 factor",
     "HOLD_Z4_GEOMETRY": "published P3 x V5 four-section family is a candidate and target charge arithmetic is consistent, but independent exact-group, spectrum, flux and stabilization gates remain open",
     "GO_LOCAL_CANDIDATE": "G0-G2 pass for the V5-based compact fourfold; this is not C1/C2/C4 PASS",
     "GO_GLOBAL_CANDIDATE": "G0-G4 pass with exact geometric, flux, spectrum, stabilization and operator evidence",
-    "scope": "A formal discrete selection rule, a six-dimensional example, or a local model does not establish a four-dimensional compact vacuum."
+    "scope": "A formal discrete selection rule, a six-dimensional example, or a local model does not establish a four-dimensional compact vacuum.",
+    "Z3_NOT_LITERAL_MATTER_PARITY": "Z3 has no order-two subgroup; this group fact does not exclude distinct strict Tier A or Baryon Triality selection rules",
+    "HOLD_Z3_TIER_A_CHARGE_CLASS": "cross-family audit provides anomaly-free strict Tier A charge witnesses, but none is assigned to geometric matter surfaces or a stabilized vacuum"
   },
   "compute": {
     "runs_authorized": 0,
     "remote_spend_usd": 0,
-    "next_action": "reproduce the P3 x V5 adjunction and fiber-intersection data, then audit exact multisection/Tate-Shafarevich order before any spectrum or flux computation"
+    "next_action": "incorporate the exact Z3 witness table and companion P2 x V5 geometry into G0/G1; then resolve C3A03 verdict reachability and C3A04 V5 Chern/hypercharge restrictions before any physical scan"
   },
   "hygiene": {
     "json": "RFC-8259 strict",
@@ -118,5 +122,64 @@
     "tests": "pytest -p no:cacheprovider -W error; include input mutation and every-handoff-field tamper checks",
     "figures": "none in this preflight; any later plot must use Arial and 300 dpi",
     "git": "local branch and commit only; no push or PR"
-  }
+  },
+  "named_z3_candidate": {
+    "paper": "1608.07219",
+    "source_sections": "2.4 and 3.4",
+    "base": "V5 smooth quintic del Pezzo threefold",
+    "ambient": "P2 x V5",
+    "hypersurface_class": "O(3,2)",
+    "fiber": "cubic curve in P2",
+    "published_multisection_degree": 3,
+    "published_generic_discrete_group": "Z3",
+    "audit_status": "published geometry lead; no SU(5) top, matter-surface assignment, flux solution or stabilized vacuum established"
+  },
+  "z3_strict_tier_a_cross_audit": {
+    "audit_commit": "c978b40",
+    "source": "artifacts/wave25-X-C3-z3-z4-multisection-audit-2026-12-04/report.md",
+    "status": "EXACT_CHARGE_CLASS_WITNESSES; GEOMETRIC_REALIZATION_OPEN",
+    "witnesses": [
+      {
+        "name": "Z3-A",
+        "charges_mod3": {
+          "10_matter": 1,
+          "5bar_matter": 0,
+          "5_Hu": 1,
+          "5bar_Hd": 2
+        },
+        "right_handed_neutrino_charge_mod3": 2,
+        "anomaly_free_in_cross_audit": true
+      },
+      {
+        "name": "Z3-B",
+        "charges_mod3": {
+          "10_matter": 2,
+          "5bar_matter": 0,
+          "5_Hu": 2,
+          "5bar_Hd": 1
+        },
+        "right_handed_neutrino_charge_mod3": 1,
+        "anomaly_free_in_cross_audit": true
+      }
+    ],
+    "scope_limit": "These are exact charge-class witnesses, not assignments to matter surfaces in either V5 geometry and not a fluxed or stabilized vacuum.",
+    "distinct_sm_level_control": {
+      "name": "Baryon Triality B3",
+      "charges_mod3": [
+        0,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "scope": "forbids UDD, QQQL and uude; allows some lepton-number-violating operators"
+    }
+  },
+  "cross_family_audit_open_items": [
+    "C3A03: make the full verdict reducer evidence-driven and remove hard-coded witness flags; preserve the post-freeze amendment trail",
+    "C3A04: independently audit generic V5 Chern data, recompute after SU(5) tuning/resolution, and address the restricted-curve hypercharge-splitting obstruction",
+    "X-C3 stronger Z4 charge assignment (1,3,2,0) with a charge-2 singlet is not yet wired into the operator gate; current (1,1,2,2) permits bare QQQL"
+  ]
 }

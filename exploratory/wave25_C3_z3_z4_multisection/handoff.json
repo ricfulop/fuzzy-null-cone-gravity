@@ -1,7 +1,54 @@
 {
-  "candidate_status": "PUBLISHED_Z4_GEOMETRY_CANDIDATE; PHYSICS_UNVERIFIED",
-  "current_recommendation": "KILL_Z3_ONLY_AS_MATTER_PARITY; HOLD_Z4_GEOMETRY",
+  "candidate_status": "Z3_STRICT_TIER_A_CHARGE_WITNESS; PUBLISHED_Z4_GEOMETRY_CANDIDATE; PHYSICS_UNVERIFIED",
+  "current_recommendation": "HOLD_Z3_TIER_A_CHARGE_CLASS; HOLD_Z4_GEOMETRY",
   "named_candidate": "P3 x V5 complete intersection O(2,1) x O(2,1)",
+  "named_z3_candidate": "P2 x V5 hypersurface O(3,2)",
+  "z3_strict_tier_a_charge_witnesses": [
+    {
+      "name": "Z3-A",
+      "charges_mod3": {
+        "10_matter": 1,
+        "5bar_matter": 0,
+        "5_Hu": 1,
+        "5bar_Hd": 2
+      },
+      "operator_charge_mod3": {
+        "up_yukawa_10_10_5Hu": 0,
+        "down_yukawa_10_5bar_5barHd": 0,
+        "mu_5Hu_5barHd": 0,
+        "dimension4_10_5bar_5bar": 1,
+        "dimension4_5bar_5Hu": 1,
+        "dimension5_10_10_10_5bar": 0
+      },
+      "right_handed_neutrino_charge_mod3": 2,
+      "dirac_neutrino_allowed": true,
+      "anomaly_free_in_cross_audit": true,
+      "strict_tier_a_operator_gate_pass": true
+    },
+    {
+      "name": "Z3-B",
+      "charges_mod3": {
+        "10_matter": 2,
+        "5bar_matter": 0,
+        "5_Hu": 2,
+        "5bar_Hd": 1
+      },
+      "operator_charge_mod3": {
+        "up_yukawa_10_10_5Hu": 0,
+        "down_yukawa_10_5bar_5barHd": 0,
+        "mu_5Hu_5barHd": 0,
+        "dimension4_10_5bar_5bar": 2,
+        "dimension4_5bar_5Hu": 2,
+        "dimension5_10_10_10_5bar": 0
+      },
+      "right_handed_neutrino_charge_mod3": 1,
+      "dirac_neutrino_allowed": true,
+      "anomaly_free_in_cross_audit": true,
+      "strict_tier_a_operator_gate_pass": true
+    }
+  ],
+  "z3_strict_tier_a_charge_witness_count": 2,
+  "z3_literal_order_two_subgroup_available": false,
   "v5_geometry_arithmetic": {
     "ambient_dimension": 6,
     "codimension": 2,
