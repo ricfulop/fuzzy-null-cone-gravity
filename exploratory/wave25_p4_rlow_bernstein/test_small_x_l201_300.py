@@ -183,3 +183,87 @@ def test_scaling_maps_the_unit_interval_onto_the_small_x_range():
     q = S.scaled_on_t(coeffs)
     for t in (F(0), F(1, 3), F(1)):
         assert _horner_exact(q, t) == _horner_exact(coeffs, S.X_TOP * t), t
+
+
+# Direct check at l > 200 (cipher #4893 slice, D28). The target's own kernel integrands are copied by hand from its
+# _direct_quad_K (no target code is imported). A control that shifts l(l+1) by 2 must be visible.
+def _poly_mp(coeffs_mp, p):
+    acc = mp.mpf(0)
+    for c in reversed(coeffs_mp):
+        acc = acc * p + c
+    return acc
+
+
+def _mp_phi(ctx):
+    return [_to_mp(c) for c in ctx["data"]["phi_g"]], [_to_mp(c) for c in ctx["data"]["phi_0"]]
+
+
+def _k2_lane(ctx, l, x, extra=0):
+    """The lane's K2_l(x) = P_l(x) + x^2 F_A + l(l+1) x^3 F_B at the caller's precision; extra shifts l(l+1)."""
+    Pq = M.k2_poly_part(l, ctx["mu"], ctx["psi"], M.jacobi_closed(l))
+    PA, PB = M.kernel_polys(ctx["data"]["phi_g"], ctx["data"]["phi_0"])
+    xm = _to_mp(x)
+    L = l * (l + 1) + extra
+    return _to_mp(_horner_exact(Pq, x)) + xm ** 2 * _mp_int(PA, x) + L * xm ** 3 * _mp_int(PB, x)
+
+
+def _ig2_target(phig, phi0, l, x, extra=0):
+    """The target's Ig2 - I02 integrand (its _direct_quad_K, branch s_idx != 1), integrated over p in [0, 1]."""
+    L = l * (l + 1) + extra
+    xm = _to_mp(x)
+
+    def integrand(p):
+        y = xm * p * p
+        J = mp.jacobi(l - 2, 0, 4, 1 - 2 * y)
+        ig2 = J + y / (1 + y)
+        i02 = -(L * y * y) / (1 + y) + y * (1 + 7 * y - (1 + y) * J) / (1 + y)
+        return _poly_mp(phig, p) * ig2 - _poly_mp(phi0, p) * i02
+
+    return mp.quad(integrand, [0, 1])
+
+
+def _ig1_target(phig, phi0, l, x, extra=0):
+    """The target's Ig1 - I01 integrand (its _direct_quad_K, branch s_idx == 1), integrated over p in [0, 1]."""
+    L = l * (l + 1) + extra
+    xm = _to_mp(x)
+
+    def integrand(p):
+        y = xm * p * p
+        Pl = mp.legendre(l, 1 - 2 * y)
+        ig1 = (Pl - y) / (1 - y)
+        i01 = (L * y * y) / (1 - y) - y * (1 - Pl) / ((1 - y) ** 2)
+        return _poly_mp(phig, p) * ig1 - _poly_mp(phi0, p) * i01
+
+    return mp.quad(integrand, [0, 1])
+
+
+def test_closed_jacobi_matches_the_target_recurrence_for_large_l():
+    table = M.jacobi_target_recurrence(300)
+    assert [l for l in range(201, 301) if M.jacobi_closed(l) != table[l]] == []
+
+
+def test_k2_decomposition_matches_the_target_ig2_integrand_for_large_l():
+    x = F(1, 10)
+    with mp.workdps(150):
+        for name in ("3pi/4", "pi"):
+            ctx = _ctx(name)
+            phig, phi0 = _mp_phi(ctx)
+            for l in (201, 250, 300):
+                direct = _ig2_target(phig, phi0, l, x)
+                assert abs(_k2_lane(ctx, l, x) - direct) <= mp.mpf("1e-100"), (name, l)
+                if l == 201:
+                    assert abs(_k2_lane(ctx, l, x, extra=2) - direct) > mp.mpf("1e-10"), name
+
+
+def test_k1_polynomial_matches_the_target_ig1_integrand_for_large_even_l():
+    with mp.workdps(150):
+        for name in ("3pi/4", "pi"):
+            ctx = _ctx(name)
+            phig, phi0 = _mp_phi(ctx)
+            for l in (202, 300):
+                for x in (F(1, 10), F(1, 2)):
+                    lane = _to_mp(_horner_exact(S.k1_poly(ctx, l), x))
+                    assert abs(lane - _ig1_target(phig, phi0, l, x)) <= mp.mpf("1e-100"), (name, l, x)
+            control = _to_mp(_horner_exact(S.k1_poly(ctx, 202), F(1, 10))) - _ig1_target(
+                phig, phi0, 202, F(1, 10), extra=2)
+            assert abs(control) > mp.mpf("1e-10"), name
