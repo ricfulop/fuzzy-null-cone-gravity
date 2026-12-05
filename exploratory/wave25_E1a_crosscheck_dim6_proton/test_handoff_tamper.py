@@ -424,3 +424,34 @@ def test_scaling_key_one_part_in_1e13_in_committed_text_is_detected(tmp_path):
     (tmp_path / "decisions.tsv").write_text(_read("decisions.tsv"), encoding="utf-8")
     (tmp_path / "report.md").write_text(_read("report.md"), encoding="utf-8")
     assert "scaling_audit[38].alpha_G_inv" in hc.check_directory(tmp_path)
+
+
+# Revision 5.3 (argon #2171): a change below one binary64 ulp is a change for the fixed grid keys too.
+# 38 + 1e-20 rounds to the same binary64 value as 38.0, so only an exact comparison of the raw key
+# separates them. Both controls edit the committed text, and check_directory must report exactly one mismatch.
+
+def test_scaling_key_below_one_ulp_in_committed_text_is_detected(tmp_path):
+    assert Decimal("38.00000000000000000001") != Decimal("38.0")
+    assert float(Decimal("38.00000000000000000001")) == 38.0
+    text = _read("verification.json")
+    old = '"alpha_G_inv": 38.0,'
+    at = text.index(old, text.index('"scaling_audit"'))
+    shifted = text[:at] + '"alpha_G_inv": 38.00000000000000000001,' + text[at + len(old):]
+    (tmp_path / "verification.json").write_text(shifted, encoding="utf-8")
+    (tmp_path / "decisions.tsv").write_text(_read("decisions.tsv"), encoding="utf-8")
+    (tmp_path / "report.md").write_text(_read("report.md"), encoding="utf-8")
+    assert hc.check_directory(tmp_path) == ["scaling_audit[38].alpha_G_inv"]
+
+
+def test_corridor_key_below_one_ulp_in_committed_text_is_detected(tmp_path):
+    # The first 38.0 key after the corridor opens is the row with alpha_G^-1 = 20 + 0.5 * 36 = 38.
+    assert Decimal("38.00000000000000000001") != Decimal("38.0")
+    assert float(Decimal("38.00000000000000000001")) == 38.0
+    text = _read("verification.json")
+    old = '"alpha_G_inv": 38.0,'
+    at = text.index(old, text.index('"corridor": ['))
+    shifted = text[:at] + '"alpha_G_inv": 38.00000000000000000001,' + text[at + len(old):]
+    (tmp_path / "verification.json").write_text(shifted, encoding="utf-8")
+    (tmp_path / "decisions.tsv").write_text(_read("decisions.tsv"), encoding="utf-8")
+    (tmp_path / "report.md").write_text(_read("report.md"), encoding="utf-8")
+    assert hc.check_directory(tmp_path) == ["corridor[38].alpha_G_inv"]
