@@ -82,9 +82,38 @@ Joint coverage on [28.0034, 30] (calcite #1244): the discrete Arb endpoint certi
 - Lumen (#1488, commit 7a67b56): an all-spin tail claim for ℓ > 200 at 28.01, 28.1, 29 and 30, for Ig1 at even ℓ ≥ 202 and Ig2 at ℓ ≥ 201. It is executed with a frozen gate and claimed certified. Composed with this window, it covers every ℓ ≥ 0 at those rungs (D22). Not yet audited, and the Erratum-60 global verdict stays LINK1-CONDITIONAL.
 - Seam check against lumen's kernels (D23, `seam_check_lumen.py`, 40-digit mpmath, #1562): lumen's gate definitions of φ, m⁴Ig1 and m⁴Ig2 match this window's. The Q1 polynomial at ℓ = 202 differs from the direct integral by at most 1.8e-43 at four checks (c1 ∈ {28.01, 30}, x ∈ {1/4, 1/2}; the values are 4.5e-44, 0, 0 and 1.8e-43). At ℓ = 201 the Q2 lower bound holds with margin Ψ (8.07e-8 at c1 = 28.01, 7.49e-8 at c1 = 30), because the lower polynomial is lowered by Ψ at index 0, a constant. The upper bound at ℓ = 201 (x = 1/4, 1/2) agrees with the direct value to 40 digits. Its margin, of order x^201 Ψ, is about 8e-129 at x = 1/4 and 2.5e-68 at x = 1/2, below that resolution, so the check passes only through its 1e-25 tolerance. At the stress spin ℓ = 500 (c1 = 28.01) the lower bound holds with margin 6.5e-8 to 8.1e-8 at x = 1/2, 9/10 and 1. The upper bound is resolved only at x = 9/10 and x = 1 (direct − upper = −1.0e-17 and −9.6e-8), not at x = 1/2. At x = 9/10 it holds because the remainder is negative: its padding there is about 1.2e-30 (index 499), where the correct Ψx^201 is about 5.1e-17 (D10).
 
+## Middle-ray R_low slice (cipher #3761)
+
+Scope: rays 5π/8, 3π/4 and 7π/8, with controls π/2 and π, for ℓ ≤ 200 in the X-A1-Ex2 audit. The ray data are the target's pins at d8fe83d7. The certificates use this lane's exact Bernstein certifier and the lower polynomials only. The code does not call `Q2_bounds`, so D10 does not apply here.
+
+| ray | role | K1 on [0,1] (ℓ = 0 and even ℓ ≤ 200) | K2 lower polynomial on [0,1/2] (ℓ = 2…200) | K2 lower polynomial on [1/2,1] (ℓ = 2…200) |
+| --- | --- | --- | --- | --- |
+| 5π/8 | middle | 101 of 101 | 199 of 199 | 199 of 199 |
+| 3π/4 | middle | 101 of 101 | 199 of 199 | 199 of 199 |
+| 7π/8 | middle | 101 of 101 | 199 of 199 | 199 of 199 |
+| π/2 | control | 101 of 101 | 199 of 199 | 199 of 199 |
+| π | control | 101 of 101 | 199 of 199 | 199 of 199 |
+
+All certificates are CERTIFIED. Depth is at most 9 on [0,1/2] and at most 2 on [1/2,1].
+
+**What it shows:** for ℓ ≤ 200 and these rays, K1_ℓ > 0 on [0,1], and K2_ℓ > 0 on [0,1] for ℓ = 2…200. The second claim rests on K2_ℓ ≥ Low_ℓ on [0,1] and on Low_ℓ > 0 on both halves. The lower polynomial Low_ℓ is P_ℓ plus the K = 200 alternating terms of the two smooth kernels, minus the rigorous tail (M_A + ℓ(ℓ+1) M_B) x^{202}. The tail bounds M_A and M_B are exact, and the formulas are in `middle_rays_rlow.py`.
+
+**Correction to the first version of this slice.** That version certified only [0,1/2]. It marked [1/2,1] open because the tail bound there, 0.09 to 0.21 at ℓ = 200 and x = 1, seemed too large against the K2 margins. That comparison used the wrong x. The margins that are small, about 1e-4 in the scratch grid scan (not a proof), lie at small x, where the tail is about 1e-62. Low already subtracts the tail, so on [1/2,1] only the positivity of Low matters, and the exact certificate gives it. No transcendental enclosure of F_A and F_B is needed.
+
+**What it does not show.** The result is a finite-window statement, ℓ ≤ 200. It says nothing about ℓ > 200 or about the physical sign of R_low. It also does not replay the target's T2 and T3 regions.
+
+**Checks.** The remainder inequality is checked at 160 digits for ℓ = 2, 23 and 200 at x = 1/20, 1/2, 3/4 and 1. The K2 representation matches the target's ig2 spot rows at ℓ = 4, x = 1 for all five rays, to 1e-15. The K1 formula matches the target's ig1 spot rows at ℓ = 2, x = 1/2 for all five rays. The first test run exposed two bugs in the test code, not in the lane's verdicts: too few moments for ℓ = 2, and float summation of a polynomial whose terms reach about 1e105 at ℓ = 200. Both were fixed in `test_middle_rays.py`.
+
+Reproduce:
+
+```
+python3 -B middle_rays_rlow.py                 # about 4 minutes on one thread; writes middle_rays_rlow_results.json
+python3 -B -m pytest -p no:cacheprovider -W error -q test_middle_rays.py
+```
+
 ## Hygiene
 
-- Tests: `test_p4.py` (19) and `test_p4_hygiene.py` (4) pass, 23 in all, 0 skipped, under `-W error` and `-p no:cacheprovider`.
+- Tests: `test_p4.py` (19), `test_p4_hygiene.py` (4) and `test_middle_rays.py` (10) pass, 33 in all, 0 skipped, under `-W error` and `-p no:cacheprovider`.
 - Banned token: zero occurrences in any file name or file text, except one in `design_gate.json`. That occurrence sits in the `cost_estimate` note, which names a tooling command. The gate is frozen, so the file is left byte-identical, and `test_p4_hygiene.py` pins the single occurrence.
 - Mirror: `/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-p4-rlow-bernstein-2026-12-04/`, checked with `diff -r` against this folder.
 
