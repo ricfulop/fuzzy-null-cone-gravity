@@ -1,0 +1,19 @@
+# C2b fibered-IIB short-range-gravity intake
+
+## Result
+
+This unit freezes a conservative adapter from a stabilized Link 3 candidate to the existing Wave 25 short-range-gravity rule. The input must include lab-frame mode mass intervals, signed mode couplings normalized to measured $G_N$, source-specific visible-matter overlaps, frame conversion provenance, a matched response record, and completeness bounds for omitted modes and other light forces. Missing or unresolved pieces return `TEMPLATE_CHECK_REQUIRED`.
+
+The published single-term screen is applied only to one matched attractive spin-2 Yukawa term when the *entire* lab-frame box has $38.6 < \lambda \le 100\,\mu\mathrm m$ and $\alpha\ge1$. The adapter converts mass energy with $\lambda=197.3269804\,\mathrm{meV}\,\mu\mathrm m/E$. It deliberately does not apply the flat-circle 30 $\mu$m first-shell rule to a fibered tower: that source result is leading-mode-only, and the full apparatus torque fit remains open. The source filter is the published 95% single-Yukawa limit and its stated template scope ([Lee et al.](https://arxiv.org/abs/2002.11761); [Kapner et al.](https://arxiv.org/abs/hep-ph/0611184)).
+
+Four frozen controls all reached their expected dispositions: one synthetic matched single term classified into the published exclusion window; geometry-only and unresolved inputs returned `TEMPLATE_CHECK_REQUIRED`; and a weak or sign-indefinite coupling returned `NO_EXCLUSION_FROM_THIS_RULE`. The positive control's synthetic mass interval $[4.0,4.8]$ meV maps to $[41.1098,49.3317]$ $\mu$m. It is a software control, not a compactification prediction or physical exclusion.
+
+## Verification and limits
+
+`pytest -p no:cacheprovider -W error` passed **22 tests, 0 failures, 0 skips, 0 warnings**, including 10 mutation cases for missing provenance, unresolved forces, tower inputs and overlap fields; RFC-8259 duplicate/nonfinite rejection; and leaf-by-leaf handoff tamper rejection. The JSON handoff replays from the committed gate.
+
+No stabilized fibered-IIB candidate was evaluated, no experimental likelihood was replayed, no prospective tests were added, and no vacuum-level Gate 5 credit is assigned. No Lean formalization or plots are part of this schema-only unit. No run was launched; remote spend is $0. The artifact mirror is byte-identical to the tracked source folder.
+
+## Reproduction
+
+Run `python3 reproduce.py --write` to regenerate the synthetic handoff, `python3 reproduce.py` to verify it byte-for-byte, or `python3 reproduce.py --case candidate.json` to classify a candidate record. Scientific truth of provenance claims is not established by the validator; cited evidence and a matched apparatus response still require human scientific review.
