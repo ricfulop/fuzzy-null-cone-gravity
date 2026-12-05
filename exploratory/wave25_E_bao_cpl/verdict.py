@@ -72,10 +72,20 @@ def _reject_constant(token):
     raise ValueError("non-finite JSON constant: " + token)
 
 
+def _reject_duplicate_keys(pairs):
+    """object_pairs_hook: a JSON object may not repeat a key, because json would otherwise keep only the last value."""
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("duplicate JSON key: " + repr(key))
+        obj[key] = value
+    return obj
+
+
 def load_json_strict(path):
     with open(path, "r", encoding="utf-8") as handle:
         text = handle.read()
-    return json.loads(text, parse_constant=_reject_constant)
+    return json.loads(text, parse_constant=_reject_constant, object_pairs_hook=_reject_duplicate_keys)
 
 
 def dump_json_strict(obj, path):

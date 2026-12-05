@@ -276,6 +276,20 @@ def test_status_file_is_strict_json_and_reproducible():
     assert stored["grades"]["G1"] == "PASS"
 
 
+def test_strict_load_refuses_a_repeated_json_key(tmp_path):
+    flat = tmp_path / "flat.json"
+    flat.write_text('{"x": 1, "x": 2}', encoding="utf-8")
+    with pytest.raises(ValueError):
+        gate.load_json_strict(flat)
+    nested = tmp_path / "nested.json"
+    nested.write_text('{"a": {"x": 1, "x": 2}}', encoding="utf-8")
+    with pytest.raises(ValueError):
+        gate.load_json_strict(nested)
+    distinct = tmp_path / "distinct.json"
+    distinct.write_text('{"x": 1, "y": {"x": 2}}', encoding="utf-8")
+    assert gate.load_json_strict(distinct) == {"x": 1, "y": {"x": 2}}
+
+
 def test_dump_refuses_non_finite_numbers(tmp_path):
     target = tmp_path / "bad.json"
     with pytest.raises(ValueError):
