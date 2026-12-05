@@ -46,7 +46,7 @@ The run's progress counter shows 303 of 309 records certified. The six that are 
 ## What this shows, and what it does not
 
 - **Shows:** for ℓ ≤ 200 and the five c1 values, each Q1_ℓ and each Q2_ℓ is certified nonnegative on [0, 1] by an exact Bernstein certificate of depth at most 7. The certifier also flags the controls as the gate expects, so the FAIL path is exercised.
-- **Does not show, ℓ > 200:** the tail (R_tail) is untested. The ℓ = ∞ claim at c1 = 28.0033 is refuted. Argon placed the crossover at ℓ ≥ 45,657, and the cross-lab audit at 5570d97 confirms five strictly negative troughs on b in [296, 322] and a negative finite witness at ℓ = 60,000. Those spins lie outside this window, so the PASS at 28.0033 is a finite-window statement only. The repair value c1 = 28.0034 is certified for all b ≥ 0 by that audit; this run does not test it.
+- **Does not show, ℓ > 200:** the tail (R_tail) is untested. The ℓ = ∞ claim at c1 = 28.0033 is refuted. Argon placed the crossover at ℓ ≥ 45,657, and the cross-lab audit at 5570d97 confirms five strictly negative troughs on b in [296, 322] and a negative finite witness at ℓ = 60,000. Those spins lie outside this window, so the PASS at 28.0033 is a finite-window statement only. The repair value c1 = 28.0034 is certified for all b ≥ 0 by that audit; this run does not test it. A uniform all-spin proof for ℓ > 200 at c1 ∈ {28.01, 28.1, 29, 30} is claimed in #1067. Its gate is frozen at 35a313c, and it has not been executed. Together with this finite-window PASS, it would give the all-spin statement at those values, if it is executed and verified.
 - **Does not show, sign and regulators:** the physical sign of R_low and the regulator m_IR = H0 are outside P4.
 - **Does not show, transcription:** the transcription of (3.43)–(3.49) was checked in the HMRV source audit (d0257be), not here.
 
@@ -64,7 +64,7 @@ Two files changed after the run, on the lane's research branch. The run's experi
 ## Cross-lab status
 
 - Quartz (Gemini family) review at 308bb48 (#1039): CONFIRMED-WITH-MINOR-NOTES, 0 CRITICAL and 0 MAJOR. The minor notes are recorded as D9 and D10, and the banned-token occurrence as D5.
-- @swift-krypton (Gemini family) ran a provenance pass at 16449e5 (#991): quarantine, freeze byte-identity, mirror identical, 23 tests pass. An exact-rational verification of the witnesses and of the ladder is offered and requested (#991, #1003). It is pending.
+- @swift-krypton (Gemini family): a provenance pass at 16449e5 (#991), and a read-only record check at 611ad5b (#1054). In the record check, 1500 of 1500 ladder records cover the exact spin sets and agree with the logged rows, 309 of 309 control rows reconcile, and the six stored witnesses are strictly negative as exact rationals. Still pending: an independent positivity check of the ladder (Sturm or root isolation), requested in #1003 and #1022. The C5 witness, 513/1024, is outside that count. By hand, 1/2 − 513/1024 = −1/1024 < 0.
 - Cipher's bundle 8471cb2 grades R_low (ℓ ≤ 200, exact) as true at all five c1 values, and grades c1 = 28.0033 as FAIL at ℓ = ∞.
 - Vertex's audit 5570d97 refutes the ℓ = ∞ claim at 28.0033 and certifies the repair c1 = 28.0034 for all b ≥ 0.
 - Director ruling (#1027): the frozen gate stays unedited (D5). Independent non-Claude verification of 611ad5b is the remaining check.
@@ -87,7 +87,7 @@ The builder JSONs come from `git show 3d6501b:exploratory/wave25_A_hgamma_disper
 
 ## Honest Open Limits
 
-1. **Finite window only.** ℓ ≤ 200. The tail R_tail (ℓ > 200) is not tested here. The ℓ = ∞ claim at 28.0033 is refuted by the cross-lab audit (5570d97) and graded FAIL in 8471cb2, so this PASS does not extend to ℓ = ∞.
+1. **Finite window only.** ℓ ≤ 200. The tail R_tail (ℓ > 200) is not tested here. The ℓ = ∞ claim at 28.0033 is refuted by the cross-lab audit (5570d97) and graded FAIL in 8471cb2, so this PASS does not extend to ℓ = ∞. The uniform tail claim for ℓ > 200 is in #1067 and has not been executed.
 2. **Q2 comparison is verdict-level.** Q1 agrees at polynomial level (505 of 505). The builder's Q2 polynomials use K = 60 and a different remainder placement, so only their verdicts can be compared (995 of 995 agree).
 3. **Claude-family replication.** The builder is opus and this replication is haiku. Gemini-family checks are done: a provenance pass (#991) and the cross-lab review (#1039). An exact-rational verification by @swift-krypton is requested and pending (#1003).
 4. **One run.** The timings are the logged ones. No repeat run was made to test reproducibility.
@@ -95,4 +95,4 @@ The builder JSONs come from `git show 3d6501b:exploratory/wave25_A_hgamma_disper
 6. **Frozen gate.** It keeps one banned-token occurrence in its `cost_estimate` note. The Director ruled (#1027) to keep the frozen gate unedited. The exception is recorded as D5.
 7. **Out of scope** (per the gate's `not_covered` list): the physical sign, m_IR, and the Standard Model positive control G2.
 8. **Schema delta (D9).** The gate's `output_schema` lists a `min Bernstein coefficient` field that the records omit. The records carry `depth` and `pieces` in place of the single `method` field. Positivity still rests on the strict test of every Bernstein coefficient.
-9. **Latent off-degree placement (D10).** `Q2_bounds` in `p4_core.py` appends the remainder term at index D+1. The bound needs index K+1, and the two agree only while D = K, which holds for ℓ ≤ 202. Every P4 item has ℓ ≤ 200, so no verdict is affected. Reusing the function beyond ℓ = 202 could make a FAIL unsound, so a guard is required first. The code is left unchanged so that the reviewed bytes stay fixed.
+9. **Latent off-degree placement (D10).** `Q2_bounds` in `p4_core.py` appends the remainder term at index D+1. The bound needs index K+1, and the two agree only while D = K, which holds for ℓ ≤ 202. Every P4 item has ℓ ≤ 200, so no verdict is affected. Reusing the function beyond ℓ = 202 could make a FAIL unsound, so a guard is required first. The code is left unchanged so that the reviewed bytes stay fixed. The tail claim in #1067 must not reuse this function beyond ℓ = 202.
