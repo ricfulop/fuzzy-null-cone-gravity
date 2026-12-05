@@ -1341,6 +1341,25 @@ def test_the_all_endpoints_forgery_at_0p3_sigma_is_refused_by_the_newton_rule():
     assert gate.judge_g2b(fit, d) == "FAIL"
 
 
+@pytest.mark.parametrize("offset_sigma, accepted", [(0.0009, True), (0.0011, False)], ids=["0.0009 sigma", "0.0011 sigma"])
+def test_the_all_endpoints_forgery_is_accepted_only_inside_the_newton_tolerance(offset_sigma, accepted):
+    """Open Limit 17, pinned (board #4510). An all-endpoints forgery, with every derivative recomputed, moved by offset_sigma of
+    the fitted sigma in both coordinates, passes while its Newton step is inside newton_step_sigma and is refused beyond it. The
+    judge does not show that the four starts were run, or that the MAP is the global minimum."""
+    d = _design()
+    stored = _stored_g2b_fit()
+    mapped = (
+        stored["omega_m_map"] + offset_sigma * stored["sigma_omega_m"],
+        stored["h_map"] + offset_sigma * stored["sigma_h"],
+        stored["omega_b_map"],
+    )
+    fit = _recomputed_g2b_fit(mapped)
+    checks = gate.g2b_checks(fit, d)
+    assert checks["map_is_the_least_scoring_endpoint"] is True
+    assert checks["newton_step_small"] is accepted
+    assert gate.judge_g2b(fit, d) == ("PASS" if accepted else "FAIL")
+
+
 def _g2b_moved_fit(omega_m, h, truthful):
     """The stored G2b fit with the MAP and every Nelder-Mead endpoint moved to (omega_m, h), with omega_b unchanged and every
     derivative left as stored. With truthful, chi2_min and each endpoint chi2 are the frozen objective at the moved point;
