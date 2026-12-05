@@ -74,6 +74,13 @@ def test_verdict_rules_cover_all_frozen_classes():
     ("p3e2e_results.json", lambda d: d["rows"]["s1_th0_19/50"].__setitem__("M_r_over_u_ub", 0.05)),
     ("p3e2e_results.json", lambda d: d["rows"]["s1_th0_19/50"].__setitem__("r_over_u_at_0", "0")),
     ("p3e2e_results.json", lambda d: d["rows"].pop("s2_th0_19/50")),
+    ("p3e2e_results.json", lambda d: d["rows"].__setitem__("s1_th0_2/3", None)),
+    ("p3e2e_results.json", lambda d: d.__setitem__("rows", [])),
+    ("p3e2b_probe_results.json", lambda d: d["summary"].__setitem__("pi:ig1", None)),
+    ("p5b_results.json", lambda d: d["controls"].__setitem__("baseline", None)),
+    ("p5b_results.json", lambda d: d.__setitem__("controls", None)),
+    ("p4_results.json", lambda d: d.__setitem__("E3_vs_replay_rel", None)),
+    ("p4_results.json", lambda d: d.pop("E3_upper_bounds_cover_replay")),
     ("p3e2b_probe_results.json", lambda d: d.__setitem__("summary", {})),
     ("p3e2b_probe_results.json", lambda d: d["summary"].pop("pi:ig2")),
     ("p4_results.json", lambda d: d.__setitem__("E3_upper_bounds_cover_replay", {})),
@@ -84,6 +91,14 @@ def test_evidence_tamper_gives_incomplete(rdir, name, fn):
     edit(rdir, name, fn)
     out = AV.build(rdir)
     assert out["verdict"] == "AUDIT_INCOMPLETE" and out["evidence_failed"]
+
+
+@pytest.mark.parametrize("name", ["p1_results.json", "p4_results.json", "p5b_results.json"])
+def test_non_object_or_missing_results_file_fails_closed(rdir, name):
+    (rdir / name).write_text("[]")
+    assert AV.build(rdir)["verdict"] == "AUDIT_INCOMPLETE"
+    (rdir / name).unlink()
+    assert AV.build(rdir)["verdict"] == "AUDIT_INCOMPLETE"
 
 
 def test_duplicate_key_and_nonfinite_rejected(rdir):

@@ -86,37 +86,71 @@ def p5b_baseline_ok(row):
         and row["detected"] is False
 
 
+def _d(x):
+    """Structural accessor: a results node must be a JSON object, else the check fails closed."""
+    if not isinstance(x, dict):
+        raise TypeError("expected a JSON object")
+    return x
+
+
+def _flag(R, stem, key):
+    return is_true(_d(R[stem]).get(key))
+
+
+def _p3e2e(R):
+    doc = _d(R["p3e2e_results"])
+    rows = _d(doc["rows"])
+    return (set(rows) == set(P3E2E_ROWS) and all(lg_row_ok(_d(rows[k]), *P3E2E_ROWS[k]) for k in P3E2E_ROWS)
+            and is_true(doc.get("pumice_5265_floor_matches")) and is_true(doc.get("pumice_5265_shift_matches")))
+
+
+def _p4(R):
+    p4 = _d(R["p4_results"])
+    return (keyed_all(p4["E3_upper_bounds_cover_replay"], E3_COVER_KEYS, is_true)
+            and keyed_all(p4["E3_vs_replay_rel"], E3_REL_KEYS, lambda v: type(v) is float and 0 <= v < 1e-14))
+
+
+def _p5b(R):
+    p5b = _d(R["p5b_results"])
+    ctl = _d(p5b["controls"])
+    if set(ctl) != P5B_CONTROLS or not all(isinstance(_d(v).get("detected"), bool) for v in ctl.values()):
+        return False
+    if not all(p5b_raw_consistent(v) for v in ctl.values()):
+        return False
+    derived = sorted(k for k, v in ctl.items() if k != "baseline" and v["detected"] is False)
+    return (is_true(p5b.get("baseline_ok")) and p5b_baseline_ok(ctl["baseline"])
+            and derived == p5b.get("undetected") == EXPECTED_UNDETECTED)
+
+
+CHECKS = [("P1", "provenance", lambda R: _flag(R, "p1_results", "P1_pass")),
+          ("P2", "table2_eq3p54", lambda R: _flag(R, "p2a_results", "all_rows_satisfy_3p54_to_print_precision")),
+          ("P2", "e1_exact_layer", lambda R: _flag(R, "p2b_results", "P2b_pass")),
+          ("P2", "e1_witnesses_numerical", lambda R: _flag(R, "p2c_results", "P2c_pass"))]
+CHECKS += [("P3", k, (lambda k: lambda R: _flag(R, f"{k}_results", f"{k[:2].upper()}{k[2:]}_pass"))(k))
+           for k in ("p3a", "p3b", "p3c0", "p3c", "p3d", "p3f", "p3e1", "p3e2a")]
+CHECKS += [("P3", "p3e2b_probe_within", lambda R: keyed_all(_d(R["p3e2b_probe_results"])["summary"], P3E2B_KEYS,
+                                                            lambda v: is_true(_d(v).get("within")))),
+           ("P3", "p3e2c_lg_finding", lambda R: _flag(R, "p3e2c_results", "finding")),
+           ("P3", "p3e2e_lg_constants", _p3e2e),
+           ("P4", "e3_replay", _p4),
+           ("P4", "b_hmrv_rounding_finding",
+            lambda R: _d(R["p4_results"]).get("report_claim_b_hmrv_ge_3p649e25_holds") is False),
+           ("P4", "tail_floors_b500", lambda R: _flag(R, "p4b_results", "P4b_pass")),
+           ("P5", "target_isolated_6503cf13", lambda R: _flag(R, "p5a_results", "P5a_pass")),
+           ("P5", "binding_controls", _p5b)]
+
+
 def evidence(R):
-    """Each entry: (probe, check name, bool). R maps results file stem -> parsed dict."""
-    e = [("P1", "provenance", is_true(R["p1_results"].get("P1_pass"))),
-         ("P2", "table2_eq3p54", is_true(R["p2a_results"].get("all_rows_satisfy_3p54_to_print_precision"))),
-         ("P2", "e1_exact_layer", is_true(R["p2b_results"].get("P2b_pass"))),
-         ("P2", "e1_witnesses_numerical", is_true(R["p2c_results"].get("P2c_pass")))]
-    for k in ("p3a", "p3b", "p3c0", "p3c", "p3d", "p3f", "p3e1", "p3e2a"):
-        e.append(("P3", k, is_true(R[f"{k}_results"].get(f"{k[:2].upper()}{k[2:]}_pass"))))
-    e.append(("P3", "p3e2b_probe_within", keyed_all(R["p3e2b_probe_results"]["summary"], P3E2B_KEYS, lambda v: is_true(v.get("within")))))
-    e.append(("P3", "p3e2c_lg_finding", is_true(R["p3e2c_results"].get("finding"))))
-    rows = R["p3e2e_results"]["rows"]
-    e.append(("P3", "p3e2e_lg_constants", keyed_all(rows, set(P3E2E_ROWS), lambda v: True)
-              and all(lg_row_ok(rows[k], *P3E2E_ROWS[k]) for k in P3E2E_ROWS)
-              and is_true(R["p3e2e_results"].get("pumice_5265_floor_matches"))
-              and is_true(R["p3e2e_results"].get("pumice_5265_shift_matches"))))
-    p4 = R["p4_results"]
-    e.append(("P4", "e3_replay", keyed_all(p4["E3_upper_bounds_cover_replay"], E3_COVER_KEYS, is_true)
-              and keyed_all(p4["E3_vs_replay_rel"], E3_REL_KEYS, lambda v: isinstance(v, float) and 0 <= v < 1e-14)))
-    e.append(("P4", "b_hmrv_rounding_finding", p4.get("report_claim_b_hmrv_ge_3p649e25_holds") is False))
-    e.append(("P4", "tail_floors_b500", is_true(R["p4b_results"].get("P4b_pass"))))
-    e.append(("P5", "target_isolated_6503cf13", is_true(R["p5a_results"].get("P5a_pass"))))
-    p5b = R["p5b_results"]
-    ctl = p5b.get("controls")
-    flags_native = (isinstance(ctl, dict) and set(ctl) == P5B_CONTROLS
-                    and all(isinstance(v, dict) and isinstance(v.get("detected"), bool) for v in ctl.values()))
-    raw_ok = flags_native and all(p5b_raw_consistent(v) for v in ctl.values())
-    derived = sorted(k for k, v in ctl.items() if k != "baseline" and v["detected"] is False) if raw_ok else None
-    base_ok = raw_ok and p5b_baseline_ok(ctl["baseline"])
-    e.append(("P5", "binding_controls", is_true(p5b.get("baseline_ok")) and base_ok
-              and derived == p5b.get("undetected") == EXPECTED_UNDETECTED))
-    return e
+    """Each entry: (probe, check name, bool). R maps results file stem -> parsed JSON. A missing file, missing key or
+    wrong JSON type anywhere in a check fails that check closed instead of raising."""
+    out = []
+    for probe, name, fn in CHECKS:
+        try:
+            ok = fn(R) is True
+        except (KeyError, TypeError, AttributeError, IndexError):
+            ok = False
+        out.append((probe, name, ok))
+    return out
 
 
 LEDGER = [
