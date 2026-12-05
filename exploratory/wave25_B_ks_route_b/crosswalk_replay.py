@@ -1,4 +1,4 @@
-"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364, #2476, #2742, #2914, #3310 and #3870; decisions D29 to D43).
+"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364, #2476, #2742, #2914, #3310, #3870 and #4013; decisions D29 to D44).
 
 Voxel's export, schema wave25-dual-mirror-fan-crosswalk/v1 from B6b commit fcc57db5, is pinned here byte for byte as
 inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json (sha256 832e4be6...5ddd). The replay checks its fan-level claims
@@ -113,6 +113,10 @@ is a primitive relation among the rows with rank 4, and compare the rows with th
 above are replayed on the full torus in the same step. The step from the rank and the relation to the connected subtorus and
 the orbit invariant is cited from #3310 and not re-derived.
 
+Dual face of the edge (board #4013; D44): pulsar's confirmation that F(99, 82) is the M-side dual face of the N-edge
+conv(v99, v82) is replayed against the pinned primal list and active rays. The four facets through the two points meet only
+in them, and the dual face has exactly the five pinned M-side lattice points, which span a two-dimensional face.
+
 Not replayed: voxel's chamber-level claims (board #1953: Mori chambers), photon's GV continuation across the wall
 (board #1975), the flop-freeness and Kahler-cone conclusion drawn from it (board #1980), period and flux transport
 (boards #1991, #1996 and #2009), and the flux-box claims of board #2029. Those rest on B6b's toric
@@ -179,6 +183,9 @@ TRANSLATION = (1, 1, -2, 2)  # board #2914: (zeta, zeta, zeta^-2, zeta^2) as exp
 ZETA_ORDER = 16
 VOXEL_SMITH_ROWS = ((1, -1, -1, -1), (1, -1, -1, 2), (1, -1, -1, 6), (1, -1, 3, 0), (1, 1, -1, -1))  # board #3310 (D42)
 VOXEL_SMITH_KERNEL = (4, -7, 3, 0, 0)  # the primitive relation of D39
+PULSAR_DUAL_FACE = frozenset(
+    {(-4, -2, 0, -1), (-3, -1, -2, 1), (-2, -1, 0, 0), (-1, -1, 2, -1), (0, 0, 0, 1)}
+)  # board #4013 (D44): the M-side dual face of the edge conv(v99, v82), with the interior point (-2, -1, 0, 0)
 
 
 def _det(rows):
@@ -1034,6 +1041,37 @@ def replay_orbit_substitution(rows=VOXEL_SMITH_ROWS, relation=VOXEL_SMITH_KERNEL
     return results
 
 
+def replay_dual_face(primal, first=82, second=99, expected=PULSAR_DUAL_FACE):
+    """Replay pulsar's confirmation (board #4013; D44) that F(99, 82) is the M-side dual face of the N-edge conv(v99, v82),
+    against the pinned primal list and the eight pinned active rays. The M-side polytope is conv(active rays), and its
+    lattice points are the points m in the box of the active rays with <m, w> >= -1 at each of the eight N-side vertices w.
+    The facets of the N-side polytope through both points are the dual vertices that take the value -1 at both, and their
+    common lattice points are the points of the minimal face. The dual face is the set of M-side lattice points m with
+    <m, v> = -1 at both points. Returns (name, passed, detail) triples."""
+    results = []
+
+    def check(name, passed, detail=""):
+        results.append((name, bool(passed), detail))
+
+    block = primal["ks_74_4_04_canonical_primal_lattice_and_T_action"]
+    pts = _ints(block["primal_points_N"])
+    dual = _ints(block["dual_vertices_M"])
+    a, b = pts[first], pts[second]
+    facets = [m for m in dual if _dot(m, a) == -1 and _dot(m, b) == -1]
+    common = [w for w in pts if all(_dot(m, w) == -1 for m in facets)]
+    check("the facets through the two points are four, and their common lattice points are the two points alone, "
+          "so their minimal face is the edge",
+          len(facets) == 4 and sorted(common) == sorted({a, b}), f"{len(facets)} facets")
+    m_lattice = _lattice_points(_vertices(ACTIVE_TARGET), *_box(ACTIVE_TARGET))
+    face = sorted(m for m in m_lattice if _dot(m, a) == -1 and _dot(m, b) == -1)
+    check("the M-side dual face of the edge has exactly the five pinned lattice points: the four facet normals and "
+          "the interior point (-2, -1, 0, 0)",
+          set(face) == set(expected), f"{len(face)} points")
+    check("the dual face is two-dimensional, as the dual of an edge must be",
+          _affine_rank(face) == 3, f"affine rank {_affine_rank(face)}")
+    return results
+
+
 def replay_primal(primal, marks):
     """Replay pulsar's primal ray list for KS_74_4_04 (board #2742, artifact at commit 836d600f; D38) against the lane's
     own polytope of the pinned active rays, the pinned exchange and the pinned Case I marks. The fans behind the digests
@@ -1189,7 +1227,7 @@ def replay(export_path=EXPORT, bridge_path=BRIDGE, handoff_path=HANDOFF, six_pat
     primal = sj.load(str(primal_path))
     marks = sj.load(str(marks_path))
     return (digests + replay_objects(export, bridge, handoff) + replay_six_monomial(six, export)
-            + replay_sign_branches(six) + replay_voxel_smith(six) + replay_orbit_substitution() + replay_primal(primal, marks))
+            + replay_sign_branches(six) + replay_voxel_smith(six) + replay_orbit_substitution() + replay_primal(primal, marks) + replay_dual_face(primal))
 
 
 def main():
