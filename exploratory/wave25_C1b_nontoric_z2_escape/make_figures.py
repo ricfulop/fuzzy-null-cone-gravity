@@ -31,41 +31,46 @@ def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _collect_1400_denominators(lane_dir: Path) -> dict[str, list[int]]:
-    """Collect exact reduced denominators of G4^2 across all 1,400 clean dP2-dP8 algebraic splits."""
+def _collect_4254_clean_denominators(lane_dir: Path) -> dict[str, list[int]]:
+    """Collect exact reduced denominators of G4^2 across all 4,254 chirality-clean dP2-dP8 splits (14,698 screened)."""
     import crosscheck_zero_import as xc
 
     p3_data = _load_json(lane_dir / "inputs_snapshot" / "c1_p3_results.json")
-    buckets: dict[str, list[int]] = {"ns_m1": [], "n0_m1": [], "g0_higher": []}
+    buckets: dict[str, list[int]] = {"n_nz_clean": [], "n0_dp2_dp7_clean": [], "dp8_q0_clean": []}
+    dmax_tbl = {
+        (2, 0): 1, (2, 1): 1, (3, 0): 1, (3, 1): 2, (4, 0): 2, (4, 1): 2,
+        (5, 0): 2, (5, 1): 3, (6, 0): 3, (6, 1): 5, (7, 0): 5, (7, 1): 8, (8, 0): 11,
+    }
+
+    def _parts_desc(slots: int, max_v: int, rsum: int, rsq: int) -> list[tuple[int, ...]]:
+        if slots == 0:
+            return [()] if (rsum == 0 and rsq == 0) else []
+        if rsum < 0 or rsq < 0 or rsum > slots * max_v or rsq > slots * max_v * max_v or rsum * rsum > slots * rsq:
+            return []
+        out_p: list[tuple[int, ...]] = []
+        lo = max(0, rsum - (slots - 1) * max_v)
+        hi = min(max_v, rsum)
+        for v in range(hi, lo - 1, -1):
+            if v * v > rsq:
+                continue
+            for tail in _parts_desc(slots - 1, v, rsum - v, rsq - v * v):
+                out_p.append((v,) + tail)
+        return out_p
 
     for entry in p3_data:
         n = entry["n"]
         m1s = xc._minus_one_curves(n)
         c1S = (3,) + (1,) * n
         g0_curves: list[tuple[int, ...]] = []
-        if n <= 5:
-            g0_curves.append((1,) + (0,) * n)
-            for i in range(1, n + 1):
-                v = [1] + [0] * n
-                v[i] = 1
-                g0_curves.append(tuple(v))
-            if n >= 3:
-                for comb in itertools.combinations(range(1, n + 1), 3):
-                    v = [2] + [0] * n
-                    for i in comb:
-                        v[i] = 1
-                    g0_curves.append(tuple(v))
-            if n >= 4:
-                for comb in itertools.combinations(range(1, n + 1), 4):
-                    v = [2] + [0] * n
-                    for i in comb:
-                        v[i] = 1
-                    g0_curves.append(tuple(v))
-            if n == 5:
-                for i in range(1, 6):
-                    v = [3, 1, 1, 1, 1, 1]
-                    v[i] = 2
-                    g0_curves.append(tuple(v))
+        for q in (0, 1):
+            if (n, q) not in dmax_tbl:
+                continue
+            for d in range(1, dmax_tbl[(n, q)] + 1):
+                for part in _parts_desc(n, d, 3 * d - q - 2, d * d - q):
+                    if any(xc._dp_dot((d,) + part, e) < 0 for e in m1s):
+                        continue
+                    for perm in sorted(set(itertools.permutations(part))):
+                        g0_curves.append((d,) + perm)
 
         for root in entry["roots"]:
             c = tuple(root["c"])
@@ -100,39 +105,46 @@ def _collect_1400_denominators(lane_dir: Path) -> dict[str, list[int]]:
                                 continue
                             c1_b0 = int(xc._dp_dot(C1, beta0))
                             n_I6 = int(xc._dp_dot(C1, C2))
+                            chiH1_H = xc._dp_dot(Lam_H, C1)
+                            chiH2_H = xc._dp_dot(Lam_H, C2)
+                            a_c1_sq = -chiH1_H + Fr(6, 5) * n_I6
+                            lamM_c1 = xc._dp_dot(Lam_M, C1)
+                            lamM_c2 = xc._dp_dot(Lam_M, C2)
                             for ne6 in range(0, min(c1_t10, c1_b0) + 1):
-                                chiH1_H = xc._dp_dot(Lam_H, C1)
-                                chiH2_H = xc._dp_dot(Lam_H, C2)
-                                chiH1_M = xc._dp_dot(Lam_M, C1) - Fr(ne6)
-                                chiH2_M = xc._dp_dot(Lam_M, C2) - Fr(n_E6_tot - ne6)
-                                a_c1_sq = -chiH1_H + Fr(6, 5) * n_I6
+                                chiH1_M = lamM_c1 - Fr(ne6)
+                                chiH2_M = lamM_c2 - Fr(n_E6_tot - ne6)
                                 if is_n_zero:
-                                    if not is_m1:
+                                    det2 = chi10_M * (-a_c1_sq) - Fr(3, 5) * ne6 * chiH1_M
+                                    xM = Fr(3) * (-a_c1_sq) / det2
+                                    alp = -Fr(3) * chiH1_M / det2
+                                    chi_5M = G_MM * xM + (-chiH1_M) * alp
+                                    if chi_5M != 3:
                                         continue
-                                    aug2 = [
-                                        [chi10_M, Fr(3, 5) * ne6, Fr(3)],
-                                        [chiH1_M, -a_c1_sq, Fr(0)],
-                                        [chiH2_M, Fr(6, 5) * n_I6, Fr(0)],
-                                    ]
-                                    R2, _ = xc._rref_exact(aug2)
-                                    xM, alp = R2[0][2], R2[1][2]
                                     g4_sq = xM * xM * G_MM + 2 * xM * alp * (-chiH1_M) + alp * alp * a_c1_sq
-                                    buckets["n0_m1"].append(g4_sq.denominator)
+                                    buckets["dp8_q0_clean" if (n == 8 and not is_m1) else "n0_dp2_dp7_clean"].append(
+                                        g4_sq.denominator
+                                    )
                                 else:
-                                    M = [
-                                        [chi10_H, chi10_M, Fr(3, 5) * ne6],
-                                        [chiH1_H, chiH1_M, -a_c1_sq],
-                                        [chiH2_H, chiH2_M, Fr(6, 5) * n_I6],
-                                    ]
-                                    sol = xc._solve_3x3(M, [Fr(3), Fr(0), Fr(0)])
-                                    Gext = [
-                                        [G_HH, G_HM, -chiH1_H],
-                                        [G_HM, G_MM, -chiH1_M],
-                                        [-chiH1_H, -chiH1_M, a_c1_sq],
-                                    ]
-                                    g4_sq = sum(sol[i] * Gext[i][j] * sol[j] for i in range(3) for j in range(3))
-                                    buckets["ns_m1" if is_m1 else "g0_higher"].append(g4_sq.denominator)
-    assert sum(len(v) for v in buckets.values()) == 1400
+                                    m00, m01, m02 = chi10_H, chi10_M, Fr(3, 5) * ne6
+                                    m10, m11, m12 = chiH1_H, chiH1_M, -a_c1_sq
+                                    m20, m21, m22 = chiH2_H, chiH2_M, Fr(6, 5) * n_I6
+                                    c00 = m11 * m22 - m12 * m21
+                                    c01 = -(m10 * m22 - m12 * m20)
+                                    c02 = m10 * m21 - m11 * m20
+                                    det = m00 * c00 + m01 * c01 + m02 * c02
+                                    xH = Fr(3) * c00 / det
+                                    xM = Fr(3) * c01 / det
+                                    alp = Fr(3) * c02 / det
+                                    chi_5M = G_HM * xH + G_MM * xM - chiH1_M * alp
+                                    if chi_5M != 3:
+                                        continue
+                                    g4_sq = (
+                                        xH * (G_HH * xH + G_HM * xM - chiH1_H * alp)
+                                        + xM * (G_HM * xH + G_MM * xM - chiH1_M * alp)
+                                        + alp * (-chiH1_H * xH - chiH1_M * xM + a_c1_sq * alp)
+                                    )
+                                    buckets["n_nz_clean"].append(g4_sq.denominator)
+    assert sum(len(v) for v in buckets.values()) == 4254
     return buckets
 
 
@@ -166,7 +178,7 @@ def build_figure(lane_dir: Path | None = None) -> dict[str, Any]:
     g2 = _load_json(ldir / "results" / "g2_base_family.json")
     g3 = _load_json(ldir / "results" / "g3_fourfold_flux_rank.json")
     g4 = _load_json(ldir / "results" / "g4_quantization_tadpole.json")
-    buckets = _collect_1400_denominators(ldir)
+    buckets = _collect_4254_clean_denominators(ldir)
 
     plt.rcParams.update(
         {
@@ -195,7 +207,7 @@ def build_figure(lane_dir: Path | None = None) -> dict[str, Any]:
     plt.subplots_adjust(left=0.07, right=0.97, top=0.90, bottom=0.08, wspace=0.26, hspace=0.36)
 
     fig.suptitle(
-        "Wave 25 C1b: Non-Toric SU(5) x Z2 F-Theory Escape Audit (8 Smooth Bases + 1,400 Algebraic Splits)",
+        "Wave 25 C1b: Non-Toric SU(5) x Z2 F-Theory Escape Audit (8 Smooth Bases + 14,698 dP2-dP8 Systems)",
         fontsize=13.5,
         fontweight="bold",
         y=0.965,
@@ -203,9 +215,9 @@ def build_figure(lane_dir: Path | None = None) -> dict[str, Any]:
     fig.text(
         0.5,
         0.932,
-        "B4 clears B2 divisorial base locus (0 fixed components); symbolic proof bounds flat vertical flux rank <= 2 for arbitrary h11(B); 0/1,400 algebraic splits quantize",
+        "B4 clears B2 divisorial base locus (0 fixed); symbolic proof bounds flat vertical rank <= 2 for arbitrary h11(B); 0/4,254 chirality-clean (0/14,698 screened) quantize",
         ha="center",
-        fontsize=9.5,
+        fontsize=9.3,
         color=SLATE,
     )
 
@@ -270,11 +282,11 @@ def build_figure(lane_dir: Path | None = None) -> dict[str, Any]:
         bbox=dict(boxstyle="round,pad=0.32", facecolor="#FFF7ED", edgecolor=ORANGE, linewidth=0.8),
     )
 
-    # --- Panel (c): Exhaustive 1,400-split dP2-dP8 Denominator Distribution ---
+    # --- Panel (c): Complete 4,254 Chirality-Clean (14,698 Screened) dP2-dP8 Denominator Distribution ---
     ax = axes[1, 0]
-    bins = np.logspace(np.log10(3.5), np.log10(350000), 28)
+    bins = np.logspace(np.log10(2.4), np.log10(350000), 28)
     ax.hist(
-        [buckets["ns_m1"], buckets["n0_m1"], buckets["g0_higher"]],
+        [buckets["n_nz_clean"], buckets["n0_dp2_dp7_clean"], buckets["dp8_q0_clean"]],
         bins=bins,
         stacked=True,
         color=[NAVY, ORANGE, GREEN],
@@ -282,39 +294,39 @@ def build_figure(lane_dir: Path | None = None) -> dict[str, Any]:
         edgecolor="white",
         linewidth=0.4,
         label=[
-            f"N != 0, (-1)-curves (n={len(buckets['ns_m1'])}, min=5)",
-            f"N = 0, (-1)-curves (n={len(buckets['n0_m1'])}, min=19)",
-            f"g=0, C1^2 in {{0,1}} dP2-dP5 (n={len(buckets['g0_higher'])}, min=16)",
+            f"N != 0 clean dP2-dP7 (n={len(buckets['n_nz_clean'])}, min=5)",
+            f"N = 0 clean dP2-dP7/dP8(-1) (n={len(buckets['n0_dp2_dp7_clean'])}, min=13)",
+            f"N = 0 clean dP8 q=0 (n={len(buckets['dp8_q0_clean'])}, all 25/3)",
         ],
     )
     ax.axvline(20, color=VERM, linestyle="--", linewidth=1.4, label="Hypercharge denom ceiling (<= 20)")
-    ax.set_ylim(0, 152)
+    ax.set_ylim(0, 1420)
     ax.annotate(
-        "dP6 Opt B: G4^2 = 24/5\nblocked by chi/24 = 1/4 mod 1\nAND 2 + k^2 != 0 (mod 5)",
-        xy=(4.8, 10),
-        xytext=(380, 74),
+        "dP8 q=0: 1,152 clean splits\nall G4^2 = 25/3 (denom 3 !| 5)\ndP6 Opt B: 24/5 fails mod 4 & 5",
+        xy=(3.1, 1140),
+        xytext=(55, 920),
         fontsize=7.4,
         fontweight="bold",
         color=VERM,
-        arrowprops=dict(arrowstyle="->", color=VERM, lw=1.1, connectionstyle="arc3,rad=0.18"),
+        arrowprops=dict(arrowstyle="->", color=VERM, lw=1.1, connectionstyle="arc3,rad=-0.12"),
         bbox=dict(boxstyle="round,pad=0.30", facecolor="#FEF2F2", edgecolor=VERM, linewidth=0.8),
     )
     ax.set_xscale("log")
     ax.set_xlabel("Reduced denominator of algebraic G4^2 (log scale)", fontsize=9.5, fontweight="bold")
-    ax.set_ylabel("Clean algebraic splits", fontsize=9.5, fontweight="bold")
-    ax.set_title("(c) Exhaustive dP2-dP8 Split Scan (0 / 1,400 Survivors)", fontsize=10.5, fontweight="bold", loc="left", pad=8)
+    ax.set_ylabel("Chirality-clean splits", fontsize=9.5, fontweight="bold")
+    ax.set_title("(c) Complete dP2-dP8 Scan (0 / 4,254 Clean; 14,698 Screened)", fontsize=10.2, fontweight="bold", loc="left", pad=8)
     ax.grid(axis="y", linestyle="--", alpha=0.35, color="#94A3B8")
     ax.set_axisbelow(True)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.4, loc="upper right")
+    ax.legend(frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.2, loc="upper right")
 
-    # --- Panel (d): Crisp Structured Scorecard Across All 8 Bases + Open Horizontal Cosets ---
+    # --- Panel (d): Crisp Structured Scorecard Across All 8 Bases + Bounded Open Cosets ---
     ax = axes[1, 1]
     ax.axis("off")
-    ax.set_title("(d) Base-Locus Escape, Parity Gap & Open p-Local Cosets", fontsize=10.5, fontweight="bold", loc="left", pad=8)
+    ax.set_title("(d) Base-Locus Escape, Parity Gap & Bounded Open Cosets", fontsize=10.2, fontweight="bold", loc="left", pad=8)
 
-    col_labels = ["Base", "h11 / img", "Fixed", "chi/24 mod 1", "c2^2 mod 8", "Open p-coset"]
+    col_labels = ["Base", "h11/img", "Fixed", "chi/24", "c2^2%8", "Coset (m_max)"]
     table_rows = []
     for b2, b3, b4 in zip(g2["bases"], g3["fourfold_bases"], g4["quantization_audits"]):
         short_id = b2["base_id"].split("_")[0]
@@ -326,12 +338,13 @@ def build_figure(lane_dir: Path | None = None) -> dict[str, Any]:
         mod1 = b2["krypton_9305_mod1_residue"]
         mod1_str = "0 (INT)" if mod1 == "0" else mod1
         c2m8 = str(b3["c2_sq_mod_8_krypton_9514"])
-        coset = b4["horizontal_orthogonal_flux_coset"]["required_h_half_norm_mod_Zp"]
-        table_rows.append([short_id, f"{b2['h11_B']} / {b2['img_rank_S']}", fix_str, mod1_str, c2m8, coset])
+        coset_str = f"{b4['bounded_coset_residue']} (m<={b4['bounded_coset_m_max']})"
+        table_rows.append([short_id, f"{b2['h11_B']}/{b2['img_rank_S']}", fix_str, mod1_str, c2m8, coset_str])
 
     tbl = ax.table(
         cellText=table_rows,
         colLabels=col_labels,
+        colWidths=[0.10, 0.13, 0.17, 0.12, 0.11, 0.37],
         cellLoc="center",
         loc="upper center",
         bbox=[0.0, 0.24, 1.0, 0.74],
@@ -361,11 +374,11 @@ def build_figure(lane_dir: Path | None = None) -> dict[str, Any]:
         0.0,
         0.02,
         "* B4 (P1xP2): 0 forced divisorial fixed components in |gamma0| (escapes C1 B2 obstruction).\n"
-        "* B7 (dP4 flat Option B): chi(Y4)/24 = 91 in Z (clears 1/4 quarter-shift; still blocked at p=7,11).\n"
-        "* B0-B6: c2^2 = 2 (mod 8) forces odd H^4(Y4,Z) class outside even divisor products (krypton #9514).\n"
-        "* Open frontier: mixed horizontal+vertical integral classes in H^4(Y4,Z) (e.g. -47/1123 on B0).",
+        "* B7 (dP4 flat Option B): chi(Y4)/24 = 91 in Z (clears 1/4 shift; odd primes 7,11 remain).\n"
+        "* B0-B6: Z-span of divisor products DaDb is even; c2^2=2(mod 8) forces odd H^4(Y4,Z) class.\n"
+        "* Open frontier: bounded mixed-flux cosets P cap (Lambda - c2/2 - G0) (krypton #9534/#9586).",
         transform=ax.transAxes,
-        fontsize=7.6,
+        fontsize=7.5,
         va="bottom",
         color="#1E293B",
         bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8FAFC", edgecolor="#94A3B8", linewidth=0.8),

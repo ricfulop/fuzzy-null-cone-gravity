@@ -33,8 +33,8 @@
     "bases_clearing_fixed_base_component": 1,
     "bases_with_quantized_integral_g4_and_positive_tadpole": 0,
     "bases_with_zero_forced_fixed_components_and_quantized_g4": 0,
-    "lean_theorem_count": 32,
-    "lean_live_mutations_killed": 14,
+    "lean_theorem_count": 34,
+    "lean_live_mutations_killed": 16,
     "lean_zero_imports": true,
     "lean_zero_classical_choice": true,
     "lean_zero_forbidden_tokens": true,
@@ -52,38 +52,42 @@
   "frozen_custody_commits": {
     "D00": "10ed1caeabb25b4a70123559778963874cc4003b",
     "D01": "a1ddb135596c90206d6ecab96b513cd503eabef9",
-    "D04": "55d77bbdfb2c6fe289323ac6272b4d6b790330ad"
+    "D04": "55d77bbdfb2c6fe289323ac6272b4d6b790330ad",
+    "D06": "1d2f5641d4e31fec65e59b5ed1a1436f26af05e4"
   },
-  "frozen_d00_d01_file_sha256": {
+  "frozen_d00_d01_d04_file_sha256": {
     "design_gate.json": "1945c82e5eb3bf743fd46ddc4bf1c52c3c68017c1d721c15dadb5efdaf44b60c",
     "verdict.py": "1572a2e8c9939789403c8ea87884453837c861192d2e4a0743d0c9fc36ba875f",
     "test_gate.py": "49d4ba00e839324f0e2b06dea2455aad99ffb3b9d9ce6f37deddd11eaab9962d",
     "design_gate_amendment_01.json": "53da7137cc0d4e2739cf7aec06328f26d468e95e877b1445abd83721c6b5cbd0",
     "verdict_guarded.py": "f8ed6d32c3e475a56634939f377672643ea36c177de93aab0629a634823744fd",
-    "test_amendment_01.py": "dedadcc23f44e6666efd6621cda15875ef2e26f684a6f6c73177963fe1069780"
-  },
-  "d04_and_artifact_sha256": {
+    "test_amendment_01.py": "dedadcc23f44e6666efd6621cda15875ef2e26f684a6f6c73177963fe1069780",
     "design_gate_amendment_02.json": "385fac85f456f78ea4b0cced6dabbafc6377fb935d27b62b5db641b9171fb131",
     "verdict_guarded_v2.py": "c83f5cbe66b0da7c8d6cd910c71abc47a0c6af788cca79641c33ee022f3fdf8f",
-    "test_amendment_02.py": "1c807b8cb6b40ffe685fcfa4142e9273bfccd5486831e0addaaa3c96a66d2c3a",
-    "lean/Wave25C1bCert.lean": "0fb568056e5d1b1797f886aba6fb1904edf86aa76d0e9b8d0238fa193c9dbe5a",
+    "test_amendment_02.py": "1c807b8cb6b40ffe685fcfa4142e9273bfccd5486831e0addaaa3c96a66d2c3a"
+  },
+  "d06_and_artifact_sha256": {
+    "design_gate_amendment_03.json": "e541af6ac67acb0f1ec2c0fd0b3411259774bf872055bc90b8ceed70d57c3d2a",
+    "verdict_guarded_v3.py": "f6dd3e406efd92e25c6daf2ec4331907677cf5c08a69a14737cdd6f04e69e9d3",
+    "test_amendment_03.py": "08bc04b68056dda97a220df98ab96541a08373cab24ee3c15bd12edd45646186",
+    "lean/Wave25C1bCert.lean": "f969d7b1db74d7d93bce859e5d611ba1f6e17dc8fa285b0403f8c8369d77abc6",
     "results/g1_universal_tau41.json": "5163cd374f92b40f8406a0565bc7e8685ecf45a846c3c70c8f0c4eecb9933077",
     "results/g2_base_family.json": "fee6e3d258728020d37b62885fda5bb521615a5ac4d6c32509f0803156956675",
-    "results/g3_fourfold_flux_rank.json": "ab8e1436d343d5613fd6a1aa318ec18011da72d62a0117aebf2c00858a679dce",
+    "results/g3_fourfold_flux_rank.json": "e671417056d5e6e6899a0ffd5f22654a2619a2299d46fd80c806fa472b402834",
     "results/g3_rank2_universal_obstruction.json": "ed9693e795483504b28fa3af0cbf7bcb9d2118a2fc62f1a7cdf1eacb1fe46a9e",
-    "results/g4_quantization_tadpole.json": "143f1312f82bf74cc2f80cb44cf62a0e71aadf0d8bc9e57f0c7864ccfa836350",
-    "results/g4_dp2_dp8_quantization_obstruction.json": "c955ea707cd194180223f0f5268f1e646434504ba0955b30d799cf7e62afd928",
-    "results/g5_lean_status.json": "3b630c66323f136b159c9bd3e4cbb77e402035b3b25e70977883a7c108b4eee6",
-    "figures/c1b_nontoric_z2_escape_summary.png": "80f5d70dc73418f24a7f0c6af4535206fc7b63ea1661edf13cbafe55c043cb60",
-    "figures/c1b_nontoric_z2_escape_summary.pdf": "fd9b0773410b9628980cf9085773c36b96576b0ee1803464d6c96209468e3e7a"
+    "results/g4_quantization_tadpole.json": "5fc613ce3d740505088ecd3288379bcdd53f760806ad66833071f6facf319975",
+    "results/g4_dp2_dp8_quantization_obstruction.json": "1011e2180b1ef46d5538d382e305a1ca0d92030fa659e32ba92b4947a888b6ee",
+    "results/g5_lean_status.json": "d6813282851dc8906654d4bab0fbf658b3157d3b4f43c5c9557138130a91a61a",
+    "figures/c1b_nontoric_z2_escape_summary.png": "118b0400751ceef2b9fe9fc246f8243759d047753bd4c142004d94bd0a241e37",
+    "figures/c1b_nontoric_z2_escape_summary.pdf": "98db2a8c257ce97b0159acf5751d5b95c5e117114bdd16165e680da82972a56d"
   },
   "raw_results_manifest_sha256": {
     "results/g1_universal_tau41.json": "5163cd374f92b40f8406a0565bc7e8685ecf45a846c3c70c8f0c4eecb9933077",
     "results/g2_base_family.json": "fee6e3d258728020d37b62885fda5bb521615a5ac4d6c32509f0803156956675",
-    "results/g3_fourfold_flux_rank.json": "ab8e1436d343d5613fd6a1aa318ec18011da72d62a0117aebf2c00858a679dce",
-    "results/g4_quantization_tadpole.json": "143f1312f82bf74cc2f80cb44cf62a0e71aadf0d8bc9e57f0c7864ccfa836350",
-    "results/g5_lean_status.json": "3b630c66323f136b159c9bd3e4cbb77e402035b3b25e70977883a7c108b4eee6",
-    "results/g6_packaging_status.json": "99664e34fa84bf40fe1f078eb50ef4780963271df51a45d28d25811c7dbd5171"
+    "results/g3_fourfold_flux_rank.json": "e671417056d5e6e6899a0ffd5f22654a2619a2299d46fd80c806fa472b402834",
+    "results/g4_quantization_tadpole.json": "5fc613ce3d740505088ecd3288379bcdd53f760806ad66833071f6facf319975",
+    "results/g5_lean_status.json": "d6813282851dc8906654d4bab0fbf658b3157d3b4f43c5c9557138130a91a61a",
+    "results/g6_packaging_status.json": "485248fcf5d1a60620fe756ca99ba8a557090daf45280f00018a26362fc8968d"
   },
   "headline_metrics": {
     "bases_audited_count": 8,
@@ -105,24 +109,35 @@
     ],
     "symbolic_flat_vertical_flux_rank_bound": 2,
     "symbolic_nonflat_vertical_flux_rank_bound": 3,
-    "exhaustive_dp2_dp8_clean_splits_audited": 1400,
+    "exhaustive_dp2_dp8_systems_screened": 14698,
+    "exhaustive_dp2_dp8_clean_splits_audited": 4254,
     "exhaustive_dp2_dp8_half_int_survivors": 0,
+    "anomaly_completed_robustness_survivors": 0,
+    "anomaly_completed_min_doubled_residue": "3/4220",
+    "pinned_fourfold_cohomology_markings_count": 0,
     "lean_version": "4.36.0",
-    "lean_theorem_count": 32,
-    "lean_axiom_free_theorem_count": 13,
-    "lean_live_mutations_killed": 14,
+    "lean_theorem_count": 34,
+    "lean_axiom_free_theorem_count": 15,
+    "lean_live_mutations_killed": 16,
     "b0_chi_Y4": "3294",
     "b0_G4_squared_algebraic": "2340/1123",
+    "b0_G_perp_sq_over_2": "7605/637864",
     "b0_n_D3_without_hypercharge": "611847/4492",
+    "b0_bounded_coset_residue": "935/4492",
+    "b0_bounded_coset_m_max": 136,
     "b7_chi_over_24": "91",
     "b7_G4_squared_algebraic": "360/77",
+    "b7_G_perp_sq_over_2": "360/6083",
     "b7_n_D3_without_hypercharge": "6827/77",
+    "b7_bounded_coset_residue": "51/77",
+    "b7_bounded_coset_m_max": 88,
     "c2_sq_mod_8_b0_to_b6": 2,
     "c2_sq_mod_8_b7": 0,
     "bases_with_rank_ge_3_vertical_flux": 0
   },
   "open_scope_limits": [
-    "Mixed horizontal+vertical integral classes in H^4(Y4, Z) (e.g. non-empty p-local Nikulin cosets -47/1123 on B0-B4, -359/811 on B5, -172/499 on B6, +1/11 on B7) remain strictly OPEN.",
+    "Mixed horizontal+vertical integral classes in H^4(Y4, Z) in the bounded cosets (935/4492 m<=136 on B0, 2619/3244 m<=116 on B5, 1807/1996 m<=96 on B6, 51/77 m<=88 on B7) and saturated H^4_vert parity remain strictly OPEN.",
+    "No physical H^4(Y4, Z) cohomology marking is pinned in this lane (PINNED_FOURFOLD_COHOMOLOGY_MARKINGS = {}); positive quantization schema classes stay defined for future marked lanes and are disclosed as unreachable here.",
     "Dim-5 proton decay (QQQL/udue) is NOT protected by matter-parity Z_2 (Erratum 25).",
     "Moduli stabilization, Link 3 full pass, Link 4 Gate 5, and C3 Yukawa rank-3 remain strictly OPEN and unclaimed."
   ]

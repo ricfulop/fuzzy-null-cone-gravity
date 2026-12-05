@@ -2,11 +2,12 @@
 
 Works identically in the git worktree and in any .git-less mirror (zero git calls required).
 Modes:
-  --check     Fast (<2s) zero-write audit: D00/D01/D04 custody, live zero-import crosscheck,
-              live Amendment-02 verdict reduction, strict every-leaf handoff match, pdffonts Arial check,
-              and lane-wide hygiene scan.
-  --build-g6  Build results/g6_packaging_status.json and wave25_handoff.json with live every-leaf
-              handoff tamper self-check, then run --check.
+  --check     Fast (<2s) zero-write audit: 9-file D00/D01/D04 custody, 13-file D06/artifact pins,
+              live zero-import 14,698-system crosscheck, live Amendment-03 verdict reduction,
+              strict every-leaf handoff match, pdffonts Arial check, and lane-wide hygiene scan.
+  --build-g6  Pre-validate custody, pins, crosscheck, fonts, and staged handoff in memory/tempdir
+              BEFORE atomically writing results/g6_packaging_status.json and wave25_handoff.json
+              (nickel #9837 pre-write guard), then run --check.
   --full      Regenerate G1, G2-G4, G5 (Lean 4.36.0), figures, G6, and wave25_handoff.json, then run --check.
 """
 from __future__ import annotations
@@ -15,8 +16,11 @@ import argparse
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
+import shutil
 import sys
+import tempfile
 from typing import Any
 
 LANE_DIR = Path(__file__).resolve().parent
@@ -26,40 +30,61 @@ if str(LANE_DIR) not in sys.path:
 import crosscheck_zero_import as xc
 import make_figures as mf
 import verdict as v0
-import verdict_guarded_v2 as vg2
+import verdict_guarded_v3 as vg3
 
-# Acyclically code-pinned D04 frozen files & deterministic G1-G5 / figure SHAs (catches coherent raw+handoff tamper)
-PINNED_D04_AND_ARTIFACT_SHAS: dict[str, str] = {
-    "design_gate_amendment_02.json": "385fac85f456f78ea4b0cced6dabbafc6377fb935d27b62b5db641b9171fb131",
-    "verdict_guarded_v2.py": "c83f5cbe66b0da7c8d6cd910c71abc47a0c6af788cca79641c33ee022f3fdf8f",
-    "test_amendment_02.py": "1c807b8cb6b40ffe685fcfa4142e9273bfccd5486831e0addaaa3c96a66d2c3a",
-    "lean/Wave25C1bCert.lean": "0fb568056e5d1b1797f886aba6fb1904edf86aa76d0e9b8d0238fa193c9dbe5a",
+# Acyclically code-pinned D06 frozen Amendment-03 files & deterministic G1-G5 / figure SHAs
+# (blocks coherent raw+handoff tamper and enforces pre-write validation per nickel #9837)
+PINNED_D06_COMMIT = "1d2f5641d4e31fec65e59b5ed1a1436f26af05e4"
+PINNED_D06_AND_ARTIFACT_SHAS: dict[str, str] = {
+    "design_gate_amendment_03.json": "e541af6ac67acb0f1ec2c0fd0b3411259774bf872055bc90b8ceed70d57c3d2a",
+    "verdict_guarded_v3.py": "f6dd3e406efd92e25c6daf2ec4331907677cf5c08a69a14737cdd6f04e69e9d3",
+    "test_amendment_03.py": "08bc04b68056dda97a220df98ab96541a08373cab24ee3c15bd12edd45646186",
+    "lean/Wave25C1bCert.lean": "f969d7b1db74d7d93bce859e5d611ba1f6e17dc8fa285b0403f8c8369d77abc6",
     "results/g1_universal_tau41.json": "5163cd374f92b40f8406a0565bc7e8685ecf45a846c3c70c8f0c4eecb9933077",
     "results/g2_base_family.json": "fee6e3d258728020d37b62885fda5bb521615a5ac4d6c32509f0803156956675",
-    "results/g3_fourfold_flux_rank.json": "ab8e1436d343d5613fd6a1aa318ec18011da72d62a0117aebf2c00858a679dce",
+    "results/g3_fourfold_flux_rank.json": "e671417056d5e6e6899a0ffd5f22654a2619a2299d46fd80c806fa472b402834",
     "results/g3_rank2_universal_obstruction.json": "ed9693e795483504b28fa3af0cbf7bcb9d2118a2fc62f1a7cdf1eacb1fe46a9e",
-    "results/g4_quantization_tadpole.json": "143f1312f82bf74cc2f80cb44cf62a0e71aadf0d8bc9e57f0c7864ccfa836350",
-    "results/g4_dp2_dp8_quantization_obstruction.json": "c955ea707cd194180223f0f5268f1e646434504ba0955b30d799cf7e62afd928",
-    "results/g5_lean_status.json": "3b630c66323f136b159c9bd3e4cbb77e402035b3b25e70977883a7c108b4eee6",
-    "figures/c1b_nontoric_z2_escape_summary.png": "80f5d70dc73418f24a7f0c6af4535206fc7b63ea1661edf13cbafe55c043cb60",
-    "figures/c1b_nontoric_z2_escape_summary.pdf": "fd9b0773410b9628980cf9085773c36b96576b0ee1803464d6c96209468e3e7a",
+    "results/g4_quantization_tadpole.json": "5fc613ce3d740505088ecd3288379bcdd53f760806ad66833071f6facf319975",
+    "results/g4_dp2_dp8_quantization_obstruction.json": "1011e2180b1ef46d5538d382e305a1ca0d92030fa659e32ba92b4947a888b6ee",
+    "results/g5_lean_status.json": "d6813282851dc8906654d4bab0fbf658b3157d3b4f43c5c9557138130a91a61a",
+    "figures/c1b_nontoric_z2_escape_summary.png": "118b0400751ceef2b9fe9fc246f8243759d047753bd4c142004d94bd0a241e37",
+    "figures/c1b_nontoric_z2_escape_summary.pdf": "98db2a8c257ce97b0159acf5751d5b95c5e117114bdd16165e680da82972a56d",
 }
 
 BANNED_TOKEN_BYTES: bytes = (chr(111) + chr(114) + chr(120)).encode("ascii")
+HOST_PATH_MARKERS: tuple[bytes, ...] = (
+    ("/Us" + "ers/").encode("ascii"),
+    ("fi" + "le:///").encode("ascii"),
+    ("chat_" + "69ed2b2b").encode("ascii"),
+)
 
 
 def _sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _write_json(path: Path, obj: Any) -> str:
-    raw = (json.dumps(obj, indent=2, allow_nan=False) + "\n").encode("utf-8")
-    path.write_bytes(raw)
+def _serialize_json_bytes(obj: Any) -> bytes:
+    return (json.dumps(obj, indent=2, allow_nan=False) + "\n").encode("utf-8")
+
+
+def _atomic_write_bytes(path: Path, raw: bytes) -> str:
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(raw)
+        os.replace(tmp_path, path)
+    finally:
+        if tmp_path.exists():
+            try:
+                tmp_path.unlink()
+            except OSError:
+                pass
     return hashlib.sha256(raw).hexdigest()
 
 
 def check_hygiene(lane_dir: Path) -> list[str]:
-    """Verify zero banned tokens and zero illegal control bytes across all text artifacts."""
+    """Verify zero banned tokens, zero illegal control bytes, and zero host-specific paths lane-wide."""
     errors: list[str] = []
     for p in sorted(lane_dir.rglob("*")):
         if p.is_dir() or "__pycache__" in p.parts or ".pytest_cache" in p.parts:
@@ -70,6 +95,9 @@ def check_hygiene(lane_dir: Path) -> list[str]:
         rel = p.relative_to(lane_dir).as_posix()
         if BANNED_TOKEN_BYTES in raw.lower():
             errors.append(f"Banned token found in {rel}")
+        for marker in HOST_PATH_MARKERS:
+            if marker in raw:
+                errors.append(f"Host-specific path marker {marker.decode('ascii')!r} found in {rel}")
         bad_ctrl = [b for b in raw if (b < 32 and b not in (9, 10)) or b == 127]
         if bad_ctrl:
             errors.append(f"Illegal control byte(s) {bad_ctrl[:3]} found in {rel}")
@@ -112,27 +140,48 @@ def _mutate_leaf_at(obj: Any, path: tuple[Any, ...]) -> Any:
     return mut
 
 
+def _verify_frozen_and_pinned_inputs(lane_dir: Path) -> None:
+    """Verify all 9 frozen D00/D01/D04 files and all 13 code-pinned D06/artifact SHAs."""
+    _, _, _, _, d_errs = vg3.verify_frozen_d00_d01_d04_custody(lane_dir)
+    if d_errs:
+        raise AssertionError(f"Frozen D00/D01/D04 custody failed: {d_errs}")
+
+    for rel, exp_sha in PINNED_D06_AND_ARTIFACT_SHAS.items():
+        p = lane_dir / rel
+        if not p.is_file():
+            raise FileNotFoundError(f"Missing pinned D06/artifact file: {rel}")
+        actual = _sha256_file(p)
+        if actual != exp_sha:
+            raise AssertionError(f"Pinned SHA mismatch on {rel}: expected {exp_sha}, got {actual}")
+
+
 def build_canonical_handoff(
     lane_dir: Path,
     g6_doc: dict[str, Any],
     g6_sha: str,
+    *,
+    gate_dir: Path | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Derive canonical wave25_handoff.json strictly from live Amendment-02 verdict evaluation."""
+    """Derive canonical wave25_handoff.json strictly from live Amendment-03 verdict evaluation."""
+    gdir = gate_dir if gate_dir is not None else lane_dir
     manifest: dict[str, str] = {}
-    for rel in vg2.RAW_RESULT_KEYS:
+    for rel in vg3.RAW_RESULT_KEYS:
         if rel == "results/g6_packaging_status.json":
             manifest[rel] = g6_sha
         else:
             manifest[rel] = _sha256_file(lane_dir / rel)
 
-    verdict_res = vg2.evaluate_from_result_files_v2(manifest, lane_dir, gate_dir=lane_dir)
+    verdict_res = vg3.evaluate_from_result_files_v3(manifest, lane_dir, gate_dir=gdir)
     if not verdict_res.get("gate_ok") or verdict_res.get("overall_verdict") == "GATE_ERROR":
-        raise RuntimeError(f"Amendment-02 verdict evaluation failed: {verdict_res.get('errors')}")
+        raise RuntimeError(f"Amendment-03 verdict evaluation failed: {verdict_res.get('errors')}")
 
-    amend2 = v0.strict_load_file(lane_dir / "design_gate_amendment_02.json")
+    amend3 = v0.strict_load_file(gdir / "design_gate_amendment_03.json")
     g3 = v0.strict_load_file(lane_dir / "results" / "g3_fourfold_flux_rank.json")
     g4 = v0.strict_load_file(lane_dir / "results" / "g4_quantization_tadpole.json")
+    g4w = v0.strict_load_file(lane_dir / "results" / "g4_dp2_dp8_quantization_obstruction.json")
     g5 = v0.strict_load_file(lane_dir / "results" / "g5_lean_status.json")
+    dp_scan = g4w["exhaustive_dp2_dp8_scan"]
+    rob = dp_scan["anomaly_completed_robustness_note"]
 
     handoff: dict[str, Any] = {
         "schema_version": 1,
@@ -144,12 +193,13 @@ def build_canonical_handoff(
         "probe_grades": verdict_res["derived_summary"]["probe_grades"],
         "derived_summary": verdict_res["derived_summary"],
         "frozen_custody_commits": {
-            "D00": amend2["frozen_d00_commit"],
-            "D01": amend2["frozen_d01_commit"],
-            "D04": "55d77bbdfb2c6fe289323ac6272b4d6b790330ad",
+            "D00": amend3["frozen_d00_commit"],
+            "D01": amend3["frozen_d01_commit"],
+            "D04": amend3["frozen_d04_commit"],
+            "D06": PINNED_D06_COMMIT,
         },
-        "frozen_d00_d01_file_sha256": dict(amend2["frozen_d00_d01_file_sha256"]),
-        "d04_and_artifact_sha256": dict(PINNED_D04_AND_ARTIFACT_SHAS),
+        "frozen_d00_d01_d04_file_sha256": dict(amend3["frozen_d00_d01_d04_file_sha256"]),
+        "d06_and_artifact_sha256": dict(PINNED_D06_AND_ARTIFACT_SHAS),
         "raw_results_manifest_sha256": manifest,
         "headline_metrics": {
             "bases_audited_count": 8,
@@ -159,18 +209,28 @@ def build_canonical_handoff(
             "bases_clearing_quarter_shift_integral_chi_over_24": ["B7_BlL4_BlL3_B0_dP4_FlatOptB"],
             "symbolic_flat_vertical_flux_rank_bound": 2,
             "symbolic_nonflat_vertical_flux_rank_bound": 3,
+            "exhaustive_dp2_dp8_systems_screened": dp_scan["total_systems_screened"],
             "exhaustive_dp2_dp8_clean_splits_audited": g4["exhaustive_dp2_dp8_clean_splits_audited"],
             "exhaustive_dp2_dp8_half_int_survivors": g4["exhaustive_dp2_dp8_half_int_survivors"],
+            "anomaly_completed_robustness_survivors": rob["half_int_tadpole_survivors"],
+            "anomaly_completed_min_doubled_residue": rob["min_doubled_residue_distance"],
+            "pinned_fourfold_cohomology_markings_count": len(vg3.PINNED_FOURFOLD_COHOMOLOGY_MARKINGS),
             "lean_version": g5["lean_version"],
             "lean_theorem_count": g5["theorem_count"],
             "lean_axiom_free_theorem_count": g5["axiom_free_theorem_count"],
             "lean_live_mutations_killed": g5["live_mutations_killed"],
             "b0_chi_Y4": "3294",
             "b0_G4_squared_algebraic": "2340/1123",
+            "b0_G_perp_sq_over_2": "7605/637864",
             "b0_n_D3_without_hypercharge": "611847/4492",
+            "b0_bounded_coset_residue": "935/4492",
+            "b0_bounded_coset_m_max": 136,
             "b7_chi_over_24": "91",
             "b7_G4_squared_algebraic": "360/77",
+            "b7_G_perp_sq_over_2": "360/6083",
             "b7_n_D3_without_hypercharge": "6827/77",
+            "b7_bounded_coset_residue": "51/77",
+            "b7_bounded_coset_m_max": 88,
             "c2_sq_mod_8_b0_to_b6": 2,
             "c2_sq_mod_8_b7": 0,
             "bases_with_rank_ge_3_vertical_flux": sum(
@@ -178,7 +238,8 @@ def build_canonical_handoff(
             ),
         },
         "open_scope_limits": [
-            "Mixed horizontal+vertical integral classes in H^4(Y4, Z) (e.g. non-empty p-local Nikulin cosets -47/1123 on B0-B4, -359/811 on B5, -172/499 on B6, +1/11 on B7) remain strictly OPEN.",
+            "Mixed horizontal+vertical integral classes in H^4(Y4, Z) in the bounded cosets (935/4492 m<=136 on B0, 2619/3244 m<=116 on B5, 1807/1996 m<=96 on B6, 51/77 m<=88 on B7) and saturated H^4_vert parity remain strictly OPEN.",
+            "No physical H^4(Y4, Z) cohomology marking is pinned in this lane (PINNED_FOURFOLD_COHOMOLOGY_MARKINGS = {}); positive quantization schema classes stay defined for future marked lanes and are disclosed as unreachable here.",
             "Dim-5 proton decay (QQQL/udue) is NOT protected by matter-parity Z_2 (Erratum 25).",
             "Moduli stabilization, Link 3 full pass, Link 4 Gate 5, and C3 Yukawa rank-3 remain strictly OPEN and unclaimed.",
         ],
@@ -191,7 +252,6 @@ def verify_handoff_strict(candidate: Any, canonical: dict[str, Any]) -> tuple[bo
     if not isinstance(candidate, dict):
         return False, "handoff must be JSON object"
     if candidate != canonical:
-        # Locate first mismatch for diagnostics
         c_keys = set(candidate.keys())
         e_keys = set(canonical.keys())
         if c_keys != e_keys:
@@ -216,17 +276,23 @@ def run_every_leaf_handoff_tamper_audit(canonical: dict[str, Any]) -> tuple[int,
 
 
 def build_g6_and_handoff(lane_dir: Path | None = None) -> dict[str, Any]:
-    """Generate results/g6_packaging_status.json and wave25_handoff.json with live self-verification."""
+    """Pre-validate custody, pins, crosscheck, fonts, and staged handoff BEFORE touching disk (nickel #9837)."""
     ldir = lane_dir if lane_dir is not None else LANE_DIR
+
+    # 1. Pre-write validation BEFORE modifying any file on disk!
+    _verify_frozen_and_pinned_inputs(ldir)
     xcheck = xc.run_crosscheck(ldir)
+    if xcheck.get("zero_import_crosscheck_pass") is not True:
+        raise AssertionError("Zero-import crosscheck failed before G6 publication")
+
     pdf_path = ldir / "figures" / "c1b_nontoric_z2_escape_summary.pdf"
     png_path = ldir / "figures" / "c1b_nontoric_z2_escape_summary.png"
     arial_ok, pdf_fonts = mf.verify_pdf_arial_only(pdf_path)
     if not arial_ok:
         raise AssertionError(f"PDF font check failed: {pdf_fonts}")
 
-    # Two-pass fixed point so every_leaf_handoff_tamper_pass & leaf count are live-measured on the final handoff!
-    g6_path = ldir / "results" / "g6_packaging_status.json"
+    png_sha = _sha256_file(png_path)
+    pdf_sha = _sha256_file(pdf_path)
 
     def _make_g6(leaf_count: int, leaf_rejected: int) -> dict[str, Any]:
         return {
@@ -236,9 +302,9 @@ def build_g6_and_handoff(lane_dir: Path | None = None) -> dict[str, Any]:
             "zero_import_crosscheck_pass": bool(xcheck["zero_import_crosscheck_pass"]),
             "crosscheck_summary": xcheck,
             "figure_png_path": "figures/c1b_nontoric_z2_escape_summary.png",
-            "figure_png_sha256": _sha256_file(png_path),
+            "figure_png_sha256": png_sha,
             "figure_pdf_path": "figures/c1b_nontoric_z2_escape_summary.pdf",
-            "figure_pdf_sha256": _sha256_file(pdf_path),
+            "figure_pdf_sha256": pdf_sha,
             "figure_arial_only_pass": bool(arial_ok),
             "figure_pdf_fonts": pdf_fonts,
             "every_leaf_handoff_tamper_pass": (leaf_count > 0 and leaf_rejected == leaf_count),
@@ -253,24 +319,43 @@ def build_g6_and_handoff(lane_dir: Path | None = None) -> dict[str, Any]:
             "c3_yukawa_rank3_claimed": False,
         }
 
-    # Pass 1: provisional write to measure exact leaf count of canonical handoff
-    g6_p1 = _make_g6(1, 1)
-    g6_sha_p1 = _write_json(g6_path, g6_p1)
-    handoff_p1, _ = build_canonical_handoff(ldir, g6_p1, g6_sha_p1)
-    n_leaves, n_rej = run_every_leaf_handoff_tamper_audit(handoff_p1)
-    assert n_leaves > 50 and n_rej == n_leaves
+    # 2. Stage Pass 1 & Pass 2 completely inside an isolated temporary directory so disk stays untouched on any error
+    with tempfile.TemporaryDirectory(prefix="c1b_g6_stage_") as td:
+        stage_dir = Path(td)
+        stage_res = stage_dir / "results"
+        stage_res.mkdir(parents=True, exist_ok=True)
+        for p in (ldir / "results").glob("*.json"):
+            if p.name != "g6_packaging_status.json":
+                shutil.copy2(p, stage_res / p.name)
+        stage_g6 = stage_res / "g6_packaging_status.json"
 
-    # Pass 2: final write with exact live-measured leaf count and re-verify fixed point
-    g6_final = _make_g6(n_leaves, n_rej)
-    g6_sha_final = _write_json(g6_path, g6_final)
-    handoff_final, verdict_res = build_canonical_handoff(ldir, g6_final, g6_sha_final)
-    n_leaves2, n_rej2 = run_every_leaf_handoff_tamper_audit(handoff_final)
-    assert n_leaves2 == n_leaves and n_rej2 == n_leaves2
-    handoff_sha = _write_json(ldir / "wave25_handoff.json", handoff_final)
+        # Pass 1: provisional write in staging dir to measure exact leaf count
+        g6_p1 = _make_g6(1, 1)
+        g6_p1_bytes = _serialize_json_bytes(g6_p1)
+        stage_g6.write_bytes(g6_p1_bytes)
+        g6_sha_p1 = hashlib.sha256(g6_p1_bytes).hexdigest()
+        handoff_p1, _ = build_canonical_handoff(stage_dir, g6_p1, g6_sha_p1, gate_dir=ldir)
+        n_leaves, n_rej = run_every_leaf_handoff_tamper_audit(handoff_p1)
+        assert n_leaves > 50 and n_rej == n_leaves
+
+        # Pass 2: final fixed-point write in staging dir and verify
+        g6_final = _make_g6(n_leaves, n_rej)
+        g6_final_bytes = _serialize_json_bytes(g6_final)
+        stage_g6.write_bytes(g6_final_bytes)
+        g6_sha_final = hashlib.sha256(g6_final_bytes).hexdigest()
+        handoff_final, verdict_res = build_canonical_handoff(stage_dir, g6_final, g6_sha_final, gate_dir=ldir)
+        n_leaves2, n_rej2 = run_every_leaf_handoff_tamper_audit(handoff_final)
+        assert n_leaves2 == n_leaves and n_rej2 == n_leaves2
+        handoff_bytes = _serialize_json_bytes(handoff_final)
+
+    # 3. Only after ALL validation & staging passes, atomically publish G6 status & handoff to disk
+    g6_sha_disk = _atomic_write_bytes(ldir / "results" / "g6_packaging_status.json", g6_final_bytes)
+    handoff_sha_disk = _atomic_write_bytes(ldir / "wave25_handoff.json", handoff_bytes)
+    assert g6_sha_disk == g6_sha_final
 
     return {
-        "g6_sha256": g6_sha_final,
-        "handoff_sha256": handoff_sha,
+        "g6_sha256": g6_sha_disk,
+        "handoff_sha256": handoff_sha_disk,
         "overall_verdict": verdict_res["overall_verdict"],
         "handoff_leaves_tested": n_leaves2,
         "handoff_leaves_rejected": n_rej2,
@@ -278,24 +363,13 @@ def build_g6_and_handoff(lane_dir: Path | None = None) -> dict[str, Any]:
 
 
 def check_all(lane_dir: Path | None = None) -> dict[str, Any]:
-    """Fast (<2s) zero-write complete custody + live recomputation + handoff + hygiene audit."""
+    """Fast (~2s) zero-write complete custody + live recomputation + handoff + hygiene audit."""
     ldir = lane_dir if lane_dir is not None else LANE_DIR
 
-    # 1. Verify all 6 frozen D00 + D01 files
-    _, _, _, d00_errs = vg2.verify_frozen_d00_d01_custody(ldir)
-    if d00_errs:
-        raise AssertionError(f"Frozen D00/D01 custody failed: {d00_errs}")
+    # 1 & 2. Verify all 9 frozen D00/D01/D04 files and all 13 code-pinned D06/artifact SHAs
+    _verify_frozen_and_pinned_inputs(ldir)
 
-    # 2. Verify all code-pinned D04 & deterministic G1-G5 / figure SHAs (blocks coherent raw+handoff tamper)
-    for rel, exp_sha in PINNED_D04_AND_ARTIFACT_SHAS.items():
-        p = ldir / rel
-        if not p.is_file():
-            raise FileNotFoundError(f"Missing pinned D04/artifact file: {rel}")
-        actual = _sha256_file(p)
-        if actual != exp_sha:
-            raise AssertionError(f"Pinned SHA mismatch on {rel}: expected {exp_sha}, got {actual}")
-
-    # 3. Live independent zero-import crosscheck (recomputes 12 pins, 8 bases, 1,400 splits, Lean status)
+    # 3. Live independent zero-import crosscheck (12 pins, 9 frozen files, 8 bases, 14,698 systems, Lean)
     xcheck = xc.run_crosscheck(ldir)
     assert xcheck["zero_import_crosscheck_pass"] is True
 
@@ -304,11 +378,10 @@ def check_all(lane_dir: Path | None = None) -> dict[str, Any]:
     if not arial_ok:
         raise AssertionError(f"PDF font verification failed: {pdf_fonts}")
 
-    # 5. Live Amendment-02 verdict reduction & strict canonical handoff comparison
+    # 5. Live Amendment-03 verdict reduction & strict canonical handoff comparison
     g6_path = ldir / "results" / "g6_packaging_status.json"
     g6_doc = v0.strict_load_file(g6_path)
     g6_sha = _sha256_file(g6_path)
-    # Cross-check live G6 fields against freshly recomputed crosscheck, figure SHAs, fonts, and leaf count
     png_sha = _sha256_file(ldir / "figures" / "c1b_nontoric_z2_escape_summary.png")
     pdf_sha = _sha256_file(ldir / "figures" / "c1b_nontoric_z2_escape_summary.pdf")
     if g6_doc.get("crosscheck_summary") != xcheck:
@@ -335,7 +408,7 @@ def check_all(lane_dir: Path | None = None) -> dict[str, Any]:
     if not ok:
         raise AssertionError(f"wave25_handoff.json verification failed: {msg}")
 
-    # 6. Lane-wide hygiene scan (zero banned tokens, zero control bytes)
+    # 6. Lane-wide hygiene scan (zero banned tokens, zero control bytes, zero host paths)
     hyg_errs = check_hygiene(ldir)
     if hyg_errs:
         raise AssertionError(f"Hygiene check failed: {hyg_errs}")
@@ -343,9 +416,10 @@ def check_all(lane_dir: Path | None = None) -> dict[str, Any]:
     return {
         "check_pass": True,
         "overall_verdict": verdict_res["overall_verdict"],
-        "d00_d01_frozen_verified": 6,
-        "d04_artifacts_verified": len(PINNED_D04_AND_ARTIFACT_SHAS),
-        "zero_import_splits_verified": xcheck["exhaustive_dp2_dp8_splits_recomputed"],
+        "d00_d01_d04_frozen_verified": 9,
+        "d06_artifacts_verified": len(PINNED_D06_AND_ARTIFACT_SHAS),
+        "zero_import_systems_screened": xcheck["exhaustive_dp2_dp8_systems_screened"],
+        "zero_import_clean_splits_verified": xcheck["exhaustive_dp2_dp8_chirality_clean_recomputed"],
         "figure_pdf_fonts": pdf_fonts,
         "handoff_sha256": _sha256_file(ldir / "wave25_handoff.json"),
     }
@@ -370,7 +444,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Wave 25 C1b deterministic reproduction and custody check.")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--check", action="store_true", help="Fast zero-write custody, crosscheck, and handoff audit.")
-    group.add_argument("--build-g6", action="store_true", help="Build G6 status and wave25_handoff.json, then verify.")
+    group.add_argument("--build-g6", action="store_true", help="Pre-validate, build G6 & wave25_handoff.json, then verify.")
     group.add_argument("--full", action="store_true", help="Full deterministic regeneration of G1-G6, then verify.")
     args = parser.parse_args()
 
