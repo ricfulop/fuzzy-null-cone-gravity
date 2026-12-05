@@ -55,6 +55,28 @@ Tier labels: dimension-4 R-parity violation is forbidden by the exact Z2, while 
 
 `python3 -B reproduce.py --check` re-runs every stage from scratch and compares the output with the committed JSON. Local wall time is about 2 minutes, single process.
 
+## Checks
+
+- `python3 -B -m pytest -p no:cacheprovider -W error tests/`: 14 passed, 0 failed, 0 skipped, 0 warnings. The suite has:
+  - strict JSON loads and P4/P4b recompute;
+  - local-number, anomaly, solution and determinant checks against the committed rows;
+  - 2 Python mutation tests (wrong 10 orientation, wrong node number);
+  - a tamper test that changes every leaf of handoff.json;
+  - a Lean cleanliness test and 5 live Lean mutations.
+  - A teardown fixture deletes `__pycache__` and `.pyc` files.
+- `lean/C1Certificate.lean`: Lean 4.36.0, pure Init, 19 theorems, 0 sorry, no native_decide. Axioms are a subset of {propext, Quot.sound}. It certifies:
+  - the P2 hypercharge lemma arithmetic;
+  - the P4b counts;
+  - the chi(Y4) divisibility facts;
+  - the vertical no-go;
+  - the local numbers and gauge coefficients;
+  - the 3x3 determinant and solution;
+  - G4^2;
+  - non-integrality of n_D3 for every hypercharge square 12k^2/5 or 60k^2;
+  - the half-shift parity.
+- `python3 -B handoff_check.py` regenerates handoff.json from the stage outputs and file hashes, then compares.
+- Independent audit X-C1-P5a (@swift-pumice fc3e145, Chow ring with no localization) reproduces chi(Y4) = 3294, pi_*(c2) = 12 Kbar and the transversal vertical rank 2. It also finds every vertical c2.D_a.D_b even while chi/24 = 549/4, so G4 + c2/2 needs a half shift. The P5 algebraic point fails a weaker condition: n_D3 is not even in (1/2)Z.
+
 ## Honest Open Limits
 
 1. **Mixed integral classes.** H^4(Y, Z) is not the orthogonal sum of its vertical, remainder and horizontal projections. A class with fractional vertical part and compensating horizontal part could in principle carry these chiralities with integral n_D3. Settling this needs the integral lattice and the (2,2) Hodge locus, which are not computed.
