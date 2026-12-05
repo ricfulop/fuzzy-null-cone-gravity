@@ -59,3 +59,12 @@ def test_grade_mutation_changes_verdict(monkeypatch):
         return d
     monkeypatch.setattr(FV, "load", fake)
     assert FV.run()["verdict"] == "REJECTED"
+
+
+def test_strict_json_refuses_overflow_nan_and_duplicates():
+    import pytest
+    import strict_json
+    for doc in ('[1e999]', '{"a": -1e999}', '[NaN]', '[Infinity]', '{"a": 1, "a": 2}', '[{"b": 0, "b": 0}]'):
+        with pytest.raises(ValueError):
+            strict_json.loads(doc)
+    assert strict_json.loads('{"a": [1, 2.5, -3e-7, 1.7976931348623157e308]}') == {"a": [1, 2.5, -3e-7, 1.7976931348623157e308]}
