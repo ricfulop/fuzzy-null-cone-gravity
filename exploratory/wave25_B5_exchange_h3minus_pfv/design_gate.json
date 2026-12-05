@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN",
+  "track": "wave25_B5_exchange_h3minus_pfv",
+  "title": "Link 3 Route b Complement: H3- Sublattice PFV (L_true=32) on ks_h60_4 and h11->0 Lattice-Exchange Orientifold Screen on B2 All-Even Champions",
+  "frozen_before_any_sweep": true,
+  "base_commit": "70cee3f",
+  "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD exits 1",
+  "goal_alignment": {
+    "core_link": "Link 3 (C1 + C2, Erratum 36)",
+    "mechanism": "Tests whether either (a) the rank-8 h21-=3 H3- sublattice of ks_h60_4_a4c5f7b3b568 under @prism's certified t=(1,1,1,1) orientifold (L_true=32) hosts an LCS-compatible all-even PFV + SU(7)xSO(3) margin, or (b) GL(4,Z) lattice-exchange involutions (h11->0, c0 invariant at LCS) open smooth O5-free orientifolds + symmetric-cone PFVs + exchanged dPn Mukai-FI survival on ks_h60_4_a4c5f7b3b568 and ks_h61_4_2f7f7313ad51."
+  },
+  "disjoint_from": [
+    "@prism B1 (2c03724): strictly h11-=0 single-parity coordinate sign-flips across small-h21 catalog",
+    "@pulsar B2 (48f903c/9b0115f): covering h21=4 PFV enumeration without H3- or GL(4,Z) exchange projection",
+    "@torus B3 (a0af55f): Parquet Hodge census & replay harness",
+    "@swift-vertex B4 (2b35604): MMNS orome/aule/manwe other-chamber P2 FRSTs",
+    "24K/X24K (orome a2), 24N (Iwasawa), @helix C1 (Z2 bisection), @swift-basalt C2a, @boron C2b"
+  ],
+  "targets": {
+    "primary_champions": [
+      "ks_h60_4_a4c5f7b3b568",
+      "ks_h61_4_2f7f7313ad51"
+    ],
+    "secondary_b2_pfv_cohort": [
+      "ks_h60_4_c63640a8080b",
+      "ks_h60_4_f81a935fa423",
+      "ks_h60_4_95bfa78f9408",
+      "ks_h61_4_b48650a8b309"
+    ]
+  },
+  "inputs_pinned": {
+    "b2_stage1_pfv_results": {
+      "commit": "48f903c",
+      "path": "exploratory/wave25_B2_ks_pfv_chirality/stage1_pfv_results.json",
+      "sha256": "de5a7a8efadb7baf43b19c8c50b7ccf378a2f5c89cc83175661355896b8fd4df"
+    },
+    "b1_orientifold_code": {
+      "commit": "2c03724",
+      "path": "exploratory/wave25_B1_ks_geom_fi_screen/orientifold_b1.py",
+      "sha256": "86654eceef079d4f67025aee6650e7576a544795052898d45b0c0edcc236a960"
+    }
+  },
+  "stages": {
+    "B5_1_dual_and_gl4z_involutions": {
+      "description": "Reconstruct N-lattice dual polytopes from vertices_M; verify @prism t=(1,1,1,1) L_true=32 on ks_h60_4; enumerate all GL(4,Z) lattice involutions g^2=I (g != +-I) on both champions and all 4 secondary polytopes.",
+      "pass_condition": "Exact dual point counts (69 for h60, 70 for h61) and all Z2 automorphisms (11 nontrivial on ks_h60_4, 5 nontrivial on ks_h61_4) verified."
+    },
+    "B5_2_h3_minus_and_lcs_compatibility": {
+      "description": "Evaluate (a) LCS compatibility of c0=0 (t=(1,1,1,1) odd-P locus on ks_h60_4) and H3- sublattice intersection with the 248 B2 PFVs + bounded exact H3- PFV search at Q <= 32; (b) for each GL(4,Z) exchange involution g, compute symmetric mirror Kähler cone (g_tilde*p = p), exact (h11_+, h11_-, h21_+, h21_-), O7/O5/O3 loci on symmetric FRSTs, and exact all-even/mixed symmetric PFVs with 0 < Q <= L_true.",
+      "pass_condition": "Complete classification of LCS compatibility, symmetric Kähler cone emptiness/non-emptiness, O5-freeness, and exact PFV counts across all involutions."
+    },
+    "B5_3_quiver_condenser_and_mukai": {
+      "description": "For any surviving exchange orientifold with smooth O5-free O-planes and Q <= L_true PFVs, check isolated P2/dP1 or exchanged-dPn Mukai-FI admissibility, neutral condenser rank >= h11_+ - r_eff, and SU(7)xSO(3) quiver margin Q_PFV + 11/4 <= L_true.",
+      "pass_condition": "Exact neutral rank, Mukai-FI/exchange admissibility, and quiver tadpole margin verified for every survivor (or zero-survivor obstruction certified)."
+    },
+    "B5_4_lean": {
+      "description": "Pure-Init Lean 4.36.0 formalization of GL(4,Z) involution g^2=I trace/eigenspace Lefschetz arithmetic, L_true = (2+h11+h21)/2 - h21_+ (32 vs 33), c0=0 LCS parity obstruction, and representative symmetric PFV/tadpole inequalities (0 sorry, >=4 live mutations).",
+      "pass_condition": "Lean compiles cleanly with 0 warnings, 0 sorry, allowed axioms only, and all >=4 live mutations fail."
+    }
+  },
+  "verdict_rules": {
+    "stage_grades": ["PASS", "FAIL", "OPEN"],
+    "overall_classes": [
+      "EXCHANGE_PFV_CHIRAL_HIT",
+      "H3_MINUS_SURVIVOR_ONLY",
+      "OBSTRUCTED_BOTH_MECHANISMS",
+      "INCOMPLETE"
+    ],
+    "logic": [
+      "INCOMPLETE if any stage missing/OPEN or B5_4_lean == FAIL",
+      "EXCHANGE_PFV_CHIRAL_HIT if exchange_hit_found and all B5_1..B5_4 == PASS",
+      "H3_MINUS_SURVIVOR_ONLY if not exchange_hit_found and h3_minus_lcs_hit_found and B5_4_lean == PASS",
+      "OBSTRUCTED_BOTH_MECHANISMS otherwise"
+    ]
+  },
+  "hygiene": {
+    "remote_spend_usd": 0,
+    "max_threads": 2,
+    "load_limit": 24.0,
+    "rfc8259_strict_json": true,
+    "arial_only_300dpi_figures": true,
+    "no_banned_token": true
+  }
+}
