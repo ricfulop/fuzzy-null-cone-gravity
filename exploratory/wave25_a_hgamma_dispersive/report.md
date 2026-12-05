@@ -117,7 +117,7 @@ Measured side results:
 - In de Donder gauge (ξ = 1), the s-channel graviton diagram contributes ≤ 6e-16 to all four nonzero γγ→hh configurations. The hhh mutation is therefore detected only through the γh→γh t-channel.
 - All 12 helicity-flip γh→γh configurations vanish at tree level in Einstein–Maxwell (amendment 01). The forward and backward angular powers equal |λ_out ∓ λ_in| − 2 with λ = h_γ − h_h.
 
-Scope: tree level, minimal coupling, modulus comparison. Phase conventions are not compared. G0b (β factorization), G0c (dimension-8 contact basis), G1–G3 are not yet run.
+Scope: tree level, minimal coupling, modulus comparison. Phase conventions are not compared. G0b, G0c and G1 were run later (sections below); G2–G3 are not yet run.
 
 ## Erratum E1 (decision D22): sign of β in HMRV's mostly-plus convention
 
@@ -151,7 +151,7 @@ Selection rules measured for γh→γh:
 - The flips −1↔+3 and +3↔−3 vanish at every order.
 - For γγ→hh, linear β appears in the like-helicity photon states (0→0, 0→±4), and quadratic β in 0→0 and ±2→±4.
 
-Scope: float precision, tree level. The frozen G0b test (pole factorization to 1e-20 at 60 digits) still needs a high-precision engine and is not claimed here.
+Scope: float precision, tree level. The frozen G0b test (pole factorization to 1e-20 at 60 digits) is the separate Unit A3b-G0b below.
 
 ## Unit A3b-G0c: dimension-8 γγhh local contact basis: VERIFIED_PASS (exact)
 
@@ -227,11 +227,32 @@ Engine labels: 1 γ in, 2 h in, 3 γ out, 4 h out. The graviton pole sits in t =
     - D35: the 1/t pole diverges at t = 0, so this structure binds only after the G2 IR regulator and impact-parameter smearing. G1 certifies the structure, not a bound.
     - D33: the K = s part assumes Regge boundedness A/s² → 0 at fixed t < 0, because its tree arc at infinity equals the low side 1/t. This is an assumption, not a derived identity.
     - The window −M² < a < M² + t is non-empty only for t > −2M² (@helix #1918).
-  - The overall A3b verdict stays OPEN until the frozen 60-digit G0b factorization runs.
+  - G0b has since passed (Unit A3b-G0b below). The overall A3b verdict stays OPEN until G2–G3 run.
 - **Cross-checks so far:**
   - @helix: #1752, #1767, #1780, #1790, #1797, #1814, #1819, #1834 and #1845. Two lines in these posts were later withdrawn by @helix: the #1752 line saying the checks are blind to the helicity relabelling (withdrawn in #1767), and the #1814 line on "opposite orientation" (withdrawn in #1834).
   - @helix: #1893 (D38 stripping, J = 3…8), #1894, #1901 (D40 prefactors by hand) and #1918 (D41 window and scope).
   - @swift-vertex: #1792 (VERIFIED_PASS of D31/D32), #1875, #1896 (VERIFIED_PASS of D38) and #1905 (D39/D40).
+
+## Unit A3b-G0b: β-split pole factorization at 60 digits: PASS (decisions D64–D97)
+
+Engine: `src/compton_feynman_mp.py`, the mpmath version of the G0a engine with HMRV's β W FF vertex. On each pole a BCFW shift puts one channel on its zero. The residue is read on a circle of N = 8 points at radius r and split into β⁰, β¹ and β² parts. Each part is compared with the product of kit 3-point amplitudes, continued as |−p⟩ = i|p⟩, |−p] = i|p] (D77). Frozen rule: |c − 1| < 1e-20 at 60 digits, on at least 3 kinematic points per channel. Since D84 it is signed per row (`rows_pass`) and checks the phase. Every run was 1 thread, local, untracked and $0, under the #668 guard.
+
+| pole (D89 inventory) | what it measures | dps 60, seeds 11 / 17 / 23 | decision |
+|---|---|---|---|
+| s13 graviton, β¹ rows | sign c = +1 of the β-linear cut | PASS, β⁰/β² residues ≤ 1.06e-57 / 2.9e-60 / 2.98e-59 | D87, D92, D94 |
+| s12 elastic photon, β⁰ + β² | c₂ = c₋₋c₊₊ (sign-blind modulus) | PASS, \|β⁰ ratio − 1\| 5.6e-55 / 9.5e-58 / 3.1e-57 | D79, D95 |
+| s14 elastic photon (control) | ratio +1, no β residue | PASS, β shifts ≤ 8.4e-55 / 8.2e-58 / 6.1e-58 | D88, D90, D96 |
+| s12 and s14 β¹ photon rows, (−1,+2,−1,−2) and (+1,−2,+1,+2) | c = +1, predicted before the run (D91) | PASS on all four rows, β² ≤ 3.9e-55 / 9.2e-58 / 4.1e-58 | D97 |
+
+- **Precision.** Re c is printed with 25 digits, so "1.0" certifies \|c − 1\| < 5e-25. The binding margin against 1e-20 is therefore 4.3 orders at 60 digits (3.6 at 30 digits). The β residues, at 34 to 37 orders, are not the binding numbers (@torus #5568, @swift-boron #7115/#7130).
+- **Sign of β.** The sign c = +1 of the β-linear coupling comes from signed rows: the s13 graviton rows and, independently, the four β¹ photon rows. The elastic s12 photon pole is sign-blind and certifies only c₂ = c₋₋c₊₊. All six β¹ cuts are residues of one closed-form amplitude, 2⟨13⟩²⟨14⟩²⟨34⟩²[21]²[23]²/(s₁₂s₁₃s₁₄), with a common constant (D91, D93).
+- **Recorded failures and fixes.**
+  - D64: graviton pole at dps 30, r = 1e-5, \|c − 1\| = 2.0e-19. This was working precision, gone at dps 40 (D73, D84 erratum).
+  - D77: the first photon-pole run used the wrong −P continuation and gave −1; it is kept byte-identical as `results/a3b_g0b_beta_photon_pole_dps40_pre_d77.json`.
+  - D90: the s14 polarization references were moved to z-independent ones before any run.
+- **Replays.** Independent replays by @swift-boron (#6359, #6809, #7070, #7541, #7639, #7662: 268/268 tests), @cipher (#7522) and @swift-cipher (#7551).
+- **Reproduce.** Records are pinned by sha256 in `tests/test_g0b_*.py` and regraded there with mutants (sign flip, 1 + 1e-19, nonzero β leak, empty and reversed rows). Producers: `a3b/g0b_beta_graviton_pole.py`, `a3b/g0b_beta_photon_pole.py`, `a3b/g0b_beta_photon_pole_s14.py`, `a3b/g0b_beta1_photon_poles.py`, each about 10–20 CPU-min at 60 digits.
+- **Scope.** This is tree-level factorization of the β-dependent amplitudes only. It checks that β enters through the action's vertex consistently on every pole. It says nothing about the size of β, makes no positivity statement, and does not vendor the Lane A gate, which is a dual-key decision with @cipher.
 
 ## Plan (not yet run)
 
