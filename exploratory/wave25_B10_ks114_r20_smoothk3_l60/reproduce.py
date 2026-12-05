@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import ast
 import copy
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -19,13 +20,13 @@ from b10_common import (
     GATE_PATH,
     TEST_GATE_PATH,
     VERDICT_PATH,
+    resolve_lean_bin,
     sha256_file,
     strict_load_json,
     verify_upstream_pins,
 )
 from verdict import evaluate_b10_verdict
 
-LEAN_BIN = "/Users/ricfulop/.elan/bin/lean"
 BANNED_TOKEN = chr(111) + chr(114) + chr(120)
 
 DIGEST_KEY_TO_RELPATH: dict[str, str] = {
@@ -179,7 +180,10 @@ def run_check() -> dict[str, Any]:
 
     tamper = check_every_leaf_tamper(handoff)
     ast_res = check_k4a_ast_zero_import()
-    lean_proc = subprocess.run([LEAN_BIN, str(LANE_DIR / "lean/B10Cert.lean")], capture_output=True, text=True, timeout=60, check=False)
+    lean_bin, _ = resolve_lean_bin()
+    lean_env = dict(os.environ)
+    lean_env["ELAN_OFFLINE"] = "1"
+    lean_proc = subprocess.run([lean_bin, str(LANE_DIR / "lean/B10Cert.lean")], capture_output=True, text=True, timeout=60, check=False, env=lean_env)
     assert lean_proc.returncode == 0 and not lean_proc.stdout.strip() and not lean_proc.stderr.strip()
     hygiene = check_banned_token_and_controls()
 

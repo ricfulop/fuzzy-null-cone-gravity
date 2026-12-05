@@ -2,16 +2,32 @@
 
 from __future__ import annotations
 
+import os
+import stat
+import struct
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
+
+import pytest
 
 LANE_DIR = Path(__file__).resolve().parent
 if str(LANE_DIR) not in sys.path:
     sys.path.insert(0, str(LANE_DIR))
 
-from b10_common import D00_FROZEN_SHAS, GATE_PATH, TEST_GATE_PATH, VERDICT_PATH, sha256_file, strict_load_json, verify_upstream_pins
+from b10_common import (
+    D00_FROZEN_SHAS,
+    GATE_PATH,
+    TEST_GATE_PATH,
+    VERDICT_PATH,
+    resolve_lean_bin,
+    sha256_file,
+    strict_load_json,
+    verify_upstream_pins,
+)
 from reproduce import check_banned_token_and_controls, check_every_leaf_tamper, check_k4a_ast_zero_import, run_check
+from task_k5_figure_and_handoff import make_figure
 from verdict import evaluate_b10_verdict
 
 
@@ -114,3 +130,54 @@ def test_k5_handoff_verdict_tamper_and_arial_pdf() -> None:
 def test_hygiene_and_reproduce_check() -> None:
     assert check_banned_token_and_controls()["clean"] is True
     assert run_check()["check_passed"] is True
+
+
+def test_lean_version_enforcement_missing_and_wrong_version(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LEAN_BIN", "/nonexistent/path/to/lean")
+    with pytest.raises(RuntimeError):
+        resolve_lean_bin()
+
+    with tempfile.TemporaryDirectory() as td:
+        fake = Path(td) / "lean"
+        fake.write_text("#!/bin/sh\necho 'Lean (version 4.99.0, fake)'\n", encoding="utf-8")
+        fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
+        monkeypatch.setenv("LEAN_BIN", str(fake))
+        with pytest.raises(RuntimeError, match="4.36.0"):
+            resolve_lean_bin()
+
+    monkeypatch.delenv("LEAN_BIN", raising=False)
+    lean_bin, ver_str = resolve_lean_bin()
+    assert Path(lean_bin).is_file()
+    assert "4.36.0" in ver_str
+
+
+def _read_png_dpi(path: Path) -> tuple[float, float]:
+    data = path.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    pos = 8
+    while pos + 8 <= len(data):
+        length = struct.unpack(">I", data[pos : pos + 4])[0]
+        ctype = data[pos + 4 : pos + 8]
+        cdata = data[pos + 8 : pos + 8 + length]
+        if ctype == b"pHYs":
+            ppu_x, ppu_y, unit = struct.unpack(">IIB", cdata)
+            assert unit == 1
+            return ppu_x * 0.0254, ppu_y * 0.0254
+        pos += 12 + length
+    raise AssertionError(f"No pHYs DPI chunk found in {path}")
+
+
+def test_figure_300dpi_and_two_run_byte_determinism() -> None:
+    handoff = strict_load_json(LANE_DIR / "wave25_handoff.json")
+    png_path = LANE_DIR / "figures/b10_ks114_r20_audit.png"
+    dpi_x, dpi_y = _read_png_dpi(png_path)
+    assert abs(dpi_x - 300.0) < 0.5 and abs(dpi_y - 300.0) < 0.5
+
+    k1 = strict_load_json(LANE_DIR / "results/k1_hkty_gv_pfv_racetracks.json")
+    k2 = strict_load_json(LANE_DIR / "results/k2_smooth_k3_d152_lattice.json")
+    k3 = strict_load_json(LANE_DIR / "results/k3_kahler_farkas_sugra_226.json")
+    with tempfile.TemporaryDirectory() as td:
+        r1 = make_figure(k1, k2, k3, out_dir=Path(td) / "run1")
+        r2 = make_figure(k1, k2, k3, out_dir=Path(td) / "run2")
+        assert r1["png_sha256"] == r2["png_sha256"] == handoff["figure"]["png_sha256"]
+        assert r1["pdf_sha256"] == r2["pdf_sha256"] == handoff["figure"]["pdf_sha256"]

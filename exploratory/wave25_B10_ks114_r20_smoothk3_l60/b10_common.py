@@ -5,6 +5,10 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
+import re
+import shutil
+import subprocess
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -27,6 +31,54 @@ D00_FROZEN_SHAS: dict[str, str] = {
     "verdict.py": "69f6d15d0ee0ac5c49605787938ba8f0a71ba6d2532b32d5109f17521d8fc45c",
     "test_gate.py": "1da4a38a36a5c201c189021cb743f5049753f4170a201e32b998ced37a541770",
 }
+
+EXPECTED_LEAN_VERSION = "4.36.0"
+
+
+def resolve_lean_bin(expected_version: str = EXPECTED_LEAN_VERSION) -> tuple[str, str]:
+    """Resolve Lean compiler binary (LEAN_BIN -> ~/.elan 4.36.0 -> ~/.elan/bin -> PATH) and enforce exact version."""
+    env_override = os.environ.get("LEAN_BIN")
+    candidates: list[str] = []
+    if env_override is not None:
+        if not env_override.strip():
+            raise RuntimeError("LEAN_BIN is set to an empty string")
+        candidates.append(env_override)
+    else:
+        tc_bin = Path.home() / f".elan/toolchains/leanprover--lean4---v{expected_version}/bin/lean"
+        if tc_bin.is_file():
+            candidates.append(str(tc_bin))
+        elan_bin = Path.home() / ".elan/bin/lean"
+        if elan_bin.is_file() and str(elan_bin) not in candidates:
+            candidates.append(str(elan_bin))
+        which_bin = shutil.which("lean")
+        if which_bin and which_bin not in candidates:
+            candidates.append(which_bin)
+
+    if not candidates:
+        raise RuntimeError(f"Lean {expected_version} binary not found via LEAN_BIN, ~/.elan, or PATH")
+
+    env = dict(os.environ)
+    env["ELAN_OFFLINE"] = "1"
+    errors: list[str] = []
+    for cand in candidates:
+        if not Path(cand).is_file():
+            errors.append(f"{cand}: file not found")
+            continue
+        try:
+            proc = subprocess.run([cand, "--version"], capture_output=True, text=True, timeout=15, check=False, env=env)
+        except OSError as exc:
+            errors.append(f"{cand}: {exc}")
+            continue
+        ver_str = (proc.stdout or "").strip()
+        if proc.returncode != 0:
+            errors.append(f"{cand}: rc={proc.returncode} stderr={proc.stderr.strip()!r}")
+            continue
+        if not re.search(rf"\bversion\s+{re.escape(expected_version)}\b", ver_str):
+            errors.append(f"{cand}: version mismatch (expected {expected_version}, got {ver_str!r})")
+            continue
+        return cand, ver_str
+
+    raise RuntimeError(f"No valid Lean {expected_version} compiler found: {'; '.join(errors)}")
 
 
 def sha256_file(path: Path) -> str:

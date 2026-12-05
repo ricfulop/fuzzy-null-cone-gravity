@@ -5,9 +5,15 @@ on KS_114_4_05 R20 (e4fdfaa6)."""
 from __future__ import annotations
 
 import math
+import sys
 from fractions import Fraction
 from itertools import combinations
+from pathlib import Path
 from typing import Any
+
+_LANE_DIR = Path(__file__).resolve().parent
+if str(_LANE_DIR) not in sys.path:
+    sys.path.insert(0, str(_LANE_DIR))
 
 import numpy as np
 from scipy.optimize import linprog

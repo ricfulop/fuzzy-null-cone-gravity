@@ -5,8 +5,14 @@ and live 226x226 BBHL SUGRA scalar Hessian with 50-digit mpmath central FD certi
 from __future__ import annotations
 
 import math
+import sys
 from fractions import Fraction
+from pathlib import Path
 from typing import Any
+
+_LANE_DIR = Path(__file__).resolve().parent
+if str(_LANE_DIR) not in sys.path:
+    sys.path.insert(0, str(_LANE_DIR))
 
 import mpmath as mp
 import numpy as np

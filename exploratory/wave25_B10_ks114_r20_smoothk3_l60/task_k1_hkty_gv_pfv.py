@@ -5,9 +5,15 @@ exhaustive even_M & all_even_both PFV racetrack scan (Q <= 113/2), and 80-digit 
 from __future__ import annotations
 
 import math
+import sys
 from fractions import Fraction
 from itertools import combinations
+from pathlib import Path
 from typing import Any
+
+_LANE_DIR = Path(__file__).resolve().parent
+if str(_LANE_DIR) not in sys.path:
+    sys.path.insert(0, str(_LANE_DIR))
 
 import mpmath as mp
 import numpy as np

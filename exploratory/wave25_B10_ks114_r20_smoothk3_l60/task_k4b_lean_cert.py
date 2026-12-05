@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -14,9 +15,8 @@ _LANE_DIR = Path(__file__).resolve().parent
 if str(_LANE_DIR) not in sys.path:
     sys.path.insert(0, str(_LANE_DIR))
 
-from b10_common import LANE_DIR, strict_dump_json
+from b10_common import LANE_DIR, resolve_lean_bin, strict_dump_json
 
-LEAN_BIN = "/Users/ricfulop/.elan/bin/lean"
 LEAN_FILE = LANE_DIR / "lean/B10Cert.lean"
 
 MUTATIONS: list[tuple[str, str, str]] = [
@@ -35,13 +35,14 @@ MUTATIONS: list[tuple[str, str, str]] = [
 ]
 
 
-def _run_lean(path: Path) -> subprocess.CompletedProcess[str]:
-    return subprocess.run([LEAN_BIN, str(path)], capture_output=True, text=True, timeout=60, check=False)
+def _run_lean(lean_bin: str, path: Path) -> subprocess.CompletedProcess[str]:
+    env = dict(os.environ)
+    env["ELAN_OFFLINE"] = "1"
+    return subprocess.run([lean_bin, str(path)], capture_output=True, text=True, timeout=60, check=False, env=env)
 
 
 def run_k4b() -> dict[str, Any]:
-    ver_proc = subprocess.run([LEAN_BIN, "--version"], capture_output=True, text=True, timeout=15, check=True)
-    lean_version = ver_proc.stdout.strip()
+    lean_bin, lean_version = resolve_lean_bin()
     src = LEAN_FILE.read_text(encoding="utf-8")
     src_sha = hashlib.sha256(src.encode("utf-8")).hexdigest()
 
@@ -63,14 +64,14 @@ def run_k4b() -> dict[str, Any]:
     theorems = re.findall(r"^\s*theorem\s+([A-Za-z0-9_]+)\b", src, re.MULTILINE)
     assert len(theorems) >= 24, f"Only {len(theorems)} theorems"
 
-    comp = _run_lean(LEAN_FILE)
+    comp = _run_lean(lean_bin, LEAN_FILE)
     if comp.returncode != 0 or comp.stdout.strip() or comp.stderr.strip():
         raise RuntimeError(f"Lean failed rc={comp.returncode}\nOUT:\n{comp.stdout}\nERR:\n{comp.stderr}")
 
     with tempfile.TemporaryDirectory() as td:
         ax_path = Path(td) / "B10CertAxioms.lean"
         ax_path.write_text(src + "\n\n" + "\n".join(f"#print axioms {ns_prefix}{t}" for t in theorems) + "\n", encoding="utf-8")
-        ax_proc = _run_lean(ax_path)
+        ax_proc = _run_lean(lean_bin, ax_path)
         assert ax_proc.returncode == 0
         ax_out = ax_proc.stdout
         axiom_map: dict[str, list[str]] = {}
@@ -97,7 +98,7 @@ def run_k4b() -> dict[str, Any]:
                 raise ValueError(f"Mutant {mid} snippet missing: {old!r}")
             mp_file = Path(td) / f"{mid}.lean"
             mp_file.write_text(src.replace(old, new, 1), encoding="utf-8")
-            mp_proc = _run_lean(mp_file)
+            mp_proc = _run_lean(lean_bin, mp_file)
             is_k = mp_proc.returncode != 0
             if is_k:
                 killed += 1

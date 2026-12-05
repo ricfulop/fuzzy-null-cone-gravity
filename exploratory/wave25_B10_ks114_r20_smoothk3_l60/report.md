@@ -2,7 +2,7 @@
 
 - **Lane:** `B10-KS114-R20-SmoothK3-L60` (`exploratory/wave25_B10_ks114_r20_smoothk3_l60/`)
 - **Branch:** `research/wave25-B10-ks114-r20-smoothk3-l60` (branched cleanly off `origin/main` `37e2de51`)
-- **Decision ID:** `D01` (frozen Task-0 gate `D00` at `6757ea07` preserved 0-byte immutable; strictly additive pin update in `amendment_01.json`)
+- **Decision ID:** `D02` (frozen Task-0 gate `D00` at `6757ea07` preserved 0-byte immutable; `D01` scientific outputs `k1..k4b` preserved 0-byte immutable; strictly additive pin update in `amendment_01.json`; `D02` adds portable Lean `4.36.0` enforcement and byte-deterministic PDF/PNG figure generation)
 - **Routing Authority:** Director `#9298` Option (b) — disjoint Link 3 extension on the highest-budget (`L_{\rm all}=60`) smooth-K3 `113/113` unconditional zero-flux geometry in the Wave 25 Kreuzer–Skarke archive.
 - **Target Mark:** `KS_114_4_05_CASE1_P2_R20_e4fdfaa6` ($h^{1,1}=114$, $h^{2,1}=4$, $\chi=220$, $L_{\rm all}=60$, $L_{\rm net}(\mathrm{SU}(7)\times\mathrm{SO}(3))=113/2=56.5$, $L_{\rm net}(\mathrm{SU}(8)\times\mathrm{SO}(4))=56$, `primal_fan_sha256 = e4fdfaa61aa048042bf8f6f336146a35bdd9bcf65c1d8f43dee5332a22174e3c`, 584 primal cones, 16-cone torsion-free mirror FRST).
 - **Fail-Closed Verdict:** **`B10-ALL-EVEN-WEAK-PFV-FOUND-KAHLER-PFAFFIAN-WALL`**
@@ -25,7 +25,7 @@ Lane B10 closes the M-lattice `all_even_both` obstruction previously encountered
 4. **Tasks `K4a` + `K4b` + `K5` (Zero-Import Cross-Check, Pure-`Init` Lean 4.36.0 Certificate, & Full Verification):**
    - `K4a`: AST-verified zero-local/peer-import standalone script re-derives `all_even #1/#2`, $\det(G_{16})=-15$ & $\mathbb{Z}_{15}$ isotropy, $R^*=181/28$, $E_{134}$ Farkas bound $18 c^2$, and non-Sherman–Morrison 50-digit FD Hessian (`2.17e-23` saxion, `3.31e-24` axion, `7.13e-50` no-scale identity) under `python3 -I -B`.
    - `K4b`: Pure-`Init` `lean/B10Cert.lean` compiles cleanly under Lean 4.36.0 (`rc=0`, zero warnings, **30 theorems**, **0 `Classical.choice`**, **12/12 live compiler mutants killed**).
-   - `K5`: 300-dpi Arial-only 4-panel figure (`figures/b10_ks114_r20_audit.{pdf,png}`), fail-closed `wave25_handoff.json`, 100% every-leaf tamper suite (13 SHA leaves + 29 verdict leaves), and 29/29 isolated `pytest` passes.
+   - `K5`: 300-dpi Arial-only 4-panel figure (`figures/b10_ks114_r20_audit.{pdf,png}`, byte-deterministic across two independent runs with `CreationDate=None`), fail-closed `wave25_handoff.json`, 100% every-leaf tamper suite (13 SHA leaves + 29 verdict leaves), portable `resolve_lean_bin()` exact `4.36.0` enforcement (`ELAN_OFFLINE=1`, tested for missing & mismatched versions), and 31/31 isolated `pytest` passes.
 
 ---
 

@@ -63,6 +63,7 @@ def make_figure(
     k1: dict[str, Any],
     k2: dict[str, Any],
     k3: dict[str, Any],
+    out_dir: Path | None = None,
 ) -> dict[str, Any]:
     _configure_arial()
     fig, axes = plt.subplots(2, 2, figsize=(13.8, 9.5), dpi=300, constrained_layout=True)
@@ -240,12 +241,12 @@ def make_figure(
         fontsize=12.4, fontweight="bold",
     )
 
-    fig_dir = LANE_DIR / "figures"
+    fig_dir = out_dir if out_dir is not None else (LANE_DIR / "figures")
     fig_dir.mkdir(parents=True, exist_ok=True)
     pdf_path = fig_dir / "b10_ks114_r20_audit.pdf"
     png_path = fig_dir / "b10_ks114_r20_audit.png"
-    fig.savefig(pdf_path, dpi=300, bbox_inches="tight")
-    fig.savefig(png_path, dpi=300, bbox_inches="tight")
+    fig.savefig(pdf_path, dpi=300, bbox_inches="tight", metadata={"CreationDate": None})
+    fig.savefig(png_path, dpi=300, bbox_inches="tight", metadata={"Software": ""})
     plt.close(fig)
 
     return {
@@ -328,7 +329,7 @@ def run_k5() -> dict[str, Any]:
     handoff: dict[str, Any] = {
         "schema_version": "wave25_b10_handoff_v1",
         "lane": "B10-KS114-R20-SmoothK3-L60",
-        "decision_id": "D01",
+        "decision_id": "D02",
         "owner": "pulsar",
         "routing_authority": "Director #9298 Option (b) disjoint Link 3 extension on KS_114_4_05 R20",
         "target_mark": {
