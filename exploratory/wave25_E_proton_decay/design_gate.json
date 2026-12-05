@@ -1,0 +1,100 @@
+{
+  "schema": "wave25.proton_decay_gate.v1",
+  "status": "FROZEN",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "lane": "E_proton_decay",
+  "question": "Which published proton partial-lifetime limits and projected sensitivities should a Link 3 candidate face as a Day-0 survival filter?",
+  "scope": {
+    "channels": [
+      "p_to_e_plus_pi0",
+      "p_to_nu_bar_K_plus"
+    ],
+    "model_classes": "Only candidate predictions for these two partial lifetimes; this gate does not infer a model lifetime from a UV construction.",
+    "no_sweeps": true,
+    "remote_spend_usd": 0
+  },
+  "current_90cl_partial_lifetime_lower_limits_years": {
+    "p_to_e_plus_pi0": 2.4e34,
+    "p_to_nu_bar_K_plus": 5.9e33
+  },
+  "future_90cl_reference_sensitivities": {
+    "hyper_k_10y_1tank_1_9_mton_year": {
+      "p_to_e_plus_pi0_years": 7.8e34,
+      "p_to_nu_bar_K_plus_years": 3.2e34,
+      "source_arxiv": "1805.04163"
+    },
+    "dune_400_kton_year_full_simulation_p_to_nu_bar_K_plus_years_range": [
+      8.7e33,
+      1.1e34
+    ],
+    "dune_400_kton_year_background_free_approx_p_to_nu_bar_K_plus_years": 1.3e34,
+    "dune_p_to_e_plus_pi0": "OPEN; not used as a quantitative threshold because the DUNE TDR describes its study as less advanced."
+  },
+  "classification": {
+    "excluded_by_current_limit": "predicted partial lifetime is below the published 90% CL lower limit for the same channel and compatible final-state assumptions",
+    "survives_current_limit": "predicted partial lifetime is at least the published 90% CL lower limit; this is not a future-sensitivity pass",
+    "future_test_priority": "survives_current_limit and is below a stated projected 90% CL sensitivity; projection is a planning target, not a present exclusion",
+    "beyond_reference_sensitivity": "predicted partial lifetime is at least the stated projected 90% CL sensitivity; this is not proof of safety"
+  },
+  "frozen_assumptions": [
+    "Compare partial lifetimes tau/B, as reported by the experiments, against matching predicted partial lifetimes.",
+    "A model that predicts total lifetime and branching fraction must convert to tau/B for each channel before classification.",
+    "Keep current 90% CL exclusions separate from future median sensitivities.",
+    "DUNE's 8.7e33 to 1.1e34 range is the full-simulation estimate; 1.3e34 is the simplified background-free estimate and is labeled optimistic.",
+    "No inference is made for models whose dominant modes differ or whose nuclear/detector signatures invalidate the two-channel mapping."
+  ],
+  "frozen_reachability_controls": [
+    {
+      "name": "current_exclusion_control",
+      "input_partial_lifetime_years": {
+        "p_to_e_plus_pi0": 1.0e34,
+        "p_to_nu_bar_K_plus": 1.0e33
+      },
+      "expected": "EXCLUDED_BY_CURRENT_LIMIT in both channels"
+    },
+    {
+      "name": "future_test_priority_control",
+      "input_partial_lifetime_years": {
+        "p_to_e_plus_pi0": 5.0e34,
+        "p_to_nu_bar_K_plus": 1.0e34
+      },
+      "expected": "SURVIVES_CURRENT_LIMIT and is below the Hyper-K 10-year reference in both channels"
+    },
+    {
+      "name": "beyond_reference_control",
+      "input_partial_lifetime_years": {
+        "p_to_e_plus_pi0": 2.0e35,
+        "p_to_nu_bar_K_plus": 5.0e34
+      },
+      "expected": "BEYOND_HYPER_K_10Y_REFERENCE in both channels"
+    }
+  ],
+  "primary_sources": [
+    {
+      "arxiv": "2010.16098",
+      "doi": "10.1103/PhysRevD.102.112011",
+      "role": "Super-Kamiokande p_to_e_plus_pi0 current limit"
+    },
+    {
+      "arxiv": "1408.1195",
+      "doi": "10.1103/PhysRevD.90.072005",
+      "role": "Super-Kamiokande p_to_nu_bar_K_plus current limit"
+    },
+    {
+      "arxiv": "1805.04163",
+      "doi": null,
+      "role": "Hyper-Kamiokande 10-year reference sensitivities"
+    },
+    {
+      "arxiv": "2002.03005",
+      "doi": null,
+      "role": "DUNE TDR full-simulation and simplified p_to_nu_bar_K_plus sensitivities"
+    }
+  ],
+  "explicit_nonclaims": [
+    "This is not a proton-safety verdict for any compactification or the Theory of Everything program.",
+    "Projected sensitivities are not current experimental exclusions.",
+    "Passing these two channels is not a full C4 tier A or tier B pass.",
+    "No claimed sensitivity is attributed to DUNE for p_to_e_plus_pi0."
+  ]
+}
