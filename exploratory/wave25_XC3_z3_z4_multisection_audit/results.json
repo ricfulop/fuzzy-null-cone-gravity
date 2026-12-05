@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "design_gate_sha256": "1e998f6619523cc438a2b4acd682d98b73693af076ce461686bbe484cff54ef4",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "auditor_handle": "cobalt",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "audited_handle": "swift-helix",
+  "audited_model_family": "gpt-6-luna",
+  "target_commit": "3d4bbf0204c3eb1d24b519e8d94830ede2d266b0",
+  "audit_verdict": "AUDIT_AMENDED_MAJOR",
+  "amended_recommendation": "AMEND_C3: REOPEN_Z3_TO_HOLD (SU(5)xZ_3 (1,0,1,2) satisfies strict Tier A & SMxZ_3 B_3 forbids UDD+QQQL); UPGRADE_Z4_TARGET_TO_(1,3,2,0)_MOD_4 (forbids dim-4 + LH_u to all orders in S_2 AND bare dim-5 QQQL); REPAIR_ERRATA_18_26_AND_GRADE_DRIVEN_VERDICT; KEEP_4D_GEOMETRY_HOLD",
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 4,
+    "MINOR": 4,
+    "VERIFIED_PASS": 2,
+    "OPEN": 2
+  },
+  "probe_grades": {
+    "XC3_P1_provenance_freeze_and_errata_compliance": "MAJOR_DEFECT",
+    "XC3_P2_verdict_reachability_and_tamper_audit": "MAJOR_DEFECT",
+    "XC3_P3_exhaustive_zk_charge_and_anomaly_classification": "MAJOR_DEFECT",
+    "XC3_P4_target_lean_replay_and_ftheory_scope": "PASS",
+    "XC3_P5_lean_universal_classification_formalization": "PASS"
+  },
+  "audit": {
+    "target_commit": "3d4bbf0204c3eb1d24b519e8d94830ede2d266b0",
+    "grades": {
+      "XC3_P1_provenance_freeze_and_errata_compliance": "MAJOR_DEFECT",
+      "XC3_P2_verdict_reachability_and_tamper_audit": "MAJOR_DEFECT",
+      "XC3_P3_exhaustive_zk_charge_and_anomaly_classification": "MAJOR_DEFECT",
+      "XC3_P4_target_lean_replay_and_ftheory_scope": "PASS"
+    },
+    "P1": {
+      "base_ancestor_ok": true,
+      "quarantine_clean": true,
+      "separate_freeze_commit": false,
+      "mirror_matches_frozen_commit": false,
+      "branch_advanced_post_audit_freeze": true,
+      "branch_tip_commit": "caa0a89817aa06609347f3b5aa13580fc2dccf53",
+      "mirror_matches_branch_tip": true,
+      "tip_still_regresses_1807": true,
+      "file_count": 7,
+      "has_reproduce_py": false,
+      "commit_msg_banned_token": false,
+      "control_byte_hits": [],
+      "banned_token_hits": [],
+      "erratum_18_26_regression": true
+    },
+    "P2": {
+      "target_pytest_exit": 0,
+      "target_pytest_summary": "8 passed in 4.81s",
+      "recommendation_unchanged_on_charge_fail": true,
+      "hardcoded_witness_flags": true,
+      "verdict_uses_strict_json": false,
+      "nested_tamper_caught_by_validator": true,
+      "tests_check_nested_handoff": false
+    },
+    "P3": {
+      "universal_qqql_plus_mu_zero_all_k_2_to_6": true,
+      "su5_by_k": {
+        "2": {
+          "order": 2,
+          "su5_center_gcd": 1,
+          "total_tuples": 16,
+          "yukawa_allowing_tuples": 4,
+          "universal_qqql_plus_mu_zero_holds": true,
+          "bare_mu_forbids_dim5_count": 0,
+          "bare_mu_tier_a_anom_free_count": 1,
+          "bare_mu_tier_a_anom_free": [
+            [
+              1,
+              1,
+              0,
+              0
+            ]
+          ],
+          "dim5_forbid_s_dressed_safe_anom_free_count": 0,
+          "dim5_forbid_s_dressed_safe_anom_free": [],
+          "all_tier_a_anom_free_count": 1,
+          "all_tier_a_anom_free": [
+            {
+              "charges": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "q_mu": 0,
+              "q_rpv4": 1,
+              "q_lhu": 1,
+              "q_dim5": 0,
+              "weinberg_allowed": true,
+              "q_dirac_nu": 1,
+              "anom_grav_no_nu_mod_k": 1,
+              "anom_grav_with_3nu_mod_k": 0,
+              "residual_order_after_mu_singlet": 2,
+              "all_orders_mu_singlet_tier_a_safe": true
+            }
+          ]
+        },
+        "3": {
+          "order": 3,
+          "su5_center_gcd": 1,
+          "total_tuples": 81,
+          "yukawa_allowing_tuples": 9,
+          "universal_qqql_plus_mu_zero_holds": true,
+          "bare_mu_forbids_dim5_count": 0,
+          "bare_mu_tier_a_anom_free_count": 2,
+          "bare_mu_tier_a_anom_free": [
+            [
+              1,
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              2,
+              1
+            ]
+          ],
+          "dim5_forbid_s_dressed_safe_anom_free_count": 0,
+          "dim5_forbid_s_dressed_safe_anom_free": [],
+          "all_tier_a_anom_free_count": 2,
+          "all_tier_a_anom_free": [
+            {
+              "charges": [
+                1,
+                0,
+                1,
+                2
+              ],
+              "q_mu": 0,
+              "q_rpv4": 1,
+              "q_lhu": 1,
+              "q_dim5": 0,
+              "weinberg_allowed": false,
+              "q_dirac_nu": 2,
+              "anom_grav_no_nu_mod_k": 0,
+              "anom_grav_with_3nu_mod_k": 0,
+              "residual_order_after_mu_singlet": 3,
+              "all_orders_mu_singlet_tier_a_safe": true
+            },
+            {
+              "charges": [
+                2,
+                0,
+                2,
+                1
+              ],
+              "q_mu": 0,
+              "q_rpv4": 2,
+              "q_lhu": 2,
+              "q_dim5": 0,
+              "weinberg_allowed": false,
+              "q_dirac_nu": 1,
+              "anom_grav_no_nu_mod_k": 0,
+              "anom_grav_with_3nu_mod_k": 0,
+              "residual_order_after_mu_singlet": 3,
+              "all_orders_mu_singlet_tier_a_safe": true
+            }
+          ]
+        },
+        "4": {
+          "order": 4,
+          "su5_center_gcd": 1,
+          "total_tuples": 256,
+          "yukawa_allowing_tuples": 16,
+          "universal_qqql_plus_mu_zero_holds": true,
+          "bare_mu_forbids_dim5_count": 0,
+          "bare_mu_tier_a_anom_free_count": 3,
+          "bare_mu_tier_a_anom_free": [
+            [
+              1,
+              1,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              3,
+              2,
+              2
+            ]
+          ],
+          "dim5_forbid_s_dressed_safe_anom_free_count": 2,
+          "dim5_forbid_s_dressed_safe_anom_free": [
+            [
+              1,
+              3,
+              2,
+              0
+            ],
+            [
+              3,
+              1,
+              2,
+              0
+            ]
+          ],
+          "all_tier_a_anom_free_count": 5,
+          "all_tier_a_anom_free": [
+            {
+              "charges": [
+                1,
+                1,
+                2,
+                2
+              ],
+              "q_mu": 0,
+              "q_rpv4": 3,
+              "q_lhu": 3,
+              "q_dim5": 0,
+              "weinberg_allowed": false,
+              "q_dirac_nu": 1,
+              "anom_grav_no_nu_mod_k": 1,
+              "anom_grav_with_3nu_mod_k": 0,
+              "residual_order_after_mu_singlet": 4,
+              "all_orders_mu_singlet_tier_a_safe": true
+            },
+            {
+              "charges": [
+                1,
+                3,
+                2,
+                0
+              ],
+              "q_mu": 2,
+              "q_rpv4": 3,
+              "q_lhu": 1,
+              "q_dim5": 2,
+              "weinberg_allowed": false,
+              "q_dirac_nu": 3,
+              "anom_grav_no_nu_mod_k": 1,
+              "anom_grav_with_3nu_mod_k": 2,
+              "residual_order_after_mu_singlet": 2,
+              "all_orders_mu_singlet_tier_a_safe": true
+            },
+            {
+              "charges": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "q_mu": 0,
+              "q_rpv4": 2,
+              "q_lhu": 2,
+              "q_dim5": 0,
+              "weinberg_allowed": true,
+              "q_dirac_nu": 2,
+              "anom_grav_no_nu_mod_k": 2,
+              "anom_grav_with_3nu_mod_k": 0,
+              "residual_order_after_mu_singlet": 4,
+              "all_orders_mu_singlet_tier_a_safe": true
+            },
+            {
+              "charges": [
+                3,
+                1,
+                2,
+                0
+              ],
+              "q_mu": 2,
+              "q_rpv4": 1,
+              "q_lhu": 3,
+              "q_dim5": 2,
+              "weinberg_allowed": false,
+              "q_dirac_nu": 1,
+              "anom_grav_no_nu_mod_k": 3,
+              "anom_grav_with_3nu_mod_k": 2,
+              "residual_order_after_mu_singlet": 2,
+              "all_orders_mu_singlet_tier_a_safe": true
+            },
+            {
+              "charges": [
+                3,
+                3,
+                2,
+                2
+              ],
+              "q_mu": 0,
+              "q_rpv4": 1,
+              "q_lhu": 1,
+              "q_dim5": 0,
+              "weinberg_allowed": false,
+              "q_dirac_nu": 3,
+              "anom_grav_no_nu_mod_k": 3,
+              "anom_grav_with_3nu_mod_k": 0,
+              "residual_order_after_mu_singlet": 4,
+              "all_orders_mu_singlet_tier_a_safe": true
+            }
+          ]
+        },
+        "5": {
+          "order": 5,
+          "su5_center_gcd": 5,
+          "total_tuples": 625,
+          "yukawa_allowing_tuples": 25,
+          "universal_qqql_plus_mu_zero_holds": true,
+          "bare_mu_forbids_dim5_count": 0,
+          "bare_mu_tier_a_anom_free_count": 0,
+          "bare_mu_tier_a_anom_free": [],
+          "dim5_forbid_s_dressed_safe_anom_free_count": 0,
+          "dim5_forbid_s_dressed_safe_anom_free": [],
+          "all_tier_a_anom_free_count": 0,
+          "all_tier_a_anom_free": []
+        },
+        "6": {
+          "order": 6,
+          "su5_center_gcd": 1,
+          "total_tuples": 1296,
+          "yukawa_allowing_tuples": 36,
+          "universal_qqql_plus_mu_zero_holds": true,
+          "bare_mu_forbids_dim5_count": 0,
+          "bare_mu_tier_a_anom_free_count": 5,
+          "bare_mu_tier_a_anom_free": [
+            [
+              1,
+              3,
+              4,
+              2
+            ],
+            [
+              2,
+              0,
+              2,
+              4
+            ],
+            [
+              3,
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              4,
+              2
+            ],
+            [
+              5,
+              3,
+              2,
+              4
+            ]
+          ],
+          "dim5_forbid_s_dressed_safe_anom_free_count": 4,
+          "dim5_forbid_s_dressed_safe_anom_free": [
+            [
+              1,
+              0,
+              4,
+              5
+            ],
+            [
+              2,
+              3,
+              2,
+              1
+            ],
+            [
+              4,
+              3,
+              4,
+              5
+            ],
+            [
+              5,
+              0,
+              2,
+              1
+            ]
+          ],
+          "all_tier_a_anom_free_count": 9,
+          "all_tier_a_anom_free": [
+            {
+              "charges": [
+                1,
+                0,
+                4,
+                5
+              ],
+              "q_mu": 3,
+              "q_rpv4": 1,
+              "q_lhu": 4,
+              "q_dim5": 3,
+              "weinberg_allowed": false,
+              "q_dirac_nu": 2,
+              "anom_grav_no_nu_mod_k": 3,
+              "anom_grav_with_3nu_mod_k": 3,
+              "residual_order_after_mu_singlet": 3,
+              "all_orders_mu_singlet_tier_a_safe": true
+            },
+            {
+              "charges": [
+                1,
+                3,
+                4,
+                2
+              ],
+              "q_mu": 0,
+              "q_rpv4": 1,
+              "q_lhu": 1,
+              "q_dim5": 0,
+              "weinberg_allowed": false,
+              "q_dirac_nu": 5,
+              "anom_grav_no_nu_mod_k": 3,
+              "anom_grav_with_3nu_mod_k": 0,
+              "residual_order_after_mu_singlet": 6,
+              "all_orders_mu_singlet_tier_a_safe": true
+            },
+            {
+              "charges": [
+                2,
+                0,
+                2,
+                4
+              ],
+              "q_mu": 0,
+              "q_rpv4": 2,
+              "q_lhu": 2,
+              "q_dim5": 0,
+              "weinberg_allowed": false,
+              "q_dirac_nu": 4,
+              "anom_grav_no_nu_mod_k": 0,
+              "anom_grav_with_3nu_mod_k": 0,
+              "residual_order_after_mu_singlet": 6,
+              "all_orders_mu_singlet_tier_a_safe": true
+            },
+            {
+              "charges": [
+                2,
+                3,
+                2,
+                1
+              ],
+              "q_mu": 3,
+              "q_rpv4": 2,
+              "q_lhu": 5,
+              "q_dim5": 3,
+              "weinberg_allowed": false,
+              "q_dirac_nu": 1,
+              "anom_grav_no_nu_mod_k": 0,
+              "anom_grav_with_3nu_mod_k": 3,
+              "residual_order_after_mu_singlet": 3,
+              "all_orders_mu_singlet_tier_a_safe": true
+            },
+            {
+              "charges": [
+                3,
+                3,
+                0,
+                0
+              ],
+              "q_mu": 0,
+              "q_rpv4": 3,
+              "q_lhu": 3,
+              "q_dim5": 0,
+              "weinberg_allowed": true,
+              "q_dirac_nu": 3,
+              "anom_grav_no_nu_mod_k": 3,
+              "anom_grav_with_3nu_mod_k": 0,
+              "residual_order_after_mu_singlet": 6,
+              "all_orders_mu_singlet_tier_a_safe": true
+            },
+            {
+              "charges": [
+                4,
+                0,
+                4,
+                2
+              ],
+              "q_mu": 0,
+              "q_rpv4": 4,
+              "q_lhu": 4,
+              "q_dim5": 0,
+              "weinberg_allowed": false,
+              "q_dirac_nu": 2,
+              "anom_grav_no_nu_mod_k": 0,
+              "anom_grav_with_3nu_mod_k": 0,
+              "residual_order_after_mu_singlet": 6,
+              "all_orders_mu_singlet_tier_a_safe": true
+            },
+            {
+              "charges": [
+                4,
+                3,
+                4,
+                5
+              ],
+              "q_mu": 3,
+              "q_rpv4": 4,
+              "q_lhu": 1,
+              "q_dim5": 3,
+              "weinberg_allowed": false,
+              "q_dirac_nu": 5,
+              "anom_grav_no_nu_mod_k": 0,
+              "anom_grav_with_3nu_mod_k": 3,
+              "residual_order_after_mu_singlet": 3,
+              "all_orders_mu_singlet_tier_a_safe": true
+            },
+            {
+              "charges": [
+                5,
+                0,
+                2,
+                1
+              ],
+              "q_mu": 3,
+              "q_rpv4": 5,
+              "q_lhu": 2,
+              "q_dim5": 3,
+              "weinberg_allowed": false,
+              "q_dirac_nu": 4,
+              "anom_grav_no_nu_mod_k": 3,
+              "anom_grav_with_3nu_mod_k": 3,
+              "residual_order_after_mu_singlet": 3,
+              "all_orders_mu_singlet_tier_a_safe": true
+            },
+            {
+              "charges": [
+                5,
+                3,
+                2,
+                4
+              ],
+              "q_mu": 0,
+              "q_rpv4": 5,
+              "q_lhu": 5,
+              "q_dim5": 0,
+              "weinberg_allowed": false,
+              "q_dirac_nu": 1,
+              "anom_grav_no_nu_mod_k": 3,
+              "anom_grav_with_3nu_mod_k": 0,
+              "residual_order_after_mu_singlet": 6,
+              "all_orders_mu_singlet_tier_a_safe": true
+            }
+          ]
+        }
+      },
+      "sm_z3": {
+        "total_tuples": 2187,
+        "yukawa_and_mu_allowing_tuples": 27,
+        "baryon_triality_dim4_and_dim5_proton_safe_count": 12,
+        "canonical_b3_present": true,
+        "canonical_b3_charges": [
+          0,
+          2,
+          1,
+          2,
+          2,
+          1,
+          2
+        ],
+        "strict_tier_a_all_dim4_forbid_count": 12,
+        "canonical_su5_z3_embedding_present": true,
+        "canonical_su5_z3_embedding_charges": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          2
+        ]
+      }
+    },
+    "P4": {
+      "target_lean_exit": 0,
+      "target_lean_ok": true,
+      "target_lean_axiom_free_theorems": 10,
+      "su5_center_coprime_k_2_3_4": true,
+      "z4_4d_compact_hold_confirmed": true,
+      "z3_4d_compact_status_amended": "HOLD (algebraic Tier A & B_3 survive; 4D compact non-toric CY4 geometry open)"
+    },
+    "findings": {
+      "CRITICAL": [],
+      "MAJOR": [
+        "XC3-M1 (MAJOR, Errata 18/22/26 regression): C3 cites arXiv:1807.01320 as establishing quantized G4 flux and positive D3 tadpoles for a 4D chiral MSSM with Z2 parity, omitting Erratum 18 (abstract overclaims quantization; \u00a73.5 leaves it open), Erratum 22 (tree unification excluded for Y31 on every base), and Erratum 26 (all 5 Table 3.2 P^3 rows obstructed by point-fibre surfaces).",
+        "XC3-M2 (MAJOR, Errata 33 & 51 A01): verdict.py copies current_recommendation verbatim from design_gate.json (unchanged even when z4_target_assignment_passes_operator_gate flips to False) and hardcodes all four witness booleans as False literals (no reachable PASS branch).",
+        "XC3-M3 (MAJOR, False scope of KILL Z3-only): Z3 lacks an order-2 subgroup, but SU(5)xZ_3 with (10,5bar_M,5_Hu,5bar_Hd)=(1,0,1,2) or (2,0,2,1) mod 3 satisfies strict Tier A (forbids all dim-4 RPV and bilinear LH_u while allowing Yukawas, mu, and Dirac neutrinos, with vanishing SU(5)^2 x Z_3 and grav^2 x Z_3 discrete anomalies), and direct SMxZ_3 Baryon Triality (B_3, cited on p.1 of C3's own source 1502.06953) forbids both UDD and dim-5 QQQL/uude.",
+        "XC3-M4 (MAJOR, Missed optimal SU(5)xZ_4 witness): C3 screens only (1,1,2,2) mod 4, which permits bare dim-5 QQQL. Exhaustive Z_4^4 classification identifies the anomaly-free class (1,3,2,0) [and conjugate (3,1,2,0)] mod 4, which forbids ALL dim-4 RPV and bilinear LH_u to ALL orders under a charge-2 mu-generating singlet S_2 (preserving exact Z_2 matter parity) while ALSO forbidding bare dim-5 QQQL (charge 2 mod 4)."
+      ],
+      "MINOR": [
+        "XC3-m1 (MINOR): design_gate.json and handoff.json were committed together in single commit 3d4bbf0 (no separate pre-evaluation gate freeze commit).",
+        "XC3-m2 (MINOR): No reproduce.py entry point exists in exploratory/wave25_C3_z3_z4_multisection/.",
+        "XC3-m3 (MINOR): verdict.py uses default json.loads without parse_constant or duplicate-key rejection.",
+        "XC3-m4 (MINOR): test_gate.py tampers only top-level handoff keys, leaving nested z4_operator_charge_mod4 / z4_target_charge_assignment_mod4 leaves unmutated."
+      ]
+    }
+  },
+  "Lean": {
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "file": "AuditC3.lean",
+    "exit_code": 0,
+    "pure_init_no_imports": true,
+    "has_sorry": false,
+    "has_native_decide": false,
+    "has_custom_axiom": false,
+    "warning_count": 0,
+    "theorem_count": 9,
+    "axioms_by_theorem": {
+      "AuditC3.c3_su5_qqql_plus_mu_zero_mod_k": [
+        "propext",
+        "Quot.sound"
+      ],
+      "AuditC3.c3_su5_bare_mu_forces_qqql_mod_k": [
+        "propext",
+        "Quot.sound"
+      ],
+      "AuditC3.c3_su5_z3_strict_tierA_witness": [],
+      "AuditC3.c3_su5_z3_exhaustive_classification": [],
+      "AuditC3.c3_sm_z3_baryon_triality_witness": [],
+      "AuditC3.c3_su5_z4_superior_dim5_safe_witness": [],
+      "AuditC3.c3_su5_z4_s2_all_orders_protection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AuditC3.c3_su5_z4_exhaustive_classification": [],
+      "AuditC3.c3_su5_center_coprime_z2_z3_z4": []
+    },
+    "disallowed_axioms": {},
+    "mutations": [
+      {
+        "id": "c3_mut_claim_no_su5_z3_witnesses",
+        "exit_code": 1,
+        "failed_as_expected": true
+      },
+      {
+        "id": "c3_mut_claim_su5_z4_no_dim5_safe_witness",
+        "exit_code": 1,
+        "failed_as_expected": true
+      },
+      {
+        "id": "c3_mut_wrong_z4_dim5_residue_zero",
+        "exit_code": 1,
+        "failed_as_expected": true
+      },
+      {
+        "id": "c3_mut_wrong_s2_protection_even_charge",
+        "exit_code": 1,
+        "failed_as_expected": true
+      },
+      {
+        "id": "c3_mut_wrong_b3_qqql_allowed",
+        "exit_code": 1,
+        "failed_as_expected": true
+      }
+    ],
+    "mutations_failed_count": 5,
+    "mutations_total": 5,
+    "grade": "PASS"
+  }
+}
