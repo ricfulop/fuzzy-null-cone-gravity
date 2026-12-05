@@ -36,6 +36,8 @@ if str(HERE) not in sys.path:
 from b8b_exact_h4 import (
     REQUIRED_NON_AXION_CORRIDORS,
     certify_approx_plane_spectator_floor_exact,
+    certify_centered_binomial_bucket_quadrature_exact,
+    certify_charge_lattice_bucket_second_order_exact,
     certify_directional_frequency_drift_exact,
     certify_divisor_coord_fourier_isolation_exact,
     certify_divisor_coord_saxion_exact,
@@ -580,6 +582,56 @@ def test_calcite_3829_krypton_3873_inertia_and_3767_3834_3851_3856_3869_3887_dri
     assert b_3925["variation_upper"] == Fraction(1, 1000)
     assert b_3925["derivative_upper"] == Fraction(2)
 
+    # #3933 + #3957 + #3958: 2nd-order charge-lattice first-moment tensor T1 = 0 cancellation
+    # (a) #3933: weights (1,-2,1) at (999,1000,1001), anchor 1000, L=1e-3 -> var drops 2e-3->1e-6, deriv 4->3e-3
+    b_3933 = certify_charge_lattice_bucket_second_order_exact(
+        G=_eye(1),
+        v_approx=[1],
+        bucket_terms=[([999], 1), ([1000], -2), ([1001], 1)],
+        q_anchor=[1000],
+        L_max=Fraction(1, 1000),
+        sin_upper=0,
+        cos_lower=1,
+        anchor_freq_upper=1000,
+    )
+    assert b_3933["B_sum_exact"] == 0
+    assert b_3933["T1_identically_zero"] is True
+    assert b_3933["variation_1st_upper"] == Fraction(2, 1000)
+    assert b_3933["variation_upper"] == Fraction(1, 10**6)
+    assert b_3933["derivative_1st_upper"] == Fraction(4)
+    assert b_3933["derivative_upper"] == Fraction(3, 1000)
+
+    # (b) #3957: (1,-2,1) at (1000,-1),(1000,0),(1000,1), w=(24,7)/25, L=1e-3 -> T1=0, var=7.84e-8, deriv=2.32064e-4
+    b_3957 = certify_charge_lattice_bucket_second_order_exact(
+        G=_eye(2),
+        v_approx=[Fraction(24, 25), Fraction(7, 25)],
+        bucket_terms=[([1000, -1], 1), ([1000, 0], -2), ([1000, 1], 1)],
+        q_anchor=[1000, 0],
+        L_max=Fraction(1, 1000),
+        sin_upper=0,
+        cos_lower=1,
+        anchor_freq_upper=960,
+    )
+    assert b_3957["T1_identically_zero"] is True
+    assert b_3957["variation_upper"] == Fraction(49, 625 * 10**6)
+    assert b_3957["derivative_upper"] == Fraction(232064, 10**9)
+
+    # #3995 + #4002 + #4014: unified arbitrary-order centered binomial quadrature exact rational bounds
+    # n=1 (#3995): pair 1001,1000 -> w*=2001/2, d=1, L=1e-3 -> deriv_sq == 2001/1000 (deriv < 1.415)
+    q_n1 = certify_centered_binomial_bucket_quadrature_exact(1, 1, Fraction(2001, 2), 1, Fraction(1, 1000))
+    assert q_n1["variation_sq_upper_exact"] == Fraction(1, 10**6)
+    assert q_n1["derivative_sq_upper_exact"] == Fraction(2001, 1000)
+    assert q_n1["derivative_upper_rational"] < Fraction(1415, 1000)
+    # n=2 (#4002): centered 2nd diff w*=1000, d=1, L=1e-3 -> deriv_sq == 4999999/10^12 (< 0.002237)
+    q_n2 = certify_centered_binomial_bucket_quadrature_exact(2, 1, 1000, 1, Fraction(1, 1000))
+    assert q_n2["variation_sq_upper_exact"] == Fraction(1, 10**12)
+    assert q_n2["derivative_sq_upper_exact"] == Fraction(4999999, 10**12)
+    assert q_n2["derivative_upper_rational"] < Fraction(2237, 10**6)
+    # n=3 (#4014): unit B, w*=1000, d=1, L=1e-3 -> var <= 1e-9, deriv < 3.163e-6
+    q_n3 = certify_centered_binomial_bucket_quadrature_exact(3, 1, 1000, 1, Fraction(1, 1000))
+    assert q_n3["variation_sq_upper_exact"] == Fraction(1, 10**18)
+    assert q_n3["derivative_upper_rational"] < Fraction(3163, 10**9)
+
 
 def test_voxel_3637_exact_rational_bhsr_edge_no_binary64_collapse() -> None:
     # Exact #3153 / #3175 / #3637 boundary at m = 6.5e-13 eV:
@@ -597,13 +649,23 @@ def test_voxel_3637_exact_rational_bhsr_edge_no_binary64_collapse() -> None:
 
 
 def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_manifest() -> None:
-    cand_id = "KS_106_4_17_R19_D08_CONTROL"
-
-    def _build_bundle(n_modes: int, mode_overrides: dict[int, dict[str, object]] | None = None, corr_overrides: dict[str, dict[str, object]] | None = None):
+    def _build_bundle(
+        n_modes: int,
+        cand_id: str | None = None,
+        mode_overrides: dict[int, dict[str, object]] | None = None,
+        corr_overrides: dict[str, dict[str, object]] | None = None,
+        *,
+        include_h11: bool = True,
+        h11_override: object = None,
+        num_mode_rows: int | None = None,
+    ):
+        if cand_id is None:
+            cand_id = "KS_106_4_17_R19_D08_CONTROL" if n_modes == 105 else f"KS_{n_modes + 1}_4_04_R11_D08_CONTROL"
         mode_overrides = mode_overrides or {}
         corr_overrides = corr_overrides or {}
+        n_rows = n_modes if num_mode_rows is None else num_mode_rows
         modes = []
-        for i in range(n_modes):
+        for i in range(n_rows):
             rec: dict[str, object] = {
                 "mode_id": i,
                 "m_a_eV": "1e-22" if i % 2 == 0 else "1e-9",
@@ -639,35 +701,63 @@ def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_ma
             corr_blobs[cid] = b
             exp_corr_shas[cid] = hashlib.sha256(b).hexdigest()
 
-        manifest_doc = {
+        manifest_doc: dict[str, object] = {
             "candidate_id": cand_id,
-            "h11": n_modes + 1,
             "expected_bulk_modes": n_modes,
             "solution_sha256": sol_sha,
             "expected_corridor_evidence_sha256": exp_corr_shas,
         }
+        if include_h11:
+            manifest_doc["h11"] = (n_modes + 1) if h11_override is None else h11_override
         man_bytes = _dump_canonical(manifest_doc)
         man_sha = hashlib.sha256(man_bytes).hexdigest()
         return man_bytes, man_sha, sol_bytes, corr_blobs
 
     # 1. Parameterized mode count (#3722): 105-mode KS_106_4_17 clean bundle -> SURVIVES_DAY0!
-    man_b, man_sha, sol_b, corr_b = _build_bundle(105)
+    man_b, man_sha, sol_b, corr_b = _build_bundle(105, cand_id="KS_106_4_17_R19_D08_CONTROL")
     r_ok = reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_b, man_sha, sol_b, corr_b)
     assert r_ok["verdict"] == "FULL_C1_C2_LINK4_SURVIVES_DAY0"
     assert r_ok["acyclic_manifest_audit"]["expected_bulk_modes"] == 105
     assert r_ok["acyclic_manifest_audit"]["frozen_73mod_scope_match"] is False
 
+    # 1b. #4066 (@calcite): mandatory native-int h11 validated against canonical polytope BEFORE h11 - 1!
+    # Omitting h11 on a 1-mode synthetic KS_106_4_17 bundle MUST fail closed!
+    m_noh11, m_noh11_sha, s_1, c_1 = _build_bundle(
+        1, cand_id="KS_106_4_17_R19_D08_CONTROL", include_h11=False
+    )
+    with pytest.raises(ValueError, match="missing mandatory native-int h11"):
+        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_noh11, m_noh11_sha, s_1, c_1)
+    # Self-declaring h11=2 on KS_106_4_17 MUST fail canonical polytope validation!
+    m_badh11, m_badh11_sha, s_2, c_2 = _build_bundle(
+        1, cand_id="KS_106_4_17_R19_D08_CONTROL", h11_override=2
+    )
+    with pytest.raises(ValueError, match="disagrees with canonical candidate polytope h11"):
+        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_badh11, m_badh11_sha, s_2, c_2)
+    # Passing h11=106 with only 1 mode row MUST hold OPEN (incomplete ledger, never SURVIVES_DAY0!)
+    m_inc, m_inc_sha, s_inc, c_inc = _build_bundle(
+        105, cand_id="KS_106_4_17_R19_D08_CONTROL", num_mode_rows=1
+    )
+    r_inc = reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_inc, m_inc_sha, s_inc, c_inc)
+    assert r_inc["verdict"] != "FULL_C1_C2_LINK4_SURVIVES_DAY0"
+    assert r_inc["acyclic_manifest_audit"]["full_mode_ledger"] is False
+    # Non-KS candidate ID without explicit caller expected_h11 MUST fail closed!
+    m_nonks, m_nonks_sha, s_nonks, c_nonks = _build_bundle(1, cand_id="SYNTHETIC_TORIC_CONTROL_A1")
+    with pytest.raises(ValueError, match="requires explicit caller expected_h11"):
+        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_nonks, m_nonks_sha, s_nonks, c_nonks)
+
     # 2. #3643 + #3637: exact Cyg_X1_Cnsrv threshold exclusion + joint (mass, status) swap -> REJECTED!
     f_cyg_above = "43183203011870.9882660889040716324322002739"
     man_ex, man_ex_sha, sol_ex, corr_ex = _build_bundle(
-        73, mode_overrides={72: {"m_a_eV": "6.5e-13", "f_pert_GeV": f_cyg_above, "bhsr_status": "EXCLUDED_95"}}
+        73,
+        cand_id="KS_74_4_04_R11_D08_CONTROL",
+        mode_overrides={72: {"m_a_eV": "6.5e-13", "f_pert_GeV": f_cyg_above, "bhsr_status": "EXCLUDED_95"}},
     )
     r_ex = reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_ex, man_ex_sha, sol_ex, corr_ex)
     assert r_ex["verdict"] == "BULK_73MOD_KKLT_CERTIFIED_LINK4_EXCLUDED"
     assert r_ex["acyclic_manifest_audit"]["decisive_excluded_modes"] == [
         {"mode_id": 72, "exact_excluding_bhs": ["Cyg_X1_Cnsrv"]}
     ]
-    _, _, sol_swapped, _ = _build_bundle(73)  # mass 72 changed to 1e-22 AND status to WITHIN_SCREEN!
+    _, _, sol_swapped, _ = _build_bundle(73, cand_id="KS_74_4_04_R11_D08_CONTROL")  # mass 72 changed to 1e-22 AND status to WITHIN_SCREEN!
     with pytest.raises(ValueError, match="Solution bytes SHA mismatch"):
         reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_ex, man_ex_sha, sol_swapped, corr_ex)
 

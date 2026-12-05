@@ -1208,6 +1208,117 @@ def certify_relative_phase_bucket_exact(
     }
 
 
+def certify_charge_lattice_bucket_second_order_exact(
+    G: list[list[Fraction]],
+    v_approx: list[Any],
+    bucket_terms: list[tuple[list[Any], Any]],
+    q_anchor: list[Any],
+    L_max: Any,
+    sin_upper: Any,
+    cos_lower: Any,
+    anchor_freq_upper: Any,
+) -> dict[str, Any]:
+    """2nd-order charge-lattice bucket certificate with exact T_1 = sum B_j (q_j - q_*) (#3933/#3957/#3958)."""
+    n = _check_symmetric(G)
+    if not mat_is_exact_spd(G):
+        raise ValueError("G must be exact SPD")
+    v = [to_exact_fraction(x) for x in v_approx]
+    q_star = [to_exact_fraction(x) for x in q_anchor]
+    L = to_exact_fraction(L_max)
+    w_star_hi = to_exact_fraction(anchor_freq_upper)
+    if L < 0 or w_star_hi < 0:
+        raise ValueError("Require L_max >= 0 and anchor_freq_upper >= 0")
+
+    first_order = certify_relative_phase_bucket_exact(
+        G, v, bucket_terms, q_star, L, sin_upper, cos_lower, w_star_hi
+    )
+    B_sum = first_order["B_sum_exact"]
+    term_drifts = first_order["term_relative_freq_uppers"]
+
+    # Exact divisor-coordinate signed first-moment tensor BEFORE substituting any eigenvector (#3957/#3958)
+    T1 = [Fraction(0)] * n
+    D2 = Fraction(0)
+    for (q_raw, B_raw), dj in zip(bucket_terms, term_drifts):
+        qj = [to_exact_fraction(x) for x in q_raw]
+        Bj = to_exact_fraction(B_raw)
+        for k in range(n):
+            T1[k] += Bj * (qj[k] - q_star[k])
+        D2 += abs(Bj) * (dj * dj)
+
+    t1_zero = all(x == 0 for x in T1)
+    if t1_zero:
+        S1_upper = Fraction(0)
+    else:
+        t1_drift = certify_directional_frequency_drift_exact(G, v, T1, sin_upper, cos_lower)
+        S1_upper = abs(_vec_dot(T1, v)) + t1_drift["total_drift_upper"]
+
+    E2 = L * S1_upper + (L * L * D2) / 2
+    abs_B = abs(B_sum)
+    var_2nd = min(Fraction(2), L * w_star_hi) * abs_B + E2
+    deriv_2nd = w_star_hi * (abs_B + E2) + S1_upper + L * D2
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "B_sum_exact": B_sum,
+        "T1_divisor_coords_exact": T1,
+        "T1_identically_zero": t1_zero,
+        "S1_upper_exact": S1_upper,
+        "D2_exact": D2,
+        "E2_exact": E2,
+        "variation_1st_upper": first_order["variation_upper"],
+        "variation_2nd_upper": var_2nd,
+        "variation_upper": min(first_order["variation_upper"], var_2nd),
+        "derivative_1st_upper": first_order["derivative_upper"],
+        "derivative_2nd_upper": deriv_2nd,
+        "derivative_upper": min(first_order["derivative_upper"], deriv_2nd),
+    }
+
+
+def certify_centered_binomial_bucket_quadrature_exact(
+    order_n: int,
+    B_norm_upper: Any,
+    omega_star_upper: Any,
+    spacing_d_upper: Any,
+    L_max: Any,
+) -> dict[str, Any]:
+    """Exact rational squared quadrature bound for centered binomial buckets B exp(i w* s) (2i sin(ds/2))^n (#3995/#4002/#4014)."""
+    if type(order_n) is not int or order_n < 1:
+        raise ValueError(f"order_n must be native int >= 1, got {order_n!r}")
+    B = to_exact_fraction(B_norm_upper)
+    w = to_exact_fraction(omega_star_upper)
+    d = to_exact_fraction(spacing_d_upper)
+    L = to_exact_fraction(L_max)
+    if B < 0 or w < 0 or d < 0 or L < 0:
+        raise ValueError("Require non-negative B_norm_upper, omega_star_upper, spacing_d_upper, L_max")
+
+    u_max = min(Fraction(1), (d * d * L * L) / 4)
+    var_sq = (B * B) * ((4 * u_max) ** order_n)
+    a = (Fraction(order_n * order_n) * d * d) / 4
+    w2 = w * w
+
+    cand_u = [Fraction(0), u_max]
+    if order_n >= 2 and a > w2:
+        u_stat = (Fraction(order_n - 1) * a) / (Fraction(order_n) * (a - w2))
+        if 0 < u_stat < u_max:
+            cand_u.append(u_stat)
+
+    pow4 = Fraction(4) ** order_n
+    b2 = B * B
+
+    def _f(u: Fraction) -> Fraction:
+        return pow4 * b2 * (u ** (order_n - 1)) * (a + (w2 - a) * u)
+
+    deriv_sq = max(_f(u) for u in cand_u)
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "order_n": order_n,
+        "u_max_exact": u_max,
+        "variation_sq_upper_exact": var_sq,
+        "variation_upper_rational": rational_sqrt_upper(var_sq, bits=60),
+        "derivative_sq_upper_exact": deriv_sq,
+        "derivative_upper_rational": rational_sqrt_upper(deriv_sq, bits=60),
+    }
+
+
 # ---------------------------------------------------------------------------
 # Exact-Rational Direct BHSR Replay (#3637, matching E-Schema a30762c1)
 # ---------------------------------------------------------------------------
@@ -1431,6 +1542,17 @@ def evaluate_bhsr_exact_rational(
 # Acyclic 3-Layer Byte-Bound Manifest & Ledger Reducer (#3643/#3666/#3719/#3722/#3760/#3774)
 # ---------------------------------------------------------------------------
 
+def _parse_canonical_ks_h11(candidate_id: str) -> int | None:
+    """Extract canonical Hodge h^{1,1} from KS_<h11>_<h21>_<idx>... candidate identifiers (#4066)."""
+    m = re.match(r"^KS_(\d+)_(\d+)_(\d+)(?:_|$)", candidate_id)
+    if not m:
+        return None
+    h11 = int(m.group(1))
+    if h11 <= 1:
+        raise ValueError(f"Invalid canonical KS h11={h11} in candidate_id={candidate_id!r}")
+    return h11
+
+
 def reduce_b8b_from_acyclic_manifest(
     task_status: dict[str, str],
     base_physics_gates: dict[str, Any],
@@ -1439,19 +1561,21 @@ def reduce_b8b_from_acyclic_manifest(
     solution_bytes: bytes,
     corridor_evidence_blobs: dict[str, bytes],
     *,
+    expected_h11: int | None = None,
     bhsr_owner_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Fail-closed acyclic 3-layer byte-bound Link 4 ledger reducer (#3637/#3643/#3666/#3719/#3722/#3760/#3774).
+    """Fail-closed acyclic 3-layer byte-bound Link 4 ledger reducer (#3637/#3643/#3666/#3719/#3722/#3760/#3774/#4066).
 
     Acyclic 3-layer trust chain:
       Layer 1: `solution_bytes` (pure physics spectrum + mode certificates) -> `solution_sha256`.
       Layer 2: `corridor_evidence_blobs[cid]` (each non-axion corridor artifact committing to
                `corridor_id, candidate_id, solution_sha256, status, verified`) -> `corridor_sha256[cid]`.
-      Layer 3: `manifest_bytes` (outer manifest committing to `candidate_id, expected_bulk_modes,
+      Layer 3: `manifest_bytes` (outer manifest committing to `candidate_id, h11, expected_bulk_modes,
                solution_sha256, expected_corridor_evidence_sha256`) -> `expected_manifest_sha256`.
-    Derives every mode's `(m_a_eV, f_pert_GeV)` & `scope_evidence` directly from hashed `solution_bytes`,
-    replays exact-rational direct BHSR (`evaluate_bhsr_exact_rational`), and derives every non-axion
-    corridor verdict directly from hashed `corridor_evidence_blobs` pinned in `manifest_bytes`.
+    Enforces mandatory native-int `h11` validated against the canonical candidate/polytope (and caller
+    `expected_h11` when supplied or required for non-KS IDs) before deriving `expected_bulk_modes = h11 - 1`
+    (#4066), replays exact-rational direct BHSR (`evaluate_bhsr_exact_rational`), and derives every
+    non-axion corridor verdict directly from hashed `corridor_evidence_blobs` pinned in `manifest_bytes`.
     """
     if not _is_valid_sha256(expected_manifest_sha256):
         raise ValueError(f"Invalid expected_manifest_sha256: {expected_manifest_sha256!r}")
@@ -1467,13 +1591,34 @@ def reduce_b8b_from_acyclic_manifest(
     if not _is_valid_candidate_id(candidate_id):
         raise ValueError(f"Invalid or placeholder manifest candidate_id: {candidate_id!r}")
 
+    # Mandatory native-int h11 validated against canonical candidate/polytope BEFORE deriving h11 - 1 (#4066)
+    if "h11" not in manifest:
+        raise ValueError("Manifest missing mandatory native-int h11 (#4066)")
+    h11 = manifest["h11"]
+    if type(h11) is not int or h11 <= 1:
+        raise ValueError(f"Manifest h11 must be native int > 1, got {h11!r}")
+    canonical_h11 = _parse_canonical_ks_h11(candidate_id)
+    if expected_h11 is not None:
+        if type(expected_h11) is not int or expected_h11 <= 1:
+            raise ValueError(f"Caller expected_h11 must be native int > 1, got {expected_h11!r}")
+        if h11 != expected_h11:
+            raise ValueError(f"Manifest h11 ({h11}) != caller expected_h11 ({expected_h11})")
+    if canonical_h11 is not None:
+        if h11 != canonical_h11:
+            raise ValueError(
+                f"Manifest h11 ({h11}) disagrees with canonical candidate polytope h11 ({canonical_h11}) for {candidate_id!r}"
+            )
+    elif expected_h11 is None:
+        raise ValueError(
+            f"Non-KS candidate_id {candidate_id!r} requires explicit caller expected_h11 validation (#4066)"
+        )
+
+    derived_bulk_modes = h11 - 1
     expected_bulk_modes = manifest.get("expected_bulk_modes")
-    if type(expected_bulk_modes) is not int or expected_bulk_modes <= 0:
-        raise ValueError(f"Invalid expected_bulk_modes: {expected_bulk_modes!r}")
-    if "h11" in manifest:
-        h11 = manifest["h11"]
-        if type(h11) is not int or h11 - 1 != expected_bulk_modes:
-            raise ValueError(f"Manifest h11 - 1 ({h11!r} - 1) != expected_bulk_modes ({expected_bulk_modes})")
+    if type(expected_bulk_modes) is not int or expected_bulk_modes != derived_bulk_modes:
+        raise ValueError(
+            f"Manifest expected_bulk_modes ({expected_bulk_modes!r}) != canonical h11 - 1 ({derived_bulk_modes})"
+        )
 
     expected_sol_sha = manifest.get("solution_sha256")
     if not _is_valid_sha256(expected_sol_sha):
