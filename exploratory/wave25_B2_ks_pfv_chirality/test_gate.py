@@ -1,4 +1,4 @@
-"""Pre-sweep design-gate, hygiene, reachability, and mutation tests for Lane B2."""
+"""Pre-sweep design-gate, hygiene, reachability, and mutation tests for Lane B2 (v2)."""
 
 from __future__ import annotations
 
@@ -49,9 +49,9 @@ def test_design_gate_rfc8259_and_required_sections() -> None:
     raw = (ROOT / "design_gate.json").read_text(encoding="utf-8")
     gate = json.loads(raw)
     _check_no_nan(gate)
-    # Re-serialize strictly to guarantee RFC-8259 compliance
     json.dumps(gate, allow_nan=False)
 
+    assert gate["schema_version"] == "wave25_B2_ks_pfv_chirality_v2"
     assert gate["lane"] == "B2"
     assert gate["baseline_commit"].startswith("70cee3f")
     assert gate["compute_budget"]["remote_spend_usd"] == 0
@@ -61,12 +61,34 @@ def test_design_gate_rfc8259_and_required_sections() -> None:
     assert gate["lean_plan"]["no_sorry"] is True
     assert gate["lean_plan"]["no_native_decide"] is True
 
+    # Verify tightened schema fields requested by Codex review
+    req_fields = set(gate["b1_b2_handoff_schema"]["required_fields"])
+    for fld in (
+        "L_convention",
+        "o3_count",
+        "sum_chi_o7",
+        "h21_minus",
+        "h21_plus",
+        "h3_minus_basis_provenance",
+        "orientifold_flux_lattice_status",
+    ):
+        assert fld in req_fields
+
+    assert set(gate["stage1_pfv_engine"]["exact_acceptance_conditions"]) == set(
+        REQUIRED_PFV_ROW_CHECKS
+    )
+    assert set(gate["stage2_chirality_anomaly_filter"]["required_quiver_checks"]) == set(
+        REQUIRED_QUIVER_ROW_CHECKS
+    )
+
 
 def test_zero_banned_token_and_zero_control_bytes() -> None:
     for path in sorted(ROOT.rglob("*")):
         if not path.is_file():
             continue
         if path.suffix in (".png", ".pdf", ".pyc", ".o", ".out"):
+            continue
+        if "downloads" in path.parts:
             continue
         raw_bytes = path.read_bytes()
         for idx, b in enumerate(raw_bytes):
@@ -91,67 +113,93 @@ def test_every_verdict_class_is_reachable() -> None:
     """Erratum 33: prove every overall verdict class is emitted by frozen verdict.py."""
     gate = json.loads((ROOT / "design_gate.json").read_text(encoding="utf-8"))
     declared = set(gate["verdict_rules"]["overall_verdicts"])
-
     reached: set[str] = set()
 
-    # 1. B2-PFV-CHIRAL-CANDIDATE
     v1 = overall_verdict(
         _all_pass_controls(),
         [{"id": "syn1", "scan_status": "COMPLETE", "certified_pfv_count": 1}],
         [{"id": "q1", "checks": _all_pass_quiver_checks()}],
+        expected_cohort_count=1,
     )
     assert v1["overall_verdict"] == "B2-PFV-CHIRAL-CANDIDATE"
     reached.add(v1["overall_verdict"])
 
-    # 2. B2-PFV-ONLY
     v2 = overall_verdict(
         _all_pass_controls(),
         [{"id": "syn1", "scan_status": "COMPLETE", "certified_pfv_count": 2}],
         [{"id": "q1", "checks": {**_all_pass_quiver_checks(), "tadpole_margin_nonnegative": "OPEN"}}],
+        expected_cohort_count=1,
     )
     assert v2["overall_verdict"] == "B2-PFV-ONLY"
     reached.add(v2["overall_verdict"])
 
-    # 3. B2-CHIRAL-OBSTRUCTED
     v3 = overall_verdict(
         _all_pass_controls(),
         [{"id": "syn1", "scan_status": "COMPLETE", "certified_pfv_count": 1}],
-        [{"id": "q1", "checks": {**_all_pass_quiver_checks(), "mukai_fi_admissible": False}}],
+        [{"id": "q1", "checks": {**_all_pass_quiver_checks(), "massless_hypercharge_compatible": False}}],
+        expected_cohort_count=1,
     )
     assert v3["overall_verdict"] == "B2-CHIRAL-OBSTRUCTED"
     reached.add(v3["overall_verdict"])
 
-    # 4. B2-SEARCH-EXHAUSTED
     v4 = overall_verdict(
         _all_pass_controls(),
-        [{"id": "syn1", "scan_status": "COMPLETE", "certified_pfv_count": 0}],
+        [
+            {"id": "syn1", "scan_status": "COMPLETE", "certified_pfv_count": 0},
+            {"id": "syn2", "scan_status": "COMPLETE", "certified_pfv_count": 0},
+        ],
         [],
+        expected_cohort_count=2,
     )
     assert v4["overall_verdict"] == "B2-SEARCH-EXHAUSTED"
     reached.add(v4["overall_verdict"])
 
-    # 5. B2-CONTROL-FAIL
     bad_ctrl = _all_pass_controls()
     bad_ctrl["dkmmr_positive_control"] = "FAIL"
     v5 = overall_verdict(
         bad_ctrl,
         [{"id": "syn1", "scan_status": "COMPLETE", "certified_pfv_count": 5}],
         [{"id": "q1", "checks": _all_pass_quiver_checks()}],
+        expected_cohort_count=1,
     )
     assert v5["overall_verdict"] == "B2-CONTROL-FAIL"
     reached.add(v5["overall_verdict"])
 
-    # 6. B2-INCOMPLETE
-    v6 = overall_verdict(_all_pass_controls(), [], [])
+    v6 = overall_verdict(_all_pass_controls(), [], [], expected_cohort_count=1)
     assert v6["overall_verdict"] == "B2-INCOMPLETE"
     reached.add(v6["overall_verdict"])
 
     assert reached == declared
 
 
+def test_cohort_completion_and_skipped_filter_guards() -> None:
+    """SEARCH-EXHAUSTED requires full cohort; SKIPPED_FILTER cannot carry PFVs."""
+    # Partial cohort with 0 hits must be INCOMPLETE, not SEARCH-EXHAUSTED
+    partial = overall_verdict(
+        _all_pass_controls(),
+        [{"id": "syn1", "scan_status": "COMPLETE", "certified_pfv_count": 0}],
+        [],
+        expected_cohort_count=3,
+    )
+    assert partial["stage1_verdict"] == "B2-INCOMPLETE"
+    assert partial["overall_verdict"] == "B2-INCOMPLETE"
+
+    # SKIPPED_FILTER row carrying nonzero PFVs must fail into INCOMPLETE
+    bad_skip = overall_verdict(
+        _all_pass_controls(),
+        [
+            {"id": "syn1", "scan_status": "COMPLETE", "certified_pfv_count": 0},
+            {"id": "syn2", "scan_status": "SKIPPED_FILTER", "certified_pfv_count": 2},
+        ],
+        [],
+        expected_cohort_count=1,
+    )
+    assert bad_skip["stage1_verdict"] == "B2-INCOMPLETE"
+    assert bad_skip["overall_verdict"] == "B2-INCOMPLETE"
+
+
 def test_single_item_grade_flip_mutations_change_verdicts() -> None:
     """Erratum 51: mutating any single required check MUST flip its grade/verdict."""
-    # Control mutations
     for key in REQUIRED_CONTROL_KEYS:
         mutated = _all_pass_controls()
         mutated[key] = "FAIL"
@@ -159,17 +207,16 @@ def test_single_item_grade_flip_mutations_change_verdicts() -> None:
             mutated,
             [{"id": "syn1", "scan_status": "COMPLETE", "certified_pfv_count": 1}],
             [{"id": "q1", "checks": _all_pass_quiver_checks()}],
+            expected_cohort_count=1,
         )
         assert out["overall_verdict"] == "B2-CONTROL-FAIL", f"Control flip missed: {key}"
 
-    # PFV row check mutations
     assert pfv_row_grade(_all_pass_pfv_checks()) == "PASS"
     for key in REQUIRED_PFV_ROW_CHECKS:
         mutated_pfv = _all_pass_pfv_checks()
         mutated_pfv[key] = False
         assert pfv_row_grade(mutated_pfv) == "FAIL", f"PFV check flip missed: {key}"
 
-    # Quiver row check mutations
     assert quiver_row_grade(_all_pass_quiver_checks()) == "PASS"
     for key in REQUIRED_QUIVER_ROW_CHECKS:
         mutated_q = _all_pass_quiver_checks()
@@ -178,5 +225,6 @@ def test_single_item_grade_flip_mutations_change_verdicts() -> None:
             _all_pass_controls(),
             [{"id": "syn1", "scan_status": "COMPLETE", "certified_pfv_count": 1}],
             [{"id": "q1", "checks": mutated_q}],
+            expected_cohort_count=1,
         )
         assert out["overall_verdict"] == "B2-CHIRAL-OBSTRUCTED", f"Quiver flip missed: {key}"

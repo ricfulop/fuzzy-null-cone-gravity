@@ -1,4 +1,4 @@
-"""Pure deterministic verdict reducer for Wave 25 Lane B2.
+"""Pure deterministic verdict reducer for Wave 25 Lane B2 (v2 pre-sweep freeze).
 
 Computes Stage 1, Stage 2, and overall verdicts strictly from per-item grades
 (Errata 33, 51, 63). No verdict literal is ever hard-wired from outside inputs.
@@ -11,6 +11,8 @@ from typing import Any
 
 REQUIRED_CONTROL_KEYS = (
     "dkmmr_positive_control",
+    "mmns_orome_L50_reject",
+    "mmns_orome_L51_accept",
     "neg_non_orthogonal_K",
     "neg_reversed_cone",
     "neg_budget_exceeded",
@@ -21,17 +23,20 @@ REQUIRED_PFV_ROW_CHECKS = (
     "mirror_frst_certified",
     "mirror_monodromy_Sp_Z",
     "n_invertible",
+    "p_solves_linear_system",
     "k_dot_p_zero",
     "cone_interior",
     "linear_shift_integral",
     "constant_shift_integral",
-    "tadpole_in_budget",
+    "tadpole_positive",
+    "tadpole_within_budget",
 )
 
 REQUIRED_QUIVER_ROW_CHECKS = (
     "mukai_fi_admissible",
     "nonabelian_anomaly_free",
     "three_generations",
+    "massless_hypercharge_compatible",
     "ads_runaway_free",
     "tadpole_margin_nonnegative",
 )
@@ -68,8 +73,15 @@ def pfv_row_grade(checks: dict[str, Any]) -> str:
 def stage1_verdict(
     controls: dict[str, str],
     polytope_summaries: list[dict[str, Any]],
+    expected_cohort_count: int | None = None,
 ) -> str:
-    """Compute Stage 1 verdict from control grades and scanned polytope summaries."""
+    """Compute Stage 1 verdict from control grades and scanned polytope summaries.
+
+    Enforces:
+    - Every SKIPPED_FILTER row MUST have certified_pfv_count == 0 (else INCOMPLETE).
+    - SEARCH-EXHAUSTED requires completed >= 1 and (when expected_cohort_count is
+      supplied) completed == expected_cohort_count.
+    """
     c_grade = controls_grade(controls)
     if c_grade == "FAIL":
         return "B2-CONTROL-FAIL"
@@ -82,17 +94,28 @@ def stage1_verdict(
     total_passes = 0
     for poly in polytope_summaries:
         status = poly.get("scan_status")
-        if status == "COMPLETE":
-            completed += 1
-        elif status != "SKIPPED_FILTER":
-            return "B2-INCOMPLETE"
         passes = poly.get("certified_pfv_count")
         if not isinstance(passes, int) or passes < 0:
             return "B2-INCOMPLETE"
-        total_passes += passes
+        if status == "COMPLETE":
+            completed += 1
+            total_passes += passes
+        elif status == "SKIPPED_FILTER":
+            if passes != 0:
+                return "B2-INCOMPLETE"
+        else:
+            return "B2-INCOMPLETE"
 
     if completed == 0:
         return "B2-INCOMPLETE"
+    if expected_cohort_count is not None:
+        if not isinstance(expected_cohort_count, int) or expected_cohort_count <= 0:
+            return "B2-INCOMPLETE"
+        if completed < expected_cohort_count and total_passes == 0:
+            return "B2-INCOMPLETE"
+        if completed != expected_cohort_count and total_passes == 0:
+            return "B2-INCOMPLETE"
+
     if total_passes > 0:
         return "B2-PFV-FOUND"
     return "B2-SEARCH-EXHAUSTED"
@@ -138,9 +161,14 @@ def overall_verdict(
     controls: dict[str, str],
     polytope_summaries: list[dict[str, Any]],
     quiver_rows: list[dict[str, Any]],
+    expected_cohort_count: int | None = None,
 ) -> dict[str, str]:
     """Compute all three verdicts strictly from measured inputs."""
-    s1 = stage1_verdict(controls, polytope_summaries)
+    s1 = stage1_verdict(
+        controls,
+        polytope_summaries,
+        expected_cohort_count=expected_cohort_count,
+    )
     s2 = stage2_verdict(s1, quiver_rows)
 
     if s1 == "B2-CONTROL-FAIL":
