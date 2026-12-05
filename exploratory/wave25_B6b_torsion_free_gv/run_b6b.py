@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import pathlib
+import shutil
 import subprocess
 import sys
 from fractions import Fraction
@@ -76,7 +78,8 @@ def inspect_figure_outputs(png_path: pathlib.Path, pdf_path: pathlib.Path) -> di
     if dpi != [300, 300]:
         raise AssertionError(f"Expected 300x300 dpi PNG in {png_path}, got {dpi}")
 
-    res = subprocess.run(["/opt/homebrew/bin/pdffonts", str(pdf_path)], capture_output=True, text=True, check=True)
+    pdffonts_bin = os.environ.get("PDFFONTS_BIN") or shutil.which("pdffonts") or "/opt/homebrew/bin/pdffonts"
+    res = subprocess.run([pdffonts_bin, str(pdf_path)], capture_output=True, text=True, check=True)
     fonts: list[str] = []
     for ln in res.stdout.splitlines()[2:]:
         if ln.strip():
@@ -517,7 +520,7 @@ def make_figure(results_doc: dict[str, Any], out_dir: pathlib.Path) -> tuple[pat
     png_path = out_dir / "b6b_torsion_free_hkty_gv.png"
     pdf_path = out_dir / "b6b_torsion_free_hkty_gv.pdf"
     fig.savefig(png_path, dpi=300)
-    fig.savefig(pdf_path)
+    fig.savefig(pdf_path, metadata={"CreationDate": None})
     plt.close(fig)
     return png_path, pdf_path
 

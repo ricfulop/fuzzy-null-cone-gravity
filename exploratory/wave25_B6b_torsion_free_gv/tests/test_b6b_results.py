@@ -189,7 +189,7 @@ def test_xb6b_m3_verdict_hierarchy_and_lean_26_theorems() -> None:
             compute_verdict_guarded(bad)
 
 
-def test_xb6b_m4_strict_json_control_bytes_and_figure() -> None:
+def test_xb6b_m4_strict_json_control_bytes_and_figure(tmp_path: pathlib.Path) -> None:
     for bad_txt in (
         '{"x": 1, "x": 2}',
         '{"x": NaN}',
@@ -203,7 +203,7 @@ def test_xb6b_m4_strict_json_control_bytes_and_figure() -> None:
         with pytest.raises(ValueError):
             loads_strict_json(bad_txt)
 
-    # Verify full tree hygiene including 0x7F and C1 controls
+    # Verify full tree hygiene including 0x7F and C1 controls, plus zero hardcoded user paths outside frozen inputs/
     banned = chr(111) + chr(114) + chr(120)
     for path in sorted(ROOT.rglob("*")):
         if not path.is_file() or "__pycache__" in path.parts:
@@ -217,6 +217,9 @@ def test_xb6b_m4_strict_json_control_bytes_and_figure() -> None:
                 raise AssertionError(f"Control byte 0x{b:02X} at {path}:{idx}")
         txt = raw.decode("utf-8")
         assert banned not in txt.lower()
+        user_home_prefix = chr(47) + "Users" + chr(47)
+        if "inputs" not in path.parts:
+            assert user_home_prefix not in txt, f"Hardcoded user path in {path}"
 
     fig_info = run_b6b.inspect_figure_outputs(
         ROOT / "figures" / "b6b_torsion_free_hkty_gv.png",
@@ -224,6 +227,12 @@ def test_xb6b_m4_strict_json_control_bytes_and_figure() -> None:
     )
     assert fig_info["png_dpi"] == [300, 300]
     assert all("Arial" in f for f in fig_info["pdf_fonts_base"])
+
+    # Verify deterministic byte-exact PNG + PDF output (zero timestamp drift in PDF CreationDate)
+    res_doc = run_b6b._strict_load(ROOT / "results" / "b6b_results.json")
+    png_tmp, pdf_tmp = run_b6b.make_figure(res_doc, tmp_path / "figs")
+    assert png_tmp.read_bytes() == (ROOT / "figures" / "b6b_torsion_free_hkty_gv.png").read_bytes()
+    assert pdf_tmp.read_bytes() == (ROOT / "figures" / "b6b_torsion_free_hkty_gv.pdf").read_bytes()
 
 
 def test_xb6b_m2_real_every_leaf_and_all_4_input_tamper_rejected(tmp_path: pathlib.Path) -> None:
@@ -253,11 +262,11 @@ def test_xb6b_m2_real_every_leaf_and_all_4_input_tamper_rejected(tmp_path: pathl
         p = copy_root / rel
         orig_txt = p.read_text(encoding="utf-8")
         p.write_text(orig_txt.rstrip() + " \n", encoding="utf-8")
-        with pytest.raises(AssertionError):
+        with pytest.raises(AssertionError, match="Pinned input SHA mismatch"):
             verify_committed_outputs(root=copy_root, custody_only=True)
         p.write_text(orig_txt, encoding="utf-8")
 
-    # Simultaneous 11-leaf handoff + all 4 pinned-input tamper attack (XB6B-M2 & @swift-prism #4548)
+    # Variant A: Simultaneous 11-leaf handoff-only tamper with untouched inputs (reaches leaf equality check!)
     bad_handoff = copy.deepcopy(handoff)
     bad_handoff["schema"] = "TAMPERED_SCHEMA"
     bad_handoff["amendment_id"] = "TAMPERED_AMD"
@@ -270,6 +279,10 @@ def test_xb6b_m2_real_every_leaf_and_all_4_input_tamper_rejected(tmp_path: pathl
         bad_handoff["link4_readiness_slots"][slot_k] = "CLOSED_PROVED_TAMPERED"
     assert len(_iter_leaf_paths_diff(handoff, bad_handoff)) == 11
     (copy_root / "wave25_b6b_handoff.json").write_text(json.dumps(bad_handoff, indent=2) + "\n", encoding="utf-8")
+    with pytest.raises(AssertionError, match="wave25_b6b_handoff.json mismatch"):
+        verify_committed_outputs(root=copy_root, custody_only=True)
+
+    # Variant B: Simultaneous 11-leaf handoff + all 4 pinned-input tamper attack
     for rel in (
         "inputs/b1b_to_b2_handoff.json",
         "inputs/sl4z_bridge_ks74_4_04.json",
@@ -278,7 +291,7 @@ def test_xb6b_m2_real_every_leaf_and_all_4_input_tamper_rejected(tmp_path: pathl
     ):
         p = copy_root / rel
         p.write_text(p.read_text(encoding="utf-8").rstrip() + " \n", encoding="utf-8")
-    with pytest.raises(AssertionError):
+    with pytest.raises(AssertionError, match="Pinned input SHA mismatch"):
         verify_committed_outputs(root=copy_root, custody_only=True)
 
 

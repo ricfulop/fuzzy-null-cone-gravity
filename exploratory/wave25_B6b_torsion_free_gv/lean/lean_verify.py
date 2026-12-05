@@ -6,14 +6,27 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-LEAN_BIN = "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean"
 SOURCE = HERE / "B6bCert.lean"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def resolve_lean_bin() -> str:
+    env_bin = os.environ.get("LEAN_BIN")
+    if env_bin:
+        return env_bin
+    which_bin = shutil.which("lean")
+    if which_bin:
+        return which_bin
+    home_bin = pathlib.Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.36.0" / "bin" / "lean"
+    if home_bin.is_file():
+        return str(home_bin)
+    raise FileNotFoundError("Lean 4 binary not found (set LEAN_BIN or ensure `lean` is on PATH)")
 
 MUTANTS = [
     (
@@ -71,7 +84,7 @@ MUTANTS = [
 
 def _run_lean(path: pathlib.Path) -> subprocess.CompletedProcess[str]:
     env = dict(os.environ, ELAN_OFFLINE="1")
-    return subprocess.run([LEAN_BIN, str(path)], capture_output=True, text=True, env=env, check=False)
+    return subprocess.run([resolve_lean_bin(), str(path)], capture_output=True, text=True, env=env, check=False)
 
 
 def verify_lean(out_path: pathlib.Path | None = None) -> dict[str, object]:
