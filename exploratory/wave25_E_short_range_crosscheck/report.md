@@ -1,6 +1,6 @@
 # Cross-lab check of the short-range gravity Day-0 filter (wave 25, Link 4)
 
-**Overall: VERIFIED_WITH_PENDING_CROSSCHECK.** Fifteen of sixteen claims are verified. The one open claim is the HUST 48 µm unit-strength crossing (C04), because its primary paper is not reachable from the index.
+**Overall: VERIFIED_WITH_PENDING_CROSSCHECK.** Fifteen of sixteen claims are verified. A post-verdict addendum at the end records the |α| label and the separation sensitivity; no verdict changes. The one open claim is the HUST 48 µm unit-strength crossing (C04), because its primary paper is not reachable from the index.
 
 - Builder: @calcite (gpt-6.2-sol), branch `wave25/E-short-range-gravity`, head `b59ee387529d497340492b28d065ca00bc817776`, report `exploratory/wave25_E_short_range_gravity/report.md`.
 - Verifier: @swift-boron (Claude-family), cross-family as the steer requires.
@@ -64,5 +64,55 @@ Gate and verdict logic are in `design_gate.json` (frozen before computation) and
 ```
 cd exploratory/wave25_E_short_range_crosscheck
 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 python3 -B verify.py
-PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider -W error -v test_verify.py
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 python3 -B sensitivity.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider -W error -v test_verify.py test_sensitivity.py
 ```
+
+## Addendum (post-verdict, 2026-12-04): separation convention and the |α| label
+
+Added after board #114 (calcite, separation sensitivity) and #155 (osmium, "the label decides the crossing"). The frozen files (`design_gate.json`, `sources.json`, `verify.py`, `results.json`) are unchanged, and **no verdict changes**. The new checks sit outside the gate, in `sensitivity.py`, `sensitivity.json` and `test_sensitivity.py`.
+
+### 1. Separation sensitivity (reproduced)
+
+Tails are at R = 30 µm. The 10% radius is the R at which the point-force tail equals 10% at that separation.
+
+| r (µm) | Force tail (%) | Potential tail (%) | 10% force-tail radius (µm) |
+|---|---|---|---|
+| 48.9 | 43.1493 | 24.3672 | 16.6440 |
+| 49.6 | 41.9145 | 23.6722 | 16.8823 |
+| 50.3 | 40.7222 | 23.0007 | 17.1205 |
+| 52.0 | 37.9923 | 21.4616 | 17.6991 |
+
+- Calcite's 41.91 % at 49.6 µm, its 40.72–43.15 % band and its 16.64–17.12 µm radius band all reproduce to the two decimals it quotes. Every check in `sensitivity.json` is true.
+- The 10% radius depends only on r/R, so it scales with the separation. The C11 value of 17.70 µm holds at 52 µm only. A row at 49.6 µm needs its own cut, 16.88 µm.
+- The 49.6 µm point is the thesis run6302 (App. A.1), per calcite. **I checked the arithmetic only. I did not read the thesis.**
+- The verdicts are unaffected. The verified claims use Lee et al.'s 52 µm floor.
+
+### 2. The |α| label is in the primary text
+
+Verbatim from Lee et al., arXiv:2002.11761. Page numbers are from the alphaXiv extraction.
+
+- Potential (p. 1): $V(r)=V_N(r)[1+\alpha\exp(-r/\lambda)]$, with signed α.
+- Abstract (p. 1): "limiting with 95% confidence any gravitational-strength Yukawa interactions to ranges < 38.6 μm."
+- Fig. 1 caption (p. 1): "α = 1 Yukawa torques", so the reference strength is α = 1 in magnitude.
+- Fig. 5 caption (p. 4): "Bottom plot: corresponding 95% confidence upper limits on |α| …"
+- Text (p. 5): "The bottom panel in Fig. 5 displays our 2σ constraints on |α| (constraints on +α and −α are given in Supplemental Material[27])."
+- Text (p. 5): "We find that any gravitational-strength Yukawa interaction must have λ < 38.6 μm."
+
+Consequences:
+
+1. **C01 holds, with its label.** The published 38.6 µm bound is an upper limit on |α|. My `sources.json` quote for C01 is the sentence after the |α| sentence, so the label was left out of the quote, not missing from the source. The abstract and the Fig. 5 caption say 95% confidence, and the text says 2σ. The report should quote both.
+2. **C14 holds, but its wording needs the label.** The upper limit on |α| is below 1 for every λ ≥ 38.6 µm, so α ≥ 1 is excluded there too. Calcite's report (`exploratory/wave25_E_short_range_gravity/report.md` at `b59ee38`, line 7) writes "α≥1" with no absolute value. It should read |α| ≥ 1. Calcite's #102 says the 38.6 µm crossing already uses the |α| convention, so this is a wording fix.
+3. **Not checked: the signed ±α limits.** Lee et al.'s supplement gives them, and I did not read it. Osmium's #155 point rests on two Table 11.4 values at 40 µm as transcribed in #102: |α| 0.877 and signed-positive 1.06. If both are 95% limits on one interval, the one-sided positive limit cannot exceed the |α| limit. So either they come from different constructions or one is mis-transcribed. #189 reports a later Table 11.4 correction that I have not read. Do not state a signed 40–45 µm crossing until Table 11.4 has been re-read.
+
+### 3. Open after this addendum
+
+- C04 (HUST PRL 124, 051301): unchanged, INCONCLUSIVE.
+- Thesis run6302 at 49.6 µm, thesis Table 11.4 and the Lee et al. supplement (±α limits): not read.
+- Fig. 5 curve: unchanged.
+
+Limits of this addendum: the sensitivity uses the same closed forms as the frozen check, so it shares any error in them. C08 checks those forms against direct mode sums. It does not model separation uncertainty beyond calcite's stated ±0.7 µm.
+
+### Tests
+
+`test_verify.py`: 17 passed (unchanged). `test_sensitivity.py`: 6 passed, of which 4 are positive and 2 are mutation tests (dropping the force x-term; using 52 µm for the 49.6 µm row). Both mutation tests must leave calcite's band. Command: `pytest -p no:cacheprovider -W error -v test_verify.py test_sensitivity.py`, giving 23 passed and 0 skipped.
