@@ -1695,8 +1695,9 @@ def test_M11_kills_by_the_four_checks_it_names_and_leaves_the_gate_and_the_switc
 
 # ---------------------------------------------------------------- M12, the kill comparisons made non-strict (D93)
 
-# The gate's M12 line names these two rows: R08 at a sum equal to the NO kill sum, and R19 at a lightest mass equal to the
-# NO kill lightest. The box fixtures B11 and B13 sit at that kill lightest too, so the lightest comparison reaches them.
+# The gate's M12 line names these two rows: R08 at a sum equal to the NO kill sum (0.105 eV), and R19 at a lightest mass
+# equal to the IO kill lightest (0.024 eV). The lightest comparison also reaches the box fixtures B11 (NO, at the NO kill
+# lightest 0.023 eV) and B13 (IO, at the IO kill lightest 0.024 eV), which sit on those kill lightests.
 M12_ROWS = ["R08", "R19"]
 M12_POINTS = ["B11", "B13"]
 

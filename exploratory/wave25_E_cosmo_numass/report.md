@@ -1184,10 +1184,11 @@ M12 is registered (gate v2.9, the M12 line, kind nonstrict). Its kill set is poi
 - **M12** (kind "nonstrict") sets _NONSTRICT_KILL for its run only. The two kill comparisons of label become non-strict: a
   sum equal to the kill sum is KILLED_OSC_95, and so is a lightest mass equal to the kill lightest. The strict branch is
   the old expression.
-- **points** (2): B11 and B13, the box fixtures at the NO kill lightest mass 0.023 eV. On the gate they read
-  UNRESOLVED_CONTACT; under M12 they read KILLED_OSC_95.
-- **rows** (2): R08, a sum at the NO kill sum (UNRESOLVED_CONVENTION on the gate), and R19, a lightest mass at the kill
-  lightest (UNRESOLVED_CONTACT on the gate). Under M12 both read KILLED_OSC_95.
+- **points** (2): B11, the box fixture at the NO kill lightest mass 0.023 eV (NO, sum 0.1030 eV), and B13, the box fixture
+  at the IO kill lightest mass 0.024 eV (IO, sum 0.1330 eV, on the IO survival edge). On the gate both read
+  UNRESOLVED_CONTACT; under M12 both read KILLED_OSC_95.
+- **rows** (2): R08, a NO sum at the NO kill sum 0.105 eV (UNRESOLVED_CONVENTION on the gate), and R19, an IO lightest mass
+  at the IO kill lightest 0.024 eV (UNRESOLVED_CONTACT on the gate). Under M12 both read KILLED_OSC_95.
 
 The split matches the preflight of this mutant (#6887): the sum comparison trips R08, the lightest comparison trips R19,
 B11 and B13, and the two together give exactly points and rows. No other check fails under M12, so among the fixtures the
