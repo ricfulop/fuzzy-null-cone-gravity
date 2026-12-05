@@ -182,6 +182,28 @@ def test_writer_refuses_non_str_keys(obj):
         strict_json.dump(obj, io.StringIO())
 
 
+class _Twin(str):
+    def __eq__(self, other):
+        return self is other
+
+    def __hash__(self):
+        return id(self)
+
+
+@pytest.mark.parametrize("kw", [{"default": lambda o: {1: 0, "1": 0}}, {"cls": object}])
+def test_writer_refuses_encoding_hooks(kw):
+    """@helix #2668: objects built by default=/cls= during encoding escape the key walk, so both hooks are refused."""
+    with pytest.raises(TypeError, match="refuse"):
+        strict_json.dumps({"a": {1, 2}}, **kw)
+    with pytest.raises(TypeError, match="refuse"):
+        strict_json.dump({"a": 0}, io.StringIO(), **kw)
+
+
+def test_writer_refuses_str_subclass_keys():
+    with pytest.raises(TypeError, match="non-str JSON object key"):
+        strict_json.dumps({_Twin("a"): 0, _Twin("a"): 1})
+
+
 def test_loader_keeps_json_private():
     assert not hasattr(strict_json, "json") and hasattr(strict_json, "_json")
 

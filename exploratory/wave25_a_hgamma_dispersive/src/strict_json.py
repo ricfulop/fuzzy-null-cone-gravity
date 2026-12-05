@@ -57,7 +57,7 @@ def _require_str_keys(obj):
     {None, "null"}, {1.0, "1.0"} cannot write duplicate JSON names (the strict reader would refuse them anyway)."""
     if isinstance(obj, dict):
         for k, v in obj.items():
-            if not isinstance(k, str):
+            if type(k) is not str:  # D58: str subclasses can fake distinct-but-equal names (@helix #2668)
                 raise TypeError(f"non-str JSON object key {k!r} ({type(k).__name__})")
             _require_str_keys(v)
     elif isinstance(obj, (list, tuple)):
@@ -65,14 +65,23 @@ def _require_str_keys(obj):
             _require_str_keys(v)
 
 
+def _no_hooks(kwargs):
+    """D58 (@helix #2668): default= and cls= produce objects during encoding that the key walk never sees."""
+    for k in ("default", "cls"):
+        if k in kwargs:
+            raise TypeError(f"strict_json writers refuse {k}=")
+
+
 def dumps(obj, **kwargs):
     """Writer re-export (D54): no lane file but this one imports json; NaN/Infinity are always refused on output."""
+    _no_hooks(kwargs)
     _require_str_keys(obj)
     kwargs["allow_nan"] = False
     return _json.dumps(obj, **kwargs)
 
 
 def dump(obj, f, **kwargs):
+    _no_hooks(kwargs)
     _require_str_keys(obj)
     kwargs["allow_nan"] = False
     return _json.dump(obj, f, **kwargs)
