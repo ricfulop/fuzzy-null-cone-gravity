@@ -1,0 +1,84 @@
+{
+  "base_commit": "70cee3f",
+  "builder_commit": "0cc000f",
+  "gate_commit": "32e1adb",
+  "headline": {
+    "G0a": {
+      "c1": "0/1",
+      "const": "1/1"
+    },
+    "G0b": {
+      "c1": "0/1",
+      "const": "0/1"
+    },
+    "G0c_const": {
+      "c1": "-91/30",
+      "const": "42/1"
+    },
+    "G0c_log": {
+      "c1": "1/1",
+      "const": "0/1"
+    },
+    "G0d_b3": {
+      "c1": "75/8",
+      "const": "-525/2"
+    },
+    "G0d_b5": {
+      "c1": "-1575/4",
+      "const": "19845/1"
+    },
+    "G0d_b7": {
+      "c1": "14175/8",
+      "const": "-212625/2"
+    },
+    "M0": "1/1",
+    "M2": "-1/1",
+    "M4": "9/1",
+    "M6": "-225/1"
+  },
+  "in_scope_checks_pass": 15,
+  "in_scope_checks_total": 15,
+  "input_sha256": {
+    "G0Cert.lean": "f8f61219c543545c7bfe89e4bd56330955854ddb36510792099fa2091df6ac40",
+    "decisions.tsv": "1c69f13bfeb36ba540ffd9004b7aef17ae0804b4aacb65ba844f0231c6772834",
+    "design_gate.json": "4027f64a872d2c36489161f0e8e368757a3593f12f9c633cde9df6779549d586",
+    "g0_identities.json": "0b90730e95cdcb5268d89537b936ac871bf5ddedee693d66e386558d35ec537b",
+    "g0_independent.py": "0a2724631251866069479beac68be5aa80e552f955b0a8aa5e029b135905f29f",
+    "g0d_numeric_check.json": "77404987c00399790cd98ca96ab19ac3dc6b4a674166a6ae762c009eeea3ef56",
+    "lean_output.txt": "74b1d5ba32ff905d21cd9d3027ec71eea24480bd211049dad811acb9448bfd3a",
+    "report.md": "5e50c76ac818eb1bcf5970b8021690bba0c2d178fa44df94c836fb65d91227d8",
+    "test_g0_formalization.py": "8b37f33c31effa923264d35d58b61c594c61408d627344f16b42e715e8ce71eb"
+  },
+  "lane": "Lean-G0: cross-lab formalizer paired with the Link 1 A1-loop builder (cipher, opus)",
+  "lean": {
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "file": "G0Cert.lean",
+    "native_decide": 0,
+    "sorry": 0,
+    "theorems": 14,
+    "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+  },
+  "not_certified": [
+    "analytic validity of the Mellin series for int_0^1 phi J0(bp) dp",
+    "O(m^k) remainders in G0c",
+    "agreement of phi(p) with the source paper equations",
+    "any positivity, G1, G2, or LINK1-PASS statement"
+  ],
+  "schema": "wave25_lean_g0_handoff_v1",
+  "units": "M = 1; every number is a + b*c1 with exact rationals",
+  "verdicts": {
+    "G0a": "VERIFIED_PASS",
+    "G0b": "VERIFIED_PASS",
+    "G0c_const": "VERIFIED_PASS (coefficient level)",
+    "G0c_log": "VERIFIED_PASS",
+    "G0c_no_inverse_square": "VERIFIED_PASS",
+    "G0c_remainder_O_m": "OPEN",
+    "G0d_algebra_b1_b3_b5_b7": "VERIFIED_PASS (given M_n inputs)",
+    "G0d_analytic_validity": "OPEN",
+    "HMRV_source_equations_vs_pdf": "OPEN"
+  }
+}
