@@ -20,7 +20,8 @@
     "excluded": "At least one required, applicable corridor has a validated incompatibility for the candidate.",
     "survives_day0": "Every required, applicable corridor is populated and validated as compatible; no required corridor is unresolved.",
     "unresolved": "No validated exclusion exists, but at least one required corridor is absent, unresolved, or not yet validated.",
-    "not_applicable": "A corridor is outside its declared model-class scope and the reason is recorded."
+    "not_applicable": "A corridor is outside its declared model-class scope and the reason is recorded.",
+    "future_sensitivity": "Future experiment sensitivities can identify test priority but never count as a current exclusion or determine the Day-0 survival aggregate."
   },
   "required_provenance": [
     "corridor owner and version",
@@ -32,8 +33,11 @@
   "acceptance": [
     "JSON Schema document is valid RFC-8259 JSON and uses a published JSON Schema dialect.",
     "All five corridor slots can be represented without embedding unverified numeric thresholds.",
+    "Evidence-backed thresholds may be stored when candidate predictions are absent, with a null left-hand side and unresolved status.",
     "A complete evidence-backed fixture can reach survives_day0; a validated failed corridor reaches excluded; missing evidence remains unresolved.",
     "Mutation checks reject missing provenance, invalid status values, unsupported corridor identifiers, and an unjustified aggregate PASS.",
+    "Future sensitivity checks cannot create a current exclusion or change the current-survival aggregate.",
+    "A rule that does not cover the candidate's full model interval cannot be converted into a compatibility claim.",
     "No scientific threshold is inferred or merged across disjoint model classes."
   ],
   "verification_command": "pytest -p no:cacheprovider -W error exploratory/wave25_E_survival_schema/test_schema.py",

@@ -24,13 +24,15 @@ The template records the current lane owners and marks each slot unresolved pend
 
 ## Decision rule
 
-Each numerical check records a comparison as the condition that must hold for compatibility. A compatible check must satisfy it; an incompatible check must fail it. Compatible or incompatible checks need at least one evidence identifier, and every evidence identifier on a check must resolve to a source record in that corridor.
+Each numerical check declares either `current_exclusion` or `future_sensitivity`. A current-exclusion comparison records the condition that must hold for compatibility: a compatible check must satisfy it, while an incompatible check must fail it. When a source threshold is known but the candidate prediction is absent, store the threshold as `rhs`, set `lhs` to `null`, cite its source, and keep the check unresolved. Future sensitivity checks use `projected_test_priority` or `beyond_projected_sensitivity`; neither status is a present-day exclusion. Decided checks need evidence identifiers, and every identifier must resolve to a source record in that corridor.
 
 For the required corridor set:
 
-- `excluded` follows from any required, in-scope, evidence-backed incompatible check.
+- `excluded` follows from any required, in-scope, evidence-backed incompatible current-exclusion check.
 - `survives_day0` requires every required corridor to be compatible or justified as out of scope, with at least one required corridor in scope.
 - `unresolved` is the fail-closed result whenever the other two conditions are not met.
+
+Projected reach is recorded for planning and prioritization only. For example, a predicted lifetime below a future Hyper-K or DUNE sensitivity is not a current proton-decay exclusion. Likewise, `no exclusion from this rule` does not establish compatibility when the evidence does not cover the candidate's full model interval; an in-scope corridor with no applicable current exclusion check remains unresolved.
 
 The validator recomputes this result and rejects a contradictory aggregate field. A Day-0 survivor is only a candidate that passed these declared screens; it does not establish full phenomenological viability, a vacuum, or a complete theory.
 

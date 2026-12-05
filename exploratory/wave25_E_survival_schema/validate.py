@@ -110,33 +110,52 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
         for check in checks:
             check_id = check["check_id"]
             check_status = check["status"]
+            purpose = check["purpose"]
             if any(source_id not in source_ids for source_id in check.get("evidence_ids", [])):
                 errors.append(f"{cid}/{check_id}: evidence_ids must resolve to corridor evidence")
             comparison = check.get("comparison")
-            if check_status in {"compatible", "incompatible"}:
+            if check_status in {"compatible", "incompatible", "projected_test_priority", "beyond_projected_sensitivity"}:
                 holds = bool(comparison) and _comparison_holds(comparison)
-                if holds != (check_status == "compatible"):
+                positive_status = (
+                    "compatible" if purpose == "current_exclusion" else "projected_test_priority"
+                )
+                if holds != (check_status == positive_status):
                     errors.append(f"{cid}/{check_id}: recorded comparison does not support {check_status}")
-            elif comparison and check_status == "unresolved":
-                errors.append(f"{cid}/{check_id}: unresolved check cannot carry a decision comparison")
+            elif check_status == "unresolved" and comparison and comparison["lhs"] is not None:
+                errors.append(f"{cid}/{check_id}: unresolved check may only carry a threshold with no candidate value")
+            elif check_status == "not_applicable" and comparison:
+                errors.append(f"{cid}/{check_id}: not_applicable check cannot carry a decision comparison")
 
         if applicability == "out_of_scope" and status != "not_applicable":
             errors.append(f"{cid}: out-of-scope corridor must be not_applicable")
+        elif applicability == "out_of_scope" and any(s != "not_applicable" for s in check_statuses):
+            errors.append(f"{cid}: out-of-scope corridor checks must all be not_applicable")
         elif applicability == "unknown" and status != "unresolved":
             errors.append(f"{cid}: unknown applicability must remain unresolved")
         elif applicability == "unknown" and any(s != "unresolved" for s in check_statuses):
             errors.append(f"{cid}: checks must remain unresolved while applicability is unknown")
         elif applicability == "in_scope":
-            if status == "compatible" and (not all(s == "compatible" for s in check_statuses) or not source_ids):
-                errors.append(f"{cid}: compatible corridor needs all compatible checks and evidence")
-            if status == "incompatible" and ("incompatible" not in check_statuses or not source_ids):
-                errors.append(f"{cid}: incompatible corridor needs a failed check and evidence")
-            if status == "unresolved" and "incompatible" in check_statuses:
+            gate_checks = [check for check in checks if check["purpose"] == "current_exclusion"]
+            gate_statuses = [check["status"] for check in gate_checks]
+            if status == "compatible" and (
+                not gate_checks
+                or not any(s == "compatible" for s in gate_statuses)
+                or any(s not in {"compatible", "not_applicable"} for s in gate_statuses)
+                or not source_ids
+            ):
+                errors.append(f"{cid}: compatible corridor needs current gate checks, each resolved compatible or not_applicable, and evidence")
+            if status == "incompatible" and (
+                "incompatible" not in gate_statuses or not source_ids
+            ):
+                errors.append(f"{cid}: incompatible corridor needs a failed current gate check and evidence")
+            if status == "unresolved" and "incompatible" in gate_statuses:
                 errors.append(f"{cid}: a supported incompatible check cannot be hidden by unresolved status")
+            if status == "unresolved" and gate_statuses and any(s == "compatible" for s in gate_statuses) and all(s in {"compatible", "not_applicable"} for s in gate_statuses):
+                errors.append(f"{cid}: fully resolved current gate checks cannot remain unresolved")
+            if status == "unresolved" and not gate_checks:
+                errors.append(f"{cid}: at least one current exclusion check is required")
             if status == "not_applicable":
                 errors.append(f"{cid}: in-scope corridor cannot be not_applicable")
-        if status == "not_applicable" and any(s != "not_applicable" for s in check_statuses):
-            errors.append(f"{cid}: not_applicable corridor must mark every check not_applicable")
 
     required_rows = [row for row in corridors if row["required"]]
     failed = [
@@ -144,7 +163,7 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
         for row in required_rows
         if row["applicability"] == "in_scope"
         for check in row["checks"]
-        if check["status"] == "incompatible"
+        if check["purpose"] == "current_exclusion" and check["status"] == "incompatible"
     ]
     if failed:
         expected_status = "excluded"

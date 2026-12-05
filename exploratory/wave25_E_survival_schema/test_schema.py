@@ -30,6 +30,7 @@ def synthetic_candidate() -> dict:
                 "checks": [
                     {
                         "check_id": "synthetic-bound",
+                        "purpose": "current_exclusion",
                         "status": "compatible",
                         "description": "Synthetic condition lhs <= rhs.",
                         "assumptions": ["test fixture only"],
@@ -86,6 +87,65 @@ def test_synthetic_complete_candidate_reaches_day0_pass() -> None:
     validate_document(synthetic_candidate())
 
 
+def test_future_test_priority_does_not_exclude_or_change_day0_result() -> None:
+    document = synthetic_candidate()
+    row = document["corridors"][0]
+    row["checks"].append(
+        {
+            "check_id": "synthetic-future-sensitivity",
+            "purpose": "future_sensitivity",
+            "status": "projected_test_priority",
+            "description": "Synthetic model falls within a future experiment reference reach.",
+            "assumptions": ["test fixture only"],
+            "comparison": {
+                "lhs": 1.0,
+                "operator": "<=",
+                "rhs": 2.0,
+                "unit": "arbitrary-test-units",
+                "interpretation": "Synthetic future test-priority condition only.",
+            },
+            "evidence_ids": [row["evidence"][0]["identifier"]],
+        }
+    )
+    validate_document(document)
+
+
+def test_known_threshold_without_candidate_prediction_stays_unresolved() -> None:
+    document = json.loads((HERE / "template.json").read_text(encoding="utf-8"))
+    row = document["corridors"][0]
+    row["applicability"] = "in_scope"
+    row["scope"] = "The two proton channels apply, but the candidate prediction is absent."
+    row["evidence"].append(
+        {
+            "kind": "peer_artifact",
+            "identifier": "synthetic-current-limit-source",
+            "locator": "unit-test fixture",
+            "claim": "Synthetic threshold source; no proton lifetime prediction is supplied.",
+        }
+    )
+    check = row["checks"][0]
+    check["evidence_ids"] = ["synthetic-current-limit-source"]
+    check["comparison"] = {
+        "lhs": None,
+        "operator": ">",
+        "rhs": 2.4e34,
+        "unit": "years",
+        "interpretation": "Candidate partial lifetime must exceed the current lower limit.",
+    }
+    validate_document(document)
+
+
+def test_rule_coverage_gap_does_not_become_day0_compatibility() -> None:
+    document = synthetic_candidate()
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
+    row["status"] = "unresolved"
+    check = row["checks"][0]
+    check["status"] = "not_applicable"
+    check.pop("comparison")
+    document["aggregate"]["status"] = "unresolved"
+    validate_document(document)
+
+
 def test_mutation_missing_required_evidence_is_rejected() -> None:
     document = synthetic_candidate()
     document["corridors"][0]["checks"][0].pop("evidence_ids")
@@ -112,7 +172,7 @@ def test_mutation_unresolved_check_cannot_hide_failed_comparison() -> None:
     check = document["corridors"][0]["checks"][0]
     check["status"] = "unresolved"
     check["comparison"]["lhs"] = 3.0
-    with pytest.raises(ValueError, match="unresolved check cannot carry"):
+    with pytest.raises(ValueError, match="schema validation failed"):
         validate_document(document)
 
 

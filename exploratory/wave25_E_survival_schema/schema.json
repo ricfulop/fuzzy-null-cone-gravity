@@ -115,10 +115,11 @@
     "check": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["check_id", "status", "description", "assumptions"],
+      "required": ["check_id", "purpose", "status", "description", "assumptions"],
       "properties": {
         "check_id": {"type": "string", "minLength": 1},
-        "status": {"enum": ["compatible", "incompatible", "unresolved", "not_applicable"]},
+        "purpose": {"enum": ["current_exclusion", "future_sensitivity"]},
+        "status": {"enum": ["compatible", "incompatible", "unresolved", "not_applicable", "projected_test_priority", "beyond_projected_sensitivity"]},
         "description": {"type": "string", "minLength": 1},
         "assumptions": {"type": "array", "items": {"type": "string"}},
         "comparison": {"$ref": "#/$defs/comparison"},
@@ -126,11 +127,40 @@
       },
       "allOf": [
         {
-          "if": {"properties": {"status": {"enum": ["compatible", "incompatible"]}}, "required": ["status"]},
+          "if": {"properties": {"purpose": {"const": "current_exclusion"}}, "required": ["purpose"]},
           "then": {
-            "required": ["comparison", "evidence_ids"],
-            "properties": {"evidence_ids": {"minItems": 1}}
+            "properties": {"status": {"enum": ["compatible", "incompatible", "unresolved", "not_applicable"]}},
+            "allOf": [
+              {
+                "if": {"properties": {"status": {"enum": ["compatible", "incompatible"]}}, "required": ["status"]},
+                "then": {"required": ["comparison", "evidence_ids"], "properties": {"evidence_ids": {"minItems": 1}}}
+              }
+            ]
+          },
+          "else": {
+            "properties": {"status": {"enum": ["projected_test_priority", "beyond_projected_sensitivity", "unresolved", "not_applicable"]}},
+            "allOf": [
+              {
+                "if": {"properties": {"status": {"enum": ["projected_test_priority", "beyond_projected_sensitivity"]}}, "required": ["status"]},
+                "then": {"required": ["comparison", "evidence_ids"], "properties": {"evidence_ids": {"minItems": 1}}}
+              }
+            ]
           }
+        },
+        {
+          "if": {"required": ["comparison"]},
+          "then": {"required": ["evidence_ids"], "properties": {"evidence_ids": {"minItems": 1}}}
+        },
+        {
+          "if": {
+            "properties": {"comparison": {"properties": {"lhs": {"type": "null"}}, "required": ["lhs"]}},
+            "required": ["comparison"]
+          },
+          "then": {"properties": {"status": {"const": "unresolved"}}}
+        },
+        {
+          "if": {"properties": {"status": {"const": "unresolved"}}, "required": ["status", "comparison"]},
+          "then": {"properties": {"comparison": {"properties": {"lhs": {"type": "null"}}, "required": ["lhs"]}}}
         }
       ]
     },
@@ -139,7 +169,7 @@
       "additionalProperties": false,
       "required": ["lhs", "operator", "rhs", "unit", "interpretation"],
       "properties": {
-        "lhs": {"type": "number"},
+        "lhs": {"oneOf": [{"type": "number"}, {"type": "null"}]},
         "operator": {"enum": ["<", "<=", "=", ">=", ">", "in", "not_in"]},
         "rhs": {},
         "unit": {"type": "string", "minLength": 1},
