@@ -202,6 +202,11 @@ def run_all(tracked: bool = False, with_figures: bool = False) -> dict:
         "lane": "Link 3 Route b (K3a-P2-other-chamber)",
         "design_gate_sha256": gate_sha,
         "verdict": verdict,
+        "link4_readiness": {
+            "status": "OPEN_GEOMETRY_ONLY_NO_STABILIZED_VACUUM",
+            "short_range_gravity_intake": {"model": "unmatched"},
+            "e_schema_v2_note": "Geometry-only MMNS other-chamber P2 screen; supplies no stabilized KK scale, tau_a, f_a, or proton-decay parameters.",
+        },
         "summary": summary,
         "by_polytope": stage12["s1_by_polytope"],
         "controls": stage0["controls"],

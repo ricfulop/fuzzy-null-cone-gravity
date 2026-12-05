@@ -63,6 +63,89 @@ theorem p2_non_spin_odd : (9 : Int) % 2 = 1 := by
 theorem mmns_orome_literal_budget : (2 + 93 + 5) / 2 = 50 ∧ (50 : Int) - 51 = -1 := by
   decide
 
+/-- MMNS manwe D3 tadpole budget L = (2 + 150 + 8)/2 = 80 and exact cohort sum 300 + 312 + 37 = 649. -/
+theorem mmns_cohort_and_manwe_budget :
+    (2 + 150 + 8) / 2 = 80 ∧ 300 + 312 + 37 = 649 := by
+  decide
+
+/-- Diagonal separable quadratic q(x,y) = w1*x^2 + w2*y^2 vanishes identically on every
+    axis-aligned parallelogram, whereas the cross term (x + k*y)^2 breaks it whenever
+    x1 != x2, y1 != y2, and k != 0. -/
+theorem diag_quadratic_vanishes_on_axis_box (w1 w2 x1 x2 y1 y2 : Int) :
+    (w1 * (x1 * x1) + w2 * (y1 * y1)) + (w1 * (x2 * x2) + w2 * (y2 * y2))
+      - (w1 * (x1 * x1) + w2 * (y2 * y2)) - (w1 * (x2 * x2) + w2 * (y1 * y1)) = 0 := by
+  omega
+
+private theorem sq_sum_id (a b : Int) :
+    (a + b) * (a + b) = a * a + 2 * (a * b) + b * b := by
+  simp only [Int.add_mul, Int.mul_add]
+  have hc : b * a = a * b := Int.mul_comm b a
+  omega
+
+theorem cross_term_breaks_axis_box (k x1 x2 y1 y2 : Int)
+    (hk : k ≠ 0) (hx : x1 ≠ x2) (hy : y1 ≠ y2) :
+    ((x1 + k * y1) * (x1 + k * y1) + (x2 + k * y2) * (x2 + k * y2))
+      - ((x1 + k * y2) * (x1 + k * y2) + (x2 + k * y1) * (x2 + k * y1)) ≠ 0 := by
+  rw [sq_sum_id x1 (k * y1), sq_sum_id x2 (k * y2), sq_sum_id x1 (k * y2), sq_sum_id x2 (k * y1)]
+  have h1 : x1 * (k * y1) = k * (x1 * y1) := by rw [Int.mul_left_comm]
+  have h2 : x2 * (k * y2) = k * (x2 * y2) := by rw [Int.mul_left_comm]
+  have h3 : x1 * (k * y2) = k * (x1 * y2) := by rw [Int.mul_left_comm]
+  have h4 : x2 * (k * y1) = k * (x2 * y1) := by rw [Int.mul_left_comm]
+  rw [h1, h2, h3, h4]
+  have hexp :
+      (x1 * x1 + 2 * (k * (x1 * y1)) + k * y1 * (k * y1) +
+          (x2 * x2 + 2 * (k * (x2 * y2)) + k * y2 * (k * y2))) -
+        (x1 * x1 + 2 * (k * (x1 * y2)) + k * y2 * (k * y2) +
+          (x2 * x2 + 2 * (k * (x2 * y1)) + k * y1 * (k * y1))) =
+      2 * k * ((x1 - x2) * (y1 - y2)) := by
+    simp only [Int.sub_mul, Int.mul_sub, Int.mul_assoc]
+    omega
+  rw [hexp]
+  have hxy : (x1 - x2) * (y1 - y2) ≠ 0 := Int.mul_ne_zero (by omega) (by omega)
+  have h2k : 2 * k ≠ 0 := by omega
+  exact Int.mul_ne_zero h2k hxy
+
+/-- Exact P2 barycentric s-drop domination: if nk_s >= min_ns >= 1, delta_s >= 0,
+    2 * delta_s <= T * min_ns, T >= 1, and h_tri_q >= neg_nk_q >= 1, then the lifted
+    height T * h_tri_q * nk_s strictly exceeds the edge-plane projection delta_s * neg_nk_q. -/
+theorem p2_barycentric_s_drop_domination
+    (T min_ns nk_s delta_s h_tri_q neg_nk_q : Int)
+    (hT : T ≥ 1) (hmin : min_ns ≥ 1) (hnks : nk_s ≥ min_ns)
+    (hds0 : delta_s ≥ 0) (hds : 2 * delta_s ≤ T * min_ns)
+    (hnkq : neg_nk_q ≥ 1) (hhtri : h_tri_q ≥ neg_nk_q) :
+    T * h_tri_q * nk_s > delta_s * neg_nk_q := by
+  have h1 : T * min_ns ≤ T * nk_s := Int.mul_le_mul_of_nonneg_left hnks (by omega)
+  have h2 : 2 * delta_s ≤ T * nk_s := Int.le_trans hds h1
+  have h3 : 2 * delta_s * neg_nk_q ≤ (T * nk_s) * neg_nk_q :=
+    Int.mul_le_mul_of_nonneg_right h2 (by omega)
+  have h4 : (T * nk_s) * neg_nk_q ≤ (T * nk_s) * h_tri_q :=
+    Int.mul_le_mul_of_nonneg_left hhtri (Int.mul_nonneg (by omega) (by omega))
+  have hpos_tn : T * nk_s > 0 := Int.mul_pos (by omega) (by omega)
+  have hpos : T * nk_s * neg_nk_q > 0 := Int.mul_pos hpos_tn (by omega)
+  have hmul_assoc : T * h_tri_q * nk_s = (T * nk_s) * h_tri_q := by
+    rw [Int.mul_comm T h_tri_q, Int.mul_assoc h_tri_q T nk_s, Int.mul_comm h_tri_q (T * nk_s)]
+  have hds_neg : delta_s * neg_nk_q ≥ 0 := Int.mul_nonneg hds0 (by omega)
+  have h2_assoc : 2 * (delta_s * neg_nk_q) ≤ (T * nk_s) * h_tri_q := by
+    have hrew : 2 * (delta_s * neg_nk_q) = 2 * delta_s * neg_nk_q := (Int.mul_assoc 2 delta_s neg_nk_q).symm
+    omega
+  rw [hmul_assoc]
+  omega
+
+/-- P2 star O7 coupling obstruction: since D_s^3 = 9 and D_v . D_w . S = 1 for triangle
+    edges v, w in {a, b, c}, if at least one of {s, a, b, c} is an O7 divisor, the
+    weighted pairing count o_s * 9 + (o_a + o_b + o_c) * 1 is strictly positive. -/
+theorem p2_star_o7_coupling_obstruction (os oa ob oc : Nat)
+    (h_hit : os + oa + ob + oc ≥ 1) :
+    os * 9 + oa + ob + oc ≥ 1 := by
+  omega
+
+/-- Freed-Witten Z/2 non-spin obstruction: because D_s^2 . D_a = -3 on P2,
+    zero B-field (2*b_dot = 0) gives odd parity (-3 mod 2 = 1 != 0), forcing nontrivial B. -/
+theorem fw_zero_bfield_obstructed (b_dot : Int) (h_zero : b_dot = 0) :
+    (2 * b_dot + (-3 : Int)) % 2 ≠ 0 := by
+  subst h_zero
+  decide
+
 end Wave25B4
 
 #print axioms Wave25B4.p2_noether_identity
@@ -70,3 +153,9 @@ end Wave25B4
 #print axioms Wave25B4.convex_sq_jensen
 #print axioms Wave25B4.p2_non_spin_odd
 #print axioms Wave25B4.mmns_orome_literal_budget
+#print axioms Wave25B4.mmns_cohort_and_manwe_budget
+#print axioms Wave25B4.diag_quadratic_vanishes_on_axis_box
+#print axioms Wave25B4.cross_term_breaks_axis_box
+#print axioms Wave25B4.p2_barycentric_s_drop_domination
+#print axioms Wave25B4.p2_star_o7_coupling_obstruction
+#print axioms Wave25B4.fw_zero_bfield_obstructed

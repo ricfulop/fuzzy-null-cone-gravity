@@ -153,6 +153,12 @@ def test_lean_formalization_and_mutations():
         assert "theorem convex_sq_jensen" in src
         assert "theorem p2_non_spin_odd" in src
         assert "theorem mmns_orome_literal_budget" in src
+        assert "theorem mmns_cohort_and_manwe_budget" in src
+        assert "theorem diag_quadratic_vanishes_on_axis_box" in src
+        assert "theorem cross_term_breaks_axis_box" in src
+        assert "theorem p2_barycentric_s_drop_domination" in src
+        assert "theorem p2_star_o7_coupling_obstruction" in src
+        assert "theorem fw_zero_bfield_obstructed" in src
         return
 
     if not LEAN_BIN.exists():
@@ -168,6 +174,8 @@ def test_lean_formalization_and_mutations():
     assert proc.stderr.strip() == ""
     assert "sorry" not in proc.stdout.lower()
     allowed_axioms = {"propext", "Classical.choice", "Quot.sound"}
+    axiom_lines = [l for l in proc.stdout.splitlines() if "depends on axioms:" in l or "does not depend on any axioms" in l]
+    assert len(axiom_lines) >= 11
     for line in proc.stdout.splitlines():
         if "depends on axioms:" in line:
             ax_str = line.split("[", 1)[1].rsplit("]", 1)[0]
@@ -178,6 +186,8 @@ def test_lean_formalization_and_mutations():
         ("bad_noether", "(9 : Int) + (-6 : Int) = 3", "(9 : Int) + (-6 : Int) = 4"),
         ("bad_nonspin", "(9 : Int) % 2 = 1", "(9 : Int) % 2 = 0"),
         ("bad_budget", "(50 : Int) - 51 = -1", "(50 : Int) - 51 = 0"),
+        ("bad_o7_obstruction", "os * 9 + oa + ob + oc ≥ 1", "os * 9 + oa + ob + oc ≥ 2"),
+        ("bad_sdrop_factor", "2 * delta_s ≤ T * min_ns", "delta_s ≤ T * min_ns"),
     ]
     for name, old, new in mutations:
         assert old in src
