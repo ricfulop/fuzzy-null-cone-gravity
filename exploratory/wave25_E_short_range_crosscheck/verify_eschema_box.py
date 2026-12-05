@@ -1,20 +1,23 @@
-"""Check the E-Schema v3 short-range box rule against the fixtures and probes.
+"""Check the E-Schema short-range box rule against the fixtures, probes and owner cases.
 
-Read-only. The E-Schema files are read through git at COMMIT (E-Schema v3.2.0,
-3b858528), checked against PINS_BY_COMMIT, and executed from their git bytes, so
-neither the scratch mirror nor the working tree is read for them and nothing is
-written. Each candidate document is built from the pinned template and written as
-raw JSON, so the fixture digits reach the validator unchanged. The text is read
-back with the schema's own strict loader. calcite's v4 classify runs on the same
-inputs for comparison.
+Read-only. The E-Schema files are read through git at COMMIT, checked against
+PINS_BY_COMMIT, and executed from their git bytes, so neither the scratch mirror
+nor the working tree is read for them and nothing is written. Each candidate
+document is built from the pinned template and written as raw JSON, so the
+fixture digits reach the validator unchanged. The text is read back with the
+schema's own strict loader. calcite's v4 classify runs on the same inputs for
+comparison.
 
-Usage: python3 -B verify_eschema_box.py [--commit <sha>]. 742f38e4 is the commit the
-lane's earlier box verdicts were produced against; run it with --commit for a
-differential against 3b858528.
+Usage: python3 -B verify_eschema_box.py [--commit <sha>]
+  d0183df4  E-Schema v3.3.0 (default): typed candidate evidence and the exact parameter digest.
+  3b858528  E-Schema v3.2.0: box_exclusion names its candidate_template_id.
+  742f38e4  E-Schema v3.0: the lane's earlier pins.
+The owner's own box fixtures and the negative controls run only at d0183df4.
 """
 
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import types
@@ -31,7 +34,20 @@ LANE = Path(__file__).resolve().parent
 ARTIFACTS = Path.home() / ".local/share/openresearch/files/scratch-db17dab4"
 V3_DIR = ARTIFACTS / "wave25-E-short-range-gravity-v3-2026-12-04"
 ESCHEMA_REL = "exploratory/wave25_E_survival_schema"
-COMMIT = "3b858528"  # E-Schema v3.2.0 (#1296); --commit selects another pinned commit
+COMMIT = "d0183df4"  # E-Schema v3.3.0 (lumen #1559); --commit selects another pinned commit
+TEMPLATE_ID = "single_attractive_yukawa"
+FIXTURE_SCOPE = (
+    "Synthetic box-fixture candidate. The apparatus match is a fixture stub, "
+    "not a physics claim."
+)
+# Claim texts the v3.3 validator requires. test_verify_eschema_box.py checks they still match.
+CLAIM_YUKAWA_TEMPLATE = (
+    "Candidate-specific single-attractive-Yukawa template and coordinates were verified."
+)
+CLAIM_RESPONSE_MATCH = (
+    "Candidate apparatus response was evaluated and matched for the complete "
+    "single-attractive-Yukawa prediction."
+)
 
 # sha256 of each file's bytes at a pinned E-Schema commit.
 PINS_BY_COMMIT = {
@@ -47,6 +63,14 @@ PINS_BY_COMMIT = {
         "short_range_reference.json": "a8515df4f707a51d55883d385dc7ba6d98cd7d2e824df647400a15db524fca71",
         "template.json": "00be8f334c7fdc4d44150ea8297b109aeaabdd159e6c0188cdb95366354eec1e",
         "axiverse_reference.json": "74ec4593074a784cc168d622b579b775d8e7fa81a97a6cde2fb473b7f4e39823",
+    },
+    "d0183df4": {  # research: harden E-Schema v3.3 owner replay (v3.3.0)
+        "validate.py": "e66bc0d8d60b294c4ece43c37d20ea64408f75279daf7c7a73af25f5ab483629",
+        "schema.json": "b0e4d2553a601d5cb44c80ddcd6f686c6cce9ced6d4f7d4bb52bdc93e70398fa",
+        "short_range_reference.json": "a8515df4f707a51d55883d385dc7ba6d98cd7d2e824df647400a15db524fca71",
+        "template.json": "35c6ba057607ddf89e7986284d85f902f287680c5ad876f555966b83511ad115",
+        "axiverse_reference.json": "ae9403248172efff46eda9e6544c62a82a4c13b1fd60957b5ca6e531070bab9d",
+        "short_range_box_fixtures.json": "7b17cade729cc999c50d8652cc5d0bb07ee877a44a76a756611eb0dd68f210db",
     },
 }
 
@@ -104,6 +128,8 @@ CALCITE_LABEL_FOR = {
 }
 
 PARAMS_PLACEHOLDER = "@@PARAMS@@"
+ALPHA_PLACEHOLDER = "@@ALPHA@@"
+LAMBDA_PLACEHOLDER = "@@LAMBDA@@"
 
 
 def sha256_of(path):
@@ -185,11 +211,14 @@ def reference_check():
     }
 
 
+def interval_text(pair):
+    return '{"lower":%s,"upper":%s}' % (pair[0], pair[1])
+
+
 def parameters_text(alpha, lam):
-    return (
-        '{"short_range_alpha":{"lower":%s,"upper":%s},'
-        '"short_range_lambda_um":{"lower":%s,"upper":%s}}'
-        % (alpha[0], alpha[1], lam[0], lam[1])
+    return '{"short_range_alpha":%s,"short_range_lambda_um":%s}' % (
+        interval_text(alpha),
+        interval_text(lam),
     )
 
 
@@ -198,8 +227,8 @@ def reason_for(case):
     return "template_scope" if Decimal(case["alpha"][0]) <= 0 else "interval_straddle"
 
 
-def document_text(case, status):
-    """The candidate document for one case with one check status, as raw JSON."""
+def _legacy_document_text(case, status):
+    """The v3.0 and v3.2 shapes, unchanged from the lane's earlier runs."""
     ref = reference()
     rule = ref["rule"]
     doc = deepcopy(template())
@@ -229,6 +258,19 @@ def document_text(case, status):
             "claim": "Fixture-only apparatus match for this candidate; no physics claim.",
         },
     ]
+    box = {
+        "reference_id": ref["reference_id"],
+        "reference_sha256": ref["source_handoff_sha256"],
+        "experiment": rule["experiment"],
+        "construction": rule["construction"],
+        "likelihood_convention": rule["likelihood_convention"],
+        "candidate_sign_convention": rule["candidate_sign_convention"],
+        "apparatus_match": "matched",
+        "candidate_model_id": doc["candidate"]["candidate_id"],
+        "match_evidence_id": "fixture-match-stub",
+    }
+    if COMMIT == "3b858528":
+        box["candidate_template_id"] = TEMPLATE_ID
     check = {
         "check_id": "box_fixture",
         "purpose": "current_exclusion",
@@ -236,17 +278,7 @@ def document_text(case, status):
         "description": "Yukawa box rule applied to a box fixture.",
         "assumptions": ["box fixture only"],
         "evidence_ids": ["lee-2020-v3-reference", "fixture-match-stub"],
-        "box_exclusion": {
-            "reference_id": ref["reference_id"],
-            "reference_sha256": ref["source_handoff_sha256"],
-            "experiment": rule["experiment"],
-            "construction": rule["construction"],
-            "likelihood_convention": rule["likelihood_convention"],
-            "candidate_sign_convention": rule["candidate_sign_convention"],
-            "apparatus_match": "matched",
-            "candidate_model_id": doc["candidate"]["candidate_id"],
-            "match_evidence_id": "fixture-match-stub",
-        },
+        "box_exclusion": box,
     }
     if status == "unresolved":
         check["unresolved_reason"] = reason_for(case)
@@ -259,6 +291,123 @@ def document_text(case, status):
         doc["aggregate"].pop("exclusion_reasons", None)
     text = json.dumps(doc, separators=(",", ":"))
     return text.replace(json.dumps(PARAMS_PLACEHOLDER), parameters_text(case["alpha"], case["lam"]))
+
+
+def _document_v33(case, status):
+    """A v3.3 candidate: exact parameter digest, typed template and match records, box bound to both."""
+    ref = reference()
+    rule = ref["rule"]
+    cid = f"FIXTURE-{case['id']}"
+    template_key = f"yukawa-template-{case['id']}"
+    match_key = "fixture-match-stub"
+    params = schema_module().strict_json_loads(parameters_text(case["alpha"], case["lam"]))
+    digest = schema_module()._parameter_digest(params)
+    doc = deepcopy(template())
+    doc["candidate"] = {
+        "candidate_id": cid,
+        "model_class": "single-Yukawa box fixture",
+        "class_scope": FIXTURE_SCOPE,
+        "parameters": PARAMS_PLACEHOLDER,
+        "parameter_digest_algorithm": "exact_decimal_tagged_json_v1",
+        "parameter_set_sha256": digest,
+        "short_range_template": {
+            "template_id": TEMPLATE_ID,
+            "term_count": 1,
+            "evidence_id": template_key,
+        },
+    }
+    row = next(c for c in doc["corridors"] if c["corridor_id"] == "short_range_gravity")
+    row["applicability"] = "in_scope"
+    row["status"] = "incompatible" if status == "incompatible" else "unresolved"
+    row["scope"] = "Box-fixture check only; no physics claim."
+    row.pop("scope_reason", None)
+    row["evidence"] = [
+        {
+            "kind": "peer_artifact",
+            "identifier": "lee-2020-v3-reference",
+            "locator": "artifacts/wave25-E-short-range-gravity-v3-2026-12-04/handoff.json",
+            "claim": "Pinned Lee v3 single-Yukawa reference tuple.",
+        },
+        {
+            "kind": "candidate_yukawa_template",
+            "identifier": template_key,
+            "locator": "candidate.parameters",
+            "claim": CLAIM_YUKAWA_TEMPLATE,
+            "candidate_yukawa_template": {
+                "candidate_id": cid,
+                "parameter_set_sha256": digest,
+                "candidate_model_class": "single-Yukawa box fixture",
+                "candidate_class_scope": FIXTURE_SCOPE,
+                "template_id": TEMPLATE_ID,
+                "term_count": 1,
+                "short_range_alpha": ALPHA_PLACEHOLDER,
+                "short_range_lambda_um": LAMBDA_PLACEHOLDER,
+            },
+        },
+        {
+            "kind": "candidate_response_match",
+            "identifier": match_key,
+            "locator": "box-fixture stub",
+            "claim": CLAIM_RESPONSE_MATCH,
+            "candidate_response_match": {
+                "candidate_id": cid,
+                "parameter_set_sha256": digest,
+                "reference_id": ref["reference_id"],
+                "reference_sha256": ref["source_handoff_sha256"],
+                "experiment": rule["experiment"],
+                "construction": rule["construction"],
+                "likelihood_convention": rule["likelihood_convention"],
+                "candidate_sign_convention": rule["candidate_sign_convention"],
+                "candidate_template_id": TEMPLATE_ID,
+                "term_count": 1,
+                "apparatus_match": "matched",
+                "response_complete": True,
+                "short_range_alpha": ALPHA_PLACEHOLDER,
+                "short_range_lambda_um": LAMBDA_PLACEHOLDER,
+            },
+        },
+    ]
+    check = {
+        "check_id": "box_fixture",
+        "purpose": "current_exclusion",
+        "status": status,
+        "description": "Yukawa box rule applied to a box fixture.",
+        "assumptions": ["box fixture only"],
+        "evidence_ids": ["lee-2020-v3-reference", template_key, match_key],
+        "box_exclusion": {
+            "reference_id": ref["reference_id"],
+            "reference_sha256": ref["source_handoff_sha256"],
+            "experiment": rule["experiment"],
+            "construction": rule["construction"],
+            "likelihood_convention": rule["likelihood_convention"],
+            "candidate_sign_convention": rule["candidate_sign_convention"],
+            "apparatus_match": "matched",
+            "candidate_model_id": cid,
+            "candidate_template_id": TEMPLATE_ID,
+            "match_evidence_id": match_key,
+        },
+    }
+    if status == "unresolved":
+        check["unresolved_reason"] = reason_for(case)
+    row["checks"] = [check]
+    if status == "incompatible":
+        doc["aggregate"]["status"] = "excluded"
+        doc["aggregate"]["exclusion_reasons"] = ["short_range_gravity/box_fixture"]
+    else:
+        doc["aggregate"]["status"] = "unresolved"
+        doc["aggregate"].pop("exclusion_reasons", None)
+    text = json.dumps(doc, separators=(",", ":"))
+    text = text.replace(json.dumps(PARAMS_PLACEHOLDER), parameters_text(case["alpha"], case["lam"]))
+    text = text.replace(json.dumps(ALPHA_PLACEHOLDER), interval_text(case["alpha"]))
+    text = text.replace(json.dumps(LAMBDA_PLACEHOLDER), interval_text(case["lam"]))
+    return text
+
+
+def document_text(case, status):
+    """The candidate document for one case with one check status, as raw JSON."""
+    if COMMIT == "d0183df4":
+        return _document_v33(case, status)
+    return _legacy_document_text(case, status)
 
 
 def verdict(text):
@@ -277,7 +426,7 @@ def make_case(case_id, alpha, lam, status):
     return case
 
 
-def all_cases():
+def lane_fixture_cases():
     cases = []
     for case in fixture_cases(Decimal):
         status = ESCHEMA_FOR_DISPOSITION[case["expected"]]
@@ -289,9 +438,45 @@ def all_cases():
                 status,
             )
         )
+    return cases
+
+
+def all_cases():
+    cases = lane_fixture_cases()
     for case_id, alpha, lam, status, _reason in BASALT_PROBES:
         cases.append(make_case(case_id, list(alpha), list(lam), status))
     return cases
+
+
+def owner_box_cases():
+    """The owner's own box fixtures at COMMIT (v3.3.0 only), mapped to the same statuses."""
+    data = schema_module().strict_json_loads(
+        git_show(COMMIT, "short_range_box_fixtures.json").decode("utf-8")
+    )
+    return [
+        make_case(
+            case["id"],
+            [str(v) for v in case["alpha"]],
+            [str(v) for v in case["range_um"]],
+            ESCHEMA_FOR_DISPOSITION[case["expected"]],
+        )
+        for case in data["cases"]
+    ]
+
+
+def owner_vs_lane_difference():
+    """Cases present in only one of the owner's and the lane's fixture sets, as (alpha, range, status)."""
+
+    def key(case):
+        return (
+            tuple(Decimal(x) for x in case["alpha"]),
+            tuple(Decimal(x) for x in case["lam"]),
+            case["status"],
+        )
+
+    lane = {key(c) for c in lane_fixture_cases()}
+    owner = {key(c) for c in owner_box_cases()}
+    return sorted(map(str, lane - owner)), sorted(map(str, owner - lane))
 
 
 def evaluate(case):
@@ -332,6 +517,74 @@ def float_loader_control():
     return "accepted"
 
 
+def _first_match(text, marker, pattern):
+    """The first match of pattern at or after marker. Raises if absent, so no mutation is silently skipped."""
+    found = re.compile(pattern).search(text, text.index(marker))
+    if found is None:
+        raise AssertionError(f"{pattern!r} not found after {marker!r}")
+    return found
+
+
+def _swap(text, found, group, new):
+    return text[: found.start(group)] + new + text[found.end(group) :]
+
+
+def negative_controls():
+    """Single-field mutations of one contained fixture. Each one must be rejected (v3.3.0 only)."""
+    case = next(c for c in all_cases() if c["status"] == "incompatible")
+    base = document_text(case, "incompatible")
+    digest = re.search(r'"parameter_set_sha256":"([0-9a-f]{64})"', base).group(1)
+    assert base.count(',"fixture-match-stub"]') == 1
+    return {
+        "wrong_parameter_digest_everywhere": base.replace(digest, "0" * 64),
+        "match_record_lambda_altered": _swap(
+            base,
+            _first_match(base, '"candidate_response_match":{', r'"short_range_lambda_um":(\{[^}]*\})'),
+            1,
+            '{"lower":1,"upper":1}',
+        ),
+        "typed_template_alpha_altered": _swap(
+            base,
+            _first_match(base, '"candidate_yukawa_template":{', r'"short_range_alpha":(\{[^}]*\})'),
+            1,
+            '{"lower":1,"upper":1}',
+        ),
+        "box_reference_sha256_unpinned": _swap(
+            base,
+            _first_match(base, '"box_exclusion":{', r'"reference_sha256":"([0-9a-f]{64})"'),
+            1,
+            "0" * 64,
+        ),
+        "box_candidate_template_id_changed": _swap(
+            base,
+            _first_match(base, '"box_exclusion":{', r'"candidate_template_id":"(single_attractive_yukawa)"'),
+            1,
+            "other",
+        ),
+        "match_evidence_dropped_from_check": base.replace(',"fixture-match-stub"]', "]"),
+        "match_record_response_incomplete": _swap(
+            base,
+            _first_match(base, '"candidate_response_match":{', r'"response_complete":(true)'),
+            1,
+            "false",
+        ),
+    }
+
+
+def digest_checks():
+    """Properties of the exact tagged-decimal parameter digest, as booleans."""
+    digest = schema_module()._parameter_digest
+    exact = Decimal("38.60000000000000000001")
+    return {
+        "trailing_zero_and_int_forms_equal": digest({"x": Decimal("1.000")})
+        == digest({"x": 1})
+        == digest({"x": Decimal("1")}),
+        "negative_zero_equals_zero": digest({"x": Decimal("-0")}) == digest({"x": Decimal("0")}),
+        "nineteenth_digit_changes_digest": digest({"x": exact}) != digest({"x": Decimal("38.6")}),
+        "float_collapse_changes_digest": digest({"x": exact}) != digest({"x": 38.6}),
+    }
+
+
 def _apply_args(argv):
     """Optional --commit selects another pinned E-Schema commit; the default is the current one."""
     global COMMIT
@@ -339,33 +592,46 @@ def _apply_args(argv):
         COMMIT = argv[argv.index("--commit") + 1]
 
 
-def main():
-    _apply_args(sys.argv[1:])
-    print(f"E-Schema commit {COMMIT}: {len(PINS_BY_COMMIT[COMMIT])} pinned files")
-    cases = all_cases()
+def run_cases(label, cases):
+    print(f"\n{label}: {len(cases)} cases")
     print(f"{'case':34s} {'E-Schema':38s} {'calcite v4':34s} accept  reject-other  agree")
     all_ok = True
     for case in cases:
         result = evaluate(case)
-        label = case["status"] + (f" ({case['reason']})" if case["reason"] else "")
+        text_label = case["status"] + (f" ({case['reason']})" if case["reason"] else "")
         rejects = all(result["rejected"].values())
         agree = agrees_with_calcite(case)
         ok = result["accepted"] and rejects and agree
         all_ok &= ok
         print(
-            f"{case['id']:34s} {label:38s} {calcite_label(case):34s} "
+            f"{case['id']:34s} {text_label:38s} {calcite_label(case):34s} "
             f"{str(result['accepted']):7s} {str(rejects):12s} {agree}"
         )
         if not result["accepted"]:
             print(f"  NOT ACCEPTED: {result['message']}")
+    return all_ok
+
+
+def main():
+    _apply_args(sys.argv[1:])
+    print(f"E-Schema commit {COMMIT}: {len(PINS_BY_COMMIT[COMMIT])} pinned files")
+    all_ok = run_cases("lane fixtures and basalt probes", all_cases())
+    if COMMIT == "d0183df4":
+        all_ok &= run_cases("owner box fixtures (short_range_box_fixtures.json)", owner_box_cases())
+        only_lane, only_owner = owner_vs_lane_difference()
+        print(f"\nowner vs lane fixture sets: only-in-lane {only_lane or 'none'}; only-in-owner {only_owner or 'none'}")
+        print("\nnegative controls (each must be rejected):")
+        for name, text in negative_controls().items():
+            accepted, message = verdict(text)
+            all_ok &= not accepted
+            print(f"  {name:36s} rejected={not accepted}  {message[:150]}")
+        print("\ndigest properties:", digest_checks())
+        all_ok &= all(digest_checks().values())
     pins = reference_check()
     all_ok &= all(pins.values())
-    print(f"reference pins and rule numbers match the v3 handoff and gate: {all(pins.values())}")
-    print(
-        f"cases: {len(cases)}; all accepted, all other statuses rejected, all agree, "
-        f"reference matches: {all_ok}"
-    )
+    print(f"\nreference pins and rule numbers match the v3 handoff and gate: {all(pins.values())}")
     print(f"float-loader control: {float_loader_control()}")
+    print(f"all checks pass at {COMMIT}: {all_ok}")
     return 0 if all_ok else 1
 
 
