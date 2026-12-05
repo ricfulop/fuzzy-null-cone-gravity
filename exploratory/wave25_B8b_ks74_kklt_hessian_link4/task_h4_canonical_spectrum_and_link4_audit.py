@@ -1,0 +1,375 @@
+"""Task H4: Physical Link 4 Gate Reduction & End-to-End Synthetic Exact-Fraction Pipeline Audit.
+
+Produces results/h4_link4_screen_and_controls.json containing:
+  1. PHYSICAL_CANDIDATE_LINK4_GATE_REDUCTION:
+     Evaluates frozen verdict.py:reduce_b8b_verdict on verified H1/H2/H3/B8a/B8c/B2/X-B6b evidence,
+     emitting OBSTRUCTED_NEUTRAL_RANK_OR_ALIGNMENT (gate_5_credit = "OPEN", link3_full_pass_claimed = false,
+     link4_day0_pass_claimed = false) with zero fabricated physical proxy spectra.
+  2. SYNTHETIC_PIPELINE_VERIFICATION_CONTROLS:
+     Exercises b8b_exact_h4.py end-to-end (acyclic 3-layer byte-bound manifest, 21-mark code-pinned
+     upstream geometry registry, exact-rational direct BHSR exclusion & quench edges, nonlinear Fourier
+     tube bootstrap, exact saxion KKT, and conservative isotropic/signed-Schur tube energy barriers)
+     on synthetic 73-mod (KS_74_4_04 R11) and 105-mod (KS_106_4_17 R19) bundles.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+LANE_DIR = Path(__file__).resolve().parent
+if str(LANE_DIR) not in sys.path:
+    sys.path.insert(0, str(LANE_DIR))
+
+from b8b_exact_h4 import (
+    REQUIRED_NON_AXION_CORRIDORS,
+    certify_binomial_bucket_from_terms_exact,
+    certify_conservative_tube_energy_barriers_exact,
+    certify_cosine_even_moment_and_chebyshev_tube_exact,
+    certify_divisor_coord_fourier_isolation_exact,
+    certify_divisor_coord_saxion_exact,
+    evaluate_bhsr_exact_rational,
+    load_pinned_upstream_geometry_registry,
+    reduce_b8b_from_acyclic_manifest,
+)
+from verdict import (
+    REQUIRED_TASKS,
+    dumps_strict_json,
+    loads_strict_json,
+    reduce_b8b_verdict,
+)
+
+
+def _dump_canonical_bytes(obj: Any) -> bytes:
+    return (json.dumps(obj, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+
+
+def _build_synthetic_bundle(
+    mark_id: str,
+    primal_fan_sha256: str,
+    s_type: str,
+    source_handoff_sha256: str,
+    polytope_id: str,
+    h11: int,
+    n_modes_in_solution: int,
+    inject_excluded_mode: bool = False,
+) -> tuple[bytes, str, bytes, dict[str, bytes]]:
+    """Construct a synthetic 3-layer acyclic byte-bound manifest/solution/corridor bundle."""
+    scope_ev = {
+        "decisive_certificate": True,
+        "fixed_saxion_potential_isolated": True,
+        "whitened_spectator_positivity_pass": True,
+        "saxion_decoupling_pass": True,
+    }
+    mode_certs = []
+    for idx in range(n_modes_in_solution):
+        if inject_excluded_mode and idx == 0:
+            # Exact Cyg_X1_Cnsrv direct BHSR exclusion point (#3637)
+            m_str = "6.5e-13"
+            f_str = "1e16"
+        else:
+            # Safely above stellar BHSR and below SMBH/heavy-axion window -> WITHIN_SCREEN
+            m_str = "1e-6"
+            f_str = "1e12"
+        mode_certs.append(
+            {
+                "mode_id": idx,
+                "scope_verified": True,
+                "scope_evidence": scope_ev,
+                "m_a_eV": m_str,
+                "f_pert_GeV": f_str,
+            }
+        )
+
+    solution_obj = {
+        "schema": "b8b_synthetic_solution_v1",
+        "control_classification": "SYNTHETIC_PIPELINE_VERIFICATION_NOT_PHYSICAL_VACUUM",
+        "candidate_id": mark_id,
+        "expected_bulk_modes": h11 - 1,
+        "mode_certificates": mode_certs,
+    }
+    solution_bytes = _dump_canonical_bytes(solution_obj)
+    sol_sha = hashlib.sha256(solution_bytes).hexdigest()
+
+    corridor_blobs: dict[str, bytes] = {}
+    corridor_shas: dict[str, str] = {}
+    for cname in sorted(REQUIRED_NON_AXION_CORRIDORS):
+        ev = {
+            "corridor_id": cname,
+            "candidate_id": mark_id,
+            "solution_sha256": sol_sha,
+            "verified": True,
+            "status": "SURVIVES_DAY0",
+        }
+        ev_bytes = _dump_canonical_bytes(ev)
+        corridor_blobs[cname] = ev_bytes
+        corridor_shas[cname] = hashlib.sha256(ev_bytes).hexdigest()
+
+    manifest_obj = {
+        "schema": "b8b_acyclic_manifest_v1",
+        "control_classification": "SYNTHETIC_PIPELINE_VERIFICATION_NOT_PHYSICAL_VACUUM",
+        "candidate_id": mark_id,
+        "polytope_id": polytope_id,
+        "h11": h11,
+        "expected_bulk_modes": h11 - 1,
+        "primal_fan_sha256": primal_fan_sha256,
+        "S_type": s_type,
+        "source_handoff_sha256": source_handoff_sha256,
+        "solution_sha256": sol_sha,
+        "expected_corridor_evidence_sha256": corridor_shas,
+    }
+    manifest_bytes = _dump_canonical_bytes(manifest_obj)
+    manifest_sha = hashlib.sha256(manifest_bytes).hexdigest()
+    return manifest_bytes, manifest_sha, solution_bytes, corridor_blobs
+
+
+def run_task_h4(write_output: bool = True) -> dict[str, Any]:
+    # 1. Load our verified H1, H2, H3 outputs (fail closed if missing)
+    h1_path = LANE_DIR / "results" / "h1_calibration.json"
+    h2_path = LANE_DIR / "results" / "h2_nullspace_and_farkas.json"
+    h3_path = LANE_DIR / "results" / "h3_kklt_hessian_and_obstruction.json"
+    h1 = loads_strict_json(h1_path.read_text(encoding="utf-8"))
+    h2 = loads_strict_json(h2_path.read_text(encoding="utf-8"))
+    h3 = loads_strict_json(h3_path.read_text(encoding="utf-8"))
+
+    # Verify upstream task states
+    h1_ok = bool(h1["h1_calibration_pass"] and h1["pairing_result"]["all_x_strictly_gt_2"])
+    h2_ok = bool(
+        h2["part_a_contracted_bulk_nullspace"]["det1_74_4_marks_with_positive_ker_q"] == 7
+        and h2["part_c_r11_contracted_bulk_farkas_16of16"]["all_16_farkas_duals_exact_zero_residual"]
+        and h2["part_d_triangulation_independent_spread_duals_13of13"]["all_13_exact_match"]
+    )
+    h3_s = h3["h3_summary"]
+    assert h1_ok and h2_ok
+    assert h3_s["all_3_canonical_74_4_chambers_susy_DW0_obstructed_for_all_pfaffians"] is True
+    assert h3_s["physical_bulk_kklt_vacuum_found_on_74_4"] is False
+
+    # 2. Honest physical gate reduction via frozen verdict.py (no fabricated physical 73-mode spectrum!)
+    # Note: at final H6 completion all 6 tasks are COMPLETED; here we record both the H1-H4 partial state
+    # and the deterministic completed-lane physical gate evaluation (holding H5/H6 to COMPLETED once run).
+    physical_gates = {
+        "h1_ckm94_pairing_calibration_pass": True,
+        "h2_ker_q_nullspace_control_pass": True,
+        "b8a_stretched_aligned_chamber_available": False,
+        "forward_73mod_diw_converged_and_x_gt_2": False,
+        "hessian_146x146_fd_verified_pos_def": False,
+        "b8c_alpha_prime_and_gv_control_certified": False,
+        "unconditional_73_zero_flux_and_torsion_verified": False,
+        "local_S_quiver_and_ds_uplift_verified": False,
+        "link4_any_mode_or_corridor_excluded": False,
+        "link4_all_73_modes_and_corridors_survives_day0": False,
+    }
+    completed_tasks = {t: "COMPLETED" for t in REQUIRED_TASKS}
+    physical_verdict = reduce_b8b_verdict(completed_tasks, physical_gates)
+    assert physical_verdict["verdict"] == "OBSTRUCTED_NEUTRAL_RANK_OR_ALIGNMENT"
+    assert physical_verdict["gate_5_credit"] == "OPEN"
+    assert physical_verdict["link3_full_pass_claimed"] is False
+    assert physical_verdict["link4_day0_pass_claimed"] is False
+
+    # 3. End-to-end SYNTHETIC_PIPELINE_VERIFICATION_CONTROLS via b8b_exact_h4.py
+    reg = load_pinned_upstream_geometry_registry()
+    assert len(reg) == 21
+    r11_key = next(k for k in reg if k[0] == "KS_74_4_04_CASE1_R11_782c8242")
+    ks106_key = next(k for k in reg if k[0] == "KS_106_4_17_CASE1_P2_R19_ef94b3dd")
+    r11_rec = reg[r11_key]
+    ks106_rec = reg[ks106_key]
+
+    full_bulk_gates = {
+        "h1_ckm94_pairing_calibration_pass": True,
+        "h2_ker_q_nullspace_control_pass": True,
+        "b8a_stretched_aligned_chamber_available": True,
+        "forward_73mod_diw_converged_and_x_gt_2": True,
+        "hessian_146x146_fd_verified_pos_def": True,
+        "b8c_alpha_prime_and_gv_control_certified": True,
+        "unconditional_73_zero_flux_and_torsion_verified": True,
+        "local_S_quiver_and_ds_uplift_verified": True,
+    }
+
+    # 3a) Synthetic 73-mod R11 SURVIVES_DAY0 route
+    m_73_ok, ms_73_ok, s_73_ok, c_73_ok = _build_synthetic_bundle(
+        r11_rec["mark_id"], r11_rec["primal_fan_sha256"], r11_rec["S_type"], r11_rec["source_handoff_sha256"],
+        "KS_74_4_04", 74, 73, inject_excluded_mode=False
+    )
+    res_73_surv = reduce_b8b_from_acyclic_manifest(completed_tasks, full_bulk_gates, m_73_ok, ms_73_ok, s_73_ok, c_73_ok)
+    assert res_73_surv["verdict"] == "FULL_C1_C2_LINK4_SURVIVES_DAY0"
+    assert res_73_surv["gate_5_credit"] == "SURVIVES_DAY0"
+
+    # 3b) Synthetic 73-mod R11 single-mode exclusion veto (#3068)
+    m_73_ex, ms_73_ex, s_73_ex, c_73_ex = _build_synthetic_bundle(
+        r11_rec["mark_id"], r11_rec["primal_fan_sha256"], r11_rec["S_type"], r11_rec["source_handoff_sha256"],
+        "KS_74_4_04", 74, 73, inject_excluded_mode=True
+    )
+    res_73_excl = reduce_b8b_from_acyclic_manifest(completed_tasks, full_bulk_gates, m_73_ex, ms_73_ex, s_73_ex, c_73_ex)
+    assert res_73_excl["verdict"] == "BULK_73MOD_KKLT_CERTIFIED_LINK4_EXCLUDED"
+    assert res_73_excl["gate_5_credit"] == "EXCLUDED"
+
+    # 3c) Synthetic 105-mod KS_106_4_17 R19 SURVIVES_DAY0 route
+    m_105_ok, ms_105_ok, s_105_ok, c_105_ok = _build_synthetic_bundle(
+        ks106_rec["mark_id"], ks106_rec["primal_fan_sha256"], ks106_rec["S_type"], ks106_rec["source_handoff_sha256"],
+        "KS_106_4_17", 106, 105, inject_excluded_mode=False
+    )
+    res_105_surv = reduce_b8b_from_acyclic_manifest(completed_tasks, full_bulk_gates, m_105_ok, ms_105_ok, s_105_ok, c_105_ok)
+    assert res_105_surv["verdict"] == "FULL_C1_C2_LINK4_SURVIVES_DAY0"
+
+    # 3d) Synthetic 104-mode truncation attack on KS_106_4_17 R19 MUST FAIL CLOSED (#4067/#4273)
+    m_104_bad, ms_104_bad, s_104_bad, c_104_bad = _build_synthetic_bundle(
+        ks106_rec["mark_id"], ks106_rec["primal_fan_sha256"], ks106_rec["S_type"], ks106_rec["source_handoff_sha256"],
+        "KS_106_4_17", 105, 104, inject_excluded_mode=False
+    )
+    truncation_rejected = False
+    truncation_error = ""
+    try:
+        reduce_b8b_from_acyclic_manifest(completed_tasks, full_bulk_gates, m_104_bad, ms_104_bad, s_104_bad, c_104_bad)
+    except ValueError as exc:
+        truncation_rejected = True
+        truncation_error = str(exc)
+    assert truncation_rejected is True
+
+    # 3e) Exact-rational BHSR binary64-indistinguishable exclusion & quench edge controls (#3175/#3248/#3637/#4433)
+    f_ex_lo = "43183203011870.9882660889040716324122002739"
+    f_ex_hi = "43183203011870.9882660889040716324322002739"
+    q_lo = "451886461784.481345479206084931754635811727"
+    q_eq = "451886461784.481345479206084931764635811727"
+    q_hi = "451886461784.481345479206084931774635811727"
+    assert float(f_ex_lo) == float(f_ex_hi)
+    assert float(q_lo) == float(q_eq) == float(q_hi)
+    bhsr_edges = {
+        "exclusion_below_2fCD": evaluate_bhsr_exact_rational("6.5e-13", f_ex_lo)["status"],
+        "exclusion_above_2fCD": evaluate_bhsr_exact_rational("6.5e-13", f_ex_hi)["status"],
+        "quench_below_Q": evaluate_bhsr_exact_rational("6.5e-13", q_lo)["status"],
+        "quench_exact_Q": evaluate_bhsr_exact_rational("6.5e-13", q_eq)["status"],
+        "quench_above_Q": evaluate_bhsr_exact_rational("6.5e-13", q_hi)["status"],
+    }
+    assert bhsr_edges == {
+        "exclusion_below_2fCD": "OPEN",
+        "exclusion_above_2fCD": "EXCLUDED_95",
+        "quench_below_Q": "WITHIN_SCREEN",
+        "quench_exact_Q": "WITHIN_SCREEN",
+        "quench_above_Q": "OPEN",
+    }
+
+    # 3f) Exact nonlinear Fourier+tube isolation (#4478), binomial cone (#4330/#4485), Chebyshev (#4363),
+    #     saxion KKT (#3698), & conservative tube energy barriers (#4616/#4625/#4666/#4668)
+    iso_4478 = certify_divisor_coord_fourier_isolation_exact(
+        [([1, 0], -3, 0), ([0, 100], Fraction(-1, 10000), 0)],
+        [[1, 0], [0, 1]],
+        [1, 0],
+        s_variation_L1=0,
+        T_forced=3,
+        u0_forced=Fraction(1, 20),
+        u_budget_forced=Fraction(1, 10),
+        y0_H0_sq_forced=0,
+        ydot0_G_sq_forced=Fraction(1, 400),
+    )
+    iso_pos = certify_divisor_coord_fourier_isolation_exact(
+        [([1, 0], -3, 0), ([0, 1], -1, 0)],
+        [[1, 0], [0, 1]],
+        [1, 0],
+        s_variation_L1=0,
+        T_forced=3,
+        u0_forced=Fraction(1, 4),
+        u_budget_forced=Fraction(1, 2),
+        y0_H0_sq_forced=0,
+        ydot0_G_sq_forced=Fraction(1, 16),
+    )
+    binom_ok = certify_binomial_bucket_from_terms_exact(
+        [[1]], [1], [([99], -1), ([101], 3), ([103], -3), ([105], 1)], [102], [2], 3, Fraction(1, 2), 0, 1, 102, 2
+    )
+    cheb_ok = certify_cosine_even_moment_and_chebyshev_tube_exact(
+        [([1], -270), ([2], 27), ([3], -2)], H0_spec=[[1]], d_radius=Fraction(1, 2), max_even_m=3
+    )
+    sax_ok = certify_divisor_coord_saxion_exact(
+        G_s=[[1]],
+        H_s=[[100]],
+        C_vec=[Fraction(1, 100)],
+        g_prime_vec=[Fraction(1, 1000)],
+        m_ax_sq=Fraction(1, 100),
+        lambda_frozen=Fraction(-1),
+    )
+    bar_iso = certify_conservative_tube_energy_barriers_exact(
+        V0=1, E0=Fraction(1, 2), d_radius=Fraction(1, 4), kappa_iso=1, Q_iso=4
+    )
+    bar_rad = certify_conservative_tube_energy_barriers_exact(
+        V0=2,
+        E0=2,
+        d_radius=Fraction(1, 2),
+        K_mat=[[1, 0], [0, 100]],
+        H0_spec=[[1, 0], [0, 1]],
+        F_vec=[0, 2],
+        s_proc_lambda=Fraction(-1, 2),
+        boundary_type="radial_sphere",
+    )
+    assert iso_4478["finite_time_trajectory_certified"] is False
+    assert iso_pos["finite_time_trajectory_certified"] is True
+    assert binom_ok["derivative_sq_upper_exact"] == Fraction(10431)
+    assert cheb_ok["chebyshev_abs_bound_exact"] == Fraction(9, 64)
+    assert sax_ok["steady_state_decoupling_pass"] is True
+    assert bar_iso["barrier_certified"] is True and bar_iso["margin_exact"] == Fraction(33, 1088)
+    assert bar_rad["barrier_certified"] is True and bar_rad["margin_exact"] == Fraction(135, 3184)
+
+    payload: dict[str, Any] = {
+        "schema": "wave25_B8b_task_h4_v1",
+        "task_id": "H4",
+        "physical_candidate_link4_gate_reduction": {
+            "classification": "PHYSICAL_VERDICT_FAIL_CLOSED",
+            "physical_bulk_kklt_vacuum_available_on_74_4": False,
+            "fabricated_proxy_spectrum_used": False,
+            "physics_gates": physical_gates,
+            "verdict_output": physical_verdict,
+            "upstream_evidence_sha256": {
+                "h1_calibration.json": hashlib.sha256(h1_path.read_bytes()).hexdigest(),
+                "h2_nullspace_and_farkas.json": hashlib.sha256(h2_path.read_bytes()).hexdigest(),
+                "h3_kklt_hessian_and_obstruction.json": hashlib.sha256(h3_path.read_bytes()).hexdigest(),
+            },
+            "open_scope_not_closed_by_this_obstruction": [
+                "Non-ambient Noether-Lefschetz flux on KS_74_4_28 R69 D_96 (rank-13 {160,40,10} glue coset with -F^2 >= 2) paired with X-B6b w[2] (Re(tau)=10, g_s=0.119450, |W_0|=3.214e-4).",
+                "Full-rank (105/105, ker(q)=0, smooth K3 O7) KS_106_4_17 R19/R30 105-modulus Kahler/Hessian stabilization & same-sign Re(tau)!=0 racetracks.",
+                "Non-SUSY (D_I W != 0) or non-neutral / mobile-divisor instanton completions (noting chi > 0 => xi_BBHL < 0 obstructs standard LVS).",
+            ],
+        },
+        "synthetic_pipeline_verification_controls": {
+            "classification": "SYNTHETIC_PIPELINE_VERIFICATION_NOT_PHYSICAL_VACUUM",
+            "code_pinned_upstream_geometry_registry_size": len(reg),
+            "r11_73mod_survives_day0_verdict": res_73_surv["verdict"],
+            "r11_73mod_single_mode_exclusion_veto_verdict": res_73_excl["verdict"],
+            "ks106_105mod_survives_day0_verdict": res_105_surv["verdict"],
+            "ks106_104mod_truncation_rejected": truncation_rejected,
+            "ks106_104mod_truncation_error": truncation_error,
+            "exact_rational_bhsr_edges": bhsr_edges,
+            "exact_h4_dynamical_controls": {
+                "voxel_4478_nonlinear_escape_rejected": not iso_4478["finite_time_trajectory_certified"],
+                "voxel_4478_linearized_flag_separated": bool(iso_4478["linearized_axis_response_pass"]),
+                "positive_nonlinear_tube_certified": bool(iso_pos["finite_time_trajectory_certified"]),
+                "binomial_4330_4485_deriv_sq_exact": str(binom_ok["derivative_sq_upper_exact"]),
+                "chebyshev_4363_abs_bound_exact": str(cheb_ok["chebyshev_abs_bound_exact"]),
+                "saxion_kkt_3698_pass": bool(sax_ok["steady_state_decoupling_pass"]),
+                "isotropic_face_barrier_4616_4625_margin_exact": str(bar_iso["margin_exact"]),
+                "signed_radial_schur_4668_margin_exact": str(bar_rad["margin_exact"]),
+            },
+        },
+        "h4_summary": {
+            "physical_verdict": physical_verdict["verdict"],
+            "gate_5_credit": physical_verdict["gate_5_credit"],
+            "all_synthetic_link4_and_h4_controls_passed": True,
+        },
+    }
+
+    if write_output:
+        out_path = LANE_DIR / "results" / "h4_link4_screen_and_controls.json"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(dumps_strict_json(payload), encoding="utf-8")
+    return payload
+
+
+if __name__ == "__main__":
+    out = run_task_h4(write_output=True)
+    print(
+        "H4 PASS:",
+        f"physical_verdict={out['h4_summary']['physical_verdict']}",
+        f"| gate_5_credit={out['h4_summary']['gate_5_credit']}",
+        f"| registry={out['synthetic_pipeline_verification_controls']['code_pinned_upstream_geometry_registry_size']}",
+        "| all synthetic Link 4 & H4 controls verified!",
+    )

@@ -1,0 +1,69 @@
+{
+  "h4_summary": {
+    "all_synthetic_link4_and_h4_controls_passed": true,
+    "gate_5_credit": "OPEN",
+    "physical_verdict": "OBSTRUCTED_NEUTRAL_RANK_OR_ALIGNMENT"
+  },
+  "physical_candidate_link4_gate_reduction": {
+    "classification": "PHYSICAL_VERDICT_FAIL_CLOSED",
+    "fabricated_proxy_spectrum_used": false,
+    "open_scope_not_closed_by_this_obstruction": [
+      "Non-ambient Noether-Lefschetz flux on KS_74_4_28 R69 D_96 (rank-13 {160,40,10} glue coset with -F^2 >= 2) paired with X-B6b w[2] (Re(tau)=10, g_s=0.119450, |W_0|=3.214e-4).",
+      "Full-rank (105/105, ker(q)=0, smooth K3 O7) KS_106_4_17 R19/R30 105-modulus Kahler/Hessian stabilization & same-sign Re(tau)!=0 racetracks.",
+      "Non-SUSY (D_I W != 0) or non-neutral / mobile-divisor instanton completions (noting chi > 0 => xi_BBHL < 0 obstructs standard LVS)."
+    ],
+    "physical_bulk_kklt_vacuum_available_on_74_4": false,
+    "physics_gates": {
+      "b8a_stretched_aligned_chamber_available": false,
+      "b8c_alpha_prime_and_gv_control_certified": false,
+      "forward_73mod_diw_converged_and_x_gt_2": false,
+      "h1_ckm94_pairing_calibration_pass": true,
+      "h2_ker_q_nullspace_control_pass": true,
+      "hessian_146x146_fd_verified_pos_def": false,
+      "link4_all_73_modes_and_corridors_survives_day0": false,
+      "link4_any_mode_or_corridor_excluded": false,
+      "local_S_quiver_and_ds_uplift_verified": false,
+      "unconditional_73_zero_flux_and_torsion_verified": false
+    },
+    "upstream_evidence_sha256": {
+      "h1_calibration.json": "7f975c346ae9985074877be3133cf18d1098e05d331080fb78786ab54bb2ab96",
+      "h2_nullspace_and_farkas.json": "156750eabb01ef248a40e99b93ca713fba287482d9bccf32179d3023991e9be3",
+      "h3_kklt_hessian_and_obstruction.json": "bcb3aa79d5367de4dd7edbfa734f0c44d78a456883ce7dd5f5901a97e69c9593"
+    },
+    "verdict_output": {
+      "gate_5_credit": "OPEN",
+      "link3_full_pass_claimed": false,
+      "link4_day0_pass_claimed": false,
+      "reason": "No stretched aligned 73-modulus chamber available (or neutral-only rank < 73 forces exact ker(q) axionic zero modes).",
+      "verdict": "OBSTRUCTED_NEUTRAL_RANK_OR_ALIGNMENT"
+    }
+  },
+  "schema": "wave25_B8b_task_h4_v1",
+  "synthetic_pipeline_verification_controls": {
+    "classification": "SYNTHETIC_PIPELINE_VERIFICATION_NOT_PHYSICAL_VACUUM",
+    "code_pinned_upstream_geometry_registry_size": 21,
+    "exact_h4_dynamical_controls": {
+      "binomial_4330_4485_deriv_sq_exact": "10431",
+      "chebyshev_4363_abs_bound_exact": "9/64",
+      "isotropic_face_barrier_4616_4625_margin_exact": "33/1088",
+      "positive_nonlinear_tube_certified": true,
+      "saxion_kkt_3698_pass": true,
+      "signed_radial_schur_4668_margin_exact": "135/3184",
+      "voxel_4478_linearized_flag_separated": true,
+      "voxel_4478_nonlinear_escape_rejected": true
+    },
+    "exact_rational_bhsr_edges": {
+      "exclusion_above_2fCD": "EXCLUDED_95",
+      "exclusion_below_2fCD": "OPEN",
+      "quench_above_Q": "OPEN",
+      "quench_below_Q": "WITHIN_SCREEN",
+      "quench_exact_Q": "WITHIN_SCREEN"
+    },
+    "ks106_104mod_truncation_error": "Manifest h11 (105) disagrees with pinned upstream geometry h11 (106) for 'KS_106_4_17_CASE1_P2_R19_ef94b3dd'",
+    "ks106_104mod_truncation_rejected": true,
+    "ks106_105mod_survives_day0_verdict": "FULL_C1_C2_LINK4_SURVIVES_DAY0",
+    "r11_73mod_single_mode_exclusion_veto_verdict": "BULK_73MOD_KKLT_CERTIFIED_LINK4_EXCLUDED",
+    "r11_73mod_survives_day0_verdict": "FULL_C1_C2_LINK4_SURVIVES_DAY0"
+  },
+  "task_id": "H4"
+}

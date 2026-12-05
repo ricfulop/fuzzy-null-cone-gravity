@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import sys
 from pathlib import Path
 from typing import Any, Callable
 
@@ -25,9 +26,12 @@ import mpmath as mp
 import numpy as np
 import sympy as sp
 
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
 from verdict import loads_strict_json
 
-HERE = Path(__file__).resolve().parent
 SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
 
 
@@ -345,7 +349,10 @@ def check_c7b_single_field_axion_isolation(
 
 
 if __name__ == "__main__":
-    import json
+    from verdict import dumps_strict_json
 
     out = run_h1_ckm94_calibration()
-    print(json.dumps(out, indent=2))
+    out_dir = HERE / "results"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "h1_calibration.json").write_text(dumps_strict_json(out), encoding="utf-8")
+    print(f"H1 PASS: internal_err={out['pairing_result']['internal_pairing_max_rel_err']:.2e}, pin_err={out['pinned_ckm94_max_rel_err']:.2e}")
