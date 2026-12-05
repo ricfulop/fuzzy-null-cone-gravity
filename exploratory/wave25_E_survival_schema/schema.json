@@ -22,7 +22,7 @@
       "required": ["status", "rule_version", "required_corridors"],
       "properties": {
         "status": {"enum": ["excluded", "survives_day0", "unresolved"]},
-        "rule_version": {"const": "3.0.0"},
+        "rule_version": {"const": "3.1.0"},
         "required_corridors": {
           "type": "array",
           "minItems": 1,
@@ -61,6 +61,16 @@
         "model_class": {"type": "string", "minLength": 1},
         "class_scope": {"type": "string", "minLength": 1},
         "parameters": {"type": "object"},
+        "short_range_template": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["template_id", "term_count", "evidence_id"],
+          "properties": {
+            "template_id": {"enum": ["single_attractive_yukawa", "multiple_yukawa_terms", "other", "unknown"]},
+            "term_count": {"type": "integer", "minimum": 1},
+            "evidence_id": {"type": "string", "minLength": 1}
+          }
+        },
         "parameter_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
       }
     },
@@ -189,7 +199,7 @@
     "yukawa_box_exclusion": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["reference_id", "reference_sha256", "experiment", "construction", "likelihood_convention", "candidate_sign_convention", "apparatus_match", "candidate_model_id"],
+      "required": ["reference_id", "reference_sha256", "experiment", "construction", "likelihood_convention", "candidate_sign_convention", "apparatus_match", "candidate_model_id", "candidate_template_id"],
       "properties": {
         "reference_id": {"type": "string", "minLength": 1},
         "reference_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
@@ -199,6 +209,7 @@
         "candidate_sign_convention": {"type": "string", "minLength": 1},
         "apparatus_match": {"enum": ["matched", "unmatched", "unknown"]},
         "candidate_model_id": {"type": "string", "minLength": 1},
+        "candidate_template_id": {"enum": ["single_attractive_yukawa", "multiple_yukawa_terms", "other", "unknown"]},
         "match_evidence_id": {"type": "string", "minLength": 1}
       },
       "allOf": [

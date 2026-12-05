@@ -65,7 +65,14 @@ def synthetic_candidate() -> dict:
             "candidate_id": "SYNTHETIC-ONLY",
             "model_class": "test-fixture",
             "class_scope": "Synthetic fixture used only to exercise the schema.",
-            "parameters": {"x": 1, "short_range_alpha": 1.0, "short_range_lambda_um": 40.0},
+            "parameters": {
+                "x": 1,
+                "short_range_alpha": 1.0,
+                "short_range_lambda_um": 40.0,
+                "axiverse_scope_verified": True,
+                "m_a_eV": 1.0e-20,
+                "f_pert_GeV": 1.0e16,
+            },
             "parameter_set_sha256": "a" * 64,
         },
         "protocol": {
@@ -77,7 +84,7 @@ def synthetic_candidate() -> dict:
         "corridors": corridors,
         "aggregate": {
             "status": "survives_day0",
-            "rule_version": "3.0.0",
+            "rule_version": "3.1.0",
             "required_corridors": sorted(CORRIDOR_IDS),
         },
         "limitations": ["Synthetic fixture only; no physics claim."],
@@ -160,6 +167,7 @@ def _install_yukawa_box(document: dict, status: str) -> dict:
     check.pop("comparison", None)
     check["status"] = status
     match_evidence_id = "synthetic-short-range-match"
+    template_evidence_id = "synthetic-short-range-template"
     row["evidence"].append(
         {
             "kind": "internal_derivation",
@@ -168,7 +176,20 @@ def _install_yukawa_box(document: dict, status: str) -> dict:
             "claim": "Synthetic apparatus and response match record for this candidate only.",
         }
     )
-    check["evidence_ids"] = [row["evidence"][0]["identifier"], match_evidence_id]
+    row["evidence"].append(
+        {
+            "kind": "internal_derivation",
+            "identifier": template_evidence_id,
+            "locator": "unit-test fixture",
+            "claim": "Synthetic single-attractive-Yukawa model declaration for this candidate only.",
+        }
+    )
+    document["candidate"]["short_range_template"] = {
+        "template_id": "single_attractive_yukawa",
+        "term_count": 1,
+        "evidence_id": template_evidence_id,
+    }
+    check["evidence_ids"] = [row["evidence"][0]["identifier"], match_evidence_id, template_evidence_id]
     if status == "unresolved":
         check["unresolved_reason"] = "interval_straddle"
     else:
@@ -182,6 +203,7 @@ def _install_yukawa_box(document: dict, status: str) -> dict:
         "candidate_sign_convention": "positive_is_attractive",
         "apparatus_match": "matched",
         "candidate_model_id": document["candidate"]["candidate_id"],
+        "candidate_template_id": "single_attractive_yukawa",
         "match_evidence_id": match_evidence_id,
     }
     if status == "incompatible":
@@ -248,6 +270,59 @@ def test_short_range_unmatched_apparatus_cannot_exclude_a_candidate() -> None:
         validate_document(document)
 
 
+@pytest.mark.parametrize("template_mutation", ["missing", "multimode", "term_list"])
+def test_short_range_exclusion_requires_candidate_single_term_template(template_mutation: str) -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["short_range_alpha"] = 1.0
+    document["candidate"]["parameters"]["short_range_lambda_um"] = 40.0
+    row = _install_yukawa_box(document, "incompatible")
+    if template_mutation == "missing":
+        document["candidate"].pop("short_range_template")
+    elif template_mutation == "multimode":
+        document["candidate"]["short_range_template"].update(
+            {"template_id": "multiple_yukawa_terms", "term_count": 2}
+        )
+        row["checks"][0]["box_exclusion"]["candidate_template_id"] = "multiple_yukawa_terms"
+    else:
+        document["candidate"]["parameters"]["short_range_yukawa_terms"] = ["mode-1", "mode-2"]
+    with pytest.raises(ValueError, match="box outcome must be unresolved"):
+        validate_document(document)
+
+
+@pytest.mark.parametrize("lambda_um", [-50.0, 0.0, {"lower": -1.0, "upper": 50.0}])
+def test_short_range_nonpositive_wavelength_stays_unresolved(lambda_um: object) -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["short_range_alpha"] = 2.0
+    document["candidate"]["parameters"]["short_range_lambda_um"] = lambda_um
+    row = _install_yukawa_box(document, "unresolved")
+    row["checks"][0]["unresolved_reason"] = "invalid_candidate_input"
+    validate_document(document)
+
+
+@pytest.mark.parametrize("status", ["compatible", "incompatible"])
+@pytest.mark.parametrize("input_mutation", ["missing_scope", "nonbool_scope", "missing_pair"])
+def test_axiverse_decisive_status_requires_verified_stabilized_inputs(status: str, input_mutation: str) -> None:
+    document = synthetic_candidate()
+    parameters = document["candidate"]["parameters"]
+    if input_mutation == "missing_scope":
+        parameters.pop("axiverse_scope_verified")
+    elif input_mutation == "nonbool_scope":
+        parameters["axiverse_scope_verified"] = 1
+    else:
+        parameters.pop("m_a_eV")
+        parameters.pop("f_pert_GeV")
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "axiverse_fa_and_superradiance")
+    check = row["checks"][0]
+    if status == "incompatible":
+        row["status"] = "incompatible"
+        check["status"] = "incompatible"
+        check["comparison"]["lhs"] = 3.0
+        document["aggregate"]["status"] = "excluded"
+        document["aggregate"]["exclusion_reasons"] = [f"{row['corridor_id']}/{check['check_id']}"]
+    with pytest.raises(ValueError, match="decisive status requires axiverse_scope_verified"):
+        validate_document(document)
+
+
 def test_raw_json_short_range_contacts_preserve_decimal_precision() -> None:
     alpha_document = synthetic_candidate()
     alpha_document["candidate"]["parameters"]["short_range_alpha"] = 0.5
@@ -264,6 +339,66 @@ def test_raw_json_short_range_contacts_preserve_decimal_precision() -> None:
     lambda_payload = json.dumps(lambda_document, separators=(",", ":"))
     lambda_payload = lambda_payload.replace('"short_range_lambda_um":100.1', '"short_range_lambda_um":100.000000000000001')
     validate_document(strict_json_loads(lambda_payload))
+
+
+def test_owner_raw_json_boundary_fixtures_match_box_statuses() -> None:
+    fixture_path = HERE / "short_range_raw_json_fixtures.json"
+    fixtures = strict_json_loads(fixture_path.read_text(encoding="utf-8"))
+    status_map = {
+        "contained": "incompatible",
+        "partial_overlap": "unresolved",
+        "disjoint": "open_not_excluded_by_bounded_window",
+    }
+    assert len(fixtures["cases"]) == 7
+    for case in fixtures["cases"]:
+        candidate_box = strict_json_loads(case["raw_case"])
+        assert candidate_box["model"] == "single_yukawa"
+        alpha_low, alpha_high = candidate_box["alpha"]
+        lambda_low, lambda_high = candidate_box["range_um"]
+        document = synthetic_candidate()
+        document["candidate"]["parameters"]["short_range_alpha"] = {
+            "lower": alpha_low,
+            "upper": alpha_high,
+        }
+        document["candidate"]["parameters"]["short_range_lambda_um"] = {
+            "lower": lambda_low,
+            "upper": lambda_high,
+        }
+        expected_status = status_map[case["box_relation"]]
+        row = _install_yukawa_box(document, expected_status)
+        row["checks"][0]["status"] = expected_status
+        if expected_status == "unresolved":
+            row["checks"][0]["unresolved_reason"] = "interval_straddle"
+        validate_document(document)
+
+
+def test_calcite_twelve_box_fixtures_match_registered_rule() -> None:
+    fixture_path = HERE / "short_range_box_fixtures.json"
+    fixtures = strict_json_loads(fixture_path.read_text(encoding="utf-8"))
+    status_map = {
+        "contained": "incompatible",
+        "partial_overlap": "unresolved",
+        "disjoint": "open_not_excluded_by_bounded_window",
+    }
+    assert len(fixtures["cases"]) == 12
+    for case in fixtures["cases"]:
+        alpha_low, alpha_high = case["alpha"]
+        lambda_low, lambda_high = case["range_um"]
+        document = synthetic_candidate()
+        document["candidate"]["parameters"]["short_range_alpha"] = {
+            "lower": alpha_low,
+            "upper": alpha_high,
+        }
+        document["candidate"]["parameters"]["short_range_lambda_um"] = {
+            "lower": lambda_low,
+            "upper": lambda_high,
+        }
+        expected_status = status_map[case["expected"]]
+        row = _install_yukawa_box(document, expected_status)
+        row["checks"][0]["status"] = expected_status
+        if expected_status == "unresolved":
+            row["checks"][0]["unresolved_reason"] = "interval_straddle"
+        validate_document(document)
 
 
 def test_short_range_label_mismatch_is_rejected() -> None:

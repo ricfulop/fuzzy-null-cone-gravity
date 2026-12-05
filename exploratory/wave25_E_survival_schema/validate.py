@@ -197,6 +197,42 @@ def _numeric_interval(value: Any) -> tuple[Decimal | None, Decimal | None] | Non
     return None
 
 
+def _positive_finite_interval(value: Any) -> bool:
+    interval = _numeric_interval(value)
+    return (
+        interval is not None
+        and interval[0] is not None
+        and interval[1] is not None
+        and interval[0] > 0
+    )
+
+
+def _nonnegative_finite_interval(value: Any) -> bool:
+    interval = _numeric_interval(value)
+    return (
+        interval is not None
+        and interval[0] is not None
+        and interval[1] is not None
+        and interval[0] >= 0
+    )
+
+
+def _has_supported_axiverse_pair(parameters: dict[str, Any]) -> bool:
+    return (
+        _positive_finite_interval(parameters.get("tau_a"))
+        and _positive_finite_interval(parameters.get("instanton_prefactor_GeV"))
+    ) or (
+        _positive_finite_interval(parameters.get("m_a_eV"))
+        and _positive_finite_interval(parameters.get("f_pert_GeV"))
+    ) or (
+        _positive_finite_interval(parameters.get("f_a_GeV"))
+        and parameters.get("is_qcd_axion") is True
+    ) or (
+        _positive_finite_interval(parameters.get("m_a_eV"))
+        and _nonnegative_finite_interval(parameters.get("omega_a_h2"))
+    )
+
+
 def _load_short_range_reference() -> dict[str, Any]:
     return strict_json_loads((HERE / "short_range_reference.json").read_text(encoding="utf-8"))
 
@@ -228,6 +264,16 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
         if len(source_id_list) != len(source_ids):
             errors.append(f"{cid}: evidence identifiers must be unique within a corridor")
         check_statuses = [check["status"] for check in checks]
+
+        if cid == "axiverse_fa_and_superradiance" and status in {"compatible", "incompatible"}:
+            parameters = document["candidate"]["parameters"]
+            if (
+                parameters.get("axiverse_scope_verified") is not True
+                or not _has_supported_axiverse_pair(parameters)
+            ):
+                errors.append(
+                    f"{cid}: decisive status requires axiverse_scope_verified=true and a supported stabilized input pair"
+                )
 
         check_ids = [check["check_id"] for check in checks]
         if len(check_ids) != len(set(check_ids)):
@@ -276,6 +322,7 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                     errors.append(f"{cid}/{check_id}: Yukawa box rule cannot establish compatibility")
                 alpha_interval = _numeric_interval(document["candidate"]["parameters"].get("short_range_alpha"))
                 lambda_interval = _numeric_interval(document["candidate"]["parameters"].get("short_range_lambda_um"))
+                candidate_template = document["candidate"].get("short_range_template")
                 expected_box_status = "unresolved"
                 reason = "template_scope"
                 reference_matches = (
@@ -288,19 +335,46 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                 )
                 match_evidence_id = box_exclusion.get("match_evidence_id")
                 matched_record = source_by_id.get(match_evidence_id)
+                template_evidence_id = (
+                    candidate_template.get("evidence_id") if isinstance(candidate_template, dict) else None
+                )
+                template_evidence = source_by_id.get(template_evidence_id)
+                term_list = document["candidate"]["parameters"].get("short_range_yukawa_terms")
+                candidate_template_matches = (
+                    isinstance(candidate_template, dict)
+                    and candidate_template.get("template_id") == "single_attractive_yukawa"
+                    and type(candidate_template.get("term_count")) is int
+                    and candidate_template.get("term_count") == 1
+                    and template_evidence is not None
+                    and template_evidence_id in check.get("evidence_ids", [])
+                    and box_exclusion.get("candidate_template_id") == candidate_template.get("template_id")
+                    and (
+                        "short_range_yukawa_terms" not in document["candidate"]["parameters"]
+                        or (isinstance(term_list, list) and len(term_list) == 1)
+                    )
+                )
                 has_candidate_match_evidence = (
                     box_exclusion.get("apparatus_match") == "matched"
                     and box_exclusion.get("candidate_model_id") == document["candidate"]["candidate_id"]
                     and match_evidence_id in check.get("evidence_ids", [])
                     and matched_record is not None
                 )
-                if applicability == "in_scope" and reference_matches and has_candidate_match_evidence:
+                if (
+                    applicability == "in_scope"
+                    and reference_matches
+                    and has_candidate_match_evidence
+                    and candidate_template_matches
+                ):
                     if alpha_interval is None or lambda_interval is None:
                         reason = "missing_prediction"
                     else:
                         alpha_lower, alpha_upper = alpha_interval
                         lambda_lower, lambda_upper = lambda_interval
-                        if alpha_lower is None or alpha_lower <= 0:
+                        if lambda_lower is None:
+                            reason = "partial_coverage"
+                        elif lambda_lower <= 0:
+                            reason = "invalid_candidate_input"
+                        elif alpha_lower is None or alpha_lower <= 0:
                             reason = "template_scope"
                         else:
                             alpha_min = Decimal(str(short_rule["alpha_at_least"]))
@@ -332,6 +406,8 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                                 )
                 elif reference_matches and box_exclusion.get("apparatus_match") == "matched" and not has_candidate_match_evidence:
                     reason = "missing_match_evidence"
+                elif reference_matches and has_candidate_match_evidence and not candidate_template_matches:
+                    reason = "template_scope"
                 if check_status != expected_box_status:
                     errors.append(f"{cid}/{check_id}: box outcome must be {expected_box_status}")
                 if expected_box_status == "unresolved" and check.get("unresolved_reason") != reason:

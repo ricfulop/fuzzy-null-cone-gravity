@@ -5,12 +5,14 @@ This lane defines the integration envelope for Link 4 observational corridors as
 ## Files
 
 - `design_gate.json` freezes the scope and acceptance rules before implementation.
-- `schema.json` is the RFC-8259 JSON Schema Draft 2020-12 contract. Version 3 uses an integer `schema_version`, retains the sixth axion-decay/superradiance slot, and requires registered short-range construction plus candidate-specific apparatus-match evidence.
+- `schema.json` is the RFC-8259 JSON Schema Draft 2020-12 contract. Version 3 uses an integer `schema_version`, retains the sixth axion-decay/superradiance slot, and applies rule version 3.1.0 for registered short-range construction, candidate-level template evidence, and stabilized axiverse inputs.
 - `template.json` is deliberately unresolved; its zero hash and placeholder identifiers must be replaced before use.
 - `validate.py` checks syntax, evidence references, labeled comparisons, interval outcomes, the short-range exclusion box, and aggregate decision consistency.
 - `test_schema.py` contains synthetic fixtures and mutation tests. Synthetic thresholds are test-only and are not observational limits.
 - `decisions.tsv` records post-freeze interface and scope amendments.
 - `short_range_reference.json` pins the active Lee v3 single-Yukawa construction and its source-handoff SHA-256.
+- `short_range_raw_json_fixtures.json` preserves the seven owner-provided exact-decimal boundary strings used by the validator regression suite.
+- `short_range_box_fixtures.json` preserves the 12 owner-provided two-dimensional containment, partial-overlap, and disjointness cases.
 
 ## Corridor slots
 
@@ -31,7 +33,9 @@ Each numerical check declares either `current_exclusion` or `future_sensitivity`
 
 A candidate interval is compatible only when its full interval satisfies the comparison, incompatible only when its full interval violates it, and unresolved when it straddles a boundary. Exact contact with a strict `<` or `>` bound remains unresolved. Every unresolved check records an `unresolved_reason`. When a source threshold is known but the candidate prediction is absent, store the threshold as `rhs`, set `lhs` to `null`, cite its source, and keep the check unresolved. Future sensitivity checks use `projected_test_priority` or `beyond_projected_sensitivity`; neither status is a present-day exclusion. `open_not_excluded_by_bounded_window` records a rule that does not cover the full candidate region. Decided checks need evidence identifiers, and every identifier must resolve to a source record in that corridor.
 
-Short-range gravity uses one conjunctive `box_exclusion` check. The validator looks up the construction, likelihood, sign scope, and endpoint rules in the pinned Lee v3 reference, and requires a candidate ID plus evidence ID for the apparatus/response match. It compares the full closed candidate rectangle in $(\alpha,\lambda)$ with $[1,\infty)\times(38.6,100]$ $\mu$m: containment is `incompatible`, partial overlap is `unresolved`, and disjointness is `open_not_excluded_by_bounded_window`. Missing wavelength data, an unmatched apparatus/tower, or another construction remains unresolved. Raw JSON decimals are preserved through this boundary comparison. Separate alpha and wavelength checks cannot be combined as independent exclusions.
+Short-range gravity uses one conjunctive `box_exclusion` check. The candidate must declare an evidence-backed `single_attractive_yukawa` template with one term; an explicitly multi-term prediction or a missing template remains unresolved. The validator also matches construction, likelihood, sign scope, and endpoints against the pinned Lee v3 reference, and requires a candidate ID plus evidence ID for the apparatus/response match. It compares the full closed candidate rectangle in $(\alpha,\lambda)$ with $[1,\infty)\times(38.6,100]$ $\mu$m: containment is `incompatible`, partial overlap is `unresolved`, and disjointness is `open_not_excluded_by_bounded_window`. A wavelength interval with a non-positive lower endpoint is unresolved. Raw JSON decimals are preserved through this boundary comparison. Separate alpha and wavelength checks cannot be combined as independent exclusions.
+
+The `axiverse_fa_and_superradiance` corridor cannot be decisive unless candidate parameters contain strict boolean `axiverse_scope_verified: true` and at least one supported stabilized pair: $(\tau_a,\text{instanton prefactor})$, $(m_a,f_{\rm pert})$, $(f_a,\text{is_qcd_axion}=true)$, or $(m_a,\Omega_a h^2)$. Missing, non-finite, non-positive, or unverified inputs keep the row unresolved.
 
 For the required corridor set:
 
