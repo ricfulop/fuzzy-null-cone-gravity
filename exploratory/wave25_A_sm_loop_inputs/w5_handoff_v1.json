@@ -15,7 +15,7 @@
     },
     {
       "detail": {
-        "handoff_dirac_lorentzian": {
+        "handoff_dirac_euclidean": {
           "RF2": "-1/144",
           "RicciFF": "13/360",
           "RiemFF": "-1/360",
@@ -61,7 +61,7 @@
         "w_boson": "1/240"
       },
       "id": "V6",
-      "name": "universal spin rule beta(s) = (-1)^(2s) (2s+1)/720 for scalar, Dirac, W",
+      "name": "universal spin rule beta(s) = (-1)^(2s) (2s+1)/720 for scalar, Dirac, W (stored Euclidean sign)",
       "status": "PASS"
     },
     {
@@ -108,7 +108,7 @@
     }
   ],
   "conventions": {
-    "sign": "BDS08 sign, Unit 1's convention; the handoff stores the negation (Lorentzian)",
+    "sign": "handoff values as stored are Euclidean L_E = -L_MP, the negation of BDS08 (Lorentzian L_MP); the handoff text labels them Lorentzian, a mislabel (helix P4 #1430, basalt #1462, lumen #1565). Check V4 converts the W row to BDS08 for comparison with Unit 1.",
     "units": "alpha/(pi m_W^2) per N_c Q^2, with N_c Q^2 = 1 for the W, as quoted in the handoff",
     "xi_H": "0, as quoted in the handoff; RF^2 alone depends on xi_H"
   },

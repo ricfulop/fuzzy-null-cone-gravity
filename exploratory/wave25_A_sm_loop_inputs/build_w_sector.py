@@ -404,7 +404,7 @@ def w5_handoff_checks(lumen, lumen_sha, unit1, decl):
     def v3():
         got = {k: str(Fraction(ld[LUMEN_DH_KEY[k]])) for k in LUMEN_DH_KEY}
         want = {k: str(-Fraction(u1[k])) for k in LUMEN_DH_KEY}
-        return got == want, {"handoff_dirac_lorentzian": got, "unit1_dirac_negated": want}
+        return got == want, {"handoff_dirac_euclidean": got, "unit1_dirac_negated": want}
 
     def v4():
         got = {k: str(-Fraction(lw[LUMEN_DH_KEY[k]])) for k in LUMEN_DH_KEY}
@@ -449,7 +449,7 @@ def w5_handoff_checks(lumen, lumen_sha, unit1, decl):
         ("V3", "Dirac DH coefficients equal the negated Unit 1 BDS08 values", v3),
         ("V4", "W DH coefficients at xi_H = 0, BDS08 sign, equal the quoted values", v4),
         ("V5", "xi_H dependence of RF^2 equals the complex-scalar (Goldstone) value -1/48", v5),
-        ("V6", "universal spin rule beta(s) = (-1)^(2s) (2s+1)/720 for scalar, Dirac, W", v6),
+        ("V6", "universal spin rule beta(s) = (-1)^(2s) (2s+1)/720 for scalar, Dirac, W (stored Euclidean sign)", v6),
         ("V7", "W/Dirac ratios: RiemFF and beta -3/2, divF2 -37/8", v7),
         ("V8", "EH pairs: W equals the declared W row, Dirac equals Unit 1", v8),
         ("V9", "producer self-reported checks all true (informational)", v9),
@@ -482,7 +482,9 @@ def w5_record():
         },
         "conventions": {
             "units": "alpha/(pi m_W^2) per N_c Q^2, with N_c Q^2 = 1 for the W, as quoted in the handoff",
-            "sign": "BDS08 sign, Unit 1's convention; the handoff stores the negation (Lorentzian)",
+            "sign": ("handoff values as stored are Euclidean L_E = -L_MP, the negation of BDS08 (Lorentzian L_MP); "
+                     "the handoff text labels them Lorentzian, a mislabel (helix P4 #1430, basalt #1462, lumen #1565). "
+                     "Check V4 converts the W row to BDS08 for comparison with Unit 1."),
             "xi_H": "0, as quoted in the handoff; RF^2 alone depends on xi_H",
         },
         "gate": {"task": "W5 and U2-T4", "criterion": W5_CRITERION, "criterion_met": criterion_met},
