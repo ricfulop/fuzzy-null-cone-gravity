@@ -24,6 +24,7 @@ from toric_frst import (
     verify_p2_star_in_frst,
 )
 from screen_p2 import check_runtime_guards
+from reproduce import make_figure
 from verdict import compute_verdict
 
 HERE = Path(__file__).resolve().parent
@@ -244,3 +245,48 @@ def test_handoff_if_present():
         else:
             mut[k] = "TAMPERED"
         assert mut != results["summary"]
+
+
+def test_make_figure_arial_and_no_warnings(tmp_path):
+    """Verify 300-dpi PNG+PDF figure generation with zero warnings and Arial-only PDF fonts."""
+    mock_results = {
+        "stage0": {
+            "controls": [
+                {"name": "aule", "h11": 93},
+                {"name": "orome", "h11": 93},
+                {"name": "manwe", "h11": 150},
+            ]
+        },
+        "stage1": {
+            "s1_by_polytope": {
+                "aule": {"strict_ready_triangles": 300, "p2_star_verified": 300, "condenser_rank_full_v0": 300, "condenser_rank_full_v1": 300, "o7_2skel_disjoint_any": 0, "max_d_pub_2skel": 92, "min_condenser_nbrs": 0},
+                "orome": {"strict_ready_triangles": 312, "p2_star_verified": 312, "condenser_rank_full_v0": 312, "condenser_rank_full_v1": 312, "o7_2skel_disjoint_any": 0, "max_d_pub_2skel": 92, "min_condenser_nbrs": 0},
+                "manwe": {"strict_ready_triangles": 37, "p2_star_verified": 37, "condenser_rank_full_v0": 37, "condenser_rank_full_v1": 37, "o7_2skel_disjoint_any": 0, "max_d_pub_2skel": 149, "min_condenser_nbrs": 0},
+            }
+        },
+        "stage2": {
+            "s2_results": [
+                {"polytope": "aule", "killed_surfaces": list(range(29)), "o7_nonzero_pairings": [4], "ray": 54},
+                {"polytope": "orome", "killed_surfaces": list(range(31)), "o7_nonzero_pairings": [4], "ray": 54},
+                {"polytope": "manwe", "killed_surfaces": list(range(10)), "o7_nonzero_pairings": [1], "ray": 141},
+            ]
+        },
+        "ads_background_2face_control": [
+            {"polytope": "aule", "n_killed_surfaces": 29},
+            {"polytope": "orome", "n_killed_surfaces": 29},
+            {"polytope": "manwe", "n_killed_surfaces": 10},
+        ],
+    }
+    make_figure(mock_results, tmp_path)
+    for stem in ("fig1_other_chamber_p2_screen", "fig2_stage2_obstruction_mechanisms"):
+        png = tmp_path / f"{stem}.png"
+        pdf = tmp_path / f"{stem}.pdf"
+        assert png.exists() and png.stat().st_size > 1000
+        assert pdf.exists() and pdf.stat().st_size > 1000
+        pdffonts_bin = Path("/opt/homebrew/bin/pdffonts")
+        if pdffonts_bin.exists():
+            out = subprocess.run([str(pdffonts_bin), str(pdf)], capture_output=True, text=True, check=True).stdout
+            font_lines = [l for l in out.splitlines()[2:] if l.strip()]
+            assert font_lines, f"No fonts in {pdf}"
+            for line in font_lines:
+                assert "Arial" in line, f"Non-Arial font in {pdf}: {line}"

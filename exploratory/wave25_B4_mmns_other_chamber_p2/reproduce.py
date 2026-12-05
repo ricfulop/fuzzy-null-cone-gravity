@@ -118,7 +118,6 @@ def make_figure(results: dict, out_dir: Path):
     if ads_rows:
         y_q = [min(len(r["killed_surfaces"]) for r in s2_rows if r["polytope"] == n) for n in poly_names]
         y_ads = [min(r["n_killed_surfaces"] for r in ads_rows if r["polytope"] == n) for n in poly_names]
-        o7_min = [min(len(r["o7_nonzero_pairings"]) + int(r["ray"] in [x for x in r["o7_nonzero_pairings"]]) for r in s2_rows if r["polytope"] == n) for n in poly_names]
         bx2.bar([i - 0.18 for i in x], y_q, width=0.34, label="Min n_killed (quadratic lift)", color="#4C72B0")
         bx2.bar([i + 0.18 for i in x], y_ads, width=0.34, label="Min n_killed (AdS-bg lift)", color="#DD8452")
         for i, (vq, va) in enumerate(zip(y_q, y_ads)):
