@@ -68,3 +68,14 @@ def test_mutation_sum_convention_fails():
     bwd = _power(lam, lambda t: math.pi - t)
     wrong = abs(2 * (lam[0] + lam[1])) - 2
     assert abs(bwd - wrong) > 0.5
+
+
+def test_amendment_02_pins_gate_amendment_01_and_v2():
+    a = _strict(os.path.join(HERE, "a3b", "design_gate_amendment_02.json"))
+    assert a["amends"]["sha256"] == _sha("a3b/design_gate.json")
+    assert a["amends"]["after_amendment_01_sha256"] == _sha("a3b/design_gate_amendment_01.json")
+    assert a["pass_rules_changed"] is False and a["verdict_classes_changed"] is False
+    v2 = _sha("results/beta_g2_handoff_v2.json")
+    assert v2 in a["B1_beta_input"]["amended_value"]
+    frozen = _strict(os.path.join(HERE, "a3b", "design_gate.json"))
+    assert _sha("results/beta_g2_handoff.json") in frozen["inputs_frozen"]["beta_value"]

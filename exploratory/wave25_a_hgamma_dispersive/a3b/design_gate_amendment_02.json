@@ -1,0 +1,16 @@
+{
+  "schema": "wave25_A3b_design_gate_amendment_v1",
+  "amendment": 2,
+  "date": "2026-12-04",
+  "amends": {"file": "a3b/design_gate.json", "sha256": "553a36089c172afd5840ee1e2f5375d55974c8fc63d12c60c9a387fbeb076a63", "verdict_py_sha256": "d2a59f2b2bb08a2dcb33b5be43bb9c95e1430a29a53072cef977dcbf2883ad1a", "after_amendment_01_sha256": "2c4ba0d9a9459c1eff059dbf14c781ba236b504e7107f99ee07ec2684f3ec055"},
+  "trigger": "Erratum E1 (decision D22, commit 2c63746): beta sign in HMRV mostly-plus conventions",
+  "pass_rules_changed": false,
+  "verdict_classes_changed": false,
+  "B1_beta_input": {
+    "frozen_value": "inputs_frozen.beta_value pins results/beta_g2_handoff.json sha256 ad2fd3d4... (v1, sign taken from HMRV printed (3.60))",
+    "amended_value": "results/beta_g2_handoff_v2.json sha256 7f8c4d1031a9570800c6d6f7d891e4a367c260568ab6477d2caf1b9cffa7ac02: beta_Dirac = +N_c Q^2 alpha/(360 pi m^2), beta_scalar = -N_c Q^2 alpha/(720 pi m^2), HMRV (-,+,+,+)",
+    "v1_status": "kept byte-identical for provenance; magnitudes identical, so every beta^2 entry of G1-G3 is unchanged",
+    "where_sign_matters": "O(beta) helicity-flip entries of G1 (lambda -1 <-> +1), which interfere with O(beta^2) and loop entries; G3 SM control"
+  },
+  "B2_engine_convention": "src/compton_feynman.py runs in mostly-minus; HMRV beta enters as L -= beta sqrt(-g) W_abcd F^ab F^cd because the all-lower Weyl tensor flips sign under g -> -g while F^ab does not"
+}
