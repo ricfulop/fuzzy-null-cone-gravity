@@ -38,13 +38,14 @@ def test_p1_serialized_and_live_fast_replay():
     assert ser["report_internal_consistency"]["report_internal_sign_contradiction_detected"] is True
     assert ser["grade"] == "PASS_WITH_CORRECTIONS"
 
-    # Live fast verification of all 6 SHA-256 hashes + hygiene + fast target tests
-    live = p1_mod.run_p1(replay_scope="fast")
-    assert live["all_sha256_match"] is True
-    assert live["hygiene"]["hygiene_clean"] is True
-    assert live["target_tests_pass"] is True
-    assert live["readonly_pytest_replay"]["mirror_unchanged_after_replay"] is True
-    assert live["grade"] == "PASS_WITH_CORRECTIONS"
+    # Live fast verification of the 4 core audited A1b SHA-256 pins (immutable across post-audit
+    # Erratum E1 updates to report.md/reproduce.py) + target mirror hygiene + fast read-only tests
+    live = p1_mod.check_live_core_pins_and_replay()
+    assert live["core_a1b_4_files_sha256_match"] is True
+    assert live["hygiene_clean"] is True
+    assert live["target_fast_tests_pass"] is True
+    assert live["passed_count"] > 0
+    assert live["mirror_unchanged"] is True
 
 
 def test_p2_serialized_and_live_symbolic_x1_and_anchors():
@@ -114,11 +115,16 @@ def test_p4_serialized_and_live_handoff_and_impossibility():
     assert ser["species_audit"]["complex_scalar"]["hmrv_over_true_mostly_plus_mtw_ratio"] == "-1/2"
     assert ser["rescaling_impossibility_proof"]["joint_positive_real_solutions_qed"] == 0
     assert ser["rescaling_impossibility_proof"]["joint_positive_real_solutions_sqed"] == 0
+    assert ser["post_audit_erratum_e1_v2_closure"]["available"] is True
+    assert ser["post_audit_erratum_e1_v2_closure"]["major_sign_01_closed_in_v2"] is True
+    assert ser["post_audit_erratum_e1_v2_closure"]["dirac_beta"] == "1/360"
+    assert ser["post_audit_erratum_e1_v2_closure"]["complex_scalar_beta"] == "-1/720"
 
     live = p4_mod.run_p4()
     assert live["grade"] == ser["grade"]
     assert live["species_audit"] == ser["species_audit"]
     assert live["rescaling_impossibility_proof"] == ser["rescaling_impossibility_proof"]
+    assert live["post_audit_erratum_e1_v2_closure"] == ser["post_audit_erratum_e1_v2_closure"]
 
 
 def test_provisional_p1_to_p4_verdict_is_incomplete_until_p5_lean():

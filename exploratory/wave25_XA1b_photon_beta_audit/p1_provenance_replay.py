@@ -197,6 +197,31 @@ def run_readonly_pytest_replay(target_root: pathlib.Path, scope: str) -> dict[st
     }
 
 
+CORE_A1B_PINNED_FILES = (
+    "src/heat_kernel_dh.py",
+    "src/beta_amplitude_map.py",
+    "src/dh_crosscheck.py",
+    "results/beta_g2_handoff.json",
+)
+
+
+def check_live_core_pins_and_replay(scratch_root: pathlib.Path = DEFAULT_SCRATCH_ROOT) -> dict[str, object]:
+    """Read-only live check verifying the 4 core audited A1b files still match their frozen SHA-256
+    pins byte-for-byte (even after @photon appended Erratum E1 & A3b to report.md/reproduce.py),
+    target hygiene is clean, and fast read-only target pytest passes without touching the mirror.
+    """
+    res = run_p1(scratch_root=scratch_root, replay_scope="fast")
+    core_match = all(res["sha256_checks"][rel]["match"] for rel in CORE_A1B_PINNED_FILES)
+    return {
+        "core_a1b_4_files_sha256_match": core_match,
+        "all_6_original_pins_match": res["all_sha256_match"],
+        "hygiene_clean": res["hygiene"]["hygiene_clean"],
+        "target_fast_tests_pass": res["target_tests_pass"],
+        "passed_count": res["readonly_pytest_replay"]["passed_count"],
+        "mirror_unchanged": res["readonly_pytest_replay"]["mirror_unchanged_after_replay"],
+    }
+
+
 def run_p1(
     scratch_root: pathlib.Path = DEFAULT_SCRATCH_ROOT,
     replay_scope: str = "a1b",

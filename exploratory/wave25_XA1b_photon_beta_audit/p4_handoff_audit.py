@@ -247,6 +247,39 @@ def run_p4(scratch_root: pathlib.Path = DEFAULT_SCRATCH_ROOT) -> dict[str, objec
             ),
         })
 
+    # Check post-audit Erratum E1 / beta_g2_handoff_v2.json closure (if present in @photon's mirror)
+    v2_path = scratch_root / "wave25-laneA-hgamma-dispersive-2026-12-04" / "results" / "beta_g2_handoff_v2.json"
+    erratum_e1_v2_check: dict[str, object] = {"available": v2_path.is_file()}
+    if v2_path.is_file():
+        import hashlib
+        v2 = load_strict_json(v2_path)
+        v2_sha = hashlib.sha256(v2_path.read_bytes()).hexdigest()
+        v2_d = v2["species"]["dirac"]
+        v2_s = v2["species"]["complex_scalar"]
+        v2_exact_mp = (
+            Fr(v2_d["beta_alpha_over_pi_m2"]) == p2_beta_mp["dirac"]
+            and Fr(v2_d["betahat_times_pi_at_M_eq_2m"]) == 4 * p2_beta_mp["dirac"]
+            and Fr(v2_d["betahat_times_pi_at_M_eq_m"]) == p2_beta_mp["dirac"]
+            and Fr(v2_d["g2_alpha2_over_m4"]) == eh_exact["dirac"]["g2"]
+            and Fr(v2_d["f2_alpha2_over_m4"]) == eh_exact["dirac"]["f2"]
+            and Fr(v2_s["beta_alpha_over_pi_m2"]) == p2_beta_mp["complex_scalar"]
+            and Fr(v2_s["betahat_times_pi_at_M_eq_2m"]) == 4 * p2_beta_mp["complex_scalar"]
+            and Fr(v2_s["betahat_times_pi_at_M_eq_m"]) == p2_beta_mp["complex_scalar"]
+            and Fr(v2_s["g2_alpha2_over_m4"]) == eh_exact["complex_scalar"]["g2"]
+            and Fr(v2_s["f2_alpha2_over_m4"]) == eh_exact["complex_scalar"]["f2"]
+            and v2.get("supersedes", {}).get("sha256")
+            == "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc"
+        )
+        erratum_e1_v2_check.update({
+            "sha256": v2_sha,
+            "schema": v2.get("schema"),
+            "dirac_beta": v2_d["beta_alpha_over_pi_m2"],
+            "complex_scalar_beta": v2_s["beta_alpha_over_pi_m2"],
+            "dirac_betahat_pi_M_eq_2m": v2_d["betahat_times_pi_at_M_eq_2m"],
+            "complex_scalar_betahat_pi_M_eq_2m": v2_s["betahat_times_pi_at_M_eq_2m"],
+            "major_sign_01_closed_in_v2": v2_exact_mp,
+        })
+
     # Literature table cross-check (all in alpha/(pi m^2))
     lit_table = {
         "CR14_1407_7865_eq38_mostly_minus_MTW": {"dirac": "-1/360", "complex_scalar": "1/720"},
@@ -323,6 +356,7 @@ def run_p4(scratch_root: pathlib.Path = DEFAULT_SCRATCH_ROOT) -> dict[str, objec
         "rescaling_impossibility_proof": impossibility,
         "literature_convention_table": lit_table,
         "lumen_a4b_crosscheck": lumen_check,
+        "post_audit_erratum_e1_v2_closure": erratum_e1_v2_check,
         "findings": findings,
         "elapsed_seconds": round(time.monotonic() - t0, 3),
     }
