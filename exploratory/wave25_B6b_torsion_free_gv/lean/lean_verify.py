@@ -19,14 +19,22 @@ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 def resolve_lean_bin() -> str:
     env_bin = os.environ.get("LEAN_BIN")
     if env_bin:
-        return env_bin
+        if pathlib.Path(env_bin).is_file():
+            return env_bin
+        which_env = shutil.which(env_bin)
+        if which_env:
+            return which_env
+        raise RuntimeError(f"Lean 4.36.0 binary unavailable at LEAN_BIN={env_bin!r}; set a valid LEAN_BIN or add `lean` to PATH")
     which_bin = shutil.which("lean")
     if which_bin:
         return which_bin
     home_bin = pathlib.Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.36.0" / "bin" / "lean"
     if home_bin.is_file():
         return str(home_bin)
-    raise FileNotFoundError("Lean 4 binary not found (set LEAN_BIN or ensure `lean` is on PATH)")
+    raise RuntimeError(
+        "Lean 4.36.0 binary unavailable (checked LEAN_BIN, PATH, and ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean); "
+        "install Lean 4.36.0 or set LEAN_BIN"
+    )
 
 MUTANTS = [
     (

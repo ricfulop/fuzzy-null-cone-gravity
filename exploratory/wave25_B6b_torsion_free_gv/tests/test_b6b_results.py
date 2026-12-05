@@ -14,8 +14,11 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+if str(ROOT / "lean") not in sys.path:
+    sys.path.insert(0, str(ROOT / "lean"))
 
 from hkty_gv import verify_negative_ell_quad_sign_o3  # noqa: E402
+import lean_verify  # noqa: E402
 from reproduce import validate_handoff_every_leaf, verify_committed_outputs  # noqa: E402
 import run_b6b  # noqa: E402
 from verdict_guarded import compute_verdict_guarded, loads_strict_json  # noqa: E402
@@ -189,7 +192,7 @@ def test_xb6b_m3_verdict_hierarchy_and_lean_26_theorems() -> None:
             compute_verdict_guarded(bad)
 
 
-def test_xb6b_m4_strict_json_control_bytes_and_figure(tmp_path: pathlib.Path) -> None:
+def test_xb6b_m4_strict_json_control_bytes_and_figure(tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch) -> None:
     for bad_txt in (
         '{"x": 1, "x": 2}',
         '{"x": NaN}',
@@ -228,11 +231,19 @@ def test_xb6b_m4_strict_json_control_bytes_and_figure(tmp_path: pathlib.Path) ->
     assert fig_info["png_dpi"] == [300, 300]
     assert all("Arial" in f for f in fig_info["pdf_fonts_base"])
 
-    # Verify deterministic byte-exact PNG + PDF output (zero timestamp drift in PDF CreationDate)
+    # Verify two independent figure regenerations produce byte-identical PNG + PDF (zero timestamp drift)
     res_doc = run_b6b._strict_load(ROOT / "results" / "b6b_results.json")
-    png_tmp, pdf_tmp = run_b6b.make_figure(res_doc, tmp_path / "figs")
-    assert png_tmp.read_bytes() == (ROOT / "figures" / "b6b_torsion_free_hkty_gv.png").read_bytes()
-    assert pdf_tmp.read_bytes() == (ROOT / "figures" / "b6b_torsion_free_hkty_gv.pdf").read_bytes()
+    png_1, pdf_1 = run_b6b.make_figure(res_doc, tmp_path / "figs1")
+    png_2, pdf_2 = run_b6b.make_figure(res_doc, tmp_path / "figs2")
+    assert png_1.read_bytes() == png_2.read_bytes() == (ROOT / "figures" / "b6b_torsion_free_hkty_gv.png").read_bytes()
+    assert pdf_1.read_bytes() == pdf_2.read_bytes() == (ROOT / "figures" / "b6b_torsion_free_hkty_gv.pdf").read_bytes()
+
+    # Verify missing Lean fails with a clear RuntimeError (not a bare FileNotFoundError)
+    monkeypatch.setenv("LEAN_BIN", "")
+    monkeypatch.setenv("PATH", "")
+    monkeypatch.setenv("HOME", str(tmp_path / "no_elan_home"))
+    with pytest.raises(RuntimeError, match="Lean 4.36.0 binary unavailable"):
+        lean_verify.resolve_lean_bin()
 
 
 def test_xb6b_m2_real_every_leaf_and_all_4_input_tamper_rejected(tmp_path: pathlib.Path) -> None:
