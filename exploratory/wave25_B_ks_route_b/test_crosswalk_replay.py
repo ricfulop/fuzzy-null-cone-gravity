@@ -40,12 +40,12 @@ def test_export_bytes_are_the_pinned_bytes():
 def test_replay_passes_every_check_on_the_pinned_inputs():
     results = cw.replay()
     assert _failed(results) == []
-    assert len(results) == 79
+    assert len(results) == 103
 
 
 def test_main_reports_pass_and_returns_zero(capsys):
     assert cw.main() == 0
-    assert "crosswalk replay: PASS | checks 79/79" in capsys.readouterr().out
+    assert "crosswalk replay: PASS | checks 103/103" in capsys.readouterr().out
 
 
 def test_mutation_dropping_a_target_cone_breaks_the_count_and_the_pseudomanifold():
@@ -461,6 +461,184 @@ def test_the_six_monomial_checks_pass_on_the_pinned_inputs_by_name():
         "each of the 19 singular cones carries exactly one six-monomial survivor, so the unit section restricts to a nonvanishing monomial there",
     ):
         assert passed[name] is True, name
+
+
+def test_primal_artifact_and_marks_bytes_are_the_pinned_bytes():
+    primal = cw.PRIMAL.read_bytes()
+    assert hashlib.sha256(primal).hexdigest() == cw.PRIMAL_SHA256
+    assert len(primal) == 21848
+    assert hashlib.sha256(cw.MARKS.read_bytes()).hexdigest() == cw.MARKS_SHA256
+
+
+def test_primal_artifact_with_other_bytes_is_refused(tmp_path):
+    tampered = tmp_path / "primal.json"
+    tampered.write_bytes(cw.PRIMAL.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="is not the pinned"):
+        cw.replay(primal_path=tampered)
+
+
+def test_marks_with_other_bytes_are_refused(tmp_path):
+    tampered = tmp_path / "marks.json"
+    tampered.write_bytes(cw.MARKS.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="is not the pinned"):
+        cw.replay(marks_path=tampered)
+
+
+def _primal_objects():
+    return sj.load(str(cw.PRIMAL)), sj.load(str(cw.MARKS))
+
+
+def _primal_block(primal):
+    return primal["ks_74_4_04_canonical_primal_lattice_and_T_action"]
+
+
+def _primal_mutated(mutate):
+    primal, marks = _primal_objects()
+    mutate(primal, marks)
+    return _failed(cw.replay_primal(primal, marks))
+
+
+def _mark(marks, suffix):
+    return next(m for m in marks["case1_marks"] if m["id"].endswith(suffix))
+
+
+def test_the_primal_checks_pass_on_the_pinned_inputs_by_name():
+    passed = {name: ok for name, ok, _ in cw.replay()}
+    for name in (
+        "the artifact has the pinned schema and cites the pinned Case I marks bytes",
+        "the primal list has 100 distinct integer points, the origin first",
+        "the list is the set of lattice points of the polytope cut out by the pinned active rays, 100 in all",
+        "the seven dual vertices are exactly the active rays that define facets of that polytope",
+        "78 points lie on two or more facets (the rays) and 21 in the relative interior of one facet",
+        "the stated permutation is the computed one, an involution with 18 fixed points",
+        "the four matched records join the pinned marks on the full 64-hex digest, parent, ray, star, cone count and seed",
+        "the union of distinct canonical marks is 14: the 11 pinned marks and the 3 record-only digests",
+    ):
+        assert passed[name] is True, name
+
+
+def test_mutation_swapping_two_primal_points_breaks_the_ordering():
+    def mutate(primal, marks):
+        pts = _primal_block(primal)["primal_points_N"]
+        pts[5], pts[6] = pts[6], pts[5]
+
+    assert "points 1 to 99 are the nonzero points in lexicographic order, as the ordering rule says" in _primal_mutated(mutate)
+
+
+def test_mutation_moving_point_13_off_the_lattice_breaks_the_lattice_count():
+    def mutate(primal, marks):
+        _primal_block(primal)["primal_points_N"][13] = [-1, -1, 1, 5]
+
+    assert "the list is the set of lattice points of the polytope cut out by the pinned active rays, 100 in all" in _primal_mutated(mutate)
+
+
+def test_mutation_transposing_the_stated_involution_is_refused():
+    def mutate(primal, marks):
+        block = _primal_block(primal)
+        block["dual_row_involution_T"] = [list(col) for col in zip(*block["dual_row_involution_T"])]
+
+    assert "the stated involution is the lane's pinned exchange" in _primal_mutated(mutate)
+
+
+def test_mutation_declaring_point_11_fixed_breaks_the_permutation():
+    def mutate(primal, marks):
+        perm = _primal_block(primal)["primal_point_permutation_under_T"]
+        perm[11], perm[13] = 11, 13
+
+    assert "the stated permutation is the computed one, an involution with 18 fixed points" in _primal_mutated(mutate)
+
+
+def test_mutation_putting_the_interior_ray_among_the_dual_vertices_breaks_the_facets():
+    def mutate(primal, marks):
+        _primal_block(primal)["dual_vertices_M"][3] = [-2, -1, 0, 0]
+
+    assert "the seven dual vertices are exactly the active rays that define facets of that polytope" in _primal_mutated(mutate)
+
+
+def test_mutation_dropping_the_last_active_index_breaks_the_ray_set():
+    def mutate(primal, marks):
+        _primal_block(primal)["active_primal_ray_indices"].pop()
+
+    assert "active_primal_ray_indices is exactly the set of those 78 rays, with no repeats" in _primal_mutated(mutate)
+
+
+def test_mutation_moving_a_star_image_breaks_the_star_check():
+    def mutate(primal, marks):
+        _primal_block(primal)["key_case1_swaps"]["R11_star_image_indices"][0] = 4
+
+    assert "the R11 and R13 star lists sit at their listed coordinates, and T carries each star onto the other" in _primal_mutated(mutate)
+
+
+def test_mutation_changing_a_star_coordinate_breaks_the_star_check():
+    def mutate(primal, marks):
+        _primal_block(primal)["key_case1_swaps"]["R13_star_coords"][1] = [-1, -1, 0, 3]
+
+    assert "the R11 and R13 star lists sit at their listed coordinates, and T carries each star onto the other" in _primal_mutated(mutate)
+
+
+def test_mutation_changing_a_record_coordinate_breaks_the_record_check():
+    def mutate(primal, marks):
+        primal["d23_seven_star_crosswalk"]["records"][1]["target_ray_coord"] = [-1, -1, 1, 2]
+
+    assert "the five KS_74_4_04 records put their target rays and star vertices at the listed coordinates" in _primal_mutated(mutate)
+
+
+def test_mutation_sending_a_record_to_the_origin_breaks_the_ray_check():
+    def mutate(primal, marks):
+        record = primal["d23_seven_star_crosswalk"]["records"][0]
+        record["target_ray"] = 0
+        record["target_ray_coord"] = [0, 0, 0, 0]
+
+    assert "every target ray and star vertex of those five records is one of the 78 rays" in _primal_mutated(mutate)
+
+
+def test_mutation_changing_a_matched_digest_in_the_artifact_breaks_the_join():
+    def mutate(primal, marks):
+        primal["d23_seven_star_crosswalk"]["records"][1]["canonical_compact_fan_sha256"] = "0" * 64
+
+    assert "the four matched records join the pinned marks on the full 64-hex digest, parent, ray, star, cone count and seed" in _primal_mutated(mutate)
+
+
+def test_mutation_changing_a_pinned_mark_digest_breaks_the_join():
+    def mutate(primal, marks):
+        _mark(marks, "_782c8242")["primal_fan_sha256"] = "1" * 64
+
+    assert "the four matched records join the pinned marks on the full 64-hex digest, parent, ray, star, cone count and seed" in _primal_mutated(mutate)
+
+
+def test_mutation_copying_a_pinned_digest_into_an_unmatched_record_breaks_the_count():
+    def mutate(primal, marks):
+        primal["d23_seven_star_crosswalk"]["records"][0]["canonical_compact_fan_sha256"] = _mark(marks, "_782c8242")["primal_fan_sha256"]
+
+    assert "the three unmatched records carry digests that no pinned mark has" in _primal_mutated(mutate)
+
+
+def test_mutation_flipping_the_parity_claim_is_caught():
+    def mutate(primal, marks):
+        _primal_block(primal)["parity_t_1111_in_N_mod2_preserved"] = False
+
+    assert "T preserves (1, 1, 1, 1) mod 2, as the parity claim says" in _primal_mutated(mutate)
+
+
+def test_mutation_citing_other_marks_bytes_breaks_the_schema_check():
+    def mutate(primal, marks):
+        primal["case1_p2_marks_sha256"] = "0" * 64
+
+    assert "the artifact has the pinned schema and cites the pinned Case I marks bytes" in _primal_mutated(mutate)
+
+
+def test_mutation_changing_a_pinned_mark_dual_vertex_breaks_the_marks_agreement():
+    def mutate(primal, marks):
+        _mark(marks, "_782c8242")["dual_vertices_M"][0] = [1, 1, 1, 1]
+
+    assert "the two pinned KS_74_4_04 marks carry the artifact's dual vertices" in _primal_mutated(mutate)
+
+
+def test_mutation_inflating_the_summary_count_breaks_the_summary_check():
+    def mutate(primal, marks):
+        primal["d23_seven_star_crosswalk"]["additional_d23_only_marks_count"] = 2
+
+    assert "the crosswalk summary counts agree with the records: 7 records, 6 distinct (polytope, ray) pairs, 4 exact matches and 3 record-only marks" in _primal_mutated(mutate)
 
 
 def test_gcd_index_of_small_cones():

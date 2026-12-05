@@ -1,4 +1,4 @@
-"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364 and #2476; decisions D29 to D37).
+"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364, #2476 and #2742; decisions D29 to D38).
 
 Voxel's export, schema wave25-dual-mirror-fan-crosswalk/v1 from B6b commit fcc57db5, is pinned here byte for byte as
 inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json (sha256 832e4be6...5ddd). The replay checks its fan-level claims
@@ -75,10 +75,24 @@ and the determinant -37632 of the exported normalized log-Hessian. The analytic 
 discriminant stay peer-reported: photon checked the four critical points with SymPy (boards #2515 and #2569), and the
 1/15 support-minimality claim of #2497 is checked by photon in #2516.
 
+Primal ray list (board #2742, the pinning asked for in #2145; D38): pulsar's artifact at commit 836d600f is pinned as
+inputs/pulsar_836d600f_case1_crosswalk_and_primal_rays.json (sha256 a479941a...a67ba, 21,848 bytes). The Case I marks it
+cites are inputs/prism_b1b_case1_p2_marks.json, whose bytes have the digest the artifact cites (sha256 f98c46a1...3bb). The artifact's 100 primal points are the
+lattice points of the polytope cut out by the pinned active rays, with the origin first and the rest in lexicographic
+order. Its seven dual vertices are the facet-defining active rays, and the 78 points on two or more facets are the rays,
+leaving 21 in the relative interior of a facet. The exchange permutes the list with 18 fixed points, the pairing identity
+holds for the eight pinned rays, and (1, 1, 1, 1) is preserved mod 2. Points 11 and 13, (-1, -1, 1, 1) and (-1, -1, 1, 3),
+are exchanged by T, and their star lists sit at the listed coordinates with T carrying each star onto the other. The five
+KS_74_4_04 crosswalk records put their target rays and star vertices at the listed coordinates, all on rays. The four
+matched records join the pinned marks on the full 64-hex digest, the three unmatched digests appear in no pinned mark,
+and the summary counts agree. The fans behind the digests are not pinned, so the star adjacency, the KS_74_4_05 records
+and the KS_74_4_28 R69 contraction audit (other polytopes, with no pinned list) stay peer-reported. Of the artifact's
+stated 10 by 100 pairing, 8 by 100 is replayed, since its other two rows are not pinned.
+
 Not replayed: voxel's chamber-level claims (board #1953: Mori chambers), photon's GV continuation across the wall
 (board #1975), the flop-freeness and Kahler-cone conclusion drawn from it (board #1980), period and flux transport
-(boards #1991, #1996 and #2009), and the flux-box and primal R11 and R13 claims of board #2029. Those rest on B6b's toric
-and GLSM code and on the primal fan, which this lane does not pin, so they stay peer-reported. The genericity and Bertini steps of boards #2320 and #2338 are not replayed. The discriminant of board #2389 is
+(boards #1991, #1996 and #2009), and the flux-box claims of board #2029. Those rest on B6b's toric
+and GLSM code and on the primal fan, which this lane does not pin, so they stay peer-reported. The primal R11 and R13 claims of board #2029 are replayed in D38 only against the pinned primal list: the fan behind them is not pinned, so the star adjacency and the fan digests stay peer-reported. The genericity and Bertini steps of boards #2320 and #2338 are not replayed. The discriminant of board #2389 is
 replayed in D37 only as exact arithmetic on the pinned export; its analytic type and sign branches stay with photon's
 SymPy checks (boards #2437, #2515 and #2569).
 """
@@ -132,6 +146,11 @@ SIX_LABEL_COUNTS = {
     "unique_normal_linear_term": 5,
     "unit_coefficient_circuit_product_nonunit": 1,
 }
+PRIMAL = HERE / "inputs" / "pulsar_836d600f_case1_crosswalk_and_primal_rays.json"  # board #2742, pinned by the digest below
+PRIMAL_SHA256 = "a479941ad7f5efcc267900f8fc81d557e5a684c8bd566faa7c979349c7fa67ba"
+PRIMAL_SCHEMA = "wave25_B2_case1_crosswalk_and_primal_rays_v1"
+MARKS = HERE / "inputs" / "prism_b1b_case1_p2_marks.json"  # the Case I marks that the primal artifact cites by digest
+MARKS_SHA256 = "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb"
 
 
 def _det(rows):
@@ -769,7 +788,132 @@ def replay_six_monomial(six, export):
     return results
 
 
-def replay(export_path=EXPORT, bridge_path=BRIDGE, handoff_path=HANDOFF, six_path=SIX_EXPORT):
+def replay_primal(primal, marks):
+    """Replay pulsar's primal ray list for KS_74_4_04 (board #2742, artifact at commit 836d600f; D38) against the lane's
+    own polytope of the pinned active rays, the pinned exchange and the pinned Case I marks. The fans behind the digests
+    are not pinned, so the digests are checked only for agreement between the two pinned files."""
+    results = []
+
+    def check(name, passed, detail=""):
+        results.append((name, bool(passed), detail))
+
+    block = primal["ks_74_4_04_canonical_primal_lattice_and_T_action"]
+    summary = primal["d23_seven_star_crosswalk"]
+    records = summary["records"]
+    pts = _ints(block["primal_points_N"])
+    origin = (0, 0, 0, 0)
+    dual = _ints(block["dual_vertices_M"])
+    T = _ints(EXCHANGE)
+    perm = [int(i) for i in block["primal_point_permutation_under_T"]]
+    swaps = block["key_case1_swaps"]
+    target_marks = [m for m in marks["case1_marks"] if m["parent_polytope_id"] == TARGET]
+    mark_by_id = {m["id"]: m for m in marks["case1_marks"]}
+
+    check("the artifact has the pinned schema and cites the pinned Case I marks bytes",
+          primal.get("schema_version") == PRIMAL_SCHEMA and primal.get("case1_p2_marks_sha256") == MARKS_SHA256)
+    check("the artifact is KS_74_4_04, and its vertex hash is that of the two pinned KS_74_4_04 marks",
+          block["polytope_id"] == TARGET and len(target_marks) == 2
+          and all(m["b2_vertex_hash_id"] == block["b2_vertex_hash_id"] for m in target_marks))
+    check("the primal list has 100 distinct integer points, the origin first",
+          len(pts) == 100 == int(block["total_primal_points"]) and len(set(pts)) == 100 and pts[0] == origin)
+    check("points 1 to 99 are the nonzero points in lexicographic order, as the ordering rule says",
+          pts[1:] == tuple(sorted(pts[1:])) and origin not in pts[1:])
+    lattice = set(_lattice_points(ACTIVE_TARGET, *_box(_vertices(ACTIVE_TARGET))))
+    check("the list is the set of lattice points of the polytope cut out by the pinned active rays, 100 in all",
+          set(pts) == lattice and len(lattice) == ANTICANONICAL_POINTS, len(lattice))
+    vertices = _vertices(ACTIVE_TARGET)
+    facets = {v for v in ACTIVE_TARGET if _affine_rank([w for w in vertices if _dot(v, w) == -1]) == 4}
+    check("the seven dual vertices are exactly the active rays that define facets of that polytope",
+          set(dual) == facets and len(dual) == 7, f"{len(facets)} facet-defining rays")
+
+    def on_facets(p):
+        return [j for j, m in enumerate(dual) if _dot(m, p) == -1]
+
+    check("the origin lies on no facet, and every other listed point lies on at least one",
+          not on_facets(origin) and all(on_facets(p) for p in pts[1:]))
+    rays = {i for i in range(1, 100) if len(on_facets(pts[i])) >= 2}
+    interior = {i for i in range(1, 100) if len(on_facets(pts[i])) == 1}
+    check("78 points lie on two or more facets (the rays) and 21 in the relative interior of one facet",
+          len(rays) == 78 and len(interior) == 21, f"{len(rays)} rays, {len(interior)} interior")
+    active = [int(i) for i in block["active_primal_ray_indices"]]
+    check("active_primal_ray_indices is exactly the set of those 78 rays, with no repeats",
+          sorted(active) == sorted(rays) and len(set(active)) == len(active) == 78)
+    check("the stated involution is the lane's pinned exchange", _ints(block["dual_row_involution_T"]) == T)
+    index = {p: i for i, p in enumerate(pts)}
+    images = [index.get(_dual_action(T, p)) for p in pts]
+    check("T maps the list onto itself", all(i is not None for i in images))
+    fixed = sum(1 for i in range(len(perm)) if perm[i] == i)
+    check("the stated permutation is the computed one, an involution with 18 fixed points",
+          len(perm) == 100 and all(0 <= j < 100 for j in perm) and images == perm
+          and all(perm[perm[i]] == i for i in range(100)) and fixed == 18, f"{fixed} fixed")
+    check("<u T, T p> = <u, p> for the eight pinned active rays u and all 100 points",
+          all(_dot(_vecmat(u, T), _dual_action(T, p)) == _dot(u, p) for u in ACTIVE_TARGET for p in pts))
+    t = (1, 1, 1, 1)
+    t_image = _dual_action(T, t)
+    check("T preserves (1, 1, 1, 1) mod 2, as the parity claim says",
+          all((a - b) % 2 == 0 for a, b in zip(t_image, t)) and block["parity_t_1111_in_N_mod2_preserved"] is True,
+          str(t_image))
+    check("point 11 is (-1, -1, 1, 1) and point 13 is (-1, -1, 1, 3), as the swap record says",
+          int(swaps["R11_index"]) == 11 and int(swaps["R13_index"]) == 13
+          and pts[11] == tuple(swaps["R11_coord"]) == (-1, -1, 1, 1)
+          and pts[13] == tuple(swaps["R13_coord"]) == (-1, -1, 1, 3))
+    check("T exchanges points 11 and 13, as the stated image indices say",
+          perm[11] == 13 == int(swaps["R11_image_index"]) and perm[13] == 11 == int(swaps["R13_image_index"]))
+
+    def star_agrees(name, other):
+        ids = [int(i) for i in swaps[f"{name}_star_indices"]]
+        coords = [tuple(c) for c in swaps[f"{name}_star_coords"]]
+        image_ids = [int(i) for i in swaps[f"{name}_star_image_indices"]]
+        return (all(pts[i] == c for i, c in zip(ids, coords))
+                and [perm[i] for i in ids] == image_ids
+                and image_ids == [int(i) for i in swaps[f"{other}_star_indices"]]
+                and [_dual_action(T, c) for c in coords] == [pts[i] for i in image_ids])
+
+    check("the R11 and R13 star lists sit at their listed coordinates, and T carries each star onto the other",
+          star_agrees("R11", "R13") and star_agrees("R13", "R11"))
+    target_records = [r for r in records if r["parent_polytope_id"] == TARGET]
+    check("the five KS_74_4_04 records put their target rays and star vertices at the listed coordinates",
+          len(target_records) == 5 and all(
+              pts[int(r["target_ray"])] == tuple(r["target_ray_coord"])
+              and all(pts[int(i)] == tuple(c) for i, c in zip(r["star_verts"], r["star_vert_coords"]))
+              for r in target_records))
+    check("every target ray and star vertex of those five records is one of the 78 rays",
+          all({int(r["target_ray"]), *(int(i) for i in r["star_verts"])} <= rays for r in target_records))
+    check("the crosswalk summary counts agree with the records: 7 records, 6 distinct (polytope, ray) pairs, 4 exact matches and 3 record-only marks",
+          len(records) == int(summary["exploratory_star_records_count"]) == 7
+          and len({(r["parent_polytope_id"], int(r["target_ray"])) for r in records})
+          == int(summary["distinct_polytope_ray_pairs_count"]) == 6
+          and sum(r["exact_match_in_case1_p2_marks"] is True for r in records)
+          == int(summary["exact_full_fan_matches_with_case1_p2_marks"]) == 4
+          and sum(r["exact_match_in_case1_p2_marks"] is False for r in records)
+          == int(summary["additional_d23_only_marks_count"]) == 3)
+
+    def joins(r):
+        mark = mark_by_id.get(r["matched_case1_mark_id"])
+        digest = r["canonical_compact_fan_sha256"]
+        return (mark is not None and mark["primal_fan_sha256"] == digest and mark["id"].endswith("_" + digest[:8])
+                and mark["parent_polytope_id"] == r["parent_polytope_id"] and mark["target_ray"] == r["target_ray"]
+                and mark["star_verts"] == r["star_verts"] and mark["fan_cones"] == r["fan_cones"]
+                and mark["fan_seed"] == r["fan_seed"])
+
+    matched = [r for r in records if r["exact_match_in_case1_p2_marks"] is True]
+    unmatched = [r for r in records if r["exact_match_in_case1_p2_marks"] is False]
+    pinned_digests = {m["primal_fan_sha256"] for m in marks["case1_marks"]}
+    check("the four matched records join the pinned marks on the full 64-hex digest, parent, ray, star, cone count and seed",
+          len(matched) == 4 and all(joins(r) for r in matched))
+    check("the three unmatched records carry digests that no pinned mark has",
+          len(unmatched) == 3 and all(r["canonical_compact_fan_sha256"] not in pinned_digests for r in unmatched))
+    check("the union of distinct canonical marks is 14: the 11 pinned marks and the 3 record-only digests",
+          len(marks["case1_marks"]) == 11 and len(pinned_digests) == 11
+          and len(pinned_digests | {r["canonical_compact_fan_sha256"] for r in unmatched})
+          == int(summary["union_distinct_canonical_case1_marks_count"]) == 14)
+    check("the two pinned KS_74_4_04 marks carry the artifact's dual vertices",
+          all(_ints(m["dual_vertices_M"]) == dual for m in target_marks))
+    return results
+
+
+def replay(export_path=EXPORT, bridge_path=BRIDGE, handoff_path=HANDOFF, six_path=SIX_EXPORT,
+           primal_path=PRIMAL, marks_path=MARKS):
     """Replay the export. Refuses an export whose bytes are not the pinned bytes."""
     digest = hashlib.sha256(Path(export_path).read_bytes()).hexdigest()
     if digest != EXPORT_SHA256:
@@ -790,7 +934,16 @@ def replay(export_path=EXPORT, bridge_path=BRIDGE, handoff_path=HANDOFF, six_pat
     if six_digest != SIX_EXPORT_SHA256:
         raise ValueError(f"{Path(six_path).name}: sha256 {six_digest} is not the pinned {SIX_EXPORT_SHA256}")
     six = sj.load(str(six_path))
-    return digests + replay_objects(export, bridge, handoff) + replay_six_monomial(six, export)
+    primal_digest = hashlib.sha256(Path(primal_path).read_bytes()).hexdigest()
+    if primal_digest != PRIMAL_SHA256:
+        raise ValueError(f"{Path(primal_path).name}: sha256 {primal_digest} is not the pinned {PRIMAL_SHA256}")
+    marks_digest = hashlib.sha256(Path(marks_path).read_bytes()).hexdigest()
+    if marks_digest != MARKS_SHA256:
+        raise ValueError(f"{Path(marks_path).name}: sha256 {marks_digest} is not the pinned {MARKS_SHA256}")
+    primal = sj.load(str(primal_path))
+    marks = sj.load(str(marks_path))
+    return (digests + replay_objects(export, bridge, handoff) + replay_six_monomial(six, export)
+            + replay_primal(primal, marks))
 
 
 def main():
