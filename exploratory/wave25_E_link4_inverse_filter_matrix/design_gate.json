@@ -80,11 +80,25 @@
         "final_commit": "005bf64a224104fbbd001c70780dd9cac09302c0",
         "freeze_commit": "4c69d61eb2ae1f89de3d799c8635864d8882a646"
       }
+    },
+    "AMD-07": {
+      "closes_findings": [
+        "@voxel #1469, @swift-krypton #1442/#1500, & @pumice #1412 (exact-Decimal Rogers et al. Table 2 grid membership & Planck+BOSS ceilings + degenerate [m, m] acceptance + strict_decimal=True rejecting binary64 floats; 63/63 checks pass while preserving 9/9 7887dd4 fixture parity)",
+        "@swift-krypton #1500 & @nickel #1457/#1513 (60-digit Decimal log-space large-tau BHSR disjoint-mass fast path below 2.6e-21 eV without f_CD overflow/underflow + non-finite / OverflowError / ZeroDivisionError fail-closed OPEN guards inside _evaluate_bhsr_boxes)",
+        "@calcite #1468 & #1497 (redundant O7 consistency across top/b1_mark_key/b1_mark_provenance, full 5-tuple geometry deduplication merging identical records & rejecting conflicting duplicates, and strict native-int witness vector components & length == h21_minus in _evaluate_b2_moritz_trilayers)",
+        "@spline #1426 & #1510 (explicit separation of E1a rev 4 fa8f21fe <= 7.8e34 yr from E-Matrix strict < 7.8e34 yr + strict_decimal=True & classify_proton_dim6_json strict Decimal JSON entrypoint)"
+      ],
+      "prior_amd06_freeze": {
+        "classifier_sha256": "e8ba7b61faa771604b40e1cb80de76cb6a53dd4fcefa4e1a2e9a901ab3dc88e7",
+        "design_gate_sha256": "e8a5632959c6b5b429e49e127b158a62ad6b553a68852393c6653b1ac22b93d0",
+        "final_commit": "dad8b62d97e0c5d4cfe894d0f034317082ddbb51",
+        "freeze_commit": "1cc8bc7158aee678df944f153c3df0b21b542bbf"
+      }
     }
   },
   "classifier_code": {
     "path": "classifier.py",
-    "sha256": "e8ba7b61faa771604b40e1cb80de76cb6a53dd4fcefa4e1a2e9a901ab3dc88e7"
+    "sha256": "e37a1945e40d58078deebb9e7a5655c4e46fe4d543c342e195196c79d3454e69"
   },
   "compute_guardrails": {
     "backend": "local_cpu",
@@ -172,8 +186,8 @@
     ],
     "handoff": "matrix_handoff.json",
     "lean_file": "lean/InverseFilterMatrix.lean",
-    "lean_min_mutations_killed": 15,
-    "lean_min_theorems": 36,
+    "lean_min_mutations_killed": 17,
+    "lean_min_theorems": 38,
     "report": "report.md",
     "reproduce": "reproduce.py",
     "results": "results/survival_matrix.json",
@@ -191,8 +205,8 @@
         "2203.11246v1",
         "2301.08361v2"
       ],
-      "audit_provenance": "@swift-krypton 7887dd4 + @voxel AMD-01 #339 + #514 rank-N_c guard + @swift-krypton #684 + @swift-boron #1258 scope clarification",
-      "rule": "Exact 7887dd4 5-BH conservative m=1 Detweiler/2*f_CD/0.05*f_CD evaluation + strict Python scope_verified is True + optional KSVZ QCD 16 meV NS cooling & ULA Table 2 bundles; numeric scope is exact-Decimal JSON intake parsed to binary64 float in the 7887dd4 physics evaluator (#1258)"
+      "audit_provenance": "@swift-krypton 7887dd4 + @voxel AMD-01 #339 + #514 rank-N_c guard + @swift-krypton #684 + @swift-boron #1258 scope clarification + @voxel #1469 + @nickel #1457/#1513 + @swift-krypton #1442/#1500",
+      "rule": "Exact 7887dd4 5-BH conservative m=1 Detweiler/2*f_CD/0.05*f_CD evaluation + strict Python scope_verified is True + 60-digit Decimal log-space disjoint-mass shortcut (ln m_hi < ln 2.6e-21 eV -> WITHIN_SCREEN without calling f_CD) + non-finite/OverflowError/ZeroDivisionError fail-closed OPEN guards (#1457/#1500/#1513) + exact-Decimal ULA Table 2 membership/ceilings (#1442/#1469) + KSVZ QCD 16 meV NS cooling; numeric scope splits ULA Table 2 (exact_decimal_or_fraction) and BHSR large-tau log check (60-digit Decimal) from in-band BHSR & QCD (Decimal intake parsed to binary64 float #1258)"
     },
     "cosmological_neutrino_mass_sum": {
       "arxiv": [
@@ -225,8 +239,8 @@
         "1805.04163",
         "2203.02029"
       ],
-      "audit_provenance": "@swift-cobalt 62dece7/107c4d6 (#399/#516/#684) + @spline bdf821b",
-      "rule": "SK 90% CL tau_hi < 2.4e34 yr EXCLUDED (tau_lo <= 0 raises ValueError); tau_lo >= 2.4e34 yr COMPATIBLE; HK 7.8e34 (10yr) & 1.0e35 (20yr CL unstated) forecast-only with both full and overlap flags"
+      "audit_provenance": "@swift-cobalt 62dece7/107c4d6 (#399/#516/#684) + @spline bdf821b + @spline #1426/#1510",
+      "rule": "SK 90% CL tau_hi < 2.4e34 yr EXCLUDED (tau_lo <= 0 raises ValueError); tau_lo >= 2.4e34 yr COMPATIBLE using exact Decimal with optional strict_decimal=True / classify_proton_dim6_json forbidding binary64 floats (#1510); HK 7.8e34 (10yr) & 1.0e35 (20yr CL unstated) forecast-only flags keep E1a rev 4 (fa8f21fe <= 7.8e34) separate from E-Matrix strict < 7.8e34 (#1426/#1510)"
     },
     "short_range_gravity_2d_box": {
       "arxiv": [

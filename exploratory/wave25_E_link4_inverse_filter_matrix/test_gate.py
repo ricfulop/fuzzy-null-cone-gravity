@@ -629,3 +629,126 @@ def test_calcite_1193_voxel_1194_gravity_json_requires_explicit_evidence() -> No
 
     with pytest.raises(TypeError, match="must be bool"):
         clf.classify_short_range_gravity_json(clf.dumps_strict_json(full_evidence), allow_prematched_fixture_defaults=1)  # type: ignore[arg-type]
+
+
+def test_amd07_ula_exact_decimal_63_checks() -> None:
+    # 18/18 off-grid decimal neighbors (binary64-indistinguishable from Table 2 grid) must stay OPEN
+    for m_d, lim_d in zip(clf.AXIVERSE_7887DD4_ULA_MASSES_D, clf.AXIVERSE_7887DD4_ULA_LIMITS_D):
+        for factor in (Decimal("1.00000000000000001"), Decimal("0.99999999999999999")):
+            res = clf.classify_axiverse_ula(
+                {
+                    "applicable": True,
+                    "scope_verified": True,
+                    "m_a_eV": m_d * factor,
+                    "omega_a_h2": lim_d * Decimal("2"),
+                },
+                strict_decimal=True,
+            )
+            assert res["raw_7887dd4_status"] == "OPEN" and res["status"] == "OPEN"
+
+    # 27/27 exact abundance edge checks around pinned Table 2 ceilings
+    eps = Decimal("1e-18")
+    for m_d, lim_d in zip(clf.AXIVERSE_7887DD4_ULA_MASSES_D, clf.AXIVERSE_7887DD4_ULA_LIMITS_D):
+        r_below = clf.classify_axiverse_ula(
+            {"applicable": True, "scope_verified": True, "m_a_eV": m_d, "omega_a_h2": lim_d - eps},
+            strict_decimal=True,
+        )
+        r_exact = clf.classify_axiverse_ula(
+            {"applicable": True, "scope_verified": True, "m_a_eV": m_d, "omega_a_h2": lim_d},
+            strict_decimal=True,
+        )
+        r_above = clf.classify_axiverse_ula(
+            {"applicable": True, "scope_verified": True, "m_a_eV": m_d, "omega_a_h2": lim_d + eps},
+            strict_decimal=True,
+        )
+        assert r_below["raw_7887dd4_status"] == "WITHIN_SCREEN" and r_below["status"] == "COMPATIBLE"
+        assert r_exact["raw_7887dd4_status"] == "OPEN" and r_exact["status"] == "OPEN"
+        assert r_above["raw_7887dd4_status"] == "EXCLUDED_95" and r_above["status"] == "EXCLUDED"
+
+    # 18/18 mass-interval checks: degenerate [m, m] matches grid; non-degenerate stays OPEN
+    for m_d, lim_d in zip(clf.AXIVERSE_7887DD4_ULA_MASSES_D, clf.AXIVERSE_7887DD4_ULA_LIMITS_D):
+        r_deg = clf.classify_axiverse_ula(
+            {"applicable": True, "scope_verified": True, "m_a_eV": [m_d, m_d], "omega_a_h2": lim_d * Decimal("2")},
+            strict_decimal=True,
+        )
+        r_span = clf.classify_axiverse_ula(
+            {
+                "applicable": True,
+                "scope_verified": True,
+                "m_a_eV": [m_d, m_d * Decimal("1.00000000000000001")],
+                "omega_a_h2": lim_d * Decimal("2"),
+            },
+            strict_decimal=True,
+        )
+        assert r_deg["raw_7887dd4_status"] == "EXCLUDED_95" and r_deg["status"] == "EXCLUDED"
+        assert r_span["raw_7887dd4_status"] == "OPEN" and r_span["status"] == "OPEN"
+
+    with pytest.raises(TypeError, match="strict_decimal=True"):
+        clf.classify_axiverse_ula(
+            {"applicable": True, "scope_verified": True, "m_a_eV": 1e-28, "omega_a_h2": Decimal("0.01")},
+            strict_decimal=True,
+        )
+
+
+def test_amd07_bhsr_large_tau_log_space_and_overflow_guards() -> None:
+    # #1500/#1457: all 8 large-tau cases at Lambda=1e4 GeV certify WITHIN_SCREEN without OverflowError/ZeroDivisionError
+    for tau_val in (80, 85, 100, 103, 104, 105, 240, 1000):
+        res = clf.classify_axiverse_bhsr(
+            scope_verified=True,
+            tau_a=Decimal(tau_val),
+            instanton_prefactor_GeV=Decimal("1e4"),
+        )
+        assert res["raw_7887dd4_status"] == "WITHIN_SCREEN"
+        assert res["status"] == "COMPATIBLE"
+        assert res.get("log_space_disjoint_certified") is True
+
+    # @nickel #1513: 24-digit Arb contact bracket at Lambda=1e4 GeV
+    r_below_tau = clf.classify_axiverse_bhsr(
+        scope_verified=True,
+        tau_a=Decimal("15.6419065132694225143531"),
+        instanton_prefactor_GeV=Decimal("1e4"),
+    )
+    r_above_tau = clf.classify_axiverse_bhsr(
+        scope_verified=True,
+        tau_a=Decimal("15.6419065132694225143532"),
+        instanton_prefactor_GeV=Decimal("1e4"),
+    )
+    assert r_below_tau.get("log_space_disjoint_certified") is not True
+    assert r_above_tau["raw_7887dd4_status"] == "WITHIN_SCREEN"
+    assert r_above_tau.get("log_space_disjoint_certified") is True
+
+    # Wide straddling boxes where m_hi exceeds 2.6e-21 eV while m_lo underflows or overflows f_CD -> fail-closed OPEN
+    r_wide = clf.classify_axiverse_bhsr(
+        scope_verified=True,
+        tau_a=[Decimal("1"), Decimal("240")],
+        instanton_prefactor_GeV=Decimal("1e4"),
+    )
+    r_high_lam = clf.classify_axiverse_bhsr(
+        scope_verified=True,
+        tau_a=[Decimal("20"), Decimal("105")],
+        instanton_prefactor_GeV=Decimal("1e16"),
+    )
+    for out in (r_wide, r_high_lam):
+        assert out["raw_7887dd4_status"] == "OPEN" and out["status"] == "OPEN"
+
+
+def test_amd07_proton_dim6_strict_decimal_and_convention_separation() -> None:
+    # @spline #1426/#1510: strict Decimal distinguishes 2.4e34 - 1e18 from 2.4e34, and strict_decimal forbids floats
+    below_d = Decimal("2.4e34") - Decimal("1e18")
+    assert clf.classify_proton_dim6(below_d, below_d, strict_decimal=True)["status"] == "EXCLUDED"
+    assert clf.classify_proton_dim6(Decimal("2.4e34"), Decimal("2.4e34"), strict_decimal=True)["status"] == "COMPATIBLE"
+
+    with pytest.raises(TypeError, match="strict_decimal=True"):
+        clf.classify_proton_dim6(float(below_d), float(below_d), strict_decimal=True)
+
+    json_below = clf.classify_proton_dim6_json('{"tau_p_epio_yr": [23999999999999999000000000000000000, 23999999999999999000000000000000000]}')
+    assert json_below["status"] == "EXCLUDED"
+    assert clf.classify_proton_dim6_json('{"tau_p_epio_yr": 2.4e34}')["status"] == "COMPATIBLE"
+    assert clf.classify_proton_dim6_json('{"tau_p_epio_yr": null}')["status"] == "UNRESOLVED"
+    with pytest.raises(ValueError, match="Unexpected keys"):
+        clf.classify_proton_dim6_json('{"tau_p_epio_yr": 2.5e34, "extra": 1}')
+
+    # E-Matrix uses strict < 7.8e34 yr (whereas E1a rev 4 fa8f21fe uses <= 7.8e34 yr)
+    at_hk = clf.classify_proton_dim6(Decimal("7.8e34"), Decimal("7.8e34"), strict_decimal=True)
+    assert at_hk["hk_10yr_7p8e34_within_reach"] is False
+    assert at_hk["hk_10yr_7p8e34_overlaps_reach"] is False

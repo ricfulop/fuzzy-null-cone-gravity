@@ -1,21 +1,22 @@
-"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-06).
+"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-07).
 
 Reconciles all seven audited Wave 25 Link 4 corridors into one deterministic,
 pure-Python evaluator feeding backward as a Day-0 triage filter for Link 3
 compactification candidates (B1/B1b/B2/B5, C1, C2a, C2b, C3), enforcing exact parity
-with audited corridor gates including 7887dd4 (E-Axiverse-fa: Decimal intake +
-binary64 evaluator per #1258), 86c0d34/6dd9851 (E-short-range-gravity v4/v4.1),
-E-cosmo design_gate_v2_2.json (1c543911, UNRESOLVED_CONTACT & T17 empty paired
-box UNRESOLVED_INTERVAL per #1164), E1b Hyper-K 3.2e34 yr forecast (#1026),
-exact Decimal boundary evaluation end-to-end, exact rational NuFIT 6.0 3-sigma
-splitting-box feasibility/clipping (#926/#951), strict explicit 3-field
-gravity JSON evidence default (#1193/#1194), and live B1b -> B2 Case I/II s_is_o7
-integration (#1247/#1271/#1273).
+with audited corridor gates including 7887dd4 (E-Axiverse-fa: exact-Decimal ULA Table 2
+matcher #1442/#1469, 60-digit log-space large-tau BHSR disjoint-mass shortcut + non-finite
+fail-closed OPEN guards #1457/#1500/#1513, Decimal intake + binary64 evaluator on in-band BHSR/QCD),
+86c0d34/6dd9851 (E-short-range-gravity v4/v4.1), E-cosmo design_gate_v2_2.json (1c543911,
+UNRESOLVED_CONTACT & T17 empty paired box UNRESOLVED_INTERVAL per #1164), E1a rev 4 (fa8f21fe <= 7.8e34
+vs E-Matrix < 7.8e34 separation + strict_decimal / classify_proton_dim6_json per #1426/#1510),
+E1b Hyper-K 3.2e34 yr forecast (#1026), exact Decimal boundary evaluation end-to-end,
+exact rational NuFIT 6.0 3-sigma splitting-box feasibility/clipping (#926/#951), strict explicit
+3-field gravity JSON evidence default (#1193/#1194), and B2 O7/witness integrity (#1247/#1468/#1497).
 """
 
 from __future__ import annotations
 
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from fractions import Fraction
 import json
 import math
@@ -141,6 +142,7 @@ LEE_CONSTRUCTION_ID: str = "abs_alpha+gaussian_window_2sigma"
 ALLOWED_GRAVITY_JSON_KEYS: frozenset[str] = frozenset(
     {"model", "alpha", "range_um", "lambda_um", "matched_single_yukawa", "construction", "harmonics_complete"}
 )
+ALLOWED_PROTON_DIM6_JSON_KEYS: frozenset[str] = frozenset({"tau_p_epio_yr"})
 
 # Exact Decimal thresholds for binary64-free boundary comparisons (AMD-03/05)
 E1A_SK_DIM6_YR_D: Decimal = Decimal("2.4e34")
@@ -282,6 +284,31 @@ AXIVERSE_7887DD4_ULA: dict[str, Any] = {
     ],
 }
 
+PI_60_D: Decimal = Decimal("3.141592653589793238462643383279502884197169399375105820974944")
+M_PL_RED_GEV_D: Decimal = Decimal("2.4353637e18")
+BHSR_MIN_BAND_EV_D: Decimal = Decimal("2.6e-21")
+with localcontext() as _bhsr_ctx:
+    _bhsr_ctx.prec = 60
+    _LN_BHSR_MIN_BAND_D: Decimal = BHSR_MIN_BAND_EV_D.ln()
+
+AXIVERSE_7887DD4_ULA_MASSES_D: tuple[Decimal, ...] = tuple(
+    Decimal(f"1e-{exp}") for exp in range(32, 23, -1)
+)
+AXIVERSE_7887DD4_ULA_LIMITS_D: tuple[Decimal, ...] = tuple(
+    Decimal(s)
+    for s in (
+        "0.00321",
+        "0.0014",
+        "0.00099",
+        "0.00097",
+        "0.00095",
+        "0.00181",
+        "0.00689",
+        "0.03306",
+        "0.10858",
+    )
+)
+
 VALID_7887DD4_SUB_VERDICTS = frozenset(
     {"EXCLUDED_95", "FLAGGED_SENSITIVITY", "WITHIN_SCREEN", "OPEN", "NOT_APPLICABLE"}
 )
@@ -366,7 +393,7 @@ def _positive_finite(value: Any, name: str) -> float:
     return out
 
 
-def _finite_decimal(value: Any, name: str) -> Decimal:
+def _finite_decimal(value: Any, name: str, *, allow_float: bool = True) -> Decimal:
     if isinstance(value, bool) or not isinstance(value, (int, float, Decimal)):
         raise TypeError(f"{name} must be finite real (not bool), got {type(value).__name__}")
     if isinstance(value, Decimal):
@@ -375,13 +402,15 @@ def _finite_decimal(value: Any, name: str) -> Decimal:
         return value
     if isinstance(value, int):
         return Decimal(value)
+    if not allow_float:
+        raise TypeError(f"{name} requires exact Decimal or int when strict_decimal=True, got float")
     if not math.isfinite(value):
         raise ValueError(f"{name} must be finite, got {value!r}")
     return Decimal(str(value))
 
 
-def _positive_decimal(value: Any, name: str) -> Decimal:
-    out = _finite_decimal(value, name)
+def _positive_decimal(value: Any, name: str, *, allow_float: bool = True) -> Decimal:
+    out = _finite_decimal(value, name, allow_float=allow_float)
     if out <= Decimal(0):
         raise ValueError(f"{name} must be strictly positive, got {out}")
     return out
@@ -392,10 +421,11 @@ def _interval_lo_hi_decimal(
     hi: Any,
     *,
     allow_none_hi: bool = False,
+    allow_float: bool = True,
     name: str = "interval",
 ) -> tuple[Decimal, Decimal | None] | None:
-    lo_d = _finite_decimal(lo, f"{name}.lo") if lo is not None else None
-    hi_d = _finite_decimal(hi, f"{name}.hi") if hi is not None else None
+    lo_d = _finite_decimal(lo, f"{name}.lo", allow_float=allow_float) if lo is not None else None
+    hi_d = _finite_decimal(hi, f"{name}.hi", allow_float=allow_float) if hi is not None else None
 
     if lo_d is None:
         return None
@@ -406,6 +436,30 @@ def _interval_lo_hi_decimal(
     if lo_d > hi_d:
         raise ValueError(f"{name} lower bound {lo_d} exceeds upper bound {hi_d}")
     return (lo_d, hi_d)
+
+
+def _parse_scalar_or_interval_decimal(
+    val: Any,
+    name: str,
+    *,
+    positive: bool = True,
+    allow_float: bool = True,
+) -> tuple[Decimal, Decimal]:
+    check = _positive_decimal if positive else _finite_decimal
+    if isinstance(val, (list, tuple)):
+        if len(val) != 2:
+            raise ValueError(f"{name} interval must have length 2, got {len(val)}")
+        lo = check(val[0], f"{name}[0]", allow_float=allow_float)
+        hi = check(val[1], f"{name}[1]", allow_float=allow_float)
+        if not positive and lo < Decimal(0):
+            raise ValueError(f"{name} must be non-negative, got {lo}")
+        if lo > hi:
+            raise ValueError(f"{name} lower bound {lo} exceeds upper bound {hi}")
+        return (lo, hi)
+    scalar = check(val, name, allow_float=allow_float)
+    if not positive and scalar < Decimal(0):
+        raise ValueError(f"{name} must be non-negative, got {scalar}")
+    return (scalar, scalar)
 
 
 def _interval_lo_hi(
@@ -447,9 +501,26 @@ def _parse_scalar_or_interval(val: Any, name: str, *, positive: bool = True) -> 
     return (scalar, scalar)
 
 
-def classify_proton_dim6(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
-    """E1a: p -> e+ pi0 vs Super-K 2.4e34 yr (90% CL) with HK forecasts separated."""
-    bounds = _interval_lo_hi_decimal(tau_lo_yr, tau_hi_yr, name="tau_p_epio_yr")
+def classify_proton_dim6(
+    tau_lo_yr: Any,
+    tau_hi_yr: Any,
+    *,
+    strict_decimal: bool = False,
+) -> dict[str, Any]:
+    """E1a: p -> e+ pi0 vs Super-K 2.4e34 yr (90% CL) with HK forecasts separated.
+
+    Note (#1426/#1510): E1a rev 4 (fa8f21fe) uses <= 7.8e34 yr for its HK 10-yr forecast
+    predicate, whereas E-Matrix uses strict < 7.8e34 yr and keeps both conventions separate.
+    Pass strict_decimal=True (or use classify_proton_dim6_json) to forbid binary64 floats.
+    """
+    if type(strict_decimal) is not bool:
+        raise TypeError("strict_decimal must be bool")
+    bounds = _interval_lo_hi_decimal(
+        tau_lo_yr,
+        tau_hi_yr,
+        allow_float=not strict_decimal,
+        name="tau_p_epio_yr",
+    )
     if bounds is None:
         return {
             "status": "UNRESOLVED",
@@ -484,6 +555,24 @@ def classify_proton_dim6(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
         "hk_20yr_1e35_cl_unstated_within_reach": hi < E1A_HK_20YR_FORECAST_YR_D,
         "hk_20yr_1e35_cl_unstated_overlaps_reach": lo < E1A_HK_20YR_FORECAST_YR_D,
     }
+
+
+def classify_proton_dim6_json(raw_json: str) -> dict[str, Any]:
+    """Parse strict RFC-8259 JSON with exact Decimal values and classify p -> e+ pi0."""
+    payload = loads_strict_json_decimal(raw_json)
+    if not isinstance(payload, Mapping):
+        raise TypeError("Proton dim-6 JSON payload must be a JSON object")
+    unknown_keys = sorted(set(payload.keys()) - ALLOWED_PROTON_DIM6_JSON_KEYS)
+    if unknown_keys:
+        raise ValueError(f"Unexpected keys in proton dim-6 JSON payload: {unknown_keys!r}")
+    tau_val = payload.get("tau_p_epio_yr")
+    if tau_val is None:
+        return classify_proton_dim6(None, None, strict_decimal=True)
+    if isinstance(tau_val, list):
+        if len(tau_val) != 2:
+            raise ValueError("tau_p_epio_yr must be a 2-element list when supplied as an interval")
+        return classify_proton_dim6(tau_val[0], tau_val[1], strict_decimal=True)
+    return classify_proton_dim6(tau_val, tau_val, strict_decimal=True)
 
 
 def classify_proton_dim5(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
@@ -796,6 +885,21 @@ def _bh_conservative_params(bh: Mapping[str, Any], t_sal_yr: float) -> dict[str,
     }
 
 
+def _ln_bhsr_mass_hi_dec60(tau_lo_d: Decimal, lam_hi_d: Decimal) -> Decimal:
+    """Compute exact 60-digit ln(m_a_hi / eV) for monotonic stretched IIB instanton map."""
+    with localcontext() as ctx:
+        ctx.prec = 60
+        norm = Decimal(2) * PI_60_D * Decimal(2).sqrt()
+        return (
+            Decimal(2) * lam_hi_d.ln()
+            + norm.ln()
+            + tau_lo_d.ln()
+            - M_PL_RED_GEV_D.ln()
+            - PI_60_D * tau_lo_d
+            + Decimal("1e9").ln()
+        )
+
+
 def _evaluate_bhsr_boxes(
     m_lo: float,
     m_hi: float,
@@ -805,6 +909,20 @@ def _evaluate_bhsr_boxes(
     rules: Mapping[str, Any] = AXIVERSE_7887DD4_BHSR_RULES,
     catalog: Mapping[str, Mapping[str, Any]] = AXIVERSE_7887DD4_BH_CATALOG,
 ) -> dict[str, Any]:
+    if (
+        not (math.isfinite(m_lo) and math.isfinite(m_hi) and math.isfinite(f_lo) and math.isfinite(f_hi))
+        or m_lo <= 0.0
+        or m_hi <= 0.0
+        or f_lo <= 0.0
+        or f_hi <= 0.0
+    ):
+        return {
+            "status": RAW_7887DD4_TO_SLOT["OPEN"],
+            "raw_7887dd4_status": "OPEN",
+            "reason": "Non-finite or underflowed mass/f_a box in binary64 BHSR evaluation (fail-closed OPEN).",
+            "sensitivity_followup_required": False,
+        }
+
     t_sal = float(constants["salpeter_timescale_yr"])
     e_sun = float(constants["solar_gravitational_energy_eV"])
     alpha_m1_cap = float(rules["m1_perturbative_alpha_max"])
@@ -835,17 +953,32 @@ def _evaluate_bhsr_boxes(
             m_bh_lo, a_lo, p["p_orb"], p["m_comp_hi"], bin_pref
         )
 
-        corner_efolds = [
-            gamma_211_sr_per_yr(m_c, M_c, a_lo, constants) * t_eff
-            for m_c in (m_lo, m_hi)
-            for M_c in (m_bh_lo, m_bh_hi)
-        ]
-        f_cd_worst_hi = f_cd_spindown_cutoff_GeV(
-            m_lo, m_bh_lo, a_lo, t_eff, constants, rules
-        )
-        f_cd_best_lo = f_cd_spindown_cutoff_GeV(
-            m_hi, m_bh_hi, a_max_cap, p["t_hi"], constants, rules
-        )
+        try:
+            corner_efolds = [
+                gamma_211_sr_per_yr(m_c, M_c, a_lo, constants) * t_eff
+                for m_c in (m_lo, m_hi)
+                for M_c in (m_bh_lo, m_bh_hi)
+            ]
+            f_cd_worst_hi = f_cd_spindown_cutoff_GeV(
+                m_lo, m_bh_lo, a_lo, t_eff, constants, rules
+            )
+            f_cd_best_lo = f_cd_spindown_cutoff_GeV(
+                m_hi, m_bh_hi, a_max_cap, p["t_hi"], constants, rules
+            )
+        except (OverflowError, ZeroDivisionError, ValueError):
+            return {
+                "status": RAW_7887DD4_TO_SLOT["OPEN"],
+                "raw_7887dd4_status": "OPEN",
+                "reason": "Non-finite or overflowed f_CD/superradiance intermediate in binary64 BHSR evaluation (fail-closed OPEN).",
+                "sensitivity_followup_required": False,
+            }
+        if not all(math.isfinite(val) for val in (*corner_efolds, f_cd_worst_hi, f_cd_best_lo)):
+            return {
+                "status": RAW_7887DD4_TO_SLOT["OPEN"],
+                "raw_7887dd4_status": "OPEN",
+                "reason": "Non-finite or overflowed f_CD/superradiance intermediate in binary64 BHSR evaluation (fail-closed OPEN).",
+                "sensitivity_followup_required": False,
+            }
         quenched_thresholds.append(quench_lo * f_cd_best_lo)
 
         in_full_m1 = (
@@ -980,10 +1113,36 @@ def classify_axiverse_bhsr(
                 "reason": "geometry_only_tau_a_missing_instanton_prefactor",
                 "sensitivity_followup_required": False,
             }
-        tau_iv = _parse_scalar_or_interval(tau_a, "bhsr.tau_a", positive=True)
-        lam_iv = _parse_scalar_or_interval(
+        tau_d = _parse_scalar_or_interval_decimal(tau_a, "bhsr.tau_a", positive=True)
+        lam_d = _parse_scalar_or_interval_decimal(
             instanton_prefactor_GeV, "bhsr.instanton_prefactor_GeV", positive=True
         )
+        with localcontext() as ctx:
+            ctx.prec = 60
+            stretched_ok = tau_d[0] * PI_60_D >= Decimal(1)
+        if not stretched_ok:
+            raise ValueError(f"tau_a must be >= 1/pi for stretched monotonic map, got {tau_d[0]}")
+        ln_m_hi = _ln_bhsr_mass_hi_dec60(tau_d[0], lam_d[1])
+        if ln_m_hi < _LN_BHSR_MIN_BAND_D - Decimal("1e-50"):
+            return {
+                "status": RAW_7887DD4_TO_SLOT["WITHIN_SCREEN"],
+                "raw_7887dd4_status": "WITHIN_SCREEN",
+                "reason": (
+                    "Mass upper bound certified strictly below 2.6e-21 eV "
+                    "(both SMBH and stellar BHSR bands) in 60-digit log space without evaluating f_CD."
+                ),
+                "sensitivity_followup_required": False,
+                "log_space_disjoint_certified": True,
+            }
+        tau_iv = (float(tau_d[0]), float(tau_d[1]))
+        lam_iv = (float(lam_d[0]), float(lam_d[1]))
+        if not all(math.isfinite(v) for v in (*tau_iv, *lam_iv)):
+            return {
+                "status": RAW_7887DD4_TO_SLOT["OPEN"],
+                "raw_7887dd4_status": "OPEN",
+                "reason": "Non-finite tau_a or instanton_prefactor_GeV in binary64 BHSR evaluation (fail-closed OPEN).",
+                "sensitivity_followup_required": False,
+            }
         (m_lo, m_hi), (f_lo, f_hi) = map_tau_to_axion_box(tau_iv, lam_iv)
         return _evaluate_bhsr_boxes(m_lo, m_hi, f_lo, f_hi)
 
@@ -1090,8 +1249,14 @@ def classify_axiverse_qcd_axion(cfg: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
-def classify_axiverse_ula(cfg: Mapping[str, Any]) -> dict[str, Any]:
-    """Evaluate 7887dd4 ULA CMB+LSS structure corridor against Rogers et al. Table 2."""
+def classify_axiverse_ula(
+    cfg: Mapping[str, Any],
+    *,
+    strict_decimal: bool = False,
+) -> dict[str, Any]:
+    """Evaluate 7887dd4 ULA CMB+LSS corridor with exact Decimal Table 2 membership and ceilings."""
+    if type(strict_decimal) is not bool:
+        raise TypeError("strict_decimal must be bool")
     applicable = cfg.get("applicable", True)
     if type(applicable) is not bool:
         raise TypeError("ula.applicable must be bool")
@@ -1114,14 +1279,24 @@ def classify_axiverse_ula(cfg: Mapping[str, Any]) -> dict[str, Any]:
             "reason": "Missing m_a_eV, omega_a_h2, or scope_verified.",
         }
 
-    m_val = _positive_finite(cfg["m_a_eV"], "ula.m_a_eV")
-    om_lo, om_hi = _parse_scalar_or_interval(cfg["omega_a_h2"], "ula.omega_a_h2", positive=False)
-    masses = [float(x) for x in AXIVERSE_7887DD4_ULA["masses_eV"]]
-    limits = [float(x) for x in AXIVERSE_7887DD4_ULA["planck_plus_boss_omega_a_h2_upper_95"]]
+    allow_float = not strict_decimal
+    m_lo_d, m_hi_d = _parse_scalar_or_interval_decimal(
+        cfg["m_a_eV"], "ula.m_a_eV", positive=True, allow_float=allow_float
+    )
+    om_lo_d, om_hi_d = _parse_scalar_or_interval_decimal(
+        cfg["omega_a_h2"], "ula.omega_a_h2", positive=False, allow_float=allow_float
+    )
+
+    if m_lo_d != m_hi_d:
+        return {
+            "status": "OPEN",
+            "raw_7887dd4_status": "OPEN",
+            "reason": "ULA mass interval is non-degenerate; Rogers et al. Table 2 has no verified interpolation rule.",
+        }
 
     matched_idx = None
-    for idx, mass_tab in enumerate(masses):
-        if abs(m_val - mass_tab) <= 1e-9 * mass_tab:
+    for idx, mass_tab_d in enumerate(AXIVERSE_7887DD4_ULA_MASSES_D):
+        if m_lo_d == mass_tab_d:
             matched_idx = idx
             break
 
@@ -1132,17 +1307,17 @@ def classify_axiverse_ula(cfg: Mapping[str, Any]) -> dict[str, Any]:
             "reason": "ULA mass lies outside exact Rogers et al. Table 2 grid (no unverified interpolation).",
         }
 
-    limit = limits[matched_idx]
-    caveat_1e26 = abs(masses[matched_idx] - 1e-26) <= 1e-35
-    if om_lo > limit:
+    limit_d = AXIVERSE_7887DD4_ULA_LIMITS_D[matched_idx]
+    caveat_1e26 = AXIVERSE_7887DD4_ULA_MASSES_D[matched_idx] == Decimal("1e-26")
+    if om_lo_d > limit_d:
         raw = "EXCLUDED_95"
-        reason = f"Omega_a h^2 lower bound {om_lo} exceeds Planck+BOSS 95% ceiling {limit}."
-    elif om_hi < limit:
+        reason = f"Omega_a h^2 lower bound {om_lo_d} exceeds Planck+BOSS 95% ceiling {limit_d}."
+    elif om_hi_d < limit_d:
         raw = "WITHIN_SCREEN"
-        reason = f"Omega_a h^2 upper bound {om_hi} is below Planck+BOSS 95% ceiling {limit}."
+        reason = f"Omega_a h^2 upper bound {om_hi_d} is below Planck+BOSS 95% ceiling {limit_d}."
     else:
         raw = "OPEN"
-        reason = f"Omega_a h^2 interval straddles Planck+BOSS 95% ceiling {limit}."
+        reason = f"Omega_a h^2 interval straddles Planck+BOSS 95% ceiling {limit_d}."
     return {
         "status": RAW_7887DD4_TO_SLOT[raw],
         "raw_7887dd4_status": raw,
