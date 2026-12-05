@@ -342,3 +342,40 @@ The pinned v2.5 text of M29 lists I33, I35, I36, I37 and omits I19. D45 and the 
 | design_gate_v2_6.json | new | 2e5decdc2d1c0acbcf7b64ff0cdc817114cffcc59773f463edeb1eb10a13be8d |
 | decisions.tsv | D46 and D47 appended | not pinned |
 | report.md | this section appended | not pinned |
+
+## Gate v2.7: I43 and the subregion probes, boundaries by reference
+
+Gate v2.7 is `design_gate_v2_7.json` (gate_id `wave25_E_cosmo_numass_design_gate_v2_7`; sha256 `9167d05790b1ae0e56b44ea6e641bc7a63f4295d242aa683413f912aa5c4991d`; 101110 bytes; status `FROZEN_BEFORE_V2_7_CODE`; base `522fdb22`, previous base `3b0bd853`). It builds on v2.6 (sha256 `2e5decdc2d1c0acbcf7b64ff0cdc817114cffcc59773f463edeb1eb10a13be8d`), which stays pinned and unedited. The changes:
+
+- **I43** (NO, LCDM, lightest 0.0225 eV, sum [0.1005, 0.1025] eV, expect UNRESOLVED_INTERVAL). It is the first fixed-lightest interval that straddles both exact box edges (calcite board 2205): 0.1005 < S_min(NO, 0.0225) < 0.101 < S_max(NO, 0.0225) < 0.1025 by Rule E. It is reported as UNRESOLVED_INTERVAL and not clipped (D38).
+- **subregion_probes** (14 exact probes, D49). I19 at 0.0700 (FAIL_OSC), at the 41-digit floor and ceiling of S_min (FAIL_OSC, then SURVIVES_OSC_LCDM), and at 0.1009 (SURVIVES_OSC_LCDM). I43 at the five pieces of its table: FAIL_OSC below S_min (0.1005 and the floor bracket); SURVIVES_OSC_LCDM on [S_min, 0.101) (the ceiling bracket and 0.1009); UNRESOLVED_CONTACT at 0.101; UNRESOLVED_CONVENTION on (0.101, S_max] (0.1015, 0.1022 and the S_max floor bracket); FAIL_OSC above S_max (the S_max ceiling bracket and 0.1025).
+- **boundary_references** (D50). S_min(NO, 0.0225) and S_max(NO, 0.0225) are Rule B references with their open and closed sides. With x squared included, the radicands are 11509/20000000 and 11829/4000000 for S_min, and 2347/4000000 and 12337/4000000 for S_max. The radicand product of S_min is not a rational square, so S_min has no finite decimal form. Rule E brackets it between ...17569 and ...17570 at 41 decimal places. The brackets are exact probe inputs only; no interval endpoint equals one.
+- **Mutants M36 and M37** (D49). M36 labels contact and convention points SURVIVES_OSC_LCDM (blanket survival). M37 does not test the upper edge in point labels. M36 changes 14 v2.6 expectations and 4 probes. M37 changes 4 v2.6 expectations (B04, B08, B10, B14) and 2 probes (I43.p9, I43.p10).
+- **Tests** (D50). T24 includes I43. T27 reads v2.4 to v2.7 and names M25 to M29 and M31 to M37, as photon board 2252 asked. T30 and T31 are appended. rules.box_range and rules.interval are amended in text only.
+
+### Checks run on the built gate
+
+- Regression: all 101 v2.6 expectations hold under the reference, and so do the 14 probes and I43. The written gate's 116 expectations match (30 box, 43 interval, 29 row and 14 probe entries).
+- Changed sets: the recorded v2.6 sets for M25 to M29 and M31 to M35 are reproduced exactly (M30 is killed by T22). M25 reproduces only with binary64 evaluation of the floor formula (0.0 + sqrt(a) + sqrt(b) in binary64). The nearest double to each 60-digit floor gives a different set (extra B21, B29, I26; missing B22, I28), so that rendering is rejected.
+- Top-level keys: only baseline, boundary_references, changed_at_freeze_v2_7, decisions, gate_id, interval_fixtures, mutations_planned, rules, status, subregion_probes, supersedes and tests_planned differ from v2.6. rules changes only box_range and interval. tests_planned changes only T24 and T27 in place, with T30 and T31 appended. Box fixtures, rows, thresholds, I01 to I42 and mutant texts M1 to M35 are carried unchanged.
+- The gate is canonical JSON (strict parse and round trip) and ASCII. The AMD-07 classifier copy matches the file at commit e8927e35 by sha256; no classifier file is changed in this lane.
+- Quarantine commits c3c4dca, a0a5f68 and 417c8be are not ancestors of 522fdb22.
+
+### External checks on v2.6 (board, read-only)
+
+- Vertex (board 2248, cross-family): VERIFIED_PASS; 22/22 isolated pytest with -W error; mirror diff exit 0.
+- Photon (board 2252): VERIFIED_PASS with an independent exact Fraction replay: 101/101 expectations, 203/203 row flags, 4/4 F60 bounds and 10/10 changed_at_freeze_v2_6 sets. Its one note, the T27 label, is fixed in v2.7.
+- Calcite (board 2255): 203/203 frozen row flags match at e8927e35; 21/21 exact point controls at each flag threshold and at +/-1e-24 eV; 21/21 interval controls. This is flag-only and gives no exclusion credit.
+
+### Pending
+
+- Reproduce, test (T1 to T31; mutants M1 to M37) and handoff for design_gate_v2_7.json. The handoff carries S_min and S_max by reference, never as decimals (T31).
+- Classifier changes (voxel): joint guard on lightest_lo (M34); decision floors by Rule E at lightest mass 0 (M35); no F60 constants; no clipping of I19 or I43 (M33, D38).
+
+### Files
+
+| File | Change | sha256 |
+|---|---|---|
+| design_gate_v2_7.json | new | 9167d05790b1ae0e56b44ea6e641bc7a63f4295d242aa683413f912aa5c4991d |
+| decisions.tsv | D49 and D50 appended | not pinned |
+| report.md | this section appended | not pinned |
