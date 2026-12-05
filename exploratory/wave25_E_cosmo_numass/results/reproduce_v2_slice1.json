@@ -16,9 +16,12 @@
       "edge": "S_max(NO, 0.0231)",
       "exact_minimum_gap_eV": "0.000163049977",
       "holds": false,
+      "holds_rounded_down": true,
       "nearest_fixture": "B12",
       "non_footprint_edges_with_fixtures": 21,
-      "printed_bound_eV": "1.6305e-4"
+      "printed_bound_eV": "1.6305e-4",
+      "reading": "own-lightest: each edge is compared with the fixture sums at its own lightest mass (D61)",
+      "rounded_down_bound_eV": "1.6304e-4"
     }
   },
   "counts": {
@@ -39,7 +42,7 @@
     "reached_edges": 29,
     "references": 9
   },
-  "decision": "D60",
+  "decision": "D62",
   "edges": [
     {
       "bracket_41_hi_eV": "0.05878431004734465005886877119732399109608",
@@ -843,6 +846,7 @@
         "raw": 42
       }
     },
+    "reading": "sum fields at their own lightest mass; sum-only fields at the NO and IO floors; I35 at its own mass as a fixed interval, the same counts as a joint (D62)",
     "six": {
       "exact": 214,
       "exact_plus_joint_reached": 216,

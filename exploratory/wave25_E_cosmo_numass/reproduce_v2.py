@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D60).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D62).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -10,9 +10,10 @@ Scope so far:
     certified 41-place brackets, irrationality, the in-box label from evaluation rules 1 to 8,
     and the in-box and outside neighbours;
   - the point labels of the box fixtures and the subregion probes (rules 1 to 8, exact);
-  - T34: the footprint of the candidate edges against the reference list;
+  - T34: the footprint of the candidate edges against the reference list, and the printed bound with its
+    rounded-down form and own-lightest reading (D61);
   - the T32 and T33 pair counts (218 and 232) under the gate's own definition, with the exact and
-    joint readings beside them (D58);
+    joint readings beside them (D58), with the readings named in D62;
   - T28: the joint rule on the twelve joint fixtures and on I38, and the joint guard on lightest_lo
     (I42 is the only joint that the guard on lightest_hi changes, M34) (D60);
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
@@ -48,6 +49,10 @@ GRID = Fraction(1, 10 ** PLACES)
 SIXTY = Fraction(1, 10 ** 60)
 NEAR = Fraction(1, 10 ** 12)          # T34 near-tie tolerance, eV
 MIN_GAP = Fraction(16305, 10 ** 8)    # 1.6305e-4 eV, the T34 claim for non-footprint edges
+ROUNDED_DOWN_GAP = Fraction(16304, 10 ** 8)   # the exact minimum truncated to five significant digits (D61)
+T34_READING = "own-lightest: each edge is compared with the fixture sums at its own lightest mass (D61)"
+PAIR_READING = ("sum fields at their own lightest mass; sum-only fields at the NO and IO floors; I35 at its own mass "
+                "as a fixed interval, the same counts as a joint (D62)")
 ZERO = Fraction(0)
 RAISE = "RAISE_ValueError"
 
@@ -811,13 +816,16 @@ def build_report():
     claims = {"T34_printed_gap_bound": {
         "printed_bound_eV": "1.6305e-4",
         "holds": gap_v >= MIN_GAP,
+        "rounded_down_bound_eV": "1.6304e-4",
+        "holds_rounded_down": gap_v >= ROUNDED_DOWN_GAP,
+        "reading": T34_READING,
         "exact_minimum_gap_eV": fixed_decimal(gap_v, 12),
         "edge": gap_e.name,
         "nearest_fixture": gap_f,
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D60",
+        "decision": "D62",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -826,7 +834,7 @@ def build_report():
                    "reached_edges": sum(1 for e in edges if e["reached"]),
                    "non_footprint_reached_edges": sum(1 for e in edges if e["reached"] and not e["footprint"]),
                    "footprint": sorted(e["name"] for e in edges if e["footprint"])},
-        "pairs": pair_counts(gate29, six_ids),
+        "pairs": {**pair_counts(gate29, six_ids), "reading": PAIR_READING},
         "joints": rec["joints"],
         "mutants": {m: {"kills": mutant_results[m], "expected": KILLED_BY[m],
                         "as_expected": mutant_results[m] == KILLED_BY[m]} for m in MUTANTS},

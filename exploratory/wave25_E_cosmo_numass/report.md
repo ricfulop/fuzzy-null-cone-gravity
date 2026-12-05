@@ -573,3 +573,17 @@ T28, the joint rule, is reproduced. `check_T28` runs `classify_joint` on the twe
 test_e_cosmo_v2.py has 61 tests, seven of them for T28; test_e_cosmo.py keeps 22. 83 pass under -W error with 0 skipped.
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (83 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, second commit (E-cosmo D61 and D62)
+
+Naming only: no count, verdict or gate change.
+
+- **T34: printed bound and reading (D61).** The gate prints 1.6305e-4 eV. The exact minimum gap is 1.63049977e-4 eV, at NO max 0.0231 against B12, so the printed bound is 2.3e-11 eV too high and its check stays FAIL. The rounded-down bound 1.6304e-4 eV holds: it is the exact minimum truncated to five significant digits. The reading is own-lightest. Each non-footprint edge is compared only with the fixture sums at its own lightest mass, and B12's lightest, 0.0231, is the edge's own. The results file's claims block prints both bounds and the reading.
+- **Universe and the 21.** The universe is 30 candidate edges: 29 reached, plus the phantom NO max 0.0225+4e-30, which I42 touches but nothing evaluates (calcite #4289). The table-only S_min(NO, 0.021) is not in the universe, so the count of 31 is withdrawn. The 21 non-footprint edges with fixtures are the 20 reached non-footprint edges plus the phantom. The earlier count of 19 belonged to the D57 JSON (pumice #4252).
+- **Pair-count reading (D62).** The 218 and 232 count each fixture sum field at its edge's own lightest mass. Sum-only fields count at the floors: NO floors 39 each and IO floors 28 each, in the raw reading. I35 (lo = hi = 0.0225+3e-30 eV) sits at a mass no reference edge has, so it adds nothing whether it is read as a fixed interval (our reading) or as one of the gate's 12 joints. The sum-only reading, which adds I35's two sums to the NO floors, gives 222 (boron #4144) and is not the gate's count.
+- **I35 under T28.** I35 is one mass, so the interval rule applies, and step (i) gives FAIL_OSC, as the D60 section says (calcite #4271).
+- **The count of 109.** The gate's 109 evaluated expectations are 108 non-raising expectations plus I38, which raises (calcite #4210).
+
+test_e_cosmo_v2.py has 64 tests, three of them new here; test_e_cosmo.py keeps 22. 86 pass under -W error with 0 skipped.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (86 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

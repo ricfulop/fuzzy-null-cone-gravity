@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D60).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D62).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -395,6 +395,40 @@ def test_T28_equal_bounds_use_the_interval_rule_at_that_mass(gates):
     assert rp.joint_outcome(i35) == ("FAIL_OSC", None)
     with pytest.raises(NotImplementedError):   # inside the box at 0.0225: steps (ii) and (iii), a later slice
         rp.classify_joint("NO", F(1010, 10000), F(1015, 10000), F(225, 10000), F(225, 10000))
+
+
+# ---------------------------------------------------------------- the printed T34 bound and the readings (D61, D62)
+
+def test_T34_rounded_down_bound_holds_and_the_printed_bound_does_not(gates):
+    _, gate29 = gates
+    _, _, rows = rp.check_T34(gate29, gate29["boundary_references"])
+    gaps = [g for e, hit, g, _, _ in rows if not hit and g is not None]
+    assert len(gaps) == 21
+    assert F(16304, 10 ** 8) <= min(gaps) < F(16305, 10 ** 8)
+    claim = rp.build_report()["claims"]["T34_printed_gap_bound"]
+    assert claim["holds"] is False and claim["holds_rounded_down"] is True
+    assert claim["printed_bound_eV"] == "1.6305e-4" and claim["rounded_down_bound_eV"] == "1.6304e-4"
+    assert claim["reading"] == rp.T34_READING
+
+
+def test_T34_minimum_is_an_own_lightest_comparison(gates):
+    _, gate29 = gates
+    _, _, rows = rp.check_T34(gate29, gate29["boundary_references"])
+    e, _, gap, fid, _ = min((r for r in rows if not r[1] and r[2] is not None), key=lambda r: r[2])
+    assert e.name == "S_max(NO, 0.0231)" and fid == "B12"
+    b12 = next(b for b in gate29["box_fixtures"] if b["id"] == "B12")
+    assert rp.lightest_of(b12) == e.lightest == F(231, 10000)
+
+
+def test_I35_mass_matches_no_reference_edge_so_the_pair_counts_do_not_depend_on_its_label(gates):
+    gate28, gate29 = gates
+    i35 = next(f for f in gate29["interval_fixtures"] if f["id"] == "I35")
+    lo = rp.dec_fraction(i35["lightest_lo_eV"])
+    assert lo == rp.dec_fraction(i35["lightest_hi_eV"]) and lo != F(225, 10000)
+    masses = {(e.ordering, e.lightest) for e in (rp.edge_from_ref(r) for r in gate29["boundary_references"])}
+    assert ("NO", lo) not in masses
+    pairs = rp.pair_counts(gate29, [r["id"] for r in gate28["boundary_references"]])
+    assert pairs["six"]["raw"] == 218 and pairs["nine"]["raw"] == 232
 
 
 # ---------------------------------------------------------------- mutants M43 to M48
