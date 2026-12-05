@@ -68,6 +68,35 @@
     "unit": "A1b-3 heat-kernel (Vassilevich a_6) rederivation of Drummond-Hathrell coefficients",
     "verdict": "Heat kernel reproduces all four DH80 Dirac coefficients (overall sign -1 = Euclidean convention) and CR14 scalar |c| = 1/720; |c_Dirac| = 1/360 alpha/(pi m^2). HMRV betahat at M = 2m is a factor 2 small: source slip in (3.60)-(3.61), not a convention."
   },
+  "a1b4_beta_amplitude_map": {
+    "checks": {
+      "f(s,t,u) M^{++++} order beta^2": {
+        "n_points": 16,
+        "ratio_max": 1.0000000000000007,
+        "ratio_min": 0.9999999999999992
+      },
+      "g(s|t,u) M^{++--} minimal": {
+        "n_points": 16,
+        "ratio_max": 0.9999999999999999,
+        "ratio_min": 0.999999999999999
+      },
+      "g(u|s,t) M^{+-+-} order beta^2": {
+        "n_points": 16,
+        "ratio_max": 1.0000000000000007,
+        "ratio_min": 0.9999999999999992
+      },
+      "h(s,t,u) M^{+++-} order beta": {
+        "n_points": 16,
+        "ratio_max": 1.0,
+        "ratio_min": 0.999999999999999
+      }
+    },
+    "max_abs_ratio_minus_1": 9.992007221626409e-16,
+    "unit": "A1b-4 action-to-amplitude map for beta (HMRV eqs. 1.1 and 2.12), tree Feynman diagrams",
+    "verdict": "HMRV (2.12) amplitude beta equals the action coefficient of W F F in (1.1) (all four terms, 16 points each); the heat-kernel beta (A1b-3) therefore enters I_g's -4 beta^2 u/MP^2 term unchanged.",
+    "vertex_conservation_residual": 2.902492203108444e-16,
+    "weyl_trace_residual": 3.1401849173675503e-16
+  },
   "a1b_eh_control": {
     "graviton_pole_ratio_kit_over_hmrv": 1.0,
     "scalar": {

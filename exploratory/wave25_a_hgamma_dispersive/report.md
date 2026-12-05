@@ -84,6 +84,20 @@ New amplitudes (fermion f, all outgoing; s = s₁₂, t = s₁₃, u = s₁₄):
   - Operational rule: use g₂ = 11α²/(45m⁴) and β = α/(360πm²) per Dirac species, times N_c Q².
 - **Tests.** Mutations of the Riemann sign, the spin sign and the X1 reduction are each detected.
 
+## Unit A1b-4: from the action's β to the amplitudes' β: VERIFIED_PASS
+
+- **Method.** `src/beta_amplitude_map.py` computes γγ→γγ from single-graviton exchange in the s, t and u channels, at tree level.
+  - The action is HMRV (1.1): M_P²R/2 − F²/4 + β W FF, with g = η + 2h/M_P and the de Donder propagator.
+  - Polarisations have explicit helicity, the kinematics are in the centre-of-mass frame, and helicities use HMRV's all-ingoing labels.
+- **Result.** All four HMRV (2.12) terms are reproduced in modulus at 16 points each, with max |ratio − 1| = 1.0e-15:
+  - g(s|t,u) ⊃ s³/(M_P² tu), the minimal-coupling term, which calibrates the code;
+  - h ⊃ β(s²+t²+u²)/M_P²;
+  - g(u|s,t) ⊃ β²(4ust − ⅔u³)/M_P²;
+  - f ⊃ 10β² stu/M_P².
+  - Both vertices satisfy the Ward identity, and the Weyl tensor is traceless (residual < 1e-15).
+- **Consequence.** The β that enters the sum rules, I_g ⊃ −4β²u/M_P², is the action coefficient of W FF. So A1b-3's β_Dirac = −α/(360πm²) applies to the sum rules with no extra normalisation factor.
+- **Mutations.** Replacing W by R leaves h unchanged but breaks the β² terms: f moves to 1.2× and g(u|s,t) to a range of 0.24 to 4.3×. A factor 2 in the β vertex is detected.
+
 ## Plan (not yet run)
 
 - **A2:** a frozen `design_gate.json` for the IR-regulated, impact-parameter-smeared mixed hγ positivity functional. It adds the EFT data: RF F non-minimal γγh coupling, F⁴ (a₁, a₂), R²F², and R³ (a₃ enters only quadratically; see H09 and errata 63/65). It also adds an SM positive control: the electron-loop Euler–Heisenberg and Drummond–Hathrell coefficients.
