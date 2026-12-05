@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D75).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D76).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -25,6 +25,10 @@ Scope so far:
     inside its parent (D74);
   - T25: the M15 flip set, the v2.1 contact rule restored in full: the rows and interval fixtures whose label changes
     are computed, not written into the gate (D75); M15 is checked against the pinned v2.1 gate's rules 4 to 7;
+  - T14: the seven flags of each row follow the strict rule (rules.flags: set when sum_eV is strictly above the
+    threshold; no label reads a flag); R24 to R27 carry the boundary pairs 0.126 and 0.1261, 0.177 and 0.1771, off at
+    the threshold and on one step above; the non-strict reading of the two named flags (the gate's M14) changes
+    exactly R24 and R26 (D76);
   - input checks at every entry point, before any label (gate step 1; D63): TypeError for a binary64
     number or a bool; ValueError for a negative, non-finite or non-decimal value, for an unknown ordering,
     cosmology or guard bound, and for the 3x guard;
@@ -33,9 +37,8 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): flags (T14),
-sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition replay, and the handoff of
-boundaries by reference (T31, pending).
+Outside this work (later slices): sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition
+replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -978,6 +981,87 @@ def contact_flips(gate, th):
     return out
 
 
+# ---------------------------------------------------------------- T14, the flags (D76)
+
+FLAG_TEXT = re.compile(r"sum > ([0-9]+(?:\.[0-9]+)?) eV")
+FLAG_READING = ("rules.flags: a flag is set when sum_eV is strictly above its threshold; it is independent of the "
+                "disposition and never kills (D76)")
+# the four boundary rows: the sum each carries, the flag the gate names for it, and the value that flag must have
+FLAG_BOUNDARY = {"R24": ("0.126", "flag_w0wa_desy5_fc_0p126", False),
+                 "R25": ("0.1261", "flag_w0wa_desy5_fc_0p126", True),
+                 "R26": ("0.177", "flag_w0wa_fc_0p177", False),
+                 "R27": ("0.1771", "flag_w0wa_fc_0p177", True)}
+# gate M14: the two named flags with >= in place of >; the gate says that the rows which change are R24 and R26
+M14_FLAGS = ("flag_w0wa_desy5_fc_0p126", "flag_w0wa_fc_0p177")
+M14_GATE_ROWS = ["R24", "R26"]
+
+
+def flag_thresholds(gate):
+    """The seven thresholds of rules.flags, each read from its definition (the sum named in the text). The spelling in
+    the flag's name (0p126 for 0.126) must agree with its definition, or the flag is refused (D76)."""
+    out = {}
+    for name, text in gate["flags"].items():
+        found = FLAG_TEXT.search(text)
+        if found is None:
+            raise ValueError("no threshold in the definition of " + name)
+        th = dec_fraction(found.group(1))
+        spelled = Fraction(name.rsplit("_", 1)[-1].replace("p", "."))
+        if th != spelled:
+            raise ValueError("%s: the definition gives %s, the name gives %s" % (name, th, spelled))
+        out[name] = th
+    return out
+
+
+def strict_flags(s, th_by_flag):
+    """rules.flags for one sum (a Fraction): each flag is set when the sum is strictly above its threshold. No label
+    reads a flag, so a flag never kills."""
+    return {name: s > th for name, th in th_by_flag.items()}
+
+
+def check_T14(gate):
+    """T14 (D76). Returns (failures, record); nothing is written. Every flag of every row follows the strict rule. The
+    four boundary rows carry the sums the gate names, and each named flag is off at its threshold and on one step above
+    it, both as the gate tabulates them and by the rule itself. The non-strict reading of the two named flags (M14, a
+    control) changes exactly the rows the gate names."""
+    th = flag_thresholds(gate)
+    names = sorted(th)
+    fails = []
+    for r in gate["rows"]:
+        if sorted(r["flags"]) != names:
+            fails.append("%s: its flag names differ from the gate's definitions" % r["id"])
+            continue
+        want = strict_flags(dec_fraction(r["sum_eV"]), th)
+        for name in names:
+            if r["flags"][name] != want[name]:
+                fails.append("%s %s: gate says %s, the strict rule gives %s"
+                             % (r["id"], name, r["flags"][name], want[name]))
+    rows = {r["id"]: r for r in gate["rows"]}
+    boundary = {}
+    for rid, (text, name, value) in FLAG_BOUNDARY.items():
+        r = rows.get(rid)
+        if r is None or dec_fraction(r["sum_eV"]) != Fraction(text):
+            fails.append("%s does not carry the sum %s" % (rid, text))
+            continue
+        rule = strict_flags(Fraction(text), th)[name]
+        if rule != value or r["flags"][name] != value:
+            fails.append("%s %s at %s: the gate says %s, the rule gives %s, the table says %s"
+                         % (rid, name, text, r["flags"][name], rule, value))
+        boundary[rid] = {"sum_eV": text, "flag": name, "set": value}
+    changed = sorted([r["id"], name] for r in gate["rows"] for name in M14_FLAGS
+                     if (dec_fraction(r["sum_eV"]) >= th[name]) != r["flags"][name])
+    changed_rows = sorted({rid for rid, _ in changed})
+    if changed_rows != M14_GATE_ROWS:
+        fails.append("M14 control changes %s, the gate says %s" % (changed_rows, M14_GATE_ROWS))
+    record = {"reading": FLAG_READING,
+              "thresholds_eV": {name: exact_decimal(th[name]) for name in names},
+              "rows_checked": len(gate["rows"]),
+              "flags_checked": len(gate["rows"]) * len(names),
+              "boundary": boundary,
+              "M14_non_strict_changes": changed,
+              "M14_gate_rows": M14_GATE_ROWS}
+    return fails, record
+
+
 def footprint_evidence(e, spans, pts):
     """Why an edge is in the footprint: the ids of the step (ii) intervals it crosses (lo < edge < hi),
     and the ids of the fixtures whose sums lie within NEAR of it."""
@@ -1064,8 +1148,10 @@ def run_checks(gate28, gate29, mutant=None):
     fails["T28"], joint_outcomes = check_T28(gate29)
     fails["T17"], interval_outcomes = check_T17(gate29, th)
     fails["T24"], subregion_outcomes = check_T24(gate29, th)
+    fails["T14"], flag_record = check_T14(gate29)
     return fails, {"edges": edge_records, "t34_rows": t34_rows, "points": n_points, "refs": len(refs),
-                   "joints": joint_outcomes, "intervals": interval_outcomes, "subregions": subregion_outcomes}
+                   "joints": joint_outcomes, "intervals": interval_outcomes, "subregions": subregion_outcomes,
+                   "flags": flag_record}
 
 
 def build_report():
@@ -1111,7 +1197,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D75",
+        "decision": "D76",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1124,6 +1210,7 @@ def build_report():
         "intervals": rec["intervals"],
         "subregions": rec["subregions"],
         "m15": contact_flips(gate29, thresholds(gate29)),
+        "flags": rec["flags"],
         "joints": rec["joints"],
         "mutants": {m: {"kills": mutant_results[m], "expected": KILLED_BY[m],
                         "as_expected": mutant_results[m] == KILLED_BY[m]} for m in MUTANTS},
@@ -1131,7 +1218,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["T14", "T21", "T22", "M1-M42", "D53 partition replay",
+        "open_in_slice_1": ["T21", "T22", "M1-M42", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }
 

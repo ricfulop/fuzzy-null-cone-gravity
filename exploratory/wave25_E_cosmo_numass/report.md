@@ -760,3 +760,21 @@ T25 (the M15 flip set) is built. contact_flips labels every row and every interv
 - **Still open in this slice.** T14, T21, T22, M1 to M42, the D53 partition replay, and the handoff by reference (T31, pending).
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (117 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, sixteenth commit (E-cosmo D76)
+
+T14 (the flags) is built. check_T14 reads the seven flag thresholds from their definitions in the gate (rules.flags), checks that the spelling in each flag's name agrees with its definition, and then checks every flag of every row against the strict rule: a flag is set when sum_eV is strictly above its threshold. Flags never kill, and no label reads them.
+
+- **The thresholds.** The seven are 0.053, 0.0642, 0.163, 0.129, 0.126, 0.177 and 0.0586 eV (test: thresholds). Each name's spelling (0p126 for 0.126) matches its definition, and a definition that disagrees with its name raises ValueError (test: refused).
+- **Every row.** All 29 rows and their 203 flags follow the strict rule. The gate's flag values equal the rule's, so the gate has no flag to correct (test: every flag).
+- **The boundary rows.** R24 (0.126) and R26 (0.177) have their named flag off, and R25 (0.1261) and R27 (0.1771) have it on. The rule gives the same values at the four sums, computed from the rule itself and not read from the gate (test: boundary pairs). A flag that breaks the rule on R24 is caught (test: caught).
+- **M14, as a control.** With >= in place of > for the two named flags, only R24 and R26 change, as the gate's M14 says. M14 is not yet in the mutant roster; the M1 to M42 slice registers it (test: M14 control).
+- **Labels.** Flipping every flag leaves every label unchanged, so the flags do not reach a disposition (test: flipping).
+
+Results sha256 99de5cc73172bfe6f5721addc7d6dc9be71e2d48aa430042695797246c8290e4 (was 4c6b74cab918797ee515eac1f25de2c0eb08f0588c363f0e2e4d538be8e53e47). The file changes in three places: the decision field (D76), a new flags block, and T14 removed from the open list. The checks, the pair counts 218 and 232, the mutants M43 to M48 and the T34 claim are unchanged; T34_gap_claim is still FAIL, as before.
+
+Tests. test_e_cosmo_v2.py collects 102 tests (95 before): seven T14 tests. 124 pass under -W error with 0 skipped.
+
+Still open in this slice: T21, T22, M1 to M42, the D53 partition replay, and the handoff by reference (T31, pending).
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (124 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

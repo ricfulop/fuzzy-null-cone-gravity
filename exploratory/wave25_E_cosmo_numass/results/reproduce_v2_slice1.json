@@ -1,5 +1,6 @@
 {
   "checks": {
+    "T14": "PASS",
     "T17": "PASS",
     "T24": "PASS",
     "T28": "PASS",
@@ -44,7 +45,7 @@
     "reached_edges": 29,
     "references": 9
   },
-  "decision": "D75",
+  "decision": "D76",
   "edges": [
     {
       "bracket_41_hi_eV": "0.05878431004734465005886877119732399109608",
@@ -649,6 +650,56 @@
       "S_max(NO, 0.0231): nearest fixture B12 is 0.000163049977 eV away, below the printed 1.6305e-4"
     ]
   },
+  "flags": {
+    "M14_gate_rows": [
+      "R24",
+      "R26"
+    ],
+    "M14_non_strict_changes": [
+      [
+        "R24",
+        "flag_w0wa_desy5_fc_0p126"
+      ],
+      [
+        "R26",
+        "flag_w0wa_fc_0p177"
+      ]
+    ],
+    "boundary": {
+      "R24": {
+        "flag": "flag_w0wa_desy5_fc_0p126",
+        "set": false,
+        "sum_eV": "0.126"
+      },
+      "R25": {
+        "flag": "flag_w0wa_desy5_fc_0p126",
+        "set": true,
+        "sum_eV": "0.1261"
+      },
+      "R26": {
+        "flag": "flag_w0wa_fc_0p177",
+        "set": false,
+        "sum_eV": "0.177"
+      },
+      "R27": {
+        "flag": "flag_w0wa_fc_0p177",
+        "set": true,
+        "sum_eV": "0.1771"
+      }
+    },
+    "flags_checked": 203,
+    "reading": "rules.flags: a flag is set when sum_eV is strictly above its threshold; it is independent of the disposition and never kills (D76)",
+    "rows_checked": 29,
+    "thresholds_eV": {
+      "flag_fc_0p053": "0.053",
+      "flag_lcdm_degenerate_0p0642": "0.0642",
+      "flag_w0wa_degenerate_0p163": "0.163",
+      "flag_w0wa_desy5_degenerate_0p129": "0.129",
+      "flag_w0wa_desy5_fc_0p126": "0.126",
+      "flag_w0wa_fc_0p177": "0.177",
+      "flag_wcdm_desy5_degenerate_0p0586": "0.0586"
+    }
+  },
   "gate": "wave25_E_cosmo_numass_reproduce_slice1",
   "intervals": {
     "I01": {
@@ -885,7 +936,6 @@
     }
   },
   "open_in_slice_1": [
-    "T14",
     "T21",
     "T22",
     "M1-M42",

@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D75).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D76).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -752,6 +752,77 @@ def test_T25_the_default_is_the_gate_contact_rule_and_v21_is_the_other_reading(g
     s = F(101, 1000)
     assert rp.label(s, "NO", None, th) == rp.label(s, "NO", None, th, "LCDM", True, "gate") == "UNRESOLVED_CONTACT"
     assert rp.label(s, "NO", None, th, contact="v21") == "SURVIVES_OSC_LCDM"
+
+
+# ---------------------------------------------------------------- T14, the flags (D76)
+
+def test_T14_flag_thresholds_are_the_definitions_and_agree_with_the_names(gates):
+    _, gate29 = gates
+    th = rp.flag_thresholds(gate29)
+    assert sorted(th) == sorted(gate29["flags"]) and len(th) == 7
+    assert th["flag_w0wa_desy5_fc_0p126"] == F(63, 500)
+    assert th["flag_w0wa_fc_0p177"] == F(177, 1000)
+    assert th["flag_lcdm_degenerate_0p0642"] == F(321, 5000)
+
+
+def test_T14_every_flag_of_every_row_follows_the_strict_rule(gates):
+    _, gate29 = gates
+    th = rp.flag_thresholds(gate29)
+    for r in gate29["rows"]:
+        assert r["flags"] == rp.strict_flags(rp.dec_fraction(r["sum_eV"]), th), r["id"]
+    fails, _ = rp.check_T14(gate29)
+    assert fails == []
+
+
+def test_T14_R24_to_R27_are_the_boundary_pairs_off_at_the_threshold_and_on_one_step_above(gates):
+    _, gate29 = gates
+    th = rp.flag_thresholds(gate29)
+    rows = {r["id"]: r for r in gate29["rows"]}
+    assert [rp.dec_fraction(rows[k]["sum_eV"]) for k in ("R24", "R25", "R26", "R27")] == [
+        F("0.126"), F("0.1261"), F("0.177"), F("0.1771")]
+    assert rows["R24"]["flags"]["flag_w0wa_desy5_fc_0p126"] is False
+    assert rows["R25"]["flags"]["flag_w0wa_desy5_fc_0p126"] is True
+    assert rows["R26"]["flags"]["flag_w0wa_fc_0p177"] is False
+    assert rows["R27"]["flags"]["flag_w0wa_fc_0p177"] is True
+    assert rp.strict_flags(F("0.126"), th)["flag_w0wa_desy5_fc_0p126"] is False
+    assert rp.strict_flags(F("0.1261"), th)["flag_w0wa_desy5_fc_0p126"] is True
+    assert rp.strict_flags(F("0.177"), th)["flag_w0wa_fc_0p177"] is False
+    assert rp.strict_flags(F("0.1771"), th)["flag_w0wa_fc_0p177"] is True
+
+
+def test_T14_the_non_strict_reading_of_the_two_named_flags_changes_exactly_R24_and_R26(gates):
+    """M14 as a control: with >= in place of > for the two flags the gate names, only R24 and R26 change."""
+    _, gate29 = gates
+    _, record = rp.check_T14(gate29)
+    assert record["M14_non_strict_changes"] == [["R24", "flag_w0wa_desy5_fc_0p126"], ["R26", "flag_w0wa_fc_0p177"]]
+
+
+def test_T14_a_flag_that_breaks_the_strict_rule_is_caught(gates):
+    _, gate29 = gates
+    tampered = copy.deepcopy(gate29)
+    next(r for r in tampered["rows"] if r["id"] == "R24")["flags"]["flag_w0wa_desy5_fc_0p126"] = True
+    fails, _ = rp.check_T14(tampered)
+    assert "R24 flag_w0wa_desy5_fc_0p126: gate says True, the strict rule gives False" in fails
+
+
+def test_T14_a_flag_definition_that_disagrees_with_its_name_is_refused(gates):
+    _, gate29 = gates
+    tampered = copy.deepcopy(gate29)
+    text = tampered["flags"]["flag_w0wa_desy5_fc_0p126"]
+    tampered["flags"]["flag_w0wa_desy5_fc_0p126"] = text.replace("0.126", "0.127")
+    with pytest.raises(ValueError):
+        rp.flag_thresholds(tampered)
+
+
+def test_T14_flipping_every_flag_leaves_every_label_unchanged(gates):
+    """Flags are independent of the disposition and never kill: label reads no flag."""
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    flipped = copy.deepcopy(gate29)
+    for r in flipped["rows"]:
+        r["flags"] = {k: not v for k, v in r["flags"].items()}
+    for before, after in zip(gate29["rows"], flipped["rows"]):
+        assert rp.point_outcome(after, th) == rp.point_outcome(before, th), before["id"]
 
 
 def test_T16_decimal_strings_give_the_exact_labels(gates):
