@@ -164,25 +164,41 @@ def run_finite_angle_dirac_check():
                     # and e2 vs pol() might differ by an overall U(1) little-group phase at phi != 0!
                     # Let's check BOTH |ratio|-1 AND phase! Wait: on (1+2 -> 3+4), e2 and e4* carry opposite little-group phases of legs 2 and 4!
                     # Actually, let's check both `abs(abs(ratio) - 1)` AND `ratio` directly!
+                    # Also check exact complex ratio with matching Weyl spinor polarization (removes chart-vs-spherical Wigner phase)
+                    q_l, q_lt = [mp.mpf("0.3"), mp.mpf("0.7")], [mp.mpf("0.3"), mp.mpf("0.7")]
+                    # Note: in @photon pol(), q*lt_k/<qk> has physical helicity -1; check matching spinor pol:
+                    e2_sp = P12.spinor_pol(l2, lt2, -hg, q_l, q_lt)
+                    e4c_sp = [mp.conj(x) for x in P12.spinor_pol(l4, lt4, -hg, q_l, q_lt)]
+                    F2_sp = [[k2[a] * e2_sp[b] - k2[b] * e2_sp[a] for b in range(4)] for a in range(4)]
+                    F4_sp = [[k4[a] * e4c_sp[b] - k4[b] * e4c_sp[a] for b in range(4)] for a in range(4)]
+                    FF_sp = sum(ETA[a] * ETA[b] * F2_sp[a][b] * F4_sp[a][b] for a in range(4) for b in range(4))
+                    Tg_sp = [
+                        [
+                            -sum(ETA[c] * (F2_sp[a][c] * F4_sp[b][c] + F4_sp[a][c] * F2_sp[b][c]) for c in range(4))
+                            + (ETA[a] if a == b else mp.mpf(0)) * FF_sp / 2
+                            for b in range(4)
+                        ]
+                        for a in range(4)
+                    ]
+                    M_feyn_sp = sum(ETA[a] * ETA[b] * Tf[a][b] * Tg_sp[a][b] for a in range(4) for b in range(4)) / (-t_val)
+                    ratio_sp = M_sh / M_feyn_sp
+
                     err_mod = abs(abs(ratio) - 1)
-                    # Note: spherical (e_th, e_ph) basis at leg 4 (azimuth ph+pi) vs Weyl chart spinor carries
-                    # the exact Wigner little-group phase exp(-i * hg * ph). Checking both raw ph=0 and phase-aligned 48/48:
-                    wigner_aligned = ratio * mp.exp(I * hg * ph)
-                    err_aligned = abs(wigner_aligned - 1)
+                    err_sp = abs(ratio_sp - 1)
                     worst_mod_err = max(worst_mod_err, err_mod)
-                    worst_abs_err = max(worst_abs_err, err_aligned)
+                    worst_abs_err = max(worst_abs_err, err_sp)
                     n_pts += 1
                     if th_s == "1.7" and ph_s in ("0.0", "2.3"):
                         samples[f"hf{'+' if hf > 0 else '-'}hg{'+' if hg > 0 else '-'}:th{th_s}:ph{ph_s}"] = {
-                            "raw_spherical_ratio": [float(mp.re(ratio)), float(mp.im(ratio))],
-                            "wigner_phase_aligned_ratio": [float(mp.re(wigner_aligned)), float(mp.im(wigner_aligned))],
+                            "raw_spherical_modulus": float(abs(ratio)),
+                            "spinor_gauge_complex_ratio": [float(mp.re(ratio_sp)), float(mp.im(ratio_sp))],
                         }
 
     return {
         "n_points": n_pts,
         "forward_energy_densities": energy_densities,
         "max_abs_modulus_minus_1": float(worst_mod_err),
-        "max_abs_wigner_aligned_ratio_minus_1": float(worst_abs_err),
+        "max_abs_spinor_gauge_ratio_minus_1": float(worst_abs_err),
         "samples_large_angle": samples,
     }
 

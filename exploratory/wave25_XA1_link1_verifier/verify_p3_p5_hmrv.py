@@ -382,13 +382,20 @@ def verify_p5_factor16_euler_heisenberg():
             "hmrv_eq_3_61_f2_hat": "8/15",
             "factor_clash": str(Fr(32, 45) / g2_sqed_derived),
         },
+        "alberte_2012_05798_beta_check": {
+            "source": "arXiv:2012.05798v1 Eqs. (2.4)-(2.10)",
+            "spinor_QED_b3": "alpha/(360*pi*m_e^2)",
+            "scalar_QED_b3": "-alpha/(720*pi*m_e^2)",
+            "hmrv_eq_3_60_beta_hat": "-1/(180*pi)",
+            "hmrv_eq_3_61_beta_hat": "1/(360*pi)",
+            "note": "In M=2*m_e units, b3 gives beta_hat = 1/(90*pi) (spinor) and 1/(180*pi) (scalar), confirming @photon #268 factor-2 flag against HMRV (3.60)-(3.61) while g2/f2 follow M=2*m_e exactly.",
+        },
         "resolution": (
             "Exact Feynman amplitude from HMRV Eq. (1) confirms g2 = 8*(alpha1 + alpha2) and |f2| = 8*|alpha1 - alpha2|, "
-            "matching HMRV Eq. (24) (16 alpha_{1,2} = g2 +- f2) AND Table 3 (QED: 11/45, -1/15; sQED: 2/45, 1/30). "
-            "HMRV Eqs. (3.60)-(3.61) (176/45, -16/15 and 32/45, 8/15) are 16x too large because 16*alpha_i was mistakenly "
-            "substituted for g2+-f2 (forgetting the factor 1/2 in 8*(alpha1+-alpha2), plus another factor 2 or 16 = 16*(11/45)). "
-            "In the physical graviton-pole normalization I_g = -1/(MP^2 u) + g2 - ..., the correct SM electron QED value is "
-            "g2 = 11 alpha^2 / (45 m_e^4), NOT 176 alpha^2 / (45 m_e^4)."
+            "matching HMRV Eq. (24) (16 alpha_{1,2} = g2 +- f2) AND Table 3 (QED: 11/45, -1/15; sQED: 2/45, 1/30) in particle-mass M=m_e units. "
+            "HMRV Eqs. (3.60)-(3.61) (176/45, -16/15 and 32/45, 8/15) express the same coefficients in pair-threshold M = 2 m_e units "
+            "since (2 m_e / m_e)^4 = 16 (confirming @photon #182 and @osmium #261). "
+            "In @cipher's frozen M = m_e convention, G2 MUST use g2 = 11 alpha^2 / (45 m_e^4), NOT 176/45; at M = 2 m_e, (176/45) alpha^2 / M^4 equals the identical physical coupling."
         ),
     }
 
