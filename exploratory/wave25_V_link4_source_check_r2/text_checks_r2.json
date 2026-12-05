@@ -1,0 +1,28 @@
+{
+  "schema": "wave25-v-link4-r2-text-checks/v1",
+  "note": "Checks of statements made in the notes and in the reproduction table. mode found: the text, split on ' ... ', must occur in order in one saved file of the named retrieval. mode absent: the text must not occur in any saved file of the named retrieval. Matching uses the same normalisation as check_quotes_r2.py.",
+  "checks": [
+    {"id": "TC-01", "supports": "R2-02 note (the 6.3e34 yr discovery entry in the same row)", "retrieval": "RR01", "mode": "found", "text": "6.3 × 10^34 yrs (3σ discovery)"},
+    {"id": "TC-02", "supports": "R2-04 note (the 1.1e34 yr sentence is for n -> e- K+, not p -> K+ nu)", "retrieval": "RR04", "mode": "found", "text": "i.e. n → e- K+ ... The lifetime sensitivity for a 400 kt · year exposure is 1.1 × 10^34 years"},
+    {"id": "TC-03", "supports": "R2-05 note (the TDR's full-simulation wording)", "retrieval": "RR04", "mode": "found", "text": "full simulation and reconstruction"},
+    {"id": "TC-04", "supports": "R2-05 note (second TDR sentence giving 1.3e34 yr for 400 kt-yr)", "retrieval": "RR04", "mode": "found", "text": "Projecting from the current analysis of p → K+ν in the DUNE far detector"},
+    {"id": "TC-05", "supports": "R2-05 note (the only 'simplified' in the TDR is an unrelated sentence)", "retrieval": "RR04", "mode": "found", "text": "We also discuss cases where the parameterization is limited or simplified"},
+    {"id": "TC-06", "supports": "R2-11 note (the CamSpec row of arXiv:2503.14738v3 gives < 0.0642)", "retrieval": "RR08", "mode": "found", "text": "DESI BAO+CMB [Camspec] 0.3009 ± 0.0037 68.36 ± 0.29 100.96 ± 0.48 < 0.0642"},
+    {"id": "TC-07", "supports": "R2-11 note (the L-H and Plik rows give < 0.0774 and < 0.0691)", "retrieval": "RR08", "mode": "found", "text": "DESI BAO+CMB [L-H] 0.2995 ± 0.0037 68.48 ± 0.30 101.16 ± 0.49 < 0.0774 ... DESI BAO+CMB [Plik] 0.2998 ± 0.0038 68.56 ± 0.31 101.09 ± 0.50 < 0.0691"},
+    {"id": "TC-08", "supports": "R2-11 note (the text gives < 0.064 eV, 95%, DESI+CMB)", "retrieval": "RR08", "mode": "found", "text": "< 0.064 eV (95%, DESI+CMB)"},
+    {"id": "TC-09", "supports": "R2-11 note (CamSpec is the baseline likelihood)", "retrieval": "RR08", "mode": "found", "text": "baseline CamSpec likelihood"},
+    {"id": "TC-10", "supports": "R2-12 note (arXiv:2503.14738v3 gives < 0.163 eV for w0waCDM)", "retrieval": "RR08", "mode": "found", "text": "< 0.163 eV (95%, w0waCDM: DESI+CMB)"},
+    {"id": "TC-11", "supports": "R2-13 note (no Feldman-Cousins text in arXiv:2503.14738v3)", "retrieval": "RR08", "mode": "absent", "text": "Feldman"},
+    {"id": "TC-11b", "supports": "R2-13 note (no 0.053 value in arXiv:2503.14738v3)", "retrieval": "RR08", "mode": "absent", "text": "0.053"},
+    {"id": "TC-12a", "supports": "R2-18 note (no buffer stated in the paper)", "retrieval": "RR12", "mode": "absent", "text": "buffer"},
+    {"id": "TC-12b", "supports": "R2-18 note (no safety factor stated in the paper)", "retrieval": "RR12", "mode": "absent", "text": "safety"},
+    {"id": "TC-12c", "supports": "R2-18 note (no margin stated in the paper)", "retrieval": "RR12", "mode": "absent", "text": "margin"},
+    {"id": "TC-13", "supports": "R2-08 note (the table header gives bfp, 1 sigma and 3 sigma ranges)", "retrieval": "RR06", "mode": "found", "text": "bfp ±1σ 3σ range"},
+    {"id": "TC-14", "supports": "REP-07", "retrieval": "RR01", "mode": "found", "text": "for a single detector after 10 years. (a 1.9 Mton·year exposure)"},
+    {"id": "TC-15", "supports": "REP-08", "retrieval": "RR16", "mode": "found", "text": "for axions at 2.7σ, for m_a = 10^-26 eV"},
+    {"id": "TC-16", "supports": "REP-08", "retrieval": "RR16", "mode": "found", "text": "chi-squared reduced by ∆χ^2 = −7.7"},
+    {"id": "TC-17", "supports": "round-1 open item: Table XLVIII current-limit row for p -> nubar K+ (0.26 Mt-yr exposure, cited [230])", "retrieval": "RR01", "mode": "found", "text": "p → νK+ is from a 0.26 Megaton·year exposure [230]"},
+    {"id": "TC-18", "supports": "round-1 open item: the 0.7e34 yr current-limit entry printed in Table XLVIII", "retrieval": "RR01", "mode": "found", "text": "0.7×10^34"},
+    {"id": "TC-19", "supports": "round-1 open item: reference [230] is arXiv:1408.1195", "retrieval": "RR01", "mode": "found", "text": "[230] K. Abe et al. (Super-Kamiokande), Phys. Rev. D90, 072005 (2014), arXiv:1408.1195 [hep-ex]."}
+  ]
+}

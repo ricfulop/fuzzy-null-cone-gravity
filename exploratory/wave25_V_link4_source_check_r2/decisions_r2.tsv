@@ -1,0 +1,65 @@
+check_id	decision	basis
+ALL	lt_le_one_upper_class	lt and le share one upper-bound class: strictness does not change a printed limit at its printed figures (verdict_r2 docstring)
+ALL	approx_le_separate_class	a source approximate bound (approx_le, the similar-to sign) is a different class from the builder's exact le, so that pairing is a relation MISMATCH (verdict_r2 docstring; R2-17)
+ALL	not_stated_is_omitted	an identifier value not_stated counts as omitted; both sides not stated agree (design_gate.json identifier_rules)
+ALL	source_count_is_entry_count_mismatch	a source list with a different entry count is an entry_count MISMATCH; the builder's count is validated (changed in this round; no real-input verdict changes; see test_pm_entry_count_differs_is_mismatch)
+ALL	inline_segments_not_checked	[inline] segments are reported, not checked (check_quotes_r2.py); the R2-03 value depends on an inline segment (open limit)
+ALL	eq_unc_expansion	each parenthesised digit is in the last printed place of the central value (design_gate.json value_rules; R2-20)
+ALL	relation_glyph_lost	the extraction drops some relation glyphs (printed as a dot): R2-18 and the R2-19 abstract; see those checks
+ALL	restatement_not_verdict	label and wording requests (xenon simplified and full simulation; lattice sigma-level and model labels; krypton highly-motivated) are restatement requests, not verdicts
+R2-01	verdict_VERIFIED	value 2.4e34, channel, CL 90% and exposure 450 kt-yr agree with the abstract of arXiv:2010.16098v2 (saved text lines 552-586)
+R2-02	verdict_VERIFIED	7.8e34 yr is the 90% CL UL entry in TABLE I (lines 1166-1173), with the 1.9 Mton-yr one-tank exposure from the Table XLVIII lead-in (lines 13932-13933)
+R2-02	projection_not_discovery	the same row prints 6.3e34 yr as the 3 sigma discovery entry (TC-01, lines 1174-1176); the builder's 7.8e34 is the 90% CL entry, not a discovery
+R2-03	verdict_VERIFIED	the exposure of 3.8 Mton-yr over 20 years is in the saved abstract page of arXiv:2203.02029v2; the 10^35 yr value is in an inline Sec. II segment
+R2-03	inline_basis_open	the 10^35 yr sentence is in no saved file (checked against the saved abstract page); the value rests on the inline alphaXiv return; saving Sec. II would close it
+R2-04	verdict_AMBIGUOUS	the 8.7e33 to 1.1e34 range is for p -> e+ pi0 (MISMATCH on channel) and the source states no CL (AMBIGUOUS); precedence gives AMBIGUOUS
+R2-04	label_unsupported	full simulation is not supported: the TDR says reconstruction was not applied and that energy smearing simulated its effects (lines 14438-14442)
+R2-04	amended_report	the amended E1b report (c18effe0) attributes this range to p -> e+ pi0 per the earlier check; #236 as posted is scored
+R2-05	verdict_VERIFIED	1.3e34 yr at 90% CL for 40 kt over ten years (400 kt-yr), in section 6.1.2 (lines 14399-14405)
+R2-05	label_simplified	the TDR never calls this result simplified; section 6.1.5 (lines 14492-14496) says with full simulation and reconstruction (TC-03); the only simplified in the TDR is a GENIE sentence (TC-05)
+R2-05	second_sentence	Chapter 1 (lines 3464-3470) gives 1.3e34 yr for 400 kt-yr at 30% detection efficiency (TC-04); it is not the quoted sentence and is not scored separately
+R2-06	verdict_VERIFIED	3.2e34 yr at 90% CL UL for p -> nubar K+ in TABLE I (lines 1177-1181), with the 1.9 Mton-yr one-tank exposure (lines 13932-13933)
+R2-07	verdict_VERIFIED	5.9e33 yr at 90% CL for 260 kt-yr in the saved abstract of arXiv:1408.1195v1 (decoded text lines 276-284)
+R2-08	verdict_AMBIGUOUS	7.49 +0.19 -0.19 for Delta m^2_21 is printed in the IC24 block (lines 716-726); the builder omits the sigma level and the source gives the 1-sigma column
+R2-08	sigma_level_restatement	the printed 6.92 to 8.05 is the 3-sigma range; the builder should state the sigma level of the quoted uncertainty
+R2-09	verdict_AMBIGUOUS	IC24 NO values +2.513 +0.021 -0.019 (lines 737-740) match; the builder omits the sigma level
+R2-10	verdict_AMBIGUOUS	IC24 IO values -2.484 with +/-0.020 (lines 740-743) match; the builder omits the sigma level
+R2-11	verdict_VERIFIED	0.0642 eV at 95% for LCDM with DESI DR2 plus CMB in the abstract of arXiv:2503.14744 (lines 459-466), scored as posted
+R2-11	pointer_fix	arXiv:2503.14744 is Constraints on Neutrino Physics from DESI DR2 BAO and DR1 Full Shape; the DESI DR2 cosmology paper is arXiv:2503.14738v3, whose table gives < 0.0642 for CamSpec (line 5555; TC-06)
+R2-11	cmb_likelihood_pin	the builder does not pin the CMB likelihood; arXiv:2503.14738v3 gives CamSpec < 0.0642, L-H < 0.0774 and Plik < 0.0691 (TC-06, TC-07); restatement request
+R2-11	retrieval_RR08	arXiv:2503.14738v3 (RR08) was retrieved to check the pointer; this is the conditional retrieval in the frozen plan
+R2-12	verdict_AMBIGUOUS	0.163 eV at 95% for w0waCDM matches the abstract (lines 500-509); the builder omits the data set, which the source names as DESI and CMB
+R2-13	verdict_AMBIGUOUS	0.053 eV Feldman-Cousins 95% matches the abstract (lines 459-488); the builder omits the model and the data set
+R2-13	not_in_cosmology_paper	neither Feldman nor the value 0.053 occurs in arXiv:2503.14738v3 (TC-11, TC-11b)
+R2-14	verdict_AMBIGUOUS	sigma 56 meV for Euclid alone matches the abstract (lines 572-580); the builder omits the LCDM model
+R2-15	verdict_AMBIGUOUS	sigma 23 meV for Euclid plus Planck matches the abstract (lines 581-585) and the body (lines 5935-5939); the builder omits the LCDM model
+R2-16	verdict_MISMATCH	Table III labels only Cyg X-1 as conservative (lines 6642, 6647, 6681-6682); the builder's count of 5 equals all non-fiducial rows of a six-row table
+R2-16	page26	a 26 marker at line 6632 is not confirmed as this page's header or footer; no verdict depends on it
+R2-17	verdict_AMBIGUOUS	the source's approximate bound (approx_le) is a relation MISMATCH against the builder's exact le, and the regime identifier is source-silent (AMBIGUOUS); precedence gives AMBIGUOUS
+R2-17	approx_class	see ALL approx_le_separate_class; the quoted sentence does not use perturbative (the word appears at lines 841 and 1475 in other contexts)
+R2-18	verdict_UNSOURCED	no factor-2 buffer, safety or margin in the paper: the f_CD threshold is tau_sd = T_BH (lines 4934-4946); UNSOURCED means not found, not false (TC-12a to TC-12c)
+R2-19	verdict_VERIFIED	16 meV at 95% for the KSVZ model matches the abstract (lines 36-38); the Figure 1 caption (lines 181-185) states it as the 95% upper limit
+R2-19	lt_le_class	the abstract's relation glyph is lost in extraction; the source is recorded as an upper bound from the caption; if the glyph is approximate, the verdict becomes a relation MISMATCH (open limit)
+R2-20	verdict_VERIFIED	5.70(6)(4) expands to 5.70, 0.06 and 0.04 (lines 153-156); the For convenience sentence states the expansion
+R2-20	eq_unc_rule	the fraction bar of (10^12 GeV / f_a) is lost in extraction; the quote segment omits it; the value is unaffected
+R2-21	verdict_AMBIGUOUS	endpoints 0.4 and 120 neV match the abstract (lines 100-102); the abstract does not call the band a forecast
+R2-22	verdict_AMBIGUOUS	the interval 1e-32 to 1e-24 eV is the searched mass range (abstract lines 60-67: 'We search for ultra-light axions ... for axion masses'); the 95% belongs to the Omega_a h^2 limits (Table 2 caption, lines 2175-2192); the source states no CL for the interval
+R2-22	range_is_searched	the builder's allowed range is the source's searched range; restatement request
+R2-23	verdict_VERIFIED	Phys. Rev. D 102, 112011 (2020) is in the arXiv metadata of 2010.16098v2 (saved abstract page, line 157)
+R2-24	verdict_VERIFIED	1.9 Mt-yr at ten years for a single one-tank detector (Fig. 149 caption, line 12165) and the 187 kton fiducial volume (line 9952; TABLE VII, line 3144) round to the builder's 0.19 Mt
+R2-24	gate_note_correction	the frozen gate's pointer note said 188 kt; the source says 187 kt; both round to 0.19 Mt at two figures, so the verdict is unchanged
+R2-08	same_family_flag	lattice is the haiku family, the same as this verifier; flagged in the report; verdict not changed
+R2-09	same_family_flag	lattice is the haiku family, the same as this verifier; flagged in the report; verdict not changed
+R2-10	same_family_flag	lattice is the haiku family, the same as this verifier; flagged in the report; verdict not changed
+R2-11	same_family_flag	lattice is the haiku family, the same as this verifier; flagged in the report; verdict not changed
+R2-12	same_family_flag	lattice is the haiku family, the same as this verifier; flagged in the report; verdict not changed
+R2-13	same_family_flag	lattice is the haiku family, the same as this verifier; flagged in the report; verdict not changed
+R2-14	same_family_flag	lattice is the haiku family, the same as this verifier; flagged in the report; verdict not changed
+R2-15	same_family_flag	lattice is the haiku family, the same as this verifier; flagged in the report; verdict not changed
+R2-23	same_family_flag	spline is the haiku family, the same as this verifier; flagged in the report; verdict not changed
+R2-24	same_family_flag	spline is the haiku family, the same as this verifier; flagged in the report; verdict not changed
+R2-05	efficiency_stated	the same TDR section 6.1.2 sentence states a 30% signal efficiency and one background event per Mt-yr (lines 14399-14400); the post does not state them; not scored
+R2-16	six_rows	Table III has six rows: Cyg X-1 [Fid.] (line 6642), Cyg X-1 [Cnsrv.] (6647), GRS 1915+105 (6653), GRO J1655-40 (6659), LMC X-1 (6665), M33 X-7 (6671); caption lines 6680-6685; the footnote at lines 6675-6679 uses 'conservative' for an alternative Cyg X-1 age, not a row label
+R2-21	forecast_absent	the word 'forecast' does not occur in the saved text of arXiv:2203.11246v1; the Fig. 4 caption (line 835) says 'Projected sensitivity'; the abstract (lines 100-102) says 'the highly-motivated region'
+ALL	round1_hyperk_0.7e34_in_text	round-1 open item: Table XLVIII of arXiv:1805.04163v2 (lines 13954-13968) prints a current limit of 0.7e34 yr for p -> nubar K+ from a 0.26 Mt-yr exposure, citing [230] (TC-17, TC-18); [230] is arXiv:1408.1195 (TC-19, line 17480), which gives 5.9e33 yr at 260 kt-yr (R2-07); the printed value does not match its cited source; origin not established
+ALL	round1_P5_reading_corrected	round 1 read the 1.1e34 yr sentence as p -> K+ nu with no CL; the sentence is the upper end of the p -> e+ pi0 range (lines 14444-14449) or the n -> e- K+ sentence (lines 14429-14431); the p -> K+ nu limit is 1.3e34 yr at 90% CL (lines 14399-14405); round-1 files are not edited
