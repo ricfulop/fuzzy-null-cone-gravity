@@ -22,9 +22,19 @@ from toric_snf import build_trilayer_mirror_geometry, enumerate_effective_mori_c
 from verdict import VALID_OVERALL_VERDICTS, compute_verdict  # noqa: E402
 
 
+def _no_dup_pairs(pairs: list[tuple[str, object]]) -> dict:
+    out: dict = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"Duplicate JSON key: {k!r}")
+        out[k] = v
+    return out
+
+
 def _strict_load(path: pathlib.Path) -> dict:
     return json.loads(
         path.read_text(encoding="utf-8"),
+        object_pairs_hook=_no_dup_pairs,
         parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)),
     )
 

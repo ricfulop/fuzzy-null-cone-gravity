@@ -49,9 +49,19 @@ def _emit(payload: dict[str, Any]) -> None:
     sys.stdout.flush()
 
 
+def _no_dup_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"Duplicate JSON key: {k!r}")
+        out[k] = v
+    return out
+
+
 def _strict_load(path: pathlib.Path) -> Any:
     return json.loads(
         path.read_text(encoding="utf-8"),
+        object_pairs_hook=_no_dup_pairs,
         parse_constant=lambda c: (_ for _ in ()).throw(ValueError(f"Non-RFC-8259 {c} in {path}")),
     )
 
@@ -125,6 +135,7 @@ def evaluate_pfv_racetrack(
         shells.setdefault(s, []).append((q, mq))
 
     active_shells: list[dict[str, Any]] = []
+    cancelled_nonzero_shells: list[dict[str, Any]] = []
     for s in sorted(shells):
         items = shells[s]
         net_mq = sum(mq for _, mq in items)
@@ -140,10 +151,24 @@ def evaluate_pfv_racetrack(
                     "nonzero_M_dot_q_curves": nonzero_curves,
                 }
             )
+        elif nonzero_curves > 0:
+            cancelled_nonzero_shells.append(
+                {
+                    "s": s,
+                    "s_str": str(s),
+                    "nonzero_M_dot_q_curves": nonzero_curves,
+                    "curve_count_in_shell": len(items),
+                }
+            )
 
     has_racetrack = len(active_shells) >= 2
     s1_info = active_shells[0] if active_shells else None
     s2_info = active_shells[1] if len(active_shells) >= 2 else None
+    cancelled_before_s2 = (
+        [c for c in cancelled_nonzero_shells if c["s"] <= s2_info["s"]]
+        if s2_info is not None
+        else cancelled_nonzero_shells
+    )
 
     gs_by_rho: dict[str, float | None] = {}
     w0_by_rho: dict[str, float | None] = {}
@@ -189,6 +214,8 @@ def evaluate_pfv_racetrack(
         and s2_info is not None
         and (int(s1_info["net_M_dot_q"]) * int(s2_info["net_M_dot_q"]) < 0)
     )
+    s2_over_s1_str = str(s2_info["s"] / s1_info["s"]) if (s1_info is not None and s2_info is not None) else None
+    s1_over_delta_s_val = float(s1_info["s"] / (s2_info["s"] - s1_info["s"])) if (s1_info is not None and s2_info is not None and s2_info["s"] > s1_info["s"]) else None
 
     return {
         "polytope_id": poly_id,
@@ -213,6 +240,10 @@ def evaluate_pfv_racetrack(
         "s2": s2_info["s_str"] if s2_info else None,
         "s2_float": s2_info["s_float"] if s2_info else None,
         "s2_net_M_dot_q": s2_info["net_M_dot_q"] if s2_info else None,
+        "s2_over_s1": s2_over_s1_str,
+        "s1_over_delta_s": s1_over_delta_s_val,
+        "cancelled_nonzero_shells_before_s2_count": len(cancelled_before_s2),
+        "cancelled_nonzero_shells_before_s2": [c["s_str"] for c in cancelled_before_s2],
         "unweighted_opposite_sign_M_dot_q": unweighted_opp_sign,
         "delta_s": delta_s,
         "has_active_racetrack_hierarchy": has_racetrack,
@@ -451,10 +482,15 @@ def main() -> int:
             )
 
     active_racetrack_cnt = sum(1 for r in all_records if r["has_active_racetrack_hierarchy"])
+    opp_sign_cnt = sum(1 for r in all_records if r["unweighted_opposite_sign_M_dot_q"])
+    same_sign_cnt = active_racetrack_cnt - opp_sign_cnt
     all_even_cnt = sum(1 for r in all_records if r["all_even_both"])
     all_even_racetrack_cnt = sum(1 for r in all_records if r["all_even_both"] and r["has_active_racetrack_hierarchy"])
     weak_gs_racetrack_cnt = sum(1 for r in all_records if r["all_even_both"] and r["passes_weak_gs_and_small_w0"])
     weak_gs_any_parity_cnt = sum(1 for r in all_records if r["passes_weak_gs_and_small_w0"])
+    weak_gs_opp_sign_cnt = sum(1 for r in all_records if r["passes_weak_gs_and_small_w0"] and r["unweighted_opposite_sign_M_dot_q"])
+    cancelled_shell_cnt = sum(1 for r in all_records if r["cancelled_nonzero_shells_before_s2_count"] > 0)
+    non_double_harmonic_cnt = sum(1 for r in all_records if r["s2_over_s1"] == "3/2")
     max_delta_s = max(r["delta_s"] for r in all_records)
     best_all_even_recs = [r for r in all_records if r["all_even_both"] and r["best_w0_in_rho_scan"] is not None]
     best_all_even_w0 = min((r["best_w0_in_rho_scan"] for r in best_all_even_recs), default=None)
@@ -483,10 +519,15 @@ def main() -> int:
             "total_pfvs_evaluated": len(all_records),
             "all_even_pfvs": all_even_cnt,
             "mixed_parity_pfvs": len(all_records) - all_even_cnt,
-            "active_racetrack_count": active_racetrack_cnt,
+            "geometric_two_shell_hierarchies": active_racetrack_cnt,
+            "opposite_sign_unweighted_hierarchies": opp_sign_cnt,
+            "same_sign_unweighted_hierarchies": same_sign_cnt,
             "all_even_active_racetrack_count": all_even_racetrack_cnt,
             "weak_gs_all_even_racetrack_count": weak_gs_racetrack_cnt,
             "weak_gs_any_parity_racetrack_count": weak_gs_any_parity_cnt,
+            "weak_gs_opposite_sign_unweighted_count": weak_gs_opp_sign_cnt,
+            "cancelled_nonzero_shells_before_s2_pfvs": cancelled_shell_cnt,
+            "genuine_sub_2x_exponential_hierarchies": non_double_harmonic_cnt,
             "max_delta_s": max_delta_s,
             "best_all_even_w0_est": best_all_even_w0,
         },

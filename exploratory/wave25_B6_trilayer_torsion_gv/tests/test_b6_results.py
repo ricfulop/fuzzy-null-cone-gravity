@@ -15,9 +15,19 @@ if str(ROOT) not in sys.path:
 from reproduce import verify_committed_outputs  # noqa: E402
 
 
+def _no_dup_pairs(pairs: list[tuple[str, object]]) -> dict:
+    out: dict = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"Duplicate JSON key: {k!r}")
+        out[k] = v
+    return out
+
+
 def _strict_load(path: pathlib.Path) -> dict:
     return json.loads(
         path.read_text(encoding="utf-8"),
+        object_pairs_hook=_no_dup_pairs,
         parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)),
     )
 
@@ -71,20 +81,45 @@ def test_b6_results_and_separation_witnesses() -> None:
     assert sc["weak_gs_all_even_racetrack_count"] == 0
     assert sc["weak_gs_any_parity_racetrack_count"] == 2
     assert sc["weak_gs_opposite_sign_unweighted_count"] == 2
+    assert sc["cancelled_nonzero_shells_before_s2_pfvs"] == 3
+    assert sc["genuine_sub_2x_exponential_hierarchies"] == 4
 
     recs = res["witness_records"]
     assert recs[1]["all_even_both"] is True and recs[1]["Q_PFV"] == "12"
     assert recs[29]["all_even_both"] is True and recs[29]["passes_weak_gs_and_small_w0"] is False
     assert recs[29]["unweighted_opposite_sign_M_dot_q"] is False
+    assert recs[29]["s2_over_s1"] == "2" and recs[29]["cancelled_nonzero_shells_before_s2_count"] == 0
     assert abs(recs[29]["best_w0_in_rho_scan"] - 1.0 / 30.0) < 1e-12
+    for idx in (15, 16, 62):
+        assert recs[idx]["cancelled_nonzero_shells_before_s2_count"] == 1
+        assert recs[idx]["s2_over_s1"] == "3"
     for idx in (8, 34, 35, 36, 63):
         assert recs[idx]["passes_weak_gs_and_small_w0"] is False
         assert recs[idx]["unweighted_opposite_sign_M_dot_q"] is False
+        assert recs[idx]["s2_over_s1"] == "2"
     for idx in (68, 69):
         assert recs[idx]["all_even_both"] is False and recs[idx]["passes_weak_gs_and_small_w0"] is True
         assert recs[idx]["unweighted_opposite_sign_M_dot_q"] is True
+        assert recs[idx]["s2_over_s1"] == "3/2"
+        assert abs(recs[idx]["s1_over_delta_s"] - 2.0) < 1e-12
+        assert recs[idx]["cancelled_nonzero_shells_before_s2_count"] == 0
         assert recs[idx]["gs_by_rho"]["rho_10"] < 0.25
         assert abs(recs[idx]["w0_est_by_rho"]["rho_10"] - 8.230452674897119e-5) < 1e-12
+
+
+def test_strict_load_rejects_duplicate_keys_and_nan(tmp_path: pathlib.Path) -> None:
+    import pytest
+    import run_b6
+
+    dup = tmp_path / "dup.json"
+    dup.write_text('{"a": 1, "a": 2}', encoding="utf-8")
+    nanf = tmp_path / "nan.json"
+    nanf.write_text('{"a": NaN}', encoding="utf-8")
+    for loader in (_strict_load, run_b6._strict_load):
+        with pytest.raises(ValueError, match="Duplicate"):
+            loader(dup)
+        with pytest.raises(ValueError):
+            loader(nanf)
 
 
 def test_krypton_1141_two_exponential_saddle_exact() -> None:

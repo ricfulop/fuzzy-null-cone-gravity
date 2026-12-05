@@ -21,9 +21,19 @@ import run_b6  # noqa: E402
 from verdict import compute_verdict  # noqa: E402
 
 
+def _no_dup_pairs(pairs: list[tuple[str, object]]) -> dict:
+    out: dict = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"Duplicate JSON key: {k!r}")
+        out[k] = v
+    return out
+
+
 def _strict_load(path: pathlib.Path) -> dict:
     return json.loads(
         path.read_text(encoding="utf-8"),
+        object_pairs_hook=_no_dup_pairs,
         parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)),
     )
 
@@ -133,6 +143,8 @@ def rebuild_outputs() -> dict:
     weak_all_even = sum(1 for r in all_records if r["all_even_both"] and r["passes_weak_gs_and_small_w0"])
     weak_any = sum(1 for r in all_records if r["passes_weak_gs_and_small_w0"])
     weak_opp_sign = sum(1 for r in all_records if r["passes_weak_gs_and_small_w0"] and r["unweighted_opposite_sign_M_dot_q"])
+    cancelled_shell_cnt = sum(1 for r in all_records if r["cancelled_nonzero_shells_before_s2_count"] > 0)
+    non_double_harmonic_cnt = sum(1 for r in all_records if r["s2_over_s1"] == "3/2")
     max_ds = max(r["delta_s"] for r in all_records)
     best_all_even_w0 = min(
         (r["best_w0_in_rho_scan"] for r in all_records if r["all_even_both"] and r["best_w0_in_rho_scan"] is not None),
@@ -169,6 +181,8 @@ def rebuild_outputs() -> dict:
             "weak_gs_all_even_racetrack_count": weak_all_even,
             "weak_gs_any_parity_racetrack_count": weak_any,
             "weak_gs_opposite_sign_unweighted_count": weak_opp_sign,
+            "cancelled_nonzero_shells_before_s2_pfvs": cancelled_shell_cnt,
+            "genuine_sub_2x_exponential_hierarchies": non_double_harmonic_cnt,
             "max_delta_s": max_ds,
             "best_all_even_w0_est": best_all_even_w0,
         },
