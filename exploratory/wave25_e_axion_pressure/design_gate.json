@@ -1,0 +1,19 @@
+{
+  "schema": "wave25-e-axion-pressure/v1",
+  "baseline": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "scope": "Collisionless isotropic equal-mass daughters from nonrelativistic two-body decay, negligible daughter backreaction, prescribed radiation and matter power-law FRW histories over production, and a late evaluation epoch.",
+  "source": "https://www.alphaxiv.org/pdf/2505.22775?page=3",
+  "backgrounds": {"radiation": [1, 2], "matter": [2, 3]},
+  "max_one_minus_three_w": [0.01, 0.1],
+  "steps": [256, 512],
+  "decay_time_endpoints": [24, 32],
+  "bisection_steps": 42,
+  "maximum_cutoff_disagreement": 1e-8,
+  "controls": {
+    "massless": "Pressure equals one third of energy.",
+    "single_momentum": "Exact cutoff q=sqrt(epsilon/(1-epsilon)) when p is fixed to the momentum from one lifetime.",
+    "decay_moment": "For a=t^alpha and m=0 the full spectrum energy moment equals Gamma(1+alpha).",
+    "finite_mass": "The energy correction relative to true energy is bounded above by 1-3w."
+  },
+  "verdict": "Compare the 4 spectral mass cutoffs to the single-momentum controls. Require step and tail cutoff disagreement below 1e-8. These tolerances address a background pressure proxy. Gate 5 remains OPEN."
+}
