@@ -161,6 +161,7 @@ class Guard:
         self.max_peak = 0.0
         self.min_available = None
         self.last_available = None     # the MemAvailable reading that passed the gate before the current chunk (S-6)
+        self.last_load = None          # the load1 reading that passed the gate before the current chunk (M-1, as S-6)
         self.max_load = None
         self.events = []
 
@@ -195,6 +196,7 @@ class Guard:
             if not math.isfinite(load):
                 self.events.append({"event": "load-unreadable", "detail": "non-finite reading", "attempt": attempt})
                 return "LOAD-UNREADABLE"
+            self.last_load = load
             self.max_load = load if self.max_load is None else max(self.max_load, load)
             if load <= LOAD_LIMIT:
                 return "ok"
@@ -441,7 +443,7 @@ def run_chain(spec, env):
         meta = {"start": spec["name"], "chunk": index, "sweeps_to": chain.sweep,
                 "cpu_chunk_s": chunk_cpu, "cpu_total_s": cpu_now, "h": chain.h,
                 "accepted_warm": chain.accepted_warm, "rng_state": chain.rng.bit_generator.state,
-                "mem_available_bytes": env.guard.last_available, "load1": env.guard.read_load(),
+                "mem_available_bytes": env.guard.last_available, "load1": env.guard.last_load,
                 "ru_maxrss_bytes": env.guard.max_peak,
                 "estimate_bytes": env.guard.estimate, "threads": 4, "fields": list(ROW_FIELDS),
                 "spec": {key: spec[key] for key in ("n", "seed", "init", "h0", "sidecar", "cpu_budget", "sweep_limit")}}
@@ -675,11 +677,15 @@ def host_gate(env):
     return env.guard.load_ok()
 
 
+AMENDMENTS = ("pilot/amendment_1.json (4e9b647)", "pilot/amendment_2.json", "pilot/amendment_3.json",
+              "pilot/amendment_4.json")
+
+
 def main(env=None):
     env = env or Env(os.environ.get("PILOT_OUT") or os.path.join(HERE, "runs"))
     specs = start_specs()
     results = {"lane": "wave25_D_su5_readiness/pilot", "gate": "pilot/design_gate.json (bedd0ae)",
-               "amendments": ["pilot/amendment_1.json (4e9b647)", "pilot/amendment_2.json"],
+               "amendments": list(AMENDMENTS),
                "host": host_record(), "code_sha256": code_hashes(), "guards": None}
     gate = host_gate(env)
     if gate != "ok":

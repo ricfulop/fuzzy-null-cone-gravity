@@ -20,13 +20,14 @@ def normalized_matrices(x, basis):
     """Ten Hermitian matrices X_mu = A_mu / R with R^2 = sum_mu Tr(A_mu^2) / N.
 
     x has shape (10, d) and basis has shape (d, N, N) and is orthonormal under Tr. N is read from the basis
-    (the pilot runs N = 5). A zero configuration has no radius and is refused, not divided by zero.
+    (the pilot runs N = 5). A zero or non-finite configuration has no finite positive radius and is refused,
+    not divided (amendment 4, M-3).
     """
     n = basis.shape[1]
-    matrices = np.einsum("ia,abc->ibc", x, basis)
     r_squared = float(np.sum(x * x)) / float(n)
-    if not r_squared > 0.0:
-        raise ValueError("zero radius: the normalized matrices X_mu = A_mu / R are undefined")
+    if not (np.isfinite(r_squared) and r_squared > 0.0):
+        raise ValueError("zero or non-finite radius: the normalized matrices X_mu = A_mu / R are undefined")
+    matrices = np.einsum("ia,abc->ibc", x, basis)
     radius = float(np.sqrt(r_squared))
     return matrices / radius, radius
 

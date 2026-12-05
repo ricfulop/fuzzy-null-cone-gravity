@@ -181,6 +181,11 @@ def finite_number(value):
     return math.isfinite(float(value))
 
 
+def valid_snr(value):
+    """An SNR is |mean| / sd, so it is a finite real number >= 0. Anything else is undefined (amendment 4, I10)."""
+    return finite_number(value) and float(value) >= 0.0
+
+
 def malformed_starts(starts):
     """The reason the start records cannot be read as the frozen types, or None."""
     if not isinstance(starts, dict) or set(starts) != set(REQUIRED_STARTS):
@@ -223,8 +228,8 @@ def decide(*, preflight_pass, regression_pass, starts, agree_pass):
     diagnostics = []
     for name in REQUIRED_STARTS:
         record = starts[name]
-        if not finite_number(record["snr_min"]):
-            diagnostics.append(f"{name}: SNR undefined at the measured precision")
+        if not valid_snr(record["snr_min"]):
+            diagnostics.append(f"{name}: SNR undefined or outside [0, inf) at the measured precision")
         if not record["ward_pass"]:
             diagnostics.append(f"{name}: Ward identity outside 3 SE of {WARD_TARGET_N5:g}")
         if not record["numerical_pass"]:

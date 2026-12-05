@@ -156,6 +156,15 @@ def test_zero_configuration_is_refused_not_divided():
         sc.normalized_matrices(np.zeros((10, D)), BASIS)
 
 
+def test_non_finite_configuration_is_refused_not_divided():
+    # basalt #1598, minor 4: +inf passed the zero-radius guard and produced radius = inf (M-3).
+    for value in (float("inf"), float("-inf"), float("nan")):
+        x = random_x(9)
+        x[4, 7] = value
+        with pytest.raises(ValueError):
+            sc.normalized_matrices(x, BASIS)
+
+
 def test_aggregate_with_zero_denominator_keeps_additive_sums_and_nulls_c():
     # P3-F2 (no ZeroDivisionError) and P3-F4 (additive sums kept, ratio null)
     rows = np.vstack([sc.sidecar_row(random_x(11), BASIS, 1.0), sc.sidecar_row(random_x(12), BASIS, -1.0)])

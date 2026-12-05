@@ -261,6 +261,18 @@ def test_boolean_snr_is_undefined():
     assert verdict == "INCOMPLETE"
 
 
+def test_negative_snr_is_outside_the_domain_and_incomplete():
+    # M-4 / I10: an SNR is |mean| / sd >= 0, so -10 is malformed and is not a PILOT-NO-GO.
+    verdict, reasons = _decide({"spread": _start(snr_min=-10.0), "near_commuting": _start()})
+    assert verdict == "INCOMPLETE"
+    assert any("outside [0, inf)" in reason for reason in reasons)
+
+
+def test_zero_snr_is_a_valid_no_go_not_undefined():
+    verdict, _ = _decide({"spread": _start(snr_min=0.0), "near_commuting": _start()})
+    assert verdict == "PILOT-NO-GO"
+
+
 def test_string_or_non_bool_gates_are_refused():
     for key in ("qualifies", "ward_pass", "numerical_pass", "mobility_pass"):
         starts = {"spread": _start(**{key: "False"}), "near_commuting": _start()}

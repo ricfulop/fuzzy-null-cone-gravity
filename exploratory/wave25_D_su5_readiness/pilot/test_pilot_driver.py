@@ -529,6 +529,52 @@ def test_host_gate_checks_load_as_well_as_memory():
     assert rp.host_gate(ok_env) == "ok"
 
 
+def test_gate_caches_the_load_it_admitted():
+    # basalt #1598, minor 2: the chunk metadata re-read the host outside load_ok()'s try/except (M-1).
+    guard = rp.Guard(read_mem=lambda: 1e12, read_load=lambda: 2.5, sleep=lambda seconds: None)
+    assert guard.load_ok() == "ok"
+    assert guard.last_load == 2.5
+
+
+def test_metadata_load1_is_the_gate_reading_and_is_never_reread(tmp_path):
+    # M-1: a one-shot reader answers the gate once and raises on any later call. The chunk metadata must
+    # use the cached gate reading, so the run completes and records 3.25.
+    answers = iter([3.25])
+
+    def one_shot_load():
+        try:
+            return next(answers)
+        except StopIteration:
+            raise OSError("loadavg is unreadable after the gate")
+
+    out = fresh_dir("meta_load_cached")
+    ticks = {"t": 0.0}
+
+    def clock():
+        ticks["t"] += 0.05
+        return ticks["t"]
+
+    lines = []
+    env = rp.Env(out, clock=clock, sleep=lambda seconds: None, read_mem=lambda: 1e12,
+                 read_load=one_shot_load, peak=lambda: 1e8, emit=lines.append)
+    spec = {"name": "meta_load", "n": 2, "seed": 37, "init": "spread", "h0": 0.08, "sidecar": False,
+            "cpu_budget": None, "sweep_limit": 3, "tau_check": False}
+    result = rp.run_chain(spec, env)
+    assert result["status"] != "LOAD-UNREADABLE"
+    assert result["chunks"] == 1
+    with np.load(os.path.join(out, env.manifest["chunks"][0]["file"]), allow_pickle=False) as data:
+        meta = json.loads(data["metadata"].item())
+    assert meta["load1"] == 3.25
+
+
+def test_provenance_lists_every_amendment_on_disk():
+    # M-2: amendment_3.json was missing from results["amendments"].
+    listed = sorted(entry.split(" ")[0] for entry in rp.AMENDMENTS)
+    on_disk = sorted("pilot/" + name for name in os.listdir(HERE)
+                     if name.startswith("amendment_") and name.endswith(".json"))
+    assert listed == on_disk
+
+
 def _wired_main(monkeypatch, out, spread_status="COMPLETE", regression_shift=0.0):
     """main() end to end with only the two compute calls stubbed: the N = 5 pre-flight and the chains."""
     env = rp.Env(out, clock=lambda: 0.0, sleep=lambda seconds: None, read_mem=lambda: 1e12,
