@@ -53,25 +53,42 @@ def competing_pole_rho(lam, z0):
     return abs(z12 - z0) / abs(z0)
 
 
+def refs(lam, lt):
+    """Polarization reference of leg k is leg k + 2 (@argon #4589, @helix #4614). Under [3,1> the brackets that enter
+    the polarization denominators, [13], [24], <13>, <24>, are z-independent and nonzero at z0. The s12-style
+    choice k + 1 divides by [2 3^](z)^2 and <1^ 4>(z)^2, which both vanish at z0. The pole is gauge-invariant, but
+    that choice loses about 17 digits at dps 30 with rel_r = 1e-5 (measured by @helix)."""
+    return [(lam[(k + 2) % 4], lt[(k + 2) % 4]) for k in range(4)]
+
+
+def ref_denominators(lam, lt, ref_list):
+    """|denominator| of each external polarization: [k r] for negative helicity, <r k> for positive."""
+    return [abs(B.ang(lt[k], ref_list[k][1])) if HELS[k] < 0 else abs(B.ang(ref_list[k][0], lam[k])) for k in range(4)]
+
+
 def cuts(L, Lt, lP, ltP):
-    """Minimal and beta (beta = 1) cuts on <14> = 0: sum over internal photon helicity h of left(1, 4, -P^h) x
-    right(3, 2, +P^-h). -P uses the kit continuation |-p> = i|p>, |-p] = i|p] (D77)."""
+    """Minimal, beta-linear and beta^2 (beta = 1) cuts on <14> = 0: sum over internal photon helicity h of
+    left(1, 4, -P^h) x right(3, 2, +P^-h). -P uses the kit continuation |-p> = i|p>, |-p] = i|p] (D77)."""
     lm_, mt = [1j * x for x in lP], [1j * x for x in ltP]
-    cmin, cbeta = mp.mpc(0), mp.mpc(0)
+    cmin, cbeta1, cbeta2 = mp.mpc(0), mp.mpc(0), mp.mpc(0)
     for h in (1, -1):
         lm = B.m3_safe(["g", "h", "g"], [HELS[0], HELS[3], h], [L[0], L[3], lm_], [Lt[0], Lt[3], mt])
         rm = B.m3_safe(["g", "h", "g"], [HELS[2], HELS[1], -h], [L[2], L[1], lP], [Lt[2], Lt[1], ltP])
         cmin += lm * rm
         lb = m3_beta_kit((HELS[0], h, HELS[3]), [L[0], lm_, L[3]], [Lt[0], mt, Lt[3]])
         rb = m3_beta_kit((HELS[2], -h, HELS[1]), [L[2], lP, L[1]], [Lt[2], ltP, Lt[1]])
-        cbeta += lb * rb
-    return cmin, cbeta
+        cbeta1 += lm * rb + lb * rm
+        cbeta2 += lb * rb
+    return cmin, cbeta1, cbeta2
 
 
-def grade(r0, dplus, dminus, cbeta, tol=mp.mpf(10) ** -20):
-    """Pass: beta^0 ratio +1 (signed) and both beta shifts of the residue below tol relative to R(0), with a zero beta
-    cut; a NaN anywhere fails (comparisons with NaN are False)."""
-    return {"pass_1e-20": bool(abs(r0 - 1) < tol and dplus < tol and dminus < tol and cbeta == 0)}
+def grade(r0, dplus, dminus, cbeta1, cbeta2, tol=None):
+    """Pass: beta^0 ratio +1 (signed) and both beta shifts of the residue in [0, tol) relative to R(0), with zero
+    beta-linear and beta^2 cuts; a NaN anywhere fails (comparisons with NaN are False). tol is built at call time, so
+    it carries the caller's precision (@argon #4589)."""
+    tol = mp.mpf(10) ** -20 if tol is None else tol
+    return {"pass_1e-20": bool(abs(r0 - 1) < tol and 0 <= dplus < tol and 0 <= dminus < tol and cbeta1 == 0
+                               and cbeta2 == 0)}
 
 
 def build(dps=30, seed=11, rel_r="1e-5"):
@@ -81,9 +98,6 @@ def build(dps=30, seed=11, rel_r="1e-5"):
     lam, lt = K.spinors_mp(*CB.kinematics(random.Random(seed)))
     sp = ("g", "h", "g", "h")
     z0, kin, dsdz = pole(lam, lt)
-
-    def refs(a, b):
-        return [(a[(k + 1) % 4], b[(k + 1) % 4]) for k in range(4)]
     L, Lt = kin(z0)
     lP, ltP = B.factor_angle(L, Lt, 0, 3)
     R = {}
@@ -95,7 +109,7 @@ def build(dps=30, seed=11, rel_r="1e-5"):
             return E.amplitude_ext(B.externals(sp, HELS, a, t, refs(a, t)))
         R[b] = B.residue(amp, z0, abs(z0) * mp.mpf(rel_r), N=8)
     E.BETA = mp.mpf(0)
-    cmin, cbeta = cuts(L, Lt, lP, ltP)
+    cmin, cbeta1, cbeta2 = cuts(L, Lt, lP, ltP)
     r0 = R[0] * -8 / (cmin / dsdz)
     dplus, dminus = abs(R[1] - R[0]) / abs(R[0]), abs(R[-1] - R[0]) / abs(R[0])
     return {"unit": "A3b G0b: beta-split second photon-pole residue (elastic, s14) vs kit cuts", "dps": dps,
@@ -105,10 +119,12 @@ def build(dps=30, seed=11, rel_r="1e-5"):
             "beta0_ratio_real": mp.nstr(mp.re(r0), 25), "beta0_ratio_imag": mp.nstr(mp.im(r0), 5),
             "beta0_ratio_minus_1_abs": mp.nstr(abs(r0 - 1), 5),
             "beta_plus1_shift_rel": mp.nstr(dplus, 5), "beta_minus1_shift_rel": mp.nstr(dminus, 5),
-            "beta_cut_abs": mp.nstr(abs(cbeta), 5),
+            "beta_linear_cut_abs": mp.nstr(abs(cbeta1), 5), "beta2_cut_abs": mp.nstr(abs(cbeta2), 5),
+            "polarization_refs": "leg k -> leg k + 2 (z-independent denominators)",
+            "ref_denominator_min_abs": mp.nstr(min(ref_denominators(L, Lt, refs(L, Lt))), 5),
             "scope": "s14 photon pole of the elastic configuration: minimal factorization with ratio +1 and no beta "
                      "residue (no equal-helicity vertex on either side); measures no beta coupling",
-            **grade(r0, dplus, dminus, cbeta)}
+            **grade(r0, dplus, dminus, cbeta1, cbeta2)}
 
 
 def parse_args(argv):
