@@ -2170,6 +2170,22 @@ def test_axion_mass_coupling_pairs_are_checked_within_rows_and_immediate_collect
             "m_a_eV": "6.5e-13",
             "group": {"records": [{"coupling_GeV": "1e16"}]},
         },
+        {
+            "records": [
+                {
+                    "coupling_GeV": "1e16",
+                    "group": {"records": [{"m_a_eV": "6.5e-13"}]},
+                }
+            ]
+        },
+        {
+            "records": [
+                {
+                    "m_a_eV": "6.5e-13",
+                    "group": {"records": [{"coupling_GeV": "1e16"}]},
+                }
+            ]
+        },
     ],
     ids=[
         "f-gev-does-not-activate-special-pair",
@@ -2178,12 +2194,24 @@ def test_axion_mass_coupling_pairs_are_checked_within_rows_and_immediate_collect
         "weak-parent-is-not-paired-into-note-metadata",
         "weak-parent-does-not-cross-group-dict",
         "axion-mass-does-not-cross-group-dict",
+        "weak-parent-does-not-cross-group-below-record-list",
+        "axion-mass-does-not-cross-group-below-record-list",
     ],
 )
 def test_documented_weak_pair_and_grouping_limits_remain_accepted(payload: dict) -> None:
     document = synthetic_candidate()
     parameters = document["candidate"]["parameters"]
     parameters["payload"] = payload
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(parameters)
+    validate_document(document)
+
+
+def test_parent_weak_pair_does_not_synthesize_a_spectrum_note_ledger() -> None:
+    document = synthetic_candidate()
+    parameters = document["candidate"]["parameters"]
+    parameters["mass"] = "0.938"
+    parameters["coupling_GeV"] = "1e16"
+    parameters["axiverse_spectrum_note"] = {"status": "single_scalar"}
     document["candidate"]["parameter_set_sha256"] = _parameter_digest(parameters)
     validate_document(document)
 
