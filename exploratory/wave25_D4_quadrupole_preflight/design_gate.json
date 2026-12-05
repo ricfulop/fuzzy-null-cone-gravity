@@ -43,7 +43,7 @@
       "ordering": "anchored phase first, followed by the six upper-triangle Q_ab(p) entries in grid order; pairs (00,01,02,11,12,22).",
       "sample_id": "global sweep index within each start; retain post-burn numerical_failure=0 rows only.",
       "block_id": "Assign during final aggregation with B=max(50, ceil(20*tau_max)) post-burn measurements per block; tau_max is the largest integrated autocorrelation time for that start. Never assign during sampling.",
-      "phase_weight_envelope_guard": "Before applying the pairwise envelope, require every included w_i to be finite and |w_i|<=1+1e-8; invalid phase rows are flagged and do not receive an envelope pass.",
+      "phase_weight_envelope_guard": "Before applying the pairwise envelope, require every included w_i to be finite and |w_i|<=1+1e-8. For D3 paired exports, join each serialized D4 block to the D5 block with the same block_id, require equal positive counts and n_invalid==0 for every contributing block, and require this for all contributing blocks in the pooled check. Invalid rows or blocks do not receive an envelope pass.",
       "aggregation_fields": ["count", "D", "U_plus", "U_minus", "M"],
       "complex_serialization": "Store each complex sum as [Re, Im]."
     },

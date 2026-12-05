@@ -73,6 +73,14 @@ def validate_gate(gate: dict) -> None:
     phase_guard = momentum["sidecar_layout"]["phase_weight_envelope_guard"]
     if "finite" not in phase_guard or "|w_i|<=1+1e-8" not in phase_guard:
         raise ValueError("phase-weight envelope guard changed")
+    if (
+        "D3 paired exports" not in phase_guard
+        or "same block_id" not in phase_guard
+        or "equal positive counts" not in phase_guard
+        or "n_invalid==0" not in phase_guard
+        or "pooled check" not in phase_guard
+    ):
+        raise ValueError("D3 D4/D5 block-validity gate changed")
     if "Tr(exp(i p X_3) {X_a,X_b})/(2N)" not in momentum["operator_W"]:
         raise ValueError("fixed-plane insertion changed")
     prior = gate["prior_D4_synthetic_controls"]
