@@ -1756,6 +1756,34 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
             "b8b_73mode_bhsr_ledger.json",
         ),
         (
+            "bhsr_rows",
+            [{"m_a_GeV": "6.5e-22", "f_a_GeV": "1e16"}],
+        ),
+        (
+            "bhsr_grid",
+            {"masses_eV": ["6.5e-13", "1e-12"], "couplings_GeV": ["1e16", "1e16"]},
+        ),
+        (
+            "payload",
+            {
+                "mode_1": {
+                    "tau_a": "50",
+                    "instanton": {"instanton_prefactor_GeV": "1e16"},
+                }
+            },
+        ),
+        (
+            "payload",
+            {"tau_a": "50", "sub": {"instanton_prefactor_GeV": "1e16"}},
+        ),
+        (
+            "payload",
+            {
+                "mode_a": {"mass": "6.5e-13", "coupling_GeV": "1e16"},
+                "mode_b": {"mass": "7.0e-13", "coupling_GeV": "2e16"},
+            },
+        ),
+        (
             "payload",
             {"f_pert_GeV": "1e16", "modes": [{"m_a_eV": "6.5e-13"}]},
         ),
@@ -1782,8 +1810,9 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
     ids=[
         "singleton-row", "mixed-rows", "fa-alias", "dict-of-dicts", "neutral-axions",
         "singleton-neutral-axions", "neutral-nested-record", "ma-fa-alias", "ledger-columns",
-        "ledger-path-string", "parent-child-row", "split-nested-fields", "log10-fields", "columnar-fields",
-        "tau-instanton",
+        "ledger-path-string", "ma-gev-fa-alias", "plural-columnar-alias", "split-tau-instanton-row",
+        "split-tau-instanton-parent", "named-mode-dicts", "parent-child-row",
+        "split-nested-fields", "log10-fields", "columnar-fields", "tau-instanton",
     ],
 )
 def test_surviving_aggregate_rejects_unreplayed_bhsr_mode_shapes(field: str, payload: object) -> None:
@@ -1813,6 +1842,16 @@ def test_surviving_aggregate_rejects_unreplayed_bhsr_mode_shapes(field: str, pay
             "b8b_73mode_bhsr.json",
             "BHSR 73mode table including mode72.",
         ),
+        (
+            "b8b_73mode_bhsr_catalog",
+            "b8b_73mode_bhsr_catalog.json",
+            "All 73 BHSR modes survive day 0 without screening.",
+        ),
+        (
+            "unreplayed_73_modes",
+            "unreplayed_73_modes.json",
+            "Unreplayed multi-mode dataset.",
+        ),
     ],
 )
 def test_corridor_evidence_ledger_reference_cannot_support_survival(
@@ -1835,6 +1874,65 @@ def test_corridor_evidence_ledger_reference_cannot_support_survival(
     )
     with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
         validate_document(document)
+
+
+def test_candidate_table_artifact_cannot_support_survival() -> None:
+    document = synthetic_candidate()
+    axiverse = next(
+        corridor
+        for corridor in document["corridors"]
+        if corridor["corridor_id"] == "axiverse_fa_and_superradiance"
+    )
+    axiverse["evidence"].append(
+        {
+            "kind": "peer_artifact",
+            "identifier": "bhsr_table_73",
+            "locator": "candidate-table.json",
+            "claim": "Candidate axiverse table.",
+            "sha256": "a" * 64,
+        }
+    )
+    with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
+        validate_document(document)
+
+
+def test_literature_table_and_isocurvature_evidence_are_not_mode_ledgers() -> None:
+    document = synthetic_candidate()
+    axiverse = next(
+        corridor
+        for corridor in document["corridors"]
+        if corridor["corridor_id"] == "axiverse_fa_and_superradiance"
+    )
+    axiverse["evidence"].append(
+        {
+            "kind": "primary_literature",
+            "identifier": "bhsr_table_2_single_mode",
+            "locator": "paper/table-2",
+            "claim": "Published BHSR Table 2 gives the stellar bounds for this single axion mode.",
+        }
+    )
+    axiverse["evidence"].append(
+        {
+            "kind": "primary_literature",
+            "identifier": "bhsr_table_2_stellar_mass",
+            "locator": "paper/table-2",
+            "claim": "Published BHSR Table 2 gives stellar mass bounds.",
+        }
+    )
+    isocurvature = next(
+        corridor
+        for corridor in document["corridors"]
+        if corridor["corridor_id"] == "primordial_r_and_axion_isocurvature"
+    )
+    isocurvature["evidence"].append(
+        {
+            "kind": "primary_literature",
+            "identifier": "planck_axion_isocurvature_bound",
+            "locator": "paper/isocurvature-bound",
+            "claim": "Planck axion isocurvature power spectrum bound is satisfied.",
+        }
+    )
+    validate_document(document)
 
 
 def test_axiverse_corridor_ledger_evidence_caps_compatible_status() -> None:
@@ -1880,7 +1978,10 @@ def test_axiverse_model_metadata_does_not_look_like_a_mode_ledger() -> None:
     parameters["axiverse_model"] = {"family": "single_field_kklt"}
     parameters["axiverse_model_metadata"] = {"family": "single_field_kklt", "mode_id": 1}
     parameters["axiverse_axion_note"] = {"text": "single-field model note"}
+    parameters["axiverse_spectrum_note"] = {"status": "single_scalar"}
     parameters["neutrino_note"] = {"mass_eV": "0.05", "coupling_GeV": "1e16"}
+    parameters["mass"] = "0.938"
+    parameters["coupling_GeV"] = "1e16"
     parameters["axiverse_subcorridors"]["bhsr"]["axion_note"] = {"text": "scalar model note"}
     parameters["axiverse_subcorridors"]["qcd_cooling"]["axion_note"] = {"text": "scope note"}
     _rebind_axiverse_parameter_digest(document)
@@ -1899,6 +2000,19 @@ def test_single_axion_mode_owner_evidence_is_not_a_ledger_reference() -> None:
         }
     )
     validate_document(document)
+
+
+def test_spectrum_note_still_scans_nested_mode_payloads() -> None:
+    document = synthetic_candidate()
+    _install_all_axiverse_subcorridors_survive(document)
+    parameters = document["candidate"]["parameters"]
+    parameters["axiverse_spectrum_note"] = {
+        "status": "single_scalar",
+        "payload": {"m_a_eV": "6.5e-13", "f_pert_GeV": "1e16"},
+    }
+    _rebind_axiverse_parameter_digest(document)
+    with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
+        validate_document(document)
 
 
 @pytest.mark.parametrize(

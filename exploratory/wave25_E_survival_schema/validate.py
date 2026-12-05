@@ -641,6 +641,56 @@ def _direct_bhsr_exclusion_witnesses(
     ]
 
 
+_BHSR_MASS_KEYS = frozenset(
+    {
+        "m_a_ev", "ma_ev", "m_a_gev", "mass_ev", "m_ev", "mass", "m_a",
+        "axion_mass_ev",
+        "m_a_lo_ev", "m_a_hi_ev", "m_a_lower_ev", "m_a_upper_ev",
+        "mass_lo_ev", "mass_hi_ev", "mass_lower_ev", "mass_upper_ev",
+        "m_lo_ev", "m_hi_ev", "mass_min_ev", "mass_max_ev", "masses_ev",
+        "m_a_ev_interval", "mass_ev_interval", "m_a_interval_ev", "m_a_range_ev",
+        "m_a_bounds_ev", "mass_interval_ev", "mass_range_ev", "mass_bounds_ev",
+        "m_a_interval", "m_a_range", "m_a_bounds", "mass_interval", "mass_range",
+        "log10_m_a_ev", "log10_m_a_gev", "log10_mass_ev",
+    }
+)
+_BHSR_COUPLING_KEYS = frozenset(
+    {
+        "f_pert_gev", "fpert_gev", "f_a_gev", "fa_gev", "f_gev", "f_pert", "f_a",
+        "f_a_lo_gev", "f_a_hi_gev", "f_a_lower_gev", "f_a_upper_gev",
+        "f_pert_lo_gev", "f_pert_hi_gev", "f_pert_lower_gev", "f_pert_upper_gev",
+        "f_a_lower", "f_a_upper", "f_pert_lower", "f_pert_upper",
+        "f_a_gev_interval", "f_pert_gev_interval", "decay_constant_gev",
+        "decay_constants_gev", "couplings_gev", "coupling_gev", "f_a_interval_gev",
+        "f_a_range_gev",
+        "f_a_bounds_gev", "f_pert_interval_gev", "f_pert_range_gev", "f_pert_bounds_gev",
+        "log10_f_a_gev", "log10_f_pert_gev",
+    }
+)
+_BHSR_STRONG_MASS_KEYS = frozenset(
+    {
+        "m_a_ev", "ma_ev", "m_a_gev", "m_a", "axion_mass_ev", "m_a_lo_ev",
+        "m_a_hi_ev",
+        "m_a_lower_ev", "m_a_upper_ev", "m_a_ev_interval", "m_a_interval_ev",
+        "m_a_range_ev", "m_a_bounds_ev", "m_a_interval", "m_a_range", "m_a_bounds",
+        "log10_m_a_ev", "log10_m_a_gev", "masses_ev",
+    }
+)
+_BHSR_STRONG_COUPLING_KEYS = frozenset(
+    {
+        "f_pert_gev", "fpert_gev", "f_a_gev", "fa_gev", "f_pert", "f_a",
+        "f_a_lo_gev", "f_a_hi_gev", "f_a_lower_gev", "f_a_upper_gev",
+        "f_pert_lo_gev", "f_pert_hi_gev", "f_pert_lower_gev", "f_pert_upper_gev",
+        "f_a_gev_interval", "f_pert_gev_interval", "decay_constant_gev",
+        "decay_constants_gev", "couplings_gev", "f_a_interval_gev", "f_a_range_gev",
+        "f_a_bounds_gev",
+        "f_pert_interval_gev", "f_pert_range_gev", "f_pert_bounds_gev",
+        "log10_f_a_gev", "log10_f_pert_gev",
+    }
+)
+_BHSR_TAU_KEYS = frozenset({"tau_a", "instanton_prefactor_gev"})
+
+
 def _looks_like_bhsr_mode_rows(
     value: Any,
     *,
@@ -649,43 +699,11 @@ def _looks_like_bhsr_mode_rows(
     inherited_keys: frozenset[str] = frozenset(),
     descend_nested_dicts: bool = True,
 ) -> bool:
-    mass_keys = {
-        "m_a_ev", "ma_ev", "mass_ev", "m_ev", "mass", "m_a", "axion_mass_ev",
-        "m_a_lo_ev", "m_a_hi_ev", "m_a_lower_ev", "m_a_upper_ev",
-        "mass_lo_ev", "mass_hi_ev", "mass_lower_ev", "mass_upper_ev",
-        "m_lo_ev", "m_hi_ev", "mass_min_ev", "mass_max_ev", "masses_ev",
-        "m_a_ev_interval", "mass_ev_interval", "m_a_interval_ev", "m_a_range_ev",
-        "m_a_bounds_ev", "mass_interval_ev", "mass_range_ev", "mass_bounds_ev",
-        "m_a_interval", "m_a_range", "m_a_bounds", "mass_interval", "mass_range",
-        "log10_m_a_ev", "log10_mass_ev",
-    }
-    coupling_keys = {
-        "f_pert_gev", "fpert_gev", "f_a_gev", "fa_gev", "f_gev", "f_pert", "f_a",
-        "f_a_lo_gev", "f_a_hi_gev", "f_a_lower_gev", "f_a_upper_gev",
-        "f_pert_lo_gev", "f_pert_hi_gev", "f_pert_lower_gev", "f_pert_upper_gev",
-        "f_a_lower", "f_a_upper", "f_pert_lower", "f_pert_upper",
-        "f_a_gev_interval", "f_pert_gev_interval", "decay_constant_gev",
-        "decay_constants_gev", "coupling_gev", "f_a_interval_gev", "f_a_range_gev",
-        "f_a_bounds_gev", "f_pert_interval_gev", "f_pert_range_gev", "f_pert_bounds_gev",
-        "log10_f_a_gev", "log10_f_pert_gev",
-    }
-    strong_mass_keys = {
-        "m_a_ev", "ma_ev", "m_a", "axion_mass_ev", "m_a_lo_ev", "m_a_hi_ev",
-        "m_a_lower_ev", "m_a_upper_ev", "m_a_ev_interval", "m_a_interval_ev",
-        "m_a_range_ev", "m_a_bounds_ev", "m_a_interval", "m_a_range", "m_a_bounds",
-        "log10_m_a_ev", "masses_ev",
-    }
-    strong_coupling_keys = {
-        "f_pert_gev", "fpert_gev", "f_a_gev", "fa_gev", "f_pert", "f_a",
-        "f_a_lo_gev", "f_a_hi_gev", "f_a_lower_gev", "f_a_upper_gev",
-        "f_pert_lo_gev", "f_pert_hi_gev", "f_pert_lower_gev", "f_pert_upper_gev",
-        "f_a_gev_interval", "f_pert_gev_interval", "decay_constant_gev",
-        "decay_constants_gev", "f_a_interval_gev", "f_a_range_gev", "f_a_bounds_gev",
-        "f_pert_interval_gev", "f_pert_range_gev", "f_pert_bounds_gev",
-        "log10_f_a_gev", "log10_f_pert_gev",
-    }
-
-    field_keys = mass_keys | coupling_keys
+    mass_keys = _BHSR_MASS_KEYS
+    coupling_keys = _BHSR_COUPLING_KEYS
+    strong_mass_keys = _BHSR_STRONG_MASS_KEYS
+    strong_coupling_keys = _BHSR_STRONG_COUPLING_KEYS
+    field_keys = mass_keys | coupling_keys | _BHSR_TAU_KEYS
 
     def dict_field_keys(node: Any) -> set[str]:
         if not isinstance(node, dict):
@@ -697,7 +715,7 @@ def _looks_like_bhsr_mode_rows(
         return keys
 
     if isinstance(value, list):
-        child_multirow = multirow_context or len(value) > 1
+        child_multirow = multirow_context or (axion_context and len(value) > 1)
         return any(
             _looks_like_bhsr_mode_rows(
                 row,
@@ -719,12 +737,18 @@ def _looks_like_bhsr_mode_rows(
         row_keys.update(dict_field_keys(value))
     has_mass = bool(row_keys.intersection(mass_keys))
     has_coupling = bool(row_keys.intersection(coupling_keys))
-    strong_pair = bool(row_keys.intersection(strong_mass_keys)) or bool(
-        row_keys.intersection(strong_coupling_keys)
+    strong_mass = bool(row_keys.intersection(strong_mass_keys))
+    strong_coupling = bool(row_keys.intersection(strong_coupling_keys))
+    # f_a/f_pert fields are axion-specific enough to pair with nested generic
+    # mass/eV fields (for example {mass: {eV: ...}, coupling: {f_pert_GeV: ...}).
+    strong_pair = (strong_mass and strong_coupling) or (
+        strong_coupling
+        and has_mass
+        and bool(row_keys.intersection({"f_a_gev", "fa_gev", "f_pert_gev", "fpert_gev"}))
     )
     if has_mass and has_coupling and (strong_pair or axion_context or multirow_context):
         return True
-    return {"tau_a", "instanton_prefactor_gev"}.issubset(row_keys)
+    return _BHSR_TAU_KEYS.issubset(row_keys)
 
 
 def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
@@ -733,6 +757,8 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
     system_tokens = {"bhsr", "axiverse", "axion", "axions", "superradiance"}
     ledger_tokens = {"modes", "spectrum", "spectra", "ledger", "ledgers", "row", "rows", "table", "tables"}
     collection_tokens = {"mode", "modes", "spectrum", "spectra", "ledger", "ledgers", "row", "rows", "table", "tables", "axion", "axions"}
+    field_keys = _BHSR_MASS_KEYS | _BHSR_COUPLING_KEYS | _BHSR_TAU_KEYS
+    strong_keys = _BHSR_STRONG_MASS_KEYS | _BHSR_STRONG_COUPLING_KEYS
 
     def visit(
         node: Any,
@@ -770,13 +796,18 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
                 and child_dicts == len(node)
                 and all(str(key).isdigit() for key in node)
             )
+            named_mode_rows = any(
+                isinstance(child, dict)
+                and bool(set(re.findall(r"[a-z]+", str(key).lower())).intersection(collection_tokens))
+                for key, child in node.items()
+            )
             child_multirow = multirow_context or (
                 child_dicts > 1
-                and (bool(path_tokens.intersection(collection_tokens)) or indexed_mapping)
+                and (bool(path_tokens.intersection(collection_tokens)) or indexed_mapping or named_mode_rows)
             )
             direct_keys = {str(key).lower().replace("-", "_") for key in node}
             child_inherited = (
-                inherited_keys | frozenset(direct_keys.intersection(mass_keys | coupling_keys))
+                inherited_keys | frozenset(direct_keys.intersection(field_keys))
                 if not is_owner_scalar_record
                 else frozenset()
             )
@@ -784,17 +815,40 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
                 raw_key = str(key)
                 key_tokens = set(re.findall(r"[a-z]+", raw_key.lower()))
                 context_tokens = path_tokens | key_tokens
+                note_status_only = (
+                    bool(key_tokens.intersection({"note", "notes"}))
+                    and isinstance(child, dict)
+                    and set(child).issubset({"status"})
+                )
                 attached_ledger_key = bool(context_tokens.intersection(system_tokens)) and (
                     bool(key_tokens.intersection(ledger_tokens)) or key_tokens in ({"axion"}, {"axions"})
-                )
+                ) and not note_status_only
                 if attached_ledger_key and child not in (None, [], {}, ""):
                     return True
-                child_keys = child_inherited if isinstance(child, (dict, list)) else frozenset()
+                child_collection_context = bool(context_tokens.intersection(collection_tokens))
+                inherited_axion_fields = (
+                    bool(child_inherited.intersection(strong_keys | _BHSR_TAU_KEYS))
+                    or axion_context
+                )
+                child_keys = (
+                    child_inherited
+                    if (
+                        isinstance(child, (dict, list))
+                        and child_collection_context
+                        and inherited_axion_fields
+                    )
+                    else frozenset()
+                )
                 if visit(child, path + (raw_key,), child_keys, child_multirow):
                     return True
         elif isinstance(node, list):
             return any(
-                visit(child, path + (index,), inherited_keys, multirow_context or len(node) > 1)
+                visit(
+                    child,
+                    path + (index,),
+                    inherited_keys,
+                    multirow_context or (axion_context and len(node) > 1),
+                )
                 for index, child in enumerate(node)
             )
         return False
@@ -815,12 +869,38 @@ def _corridor_evidence_references_unreplayed_bhsr_ledger(corridor: dict[str, Any
             if isinstance(record.get(field), str)
         ).lower()
         tokens = set(re.findall(r"[a-z]+", text))
-        has_axion_context = corridor.get("corridor_id") == "axiverse_fa_and_superradiance" or bool(
+        is_axiverse_corridor = corridor.get("corridor_id") == "axiverse_fa_and_superradiance"
+        has_axion_context = is_axiverse_corridor or bool(
             tokens.intersection({"bhsr", "axiverse", "axion", "axions", "superradiance"})
         )
-        has_mode = bool(tokens.intersection({"mode", "modes"}))
-        has_artifact_shape = bool(tokens.intersection({"ledger", "ledgers"})) or (
-            has_mode and bool(tokens.intersection({"spectrum", "spectra", "table", "tables"}))
+        has_ledger = bool(tokens.intersection({"ledger", "ledgers"}))
+        has_candidate_count = bool(
+            re.search(
+                r"(?:^|[^a-z])\d{2,}\s*(?:[-_ ]?)(?:mode|modes|field|fields)(?:$|[^a-z])",
+                text,
+            )
+        )
+        normalized_identifier = str(record.get("identifier", "")).lower()
+        has_candidate_table_id = bool(
+            re.search(
+                r"(?:bhsr|axiverse|superradiance)[_-]"
+                r"(?:mode|modes|spectrum|spectra|ledger|table)[_-]\d{2,}(?:\D|$)",
+                normalized_identifier,
+            )
+        )
+        has_multimode_signal = (
+            "unreplayed" in tokens
+            or "modes" in tokens
+            or has_candidate_count
+            or has_candidate_table_id
+        )
+        has_artifact_shape = has_ledger or (
+            has_multimode_signal
+            and bool(
+                tokens.intersection(
+                    {"mode", "modes", "table", "tables", "spectrum", "spectra", "catalog", "catalogs", "dataset", "datasets"}
+                )
+            )
         )
         if has_axion_context and has_artifact_shape:
             return True
