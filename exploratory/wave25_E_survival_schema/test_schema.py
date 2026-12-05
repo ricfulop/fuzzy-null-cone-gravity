@@ -1966,8 +1966,21 @@ def test_summary_named_mass_and_coupling_children_are_not_pooled() -> None:
             "axiverse_inputs",
             {"masses": "6.5e-13", "coupling_GeV": "1e16"},
         ),
+        (
+            "axion_data",
+            {"records": [{"mass_eV": "6.5e-13", "couplings": "1e16"}]},
+        ),
+        (
+            "axion_data",
+            {"records": [{"mass_eV": "6.5e-13", "couplings_GeV": "1e16"}]},
+        ),
     ],
-    ids=["scalar-coupling-in-axion-record", "scalar-masses-alias-in-axiverse-inputs"],
+    ids=[
+        "scalar-coupling-in-axion-record",
+        "scalar-masses-alias-in-axiverse-inputs",
+        "scalar-plural-coupling-in-axion-record",
+        "scalar-plural-unit-coupling-in-axion-record",
+    ],
 )
 def test_scalar_wrapper_leaves_are_scanned_in_axion_context(field: str, payload: object) -> None:
     document = synthetic_candidate()
@@ -1978,11 +1991,14 @@ def test_scalar_wrapper_leaves_are_scanned_in_axion_context(field: str, payload:
         validate_document(document)
 
 
-def test_scalar_coupling_alias_does_not_classify_a_neutral_table() -> None:
+def test_weak_coupling_aliases_do_not_classify_neutral_tables() -> None:
     document = synthetic_candidate()
     parameters = document["candidate"]["parameters"]
     parameters["payload"] = {
         "records": [{"mass_eV": "0.05", "coupling": "1e16"}]
+    }
+    parameters["neutrino_fit"] = {
+        "records": [{"mass_eV": "0.05", "couplings_GeV": "1e16"}]
     }
     document["candidate"]["parameter_set_sha256"] = _parameter_digest(parameters)
     validate_document(document)

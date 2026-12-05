@@ -682,7 +682,7 @@ _BHSR_STRONG_COUPLING_KEYS = frozenset(
         "f_a_lo_gev", "f_a_hi_gev", "f_a_lower_gev", "f_a_upper_gev",
         "f_pert_lo_gev", "f_pert_hi_gev", "f_pert_lower_gev", "f_pert_upper_gev",
         "f_a_gev_interval", "f_pert_gev_interval", "decay_constant_gev",
-        "decay_constants_gev", "couplings_gev", "f_a_interval_gev", "f_a_range_gev",
+        "decay_constants_gev", "f_a_interval_gev", "f_a_range_gev",
         "f_a_bounds_gev",
         "f_pert_interval_gev", "f_pert_range_gev", "f_pert_bounds_gev",
         "log10_f_a_gev", "log10_f_pert_gev",
