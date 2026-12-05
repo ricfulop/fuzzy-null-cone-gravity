@@ -6,6 +6,8 @@
   "reference_filter": {
     "artifact": "wave25-E-short-range-gravity-2026-12-04/design_gate.json",
     "sha256": "1045e127023f3096c732d9b4552e9c7a341b3630ceb72c92e558643b02f935f0",
+    "likelihood_convention": "abs_alpha",
+    "likelihood_source": "Lee et al. Fig. 5, 95% absolute-strength single-Yukawa crossing",
     "sources": [
       "https://arxiv.org/abs/2002.11761",
       "https://arxiv.org/abs/hep-ph/0611184"
@@ -35,7 +37,7 @@
     "other_light_forces_complete",
     "omitted_mode_bound"
   ],
-  "single_yukawa_rule": "Apply the 95% published unit-strength limit only when the entire lab-frame wavelength interval lies strictly above 38.6 um and at or below 100 um, the signed coupling interval is wholly attractive with alpha >= 1 relative to measured G_N, the mode has spin 2, and the single-term response is explicitly matched. Wavelength is [hbar_c/E_max, hbar_c/E_min] for a positive lab-frame mass-energy interval [E_min,E_max]. Omitted-mode evidence must bind to the measured torque channels, full fitted separation interval [52,3000] um, and full fitted Yukawa range [5,9000] um.",
+  "single_yukawa_rule": "Use only Lee et al. Fig. 5's 95% abs_alpha likelihood construction, not the distinct signed-positive alpha95 table. The adapter's supported model subset is wholly attractive: signed alpha >= 1 then implies |alpha| >= 1 under that abs_alpha boundary. Apply the limit only when the entire lab-frame wavelength interval lies strictly above 38.6 um and at or below 100 um, the mode has spin 2, and the single-term response is explicitly matched with likelihood_convention=abs_alpha. Wavelength is [hbar_c/E_max, hbar_c/E_min] for a positive lab-frame mass-energy interval [E_min,E_max]. Omitted-mode evidence must bind to the measured torque channels, full fitted separation interval [52,3000] um, and full fitted Yukawa range [5,9000] um.",
   "template_rule": "Geometry-only or KK-scale-only inputs, an unresolved or multi-mode tower, missing frame conversion or matter overlap provenance, omission evidence scoped only to the 38.6-100 um decision window, another light force, or an unmatched apparatus response return TEMPLATE_CHECK_REQUIRED. The flat-circle first-shell result is not applied by this adapter; it remains a separate leading-mode-only template and does not exclude a full tower.",
   "verdicts": [
     "PUBLISHED_SINGLE_YUKAWA_EXCLUSION",
@@ -74,7 +76,8 @@
         "matched_response": {
           "status": "verified",
           "kind": "single_yukawa",
-          "evidence_id": "synthetic-response-match"
+          "evidence_id": "synthetic-response-match",
+          "likelihood_convention": "abs_alpha"
         },
         "other_light_forces": [],
         "other_light_forces_complete": true,
@@ -109,7 +112,7 @@
           {"mode_id": "n1", "spin": 2, "mass_mev": [4.0, 4.8], "alpha_gn_signed": [1.0, 2.0], "visible_matter_overlap": {"attractor": [0.5, 1.0], "test_mass": [0.5, 1.0], "profile_provenance": "synthetic-control-only"}},
           {"mode_id": "n2", "spin": 2, "mass_mev": [8.0, 9.0], "alpha_gn_signed": [1.0, 2.0], "visible_matter_overlap": {"attractor": [0.5, 1.0], "test_mass": [0.5, 1.0], "profile_provenance": "synthetic-control-only"}}
         ],
-        "matched_response": {"status": "unresolved", "kind": "full_tower", "evidence_id": ""},
+        "matched_response": {"status": "unresolved", "kind": "full_tower", "evidence_id": "", "likelihood_convention": "abs_alpha"},
         "other_light_forces": [],
         "other_light_forces_complete": true,
         "omitted_mode_bound": {"status": "unresolved", "max_abs_alpha": 2.0, "evidence_id": "", "coverage": {"torque_channels": [], "fitted_separations_um": [52, 3000], "fitted_yukawa_range_um": [38.6, 100], "response_fit_id": ""}}
@@ -139,7 +142,7 @@
             "visible_matter_overlap": {"attractor": [0.9, 1.0], "test_mass": [0.9, 1.0], "profile_provenance": "synthetic-control-only"}
           }
         ],
-        "matched_response": {"status": "verified", "kind": "single_yukawa", "evidence_id": "synthetic-response-match"},
+        "matched_response": {"status": "verified", "kind": "single_yukawa", "evidence_id": "synthetic-response-match", "likelihood_convention": "abs_alpha"},
         "other_light_forces": [],
         "other_light_forces_complete": true,
         "omitted_mode_bound": {"status": "none_in_measured_response", "max_abs_alpha": 0.0, "evidence_id": "synthetic-omitted-mode-bound", "coverage": {"torque_channels": ["synthetic-harmonic-1", "synthetic-harmonic-2", "synthetic-harmonic-3"], "fitted_separations_um": [52, 3000], "fitted_yukawa_range_um": [5, 9000], "response_fit_id": "synthetic-full-response-fit"}}

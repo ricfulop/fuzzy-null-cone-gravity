@@ -169,12 +169,13 @@ def classify(candidate, gate=None):
     response = candidate["matched_response"]
     if (
         not isinstance(response, dict)
-        or set(response) != {"status", "kind", "evidence_id"}
+        or set(response) != {"status", "kind", "evidence_id", "likelihood_convention"}
         or response.get("status") != "verified"
         or response.get("kind") != "single_yukawa"
+        or response.get("likelihood_convention") != gate["reference_filter"]["likelihood_convention"]
         or not _nonempty_text(response, "evidence_id")
     ):
-        return _template("apparatus response is not matched to a single Yukawa term")
+        return _template("apparatus response is not matched to the pinned single-Yukawa likelihood convention")
 
     if len(candidate["modes"]) != 1:
         return _template("multi-mode spectrum requires a matched apparatus response")
@@ -222,6 +223,16 @@ def build_handoff():
         "schema_version": 1,
         "design_gate_sha256": hashlib.sha256(GATE_PATH.read_bytes()).hexdigest(),
         "reference_filter_sha256": gate["reference_filter"]["sha256"],
+        "likelihood_convention": gate["reference_filter"]["likelihood_convention"],
+        "single_yukawa_limit": {
+            "source": gate["reference_filter"]["likelihood_source"],
+            "confidence_percent": gate["reference_filter"]["confidence_percent"],
+            "mode_sign_subset": "attractive_only",
+            "signed_alpha_min_inclusive": gate["constants"]["single_yukawa_alpha_min_inclusive"],
+            "comparison_quantity": "abs_alpha",
+            "lambda_min_strict_um": gate["constants"]["single_yukawa_lambda_min_strict_um"],
+            "lambda_max_inclusive_um": gate["constants"]["single_yukawa_lambda_max_inclusive_um"],
+        },
         "controls": controls,
         "new_prospective_tests": gate["limits"]["new_prospective_tests"],
         "apparatus_likelihood_replay": gate["limits"]["apparatus_likelihood_replay"],

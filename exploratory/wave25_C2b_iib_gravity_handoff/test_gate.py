@@ -27,6 +27,19 @@ def test_matched_single_attractive_spin_two_inside_entire_window_is_excluded():
     assert reproduce.classify(copy.deepcopy(BASE))["verdict"] == "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
 
 
+def test_likelihood_convention_is_explicit_and_pinned_to_abs_alpha():
+    handoff = reproduce.build_handoff()
+    assert handoff["likelihood_convention"] == "abs_alpha"
+    assert handoff["single_yukawa_limit"]["comparison_quantity"] == "abs_alpha"
+    assert handoff["single_yukawa_limit"]["signed_alpha_min_inclusive"] == "1"
+
+
+def test_signed_positive_convention_cannot_use_absolute_alpha_crossing():
+    case = copy.deepcopy(BASE)
+    case["matched_response"]["likelihood_convention"] = "signed_positive"
+    assert reproduce.classify(case)["verdict"] == "TEMPLATE_CHECK_REQUIRED"
+
+
 def test_candidate_id_must_be_present_and_nonempty():
     for value in (None, "", "  "):
         case = copy.deepcopy(BASE)
@@ -52,6 +65,7 @@ def test_boolean_schema_version_is_not_integer_one():
         lambda case: case["omitted_mode_bound"].update({"status": "unresolved"}),
         lambda case: case["matched_response"].update({"status": "unresolved"}),
         lambda case: case["matched_response"].update({"kind": "full_tower"}),
+        lambda case: case["matched_response"].update({"likelihood_convention": "signed_positive"}),
         lambda case: case["modes"].append(copy.deepcopy(case["modes"][0])),
         lambda case: case["omitted_mode_bound"]["coverage"].update({"fitted_yukawa_range_um": [38.6, 100]}),
         lambda case: case["omitted_mode_bound"]["coverage"].update({"torque_channels": []}),
