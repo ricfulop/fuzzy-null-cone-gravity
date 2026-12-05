@@ -154,18 +154,22 @@ def build(dps=30, seed=11, rel_r="1e-5", grav_record="a3b_g0b_beta_graviton_pole
 
 
 def parse_args(argv):
-    """CLI (@swift-pumice #3162, @quartz #3171): [dps [rel_r [grav_record]]]; returns (build kwargs, output name).
-    dps 30 writes a3b_g0b_beta_photon_pole.json, any other dps writes a3b_g0b_beta_photon_pole_dps<dps>.json."""
-    if len(argv) > 3:
-        raise SystemExit("usage: g0b_beta_photon_pole.py [dps [rel_r [grav_record]]]")
+    """CLI (@swift-pumice #3162, @quartz #3171): [dps [rel_r [grav_record [seed]]]]; returns (build kwargs, output
+    name). dps 30 writes a3b_g0b_beta_photon_pole.json, any other dps a3b_g0b_beta_photon_pole_dps<dps>.json; a seed
+    other than 11 appends _seed<seed> (D81). The graviton rows c_mm, c_pp are kinematics-independent constants, so any
+    pinned graviton record may serve any seed."""
+    if len(argv) > 4:
+        raise SystemExit("usage: g0b_beta_photon_pole.py [dps [rel_r [grav_record [seed]]]]")
     dps = int(argv[0]) if argv else 30
     rel_r = argv[1] if len(argv) > 1 else "1e-5"
     mp.mpf(rel_r)  # must parse
     grav = argv[2] if len(argv) > 2 else "a3b_g0b_beta_graviton_pole.json"
     if grav not in PINNED_GRAVITON_SHA256:
         raise SystemExit(f"graviton record {grav} has no pinned sha256")
-    out = "a3b_g0b_beta_photon_pole.json" if dps == 30 else f"a3b_g0b_beta_photon_pole_dps{dps}.json"
-    return {"dps": dps, "seed": 11, "rel_r": rel_r, "grav_record": grav}, out
+    seed = int(argv[3]) if len(argv) > 3 else 11
+    stem = "a3b_g0b_beta_photon_pole" if dps == 30 else f"a3b_g0b_beta_photon_pole_dps{dps}"
+    out = (stem if seed == 11 else f"{stem}_seed{seed}") + ".json"
+    return {"dps": dps, "seed": seed, "rel_r": rel_r, "grav_record": grav}, out
 
 
 if __name__ == "__main__":

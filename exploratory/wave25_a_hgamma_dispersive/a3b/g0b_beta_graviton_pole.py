@@ -109,11 +109,26 @@ def build(dps=30, seed=11, rel_r="1e-5"):
             "max_beta0_beta2_rel": mp.nstr(worst, 5), "pass_1e-20": bool(c_ok and worst < tol)}
 
 
+def record_name(stem, dps, seed):
+    """Seed 11 keeps the historical names (dps 30: bare stem; else _dps<N>); any other seed appends _seed<S> (D81)."""
+    name = stem if dps == 30 else f"{stem}_dps{dps}"
+    return (name if seed == 11 else f"{name}_seed{seed}") + ".json"
+
+
+def parse_args(argv):
+    """CLI: [dps rel_r [seed]] (D81; frozen G0b needs >= 3 degenerate kinematics per channel at 60 digits)."""
+    if len(argv) not in (0, 2, 3):
+        raise SystemExit("usage: g0b_beta_graviton_pole.py [dps rel_r [seed]]")
+    dps, rel_r = (int(argv[0]), argv[1]) if argv else (30, "1e-5")
+    mp.mpf(rel_r)  # must parse
+    seed = int(argv[2]) if len(argv) == 3 else 11
+    return {"dps": dps, "seed": seed, "rel_r": rel_r}, record_name("a3b_g0b_beta_graviton_pole", dps, seed)
+
+
 if __name__ == "__main__":
     # default: dps 30, r = 1e-5 (D64 record); "40 1e-4" writes the precision-trend record (D64 follow-up)
-    dps_arg, r_arg = (int(sys.argv[1]), sys.argv[2]) if len(sys.argv) == 3 else (30, "1e-5")
-    d = build(dps=dps_arg, rel_r=r_arg)
-    name = "a3b_g0b_beta_graviton_pole.json" if dps_arg == 30 else f"a3b_g0b_beta_graviton_pole_dps{dps_arg}.json"
+    kw, name = parse_args(sys.argv[1:])
+    d = build(**kw)
     with open(os.path.join(HERE, "results", name), "w") as f:
         strict_json.dump(d, f, indent=2, sort_keys=True)
         f.write("\n")

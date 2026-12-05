@@ -180,9 +180,26 @@ def test_photon_pole_cli():
                                   "grav_record": "a3b_g0b_beta_graviton_pole.json"}, "a3b_g0b_beta_photon_pole.json")
     kw, out = PP.parse_args(["40", "1e-4"])
     assert kw["dps"] == 40 and kw["rel_r"] == "1e-4" and out == "a3b_g0b_beta_photon_pole_dps40.json"
-    for argv in (["40", "1e-4", "unpinned.json"], ["30", "1e-5", "a", "b"]):
+    for argv in (["40", "1e-4", "unpinned.json"], ["30", "1e-5", "a", "b"],
+                 ["60", "1e-4", "a3b_g0b_beta_graviton_pole_dps40.json", "17", "x"]):
         with pytest.raises(SystemExit):
             PP.parse_args(argv)
+    # D81: optional seed; seed 11 keeps the historical names, other seeds append _seed<S>
+    kw, out = PP.parse_args(["60", "1e-4", "a3b_g0b_beta_graviton_pole_dps40.json", "17"])
+    assert kw["seed"] == 17 and kw["dps"] == 60 and out == "a3b_g0b_beta_photon_pole_dps60_seed17.json"
+    assert PP.parse_args(["40", "1e-4", "a3b_g0b_beta_graviton_pole_dps40.json", "11"])[1] == \
+        "a3b_g0b_beta_photon_pole_dps40.json"
+
+
+def test_graviton_pole_cli():
+    """D81: [dps rel_r [seed]]; the historical seed-11 names are unchanged."""
+    assert GP.parse_args([]) == ({"dps": 30, "seed": 11, "rel_r": "1e-5"}, "a3b_g0b_beta_graviton_pole.json")
+    assert GP.parse_args(["40", "1e-4"])[1] == "a3b_g0b_beta_graviton_pole_dps40.json"
+    kw, out = GP.parse_args(["60", "1e-4", "23"])
+    assert kw == {"dps": 60, "seed": 23, "rel_r": "1e-4"} and out == "a3b_g0b_beta_graviton_pole_dps60_seed23.json"
+    for argv in (["40"], ["40", "1e-4", "17", "x"], ["40", "abc"]):
+        with pytest.raises((SystemExit, ValueError)):
+            GP.parse_args(argv)
 
 
 def test_photon_pole_grade_semantics():
