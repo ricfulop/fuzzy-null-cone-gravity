@@ -57,6 +57,8 @@ TOP_LEVEL_FILES = {
     "calibration_status.json",
     "calibrate_g2b.py",
     "calibration_g2b_status.json",
+    "calibrate_g2c.py",
+    "calibration_g2c_status.json",
 }
 DATA_FILES = {"desi_gaussian_bao_ALL_GCcomb_mean.txt", "desi_gaussian_bao_ALL_GCcomb_cov.txt"}
 
@@ -271,10 +273,12 @@ def test_g0_rejects_a_non_finite_covariance(monkeypatch):
 def test_status_file_is_strict_json_and_reproducible():
     stored = gate.load_json_strict(gate.STATUS_PATH)
     assert stored == gate.compute_status()
-    assert stored["verdict"] == "OPEN_GATE_PENDING"
+    assert stored["verdict"] == "GRID_PERMITTED"
     assert stored["grid_run"] is False
     assert stored["grades"]["G0"] == "PASS"
     assert stored["grades"]["G1"] == "PASS"
+    assert stored["grades"]["G2c"] == "PASS"
+    assert stored["grades"]["G3"] == "PENDING" and stored["grades"]["G4"] == "PENDING"
 
 
 def test_strict_load_refuses_a_repeated_json_key(tmp_path):
@@ -316,7 +320,8 @@ def test_decisions_tsv_is_well_formed_without_duplicates():
 def test_report_carries_the_verdict_and_honest_open_limits():
     with open(HERE / "report.md", "r", encoding="utf-8") as handle:
         text = handle.read()
-    assert "OPEN_GATE_PENDING" in text
+    verdict = gate.compute_status()["verdict"]
+    assert f"**Verdict at this commit: `{verdict}`.**" in text
     assert "## Honest Open Limits" in text
     assert "## Pre-grid amendments" in text
 
@@ -1862,3 +1867,297 @@ def test_a19_the_window_is_the_one_minus_erf_form_and_not_the_erfc_form():
     lo, hi = gate.g2c_window(_design())
     assert hi == 5.048501630480656
     assert -2.0 * math.log(math.erfc(1.75 / math.sqrt(2.0))) == 5.048501630480658
+
+
+# --- G2c: the exact judge on the stored decimals, the producer, the record and the rule-8 fixtures (A15 to A19). ----------
+
+
+def _g2c_record():
+    return gate.load_json_strict(gate.CALIBRATION_G2C_PATH)
+
+
+def _g2c_fit():
+    return copy.deepcopy(_g2c_record()["fit"])
+
+
+def _g2a_chi2():
+    return gate.load_json_strict(gate.CALIBRATION_PATH)["fit"]["chi2_min"]
+
+
+def _exact_matrix_from_text(rows):
+    from decimal import Decimal
+
+    return [[Fraction(Decimal(text)) for text in row] for row in rows]
+
+
+def _diagonal(values):
+    n = len(values)
+    return [[values[i] if i == j else Fraction(0) for j in range(n)] for i in range(n)]
+
+
+def test_g2c_keys_are_the_frozen_a17_set_derived_from_g2b():
+    g2b = set(gate.load_json_strict(gate.CALIBRATION_G2B_PATH)["checks"])
+    expected = (g2b - {"map_omega_m_within_tolerance", "map_h0_within_tolerance", "map_inside_nuisance_box"}) | {
+        "map_inside_prior_box",
+        "sigma_and_correlation_match_cov",
+        "delta_chi2_inside_sigma_window",
+    }
+    assert set(gate.G2C_KEYS) | {"all"} == expected
+    assert len(gate.G2C_KEYS) == 17
+    assert set(_g2c_record()["checks"]) == expected
+
+
+def test_g2c_stored_record_is_the_judge_output_and_the_grade_map_wires_it_in():
+    d = _design()
+    record = _g2c_record()
+    assert record["schema"] == gate.CALIBRATION_G2C_SCHEMA and record["stage"] == "G2c"
+    assert record["checks"] == gate.g2c_checks(record["fit"], d, _g2a_chi2())
+    assert record["grade"] == gate.judge_g2c(record["fit"], d, _g2a_chi2()) == "PASS"
+    grades, evidence = gate.compute_grades(d)
+    assert grades["G2c"] == gate.grade_g2c(d)[0] == "PASS"
+    assert evidence["G2c"]["checks"] == record["checks"]
+
+
+def test_g2c_fit_reproduces_the_stored_record():
+    import calibrate_g2c
+
+    d = _design()
+    stored = _g2c_record()
+    fresh = calibrate_g2c.build_record(d)
+    for key in ("omega_m_map", "p_map_mpc", "w0_map", "wa_map", "chi2_min"):
+        assert abs(fresh["fit"][key] - stored["fit"][key]) < 1e-6 * max(1.0, abs(stored["fit"][key])), key
+    for fresh_text, stored_text in zip(fresh["fit"]["sigma"], stored["fit"]["sigma"]):
+        assert abs(Fraction(fresh_text) - Fraction(stored_text)) <= Fraction(1, 10**6) * Fraction(stored_text)
+    assert fresh["grade"] == stored["grade"] == "PASS"
+    assert fresh["checks"] == stored["checks"]
+    assert fresh["inputs"] == stored["inputs"]
+
+
+def test_p_is_the_least_integer_at_least_40_for_which_the_a15_bound_holds():
+    fit = _g2c_record()["fit"]
+    h = _exact_matrix_from_text(fit["hessian"])
+    p, k, _ = gate.g2c_precision(h, gate._exact_ldl(h))
+    assert p == fit["p_digits"] == 40
+    assert Fraction(1, 10 ** (p - 1)) * k <= Fraction(1, 10**9)
+
+
+def test_stored_cov_is_the_once_rounded_two_inverse_of_the_stored_hessian():
+    fit = _g2c_record()["fit"]
+    h = _exact_matrix_from_text(fit["hessian"])
+    p, _, inverse = gate.g2c_precision(h, gate._exact_ldl(h))
+    for i in range(4):
+        for j in range(4):
+            assert fit["cov"][i][j] == str(gate.round_fraction(2 * inverse[i][j], p))
+
+
+@pytest.mark.parametrize(
+    "bad", ["NaN", "Infinity", "-Infinity", "1_000", " 0.5", "0.5x", "", "1e5000", "1e-5000", "1,5"]
+)
+def test_g2c_decimal_fields_refuse_anything_but_a_finite_decimal_numeral(bad):
+    fit = _g2c_fit()
+    fit["sigma"][0] = bad
+    with pytest.raises(ValueError):
+        gate.g2c_checks(fit, _design(), _g2a_chi2())
+
+
+def test_g2c_decimal_fields_refuse_json_numbers():
+    mutations = (
+        lambda fit: fit["cov"][0].__setitem__(0, 2.0),
+        lambda fit: fit["hessian"][1].__setitem__(1, 1.0),
+        lambda fit: fit["sigma"].__setitem__(2, 0.4),
+        lambda fit: fit.__setitem__("correlation_omega_m_p", -0.9),
+    )
+    for mutate in mutations:
+        fit = _g2c_fit()
+        mutate(fit)
+        with pytest.raises(ValueError):
+            gate.g2c_checks(fit, _design(), _g2a_chi2())
+
+
+def test_g2c_singular_indefinite_or_asymmetric_hessian_is_judged_false_and_never_raises():
+    hessians = (
+        [["1", "0", "0", "0"], ["0", "2", "0", "0"], ["0", "0", "4", "0"], ["0", "0", "0", "0"]],
+        [["1", "0", "0", "0"], ["0", "-2", "0", "0"], ["0", "0", "4", "0"], ["0", "0", "0", "8"]],
+        [["1", "0.5", "0", "0"], ["0", "2", "0", "0"], ["0", "0", "4", "0"], ["0", "0", "0", "8"]],
+    )
+    for hess in hessians:
+        fit = _g2c_fit()
+        fit["hessian"] = [list(row) for row in hess]
+        checks = gate.g2c_checks(fit, _design(), _g2a_chi2())
+        assert checks["all"] is False
+        assert checks["cov_is_twice_inverse_hessian"] is False
+        assert checks["sigma_and_correlation_match_cov"] is False
+        assert checks["hessian_exactly_symmetric"] is False or checks["hessian_positive_definite"] is False
+
+
+def test_g2c_variance_witness_of_a19_is_refused_by_the_exact_guard():
+    from decimal import Decimal
+
+    sigma = Fraction(Decimal("1.001123456789012345678901234567890123456"))
+    cov_ii = Fraction(Decimal("1.002248176735429645021178491388264611826"))
+    assert gate._variance_guard_exact(cov_ii, sigma) is False
+
+
+def test_g2c_producer_witness_of_a19_rounds_once_and_the_natural_form_differs():
+    from decimal import Decimal, ROUND_HALF_EVEN, localcontext
+
+    s1 = gate.decimal_sqrt("2", 40)
+    s2 = gate.decimal_sqrt("3", 40)
+    rho = gate.round_fraction(Fraction(1) / (Fraction(s1) * Fraction(s2)), 40)
+    assert str(rho) == "0.4082482904638630163662140124509818986609"
+    with localcontext() as ctx:
+        ctx.prec = 40
+        ctx.rounding = ROUND_HALF_EVEN
+        natural = Decimal(1) / (s1 * s2)
+    assert str(natural) == "0.4082482904638630163662140124509818986608"
+    assert str(rho) != str(natural)
+
+
+def test_g2c_grading_boundary_of_a18_is_refused_exactly_and_the_next_decimal_passes():
+    from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
+
+    c12, s1, s2 = Fraction(Decimal("0.001")), Fraction(Decimal("0.3")), Fraction(1)
+    r = c12 / (s1 * s2)
+    lower = r / (1 + gate.COVARIANCE_GUARD)  # the least rho with |r - rho| <= 1e-9 |rho|
+    below = Fraction(gate.round_fraction(lower, 40, ROUND_FLOOR))
+    above = Fraction(gate.round_fraction(lower, 40, ROUND_CEILING))
+    assert below < lower <= above
+    assert gate._correlation_guard_exact(c12, s1, s2, below) is False
+    assert gate._correlation_guard_exact(c12, s1, s2, above) is True
+    assert gate._correlation_guard_exact(c12, s1, s2, Fraction(Decimal("0.00333333333"))) is False
+    assert str(gate.round_fraction(r, 40)) == "0.00" + "3" * 40
+
+
+def test_g2c_digit_count_counts_the_coefficient_with_trailing_zeros():
+    from decimal import Decimal
+
+    root = gate.decimal_sqrt("2", 40)
+    assert len(root.as_tuple().digits) == 40
+    assert str(root).endswith("0")
+    assert len(Decimal("0.4082482904638630163662140124509818986609").as_tuple().digits) == 40
+    assert len(Decimal(2).as_tuple().digits) == 1
+
+
+def test_g2c_sigma_with_one_extra_trailing_zero_is_refused_by_the_digit_count():
+    fit = _g2c_fit()
+    fit["sigma"][0] = fit["sigma"][0] + "0"
+    checks = gate.g2c_checks(fit, _design(), _g2a_chi2())
+    assert checks["sigmas_match_cov_diagonal"] is True
+    assert checks["sigma_and_correlation_match_cov"] is False
+
+
+def test_g2c_p_must_be_the_rule_value_and_a_moved_correlation_is_refused():
+    from decimal import Decimal
+
+    fit = _g2c_fit()
+    fit["p_digits"] = 41
+    assert gate.g2c_checks(fit, _design(), _g2a_chi2())["sigma_and_correlation_match_cov"] is False
+    fit = _g2c_fit()
+    fit["correlation_omega_m_p"] = str(Decimal(fit["correlation_omega_m_p"]) * Decimal("1.000001"))
+    checks = gate.g2c_checks(fit, _design(), _g2a_chi2())
+    assert checks["sigma_and_correlation_match_cov"] is False
+    assert checks["sigmas_match_cov_diagonal"] is True
+
+
+def test_g2c_rule_8_fixture_of_board_2479_needs_p_52_and_the_rule_selects_it():
+    from decimal import Decimal
+
+    a = Fraction(Decimal("0." + "9" * 41))  # 1 - u with u = 1e-41, exact
+    zero, one = Fraction(0), Fraction(1)
+    h = [[one, a, zero, zero], [a, one, zero, zero], [zero, zero, one, zero], [zero, zero, zero, one]]
+    p, k, inverse = gate.g2c_precision(h, gate._exact_ldl(h))
+    assert p == 52
+    assert Fraction(1, 10**50) * k > gate.COVARIANCE_GUARD  # p = 51 fails the A15 bound
+    cov_40 = [[Fraction(gate.round_fraction(2 * inverse[i][j], 40)) for j in range(4)] for i in range(4)]
+    cov_52 = [[Fraction(gate.round_fraction(2 * inverse[i][j], 52)) for j in range(4)] for i in range(4)]
+    assert gate._cov_is_twice_inverse_hessian_exact(cov_40, h) is False
+    assert gate._cov_is_twice_inverse_hessian_exact(cov_52, h) is True
+
+
+def test_g2c_rule_8_variance_changes_at_cond_1e9_fail_at_1e8_and_factor_two_and_pass_at_1e10():
+    h = _diagonal([Fraction(1), Fraction(1), Fraction(1), Fraction(9, 10**10)])
+    base_44 = Fraction(gate.round_fraction(Fraction(2) / Fraction(9, 10**10), 40))
+    base = _diagonal([Fraction(2), Fraction(2), Fraction(2), base_44])
+    assert gate._cov_is_twice_inverse_hessian_exact(base, h) is True
+
+    def with_variance(scale):
+        cov = [row[:] for row in base]
+        cov[3][3] = Fraction(gate.round_fraction(base_44 * scale, 40))
+        return cov
+
+    assert gate._cov_is_twice_inverse_hessian_exact(with_variance(Fraction(2)), h) is False
+    assert gate._cov_is_twice_inverse_hessian_exact(with_variance(1 + Fraction(1, 10**8)), h) is False
+    assert gate._cov_is_twice_inverse_hessian_exact(with_variance(1 + Fraction(1, 10**10)), h) is True
+
+
+def test_g2c_window_judges_delta_chi2_inside_and_outside_the_frozen_band():
+    d = _design()
+    fit = _g2c_fit()
+    base = fit["chi2_min"]
+    assert gate.g2c_checks(fit, d, base + 4.8)["delta_chi2_inside_sigma_window"] is True
+    assert gate.g2c_checks(fit, d, base + 4.5)["delta_chi2_inside_sigma_window"] is False
+    assert gate.g2c_checks(fit, d, base + 5.2)["delta_chi2_inside_sigma_window"] is False
+
+
+def test_g2c_moved_start_step_or_simplex_is_refused_by_its_key():
+    d = _design()
+    moved = _g2c_fit()
+    moved["starts"][0]["start"][0] = 0.31
+    assert gate.g2c_checks(moved, d, _g2a_chi2())["starts_are_the_frozen_starts"] is False
+    stepped = _g2c_fit()
+    stepped["steps"][1] = 2.0e-4
+    assert gate.g2c_checks(stepped, d, _g2a_chi2())["hessian_steps_are_the_frozen_steps"] is False
+    simplex = _g2c_fit()
+    simplex["simplex_steps"][2] = 0.2
+    assert gate.g2c_checks(simplex, d, _g2a_chi2())["simplex_steps_are_the_frozen_steps"] is False
+
+
+def test_g2c_map_outside_the_prior_box_or_with_w0_plus_wa_nonnegative_is_refused():
+    d = _design()
+    fit = _g2c_fit()
+    fit["wa_map"] = -3.5
+    assert gate.g2c_checks(fit, d, _g2a_chi2())["map_inside_prior_box"] is False
+    fit = _g2c_fit()
+    fit["w0_map"], fit["wa_map"] = 0.5, -0.2
+    assert gate.g2c_checks(fit, d, _g2a_chi2())["map_inside_prior_box"] is False
+
+
+def test_stale_g2c_record_is_pending_not_graded(tmp_path, monkeypatch):
+    d = _design()
+    record = _g2c_record()
+    record["inputs"]["bao_model.py"] = "0" * 64
+    target = tmp_path / "calibration_g2c_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_G2C_PATH", target)
+    grade, evidence = gate.grade_g2c(d)
+    assert grade == "PENDING" and "bao_model.py" in evidence["reason"]
+    assert gate.compute_grades(d)[0]["G2c"] == "PENDING"
+
+
+def test_missing_g2c_record_is_pending(tmp_path, monkeypatch):
+    monkeypatch.setattr(gate, "CALIBRATION_G2C_PATH", tmp_path / "absent.json")
+    assert gate.grade_g2c(_design())[0] == "PENDING"
+
+
+def test_g2c_record_that_disagrees_with_its_numbers_is_refused(tmp_path, monkeypatch):
+    record = _g2c_record()
+    record["grade"] = "FAIL" if record["grade"] == "PASS" else "PASS"
+    target = tmp_path / "calibration_g2c_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_G2C_PATH", target)
+    with pytest.raises(ValueError):
+        gate.grade_g2c(_design())
+
+
+def test_a_tampered_g2c_fit_cannot_grade_pass_even_with_matching_stored_checks(tmp_path, monkeypatch):
+    d = _design()
+    record = _g2c_record()
+    record["fit"]["starts"] = record["fit"]["starts"][:1]
+    record["checks"] = gate.g2c_checks(record["fit"], d, _g2a_chi2())
+    record["grade"] = gate.judge_g2c(record["fit"], d, _g2a_chi2())
+    target = tmp_path / "calibration_g2c_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_G2C_PATH", target)
+    grade, evidence = gate.grade_g2c(d)
+    assert grade == "FAIL"
+    assert evidence["checks"]["starts_are_the_frozen_starts"] is False

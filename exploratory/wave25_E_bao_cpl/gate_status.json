@@ -67,6 +67,55 @@
       "omega_m_map": 0.2971466889871389,
       "sigma_H0": 0.5415834609682522,
       "sigma_omega_m": 0.008615571948408379
+    },
+    "G2c": {
+      "checks": {
+        "all": true,
+        "chi2_min_is_finite_and_non_negative": true,
+        "cov_exactly_symmetric": true,
+        "cov_is_twice_inverse_hessian": true,
+        "delta_chi2_inside_sigma_window": true,
+        "hessian_exactly_symmetric": true,
+        "hessian_positive_definite": true,
+        "hessian_steps_are_the_frozen_steps": true,
+        "map_inside_prior_box": true,
+        "newton_step_is_minus_hinv_gradient": true,
+        "newton_step_small": true,
+        "sigma_and_correlation_match_cov": true,
+        "sigma_stable_at_double_step": true,
+        "sigmas_match_cov_diagonal": true,
+        "simplex_steps_are_the_frozen_steps": true,
+        "starts_are_the_frozen_starts": true,
+        "starts_chi2_agree_with_map": true,
+        "starts_converged_and_agree": true
+      },
+      "chi2_min": 5.618404084449626,
+      "chi2_min_G2a": 10.28403411763575,
+      "delta_chi2_map": 4.665630033186124,
+      "delta_chi2_window": [
+        4.6264239967849425,
+        5.048501630480656
+      ],
+      "diagnostics": {
+        "K": "5767.02",
+        "bound_10_pow_1_minus_p_times_K": "5.76702E-36",
+        "cond_H_enclosure": [
+          "3333.21",
+          "1.26380E+6"
+        ],
+        "eigenvalues_H_approximate": [
+          0.08979411316944637,
+          8.842116732740676,
+          3205.3274897811825,
+          109123.44389805451
+        ],
+        "kappa_inf": "1.87832E+6"
+      },
+      "omega_m_map": 0.38620797926057693,
+      "p_digits": 40,
+      "p_map_mpc": 91.25767683580388,
+      "w0_map": -0.1797811666694627,
+      "wa_map": -2.7115054250998156
     }
   },
   "frozen_derived": {
@@ -81,18 +130,17 @@
     "G1": "PASS",
     "G2a": "PASS",
     "G2b": "PASS",
-    "G2c": "PENDING",
+    "G2c": "PASS",
     "G3": "PENDING",
     "G4": "PENDING"
   },
   "grid_run": false,
   "lane": "E-BAO",
   "pending": {
-    "G2c": "w0waCDM BAO-only calibration fit not yet run",
     "G3": "region not computed, so the r_d bracket is not evaluated",
     "G4": "(w0, wa) grid not computed, so closure is not checked"
   },
   "schema": "wave25-E-bao-cpl/gate-status/v1",
   "stage": "pre_grid_freeze",
-  "verdict": "OPEN_GATE_PENDING"
+  "verdict": "GRID_PERMITTED"
 }

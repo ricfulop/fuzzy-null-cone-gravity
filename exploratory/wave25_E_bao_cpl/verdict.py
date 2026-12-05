@@ -3,17 +3,19 @@
 Lane E-BAO, wave 25. Running this file rewrites gate_status.json. It evaluates
 G0 (data pins) and G1 (Planck sound-horizon anchor) are evaluated here. G2a is graded
 from calibration_status.json, written by calibrate_g2.py, and G2b from
-calibration_g2b_status.json, written by calibrate_g2b.py. G2c (calibration fit),
-G3 (r_d bracket) and G4 (grid closure) stay PENDING until the model and the
-(w0, wa) map exist. The verdict map is driven by grades; test_gate.py checks
-its reachability and its single-grade flips.
+calibration_g2b_status.json, written by calibrate_g2b.py, and G2c from
+calibration_g2c_status.json, written by calibrate_g2c.py. G3 (r_d bracket) and G4
+(grid closure) stay PENDING until the model and the (w0, wa) map exist. The verdict
+map is driven by grades; test_gate.py checks its reachability and its single-grade flips.
 """
 
 import functools
 import hashlib
 import json
 import math
+import re
 import sys
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_EVEN, localcontext
 from fractions import Fraction
 from pathlib import Path
 
@@ -59,6 +61,35 @@ G2B_INPUTS = (
     "data/desi_gaussian_bao_ALL_GCcomb_cov.txt",
     "bao_model.py",
     "calibrate_g2b.py",
+)
+CALIBRATION_G2C_PATH = HERE / "calibration_g2c_status.json"
+CALIBRATION_G2C_SCHEMA = "wave25-E-bao-cpl/calibration-g2c/v1"
+G2C_INPUTS = (
+    "design_gate.json",
+    "data/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+    "data/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+    "bao_model.py",
+    "calibrate_g2c.py",
+    "calibration_status.json",
+)
+G2C_KEYS = (
+    "starts_converged_and_agree",
+    "starts_chi2_agree_with_map",
+    "newton_step_small",
+    "newton_step_is_minus_hinv_gradient",
+    "sigma_stable_at_double_step",
+    "hessian_exactly_symmetric",
+    "hessian_positive_definite",
+    "starts_are_the_frozen_starts",
+    "hessian_steps_are_the_frozen_steps",
+    "simplex_steps_are_the_frozen_steps",
+    "map_inside_prior_box",
+    "chi2_min_is_finite_and_non_negative",
+    "sigmas_match_cov_diagonal",
+    "cov_exactly_symmetric",
+    "cov_is_twice_inverse_hessian",
+    "sigma_and_correlation_match_cov",
+    "delta_chi2_inside_sigma_window",
 )
 PENDING_REASON = {
     "G2a": "LCDM BAO-only calibration fit not yet run",
@@ -480,10 +511,14 @@ def _cov_is_twice_inverse_hessian_n(cov, hess):
     """
     if not _all_finite(cov, hess):
         return False
-    h = _exact_matrix(hess)
-    c = _exact_matrix(cov)
+    return _cov_is_twice_inverse_hessian_exact(_exact_matrix(cov), _exact_matrix(hess))
+
+
+def _cov_is_twice_inverse_hessian_exact(c, h):
+    """The exact core of the A06 rule (A13), on square lists of Fractions: c is Cov and h is H. Stored decimal values are read
+    exactly and judged here, so that no binary64 value enters the verdict (A15 rule 1, A17 (d))."""
     size = len(h)
-    if len(c) != size:
+    if len(c) != size or any(len(row) != size for row in c) or any(len(row) != size for row in h):
         raise ValueError("Cov and the Hessian must have the same size")
     if not _exact_symmetric(h) or _exact_ldl(h) is None:
         return False
@@ -548,13 +583,22 @@ def _newton_is_minus_hinv_gradient(newton, hess, grad):
     if len(newton) != n or len(hess) != n or any(len(row) != n for row in hess):
         raise ValueError("step, gradient and Hessian must share one length")
     mat = [[Fraction(float(value)) for value in row] for row in hess]
+    step = [Fraction(float(value)) for value in newton]
+    g = [Fraction(float(value)) for value in grad]
+    return _newton_is_minus_hinv_gradient_exact(step, mat, g)
+
+
+def _newton_is_minus_hinv_gradient_exact(step, mat, g):
+    """The exact core of the A12 Newton check, on rational step, Hessian and gradient (A15 rule 1, A16 (a)). A Hessian that is
+    not exactly symmetric or not positive definite gives False. A length mismatch raises."""
+    n = len(g)
+    if len(step) != n or len(mat) != n or any(len(row) != n for row in mat):
+        raise ValueError("step, gradient and Hessian must share one length")
     if any(mat[i][j] != mat[j][i] for i in range(n) for j in range(i)):
         return False
     factor = _exact_ldl(mat)
     if factor is None:
         return False
-    step = [Fraction(float(value)) for value in newton]
-    g = [Fraction(float(value)) for value in grad]
     r = [sum((mat[i][j] * step[j] for j in range(n)), Fraction(0)) + g[i] for i in range(n)]
     lhs = _exact_inverse_quadratic(factor, r)
     rhs = NEWTON_RESIDUAL_BOUND_SQUARED * _exact_inverse_quadratic(factor, g)
@@ -682,21 +726,295 @@ def grade_g2b(design):
     }
 
 
+# --- G2c: flat w0waCDM, BAO-only (A08, A15 to A19). The stored decimal fields are read exactly and judged exactly. ------------
+
+
+DECIMAL_TEXT = re.compile(r"[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
+DECIMAL_EXPONENT_LIMIT = 1000  # a stored value outside 10^(+-1000) is refused, so that no huge integer is ever formed
+COVARIANCE_GUARD = Fraction(1, 10**9)  # the 1e-9 relative bound of A16 (c) and A18 (c), decided exactly
+G2C_PRECISION_FLOOR = 40  # A15 rule 3: p is the least integer >= 40 with 10^(1-p) K <= 1e-9
+
+
+def _decimal(value, name):
+    """A stored decimal string, read exactly with Decimal (A15 rule 1, A17 (c)). A JSON number, a value of another type, or a
+    string that is not a finite decimal numeral raises as a malformed record."""
+    if not isinstance(value, str) or DECIMAL_TEXT.fullmatch(value) is None:
+        raise ValueError(name + " must be a finite decimal string, not " + repr(value))
+    number = Decimal(value)
+    if not -DECIMAL_EXPONENT_LIMIT < number.adjusted() < DECIMAL_EXPONENT_LIMIT:
+        raise ValueError(name + " is outside the accepted exponent range")
+    return number
+
+
+def _decimal_vector(value, n, name):
+    if not isinstance(value, list) or len(value) != n:
+        raise ValueError(name + " must be a list of " + str(n) + " decimal strings")
+    return [_decimal(item, name) for item in value]
+
+
+def _decimal_matrix(value, n, name):
+    if not isinstance(value, list) or len(value) != n:
+        raise ValueError(name + " must be a " + str(n) + " x " + str(n) + " list of decimal strings")
+    return [_decimal_vector(row, n, name) for row in value]
+
+
+def _integer(value, name):
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ValueError(name + " must be an integer, not " + repr(value))
+    return value
+
+
+def round_fraction(value, p, rounding=ROUND_HALF_EVEN):
+    """One correctly rounded division at precision p (A16 (b), A18 (b)): Decimal(numerator) / Decimal(denominator) under a
+    context of precision p. The two integers are exact, so the division is the only rounding."""
+    with localcontext() as ctx:
+        ctx.prec = p
+        ctx.rounding = rounding
+        return Decimal(value.numerator) / Decimal(value.denominator)
+
+
+def decimal_sqrt(text, p):
+    """Decimal.sqrt of a stored decimal at precision p, correctly rounded once (A16 (c), A18 (a))."""
+    with localcontext() as ctx:
+        ctx.prec = p
+        ctx.rounding = ROUND_HALF_EVEN
+        return Decimal(text).sqrt()
+
+
+def _exact_ldl_solve(factor, rhs):
+    """Solve H x = rhs from the exact LDL^T factor of H, by substitution alone (A12): forward, diagonal, then backward."""
+    unit, pivot = factor
+    n = len(rhs)
+    w = []
+    for i in range(n):
+        w.append(rhs[i] - sum((unit[i][k] * w[k] for k in range(i)), Fraction(0)))
+    x = [Fraction(0)] * n
+    for i in reversed(range(n)):
+        x[i] = w[i] / pivot[i] - sum((unit[k][i] * x[k] for k in range(i + 1, n)), Fraction(0))
+    return x
+
+
+def _exact_inverse(factor):
+    """The exact inverse of H from its LDL^T factor, one column per unit vector (A15 rule 3)."""
+    n = len(factor[1])
+    columns = [_exact_ldl_solve(factor, [Fraction(int(i == j)) for i in range(n)]) for j in range(n)]
+    return [[columns[j][i] for j in range(n)] for i in range(n)]
+
+
+def g2c_precision(h, factor):
+    """A15 rule 3, exact: p is the least integer >= 40 with 10^(1-p) K <= 1e-9, where K = n sum_i H_ii (H^-1)_ii and n = 4.
+    Returns p, K and the exact inverse of H. p depends on the stored H alone, and no grade chooses it (A17 (e))."""
+    n = len(h)
+    inverse = _exact_inverse(factor)
+    k = n * sum((h[i][i] * inverse[i][i] for i in range(n)), Fraction(0))
+    p = G2C_PRECISION_FLOOR
+    while Fraction(1, 10 ** (p - 1)) * k > COVARIANCE_GUARD:
+        p += 1
+    return p, k, inverse
+
+
+def g2c_diagnostics(h, k, p, inverse, eigenvalues):
+    """Recorded and never graded (A15 rule 6, A16 (e), A17 (g)): K, the bound 10^(1-p) K and kappa_inf, each rounded up to six
+    significant digits; the enclosure of cond(H), with lo = max_i H_ii / min_i H_ii rounded down and hi = tr(H) tr(H^-1)
+    rounded up; and the eigenvalues of H from a symmetric eigensolver, which are approximate binary64 values."""
+    n = len(h)
+    diag = [h[i][i] for i in range(n)]
+    h_inf = max(sum((abs(entry) for entry in row), Fraction(0)) for row in h)
+    inverse_inf = max(sum((abs(entry) for entry in row), Fraction(0)) for row in inverse)
+    lo = max(diag) / min(diag)
+    hi = sum(diag, Fraction(0)) * sum((inverse[i][i] for i in range(n)), Fraction(0))
+    return {
+        "K": str(round_fraction(k, 6, ROUND_CEILING)),
+        "bound_10_pow_1_minus_p_times_K": str(round_fraction(Fraction(1, 10 ** (p - 1)) * k, 6, ROUND_CEILING)),
+        "kappa_inf": str(round_fraction(h_inf * inverse_inf, 6, ROUND_CEILING)),
+        "cond_H_enclosure": [str(round_fraction(lo, 6, ROUND_FLOOR)), str(round_fraction(hi, 6, ROUND_CEILING))],
+        "eigenvalues_H_approximate": [float(value) for value in eigenvalues],
+    }
+
+
+def _variance_guard_exact(cov_ii, sigma):
+    """A16 (c)(i) and A19 (b): |Cov_ii - sigma_i^2| <= 1e-9 sigma_i^2, decided exactly on rationals."""
+    return abs(cov_ii - sigma * sigma) <= COVARIANCE_GUARD * sigma * sigma
+
+
+def _correlation_guard_exact(cov_12, sigma_1, sigma_2, rho):
+    """A16 (c)(ii) and (iii), A18 (c): rho agrees with r = Cov_12 / (sigma_1 sigma_2) to 1e-9 relative in both directions, and
+    |rho| < 1 strictly. Decided exactly. The sigmas are positive here, so r is defined."""
+    r = cov_12 / (sigma_1 * sigma_2)
+    return (
+        abs(rho - r) <= COVARIANCE_GUARD * abs(r)
+        and abs(r - rho) <= COVARIANCE_GUARD * abs(rho)
+        and abs(rho) < 1
+    )
+
+
+def _sigmas_match_cov_exact(sigma, cov):
+    """sigmas_match_cov_diagonal: each sigma is positive and squares to its Cov_ii under A16 (c)(i), decided exactly."""
+    return all(sigma[k] > 0 and _variance_guard_exact(cov[k][k], sigma[k]) for k in range(len(sigma)))
+
+
+def _sigma_and_correlation_exact(h, cov, sigma_text, rho_text, p_record):
+    """sigma_and_correlation_match_cov (A16 (c), A17 (a), A19): the four variance guards and the correlation guard, exact on the
+    stored decimals, the digit counts of sigma and rho against p, and p equal to the value A15 rule 3 computes from the stored H.
+    A Hessian that is not exactly symmetric or not positive definite gives False, because p is then not defined."""
+    if not _exact_symmetric(h):
+        return False
+    factor = _exact_ldl(h)
+    if factor is None:
+        return False
+    p_rule, _, _ = g2c_precision(h, factor)
+    if p_record != p_rule:
+        return False
+    sigma = [Fraction(text) for text in sigma_text]
+    if not _sigmas_match_cov_exact(sigma, cov):
+        return False
+    if not _correlation_guard_exact(cov[0][1], sigma[0], sigma[1], Fraction(rho_text)):
+        return False
+    return all(len(text.as_tuple().digits) <= p_rule for text in list(sigma_text) + [rho_text])
+
+
+def _map_inside_prior_box(om, p, w0, wa, design):
+    """map_inside_prior_box (A17 (f)): Omega_m in the frozen box, P > 0, w0 and wa in the prior box, and w0 + wa < 0. This is
+    the region where the A08 objective is finite."""
+    om_lo, om_hi = design["nuisance"]["omega_m_box"]
+    w0_lo, w0_hi = design["model"]["prior_box"]["w0"]
+    wa_lo, wa_hi = design["model"]["prior_box"]["wa"]
+    return bool(om_lo <= om <= om_hi and p > 0.0 and w0_lo <= w0 <= w0_hi and wa_lo <= wa <= wa_hi and w0 + wa < 0.0)
+
+
+def _delta_chi2_in_window(delta, design):
+    """delta_chi2_inside_sigma_window (A17 (b)): a closed interval with the binary64 endpoints of g2c_window."""
+    lo, hi = g2c_window(design)
+    return bool(math.isfinite(delta) and lo <= delta <= hi)
+
+
+def g2c_checks(fit, design, chi2_g2a_min):
+    """Each frozen G2c key as a boolean (A17 (f)), from the stored record and the G2a chi2_min, which is the reference of the
+    window. A missing key, or a value of the wrong type or shape, raises as a malformed record. A singular or non-positive
+    definite Hessian gives False for the keys that need it and never raises (swift-vertex, #2929). "all" is the conjunction."""
+    pre = design["calibration_targets"]["G2c"]["numerical_preconditions"]
+    om = _real(fit["omega_m_map"], "omega_m_map")
+    p_map = _real(fit["p_map_mpc"], "p_map_mpc")
+    w0 = _real(fit["w0_map"], "w0_map")
+    wa = _real(fit["wa_map"], "wa_map")
+    chi2_min = _real(fit["chi2_min"], "chi2_min")
+    chi2_ref = _real(chi2_g2a_min, "chi2_min of the G2a record")
+    runs = fit["starts"]
+    if not isinstance(runs, list):
+        raise ValueError("starts must be a list of Nelder-Mead runs")
+    run_start = [_vector_n(run["start"], 4, "start") for run in runs]
+    run_x = [_vector_n(run["x"], 4, "x") for run in runs]
+    run_chi2 = [_real(run["chi2"], "chi2") for run in runs]
+    h_text = _decimal_matrix(fit["hessian"], 4, "hessian")
+    cov_text = _decimal_matrix(fit["cov"], 4, "cov")
+    sigma_text = _decimal_vector(fit["sigma"], 4, "sigma")
+    rho_text = _decimal(fit["correlation_omega_m_p"], "correlation_omega_m_p")
+    p_record = _integer(fit["p_digits"], "p_digits")
+    grad = _vector_n(fit["gradient"], 4, "gradient")
+    newton = _vector_n(fit["newton_step"], 4, "newton_step")
+    sigma_double = _vector_n(fit["sigma_at_double_step"], 4, "sigma_at_double_step")
+    steps = _vector_n(fit["steps"], 4, "steps")
+    simplex = _vector_n(fit["simplex_steps"], 4, "simplex_steps")
+    frozen_starts = [_vector_n(start, 4, "nelder_mead_starts") for start in pre["nelder_mead_starts"]]
+    frozen_steps = _vector_n(pre["hessian_steps"], 4, "hessian_steps")
+    frozen_simplex = _vector_n(pre["nelder_mead_simplex_steps"], 4, "nelder_mead_simplex_steps")
+    h = [[Fraction(entry) for entry in row] for row in h_text]
+    cov = [[Fraction(entry) for entry in row] for row in cov_text]
+    sigma_exact = [Fraction(entry) for entry in sigma_text]
+    sigma_float = [float(entry) for entry in sigma_text]  # binary64, used only for the comparisons of A17 (c)
+    mapped = (om, p_map, w0, wa)
+    checks = {
+        "starts_converged_and_agree": bool(runs)
+        and all(
+            run["success"] is True
+            and all(abs(x[k] - mapped[k]) <= pre["start_agreement_sigma"] * sigma_float[k] for k in range(4))
+            for run, x in zip(runs, run_x)
+        ),
+        "starts_chi2_agree_with_map": bool(runs)
+        and all(abs(c - chi2_min) <= pre["starts_chi2_agreement_abs"] for c in run_chi2),
+        "newton_step_small": all(abs(newton[k]) <= pre["newton_step_sigma"] * sigma_float[k] for k in range(4)),
+        "newton_step_is_minus_hinv_gradient": _newton_is_minus_hinv_gradient_exact(
+            [Fraction(value) for value in newton], h, [Fraction(value) for value in grad]
+        ),
+        "sigma_stable_at_double_step": all(
+            abs(sigma_double[k] - sigma_float[k]) <= pre["sigma_double_step_relative"] * sigma_float[k] for k in range(4)
+        ),
+        "hessian_exactly_symmetric": _exact_symmetric(h),
+        "hessian_positive_definite": _exact_ldl(h) is not None,
+        "starts_are_the_frozen_starts": run_start == frozen_starts,
+        "hessian_steps_are_the_frozen_steps": steps == frozen_steps,
+        "simplex_steps_are_the_frozen_steps": simplex == frozen_simplex,
+        "map_inside_prior_box": _map_inside_prior_box(om, p_map, w0, wa, design),
+        "chi2_min_is_finite_and_non_negative": math.isfinite(chi2_min) and chi2_min >= 0.0,
+        "sigmas_match_cov_diagonal": _sigmas_match_cov_exact(sigma_exact, cov),
+        "cov_exactly_symmetric": _exact_symmetric(cov),
+        "cov_is_twice_inverse_hessian": _cov_is_twice_inverse_hessian_exact(cov, h),
+        "sigma_and_correlation_match_cov": _sigma_and_correlation_exact(h, cov, sigma_text, rho_text, p_record),
+        "delta_chi2_inside_sigma_window": _delta_chi2_in_window(chi2_ref - chi2_min, design),
+    }
+    checks["all"] = all(checks.values())
+    return checks
+
+
+def judge_g2c(fit, design, chi2_g2a_min):
+    return "PASS" if g2c_checks(fit, design, chi2_g2a_min)["all"] else "FAIL"
+
+
+def grade_g2c(design):
+    """G2c from calibration_g2c_status.json. No record, stale inputs or a G2a reference that is not PASS give PENDING. A record
+    that disagrees with its own stored numbers raises."""
+    if not CALIBRATION_G2C_PATH.exists():
+        return "PENDING", {"reason": PENDING_REASON["G2c"]}
+    g2a_grade, _ = grade_g2a(design)
+    if g2a_grade != "PASS":
+        return "PENDING", {"reason": "G2a reference is " + g2a_grade + ", so the G2c window has no reference"}
+    record = load_json_strict(CALIBRATION_G2C_PATH)
+    if record.get("schema") != CALIBRATION_G2C_SCHEMA or record.get("stage") != "G2c":
+        raise ValueError("calibration_g2c_status.json is not a G2c record")
+    inputs = record["inputs"]
+    if set(inputs) != set(G2C_INPUTS):
+        raise ValueError("G2c record must carry exactly the hashes: " + ", ".join(G2C_INPUTS))
+    stale = [name for name in G2C_INPUTS if sha256_of(HERE / name) != inputs[name]]
+    if stale:
+        return "PENDING", {"reason": "stale G2c record, inputs changed since the fit: " + ", ".join(stale)}
+    chi2_g2a = load_json_strict(CALIBRATION_PATH)["fit"]["chi2_min"]
+    checks = g2c_checks(record["fit"], design, chi2_g2a)
+    grade = "PASS" if checks["all"] else "FAIL"
+    if record["grade"] != grade or record["checks"] != checks:
+        raise ValueError("G2c record disagrees with its own stored numbers")
+    fit = record["fit"]
+    lo, hi = g2c_window(design)
+    return grade, {
+        "checks": checks,
+        "omega_m_map": fit["omega_m_map"],
+        "p_map_mpc": fit["p_map_mpc"],
+        "w0_map": fit["w0_map"],
+        "wa_map": fit["wa_map"],
+        "chi2_min": fit["chi2_min"],
+        "chi2_min_G2a": chi2_g2a,
+        "delta_chi2_map": chi2_g2a - fit["chi2_min"],
+        "delta_chi2_window": [lo, hi],
+        "p_digits": fit["p_digits"],
+        "diagnostics": record["diagnostics"],
+    }
+
+
 def compute_grades(design):
     g0, e0 = grade_g0(design)
     g1, e1 = grade_g1(design)
     g2a, e2a = grade_g2a(design)
     g2b, e2b = grade_g2b(design)
+    g2c, e2c = grade_g2c(design)
     grades = {
         "G0": g0,
         "G1": g1,
         "G2a": g2a,
         "G2b": g2b,
-        "G2c": "PENDING",
+        "G2c": g2c,
         "G3": "PENDING",
         "G4": "PENDING",
     }
-    return grades, {"G0": e0, "G1": e1, "G2a": e2a, "G2b": e2b}
+    return grades, {"G0": e0, "G1": e1, "G2a": e2a, "G2b": e2b, "G2c": e2c}
 
 
 def _check_region(region):
