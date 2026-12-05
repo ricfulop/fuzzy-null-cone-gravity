@@ -1,0 +1,162 @@
+{
+  "audit_id": "wave25_XC1_z2_bisection_audit",
+  "auditor": "pyrite (gemini-4-neon-xhigh)",
+  "audited_author": "helix (opus)",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "design_gate_sha256": "e1b8e04a00789852fa45d00105b57cd20572d9eca6a522eef458c195dabd8e7c",
+  "audited_input_sha256": {
+    "design_gate.json": "17219b3c59174b39263b730b5d01c562871827e8ac86bfb0d7f0a86b7e953480",
+    "p1_curves.py": "329a09fba6b2a6d3605b4c4cdcb2ea66b624238194c6a230817f05661a813f6d",
+    "p1_results.json": "f07bc86ab50217c7ea8bb70707b6c136ac50f347820b8bbe162e8322aa9e28d0",
+    "p3_results.json": "2551861b6210d5d1617522e79ed743dd5d250225925b183d8e06d39db3308e1f",
+    "p3_screen.py": "3e9d5b97233f730373fe0617607f3a15cd56177b37fe9d7a290ba2e318e1fcfa"
+  },
+  "verdict": "CONFIRMED_WITH_CORRECTIONS",
+  "verdict_reason": "Local P1-P3 survives with documented correction(s) in: A2a_node_fibre_smoothness, A2b_koszul_realizability, A2c_yukawa_incidence_filter, A3_p3_dp_enumeration",
+  "grades": {
+    "A1_p1_algebra": "VERIFIED_PASS",
+    "A2a_node_fibre_smoothness": "PASS_WITH_CORRECTION",
+    "A2b_koszul_realizability": "PASS_WITH_CORRECTION",
+    "A2c_yukawa_incidence_filter": "PASS_WITH_CORRECTION",
+    "A3_p3_dp_enumeration": "PASS_WITH_CORRECTION",
+    "A4_lean_formalization": "VERIFIED_PASS",
+    "A6_hygiene": "VERIFIED_PASS"
+  },
+  "grade_tally": {
+    "VERIFIED_PASS": 3,
+    "PASS_WITH_CORRECTION": 4,
+    "FAIL": 0,
+    "OPEN": 0
+  },
+  "p1_summary": {
+    "ord_f": 0,
+    "ord_g": 0,
+    "ord_Delta": 5,
+    "class_sum_KLS": [
+      12,
+      0,
+      -5
+    ],
+    "upstream_all_match": true,
+    "rpv_dim4_parity_mod2": 1,
+    "dim5_qqql_parity_mod2": 0
+  },
+  "p2_node_summary": {
+    "D5_at_node_is_zero": true,
+    "D6_at_node_is_zero": false,
+    "ord_z_Delta_at_generic_node": 6,
+    "ord_t_Delta_along_transverse_curve": 6,
+    "resolved_component_count_generic_node": 6,
+    "resolved_kodaira_type_generic_node": "I_6",
+    "control_CH_cap_M5bar_kodaira_type": "I_7",
+    "fourfold_smooth_generically": true,
+    "no_4612_at_generic_node": true,
+    "no_nonflat_at_generic_node": true,
+    "helix_I7_label_accurate": false
+  },
+  "p3_summary": {
+    "weyl_minus_one_counts": [
+      3,
+      6,
+      10,
+      16,
+      27,
+      56,
+      240
+    ],
+    "weyl_root_orbit_counts": [
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "upstream_count_mismatches": 0,
+    "optionA_pass_total": 66,
+    "optionA_koszul_h1_nonzero": 0,
+    "optionA_any_yukawa_viable": 62,
+    "optionA_zero_yukawa_all_splits": 4,
+    "optionA_best_split_zero_yukawa": 55,
+    "optionA_joint_clean": 62,
+    "optionB_pass_total": 345,
+    "optionB_koszul_h1_nonzero": 153,
+    "optionB_any_yukawa_viable": 324,
+    "optionB_zero_yukawa_all_splits": 21,
+    "optionB_best_split_zero_yukawa": 201,
+    "optionB_best_split_non_nef_C2": 23,
+    "optionB_best_split_neg_genus_C2": 17,
+    "optionB_joint_clean": 177,
+    "optionB_extended_extra_hits_ab7to12": 24
+  },
+  "p4_dp2_local_witness": {
+    "n": 2,
+    "c": [
+      0,
+      1,
+      -1
+    ],
+    "N": [
+      -1,
+      0,
+      0
+    ],
+    "l": [
+      2,
+      1,
+      1
+    ],
+    "h1_koszul": 0,
+    "points_p": 6,
+    "points_so12": 10,
+    "C1": [
+      0,
+      -1,
+      0
+    ],
+    "C2": [
+      13,
+      6,
+      5
+    ],
+    "h0_C2": 69,
+    "C1_dot_T10": 1,
+    "C1_dot_beta0": 2,
+    "C1_dot_gamma1": 3,
+    "C1_dot_C2": 6,
+    "g_C2": 41,
+    "C2_nef": true,
+    "yukawa_viable": true
+  },
+  "lean_summary": {
+    "pure_init": true,
+    "compile_ok": true,
+    "warnings": 0,
+    "has_sorry": false,
+    "has_native_decide": false,
+    "theorem_count": 24,
+    "axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mutations_tested": 5,
+    "mutations_rejected": 5,
+    "pass": true
+  },
+  "hygiene_summary": {
+    "arial_only_ok": true,
+    "fonts_stripped": [
+      "Arial-BoldMT",
+      "ArialMT"
+    ],
+    "quarantine_clean": true,
+    "remote_spend_usd": 0,
+    "hygiene_ok": true
+  },
+  "scope_boundaries": {
+    "core_link_status": "Link 3 local P1-P3 mechanism certified with corrections; P4 global base, P5 G4 flux, C1 moduli stabilization, and full C2/C4 stay OPEN here",
+    "tier_label": "At most strict Tier A candidate locally (dim-4 RPV forbidden; dim-5 QQQL/udue allowed per Erratum 25)"
+  }
+}
