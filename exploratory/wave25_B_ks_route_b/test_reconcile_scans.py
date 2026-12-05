@@ -580,8 +580,10 @@ def _dual_set(vertices) -> list:
 def _b2_vertex_hash(h11: int, h21: int, dual_vertices) -> str:
     """ks_h{h11}_{h21}_ plus the first 12 hex digits of sha256 of repr(sorted dual vertices).
 
-    A reconstruction, found by a search over serializations on the five pinned B1b ids. The index-2
-    marks were not part of that search, so their agreement in the join test is a held-out check.
+    B2's serialization, as in canonical_ks_vertex_hash_id (reproduce.py) and the fetch in ks_fetch.py at
+    commit 7c7c6626 (board #1781). The ID depends on the coordinate presentation, so it does not identify a
+    polytope up to SL(4,Z). The lane found the serialization by a search on the five pinned B1b ids. The
+    index-2 marks were not part of that search, so their agreement in the join test is a held-out check.
     """
     digest = hashlib.sha256(repr(_dual_set(dual_vertices)).encode("utf-8")).hexdigest()
     return "ks_h%d_%d_%s" % (h11, h21, digest[:12])
