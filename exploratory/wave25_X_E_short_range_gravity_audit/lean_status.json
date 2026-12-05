@@ -1,0 +1,64 @@
+{
+  "axioms_by_theorem": {
+    "ShortRangeAudit.all_four_verdicts_reachable": [],
+    "ShortRangeAudit.arith_geom_tail_partial_sum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ShortRangeAudit.crossing_mass_rational_brackets": [],
+    "ShortRangeAudit.fierz_pauli_first_shell_alpha": [],
+    "ShortRangeAudit.force_tail_log_deriv_pos": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ShortRangeAudit.geom_tail_partial_sum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ShortRangeAudit.kk_force_tail_identity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ShortRangeAudit.overlap_sqrt_three_eighths_bracket": [],
+    "ShortRangeAudit.yukawa_subinterval_soundness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "file": "ShortRangeAudit.lean",
+  "lean_version": "4.36.0",
+  "live_mutations_rejected": 4,
+  "mutations": [
+    {
+      "exit_code": 1,
+      "name": "M1_wrong_alpha_numerator",
+      "rejected": true
+    },
+    {
+      "exit_code": 1,
+      "name": "M2_wrong_kk_force_sign",
+      "rejected": true
+    },
+    {
+      "exit_code": 1,
+      "name": "M3_wrong_sqrt_bracket",
+      "rejected": true
+    },
+    {
+      "exit_code": 1,
+      "name": "M4_wrong_classifier_reachability",
+      "rejected": true
+    }
+  ],
+  "native_decide_count": 0,
+  "pure_init": true,
+  "sorry_count": 0,
+  "theorem_count": 9,
+  "warnings": 0
+}
