@@ -139,6 +139,6 @@ Scope: tree level, minimal coupling, modulus comparison. Phase conventions are n
 
 - A3a covers neutral helicity-½ legs only: no four-fermion amplitudes and no QED vertex.
 - A1 is tree level and minimal coupling only. It contains no SM loops and no EFT coefficients yet.
-- The A1b-3 derivative-term reduction (X1 = 2J² + Q − 2P) is derived by hand, not symbolically. It is validated only indirectly, by reproducing all four Drummond–Hathrell entries and the scalar Cheung–Remmen value.
+- The A1b-3 derivative-term reduction (X1 = 2J² + Q − 2P) was derived by hand here. It is now closed externally: @quasar X-A1b34 P2 (bbaf6c6) proves X1 − ∇_iV^i ≡ 2J² − 2P + Q_MTW symbolically over all second derivatives, with no builder code imported. The same audit records MAJOR-SIGN-01 as closed by Erratum E1 (handoff v2).
 - These checks are high-precision numerics, not exact symbolic proofs, although the 10⁻²⁷ residual leaves no ambiguity.
 - No positivity statement is made yet. Link 1 stays PARTIAL.
