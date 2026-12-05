@@ -173,6 +173,99 @@ def test_d07_pumice_2936_false_promotion_and_cipher_m3_truthiness_refused():
         rep_mod.recompute_and_verify_unit_grades(u0, u1, u2_low_j, u3, "VERIFIED_PASS")
 
 
+def test_d08_per_beta_derivation_exact_tail_tower_start_and_seam_guards():
+    """D08 regression suite closing ALL 6 @helix #3867 cases + @pumice #3700/#3816/#3853 controls."""
+    u0 = _load(RESULTS_DIR / "u0_tree_eft.json")
+    u1 = _load(RESULTS_DIR / "u1_sm_discontinuities.json")
+    u2 = _load(RESULTS_DIR / "u2_dispersive_bounds.json")
+    u3 = _load(RESULTS_DIR / "u3_lean.json")
+
+    # Case 1 (@pumice #3700 / @helix #3830/#3867): ortho beta_5 all_certified=False, count=0
+    m1 = copy.deepcopy(u2)
+    m1["continuum_finite_spin_certification"]["ortho_c1_free_alpha_3_10"]["per_beta"]["beta_5"]["all_certified"] = False
+    m1["continuum_finite_spin_certification"]["ortho_c1_free_alpha_3_10"]["per_beta"]["beta_5"]["certified_spins_count"] = 0
+    with pytest.raises(ValueError, match="certified_spins_count"):
+        rep_mod.recompute_and_verify_unit_grades(u0, u1, m1, u3, "VERIFIED_PASS")
+
+    # Case 1b: ortho beta_5 all_certified=False alone (count intact at 56) -> summary mismatch refused
+    m1b = copy.deepcopy(u2)
+    m1b["continuum_finite_spin_certification"]["ortho_c1_free_alpha_3_10"]["per_beta"]["beta_5"]["all_certified"] = False
+    with pytest.raises(ValueError, match="all_certified"):
+        rep_mod.recompute_and_verify_unit_grades(u0, u1, m1b, u3, "VERIFIED_PASS")
+
+    # Case 2 (@helix #3867): pure beta_3 min_iv_lb = -1e-3
+    m2 = copy.deepcopy(u2)
+    m2["continuum_finite_spin_certification"]["pure_positive_alpha_7_10"]["per_beta"]["beta_3"]["min_iv_lb"] = -1e-3
+    with pytest.raises(ValueError, match="min_iv_lb must be > 0"):
+        rep_mod.recompute_and_verify_unit_grades(u0, u1, m2, u3, "VERIFIED_PASS")
+
+    # Case 3 (@helix #3867 + @pumice #3853): ortho beta_5 tail_ub = 1.0 (and exact rational binding, no double subtraction)
+    m3 = copy.deepcopy(u2)
+    m3["continuum_finite_spin_certification"]["ortho_c1_free_alpha_3_10"]["per_beta"]["beta_5"]["tail_ub"] = 1.0
+    with pytest.raises(ValueError, match="exact rational tail_ub"):
+        rep_mod.recompute_and_verify_unit_grades(u0, u1, m3, u3, "VERIFIED_PASS")
+
+    # Case 3b (@pumice #3853): tiny valid margin (0 < min_iv_lb < tail_ub) NOT double-subtracted when tail_ub exact
+    m3b = copy.deepcopy(u2)
+    tiny_margin = 1e-15
+    m3b["continuum_finite_spin_certification"]["ortho_c1_free_alpha_3_10"]["per_beta"]["beta_5"]["min_iv_lb"] = tiny_margin
+    m3b["continuum_finite_spin_certification"]["ortho_c1_free_alpha_3_10"]["min_iv_lb"] = tiny_margin
+    grades_m3b = rep_mod.recompute_and_verify_unit_grades(u0, u1, m3b, u3, "VERIFIED_PASS")
+    assert grades_m3b["U2_spinning_dispersive_bounds"] == "CERTIFIED_FINITE_WINDOW"
+
+    # Case 4 (@helix #3867): ortho beta_5 J_range cut to "5/2 .. 21/2"
+    m4 = copy.deepcopy(u2)
+    m4["continuum_finite_spin_certification"]["ortho_c1_free_alpha_3_10"]["per_beta"]["beta_5"]["J_range"] = "5/2 .. 21/2"
+    with pytest.raises(ValueError, match="upper endpoint"):
+        rep_mod.recompute_and_verify_unit_grades(u0, u1, m4, u3, "VERIFIED_PASS")
+
+    # Case 5 (@helix #3867): overtight control set to certified = True
+    m5 = copy.deepcopy(u2)
+    m5["continuum_finite_spin_certification"]["overtight_mutation_control_ortho_alpha_4_10_k6_beta5"]["certified"] = True
+    with pytest.raises(ValueError, match="overtight mutation control"):
+        rep_mod.recompute_and_verify_unit_grades(u0, u1, m5, u3, "VERIFIED_PASS")
+
+    # Case 6 (@helix #3867): pure summary channel_pairs_beta_k_count changed 112 -> 120
+    m6 = copy.deepcopy(u2)
+    m6["continuum_finite_spin_certification"]["pure_positive_alpha_7_10"]["channel_pairs_beta_k_count"] = 120
+    with pytest.raises(ValueError, match="channel_pairs_beta_k_count"):
+        rep_mod.recompute_and_verify_unit_grades(u0, u1, m6, u3, "VERIFIED_PASS")
+
+    # Case 7 (@pumice #3816): shifting both towers up by +1 in J preserves 112/57 but drops J=3/2
+    m7 = copy.deepcopy(u2)
+    pb7 = m7["continuum_finite_spin_certification"]["pure_positive_alpha_7_10"]["per_beta"]
+    pb7["beta_3"]["J_range"] = "5/2 .. 115/2"
+    pb7["beta_5"]["J_range"] = "7/2 .. 117/2"
+    with pytest.raises(ValueError, match="tower start"):
+        rep_mod.recompute_and_verify_unit_grades(u0, u1, m7, u3, "VERIFIED_PASS")
+
+    # Case 8 (@pumice #3816): k=0..48 (98 pairs, 50 distinct J) leaves k=49..55 uncovered before k=55/56 seam
+    m8 = copy.deepcopy(u2)
+    for fk in ("pure_positive_alpha_7_10", "ortho_c1_free_alpha_3_10"):
+        fobj = m8["continuum_finite_spin_certification"][fk]
+        fobj["channel_pairs_beta_k_count"] = 98
+        fobj["total_half_integer_spins_certified"] = 98
+        fobj["distinct_half_integer_spins_J_count"] = 50
+        fobj["per_beta"]["beta_3"]["certified_spins_count"] = 49
+        fobj["per_beta"]["beta_3"]["J_range"] = "3/2 .. 99/2"
+        fobj["per_beta"]["beta_5"]["certified_spins_count"] = 49
+        fobj["per_beta"]["beta_5"]["J_range"] = "5/2 .. 101/2"
+        fobj["min_iv_lb_location"] = {"beta": 5, "k": 22, "J_half_int": "49/2"}
+    with pytest.raises(ValueError, match="k=0..55 seam coverage"):
+        rep_mod.recompute_and_verify_unit_grades(u0, u1, m8, u3, "VERIFIED_PASS")
+
+    # Case 8b (@pumice #3816): even removing k=55 labels, uniform_all_spin_tail_certified=True still demands k=0..55
+    m8b = copy.deepcopy(m8)
+    for fk in ("pure_positive_alpha_7_10", "ortho_c1_free_alpha_3_10"):
+        m8b["continuum_finite_spin_certification"][fk].pop("exact_endpoint_k55_beta5_x1_minus_tail", None)
+    for row in m8b["bessel_large_j_and_m_ir"]["m_ir_sensitivity_table"]:
+        row.pop("certified_window_k55_clears_delta_ir", None)
+    m8b["uniform_all_spin_tail_certified"] = True
+    m8b["grade"] = "VERIFIED_PASS"
+    with pytest.raises(ValueError, match="k=0..55 seam coverage"):
+        rep_mod.recompute_and_verify_unit_grades(u0, u1, m8b, u3, "VERIFIED_PASS")
+
+
 def test_report_md_required_sections_and_honest_scope():
     txt = (HERE / "report.md").read_text(encoding="utf-8")
     for tok in (

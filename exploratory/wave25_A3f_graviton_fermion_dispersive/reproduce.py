@@ -14,7 +14,9 @@ import argparse
 from fractions import Fraction as Fr
 import hashlib
 import json
+import math
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -49,6 +51,11 @@ from verdict import (  # noqa: E402
 # passes SHA-256 verification and clears the k=55 -> 56 window-to-tail handoff (<= 3.077096e-6 at k=55).
 PINNED_UNIFORM_TAIL_CERTS: dict[str, str] = {}
 EXACT_K55_PURE_MIN_UB = 3.077096332965e-6
+CANONICAL_U2_FUNCTIONALS: dict[str, tuple[Fr, Fr, Fr]] = {
+    "pure_positive_alpha_7_10": (Fr(7, 10), Fr(1, 1), Fr(0, 1)),
+    "ortho_c1_free_alpha_3_10": (Fr(3, 10), Fr(56, 29), Fr(-1008, 29)),
+}
+_HALF_INT_RANGE_RE = re.compile(r"^(\d+)/2 \.\. (\d+)/2$")
 
 
 def _require_strict_bool(val: object, name: str) -> bool:
@@ -61,6 +68,164 @@ def _require_strict_int(val: object, name: str) -> int:
     if type(val) is not int:
         raise ValueError(f"Gate field {name!r} must be an exact int, got {type(val).__name__}: {val!r}")
     return val
+
+
+def _require_finite_number(val: object, name: str) -> float:
+    if type(val) is bool or not isinstance(val, (int, float)):
+        raise ValueError(f"Gate field {name!r} must be a finite number, got {type(val).__name__}: {val!r}")
+    fval = float(val)
+    if not math.isfinite(fval):
+        raise ValueError(f"Gate field {name!r} must be finite, got {val!r}")
+    return fval
+
+
+def _parse_exact_half_int_range(j_range: object, beta: int, count: int, name: str) -> set[int]:
+    """Parse J_range strictly as '{beta}/2 .. {beta + 2*(count-1)}/2' (D08 / @pumice #3816, @helix #3867).
+    Binds each tower's start to beta/2 (refusing shifted towers that drop J=3/2) and its upper endpoint
+    to exact contiguous k=0..count-1 coverage, returning the set of 2*J odd integers.
+    """
+    if type(j_range) is not str:
+        raise ValueError(f"{name} must be a str, got {type(j_range).__name__}: {j_range!r}")
+    m = _HALF_INT_RANGE_RE.match(j_range)
+    if m is None:
+        raise ValueError(f"{name} has invalid J_range format: {j_range!r}")
+    start_2j = int(m.group(1))
+    end_2j = int(m.group(2))
+    if start_2j != beta:
+        raise ValueError(f"{name} tower start {start_2j}/2 != required {beta}/2 (@pumice #3816)")
+    expected_end_2j = beta + 2 * (count - 1)
+    if end_2j != expected_end_2j:
+        raise ValueError(
+            f"{name} upper endpoint {end_2j}/2 != contiguous {expected_end_2j}/2 for count={count}"
+        )
+    return {beta + 2 * k for k in range(count)}
+
+
+def _verify_u2_functional_from_per_beta(
+    func_key: str,
+    func_obj: object,
+    *,
+    require_k55_seam: bool,
+) -> tuple[bool, int, int]:
+    """Derive all_certified, pair count, distinct half-integer J union, and min_iv_lb directly from
+    per_beta records, bind exact rational tail_ub without double-subtracting terr (@pumice #3853),
+    bind tower start to beta/2 and k=0..55 seam coverage (@pumice #3816), and reject any mismatch
+    with summary fields (@pumice #3700, @helix #3830/#3867).
+    """
+    if not isinstance(func_obj, dict):
+        raise ValueError(f"U2 functional {func_key!r} must be a dict")
+    alpha_exp, a0_exp, a1_exp = CANONICAL_U2_FUNCTIONALS[func_key]
+    for pname, pexp in (("alpha", alpha_exp), ("a0", a0_exp), ("a1", a1_exp)):
+        raw_p = func_obj.get(pname)
+        if type(raw_p) is not str:
+            raise ValueError(f"{func_key}.{pname} must be an exact rational string, got {raw_p!r}")
+        try:
+            parsed_p = Fr(raw_p)
+        except Exception as exc:
+            raise ValueError(f"{func_key}.{pname} invalid rational {raw_p!r}: {exc}") from exc
+        if parsed_p != pexp:
+            raise ValueError(f"{func_key}.{pname} {parsed_p} != canonical {pexp}")
+
+    per_beta = func_obj.get("per_beta")
+    if not isinstance(per_beta, dict) or set(per_beta.keys()) != {"beta_3", "beta_5"}:
+        raise ValueError(f"{func_key}.per_beta must have exact keys {{'beta_3', 'beta_5'}}")
+
+    per_beta_counts: dict[int, int] = {}
+    per_beta_all: list[bool] = []
+    per_beta_min_lbs: list[float] = []
+    union_2j: set[int] = set()
+
+    for bkey, beta in (("beta_3", 3), ("beta_5", 5)):
+        rec = per_beta[bkey]
+        if not isinstance(rec, dict):
+            raise ValueError(f"{func_key}.per_beta.{bkey} must be a dict")
+        rec_all = _require_strict_bool(rec.get("all_certified"), f"{func_key}.{bkey}.all_certified")
+        rec_cnt = _require_strict_int(rec.get("certified_spins_count"), f"{func_key}.{bkey}.certified_spins_count")
+        if rec_cnt < 1:
+            raise ValueError(f"{func_key}.{bkey}.certified_spins_count must be >= 1, got {rec_cnt}")
+        rec_min_lb = _require_finite_number(rec.get("min_iv_lb"), f"{func_key}.{bkey}.min_iv_lb")
+        if not (rec_min_lb > 0.0):
+            raise ValueError(f"{func_key}.{bkey}.min_iv_lb must be > 0, got {rec_min_lb!r}")
+        rec_tail = _require_finite_number(rec.get("tail_ub"), f"{func_key}.{bkey}.tail_ub")
+        expected_tail_fr = u2_mod.geometric_tail_upper_bound(alpha_exp, a0_exp, a1_exp, beta, N_geom=16)
+        expected_tail_f64 = float(expected_tail_fr)
+        if rec_tail != expected_tail_f64:
+            raise ValueError(
+                f"{func_key}.{bkey}.tail_ub {rec_tail!r} != exact rational tail_ub "
+                f"{expected_tail_fr} ({expected_tail_f64!r})"
+            )
+        tower_2j = _parse_exact_half_int_range(
+            rec.get("J_range"), beta, rec_cnt, f"{func_key}.{bkey}.J_range"
+        )
+        per_beta_counts[beta] = rec_cnt
+        per_beta_all.append(rec_all)
+        per_beta_min_lbs.append(rec_min_lb)
+        union_2j |= tower_2j
+
+    derived_all = all(per_beta_all)
+    derived_pairs = sum(per_beta_counts.values())
+    derived_distinct_j = len(union_2j)
+    derived_min_lb = min(per_beta_min_lbs)
+    derived_min_k_max = min(c - 1 for c in per_beta_counts.values())
+
+    summary_all = _require_strict_bool(func_obj.get("all_certified"), f"{func_key}.all_certified")
+    summary_pairs = _require_strict_int(
+        func_obj.get("channel_pairs_beta_k_count"), f"{func_key}.channel_pairs_beta_k_count"
+    )
+    summary_total = _require_strict_int(
+        func_obj.get("total_half_integer_spins_certified"), f"{func_key}.total_half_integer_spins_certified"
+    )
+    summary_distinct_j = _require_strict_int(
+        func_obj.get("distinct_half_integer_spins_J_count"), f"{func_key}.distinct_half_integer_spins_J_count"
+    )
+    summary_min_lb = _require_finite_number(func_obj.get("min_iv_lb"), f"{func_key}.min_iv_lb")
+
+    if summary_all != derived_all:
+        raise ValueError(f"{func_key} summary all_certified={summary_all} != per_beta derived {derived_all}")
+    if summary_pairs != derived_pairs:
+        raise ValueError(
+            f"{func_key} summary channel_pairs_beta_k_count={summary_pairs} != per_beta derived {derived_pairs}"
+        )
+    if summary_total != derived_pairs:
+        raise ValueError(
+            f"{func_key} summary total_half_integer_spins_certified={summary_total} != per_beta derived {derived_pairs}"
+        )
+    if summary_distinct_j != derived_distinct_j:
+        raise ValueError(
+            f"{func_key} summary distinct half-integer J={summary_distinct_j} != per_beta derived {derived_distinct_j}"
+        )
+    if summary_min_lb != derived_min_lb:
+        raise ValueError(
+            f"{func_key} summary min_iv_lb={summary_min_lb!r} != per_beta derived min {derived_min_lb!r}"
+        )
+
+    loc = func_obj.get("min_iv_lb_location")
+    if not isinstance(loc, dict):
+        raise ValueError(f"{func_key}.min_iv_lb_location must be a dict")
+    loc_beta = _require_strict_int(loc.get("beta"), f"{func_key}.min_iv_lb_location.beta")
+    loc_k = _require_strict_int(loc.get("k"), f"{func_key}.min_iv_lb_location.k")
+    loc_j = loc.get("J_half_int")
+    if loc_beta not in per_beta_counts or not (0 <= loc_k < per_beta_counts[loc_beta]):
+        raise ValueError(f"{func_key}.min_iv_lb_location out of certified tower range: {loc!r}")
+    if loc_j != f"{loc_beta + 2 * loc_k}/2":
+        raise ValueError(
+            f"{func_key}.min_iv_lb_location.J_half_int {loc_j!r} != {loc_beta + 2 * loc_k}/2"
+        )
+
+    if derived_distinct_j < 50:
+        raise ValueError(f"{func_key} derived distinct half-integer J count < 50: {derived_distinct_j}")
+
+    claims_k55_or_112 = (
+        require_k55_seam
+        or (derived_pairs >= 112)
+        or ("exact_endpoint_k55_beta5_x1_minus_tail" in func_obj)
+    )
+    if claims_k55_or_112 and derived_min_k_max < 55:
+        raise ValueError(
+            f"{func_key} fails k=0..55 seam coverage (min_k_max={derived_min_k_max} < 55, @pumice #3816)"
+        )
+
+    return derived_all, derived_pairs, derived_distinct_j
 
 
 def verify_uniform_tail_certificate(cert_rel: object) -> bool:
@@ -141,7 +306,7 @@ def recompute_and_verify_unit_grades(
     if u1.get("grade") != u1_recomp:
         raise ValueError(f"U1 stored grade {u1.get('grade')!r} != recomputed {u1_recomp!r}")
 
-    # --- U2 (strict bools + distinct_J >= 50 + mandatory pinned tail cert for True) ---
+    # --- U2 (D07+D08: strict bools/ints, per_beta derivation, exact rational tail_ub, tower/seam & tail-cert guards) ---
     u2_id = u2["sum_rule_identities"]
     u2_cert = u2["continuum_finite_spin_certification"]
     u2_pure = u2_cert["pure_positive_alpha_7_10"]
@@ -151,22 +316,41 @@ def recompute_and_verify_unit_grades(
     u2_sm = u2["sm_positive_control"]
 
     tail_flag = _require_strict_bool(u2.get("uniform_all_spin_tail_certified"), "u2.uniform_all_spin_tail_certified")
-    if tail_flag is True:
-        verify_uniform_tail_certificate(u2.get("uniform_tail_certificate_rel"))
+    mir_table = u2_bess.get("m_ir_sensitivity_table")
+    mir_disclosed = isinstance(mir_table, list) and len(mir_table) >= 4
+    claims_k55_in_table = isinstance(mir_table, list) and any(
+        isinstance(row, dict) and "certified_window_k55_clears_delta_ir" in row for row in mir_table
+    )
+    require_k55_seam = bool(tail_flag is True or claims_k55_in_table)
 
-    pure_pairs = _require_strict_int(u2_pure["channel_pairs_beta_k_count"], "u2.pure.channel_pairs")
-    ortho_pairs = _require_strict_int(u2_ortho["channel_pairs_beta_k_count"], "u2.ortho.channel_pairs")
-    pure_distinct_j = _require_strict_int(u2_pure["distinct_half_integer_spins_J_count"], "u2.pure.distinct_J")
-    ortho_distinct_j = _require_strict_int(u2_ortho["distinct_half_integer_spins_J_count"], "u2.ortho.distinct_J")
+    pure_all, pure_pairs, pure_distinct_j = _verify_u2_functional_from_per_beta(
+        "pure_positive_alpha_7_10", u2_pure, require_k55_seam=require_k55_seam
+    )
+    ortho_all, ortho_pairs, ortho_distinct_j = _verify_u2_functional_from_per_beta(
+        "ortho_c1_free_alpha_3_10", u2_ortho, require_k55_seam=require_k55_seam
+    )
     if min(pure_distinct_j, ortho_distinct_j) < 50:
         raise ValueError(f"U2 distinct half-integer J count < 50: pure={pure_distinct_j}, ortho={ortho_distinct_j}")
 
-    all_fin_pos = (
-        _require_strict_bool(u2_pure["all_certified"], "u2.pure.all_certified")
-        and _require_strict_bool(u2_ortho["all_certified"], "u2.ortho.all_certified")
-        and _require_strict_bool(u2_mut["rejected_as_expected"], "u2.mut.rejected_as_expected")
-    )
-    mir_disclosed = isinstance(u2_bess.get("m_ir_sensitivity_table"), list) and len(u2_bess["m_ir_sensitivity_table"]) >= 4
+    if not isinstance(u2_mut, dict):
+        raise ValueError("u2.overtight_mutation_control must be a dict")
+    mut_cert = _require_strict_bool(u2_mut.get("certified"), "u2.mut.certified")
+    mut_rej = _require_strict_bool(u2_mut.get("rejected_as_expected"), "u2.mut.rejected_as_expected")
+    mut_det = u2_mut.get("details")
+    if not isinstance(mut_det, dict):
+        raise ValueError("u2.mut.details must be a dict")
+    mut_det_cert = _require_strict_bool(mut_det.get("certified"), "u2.mut.details.certified")
+    mut_ub_plus_tail = _require_finite_number(mut_det.get("ub_plus_tail"), "u2.mut.details.ub_plus_tail")
+    if mut_cert is not False or mut_det_cert is not False or mut_rej is not True or not (mut_ub_plus_tail < 0.0):
+        raise ValueError(
+            f"U2 overtight mutation control failed closed: certified={mut_cert}, "
+            f"details.certified={mut_det_cert}, rejected_as_expected={mut_rej}, ub_plus_tail={mut_ub_plus_tail!r}"
+        )
+
+    if tail_flag is True:
+        verify_uniform_tail_certificate(u2.get("uniform_tail_certificate_rel"))
+
+    all_fin_pos = bool(pure_all and ortho_all and mut_rej and (mut_cert is False) and (mut_det_cert is False))
     u2_recomp = grade_u2_dispersive_bounds(
         exact_pole_cancellation_ok=_require_strict_bool(u2_id["all_identities_exact"], "u2.all_identities_exact"),
         finite_spins_certified_count=min(pure_pairs, ortho_pairs),
@@ -344,6 +528,7 @@ def build_handoff_dict() -> dict[str, object]:
             "u2_audited_base_commit": "c47d25b6",
             "u2_audited_base_handoff_sha256": "e7a79c55fcb33914518348252e7a49463bd16406d54d541be308dd526269355f",
             "co_reviews_closed_in_D07": ["@pumice #2936/#3209/#3233/#3290", "@cipher #3127/#3160/#3266/#3312/#3437", "@helix #3050/#3176/#3201/#3242/#3281"],
+            "co_reviews_closed_in_D08": ["@pumice #3700/#3816/#3853", "@helix #3789/#3830/#3867"],
         },
         "unit_highlights": {
             "U0_all_48_massless_and_16_crossed_exact_qi": u0["exact_qi_feynman_checks"]["all_exact_qi"],
@@ -377,7 +562,7 @@ def build_handoff_dict() -> dict[str, object]:
         "explicit_premises": u2["explicit_premises"],
         "c5_sm_slot4_contract_summary": {
             "role": "graviton_fermion_boxes",
-            "status_proposal": "CERTIFIED_FINITE_WINDOW_U2_AUDITED_D07",
+            "status_proposal": "CERTIFIED_FINITE_WINDOW_U2_AUDITED_D08",
             "planck_convention": "reduced_M_P",
             "graviton_pole_coeff": 1,
             "m_ir_dependence_disclosed": True,
