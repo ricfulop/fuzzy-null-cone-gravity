@@ -1,0 +1,20 @@
+<signal name="su5_cpu_t2_s" label="SU(5) 2-thread sweep time" unit="s" digits="4" better="lower" />
+<signal name="su5_cpu_t8_s" label="SU(5) 8-thread sweep time" unit="s" digits="4" better="lower" />
+<signal name="su5_gpu_fp64_s" label="SU(5) GB10 GPU FP64 sweep time" unit="s" digits="4" better="lower" />
+<signal name="gpu_speedup_su5" label="GPU/CPU speedup at SU(5)" digits="2" better="higher" />
+<signal name="q45_t2" label="Measured D-exponent q45 (2-thread)" digits="3" />
+<signal name="max_grad_rel_err" label="Max analytic vs FD gradient error" digits="10" better="lower" />
+<signal name="max_pf_det_rel_err" label="Max log|Pf| vs 0.5 log|det| error" digits="12" better="lower" />
+<signal name="mem_avail_gb" label="Spark MemAvailable" unit="GB" digits="2" />
+<signal name="peak_rss_mb" label="Peak RSS" unit="MB" digits="1" better="lower" />
+<signal name="stage" label="Hardware / threads" />
+<signal name="N" label="SU(N)" digits="0" />
+<signal name="D" label="Matrix size" digits="0" />
+<signal name="threads" label="Threads" digits="0" />
+<signal name="sweep_s" label="Sweep time" unit="s" digits="4" better="lower" />
+<signal name="speedup_vs_cpu1" label="Speedup vs 1-thread CPU" digits="2" better="higher" />
+<signal name="rel_err" label="Verification rel error" digits="10" better="lower" />
+<view headline="su5_cpu_t2_s su5_gpu_fp64_s">
+  <stats of="su5_cpu_t2_s su5_cpu_t8_s su5_gpu_fp64_s q45_t2 peak_rss_mb" />
+  <table name="benchmarks" columns="stage N D threads sweep_s speedup_vs_cpu1 rel_err" />
+</view>
