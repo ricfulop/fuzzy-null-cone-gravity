@@ -640,6 +640,45 @@ def _direct_bhsr_exclusion_witnesses(
     ]
 
 
+def _looks_like_bhsr_mode_rows(value: Any) -> bool:
+    if not isinstance(value, list) or len(value) < 2:
+        return False
+    mass_keys = {"m_a_eV", "mass_eV"}
+    coupling_keys = {"f_pert_GeV", "fpert_GeV"}
+    return all(
+        isinstance(row, dict)
+        and bool(mass_keys.intersection(row))
+        and bool(coupling_keys.intersection(row))
+        for row in value
+    )
+
+
+def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
+    """Find an attached multi-mode BHSR payload that has no registered replay contract."""
+    mode_tokens = ("mode", "spectrum", "ledger")
+
+    def visit(node: Any, path: tuple[str, ...]) -> bool:
+        bhsr_context = any("bhsr" in part or "axiverse" in part for part in path)
+        named_mode_context = any(token in part for part in path for token in mode_tokens)
+        if _looks_like_bhsr_mode_rows(node) and (bhsr_context or named_mode_context):
+            return True
+        if isinstance(node, dict):
+            for key, child in node.items():
+                normalized = str(key).lower().replace("-", "_")
+                child_path = path + (normalized,)
+                has_mode_marker = any(token in normalized for token in mode_tokens)
+                has_axiverse_marker = "bhsr" in normalized or "axiverse" in normalized or bhsr_context
+                if has_mode_marker and has_axiverse_marker and isinstance(child, (dict, list)):
+                    return True
+                if visit(child, child_path):
+                    return True
+        elif isinstance(node, list):
+            return any(visit(child, path) for child in node)
+        return False
+
+    return visit(value, ())
+
+
 def _replay_axiverse_subcorridor(subcorridor_id: str, data: dict[str, Any], scope_verified: Any) -> str:
     """Recompute one claimed status through the pinned owner or named exact path."""
     owner, gate = _load_pinned_axiverse_owner()
@@ -810,6 +849,7 @@ def _axiverse_assessment_errors(
 ) -> list[str]:
     errors: list[str] = []
     parameters = candidate["parameters"]
+    has_unreplayed_mode_ledger = _has_unreplayed_bhsr_mode_ledger(parameters)
     assessment = parameters.get("axiverse_subcorridors")
     check_assessment = check.get("axiverse_assessment")
     if not isinstance(assessment, dict) or set(assessment) != {"bhsr", "qcd_cooling", "ula_structure"}:
@@ -1025,6 +1065,8 @@ def _axiverse_assessment_errors(
     ):
         expected_status = "compatible"
     else:
+        expected_status = "unresolved"
+    if expected_status == "compatible" and has_unreplayed_mode_ledger:
         expected_status = "unresolved"
     owner_status = check_assessment.get("status")
     if not isinstance(owner_status, str) or reference["status_map"].get(owner_status) != expected_status:
@@ -1380,10 +1422,13 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                     else:
                         alpha_lower, alpha_upper = alpha_interval
                         lambda_lower, lambda_upper = lambda_interval
-                        if lambda_lower is None:
-                            reason = "partial_coverage"
-                        elif lambda_lower <= 0:
+                        if (
+                            (lambda_lower is not None and lambda_lower <= 0)
+                            or (lambda_upper is not None and lambda_upper <= 0)
+                        ):
                             reason = "invalid_candidate_input"
+                        elif lambda_lower is None:
+                            reason = "partial_coverage"
                         elif alpha_lower is None or alpha_lower <= 0:
                             reason = "template_scope"
                         else:

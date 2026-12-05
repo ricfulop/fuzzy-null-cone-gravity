@@ -1,7 +1,13 @@
-# E-Schema v3.3.17 handoff audit
+# E-Schema v3.3.18 handoff audit
 
 Date: 2026-12-05
 Scope: registry-wide placement and linkage checks for candidate axiverse screen evidence, plus strict placement of axiverse assessments. Order-independent reuse of the same fully bound current-exclusion record remains supported. No Link 3 candidate was scored and no compute job was launched.
+
+## v3.3.18 change
+
+- An attached multi-mode BHSR ledger has no registered replay contract in this lane. The validator detects named BHSR/axiverse mode, spectrum, and ledger payloads, plus multi-row mass/coupling tables, and caps an otherwise compatible axiverse assessment at `unresolved`. A separately replayed scalar exclusion retains precedence. This prevents an ignored ledger from being used to claim a Day-0 survivor; a future version can lift the cap after the spectrum format, completeness rule, and owner replay are pinned.
+- Supplied wavelength intervals now reject either non-positive endpoint before the partial-coverage branch. A positive one-sided interval remains partial coverage; an all-null interval remains missing prediction.
+- No tracked run was launched. No test suite was run for this change.
 
 ## v3.3.17 change
 
