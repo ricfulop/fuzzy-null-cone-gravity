@@ -1760,6 +1760,18 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
             },
         ),
         (
+            "payload",
+            {
+                "records": [
+                    {
+                        "mode": 72,
+                        "mass_eV": "6.5e-13",
+                        "coupling_GeV": "1e16",
+                    }
+                ]
+            },
+        ),
+        (
             "axion_data",
             {
                 "records": [
@@ -1861,7 +1873,7 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
     ids=[
         "singleton-row", "mixed-rows", "fa-alias", "dict-of-dicts", "neutral-axions",
         "singleton-neutral-axions", "neutral-nested-record", "ma-fa-alias", "ledger-columns",
-        "single-mode-list", "mode-id-record", "species-does-not-mask-axion-context",
+        "single-mode-list", "mode-id-record", "numeric-mode-field", "species-does-not-mask-axion-context",
         "nested-plural-wrapper", "strong-axion-fields-ignore-species-label",
         "ledger-path-string", "ma-gev-fa-alias", "plural-columnar-alias", "split-tau-instanton-row",
         "split-tau-instanton-parent", "named-mode-dicts", "parent-child-row",

@@ -737,7 +737,10 @@ def _looks_like_bhsr_mode_rows(
     has_coupling = bool(row_keys.intersection(coupling_keys))
     strong_mass = bool(row_keys.intersection(strong_mass_keys))
     strong_coupling = bool(row_keys.intersection(strong_coupling_keys))
-    explicit_mode_id = bool(row_keys.intersection({"mode_id", "mode_index", "mode_number"}))
+    mode_value = value.get("mode")
+    explicit_mode_id = bool(row_keys.intersection({"mode_id", "mode_index", "mode_number"})) or (
+        type(mode_value) is int and mode_value >= 0
+    )
     # f_a/f_pert fields are axion-specific enough to pair with nested generic
     # mass/eV fields (for example {mass: {eV: ...}, coupling: {f_pert_GeV: ...}).
     strong_pair = (strong_mass and strong_coupling) or (strong_coupling and has_mass)
