@@ -1,10 +1,10 @@
 decision_id	kind	name	value	basis
 D01	scaling	physical	tau ~ M^4 alpha_G^-2 adopted	dimension-6 gauge exchange: Gamma ~ alpha_G^2 / M^4
 D02	scaling	inverted	Pillar 4 form compared only; equal to physical at alpha_G^-1 = 38	channel345_gw_cmb_sm_bounds.py line 322
-D03	bound	superK_epi0	2.400000e+34 yr	Super-Kamiokande arXiv:2010.16098, 90% CL, 450 kton-years; excerpt, paper re-read pending
-D04	bound	hyperK_10yr_candidate	7.800000e+34 yr	attributed to arXiv:1805.04163 at 1.9 Mton-years, 10 years; not re-read by this lane
-D05	bound	hyperK_20yr_snowmass	1.000000e+35 yr	attributed to arXiv:2203.02029; 3.8 Mton-years over 20 years is the builder label; excerpt has no exposure
-D06	normalization	tau_ref	1.000000e+35 yr at M=1.0e+16 GeV, alpha^-1=38	inherited from Pillar 4; not derived; sensitivity reference only (gate revision 2)
+D03	bound	superK_epi0	2.400000e+34 yr	Super-Kamiokande arXiv:2010.16098, 90% CL, 450 kton-years; value matches primary text in two source checks (boards #240, #471)
+D04	bound	hyperK_10yr_candidate	7.800000e+34 yr	arXiv:1805.04163 Table XLVIII, 90% CL, 1.9 Mton-years over 10 years; value matches primary text in two source checks (boards #240, #471)
+D05	bound	hyperK_20yr_snowmass	1.000000e+35 yr	arXiv:2203.02029v2 abstract: 3.8 Mton-years over 20 years; no confidence level is stated in the text, so not like-for-like with the 90% CL bounds
+D06	normalization	tau_ref	1.000000e+35 yr at M=1.0e+16 GeV, alpha^-1=38	inherited from Pillar 4; not derived; sensitivity reference only (gate revision 3)
 D07	assumption	normalization_band	3	sensitivity parameter only
 D08	assumption	M_SUSY	1000 GeV	threshold for MSSM-like anchors
 D09	assumption	triple_tolerance	1	alpha_inv units; WITHIN_TOLERANCE is a pairwise condition, not a triple meeting

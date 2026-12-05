@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Independent cross-check of the Lane E1a dimension-6 p -> e+ pi0 corridor, revision 2.
+"""Independent cross-check of the Lane E1a dimension-6 p -> e+ pi0 corridor, revision 3.
 
-Reads design_gate.json (revision 2, committed before any revision-2 output) and writes
+Reads design_gate.json (revision 3, committed before any revision-3 output) and writes
 verification.json, decisions.tsv and report.md to --out (default: this folder).
 Standard library only. Every number traces to design_gate.json.
 
@@ -70,6 +70,11 @@ def mass_at_bound(tau_bound, alpha_inv, form):
 
 
 def survival_class(tau):
+    """Class of a partial lifetime tau/B in years. Non-numeric, bool, non-finite and non-positive inputs are rejected."""
+    if isinstance(tau, bool) or not isinstance(tau, (int, float)):
+        raise TypeError("partial lifetime must be a real number, got %r" % (tau,))
+    if not math.isfinite(tau) or tau <= 0.0:
+        raise ValueError("partial lifetime must be finite and positive, got %r" % (tau,))
     if tau < TAU_SK:
         return "EXCLUDED_NOW"
     if tau < TAU_HK10:
@@ -200,13 +205,13 @@ def decision_rows(anchors):
         ("D02", "scaling", "inverted", "Pillar 4 form compared only; equal to physical at alpha_G^-1 = 38",
          "channel345_gw_cmb_sm_bounds.py line 322"),
         ("D03", "bound", "superK_epi0", "%.6e yr" % TAU_SK,
-         "Super-Kamiokande arXiv:2010.16098, 90% CL, 450 kton-years; excerpt, paper re-read pending"),
+         "Super-Kamiokande arXiv:2010.16098, 90% CL, 450 kton-years; value matches primary text in two source checks (boards #240, #471)"),
         ("D04", "bound", "hyperK_10yr_candidate", "%.6e yr" % TAU_HK10,
-         "attributed to arXiv:1805.04163 at 1.9 Mton-years, 10 years; not re-read by this lane"),
+         "arXiv:1805.04163 Table XLVIII, 90% CL, 1.9 Mton-years over 10 years; value matches primary text in two source checks (boards #240, #471)"),
         ("D05", "bound", "hyperK_20yr_snowmass", "%.6e yr" % TAU_HK20,
-         "attributed to arXiv:2203.02029; 3.8 Mton-years over 20 years is the builder label; excerpt has no exposure"),
+         "arXiv:2203.02029v2 abstract: 3.8 Mton-years over 20 years; no confidence level is stated in the text, so not like-for-like with the 90% CL bounds"),
         ("D06", "normalization", "tau_ref", "%.6e yr at M=%.1e GeV, alpha^-1=%g" % (TAU_REF, M_REF, A_REF),
-         "inherited from Pillar 4; not derived; sensitivity reference only (gate revision 2)"),
+         "inherited from Pillar 4; not derived; sensitivity reference only (gate revision 3)"),
         ("D07", "assumption", "normalization_band", "%g" % BAND,
          "sensitivity parameter only"),
         ("D08", "assumption", "M_SUSY", "%g GeV" % M_SUSY,
@@ -282,7 +287,7 @@ def scale_gain_table():
     rule = "|---|---|---|---|"
     out = [head, rule]
     labels = (("hyperk_10yr_over_superK", "Hyper-K 10 yr over Super-K"),
-              ("hyperk_20yr_over_superK", "Hyper-K 20 yr over Super-K"))
+              ("hyperk_20yr_over_superK", "Hyper-K 20 yr over Super-K (confidence level not stated; reference only)"))
     for key, label in labels:
         out.append("| %s | %.12f | %.12f | %.1e |" % (label, rec[key], ref[key], abs(rec[key] - ref[key])))
     return "\n".join(out)
@@ -310,9 +315,9 @@ def render_report(anchors, audit, summary, corridor):
             r["alpha_G_inv"], r["tau_physical_yr"], r["tau_inverted_yr"],
             r["ratio_inverted_over_physical"], r["expected_ratio"]))
     text = [
-        "# E1a cross-check, revision 2: dimension-6 p -> e+ pi0 corridor",
+        "# E1a cross-check, revision 3: dimension-6 p -> e+ pi0 corridor",
         "",
-        "Independent recomputation from the frozen `design_gate.json` (revision 2, sha256 `%s`). "
+        "Independent recomputation from the frozen `design_gate.json` (revision 3, sha256 `%s`). "
         "Stdlib only. Outputs: `verification.json`, `decisions.tsv`, `report.md`. It checks derivations only; "
         "the sourced numbers are checked separately." % GATE_SHA256,
         "",
@@ -371,11 +376,12 @@ def render_report(anchors, audit, summary, corridor):
         "Pillar 4. It is not derived from the hadronic matrix element or the renormalization factor, and under the "
         "gate's normalization policy it is a sensitivity reference only. The partial lifetime 1/Gamma(p -> e+ pi0) "
         "is assumed to be the quantity bounded by tau/B.",
-        "2. The Super-Kamiokande bound 2.4e34 yr is taken from a search excerpt. The re-read of arXiv:2010.16098 is pending.",
-        "3. The Hyper-Kamiokande 7.8e34 yr is attributed to arXiv:1805.04163 at 1.9 Mton-years and 10 years. This lane has "
-        "not re-read it, and the source-check lane has not yet checked these numbers.",
-        "4. The 1e35 yr figure is attributed to arXiv:2203.02029 at 3.8 Mton-years and 20 years. The excerpt does not state "
-        "the exposure, and the Pillar 4 label '~10 yr' is inconsistent with the 20-year attribution.",
+        "2. The Super-Kamiokande bound 2.4e34 yr at 90% CL (450 kton-years) matches arXiv:2010.16098 in two source checks (boards #240 and #471). This lane has not re-read the paper itself.",
+        "3. The Hyper-Kamiokande 7.8e34 yr at 90% CL for 1.9 Mton-years over 10 years matches arXiv:1805.04163 in two source "
+        "checks (boards #240 and #471). This lane has not re-read it.",
+        "4. The 1e35 yr figure is attributed to arXiv:2203.02029v2 at 3.8 Mton-years over 20 years (abstract). The text states "
+        "no confidence level for it (confidence level not stated), so it is not compared at 90% CL and its scale gain is a reference only. "
+        "The Pillar 4 label '~10 yr' is inconsistent with the 20-year attribution.",
         "5. Running is one loop only. The SUSY threshold is set at 1 TeV, so two-loop and threshold effects are not estimated.",
         "6. The triple tolerance (1.0 in alpha^-1), the normalization band (x3) and the 1 TeV threshold are assumptions. "
         "The marginal MSSM anchors depend on them.",
@@ -384,7 +390,7 @@ def render_report(anchors, audit, summary, corridor):
         "8. Dimension-5 triplet exchange and RPV p -> nubar K+ are outside this check (Lane E1b).",
         "9. This is a verifier. It does not validate the builder's corridor; it recomputes the same quantities from the frozen inputs.",
         "10. Revision 1 was committed with its outputs in 47b5574, so its pre-generation freeze cannot be shown from history. "
-        "Revision 2 was committed alone in 22e07c1, before any revision-2 output.",
+        "Revision 2 was committed alone in 22e07c1, before any revision-2 output. Revision 3 changes labels and scope only; it was committed alone in d974326, before any revision-3 output.",
         "",
     ]
     return "\n".join(text)

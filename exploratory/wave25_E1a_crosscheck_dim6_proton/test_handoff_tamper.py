@@ -1,4 +1,4 @@
-"""Handoff tamper and replay tests for the Lane E1a cross-check, revision 2. Run through reproduce.py with -W error.
+"""Handoff tamper and replay tests for the Lane E1a cross-check, revision 3. Run through reproduce.py with -W error.
 
 Each tamper test edits an in-memory copy of a committed output, or a string copy of a committed
 text file, and checks that the replay reports the change. Nothing committed is written. The replay

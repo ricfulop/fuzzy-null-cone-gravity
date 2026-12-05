@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Entry point for the Lane E1a cross-check, revision 2.
+"""Entry point for the Lane E1a cross-check, revision 3.
 
 1. Replay the committed handoff (verification.json, decisions.tsv, report.md) from the frozen gate.
    This runs before any regeneration, so the committed files are what gets checked.

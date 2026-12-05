@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Handoff replay for the Lane E1a cross-check, revision 2.
+"""Handoff replay for the Lane E1a cross-check, revision 3.
 
 check_directory replays a folder's handoff from the frozen design_gate.json:
 verification.json field by field, decisions.tsv and report.md line by line. It

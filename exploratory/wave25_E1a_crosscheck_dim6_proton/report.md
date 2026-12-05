@@ -1,6 +1,6 @@
-# E1a cross-check, revision 2: dimension-6 p -> e+ pi0 corridor
+# E1a cross-check, revision 3: dimension-6 p -> e+ pi0 corridor
 
-Independent recomputation from the frozen `design_gate.json` (revision 2, sha256 `01f113d92d3436898146e0eda7f19cecbf59e6f7a2d9a41afc4bb023b670dcf5`). Stdlib only. Outputs: `verification.json`, `decisions.tsv`, `report.md`. It checks derivations only; the sourced numbers are checked separately.
+Independent recomputation from the frozen `design_gate.json` (revision 3, sha256 `0e5d8e280bb0521407e7b26fb24c17ebc80fd12191dd7112871df361197f09a7`). Stdlib only. Outputs: `verification.json`, `decisions.tsv`, `report.md`. It checks derivations only; the sourced numbers are checked separately.
 
 Absolute partial lifetimes below are conditional on the inherited normalization `tau_ref`, which is not derived here. They are not benchmark predictions: the builder's gate v1.1 (commit 3a04690) forbids a universal normalization.
 
@@ -12,7 +12,7 @@ Absolute partial lifetimes below are conditional on the inherited normalization 
 | quantity | recomputed | builder v1.1 | absolute difference |
 |---|---|---|---|
 | Hyper-K 10 yr over Super-K | 1.342674807141 | 1.342674807141 | 0.0e+00 |
-| Hyper-K 20 yr over Super-K | 1.428720214849 | 1.428720214849 | 0.0e+00 |
+| Hyper-K 20 yr over Super-K (confidence level not stated; reference only) | 1.428720214849 | 1.428720214849 | 0.0e+00 |
 
 - One-loop pairwise meetings. WITHIN_TOLERANCE means only that the third coupling lies within the tolerance of a pairwise meeting. It is not an exact triple meeting and not a GUT claim.
 
@@ -83,12 +83,12 @@ Mass thresholds at which each bound is reached, for each scaling form. Every alp
 ## Honest Open Limits
 
 1. The absolute normalization (tau_ref = 1e35 yr at M_X = 1e16 GeV, alpha_G^-1 = 38) is inherited from Pillar 4. It is not derived from the hadronic matrix element or the renormalization factor, and under the gate's normalization policy it is a sensitivity reference only. The partial lifetime 1/Gamma(p -> e+ pi0) is assumed to be the quantity bounded by tau/B.
-2. The Super-Kamiokande bound 2.4e34 yr is taken from a search excerpt. The re-read of arXiv:2010.16098 is pending.
-3. The Hyper-Kamiokande 7.8e34 yr is attributed to arXiv:1805.04163 at 1.9 Mton-years and 10 years. This lane has not re-read it, and the source-check lane has not yet checked these numbers.
-4. The 1e35 yr figure is attributed to arXiv:2203.02029 at 3.8 Mton-years and 20 years. The excerpt does not state the exposure, and the Pillar 4 label '~10 yr' is inconsistent with the 20-year attribution.
+2. The Super-Kamiokande bound 2.4e34 yr at 90% CL (450 kton-years) matches arXiv:2010.16098 in two source checks (boards #240 and #471). This lane has not re-read the paper itself.
+3. The Hyper-Kamiokande 7.8e34 yr at 90% CL for 1.9 Mton-years over 10 years matches arXiv:1805.04163 in two source checks (boards #240 and #471). This lane has not re-read it.
+4. The 1e35 yr figure is attributed to arXiv:2203.02029v2 at 3.8 Mton-years over 20 years (abstract). The text states no confidence level for it (confidence level not stated), so it is not compared at 90% CL and its scale gain is a reference only. The Pillar 4 label '~10 yr' is inconsistent with the 20-year attribution.
 5. Running is one loop only. The SUSY threshold is set at 1 TeV, so two-loop and threshold effects are not estimated.
 6. The triple tolerance (1.0 in alpha^-1), the normalization band (x3) and the 1 TeV threshold are assumptions. The marginal MSSM anchors depend on them.
 7. Gauge-boson mass matching and the M_X/M_U threshold relation are not derived. The one-loop meeting scale is used as M_X, so anchor lifetimes are conditional on that identification.
 8. Dimension-5 triplet exchange and RPV p -> nubar K+ are outside this check (Lane E1b).
 9. This is a verifier. It does not validate the builder's corridor; it recomputes the same quantities from the frozen inputs.
-10. Revision 1 was committed with its outputs in 47b5574, so its pre-generation freeze cannot be shown from history. Revision 2 was committed alone in 22e07c1, before any revision-2 output.
+10. Revision 1 was committed with its outputs in 47b5574, so its pre-generation freeze cannot be shown from history. Revision 2 was committed alone in 22e07c1, before any revision-2 output. Revision 3 changes labels and scope only; it was committed alone in d974326, before any revision-3 output.

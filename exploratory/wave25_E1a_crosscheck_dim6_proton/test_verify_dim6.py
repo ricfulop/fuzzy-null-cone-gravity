@@ -17,6 +17,7 @@ import verify_dim6_corridor as v  # noqa: E402
 BANNED = "".join(chr(c) for c in (111, 114, 120))
 ORACLE_POINTS = ((1.0e16, 26.0), (2.0e16, 50.0), (5.0e15, 42.0))
 REV1_SHA256 = "1246a587e38ffa0f84c0dea467e27e9e70be427fa1046153ede7f83bfadac28a"
+REV2_SHA256 = "01f113d92d3436898146e0eda7f19cecbf59e6f7a2d9a41afc4bb023b670dcf5"
 
 
 def _reject(token):
@@ -191,10 +192,12 @@ def test_class_vocabulary_covers_every_class():
     assert set(mapping) == {"EXCLUDED_NOW", "HYPERK_10YR_FALSIFIABLE", "BEYOND_HYPERK_10YR", "incomplete"}
 
 
-def test_gate_revision_two_supersedes_revision_one():
+def test_gate_revision_three_supersedes_revision_two():
     gate = _load_strict(HERE / "design_gate.json")
-    assert gate["revision"] == 2
-    assert gate["supersedes"]["sha256"] == REV1_SHA256
+    assert gate["revision"] == 3
+    assert gate["supersedes"]["revision"] == 2
+    assert gate["supersedes"]["sha256"] == REV2_SHA256
+    assert gate["earlier_revisions"][0]["sha256"] == REV1_SHA256
 
 
 def test_no_banned_token_in_folder_names_or_contents():
@@ -211,3 +214,44 @@ def test_no_banned_token_in_folder_names_or_contents():
 def test_no_bytecode_or_pytest_cache_left_behind():
     assert not (HERE / "__pycache__").exists()
     assert not (HERE / ".pytest_cache").exists()
+
+
+def test_numeric_inputs_match_frozen_values():
+    # Revision 3 changed labels and scope only (board #471); these are the frozen numbers.
+    assert (v.TAU_SK, v.TAU_HK10, v.TAU_HK20) == (2.4e34, 7.8e34, 1.0e35)
+    assert (v.TAU_REF, v.M_REF, v.A_REF) == (1.0e35, 1.0e16, 38.0)
+    assert v.A_MZ == [59.020, 29.585, 8.475]
+    assert v.B_SM == [4.1, -3.1666666666666665, -7.0]
+    assert v.B_MSSM == [6.6, 1.0, -3.0]
+    assert (v.M_SUSY, v.BAND, v.TRIPLE_TOL) == (1000.0, 3.0, 1.0)
+
+
+def test_hyperk20_is_labelled_without_confidence_level():
+    gate = _load_strict(HERE / "design_gate.json")
+    assert gate["inputs"]["tau_hyperK_20yr_snowmass_yr"]["confidence_level"].startswith("not stated")
+    assert "not like-for-like" in gate["scale_gain_reference"]["comparability"]
+    assert "excluded from this statement" in gate["scope"]["channel_convention"]
+    assert gate["scope"]["classification_scope"].startswith("point predictions only")
+
+
+def test_report_carries_the_confidence_level_caveat():
+    text = (HERE / "report.md").read_text(encoding="utf-8")
+    assert text.count("confidence level not stated") >= 2
+
+
+@pytest.mark.parametrize("bad", [math.nan, math.inf, -math.inf, 0.0, -1.0])
+def test_survival_class_rejects_non_finite_or_non_positive(bad):
+    with pytest.raises(ValueError):
+        v.survival_class(bad)
+
+
+@pytest.mark.parametrize("bad", [True, False, "1e35", None])
+def test_survival_class_rejects_bool_and_non_numbers(bad):
+    with pytest.raises(TypeError):
+        v.survival_class(bad)
+
+
+def test_survival_class_classifies_positive_finite_lifetimes():
+    assert v.survival_class(1.0e34) == "EXCLUDED_NOW"
+    assert v.survival_class(5.0e34) == "HYPERK_10YR_FALSIFIABLE"
+    assert v.survival_class(1.0e35) == "BEYOND_HYPERK_10YR"
