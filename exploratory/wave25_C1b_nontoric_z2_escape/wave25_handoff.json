@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "lane_id": "C1b-NonToric-Z2-Escape",
+  "date_utc": "2026-12-05",
+  "control_classification": "physical",
+  "overall_verdict": "C1B_OBSTRUCTED_SCOPED_CONSTRUCTION_OR_RANK",
+  "gate_ok": true,
+  "probe_grades": {
+    "G1_upstream_pins_and_universal_tau41_pushforward": "VERIFIED_PASS",
+    "G2_nontoric_global_base_family_geometry": "VERIFIED_PASS",
+    "G3_multibase_fourfold_vertical_flux_rank": "OBSTRUCTED_SCOPED",
+    "G4_algebraic_g4_quantization_and_tadpole_audit": "OBSTRUCTED_SCOPED",
+    "G5_pure_init_lean_certificates": "VERIFIED_PASS",
+    "G6_zero_import_crosscheck_figure_and_packaging": "VERIFIED_PASS"
+  },
+  "derived_summary": {
+    "schema_version": 1,
+    "control_classification": "physical",
+    "probe_grades": {
+      "G1_upstream_pins_and_universal_tau41_pushforward": "VERIFIED_PASS",
+      "G2_nontoric_global_base_family_geometry": "VERIFIED_PASS",
+      "G3_multibase_fourfold_vertical_flux_rank": "OBSTRUCTED_SCOPED",
+      "G4_algebraic_g4_quantization_and_tadpole_audit": "OBSTRUCTED_SCOPED",
+      "G5_pure_init_lean_certificates": "VERIFIED_PASS",
+      "G6_zero_import_crosscheck_figure_and_packaging": "VERIFIED_PASS"
+    },
+    "upstream_pins_verified_count": 12,
+    "upstream_pins_expected_count": 12,
+    "baseline_b0_exact_replay_pass": true,
+    "bases_audited_count": 8,
+    "distinct_picard_ranks_count": 3,
+    "bases_with_rank_ge_3_vertical_flux": 0,
+    "bases_clearing_fixed_base_component": 1,
+    "bases_with_quantized_integral_g4_and_positive_tadpole": 0,
+    "bases_with_zero_forced_fixed_components_and_quantized_g4": 0,
+    "lean_theorem_count": 32,
+    "lean_live_mutations_killed": 14,
+    "lean_zero_imports": true,
+    "lean_zero_classical_choice": true,
+    "lean_zero_forbidden_tokens": true,
+    "zero_import_crosscheck_pass": true,
+    "figure_arial_only_pass": true,
+    "every_leaf_handoff_tamper_pass": true,
+    "remote_spend_usd": 0,
+    "tracked_runs_count": 0,
+    "link3_full_pass_claimed": false,
+    "link4_gate5_claimed": false,
+    "dim5_proton_decay_protected_by_z2": false,
+    "moduli_stabilization_claimed": false,
+    "c3_yukawa_rank3_claimed": false
+  },
+  "frozen_custody_commits": {
+    "D00": "10ed1caeabb25b4a70123559778963874cc4003b",
+    "D01": "a1ddb135596c90206d6ecab96b513cd503eabef9",
+    "D04": "55d77bbdfb2c6fe289323ac6272b4d6b790330ad"
+  },
+  "frozen_d00_d01_file_sha256": {
+    "design_gate.json": "1945c82e5eb3bf743fd46ddc4bf1c52c3c68017c1d721c15dadb5efdaf44b60c",
+    "verdict.py": "1572a2e8c9939789403c8ea87884453837c861192d2e4a0743d0c9fc36ba875f",
+    "test_gate.py": "49d4ba00e839324f0e2b06dea2455aad99ffb3b9d9ce6f37deddd11eaab9962d",
+    "design_gate_amendment_01.json": "53da7137cc0d4e2739cf7aec06328f26d468e95e877b1445abd83721c6b5cbd0",
+    "verdict_guarded.py": "f8ed6d32c3e475a56634939f377672643ea36c177de93aab0629a634823744fd",
+    "test_amendment_01.py": "dedadcc23f44e6666efd6621cda15875ef2e26f684a6f6c73177963fe1069780"
+  },
+  "d04_and_artifact_sha256": {
+    "design_gate_amendment_02.json": "385fac85f456f78ea4b0cced6dabbafc6377fb935d27b62b5db641b9171fb131",
+    "verdict_guarded_v2.py": "c83f5cbe66b0da7c8d6cd910c71abc47a0c6af788cca79641c33ee022f3fdf8f",
+    "test_amendment_02.py": "1c807b8cb6b40ffe685fcfa4142e9273bfccd5486831e0addaaa3c96a66d2c3a",
+    "lean/Wave25C1bCert.lean": "0fb568056e5d1b1797f886aba6fb1904edf86aa76d0e9b8d0238fa193c9dbe5a",
+    "results/g1_universal_tau41.json": "5163cd374f92b40f8406a0565bc7e8685ecf45a846c3c70c8f0c4eecb9933077",
+    "results/g2_base_family.json": "fee6e3d258728020d37b62885fda5bb521615a5ac4d6c32509f0803156956675",
+    "results/g3_fourfold_flux_rank.json": "ab8e1436d343d5613fd6a1aa318ec18011da72d62a0117aebf2c00858a679dce",
+    "results/g3_rank2_universal_obstruction.json": "ed9693e795483504b28fa3af0cbf7bcb9d2118a2fc62f1a7cdf1eacb1fe46a9e",
+    "results/g4_quantization_tadpole.json": "143f1312f82bf74cc2f80cb44cf62a0e71aadf0d8bc9e57f0c7864ccfa836350",
+    "results/g4_dp2_dp8_quantization_obstruction.json": "c955ea707cd194180223f0f5268f1e646434504ba0955b30d799cf7e62afd928",
+    "results/g5_lean_status.json": "3b630c66323f136b159c9bd3e4cbb77e402035b3b25e70977883a7c108b4eee6",
+    "figures/c1b_nontoric_z2_escape_summary.png": "80f5d70dc73418f24a7f0c6af4535206fc7b63ea1661edf13cbafe55c043cb60",
+    "figures/c1b_nontoric_z2_escape_summary.pdf": "fd9b0773410b9628980cf9085773c36b96576b0ee1803464d6c96209468e3e7a"
+  },
+  "raw_results_manifest_sha256": {
+    "results/g1_universal_tau41.json": "5163cd374f92b40f8406a0565bc7e8685ecf45a846c3c70c8f0c4eecb9933077",
+    "results/g2_base_family.json": "fee6e3d258728020d37b62885fda5bb521615a5ac4d6c32509f0803156956675",
+    "results/g3_fourfold_flux_rank.json": "ab8e1436d343d5613fd6a1aa318ec18011da72d62a0117aebf2c00858a679dce",
+    "results/g4_quantization_tadpole.json": "143f1312f82bf74cc2f80cb44cf62a0e71aadf0d8bc9e57f0c7864ccfa836350",
+    "results/g5_lean_status.json": "3b630c66323f136b159c9bd3e4cbb77e402035b3b25e70977883a7c108b4eee6",
+    "results/g6_packaging_status.json": "99664e34fa84bf40fe1f078eb50ef4780963271df51a45d28d25811c7dbd5171"
+  },
+  "headline_metrics": {
+    "bases_audited_count": 8,
+    "distinct_picard_ranks": [
+      3,
+      4,
+      5
+    ],
+    "distinct_img_ranks_on_S": [
+      2,
+      3,
+      4
+    ],
+    "bases_clearing_divisorial_fixed_component": [
+      "B4_BlGamma23_Blp_P1P2_dP2"
+    ],
+    "bases_clearing_quarter_shift_integral_chi_over_24": [
+      "B7_BlL4_BlL3_B0_dP4_FlatOptB"
+    ],
+    "symbolic_flat_vertical_flux_rank_bound": 2,
+    "symbolic_nonflat_vertical_flux_rank_bound": 3,
+    "exhaustive_dp2_dp8_clean_splits_audited": 1400,
+    "exhaustive_dp2_dp8_half_int_survivors": 0,
+    "lean_version": "4.36.0",
+    "lean_theorem_count": 32,
+    "lean_axiom_free_theorem_count": 13,
+    "lean_live_mutations_killed": 14,
+    "b0_chi_Y4": "3294",
+    "b0_G4_squared_algebraic": "2340/1123",
+    "b0_n_D3_without_hypercharge": "611847/4492",
+    "b7_chi_over_24": "91",
+    "b7_G4_squared_algebraic": "360/77",
+    "b7_n_D3_without_hypercharge": "6827/77",
+    "c2_sq_mod_8_b0_to_b6": 2,
+    "c2_sq_mod_8_b7": 0,
+    "bases_with_rank_ge_3_vertical_flux": 0
+  },
+  "open_scope_limits": [
+    "Mixed horizontal+vertical integral classes in H^4(Y4, Z) (e.g. non-empty p-local Nikulin cosets -47/1123 on B0-B4, -359/811 on B5, -172/499 on B6, +1/11 on B7) remain strictly OPEN.",
+    "Dim-5 proton decay (QQQL/udue) is NOT protected by matter-parity Z_2 (Erratum 25).",
+    "Moduli stabilization, Link 3 full pass, Link 4 Gate 5, and C3 Yukawa rank-3 remain strictly OPEN and unclaimed."
+  ]
+}
