@@ -1,0 +1,168 @@
+{
+  "schema": "wave25_XA1_ex2_beta_g2_cert_gate_v1",
+  "lane": "X-A1-Ex2-BetaG2",
+  "worker": "vertex",
+  "frozen": true,
+  "utc_date": "2026-12-04",
+  "base_commit": "37e2de51",
+  "required_ancestor_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_non_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "primary_source": {
+    "arxiv_id": "2203.08164v2",
+    "title": "Bounding Violations of the Weak Gravity Conjecture",
+    "authors": [
+      "J. Henriksson",
+      "B. McPeak",
+      "F. Russo",
+      "A. Vichi"
+    ],
+    "sections": [
+      "Section 3.1 Eqs. (3.5)-(3.10)",
+      "Section 3.2.2 Example 2 Eqs. (3.51)-(3.55) & Table 2 (p. 34)",
+      "Section 3.4.1 Constraints on beta^2 and a species bound Eqs. (3.66)-(3.69)"
+    ]
+  },
+  "pinned_sm_inputs": {
+    "g2_g3_results.json": {
+      "source_mirror": "wave25-A-hgamma-dispersive-pilot-2026-12-04/g2_g3_results.json",
+      "sha256": "1b3802b847f7a60f5ef4f6fb234a4b1fe250026c2c56b1b4dfa74e98e56a89f4"
+    },
+    "sm_light_spectrum_v1.json": {
+      "source_mirror": "wave25-A-hgamma-dispersive-pilot-2026-12-04/inputs/sm_light_spectrum_v1.json",
+      "sha256": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08"
+    },
+    "beta_g2_handoff.json": {
+      "source_mirror": "wave25-A-hgamma-dispersive-pilot-2026-12-04/inputs/beta_g2_handoff.json",
+      "sha256": "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc"
+    },
+    "w_sector_v1.json": {
+      "source_mirror": "wave25-A-hgamma-dispersive-pilot-2026-12-04/inputs/w_sector_v1.json",
+      "sha256": "b34bd3e93279a0ce9e27ddfb5cc8757a2f2a61715e1268868cc971bae552fa4f"
+    }
+  },
+  "physical_constants_frozen": {
+    "alpha_inv": "137.035999084",
+    "MP_reduced_GeV": "2.435e18",
+    "H0_GeV_exact_product": "2.1332e-42 * 0.6736",
+    "H0_GeV": "1.43692352e-42",
+    "m_e_GeV": "0.51099895e-3",
+    "M_W_GeV": "80.3692",
+    "m_pi_charged_GeV": "0.13957039",
+    "hadron_box_rel_g2": "1.86e-3"
+  },
+  "preregistered_rays": [
+    "pi/2",
+    "5pi/8",
+    "3pi/4",
+    "7pi/8",
+    "pi"
+  ],
+  "hmrv_table2_verbatim": {
+    "pi/2": {
+      "c1": "58.8508",
+      "c2": "-95.2201",
+      "c3": "-166.4664",
+      "d1": "-855.8213",
+      "d2": "3129.6066",
+      "d3": "-2676.5321"
+    },
+    "5pi/8": {
+      "c1": "59.5901",
+      "c2": "-96.4164",
+      "c3": "-168.5580",
+      "d1": "-866.5732",
+      "d2": "3168.9249",
+      "d3": "-2710.1583"
+    },
+    "3pi/4": {
+      "c1": "39.0239",
+      "c2": "117.0110",
+      "c3": "-377.2315",
+      "d1": "-175.9453",
+      "d2": "643.4036",
+      "d3": "-550.2567"
+    },
+    "7pi/8": {
+      "c1": "16.5636",
+      "c2": "49.6517",
+      "c3": "-21.65410",
+      "d1": "300.0060",
+      "d2": "-760.9365",
+      "d3": "409.8483"
+    },
+    "pi": {
+      "c1": "11.0348",
+      "c2": "33.0782",
+      "c3": "-14.4261",
+      "d1": "199.92585",
+      "d2": "-507.1523",
+      "d3": "273.2191"
+    }
+  },
+  "verification_contract": {
+    "E1_table2_audit": {
+      "require_all_5_sign_flip_refuted": true,
+      "require_all_5_psi4_rounding_nonzero": true,
+      "require_all_5_psi2_ne_mu1_asymptotic_instability": true,
+      "require_direct_finite_l_neg_witness_pi_after_sign_and_psi4_fix": true,
+      "require_3_of_5_neg_minusP2_at_x1": true,
+      "require_2_of_5_l2_x1_ig2_negative": true,
+      "require_7pi8_cinf_negative_witness": true
+    },
+    "E2_repaired_allspin_certification": {
+      "require_exact_rational_coefficients": true,
+      "require_exact_psi2_eq_mu1": true,
+      "require_exact_psi4_eq_0": true,
+      "require_strictly_beats_hmrv_table2_c1_all_5_rays": true,
+      "L_cut_rlow": 200,
+      "require_both_channels_ig1_and_ig2": true,
+      "require_t4_direct_quadrature_spotchecks_min": 20
+    },
+    "E3_g3_sm_upgrade_and_sharper_g2": {
+      "require_sm_inside_all_5_rays_both_hadronic_endpoints": true,
+      "require_certified_species_bound_N_SM_finite": true,
+      "require_pi_ray_sharper_than_example1_28p01_by_factor_gt_2p4": true,
+      "require_outward_rounded_ir_cutoff_ceilings_H0_over_me": true
+    },
+    "E4_lean": {
+      "min_theorems": 20,
+      "min_mutations": 8,
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imports_only": [
+        "Init"
+      ]
+    },
+    "E5_figures_and_hygiene": {
+      "required_figures": [
+        "fig1_table2_forensic_audit",
+        "fig2_certified_g2_beta2_and_g3_species"
+      ],
+      "arial_only_required": true,
+      "strict_rfc8259_dup_free": true
+    }
+  },
+  "verdict_classes": [
+    "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
+    "EX2_PARTIAL_CERTIFIED_ONLY",
+    "EX2_AUDIT_ONLY_NO_REPAIR",
+    "AUDIT_INCOMPLETE"
+  ],
+  "budget": {
+    "remote_spend_usd": 0,
+    "tracked_compute_runs": 0,
+    "policy_note": "Zero-slot local certification honoring #1323/#1583 tracked-launch pause"
+  },
+  "scope_disclosure": {
+    "link1_pass_claimed": false,
+    "full_gravitational_consistency_claimed": false,
+    "g3_upgrade_scope": "Upgrades HMRV Example 2 / G3 (beta_SM^2 & charged-species bound) in the (g2, beta^2) photon-graviton sector from uncertified numerical SDPB output to an unconditional all-spin, all-mass analytic/Arb certificate; does not claim full Erratum-60 LINK1-PASS across all channels."
+  }
+}
