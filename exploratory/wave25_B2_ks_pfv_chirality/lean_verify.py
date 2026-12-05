@@ -53,6 +53,16 @@ MUTATIONS = [
         "(97 + 31 = 4 * 32)",
         "(97 + 31 = 4 * 33)",
     ),
+    (
+        "mut8_moritz_zero_facet_wrong_bound",
+        "countEven t ((0, 0, 0, 0) :: rest) ≥ 1",
+        "countEven t ((0, 0, 0, 0) :: rest) ≥ 2",
+    ),
+    (
+        "mut9_moritz_h58_wrong_facet_int_count",
+        "(countOdd p0_58 ks_h58_4_facet_int = 1)",
+        "(countOdd p0_58 ks_h58_4_facet_int = 2)",
+    ),
 ]
 
 
@@ -81,18 +91,14 @@ def verify_lean() -> dict[str, Any]:
     if "warning:" in combined.lower():
         raise RuntimeError(f"Lean emitted warnings:\n{combined}")
 
-    # Parse #print axioms lines
+    # Parse #print axioms output (handles multiline bracket wrapping for long theorem names)
     axiom_map: dict[str, list[str]] = {}
-    for line in proc.stdout.splitlines():
-        m = re.match(r"^'(\S+)' depends on axioms: \[(.*)\]$", line.strip())
-        if m:
-            thm = m.group(1)
-            axs = [a.strip() for a in m.group(2).split(",") if a.strip()]
-            axiom_map[thm] = axs
-        else:
-            m0 = re.match(r"^'(\S+)' does not depend on any axioms$", line.strip())
-            if m0:
-                axiom_map[m0.group(1)] = []
+    for m in re.finditer(r"'(\S+)' depends on axioms: \[([^\]]*)\]", proc.stdout, flags=re.S):
+        thm = m.group(1)
+        axs = [a.strip() for a in m.group(2).split(",") if a.strip()]
+        axiom_map[thm] = axs
+    for m0 in re.finditer(r"'(\S+)' does not depend on any axioms", proc.stdout):
+        axiom_map[m0.group(1)] = []
 
     all_used = sorted({ax for axs in axiom_map.values() for ax in axs})
     disallowed = sorted(set(all_used) - ALLOWED_AXIOMS)

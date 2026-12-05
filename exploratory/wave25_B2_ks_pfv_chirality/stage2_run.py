@@ -202,6 +202,24 @@ def run_stage2() -> dict[str, Any]:
             "proton_decay_C4": "OPEN_local_GUT_unbroken",
             "short_range_gravity": "OPEN_no_stabilized_KK_scale",
         },
+        "b1_orientifold_updates": {
+            "ks_h60_4_a4c5f7b3b568": {
+                "source_posts": ["#410", "#429", "#441", "#472", "#531", "#607", "#637"],
+                "h11_minus_0_sign_flip_t": [1, 1, 1, 1],
+                "h21_plus_B1_sign_flip": 1,
+                "h21_minus_B1_sign_flip": 3,
+                "L_true_B1_sign_flip": "32",
+                "adjusted_all_even_net_margin_at_L32": "69/4",
+                "moritz_eq465_lcs_status": "NON_LCS_psi0_projected_out",
+                "lcs_escape_route": "B5_GL4Z_exchange_involution_or_B1_v2_trilayer",
+            },
+            "ks_h61_4_2f7f7313ad51": {
+                "source_posts": ["#429", "#485", "#652"],
+                "h11_minus_0_sign_flip_status": "OBSTRUCTED_all_13_hit_O5_curves",
+                "L_true_B1_sign_flip": None,
+                "lcs_escape_route": "B5_GL4Z_exchange_involution",
+            },
+        },
         "top_polytopes_for_B1_orientifold_promotion": [
             {
                 "id": p["id"],

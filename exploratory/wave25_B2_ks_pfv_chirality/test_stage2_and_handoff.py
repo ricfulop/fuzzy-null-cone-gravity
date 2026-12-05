@@ -79,6 +79,17 @@ def _validate_handoff_consistency(handoff: dict[str, Any], s1: dict[str, Any], s
         "proton_decay_C4": "OPEN_local_GUT_unbroken",
         "short_range_gravity": "OPEN_no_stabilized_KK_scale",
     }
+    b1_upd = handoff["b1_orientifold_updates"]
+    assert isinstance(b1_upd, dict)
+    assert isinstance(b1_upd.get("ks_h60_4_a4c5f7b3b568"), dict)
+    assert isinstance(b1_upd.get("ks_h61_4_2f7f7313ad51"), dict)
+    assert b1_upd["ks_h60_4_a4c5f7b3b568"]["L_true_B1_sign_flip"] == "32"
+    assert b1_upd["ks_h60_4_a4c5f7b3b568"]["h21_plus_B1_sign_flip"] == 1
+    assert b1_upd["ks_h60_4_a4c5f7b3b568"]["h21_minus_B1_sign_flip"] == 3
+    assert b1_upd["ks_h60_4_a4c5f7b3b568"]["adjusted_all_even_net_margin_at_L32"] == "69/4"
+    assert b1_upd["ks_h60_4_a4c5f7b3b568"]["moritz_eq465_lcs_status"] == "NON_LCS_psi0_projected_out"
+    assert b1_upd["ks_h61_4_2f7f7313ad51"]["h11_minus_0_sign_flip_status"] == "OBSTRUCTED_all_13_hit_O5_curves"
+    assert b1_upd["ks_h61_4_2f7f7313ad51"]["L_true_B1_sign_flip"] is None
 
     expected_ids = [
         p["id"]
@@ -195,6 +206,16 @@ def test_handoff_every_headline_field_tamper_detected() -> None:
         with pytest.raises(AssertionError):
             _validate_handoff_consistency(mut, s1, s2)
 
+    # Tamper every top-level field (including nested b1_orientifold_updates leaves)
+    for b_id, b_rec in handoff["b1_orientifold_updates"].items():
+        for b_k, b_v in b_rec.items():
+            if b_k in ("source_posts", "h11_minus_0_sign_flip_t", "lcs_escape_route"):
+                continue
+            mut_b = copy.deepcopy(handoff)
+            mut_b["b1_orientifold_updates"][b_id][b_k] = "TAMPERED"
+            with pytest.raises(AssertionError):
+                _validate_handoff_consistency(mut_b, s1, s2)
+
     # Even coordinated spoofing of handoff + in-memory s1/s2 digests must fail against live disk SHA-256
     mut_h = copy.deepcopy(handoff)
     mut_s2 = copy.deepcopy(s2)
@@ -220,9 +241,9 @@ def test_lean_status_clean_and_all_mutations_rejected() -> None:
     assert status["warnings"] == 0
     assert status["sorry_count"] == 0
     assert status["native_decide_count"] == 0
-    assert status["theorem_count"] == 16
+    assert status["theorem_count"] == 18
     assert status["axioms_within_allowed"] is True
-    assert status["mutations_tested"] >= 7
+    assert status["mutations_tested"] >= 9
     assert status["mutations_rejected"] == status["mutations_tested"]
 
 

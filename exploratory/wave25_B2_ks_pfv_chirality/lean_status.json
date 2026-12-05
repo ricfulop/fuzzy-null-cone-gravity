@@ -1,13 +1,13 @@
 {
   "lean_version": "4.36.0",
   "file": "B2Certify.lean",
-  "sha256": "2836591e94c63946db1b6e337551c42786dc6eafc54e85a47aef0a41fef19300",
+  "sha256": "eeefffa7a7d324ccfd830483dd62e49da69d425fb87706ddc29b2f1593625e9b",
   "pure_init_only": true,
   "returncode": 0,
   "warnings": 0,
   "sorry_count": 0,
   "native_decide_count": 0,
-  "theorem_count": 16,
+  "theorem_count": 18,
   "theorems": [
     "Wave25B2.dP0_exch_trinification_and_LR",
     "Wave25B2.dP0_mukai_cyclic_three",
@@ -21,7 +21,9 @@
     "Wave25B2.ks_h60_4_pfv_and_quiver_certificate",
     "Wave25B2.ks_h61_4_all_even_champion_certificate",
     "Wave25B2.ks_h61_4_pfv_and_quiver_certificate",
+    "Wave25B2.moritz_eq465_concrete_h60_fail_and_h58_trilayer_pass",
     "Wave25B2.moritz_eq465_minimal_non_lcs_obstruction",
+    "Wave25B2.moritz_eq465_zero_facet_int_impossibility",
     "Wave25B2.mukai_fi_admissible_iff_le_one",
     "Wave25B2.mukai_fi_dP2_obstructed",
     "Wave25B2.mukai_fi_dP3_obstructed"
@@ -32,8 +34,8 @@
     "propext"
   ],
   "axioms_within_allowed": true,
-  "mutations_tested": 7,
-  "mutations_rejected": 7,
+  "mutations_tested": 9,
+  "mutations_rejected": 9,
   "mutation_details": [
     {
       "mutation_id": "mut1_mukai_fi_allow_dP2",
@@ -67,6 +69,16 @@
     },
     {
       "mutation_id": "mut7_moritz_eq465_wrong_L_true",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "mut8_moritz_zero_facet_wrong_bound",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "mut9_moritz_h58_wrong_facet_int_count",
       "returncode": 1,
       "rejected": true
     }

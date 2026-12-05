@@ -15,8 +15,9 @@
     6. Exact PFV linear system, K.p = 0, Mori cone positivity, and tadpole
        margin Q_PFV + deltaQ_quot <= L on top novel KS witnesses
        ks_h60_4_a4c5f7b3b568 (Q=6, L=33) and ks_h61_4_2f7f7313ad51 (Q=4, L=67/2),
-       plus all-even (2Z)^4 x (2Z)^4 champions and Moritz (2305.06363 Eq. 4.65)
-       LCS orientifold obstruction when facet_interior_M = 0.
+       all-even (2Z)^4 x (2Z)^4 champions (incl. L_true=32 margin 69/4), and
+       combinatorial Moritz (2305.06363 Eq. 4.65) LCS proofs over arbitrary
+       origin-containing point lists plus the actual 9-pt h60 and 10-pt h58 lattices.
   Pure Init only; complete proofs; kernel-decided only; no geometry claims beyond
   exact arithmetic on the recorded matrices.
 -/
@@ -213,8 +214,76 @@ theorem moritz_eq465_minimal_non_lcs_obstruction (n_other_even : Nat) :
     (1 + n_other_even ≠ 0) ∧
     (2 * (2 + 60 + 4 - 2 * 1) = 97 + 31) ∧
     (97 + 31 = 4 * 32) ∧
-    ((1 : Nat) = 1) := by
+    (4 * 32 - (4 * 12 + 11) = 69) := by
   omega
+
+-- 9. Combinatorial Moritz Eq. (4.65) LCS proofs directly over 4D lattice-point lists
+--    (closing @swift-pulsar #607 scope note):
+--    (a) Universal theorem: for ANY sign-flip vector t and ANY list containing origin 0
+--        with empty facet-interior list [], countEven t (0 :: rest) >= 1 != 0 = countOdd t [].
+--    (b) Concrete kernel verification on the actual 9 lattice points of ks_h60_4_a4c5f7b3b568
+--        (t = (1,1,1,1) fails Eq. 4.65: 1 != 0) and the actual 10 lattice points of Moritz
+--        trilayer ks_h58_4_d1056aa39c59 (p0 = (1,-1,-1,0), q0 = (1,0,0,0): exact 3-layer
+--        shift match and Eq. 4.65 passes 1 = 1).
+
+abbrev Vec4 := Int × Int × Int × Int
+
+def vec4Dot (a b : Vec4) : Int :=
+  a.1 * b.1 + a.2.1 * b.2.1 + a.2.2.1 * b.2.2.1 + a.2.2.2 * b.2.2.2
+
+def vec4Sub (a b : Vec4) : Vec4 :=
+  (a.1 - b.1, a.2.1 - b.2.1, a.2.2.1 - b.2.2.1, a.2.2.2 - b.2.2.2)
+
+def isEvenDot (t q : Vec4) : Bool :=
+  decide (vec4Dot t q % 2 = 0)
+
+def isOddDot (t q : Vec4) : Bool :=
+  decide (vec4Dot t q % 2 ≠ 0)
+
+def countEven (t : Vec4) (pts : List Vec4) : Nat :=
+  pts.countP (isEvenDot t)
+
+def countOdd (t : Vec4) (pts : List Vec4) : Nat :=
+  pts.countP (isOddDot t)
+
+theorem moritz_eq465_zero_facet_int_impossibility (t : Vec4) (rest : List Vec4) :
+    countEven t ((0, 0, 0, 0) :: rest) ≥ 1 ∧
+    countEven t ((0, 0, 0, 0) :: rest) ≠ countOdd t [] := by
+  have h0 : isEvenDot t (0, 0, 0, 0) = true := by
+    simp [isEvenDot, vec4Dot]
+  simp [countEven, countOdd, h0]
+
+def ks_h60_4_pts : List Vec4 :=
+  [ (0, 0, 0, 0),
+    (-1, -1, -1, 0), (-1, 0, 0, 0), (0, -1, 0, 0), (0, 0, 0, 1),
+    (0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0), (1, 1, 0, -1) ]
+
+def ks_h58_4_pts : List Vec4 :=
+  [ (0, 0, 0, 0),
+    (-3, -1, -1, -2), (-2, -1, 0, 0), (-2, 0, -1, 0), (-1, 0, 0, 0),
+    (0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0), (1, 1, 1, 1), (1, 1, 1, 2) ]
+
+def ks_h58_4_facet_int : List Vec4 :=
+  [ (-1, 0, 0, 0) ]
+
+theorem moritz_eq465_concrete_h60_fail_and_h58_trilayer_pass :
+    let t60 : Vec4 := (1, 1, 1, 1)
+    let p0_58 : Vec4 := (1, -1, -1, 0)
+    let q0_58 : Vec4 := (1, 0, 0, 0)
+    -- ks_h60_4: 9 points, all 8 nonzero odd under (1,1,1,1), 0 facet-interior -> Eq. 4.65 fails (1 != 0)
+    (ks_h60_4_pts.length = 9) ∧
+    (countEven t60 ks_h60_4_pts = 1) ∧
+    (countOdd t60 [] = 0) ∧
+    (countEven t60 ks_h60_4_pts ≠ countOdd t60 []) ∧
+    -- ks_h58_4: 10 points, exact trilayer in {-1,0,+1}, unique q0=(1,0,0,0), middle-q0 == facet_int, Eq. 4.65 passes (1 = 1)
+    (ks_h58_4_pts.length = 10) ∧
+    (ks_h58_4_pts.all (fun q => let v := vec4Dot p0_58 q; v == -1 || v == 0 || v == 1) = true) ∧
+    (ks_h58_4_pts.filter (fun q => vec4Dot p0_58 q == 1) = [q0_58]) ∧
+    ((ks_h58_4_pts.filter (fun q => vec4Dot p0_58 q == 0)).map (fun q => vec4Sub q q0_58) = ks_h58_4_facet_int) ∧
+    (countEven p0_58 ks_h58_4_pts = 1) ∧
+    (countOdd p0_58 ks_h58_4_facet_int = 1) ∧
+    (countEven p0_58 ks_h58_4_pts = countOdd p0_58 ks_h58_4_facet_int) := by
+  decide
 
 #print axioms mukai_fi_admissible_iff_le_one
 #print axioms mukai_fi_dP2_obstructed
@@ -232,5 +301,7 @@ theorem moritz_eq465_minimal_non_lcs_obstruction (n_other_even : Nat) :
 #print axioms ks_h60_4_all_even_champion_certificate
 #print axioms ks_h61_4_all_even_champion_certificate
 #print axioms moritz_eq465_minimal_non_lcs_obstruction
+#print axioms moritz_eq465_zero_facet_int_impossibility
+#print axioms moritz_eq465_concrete_h60_fail_and_h58_trilayer_pass
 
 end Wave25B2
