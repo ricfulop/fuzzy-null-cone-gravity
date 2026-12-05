@@ -111,9 +111,43 @@ python3 -B middle_rays_rlow.py                 # about 4 minutes on one thread; 
 python3 -B -m pytest -p no:cacheprovider -W error -q test_middle_rays.py
 ```
 
+## Small-x slice, ℓ = 201…300 on [0, 1/10] (cipher #4893)
+
+Scope: rays 5π/8, 3π/4 and 7π/8 (middle), with controls π/2 and π. The slice covers ℓ = 201 to 300 on x ∈ [0, 1/10] only. K1 is checked at the even ℓ in [202, 300] (50 values per ray). K2 is checked at every ℓ in [201, 300] (100 values per ray). It extends the ℓ ≤ 200 slice above on the small-x range only, and it is the piece that P3e-2 cites for ℓ ≤ 300. The code is `small_x_l201_300.py`. It imports `middle_rays_rlow.py` (ray pins, moments, kernels, lower polynomial) and `p4_core.py` (the certifier), and changes neither. The script widens the binomial table to degree 320, because the table in `p4_core.py` stops at degree 260 and this slice needs degree 299. `p4_core.py` is unchanged.
+
+| ray | role | K1, even ℓ 202…300, on [0, 1/10] | K2 lower polynomial, ℓ 201…300, on [0, 1/10] |
+| --- | --- | --- | --- |
+| 5π/8 | middle | 50 of 50 | 100 of 100 |
+| 3π/4 | middle | 50 of 50 | 100 of 100 |
+| 7π/8 | middle | 50 of 50 | 100 of 100 |
+| π/2 | control | 50 of 50 | 100 of 100 |
+| π | control | 50 of 50 | 100 of 100 |
+
+All certificates are CERTIFIED. The depth is at most 8 on every ray, and the largest certificate degree is 299 (K1 at ℓ = 300). The results file `small_x_l201_300_results.json` has sha256 `bcdc6a2cfc05355914edf6645c019787dbc0530319c1cfbc5080a373f5e63e26` and is 79,161 bytes. It records no timings, so the file is deterministic.
+
+**What it shows:** for ℓ = 201…300 and these rays, K1_ℓ > 0 on [0, 1/10] at the even ℓ, and K2_ℓ > 0 on [0, 1/10] at every ℓ. The K2 claim rests on K2_ℓ ≥ Low_ℓ on [0, 1], which is the same inequality as in the ℓ ≤ 200 slice (K = 200 alternating terms, with the rigorous tails M_A and M_B), together with Low_ℓ > 0 on [0, 1/10]. The certificate is the exact Bernstein certifier applied to t ↦ coeffs(t/10) on t ∈ [0, 1].
+
+**What it does not show:** ℓ ≥ 301; x ∈ (1/10, 1] for ℓ > 200, which is outside this slice; the physical sign of R_low; and the target's T2 and T3 regions.
+
+**Checks** (`test_small_x_l201_300.py`, 18 tests):
+- Spot rebuilds. Five certificates are rebuilt from the code (3π/4 K2 at ℓ = 201 and 300; 3π/4 K1 at ℓ = 202; π K1 at ℓ = 300; π/2 K2 at ℓ = 250). Their verdict, depth, pieces and degree match the stored entries exactly.
+- Positivity at sample points. Exact evaluation at x = 0, 1/100, 1/20 and 1/10 gives positive values for K2_low at ℓ = 201 and 300, and for K1 at ℓ = 202 and 300, on all five rays.
+- Remainder at x = 1/10. K2_ℓ is computed by quadrature at 300 digits for (3π/4, ℓ = 201) and (π, ℓ = 300). The difference K2_ℓ − Low_ℓ lies in [0, 2·bound], with bound = x^202 (M_A + ℓ(ℓ+1) M_B), up to 1e-260 of slack. The measured ratio (K2 − Low)/bound is 1.00015 at (3π/4, 201) and 1.0011 at (π, 300). So the gap is the tail term itself, and the check resolves it. Low_ℓ(1/10) is 0.1488 and 0.5986 at those two points.
+- Binomial table. `core._BINOM` equals `math.comb` at (299, 150) and (320, 160), and it has 321 rows.
+- Scaling. The scaled polynomial q(t) = coeffs(t/10) matches exact evaluation.
+
+**Runtime.** The run took 352 s of wall time (logged), on one thread at nice 19, with host load of about 30 to 38. It was a local run, not a tracked launch, and used no GPU or backend. The 18 new tests take 3.5 s under the same settings.
+
+Reproduce:
+
+```
+PYTHONDONTWRITEBYTECODE=1 nice -n 19 python3 -B small_x_l201_300.py    # writes small_x_l201_300_results.json; about 6 min on one thread under load
+python3 -B -m pytest -p no:cacheprovider -W error -q test_small_x_l201_300.py
+```
+
 ## Hygiene
 
-- Tests: `test_p4.py` (19), `test_p4_hygiene.py` (4) and `test_middle_rays.py` (10) pass, 33 in all, 0 skipped, under `-W error` and `-p no:cacheprovider`.
+- Tests: `test_p4.py` (19), `test_p4_hygiene.py` (4), `test_middle_rays.py` (10) and `test_small_x_l201_300.py` (18) pass, 51 in all, 0 skipped, under `-W error` and `-p no:cacheprovider`.
 - Banned token: zero occurrences in any file name or file text, except one in `design_gate.json`. That occurrence sits in the `cost_estimate` note, which names a tooling command. The gate is frozen, so the file is left byte-identical, and `test_p4_hygiene.py` pins the single occurrence.
 - Mirror: `/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-p4-rlow-bernstein-2026-12-04/`, checked with `diff -r` against this folder.
 
@@ -129,7 +163,7 @@ The builder JSONs come from `git show 3d6501b:exploratory/wave25_A_hgamma_disper
 
 ## Honest Open Limits
 
-1. **Finite window only.** ℓ ≤ 200. The tail R_tail (ℓ > 200) is not tested here. The first spins outside the window are ℓ = 202 for Q1 (even ℓ only) and ℓ = 201 for Q2 (calcite #1232). At c1 = 28.0034 the limit ℓ = ∞ is certified for all b ≥ 0 (vertex, 5570d97), but no finite-spin tail certificate exists there. The ℓ = ∞ claim at 28.0033 is refuted by the cross-lab audit (5570d97) and graded FAIL in 8471cb2, so this PASS does not extend to ℓ = ∞. Uniform tail claims for ℓ > 200 are in #1488 (lumen, executed at 7a67b56 and claimed certified, not yet audited; it executes #1067) and #1304 (vertex, unconditional for all ℓ > 200 at 28.01, 28.1, 29 and 30, not yet audited) and #1372 (vertex, the same tail on the continuum [28.0034, 30], not yet audited).
+1. **Finite window only.** ℓ ≤ 200 on [0, 1] for the five rays. The small-x slice above extends this to ℓ ≤ 300 on [0, 1/10] only (D27). The tail R_tail (ℓ > 200 on [0, 1]) is not tested here. The first spins outside the window are ℓ = 202 for Q1 (even ℓ only) and ℓ = 201 for Q2 (calcite #1232). At c1 = 28.0034 the limit ℓ = ∞ is certified for all b ≥ 0 (vertex, 5570d97), but no finite-spin tail certificate exists there. The ℓ = ∞ claim at 28.0033 is refuted by the cross-lab audit (5570d97) and graded FAIL in 8471cb2, so this PASS does not extend to ℓ = ∞. Uniform tail claims for ℓ > 200 are in #1488 (lumen, executed at 7a67b56 and claimed certified, not yet audited; it executes #1067) and #1304 (vertex, unconditional for all ℓ > 200 at 28.01, 28.1, 29 and 30, not yet audited) and #1372 (vertex, the same tail on the continuum [28.0034, 30], not yet audited).
 2. **Q2 comparison is verdict-level.** Q1 agrees at polynomial level (505 of 505). The builder's Q2 polynomials use K = 60 and a different remainder placement, so only their verdicts can be compared (995 of 995 agree).
 3. **Claude-family replication.** The builder is opus and this replication is haiku. Gemini-family checks are done: a provenance pass (#991), the cross-lab review (#1039), an exact-integer verification (#1191), and an independent non-Bernstein certification (#1389).
 4. **One run.** The timings are the logged ones. No repeat run was made to test reproducibility.
