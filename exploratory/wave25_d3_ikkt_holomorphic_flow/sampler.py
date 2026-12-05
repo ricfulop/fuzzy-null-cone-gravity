@@ -5,7 +5,6 @@ import math
 import time
 
 import numpy as np
-from scipy.linalg import expm
 
 from flow import integrate_flow, populate_flow_phase
 from kernel_fast import HolomorphicIKKT
@@ -92,8 +91,10 @@ def d4_quadrupole_sample(model: HolomorphicIKKT, x_real: np.ndarray, p_grid: lis
     q_minus = np.empty((len(p_grid), 3, 3), dtype=np.complex128)
     inv_2n = 0.5 / float(model.n)
     eye3 = np.eye(3, dtype=np.complex128)
+    # Exact unitary exp(i p X_3) via Hermitian eigendecomposition (zero scipy dependency).
+    evals, evecs = np.linalg.eigh(x3)
     for pi, pval in enumerate(p_grid):
-        ep = expm(1j * float(pval) * x3)
+        ep = (evecs * np.exp(1j * float(pval) * evals)) @ evecs.conj().T
         em = ep.conj().T
         wp = np.empty((3, 3), dtype=np.complex128)
         wm = np.empty((3, 3), dtype=np.complex128)
@@ -224,6 +225,18 @@ def run_t0_reference_hmc(
     acc_total = 0
 
     b_size = sweeps // n_blocks
+    d5_blocks = [
+        {
+            "block_id": b,
+            "count": 0,
+            "n_pos": 0,
+            "n_neg": 0,
+            "n_invalid": 0,
+            "max_abs_im_w": 0.0,
+            "phase_bin_counts_16": [0] * 16,
+        }
+        for b in range(n_blocks)
+    ]
     d4_blocks = None
     if d4_p_grid is not None:
         np_g = len(d4_p_grid)
@@ -247,6 +260,32 @@ def run_t0_reference_hmc(
         w = model.pfaffian_unit_phase(state[2])
         phases[s] = w
         radii[s] = math.sqrt(float(np.sum(x * x)) / float(model.n))
+
+        if s < n_blocks * b_size:
+            b_idx = s // b_size
+            d5b = d5_blocks[b_idx]
+            d5b["count"] += 1
+            im_abs = float(abs(w.imag))
+            if im_abs > d5b["max_abs_im_w"]:
+                d5b["max_abs_im_w"] = im_abs
+            if not (np.isfinite(w.real) and np.isfinite(w.imag) and abs(abs(w) - 1.0) < 1e-8):
+                d5b["n_invalid"] += 1
+            else:
+                if model.n <= 3:
+                    if im_abs > 1e-8:
+                        d5b["n_invalid"] += 1
+                    elif w.real >= 0.0:
+                        d5b["n_pos"] += 1
+                    else:
+                        d5b["n_neg"] += 1
+                else:
+                    if w.real >= 0.0:
+                        d5b["n_pos"] += 1
+                    else:
+                        d5b["n_neg"] += 1
+                ang = float(np.angle(w))  # in (-pi, pi]
+                bin_id = min(15, max(0, int(((ang + math.pi) / (2.0 * math.pi)) * 16.0)))
+                d5b["phase_bin_counts_16"][bin_id] += 1
 
         if d4_blocks is not None and s < n_blocks * b_size:
             b_idx = s // b_size
@@ -327,6 +366,13 @@ def run_t0_reference_hmc(
         "ward_pq": ward_pq,
         "ward_rw": ward_rw,
         "d4_export": d4_export,
+        "d5_export": {
+            "scope": "real_hermitian_t0_phase_quenched_blocks",
+            "N": model.n,
+            "is_two_sign_real_sector": bool(model.n <= 3),
+            "invalid_im_tol": 1e-8 if model.n <= 3 else None,
+            "blocks": d5_blocks,
+        },
     }
 
 

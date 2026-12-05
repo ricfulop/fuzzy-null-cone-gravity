@@ -15,7 +15,9 @@ from __future__ import annotations
 import json
 import math
 import os
+import platform
 import resource
+import sys
 import time
 from pathlib import Path
 
@@ -60,6 +62,54 @@ def emit_progress(phase: str, step: int, total: int, metrics: dict[str, float] |
 
 def dump_json(path: Path, obj: object) -> None:
     path.write_text(json.dumps(obj, indent=2, sort_keys=True, allow_nan=False) + "\n")
+
+
+ESTIMATED_PEAK_RSS_MB = 512.0
+
+
+def read_mem_available_mb(proc_meminfo: Path = Path("/proc/meminfo")) -> float | None:
+    """Return Linux MemAvailable in MiB, or None on platforms without /proc/meminfo."""
+    if not proc_meminfo.exists():
+        return None
+    for line in proc_meminfo.read_text().splitlines():
+        if line.startswith("MemAvailable:"):
+            parts = line.split()
+            if len(parts) >= 2:
+                return float(parts[1]) / 1024.0
+    return None
+
+
+def get_peak_rss_mb() -> float:
+    """Return process peak RSS in MiB (macOS reports bytes; Linux reports KiB)."""
+    ru = float(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    if sys.platform == "darwin":
+        return ru / (1024.0 * 1024.0)
+    return ru / 1024.0
+
+
+def wait_for_memory_guard(
+    estimated_peak_rss_mb: float = ESTIMATED_PEAK_RSS_MB,
+    max_wait_sec: int = 1200,
+    proc_meminfo: Path = Path("/proc/meminfo"),
+    sleep_sec: int = 20,
+) -> float | None:
+    """Erratum 68 / Director #143 guard: back off if MemAvailable < 2 * estimated peak RSS."""
+    required_mb = 2.0 * float(estimated_peak_rss_mb)
+    waited = 0
+    while True:
+        avail = read_mem_available_mb(proc_meminfo)
+        if avail is None or avail >= required_mb:
+            return avail
+        if waited >= max_wait_sec:
+            raise RuntimeError(
+                f"MemAvailable {avail:.1f} MiB stayed below 2x estimated peak RSS ({required_mb:.1f} MiB) for {waited}s"
+            )
+        print(
+            f"Memory backoff: MemAvailable={avail:.1f} MiB < {required_mb:.1f} MiB; waiting {sleep_sec}s",
+            flush=True,
+        )
+        time.sleep(sleep_sec)
+        waited += sleep_sec
 
 
 def wait_for_load(max_wait_sec: int = 1200) -> float:
@@ -720,6 +770,7 @@ def stage_su4_flow(kernel_res: dict[str, object]) -> dict[str, object]:
 
 
 def main() -> None:
+    mem_avail_mb = wait_for_memory_guard()
     load1 = wait_for_load()
     hard_cap = int(DESIGN["budget_cpu_seconds"]["hard_cap"])
     resource.setrlimit(resource.RLIMIT_CPU, (hard_cap - 30, hard_cap))
@@ -767,7 +818,15 @@ def main() -> None:
     results = {
         "verdict": verdict_val,
         "grades": grades,
-        "host_load1_at_start": load1,
+        "host": {
+            "platform": platform.platform(),
+            "machine": platform.machine(),
+            "python": platform.python_version(),
+            "load1_at_start": load1,
+            "mem_available_mb_at_start": mem_avail_mb,
+            "estimated_peak_rss_mb": ESTIMATED_PEAK_RSS_MB,
+            "peak_rss_mb": get_peak_rss_mb(),
+        },
         "budget": {
             "total_cpu_seconds": float(total_cpu),
             "hard_cap_seconds": hard_cap,

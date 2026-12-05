@@ -11,28 +11,41 @@ Strictly NO Complex Langevin and NO linear contours.
 from __future__ import annotations
 
 import math
+import warnings
 
 import numpy as np
-from scipy.linalg.lapack import zgetrf
+try:
+    from scipy.linalg.lapack import zgetrf
+    _HAS_SCIPY_ZGETRF = True
+except Exception:
+    zgetrf = None
+    _HAS_SCIPY_ZGETRF = False
 
 from kernel_fast import HolomorphicIKKT
 
 
 def complex_slogdet(mat: np.ndarray) -> tuple[complex, float]:
-    """Warning-free exact complex determinant unit phase and log-modulus via LAPACK zgetrf."""
-    lu, piv, info = zgetrf(mat)
-    if info != 0:
-        raise FloatingPointError(f"Singular Jacobian in zgetrf (info={info})")
-    diag = lu.diagonal()
-    abs_d = np.abs(diag)
-    if np.any(abs_d == 0.0) or not np.all(np.isfinite(abs_d)):
-        raise FloatingPointError("Zero or nonfinite diagonal in Jacobian LU")
-    logabs = float(np.sum(np.log(abs_d)))
-    swaps = int(np.sum(piv != np.arange(1, len(piv) + 1, dtype=piv.dtype)))
-    unit_prod = complex(np.prod(diag / abs_d))
-    if swaps % 2 == 1:
-        unit_prod = -unit_prod
-    return unit_prod / abs(unit_prod), logabs
+    """Warning-free exact complex determinant unit phase and log-modulus."""
+    if _HAS_SCIPY_ZGETRF:
+        lu, piv, info = zgetrf(mat)
+        if info != 0:
+            raise FloatingPointError(f"Singular Jacobian in zgetrf (info={info})")
+        diag = lu.diagonal()
+        abs_d = np.abs(diag)
+        if np.any(abs_d == 0.0) or not np.all(np.isfinite(abs_d)):
+            raise FloatingPointError("Zero or nonfinite diagonal in Jacobian LU")
+        logabs = float(np.sum(np.log(abs_d)))
+        swaps = int(np.sum(piv != np.arange(1, len(piv) + 1, dtype=piv.dtype)))
+        unit_prod = complex(np.prod(diag / abs_d))
+        if swaps % 2 == 1:
+            unit_prod = -unit_prod
+        return unit_prod / abs(unit_prod), logabs
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        sign, logabs = np.linalg.slogdet(mat)
+    if not np.isfinite(logabs) or abs(sign) == 0.0:
+        raise FloatingPointError("Singular Jacobian in NumPy slogdet fallback")
+    return complex(sign / abs(sign)), float(logabs)
 
 
 def _rhs(

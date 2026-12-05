@@ -11,7 +11,6 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from scipy.linalg import solve
 
 from kernel_fast import komatsu_weyl_gammas, su2_irrep_anchor, su_n_generators
 
@@ -95,7 +94,7 @@ class DenseMatrixReference:
         bos_mat_grad = np.sum(comms @ x_mats[None, :] - x_mats[None, :] @ comms, axis=1)
         grad_b = np.einsum("ikl,alk->ia", bos_mat_grad, self.basis)
 
-        inv = solve(mat, np.eye(mat.shape[0], dtype=np.complex128), check_finite=False)
+        inv = np.linalg.solve(mat, np.eye(mat.shape[0], dtype=np.complex128))
         inv4 = inv.reshape(16, self.d, 16, self.d)
         # M_{I,a} = -gamma^I x Tr(T_b [T_a, T_c])
         b_prods = self.basis[:, None] @ self.basis[None, :]

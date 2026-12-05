@@ -7,9 +7,16 @@ exact analytic holomorphic Hessian H(z) = d^2 S_full / (dz_A dz_B).
 from __future__ import annotations
 
 import math
+import warnings
 
 import numpy as np
-from scipy.linalg.lapack import zgetrf, zgetri
+try:
+    from scipy.linalg.lapack import zgetrf, zgetri
+    _HAS_SCIPY_LAPACK = True
+except Exception:
+    zgetrf = None
+    zgetri = None
+    _HAS_SCIPY_LAPACK = False
 
 
 def su_n_generators(n: int) -> np.ndarray:
@@ -180,17 +187,27 @@ class HolomorphicIKKT:
         return sb, grad_b, h_bos.reshape(10 * d, 10 * d)
 
     def _invert_weyl(self, mat: np.ndarray) -> tuple[np.ndarray, float]:
-        lu, piv, info = zgetrf(mat)
-        if info != 0:
-            raise FloatingPointError(f"Singular Weyl matrix in zgetrf (info={info})")
-        diag_abs = np.abs(lu.diagonal())
-        if np.any(diag_abs == 0.0) or not np.all(np.isfinite(diag_abs)):
-            raise FloatingPointError("Nonfinite or zero LU pivot in Weyl matrix")
-        logabs_pf = 0.5 * float(np.sum(np.log(diag_abs)))
-        inv, info2 = zgetri(lu, piv, lwork=64 * mat.shape[0], overwrite_lu=True)
-        if info2 != 0:
-            raise FloatingPointError(f"Failed zgetri inversion (info={info2})")
-        return inv, logabs_pf
+        if _HAS_SCIPY_LAPACK:
+            lu, piv, info = zgetrf(mat)
+            if info != 0:
+                raise FloatingPointError(f"Singular Weyl matrix in zgetrf (info={info})")
+            diag_abs = np.abs(lu.diagonal())
+            if np.any(diag_abs == 0.0) or not np.all(np.isfinite(diag_abs)):
+                raise FloatingPointError("Nonfinite or zero LU pivot in Weyl matrix")
+            logabs_pf = 0.5 * float(np.sum(np.log(diag_abs)))
+            inv, info2 = zgetri(lu, piv, lwork=64 * mat.shape[0], overwrite_lu=True)
+            if info2 != 0:
+                raise FloatingPointError(f"Failed zgetri inversion (info={info2})")
+            return inv, logabs_pf
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            sign, logdet = np.linalg.slogdet(mat)
+        if not np.isfinite(logdet) or abs(sign) == 0.0:
+            raise FloatingPointError("Singular Weyl matrix in NumPy slogdet fallback")
+        inv = np.linalg.inv(mat)
+        if not np.all(np.isfinite(inv)):
+            raise FloatingPointError("Nonfinite inverse in NumPy fallback")
+        return inv, 0.5 * float(logdet)
 
     def evaluate_real_pq(self, x: np.ndarray) -> tuple[float, np.ndarray, np.ndarray, float, float]:
         """Fast real-axis phase-quenched evaluation for T=0 HMC."""
