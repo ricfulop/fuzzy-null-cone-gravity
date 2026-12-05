@@ -61,7 +61,8 @@ def test_serialized_sweep_and_tamper():
     assert sw["n_points"] >= 32 and sw["n_nonzero"] > 0 and sw["max_rel_err_modulus"] < 1e-12
     tampers = [(("sweep", "max_rel_err_modulus"), 1e-3), (("sweep", "n_points"), 8), (("sweep", "n_nonzero"), 0),
                (("gauge_xi_3p7_max_rel_err",), 1e-6), (("eh_sign_flip_max_rel_err",), 1e-6),
-               (("mutation_no_contact_max_rel_err",), 1e-14), (("mutation_no_hhh_max_rel_err",), 1e-14)]
+               (("mutation_no_contact_max_rel_err",), 1e-14), (("mutation_no_hhh_max_rel_err",), 1e-14),
+               (("sweep", "n_nonzero"), True), (("sweep", "n_points"), 128.0)]  # D29: bool/float counts rejected
     for path, val in tampers:
         bad = copy.deepcopy(data)
         tgt = bad

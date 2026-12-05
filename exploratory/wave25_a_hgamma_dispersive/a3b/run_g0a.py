@@ -40,7 +40,8 @@ def build():
 def grade_from(out):
     """G0a grade recomputed from the measured fields (used by the writer and by the tamper tests)."""
     sw = out["sweep"]
-    ok = (sw["n_points"] >= 32 and sw["n_nonzero"] > 0 and sw["max_rel_err_modulus"] < 1e-12
+    ints = all(isinstance(sw[k], int) and not isinstance(sw[k], bool) for k in ("n_points", "n_nonzero"))
+    ok = (ints and sw["n_points"] >= 32 and sw["n_nonzero"] > 0 and sw["max_rel_err_modulus"] < 1e-12
           and out["gauge_xi_3p7_max_rel_err"] < 1e-12 and out["eh_sign_flip_max_rel_err"] < 1e-12
           and out["mutation_no_contact_max_rel_err"] > 1e-3 and out["mutation_no_hhh_max_rel_err"] > 1e-3)
     return "PASS" if ok else "FAIL"

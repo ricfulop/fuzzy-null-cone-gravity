@@ -34,9 +34,13 @@ def split(P, sp, lam):
 
 
 def jw(sp, lam):
-    if sp[1] == "h":
-        return lam[0] - lam[1], lam[2] - lam[3]
+    """Jacob-Wick helicity differences (lambda_in, lambda_out) of the physical helicities."""
     return lam[0] - lam[1], lam[2] - lam[3]
+
+
+def jz_total(lam):
+    """Helicity sums (in, out); with jw this separates the gamma gamma -> h h like-helicity states (D29)."""
+    return lam[0] + lam[1], lam[2] + lam[3]
 
 
 def build():
@@ -45,7 +49,7 @@ def build():
         for lam in C._lams(sp):
             a0, a1, a2, q = split(P1, sp, lam)
             quad = max(quad, q / max(1.0, abs(a2)))
-            row = {"channel": "".join(sp), "lam_phys": list(lam), "lambda_in_out": list(jw(sp, lam)),
+            row = {"channel": "".join(sp), "lam_phys": list(lam), "lambda_in_out": list(jw(sp, lam)), "helicity_sum_in_out": list(jz_total(lam)),
                    "abs_A0": abs(a0), "abs_A1": abs(a1), "abs_A2": abs(a2)}
             if max(abs(a1), abs(a2)) > TOL:
                 C.XI = 3.7
