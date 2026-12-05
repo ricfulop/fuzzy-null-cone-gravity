@@ -69,9 +69,18 @@ G2_FROZEN_C1 = "28.01"  # frozen G2 rung (pumice #1596); never re-derived from c
 
 
 def _strict(b, name):
+    """RFC-8259 strict: no NaN/Infinity, no duplicate keys, no raw control bytes (D27, cobalt XA1G-m4)."""
     def bad(c):
         raise ValueError(f"non-RFC-8259 constant {c} in {name}")
-    return json.loads(b, parse_constant=bad)
+
+    def no_dup(pairs):
+        keys = [k for k, _ in pairs]
+        if len(keys) != len(set(keys)):
+            raise ValueError(f"duplicate key in {name}")
+        return dict(pairs)
+    if any(c < 0x20 and c not in (0x09, 0x0A, 0x0D) for c in b):
+        raise ValueError(f"control byte in {name}")
+    return json.loads(b, parse_constant=bad, object_pairs_hook=no_dup)
 
 
 def load_pinned(rel, h):

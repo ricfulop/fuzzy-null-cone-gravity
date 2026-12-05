@@ -42,9 +42,7 @@ def _pyc_teardown():
 
 
 def _load(name):
-    def bad(c):
-        raise ValueError(f"non-RFC-8259 constant {c} in {name}")
-    return json.loads((HERE / name).read_text(), parse_constant=bad)
+    return reproduce._strict((HERE / name).read_bytes(), str(name))
 
 
 # ---------------------------------------------------------------- headline numbers
@@ -338,6 +336,31 @@ def test_g1c_inconsistency_alone_fails_g2(monkeypatch):
     monkeypatch.setattr(reproduce, "g1c_import", lambda g2: {**orig(g2), "consistent_with_G2_inputs": False})
     h = reproduce.build_handoff()
     assert h["G1_per_c1"]["28.01"]["G1_grade"] == "CERTIFIED" and h["G2"]["grade"] == "FAIL"
+
+
+@pytest.mark.parametrize("blob,msg", [
+    (b'{"a": 1, "a": 2}', "duplicate key"),
+    (b'{"x": {"b": 1, "b": 1}}', "duplicate key"),
+    (b'{"a": NaN}', "non-RFC-8259"),
+    (b'{"a": Infinity}', "non-RFC-8259"),
+    (b'{"a": "x\x01y"}', "control byte"),
+    (b'{"a": 1}\x00', "control byte"),
+])
+def test_strict_loader_rejects(blob, msg):
+    with pytest.raises(ValueError, match=msg):
+        reproduce._strict(blob, "fixture")
+
+
+def test_strict_loader_accepts_whitespace_controls():
+    assert reproduce._strict(b'{\n\t"a": 1\r\n}', "fixture") == {"a": 1}
+
+
+def test_pinned_file_with_duplicate_key_rejected(monkeypatch, tmp_path):
+    f = tmp_path / "dup.json"
+    f.write_bytes(b'{"verdict": "AUDIT_CONFIRMED", "verdict": "x"}')
+    monkeypatch.setattr(reproduce, "HERE", tmp_path)
+    with pytest.raises(ValueError, match="duplicate key"):
+        reproduce.load_pinned("dup.json", hashlib.sha256(f.read_bytes()).hexdigest())
 
 
 def test_handoff_input_shas_match_pins():
