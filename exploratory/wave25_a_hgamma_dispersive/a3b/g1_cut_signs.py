@@ -13,7 +13,8 @@ Flip -1 <-> +1 (all-minus class, P = <13>^2 <24>^4, |P| = |t|^3 has no s depende
 (4 beta^2 + c2)(s^2 + u^2)/t^2 with the two D28 contacts. Regge boundedness A = o(s^2) admits only kernels
 K = O(1/s^3); every such kernel annihilates the s-independent part (its low-pole residues sum to minus the
 residue at infinity, which is 0), so beta-linear and c1 are invisible to every Regge-safe fixed-t sum rule, and the
-minimal symmetric kernel (2s + t)/(s u)^2 gives 4 (4 beta^2 + c2)/t^2: beta^2 is degenerate with the contact c2.
+minimal crossing-odd kernel (2s + t)/(s u)^2 (K(s<->u) = -K, hence equal-sign weights on the s and u cuts
+in the cut formula, D36) gives 4 (4 beta^2 + c2)/t^2: beta^2 is degenerate with the contact c2.
 Writes results/a3b_g1_cut_signs.json.
 """
 from __future__ import annotations
@@ -48,6 +49,20 @@ def toy_check(K):
     return sp.simplify(lhs - rhs) == 0
 
 
+def parity(K):
+    """+1 if K(s <-> u) = K, -1 if = -K, 0 otherwise (at fixed t)."""
+    v = sp.symbols("v")
+    Ku = K.subs(s, v).subs(v, -s - t)
+    return 1 if sp.simplify(Ku - K) == 0 else (-1 if sp.simplify(Ku + K) == 0 else 0)
+
+
+def cut_weight_signs(K, E=10 ** 4, tv=-1):
+    """Signs of the s-cut weight K(s) and the u-cut weight -K(-u - t) at s = u = E >> |t| (cut formula above)."""
+    ws = K.subs({s: E, t: tv})
+    wu = -K.subs({s: -E - tv, t: tv})
+    return [int(sp.sign(ws)), int(sp.sign(wu))]
+
+
 def build():
     kernels = {"1": sp.Integer(1), "s": s, "1/s^3": 1 / s ** 3, "(2s+t)/(su)^2": (2 * s + t) / (s * u) ** 2}
     toy = {k: toy_check(K) for k, K in kernels.items()}
@@ -63,7 +78,8 @@ def build():
                     "1/s^3": 1 / s ** 3, "1/(s^2 u)": 1 / (s ** 2 * u)}.items():
         I = sp.together(Ff * K)
         flip[name] = {"low_side": str(sp.factor(low(I))),
-                      "constant_part_low_side": str(sp.simplify(low(sp.together(K))))}
+                      "constant_part_low_side": str(sp.simplify(low(sp.together(K)))),
+                      "crossing_parity": parity(K), "cut_weight_signs_s_u": cut_weight_signs(K)}
     return {"unit": "A3b G1: cut orientation, elastic sum-rule signs, flip-channel Regge-safe content",
             "toy_cut_formula_checks": toy, "elastic": el, "flip_F": str(Ff), "flip_regge_safe": flip,
             "findings": {

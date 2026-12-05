@@ -16,6 +16,10 @@ def test_live_equals_serialized_and_findings():
     assert all(live["toy_cut_formula_checks"].values())
     assert live["elastic"]["n1"]["u_cut_weight_sign_large_u"] == "positive"
     assert live["elastic"]["n0"]["u_cut_weight_sign_large_u"] == "negative"
+    odd = live["flip_regge_safe"]["(2s+t)/(su)^2"]
+    assert odd["crossing_parity"] == -1 and odd["cut_weight_signs_s_u"] == [1, 1]  # @helix #1814, D36
+    assert live["flip_regge_safe"]["1/(su)^2"]["crossing_parity"] == 1
+    assert live["flip_regge_safe"]["1/(su)^2"]["cut_weight_signs_s_u"] == [1, -1]
     for k, v in live["flip_regge_safe"].items():
         assert v["constant_part_low_side"] == "0"
         assert "c1" not in v["low_side"] and "beta/" not in v["low_side"].replace("beta**2", "")
