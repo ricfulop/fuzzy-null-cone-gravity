@@ -15,10 +15,12 @@ from __future__ import annotations
 import argparse
 from fractions import Fraction as Q
 import hashlib
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -723,12 +725,28 @@ def build_handoff(
     return handoff
 
 
-def _write_handoff_atomic(handoff: dict) -> None:
-    """Atomically write wave25_handoff.json via a sibling temp file (#9751/#9765/#9770)."""
+def _write_handoff_atomic(handoff: dict, *, target_dir: Path | None = None) -> None:
+    """Atomically write wave25_handoff.json via a unique same-directory temp file with cleanup on fault
+    (#9751/#9765/#9770/#9860/#9869/#9870)."""
+    dst_dir = HERE if target_dir is None else target_dir
     payload_text = vg.dumps_json_strict(handoff, indent=2, sort_keys=True)
-    tmp_path = HERE / "wave25_handoff.json.tmp"
-    tmp_path.write_text(payload_text, encoding="utf-8")
-    tmp_path.replace(HERE / "wave25_handoff.json")
+    tmp_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=dst_dir,
+            prefix=".wave25_handoff.",
+            suffix=".tmp",
+            delete=False,
+        ) as fh:
+            tmp_path = Path(fh.name)
+            fh.write(payload_text)
+        os.replace(tmp_path, dst_dir / "wave25_handoff.json")
+        tmp_path = None
+    finally:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)
 
 
 def verify_handoff_payload(stored: dict, *, fresh: dict | None = None) -> list[str]:

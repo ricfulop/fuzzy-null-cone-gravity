@@ -4,10 +4,12 @@ from __future__ import annotations
 from copy import deepcopy
 from fractions import Fraction as Q
 import hashlib
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import threading
 import pytest
 
 import c1_convention_harmonization as c1_mod
@@ -649,3 +651,49 @@ def test_guarded_build_handoff_prewrite_validation_preserves_disk(tmp_path: Path
         "results/c4_results.json",
         lambda d: (d.pop("open_link1_blockers_ledger"), d.pop("closed_link1_blockers_ledger")),
     )
+
+
+def test_atomic_writer_unique_temp_concurrent_and_fault_cleanup(tmp_path: Path, monkeypatch):
+    """Closes @pumice #9860/#9870 and @calcite #9869: unique same-directory NamedTemporaryFile prevents
+    concurrent replace collision and cleans up only its own temp file on os.replace failure."""
+    handoff = vg.load_json_strict(HERE / "wave25_handoff.json")
+    expected_bytes = (HERE / "wave25_handoff.json").read_bytes()
+    target = tmp_path / "wave25_handoff.json"
+    target.write_bytes(expected_bytes)
+    real_replace = os.replace
+
+    # 1. Simulated os.replace fault: propagates error, preserves existing handoff, cleans up temp file (#9869/#9870)
+    def _boom(src, dst):
+        raise OSError("simulated replace failure")
+
+    monkeypatch.setattr(reproduce.os, "replace", _boom)
+    with pytest.raises(OSError, match="simulated replace failure"):
+        reproduce._write_handoff_atomic(handoff, target_dir=tmp_path)
+    assert target.read_bytes() == expected_bytes
+    assert list(tmp_path.glob("*.tmp")) == []
+
+    # 2. Two concurrent validated writers synchronized at os.replace: BOTH succeed, 0 temp files left (#9860/#9870)
+    barrier = threading.Barrier(2, timeout=5.0)
+    errors: list[BaseException] = []
+
+    def _sync_replace(src, dst):
+        barrier.wait()
+        return real_replace(src, dst)
+
+    monkeypatch.setattr(reproduce.os, "replace", _sync_replace)
+
+    def _worker():
+        try:
+            reproduce._write_handoff_atomic(handoff, target_dir=tmp_path)
+        except BaseException as exc:
+            errors.append(exc)
+
+    t1 = threading.Thread(target=_worker)
+    t2 = threading.Thread(target=_worker)
+    t1.start()
+    t2.start()
+    t1.join(timeout=10.0)
+    t2.join(timeout=10.0)
+    assert errors == [], f"Concurrent atomic writers collided: {errors}"
+    assert target.read_bytes() == expected_bytes
+    assert list(tmp_path.glob("*.tmp")) == []
