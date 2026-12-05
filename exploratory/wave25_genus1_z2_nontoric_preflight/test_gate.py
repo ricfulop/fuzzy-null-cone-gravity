@@ -1,4 +1,4 @@
-"""Task-0 reachability and scope tests for the frozen gate decision rules."""
+"""Synthetic reachability and scope controls for the frozen gate rules."""
 from __future__ import annotations
 
 import hashlib
@@ -27,6 +27,7 @@ def handoff_with(status="PASS"):
         "schema_version": gate["schema_version"],
         "gate_id": gate["gate_id"],
         "gate_sha256": digest,
+        "control_classification": "SYNTHETIC_REACHABILITY_ONLY",
         "checks": [
             {"check": check, "status": status, "certified": status != "OPEN"}
             for check in gate["pre_registered_checks"]
@@ -41,75 +42,82 @@ def evaluate(raw, handoff):
     return V.evaluate(raw, handoff_raw)
 
 
+def decision_status(result):
+    assert result["status"] == "SYNTHETIC_CONTROL_ONLY"
+    return result["decision_path"]["status"]
+
+
 def test_frozen_gate_digest_and_identity():
     _, gate, digest = frozen_gate()
     assert gate["gate_id"] == V.FROZEN_GATE_ID
     assert digest == V.FROZEN_GATE_SHA256
 
 
-def test_all_registered_checks_reach_scoped_pass():
+def test_synthetic_fixture_reaches_scoped_pass_path_without_physical_pass():
     raw, gate, _, handoff = handoff_with("PASS")
     result = evaluate(raw, handoff)
-    assert result["status"] == "PASS"
-    assert result["label"] == "GEOMETRIC_BISECTION_CANDIDATE"
-    assert result["z2_gauge_status"] == "OPEN_UNTIL_NO_GLOBAL_SECTION_OR_INDEX_TWO_IS_PROVED"
+    assert result["status"] == "SYNTHETIC_CONTROL_ONLY"
+    assert result["label"] == "SYNTHETIC_CONTROL_ONLY"
+    assert result["decision_path"]["status"] == "PASS"
+    assert result["decision_path"]["label"] == "GEOMETRIC_BISECTION_CANDIDATE"
+    assert result["decision_path"]["z2_gauge_status"] == "OPEN_UNTIL_NO_GLOBAL_SECTION_OR_INDEX_TWO_IS_PROVED"
 
 
 def test_missing_or_open_check_reaches_hold():
     raw, gate, _, handoff = handoff_with("PASS")
     handoff["checks"].pop()
-    assert evaluate(raw, handoff)["status"] == "HOLD"
+    assert decision_status(evaluate(raw, handoff)) == "HOLD"
 
     raw, gate, _, handoff = handoff_with("PASS")
     handoff["checks"][0]["status"] = "OPEN"
-    assert evaluate(raw, handoff)["status"] == "HOLD"
+    assert decision_status(evaluate(raw, handoff)) == "HOLD"
 
 
 def test_certified_failed_check_reaches_fail():
     raw, _, _, handoff = handoff_with("PASS")
     handoff["checks"][0]["status"] = "FAIL"
     result = evaluate(raw, handoff)
-    assert result["status"] == "FAIL"
-    assert result["label"] == "STOP"
+    assert decision_status(result) == "FAIL"
+    assert result["decision_path"]["label"] == "STOP"
 
 
 def test_uncertified_positive_or_negative_stays_open():
     raw, _, _, handoff = handoff_with("PASS")
     handoff["checks"][0]["certified"] = False
-    assert evaluate(raw, handoff)["status"] == "HOLD"
+    assert decision_status(evaluate(raw, handoff)) == "HOLD"
 
     raw, _, _, handoff = handoff_with("PASS")
     handoff["checks"][0]["status"] = "FAIL"
     handoff["checks"][0]["certified"] = False
-    assert evaluate(raw, handoff)["status"] == "HOLD"
+    assert decision_status(evaluate(raw, handoff)) == "HOLD"
 
 
 def test_provenance_and_scope_cannot_be_laundered():
     raw, _, _, handoff = handoff_with("PASS")
     handoff["gate_sha256"] = "0" * 64
-    assert evaluate(raw, handoff)["status"] == "FAIL"
+    assert decision_status(evaluate(raw, handoff)) == "FAIL"
 
     raw, _, _, handoff = handoff_with("PASS")
     handoff["z2_gauge_status"] = "CERTIFIED_Z2"
-    assert evaluate(raw, handoff)["status"] == "FAIL"
+    assert decision_status(evaluate(raw, handoff)) == "FAIL"
 
     raw, _, _, handoff = handoff_with("PASS")
     handoff["explicit_open_scope"] = []
-    assert evaluate(raw, handoff)["status"] == "FAIL"
+    assert decision_status(evaluate(raw, handoff)) == "FAIL"
 
 
 def test_duplicate_unknown_and_invalid_check_rows_fail_closed():
     raw, _, _, handoff = handoff_with("PASS")
     handoff["checks"].append(dict(handoff["checks"][0]))
-    assert evaluate(raw, handoff)["status"] == "FAIL"
+    assert decision_status(evaluate(raw, handoff)) == "FAIL"
 
     raw, _, _, handoff = handoff_with("PASS")
     handoff["checks"][0]["check"] = "unregistered claim"
-    assert evaluate(raw, handoff)["status"] == "FAIL"
+    assert decision_status(evaluate(raw, handoff)) == "FAIL"
 
     raw, _, _, handoff = handoff_with("PASS")
     handoff["checks"][0]["status"] = True
-    assert evaluate(raw, handoff)["status"] == "FAIL"
+    assert decision_status(evaluate(raw, handoff)) == "FAIL"
 
 
 def test_gate_parser_rejects_duplicate_keys_and_nonfinite_values():
@@ -122,6 +130,7 @@ def test_gate_parser_rejects_duplicate_keys_and_nonfinite_values():
     with pytest.raises(ValueError):
         V.load_handoff_bytes(b'{"value":Infinity}')
     assert V.load_handoff_bytes(b'{"value":1e400}') == {"value": Decimal("1e400")}
+    assert V.load_handoff_bytes(b'{"value":1e-400}') == {"value": Decimal("1e-400")}
 
 
 def test_nonobject_handoff_fails_closed():

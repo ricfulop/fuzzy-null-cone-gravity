@@ -1,7 +1,9 @@
 id	section	item	frozen_value	source	status
 D00	gate	Task-0 design gate	W25-GENUS1-Z2-NONTORIC-PREFLIGHT; sha256=90f502c34c53f2203e28797c5767b556f2c31c83d1553a3f047bed8358e6b11d	4aa9b392; cross-family verification #9194	FROZEN
-V01	verdict	Outcome labels	PASS only as GEOMETRIC_BISECTION_CANDIDATE; uncertified PASS/FAIL remains HOLD; FAIL for certified check failure or provenance/scope violation	verdict.py; test_gate.py	FROZEN
+V01	verdict	Synthetic decision-path controls	Caller-supplied statuses are accepted only with SYNTHETIC_REACHABILITY_ONLY and produce top-level SYNTHETIC_CONTROL_ONLY; internal PASS/HOLD/FAIL is not physical evidence	verdict.py; test_gate.py	FROZEN
 V03	input	Handoff JSON	Strictly parse raw handoff bytes; duplicate keys, non-finite values, invalid UTF-8 and non-object roots fail closed	verdict.py; test_gate.py	FROZEN
+V04	verdict	Physical result boundary	Physical entrypoint requires a closed evidence envelope and exact SHA-256 witness digests; returns HOLD until all seven independent witness verifiers are pinned	verdict_guarded.py; amendment_01.json	IMPLEMENTED_PENDING_REPLAY
+V05	input	JSON exponent preservation	Parse decimal literals as Decimal so exponent overflow and underflow are preserved rather than converted to inf or zero	verdict.py; test_gate.py	IMPLEMENTED_PENDING_REPLAY
 V02	verdict	Z2 gauge scope	OPEN_UNTIL_NO_GLOBAL_SECTION_OR_INDEX_TWO_IS_PROVED	design_gate.json decision_policy	FROZEN
 S01	scope	Open claims	No-section/index-two proof; discriminant/resolution/flux/tadpole/matter; stabilized vacuum and Link 4 observables	design_gate.json explicit_open_scope	FROZEN
 R01	execution	Run authorization	Untracked local only; one thread; nice -n 19; no launch.json; check #668 before any local job	Director steer #9055 and design_gate.json	FROZEN

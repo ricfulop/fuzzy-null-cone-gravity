@@ -1,8 +1,10 @@
-"""Frozen, fail-closed decision rules for the genus-one Z2 preflight.
+"""Synthetic decision-path controls for the genus-one Z2 preflight.
 
-The PASS label is deliberately limited to the geometric bisection candidate.
-It does not certify an index-two genus-one fibration, a Z2 gauge group, flux,
-matter, tadpole cancellation, or a stabilized vacuum.
+This reducer accepts caller-supplied statuses only to exercise the frozen
+decision paths. Its top-level result is always SYNTHETIC_CONTROL_ONLY; it must
+not be used as evidence of geometry. Physical evaluations go through
+``verdict_guarded.evaluate_physical``, which remains HOLD until pinned witness
+payloads have independent in-code verifiers.
 """
 from __future__ import annotations
 
@@ -56,10 +58,32 @@ def load_handoff_bytes(raw: bytes) -> dict:
 
 
 def evaluate(gate_raw: bytes, handoff_raw: bytes) -> dict:
-    """Classify a check handoff as PASS, HOLD, or FAIL.
+    """Exercise the decision path using an explicitly synthetic fixture.
+
+    Caller-supplied rows are never returned as a physical PASS. Inputs without
+    the synthetic marker are held for the separate guarded physical entrypoint.
+    """
+    try:
+        handoff = load_handoff_bytes(handoff_raw)
+    except (TypeError, UnicodeDecodeError, ValueError):
+        return _result("FAIL", "handoff is not strict valid JSON")
+
+    if handoff.get("control_classification") != "SYNTHETIC_REACHABILITY_ONLY":
+        return _result("HOLD", "the baseline reducer accepts synthetic fixtures only")
+
+    decision_path = _evaluate_decision_path(gate_raw, handoff_raw)
+    return {
+        "status": "SYNTHETIC_CONTROL_ONLY",
+        "label": "SYNTHETIC_CONTROL_ONLY",
+        "decision_path": decision_path,
+    }
+
+
+def _evaluate_decision_path(gate_raw: bytes, handoff_raw: bytes) -> dict:
+    """Return the internal PASS/HOLD/FAIL path for a marked test fixture.
 
     Missing registered results remain HOLD. A certified failed check is FAIL.
-    The only PASS label is the scoped candidate label in the frozen gate.
+    This internal result is only nested under the public synthetic-only result.
     Provenance or scope violations fail closed.
     """
     try:
@@ -100,6 +124,8 @@ def evaluate(gate_raw: bytes, handoff_raw: bytes) -> dict:
     for row in rows:
         if not isinstance(row, Mapping):
             return _result("FAIL", "check result row is malformed")
+        if set(row) != {"check", "status", "certified"}:
+            return _result("FAIL", "check result row has missing or unknown fields")
         name, status = row.get("check"), row.get("status")
         if not isinstance(name, str) or name not in expected:
             return _result("FAIL", "unknown or non-registered check")
@@ -110,6 +136,8 @@ def evaluate(gate_raw: bytes, handoff_raw: bytes) -> dict:
         certified = row.get("certified", False)
         if type(certified) is not bool:
             return _result("FAIL", "certified flag must be a native boolean")
+        if status == "OPEN" and certified:
+            return _result("FAIL", "an OPEN check cannot be marked certified")
         # Numerical or otherwise uncertified positives/negatives are unresolved,
         # never decisive gate outcomes.
         statuses[name] = status if status == "OPEN" or certified else "OPEN"

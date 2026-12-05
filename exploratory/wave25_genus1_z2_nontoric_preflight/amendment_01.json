@@ -1,0 +1,40 @@
+{
+  "schema_version": "wave25-genus1-z2-nontoric-preflight-amendment-01",
+  "amendment_id": "GENUS1-Z2-PREFLIGHT-A01",
+  "base_gate_id": "W25-GENUS1-Z2-NONTORIC-PREFLIGHT",
+  "base_gate_sha256": "90f502c34c53f2203e28797c5767b556f2c31c83d1553a3f047bed8358e6b11d",
+  "base_task0_commit": "092da467",
+  "reason": "Independent audits #9341, #9348, #9355, and #9362 established that caller-supplied certified booleans permit a synthetic handoff to reach the scoped PASS label without geometric witnesses, and identified row-schema and JSON exponent parsing hardening.",
+  "audit_findings": {
+    "F1_unwitnessed_caller_pass": "IMPLEMENTED_PENDING_REPLAY: the base reducer is explicitly synthetic-only and cannot return a top-level physical PASS; evaluate_physical remains HOLD until exact witness verifiers are pinned.",
+    "F2_row_schema": "IMPLEMENTED_PENDING_REPLAY: rows require exactly check/status/certified; uncertified FAIL remains unresolved, while OPEN plus certified=true is rejected.",
+    "F3_exponent_overflow_underflow": "IMPLEMENTED_PENDING_REPLAY: JSON decimal literals are parsed as Decimal, preserving 1e400 and 1e-400 without float overflow or underflow.",
+    "F4_lane_scope": "RECORDED: this low-rank B3 x P1 double-cover preflight is separate from C1b and C2c lanes."
+  },
+  "decision": {
+    "base_verdict_role": "SYNTHETIC_REACHABILITY_ONLY",
+    "physical_verdict_entrypoint": "verdict_guarded.evaluate_physical",
+    "physical_pass_available": false,
+    "hold_reason": "No exact-witness verifier registry is pinned at Task-0.",
+    "required_before_physical_pass": [
+      "Closed physical handoff schema with control_classification=PHYSICAL_GEOMETRY",
+      "tracked_run=false and launch_json=false",
+      "A pinned SHA-256 witness payload for each of the seven registered checks",
+      "Independent in-code exact/structural verifier for each pinned witness",
+      "Derived check outcomes; no caller-supplied status or certified fields"
+    ],
+    "open_scope_preserved": [
+      "No-global-section or index-two proof",
+      "Discriminant, resolved fibers, flux quantization, tadpole and charged matter",
+      "Stabilized vacuum and Link 4 observables"
+    ]
+  },
+  "validation": {
+    "automated_tests": "NOT_RUN: deferred under the active host-load guard",
+    "physical_solver": "NOT_RUN"
+  },
+  "immutable_files": {
+    "design_gate_json": true,
+    "design_gate_sha256": "90f502c34c53f2203e28797c5767b556f2c31c83d1553a3f047bed8358e6b11d"
+  }
+}
