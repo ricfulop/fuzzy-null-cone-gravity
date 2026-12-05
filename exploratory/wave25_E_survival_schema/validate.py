@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import math
 from decimal import Decimal
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +31,12 @@ CANDIDATE_RESPONSE_MATCH_CLAIM = (
 CANDIDATE_AXIVERSE_SCREEN_CLAIM = (
     "Candidate-specific axiverse subcorridor screen was evaluated against the "
     "pinned owner implementation."
+)
+CANDIDATE_YUKAWA_TEMPLATE_CLAIM = (
+    "Candidate-specific single-attractive-Yukawa template and coordinates were verified."
+)
+CANDIDATE_MODEL_RESPONSE_CLAIM = (
+    "Candidate-specific Yukawa template and complete apparatus response were evaluated and matched."
 )
 PARAMETER_DIGEST_ALGORITHM = "exact_decimal_tagged_json_v1"
 
@@ -77,80 +85,95 @@ def _comparison_outcome(comparison: dict[str, Any]) -> str:
     lhs = comparison["lhs"]
     operator = comparison["operator"]
     rhs = comparison["rhs"]
-    if operator in {"in", "not_in"} and rhs[0] > rhs[1]:
-        raise ValueError("comparison range lower bound exceeds upper bound")
     if lhs is None:
         return "unresolved"
+    if operator not in {"<", "<=", "=", ">", ">=", "in", "not_in"}:
+        raise ValueError(f"unsupported comparison operator: {operator}")
 
-    def scalar_outcome(value: float) -> str:
+    def exact(value: Any) -> Decimal:
+        if isinstance(value, bool) or not isinstance(value, (int, float, Decimal)):
+            raise ValueError("comparison operands must be finite real numbers")
+        result = value if isinstance(value, Decimal) else Decimal(str(value))
+        if not result.is_finite():
+            raise ValueError("comparison operands must be finite real numbers")
+        return result
+
+    if operator in {"in", "not_in"}:
+        if not isinstance(rhs, list) or len(rhs) != 2:
+            raise ValueError("comparison range must contain exactly two endpoints")
+        rhs_lo, rhs_hi = exact(rhs[0]), exact(rhs[1])
+        if rhs_lo > rhs_hi:
+            raise ValueError("comparison range lower bound exceeds upper bound")
+    else:
+        rhs_value = exact(rhs)
+
+    if isinstance(lhs, dict):
+        if set(lhs) != {"lower", "upper"}:
+            raise ValueError("candidate interval must contain lower and upper endpoints")
+        lower = None if lhs["lower"] is None else exact(lhs["lower"])
+        upper = None if lhs["upper"] is None else exact(lhs["upper"])
+        if lower is None and upper is None:
+            raise ValueError("candidate interval must have at least one finite endpoint")
+        if lower is not None and upper is not None and lower > upper:
+            raise ValueError("candidate interval lower bound exceeds upper bound")
+    else:
+        lower = upper = exact(lhs)
+
+    if lower is not None and upper is not None and lower == upper:
+        value = lower
         if operator == "<":
-            holds = value < rhs
-            if value == rhs:
+            if value == rhs_value:
                 return "unresolved"
-        elif operator == "<=":
-            holds = value <= rhs
-        elif operator == "=":
-            holds = math.isclose(value, rhs, rel_tol=1e-12, abs_tol=0.0)
-        elif operator == ">=":
-            holds = value >= rhs
-        elif operator == ">":
-            holds = value > rhs
-            if value == rhs:
+            return "satisfied" if value < rhs_value else "violated"
+        if operator == "<=":
+            return "satisfied" if value <= rhs_value else "violated"
+        if operator == ">":
+            if value == rhs_value:
                 return "unresolved"
-        elif operator == "in":
-            holds = rhs[0] <= value <= rhs[1]
-        elif operator == "not_in":
-            holds = not rhs[0] <= value <= rhs[1]
-        else:
-            raise ValueError(f"unsupported comparison operator: {operator}")
-        return "satisfied" if holds else "violated"
-
-    if isinstance(lhs, (int, float, Decimal)) and not isinstance(lhs, bool):
-        return scalar_outcome(lhs)
-
-    lower, upper = lhs["lower"], lhs["upper"]
-    if lower is None and upper is None:
-        raise ValueError("candidate interval must have at least one finite endpoint")
-    if lower is not None and upper is not None and lower > upper:
-        raise ValueError("candidate interval lower bound exceeds upper bound")
+            return "satisfied" if value > rhs_value else "violated"
+        if operator == ">=":
+            return "satisfied" if value >= rhs_value else "violated"
+        if operator == "=":
+            return "satisfied" if value == rhs_value else "violated"
+        if operator == "in":
+            return "satisfied" if rhs_lo <= value <= rhs_hi else "violated"
+        return "satisfied" if not rhs_lo <= value <= rhs_hi else "violated"
 
     if operator == "<":
-        if upper is not None and upper < rhs:
+        if upper is not None and upper < rhs_value:
             return "satisfied"
-        if lower is not None and lower > rhs:
+        if lower is not None and lower > rhs_value:
             return "violated"
     elif operator == "<=":
-        if upper is not None and upper <= rhs:
+        if upper is not None and upper <= rhs_value:
             return "satisfied"
-        if lower is not None and lower > rhs:
+        if lower is not None and lower > rhs_value:
             return "violated"
     elif operator == ">":
-        if lower is not None and lower > rhs:
+        if lower is not None and lower > rhs_value:
             return "satisfied"
-        if upper is not None and upper < rhs:
+        if upper is not None and upper < rhs_value:
             return "violated"
     elif operator == ">=":
-        if lower is not None and lower >= rhs:
+        if lower is not None and lower >= rhs_value:
             return "satisfied"
-        if upper is not None and upper < rhs:
+        if upper is not None and upper < rhs_value:
             return "violated"
     elif operator == "=":
-        if lower is not None and upper is not None and lower == upper and math.isclose(lower, rhs, rel_tol=1e-12, abs_tol=0.0):
+        if lower is not None and upper is not None and lower == upper == rhs_value:
             return "satisfied"
-        if (upper is not None and upper < rhs) or (lower is not None and lower > rhs):
+        if (upper is not None and upper < rhs_value) or (lower is not None and lower > rhs_value):
             return "violated"
     elif operator == "in":
-        if lower is not None and upper is not None and lower >= rhs[0] and upper <= rhs[1]:
+        if lower is not None and upper is not None and lower >= rhs_lo and upper <= rhs_hi:
             return "satisfied"
-        if (upper is not None and upper < rhs[0]) or (lower is not None and lower > rhs[1]):
+        if (upper is not None and upper < rhs_lo) or (lower is not None and lower > rhs_hi):
             return "violated"
     elif operator == "not_in":
-        if (upper is not None and upper < rhs[0]) or (lower is not None and lower > rhs[1]):
+        if (upper is not None and upper < rhs_lo) or (lower is not None and lower > rhs_hi):
             return "satisfied"
-        if lower is not None and upper is not None and lower >= rhs[0] and upper <= rhs[1]:
+        if lower is not None and upper is not None and lower >= rhs_lo and upper <= rhs_hi:
             return "violated"
-    else:
-        raise ValueError(f"unsupported comparison operator: {operator}")
     return "unresolved"
 
 
@@ -272,6 +295,91 @@ def _load_axiverse_reference() -> dict[str, Any]:
     return strict_json_loads((HERE / "axiverse_reference.json").read_text(encoding="utf-8"))
 
 
+@lru_cache(maxsize=1)
+def _load_pinned_axiverse_owner() -> tuple[Any, dict[str, Any]]:
+    """Load the exact, vendored owner implementation after verifying both pins."""
+    reference = _load_axiverse_reference()
+    code_path = HERE / reference["vendored_evaluator_path"]
+    gate_path = HERE / reference["vendored_gate_path"]
+    expected = {
+        code_path: reference["verdict_py_sha256"],
+        gate_path: reference["design_gate_sha256"],
+    }
+    for path, digest in expected.items():
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        if actual != digest:
+            raise ValueError(f"pinned axiverse owner file hash mismatch: {path.name}")
+    spec = importlib.util.spec_from_file_location("_e_schema_pinned_axiverse_owner", code_path)
+    if spec is None or spec.loader is None:
+        raise ValueError("pinned axiverse owner evaluator could not be loaded")
+    owner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(owner)
+    gate = strict_json_loads(gate_path.read_text(encoding="utf-8"))
+    return owner, gate
+
+
+def _owner_number_tree(value: Any) -> Any:
+    """Convert exact parsed JSON numbers to the owner's documented float API."""
+    if isinstance(value, bool) or value is None or isinstance(value, str):
+        return value
+    if isinstance(value, Decimal):
+        return float(value)
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        return value
+    if isinstance(value, list):
+        return [_owner_number_tree(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _owner_number_tree(item) for key, item in value.items()}
+    return value
+
+
+def _replay_axiverse_subcorridor(subcorridor_id: str, data: dict[str, Any], scope_verified: Any) -> str:
+    """Recompute one claimed owner status from the pinned evaluator and gate."""
+    owner, gate = _load_pinned_axiverse_owner()
+    if data.get("applicable") is False:
+        return "NOT_APPLICABLE"
+    cfg: dict[str, Any] = {"applicable": True, "scope_verified": scope_verified}
+    if subcorridor_id == "bhsr":
+        route = data.get("route")
+        if route == "iib_instanton":
+            cfg["tau_a"] = data.get("tau_a")
+            cfg["instanton_prefactor_GeV"] = data.get("instanton_prefactor_GeV")
+        elif route == "direct":
+            cfg["m_a_eV"] = data.get("m_a_eV")
+            cfg["f_pert_GeV"] = data.get("f_pert_GeV")
+        else:
+            return "OPEN"
+        evaluator = owner.evaluate_bhsr
+    elif subcorridor_id == "qcd_cooling":
+        cfg.update(
+            {
+                "f_a_GeV": data.get("f_a_GeV"),
+                "model_class": data.get("qcd_model_class"),
+                "local_dm_fraction": data.get("local_dm_fraction"),
+            }
+        )
+        evaluator = owner.evaluate_qcd_axion
+    elif subcorridor_id == "ula_structure":
+        cfg.update({"m_a_eV": data.get("m_a_eV"), "omega_a_h2": data.get("omega_a_h2")})
+        evaluator = owner.evaluate_ula
+    else:
+        return "OPEN"
+    try:
+        result = evaluator(_owner_number_tree(cfg), gate)
+    except (ArithmeticError, KeyError, TypeError, ValueError, OverflowError):
+        return "OPEN"
+    raw_status = result.get("status") if isinstance(result, dict) else None
+    return {
+        "EXCLUDED_95": "EXCLUDED",
+        "WITHIN_SCREEN": "SURVIVES_DAY0",
+        "OPEN": "OPEN",
+        "FLAGGED_SENSITIVITY": "FLAGGED_FOR_FOLLOWUP",
+        "NOT_APPLICABLE": "NOT_APPLICABLE",
+    }.get(raw_status, "OPEN")
+
+
 def _axiverse_inputs_complete(subcorridor_id: str, data: dict[str, Any], reference: dict[str, Any]) -> bool:
     if subcorridor_id == "bhsr":
         route = data.get("route")
@@ -307,10 +415,16 @@ def _axiverse_inputs_complete(subcorridor_id: str, data: dict[str, Any], referen
     if subcorridor_id == "ula_structure":
         mass = _numeric_interval(data.get("m_a_eV"))
         omega = _numeric_interval(data.get("omega_a_h2"))
-        if mass is None or omega is None or any(x is None for x in (*mass, *omega)):
+        if (
+            mass is None
+            or omega is None
+            or any(x is None for x in (*mass, *omega))
+            or mass[0] != mass[1]
+        ):
             return False
-        mass_min, mass_max = (Decimal(str(x)) for x in reference["subcorridors"]["ula_structure"]["mass_eV_range"])
-        return mass[0] >= mass_min and mass[1] <= mass_max and omega[0] >= 0
+        grid = [Decimal(value) for value in reference["subcorridors"]["ula_structure"]["mass_eV_grid"]]
+        on_grid = any(abs(mass[0] - point) <= abs(point) * Decimal("1e-9") for point in grid)
+        return on_grid and omega[0] >= 0
     return False
 
 
@@ -371,6 +485,12 @@ def _axiverse_assessment_errors(
             errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: invalid owner subcorridor status")
             continue
         applicable_statuses.append(status)
+        replayed_status = _replay_axiverse_subcorridor(subcorridor_id, data, scope_verified)
+        if status != replayed_status:
+            errors.append(
+                f"axiverse_fa_and_superradiance/{subcorridor_id}: claimed status {status} "
+                f"does not match pinned owner replay {replayed_status}"
+            )
         if status in {"EXCLUDED", "SURVIVES_DAY0"}:
             if scope_verified is not True or not _axiverse_inputs_complete(subcorridor_id, data, reference):
                 errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: decisive status lacks complete candidate-specific stabilized inputs")
@@ -421,6 +541,56 @@ def _same_interval(left: Any, right: Any) -> bool:
     return left_interval is not None and right_interval is not None and left_interval == right_interval
 
 
+def _candidate_yukawa_terms_match(parameters: dict[str, Any]) -> bool:
+    """If explicit terms are supplied, require one well-formed term equal to scored coordinates."""
+    if "short_range_yukawa_terms" not in parameters:
+        return True
+    terms = parameters["short_range_yukawa_terms"]
+    if not isinstance(terms, list) or len(terms) != 1 or not isinstance(terms[0], dict):
+        return False
+    term = terms[0]
+    if not _same_interval(term.get("alpha"), parameters.get("short_range_alpha")):
+        return False
+    if not _same_interval(term.get("lambda_um"), parameters.get("short_range_lambda_um")):
+        return False
+    if "sign" in term and term["sign"] != "attractive":
+        return False
+    if "sign_convention" in term and term["sign_convention"] != "positive_is_attractive":
+        return False
+    return True
+
+
+def _candidate_yukawa_template_is_valid(
+    evidence: Any,
+    candidate: dict[str, Any],
+) -> bool:
+    if not isinstance(evidence, dict):
+        return False
+    parameters = candidate["parameters"]
+    template = candidate.get("short_range_template")
+    typed = evidence.get("candidate_yukawa_template")
+    if not isinstance(template, dict) or not isinstance(typed, dict):
+        return False
+    try:
+        digest = _parameter_digest(parameters)
+    except ValueError:
+        return False
+    return (
+        evidence.get("kind") in {"candidate_yukawa_template", "candidate_response_match", "candidate_model_response"}
+        and evidence.get("claim") in {CANDIDATE_YUKAWA_TEMPLATE_CLAIM, CANDIDATE_MODEL_RESPONSE_CLAIM}
+        and typed.get("candidate_id") == candidate.get("candidate_id")
+        and typed.get("parameter_set_sha256") == candidate.get("parameter_set_sha256") == digest
+        and typed.get("candidate_model_class") == candidate.get("model_class")
+        and typed.get("candidate_class_scope") == candidate.get("class_scope")
+        and typed.get("template_id") == template.get("template_id") == "single_attractive_yukawa"
+        and type(typed.get("term_count")) is int
+        and typed.get("term_count") == template.get("term_count") == 1
+        and _same_interval(typed.get("short_range_alpha"), parameters.get("short_range_alpha"))
+        and _same_interval(typed.get("short_range_lambda_um"), parameters.get("short_range_lambda_um"))
+        and _candidate_yukawa_terms_match(parameters)
+    )
+
+
 def _candidate_response_match_is_valid(
     match_record: Any,
     box_exclusion: dict[str, Any],
@@ -452,6 +622,7 @@ def _candidate_response_match_is_valid(
         and match_record.get("response_complete") is True
         and _same_interval(match_record.get("short_range_alpha"), parameters.get("short_range_alpha"))
         and _same_interval(match_record.get("short_range_lambda_um"), parameters.get("short_range_lambda_um"))
+        and _candidate_yukawa_terms_match(parameters)
     )
 
 
@@ -460,6 +631,19 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
     short_reference = _load_short_range_reference()
     short_rule = short_reference["rule"]
     axiverse_reference = _load_axiverse_reference()
+    candidate = document["candidate"]
+    candidate_parameters = candidate["parameters"]
+    if document["aggregate"]["status"] in {"excluded", "survives_day0"}:
+        candidate_id = candidate.get("candidate_id")
+        if not isinstance(candidate_id, str) or not candidate_id.strip() or candidate_id.startswith("REPLACE_WITH_"):
+            errors.append("decisive aggregate requires a non-placeholder candidate_id")
+        try:
+            actual_parameter_digest = _parameter_digest(candidate_parameters)
+        except ValueError:
+            actual_parameter_digest = None
+            errors.append("decisive aggregate requires canonically hashable candidate parameters")
+        if candidate.get("parameter_set_sha256") != actual_parameter_digest:
+            errors.append("decisive aggregate parameter_set_sha256 must match candidate.parameters")
     corridors = document["corridors"]
     ids = [corridor["corridor_id"] for corridor in corridors]
     if set(ids) != CORRIDOR_IDS or len(ids) != len(CORRIDOR_IDS):
@@ -495,11 +679,12 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
             if any(source_id not in source_ids for source_id in check.get("evidence_ids", [])):
                 errors.append(f"{cid}/{check_id}: evidence_ids must resolve to corridor evidence")
             if cid == "axiverse_fa_and_superradiance" and (
-                check_status in {"compatible", "incompatible"} or "axiverse_assessment" in check
+                (purpose == "current_exclusion" and check_status in {"compatible", "incompatible"})
+                or "axiverse_assessment" in check
             ):
                 errors.extend(
                     _axiverse_assessment_errors(
-                        document["candidate"],
+                        candidate,
                         corridor,
                         check,
                         source_by_id,
@@ -541,9 +726,9 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                     errors.append(f"{cid}/{check_id}: a Yukawa box rule cannot also carry a standalone comparison")
                 if check_status not in {"incompatible", "unresolved", "open_not_excluded_by_bounded_window"}:
                     errors.append(f"{cid}/{check_id}: Yukawa box rule cannot establish compatibility")
-                alpha_interval = _numeric_interval(document["candidate"]["parameters"].get("short_range_alpha"))
-                lambda_interval = _numeric_interval(document["candidate"]["parameters"].get("short_range_lambda_um"))
-                candidate_template = document["candidate"].get("short_range_template")
+                alpha_interval = _numeric_interval(candidate_parameters.get("short_range_alpha"))
+                lambda_interval = _numeric_interval(candidate_parameters.get("short_range_lambda_um"))
+                candidate_template = candidate.get("short_range_template")
                 expected_box_status = "unresolved"
                 reason = "template_scope"
                 reference_matches = (
@@ -563,7 +748,7 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                     candidate_template.get("evidence_id") if isinstance(candidate_template, dict) else None
                 )
                 template_evidence = source_by_id.get(template_evidence_id)
-                term_list = document["candidate"]["parameters"].get("short_range_yukawa_terms")
+                template_typed_valid = _candidate_yukawa_template_is_valid(template_evidence, candidate)
                 candidate_template_matches = (
                     isinstance(candidate_template, dict)
                     and candidate_template.get("template_id") == "single_attractive_yukawa"
@@ -571,11 +756,8 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                     and candidate_template.get("term_count") == 1
                     and template_evidence is not None
                     and template_evidence_id in check.get("evidence_ids", [])
+                    and template_typed_valid
                     and box_exclusion.get("candidate_template_id") == candidate_template.get("template_id")
-                    and (
-                        "short_range_yukawa_terms" not in document["candidate"]["parameters"]
-                        or (isinstance(term_list, list) and len(term_list) == 1)
-                    )
                 )
                 has_candidate_match_evidence = (
                     box_exclusion.get("apparatus_match") == "matched"
@@ -586,8 +768,8 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                 candidate_response_match_valid = (
                     has_candidate_match_evidence
                     and isinstance(matched_record, dict)
-                    and matched_record.get("kind") == "candidate_response_match"
-                    and matched_record.get("claim") == CANDIDATE_RESPONSE_MATCH_CLAIM
+                    and matched_record.get("kind") in {"candidate_response_match", "candidate_model_response"}
+                    and matched_record.get("claim") in {CANDIDATE_RESPONSE_MATCH_CLAIM, CANDIDATE_MODEL_RESPONSE_CLAIM}
                     and _candidate_response_match_is_valid(
                         match_payload,
                         box_exclusion,
@@ -599,10 +781,11 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                 if (
                     applicability == "in_scope"
                     and reference_matches
-                    and candidate_template_matches
                 ):
                     if alpha_interval is None or lambda_interval is None:
                         reason = "missing_prediction"
+                    elif not candidate_template_matches:
+                        reason = "template_scope"
                     elif box_exclusion.get("apparatus_match") != "matched":
                         reason = "template_scope"
                     elif not has_candidate_match_evidence:
@@ -663,6 +846,28 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
             }:
                 errors.append(f"{cid}/{check_id}: a decisive short-range result requires the conjunctive Yukawa box rule")
 
+        if applicability == "out_of_scope" and cid == "short_range_gravity" and (
+            any(key in candidate_parameters for key in ("short_range_alpha", "short_range_lambda_um", "short_range_yukawa_terms", "short_range_template"))
+            or "short_range_template" in candidate
+        ):
+            errors.append("short_range_gravity: candidate-specific Yukawa inputs cannot be marked out_of_scope")
+        if applicability == "out_of_scope" and cid == "axiverse_fa_and_superradiance" and any(
+            key in candidate_parameters
+            for key in (
+                "axiverse_scope_verified",
+                "axiverse_subcorridors",
+                "tau_a",
+                "instanton_prefactor_GeV",
+                "m_a_eV",
+                "f_pert_GeV",
+                "f_a_GeV",
+                "omega_a_h2",
+                "qcd_model_class",
+                "admx_dfsz_applicable",
+                "local_dm_fraction",
+            )
+        ):
+            errors.append("axiverse_fa_and_superradiance: candidate-specific axiverse inputs cannot be marked out_of_scope")
         if applicability == "out_of_scope" and status != "not_applicable":
             errors.append(f"{cid}: out-of-scope corridor must be not_applicable")
         elif applicability == "out_of_scope" and any(s != "not_applicable" for s in check_statuses):
@@ -698,7 +903,7 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
     short_box_checks = [check for check in short_range["checks"] if "box_exclusion" in check]
     if len(short_box_checks) > 1:
         errors.append("short_range_gravity: the current Yukawa box may be evaluated only once")
-    short_alpha = document["candidate"]["parameters"].get("short_range_alpha")
+    short_alpha = candidate_parameters.get("short_range_alpha")
     alpha_bound_checks = [
         check
         for check in short_range["checks"]

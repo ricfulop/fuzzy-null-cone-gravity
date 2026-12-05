@@ -4,10 +4,19 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from decimal import Decimal
 
 import pytest
 
-from validate import CORRIDOR_IDS, _comparison_outcome, _parameter_digest, strict_json_loads, validate_document, validate_file
+from validate import (
+    CANDIDATE_YUKAWA_TEMPLATE_CLAIM,
+    CORRIDOR_IDS,
+    _comparison_outcome,
+    _parameter_digest,
+    strict_json_loads,
+    validate_document,
+    validate_file,
+)
 
 
 HERE = Path(__file__).resolve().parent
@@ -66,13 +75,13 @@ def synthetic_candidate() -> dict:
                 ],
             }
         )
-    return {
+    document = {
         "schema_version": 3,
         "candidate": {
             "candidate_id": "SYNTHETIC-ONLY",
             "model_class": "test-fixture",
             "class_scope": "Synthetic fixture used only to exercise the schema.",
-            "parameters": {"x": 1, "short_range_alpha": 1.0, "short_range_lambda_um": 40.0},
+            "parameters": {"x": 1},
             "parameter_digest_algorithm": "exact_decimal_tagged_json_v1",
             "parameter_set_sha256": "a" * 64,
         },
@@ -85,11 +94,13 @@ def synthetic_candidate() -> dict:
         "corridors": corridors,
         "aggregate": {
             "status": "survives_day0",
-            "rule_version": "3.2.0",
+            "rule_version": "3.3.0",
             "required_corridors": sorted(CORRIDOR_IDS),
         },
         "limitations": ["Synthetic fixture only; no physics claim."],
     }
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(document["candidate"]["parameters"])
+    return document
 
 
 def test_staged_template_is_unresolved_not_a_pass() -> None:
@@ -143,6 +154,15 @@ def test_future_test_priority_does_not_exclude_or_change_day0_result() -> None:
 def _install_axiverse_assessment(document: dict, status: str = "SURVIVES_DAY0") -> dict:
     ref = strict_json_loads((HERE / "axiverse_reference.json").read_text(encoding="utf-8"))
     candidate = document["candidate"]
+    bhsr_inputs = {
+        "SURVIVES_DAY0": {"m_a_eV": 1.0e-20, "f_pert_GeV": 1.0e12},
+        "EXCLUDED": {"m_a_eV": 2.0e-13, "f_pert_GeV": 1.0e16},
+        "OPEN": {
+            "m_a_eV": {"lower": 1.0e-12, "upper": 5.0e-12},
+            "f_pert_GeV": {"lower": 2.0e16, "upper": 3.0e16},
+        },
+        "FLAGGED_FOR_FOLLOWUP": {"m_a_eV": 1.0e-11, "f_pert_GeV": 2.0e16},
+    }[status]
     candidate["parameters"].update(
         {
             "axiverse_scope_verified": True,
@@ -151,8 +171,7 @@ def _install_axiverse_assessment(document: dict, status: str = "SURVIVES_DAY0") 
                     "applicable": True,
                     "status": status,
                     "route": "direct",
-                    "m_a_eV": 1.0e-20,
-                    "f_pert_GeV": 1.0e16,
+                    **bhsr_inputs,
                     "evidence_id": "synthetic-axiverse-bhsr",
                 },
                 "qcd_cooling": {
@@ -261,6 +280,29 @@ def test_short_range_likelihood_label_changes_bound_outcome(
     assert outcome == ("violated" if expected == "incompatible" else "satisfied")
 
 
+@pytest.mark.parametrize(
+    "lhs, rhs, expected",
+    [
+        ("5.89999999999999999999e33", "5.9e33", "violated"),
+        ("1e400", "2e400", "violated"),
+        ("1e-350", "2e-350", "violated"),
+        ("5.9e33", "5.9e33", "satisfied"),
+    ],
+)
+def test_equality_comparison_uses_exact_decimal_operands(lhs: str, rhs: str, expected: str) -> None:
+    comparison = {
+        "lhs": Decimal(lhs),
+        "operator": "=",
+        "rhs": Decimal(rhs),
+        "unit": "test",
+        "interpretation": "Exact numeric equality fixture.",
+        "quantity": "test_value",
+        "threshold_label": "test_bound",
+        "candidate_label": "test_bound",
+    }
+    assert _comparison_outcome(comparison) == expected
+
+
 def _install_yukawa_box(document: dict, status: str) -> dict:
     row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
     row["applicability"] = "in_scope"
@@ -271,27 +313,6 @@ def _install_yukawa_box(document: dict, status: str) -> dict:
     check["status"] = status
     match_evidence_id = "synthetic-short-range-match"
     template_evidence_id = "synthetic-short-range-template"
-    row["evidence"].append(
-        {
-            "kind": "candidate_response_match",
-            "identifier": match_evidence_id,
-            "locator": "unit-test fixture",
-            "claim": "Candidate apparatus response was evaluated and matched for the complete single-attractive-Yukawa prediction.",
-        }
-    )
-    row["evidence"].append(
-        {
-            "kind": "internal_derivation",
-            "identifier": template_evidence_id,
-            "locator": "unit-test fixture",
-            "claim": "Synthetic single-attractive-Yukawa model declaration for this candidate only.",
-        }
-    )
-    document["candidate"]["short_range_template"] = {
-        "template_id": "single_attractive_yukawa",
-        "term_count": 1,
-        "evidence_id": template_evidence_id,
-    }
     candidate = document["candidate"]
     parameters = candidate["parameters"]
     candidate["parameter_set_sha256"] = _parameter_digest(parameters)
@@ -305,6 +326,38 @@ def _install_yukawa_box(document: dict, status: str) -> dict:
 
     alpha_response = response_interval(parameters.get("short_range_alpha"))
     lambda_response = response_interval(parameters.get("short_range_lambda_um"))
+    document["candidate"]["short_range_template"] = {
+        "template_id": "single_attractive_yukawa",
+        "term_count": 1,
+        "evidence_id": template_evidence_id,
+    }
+    typed_template = {
+        "candidate_id": candidate["candidate_id"],
+        "parameter_set_sha256": candidate["parameter_set_sha256"],
+        "candidate_model_class": candidate["model_class"],
+        "candidate_class_scope": candidate["class_scope"],
+        "template_id": "single_attractive_yukawa",
+        "term_count": 1,
+        "short_range_alpha": alpha_response,
+        "short_range_lambda_um": lambda_response,
+    }
+    row["evidence"].append(
+        {
+            "kind": "candidate_response_match",
+            "identifier": match_evidence_id,
+            "locator": "unit-test fixture",
+            "claim": "Candidate apparatus response was evaluated and matched for the complete single-attractive-Yukawa prediction.",
+        }
+    )
+    row["evidence"].append(
+        {
+            "kind": "candidate_yukawa_template",
+            "identifier": template_evidence_id,
+            "locator": "unit-test fixture",
+            "claim": CANDIDATE_YUKAWA_TEMPLATE_CLAIM,
+            "candidate_yukawa_template": typed_template,
+        }
+    )
     if alpha_response is not None and lambda_response is not None:
         row["evidence"][1]["candidate_response_match"] = {
             "candidate_id": candidate["candidate_id"],
@@ -346,6 +399,19 @@ def _install_yukawa_box(document: dict, status: str) -> dict:
         document["aggregate"]["status"] = "unresolved"
         document["aggregate"].pop("exclusion_reasons", None)
     return row
+
+
+def _rebind_short_range_parameter_digest(document: dict) -> None:
+    candidate = document["candidate"]
+    candidate["parameter_set_sha256"] = _parameter_digest(candidate["parameters"])
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
+    for evidence in row["evidence"]:
+        match = evidence.get("candidate_response_match")
+        if match is not None:
+            match["parameter_set_sha256"] = candidate["parameter_set_sha256"]
+        template = evidence.get("candidate_yukawa_template")
+        if template is not None:
+            template["parameter_set_sha256"] = candidate["parameter_set_sha256"]
 
 
 @pytest.mark.parametrize(
@@ -473,6 +539,52 @@ def test_short_range_exclusion_requires_candidate_single_term_template(template_
         validate_document(document)
 
 
+@pytest.mark.parametrize(
+    "terms",
+    [
+        [None],
+        [{}],
+        [{"alpha": Decimal("0.99999999999999999"), "lambda_um": 40}],
+        [{"alpha": 1, "lambda_um": Decimal("100.0000000000000000001")}],
+        [{"alpha": -5, "lambda_um": 40}],
+        [{"alpha": 1, "lambda_um": 40, "sign": "repulsive"}],
+    ],
+)
+def test_yukawa_term_list_must_match_exact_scored_coordinates(terms: object) -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"].update(
+        {"short_range_alpha": 1, "short_range_lambda_um": 40, "short_range_yukawa_terms": terms}
+    )
+    row = _install_yukawa_box(document, "incompatible")
+    _rebind_short_range_parameter_digest(document)
+    with pytest.raises(ValueError, match="box outcome must be unresolved"):
+        validate_document(document)
+
+
+def test_one_typed_record_can_cover_template_and_response_roles() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"].update({"short_range_alpha": 1, "short_range_lambda_um": 40})
+    row = _install_yukawa_box(document, "incompatible")
+    match_record = next(e for e in row["evidence"] if e["identifier"] == "synthetic-short-range-match")
+    template_record = next(e for e in row["evidence"] if e["identifier"] == "synthetic-short-range-template")
+    match_record["kind"] = "candidate_model_response"
+    match_record["claim"] = "Candidate-specific Yukawa template and complete apparatus response were evaluated and matched."
+    match_record["candidate_yukawa_template"] = template_record["candidate_yukawa_template"]
+    document["candidate"]["short_range_template"]["evidence_id"] = match_record["identifier"]
+    row["evidence"].remove(template_record)
+    row["checks"][0]["evidence_ids"].remove("synthetic-short-range-template")
+    validate_document(document)
+
+
+def test_short_range_template_evidence_must_match_candidate_class_scope() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"].update({"short_range_alpha": 1, "short_range_lambda_um": 40})
+    row = _install_yukawa_box(document, "incompatible")
+    document["candidate"]["class_scope"] = "Two independently coupled Yukawa terms."
+    with pytest.raises(ValueError, match="box outcome must be unresolved"):
+        validate_document(document)
+
+
 @pytest.mark.parametrize("lambda_um", [-50.0, 0.0, {"lower": -1.0, "upper": 50.0}])
 def test_short_range_nonpositive_wavelength_stays_unresolved(lambda_um: object) -> None:
     document = synthetic_candidate()
@@ -507,6 +619,39 @@ def test_valid_candidate_bound_axiverse_owner_result_is_accepted(owner_status: s
     document = synthetic_candidate()
     _install_axiverse_assessment(document, owner_status)
     validate_document(document)
+
+
+def test_axiverse_status_is_replayed_from_pinned_owner_inputs() -> None:
+    document = synthetic_candidate()
+    _install_axiverse_assessment(document, "EXCLUDED")
+    bhsr = document["candidate"]["parameters"]["axiverse_subcorridors"]["bhsr"]
+    bhsr["m_a_eV"] = 1.0e-20
+    bhsr["f_pert_GeV"] = 1.0e12
+    _rebind_axiverse_parameter_digest(document)
+    with pytest.raises(ValueError, match="pinned owner replay SURVIVES_DAY0"):
+        validate_document(document)
+
+
+def test_axiverse_ula_requires_a_mass_on_the_registered_table_grid() -> None:
+    document = synthetic_candidate()
+    _install_axiverse_assessment(document, "SURVIVES_DAY0")
+    ula = document["candidate"]["parameters"]["axiverse_subcorridors"]["ula_structure"]
+    ula.update({"applicable": True, "status": "SURVIVES_DAY0", "m_a_eV": 5.0e-25, "omega_a_h2": 0.001})
+    ula.pop("scope_reason", None)
+    _rebind_axiverse_parameter_digest(document)
+    with pytest.raises(ValueError, match="candidate-specific stabilized inputs|pinned owner replay OPEN"):
+        validate_document(document)
+
+
+def test_axiverse_qcd_decisive_status_requires_supported_model_class() -> None:
+    document = synthetic_candidate()
+    _install_axiverse_assessment(document, "SURVIVES_DAY0")
+    qcd = document["candidate"]["parameters"]["axiverse_subcorridors"]["qcd_cooling"]
+    qcd.update({"applicable": True, "status": "SURVIVES_DAY0", "f_a_GeV": 1.0e12})
+    qcd.pop("scope_reason", None)
+    _rebind_axiverse_parameter_digest(document)
+    with pytest.raises(ValueError, match="pinned owner replay OPEN|complete candidate-specific"):
+        validate_document(document)
 
 
 def test_axiverse_iib_instanton_route_requires_tau_at_least_one_over_pi() -> None:
@@ -582,6 +727,14 @@ def test_raw_json_short_range_contacts_preserve_decimal_precision() -> None:
             value = candidate["parameters"][key]
             interval = value if isinstance(value, dict) else {"lower": value, "upper": value}
             candidate_match[key] = interval
+        template_record = next(
+            e["candidate_yukawa_template"]
+            for e in short_row["evidence"]
+            if "candidate_yukawa_template" in e
+        )
+        template_record["parameter_set_sha256"] = candidate["parameter_set_sha256"]
+        template_record["short_range_alpha"] = candidate_match["short_range_alpha"]
+        template_record["short_range_lambda_um"] = candidate_match["short_range_lambda_um"]
 
     alpha_document = synthetic_candidate()
     alpha_document["candidate"]["parameters"]["short_range_alpha"] = 0.5
@@ -904,6 +1057,34 @@ def test_supported_failed_corridor_produces_excluded_result() -> None:
     document["aggregate"]["status"] = "excluded"
     document["aggregate"]["exclusion_reasons"] = [f"{row['corridor_id']}/{check['check_id']}"]
     validate_document(document)
+
+
+def test_decisive_aggregate_rejects_placeholder_candidate_identity() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["candidate_id"] = "REPLACE_WITH_LINK3_CANDIDATE_ID"
+    with pytest.raises(ValueError, match="non-placeholder candidate_id"):
+        validate_document(document)
+
+
+def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameter_set_sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="parameter_set_sha256 must match"):
+        validate_document(document)
+
+
+@pytest.mark.parametrize("corridor_id, parameters", [
+    ("short_range_gravity", {"short_range_alpha": 5, "short_range_lambda_um": 50}),
+    ("axiverse_fa_and_superradiance", {"axiverse_scope_verified": True}),
+])
+def test_out_of_scope_corridor_cannot_hide_candidate_specific_inputs(
+    corridor_id: str, parameters: dict
+) -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"].update(parameters)
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(document["candidate"]["parameters"])
+    with pytest.raises(ValueError, match="cannot be marked out_of_scope"):
+        validate_document(document)
 
 
 def test_mutation_unresolved_evidence_reference_is_rejected() -> None:

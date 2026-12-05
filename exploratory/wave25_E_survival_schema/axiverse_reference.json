@@ -5,6 +5,8 @@
   "design_gate_sha256": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268",
   "handoff_sha256": "f3be9bd859d784f557876a0b5fa814845603b04fede93d9dd328bf0b8015feb5",
   "verdict_py_sha256": "ffd5783cc0cdd5a2ea4d44e7257ac67fced3383b3589a4beaf49e52cde3aafc2",
+  "vendored_evaluator_path": "source/axiverse_owner/verdict.py",
+  "vendored_gate_path": "source/axiverse_owner/design_gate.json",
   "slot_name": "axiverse_fa_and_superradiance",
   "status_map": {
     "EXCLUDED": "incompatible",
@@ -28,7 +30,7 @@
     },
     "ula_structure": {
       "required": ["m_a_eV", "omega_a_h2"],
-      "mass_eV_range": [1e-32, 1e-24]
+      "mass_eV_grid": ["1e-32", "1e-31", "1e-30", "1e-29", "1e-28", "1e-27", "1e-26", "1e-25", "1e-24"]
     }
   }
 }
