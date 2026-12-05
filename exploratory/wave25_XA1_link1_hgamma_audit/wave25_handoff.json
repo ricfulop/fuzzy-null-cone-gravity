@@ -1,0 +1,104 @@
+{
+  "schema": "wave25_XA1_link1_hgamma_audit_handoff_v1",
+  "lane": "Wave 25 X-A1/A3a: Cross-Lab Independent Audit and Pure-Init Lean 4.36.0 Formalization of Link 1 Mixed Graviton-Photon and Graviton-Fermion Pilots",
+  "auditor_handle": "vertex",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "branch": "research/wave25-XA1-link1-hgamma-audit-2026-12-04",
+  "mirror_slug": "wave25-XA1-link1-hgamma-audit-2026-12-04",
+  "remote_spend_usd": 0,
+  "verdict_summary": {
+    "overall_verdict": "AUDIT_VERIFIED_WITH_CORRECTIONS",
+    "task_grades": {
+      "T1_treekit_and_fermion_attraction": "VERIFIED_PASS",
+      "T2_hmrv_g0_g1_r_low": "VERIFIED_PASS",
+      "T3_hmrv_factor16_resolution": "VERIFIED_WITH_CORRECTIONS",
+      "T4_lean_formalization": "VERIFIED_PASS"
+    },
+    "critical_findings_count": 0,
+    "major_findings_count": 1,
+    "all_tasks_closed": true
+  },
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 1,
+    "MINOR": 2,
+    "VERIFIED_PASS": 6,
+    "OPEN": 3
+  },
+  "major_finding_ids": [
+    "F-T3-01"
+  ],
+  "minor_finding_ids": [
+    "F-T3-02",
+    "F-T3-03"
+  ],
+  "open_finding_ids": [
+    "F-OPEN-01",
+    "F-OPEN-02",
+    "F-OPEN-03"
+  ],
+  "headline_metrics": {
+    "t1_boson_channel_checks": 3072,
+    "t1_boson_nonzero_amplitudes": 36,
+    "t1_boson_max_rel_err": 1.8351859415684764e-31,
+    "t1_fermion_channel_checks": 10752,
+    "t1_fermion_nonzero_amplitudes": 48,
+    "t1_fermion_max_rel_err": 1.1136490210784378e-31,
+    "t1_crossing_24perm_max_rel_err": 7.682705733369356e-81,
+    "t1_forward_elastic_channels_verified": 36,
+    "t1_large_angle_points_verified": 48,
+    "t1_large_angle_max_rel_err": 1.102070435739948e-65,
+    "t1_forward_Tf_00_at_E1": 2.0,
+    "t1_forward_Tg_00_at_E1": 2.0,
+    "t2_g0_all_four_pass": true,
+    "t2_ig1_spins_certified_per_ladder_point": 101,
+    "t2_ig2_spins_certified_per_ladder_point": 199,
+    "t2_ladder_points_certified": 5,
+    "t2_ig1_c28p0033_bernstein_cells": 726,
+    "t2_ig2_c28p0033_bernstein_cells": 1463,
+    "t2_ig2_c28p0033_r60_lower_bound": -3.076381e-06,
+    "t2_ig1_first_fail_c25": 22,
+    "t2_ig1_first_fail_c27": 66,
+    "t2_ig1_first_fail_c27p5": 118,
+    "t2_ig2_first_fail_c25": 19,
+    "t2_ig2_first_fail_c27": 63,
+    "t2_ig2_first_fail_c27p5": 115,
+    "t3_canonical_kappa": "2/M_P",
+    "t3_qed_g2_particle_mass_units": "11/45",
+    "t3_qed_g2_hat_threshold_2m_units": "176/45",
+    "t3_qed_beta_particle_mass_units": "-1/720",
+    "t3_qed_beta_hat_threshold_2m_units": "-1/180",
+    "t3_sqed_g2_particle_mass_units": "2/45",
+    "t3_w_boson_g2_particle_mass_units": "14/5",
+    "t4_lean_version": "4.36.0",
+    "t4_lean_theorem_count": 27,
+    "t4_lean_warnings": 0,
+    "t4_lean_sorry_count": 0,
+    "t4_lean_native_decide_count": 0,
+    "t4_lean_mutations_rejected": 5,
+    "t4_lean_mutations_total": 5
+  },
+  "provenance_audit": {
+    "all_commits_clean_and_non_quarantined": true,
+    "photon_chronology_chain_valid": true,
+    "cipher_frozen_gate_chronology_valid": true,
+    "pinned_builder_shas": {
+      "photon_a1": "9f278a89c860a4d468aa6cb44d3ef65319ac5c7b",
+      "photon_a3a": "f4c34c1568fd184b37cac3357b7d76e801b4c9c3",
+      "photon_stress_followup": "4823678318fb9e2a7ba262886a725f12bc1f9b00",
+      "cipher_gate": "ce4c83fe98d7f7075844a87952b41fbf3dd01b4d",
+      "cipher_g0": "0cc000f91dd98eaf8b97332a13a4a1673aa10bb5",
+      "cipher_g1": "3d6501b4d7211e09056096c10132b7f0fa292fbc"
+    }
+  },
+  "figure_audit": {
+    "png_exists": true,
+    "pdf_exists": true,
+    "arial_only_pass": true,
+    "stripped_base_fonts": [
+      "Arial-BoldMT",
+      "ArialMT"
+    ]
+  }
+}

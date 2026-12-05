@@ -124,13 +124,15 @@ def test_hygiene_no_control_bytes_or_banned_token():
     for path in sorted(HERE.rglob("*")):
         if not path.is_file() or "__pycache__" in path.parts:
             continue
+        assert BANNED_TOKEN not in path.name.lower(), f"Banned token in filename {path.name}"
+        if path.suffix.lower() in {".png", ".pdf"}:
+            continue
         raw = path.read_bytes()
         for idx, b in enumerate(raw):
             if (b < 0x20 and b not in (0x09, 0x0A, 0x0D)) or b == 0x7F:
                 pytest.fail(f"Control byte 0x{b:02x} at offset {idx} in {path.name}")
         text = raw.decode("utf-8")
         assert BANNED_TOKEN not in text.lower(), f"Banned token in {path.name}"
-        assert BANNED_TOKEN not in path.name.lower(), f"Banned token in filename {path.name}"
 
 
 def test_quarantine_non_ancestry_head_and_targets():
