@@ -1,0 +1,828 @@
+{
+  "P1": {
+    "all_banned_token_clean": true,
+    "all_forbidden_clean": true,
+    "all_pinned_sha256_match": true,
+    "ancestry": {
+      "HEAD_descends_from_base": true,
+      "T1_descends_from_base": true,
+      "T2_descends_from_base": true,
+      "T2_descends_from_frozen_gate": true,
+      "forbidden_ancestors_absent": {
+        "HEAD": {
+          "417c8be": true,
+          "a0a5f68": true,
+          "c3c4dca": true
+        },
+        "T1": {
+          "417c8be": true,
+          "a0a5f68": true,
+          "c3c4dca": true
+        },
+        "T2": {
+          "417c8be": true,
+          "a0a5f68": true,
+          "c3c4dca": true
+        }
+      }
+    },
+    "isolated_pytest_replays": {
+      "T1_test_beta_amplitude_map": {
+        "failed": 0,
+        "passed": 4,
+        "returncode": 0,
+        "skipped": 0
+      },
+      "T2_test_unit2_ward": {
+        "failed": 0,
+        "passed": 42,
+        "returncode": 0,
+        "skipped": 0
+      }
+    },
+    "mirror_checks": {
+      "exploratory/wave25_A_sm_loop_inputs/test_unit2_ward.py": {
+        "exact_match": true,
+        "exists": true,
+        "git_bytes": 7849,
+        "mirror_bytes": 7849
+      },
+      "exploratory/wave25_A_sm_loop_inputs/unit2_design_gate.json": {
+        "exact_match": true,
+        "exists": true,
+        "git_bytes": 3448,
+        "mirror_bytes": 3448
+      },
+      "exploratory/wave25_A_sm_loop_inputs/unit2_ward_exact.py": {
+        "exact_match": true,
+        "exists": true,
+        "git_bytes": 15366,
+        "mirror_bytes": 15366
+      },
+      "exploratory/wave25_A_sm_loop_inputs/unit2_ward_results.json": {
+        "exact_match": true,
+        "exists": true,
+        "git_bytes": 10074,
+        "mirror_bytes": 10074
+      },
+      "exploratory/wave25_A_sm_loop_inputs/unit2_ward_results.sha256.json": {
+        "exact_match": true,
+        "exists": true,
+        "git_bytes": 171,
+        "mirror_bytes": 171
+      },
+      "exploratory/wave25_a_hgamma_dispersive/decisions.tsv": {
+        "exact_match": false,
+        "exists": true,
+        "git_bytes": 4936,
+        "mirror_bytes": 6154
+      },
+      "exploratory/wave25_a_hgamma_dispersive/report.md": {
+        "exact_match": true,
+        "exists": true,
+        "git_bytes": 10700,
+        "mirror_bytes": 10700
+      },
+      "exploratory/wave25_a_hgamma_dispersive/reproduce.py": {
+        "exact_match": true,
+        "exists": true,
+        "git_bytes": 1970,
+        "mirror_bytes": 1970
+      },
+      "exploratory/wave25_a_hgamma_dispersive/results/a1_treekit_checks.json": {
+        "exact_match": true,
+        "exists": true,
+        "git_bytes": 7253,
+        "mirror_bytes": 7253
+      },
+      "exploratory/wave25_a_hgamma_dispersive/results/beta_g2_handoff.json": {
+        "exact_match": true,
+        "exists": true,
+        "git_bytes": 1281,
+        "mirror_bytes": 1281
+      },
+      "exploratory/wave25_a_hgamma_dispersive/src/beta_amplitude_map.py": {
+        "exact_match": true,
+        "exists": true,
+        "git_bytes": 7638,
+        "mirror_bytes": 7638
+      },
+      "exploratory/wave25_a_hgamma_dispersive/tests/test_beta_amplitude_map.py": {
+        "exact_match": true,
+        "exists": true,
+        "git_bytes": 1747,
+        "mirror_bytes": 1747
+      }
+    },
+    "mirror_t1_note": "6/7 pinned 7cf6eea files match mirror byte-for-byte; decisions.tsv in mirror has +338 bytes from photon's subsequent A3b commit 2e64fee.",
+    "mirror_t2_exact_count": 5,
+    "pinned_file_count": 12,
+    "probe": "P1_provenance_quarantine_and_isolated_replays",
+    "sha_checks": {
+      "exploratory/wave25_A_sm_loop_inputs/test_unit2_ward.py": {
+        "bytes": 7849,
+        "bytes_match": true,
+        "sha256": "cf119dc9a8ce8a3fea5db919cb019267c0ca6a85761852d333b47847d834c1a3",
+        "sha256_match": true,
+        "target": "T2"
+      },
+      "exploratory/wave25_A_sm_loop_inputs/unit2_design_gate.json": {
+        "bytes": 3448,
+        "bytes_match": true,
+        "sha256": "a554642a5cc1336ce7fe5c389618888a048fd7b311dd0ea07272a194663ea9e0",
+        "sha256_match": true,
+        "target": "T2"
+      },
+      "exploratory/wave25_A_sm_loop_inputs/unit2_ward_exact.py": {
+        "bytes": 15366,
+        "bytes_match": true,
+        "sha256": "7e4b1bdb215284e8742f5a0771ba3adc06d27cad1bce02805b5e1fd4ac6225b6",
+        "sha256_match": true,
+        "target": "T2"
+      },
+      "exploratory/wave25_A_sm_loop_inputs/unit2_ward_results.json": {
+        "bytes": 10074,
+        "bytes_match": true,
+        "sha256": "563438bdcce6fd6a3523d30435bc4e3c177efdc1963fae9671154b7c6bf45ca4",
+        "sha256_match": true,
+        "target": "T2"
+      },
+      "exploratory/wave25_A_sm_loop_inputs/unit2_ward_results.sha256.json": {
+        "bytes": 171,
+        "bytes_match": true,
+        "sha256": "6a0d74ad78ed63ead24be5b1b2e13b9b1146a3daaed1c69e6ac416f3a5a42edf",
+        "sha256_match": true,
+        "target": "T2"
+      },
+      "exploratory/wave25_a_hgamma_dispersive/decisions.tsv": {
+        "bytes": 4936,
+        "bytes_match": true,
+        "sha256": "7ce21074a06d7689c9f0c5f73ad786f13e94d0bd266f195923389cc198c7bcca",
+        "sha256_match": true,
+        "target": "T1"
+      },
+      "exploratory/wave25_a_hgamma_dispersive/report.md": {
+        "bytes": 10700,
+        "bytes_match": true,
+        "sha256": "423b4f6d1b2f48448fb5c95077ffbe2107f268d4dda598e6fb99d81d719620d4",
+        "sha256_match": true,
+        "target": "T1"
+      },
+      "exploratory/wave25_a_hgamma_dispersive/reproduce.py": {
+        "bytes": 1970,
+        "bytes_match": true,
+        "sha256": "6895eabba596d227ad2df27ab666c65f2ba14413ac0422dd08cbc6de2eddcc50",
+        "sha256_match": true,
+        "target": "T1"
+      },
+      "exploratory/wave25_a_hgamma_dispersive/results/a1_treekit_checks.json": {
+        "bytes": 7253,
+        "bytes_match": true,
+        "sha256": "aa1d9676340396e9d33c39054a85088eeccdb7859a2460780be7a07a81400d13",
+        "sha256_match": true,
+        "target": "T1"
+      },
+      "exploratory/wave25_a_hgamma_dispersive/results/beta_g2_handoff.json": {
+        "bytes": 1281,
+        "bytes_match": true,
+        "sha256": "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc",
+        "sha256_match": true,
+        "target": "T1"
+      },
+      "exploratory/wave25_a_hgamma_dispersive/src/beta_amplitude_map.py": {
+        "bytes": 7638,
+        "bytes_match": true,
+        "sha256": "1da547166664943568bb96b89af268f2a626a8215fca1f41aac42fb235e572af",
+        "sha256_match": true,
+        "target": "T1"
+      },
+      "exploratory/wave25_a_hgamma_dispersive/tests/test_beta_amplitude_map.py": {
+        "bytes": 1747,
+        "bytes_match": true,
+        "sha256": "feb18dc831c72f6985287186d23471ed57d068a53332dea929813bb86d4154f1",
+        "sha256_match": true,
+        "target": "T1"
+      }
+    },
+    "status": "COMPLETED",
+    "strict_json_checks": {
+      "exploratory/wave25_A_sm_loop_inputs/unit2_design_gate.json": true,
+      "exploratory/wave25_A_sm_loop_inputs/unit2_ward_results.json": true,
+      "exploratory/wave25_A_sm_loop_inputs/unit2_ward_results.sha256.json": true,
+      "exploratory/wave25_a_hgamma_dispersive/results/a1_treekit_checks.json": true,
+      "exploratory/wave25_a_hgamma_dispersive/results/beta_g2_handoff.json": true
+    },
+    "t1_test_uses_bare_json_load": true,
+    "t2_gate_immutable_f3b687e_to_9aa3812": true,
+    "t2_sidecar_sha256_valid": true
+  },
+  "P2": {
+    "exact_mostly_minus_signature_comparison": {
+      "wald_flips_h_b1_to_minus_1": true,
+      "wald_weyl_point_A": {
+        "amplitudes": {
+          "f_b2": {
+            "exact_value": "1600000",
+            "hmrv_ref": "1600000",
+            "signed_ratio": "1"
+          },
+          "g_s_b2": {
+            "exact_value": "-80000/3",
+            "hmrv_ref": "-80000/3",
+            "signed_ratio": "1"
+          },
+          "g_s_min": {
+            "exact_value": "625",
+            "hmrv_ref": "625",
+            "signed_ratio": "1"
+          },
+          "g_u_b2": {
+            "exact_value": "1936000/3",
+            "hmrv_ref": "1936000/3",
+            "signed_ratio": "1"
+          },
+          "g_u_min": {
+            "exact_value": "1",
+            "hmrv_ref": "1",
+            "signed_ratio": "1"
+          },
+          "h_b1": {
+            "exact_value": "-16800",
+            "hmrv_ref": "16800",
+            "signed_ratio": "-1"
+          }
+        },
+        "s": "100",
+        "t": "-80",
+        "u": "-20",
+        "ward_beta_zero": true,
+        "ward_min_zero": true
+      },
+      "weinberg_matches_hmrv_all_plus_1": true,
+      "weinberg_weyl_point_A": {
+        "amplitudes": {
+          "f_b2": {
+            "exact_value": "1600000",
+            "hmrv_ref": "1600000",
+            "signed_ratio": "1"
+          },
+          "g_s_b2": {
+            "exact_value": "-80000/3",
+            "hmrv_ref": "-80000/3",
+            "signed_ratio": "1"
+          },
+          "g_s_min": {
+            "exact_value": "625",
+            "hmrv_ref": "625",
+            "signed_ratio": "1"
+          },
+          "g_u_b2": {
+            "exact_value": "1936000/3",
+            "hmrv_ref": "1936000/3",
+            "signed_ratio": "1"
+          },
+          "g_u_min": {
+            "exact_value": "1",
+            "hmrv_ref": "1",
+            "signed_ratio": "1"
+          },
+          "h_b1": {
+            "exact_value": "16800",
+            "hmrv_ref": "16800",
+            "signed_ratio": "1"
+          }
+        },
+        "s": "100",
+        "t": "-80",
+        "u": "-20",
+        "ward_beta_zero": true,
+        "ward_min_zero": true
+      }
+    },
+    "exact_mostly_plus_hmrv": {
+      "all_12_signed_ratios_equal_plus_1": true,
+      "point_A_E5_c3_5": {
+        "amplitudes": {
+          "f_b2": {
+            "exact_value": "1600000",
+            "hmrv_ref": "1600000",
+            "signed_ratio": "1"
+          },
+          "g_s_b2": {
+            "exact_value": "-80000/3",
+            "hmrv_ref": "-80000/3",
+            "signed_ratio": "1"
+          },
+          "g_s_min": {
+            "exact_value": "625",
+            "hmrv_ref": "625",
+            "signed_ratio": "1"
+          },
+          "g_u_b2": {
+            "exact_value": "1936000/3",
+            "hmrv_ref": "1936000/3",
+            "signed_ratio": "1"
+          },
+          "g_u_min": {
+            "exact_value": "1",
+            "hmrv_ref": "1",
+            "signed_ratio": "1"
+          },
+          "h_b1": {
+            "exact_value": "16800",
+            "hmrv_ref": "16800",
+            "signed_ratio": "1"
+          }
+        },
+        "s": "100",
+        "t": "-80",
+        "u": "-20",
+        "ward_beta_zero": true,
+        "ward_min_zero": true
+      },
+      "point_B_E13_c5_13": {
+        "amplitudes": {
+          "f_b2": {
+            "exact_value": "658045440",
+            "hmrv_ref": "658045440",
+            "signed_ratio": "1"
+          },
+          "g_s_b2": {
+            "exact_value": "171822976/3",
+            "hmrv_ref": "171822976/3",
+            "signed_ratio": "1"
+          },
+          "g_s_min": {
+            "exact_value": "28561/9",
+            "hmrv_ref": "28561/9",
+            "signed_ratio": "1"
+          },
+          "g_u_b2": {
+            "exact_value": "807652352/3",
+            "hmrv_ref": "807652352/3",
+            "signed_ratio": "1"
+          },
+          "g_u_min": {
+            "exact_value": "256/9",
+            "hmrv_ref": "256/9",
+            "signed_ratio": "1"
+          },
+          "h_b1": {
+            "exact_value": "719264",
+            "hmrv_ref": "719264",
+            "signed_ratio": "1"
+          }
+        },
+        "s": "676",
+        "t": "-468",
+        "u": "-208",
+        "ward_beta_zero": true,
+        "ward_min_zero": true
+      }
+    },
+    "hmrv_contour_and_sum_rules": {
+      "I_beta2_matches_eq35": true,
+      "I_f_matches_eq35": true,
+      "I_g_exact": "g2 - 4*beta**2*u/MP**2 - 1/(MP**2*u)",
+      "I_g_invariant_under_Weyl_to_Riemann_shift": true,
+      "I_g_matches_eq35": true,
+      "I_g_matches_g3_subtraction": true,
+      "I_h_matches_eq35": true,
+      "eq215_all_exact": true,
+      "eq215_checks": {
+        "fp": true,
+        "gp_s": true,
+        "gp_t": true,
+        "gp_u": true,
+        "hp": true
+      },
+      "g3_tilde": "g3 - 2*beta**2/(3*MP**2)"
+    },
+    "probe": "P2_a1b4_dual_signature_action_to_amplitude_audit",
+    "quadratic_eh_kinetic": {
+      "mostly_minus": {
+        "canonical_positive_kinetic_with_plus_R_Wald": false,
+        "kinetic_dt_phi_sq_coeff": "-1/2",
+        "kinetic_dz_phi_sq_coeff": "1/2",
+        "linearized_R0102_Wald": "-sqrt(2)*Derivative(phi(t_c, z_c), (t_c, 2))/(2*MP)",
+        "metric_diag": [
+          1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "mostly_plus": {
+        "canonical_positive_kinetic_with_plus_R_Wald": true,
+        "kinetic_dt_phi_sq_coeff": "1/2",
+        "kinetic_dz_phi_sq_coeff": "-1/2",
+        "linearized_R0102_Wald": "-sqrt(2)*Derivative(phi(t_c, z_c), (t_c, 2))/(2*MP)",
+        "metric_diag": [
+          -1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "riemann_vs_weyl_exact_field_redefinition": {
+      "point_A": {
+        "delta_f_over_stu": "2",
+        "delta_g_s_over_s3": "14/3",
+        "delta_g_u_over_u3": "14/3",
+        "delta_h": "0",
+        "f_riem_over_f_weyl": "6/5"
+      },
+      "point_B": {
+        "delta_f_over_stu": "2",
+        "delta_g_s_over_s3": "14/3",
+        "delta_g_u_over_u3": "14/3",
+        "delta_h": "0",
+        "f_riem_over_f_weyl": "6/5"
+      }
+    },
+    "status": "COMPLETED",
+    "target_7cf6eea_diagnostics": {
+      "azimuthal_pol_pi_vs_0_ratio_imag": -1.2246467991473532e-16,
+      "azimuthal_pol_pi_vs_0_ratio_real": -1.0,
+      "modulus_blindness_negated_v_beta_max_abs_err": 5.551115123125783e-16,
+      "signed_target_ratios_at_phi0": {
+        "f(s,t,u) M^{++++} order beta^2": {
+          "abs_ratio": 1.0,
+          "signed_ratio_imag": 1.8516501273649586e-17,
+          "signed_ratio_real": -1.0
+        },
+        "g(s|t,u) M^{++--} minimal": {
+          "abs_ratio": 0.9999999999999994,
+          "signed_ratio_imag": -5.554950382094872e-17,
+          "signed_ratio_real": -0.9999999999999994
+        },
+        "g(u|s,t) M^{+-+-} order beta^2": {
+          "abs_ratio": 1.0,
+          "signed_ratio_imag": 1.2246467991473527e-16,
+          "signed_ratio_real": -1.0
+        },
+        "h(s,t,u) M^{+++-} order beta": {
+          "abs_ratio": 1.0,
+          "signed_ratio_imag": -6.931234625394667e-17,
+          "signed_ratio_real": -1.0
+        }
+      },
+      "vmin_exact_lagrangian_00": -49.99999999999999,
+      "vmin_target_00": 49.99999999999999,
+      "vmin_target_over_exact_lagrangian": -1.0
+    },
+    "weyl_tensor_symmetries": {
+      "first_bianchi_zero": true,
+      "offshell_diffeomorphism_zero": true,
+      "pair_exchange_symmetric": true,
+      "trace_mr_zero": true,
+      "trace_ms_zero": true,
+      "trace_nr_zero": true,
+      "trace_ns_zero": true
+    }
+  },
+  "P3": {
+    "all_6_nontransverse_fail_in_9aa3812": true,
+    "all_6_nontransverse_zero_in_trace_completed": true,
+    "linear_spin_connection_identically_zero": true,
+    "nontransverse_diffeomorphism_checks": [
+      {
+        "point": "sym",
+        "target_9aa3812_fails_ward": true,
+        "target_9aa3812_trace": "738",
+        "trace_completed_exact_zero": true,
+        "trace_completed_graviton_ward": "0",
+        "trace_completed_photon_ward": "0",
+        "trace_h": "10",
+        "xi_dot_k2": "5",
+        "xi_name": "xi_t_1000"
+      },
+      {
+        "point": "sym",
+        "target_9aa3812_fails_ward": true,
+        "target_9aa3812_trace": "738",
+        "trace_completed_exact_zero": true,
+        "trace_completed_graviton_ward": "0",
+        "trace_completed_photon_ward": "0",
+        "trace_h": "10",
+        "xi_dot_k2": "5",
+        "xi_name": "xi_z_0001"
+      },
+      {
+        "point": "sym",
+        "target_9aa3812_fails_ward": true,
+        "target_9aa3812_trace": "18450",
+        "trace_completed_exact_zero": true,
+        "trace_completed_graviton_ward": "0",
+        "trace_completed_photon_ward": "0",
+        "trace_h": "50",
+        "xi_dot_k2": "25",
+        "xi_name": "xi_gen_1234"
+      },
+      {
+        "point": "gen",
+        "target_9aa3812_fails_ward": true,
+        "target_9aa3812_trace": "10450/9",
+        "trace_completed_exact_zero": true,
+        "trace_completed_graviton_ward": "0",
+        "trace_completed_photon_ward": "0",
+        "trace_h": "10",
+        "xi_dot_k2": "5",
+        "xi_name": "xi_t_1000"
+      },
+      {
+        "point": "gen",
+        "target_9aa3812_fails_ward": true,
+        "target_9aa3812_trace": "10450/9",
+        "trace_completed_exact_zero": true,
+        "trace_completed_graviton_ward": "0",
+        "trace_completed_photon_ward": "0",
+        "trace_h": "10",
+        "xi_dot_k2": "5",
+        "xi_name": "xi_z_0001"
+      },
+      {
+        "point": "gen",
+        "target_9aa3812_fails_ward": true,
+        "target_9aa3812_trace": "261250/9",
+        "trace_completed_exact_zero": true,
+        "trace_completed_graviton_ward": "0",
+        "trace_completed_photon_ward": "0",
+        "trace_h": "50",
+        "xi_dot_k2": "25",
+        "xi_name": "xi_gen_1234"
+      }
+    ],
+    "normalization_audit": {
+      "canonical_circular_h_plus_norm_sq": "1",
+      "eps1_norm_sq": "-1",
+      "hmrv_MP_eq_1_kappa_value": "2",
+      "hmrv_over_target_kappa_sq_factor": 4,
+      "target_EPS2_PHYS_norm_sq": "2",
+      "target_kappa_value": "1",
+      "target_over_unit_norm_polarization_factor": 2
+    },
+    "probe": "P3_u2t2_full_diffeomorphism_ward_and_normalization_audit",
+    "status": "COMPLETED",
+    "target_9aa3812_mutation_count": 14,
+    "target_9aa3812_mutations_all_detected": true,
+    "target_9aa3812_ward_row_count": 14,
+    "target_9aa3812_ward_rows_all_zero": true,
+    "tt_replay": {
+      "gen": {
+        "all_four_linear_unnorm": {
+          "e1_hcross": "4591648/233289",
+          "e1_hplus": "3682432/233289",
+          "e2_hcross": "5507200/233289",
+          "e2_hplus": "5255200/233289"
+        },
+        "circular_unit_norm": {
+          "gamma_plus_h_minus": "2368000/233289",
+          "gamma_plus_h_plus": "265680/25921"
+        },
+        "exact_match_9aa3812": true,
+        "independent_physical_trace": "3682432/233289",
+        "polarization_completeness_exact": true,
+        "target_physical_trace": "3682432/233289",
+        "trace_terms_zero_diff_on_TT": true,
+        "without_D_xi_a": "32200/9",
+        "without_D_xi_a_match": true
+      },
+      "sym": {
+        "all_four_linear_unnorm": {
+          "e1_hcross": "12800/481",
+          "e1_hplus": "153427968/5784025",
+          "e2_hcross": "73728/12025",
+          "e2_hplus": "12800/481"
+        },
+        "circular_unit_norm": {
+          "gamma_plus_h_minus": "65142784/5784025",
+          "gamma_plus_h_plus": "2361600/231361"
+        },
+        "exact_match_9aa3812": true,
+        "independent_physical_trace": "153427968/5784025",
+        "polarization_completeness_exact": true,
+        "target_physical_trace": "153427968/5784025",
+        "trace_terms_zero_diff_on_TT": true,
+        "without_D_xi_a": "3848",
+        "without_D_xi_a_match": true
+      }
+    }
+  },
+  "P4": {
+    "closed_forms_F_eq_32pi_sigma": {
+      "F_avg": "beta**5/8 - 7*beta**3/6 + 11*beta/8 + (2*beta - (beta**2 + 1)*log((-beta - 1)/(beta - 1)))*(beta**2 - 1)*(beta**2 + 1)/16 - (beta**2 - 1)*(beta**4 + 2*beta**2 - 11)*log((-beta - 1)/(beta - 1))/16",
+      "F_opp": "beta**5/4 - 7*beta**3/3 + 11*beta/4 - (beta**2 - 1)*(beta**4 + 2*beta**2 - 11)*log((-beta - 1)/(beta - 1))/8",
+      "F_same": "(2*beta - (beta**2 + 1)*log((-beta - 1)/(beta - 1)))*(beta**2 - 1)*(beta**2 + 1)/8"
+    },
+    "dispersive_moments_units_alpha_Q2_over_pi_MP2_m_2n_minus_2": {
+      "I_2": {
+        "avg": "11/360",
+        "opp": "7/180",
+        "opp_minus_same": "1/60",
+        "same": "1/45"
+      },
+      "I_3": {
+        "avg": "13/6300",
+        "opp": "13/6300",
+        "opp_minus_same": "0",
+        "same": "13/6300"
+      },
+      "I_4": {
+        "avg": "11/50400",
+        "opp": "1/5400",
+        "opp_minus_same": "-1/15120",
+        "same": "19/75600"
+      }
+    },
+    "max_quad_error": 1.9925995466679337e-46,
+    "probe": "P4_u2t2_exact_factorization_and_u2t3_pre_run_gate_audit",
+    "quadrature_45digit_checks": [
+      {
+        "F_avg": "0.0014379161403631831082",
+        "F_opp": "0.00016970496915149475068",
+        "F_same": "0.0027061273115748714657",
+        "beta": "1/5",
+        "max_abs_err_vs_45digit_quad": 1.9925995466679337e-46,
+        "s_over_m2": "25/6"
+      },
+      {
+        "F_avg": "0.15727051583004473765",
+        "F_opp": "0.16668654661593217096",
+        "F_same": "0.14785448504415730434",
+        "beta": "4/5",
+        "max_abs_err_vs_45digit_quad": 1.970575965456774e-46,
+        "s_over_m2": "100/9"
+      },
+      {
+        "F_avg": "0.31585493445176462959",
+        "F_opp": "0.58983685994275158059",
+        "F_same": "0.041873008960777678594",
+        "beta": "99/100",
+        "max_abs_err_vs_45digit_quad": 1.7516230804060213e-46,
+        "s_over_m2": "40000/199"
+      }
+    ],
+    "squared_ratio_M_hg_over_M_QED_pT2": "1/8 (for kappa=e=Q=1, norm-1 graviton; = kappa^2/8 = 1/(2 M_P^2))",
+    "status": "COMPLETED",
+    "symbolic_amplitude_factorization": {
+      "opp_hminus_gammaplus": true,
+      "same_hplus_gammaplus": true
+    },
+    "threshold_expansions_beta_to_0": {
+      "F_avg": "-17*beta**7/105 + beta**5/3 + beta**3/6",
+      "F_opp": "-8*beta**7/105 + 8*beta**5/15",
+      "F_same": "-26*beta**7/105 + 2*beta**5/15 + beta**3/3",
+      "leading_power_avg": 3,
+      "leading_power_opp": 5,
+      "leading_power_same": 3,
+      "linear_beta1_coeff_avg": "0",
+      "linear_beta1_coeff_opp": "0",
+      "linear_beta1_coeff_same": "0"
+    },
+    "u2_t3_gate_f3b687e_pre_run_check": {
+      "claims_linear_beta_threshold": true,
+      "claims_massless_log_structure": true,
+      "exact_remediation": "Amend U2-T3 before running: threshold scaling is beta^3 (same-helicity, coeff 1/3) and beta^5 (opposite-helicity, coeff 8/15; unpolarized 1/6 beta^3), NOT linear beta^1; leading massless s >> m^2 limit is constant (F_opp -> 2/3, F_same -> 0, F_avg -> 1/3, i.e., sigma_unpol -> alpha Q^2 N_c / (6 M_P^2)) with ZERO leading log(s/m^2), while log(s/m^2) enters only at subleading O((m^2/s) log(s/m^2)).",
+      "frozen_pass_text": "the per-species discontinuity vanishes linearly in beta = sqrt(1 - 4 m^2/s) at threshold and matches the massless limit at large s/m^2 with the known logarithmic structure; both limits checked numerically to 1e-6",
+      "refuted_by_exact_analytics": true
+    },
+    "uv_expansions_x_eq_4m2_over_s_to_0": {
+      "F_avg": "-x**3*log(x)/8 + x**2*(log(x)/2 - log(2)) + x*(log(x)/4 - log(2)/2 + 1/2) + 1/3",
+      "F_opp": "-x**3*log(x)/8 + x**2*(log(x)/2 - log(2) - 1/4) + x*(log(x) - 2*log(2) + 3/2) + 2/3",
+      "F_same": "-x**3*log(x)/8 + x**2*(log(x)/2 - log(2) + 1/4) + x*(-log(x)/2 - 1/2 + log(2))",
+      "leading_constant_avg": "1/3",
+      "leading_constant_opp": "2/3",
+      "leading_constant_same": "0",
+      "leading_log_absent_in_all_channels": true
+    }
+  },
+  "P5": {
+    "all_axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "all_mutations_rejected": true,
+    "axioms_by_theorem": {
+      "AuditA1b4U2T2.double_sign_cancellation_all_orders": [],
+      "AuditA1b4U2T2.hmrv_ig_beta2_coeff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AuditA1b4U2T2.reducer_blocked_dominates": [
+        "propext"
+      ],
+      "AuditA1b4U2T2.reducer_clean_yields_pass": [
+        "propext"
+      ],
+      "AuditA1b4U2T2.reducer_critical_dominates": [
+        "propext"
+      ],
+      "AuditA1b4U2T2.reducer_major_yields_amended": [
+        "propext"
+      ],
+      "AuditA1b4U2T2.reducer_minor_yields_corrections": [
+        "propext"
+      ],
+      "AuditA1b4U2T2.riemann_vs_weyl_ig_invariance": [
+        "propext",
+        "Quot.sound"
+      ],
+      "AuditA1b4U2T2.u2t2_dispersive_I2_identities": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "AuditA1b4U2T2.u2t2_dispersive_I3_crossing_cancellation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "axioms_subset_allowed": true,
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "live_mutations": [
+      {
+        "name": "mut1_hmrv_ig_wrong_beta2_coeff",
+        "rejected_by_lean": true,
+        "returncode": 1
+      },
+      {
+        "name": "mut2_riemann_weyl_f_ratio_wrong",
+        "rejected_by_lean": true,
+        "returncode": 1
+      },
+      {
+        "name": "mut3_double_sign_claims_minus_one",
+        "rejected_by_lean": true,
+        "returncode": 1
+      },
+      {
+        "name": "mut4_u2t2_threshold_linear_beta",
+        "rejected_by_lean": true,
+        "returncode": 1
+      },
+      {
+        "name": "mut5_u2t2_I2_ratio_wrong",
+        "rejected_by_lean": true,
+        "returncode": 1
+      },
+      {
+        "name": "mut6_reducer_critical_maps_to_pass",
+        "rejected_by_lean": true,
+        "returncode": 1
+      }
+    ],
+    "mutations_rejected_count": 6,
+    "mutations_total_count": 6,
+    "probe": "P5_pure_init_lean_formalization",
+    "pure_init_no_imports": true,
+    "returncode": 0,
+    "status": "COMPLETED",
+    "theorem_count": 25,
+    "theorems": [
+      "hmrv_ig_beta2_coeff",
+      "hmrv_ig_g3_cancellation",
+      "hmrv_ig_pole_and_g2_preserved",
+      "hmrv_ig_g3_tilde_equivalence",
+      "hmrv_if_beta2_coeff",
+      "hmrv_ih_beta_coeff",
+      "hmrv_ibeta2_coeff",
+      "riemann_vs_weyl_f_shift",
+      "riemann_vs_weyl_g_shift",
+      "riemann_vs_weyl_ig_invariance",
+      "double_sign_cancellation_all_orders",
+      "single_sign_flip_in_h",
+      "modulus_blindness_negation",
+      "u2t2_factorization_ratio_one_eighth",
+      "u2t2_normalization_hazards",
+      "u2t2_threshold_exponents_exceed_linear",
+      "u2t2_threshold_avg_coeff",
+      "u2t2_uv_leading_constants",
+      "u2t2_dispersive_I2_identities",
+      "u2t2_dispersive_I3_crossing_cancellation",
+      "reducer_blocked_dominates",
+      "reducer_critical_dominates",
+      "reducer_major_yields_amended",
+      "reducer_minor_yields_corrections",
+      "reducer_clean_yields_pass"
+    ],
+    "zero_native_decide": true,
+    "zero_sorry": true,
+    "zero_warnings": true
+  },
+  "P6_figure": {
+    "arial_only_verified": true,
+    "pdf_fonts_base": [
+      "Arial-BoldMT",
+      "ArialMT"
+    ],
+    "pdf_path": "figures/xa_a1b4_u2t2_audit.pdf",
+    "png_path": "figures/xa_a1b4_u2t2_audit.png"
+  },
+  "design_gate_sha256": "00d5c62305a017148c4bf2b6ed5b23405478eea703a95a54d1d11283a3be888b",
+  "schema": "wave25_XA_a1b4_u2t2_probe_results_v1"
+}
