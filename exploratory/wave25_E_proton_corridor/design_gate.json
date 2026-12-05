@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "track": "Wave 25 Link 4 proton-decay survival corridor",
+  "status": "FROZEN_BEFORE_REPRODUCTION",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "goal": "Translate published proton-decay lower limits and stated future sensitivities into a conservative Day-0 Link 3 screen. This is a channel-level forecast corridor, not a model prediction or Link 4 pass.",
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "no_gpu": true,
+    "no_paper_folder_edits": true,
+    "no_unreviewed_or_preliminary_limit_as_observed_bound": true,
+    "no_operator_allowance_alone_as_proton_decay_kill": true,
+    "require_partial_lifetime_tau_over_branching_ratio": true,
+    "require_actual_stabilized_vacuum_and_EFT_for_Link4_credit": true
+  },
+  "frozen_channels": [
+    {
+      "channel": "p_to_e_pi0",
+      "current_observed_90cl_partial_lifetime_lower_limit_years": 2.4e34,
+      "current_source": "Super-Kamiokande I-IV, 450 kton year, Phys. Rev. D 102 (2020) 112011, DOI 10.1103/PhysRevD.102.112011",
+      "hyperk_reference_sensitivity_90cl_years": 7.8e34,
+      "hyperk_reference_exposure_mton_years": 1.9,
+      "hyperk_source": "Hyper-Kamiokande Design Report, arXiv:1805.04163, 1TankHD benchmark",
+      "sensitivity_label": "forecast_median_sensitivity_not_deterministic_exclusion"
+    },
+    {
+      "channel": "p_to_nu_K",
+      "current_observed_90cl_partial_lifetime_lower_limit_years": 5.9e33,
+      "current_source": "Super-Kamiokande I-IV, 260 kton year, Phys. Rev. D 90 (2014) 072005, DOI 10.1103/PhysRevD.90.072005",
+      "hyperk_reference_sensitivity_90cl_years": 3.2e34,
+      "hyperk_reference_exposure_mton_years": 1.9,
+      "hyperk_source": "Hyper-Kamiokande Design Report, arXiv:1805.04163, 1TankHD benchmark",
+      "dune_reference_sensitivity_90cl_years": 1.1e34,
+      "dune_reference_exposure_kton_years": 400,
+      "dune_source": "DUNE Technical Design Report, Volume II: Physics, arXiv:2002.03005",
+      "sensitivity_label": "forecast_median_sensitivity_not_deterministic_exclusion"
+    }
+  ],
+  "classification": {
+    "already_excluded": "predicted partial lifetime is strictly below the published observed 90% CL lower limit for the same channel and normalization",
+    "within_forecast_corridor": "predicted partial lifetime is at or below a frozen experiment sensitivity and above the current observed lower limit; label as forecast-testable, never as guaranteed exclusion",
+    "beyond_reference_forecast": "predicted partial lifetime exceeds the stated exposure-specific sensitivity",
+    "incomplete": "model-specific partial lifetime, operator matching/running, hadronic input, or channel definition is missing"
+  },
+  "required_model_inputs_before_classification": [
+    "named compact vacuum and stabilized spectrum",
+    "dimension-4, dimension-5, and dimension-6 baryon/lepton violating operators, including exact selection rules and threshold masses",
+    "operator-specific Wilson coefficients and interference conventions at matching scale",
+    "renormalization-group evolution and dressing to hadronic scale where applicable",
+    "cited hadronic matrix elements with uncertainties",
+    "partial lifetime for the exact searched channel, including branching fraction convention"
+  ],
+  "uncertainty_policy": {
+    "nuclear_response": "carry detector/nuclear modeling as a separate sensitivity uncertainty; do not fold it into UV Wilson-coefficient uncertainty",
+    "future_limits": "treat published sensitivity as scenario-specific reach, not a hard exclusion",
+    "preliminary_super_k_p_to_nu_K_8_2e33_years": "not adopted as observed bound; label as preliminary unless a refereed source is verified"
+  },
+  "pass_reachability_control": {
+    "synthetic_candidate": {
+      "p_to_e_pi0_partial_lifetime_years": 5.0e34,
+      "p_to_nu_K_partial_lifetime_years": 1.0e34
+    },
+    "expected_classification": {
+      "p_to_e_pi0": "within_forecast_corridor",
+      "p_to_nu_K": "within_forecast_corridor"
+    }
+  },
+  "source_window_checked_utc": "2026-12-04",
+  "freeze_note": "If later official experimental studies revise projections, retain these thresholds as a frozen benchmark and add a separately versioned sensitivity scenario; do not silently rewrite this gate."
+}
