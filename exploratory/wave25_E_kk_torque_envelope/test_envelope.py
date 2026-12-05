@@ -52,6 +52,33 @@ def test_endpoints_against_direct_vectors():
     assert upper == pytest.approx(residual_x**2 + (u_y + v_y)**2 - 16)
 
 
+@pytest.mark.parametrize(
+    "summaries",
+    [
+        [(0, 1)],
+        [(0, 1), (0, 1), (0, 0.1)],
+        [(0, -1), (0, 1)],
+        [(0, 0), (0, 1)],
+        [(0, True), (0, 1)],
+        [(True, 1), (0, 1)],
+        [(0, math.inf), (0, 1)],
+        [(math.nan, 1), (0, 1)],
+    ],
+)
+def test_rejects_unsupported_shell_summaries(summaries):
+    with pytest.raises(ValueError):
+        envelope(100, 1, summaries, 6.17)
+
+
+@pytest.mark.parametrize(
+    "null_chi2,alpha,threshold",
+    [(0, 1, 6.17), (True, 1, 6.17), (100, True, 6.17), (100, 1, -1)],
+)
+def test_rejects_invalid_likelihood_scalars(null_chi2, alpha, threshold):
+    with pytest.raises(ValueError):
+        envelope(null_chi2, alpha, [(0, 1), (0, 1)], threshold)
+
+
 def test_consistency_guard_changes_under_chi2_mutation():
     gate = {"null_chi2": 100, "relative_rounding_guard_alpha_and_sigma": 0.005,
             "absolute_rounding_guard_chi2_difference": 0.01}

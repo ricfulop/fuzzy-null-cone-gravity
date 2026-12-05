@@ -24,11 +24,23 @@ def verify_handoff(path, expected):
 
 
 def envelope(null_chi2, alpha, summaries, threshold):
-    """Return sharp extrema and the maximum tolerated omitted response norm."""
+    """Return sharp extrema and the omitted response budget for two shells."""
+    if len(summaries) != 2:
+        raise ValueError("the envelope requires exactly two shell summaries")
+    if any(type(value) not in (int, float) or not math.isfinite(value)
+           for value in (null_chi2, alpha, threshold)):
+        raise ValueError("null chi-squared, strength and threshold must be finite numbers")
+    if null_chi2 <= 0 or threshold < 0:
+        raise ValueError("null chi-squared must be positive and threshold nonnegative")
     residual_norm = math.sqrt(null_chi2)
     parallel = 0.0
     perpendicular = []
     for fitted_alpha, sigma in summaries:
+        if any(type(value) not in (int, float) or not math.isfinite(value)
+               for value in (fitted_alpha, sigma)):
+            raise ValueError("shell fitted strength and sigma must be finite numbers")
+        if sigma <= 0:
+            raise ValueError("shell sigma must be strictly positive")
         length = alpha / sigma
         cosine = fitted_alpha / (sigma * residual_norm)
         if abs(cosine) > 1:
