@@ -63,6 +63,16 @@ MUTATIONS = [
         "(countOdd p0_58 ks_h58_4_facet_int = 1)",
         "(countOdd p0_58 ks_h58_4_facet_int = 2)",
     ),
+    (
+        "mut10_ks_h59_3_wrong_all_even_margin",
+        "(4 * 32 - (4 * 12 + 11) = 69)",
+        "(4 * 32 - (4 * 12 + 11) = 70)",
+    ),
+    (
+        "mut11_ks_h75_3_wrong_net_margin",
+        "(4 * 40 - (4 * 36 + 11) = 5)",
+        "(4 * 40 - (4 * 36 + 11) = 6)",
+    ),
 ]
 
 

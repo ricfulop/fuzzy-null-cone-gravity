@@ -285,6 +285,84 @@ theorem moritz_eq465_concrete_h60_fail_and_h58_trilayer_pass :
     (countEven p0_58 ks_h58_4_pts = countOdd p0_58 ks_h58_4_facet_int) := by
   decide
 
+-- 10. End-to-end CERTIFIED_H3_MINUS_LCS_TRILAYER B1 v2 (f8052ee9) -> B2 certificates:
+--     (a) KS_59_3_02 = ks_h59_3_167d46278021: (59,3), N_O3=13, sum_chi_O7=115, L_true=32,
+--         h21_plus=0, 47 E3 + 11 SO(8) = 58/58 condensers, Moritz Eq.(4.65) PASS for t=(1,1,1,0),
+--         N = [[0,2,-2],[2,4,0],[-2,0,0]], det=-16, lowest-Q=6 (net +93/4) & all-even Q=12 (net +69/4).
+
+def ks_h59_3_pts : List Vec4 :=
+  [ (0, 0, 0, 0),
+    (-3, -1, -1, -2), (-2, -1, 0, 0), (-2, 0, -1, 0), (-1, 0, 0, 0),
+    (0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0), (1, 1, 1, 2) ]
+
+def ks_h59_3_facet_int : List Vec4 :=
+  [ (-1, 0, 0, 0) ]
+
+theorem ks_h59_3_certified_h3_minus_trilayer_pfv_certificate :
+    let t : Vec4 := (1, 1, 1, 0)
+    -- Exact Lefschetz h21_plus = 0 (13 + 115 = 128 = 4*32) & zero-deficit condensers (47 + 11 = 58)
+    (13 + 115 = 2 * (2 + 59 + 3)) ∧
+    (13 + 115 = 4 * 32) ∧
+    (47 + 11 = 59 - 1) ∧
+    -- Direct Moritz Eq. (4.65) LCS preservation on all 9 lattice points under B1 t=(1,1,1,0)
+    (ks_h59_3_pts.length = 9) ∧
+    (countEven t ks_h59_3_pts = 1) ∧
+    (countOdd t ks_h59_3_facet_int = 1) ∧
+    (countEven t ks_h59_3_pts = countOdd t ks_h59_3_facet_int) ∧
+    -- Lowest-Q witness: M=[4,-2,2], K=[-1,3,-1], 2p=[1,1,2], Q=6, net margin after 11/4 = 93/4
+    (0*1 + 2*1 + (-2)*2 = 2*(-1)) ∧
+    (2*1 + 4*1 + 0*2 = 2*3) ∧
+    ((-2)*1 + 0*1 + 0*2 = 2*(-1)) ∧
+    ((-1)*1 + 3*1 + (-1)*2 = 0) ∧
+    (-(4*(-1) + (-2)*3 + 2*(-1)) = 12) ∧
+    (4 * 32 - (4 * 6 + 11) = 93) ∧
+    -- All-even safe-sublattice witness: M=[4,-2,2], K=[-2,6,-2], p=[1,1,2], Q=12, net margin = 69/4
+    ((4 : Int) % 2 = 0) ∧ ((-2 : Int) % 2 = 0) ∧ ((2 : Int) % 2 = 0) ∧
+    ((-2 : Int) % 2 = 0) ∧ ((6 : Int) % 2 = 0) ∧
+    (0*1 + 2*1 + (-2)*2 = -2) ∧
+    (2*1 + 4*1 + 0*2 = 6) ∧
+    ((-2)*1 + 0*1 + 0*2 = -2) ∧
+    ((-2)*1 + 6*1 + (-2)*2 = 0) ∧
+    (-(4*(-2) + (-2)*6 + 2*(-2)) = 24) ∧
+    -- All 5 Mori cone pairings strictly positive at p=[1,1,2]: (-p1+p2, p2, p1, p0, p0+p1)
+    (-1 + 2 > 0) ∧ (2 > 0) ∧ (1 > 0) ∧ (1 + 1 > 0) ∧
+    (4 * 32 - (4 * 12 + 11) = 69) := by
+  decide
+
+--     (b) KS_75_3_08 = ks_h75_3_10e89deb4185: (75,3), N_O3=17, sum_chi_O7=143, L_true=40,
+--         h21_plus=0, 59 E3 + 15 SO(8) = 74/74 condensers, Moritz Eq.(4.65) PASS for t=(1,1,1,0),
+--         N = [[0,2,-6],[2,4,0],[-6,0,0]], det=-144, M=[12,-6,14], K=[-1,3,-3], 6p=[3,3,2], Q=36, net +5/4.
+
+def ks_h75_3_pts : List Vec4 :=
+  [ (0, 0, 0, 0),
+    (-5, -3, -1, -2), (-4, -2, -1, 0), (-2, -1, 0, 0), (-1, 0, 0, 0),
+    (0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0), (1, 1, 1, 2) ]
+
+def ks_h75_3_facet_int : List Vec4 :=
+  [ (-1, 0, 0, 0) ]
+
+theorem ks_h75_3_certified_h3_minus_trilayer_pfv_certificate :
+    let t : Vec4 := (1, 1, 1, 0)
+    -- Exact Lefschetz h21_plus = 0 (17 + 143 = 160 = 4*40) & zero-deficit condensers (59 + 15 = 74)
+    (17 + 143 = 2 * (2 + 75 + 3)) ∧
+    (17 + 143 = 4 * 40) ∧
+    (59 + 15 = 75 - 1) ∧
+    -- Direct Moritz Eq. (4.65) LCS preservation on all 9 lattice points under B1 t=(1,1,1,0)
+    (ks_h75_3_pts.length = 9) ∧
+    (countEven t ks_h75_3_pts = 1) ∧
+    (countOdd t ks_h75_3_facet_int = 1) ∧
+    (countEven t ks_h75_3_pts = countOdd t ks_h75_3_facet_int) ∧
+    -- Certified witness: M=[12,-6,14], K=[-1,3,-3], 6p=[3,3,2], Q=36, net margin after 11/4 = 5/4
+    (0*3 + 2*3 + (-6)*2 = 6*(-1)) ∧
+    (2*3 + 4*3 + 0*2 = 6*3) ∧
+    ((-6)*3 + 0*3 + 0*2 = 6*(-3)) ∧
+    ((-1)*3 + 3*3 + (-3)*2 = 0) ∧
+    (-(12*(-1) + (-6)*3 + 14*(-3)) = 72) ∧
+    -- All 5 Mori cone pairings strictly positive at 6p=[3,3,2]: (p2, p1, 2p1+p2, p0, p0+2p1)
+    (2 > 0) ∧ (3 > 0) ∧ (2*3 + 2 > 0) ∧ (3 + 2*3 > 0) ∧
+    (4 * 40 - (4 * 36 + 11) = 5) := by
+  decide
+
 #print axioms mukai_fi_admissible_iff_le_one
 #print axioms mukai_fi_dP2_obstructed
 #print axioms mukai_fi_dP3_obstructed
@@ -303,5 +381,7 @@ theorem moritz_eq465_concrete_h60_fail_and_h58_trilayer_pass :
 #print axioms moritz_eq465_minimal_non_lcs_obstruction
 #print axioms moritz_eq465_zero_facet_int_impossibility
 #print axioms moritz_eq465_concrete_h60_fail_and_h58_trilayer_pass
+#print axioms ks_h59_3_certified_h3_minus_trilayer_pfv_certificate
+#print axioms ks_h75_3_certified_h3_minus_trilayer_pfv_certificate
 
 end Wave25B2

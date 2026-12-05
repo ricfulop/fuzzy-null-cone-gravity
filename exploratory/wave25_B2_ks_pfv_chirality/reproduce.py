@@ -179,8 +179,38 @@ def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
         )
 
     dest = out_path if out_path is not None else (ROOT / "b1_handoff_evaluated.json")
+    source_sha = hashlib.sha256(handoff_path.read_bytes()).hexdigest()
+    cert_lcs_hits = [
+        r
+        for r in results
+        if r.get("lcs_pfv_scope") == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
+        and int(r.get("certified_pfv_count") or 0) > 0
+    ]
     dest.write_text(
-        json.dumps({"source_handoff": str(handoff_path), "results": results}, indent=2, allow_nan=False) + "\n",
+        json.dumps(
+            {
+                "schema_version": "wave25_B2_b1_handoff_evaluated_v1",
+                "source_handoff": str(handoff_path),
+                "source_handoff_sha256": source_sha,
+                "evaluated_count": len(results),
+                "certified_h3_minus_lcs_trilayer_with_pfv_count": len(cert_lcs_hits),
+                "certified_h3_minus_lcs_trilayer_ids": [
+                    {
+                        "polytope_id": r["polytope_id"],
+                        "b2_vertex_hash_id": r["b2_vertex_hash_id"],
+                        "L_budget": r["L_budget"],
+                        "certified_pfv_count": r["certified_pfv_count"],
+                        "min_Q_PFV": r["min_Q_PFV"],
+                        "mirror_lattice_index": r["mirror_lattice_index"],
+                    }
+                    for r in cert_lcs_hits
+                ],
+                "results": results,
+            },
+            indent=2,
+            allow_nan=False,
+        )
+        + "\n",
         encoding="utf-8",
     )
     return dest

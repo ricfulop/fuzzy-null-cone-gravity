@@ -241,9 +241,9 @@ def test_lean_status_clean_and_all_mutations_rejected() -> None:
     assert status["warnings"] == 0
     assert status["sorry_count"] == 0
     assert status["native_decide_count"] == 0
-    assert status["theorem_count"] == 18
+    assert status["theorem_count"] == 20
     assert status["axioms_within_allowed"] is True
-    assert status["mutations_tested"] >= 9
+    assert status["mutations_tested"] >= 11
     assert status["mutations_rejected"] == status["mutations_tested"]
 
 
@@ -337,3 +337,59 @@ def test_b1_handoff_vertex_hash_join_and_moritz_scope() -> None:
     assert classify_b1_lcs_pfv_scope("COVERING_BENCHMARK_CONDITIONAL", 0, 1, 0) == "NON_LCS_SIGN_FLIP_BENCHMARK_ONLY"
     assert classify_b1_lcs_pfv_scope("CERTIFIED_H3_MINUS", 0, 0, 0) == "NON_LCS_SIGN_FLIP_BENCHMARK_ONLY"
     assert classify_b1_lcs_pfv_scope("COVERING_BENCHMARK_CONDITIONAL", 2, 0, 0) == "CONDITIONAL_REQUIRES_SUBLATTICE_AND_LCS_CHECK"
+
+
+def test_b1_v2_evaluated_certified_h3_minus_trilayers_replay() -> None:
+    """Verify end-to-end B1 v2 (f8052ee9) -> B2 evaluation on KS_59_3_02 and KS_75_3_08."""
+    from toric_mirror import det_q
+
+    ev_path = ROOT / "b1_handoff_evaluated.json"
+    ev = json.loads(ev_path.read_text(encoding="utf-8"))
+    json.dumps(ev, allow_nan=False)
+    assert ev["schema_version"] == "wave25_B2_b1_handoff_evaluated_v1"
+    assert ev["evaluated_count"] == len(ev["results"]) == 9
+    assert ev["certified_h3_minus_lcs_trilayer_with_pfv_count"] == 2
+
+    by_id = {r["polytope_id"]: r for r in ev["results"]}
+    # Non-LCS candidates must NEVER carry CERTIFIED_H3_MINUS_LCS_TRILAYER
+    for pid, rec in by_id.items():
+        assert rec["short_range_gravity_intake"] == {"model": "unmatched"}
+        if pid in ("KS_59_3_02", "KS_75_3_08"):
+            assert rec["lcs_pfv_scope"] == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
+            assert rec["h21_plus"] == 0
+            assert rec["moritz_eq465_lcs_compatible"] is True
+        else:
+            assert rec["lcs_pfv_scope"] == "NON_LCS_SIGN_FLIP_BENCHMARK_ONLY"
+            assert rec["h21_plus"] >= 1
+
+    # KS_59_3_02 = ks_h59_3_167d46278021: 70 PFVs, Q=6 (+93/4), all-even Q=12 (+69/4)
+    r59 = by_id["KS_59_3_02"]
+    assert r59["b2_vertex_hash_id"] == "ks_h59_3_167d46278021"
+    assert r59["L_budget"] == "32"
+    assert r59["neutral_condenser_rank"] == 58
+    assert r59["mirror_lattice_index"] == 2
+    assert r59["mirror_torsion_free"] is False
+    assert r59["certified_pfv_count"] == 70
+    assert r59["min_Q_PFV"] == "6"
+    top59 = r59["top_pfv_by_lowest_Q"][0]
+    assert int(det_q(top59["N_matrix"])) == top59["det_N"] == -16
+    ev59 = [w for w in r59["top_pfv_by_lowest_Q"] if all(x % 2 == 0 for x in w["M"]) and all(x % 2 == 0 for x in w["K_pub"])]
+    assert len(ev59) >= 1 and ev59[0]["Q_PFV"] == "12"
+    qpass59 = [q for q in r59["quiver_rows"] if q["grade"] == "PASS"]
+    assert len(qpass59) == 1 and qpass59[0]["quiver_model_id"] == "dP0_orient_SO3_SU7"
+    assert qpass59[0]["net_margin_after_local_quiver"] == "93/4"
+
+    # KS_75_3_08 = ks_h75_3_10e89deb4185: 2 PFVs, Q=36 (+5/4)
+    r75 = by_id["KS_75_3_08"]
+    assert r75["b2_vertex_hash_id"] == "ks_h75_3_10e89deb4185"
+    assert r75["L_budget"] == "40"
+    assert r75["neutral_condenser_rank"] == 74
+    assert r75["mirror_lattice_index"] == 2
+    assert r75["mirror_torsion_free"] is False
+    assert r75["certified_pfv_count"] == 2
+    assert r75["min_Q_PFV"] == "36"
+    top75 = r75["top_pfv_by_lowest_Q"][0]
+    assert int(det_q(top75["N_matrix"])) == top75["det_N"] == -144
+    qpass75 = [q for q in r75["quiver_rows"] if q["grade"] == "PASS"]
+    assert len(qpass75) == 1 and qpass75[0]["quiver_model_id"] == "dP0_orient_SO3_SU7"
+    assert qpass75[0]["net_margin_after_local_quiver"] == "5/4"
