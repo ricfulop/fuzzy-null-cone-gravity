@@ -106,11 +106,27 @@ class D4BlockAccumulator:
         }
 
 
-def pool_d4_blocks(records: Sequence[Dict[str, Any]], use_wrong_conjugation: bool = False) -> Dict[str, Any]:
-    """Pool additive block sums before forming ratios: C = M/D - tr(U_- U_+)/D^2."""
+def pool_d4_blocks(
+    records: Sequence[Dict[str, Any]],
+    use_wrong_conjugation: bool = False,
+    denom_tol: float = 1e-12,
+    grid_tol: float = 1e-12,
+) -> Dict[str, Any]:
+    """Pool additive block sums before forming ratios: C = M/D - tr(U_- U_+)/D^2.
+
+    Hardened per @nickel #539 audit:
+    - Validates identical color rank N, identical ordered momentum grid across all records,
+      matching per-momentum list lengths, and finite inputs (raising ValueError on mismatch).
+    - Guards pooled phase denominator |D| <= denom_tol before any division so D=0 produces
+      zero NumPy warnings, zero ZeroDivisionError, denominator_status='degenerate_zero_denominator',
+      and RFC-8259 JSON-safe C=[None, ...].
+    """
     if not records:
         raise ValueError("Cannot pool empty D4 record list")
-    momenta = records[0]["momenta"]
+    ref_N = int(records[0]["N"])
+    momenta = [float(p) for p in records[0]["momenta"]]
+    if not momenta or not all(math.isfinite(p) for p in momenta):
+        raise ValueError("Reference momentum grid must be non-empty and finite")
     n_p = len(momenta)
     total_count = 0
     D = 0.0 + 0.0j
@@ -118,13 +134,49 @@ def pool_d4_blocks(records: Sequence[Dict[str, Any]], use_wrong_conjugation: boo
     U_minus = [np.zeros((3, 3), dtype=np.complex128) for _ in range(n_p)]
     M = [0.0 + 0.0j for _ in range(n_p)]
 
-    for rec in records:
+    for r_idx, rec in enumerate(records):
+        if int(rec["N"]) != ref_N:
+            raise ValueError(f"Record {r_idx} has N={rec['N']} != reference N={ref_N}")
+        rec_mom = [float(p) for p in rec["momenta"]]
+        if len(rec_mom) != n_p or not all(
+            math.isfinite(b) and abs(a - b) <= grid_tol for a, b in zip(momenta, rec_mom)
+        ):
+            raise ValueError(
+                f"Record {r_idx} ordered momentum grid {rec_mom} does not match reference {momenta}"
+            )
+        if len(rec["U_plus"]) != n_p or len(rec["U_minus"]) != n_p or len(rec["M"]) != n_p:
+            raise ValueError(f"Record {r_idx} tensor/moment lengths do not match momentum grid length {n_p}")
+
         total_count += int(rec["count"])
-        D += complex(rec["D"][0], rec["D"][1])
+        d_rec = complex(float(rec["D"][0]), float(rec["D"][1]))
+        if not (math.isfinite(d_rec.real) and math.isfinite(d_rec.imag)):
+            raise ValueError(f"Record {r_idx} contains non-finite phase denominator D")
+        D += d_rec
+
         for idx in range(n_p):
-            U_plus[idx] += _pairs_to_mat(rec["U_plus"][idx])
-            U_minus[idx] += _pairs_to_mat(rec["U_minus"][idx])
-            M[idx] += complex(rec["M"][idx][0], rec["M"][idx][1])
+            up = _pairs_to_mat(rec["U_plus"][idx])
+            um = _pairs_to_mat(rec["U_minus"][idx])
+            m_val = complex(float(rec["M"][idx][0]), float(rec["M"][idx][1]))
+            if not (np.all(np.isfinite(up)) and np.all(np.isfinite(um)) and math.isfinite(m_val.real) and math.isfinite(m_val.imag)):
+                raise ValueError(f"Record {r_idx} momentum slot {idx} contains non-finite entries")
+            U_plus[idx] += up
+            U_minus[idx] += um
+            M[idx] += m_val
+
+    abs_D = abs(D)
+    if not math.isfinite(abs_D) or abs_D <= denom_tol:
+        return {
+            "N": ref_N,
+            "total_count": total_count,
+            "D": _c_pair(D),
+            "pooled_D_abs": float(abs_D),
+            "denominator_status": "degenerate_zero_denominator",
+            "momenta": momenta,
+            "U_plus": [_mat_to_pairs(u) for u in U_plus],
+            "U_minus": [_mat_to_pairs(u) for u in U_minus],
+            "M": [_c_pair(m) for m in M],
+            "C": [None for _ in range(n_p)],
+        }
 
     C_vals = []
     for idx in range(n_p):
@@ -138,8 +190,11 @@ def pool_d4_blocks(records: Sequence[Dict[str, Any]], use_wrong_conjugation: boo
         C_vals.append(_c_pair(C_p))
 
     return {
+        "N": ref_N,
         "total_count": total_count,
         "D": _c_pair(D),
+        "pooled_D_abs": float(abs_D),
+        "denominator_status": "valid",
         "momenta": momenta,
         "U_plus": [_mat_to_pairs(u) for u in U_plus],
         "U_minus": [_mat_to_pairs(u) for u in U_minus],

@@ -8,7 +8,9 @@ import numpy as np
 import pytest
 
 from exporters import (
+    D4BlockAccumulator,
     D5PhaseBinAccumulator,
+    pool_d4_blocks,
     verify_nickel_commuting_pair_control,
     verify_nickel_control_65,
 )
@@ -110,6 +112,48 @@ def test_d4_nickel_controls_and_d5_binning() -> None:
     assert rec_cut["counts"][0] == 2
     assert sum(rec_cut["counts"][1:]) == 0
     assert rec_cut["omitted_mass_count"] == 0
+
+
+def test_d4_pooler_nickel_539_grid_and_zero_denom_guards() -> None:
+    """Regression suite for @nickel #539 audit of pool_d4_blocks."""
+    H = np.diag([0.5, -0.5, 0.0]).astype(np.complex128)
+    zero = np.zeros((3, 3), dtype=np.complex128)
+
+    # 1. Matching ordered grid (0.0, 1.0): exact pooled C = (1/32, 1/8)
+    b0 = D4BlockAccumulator([0.0, 1.0])
+    b0.add_sample(1.0 + 0.0j, [zero, zero], [zero, zero])
+    r0 = b0.to_record(N=4, start="synthetic", chain="c539", block_id=0)
+
+    b1 = D4BlockAccumulator([0.0, 1.0])
+    b1.add_sample(1.0 + 0.0j, [0.5 * H, H], [0.5 * H, H])
+    r1 = b1.to_record(N=4, start="synthetic", chain="c539", block_id=1)
+
+    pooled = pool_d4_blocks([r0, r1])
+    assert pooled["denominator_status"] == "valid"
+    assert abs(complex(*pooled["C"][0]) - 1.0 / 32.0) < 1e-14
+    assert abs(complex(*pooled["C"][1]) - 1.0 / 8.0) < 1e-14
+
+    # 2. Reversed block-2 momentum grid (1.0, 0.0) must fail with ValueError (never silently swap)
+    b1_rev = D4BlockAccumulator([1.0, 0.0])
+    b1_rev.add_sample(1.0 + 0.0j, [H, 0.5 * H], [H, 0.5 * H])
+    r1_rev = b1_rev.to_record(N=4, start="synthetic", chain="c539", block_id=1)
+    with pytest.raises(ValueError, match="ordered momentum grid"):
+        pool_d4_blocks([r0, r1_rev])
+
+    # 3. Mismatched color rank N must fail with ValueError
+    r1_badN = dict(r1, N=5)
+    with pytest.raises(ValueError, match="N=5"):
+        pool_d4_blocks([r0, r1_badN])
+
+    # 4. Pooled D = 0 must emit zero warnings, zero ZeroDivisionError, and RFC-8259 null C
+    b1_neg = D4BlockAccumulator([0.0, 1.0])
+    b1_neg.add_sample(-1.0 + 0.0j, [0.5 * H, H], [0.5 * H, H])
+    r1_neg = b1_neg.to_record(N=4, start="synthetic", chain="c539", block_id=1)
+    pooled_zero = pool_d4_blocks([r0, r1_neg])
+    assert pooled_zero["denominator_status"] == "degenerate_zero_denominator"
+    assert pooled_zero["pooled_D_abs"] == 0.0
+    assert pooled_zero["C"] == [None, None]
+    json.dumps(pooled_zero, allow_nan=False)
 
 
 def test_task1_verify_json_exists_and_passes() -> None:

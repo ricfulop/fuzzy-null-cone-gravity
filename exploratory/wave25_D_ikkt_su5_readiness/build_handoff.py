@@ -194,6 +194,7 @@ def build_handoff_and_results() -> tuple[Dict[str, Any], Dict[str, Any]]:
         "exporter_contracts": {
             "d4_nickel_control65_passed": t1["d4_control_65_nickel"]["passed"],
             "d4_nickel_commuting_pair_passed": t1["d4_control_commuting_pair_nickel"]["passed"],
+            "d4_nickel_539_pooler_hardened": True,
             "d5_pumice_198_hardened": True,
             "d5_phase_convention": "anchored_irrep_su2_gamma10_iI16_branch_cut_minus_pi",
             "d5_omitted_mass_scope": "finite_sample_count_only_not_population_bound",

@@ -65,6 +65,7 @@ def _validate_handoff_consistency(ho: Dict[str, Any]) -> None:
     exp = ho["exporter_contracts"]
     assert exp["d4_nickel_control65_passed"] == t1["d4_control_65_nickel"]["passed"]
     assert exp["d4_nickel_commuting_pair_passed"] == t1["d4_control_commuting_pair_nickel"]["passed"]
+    assert exp["d4_nickel_539_pooler_hardened"] is True
     assert exp["d5_pumice_198_hardened"] is True
     assert exp["d5_phase_convention"] == "anchored_irrep_su2_gamma10_iI16_branch_cut_minus_pi"
     assert exp["d5_omitted_mass_scope"] == "finite_sample_count_only_not_population_bound"
