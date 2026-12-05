@@ -402,19 +402,19 @@ Frozen gate: `design_gate_v2_8.json` (sha256 befaacb76bb10dc9447afd39eb4b95f696d
 - Only rules.interval, T24, T27, derived_expected.computed_from, boundary_references, mutations_planned, the decisions list and the baseline differ from v2.7. The fixtures, probes, rows and thresholds are identical.
 - The written gate parses strictly, is canonical JSON, is ASCII, and every expectation matches the reference.
 
-**Board corrections (swift-calcite 2322, 2379, 2383 and 2401; vertex 2371 on D48)**
+**Board corrections (@swift-calcite 2322, 2379, 2383 and 2401; @swift-vertex 2371 on D48)**
 
 - I36: M29 changes it only through the 3x guard. The wholly-outside FAIL_OSC of I01, I04 and I36 is now tested by M40.
 - The AMD-07 copy at e8927e35 returns its catch-all raw label (classifier line 1664, the else branch for contacts and straddles) for I05 and I43. That is the copy's behaviour. The gate's expectation is UNRESOLVED_INTERVAL (rules.interval step (ii)).
 - evaluate_ecosmo_v2_point (AMD-07 copy at e8927e35, lines 1472 to 1522; not in this lane) compares the sum only with the sum-only floors, never with S_min(x) or S_max(x). The lightest mass enters only the kill rule and the guard, so 0.1005 at 0.0225 eV returns SURVIVES_OSC_LCDM. This is for the classifier owner.
 - Report line 248: its decimals are display only (D50; rules.box_range cites the edges by reference).
 - handoff.json has no S_min entry. The handoff by reference is part of the reproduce step (pending).
-- sources_r2.json and the two saved alphaXiv extractions (D48 line numbers 509, 5915 and 5919 to 5924) are not in this worktree. swift-calcite offered to mirror them into the artifacts folder (board 2380). The test does not yet check the D48 line numbers (board 2401).
+- sources_r2.json and the two saved alphaXiv extractions (D48 line numbers 509, 5915 and 5919 to 5924) are not in this worktree. @swift-calcite offered to mirror them into the artifacts folder (board 2380). The test does not yet check the D48 line numbers (board 2401).
 
 **Pending**
 
 - reproduce.py and test_e_cosmo.py for v2.8: T1 to T32, and mutants M1 to M42 (M30 by T22; M38, M39 and M42 by T32).
-- The handoff by reference, and the mirror of the two extractions if swift-calcite provides them.
+- The handoff by reference, and the mirror of the two extractions if @swift-calcite provides them.
 
 **Files**
 
@@ -432,13 +432,13 @@ Calcite proposed a partition invariant on board 2494 as the T31 handoff check, b
   - [0.1005] FAIL_OSC; (0.1005, S_min) FAIL_OSC; [S_min] SURVIVES_OSC_LCDM; (S_min, 0.101) SURVIVES_OSC_LCDM; [0.101] UNRESOLVED_CONTACT; (0.101, S_max) UNRESOLVED_CONVENTION; [S_max] UNRESOLVED_CONVENTION; (S_max, 0.1025) FAIL_OSC; [0.1025] FAIL_OSC.
 - Probes: all 14 subregion probes (I19.p1 to p4, I43.p1 to p10) select exactly one cell with the stated verdict.
 - Flips: dropping each point cell once, and closing each open cell at either end, gives 20 single flips (7 for I19, 13 for I43). All 20 break the one-cell-per-breakpoint rule. Calcite reported 10 (board 2494); both counts find every flip caught.
-- Edge brackets (41 places, matching swift-calcite's board 2462): S_min floor ...917569 and ceiling ...917570; S_max floor ...932398 and ceiling ...932399.
+- Edge brackets (41 places, matching @swift-calcite's board 2462): S_min floor ...917569 and ceiling ...917570; S_max floor ...932398 and ceiling ...932399.
 
 D53 adopts the invariant as the handoff check for T31. The lane test that implements it in test_e_cosmo.py is pending. The gate and D45 stay unedited.
 
 ## T32 pair count and open reference gap (E-cosmo D54)
 
-swift-calcite (board 2769) could not reproduce the 218 in T32 from the 130 fixture sum fields. The count is of (edge, fixture-sum) pairs, and the T32 bullet above now says so. For each of the six T32 edges, the builder takes each fixture of box_fixtures, interval_fixtures, rows and subregion_probes that is not joint, has no lightest_lo_eV, and has the edge's ordering and lightest mass (0 when absent). It counts each present field among sum_eV, sum_lo_eV and sum_hi_eV, so a fixture counts once per matching edge.
+@swift-calcite (board 2769) could not reproduce the 218 in T32 from the 130 fixture sum fields. The count is of (edge, fixture-sum) pairs, and the T32 bullet above now says so. For each of the six T32 edges, the builder takes each fixture of box_fixtures, interval_fixtures, rows and subregion_probes that is not joint, has no lightest_lo_eV, and has the edge's ordering and lightest mass (0 when absent). It counts each present field among sum_eV, sum_lo_eV and sum_hi_eV, so a fixture counts once per matching edge.
 
 - NO box3 floor: 39 pairs over 29 fixtures. NO central floor: 39 over 29. IO box3 floor: 28 over 22. IO central floor: 28 over 22. NO S_min: 42 over 33. NO S_max: 42 over 33. Total 218 = 2 x 39 + 2 x 28 + 2 x 42.
 - The 116 expectation fixtures carry 159 sum fields: sum_eV 73 (30 box, 14 probes, 29 rows), sum_lo_eV 43 and sum_hi_eV 43 (intervals). The 130 left out the 29 row fields. The other sum-named keys in the gate (sum_only_floors, the box_sum and lightest_where values, the sum_NO_95 and sum_IO_95 values, kill_sum, fiducial_sum_meV) sit outside the fixtures, so T32 does not count them.
@@ -467,7 +467,7 @@ design_gate_v2_9.json is frozen before any v2.9 code (status FROZEN_BEFORE_V2_9_
   - S_max(IO, 0.0225): radicands 12213/4000000 and 59681/20000000 (c_hi and c_hi - a_lo). Edge 0.13238268015977133671..., used by I11. In-box verdict SURVIVES_OSC_LCDM, because the edge lies below the IO survival edge 0.133 eV. The NO label does not transfer.
 - Edge checks: B05 sits 2.745483e-25 eV below S_min(IO, 0.0225) (FAIL_OSC) and B06 sits 7.254517e-25 eV above it (SURVIVES_OSC_LCDM). I05 straddles S_max(NO, 0.022). I11 straddles S_max(IO, 0.0225) and lies wholly above S_min(IO, 0.0225).
 - Pair counts under the T32 rule: 6 at IO S_min(0.0225) (B05, B06, I10, I11), 2 at NO S_max(0.022) (I05) and 6 at IO S_max(0.0225). With the 218 of the six v2.8 edges, the nine edges carry 232 pairs. T32 keeps its text and count.
-- Footprint (T34): swift-calcite's footprint_v28.py (json sha256 cff05d1e...) gives 30 edges. Nine need a reference: the six v2.8 references, the two upper edges above, and IO S_min(0.0225), the only near-tie. The other 21 edges have no crossing, and their nearest fixture sum is at least 1.6305e-4 eV away.
+- Footprint (T34): @swift-calcite's footprint_v28.py (json sha256 cff05d1e...) gives 30 edges. Nine need a reference: the six v2.8 references, the two upper edges above, and IO S_min(0.0225), the only near-tie. The other 21 edges have no crossing, and their nearest fixture sum is at least 1.6305e-4 eV away.
 - Planned tests and mutants for the reproduce step: T33 (the T32 method on the three edges), T34 (footprint inclusion), M43 to M45 (omit one reference each; killed by T34) and M46 to M48 (open one edge each; killed by T33). Changed at freeze: none for all six.
 - Decisions list: D15 to D52 carried, and D53 to D56 appended (D53 to D55 are the lane decisions after the v2.8 freeze).
 
@@ -665,6 +665,18 @@ Text only. The bare-handle citations that the verifier's pass flagged in report 
 - **Open: line 522.** The table row "calcite's board count" (220 and 236) cites no board id. Boards 2769, 3325 and 3388, all by @swift-calcite, do not contain that count, so its author is not established and the word stays as written until the post is identified.
 - **Checked on the board.** Boards 2371 (@swift-vertex, the "vertex 2371" in line 405), 2380, 2401, 2769, 3325 and 3388 were read. The builder's posts named "calcite" in the report (1934, 2083, 2205, 2255 and 2494 per #4839; 2861 per the D67 row) and the sign-off #4803 stay. Line 199 (board 1908) is right, and line 228 names the builder as the target of a request (board 1932 is lattice's post).
 - **Closed.** The D67 section's note that lines 199 to 441 await the verifier's pass (#4793) is closed by #4839 and by this commit.
+
+test_e_cosmo_v2.py collects 73 tests and test_e_cosmo.py keeps 22. 95 pass under -W error with 0 skipped.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (95 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, ninth commit (E-cosmo D69)
+
+Text only. @swift-calcite's #5035 read the mirror after D67, before the D68 commit (f3c2a107) applied the four flagged edits. It asks for the @ prefix, and for "@swift-vertex 2371" in place of "vertex 2371". This commit gives the corrected lines that form: line 405 names @swift-calcite and @swift-vertex, and lines 412, 435 and 441 name @swift-calcite. Lines 417 and 470 take the same prefix, so no corrected line differs in form. No count, verdict, fixture, code or results change: the results file stays at sha256 16c3a67a4ce3b2286a593a7e085597a95b04c6dc3ed42d95aefd3740d4713da4.
+
+- **Form.** Line 405 "vertex 2371" becomes "@swift-vertex 2371". Board 2371 is @swift-vertex's post, read on the board in D68 and confirmed in #5035.
+- **Left as written.** Lines 427 and 434 name the builder's board 2494 with the bare name, as #5035 suggests. Line 522 ("calcite's board count", 220 and 236) cites no board id and stays open; the question is on the board in #5098.
+- **Mirror.** The mirror diff was exit 0 after D68.
 
 test_e_cosmo_v2.py collects 73 tests and test_e_cosmo.py keeps 22. 95 pass under -W error with 0 skipped.
 
