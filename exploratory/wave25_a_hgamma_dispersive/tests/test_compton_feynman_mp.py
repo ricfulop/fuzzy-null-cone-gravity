@@ -115,7 +115,11 @@ def test_constants_binary_exact():
     lits = [float(x) for x in re.findall(r"(?<![\w.])(\d+\.\d+(?:e-?\d+)?)", path_text)]
     assert lits, "literal scan found nothing"
     for x in consts + lits:
-        f = Fraction(x)
+        if isinstance(x, mp.mpf):  # D51: KAPPA, XI, BETA are mp; read the exact binary value
+            man, exp = x.man_exp
+            f = Fraction(int(man)) * Fraction(2) ** int(exp)
+        else:
+            f = Fraction(x)
         assert f.denominator & (f.denominator - 1) == 0 and f.denominator <= 2 ** 4, x
         assert abs(f.numerator) <= 2 ** 10, x
     assert "math." not in text and "float(" not in text  # no binary64 transcendental or cast survives
@@ -142,3 +146,34 @@ def test_ast_audit_clean_and_catches_injections():
         assert M.audit_constants(bad), inj
     ok = text.replace(anchor, "Ci = -1j * (2.5E-1 * 4) * (KAPPA / 2)")  # dyadic literal stays allowed
     assert M.audit_constants(ok) == []
+
+
+HELIX_2115 = ["KAPPA / 3", "KAPPA ** 0.5", "2 ** 0.5", "pow(KAPPA, 0.5)", "KAPPA / (1 + 2)",
+              '__import__("cmath").sqrt(2)', "numpy.sqrt(2)"]
+
+
+def test_constants_are_mp_and_helix_2115_forms_closed():
+    """@helix #2115 (D51): each of the 7 forms is either refused by the AST audit or, with KAPPA = mp.mpf(2), evaluates
+    exactly in mp (checked against the exact value at dps 60, where a binary64 fold would miss by ~1e-17)."""
+    mod, text = M.build()
+    assert all(isinstance(getattr(mod, k), mp.mpf) for k in ("KAPPA", "XI", "BETA"))
+    anchor = "Ci = -1j * (KAPPA / 2)"
+    caught, exact_ok = [], []
+    for inj in HELIX_2115:
+        if M.audit_constants(text.replace(anchor, f"Ci = -1j * ({inj}) * (KAPPA / 2)")):
+            caught.append(inj)
+            continue
+        with mp.workdps(60):
+            ns = {"KAPPA": mod.KAPPA, "mp": mp}
+            val = eval(inj, ns)  # noqa: S307 - fixed test strings only
+            exact = mp.mpf(2) / 3  # both non-refused forms equal 2/3
+            assert isinstance(val, mp.mpf) and abs(val - exact) < mp.mpf(10) ** -55, inj
+        exact_ok.append(inj)
+    assert sorted(caught + exact_ok) == sorted(HELIX_2115)
+    assert set(exact_ok) == {"KAPPA / 3", "KAPPA / (1 + 2)"}
+
+
+def test_float_constant_mutation_would_leak():
+    """Control: with the D51 SUBS removed, KAPPA / 3 folds in binary64 (the gap #2115 reported)."""
+    with mp.workdps(60):
+        assert abs(mp.mpf(2.0 / 3) - mp.mpf(2) / 3) > mp.mpf(10) ** -18

@@ -4,6 +4,7 @@ import os
 import random
 
 import mpmath as mp
+import pytest
 
 import contact_basis as CB
 import g0b_bcfw as B
@@ -30,7 +31,19 @@ def test_circle_residue_exact_on_simple_pole():
     assert abs(B.residue(f, z0, mp.mpf("1e-3"), N=8) - c) < mp.mpf(10) ** -25
 
 
+def _nodup(pairs):
+    keys = [k for k, _ in pairs]
+    if len(keys) != len(set(keys)):
+        raise ValueError(f"duplicate JSON key in {keys}")
+    return dict(pairs)
+
+
+def test_dup_key_hook_refuses():
+    with pytest.raises(ValueError, match="duplicate"):
+        json.loads('{"a": 1, "a": 2}', object_pairs_hook=_nodup)
+
+
 def test_stored_probe():
     with open(os.path.join(HERE, "results", "a3b_g0b_bcfw_probe.json")) as f:
-        d = json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+        d = json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)), object_pairs_hook=_nodup)
     assert d["pass_1e-20"] is True and mp.mpf(d["residue_times_minus8_over_cut_minus_1_abs"]) < mp.mpf(10) ** -20

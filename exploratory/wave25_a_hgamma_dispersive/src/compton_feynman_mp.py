@@ -23,6 +23,7 @@ SRC = os.path.join(HERE, "compton_feynman.py")
 
 SUBS = [
     ("dtype=complex", "dtype=object"),
+    ("KAPPA = 2.0\n", "KAPPA = mp.mpf(2)\n"), ("XI = 1.0 ", "XI = mp.mpf(1) "), ("BETA = 0.0 ", "BETA = mp.mpf(0) "),
     ("math.cos", "mp.cos"), ("math.sin", "mp.sin"), ("math.sqrt", "mp.sqrt"), ("math.pi", "mp.pi"),
     ("float(mp.binomial(0.5, n))", "mp.binomial(mp.mpf(1) / 2, n)"),
     ("tot = 0j", "tot = mp.mpc(0)"),
@@ -116,10 +117,15 @@ def path_text(text):
     return text[:i] + (text[j:] if j >= 0 else "")
 
 
+FORBIDDEN_NAMES = {"math", "float", "__import__", "pow", "cmath", "numpy", "eval", "exec", "complex"}
+
+
 def audit_constants(text):
     """AST audit of the amplitude path (D49, @helix #2054): every float/complex literal is dyadic with denominator
     <= 16; no division of two numeric literals (folds in binary64); np attributes only from NP_ALLOWED; the names
-    math and float are refused. Returns a list of problems (empty = clean)."""
+    math and float are refused. D51 (@helix #2115): any Div/Pow whose operands are literal-only subtrees, any
+    non-integer literal exponent, and the names in FORBIDDEN_NAMES are refused as well; the module constants
+    KAPPA, XI, BETA are mp by SUBS, so arithmetic on them runs in mp. Returns a list of problems (empty = clean)."""
     import ast
     from fractions import Fraction
 
@@ -128,6 +134,15 @@ def audit_constants(text):
 
     def numexpr(n):
         return num(n) or (isinstance(n, ast.UnaryOp) and num(n.operand))
+
+    def litonly(n):
+        if num(n):
+            return True
+        if isinstance(n, ast.UnaryOp):
+            return litonly(n.operand)
+        if isinstance(n, ast.BinOp):
+            return litonly(n.left) and litonly(n.right)
+        return False
 
     probs = []
     for n in ast.walk(ast.parse(path_text(text))):
@@ -138,7 +153,13 @@ def audit_constants(text):
                     probs.append(f"non-dyadic literal {n.value!r} at line {n.lineno}")
         if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Div) and numexpr(n.left) and numexpr(n.right):
             probs.append(f"numeric literal division at line {n.lineno}")
-        if isinstance(n, ast.Name) and n.id in ("math", "float"):
+        if isinstance(n, ast.BinOp) and isinstance(n.op, (ast.Div, ast.Pow)) and litonly(n.left) and litonly(n.right):
+            probs.append(f"literal-only {type(n.op).__name__} at line {n.lineno}")
+        if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Pow) and litonly(n.right):
+            e = n.right.value if num(n.right) else None
+            if not (isinstance(e, int) and not isinstance(e, bool)):
+                probs.append(f"non-integer literal exponent at line {n.lineno}")
+        if isinstance(n, ast.Name) and n.id in FORBIDDEN_NAMES:
             probs.append(f"forbidden name {n.id} at line {n.lineno}")
         if isinstance(n, ast.Attribute):
             chain, base = [], n
