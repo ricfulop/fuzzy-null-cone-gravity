@@ -34,6 +34,7 @@ AMEND04_SHA256 = "2c6d3d78c305a73028ab9bf0ca93a8f9db9053938846b9c854b34e676ec9f8
 AMEND05_SHA256 = "c4783f41d79516515f76fc6a7b9871b638335fabacece06475db6f3f35195814"
 AMEND06_SHA256 = "5f05871739a8d228fa018c55047d254b49b01a202c35574fa74ba4a14c3634ad"
 AMEND07_SHA256 = "f8555eff666872a7634c02a6025a0ee07b931c399aca8c398ec28ea493c29f74"
+AMEND08_SHA256 = "cb560cdb2009e2a0bdb91798feedfef9d8f8f43294454e3fc51186e89ee0cbb8"
 BANNED_TOKEN = bytes((111, 114, 120))
 SECURITY_TOKENS = (
     b"h" + b"f_",
@@ -52,6 +53,7 @@ PINNED_ARTIFACTS = (
     "design_gate_amendment_05.json",
     "design_gate_amendment_06.json",
     "design_gate_amendment_07.json",
+    "design_gate_amendment_08.json",
     "verdict.py",
     "verdict_guarded.py",
     "decisions.tsv",
@@ -258,7 +260,8 @@ def _check_frozen_13366863_immutability(*, root_dir: Path = HERE) -> bool:
     a5_sha = _sha256(root_dir / "design_gate_amendment_05.json")
     a6_sha = _sha256(root_dir / "design_gate_amendment_06.json")
     a7_sha = _sha256(root_dir / "design_gate_amendment_07.json")
-    amend7 = vg.load_json_strict(root_dir / "design_gate_amendment_07.json")
+    a8_sha = _sha256(root_dir / "design_gate_amendment_08.json")
+    amend8 = vg.load_json_strict(root_dir / "design_gate_amendment_08.json")
     vg_sha = _sha256(root_dir / "verdict_guarded.py")
     return (
         gate_sha == vg.FROZEN_GATE_SHA256
@@ -270,7 +273,8 @@ def _check_frozen_13366863_immutability(*, root_dir: Path = HERE) -> bool:
         and a5_sha == AMEND05_SHA256
         and a6_sha == AMEND06_SHA256
         and a7_sha == AMEND07_SHA256
-        and vg_sha == amend7["guarded_verdict_code"]["sha256"]
+        and a8_sha == AMEND08_SHA256
+        and vg_sha == amend8["guarded_verdict_code"]["sha256"]
     )
 
 
@@ -477,16 +481,37 @@ def _export_scheme_phys(ev_c3_grade: str, row: dict) -> dict:
 def build_handoff(
     *,
     write: bool = True,
+    c1_override: dict | None = None,
     c3_override: dict | None = None,
     c4_override: dict | None = None,
     c6_override: dict | None = None,
 ) -> dict:
-    c1 = vg.load_json_strict(HERE / "results" / "c1_results.json")
+    c1 = vg.load_json_strict(HERE / "results" / "c1_results.json") if c1_override is None else c1_override
     c2 = vg.load_json_strict(HERE / "results" / "c2_results.json")
     c3 = vg.load_json_strict(HERE / "results" / "c3_results.json") if c3_override is None else c3_override
     c4 = vg.load_json_strict(HERE / "results" / "c4_results.json") if c4_override is None else c4_override
     c5 = vg.load_json_strict(HERE / "results" / "c5_lean_status.json")
     c6 = compute_c6_measurement(mirror_diff_zero=True) if c6_override is None else c6_override
+
+    amend6 = vg.load_json_strict(HERE / "design_gate_amendment_06.json")
+    amend7 = vg.load_json_strict(HERE / "design_gate_amendment_07.json")
+    a6_ledgers = amend6["c4_blocker_ledger_updates"]
+    c4_ledgers_match_pinned = (
+        c4.get("open_link1_blockers_ledger") == a6_ledgers["open_link1_blockers_ledger"]
+        and c4.get("closed_link1_blockers_ledger") == a6_ledgers["closed_link1_blockers_ledger"]
+        and c4.get("a3b_hgamma_scope_verbatim") == a6_ledgers["a3b_hgamma_scope_verbatim"]
+        and c4.get("a3b_hgamma_confirmed_intake_summary") == amend7["a3b_hgamma_confirmed_intake_wording"]["intake_summary"]
+    )
+    # Derive L1-OPEN-04 closure LIVE from C1's dedicated ex2_intake_ok predicate & live provenance (#9595/#9606/#9609/#9646):
+    ex2_closure_verified = (c1.get("ex2_intake_ok") is True) and (c6.get("vendored_provenance_verified") is True)
+    raw_open_ids = [b["id"] for b in c4.get("open_link1_blockers_ledger", []) if isinstance(b, dict) and "id" in b]
+    raw_closed_ids = [b["id"] for b in c4.get("closed_link1_blockers_ledger", []) if isinstance(b, dict) and "id" in b]
+    if ex2_closure_verified:
+        derived_open_ids = raw_open_ids
+        derived_closed_ids = raw_closed_ids
+    else:
+        derived_closed_ids = [bid for bid in raw_closed_ids if bid != "L1-OPEN-04"]
+        derived_open_ids = raw_open_ids + ([] if "L1-OPEN-04" in raw_open_ids else ["L1-OPEN-04"])
 
     measurements = {"C1": c1, "C2": c2, "C3": c3, "C4": c4, "C5": c5, "C6": c6}
     ev = vg.evaluate_all_guarded(measurements)
@@ -506,6 +531,7 @@ def build_handoff(
         "amendment_05_sha256": _sha256(HERE / "design_gate_amendment_05.json"),
         "amendment_06_sha256": _sha256(HERE / "design_gate_amendment_06.json"),
         "amendment_07_sha256": _sha256(HERE / "design_gate_amendment_07.json"),
+        "amendment_08_sha256": _sha256(HERE / "design_gate_amendment_08.json"),
         "frozen_verdict_py_sha256": _sha256(HERE / "verdict.py"),
         "guarded_verdict_py_sha256": _sha256(HERE / "verdict_guarded.py"),
         "a5_verdict": ev["a5_verdict"],
@@ -571,8 +597,10 @@ def build_handoff(
             "pumice_3185_j0_4_upper_bound": c4["pumice_3185_j0_4_upper_bound"],
             "a3b_hgamma_scope_verbatim": c4["a3b_hgamma_scope_verbatim"],
             "a3b_hgamma_confirmed_intake_summary": c4["a3b_hgamma_confirmed_intake_summary"],
-            "open_blocker_ids": [b["id"] for b in c4["open_link1_blockers_ledger"]],
-            "closed_blocker_ids": [b["id"] for b in c4["closed_link1_blockers_ledger"]],
+            "ex2_closure_derived_from_c1_and_provenance": ex2_closure_verified,
+            "c4_ledgers_match_pinned_amendment_06_07": c4_ledgers_match_pinned,
+            "open_blocker_ids": derived_open_ids,
+            "closed_blocker_ids": derived_closed_ids,
         },
         "c5_lean_certificate": {
             "lean_file": c5["lean_file"],
@@ -615,17 +643,22 @@ def verify_handoff_payload(stored: dict, *, fresh: dict | None = None) -> list[s
         fresh = build_handoff(write=False)
 
     if not fresh.get("c6_hygiene_and_figures", {}).get("frozen_gate_13366863_unchanged", False):
-        mismatches.append("anchor_immutability_failed: frozen 13366863 or amendment 01-07 SHA mismatch (#3758)")
+        mismatches.append("anchor_immutability_failed: frozen 13366863 or amendment 01-08 SHA mismatch (#3758)")
     if fresh.get("c6_hygiene_and_figures", {}).get("vendored_provenance_verified") is not True:
         mismatches.append("vendored_provenance_verified_failed (#9530)")
     if fresh.get("c6_hygiene_and_figures", {}).get("vendored_provenance_count") != 29:
         mismatches.append("vendored_provenance_3way_check_failed (#3758)")
-    open_ids = set(fresh.get("c4_adversarial_and_blockers", {}).get("open_blocker_ids", []))
-    closed_ids = set(fresh.get("c4_adversarial_and_blockers", {}).get("closed_blocker_ids", []))
-    if not set(vg.REQUIRED_OPEN_BLOCKER_IDS).issubset(open_ids):
-        mismatches.append(f"missing_required_open_blockers:{sorted(set(vg.REQUIRED_OPEN_BLOCKER_IDS) - open_ids)} (#9520)")
-    if not set(vg.REQUIRED_CLOSED_BLOCKER_IDS).issubset(closed_ids):
-        mismatches.append(f"missing_required_closed_blockers:{sorted(set(vg.REQUIRED_CLOSED_BLOCKER_IDS) - closed_ids)} (#9520)")
+    c4_blk = fresh.get("c4_adversarial_and_blockers", {})
+    if c4_blk.get("ex2_closure_derived_from_c1_and_provenance") is not True:
+        mismatches.append("ex2_closure_derivation_failed (#9595/#9606/#9609/#9646)")
+    if c4_blk.get("c4_ledgers_match_pinned_amendment_06_07") is not True:
+        mismatches.append("c4_ledgers_mismatch_pinned_amendment_06_07 (#9609/#9646)")
+    open_ids = set(c4_blk.get("open_blocker_ids", []))
+    closed_ids = set(c4_blk.get("closed_blocker_ids", []))
+    if open_ids != set(vg.REQUIRED_OPEN_BLOCKER_IDS):
+        mismatches.append(f"open_blockers_mismatch:{sorted(open_ids)} != {list(vg.REQUIRED_OPEN_BLOCKER_IDS)} (#9520/#9609)")
+    if closed_ids != set(vg.REQUIRED_CLOSED_BLOCKER_IDS):
+        mismatches.append(f"closed_blockers_mismatch:{sorted(closed_ids)} != {list(vg.REQUIRED_CLOSED_BLOCKER_IDS)} (#9520/#9609)")
     if fresh.get("a5_verdict") == "A5-OBSTRUCTED":
         mismatches.append("live_recomputed_verdict_is_A5-OBSTRUCTED")
 

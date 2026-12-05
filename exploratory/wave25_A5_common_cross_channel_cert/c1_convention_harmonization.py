@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 from fractions import Fraction as Q
 import hashlib
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -38,7 +39,7 @@ if str(HERE) not in sys.path:
 
 import verdict_guarded as vg
 
-DEFAULT_SCRATCH = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+DEFAULT_SCRATCH = Path(os.environ["WAVE25_SCRATCH_DIR"]) if "WAVE25_SCRATCH_DIR" in os.environ else None
 PROVENANCE_DIR = HERE / "provenance"
 RESULTS_DIR = HERE / "results"
 QUARANTINED = ("c3c4dca", "a0a5f68", "417c8be")
@@ -449,7 +450,7 @@ def run_c1(check_live_scratch: Path | None = None, *, root_dir: Path = HERE) -> 
 
     all_pins_match_authorized = all(rec["matches_authorized_pin"] for rec in pin_records.values())
     out = {
-        "schema_version": "wave25-a5-c1-v3",
+        "schema_version": "wave25-a5-c1-v4",
         "gate": "C1",
         "upstream_pins_verified": core_verified,
         "upstream_pins_total": len(CORE_10_SLOTS),
@@ -460,6 +461,7 @@ def run_c1(check_live_scratch: Path | None = None, *, root_dir: Path = HERE) -> 
         "amend07_pins_verified": amend07_verified,
         "amend07_pins_total": len(AMEND07_3_SLOTS),
         "all_pins_match_frozen_or_promoted": all_pins_match_authorized and (actual_vend_names == expected_vend_names),
+        "ex2_intake_ok": ex2_intake_ok and pin_records["cipher_xa1_ex2_d07_reaudit_ledger"]["matches_authorized_pin"] and pin_records["vertex_xa1_ex2_d07_handoff"]["matches_authorized_pin"] and pin_records["cipher_xa1_ex2_d07_p5c"]["matches_authorized_pin"] and pin_records["cipher_xa1_ex2_d07_p5d"]["matches_authorized_pin"] and pin_records["cipher_xa1_ex2_d07_p5b"]["matches_authorized_pin"],
         "convention_contradiction_found": len(contradictions) > 0,
         "contradictions": contradictions,
         "beta_w_sourced_to_helix_xa4b_and_a4b": beta_w_attr_ok,

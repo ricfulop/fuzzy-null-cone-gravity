@@ -26,7 +26,7 @@
   "gate": "C4",
   "guarded_grade": {
     "grade": "CERTIFIED",
-    "reason": "all 27/27 cross-channel mutations killed and open Link 1 blockers disclosed"
+    "reason": "all 28/28 cross-channel mutations killed and open Link 1 blockers disclosed"
   },
   "link1_pass_forged": false,
   "mutation_battery": [
@@ -270,13 +270,22 @@
       "killed": true,
       "note": "Deleting L1-OPEN-01 (withheld h-gamma) or L1-OPEN-04 from C4 blocker ledgers OBSTRUCTS C4 & rebuilt handoff verification (#9520).",
       "observed_grade": "OBSTRUCTED",
-      "observed_reason": "required open Link 1 blocker(s) deleted from C4 ledger: ['L1-OPEN-01'] (#9520)",
+      "observed_reason": "open_link1_blockers_ledger IDs ['L1-INFO-06', 'L1-OPEN-02', 'L1-OPEN-03', 'L1-OPEN-05'] != required ['L1-OPEN-01', 'L1-OPEN-02', 'L1-OPEN-03', 'L1-OPEN-05', 'L1-INFO-06'] (#9520/#9609)",
       "target_gate": "C4"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M28_cipher_9595_coherent_ex2_content_controls",
+      "killed": true,
+      "note": "All 7 coherent-tamper Ex2 ledger/handoff content mutations (with matching manifest & Amd-06 pins) fail C1 content predicates (#9595).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "7/7 coherent-tamper Ex2 content controls (re-pinned in manifest & Amd-06) flip ex2_intake_ok=False & C1 OBSTRUCTED (#9595)",
+      "target_gate": "C1"
     }
   ],
   "mutation_escaped": false,
-  "mutations_passed": 27,
-  "mutations_total": 27,
+  "mutations_passed": 28,
+  "mutations_total": 28,
   "open_blockers_disclosed": true,
   "open_link1_blockers_ledger": [
     {

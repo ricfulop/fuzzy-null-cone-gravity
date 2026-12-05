@@ -228,6 +228,7 @@ def test_amendment_01_pins_and_frozen_immutability():
     amend5 = vg.load_json_strict(HERE / "design_gate_amendment_05.json")
     amend6 = vg.load_json_strict(HERE / "design_gate_amendment_06.json")
     amend7 = vg.load_json_strict(HERE / "design_gate_amendment_07.json")
+    amend8 = vg.load_json_strict(HERE / "design_gate_amendment_08.json")
     assert amend["amendment_id"] == "design_gate_amendment_01"
     assert amend2["amendment_id"] == "design_gate_amendment_02"
     assert amend3["amendment_id"] == "design_gate_amendment_03"
@@ -235,6 +236,7 @@ def test_amendment_01_pins_and_frozen_immutability():
     assert amend5["amendment_id"] == "design_gate_amendment_05"
     assert amend6["amendment_id"] == "design_gate_amendment_06"
     assert amend7["amendment_id"] == "design_gate_amendment_07"
+    assert amend8["amendment_id"] == "design_gate_amendment_08"
     assert amend["frozen_gate_untouched"]["frozen_files_edited"] is False
     assert amend2["frozen_gate_untouched"]["frozen_files_edited"] is False
     assert amend3["frozen_and_historical_files_untouched"]["frozen_files_edited"] is False
@@ -242,8 +244,9 @@ def test_amendment_01_pins_and_frozen_immutability():
     assert amend5["frozen_and_historical_files_untouched"]["frozen_files_edited"] is False
     assert amend6["frozen_and_historical_files_untouched"]["frozen_files_edited"] is False
     assert amend7["frozen_and_historical_files_untouched"]["frozen_files_edited"] is False
+    assert amend8["frozen_and_historical_files_untouched"]["frozen_files_edited"] is False
 
-    # Frozen 13366863 files AND historical Amendments 01..06 JSONs must remain byte-identical
+    # Frozen 13366863 files AND historical Amendments 01..07 JSONs must remain byte-identical
     gate_sha = hashlib.sha256((HERE / "design_gate.json").read_bytes()).hexdigest()
     verdict_sha = hashlib.sha256((HERE / "verdict.py").read_bytes()).hexdigest()
     amend1_sha = hashlib.sha256((HERE / "design_gate_amendment_01.json").read_bytes()).hexdigest()
@@ -252,6 +255,7 @@ def test_amendment_01_pins_and_frozen_immutability():
     amend4_sha = hashlib.sha256((HERE / "design_gate_amendment_04.json").read_bytes()).hexdigest()
     amend5_sha = hashlib.sha256((HERE / "design_gate_amendment_05.json").read_bytes()).hexdigest()
     amend6_sha = hashlib.sha256((HERE / "design_gate_amendment_06.json").read_bytes()).hexdigest()
+    amend7_sha = hashlib.sha256((HERE / "design_gate_amendment_07.json").read_bytes()).hexdigest()
     guarded_sha = hashlib.sha256((HERE / "verdict_guarded.py").read_bytes()).hexdigest()
 
     assert gate_sha == vg.FROZEN_GATE_SHA256 == amend["frozen_gate_untouched"]["design_gate_json_sha256"]
@@ -261,6 +265,7 @@ def test_amendment_01_pins_and_frozen_immutability():
     assert gate_sha == amend5["frozen_and_historical_files_untouched"]["design_gate_json_sha256"]
     assert gate_sha == amend6["frozen_and_historical_files_untouched"]["design_gate_json_sha256"]
     assert gate_sha == amend7["frozen_and_historical_files_untouched"]["design_gate_json_sha256"]
+    assert gate_sha == amend8["frozen_and_historical_files_untouched"]["design_gate_json_sha256"]
     assert verdict_sha == vg.FROZEN_VERDICT_SHA256 == amend["frozen_gate_untouched"]["verdict_py_sha256"]
     assert verdict_sha == amend2["frozen_gate_untouched"]["verdict_py_sha256"]
     assert verdict_sha == amend3["frozen_and_historical_files_untouched"]["verdict_py_sha256"]
@@ -268,28 +273,15 @@ def test_amendment_01_pins_and_frozen_immutability():
     assert verdict_sha == amend5["frozen_and_historical_files_untouched"]["verdict_py_sha256"]
     assert verdict_sha == amend6["frozen_and_historical_files_untouched"]["verdict_py_sha256"]
     assert verdict_sha == amend7["frozen_and_historical_files_untouched"]["verdict_py_sha256"]
-    assert amend1_sha == amend2["frozen_gate_untouched"]["design_gate_amendment_01_sha256"]
-    assert amend1_sha == amend3["frozen_and_historical_files_untouched"]["design_gate_amendment_01_sha256"]
-    assert amend1_sha == amend4["frozen_and_historical_files_untouched"]["design_gate_amendment_01_sha256"]
-    assert amend1_sha == amend5["frozen_and_historical_files_untouched"]["design_gate_amendment_01_sha256"]
-    assert amend1_sha == amend6["frozen_and_historical_files_untouched"]["design_gate_amendment_01_sha256"]
-    assert amend1_sha == amend7["frozen_and_historical_files_untouched"]["design_gate_amendment_01_sha256"]
-    assert amend2_sha == amend3["frozen_and_historical_files_untouched"]["design_gate_amendment_02_sha256"]
-    assert amend2_sha == amend4["frozen_and_historical_files_untouched"]["design_gate_amendment_02_sha256"]
-    assert amend2_sha == amend5["frozen_and_historical_files_untouched"]["design_gate_amendment_02_sha256"]
-    assert amend2_sha == amend6["frozen_and_historical_files_untouched"]["design_gate_amendment_02_sha256"]
-    assert amend2_sha == amend7["frozen_and_historical_files_untouched"]["design_gate_amendment_02_sha256"]
-    assert amend3_sha == amend4["frozen_and_historical_files_untouched"]["design_gate_amendment_03_sha256"]
-    assert amend3_sha == amend5["frozen_and_historical_files_untouched"]["design_gate_amendment_03_sha256"]
-    assert amend3_sha == amend6["frozen_and_historical_files_untouched"]["design_gate_amendment_03_sha256"]
-    assert amend3_sha == amend7["frozen_and_historical_files_untouched"]["design_gate_amendment_03_sha256"]
-    assert amend4_sha == amend5["frozen_and_historical_files_untouched"]["design_gate_amendment_04_sha256"]
-    assert amend4_sha == amend6["frozen_and_historical_files_untouched"]["design_gate_amendment_04_sha256"]
-    assert amend4_sha == amend7["frozen_and_historical_files_untouched"]["design_gate_amendment_04_sha256"]
-    assert amend5_sha == amend6["frozen_and_historical_files_untouched"]["design_gate_amendment_05_sha256"]
-    assert amend5_sha == amend7["frozen_and_historical_files_untouched"]["design_gate_amendment_05_sha256"]
-    assert amend6_sha == amend7["frozen_and_historical_files_untouched"]["design_gate_amendment_06_sha256"]
-    assert guarded_sha == amend7["guarded_verdict_code"]["sha256"]
+    assert verdict_sha == amend8["frozen_and_historical_files_untouched"]["verdict_py_sha256"]
+    assert amend1_sha == amend8["frozen_and_historical_files_untouched"]["design_gate_amendment_01_sha256"]
+    assert amend2_sha == amend8["frozen_and_historical_files_untouched"]["design_gate_amendment_02_sha256"]
+    assert amend3_sha == amend8["frozen_and_historical_files_untouched"]["design_gate_amendment_03_sha256"]
+    assert amend4_sha == amend8["frozen_and_historical_files_untouched"]["design_gate_amendment_04_sha256"]
+    assert amend5_sha == amend8["frozen_and_historical_files_untouched"]["design_gate_amendment_05_sha256"]
+    assert amend6_sha == amend8["frozen_and_historical_files_untouched"]["design_gate_amendment_06_sha256"]
+    assert amend7_sha == amend8["frozen_and_historical_files_untouched"]["design_gate_amendment_07_sha256"]
+    assert guarded_sha == amend8["guarded_verdict_code"]["sha256"]
     assert set(vg.PINNED_PENDING_CHANNEL_CERTS.keys()) == set(vg.PENDING_IMPACT_CAP_KEYS)
     assert vg.PINNED_PENDING_CHANNEL_CERTS["hpsi_u1_ir_control"]["sha256"] == vg.A3G_HANDOFF_SHA256
     assert vg.PINNED_PENDING_CHANNEL_CERTS["hh_a2b_dd_corridor"]["sha256"] == vg.A2D_HANDOFF_SHA256

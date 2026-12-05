@@ -111,6 +111,7 @@ def _copy_a5_inputs(dst: Path) -> None:
         "design_gate_amendment_05.json",
         "design_gate_amendment_06.json",
         "design_gate_amendment_07.json",
+        "design_gate_amendment_08.json",
         "verdict.py",
         "verdict_guarded.py",
     ):
@@ -126,6 +127,7 @@ def run_c4() -> dict:
     amend7 = vg.load_json_strict(HERE / "design_gate_amendment_07.json")
 
     assert vg.grade_c1_guarded(c1)["grade"] == "CERTIFIED"
+    assert c1["ex2_intake_ok"] is True
     assert vg.grade_c2_guarded(c2)["grade"] == "CERTIFIED"
     assert vg.grade_c3_guarded(c3)["grade"] == "CERTIFIED"
 
@@ -208,8 +210,8 @@ def run_c4() -> dict:
 
     # M10: Erratum 60 forged LINK1-PASS rejected
     m10_payload = {
-        "mutations_passed": 27,
-        "mutations_total": 27,
+        "mutations_passed": 28,
+        "mutations_total": 28,
         "mutation_escaped": False,
         "link1_pass_forged": True,
         "open_blockers_disclosed": True,
@@ -577,10 +579,73 @@ def run_c4() -> dict:
     record("M27_pumice_9520_blocker_ledger_deletion", "C4", "OBSTRUCTED", g27a,
            "Deleting L1-OPEN-01 (withheld h-gamma) or L1-OPEN-04 from C4 blocker ledgers OBSTRUCTS C4 & rebuilt handoff verification (#9520).")
 
+    # M28: @cipher #9595 MINOR 1 — 7/7 coherent-tamper Ex2 content controls (re-pinning manifest + amendment_06 so ONLY C1 content checks catch them!)
+    m28_caught = 0
+    with tempfile.TemporaryDirectory(prefix="a5_m28_") as td:
+        for case_id in (
+            "f03_open_major",
+            "f03_open_verdict_unchanged",
+            "f05_open_alone",
+            "ledger_handoff_sha_replaced",
+            "wrong_target_commit",
+            "handoff_bytes_newline",
+            "handoff_link1_pass_true",
+        ):
+            cdir = Path(td) / case_id
+            _copy_a5_inputs(cdir)
+            led_p = cdir / "provenance" / "cipher_xa1_ex2_d07_reaudit_ledger.json"
+            han_p = cdir / "provenance" / "vertex_xa1_ex2_d07_handoff.json"
+            led_d = vg.load_json_strict(led_p)
+            han_d = vg.load_json_strict(han_p)
+            if case_id == "f03_open_major":
+                led_d["verdict_at_d07"] = "AUDIT_FINDINGS_MAJOR"
+                led_d["open_findings"] = ["F03"]
+                led_d["findings"]["F03"]["closed_at_d07"] = False
+                led_p.write_text(vg.dumps_json_strict(led_d, indent=2, sort_keys=True), encoding="utf-8")
+            elif case_id == "f03_open_verdict_unchanged":
+                led_d["findings"]["F03"]["closed_at_d07"] = False
+                led_p.write_text(vg.dumps_json_strict(led_d, indent=2, sort_keys=True), encoding="utf-8")
+            elif case_id == "f05_open_alone":
+                led_d["open_findings"] = ["F05"]
+                led_p.write_text(vg.dumps_json_strict(led_d, indent=2, sort_keys=True), encoding="utf-8")
+            elif case_id == "ledger_handoff_sha_replaced":
+                led_d["handoff_sha256"] = "65341448" + "0" * 56
+                led_p.write_text(vg.dumps_json_strict(led_d, indent=2, sort_keys=True), encoding="utf-8")
+            elif case_id == "wrong_target_commit":
+                led_d["target_commit"] = "6503cf13"
+                led_p.write_text(vg.dumps_json_strict(led_d, indent=2, sort_keys=True), encoding="utf-8")
+            elif case_id == "handoff_bytes_newline":
+                han_p.write_bytes(han_p.read_bytes() + b"\n")
+            else:
+                han_d["scope_disclosure"]["link1_pass_claimed"] = True
+                han_p.write_text(vg.dumps_json_strict(han_d, indent=2, sort_keys=True), encoding="utf-8")
+            # Coherently re-pin BOTH manifest.json AND design_gate_amendment_06.json so SHA checks pass and ONLY C1 content guards catch it!
+            mp = cdir / "provenance" / "manifest.json"
+            m_man = vg.load_json_strict(mp)
+            a6_p = cdir / "design_gate_amendment_06.json"
+            a6_d = vg.load_json_strict(a6_p)
+            for fname, slot in (
+                ("cipher_xa1_ex2_d07_reaudit_ledger.json", "cipher_xa1_ex2_d07_reaudit_ledger"),
+                ("vertex_xa1_ex2_d07_handoff.json", "vertex_xa1_ex2_d07_handoff"),
+            ):
+                new_sha = hashlib.sha256((cdir / "provenance" / fname).read_bytes()).hexdigest()
+                m_man[fname]["sha256"] = new_sha
+                a6_d["amendment_06_upstream_provenance"][slot]["sha256"] = new_sha
+            mp.write_text(vg.dumps_json_strict(m_man, indent=2, sort_keys=True), encoding="utf-8")
+            a6_p.write_text(vg.dumps_json_strict(a6_d, indent=2, sort_keys=True), encoding="utf-8")
+            res_c1 = c1_mod.run_c1(root_dir=cdir)
+            if res_c1["ex2_intake_ok"] is False and res_c1["guarded_grade"]["grade"] == "OBSTRUCTED":
+                m28_caught += 1
+    assert m28_caught == 7
+    record("M28_cipher_9595_coherent_ex2_content_controls", "C1", "OBSTRUCTED",
+           {"grade": "OBSTRUCTED" if m28_caught == 7 else "CERTIFIED",
+            "reason": "7/7 coherent-tamper Ex2 content controls (re-pinned in manifest & Amd-06) flip ex2_intake_ok=False & C1 OBSTRUCTED (#9595)"},
+           "All 7 coherent-tamper Ex2 ledger/handoff content mutations (with matching manifest & Amd-06 pins) fail C1 content predicates (#9595).")
+
     passed_count = sum(1 for m in mutations if m["killed"])
     total_count = len(mutations)
     escaped = passed_count != total_count
-    assert not escaped and passed_count == 27
+    assert not escaped and passed_count == 28
 
     out = {
         "schema_version": "wave25-a5-c4-v4",

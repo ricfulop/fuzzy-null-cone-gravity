@@ -13,6 +13,7 @@ import hashlib
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -23,7 +24,18 @@ if str(HERE) not in sys.path:
 
 import verdict_guarded as vg
 
-LEAN_BIN = Path("/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean")
+
+def _resolve_lean_bin() -> Path:
+    if "LEAN_BIN" in os.environ:
+        return Path(os.environ["LEAN_BIN"])
+    default_elan = Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.36.0" / "bin" / "lean"
+    if default_elan.is_file():
+        return default_elan
+    found = shutil.which("lean")
+    return Path(found) if found else default_elan
+
+
+LEAN_BIN = _resolve_lean_bin()
 LEAN_FILE = HERE / "lean" / "CommonCrossChannel.lean"
 RESULTS_DIR = HERE / "results"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}

@@ -59,6 +59,7 @@ def test_live_c1_through_c6_physics_and_math_assertions():
         and c1["amend07_pins_verified"] == 3
     )
     assert c1["all_pins_match_frozen_or_promoted"] is True
+    assert c1["ex2_intake_ok"] is True
     assert c1["planck_8pi_checks"]["xa1_ex2_d07_blob_sha_matched"] is True
     assert c1["planck_8pi_checks"]["xa1_ex2_d07_p5_supporting_records_verified"] is True
     assert c1["harmonized_beta_table_L_MP_per_alpha_pi_m2"]["complex_scalar"]["L_MP"] == "-1/720"
@@ -105,9 +106,9 @@ def test_live_c1_through_c6_physics_and_math_assertions():
     assert c3["rn_wgc_mostly_plus_audit"]["extremality_shift_strictly_positive"] is True
     assert c3["rn_wgc_mostly_plus_audit"]["log10_hierarchy_ratio"] > 42.0
 
-    # C4 checks: 27/27 mutations killed, -95/256, -49/32, -39407/99225, and data-driven blocker ledgers
+    # C4 checks: 28/28 mutations killed, -95/256, -49/32, -39407/99225, and data-driven blocker ledgers
     c4 = res["C4"]
-    assert c4["mutations_passed"] == 27 and c4["mutations_total"] == 27
+    assert c4["mutations_passed"] == 28 and c4["mutations_total"] == 28
     assert c4["pumice_counterexample_det"] == "-95/256"
     assert c4["pumice_3x3_counterexample_det"] == "-49/32"
     assert c4["pumice_3185_j0_4_upper_bound"] == "-39407/99225"
@@ -299,6 +300,7 @@ def test_c1_helix_3419_two_file_swap_and_c3_pumice_3185_upstream_fail_closed(tmp
             "design_gate_amendment_05.json",
             "design_gate_amendment_06.json",
             "design_gate_amendment_07.json",
+            "design_gate_amendment_08.json",
             "verdict.py",
             "verdict_guarded.py",
         ):
@@ -418,6 +420,7 @@ def test_amendment_07_role_binding_trailing_row_and_p5d_self_consistency(tmp_pat
             "design_gate_amendment_05.json",
             "design_gate_amendment_06.json",
             "design_gate_amendment_07.json",
+            "design_gate_amendment_08.json",
             "verdict.py",
             "verdict_guarded.py",
         ):
@@ -459,3 +462,37 @@ def test_amendment_07_role_binding_trailing_row_and_p5d_self_consistency(tmp_pat
     p5d_p.write_text(vg.dumps_json_strict(p5d_d, indent=2, sort_keys=True), encoding="utf-8")
     assert reproduce._check_vendored_provenance(root_dir=c3)[0] is False
     assert c1_mod.run_c1(root_dir=c3)["guarded_grade"]["grade"] == "OBSTRUCTED"
+
+
+def test_amendment_08_live_ex2_closure_pumice_9609_and_no_host_paths():
+    """Closes @cipher #9595, @calcite #9606, @pumice #9609 (all 6 controls), & @swift-quasar #9646."""
+    base = _load_all_results()
+
+    # Control 1 (#9606 / #9609 / #9595 / #9646): pristine C4 + failed C1 ex2_intake_ok MUST NOT emit L1-OPEN-04 as closed!
+    c1_bad_ex2 = deepcopy(base["C1"])
+    c1_bad_ex2["ex2_intake_ok"] = False
+    rebuilt_ex2 = reproduce.build_handoff(write=False, c1_override=c1_bad_ex2)
+    assert "L1-OPEN-04" not in rebuilt_ex2["c4_adversarial_and_blockers"]["closed_blocker_ids"]
+    assert "L1-OPEN-04" in rebuilt_ex2["c4_adversarial_and_blockers"]["open_blocker_ids"]
+    assert rebuilt_ex2["c4_adversarial_and_blockers"]["ex2_closure_derived_from_c1_and_provenance"] is False
+    assert reproduce.verify_handoff_payload(rebuilt_ex2, fresh=rebuilt_ex2)
+
+    # Controls 2-6 (#9609): missing hgamma, missing Ex2, duplicate Ex2, false hgamma status, altered hgamma wording
+    def _check_c4_tamper(mut_fn):
+        m4 = deepcopy(base["C4"])
+        mut_fn(m4)
+        rebuilt = reproduce.build_handoff(write=False, c4_override=m4)
+        assert rebuilt["gate_grades"]["C4"] == "OBSTRUCTED"
+        assert rebuilt["c4_adversarial_and_blockers"]["c4_ledgers_match_pinned_amendment_06_07"] is False
+        assert reproduce.verify_handoff_payload(rebuilt, fresh=rebuilt)
+
+    _check_c4_tamper(lambda m: m.__setitem__("open_link1_blockers_ledger", [b for b in m["open_link1_blockers_ledger"] if b["id"] != "L1-OPEN-01"]))
+    _check_c4_tamper(lambda m: m.__setitem__("closed_link1_blockers_ledger", [b for b in m["closed_link1_blockers_ledger"] if b["id"] != "L1-OPEN-04"]))
+    _check_c4_tamper(lambda m: m["closed_link1_blockers_ledger"].append(deepcopy(m["closed_link1_blockers_ledger"][0])))
+    _check_c4_tamper(lambda m: m["open_link1_blockers_ledger"][0].__setitem__("status", "CLOSED_GRANTED"))
+    _check_c4_tamper(lambda m: m.__setitem__("a3b_hgamma_scope_verbatim", "altered wording"))
+
+    # Zero hardcoded macOS home-directory host paths anywhere in A5 Python files (#9646)
+    host_prefix = "/" + "Users/"
+    for pyf in sorted(HERE.glob("*.py")):
+        assert host_prefix not in pyf.read_text(encoding="utf-8"), f"Hardcoded host path in {pyf.name}"

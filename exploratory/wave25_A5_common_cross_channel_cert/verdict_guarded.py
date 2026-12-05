@@ -208,6 +208,10 @@ MIN_AMEND07_PINS = 3
 MIN_GUARDED_MUTATIONS = 10
 REQUIRED_OPEN_BLOCKER_IDS = ("L1-OPEN-01", "L1-OPEN-02", "L1-OPEN-03", "L1-OPEN-05", "L1-INFO-06")
 REQUIRED_CLOSED_BLOCKER_IDS = ("L1-OPEN-04", "L1-OPEN-07")
+REQUIRED_A3B_HGAMMA_SCOPE_VERBATIM = (
+    "not vendored (A3b G0b closed D97 a00d0e65; G1 structure PASS D41; G2-G3 open; gate dual-key with @cipher not granted)"
+)
+REQUIRED_A3B_HGAMMA_STATUS = "OPEN_G2_G3_AND_DUAL_KEY_NOT_GRANTED"
 PUMICE_COUNTEREXAMPLE_DET = Q(-95, 256)
 PUMICE_3X3_COUNTEREXAMPLE_DET = Q(-49, 32)
 PUMICE_3185_J0_4_UPPER = Q(-39407, 99225)
@@ -952,34 +956,47 @@ def grade_c4_guarded(m: dict | None) -> dict:
         if m.get(flag) is not True:
             missing.append(flag)
 
-    # Enforce open/closed Link 1 blocker ledger integrity (closes @pumice #9520 rebuilt-deletion bypass):
+    # Enforce open/closed Link 1 blocker ledger integrity (closes @pumice #9520/#9609 & @swift-quasar #9646):
     if "open_link1_blockers_ledger" in m:
         ob = m["open_link1_blockers_ledger"]
         if not isinstance(ob, list) or not all(isinstance(row, dict) for row in ob):
             return _res("OBSTRUCTED", "open_link1_blockers_ledger must be a list of dicts (#9520)")
+        ob_ids_list = [row.get("id") for row in ob]
+        if len(ob_ids_list) != len(set(ob_ids_list)):
+            return _res("OBSTRUCTED", "duplicate blocker id in open_link1_blockers_ledger (#9609)")
         ob_by_id = {row.get("id"): row for row in ob}
-        missing_open = [bid for bid in REQUIRED_OPEN_BLOCKER_IDS if bid not in ob_by_id]
-        if missing_open:
+        if set(ob_by_id.keys()) != set(REQUIRED_OPEN_BLOCKER_IDS):
             return _res(
                 "OBSTRUCTED",
-                f"required open Link 1 blocker(s) deleted from C4 ledger: {missing_open} (#9520)",
+                f"open_link1_blockers_ledger IDs {sorted(ob_by_id.keys())} != required {list(REQUIRED_OPEN_BLOCKER_IDS)} (#9520/#9609)",
+            )
+        if ob_by_id["L1-OPEN-01"].get("status") != REQUIRED_A3B_HGAMMA_STATUS:
+            return _res(
+                "OBSTRUCTED",
+                f"L1-OPEN-01 status {ob_by_id['L1-OPEN-01'].get('status')!r} != {REQUIRED_A3B_HGAMMA_STATUS!r} (#9609)",
             )
         hgamma_desc = str(ob_by_id["L1-OPEN-01"].get("description", ""))
-        if "G2-G3 open" not in hgamma_desc or ("not granted" not in hgamma_desc and "withheld" not in hgamma_desc):
+        if REQUIRED_A3B_HGAMMA_SCOPE_VERBATIM not in hgamma_desc:
             return _res(
                 "OBSTRUCTED",
-                "L1-OPEN-01 description must preserve G2-G3 open and withheld/not-granted h-gamma dual-key scope (#9409/#9415/#9520)",
+                "L1-OPEN-01 description must carry verbatim @photon #9064 h-gamma scope string (#9409/#9415/#9609)",
             )
+    if "a3b_hgamma_scope_verbatim" in m and m["a3b_hgamma_scope_verbatim"] != REQUIRED_A3B_HGAMMA_SCOPE_VERBATIM:
+        return _res(
+            "OBSTRUCTED",
+            "a3b_hgamma_scope_verbatim deviates from verbatim @photon #9064 string (#9609)",
+        )
     if "closed_link1_blockers_ledger" in m:
         cb = m["closed_link1_blockers_ledger"]
         if not isinstance(cb, list) or not all(isinstance(row, dict) for row in cb):
             return _res("OBSTRUCTED", "closed_link1_blockers_ledger must be a list of dicts (#9520)")
-        cb_ids = {row.get("id") for row in cb}
-        missing_closed = [bid for bid in REQUIRED_CLOSED_BLOCKER_IDS if bid not in cb_ids]
-        if missing_closed:
+        cb_ids_list = [row.get("id") for row in cb]
+        if len(cb_ids_list) != len(set(cb_ids_list)):
+            return _res("OBSTRUCTED", "duplicate blocker id in closed_link1_blockers_ledger (#9609)")
+        if set(cb_ids_list) != set(REQUIRED_CLOSED_BLOCKER_IDS):
             return _res(
                 "OBSTRUCTED",
-                f"required closed Link 1 blocker record(s) deleted from C4 ledger: {missing_closed} (#9520)",
+                f"closed_link1_blockers_ledger IDs {sorted(set(cb_ids_list))} != required {list(REQUIRED_CLOSED_BLOCKER_IDS)} (#9520/#9609)",
             )
 
     if missing:
@@ -1084,7 +1101,7 @@ def evaluate_all_guarded(
         slot_status = "PARTIAL"
 
     return {
-        "amendment": "design_gate_amendment_07",
+        "amendment": "design_gate_amendment_08",
         "grades": grades,
         "frozen_base_verdict": frozen_base_verdict,
         "a5_verdict": a5_verdict,
