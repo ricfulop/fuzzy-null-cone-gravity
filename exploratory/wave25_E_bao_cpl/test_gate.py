@@ -1690,9 +1690,38 @@ def test_a16_is_recorded_before_the_g2c_fit_and_completes_a15():
     assert len(a16) == 1
     assert a16[0]["pre_grid"] is True and a16[0]["before_calibration_fit"] is True
     assert set(a16[0]["amends"]) == {"calibration_targets.G2c", "gates.G2c"}
-    assert amendments[-1]["id"] == "A16"
+    ids = [a["id"] for a in amendments]
+    assert ids.index("A17") == ids.index("A16") + 1
     assert "A16 was made after the G2a and G2b fits" in d["freeze_note"]
     rows = [line.split("\t") for line in (HERE / "decisions.tsv").read_text(encoding="utf-8").splitlines()]
     assert all(len(row) == 5 for row in rows)
-    assert rows[-1][0] == "A16" and rows[-1][4] == "AMENDMENT"
-    assert "A08 to A16" in (HERE / "report.md").read_text(encoding="utf-8")
+    assert any(row[0] == "A16" and row[4] == "AMENDMENT" for row in rows)
+    assert "A16, correction and completion of the G2c record of A15" in (HERE / "report.md").read_text(encoding="utf-8")
+
+
+# --- A17: settlement of the G2c contract, recorded before the G2c fit. G2a and G2b are unchanged. -----------------
+
+def test_a17_is_recorded_before_the_g2c_fit_and_settles_the_g2c_contract():
+    d = _design()
+    amendments = d["amendments"]
+    ids = [a["id"] for a in amendments]
+    a17 = [a for a in amendments if a["id"] == "A17"]
+    assert len(a17) == 1
+    assert a17[0]["pre_grid"] is True and a17[0]["before_calibration_fit"] is True
+    assert set(a17[0]["amends"]) == {"calibration_targets.G2c", "gates.G2c"}
+    assert ids.index("A17") == ids.index("A16") + 1
+    assert amendments[-1]["id"] == "A17"
+    assert "A17 was made after the G2a and G2b fits and before any G2c fit" in d["freeze_note"]
+    rows = [line.split("\t") for line in (HERE / "decisions.tsv").read_text(encoding="utf-8").splitlines()]
+    assert all(len(row) == 5 for row in rows)
+    assert rows[-1][0] == "A17" and rows[-1][4] == "AMENDMENT"
+    report = (HERE / "report.md").read_text(encoding="utf-8")
+    assert "with seventeen pre-grid amendments" in report
+    assert "A08 to A17" in report
+    assert "A17, settlement of the G2c contract before the fit" in report
+
+
+def test_a17_the_window_endpoints_are_the_binary64_values_of_g2c_window():
+    lo, hi = gate.g2c_window(_design())
+    assert (lo, hi) == (4.6264239967849425, 5.048501630480656)
+    assert lo < hi
