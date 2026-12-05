@@ -2,7 +2,7 @@
 
 ## Verdict
 
-**HOLD for a physical propagation claim; VERIFIED_PASS for the exact synthetic isotropic-control identities.** This turn freezes a method preflight only. It launches no matrix-model run and makes no Link 2 PASS claim.
+**HOLD for a physical propagation claim; VERIFIED_PASS for the fixed-plane geometry-diagnostic contract and its exact synthetic controls.** This update freezes Q(p), the six-point diagnostic grid, and the pilot export schema. It launches no matrix-model run and makes no Link 2 PASS claim.
 
 ## Severity tally
 
@@ -14,7 +14,9 @@
 
 ## Scope and provenance
 
-The branch starts from the current `origin/main` baseline `70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca`. The target remains the real-Hermitian, Euclidean, D=10, unpolarized, massless full-phase IKKT model. Wave 24 Track 24I is an unaudited reference, and X24I is the owner of that audit; its sampling and sign estimates are not repeated here. <file path="artifacts/wave24-track24i-ikkt-unpolarized-reweighting-preflight-2026-12-04/design_gate.json" />
+The branch starts from current `origin/main` baseline `70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca`. The target remains real-Hermitian, Euclidean, D=10, unpolarized, massless full-phase IKKT. Wave 24 Track 24I is an unaudited reference; X24I owns that audit, and this lane does not repeat its sampling. <file path="artifacts/wave24-track24i-ikkt-unpolarized-reweighting-preflight-2026-12-04/design_gate.json" />
+
+The finite-momentum tensor geometry insertion and exact controls were first developed in Nickel's D4 artifact; this commit aligns the local lane contract to that source and to the D4c export amendment in the SU(5) pilot. <file path="artifacts/wave25_D_nickel_quadrupole/report.md" />
 
 The lane applies the binding separation between finite-N polarized benchmarks and full-phase unpolarized IKKT, and the rule against treating limited checks as evidence of complete gravitational consistency. It also respects the distinct Euclidean massless model rather than interpreting polarized `Omega -> 0` behavior as that model. <file path="artifacts/wave24-briefs-2026-12-04/COMMON_ADDENDUM.md" />
 
@@ -34,7 +36,19 @@ where
 
 $$P^{(2)}_{ij,k\ell}=\tfrac12(\delta_{ik}\delta_{j\ell}+\delta_{i\ell}\delta_{jk})-\tfrac13\delta_{ij}\delta_{k\ell}.$$
 
-Thus any orthonormal STF component basis has equal covariance `2/[3(3d+2)]`; for SU(2), SU(3), and SU(4), the coefficients are respectively `2/33`, `1/39`, and `2/141`. The Python control checks the exact projector trace (5), idempotence, and those rational coefficients. The pure-`Init` Lean file checks five explicit symmetric-traceless basis elements and the scaled projector action. These are finite algebraic controls only; they do not formalize the sphere integral or the IKKT measure. <file path="exploratory/wave25_D4_quadrupole_preflight/quadrupole_control.py" /> <file path="exploratory/wave25_D4_quadrupole_preflight/spin2_projector.lean" />
+As an auxiliary projector check, a fixed-radius sphere in `R^(3d)`, `d=N^2-1`, gives equal normalized STF component covariance `2/[3(3d+2)]`, namely `2/33`, `1/39`, and `2/141` for SU(2–4). The Python control checks this identity plus projector trace and idempotence; the pure-`Init` Lean file checks five explicit STF basis elements and the scaled projector action. This is a separate algebraic test fixture. The primary D4 orientation control uses rank-one ten-dimensional directions and gives connected `C(0)=1/12`; the two controls have different sample spaces and must not be conflated. <file path="exploratory/wave25_D4_quadrupole_preflight/quadrupole_control.py" /> <file path="exploratory/wave25_D4_quadrupole_preflight/spin2_projector.lean" /> <file path="artifacts/wave25_D_nickel_quadrupole/report.md" />
+
+## Frozen finite-momentum geometry diagnostic
+
+For ten traceless Hermitian matrices, freeze `R^2 = sum_mu Tr(A_mu^2)/N` and `X_mu=A_mu/R`. Use the reproducible Euclidean four-plane `(0,1,2,3)`, with transverse labels `a,b in {0,1,2}` and momentum axis `3`:
+
+$$W_{ab}(p)=\frac{1}{2N}\operatorname{Tr}\!\left(e^{ipX_3}\{X_a,X_b\}\right),\qquad Q_{ab}(p)=W_{ab}(p)-\frac{\delta_{ab}}{3}\sum_{c=0}^2W_{cc}(p).$$
+
+For real `p`, `Q(-p)=Q(p)^dagger`. Freeze the dimensionless grid `p=[0, 0.25, 0.5, 1, 2, 4]`. The values are conjugate to radius-normalized `X_3`; they are not physical momenta until an N-matched emergent-coordinate conversion is derived. The fixed axes make the export reproducible and carry no claim of dynamical 3+1D emergence.
+
+For each common full-phase weight `w`, store the anchored phase and six upper-triangle complex entries of `Q(p)` at each grid point: 37 complex128 values per row. Retain global sweep IDs; after burn-in, set the per-start block length to `B=max(50, ceil(20*tau_max))` measurements, with `tau_max` the largest integrated autocorrelation time for that start. Assign block IDs only during final aggregation. For each `(N,start,block,p)`, export `D=sum w`, `U_plus=sum w Q(p)`, `U_minus=sum w Q(-p)`, and `M=sum w tr[Q(-p)Q(p)]`, with each complex value encoded `[Re,Im]`. Pool sums across synchronized blocks before forming `C(p)=M/D-tr(U_minus U_plus)/D^2`; do not average per-block ratios.
+
+The exporter control has two one-row blocks at `p=0.25`, with `H=diag(1/2,-1/2,0)` and `(w,Q_plus,Q_minus)=(1,0,0)` and `(i,iH,-iH)`. It gives `D=1+i`, `U_plus=-H`, `U_minus=H`, `M=i/2`, and pooled `C=1/4`. Conjugating the plus mean in place of using the separately weighted minus mean gives `i/4` and is a required failing control. The prior commuting-pair exact control uses `p*=5*pi*sqrt(25/2)/8`, outside the six-point grid; its `C(p*)=3456/390625` remains a separate fixture, not a production-grid datum. <file path="artifacts/wave25_D_nickel_quadrupole/report.md" />
 
 ## Why the zero mode is a hard stop for propagation claims
 
@@ -46,11 +60,11 @@ The literature also makes background dependence central: the one-loop emergent-g
 
 ## Future gate, not run in this lane
 
-The next observable campaign remains blocked until it freezes (1) an unregulated, dynamical 3+1D coordinate map; (2) a gauge-invariant tensor insertion including its ordering and normalization; and (3) a corresponding Ward-identity check. If those are established, the minimum candidate is a connected TT correlator on nonzero physical momentum shells with a held-out shell, scalar/vector leakage controls, independent full-phase uncertainty estimates, and N/window stability. A Euclidean pole candidate still needs a justified continuation before being called real-time propagation.
+The geometric insertion and its export schema are now frozen. Physical interpretation remains blocked on (1) an unregulated, dynamical 3+1D coordinate map; (2) a separately derived gravitational source, including any fermion insertions; (3) the unprojected Ward identity and contact terms; and (4) a physical momentum and normalization match. For the current fixed-normalization `Q(p)`, the analytic bound `|C(p)| <= |z|^-1+|z|^-2` implies `p^2 C(p) -> 0` as `p -> 0` if `|z_N| >= epsilon > 0` uniformly. Under that hypothesis, this diagnostic cannot provide a nonzero massless-pole residue. If the phase-floor hypothesis fails, the bound is inconclusive. In either case, do not fit this diagnostic as a graviton propagator. A later physical source would require independent Ward/contact checks and a justified Euclidean-to-Lorentzian step before propagation claims.
 
 ## Verification
 
-- Exact-control tests are in `test_quadrupole_control.py`; the mutation checks change the serialized covariance normalization and the zero-mode propagation flag, and require validation to reject each drift. <file path="exploratory/wave25_D4_quadrupole_preflight/test_quadrupole_control.py" />
+- Exact-control tests are in `test_quadrupole_control.py`; mutation checks reject drift in covariance normalization, prior D4 headline values, the momentum grid, block rule, and zero-mode propagation flag. The exporter control checks pooled `C=1/4` against the wrong-mean mutant `i/4`. <file path="exploratory/wave25_D4_quadrupole_preflight/test_quadrupole_control.py" />
 - Formal scope is limited to explicit STF basis symmetry, trace-freeness, and scaled-projector action; it does not prove completeness of an emergent spin-2 Hilbert space or a physical propagator. <file path="exploratory/wave25_D4_quadrupole_preflight/spin2_projector.lean" />
 - The frozen machine-readable gate is at `design_gate.json`. <file path="exploratory/wave25_D4_quadrupole_preflight/design_gate.json" />
 - Runs: `0`. Remote spend: `$0`. No paper folder is touched.

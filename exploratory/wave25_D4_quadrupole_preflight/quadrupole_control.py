@@ -58,9 +58,70 @@ def validate_gate(gate: dict) -> None:
         raise ValueError("a k=0 diagnostic cannot pass the propagation gate")
     if diagnostic["grade"] != "DIAGNOSTIC_ONLY":
         raise ValueError("zero-momentum grade must remain diagnostic only")
+    momentum = gate["fixed_plane_observable"]
+    if momentum["momentum_grid_dimensionless"] != [0, 0.25, 0.5, 1, 2, 4]:
+        raise ValueError("fixed momentum grid changed")
+    if momentum["plane_axes_zero_based"] != [0, 1, 2, 3]:
+        raise ValueError("fixed Euclidean plane changed")
+    if momentum["transverse_axes_zero_based"] != [0, 1, 2] or momentum["momentum_axis_zero_based"] != 3:
+        raise ValueError("transverse or momentum axes changed")
+    if momentum["sidecar_layout"]["complex128_values_per_sample"] != 37:
+        raise ValueError("sidecar row width changed")
+    block_rule = momentum["sidecar_layout"]["block_id"]
+    if "max(50, ceil(20*tau_max))" not in block_rule or "never assign during sampling" not in block_rule.lower():
+        raise ValueError("post-burn block assignment rule changed")
+    if "Tr(exp(i p X_3) {X_a,X_b})/(2N)" not in momentum["operator_W"]:
+        raise ValueError("fixed-plane insertion changed")
+    prior = gate["prior_D4_synthetic_controls"]
+    expected_prior = {
+        "rank_one_isotropic_connected_C0": "1/12",
+        "commuting_pair_same_inertia_C0_squared": "54/625",
+        "commuting_pair_control_momentum_not_in_grid": "5*pi*sqrt(25/2)/8",
+        "commuting_pair_a_norm_squared": "0",
+        "commuting_pair_b_norm_squared": "13824/390625",
+        "commuting_pair_connected_Cp": "3456/390625",
+    }
+    if any(prior.get(key) != value for key, value in expected_prior.items()):
+        raise ValueError("prior D4 control result changed")
 
 
 def planted_anisotropy(diagonal: tuple[Fraction, Fraction, Fraction]):
     """Return the exact traceless part of a diagonal 3x3 inertia tensor."""
     mean = sum(diagonal, Fraction(0)) / 3
     return tuple(value - mean for value in diagonal)
+
+
+def _zero3():
+    return [[0j for _ in range(3)] for _ in range(3)]
+
+
+def _trace_product(left, right):
+    return sum(left[i][j] * right[j][i] for i in range(3) for j in range(3))
+
+
+def aggregate_sufficient_statistics(samples):
+    """Pool (weight, Q_plus, Q_minus) rows before forming the connected ratio."""
+    d = 0j
+    u_plus = _zero3()
+    u_minus = _zero3()
+    m = 0j
+    for weight, q_plus, q_minus in samples:
+        d += weight
+        for i in range(3):
+            for j in range(3):
+                u_plus[i][j] += weight * q_plus[i][j]
+                u_minus[i][j] += weight * q_minus[i][j]
+        m += weight * _trace_product(q_minus, q_plus)
+    if d == 0:
+        raise ValueError("phase denominator is zero")
+    c = m / d - _trace_product(u_minus, u_plus) / d**2
+    return {"D": d, "U_plus": u_plus, "U_minus": u_minus, "M": m, "C": c}
+
+
+def conjugated_plus_mean_mutant(stats):
+    """Wrong estimator: replace the separately weighted minus mean by conj(plus mean)."""
+    d = stats["D"]
+    mean_plus = [[value / d for value in row] for row in stats["U_plus"]]
+    wrong_minus = [[value.conjugate() for value in row] for row in mean_plus]
+    paired = _trace_product(wrong_minus, mean_plus)
+    return stats["M"] / d - paired

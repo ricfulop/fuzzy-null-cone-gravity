@@ -9,6 +9,8 @@ import pytest
 
 from quadrupole_control import (
     covariance_component,
+    aggregate_sufficient_statistics,
+    conjugated_plus_mean_mutant,
     isotropic_covariance_coefficient,
     planted_anisotropy,
     projector_product,
@@ -51,7 +53,7 @@ def strict_json(path: Path):
 
 def test_frozen_json_is_strict_and_control_is_pinned():
     gate = strict_json(HERE / "design_gate.json")
-    assert gate["status"] == "FROZEN_DESIGN_ONLY"
+    assert gate["status"] == "FROZEN_GEOMETRY_DIAGNOSTIC_CONTRACT"
     assert gate["resources"]["runs"] == 0
     assert gate["resources"]["remote_spend_usd"] == 0
     validate_gate(gate)
@@ -79,6 +81,32 @@ def test_mutated_serialized_headline_coefficient_is_rejected():
     mutated = deepcopy(gate)
     mutated["analytic_isotropic_control"]["coefficient_examples"]["SU4"] = "1/70"
     with pytest.raises(ValueError, match="coefficients changed"):
+        validate_gate(mutated)
+
+
+def test_fixed_plane_grid_and_d4c_row_contract_are_pinned():
+    gate = strict_json(HERE / "design_gate.json")
+    validate_gate(gate)
+    spec = gate["fixed_plane_observable"]
+    assert spec["momentum_grid_dimensionless"] == [0, 0.25, 0.5, 1, 2, 4]
+    assert spec["sidecar_layout"]["complex128_values_per_sample"] == 37
+    assert "max(50, ceil(20*tau_max))" in spec["sidecar_layout"]["block_id"]
+    assert spec["operator_Q"].startswith("Q_ab(p) = W_ab(p) - delta_ab")
+
+
+def test_mutated_momentum_grid_is_rejected():
+    gate = strict_json(HERE / "design_gate.json")
+    mutated = deepcopy(gate)
+    mutated["fixed_plane_observable"]["momentum_grid_dimensionless"][1] = 0.3
+    with pytest.raises(ValueError, match="momentum grid changed"):
+        validate_gate(mutated)
+
+
+def test_mutated_prior_d4_headline_is_rejected():
+    gate = strict_json(HERE / "design_gate.json")
+    mutated = deepcopy(gate)
+    mutated["prior_D4_synthetic_controls"]["rank_one_isotropic_connected_C0"] = "1/10"
+    with pytest.raises(ValueError, match="prior D4 control result changed"):
         validate_gate(mutated)
 
 
@@ -110,3 +138,19 @@ def test_planted_diagonal_anisotropy_control():
     assert planted_anisotropy((Fraction(2), Fraction(1), Fraction(0))) == (
         Fraction(1), Fraction(0), Fraction(-1)
     )
+
+
+def test_pooled_complex_sufficient_statistics_give_exact_export_control():
+    h = [[0j, 0j, 0j], [0j, 0j, 0j], [0j, 0j, 0j]]
+    h[0][0] = 0.5
+    h[1][1] = -0.5
+    zero = [[0j for _ in range(3)] for _ in range(3)]
+    plus = [[1j * h[i][j] for j in range(3)] for i in range(3)]
+    minus = [[-1j * h[i][j] for j in range(3)] for i in range(3)]
+    stats = aggregate_sufficient_statistics([(1, zero, zero), (1j, plus, minus)])
+    assert stats["D"] == 1 + 1j
+    assert stats["U_plus"][0][0] == -0.5
+    assert stats["U_minus"][0][0] == 0.5
+    assert stats["M"] == 0.5j
+    assert abs(stats["C"] - 0.25) < 1e-15
+    assert abs(conjugated_plus_mean_mutant(stats) - 0.25j) < 1e-15

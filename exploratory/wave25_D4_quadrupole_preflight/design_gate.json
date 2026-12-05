@@ -1,11 +1,11 @@
 {
   "track": "Wave 25 D4: massless IKKT spin-2 quadrupole observable preflight",
-  "status": "FROZEN_DESIGN_ONLY",
+  "status": "FROZEN_GEOMETRY_DIAGNOSTIC_CONTRACT",
   "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
   "branch": "research/wave25-d4-quadrupole-observable",
   "scope": {
     "target_model": "Real-Hermitian, Euclidean, D=10, unpolarized, massless full-phase IKKT SU(N); finite-N conventions are inherited only after the independent X24I audit.",
-    "current_work": "Exact SO(3) symmetric-traceless projector and synthetic fixed-radius isotropic control; no matrix-model sampling.",
+    "current_work": "Fixed-plane Q(p) geometry diagnostic, dimensionless grid and complex sufficient-statistics export contract; no matrix-model sampling in this lane.",
     "excluded": [
       "No Complex Langevin, linear-contour IKKT, polarization regulator, or Omega-to-zero extrapolation.",
       "No claim that a finite-N zero-momentum quadrupole susceptibility is a massless pole, a dispersion relation, 4D propagation, or gravitational consistency.",
@@ -25,6 +25,48 @@
     "zero_momentum_can_pass_propagation": false,
     "reason": "The zero-dimensional matrix integral supplies neither a spatial separation nor a nonzero 3+1D momentum variable. A finite covariance at k=0 has no pole location, residue, dispersion, or propagation speed to measure."
   },
+  "fixed_plane_observable": {
+    "status": "FROZEN_GEOMETRY_DIAGNOSTIC_ONLY",
+    "plane_axes_zero_based": [0, 1, 2, 3],
+    "transverse_axes_zero_based": [0, 1, 2],
+    "momentum_axis_zero_based": 3,
+    "normalization": "For ten traceless Hermitian A_mu, R^2 = sum_{mu=0}^9 Tr(A_mu^2)/N and X_mu = A_mu/R.",
+    "operator_W": "W_ab(p) = Tr(exp(i p X_3) {X_a,X_b})/(2N), a,b in {0,1,2}.",
+    "operator_Q": "Q_ab(p) = W_ab(p) - delta_ab sum_{c=0}^2 W_cc(p)/3.",
+    "conjugation": "Q(-p) = Q(p)^dagger for real p and Hermitian X_mu.",
+    "momentum_grid_dimensionless": [0, 0.25, 0.5, 1, 2, 4],
+    "grid_scope": "p is conjugate to the radius-normalized X_3. Conversion to a physical 3+1D momentum is unresolved. The axes are fixed for a reproducible diagnostic and are not claimed to be a dynamically emergent plane.",
+    "interpretation": "This matrix-geometry form factor is not yet a conserved gravitational stress source, a physical transverse-traceless propagator, or a Lorentzian helicity observable.",
+    "connected_full_phase_estimator": "For common unit phase weights w and D=sum w, pool synchronized block sums U_plus(p)=sum w Q(p), U_minus(p)=sum w Q(-p), M(p)=sum w tr[Q(-p)Q(p)], then C(p)=M(p)/D-tr[U_minus(p)U_plus(p)]/D^2. Do not average blockwise ratios.",
+    "sidecar_layout": {
+      "complex128_values_per_sample": 37,
+      "ordering": "anchored phase first, followed by the six upper-triangle Q_ab(p) entries in grid order; pairs (00,01,02,11,12,22).",
+      "sample_id": "global sweep index within each start; retain post-burn numerical_failure=0 rows only.",
+      "block_id": "Assign during final aggregation with B=max(50, ceil(20*tau_max)) post-burn measurements per block; tau_max is the largest integrated autocorrelation time for that start. Never assign during sampling.",
+      "aggregation_fields": ["count", "D", "U_plus", "U_minus", "M"],
+      "complex_serialization": "Store each complex sum as [Re, Im]."
+    },
+    "exact_exporter_control": {
+      "fixture": "Two one-sample blocks at p=0.25 with H=diag(1/2,-1/2,0): (w,Q_plus,Q_minus)=(1,0,0) and (i,iH,-iH).",
+      "pooled_values": "D=1+i, U_plus=-H, U_minus=H, M=i/2, C=1/4.",
+      "negative_control": "Conjugating the reweighted plus mean instead of using the separately weighted minus mean yields i/4 and must fail."
+    },
+    "source_provenance": {
+      "prior_D4_observable_commit": "72d93768c6f18caafc1f630e3daf2c18cf7cee9a",
+      "pilot_sidecar_amendment_commit": "4e9b64752baa26b2eddebbfa69c6c8a7fe88da97",
+      "effect_on_ikkt_verdict": "none; this freezes an exportable diagnostic, not model evidence"
+    }
+  },
+  "prior_D4_synthetic_controls": {
+    "source_commit": "72d93768c6f18caafc1f630e3daf2c18cf7cee9a",
+    "rank_one_isotropic_connected_C0": "1/12",
+    "commuting_pair_same_inertia_C0_squared": "54/625",
+    "commuting_pair_control_momentum_not_in_grid": "5*pi*sqrt(25/2)/8",
+    "commuting_pair_a_norm_squared": "0",
+    "commuting_pair_b_norm_squared": "13824/390625",
+    "commuting_pair_connected_Cp": "3456/390625",
+    "scope": "exact geometry controls, not IKKT configurations or a propagating graviton result"
+  },
   "analytic_isotropic_control": {
     "control_only": true,
     "construction": "Let d=N^2-1 and draw the 3d real coefficients x_ia uniformly on the sphere sum_{i=1}^3 sum_{a=1}^d x_ia^2=R^2. Set T_ij=sum_a x_ia x_ja and q_ij=T_ij/R^2-delta_ij/3.",
@@ -39,27 +81,25 @@
     },
     "limitations": "This control checks projector normalization and isotropy only. It does not include the IKKT action, Pfaffian, gauge-orbit measure, emergent coordinates, or a graviton propagator."
   },
-  "future_nonzero_momentum_gate": {
-    "state": "BLOCKED_ON_OPERATOR_AND_GEOMETRY_DEFINITION",
+  "future_physical_graviton_gate": {
+    "state": "HOLD_ON_PHYSICAL_SOURCE_AND_DYNAMICAL_GEOMETRY",
     "prerequisites": [
-      "An audited full-phase massless-IKKT ensemble and independent-start/block/tail uncertainty treatment.",
-      "A dynamical, unregulated identification of a 3+1D emergent subspace and its coordinate map; axes cannot be selected by hand after seeing the quadrupole.",
-      "A gauge-invariant tensor insertion with a frozen ordering/symmetrized-trace prescription, normalization, and a Ward-identity test."
+      "An independently audited full-phase massless-IKKT ensemble and start/block/tail uncertainty analysis.",
+      "A dynamical, unregulated 3+1D coordinate map; the fixed axes of the geometry diagnostic cannot be promoted after inspecting the same sample.",
+      "A separately derived gauge-invariant gravitational source, including any fermion insertions, ordering, normalization, and Ward/contact terms on the unprojected correlator.",
+      "An N-matched conversion from dimensionless p on X_3 to physical momentum, plus controls for scalar/vector contamination and held-out scales."
     ],
-    "candidate_evidence_after_prerequisites": [
-      "Measure a connected transverse-traceless tensor two-point function at nonzero physical momentum on at least five momentum shells, with one shell held out of the fit.",
-      "Compare a massless-pole-plus-regular-term form against massive and no-pole controls; require a positive residue under the frozen Euclidean convention and stable held-out prediction.",
-      "Check tensor transversality/Ward residuals and scalar/vector contamination, and repeat across N and emergent-volume windows.",
-      "A real-time propagation claim additionally requires a justified Euclidean-to-Lorentzian continuation or an independent Lorentzian observable."
-    ],
-    "nonzero_momentum_fit": "G2(k^2) = Z2/k^2 + c0 + c1 k^2 is a provisional comparison form, not a frozen physical prediction; operator matching and the finite-N k-window must be justified before data collection.",
-    "acceptance_scope": "At most a finite-regulator, finite-N Euclidean massless-pole candidate. No full quantum-gravity or nonlinear consistency claim."
+    "analytic_bound_for_current_Q": "For the fixed radius-normalized Q and z=<w>, |C(p)| <= |z|^-1 + |z|^-2. If |z_N| >= epsilon > 0 uniformly in N, then p_N^2 C_N(p_N) -> 0 for any p_N -> 0.",
+    "pole_interpretation": "Under the uniform phase-floor hypothesis, the current fixed-normalization Q cannot have a nonzero massless 1/p^2 residue. If the hypothesis fails, this bound is inconclusive; it still does not identify Q as a physical graviton source.",
+    "prohibited_inference": "Do not fit the six-point geometry diagnostic as a graviton pole or propagation speed. A matched physical source must be derived separately.",
+    "real_time_gate": "A Euclidean candidate requires a justified Euclidean-to-Lorentzian continuation or an independent Lorentzian observable before real-time propagation language.",
+    "acceptance_scope": "Geometry-form-factor diagnostics only until all physical prerequisites pass; no full quantum-gravity or nonlinear-consistency claim."
   },
   "verdict_rules": {
     "VERIFIED_PASS": "The exact synthetic control identities and the finite SO(3) projector checks reproduce their rational targets. This grade applies only to the control implementation.",
     "HOLD": "Current lane result: no audited full-phase tensor data, no frozen physical tensor insertion, and no justified emergent 3+1D coordinate map. Any k=0-only evidence remains diagnostic.",
     "FAIL": "The control implementation violates exact symmetry, trace, projector, or covariance identities; repair the method before any model interpretation.",
-    "PROPAGATION_PASS_REACHABLE_ONLY_AFTER": "All future nonzero-momentum prerequisites and candidate-evidence checks above are met on independent audited data; this still does not establish full nonlinear gravitational consistency."
+    "PROPAGATION_PASS_REACHABLE_ONLY_AFTER": "All physical-source, geometry, Ward/contact, scale-matching, and independent-data prerequisites above are met; this still does not establish full nonlinear gravitational consistency."
   },
   "resources": {
     "runs": 0,
