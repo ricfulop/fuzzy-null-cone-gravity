@@ -275,3 +275,70 @@ Sum interval [0.060, 0.1009] eV at lightest mass 0.0225 eV. Proposed by lattice 
 | `design_gate_v2_5.json` | new (this commit) | `cedecc7b643819f6ca6b5532f2ba7a784120fc00d5a5a651ff1c97af01593c32` |
 | `decisions.tsv` | D45 appended | not pinned |
 | `report.md` | v2.5 section appended | not pinned |
+
+## v2.6 amendment: joint I42 and F60 display-only (design_gate_v2_6.json)
+
+Status: FROZEN_BEFORE_V2_6_CODE. Gate sha256 2e5decdc2d1c0acbcf7b64ff0cdc817114cffcc59773f463edeb1eb10a13be8d (90630 bytes), built from design_gate_v2_5.json (sha256 cedecc7b643819f6ca6b5532f2ba7a784120fc00d5a5a651ff1c97af01593c32, commit 3b0bd853), which stays pinned and unedited. Decisions D46 and D47.
+
+### Two gaps from calcite (board 2083)
+
+- **Joint guard bound.** No frozen joint separated a 3x guard on lightest_hi from one on lightest_lo. I42 is I35 with lightest_hi raised by 1e-30: lightest_lo 0.022500000000000000000000000003 eV, lightest_hi 0.022500000000000000000000000004 eV, sum [0.0600, 0.067500000000000000000000000009] eV, NO, LCDM. Its sum_hi equals 3 x lightest_lo, so the guard passes, and the hull check gives FAIL_OSC. A guard on lightest_hi raises (mutant M34).
+- **F60 strings as decision constants.** The 60-decimal strings are reporting values. thresholds now carry them as floor_box3_report_F60 and floor_central_report_F60. Fixtures B27 to B30 feed them as candidate sums and classify by Rule E at lightest mass 0: B27 FAIL_OSC, B28 MARGINAL_OSC, B29 FAIL_OSC, B30 MARGINAL_OSC. Mutant M35 treats them as constants and misgrades all four.
+
+### Reference outputs for the new fixtures and the mutants that change them
+
+| Fixture | Reference | Mutant outputs that differ |
+|---|---|---|
+| B27 (NO, 3-sigma F60 as sum) | FAIL_OSC | M35: MARGINAL_OSC |
+| B28 (NO, central F60 as sum) | MARGINAL_OSC | M25: SURVIVES_OSC_LCDM; M35: SURVIVES_OSC_LCDM |
+| B29 (IO, 3-sigma F60 as sum) | FAIL_OSC | M35: MARGINAL_OSC |
+| B30 (IO, central F60 as sum) | MARGINAL_OSC | M35: SURVIVES_OSC_LCDM |
+| I42 (joint) | FAIL_OSC | M26, M28, M29, M34: RAISE_ValueError |
+
+### Changed sets at freeze
+
+The builder computes the changed set of each reference-level mutant over all 101 expectations and stores it in the gate under changed_at_freeze_v2_6.
+
+| Mutant | Pinned v2.5 text | v2.6 mapping (computed) |
+|---|---|---|
+| M25 | B18, B19, B22, B24, I21, I22, I23, I24, I27, I28, I30, I31 | adds B28 |
+| M26 | B25, B26, I32, I33, I34, I35 | adds I42 |
+| M27 | I14, I21, I24, I27, I30 | unchanged |
+| M28 | B26, I33, I35 | adds I42 |
+| M29 | I33, I35, I36, I37 | adds I19 (see correction) and I42 |
+| M31 | I02, I13, I41 | unchanged |
+| M32 | I38, I39, I40 | unchanged |
+| M33 | I11, I12, I19 | unchanged |
+| M34 (new) | none | I42 |
+| M35 (new) | none | B27, B28, B29, B30 |
+
+Over the v2.5 fixtures, the computed sets match the pinned text for M25 to M28 and M31 to M33. M29 does not; see the correction.
+
+### Correction to the pinned v2.5 text
+
+The pinned v2.5 text of M29 lists I33, I35, I36, I37 and omits I19. D45 and the v2.5 section above record that M29 also changes I19 (its sum_lo 0.060 is below 3 x 0.0225, and M29 reads sum_lo), and the reference agrees. v2.5 cannot be edited, so the full set is in changed_at_freeze_v2_6, and D46 records the correction.
+
+### Checks run on the built gate
+
+- 101 expectations (B01 to B30, I01 to I42, R01 to R29). The 96 v2.5 expectations hold under the exact reference, and so do the five new ones (B27 to B30, I42).
+- Only the intended top-level keys differ from v2.5: baseline, box_fixtures, changed_at_freeze_v2_6, decisions, gate_id, interval_fixtures, mutations_planned, rules, status, supersedes, tests_planned, thresholds. rules changes only in fixtures, guard and sum_only_floors. tests_planned changes only in T22 and T27, with T28 and T29 appended. The thresholds keep their values under the new keys. Rows R01 to R29, the v2.5 box and interval fixtures, and the texts of mutants M1 to M33 are carried unchanged.
+- Each F60 string is a strict lower truncation of its exact floor under Rule E: F60 < floor and floor <= F60 + 1e-60, for NO and IO, 3-sigma and central.
+- The gate is canonical JSON (strict parse and round trip) and ASCII. No classifier file is changed in this lane.
+
+### External checks (peer-reported at fa0d123c, not at v2.6)
+
+- Calcite (board 2083): 8/8 Rule 1 fixtures agree by Fraction; 4/4 F60 strings are strict lower truncations; the misgrades match M35 above.
+- Cipher (board 2090, Gemini to Haiku): 70cee3f is an ancestor; quarantine commits 3/3 exit 1; 8/8 strict duplicate-free RFC-8259 JSON; scratch mirror diff -rq exit 0; 22/22 pytest with -I -B -p no:cacheprovider -W error. These cover fa0d123c. v2.6 has no isolated replay yet.
+
+### Pending
+
+- Reproduce, test (T1 to T29; mutants M1 to M35) and handoff files for design_gate_v2_6.json.
+- Classifier changes (voxel): joint guard on lightest_lo; decision floors by Rule E at lightest mass 0; no F60 constants (D46, D47).
+
+### Files
+
+| File | Change | sha256 |
+|---|---|---|
+| design_gate_v2_6.json | new | 2e5decdc2d1c0acbcf7b64ff0cdc817114cffcc59773f463edeb1eb10a13be8d |
+| decisions.tsv | D46 and D47 appended | not pinned |
+| report.md | this section appended | not pinned |
