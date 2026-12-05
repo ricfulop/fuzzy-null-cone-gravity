@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D82).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D83).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -896,6 +896,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M13", ["T17"]), ("M33", ["T24"]),
     ("M1", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
     ("M2", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
+    ("M3", ["points", "rows"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1019,6 +1020,57 @@ def test_M2_moves_I41_and_no_run_check_reads_its_label(gates):
     assert rp.interval_outcome(i41, th2)[0] == "SURVIVES_OSC_LCDM"
     fails, _ = rp.run_checks(gate28, gate29, "M2")
     assert "I41" not in {item.split(":")[0] for items in fails.values() for item in items}
+
+
+# ---------------------------------------------------------------- M3, the lightest-mass kill and contact predicates (D83)
+
+def _m3_thresholds(gate):
+    return {o: dict(t, lightest_kill=False, lightest_contact=False) for o, t in rp.thresholds(gate).items()}
+
+
+def _moved_point_ids(gate, th_b, th_m):
+    """The IDs of the rows, box fixtures and subregion probes whose label changes between two threshold maps."""
+    moved = []
+    for group in ("rows", "box_fixtures", "subregion_probes"):
+        for fx in gate[group]:
+            if rp.point_outcome(fx, th_b)[0] != rp.point_outcome(fx, th_m)[0]:
+                moved.append(fx["id"])
+    return sorted(moved)
+
+
+def test_M3_moves_exactly_R11_and_R22_from_KILLED_OSC_95_to_CONVENTION_among_the_rows(gates):
+    _, gate29 = gates
+    th, th3 = rp.thresholds(gate29), _m3_thresholds(gate29)
+    moved = [(r["id"], rp.point_outcome(r, th)[0], rp.point_outcome(r, th3)[0]) for r in gate29["rows"]
+             if rp.point_outcome(r, th)[0] != rp.point_outcome(r, th3)[0]]
+    assert moved == [("R11", "KILLED_OSC_95", "UNRESOLVED_CONVENTION"),
+                     ("R22", "KILLED_OSC_95", "UNRESOLVED_CONVENTION")]
+
+
+def test_M3_also_moves_B11_and_B12_and_no_interval_probe_edge_or_reported_value(gates):
+    """The gate's M3 line names the rows R11 and R22. Both predicates are read by every label, so M3 also moves B11 (the
+    contact predicate) and B12 (the kill predicate) in points. No interval, joint, subregion probe, edge or reported
+    value moves, so T17, T24, T28, T32, T33 and T22 stay clean (D83)."""
+    gate28, gate29 = gates
+    fails, _ = rp.run_checks(gate28, gate29, "M3")
+    assert _names(fails["rows"]) == ["R11", "R22"]
+    assert _names(fails["points"]) == ["B11", "B12"]
+    for check in ("T17", "T24", "T28", "T32", "T33", "T22"):
+        assert fails[check] == [], check
+
+
+def test_M3_splits_into_the_kill_predicate_and_the_contact_predicate_and_the_union_is_their_union(gates):
+    """Each predicate alone, with one flag set: the kill predicate moves R11, R22 and B12, and the contact predicate moves
+    B11 alone. The union moves exactly those two sets together (D83)."""
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    kill_only = {o: dict(t, lightest_kill=False) for o, t in th.items()}
+    contact_only = {o: dict(t, lightest_contact=False) for o, t in th.items()}
+    moved_kill = _moved_point_ids(gate29, th, kill_only)
+    moved_contact = _moved_point_ids(gate29, th, contact_only)
+    assert moved_kill == ["B12", "R11", "R22"]
+    assert moved_contact == ["B11"]
+    assert _moved_point_ids(gate29, th, _m3_thresholds(gate29)) == sorted(moved_kill + moved_contact)
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

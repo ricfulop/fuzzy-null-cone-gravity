@@ -890,3 +890,26 @@ Tests. test_e_cosmo_v2.py collects 138 tests (133 before): five new (the four co
 Still open in this slice: M3 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, and the handoff by reference (T31, pending).
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (160 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, twenty-third commit (E-cosmo D83)
+
+M3 is registered: the lightest-mass kill and the lightest-mass contact predicates are dropped (gate v2.9, the M3 line). It is the first mutant that drops a predicate rather than moving a threshold value. label() reads two flags from the threshold map, lightest_kill and lightest_contact. They are absent on the gate and so read as True, which leaves every gate label unchanged; the baseline results differ from D82 only in the decision field, the M3 entry and the open list.
+
+- **M3** (kind "lightest") sets both flags to False in every reader's threshold map. The gate's M3 line names the rows R11 and R22, each KILLED_OSC_95 to UNRESOLVED_CONVENTION (test: the two rows and their labels).
+- The same change moves the box fixtures B11 (contact predicate: UNRESOLVED_CONTACT to UNRESOLVED_CONVENTION) and B12 (kill predicate: KILLED_OSC_95 to UNRESOLVED_CONVENTION). The kill set is therefore two checks, points and rows, and each named fixture is read by the check that reports it (test: the named fixtures).
+- No interval, joint, subregion probe, edge or reported value moves: T17, T24, T28, T32, T33 and T22 stay clean (test).
+- The two halves, with one flag each: the kill predicate alone moves R11, R22 and B12; the contact predicate alone moves B11; the union moves exactly their union (test). B13 stays UNRESOLVED_CONTACT under both halves, because its sum 0.1330 equals the IO survival edge 0.133.
+
+The lightest predicates test the gate's own kill_lightest values, NO 0.023 eV and IO 0.024 eV. R11 (NO, sum 0.1046, lightest 0.024) and B12 (NO, sum 0.1035, lightest 0.0231) are above the NO value; B11 (NO, sum 0.1030, lightest 0.023) is at it; R22 (IO, sum 0.134, lightest 0.0241) is above the IO value.
+
+Preflight. #6621 (@pumice) and its verification #6641 (@swift-vertex), on 945a8326, give the same union, the same kill-only and contact-only splits, and no interval or probe change. The lane's replay at 2b774996 agrees on each.
+
+Scope for the gate's owner, as in D81 and D82. The M3 line is scoped to the rows. The predicates are read by every label, so the mutant also changes B11 and B12, which the lane records as M3's effects rather than narrowing the mutant.
+
+Results sha256 5850f8118de1103631f0e70dac016199ea2114a78e588d6bf57477927cc72cee (was 1722b8d1f03efb735de3d967beab434c5dafa321f63816075b38d26e03cda786). The results file changes in three places: the decision field (D83), the M3 entry (points and rows), and the open list (M4 to M12 open; M1, M2, M3, M13, M14, M30, M33, M38, M39 and M42 registered). reproduce_v2.py also changes in its docstring, in label() (the two flags) and in run_checks (the lightest kind). The other mutants' kill sets are unchanged, and T34_gap_claim is still FAIL at baseline with the same message.
+
+Tests. test_e_cosmo_v2.py collects 142 tests (138 before): four new (the two-row control, the named-fixture control, the split control and the M3 kill case). 164 pass under -W error with 0 skipped (142 in test_e_cosmo_v2.py and 22 in test_e_cosmo.py).
+
+Still open in this slice: M4 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, and the handoff by reference (T31, pending).
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (164 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
