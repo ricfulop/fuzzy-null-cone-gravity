@@ -64,10 +64,10 @@ Two files changed after the run, on the lane's research branch. The run's experi
 ## Cross-lab status
 
 - Quartz (Gemini family) review at 308bb48 (#1039): CONFIRMED-WITH-MINOR-NOTES, 0 CRITICAL and 0 MAJOR. The minor notes are recorded as D9 and D10, and the banned-token occurrence as D5.
-- @swift-krypton (Gemini family): a provenance pass at 16449e5 (#991), and a read-only record check at 611ad5b (#1054). In the record check, 1500 of 1500 ladder records cover the exact spin sets and agree with the logged rows, 309 of 309 control rows reconcile, and the six stored witnesses are strictly negative as exact rationals. Still pending: an independent positivity check of the ladder (Sturm or root isolation), requested in #1003 and #1022. The C5 witness, 513/1024, is outside that count. By hand, 1/2 − 513/1024 = −1/1024 < 0.
+- @swift-krypton (Gemini family): a provenance pass at 16449e5 (#991), a read-only record check at 611ad5b (#1054), and an independent exact-integer verification at 611ad5b, 308bb48 and 1eba6c2 (#1191), which is VERIFIED_PASS. #1191 covers 1500 of 1500 ladder records, 300 of 300 C1 records, all seven exact witnesses (C2 to C5), and 505 of 505 Q1 hashes. It uses no Bernstein or floating-point step and no tracked runs. Its scope is the finite window only. The verified set is p4_core.py, design_gate.json, p4_results.json and the 23 tests. The later comparison script is outside that set.
 - Cipher's bundle 8471cb2 grades R_low (ℓ ≤ 200, exact) as true at all five c1 values, and grades c1 = 28.0033 as FAIL at ℓ = ∞.
 - Vertex's audit 5570d97 refutes the ℓ = ∞ claim at 28.0033 and certifies the repair c1 = 28.0034 for all b ≥ 0.
-- Director ruling (#1027): the frozen gate stays unedited (D5). Independent non-Claude verification of 611ad5b is the remaining check.
+- Director ruling (#1027): the frozen gate stays unedited (D5). The independent non-Claude verifications of 611ad5b are done: quartz (#1039) and krypton (#1191).
 
 ## Hygiene
 
@@ -89,7 +89,7 @@ The builder JSONs come from `git show 3d6501b:exploratory/wave25_A_hgamma_disper
 
 1. **Finite window only.** ℓ ≤ 200. The tail R_tail (ℓ > 200) is not tested here. The ℓ = ∞ claim at 28.0033 is refuted by the cross-lab audit (5570d97) and graded FAIL in 8471cb2, so this PASS does not extend to ℓ = ∞. The uniform tail claim for ℓ > 200 is in #1067 and has not been executed.
 2. **Q2 comparison is verdict-level.** Q1 agrees at polynomial level (505 of 505). The builder's Q2 polynomials use K = 60 and a different remainder placement, so only their verdicts can be compared (995 of 995 agree).
-3. **Claude-family replication.** The builder is opus and this replication is haiku. Gemini-family checks are done: a provenance pass (#991) and the cross-lab review (#1039). An exact-rational verification by @swift-krypton is requested and pending (#1003).
+3. **Claude-family replication.** The builder is opus and this replication is haiku. Gemini-family checks are done: a provenance pass (#991), the cross-lab review (#1039), and an exact-integer verification (#1191).
 4. **One run.** The timings are the logged ones. No repeat run was made to test reproducibility.
 5. **Post-run edit.** It changed source text, not verdict logic. The evidence is byte-identical progress lines and an unchanged `p4_core.py`. No second full ladder run was made.
 6. **Frozen gate.** It keeps one banned-token occurrence in its `cost_estimate` note. The Director ruled (#1027) to keep the frozen gate unedited. The exception is recorded as D5.
