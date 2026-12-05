@@ -1,0 +1,43 @@
+{
+  "beta_squared_observables_unchanged": true,
+  "conventions": "HMRV 2203.08164 Lorentzian mostly-plus (-,+,+,+), MTW Riemann, L = -F^2/4 + beta W F F, g = eta + 2h/MP; per species beta x N_c Q^2, g2 and f2 x N_c Q^4; m = particle mass",
+  "linear_beta_observables": "sign-sensitive (h amplitude, RN WGC 4 alpha1 - beta/MP^2, birefringence); use v2",
+  "own_amplitude_check_scope": "A1b-4 compares moduli only, so it does not fix the sign (@boron XA1B4-M1)",
+  "provenance": {
+    "beta": "unit A1b-3 heat_kernel_dh (commit 233fce1)",
+    "g2_f2": "unit A1b-1 eh_map"
+  },
+  "recommended_G3_baseline": "beta_Dirac = +N_c Q^2 alpha/(360 pi m^2), beta_scalar = -N_c Q^2 alpha/(720 pi m^2)",
+  "schema": "wave25_laneA_photon_beta_g2_handoff_v2",
+  "scope": "one-loop, leading 1/m^2 and 1/m^4 order; W sector not covered",
+  "sign_evidence": [
+    "Wick-rotation rule applied to A1b-3 Euclidean a6 coefficients",
+    "@quasar P3 exact signed Q[i] amplitudes in (-,+,+,+) (f71a7e7)",
+    "BDS08 0812.4849 Eq. (1.6) and 2012.05798 Eqs. (2.4)-(2.5) as cited by @quasar"
+  ],
+  "sign_rule": "Lorentzian mostly-plus L = -L_E for curvature x F^2 terms; beta = -c_E(Q)",
+  "species": {
+    "complex_scalar": {
+      "beta_alpha_over_pi_m2": "-1/720",
+      "betahat_times_pi_at_M_eq_2m": "-1/180",
+      "betahat_times_pi_at_M_eq_m": "-1/720",
+      "euclidean_Q_coefficient": "1/720",
+      "f2_alpha2_over_m4": "1/30",
+      "g2_alpha2_over_m4": "2/45"
+    },
+    "dirac": {
+      "beta_alpha_over_pi_m2": "1/360",
+      "betahat_times_pi_at_M_eq_2m": "1/90",
+      "betahat_times_pi_at_M_eq_m": "1/360",
+      "euclidean_Q_coefficient": "-1/360",
+      "f2_alpha2_over_m4": "-1/15",
+      "g2_alpha2_over_m4": "11/45"
+    }
+  },
+  "supersedes": {
+    "change": "beta sign flipped (Dirac +, scalar -); magnitudes, g2, f2 unchanged",
+    "file": "beta_g2_handoff.json",
+    "sha256": "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc",
+    "trigger": "@quasar X-A1b34 MAJOR-SIGN-01 (board #1076); @boron XA1B4-M1 (#1060)"
+  }
+}

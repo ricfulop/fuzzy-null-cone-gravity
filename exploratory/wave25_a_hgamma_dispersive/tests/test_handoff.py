@@ -48,3 +48,34 @@ def test_mutation_sign_map_requires_matching_ratio(monkeypatch):
     except AssertionError:
         raised = True
     assert raised
+
+
+def _fresh_v2():
+    d = _load("a1_treekit_checks.json")
+    return json.loads(json.dumps(handoff.build_v2(d["a1b_eh_control"], d["a1b3_heat_kernel_dh"]), sort_keys=True))
+
+
+def test_v2_sign_values_and_v1_pin():
+    import hashlib
+    v2, v1 = _load("beta_g2_handoff_v2.json"), _load("beta_g2_handoff.json")
+    assert v2 == _fresh_v2()
+    with open(os.path.join(RES, "beta_g2_handoff.json"), "rb") as f:
+        assert hashlib.sha256(f.read()).hexdigest() == v2["supersedes"]["sha256"]
+    d, s = v2["species"]["dirac"], v2["species"]["complex_scalar"]
+    assert (d["beta_alpha_over_pi_m2"], s["beta_alpha_over_pi_m2"]) == ("1/360", "-1/720")
+    assert (d["betahat_times_pi_at_M_eq_2m"], s["betahat_times_pi_at_M_eq_2m"]) == ("1/90", "-1/180")
+    for sp in ("dirac", "complex_scalar"):
+        a, b = v2["species"][sp], v1["species"][sp]
+        assert Fr(a["beta_alpha_over_pi_m2"]) == -Fr(b["beta_alpha_over_pi_m2"])
+        assert (a["g2_alpha2_over_m4"], a["f2_alpha2_over_m4"]) == (b["g2_alpha2_over_m4"], b["f2_alpha2_over_m4"])
+        assert Fr(a["beta_alpha_over_pi_m2"]) == -Fr(a["euclidean_Q_coefficient"])
+    assert Fr(d["beta_alpha_over_pi_m2"]) / Fr(s["beta_alpha_over_pi_m2"]) == -2
+
+
+def test_v2_mutation_dropping_wick_sign_detected(monkeypatch):
+    d = _load("a1_treekit_checks.json")
+    hk = copy.deepcopy(d["a1b3_heat_kernel_dh"])
+    for k in ("dirac", "scalar_minimal"):
+        hk[k]["Q"] = str(-Fr(hk[k]["Q"]))  # equivalent to omitting L = -L_E
+    bad = json.loads(json.dumps(handoff.build_v2(d["a1b_eh_control"], hk), sort_keys=True))
+    assert bad["species"]["dirac"]["beta_alpha_over_pi_m2"] != _load("beta_g2_handoff_v2.json")["species"]["dirac"]["beta_alpha_over_pi_m2"]

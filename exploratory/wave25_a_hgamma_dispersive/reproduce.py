@@ -50,6 +50,8 @@ def main(out=os.path.join(HERE, "results", "a1_treekit_checks.json")):
     _write(out, data)
     _write(os.path.join(os.path.dirname(out), "beta_g2_handoff.json"),
            handoff.build(data["a1b_eh_control"], data["a1b3_heat_kernel_dh"]))
+    _write(os.path.join(os.path.dirname(out), "beta_g2_handoff_v2.json"),
+           handoff.build_v2(data["a1b_eh_control"], data["a1b3_heat_kernel_dh"]))
     return data
 
 

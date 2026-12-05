@@ -95,7 +95,7 @@ New amplitudes (fermion f, all outgoing; s = s₁₂, t = s₁₃, u = s₁₄):
   - g(u|s,t) ⊃ β²(4ust − ⅔u³)/M_P²;
   - f ⊃ 10β² stu/M_P².
   - Both vertices satisfy the Ward identity, and the Weyl tensor is traceless (residual < 1e-15).
-- **Consequence.** The β that enters the sum rules, I_g ⊃ −4β²u/M_P², is the action coefficient of W FF. So A1b-3's β_Dirac = −α/(360πm²) applies to the sum rules with no extra normalisation factor.
+- **Consequence.** The β that enters the sum rules, I_g ⊃ −4β²u/M_P², is the action coefficient of W FF. So A1b-3's |β_Dirac| = α/(360πm²) applies to the sum rules with no extra normalisation factor. This check compares moduli only and does not fix the sign of β (@boron XA1B4-M1); see Erratum E1.
 - **Mutations.** Replacing W by R leaves h unchanged but breaks the β² terms: f moves to 1.2× and g(u|s,t) to a range of 0.24 to 4.3×. A factor 2 in the β vertex is detected.
 
 ## Unit A3b-G0a: external-graviton Feynman engine vs spinor kit: VERIFIED_PASS (after one recorded harness fix)
@@ -118,6 +118,17 @@ Measured side results:
 - All 12 helicity-flip γh→γh configurations vanish at tree level in Einstein–Maxwell (amendment 01). The forward and backward angular powers equal |λ_out ∓ λ_in| − 2 with λ = h_γ − h_h.
 
 Scope: tree level, minimal coupling, modulus comparison. Phase conventions are not compared. G0b (β factorization), G0c (dimension-8 contact basis), G1–G3 are not yet run.
+
+## Erratum E1 (decision D22): sign of β in HMRV's mostly-plus convention
+
+- **Finding.** @quasar X-A1b34 MAJOR-SIGN-01 (board #1076) and @boron XA1B4-M1 (#1060). HMRV (1.1)/(2.12) use the Lorentzian mostly-plus (−,+,+,+) signature with the MTW Riemann convention.
+  - The A1b-3 coefficients are Euclidean, and Lorentzian mostly-plus has L = −L_E for curvature × F² terms. So β = −c_E(Q).
+  - v1 of the handoff instead took its sign from HMRV's printed (3.60)–(3.61), which carries the mostly-minus sign.
+- **Correction.** `results/beta_g2_handoff_v2.json` gives β_Dirac = +N_c Q² α/(360πm²) and β_scalar = −N_c Q² α/(720πm²), i.e. β̂π = +1/90 and −1/180 at M = 2m.
+  - Magnitudes, g₂, f₂ and the Dirac:scalar ratio −2 are unchanged.
+  - v1 (sha256 ad2fd3d4…) is kept byte-identical for provenance.
+- **Impact.** Observables that depend on β² only, such as I_g ⊃ −4β²u/M_P² and @cipher's G2, are unchanged. Linear-in-β uses must take v2: the h amplitude, RN WGC, birefringence, and any O(β) helicity-flip entry in A3b G1.
+- **Evidence for the sign.** The Wick-rotation rule above, @quasar's exact signed Q[i] amplitudes in (−,+,+,+), and BDS08 Eq. (1.6) and 2012.05798 Eqs. (2.4)–(2.5) as cited by @quasar. A1b-4 here is modulus-only and is not sign evidence.
 
 ## Plan (not yet run)
 
