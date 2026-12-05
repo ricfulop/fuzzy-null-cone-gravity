@@ -1,4 +1,5 @@
 {
+  "a3b_hgamma_confirmed_intake_summary": "G0b pole factorization PASS (D97 a00d0e65); G1 structural grade PASS (D41; projection and Regge premises); G2-G3 open; h-gamma not vendored, gate dual-key with @cipher withheld; guarded reducer A3B-OPEN; nothing from A3b enters the common slice.",
   "a3b_hgamma_scope_verbatim": "not vendored (A3b G0b closed D97 a00d0e65; G1 structure PASS D41; G2-G3 open; gate dual-key with @cipher not granted)",
   "closed_link1_blockers_ledger": [
     {
@@ -25,7 +26,7 @@
   "gate": "C4",
   "guarded_grade": {
     "grade": "CERTIFIED",
-    "reason": "all 24/24 cross-channel mutations killed and open Link 1 blockers disclosed"
+    "reason": "all 27/27 cross-channel mutations killed and open Link 1 blockers disclosed"
   },
   "link1_pass_forged": false,
   "mutation_battery": [
@@ -244,11 +245,38 @@
       "observed_grade": "OBSTRUCTED",
       "observed_reason": "contradiction detected in cross-channel sign/unit/Planck conventions",
       "target_gate": "C1+C2"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M25_pumice_9530_trailing_invalid_manifest_row",
+      "killed": true,
+      "note": "Trailing missing-file manifest row returns vendored_provenance_verified=False (even with 29 valid rows) and OBSTRUCTS C6 (#9530).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "vendored_provenance_verified must be explicit bool True, got False (#9530)",
+      "target_gate": "C6"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M26_pumice_9427_cipher_9433_role_dup_and_d06_sub",
+      "killed": true,
+      "note": "Duplicating authorized G0c->G1 or ledger->handoff, or substituting D06 65341448... in P5d, all fail role-bound provenance (#9427/#9433/#9440).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "3/3 role-duplicate & D06-substitution probes rejected by closed role map & C1 (#9427/#9433/#9440)",
+      "target_gate": "C1+C6"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M27_pumice_9520_blocker_ledger_deletion",
+      "killed": true,
+      "note": "Deleting L1-OPEN-01 (withheld h-gamma) or L1-OPEN-04 from C4 blocker ledgers OBSTRUCTS C4 & rebuilt handoff verification (#9520).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "required open Link 1 blocker(s) deleted from C4 ledger: ['L1-OPEN-01'] (#9520)",
+      "target_gate": "C4"
     }
   ],
   "mutation_escaped": false,
-  "mutations_passed": 24,
-  "mutations_total": 24,
+  "mutations_passed": 27,
+  "mutations_total": 27,
   "open_blockers_disclosed": true,
   "open_link1_blockers_ledger": [
     {
@@ -346,6 +374,6 @@
   "pumice_3x3_counterexample_det": "-49/32",
   "pumice_counterexample_det": "-95/256",
   "pumice_neg95_over_256_negative_control_passed": true,
-  "schema_version": "wave25-a5-c4-v3",
+  "schema_version": "wave25-a5-c4-v4",
   "wrong_beta_w_attribution_rejected": true
 }

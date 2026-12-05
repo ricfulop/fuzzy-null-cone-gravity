@@ -204,7 +204,10 @@ PINNED_PENDING_CHANNEL_CERTS: dict[str, dict[str, Any]] = {
 
 MIN_SUPPLEMENTAL_PINS = 10
 MIN_AMEND06_PINS = 8
+MIN_AMEND07_PINS = 3
 MIN_GUARDED_MUTATIONS = 10
+REQUIRED_OPEN_BLOCKER_IDS = ("L1-OPEN-01", "L1-OPEN-02", "L1-OPEN-03", "L1-OPEN-05", "L1-INFO-06")
+REQUIRED_CLOSED_BLOCKER_IDS = ("L1-OPEN-04", "L1-OPEN-07")
 PUMICE_COUNTEREXAMPLE_DET = Q(-95, 256)
 PUMICE_3X3_COUNTEREXAMPLE_DET = Q(-49, 32)
 PUMICE_3185_J0_4_UPPER = Q(-39407, 99225)
@@ -385,6 +388,11 @@ def grade_c1_guarded(m: dict | None) -> dict:
         a6_t = m.get("amend06_pins_total")
         if not (_strict_int(a6_v) and _strict_int(a6_t) and a6_t >= MIN_AMEND06_PINS and a6_v == a6_t):
             missing.append("amend06_pins_incomplete")
+    if "amend07_pins_verified" in m or "amend07_pins_total" in m:
+        a7_v = m.get("amend07_pins_verified")
+        a7_t = m.get("amend07_pins_total")
+        if not (_strict_int(a7_v) and _strict_int(a7_t) and a7_t >= MIN_AMEND07_PINS and a7_v == a7_t):
+            missing.append("amend07_pins_incomplete")
 
     if missing:
         return _worse(base, _res("CONDITIONAL", f"C1 guarded checks incomplete: {missing}", {"missing": missing}))
@@ -395,6 +403,7 @@ def grade_c1_guarded(m: dict | None) -> dict:
             f"all {m['upstream_pins_verified']}/{m['upstream_pins_total']} core pins + "
             f"{sup_v}/{sup_t} supplemental Link 1 pins"
             + (f" + {m['amend06_pins_verified']}/{m['amend06_pins_total']} Amendment 06 pins" if "amend06_pins_verified" in m else "")
+            + (f" + {m['amend07_pins_verified']}/{m['amend07_pins_total']} Amendment 07 pins" if "amend07_pins_verified" in m else "")
             + ", beta_W attribution, and L_E=-L_MP sign map verified",
         ),
     )
@@ -943,6 +952,36 @@ def grade_c4_guarded(m: dict | None) -> dict:
         if m.get(flag) is not True:
             missing.append(flag)
 
+    # Enforce open/closed Link 1 blocker ledger integrity (closes @pumice #9520 rebuilt-deletion bypass):
+    if "open_link1_blockers_ledger" in m:
+        ob = m["open_link1_blockers_ledger"]
+        if not isinstance(ob, list) or not all(isinstance(row, dict) for row in ob):
+            return _res("OBSTRUCTED", "open_link1_blockers_ledger must be a list of dicts (#9520)")
+        ob_by_id = {row.get("id"): row for row in ob}
+        missing_open = [bid for bid in REQUIRED_OPEN_BLOCKER_IDS if bid not in ob_by_id]
+        if missing_open:
+            return _res(
+                "OBSTRUCTED",
+                f"required open Link 1 blocker(s) deleted from C4 ledger: {missing_open} (#9520)",
+            )
+        hgamma_desc = str(ob_by_id["L1-OPEN-01"].get("description", ""))
+        if "G2-G3 open" not in hgamma_desc or ("not granted" not in hgamma_desc and "withheld" not in hgamma_desc):
+            return _res(
+                "OBSTRUCTED",
+                "L1-OPEN-01 description must preserve G2-G3 open and withheld/not-granted h-gamma dual-key scope (#9409/#9415/#9520)",
+            )
+    if "closed_link1_blockers_ledger" in m:
+        cb = m["closed_link1_blockers_ledger"]
+        if not isinstance(cb, list) or not all(isinstance(row, dict) for row in cb):
+            return _res("OBSTRUCTED", "closed_link1_blockers_ledger must be a list of dicts (#9520)")
+        cb_ids = {row.get("id") for row in cb}
+        missing_closed = [bid for bid in REQUIRED_CLOSED_BLOCKER_IDS if bid not in cb_ids]
+        if missing_closed:
+            return _res(
+                "OBSTRUCTED",
+                f"required closed Link 1 blocker record(s) deleted from C4 ledger: {missing_closed} (#9520)",
+            )
+
     if missing:
         return _worse(base, _res("CONDITIONAL", f"C4 guarded checks incomplete: {missing}", {"missing": missing}))
     return _worse(
@@ -992,6 +1031,12 @@ def grade_c6_guarded(m: dict | None) -> dict:
         if not _strict_int(m.get(k)):
             return _res("OBSTRUCTED", f"C6 field {k} must be strict int (not bool), got {type(m.get(k)).__name__}")
 
+    if "vendored_provenance_verified" in m and m["vendored_provenance_verified"] is not True:
+        return _res(
+            "OBSTRUCTED",
+            f"vendored_provenance_verified must be explicit bool True, got {m['vendored_provenance_verified']!r} (#9530)",
+        )
+
     if m.get("frozen_gate_13366863_unchanged") is not True:
         return _worse(
             base,
@@ -1039,7 +1084,7 @@ def evaluate_all_guarded(
         slot_status = "PARTIAL"
 
     return {
-        "amendment": "design_gate_amendment_06",
+        "amendment": "design_gate_amendment_07",
         "grades": grades,
         "frozen_base_verdict": frozen_base_verdict,
         "a5_verdict": a5_verdict,

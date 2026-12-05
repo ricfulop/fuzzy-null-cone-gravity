@@ -3,7 +3,7 @@
 Supports:
   --build-results   Re-run C1, C2, C3, C4, C5, and figures.py from scratch
   --build-handoff   Evaluate C1-C6 strictly via verdict_guarded.evaluate_all_guarded and write wave25_handoff.json
-  --check           Verify every pinned SHA-256, frozen 13366863 immutability, 26/26 vendored provenance,
+  --check           Verify every pinned SHA-256, frozen 13366863 immutability, 29/29 role-bound vendored provenance,
                     Arial-only 300-dpi figures, strict RFC-8259 JSON, zero banned/security/control bytes,
                     and live recomputed verdict match against wave25_handoff.json (0 mismatches)
   --all             Run --build-results, --build-handoff, and --check
@@ -33,6 +33,7 @@ AMEND03_SHA256 = "d4ba5ef271e47d32aec289785dc804d0f21bd51f2a47d0b7d431c4bea63658
 AMEND04_SHA256 = "2c6d3d78c305a73028ab9bf0ca93a8f9db9053938846b9c854b34e676ec9f8fc"
 AMEND05_SHA256 = "c4783f41d79516515f76fc6a7b9871b638335fabacece06475db6f3f35195814"
 AMEND06_SHA256 = "5f05871739a8d228fa018c55047d254b49b01a202c35574fa74ba4a14c3634ad"
+AMEND07_SHA256 = "f8555eff666872a7634c02a6025a0ee07b931c399aca8c398ec28ea493c29f74"
 BANNED_TOKEN = bytes((111, 114, 120))
 SECURITY_TOKENS = (
     b"h" + b"f_",
@@ -50,6 +51,7 @@ PINNED_ARTIFACTS = (
     "design_gate_amendment_04.json",
     "design_gate_amendment_05.json",
     "design_gate_amendment_06.json",
+    "design_gate_amendment_07.json",
     "verdict.py",
     "verdict_guarded.py",
     "decisions.tsv",
@@ -208,17 +210,56 @@ def _floor_sci_6(val: Q) -> str:
     return out
 
 
-def _check_frozen_13366863_immutability() -> bool:
-    gate_sha = _sha256(HERE / "design_gate.json")
-    verd_sha = _sha256(HERE / "verdict.py")
-    a1_sha = _sha256(HERE / "design_gate_amendment_01.json")
-    a2_sha = _sha256(HERE / "design_gate_amendment_02.json")
-    a3_sha = _sha256(HERE / "design_gate_amendment_03.json")
-    a4_sha = _sha256(HERE / "design_gate_amendment_04.json")
-    a5_sha = _sha256(HERE / "design_gate_amendment_05.json")
-    a6_sha = _sha256(HERE / "design_gate_amendment_06.json")
-    amend6 = vg.load_json_strict(HERE / "design_gate_amendment_06.json")
-    vg_sha = _sha256(HERE / "verdict_guarded.py")
+# Closed role-identity map binding every exact vendored filename to its upstream (group, slot) (#9427/#9440/#9530)
+VENDORED_ROLE_MAP: dict[str, tuple[str, str]] = {
+    "lumen_a1_rtail_allspin.json": ("core_10", "lumen_a1_rtail_allspin"),
+    "lumen_a4b_sm_matching.json": ("core_10", "lumen_a4b_sm_matching"),
+    "vertex_rtail_unconditional.json": ("core_10", "vertex_rtail_unconditional"),
+    "photon_beta_v2.json": ("core_10", "photon_beta_v2"),
+    "quasar_a4a_l1d.json": ("core_10", "quasar_a4a_l1d"),
+    "quasar_a3f_u0.json": ("core_10", "quasar_a3f_u0"),
+    "quasar_a3f_u1.json": ("core_10", "quasar_a3f_u1"),
+    "cipher_a1_loop.json": ("core_10", "cipher_a1_loop"),
+    "quartz_a2b_dd.json": ("core_10", "quartz_a2b_dd"),
+    "cipher_xa1_lumen_audit.json": ("supplemental_10", "cipher_xa1_lumen_audit"),
+    "pumice_g1c_exact_ceiling.json": ("supplemental_10", "pumice_g1c_exact_ceiling"),
+    "helix_xa4b_m1_signoff.json": ("supplemental_10", "helix_xa4b_m1_signoff"),
+    "swift_quasar_w5_amendment.json": ("supplemental_10", "swift_quasar_w5_amendment"),
+    "photon_a3b_g1.json": ("supplemental_10", "photon_a3b_g1"),
+    "photon_a3b_g1_kernel_table.json": ("supplemental_10", "photon_a3b_g1_kernel_table"),
+    "quartz_a2c_continuum.json": ("supplemental_10", "quartz_a2c_continuum"),
+    "quasar_a3f_handoff.json": ("supplemental_10", "quasar_a3f_handoff"),
+    "photon_a3b_g0c_cert.json": ("supplemental_10", "photon_a3b_g0c_cert"),
+    "sm_light_spectrum_v1.json": ("amendment_06_8", "sm_light_spectrum_v1"),
+    "quartz_a2d_handoff.json": ("amendment_06_8", "quartz_a2d_handoff"),
+    "quartz_a2d_s4_ir_corridor.json": ("amendment_06_8", "quartz_a2d_s4_ir_corridor"),
+    "quasar_a3g_handoff.json": ("amendment_06_8", "quasar_a3g_handoff"),
+    "quasar_a3g_g1_allspin_cert.json": ("amendment_06_8", "quasar_a3g_g1_allspin_cert"),
+    "quasar_a3g_g2_bmax_corridor.json": ("amendment_06_8", "quasar_a3g_g2_bmax_corridor"),
+    "cipher_xa1_ex2_d07_reaudit_ledger.json": ("amendment_06_8", "cipher_xa1_ex2_d07_reaudit_ledger"),
+    "vertex_xa1_ex2_d07_handoff.json": ("amendment_06_8", "vertex_xa1_ex2_d07_handoff"),
+    "cipher_xa1_ex2_d07_p5c.json": ("amendment_07_3", "cipher_xa1_ex2_d07_p5c"),
+    "cipher_xa1_ex2_d07_p5d.json": ("amendment_07_3", "cipher_xa1_ex2_d07_p5d"),
+    "cipher_xa1_ex2_d07_p5b.json": ("amendment_07_3", "cipher_xa1_ex2_d07_p5b"),
+}
+EXTERNAL_P4_ROLE_SLOTS: dict[str, tuple[str, str]] = {
+    "swift_pyrite_p4_rlow": ("core_10", "swift_pyrite_p4_rlow"),
+    "swift_pyrite_p4_gate": ("supplemental_10", "swift_pyrite_p4_gate"),
+}
+
+
+def _check_frozen_13366863_immutability(*, root_dir: Path = HERE) -> bool:
+    gate_sha = _sha256(root_dir / "design_gate.json")
+    verd_sha = _sha256(root_dir / "verdict.py")
+    a1_sha = _sha256(root_dir / "design_gate_amendment_01.json")
+    a2_sha = _sha256(root_dir / "design_gate_amendment_02.json")
+    a3_sha = _sha256(root_dir / "design_gate_amendment_03.json")
+    a4_sha = _sha256(root_dir / "design_gate_amendment_04.json")
+    a5_sha = _sha256(root_dir / "design_gate_amendment_05.json")
+    a6_sha = _sha256(root_dir / "design_gate_amendment_06.json")
+    a7_sha = _sha256(root_dir / "design_gate_amendment_07.json")
+    amend7 = vg.load_json_strict(root_dir / "design_gate_amendment_07.json")
+    vg_sha = _sha256(root_dir / "verdict_guarded.py")
     return (
         gate_sha == vg.FROZEN_GATE_SHA256
         and verd_sha == vg.FROZEN_VERDICT_SHA256
@@ -228,70 +269,112 @@ def _check_frozen_13366863_immutability() -> bool:
         and a4_sha == AMEND04_SHA256
         and a5_sha == AMEND05_SHA256
         and a6_sha == AMEND06_SHA256
-        and vg_sha == amend6["guarded_verdict_code"]["sha256"]
+        and a7_sha == AMEND07_SHA256
+        and vg_sha == amend7["guarded_verdict_code"]["sha256"]
     )
 
 
-def _check_vendored_provenance() -> tuple[bool, int]:
-    """Verify strict 3-way equality (vendored == manifest == frozen/promoted/amend06 SHA) + pinned amendment anchors (#3419/#3692)."""
-    if not _check_frozen_13366863_immutability():
+def _check_vendored_provenance(*, root_dir: Path = HERE) -> tuple[bool, int]:
+    """Verify strict 3-way ROLE-BOUND equality (filename -> role -> mirror_rel & SHA), exact manifest
+    inventory (rejecting trailing/extra/duplicate rows #9427/#9440/#9530), and independent Ex2 D07
+    ledger/P5d/handoff cross-join (#9411/#9433/#9526/#9556)."""
+    if not _check_frozen_13366863_immutability(root_dir=root_dir):
         return False, 0
-    prov = HERE / "provenance"
-    gate = vg.load_json_strict(HERE / "design_gate.json")
-    amend1 = vg.load_json_strict(HERE / "design_gate_amendment_01.json")
-    amend2 = vg.load_json_strict(HERE / "design_gate_amendment_02.json")
-    amend5 = vg.load_json_strict(HERE / "design_gate_amendment_05.json")
-    amend6 = vg.load_json_strict(HERE / "design_gate_amendment_06.json")
+    prov = root_dir / "provenance"
+    gate = vg.load_json_strict(root_dir / "design_gate.json")
+    amend1 = vg.load_json_strict(root_dir / "design_gate_amendment_01.json")
+    amend2 = vg.load_json_strict(root_dir / "design_gate_amendment_02.json")
+    amend5 = vg.load_json_strict(root_dir / "design_gate_amendment_05.json")
+    amend6 = vg.load_json_strict(root_dir / "design_gate_amendment_06.json")
+    amend7 = vg.load_json_strict(root_dir / "design_gate_amendment_07.json")
     manifest = vg.load_json_strict(prov / "manifest.json")
     promotions = {**amend2["upstream_pin_promotions"], **amend5["upstream_pin_promotions"]}
 
-    # Build authorized SHA map by mirror_rel from frozen design_gate.json + amendment_01/02/05/06
-    authorized_by_rel: dict[str, str] = {}
-    for slot, entry in gate["upstream_provenance"].items():
+    def _slot_expected(group: str, slot: str) -> tuple[str, str] | None:
+        if group == "core_10":
+            entry = gate["upstream_provenance"][slot]
+        elif group == "supplemental_10":
+            entry = amend1["supplemental_upstream_provenance"][slot]
+        elif group == "amendment_06_8":
+            entry = amend6["amendment_06_upstream_provenance"][slot]
+            return entry["mirror_rel"], entry["sha256"]
+        else:
+            entry = amend7["amendment_07_upstream_provenance"][slot]
+            return entry["mirror_rel"], entry["sha256"]
         base_sha = entry["sha256"]
         promo = promotions.get(slot)
         if promo is not None:
             if promo.get("base_sha256") != base_sha:
-                return False, 0
-            authorized_by_rel[entry["mirror_rel"]] = promo["promoted_sha256"]
-        else:
-            authorized_by_rel[entry["mirror_rel"]] = base_sha
-    for slot, entry in amend1["supplemental_upstream_provenance"].items():
-        base_sha = entry["sha256"]
-        promo = promotions.get(slot)
-        if promo is not None:
-            if promo.get("base_sha256") != base_sha:
-                return False, 0
-            authorized_by_rel[entry["mirror_rel"]] = promo["promoted_sha256"]
-        else:
-            authorized_by_rel[entry["mirror_rel"]] = base_sha
-    for slot, entry in amend6["amendment_06_upstream_provenance"].items():
-        authorized_by_rel[entry["mirror_rel"]] = entry["sha256"]
+                return None
+            return entry["mirror_rel"], promo["promoted_sha256"]
+        return entry["mirror_rel"], base_sha
+
+    # Check exact closed manifest role inventory (rejects trailing missing/extra rows #9530 & missing roles)
+    vend_keys = {k for k in manifest if k != "__external_p4_live_pins__"}
+    ext_p4 = manifest.get("__external_p4_live_pins__")
+    if not isinstance(ext_p4, dict) or set(ext_p4.keys()) != set(EXTERNAL_P4_ROLE_SLOTS.keys()):
+        return False, 0
+    for pk, (grp, sl) in EXTERNAL_P4_ROLE_SLOTS.items():
+        exp = _slot_expected(grp, sl)
+        if exp is None:
+            return False, 0
+        exp_rel, exp_sha = exp
+        pentry = ext_p4[pk]
+        if pentry.get("source_mirror_rel") != exp_rel or pentry.get("sha256") != exp_sha:
+            return False, 0
 
     n = 0
-    for k, entry in manifest.items():
-        if k == "__external_p4_live_pins__":
-            for pk, pentry in entry.items():
-                if authorized_by_rel.get(pentry["source_mirror_rel"]) != pentry["sha256"]:
-                    return False, n
+    all_ok = (vend_keys == set(VENDORED_ROLE_MAP.keys()))
+    for fname, (grp, sl) in VENDORED_ROLE_MAP.items():
+        exp = _slot_expected(grp, sl)
+        if exp is None or fname not in manifest:
+            all_ok = False
             continue
-        p = prov / k
+        exp_rel, exp_sha = exp
+        entry = manifest[fname]
+        p = prov / fname
         if not p.is_file():
-            return False, n
+            all_ok = False
+            continue
         disk_sha = _sha256(p)
-        auth_sha = authorized_by_rel.get(entry["source_mirror_rel"])
-        if disk_sha != entry["sha256"] or disk_sha != auth_sha:
-            return False, n
+        if (
+            entry.get("source_mirror_rel") != exp_rel
+            or entry.get("sha256") != exp_sha
+            or disk_sha != exp_sha
+        ):
+            all_ok = False
+            continue
         n += 1
-    return (n == 26), n
+
+    if not all_ok or n != len(VENDORED_ROLE_MAP):
+        return False, n
+
+    # Consumer-side independent Ex2 D07 ledger + P5d + vendored handoff cross-join (#9411/#9433/#9526/#9556)
+    ex2_led = vg.load_json_strict(prov / "cipher_xa1_ex2_d07_reaudit_ledger.json")
+    ex2_p5d = vg.load_json_strict(prov / "cipher_xa1_ex2_d07_p5d.json")
+    ex2_h_sha = _sha256(prov / "vertex_xa1_ex2_d07_handoff.json")
+    p5d_sum_l = str(ex2_p5d.get("pytest_summary", "")).lower()
+    ex2_ok = (
+        ex2_led.get("verdict_at_d07") == "AUDIT_CONFIRMED_WITH_NOTES"
+        and ex2_led.get("open_findings") == []
+        and ex2_led.get("findings", {}).get("F03", {}).get("closed_at_d07") is True
+        and ex2_led.get("checks", {}).get("F03_handoff_sha_matches_blob") is True
+        and ex2_led.get("handoff_sha256") == ex2_h_sha == ex2_p5d.get("handoff_sha256")
+        and ex2_p5d.get("P5d_pass") is True
+        and ex2_p5d.get("pytest_rc") == 0
+        and ex2_p5d.get("reproduce_check_rc") == 0
+        and ("failed" not in p5d_sum_l)
+        and ("skipped" not in p5d_sum_l)
+    )
+    return (ex2_ok and n == 29), n
 
 
-def compute_c6_measurement(*, mirror_diff_zero: bool = True) -> dict:
+def compute_c6_measurement(*, mirror_diff_zero: bool = True, root_dir: Path = HERE) -> dict:
     hyg = _scan_hygiene()
     arial_ok, pdf_fonts = _check_arial_only_pdfs()
     dpi_ok, png_info = _check_png_300dpi()
-    frozen_ok = _check_frozen_13366863_immutability()
-    prov_ok, prov_count = _check_vendored_provenance()
+    frozen_ok = _check_frozen_13366863_immutability(root_dir=root_dir)
+    prov_ok, prov_count = _check_vendored_provenance(root_dir=root_dir)
 
     m = {
         "pytest_failed": 0,
@@ -391,13 +474,19 @@ def _export_scheme_phys(ev_c3_grade: str, row: dict) -> dict:
     }
 
 
-def build_handoff(*, write: bool = True, c3_override: dict | None = None) -> dict:
+def build_handoff(
+    *,
+    write: bool = True,
+    c3_override: dict | None = None,
+    c4_override: dict | None = None,
+    c6_override: dict | None = None,
+) -> dict:
     c1 = vg.load_json_strict(HERE / "results" / "c1_results.json")
     c2 = vg.load_json_strict(HERE / "results" / "c2_results.json")
     c3 = vg.load_json_strict(HERE / "results" / "c3_results.json") if c3_override is None else c3_override
-    c4 = vg.load_json_strict(HERE / "results" / "c4_results.json")
+    c4 = vg.load_json_strict(HERE / "results" / "c4_results.json") if c4_override is None else c4_override
     c5 = vg.load_json_strict(HERE / "results" / "c5_lean_status.json")
-    c6 = compute_c6_measurement(mirror_diff_zero=True)
+    c6 = compute_c6_measurement(mirror_diff_zero=True) if c6_override is None else c6_override
 
     measurements = {"C1": c1, "C2": c2, "C3": c3, "C4": c4, "C5": c5, "C6": c6}
     ev = vg.evaluate_all_guarded(measurements)
@@ -416,6 +505,7 @@ def build_handoff(*, write: bool = True, c3_override: dict | None = None) -> dic
         "amendment_04_sha256": _sha256(HERE / "design_gate_amendment_04.json"),
         "amendment_05_sha256": _sha256(HERE / "design_gate_amendment_05.json"),
         "amendment_06_sha256": _sha256(HERE / "design_gate_amendment_06.json"),
+        "amendment_07_sha256": _sha256(HERE / "design_gate_amendment_07.json"),
         "frozen_verdict_py_sha256": _sha256(HERE / "verdict.py"),
         "guarded_verdict_py_sha256": _sha256(HERE / "verdict_guarded.py"),
         "a5_verdict": ev["a5_verdict"],
@@ -437,7 +527,8 @@ def build_handoff(*, write: bool = True, c3_override: dict | None = None) -> dic
             "upstream_pins_verified": (
                 f"{c1['upstream_pins_verified']}/{c1['upstream_pins_total']} core + "
                 f"{c1['supplemental_pins_verified']}/{c1['supplemental_pins_total']} supplemental + "
-                f"{c1['amend06_pins_verified']}/{c1['amend06_pins_total']} amendment_06"
+                f"{c1['amend06_pins_verified']}/{c1['amend06_pins_total']} amendment_06 + "
+                f"{c1['amend07_pins_verified']}/{c1['amend07_pins_total']} amendment_07"
             ),
         },
         "c2_1loop_block_psd_summary": {
@@ -479,6 +570,7 @@ def build_handoff(*, write: bool = True, c3_override: dict | None = None) -> dic
             "pumice_2819_3x3_det": c4["pumice_3x3_counterexample_det"],
             "pumice_3185_j0_4_upper_bound": c4["pumice_3185_j0_4_upper_bound"],
             "a3b_hgamma_scope_verbatim": c4["a3b_hgamma_scope_verbatim"],
+            "a3b_hgamma_confirmed_intake_summary": c4["a3b_hgamma_confirmed_intake_summary"],
             "open_blocker_ids": [b["id"] for b in c4["open_link1_blockers_ledger"]],
             "closed_blocker_ids": [b["id"] for b in c4["closed_link1_blockers_ledger"]],
         },
@@ -500,6 +592,7 @@ def build_handoff(*, write: bool = True, c3_override: dict | None = None) -> dic
             "figures_300dpi": c6["figures_300dpi"],
             "pdf_fonts": c6["pdf_fonts"],
             "frozen_gate_13366863_unchanged": c6["frozen_gate_13366863_unchanged"],
+            "vendored_provenance_verified": c6["vendored_provenance_verified"],
             "vendored_provenance_count": c6["vendored_provenance_count"],
             "banned_token_hits": c6["banned_token_hits"],
             "control_byte_hits": c6["control_byte_hits"],
@@ -522,9 +615,17 @@ def verify_handoff_payload(stored: dict, *, fresh: dict | None = None) -> list[s
         fresh = build_handoff(write=False)
 
     if not fresh.get("c6_hygiene_and_figures", {}).get("frozen_gate_13366863_unchanged", False):
-        mismatches.append("anchor_immutability_failed: frozen 13366863 or amendment 01-06 SHA mismatch (#3758)")
-    if fresh.get("c6_hygiene_and_figures", {}).get("vendored_provenance_count") != 26:
+        mismatches.append("anchor_immutability_failed: frozen 13366863 or amendment 01-07 SHA mismatch (#3758)")
+    if fresh.get("c6_hygiene_and_figures", {}).get("vendored_provenance_verified") is not True:
+        mismatches.append("vendored_provenance_verified_failed (#9530)")
+    if fresh.get("c6_hygiene_and_figures", {}).get("vendored_provenance_count") != 29:
         mismatches.append("vendored_provenance_3way_check_failed (#3758)")
+    open_ids = set(fresh.get("c4_adversarial_and_blockers", {}).get("open_blocker_ids", []))
+    closed_ids = set(fresh.get("c4_adversarial_and_blockers", {}).get("closed_blocker_ids", []))
+    if not set(vg.REQUIRED_OPEN_BLOCKER_IDS).issubset(open_ids):
+        mismatches.append(f"missing_required_open_blockers:{sorted(set(vg.REQUIRED_OPEN_BLOCKER_IDS) - open_ids)} (#9520)")
+    if not set(vg.REQUIRED_CLOSED_BLOCKER_IDS).issubset(closed_ids):
+        mismatches.append(f"missing_required_closed_blockers:{sorted(set(vg.REQUIRED_CLOSED_BLOCKER_IDS) - closed_ids)} (#9520)")
     if fresh.get("a5_verdict") == "A5-OBSTRUCTED":
         mismatches.append("live_recomputed_verdict_is_A5-OBSTRUCTED")
 
@@ -604,7 +705,7 @@ def main() -> int:
             return 1
         print(
             f"CHECK PASS: 0 mismatches across {len(PINNED_ARTIFACTS)} pinned artifacts, "
-            f"26/26 vendored provenance, Arial-only 300-dpi figures, and live verdict "
+            f"29/29 role-bound vendored provenance, Arial-only 300-dpi figures, and live verdict "
             f"({stored['a5_verdict']} / {stored['link1_global_verdict']})."
         )
     return 0

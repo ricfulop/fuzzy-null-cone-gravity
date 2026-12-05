@@ -50,11 +50,17 @@ def test_live_c1_through_c6_physics_and_math_assertions():
     for g in ("C1", "C2", "C3", "C4", "C5", "C6"):
         assert ev["grades"][g]["grade"] == "CERTIFIED"
 
-    # C1 checks (10 core + 10 supplemental + 8 amendment_06 = 28 Link 1 pins; 26 vendored + 2 external P4)
+    # C1 checks (10 core + 10 supplemental + 8 amendment_06 + 3 amendment_07 = 31 Link 1 pins; 29 vendored + 2 external P4)
     c1 = res["C1"]
-    assert c1["upstream_pins_verified"] == 10 and c1["supplemental_pins_verified"] == 10 and c1["amend06_pins_verified"] == 8
+    assert (
+        c1["upstream_pins_verified"] == 10
+        and c1["supplemental_pins_verified"] == 10
+        and c1["amend06_pins_verified"] == 8
+        and c1["amend07_pins_verified"] == 3
+    )
     assert c1["all_pins_match_frozen_or_promoted"] is True
     assert c1["planck_8pi_checks"]["xa1_ex2_d07_blob_sha_matched"] is True
+    assert c1["planck_8pi_checks"]["xa1_ex2_d07_p5_supporting_records_verified"] is True
     assert c1["harmonized_beta_table_L_MP_per_alpha_pi_m2"]["complex_scalar"]["L_MP"] == "-1/720"
     assert c1["harmonized_beta_table_L_MP_per_alpha_pi_m2"]["dirac_fermion"]["L_MP"] == "1/360"
     assert c1["harmonized_beta_table_L_MP_per_alpha_pi_m2"]["w_boson"]["L_MP"] == "-1/240"
@@ -99,9 +105,9 @@ def test_live_c1_through_c6_physics_and_math_assertions():
     assert c3["rn_wgc_mostly_plus_audit"]["extremality_shift_strictly_positive"] is True
     assert c3["rn_wgc_mostly_plus_audit"]["log10_hierarchy_ratio"] > 42.0
 
-    # C4 checks: 24/24 mutations killed, -95/256, -49/32, -39407/99225, and data-driven blocker ledgers
+    # C4 checks: 27/27 mutations killed, -95/256, -49/32, -39407/99225, and data-driven blocker ledgers
     c4 = res["C4"]
-    assert c4["mutations_passed"] == 24 and c4["mutations_total"] == 24
+    assert c4["mutations_passed"] == 27 and c4["mutations_total"] == 27
     assert c4["pumice_counterexample_det"] == "-95/256"
     assert c4["pumice_3x3_counterexample_det"] == "-49/32"
     assert c4["pumice_3185_j0_4_upper_bound"] == "-39407/99225"
@@ -252,10 +258,26 @@ def test_live_input_mutations_flip_recomputed_verdict():
     assert rebuilt_raw["a5_verdict"] == "A5-OBSTRUCTED"
     assert rebuilt_raw["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-6"]["certified_5ch_common_corridor_valid"] is False
 
-    # Mutate real C4: forge LINK1-PASS
+    # Mutate real C4: forge LINK1-PASS OR delete L1-OPEN-01 / L1-OPEN-04 (#9520 rebuilt-handoff regression!)
     m4 = deepcopy(base)
     m4["C4"]["link1_pass_forged"] = True
     assert vg.evaluate_all_guarded(m4)["a5_verdict"] == "A5-OBSTRUCTED"
+
+    for del_key, target_id in (("open_link1_blockers_ledger", "L1-OPEN-01"), ("closed_link1_blockers_ledger", "L1-OPEN-04")):
+        m4_del = deepcopy(base["C4"])
+        m4_del[del_key] = [b for b in m4_del[del_key] if b["id"] != target_id]
+        rebuilt_del = reproduce.build_handoff(write=False, c4_override=m4_del)
+        assert rebuilt_del["gate_grades"]["C4"] == "OBSTRUCTED"
+        assert rebuilt_del["a5_verdict"] == "A5-OBSTRUCTED"
+        assert reproduce.verify_handoff_payload(rebuilt_del, fresh=rebuilt_del)  # fails closed on rebuilt handoff (#9520)!
+
+    # Mutate real C6: vendored_provenance_verified=False with count=29 (#9530 rebuilt-handoff regression!)
+    m6_prov = deepcopy(base["C6"])
+    m6_prov["vendored_provenance_verified"] = False
+    rebuilt_c6 = reproduce.build_handoff(write=False, c6_override=m6_prov)
+    assert rebuilt_c6["gate_grades"]["C6"] == "OBSTRUCTED"
+    assert rebuilt_c6["a5_verdict"] == "A5-OBSTRUCTED"
+    assert reproduce.verify_handoff_payload(rebuilt_c6, fresh=rebuilt_c6)  # fails closed on rebuilt handoff (#9530)!
 
     # Mutate real C5: disallowed axiom
     m5 = deepcopy(base)
@@ -272,8 +294,13 @@ def test_c1_helix_3419_two_file_swap_and_c3_pumice_3185_upstream_fail_closed(tmp
             "design_gate.json",
             "design_gate_amendment_01.json",
             "design_gate_amendment_02.json",
+            "design_gate_amendment_03.json",
+            "design_gate_amendment_04.json",
             "design_gate_amendment_05.json",
             "design_gate_amendment_06.json",
+            "design_gate_amendment_07.json",
+            "verdict.py",
+            "verdict_guarded.py",
         ):
             shutil.copy2(HERE / f, dst / f)
         shutil.copytree(HERE / "provenance", dst / "provenance")
@@ -374,4 +401,61 @@ def test_recursive_hygiene_figures_and_security():
     assert c6["figures_300dpi"] is True
     assert c6["frozen_gate_13366863_unchanged"] is True
     assert c6["vendored_provenance_verified"] is True
-    assert c6["vendored_provenance_count"] == 26
+    assert c6["vendored_provenance_count"] == 29
+
+
+def test_amendment_07_role_binding_trailing_row_and_p5d_self_consistency(tmp_path: Path):
+    """Live isolated regressions closing @pumice #9530, @pumice #9427 / @calcite #9440, @cipher #9433, & @calcite #9526 / @swift-boron #9556."""
+    def _clone(sub: str) -> Path:
+        dst = tmp_path / sub
+        dst.mkdir()
+        for f in (
+            "design_gate.json",
+            "design_gate_amendment_01.json",
+            "design_gate_amendment_02.json",
+            "design_gate_amendment_03.json",
+            "design_gate_amendment_04.json",
+            "design_gate_amendment_05.json",
+            "design_gate_amendment_06.json",
+            "design_gate_amendment_07.json",
+            "verdict.py",
+            "verdict_guarded.py",
+        ):
+            shutil.copy2(HERE / f, dst / f)
+        shutil.copytree(HERE / "provenance", dst / "provenance")
+        return dst
+
+    # 1. Baseline isolated clone passes role-bound provenance (True, 29)
+    c0 = _clone("clean")
+    assert reproduce._check_vendored_provenance(root_dir=c0) == (True, 29)
+
+    # 2. #9530: trailing missing-file row after 29 valid rows -> (False, 29) & C6 OBSTRUCTED + rebuilt verify fails!
+    c1 = _clone("trailing_row_9530")
+    mp1 = c1 / "provenance" / "manifest.json"
+    m1 = vg.load_json_strict(mp1)
+    m1["z_trailing_missing.json"] = {"bytes": 1, "sha256": "0" * 64, "source_mirror_rel": "x/z_trailing_missing.json"}
+    mp1.write_text(vg.dumps_json_strict(m1, indent=2, sort_keys=True), encoding="utf-8")
+    assert reproduce._check_vendored_provenance(root_dir=c1) == (False, 29)
+    c6_bad = reproduce.compute_c6_measurement(mirror_diff_zero=True, root_dir=c1)
+    assert c6_bad["guarded_grade"]["grade"] == "OBSTRUCTED"
+    rebuilt_bad = reproduce.build_handoff(write=False, c6_override=c6_bad)
+    assert reproduce.verify_handoff_payload(rebuilt_bad, fresh=rebuilt_bad)
+
+    # 3. #9427 / #9440: duplicating authorized ledger into handoff role (and G0c into G1 role) -> (False, ...) & C1 OBSTRUCTED!
+    c2 = _clone("dup_role_9427")
+    shutil.copy2(c2 / "provenance" / "cipher_xa1_ex2_d07_reaudit_ledger.json", c2 / "provenance" / "vertex_xa1_ex2_d07_handoff.json")
+    mp2 = c2 / "provenance" / "manifest.json"
+    m2 = vg.load_json_strict(mp2)
+    m2["vertex_xa1_ex2_d07_handoff.json"] = deepcopy(m2["cipher_xa1_ex2_d07_reaudit_ledger.json"])
+    mp2.write_text(vg.dumps_json_strict(m2, indent=2, sort_keys=True), encoding="utf-8")
+    assert reproduce._check_vendored_provenance(root_dir=c2)[0] is False
+    assert c1_mod.run_c1(root_dir=c2)["guarded_grade"]["grade"] == "OBSTRUCTED"
+
+    # 4. #9526 / #9556: P5d pytest_rc=1 with P5d_pass left True -> rejected by both _check_vendored_provenance & C1!
+    c3 = _clone("p5d_rc1_9526")
+    p5d_p = c3 / "provenance" / "cipher_xa1_ex2_d07_p5d.json"
+    p5d_d = vg.load_json_strict(p5d_p)
+    p5d_d["pytest_rc"] = 1
+    p5d_p.write_text(vg.dumps_json_strict(p5d_d, indent=2, sort_keys=True), encoding="utf-8")
+    assert reproduce._check_vendored_provenance(root_dir=c3)[0] is False
+    assert c1_mod.run_c1(root_dir=c3)["guarded_grade"]["grade"] == "OBSTRUCTED"

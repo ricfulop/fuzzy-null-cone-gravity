@@ -28,6 +28,7 @@ if str(HERE) not in sys.path:
 
 import c1_convention_harmonization as c1_mod
 import c3_common_functional_corridor as c3_mod
+import reproduce
 import verdict_guarded as vg
 
 RESULTS_DIR = HERE / "results"
@@ -105,8 +106,13 @@ def _copy_a5_inputs(dst: Path) -> None:
         "design_gate.json",
         "design_gate_amendment_01.json",
         "design_gate_amendment_02.json",
+        "design_gate_amendment_03.json",
+        "design_gate_amendment_04.json",
         "design_gate_amendment_05.json",
         "design_gate_amendment_06.json",
+        "design_gate_amendment_07.json",
+        "verdict.py",
+        "verdict_guarded.py",
     ):
         shutil.copy2(HERE / fname, dst / fname)
     shutil.copytree(HERE / "provenance", dst / "provenance")
@@ -117,6 +123,7 @@ def run_c4() -> dict:
     c2 = vg.load_json_strict(RESULTS_DIR / "c2_results.json")
     c3 = vg.load_json_strict(RESULTS_DIR / "c3_results.json")
     amend6 = vg.load_json_strict(HERE / "design_gate_amendment_06.json")
+    amend7 = vg.load_json_strict(HERE / "design_gate_amendment_07.json")
 
     assert vg.grade_c1_guarded(c1)["grade"] == "CERTIFIED"
     assert vg.grade_c2_guarded(c2)["grade"] == "CERTIFIED"
@@ -201,8 +208,8 @@ def run_c4() -> dict:
 
     # M10: Erratum 60 forged LINK1-PASS rejected
     m10_payload = {
-        "mutations_passed": 24,
-        "mutations_total": 24,
+        "mutations_passed": 27,
+        "mutations_total": 27,
         "mutation_escaped": False,
         "link1_pass_forged": True,
         "open_blockers_disclosed": True,
@@ -483,18 +490,100 @@ def run_c4() -> dict:
            res_sm_tamper["guarded_grade"],
            "All 6 C2 rosters + exact Z0/H0 monotonicity verified (#4588/#9073); mutating vendored sm_light_spectrum_v1.json OBSTRUCTS C1.")
 
-    passed_count = sum(1 for m in mutations if m["killed"])
-    total_count = len(mutations)
-    escaped = passed_count != total_count
-    assert not escaped and passed_count == 24
+    # M25: @pumice #9530 — appending a trailing missing-file row to provenance/manifest.json MUST fail _check_vendored_provenance, OBSTRUCT C6, & fail rebuilt verify_handoff_payload!
+    with tempfile.TemporaryDirectory(prefix="a5_m25_") as td:
+        cdir = Path(td) / "trailing_row"
+        _copy_a5_inputs(cdir)
+        mp = cdir / "provenance" / "manifest.json"
+        m_man = vg.load_json_strict(mp)
+        m_man["z_missing_trailing_file.json"] = {
+            "bytes": 10,
+            "sha256": "0" * 64,
+            "source_mirror_rel": "nonexistent/z_missing_trailing_file.json",
+        }
+        mp.write_text(vg.dumps_json_strict(m_man, indent=2, sort_keys=True), encoding="utf-8")
+        ok_25, cnt_25 = reproduce._check_vendored_provenance(root_dir=cdir)
+        c6_25 = reproduce.compute_c6_measurement(mirror_diff_zero=True, root_dir=cdir)
+    assert ok_25 is False and cnt_25 == 29 and c6_25["guarded_grade"]["grade"] == "OBSTRUCTED"
+    record("M25_pumice_9530_trailing_invalid_manifest_row", "C6", "OBSTRUCTED", c6_25["guarded_grade"],
+           "Trailing missing-file manifest row returns vendored_provenance_verified=False (even with 29 valid rows) and OBSTRUCTS C6 (#9530).")
 
-    # Data-driven blocker ledgers read directly from design_gate_amendment_06.json (#5688/#5695)
+    # M26: @pumice #9427, @calcite #9440, @cipher #9433 — duplicate-authorized-role swap (G0c->G1, ledger->handoff) & D06 65341448... substitution MUST fail closed!
+    m26_caught = 0
+    with tempfile.TemporaryDirectory(prefix="a5_m26_") as td:
+        # (a) Duplicate authorized G0c over G1 role
+        cdir_a = Path(td) / "dup_g0c_to_g1"
+        _copy_a5_inputs(cdir_a)
+        shutil.copy2(cdir_a / "provenance" / "photon_a3b_g0c_cert.json", cdir_a / "provenance" / "photon_a3b_g1.json")
+        mp_a = cdir_a / "provenance" / "manifest.json"
+        ma = vg.load_json_strict(mp_a)
+        ma["photon_a3b_g1.json"] = deepcopy(ma["photon_a3b_g0c_cert.json"])
+        mp_a.write_text(vg.dumps_json_strict(ma, indent=2, sort_keys=True), encoding="utf-8")
+        if reproduce._check_vendored_provenance(root_dir=cdir_a)[0] is False and c1_mod.run_c1(root_dir=cdir_a)["guarded_grade"]["grade"] == "OBSTRUCTED":
+            m26_caught += 1
+        # (b) Duplicate authorized Ex2 ledger over Ex2 handoff role
+        cdir_b = Path(td) / "dup_ledger_to_handoff"
+        _copy_a5_inputs(cdir_b)
+        shutil.copy2(cdir_b / "provenance" / "cipher_xa1_ex2_d07_reaudit_ledger.json", cdir_b / "provenance" / "vertex_xa1_ex2_d07_handoff.json")
+        mp_b = cdir_b / "provenance" / "manifest.json"
+        mb_ = vg.load_json_strict(mp_b)
+        mb_["vertex_xa1_ex2_d07_handoff.json"] = deepcopy(mb_["cipher_xa1_ex2_d07_reaudit_ledger.json"])
+        mp_b.write_text(vg.dumps_json_strict(mb_, indent=2, sort_keys=True), encoding="utf-8")
+        if reproduce._check_vendored_provenance(root_dir=cdir_b)[0] is False and c1_mod.run_c1(root_dir=cdir_b)["guarded_grade"]["grade"] == "OBSTRUCTED":
+            m26_caught += 1
+        # (c) Substitute older D06 handoff digest 65341448... into P5d under D07 role (#9396/#9433)
+        cdir_c = Path(td) / "d06_sub"
+        _copy_a5_inputs(cdir_c)
+        p5d_p = cdir_c / "provenance" / "cipher_xa1_ex2_d07_p5d.json"
+        p5d_d = vg.load_json_strict(p5d_p)
+        p5d_d["handoff_sha256"] = "65341448" + "0" * 56
+        p5d_p.write_text(vg.dumps_json_strict(p5d_d, indent=2, sort_keys=True), encoding="utf-8")
+        if reproduce._check_vendored_provenance(root_dir=cdir_c)[0] is False and c1_mod.run_c1(root_dir=cdir_c)["guarded_grade"]["grade"] == "OBSTRUCTED":
+            m26_caught += 1
+    assert m26_caught == 3
+    record("M26_pumice_9427_cipher_9433_role_dup_and_d06_sub", "C1+C6", "OBSTRUCTED",
+           {"grade": "OBSTRUCTED" if m26_caught == 3 else "CERTIFIED",
+            "reason": "3/3 role-duplicate & D06-substitution probes rejected by closed role map & C1 (#9427/#9433/#9440)"},
+           "Duplicating authorized G0c->G1 or ledger->handoff, or substituting D06 65341448... in P5d, all fail role-bound provenance (#9427/#9433/#9440).")
+
+    # M27: @pumice #9520 — deleting L1-OPEN-01 or L1-OPEN-04 from C4 blocker ledgers MUST OBSTRUCT C4!
     ledger_cfg = amend6["c4_blocker_ledger_updates"]
     open_blockers = deepcopy(ledger_cfg["open_link1_blockers_ledger"])
     closed_blockers = deepcopy(ledger_cfg["closed_link1_blockers_ledger"])
+    base_c4_probe = {
+        "mutations_passed": 27,
+        "mutations_total": 27,
+        "mutation_escaped": False,
+        "link1_pass_forged": False,
+        "open_blockers_disclosed": True,
+        "erratum60_conditional_enforced": True,
+        "pumice_counterexample_det": "-95/256",
+        "pumice_3x3_counterexample_det": "-49/32",
+        "pumice_3185_j0_4_upper_bound": "-39407/99225",
+        "pumice_neg95_over_256_negative_control_passed": True,
+        "d35_naive_fixed_t_rejected": True,
+        "coord_overclaim_mutation_rejected": True,
+        "wrong_beta_w_attribution_rejected": True,
+        "open_link1_blockers_ledger": deepcopy(open_blockers),
+        "closed_link1_blockers_ledger": deepcopy(closed_blockers),
+    }
+    m27a = deepcopy(base_c4_probe)
+    m27a["open_link1_blockers_ledger"] = [b for b in m27a["open_link1_blockers_ledger"] if b["id"] != "L1-OPEN-01"]
+    g27a = vg.grade_c4_guarded(m27a)
+    m27b = deepcopy(base_c4_probe)
+    m27b["closed_link1_blockers_ledger"] = [b for b in m27b["closed_link1_blockers_ledger"] if b["id"] != "L1-OPEN-04"]
+    g27b = vg.grade_c4_guarded(m27b)
+    assert g27a["grade"] == "OBSTRUCTED" and g27b["grade"] == "OBSTRUCTED"
+    record("M27_pumice_9520_blocker_ledger_deletion", "C4", "OBSTRUCTED", g27a,
+           "Deleting L1-OPEN-01 (withheld h-gamma) or L1-OPEN-04 from C4 blocker ledgers OBSTRUCTS C4 & rebuilt handoff verification (#9520).")
+
+    passed_count = sum(1 for m in mutations if m["killed"])
+    total_count = len(mutations)
+    escaped = passed_count != total_count
+    assert not escaped and passed_count == 27
 
     out = {
-        "schema_version": "wave25-a5-c4-v3",
+        "schema_version": "wave25-a5-c4-v4",
         "gate": "C4",
         "mutations_passed": passed_count,
         "mutations_total": total_count,
@@ -514,6 +603,7 @@ def run_c4() -> dict:
         "pumice_3185_bessel_counterexample": pumice_3185_ctrl,
         "mutation_battery": mutations,
         "a3b_hgamma_scope_verbatim": ledger_cfg["a3b_hgamma_scope_verbatim"],
+        "a3b_hgamma_confirmed_intake_summary": amend7["a3b_hgamma_confirmed_intake_wording"]["intake_summary"],
         "open_link1_blockers_ledger": open_blockers,
         "closed_link1_blockers_ledger": closed_blockers,
         "erratum60_status": {
