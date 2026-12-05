@@ -260,3 +260,74 @@ def test_input_readers_refuse_non_rfc8259_constants(tmp_path):
         rc.read_census_table(str(path))
     with pytest.raises(ValueError):
         rc.read_b2_polytopes(str(path))
+
+
+# ---- prism's B1 v2 handoff against the census and the B1 table (board #968) --------------
+
+
+def _b1v2(doc: dict, pid: str) -> dict:
+    return next(e for e in doc["b1_v2"]["candidates"] if e["id"] == pid)
+
+
+def test_b1_v2_handoff_matches_its_pin():
+    assert rb.sha256_file(rc.B1V2_HANDOFF) == rc.B1V2_HANDOFF_SHA256
+    assert rc.build()["inputs"]["b1_v2_handoff"]["pin_matches"] is True
+
+
+def test_b1_v2_certified_champions_are_the_two_trilayers():
+    block = rc.build()["b1_v2"]
+    assert block["certified_h3_minus"] == ["KS_59_3_02", "KS_75_3_08"]
+    assert block["champions_are_the_certified_pair"] is True
+    assert block["candidates_count_matches_handoff"] is True
+    assert block["certified_count_matches_handoff"] is True
+    assert block["all_candidates_in_b1_table"] is True
+    assert block["all_identities_hold"] is True
+
+
+def test_b1_v2_champions_reconcile_with_the_census_and_the_b1_table():
+    doc = rc.build()
+    kst = _b1v2(doc, "KS_59_3_02")
+    assert (kst["h11"], kst["h21"], kst["h21_plus"], kst["L_handoff"], kst["L_benchmark"]) == (59, 3, 0, "32", "32")
+    assert (kst["census_rows_at_pair"], kst["b1_rows_at_pair"], kst["pair_fully_scanned"]) == (3, 3, True)
+    ks75 = _b1v2(doc, "KS_75_3_08")
+    assert (ks75["h11"], ks75["h21"], ks75["h21_plus"], ks75["L_handoff"], ks75["L_benchmark"]) == (75, 3, 0, "40", "40")
+    assert (ks75["census_rows_at_pair"], ks75["b1_rows_at_pair"], ks75["pair_fully_scanned"]) == (26, 15, False)
+    assert kst["b1_row_L_equals_benchmark"] is True and ks75["b1_row_L_equals_benchmark"] is True
+    assert kst["b1_row_favorable"] is True and ks75["b1_row_favorable"] is True
+
+
+def test_b1_v2_split_candidates_carry_the_orientifold_l():
+    doc = rc.build()
+    split = [e for e in doc["b1_v2"]["candidates"] if e["h21_plus"] > 0]
+    assert sorted(e["id"] for e in split) == [
+        "KS_56_4_09", "KS_56_4_10", "KS_56_4_11", "KS_58_4_05", "KS_58_4_07", "KS_74_2_01", "KS_77_3_03"]
+    assert all(e["L_handoff"] != e["L_benchmark"] for e in split)
+    assert all(e["L_identity_holds"] and e["chi_identity_holds"] for e in split)
+    assert (_b1v2(doc, "KS_77_3_03")["L_handoff"], _b1v2(doc, "KS_77_3_03")["L_benchmark"]) == ("40", "41")
+
+
+def test_mutation_a_candidate_L_breaks_the_identity():
+    handoff = copy.deepcopy(rc.read_b1v2_handoff())
+    cand = next(c for c in handoff["candidates"] if c["polytope_id"] == "KS_75_3_08")
+    cand["L_budget"] = "41"
+    doc = rc.build(b1v2_handoff=handoff)
+    assert _b1v2(doc, "KS_75_3_08")["L_identity_holds"] is False
+    assert _b1v2(doc, "KS_75_3_08")["chi_identity_holds"] is False
+    assert doc["b1_v2"]["all_identities_hold"] is False
+
+
+def test_mutation_dropping_a_champion_from_the_b1_table_is_flagged():
+    rows = [r for r in rc.read_b1_rows() if r["polytope_id"] != "KS_59_3_02"]
+    doc = rc.build(b1_rows=rows)
+    assert _b1v2(doc, "KS_59_3_02")["in_b1_table"] is False
+    assert _b1v2(doc, "KS_59_3_02")["pair_fully_scanned"] is False
+    assert doc["b1_v2"]["all_candidates_in_b1_table"] is False
+
+
+def test_b1_v2_champions_carry_the_index_2_mirror_flag_from_the_handoff():
+    # Prism's B1 v2 report, open limit 2: divisor_basis_elim_det = 2 is OPEN for both champions.
+    doc = rc.build()
+    assert _b1v2(doc, "KS_59_3_02")["mirror_divisor_basis_elim_det"] == 2
+    assert _b1v2(doc, "KS_75_3_08")["mirror_divisor_basis_elim_det"] == 2
+    others = [e for e in doc["b1_v2"]["candidates"] if e["id"] not in ("KS_59_3_02", "KS_75_3_08")]
+    assert len(others) == 7 and all(e["mirror_divisor_basis_elim_det"] == 1 for e in others)

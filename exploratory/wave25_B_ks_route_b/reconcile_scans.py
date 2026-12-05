@@ -5,11 +5,12 @@ Pinned inputs, all in this folder:
   inputs/b1_catalog_table_57e4b969.tsv             B1 root catalogue (run 57e4b969, commit 58bd369)
   inputs/pulsar_e0375d0_stage1_pfv_results.json    B2 Stage 1 export (git blob 5ee79d6d)
   inputs/pulsar_79f0d31_b2_handoff.json            B2 handoff v2 (git blob 04ea14e8), the Lefschetz split
+  inputs/prism_b1v2_b1_to_b2_handoff.json          B1 v2 handoff (sha256 142e3ff7), nine candidates
 
 Writes scan_reconciliation.json (strict RFC-8259). Every count is exact. Favourability is not
 computed: B1's favorable flag is read as recorded and B2's selection as exported. Coverage is
 stated against catalogue rows only. Each B2 polytope carries its benchmark L beside the split
-L_true that the handoff or a cited board post fixes; the benchmark remains the L_budget field. Each B2 entry also carries its scope: the L_budget label, the handoff's LCS status for the sign flip, and the all-even net margins at the benchmark and at L_true (board #818).
+L_true that the handoff or a cited board post fixes; the benchmark remains the L_budget field. Each B2 entry also carries its scope: the L_budget label, the handoff's LCS status for the sign flip, and the all-even net margins at the benchmark and at L_true (board #818). The b1_v2 block checks prism's B1 v2 handoff against the census, the B1 table and two identities (board #968).
 
   python3 -I reconcile_scans.py           write scan_reconciliation.json
   python3 -I reconcile_scans.py --check   exit 1 when the committed file is not a fresh build
@@ -32,13 +33,16 @@ import replay_b2_stage1 as rb  # noqa: E402
 CENSUS = os.path.join(HERE, "census_hodge_pairs.json")
 B1_TABLE = os.path.join(HERE, "inputs", "b1_catalog_table_57e4b969.tsv")
 B2_EXPORT = rb.INPUT
+B1V2_HANDOFF = os.path.join(HERE, "inputs", "prism_b1v2_b1_to_b2_handoff.json")
 OUT = os.path.join(HERE, "scan_reconciliation.json")
 
 B1_TABLE_SHA256 = "f50159891dd0caba8d360cac89da317cb18ccb4c93a01fabfb3154c6b7b0d4df"
+B1V2_HANDOFF_SHA256 = "142e3ff76f154ac7cb28faf4210bbea83fded77785b698a1e6d3461862aacd1b"
 PRIMARY_WINDOW = {"h11_min": 2, "h12_max": 5}  # design_gate.json primary_window
 B1_H21 = (2, 3, 4)  # small h21 in the B1 gate (steer 42)
 B1_H11 = (15, 80)  # B1 G2 range (board post 203)
 B2_CHAMPIONS = ("ks_h60_4_a4c5f7b3b568", "ks_h61_4_2f7f7313ad51")  # board post 409
+B1V2_CHAMPIONS = ("KS_59_3_02", "KS_75_3_08")  # the two CERTIFIED_H3_MINUS candidates of prism's B1 v2 handoff (board #968)
 B1_PAIR_CAP = 15  # design_gate.json frozen_ks_slice.max_polytopes_per_pair (commit 100246a)
 B1_H21_CAP = 80  # design_gate.json frozen_ks_slice.max_polytopes_per_h21 (commit 100246a)
 
@@ -108,12 +112,82 @@ def read_b2_polytopes(path: str = B2_EXPORT) -> list:
     return rb._strict_load(path)["polytopes"]
 
 
+def read_b1v2_handoff(path: str = B1V2_HANDOFF) -> dict:
+    return rb._strict_load(path)
+
+
+def _b1v2_block(census: dict, b1_rows: list, handoff: dict) -> dict:
+    """Prism's B1 v2 handoff against the census and the pinned B1 table (board #968).
+
+    The handoff's L_budget is the orientifold-sourced L = (N_O3 + sum_chi_O7) / 4. It equals the benchmark
+    minus the candidate's h21_plus, so it is lower than the B1 table's benchmark L_budget wherever h21_plus > 0.
+    The PFV counts, margins and torsion and LCS certificates that prism and pulsar report for the champions are
+    not in the handoff and are not reproduced here.
+    """
+    by_id = {row["polytope_id"]: row for row in b1_rows}
+    b1_count: dict = {}
+    for row in b1_rows:
+        key = (int(row["h11"]), int(row["h21"]))
+        b1_count[key] = b1_count.get(key, 0) + 1
+    entries = []
+    for c in handoff["candidates"]:
+        h11, h21 = rb._int(c["h11"]), rb._int(c["h21"])
+        key = (h11, h21)
+        rec = c["recommended_orientifold"]
+        mirror = c["mirror_geometry"]
+        bench = _benchmark(h11, h21)
+        h21_plus = rb._int(c["h21_plus"])
+        L = rb._frac(c["L_budget"])
+        sum_chi = rb._int(rec["N_O3"]) + rb._int(rec["sum_chi_O7"])
+        row = by_id.get(c["polytope_id"])
+        entries.append({
+            "id": c["polytope_id"],
+            "h11": h11,
+            "h21": h21,
+            "h21_plus": h21_plus,
+            "L_handoff": c["L_budget"],
+            "L_benchmark": str(bench),
+            "L_identity_holds": L == bench - h21_plus,
+            "N_O3_plus_sum_chi_O7": sum_chi,
+            "chi_identity_holds": 4 * L == sum_chi,
+            "mirror_hodge_swap_holds": (rb._int(mirror["mirror_h11"]) == h21
+                                        and rb._int(mirror["mirror_h21"]) == h11),
+            "mirror_divisor_basis_elim_det": rb._int(mirror["divisor_basis_elim_det"]),
+            "orientifold_flux_lattice_status": c["orientifold_flux_lattice_status"],
+            "recommended_flux_lattice_status": rec["orientifold_flux_lattice_status"],
+            "lefschetz_exact": rec["lefschetz_exact"],
+            "mukai_fi_status": rec["mukai_fi"]["status"],
+            "in_b1_table": row is not None,
+            "b1_row_L_equals_benchmark": (rb._frac(row["L_budget"]) == bench) if row is not None else None,
+            "b1_row_favorable": (row["favorable"] == "True") if row is not None else None,
+            "census_rows_at_pair": census.get(key, 0),
+            "b1_rows_at_pair": b1_count.get(key, 0),
+            "pair_fully_scanned": key in b1_count and census.get(key, 0) == b1_count[key],
+        })
+    entries.sort(key=lambda e: e["id"])
+    certified = sorted(e["id"] for e in entries if e["orientifold_flux_lattice_status"] == "CERTIFIED_H3_MINUS")
+    return {
+        "schema_version": handoff["schema_version"],
+        "verdict": handoff["verdict"],
+        "candidates": entries,
+        "candidates_count_matches_handoff": len(entries) == rb._int(handoff["candidates_count"]),
+        "certified_h3_minus": certified,
+        "certified_count_matches_handoff": len(certified) == rb._int(handoff["certified_h3_minus_count"]),
+        "champions_are_the_certified_pair": certified == sorted(B1V2_CHAMPIONS),
+        "all_candidates_in_b1_table": all(e["in_b1_table"] for e in entries),
+        "all_identities_hold": all(e["L_identity_holds"] and e["chi_identity_holds"] and e["mirror_hodge_swap_holds"]
+                                   for e in entries),
+        "not_reproduced_here": "PFV counts, margins and the torsion and LCS certificates reported for the champions",
+    }
+
+
 def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: list | None = None,
-          handoff: dict | None = None) -> dict:
+          handoff: dict | None = None, b1v2_handoff: dict | None = None) -> dict:
     census = read_census_table() if census is None else census
     b1_rows = read_b1_rows() if b1_rows is None else b1_rows
     b2_polys = read_b2_polytopes() if b2_polys is None else b2_polys
     handoff = rb._strict_load(rb.HANDOFF) if handoff is None else handoff
+    b1v2_handoff = read_b1v2_handoff() if b1v2_handoff is None else b1v2_handoff
     split = rb.lefschetz_split(b2_polys, handoff)
 
     # B1: rows per (h11, h21), checked against the census
@@ -198,6 +272,7 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
     b2_blob = rb.git_blob_sha1(B2_EXPORT)
     handoff_sha = rb.sha256_file(rb.HANDOFF)
     handoff_blob = rb.git_blob_sha1(rb.HANDOFF)
+    b1v2_sha = rb.sha256_file(B1V2_HANDOFF)
 
     return {
         "schema": "wave25_B_scan_reconciliation/1",
@@ -206,7 +281,7 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
                   "Favourability is not computed: B1's favorable flag is read as recorded and B2's "
                   "selection as exported. Each B2 polytope carries the benchmark L_budget beside its "
                   "sourced Lefschetz split L_true, and its scope (the handoff's LCS status and the net margins "
-                  "at both L values)."),
+                  "at both L values). The b1_v2 block checks prism's B1 v2 handoff against the census, the B1 table and two identities."),
         "inputs": {
             "census": {"file": "census_hodge_pairs.json", "pairs": len(census), "rows": sum(census.values())},
             "b1_catalog": {
@@ -227,6 +302,12 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
                 "git_blob": handoff_blob,
                 "pin_matches": handoff_sha == rb.EXPECTED_HANDOFF_SHA256 and handoff_blob == rb.EXPECTED_HANDOFF_GIT_BLOB,
                 "source": "B2 handoff v2, commit 79f0d31 (pulsar)",
+            },
+            "b1_v2_handoff": {
+                "file": "inputs/prism_b1v2_b1_to_b2_handoff.json",
+                "sha256": b1v2_sha,
+                "pin_matches": b1v2_sha == B1V2_HANDOFF_SHA256,
+                "source": "prism's B1 v2 handoff, schema wave25-b1-to-b2-handoff-v2, verdict B1-PASS (artifacts wave25-B1-ks-geom-fi-screen-2026-12-04)",
             },
         },
         "b1": {
@@ -268,6 +349,7 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
             "census_rows_at_its_pairs": sum(census.get(k, 0) for k in b2_count),
             "rows_outside_b1_pairs": b2_rows_outside_b1,
         },
+        "b1_v2": _b1v2_block(census, b1_rows, b1v2_handoff),
         "primary_window": {
             "census_rows": window_rows,
             "census_pairs": window_pairs,

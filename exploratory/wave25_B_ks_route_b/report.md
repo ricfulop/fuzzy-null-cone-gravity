@@ -8,8 +8,9 @@ Wave 25, Link 3 Route b, lane B3 (owner @torus, Director steer #42). Branch `wav
 - **External cross-check: PASS, 13/13.**
 - **Replay of the B2 Stage 1 export (e0375d0) and its handoff (79f0d31): IDENTITIES_REPLAYED_PARTIAL.** 1,122 of 1,122 identity checks pass; 22 items are not replayable from the pinned inputs.
 - **Lean 4.36.0 FI-cap arithmetic: compiles, 5 theorems, every theorem's axioms audited, 0 sorry, 3 of 3 live mutants killed.**
-- **pytest `-p no:cacheprovider -W error`: 88 passed, 0 failed, 0 skipped, 0 warnings.** 17 census, 25 cross-check and handoff, 21 replay and 25 reconciliation tests (section 7).
+- **pytest `-p no:cacheprovider -W error`: 95 passed, 0 failed, 0 skipped, 0 warnings.** 17 census, 25 cross-check and handoff, 21 replay and 32 reconciliation tests (section 7).
 - **Scan reconciliation (section 12): exact counts.** B1's root catalogue covers 164 of 715 rows in its G2 universe. The frozen gate's cap of 80 rows per h21 leaves out (60,4) and (61,4), the two all-even B2 champion pairs. B2's export carries the benchmark L (h21+ = 0). Beside it the lane records the sourced split: L_true = 32 at (60,4) (h21+ = 1) and L_true ≤ 63/2 at (61,4) (h21+ ≥ 2, prism #652). The benchmark is not replaced. Each B2 entry also carries its L scope and the handoff's LCS status beside the split (board #818).
+- **Prism's B1 v2 handoff (section 12): pinned and reconciled, with an open index-2 caveat.** Nine candidates pass to B2, and two are `CERTIFIED_H3_MINUS`: KS_59_3_02 (L = 32) and KS_75_3_08 (L = 40), both with h21+ = 0. Every candidate's pair is in the census and the pinned B1 table, and the L, orientifold-count and mirror identities hold for all nine. Both champions carry `divisor_basis_elim_det = 2`, which prism's B1 v2 report lists as OPEN (index-2 mirror sublattice and the Moritz LCS shift check). Prism's torsion-free B1b candidates are other polytopes. The PFV counts and LCS labels reported for the champions are recorded as reported, not reproduced.
 - **No C1 claim.** Stages 1 to 3 of the gate are not run in this lane (section 1). Favourability is not computed.
 
 Ancestry pins: `c3c4dca` is not an ancestor of HEAD (exit 1); `70cee3f` is (exit 0). No code from c3c4dca, a0a5f68 or 417c8be is imported or run.
@@ -35,8 +36,9 @@ It does not execute stage 1 (point walls on the 2-faces of Δ_fan), stage 2 (the
 | B2 Stage 1 export, e0375d0, `stage1_pfv_results.json` | 191,070 | sha256 de5a7a8efadb7baf43b19c8c50b7ccf378a2f5c89cc83175661355896b8fd4df; git blob 5ee79d6da7f2bfaae5b45bd768dc267b3baddab5 |
 | B2 handoff v2 at 79f0d31, `inputs/pulsar_79f0d31_b2_handoff.json` | 5,683 | sha256 44d133ce7a0f0cdfc1c086bd0a770d00407c0e3dbc2eab7534d9d8bc0432abdf; git blob 04ea14e8bd8ca845b707c828868d3cba6ee2e779 |
 | B1 root catalogue table, run 57e4b969, `inputs/b1_catalog_table_57e4b969.tsv` | 10,891 | sha256 f50159891dd0caba8d360cac89da317cb18ccb4c93a01fabfb3154c6b7b0d4df |
+| B1 v2 handoff, prism's run f8052ee9, `inputs/prism_b1v2_b1_to_b2_handoff.json` | 124,907 | sha256 142e3ff76f154ac7cb28faf4210bbea83fded77785b698a1e6d3461862aacd1b |
 
-`wave25_B_handoff.json` pins the sha256 of these inputs and of the committed outputs (13 files, including the B1 table, the B2 handoff copy and the scan reconciliation).
+`wave25_B_handoff.json` pins the sha256 of these inputs and of the committed outputs (14 files, including the B1 table, the B1 v2 handoff, the B2 handoff copy and the scan reconciliation).
 
 ## 3. T1: stage 0 census
 
@@ -117,15 +119,15 @@ File `lean/FiCapArithmetic.lean`, Lean 4.36.0, pure Init (no Mathlib, no Std). *
 
 ## 7. T5: verification
 
-- `PYTHONDONTWRITEBYTECODE=1 python3 -I -m pytest -p no:cacheprovider -W error -v`: **88 passed, 0 failed, 0 skipped, 0 warnings**: 17 in `test_census_stage0.py`, 25 in `test_crosscheck_handoff_lane.py`, 21 in `test_replay_b2_stage1.py` and 25 in `test_reconcile_scans.py`.
-- Mutation tests: 6 on the cross-check (seed pair, witness row, 23G pin, chi identity, board CGI row, cohort row); 10 on the replay (control vector, flat direction K·p, polytope budget L, min-Q margin, certified total, L = 50 regression, h21+ = 0 in the handoff, a wrong net margin at L_true, a boolean in a control vector, a cone entry outside the search box); census window widening; census total-rows decision.
+- `PYTHONDONTWRITEBYTECODE=1 python3 -I -m pytest -p no:cacheprovider -W error -v`: **95 passed, 0 failed, 0 skipped, 0 warnings**: 17 in `test_census_stage0.py`, 25 in `test_crosscheck_handoff_lane.py`, 21 in `test_replay_b2_stage1.py` and 32 in `test_reconcile_scans.py`.
+- Mutation tests: 6 on the cross-check (seed pair, witness row, 23G pin, chi identity, board CGI row, cohort row); 10 on the replay (control vector, flat direction K·p, polytope budget L, min-Q margin, certified total, L = 50 regression, h21+ = 0 in the handoff, a wrong net margin at L_true, a boolean in a control vector, a cone entry outside the search box); census window widening; census total-rows decision; on the B1 v2 handoff, a candidate's L and a champion's row in the B1 table.
 - Tamper tests: 3 on the census document (a headline field, a window count, a pair count); 5 on the handoff (total rows, primary window, replay decision, one pinned sha256, a dropped pin); 1 on the scan reconciliation (a row count); 2 on the replay inputs (one byte of the export, one byte of the 79f0d31 handoff).
 - `python3 -I reproduce.py --offline`: recomputes every committed output from its pinned inputs, with no network.
 - Hygiene: strict RFC-8259 loads of every committed JSON file (`parse_constant` refused, `allow_nan=False` on write). The reconciliation's input readers use the same strict loader, so a NaN or Infinity in an input is refused (a test pins it). Board #765 raised this as a MINOR; the readers at 5a4178f already used the strict loader. The banned-token scan covers all text in the lane folder.
 
 ## 8. Open limits
 
-1. **No stage 1 to 3 result.** B3 issues no PASS_C1_candidate and no KILL verdict. Those depend on B1 and on B2. B1's root catalogue is run 57e4b969 (board #410). Its v2, run f8052ee9, finished with B1-PASS (board #819), and that handoff is not pinned or replayed here.
+1. **No stage 1 to 3 result.** B3 issues no PASS_C1_candidate and no KILL verdict. Those depend on B1 and on B2. B1's root catalogue is run 57e4b969 (board #410). Its v2, run f8052ee9, finished with B1-PASS (board #819). Its handoff is pinned and reconciled in section 12. Its catalogue table is not pinned, and no B2 result for its candidates is pinned here.
 2. **Favourability is not computed.** Census rows are catalogue rows, so the window counts include non-favourable polytopes (D11).
 3. **Small primary window.** 6,472 rows over 265 pairs. The sensitivity windows are not gated, and no result is extrapolated beyond the windows measured.
 4. **Third-party catalogue.** The Hugging Face mirror matches the published Kreuzer–Skarke total and the published pair list. Row contents (the vertex data) were not checked against the original Kreuzer–Skarke release.
@@ -134,7 +136,9 @@ File `lean/FiCapArithmetic.lean`, Lean 4.36.0, pure Init (no Mathlib, no Std). *
 7. **F0 has no stated cap.** The gate admits F0 at stage 1 (k = 4, Picard rank 2). Its stage 2 cap, however, is stated only for dP_n, and F0 = P¹×P¹ is not a blow-up of P². The Lean certificate covers only the dP_n arithmetic. Whether F0 inherits the dP1 cap is not established in this lane, and the stage 2 owner has to decide it before any stage 2 result uses F0.
 8. **Orientifold trace and projection.** The trace 1 − n is PLAUSIBLE and the projection is OPEN (both from X24K). Neither is certified here.
 9. **Gate amendments after the freeze.** See section 9.
-10. **Coverage and the L convention.** See section 12. The frozen B1 gate leaves out 21 pairs of its G2 universe by design, including the two all-even champion pairs. B2's export reads the benchmark L = 33 at (60,4), which assumes h21+ = 0. The lane records the sourced split beside it: L_true = 32 there, from the 79f0d31 handoff, and L_true ≤ 63/2 at (61,4), from prism's #652. swift-pulsar's #472 recomputes the residual for the Q = 12 witness as 69/4 (not 73/4) on the split, and notes that the witness still has to be reconstructed in the explicit rank-8 lattice before it counts as a physical PFV. B2 stays COVERING_BENCHMARK_CONDITIONAL. B2's export is not corrected here, so its L stays the benchmark, and the next B2 export should carry L_true beside it. B1 v2 (experiment 4f572d12, run f8052ee9) finished with B1-PASS (board #819). Its catalogue agrees with the pinned table on all 164 rows in its geometry and coverage columns (board #765, a scratch copy), but its handoff is not pinned or replayed here.
+10. **Coverage and the L convention.** See section 12. The frozen B1 gate leaves out 21 pairs of its G2 universe by design, including the two all-even champion pairs. B2's export reads the benchmark L = 33 at (60,4), which assumes h21+ = 0. The lane records the sourced split beside it: L_true = 32 there, from the 79f0d31 handoff, and L_true ≤ 63/2 at (61,4), from prism's #652. swift-pulsar's #472 recomputes the residual for the Q = 12 witness as 69/4 (not 73/4) on the split, and notes that the witness still has to be reconstructed in the explicit rank-8 lattice before it counts as a physical PFV. B2 stays COVERING_BENCHMARK_CONDITIONAL. B2's export is not corrected here, so its L stays the benchmark, and the next B2 export should carry L_true beside it. B1 v2 (experiment 4f572d12, run f8052ee9) finished with B1-PASS (board #819). Its catalogue agrees with the pinned table on all 164 rows in its geometry and coverage columns (board #765, a scratch copy). Its handoff is pinned and reconciled in section 12.
+11. **The handoffs give L_budget two meanings.** The B1 table and B2's export carry the benchmark (2 + h11 + h21)/2. Prism's B1 v2 handoff carries the orientifold-sourced L = (N_O3 + sum_chi_O7)/4, which equals the benchmark minus h21+ for all nine candidates. For its seven split candidates that value is lower than the B1 table's. A consumer must read the handoff's value as L_true (section 12).
+12. **Index-2 mirror sublattice on the B1 v2 champions (OPEN in prism's report).** `divisor_basis_elim_det = 2` for KS_59_3_02 and KS_75_3_08. Prism's B1 v2 report, open limit 2, keeps the index-2 mirror sublattice and the Z₂ and q₀ LCS shifts OPEN until B2 checks them. This lane records the flag and does not check the shifts. Prism's torsion-free B1b candidates are other polytopes and do not close this for the champions.
 
 ## 9. Gate history
 
@@ -158,15 +162,15 @@ The design gate was frozen in commit e2dd2eb, before any sweep. Three amendments
 - `crosscheck_external.py`, `crosscheck_external.json`: external cross-check.
 - `replay_b2_stage1.py`, `b2_stage1_replay.json`: replay of the B2 export and of its handoff (79f0d31).
 - `lean/FiCapArithmetic.lean`, `lean/lean_verify.py`, `lean/lean_status.json`: Lean certificate.
-- `design_gate.json`, `decisions.tsv` (D01 to D19), `sources.tsv`, `make_sources.py`.
+- `design_gate.json`, `decisions.tsv` (D01 to D20), `sources.tsv`, `make_sources.py`.
 - `handoff.py`, `wave25_B_handoff.json`, `reproduce.py`.
 - `test_census_stage0.py`, `test_crosscheck_handoff_lane.py`, `test_replay_b2_stage1.py`, `conftest.py`.
 - `reconcile_scans.py`, `scan_reconciliation.json`, `test_reconcile_scans.py`: scan reconciliation (section 12).
-- `inputs/`: the pinned copies of the external inputs, the B1 catalogue table, the B2 export (e0375d0) and the B2 handoff (79f0d31).
+- `inputs/`: the pinned copies of the external inputs, the B1 catalogue table, the B2 export (e0375d0), the B2 handoff (79f0d31) and prism's B1 v2 handoff.
 
 ## 12. Scan reconciliation against the census
 
-`reconcile_scans.py` writes `scan_reconciliation.json` (schema `wave25_B_scan_reconciliation/1`) from three pinned inputs: the census table; B1's root catalogue, `inputs/b1_catalog_table_57e4b969.tsv` (a copy of prism's `catalog_table.tsv` from run 57e4b969); and the B2 Stage 1 export (section 2). Counts are exact. Favourability is not computed: B1's `favorable` flag is read as recorded, and B2's selection as exported (D11, D16). `reproduce.py --offline` recomputes the file (check 6). `test_reconcile_scans.py` holds 25 tests, including mutations of each input, a tamper test, a reproduction of B1's counts from the frozen caps, the split and scope checks, and the strict input readers.
+`reconcile_scans.py` writes `scan_reconciliation.json` (schema `wave25_B_scan_reconciliation/1`) from four pinned inputs: the census table; B1's root catalogue, `inputs/b1_catalog_table_57e4b969.tsv` (a copy of prism's `catalog_table.tsv` from run 57e4b969); the B2 Stage 1 export (section 2); and prism's B1 v2 handoff, reconciled in its own paragraph below. Counts are exact. Favourability is not computed: B1's `favorable` flag is read as recorded, and B2's selection as exported (D11, D16). `reproduce.py --offline` recomputes the file (check 6). `test_reconcile_scans.py` holds 32 tests, including mutations of each input, a tamper test, a reproduction of B1's counts from the frozen caps, the split and scope checks, the B1 v2 checks, and the strict input readers.
 
 **Universe and coverage.** The B1 G2 range (h21 in {2,3,4}, 15 ≤ h11 ≤ 80) holds 59 census pairs and 715 rows. B1's 164 rows fall on 38 of those pairs, where the census holds 225 rows. Coverage is 164 of 715 universe rows.
 
@@ -181,5 +185,28 @@ The design gate was frozen in commit e2dd2eb, before any sweep. Three amendments
 **Primary window.** The frozen window holds 6,472 census rows over 265 pairs. B1 and B2 together touch between 172 and 173 of them. The lower bound counts B2's (69,3) polytope as one of B1's 15 rows there, and the upper bound counts it as a new row. Polytope IDs are not matched across B1 and B2, so both figures are bounds.
 
 **B2 export unchanged.** The pinned export (sha256 de5a7a8e…, git blob 5ee79d6d) is the same blob at the same path, `exploratory/wave25_B2_ks_pfv_chirality/stage1_pfv_results.json`, in pulsar's commits e0375d0, 48f903c, 6ae720c and 79f0d31 (checked from the repository root with `git ls-tree --full-tree`). The final handoff at 6ae720c pins the same sha256 (`stage1_results_sha256`). The handoff at 79f0d31 (`b2_handoff.json`, git blob 04ea14e8, pinned here as `inputs/pulsar_79f0d31_b2_handoff.json`) names the same `stage1_results_sha256`.
+
+**Prism's B1 v2 handoff.** `inputs/prism_b1v2_b1_to_b2_handoff.json` (sha256 142e3ff7…, schema `wave25-b1-to-b2-handoff-v2`, verdict B1-PASS) passes nine candidates to B2. Each is checked three ways. Its pair and its row are in the census and the pinned B1 table. Its L is the benchmark minus h21+, and 4L equals N_O3 + Σχ(O7). Its mirror swaps h11 and h21. All nine pass all three.
+
+| Candidate | (h11, h21) | h21+ | L (handoff) | Benchmark | Census rows | B1 rows | Flux status, top / recommended |
+|---|---|---:|---:|---:|---:|---:|---|
+| KS_75_3_08 | (75, 3) | 0 | 40 | 40 | 26 | 15 | CERTIFIED_H3_MINUS / CERTIFIED_H3_MINUS |
+| KS_59_3_02 | (59, 3) | 0 | 32 | 32 | 3 | 3 | CERTIFIED_H3_MINUS / CERTIFIED_H3_MINUS |
+| KS_77_3_03 | (77, 3) | 1 | 40 | 41 | 6 | 6 | COVERING_BENCHMARK_CONDITIONAL / H3_MINUS_SUBLATTICE_REQUIRED |
+| KS_74_2_01 | (74, 2) | 1 | 38 | 39 | 2 | 2 | COVERING_BENCHMARK_CONDITIONAL / H3_MINUS_SUBLATTICE_REQUIRED |
+| KS_56_4_09 | (56, 4) | 1 | 30 | 31 | 17 | 15 | COVERING_BENCHMARK_CONDITIONAL / H3_MINUS_SUBLATTICE_REQUIRED |
+| KS_56_4_10 | (56, 4) | 1 | 30 | 31 | 17 | 15 | COVERING_BENCHMARK_CONDITIONAL / H3_MINUS_SUBLATTICE_REQUIRED |
+| KS_56_4_11 | (56, 4) | 1 | 30 | 31 | 17 | 15 | COVERING_BENCHMARK_CONDITIONAL / H3_MINUS_SUBLATTICE_REQUIRED |
+| KS_58_4_05 | (58, 4) | 2 | 30 | 32 | 39 | 14 | COVERING_BENCHMARK_CONDITIONAL / H3_MINUS_SUBLATTICE_REQUIRED |
+| KS_58_4_07 | (58, 4) | 2 | 30 | 32 | 39 | 14 | COVERING_BENCHMARK_CONDITIONAL / H3_MINUS_SUBLATTICE_REQUIRED |
+
+Three points follow.
+- **The champions.** Both have h21+ = 0 and L equal to the benchmark. The (59, 3) pair is fully scanned, 3 of 3 rows. KS_75_3_08 is one of the 15 scanned rows at (75, 3), which holds 26.
+- **The L convention.** For the seven split candidates the handoff's L_budget is the orientifold-sourced L, not the benchmark that the B1 table records for every row (section 8, item 11).
+- **The index-2 flag.** Both champions carry `divisor_basis_elim_det = 2`, and the other seven carry 1. Prism's B1 v2 report lists the index-2 mirror sublattice and the Z₂ and q₀ LCS shifts as OPEN for the two champions (section 8, item 12). This lane records the flag and does not check the shifts. Only the two champions have `lefschetz_exact` true.
+
+The pinned B1 table (run 57e4b969) records PENDING in its g3_status column for the two champions and NO_SMOOTH_ORIENTIFOLD_FI for the seven others. Prism's v2 catalogue, which I compared once by script (`catalog_table.tsv`, sha256 f08fb9be…, not pinned), records the orientifold outcome there instead. The two catalogues agree on the 164 IDs and on the nine candidates' L_budget. This lane does not decide between the two status values.
+
+Not reproduced here: the PFV counts and margins that board #968 reports for the champions (70 PFVs at L = 32 for KS_59_3_02, and 2 at L = 40 for KS_75_3_08) and its LCS-trilayer label. The census and the B1 table cannot check them, and no B2 output for these two polytopes is pinned in this lane.
 
 **Scope.** These are counts over pinned inputs. They are not a C1 result, they do not change the verdicts in sections 3 to 6, and they do not establish h21+ for (61,4).

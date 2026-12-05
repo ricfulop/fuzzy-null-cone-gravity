@@ -35,6 +35,7 @@ PINNED_FILES = [
     "inputs/pulsar_e0375d0_stage1_pfv_results.json",
     "inputs/pulsar_79f0d31_b2_handoff.json",
     "inputs/b1_catalog_table_57e4b969.tsv",
+    "inputs/prism_b1v2_b1_to_b2_handoff.json",
     "scan_reconciliation.json",
 ]
 
