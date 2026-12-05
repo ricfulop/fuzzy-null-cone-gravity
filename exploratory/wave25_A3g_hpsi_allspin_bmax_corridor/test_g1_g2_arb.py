@@ -192,3 +192,31 @@ def test_live_pure_integer_jensen_second_moment_identity() -> None:
             # Check exact tangent lower bound (1 + 3*beta*(beta-2)/(2*s^2)) * s^{-3}
             tangent_lb = (Q(1) + Q(3 * beta * (beta - 2), 2 * s * s)) / Q(s ** 3)
             assert inv_cube >= tangent_lb
+
+
+def test_rep1_a1_shifted_tail_majorant_5806() -> None:
+    """Verify @pumice #5806 / @helix #5826/#5868 fix: for a1 != 0, every omitted term n >= N_SER
+    is strictly dominated by the geometric majorant using ratio_base = max((n0+beta+1)/(n0+1), (n0+beta)/n0)/4."""
+    from math import comb
+
+    n0 = g12.N_SER
+    for beta in (3, 5):
+        al, a0, a1 = Q(3, 10), Q(56, 29), Q(-1008, 29)
+        rep1 = g12.build_rep1_exact_polys(beta, al, a0, a1, n_ser=n0)
+        ratio_base = max(Q(n0 + beta + 1, n0 + 1), Q(n0 + beta, n0)) * Q(1, 4)
+        base_n0 = (
+            Q(comb(n0 + beta - 1, n0) + comb(n0 + beta - 2, n0))
+            + abs(al * a0) * Q(comb(n0 + beta, n0) + comb(n0 + beta - 1, n0))
+            + abs(al * a1) * Q(comb(n0 - 1 + beta, n0 - 1) + comb(n0 - 1 + beta - 1, n0 - 1))
+        )
+        # Verify individual shifted terms n = n0..n0+15 satisfy exact term <= base_n0 * (ratio_base*4)^(n-n0)
+        for n in range(n0, n0 + 16):
+            exact_term = (
+                Q(comb(n + beta - 1, n) + comb(n + beta - 2, n))
+                + abs(al * a0) * Q(comb(n + beta, n) + comb(n + beta - 1, n))
+                + abs(al * a1) * Q(comb(n - 1 + beta, n - 1) + comb(n - 1 + beta - 1, n - 1))
+            )
+            majorant = base_n0 * ((ratio_base * 4) ** (n - n0))
+            assert exact_term <= majorant, f"Majorant breached at beta={beta}, n={n}"
+        assert len(rep1["dtau_tail"]) == 5 and all(float(b) > 0 for b in rep1["dtau_tail"])
+

@@ -264,7 +264,13 @@ def build_rep1_exact_polys(beta: int, alpha: Q, a0: Q, a1: Q, n_ser: int = N_SER
         + abs(alpha * a0) * Q(comb(n0 + beta, n0) + comb(n0 + beta - 1, n0))
         + abs(alpha * a1) * Q(comb(n0 - 1 + beta, n0 - 1) + comb(n0 - 1 + beta - 1, n0 - 1))
     )
-    ratio_base = Q(n0 + beta + 1, n0 + 1) * Q(1, 4)
+    # @pumice #5806 / @helix #5826/#5868: for shifted a1 != 0 term, C(n+beta,n)/C(n-1+beta,n-1) = (n+beta)/n
+    # exceeds (n+beta+1)/(n+1); use max((n0+beta+1)/(n0+1), (n0+beta)/n0)/4 when a1 != 0 (pure unchanged).
+    ratio_base = (
+        max(Q(n0 + beta + 1, n0 + 1), Q(n0 + beta, n0)) * Q(1, 4)
+        if a1 != 0
+        else Q(n0 + beta + 1, n0 + 1) * Q(1, 4)
+    )
     dz_bounds = [arb(0)] * 5
     for r in range(5):
         growth_r = ratio_base * (Q(2 * n0 + 6, 2 * n0 + 4) ** r)
