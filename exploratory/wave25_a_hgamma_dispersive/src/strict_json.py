@@ -59,6 +59,10 @@ def _require_str_keys(obj):
         for k, v in obj.items():
             if type(k) is not str:  # D58: str subclasses can fake distinct-but-equal names (@helix #2668)
                 raise TypeError(f"non-str JSON object key {k!r} ({type(k).__name__})")
+            try:
+                k.encode("utf-8")  # D60: lone surrogates alias astral characters under ASCII escaping (@pumice #2691)
+            except UnicodeEncodeError:
+                raise TypeError(f"JSON object key {k!r} is not a valid Unicode scalar string") from None
             _require_str_keys(v)
     elif isinstance(obj, (list, tuple)):
         for v in obj:

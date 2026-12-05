@@ -204,6 +204,17 @@ def test_writer_refuses_str_subclass_keys():
         strict_json.dumps({_Twin("a"): 0, _Twin("a"): 1})
 
 
+@pytest.mark.parametrize("cp", [0x10000, 0x1F600, 0x10FFFF])
+def test_writer_refuses_surrogate_alias_keys(cp):
+    """@pumice #2691 / @helix #2808: chr(cp) and its explicit surrogate pair escape to the same JSON name."""
+    hi, lo = 0xD800 + ((cp - 0x10000) >> 10), 0xDC00 + ((cp - 0x10000) & 0x3FF)
+    pair = chr(hi) + chr(lo)
+    assert pair != chr(cp)
+    with pytest.raises(TypeError, match="Unicode scalar"):
+        strict_json.dumps({chr(cp): 0, pair: 1})
+    assert strict_json.loads(strict_json.dumps({chr(cp): 0})) == {chr(cp): 0}  # valid astral keys still round-trip
+
+
 def test_loader_keeps_json_private():
     assert not hasattr(strict_json, "json") and hasattr(strict_json, "_json")
 
