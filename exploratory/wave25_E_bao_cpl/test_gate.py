@@ -534,6 +534,7 @@ EXPECTED_G2A_CHECKS = {
     "hessian_positive_definite",
     "sigma_and_correlation_match_cov",
     "cov_is_twice_inverse_hessian",
+    "map_is_the_least_scoring_endpoint",
     *gate.G2A_REPLAY_KEYS,
     "all",
 }
@@ -572,7 +573,8 @@ def _halve_sigma_omega_m(fit):
 
 # Each mutation of the stored fit fails exactly the named guard(s), and nothing else.
 MUTATIONS = [
-    ("truncated start list", _truncate_starts, {"starts_are_the_frozen_starts"}),
+    # the kept start is not the least, so the stored MAP is no longer one of the recorded endpoints (board #4009)
+    ("truncated start list", _truncate_starts, {"starts_are_the_frozen_starts", "map_is_the_least_scoring_endpoint"}),
     ("first start moved to [0.99, 1.0]", _move_first_start, {"starts_are_the_frozen_starts"}),
     ("Hessian steps [99, 99]", _setter(("steps",), [99, 99]), {"hessian_steps_are_the_frozen_steps"}),
     ("Omega_r 0.5", _setter(("omega_r",), 0.5), {"omega_r_is_the_frozen_h_fid_value"}),
@@ -2009,10 +2011,11 @@ def test_g2c_keys_are_the_a17_set_and_the_five_objective_replay_keys():
         "map_inside_prior_box",
         "sigma_and_correlation_match_cov",
         "delta_chi2_inside_sigma_window",
+        "map_is_the_least_scoring_endpoint",
         *OBJECTIVE_REPLAY_KEYS,
     }
     assert set(gate.G2C_KEYS) | {"all"} == expected
-    assert len(gate.G2C_KEYS) == 22
+    assert len(gate.G2C_KEYS) == 23
     assert gate.G2C_REPLAY_KEYS == OBJECTIVE_REPLAY_KEYS
     assert set(_g2c_record()["checks"]) == expected
 
@@ -2415,6 +2418,80 @@ def test_a_record_without_omega_r_is_malformed_even_when_the_map_is_outside_the_
     del fit["omega_r"]
     with pytest.raises(KeyError):
         gate.g2c_checks(fit, _design(), _g2a_chi2())
+
+
+def _g2a_fit():
+    return copy.deepcopy(gate.load_json_strict(gate.CALIBRATION_PATH)["fit"])
+
+
+def _non_minimum_starts(runs):
+    """Indices of the starts whose stored chi2 lies strictly above the least one: genuine non-minimum endpoints."""
+    least = min(run["chi2"] for run in runs)
+    return [k for k, run in enumerate(runs) if run["chi2"] > least]
+
+
+def test_the_least_scoring_rule_on_its_edges():
+    rule = gate._map_is_the_least_scoring_endpoint
+    pts = [(0.1, 2.0), (0.3, 4.0)]
+    assert rule((0.1, 2.0), pts, [1.0, 2.0]) is True
+    assert rule((0.3, 4.0), pts, [1.0, 2.0]) is False  # a recorded endpoint, but not the least score
+    assert rule((0.3, 4.0), pts, [1.0, 1.0]) is True  # a tie: either tied endpoint attains the least score
+    assert rule((0.2, 3.0), pts, [1.0, 2.0]) is False  # not a recorded endpoint
+    assert rule((0.1, 2.0), pts, None) is False  # no replay
+    assert rule((0.1, 2.0), [], []) is False  # no endpoints
+    assert rule((0.1, 2.0), pts, [1.0]) is False  # the lengths differ
+    assert rule((0.1, 2.0), pts, [1.0, float("nan")]) is False
+    assert rule((0.1, 2.0), pts, [1.0, float("inf")]) is False
+
+
+def test_the_stored_g2a_and_g2c_maps_are_the_least_scoring_endpoints():
+    d = _design()
+    assert gate.g2a_checks(_g2a_fit(), d)["map_is_the_least_scoring_endpoint"] is True
+    assert gate.g2c_checks(_g2c_fit(), d, _g2a_chi2())["map_is_the_least_scoring_endpoint"] is True
+
+
+def test_a_genuine_non_minimum_endpoint_moved_onto_the_map_is_refused_by_the_least_scoring_rule_in_g2a():
+    """Board #4021: the MAP is set to a genuine non-minimum endpoint, with that endpoint's objective replayed. The recorded
+    endpoints still contain the MAP vector, so membership alone would pass. Only the score comparison refuses it."""
+    d = _design()
+    fit = _g2a_fit()
+    alternatives = _non_minimum_starts(fit["starts"])
+    assert alternatives, "the archived starts must include a genuine non-minimum endpoint"
+    for k in alternatives:
+        moved = copy.deepcopy(fit)
+        moved["omega_m_map"], moved["p_map_mpc"] = moved["starts"][k]["x"]
+        moved["chi2_min"] = moved["starts"][k]["chi2"]
+        checks = gate.g2a_checks(moved, d)
+        assert checks["chi2_min_is_the_objective_at_map"] is True, k
+        assert checks["starts_chi2_are_the_objective_at_their_endpoints"] is True, k
+        assert checks["map_is_the_least_scoring_endpoint"] is False, k
+        assert checks["all"] is False, k
+
+
+def test_a_genuine_non_minimum_endpoint_moved_onto_the_map_is_refused_by_the_least_scoring_rule_in_g2c():
+    d = _design()
+    fit = _g2c_fit()
+    alternatives = _non_minimum_starts(fit["starts"])
+    assert alternatives, "the archived starts must include a genuine non-minimum endpoint"
+    for k in alternatives:
+        moved = copy.deepcopy(fit)
+        moved["omega_m_map"], moved["p_map_mpc"], moved["w0_map"], moved["wa_map"] = moved["starts"][k]["x"]
+        moved["chi2_min"] = moved["starts"][k]["chi2"]
+        checks = gate.g2c_checks(moved, d, _g2a_chi2())
+        assert checks["chi2_min_is_the_objective_at_map"] is True, k
+        assert checks["starts_chi2_are_the_objective_at_their_endpoints"] is True, k
+        assert checks["map_is_the_least_scoring_endpoint"] is False, k
+        assert checks["all"] is False, k
+
+
+def test_a_map_off_every_recorded_endpoint_is_refused_by_the_least_scoring_rule():
+    d = _design()
+    fit = _g2a_fit()
+    fit["omega_m_map"] = fit["omega_m_map"] + 1e-9
+    assert gate.g2a_checks(fit, d)["map_is_the_least_scoring_endpoint"] is False
+    fit = _g2c_fit()
+    fit["omega_m_map"] = fit["omega_m_map"] + 1e-9
+    assert gate.g2c_checks(fit, d, _g2a_chi2())["map_is_the_least_scoring_endpoint"] is False
 
 
 def test_the_correlation_label_is_pinned_in_the_producer_the_judge_and_the_report():

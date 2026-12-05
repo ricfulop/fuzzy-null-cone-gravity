@@ -84,6 +84,7 @@ G2C_KEYS = (
     "hessian_steps_are_the_frozen_steps",
     "simplex_steps_are_the_frozen_steps",
     "map_inside_prior_box",
+    "map_is_the_least_scoring_endpoint",
     "chi2_min_is_finite_and_non_negative",
     "chi2_min_is_the_objective_at_map",
     "gradient_is_the_objective_gradient_at_map",
@@ -369,6 +370,20 @@ def _cov_is_twice_inverse_hessian(fit):
     return _cov_is_twice_inverse_hessian_n(_matrix2(fit["cov"], "cov"), _matrix2(fit["hessian"], "hessian"))
 
 
+def _map_is_the_least_scoring_endpoint(mapped, endpoints, scores):
+    """The least-scoring endpoint rule (boards #4009, #4021). The stored MAP vector equals one of the recorded endpoints, and that
+    endpoint's replayed score is the least of all the replayed endpoint scores, compared exactly. A replay of None, no endpoints,
+    mismatched lengths or a non-finite score give False. The rule selects among the recorded endpoints. It does not show that they
+    are optimizer outputs (board #4063, Open Limit 17)."""
+    if scores is None or not endpoints or len(scores) != len(endpoints):
+        return False
+    values = [float(value) for value in scores]
+    if not all(math.isfinite(value) for value in values):
+        return False
+    least = min(values)
+    return any(tuple(point) == tuple(mapped) and values[k] == least for k, point in enumerate(endpoints))
+
+
 def g2a_checks(fit, design):
     """Each frozen G2a rule, A06 solver check and record guard as a boolean, from the stored fit numbers and the frozen objective.
 
@@ -376,7 +391,8 @@ def g2a_checks(fit, design):
     that Cov agrees with its own sigmas, correlation and Hessian. The replay keys (board #3375) recompute chi2_min, the
     gradient, the Hessian, the Newton step, the double-step sigmas and each start's chi2 from the frozen objective at the
     stored MAP and endpoints, and compare each exactly. A missing key raises. A bool, or a value of the wrong shape, raises
-    as a malformed record. A non-finite number fails every comparison it enters.
+    as a malformed record. A non-finite number fails every comparison it enters. The least-scoring key (boards #4009, #4021)
+    requires the stored MAP to be a recorded endpoint that attains the least replayed endpoint score.
     """
     spec = design["calibration_targets"]["G2a"]
     pre = spec["numerical_preconditions"]
@@ -435,6 +451,9 @@ def g2a_checks(fit, design):
                 "start_chi2": run_chi2,
             },
         )
+    )
+    checks["map_is_the_least_scoring_endpoint"] = _map_is_the_least_scoring_endpoint(
+        (om, p), run_x, None if replay is None else replay["endpoints"]
     )
     checks["all"] = all(checks.values())
     return checks
@@ -1191,6 +1210,9 @@ def g2c_checks(fit, design, chi2_g2a_min):
         "hessian_steps_are_the_frozen_steps": steps == frozen_steps,
         "simplex_steps_are_the_frozen_steps": simplex == frozen_simplex,
         "map_inside_prior_box": _map_inside_prior_box(om, p_map, w0, wa, design),
+        "map_is_the_least_scoring_endpoint": _map_is_the_least_scoring_endpoint(
+            mapped, run_x, None if replay is None else replay["endpoints"]
+        ),
         "chi2_min_is_finite_and_non_negative": math.isfinite(chi2_min) and chi2_min >= 0.0,
         "sigmas_match_cov_diagonal": _sigmas_match_cov_exact(sigma_exact, cov),
         "cov_exactly_symmetric": _exact_symmetric(cov),
