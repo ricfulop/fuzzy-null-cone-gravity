@@ -70,7 +70,8 @@ def enclosure_every_ladder(d):
     vals = enc["J5_m1_alpha0"]["values"]
     ladder = sorted(vals) == sorted(LADDER) == sorted(d["ladder"]) and all(sp.Rational(v) < 0 for v in vals.values())
     corners = enc["J5_m101_100_alpha_family"]["corners"]
-    corner = (len(corners) == 4 and enc["J5_m101_100_alpha_family"]["bilinear_degrees"] == [1, 1]
+    keys = {f"{c}|{A}" for c in (LADDER[0], LADDER[-1]) for A in (0, 1)}  # ladder ends x alpha ends (#9707)
+    corner = (set(corners) == keys and enc["J5_m101_100_alpha_family"]["bilinear_degrees"] == [1, 1]
               and all(sp.Rational(v) < 0 for v in corners.values()))
     return ladder and corner
 

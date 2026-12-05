@@ -35,6 +35,9 @@ def _mutate(rec, mut):
     g2 = rec["a3b_g2_preflight.json"]
     if mut == "corner_positive":
         g2["negative_enclosures"]["J5_m101_100_alpha_family"]["corners"]["30|1"] = "1/1000"
+    elif mut == "corner_renamed":
+        cs = g2["negative_enclosures"]["J5_m101_100_alpha_family"]["corners"]
+        cs["29|1"] = cs.pop("30|1")
     elif mut == "ladder_value_positive":
         g2["negative_enclosures"]["J5_m1_alpha0"]["values"]["28.0033"] = "1/7"
     elif mut == "ladder_value_missing":
@@ -53,7 +56,7 @@ def _mutate(rec, mut):
 
 
 @pytest.mark.parametrize("mut,grade_key,expect", [
-    ("corner_positive", "G2", "OPEN"), ("ladder_value_positive", "G2", "OPEN"), ("ladder_value_missing", "G2", "OPEN"),
+    ("corner_positive", "G2", "OPEN"), ("corner_renamed", "G2", "OPEN"), ("ladder_value_positive", "G2", "OPEN"), ("ladder_value_missing", "G2", "OPEN"),
     ("kernel_row_false", "G2", "OPEN"), ("g0b_seed_fail", "G0", "OPEN"), ("g0b_seed_missing", "G0", "OPEN"),
     ("g0b_wrong_dps", "G0", "OPEN"), ("g1_open", "G1", "OPEN")])
 def test_mutants_change_grade_and_verdict(mut, grade_key, expect):

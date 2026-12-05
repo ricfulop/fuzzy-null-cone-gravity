@@ -28,7 +28,8 @@ def regrade(d):
     ladder_neg = all(sp.Rational(v) < 0 for v in enc["J5_m1_alpha0"]["values"].values())
     ladder_full = sorted(enc["J5_m1_alpha0"]["values"]) == sorted(G.LADDER) == sorted(d["ladder"])
     corners = enc["J5_m101_100_alpha_family"]["corners"]
-    corners_neg = len(corners) == 4 and all(sp.Rational(v) < 0 for v in corners.values())
+    keys = {f"{c}|{A}" for c in (G.LADDER[0], G.LADDER[-1]) for A in (0, 1)}  # exact corner keys (#9707)
+    corners_neg = set(corners) == keys and all(sp.Rational(v) < 0 for v in corners.values())
     bilinear = enc["J5_m101_100_alpha_family"]["bilinear_degrees"] == [1, 1]
     rows = d["kernel_residue_rows"]
     kern = (len(rows) == 10 and all(r["contribution_equals_minus_kernel"] is True for r in rows)
@@ -47,13 +48,17 @@ def test_record_pinned_and_regrades():
     assert sp.sympify(d["control_large_b_coefficient"]) == sp.Rational(75, 8) * (sp.Symbol("c1") - 28)
 
 
-@pytest.mark.parametrize("mut", ["positive_corner", "drop_corner", "row_false", "low_side", "ladder_value", "phi_norm"])
+@pytest.mark.parametrize("mut", ["positive_corner", "drop_corner", "renamed_corner", "row_false", "low_side",
+                                 "ladder_value", "phi_norm"])
 def test_record_tamper_regrades_negative(mut):
     d = _record()
     if mut == "positive_corner":
         d["negative_enclosures"]["J5_m101_100_alpha_family"]["corners"]["30|1"] = "1/1000"
     elif mut == "drop_corner":
         d["negative_enclosures"]["J5_m101_100_alpha_family"]["corners"].pop("30|1")
+    elif mut == "renamed_corner":
+        cs = d["negative_enclosures"]["J5_m101_100_alpha_family"]["corners"]
+        cs["29|1"] = cs.pop("30|1")
     elif mut == "row_false":
         d["kernel_residue_rows"][7]["contribution_equals_minus_kernel"] = False
     elif mut == "low_side":
