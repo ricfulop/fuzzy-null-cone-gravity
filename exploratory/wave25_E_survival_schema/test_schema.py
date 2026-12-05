@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from validate import CORRIDOR_IDS, _comparison_outcome, strict_json_loads, validate_document, validate_file
+from validate import CORRIDOR_IDS, _comparison_outcome, _parameter_digest, strict_json_loads, validate_document, validate_file
 
 
 HERE = Path(__file__).resolve().parent
@@ -15,10 +15,17 @@ HERE = Path(__file__).resolve().parent
 
 def synthetic_candidate() -> dict:
     corridors = []
-    for corridor_id in sorted(CORRIDOR_IDS):
+    for corridor_id in (
+        "proton_decay",
+        "primordial_r_and_axion_isocurvature",
+        "thermal_axiverse_delta_neff",
+        "axiverse_fa_and_superradiance",
+        "bao_and_neutrino_mass",
+        "short_range_gravity",
+    ):
         evidence_id = f"synthetic-source:{corridor_id}"
         bound_label = f"synthetic:{corridor_id}"
-        out_of_scope = corridor_id == "short_range_gravity"
+        out_of_scope = corridor_id in {"short_range_gravity", "axiverse_fa_and_superradiance"}
         corridors.append(
             {
                 "corridor_id": corridor_id,
@@ -28,7 +35,7 @@ def synthetic_candidate() -> dict:
                 "applicability": "out_of_scope" if out_of_scope else "in_scope",
                 "status": "not_applicable" if out_of_scope else "compatible",
                 "scope": "Synthetic numeric fixture; no physics claim.",
-                **({"scope_reason": "Synthetic fixture omits the short-range template."} if out_of_scope else {}),
+                **({"scope_reason": "Synthetic fixture omits this candidate-specific template."} if out_of_scope else {}),
                 "checks": [
                     {
                         "check_id": "synthetic-bound",
@@ -65,14 +72,8 @@ def synthetic_candidate() -> dict:
             "candidate_id": "SYNTHETIC-ONLY",
             "model_class": "test-fixture",
             "class_scope": "Synthetic fixture used only to exercise the schema.",
-            "parameters": {
-                "x": 1,
-                "short_range_alpha": 1.0,
-                "short_range_lambda_um": 40.0,
-                "axiverse_scope_verified": True,
-                "m_a_eV": 1.0e-20,
-                "f_pert_GeV": 1.0e16,
-            },
+            "parameters": {"x": 1, "short_range_alpha": 1.0, "short_range_lambda_um": 40.0},
+            "parameter_digest_algorithm": "exact_decimal_tagged_json_v1",
             "parameter_set_sha256": "a" * 64,
         },
         "protocol": {
@@ -84,7 +85,7 @@ def synthetic_candidate() -> dict:
         "corridors": corridors,
         "aggregate": {
             "status": "survives_day0",
-            "rule_version": "3.1.0",
+            "rule_version": "3.2.0",
             "required_corridors": sorted(CORRIDOR_IDS),
         },
         "limitations": ["Synthetic fixture only; no physics claim."],
@@ -102,6 +103,13 @@ def test_synthetic_complete_candidate_reaches_day0_pass() -> None:
 def test_schema_version_is_integer_v3() -> None:
     document = synthetic_candidate()
     document["schema_version"] = "3"
+    with pytest.raises(ValueError, match="schema validation failed"):
+        validate_document(document)
+
+
+def test_parameter_digest_algorithm_is_pinned() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameter_digest_algorithm"] = "unspecified"
     with pytest.raises(ValueError, match="schema validation failed"):
         validate_document(document)
 
@@ -130,6 +138,101 @@ def test_future_test_priority_does_not_exclude_or_change_day0_result() -> None:
         }
     )
     validate_document(document)
+
+
+def _install_axiverse_assessment(document: dict, status: str = "SURVIVES_DAY0") -> dict:
+    ref = strict_json_loads((HERE / "axiverse_reference.json").read_text(encoding="utf-8"))
+    candidate = document["candidate"]
+    candidate["parameters"].update(
+        {
+            "axiverse_scope_verified": True,
+            "axiverse_subcorridors": {
+                "bhsr": {
+                    "applicable": True,
+                    "status": status,
+                    "route": "direct",
+                    "m_a_eV": 1.0e-20,
+                    "f_pert_GeV": 1.0e16,
+                    "evidence_id": "synthetic-axiverse-bhsr",
+                },
+                "qcd_cooling": {
+                    "applicable": False,
+                    "status": "NOT_APPLICABLE",
+                    "scope_reason": "Synthetic candidate has no QCD axion.",
+                },
+                "ula_structure": {
+                    "applicable": False,
+                    "status": "NOT_APPLICABLE",
+                    "scope_reason": "Synthetic candidate has no ULA component.",
+                },
+            },
+        }
+    )
+    candidate["parameter_set_sha256"] = _parameter_digest(candidate["parameters"])
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "axiverse_fa_and_superradiance")
+    row["applicability"] = "in_scope"
+    row.pop("scope_reason", None)
+    mapped_status = ref["status_map"][status]
+    row["status"] = mapped_status
+    evidence_id = "synthetic-axiverse-bhsr"
+    row["evidence"].append(
+        {
+            "kind": "candidate_axiverse_screen",
+            "identifier": evidence_id,
+            "locator": "unit-test fixture",
+            "claim": "Candidate-specific axiverse subcorridor screen was evaluated against the pinned owner implementation.",
+            "candidate_axiverse_screen": {
+                "candidate_id": candidate["candidate_id"],
+                "parameter_set_sha256": candidate["parameter_set_sha256"],
+                "reference_id": ref["reference_id"],
+                "owner_commit": ref["owner_commit"],
+                "design_gate_sha256": ref["design_gate_sha256"],
+                "handoff_sha256": ref["handoff_sha256"],
+                "verdict_py_sha256": ref["verdict_py_sha256"],
+                "subcorridor_id": "bhsr",
+                "status": status,
+                "scope_verified": True,
+                "applicable": True,
+            },
+        }
+    )
+    check = row["checks"][0]
+    check["status"] = mapped_status
+    check["evidence_ids"] = [row["evidence"][0]["identifier"], evidence_id]
+    check["axiverse_assessment"] = {
+        "candidate_id": candidate["candidate_id"],
+        "parameter_set_sha256": candidate["parameter_set_sha256"],
+        "reference_id": ref["reference_id"],
+        "owner_commit": ref["owner_commit"],
+        "design_gate_sha256": ref["design_gate_sha256"],
+        "handoff_sha256": ref["handoff_sha256"],
+        "verdict_py_sha256": ref["verdict_py_sha256"],
+        "status": status,
+        "scope_verified": True,
+    }
+    if mapped_status == "unresolved":
+        check["unresolved_reason"] = "owner_screen_open"
+        document["aggregate"]["status"] = "unresolved"
+        document["aggregate"].pop("exclusion_reasons", None)
+    elif mapped_status == "incompatible":
+        document["aggregate"]["status"] = "excluded"
+        document["aggregate"]["exclusion_reasons"] = [f"{row['corridor_id']}/{check['check_id']}"]
+    else:
+        check.pop("unresolved_reason", None)
+        document["aggregate"]["status"] = "survives_day0"
+        document["aggregate"].pop("exclusion_reasons", None)
+    return row
+
+
+def _rebind_axiverse_parameter_digest(document: dict) -> None:
+    candidate = document["candidate"]
+    candidate["parameter_set_sha256"] = _parameter_digest(candidate["parameters"])
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "axiverse_fa_and_superradiance")
+    row["checks"][0]["axiverse_assessment"]["parameter_set_sha256"] = candidate["parameter_set_sha256"]
+    for evidence in row["evidence"]:
+        typed = evidence.get("candidate_axiverse_screen")
+        if typed is not None:
+            typed["parameter_set_sha256"] = candidate["parameter_set_sha256"]
 
 
 @pytest.mark.parametrize(
@@ -170,10 +273,10 @@ def _install_yukawa_box(document: dict, status: str) -> dict:
     template_evidence_id = "synthetic-short-range-template"
     row["evidence"].append(
         {
-            "kind": "internal_derivation",
+            "kind": "candidate_response_match",
             "identifier": match_evidence_id,
             "locator": "unit-test fixture",
-            "claim": "Synthetic apparatus and response match record for this candidate only.",
+            "claim": "Candidate apparatus response was evaluated and matched for the complete single-attractive-Yukawa prediction.",
         }
     )
     row["evidence"].append(
@@ -189,6 +292,36 @@ def _install_yukawa_box(document: dict, status: str) -> dict:
         "term_count": 1,
         "evidence_id": template_evidence_id,
     }
+    candidate = document["candidate"]
+    parameters = candidate["parameters"]
+    candidate["parameter_set_sha256"] = _parameter_digest(parameters)
+
+    def response_interval(value: object) -> dict | None:
+        if isinstance(value, dict):
+            return value
+        if value is None:
+            return None
+        return {"lower": value, "upper": value}
+
+    alpha_response = response_interval(parameters.get("short_range_alpha"))
+    lambda_response = response_interval(parameters.get("short_range_lambda_um"))
+    if alpha_response is not None and lambda_response is not None:
+        row["evidence"][1]["candidate_response_match"] = {
+            "candidate_id": candidate["candidate_id"],
+            "parameter_set_sha256": candidate["parameter_set_sha256"],
+            "reference_id": "lee_2020_single_yukawa_v3",
+            "reference_sha256": "9e5620a9d70c9f97fa1594f16aaa251b32ea079bb8091a175383f14ac6dd3b06",
+            "experiment": "lee_2020",
+            "construction": "gaussian_window_2sigma",
+            "likelihood_convention": "abs_alpha",
+            "candidate_sign_convention": "positive_is_attractive",
+            "candidate_template_id": "single_attractive_yukawa",
+            "term_count": 1,
+            "apparatus_match": "matched",
+            "response_complete": True,
+            "short_range_alpha": alpha_response,
+            "short_range_lambda_um": lambda_response,
+        }
     check["evidence_ids"] = [row["evidence"][0]["identifier"], match_evidence_id, template_evidence_id]
     if status == "unresolved":
         check["unresolved_reason"] = "interval_straddle"
@@ -270,6 +403,57 @@ def test_short_range_unmatched_apparatus_cannot_exclude_a_candidate() -> None:
         validate_document(document)
 
 
+def test_threshold_only_evidence_cannot_substitute_for_candidate_response_match() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["short_range_alpha"] = 1.0
+    document["candidate"]["parameters"]["short_range_lambda_um"] = 40.0
+    row = _install_yukawa_box(document, "incompatible")
+    match_record = next(e for e in row["evidence"] if e["identifier"] == "synthetic-short-range-match")
+    match_record.pop("candidate_response_match")
+    match_record["claim"] = "Threshold-only evidence; no candidate response was evaluated."
+    with pytest.raises(ValueError, match="box outcome must be unresolved"):
+        validate_document(document)
+
+
+def test_threshold_evidence_kind_cannot_be_relabelled_as_candidate_response_match() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["short_range_alpha"] = 1.0
+    document["candidate"]["parameters"]["short_range_lambda_um"] = 40.0
+    row = _install_yukawa_box(document, "incompatible")
+    match_record = next(e for e in row["evidence"] if e["identifier"] == "synthetic-short-range-match")
+    generic_threshold = row["evidence"][0]
+    generic_threshold["candidate_response_match"] = match_record.pop("candidate_response_match")
+    row["checks"][0]["box_exclusion"]["match_evidence_id"] = generic_threshold["identifier"]
+    with pytest.raises(ValueError, match="box outcome must be unresolved"):
+        validate_document(document)
+
+
+def test_candidate_response_match_rejects_contradictory_unmatched_evidence_claim() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["short_range_alpha"] = 1.0
+    document["candidate"]["parameters"]["short_range_lambda_um"] = 40.0
+    row = _install_yukawa_box(document, "incompatible")
+    match_record = next(e for e in row["evidence"] if e["identifier"] == "synthetic-short-range-match")
+    match_record["claim"] = "This apparatus response was unmatched; no candidate response was evaluated."
+    with pytest.raises(ValueError, match="box outcome must be unresolved"):
+        validate_document(document)
+
+
+def test_candidate_response_match_cannot_be_reused_at_another_parameter_point() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["short_range_alpha"] = 1.0
+    document["candidate"]["parameters"]["short_range_lambda_um"] = 120.0
+    row = _install_yukawa_box(document, "open_not_excluded_by_bounded_window")
+    document["candidate"]["parameters"]["short_range_lambda_um"] = 40.0
+    row["status"] = "incompatible"
+    row["checks"][0]["status"] = "incompatible"
+    row["checks"][0].pop("unresolved_reason", None)
+    document["aggregate"]["status"] = "excluded"
+    document["aggregate"]["exclusion_reasons"] = [f"{row['corridor_id']}/{row['checks'][0]['check_id']}"]
+    with pytest.raises(ValueError, match="box outcome must be unresolved"):
+        validate_document(document)
+
+
 @pytest.mark.parametrize("template_mutation", ["missing", "multimode", "term_list"])
 def test_short_range_exclusion_requires_candidate_single_term_template(template_mutation: str) -> None:
     document = synthetic_candidate()
@@ -303,34 +487,111 @@ def test_short_range_nonpositive_wavelength_stays_unresolved(lambda_um: object) 
 @pytest.mark.parametrize("input_mutation", ["missing_scope", "nonbool_scope", "missing_pair"])
 def test_axiverse_decisive_status_requires_verified_stabilized_inputs(status: str, input_mutation: str) -> None:
     document = synthetic_candidate()
+    owner_status = "EXCLUDED" if status == "incompatible" else "SURVIVES_DAY0"
+    _install_axiverse_assessment(document, owner_status)
     parameters = document["candidate"]["parameters"]
     if input_mutation == "missing_scope":
         parameters.pop("axiverse_scope_verified")
     elif input_mutation == "nonbool_scope":
         parameters["axiverse_scope_verified"] = 1
     else:
-        parameters.pop("m_a_eV")
-        parameters.pop("f_pert_GeV")
-    row = next(c for c in document["corridors"] if c["corridor_id"] == "axiverse_fa_and_superradiance")
-    check = row["checks"][0]
-    if status == "incompatible":
-        row["status"] = "incompatible"
-        check["status"] = "incompatible"
-        check["comparison"]["lhs"] = 3.0
-        document["aggregate"]["status"] = "excluded"
-        document["aggregate"]["exclusion_reasons"] = [f"{row['corridor_id']}/{check['check_id']}"]
-    with pytest.raises(ValueError, match="decisive status requires axiverse_scope_verified"):
+        parameters["axiverse_subcorridors"]["bhsr"].pop("m_a_eV")
+        parameters["axiverse_subcorridors"]["bhsr"].pop("f_pert_GeV")
+    _rebind_axiverse_parameter_digest(document)
+    with pytest.raises(ValueError, match="axiverse_fa_and_superradiance"):
         validate_document(document)
 
 
+@pytest.mark.parametrize("owner_status", ["SURVIVES_DAY0", "EXCLUDED", "OPEN", "FLAGGED_FOR_FOLLOWUP"])
+def test_valid_candidate_bound_axiverse_owner_result_is_accepted(owner_status: str) -> None:
+    document = synthetic_candidate()
+    _install_axiverse_assessment(document, owner_status)
+    validate_document(document)
+
+
+def test_axiverse_iib_instanton_route_requires_tau_at_least_one_over_pi() -> None:
+    document = synthetic_candidate()
+    _install_axiverse_assessment(document, "SURVIVES_DAY0")
+    bhsr = document["candidate"]["parameters"]["axiverse_subcorridors"]["bhsr"]
+    bhsr.pop("m_a_eV")
+    bhsr.pop("f_pert_GeV")
+    bhsr["route"] = "iib_instanton"
+    bhsr["tau_a"] = 0.3
+    bhsr["instanton_prefactor_GeV"] = 1.0e14
+    _rebind_axiverse_parameter_digest(document)
+    with pytest.raises(ValueError, match="complete candidate-specific stabilized inputs"):
+        validate_document(document)
+
+    bhsr["tau_a"] = 0.31830988618379067153776752674502872406891929148092
+    _rebind_axiverse_parameter_digest(document)
+    validate_document(document)
+
+
+@pytest.mark.parametrize("status", ["compatible", "incompatible"])
+def test_axiverse_generic_comparison_cannot_bypass_owner_binding(status: str) -> None:
+    document = synthetic_candidate()
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "axiverse_fa_and_superradiance")
+    row["applicability"] = "in_scope"
+    row.pop("scope_reason", None)
+    row["status"] = status
+    check = row["checks"][0]
+    check["status"] = status
+    check["comparison"] = {
+        "lhs": 2.0 if status == "incompatible" else 0.5,
+        "operator": "<=",
+        "rhs": 1.0,
+        "unit": "synthetic",
+        "interpretation": "Generic synthetic comparison cannot replace the owner screen.",
+        "quantity": "synthetic_axiverse_value",
+        "threshold_label": "synthetic_axiverse_bound",
+        "candidate_label": "synthetic_axiverse_bound",
+    }
+    if status == "incompatible":
+        document["aggregate"]["status"] = "excluded"
+        document["aggregate"]["exclusion_reasons"] = [f"{row['corridor_id']}/{check['check_id']}"]
+    with pytest.raises(ValueError, match="all three owner subcorridor records"):
+        validate_document(document)
+
+
+def test_axiverse_candidate_without_stabilized_inputs_remains_unresolved() -> None:
+    document = synthetic_candidate()
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "axiverse_fa_and_superradiance")
+    row["applicability"] = "unknown"
+    row["status"] = "unresolved"
+    row.pop("scope_reason", None)
+    row["scope"] = "Candidate-specific stabilized axion inputs are not available."
+    row["checks"][0]["status"] = "unresolved"
+    row["checks"][0]["unresolved_reason"] = "missing_stabilized_inputs"
+    document["aggregate"]["status"] = "unresolved"
+    validate_document(document)
+
+
 def test_raw_json_short_range_contacts_preserve_decimal_precision() -> None:
+    def bind_raw_candidate_response(document: dict) -> None:
+        candidate = document["candidate"]
+        candidate["parameter_set_sha256"] = _parameter_digest(candidate["parameters"])
+        short_row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
+        box = short_row["checks"][0]["box_exclusion"]
+        candidate_match = next(
+            e["candidate_response_match"]
+            for e in short_row["evidence"]
+            if e["identifier"] == box["match_evidence_id"]
+        )
+        candidate_match["parameter_set_sha256"] = candidate["parameter_set_sha256"]
+        for key in ("short_range_alpha", "short_range_lambda_um"):
+            value = candidate["parameters"][key]
+            interval = value if isinstance(value, dict) else {"lower": value, "upper": value}
+            candidate_match[key] = interval
+
     alpha_document = synthetic_candidate()
     alpha_document["candidate"]["parameters"]["short_range_alpha"] = 0.5
     alpha_document["candidate"]["parameters"]["short_range_lambda_um"] = 50.0
     _install_yukawa_box(alpha_document, "open_not_excluded_by_bounded_window")
     alpha_payload = json.dumps(alpha_document, separators=(",", ":"))
     alpha_payload = alpha_payload.replace('"short_range_alpha":0.5', '"short_range_alpha":0.99999999999999999')
-    validate_document(strict_json_loads(alpha_payload))
+    alpha_raw_document = strict_json_loads(alpha_payload)
+    bind_raw_candidate_response(alpha_raw_document)
+    validate_document(alpha_raw_document)
 
     lambda_document = synthetic_candidate()
     lambda_document["candidate"]["parameters"]["short_range_alpha"] = 1.0
@@ -338,7 +599,9 @@ def test_raw_json_short_range_contacts_preserve_decimal_precision() -> None:
     _install_yukawa_box(lambda_document, "open_not_excluded_by_bounded_window")
     lambda_payload = json.dumps(lambda_document, separators=(",", ":"))
     lambda_payload = lambda_payload.replace('"short_range_lambda_um":100.1', '"short_range_lambda_um":100.000000000000001')
-    validate_document(strict_json_loads(lambda_payload))
+    lambda_raw_document = strict_json_loads(lambda_payload)
+    bind_raw_candidate_response(lambda_raw_document)
+    validate_document(lambda_raw_document)
 
 
 def test_owner_raw_json_boundary_fixtures_match_box_statuses() -> None:

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:fuzzy-null-cone-gravity:wave25:day0-survival-filter:3",
   "title": "Wave 25 Link 4 Day-0 Survival Filter v3",
-  "description": "Evidence-bearing envelope for model-class-specific Link 4 corridors. Scientific limits are supplied by corridor owners; this schema does not invent or combine them.",
+  "description": "Evidence-bearing envelope for model-class-specific Link 4 corridors. Semantic rule version 3.2.0 binds decisive short-range and axiverse results to candidate-specific evidence and pinned owner references. Scientific limits are supplied by corridor owners; this schema does not invent or combine them.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "candidate", "protocol", "corridors", "aggregate", "limitations"],
@@ -22,7 +22,7 @@
       "required": ["status", "rule_version", "required_corridors"],
       "properties": {
         "status": {"enum": ["excluded", "survives_day0", "unresolved"]},
-        "rule_version": {"const": "3.1.0"},
+        "rule_version": {"const": "3.2.0"},
         "required_corridors": {
           "type": "array",
           "minItems": 1,
@@ -55,12 +55,13 @@
     "candidate": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["candidate_id", "model_class", "class_scope", "parameters", "parameter_set_sha256"],
+      "required": ["candidate_id", "model_class", "class_scope", "parameters", "parameter_digest_algorithm", "parameter_set_sha256"],
       "properties": {
         "candidate_id": {"type": "string", "minLength": 1},
         "model_class": {"type": "string", "minLength": 1},
         "class_scope": {"type": "string", "minLength": 1},
         "parameters": {"type": "object"},
+        "parameter_digest_algorithm": {"const": "exact_decimal_tagged_json_v1"},
         "short_range_template": {
           "type": "object",
           "additionalProperties": false,
@@ -135,6 +136,7 @@
         "assumptions": {"type": "array", "items": {"type": "string"}},
         "comparison": {"$ref": "#/$defs/comparison"},
         "box_exclusion": {"$ref": "#/$defs/yukawa_box_exclusion"},
+        "axiverse_assessment": {"$ref": "#/$defs/axiverse_assessment"},
         "unresolved_reason": {"type": "string", "minLength": 1},
         "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
       },
@@ -149,7 +151,7 @@
                 "then": {
                   "required": ["evidence_ids"],
                   "properties": {"evidence_ids": {"minItems": 1}},
-                  "anyOf": [{"required": ["comparison"]}, {"required": ["box_exclusion"]}]
+                  "anyOf": [{"required": ["comparison"]}, {"required": ["box_exclusion"]}, {"required": ["axiverse_assessment"]}]
                 }
               }
             ]
@@ -219,6 +221,70 @@
         }
       ]
     },
+    "candidate_response_match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "parameter_set_sha256", "reference_id", "reference_sha256", "experiment", "construction", "likelihood_convention", "candidate_sign_convention", "candidate_template_id", "term_count", "apparatus_match", "response_complete", "short_range_alpha", "short_range_lambda_um"],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "parameter_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "reference_id": {"type": "string", "minLength": 1},
+        "reference_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "experiment": {"type": "string", "minLength": 1},
+        "construction": {"type": "string", "minLength": 1},
+        "likelihood_convention": {"type": "string", "minLength": 1},
+        "candidate_sign_convention": {"type": "string", "minLength": 1},
+        "candidate_template_id": {"const": "single_attractive_yukawa"},
+        "term_count": {"const": 1},
+        "apparatus_match": {"const": "matched"},
+        "response_complete": {"const": true},
+        "short_range_alpha": {"$ref": "#/$defs/finite_interval"},
+        "short_range_lambda_um": {"$ref": "#/$defs/finite_interval"}
+      }
+    },
+    "axiverse_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "parameter_set_sha256", "reference_id", "owner_commit", "design_gate_sha256", "handoff_sha256", "verdict_py_sha256", "status", "scope_verified"],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "parameter_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "reference_id": {"type": "string", "minLength": 1},
+        "owner_commit": {"type": "string", "minLength": 7},
+        "design_gate_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "handoff_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "verdict_py_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "status": {"enum": ["EXCLUDED", "SURVIVES_DAY0", "OPEN", "FLAGGED_FOR_FOLLOWUP"]},
+        "scope_verified": {"type": "boolean"}
+      }
+    },
+    "candidate_axiverse_screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "parameter_set_sha256", "reference_id", "owner_commit", "design_gate_sha256", "handoff_sha256", "verdict_py_sha256", "subcorridor_id", "status", "scope_verified", "applicable"],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "parameter_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "reference_id": {"type": "string", "minLength": 1},
+        "owner_commit": {"type": "string", "minLength": 7},
+        "design_gate_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "handoff_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "verdict_py_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "subcorridor_id": {"enum": ["bhsr", "qcd_cooling", "ula_structure"]},
+        "status": {"enum": ["EXCLUDED", "SURVIVES_DAY0", "OPEN", "FLAGGED_FOR_FOLLOWUP"]},
+        "scope_verified": {"type": "boolean"},
+        "applicable": {"const": true}
+      }
+    },
+    "finite_interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lower", "upper"],
+      "properties": {
+        "lower": {"type": ["number", "null"]},
+        "upper": {"type": ["number", "null"]}
+      }
+    },
     "comparison": {
       "type": "object",
       "additionalProperties": false,
@@ -260,11 +326,13 @@
       "additionalProperties": false,
       "required": ["kind", "identifier", "locator", "claim"],
       "properties": {
-        "kind": {"enum": ["primary_literature", "data_release", "peer_artifact", "internal_derivation"]},
+        "kind": {"enum": ["primary_literature", "data_release", "peer_artifact", "internal_derivation", "candidate_response_match", "candidate_axiverse_screen"]},
         "identifier": {"type": "string", "minLength": 1},
         "locator": {"type": "string", "minLength": 1},
         "claim": {"type": "string", "minLength": 1},
-        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "candidate_response_match": {"$ref": "#/$defs/candidate_response_match"},
+        "candidate_axiverse_screen": {"$ref": "#/$defs/candidate_axiverse_screen"}
       }
     }
   }

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from decimal import Decimal
@@ -21,6 +22,15 @@ CORRIDOR_IDS = {
     "bao_and_neutrino_mass",
     "short_range_gravity",
 }
+CANDIDATE_RESPONSE_MATCH_CLAIM = (
+    "Candidate apparatus response was evaluated and matched for the complete "
+    "single-attractive-Yukawa prediction."
+)
+CANDIDATE_AXIVERSE_SCREEN_CLAIM = (
+    "Candidate-specific axiverse subcorridor screen was evaluated against the "
+    "pinned owner implementation."
+)
+PARAMETER_DIGEST_ALGORITHM = "exact_decimal_tagged_json_v1"
 
 
 def load_schema() -> dict[str, Any]:
@@ -157,12 +167,10 @@ def _same_numeric_value(left: Any, right: Any) -> bool:
         and isinstance(right, (int, float, Decimal))
         and not isinstance(right, bool)
     ):
-        if isinstance(left, Decimal) or isinstance(right, Decimal):
-            try:
-                return Decimal(str(left)) == Decimal(str(right))
-            except Exception:
-                return False
-        return math.isclose(left, right, rel_tol=1e-12, abs_tol=0.0)
+        try:
+            return Decimal(str(left)) == Decimal(str(right))
+        except Exception:
+            return False
     return False
 
 
@@ -171,7 +179,9 @@ def _is_finite_number(value: Any) -> bool:
         return False
     if isinstance(value, Decimal):
         return value.is_finite()
-    return isinstance(value, (int, float)) and math.isfinite(value)
+    if isinstance(value, int):
+        return True
+    return isinstance(value, float) and math.isfinite(value)
 
 
 def _numeric_interval(value: Any) -> tuple[Decimal | None, Decimal | None] | None:
@@ -197,6 +207,43 @@ def _numeric_interval(value: Any) -> tuple[Decimal | None, Decimal | None] | Non
     return None
 
 
+def _canonical_parameter_value(value: Any) -> Any:
+    """Encode JSON parameters with exact decimal numbers and type tags."""
+    if value is None:
+        return ["null"]
+    if isinstance(value, bool):
+        return ["boolean", value]
+    if isinstance(value, str):
+        return ["string", value]
+    if isinstance(value, (int, float, Decimal)):
+        number = Decimal(str(value))
+        if not number.is_finite():
+            raise ValueError("parameter digest cannot contain non-finite numbers")
+        sign, digits, exponent = number.as_tuple()
+        digits = list(digits)
+        if not any(digits):
+            return ["number", 0, "0", 0]
+        while digits[-1] == 0:
+            digits.pop()
+            exponent += 1
+        return ["number", sign, "".join(str(digit) for digit in digits), exponent]
+    if isinstance(value, list):
+        return ["array", [_canonical_parameter_value(item) for item in value]]
+    if isinstance(value, dict) and all(isinstance(key, str) for key in value):
+        return [
+            "object",
+            [[key, _canonical_parameter_value(value[key])] for key in sorted(value)],
+        ]
+    raise ValueError(f"unsupported value in candidate parameters: {type(value).__name__}")
+
+
+def _parameter_digest(parameters: dict[str, Any]) -> str:
+    """Hash the versioned tagged JSON representation of a candidate parameter object."""
+    canonical = [PARAMETER_DIGEST_ALGORITHM, _canonical_parameter_value(parameters)]
+    payload = json.dumps(canonical, ensure_ascii=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
 def _positive_finite_interval(value: Any) -> bool:
     interval = _numeric_interval(value)
     return (
@@ -217,30 +264,202 @@ def _nonnegative_finite_interval(value: Any) -> bool:
     )
 
 
-def _has_supported_axiverse_pair(parameters: dict[str, Any]) -> bool:
-    return (
-        _positive_finite_interval(parameters.get("tau_a"))
-        and _positive_finite_interval(parameters.get("instanton_prefactor_GeV"))
-    ) or (
-        _positive_finite_interval(parameters.get("m_a_eV"))
-        and _positive_finite_interval(parameters.get("f_pert_GeV"))
-    ) or (
-        _positive_finite_interval(parameters.get("f_a_GeV"))
-        and parameters.get("is_qcd_axion") is True
-    ) or (
-        _positive_finite_interval(parameters.get("m_a_eV"))
-        and _nonnegative_finite_interval(parameters.get("omega_a_h2"))
-    )
-
-
 def _load_short_range_reference() -> dict[str, Any]:
     return strict_json_loads((HERE / "short_range_reference.json").read_text(encoding="utf-8"))
+
+
+def _load_axiverse_reference() -> dict[str, Any]:
+    return strict_json_loads((HERE / "axiverse_reference.json").read_text(encoding="utf-8"))
+
+
+def _axiverse_inputs_complete(subcorridor_id: str, data: dict[str, Any], reference: dict[str, Any]) -> bool:
+    if subcorridor_id == "bhsr":
+        route = data.get("route")
+        if route == "iib_instanton":
+            tau = _numeric_interval(data.get("tau_a"))
+            tau_min = Decimal(reference["subcorridors"]["bhsr"]["tau_a_min_for_bhsr"])
+            return (
+                tau is not None
+                and tau[0] is not None
+                and tau[1] is not None
+                and tau[0] >= tau_min
+                and _positive_finite_interval(data.get("instanton_prefactor_GeV"))
+            )
+        if route == "direct":
+            return (
+                _positive_finite_interval(data.get("m_a_eV"))
+                and _positive_finite_interval(data.get("f_pert_GeV"))
+            )
+        return False
+    if subcorridor_id == "qcd_cooling":
+        if not _positive_finite_interval(data.get("f_a_GeV")):
+            return False
+        model_class = data.get("qcd_model_class")
+        if model_class not in reference["subcorridors"]["qcd_cooling"]["model_classes"]:
+            return False
+        admx_applicable = data.get("admx_dfsz_applicable", False)
+        if type(admx_applicable) is not bool or (admx_applicable and model_class != "DFSZ"):
+            return False
+        if admx_applicable:
+            fraction = _numeric_interval(data.get("local_dm_fraction"))
+            return fraction is not None and fraction[0] is not None and fraction[0] >= 1
+        return True
+    if subcorridor_id == "ula_structure":
+        mass = _numeric_interval(data.get("m_a_eV"))
+        omega = _numeric_interval(data.get("omega_a_h2"))
+        if mass is None or omega is None or any(x is None for x in (*mass, *omega)):
+            return False
+        mass_min, mass_max = (Decimal(str(x)) for x in reference["subcorridors"]["ula_structure"]["mass_eV_range"])
+        return mass[0] >= mass_min and mass[1] <= mass_max and omega[0] >= 0
+    return False
+
+
+def _axiverse_assessment_errors(
+    candidate: dict[str, Any],
+    corridor: dict[str, Any],
+    check: dict[str, Any],
+    source_by_id: dict[str, dict[str, Any]],
+    reference: dict[str, Any],
+) -> list[str]:
+    errors: list[str] = []
+    parameters = candidate["parameters"]
+    assessment = parameters.get("axiverse_subcorridors")
+    check_assessment = check.get("axiverse_assessment")
+    if not isinstance(assessment, dict) or set(assessment) != {"bhsr", "qcd_cooling", "ula_structure"}:
+        return ["axiverse_fa_and_superradiance: decisive status requires all three owner subcorridor records"]
+    scope_verified = parameters.get("axiverse_scope_verified")
+    if type(scope_verified) is not bool:
+        errors.append("axiverse_fa_and_superradiance: axiverse_scope_verified must be a strict boolean")
+    if not isinstance(check_assessment, dict):
+        errors.append("axiverse_fa_and_superradiance: decisive status requires the pinned owner assessment record")
+        return errors
+    try:
+        digest = _parameter_digest(parameters)
+    except ValueError:
+        digest = None
+        errors.append("axiverse_fa_and_superradiance: candidate parameters cannot be canonically hashed")
+    expected_ref = {
+        "reference_id": reference["reference_id"],
+        "owner_commit": reference["owner_commit"],
+        "design_gate_sha256": reference["design_gate_sha256"],
+        "handoff_sha256": reference["handoff_sha256"],
+        "verdict_py_sha256": reference["verdict_py_sha256"],
+    }
+    for key, value in expected_ref.items():
+        if check_assessment.get(key) != value:
+            errors.append(f"axiverse_fa_and_superradiance: owner assessment {key} does not match pinned reference")
+    if (
+        check_assessment.get("candidate_id") != candidate["candidate_id"]
+        or check_assessment.get("parameter_set_sha256") != candidate.get("parameter_set_sha256")
+        or candidate.get("parameter_set_sha256") != digest
+        or check_assessment.get("scope_verified") is not scope_verified
+    ):
+        errors.append("axiverse_fa_and_superradiance: owner assessment is not bound to the verified candidate parameter set")
+
+    applicable_statuses: list[str] = []
+    for subcorridor_id in ("bhsr", "qcd_cooling", "ula_structure"):
+        data = assessment[subcorridor_id]
+        if not isinstance(data, dict) or type(data.get("applicable")) is not bool:
+            errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: applicability must be a strict boolean")
+            continue
+        status = data.get("status")
+        if data["applicable"] is False:
+            if status != "NOT_APPLICABLE" or not isinstance(data.get("scope_reason"), str) or not data["scope_reason"].strip():
+                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: non-applicable scope requires NOT_APPLICABLE and a reason")
+            continue
+        if not isinstance(status, str) or status not in {"EXCLUDED", "SURVIVES_DAY0", "OPEN", "FLAGGED_FOR_FOLLOWUP"}:
+            errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: invalid owner subcorridor status")
+            continue
+        applicable_statuses.append(status)
+        if status in {"EXCLUDED", "SURVIVES_DAY0"}:
+            if scope_verified is not True or not _axiverse_inputs_complete(subcorridor_id, data, reference):
+                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: decisive status lacks complete candidate-specific stabilized inputs")
+                continue
+            evidence_id = data.get("evidence_id")
+            evidence = source_by_id.get(evidence_id) if isinstance(evidence_id, str) else None
+            typed = evidence.get("candidate_axiverse_screen") if isinstance(evidence, dict) else None
+            expected_typed = {
+                "candidate_id": candidate["candidate_id"],
+                "parameter_set_sha256": candidate.get("parameter_set_sha256"),
+                **expected_ref,
+                "subcorridor_id": subcorridor_id,
+                "status": status,
+                "scope_verified": True,
+                "applicable": True,
+            }
+            if (
+                evidence_id not in check.get("evidence_ids", [])
+                or not isinstance(evidence, dict)
+                or evidence.get("kind") != "candidate_axiverse_screen"
+                or evidence.get("claim") != CANDIDATE_AXIVERSE_SCREEN_CLAIM
+                or not isinstance(typed, dict)
+                or any(
+                    typed.get(key) != value for key, value in expected_typed.items()
+                )
+            ):
+                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: decisive result lacks candidate-bound owner evidence")
+
+    if not applicable_statuses:
+        expected_status = "unresolved"
+    elif "EXCLUDED" in applicable_statuses:
+        expected_status = "incompatible"
+    elif all(status == "SURVIVES_DAY0" for status in applicable_statuses):
+        expected_status = "compatible"
+    else:
+        expected_status = "unresolved"
+    owner_status = check_assessment.get("status")
+    if not isinstance(owner_status, str) or reference["status_map"].get(owner_status) != expected_status:
+        errors.append("axiverse_fa_and_superradiance: owner assessment status does not follow the subcorridor results")
+    if corridor["status"] != expected_status or check["status"] != expected_status:
+        errors.append(f"axiverse_fa_and_superradiance: candidate verdict must be {expected_status} from the pinned owner subcorridors")
+    return errors
+
+
+def _same_interval(left: Any, right: Any) -> bool:
+    left_interval = _numeric_interval(left)
+    right_interval = _numeric_interval(right)
+    return left_interval is not None and right_interval is not None and left_interval == right_interval
+
+
+def _candidate_response_match_is_valid(
+    match_record: Any,
+    box_exclusion: dict[str, Any],
+    candidate: dict[str, Any],
+    short_rule: dict[str, Any],
+    source_handoff_sha256: str,
+) -> bool:
+    if not isinstance(match_record, dict):
+        return False
+    parameters = candidate["parameters"]
+    try:
+        parameter_digest = _parameter_digest(parameters)
+    except ValueError:
+        return False
+    return (
+        match_record.get("candidate_id") == candidate["candidate_id"]
+        and match_record.get("parameter_set_sha256") == candidate["parameter_set_sha256"] == parameter_digest
+        and match_record.get("reference_id") == box_exclusion.get("reference_id")
+        and match_record.get("reference_sha256") == source_handoff_sha256
+        and match_record.get("reference_sha256") == box_exclusion.get("reference_sha256")
+        and match_record.get("experiment") == short_rule["experiment"]
+        and match_record.get("construction") == short_rule["construction"]
+        and match_record.get("likelihood_convention") == short_rule["likelihood_convention"]
+        and match_record.get("candidate_sign_convention") == short_rule["candidate_sign_convention"]
+        and match_record.get("candidate_template_id") == candidate.get("short_range_template", {}).get("template_id")
+        and type(match_record.get("term_count")) is int
+        and match_record.get("term_count") == candidate.get("short_range_template", {}).get("term_count") == 1
+        and match_record.get("apparatus_match") == "matched"
+        and match_record.get("response_complete") is True
+        and _same_interval(match_record.get("short_range_alpha"), parameters.get("short_range_alpha"))
+        and _same_interval(match_record.get("short_range_lambda_um"), parameters.get("short_range_lambda_um"))
+    )
 
 
 def _semantic_errors(document: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     short_reference = _load_short_range_reference()
     short_rule = short_reference["rule"]
+    axiverse_reference = _load_axiverse_reference()
     corridors = document["corridors"]
     ids = [corridor["corridor_id"] for corridor in corridors]
     if set(ids) != CORRIDOR_IDS or len(ids) != len(CORRIDOR_IDS):
@@ -265,16 +484,6 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
             errors.append(f"{cid}: evidence identifiers must be unique within a corridor")
         check_statuses = [check["status"] for check in checks]
 
-        if cid == "axiverse_fa_and_superradiance" and status in {"compatible", "incompatible"}:
-            parameters = document["candidate"]["parameters"]
-            if (
-                parameters.get("axiverse_scope_verified") is not True
-                or not _has_supported_axiverse_pair(parameters)
-            ):
-                errors.append(
-                    f"{cid}: decisive status requires axiverse_scope_verified=true and a supported stabilized input pair"
-                )
-
         check_ids = [check["check_id"] for check in checks]
         if len(check_ids) != len(set(check_ids)):
             errors.append(f"{cid}: check_id values must be unique within a corridor")
@@ -285,6 +494,18 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
             purpose = check["purpose"]
             if any(source_id not in source_ids for source_id in check.get("evidence_ids", [])):
                 errors.append(f"{cid}/{check_id}: evidence_ids must resolve to corridor evidence")
+            if cid == "axiverse_fa_and_superradiance" and (
+                check_status in {"compatible", "incompatible"} or "axiverse_assessment" in check
+            ):
+                errors.extend(
+                    _axiverse_assessment_errors(
+                        document["candidate"],
+                        corridor,
+                        check,
+                        source_by_id,
+                        axiverse_reference,
+                    )
+                )
             comparison = check.get("comparison")
             box_exclusion = check.get("box_exclusion")
             if comparison:
@@ -335,6 +556,9 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                 )
                 match_evidence_id = box_exclusion.get("match_evidence_id")
                 matched_record = source_by_id.get(match_evidence_id)
+                match_payload = (
+                    matched_record.get("candidate_response_match") if isinstance(matched_record, dict) else None
+                )
                 template_evidence_id = (
                     candidate_template.get("evidence_id") if isinstance(candidate_template, dict) else None
                 )
@@ -359,14 +583,32 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                     and match_evidence_id in check.get("evidence_ids", [])
                     and matched_record is not None
                 )
+                candidate_response_match_valid = (
+                    has_candidate_match_evidence
+                    and isinstance(matched_record, dict)
+                    and matched_record.get("kind") == "candidate_response_match"
+                    and matched_record.get("claim") == CANDIDATE_RESPONSE_MATCH_CLAIM
+                    and _candidate_response_match_is_valid(
+                        match_payload,
+                        box_exclusion,
+                        document["candidate"],
+                        short_rule,
+                        short_reference["source_handoff_sha256"],
+                    )
+                )
                 if (
                     applicability == "in_scope"
                     and reference_matches
-                    and has_candidate_match_evidence
                     and candidate_template_matches
                 ):
                     if alpha_interval is None or lambda_interval is None:
                         reason = "missing_prediction"
+                    elif box_exclusion.get("apparatus_match") != "matched":
+                        reason = "template_scope"
+                    elif not has_candidate_match_evidence:
+                        reason = "missing_match_evidence"
+                    elif not candidate_response_match_valid:
+                        reason = "candidate_response_mismatch"
                     else:
                         alpha_lower, alpha_upper = alpha_interval
                         lambda_lower, lambda_upper = lambda_interval
@@ -406,6 +648,8 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                                 )
                 elif reference_matches and box_exclusion.get("apparatus_match") == "matched" and not has_candidate_match_evidence:
                     reason = "missing_match_evidence"
+                elif reference_matches and has_candidate_match_evidence and not candidate_response_match_valid:
+                    reason = "candidate_response_mismatch"
                 elif reference_matches and has_candidate_match_evidence and not candidate_template_matches:
                     reason = "template_scope"
                 if check_status != expected_box_status:
