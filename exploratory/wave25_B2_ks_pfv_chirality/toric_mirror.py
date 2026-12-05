@@ -388,11 +388,56 @@ def _facet_lower_cells(
     return cells
 
 
+def check_moritz_trilayer(pair: ReflexivePair) -> list[dict[str, Any]]:
+    """Exact Moritz (arXiv:2305.06363 Sec. 4.8 Eq. 4.65) trilayer LCS orientifold test.
+
+    Delta is trilayer wrt vertex p0 of Delta^circ iff <q, p0> in {-1, 0, +1} for
+    all q in Delta cap M, there is a unique q0 with <q0, p0> = +1, and translating
+    the middle layer {q : <q, p0> = 0} by -q0 equals the interior points of the
+    dual facet Theta = {q : <q, p0> = -1}. Then x_{p0} -> -x_{p0} (lambda_f = 1)
+    is an LCS-preserving h11_minus = 0, h21_plus = 0 orientifold.
+    """
+    hits: list[dict[str, Any]] = []
+    for v_idx, p0 in enumerate(pair.verts_N):
+        vals = [dot(q, p0) for q in pair.points_M]
+        if any(v not in (-1, 0, 1) for v in vals):
+            continue
+        layer_p1 = [q for q, v in zip(pair.points_M, vals) if v == 1]
+        if len(layer_p1) != 1:
+            continue
+        q0 = layer_p1[0]
+        layer_0 = [q for q, v in zip(pair.points_M, vals) if v == 0]
+        facet_int = {
+            pair.points_M[i]
+            for i, t in enumerate(pair.tight_M)
+            if t == frozenset([v_idx])
+        }
+        shifted_0 = {tuple(a - b for a, b in zip(q, q0)) for q in layer_0}
+        if shifted_0 == facet_int:
+            hits.append(
+                {
+                    "vertex_index_N": v_idx,
+                    "p0_N": list(p0),
+                    "q0_M": list(q0),
+                    "facet_interior_count_M": len(facet_int),
+                }
+            )
+    return hits
+
+
 def certified_smooth_mirror_frst(
     pair: ReflexivePair,
     max_height_trials: int = 24,
+    allow_simplicial_orbifold_ambient: bool = False,
 ) -> dict[str, Any] | None:
-    """Construct and exactly certify a smooth regular fine star triangulation of Delta."""
+    """Construct and exactly certify a regular fine star triangulation of Delta.
+
+    When allow_simplicial_orbifold_ambient=True (required for Moritz trilayer
+    polytopes with facet_interior_M >= 1), 4-cones with |det| > 1 are permitted
+    because generic CY3 hypersurfaces X_tilde miss isolated ambient 0-strata;
+    exact integrality of kappa_tilde, c2_tilde, and Sp(2d+2, Z) monodromies is
+    verified downstream in build_mirror_period_geometry.
+    """
     pts = pair.points_M
     active = pair.active_mirror_rays()
     normals = pair.verts_N
@@ -469,7 +514,7 @@ def certified_smooth_mirror_frst(
                 walls.setdefault(w, []).append(c)
         if any(len(v) != 2 for v in walls.values()):
             continue
-        if any(d != 1 for d in dets):
+        if (not allow_simplicial_orbifold_ambient) and any(d != 1 for d in dets):
             # Keep searching for a smooth (unimodular) FRST if non-smooth
             continue
 
@@ -477,8 +522,9 @@ def certified_smooth_mirror_frst(
             "active_rays": active,
             "cones": cert_cones,
             "walls": walls,
+            "cone_dets": dets,
             "total_volume": total_hull_vol,
-            "smooth_unimodular": True,
+            "smooth_unimodular": all(d == 1 for d in dets),
             "height_trial": trial,
             "heights": {str(i): str(heights[i]) for i in active},
         }
@@ -559,21 +605,27 @@ def verify_frst_exact_rational(
     pair: ReflexivePair,
     cones: list[tuple[int, int, int, int]],
     heights: dict[int, Fraction],
+    allow_simplicial_orbifold_ambient: bool = False,
 ) -> dict[str, Any]:
     """Pure exact-rational FRST certificate without any floating-point Qhull reliance.
 
     Checks:
-    1. Every cone lies in exactly one facet of Delta and has |det| == 1 (unimodular);
+    1. Every cone lies in a unique facet of Delta and has nonzero integer det
+       (|det| == 1 when allow_simplicial_orbifold_ambient=False);
     2. Every cone strictly satisfies exact rational lower-hull lifting against every
        other active point of its facet;
     3. Every 3-cone wall appears in exactly 2 cones (closed star triangulation);
     4. Active rays covered == all non-facet-interior nonzero rays of Delta;
-    5. Exact rational barycentric probe inside every facet confirms no missing region.
+    5. Exact rational barycentric probe inside every facet confirms facet-interior
+       coverage and exact barycenter checks prove pairwise cone interior disjointness.
     """
     pts = pair.points_M
     active = set(pair.active_mirror_rays())
     normals = pair.verts_N
     facet_map = {u: [i for i in active if dot(u, pts[i]) == -1] for u in normals}
+    facet_cones: dict[tuple[int, int, int, int], list[tuple[int, int, int, int]]] = {
+        u: [] for u in normals
+    }
 
     used: set[int] = set()
     walls: dict[tuple[int, int, int], list[tuple[int, int, int, int]]] = {}
@@ -582,11 +634,15 @@ def verify_frst_exact_rational(
         owners = [u for u, F in facet_map.items() if set(c).issubset(F)]
         if len(owners) != 1:
             return {"certified": False, "reason": f"cone {c} not in unique facet"}
+        u = owners[0]
         d_val = abs(int(det_q([pts[i] for i in c])))
-        if d_val != 1:
+        if d_val == 0:
+            return {"certified": False, "reason": f"cone {c} degenerate det=0"}
+        if (not allow_simplicial_orbifold_ambient) and d_val != 1:
             return {"certified": False, "reason": f"cone {c} non-unimodular det={d_val}"}
-        if not _lift_certified(pts, facet_map[owners[0]], heights, c):
+        if not _lift_certified(pts, facet_map[u], heights, c):
             return {"certified": False, "reason": f"cone {c} failed exact lifting inequality"}
+        facet_cones[u].append(c)
         total_vol += d_val
         used.update(c)
         for w in combinations(c, 3):
@@ -596,20 +652,68 @@ def verify_frst_exact_rational(
         return {"certified": False, "reason": "not fine on active rays"}
     if any(len(v) != 2 for v in walls.values()):
         return {"certified": False, "reason": "open wall: not a closed star triangulation"}
+
+    # Exact rational barycentric probe on every facet + pairwise cone interior disjointness
+    facet_probes = 0
+    cone_disjoint_ok = 0
+    for u, f_pts in facet_map.items():
+        fc = facet_cones[u]
+        if not fc:
+            return {"certified": False, "reason": f"facet {u} has zero cones"}
+        # Exact rational facet barycenter lies strictly in relative interior of conv(F_u)
+        bary_f = [
+            Fraction(sum(pts[i][k] for i in f_pts), len(f_pts)) for k in range(4)
+        ]
+        covered = False
+        for c in fc:
+            mat = [[pts[c[j]][row] for j in range(4)] for row in range(4)]
+            lam = solve_q(mat, bary_f)
+            if sum(lam) == Fraction(1) and all(x >= 0 for x in lam):
+                covered = True
+                break
+        if not covered:
+            return {"certified": False, "reason": f"facet {u} barycenter uncovered"}
+        facet_probes += 1
+
+        # Exact cone barycenter of each cone must lie strictly inside itself and in no other cone
+        for c in fc:
+            bary_c = [Fraction(sum(pts[i][k] for i in c), 4) for k in range(4)]
+            hits = 0
+            for other in fc:
+                mat = [[pts[other[j]][row] for j in range(4)] for row in range(4)]
+                lam = solve_q(mat, bary_c)
+                if sum(lam) == Fraction(1) and all(x >= 0 for x in lam):
+                    if other != c:
+                        return {
+                            "certified": False,
+                            "reason": f"overlapping cones {c} and {other}",
+                        }
+                    hits += 1
+            if hits != 1:
+                return {"certified": False, "reason": f"cone {c} barycenter self-check failed"}
+            cone_disjoint_ok += 1
+
     return {
         "certified": True,
         "num_cones": len(cones),
         "exact_volume": total_vol,
         "num_walls": len(walls),
+        "facet_barycentric_probes_passed": facet_probes,
+        "cone_interior_disjointness_passed": cone_disjoint_ok,
     }
 
 
-def build_mirror_period_geometry(pair: ReflexivePair) -> dict[str, Any] | None:
+def build_mirror_period_geometry(
+    pair: ReflexivePair,
+    allow_simplicial_trilayer: bool = False,
+) -> dict[str, Any] | None:
     """Compute exact Z-basis kappa_tilde, c2_tilde, Mori cone, and Sp(2d+2,Z) check."""
     info = pair.hodge_and_favorability()
     if not (info["favorable_X"] and info["favorable_mirror"]):
         return None
-    frst = certified_smooth_mirror_frst(pair)
+    frst = certified_smooth_mirror_frst(
+        pair, allow_simplicial_orbifold_ambient=allow_simplicial_trilayer
+    )
     if frst is None:
         return None
 
@@ -621,9 +725,16 @@ def build_mirror_period_geometry(pair: ReflexivePair) -> dict[str, Any] | None:
     if d != info["h21_X"]:
         return None
 
-    # Pick first unimodular 4-cone sigma0; eliminate its 4 divisors to get an
-    # EXACT Z-basis of H^2(X_tilde, Z) = {D_rho : rho in active \ sigma0}.
-    sigma0 = cones[0]
+    # Pick a unimodular 4-cone sigma0 (|det| == 1); if none among cones, pick any
+    # unimodular 4-subset of active rays so eliminating it yields an EXACT Z-basis of H^2(X_tilde, Z).
+    sigma0 = next((c for c, dv in zip(cones, frst["cone_dets"]) if dv == 1), None)
+    if sigma0 is None:
+        sigma0 = next(
+            (sub for sub in combinations(active, 4) if abs(int(det_q([pts[r] for r in sub]))) == 1),
+            None,
+        )
+    if sigma0 is None:
+        return None
     basis_rays = [r for r in active if r not in sigma0]
     assert len(basis_rays) == d
 
@@ -717,6 +828,8 @@ def build_mirror_period_geometry(pair: ReflexivePair) -> dict[str, Any] | None:
         "frst_num_cones": len(cones),
         "frst_total_volume": frst["total_volume"],
         "frst_height_trial": frst["height_trial"],
+        "smooth_unimodular": frst["smooth_unimodular"],
+        "cone_dets": frst["cone_dets"],
         "cubic": cubic,
         "c2": c2,
         "mori_generators": [list(q) for q in mori_gens],

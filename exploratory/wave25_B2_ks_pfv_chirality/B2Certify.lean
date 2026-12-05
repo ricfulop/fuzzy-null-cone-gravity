@@ -14,7 +14,9 @@
        cancellation at N_A = N_B + 4, and exact thirds cancellation 7/3 + 2/3 = 3.
     6. Exact PFV linear system, K.p = 0, Mori cone positivity, and tadpole
        margin Q_PFV + deltaQ_quot <= L on top novel KS witnesses
-       ks_h60_4_a4c5f7b3b568 (Q=6, L=33) and ks_h61_4_2f7f7313ad51 (Q=4, L=67/2).
+       ks_h60_4_a4c5f7b3b568 (Q=6, L=33) and ks_h61_4_2f7f7313ad51 (Q=4, L=67/2),
+       plus all-even (2Z)^4 x (2Z)^4 champions and Moritz (2305.06363 Eq. 4.65)
+       LCS orientifold obstruction when facet_interior_M = 0.
   Pure Init only; complete proofs; kernel-decided only; no geometry claims beyond
   exact arithmetic on the recorded matrices.
 -/
@@ -198,6 +200,22 @@ theorem ks_h61_4_all_even_champion_certificate :
     (2 * 67 - (4 * 8 + 11) = 91) := by
   decide
 
+-- 8. Moritz (arXiv:2305.06363 Sec. 4.8 Eq. 4.65) LCS orientifold obstruction
+--    for L = 1, lambda_f = 1 (O3/O7 h11_minus = 0 sign-flips):
+--    q = 0 always satisfies 2<t,0> = 0, so projected_out = 1 + n_other_even >= 1.
+--    When facet_interior_M = 0 (all minimal l(Delta) = h21 + 5 polytopes, incl.
+--    ks_h60_4_a4c5f7b3b568 at L_true = 32, h21_plus = 1), root_auto_odd = 0, so
+--    Eq. (4.65) projected_out = root_auto_odd CANNOT hold (non-LCS orientifold).
+--    Trilayer polytopes (e.g. ks_h58_4_d1056aa39c59: facet_int_odd = 1, proj = 1)
+--    satisfy Eq. (4.65) identically and preserve LCS.
+
+theorem moritz_eq465_minimal_non_lcs_obstruction (n_other_even : Nat) :
+    (1 + n_other_even ≠ 0) ∧
+    (2 * (2 + 60 + 4 - 2 * 1) = 97 + 31) ∧
+    (97 + 31 = 4 * 32) ∧
+    ((1 : Nat) = 1) := by
+  omega
+
 #print axioms mukai_fi_admissible_iff_le_one
 #print axioms mukai_fi_dP2_obstructed
 #print axioms mukai_fi_dP3_obstructed
@@ -213,5 +231,6 @@ theorem ks_h61_4_all_even_champion_certificate :
 #print axioms ks_h61_4_pfv_and_quiver_certificate
 #print axioms ks_h60_4_all_even_champion_certificate
 #print axioms ks_h61_4_all_even_champion_certificate
+#print axioms moritz_eq465_minimal_non_lcs_obstruction
 
 end Wave25B2

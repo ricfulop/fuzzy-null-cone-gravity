@@ -22,7 +22,7 @@ from make_figures import make_pfv_and_mukai_figure
 from pfv_engine import run_published_controls, search_pfv_bounded
 from stage1_run import run_stage1
 from stage2_run import run_stage2
-from toric_mirror import ReflexivePair, build_mirror_period_geometry
+from toric_mirror import ReflexivePair, build_mirror_period_geometry, check_moritz_trilayer
 from verdict import quiver_row_grade
 
 ROOT = Path(__file__).resolve().parent
@@ -47,9 +47,20 @@ def run_b1_handoff(handoff_path: Path) -> Path:
         if str(h21) not in boxes:
             continue
         pair = ReflexivePair([tuple(int(x) for x in v) for v in cand["dual_vertices_M"]])
-        geom = build_mirror_period_geometry(pair)
+        trilayer_hits = check_moritz_trilayer(pair)
+        gravity_intake = cand.get("short_range_gravity_intake", {"model": "unmatched"})
+        poly_id = cand.get("polytope_id", cand["id"])
+        geom = build_mirror_period_geometry(pair, allow_simplicial_trilayer=True)
         if geom is None or not geom["monodromy_Sp_Z_all_pass"]:
-            results.append({"id": cand["id"], "status": "MIRROR_FRST_OR_SPZ_UNAVAILABLE"})
+            results.append(
+                {
+                    "id": cand["id"],
+                    "polytope_id": poly_id,
+                    "short_range_gravity_intake": gravity_intake,
+                    "moritz_trilayer_hits": trilayer_hits,
+                    "status": "MIRROR_FRST_OR_SPZ_UNAVAILABLE",
+                }
+            )
             continue
         l_bud = Fraction(str(cand["L_budget"]))
         box = boxes[str(h21)]
@@ -77,6 +88,7 @@ def run_b1_handoff(handoff_path: Path) -> Path:
         results.append(
             {
                 "id": cand["id"],
+                "polytope_id": poly_id,
                 "h11": int(cand["h11"]),
                 "h21": h21,
                 "L_budget": str(l_bud),
@@ -84,6 +96,9 @@ def run_b1_handoff(handoff_path: Path) -> Path:
                 "S_type": cand["S_type"],
                 "o7_hits_S": cand["o7_hits_S"],
                 "neutral_condenser_rank": cand["neutral_condenser_rank"],
+                "short_range_gravity_intake": gravity_intake,
+                "moritz_trilayer_hits": trilayer_hits,
+                "mirror_smooth_unimodular": geom["smooth_unimodular"],
                 "certified_pfv_count": pfv["certified_pfv_count"],
                 "min_Q_PFV": pfv["min_Q_PFV"],
                 "top_pfv_by_lowest_Q": pfv["top_by_lowest_Q"][:10],

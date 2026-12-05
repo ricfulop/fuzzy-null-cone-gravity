@@ -112,9 +112,20 @@ def run_stage2() -> dict[str, Any]:
             if l_bud - Fraction(row["Q_PFV"]) - Fraction(11, 4) >= 0:
                 stored_unique_su7xso3_pass += 1
 
+    completed_count = sum(
+        1 for p in s1["polytopes"] if p.get("scan_status") == "COMPLETE"
+    )
+    cohort_complete = (
+        completed_count == int(s1["expected_cohort_count"])
+        and len(s1["polytopes"]) == int(s1["expected_cohort_count"])
+        and int(s1["expected_cohort_count"]) > 0
+    )
+    cohort_scope = "bounded_h21_slice_scan_max_8_per_slice"
+
     out = {
         "stage1_results_sha256": s1_sha,
-        "cohort_complete": True,
+        "cohort_complete": cohort_complete,
+        "cohort_scope": cohort_scope,
         "stage2_evaluation_scope": "representative_lowest_Q_witness_per_polytope_6x10=60_rows_plus_80_stored_witness_SU7xSO3_margin_check",
         "mukai_fi_sign_flip_table_dP0_to_dP8": mukai_fi_table,
         "dp0_mukai_verification": {
@@ -168,7 +179,8 @@ def run_stage2() -> dict[str, Any]:
         "design_gate_sha256": s1["design_gate_sha256"],
         "stage1_results_sha256": s1_sha,
         "stage2_results_sha256": sha256((ROOT / "stage2_chiral_results.json").read_bytes()).hexdigest(),
-        "cohort_complete": True,
+        "cohort_complete": cohort_complete,
+        "cohort_scope": cohort_scope,
         "stage2_evaluation_scope": out["stage2_evaluation_scope"],
         "controls_grade": verdicts["controls_grade"],
         "stage1_verdict": verdicts["stage1_verdict"],
@@ -185,8 +197,8 @@ def run_stage2() -> dict[str, Any]:
         "stage2_fail_row_count": len(fail_rows),
         "all_even_su7xso3_survivor_polytopes": out["summary_counts"]["all_even_su7xso3_survivor_polytopes"],
         "link4_readiness_slots": {
-            "axiverse_thermal_dNeff": "OPEN_no_reheating_or_light_mode_census",
-            "axiverse_fa_superradiance": "OPEN_no_stabilized_tau_a_or_Lambda_UV",
+            "thermal_axiverse_delta_neff": "OPEN_no_reheating_or_light_mode_census",
+            "axiverse_fa_and_superradiance": "OPEN_no_stabilized_tau_a_or_Lambda_UV",
             "proton_decay_C4": "OPEN_local_GUT_unbroken",
             "short_range_gravity": "OPEN_no_stabilized_KK_scale",
         },
@@ -215,6 +227,7 @@ def run_stage2() -> dict[str, Any]:
                     "net_margin_all_even_after_SU7xSO3"
                 ],
                 "passes_SU7xSO3_all_even": all_even_sensitivity[p["id"]]["passes_SU7xSO3_all_even"],
+                "short_range_gravity_intake": {"model": "unmatched"},
             }
             for p in sorted(
                 [x for x in s1["polytopes"] if x["certified_pfv_count"] > 0],

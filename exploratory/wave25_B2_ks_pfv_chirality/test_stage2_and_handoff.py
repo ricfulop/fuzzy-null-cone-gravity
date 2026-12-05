@@ -25,10 +25,17 @@ PDFFONTS_BIN = Path("/opt/homebrew/bin/pdffonts")
 
 def _validate_handoff_consistency(handoff: dict[str, Any], s1: dict[str, Any], s2: dict[str, Any]) -> None:
     """Strict cross-file validator catching ANY tampered headline field in b2_handoff.json."""
+    from hashlib import sha256
+
+    actual_gate_sha = sha256((ROOT / "design_gate.json").read_bytes()).hexdigest()
+    actual_s1_sha = sha256((ROOT / "stage1_pfv_results.json").read_bytes()).hexdigest()
+    actual_s2_sha = sha256((ROOT / "stage2_chiral_results.json").read_bytes()).hexdigest()
+
     assert handoff["schema_version"] == "wave25_B2_handoff_v2"
     assert handoff["lane"] == "B2"
-    assert handoff["design_gate_sha256"] == s1["design_gate_sha256"]
-    assert handoff["stage1_results_sha256"] == s2["stage1_results_sha256"]
+    assert handoff["design_gate_sha256"] == s1["design_gate_sha256"] == actual_gate_sha
+    assert handoff["stage1_results_sha256"] == s2["stage1_results_sha256"] == actual_s1_sha
+    assert handoff["stage2_results_sha256"] == actual_s2_sha
 
     verdicts = overall_verdict(
         s1["controls"]["grades"],
@@ -48,7 +55,17 @@ def _validate_handoff_consistency(handoff: dict[str, Any], s1: dict[str, Any], s
     assert handoff["stage2_pass_row_count"] == s2["summary_counts"]["pass_rows"]
     assert handoff["stage2_open_row_count"] == s2["summary_counts"]["open_rows"]
     assert handoff["stage2_fail_row_count"] == s2["summary_counts"]["fail_rows"]
-    assert handoff["cohort_complete"] is True
+    completed_count = sum(
+        1 for p in s1["polytopes"] if p.get("scan_status") == "COMPLETE"
+    )
+    expected_complete = (
+        completed_count == int(s1["expected_cohort_count"])
+        and len(s1["polytopes"]) == int(s1["expected_cohort_count"])
+        and int(s1["expected_cohort_count"]) > 0
+    )
+    assert expected_complete is True
+    assert handoff["cohort_complete"] == s2["cohort_complete"] == expected_complete
+    assert handoff["cohort_scope"] == s2["cohort_scope"] == "bounded_h21_slice_scan_max_8_per_slice"
     assert handoff["stage2_evaluation_scope"] == s2["stage2_evaluation_scope"]
     assert handoff["stored_unique_pfv_witnesses_checked"] == s2["summary_counts"]["stored_unique_pfv_witnesses_checked"] == 80
     assert (
@@ -57,15 +74,11 @@ def _validate_handoff_consistency(handoff: dict[str, Any], s1: dict[str, Any], s
     )
     assert handoff["all_even_su7xso3_survivor_polytopes"] == s2["summary_counts"]["all_even_su7xso3_survivor_polytopes"] == 2
     assert handoff["link4_readiness_slots"] == {
-        "axiverse_thermal_dNeff": "OPEN_no_reheating_or_light_mode_census",
-        "axiverse_fa_superradiance": "OPEN_no_stabilized_tau_a_or_Lambda_UV",
+        "thermal_axiverse_delta_neff": "OPEN_no_reheating_or_light_mode_census",
+        "axiverse_fa_and_superradiance": "OPEN_no_stabilized_tau_a_or_Lambda_UV",
         "proton_decay_C4": "OPEN_local_GUT_unbroken",
         "short_range_gravity": "OPEN_no_stabilized_KK_scale",
     }
-
-    from hashlib import sha256
-    actual_s2_sha = sha256((ROOT / "stage2_chiral_results.json").read_bytes()).hexdigest()
-    assert handoff["stage2_results_sha256"] == actual_s2_sha
 
     expected_ids = [
         p["id"]
@@ -92,6 +105,7 @@ def _validate_handoff_consistency(handoff: dict[str, Any], s1: dict[str, Any], s
         assert row["all_even_Q_PFV"] == ev["Q_PFV_all_even"]
         assert row["net_margin_all_even_after_SU7xSO3"] == ev["net_margin_all_even_after_SU7xSO3"]
         assert row["passes_SU7xSO3_all_even"] == ev["passes_SU7xSO3_all_even"]
+        assert row["short_range_gravity_intake"] == {"model": "unmatched"}
 
 
 def test_mukai_fi_uniqueness_and_dp0_dp1_systems() -> None:
@@ -173,10 +187,28 @@ def test_handoff_every_headline_field_tamper_detected() -> None:
             mut["top_polytopes_for_B1_orientifold_promotion"][0][nested_key] = not nval
         elif isinstance(nval, int):
             mut["top_polytopes_for_B1_orientifold_promotion"][0][nested_key] = nval + 1
+        elif isinstance(nval, dict):
+            first_k = next(iter(nval))
+            mut["top_polytopes_for_B1_orientifold_promotion"][0][nested_key][first_k] = "TAMPERED"
         else:
             mut["top_polytopes_for_B1_orientifold_promotion"][0][nested_key] = f"{nval}_TAMPERED"
         with pytest.raises(AssertionError):
             _validate_handoff_consistency(mut, s1, s2)
+
+    # Even coordinated spoofing of handoff + in-memory s1/s2 digests must fail against live disk SHA-256
+    mut_h = copy.deepcopy(handoff)
+    mut_s2 = copy.deepcopy(s2)
+    mut_h["stage1_results_sha256"] = "0" * 64
+    mut_s2["stage1_results_sha256"] = "0" * 64
+    with pytest.raises(AssertionError):
+        _validate_handoff_consistency(mut_h, s1, mut_s2)
+
+    mut_h2 = copy.deepcopy(handoff)
+    mut_s1 = copy.deepcopy(s1)
+    mut_h2["design_gate_sha256"] = "0" * 64
+    mut_s1["design_gate_sha256"] = "0" * 64
+    with pytest.raises(AssertionError):
+        _validate_handoff_consistency(mut_h2, mut_s1, s2)
 
 
 def test_lean_status_clean_and_all_mutations_rejected() -> None:
@@ -188,9 +220,9 @@ def test_lean_status_clean_and_all_mutations_rejected() -> None:
     assert status["warnings"] == 0
     assert status["sorry_count"] == 0
     assert status["native_decide_count"] == 0
-    assert status["theorem_count"] == 15
+    assert status["theorem_count"] == 16
     assert status["axioms_within_allowed"] is True
-    assert status["mutations_tested"] >= 6
+    assert status["mutations_tested"] >= 7
     assert status["mutations_rejected"] == status["mutations_tested"]
 
 

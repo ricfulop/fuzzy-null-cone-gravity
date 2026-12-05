@@ -12,6 +12,7 @@ from toric_mirror import (
     ReflexivePair,
     build_mirror_period_geometry,
     certified_smooth_mirror_frst,
+    check_moritz_trilayer,
     verify_frst_exact_rational,
     verify_lcs_monodromies,
 )
@@ -190,6 +191,58 @@ def test_all_9_polytope_frsts_pass_exact_rational_certification_without_qhull() 
         assert cert["certified"] is True, f"{poly['id']} failed exact FRST cert: {cert}"
         assert cert["exact_volume"] == poly["mirror_geometry"]["frst_total_volume"]
         assert cert["num_cones"] == poly["mirror_geometry"]["frst_num_cones"]
+        assert cert["facet_barycentric_probes_passed"] == len(pair.verts_N)
+        assert cert["cone_interior_disjointness_passed"] == cert["num_cones"]
+
+
+def test_moritz_trilayer_lcs_check_and_ks_h58_4_simplicial_mirror() -> None:
+    """Verify Moritz (2305.06363 Eq. 4.65) LCS check: ks_h60_4 fails, trilayer ks_h58_4 passes."""
+    res = json.loads((ROOT / "stage1_pfv_results.json").read_text(encoding="utf-8"))
+    h60 = next(p for p in res["polytopes"] if p["id"] == "ks_h60_4_a4c5f7b3b568")
+    pair60 = ReflexivePair([tuple(v) for v in h60["vertices_M"]])
+    assert check_moritz_trilayer(pair60) == []
+    # All 8 nonzero vertices of Delta on ks_h60_4 have odd dot product with (1,1,1,1),
+    # zero facet-interior points, so psi_0=0 fails Moritz Eq. (4.65) (1 != 0)
+    assert len(pair60.points_M) == len(pair60.verts_M) + 1 == 9
+    assert all(sum(v) % 2 == 1 for v in pair60.verts_M)
+
+    # Exact Moritz trilayer (58, 4) polytope ks_h58_4_d1056aa39c59 (L=32, 27 P^2 rays)
+    verts_58_4 = [
+        (1, 0, 0, 0),
+        (0, 1, 0, 0),
+        (0, 0, 1, 0),
+        (1, 1, 1, 2),
+        (-3, -1, -1, -2),
+        (-2, 0, -1, 0),
+        (-2, -1, 0, 0),
+        (1, 1, 1, 1),
+    ]
+    pair58 = ReflexivePair(verts_58_4)
+    info58 = pair58.hodge_and_favorability()
+    assert info58["h11_X"] == 58 and info58["h21_X"] == 4
+    assert info58["favorable_X"] is True and info58["favorable_mirror"] is True
+    assert len(pair58.p2_two_face_triangles_on_X()) == 27
+    trilayer_hits = check_moritz_trilayer(pair58)
+    assert len(trilayer_hits) == 1
+    assert trilayer_hits[0]["facet_interior_count_M"] == 1
+
+    # Strict smooth_unimodular rejects ambient orbifold cones; simplicial trilayer succeeds
+    assert build_mirror_period_geometry(pair58, allow_simplicial_trilayer=False) is None
+    geom58 = build_mirror_period_geometry(pair58, allow_simplicial_trilayer=True)
+    assert geom58 is not None
+    assert geom58["smooth_unimodular"] is False
+    assert geom58["c2"] == [12, 12, 12, 14]
+    assert geom58["monodromy_Sp_Z_all_pass"] is True
+
+    frst58 = certified_smooth_mirror_frst(pair58, allow_simplicial_orbifold_ambient=True)
+    assert frst58 is not None
+    heights58 = {int(k): Fraction(v) for k, v in frst58["heights"].items()}
+    cert58 = verify_frst_exact_rational(
+        pair58, frst58["cones"], heights58, allow_simplicial_orbifold_ambient=True
+    )
+    assert cert58["certified"] is True
+    assert cert58["facet_barycentric_probes_passed"] == len(pair58.verts_N)
+    assert cert58["cone_interior_disjointness_passed"] == cert58["num_cones"]
 
 
 def test_top_polytope_geometry_replays_from_vertices() -> None:
