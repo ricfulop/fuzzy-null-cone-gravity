@@ -134,7 +134,7 @@ def test_binary64_reading_of_the_numeric_lightest_mass_gives_216(gate):
 
 
 def bounds_differ(item):
-    # calcite's test (board #4017): lightest_lo_eV != lightest_hi_eV, where a missing bound counts as different.
+    # swift-calcite's test (board #4017): lightest_lo_eV != lightest_hi_eV, where a missing bound counts as different.
     lo, hi = item.get("lightest_lo_eV"), item.get("lightest_hi_eV")
     if lo is None and hi is None:
         return False
@@ -182,7 +182,7 @@ def test_a_naive_lo_ne_hi_test_misses_exactly_the_degenerate_i35(gate):
 
 
 def test_calcite_reading_of_i35_as_fixed_at_its_exact_lo_keeps_the_nine_counts(gate):
-    # calcite's script (count_pairs_d54_d56.py) reads I35 as fixed at lightest_lo; that exact mass matches no edge.
+    # The count_pairs_d54_d56.py script reads I35 as fixed at lightest_lo; that exact mass matches no edge.
     i35 = next(item for item in gate["interval_fixtures"] if item["id"] == "I35")
     counts = nine_pair_counts(sum_fields_with_i35_at(gate, Decimal(str(i35["lightest_lo_eV"]))))
     assert counts == [n for _, _, n in T32_EDGES] + [n for _, _, n in T33_EDGES.values()]

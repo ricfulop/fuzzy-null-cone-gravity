@@ -1,9 +1,9 @@
 """Pins for the shipped axiverse BHSR classifier (9e75dfed, AMD-08) at two binary64 edges.
 
-The exclusion edge (krypton #3175): f = 2 f_CD(Cyg_X1_Cnsrv) at m = 6.5e-13 eV. The ship's exclusion test compares binary64
+The exclusion edge (swift-krypton #3175): f = 2 f_CD(Cyg_X1_Cnsrv) at m = 6.5e-13 eV. The ship's exclusion test compares binary64
 values, so the points 1e-20 GeV either side of the edge round to one double and the ship returns EXCLUDED_95 at both. The
-exact side is OPEN below the edge and EXCLUDED_95 above it: efac0369's evaluate_bhsr_exact_rational on the pinned gate
-(a read-only replay; krypton's E-Schema 738f7b75 replay agrees).
+exact side is OPEN below the edge and EXCLUDED_95 above it: efac0369's and 687a062f's evaluate_bhsr_exact_rational on the pinned gate
+(read-only replays; swift-krypton's E-Schema 738f7b75 replay agrees).
 
 The SMBH floor (calcite #3267): f = 1e15 GeV at m = 2.6e-21, 1e-18 and 9.6e-17 eV (the two SMBH band edges and 1e-18). The
 ship's WITHIN_SCREEN branch tests float(f_hi) < 1e15, and 1e15 - 1e-20 rounds to 1e15, so the ship returns OPEN where the
@@ -29,7 +29,7 @@ LANE = Path(__file__).resolve().parent
 PROBE_PATH = LANE / "verify_amd07_d29_b2_intake.py"
 SHIP = "9e75dfed"
 EXCL_M = Decimal("6.5e-13")
-# 2 f_CD(Cyg_X1_Cnsrv) at m = 6.5e-13 eV (krypton #3175), as the points 1e-20 GeV either side. Literal strings.
+# 2 f_CD(Cyg_X1_Cnsrv) at m = 6.5e-13 eV (swift-krypton #3175), as the points 1e-20 GeV either side. Literal strings.
 X_BELOW = Decimal("43183203011870.9882660889040716324122002739")  # 2 f_CD - 1e-20 GeV
 X_ABOVE = Decimal("43183203011870.9882660889040716324322002739")  # 2 f_CD + 1e-20 GeV
 SMBH_FLOOR = Decimal("1000000000000000")  # 1e15 GeV
@@ -38,7 +38,7 @@ SMBH_FAR_BELOW = Decimal("999999999999999")  # 1e15 - 1 GeV
 SMBH_FAR_ABOVE = Decimal("1000000000000001")  # 1e15 + 1 GeV
 SMBH_MASSES = [Decimal("2.6e-21"), Decimal("1e-18"), Decimal("9.6e-17")]  # eV: the two SMBH band edges and 1e-18
 GAP_EXCLUSION_EDGE = (
-    "GAP (krypton #3175): f = 2 f_CD(Cyg_X1_Cnsrv) - 1e-20 GeV lies below the exact exclusion edge, so it should be OPEN "
+    "GAP (swift-krypton #3175): f = 2 f_CD(Cyg_X1_Cnsrv) - 1e-20 GeV lies below the exact exclusion edge, so it should be OPEN "
     "(the exact replay at efac0369 and E-Schema 738f7b75 agree); the ship compares binary64 f with a binary64 threshold, "
     "both points round to one double, and the ship returns EXCLUDED_95"
 )
