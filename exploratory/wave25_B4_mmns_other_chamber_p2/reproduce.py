@@ -151,7 +151,7 @@ def run_all(tracked: bool = False, with_figures: bool = False) -> dict:
         emit_plan([
             {"phase": "stage0_calibration", "of": len(gate["cohort"]), "unit": "polytopes"},
             {"phase": "stage1_frst", "of": total_tris, "unit": "triangles"},
-            {"phase": "stage2_exact", "of": 15, "unit": "chambers"},
+            {"phase": "stage2_exact", "unit": "chambers"},
             {"phase": "export", "of": 1, "unit": "handoff"},
         ])
         emit_progress(phase="stage0_calibration", step=0, of=len(gate["cohort"]), unit="polytopes")
@@ -232,8 +232,13 @@ def run_all(tracked: bool = False, with_figures: bool = False) -> dict:
             m={
                 "s1_total_triangles": stage12["s1_total_triangles"],
                 "s1_full_rank_2skel_count": stage12["s1_full_rank_2skel_count"],
+                "n_full_ring_checked": summary["n_full_ring_checked"],
+                "n_isolated_contraction_certified": summary["n_isolated_contraction_certified"],
                 "n_strict_isolated_candidates": summary["n_strict_isolated_candidates"],
+                "n_o7_disjoint_exact": summary["n_o7_disjoint_exact"],
+                "n_fw_compatible_gf2": summary["n_fw_compatible_gf2"],
                 "n_o7_disjoint_and_fw_compatible": summary["n_o7_disjoint_and_fw_compatible"],
+                "n_ads_bg_isolated": summary["n_ads_bg_isolated"],
                 "elapsed_seconds": elapsed_s,
             },
         )

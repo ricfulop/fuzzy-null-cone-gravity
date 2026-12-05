@@ -389,7 +389,7 @@ def run_stage1_and_stage2(stage0: dict, report=None) -> dict:
         cert["p2_topology_exact"] = (cert["S3"] == 9 and cert["c2S"] == -6 and cert["chi_O"] == "1" and cert["rank_G"] == 1)
         cert["o7_disjoint_exact"] = (len(cert["o7_nonzero_pairings"]) == 0 and (s not in info["o7s"]))
         s2_results.append(cert)
-        if report:
+        if report and (idx_q == 1 or idx_q % 10 == 0 or idx_q == len(s2_queue)):
             report(
                 phase="stage2_exact",
                 step=idx_q,
@@ -400,6 +400,9 @@ def run_stage1_and_stage2(stage0: dict, report=None) -> dict:
                     "d_pub": cert["d_pub"],
                     "rank_G": cert["rank_G"],
                     "S3": cert["S3"],
+                    "n_killed": len(cert["killed_surfaces"]),
+                    "n_isolated_so_far": sum(1 for r in s2_results if r["isolated"]),
+                    "n_o7_disjoint_so_far": sum(1 for r in s2_results if r["o7_disjoint_exact"]),
                 },
             )
 
