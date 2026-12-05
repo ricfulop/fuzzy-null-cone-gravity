@@ -1,0 +1,34 @@
+# Wave 25 Link 2 phase-density control
+
+The phase-quenched surrogate is the equal mixture of normals with means
+$\pm\mu$ and common variance $v$. Its exact signed average phase is
+$e^{-v/2}\cos\mu$. The cases include a signal near the Wave 24 pilot's
+reported average phase, a much smaller signal, a near-cancellation case at
+approximately $6\times10^{-6}$, and a negative non-Gaussian control.
+
+For each window, solve the restricted tilted density's zero-mean condition
+in the coordinate $u=(x-x_{\rm center})/\Delta$. Estimate the tilt via
+numerical quadrature and via repeated independent restricted rejection
+sampling. Reflection symmetry permits positive windows only. Reconstruct
+with continuous piecewise-linear log density and with a fixed even quartic
+log-density fit. The latter stresses fit bias on the mixture. Integrate
+the reconstructed density against cosine and normalize by the reconstructed
+mass. The exact Gaussian formula enters the scoring only. The union tail
+bound is $\operatorname{erfc}(8/\sqrt{2})$ and contributes at most twice
+that bound to the normalized moment.
+
+The direct baseline generates one independent draw per restricted sampler
+proposal, including rejected proposals. This is a matched-count comparison
+and does not equate wall time or effective sample sizes for an IKKT chain.
+The separately scored quadrature-slope result diagnoses reconstruction bias.
+A method passes on a case if the two numerical-oracle relative errors and
+fine-window sample RMSE meet the frozen error thresholds, and the fine-window
+RMSE improves on direct averaging by the specified factor. Eight independent
+replicates provide a descriptive RMSE for each case. A synthetic pass serves
+as an implementation control. Physical IKKT transfer would also require
+restricted-chain mixing, a justified phase coordinate and Fourier
+reconstruction with an uncertainty bound. The surrogate uses IID restricted
+samples from a readily evaluable log density.
+
+The restricted-mean equation and the reason to test smoothing are described in
+[Lucini et al., §2 and §3](https://www.alphaxiv.org/abs/1901.07602).
