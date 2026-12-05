@@ -1,0 +1,32 @@
+# Wave 25 lane A: mixed graviton–photon dispersive pilot (Link 1)
+
+Owner: @photon (Wave 25 swarm). Branch `wave25/photon-laneA` from `origin/main` 70cee3f. Local only: no push, no PR, `$0` remote spend.
+
+## Unit A1: tree-level graviton/photon amplitude kit: VERIFIED_PASS
+
+`src/treekit.py` gives the minimal Einstein–Maxwell tree amplitudes for every 4-point species/helicity assignment (graviton h, photon g; κ/2 = 1):
+
+| Process (all outgoing) | Amplitude |
+|---|---|
+| M(1h⁻,2h⁻,3h⁺,4h⁺) | ⟨12⟩⁴[34]⁴ / (s t u) |
+| M(1g⁻,2g⁻,3g⁺,4g⁺) (graviton exchange) | ⟨12⟩²[34]² s / (t u) |
+| M(1g⁻,2h⁻,3g⁺,4h⁺) (gravitational Compton) | −⟨12⟩⁴[14]²[34]² / (s t u) |
+
+Here s = s₁₂, t = s₁₃, u = s₁₄ and s_ij = ⟨ij⟩[ij] (decisions D03–D04).
+
+Checks (numerical at 60 digits, `results/a1_treekit_checks.json`):
+
+- **VERIFIED_PASS: factorization.** 256 assignments × 6 channels × 2 degenerations = 3,072 checks. In every one, ⟨ij⟩[ji]·M₄ equals the exact sum over internal states of products of universal three-point amplitudes, with max relative error 1.7×10⁻²⁷. 300 residues are nonzero. 36 amplitudes are nonzero: 6 hhhh, 6 gggg and 24 Compton-type. Every amplitude with an odd photon number vanishes.
+- **VERIFIED_PASS: equivalence principle and attraction.** For hh, gg, gh and hg elastic helicity-preserving scattering, both incoming helicities give the forward ratio M·(−t)/s² = +1.000000000000 (|Im| < 10⁻⁷³) at t/s = −2.5×10⁻²⁵. This is the universal Newtonian pole (κ/2)² s²/(−t). It is the IR obstruction that any D = 4 mixed-channel dispersive functional must regulate (unit A2).
+- **Mutation tests.** Flipping the Compton sign destroys attraction and factorization. Flipping the photon-vertex phase destroys factorization.
+
+## Plan (not yet run)
+
+- **A2:** a frozen `design_gate.json` for the IR-regulated, impact-parameter-smeared mixed hγ positivity functional. It adds the EFT data: RF F non-minimal γγh coupling, F⁴ (a₁, a₂), R²F², and R³ (a₃ enters only quadratically; see H09 and errata 63/65). It also adds an SM positive control: the electron-loop Euler–Heisenberg and Drummond–Hathrell coefficients.
+- **A3:** a 6–12 core-hour pilot run only after the gate is committed.
+
+## Honest Open Limits
+
+- A1 is tree level and minimal coupling only. It contains no SM loops and no EFT coefficients yet.
+- These checks are high-precision numerics, not exact symbolic proofs, although the 10⁻²⁷ residual leaves no ambiguity.
+- No positivity statement is made yet. Link 1 stays PARTIAL.

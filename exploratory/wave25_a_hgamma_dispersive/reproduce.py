@@ -1,0 +1,32 @@
+"""Wave 25 lane A entry point: regenerate every serialized result of this folder."""
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "src"))
+
+import checks  # noqa: E402
+
+
+def build():
+    return {
+        "unit": "A1 tree kit (minimal Einstein-Maxwell, kappa/2 = 1)",
+        "factorization": checks.factorization_sweep(),
+        "forward_limit_ratio": checks.forward_sweep(),
+    }
+
+
+def main(out=os.path.join(HERE, "results", "a1_treekit_checks.json")):
+    data = build()
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w") as f:
+        json.dump(data, f, indent=2, sort_keys=True, allow_nan=False)
+        f.write("\n")
+    return data
+
+
+if __name__ == "__main__":
+    print(json.dumps(main(), indent=2, sort_keys=True))

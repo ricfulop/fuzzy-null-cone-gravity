@@ -1,0 +1,7 @@
+id	decision	rationale
+D01	Base branch on origin/main 70cee3f; c3c4dca not an ancestor (merge-base exit 1)	Swarm baseline; quarantine rule
+D02	Split-signature-free complex spinors in mpmath (60 digits) instead of exact rationals	Residue checks need square roots only in the Minkowski forward test; 1e-28 degeneration gives errors ~1e-27, far below any decision threshold
+D03	All-outgoing convention, s_ij = <ij>[ij] with eps^{12}=+1 for both bracket types; incoming legs |-p> = i|p>, |-p] = i|p]	Fixes every phase; stated in treekit.py docstring
+D04	Three-point minimal couplings from little group + dimension with one universal coupling kappa/2; photon vertex sign ETA_PHOTON = -1	The sign is a phase convention chosen so that one factorization rule (<ij>[ji] M4 -> M3 M3) holds in every channel; equivalence principle enters as |coupling| universality
+D05	Four-point formulas are checked, not fitted: every channel of all 256 species/helicity assignments against exact three-point products, plus the Minkowski forward limit	Independent physical normalisation: forward ratio must equal +1 (attraction) for every species
+D06	No contact term is added to the minimal amplitudes	No polynomial of mass dimension 2 carries the required little-group weights (|h|=2 legs need >= 4 extra brackets), so factorization fixes each amplitude uniquely
