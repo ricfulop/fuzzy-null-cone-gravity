@@ -265,17 +265,20 @@ def _solve_socp_bound(
     sol = solver.solve()
     status_str = str(sol.status)
     ok = ("Solved" in status_str) or ("AlmostSolved" in status_str)
-    g0_val = float(sol.x[0]) if ok else float("nan")
+    x_arr = np.asarray(sol.x, dtype=float) if ok else np.array([], dtype=float)
+    s_arr = np.asarray(sol.s, dtype=float) if ok else np.array([], dtype=float)
+    z_arr = np.asarray(sol.z, dtype=float) if ok else np.array([], dtype=float)
+    g0_val = float(x_arr[0]) if ok else float("nan")
 
     # Verify primal feasibility and dual optimality certificate explicitly
-    primal_res = float(np.linalg.norm(A @ sol.x + sol.s - b, ord=np.inf)) if ok else float("inf")
-    dual_res = float(np.linalg.norm(A.T @ sol.z + q, ord=np.inf)) if ok else float("inf")
-    duality_gap = abs(float(np.dot(q, sol.x) + np.dot(b, sol.z))) if ok else float("inf")
+    primal_res = float(np.linalg.norm(A @ x_arr + s_arr - b, ord=np.inf)) if ok else float("inf")
+    dual_res = float(np.linalg.norm(A.T @ z_arr + q, ord=np.inf)) if ok else float("inf")
+    duality_gap = abs(float(np.dot(q, x_arr) + np.dot(b, z_arr))) if ok else float("inf")
 
     max_unitarity_violation = 0.0
     if ok and mode != "linear_box":
-        I_vec = sol.x[1 : 1 + M]
-        R_vec = sol.x[1 + M : 1 + 2 * M]
+        I_vec = x_arr[1 : 1 + M]
+        R_vec = x_arr[1 + M : 1 + 2 * M]
         max_unitarity_violation = float(np.max(R_vec**2 + I_vec**2 - 2.0 * I_vec))
 
     return {
