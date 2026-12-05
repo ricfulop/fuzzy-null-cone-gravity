@@ -1,14 +1,16 @@
-"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-05).
+"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-06).
 
 Reconciles all seven audited Wave 25 Link 4 corridors into one deterministic,
 pure-Python evaluator feeding backward as a Day-0 triage filter for Link 3
 compactification candidates (B1/B1b/B2/B5, C1, C2a, C2b, C3), enforcing exact parity
-with audited corridor gates including 7887dd4 (E-Axiverse-fa), 86c0d34/6dd9851
-(E-short-range-gravity v4/v4.1), E-cosmo design_gate_v2_2.json (1c543911,
-UNRESOLVED_CONTACT), E1b Hyper-K 3.2e34 yr forecast (#1026), exact Decimal
-boundary evaluation end-to-end, exact rational NuFIT 6.0 3-sigma splitting-box
-feasibility/clipping (#926/#951), and strict gravity metadata/key whitelist
-guards (#1007/#1081).
+with audited corridor gates including 7887dd4 (E-Axiverse-fa: Decimal intake +
+binary64 evaluator per #1258), 86c0d34/6dd9851 (E-short-range-gravity v4/v4.1),
+E-cosmo design_gate_v2_2.json (1c543911, UNRESOLVED_CONTACT & T17 empty paired
+box UNRESOLVED_INTERVAL per #1164), E1b Hyper-K 3.2e34 yr forecast (#1026),
+exact Decimal boundary evaluation end-to-end, exact rational NuFIT 6.0 3-sigma
+splitting-box feasibility/clipping (#926/#951), strict explicit 3-field
+gravity JSON evidence default (#1193/#1194), and live B1b -> B2 Case I/II s_is_o7
+integration (#1247/#1271/#1273).
 """
 
 from __future__ import annotations
@@ -129,6 +131,7 @@ ECOSMO_V2_TO_SLOT: dict[str, str] = {
     "UNRESOLVED_CONTACT": "UNRESOLVED",
     "UNRESOLVED_CONVENTION": "UNRESOLVED",
     "UNRESOLVED_DE": "UNRESOLVED",
+    "UNRESOLVED_INTERVAL": "UNRESOLVED",
 }
 
 LEE_ALPHA_MIN: float = 1.0
@@ -1413,9 +1416,9 @@ def classify_neutrino_sum(
         or compare_sum_vs_splitting_corner_exact(ordering, "max", lo, l_hi) > 0
     ):
         paired_feasible = False
-        status = "EXCLUDED"
-        raw_status = "FAIL_OSC"
-        reason = "infeasible_paired_sum_lightest_outside_nufit6_3sigma_splitting_box"
+        status = "UNRESOLVED"
+        raw_status = "UNRESOLVED_INTERVAL"
+        reason = "infeasible_paired_sum_lightest_outside_nufit6_3sigma_splitting_box_no_exclusion_credit"
     else:
         paired_feasible = True if l_lo is not None else None
         if l_lo is None:
@@ -1505,6 +1508,8 @@ def classify_neutrino_sum(
         "flags_upper": flags_upper,
         "flags_guaranteed": flags_guaranteed,
         "exact_edge_policy": "strict_contact_unresolved_per_eschema",
+        "paired_empty_box_policy": "unresolved_interval_no_exclusion_credit_per_ecosmo_v2_2",
+        "paired_joint_clipping_policy": "exact_fraction_clipped_feasible_axes_on_nonempty_box",
     }
 
 
@@ -1577,8 +1582,19 @@ def classify_short_range_gravity(
     }
 
 
-def classify_short_range_gravity_json(raw_json: str) -> dict[str, Any]:
-    """Parse raw JSON with exact Decimal numbers and classify short-range gravity."""
+def classify_short_range_gravity_json(
+    raw_json: str,
+    *,
+    allow_prematched_fixture_defaults: bool = False,
+) -> dict[str, Any]:
+    """Parse raw JSON with exact Decimal numbers and classify short-range gravity.
+
+    Requires all three explicit evidence fields ('matched_single_yukawa', 'construction',
+    'harmonics_complete') by default; set allow_prematched_fixture_defaults=True only
+    for pre-matched owner boundary fixtures (#1193/#1194).
+    """
+    if type(allow_prematched_fixture_defaults) is not bool:
+        raise TypeError("allow_prematched_fixture_defaults must be bool")
     payload = loads_strict_json_decimal(raw_json)
     if not isinstance(payload, Mapping):
         raise TypeError("Short-range gravity JSON payload must be a JSON object")
@@ -1613,22 +1629,23 @@ def classify_short_range_gravity_json(raw_json: str) -> dict[str, Any]:
         out["reason"] = "non_single_yukawa_model_requires_template_check"
         return out
 
-    if "matched_single_yukawa" in payload:
-        matched = payload["matched_single_yukawa"]
-    elif payload.get("model") == "single_yukawa":
-        matched = True
+    if allow_prematched_fixture_defaults and payload.get("model") == "single_yukawa":
+        matched = payload.get("matched_single_yukawa", True)
+        construction = payload.get("construction", LEE_CONSTRUCTION_ID)
+        harmonics_complete = payload.get("harmonics_complete", True)
     else:
-        matched = False
+        matched = payload.get("matched_single_yukawa")
+        construction = payload.get("construction")
+        harmonics_complete = payload.get("harmonics_complete")
 
-    default_const = LEE_CONSTRUCTION_ID if payload.get("model") == "single_yukawa" else "unmatched"
     return classify_short_range_gravity(
         a_lo,
         a_hi,
         l_lo,
         l_hi,
         matched,
-        payload.get("construction", default_const),
-        payload.get("harmonics_complete", matched is True and payload.get("model") == "single_yukawa"),
+        construction,
+        harmonics_complete,
     )
 
 

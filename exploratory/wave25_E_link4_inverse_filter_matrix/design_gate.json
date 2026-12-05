@@ -66,11 +66,25 @@
         "final_commit": "8261930c886c3b957064c23787c6c94af9cc79a5",
         "freeze_commit": "cfb023211fdbb54e5c2a591b12b6de99d943c60c"
       }
+    },
+    "AMD-06": {
+      "closes_findings": [
+        "@calcite #1193 & @voxel #1194 (classify_short_range_gravity_json requires all 3 explicit evidence fields matched_single_yukawa, construction, harmonics_complete by default so 7/7 incomplete sets & 3/3 explicit-null controls return TEMPLATE_CHECK_REQUIRED / UNRESOLVED_OR_OPEN; allow_prematched_fixture_defaults=True scoped to pre-matched owner fixtures)",
+        "@calcite #1164 (empty paired neutrino boxes with sum_hi >= floor_box3 emit UNRESOLVED / UNRESOLVED_INTERVAL with paired_box_feasible=False & zero exclusion credit matching 4/4 E-cosmo v2.2 T17(a,b,c,d); explicit policy contracts added to output & handoff)",
+        "@swift-boron #1161/#1258 (explicit numeric precision scope contract: exact Decimal/Fraction on gravity, E-cosmo v2.2, thermal, proton, tensor; 7887dd4 axiverse BHSR/QCD/ULA & harmonic CDI use Decimal intake + binary64 evaluator)",
+        "@pulsar #1247, @voxel #1271, @calcite #1273 (live B1b->B2 59b5c98 b1b_handoff_evaluated.json b72cf93d + sl4z_bridge_ks74_4_04 d6fcedc1 + refreshed b1_handoff_evaluated dcd33c18: 3 torsion-free det=1 CY3s, 10 marks, 64 witness rows / 32 distinct flux tuples, strict bool s_is_o7/o7_hits_S guard, 0 Case I s_is_o7=True)"
+      ],
+      "prior_amd05_freeze": {
+        "classifier_sha256": "478f83dba9525900ce7a2144c254de0e21b50a4350cfc5228d40a62b8143ea0a",
+        "design_gate_sha256": "45a0c07f4cc234d2d62913e13ed6c244a1dfc1f97437348081d0b5ca2c9186a9",
+        "final_commit": "005bf64a224104fbbd001c70780dd9cac09302c0",
+        "freeze_commit": "4c69d61eb2ae1f89de3d799c8635864d8882a646"
+      }
     }
   },
   "classifier_code": {
     "path": "classifier.py",
-    "sha256": "478f83dba9525900ce7a2144c254de0e21b50a4350cfc5228d40a62b8143ea0a"
+    "sha256": "e8ba7b61faa771604b40e1cb80de76cb6a53dd4fcefa4e1a2e9a901ab3dc88e7"
   },
   "compute_guardrails": {
     "backend": "local_cpu",
@@ -141,9 +155,10 @@
         "a0af55f",
         "066377e",
         "65ef8a5",
-        "dfcab6f"
+        "dfcab6f",
+        "59b5c98"
       ],
-      "summary": "Kreuzer-Skarke favorable P2/dP1/F0 orientifolds + PFVs (live B1b dfcab6f bbb78f42 10 provenance records / 9 distinct torsion-free index-1 geometry tuples + B2 index-2 Moritz trilayers KS_75_3_08 [L=40, 2 PFVs] & KS_59_3_02 [L=32, 70 PFVs] fail-closed; ks_h60_4 & ks_h61_4 open)"
+      "summary": "Kreuzer-Skarke favorable P2/dP1/F0 orientifolds + PFVs (live B1b->B2 59b5c98 b72cf93d: 3 torsion-free det=1 CY3s [KS_74_4_05, KS_74_4_28, KS_74_4_04], 10 marks, 64 witness rows / 32 distinct flux tuples, Case II s_is_o7=False/None OPEN + B2 index-2 trilayers KS_75_3_08 [2 PFVs] & KS_59_3_02 [70 PFVs] fail-closed; ks_h60_4 & ks_h61_4 open)"
     }
   },
   "model_family": "Gemini",
@@ -157,8 +172,8 @@
     ],
     "handoff": "matrix_handoff.json",
     "lean_file": "lean/InverseFilterMatrix.lean",
-    "lean_min_mutations_killed": 13,
-    "lean_min_theorems": 34,
+    "lean_min_mutations_killed": 15,
+    "lean_min_theorems": 36,
     "report": "report.md",
     "reproduce": "reproduce.py",
     "results": "results/survival_matrix.json",
@@ -176,16 +191,16 @@
         "2203.11246v1",
         "2301.08361v2"
       ],
-      "audit_provenance": "@swift-krypton 7887dd4 + @voxel AMD-01 #339 + #514 rank-N_c guard + @swift-krypton #684",
-      "rule": "Exact 7887dd4 5-BH conservative m=1 Detweiler/2*f_CD/0.05*f_CD evaluation + strict Python scope_verified is True + optional KSVZ QCD 16 meV NS cooling & ULA Table 2 bundles"
+      "audit_provenance": "@swift-krypton 7887dd4 + @voxel AMD-01 #339 + #514 rank-N_c guard + @swift-krypton #684 + @swift-boron #1258 scope clarification",
+      "rule": "Exact 7887dd4 5-BH conservative m=1 Detweiler/2*f_CD/0.05*f_CD evaluation + strict Python scope_verified is True + optional KSVZ QCD 16 meV NS cooling & ULA Table 2 bundles; numeric scope is exact-Decimal JSON intake parsed to binary64 float in the 7887dd4 physics evaluator (#1258)"
     },
     "cosmological_neutrino_mass_sum": {
       "arxiv": [
         "2503.14744",
         "2410.05380"
       ],
-      "audit_provenance": "@lattice cd1fd14 design_gate_v2_2.json (sha256 1c543911, 29 rows, 203 flags, 6 values_decimal; v1 handoff withdrawn) + @swift-pumice #1144 + @calcite #926/#951 + @swift-krypton #451/#813/#967 + @helix #820",
-      "rule": "arXiv:2503.14744v3 p. 14 two-tier NuFIT 6.0 IC24 corridor (E-cosmo v2.2 cd1fd14): survival < 0.101/0.133 eV & lightest < 0.023/0.024 eV; UNRESOLVED_CONTACT at exact 0.101/0.133 or 0.023/0.024 boundary; UNRESOLVED_CONVENTION in (0.101, 0.105] NO / (0.133, 0.135] IO; KILLED_OSC_95 > 0.105/0.135 eV or lightest > 0.023/0.024 eV; 3-sigma box FAIL_OSC; MARGINAL_OSC no survival credit; DE -> UNRESOLVED_DE; 7 non-killing flags; 29 rows & 6 60-digit values_decimal; plus exact Fraction q^2 - 4ab splitting-box feasibility & clipped paired evaluation (#926/#951)"
+      "audit_provenance": "@lattice cd1fd14 design_gate_v2_2.json (sha256 1c543911, 29 rows, 203 flags, 6 values_decimal; v1 handoff withdrawn) + @swift-pumice #1144 + @calcite #926/#951/#1164 + @swift-krypton #451/#813/#967 + @helix #820",
+      "rule": "arXiv:2503.14744v3 p. 14 two-tier NuFIT 6.0 IC24 corridor (E-cosmo v2.2 cd1fd14): survival < 0.101/0.133 eV & lightest < 0.023/0.024 eV; UNRESOLVED_CONTACT at exact 0.101/0.133 or 0.023/0.024 boundary; UNRESOLVED_CONVENTION in (0.101, 0.105] NO / (0.133, 0.135] IO; KILLED_OSC_95 > 0.105/0.135 eV or lightest > 0.023/0.024 eV; 1D sum < 3-sigma box FAIL_OSC; empty paired splitting box (sum_hi >= floor_box3) -> UNRESOLVED_INTERVAL with zero exclusion credit matching T17(a,b,c,d) (#1164); MARGINAL_OSC no survival credit; DE -> UNRESOLVED_DE; 7 non-killing flags; exact Fraction q^2 - 4ab clipped paired axes on nonempty feasible boxes (#926/#951)"
     },
     "primordial_r_and_axion_cdi": {
       "arxiv": [
@@ -217,8 +232,8 @@
       "arxiv": [
         "2002.11761"
       ],
-      "audit_provenance": "@calcite v4/v4.1 86c0d34/6dd9851 (gate fac4c5fe, #479/#503/#705/#890/#916/#1007/#1021/#1081/#1116) + @basalt #587 + @argon #898 + @swift-argon 381bd8cc + @swift-boron #965/#998",
-      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um using exact Decimal comparisons end-to-end (including loads_strict_json_decimal sibling intake), attractive a_lo > 0, every supplied lambda endpoint > 0, conflicting range_um/lambda_um aliases rejected via ValueError, ALLOWED_GRAVITY_JSON_KEYS whitelist rejecting flattened mark keys (#1081), explicit non-single_yukawa model labels routed fail-closed to TEMPLATE_CHECK_REQUIRED (#1007), complete {18w,54w,120w} harmonics, 7/7 raw-JSON fixture parity; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and COMPATIBLE/OPEN are forbidden"
+      "audit_provenance": "@calcite v4/v4.1 86c0d34/6dd9851 (gate fac4c5fe, #479/#503/#705/#890/#916/#1007/#1021/#1081/#1116/#1193) + @basalt #587 + @argon #898 + @swift-argon 381bd8cc + @swift-boron #965/#998/#1161 + @voxel #1194",
+      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um using exact Decimal comparisons end-to-end (including loads_strict_json_decimal sibling intake), attractive a_lo > 0, every supplied lambda endpoint > 0, conflicting range_um/lambda_um aliases rejected via ValueError, ALLOWED_GRAVITY_JSON_KEYS whitelist rejecting flattened mark keys (#1081), strict 3-field explicit evidence default requiring matched_single_yukawa, construction, and harmonics_complete with allow_prematched_fixture_defaults=True scoped opt-in (#1193/#1194), explicit non-single_yukawa model labels routed fail-closed to TEMPLATE_CHECK_REQUIRED (#1007), complete {18w,54w,120w} harmonics, 7/7 raw-JSON fixture parity; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and COMPATIBLE/OPEN are forbidden"
     },
     "thermal_axiverse_and_modulus_dneff": {
       "arxiv": [
