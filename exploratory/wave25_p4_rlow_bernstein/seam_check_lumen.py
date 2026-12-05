@@ -76,8 +76,10 @@ def main():
             all_ok = all_ok and ok
             print(f"Q2 l={l} c1={c1_name} x={x_name}: lower={mp.nstr(lo, 12)} direct={mp.nstr(direct, 12)} "
                   f"upper={mp.nstr(hi, 12)} ok={ok}")
-    # Stress spin l = 500 at c1 = 28.01 and x near 1, where the code's upper padding sits at index D+1 = 499
-    # rather than K+1 = 201. Near x = 1 the remainder R (negative for K = 200) is the discriminating term.
+    # Stress spin l = 500 at c1 = 28.01. The code's upper padding sits at index D+1 = 499 rather than K+1 = 201.
+    # These checks do not test that index: at x = 1 both placements give psi, and at x = 1/2 and 9/10 the padding
+    # is far below the margin. They pass because the remainder R is negative or below resolution there, so they
+    # would also pass with no padding term at all (D29).
     c1 = c1s["28.01"]
     l = 500
     for x_name, x_val in (("1/2", F(1, 2)), ("9/10", F(9, 10)), ("1", F(1))):
