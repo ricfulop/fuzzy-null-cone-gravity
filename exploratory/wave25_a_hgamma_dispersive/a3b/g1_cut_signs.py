@@ -3,7 +3,8 @@
 Cut formula (annulus |t| < R < |s| < infinity, s cut [s0, inf) and u cut u in [u0, inf)), for any kernel K(s):
   (1/2 pi i) contour_small F K  -  arc_infinity  =  (1/pi) [ int ds Im_s F(s) K(s)  -  int du Im_u F(u) K(-u - t) ].
 It is checked here on a toy with one s-channel and one u-channel pole (exact residues).
-Consequences with Im F <= 0 on both elastic cuts (D32):
+Consequences, reading Im F <= 0 as a statement about partial waves Im a^J (P_JW < 0 on both cuts, D32); at fixed
+t < 0, Im A(s, t) = sum_J (2J+1) Im a^J d^J(theta) is not sign-definite, so these signs bind only after projection (D35):
   n = 1, K = s: the u-cut weight -(-u - t) = u + t is positive for u > -t, so both cuts enter with one sign and
   low side 1/t (< 0 for t < 0) has the sign the high side requires: positive (consistent) sum rule.
   n = 0, K = 1: the cuts enter with opposite signs, so 4 beta^2 equals the difference of the lambda = -1 and
@@ -66,7 +67,7 @@ def build():
     return {"unit": "A3b G1: cut orientation, elastic sum-rule signs, flip-channel Regge-safe content",
             "toy_cut_formula_checks": toy, "elastic": el, "flip_F": str(Ff), "flip_regge_safe": flip,
             "findings": {
-                "elastic_n1": "positive sum rule; 1/t < 0 matches Im F <= 0 on both cuts; beta^2 absent",
+                "elastic_n1": "both cut weights positive and beta^2 absent; low side 1/t < 0 has the sign of a positive heavy side only where Im F has one sign, i.e. after partial-wave or impact-parameter projection (Im A(s, t < 0) is not sign-definite, D35)",
                 "elastic_n0": "4 beta^2 = (1/pi)[int Im_s F - int Im_u F]: difference of lambda = -1 and 3 spectral integrals, not sign-definite",
                 "flip": "beta-linear and c1 invisible to every Regge-safe fixed-t kernel; beta^2 only as 4 beta^2 + c2"}}
 
