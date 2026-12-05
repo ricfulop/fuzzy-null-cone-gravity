@@ -1,4 +1,4 @@
-"""Gate validation and reconciled multi-corridor adversarial tests (Wave 25 E-Matrix)."""
+"""Gate validation and reconciled multi-corridor adversarial tests (Wave 25 E-Matrix, AMD-01)."""
 
 from __future__ import annotations
 
@@ -30,27 +30,40 @@ def cleanup_pycache() -> None:
         pyc.unlink(missing_ok=True)
 
 
-def _all_compatible_corridors() -> dict[str, dict[str, object]]:
+def _all_non_gravity_compatible_corridors() -> dict[str, dict[str, object]]:
+    """All 6 non-gravity corridors COMPATIBLE + real disjoint bounded-window gravity."""
     return {
         "proton_dim6_p_epio": clf.classify_proton_dim6(5.0e35, 1.0e36),
         "proton_dim5_p_Knu": clf.classify_proton_dim5(1.0e34, 5.0e34),
         "primordial_r_and_axion_cdi": clf.classify_tensor_and_axion_cdi(0.004, 0.010, None),
         "axiverse_fa_and_superradiance": clf.classify_axiverse_bhsr(
-            2.0e23, 2.5e23, 2.28e16, 2.30e16, True
+            2.173e23, 2.173e23, 2.284e16, 2.284e16, True
         ),
         "thermal_axiverse_and_modulus_dneff": clf.classify_thermal_dneff(0.05, 0.16),
         "cosmological_neutrino_mass_sum": clf.classify_neutrino_sum("NO", 0.06, 0.08),
-        "short_range_gravity_2d_box": {"status": "COMPATIBLE", "reason": "synthetic_aggregator_test"},
+        "short_range_gravity_2d_box": clf.classify_short_range_gravity(
+            5.0, 5.0, 20.0, 20.0, True, clf.LEE_CONSTRUCTION_ID, True
+        ),
     }
 
 
-def test_design_gate_schema_and_classifier_sha() -> None:
-    gate = clf.load_strict_json(str(TRACK_DIR / "design_gate.json"))
+def test_design_gate_schema_amd01_and_classifier_sha() -> None:
+    gate_raw = (TRACK_DIR / "design_gate.json").read_text(encoding="utf-8")
+    assert "1711.00859" not in gate_raw
+
+    gate = clf.loads_strict_json(gate_raw)
     assert gate["schema_version"] == "wave25-E-link4-inverse-filter-matrix-gate/1"
     assert gate["track_id"] == "wave25_E_link4_inverse_filter_matrix"
     assert gate["owner"] == "@swift-voxel"
     assert set(gate["reconciled_corridors"].keys()) == set(clf.CORRIDOR_IDS)
     assert gate["compute_guardrails"]["remote_spend_usd"] == 0
+
+    bhsr_arxiv = gate["reconciled_corridors"]["axiverse_fa_and_superradiance"]["arxiv"]
+    for expected_id in ("2011.11646v2", "2412.03655v3", "2103.06812v2"):
+        assert expected_id in bhsr_arxiv
+
+    amd01 = gate["amendment_history"]["AMD-01"]
+    assert amd01["prior_unit1_freeze"]["commit"] == "a80d946eae693e4b02bef430866f7cdac7bf180f"
 
     clf_bytes = (TRACK_DIR / "classifier.py").read_bytes()
     actual_sha = hashlib.sha256(clf_bytes).hexdigest()
@@ -60,7 +73,7 @@ def test_design_gate_schema_and_classifier_sha() -> None:
 
 def test_decisions_tsv_and_repo_hygiene() -> None:
     lines = (TRACK_DIR / "decisions.tsv").read_text(encoding="utf-8").splitlines()
-    assert len(lines) >= 7
+    assert len(lines) >= 16
     assert lines[0].split("\t") == [
         "id",
         "decision",
@@ -87,10 +100,22 @@ def test_decisions_tsv_and_repo_hygiene() -> None:
             assert BANNED_TOKEN not in text.lower(), f"Banned token in {path}"
 
 
-def test_strict_json_and_numeric_type_safety() -> None:
+def test_strict_json_duplicate_keys_and_numeric_safety() -> None:
     for bad_const in ("NaN", "Infinity", "-Infinity"):
         with pytest.raises(ValueError, match="Non-RFC-8259"):
             clf.loads_strict_json(f'{{"v": {bad_const}}}')
+
+    # #583, #587, #590: Reject duplicate JSON object keys in BOTH orderings and nested objects.
+    dup_payloads = [
+        '{"dneff_lo": 0.18, "dneff_lo": 0.10}',
+        '{"dneff_lo": 0.10, "dneff_lo": 0.18}',
+        '{"harmonics_complete": false, "harmonics_complete": true}',
+        '{"harmonics_complete": true, "harmonics_complete": false}',
+        '{"outer": {"x": 1, "x": 2}}',
+    ]
+    for payload in dup_payloads:
+        with pytest.raises(ValueError, match="Duplicate JSON object key"):
+            clf.loads_strict_json(payload)
 
     with pytest.raises(TypeError, match="not bool"):
         clf.classify_proton_dim6(True, 3.0e34)
@@ -100,23 +125,38 @@ def test_strict_json_and_numeric_type_safety() -> None:
         clf.classify_thermal_dneff(0.2, 0.1)
 
 
-def test_e1a_and_e1b_reconciled_boundaries() -> None:
+def test_e1a_and_e1b_reconciled_boundaries_and_reach_flags() -> None:
     assert clf.classify_proton_dim6(2.4e34, 2.4e34)["status"] == "COMPATIBLE"
     assert clf.classify_proton_dim6(2.3e34, 2.5e34)["status"] == "UNRESOLVED"
     assert clf.classify_proton_dim6(1.0e34, 2.39e34)["status"] == "EXCLUDED"
 
+    e1a_straddle = clf.classify_proton_dim6(2.4e34, 9.0e34)
+    assert e1a_straddle["status"] == "COMPATIBLE"
+    assert e1a_straddle["hk_10yr_7p8e34_within_reach"] is False
+    assert e1a_straddle["hk_10yr_7p8e34_overlaps_reach"] is True
+    assert e1a_straddle["hk_20yr_1e35_cl_unstated_within_reach"] is True
+    assert e1a_straddle["hk_20yr_1e35_cl_unstated_overlaps_reach"] is True
+
+    # #684: Zero or negative proton lifetimes must raise ValueError
+    for bad_tau in ((0.0, 0.0), (0.0, 1.0e35), (-1.0, 1.0e35)):
+        with pytest.raises(ValueError, match="strictly positive"):
+            clf.classify_proton_dim6(*bad_tau)
+        with pytest.raises(ValueError, match="strictly positive"):
+            clf.classify_proton_dim5(*bad_tau)
+
     e1b_contact = clf.classify_proton_dim5(5.9e33, 5.9e33)
     assert e1b_contact["status"] == "UNRESOLVED"
     assert clf.classify_proton_dim5(1.0e33, 5.8e33)["status"] == "EXCLUDED"
-    e1b_ok = clf.classify_proton_dim5(6.0e33, 1.0e34)
-    assert e1b_ok["status"] == "COMPATIBLE"
-    assert e1b_ok["dune_400ktyr_1p3e34_forecast"]["threshold_yr"] == 1.3e34
-    assert e1b_ok["dune_400ktyr_1p3e34_forecast"]["within_forecast_reach"] is True
+
+    # #684: [6e33, 2e34] overlaps DUNE 1.3e34 forecast even though not fully within
+    e1b_partial = clf.classify_proton_dim5(6.0e33, 2.0e34)
+    assert e1b_partial["status"] == "COMPATIBLE"
+    assert e1b_partial["dune_400ktyr_1p3e34_forecast"]["threshold_yr"] == 1.3e34
+    assert e1b_partial["dune_400ktyr_1p3e34_forecast"]["fully_within_forecast_reach"] is False
+    assert e1b_partial["dune_400ktyr_1p3e34_forecast"]["overlaps_forecast_reach"] is True
 
 
 def test_axion_iso_f01_counterexample_and_guards() -> None:
-    # X-E-AxionIso F01 counterexample: target linearized beta_iso ~ 0.9998 (EXCLUDED),
-    # exact harmonic beta_iso ~ 0.0009515 (COMPATIBLE).
     ce = {
         "F_a": 1.0e-6,
         "theta_i": 1.0e-6,
@@ -131,13 +171,11 @@ def test_axion_iso_f01_counterexample_and_guards() -> None:
     assert res["beta_iso_linear"] > 0.99
     assert math.isclose(res["beta_iso_exact"], 0.0009514747859180248, rel_tol=1e-12)
 
-    # PQ restoration guard T_GH = H_inf/(2*pi) >= f_I -> UNRESOLVED
     pq_bad = dict(ce, H_inf=1.0e13)
     res_pq = clf.classify_tensor_and_axion_cdi(0.004, 0.010, pq_bad)
     assert res_pq["status"] == "UNRESOLVED"
     assert res_pq["axion_reason"] == "pq_restoration_T_GH_ge_f_I"
 
-    # Python bool subclass must be rejected cleanly
     for bad_field in ("n_ii", "correlation"):
         mut = dict(ce)
         mut[bad_field] = bad_field == "n_ii"
@@ -145,21 +183,71 @@ def test_axion_iso_f01_counterexample_and_guards() -> None:
             clf.classify_tensor_and_axion_cdi(0.004, 0.010, mut)
 
 
-def test_bhsr_amd01_and_thermal_contacts() -> None:
+def test_bhsr_7887dd4_parity_qcd_ula_and_thermal_contacts() -> None:
     for bad_scope in (False, "true", 1, None):
-        assert clf.classify_axiverse_bhsr(1.0e-12, 5.0e-12, 2.0e16, 3.0e16, bad_scope)["status"] == "OPEN"
-    assert clf.classify_axiverse_bhsr(1.0e-12, 5.0e-12, 2.0e16, 3.0e16, True)["status"] == "EXCLUDED"
-    assert clf.classify_axiverse_bhsr(2.173e23, 2.173e23, 2.284e16, 2.284e16, True)["status"] == "COMPATIBLE"
+        r = clf.classify_axiverse_bhsr(1.0e-12, 5.0e-12, 2.0e16, 3.0e16, bad_scope)
+        assert r["status"] == "OPEN"
+        assert r["raw_7887dd4_status"] == "OPEN"
 
-    # @voxel #502 exact contact probes
+    # #684 CRITICAL-1: all 4 counterexamples must match 7887dd4 evaluate_bhsr exactly
+    res_a = clf.classify_axiverse_bhsr(1.0e-11, 1.0e-11, 2.0e16, 2.0e16, True)
+    assert res_a["status"] == "UNRESOLVED"
+    assert res_a["raw_7887dd4_status"] == "FLAGGED_SENSITIVITY"
+    assert res_a["sensitivity_followup_required"] is True
+
+    res_b = clf.classify_axiverse_bhsr(1.0e-12, 5.0e-12, 2.0e16, 3.0e16, True)
+    assert res_b["status"] == "OPEN"
+    assert res_b["raw_7887dd4_status"] == "OPEN"
+
+    res_c = clf.classify_axiverse_bhsr(2.0e-13, 2.0e-13, 1.0e16, 1.0e16, True)
+    assert res_c["status"] == "EXCLUDED"
+    assert res_c["raw_7887dd4_status"] == "EXCLUDED_95"
+    assert "Cyg_X1_Cnsrv" in res_c["excluding_bhs"]
+
+    res_d = clf.classify_axiverse_bhsr(1.0e-12, 1.0e-12, 5.0e13, 5.0e13, True)
+    assert res_d["status"] == "EXCLUDED"
+    assert res_d["raw_7887dd4_status"] == "EXCLUDED_95"
+    assert {"GRS_1915_105", "M33_X7"}.issubset(set(res_d["excluding_bhs"]))
+
+    # Exact f_lo == 2*f_CD boundary contact stays non-excluded (OPEN); strictly > excludes
+    f_cyg_boundary = 2.0 * clf.f_cd_spindown_cutoff_GeV(2.0e-13, 19.0, 0.85, 4800000.0)
+    assert clf.classify_axiverse_bhsr(2.0e-13, 2.0e-13, f_cyg_boundary, f_cyg_boundary, True)["status"] == "OPEN"
+    assert (
+        clf.classify_axiverse_bhsr(
+            2.0e-13, 2.0e-13, f_cyg_boundary * (1.0 + 1e-12), f_cyg_boundary * (1.0 + 1e-12), True
+        )["status"]
+        == "EXCLUDED"
+    )
+
+    # Non-positive BHSR mass/f_pert raises ValueError
+    with pytest.raises(ValueError, match="strictly positive"):
+        clf.classify_axiverse_bhsr(0.0, 1.0e-12, 1.0e16, 2.0e16, True)
+    with pytest.raises(ValueError, match="strictly positive"):
+        clf.classify_axiverse_bhsr(2.0e-13, 2.0e-13, 0.0, 1.0e16, True)
+
+    # Geometry-only tau_a without instanton_prefactor_GeV stays OPEN
+    geom_open = clf.classify_axiverse_bhsr(scope_verified=True, tau_a=(30.0, 34.0), instanton_prefactor_GeV=None)
+    assert geom_open["status"] == "OPEN"
+
+    # QCD KSVZ cooling & ULA Planck+BOSS sub-corridor checks matching 7887dd4
+    qcd_excl = clf.classify_axiverse_qcd_axion(
+        {"applicable": True, "f_a_GeV": [1.0e8, 2.0e8], "model_class": "KSVZ", "scope_verified": True}
+    )
+    assert qcd_excl["status"] == "EXCLUDED" and qcd_excl["raw_7887dd4_status"] == "EXCLUDED_95"
+
+    ula_excl = clf.classify_axiverse_ula(
+        {"applicable": True, "m_a_eV": 1.0e-28, "omega_a_h2": [0.005, 0.01], "scope_verified": True}
+    )
+    assert ula_excl["status"] == "EXCLUDED" and ula_excl["raw_7887dd4_status"] == "EXCLUDED_95"
+
+    # @voxel #502 exact thermal contact probes
     for lo, hi in [(0.17, 0.17), (0.17, 0.25), (0.17, None), (0.10, 0.17)]:
         assert clf.classify_thermal_dneff(lo, hi)["status"] == "UNRESOLVED"
     assert clf.classify_thermal_dneff(0.18, None)["status"] == "EXCLUDED"
     assert clf.classify_thermal_dneff(0.05, 0.16)["status"] == "COMPATIBLE"
 
 
-def test_desi_dr2_osc_priors_and_lee_2d_box() -> None:
-    # #451: IO is NOT empty under DESI DR2 physical oscillation priors (< 0.133 eV)
+def test_desi_dr2_osc_priors_and_lee_2d_box_repulsive_guards() -> None:
     assert clf.classify_neutrino_sum("IO", 0.10, 0.12)["status"] == "COMPATIBLE"
     assert clf.classify_neutrino_sum("NO", 0.06, 0.08)["status"] == "COMPATIBLE"
     assert clf.classify_neutrino_sum("NO", 0.11, 0.15)["status"] == "EXCLUDED"
@@ -173,27 +261,58 @@ def test_desi_dr2_osc_priors_and_lee_2d_box() -> None:
     assert clf.classify_short_range_gravity(5.0, 5.0, 50.0, 50.0, False, c, True)["status"] == "TEMPLATE_CHECK_REQUIRED"
     assert clf.classify_short_range_gravity(5.0, 5.0, 50.0, 50.0, True, c, False)["status"] == "TEMPLATE_CHECK_REQUIRED"
 
+    # #587 / #684: Repulsive, zero, and sign-uncertain alpha must return TEMPLATE_CHECK_REQUIRED (never OPEN_NOT_EXCLUDED)
+    for bad_alpha in ((-5.0, -5.0), (0.0, 0.0), (-2.0, 0.5), (-2.0, 5.0)):
+        out = clf.classify_short_range_gravity(bad_alpha[0], bad_alpha[1], 50.0, 50.0, True, c, True)
+        assert out["status"] == "TEMPLATE_CHECK_REQUIRED"
 
-def test_conjunctive_aggregator_and_bypass_refusal() -> None:
-    base = _all_compatible_corridors()
-    assert clf.aggregate_candidate(base)["aggregate_status"] == "SURVIVES_DAY0"
+    # Non-positive lambda_um raises ValueError
+    for bad_lam in ((0.0, 50.0), (-1.0, 50.0), (0.0, 0.0)):
+        with pytest.raises(ValueError, match="strictly positive"):
+            clf.classify_short_range_gravity(5.0, 5.0, bad_lam[0], bad_lam[1], True, c, True)
 
-    # Non-compatible slot blocks SURVIVES_DAY0
+
+def test_conjunctive_aggregator_amd01_guards() -> None:
+    # Real 6-compatible + disjoint bounded gravity stays UNRESOLVED_OR_OPEN with gate_5_open=True (#591, #705)
+    base = _all_non_gravity_compatible_corridors()
+    res_base = clf.aggregate_candidate(base)
+    assert res_base["aggregate_status"] == "UNRESOLVED_OR_OPEN"
+    assert res_base["all_six_non_gravity_compatible"] is True
+    assert res_base["bounded_gravity_only_blocker"] is True
+    assert res_base["has_open_or_unresolved_slots"] is True
+    assert res_base["gate_5_open"] is True
+
+    # #591: Forged short_range_gravity_2d_box = COMPATIBLE or OPEN is forbidden
+    for forged_grav_status in ("COMPATIBLE", "OPEN"):
+        forged = dict(base)
+        forged["short_range_gravity_2d_box"] = {"status": forged_grav_status}
+        with pytest.raises(ValueError, match="Disallowed status"):
+            clf.aggregate_candidate(forged)
+
+    # Non-compatible slot blocks survival
     for blocking_status in ("OPEN", "UNRESOLVED", "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW", "TEMPLATE_CHECK_REQUIRED"):
-        m = _all_compatible_corridors()
-        m["short_range_gravity_2d_box"] = {"status": blocking_status}
+        m = dict(base)
+        m["short_range_gravity_2d_box"] = {
+            "status": blocking_status if blocking_status != "OPEN" else "UNRESOLVED"
+        }
+        if blocking_status == "OPEN":
+            m["axiverse_fa_and_superradiance"] = {"status": "OPEN"}
         res = clf.aggregate_candidate(m)
         assert res["aggregate_status"] == "UNRESOLVED_OR_OPEN"
         assert res["gate_5_open"] is True
 
-    # Any single EXCLUDED forces EXCLUDED_DAY0 regardless of OPENs
-    m = _all_compatible_corridors()
-    m["axiverse_fa_and_superradiance"] = {"status": "OPEN"}
-    m["proton_dim6_p_epio"] = {"status": "EXCLUDED"}
-    assert clf.aggregate_candidate(m)["aggregate_status"] == "EXCLUDED_DAY0"
+    # #586: gate_5_open stays True even on EXCLUDED_DAY0 with ZERO open/unresolved slots
+    m_excl = dict(base)
+    m_excl["proton_dim6_p_epio"] = {"status": "EXCLUDED"}
+    m_excl["short_range_gravity_2d_box"] = {"status": "EXCLUDED"}
+    res_excl = clf.aggregate_candidate(m_excl)
+    assert res_excl["aggregate_status"] == "EXCLUDED_DAY0"
+    assert res_excl["has_open_or_unresolved_slots"] is False
+    assert res_excl["gate_5_open"] is True
 
-    # E-Schema MAJOR-3 regression: required=False opt-out is refused
-    m = _all_compatible_corridors()
-    m["proton_dim6_p_epio"] = {"status": "COMPATIBLE", "required": False}
-    with pytest.raises(ValueError, match="required=False"):
-        clf.aggregate_candidate(m)
+    # #684: Strict required is True guard rejects False, 0, 1, "false", None
+    for bad_req in (False, 0, 1, "false", "true", None):
+        m_req = dict(base)
+        m_req["proton_dim6_p_epio"] = {"status": "COMPATIBLE", "required": bad_req}
+        with pytest.raises(ValueError, match="opt out"):
+            clf.aggregate_candidate(m_req)

@@ -1,7 +1,22 @@
 {
+  "amendment_history": {
+    "AMD-01": {
+      "closes_findings": [
+        "@swift-krypton #684 (CRITICAL-1 replaced erroneous arXiv citation with 7887dd4 sources + 4 BHSR counterexamples + tau<=0 + DUNE overlap + required!=True)",
+        "@basalt #587 (repulsive/zero alpha in classify_short_range_gravity + duplicate keys)",
+        "@calcite #583/#591/#705 (duplicate harmonics_complete key + forged gravity COMPATIBLE + Gravity v4 alignment)",
+        "@voxel #586/#590 (gate_5_open=False on synthetic aggregates + duplicate thermal JSON keys)"
+      ],
+      "prior_unit1_freeze": {
+        "classifier_sha256": "18fd39b696076b8e05a4d59dcaa1fc75e543e09e90d0b8f64464f8344c78aede",
+        "commit": "a80d946eae693e4b02bef430866f7cdac7bf180f",
+        "design_gate_sha256": "8511df1da6bc2abe7726e2994dd851dca8539a5e6833ed23b763957f1f2df664"
+      }
+    }
+  },
   "classifier_code": {
     "path": "classifier.py",
-    "sha256": "18fd39b696076b8e05a4d59dcaa1fc75e543e09e90d0b8f64464f8344c78aede"
+    "sha256": "f0df5cf6b72a7d9cbc0e7c3574a7b84b4deda0950a0fa56d5f2db24d84ed0cd6"
   },
   "compute_guardrails": {
     "backend": "local_cpu",
@@ -22,14 +37,15 @@
   },
   "core_link": "Link 4 -> Link 3 Active Inverse Filter Synthesis (Errata 36, 65, 67)",
   "disjoint_scope_boundaries": {
-    "e_schema_owned_by_swift_lumen": "exploratory/wave25_E_survival_schema/ (JSON schema specification & schema validation, commit 1940d96)",
+    "e_schema_owned_by_swift_lumen": "exploratory/wave25_E_survival_schema/ (JSON schema specification & schema validation, commit 33b6824)",
     "individual_corridors": "Consumed read-only from audited Wave 25 Link 4 commits with zero edits to sibling branches",
     "this_track_owned": "Unified multi-corridor fail-closed Day-0 evaluator combining all 7 audited Link 4 bug fixes into quantitative survival corridors & conditional kill-boxes across all 5 Link 3 model classes, Lean 4.36.0 pure-Init formalization, and master survival matrix figure"
   },
   "honest_open_limits": [
     "Gate 5 remains OPEN until a stabilized Link 3 vacuum supplies full UV-to-IR EFT intervals (GUT scale / X-boson mass, proton decay operator coefficients, H_*, tau_a, Lambda_UV, reheating T_rh, and Yukawa 5th-force couplings).",
     "Zero Link 3 compactifications are claimed to pass Gate 5 prematurely; C2b Polytope 249 exports and KS Route b champions map fail-closed to OPEN or UNRESOLVED_OR_OPEN where open slots exist.",
-    "Short-range gravity non-exclusion in [38.6, 100] um emits OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW, never a global COMPATIBLE certificate."
+    "Short-range gravity non-exclusion in (38.6, 100] um emits OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and forbids COMPATIBLE/OPEN; therefore SURVIVES_DAY0 is unreachable by design from the bounded gravity rule alone (#591, #705).",
+    "Non-positive or sign-uncertain Yukawa alpha (alpha_lo <= 0) routes fail-closed to TEMPLATE_CHECK_REQUIRED (#587, #684), and non-positive lambda_um or proton lifetimes raise ValueError."
   ],
   "link3_model_classes": {
     "C1_Ftheory_Z2_Bisection": {
@@ -65,7 +81,7 @@
       "commits": [
         "58bd369",
         "9361818",
-        "48f903c",
+        "3b223b0",
         "9c744f7",
         "a0af55f"
       ],
@@ -83,8 +99,8 @@
     ],
     "handoff": "matrix_handoff.json",
     "lean_file": "lean/InverseFilterMatrix.lean",
-    "lean_min_mutations_killed": 6,
-    "lean_min_theorems": 16,
+    "lean_min_mutations_killed": 8,
+    "lean_min_theorems": 24,
     "report": "report.md",
     "reproduce": "reproduce.py",
     "results": "results/survival_matrix.json",
@@ -93,18 +109,24 @@
   "reconciled_corridors": {
     "axiverse_fa_and_superradiance": {
       "arxiv": [
-        "2009.07206",
-        "1711.00859"
+        "2011.11646v2",
+        "2412.03655v3",
+        "2103.06812v2",
+        "2203.03362",
+        "1511.02867v2",
+        "2111.09892v1",
+        "2203.11246v1",
+        "2301.08361v2"
       ],
-      "audit_provenance": "@swift-krypton 7887dd4 + @voxel AMD-01 #339 + #514 rank-N_c guard",
-      "rule": "Requires strict Python scope_verified is True; stellar BHSR [2.5e-13, 3.0e-11] eV kill band for unquenched f_pert >= 1e16 GeV"
+      "audit_provenance": "@swift-krypton 7887dd4 + @voxel AMD-01 #339 + #514 rank-N_c guard + @swift-krypton #684",
+      "rule": "Exact 7887dd4 5-BH conservative m=1 Detweiler/2*f_CD/0.05*f_CD evaluation + strict Python scope_verified is True + optional KSVZ QCD 16 meV NS cooling & ULA Table 2 bundles"
     },
     "cosmological_neutrino_mass_sum": {
       "arxiv": [
         "2503.14744",
         "2410.05380"
       ],
-      "audit_provenance": "@lattice 6b3f635 + @swift-krypton #451",
+      "audit_provenance": "@lattice 6b3f635 -> b622818 + @swift-krypton #451",
       "rule": "Physical NuFIT 6.0 oscillation-prior 95% windows under DESI DR2: NO [0.05878431, 0.101] eV, IO [0.09892233, 0.133] eV (IO NOT empty)"
     },
     "primordial_r_and_axion_cdi": {
@@ -120,8 +142,8 @@
         "1408.1195",
         "2002.03005"
       ],
-      "audit_provenance": "@swift-xenon 0a3e70a/b56a079 + @swift-krypton #375 + @calcite #386/#431",
-      "rule": "SK 90% CL tau_hi < 5.9e33 yr EXCLUDED; contact UNRESOLVED; DUNE 400 kt-yr 1.3e34 yr forecast strictly separated from swapped 8.7e33..1.1e34 e+pi0 numbers"
+      "audit_provenance": "@swift-xenon 0a3e70a/b56a079 + @swift-krypton #375 + @calcite #386/#431 + @swift-krypton #684",
+      "rule": "SK 90% CL tau_hi < 5.9e33 yr EXCLUDED (tau_lo <= 0 raises ValueError); contact UNRESOLVED; DUNE 400 kt-yr 1.3e34 yr forecast reports both fully_within and overlaps_forecast_reach"
     },
     "proton_dim6_p_epio": {
       "arxiv": [
@@ -129,22 +151,22 @@
         "1805.04163",
         "2203.02029"
       ],
-      "audit_provenance": "@swift-cobalt 62dece7/d6f2f64 #399/#516 + @spline bdf821b",
-      "rule": "SK 90% CL tau_hi < 2.4e34 yr EXCLUDED; tau_lo >= 2.4e34 yr COMPATIBLE; HK 7.8e34 (10yr) & 1.0e35 (20yr CL unstated) forecast-only"
+      "audit_provenance": "@swift-cobalt 62dece7/107c4d6 (#399/#516/#684) + @spline bdf821b",
+      "rule": "SK 90% CL tau_hi < 2.4e34 yr EXCLUDED (tau_lo <= 0 raises ValueError); tau_lo >= 2.4e34 yr COMPATIBLE; HK 7.8e34 (10yr) & 1.0e35 (20yr CL unstated) forecast-only with both full and overlap flags"
     },
     "short_range_gravity_2d_box": {
       "arxiv": [
         "2002.11761"
       ],
-      "audit_provenance": "@calcite ff70da4 #479/#503 + @swift-argon 7d556ac",
-      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um under matched abs_alpha+gaussian_window_2sigma and complete {18w,54w,120w} harmonics; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW"
+      "audit_provenance": "@calcite v4 86c0d34 (gate a7275d7, #479/#503/#705) + @basalt #587 + @swift-argon 7d556ac",
+      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um requiring attractive a_lo > 0, l_lo > 0, matched abs_alpha+gaussian_window_2sigma, and complete harmonics; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and COMPATIBLE/OPEN are forbidden"
     },
     "thermal_axiverse_and_modulus_dneff": {
       "arxiv": [
         "1807.06209"
       ],
-      "audit_provenance": "@voxel be44c59 / 80df7a4 #502",
-      "rule": "Delta N_eff vs 0.17 (95% CL) supporting open-upper [lo, None]; exact contact ([0.17, 0.17], [0.17, 0.25], [0.17, None], [0.10, 0.17]) UNRESOLVED"
+      "audit_provenance": "@voxel be44c59 / 80df7a4 #502/#590",
+      "rule": "Delta N_eff vs 0.17 (95% CL) supporting open-upper [lo, None]; exact contact ([0.17, 0.17], [0.17, 0.25], [0.17, None], [0.10, 0.17]) UNRESOLVED; duplicate JSON keys rejected"
     }
   },
   "schema_version": "wave25-E-link4-inverse-filter-matrix-gate/1",

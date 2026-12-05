@@ -1,8 +1,10 @@
-"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix).
+"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-01).
 
 Reconciles all seven audited Wave 25 Link 4 corridors into one deterministic,
 pure-Python evaluator feeding backward as a Day-0 triage filter for Link 3
-compactification candidates (B1/B2/B5, C1, C2a, C2b, C3).
+compactification candidates (B1/B2/B5, C1, C2a, C2b, C3), enforcing exact parity
+with audited corridor gates including 7887dd4 (E-Axiverse-fa) and 86c0d34
+(E-short-range-gravity v4).
 """
 
 from __future__ import annotations
@@ -30,6 +32,18 @@ SLOT_STATUSES: tuple[str, ...] = (
     "TEMPLATE_CHECK_REQUIRED",
 )
 
+ALLOWED_STATUSES_BY_CORRIDOR: dict[str, frozenset[str]] = {
+    "proton_dim6_p_epio": frozenset({"COMPATIBLE", "EXCLUDED", "UNRESOLVED", "OPEN"}),
+    "proton_dim5_p_Knu": frozenset({"COMPATIBLE", "EXCLUDED", "UNRESOLVED", "OPEN"}),
+    "primordial_r_and_axion_cdi": frozenset({"COMPATIBLE", "EXCLUDED", "UNRESOLVED", "OPEN"}),
+    "axiverse_fa_and_superradiance": frozenset({"COMPATIBLE", "EXCLUDED", "UNRESOLVED", "OPEN"}),
+    "thermal_axiverse_and_modulus_dneff": frozenset({"COMPATIBLE", "EXCLUDED", "UNRESOLVED", "OPEN"}),
+    "cosmological_neutrino_mass_sum": frozenset({"COMPATIBLE", "EXCLUDED", "UNRESOLVED", "OPEN"}),
+    "short_range_gravity_2d_box": frozenset(
+        {"EXCLUDED", "UNRESOLVED", "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW", "TEMPLATE_CHECK_REQUIRED"}
+    ),
+}
+
 AGGREGATE_STATUSES: tuple[str, ...] = (
     "SURVIVES_DAY0",
     "EXCLUDED_DAY0",
@@ -48,11 +62,6 @@ BK18_R005_UPPER_95: float = 0.036
 PR4_NPIPE_BETA_ISO_95: float = 0.0245
 DEFAULT_A_S: float = 2.1e-9
 
-BHSR_UNQUENCHED_M_LO_EV: float = 2.5e-13
-BHSR_UNQUENCHED_M_HI_EV: float = 3.0e-11
-BHSR_UNQUENCHED_F_GEV: float = 1.0e16
-BHSR_QUENCHED_SAFE_F_GEV: float = 1.0e14
-
 THERMAL_DNEFF_UPPER_95: float = 0.17
 
 NEUTRINO_NO_FLOOR_EV: float = 0.05878431004734465
@@ -65,14 +74,161 @@ LEE_LAMBDA_OPEN_LO_UM: float = 38.6
 LEE_LAMBDA_CLOSED_HI_UM: float = 100.0
 LEE_CONSTRUCTION_ID: str = "abs_alpha+gaussian_window_2sigma"
 
+# Exact pinned E-Axiverse-fa (commit 7887dd4) constants, physics rules, 5-BH catalog, QCD & ULA tables.
+AXIVERSE_7887DD4_CONSTANTS: dict[str, float] = {
+    "G_M_sun_over_c2_m": 1476.625038050125,
+    "hbar_c_eV_m": 1.973269804e-07,
+    "hbar_eV_s": 6.582119569e-16,
+    "reduced_planck_mass_GeV": 2.4353637e+18,
+    "salpeter_timescale_yr": 45000000.0,
+    "sec_per_julian_year": 31557600.0,
+    "solar_gravitational_energy_eV": 1.336337765423e-10,
+}
+
+AXIVERSE_7887DD4_BHSR_RULES: dict[str, Any] = {
+    "a_max_physical_cap": 0.998,
+    "binary_disruption_prefactor": 0.013,
+    "efold_requirement": 180.0,
+    "extended_alpha_max": 0.66,
+    "f_CD_a_ref": 0.9,
+    "f_CD_alpha_ref": 0.01,
+    "f_CD_mu_ref_eV": 1e-13,
+    "f_CD_reference_GeV": 300000000000000.0,
+    "f_CD_safety_margin_factor": 2.0,
+    "f_CD_t_ref_yr": 10000000000.0,
+    "m1_perturbative_alpha_max": 0.15,
+    "quenched_safety_factor_below_f_CD": 0.05,
+    "smbh_f_pert_sensitivity_floor_GeV": 1000000000000000.0,
+    "smbh_reference_band_eV": [2.6e-21, 9.6e-17],
+    "stellar_extended_f_pert_sensitivity_floor_GeV": 100000000000000.0,
+    "stellar_full_sensitivity_band_eV": [1e-14, 1e-10],
+}
+
+AXIVERSE_7887DD4_BH_CATALOG: dict[str, dict[str, Any]] = {
+    "Cyg_X1_Cnsrv": {
+        "M_comp_Msun": 40.0,
+        "M_comp_err_plus": 0.0,
+        "P_orb_days": 5.599829,
+        "age_high_yr": 7600000.0,
+        "age_low_yr": 4800000.0,
+        "mass_Msun": 21.2,
+        "mass_err_minus": 2.2,
+        "mass_err_plus": 2.2,
+        "role": "conservative_day0_screen",
+        "spin_lower_2sigma": 0.85,
+    },
+    "GRO_J1655_40": {
+        "M_comp_Msun": 4.0,
+        "M_comp_err_plus": 0.0,
+        "P_orb_days": 2.622,
+        "age_high_yr": 1000000000.0,
+        "age_low_yr": 340000000.0,
+        "mass_Msun": 6.3,
+        "mass_err_minus": 0.5,
+        "mass_err_plus": 0.5,
+        "role": "conservative_day0_screen",
+        "spin_lower_2sigma": 0.48,
+    },
+    "GRS_1915_105": {
+        "M_comp_Msun": 0.47,
+        "M_comp_err_plus": 0.27,
+        "P_orb_days": 33.85,
+        "age_high_yr": 5000000000.0,
+        "age_low_yr": 3000000000.0,
+        "mass_Msun": 12.4,
+        "mass_err_minus": 1.0,
+        "mass_err_plus": 2.0,
+        "role": "conservative_day0_screen",
+        "spin_lower_3sigma": 0.95,
+    },
+    "LMC_X1": {
+        "M_comp_Msun": 31.79,
+        "M_comp_err_plus": 3.48,
+        "P_orb_days": 3.9093,
+        "age_high_yr": 6000000.0,
+        "age_low_yr": 5000000.0,
+        "mass_Msun": 10.91,
+        "mass_err_minus": 1.4,
+        "mass_err_plus": 1.4,
+        "role": "conservative_day0_screen",
+        "spin_lower_2sigma": 0.74,
+    },
+    "M33_X7": {
+        "M_comp_Msun": 20.0,
+        "M_comp_err_plus": 0.0,
+        "P_orb_days": 3.453,
+        "age_high_yr": 3000000.0,
+        "age_low_yr": 2000000.0,
+        "mass_Msun": 15.65,
+        "mass_err_minus": 1.45,
+        "mass_err_plus": 1.45,
+        "role": "conservative_day0_screen",
+        "spin_lower_2sigma": 0.74,
+    },
+}
+
+AXIVERSE_7887DD4_QCD: dict[str, Any] = {
+    "admx_dfsz_current_band_uEV": [2.66, 3.31],
+    "dmradio_gut_forecast_band_neV": [0.4, 120.0],
+    "ksvz_m_a_upper_95_meV": 16.0,
+    "m_a_at_1e12_GeV_uEV": 5.7,
+    "m_a_sigma_total_uEV": 0.07211102550927978,
+}
+
+AXIVERSE_7887DD4_ULA: dict[str, Any] = {
+    "masses_eV": [1e-32, 1e-31, 1e-30, 1e-29, 1e-28, 1e-27, 1e-26, 1e-25, 1e-24],
+    "planck_plus_boss_omega_a_h2_upper_95": [
+        0.00321,
+        0.0014,
+        0.00099,
+        0.00097,
+        0.00095,
+        0.00181,
+        0.00689,
+        0.03306,
+        0.10858,
+    ],
+}
+
+VALID_7887DD4_SUB_VERDICTS = frozenset(
+    {"EXCLUDED_95", "FLAGGED_SENSITIVITY", "WITHIN_SCREEN", "OPEN", "NOT_APPLICABLE"}
+)
+
+RAW_7887DD4_TO_SLOT: dict[str, str] = {
+    "EXCLUDED_95": "EXCLUDED",
+    "WITHIN_SCREEN": "COMPATIBLE",
+    "FLAGGED_SENSITIVITY": "UNRESOLVED",
+    "OPEN": "OPEN",
+}
+
+RAW_7887DD4_OVERALL_TO_SLOT: dict[str, str] = {
+    "EXCLUDED": "EXCLUDED",
+    "SURVIVES_DAY0": "COMPATIBLE",
+    "FLAGGED_FOR_FOLLOWUP": "UNRESOLVED",
+    "OPEN": "OPEN",
+}
+
 
 def _reject_json_constant(token: str) -> Any:
     raise ValueError(f"Non-RFC-8259 JSON constant rejected: {token!r}")
 
 
+def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError(f"Duplicate JSON object key rejected: {key!r}")
+        out[key] = value
+    return out
+
+
 def loads_strict_json(text: str) -> Any:
-    """Parse JSON strictly per RFC 8259, rejecting NaN and Infinity tokens."""
-    return json.loads(text, parse_constant=_reject_json_constant)
+    """Parse JSON strictly per RFC 8259, rejecting NaN/Infinity and duplicate keys."""
+    return json.loads(
+        text,
+        parse_constant=_reject_json_constant,
+        object_pairs_hook=_reject_duplicate_json_keys,
+    )
 
 
 def load_strict_json(path: str) -> Any:
@@ -95,6 +251,13 @@ def _finite_float(value: Any, name: str) -> float:
     return out
 
 
+def _positive_finite(value: Any, name: str) -> float:
+    out = _finite_float(value, name)
+    if out <= 0.0:
+        raise ValueError(f"{name} must be strictly positive, got {out}")
+    return out
+
+
 def _interval_lo_hi(
     lo: Any,
     hi: Any,
@@ -102,14 +265,8 @@ def _interval_lo_hi(
     allow_none_hi: bool = False,
     name: str = "interval",
 ) -> tuple[float, float | None] | None:
-    if lo is not None:
-        lo_f = _finite_float(lo, f"{name}.lo")
-    else:
-        lo_f = None
-    if hi is not None:
-        hi_f = _finite_float(hi, f"{name}.hi")
-    else:
-        hi_f = None
+    lo_f = _finite_float(lo, f"{name}.lo") if lo is not None else None
+    hi_f = _finite_float(hi, f"{name}.hi") if hi is not None else None
 
     if lo_f is None:
         return None
@@ -122,11 +279,22 @@ def _interval_lo_hi(
     return (lo_f, hi_f)
 
 
-def _positive_finite(value: Any, name: str) -> float:
-    out = _finite_float(value, name)
-    if out <= 0.0:
-        raise ValueError(f"{name} must be strictly positive, got {out}")
-    return out
+def _parse_scalar_or_interval(val: Any, name: str, *, positive: bool = True) -> tuple[float, float]:
+    check = _positive_finite if positive else _finite_float
+    if isinstance(val, (list, tuple)):
+        if len(val) != 2:
+            raise ValueError(f"{name} interval must have length 2, got {len(val)}")
+        lo = check(val[0], f"{name}[0]")
+        hi = check(val[1], f"{name}[1]")
+        if not positive and lo < 0.0:
+            raise ValueError(f"{name} must be non-negative, got {lo}")
+        if lo > hi:
+            raise ValueError(f"{name} lower bound {lo} exceeds upper bound {hi}")
+        return (lo, hi)
+    scalar = check(val, name)
+    if not positive and scalar < 0.0:
+        raise ValueError(f"{name} must be non-negative, got {scalar}")
+    return (scalar, scalar)
 
 
 def classify_proton_dim6(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
@@ -138,12 +306,14 @@ def classify_proton_dim6(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
             "reason": "missing_prediction",
             "current_bound_yr": E1A_SK_DIM6_YR,
             "hk_10yr_7p8e34_within_reach": None,
+            "hk_10yr_7p8e34_overlaps_reach": None,
             "hk_20yr_1e35_cl_unstated_within_reach": None,
+            "hk_20yr_1e35_cl_unstated_overlaps_reach": None,
         }
     lo, hi = bounds
     assert hi is not None
-    if lo < 0.0:
-        raise ValueError(f"tau_p_epio_yr cannot be negative: [{lo}, {hi}]")
+    if lo <= 0.0:
+        raise ValueError(f"tau_p_epio_yr must be strictly positive: [{lo}, {hi}]")
 
     if hi < E1A_SK_DIM6_YR:
         status = "EXCLUDED"
@@ -160,7 +330,9 @@ def classify_proton_dim6(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
         "reason": reason,
         "current_bound_yr": E1A_SK_DIM6_YR,
         "hk_10yr_7p8e34_within_reach": hi < E1A_HK_10YR_FORECAST_YR,
+        "hk_10yr_7p8e34_overlaps_reach": lo < E1A_HK_10YR_FORECAST_YR,
         "hk_20yr_1e35_cl_unstated_within_reach": hi < E1A_HK_20YR_FORECAST_YR,
+        "hk_20yr_1e35_cl_unstated_overlaps_reach": lo < E1A_HK_20YR_FORECAST_YR,
     }
 
 
@@ -175,12 +347,14 @@ def classify_proton_dim5(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
             "dune_400ktyr_1p3e34_forecast": {
                 "threshold_yr": E1B_DUNE_FORECAST_YR,
                 "within_forecast_reach": None,
+                "fully_within_forecast_reach": None,
+                "overlaps_forecast_reach": None,
             },
         }
     lo, hi = bounds
     assert hi is not None
-    if lo < 0.0:
-        raise ValueError(f"tau_p_Knu_yr cannot be negative: [{lo}, {hi}]")
+    if lo <= 0.0:
+        raise ValueError(f"tau_p_Knu_yr must be strictly positive: [{lo}, {hi}]")
 
     if hi < E1B_SK_DIM5_YR:
         status = "EXCLUDED"
@@ -199,6 +373,8 @@ def classify_proton_dim5(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
         "dune_400ktyr_1p3e34_forecast": {
             "threshold_yr": E1B_DUNE_FORECAST_YR,
             "within_forecast_reach": hi < E1B_DUNE_FORECAST_YR,
+            "fully_within_forecast_reach": hi < E1B_DUNE_FORECAST_YR,
+            "overlaps_forecast_reach": lo < E1B_DUNE_FORECAST_YR,
         },
     }
 
@@ -320,7 +496,7 @@ def classify_tensor_and_axion_cdi(
     ax_status = ax_res["status"]
     if tensor_status == "EXCLUDED" or ax_status == "EXCLUDED":
         status = "EXCLUDED"
-        reason = "tensor_or_axion_cdi_excluded"
+        reason = "tensor_and_or_axion_cdi_excluded"
     elif tensor_status == "COMPATIBLE" and ax_status == "COMPATIBLE":
         status = "COMPATIBLE"
         reason = "tensor_and_axion_cdi_compatible"
@@ -339,52 +515,550 @@ def classify_tensor_and_axion_cdi(
     }
 
 
-def classify_axiverse_bhsr(
-    m_a_lo_eV: Any,
-    m_a_hi_eV: Any,
-    f_pert_lo_GeV: Any,
-    f_pert_hi_GeV: Any,
-    scope_verified: Any,
+def kerr_r_plus(spin: float) -> float:
+    """Dimensionless Kerr outer horizon radius r_+/M = 1 + sqrt(1 - a_*^2)."""
+    if not (0.0 < spin < 1.0):
+        raise ValueError(f"Kerr dimensionless spin must satisfy 0 < a_* < 1, got {spin}")
+    return 1.0 + math.sqrt(1.0 - spin * spin)
+
+
+def kerr_omega_horizon(spin: float) -> float:
+    """Dimensionless Kerr horizon angular velocity M*Omega_H = a_* / (2 * r_+)."""
+    return spin / (2.0 * kerr_r_plus(spin))
+
+
+def gravitational_alpha(m_a_eV: float, mass_Msun: float, solar_energy_eV: float) -> float:
+    """Gravitational fine-structure constant alpha = G * M * m_a / (hbar * c)."""
+    return mass_Msun * m_a_eV / solar_energy_eV
+
+
+def binary_tidal_alpha_min(
+    mass_Msun: float,
+    spin: float,
+    p_orb_days: float,
+    m_comp_Msun: float,
+    prefactor: float,
+) -> float:
+    """Minimum alpha avoiding companion tidal level mixing (2412.03655v3 Eq. 79)."""
+    return (
+        prefactor
+        * (mass_Msun ** (2.0 / 9.0))
+        * (p_orb_days ** (-2.0 / 9.0))
+        * (spin ** (-1.0 / 9.0))
+        * ((1.0 + m_comp_Msun / mass_Msun) ** (1.0 / 9.0))
+    )
+
+
+def gamma_211_sr_per_yr(
+    m_a_eV: float,
+    mass_Msun: float,
+    spin: float,
+    constants: Mapping[str, float] = AXIVERSE_7887DD4_CONSTANTS,
+) -> float:
+    """Detweiler |211> superradiant growth rate Gamma_SR in yr^-1."""
+    solar_energy_eV = float(constants["solar_gravitational_energy_eV"])
+    hbar_eV_s = float(constants["hbar_eV_s"])
+    sec_per_yr = float(constants["sec_per_julian_year"])
+    alpha = gravitational_alpha(m_a_eV, mass_Msun, solar_energy_eV)
+    r_plus = kerr_r_plus(spin)
+    gap = spin - 2.0 * alpha * r_plus
+    if gap <= 0.0:
+        return 0.0
+    rate_eV = (1.0 / 24.0) * (alpha ** 8) * m_a_eV * gap
+    return (rate_eV / hbar_eV_s) * sec_per_yr
+
+
+def f_cd_spindown_cutoff_GeV(
+    m_a_eV: float,
+    mass_Msun: float,
+    spin: float,
+    t_bh_yr: float,
+    constants: Mapping[str, float] = AXIVERSE_7887DD4_CONSTANTS,
+    rules: Mapping[str, Any] = AXIVERSE_7887DD4_BHSR_RULES,
+) -> float:
+    """Self-interaction no-spindown scale f_CD in GeV (2011.11646v2 Eq. 62)."""
+    solar_energy_eV = float(constants["solar_gravitational_energy_eV"])
+    alpha = gravitational_alpha(m_a_eV, mass_Msun, solar_energy_eV)
+    f_ref = float(rules["f_CD_reference_GeV"])
+    t_ref = float(rules["f_CD_t_ref_yr"])
+    mu_ref = float(rules["f_CD_mu_ref_eV"])
+    alpha_ref = float(rules["f_CD_alpha_ref"])
+    a_ref = float(rules["f_CD_a_ref"])
+    return (
+        f_ref
+        * ((t_ref / t_bh_yr) ** 0.5)
+        * ((mu_ref / m_a_eV) ** 0.5)
+        * ((alpha_ref / alpha) ** 2.5)
+        * ((a_ref / spin) ** 0.75)
+    )
+
+
+def map_tau_to_axion_box(
+    tau_interval: tuple[float, float],
+    prefactor_GeV_interval: tuple[float, float],
+    constants: Mapping[str, float] = AXIVERSE_7887DD4_CONSTANTS,
+) -> tuple[tuple[float, float], tuple[float, float]]:
+    """Map Type IIB divisor volume tau_a and UV scale Lambda_UV to (m_a_eV, f_a_GeV)."""
+    tau_lo, tau_hi = tau_interval
+    if tau_lo < 1.0 / math.pi:
+        raise ValueError(f"tau_a must be >= 1/pi for stretched monotonic map, got {tau_lo}")
+    lam_lo, lam_hi = prefactor_GeV_interval
+    m_pl = float(constants["reduced_planck_mass_GeV"])
+    norm = 2.0 * math.pi * math.sqrt(2.0)
+
+    f_lo = m_pl / (norm * tau_hi)
+    f_hi = m_pl / (norm * tau_lo)
+
+    m_lo_eV = ((lam_lo * lam_lo * norm * tau_hi / m_pl) * math.exp(-math.pi * tau_hi)) * 1e9
+    m_hi_eV = ((lam_hi * lam_hi * norm * tau_lo / m_pl) * math.exp(-math.pi * tau_lo)) * 1e9
+    return ((m_lo_eV, m_hi_eV), (f_lo, f_hi))
+
+
+def _bh_conservative_params(bh: Mapping[str, Any], t_sal_yr: float) -> dict[str, float]:
+    m_c = float(bh["mass_Msun"])
+    m_lo = m_c - float(bh["mass_err_minus"])
+    m_hi = m_c + float(bh["mass_err_plus"])
+    a_lo = float(bh.get("spin_lower_2sigma", bh.get("spin_lower_3sigma")))
+    t_eff = min(float(bh["age_low_yr"]), t_sal_yr)
+    t_hi = min(float(bh["age_high_yr"]), t_sal_yr)
+    p_orb = float(bh["P_orb_days"])
+    m_comp_hi = float(bh["M_comp_Msun"]) + float(bh.get("M_comp_err_plus", 0.0))
+    return {
+        "m_lo": m_lo,
+        "m_hi": m_hi,
+        "a_lo": a_lo,
+        "t_eff": t_eff,
+        "t_hi": t_hi,
+        "p_orb": p_orb,
+        "m_comp_hi": m_comp_hi,
+    }
+
+
+def _evaluate_bhsr_boxes(
+    m_lo: float,
+    m_hi: float,
+    f_lo: float,
+    f_hi: float,
+    constants: Mapping[str, float] = AXIVERSE_7887DD4_CONSTANTS,
+    rules: Mapping[str, Any] = AXIVERSE_7887DD4_BHSR_RULES,
+    catalog: Mapping[str, Mapping[str, Any]] = AXIVERSE_7887DD4_BH_CATALOG,
 ) -> dict[str, Any]:
-    """BHSR & instanton f_a filter with AMD-01 strict Python boolean scope_verified guard."""
+    t_sal = float(constants["salpeter_timescale_yr"])
+    e_sun = float(constants["solar_gravitational_energy_eV"])
+    alpha_m1_cap = float(rules["m1_perturbative_alpha_max"])
+    alpha_ext_cap = float(rules["extended_alpha_max"])
+    efold_req = float(rules["efold_requirement"])
+    bin_pref = float(rules["binary_disruption_prefactor"])
+    safety_hi = float(rules["f_CD_safety_margin_factor"])
+    quench_lo = float(rules["quenched_safety_factor_below_f_CD"])
+    a_max_cap = float(rules["a_max_physical_cap"])
+
+    excluding_bhs: list[str] = []
+    straddling_bhs: list[str] = []
+    extended_m_bhs: list[str] = []
+    quenched_thresholds: list[float] = []
+
+    for bh_name, bh in catalog.items():
+        if bh.get("role") != "conservative_day0_screen":
+            continue
+        p = _bh_conservative_params(bh, t_sal)
+        m_bh_lo, m_bh_hi = p["m_lo"], p["m_hi"]
+        a_lo = p["a_lo"]
+        t_eff = p["t_eff"]
+        alpha_sr_cap = kerr_omega_horizon(a_lo)
+
+        alpha_box_lo = gravitational_alpha(m_lo, m_bh_lo, e_sun)
+        alpha_box_hi = gravitational_alpha(m_hi, m_bh_hi, e_sun)
+        alpha_bin_lo = binary_tidal_alpha_min(
+            m_bh_lo, a_lo, p["p_orb"], p["m_comp_hi"], bin_pref
+        )
+
+        corner_efolds = [
+            gamma_211_sr_per_yr(m_c, M_c, a_lo, constants) * t_eff
+            for m_c in (m_lo, m_hi)
+            for M_c in (m_bh_lo, m_bh_hi)
+        ]
+        f_cd_worst_hi = f_cd_spindown_cutoff_GeV(
+            m_lo, m_bh_lo, a_lo, t_eff, constants, rules
+        )
+        f_cd_best_lo = f_cd_spindown_cutoff_GeV(
+            m_hi, m_bh_hi, a_max_cap, p["t_hi"], constants, rules
+        )
+        quenched_thresholds.append(quench_lo * f_cd_best_lo)
+
+        in_full_m1 = (
+            alpha_box_hi <= alpha_m1_cap
+            and alpha_box_hi < alpha_sr_cap
+            and alpha_box_lo >= alpha_bin_lo
+            and min(corner_efolds) > efold_req
+        )
+        if in_full_m1 and f_lo > safety_hi * f_cd_worst_hi:
+            excluding_bhs.append(bh_name)
+
+        alpha_bh_min_any = gravitational_alpha(m_lo, m_bh_lo, e_sun)
+        alpha_bh_max_any = gravitational_alpha(m_hi, m_bh_hi, e_sun)
+        alpha_bin_hi_any = binary_tidal_alpha_min(
+            m_bh_hi, a_max_cap, p["p_orb"], 0.0, bin_pref
+        )
+        mass_overlaps_m1 = (alpha_bh_max_any >= alpha_bin_hi_any) and (
+            alpha_bh_min_any <= min(alpha_m1_cap, alpha_sr_cap)
+        )
+        if mass_overlaps_m1 and max(corner_efolds) > efold_req and f_hi >= quench_lo * f_cd_best_lo:
+            if bh_name not in excluding_bhs:
+                straddling_bhs.append(bh_name)
+
+        if (
+            alpha_box_lo > alpha_m1_cap
+            and alpha_box_hi <= alpha_ext_cap
+            and f_lo >= float(rules["stellar_extended_f_pert_sensitivity_floor_GeV"])
+        ):
+            extended_m_bhs.append(bh_name)
+
+    if excluding_bhs:
+        return {
+            "status": RAW_7887DD4_TO_SLOT["EXCLUDED_95"],
+            "raw_7887dd4_status": "EXCLUDED_95",
+            "reason": f"Conservative m=1 BHSR exclusion by {excluding_bhs}.",
+            "excluding_bhs": excluding_bhs,
+            "sensitivity_followup_required": False,
+        }
+
+    smbh_lo, smbh_hi = [float(x) for x in rules["smbh_reference_band_eV"]]
+    st_lo, st_hi = [float(x) for x in rules["stellar_full_sensitivity_band_eV"]]
+    smbh_f_floor = float(rules["smbh_f_pert_sensitivity_floor_GeV"])
+
+    disjoint_smbh = m_hi < smbh_lo or m_lo > smbh_hi
+    disjoint_stellar = m_hi < st_lo or m_lo > st_hi
+
+    if disjoint_smbh and disjoint_stellar:
+        return {
+            "status": RAW_7887DD4_TO_SLOT["WITHIN_SCREEN"],
+            "raw_7887dd4_status": "WITHIN_SCREEN",
+            "reason": "Mass interval lies outside both SMBH and stellar BHSR bands.",
+            "sensitivity_followup_required": False,
+        }
+
+    if disjoint_smbh and quenched_thresholds and f_hi < min(quenched_thresholds):
+        return {
+            "status": RAW_7887DD4_TO_SLOT["WITHIN_SCREEN"],
+            "raw_7887dd4_status": "WITHIN_SCREEN",
+            "reason": "Deeply self-interaction quenched below 0.05 * f_CD_min across all BHs.",
+            "sensitivity_followup_required": False,
+        }
+
+    if disjoint_stellar and f_hi < smbh_f_floor:
+        return {
+            "status": RAW_7887DD4_TO_SLOT["WITHIN_SCREEN"],
+            "raw_7887dd4_status": "WITHIN_SCREEN",
+            "reason": "Below SMBH self-interaction threshold f_pert < 1e15 GeV and outside stellar band.",
+            "sensitivity_followup_required": False,
+        }
+
+    if straddling_bhs:
+        return {
+            "status": RAW_7887DD4_TO_SLOT["OPEN"],
+            "raw_7887dd4_status": "OPEN",
+            "reason": f"Interval overlaps or straddles conservative m=1 boundary for {straddling_bhs}.",
+            "straddling_bhs": straddling_bhs,
+            "sensitivity_followup_required": False,
+        }
+
+    in_smbh_band = m_lo >= smbh_lo and m_hi <= smbh_hi and f_lo >= smbh_f_floor
+    if in_smbh_band:
+        return {
+            "status": RAW_7887DD4_TO_SLOT["FLAGGED_SENSITIVITY"],
+            "raw_7887dd4_status": "FLAGGED_SENSITIVITY",
+            "reason": "Lies in SMBH sensitivity band with f_pert >= 1e15 GeV (not a Day-0 exclusion).",
+            "sensitivity_followup_required": True,
+        }
+
+    if extended_m_bhs:
+        return {
+            "status": RAW_7887DD4_TO_SLOT["FLAGGED_SENSITIVITY"],
+            "raw_7887dd4_status": "FLAGGED_SENSITIVITY",
+            "reason": f"Lies in extended m>=2 regime (0.15 < alpha <= 0.66) for {extended_m_bhs}.",
+            "extended_bhs": extended_m_bhs,
+            "sensitivity_followup_required": True,
+        }
+
+    return {
+        "status": RAW_7887DD4_TO_SLOT["OPEN"],
+        "raw_7887dd4_status": "OPEN",
+        "reason": "Straddles sensitivity band boundary or intermediate quenching margin.",
+        "sensitivity_followup_required": False,
+    }
+
+
+def classify_axiverse_bhsr(
+    m_a_lo_eV: Any = None,
+    m_a_hi_eV: Any = None,
+    f_pert_lo_GeV: Any = None,
+    f_pert_hi_GeV: Any = None,
+    scope_verified: Any = False,
+    *,
+    tau_a: Any = None,
+    instanton_prefactor_GeV: Any = None,
+) -> dict[str, Any]:
+    """BHSR & instanton f_a filter with exact 7887dd4 5-BH m=1 physics & strict bool scope guard."""
     if type(scope_verified) is not bool or scope_verified is not True:
         return {
             "status": "OPEN",
+            "raw_7887dd4_status": "OPEN",
             "reason": "scope_verified_not_true",
+            "sensitivity_followup_required": False,
         }
+
+    has_direct_mass = m_a_lo_eV is not None and m_a_hi_eV is not None
+    has_direct_f = f_pert_lo_GeV is not None and f_pert_hi_GeV is not None
+    if tau_a is not None and (not has_direct_mass or not has_direct_f):
+        if instanton_prefactor_GeV is None:
+            return {
+                "status": "OPEN",
+                "raw_7887dd4_status": "OPEN",
+                "reason": "geometry_only_tau_a_missing_instanton_prefactor",
+                "sensitivity_followup_required": False,
+            }
+        tau_iv = _parse_scalar_or_interval(tau_a, "bhsr.tau_a", positive=True)
+        lam_iv = _parse_scalar_or_interval(
+            instanton_prefactor_GeV, "bhsr.instanton_prefactor_GeV", positive=True
+        )
+        (m_lo, m_hi), (f_lo, f_hi) = map_tau_to_axion_box(tau_iv, lam_iv)
+        return _evaluate_bhsr_boxes(m_lo, m_hi, f_lo, f_hi)
 
     m_bounds = _interval_lo_hi(m_a_lo_eV, m_a_hi_eV, name="m_a_eV")
     f_bounds = _interval_lo_hi(f_pert_lo_GeV, f_pert_hi_GeV, name="f_pert_GeV")
     if m_bounds is None or f_bounds is None:
         return {
             "status": "OPEN",
+            "raw_7887dd4_status": "OPEN",
             "reason": "missing_mass_or_decay_constant_interval",
+            "sensitivity_followup_required": False,
         }
     m_lo, m_hi = m_bounds
     f_lo, f_hi = f_bounds
     assert m_hi is not None and f_hi is not None
-    if m_lo < 0.0 or f_lo < 0.0:
-        raise ValueError("BHSR mass and f_pert must be non-negative")
+    if m_lo <= 0.0 or f_lo <= 0.0:
+        raise ValueError(f"BHSR m_a_eV and f_pert_GeV must be strictly positive: m=[{m_lo},{m_hi}], f=[{f_lo},{f_hi}]")
 
+    return _evaluate_bhsr_boxes(m_lo, m_hi, f_lo, f_hi)
+
+
+def classify_axiverse_qcd_axion(cfg: Mapping[str, Any]) -> dict[str, Any]:
+    """Evaluate 7887dd4 QCD axion KSVZ NS-cooling (<=16 meV), ADMX DFSZ, and DMRadio-GUT tag."""
+    applicable = cfg.get("applicable", True)
+    if type(applicable) is not bool:
+        raise TypeError("qcd_axion.applicable must be bool")
+    if not applicable:
+        return {
+            "status": "NOT_APPLICABLE",
+            "raw_7887dd4_status": "NOT_APPLICABLE",
+            "reason": "QCD axion corridor marked not applicable.",
+            "dmradio_gut_target": False,
+        }
+    scope_verified = cfg.get("scope_verified")
+    if type(scope_verified) is not bool or scope_verified is not True or cfg.get("f_a_GeV") is None:
+        return {
+            "status": "OPEN",
+            "raw_7887dd4_status": "OPEN",
+            "reason": "Missing f_a_GeV or unverified QCD coupling scope.",
+            "dmradio_gut_target": False,
+        }
+
+    f_lo, f_hi = _parse_scalar_or_interval(cfg["f_a_GeV"], "qcd_axion.f_a_GeV", positive=True)
+    model_class = cfg.get("model_class", "")
+    qcd = AXIVERSE_7887DD4_QCD
+
+    m_base = float(qcd["m_a_at_1e12_GeV_uEV"]) * 1e-6
+    m_sig = float(qcd["m_a_sigma_total_uEV"]) * 1e-6
+    m_lo_eV = (m_base - m_sig) * (1e12 / f_hi)
+    m_hi_eV = (m_base + m_sig) * (1e12 / f_lo)
+
+    dm_lo_eV = float(qcd["dmradio_gut_forecast_band_neV"][0]) * 1e-9
+    dm_hi_eV = float(qcd["dmradio_gut_forecast_band_neV"][1]) * 1e-9
+    dmradio_target = not (m_hi_eV < dm_lo_eV or m_lo_eV > dm_hi_eV)
+
+    ksvz_limit_eV = float(qcd["ksvz_m_a_upper_95_meV"]) * 1e-3
+    admx_lo_eV = float(qcd["admx_dfsz_current_band_uEV"][0]) * 1e-6
+    admx_hi_eV = float(qcd["admx_dfsz_current_band_uEV"][1]) * 1e-6
+
+    if model_class == "KSVZ":
+        if m_lo_eV > ksvz_limit_eV:
+            raw = "EXCLUDED_95"
+            reason = "KSVZ QCD axion m_a_min exceeds 16 meV isolated NS cooling 95% bound."
+        elif m_hi_eV < ksvz_limit_eV:
+            raw = "WITHIN_SCREEN"
+            reason = "KSVZ QCD axion m_a_max lies strictly below 16 meV NS cooling 95% bound."
+        else:
+            raw = "OPEN"
+            reason = "KSVZ QCD axion mass interval straddles 16 meV NS cooling threshold."
+        return {
+            "status": RAW_7887DD4_TO_SLOT[raw],
+            "raw_7887dd4_status": raw,
+            "reason": reason,
+            "m_a_eV_box": [m_lo_eV, m_hi_eV],
+            "dmradio_gut_target": dmradio_target,
+        }
+
+    if model_class == "DFSZ":
+        dm_frac = cfg.get("local_dm_fraction")
+        if dm_frac is not None:
+            frac_lo, _ = _parse_scalar_or_interval(dm_frac, "qcd_axion.local_dm_fraction", positive=False)
+            if frac_lo >= 1.0 and m_lo_eV >= admx_lo_eV and m_hi_eV <= admx_hi_eV:
+                return {
+                    "status": RAW_7887DD4_TO_SLOT["EXCLUDED_95"],
+                    "raw_7887dd4_status": "EXCLUDED_95",
+                    "reason": "DFSZ 100% DM lies inside ADMX narrow haloscope band [2.66, 3.31] ueV.",
+                    "m_a_eV_box": [m_lo_eV, m_hi_eV],
+                    "dmradio_gut_target": dmradio_target,
+                }
+        return {
+            "status": RAW_7887DD4_TO_SLOT["OPEN"],
+            "raw_7887dd4_status": "OPEN",
+            "reason": "DFSZ cooling bound outside KSVZ-only 16 meV scope; explicit DFSZ cooling likelihood required.",
+            "m_a_eV_box": [m_lo_eV, m_hi_eV],
+            "dmradio_gut_target": dmradio_target,
+        }
+
+    return {
+        "status": RAW_7887DD4_TO_SLOT["OPEN"],
+        "raw_7887dd4_status": "OPEN",
+        "reason": f"Unsupported or unspecified QCD axion model_class {model_class!r}.",
+        "m_a_eV_box": [m_lo_eV, m_hi_eV],
+        "dmradio_gut_target": dmradio_target,
+    }
+
+
+def classify_axiverse_ula(cfg: Mapping[str, Any]) -> dict[str, Any]:
+    """Evaluate 7887dd4 ULA CMB+LSS structure corridor against Rogers et al. Table 2."""
+    applicable = cfg.get("applicable", True)
+    if type(applicable) is not bool:
+        raise TypeError("ula.applicable must be bool")
+    if not applicable:
+        return {
+            "status": "NOT_APPLICABLE",
+            "raw_7887dd4_status": "NOT_APPLICABLE",
+            "reason": "ULA corridor marked not applicable.",
+        }
+    scope_verified = cfg.get("scope_verified")
     if (
-        m_lo > BHSR_UNQUENCHED_M_LO_EV
-        and m_hi < BHSR_UNQUENCHED_M_HI_EV
-        and f_lo >= BHSR_UNQUENCHED_F_GEV
+        type(scope_verified) is not bool
+        or scope_verified is not True
+        or cfg.get("omega_a_h2") is None
+        or cfg.get("m_a_eV") is None
     ):
-        status = "EXCLUDED"
-        reason = "inside_unquenched_stellar_bhsr_band"
-    elif (
-        m_hi < BHSR_UNQUENCHED_M_LO_EV
-        or m_lo > BHSR_UNQUENCHED_M_HI_EV
-        or f_hi < BHSR_QUENCHED_SAFE_F_GEV
-    ):
-        status = "COMPATIBLE"
-        reason = "disjoint_from_bhsr_window_or_low_fa"
-    else:
-        status = "UNRESOLVED"
-        reason = "bhsr_boundary_or_quenched_overlap"
+        return {
+            "status": "OPEN",
+            "raw_7887dd4_status": "OPEN",
+            "reason": "Missing m_a_eV, omega_a_h2, or scope_verified.",
+        }
 
-    return {"status": status, "reason": reason}
+    m_val = _positive_finite(cfg["m_a_eV"], "ula.m_a_eV")
+    om_lo, om_hi = _parse_scalar_or_interval(cfg["omega_a_h2"], "ula.omega_a_h2", positive=False)
+    masses = [float(x) for x in AXIVERSE_7887DD4_ULA["masses_eV"]]
+    limits = [float(x) for x in AXIVERSE_7887DD4_ULA["planck_plus_boss_omega_a_h2_upper_95"]]
+
+    matched_idx = None
+    for idx, mass_tab in enumerate(masses):
+        if abs(m_val - mass_tab) <= 1e-9 * mass_tab:
+            matched_idx = idx
+            break
+
+    if matched_idx is None:
+        return {
+            "status": "OPEN",
+            "raw_7887dd4_status": "OPEN",
+            "reason": "ULA mass lies outside exact Rogers et al. Table 2 grid (no unverified interpolation).",
+        }
+
+    limit = limits[matched_idx]
+    caveat_1e26 = abs(masses[matched_idx] - 1e-26) <= 1e-35
+    if om_lo > limit:
+        raw = "EXCLUDED_95"
+        reason = f"Omega_a h^2 lower bound {om_lo} exceeds Planck+BOSS 95% ceiling {limit}."
+    elif om_hi < limit:
+        raw = "WITHIN_SCREEN"
+        reason = f"Omega_a h^2 upper bound {om_hi} is below Planck+BOSS 95% ceiling {limit}."
+    else:
+        raw = "OPEN"
+        reason = f"Omega_a h^2 interval straddles Planck+BOSS 95% ceiling {limit}."
+    return {
+        "status": RAW_7887DD4_TO_SLOT[raw],
+        "raw_7887dd4_status": raw,
+        "reason": reason,
+        "boss_caveat_1e26": caveat_1e26,
+    }
+
+
+def evaluate_axiverse_7887dd4_bundle(candidate: Mapping[str, Any]) -> dict[str, Any]:
+    """Evaluate full 7887dd4 (BHSR + QCD cooling + ULA) bundle and reduce to both schemas."""
+    bhsr_cfg = candidate.get("bhsr", {"applicable": False})
+    bhsr_app = bhsr_cfg.get("applicable", True)
+    if type(bhsr_app) is not bool:
+        raise TypeError("bhsr.applicable must be bool")
+    if not bhsr_app:
+        bhsr_res: dict[str, Any] = {
+            "status": "NOT_APPLICABLE",
+            "raw_7887dd4_status": "NOT_APPLICABLE",
+            "reason": "BHSR marked not applicable.",
+            "sensitivity_followup_required": False,
+        }
+    else:
+        m_raw = bhsr_cfg.get("m_a_eV")
+        f_raw = bhsr_cfg.get("f_pert_GeV")
+        m_lo, m_hi = (
+            _parse_scalar_or_interval(m_raw, "bhsr.m_a_eV", positive=True)
+            if m_raw is not None
+            else (None, None)
+        )
+        f_lo, f_hi = (
+            _parse_scalar_or_interval(f_raw, "bhsr.f_pert_GeV", positive=True)
+            if f_raw is not None
+            else (None, None)
+        )
+        bhsr_res = classify_axiverse_bhsr(
+            m_lo,
+            m_hi,
+            f_lo,
+            f_hi,
+            bhsr_cfg.get("scope_verified", False),
+            tau_a=bhsr_cfg.get("tau_a"),
+            instanton_prefactor_GeV=bhsr_cfg.get("instanton_prefactor_GeV"),
+        )
+
+    qcd_res = classify_axiverse_qcd_axion(candidate.get("qcd_axion", {"applicable": False}))
+    ula_res = classify_axiverse_ula(candidate.get("ula", {"applicable": False}))
+
+    sub_verdicts = {
+        "bhsr": bhsr_res["raw_7887dd4_status"],
+        "qcd_cooling": qcd_res["raw_7887dd4_status"],
+        "ula_structure": ula_res["raw_7887dd4_status"],
+    }
+    for key, grade in sub_verdicts.items():
+        if grade not in VALID_7887DD4_SUB_VERDICTS:
+            raise ValueError(f"Invalid sub-corridor grade {grade!r} for {key!r}")
+
+    grades = list(sub_verdicts.values())
+    applicable = [g for g in grades if g != "NOT_APPLICABLE"]
+    if "EXCLUDED_95" in grades:
+        raw_overall = "EXCLUDED"
+    elif "OPEN" in grades or not applicable:
+        raw_overall = "OPEN"
+    elif "FLAGGED_SENSITIVITY" in applicable:
+        raw_overall = "FLAGGED_FOR_FOLLOWUP"
+    elif all(g == "WITHIN_SCREEN" for g in applicable):
+        raw_overall = "SURVIVES_DAY0"
+    else:
+        raw_overall = "OPEN"
+
+    return {
+        "status": RAW_7887DD4_OVERALL_TO_SLOT[raw_overall],
+        "raw_7887dd4_overall_status": raw_overall,
+        "sub_verdicts": sub_verdicts,
+        "bhsr": bhsr_res,
+        "qcd_cooling": qcd_res,
+        "ula_structure": ula_res,
+        "dmradio_gut_target": bool(qcd_res.get("dmradio_gut_target", False)),
+    }
 
 
 def classify_thermal_dneff(dneff_lo: Any, dneff_hi: Any) -> dict[str, Any]:
@@ -474,9 +1148,14 @@ def classify_short_range_gravity(
     """Lee et al. 2020 exact 2D box [1, inf) x (38.6, 100] um under single-Yukawa match."""
     a_bounds = _interval_lo_hi(alpha_lo, alpha_hi, name="short_range_alpha")
     l_bounds = _interval_lo_hi(lam_lo_um, lam_hi_um, name="short_range_lambda_um")
+    if l_bounds is not None and l_bounds[0] <= 0.0:
+        raise ValueError(f"short_range_lambda_um must be strictly positive: [{l_bounds[0]}, {l_bounds[1]}]")
+
     if (
-        matched_single_yukawa is not True
+        type(matched_single_yukawa) is not bool
+        or matched_single_yukawa is not True
         or construction != LEE_CONSTRUCTION_ID
+        or type(harmonics_complete) is not bool
         or harmonics_complete is not True
         or a_bounds is None
         or l_bounds is None
@@ -489,8 +1168,12 @@ def classify_short_range_gravity(
     a_lo, a_hi = a_bounds
     l_lo, l_hi = l_bounds
     assert a_hi is not None and l_hi is not None
-    if l_lo < 0.0:
-        raise ValueError(f"short_range_lambda_um cannot be negative: [{l_lo}, {l_hi}]")
+
+    if a_lo <= 0.0:
+        return {
+            "status": "TEMPLATE_CHECK_REQUIRED",
+            "reason": "non_positive_or_sign_uncertain_alpha_outside_attractive_scope",
+        }
 
     contained = (
         a_lo >= LEE_ALPHA_MIN
@@ -520,8 +1203,15 @@ def classify_short_range_gravity(
     }
 
 
-def aggregate_candidate(corridor_results: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
+def aggregate_candidate(
+    corridor_results: Mapping[str, Mapping[str, Any]],
+    *,
+    vacuum_stabilized_and_derived: bool = False,
+) -> dict[str, Any]:
     """Conjunctive fail-closed aggregator across all 7 required Link 4 corridors."""
+    if type(vacuum_stabilized_and_derived) is not bool:
+        raise TypeError("vacuum_stabilized_and_derived must be bool")
+
     missing = [cid for cid in CORRIDOR_IDS if cid not in corridor_results]
     extra = [cid for cid in corridor_results if cid not in CORRIDOR_IDS]
     if missing or extra:
@@ -532,11 +1222,13 @@ def aggregate_candidate(corridor_results: Mapping[str, Mapping[str, Any]]) -> di
         entry = corridor_results[cid]
         if not isinstance(entry, Mapping):
             raise TypeError(f"Corridor {cid!r} result must be Mapping")
-        if entry.get("required") is False:
-            raise ValueError(f"Corridor {cid!r} may not opt out via required=False")
+        if "required" in entry and (type(entry["required"]) is not bool or entry["required"] is not True):
+            raise ValueError(f"Corridor {cid!r} may not opt out or weaken required={entry['required']!r}")
         st = entry.get("status")
         if st not in SLOT_STATUSES:
             raise ValueError(f"Unsupported status {st!r} in corridor {cid!r}")
+        if st not in ALLOWED_STATUSES_BY_CORRIDOR[cid]:
+            raise ValueError(f"Disallowed status {st!r} for corridor {cid!r}")
         statuses[cid] = st
 
     if "EXCLUDED" in statuses.values():
@@ -550,9 +1242,24 @@ def aggregate_candidate(corridor_results: Mapping[str, Mapping[str, Any]]) -> di
         st: sum(1 for val in statuses.values() if val == st)
         for st in SLOT_STATUSES
     }
+    has_open_or_unresolved_slots = any(
+        st in ("OPEN", "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW", "TEMPLATE_CHECK_REQUIRED", "UNRESOLVED")
+        for st in statuses.values()
+    )
+    all_six_non_gravity_compatible = all(
+        statuses[cid] == "COMPATIBLE" for cid in CORRIDOR_IDS if cid != "short_range_gravity_2d_box"
+    )
+    bounded_gravity_only_blocker = (
+        all_six_non_gravity_compatible
+        and statuses["short_range_gravity_2d_box"] == "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW"
+    )
+    gate_5_open = not (vacuum_stabilized_and_derived is True and agg == "SURVIVES_DAY0")
     return {
         "aggregate_status": agg,
         "corridor_statuses": statuses,
         "status_counts": status_counts,
-        "gate_5_open": any(st in ("OPEN", "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW", "TEMPLATE_CHECK_REQUIRED", "UNRESOLVED") for st in statuses.values()),
+        "has_open_or_unresolved_slots": has_open_or_unresolved_slots,
+        "all_six_non_gravity_compatible": all_six_non_gravity_compatible,
+        "bounded_gravity_only_blocker": bounded_gravity_only_blocker,
+        "gate_5_open": gate_5_open,
     }
