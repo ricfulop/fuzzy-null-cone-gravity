@@ -53,12 +53,12 @@
     },
     "axion_cdi": {
       "pivot_Mpc_inv": 0.05,
-      "current_beta_iso_upper_limit": 0.038,
+      "current_beta_iso_upper_limit": 0.0245,
       "current_confidence_level": 0.95,
       "spectrum": "scale-invariant n_II=1",
       "correlation": "uncorrelated with the adiabatic mode",
       "species": "cold-dark-matter isocurvature",
-      "notes": "A 2026 Planck+ACT/SPT analysis reports beta_iso(k=0.05)<0.0245 for its fixed n_II=1 Planck case and does not find tighter fixed-tilt amplitude bounds from the combined datasets. Freeze 0.038 as the conservative generic threshold; a candidate-specific likelihood may use the more restrictive 0.0245 only if its spectrum and likelihood match that analysis."
+      "notes": "The frozen threshold is the strict 95% Planck limit beta_iso(k=0.05)<0.0245 for fixed n_II=1 reported in a 2026 Planck/ACT/SPT analysis. The same analysis reports 0.0336 with Planck+ACT and 0.0262 with Planck+SPT; combined data do not improve this fixed-tilt amplitude bound. The older generic scale-invariant CDI benchmark is 0.038; it is not substituted for the more specific n_II=1 limit."
     },
     "scalar_amplitude": {
       "A_s": 2.1e-9,
@@ -81,8 +81,8 @@
       "UNDECIDED": "The prediction interval crosses the threshold, or the pivot/spectrum/uncertainty is missing."
     },
     "axion_cdi_current": {
-      "EXCLUDED": "The candidate's computed beta_iso(k=0.05) lower envelope exceeds 0.038 under the frozen spectrum, species, correlation, and PQ-history assumptions.",
-      "SURVIVES_CURRENT": "The complete computed beta_iso upper envelope is at or below 0.038 under those assumptions.",
+      "EXCLUDED": "The candidate's computed beta_iso(k=0.05) lower envelope exceeds 0.0245 under the frozen spectrum, species, correlation, and PQ-history assumptions.",
+      "SURVIVES_CURRENT": "The complete computed beta_iso upper envelope is at or below 0.0245 under those assumptions.",
       "UNDECIDED": "Any required abundance response, f_I, misalignment, axion fraction, PQ history, spectral tilt, correlation, transfer function, or uncertainty is missing or outside the frozen likelihood class."
     },
     "future_reach": "Report detectable/reachable only against a named forecast sensitivity; do not convert a forecast into a present-day pass or exclusion.",
