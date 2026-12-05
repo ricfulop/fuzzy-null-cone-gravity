@@ -67,3 +67,20 @@ support-truncated, a separate tail argument is needed.
 The supplied fixture has six synthetic angles. The earlier density-of-states
 benchmark retained estimator outputs. Its tilted samples cannot be pooled by
 this exporter or recovered as raw per-bin block records.
+
+## Spark guard for a future tracked single-process CPU run
+
+Use the saved IP `100.76.107.42` as the tracked SSH target. Put
+`python3 -B spark_memory_guard.py --estimated-peak-rss-mib N --threads T -- COMMAND`
+inside that run's committed entry point, where `N` is the workload's
+documented peak estimate in MiB and `T` is at most 16. The wrapper checks for
+`spark-0808` on Linux aarch64, reads Linux `MemAvailable`, and exits 75 before
+starting the workload if less than twice the estimate is available. It
+records the one-minute host load and sets the common thread limits in the
+child environment. The workload must honor its thread setting, and the
+tracked scheduler still enforces one heavy job per track.
+
+The wrapper records the peak child RSS in KiB. This metric covers a
+single-process CPU workload, including its threads. A GPU or multi-process
+workload needs its own peak-memory accounting. The memory check is a
+preflight snapshot. It does not reserve memory on the shared host.
