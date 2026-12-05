@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.1",
+  "track": "Wave 25 E1a dimension-6 gauge-mediated proton decay",
+  "status": "FROZEN_BEFORE_REPRODUCTION",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "supersedes": "design_gate_broad_superseded.json; the Director split p→e+π0 dimension-6 gauge mediation (E1a) from p→ν̄K+ dimension-5/RPV (E1b)",
+  "goal": "Build the p→e+π0 gauge-mediated lifetime and unification-scale corridor using explicit model Wilson coefficients, lattice hadronic inputs, running, and exposure-scoped experimental limits. A generic lifetime corridor is a Day-0 intake filter only and earns no Link 4 credit without an actual stabilized vacuum and derived EFT prediction.",
+  "scope": {
+    "included": [
+      "tree-level dimension-6 heavy gauge-boson exchange contributing to p→e+π0",
+      "Super-Kamiokande observed bound and Hyper-Kamiokande projected sensitivities for the same partial-lifetime normalization",
+      "mapping between mediator mass M_X, unified coupling, flavor amplitudes, running, and the experimentally bounded partial lifetime",
+      "distinction between the gauge-boson mass M_X and the coupling-unification scale M_U, with M_X/M_U supplied by the model's threshold spectrum"
+    ],
+    "excluded": [
+      "dimension-5 color-triplet exchange and R-parity-violating p→ν̄K+ amplitudes (E1b)",
+      "using operator allowance alone as a rate-level exclusion",
+      "treating an experiment sensitivity as a deterministic exclusion",
+      "assuming M_X equals M_U without a threshold calculation"
+    ]
+  },
+  "experimental_inputs": [
+    {
+      "channel": "p_to_e_pi0",
+      "partial_lifetime_convention": "tau/B, equivalently inverse partial width",
+      "observed_90cl_lower_limit_years": 2.4e34,
+      "source": "Super-Kamiokande I-IV; 450 kton·years; Phys. Rev. D 102 (2020) 112011; DOI 10.1103/PhysRevD.102.112011"
+    },
+    {
+      "channel": "p_to_e_pi0",
+      "projected_90cl_sensitivity_years": 7.8e34,
+      "exposure_mton_years": 1.9,
+      "runtime_years": 10,
+      "configuration": "one-tank Hyper-K design benchmark",
+      "source": "Hyper-Kamiokande Design Report, arXiv:1805.04163, Table I and nucleon-decay analysis"
+    },
+    {
+      "channel": "p_to_e_pi0",
+      "projected_sensitivity_years": 1.0e35,
+      "exposure_mton_years": 3.8,
+      "runtime_years": 20,
+      "confidence_label": "sensitivity projection; confidence convention follows cited figure, not a new uniform-limit claim",
+      "source": "Hyper-Kamiokande Snowmass White Paper, arXiv:2203.02029"
+    }
+  ],
+  "rate_model": {
+    "operator_convention": "C_I(M_had) = g_GUT^2 × R_I × F_I / M_X^2, where R_I is the stated running/matching factor and F_I is the stated flavor factor; all coefficients and phases must be retained coherently",
+    "width_equation": "Gamma(p→e+pi0) = m_p/(32*pi) * (1 - m_pi^2/m_p^2)^2 * abs(sum_I C_I(M_had)*W_I(M_had))^2 for a massless final positron",
+    "power_law_at_fixed_inputs": "Gamma ∝ alpha_GUT^2 / M_X^4; tau/B ∝ M_X^4 * (alpha_GUT_inverse)^2",
+    "hadronic_input": "Use a cited lattice form factor W_I with renormalization scheme, scale, chirality, and covariance; do not substitute a generic alpha_H for W_I without an explicit convention map.",
+    "normalization_policy": "Do not impose a universal tau_ref(M_X, alpha_GUT) number. Any benchmark normalization must be reconstructed from the named Wilson-coefficient, running, flavor, and lattice inputs, with its assumptions and uncertainties serialized."
+  },
+  "conditional_scale_gain": {
+    "formula": "At fixed unified coupling and fixed coherent hadronic/running/flavor amplitude, the mass threshold scales as the fourth root of the partial-lifetime threshold.",
+    "hyperk_10y_1_9mton_years_mass_threshold_over_current": 1.3426748071413253,
+    "hyperk_20y_3_8mton_years_mass_threshold_over_current": 1.4287202148493998,
+    "scope": "These ratios compare projected sensitivities with the current Super-K bound; they are not absolute M_X or M_U values and do not include threshold or amplitude uncertainty."
+  },
+  "classification": {
+    "already_excluded": "model-predicted tau/B(p→e+pi0) is strictly below the observed Super-K lower limit under the same convention and the complete amplitude envelope",
+    "within_forecast_corridor": "prediction is above the observed limit and at or below an exposure-specific Hyper-K sensitivity; report as forecast-testable, not guaranteed-excluded",
+    "beyond_reference_forecast": "prediction exceeds the stated Hyper-K sensitivity scenario",
+    "incomplete": "the named vacuum, stabilized spectrum, M_X/M_U threshold relation, flavor matrices, coherent dimension-6 Wilson coefficients, running, lattice form factors, or their uncertainties are missing"
+  },
+  "required_model_inputs_before_classification": [
+    "named compact vacuum with stabilized moduli and complete threshold spectrum",
+    "two-loop gauge-coupling matching with the unification scale M_U and coupling alpha_GUT",
+    "heavy gauge-boson masses and a derived M_X/M_U relation",
+    "all dimension-6 gauge-mediated Wilson coefficients for p→e+pi0, including flavor rotations and interference phases",
+    "short-distance and long-distance running to the lattice operator scheme and scale",
+    "lattice form factors and covariance for every contributing chirality/operator",
+    "partial lifetime and uncertainty envelope in the same tau/B convention as the experiment"
+  ],
+  "reachability_control": {
+    "synthetic_partial_lifetimes_years": [
+      1.0e34,
+      5.0e34,
+      2.0e35
+    ],
+    "expected_classes": [
+      "already_excluded",
+      "within_forecast_corridor",
+      "beyond_reference_forecast"
+    ],
+    "note": "These are classifier fixtures, not physical GUT predictions."
+  },
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "no_gpu": true,
+    "no_paper_folder_edits": true,
+    "no_runs_until_this_gate_is_committed": true,
+    "no_cross_lane_p_to_nu_K_or_dimension5_work": true,
+    "no_git_push_or_pull_request": true
+  },
+  "freeze_date": "2026-12-04"
+}
