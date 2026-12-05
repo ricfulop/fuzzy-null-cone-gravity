@@ -1,10 +1,34 @@
 {
  "baseline_ok": true,
+ "classifier_ok": true,
  "controls": {
+  "5404_double_pi_bhmrv": {
+   "check_rc": 0,
+   "detected": false,
+   "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "TAIL_IR",
+   "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
+   "write_rc": 0
+  },
   "5426_K4_deleted": {
    "check_rc": 0,
    "detected": false,
    "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "F03",
+   "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
+   "write_rc": 0
+  },
+  "5426_K_tot_ub_999": {
+   "check_rc": 0,
+   "detected": false,
+   "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "F03",
    "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
    "write_rc": 0
   },
@@ -12,6 +36,19 @@
    "check_rc": 0,
    "detected": false,
    "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "F03",
+   "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
+   "write_rc": 0
+  },
+  "5437_double_pi_btilde_bhmrv": {
+   "check_rc": 0,
+   "detected": false,
+   "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "TAIL_IR",
    "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
    "write_rc": 0
   },
@@ -19,6 +56,9 @@
    "check_rc": 0,
    "detected": false,
    "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "F03",
    "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
    "write_rc": 0
   },
@@ -26,6 +66,9 @@
    "check_rc": 0,
    "detected": false,
    "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "F03",
    "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
    "write_rc": 0
   },
@@ -33,6 +76,19 @@
    "check_rc": 0,
    "detected": false,
    "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "F03",
+   "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
+   "write_rc": 0
+  },
+  "5456_pi_ig2_B_cut_1000": {
+   "check_rc": 0,
+   "detected": false,
+   "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "F03",
    "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
    "write_rc": 0
   },
@@ -40,6 +96,9 @@
    "check_rc": 0,
    "detected": false,
    "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "F03",
    "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
    "write_rc": 0
   },
@@ -47,6 +106,9 @@
    "check_rc": 0,
    "detected": false,
    "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "F03",
    "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
    "write_rc": 0
   },
@@ -54,6 +116,9 @@
    "check_rc": 0,
    "detected": false,
    "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "baseline",
    "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
    "write_rc": 0
   },
@@ -61,19 +126,66 @@
    "check_rc": 0,
    "detected": false,
    "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "F03",
    "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
    "write_rc": 0
+  },
+  "p5b_tail_c0_eff_x10_pi": {
+   "check_rc": 0,
+   "detected": false,
+   "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "TAIL_IR",
+   "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
+   "write_rc": 0
+  },
+  "pos_custody_design_gate_tamper": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"design_gate.json modified! got {gate_sha}, expected {FROZEN_DESIGN_GATE_SHA256}\")",
+    "ValueError: design_gate.json modified! got 83066111729ecf0771bdea8bebffdb5a4f1453a52832dd954832a6644ad61c45, expected b7557c59ab727b2abb35a799440488c4e57c58af48e49a90490a2cf71bb8cf94"
+   ],
+   "failure_class": "custody_digest",
+   "failure_stage": "write_handoff",
+   "group": "POSITIVE",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "pos_evidence_string_flag": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"Expected native bool for {ctx}, got {type(val).__name__}: {val!r}\")",
+    "ValueError: Expected native bool for e2.pi/2.t3_ig1_certified, got str: 'false'"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "POSITIVE",
+   "verdict": null,
+   "write_rc": 1
   }
  },
  "f03_closed": false,
- "schema": "wave25_XA1_ex2_audit_p5c_v1",
+ "schema": "wave25_XA1_ex2_audit_p5c_v2",
+ "tail_ir_closed": false,
+ "tail_ir_undetected": [
+  "5404_double_pi_bhmrv",
+  "5437_double_pi_btilde_bhmrv",
+  "p5b_tail_c0_eff_x10_pi"
+ ],
  "target_commit": "6503cf13",
  "undetected": [
   "5426_K4_deleted",
+  "5426_K_tot_ub_999",
   "5426_K_tot_ub_zero",
   "5440_B_cut_501",
   "5447_x0_one_fifth",
   "5456_B_cut_1000",
+  "5456_pi_ig2_B_cut_1000",
   "5462_L_cut_199",
   "5462_L_cut_true",
   "p5b_certified_C_J1_ub_0p1"
