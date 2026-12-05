@@ -101,7 +101,7 @@ def test_m4_contract_and_live_input_mutations(tmp_path):
     m4 = json.loads((RESULTS_DIR / "m4_results.json").read_text(encoding="utf-8"))
     assert verdict.grade_m4(m4)["grade"] == "CERTIFIED"
     assert m4["mismatched_count"] == 0 and m4["crashed_count"] == 0
-    assert m4["case_count"] == 24
+    assert m4["case_count"] == 25
 
     m3_sha = hashlib.sha256((RESULTS_DIR / "m3_results.json").read_bytes()).hexdigest()
     m3_enc = {"artifact_path": "results/m3_results.json", "artifact_sha256": m3_sha}
@@ -249,6 +249,38 @@ def test_m4_contract_and_live_input_mutations(tmp_path):
     assert c5sm.evaluate_erratum60_registry(reg_txt_zero, artifact_root=tmp_path)["link1_global_verdict"] == "LINK1-CONDITIONAL"
     assert c5sm.evaluate_erratum60_registry(reg_txt_real, artifact_root=tmp_path)["link1_global_verdict"] == "LINK1-CONDITIONAL"
     assert c5sm.evaluate_erratum60_registry(reg_real, artifact_root=tmp_path)["link1_global_verdict"] == "LINK1-PASS"
+
+    # Krypton #1089 residual check 1: verdict="UNCERTIFIED" (substring trap!) MUST reject!
+    uncert_rel = "slot_1_uncertified.json"
+    uncert_raw = json.dumps(
+        {"erratum60_role": c5sm.REQUIRED_ERRATUM60_ROLES[0], "approval_status": "APPROVED", "verdict": "UNCERTIFIED"},
+        sort_keys=True,
+    ).encode("utf-8")
+    (tmp_path / uncert_rel).write_bytes(uncert_raw)
+    subprocess.run(["git", "-C", str(tmp_path), "add", uncert_rel], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-q", "-m", "add uncertified role"], check=True)
+    head2 = subprocess.run(["git", "-C", str(tmp_path), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    reg_uncert = deepcopy(reg_real)
+    reg_uncert[c5sm.REQUIRED_ERRATUM60_ROLES[0]] = {
+        "status": "APPROVED",
+        "sha256": hashlib.sha256(uncert_raw).hexdigest(),
+        "artifact_path": uncert_rel,
+        "commit": head2,
+    }
+    res_uncert = c5sm.evaluate_erratum60_registry(reg_uncert, artifact_root=tmp_path)
+    assert res_uncert["link1_global_verdict"] == "LINK1-CONDITIONAL" and res_uncert["approved_count"] == 6
+
+    # Krypton #1089 residual check 2: default M3 allowlist is pinned to audited constant (appending newline rejects!)
+    assert c5sm._default_trusted_enclosure_digests() == frozenset({c5sm.PINNED_AUDITED_M3_RESULTS_SHA256})
+    m3_nl = (RESULTS_DIR / "m3_results.json").read_bytes() + b"\n"
+    (tmp_path / "m3_nl.json").write_bytes(m3_nl)
+    mut12_nl = deepcopy(base)
+    mut12_nl["m_ir_control"]["positivity_enclosure"] = {
+        "artifact_path": "m3_nl.json",
+        "artifact_sha256": hashlib.sha256(m3_nl).hexdigest(),
+    }
+    assert c5sm.classify_sm_submission(mut12_nl, artifact_root=tmp_path)["code"] == "UNTRUSTED-ENCLOSURE-ARTIFACT"
+
     # Tamper one file on disk -> drops back to LINK1-CONDITIONAL!
     (tmp_path / "slot_1_sm_light_spectrum.json").write_bytes(b"tampered")
     assert c5sm.evaluate_erratum60_registry(reg_real, artifact_root=tmp_path)["link1_global_verdict"] == "LINK1-CONDITIONAL"

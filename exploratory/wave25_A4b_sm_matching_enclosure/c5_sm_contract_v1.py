@@ -321,12 +321,12 @@ def _verify_artifact_file(
     return None, "file_not_found"
 
 
+PINNED_AUDITED_M3_RESULTS_SHA256 = "36ddc52bbd9ecd060192eb0191112128fedbf28de1bfaf4088c59a9c9a8f420b"
+
+
 def _default_trusted_enclosure_digests() -> frozenset[str]:
-    """Verifier-owned trusted M3 enclosure SHA-256 allowlist (pinned to local audited M3 artifact)."""
-    m3_file = RESULTS_DIR / "m3_results.json"
-    if m3_file.is_file():
-        return frozenset({hashlib.sha256(m3_file.read_bytes()).hexdigest()})
-    return frozenset()
+    """Verifier-owned trusted M3 enclosure SHA-256 allowlist pinned to audited constant (never computed from live disk bytes)."""
+    return frozenset({PINNED_AUDITED_M3_RESULTS_SHA256})
 
 
 def _check_enclosure_artifact_0_to_10_and_pair(
@@ -662,8 +662,27 @@ def classify_sm_submission(
         return _verdict("INVALID", "EXCEPTION-CAUGHT", f"{type(exc).__name__}: {exc}")
 
 
+_COMMON_EXACT_PASSING_VERDICTS = frozenset({
+    "CERTIFIED",
+    "CERTIFIED-PASS",
+    "VERIFIED_PASS",
+    "PASS",
+    "APPROVED",
+})
+
+ALLOWED_PASSING_VERDICTS_BY_ROLE: dict[str, frozenset[str]] = {
+    "sm_light_spectrum": _COMMON_EXACT_PASSING_VERDICTS | frozenset({"A4B-CERTIFIED-SM-MATCHING"}),
+    "hgamma_dispersive_boxes": _COMMON_EXACT_PASSING_VERDICTS | frozenset({"RTAIL-ALLSPIN-CERTIFIED", "RTAIL_UNCONDITIONAL_CERTIFIED"}),
+    "graviton_photon_boxes": _COMMON_EXACT_PASSING_VERDICTS | frozenset({"PASS-SM-CONTRACT"}),
+    "graviton_fermion_boxes": _COMMON_EXACT_PASSING_VERDICTS | frozenset({"A3F_CERTIFIED_DISPERSIVE"}),
+    "finite_transfer_matching_enclosure": _COMMON_EXACT_PASSING_VERDICTS | frozenset({"A4B-CERTIFIED-SM-MATCHING", "L1D-CERTIFIED-T6-SLICE"}),
+    "common_cross_channel_certificate": _COMMON_EXACT_PASSING_VERDICTS | frozenset({"PASS-SM-CONTRACT"}),
+    "nonlinear_dd_crossing_check": _COMMON_EXACT_PASSING_VERDICTS | frozenset({"A2C-CERTIFIED-CONTINUUM"}),
+}
+
+
 def _validate_role_approval_payload(raw_bytes: bytes, expected_role: str) -> tuple[bool, str]:
-    """Validate that a role artifact is strict RFC-8259 JSON explicitly bound to expected_role."""
+    """Validate that a role artifact is strict RFC-8259 JSON explicitly bound to expected_role with an exact passing verdict."""
     try:
         obj = json.loads(
             raw_bytes.decode("utf-8"),
@@ -678,13 +697,11 @@ def _validate_role_approval_payload(raw_bytes: bytes, expected_role: str) -> tup
     if obj.get("approval_status") != "APPROVED":
         return False, "payload_not_approved"
     verdict_s = obj.get("verdict")
-    if not isinstance(verdict_s, str) or not verdict_s.strip():
+    if not isinstance(verdict_s, str):
         return False, "payload_missing_verdict"
-    v_up = verdict_s.upper()
-    if any(bad in v_up for bad in ("FAIL", "REJECT", "OPEN", "CONDITIONAL", "OBSTRUCT", "INCOMPLETE")):
-        return False, "payload_verdict_not_passing"
-    if not any(good in v_up for good in ("CERTIFIED", "PASS", "APPROVED")):
-        return False, "payload_verdict_not_passing"
+    allowed = ALLOWED_PASSING_VERDICTS_BY_ROLE.get(expected_role, _COMMON_EXACT_PASSING_VERDICTS)
+    if verdict_s not in allowed:
+        return False, "payload_verdict_not_exact_passing"
     return True, "ok"
 
 
@@ -1124,6 +1141,20 @@ def run_m4() -> dict:
             txt_reg_real[role] = {"status": "APPROVED", "sha256": t_sha, "artifact_path": t_rel, "commit": ""}
             synth_reg[role] = {"status": "APPROVED", "sha256": j_sha, "artifact_path": j_rel, "commit": ""}
 
+        # R07 (Krypton #1089): 7 committed role-bound JSONs where one role has verdict="UNCERTIFIED" -> LINK1-CONDITIONAL!
+        uncert_rel = "role_1_uncertified.json"
+        uncert_bytes = json.dumps(
+            {
+                "erratum60_role": REQUIRED_ERRATUM60_ROLES[0],
+                "approval_status": "APPROVED",
+                "verdict": "UNCERTIFIED",
+                "slot": 1,
+            },
+            sort_keys=True,
+        ).encode("utf-8")
+        (td_root / uncert_rel).write_bytes(uncert_bytes)
+        uncert_sha = hashlib.sha256(uncert_bytes).hexdigest()
+
         subprocess.run(["git", "-C", str(td_root), "add", "."], check=True)
         subprocess.run(["git", "-C", str(td_root), "commit", "-q", "-m", "ephemeral 7-role fixture"], check=True)
         real_commit = subprocess.run(
@@ -1133,10 +1164,20 @@ def run_m4() -> dict:
             txt_reg_real[role]["commit"] = real_commit
             synth_reg[role]["commit"] = real_commit
 
+        uncert_reg = {r: dict(v) for r, v in synth_reg.items()}
+        uncert_reg[REQUIRED_ERRATUM60_ROLES[0]] = {
+            "status": "APPROVED",
+            "sha256": uncert_sha,
+            "artifact_path": uncert_rel,
+            "commit": real_commit,
+        }
+
         # R05 (Krypton #881): 7 distinct unrelated text files + commit '0000000' -> LINK1-CONDITIONAL
         r05 = evaluate_erratum60_registry(txt_reg_zero, artifact_root=td_root, verify_files=True, verify_git_commits=True)
         # R06 (Krypton #881): 7 distinct unrelated text files WITH real git commit -> STILL LINK1-CONDITIONAL!
         r06 = evaluate_erratum60_registry(txt_reg_real, artifact_root=td_root, verify_files=True, verify_git_commits=True)
+        # R07 (Krypton #1089): one role has verdict="UNCERTIFIED" (substring trap) -> LINK1-CONDITIONAL (6/7)!
+        r07 = evaluate_erratum60_registry(uncert_reg, artifact_root=td_root, verify_files=True, verify_git_commits=True)
         # R04: 7 distinct committed role-bound JSON artifacts -> LINK1-PASS!
         synth_reg_eval = evaluate_erratum60_registry(synth_reg, artifact_root=td_root, verify_files=True, verify_git_commits=True)
 
@@ -1163,19 +1204,36 @@ def run_m4() -> dict:
             c_stub, artifact_root=td_root, trusted_enclosure_sha256={stub_sha}
         )
 
+        # Also run A19 (Krypton #1089 appended-newline copy of m3_results.json rejected by pinned constant allowlist)!
+        m3_plus_nl = (RESULTS_DIR / "m3_results.json").read_bytes() + b"\n"
+        (td_root / "m3_newline_tamper.json").write_bytes(m3_plus_nl)
+        m3_nl_sha = hashlib.sha256(m3_plus_nl).hexdigest()
+        c_nl = json.loads(json.dumps(valid_m_eq_m))
+        c_nl["m_ir_control"] = {
+            "m_IR_over_M": "1/1000000",
+            "c1": "281/10",
+            "b_max": "4000",
+            "positivity_enclosure": {"artifact_path": "m3_newline_tamper.json", "artifact_sha256": m3_nl_sha},
+            "all_b_unconditional_positivity_claimed": False,
+        }
+        got_m3_nl = classify_sm_submission(c_nl, artifact_root=td_root)
+
     assert r05["link1_global_verdict"] == "LINK1-CONDITIONAL" and r05["approved_count"] == 0
     assert r06["link1_global_verdict"] == "LINK1-CONDITIONAL" and r06["approved_count"] == 0
+    assert r07["link1_global_verdict"] == "LINK1-CONDITIONAL" and r07["approved_count"] == 6
     assert synth_reg_eval["link1_global_verdict"] == "LINK1-PASS" and synth_reg_eval["approved_count"] == 7
     assert got_stub_untrusted["status"] == "REJECT" and got_stub_untrusted["code"] == "UNTRUSTED-ENCLOSURE-ARTIFACT"
     assert got_stub_even_allowlisted["status"] == "REJECT" and got_stub_even_allowlisted["code"] == "UNVERIFIED-ENCLOSURE-ARTIFACT"
+    assert got_m3_nl["status"] == "REJECT" and got_m3_nl["code"] == "UNTRUSTED-ENCLOSURE-ARTIFACT"
 
-    # Append A18 self-hashed stub check to case_results cleanly!
+    # Append A18 & A19 trust-boundary checks to case_results cleanly!
     a18_ok = (
         got_stub_untrusted["status"] == "REJECT"
         and got_stub_untrusted["code"] == "UNTRUSTED-ENCLOSURE-ARTIFACT"
         and got_stub_even_allowlisted["status"] == "REJECT"
         and got_stub_even_allowlisted["code"] == "UNVERIFIED-ENCLOSURE-ARTIFACT"
     )
+    a19_ok = got_m3_nl["status"] == "REJECT" and got_m3_nl["code"] == "UNTRUSTED-ENCLOSURE-ARTIFACT"
     case_results.append({
         "case_id": "A18_krypton_881_self_hashed_stub_enclosure",
         "expected": ["REJECT", "UNTRUSTED-ENCLOSURE-ARTIFACT"],
@@ -1184,7 +1242,15 @@ def run_m4() -> dict:
         "even_if_allowlisted": [got_stub_even_allowlisted["status"], got_stub_even_allowlisted["code"]],
         "matched": a18_ok,
     })
+    case_results.append({
+        "case_id": "A19_krypton_1089_m3_newline_append_rejected",
+        "expected": ["REJECT", "UNTRUSTED-ENCLOSURE-ARTIFACT"],
+        "got": [got_m3_nl["status"], got_m3_nl["code"]],
+        "reason": got_m3_nl["reason"],
+        "matched": a19_ok,
+    })
     by_id["A18_krypton_881_self_hashed_stub_enclosure"] = a18_ok
+    by_id["A19_krypton_1089_m3_newline_append_rejected"] = a19_ok
 
     registry_controls_ok = (
         prod_reg_eval["link1_global_verdict"] == "LINK1-CONDITIONAL"
@@ -1193,11 +1259,13 @@ def run_m4() -> dict:
         and r03["link1_global_verdict"] == "LINK1-CONDITIONAL"
         and r05["link1_global_verdict"] == "LINK1-CONDITIONAL"
         and r06["link1_global_verdict"] == "LINK1-CONDITIONAL"
+        and r07["link1_global_verdict"] == "LINK1-CONDITIONAL"
         and synth_reg_eval["link1_global_verdict"] == "LINK1-PASS"
     )
 
     result = {
-        "schema": "wave25-a4b-m4/v2.1",
+        "schema": "wave25-a4b-m4/v2.2",
+        "pinned_audited_m3_results_sha256": PINNED_AUDITED_M3_RESULTS_SHA256,
         "upstream_provenance_verified": upstream,
         "case_count": len(case_results),
         "mismatched_count": mismatched,
@@ -1211,6 +1279,7 @@ def run_m4() -> dict:
             "R04_verified_7role_git_repo_reachability": synth_reg_eval["link1_global_verdict"],
             "R05_unrelated_text_files_and_zero_commit": r05["link1_global_verdict"],
             "R06_unrelated_text_files_real_git_commit": r06["link1_global_verdict"],
+            "R07_uncertified_verdict_substring_rejected": r07["link1_global_verdict"],
         },
         "synthetic_approved_registry_reachability": synth_reg_eval,
         "missing_w_returns_hold": by_id["A01_missing_w_boson"] and by_id["A02_w_boson_missing_dh_beta"],
@@ -1231,6 +1300,7 @@ def run_m4() -> dict:
                 and by_id["A16_krypton_1e35_boolean_tail_budget_only"]
                 and by_id["A17_cutoff_without_positivity_enclosure_artifact"]
                 and by_id["A18_krypton_881_self_hashed_stub_enclosure"]
+                and by_id["A19_krypton_1089_m3_newline_append_rejected"]
             ),
             "erratum60_7slot_registry": registry_controls_ok,
         },

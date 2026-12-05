@@ -1,5 +1,5 @@
 {
-  "case_count": 24,
+  "case_count": 25,
   "cases": [
     {
       "case_id": "P01_valid_M_eq_m_baseline",
@@ -316,6 +316,19 @@
       ],
       "matched": true,
       "reason": "enclosure artifact digest is not in verifier-owned trusted allowlist"
+    },
+    {
+      "case_id": "A19_krypton_1089_m3_newline_append_rejected",
+      "expected": [
+        "REJECT",
+        "UNTRUSTED-ENCLOSURE-ARTIFACT"
+      ],
+      "got": [
+        "REJECT",
+        "UNTRUSTED-ENCLOSURE-ARTIFACT"
+      ],
+      "matched": true,
+      "reason": "enclosure artifact digest is not in verifier-owned trusted allowlist"
     }
   ],
   "crashed_count": 0,
@@ -329,6 +342,7 @@
   },
   "mismatched_count": 0,
   "missing_w_returns_hold": true,
+  "pinned_audited_m3_results_sha256": "36ddc52bbd9ecd060192eb0191112128fedbf28de1bfaf4088c59a9c9a8f420b",
   "production_erratum60_registry": {
     "approved_count": 0,
     "approved_roles": [],
@@ -360,9 +374,10 @@
     "R03_nonexistent_artifact_paths": "LINK1-CONDITIONAL",
     "R04_verified_7role_git_repo_reachability": "LINK1-PASS",
     "R05_unrelated_text_files_and_zero_commit": "LINK1-CONDITIONAL",
-    "R06_unrelated_text_files_real_git_commit": "LINK1-CONDITIONAL"
+    "R06_unrelated_text_files_real_git_commit": "LINK1-CONDITIONAL",
+    "R07_uncertified_verdict_substring_rejected": "LINK1-CONDITIONAL"
   },
-  "schema": "wave25-a4b-m4/v2.1",
+  "schema": "wave25-a4b-m4/v2.2",
   "synthetic_approved_registry_reachability": {
     "approved_count": 7,
     "approved_roles": [
