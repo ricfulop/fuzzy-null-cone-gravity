@@ -1,4 +1,4 @@
-"""Gate validation and reconciled multi-corridor adversarial tests (Wave 25 E-Matrix, AMD-06)."""
+"""Gate validation and reconciled multi-corridor adversarial tests (Wave 25 E-Matrix, AMD-08)."""
 
 from __future__ import annotations
 
@@ -75,6 +75,10 @@ def test_design_gate_schema_amd01_and_classifier_sha() -> None:
     assert amd05["prior_amd04_freeze"]["freeze_commit"] == "cfb023211fdbb54e5c2a591b12b6de99d943c60c"
     amd06 = gate["amendment_history"]["AMD-06"]
     assert amd06["prior_amd05_freeze"]["freeze_commit"] == "4c69d61eb2ae1f89de3d799c8635864d8882a646"
+    amd07 = gate["amendment_history"]["AMD-07"]
+    assert amd07["prior_amd06_freeze"]["freeze_commit"] == "1cc8bc7158aee678df944f153c3df0b21b542bbf"
+    amd08 = gate["amendment_history"]["AMD-08"]
+    assert amd08["prior_amd07_freeze"]["freeze_commit"] == "e8927e35b80629b7fb5bd86c1c13a70ace5eeb42"
     assert "c5d2a44" in gate["disjoint_scope_boundaries"]["e_schema_owned_by_swift_lumen"]
 
     clf_bytes = (TRACK_DIR / "classifier.py").read_bytes()
@@ -309,19 +313,24 @@ def test_ecosmo_v2_two_tier_neutrino_rules_and_guards() -> None:
     conv_io = clf.classify_neutrino_sum("IO", 0.134, 0.1345)
     assert conv_io["status"] == "UNRESOLVED" and conv_io["raw_ecosmo_v2_status"] == "UNRESOLVED_CONVENTION"
 
-    # KILLED_OSC_95 by sum (> 0.105 NO, > 0.135 IO) OR lightest mass (> 0.023 NO, > 0.024 IO) inside buffer
+    # KILLED_OSC_95 by sum (> 0.105 NO, > 0.135 IO) OR fixed lightest mass (> 0.023 NO, > 0.024 IO) inside closed box;
+    # joint boxes (lightest_lo < lightest_hi) remain unclipped UNRESOLVED_INTERVAL per v2.8 OL15
     kill_no = clf.classify_neutrino_sum("NO", 0.106, 0.12)
     assert kill_no["status"] == "EXCLUDED" and kill_no["raw_ecosmo_v2_status"] == "KILLED_OSC_95"
     kill_io = clf.classify_neutrino_sum("IO", 0.136, 0.15)
     assert kill_io["status"] == "EXCLUDED" and kill_io["raw_ecosmo_v2_status"] == "KILLED_OSC_95"
     kill_no_ml = clf.classify_neutrino_sum(
-        "NO", 0.103, 0.104, lightest_lo_eV=0.0235, lightest_hi_eV=0.024
+        "NO", Decimal("0.1035"), Decimal("0.1040"), lightest_lo_eV=Decimal("0.0235"), lightest_hi_eV=Decimal("0.0235")
     )
     assert kill_no_ml["status"] == "EXCLUDED" and kill_no_ml["raw_ecosmo_v2_status"] == "KILLED_OSC_95"
     kill_io_ml = clf.classify_neutrino_sum(
-        "IO", 0.1335, 0.1345, lightest_lo_eV=0.0241, lightest_hi_eV=0.0242
+        "IO", Decimal("0.1335"), Decimal("0.1340"), lightest_lo_eV=Decimal("0.0241"), lightest_hi_eV=Decimal("0.0241")
     )
     assert kill_io_ml["status"] == "EXCLUDED" and kill_io_ml["raw_ecosmo_v2_status"] == "KILLED_OSC_95"
+    joint_no_ml = clf.classify_neutrino_sum(
+        "NO", 0.103, 0.104, lightest_lo_eV=0.0235, lightest_hi_eV=0.024
+    )
+    assert joint_no_ml["status"] == "UNRESOLVED" and joint_no_ml["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL"
 
     # UNRESOLVED_DE above central floor under DE cosmology
     de_no = clf.classify_neutrino_sum("NO", 0.06, 0.15, cosmology="DE")
@@ -440,64 +449,67 @@ def test_conjunctive_aggregator_amd01_guards() -> None:
 
 
 def test_calcite_926_951_paired_splitting_box_and_ecosmo_v2_1_flags() -> None:
-    # #926 + #1164: Empty paired splitting boxes (sum_hi >= floor_box3) -> UNRESOLVED / UNRESOLVED_INTERVAL (no exclusion credit)
-    # 1. [0.020, 0.022] x [0.060, 0.070]: S_min(0.020) = 0.09505578... > 0.070 -> infeasible -> UNRESOLVED_INTERVAL
+    # E-cosmo v2.8 (D38): wholly outside closed NuFIT 6.0 box/hull -> FAIL_OSC; straddles/joint -> unclipped UNRESOLVED_INTERVAL
+    # 1. I06 [0.020, 0.022] x [0.060, 0.070]: S_min(0.020) = 0.09505578... > 0.070 -> wholly outside -> FAIL_OSC
     r1 = clf.classify_neutrino_sum("NO", Decimal("0.060"), Decimal("0.070"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.022"))
-    assert r1["status"] == "UNRESOLVED" and r1["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL"
+    assert r1["status"] == "EXCLUDED" and r1["raw_ecosmo_v2_status"] == "FAIL_OSC"
     assert r1["paired_box_feasible"] is False
 
-    # 2. Fixed lightest 0.0225 x [0.090, 0.099]: S_min(0.0225) = 0.10086914... > 0.099 -> infeasible -> UNRESOLVED_INTERVAL
+    # 2. I01 Fixed lightest 0.0225 x [0.090, 0.099]: S_min(0.0225) = 0.10086914... > 0.099 -> wholly outside -> FAIL_OSC
     r2 = clf.classify_neutrino_sum("NO", Decimal("0.090"), Decimal("0.099"), lightest_lo_eV=Decimal("0.0225"), lightest_hi_eV=Decimal("0.0225"))
-    assert r2["status"] == "UNRESOLVED" and r2["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL"
+    assert r2["status"] == "EXCLUDED" and r2["raw_ecosmo_v2_status"] == "FAIL_OSC"
     assert r2["paired_box_feasible"] is False
 
-    # 3. [0.020, 0.024] x [0.100, 0.102]: feasible and straddles 0.101 -> UNRESOLVED
+    # 3. I07 [0.020, 0.024] x [0.100, 0.102]: joint box meets hull -> UNRESOLVED_INTERVAL
     r3 = clf.classify_neutrino_sum("NO", Decimal("0.100"), Decimal("0.102"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.024"))
-    assert r3["status"] == "UNRESOLVED" and r3["paired_box_feasible"] is True
+    assert r3["status"] == "UNRESOLVED" and r3["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL"
+    assert r3["paired_box_feasible"] is True
 
-    # 4. [0.020, 0.024] x [0.100, 0.1009]: feasible and S_min(0.023)=0.1020475 > 0.1009 forces lightest < 0.023 -> COMPATIBLE
+    # 4. I09 [0.020, 0.024] x [0.100, 0.1009]: joint box stays unclipped UNRESOLVED_INTERVAL (v2.8 D38)
     r4 = clf.classify_neutrino_sum("NO", Decimal("0.100"), Decimal("0.1009"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.024"))
-    assert r4["status"] == "COMPATIBLE" and r4["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM"
+    assert r4["status"] == "UNRESOLVED" and r4["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL"
     assert r4["paired_box_feasible"] is True
 
-    # Upper-infeasible box NO [0.0, 0.0] x [0.080, 0.090] even under DE -> UNRESOLVED_INTERVAL (paired_box_feasible=False)
+    # Upper-infeasible box NO [0.0, 0.0] x [0.080, 0.090] even under DE -> FAIL_OSC (step 2 precedes DE)
     r_upper_infeas = clf.classify_neutrino_sum("NO", Decimal("0.080"), Decimal("0.090"), cosmology="DE", lightest_lo_eV=Decimal("0.0"), lightest_hi_eV=Decimal("0.0"))
-    assert r_upper_infeas["status"] == "UNRESOLVED" and r_upper_infeas["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL"
+    assert r_upper_infeas["status"] == "EXCLUDED" and r_upper_infeas["raw_ecosmo_v2_status"] == "FAIL_OSC"
     assert r_upper_infeas["paired_box_feasible"] is False
 
-    # #951 + #1164 exact 24-digit square-root-free Fraction separation at NO x=0.0225
+    # #951 + v2.8 B01/B02 exact 24-digit square-root-free Fraction separation at NO x=0.0225
     s_below = Decimal("0.100869142089663309873046")
     s_above = Decimal("0.100869142089663309873047")
     assert clf.compare_sum_vs_splitting_corner_exact("NO", "min", s_below, Decimal("0.0225")) == -1
     assert clf.compare_sum_vs_splitting_corner_exact("NO", "min", s_above, Decimal("0.0225")) == 1
+    b01 = clf.evaluate_ecosmo_v2_point("NO", s_below, lightest_eV=Decimal("0.0225"))
+    b02 = clf.evaluate_ecosmo_v2_point("NO", s_above, lightest_eV=Decimal("0.0225"))
+    assert b01["raw_ecosmo_v2_status"] == "FAIL_OSC" and b01["status"] == "EXCLUDED"
+    assert b02["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM" and b02["status"] == "COMPATIBLE"
     r_951_lo = clf.classify_neutrino_sum("NO", Decimal("0.090"), s_below, lightest_lo_eV=Decimal("0.0225"), lightest_hi_eV=Decimal("0.0225"))
     r_951_hi = clf.classify_neutrino_sum("NO", Decimal("0.090"), s_above, lightest_lo_eV=Decimal("0.0225"), lightest_hi_eV=Decimal("0.0225"))
-    assert r_951_lo["status"] == "UNRESOLVED" and r_951_lo["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL"
+    assert r_951_lo["status"] == "EXCLUDED" and r_951_lo["raw_ecosmo_v2_status"] == "FAIL_OSC"
     assert r_951_lo["paired_box_feasible"] is False
-    assert r_951_hi["status"] == "COMPATIBLE" and r_951_hi["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM"
+    assert r_951_hi["status"] == "UNRESOLVED" and r_951_hi["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL"
 
-    # #1164: 4/4 E-cosmo v2.2 T17(a, b, c, d) policy alignment
+    # E-cosmo v2.8 I05/I07/I08/I04 (old T17a..d) policy alignment
     t17a = clf.classify_neutrino_sum("NO", Decimal("0.100"), Decimal("0.102"), lightest_lo_eV=Decimal("0.022"), lightest_hi_eV=Decimal("0.022"))
     t17b = clf.classify_neutrino_sum("NO", Decimal("0.100"), Decimal("0.102"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.024"))
     t17c = clf.classify_neutrino_sum("NO", Decimal("0.100"), Decimal("0.1005"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.021"))
     t17d = clf.classify_neutrino_sum("NO", Decimal("0.0990"), Decimal("0.0995"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.020"))
-    for res_t17 in (t17a, t17b, t17c, t17d):
-        assert res_t17["status"] == "UNRESOLVED"
-    assert t17c["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL" and t17c["paired_box_feasible"] is False
-    assert t17d["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL" and t17d["paired_box_feasible"] is False
-    assert t17c["paired_empty_box_policy"] == "unresolved_interval_no_exclusion_credit_per_ecosmo_v2_2"
+    assert t17a["status"] == "UNRESOLVED" and t17a["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL"
+    assert t17b["status"] == "UNRESOLVED" and t17b["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL"
+    assert t17c["status"] == "EXCLUDED" and t17c["raw_ecosmo_v2_status"] == "FAIL_OSC" and t17c["paired_box_feasible"] is False
+    assert t17d["status"] == "EXCLUDED" and t17d["raw_ecosmo_v2_status"] == "FAIL_OSC" and t17d["paired_box_feasible"] is False
+    assert t17c["paired_empty_box_policy"] == "fail_osc_outside_closed_nufit6_box_per_ecosmo_v2_8_d38"
 
-    # IO clipped sliver: S_min_IO(0.024) = 0.13274949... -> sum_hi = 0.1327 forces m3 < 0.024 (COMPATIBLE), 0.1328 allows m3 = 0.024 (UNRESOLVED)
-    io_compat = clf.classify_neutrino_sum("IO", Decimal("0.1320"), Decimal("0.1327"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.025"))
-    assert io_compat["status"] == "COMPATIBLE" and io_compat["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM"
-    io_straddle = clf.classify_neutrino_sum("IO", Decimal("0.1320"), Decimal("0.1328"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.025"))
-    assert io_straddle["status"] == "UNRESOLVED"
+    # IO fixed-lightest I10 inside box vs I11 upper-edge straddle (unclipped) & joint unclipped
+    io_in = clf.classify_neutrino_sum("IO", Decimal("0.1300"), Decimal("0.1320"), lightest_lo_eV=Decimal("0.0225"), lightest_hi_eV=Decimal("0.0225"))
+    assert io_in["status"] == "COMPATIBLE" and io_in["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM"
+    io_straddle = clf.classify_neutrino_sum("IO", Decimal("0.1300"), Decimal("0.1340"), lightest_lo_eV=Decimal("0.0225"), lightest_hi_eV=Decimal("0.0225"))
+    assert io_straddle["status"] == "UNRESOLVED" and io_straddle["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL"
+    io_joint = clf.classify_neutrino_sum("IO", Decimal("0.1320"), Decimal("0.1327"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.025"))
+    assert io_joint["status"] == "UNRESOLVED" and io_joint["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL"
 
-    # Clipped lightest kill: S_max_NO(0.023) < 0.1048 forces lightest > 0.023 -> KILLED_OSC_95
-    no_kill_clip = clf.classify_neutrino_sum("NO", Decimal("0.1048"), Decimal("0.1049"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.025"))
-    assert no_kill_clip["status"] == "EXCLUDED" and no_kill_clip["raw_ecosmo_v2_status"] == "KILLED_OSC_95"
-
-    # E-cosmo v2.1 R24-R27 strict FC flag boundaries (0.126 / 0.177 eV)
+    # E-cosmo v2.1/v2.8 R24-R27 strict FC flag boundaries (0.126 / 0.177 eV)
     r24 = clf.evaluate_ecosmo_v2_point("NO", Decimal("0.126"), cosmology="DE")
     r25 = clf.evaluate_ecosmo_v2_point("NO", Decimal("0.1261"), cosmology="DE")
     r26 = clf.evaluate_ecosmo_v2_point("IO", Decimal("0.177"), cosmology="DE")
@@ -752,3 +764,173 @@ def test_amd07_proton_dim6_strict_decimal_and_convention_separation() -> None:
     at_hk = clf.classify_proton_dim6(Decimal("7.8e34"), Decimal("7.8e34"), strict_decimal=True)
     assert at_hk["hk_10yr_7p8e34_within_reach"] is False
     assert at_hk["hk_10yr_7p8e34_overlaps_reach"] is False
+
+
+def test_amd08_bhsr_outward_64digit_three_region_and_hostile_context() -> None:
+    from decimal import Context, DivisionByZero, InvalidOperation, Overflow, localcontext
+
+    # #1569/#1586: direct (m_a, f_pert) takes strict precedence over (tau_a, Lambda)
+    prec_res = clf.classify_axiverse_bhsr(
+        Decimal("2e-13"), Decimal("2e-13"), Decimal("1e16"), Decimal("1e16"), True,
+        tau_a=Decimal("100"), instanton_prefactor_GeV=Decimal("1e4"),
+    )
+    assert prec_res["raw_7887dd4_status"] == "EXCLUDED_95"
+
+    # #1539: reversed sub-ULP direct pair raises ValueError instead of collapsing in float64
+    with pytest.raises(ValueError, match="exceeds upper bound"):
+        clf.classify_axiverse_bhsr(
+            Decimal("2.600000000000000000001e-21"),
+            Decimal("2.599999999999999999999e-21"),
+            Decimal("1e16"),
+            Decimal("1e16"),
+            True,
+        )
+
+    # #1522/#1555/#1575/#1586: whole-box 3-region exact-Decimal disjointness before float64
+    for m_lo, m_hi, expected_region in (
+        (Decimal("1e-450"), Decimal("1e-400"), "below_smbh_2p6e_21_eV"),
+        (Decimal("9.7e-17"), Decimal("9.9e-15"), "inter_band_gap_9p6e_17_to_1e_14_eV"),
+        (Decimal("2e-10"), Decimal("1e12"), "above_stellar_1e_10_eV"),
+    ):
+        r = clf.classify_axiverse_bhsr(m_lo, m_hi, Decimal("1e16"), Decimal("1e16"), True)
+        assert r["raw_7887dd4_status"] == "WITHIN_SCREEN"
+        assert r["exact_decimal_disjoint_certified"] is True
+        assert r["disjoint_region"] == expected_region
+
+    # Hostile ambient Decimal context (prec=16, Emax=1, traps) cannot corrupt 64-digit outward enclosure
+    hostile = Context(prec=16, Emax=1, Emin=-1, traps=[InvalidOperation, DivisionByZero, Overflow])
+    with localcontext(hostile):
+        # #1513/#1727: 24-digit contact bracket at Lambda=1e4 GeV
+        b_open = clf.classify_axiverse_bhsr(
+            scope_verified=True, tau_a=Decimal("15.6419065132694225143531"), instanton_prefactor_GeV=Decimal("1e4")
+        )
+        b_ok = clf.classify_axiverse_bhsr(
+            scope_verified=True, tau_a=Decimal("15.6419065132694225143532"), instanton_prefactor_GeV=Decimal("1e4")
+        )
+        assert b_open.get("log_space_disjoint_certified") is not True
+        assert b_ok["raw_7887dd4_status"] == "WITHIN_SCREEN" and b_ok.get("log_space_disjoint_certified") is True
+
+        # #1755 cancellation & high-scale stress under hostile context:
+        # (a) large Lambda=1e5000000000 at tau=28.485 sits far above stellar band (>1e-10 eV)
+        r_above = clf.classify_axiverse_bhsr(
+            scope_verified=True,
+            tau_a=Decimal("28.48528426630784699557"),
+            instanton_prefactor_GeV=Decimal("1e5000000000"),
+        )
+        assert r_above["raw_7887dd4_status"] == "WITHIN_SCREEN"
+        assert r_above["disjoint_region"] == "above_stellar_1e_10_eV"
+
+        # (b) huge balanced cancellation Lambda=1e500000000 near tau=732935614.28 (within 0.1 of 2.6e-21 threshold)
+        r_cancel_below = clf.classify_axiverse_bhsr(
+            scope_verified=True,
+            tau_a=Decimal("732935614.3"),
+            instanton_prefactor_GeV=Decimal("1e500000000"),
+        )
+        r_cancel_above = clf.classify_axiverse_bhsr(
+            scope_verified=True,
+            tau_a=Decimal("732935614.2"),
+            instanton_prefactor_GeV=Decimal("1e500000000"),
+        )
+        assert r_cancel_below["raw_7887dd4_status"] == "WITHIN_SCREEN"
+        assert r_cancel_below["disjoint_region"] == "below_smbh_2p6e_21_eV"
+        assert r_cancel_above.get("disjoint_region") != "below_smbh_2p6e_21_eV"
+
+        # (c) tau_a in [29.0, 30.0] at Lambda=1e16 sits strictly inside inter-band gap (9.6e-17, 1e-14) eV
+        r_gap = clf.classify_axiverse_bhsr(
+            scope_verified=True,
+            tau_a=[Decimal("29.0"), Decimal("30.0")],
+            instanton_prefactor_GeV=Decimal("1e16"),
+        )
+        assert r_gap["raw_7887dd4_status"] == "WITHIN_SCREEN"
+        assert r_gap["log_space_disjoint_certified"] is True
+        assert r_gap["disjoint_region"] == "inter_band_gap_9p6e_17_to_1e_14_eV"
+
+        # #1771 extreme exponent tau=1e1000000 -> fail-closed WITHIN_SCREEN (or OPEN beyond Emax), never raises
+        r_huge = clf.classify_axiverse_bhsr(
+            scope_verified=True, tau_a=Decimal("1e1000000"), instanton_prefactor_GeV=Decimal("1e4")
+        )
+        assert r_huge["raw_7887dd4_status"] == "WITHIN_SCREEN"
+        r_huge_emax = clf.classify_axiverse_bhsr(
+            scope_verified=True, tau_a=Decimal("1e1000000000"), instanton_prefactor_GeV=Decimal("1e4")
+        )
+        assert r_huge_emax["raw_7887dd4_status"] == "OPEN"
+
+    # #1782/#1788: tau_a inside 1/pi strip stays fail-closed OPEN, below INV_PI_LO_64 raises ValueError
+    with pytest.raises(ValueError, match="1/pi"):
+        clf.classify_axiverse_bhsr(scope_verified=True, tau_a=Decimal("0.318"), instanton_prefactor_GeV=Decimal("1e4"))
+    r_strip = clf.classify_axiverse_bhsr(
+        scope_verified=True, tau_a=clf.INV_PI_LO_64, instanton_prefactor_GeV=Decimal("1e4")
+    )
+    assert r_strip["raw_7887dd4_status"] == "OPEN"
+
+
+def test_amd08_qcd_exact_fraction_and_ula_metadata() -> None:
+    # #1696/#1697/#1706/#1711: DFSZ requires exact local_dm_fraction == Decimal(1) and exact Fraction band
+    r_dm_gt1 = clf.classify_axiverse_qcd_axion(
+        {"applicable": True, "scope_verified": True, "model_class": "DFSZ", "f_a_GeV": Decimal("1.75e12"), "local_dm_fraction": Decimal("1.0000000000000001")}
+    )
+    r_dm_lt1 = clf.classify_axiverse_qcd_axion(
+        {"applicable": True, "scope_verified": True, "model_class": "DFSZ", "f_a_GeV": Decimal("1.75e12"), "local_dm_fraction": Decimal("0.9999999999999999")}
+    )
+    r_dm_exact = clf.classify_axiverse_qcd_axion(
+        {"applicable": True, "scope_verified": True, "model_class": "DFSZ", "f_a_GeV": Decimal("1.75e12"), "local_dm_fraction": Decimal("1")}
+    )
+    assert r_dm_gt1["raw_7887dd4_status"] == "OPEN"
+    assert r_dm_lt1["raw_7887dd4_status"] == "OPEN"
+    assert r_dm_exact["raw_7887dd4_status"] == "EXCLUDED_95"
+    assert r_dm_exact["evaluation_method"] == "exact_fraction_qcd_axion_v1"
+
+    # #2680/#2692: ULA exposes explicit evaluation_method metadata
+    r_ula = clf.classify_axiverse_ula(
+        {"applicable": True, "scope_verified": True, "m_a_eV": Decimal("1e-26"), "omega_a_h2": Decimal("0.005")},
+        strict_decimal=True,
+    )
+    assert r_ula["raw_7887dd4_status"] == "WITHIN_SCREEN"
+    assert r_ula["boss_caveat_1e26"] is True
+    assert r_ula["evaluation_method"] == "exact_decimal_ula_table2_v1"
+
+
+def test_amd08_ecosmo_v2_8_rule_b_symbolic_crossings() -> None:
+    # @calcite #2728: I05 (NO x=0.022, [0.100, 0.102]) and I11 (IO x=0.0225, [0.1300, 0.1340]) upper symbolic edges
+    i05 = clf.classify_neutrino_sum(
+        "NO", Decimal("0.100"), Decimal("0.102"), lightest_lo_eV=Decimal("0.022"), lightest_hi_eV=Decimal("0.022")
+    )
+    assert i05["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL"
+    assert len(i05["symbolic_boundary_crossings"]) == 1
+    e05 = i05["symbolic_boundary_crossings"][0]
+    assert e05["radicands_with_x2"] == ["1129/2000000", "1531/500000"]
+    assert e05["edge_verdict"] == "UNRESOLVED_CONVENTION"
+    assert e05["outside_verdict"] == "FAIL_OSC"
+
+    i11 = clf.classify_neutrino_sum(
+        "IO", Decimal("0.1300"), Decimal("0.1340"), lightest_lo_eV=Decimal("0.0225"), lightest_hi_eV=Decimal("0.0225")
+    )
+    assert i11["raw_ecosmo_v2_status"] == "UNRESOLVED_INTERVAL"
+    assert len(i11["symbolic_boundary_crossings"]) == 1
+    e11 = i11["symbolic_boundary_crossings"][0]
+    assert set(e11["radicands_with_x2"]) == {"12213/4000000", "59681/20000000"}
+    assert e11["edge_verdict"] == "SURVIVES_OSC_LCDM"
+    assert e11["outside_verdict"] == "FAIL_OSC"
+
+
+def test_amd08_gravity_mapping_signature_e1b_json_and_fraction() -> None:
+    from fractions import Fraction
+
+    # #2694/#2709/#2723: range_um vs lambda_um canonicalized via Fraction; bool != int
+    g_a = {"model": "single_yukawa", "matched_single_yukawa": True, "construction": clf.LEE_CONSTRUCTION_ID, "harmonics_complete": True, "alpha": [1, 1], "range_um": [Decimal("50"), Decimal("50")]}
+    g_b = {"model": "single_yukawa", "matched_single_yukawa": True, "construction": clf.LEE_CONSTRUCTION_ID, "harmonics_complete": True, "alpha": [Decimal("1.0"), 1], "lambda_um": [Decimal("5e1"), Decimal("50.0")]}
+    g_c = {"model": "single_yukawa", "matched_single_yukawa": 1, "construction": clf.LEE_CONSTRUCTION_ID, "harmonics_complete": True, "alpha": [1, 1], "range_um": [Decimal("50"), Decimal("50")]}
+    assert clf.classify_short_range_gravity_mapping(g_a)["status"] == "EXCLUDED"
+    assert clf.canonical_short_range_gravity_signature(g_a) == clf.canonical_short_range_gravity_signature(g_b)
+    assert clf.canonical_short_range_gravity_signature(g_a) != clf.canonical_short_range_gravity_signature(g_c)
+
+    # #1699/#1757: Fraction support on E1a/E1b, classify_proton_dim5_json, and dumps_strict_json_decimal
+    assert clf.classify_proton_dim5(Fraction(59, 10) * 10**33 - 1, Fraction(59, 10) * 10**33 - 1, strict_decimal=True)["status"] == "EXCLUDED"
+    assert clf.classify_proton_dim5_json('{"tau_p_Knu_yr": 5.9e33}')["status"] == "UNRESOLVED"
+    assert clf.classify_proton_dim5_json('{"tau_p_Knu_yr": [6.0e33, 2.0e34]}')["status"] == "COMPATIBLE"
+    with pytest.raises(ValueError, match="Unexpected keys"):
+        clf.classify_proton_dim5_json('{"tau_p_Knu_yr": 1e34, "bad": 1}')
+
+    dec_obj = {"b": [Decimal("0.999999999999999999999"), Decimal("100.0000000000000000001")], "a": True}
+    raw_dec = clf.dumps_strict_json_decimal(dec_obj)
+    assert clf.loads_strict_json_decimal(raw_dec) == dec_obj

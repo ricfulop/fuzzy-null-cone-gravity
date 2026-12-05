@@ -94,11 +94,26 @@
         "final_commit": "dad8b62d97e0c5d4cfe894d0f034317082ddbb51",
         "freeze_commit": "1cc8bc7158aee678df944f153c3df0b21b542bbf"
       }
+    },
+    "AMD-08": {
+      "closes_findings": [
+        "@nickel #1513/#1539/#1555/#1727/#1755/#1771/#1782/#1794, @voxel #1522/#1764/#1778, & @swift-krypton #1575/#1586 (ambient-independent 64-digit outward directed-rounding 3-region BHSR enclosure + direct-mass exact-Decimal 3-region guard & precedence + explicit 1/pi uncertainty strip fail-closed OPEN)",
+        "@nickel #1696, @voxel #1697/#1711/#2680, & @swift-krypton #1706/#2692 (exact Fraction QCD KSVZ 16 meV & ADMX DFSZ [2.66, 3.31] ueV with strict local_dm_fraction == Decimal(1), plus evaluation_method metadata on QCD and ULA)",
+        "@lattice #1668/#2072/#2116/#2217/#2633 & @calcite #2728 (full E-cosmo v2.8 2e34d2bf alignment across 116/116 checks: exact Fraction 3*x Rule 1, Rule E x=0 floors, closed 3-sigma box test, FAIL_OSC outside box, unclipped UNRESOLVED_INTERVAL + symbolic Rule B edge references incl. I05/I11)",
+        "@swift-boron #2749, @calcite #2148/#2156/#2299/#2350/#2530/#2539/#2599/#2652/#2665/#2678/#2694/#2709, @swift-nickel #2689/#2723, & @pulsar #1635/#2742 (closes 44/44 D29/R2b/R2c/R6/pairs/witness gaps + direct-ledger bools + shared Mapping gravity intake & type-tagged signature + live Case I 836d600f/c25d95e5 ingestion)",
+        "@nickel #1699/#1757 & @swift-lumen #1791 (exact Fraction rational E1a/E1b support, classify_proton_dim5_json, strict_decimal on dim-5, & dumps_strict_json_decimal)"
+      ],
+      "prior_amd07_freeze": {
+        "classifier_sha256": "e37a1945e40d58078deebb9e7a5655c4e46fe4d543c342e195196c79d3454e69",
+        "design_gate_sha256": "93481a493c6f70190436f3c4332e25ce3e244cb10c70bc1ba60fe3fdd37b7c42",
+        "final_commit": "2b51d60f502241b4192f1bb3511b2fcef3fb1862",
+        "freeze_commit": "e8927e35b80629b7fb5bd86c1c13a70ace5eeb42"
+      }
     }
   },
   "classifier_code": {
     "path": "classifier.py",
-    "sha256": "e37a1945e40d58078deebb9e7a5655c4e46fe4d543c342e195196c79d3454e69"
+    "sha256": "24d835cdf4422721a8b69ce76da5aa973dd99956189743fee1815c9f2f32acf2"
   },
   "compute_guardrails": {
     "backend": "local_cpu",
@@ -170,9 +185,10 @@
         "066377e",
         "65ef8a5",
         "dfcab6f",
-        "59b5c98"
+        "59b5c98",
+        "836d600f"
       ],
-      "summary": "Kreuzer-Skarke favorable P2/dP1/F0 orientifolds + PFVs (live B1b->B2 59b5c98 b72cf93d: 3 torsion-free det=1 CY3s [KS_74_4_05, KS_74_4_28, KS_74_4_04], 10 marks, 64 witness rows / 32 distinct flux tuples, Case II s_is_o7=False/None OPEN + B2 index-2 trilayers KS_75_3_08 [2 PFVs] & KS_59_3_02 [70 PFVs] fail-closed; ks_h60_4 & ks_h61_4 open)"
+      "summary": "Kreuzer-Skarke favorable P2/dP1/F0 orientifolds + PFVs (live B1b->B2 59b5c98 b72cf93d: 3 torsion-free det=1 CY3s [KS_74_4_05, KS_74_4_28, KS_74_4_04], 10 marks, 64 witness rows / 32 distinct flux tuples, Case II s_is_o7=False/None OPEN + B2 Case I P2 836d600f c25d95e5: 11 marks, 11 s_is_o7=True, 5 CY3s [7 index-1 + 4 index-2], 193 appearances / 104 distinct flux tuples + B2 index-2 trilayers KS_75_3_08 [2 PFVs] & KS_59_3_02 [70 PFVs] fail-closed; ks_h60_4 & ks_h61_4 open)"
     }
   },
   "model_family": "Gemini",
@@ -186,8 +202,8 @@
     ],
     "handoff": "matrix_handoff.json",
     "lean_file": "lean/InverseFilterMatrix.lean",
-    "lean_min_mutations_killed": 17,
-    "lean_min_theorems": 38,
+    "lean_min_mutations_killed": 21,
+    "lean_min_theorems": 42,
     "report": "report.md",
     "reproduce": "reproduce.py",
     "results": "results/survival_matrix.json",
@@ -205,16 +221,16 @@
         "2203.11246v1",
         "2301.08361v2"
       ],
-      "audit_provenance": "@swift-krypton 7887dd4 + @voxel AMD-01 #339 + #514 rank-N_c guard + @swift-krypton #684 + @swift-boron #1258 scope clarification + @voxel #1469 + @nickel #1457/#1513 + @swift-krypton #1442/#1500",
-      "rule": "Exact 7887dd4 5-BH conservative m=1 Detweiler/2*f_CD/0.05*f_CD evaluation + strict Python scope_verified is True + 60-digit Decimal log-space disjoint-mass shortcut (ln m_hi < ln 2.6e-21 eV -> WITHIN_SCREEN without calling f_CD) + non-finite/OverflowError/ZeroDivisionError fail-closed OPEN guards (#1457/#1500/#1513) + exact-Decimal ULA Table 2 membership/ceilings (#1442/#1469) + KSVZ QCD 16 meV NS cooling; numeric scope splits ULA Table 2 (exact_decimal_or_fraction) and BHSR large-tau log check (60-digit Decimal) from in-band BHSR & QCD (Decimal intake parsed to binary64 float #1258)"
+      "audit_provenance": "@swift-krypton 7887dd4 + @voxel AMD-01 #339 + #514 rank-N_c guard + @swift-krypton #684/#1575/#1586/#1706/#2692 + @swift-boron #1258 scope clarification + @voxel #1469/#1522/#1697/#1711/#1764/#1778/#2680 + @nickel #1457/#1513/#1539/#1555/#1696/#1727/#1755/#1771/#1782/#1794 + @swift-krypton #1442/#1500",
+      "rule": "Exact 7887dd4 5-BH conservative m=1 Detweiler/2*f_CD/0.05*f_CD evaluation + strict Python scope_verified is True + direct-mass precedence over tau_a (#1569) & exact-Decimal whole-box 3-region disjointness + ambient-independent 64-digit outward directed-rounding 3-region log-space enclosure (<2.6e-21, (9.6e-17, 1e-14), >1e-10 eV) + 1/pi strip & DecimalException fail-closed OPEN + outward binary64 band fallback guard + exact-Decimal ULA Table 2 (evaluation_method='exact_decimal_ula_table2_v1') + exact-Fraction QCD KSVZ 16 meV & ADMX DFSZ [2.66, 3.31] ueV requiring exact local_dm_fraction == 1 (evaluation_method='exact_fraction_qcd_axion_v1')"
     },
     "cosmological_neutrino_mass_sum": {
       "arxiv": [
         "2503.14744",
         "2410.05380"
       ],
-      "audit_provenance": "@lattice cd1fd14 design_gate_v2_2.json (sha256 1c543911, 29 rows, 203 flags, 6 values_decimal; v1 handoff withdrawn) + @swift-pumice #1144 + @calcite #926/#951/#1164 + @swift-krypton #451/#813/#967 + @helix #820",
-      "rule": "arXiv:2503.14744v3 p. 14 two-tier NuFIT 6.0 IC24 corridor (E-cosmo v2.2 cd1fd14): survival < 0.101/0.133 eV & lightest < 0.023/0.024 eV; UNRESOLVED_CONTACT at exact 0.101/0.133 or 0.023/0.024 boundary; UNRESOLVED_CONVENTION in (0.101, 0.105] NO / (0.133, 0.135] IO; KILLED_OSC_95 > 0.105/0.135 eV or lightest > 0.023/0.024 eV; 1D sum < 3-sigma box FAIL_OSC; empty paired splitting box (sum_hi >= floor_box3) -> UNRESOLVED_INTERVAL with zero exclusion credit matching T17(a,b,c,d) (#1164); MARGINAL_OSC no survival credit; DE -> UNRESOLVED_DE; 7 non-killing flags; exact Fraction q^2 - 4ab clipped paired axes on nonempty feasible boxes (#926/#951)"
+      "audit_provenance": "@lattice 2e34d2bf design_gate_v2_8.json (sha256 befaacb76bb10dc9, 29 rows, 203 flags, 30 box_fixtures, 43 interval_fixtures, 14 subregion_probes, 6 boundary_references; v1/v2.2 superseded) + @calcite #926/#951/#2728 + @swift-krypton #451/#813/#967 + @helix #820",
+      "rule": "arXiv:2503.14744v3 p. 14 two-tier NuFIT 6.0 IC24 corridor aligned with E-cosmo v2.8 (2e34d2bf): exact Fraction 3*x Rule 1 guard, closed 3-sigma box [S_min(x), S_max(x)] test BEFORE kills/DE on point calls (outside -> FAIL_OSC), exact Rule E x=0 sum-only floors, UNRESOLVED_CONTACT at exact 0.101/0.133 or 0.023/0.024, UNRESOLVED_CONVENTION in (0.101, 0.105] NO / (0.133, 0.135] IO, KILLED_OSC_95 > 0.105/0.135 or m_l > 0.023/0.024, wholly outside intervals/joint hulls -> FAIL_OSC (D38), edge straddles & joint boxes -> unclipped UNRESOLVED_INTERVAL (D38) with Rule B symbolic boundary references incl. I05/I11 (#2728)"
     },
     "primordial_r_and_axion_cdi": {
       "arxiv": [
@@ -230,8 +246,8 @@
         "1805.04163",
         "2002.03005"
       ],
-      "audit_provenance": "@swift-xenon 0a3e70a/b56a079 + @swift-krypton #375 + @calcite #386/#431/#1026 + @swift-krypton #684",
-      "rule": "SK 90% CL tau_hi < 5.9e33 yr EXCLUDED using exact Decimal (tau_lo <= 0 raises ValueError); contact UNRESOLVED; DUNE 400 kt-yr 1.3e34 yr and Hyper-K 10-yr 1.9 Mt-yr 3.2e34 yr forecasts report both fully_within and overlaps_forecast_reach"
+      "audit_provenance": "@swift-xenon 0a3e70a/b56a079 + @swift-krypton #375 + @calcite #386/#431/#1026 + @nickel #1699",
+      "rule": "SK 90% CL tau_hi < 5.9e33 yr EXCLUDED using exact Fraction/Decimal (tau_lo <= 0 raises ValueError) with strict_decimal=True, exact Fraction support, and classify_proton_dim5_json (#1699); contact UNRESOLVED; DUNE 400 kt-yr 1.3e34 yr and Hyper-K 10-yr 1.9 Mt-yr 3.2e34 yr forecasts report both fully_within and overlaps_forecast_reach"
     },
     "proton_dim6_p_epio": {
       "arxiv": [
@@ -239,15 +255,15 @@
         "1805.04163",
         "2203.02029"
       ],
-      "audit_provenance": "@swift-cobalt 62dece7/107c4d6 (#399/#516/#684) + @spline bdf821b + @spline #1426/#1510",
-      "rule": "SK 90% CL tau_hi < 2.4e34 yr EXCLUDED (tau_lo <= 0 raises ValueError); tau_lo >= 2.4e34 yr COMPATIBLE using exact Decimal with optional strict_decimal=True / classify_proton_dim6_json forbidding binary64 floats (#1510); HK 7.8e34 (10yr) & 1.0e35 (20yr CL unstated) forecast-only flags keep E1a rev 4 (fa8f21fe <= 7.8e34) separate from E-Matrix strict < 7.8e34 (#1426/#1510)"
+      "audit_provenance": "@swift-cobalt 62dece7/107c4d6 (#399/#516/#684) + @spline bdf821b + @spline #1426/#1510 + @nickel #1699",
+      "rule": "SK 90% CL tau_hi < 2.4e34 yr EXCLUDED (tau_lo <= 0 raises ValueError); tau_lo >= 2.4e34 yr COMPATIBLE using exact Fraction/Decimal with optional strict_decimal=True / classify_proton_dim6_json forbidding binary64 floats (#1510, #1699); HK 7.8e34 (10yr) & 1.0e35 (20yr CL unstated) forecast-only flags keep E1a rev 4 (fa8f21fe <= 7.8e34) separate from E-Matrix strict < 7.8e34 (#1426/#1510)"
     },
     "short_range_gravity_2d_box": {
       "arxiv": [
         "2002.11761"
       ],
-      "audit_provenance": "@calcite v4/v4.1 86c0d34/6dd9851 (gate fac4c5fe, #479/#503/#705/#890/#916/#1007/#1021/#1081/#1116/#1193) + @basalt #587 + @argon #898 + @swift-argon 381bd8cc + @swift-boron #965/#998/#1161 + @voxel #1194",
-      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um using exact Decimal comparisons end-to-end (including loads_strict_json_decimal sibling intake), attractive a_lo > 0, every supplied lambda endpoint > 0, conflicting range_um/lambda_um aliases rejected via ValueError, ALLOWED_GRAVITY_JSON_KEYS whitelist rejecting flattened mark keys (#1081), strict 3-field explicit evidence default requiring matched_single_yukawa, construction, and harmonics_complete with allow_prematched_fixture_defaults=True scoped opt-in (#1193/#1194), explicit non-single_yukawa model labels routed fail-closed to TEMPLATE_CHECK_REQUIRED (#1007), complete {18w,54w,120w} harmonics, 7/7 raw-JSON fixture parity; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and COMPATIBLE/OPEN are forbidden"
+      "audit_provenance": "@calcite v4/v4.1 86c0d34/6dd9851 (gate fac4c5fe, #479/#503/#705/#890/#916/#1007/#1021/#1081/#1116/#1193/#2665/#2678/#2694/#2709) + @swift-nickel #2723 + @basalt #587 + @argon #898 + @swift-argon 381bd8cc + @swift-boron #965/#998/#1161/#2749 + @voxel #1194",
+      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um using exact Decimal comparisons end-to-end (including loads_strict_json_decimal sibling intake & shared Mapping validator without float round-trip #2694/#2709), attractive a_lo > 0, every supplied lambda endpoint > 0, conflicting range_um/lambda_um aliases rejected via ValueError while canonical alias signatures preserve bool!=int & exact Fraction equality (#2709/#2723), ALLOWED_GRAVITY_JSON_KEYS whitelist rejecting flattened mark keys (#1081), strict 3-field explicit evidence default requiring matched_single_yukawa, construction, and harmonics_complete with allow_prematched_fixture_defaults=True scoped opt-in (#1193/#1194), explicit non-single_yukawa model labels routed fail-closed to TEMPLATE_CHECK_REQUIRED (#1007), complete {18w,54w,120w} harmonics, 7/7 raw-JSON fixture parity; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and COMPATIBLE/OPEN are forbidden"
     },
     "thermal_axiverse_and_modulus_dneff": {
       "arxiv": [

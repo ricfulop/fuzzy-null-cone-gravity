@@ -1,22 +1,34 @@
-"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-07).
+"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-08).
 
 Reconciles all seven audited Wave 25 Link 4 corridors into one deterministic,
 pure-Python evaluator feeding backward as a Day-0 triage filter for Link 3
 compactification candidates (B1/B1b/B2/B5, C1, C2a, C2b, C3), enforcing exact parity
 with audited corridor gates including 7887dd4 (E-Axiverse-fa: exact-Decimal ULA Table 2
-matcher #1442/#1469, 60-digit log-space large-tau BHSR disjoint-mass shortcut + non-finite
-fail-closed OPEN guards #1457/#1500/#1513, Decimal intake + binary64 evaluator on in-band BHSR/QCD),
-86c0d34/6dd9851 (E-short-range-gravity v4/v4.1), E-cosmo design_gate_v2_2.json (1c543911,
-UNRESOLVED_CONTACT & T17 empty paired box UNRESOLVED_INTERVAL per #1164), E1a rev 4 (fa8f21fe <= 7.8e34
-vs E-Matrix < 7.8e34 separation + strict_decimal / classify_proton_dim6_json per #1426/#1510),
-E1b Hyper-K 3.2e34 yr forecast (#1026), exact Decimal boundary evaluation end-to-end,
-exact rational NuFIT 6.0 3-sigma splitting-box feasibility/clipping (#926/#951), strict explicit
-3-field gravity JSON evidence default (#1193/#1194), and B2 O7/witness integrity (#1247/#1468/#1497).
+matcher #1442/#1469 + evaluation_method metadata #2692, 64-digit outward directed-rounding
+3-region BHSR enclosure + direct-mass exact-Decimal 3-region guard #1522/#1539/#1555/
+#1575/#1586/#1727/#1755/#1771/#1782/#1794, and exact-Fraction QCD DFSZ/KSVZ with strict
+local_dm_fraction == 1 #1696/#1697/#1706/#1711), 86c0d34/6dd9851 (E-short-range-gravity
+v4/v4.1 with shared Mapping validator & type-tagged canonical signature #2665/#2678/#2694/
+#2709/#2723), E-cosmo design_gate_v2_8.json (2e34d2bf: exact Rule 1 3*x, Rule E x=0
+floors, closed-box point test, FAIL_OSC empty paired box, unclipped UNRESOLVED_INTERVAL +
+symbolic Rule B edge references #2728), E1a/E1b exact Fraction rational support +
+classify_proton_dim5_json + dumps_strict_json_decimal (#1699/#1757/#1791), and B2/B1b
+provenance integrity (#2148/#2156/#2530/#2539/#2599/#2652/#2665/#2749).
 """
 
 from __future__ import annotations
 
-from decimal import Decimal, localcontext
+from decimal import (
+    Context,
+    Decimal,
+    DecimalException,
+    DivisionByZero,
+    InvalidOperation,
+    Overflow,
+    ROUND_CEILING,
+    ROUND_FLOOR,
+    localcontext,
+)
 from fractions import Fraction
 import json
 import math
@@ -117,10 +129,24 @@ NUFIT6_IC24_SPLITTING_BOX_3SIGMA_FRAC: dict[str, dict[str, tuple[Fraction, Fract
     "NO": {
         "min": (Fraction(692, 10**7), Fraction(2451, 10**6)),
         "max": (Fraction(805, 10**7), Fraction(2578, 10**6)),
+        "best": (Fraction(749, 10**7), Fraction(2513, 10**6)),
     },
     "IO": {
         "min": (Fraction(2421, 10**6) - Fraction(805, 10**7), Fraction(2421, 10**6)),
         "max": (Fraction(2547, 10**6) - Fraction(692, 10**7), Fraction(2547, 10**6)),
+        "best": (Fraction(2484, 10**6) - Fraction(749, 10**7), Fraction(2484, 10**6)),
+    },
+}
+
+# Exact Rule B symbolic edge labels & metadata matching design_gate_v2_8.json (2e34d2bf)
+ECOSMO_V2_8_SPLITTING_LABELS: dict[str, dict[str, tuple[str, str]]] = {
+    "NO": {
+        "min": ("a_lo = 0.0000692", "b_lo = 0.002451"),
+        "max": ("a_hi = 0.0000805", "b_hi = 0.002578"),
+    },
+    "IO": {
+        "min": ("c_lo = 0.002421", "a_hi = 0.0000805"),
+        "max": ("c_hi = 0.002547", "a_lo = 0.0000692"),
     },
 }
 
@@ -143,6 +169,7 @@ ALLOWED_GRAVITY_JSON_KEYS: frozenset[str] = frozenset(
     {"model", "alpha", "range_um", "lambda_um", "matched_single_yukawa", "construction", "harmonics_complete"}
 )
 ALLOWED_PROTON_DIM6_JSON_KEYS: frozenset[str] = frozenset({"tau_p_epio_yr"})
+ALLOWED_PROTON_DIM5_JSON_KEYS: frozenset[str] = frozenset({"tau_p_Knu_yr"})
 
 # Exact Decimal thresholds for binary64-free boundary comparisons (AMD-03/05)
 E1A_SK_DIM6_YR_D: Decimal = Decimal("2.4e34")
@@ -284,12 +311,63 @@ AXIVERSE_7887DD4_ULA: dict[str, Any] = {
     ],
 }
 
-PI_60_D: Decimal = Decimal("3.141592653589793238462643383279502884197169399375105820974944")
+# Explicit ambient-independent 64-digit outward directed-rounding BHSR enclosure (AMD-08 D31).
+PI_LO_64: Decimal = Decimal("3.141592653589793238462643383279502884197169399375105820974944592")
+PI_HI_64: Decimal = Decimal("3.141592653589793238462643383279502884197169399375105820974944593")
+PI_60_D: Decimal = PI_LO_64
+INV_PI_LO_64: Decimal = Decimal("0.3183098861837906715377675267450287240689192914809128974953346881")
+INV_PI_HI_64: Decimal = Decimal("0.3183098861837906715377675267450287240689192914809128974953346882")
+SQRT2_LO_64: Decimal = Decimal("1.414213562373095048801688724209698078569671875376948073176679737")
+SQRT2_HI_64: Decimal = Decimal("1.414213562373095048801688724209698078569671875376948073176679738")
+
 M_PL_RED_GEV_D: Decimal = Decimal("2.4353637e18")
 BHSR_MIN_BAND_EV_D: Decimal = Decimal("2.6e-21")
-with localcontext() as _bhsr_ctx:
-    _bhsr_ctx.prec = 60
-    _LN_BHSR_MIN_BAND_D: Decimal = BHSR_MIN_BAND_EV_D.ln()
+BHSR_SMBH_LO_D: Decimal = Decimal("2.6e-21")
+BHSR_SMBH_HI_D: Decimal = Decimal("9.6e-17")
+BHSR_STELLAR_LO_D: Decimal = Decimal("1e-14")
+BHSR_STELLAR_HI_D: Decimal = Decimal("1e-10")
+BHSR_SMBH_F_FLOOR_D: Decimal = Decimal("1e15")
+
+_BHSR_CTX_FLOOR: Context = Context(
+    prec=64,
+    rounding=ROUND_FLOOR,
+    Emax=999999999,
+    Emin=-999999999,
+    traps=[InvalidOperation, DivisionByZero, Overflow],
+)
+_BHSR_CTX_CEIL: Context = Context(
+    prec=64,
+    rounding=ROUND_CEILING,
+    Emax=999999999,
+    Emin=-999999999,
+    traps=[InvalidOperation, DivisionByZero, Overflow],
+)
+
+
+def _ln_bracket_64(x: Decimal) -> tuple[Decimal, Decimal]:
+    """Return outward [ln_lo, ln_hi] enclosing exact ln(x) independent of ambient context."""
+    # Decimal.ln() error is < 1 ULP; 4-ULP outward padding guarantees strict containment.
+    v = _BHSR_CTX_FLOOR.ln(x)
+    lo = v
+    hi = v
+    for _ in range(4):
+        lo = _BHSR_CTX_FLOOR.next_minus(lo)
+        hi = _BHSR_CTX_FLOOR.next_plus(hi)
+    return (lo, hi)
+
+
+_LN_LOW_LO, _ = _ln_bracket_64(BHSR_SMBH_LO_D)
+_LN_BHSR_MIN_BAND_D: Decimal = _LN_LOW_LO
+_, _LN_GAP_LO_HI = _ln_bracket_64(BHSR_SMBH_HI_D)
+_LN_GAP_HI_LO, _ = _ln_bracket_64(BHSR_STELLAR_LO_D)
+_, _LN_HIGH_HI = _ln_bracket_64(BHSR_STELLAR_HI_D)
+
+_NORM_LO_64: Decimal = _BHSR_CTX_FLOOR.multiply(_BHSR_CTX_FLOOR.multiply(Decimal(2), PI_LO_64), SQRT2_LO_64)
+_NORM_HI_64: Decimal = _BHSR_CTX_CEIL.multiply(_BHSR_CTX_CEIL.multiply(Decimal(2), PI_HI_64), SQRT2_HI_64)
+_LN_NORM_LO_64, _ = _ln_bracket_64(_NORM_LO_64)
+_, _LN_NORM_HI_64 = _ln_bracket_64(_NORM_HI_64)
+_LN_MPL_LO_64, _LN_MPL_HI_64 = _ln_bracket_64(M_PL_RED_GEV_D)
+_LN_1E9_LO_64, _LN_1E9_HI_64 = _ln_bracket_64(Decimal("1e9"))
 
 AXIVERSE_7887DD4_ULA_MASSES_D: tuple[Decimal, ...] = tuple(
     Decimal(f"1e-{exp}") for exp in range(32, 23, -1)
@@ -370,6 +448,52 @@ def load_strict_json_decimal(path: str) -> Any:
 def dumps_strict_json(obj: Any) -> str:
     """Serialize to RFC-8259 JSON with sorted keys and no NaN/Infinity."""
     return json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=True, allow_nan=False) + "\n"
+
+
+def _format_strict_json_decimal(obj: Any, level: int = 0) -> str:
+    """Recursively serialize objects to sorted-key indented RFC-8259 JSON preserving finite Decimal tokens."""
+    if obj is None:
+        return "null"
+    if isinstance(obj, bool):
+        return "true" if obj else "false"
+    if isinstance(obj, int):
+        return str(obj)
+    if isinstance(obj, float):
+        if not math.isfinite(obj):
+            raise ValueError(f"Non-RFC-8259 float rejected: {obj!r}")
+        return json.dumps(obj, allow_nan=False)
+    if isinstance(obj, Decimal):
+        if not obj.is_finite():
+            raise ValueError(f"Non-RFC-8259 Decimal rejected: {obj!r}")
+        return str(obj)
+    if isinstance(obj, str):
+        return json.dumps(obj, ensure_ascii=True)
+    if isinstance(obj, (list, tuple)):
+        if not obj:
+            return "[]"
+        inner_indent = "  " * (level + 1)
+        closing_indent = "  " * level
+        items = [f"{inner_indent}{_format_strict_json_decimal(v, level + 1)}" for v in obj]
+        return "[\n" + ",\n".join(items) + f"\n{closing_indent}]"
+    if isinstance(obj, Mapping):
+        if not obj:
+            return "{}"
+        for k in obj.keys():
+            if not isinstance(k, str):
+                raise TypeError(f"JSON object keys must be str, got {type(k).__name__}")
+        inner_indent = "  " * (level + 1)
+        closing_indent = "  " * level
+        items = [
+            f"{inner_indent}{json.dumps(k, ensure_ascii=True)}: {_format_strict_json_decimal(obj[k], level + 1)}"
+            for k in sorted(obj.keys())
+        ]
+        return "{\n" + ",\n".join(items) + f"\n{closing_indent}}}"
+    raise TypeError(f"Object of type {type(obj).__name__} is not strict JSON serializable")
+
+
+def dumps_strict_json_decimal(obj: Any) -> str:
+    """Serialize to RFC-8259 JSON with sorted keys while preserving exact finite Decimal numbers."""
+    return _format_strict_json_decimal(obj, 0) + "\n"
 
 
 def _finite_float(value: Any, name: str) -> float:
@@ -501,6 +625,46 @@ def _parse_scalar_or_interval(val: Any, name: str, *, positive: bool = True) -> 
     return (scalar, scalar)
 
 
+def _finite_exact_rational(value: Any, name: str, *, allow_float: bool = True) -> Fraction:
+    """Convert int, finite Decimal, exact Fraction, or allowed float to exact Fraction."""
+    if isinstance(value, bool) or not isinstance(value, (int, float, Decimal, Fraction)):
+        raise TypeError(f"{name} must be finite real (not bool), got {type(value).__name__}")
+    if isinstance(value, Fraction):
+        return value
+    if isinstance(value, Decimal):
+        if not value.is_finite():
+            raise ValueError(f"{name} must be finite, got {value!r}")
+        return Fraction(value)
+    if isinstance(value, int):
+        return Fraction(value)
+    if not allow_float:
+        raise TypeError(f"{name} requires exact Decimal, int, or Fraction when strict_decimal=True, got float")
+    if not math.isfinite(value):
+        raise ValueError(f"{name} must be finite, got {value!r}")
+    return Fraction(Decimal(str(value)))
+
+
+def _interval_lo_hi_rational(
+    lo: Any,
+    hi: Any,
+    *,
+    allow_none_hi: bool = False,
+    allow_float: bool = True,
+    name: str = "interval",
+) -> tuple[Fraction, Fraction | None] | None:
+    lo_q = _finite_exact_rational(lo, f"{name}.lo", allow_float=allow_float) if lo is not None else None
+    hi_q = _finite_exact_rational(hi, f"{name}.hi", allow_float=allow_float) if hi is not None else None
+    if lo_q is None:
+        return None
+    if hi_q is None:
+        if allow_none_hi:
+            return (lo_q, None)
+        return None
+    if lo_q > hi_q:
+        raise ValueError(f"{name} lower bound {lo_q} exceeds upper bound {hi_q}")
+    return (lo_q, hi_q)
+
+
 def classify_proton_dim6(
     tau_lo_yr: Any,
     tau_hi_yr: Any,
@@ -511,11 +675,12 @@ def classify_proton_dim6(
 
     Note (#1426/#1510): E1a rev 4 (fa8f21fe) uses <= 7.8e34 yr for its HK 10-yr forecast
     predicate, whereas E-Matrix uses strict < 7.8e34 yr and keeps both conventions separate.
-    Pass strict_decimal=True (or use classify_proton_dim6_json) to forbid binary64 floats.
+    Pass strict_decimal=True (or use classify_proton_dim6_json) to forbid binary64 floats;
+    exact Fraction inputs are supported directly (#1699).
     """
     if type(strict_decimal) is not bool:
         raise TypeError("strict_decimal must be bool")
-    bounds = _interval_lo_hi_decimal(
+    bounds = _interval_lo_hi_rational(
         tau_lo_yr,
         tau_hi_yr,
         allow_float=not strict_decimal,
@@ -533,13 +698,17 @@ def classify_proton_dim6(
         }
     lo, hi = bounds
     assert hi is not None
-    if lo <= Decimal(0):
+    if lo <= 0:
         raise ValueError(f"tau_p_epio_yr must be strictly positive: [{lo}, {hi}]")
 
-    if hi < E1A_SK_DIM6_YR_D:
+    sk_q = Fraction(E1A_SK_DIM6_YR_D)
+    hk10_q = Fraction(E1A_HK_10YR_FORECAST_YR_D)
+    hk20_q = Fraction(E1A_HK_20YR_FORECAST_YR_D)
+
+    if hi < sk_q:
         status = "EXCLUDED"
         reason = "upper_below_sk_2p4e34_yr_90cl"
-    elif lo >= E1A_SK_DIM6_YR_D:
+    elif lo >= sk_q:
         status = "COMPATIBLE"
         reason = "lower_at_or_above_sk_2p4e34_yr_90cl"
     else:
@@ -550,10 +719,10 @@ def classify_proton_dim6(
         "status": status,
         "reason": reason,
         "current_bound_yr": E1A_SK_DIM6_YR,
-        "hk_10yr_7p8e34_within_reach": hi < E1A_HK_10YR_FORECAST_YR_D,
-        "hk_10yr_7p8e34_overlaps_reach": lo < E1A_HK_10YR_FORECAST_YR_D,
-        "hk_20yr_1e35_cl_unstated_within_reach": hi < E1A_HK_20YR_FORECAST_YR_D,
-        "hk_20yr_1e35_cl_unstated_overlaps_reach": lo < E1A_HK_20YR_FORECAST_YR_D,
+        "hk_10yr_7p8e34_within_reach": hi < hk10_q,
+        "hk_10yr_7p8e34_overlaps_reach": lo < hk10_q,
+        "hk_20yr_1e35_cl_unstated_within_reach": hi < hk20_q,
+        "hk_20yr_1e35_cl_unstated_overlaps_reach": lo < hk20_q,
     }
 
 
@@ -575,9 +744,21 @@ def classify_proton_dim6_json(raw_json: str) -> dict[str, Any]:
     return classify_proton_dim6(tau_val, tau_val, strict_decimal=True)
 
 
-def classify_proton_dim5(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
+def classify_proton_dim5(
+    tau_lo_yr: Any,
+    tau_hi_yr: Any,
+    *,
+    strict_decimal: bool = False,
+) -> dict[str, Any]:
     """E1b: p -> K+ nu vs Super-K 5.9e33 yr (90% CL) and DUNE 1.3e34 / HK 3.2e34 yr forecasts."""
-    bounds = _interval_lo_hi_decimal(tau_lo_yr, tau_hi_yr, name="tau_p_Knu_yr")
+    if type(strict_decimal) is not bool:
+        raise TypeError("strict_decimal must be bool")
+    bounds = _interval_lo_hi_rational(
+        tau_lo_yr,
+        tau_hi_yr,
+        allow_float=not strict_decimal,
+        name="tau_p_Knu_yr",
+    )
     if bounds is None:
         return {
             "status": "UNRESOLVED",
@@ -598,13 +779,17 @@ def classify_proton_dim5(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
         }
     lo, hi = bounds
     assert hi is not None
-    if lo <= Decimal(0):
+    if lo <= 0:
         raise ValueError(f"tau_p_Knu_yr must be strictly positive: [{lo}, {hi}]")
 
-    if hi < E1B_SK_DIM5_YR_D:
+    sk_q = Fraction(E1B_SK_DIM5_YR_D)
+    dune_q = Fraction(E1B_DUNE_FORECAST_YR_D)
+    hk_q = Fraction(E1B_HK_10YR_FORECAST_YR_D)
+
+    if hi < sk_q:
         status = "EXCLUDED"
         reason = "upper_below_sk_5p9e33_yr_90cl"
-    elif lo > E1B_SK_DIM5_YR_D:
+    elif lo > sk_q:
         status = "COMPATIBLE"
         reason = "lower_strictly_above_sk_5p9e33_yr_90cl"
     else:
@@ -617,17 +802,35 @@ def classify_proton_dim5(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
         "current_bound_yr": E1B_SK_DIM5_YR,
         "dune_400ktyr_1p3e34_forecast": {
             "threshold_yr": E1B_DUNE_FORECAST_YR,
-            "within_forecast_reach": hi < E1B_DUNE_FORECAST_YR_D,
-            "fully_within_forecast_reach": hi < E1B_DUNE_FORECAST_YR_D,
-            "overlaps_forecast_reach": lo < E1B_DUNE_FORECAST_YR_D,
+            "within_forecast_reach": hi < dune_q,
+            "fully_within_forecast_reach": hi < dune_q,
+            "overlaps_forecast_reach": lo < dune_q,
         },
         "hk_10yr_3p2e34_forecast": {
             "threshold_yr": E1B_HK_10YR_FORECAST_YR,
-            "within_forecast_reach": hi < E1B_HK_10YR_FORECAST_YR_D,
-            "fully_within_forecast_reach": hi < E1B_HK_10YR_FORECAST_YR_D,
-            "overlaps_forecast_reach": lo < E1B_HK_10YR_FORECAST_YR_D,
+            "within_forecast_reach": hi < hk_q,
+            "fully_within_forecast_reach": hi < hk_q,
+            "overlaps_forecast_reach": lo < hk_q,
         },
     }
+
+
+def classify_proton_dim5_json(raw_json: str) -> dict[str, Any]:
+    """Parse strict RFC-8259 JSON with exact Decimal values and classify p -> K+ nu."""
+    payload = loads_strict_json_decimal(raw_json)
+    if not isinstance(payload, Mapping):
+        raise TypeError("Proton dim-5 JSON payload must be a JSON object")
+    unknown_keys = sorted(set(payload.keys()) - ALLOWED_PROTON_DIM5_JSON_KEYS)
+    if unknown_keys:
+        raise ValueError(f"Unexpected keys in proton dim-5 JSON payload: {unknown_keys!r}")
+    tau_val = payload.get("tau_p_Knu_yr")
+    if tau_val is None:
+        return classify_proton_dim5(None, None, strict_decimal=True)
+    if isinstance(tau_val, list):
+        if len(tau_val) != 2:
+            raise ValueError("tau_p_Knu_yr must be a 2-element list when supplied as an interval")
+        return classify_proton_dim5(tau_val[0], tau_val[1], strict_decimal=True)
+    return classify_proton_dim5(tau_val, tau_val, strict_decimal=True)
 
 
 def _eval_harmonic_axion_cdi(params: Mapping[str, Any]) -> dict[str, Any]:
@@ -885,19 +1088,44 @@ def _bh_conservative_params(bh: Mapping[str, Any], t_sal_yr: float) -> dict[str,
     }
 
 
+def _ln_bhsr_mass_enclosure_64(
+    tau_lo_d: Decimal,
+    tau_hi_d: Decimal,
+    lam_lo_d: Decimal,
+    lam_hi_d: Decimal,
+) -> tuple[Decimal, Decimal]:
+    """Return outward [ln_m_lo_lower, ln_m_hi_upper] in 64-digit directed-rounding Decimal arithmetic."""
+    if tau_lo_d > tau_hi_d or lam_lo_d > lam_hi_d:
+        raise ValueError("Invalid BHSR interval order")
+    if tau_lo_d < INV_PI_LO_64:
+        raise ValueError(f"tau_a must be >= 1/pi for stretched monotonic map, got {tau_lo_d}")
+
+    # Upper bound on m_a occurs at (tau_lo, lam_hi)
+    ln_lam_hi_lo, ln_lam_hi_hi = _ln_bracket_64(lam_hi_d)
+    ln_tau_lo_lo, ln_tau_lo_hi = _ln_bracket_64(tau_lo_d)
+    hi_pos = _BHSR_CTX_CEIL.add(
+        _BHSR_CTX_CEIL.add(_BHSR_CTX_CEIL.multiply(Decimal(2), ln_lam_hi_hi), _LN_NORM_HI_64),
+        _BHSR_CTX_CEIL.add(ln_tau_lo_hi, _LN_1E9_HI_64),
+    )
+    hi_neg = _BHSR_CTX_FLOOR.add(_LN_MPL_LO_64, _BHSR_CTX_FLOOR.multiply(PI_LO_64, tau_lo_d))
+    ln_m_hi_upper = _BHSR_CTX_CEIL.subtract(hi_pos, hi_neg)
+
+    # Lower bound on m_a occurs at (tau_hi, lam_lo)
+    ln_lam_lo_lo, _ = _ln_bracket_64(lam_lo_d)
+    ln_tau_hi_lo, _ = _ln_bracket_64(tau_hi_d)
+    lo_pos = _BHSR_CTX_FLOOR.add(
+        _BHSR_CTX_FLOOR.add(_BHSR_CTX_FLOOR.multiply(Decimal(2), ln_lam_lo_lo), _LN_NORM_LO_64),
+        _BHSR_CTX_FLOOR.add(ln_tau_hi_lo, _LN_1E9_LO_64),
+    )
+    lo_neg = _BHSR_CTX_CEIL.add(_LN_MPL_HI_64, _BHSR_CTX_CEIL.multiply(PI_HI_64, tau_hi_d))
+    ln_m_lo_lower = _BHSR_CTX_FLOOR.subtract(lo_pos, lo_neg)
+
+    return (ln_m_lo_lower, ln_m_hi_upper)
+
+
 def _ln_bhsr_mass_hi_dec60(tau_lo_d: Decimal, lam_hi_d: Decimal) -> Decimal:
-    """Compute exact 60-digit ln(m_a_hi / eV) for monotonic stretched IIB instanton map."""
-    with localcontext() as ctx:
-        ctx.prec = 60
-        norm = Decimal(2) * PI_60_D * Decimal(2).sqrt()
-        return (
-            Decimal(2) * lam_hi_d.ln()
-            + norm.ln()
-            + tau_lo_d.ln()
-            - M_PL_RED_GEV_D.ln()
-            - PI_60_D * tau_lo_d
-            + Decimal("1e9").ln()
-        )
+    """Backward-compatible wrapper returning upper enclosure of ln(m_a_hi / eV)."""
+    return _ln_bhsr_mass_enclosure_64(tau_lo_d, tau_lo_d, lam_hi_d, lam_hi_d)[1]
 
 
 def _evaluate_bhsr_boxes(
@@ -908,6 +1136,10 @@ def _evaluate_bhsr_boxes(
     constants: Mapping[str, float] = AXIVERSE_7887DD4_CONSTANTS,
     rules: Mapping[str, Any] = AXIVERSE_7887DD4_BHSR_RULES,
     catalog: Mapping[str, Mapping[str, Any]] = AXIVERSE_7887DD4_BH_CATALOG,
+    *,
+    exact_disjoint_smbh: bool | None = None,
+    exact_disjoint_stellar: bool | None = None,
+    exact_in_smbh_band: bool | None = None,
 ) -> dict[str, Any]:
     if (
         not (math.isfinite(m_lo) and math.isfinite(m_hi) and math.isfinite(f_lo) and math.isfinite(f_hi))
@@ -1022,8 +1254,8 @@ def _evaluate_bhsr_boxes(
     st_lo, st_hi = [float(x) for x in rules["stellar_full_sensitivity_band_eV"]]
     smbh_f_floor = float(rules["smbh_f_pert_sensitivity_floor_GeV"])
 
-    disjoint_smbh = m_hi < smbh_lo or m_lo > smbh_hi
-    disjoint_stellar = m_hi < st_lo or m_lo > st_hi
+    disjoint_smbh = exact_disjoint_smbh if exact_disjoint_smbh is not None else (m_hi < smbh_lo or m_lo > smbh_hi)
+    disjoint_stellar = exact_disjoint_stellar if exact_disjoint_stellar is not None else (m_hi < st_lo or m_lo > st_hi)
 
     if disjoint_smbh and disjoint_stellar:
         return {
@@ -1058,7 +1290,11 @@ def _evaluate_bhsr_boxes(
             "sensitivity_followup_required": False,
         }
 
-    in_smbh_band = m_lo >= smbh_lo and m_hi <= smbh_hi and f_lo >= smbh_f_floor
+    in_smbh_band = (
+        exact_in_smbh_band
+        if exact_in_smbh_band is not None
+        else (m_lo >= smbh_lo and m_hi <= smbh_hi and f_lo >= smbh_f_floor)
+    )
     if in_smbh_band:
         return {
             "status": RAW_7887DD4_TO_SLOT["FLAGGED_SENSITIVITY"],
@@ -1094,7 +1330,7 @@ def classify_axiverse_bhsr(
     tau_a: Any = None,
     instanton_prefactor_GeV: Any = None,
 ) -> dict[str, Any]:
-    """BHSR & instanton f_a filter with exact 7887dd4 5-BH m=1 physics & strict bool scope guard."""
+    """BHSR & instanton f_a filter with 64-digit outward 3-region enclosure & strict direct precedence."""
     if type(scope_verified) is not bool or scope_verified is not True:
         return {
             "status": "OPEN",
@@ -1103,9 +1339,59 @@ def classify_axiverse_bhsr(
             "sensitivity_followup_required": False,
         }
 
-    has_direct_mass = m_a_lo_eV is not None and m_a_hi_eV is not None
-    has_direct_f = f_pert_lo_GeV is not None and f_pert_hi_GeV is not None
-    if tau_a is not None and (not has_direct_mass or not has_direct_f):
+    # Parse direct mass/f_pert bounds in exact Decimal FIRST so reversed/non-positive edges are never dropped (#1539, #1569).
+    m_bounds_d = _interval_lo_hi_decimal(m_a_lo_eV, m_a_hi_eV, name="m_a_eV")
+    f_bounds_d = _interval_lo_hi_decimal(f_pert_lo_GeV, f_pert_hi_GeV, name="f_pert_GeV")
+
+    if m_bounds_d is not None and f_bounds_d is not None:
+        m_lo_d, m_hi_d = m_bounds_d
+        f_lo_d, f_hi_d = f_bounds_d
+        assert m_hi_d is not None and f_hi_d is not None
+        if m_lo_d <= Decimal(0) or f_lo_d <= Decimal(0):
+            raise ValueError(
+                f"BHSR m_a_eV and f_pert_GeV must be strictly positive: m=[{m_lo_d},{m_hi_d}], f=[{f_lo_d},{f_hi_d}]"
+            )
+
+        # Single-region exact Decimal whole-box disjointness before binary64 conversion (#1522, #1555, #1575, #1586).
+        disjoint_region: str | None = None
+        if m_hi_d < BHSR_SMBH_LO_D:
+            disjoint_region = "below_smbh_2p6e_21_eV"
+        elif m_lo_d > BHSR_SMBH_HI_D and m_hi_d < BHSR_STELLAR_LO_D:
+            disjoint_region = "inter_band_gap_9p6e_17_to_1e_14_eV"
+        elif m_lo_d > BHSR_STELLAR_HI_D:
+            disjoint_region = "above_stellar_1e_10_eV"
+
+        if disjoint_region is not None:
+            return {
+                "status": RAW_7887DD4_TO_SLOT["WITHIN_SCREEN"],
+                "raw_7887dd4_status": "WITHIN_SCREEN",
+                "reason": (
+                    f"Exact Decimal mass interval certified wholly inside single disjoint region {disjoint_region} "
+                    "outside both SMBH and stellar BHSR bands."
+                ),
+                "sensitivity_followup_required": False,
+                "exact_decimal_disjoint_certified": True,
+                "disjoint_region": disjoint_region,
+            }
+
+        exact_disjoint_smbh = (m_hi_d < BHSR_SMBH_LO_D) or (m_lo_d > BHSR_SMBH_HI_D)
+        exact_disjoint_stellar = (m_hi_d < BHSR_STELLAR_LO_D) or (m_lo_d > BHSR_STELLAR_HI_D)
+        exact_in_smbh_band = (
+            m_lo_d >= BHSR_SMBH_LO_D and m_hi_d <= BHSR_SMBH_HI_D and f_lo_d >= BHSR_SMBH_F_FLOOR_D
+        )
+        m_lo, m_hi = float(m_lo_d), float(m_hi_d)
+        f_lo, f_hi = float(f_lo_d), float(f_hi_d)
+        return _evaluate_bhsr_boxes(
+            m_lo,
+            m_hi,
+            f_lo,
+            f_hi,
+            exact_disjoint_smbh=exact_disjoint_smbh,
+            exact_disjoint_stellar=exact_disjoint_stellar,
+            exact_in_smbh_band=exact_in_smbh_band,
+        )
+
+    if tau_a is not None:
         if instanton_prefactor_GeV is None:
             return {
                 "status": "OPEN",
@@ -1117,55 +1403,86 @@ def classify_axiverse_bhsr(
         lam_d = _parse_scalar_or_interval_decimal(
             instanton_prefactor_GeV, "bhsr.instanton_prefactor_GeV", positive=True
         )
-        with localcontext() as ctx:
-            ctx.prec = 60
-            stretched_ok = tau_d[0] * PI_60_D >= Decimal(1)
-        if not stretched_ok:
+        if tau_d[0] < INV_PI_LO_64:
             raise ValueError(f"tau_a must be >= 1/pi for stretched monotonic map, got {tau_d[0]}")
-        ln_m_hi = _ln_bhsr_mass_hi_dec60(tau_d[0], lam_d[1])
-        if ln_m_hi < _LN_BHSR_MIN_BAND_D - Decimal("1e-50"):
+        if tau_d[0] < INV_PI_HI_64:
+            return {
+                "status": RAW_7887DD4_TO_SLOT["OPEN"],
+                "raw_7887dd4_status": "OPEN",
+                "reason": "tau_a sits inside the 64-digit 1/pi uncertainty strip (fail-closed OPEN).",
+                "sensitivity_followup_required": False,
+            }
+
+        try:
+            ln_m_lo_lower, ln_m_hi_upper = _ln_bhsr_mass_enclosure_64(
+                tau_d[0], tau_d[1], lam_d[0], lam_d[1]
+            )
+        except DecimalException:
+            return {
+                "status": RAW_7887DD4_TO_SLOT["OPEN"],
+                "raw_7887dd4_status": "OPEN",
+                "reason": "Extreme exponent or DecimalException in 64-digit log-space BHSR enclosure (fail-closed OPEN).",
+                "sensitivity_followup_required": False,
+            }
+
+        log_disjoint_region: str | None = None
+        if ln_m_hi_upper < _LN_LOW_LO:
+            log_disjoint_region = "below_smbh_2p6e_21_eV"
+        elif ln_m_lo_lower > _LN_GAP_LO_HI and ln_m_hi_upper < _LN_GAP_HI_LO:
+            log_disjoint_region = "inter_band_gap_9p6e_17_to_1e_14_eV"
+        elif ln_m_lo_lower > _LN_HIGH_HI:
+            log_disjoint_region = "above_stellar_1e_10_eV"
+
+        if log_disjoint_region is not None:
             return {
                 "status": RAW_7887DD4_TO_SLOT["WITHIN_SCREEN"],
                 "raw_7887dd4_status": "WITHIN_SCREEN",
                 "reason": (
-                    "Mass upper bound certified strictly below 2.6e-21 eV "
-                    "(both SMBH and stellar BHSR bands) in 60-digit log space without evaluating f_CD."
+                    f"Mass interval certified wholly inside single disjoint region {log_disjoint_region} "
+                    "in outward 64-digit log space without evaluating f_CD."
                 ),
                 "sensitivity_followup_required": False,
                 "log_space_disjoint_certified": True,
+                "disjoint_region": log_disjoint_region,
             }
+
         tau_iv = (float(tau_d[0]), float(tau_d[1]))
         lam_iv = (float(lam_d[0]), float(lam_d[1]))
-        if not all(math.isfinite(v) for v in (*tau_iv, *lam_iv)):
+        if not all(math.isfinite(v) for v in (*tau_iv, *lam_iv)) or tau_iv[0] < 1.0 / math.pi:
             return {
                 "status": RAW_7887DD4_TO_SLOT["OPEN"],
                 "raw_7887dd4_status": "OPEN",
-                "reason": "Non-finite tau_a or instanton_prefactor_GeV in binary64 BHSR evaluation (fail-closed OPEN).",
+                "reason": "Non-finite or binary64 1/pi boundary rounding in tau_a BHSR evaluation (fail-closed OPEN).",
                 "sensitivity_followup_required": False,
             }
         (m_lo, m_hi), (f_lo, f_hi) = map_tau_to_axion_box(tau_iv, lam_iv)
-        return _evaluate_bhsr_boxes(m_lo, m_hi, f_lo, f_hi)
+        exact_disjoint_smbh = (ln_m_hi_upper < _LN_LOW_LO) or (ln_m_lo_lower > _LN_GAP_LO_HI)
+        exact_disjoint_stellar = (ln_m_hi_upper < _LN_GAP_HI_LO) or (ln_m_lo_lower > _LN_HIGH_HI)
+        return _evaluate_bhsr_boxes(
+            m_lo,
+            m_hi,
+            f_lo,
+            f_hi,
+            exact_disjoint_smbh=exact_disjoint_smbh,
+            exact_disjoint_stellar=exact_disjoint_stellar,
+        )
 
-    m_bounds = _interval_lo_hi(m_a_lo_eV, m_a_hi_eV, name="m_a_eV")
-    f_bounds = _interval_lo_hi(f_pert_lo_GeV, f_pert_hi_GeV, name="f_pert_GeV")
-    if m_bounds is None or f_bounds is None:
-        return {
-            "status": "OPEN",
-            "raw_7887dd4_status": "OPEN",
-            "reason": "missing_mass_or_decay_constant_interval",
-            "sensitivity_followup_required": False,
-        }
-    m_lo, m_hi = m_bounds
-    f_lo, f_hi = f_bounds
-    assert m_hi is not None and f_hi is not None
-    if m_lo <= 0.0 or f_lo <= 0.0:
-        raise ValueError(f"BHSR m_a_eV and f_pert_GeV must be strictly positive: m=[{m_lo},{m_hi}], f=[{f_lo},{f_hi}]")
-
-    return _evaluate_bhsr_boxes(m_lo, m_hi, f_lo, f_hi)
+    return {
+        "status": "OPEN",
+        "raw_7887dd4_status": "OPEN",
+        "reason": "missing_mass_or_decay_constant_interval",
+        "sensitivity_followup_required": False,
+    }
 
 
-def classify_axiverse_qcd_axion(cfg: Mapping[str, Any]) -> dict[str, Any]:
-    """Evaluate 7887dd4 QCD axion KSVZ NS-cooling (<=16 meV), ADMX DFSZ, and DMRadio-GUT tag."""
+def classify_axiverse_qcd_axion(
+    cfg: Mapping[str, Any],
+    *,
+    strict_decimal: bool = False,
+) -> dict[str, Any]:
+    """Evaluate 7887dd4 QCD axion KSVZ NS-cooling (<=16 meV), exact ADMX DFSZ, and DMRadio-GUT tag."""
+    if type(strict_decimal) is not bool:
+        raise TypeError("strict_decimal must be bool")
     applicable = cfg.get("applicable", True)
     if type(applicable) is not bool:
         raise TypeError("qcd_axion.applicable must be bool")
@@ -1175,6 +1492,7 @@ def classify_axiverse_qcd_axion(cfg: Mapping[str, Any]) -> dict[str, Any]:
             "raw_7887dd4_status": "NOT_APPLICABLE",
             "reason": "QCD axion corridor marked not applicable.",
             "dmradio_gut_target": False,
+            "evaluation_method": "exact_fraction_qcd_axion_v1",
         }
     scope_verified = cfg.get("scope_verified")
     if type(scope_verified) is not bool or scope_verified is not True or cfg.get("f_a_GeV") is None:
@@ -1183,30 +1501,41 @@ def classify_axiverse_qcd_axion(cfg: Mapping[str, Any]) -> dict[str, Any]:
             "raw_7887dd4_status": "OPEN",
             "reason": "Missing f_a_GeV or unverified QCD coupling scope.",
             "dmradio_gut_target": False,
+            "evaluation_method": "exact_fraction_qcd_axion_v1",
         }
 
-    f_lo, f_hi = _parse_scalar_or_interval(cfg["f_a_GeV"], "qcd_axion.f_a_GeV", positive=True)
+    allow_float = not strict_decimal
+    f_lo_d, f_hi_d = _parse_scalar_or_interval_decimal(
+        cfg["f_a_GeV"], "qcd_axion.f_a_GeV", positive=True, allow_float=allow_float
+    )
     model_class = cfg.get("model_class", "")
     qcd = AXIVERSE_7887DD4_QCD
 
-    m_base = float(qcd["m_a_at_1e12_GeV_uEV"]) * 1e-6
-    m_sig = float(qcd["m_a_sigma_total_uEV"]) * 1e-6
-    m_lo_eV = (m_base - m_sig) * (1e12 / f_hi)
-    m_hi_eV = (m_base + m_sig) * (1e12 / f_lo)
+    m_base_u = Fraction(str(qcd["m_a_at_1e12_GeV_uEV"]))
+    m_sig_u = Fraction(str(qcd["m_a_sigma_total_uEV"]))
+    scale_1e12 = Fraction(10**12)
+    f_lo_q = Fraction(f_lo_d)
+    f_hi_q = Fraction(f_hi_d)
 
-    dm_lo_eV = float(qcd["dmradio_gut_forecast_band_neV"][0]) * 1e-9
-    dm_hi_eV = float(qcd["dmradio_gut_forecast_band_neV"][1]) * 1e-9
-    dmradio_target = not (m_hi_eV < dm_lo_eV or m_lo_eV > dm_hi_eV)
+    m_lo_u = (m_base_u - m_sig_u) * scale_1e12 / f_hi_q
+    m_hi_u = (m_base_u + m_sig_u) * scale_1e12 / f_lo_q
+    m_lo_eV = float(m_lo_u * Fraction(1, 10**6))
+    m_hi_eV = float(m_hi_u * Fraction(1, 10**6))
 
-    ksvz_limit_eV = float(qcd["ksvz_m_a_upper_95_meV"]) * 1e-3
-    admx_lo_eV = float(qcd["admx_dfsz_current_band_uEV"][0]) * 1e-6
-    admx_hi_eV = float(qcd["admx_dfsz_current_band_uEV"][1]) * 1e-6
+    # DMRadio band [0.4, 120.0] neV = [0.0004, 0.12] ueV
+    dm_lo_u = Fraction(str(qcd["dmradio_gut_forecast_band_neV"][0])) / Fraction(1000)
+    dm_hi_u = Fraction(str(qcd["dmradio_gut_forecast_band_neV"][1])) / Fraction(1000)
+    dmradio_target = not (m_hi_u < dm_lo_u or m_lo_u > dm_hi_u)
+
+    ksvz_limit_u = Fraction(str(qcd["ksvz_m_a_upper_95_meV"])) * Fraction(1000)
+    admx_lo_u = Fraction(str(qcd["admx_dfsz_current_band_uEV"][0]))
+    admx_hi_u = Fraction(str(qcd["admx_dfsz_current_band_uEV"][1]))
 
     if model_class == "KSVZ":
-        if m_lo_eV > ksvz_limit_eV:
+        if m_lo_u > ksvz_limit_u:
             raw = "EXCLUDED_95"
             reason = "KSVZ QCD axion m_a_min exceeds 16 meV isolated NS cooling 95% bound."
-        elif m_hi_eV < ksvz_limit_eV:
+        elif m_hi_u < ksvz_limit_u:
             raw = "WITHIN_SCREEN"
             reason = "KSVZ QCD axion m_a_max lies strictly below 16 meV NS cooling 95% bound."
         else:
@@ -1218,26 +1547,32 @@ def classify_axiverse_qcd_axion(cfg: Mapping[str, Any]) -> dict[str, Any]:
             "reason": reason,
             "m_a_eV_box": [m_lo_eV, m_hi_eV],
             "dmradio_gut_target": dmradio_target,
+            "evaluation_method": "exact_fraction_qcd_axion_v1",
         }
 
     if model_class == "DFSZ":
         dm_frac = cfg.get("local_dm_fraction")
-        if dm_frac is not None:
-            frac_lo, _ = _parse_scalar_or_interval(dm_frac, "qcd_axion.local_dm_fraction", positive=False)
-            if frac_lo >= 1.0 and m_lo_eV >= admx_lo_eV and m_hi_eV <= admx_hi_eV:
+        dfsz_app = cfg.get("admx_dfsz_applicable", True)
+        if dm_frac is not None and dfsz_app is True:
+            frac_lo_d, frac_hi_d = _parse_scalar_or_interval_decimal(
+                dm_frac, "qcd_axion.local_dm_fraction", positive=False, allow_float=allow_float
+            )
+            if frac_lo_d == Decimal(1) and frac_hi_d == Decimal(1) and m_lo_u >= admx_lo_u and m_hi_u <= admx_hi_u:
                 return {
                     "status": RAW_7887DD4_TO_SLOT["EXCLUDED_95"],
                     "raw_7887dd4_status": "EXCLUDED_95",
                     "reason": "DFSZ 100% DM lies inside ADMX narrow haloscope band [2.66, 3.31] ueV.",
                     "m_a_eV_box": [m_lo_eV, m_hi_eV],
                     "dmradio_gut_target": dmradio_target,
+                    "evaluation_method": "exact_fraction_qcd_axion_v1",
                 }
         return {
             "status": RAW_7887DD4_TO_SLOT["OPEN"],
             "raw_7887dd4_status": "OPEN",
-            "reason": "DFSZ cooling bound outside KSVZ-only 16 meV scope; explicit DFSZ cooling likelihood required.",
+            "reason": "DFSZ cooling bound outside KSVZ-only 16 meV scope; explicit DFSZ cooling likelihood or exact 100% DM inside ADMX required.",
             "m_a_eV_box": [m_lo_eV, m_hi_eV],
             "dmradio_gut_target": dmradio_target,
+            "evaluation_method": "exact_fraction_qcd_axion_v1",
         }
 
     return {
@@ -1246,6 +1581,7 @@ def classify_axiverse_qcd_axion(cfg: Mapping[str, Any]) -> dict[str, Any]:
         "reason": f"Unsupported or unspecified QCD axion model_class {model_class!r}.",
         "m_a_eV_box": [m_lo_eV, m_hi_eV],
         "dmradio_gut_target": dmradio_target,
+        "evaluation_method": "exact_fraction_qcd_axion_v1",
     }
 
 
@@ -1265,6 +1601,7 @@ def classify_axiverse_ula(
             "status": "NOT_APPLICABLE",
             "raw_7887dd4_status": "NOT_APPLICABLE",
             "reason": "ULA corridor marked not applicable.",
+            "evaluation_method": "exact_decimal_ula_table2_v1",
         }
     scope_verified = cfg.get("scope_verified")
     if (
@@ -1277,6 +1614,7 @@ def classify_axiverse_ula(
             "status": "OPEN",
             "raw_7887dd4_status": "OPEN",
             "reason": "Missing m_a_eV, omega_a_h2, or scope_verified.",
+            "evaluation_method": "exact_decimal_ula_table2_v1",
         }
 
     allow_float = not strict_decimal
@@ -1292,6 +1630,7 @@ def classify_axiverse_ula(
             "status": "OPEN",
             "raw_7887dd4_status": "OPEN",
             "reason": "ULA mass interval is non-degenerate; Rogers et al. Table 2 has no verified interpolation rule.",
+            "evaluation_method": "exact_decimal_ula_table2_v1",
         }
 
     matched_idx = None
@@ -1305,6 +1644,7 @@ def classify_axiverse_ula(
             "status": "OPEN",
             "raw_7887dd4_status": "OPEN",
             "reason": "ULA mass lies outside exact Rogers et al. Table 2 grid (no unverified interpolation).",
+            "evaluation_method": "exact_decimal_ula_table2_v1",
         }
 
     limit_d = AXIVERSE_7887DD4_ULA_LIMITS_D[matched_idx]
@@ -1323,6 +1663,7 @@ def classify_axiverse_ula(
         "raw_7887dd4_status": raw,
         "reason": reason,
         "boss_caveat_1e26": caveat_1e26,
+        "evaluation_method": "exact_decimal_ula_table2_v1",
     }
 
 
@@ -1343,12 +1684,12 @@ def evaluate_axiverse_7887dd4_bundle(candidate: Mapping[str, Any]) -> dict[str, 
         m_raw = bhsr_cfg.get("m_a_eV")
         f_raw = bhsr_cfg.get("f_pert_GeV")
         m_lo, m_hi = (
-            _parse_scalar_or_interval(m_raw, "bhsr.m_a_eV", positive=True)
+            _parse_scalar_or_interval_decimal(m_raw, "bhsr.m_a_eV", positive=True)
             if m_raw is not None
             else (None, None)
         )
         f_lo, f_hi = (
-            _parse_scalar_or_interval(f_raw, "bhsr.f_pert_GeV", positive=True)
+            _parse_scalar_or_interval_decimal(f_raw, "bhsr.f_pert_GeV", positive=True)
             if f_raw is not None
             else (None, None)
         )
@@ -1439,11 +1780,11 @@ def compare_sum_vs_splitting_corner_exact(
     sum_eV: Any,
     lightest_eV: Any,
 ) -> int:
-    """Exact sign of sum_eV - (x + sqrt(x^2 + d1) + sqrt(x^2 + d2)) via Fraction algebra (-1, 0, +1)."""
+    """Exact Rule E sign of sum_eV - (x + sqrt(x^2 + d1) + sqrt(x^2 + d2)) via Fraction algebra."""
     if ordering not in ("NO", "IO"):
         raise ValueError(f"ordering must be 'NO' or 'IO', got {ordering!r}")
-    if corner not in ("min", "max"):
-        raise ValueError(f"corner must be 'min' or 'max', got {corner!r}")
+    if corner not in ("min", "max", "best"):
+        raise ValueError(f"corner must be 'min', 'max', or 'best', got {corner!r}")
     s_d = _finite_decimal(sum_eV, "sum_eV")
     x_d = _finite_decimal(lightest_eV, "lightest_eV")
     if s_d < Decimal(0):
@@ -1456,17 +1797,117 @@ def compare_sum_vs_splitting_corner_exact(
     a = x * x + d1
     b = x * x + d2
     t = s - x
-    if t <= 0:
+    if t < 0:
         return -1
     q = t * t - a - b
-    if q <= 0:
+    if q < 0:
         return -1
+    if q == 0:
+        return 0 if (a == 0 and b == 0) else -1
     disc = q * q - 4 * a * b
     if disc < 0:
         return -1
     if disc > 0:
         return 1
     return 0
+
+
+def _ecosmo_rule_b_reference(
+    ordering: str,
+    corner: str,
+    lightest_d: Decimal,
+    cosmology: str,
+) -> dict[str, Any]:
+    """Emit exact symbolic Rule B irrational edge metadata matching E-cosmo v2.8 (calcite #2728)."""
+    x = Fraction(lightest_d)
+    d1, d2 = NUFIT6_IC24_SPLITTING_BOX_3SIGMA_FRAC[ordering][corner]
+    r1 = x * x + d1
+    r2 = x * x + d2
+    radicands = [f"{r1.numerator}/{r1.denominator}", f"{r2.numerator}/{r2.denominator}"]
+    thr_d = ECOSMO_V2_THRESHOLDS_D[ordering]
+
+    if corner == "best":
+        edge_id = f"{ordering} central floor"
+        outside_verdict = "MARGINAL_OSC"
+        edge_verdict = "UNRESOLVED_DE" if cosmology == "DE" else "SURVIVES_OSC_LCDM"
+    elif x == 0:
+        edge_id = f"{ordering} box3 floor"
+        outside_verdict = "FAIL_OSC"
+        edge_verdict = "MARGINAL_OSC"
+    else:
+        edge_id = f"S_{corner}({ordering}, {lightest_d})"
+        outside_verdict = "FAIL_OSC"
+        if cosmology == "DE":
+            # All nonzero-x 3-sigma box edges at physical lightest masses exceed floor_central.
+            edge_verdict = (
+                "MARGINAL_OSC"
+                if compare_sum_vs_splitting_corner_exact(ordering, corner, thr_d["floor_central"], lightest_d) == 1
+                else "UNRESOLVED_DE"
+            )
+        elif lightest_d > thr_d["kill_lightest"]:
+            edge_verdict = "KILLED_OSC_95"
+        else:
+            cmp_kill = compare_sum_vs_splitting_corner_exact(ordering, corner, thr_d["kill_sum"], lightest_d)
+            if cmp_kill < 0:
+                edge_verdict = "KILLED_OSC_95"
+            elif lightest_d == thr_d["kill_lightest"]:
+                edge_verdict = "UNRESOLVED_CONTACT"
+            else:
+                cmp_surv = compare_sum_vs_splitting_corner_exact(ordering, corner, thr_d["survival_edge"], lightest_d)
+                if cmp_surv < 0:
+                    edge_verdict = "UNRESOLVED_CONVENTION"
+                elif cmp_surv == 0:
+                    edge_verdict = "UNRESOLVED_CONTACT"
+                else:
+                    edge_verdict = "SURVIVES_OSC_LCDM"
+
+    out: dict[str, Any] = {
+        "id": edge_id,
+        "ordering": ordering,
+        "corner": corner,
+        "lightest_eV": str(lightest_d),
+        "radicands_with_x2": radicands,
+        "in_box_side": "closed",
+        "outside_verdict": outside_verdict,
+        "edge_verdict": edge_verdict,
+    }
+    if corner in ECOSMO_V2_8_SPLITTING_LABELS[ordering]:
+        out["splittings"] = list(ECOSMO_V2_8_SPLITTING_LABELS[ordering][corner])
+    return out
+
+
+def _ecosmo_symbolic_subregions(
+    ordering: str,
+    cosmology: str,
+    lo: Decimal,
+    hi: Decimal,
+    l_val: Decimal | None,
+) -> list[dict[str, Any]]:
+    """List crossed Rule B symbolic irrational box/floor references for fixed-lightest or sum-only intervals."""
+    crossings: list[dict[str, Any]] = []
+    if l_val is None:
+        if (
+            compare_sum_vs_splitting_corner_exact(ordering, "min", lo, Decimal(0)) < 0
+            and compare_sum_vs_splitting_corner_exact(ordering, "min", hi, Decimal(0)) >= 0
+        ):
+            crossings.append(_ecosmo_rule_b_reference(ordering, "min", Decimal(0), cosmology))
+        if (
+            compare_sum_vs_splitting_corner_exact(ordering, "best", lo, Decimal(0)) < 0
+            and compare_sum_vs_splitting_corner_exact(ordering, "best", hi, Decimal(0)) >= 0
+        ):
+            crossings.append(_ecosmo_rule_b_reference(ordering, "best", Decimal(0), cosmology))
+    else:
+        if (
+            compare_sum_vs_splitting_corner_exact(ordering, "min", lo, l_val) < 0
+            and compare_sum_vs_splitting_corner_exact(ordering, "min", hi, l_val) >= 0
+        ):
+            crossings.append(_ecosmo_rule_b_reference(ordering, "min", l_val, cosmology))
+        if (
+            compare_sum_vs_splitting_corner_exact(ordering, "max", lo, l_val) <= 0
+            and compare_sum_vs_splitting_corner_exact(ordering, "max", hi, l_val) > 0
+        ):
+            crossings.append(_ecosmo_rule_b_reference(ordering, "max", l_val, cosmology))
+    return crossings
 
 
 def evaluate_ecosmo_v2_point(
@@ -1476,7 +1917,7 @@ def evaluate_ecosmo_v2_point(
     cosmology: Any = "LCDM",
     lightest_eV: Any = None,
 ) -> dict[str, Any]:
-    """Exact E-cosmo v2.2 (cd1fd14) scalar evaluator with strict UNRESOLVED_CONTACT edges."""
+    """Exact E-cosmo v2.8 (2e34d2bf) scalar evaluator using Rule 1 3*x, closed 3-sigma box, & Rule E."""
     if ordering not in ("NO", "IO"):
         raise ValueError(f"ordering must be 'NO' or 'IO', got {ordering!r}")
     if cosmology not in ("LCDM", "DE"):
@@ -1489,15 +1930,23 @@ def evaluate_ecosmo_v2_point(
         l_val = _finite_decimal(lightest_eV, "lightest_eV")
         if l_val < Decimal(0):
             raise ValueError(f"lightest_eV must be non-negative, got {l_val}")
-        if s_val < Decimal(3) * l_val:
+        if Fraction(s_val) < 3 * Fraction(l_val):
             raise ValueError(f"sum_mnu_eV ({s_val}) cannot be below 3 * lightest_eV ({l_val})")
 
     thr = ECOSMO_V2_THRESHOLDS_D[ordering]
     flags = {name: (s_val > val) for name, val in ECOSMO_V2_FLAG_THRESHOLDS_D.items()}
 
-    if s_val < thr["floor_box3"]:
+    if l_val is None:
+        outside_box = compare_sum_vs_splitting_corner_exact(ordering, "min", s_val, Decimal(0)) < 0
+    else:
+        outside_box = (
+            compare_sum_vs_splitting_corner_exact(ordering, "min", s_val, l_val) < 0
+            or compare_sum_vs_splitting_corner_exact(ordering, "max", s_val, l_val) > 0
+        )
+
+    if outside_box:
         disp = "FAIL_OSC"
-    elif s_val < thr["floor_central"]:
+    elif compare_sum_vs_splitting_corner_exact(ordering, "best", s_val, Decimal(0)) < 0:
         disp = "MARGINAL_OSC"
     elif cosmology == "DE":
         disp = "UNRESOLVED_DE"
@@ -1518,7 +1967,7 @@ def evaluate_ecosmo_v2_point(
         "sum_eV": float(s_val),
         "lightest_eV": float(l_val) if l_val is not None else None,
         "flags": flags,
-        "exact_edge_policy": "strict_contact_unresolved_per_ecosmo_v2_2",
+        "exact_edge_policy": "strict_contact_unresolved_and_closed_box_per_ecosmo_v2_8",
     }
 
 
@@ -1531,7 +1980,7 @@ def classify_neutrino_sum(
     lightest_lo_eV: Any = None,
     lightest_hi_eV: Any = None,
 ) -> dict[str, Any]:
-    """DESI DR2 oscillation-prior neutrino mass sum two-tier corridor (E-cosmo v2 + E-Schema)."""
+    """DESI DR2 oscillation-prior neutrino mass sum two-tier corridor aligned with E-cosmo v2.8 (2e34d2bf)."""
     if cosmology not in ("LCDM", "DE"):
         raise ValueError(f"cosmology must be 'LCDM' or 'DE', got {cosmology!r}")
     if ordering is None:
@@ -1569,100 +2018,75 @@ def classify_neutrino_sum(
             raise ValueError(f"lightest_eV cannot be negative: [{l_lo}, {l_hi}]")
         if l_lo > l_hi:
             raise ValueError(f"lightest_eV lower bound {l_lo} exceeds upper bound {l_hi}")
-        if hi < Decimal(3) * l_lo:
+        if Fraction(hi) < 3 * Fraction(l_lo):
             raise ValueError(f"sum_mnu_eV upper bound ({hi}) cannot be below 3 * lightest_lo_eV ({l_lo})")
 
-    thr_d = ECOSMO_V2_THRESHOLDS_D[ordering]
     thr_f = ECOSMO_V2_THRESHOLDS[ordering]
-    f_box3 = thr_d["floor_box3"]
-    f_cent = thr_d["floor_central"]
-    s_edge = thr_d["survival_edge"]
-    k_sum = thr_d["kill_sum"]
-    k_light = thr_d["kill_lightest"]
-
     paired_feasible: bool | None
-    if hi < f_box3:
-        paired_feasible = False if l_lo is not None else None
-        status = "EXCLUDED"
-        raw_status = "FAIL_OSC"
-        reason = "upper_below_oscillation_3sigma_box_floor"
-    elif l_lo is not None and (
-        compare_sum_vs_splitting_corner_exact(ordering, "min", hi, l_lo) < 0
-        or compare_sum_vs_splitting_corner_exact(ordering, "max", lo, l_hi) > 0
-    ):
-        paired_feasible = False
-        status = "UNRESOLVED"
-        raw_status = "UNRESOLVED_INTERVAL"
-        reason = "infeasible_paired_sum_lightest_outside_nufit6_3sigma_splitting_box_no_exclusion_credit"
-    else:
-        paired_feasible = True if l_lo is not None else None
-        if l_lo is None:
-            def s_eff_lo_ge(c: Decimal) -> bool:
-                return lo >= c
+    symbolic_crossings: list[dict[str, Any]] = []
 
-            def s_eff_lo_gt(c: Decimal) -> bool:
-                return lo > c
-
-            def s_eff_hi_lt(c: Decimal) -> bool:
-                return hi < c
-
-            def s_eff_hi_le(c: Decimal) -> bool:
-                return hi <= c
-
-            def l_eff_lo_gt(k: Decimal) -> bool:
-                return False
-
-            def l_eff_hi_lt(k: Decimal) -> bool:
-                return True
-        else:
-            assert l_hi is not None
-
-            def s_eff_lo_ge(c: Decimal) -> bool:
-                return lo >= c or compare_sum_vs_splitting_corner_exact(ordering, "min", c, l_lo) <= 0
-
-            def s_eff_lo_gt(c: Decimal) -> bool:
-                return lo > c or compare_sum_vs_splitting_corner_exact(ordering, "min", c, l_lo) < 0
-
-            def s_eff_hi_lt(c: Decimal) -> bool:
-                return hi < c or compare_sum_vs_splitting_corner_exact(ordering, "max", c, l_hi) > 0
-
-            def s_eff_hi_le(c: Decimal) -> bool:
-                return hi <= c or compare_sum_vs_splitting_corner_exact(ordering, "max", c, l_hi) >= 0
-
-            def l_eff_lo_gt(k: Decimal) -> bool:
-                return l_lo > k or compare_sum_vs_splitting_corner_exact(ordering, "max", lo, k) > 0
-
-            def l_eff_hi_lt(k: Decimal) -> bool:
-                return l_hi < k or compare_sum_vs_splitting_corner_exact(ordering, "min", hi, k) < 0
-
-        if s_eff_lo_ge(f_box3) and s_eff_hi_lt(f_cent):
-            status = "UNRESOLVED"
-            raw_status = "MARGINAL_OSC"
-            reason = "marginal_osc_between_box3_and_central_floor_no_survival_credit"
-        elif not s_eff_lo_ge(f_cent):
-            status = "UNRESOLVED"
-            raw_status = "UNRESOLVED_INTERVAL_STRADDLE"
-            reason = "lower_below_central_oscillation_floor"
-        elif cosmology == "DE":
-            status = "UNRESOLVED"
-            raw_status = "UNRESOLVED_DE"
-            reason = "dynamical_de_no_oscillation_prior_ceiling_registered"
-        elif s_eff_lo_gt(k_sum) or l_eff_lo_gt(k_light):
+    if l_lo is not None and l_hi is not None and l_lo < l_hi:
+        # Joint 2D box: union of closed boxes is [S_min(l_lo), S_max(l_hi)] (never receives survival/kill credit).
+        wholly_outside = (
+            compare_sum_vs_splitting_corner_exact(ordering, "min", hi, l_lo) < 0
+            or compare_sum_vs_splitting_corner_exact(ordering, "max", lo, l_hi) > 0
+        )
+        if wholly_outside:
+            paired_feasible = False
             status = "EXCLUDED"
-            raw_status = "KILLED_OSC_95"
-            reason = "lower_above_two_tier_kill_ceiling_or_lightest_mass_limit"
-        elif s_eff_lo_gt(s_edge) and s_eff_hi_le(k_sum) and l_eff_hi_lt(k_light):
-            status = "UNRESOLVED"
-            raw_status = "UNRESOLVED_CONVENTION"
-            reason = "between_osc_prior_eq25_27_survival_and_degenerate_hard_cut_eq26_28_kill"
-        elif s_eff_lo_gt(f_cent) and s_eff_hi_lt(s_edge) and l_eff_hi_lt(k_light):
-            status = "COMPATIBLE"
-            raw_status = "SURVIVES_OSC_LCDM"
-            reason = "strictly_inside_physical_osc_prior_window"
+            raw_status = "FAIL_OSC"
+            reason = "joint_box_wholly_outside_nufit6_3sigma_splitting_hull"
         else:
+            paired_feasible = True
             status = "UNRESOLVED"
-            raw_status = "UNRESOLVED_BOUNDARY_OR_STRADDLE"
-            reason = "contacts_or_straddles_floor_survival_or_kill_boundary"
+            raw_status = "UNRESOLVED_INTERVAL"
+            reason = "joint_box_meets_nufit6_3sigma_splitting_hull_unclipped_per_v2_8"
+    else:
+        fixed_l = l_lo
+        symbolic_crossings = _ecosmo_symbolic_subregions(ordering, cosmology, lo, hi, fixed_l)
+        if fixed_l is None:
+            wholly_outside = compare_sum_vs_splitting_corner_exact(ordering, "min", hi, Decimal(0)) < 0
+            straddles_edge = (
+                not wholly_outside
+                and compare_sum_vs_splitting_corner_exact(ordering, "min", lo, Decimal(0)) < 0
+            )
+            paired_feasible = None
+        else:
+            wholly_outside = (
+                compare_sum_vs_splitting_corner_exact(ordering, "min", hi, fixed_l) < 0
+                or compare_sum_vs_splitting_corner_exact(ordering, "max", lo, fixed_l) > 0
+            )
+            straddles_edge = (
+                not wholly_outside
+                and (
+                    compare_sum_vs_splitting_corner_exact(ordering, "min", lo, fixed_l) < 0
+                    or compare_sum_vs_splitting_corner_exact(ordering, "max", hi, fixed_l) > 0
+                )
+            )
+            paired_feasible = not wholly_outside
+
+        if wholly_outside:
+            status = "EXCLUDED"
+            raw_status = "FAIL_OSC"
+            reason = "interval_wholly_outside_nufit6_3sigma_splitting_box"
+        elif straddles_edge:
+            status = "UNRESOLVED"
+            raw_status = "UNRESOLVED_INTERVAL"
+            reason = "straddles_irrational_box_or_floor_edge_unclipped_per_v2_8"
+        else:
+            # Rule (iii): wholly inside closed box -> evaluate exact endpoints; uniform -> that label, else UNRESOLVED_INTERVAL.
+            p_lo = evaluate_ecosmo_v2_point(ordering, lo, cosmology=cosmology, lightest_eV=fixed_l)
+            p_hi = evaluate_ecosmo_v2_point(ordering, hi, cosmology=cosmology, lightest_eV=fixed_l)
+            raw_lo = p_lo["raw_ecosmo_v2_status"]
+            raw_hi = p_hi["raw_ecosmo_v2_status"]
+            if raw_lo == raw_hi:
+                raw_status = raw_lo
+                status = ECOSMO_V2_TO_SLOT[raw_status]
+                reason = f"wholly_in_box_uniform_{raw_status.lower()}"
+            else:
+                raw_status = "UNRESOLVED_INTERVAL"
+                status = "UNRESOLVED"
+                reason = f"wholly_in_box_endpoint_disposition_differs_{raw_lo}_vs_{raw_hi}"
 
     flags_upper = {name: (hi > val) for name, val in ECOSMO_V2_FLAG_THRESHOLDS_D.items()}
     flags_guaranteed = {name: (lo > val) for name, val in ECOSMO_V2_FLAG_THRESHOLDS_D.items()}
@@ -1682,9 +2106,10 @@ def classify_neutrino_sum(
         "kill_lightest_eV": thr_f["kill_lightest"],
         "flags_upper": flags_upper,
         "flags_guaranteed": flags_guaranteed,
-        "exact_edge_policy": "strict_contact_unresolved_per_eschema",
-        "paired_empty_box_policy": "unresolved_interval_no_exclusion_credit_per_ecosmo_v2_2",
-        "paired_joint_clipping_policy": "exact_fraction_clipped_feasible_axes_on_nonempty_box",
+        "symbolic_boundary_crossings": symbolic_crossings,
+        "exact_edge_policy": "strict_contact_unresolved_and_closed_box_per_ecosmo_v2_8",
+        "paired_empty_box_policy": "fail_osc_outside_closed_nufit6_box_per_ecosmo_v2_8_d38",
+        "paired_joint_clipping_policy": "unclipped_unresolved_interval_per_ecosmo_v2_8_d38",
     }
 
 
@@ -1757,6 +2182,119 @@ def classify_short_range_gravity(
     }
 
 
+def _extract_gravity_mapping_parts(
+    payload: Mapping[str, Any],
+    *,
+    allow_prematched_fixture_defaults: bool = False,
+) -> tuple[Any, Any, Any, Any, Any, Any, Any]:
+    if type(allow_prematched_fixture_defaults) is not bool:
+        raise TypeError("allow_prematched_fixture_defaults must be bool")
+    if not isinstance(payload, Mapping):
+        raise TypeError("Short-range gravity payload must be a Mapping")
+    unknown_keys = sorted(set(payload.keys()) - ALLOWED_GRAVITY_JSON_KEYS)
+    if unknown_keys:
+        raise ValueError(f"Unexpected keys in short-range gravity payload: {unknown_keys!r}")
+
+    alpha = payload.get("alpha")
+    if alpha is not None and (not isinstance(alpha, list) or len(alpha) != 2):
+        raise ValueError("short_range alpha must be a 2-element list when supplied")
+    if "range_um" in payload and "lambda_um" in payload:
+        raise ValueError("Conflicting range aliases: supply at most one of 'range_um' or 'lambda_um'")
+    lam = payload["range_um"] if "range_um" in payload else payload.get("lambda_um")
+    if lam is not None and (not isinstance(lam, list) or len(lam) != 2):
+        raise ValueError("short_range range_um must be a 2-element list when supplied")
+
+    a_lo = alpha[0] if isinstance(alpha, list) else None
+    a_hi = alpha[1] if isinstance(alpha, list) else None
+    l_lo = lam[0] if isinstance(lam, list) else None
+    l_hi = lam[1] if isinstance(lam, list) else None
+
+    if "model" in payload:
+        model_val = payload["model"]
+        if not isinstance(model_val, str):
+            raise TypeError(f"short_range model must be str, got {type(model_val).__name__}")
+        if model_val != "single_yukawa":
+            return (a_lo, a_hi, l_lo, l_hi, False, payload.get("construction", "unmatched"), False)
+
+    if allow_prematched_fixture_defaults and payload.get("model") == "single_yukawa":
+        matched = payload.get("matched_single_yukawa", True)
+        construction = payload.get("construction", LEE_CONSTRUCTION_ID)
+        harmonics_complete = payload.get("harmonics_complete", True)
+    else:
+        matched = payload.get("matched_single_yukawa")
+        construction = payload.get("construction")
+        harmonics_complete = payload.get("harmonics_complete")
+    return (a_lo, a_hi, l_lo, l_hi, matched, construction, harmonics_complete)
+
+
+def classify_short_range_gravity_mapping(
+    payload: Mapping[str, Any],
+    *,
+    allow_prematched_fixture_defaults: bool = False,
+) -> dict[str, Any]:
+    """Validate and classify a short-range gravity Mapping directly without float coercion (#2694)."""
+    a_lo, a_hi, l_lo, l_hi, matched, construction, harmonics_complete = _extract_gravity_mapping_parts(
+        payload, allow_prematched_fixture_defaults=allow_prematched_fixture_defaults
+    )
+    if "model" in payload and payload["model"] != "single_yukawa":
+        out = classify_short_range_gravity(a_lo, a_hi, l_lo, l_hi, False, construction, False)
+        out["reason"] = "non_single_yukawa_model_requires_template_check"
+        return out
+    return classify_short_range_gravity(a_lo, a_hi, l_lo, l_hi, matched, construction, harmonics_complete)
+
+
+def _tag_gravity_meta(val: Any) -> tuple[str, Any]:
+    if val is None:
+        return ("none", None)
+    if type(val) is bool:
+        return ("bool", val)
+    if type(val) is int:
+        return ("int", val)
+    if isinstance(val, str):
+        return ("str", val)
+    if isinstance(val, (Decimal, Fraction, float)):
+        q = _finite_exact_rational(val, "gravity_meta")
+        return ("rat", (q.numerator, q.denominator))
+    return (type(val).__name__, str(val))
+
+
+def canonical_short_range_gravity_signature(
+    payload: Mapping[str, Any],
+    *,
+    allow_prematched_fixture_defaults: bool = False,
+) -> tuple[Any, ...]:
+    """Validate gravity Mapping and return an alias/precision-safe, type-tagged signature (#2694/#2709/#2723)."""
+    res = classify_short_range_gravity_mapping(
+        payload, allow_prematched_fixture_defaults=allow_prematched_fixture_defaults
+    )
+    alpha = payload.get("alpha")
+    if isinstance(alpha, list):
+        a0 = _finite_exact_rational(alpha[0], "alpha[0]")
+        a1 = _finite_exact_rational(alpha[1], "alpha[1]")
+        alpha_canon: Any = (("rat", (a0.numerator, a0.denominator)), ("rat", (a1.numerator, a1.denominator)))
+    else:
+        alpha_canon = ("none", None)
+
+    lam = payload["range_um"] if "range_um" in payload else payload.get("lambda_um")
+    if isinstance(lam, list):
+        l0 = _finite_exact_rational(lam[0], "range_um[0]")
+        l1 = _finite_exact_rational(lam[1], "range_um[1]")
+        lam_canon: Any = (("rat", (l0.numerator, l0.denominator)), ("rat", (l1.numerator, l1.denominator)))
+    else:
+        lam_canon = ("none", None)
+
+    return (
+        _tag_gravity_meta(payload.get("model")),
+        alpha_canon,
+        lam_canon,
+        _tag_gravity_meta(payload.get("matched_single_yukawa")),
+        _tag_gravity_meta(payload.get("construction")),
+        _tag_gravity_meta(payload.get("harmonics_complete")),
+        res["status"],
+        res["reason"],
+    )
+
+
 def classify_short_range_gravity_json(
     raw_json: str,
     *,
@@ -1773,54 +2311,8 @@ def classify_short_range_gravity_json(
     payload = loads_strict_json_decimal(raw_json)
     if not isinstance(payload, Mapping):
         raise TypeError("Short-range gravity JSON payload must be a JSON object")
-    unknown_keys = sorted(set(payload.keys()) - ALLOWED_GRAVITY_JSON_KEYS)
-    if unknown_keys:
-        raise ValueError(f"Unexpected keys in short-range gravity JSON payload: {unknown_keys!r}")
-
-    alpha = payload.get("alpha")
-    if alpha is not None and (not isinstance(alpha, list) or len(alpha) != 2):
-        raise ValueError("short_range alpha must be a 2-element list when supplied")
-    if "range_um" in payload and "lambda_um" in payload:
-        raise ValueError("Conflicting range aliases: supply at most one of 'range_um' or 'lambda_um'")
-    lam = payload["range_um"] if "range_um" in payload else payload.get("lambda_um")
-    if lam is not None and (not isinstance(lam, list) or len(lam) != 2):
-        raise ValueError("short_range range_um must be a 2-element list when supplied")
-
-    a_lo = alpha[0] if isinstance(alpha, list) else None
-    a_hi = alpha[1] if isinstance(alpha, list) else None
-    l_lo = lam[0] if isinstance(lam, list) else None
-    l_hi = lam[1] if isinstance(lam, list) else None
-
-    if "model" in payload and payload["model"] != "single_yukawa":
-        out = classify_short_range_gravity(
-            a_lo,
-            a_hi,
-            l_lo,
-            l_hi,
-            False,
-            payload.get("construction", "unmatched"),
-            False,
-        )
-        out["reason"] = "non_single_yukawa_model_requires_template_check"
-        return out
-
-    if allow_prematched_fixture_defaults and payload.get("model") == "single_yukawa":
-        matched = payload.get("matched_single_yukawa", True)
-        construction = payload.get("construction", LEE_CONSTRUCTION_ID)
-        harmonics_complete = payload.get("harmonics_complete", True)
-    else:
-        matched = payload.get("matched_single_yukawa")
-        construction = payload.get("construction")
-        harmonics_complete = payload.get("harmonics_complete")
-
-    return classify_short_range_gravity(
-        a_lo,
-        a_hi,
-        l_lo,
-        l_hi,
-        matched,
-        construction,
-        harmonics_complete,
+    return classify_short_range_gravity_mapping(
+        payload, allow_prematched_fixture_defaults=allow_prematched_fixture_defaults
     )
 
 
