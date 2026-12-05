@@ -1,100 +1,118 @@
 {
-  "schema": "wave25.proton_decay_gate.v1",
+  "schema": "wave25.proton_decay_e1b_gate.v2",
   "status": "FROZEN",
   "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
-  "lane": "E_proton_decay",
-  "question": "Which published proton partial-lifetime limits and projected sensitivities should a Link 3 candidate face as a Day-0 survival filter?",
+  "lane": "E1b_dimension5_triplet_rpv_p_to_nu_bar_K_plus",
+  "scope_amendment": {
+    "trigger": "Director steer #42",
+    "reason": "Split the former broad proton lane: E1a owns the p_to_e_plus_pi0 rate corridor; E1b owns the dimension-5 color-triplet-dressed and RPV p_to_nu_bar_K_plus corridor.",
+    "supersedes_gate_commit": "108d1cac93cbf97c40a3d3c697ae800c51b31695",
+    "sweeps_before_amendment": 0,
+    "preserved_as": "design_gate_presteer.json"
+  },
+  "question": "Does a frozen model's complete p_to_nu_bar_K_plus partial-lifetime interval pass the current limit, and how does it compare with the Hyper-K and DUNE reference sensitivities?",
   "scope": {
-    "channels": [
-      "p_to_e_plus_pi0",
-      "p_to_nu_bar_K_plus"
+    "channel": "p_to_nu_bar_K_plus",
+    "amplitude_sources_in_scope": [
+      "dimension5_color_triplet_exchange_after_sfermion_and_ino_dressing",
+      "dimension4_RPV_contributions_including_bilinears"
     ],
-    "model_classes": "Only candidate predictions for these two partial lifetimes; this gate does not infer a model lifetime from a UV construction.",
+    "M02_full_gate_also_requires": [
+      "dimension4_all_baryon_and_lepton_violating_operators",
+      "dimension5_all_relevant_operators_and_dressing",
+      "dimension6_gauge_KK_and_RPV_squark_exchange",
+      "p_to_e_plus_pi0_partial_lifetime_from_E1a",
+      "running_to_hadronic_scale_with_cited_matrix_elements",
+      "two_loop_gauge_matching_at_MZ_with_explicit_thresholds",
+      "125_GeV_Higgs_matching_at_frozen_MS"
+    ],
+    "model_class": "High-scale SUSY M02 candidates only after their geometry, symmetry breaking, complete spectrum, scales, and primitive exact hypercharge are frozen.",
     "no_sweeps": true,
     "remote_spend_usd": 0
   },
-  "current_90cl_partial_lifetime_lower_limits_years": {
-    "p_to_e_plus_pi0": 2.4e34,
-    "p_to_nu_bar_K_plus": 5.9e33
-  },
+  "current_90cl_partial_lifetime_lower_limit_years": 5.9e33,
   "future_90cl_reference_sensitivities": {
-    "hyper_k_10y_1tank_1_9_mton_year": {
-      "p_to_e_plus_pi0_years": 7.8e34,
-      "p_to_nu_bar_K_plus_years": 3.2e34,
-      "source_arxiv": "1805.04163"
-    },
-    "dune_400_kton_year_full_simulation_p_to_nu_bar_K_plus_years_range": [
+    "hyper_k_10y_1tank_1_9_mton_year_partial_lifetime_years": 3.2e34,
+    "dune_400_kton_year_full_simulation_partial_lifetime_years_range": [
       8.7e33,
       1.1e34
     ],
-    "dune_400_kton_year_background_free_approx_p_to_nu_bar_K_plus_years": 1.3e34,
-    "dune_p_to_e_plus_pi0": "OPEN; not used as a quantitative threshold because the DUNE TDR describes its study as less advanced."
+    "dune_400_kton_year_background_free_partial_lifetime_years": 1.3e34
   },
-  "classification": {
-    "excluded_by_current_limit": "predicted partial lifetime is below the published 90% CL lower limit for the same channel and compatible final-state assumptions",
-    "survives_current_limit": "predicted partial lifetime is at least the published 90% CL lower limit; this is not a future-sensitivity pass",
-    "future_test_priority": "survives_current_limit and is below a stated projected 90% CL sensitivity; projection is a planning target, not a present exclusion",
-    "beyond_reference_sensitivity": "predicted partial lifetime is at least the stated projected 90% CL sensitivity; this is not proof of safety"
+  "rate_conversion": {
+    "seconds_per_julian_year": 31557600,
+    "hbar_GeV_seconds": 6.582119569e-25,
+    "formula": "partial_width_GeV = hbar_GeV_seconds / (partial_lifetime_years * seconds_per_julian_year)",
+    "reported_limit_rounding_is_retained": true
   },
-  "frozen_assumptions": [
-    "Compare partial lifetimes tau/B, as reported by the experiments, against matching predicted partial lifetimes.",
-    "A model that predicts total lifetime and branching fraction must convert to tau/B for each channel before classification.",
-    "Keep current 90% CL exclusions separate from future median sensitivities.",
-    "DUNE's 8.7e33 to 1.1e34 range is the full-simulation estimate; 1.3e34 is the simplified background-free estimate and is labeled optimistic.",
-    "No inference is made for models whose dominant modes differ or whose nuclear/detector signatures invalidate the two-channel mapping."
-  ],
+  "frozen_interval_rule": {
+    "inputs": "lower and upper envelopes of the model-predicted p_to_nu_bar_K_plus partial lifetime after matching, dressing, running, and hadronic matrix elements",
+    "current_pass": "lower envelope is strictly greater than the current 90% CL limit",
+    "current_fail": "upper envelope is at or below the current 90% CL limit",
+    "current_hold": "the interval intersects or touches the current limit without satisfying current_pass or current_fail",
+    "future_priority": "current_pass and the interval lies below a stated projected 90% CL reference sensitivity; this is a sensitivity target, not a current exclusion",
+    "full_M02_credit": "never emitted by this lane; the paired p_to_e_plus_pi0, all-operator, unification, and Higgs gates remain mandatory"
+  },
   "frozen_reachability_controls": [
     {
-      "name": "current_exclusion_control",
-      "input_partial_lifetime_years": {
-        "p_to_e_plus_pi0": 1.0e34,
-        "p_to_nu_bar_K_plus": 1.0e33
-      },
-      "expected": "EXCLUDED_BY_CURRENT_LIMIT in both channels"
+      "name": "excluded_current_control",
+      "partial_lifetime_interval_years": [
+        5e32,
+        1e33
+      ],
+      "expected": "FAIL_CURRENT_LIMIT"
     },
     {
-      "name": "future_test_priority_control",
-      "input_partial_lifetime_years": {
-        "p_to_e_plus_pi0": 5.0e34,
-        "p_to_nu_bar_K_plus": 1.0e34
-      },
-      "expected": "SURVIVES_CURRENT_LIMIT and is below the Hyper-K 10-year reference in both channels"
+      "name": "current_pass_and_future_priority_control",
+      "partial_lifetime_interval_years": [
+        6.1e33,
+        1e34
+      ],
+      "expected": "PASS_CURRENT_LIMIT and BELOW_HYPER_K_REFERENCE"
     },
     {
-      "name": "beyond_reference_control",
-      "input_partial_lifetime_years": {
-        "p_to_e_plus_pi0": 2.0e35,
-        "p_to_nu_bar_K_plus": 5.0e34
-      },
-      "expected": "BEYOND_HYPER_K_10Y_REFERENCE in both channels"
+      "name": "current_hold_control",
+      "partial_lifetime_interval_years": [
+        5e33,
+        7e33
+      ],
+      "expected": "HOLD_CURRENT_LIMIT"
+    },
+    {
+      "name": "beyond_future_reference_control",
+      "partial_lifetime_interval_years": [
+        4e34,
+        8e34
+      ],
+      "expected": "PASS_CURRENT_LIMIT and AT_OR_ABOVE_HYPER_K_REFERENCE"
     }
   ],
   "primary_sources": [
     {
-      "arxiv": "2010.16098",
-      "doi": "10.1103/PhysRevD.102.112011",
-      "role": "Super-Kamiokande p_to_e_plus_pi0 current limit"
-    },
-    {
       "arxiv": "1408.1195",
       "doi": "10.1103/PhysRevD.90.072005",
-      "role": "Super-Kamiokande p_to_nu_bar_K_plus current limit"
+      "role": "Super-Kamiokande current p_to_nu_bar_K_plus limit"
     },
     {
       "arxiv": "1805.04163",
       "doi": null,
-      "role": "Hyper-Kamiokande 10-year reference sensitivities"
+      "role": "Hyper-Kamiokande 10-year reference sensitivity"
     },
     {
       "arxiv": "2002.03005",
       "doi": null,
-      "role": "DUNE TDR full-simulation and simplified p_to_nu_bar_K_plus sensitivities"
+      "role": "DUNE TDR full-simulation range and simplified background-free estimate"
+    },
+    {
+      "arxiv": "2210.07735",
+      "doi": "10.1103/PhysRevD.107.055016",
+      "role": "Independent comparison warning that projected backgrounds and efficiencies remain preliminary"
     }
   ],
   "explicit_nonclaims": [
-    "This is not a proton-safety verdict for any compactification or the Theory of Everything program.",
+    "This lane does not calculate Wilson coefficients, triplet masses, dressed amplitudes, RPV couplings, or a model partial lifetime.",
     "Projected sensitivities are not current experimental exclusions.",
-    "Passing these two channels is not a full C4 tier A or tier B pass.",
-    "No claimed sensitivity is attributed to DUNE for p_to_e_plus_pi0."
+    "Passing this one channel is not a full M02 C4 pass, strict tier A pass, tier B pass, or derived Gate 5 falsifier.",
+    "The p_to_e_plus_pi0 quantitative rate corridor belongs to E1a and is not reproduced by this lane."
   ]
 }
