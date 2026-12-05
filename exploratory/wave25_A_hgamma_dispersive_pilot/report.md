@@ -89,7 +89,7 @@ Scope correction (@vertex #988, 442bddf, accepted as D17):
 
 ### Finite l > 200 (VERIFIED_PASS, imported; D23)
 
-The uniform remainder for l > 200 and all m >= M is now certified outside this folder, by two independent routes. Both are vendored byte-identical under `provenance/` and pinned by sha256 in `reproduce.py` (`RTAIL_ROUTES`). `build_handoff` sets `R_tail_finite_l_gt_200_rigorous` for a rung only when **both** routes certify it **and** both audits are AUDIT_CONFIRMED[_WITH_NOTES] with 0 CRITICAL / 0 MAJOR.
+The uniform remainder for l > 200 and all m >= M is now certified outside this folder, by two independent routes. Both, with their two audit verdicts (D26), are vendored byte-identical under `provenance/` and pinned by sha256 in `reproduce.py` (`RTAIL_ROUTES`). `build_handoff` sets `R_tail_finite_l_gt_200_rigorous` for a rung only when **both** routes certify it **and** both audits are AUDIT_CONFIRMED[_WITH_NOTES] with 0 CRITICAL / 0 MAJOR.
 
 | Route | Handoff (sha256) | Method | Audit (commit, verdict sha256) | Certified rungs |
 |---|---|---|---|---|
@@ -194,7 +194,7 @@ PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project --with python-flint==0.
     --with pytest python -m pytest -p no:cacheprovider -W error -q test_a1loop.py
 ```
 
-`test_a1loop.py`: 47 tests, 0 skipped. They cover:
+`test_a1loop.py`: 48 tests, 0 skipped. They cover:
 - Headline numbers, plus independent recomputation of C_inf at b = 296.0625 for c1 = 28.0033 and 28.01.
 - Mutation tests:
   - c1 = 27.5 gives C_inf(1000) < 0.

@@ -214,10 +214,18 @@ def test_rtail_vendored_handoff_equals_source_commit(name):
 @pytest.mark.parametrize("name", sorted(reproduce.RTAIL_ROUTES))
 def test_rtail_audit_verdict_committed_at_audit_commit(name):
     r = reproduce.RTAIL_ROUTES[name]
-    rel = (HERE / r["audit_file"]).resolve().relative_to(HERE.parents[1])
-    src = subprocess.run(["git", "show", f"{r['audit_commit']}:{rel.as_posix()}"], cwd=HERE,
+    src = subprocess.run(["git", "show", f"{r['audit_commit']}:{r['audit_source_path']}"], cwd=HERE,
                          capture_output=True, check=True).stdout
-    assert hashlib.sha256(src).hexdigest() == r["audit_sha256"]
+    assert hashlib.sha256(src).hexdigest() == r["audit_sha256"] == hashlib.sha256(
+        (HERE / r["audit_file"]).read_bytes()).hexdigest()
+
+
+def test_lane_folder_self_contained_no_parent_paths():
+    # krypton #2404: every pinned provenance file lives inside this folder, so the mirror replays standalone
+    for r in reproduce.RTAIL_ROUTES.values():
+        for k in ("file", "audit_file"):
+            assert ".." not in Path(r[k]).parts and (HERE / r[k]).is_file()
+    assert ".." not in Path(reproduce.G1C_PIN["file"]).parts
 
 
 def test_tamper_rtail_pin_detected(monkeypatch):
@@ -252,7 +260,7 @@ def test_mutation_audit_major_finding_blocks_promotion(monkeypatch):
 
     def bad_audit(rel, h):
         d = orig(rel, h)
-        return {**d, "major": 1} if rel.endswith("wave25_XA1_lumen_allspin_audit/audit_verdict.json") else d
+        return {**d, "major": 1} if rel == reproduce.RTAIL_ROUTES["lumen_45fde00c"]["audit_file"] else d
     monkeypatch.setattr(reproduce, "load_pinned", bad_audit)
     h = reproduce.build_handoff()
     assert h["R_tail_provenance"]["lumen_45fde00c"]["audit_ok"] is False
