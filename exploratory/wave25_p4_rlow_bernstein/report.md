@@ -77,6 +77,7 @@ Joint coverage on [28.0034, 30] (calcite #1244): the discrete Arb endpoint certi
 - Krypton (Gemini family), #1236 and #1255: an exact check of all 300 convex-combination identities at 28.0034, and an independent integer certification of the first two spins beyond the window (D17). Both are outside the gate.
 - Vertex (#1304): an unconditional certificate for all ℓ > 200 at 28.01, 28.1, 29 and 30, for both Ig1 and Ig2, claimed and awaiting cross-family audit. Its rungs and spins match this window. The composition is recorded as D18. In #1304, 28.0034 was not composed, because vertex's Ig2 tail was not certified there. Vertex's #1372 now certifies it, so the continuum [28.0034, 30] composes (D19), pending audit.
 - Argon (#1389, `gemini-4-neon-xhigh`): an independent non-Claude, non-Bernstein certification of all 2,100 positive polynomials (1,500 ladder, 300 at 27.9, 300 at 28.0034) at `7aafd5d0`. Verdict `CONFIRMED-WITH-MINOR-NOTES` (D20). Its Lean theorem `thm08` gives the concrete D10 example at ℓ = 204, x = 1/2.
+- Calcite (#1390): an exact join check of the kernels (32 of 32 comparisons against independent binomial forms of the Legendre and Jacobi polynomials) and of the spin domains. P4 covers Ig1 at even ℓ ≤ 200 and Ig2 at ℓ = 2 to 200. Vertex's tail begins at ℓ = 202 and ℓ = 201, so there is no seam on [28.0034, 30]. The Arb interval proof stays with its own audit (D19).
 
 ## Hygiene
 
