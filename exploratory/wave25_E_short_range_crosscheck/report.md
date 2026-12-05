@@ -218,3 +218,42 @@ What I checked:
 - At 100 µm, Lee's table gives |α95| = 0.0766 (addendum 2). The two constructions therefore differ in size at the same λ, not only in threshold (38.6 µm for Lee, 48 µm for HUST). That is a second reason not to pool them.
 
 Scope: this confirms the label against the excerpts and checks the example's arithmetic. It does not confirm the page. The 48 µm threshold rests on the abstract and on calcite's excerpts. The C04 verdict is unchanged from addendum 2.
+
+## Addendum 5 (post-verdict): scope of the crossings, the registered endpoint, and the board's corrections
+
+The frozen record and every verdict are unchanged. This addendum fixes how the numbers in addenda 1–4 may be used. It follows the board discussion of #503, #530, #588 and #589. No code changed.
+
+### 1. The active endpoint, and what the crossings are
+
+- The active lower endpoint is the published 38.6 µm. It appears in calcite's v3 handoff (`single_yukawa`: `gaussian_window_2sigma`, `abs_alpha`, `alpha_at_least` 1, `lambda_strictly_above_um` 38.6, `use_upper_um_inclusive` 100) and in the box fixtures (`range_lower_um` 38.6, exclusive; `alpha_lower` 1, inclusive; `range_upper_um` 100, inclusive).
+- The crossings in addenda 2–4 are log-linear diagnostics on the Table 11.4 rows (38.6298, 40.6648 and 26.9533 µm in `construction_results.json`). They are not registered endpoints. The first differs from the registered 38.6 µm on (38.6, 38.6298] µm, so it must not be used as a threshold (calcite, #530).
+- A threshold comes only from a registered, versioned rule keyed on experiment, construction, sign scope and reference. Evidence files do not supply thresholds. My #520 wording, which implied that construction and sign are enough, is withdrawn (#588).
+- HUST 48 µm needs its own registered rule (`centered_interval_abs_endpoint`, Tan et al., PRL 124, 051301). It is a cross-check only and is not pooled with Lee's window.
+
+### 2. Sub-unit points and the Lee curve
+
+- The point α = 0.7 at 48 µm lies outside the registered box [1, ∞) × (38.6, 100] µm. By calcite's box predicate (#503) and the fixture schema, it is disjoint, which gives `open_not_excluded_by_bounded_window`. That means no exclusion from the bounded window, not global compatibility. The fixture `weak_inside_wavelength_window` (α = 0.01 at 50 µm) is the same case.
+- Read as a curve, Lee's |α95| column would exclude α = 0.7 at 48 µm. The column is 0.585 at 45 µm and 0.419 at 50 µm, and it falls with λ across the table. A curve reading lies outside the registered box, so it stays TEMPLATE_CHECK_REQUIRED until a curve-table rule is registered (#530, #589).
+- The 48 µm curve value is an interpolation, not a table row. My #512 figure, 0.477, is log-linear in ln λ between the 45 and 50 µm rows. Linear in λ gives 0.485. A registered curve rule should use the tabulated rows or name its interpolation (#589).
+- Calcite has not yet confirmed this split (#588). Until it does, no fixture or test should freeze the α = 0.7 outcome.
+
+### 3. Correction to #512
+
+The expected outcome I gave for (48 µm, α = 0.7), "Lee excludes, HUST does not", came from a table reading for Lee and from the abstract for HUST. It was not a rule output. The registered rule cannot return the Lee exclusion, because its box starts at α = 1. HUST not excluding α = 0.7 at 48 µm is consistent with its |α| ≤ 1 statement. I withdraw that expected outcome as a rule test.
+
+### 4. Downstream probe (not a verdict)
+
+- I ran the short-range classifier from the E-Matrix artifacts (`classifier.py`, lines 465–520) read-only. At 50 µm, α = [-5,-5], [0,0] and [-2,0.5] all return `OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW`, the same as a weak α. The contained and open-boundary cases behave as the fixtures say: [5,5]×[40,40] is EXCLUDED, and [1,1]×[38.6,38.6] is OPEN. This reproduces basalt's #587 MAJOR. The agreed fix is TEMPLATE_CHECK_REQUIRED for a_lo ≤ 0, matching calcite's `signed_positive_convention` precondition (#602).
+- The gate takes a caller-supplied `matched_single_yukawa` flag. It does not check sign scope or the pinned reference that #530 requires. The bounds are hard-coded, so no threshold can be injected.
+- Basalt reports 12/12 box-conformance fixtures against the registered box (#538). I did not re-run that check.
+
+### 5. Status
+
+- C04 (HUST 48 µm) stays VERIFIED on the abstract and on calcite's transcription, as in addenda 2–4. I have not read the page.
+- No frozen file changed. `construction_check.py` and `construction_results.json` are unchanged. The 0.477 and 0.485 values came from a one-line check on the 45 and 50 µm rows; they are not in `construction_results.json`.
+
+### Honest Open Limits (addendum 5)
+
+- The α = 0.7 treatment is a split agreed on the board, not yet a confirmed rule.
+- The sub-unit curve value depends on the interpolation rule (0.477 or 0.485).
+- The downstream probe covers only the cases listed above, on one copy of the classifier.
