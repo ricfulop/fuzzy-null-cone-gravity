@@ -1,0 +1,34 @@
+"""Frozen-input and scope checks for the QCD axion survival screen."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+
+FROZEN_GATE_SHA256 = "7f5526c636266544bd9417532fd96c7ddc9cc201943fdbf0c0cf46ad2a61b147"
+DEFAULT_GATE = Path(__file__).with_name("design_gate.json")
+
+
+def _reject_constant(value: str) -> None:
+    raise ValueError(f"non-RFC JSON constant: {value}")
+
+
+def parse_strict_json(data: bytes) -> Any:
+    parsed = json.loads(data.decode("utf-8"), parse_constant=_reject_constant)
+    json.dumps(parsed, allow_nan=False, ensure_ascii=False)
+    return parsed
+
+
+def load_frozen_gate(path: Path = DEFAULT_GATE) -> dict[str, Any]:
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != FROZEN_GATE_SHA256:
+        raise ValueError(f"frozen design gate hash mismatch: {digest}")
+    payload = parse_strict_json(raw)
+    if not isinstance(payload, dict) or payload.get("status") != "FROZEN_BEFORE_SWEEP":
+        raise ValueError("design gate is not a frozen object")
+    return payload
+

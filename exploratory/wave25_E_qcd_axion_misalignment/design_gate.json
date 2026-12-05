@@ -1,0 +1,76 @@
+{
+  "gate_id": "W25-E-QCD-MISALIGNMENT-v1",
+  "status": "FROZEN_BEFORE_SWEEP",
+  "core_link": "Link 4",
+  "experiment_id": "a019388e-ed07-4719-b805-3637700700ab",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "question": "For a pre-inflationary QCD axion that supplies all dark matter, what conditional n_II=1 CDI and tensor ceilings follow when the published anharmonic misalignment fit fixes theta_i as a function of f_a?",
+  "model_class": {
+    "axion": "QCD axion; homogeneous pre-inflationary misalignment; the axion is all of cold dark matter",
+    "pq_history": "PQ symmetry is broken during inflation; require H_I < 2*pi*f_I as an explicit model-class condition",
+    "isocurvature": "uncorrelated CDI with fixed n_II=1 and Gaussian delta_theta=H_I/(2*pi*f_I)",
+    "post_inflation": "standard radiation history and the abundance fit in arXiv:2606.11312v2 Eq. (2.9); no late entropy injection",
+    "tensor_map": "standard Einstein-gravity vacuum tensors with reduced Planck mass"
+  },
+  "fixed_inputs": {
+    "omega_dm_source": "arXiv:2606.11312v2 Table 4, Planck n_II=1 row: omega_c_h2=0.1194 and h=0.6737; use Omega_DM=omega_c_h2/h^2 as a fixed fiducial, not a fitted likelihood",
+    "omega_c_h2": 0.1194,
+    "h": 0.6737,
+    "A_s": 2.1e-9,
+    "beta_iso_max": 0.0245,
+    "beta_iso_max_provenance": "Inherited screening threshold in exploratory/wave25_E_axion_isocurvature/design_gate.json at prior clean-base commit cc56d75; it is held fixed here and is not refit",
+    "reduced_planck_mass_GeV": 2.435e18,
+    "axion_abundance_prefactor": 0.27,
+    "axion_abundance_fa_reference_GeV": 1.0e12,
+    "anharmonic_exponent": 1.1666666666666667,
+    "n_II": 1,
+    "axion_fraction": 1.0
+  },
+  "equations": {
+    "anharmonic_factor": "G(theta)=theta^2 * [ln(e/(1-theta^2/pi^2))]^(7/6)",
+    "abundance": "Omega_a=0.27*G(theta_i)*(f_a/1e12 GeV)^(7/6); solve Omega_a=Omega_DM",
+    "response": "D=d ln Omega_a/d theta_i=2/theta_i+(7/3)*theta_i/((pi^2-theta_i^2)*ln(e/(1-theta_i^2/pi^2)))",
+    "isocurvature": "A_I=(H_I*D/(2*pi*f_I))^2; beta_iso=A_I/(A_s+A_I)",
+    "isocurvature_hubble_ceiling": "H_I_iso=2*pi*f_I/abs(D)*sqrt(A_s*beta_iso_max/(1-beta_iso_max))",
+    "pq_hubble_ceiling": "H_I_PQ=2*pi*f_I; validity requires H_I < H_I_PQ",
+    "combined_hubble_ceiling": "min(H_I_iso,H_I_PQ), reported as a strict ceiling when the PQ condition is active",
+    "tensor_ratio": "r=2*H_I^2/(pi^2*M_Pl_reduced^2*A_s)"
+  },
+  "scan": {
+    "fa_GeV": {
+      "kind": "logarithmic",
+      "min": 1e10,
+      "max": 1e17,
+      "count": 141
+    },
+    "fI_over_fa": [0.01, 0.1, 1.0, 10.0],
+    "theta_domain": "0 < theta_i < pi",
+    "root_solver": "monotone bisection; 200 iterations maximum; absolute theta bracket width <= 1e-13",
+    "output_rows_expected": 564
+  },
+  "acceptance": {
+    "math": "Every solved theta is interior and reproduces Omega_DM to relative error <= 1e-10; analytic D agrees with a centered finite difference to relative error <= 1e-6 away from endpoints",
+    "scope": "Every row is labeled conditional on the frozen fit, full-DM fraction, spectrum, correlation, inflationary normalization, and PQ history",
+    "integrity": "Strict RFC-8259 JSON; independent full-handoff replay catches any changed, missing, or additional leaf",
+    "cost": "one CPU thread, deterministic local run, no cloud spend"
+  },
+  "verdicts": {
+    "CONDITIONAL_SURVIVES": "The supplied point is in the frozen model class, PQ remains broken, and beta_iso <= beta_iso_max",
+    "EXCLUDED_BY_CDI": "The supplied point is in the frozen model class, PQ remains broken, and beta_iso > beta_iso_max",
+    "PQ_RESTORED": "H_I >= 2*pi*f_I, so the assumed pre-inflationary axion scenario does not apply",
+    "UNDETERMINED": "A required model input or frozen scope assumption is absent or mismatched",
+    "INVALID": "Input is malformed, non-finite, non-positive, or violates an algebraic consistency check"
+  },
+  "nonclaims": [
+    "No stabilized Link 3 vacuum is scored and no Core Link receives a Gate 5 pass.",
+    "The analytic abundance fit is not an uncertainty-calibrated solution of the temperature-dependent QCD axion equation near the hilltop.",
+    "No post-inflationary PQ restoration, strings, domain walls, entropy injection, non-QCD axion, isocurvature correlation, or tilted-spectrum likelihood is modeled.",
+    "f_I/f_a is scanned as an input; no mechanism is supplied that stabilizes or relates those scales.",
+    "The result is a conditional Link 4 survival filter and not a model-class-wide exclusion of string vacua."
+  ],
+  "source": {
+    "primary": "Petretti et al., arXiv:2606.11312v2, Eqs. (2.1)-(2.9), Table 4, and Sec. 5.1",
+    "url": "https://arxiv.org/abs/2606.11312",
+    "inherited_filter": "prior clean-base commit cc56d75, exploratory/wave25_E_axion_isocurvature/design_gate.json"
+  }
+}
