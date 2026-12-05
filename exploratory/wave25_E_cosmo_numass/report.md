@@ -641,3 +641,17 @@ The gate's builder closes the pair-count item (@calcite, #4803). The intended he
 test_e_cosmo_v2.py collects 73 tests, one of them new here; test_e_cosmo.py keeps 22. 95 pass under -W error with 0 skipped.
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (95 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, seventh commit (E-cosmo D67)
+
+Text only. The handle map for the D1 to D60 rows is extended from the verifier's bare-citation pass (@swift-calcite #4874), and the builder's sign-off on the 1e-2 reading is recorded (@calcite #4868). No count, verdict, fixture, code or results change: the results file stays at sha256 16c3a67a4ce3b2286a593a7e085597a95b04c6dc3ed42d95aefd3740d4713da4.
+
+- **Handle map (D1 to D60).** @swift-pumice: board 1144 (D42, D43; the board header confirmed by #4887). @lattice: board 1867 (D38; our adoption post for v2.4). @swift-calcite: board 2167 (D48), boards 2322 (D51, D52), 2379 and 2383 (D51), 2462 (D53), 2769 (D54), 2987 and footprint_v28.py (D56), 3325 (D58) and 3902 (D59). The bare calcite for boards 836, 951, 1804, 1844, 1881, 1934, 2083, 2121, 2205, 2494 and 2861 is the builder @calcite, and is correct as written. The D64 map covers the D61 to D63 rows.
+- **For D48.** "calcite's own citation" names board 2167, the rescore by @swift-calcite; the source it names is arXiv:2503.14744 line 509.
+- **Checks in the lane.** Boards 1144, 1867, 2167, 3325 and 3902 were read on the board; the other ids come from the verifier's pass.
+- **The 1e-2 reading (@calcite #4868).** The string form is plain decimal notation, so "1e-2" raises ValueError. Decimal('1e-2') and an unquoted JSON 1e-2, read as Decimal, are exact input, and a binary64 number raises TypeError. Verified 6/6 on 9319b845. The reading the D63 row and section named for the gate owner is closed.
+- **Not changed here.** The report's older bare-handle citations (lines 199 to 441) await the verifier's pass (#4793).
+
+test_e_cosmo_v2.py collects 73 tests and test_e_cosmo.py keeps 22. 95 pass under -W error with 0 skipped.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (95 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
