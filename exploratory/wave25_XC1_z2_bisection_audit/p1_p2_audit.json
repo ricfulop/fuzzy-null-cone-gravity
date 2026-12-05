@@ -1,0 +1,211 @@
+{
+  "p1": {
+    "sylvester_identity_verified": true,
+    "ord_f": 0,
+    "ord_g": 0,
+    "ord_Delta": 5,
+    "f0_weierstrass": "-b1**4/48",
+    "g0_weierstrass": "b1**6/864",
+    "Delta5_const": "-1/16",
+    "loci": [
+      {
+        "poly": "b1",
+        "mult": 4,
+        "class_KLS": [
+          1,
+          0,
+          0
+        ],
+        "f_vanishes": true,
+        "g_vanishes": true,
+        "parent_gamma4_zero_factors": [
+          "b1"
+        ]
+      },
+      {
+        "poly": "b1*gamma0 - beta0*gamma1",
+        "mult": 1,
+        "class_KLS": [
+          3,
+          2,
+          -3
+        ],
+        "f_vanishes": false,
+        "g_vanishes": false,
+        "parent_gamma4_zero_factors": [
+          "b1*gamma0 - beta0*gamma1"
+        ]
+      },
+      {
+        "poly": "b1**3*gamma4 - b1**2*b2*gamma3 + b1*b2**2*gamma2 - b2**3*gamma1",
+        "mult": 1,
+        "class_KLS": [
+          5,
+          -2,
+          -2
+        ],
+        "f_vanishes": false,
+        "g_vanishes": false,
+        "parent_gamma4_zero_factors": [
+          "b2",
+          "b1**2*gamma3 - b1*b2*gamma2 + b2**2*gamma1"
+        ]
+      }
+    ],
+    "class_sum_KLS": [
+      12,
+      0,
+      -5
+    ],
+    "z10_canonical": {
+      "10": 5,
+      "5_7": 5,
+      "5_-3": 5,
+      "5_2_H": 0,
+      "1_5": 5,
+      "1_10_higgs": 0
+    },
+    "z2_charges": {
+      "10": 1,
+      "5_7": 1,
+      "5_-3": 1,
+      "5_2_H": 0,
+      "1_5": 1,
+      "1_10_higgs": 0
+    },
+    "operator_parities_mod2": {
+      "Yukawa_up_10_10_5H": 0,
+      "Yukawa_down_10_5barM_5barH": 0,
+      "Yukawa_nu_1_5H_5barM": 0,
+      "mu_5H_5barH": 0,
+      "RPV_dim4_10_5barM_5barM": 1,
+      "RPV_bilinear_5H_5barM": 1,
+      "dim5_QQQL_10_10_10_5barM": 0
+    },
+    "upstream_comparison": {
+      "orders_match": true,
+      "loci_match": true,
+      "class_sum_match": true,
+      "all_match": true
+    }
+  },
+  "p2_node": {
+    "D5_at_node_is_zero": true,
+    "D6_at_node_is_zero": false,
+    "D6_at_node_denominator": "16",
+    "D6_at_node_factors": [
+      "(b1)^2",
+      "b1*beta0**2*gamma2 + b1*gamma1**2 - b2*beta0**2*gamma1",
+      "b1**3*gamma4 - b1**2*b2*gamma3 + b1*b2**2*gamma2 - b2**3*gamma1"
+    ],
+    "D6_at_generic_prime_point": "-8531/4",
+    "ord_z_Delta_at_generic_node": 6,
+    "ord_t_Delta_along_transverse_curve": 6,
+    "resolved_fibre_at_generic_node": {
+      "e0": {
+        "non_flat": false,
+        "proper_components": [
+          {
+            "factor": "b1*u*v + b2*e1*e2*v**2 + e2*e3**2*e4*w",
+            "mult": 1
+          }
+        ],
+        "ambient_excluded_factors": [
+          "b1",
+          "w"
+        ],
+        "n_proper": 1
+      },
+      "e1": {
+        "non_flat": false,
+        "proper_components": [
+          {
+            "factor": "b1*u*v + beta0*e0*e3*e4*u**2 + e2*e3**2*e4*w",
+            "mult": 1
+          }
+        ],
+        "ambient_excluded_factors": [
+          "b1",
+          "w"
+        ],
+        "n_proper": 1
+      },
+      "e2": {
+        "non_flat": false,
+        "proper_components": [
+          {
+            "factor": "b1*v + beta0*e0*e3*e4*u",
+            "mult": 1
+          },
+          {
+            "factor": "b1*w + e0**2*e1*e4*gamma1*u**2",
+            "mult": 1
+          }
+        ],
+        "ambient_excluded_factors": [
+          "u"
+        ],
+        "n_proper": 2
+      },
+      "e3": {
+        "non_flat": false,
+        "proper_components": [
+          {
+            "factor": "b1*u*w + b2*e1*e2*v*w + e0**2*e1**4*e2**3*e4*gamma4*v**3 + e0**2*e1**3*e2**2*e4*gamma3*u*v**2 + e0**2*e1**2*e2*e4*gamma2*u**2*v + e0**2*e1*e4*gamma1*u**3",
+            "mult": 1
+          }
+        ],
+        "ambient_excluded_factors": [
+          "b1",
+          "v"
+        ],
+        "n_proper": 1
+      },
+      "e4": {
+        "non_flat": false,
+        "proper_components": [
+          {
+            "factor": "b1*u + b2*e1*e2*v",
+            "mult": 1
+          }
+        ],
+        "ambient_excluded_factors": [
+          "b1",
+          "v",
+          "w"
+        ],
+        "n_proper": 1
+      }
+    },
+    "resolved_fibre_component_count_at_generic_node": 6,
+    "resolved_kodaira_type_at_generic_node": "I_6",
+    "control_CH_cap_M5bar": {
+      "D6_vanishes": true,
+      "D7_nonzero": true,
+      "E3_proper_components_count": 2,
+      "E3_proper_components": [
+        "b1*u + b2*e1*e2*v",
+        "b1**2*e0**2*e1*e4*gamma4*u**2 - b1*b2*e0**2*e1**2*e2*e4*gamma4*u*v - b1*b2*e0**2*e1*e4*gamma3*u**2 + b2**3*w + b2**2*e0**2*e1**3*e2**2*e4*gamma4*v**2 + b2**2*e0**2*e1**2*e2*e4*gamma3*u*v + b2**2*e0**2*e1*e4*gamma2*u**2"
+      ],
+      "kodaira_type": "I_7"
+    },
+    "fourfold_smoothness_at_node": {
+      "patch": "u=e0=e1=e3=e4=1, e2=0, v=-b0/b1, w=-g1/b1, x=y=0",
+      "jacobian_at_split_point": {
+        "e2": "(b1*beta0**2*gamma2 + b1*gamma1**2 - b2*beta0**2*gamma1)/b1**2",
+        "v": "0",
+        "w": "0",
+        "x": "0",
+        "y": "0"
+      },
+      "dP_de2_at_generic_prime_point": "-19/4",
+      "dP_de2_numerator_factors": [
+        "b1*beta0**2*gamma2 + b1*gamma1**2 - b2*beta0**2*gamma1"
+      ],
+      "smooth_generically": true,
+      "no_4612_at_generic_node": true,
+      "no_nonflat_fibre_at_generic_node": true
+    },
+    "helix_I7_label_accurate": false
+  }
+}
