@@ -33,6 +33,11 @@ CANDIDATE_AXIVERSE_SCREEN_CLAIM = (
     "Candidate-specific axiverse subcorridor screen was evaluated against the "
     "pinned owner implementation."
 )
+EXACT_RATIONAL_DIRECT_BHSR_METHOD = "exact_rational_direct_bhsr_v1"
+EXACT_RATIONAL_DIRECT_BHSR_CLAIM = (
+    "Candidate-specific direct BHSR exclusion was established by exact "
+    "rational replay of the pinned owner rules."
+)
 CANDIDATE_YUKAWA_TEMPLATE_CLAIM = (
     "Candidate-specific single-attractive-Yukawa template and coordinates were verified."
 )
@@ -584,10 +589,30 @@ def _direct_bhsr_exclusion_certified(
 
 
 def _replay_axiverse_subcorridor(subcorridor_id: str, data: dict[str, Any], scope_verified: Any) -> str:
-    """Recompute one claimed owner status from the pinned evaluator and gate."""
+    """Recompute one claimed status through the pinned owner or named exact path."""
     owner, gate = _load_pinned_axiverse_owner()
     if data.get("applicable") is False:
         return "NOT_APPLICABLE"
+    evaluation_method = data.get("evaluation_method")
+    if evaluation_method is not None and (
+        not isinstance(evaluation_method, str)
+        or evaluation_method != EXACT_RATIONAL_DIRECT_BHSR_METHOD
+    ):
+        return "OPEN"
+    if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD:
+        if subcorridor_id != "bhsr" or data.get("route") != "direct":
+            return "OPEN"
+        catalog = gate["primary_sources"]["bhsr_stellar_catalog"]
+        candidate_bhs = [
+            name
+            for name, binary in catalog.items()
+            if isinstance(binary, dict) and binary.get("role") == "conservative_day0_screen"
+        ]
+        return (
+            "EXCLUDED"
+            if _direct_bhsr_exclusion_certified(data, candidate_bhs, gate)
+            else "OPEN"
+        )
     cfg: dict[str, Any] = {"applicable": True, "scope_verified": scope_verified}
     if subcorridor_id == "bhsr":
         route = data.get("route")
@@ -766,15 +791,32 @@ def _axiverse_assessment_errors(
             if status != "NOT_APPLICABLE" or not isinstance(data.get("scope_reason"), str) or not data["scope_reason"].strip():
                 errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: non-applicable scope requires NOT_APPLICABLE and a reason")
             continue
+        evaluation_method = data.get("evaluation_method")
+        if evaluation_method is not None and (
+            not isinstance(evaluation_method, str)
+            or evaluation_method != EXACT_RATIONAL_DIRECT_BHSR_METHOD
+        ):
+            errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: unsupported evaluation method")
+            continue
+        if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD and (
+            subcorridor_id != "bhsr" or data.get("route") != "direct"
+        ):
+            errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: exact rational method is limited to direct BHSR")
+            continue
         if not isinstance(status, str) or status not in {"EXCLUDED", "SURVIVES_DAY0", "OPEN", "FLAGGED_FOR_FOLLOWUP"}:
             errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: invalid owner subcorridor status")
             continue
         applicable_statuses.append(status)
         replayed_status = _replay_axiverse_subcorridor(subcorridor_id, data, scope_verified)
         if status != replayed_status:
+            replay_name = (
+                "exact rational replay"
+                if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD
+                else "pinned owner replay"
+            )
             errors.append(
                 f"axiverse_fa_and_superradiance/{subcorridor_id}: claimed status {status} "
-                f"does not match pinned owner replay {replayed_status}"
+                f"does not match {replay_name} {replayed_status}"
             )
         if status in {"EXCLUDED", "SURVIVES_DAY0"}:
             if scope_verified is not True or not _axiverse_inputs_complete(subcorridor_id, data, reference):
@@ -792,17 +834,25 @@ def _axiverse_assessment_errors(
                 "scope_verified": True,
                 "applicable": True,
             }
+            if "evaluation_method" in data or (isinstance(typed, dict) and "evaluation_method" in typed):
+                expected_typed["evaluation_method"] = evaluation_method
+            expected_claim = (
+                EXACT_RATIONAL_DIRECT_BHSR_CLAIM
+                if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD
+                else CANDIDATE_AXIVERSE_SCREEN_CLAIM
+            )
             if (
                 evidence_id not in check.get("evidence_ids", [])
                 or not isinstance(evidence, dict)
                 or evidence.get("kind") != "candidate_axiverse_screen"
-                or evidence.get("claim") != CANDIDATE_AXIVERSE_SCREEN_CLAIM
+                or evidence.get("claim") != expected_claim
                 or not isinstance(typed, dict)
                 or any(
                     typed.get(key) != value for key, value in expected_typed.items()
                 )
+                or typed.get("evaluation_method") != evaluation_method
             ):
-                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: decisive result lacks candidate-bound owner evidence")
+                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: decisive result lacks candidate-bound evidence for its evaluation method")
 
     if not applicable_statuses:
         expected_status = "unresolved"

@@ -1,13 +1,18 @@
-# E-Schema v3.3.4 handoff audit
+# E-Schema v3.3.5 handoff audit
 
 Date: 2026-12-04  
-Scope: certified BHSR handling added after the v3.3.2 exact-QCD review. No Link 3 candidate was scored and no compute job was launched.
+Scope: explicitly method-bound exact-rational direct BHSR exclusions added after the v3.3.4 review. No Link 3 candidate was scored and no compute job was launched.
 
-## Result
+## v3.3.5 change
 
-The lane declares semantic rule version `3.3.4`. The focused suite passes **106/106** with `pytest -p no:cacheprovider -W error`; the unresolved template validates; strict JSON checks and `git diff --check` pass. The `source/` mirror retains the byte-pinned axiverse owner evaluator and gate.
+- Added optional `evaluation_method` to typed candidate axiverse evidence. For compatibility, records without the field continue through the existing pinned-owner/replay adapters and retain their existing claim.
+- Added `exact_rational_direct_bhsr_v1`, bound in both the hashed BHSR candidate subcorridor and typed evidence. This path bypasses binary64 conversion, recomputes the exact strict inequalities against every conservative binary in the pinned catalog, and can return only `EXCLUDED` or `OPEN`.
+- Exact method evidence uses a distinct claim. The method is rejected for QCD, ULA, IIB, or survival classifications. Broad direct boxes and strict boundary contact remain governed by the full exact box checks.
+- The design gate and byte-pinned owner files are unchanged. The v3.3.4 suite results below are historical; tests were not run for this v3.3.5 edit.
 
-## v3.3.4 changes
+## Prior v3.3.4 changes and verification
+
+The lane previously declared semantic rule version `3.3.4`. At that revision, the focused suite passed **106/106** with `pytest -p no:cacheprovider -W error`; the unresolved template validated; strict JSON checks and `git diff --check` passed. The `source/` mirror retained the byte-pinned axiverse owner evaluator and gate.
 
 - **Direct-route BHSR exclusion certificate:** Owner-reported direct-route exclusions are accepted only if exact rational checks independently verify the m=1 perturbative and binary-tide domain, the strict interaction cutoff, and all four growth-rate corners. Each strict e-fold inequality is reduced to `B > 0` and `B² > K²(1-a²)`, avoiding square-root approximation and preserving exact boundary contact.
 - **Whole-interval verdict scope:** A broad direct mass interval stays `OPEN` when only a strict subinterval is excluded. The owner replay and exact verifier both classify the narrowed five-binary subinterval as `EXCLUDED`; this does not promote its enclosing interval.
