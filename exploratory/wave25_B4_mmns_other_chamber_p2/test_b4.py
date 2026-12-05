@@ -101,6 +101,12 @@ def test_p2_blowup_synthetic_lifting_and_contraction():
 
     cert = contraction_and_isolation_cert(P_irr, cones, walls, ring_full, s, P_irr.active, [])
     assert cert["isolated"] is True and cert["contraction_status"] == "CERTIFIED"
+    # O7-coupling negative controls on P(1,1,1,6,9)[18]
+    o7_v = t["triangle"][0]
+    cert_o7_edge = contraction_and_isolation_cert(P_irr, cones, walls, ring_full, s, P_irr.active, [o7_v])
+    assert cert_o7_edge["o7_nonzero_pairings"] == [o7_v]
+    cert_o7_self = contraction_and_isolation_cert(P_irr, cones, walls, ring_full, s, P_irr.active, [s])
+    assert s in cert_o7_self["o7_meet_rays"] and s in cert_o7_self["o7_nonzero_pairings"]
 
     # AdS-background local lift control on P(1,1,1,6,9)[18]
     h_bg = {i: i * i for i in P_irr.active}
@@ -120,9 +126,11 @@ def test_p2_blowup_synthetic_lifting_and_contraction():
     t2 = enumerate_p2_triangles(P_split, P_split.active, 3)[0]
     assert t2["components"] == 2
     h2 = p2_lifting_heights(P_split, t2["ray"], t2["triangle"], variant=1, op_set=set(P_split.active))
-    cones2, _ = star_triangulation_int(P_split, h2)
+    cones2, walls2 = star_triangulation_int(P_split, h2)
     surf2 = exact_surface_screen(P_split, cones2, t2["ray"], P_split.active, [])
     assert surf2["S3"] == 18 and surf2["c2S"] == -12 and surf2["chi_O"] == "2"
+    cert2 = contraction_and_isolation_cert(P_split, cones2, walls2, Ring(P_split.points, cones2), t2["ray"], P_split.active, [])
+    assert cert2["S3"] == 18 and cert2["c2S"] == -12 and cert2["chi_O"] == "2" and cert2["rank_G"] == 1
 
     assert det4_int([[2, 1, 0, 0], [0, 3, 1, 0], [0, 0, 2, 1], [1, 0, 0, 2]]) == 23
     assert is_consistent_gf2([[1, 0], [0, 1]], [1, 0], 2) is True
