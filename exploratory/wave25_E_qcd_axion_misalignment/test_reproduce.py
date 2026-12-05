@@ -146,6 +146,25 @@ def test_hilltop_solver_carries_delta_at_full_float_precision():
     assert solution.residual < 1e-14
 
 
+def test_small_angle_branch_bisects_theta_without_delta_cancellation():
+    gate = load_frozen_gate()
+    f_a = 6.31e16
+    solution = solve_angle(f_a, gate)
+    expected_theta = 0.00156435943166435563665467299561
+    expected_response = 1278.47893398415144875340063245868
+    assert solution.theta == pytest.approx(expected_theta, rel=2e-14)
+    response = abundance_response(solution.theta, gate, delta=solution.delta)
+    assert response == pytest.approx(expected_response, rel=1e-14)
+    sqrt_ai = math.sqrt(
+        gate["fixed_inputs"]["A_s"]
+        * gate["fixed_inputs"]["beta_iso_max"]
+        / (1.0 - gate["fixed_inputs"]["beta_iso_max"])
+    )
+    h_iso = 2.0 * math.pi * f_a * sqrt_ai / response
+    r_iso = reproduce._tensor_ratio(h_iso, gate)
+    assert r_iso == pytest.approx(8.25472162849218796774014813971e-11, rel=2e-14)
+
+
 def test_fixed_configuration_matches_committed_mac_reference():
     result = check_fixed_configuration(load_frozen_gate())
     assert result["theta_i"] == pytest.approx(0.93709275167925832, abs=5e-12)

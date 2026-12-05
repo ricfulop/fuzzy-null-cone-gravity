@@ -115,26 +115,67 @@ def solve_angle(f_a_gev: float, gate: dict[str, Any]) -> AngleSolution:
     if not math.isfinite(f_a_gev) or f_a_gev <= 0:
         raise ValueError("f_a must be finite and positive")
     target = omega_dm(gate)
+    theta_lo = 1e-12
     delta_lo = 1e-12
-    delta_hi = PI - 1e-12
-    if omega_axion(PI - delta_lo, f_a_gev, gate, delta=delta_lo) < target:
+    theta_hi = PI - delta_lo
+    if omega_axion(theta_lo, f_a_gev, gate, delta=PI - theta_lo) > target:
+        raise ValueError("the frozen root bracket starts above the target abundance")
+    if omega_axion(theta_hi, f_a_gev, gate, delta=delta_lo) < target:
         raise ValueError("the frozen root bracket does not reach the target abundance")
-    for _ in range(200):
-        mid = delta_lo + 0.5 * (delta_hi - delta_lo)
-        if mid <= delta_lo or mid >= delta_hi:
-            break
-        if omega_axion(PI - mid, f_a_gev, gate, delta=mid) < target:
-            delta_hi = mid
-        else:
-            delta_lo = mid
-    candidates = (delta_lo, delta_hi, delta_lo + 0.5 * (delta_hi - delta_lo))
-    delta = min(
-        candidates,
-        key=lambda value: abs(
-            omega_axion(PI - value, f_a_gev, gate, delta=value) - target
-        ),
+
+    theta_midpoint = PI / 2.0
+    omega_midpoint = omega_axion(
+        theta_midpoint, f_a_gev, gate, delta=theta_midpoint
     )
-    theta = PI - delta
+    if omega_midpoint > target:
+        theta_hi = theta_midpoint
+        for _ in range(200):
+            mid = theta_lo + 0.5 * (theta_hi - theta_lo)
+            if mid <= theta_lo or mid >= theta_hi:
+                break
+            delta_mid = PI - mid
+            if omega_axion(mid, f_a_gev, gate, delta=delta_mid) < target:
+                theta_lo = mid
+            else:
+                theta_hi = mid
+        theta_candidates = (
+            theta_lo,
+            theta_hi,
+            theta_lo + 0.5 * (theta_hi - theta_lo),
+        )
+        theta = min(
+            theta_candidates,
+            key=lambda value: abs(
+                omega_axion(value, f_a_gev, gate, delta=PI - value) - target
+            ),
+        )
+        delta = PI - theta
+    elif omega_midpoint < target:
+        delta_hi = theta_midpoint
+        for _ in range(200):
+            mid = delta_lo + 0.5 * (delta_hi - delta_lo)
+            if mid <= delta_lo or mid >= delta_hi:
+                break
+            if omega_axion(PI - mid, f_a_gev, gate, delta=mid) < target:
+                delta_hi = mid
+            else:
+                delta_lo = mid
+        delta_candidates = (
+            delta_lo,
+            delta_hi,
+            delta_lo + 0.5 * (delta_hi - delta_lo),
+        )
+        delta = min(
+            delta_candidates,
+            key=lambda value: abs(
+                omega_axion(PI - value, f_a_gev, gate, delta=value) - target
+            ),
+        )
+        theta = PI - delta
+    else:
+        theta = theta_midpoint
+        delta = theta_midpoint
+
     residual = abs(omega_axion(theta, f_a_gev, gate, delta=delta) - target) / target
     response = abundance_response(theta, gate, delta=delta)
     fd_response = finite_difference_response(theta, f_a_gev, gate, delta=delta)
