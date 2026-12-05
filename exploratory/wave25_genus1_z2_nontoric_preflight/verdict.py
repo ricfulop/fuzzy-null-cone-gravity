@@ -133,7 +133,7 @@ def _evaluate_decision_path(gate_raw: bytes, handoff_raw: bytes) -> dict:
             return _result("FAIL", "duplicate check result")
         if not isinstance(status, str) or status not in VALID_CHECK_STATUSES:
             return _result("FAIL", "invalid check status")
-        certified = row.get("certified", False)
+        certified = row["certified"]
         if type(certified) is not bool:
             return _result("FAIL", "certified flag must be a native boolean")
         if status == "OPEN" and certified:

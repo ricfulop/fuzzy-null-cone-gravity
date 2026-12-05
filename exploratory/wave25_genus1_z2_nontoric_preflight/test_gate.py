@@ -62,6 +62,11 @@ def test_synthetic_fixture_reaches_scoped_pass_path_without_physical_pass():
     assert result["decision_path"]["label"] == "GEOMETRIC_BISECTION_CANDIDATE"
     assert result["decision_path"]["z2_gauge_status"] == "OPEN_UNTIL_NO_GLOBAL_SECTION_OR_INDEX_TWO_IS_PROVED"
 
+    handoff["control_classification"] = "PHYSICAL_GEOMETRY"
+    result = evaluate(raw, handoff)
+    assert result["status"] == "HOLD"
+    assert "decision_path" not in result
+
 
 def test_missing_or_open_check_reaches_hold():
     raw, gate, _, handoff = handoff_with("PASS")
@@ -117,6 +122,15 @@ def test_duplicate_unknown_and_invalid_check_rows_fail_closed():
 
     raw, _, _, handoff = handoff_with("PASS")
     handoff["checks"][0]["status"] = True
+    assert decision_status(evaluate(raw, handoff)) == "FAIL"
+
+    raw, _, _, handoff = handoff_with("PASS")
+    handoff["checks"][0].pop("certified")
+    assert decision_status(evaluate(raw, handoff)) == "FAIL"
+
+    raw, _, _, handoff = handoff_with("PASS")
+    handoff["checks"][0]["status"] = "OPEN"
+    handoff["checks"][0]["certified"] = True
     assert decision_status(evaluate(raw, handoff)) == "FAIL"
 
 
