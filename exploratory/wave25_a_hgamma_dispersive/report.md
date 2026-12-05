@@ -61,8 +61,28 @@ New amplitudes (fermion f, all outgoing; s = s₁₂, t = s₁₃, u = s₁₄):
   - Drummond–Hathrell gives |c| = 1/360, matching Cheung–Remmen.
   - HMRV 2203.08164 (3.60)–(3.61) give −1/720 and +1/1440 at M = 2m, the unit that reproduces their g₂ and f₂ (A1b-1), or −1/180 and +1/360 at M = m.
 - **Finding.** HMRV's β̂ is a factor 2 off Drummond–Hathrell and Cheung–Remmen in either unit. Agreement would need (M/m)² = 2. The fermion:scalar ratio of −2 agrees everywhere.
-- **Status.** This is numerical bookkeeping across literature, not an independent derivation. An independent heat-kernel rederivation of the C FF coefficient is OPEN (next unit).
+- **Status.** This unit only compared literature values. A1b-3 below adds an independent derivation.
 - **Recommendation until then.** Gate code should carry β_QED = ∓α/(360πm²), the Drummond–Hathrell/Cheung–Remmen value, i.e. β̂ = ∓1/(90π) at M = 2m. It should also run a sensitivity row at the HMRV value.
+
+## Unit A1b-3: heat-kernel rederivation of the Drummond–Hathrell coefficients: VERIFIED_PASS (exact)
+
+- **Method.** Starting from Vassilevich hep-th/0306138 eq. (4.29) (the a₆ coefficient for D = −(∇² + E)), `src/heat_kernel_dh.py` derives the four coefficients in the basis {R F², R_ij F_ik F_jk, R_ijkl F_ij F_kl, (∇_i F_ij)²}:
+  - **Dirac:** −D̸², with E = ½γγΩ = −R/4 + ieΦ.
+  - **Complex scalar:** E = −ξR.
+  - Non-derivative terms come from exact gamma traces on random integer curvature and field tensors, fitted with zero residual.
+  - Derivative terms are reduced by hand with the Bianchi and Ricci identities.
+- **Fixing the spin-curvature sign.** Two independent conditions fix it. Lichnerowicz requires E_spin = −R/4, and covariant constancy of γ requires [Ω, γ^c] + R_cdij γ^d = 0. Both give s = +1.
+- **Normalisation.** It is calibrated by the a₄ charge-screening log: Dirac gives (1/3) e²/(16π²), which is e²/(48π²), and the scalar gives 1/4 of that.
+- **Dirac result** (Euclidean, units α/(πm²)): (−1/144, +13/360, −1/360, −1/30).
+  - This equals the Drummond–Hathrell set (1/144, −13/360, 1/360, 1/30) times −1 in all four entries. The common −1 is the Euclidean/Lorentzian sign convention.
+- **Scalar result** (minimal coupling): (1/288, 1/360, 1/720, −1/240).
+  - Conformal coupling ξ = 1/6 makes the R F² coefficient vanish.
+  - The R_ijkl F F ratio, Dirac:scalar, is −2.
+- **Verdict.** |c_Dirac| = α/(360πm²) and |c_scalar| = α/(720πm²), confirming Cheung–Remmen and Drummond–Hathrell.
+  - HMRV β̂ in (3.60)–(3.61) at M = 2m is exactly 1/2 of the heat-kernel value. It is a slip in the source, not a convention.
+  - Together with A1b-1, no single choice of M or charge unit makes HMRV's ĝ₂ and β̂ consistent with each other.
+  - Operational rule: use g₂ = 11α²/(45m⁴) and β = α/(360πm²) per Dirac species, times N_c Q².
+- **Tests.** Mutations of the Riemann sign, the spin sign and the X1 reduction are each detected.
 
 ## Plan (not yet run)
 
@@ -73,5 +93,6 @@ New amplitudes (fermion f, all outgoing; s = s₁₂, t = s₁₃, u = s₁₄):
 
 - A3a covers neutral helicity-½ legs only: no four-fermion amplitudes and no QED vertex.
 - A1 is tree level and minimal coupling only. It contains no SM loops and no EFT coefficients yet.
+- The A1b-3 derivative-term reduction (X1 = 2J² + Q − 2P) is derived by hand, not symbolically. It is validated only indirectly, by reproducing all four Drummond–Hathrell entries and the scalar Cheung–Remmen value.
 - These checks are high-precision numerics, not exact symbolic proofs, although the 10⁻²⁷ residual leaves no ambiguity.
 - No positivity statement is made yet. Link 1 stays PARTIAL.
