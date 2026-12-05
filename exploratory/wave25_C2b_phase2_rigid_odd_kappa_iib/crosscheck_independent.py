@@ -51,6 +51,11 @@ def run_independent_crosscheck(primary_summary: dict[str, Any]) -> dict[str, Any
     assert _cmv_dot(d8, d8, d8) == 88
     assert _cmv_dot(d4, d4, d4) == -2
     assert _cmv_dot(d4, d5, d4) - _cmv_dot(d4, d5, d5) == 2 * primary_summary["T1"]["part_b_nonspin_fw_escape"]["fw_half_shift_d4_d5"]
+    # Independent check of D4.D4.Gamma, D4.D8.Gamma, D5.(D5+D8).Gamma (closing #1678/#1741 reconciliation):
+    basis_e = [(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]
+    assert [_cmv_dot(d4, d4, e) for e in basis_e] == [2, 0, 0, 0]
+    assert [_cmv_dot(d4, d8, e) for e in basis_e] == [4, 6, 4, 2]
+    assert [_cmv_dot(d5, d5, e) + _cmv_dot(d5, d8, e) for e in basis_e] == [0, 0, 0, 0]
 
     # Independent check of CMV-1 3-field BBHL stationarity & depth at unrounded g_s
     c1 = primary_summary["T2"]["sugra_vacua"]["CMV-1_pinned_gs"]

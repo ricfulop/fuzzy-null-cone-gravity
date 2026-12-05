@@ -28,26 +28,55 @@ theorem cmv12_nonspin_fw_shift_odd :
     (((0 : Int) - (-2)) / 2 = 1) ∧ ((((0 : Int) - (-2)) / 2) % 2 ≠ 0) := by
   decide
 
-/-! ## Section 2: 1110.3333v2 Eq. (3.31)-(3.32) Factor-of-2 Cubic Anomaly Erratum & Exotic-15 Lock -/
+/-! ## Section 2: 1110.3333v2 Eqs. (3.31)-(3.34) vs 0811.2936v3 Table 1 & Exotic-15 Lock -/
 
-/-- Exact cubic SU(N_a)^3 anomaly expression with upstairs coefficients (c_D, c_O7)
-    scaled by 2 to stay in exact integers (c_O7_2 = 2 * c_O7). -/
+/-- Exact cubic SU(N_a)^3 anomaly expression in 1110.3333v2 Eqs. (3.33)-(3.34) +int convention,
+    scaled by 2 to stay in exact integers (c_O2 = 2 * c_O7):
+      I_a^(A) = c_D * X_DD + c_O7 * X_DO,  I_a^(S) = c_D * X_DD - c_O7 * X_DO,
+      bifundamental + Whitney sum = + (8 * X_DO - 2 * N_a * X_DD). -/
 def cubicAnomalyScaled (Na cD cO2 X_DD X_DO : Int) : Int :=
   (Na - 4) * (2 * cD * X_DD + cO2 * X_DO)
   + (Na + 4) * (2 * cD * X_DD - cO2 * X_DO)
-  + 2 * (2 * Na * X_DD - 8 * X_DO)
+  + 2 * (8 * X_DO - 2 * Na * X_DD)
 
-/-- True upstairs coefficients (c_D = -1, c_O7 = -1 => c_O2 = -2) cancel SU(N_a)^3 for all N_a, X_DD, X_DO. -/
+/-- Blumenhagen et al. 0811.2936v3 Table 1 coefficients (c_D = +1, c_O7 = +1 => c_O2 = +2)
+    cancel SU(N_a)^3 identically for all N_a, X_DD, X_DO. -/
 theorem upstairs_cubic_anomaly_exact_zero (Na X_DD X_DO : Int) :
-    cubicAnomalyScaled Na (-1) (-2) X_DD X_DO = 0 := by
+    cubicAnomalyScaled Na 1 2 X_DD X_DO = 0 := by
   unfold cubicAnomalyScaled
   grind
 
-/-- Printed 1110.3333v2 Eq. (3.31)-(3.32) coefficient c_O7 = -1/2 (c_O2 = -1) leaves residual -8 * X_DO (i.e. -4 * X_DO unscaled). -/
-theorem printed_eq331_cubic_anomaly_residual (Na X_DD X_DO : Int) :
-    cubicAnomalyScaled Na (-1) (-1) X_DD X_DO = -8 * X_DO := by
+/-- 1110.3333v2 Eqs. (4.6)/(5.5) coefficients with [O7] = D_8 (c_D = -1, c_O7 = +1 => c_O2 = +2)
+    leave -8 * Na * X_DD (scaled by 2), which vanishes identically on CMV12's physical nu = 0 (X_DD = 0) locus. -/
+theorem cmv12_eq46_55_cubic_anomaly_nu_zero (Na X_DD X_DO : Int) :
+    (cubicAnomalyScaled Na (-1) 2 X_DD X_DO = -8 * Na * X_DD) ∧
+    (cubicAnomalyScaled Na (-1) 2 0 X_DO = 0) := by
   unfold cubicAnomalyScaled
   grind
+
+/-- Literal printed 1110.3333v2 Eqs. (3.31)-(3.32) with [O7] = D_8 (c_D = -1, c_O7 = +1/2 => c_O2 = +1)
+    leaves -8 * Na * X_DD + 8 * X_DO (scaled by 2), so even at nu = 0 (X_DD = 0) it leaves +8 * X_DO
+    (i.e. +4 * X_DO unscaled = 8 * beta_a = -8 at beta_a = -1). -/
+theorem printed_eq331_cubic_anomaly_residual (Na X_DD X_DO : Int) :
+    (cubicAnomalyScaled Na (-1) 1 X_DD X_DO = -8 * Na * X_DD + 8 * X_DO) ∧
+    (cubicAnomalyScaled Na (-1) 1 0 X_DO = 8 * X_DO) := by
+  unfold cubicAnomalyScaled
+  grind
+
+/-- Exact triple-intersection check on X with [O7] = D_8:
+    X_DD = -nu, X_DO = 2*beta_a - 2*nu, X_{D5,D5} = -2*beta_b, X_{D5,D8} = +2*beta_b.
+    Eqs. (4.6)/(5.5) (+-1 on X_DO, -1 on X_DD) match (2*beta_a - nu, -2*beta_a + 3*nu, I_S^(b1)=0),
+    whereas literal printed (+-1/2 on X_DO, -1 on X_DD) yields (beta_a, -beta_a + 2*nu, I_S^(b1)=beta_b). -/
+theorem cmv12_d4_d8_exact_intersections (beta_a nu beta_b : Int) :
+    let X_DD := -nu
+    let X_DO := 2 * beta_a - 2 * nu
+    (X_DO - X_DD = 2 * beta_a - nu) ∧
+    (-X_DO - X_DD = -2 * beta_a + 3 * nu) ∧
+    (X_DO / 2 - X_DD = beta_a) ∧
+    (-(X_DO / 2) - X_DD = -beta_a + 2 * nu) ∧
+    (-(2 * beta_b) - (-2 * beta_b) = 0) ∧
+    (-((2 * beta_b) / 2) - (-2 * beta_b) = beta_b) := by
+  omega
 
 /-- Explicit CMV-1 SU(5)^3 check (Eq. 4.10): true upstairs vanishes (0), printed Eq. (3.31) fails (-8). -/
 theorem cmv1_su5_cubic_true_vs_printed :
@@ -82,16 +111,20 @@ theorem cmv12_hodge_and_whitney_counts :
     (372 + 819 - 30 - 1 = 1160) := by
   decide
 
-/-- CMV-1 Tadpole Conjecture comparison (Q_quot = 159, bulk = 107, bulk+D7 = 912):
-    passes bulk-only 2/3 bound (3*159 > 2*107), fails full-Whitney BBGL 1/3 bound (3*159 < 912). -/
+/-- CMV-1 Tadpole Conjecture comparison (|Q_cover| = 318, Q_quot = 159, bulk = 107, bulk+D7 = 912):
+    X23G double-cover (|Q_cover| > 2n/3) == BBGL quotient (Q_quot > n/3):
+    passes bulk-only (3*318 > 2*107 <=> 3*159 > 107), fails full-Whitney (3*318 < 2*912 <=> 3*159 < 912). -/
 theorem cmv1_tadpole_bulk_pass_whitney_fail :
-    (3 * 159 > 2 * 107) ∧ (3 * 159 < 107 + 805) := by
+    (3 * 318 > 2 * 107) ∧ (3 * 159 > 107) ∧
+    (3 * 318 < 2 * (107 + 805)) ∧ (3 * 159 < 107 + 805) := by
   decide
 
-/-- CMV-2 Tadpole Conjecture comparison (Q_quot = 303, bulk = 107, bulk+D7 = 1267):
-    passes bulk-only 2/3 bound (3*303 > 2*107), fails full-Whitney BBGL 1/3 bound (3*303 < 1267). -/
+/-- CMV-2 Tadpole Conjecture comparison (|Q_cover| = 606, Q_quot = 303, bulk = 107, bulk+D7 = 1267):
+    X23G double-cover (|Q_cover| > 2n/3) == BBGL quotient (Q_quot > n/3):
+    passes bulk-only (3*606 > 2*107 <=> 3*303 > 107), fails full-Whitney (3*606 < 2*1267 <=> 3*303 < 1267). -/
 theorem cmv2_tadpole_bulk_pass_whitney_fail :
-    (3 * 303 > 2 * 107) ∧ (3 * 303 < 107 + 1160) := by
+    (3 * 606 > 2 * 107) ∧ (3 * 303 > 107) ∧
+    (3 * 606 < 2 * (107 + 1160)) ∧ (3 * 303 < 107 + 1160) := by
   decide
 
 /-- CMV-2 exact covering-space D3-charge assembly from Eq. (3.36)-(3.39):
@@ -168,14 +201,17 @@ theorem ckm94_odd_kappa_three_gen_and_d1_decoupling :
   decide
 
 /-- CKM94 z6 -> -z6 orientifold Hodge split (102 + 4 = 106), disjoint O7_1+O7_2 Euler sum (204+4=208),
-    and Whitney+bulk vs bulk-only Tadpole Conjecture audit (Q_quot = 232, bulk = 103, full = 2104). -/
+    and exact X23G double-cover (|Q_cover| > 2n/3) == BBGL quotient (Q_quot > n/3) Tadpole Conjecture audit:
+    SO(8) split (|Q_cover|=104, Q_quot=52, bulk=103, full=191) PASSES bulk-only and FAILS full-D7;
+    Whitney D6+SO(8) D4 (|Q_cover|=464, Q_quot=232, bulk=103, full=2104) PASSES bulk-only and FAILS full-Whitney. -/
 theorem ckm94_orientifold_hodge_and_tadpole :
     (102 + 4 = 106) ∧
     (204 + 4 = 208) ∧
     (525 + 1547 - 70 - 1 = 2001) ∧
-    (3 * 232 > 2 * 103) ∧
-    (3 * 232 < 103 + 2001) ∧
-    (3 * 52 < 103 + 88) := by
+    (3 * 104 > 2 * 103) ∧ (3 * 52 > 103) ∧
+    (3 * 104 < 2 * (103 + 88)) ∧ (3 * 52 < 103 + 88) ∧
+    (3 * 464 > 2 * 103) ∧ (3 * 232 > 103) ∧
+    (3 * 464 < 2 * (103 + 2001)) ∧ (3 * 232 < 103 + 2001) := by
   decide
 
 /-! ## Section 5: Link 4 Exact Rational Bounds (CMV-2B Lee Straddle & CMV-2A BHSR Window) -/
@@ -246,7 +282,9 @@ theorem verdict_measured_phase2_exact :
 
 #print axioms even_kappa_sum_even
 #print axioms upstairs_cubic_anomaly_exact_zero
+#print axioms cmv12_eq46_55_cubic_anomaly_nu_zero
 #print axioms printed_eq331_cubic_anomaly_residual
+#print axioms cmv12_d4_d8_exact_intersections
 #print axioms cmv12_nu_zero_blocks_3gen_10_and_forces_exotic_15
 #print axioms cmv1_tadpole_bulk_pass_whitney_fail
 #print axioms ckm94_all_four_basis_divisors_rigid

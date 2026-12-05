@@ -57,6 +57,14 @@ def test_t1_gysin_fw_and_cmv12_cubic_anomaly_erratum(handoff_data: dict[str, Any
     assert t1["part_a_gysin_spin_parity"]["all_cmv12_kappa_even"] is True
     assert t1["part_b_nonspin_fw_escape"]["fw_half_shift_d4_d5"] == 1
     pc = t1["part_c_cmv12_eq331_332_cubic_anomaly_erratum"]
+    assert pc["unique_anomaly_free_coefficients_0811_2936"] == {"c_D": 1, "c_O7": 1}
+    assert pc["cmv12_eq46_55_coefficients_with_O7_eq_D8"] == {"c_D": -1, "c_O7": 1}
+    assert pc["printed_eq331_332_coefficients_with_O7_eq_D8"] == {"c_D": -1, "c_O7": 0.5}
+    assert pc["symbolic_d4_d4_vec"] == [2, 0, 0, 0]
+    assert pc["symbolic_d4_d8_vec"] == [4, 6, 4, 2]
+    assert pc["symbolic_d5_d5_vec"] == [0, 0, -2, 4]
+    assert pc["symbolic_d5_d8_vec"] == [0, 0, 2, -4]
+    assert pc["symbolic_I_S_b1_eq46"] == 0
     assert pc["cmv1_su5_cubic_anomaly_true_upstairs"] == 0
     assert pc["cmv1_su5_cubic_anomaly_printed_eq331"] == -8
     assert pc["cmv2_su3_cubic_anomaly_true_upstairs"] == 0
@@ -76,9 +84,15 @@ def test_t2_cmv12_whitney_tadpole_and_bbhl_sugra(handoff_data: dict[str, Any]) -
     assert cfgs["CMV-2"]["n_D7_deformations"] == 1160
     assert cfgs["CMV-1"]["Q_D3_cover_total"] == -318
     assert cfgs["CMV-2"]["Q_D3_cover_total"] == -606
-    assert cfgs["CMV-1"]["passes_bulk_only_x23g_twothirds"] is True
-    assert cfgs["CMV-1"]["passes_full_whitney_bbgl_third"] is False
-    assert cfgs["CMV-2"]["passes_full_whitney_bbgl_third"] is False
+    # Regression test closing #1691/#1758: X23G double-cover (|Q_cover| > 2n/3) == BBGL quotient (Q_quot > n/3)
+    for key in ("pure_whitney", "CMV-1", "CMV-2"):
+        c = cfgs[key]
+        assert abs(c["x23g_twothirds_bulk_only_cover"] - 2.0 * c["bbgl_third_bulk_only_quot"]) < 1e-5
+        assert abs(c["x23g_twothirds_full_fth_cover"] - 2.0 * c["bbgl_third_full_fth_quot"]) < 1e-5
+        assert c["passes_bulk_only_x23g_twothirds"] is True
+        assert c["passes_bulk_only_bbgl_third"] is True
+        assert c["passes_full_whitney_bbgl_third"] is False
+        assert c["passes_full_whitney_x23g_twothirds"] is False
     assert t2["bbhl_eq421_423_symbolic_audit"]["nsb_3f_DS0_matches_eq421_exactly"] is True
     assert t2["bbhl_eq421_423_symbolic_audit"]["K77_2f_matches_eq422_exactly"] is True
     for vac in ("CMV-1_pinned_gs", "CMV-1_literal_gs_0_04", "CMV-2A", "CMV-2B"):
@@ -115,8 +129,19 @@ def test_t4_ckm94_3gen_chirality_and_orientifold_audit(handoff_data: dict[str, A
     assert oz6["h21_minus"] == 102 and oz6["h21_plus"] == 4
     assert oz6["O7_1_O7_2_disjoint"] is True
     assert oz6["D3_factorizes_on_z6_orientifold"] is True
-    assert oz6["whitney_on_D6_plus_SO8_on_D4_tadpole"]["n_D7_whitney"] == 2001
-    assert oz6["whitney_on_D6_plus_SO8_on_D4_tadpole"]["passes_full_whitney_bbgl_third"] is False
+    # Regression test closing #1691/#1758: CKM94 SO(8) |Q_cover|=104 > 2*103/3=68.67 passes bulk-only X23G, fails full D7 (127.33)
+    so8 = oz6["so8_split_tadpole"]
+    assert so8["Q_D3_cover_abs"] == 104 and so8["Q_D3_quot"] == 52.0
+    assert so8["passes_bulk_only_bbgl_third"] is True
+    assert so8["passes_bulk_only_x23g_twothirds"] is True
+    assert so8["passes_full_d7_bbgl_third"] is False
+    assert so8["passes_full_d7_x23g_twothirds"] is False
+    wh = oz6["whitney_on_D6_plus_SO8_on_D4_tadpole"]
+    assert wh["n_D7_whitney"] == 2001
+    assert wh["passes_bulk_only_bbgl_third"] is True
+    assert wh["passes_bulk_only_x23g_twothirds"] is True
+    assert wh["passes_full_whitney_bbgl_third"] is False
+    assert wh["passes_full_whitney_x23g_twothirds"] is False
 
 
 def test_t5_live_eschema_v310_and_link4_corridors(handoff_data: dict[str, Any], link4_data: dict[str, Any]) -> None:
@@ -162,11 +187,11 @@ def test_t6_zero_import_crosscheck_and_live_lean(handoff_data: dict[str, Any]) -
     assert xc_live["max_rel_err"] <= 1e-10
 
     lean_live = run_lean_verification()
-    assert lean_live["theorem_count"] >= 20
+    assert lean_live["theorem_count"] >= 28
     assert lean_live["warnings_count"] == 0
     assert lean_live["forbidden_tokens_found"] == 0
     assert lean_live["axioms_strictly_standard"] is True
-    assert lean_live["live_mutations_rejected"] >= 6
+    assert lean_live["live_mutations_rejected"] >= 7
 
 
 def test_t6_figures_arial_only_and_reproduce_check() -> None:

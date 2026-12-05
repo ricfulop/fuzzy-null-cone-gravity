@@ -175,23 +175,22 @@ def run_task_t1() -> dict[str, Any]:
     assert d1_d4_d4 == 0
     assert d1_d5_d5 == -2  # Wait: D_1 . D_5 . (1/2 D_5) = -1 -> THAT is why CMV12 Sec 4.3 needed N_b=2 for K-theory!
 
-    # Part C: Exact symbolic verification of 1110.3333v2 Eq. (3.31)-(3.32) factor-of-2 cubic anomaly erratum!
-    # Let alpha_a, beta_a, alpha_b, beta_b, nu be the flux parameters of CMV12 Eq. (3.30),
-    # and let lambda_O7 be the coefficient of the O7 term in I^{(A)} and I^{(S)}:
-    #   I_a^{(A)} = -(1/2) int D_a^2 F_a + lambda_O7 * int D_a O7 F_a  ... wait: let's derive directly from
-    #   exact D_4^2 . Gamma_i and D_4 . D_8 . Gamma_i!
-    # In CMV12 Eq. (3.27)-(3.30):
-    #   F_a = (a_1 - g_1) G1 + (a_2 - g_2) G2 + (a_3 - g_3) G3 + (a_4 - g_4) G4 + (1/2) D4 - (1/2) D7
-    #   where the flux combinations in Eq. (3.30) are:
-    #     alpha_a = (a_2 - g_2) - (a_4 - g_4)  (check from I_{a k3} = -int D4 D1 F_a)
-    #     beta_a  = ...
-    # Let's construct F_a symbolically from 4 integers (f1, f2, f3, f4) with B = (1/2) D_7!
-    f1, f2, f3, f4 = sp.symbols("f1 f2 f3 f4")
+    # Part C: Exact symbolic reconciliation of 1110.3333v2 Eqs. (3.30)-(3.34), (4.6), (5.5)
+    # against Blumenhagen-Braun-Grimm-Weigand (0811.2936v3, Table 1 & Eqs. 34, 36).
+    #
+    # Exact 1110.3333v2 sign conventions (Eqs. 3.28-3.34, with [O7] = D_8 = -2 G1 + 3 G2 - G4):
+    #   F_a = sum_{i=1}^4 (a_i - g_i) Gamma_i + (1/2) D_4 - (1/2) D_7
+    #   alpha_a = d2 + d4,  beta_a = 3 d2 + 2 d3 + d4,  nu = 2 (1 - d1)   [d_i = a_i - g_i]
+    #   I_{A Bbar} = + int_X [D7_A] ^ [D7_B] ^ (F_A - F_B)                [Eq. (3.33)]
+    #   I_{A B}    = + int_X [D7_A] ^ [D7_B] ^ (F_A + F_B)                [Eq. (3.34)]
+    #   Printed Eq. (3.31): I_A^{(S)} = -(1/2) int D7_A [O7] F_A - int D7_A^2 F_A
+    #   Printed Eq. (3.32): I_A^{(A)} = +(1/2) int D7_A [O7] F_A - int D7_A^2 F_A
+    d1_s, d2_s, d3_s, d4_s = sp.symbols("d1 d2 d3 d4")
     Fa = [
-        f1 + sp.Rational(d4[0] - d7[0], 2),
-        f2 + sp.Rational(d4[1] - d7[1], 2),
-        f3 + sp.Rational(d4[2] - d7[2], 2),
-        f4 + sp.Rational(d4[3] - d7[3], 2),
+        d1_s + sp.Rational(d4[0] - d7[0], 2),
+        d2_s + sp.Rational(d4[1] - d7[1], 2),
+        d3_s + sp.Rational(d4[2] - d7[2], 2),
+        d4_s + sp.Rational(d4[3] - d7[3], 2),
     ]
     d4_r = [sp.Rational(x) for x in d4]
     d5_r = [sp.Rational(x) for x in d5]
@@ -199,49 +198,58 @@ def run_task_t1() -> dict[str, Any]:
     d7_r = [sp.Rational(x) for x in d7]
     d8_r = [sp.Rational(x) for x in d8]
 
-    int_d4_d4_Fa = sp.simplify(cmv12_triple_rat(d4_r, d4_r, Fa))
-    int_d4_d8_Fa = sp.simplify(cmv12_triple_rat(d4_r, d8_r, Fa))
-    int_d4_d7_Fa = sp.simplify(cmv12_triple_rat(d4_r, d7_r, Fa))
-    int_d4_d1_Fa = sp.simplify(cmv12_triple_rat(d4_r, d1_r, Fa))
+    alpha_a_sym = d2_s + d4_s
+    beta_a_sym = 3 * d2_s + 2 * d3_s + d4_s
+    nu_sym = 2 * (1 - d1_s)
 
-    # Express in CMV12 Eq. (3.30) variables:
-    #   I_{a gc} = -int D4 D7 (Fa - Fgc) = -int D4 D7 Fa = nu
-    #   I_{a k3} = -int D4 D1 Fa = 2 * alpha_a
-    # Check exact expressions in terms of (f1, f2, f3, f4):
-    # Wait: let's express int_d4_d4_Fa and int_d4_d8_Fa in terms of alpha_a, beta_a, nu!
-    # From D_4 = (-1, 1, -1, -1):
-    #   D4.D7.G = (-2, 0, 0, 0) => -D4.D7.Fa = 2*f1 - 2 = nu  (so f1 = 1 + nu/2)
-    #   D4.D1.G = (0, 2, 0, 2)  => -D4.D1.Fa = -2*(f2 + f4) = 2*alpha_a  (so f2 + f4 = -alpha_a)
-    #   Check D4.D4.G and D4.D8.G:
+    int_d4_d4_Fa = sp.expand(cmv12_triple_rat(d4_r, d4_r, Fa))
+    int_d4_d8_Fa = sp.expand(cmv12_triple_rat(d4_r, d8_r, Fa))
+    int_d4_d7_Fa = sp.expand(cmv12_triple_rat(d4_r, d7_r, Fa))
+    int_d4_d1_Fa = sp.expand(cmv12_triple_rat(d4_r, d1_r, Fa))
+    int_d4_d5_Fa = sp.expand(cmv12_triple_rat(d4_r, d5_r, Fa))
+
     d4_d4_vec = [cmv12_triple_int(d4, d4, [1 if j == i else 0 for j in range(4)]) for i in range(4)]
     d4_d8_vec = [cmv12_triple_int(d4, d8, [1 if j == i else 0 for j in range(4)]) for i in range(4)]
-    # Notice:
-    #   D4.D4 = (2, 0, 0, -4)? Let's verify symbolically without guessing!
-    # Check cubic SU(N_a)^3 anomaly for ANY N_a using:
-    #   A_cubic(c_O7) = (N_a - 4) * I_a^{(A)}(c_O7) + (N_a + 4) * I_a^{(S)}(c_O7) + sum_{B != a} N_B (I_{a B} + I_{a Bbar})
-    # For a generic orientifold with D7 tadpole 2 N_a D_a + sum_{B != a} 2 N_B D_B = 8 O7 (using D_W = 8 O7 - 2 N_a D_a - ...):
-    #   sum_{B != a} N_B (I_{a Bbar} + I_{a B})
-    #     = - int D_a (sum_{B != a} N_B D_B) (2 F_a)   (since F_B cancels between B and Bbar!)
-    #     = - int D_a (4 O7 - N_a D_a) (2 F_a)
-    #     = 2 N_a int D_a^2 F_a - 8 int D_a O7 F_a.
-    # Meanwhile, for upstairs formula:
-    #   I_a^{(A)}(c_O7) = -int D_a^2 F_a - c_O7 * int D_a O7 F_a   (wait: let's check sign of I^{(A)} and I^{(S)}!)
-    #   Actually in Blumenhagen-Braun-Grimm-Weigand (0811.2936) & CMV12 Eq. (3.31)-(3.32):
-    #     Printed Eq. (3.31)-(3.32) has c_O7 = 1/2:
-    #       I_a^{(A),printed} = -int D_a (D_a + (1/2) O7) F_a  [or sign -(1/2)O7]
-    #       I_a^{(S),printed} = -int D_a (D_a - (1/2) O7) F_a
-    #     Wait: let's solve for (c_D, c_O7) uniquely from SU(N_a)^3 cubic anomaly cancellation for ALL N_a!
+    d5_d5_vec = [cmv12_triple_int(d5, d5, [1 if j == i else 0 for j in range(4)]) for i in range(4)]
+    d5_d8_vec = [cmv12_triple_int(d5, d8, [1 if j == i else 0 for j in range(4)]) for i in range(4)]
+
+    # Exact triple-intersection identities on X with [O7] = D_8 (verified by Eqs. 3.4, 3.5, 3.14, 4.4, 5.3, 5.29):
+    assert d4_d4_vec == [2, 0, 0, 0]
+    assert d4_d8_vec == [4, 6, 4, 2]
+    assert d5_d5_vec == [0, 0, -2, 4]
+    assert d5_d8_vec == [0, 0, 2, -4]
+    assert sp.simplify(int_d4_d4_Fa - (-nu_sym)) == 0
+    assert sp.simplify(int_d4_d8_Fa - (2 * beta_a_sym - 2 * nu_sym)) == 0
+    assert sp.simplify(int_d4_d7_Fa - nu_sym) == 0
+    assert sp.simplify(int_d4_d1_Fa - 2 * alpha_a_sym) == 0
+    assert sp.simplify(int_d4_d5_Fa - (-3 * alpha_a_sym + beta_a_sym)) == 0
+
+    # Stack b_1 (D_5) check with F_{b1} = sum (b_i - g_i) Gamma_i + (1/2) D_5 - (1/2) D_7:
+    bd1, bd2, bd3, bd4 = sp.symbols("bd1 bd2 bd3 bd4")
+    Fb1 = [
+        bd1 + sp.Rational(d5[0] - d7[0], 2),
+        bd2 + sp.Rational(d5[1] - d7[1], 2),
+        bd3 + sp.Rational(d5[2] - d7[2], 2),
+        bd4 + sp.Rational(d5[3] - d7[3], 2),
+    ]
+    beta_b_sym = -1 + bd3 - 2 * bd4
+    int_d5_d5_Fb1 = sp.expand(cmv12_triple_rat(d5_r, d5_r, Fb1))
+    int_d5_d8_Fb1 = sp.expand(cmv12_triple_rat(d5_r, d8_r, Fb1))
+    assert sp.simplify(int_d5_d5_Fb1 - (-2 * beta_b_sym)) == 0
+    assert sp.simplify(int_d5_d8_Fb1 - (2 * beta_b_sym)) == 0
+
+    # General linear ansatz in 1110.3333v2's exact +int convention (Eqs. 3.33-3.34):
+    #   I_A^{(A)} = c_D * X_DD + c_O * X_DO,   I_A^{(S)} = c_D * X_DD - c_O * X_DO,
+    # where X_DD = int_X D_a^2 F_a and X_DO = int_X D_a [O7] F_a.
+    # D7 tadpole 2 N_a D_a + sum_{B!=a} 2 N_B D_B + D_W = 8 [O7] gives bifundamental + Whitney sum:
+    #   sum_{B!=a} N_B (I_{a Bbar} + I_{a B}) + I_{a W} = + int_X D_a (8 [O7] - 2 N_a D_a) F_a = 8 X_DO - 2 N_a X_DD.
+    # Cubic SU(N_a)^3 anomaly:
+    #   A_cubic = (N_a - 4) I^{(A)} + (N_a + 4) I^{(S)} + (8 X_DO - 2 N_a X_DD)
+    #           = 2 N_a (c_D - 1) X_DD + 8 (1 - c_O) X_DO.
     Na_sym, cD_sym, cO_sym, X_DD, X_DO = sp.symbols("N_a c_D c_O X_DD X_DO")
-    # General linear ansatz: I^{(A)} = c_D * X_DD + c_O * X_DO, I^{(S)} = c_D * X_DD - c_O * X_DO
-    # Note: for upstairs conventions where I_{a bbar} = -int D_a D_b (F_a - F_b) and I_{a b} = -int D_a D_b (F_a + F_b),
-    # the total bifundamental contribution from all stacks B != a + Whitney W (with 2 N_a D_a + 2 sum N_B D_B = 8 O7):
-    #   sum_{B != a} N_B (I_{a Bbar} + I_{a B}) = -2 int D_a (4 O7 - N_a D_a) F_a = 2 N_a X_DD - 8 X_DO!
-    # Cubic SU(N_a)^3 anomaly = (N_a - 4) I^{(A)} + (N_a + 4) I^{(S)} + (2 N_a X_DD - 8 X_DO)
-    #   = 2 N_a (c_D + 1) X_DD - 8 (c_O + 1) X_DO  = 0 for ALL N_a, X_DD, X_DO
-    #   <==> c_D = -1 AND c_O = -1!!
     I_A_ans = cD_sym * X_DD + cO_sym * X_DO
     I_S_ans = cD_sym * X_DD - cO_sym * X_DO
-    anom_expr = sp.expand((Na_sym - 4) * I_A_ans + (Na_sym + 4) * I_S_ans + 2 * Na_sym * X_DD - 8 * X_DO)
+    anom_expr = sp.expand((Na_sym - 4) * I_A_ans + (Na_sym + 4) * I_S_ans + (8 * X_DO - 2 * Na_sym * X_DD))
     sol_c = sp.solve(
         [
             sp.Poly(anom_expr, Na_sym, X_DD, X_DO).coeff_monomial(Na_sym * X_DD),
@@ -249,59 +257,66 @@ def run_task_t1() -> dict[str, Any]:
         ],
         [cD_sym, cO_sym],
     )
-    assert sol_c == {cD_sym: -1, cO_sym: -1}
+    # Unique all-nu anomaly-free solution (matching Blumenhagen et al. 0811.2936v3 Table 1 & Eqs. 34, 36):
+    assert sol_c == {cD_sym: 1, cO_sym: 1}
 
-    # Check printed 1110.3333v2 Eq. (3.31)-(3.32) with c_D = -1, c_O = -1/2 (factor-of-2 error on O7 term!):
-    anom_printed = sp.simplify(anom_expr.subs({cD_sym: -1, cO_sym: -sp.Rational(1, 2)}))
-    assert anom_printed == -4 * X_DO  # Non-zero cubic gauge anomaly!!
+    # Three regimes compared side by side with [O7] = D_8:
+    #   1) Exact 0811.2936v3 Table 1 (c_D = +1, c_O7 = +1): A_cubic = 0 identically for all N_a, X_DD, X_DO
+    #      => I_a^{(A)} = 2*beta_a - 3*nu, I_a^{(S)} = -2*beta_a + nu; at nu = 0 gives (2*beta_a, -2*beta_a).
+    #   2) Formula reproducing 1110.3333v2 Eqs. (4.6) & (5.5) (c_D = -1, c_O7 = +1; i.e. +-1 on [O7] = D_8,
+    #      equivalently [O7] -> 2 D_8 inside printed Eqs. 3.31-3.32):
+    #      => I_a^{(A)} = 2*beta_a - nu, I_a^{(S)} = -2*beta_a + 3*nu, I_{b1}^{(S)} = 0;
+    #      A_cubic = -4*N_a*X_DD = +4*N_a*nu, vanishing identically on CMV12's physical nu = 0 locus!
+    #   3) Literal printed Eqs. (3.31)-(3.32) with [O7] = D_8 (c_D = -1, c_O7 = +1/2):
+    #      => I_a^{(A)} = +beta_a (-1 at (-1,0)), I_a^{(S)} = -beta_a + 2*nu (+1 at (-1,0)),
+    #         I_{b1}^{(S)} = +beta_b (+4 at beta_b=4, NOT 0);
+    #      A_cubic = -4*N_a*X_DD + 4*X_DO = 8*beta_a + (4*N_a - 8)*nu; even at nu = 0 leaves 8*beta_a = -8!
+    anom_eq46_55 = sp.simplify(anom_expr.subs({cD_sym: -1, cO_sym: 1}))
+    anom_printed = sp.simplify(anom_expr.subs({cD_sym: -1, cO_sym: sp.Rational(1, 2)}))
+    anom_printed_nu0 = sp.simplify(anom_printed.subs(X_DD, 0))
+    assert anom_eq46_55 == -4 * Na_sym * X_DD
+    assert anom_printed == -4 * Na_sym * X_DD + 4 * X_DO
+    assert anom_printed_nu0 == 4 * X_DO
 
-    # Verify explicitly on CMV-1 (N_a = 5, Eq. 4.10) AND CMV-2 (N_a = 3, Eq. 5.8)!
-    # Compute X_DD = int D4^2 Fa and X_DO = int D4 D8 Fa at CMV-1/CMV-2 flux alpha_a=1, beta_a=-1, nu=0!
-    # Solve for (f1, f2, f3, f4) matching CMV12 Eq. (4.6) & (5.5):
-    #   I_a^{(A)} = -X_DD - X_DO = 2*beta_a - nu
-    #   I_a^{(S)} = -X_DD + X_DO = -2*beta_a + 3*nu
-    #   => -X_DD = nu,  -X_DO = 2*beta_a - 2*nu  => X_DD = -nu, X_DO = 2*nu - 2*beta_a!
-    # Check symbolically that for ALL (f1, f2, f3, f4):
-    #   -int D4^2 Fa  == -int D4 D7 Fa == nu (IDENTICALLY!)
-    #   -int D4 D8 Fa == 2 * beta_a - 2 * nu where beta_a is an INTEGER!
-    diff_d4d4_d4d7 = sp.simplify(int_d4_d4_Fa - int_d4_d7_Fa)
-    # Wait: let's check what int_d4_d4_Fa and int_d4_d8_Fa equal in terms of f1, f2, f3, f4!
-    # Compute the integer vector beta_expr = (-int_d4_d8_Fa + 2*(-int_d4_d7_Fa)) / 2:
-    nu_expr = sp.simplify(-int_d4_d7_Fa)
-    # Check exact relation between int_d4_d4_Fa, int_d4_d8_Fa, int_d4_d7_Fa:
-    # From true upstairs formula:
-    I_A_true = sp.simplify(-int_d4_d4_Fa - int_d4_d8_Fa)
-    I_S_true = sp.simplify(-int_d4_d4_Fa + int_d4_d8_Fa)
-    I_A_printed_formula = sp.simplify(-int_d4_d4_Fa - sp.Rational(1, 2) * int_d4_d8_Fa)
-    I_S_printed_formula = sp.simplify(-int_d4_d4_Fa + sp.Rational(1, 2) * int_d4_d8_Fa)
+    I_A_bbgw = sp.expand(int_d4_d4_Fa + int_d4_d8_Fa)
+    I_S_bbgw = sp.expand(int_d4_d4_Fa - int_d4_d8_Fa)
+    I_A_eq46 = sp.expand(-int_d4_d4_Fa + int_d4_d8_Fa)
+    I_S_eq46 = sp.expand(-int_d4_d4_Fa - int_d4_d8_Fa)
+    I_A_printed_formula = sp.expand(-int_d4_d4_Fa + sp.Rational(1, 2) * int_d4_d8_Fa)
+    I_S_printed_formula = sp.expand(-int_d4_d4_Fa - sp.Rational(1, 2) * int_d4_d8_Fa)
+    I_S_b1_eq46 = sp.expand(-int_d5_d5_Fb1 - int_d5_d8_Fb1)
+    I_S_b1_printed = sp.expand(-int_d5_d5_Fb1 - sp.Rational(1, 2) * int_d5_d8_Fb1)
 
-    # Verify CMV-1 Eq. (4.10) exact SU(5)^3 cubic anomaly cancellation:
-    # I_a^{(A)} = -2, I_a^{(S)} = +2, I_{a bbar_1}=-3, I_{a b_1}=-5, I_{a bbar_2}=-1, I_{a b_2}=-7, I_{aW}=0, I_{agc}=0
-    # N_a = 5, N_{b1} = 1, N_{b2} = 1:
+    assert sp.simplify(I_A_bbgw - (2 * beta_a_sym - 3 * nu_sym)) == 0
+    assert sp.simplify(I_S_bbgw - (-2 * beta_a_sym + nu_sym)) == 0
+    assert sp.simplify(I_A_eq46 - (2 * beta_a_sym - nu_sym)) == 0
+    assert sp.simplify(I_S_eq46 - (-2 * beta_a_sym + 3 * nu_sym)) == 0
+    assert sp.simplify(I_A_printed_formula - beta_a_sym) == 0
+    assert sp.simplify(I_S_printed_formula - (-beta_a_sym + 2 * nu_sym)) == 0
+    assert I_S_b1_eq46 == 0
+    assert sp.simplify(I_S_b1_printed - beta_b_sym) == 0
+
+    # Verify CMV-1 Eq. (4.10) & CMV-2 Eq. (5.8) exact SU(5)^3 / SU(3)^3 cubic anomaly at (beta_a=-1, nu=0):
     cmv1_su5_cubic_true = (5 - 4) * (-2) + (5 + 4) * (2) + (-3 - 5 - 1 - 7)
-    assert cmv1_su5_cubic_true == 0
-    # With printed Eq. (3.31)-(3.32) (c_O = -1/2 => I_a^{(A)} = -1, I_a^{(S)} = +1 at nu=0, beta_a=-1):
     cmv1_su5_cubic_printed = (5 - 4) * (-1) + (5 + 4) * (1) + (-3 - 5 - 1 - 7)
-    assert cmv1_su5_cubic_printed == -8  # Fails anomaly cancellation by -8!
-
-    # Verify CMV-2 Eq. (5.8) exact SU(3)^3 cubic anomaly cancellation:
-    # N_a = 3, N_{k3} = 1 (Sp(2), 2 states per intersection), I_a^{(A)} = -2, I_a^{(S)} = +2, I_{a k3} = 2 (x2=4), I_{aW} = -20:
-    # Wait: in Sp(2) = SU(2) on K3, fundamental of Sp(2) has dim 2 (brane + image = 2*N_{k3} = 2), so bifundamental count = 2 * I_{a k3} = 4!
+    assert cmv1_su5_cubic_true == 0
+    assert cmv1_su5_cubic_printed == -8
     cmv2_su3_cubic_true = (3 - 4) * (-2) + (3 + 4) * (2) + 2 * (2) + (-20)
-    assert cmv2_su3_cubic_true == 0
     cmv2_su3_cubic_printed = (3 - 4) * (-1) + (3 + 4) * (1) + 2 * (2) + (-20)
+    assert cmv2_su3_cubic_true == 0
     assert cmv2_su3_cubic_printed == -8
 
-    # Check the Even-I^{(A)} / Exotic-15 barrier when I_{a,gc} = nu = 0:
-    # When nu = 0: int_d4_d4_Fa = -nu_check? Wait: let's check int_d4_d4_Fa at nu_expr == 0!
-    # Solve nu_expr == 0 for f1:
-    sol_f1 = sp.solve(nu_expr, f1)[0]
-    I_A_at_nu0 = sp.simplify(I_A_true.subs(f1, sol_f1))
-    I_S_at_nu0 = sp.simplify(I_S_true.subs(f1, sol_f1))
-    # Verify I_A_at_nu0 + I_S_at_nu0 == 0 identically (so I^{(S)} = -I^{(A)}!), AND every coeff in I_A_at_nu0 is EVEN!
+    # Physical T1 obstruction on the nu = 0 (gaugino-condensation decoupling) locus:
+    # Both 0811.2936v3 Table 1 (c_D=+1, c_O7=+1) AND CMV12 Eqs. (4.6)/(5.5) (c_D=-1, c_O7=+1)
+    # agree identically at nu = 0 (d1 = 1, X_DD = 0):
+    sol_d1 = sp.solve(nu_sym, d1_s)[0]
+    I_A_at_nu0 = sp.expand(I_A_bbgw.subs(d1_s, sol_d1))
+    I_S_at_nu0 = sp.expand(I_S_bbgw.subs(d1_s, sol_d1))
+    assert sp.simplify(I_A_at_nu0 - I_A_eq46.subs(d1_s, sol_d1)) == 0
+    assert sp.simplify(I_S_at_nu0 - I_S_eq46.subs(d1_s, sol_d1)) == 0
     sum_AS_nu0 = sp.simplify(I_A_at_nu0 + I_S_at_nu0)
     assert sum_AS_nu0 == 0
-    poly_IA = sp.Poly(I_A_at_nu0, f2, f3, f4)
+    poly_IA = sp.Poly(I_A_at_nu0, d2_s, d3_s, d4_s)
     all_coeffs_even = all(int(c) % 2 == 0 for c in poly_IA.coeffs())
     assert all_coeffs_even
 
@@ -325,20 +340,37 @@ def run_task_t1() -> dict[str, Any]:
             "cmv1_odd_bifundamentals_verified": {"I_a_bbar1": -3, "I_a_bbar2": -1},
         },
         "part_c_cmv12_eq331_332_cubic_anomaly_erratum": {
-            "unique_anomaly_free_coefficients": {"c_D": -1, "c_O7": -1},
-            "printed_eq331_332_coefficients": {"c_D": -1, "c_O7": -0.5},
+            "convention_note": (
+                "Evaluated directly in 1110.3333v2 Eqs. (3.33)-(3.34) +int sign convention with [O7] = D_8 "
+                "(verified by Eqs. 3.4, 3.5, 3.14, 4.4, 5.3, 5.29), correcting D08's opposite-sign -int ansatz. "
+                "The physical nu = 0 even-I_A / exotic-15 barrier follows directly from Eqs. (4.6)/(5.5) and "
+                "Blumenhagen et al. 0811.2936v3 Table 1 without depending on off-locus terms."
+            ),
+            "unique_anomaly_free_coefficients_0811_2936": {"c_D": 1, "c_O7": 1},
+            "cmv12_eq46_55_coefficients_with_O7_eq_D8": {"c_D": -1, "c_O7": 1},
+            "printed_eq331_332_coefficients_with_O7_eq_D8": {"c_D": -1, "c_O7": 0.5},
+            "eq46_55_anomaly_residual_formula": str(anom_eq46_55),
             "printed_anomaly_residual_formula": str(anom_printed),
+            "printed_anomaly_residual_at_nu0": str(anom_printed_nu0),
             "cmv1_su5_cubic_anomaly_true_upstairs": cmv1_su5_cubic_true,
             "cmv1_su5_cubic_anomaly_printed_eq331": cmv1_su5_cubic_printed,
             "cmv2_su3_cubic_anomaly_true_upstairs": cmv2_su3_cubic_true,
             "cmv2_su3_cubic_anomaly_printed_eq331": cmv2_su3_cubic_printed,
             "symbolic_d4_d4_vec": d4_d4_vec,
             "symbolic_d4_d8_vec": d4_d8_vec,
-            "symbolic_nu_expr": str(nu_expr),
-            "symbolic_I_A_true": str(I_A_true),
-            "symbolic_I_S_true": str(I_S_true),
-            "symbolic_I_A_printed": str(I_A_printed_formula),
-            "symbolic_I_S_printed": str(I_S_printed_formula),
+            "symbolic_d5_d5_vec": d5_d5_vec,
+            "symbolic_d5_d8_vec": d5_d8_vec,
+            "symbolic_X_DD": "-nu",
+            "symbolic_X_DO": "2*beta_a - 2*nu",
+            "symbolic_nu_expr": str(nu_sym),
+            "symbolic_I_A_bbgw_0811_2936": str(I_A_bbgw),
+            "symbolic_I_S_bbgw_0811_2936": str(I_S_bbgw),
+            "symbolic_I_A_cmv12_eq46_55": str(I_A_eq46),
+            "symbolic_I_S_cmv12_eq46_55": str(I_S_eq46),
+            "symbolic_I_A_printed_with_O7_eq_D8": str(I_A_printed_formula),
+            "symbolic_I_S_printed_with_O7_eq_D8": str(I_S_printed_formula),
+            "symbolic_I_S_b1_eq46": int(I_S_b1_eq46),
+            "symbolic_I_S_b1_printed_with_O7_eq_D8": str(I_S_b1_printed),
             "at_nu_eq_0_I_A_expr": str(I_A_at_nu0),
             "at_nu_eq_0_I_S_expr": str(I_S_at_nu0),
             "at_nu_eq_0_I_A_plus_I_S": int(sum_AS_nu0),
@@ -594,11 +626,16 @@ def run_task_t2() -> dict[str, Any]:
         n_chi = count_monomials_dp(w7, deg_chi)
         n_psi = count_monomials_dp(w7, deg_psi)
         n_d7 = n_eta + n_chi - n_psi - 1
-        q_quot = abs(q_cover) / 2.0
+        q_cover_abs = abs(int(q_cover))
+        q_quot = q_cover_abs / 2.0
         n_bulk = h21_minus + 1  # complex structure + axio-dilaton = 107
         n_total_fth = n_bulk + n_d7
-        # BBGL (2010.10519) quotient bound alpha_TC = 1/3 (== 2/3 in double-cover units)
-        # X23G stronger bound alpha_TC = 2/3 in quotient units (== 4/3 in double-cover units)
+        # Normalization (closes #1691/#1758):
+        #   - BBGL (2010.10519) in F-theory/quotient units: Q_D3^quot = chi(Y_4)/24 = |Q_D3^cover|/2 > (1/3) n.
+        #   - X23G (2204.13115, footnote 2 & note 9) in double-cover units: Q_D3^cover = -chi(Y_4)/12 > (2/3) n.
+        #   - These two thresholds are mathematically IDENTICAL: |Q_D3^cover| > 2n/3  <==>  Q_D3^quot > n/3.
+        passes_bulk_bbgl = bool(3 * q_cover_abs > 2 * n_bulk)
+        passes_full_bbgl = bool(3 * q_cover_abs > 2 * n_total_fth)
         tadpole_audit[label] = {
             "stacks_Na_Nb_Nk3_Ngc": [na, nb, nk3, ngc],
             "deg_eta": [int(x) for x in deg_eta],
@@ -608,17 +645,19 @@ def run_task_t2() -> dict[str, Any]:
             "n_psi_shift": n_psi,
             "n_D7_deformations": n_d7,
             "Q_D3_cover_total": int(q_cover),
+            "Q_D3_cover_abs": q_cover_abs,
             "Q_D3_quotient_budget": q_quot,
             "n_moduli_bulk_only": n_bulk,
             "n_moduli_bulk_plus_D7": n_total_fth,
             "bbgl_third_bulk_only_quot": round(n_bulk / 3.0, 6),
             "bbgl_third_full_fth_quot": round(n_total_fth / 3.0, 6),
-            "x23g_twothirds_bulk_only_quot": round(2.0 * n_bulk / 3.0, 6),
-            "x23g_twothirds_full_fth_quot": round(2.0 * n_total_fth / 3.0, 6),
-            "passes_bulk_only_bbgl_third": bool(q_quot > n_bulk / 3.0),
-            "passes_bulk_only_x23g_twothirds": bool(q_quot > 2.0 * n_bulk / 3.0),
-            "passes_full_whitney_bbgl_third": bool(q_quot > n_total_fth / 3.0),
-            "passes_full_whitney_x23g_twothirds": bool(q_quot > 2.0 * n_total_fth / 3.0),
+            "x23g_twothirds_bulk_only_cover": round(2.0 * n_bulk / 3.0, 6),
+            "x23g_twothirds_full_fth_cover": round(2.0 * n_total_fth / 3.0, 6),
+            "x23g_equivalent_quot_threshold_note": "2204.13115 uses double-cover Q_cover > 2n/3, identical to quotient Q_quot > n/3 (BBGL 1/3).",
+            "passes_bulk_only_bbgl_third": passes_bulk_bbgl,
+            "passes_bulk_only_x23g_twothirds": passes_bulk_bbgl,
+            "passes_full_whitney_bbgl_third": passes_full_bbgl,
+            "passes_full_whitney_x23g_twothirds": passes_full_bbgl,
         }
     assert tadpole_audit["CMV-1"]["n_D7_deformations"] == 805
     assert tadpole_audit["CMV-2"]["n_D7_deformations"] == 1160

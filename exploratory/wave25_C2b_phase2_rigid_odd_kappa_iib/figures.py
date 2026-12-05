@@ -5,7 +5,7 @@ Generates:
      Panel A: CKM94-KKLT full 8x8 real Hessian eigenvalues (4 saxions + 4 axions, all strictly positive,
               80-digit FD vs analytical 0.0 rel err) + CMV-1/2A/2B vs CKM94-LVS volume/Hessian comparison.
      Panel B: Bulk-only vs Full Whitney D7-moduli Tadpole Conjecture audit across CMV-1, CMV-2, CKM94-SO(8),
-              and CKM94-Whitney showing BBGL (1/3) and X23G (2/3) quotient budgets.
+              and CKM94-Whitney showing BBGL (1/3 quot) == X23G (2/3 cover) budgets.
   2. figures/fig2_c2b_phase2_link4_corridors.{png,pdf}
      Panel A: Anisotropic Einstein-frame KK wavelength bands across all 4 Phase 2 vacua vs Lee et al.
               (38.6, 100] um box (highlighting CMV-2B UNRESOLVED_BOX_STRADDLE).
@@ -169,9 +169,9 @@ def generate_figures(t2_out: dict[str, Any], t3_out: dict[str, Any], t4_out: dic
     ]
     x = np.arange(len(labels))
     bw = 0.25
-    b1 = ax2.bar(x - bw, q_quot, width=bw, color=C_BLUE, edgecolor="#111111", linewidth=0.7, label="Available Q_D3 (quotient)")
-    b2 = ax2.bar(x, bbgl_bulk, width=bw, color=C_TEAL, edgecolor="#111111", linewidth=0.7, label="BBGL (1/3) bulk-only (h21_- + 1)")
-    b3 = ax2.bar(x + bw, bbgl_full, width=bw, color=C_ORANGE, edgecolor="#111111", linewidth=0.7, label="BBGL (1/3) bulk + D7 moduli")
+    b1 = ax2.bar(x - bw, q_quot, width=bw, color=C_BLUE, edgecolor="#111111", linewidth=0.7, label="Available Q_D3 (quotient = |Q_cover|/2)")
+    b2 = ax2.bar(x, bbgl_bulk, width=bw, color=C_TEAL, edgecolor="#111111", linewidth=0.7, label="BBGL (1/3 quot) = X23G (2/3 cover): bulk-only")
+    b3 = ax2.bar(x + bw, bbgl_full, width=bw, color=C_ORANGE, edgecolor="#111111", linewidth=0.7, label="BBGL (1/3 quot) = X23G (2/3 cover): bulk + D7")
     ax2.set_yscale("log")
     ax2.set_ylim(18, 4200)
     ax2.set_xticks(x)
@@ -187,7 +187,7 @@ def generate_figures(t2_out: dict[str, Any], t3_out: dict[str, Any], t4_out: dic
     ax2.text(
         0.98,
         0.96,
-        "All 4 pass bulk-only BBGL (1/3)\nAll 4 FAIL once D7 moduli included\n(Inference, not theorem)",
+        "All 4 pass bulk-only BBGL (1/3) = X23G (2/3 cover)\nAll 4 FAIL once D7 moduli included\n(Inference, not theorem)",
         transform=ax2.transAxes,
         ha="right",
         va="top",

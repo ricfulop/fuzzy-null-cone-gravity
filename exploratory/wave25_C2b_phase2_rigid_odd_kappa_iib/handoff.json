@@ -61,24 +61,37 @@
         "fw_shift_is_odd": true
       },
       "part_c_cmv12_eq331_332_cubic_anomaly_erratum": {
-        "at_nu_eq_0_I_A_expr": "-6*f2 - 4*f3 - 2*f4",
+        "at_nu_eq_0_I_A_expr": "6*d2 + 4*d3 + 2*d4",
         "at_nu_eq_0_I_A_plus_I_S": 0,
         "at_nu_eq_0_I_A_strictly_even": true,
-        "at_nu_eq_0_I_S_expr": "6*f2 + 4*f3 + 2*f4",
+        "at_nu_eq_0_I_S_expr": "-6*d2 - 4*d3 - 2*d4",
+        "cmv12_eq46_55_coefficients_with_O7_eq_D8": {
+          "c_D": -1,
+          "c_O7": 1
+        },
         "cmv1_su5_cubic_anomaly_printed_eq331": -8,
         "cmv1_su5_cubic_anomaly_true_upstairs": 0,
         "cmv2_su3_cubic_anomaly_printed_eq331": -8,
         "cmv2_su3_cubic_anomaly_true_upstairs": 0,
+        "convention_note": "Evaluated directly in 1110.3333v2 Eqs. (3.33)-(3.34) +int sign convention with [O7] = D_8 (verified by Eqs. 3.4, 3.5, 3.14, 4.4, 5.3, 5.29), correcting D08's opposite-sign -int ansatz. The physical nu = 0 even-I_A / exotic-15 barrier follows directly from Eqs. (4.6)/(5.5) and Blumenhagen et al. 0811.2936v3 Table 1 without depending on off-locus terms.",
+        "eq46_55_anomaly_residual_formula": "-4*N_a*X_DD",
         "even_10_and_mandatory_exotic_15_barrier_proven": true,
-        "printed_anomaly_residual_formula": "-4*X_DO",
-        "printed_eq331_332_coefficients": {
+        "printed_anomaly_residual_at_nu0": "4*X_DO",
+        "printed_anomaly_residual_formula": "-4*N_a*X_DD + 4*X_DO",
+        "printed_eq331_332_coefficients_with_O7_eq_D8": {
           "c_D": -1,
-          "c_O7": -0.5
+          "c_O7": 0.5
         },
-        "symbolic_I_A_printed": "-4*f1 - 3*f2 - 2*f3 - f4 + 4",
-        "symbolic_I_A_true": "-6*f1 - 6*f2 - 4*f3 - 2*f4 + 6",
-        "symbolic_I_S_printed": "3*f2 + 2*f3 + f4",
-        "symbolic_I_S_true": "2*f1 + 6*f2 + 4*f3 + 2*f4 - 2",
+        "symbolic_I_A_bbgw_0811_2936": "6*d1 + 6*d2 + 4*d3 + 2*d4 - 6",
+        "symbolic_I_A_cmv12_eq46_55": "2*d1 + 6*d2 + 4*d3 + 2*d4 - 2",
+        "symbolic_I_A_printed_with_O7_eq_D8": "3*d2 + 2*d3 + d4",
+        "symbolic_I_S_b1_eq46": 0,
+        "symbolic_I_S_b1_printed_with_O7_eq_D8": "bd3 - 2*bd4 - 1",
+        "symbolic_I_S_bbgw_0811_2936": "-2*d1 - 6*d2 - 4*d3 - 2*d4 + 2",
+        "symbolic_I_S_cmv12_eq46_55": "-6*d1 - 6*d2 - 4*d3 - 2*d4 + 6",
+        "symbolic_I_S_printed_with_O7_eq_D8": "-4*d1 - 3*d2 - 2*d3 - d4 + 4",
+        "symbolic_X_DD": "-nu",
+        "symbolic_X_DO": "2*beta_a - 2*nu",
         "symbolic_d4_d4_vec": [
           2,
           0,
@@ -91,10 +104,22 @@
           4,
           2
         ],
-        "symbolic_nu_expr": "2*f1 - 2",
-        "unique_anomaly_free_coefficients": {
-          "c_D": -1,
-          "c_O7": -1
+        "symbolic_d5_d5_vec": [
+          0,
+          0,
+          -2,
+          4
+        ],
+        "symbolic_d5_d8_vec": [
+          0,
+          0,
+          2,
+          -4
+        ],
+        "symbolic_nu_expr": "2 - 2*d1",
+        "unique_anomaly_free_coefficients_0811_2936": {
+          "c_D": 1,
+          "c_O7": 1
         }
       },
       "status": "COMPLETED"
@@ -126,6 +151,7 @@
         ],
         "configs": {
           "CMV-1": {
+            "Q_D3_cover_abs": 318,
             "Q_D3_cover_total": -318,
             "Q_D3_quotient_budget": 159.0,
             "bbgl_third_bulk_only_quot": 35.666667,
@@ -158,10 +184,12 @@
               0,
               4
             ],
-            "x23g_twothirds_bulk_only_quot": 71.333333,
-            "x23g_twothirds_full_fth_quot": 608.0
+            "x23g_equivalent_quot_threshold_note": "2204.13115 uses double-cover Q_cover > 2n/3, identical to quotient Q_quot > n/3 (BBGL 1/3).",
+            "x23g_twothirds_bulk_only_cover": 71.333333,
+            "x23g_twothirds_full_fth_cover": 608.0
           },
           "CMV-2": {
+            "Q_D3_cover_abs": 606,
             "Q_D3_cover_total": -606,
             "Q_D3_quotient_budget": 303.0,
             "bbgl_third_bulk_only_quot": 35.666667,
@@ -194,10 +222,12 @@
               1,
               3
             ],
-            "x23g_twothirds_bulk_only_quot": 71.333333,
-            "x23g_twothirds_full_fth_quot": 844.666667
+            "x23g_equivalent_quot_threshold_note": "2204.13115 uses double-cover Q_cover > 2n/3, identical to quotient Q_quot > n/3 (BBGL 1/3).",
+            "x23g_twothirds_bulk_only_cover": 71.333333,
+            "x23g_twothirds_full_fth_cover": 844.666667
           },
           "pure_whitney": {
+            "Q_D3_cover_abs": 552,
             "Q_D3_cover_total": -552,
             "Q_D3_quotient_budget": 276.0,
             "bbgl_third_bulk_only_quot": 35.666667,
@@ -230,8 +260,9 @@
               0,
               0
             ],
-            "x23g_twothirds_bulk_only_quot": 71.333333,
-            "x23g_twothirds_full_fth_quot": 1783.333333
+            "x23g_equivalent_quot_threshold_note": "2204.13115 uses double-cover Q_cover > 2n/3, identical to quotient Q_quot > n/3 (BBGL 1/3).",
+            "x23g_twothirds_bulk_only_cover": 71.333333,
+            "x23g_twothirds_full_fth_cover": 1783.333333
           }
         },
         "inference_note": "Tadpole Conjecture (BBGL 2010.10519 alpha_TC=1/3, X23G alpha_TC=2/3 in quotient units) is an inference, not a theorem. Bulk-only budgets pass, but full Whitney D7-brane deformation counts n_D7 = 805 (CMV-1) and 1160 (CMV-2) violate both 1/3 and 2/3 bounds."
@@ -803,17 +834,26 @@
         "involution": "z6 -> -z6",
         "so8_split_tadpole": {
           "Q_D3_cover": -104,
+          "Q_D3_cover_abs": 104,
           "Q_D3_quot": 52.0,
+          "bbgl_third_bulk_only_quot": 34.333333,
+          "bbgl_third_full_d7_quot": 63.666667,
           "n_D7_adjoint_on_D6": 88,
           "n_bulk": 103,
           "n_total": 191,
           "passes_bulk_only_bbgl_third": true,
-          "passes_bulk_only_x23g_twothirds": false,
-          "passes_full_d7_bbgl_third": false
+          "passes_bulk_only_x23g_twothirds": true,
+          "passes_full_d7_bbgl_third": false,
+          "passes_full_d7_x23g_twothirds": false,
+          "x23g_twothirds_bulk_only_cover": 68.666667,
+          "x23g_twothirds_full_d7_cover": 127.333333
         },
         "whitney_on_D6_plus_SO8_on_D4_tadpole": {
           "Q_D3_cover": -464,
+          "Q_D3_cover_abs": 464,
           "Q_D3_quot": 232.0,
+          "bbgl_third_bulk_only_quot": 34.333333,
+          "bbgl_third_full_whitney_quot": 701.333333,
           "n_D7_whitney": 2001,
           "n_bulk": 103,
           "n_chi": 1547,
@@ -823,7 +863,9 @@
           "passes_bulk_only_bbgl_third": true,
           "passes_bulk_only_x23g_twothirds": true,
           "passes_full_whitney_bbgl_third": false,
-          "passes_full_whitney_x23g_twothirds": false
+          "passes_full_whitney_x23g_twothirds": false,
+          "x23g_twothirds_bulk_only_cover": 68.666667,
+          "x23g_twothirds_full_whitney_cover": 1402.666667
         }
       },
       "orientifold_z7_audit": {
@@ -1151,8 +1193,8 @@
         "file": "C2bPhase2Cert.lean",
         "forbidden_tokens_found": 0,
         "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
-        "live_mutations_rejected": 6,
-        "live_mutations_tested": 6,
+        "live_mutations_rejected": 7,
+        "live_mutations_tested": 7,
         "mutations": {
           "M1_flip_printed_eq331_anomaly_to_zero": {
             "rejected": true,
@@ -1177,18 +1219,24 @@
           "M6_inflate_measured_phase2_verdict_to_global_pass": {
             "rejected": true,
             "returncode": 1
+          },
+          "M7_flip_ckm94_so8_bulk_x23g_pass": {
+            "rejected": true,
+            "returncode": 1
           }
         },
         "pure_init_zero_imports": true,
         "status": "COMPLETED",
-        "theorem_count": 26,
+        "theorem_count": 28,
         "theorems": [
           "even_kappa_sum_even",
           "b_field_cancels_in_diff_and_doubles_in_sum",
           "spin_divisors_even_kappa_chirality_even",
           "cmv12_nonspin_fw_shift_odd",
           "upstairs_cubic_anomaly_exact_zero",
+          "cmv12_eq46_55_cubic_anomaly_nu_zero",
           "printed_eq331_cubic_anomaly_residual",
+          "cmv12_d4_d8_exact_intersections",
           "cmv1_su5_cubic_true_vs_printed",
           "cmv2_su3_cubic_true_vs_printed",
           "cmv12_nu_zero_blocks_3gen_10_and_forces_exotic_15",

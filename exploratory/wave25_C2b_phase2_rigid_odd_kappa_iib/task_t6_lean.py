@@ -62,12 +62,12 @@ def run_lean_verification() -> dict[str, Any]:
                     used_axioms.add(ax_clean)
     assert used_axioms.issubset(STRICT_STANDARD_AXIOMS), f"Non-standard axioms detected: {used_axioms}"
 
-    # 6 live breaking mutations covering each mathematical section of C2bPhase2Cert.lean
+    # 7 live breaking mutations covering each mathematical section of C2bPhase2Cert.lean
     mutations: list[tuple[str, str, str]] = [
         (
             "M1_flip_printed_eq331_anomaly_to_zero",
-            "cubicAnomalyScaled Na (-1) (-1) X_DD X_DO = -8 * X_DO",
-            "cubicAnomalyScaled Na (-1) (-1) X_DD X_DO = 0",
+            "(cubicAnomalyScaled Na (-1) 1 0 X_DO = 8 * X_DO)",
+            "(cubicAnomalyScaled Na (-1) 1 0 X_DO = 0)",
         ),
         (
             "M2_allow_3gen_10_at_nu_zero",
@@ -93,6 +93,11 @@ def run_lean_verification() -> dict[str, Any]:
             "M6_inflate_measured_phase2_verdict_to_global_pass",
             "reducePhase2Verdict true true false false false false false =\n      Phase2Verdict.PARTIAL_CHIRAL_OR_TADPOLE_OPEN",
             "reducePhase2Verdict true true false false false false false =\n      Phase2Verdict.GLOBAL_C1_C2_PASS",
+        ),
+        (
+            "M7_flip_ckm94_so8_bulk_x23g_pass",
+            "(3 * 104 > 2 * 103) ∧ (3 * 52 > 103) ∧",
+            "(3 * 104 < 2 * 103) ∧ (3 * 52 > 103) ∧",
         ),
     ]
 
