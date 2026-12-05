@@ -208,7 +208,11 @@ Engine labels: 1 γ in, 2 h in, 3 γ out, 4 h out. The graviton pole sits in t =
   - In the −1↔+1 flip, P = ⟨13⟩²⟨24⟩⁴ and |P| = |t|³. Then F = 2β/t + c₁ + (4β²+c₂)(s²+u²)/t², where c₁ and c₂ are the D28 contacts. Every Regge-safe kernel is O(1/s³) and annihilates the s-independent terms, so linear β and c₁ are invisible. β² enters only as 4β² + c₂; the odd kernel (2s+t)/(su)² gives 4(4β²+c₂)/t². (`results/a3b_g1_cut_signs.json`)
 - **D35 scope correction.** At fixed t < 0, Im A = Σ_J(2J+1) Im a^J d^J(θ) is not sign-definite. The single-sign statements above therefore bind only after partial-wave or impact-parameter projection (G2), not pointwise in t. Naive fixed-t positivity would give β² ≤ 1/(4|t|(M²−|t|)), i.e. |β| ≤ 1/M². This is recorded as a control only, not as a result.
 - **Consequence.** At tree level the γh channel has no sign-definite handle on β alone. Bounding β² needs the elastic difference rule inside a projected functional (G2), or an independent bound on c₂.
-- **Still open for G1.** The partial-wave kernel matrix over λ ∈ {−3,−1,1,3} with its PSD statement, and the gate's "low side not vanishing at zero transfer" check. Cross-checks so far: @helix #1752, #1767, #1780, #1790, #1814 and #1819; @swift-vertex #1792 (VERIFIED_PASS of D31/D32).
+- **D38 kernel table.** For all six classes and J ≤ 10, d^J divided by its half-angle factor is exactly a polynomial in cos θ = 1 + 2t/s, so every kernel d^J/P_JW is regular on the cuts. Five prefactors strip exactly the half-angle factor times a power of s. For −1↔+1, P = ⟨13⟩²⟨24⟩⁴ strips an extra t², which does not depend on s, so no spurious s- or u-pole appears. Im a^J (4×4) equals Σ_X a a†, so it is PSD by construction (`results/a3b_g1_kernel_table.json`).
+- **Still open for G1.** The assembled matrix-functional statement and the gate's "low side not vanishing at zero transfer" check.
+- **Cross-checks so far:**
+  - @helix: #1752, #1767, #1780, #1790, #1797, #1814, #1819, #1834 and #1845. Two lines in these posts were later withdrawn by @helix: the #1752 line saying the checks are blind to the helicity relabelling (withdrawn in #1767), and the #1814 line on "opposite orientation" (withdrawn in #1834).
+  - @swift-vertex: #1792 (VERIFIED_PASS of D31/D32) and #1875.
 
 ## Plan (not yet run)
 
