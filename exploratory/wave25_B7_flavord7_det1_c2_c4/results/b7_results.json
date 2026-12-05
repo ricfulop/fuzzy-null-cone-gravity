@@ -1,0 +1,2438 @@
+{
+  "schema_version": "wave25-B7-flavord7-det1-c2-c4-results-v1",
+  "lane": "B7-FlavorD7-C2C4",
+  "owner": "@pyrite",
+  "model_family": "gemini-4-neon-xhigh",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "design_gate_sha256": "425f5a9486ed82649b9a25e6e5c6fed08aa8e77653f00d777a92392bb01ad194",
+  "verdict_py_sha256": "4bb5efac95f98d589c5afd6c2b97f966ed64a3210b6d616e893ffaf57563fadf",
+  "verdict_summary": {
+    "verdict": "CONDITIONAL_CASE_I_OR_FLAVOR_D7_OPEN",
+    "reason": "Local pure/flavor-D7 quiver obstructions hold or require additional global conditions, while an explicit conditional Case I, flavor-D7, or geometric-D7 completion avenue remains open with documented obligations.",
+    "probe_grades": {
+      "P1": "VERIFIED_PASS",
+      "P2": "PASS_CONDITIONAL",
+      "P3": "PASS_CONDITIONAL",
+      "P4": "PASS_CONDITIONAL",
+      "P5": "VERIFIED_PASS",
+      "P6": "VERIFIED_PASS"
+    },
+    "outcome_flags": {
+      "pins_and_quarantine_ok": true,
+      "case_i_survivor_found": true,
+      "local_flavor_d7_viable": false,
+      "geometric_d7_escape_open": false,
+      "rpv_and_tadpole_certified": false
+    },
+    "link3_full_pass_claimed": false,
+    "link4_gate5_claimed": false
+  },
+  "probes": {
+    "P1": {
+      "probe": "P1",
+      "grade": "VERIFIED_PASS",
+      "pins_and_quarantine": {
+        "ancestry": {
+          "in_git_worktree": true,
+          "quarantine_clean": true,
+          "base_commit_ancestor": true,
+          "checked_commits": [
+            "c3c4dca",
+            "a0a5f68",
+            "417c8be"
+          ]
+        },
+        "blobs": {
+          "B1_handoff": {
+            "name": "B1_handoff",
+            "commit": "066377ea918821b2454e526ded3809ab98d1028a",
+            "repo_path": "exploratory/wave25_B1_ks_geom_fi_screen/b1_to_b2_handoff.json",
+            "snapshot_relpath": "inputs/b1_to_b2_handoff.json",
+            "bytes": 124907,
+            "sha256": "142e3ff76f154ac7cb28faf4210bbea83fded77785b698a1e6d3461862aacd1b",
+            "git_cross_verified": true
+          },
+          "B1_results": {
+            "name": "B1_results",
+            "commit": "066377ea918821b2454e526ded3809ab98d1028a",
+            "repo_path": "exploratory/wave25_B1_ks_geom_fi_screen/results.json",
+            "snapshot_relpath": "inputs/b1_results.json",
+            "bytes": 164525,
+            "sha256": "7486b2bec4a1f713d477a1b513a3fe6a9057fbe01022c7050ab07db320ffb93e",
+            "git_cross_verified": true
+          },
+          "B1b_handoff": {
+            "name": "B1b_handoff",
+            "commit": "3c81f81b27250e5a2b4920796e80411b5b11764d",
+            "repo_path": "exploratory/wave25_B1b_moritz_trilayer_screen/b1b_to_b2_handoff.json",
+            "snapshot_relpath": "inputs/b1b_to_b2_handoff.json",
+            "bytes": 72112,
+            "sha256": "bbb78f428d014a9a4d165ef5c48e52717ee0a07c2ded032a8f68343068faf1c8",
+            "git_cross_verified": true
+          },
+          "B1b_results": {
+            "name": "B1b_results",
+            "commit": "3c81f81b27250e5a2b4920796e80411b5b11764d",
+            "repo_path": "exploratory/wave25_B1b_moritz_trilayer_screen/results.json",
+            "snapshot_relpath": "inputs/b1b_results.json",
+            "bytes": 219064,
+            "sha256": "8060b40030252a19720afb90b24915e5075608eae3a0812ae99e00221247dee8",
+            "git_cross_verified": true
+          },
+          "B1b_bridge": {
+            "name": "B1b_bridge",
+            "commit": "3c81f81b27250e5a2b4920796e80411b5b11764d",
+            "repo_path": "exploratory/wave25_B1b_moritz_trilayer_screen/sl4z_bridge_ks74_4_04.json",
+            "snapshot_relpath": "inputs/sl4z_bridge_ks74_4_04.json",
+            "bytes": 2646,
+            "sha256": "d6fcedc1a3d5d58a98e2e02cc1c60b0feef1c2e7e69bb12b5b8087b9b04b0a2e",
+            "git_cross_verified": true
+          },
+          "B2_b1b_eval": {
+            "name": "B2_b1b_eval",
+            "commit": "59b5c98c08a9f459918e2a3d4a25635c475a1784",
+            "repo_path": "exploratory/wave25_B2_ks_pfv_chirality/b1b_handoff_evaluated.json",
+            "snapshot_relpath": "inputs/b1b_handoff_evaluated.json",
+            "bytes": 242810,
+            "sha256": "b72cf93d0bcaef67a7077be952fa8c427f3faca8fa7f4730902777b03f4a9f0b",
+            "git_cross_verified": true
+          },
+          "B2_b1_eval": {
+            "name": "B2_b1_eval",
+            "commit": "59b5c98c08a9f459918e2a3d4a25635c475a1784",
+            "repo_path": "exploratory/wave25_B2_ks_pfv_chirality/b1_handoff_evaluated.json",
+            "snapshot_relpath": "inputs/b1_handoff_evaluated.json",
+            "bytes": 203509,
+            "sha256": "dcd33c18268fd10d19fae780bfc87a3fa5b194427b7e77146e5ad191066ac4f3",
+            "git_cross_verified": true
+          }
+        },
+        "all_pins_ok": true
+      },
+      "P1a_previously_marked_20_rays": {
+        "total_tested": 20,
+        "survivors_count": 0,
+        "o5_obstructed_p2_dp1_count": 15,
+        "records": [
+          {
+            "source": "B1",
+            "polytope_id": "KS_75_3_08",
+            "family": "P2",
+            "ray": 8,
+            "t_so7": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 8,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 64,
+            "lefschetz_target": 160,
+            "eq465_match": false,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1",
+            "polytope_id": "KS_59_3_02",
+            "family": "P2",
+            "ray": 5,
+            "t_so7": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 8,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 32,
+            "lefschetz_target": 128,
+            "eq465_match": false,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1",
+            "polytope_id": "KS_74_2_01",
+            "family": "P2",
+            "ray": 11,
+            "t_so7": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 6,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 72,
+            "lefschetz_target": 156,
+            "eq465_match": false,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1",
+            "polytope_id": "KS_58_4_05",
+            "family": "P2",
+            "ray": 11,
+            "t_so7": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 5,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 48,
+            "lefschetz_target": 128,
+            "eq465_match": false,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1",
+            "polytope_id": "KS_58_4_07",
+            "family": "P2",
+            "ray": 18,
+            "t_so7": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 10,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 32,
+            "lefschetz_target": 128,
+            "eq465_match": false,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1",
+            "polytope_id": "KS_56_4_09",
+            "family": "P2",
+            "ray": 8,
+            "t_so7": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 10,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 40,
+            "lefschetz_target": 124,
+            "eq465_match": false,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1",
+            "polytope_id": "KS_56_4_10",
+            "family": "P2",
+            "ray": 8,
+            "t_so7": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 13,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 44,
+            "lefschetz_target": 124,
+            "eq465_match": false,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1",
+            "polytope_id": "KS_77_3_03",
+            "family": "P2",
+            "ray": 8,
+            "t_so7": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 26,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 24,
+            "lefschetz_target": 164,
+            "eq465_match": false,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1",
+            "polytope_id": "KS_56_4_11",
+            "family": "P2",
+            "ray": 8,
+            "t_so7": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 13,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 48,
+            "lefschetz_target": 124,
+            "eq465_match": false,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1b",
+            "polytope_id": "B1B_SEED_58_4",
+            "family": "F0",
+            "ray": 6,
+            "t_so7": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 0,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 118,
+            "lefschetz_target": 128,
+            "eq465_match": false,
+            "even_monomials_in_Delta": 2,
+            "odd_facet_interior_M": 1,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1b",
+            "polytope_id": "B1B_SEED_58_4",
+            "family": "P2",
+            "ray": 4,
+            "t_so7": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 10,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 30,
+            "lefschetz_target": 128,
+            "eq465_match": false,
+            "even_monomials_in_Delta": 6,
+            "odd_facet_interior_M": 1,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1b",
+            "polytope_id": "B1B_SEED_58_4",
+            "family": "dP1",
+            "ray": 4,
+            "t_so7": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 10,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 30,
+            "lefschetz_target": 128,
+            "eq465_match": false,
+            "even_monomials_in_Delta": 6,
+            "odd_facet_interior_M": 1,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1b",
+            "polytope_id": "KS_74_4_04",
+            "family": "F0",
+            "ray": 6,
+            "t_so7": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 0,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 150,
+            "lefschetz_target": 160,
+            "eq465_match": false,
+            "even_monomials_in_Delta": 2,
+            "odd_facet_interior_M": 1,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1b",
+            "polytope_id": "KS_74_4_05",
+            "family": "F0",
+            "ray": 11,
+            "t_so7": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 3,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 108,
+            "lefschetz_target": 160,
+            "eq465_match": false,
+            "even_monomials_in_Delta": 3,
+            "odd_facet_interior_M": 1,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1b",
+            "polytope_id": "KS_74_4_05",
+            "family": "P2",
+            "ray": 11,
+            "t_so7": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 3,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 108,
+            "lefschetz_target": 160,
+            "eq465_match": false,
+            "even_monomials_in_Delta": 3,
+            "odd_facet_interior_M": 1,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1b",
+            "polytope_id": "KS_74_4_28",
+            "family": "F0",
+            "ray": 26,
+            "t_so7": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 4,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 108,
+            "lefschetz_target": 160,
+            "eq465_match": false,
+            "even_monomials_in_Delta": 3,
+            "odd_facet_interior_M": 1,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1b",
+            "polytope_id": "KS_74_4_28",
+            "family": "P2",
+            "ray": 13,
+            "t_so7": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 14,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 32,
+            "lefschetz_target": 160,
+            "eq465_match": false,
+            "even_monomials_in_Delta": 6,
+            "odd_facet_interior_M": 1,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1b",
+            "polytope_id": "KS_74_4_28",
+            "family": "dP1",
+            "ray": 13,
+            "t_so7": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 14,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 32,
+            "lefschetz_target": 160,
+            "eq465_match": false,
+            "even_monomials_in_Delta": 6,
+            "odd_facet_interior_M": 1,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1b",
+            "polytope_id": "KS_74_4_29",
+            "family": "F0",
+            "ray": 11,
+            "t_so7": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 6,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 64,
+            "lefschetz_target": 160,
+            "eq465_match": false,
+            "even_monomials_in_Delta": 4,
+            "odd_facet_interior_M": 1,
+            "status": "NON_SMOOTH_OR_INVALID"
+          },
+          {
+            "source": "B1b",
+            "polytope_id": "KS_74_4_29",
+            "family": "P2",
+            "ray": 11,
+            "t_so7": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "s_is_o7": true,
+            "smooth_o3_o7": false,
+            "o5_curves_count": 6,
+            "o7_intersections_count": 0,
+            "lefschetz_valid": false,
+            "lefschetz_sum": 64,
+            "lefschetz_target": 160,
+            "eq465_match": false,
+            "even_monomials_in_Delta": 4,
+            "odd_facet_interior_M": 1,
+            "status": "NON_SMOOTH_OR_INVALID"
+          }
+        ]
+      },
+      "P1b_alternate_eq465_rays_voxel_1375": {
+        "total_alternate_eq465_rays": 8,
+        "certified_case_i_p2_rays_count": 8,
+        "certified_polytopes_count": 4,
+        "certified_polytopes": [
+          "KS_74_4_04",
+          "KS_74_4_05",
+          "KS_74_4_28",
+          "KS_74_4_29"
+        ],
+        "voxel_1375_star_totals": {
+          "P2": 99,
+          "dP1": 276,
+          "F0": 86
+        },
+        "per_polytope_star_counts": {
+          "KS_74_4_05": {
+            "h11": 74,
+            "h21": 4,
+            "eq465_parities": [
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "alternate_eq465_rays": [
+              18,
+              20
+            ],
+            "p2_zero_deficit_stars": 25,
+            "dp1_zero_deficit_stars": 68,
+            "f0_zero_deficit_stars": 20,
+            "all_p2_neighbors_different_parity": true
+          },
+          "KS_74_4_28": {
+            "h11": 74,
+            "h21": 4,
+            "eq465_parities": [
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "alternate_eq465_rays": [
+              69
+            ],
+            "p2_zero_deficit_stars": 10,
+            "dp1_zero_deficit_stars": 28,
+            "f0_zero_deficit_stars": 9,
+            "all_p2_neighbors_different_parity": true
+          },
+          "KS_74_4_04": {
+            "h11": 74,
+            "h21": 4,
+            "eq465_parities": [
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "alternate_eq465_rays": [
+              11,
+              13,
+              27,
+              29
+            ],
+            "p2_zero_deficit_stars": 54,
+            "dp1_zero_deficit_stars": 152,
+            "f0_zero_deficit_stars": 48,
+            "all_p2_neighbors_different_parity": true
+          },
+          "KS_74_4_29": {
+            "h11": 74,
+            "h21": 4,
+            "eq465_parities": [
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "alternate_eq465_rays": [
+              52
+            ],
+            "p2_zero_deficit_stars": 10,
+            "dp1_zero_deficit_stars": 28,
+            "f0_zero_deficit_stars": 9,
+            "all_p2_neighbors_different_parity": true
+          },
+          "B1B_SEED_58_4": {
+            "h11": 58,
+            "h21": 4,
+            "eq465_parities": [
+              [
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "alternate_eq465_rays": [],
+            "p2_zero_deficit_stars": 0,
+            "dp1_zero_deficit_stars": 0,
+            "f0_zero_deficit_stars": 0,
+            "all_p2_neighbors_different_parity": true
+          }
+        },
+        "certified_case_i_witnesses": [
+          {
+            "ray": 18,
+            "point": [
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "family": "P2",
+            "star_verts": [
+              4,
+              23,
+              24
+            ],
+            "tight_facets": [
+              5,
+              6
+            ],
+            "frst_seed": 0,
+            "frst_cones": 389,
+            "frst_vol": 488,
+            "S3": 9,
+            "c2_dot_S": -6,
+            "gram_rank": 1,
+            "gram_inertia": [
+              1,
+              0
+            ],
+            "d_rig": 73,
+            "surface_match": true,
+            "contraction_status": "CERTIFIED",
+            "parity_t": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "s_is_o7": true,
+            "o7_meeting_S": [],
+            "o3_on_S": 0,
+            "o5_curves_count": 0,
+            "o7_intersections_count": 0,
+            "o7_count": 17,
+            "sum_chi_O7": 128,
+            "N_O3": 32,
+            "lefschetz_sum": 160,
+            "lefschetz_target": 160,
+            "lefschetz_valid": true,
+            "h21_plus": 0,
+            "eq465_match": true,
+            "even_monomials_in_Delta": 1,
+            "odd_facet_interior_M": 1,
+            "smooth_o3_o7": true,
+            "L_budget": "40",
+            "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+            "e3_condenser_count": 58,
+            "so8_condenser_count": 15,
+            "polytope_id": "KS_74_4_05",
+            "L_bulk_after_O7_S_debit": "157/4",
+            "b2_pfv_count_native": 3,
+            "b2_Q_min_native": "9",
+            "net_margin_SU7xSO3_exact_L_minus_7_2": "55/2",
+            "net_margin_SU7xSO3_naive_L_minus_11_4": "113/4"
+          },
+          {
+            "ray": 20,
+            "point": [
+              -1,
+              -1,
+              1,
+              3
+            ],
+            "family": "P2",
+            "star_verts": [
+              4,
+              26,
+              27
+            ],
+            "tight_facets": [
+              5,
+              6
+            ],
+            "frst_seed": 0,
+            "frst_cones": 386,
+            "frst_vol": 488,
+            "S3": 9,
+            "c2_dot_S": -6,
+            "gram_rank": 1,
+            "gram_inertia": [
+              1,
+              0
+            ],
+            "d_rig": 73,
+            "surface_match": true,
+            "contraction_status": "CERTIFIED",
+            "parity_t": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "s_is_o7": true,
+            "o7_meeting_S": [],
+            "o3_on_S": 0,
+            "o5_curves_count": 0,
+            "o7_intersections_count": 0,
+            "o7_count": 17,
+            "sum_chi_O7": 129,
+            "N_O3": 31,
+            "lefschetz_sum": 160,
+            "lefschetz_target": 160,
+            "lefschetz_valid": true,
+            "h21_plus": 0,
+            "eq465_match": true,
+            "even_monomials_in_Delta": 1,
+            "odd_facet_interior_M": 1,
+            "smooth_o3_o7": true,
+            "L_budget": "40",
+            "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+            "e3_condenser_count": 58,
+            "so8_condenser_count": 15,
+            "polytope_id": "KS_74_4_05",
+            "L_bulk_after_O7_S_debit": "157/4",
+            "b2_pfv_count_native": 3,
+            "b2_Q_min_native": "9",
+            "net_margin_SU7xSO3_exact_L_minus_7_2": "55/2",
+            "net_margin_SU7xSO3_naive_L_minus_11_4": "113/4"
+          },
+          {
+            "ray": 69,
+            "point": [
+              -1,
+              3,
+              1,
+              1
+            ],
+            "family": "P2",
+            "star_verts": [
+              64,
+              70,
+              73
+            ],
+            "tight_facets": [
+              1,
+              6
+            ],
+            "frst_seed": 0,
+            "frst_cones": 378,
+            "frst_vol": 480,
+            "S3": 9,
+            "c2_dot_S": -6,
+            "gram_rank": 1,
+            "gram_inertia": [
+              1,
+              0
+            ],
+            "d_rig": 73,
+            "surface_match": true,
+            "contraction_status": "CERTIFIED",
+            "parity_t": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "s_is_o7": true,
+            "o7_meeting_S": [],
+            "o3_on_S": 0,
+            "o5_curves_count": 0,
+            "o7_intersections_count": 0,
+            "o7_count": 17,
+            "sum_chi_O7": 126,
+            "N_O3": 34,
+            "lefschetz_sum": 160,
+            "lefschetz_target": 160,
+            "lefschetz_valid": true,
+            "h21_plus": 0,
+            "eq465_match": true,
+            "even_monomials_in_Delta": 1,
+            "odd_facet_interior_M": 1,
+            "smooth_o3_o7": true,
+            "L_budget": "40",
+            "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+            "e3_condenser_count": 58,
+            "so8_condenser_count": 15,
+            "polytope_id": "KS_74_4_28",
+            "L_bulk_after_O7_S_debit": "157/4",
+            "b2_pfv_count_native": 10,
+            "b2_Q_min_native": "12",
+            "net_margin_SU7xSO3_exact_L_minus_7_2": "49/2",
+            "net_margin_SU7xSO3_naive_L_minus_11_4": "101/4"
+          },
+          {
+            "ray": 11,
+            "point": [
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "family": "P2",
+            "star_verts": [
+              2,
+              5,
+              32
+            ],
+            "tight_facets": [
+              5,
+              6
+            ],
+            "frst_seed": 0,
+            "frst_cones": 386,
+            "frst_vol": 504,
+            "S3": 9,
+            "c2_dot_S": -6,
+            "gram_rank": 1,
+            "gram_inertia": [
+              1,
+              0
+            ],
+            "d_rig": 73,
+            "surface_match": true,
+            "contraction_status": "CERTIFIED",
+            "parity_t": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "s_is_o7": true,
+            "o7_meeting_S": [],
+            "o3_on_S": 0,
+            "o5_curves_count": 0,
+            "o7_intersections_count": 0,
+            "o7_count": 17,
+            "sum_chi_O7": 135,
+            "N_O3": 25,
+            "lefschetz_sum": 160,
+            "lefschetz_target": 160,
+            "lefschetz_valid": true,
+            "h21_plus": 0,
+            "eq465_match": true,
+            "even_monomials_in_Delta": 1,
+            "odd_facet_interior_M": 1,
+            "smooth_o3_o7": true,
+            "L_budget": "40",
+            "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+            "e3_condenser_count": 58,
+            "so8_condenser_count": 15,
+            "polytope_id": "KS_74_4_04",
+            "L_bulk_after_O7_S_debit": "157/4",
+            "b2_pfv_count_native": 10,
+            "b2_Q_min_native": "10",
+            "net_margin_SU7xSO3_exact_L_minus_7_2": "53/2",
+            "net_margin_SU7xSO3_naive_L_minus_11_4": "109/4"
+          },
+          {
+            "ray": 13,
+            "point": [
+              -1,
+              -1,
+              1,
+              3
+            ],
+            "family": "P2",
+            "star_verts": [
+              2,
+              7,
+              36
+            ],
+            "tight_facets": [
+              5,
+              6
+            ],
+            "frst_seed": 0,
+            "frst_cones": 385,
+            "frst_vol": 504,
+            "S3": 9,
+            "c2_dot_S": -6,
+            "gram_rank": 1,
+            "gram_inertia": [
+              1,
+              0
+            ],
+            "d_rig": 73,
+            "surface_match": true,
+            "contraction_status": "CERTIFIED",
+            "parity_t": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "s_is_o7": true,
+            "o7_meeting_S": [],
+            "o3_on_S": 0,
+            "o5_curves_count": 0,
+            "o7_intersections_count": 0,
+            "o7_count": 17,
+            "sum_chi_O7": 133,
+            "N_O3": 27,
+            "lefschetz_sum": 160,
+            "lefschetz_target": 160,
+            "lefschetz_valid": true,
+            "h21_plus": 0,
+            "eq465_match": true,
+            "even_monomials_in_Delta": 1,
+            "odd_facet_interior_M": 1,
+            "smooth_o3_o7": true,
+            "L_budget": "40",
+            "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+            "e3_condenser_count": 58,
+            "so8_condenser_count": 15,
+            "polytope_id": "KS_74_4_04",
+            "L_bulk_after_O7_S_debit": "157/4",
+            "b2_pfv_count_native": 10,
+            "b2_Q_min_native": "10",
+            "net_margin_SU7xSO3_exact_L_minus_7_2": "53/2",
+            "net_margin_SU7xSO3_naive_L_minus_11_4": "109/4"
+          },
+          {
+            "ray": 27,
+            "point": [
+              -1,
+              -1,
+              3,
+              3
+            ],
+            "family": "P2",
+            "star_verts": [
+              4,
+              33,
+              38
+            ],
+            "tight_facets": [
+              5,
+              6
+            ],
+            "frst_seed": 0,
+            "frst_cones": 392,
+            "frst_vol": 504,
+            "S3": 9,
+            "c2_dot_S": -6,
+            "gram_rank": 1,
+            "gram_inertia": [
+              1,
+              0
+            ],
+            "d_rig": 73,
+            "surface_match": true,
+            "contraction_status": "CERTIFIED",
+            "parity_t": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "s_is_o7": true,
+            "o7_meeting_S": [],
+            "o3_on_S": 0,
+            "o5_curves_count": 0,
+            "o7_intersections_count": 0,
+            "o7_count": 17,
+            "sum_chi_O7": 124,
+            "N_O3": 36,
+            "lefschetz_sum": 160,
+            "lefschetz_target": 160,
+            "lefschetz_valid": true,
+            "h21_plus": 0,
+            "eq465_match": true,
+            "even_monomials_in_Delta": 1,
+            "odd_facet_interior_M": 1,
+            "smooth_o3_o7": true,
+            "L_budget": "40",
+            "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+            "e3_condenser_count": 58,
+            "so8_condenser_count": 15,
+            "polytope_id": "KS_74_4_04",
+            "L_bulk_after_O7_S_debit": "157/4",
+            "b2_pfv_count_native": 10,
+            "b2_Q_min_native": "10",
+            "net_margin_SU7xSO3_exact_L_minus_7_2": "53/2",
+            "net_margin_SU7xSO3_naive_L_minus_11_4": "109/4"
+          },
+          {
+            "ray": 29,
+            "point": [
+              -1,
+              -1,
+              3,
+              5
+            ],
+            "family": "P2",
+            "star_verts": [
+              8,
+              35,
+              38
+            ],
+            "tight_facets": [
+              5,
+              6
+            ],
+            "frst_seed": 0,
+            "frst_cones": 382,
+            "frst_vol": 504,
+            "S3": 9,
+            "c2_dot_S": -6,
+            "gram_rank": 1,
+            "gram_inertia": [
+              1,
+              0
+            ],
+            "d_rig": 73,
+            "surface_match": true,
+            "contraction_status": "CERTIFIED",
+            "parity_t": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "s_is_o7": true,
+            "o7_meeting_S": [],
+            "o3_on_S": 0,
+            "o5_curves_count": 0,
+            "o7_intersections_count": 0,
+            "o7_count": 17,
+            "sum_chi_O7": 133,
+            "N_O3": 27,
+            "lefschetz_sum": 160,
+            "lefschetz_target": 160,
+            "lefschetz_valid": true,
+            "h21_plus": 0,
+            "eq465_match": true,
+            "even_monomials_in_Delta": 1,
+            "odd_facet_interior_M": 1,
+            "smooth_o3_o7": true,
+            "L_budget": "40",
+            "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+            "e3_condenser_count": 58,
+            "so8_condenser_count": 15,
+            "polytope_id": "KS_74_4_04",
+            "L_bulk_after_O7_S_debit": "157/4",
+            "b2_pfv_count_native": 10,
+            "b2_Q_min_native": "10",
+            "net_margin_SU7xSO3_exact_L_minus_7_2": "53/2",
+            "net_margin_SU7xSO3_naive_L_minus_11_4": "109/4"
+          },
+          {
+            "ray": 52,
+            "point": [
+              -1,
+              1,
+              1,
+              -1
+            ],
+            "family": "P2",
+            "star_verts": [
+              28,
+              34,
+              77
+            ],
+            "tight_facets": [
+              4,
+              7
+            ],
+            "frst_seed": 0,
+            "frst_cones": 378,
+            "frst_vol": 480,
+            "S3": 9,
+            "c2_dot_S": -6,
+            "gram_rank": 1,
+            "gram_inertia": [
+              1,
+              0
+            ],
+            "d_rig": 73,
+            "surface_match": true,
+            "contraction_status": "CERTIFIED",
+            "parity_t": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "s_is_o7": true,
+            "o7_meeting_S": [],
+            "o3_on_S": 0,
+            "o5_curves_count": 0,
+            "o7_intersections_count": 0,
+            "o7_count": 17,
+            "sum_chi_O7": 124,
+            "N_O3": 36,
+            "lefschetz_sum": 160,
+            "lefschetz_target": 160,
+            "lefschetz_valid": true,
+            "h21_plus": 0,
+            "eq465_match": true,
+            "even_monomials_in_Delta": 1,
+            "odd_facet_interior_M": 1,
+            "smooth_o3_o7": true,
+            "L_budget": "40",
+            "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+            "e3_condenser_count": 58,
+            "so8_condenser_count": 15,
+            "polytope_id": "KS_74_4_29",
+            "L_bulk_after_O7_S_debit": "157/4",
+            "b2_pfv_count_native": 0,
+            "b2_Q_min_native": null,
+            "net_margin_SU7xSO3_exact_L_minus_7_2": null,
+            "net_margin_SU7xSO3_naive_L_minus_11_4": null
+          }
+        ],
+        "racetrack_and_pfv_tadpole_joins": [
+          {
+            "lead": "KS_74_4_04_native_Qmin10",
+            "polytope_id": "KS_74_4_04",
+            "L_all": "40",
+            "L_bulk_minus_3_4": "157/4",
+            "Q_PFV": "10",
+            "gs_ref_rho10": null,
+            "margin_SU7xSO3_exact_L_minus_7_2": "53/2",
+            "margin_SU7xSO3_naive_L_minus_11_4": "109/4",
+            "fits_SU7xSO3_exact_L_minus_7_2": true,
+            "fits_SU7xSO3_naive_L_minus_11_4": true
+          },
+          {
+            "lead": "KS_74_4_04_native_alleven_Q20",
+            "polytope_id": "KS_74_4_04",
+            "L_all": "40",
+            "L_bulk_minus_3_4": "157/4",
+            "Q_PFV": "20",
+            "gs_ref_rho10": null,
+            "margin_SU7xSO3_exact_L_minus_7_2": "33/2",
+            "margin_SU7xSO3_naive_L_minus_11_4": "69/4",
+            "fits_SU7xSO3_exact_L_minus_7_2": true,
+            "fits_SU7xSO3_naive_L_minus_11_4": true
+          },
+          {
+            "lead": "KS_74_4_04_15cone_Qmin7",
+            "polytope_id": "KS_74_4_04",
+            "L_all": "40",
+            "L_bulk_minus_3_4": "157/4",
+            "Q_PFV": "7",
+            "gs_ref_rho10": null,
+            "margin_SU7xSO3_exact_L_minus_7_2": "59/2",
+            "margin_SU7xSO3_naive_L_minus_11_4": "121/4",
+            "fits_SU7xSO3_exact_L_minus_7_2": true,
+            "fits_SU7xSO3_naive_L_minus_11_4": true
+          },
+          {
+            "lead": "KS_74_4_04_15cone_w8_B6b_HKTY",
+            "polytope_id": "KS_74_4_04",
+            "L_all": "40",
+            "L_bulk_minus_3_4": "157/4",
+            "Q_PFV": "11",
+            "gs_ref_rho10": 0.167,
+            "margin_SU7xSO3_exact_L_minus_7_2": "51/2",
+            "margin_SU7xSO3_naive_L_minus_11_4": "105/4",
+            "fits_SU7xSO3_exact_L_minus_7_2": true,
+            "fits_SU7xSO3_naive_L_minus_11_4": true
+          },
+          {
+            "lead": "KS_74_4_04_15cone_alleven_Q14",
+            "polytope_id": "KS_74_4_04",
+            "L_all": "40",
+            "L_bulk_minus_3_4": "157/4",
+            "Q_PFV": "14",
+            "gs_ref_rho10": 0.1594,
+            "margin_SU7xSO3_exact_L_minus_7_2": "45/2",
+            "margin_SU7xSO3_naive_L_minus_11_4": "93/4",
+            "fits_SU7xSO3_exact_L_minus_7_2": true,
+            "fits_SU7xSO3_naive_L_minus_11_4": true
+          },
+          {
+            "lead": "KS_74_4_04_15cone_w41_racetrack",
+            "polytope_id": "KS_74_4_04",
+            "L_all": "40",
+            "L_bulk_minus_3_4": "157/4",
+            "Q_PFV": "23",
+            "gs_ref_rho10": 0.161,
+            "margin_SU7xSO3_exact_L_minus_7_2": "27/2",
+            "margin_SU7xSO3_naive_L_minus_11_4": "57/4",
+            "fits_SU7xSO3_exact_L_minus_7_2": true,
+            "fits_SU7xSO3_naive_L_minus_11_4": true
+          },
+          {
+            "lead": "KS_74_4_05_native_Qmin9",
+            "polytope_id": "KS_74_4_05",
+            "L_all": "40",
+            "L_bulk_minus_3_4": "157/4",
+            "Q_PFV": "9",
+            "gs_ref_rho10": null,
+            "margin_SU7xSO3_exact_L_minus_7_2": "55/2",
+            "margin_SU7xSO3_naive_L_minus_11_4": "113/4",
+            "fits_SU7xSO3_exact_L_minus_7_2": true,
+            "fits_SU7xSO3_naive_L_minus_11_4": true
+          },
+          {
+            "lead": "KS_74_4_05_native_alleven_Q18",
+            "polytope_id": "KS_74_4_05",
+            "L_all": "40",
+            "L_bulk_minus_3_4": "157/4",
+            "Q_PFV": "18",
+            "gs_ref_rho10": null,
+            "margin_SU7xSO3_exact_L_minus_7_2": "37/2",
+            "margin_SU7xSO3_naive_L_minus_11_4": "77/4",
+            "fits_SU7xSO3_exact_L_minus_7_2": true,
+            "fits_SU7xSO3_naive_L_minus_11_4": true
+          },
+          {
+            "lead": "KS_74_4_28_native_Qmin12",
+            "polytope_id": "KS_74_4_28",
+            "L_all": "40",
+            "L_bulk_minus_3_4": "157/4",
+            "Q_PFV": "12",
+            "gs_ref_rho10": null,
+            "margin_SU7xSO3_exact_L_minus_7_2": "49/2",
+            "margin_SU7xSO3_naive_L_minus_11_4": "101/4",
+            "fits_SU7xSO3_exact_L_minus_7_2": true,
+            "fits_SU7xSO3_naive_L_minus_11_4": true
+          },
+          {
+            "lead": "KS_74_4_28_#10_oppsign_racetrack",
+            "polytope_id": "KS_74_4_28",
+            "L_all": "40",
+            "L_bulk_minus_3_4": "157/4",
+            "Q_PFV": "32",
+            "gs_ref_rho10": 0.2097,
+            "margin_SU7xSO3_exact_L_minus_7_2": "9/2",
+            "margin_SU7xSO3_naive_L_minus_11_4": "21/4",
+            "fits_SU7xSO3_exact_L_minus_7_2": true,
+            "fits_SU7xSO3_naive_L_minus_11_4": true
+          },
+          {
+            "lead": "KS_74_4_28_#2x2_alleven_racetrack",
+            "polytope_id": "KS_74_4_28",
+            "L_all": "40",
+            "L_bulk_minus_3_4": "157/4",
+            "Q_PFV": "38",
+            "gs_ref_rho10": 0.2233,
+            "margin_SU7xSO3_exact_L_minus_7_2": "-3/2",
+            "margin_SU7xSO3_naive_L_minus_11_4": "-3/4",
+            "fits_SU7xSO3_exact_L_minus_7_2": false,
+            "fits_SU7xSO3_naive_L_minus_11_4": false
+          }
+        ]
+      }
+    },
+    "P2": {
+      "probe": "P2",
+      "grade": "PASS_CONDITIONAL",
+      "local_non_case_i_all_obstructed": true,
+      "case_i_models_available_conditionally": true,
+      "subprobes": {
+        "P2a_dP0_Case_II": {
+          "surface": "dP0_Case_II",
+          "grade": "OBSTRUCTED_SCOPED",
+          "scanned_pairs": 240,
+          "pure_d3_anomaly_free_count": 0,
+          "flavor_d7_anomaly_free_count": 240,
+          "flavor_d7_sym_exotic_free_N1_ge_3_count": 0,
+          "flavor_d7_3gen_antisym_N1_ge_3_count": 0,
+          "witnesses": [
+            {
+              "branch": "USp_CaseII",
+              "N0": 2,
+              "N1": 3,
+              "n_A": 2,
+              "n_S": 1,
+              "dim_S": 6,
+              "pure_d3_anomaly": -1,
+              "min_M0_M1_for_anomaly_cancel": [
+                1,
+                0
+              ],
+              "sym_exotic_unremovable_for_N1_ge_3": true
+            },
+            {
+              "branch": "USp_CaseII",
+              "N0": 2,
+              "N1": 5,
+              "n_A": 2,
+              "n_S": 1,
+              "dim_S": 15,
+              "pure_d3_anomaly": 5,
+              "min_M0_M1_for_anomaly_cancel": [
+                0,
+                5
+              ],
+              "sym_exotic_unremovable_for_N1_ge_3": true
+            },
+            {
+              "branch": "USp_CaseII",
+              "N0": 4,
+              "N1": 7,
+              "n_A": 2,
+              "n_S": 1,
+              "dim_S": 28,
+              "pure_d3_anomaly": 5,
+              "min_M0_M1_for_anomaly_cancel": [
+                0,
+                5
+              ],
+              "sym_exotic_unremovable_for_N1_ge_3": true
+            },
+            {
+              "branch": "SO_CaseII",
+              "N0": 1,
+              "N1": 5,
+              "n_A": 1,
+              "n_S": 2,
+              "dim_S": 15,
+              "pure_d3_anomaly": 16,
+              "min_M0_M1_for_anomaly_cancel": [
+                0,
+                16
+              ],
+              "sym_exotic_unremovable_for_N1_ge_3": true
+            },
+            {
+              "branch": "SO_CaseII",
+              "N0": 3,
+              "N1": 7,
+              "n_A": 1,
+              "n_S": 2,
+              "dim_S": 28,
+              "pure_d3_anomaly": 16,
+              "min_M0_M1_for_anomaly_cancel": [
+                0,
+                16
+              ],
+              "sym_exotic_unremovable_for_N1_ge_3": true
+            },
+            {
+              "branch": "SO_CaseII",
+              "N0": 6,
+              "N1": 2,
+              "n_A": 1,
+              "n_S": 2,
+              "dim_S": 3,
+              "pure_d3_anomaly": -8,
+              "min_M0_M1_for_anomaly_cancel": [
+                8,
+                0
+              ],
+              "sym_exotic_unremovable_for_N1_ge_3": false
+            }
+          ],
+          "obstruction_mechanism": "1307.0466v2 Table 1 & 1010.4029v1 s3.1: flavor D7-branes add only (anti)fundamental matter (M0, M1) and zero conjugate symmetric tensors Sbar. Perturbative SO/USp strings lack spinors (e.g. SO(6) gives vector 6, not SU(4) spinor 4), forcing SU(3)_c <= U(N1) (N1 >= 3), which always retains >= 1 unremovable chiral symmetric tensor exotic (dim >= 6) and <= 2 antisymmetrics (< 3 families of 10), regardless of SO(8), Whitney, or magnetized U(n) flavor stacks."
+        },
+        "P2b_dP1_Case_II": {
+          "surface": "dP1_Case_II",
+          "grade": "OBSTRUCTED_SCOPED",
+          "pure_d3_solutions": 0,
+          "flavor_solutions_checked": 288,
+          "viable_3gen_sym_free_count": 0,
+          "exact_compatibility_identity": "3*F1 - F3 == 16*s (pure D3 0 != +-16 impossible)",
+          "samples": [
+            {
+              "oline": "positive_Oline",
+              "s": 1,
+              "N1": 1,
+              "N3": 5,
+              "required_F1": 0,
+              "required_F3": -16,
+              "check_3F1_minus_F3": 16,
+              "node1_tensors": {
+                "A_bar": 0,
+                "S_bar": 1
+              },
+              "node3_tensors": {
+                "A": 1,
+                "S": 2
+              }
+            },
+            {
+              "oline": "positive_Oline",
+              "s": 1,
+              "N1": 2,
+              "N3": 3,
+              "required_F1": 3,
+              "required_F3": -7,
+              "check_3F1_minus_F3": 16,
+              "node1_tensors": {
+                "A_bar": 0,
+                "S_bar": 1
+              },
+              "node3_tensors": {
+                "A": 1,
+                "S": 2
+              }
+            },
+            {
+              "oline": "positive_Oline",
+              "s": 1,
+              "N1": 3,
+              "N3": 2,
+              "required_F1": 5,
+              "required_F3": -1,
+              "check_3F1_minus_F3": 16,
+              "node1_tensors": {
+                "A_bar": 0,
+                "S_bar": 1
+              },
+              "node3_tensors": {
+                "A": 1,
+                "S": 2
+              }
+            },
+            {
+              "oline": "positive_Oline",
+              "s": 1,
+              "N1": 5,
+              "N3": 1,
+              "required_F1": 8,
+              "required_F3": 8,
+              "check_3F1_minus_F3": 16,
+              "node1_tensors": {
+                "A_bar": 0,
+                "S_bar": 1
+              },
+              "node3_tensors": {
+                "A": 1,
+                "S": 2
+              }
+            },
+            {
+              "oline": "positive_Oline",
+              "s": 1,
+              "N1": 5,
+              "N3": 5,
+              "required_F1": 4,
+              "required_F3": -4,
+              "check_3F1_minus_F3": 16,
+              "node1_tensors": {
+                "A_bar": 0,
+                "S_bar": 1
+              },
+              "node3_tensors": {
+                "A": 1,
+                "S": 2
+              }
+            },
+            {
+              "oline": "negative_Oline",
+              "s": -1,
+              "N1": 1,
+              "N3": 5,
+              "required_F1": -8,
+              "required_F3": -8,
+              "check_3F1_minus_F3": -16,
+              "node1_tensors": {
+                "A_bar": 1,
+                "S_bar": 0
+              },
+              "node3_tensors": {
+                "A": 2,
+                "S": 1
+              }
+            },
+            {
+              "oline": "negative_Oline",
+              "s": -1,
+              "N1": 2,
+              "N3": 3,
+              "required_F1": -5,
+              "required_F3": 1,
+              "check_3F1_minus_F3": -16,
+              "node1_tensors": {
+                "A_bar": 1,
+                "S_bar": 0
+              },
+              "node3_tensors": {
+                "A": 2,
+                "S": 1
+              }
+            },
+            {
+              "oline": "negative_Oline",
+              "s": -1,
+              "N1": 3,
+              "N3": 2,
+              "required_F1": -3,
+              "required_F3": 7,
+              "check_3F1_minus_F3": -16,
+              "node1_tensors": {
+                "A_bar": 1,
+                "S_bar": 0
+              },
+              "node3_tensors": {
+                "A": 2,
+                "S": 1
+              }
+            },
+            {
+              "oline": "negative_Oline",
+              "s": -1,
+              "N1": 5,
+              "N3": 1,
+              "required_F1": 0,
+              "required_F3": 16,
+              "check_3F1_minus_F3": -16,
+              "node1_tensors": {
+                "A_bar": 1,
+                "S_bar": 0
+              },
+              "node3_tensors": {
+                "A": 2,
+                "S": 1
+              }
+            },
+            {
+              "oline": "negative_Oline",
+              "s": -1,
+              "N1": 5,
+              "N3": 5,
+              "required_F1": -4,
+              "required_F3": 4,
+              "check_3F1_minus_F3": -16,
+              "node1_tensors": {
+                "A_bar": 1,
+                "S_bar": 0
+              },
+              "node3_tensors": {
+                "A": 2,
+                "S": 1
+              }
+            }
+          ],
+          "obstruction_mechanism": "1010.4029v1 s4.1 & 2009.11291v2 Eq. (4.10): Case II dP1 fixed-line orientifold has only 2 unitary nodes U(N1) x U(N3). Pure D3 fails 0 = +-16; flavor D7s satisfy 3*F1 - F3 = 16*s, but for s=+1 both nodes carry chiral symmetric tensors, while for s=-1 node 3 still carries 2 A3 + 1 S3 (1 unremovable symmetric exotic, <= 2 antisymmetrics) and node 1 has only 1 A1bar (< 3 families) with zero third node for massless U(1)_Y at h11_-=0."
+        },
+        "P2c_F0_O7_Disjoint": {
+          "surface": "F0_O7_Disjoint_4_O3",
+          "grade": "OBSTRUCTED_SCOPED",
+          "n_S_minus_n_A_identity": "0 identically (Gamma(O7)|_F0 = 0 and <E_i, O3> = 0)",
+          "involution_classes_checked": 4,
+          "viable_flavor_d7_count": 0,
+          "involution_classes": [
+            {
+              "phase": "Phase_I",
+              "involution": "fixed_points_on_4_faces",
+              "gauge_group": "G1(N1) x G2(N2) x G3(N3) x G4(N4) [all SO/USp]",
+              "unitary_nodes": 0,
+              "n_S_per_unitary": null,
+              "n_A_per_unitary": null,
+              "d3_d3_chirality": 0,
+              "flavor_d7_can_fix": false,
+              "reason": "Zero unitary gauge factors; all SO/USp representations are real/pseudoreal, no SU(3)_c."
+            },
+            {
+              "phase": "Phase_I",
+              "involution": "fixed_points_on_4_edges_1<->2_3<->4",
+              "gauge_group": "U(N1) x U(N3)",
+              "unitary_nodes": 2,
+              "n_S_per_unitary": 1,
+              "n_A_per_unitary": 1,
+              "n_S_minus_n_A": 0,
+              "bifundamental_multiplicity": 2,
+              "flavor_d7_can_fix": false,
+              "reason": "Gamma(O7)|_F0 = 0 forces n_S = n_A = 1 on both U(N1) and U(N3); any node hosting SU(3)_c (N >= 3) carries 1 unremovable chiral symmetric tensor exotic S (dim >= 6), and D3-D3 bifundamental multiplicity is even (2 != 3)."
+            },
+            {
+              "phase": "Phase_II",
+              "involution": "1<->3_exchanged_2_and_4_fixed",
+              "gauge_group": "U(N1) x G2(N2) x G4(N4) [G2, G4 in {SO, USp}]",
+              "unitary_nodes": 1,
+              "n_S_per_unitary": 2,
+              "n_A_per_unitary": 2,
+              "n_S_minus_n_A": 0,
+              "bifundamental_multiplicity": 2,
+              "flavor_d7_can_fix": false,
+              "reason": "Seiberg-dual Phase II has 4 arrows 3->1 projecting to 2 S1 + 2 A1 under Gamma(O7)|_F0 = 0; U(N1) carries 2 unremovable chiral symmetric exotics and <= 2 antisymmetrics (< 3 families)."
+            },
+            {
+              "phase": "Phase_II",
+              "involution": "2<->4_exchanged_1_and_3_fixed",
+              "gauge_group": "NONE (not a quiver symmetry)",
+              "unitary_nodes": 0,
+              "n_S_per_unitary": null,
+              "n_A_per_unitary": null,
+              "flavor_d7_can_fix": false,
+              "reason": "Orientation reversal maps 3->1 (mult 4) to 1->3 (mult 0); not an involution of Phase II."
+            }
+          ],
+          "obstruction_mechanism": "1307.1701v2 Table 1: on O7-disjoint F0 (4 isolated O3s, zero O7s touching F0), n_S - n_A = (1/4)<e^{-B2}E_i, O7> = 0 identically. Every involution either eliminates all unitary nodes (pure SO/USp) or forces n_S = n_A >= 1 unremovable chiral symmetric tensor exotics on every unitary node (1 S + 1 A in Phase I, 2 S + 2 A in Phase II), which perturbative D3-D7 flavor branes cannot cancel."
+        },
+        "P2d_dP0_Case_I": {
+          "surface": "dP0_Case_I_Unlocked_by_P1b",
+          "grade": "PASS_CONDITIONAL",
+          "models": [
+            {
+              "model": "CaseI_dP0_SU5_no_flavors",
+              "N0": 1,
+              "N1": 5,
+              "n_A1": 3,
+              "n_S1": 0,
+              "required_flavors_F": 0,
+              "su_n1_cubic_anomaly": 0,
+              "mukai_D7_charge_covering": -8,
+              "mukai_D3_quotient_zero_D5": "3/2",
+              "q_d3_quot_1612_eq6_4": "7/4",
+              "o7_s_bulk_debit_chi_over_4": "3/4",
+              "total_debit_vs_L_all": "5/2",
+              "b2_reference_deltaQ": "5/4",
+              "ads_runaway_free": false,
+              "has_higgs_candidates": false,
+              "rpv_status": "OBSTRUCTED_O1_TREE_RPV_AND_ADS_RUNAWAY"
+            },
+            {
+              "model": "CaseI_dP0_SU7xSO3_no_flavors",
+              "N0": 3,
+              "N1": 7,
+              "n_A1": 3,
+              "n_S1": 0,
+              "required_flavors_F": 0,
+              "su_n1_cubic_anomaly": 0,
+              "mukai_D7_charge_covering": -8,
+              "mukai_D3_quotient_zero_D5": "5/2",
+              "q_d3_quot_1612_eq6_4": "11/4",
+              "o7_s_bulk_debit_chi_over_4": "3/4",
+              "total_debit_vs_L_all": "7/2",
+              "b2_reference_deltaQ": "11/4",
+              "ads_runaway_free": true,
+              "has_higgs_candidates": false,
+              "rpv_status": "CONDITIONAL_O1_TREE_RPV_UNDER_SU7_TO_SU5"
+            },
+            {
+              "model": "CaseI_dP0_SO2xSU5_F3_flavors",
+              "N0": 2,
+              "N1": 5,
+              "n_A1": 3,
+              "n_S1": 0,
+              "required_flavors_F": 3,
+              "su_n1_cubic_anomaly": 0,
+              "mukai_D7_charge_covering": -6,
+              "mukai_D3_quotient_zero_D5": "7/4",
+              "q_d3_quot_1612_eq6_4": "OPEN_requires_global_flavor_D7",
+              "o7_s_bulk_debit_chi_over_4": "3/4",
+              "total_debit_vs_L_all": "OPEN_requires_global_flavor_D7",
+              "b2_reference_deltaQ": "OPEN_requires_global_flavor_D7",
+              "ads_runaway_free": true,
+              "has_higgs_candidates": true,
+              "rpv_status": "CONDITIONAL_ANOMALY_FREE_U1_SO2_FORBIDS_TREE_DIM4_RPV"
+            },
+            {
+              "model": "CaseI_dP0_SO3xSU5_F6_flavors",
+              "N0": 3,
+              "N1": 5,
+              "n_A1": 3,
+              "n_S1": 0,
+              "required_flavors_F": 6,
+              "su_n1_cubic_anomaly": 0,
+              "mukai_D7_charge_covering": -4,
+              "mukai_D3_quotient_zero_D5": "2",
+              "q_d3_quot_1612_eq6_4": "OPEN_requires_global_flavor_D7",
+              "o7_s_bulk_debit_chi_over_4": "3/4",
+              "total_debit_vs_L_all": "OPEN_requires_global_flavor_D7",
+              "b2_reference_deltaQ": "OPEN_requires_global_flavor_D7",
+              "ads_runaway_free": true,
+              "has_higgs_candidates": true,
+              "rpv_status": "CONDITIONAL_FLAVOR_D7_REQUIRED_RPV_OPEN"
+            }
+          ],
+          "case_i_non_dp0_audit": {
+            "dP1_Case_I": {
+              "chi_S": 4,
+              "o7_s_bulk_debit": "1",
+              "L_bulk_at_L40": 39,
+              "zero_H_torsion_phase_IA": {
+                "H_torsion": "(0, 0)",
+                "q_d3_eq6_12": "M/2 - 1",
+                "matter_type": "T O_2 strongly-coupled conformal matter (non-perturbative; not a standard SM quiver)"
+              },
+              "classical_quiver_phases_IIA_IIB": {
+                "IIA": {
+                  "H_torsion": "(0, 1)",
+                  "gauge_group": "SU(N-4) x SU(N)",
+                  "q_d3_eq6_12": "(N-1)/2",
+                  "L_net_N5": 37,
+                  "L_net_N7": 36
+                },
+                "IIB": {
+                  "H_torsion": "(1, 0)",
+                  "gauge_group": "SU(N+4) x SU(N)",
+                  "q_d3_eq6_12": "(N+1)/2"
+                },
+                "status": "OPEN_REQUIRES_NONZERO_LOCAL_H_TORSION_AND_O7_SIGN",
+                "note": "Per 1612.00853v1 Table 1 & Eq. (6.12), classical quiver phases II_A/II_B require nonzero local [H] in H^3(X_5, Z_tilde) = Z_2^2 and explicit O7 sign specification (confirming @voxel #1487)."
+              }
+            },
+            "F0_Case_I": {
+              "chi_S": 4,
+              "o7_s_bulk_debit": "1",
+              "L_bulk_at_L40": 39,
+              "zero_H_torsion_phase_I": {
+                "H_torsion": "(0, 0)",
+                "matter_type": "T O_2 strongly-coupled conformal matter"
+              },
+              "classical_quiver_phase_II": {
+                "H_torsion": "(1, 0)",
+                "gauge_group": "SU(N+2) x SU(N-2)",
+                "symmetric_tensors": 2,
+                "antisymmetric_tensors": 2,
+                "bifundamental_multiplicity": 2,
+                "status": "OBSTRUCTED_SYMMETRIC_EXOTICS_EVEN_FAMILIES_AND_NONZERO_H_TORSION",
+                "note": "Per 1612.00853v1 s6.3 Fig. 42b & Table 2, Phase II requires nonzero [H]=(1,0), still carries 2 chiral symmetric exotics B_i, and has even (2 != 3) family multiplicity."
+              }
+            },
+            "uniqueness_summary": "Among all three Case I toric surfaces (P^2, dP_1, F_0) unlocked on the 8 alternate rays of KS_74_4_{04,05,28,29}, dP_0 = P^2 (h=0, O7^-) is the unique zero-torsion ([H]=0), perturbatively symmetric-exotic-free, 3-generation chiral family."
+          },
+          "so2_u5_f3_rpv_check": {
+            "tr_Q0_grav": 0,
+            "tr_Q0_cubed": 0,
+            "tr_Q0_SU5_sq": 0,
+            "Q0_down_yukawa_5barM_5barHd_10M": 0,
+            "Q0_dim4_RPV_5barM_5barM_10M": 2,
+            "Q1_up_yukawa_10M_10M_5Hu": 5,
+            "note": "Anomaly-free SO(2)=U(1)_0 forbids tree-level 5bar_M 5bar_M 10_M (Q0=+2!=0) while allowing down/lepton Yukawa 5bar_M 5bar_{H_d} 10_M (Q0=0); up-type 10 10 5 requires non-perturbative E3 instanton (Q1=+5), and global F=3 flavor D7 embedding remains subject to P3 K3-O7 mobility and E3 zero-mode checks."
+          }
+        }
+      }
+    },
+    "P3": {
+      "probe": "P3",
+      "grade": "PASS_CONDITIONAL",
+      "all_5_champions_rigidity": [
+        {
+          "polytope_id": "B1B_SEED_58_4",
+          "n_active_rays": 62,
+          "o7_count": 13,
+          "rigid_o7_count": 12,
+          "nonrigid_o7_count": 1,
+          "sole_mobile_o7": {
+            "ray": 75,
+            "point": [
+              1,
+              -1,
+              -1,
+              0
+            ],
+            "braun": [
+              1,
+              0,
+              1
+            ]
+          },
+          "all_mobile_active_divisors_in_X": [
+            {
+              "ray": 75,
+              "point": [
+                1,
+                -1,
+                -1,
+                0
+              ],
+              "braun": [
+                1,
+                0,
+                1
+              ],
+              "is_o7": true
+            }
+          ]
+        },
+        {
+          "polytope_id": "KS_74_4_04",
+          "n_active_rays": 78,
+          "o7_count": 17,
+          "rigid_o7_count": 16,
+          "nonrigid_o7_count": 1,
+          "sole_mobile_o7": {
+            "ray": 99,
+            "point": [
+              1,
+              -1,
+              -1,
+              -1
+            ],
+            "braun": [
+              1,
+              0,
+              1
+            ]
+          },
+          "all_mobile_active_divisors_in_X": [
+            {
+              "ray": 99,
+              "point": [
+                1,
+                -1,
+                -1,
+                -1
+              ],
+              "braun": [
+                1,
+                0,
+                1
+              ],
+              "is_o7": true
+            }
+          ]
+        },
+        {
+          "polytope_id": "KS_74_4_05",
+          "n_active_rays": 78,
+          "o7_count": 17,
+          "rigid_o7_count": 16,
+          "nonrigid_o7_count": 1,
+          "sole_mobile_o7": {
+            "ray": 97,
+            "point": [
+              1,
+              -1,
+              -1,
+              -1
+            ],
+            "braun": [
+              1,
+              0,
+              1
+            ]
+          },
+          "all_mobile_active_divisors_in_X": [
+            {
+              "ray": 97,
+              "point": [
+                1,
+                -1,
+                -1,
+                -1
+              ],
+              "braun": [
+                1,
+                0,
+                1
+              ],
+              "is_o7": true
+            }
+          ]
+        },
+        {
+          "polytope_id": "KS_74_4_28",
+          "n_active_rays": 78,
+          "o7_count": 17,
+          "rigid_o7_count": 16,
+          "nonrigid_o7_count": 1,
+          "sole_mobile_o7": {
+            "ray": 96,
+            "point": [
+              1,
+              -1,
+              -1,
+              -1
+            ],
+            "braun": [
+              1,
+              0,
+              1
+            ]
+          },
+          "all_mobile_active_divisors_in_X": [
+            {
+              "ray": 96,
+              "point": [
+                1,
+                -1,
+                -1,
+                -1
+              ],
+              "braun": [
+                1,
+                0,
+                1
+              ],
+              "is_o7": true
+            }
+          ]
+        },
+        {
+          "polytope_id": "KS_74_4_29",
+          "n_active_rays": 78,
+          "o7_count": 17,
+          "rigid_o7_count": 16,
+          "nonrigid_o7_count": 1,
+          "sole_mobile_o7": {
+            "ray": 96,
+            "point": [
+              1,
+              -1,
+              -1,
+              -1
+            ],
+            "braun": [
+              1,
+              0,
+              1
+            ]
+          },
+          "all_mobile_active_divisors_in_X": [
+            {
+              "ray": 96,
+              "point": [
+                1,
+                -1,
+                -1,
+                -1
+              ],
+              "braun": [
+                1,
+                0,
+                1
+              ],
+              "is_o7": true
+            }
+          ]
+        }
+      ],
+      "case_i_4_champions_k3_whitney_e3": [
+        {
+          "polytope_id": "KS_74_4_04",
+          "case_i_p2_ray": 11,
+          "case_i_p2_star": [
+            2,
+            5,
+            32
+          ],
+          "frst_seed": 0,
+          "sole_mobile_k3_ray": 99,
+          "sole_mobile_k3_point": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "k3_D3": -4,
+          "k3_c2_dot_D": 32,
+          "k3_chi": 28,
+          "k3_chi_h": "2",
+          "k3_meets_S": false,
+          "whitney_0805_1573_n_pp": -48,
+          "whitney_0805_1573_chi_o_8D": -1120,
+          "so8_chi_8D": 224,
+          "whitney_non_ample_base_locus_obstructed": true,
+          "e3_total": 58,
+          "so8_rigid_total_excl_S_and_K3": 15,
+          "e3_meeting_k3_count": 16,
+          "e3_meeting_any_o7_count": 58,
+          "e3_completely_o7_disjoint_count": 0,
+          "k3_linear_equiv_support_count": 65,
+          "k3_linear_equiv_contains_S": true,
+          "k3_linear_equiv_contains_all_meet_S": true,
+          "k3_linear_equiv_e3_overlap_count": 46
+        },
+        {
+          "polytope_id": "KS_74_4_05",
+          "case_i_p2_ray": 18,
+          "case_i_p2_star": [
+            4,
+            23,
+            24
+          ],
+          "frst_seed": 0,
+          "sole_mobile_k3_ray": 97,
+          "sole_mobile_k3_point": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "k3_D3": -4,
+          "k3_c2_dot_D": 32,
+          "k3_chi": 28,
+          "k3_chi_h": "2",
+          "k3_meets_S": false,
+          "whitney_0805_1573_n_pp": -48,
+          "whitney_0805_1573_chi_o_8D": -1120,
+          "so8_chi_8D": 224,
+          "whitney_non_ample_base_locus_obstructed": true,
+          "e3_total": 58,
+          "so8_rigid_total_excl_S_and_K3": 15,
+          "e3_meeting_k3_count": 18,
+          "e3_meeting_any_o7_count": 57,
+          "e3_completely_o7_disjoint_count": 1,
+          "k3_linear_equiv_support_count": 63,
+          "k3_linear_equiv_contains_S": true,
+          "k3_linear_equiv_contains_all_meet_S": true,
+          "k3_linear_equiv_e3_overlap_count": 44
+        },
+        {
+          "polytope_id": "KS_74_4_28",
+          "case_i_p2_ray": 69,
+          "case_i_p2_star": [
+            64,
+            70,
+            73
+          ],
+          "frst_seed": 0,
+          "sole_mobile_k3_ray": 96,
+          "sole_mobile_k3_point": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "k3_D3": -4,
+          "k3_c2_dot_D": 32,
+          "k3_chi": 28,
+          "k3_chi_h": "2",
+          "k3_meets_S": false,
+          "whitney_0805_1573_n_pp": -48,
+          "whitney_0805_1573_chi_o_8D": -1120,
+          "so8_chi_8D": 224,
+          "whitney_non_ample_base_locus_obstructed": true,
+          "e3_total": 58,
+          "so8_rigid_total_excl_S_and_K3": 15,
+          "e3_meeting_k3_count": 19,
+          "e3_meeting_any_o7_count": 57,
+          "e3_completely_o7_disjoint_count": 1,
+          "k3_linear_equiv_support_count": 62,
+          "k3_linear_equiv_contains_S": true,
+          "k3_linear_equiv_contains_all_meet_S": true,
+          "k3_linear_equiv_e3_overlap_count": 43
+        },
+        {
+          "polytope_id": "KS_74_4_29",
+          "case_i_p2_ray": 52,
+          "case_i_p2_star": [
+            28,
+            34,
+            77
+          ],
+          "frst_seed": 0,
+          "sole_mobile_k3_ray": 96,
+          "sole_mobile_k3_point": [
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "k3_D3": -5,
+          "k3_c2_dot_D": 34,
+          "k3_chi": 29,
+          "k3_chi_h": "2",
+          "k3_meets_S": false,
+          "whitney_0805_1573_n_pp": -60,
+          "whitney_0805_1573_chi_o_8D": -1448,
+          "so8_chi_8D": 232,
+          "whitney_non_ample_base_locus_obstructed": true,
+          "e3_total": 58,
+          "so8_rigid_total_excl_S_and_K3": 15,
+          "e3_meeting_k3_count": 19,
+          "e3_meeting_any_o7_count": 57,
+          "e3_completely_o7_disjoint_count": 1,
+          "k3_linear_equiv_support_count": 62,
+          "k3_linear_equiv_contains_S": true,
+          "k3_linear_equiv_contains_all_meet_S": true,
+          "k3_linear_equiv_e3_overlap_count": 43
+        }
+      ],
+      "summary": "Across all 5/5 B1b det=1 champions, 16/17 (12/13 on B1B_SEED_58_4) O7-planes are pure rigid h=(1,0,0) with zero deformation moduli, and the sole non-rigid O7 (D_K3 at (1,-1,-1,-1), h=(1,0,1)) is the unique mobile toric divisor in X. On all 4 Case I (74,4) champions, D_K3 is a blown-up K3 (D^3=-4/-5, c2.D=32/34, chi=28/29, chi_h=2), so |8 D_K3| fails ampleness (0805.1573v2 n_pp=-48/-60 < 0, chi_o=-1120/-1448 < 0) and linear deformations hit 43-46/58 rigid E3s. Pure Case I SU(7)xSO(3) (F=0) avoids deforming D_K3 cleanly, whereas Case I flavor-D7 (F=3) or geometric-regime D7 models on D_K3 carry an explicit open Blumenhagen-Moster-Plauschinn E3-D7 flux-cancellation obligation."
+    },
+    "P4": {
+      "probe": "P4",
+      "grade": "PASS_CONDITIONAL",
+      "all_5_champions_snf": [
+        {
+          "polytope_id": "B1B_SEED_58_4",
+          "h11": 58,
+          "h21": 4,
+          "dual_vertices_M_count": 8,
+          "snf_invariant_factors": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "mirror_lattice_index": 1,
+          "brauer_torsion_free": true
+        },
+        {
+          "polytope_id": "KS_74_4_04",
+          "h11": 74,
+          "h21": 4,
+          "dual_vertices_M_count": 7,
+          "snf_invariant_factors": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "mirror_lattice_index": 1,
+          "brauer_torsion_free": true
+        },
+        {
+          "polytope_id": "KS_74_4_05",
+          "h11": 74,
+          "h21": 4,
+          "dual_vertices_M_count": 7,
+          "snf_invariant_factors": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "mirror_lattice_index": 1,
+          "brauer_torsion_free": true
+        },
+        {
+          "polytope_id": "KS_74_4_28",
+          "h11": 74,
+          "h21": 4,
+          "dual_vertices_M_count": 8,
+          "snf_invariant_factors": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "mirror_lattice_index": 1,
+          "brauer_torsion_free": true
+        },
+        {
+          "polytope_id": "KS_74_4_29",
+          "h11": 74,
+          "h21": 4,
+          "dual_vertices_M_count": 8,
+          "snf_invariant_factors": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "mirror_lattice_index": 1,
+          "brauer_torsion_free": true
+        }
+      ],
+      "case_i_4_champions_fw_audit": [
+        {
+          "polytope_id": "KS_74_4_04",
+          "case_i_p2_ray": 11,
+          "mirror_lattice_index": 1,
+          "brauer_group_trivial": true,
+          "o7_count": 17,
+          "spin_o7_count": 0,
+          "nonspin_o7_count": 17,
+          "o7_fw_Bstar_pass_count": 17,
+          "e3_count": 58,
+          "spin_e3_count": 14,
+          "nonspin_e3_count": 44,
+          "e3_fw_Bstar_pass_count": 58,
+          "pure_case_i_zero_chiral_E3_D7_pairs": 928,
+          "vectorlike_E3_O7_zero_mode_lifting": "OPEN_CONDITIONAL"
+        },
+        {
+          "polytope_id": "KS_74_4_05",
+          "case_i_p2_ray": 18,
+          "mirror_lattice_index": 1,
+          "brauer_group_trivial": true,
+          "o7_count": 17,
+          "spin_o7_count": 1,
+          "nonspin_o7_count": 16,
+          "o7_fw_Bstar_pass_count": 17,
+          "e3_count": 58,
+          "spin_e3_count": 6,
+          "nonspin_e3_count": 52,
+          "e3_fw_Bstar_pass_count": 58,
+          "pure_case_i_zero_chiral_E3_D7_pairs": 928,
+          "vectorlike_E3_O7_zero_mode_lifting": "OPEN_CONDITIONAL"
+        },
+        {
+          "polytope_id": "KS_74_4_28",
+          "case_i_p2_ray": 69,
+          "mirror_lattice_index": 1,
+          "brauer_group_trivial": true,
+          "o7_count": 17,
+          "spin_o7_count": 0,
+          "nonspin_o7_count": 17,
+          "o7_fw_Bstar_pass_count": 17,
+          "e3_count": 58,
+          "spin_e3_count": 7,
+          "nonspin_e3_count": 51,
+          "e3_fw_Bstar_pass_count": 58,
+          "pure_case_i_zero_chiral_E3_D7_pairs": 928,
+          "vectorlike_E3_O7_zero_mode_lifting": "OPEN_CONDITIONAL"
+        },
+        {
+          "polytope_id": "KS_74_4_29",
+          "case_i_p2_ray": 52,
+          "mirror_lattice_index": 1,
+          "brauer_group_trivial": true,
+          "o7_count": 17,
+          "spin_o7_count": 1,
+          "nonspin_o7_count": 16,
+          "o7_fw_Bstar_pass_count": 17,
+          "e3_count": 58,
+          "spin_e3_count": 2,
+          "nonspin_e3_count": 56,
+          "e3_fw_Bstar_pass_count": 58,
+          "pure_case_i_zero_chiral_E3_D7_pairs": 928,
+          "vectorlike_E3_O7_zero_mode_lifting": "OPEN_CONDITIONAL"
+        }
+      ],
+      "totals": {
+        "o7_fw_pass": "68/68",
+        "e3_fw_pass": "232/232",
+        "zero_chiral_E3_D7_pairs_under_Fcal_zero": 3712
+      },
+      "surface_spin_classification": {
+        "F0": {
+          "c1_mod_2": "0 (2H1 + 2H2)",
+          "is_spin": true,
+          "fw_half_shift_needed": false
+        },
+        "P2_dP0": {
+          "c1_mod_2": "H (3H)",
+          "is_spin": false,
+          "fw_half_shift_needed": true
+        },
+        "dP1": {
+          "c1_mod_2": "H + E (3H - E)",
+          "is_spin": false,
+          "fw_half_shift_needed": true
+        }
+      },
+      "geometric_regime_magnetized_d7_status": "OPEN_CONDITIONAL_NON_AMPLE_K3_AND_E3_OVERLAP",
+      "summary": "All 5/5 B1b champions have exact SNF [1,1,1,1] (mirror_lattice_index=1, Br(X)=0), clearing the index-2 Brauer torsion caveat of B1. Under arXiv:2611.05480v1 B*=(1/2)[R], 68/68 O7-planes and 232/232 rigid E3-instantons across the 4 Case I (74,4) champions satisfy exact integral FW quantization (0 failures), giving Fcal_{D7_a} = Fcal_{E3} = 0 and I_{E3, D7_a} = 0 identically on all 3,712 pure Case I (E3, bulk-O7) pairs; vector-like E3-O7 zero-mode lifting and magnetized flavor/geometric D7s remain OPEN."
+    },
+    "P5": {
+      "probe": "P5",
+      "grade": "VERIFIED_PASS",
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "lean_file": "lean/B7FlavorD7Audit.lean",
+      "lean_sha256": "22b9395263a023a79f5e97a75378b768728fe15d2894dc0227d642700695b44f",
+      "pure_init_zero_imports": true,
+      "warnings_count": 0,
+      "forbidden_token_hits": 0,
+      "theorem_count": 24,
+      "axiom_free_theorem_count": 15,
+      "axioms_used_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_by_theorem": {
+        "B7FlavorD7Audit.thm01_p1a_f0_lefschetz_mod4_fail": [],
+        "B7FlavorD7Audit.thm02_p1b_case_i_lefschetz_all_four_champions": [],
+        "B7FlavorD7Audit.thm03_p1b_voxel_star_totals": [],
+        "B7FlavorD7Audit.thm04_p1b_case_i_su7_so3_bulk_debit": [],
+        "B7FlavorD7Audit.thm05_p1b_racetrack_tadpole_margins": [],
+        "B7FlavorD7Audit.thm06_p2a_dp0_case_ii_anomaly_identities": [
+          "Quot.sound",
+          "propext"
+        ],
+        "B7FlavorD7Audit.thm07_p2a_sym_dim_lower_bound": [
+          "Quot.sound",
+          "propext"
+        ],
+        "B7FlavorD7Audit.thm08_p2a_pure_d3_mod3_contradiction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "B7FlavorD7Audit.thm09_p2b_dp1_flavor_identity": [
+          "Quot.sound",
+          "propext"
+        ],
+        "B7FlavorD7Audit.thm10_p2b_dp1_pure_d3_impossible": [
+          "Quot.sound",
+          "propext"
+        ],
+        "B7FlavorD7Audit.thm11_p2c_f0_symmetric_exotic_lock": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "B7FlavorD7Audit.thm12_p2d_case_i_dp0_anomaly": [
+          "Quot.sound",
+          "propext"
+        ],
+        "B7FlavorD7Audit.thm13_p2d_so2_u5_f3_anomalies": [],
+        "B7FlavorD7Audit.thm14_p2d_so2_u5_f3_rpv_and_yukawa": [],
+        "B7FlavorD7Audit.thm15_p2d_case_i_dp1_and_f0_debit": [],
+        "B7FlavorD7Audit.thm16_p3_k3_o7_noether_and_chi": [],
+        "B7FlavorD7Audit.thm17_p3_whitney_nonample_obstruction_and_control": [],
+        "B7FlavorD7Audit.thm18_p3_rigid_o7_census": [],
+        "B7FlavorD7Audit.thm19_p4_surface_spin_parity": [],
+        "B7FlavorD7Audit.thm20_p4_fw_zero_chiral_pair_count": [],
+        "B7FlavorD7Audit.thm21_verdict_incomplete_precedence": [
+          "propext"
+        ],
+        "B7FlavorD7Audit.thm22_verdict_no_certified_without_rpv_tadpole": [
+          "propext"
+        ],
+        "B7FlavorD7Audit.thm23_verdict_observed_b7_outcome": [],
+        "B7FlavorD7Audit.thm24_verdict_all_four_classes_reachable": []
+      },
+      "mutations_tested": 10,
+      "mutations_rejected": 10,
+      "mutation_results": [
+        {
+          "mutation": "mut01_p1a_lefschetz_150_to_152",
+          "rejected": true,
+          "returncode": 1
+        },
+        {
+          "mutation": "mut02_p1b_case_i_sum_135_to_136",
+          "rejected": true,
+          "returncode": 1
+        },
+        {
+          "mutation": "mut03_p1b_bulk_debit_157_to_158",
+          "rejected": true,
+          "returncode": 1
+        },
+        {
+          "mutation": "mut04_p1b_racetrack_q38_sign_flip",
+          "rejected": true,
+          "returncode": 1
+        },
+        {
+          "mutation": "mut05_p2a_sym_dim_bound_6_to_7",
+          "rejected": true,
+          "returncode": 1
+        },
+        {
+          "mutation": "mut06_p2b_dp1_identity_16_to_15",
+          "rejected": true,
+          "returncode": 1
+        },
+        {
+          "mutation": "mut07_p2d_rpv_Q0_eq_0",
+          "rejected": true,
+          "returncode": 1
+        },
+        {
+          "mutation": "mut08_p3_whitney_chi_o_sign",
+          "rejected": true,
+          "returncode": 1
+        },
+        {
+          "mutation": "mut09_p4_fw_pair_count",
+          "rejected": true,
+          "returncode": 1
+        },
+        {
+          "mutation": "mut10_verdict_false_promotion",
+          "rejected": true,
+          "returncode": 1
+        }
+      ]
+    },
+    "P6": {
+      "probe": "P6",
+      "grade": "VERIFIED_PASS",
+      "design_gate_sha256": "425f5a9486ed82649b9a25e6e5c6fed08aa8e77653f00d777a92392bb01ad194",
+      "verdict_py_sha256": "4bb5efac95f98d589c5afd6c2b97f966ed64a3210b6d616e893ffaf57563fadf",
+      "zero_tracked_runs": true,
+      "remote_spend_usd": 0.0,
+      "git_less_mirror_safe": true
+    }
+  }
+}

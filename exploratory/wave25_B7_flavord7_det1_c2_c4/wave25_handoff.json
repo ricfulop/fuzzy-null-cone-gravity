@@ -1,0 +1,366 @@
+{
+  "schema_version": "wave25-B7-flavord7-det1-c2-c4-handoff-v1",
+  "lane": "B7-FlavorD7-C2C4",
+  "owner": "@pyrite",
+  "model_family": "gemini-4-neon-xhigh",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "design_gate_sha256": "425f5a9486ed82649b9a25e6e5c6fed08aa8e77653f00d777a92392bb01ad194",
+  "verdict_py_sha256": "4bb5efac95f98d589c5afd6c2b97f966ed64a3210b6d616e893ffaf57563fadf",
+  "results_json_sha256": "f0804addaa9d1cdefd9b74a0077ccf8cadc1fee3df2303294ed30b0117545d5f",
+  "lean_file_sha256": "22b9395263a023a79f5e97a75378b768728fe15d2894dc0227d642700695b44f",
+  "figure_arial_only": true,
+  "figure_pdf_fonts": [
+    "GOFYPY+Arial-BoldMT",
+    "GOFYPY+ArialMT"
+  ],
+  "verdict": "CONDITIONAL_CASE_I_OR_FLAVOR_D7_OPEN",
+  "probe_grades": {
+    "P1": "VERIFIED_PASS",
+    "P2": "PASS_CONDITIONAL",
+    "P3": "PASS_CONDITIONAL",
+    "P4": "PASS_CONDITIONAL",
+    "P5": "VERIFIED_PASS",
+    "P6": "VERIFIED_PASS"
+  },
+  "outcome_flags": {
+    "pins_and_quarantine_ok": true,
+    "case_i_survivor_found": true,
+    "local_flavor_d7_viable": false,
+    "geometric_d7_escape_open": false,
+    "rpv_and_tadpole_certified": false
+  },
+  "link3_full_pass_claimed": false,
+  "link4_gate5_claimed": false,
+  "remote_spend_usd": 0.0,
+  "tracked_runs_count": 0,
+  "key_metrics": {
+    "p1a_previously_marked_rays_tested": 20,
+    "p1a_previously_marked_case_i_survivors": 0,
+    "p1b_alternate_eq465_rays_total": 8,
+    "p1b_certified_case_i_p2_rays": 8,
+    "p1b_certified_case_i_champions": [
+      "KS_74_4_04",
+      "KS_74_4_05",
+      "KS_74_4_28",
+      "KS_74_4_29"
+    ],
+    "p1b_voxel_1375_star_totals": {
+      "P2": 99,
+      "dP1": 276,
+      "F0": 86
+    },
+    "p1b_case_i_L_all": 40,
+    "p1b_case_i_L_bulk_after_O7_S_debit": "157/4",
+    "p1b_case_i_SU7xSO3_total_debit_vs_L_all": "7/2",
+    "p1b_case_i_SU7xSO3_max_Q_PFV": "73/2",
+    "p2a_dp0_case_ii_scanned_pairs": 240,
+    "p2a_dp0_case_ii_sym_exotic_free_survivors": 0,
+    "p2b_dp1_case_ii_flavor_solutions_checked": 288,
+    "p2b_dp1_case_ii_viable_survivors": 0,
+    "p2c_f0_o7_disjoint_viable_survivors": 0,
+    "p2d_so2_u5_f3_rpv_Q0": 2,
+    "p3_mobile_o7_per_champion": 1,
+    "p3_rigid_o7_74_4_ratio": "16/17",
+    "p3_k3_whitney_n_pp_04_05_28": -48,
+    "p3_k3_whitney_chi_o_04_05_28": -1120,
+    "p3_k3_whitney_n_pp_29": -60,
+    "p3_k3_whitney_chi_o_29": -1448,
+    "p4_snf_all_5_champions_det1": true,
+    "p4_o7_fw_pass": "68/68",
+    "p4_e3_fw_pass": "232/232",
+    "p4_zero_chiral_E3_D7_bulk_pairs": 3712,
+    "p5_lean_theorem_count": 24,
+    "p5_lean_mutations_rejected": 10,
+    "p5_lean_mutations_tested": 10,
+    "p5_lean_warnings": 0
+  },
+  "certified_case_i_marks_summary": [
+    {
+      "polytope_id": "KS_74_4_05",
+      "ray": 18,
+      "point": [
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "star_verts": [
+        4,
+        23,
+        24
+      ],
+      "frst_seed": 0,
+      "frst_cones": 389,
+      "frst_vol": 488,
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "s_is_o7": true,
+      "o7_meeting_S": [],
+      "o3_on_S": 0,
+      "L_budget": "40",
+      "L_bulk_after_O7_S_debit": "157/4",
+      "sum_chi_O7": 128,
+      "N_O3": 32,
+      "e3_condenser_count": 58,
+      "so8_condenser_count": 15,
+      "b2_Q_min_native": "9",
+      "net_margin_SU7xSO3_exact_L_minus_7_2": "55/2"
+    },
+    {
+      "polytope_id": "KS_74_4_05",
+      "ray": 20,
+      "point": [
+        -1,
+        -1,
+        1,
+        3
+      ],
+      "star_verts": [
+        4,
+        26,
+        27
+      ],
+      "frst_seed": 0,
+      "frst_cones": 386,
+      "frst_vol": 488,
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "s_is_o7": true,
+      "o7_meeting_S": [],
+      "o3_on_S": 0,
+      "L_budget": "40",
+      "L_bulk_after_O7_S_debit": "157/4",
+      "sum_chi_O7": 129,
+      "N_O3": 31,
+      "e3_condenser_count": 58,
+      "so8_condenser_count": 15,
+      "b2_Q_min_native": "9",
+      "net_margin_SU7xSO3_exact_L_minus_7_2": "55/2"
+    },
+    {
+      "polytope_id": "KS_74_4_28",
+      "ray": 69,
+      "point": [
+        -1,
+        3,
+        1,
+        1
+      ],
+      "star_verts": [
+        64,
+        70,
+        73
+      ],
+      "frst_seed": 0,
+      "frst_cones": 378,
+      "frst_vol": 480,
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "s_is_o7": true,
+      "o7_meeting_S": [],
+      "o3_on_S": 0,
+      "L_budget": "40",
+      "L_bulk_after_O7_S_debit": "157/4",
+      "sum_chi_O7": 126,
+      "N_O3": 34,
+      "e3_condenser_count": 58,
+      "so8_condenser_count": 15,
+      "b2_Q_min_native": "12",
+      "net_margin_SU7xSO3_exact_L_minus_7_2": "49/2"
+    },
+    {
+      "polytope_id": "KS_74_4_04",
+      "ray": 11,
+      "point": [
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "star_verts": [
+        2,
+        5,
+        32
+      ],
+      "frst_seed": 0,
+      "frst_cones": 386,
+      "frst_vol": 504,
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "s_is_o7": true,
+      "o7_meeting_S": [],
+      "o3_on_S": 0,
+      "L_budget": "40",
+      "L_bulk_after_O7_S_debit": "157/4",
+      "sum_chi_O7": 135,
+      "N_O3": 25,
+      "e3_condenser_count": 58,
+      "so8_condenser_count": 15,
+      "b2_Q_min_native": "10",
+      "net_margin_SU7xSO3_exact_L_minus_7_2": "53/2"
+    },
+    {
+      "polytope_id": "KS_74_4_04",
+      "ray": 13,
+      "point": [
+        -1,
+        -1,
+        1,
+        3
+      ],
+      "star_verts": [
+        2,
+        7,
+        36
+      ],
+      "frst_seed": 0,
+      "frst_cones": 385,
+      "frst_vol": 504,
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "s_is_o7": true,
+      "o7_meeting_S": [],
+      "o3_on_S": 0,
+      "L_budget": "40",
+      "L_bulk_after_O7_S_debit": "157/4",
+      "sum_chi_O7": 133,
+      "N_O3": 27,
+      "e3_condenser_count": 58,
+      "so8_condenser_count": 15,
+      "b2_Q_min_native": "10",
+      "net_margin_SU7xSO3_exact_L_minus_7_2": "53/2"
+    },
+    {
+      "polytope_id": "KS_74_4_04",
+      "ray": 27,
+      "point": [
+        -1,
+        -1,
+        3,
+        3
+      ],
+      "star_verts": [
+        4,
+        33,
+        38
+      ],
+      "frst_seed": 0,
+      "frst_cones": 392,
+      "frst_vol": 504,
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "s_is_o7": true,
+      "o7_meeting_S": [],
+      "o3_on_S": 0,
+      "L_budget": "40",
+      "L_bulk_after_O7_S_debit": "157/4",
+      "sum_chi_O7": 124,
+      "N_O3": 36,
+      "e3_condenser_count": 58,
+      "so8_condenser_count": 15,
+      "b2_Q_min_native": "10",
+      "net_margin_SU7xSO3_exact_L_minus_7_2": "53/2"
+    },
+    {
+      "polytope_id": "KS_74_4_04",
+      "ray": 29,
+      "point": [
+        -1,
+        -1,
+        3,
+        5
+      ],
+      "star_verts": [
+        8,
+        35,
+        38
+      ],
+      "frst_seed": 0,
+      "frst_cones": 382,
+      "frst_vol": 504,
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "s_is_o7": true,
+      "o7_meeting_S": [],
+      "o3_on_S": 0,
+      "L_budget": "40",
+      "L_bulk_after_O7_S_debit": "157/4",
+      "sum_chi_O7": 133,
+      "N_O3": 27,
+      "e3_condenser_count": 58,
+      "so8_condenser_count": 15,
+      "b2_Q_min_native": "10",
+      "net_margin_SU7xSO3_exact_L_minus_7_2": "53/2"
+    },
+    {
+      "polytope_id": "KS_74_4_29",
+      "ray": 52,
+      "point": [
+        -1,
+        1,
+        1,
+        -1
+      ],
+      "star_verts": [
+        28,
+        34,
+        77
+      ],
+      "frst_seed": 0,
+      "frst_cones": 378,
+      "frst_vol": 480,
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "s_is_o7": true,
+      "o7_meeting_S": [],
+      "o3_on_S": 0,
+      "L_budget": "40",
+      "L_bulk_after_O7_S_debit": "157/4",
+      "sum_chi_O7": 124,
+      "N_O3": 36,
+      "e3_condenser_count": 58,
+      "so8_condenser_count": 15,
+      "b2_Q_min_native": null,
+      "net_margin_SU7xSO3_exact_L_minus_7_2": null
+    }
+  ],
+  "open_obligations": [
+    "Case I SU(7)xSO(3) symmetry breaking to SM and dim-4 RPV suppression",
+    "Global F=3 flavor-D7 flux & non-perturbative E3 up-type Yukawa 10*10*5 for Case I SO(2)xU(5)",
+    "Vector-like E3-O7 zero-mode lifting on the 16-19 E3s intersecting D_K3",
+    "Global Kahler moduli stabilization (C1 Hessian) and de Sitter uplift",
+    "Link 4 Gate 5 phenomenological observables (proton decay, short-range gravity, axiverse)"
+  ]
+}
