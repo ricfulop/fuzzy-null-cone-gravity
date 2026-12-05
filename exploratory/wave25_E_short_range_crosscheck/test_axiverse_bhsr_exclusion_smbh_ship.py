@@ -15,6 +15,8 @@ The binary64 tie window below the floor (calcite #4602, replayed at 687a062f by 
 1e15 - 1/16 - 1e-20 sits below the window, rounds to 1e15 - 1/8, and gives WITHIN_SCREEN at the ship, while 1e15 - 1/32 and
 1e15 - 1/16 + 1e-20 sit inside the window and give OPEN. The exact side gives WITHIN_SCREEN at all three.
 
+The halfway point itself, 1e15 - 1/16, is the tie (calcite #4852): it rounds to 1e15 and gives OPEN at the ship, while the exact side gives WITHIN_SCREEN. The intervals that touch it from below, [1e15 - 1/16 - 1e-20, 1e15 - 1/16], and from above, [1e15 - 1/16, 1e15 - 1/16 + 1e-20], give OPEN at the ship and WITHIN_SCREEN exactly. The interval [1e15 - 1/16, 1e15] straddles the floor and is OPEN on both sides. Swift-boron replayed all 12 cases at 687a062f and 9e75dfed, and they agree with calcite's claim.
+
 The strict xfails flip to XPASS when the exact rational direct check lands in AMD-09; unmark them then. Read-only; no runs,
 no spend.
 """
@@ -45,6 +47,7 @@ SMBH_FAR_ABOVE = Decimal("1000000000000001")  # 1e15 + 1 GeV
 TIE_BELOW = Decimal("999999999999999.93749999999999999999")  # 1e15 - 1/16 - 1e-20 GeV
 TIE_MID = Decimal("999999999999999.96875")  # 1e15 - 1/32 GeV
 TIE_ABOVE = Decimal("999999999999999.93750000000000000001")  # 1e15 - 1/16 + 1e-20 GeV
+TIE_HALF = Decimal("999999999999999.9375")  # 1e15 - 1/16 GeV: the binary64 halfway point (calcite #4852)
 SMBH_MASSES = [Decimal("2.6e-21"), Decimal("1e-18"), Decimal("9.6e-17")]  # eV: the two SMBH band edges and 1e-18
 GAP_EXCLUSION_EDGE = (
     "GAP (swift-krypton #3175): f = 2 f_CD(Cyg_X1_Cnsrv) - 1e-20 GeV lies below the exact exclusion edge, so it should be OPEN "
@@ -60,6 +63,15 @@ GAP_SMBH_WINDOW = (
     "GAP (calcite #4602, replayed by swift-boron): f = 1e15 - 1/32 GeV and 1e15 - 1/16 + 1e-20 GeV lie inside the binary64 tie "
     "window [1e15 - 1/16, 1e15), so both round to 1e15 and the ship returns OPEN; the exact side is WITHIN_SCREEN (below the "
     "floor, outside the stellar band)"
+)
+GAP_HALFWAY_SINGLETON = (
+    "GAP (calcite #4852): f = 1e15 - 1/16 GeV is the binary64 halfway point; it rounds to 1e15 and the ship returns OPEN, "
+    "while the exact side is WITHIN_SCREEN (below the floor, outside the stellar band)"
+)
+GAP_HALFWAY_INTERVALS = (
+    "GAP (calcite #4852): the intervals [1e15 - 1/16 - 1e-20, 1e15 - 1/16] and [1e15 - 1/16, 1e15 - 1/16 + 1e-20] lie below "
+    "the floor, so the exact side is WITHIN_SCREEN; the ship takes binary64 bounds whose upper ends round to 1e15, so it "
+    "returns OPEN"
 )
 
 
@@ -81,6 +93,10 @@ def raw_status(clf, f, m):
     return ship_result(clf, f, m)["raw_7887dd4_status"]
 
 
+def ship_interval_status(clf, lo, hi, m):
+    return clf.classify_axiverse_bhsr(m, m, lo, hi, scope_verified=True)["raw_7887dd4_status"]
+
+
 def test_the_exclusion_points_differ_by_exactly_2e_minus_20():
     with decimal.localcontext() as ctx:
         ctx.prec = 60
@@ -99,6 +115,7 @@ def test_the_tie_points_are_where_the_window_says():
         assert SMBH_FLOOR - Decimal("0.0625") - TIE_BELOW == Decimal("1e-20")
         assert SMBH_FLOOR - Decimal("0.0625") + Decimal("1e-20") == TIE_ABOVE
         assert SMBH_FLOOR - Decimal("0.03125") == TIE_MID
+        assert SMBH_FLOOR - Decimal("0.0625") == TIE_HALF
 
 
 def test_each_edge_pair_rounds_to_one_binary64_value():
@@ -109,7 +126,7 @@ def test_each_edge_pair_rounds_to_one_binary64_value():
 def test_the_tie_window_points_round_to_one_binary64_pattern():
     # Below the window: 1e15 - 1/8. Inside the window (tie-to-even at 1e15 - 1/16 goes to 1e15): 1e15.
     assert float(TIE_BELOW) == 1e15 - 0.125
-    assert float(TIE_MID) == float(TIE_ABOVE) == 1e15
+    assert float(TIE_HALF) == float(TIE_MID) == float(TIE_ABOVE) == 1e15
 
 
 def test_just_above_the_exclusion_edge_is_excluded_at_the_ship(clf):
@@ -153,3 +170,27 @@ def test_just_below_the_tie_window_is_within_screen_at_the_ship(clf, m):
 @pytest.mark.parametrize("m", SMBH_MASSES, ids=[str(m) for m in SMBH_MASSES])
 def test_gap_exact_point_inside_the_tie_window_is_within_screen(clf, m, f):
     assert raw_status(clf, f, m) == "WITHIN_SCREEN"
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_HALFWAY_SINGLETON)
+@pytest.mark.parametrize("m", SMBH_MASSES, ids=[str(m) for m in SMBH_MASSES])
+def test_gap_the_halfway_point_is_within_screen(clf, m):
+    assert raw_status(clf, TIE_HALF, m) == "WITHIN_SCREEN"
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_HALFWAY_INTERVALS)
+@pytest.mark.parametrize("m", SMBH_MASSES, ids=[str(m) for m in SMBH_MASSES])
+def test_gap_the_interval_below_the_halfway_point_is_within_screen(clf, m):
+    assert ship_interval_status(clf, TIE_BELOW, TIE_HALF, m) == "WITHIN_SCREEN"
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_HALFWAY_INTERVALS)
+@pytest.mark.parametrize("m", SMBH_MASSES, ids=[str(m) for m in SMBH_MASSES])
+def test_gap_the_interval_above_the_halfway_point_is_within_screen(clf, m):
+    assert ship_interval_status(clf, TIE_HALF, TIE_ABOVE, m) == "WITHIN_SCREEN"
+
+
+@pytest.mark.parametrize("m", SMBH_MASSES, ids=[str(m) for m in SMBH_MASSES])
+def test_the_interval_from_the_halfway_point_to_the_floor_is_open_at_both_sides(clf, m):
+    # The interval straddles the floor, so the exact side is OPEN; the ship's binary64 bounds also give OPEN.
+    assert ship_interval_status(clf, TIE_HALF, SMBH_FLOOR, m) == "OPEN"
