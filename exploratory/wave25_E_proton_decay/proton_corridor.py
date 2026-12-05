@@ -1,4 +1,4 @@
-"""Reproducible two-channel proton partial-lifetime filter."""
+"""Reproducible p -> antinu K+ M02 survival sub-gate."""
 
 from __future__ import annotations
 
@@ -35,110 +35,124 @@ def load_gate(path: Path = GATE_PATH) -> dict[str, Any]:
     return gate
 
 
-def classify_partial_lifetime(
-    channel: str, lifetime_years: float, gate: dict[str, Any]
+def classify_interval(
+    lower_years: float, upper_years: float, gate: dict[str, Any]
 ) -> dict[str, str]:
-    """Compare one predicted partial lifetime with frozen current and future limits."""
-    if channel not in gate["current_90cl_partial_lifetime_lower_limits_years"]:
-        raise ValueError(f"unsupported channel: {channel}")
-    if not isinstance(lifetime_years, (int, float)) or not math.isfinite(lifetime_years):
-        raise ValueError("partial lifetime must be a finite number")
-    if lifetime_years <= 0:
-        raise ValueError("partial lifetime must be positive")
+    """Classify a full predicted lifetime interval against frozen references."""
+    values = (lower_years, upper_years)
+    if any(not isinstance(value, (int, float)) or not math.isfinite(value) for value in values):
+        raise ValueError("partial-lifetime endpoints must be finite numbers")
+    if lower_years <= 0 or upper_years <= 0 or lower_years > upper_years:
+        raise ValueError("partial-lifetime interval must be positive and ordered")
 
-    current = gate["current_90cl_partial_lifetime_lower_limits_years"][channel]
-    hk = gate["future_90cl_reference_sensitivities"][
-        "hyper_k_10y_1tank_1_9_mton_year"
-    ][f"{channel}_years"]
-    dune_range: list[float] | None = None
-    if channel == "p_to_nu_bar_K_plus":
-        dune_range = gate["future_90cl_reference_sensitivities"][
-            "dune_400_kton_year_full_simulation_p_to_nu_bar_K_plus_years_range"
-        ]
+    current = gate["current_90cl_partial_lifetime_lower_limit_years"]
+    future = gate["future_90cl_reference_sensitivities"]
+    hk = future["hyper_k_10y_1tank_1_9_mton_year_partial_lifetime_years"]
+    dune_lo, dune_hi = future[
+        "dune_400_kton_year_full_simulation_partial_lifetime_years_range"
+    ]
 
-    result = {
-        "current": (
-            "EXCLUDED_BY_CURRENT_LIMIT"
-            if lifetime_years < current
-            else "SURVIVES_CURRENT_LIMIT"
-        ),
-        "hyper_k_10y": (
-            "BELOW_HYPER_K_10Y_REFERENCE"
-            if lifetime_years < hk
-            else "AT_OR_ABOVE_HYPER_K_10Y_REFERENCE"
-        ),
-    }
-    if dune_range is not None:
-        if lifetime_years < dune_range[0]:
-            dune_status = "BELOW_DUNE_FULL_SIMULATION_RANGE"
-        elif lifetime_years < dune_range[1]:
-            dune_status = "WITHIN_DUNE_FULL_SIMULATION_RANGE"
-        else:
-            dune_status = "AT_OR_ABOVE_DUNE_FULL_SIMULATION_RANGE"
-        result["dune_400_kton_year"] = dune_status
+    if upper_years <= current:
+        current_status = "FAIL_CURRENT_LIMIT"
+    elif lower_years > current:
+        current_status = "PASS_CURRENT_LIMIT"
     else:
-        result["dune_400_kton_year"] = "OPEN_NO_QUANTITATIVE_REFERENCE"
-    return result
+        current_status = "HOLD_CURRENT_LIMIT"
 
+    if upper_years < hk:
+        hk_status = "BELOW_HYPER_K_REFERENCE"
+    elif lower_years >= hk:
+        hk_status = "AT_OR_ABOVE_HYPER_K_REFERENCE"
+    else:
+        hk_status = "CROSSES_HYPER_K_REFERENCE"
 
-def classify_model(
-    partial_lifetimes_years: dict[str, float], gate: dict[str, Any]
-) -> dict[str, dict[str, str]]:
-    expected_channels = set(
-        gate["current_90cl_partial_lifetime_lower_limits_years"]
-    )
-    if set(partial_lifetimes_years) != expected_channels:
-        raise ValueError("provide exactly the two frozen channel predictions")
+    if upper_years < dune_lo:
+        dune_status = "BELOW_DUNE_FULL_SIMULATION_RANGE"
+    elif lower_years >= dune_hi:
+        dune_status = "AT_OR_ABOVE_DUNE_FULL_SIMULATION_RANGE"
+    else:
+        dune_status = "CROSSES_OR_LIES_WITHIN_DUNE_FULL_SIMULATION_RANGE"
+
     return {
-        channel: classify_partial_lifetime(channel, lifetime, gate)
-        for channel, lifetime in partial_lifetimes_years.items()
+        "current_limit": current_status,
+        "hyper_k_10y_reference": hk_status,
+        "dune_400_kton_year_full_simulation": dune_status,
+        "full_m02_c4": "NOT_ASSESSED_BY_THIS_SUBGATE",
     }
+
+
+def partial_width_interval_GeV(
+    lower_lifetime_years: float, upper_lifetime_years: float, gate: dict[str, Any]
+) -> list[float]:
+    """Convert a lifetime interval to the corresponding positive partial-width interval."""
+    if lower_lifetime_years <= 0 or upper_lifetime_years <= 0:
+        raise ValueError("partial lifetimes must be positive")
+    if lower_lifetime_years > upper_lifetime_years:
+        raise ValueError("partial-lifetime interval must be ordered")
+    conversion = gate["rate_conversion"]
+    seconds_per_year = conversion["seconds_per_julian_year"]
+    hbar = conversion["hbar_GeV_seconds"]
+    return [
+        hbar / (upper_lifetime_years * seconds_per_year),
+        hbar / (lower_lifetime_years * seconds_per_year),
+    ]
 
 
 def build_handoff(gate: dict[str, Any]) -> dict[str, Any]:
-    current = gate["current_90cl_partial_lifetime_lower_limits_years"]
-    hk = gate["future_90cl_reference_sensitivities"][
-        "hyper_k_10y_1tank_1_9_mton_year"
+    current = gate["current_90cl_partial_lifetime_lower_limit_years"]
+    future = gate["future_90cl_reference_sensitivities"]
+    hk = future["hyper_k_10y_1tank_1_9_mton_year_partial_lifetime_years"]
+    dune_range = future[
+        "dune_400_kton_year_full_simulation_partial_lifetime_years_range"
     ]
-    dune_full = gate["future_90cl_reference_sensitivities"][
-        "dune_400_kton_year_full_simulation_p_to_nu_bar_K_plus_years_range"
-    ]
-    dune_simple = gate["future_90cl_reference_sensitivities"][
-        "dune_400_kton_year_background_free_approx_p_to_nu_bar_K_plus_years"
+    dune_simple = future[
+        "dune_400_kton_year_background_free_partial_lifetime_years"
     ]
     controls = {
-        item["name"]: classify_model(item["input_partial_lifetime_years"], gate)
+        item["name"]: {
+            "classification": classify_interval(
+                *item["partial_lifetime_interval_years"], gate
+            ),
+            "partial_width_interval_GeV": partial_width_interval_GeV(
+                *item["partial_lifetime_interval_years"], gate
+            ),
+        }
         for item in gate["frozen_reachability_controls"]
     }
+    limit_width = partial_width_interval_GeV(current, current, gate)[0]
     return {
-        "schema": "wave25.proton_decay_handoff.v1",
-        "verdict": "LINK4_TWO_CHANNEL_FILTER_READY",
-        "scope": "partial_lifetimes_only_no_model_prediction_or_C4_verdict",
-        "current_90cl_partial_lifetime_lower_limits_years": current,
-        "hyper_k_10y_reference_sensitivities_years": {
-            "p_to_e_plus_pi0": hk["p_to_e_plus_pi0_years"],
-            "p_to_nu_bar_K_plus": hk["p_to_nu_bar_K_plus_years"],
+        "schema": "wave25.proton_decay_e1b_handoff.v2",
+        "verdict": "E1B_K_NU_SURVIVAL_SUBGATE_READY",
+        "scope": "dimension5_triplet_dressed_plus_RPV_p_to_nu_bar_K_plus; no_model_rate_computed",
+        "current_90cl_partial_lifetime_lower_limit_years": current,
+        "future_90cl_reference_sensitivities_years": {
+            "hyper_k_10y_1tank_1_9_mton_year": hk,
+            "dune_400_kton_year_full_simulation_range": dune_range,
+            "dune_400_kton_year_background_free_estimate": dune_simple,
         },
-        "dune_400_kton_year_p_to_nu_bar_K_plus_full_simulation_range_years": dune_full,
-        "dune_400_kton_year_p_to_nu_bar_K_plus_background_free_estimate_years": dune_simple,
         "future_to_current_sensitivity_multipliers": {
-            "hyper_k_p_to_e_plus_pi0": round(
-                hk["p_to_e_plus_pi0_years"] / current["p_to_e_plus_pi0"], 12
-            ),
-            "hyper_k_p_to_nu_bar_K_plus": round(
-                hk["p_to_nu_bar_K_plus_years"] / current["p_to_nu_bar_K_plus"], 12
-            ),
-            "dune_full_simulation_p_to_nu_bar_K_plus": [
-                round(dune_full[0] / current["p_to_nu_bar_K_plus"], 12),
-                round(dune_full[1] / current["p_to_nu_bar_K_plus"], 12),
+            "hyper_k": round(hk / current, 12),
+            "dune_full_simulation_range": [
+                round(dune_range[0] / current, 12),
+                round(dune_range[1] / current, 12),
             ],
-            "dune_background_free_p_to_nu_bar_K_plus": round(
-                dune_simple / current["p_to_nu_bar_K_plus"], 12
-            ),
+            "dune_background_free_estimate": round(dune_simple / current, 12),
+        },
+        "current_limit_partial_width_GeV_upper_bound": limit_width,
+        "future_reference_partial_width_GeV_upper_bounds": {
+            "hyper_k": partial_width_interval_GeV(hk, hk, gate)[0],
+            "dune_full_simulation_range": [
+                partial_width_interval_GeV(dune_range[1], dune_range[1], gate)[0],
+                partial_width_interval_GeV(dune_range[0], dune_range[0], gate)[0],
+            ],
+            "dune_background_free_estimate": partial_width_interval_GeV(
+                dune_simple, dune_simple, gate
+            )[0],
         },
         "reachability_controls": controls,
-        "c4_verdict": "NOT_ASSESSED",
-        "projected_limits_are_current_exclusions": False,
+        "full_m02_c4_verdict": "NOT_ASSESSED",
+        "paired_p_to_e_plus_pi0_gate_owner": "E1a",
+        "projected_sensitivities_are_current_exclusions": False,
     }
 
 

@@ -1,9 +1,11 @@
 id	choice	reason
-D01	Use partial lifetime tau/B for channel-by-channel comparison	This matches the experimental limit convention and avoids mixing total lifetime with a branching fraction.
-D02	Keep current limits separate from future sensitivities	Projected sensitivity is not an existing exclusion.
-D03	Use Hyper-K 10-year one-tank 1.9 Mton-year references	This gives a stated exposure and channel-specific reference from the design report.
-D04	Represent DUNE p-to-nu-bar-K-plus full-simulation result as a range	The TDR reports dependence on energy smearing; the simplified background-free estimate remains separately labeled.
-D05	Leave DUNE p-to-e-plus-pi-zero quantitative threshold open	The DUNE TDR calls that study less advanced than its kaon analysis.
-D06	Do not infer UV decay rates from a compactification label	The filter needs a computed partial lifetime for each channel.
-D07	Do not claim tier A, tier B, C4 or derived Gate 5 status	This lane supplies detector corridors only, without a vacuum or amplitude calculation.
-D08	Do not run a parameter sweep or remote job	All required numbers are published inputs and deterministic ratios.
+D01	Narrow to E1b p-to-nu-bar-K-plus	Director steer #42 assigns p-to-e-plus-pi-zero rates to E1a and dimension-5 triplet-dressed plus RPV p-to-nu-bar-K-plus to E1b.
+D02	Preserve the earlier broad gate under a distinct filename	The steer arrived after the broad gate was frozen but before any sweep; retaining it makes the scope amendment auditable.
+D03	Compare partial lifetimes tau/B	This matches the experimental limit convention and does not confuse total lifetime with branching fraction.
+D04	Represent model predictions as full partial-lifetime intervals	Uncertainties in matching, dressing, running, and hadronic inputs must remain visible at the survival decision.
+D05	Require lower-envelope strict excess for a subgate current pass	This follows the conservative envelope rule required for M02 proton safety.
+D06	Use Hyper-K 10-year one-tank 1.9 Mton-year reference	This fixes the exposure and channel-specific projected limit from the design report.
+D07	Keep DUNE full-simulation range separate from the simplified estimate	The TDR reports dependence on energy smearing; the background-free estimate is optimistic and separately labeled.
+D08	Convert lifetimes to partial widths with a Julian year and stated hbar	This makes the experimental lifetime threshold usable as a rate-level input while exposing the constants.
+D09	Keep full M02 C4 verdict unreachable in this lane	The paired e-plus-pi-zero, all-operator, two-loop unification, and Higgs gates remain mandatory.
+D10	Do not run a sweep or remote job	This work only maps published thresholds and deterministic conversions; no model-rate inputs exist.
