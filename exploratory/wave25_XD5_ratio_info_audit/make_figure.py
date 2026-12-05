@@ -96,23 +96,25 @@ def build_figure(results: dict[str, Any]) -> tuple[Path, Path]:
         ws = [float(Fraction(r["cosine_width"])) for r in sub]
         n_t2 = [r["t2_n_floor_chi2_pinsker"] for r in sub]
         n_bh = [r["sharper_n_floor_maxkl_bh"] for r in sub]
-        ax2.loglog(ws, n_t2, color=col, lw=1.8, marker="o", ms=4.5, label=f"eps={m_str} (T2 chi2/Pinsker)")
-        ax2.loglog(ws, n_bh, color=col, lw=1.3, ls="--", marker="x", ms=4.5)
+        n_aff = [r["sharper_n_floor_bhattacharyya_affinity"] for r in sub]
+        ax2.loglog(ws, n_t2, color=col, lw=1.8, marker="o", ms=4.2, label=f"eps={m_str} (T2 chi2/Pinsker)")
+        ax2.loglog(ws, n_bh, color=col, lw=1.1, ls=":", alpha=0.85)
+        ax2.loglog(ws, n_aff, color=col, lw=1.35, ls="--", marker="x", ms=4.4)
 
-    # Dummy legend handle for dashed sharpened curve
-    ax2.loglog([], [], color=C_SLATE, lw=1.3, ls="--", marker="x", ms=4.5, label="Exact max-KL + BH (>= 2.05x sharper)")
+    ax2.loglog([], [], color=C_SLATE, lw=1.1, ls=":", label="Exact max-KL + BH (2.05x sharper)")
+    ax2.loglog([], [], color=C_SLATE, lw=1.35, ls="--", marker="x", ms=4.4, label="Bhattacharyya affinity (4.10x sharper)")
     ax2.axhline(1e11, color=C_SLATE, ls=":", lw=1.2)
-    ax2.text(1.95, 1.45e11, "10^11 draw gate", ha="right", fontsize=7.4, color=C_SLATE, fontweight="bold")
+    ax2.text(1.95, 1.55e11, "10^11 draw gate", ha="right", fontsize=7.4, color=C_SLATE, fontweight="bold")
 
-    ax2.set_title("B. T2 D5 Conditional Info Floors: T2 vs 2.05x Sharper KL+BH", fontweight="bold")
+    ax2.set_title("B. T2 Info Floors: T2 vs 2.05x KL+BH vs 4.10x Affinity", fontweight="bold")
     ax2.set_xlabel("Cosine window width w")
     ax2.set_ylabel("Required conditional draws lower bound n_min")
     ax2.set_xticks([0.125, 0.25, 0.5, 1.0, 2.0])
     ax2.set_xticklabels(["1/8", "1/4", "1/2", "1", "2"])
     ax2.set_xlim(0.105, 2.35)
-    ax2.set_ylim(1.5, 8e12)
+    ax2.set_ylim(0.8, 1.2e13)
     ax2.grid(True, which="both", alpha=0.22, lw=0.6)
-    ax2.legend(loc="lower left", frameon=True, framealpha=0.95, fontsize=7.0)
+    ax2.legend(loc="lower left", frameon=True, framealpha=0.95, fontsize=6.7)
 
     fig.tight_layout(pad=1.2)
     fig.savefig(png_path, dpi=300)

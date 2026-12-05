@@ -176,11 +176,16 @@ def run_full_audit(gate_path: Path = GATE_PATH, write_figure: bool = True) -> tu
                 "t2_20_sharp_controls_verified": p3["t2_20_sharp_controls_verified"],
                 "independent_500_chi2_verified": p3["independent_500_chi2_verified"],
                 "independent_500_maxkl_verified": p3["independent_500_maxkl_verified"],
+                "independent_500_bc_verified": p3["independent_500_bc_verified"],
                 "max_kl_over_half_chi2_bound": round(p3["max_kl_over_half_chi2_bound"], 12),
                 "min_sharpening_factor_maxkl_bh": p3["min_sharpening_factor_kl_bh"],
                 "max_sharpening_factor_maxkl_bh": p3["max_sharpening_factor_kl_bh"],
+                "min_sharpening_factor_affinity": p3["min_sharpening_factor_affinity"],
+                "max_sharpening_factor_affinity": p3["max_sharpening_factor_affinity"],
                 "stress_row_t2_floor": stress_row["t2_n_floor_chi2_pinsker"],
                 "stress_row_sharper_maxkl_bh_floor": stress_row["sharper_n_floor_maxkl_bh"],
+                "stress_row_sharper_binary_dp_floor": stress_row["sharper_n_floor_maxkl_binary_dp"],
+                "stress_row_sharper_affinity_floor": stress_row["sharper_n_floor_bhattacharyya_affinity"],
                 "bool_width_leak_reproduced": p3["adversarial_fuzz"]["chi_square_cap_bool_width"].startswith("RETURNED:"),
                 "negative_mass_leak_reproduced": p3["adversarial_fuzz"]["mixture_negative_mass"].startswith("RETURNED:"),
             },
@@ -200,7 +205,8 @@ def run_full_audit(gate_path: Path = GATE_PATH, write_figure: bool = True) -> tu
         "recommendation": (
             "CONFIRM_BOTH_D5_CERTIFICATES_WITH_MINOR_HARDENING: "
             "T1_ADJACENT_RATIO_DP_EXACT_ON_628_OF_628_CASES_AND_LEAN_CERTIFIED_(FIX_1BIN_MARGINAL_BOX); "
-            "T2_INFO_BOUND_EXACT_AND_SOUND_ON_20_ROWS_AND_1012_MIXTURES_(EXACT_MAX_KL_PLUS_BH_SHARPENS_BY_2.05x; "
+            "T2_INFO_BOUND_EXACT_AND_SOUND_ON_20_ROWS_AND_1012_MIXTURES_(SHARPENING_LADDER: "
+            "2.05x_MAX_KL_BH / 3.27x_BINARY_DP / 4.10x_BHATTACHARYYA_AFFINITY_CERTIFIED_IN_LEAN; "
             "HARDEN_BOOL_AND_MIXTURE_MASS_GUARDS_AND_STRICT_JSON); KEEP_PHYSICAL_IKKT_OPEN"
         ),
         "physical_ikkt_status": "OPEN",

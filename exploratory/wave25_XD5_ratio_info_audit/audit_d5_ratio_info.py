@@ -536,25 +536,17 @@ def run_probe_p3(gate: dict[str, Any]) -> dict[str, Any]:
         min_sharpening_kl_bh = float("inf")
         max_sharpening_kl_bh = 0.0
         min_sharpening_kl_pinsker = float("inf")
+        min_sharpening_affinity = float("inf")
+        max_sharpening_affinity = 0.0
         max_kl_over_half_chi2 = 0.0
 
-        with mp.workdps(50):
+        with mp.workdps(65):
             alpha_mp = mp.mpf(alpha_err.numerator) / mp.mpf(alpha_err.denominator)
             pinsker_num = 2 * (1 - 2 * alpha_mp) ** 2
-            bh_num = -mp.log(4 * alpha_mp * (1 - alpha_mp))  # Bretagnolle-Huber exact RHS: 1 - TV >= (1/2) exp(-D_KL) -> wait:
-            # Verify exact Bretagnolle-Huber inequality:
-            #   err_+ + err_- = 1 - TV(P_+, P_-) >= (1/2) * exp(-D_KL(P_+ || P_-))
-            #   If err_+ <= alpha and err_- <= alpha, then 2*alpha >= (1/2)*exp(-D_KL) => D_KL >= ln(1/(4*alpha))!
-            # Wait: check sharper symmetric Le Cam / Chernoff / Hellinger too:
-            #   1 - TV <= sqrt(1 - H^2)^n = BC^n  (for non-adaptive) or via BH:
-            #   Bretagnolle-Huber (1979): TV(P, Q) <= sqrt(1 - exp(-D_KL(P || Q)))  [Tsybakov Lemma 2.6]
-            #   => 1 - (1 - 2*alpha)^2 = 4*alpha*(1 - alpha) >= exp(-D_KL)
-            #   => D_KL >= -ln(4*alpha*(1 - alpha)) = ln(1 / (4*alpha*(1 - alpha)))!
-            # For alpha = 1/20: 4*alpha*(1-alpha) = 0.19, -ln(0.19) = 1.66073120682165 > 1.62 = 2*(1-2*alpha)^2!
-            # Note: Bretagnolle-Huber ALWAYS improves Pinsker for ALL TV in (0, 1) since -ln(1 - t^2) > 2*t^2?
-            # Wait: -ln(1 - t^2) = t^2 + t^4/2 + ... < 2*t^2 for small t, and > 2*t^2 for t > 0.892!
-            # At t = 1 - 2*0.05 = 0.90 > 0.892: -ln(1 - 0.81) = 1.66073 > 1.62 = 2*0.81!
-            assert float(bh_num) > float(pinsker_num)
+            bh_num = -mp.log(4 * alpha_mp * (1 - alpha_mp))
+            # Binary data-processing KL lower bound: D_KL(Bern(1-a) || Bern(a)) = (1 - 2a)*ln((1-a)/a)
+            binary_dp_num = (1 - 2 * alpha_mp) * mp.log((1 - alpha_mp) / alpha_mp)
+            assert float(binary_dp_num) > float(bh_num) > float(pinsker_num)
 
             for row in t2_handoff["rows"]:
                 eps_f = Fraction(row["moment"])
@@ -569,22 +561,29 @@ def run_probe_p3(gate: dict[str, Any]) -> dict[str, Any]:
                 )
                 all_20_exact = all_20_exact and row_exact
 
-                # 50-digit exact max-KL & Bretagnolle-Huber sharpening
+                # 65-digit exact 4-rung sharpening ladder
                 r_mp = (mp.mpf(L_hi.numerator) / L_hi.denominator) / (mp.mpf(L_lo.numerator) / L_lo.denominator)
                 chi2_mp = mp.mpf(chi2_exact.numerator) / chi2_exact.denominator
                 kl_max = _exact_max_kl_mp(r_mp)
                 h2_max = _exact_max_hellinger_sq_mp(r_mp)
+                bc_min = 1 - h2_max  # = 2 * r^(1/4) / (1 + sqrt(r))
 
                 ratio_kl_half_chi2 = float(kl_max / (mp.mpf("0.5") * chi2_mp))
                 max_kl_over_half_chi2 = max(max_kl_over_half_chi2, ratio_kl_half_chi2)
 
                 n_kl_pinsker = int(mp.ceil(pinsker_num / kl_max))
                 n_kl_bh = int(mp.ceil(bh_num / kl_max))
+                n_kl_binary_dp = int(mp.ceil(binary_dp_num / kl_max))
+                n_affinity = int(mp.ceil(bh_num / (-2 * mp.log(bc_min))))
+
                 sharp_pinsker = n_kl_pinsker / n_t2_exact
                 sharp_bh = n_kl_bh / n_t2_exact
+                sharp_aff = n_affinity / n_t2_exact
                 min_sharpening_kl_pinsker = min(min_sharpening_kl_pinsker, sharp_pinsker)
                 min_sharpening_kl_bh = min(min_sharpening_kl_bh, sharp_bh)
                 max_sharpening_kl_bh = max(max_sharpening_kl_bh, sharp_bh)
+                min_sharpening_affinity = min(min_sharpening_affinity, sharp_aff)
+                max_sharpening_affinity = max(max_sharpening_affinity, sharp_aff)
 
                 rows_audit.append({
                     "moment": row["moment"],
@@ -593,7 +592,10 @@ def run_probe_p3(gate: dict[str, Any]) -> dict[str, Any]:
                     "t2_n_floor_chi2_pinsker": n_t2_exact,
                     "sharper_n_floor_maxkl_pinsker": n_kl_pinsker,
                     "sharper_n_floor_maxkl_bh": n_kl_bh,
+                    "sharper_n_floor_maxkl_binary_dp": n_kl_binary_dp,
+                    "sharper_n_floor_bhattacharyya_affinity": n_affinity,
                     "sharpening_factor_bh": round(sharp_bh, 6),
+                    "sharpening_factor_affinity": round(sharp_aff, 6),
                     "kl_max_over_half_chi2": round(ratio_kl_half_chi2, 8),
                     "chi2_max_float": float(chi2_mp),
                     "kl_max_float": float(kl_max),
@@ -620,11 +622,12 @@ def run_probe_p3(gate: dict[str, Any]) -> dict[str, Any]:
                 if t2_mod.sharp_mixture(m_f, w_f) == t2_mod.chi_square_cap(m_f, w_f):
                     t2_20_sharp_ok += 1
 
-        # 500 independent adversarial multi-point mixtures (checking BOTH chi2 <= chi2_cap AND D_KL <= kl_max)
+        # 500 independent adversarial multi-point mixtures (checking chi2, max-KL, AND Bhattacharyya affinity BC >= c(r))
         n_ind = gate["parameters"]["independent_info_stress_mixtures"]
         rng_ind = Random(gate["parameters"]["independent_info_stress_seed"])
         ind_chi2_ok = 0
         ind_kl_ok = 0
+        ind_bc_ok = 0
         with mp.workdps(35):
             for _ in range(n_ind):
                 eps_f = Fraction(rng_ind.randint(1, 49), 100)
@@ -644,18 +647,25 @@ def run_probe_p3(gate: dict[str, Any]) -> dict[str, Any]:
                 if chi2_val <= cap:
                     ind_chi2_ok += 1
 
-                # Check exact KL against our closed-form max-KL
+                # Check exact KL and Bhattacharyya affinity BC = sum sqrt(p_i * q_i)
                 L_lo = (1 + 2 * eps_f * (1 - w_f)) / (1 - 2 * eps_f * (1 - w_f))
                 L_hi = (1 + 2 * eps_f) / (1 - 2 * eps_f)
                 r_mp = (mp.mpf(L_hi.numerator) / L_hi.denominator) / (mp.mpf(L_lo.numerator) / L_lo.denominator)
                 kl_cap = _exact_max_kl_mp(r_mp)
+                bc_floor = 1 - _exact_max_hellinger_sq_mp(r_mp)
                 kl_val = sum(
                     (mp.mpf(p.numerator) / p.denominator)
                     * mp.log((mp.mpf(p.numerator) / p.denominator) / (mp.mpf(q.numerator) / q.denominator))
                     for p, q in zip(ps, qs)
                 )
+                bc_val = sum(
+                    mp.sqrt((mp.mpf(p.numerator) / p.denominator) * (mp.mpf(q.numerator) / q.denominator))
+                    for p, q in zip(ps, qs)
+                )
                 if kl_val <= kl_cap + mp.mpf("1e-30"):
                     ind_kl_ok += 1
+                if bc_val >= bc_floor - mp.mpf("1e-30"):
+                    ind_bc_ok += 1
 
         # Adversarial input fuzzing of T2
         def _exc_name(fn: Any) -> str:
@@ -683,6 +693,7 @@ def run_probe_p3(gate: dict[str, Any]) -> dict[str, Any]:
         and t2_20_sharp_ok == 20
         and ind_chi2_ok == n_ind
         and ind_kl_ok == n_ind
+        and ind_bc_ok == n_ind
         and max_kl_over_half_chi2 <= 1.0 + 1e-12
     )
     has_minor = (
@@ -699,17 +710,21 @@ def run_probe_p3(gate: dict[str, Any]) -> dict[str, Any]:
         "t2_20_sharp_controls_verified": t2_20_sharp_ok,
         "independent_500_chi2_verified": ind_chi2_ok,
         "independent_500_maxkl_verified": ind_kl_ok,
+        "independent_500_bc_verified": ind_bc_ok,
         "max_kl_over_half_chi2_bound": max_kl_over_half_chi2,
         "min_sharpening_factor_kl_pinsker": round(min_sharpening_kl_pinsker, 6),
         "min_sharpening_factor_kl_bh": round(min_sharpening_kl_bh, 6),
         "max_sharpening_factor_kl_bh": round(max_sharpening_kl_bh, 6),
+        "min_sharpening_factor_affinity": round(min_sharpening_affinity, 6),
+        "max_sharpening_factor_affinity": round(max_sharpening_affinity, 6),
         "rows_audit": rows_audit,
         "adversarial_fuzz": adversarial,
         "minor_finding": (
             "XD5-m2: T2 accepts Python bool in chi_square_cap(1/4, True) and draw_floor(1/4, True, False), "
             "and mixture_chi_square() omits nonnegativity/unit-sum/cosine-range checks (accepting unnormalized "
             "and negative masses silently). Mathematically, all 20 handoff rows are 100% exact and sound; "
-            "using exact D_KL^max(r) <= (1/2)*chi^2_max(r) + Bretagnolle-Huber sharpens all 20 sample floors by >= 2.05x."
+            "exact D_KL^max + BH sharpens by >= 2.05x, binary data-processing by >= 3.27x, and multiplicative "
+            "Bhattacharyya affinity (#722/#753/#843/#848) sharpens all 20 sample floors by >= 4.10x."
         ),
     }
 

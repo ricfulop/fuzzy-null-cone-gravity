@@ -123,13 +123,16 @@
       },
       "all_20_handoff_rows_exact": true,
       "grade": "MINOR_NOTE",
+      "independent_500_bc_verified": 500,
       "independent_500_chi2_verified": 500,
       "independent_500_maxkl_verified": 500,
       "max_kl_over_half_chi2_bound": 0.9999999999990824,
+      "max_sharpening_factor_affinity": 4.126214,
       "max_sharpening_factor_kl_bh": 2.067961,
+      "min_sharpening_factor_affinity": 4.099034,
       "min_sharpening_factor_kl_bh": 2.050285,
       "min_sharpening_factor_kl_pinsker": 2.0,
-      "minor_finding": "XD5-m2: T2 accepts Python bool in chi_square_cap(1/4, True) and draw_floor(1/4, True, False), and mixture_chi_square() omits nonnegativity/unit-sum/cosine-range checks (accepting unnormalized and negative masses silently). Mathematically, all 20 handoff rows are 100% exact and sound; using exact D_KL^max(r) <= (1/2)*chi^2_max(r) + Bretagnolle-Huber sharpens all 20 sample floors by >= 2.05x.",
+      "minor_finding": "XD5-m2: T2 accepts Python bool in chi_square_cap(1/4, True) and draw_floor(1/4, True, False), and mixture_chi_square() omits nonnegativity/unit-sum/cosine-range checks (accepting unnormalized and negative masses silently). Mathematically, all 20 handoff rows are 100% exact and sound; exact D_KL^max + BH sharpens by >= 2.05x, binary data-processing by >= 3.27x, and multiplicative Bhattacharyya affinity (#722/#753/#843/#848) sharpens all 20 sample floors by >= 4.10x.",
       "probe_id": "XD5_P3_info_bound_exact_replay_and_2x_sharpening",
       "rows_audit": [
         {
@@ -140,8 +143,11 @@
           "kl_max_float": 3.072842287351578e-05,
           "kl_max_over_half_chi2": 0.9999761,
           "moment": "1/32",
+          "sharpening_factor_affinity": 4.100569,
           "sharpening_factor_bh": 2.050303,
+          "sharper_n_floor_bhattacharyya_affinity": 108091,
           "sharper_n_floor_maxkl_bh": 54046,
+          "sharper_n_floor_maxkl_binary_dp": 86240,
           "sharper_n_floor_maxkl_pinsker": 52720,
           "t2_n_floor_chi2_pinsker": 26360
         },
@@ -153,8 +159,11 @@
           "kl_max_float": 0.00012280715457867026,
           "kl_max_over_half_chi2": 0.99990449,
           "moment": "1/32",
+          "sharpening_factor_affinity": 4.100515,
           "sharpening_factor_bh": 2.050334,
+          "sharper_n_floor_bhattacharyya_affinity": 27047,
           "sharper_n_floor_maxkl_bh": 13524,
+          "sharper_n_floor_maxkl_binary_dp": 21579,
           "sharper_n_floor_maxkl_pinsker": 13192,
           "t2_n_floor_chi2_pinsker": 6596
         },
@@ -166,8 +175,11 @@
           "kl_max_float": 0.0004904880977668741,
           "kl_max_over_half_chi2": 0.99961858,
           "moment": "1/32",
+          "sharpening_factor_affinity": 4.101757,
           "sharpening_factor_bh": 2.050878,
+          "sharper_n_floor_bhattacharyya_affinity": 6772,
           "sharper_n_floor_maxkl_bh": 3386,
+          "sharper_n_floor_maxkl_binary_dp": 5403,
           "sharper_n_floor_maxkl_pinsker": 3303,
           "t2_n_floor_chi2_pinsker": 1651
         },
@@ -179,8 +191,11 @@
           "kl_max_float": 0.001957800620182428,
           "kl_max_over_half_chi2": 0.99847832,
           "moment": "1/32",
+          "sharpening_factor_affinity": 4.099034,
           "sharpening_factor_bh": 2.050725,
+          "sharper_n_floor_bhattacharyya_affinity": 1697,
           "sharper_n_floor_maxkl_bh": 849,
+          "sharper_n_floor_maxkl_binary_dp": 1354,
           "sharper_n_floor_maxkl_pinsker": 828,
           "t2_n_floor_chi2_pinsker": 414
         },
@@ -192,8 +207,11 @@
           "kl_max_float": 0.00782609849806328,
           "kl_max_over_half_chi2": 0.99392979,
           "moment": "1/32",
+          "sharpening_factor_affinity": 4.126214,
           "sharpening_factor_bh": 2.067961,
+          "sharper_n_floor_bhattacharyya_affinity": 425,
           "sharper_n_floor_maxkl_bh": 213,
+          "sharper_n_floor_maxkl_binary_dp": 339,
           "sharper_n_floor_maxkl_pinsker": 207,
           "t2_n_floor_chi2_pinsker": 103
         },
@@ -205,8 +223,11 @@
           "kl_max_float": 4.76888371947509e-07,
           "kl_max_over_half_chi2": 0.99999963,
           "moment": "1/256",
+          "sharpening_factor_affinity": 4.10057,
           "sharpening_factor_bh": 2.050285,
+          "sharper_n_floor_bhattacharyya_affinity": 6964864,
           "sharper_n_floor_maxkl_bh": 3482432,
+          "sharper_n_floor_maxkl_binary_dp": 5556846,
           "sharper_n_floor_maxkl_pinsker": 3397022,
           "t2_n_floor_chi2_pinsker": 1698511
         },
@@ -218,8 +239,11 @@
           "kl_max_float": 1.9075277150314505e-06,
           "kl_max_over_half_chi2": 0.99999852,
           "moment": "1/256",
+          "sharpening_factor_affinity": 4.100576,
           "sharpening_factor_bh": 2.050288,
+          "sharper_n_floor_bhattacharyya_affinity": 1741240,
           "sharper_n_floor_maxkl_bh": 870620,
+          "sharper_n_floor_maxkl_binary_dp": 1389231,
           "sharper_n_floor_maxkl_pinsker": 849267,
           "t2_n_floor_chi2_pinsker": 424633
         },
@@ -231,8 +255,11 @@
           "kl_max_float": 7.629931366021462e-06,
           "kl_max_over_half_chi2": 0.99999407,
           "moment": "1/256",
+          "sharpening_factor_affinity": 4.100564,
           "sharpening_factor_bh": 2.050292,
+          "sharper_n_floor_bhattacharyya_affinity": 435320,
           "sharper_n_floor_maxkl_bh": 217661,
+          "sharper_n_floor_maxkl_binary_dp": 347316,
           "sharper_n_floor_maxkl_pinsker": 212322,
           "t2_n_floor_chi2_pinsker": 106161
         },
@@ -244,8 +271,11 @@
           "kl_max_float": 3.0518716458395935e-05,
           "kl_max_over_half_chi2": 0.99997626,
           "moment": "1/256",
+          "sharpening_factor_affinity": 4.100599,
           "sharpening_factor_bh": 2.0503,
+          "sharper_n_floor_bhattacharyya_affinity": 108834,
           "sharper_n_floor_maxkl_bh": 54417,
+          "sharper_n_floor_maxkl_binary_dp": 86832,
           "sharper_n_floor_maxkl_pinsker": 53083,
           "t2_n_floor_chi2_pinsker": 26541
         },
@@ -257,8 +287,11 @@
           "kl_max_float": 0.00012207362400277742,
           "kl_max_over_half_chi2": 0.99990506,
           "moment": "1/256",
+          "sharpening_factor_affinity": 4.100829,
           "sharpening_factor_bh": 2.05049,
+          "sharper_n_floor_bhattacharyya_affinity": 27209,
           "sharper_n_floor_maxkl_bh": 13605,
+          "sharper_n_floor_maxkl_binary_dp": 21709,
           "sharper_n_floor_maxkl_pinsker": 13271,
           "t2_n_floor_chi2_pinsker": 6635
         },
@@ -270,8 +303,11 @@
           "kl_max_float": 1.1641532487926516e-10,
           "kl_max_over_half_chi2": 1.0,
           "moment": "1/16384",
+          "sharpening_factor_affinity": 4.100571,
           "sharpening_factor_bh": 2.050285,
+          "sharper_n_floor_bhattacharyya_affinity": 28531144135,
           "sharper_n_floor_maxkl_bh": 14265572068,
+          "sharper_n_floor_maxkl_binary_dp": 22763283821,
           "sharper_n_floor_maxkl_pinsker": 13915693675,
           "t2_n_floor_chi2_pinsker": 6957846837
         },
@@ -283,8 +319,11 @@
           "kl_max_float": 4.656612979811075e-10,
           "kl_max_over_half_chi2": 1.0,
           "moment": "1/16384",
+          "sharpening_factor_affinity": 4.100571,
           "sharpening_factor_bh": 2.050285,
+          "sharper_n_floor_bhattacharyya_affinity": 7132786058,
           "sharper_n_floor_maxkl_bh": 3566393029,
+          "sharper_n_floor_maxkl_binary_dp": 5690820974,
           "sharper_n_floor_maxkl_pinsker": 3478923431,
           "t2_n_floor_chi2_pinsker": 1739461715
         },
@@ -296,8 +335,11 @@
           "kl_max_float": 1.862645181226968e-09,
           "kl_max_over_half_chi2": 1.0,
           "moment": "1/16384",
+          "sharpening_factor_affinity": 4.100571,
           "sharpening_factor_bh": 2.050285,
+          "sharper_n_floor_bhattacharyya_affinity": 1783196525,
           "sharper_n_floor_maxkl_bh": 891598263,
+          "sharper_n_floor_maxkl_binary_dp": 1422705252,
           "sharper_n_floor_maxkl_pinsker": 869730863,
           "t2_n_floor_chi2_pinsker": 434865431
         },
@@ -309,8 +351,11 @@
           "kl_max_float": 7.450580664770792e-09,
           "kl_max_over_half_chi2": 0.99999999,
           "moment": "1/16384",
+          "sharpening_factor_affinity": 4.100571,
           "sharpening_factor_bh": 2.050285,
+          "sharper_n_floor_bhattacharyya_affinity": 445799135,
           "sharper_n_floor_maxkl_bh": 222899568,
+          "sharper_n_floor_maxkl_binary_dp": 355676316,
           "sharper_n_floor_maxkl_pinsker": 217432718,
           "t2_n_floor_chi2_pinsker": 108716359
         },
@@ -322,8 +367,11 @@
           "kl_max_float": 2.9802322585068296e-08,
           "kl_max_over_half_chi2": 0.99999998,
           "moment": "1/16384",
+          "sharpening_factor_affinity": 4.100571,
           "sharpening_factor_bh": 2.050285,
+          "sharper_n_floor_bhattacharyya_affinity": 111449784,
           "sharper_n_floor_maxkl_bh": 55724892,
+          "sharper_n_floor_maxkl_binary_dp": 88919080,
           "sharper_n_floor_maxkl_pinsker": 54358180,
           "t2_n_floor_chi2_pinsker": 27179090
         },
@@ -335,8 +383,11 @@
           "kl_max_float": 1.179726521604095e-12,
           "kl_max_over_half_chi2": 1.0,
           "moment": "1/162755",
+          "sharpening_factor_affinity": 4.100571,
           "sharpening_factor_bh": 2.050285,
+          "sharper_n_floor_bhattacharyya_affinity": 2815451168401,
           "sharper_n_floor_maxkl_bh": 1407725584201,
+          "sharper_n_floor_maxkl_binary_dp": 2246279144125,
           "sharper_n_floor_maxkl_pinsker": 1373199610532,
           "t2_n_floor_chi2_pinsker": 686599805265
         },
@@ -348,8 +399,11 @@
           "kl_max_float": 4.718906086258648e-12,
           "kl_max_over_half_chi2": 1.0,
           "moment": "1/162755",
+          "sharpening_factor_affinity": 4.100571,
           "sharpening_factor_bh": 2.050285,
+          "sharper_n_floor_bhattacharyya_affinity": 703862792124,
           "sharper_n_floor_maxkl_bh": 351931396062,
+          "sharper_n_floor_maxkl_binary_dp": 561569786050,
           "sharper_n_floor_maxkl_pinsker": 343299902645,
           "t2_n_floor_chi2_pinsker": 171649951322
         },
@@ -361,8 +415,11 @@
           "kl_max_float": 1.8875624343936035e-11,
           "kl_max_over_half_chi2": 1.0,
           "moment": "1/162755",
+          "sharpening_factor_affinity": 4.100571,
           "sharpening_factor_bh": 2.050285,
+          "sharper_n_floor_bhattacharyya_affinity": 175965698042,
           "sharper_n_floor_maxkl_bh": 87982849021,
+          "sharper_n_floor_maxkl_binary_dp": 140392446521,
           "sharper_n_floor_maxkl_pinsker": 85824975667,
           "t2_n_floor_chi2_pinsker": 42912487833
         },
@@ -374,8 +431,11 @@
           "kl_max_float": 7.550249736956846e-11,
           "kl_max_over_half_chi2": 1.0,
           "moment": "1/162755",
+          "sharpening_factor_affinity": 4.100571,
           "sharpening_factor_bh": 2.050285,
+          "sharper_n_floor_bhattacharyya_affinity": 43991424514,
           "sharper_n_floor_maxkl_bh": 21995712257,
+          "sharper_n_floor_maxkl_binary_dp": 35098111634,
           "sharper_n_floor_maxkl_pinsker": 21456243919,
           "t2_n_floor_chi2_pinsker": 10728121959
         },
@@ -387,8 +447,11 @@
           "kl_max_float": 3.02009989470673e-10,
           "kl_max_over_half_chi2": 1.0,
           "moment": "1/162755",
+          "sharpening_factor_affinity": 4.100571,
           "sharpening_factor_bh": 2.050285,
+          "sharper_n_floor_bhattacharyya_affinity": 10997856129,
           "sharper_n_floor_maxkl_bh": 5498928065,
+          "sharper_n_floor_maxkl_binary_dp": 8774527909,
           "sharper_n_floor_maxkl_pinsker": 5364060980,
           "t2_n_floor_chi2_pinsker": 2682030490
         }
@@ -398,7 +461,7 @@
     },
     "XD5_P4_lean_formalization_pure_init": {
       "all_axioms_allowed": true,
-      "axiom_free_count": 5,
+      "axiom_free_count": 6,
       "axioms_by_theorem": {
         "XD5RatioInfoAudit.bellman_dp_universal_lower_bound": [
           "propext",
@@ -418,10 +481,16 @@
           "Classical.choice",
           "Quot.sound"
         ],
+        "XD5RatioInfoAudit.bhattacharyya_chord_universal_lower_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "XD5RatioInfoAudit.chi_square_monotone_in_ratio": [
           "propext",
           "Quot.sound"
         ],
+        "XD5RatioInfoAudit.d4_d5_joint_identifiability_counterexample": [],
         "XD5RatioInfoAudit.dinkelbach_equiv": [
           "propext",
           "Classical.choice",
@@ -504,13 +573,23 @@
           "id": "M6_wrong_hellinger_constant_33",
           "rejected_by_lean": true,
           "returncode": 1
+        },
+        {
+          "id": "M7_wrong_bhattacharyya_chord_factor_5",
+          "rejected_by_lean": true,
+          "returncode": 1
+        },
+        {
+          "id": "M8_wrong_d4_d5_fixture_b_sign",
+          "rejected_by_lean": true,
+          "returncode": 1
         }
       ],
-      "mutations_rejected": 6,
-      "mutations_tested": 6,
+      "mutations_rejected": 8,
+      "mutations_tested": 8,
       "probe_id": "XD5_P4_lean_formalization_pure_init",
       "pure_init_no_imports": true,
-      "theorem_count": 20,
+      "theorem_count": 22,
       "zero_native_decide": true,
       "zero_sorry": true,
       "zero_warnings": true

@@ -46,6 +46,16 @@ MUTATIONS: list[tuple[str, str, str]] = [
         "32 * (s * s * s * s) ≤ (s + 1) * (s + 1)",
         "33 * (s * s * s * s) ≤ (s + 1) * (s + 1)",
     ),
+    (
+        "M7_wrong_bhattacharyya_chord_factor_5",
+        "4 * h * H * (W * S) ≤ (h + H) * (h + H) * (R * R) :=",
+        "5 * h * H * (W * S) ≤ (h + H) * (h + H) * (R * R) :=",
+    ),
+    (
+        "M8_wrong_d4_d5_fixture_b_sign",
+        "((-1) * 2 - 1 : Int) = -3 ∧",
+        "((-1) * 2 - 1 : Int) = 3 ∧",
+    ),
 ]
 
 
@@ -129,7 +139,7 @@ def verify_lean(lean_path: Path = LEAN_FILE, run_mutations: bool = True) -> dict
         and not has_sorry
         and not has_native_decide
         and not has_warning
-        and len(axioms_map) == 20
+        and len(axioms_map) == 22
         and not disallowed
         and all_mut_rejected
     )

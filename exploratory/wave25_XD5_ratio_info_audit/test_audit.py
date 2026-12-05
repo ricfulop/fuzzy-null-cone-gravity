@@ -152,15 +152,25 @@ def test_t2_info_exact_rows_and_2x_sharpening():
     assert p3["t2_20_sharp_controls_verified"] == 20
     assert p3["independent_500_chi2_verified"] == 500
     assert p3["independent_500_maxkl_verified"] == 500
+    assert p3["independent_500_bc_verified"] == 500
     assert p3["max_kl_over_half_chi2_bound"] <= 1.0
     assert p3["min_sharpening_factor_kl_bh"] > 2.05
-    # Verify stress row sharpening (> 1.4 trillion draws vs 686.6 billion)
-    stress = [r for r in p3["rows_audit"] if r["moment"] == "1/162755" and r["cosine_width"] == "1/8"][0]
-    assert stress["t2_n_floor_chi2_pinsker"] == 686599805265
-    assert stress["sharper_n_floor_maxkl_bh"] > 1_400_000_000_000
+    assert p3["min_sharpening_factor_affinity"] > 4.09
+    # Verify complete 4-rung stress row ladder (eps=1/162755, w=1/8 and w=2)
+    stress_18 = [r for r in p3["rows_audit"] if r["moment"] == "1/162755" and r["cosine_width"] == "1/8"][0]
+    assert stress_18["sharpening_factor_affinity"] > 4.10
+    assert stress_18["t2_n_floor_chi2_pinsker"] == 686599805265
+    assert stress_18["sharper_n_floor_maxkl_bh"] == 1407725584201
+    assert stress_18["sharper_n_floor_maxkl_binary_dp"] == 2246279144125
+    assert stress_18["sharper_n_floor_bhattacharyya_affinity"] == 2815451168401
+    stress_2 = [r for r in p3["rows_audit"] if r["moment"] == "1/162755" and r["cosine_width"] == "2"][0]
+    assert stress_2["t2_n_floor_chi2_pinsker"] == 2682030490
+    assert stress_2["sharper_n_floor_maxkl_bh"] == 5498928065
+    assert stress_2["sharper_n_floor_maxkl_binary_dp"] == 8774527909
+    assert stress_2["sharper_n_floor_bhattacharyya_affinity"] == 10997856129
 
 
-def test_lean_pure_init_20_theorems_and_6_live_mutations():
+def test_lean_pure_init_22_theorems_and_8_live_mutations():
     p4 = lmod.verify_lean(run_mutations=True)
     assert p4["grade"] == "PASS"
     assert p4["compile_ok"] is True
@@ -168,11 +178,11 @@ def test_lean_pure_init_20_theorems_and_6_live_mutations():
     assert p4["zero_sorry"] is True
     assert p4["zero_native_decide"] is True
     assert p4["zero_warnings"] is True
-    assert p4["theorem_count"] == 20
-    assert p4["axiom_free_count"] == 5
+    assert p4["theorem_count"] == 22
+    assert p4["axiom_free_count"] == 6
     assert p4["all_axioms_allowed"] is True
-    assert p4["mutations_tested"] == 6
-    assert p4["mutations_rejected"] == 6
+    assert p4["mutations_tested"] == 8
+    assert p4["mutations_rejected"] == 8
 
 
 def test_figure_300dpi_and_pdffonts_arial_only():
@@ -212,5 +222,7 @@ def test_report_md_structure_and_honest_open_limits():
     assert "3337997" in text
     assert "0ee249f" in text
     assert "686,599,805,265" in text
+    assert "2,815,451,168,401" in text
+    assert "10,997,856,129" in text
     headings = [ln.strip() for ln in text.splitlines() if ln.startswith("## ")]
     assert headings and headings[-1] == "## Honest Open Limits"

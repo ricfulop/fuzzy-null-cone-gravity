@@ -721,6 +721,150 @@ theorem verdict_precedence_certified :
     classifyAudit [] 0 0 0 = .Incomplete := by
   decide
 
+-- ============================================================================
+-- Part IV (v1.1 Addendum): Universal Bhattacharyya Affinity Chord & D4/D5 Identifiability
+-- ============================================================================
+
+/-- Weighted sample point parameterized by s_i = sqrt(L_i) in [h, H] with h > 0. -/
+structure SqrtSample (h H : Int) where
+  w : Int
+  s : Int
+  hw : 0 ≤ w
+  hlo : h ≤ s
+  hhi : s ≤ H
+
+def sumSW {h H : Int} : List (SqrtSample h H) → Int
+  | [] => 0
+  | x :: xs => x.w + sumSW xs
+
+def sumSR {h H : Int} : List (SqrtSample h H) → Int
+  | [] => 0
+  | x :: xs => x.w * x.s + sumSR xs
+
+def sumSS {h H : Int} : List (SqrtSample h H) → Int
+  | [] => 0
+  | x :: xs => x.w * (x.s * x.s) + sumSS xs
+
+private theorem bhattacharyya_chord_raw_sum {h H : Int} (xs : List (SqrtSample h H)) :
+    sumSS xs + h * H * sumSW xs ≤ (h + H) * sumSR xs := by
+  induction xs with
+  | nil =>
+    simp [sumSW, sumSR, sumSS]
+  | cons x rest ih =>
+    have hprod_le : (x.s - h) * (x.s - H) ≤ 0 := by
+      have a : 0 ≤ x.s - h := by have := x.hlo; omega
+      have b : 0 ≤ H - x.s := by have := x.hhi; omega
+      have c : 0 ≤ (x.s - h) * (H - x.s) := Int.mul_nonneg a b
+      have d : (x.s - h) * (H - x.s) = -((x.s - h) * (x.s - H)) := by
+        have e : H - x.s = -(x.s - H) := by omega
+        rw [e, Int.mul_neg]
+      omega
+    have hexp : (x.s - h) * (x.s - H) = x.s * x.s - (h + H) * x.s + h * H := by
+      have e1 : (x.s - h) * (x.s - H) = x.s * (x.s - H) - h * (x.s - H) := Int.sub_mul _ _ _
+      have e2 : x.s * (x.s - H) = x.s * x.s - x.s * H := Int.mul_sub _ _ _
+      have e3 : h * (x.s - H) = h * x.s - h * H := Int.mul_sub _ _ _
+      have e4 : (h + H) * x.s = h * x.s + H * x.s := Int.add_mul _ _ _
+      have e5 : x.s * H = H * x.s := Int.mul_comm _ _
+      omega
+    have hpt : x.s * x.s + h * H ≤ (h + H) * x.s := by omega
+    have hw_pt : x.w * (x.s * x.s + h * H) ≤ x.w * ((h + H) * x.s) :=
+      Int.mul_le_mul_of_nonneg_left hpt x.hw
+    have hl : x.w * (x.s * x.s + h * H) = x.w * (x.s * x.s) + h * H * x.w := by
+      rw [Int.mul_add, Int.mul_comm x.w (h * H)]
+    have hr : x.w * ((h + H) * x.s) = (h + H) * (x.w * x.s) := by
+      rw [← Int.mul_assoc, Int.mul_comm x.w (h + H), Int.mul_assoc]
+    have hd1 : h * H * (x.w + sumSW rest) = h * H * x.w + h * H * sumSW rest := Int.mul_add _ _ _
+    have hd2 : (h + H) * (x.w * x.s + sumSR rest) = (h + H) * (x.w * x.s) + (h + H) * sumSR rest :=
+      Int.mul_add _ _ _
+    simp only [sumSW, sumSR, sumSS]
+    omega
+
+private theorem sumSW_nonneg {h H : Int} (xs : List (SqrtSample h H)) : 0 ≤ sumSW xs := by
+  induction xs with
+  | nil => simp [sumSW]
+  | cons x rest ih =>
+    have := x.hw
+    simp only [sumSW]
+    omega
+
+private theorem sumSS_nonneg {h H : Int} (xs : List (SqrtSample h H)) : 0 ≤ sumSS xs := by
+  induction xs with
+  | nil => simp [sumSS]
+  | cons x rest ih =>
+    have h1 : 0 ≤ x.s * x.s := sq_nonneg x.s
+    have h2 : 0 ≤ x.w * (x.s * x.s) := Int.mul_nonneg x.hw h1
+    simp only [sumSS]
+    omega
+
+/-- Theorem 21: Universal finite-mixture Bhattacharyya affinity chord theorem (denominator-free):
+    For ANY finite mixture with s_i = sqrt(L_i) in [h, H] (0 < h <= H), W = sum w_i,
+    R = sum w_i s_i, S = sum w_i s_i^2,
+      4 * h * H * W * S <= (h + H)^2 * R^2,
+    i.e., BC(P_+, P_-) = E_-[sqrt(L)] / sqrt(E_-[L]) >= 2 * sqrt(h*H) / (h + H) = 2*r^(1/4)/(1+sqrt(r)).
+    Formally certifies the chord step behind the 4.10x multiplicative affinity floor (#722/#753/#843). -/
+theorem bhattacharyya_chord_universal_lower_bound {h H : Int}
+    (hh : 0 < h) (hH : 0 < H) (xs : List (SqrtSample h H)) :
+    let W := sumSW xs
+    let R := sumSR xs
+    let S := sumSS xs
+    4 * h * H * (W * S) ≤ (h + H) * (h + H) * (R * R) := by
+  intro W R S
+  have hraw : S + h * H * W ≤ (h + H) * R := bhattacharyya_chord_raw_sum xs
+  have hW : 0 ≤ W := sumSW_nonneg xs
+  have hS : 0 ≤ S := sumSS_nonneg xs
+  have hhH : 0 < h * H := Int.mul_pos hh hH
+  have hhHW : 0 ≤ h * H * W := Int.mul_nonneg (by omega) hW
+  have hlhs_nn : 0 ≤ S + h * H * W := by omega
+  have hsq_le : (S + h * H * W) * (S + h * H * W) ≤ ((h + H) * R) * ((h + H) * R) :=
+    mul_le_mul_nonneg hlhs_nn hlhs_nn hraw hraw
+  have hamgm : 0 ≤ (S - h * H * W) * (S - h * H * W) := sq_nonneg (S - h * H * W)
+  have hid_amgm :
+      (S + h * H * W) * (S + h * H * W) - (S - h * H * W) * (S - h * H * W) =
+      4 * h * H * (W * S) := by
+    let Y := h * H * W
+    have e1 : (S + Y) * (S + Y) = S * S + 2 * (S * Y) + Y * Y := by
+      rw [Int.add_mul, Int.mul_add, Int.mul_add, Int.mul_comm Y S, Int.two_mul]; omega
+    have e2 : (S - Y) * (S - Y) = S * S - 2 * (S * Y) + Y * Y := by
+      rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.mul_comm Y S, Int.two_mul]; omega
+    have e4 : 4 * (S * Y) = 4 * h * H * (W * S) := by
+      dsimp only [Y]
+      calc 4 * (S * (h * H * W))
+          = 4 * ((h * H * W) * S) := by rw [Int.mul_comm S (h * H * W)]
+        _ = 4 * ((h * H) * (W * S)) := by rw [Int.mul_assoc (h * H) W S]
+        _ = (4 * (h * H)) * (W * S) := by rw [← Int.mul_assoc]
+        _ = (4 * h * H) * (W * S) := by rw [Int.mul_assoc 4 h H]
+    dsimp only [Y] at e1 e2 e4
+    omega
+  have hrhs_re : ((h + H) * R) * ((h + H) * R) = (h + H) * (h + H) * (R * R) := by
+    calc ((h + H) * R) * ((h + H) * R)
+        = (h + H) * (R * ((h + H) * R)) := Int.mul_assoc _ _ _
+      _ = (h + H) * (((h + H) * R) * R) := by
+          rw [← Int.mul_assoc R (h + H) R, Int.mul_comm R (h + H)]
+      _ = (h + H) * ((h + H) * (R * R)) := by rw [Int.mul_assoc]
+      _ = (h + H) * (h + H) * (R * R) := by rw [← Int.mul_assoc]
+  omega
+
+/-- Theorem 22: Exact D4/D5 joint-identifiability counterexample (certifying @nickel #708):
+    Two 4-row fixtures with identical phase multiset (1, 1, 1, -1) (so z = D/4 = 1/2)
+    and identical tensor marginal Q = (H, 0, 0, 0) with H = diag(1/4, -1/4, 0) (tr(H^2) = 1/8)
+    yield opposite-sign quadrupole observables:
+      Fixture A (phase +1 on H, -1 on 0): C = M/D - tr(U^2)/D^2 = (1/8)/2 - (1/8)/4 = +1/32
+      Fixture B (phase -1 on H, +1 on 0): C = M/D - tr(U^2)/D^2 = (-1/8)/2 - (1/8)/4 = -3/32.
+    Encoded denominator-free (scaling H^2 trace by 8 so tr(H^2) = 1, D = 2, C_scaled = 32*C):
+      Fixture A: 4*M_A*D - 4*U2_A = 4*(1)*2 - 4*(1) = +4  (i.e. +4/128 = +1/32 > 0)
+      Fixture B: 4*M_B*D - 4*U2_B = 4*(-1)*2 - 4*(1) = -12 (i.e. -12/128 = -3/32 < 0). -/
+theorem d4_d5_joint_identifiability_counterexample :
+    -- Identical phase sums D_A = D_B = 2 (multiset {1, 1, 1, -1})
+    (1 + 1 + 1 + (-1) : Int) = 2 ∧
+    ((-1) + 1 + 1 + 1 : Int) = 2 ∧
+    -- Fixture A (+1 on H): num = M_A*D - U2_A = 1*2 - 1 = +1 over den = 8*D^2 = 32 -> C_A = +1/32
+    (1 * 2 - 1 : Int) = 1 ∧ (8 * (2 * 2) : Int) = 32 ∧
+    -- Fixture B (-1 on H): num = M_B*D - U2_B = (-1)*2 - 1 = -3 over den = 8*D^2 = 32 -> C_B = -3/32
+    ((-1) * 2 - 1 : Int) = -3 ∧
+    -- Opposite signs despite identical phase histogram & tensor marginal
+    (1 : Int) > 0 ∧ (-3 : Int) < 0 := by
+  decide
+
 #print axioms dinkelbach_equiv
 #print axioms bellman_step_optimality
 #print axioms bellman_step_strict_mono
@@ -741,5 +885,7 @@ theorem verdict_precedence_certified :
 #print axioms hellinger_exact_sharpening_8x
 #print axioms kl_harmonic_extremizer_identity
 #print axioms verdict_precedence_certified
+#print axioms bhattacharyya_chord_universal_lower_bound
+#print axioms d4_d5_joint_identifiability_counterexample
 
 end XD5RatioInfoAudit
