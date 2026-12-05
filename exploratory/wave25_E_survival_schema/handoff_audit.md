@@ -1,12 +1,19 @@
-# E-Schema v3.3.10 handoff audit
+# E-Schema v3.3.11 handoff audit
 
 Date: 2026-12-04  
-Scope: optional but fully bound typed evidence for exact direct-BHSR `OPEN` rows. No Link 3 candidate was scored and no compute job was launched.
+Scope: optional, fully bound typed evidence with status-specific claims for exact direct-BHSR `OPEN` rows. No Link 3 candidate was scored and no compute job was launched.
 
-## v3.3.10 change
+## v3.3.11 change
 
-- Correctly replayed exact direct-BHSR `OPEN` rows may omit typed evidence. If an evidence ID is supplied, the referenced record must be linked from the check and bind the candidate ID, parameter digest, pinned reference tuple, subcorridor, method, status, scope, claim, and complete witness list. Decisive statuses continue to require this candidate-bound evidence.
-- Exact method/witness validation remains before the non-applicable early exit, and the strict helper applicability/scope guard remains in force. No tests were run for v3.3.10.
+- Linked exact direct-BHSR `OPEN` evidence must use the claim `Candidate-specific exact rational direct BHSR replay of the pinned owner rules returned OPEN.` The existing exclusion claim remains reserved for `EXCLUDED`; exact `OPEN` rows without an evidence ID remain valid. Any supplied evidence remains bound to candidate identity, parameter digest, pinned reference tuple, subcorridor, method, status, scope, and complete witness list; decisive results still require evidence.
+- Migrating a tagged exact `OPEN` record requires updating the aggregate rule version and the outer evidence claim. The candidate parameter digest and typed evidence payload do not change. No tests were run for v3.3.11.
+
+## Prior v3.3.10 and earlier changes
+
+### v3.3.10 change
+
+- Correctly replayed exact direct-BHSR `OPEN` rows may omit typed evidence. If an evidence ID is supplied, the referenced record must be linked from the check and bind the candidate ID, parameter digest, pinned reference tuple, subcorridor, method, status, scope, claim, and complete witness list. v3.3.11 adds status-specific claim text.
+- Exact method/witness validation remains before the non-applicable early exit, and the strict helper applicability/scope guard remains in force.
 
 ## Prior v3.3.9 and earlier changes
 

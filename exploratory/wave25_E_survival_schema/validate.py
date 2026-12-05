@@ -38,6 +38,10 @@ EXACT_RATIONAL_DIRECT_BHSR_CLAIM = (
     "Candidate-specific direct BHSR exclusion was established by exact "
     "rational replay of the pinned owner rules."
 )
+EXACT_RATIONAL_DIRECT_BHSR_OPEN_CLAIM = (
+    "Candidate-specific exact rational direct BHSR replay of the pinned "
+    "owner rules returned OPEN."
+)
 CANDIDATE_YUKAWA_TEMPLATE_CLAIM = (
     "Candidate-specific single-attractive-Yukawa template and coordinates were verified."
 )
@@ -902,11 +906,14 @@ def _axiverse_assessment_errors(
                 expected_typed["evaluation_method"] = evaluation_method
             if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD:
                 expected_typed["exact_excluding_bhs"] = data.get("exact_excluding_bhs")
-            expected_claim = (
-                EXACT_RATIONAL_DIRECT_BHSR_CLAIM
-                if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD
-                else CANDIDATE_AXIVERSE_SCREEN_CLAIM
-            )
+            if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD:
+                expected_claim = (
+                    EXACT_RATIONAL_DIRECT_BHSR_OPEN_CLAIM
+                    if status == "OPEN"
+                    else EXACT_RATIONAL_DIRECT_BHSR_CLAIM
+                )
+            else:
+                expected_claim = CANDIDATE_AXIVERSE_SCREEN_CLAIM
             if (
                 evidence_id not in check.get("evidence_ids", [])
                 or not isinstance(evidence, dict)
