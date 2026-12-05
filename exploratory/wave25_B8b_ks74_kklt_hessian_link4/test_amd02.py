@@ -16,9 +16,11 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from b8b_ledger_guard import (
+    certify_exact_fourier_isolation,
     kklt_fourier_pair_isolation,
     reduce_b8b_from_ledger,
     tree_level_saxion_quartic_shift,
+    two_channel_saxion_decoupling,
     verify_git_and_scratch_custody,
 )
 from verdict import REQUIRED_GATES, REQUIRED_TASKS, loads_strict_json
@@ -138,3 +140,100 @@ def test_krypton_3234_stale_commit_ref_fails_git_custody() -> None:
             scratch_relpath="wave25-B7-flavord7-det1-c2-c4-2026-12-04/wave25_handoff.json",
             expected_sha256=corr["sha256"],
         )
+
+
+def test_voxel_3279_and_nickel_3302_exact_fourier_zero_aliasing() -> None:
+    # 0) Clean decoupled control: V = 3(1-cos x) + 2(1-cos y) -> exact V_xxxx = -3, isolated = True!
+    terms_dec = [
+        (np.array([1.0, 0.0]), -3.0, 0.0),
+        (np.array([0.0, 1.0]), -2.0, 0.0),
+    ]
+    r0 = certify_exact_fourier_isolation(terms_dec, n_modes=2, mode_idx=0)
+    assert r0["decisive_certificate"] is True
+    assert r0["fixed_saxion_potential_isolated"] is True
+    assert abs(r0["V_iiii_exact"] - (-3.0)) < 1e-12
+    assert abs(r0["f_pert_i_exact"] - 1.0) < 1e-12
+
+    # 1) @nickel #3302 stencil-aliasing trap: V = 3(1-cos x) + 2(1-cos y) + (1-cos(6283 x))^2 / 6283^4
+    #    Exact Fourier expansion of (1-cos(Nx))^2 = 3/2 - 2 cos(Nx) + (1/2) cos(2Nx):
+    #    Exact V_xxxx = -3 - 2 + 8 = +3 > 0 (WRONG SIGN for attractive axion!) -> MUST REJECT!
+    N = 6283.0
+    terms_3302 = [
+        (np.array([1.0, 0.0]), -3.0, 0.0),
+        (np.array([0.0, 1.0]), -2.0, 0.0),
+        (np.array([N, 0.0]), -2.0 / (N**4), 0.0),
+        (np.array([2.0 * N, 0.0]), 0.5 / (N**4), 0.0),
+    ]
+    r_3302 = certify_exact_fourier_isolation(terms_3302, n_modes=2, mode_idx=0)
+    assert r_3302["fixed_saxion_potential_isolated"] is False
+    assert abs(r_3302["V_iiii_exact"] - 3.0) < 1e-9
+    assert r_3302["f_pert_i_exact"] is None
+
+    # 2) @voxel #3279 grid-aliasing trap: V = 3(1-cos x) + 2(1-cos y) + (1-cos x)^3 sin(32x) sin(y) / 4
+    #    Exact expansion of (1-cos x)^3 = 5/2 - (15/4) cos x + (3/2) cos 2x - (1/4) cos 3x,
+    #    multiplied by (1/4) sin(32x) sin(y) using cos(ax)sin(bx)sin(y) = (1/4)[cos((b+a)x-y) - cos((b+a)x+y) + ...]:
+    #    Directly build exact Fourier terms (k_vec, c_cos, 0.0) for (1/4) (1-cos x)^3 sin(32x) sin(y):
+    terms_3279: list[tuple[np.ndarray, float, float]] = [
+        (np.array([1.0, 0.0]), -3.0, 0.0),
+        (np.array([0.0, 1.0]), -2.0, 0.0),
+    ]
+    # (1/4)(1-cos x)^3 sin(32x) = sum_k a_k sin(k x) where:
+    #   (5/8) sin(32x) - (15/32)(sin 33x + sin 31x) + (3/16)(sin 34x + sin 30x) - (1/32)(sin 35x + sin 29x)
+    # Using sin(k x) sin(y) = (1/2)[cos(k x - y) - cos(k x + y)]:
+    sin_coeffs = {
+        32: 5.0 / 8.0,
+        33: -15.0 / 32.0,
+        31: -15.0 / 32.0,
+        34: 3.0 / 16.0,
+        30: 3.0 / 16.0,
+        35: -1.0 / 32.0,
+        29: -1.0 / 32.0,
+    }
+    for freq, amp in sin_coeffs.items():
+        terms_3279.append((np.array([float(freq), -1.0]), 0.5 * amp, 0.0))
+        terms_3279.append((np.array([float(freq), 1.0]), -0.5 * amp, 0.0))
+    r_3279 = certify_exact_fourier_isolation(terms_3279, n_modes=2, mode_idx=0)
+    assert r_3279["fixed_saxion_potential_isolated"] is False
+    assert r_3279["analytic_normal_force_rms"] > 0.30
+    assert r_3279["analytic_normal_force_l1_bound"] > 1.0
+
+
+def test_nickel_3268_voxel_3294_and_nickel_3313_two_channel_saxion_controls() -> None:
+    # 1) @nickel #3268 kinetic control: g_aa = e^{-2s} => g' = -2, C = 0, m = 1, M = 2 (resonant at 2m!)
+    r_3268 = two_channel_saxion_decoupling(
+        H_sax=np.array([[4.0]]),
+        C_vec=np.array([0.0]),
+        g_prime_vec=np.array([-2.0]),
+        m_ax_sq=1.0,
+        lambda_frozen=-1.0,
+        A_drive=1.0,
+        T_duration=10.0,
+    )
+    assert r_3268["steady_state_2m_resonant_hit"] is True
+    assert r_3268["steady_state_decoupling_pass"] is False
+    assert abs(r_3268["b0_static_source"][0] - (-2.0)) < 1e-12
+    assert abs(r_3268["b2m_dynamical_source"][0] - (-2.0)) < 1e-12
+    # At exact contact Omega=2, omega=2, T=10, |b2m|=2: bound = (1/4)*2*(10/4) = 1.25 (finite linear in T!)
+    assert abs(r_3268["finite_time_channel_bounds"][0] - 1.25) < 1e-12
+
+    # 2) @voxel #3294 signed-contraction cancellation + @nickel #3313 finite-time bound:
+    #    m = 1, H = diag(4-eps, 4+eps), C = g' = (1/2, 1/2) => b0 = (0,0), b2m = (1,1).
+    #    Signed contraction b2m^T (H - 4I)^{-1} b2m == 0 identically, YET spectral norm == sqrt(2)/eps -> inf!
+    eps = 1.0 / 1024.0  # exact binary64 dyadic so 4 - eps and 4 + eps have 0 ULP rounding!
+    r_3294 = two_channel_saxion_decoupling(
+        H_sax=np.diag([4.0 - eps, 4.0 + eps]),
+        C_vec=np.array([0.5, 0.5]),
+        g_prime_vec=np.array([0.5, 0.5]),
+        m_ax_sq=1.0,
+        lambda_frozen=-1.0,
+        A_drive=1.0,
+        T_duration=math.pi / 4.0,
+    )
+    assert abs(r_3294["delta_lambda_0_static"]) < 1e-12
+    assert abs(r_3294["signed_2m_contraction"]) < 1e-10
+    assert abs(r_3294["steady_state_2m_response_norm"] - (math.sqrt(2.0) / eps)) < 1e-6
+    assert r_3294["steady_state_decoupling_pass"] is False
+    # Exact @nickel #3313 finite-time bound at A=1, T=pi/4 as eps -> 0: pi/64 = 0.049087385 per channel!
+    for b_ch in r_3294["finite_time_channel_bounds"]:
+        assert abs(b_ch - (math.pi / 64.0)) < 1e-4
+    assert r_3294["finite_time_decoupling_pass"] is True

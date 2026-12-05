@@ -233,7 +233,13 @@ def check_c7b_single_field_axion_isolation(
     tol_spectator_hess: float = 1e-6,
     fd_step: float = 1e-3,
 ) -> dict[str, Any]:
-    """Evaluate the B8b-AMD-01 Contract C7b single-field isolation guard for canonical mode `mode_idx`.
+    """Diagnostic black-box C7b probe (NON-DECISIVE; see b8b_ledger_guard.certify_exact_fourier_isolation).
+
+    NOTE (#3279/@voxel, #3302/@nickel): Because finite-difference stencils (h) and finite excursion grids
+    (n_grid) can alias high-frequency periodic terms (e.g. h(x)^3 sin(32x) sin(y) or U(6283x)^2/6283^4),
+    this black-box helper is strictly DIAGNOSTIC (`decisive_certificate=False`). All decisive H4
+    scope_verified=True certificates MUST use `b8b_ledger_guard.certify_exact_fourier_isolation()`
+    directly on the exact analytic Fourier terms (zero sampling, zero stencils).
 
     Assumes coordinates are ALREADY canonically normalized & diagonalized at theta = 0:
       H(0) = diag(m_0^2, ..., m_{n-1}^2) with m_k^2 > 0, grad V(0) = 0.
@@ -332,6 +338,8 @@ def check_c7b_single_field_axion_isolation(
         "max_finite_excursion_spectator_hess_shift": max_spec_hess_shift,
         "rel_spec_hess_shift": rel_spec_hess_shift,
         "scope_verified": isolated,
+        "decisive_certificate": False,
+        "diagnostic_only_note": "Black-box FD/grid probe only; decisive H4 scope_verified requires exact analytic Fourier certificate (#3279/#3302).",
         "failure_reasons": reasons,
     }
 

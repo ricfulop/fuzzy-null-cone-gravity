@@ -170,6 +170,295 @@ def tree_level_saxion_quartic_shift(
     }
 
 
+def two_channel_saxion_decoupling(
+    H_sax: np.ndarray,
+    C_vec: np.ndarray,
+    g_prime_vec: np.ndarray,
+    m_ax_sq: float,
+    lambda_frozen: float,
+    A_drive: float = 1.0,
+    T_duration: float | None = None,
+    tol_rel_shift: float = 0.05,
+    tol_res_gap: float = 1e-6,
+    tol_spectral_norm: float = 0.1,
+    tol_finite_time_amp: float = 0.1,
+) -> dict[str, Any]:
+    """Complete 2-channel + spectral-norm + finite-time saxion decoupling control (#3268/#3286/#3294/#3313).
+
+    Along a_i(t) = A cos(m t) with canonical saxion Hessian H_sax = Q diag(Omega_A^2) Q^T (Omega_A > 0),
+    fixed-coordinate cubic C_A = u^T (d_{s_A} V_{theta theta}) u, and metric derivative
+    g'_A = u^T (d_{s_A} g) u, the driven saxion equation is:
+      s'' + H_sax s = (A^2 / 4) [ b_0 - b_{2m} cos(2 m t) ],
+      b_0    = m^2 g' - C    (omega = 0 static channel; note d_s m_phys^2 = C - m^2 g' = -b_0),
+      b_{2m} = m^2 g' + C    (omega = 2m dynamical channel).
+
+    Computes:
+      1. Static (omega = 0) signed shift Delta_lambda_0 = -2 b_0^T H^{-1} b_0 and displacement norm ||H^{-1} b_0||_2.
+      2. Dynamical (omega = 2m) signed contraction -b_{2m}^T (H - 4 m^2 I)^{-1} b_{2m} (when off-resonance)
+         AND per-eigenmode steady-state spectral response norm ||(H - 4 m^2 I)^{-1} b_{2m}||_2 (#3294!),
+         which catches cancellation traps like H = diag(4-eps, 4+eps), b_{2m} = (1, 1) where the signed
+         contraction vanishes identically while driven amplitudes diverge as sqrt(2) A^2 / (4 eps).
+      3. Exact finite-time per-channel response bound over t in [0, T_duration] (#3313!):
+           |s_A^dyn(t)| <= (A^2 / 4) |b_tilde_{2m, A}| * min(2 / |Omega_A^2 - 4 m^2|, T / (Omega_A + 2 m)),
+         which stays finite even at exact contact Omega_A == 2 m (linear growth in T).
+    """
+    H = np.asarray(H_sax, dtype=float)
+    H = 0.5 * (H + H.T)
+    C = np.asarray(C_vec, dtype=float)
+    gp = np.asarray(g_prime_vec, dtype=float)
+    m2 = float(m_ax_sq)
+    if m2 <= 0.0:
+        raise ValueError(f"m_ax_sq must be positive, got {m2}")
+    m = math.sqrt(m2)
+    omega_drive = 2.0 * m
+    omega_drive_sq = 4.0 * m2
+
+    eigvals, Q = np.linalg.eigh(H)
+    if float(np.min(eigvals)) <= 0.0:
+        raise ValueError("H_sax must be strictly positive definite")
+    Omegas = np.sqrt(eigvals)
+
+    b0 = m2 * gp - C
+    b2m = m2 * gp + C
+    b0_eig = Q.T @ b0
+    b2m_eig = Q.T @ b2m
+
+    # Static (omega = 0) channel
+    static_disp_eig = b0_eig / eigvals
+    static_norm = float(np.linalg.norm(static_disp_eig))
+    delta_lambda_0 = -2.0 * float(np.dot(b0_eig, static_disp_eig))
+
+    # Dynamical (omega = 2m) channel: per-eigenmode resonance & spectral norm (#3294) + finite-time bound (#3313)
+    gaps = eigvals - omega_drive_sq
+    min_abs_gap = float(np.min(np.abs(gaps)))
+    min_rel_gap = min_abs_gap / omega_drive_sq
+    resonant_hit = any(abs(g) <= tol_res_gap * omega_drive_sq and abs(bt) > 1e-15 for g, bt in zip(gaps, b2m_eig))
+
+    if resonant_hit:
+        signed_2m_contraction: float | None = None
+        steady_state_2m_norm: float = math.inf
+        delta_lambda_total: float | None = None
+    else:
+        dyn_disp_eig = np.array([bt / g if abs(bt) > 1e-15 else 0.0 for bt, g in zip(b2m_eig, gaps)], dtype=float)
+        signed_2m_contraction = -float(np.dot(b2m_eig, dyn_disp_eig))
+        steady_state_2m_norm = float(np.linalg.norm(dyn_disp_eig))
+        delta_lambda_total = delta_lambda_0 + signed_2m_contraction
+
+    finite_time_channel_bounds: list[float] | None = None
+    finite_time_l2_bound: float | None = None
+    if T_duration is not None:
+        if T_duration < 0.0:
+            raise ValueError("T_duration must be non-negative")
+        bounds = []
+        for Om, g, bt in zip(Omegas, gaps, b2m_eig):
+            sec_term = T_duration / (float(Om) + omega_drive)
+            if abs(g) > 1e-300:
+                fac = min(2.0 / abs(float(g)), sec_term)
+            else:
+                fac = sec_term
+            bounds.append(0.25 * (A_drive**2) * abs(float(bt)) * fac)
+        finite_time_channel_bounds = bounds
+        finite_time_l2_bound = float(np.linalg.norm(bounds))
+
+    rel_static_shift = abs(delta_lambda_0) / max(abs(float(lambda_frozen)), 1e-300)
+    rel_total_shift = (
+        abs(delta_lambda_total) / max(abs(float(lambda_frozen)), 1e-300) if delta_lambda_total is not None else math.inf
+    )
+
+    steady_pass = bool(
+        (not resonant_hit)
+        and (rel_static_shift <= tol_rel_shift)
+        and (rel_total_shift <= tol_rel_shift)
+        and (0.25 * (A_drive**2) * steady_state_2m_norm <= tol_spectral_norm)
+    )
+    finite_time_pass = (
+        bool(
+            (rel_static_shift <= tol_rel_shift)
+            and (finite_time_l2_bound is not None and finite_time_l2_bound <= tol_finite_time_amp)
+        )
+        if T_duration is not None
+        else None
+    )
+
+    return {
+        "m_ax_sq": m2,
+        "b0_static_source": [float(x) for x in b0],
+        "b2m_dynamical_source": [float(x) for x in b2m],
+        "delta_lambda_0_static": delta_lambda_0,
+        "signed_2m_contraction": signed_2m_contraction,
+        "delta_lambda_total_off_res": delta_lambda_total,
+        "static_displacement_norm": static_norm,
+        "steady_state_2m_response_norm": steady_state_2m_norm if math.isfinite(steady_state_2m_norm) else None,
+        "steady_state_2m_resonant_hit": resonant_hit,
+        "min_abs_gap_to_4m2": min_abs_gap,
+        "min_rel_gap_to_4m2": min_rel_gap,
+        "finite_time_T": T_duration,
+        "finite_time_channel_bounds": finite_time_channel_bounds,
+        "finite_time_l2_bound": finite_time_l2_bound,
+        "steady_state_decoupling_pass": steady_pass,
+        "finite_time_decoupling_pass": finite_time_pass,
+    }
+
+
+def certify_exact_fourier_isolation(
+    terms: list[tuple[np.ndarray, float, float]],
+    n_modes: int,
+    mode_idx: int,
+    freq_round_decimals: int = 10,
+    tol_grad: float = 1e-10,
+    tol_hess_offdiag: float = 1e-10,
+    tol_quartic: float = 1e-6,
+    tol_force: float = 1e-6,
+    tol_spectator_hess: float = 1e-6,
+) -> dict[str, Any]:
+    """ZERO-SAMPLING, ZERO-STENCIL exact analytic Fourier isolation certificate (#3279/#3302).
+
+    Evaluates a finite periodic potential in canonical diagonalized coordinates theta:
+      V(theta) = const + sum_alpha [ c_alpha * cos(k_alpha . theta) + s_alpha * sin(k_alpha . theta) ],
+    where each entry in `terms` is `(k_vec, c_cos, s_sin)`.
+
+    Eliminates BOTH finite-difference stencil aliasing (#3302: U(6283x)^2/6283^4 -> exact V_xxxx = +3)
+    AND discrete grid-node aliasing (#3279: h(x)^3 sin(32x) sin(y)/4 -> exact nonzero Fourier buckets
+    at omega in {29..35}) by computing every derivative, normal-force harmonic, and spectator-Hessian
+    envelope analytically from exact wavevectors k_alpha!
+    """
+    other = [j for j in range(n_modes) if j != mode_idx]
+
+    # Exact analytic gradient & Hessian at theta = 0:
+    #   d_p V(0)     = sum s_alpha k_p
+    #   d_p d_q V(0) = - sum c_alpha k_p k_q
+    grad0 = np.zeros(n_modes, dtype=float)
+    H0 = np.zeros((n_modes, n_modes), dtype=float)
+    V_iiii = 0.0
+    V_iiij = np.zeros(len(other), dtype=float)
+    V_iijk = np.zeros((len(other), len(other)), dtype=float)
+
+    # Exact frequency-grouped normal force along theta = x * e_i:
+    #   F_j(x) = - d_j V(x e_i) = sum_alpha [ c_alpha k_j sin(k_i x) - s_alpha k_j cos(k_i x) ]
+    # Fold into positive frequencies omega = |k_i| > 0 (plus DC omega = 0):
+    force_sin: dict[float, np.ndarray] = defaultdict(lambda: np.zeros(len(other), dtype=float))
+    force_cos: dict[float, np.ndarray] = defaultdict(lambda: np.zeros(len(other), dtype=float))
+
+    # Exact frequency-grouped spectator Hessian shift Delta H_{jk}(x) = H_{jk}(x e_i) - H_{jk}(0):
+    #   H_{jk}(x e_i) = sum_alpha (-k_j k_k) [ c_alpha cos(k_i x) + s_alpha sin(k_i x) ]
+    #   Delta H_{jk}(x) = sum_{omega > 0} [ A_cos(omega) (cos(omega x) - 1) + A_sin(omega) sin(omega x) ]
+    spec_cos: dict[float, np.ndarray] = defaultdict(lambda: np.zeros((len(other), len(other)), dtype=float))
+    spec_sin: dict[float, np.ndarray] = defaultdict(lambda: np.zeros((len(other), len(other)), dtype=float))
+
+    for k_raw, c_cos, s_sin in terms:
+        k = np.asarray(k_raw, dtype=float)
+        c = float(c_cos)
+        s = float(s_sin)
+        grad0 += s * k
+        H0 += (-c) * np.outer(k, k)
+        ki = float(k[mode_idx])
+        kp = k[other]
+
+        # Exact analytic 4th derivatives at theta = 0 (cos^(4)(0) = +1, sin^(4)(0) = 0):
+        V_iiii += c * (ki**4)
+        if other:
+            V_iiij += c * (ki**3) * kp
+            V_iijk += c * (ki**2) * np.outer(kp, kp)
+
+            # Exact frequency grouping for F_perp(x) and Delta H_{perp,perp}(x):
+            sign = 1.0 if ki >= 0.0 else -1.0
+            omega = abs(ki)
+            key = round(omega, freq_round_decimals)
+            # sin(ki x) = sign * sin(omega x), cos(ki x) = cos(omega x)
+            if omega > 1e-14:
+                force_sin[key] += (c * sign) * kp
+                force_cos[key] += (-s) * kp
+                kp_outer = np.outer(kp, kp)
+                spec_cos[key] += (-c) * kp_outer
+                spec_sin[key] += (-s * sign) * kp_outer
+            else:
+                force_cos[0.0] += (-s) * kp
+
+    m_i_sq = float(H0[mode_idx, mode_idx])
+    offdiag_H = H0.copy()
+    np.fill_diagonal(offdiag_H, 0.0)
+    max_grad0 = float(np.max(np.abs(grad0)))
+    max_H0_offdiag = float(np.max(np.abs(offdiag_H)))
+
+    reasons: list[str] = []
+    if max_grad0 > tol_grad * max(m_i_sq, 1.0):
+        reasons.append(f"non_stationary_grad0={max_grad0:.3e}")
+    if max_H0_offdiag > tol_hess_offdiag * max(float(np.max(np.abs(np.diag(H0)))), 1.0):
+        reasons.append(f"non_diagonal_H0_offdiag={max_H0_offdiag:.3e}")
+    if m_i_sq <= 0.0:
+        reasons.append(f"non_positive_mass_sq={m_i_sq:.3e}")
+    if V_iiii >= 0.0:
+        reasons.append(f"non_negative_exact_diagonal_quartic_V_iiii={V_iiii:.3e}")
+
+    f_pert_i = math.sqrt(m_i_sq / abs(V_iiii)) if (m_i_sq > 0.0 and V_iiii < 0.0) else None
+    denom_q = max(abs(V_iiii), 1e-300)
+    max_V_iiij = float(np.max(np.abs(V_iiij))) if other else 0.0
+    max_V_iijk = float(np.max(np.abs(V_iijk))) if other else 0.0
+    rel_V_iiij = max_V_iiij / denom_q
+    rel_V_iijk = max_V_iijk / denom_q
+
+    # Exact analytic L1 envelope & L2 RMS bounds on F_perp(x) over ALL real x (ZERO grid nodes!):
+    all_force_keys = sorted(set(force_sin.keys()) | set(force_cos.keys()))
+    force_l1_bound = 0.0
+    force_rms_sq = 0.0
+    for key in all_force_keys:
+        fs = force_sin.get(key, np.zeros(len(other)))
+        fc = force_cos.get(key, np.zeros(len(other)))
+        if key == 0.0:
+            amp = float(np.max(np.abs(fc))) if other else 0.0
+            force_l1_bound += amp
+            force_rms_sq += float(np.dot(fc, fc))
+        else:
+            # Per-component exact amplitude sqrt(fs_j^2 + fc_j^2)
+            comp_amp = np.sqrt(fs**2 + fc**2) if other else np.array([0.0])
+            force_l1_bound += float(np.max(comp_amp))
+            force_rms_sq += 0.5 * float(np.dot(fs, fs) + np.dot(fc, fc))
+    force_rms = math.sqrt(force_rms_sq)
+
+    # Exact analytic L1 envelope bound on ||Delta H_spec(x)||_F over ALL real x:
+    # Since |cos(omega x) - 1| <= 2 and |sin(omega x)| <= 1, each harmonic contributes <= 2 ||A_cos||_F + ||A_sin||_F
+    all_spec_keys = sorted(set(spec_cos.keys()) | set(spec_sin.keys()))
+    spec_hess_l1_bound = 0.0
+    for key in all_spec_keys:
+        ac = spec_cos.get(key, np.zeros((len(other), len(other))))
+        as_ = spec_sin.get(key, np.zeros((len(other), len(other))))
+        spec_hess_l1_bound += 2.0 * float(np.linalg.norm(ac)) + float(np.linalg.norm(as_))
+
+    force_scale = max(m_i_sq * (f_pert_i if f_pert_i is not None else 1.0), 1e-300)
+    spec_H0 = H0[np.ix_(other, other)] if other else np.zeros((0, 0))
+    spec_H0_norm = float(np.linalg.norm(spec_H0)) if other else 1.0
+    rel_force_l1 = force_l1_bound / force_scale
+    rel_spec_l1 = spec_hess_l1_bound / max(spec_H0_norm, 1e-300)
+
+    if rel_V_iiij > tol_quartic:
+        reasons.append(f"linear_spectator_quartic_V_iiij={max_V_iiij:.3e}")
+    if rel_V_iijk > tol_quartic:
+        reasons.append(f"spectator_quartic_block_V_iijk={max_V_iijk:.3e}")
+    if rel_force_l1 > tol_force:
+        reasons.append(f"analytic_normal_force_l1_bound={force_l1_bound:.3e}")
+    if rel_spec_l1 > tol_spectator_hess:
+        reasons.append(f"analytic_spectator_hess_l1_bound={spec_hess_l1_bound:.3e}")
+
+    return {
+        "mode_idx": mode_idx,
+        "decisive_certificate": True,
+        "zero_sampling_zero_stencil": True,
+        "m_i_sq": m_i_sq,
+        "V_iiii_exact": float(V_iiii),
+        "f_pert_i_exact": f_pert_i,
+        "max_abs_V_iiij_exact": max_V_iiij,
+        "max_abs_V_iijk_full_block_exact": max_V_iijk,
+        "analytic_normal_force_l1_bound": force_l1_bound,
+        "analytic_normal_force_rms": force_rms,
+        "rel_normal_force_l1": rel_force_l1,
+        "analytic_spectator_hess_shift_l1_bound": spec_hess_l1_bound,
+        "rel_spectator_hess_shift_l1": rel_spec_l1,
+        "n_distinct_force_harmonics": len(all_force_keys),
+        "fixed_saxion_potential_isolated": bool(len(reasons) == 0),
+        "failure_reasons": reasons,
+    }
+
+
 def kklt_fourier_pair_isolation(
     q_charges: np.ndarray,
     w_amps: np.ndarray,
