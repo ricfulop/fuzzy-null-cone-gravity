@@ -1519,7 +1519,8 @@ def test_a14_is_recorded_before_the_g2c_fit():
     assert len(a14) == 1
     assert a14[0]["pre_grid"] is True and a14[0]["before_calibration_fit"] is True
     assert set(a14[0]["amends"]) == {"gates.G2a", "gates.G2b"}
-    assert amendments[-1]["id"] == "A14"
+    ids = [a["id"] for a in amendments]
+    assert ids.index("A15") == ids.index("A14") + 1
 
 
 @pytest.mark.parametrize("k, expected", [(30, True), (29, False)])
@@ -1665,3 +1666,21 @@ def test_a14_the_portable_one_ulp_g2a_fixture_of_board_2336_passes_and_is_not_ex
     assert checks["hessian_positive_definite"] is True
     assert checks["all"] is True
     assert gate.judge_g2a(fit, d) == "PASS"
+
+
+# --- A15: exact-decimal G2c record, recorded before any G2c fit. G2a and G2b are unchanged. -----------------------------
+
+
+def test_a15_is_recorded_before_the_g2c_fit():
+    d = _design()
+    amendments = d["amendments"]
+    a15 = [a for a in amendments if a["id"] == "A15"]
+    assert len(a15) == 1
+    assert a15[0]["pre_grid"] is True and a15[0]["before_calibration_fit"] is True
+    assert set(a15[0]["amends"]) == {"calibration_targets.G2c", "gates.G2c"}
+    assert amendments[-1]["id"] == "A15"
+    assert "A15 was made after the G2a and G2b fits" in d["freeze_note"]
+    rows = [line.split("\t") for line in (HERE / "decisions.tsv").read_text(encoding="utf-8").splitlines()]
+    assert all(len(row) == 5 for row in rows)
+    assert rows[-1][0] == "A15" and rows[-1][4] == "AMENDMENT"
+    assert "A08 to A15" in (HERE / "report.md").read_text(encoding="utf-8")
