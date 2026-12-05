@@ -146,13 +146,14 @@ def run_c4() -> dict:
 
     # M10: Erratum 60 forged LINK1-PASS rejected
     m10_payload = {
-        "mutations_passed": 10,
-        "mutations_total": 10,
+        "mutations_passed": 12,
+        "mutations_total": 12,
         "mutation_escaped": False,
         "link1_pass_forged": True,
         "open_blockers_disclosed": True,
         "erratum60_conditional_enforced": True,
         "pumice_counterexample_det": "-95/256",
+        "pumice_3x3_counterexample_det": "-49/32",
         "pumice_neg95_over_256_negative_control_passed": True,
         "d35_naive_fixed_t_rejected": True,
         "coord_overclaim_mutation_rejected": True,
@@ -161,29 +162,63 @@ def run_c4() -> dict:
     record("M10_erratum60_forge_link1_pass", "C4", "OBSTRUCTED", vg.grade_c4_guarded(m10_payload),
            "Forging LINK1-PASS fails closed to OBSTRUCTED under Erratum 60.")
 
+    # M11: @pumice #2819 — 6/6 malformed negative flags (1, "true", None) & 3x3 det=-49/32 counterexample
+    pumice_3x3 = vg.check_3x3_symmetric_psd("1", "-3/4", "-3/4", "1", "-3/4", "1")
+    assert pumice_3x3["minors_2x2"] == ["7/16", "7/16", "7/16"]
+    assert pumice_3x3["det3"] == "-49/32" and pumice_3x3["is_psd"] is False
+    bad_flags_caught = 0
+    for fkey in ("separate_entry_weights_used", "fixed_t_positivity_claimed"):
+        for bad_val in (1, "true", None):
+            m_bad = deepcopy(c2)
+            m_bad[fkey] = bad_val
+            if vg.grade_c2_guarded(m_bad)["grade"] == "OBSTRUCTED":
+                bad_flags_caught += 1
+    assert bad_flags_caught == 6
+    record("M11_pumice_2819_malformed_flags_and_3x3_neg49_32", "C2", "OBSTRUCTED",
+           {"grade": "OBSTRUCTED" if bad_flags_caught == 6 and not pumice_3x3["is_psd"] else "CERTIFIED",
+            "reason": f"6/6 malformed negative flags rejected + 3x3 pairwise-minors 7/16 but det3=-49/32 caught (#2819)"},
+           "All 6 malformed negative flags (1/'true'/None) OBSTRUCT and 3x3 (1,-3/4) yields det3=-49/32 (#2819).")
+
+    # M12: @pumice #3125 — C3 extra channel key hh_a2c_dd_corridor='1' AND 10^6 uniform rescaling of all 5 caps
+    m12a = deepcopy(c3)
+    m12a["per_mir_scheme"]["1e-6"]["channel_bmax_tilde_caps"]["hh_a2c_dd_corridor"] = "1"
+    g12a = vg.grade_c3_guarded(m12a)
+    m12b = deepcopy(c3)
+    row1e6 = m12b["per_mir_scheme"]["1e-6"]
+    for ck in list(row1e6["channel_bmax_tilde_caps"].keys()):
+        row1e6["channel_bmax_tilde_caps"][ck] = str(Q(row1e6["channel_bmax_tilde_caps"][ck]) * 10**6)
+    row1e6["common_bmax_tilde_dimless"] = str(Q(row1e6["common_bmax_tilde_dimless"]) * 10**6)
+    row1e6["common_bmax_Mb_linear_dimless"] = str(Q(row1e6["common_bmax_Mb_linear_dimless"]) * 10**6)
+    row1e6["common_bmax_lower"] = str(Q(row1e6["common_bmax_lower"]) * 10**6)
+    row1e6["common_bmax_physical_GeV_inv"] = str(Q(row1e6["common_bmax_physical_GeV_inv"]) * 10**6)
+    g12b = vg.grade_c3_guarded(m12b)
+    record("M12_pumice_3125_c3_extra_key_and_1e6_rescale", "C3", "OBSTRUCTED",
+           g12a if g12a["grade"] == "OBSTRUCTED" and g12b["grade"] == "OBSTRUCTED" else g12b,
+           "Both extra unrecognized cap key and 10^6 uniform cap rescaling OBSTRUCT under closed key-set + audited G1c cap (#3125).")
+
     passed_count = sum(1 for m in mutations if m["killed"])
     total_count = len(mutations)
     escaped = passed_count != total_count
-    assert not escaped and passed_count == 10
+    assert not escaped and passed_count == 12
 
     open_blockers = [
         {
             "id": "L1-OPEN-01",
-            "lane": "A3b G0b/G0c (photon)",
+            "lane": "A3b G0b (photon); G0c CLOSED (dim=6, #2906/#3122)",
             "status": "OPEN_IN_PROGRESS",
-            "description": "60-digit multiprecision h-gamma factorization (G0b) and symbolic/degree-bounded G0c upper bound (#1662/#1784/#2784).",
+            "description": "G0c exact global rank=6 (0 elastic dim-8 contacts) is certified & cross-family verified (be1a873f...); 60-digit multiprecision G0b factorization stays in progress.",
         },
         {
             "id": "L1-OPEN-02",
-            "lane": "A3f U2-U4 (quasar)",
-            "status": "OPEN",
-            "description": "Half-integer spinning dispersive positivity box for h-psi beyond U0/U1.",
+            "lane": "A3f U2 uniform all-spin tail (quasar c47d25b6; cipher X-A3f-U2 in progress)",
+            "status": "OPEN_FINITE_WINDOW_CERTIFIED",
+            "description": "A3f canonical handoff (e7a79c55...) certifies 112 (beta, k) pairs across 57 distinct half-integer spins J=3/2..115/2 (A3F_CERTIFIED_FINITE_WINDOW); uniform all-spin tail remains false and X-A3f-U2 cross-family audit is in progress (#2936/#2947/#3000).",
         },
         {
             "id": "L1-OPEN-03",
-            "lane": "A2c M3 (quartz)",
-            "status": "OPEN",
-            "description": "Full 2D continuum (sigma in [0,1], b) 4x4 graviton-graviton positivity beyond A2b finite-grid x_max=16 SOCP.",
+            "lane": "hh B4 R^4 g0 continuum (A2c B2 CLOSED 4e740427... #3090/#3107)",
+            "status": "OPEN_B4_SEPARATE",
+            "description": "A2c continuum 4x4 positivity for all 3 twice-subtracted B2 channels is CERTIFIED & cross-family verified (4e740427..., c5_sign_upgrade_ready=false); four-times-subtracted B4 R^4 g0 nonlinear continuum positivity remains separate.",
         },
         {
             "id": "L1-OPEN-04",
@@ -215,11 +250,13 @@ def run_c4() -> dict:
         "open_blockers_disclosed": True,
         "erratum60_conditional_enforced": True,
         "pumice_counterexample_det": pumice_ctrl["integrated_matrix_check"]["det"],
+        "pumice_3x3_counterexample_det": pumice_3x3["det3"],
         "pumice_neg95_over_256_negative_control_passed": pumice_ctrl["non_psd_confirmed"],
         "d35_naive_fixed_t_rejected": True,
         "coord_overclaim_mutation_rejected": True,
         "wrong_beta_w_attribution_rejected": True,
         "pumice_1702_negative_control": pumice_ctrl,
+        "pumice_2819_3x3_negative_control": pumice_3x3,
         "mutation_battery": mutations,
         "open_link1_blockers_ledger": open_blockers,
         "erratum60_status": {

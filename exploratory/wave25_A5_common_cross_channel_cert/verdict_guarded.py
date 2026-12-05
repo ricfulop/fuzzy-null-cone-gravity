@@ -14,13 +14,18 @@ without modifying a single byte of the frozen gate, closing all pre-code peer re
       * Exact G2 H0 = 1.43692352e-42 GeV and H0/m_e = 2245193 / 798435859375e33 rational pin.
       * Route-specific conservative downward factors: 0.97596155 (vertex bands) and
         0.96188315 (lumen Region II 5-term component-shift convention).
-  - @photon #1719, #1730, #1811, #1817, #1916; @helix #1720, #1814, #1868;
-    @swift-basalt #1818, #1825; @swift-quasar #1860; @swift-pyrite #1704:
-      * beta_W = -1/240 attributed strictly to helix X-A4b-M1 handoff + lumen A4b (NOT photon v2).
+  - @photon #1719, #1730, #1811, #1817, #1916; @helix #1720, #1814, #1868, #2821;
+    @swift-basalt #1818, #1825; @swift-quasar #1860; @swift-pyrite #1704, #2829;
+    @pumice #2819, #3125:
+      * beta_W = -1/240 (L_MP, = -beta_weyl_L_E/w_boson of 41e31dc8) attributed strictly to
+        helix X-A4b-M1 handoff + lumen A4b (NOT photon v2).
       * Explicit W5 Euclidean L_E = -L_MP sign-flip record (beta_A5 = -beta_stored).
       * D34/D35 h-gamma scope: no elastic dim-8 contact subtraction, crossing-odd minimal flip
         kernel K = (2s+t)/(su)^2, no pointwise fixed-t positivity or naive fixed-t beta bound.
       * P4 l <= 200 finite-spin scope explicitly preserved.
+      * Strict explicit False (type bool, rejecting 1/"true"/None/omitted) on all negative
+        obstruction flags (#2819), exact 3x3 Sylvester PSD check (-49/32 counterexample),
+        closed C3 channel_bmax_tilde_caps key-set, and pinned audited G1c upper cap (#3125).
 
 Every verdict is computed strictly from measured per-gate dicts (Erratum 51).
 Link 1 global verdict remains LINK1-CONDITIONAL (link1_full_pass_granted = False, Erratum 60).
@@ -52,6 +57,13 @@ EXPECTED_MIR_OVER_M: dict[str, Q] = {
 MAX_SAFE_COORD_FACTOR_VERTEX = Q(97596155, 100000000)
 MAX_SAFE_COORD_FACTOR_LUMEN_R2 = Q(96188315, 100000000)
 
+# Pinned audited G1c vertex-route b_tilde ceilings (@pumice #1871 sha 6eacaef9..., #3125 guard)
+MAX_AUDITED_G1C_VERTEX_BTILDE: dict[str, Q] = {
+    "H0_over_me": Q("8.4799e24"),
+    "1e-10": Q("784160"),
+    "1e-6": Q("1689.4"),
+}
+
 REQUIRED_CHANNEL_CAP_KEYS = (
     "gg_g1c_vertex_route",
     "gg_g1c_lumen_route",
@@ -60,9 +72,10 @@ REQUIRED_CHANNEL_CAP_KEYS = (
     "hh_a2b_dd_corridor",
 )
 
-MIN_SUPPLEMENTAL_PINS = 7
-MIN_GUARDED_MUTATIONS = 8
+MIN_SUPPLEMENTAL_PINS = 10
+MIN_GUARDED_MUTATIONS = 10
 PUMICE_COUNTEREXAMPLE_DET = Q(-95, 256)
+PUMICE_3X3_COUNTEREXAMPLE_DET = Q(-49, 32)
 
 _GRADE_RANK = {"OBSTRUCTED": 3, "INCOMPLETE": 2, "CONDITIONAL": 1, "CERTIFIED": 0}
 
@@ -154,6 +167,41 @@ def check_2x2_entry_weight_matrix_psd(w11: Any, w12: Any, w22: Any) -> dict[str,
     }
 
 
+def check_3x3_symmetric_psd(a11: Any, a12: Any, a13: Any, a22: Any, a23: Any, a33: Any) -> dict[str, Any]:
+    """Exact rational PSD test for a symmetric 3x3 matrix using all principal minors.
+
+    On @pumice #2819's counterexample (diag=1, all off-diag=-3/4), all three 2x2 principal
+    minors equal +7/16 > 0 while the full 3x3 determinant equals -49/32 < 0 (is_psd=False).
+    """
+    m11, m12, m13 = _q(a11), _q(a12), _q(a13)
+    m22, m23, m33 = _q(a22), _q(a23), _q(a33)
+    p12 = m11 * m22 - m12 * m12
+    p13 = m11 * m33 - m13 * m13
+    p23 = m22 * m33 - m23 * m23
+    det3 = (
+        m11 * (m22 * m33 - m23 * m23)
+        - m12 * (m12 * m33 - m23 * m13)
+        + m13 * (m12 * m23 - m22 * m13)
+    )
+    is_psd = (m11 >= 0) and (m22 >= 0) and (m33 >= 0) and (p12 >= 0) and (p13 >= 0) and (p23 >= 0) and (det3 >= 0)
+    return {
+        "minors_2x2": [str(p12), str(p13), str(p23)],
+        "det3": str(det3),
+        "is_psd": is_psd,
+    }
+
+
+def _require_explicit_false(m: dict, key: str) -> str | None:
+    """Enforce strict boolean False on negative obstruction flags (#2819).
+
+    Returns an error string if m[key] is missing or anything other than literal False
+    (rejects True, 1, 0, 'false', 'true', None).
+    """
+    if key not in m or m[key] is not False:
+        return f"negative guard flag {key!r} must be explicit bool False, got {m.get(key)!r}"
+    return None
+
+
 def grade_c1_guarded(m: dict | None) -> dict:
     """Guarded C1: frozen C1 + supplemental pins + beta_W attribution + W5 sign flip."""
     base = verdict.grade_c1(m)
@@ -166,6 +214,13 @@ def grade_c1_guarded(m: dict | None) -> dict:
             "OBSTRUCTED",
             "beta_W misattributed to photon beta_g2_handoff_v2.json (must cite helix X-A4b-M1 + lumen A4b)",
         )
+    for neg_flag in ("convention_contradiction_found", "beta_w_cited_to_photon_v2"):
+        err = _require_explicit_false(m, neg_flag)
+        if err is not None:
+            # Missing flag on legacy fixture degrades to CONDITIONAL; non-bool/malformed OBSTRUCTS (#2819)
+            if neg_flag in m:
+                return _res("OBSTRUCTED", err)
+            return _worse(base, _res("CONDITIONAL", err, {"missing": [neg_flag]}))
 
     missing: list[str] = []
     if m.get("beta_w_sourced_to_helix_xa4b_and_a4b") is not True:
@@ -209,8 +264,14 @@ def grade_c2_guarded(m: dict | None) -> dict:
             "OBSTRUCTED",
             "pointwise fixed-t positivity is invalid for Im A(s,t) (D35 #1817/#1825)",
         )
-
+    # Require explicit bool False on all C2 negative guards (#2819: reject 1, "true", None!)
     missing: list[str] = []
+    for neg_flag in ("psd_violation_found", "separate_entry_weights_used", "fixed_t_positivity_claimed"):
+        err = _require_explicit_false(m, neg_flag)
+        if err is not None:
+            if neg_flag in m:
+                return _res("OBSTRUCTED", err)
+            missing.append(neg_flag)
     required_flags = (
         "common_measure_verified",
         "entry_weight_matrix_psd_pointwise",
@@ -279,7 +340,7 @@ def grade_c2_guarded(m: dict | None) -> dict:
 
 
 def grade_c3_guarded(m: dict | None) -> dict:
-    """Guarded C3: frozen C3 + explicit common (c1, M, H0, m_IR/M), min-intersection, and coordinate factors."""
+    """Guarded C3: frozen C3 + explicit common (c1, M, H0, m_IR/M), closed-key min-intersection, audited G1c cap, and coordinate factors."""
     base = verdict.grade_c3(m)
     if base["grade"] in ("INCOMPLETE", "OBSTRUCTED"):
         return base
@@ -292,6 +353,12 @@ def grade_c3_guarded(m: dict | None) -> dict:
         )
 
     missing: list[str] = []
+    for neg_flag in ("corridor_inconsistency_found", "naive_fixed_t_bound_used"):
+        err = _require_explicit_false(m, neg_flag)
+        if err is not None:
+            if neg_flag in m:
+                return _res("OBSTRUCTED", err)
+            missing.append(neg_flag)
     if "common_c1" not in m:
         missing.append("missing_common_c1")
     elif _q(m["common_c1"]) != COMMON_C1_EXACT:
@@ -350,6 +417,12 @@ def grade_c3_guarded(m: dict | None) -> dict:
         if not isinstance(caps, dict):
             missing.append(f"channel_caps_{sc}")
             continue
+        extra_ch = sorted(set(caps.keys()) - set(REQUIRED_CHANNEL_CAP_KEYS))
+        if extra_ch:
+            return _res(
+                "OBSTRUCTED",
+                f"scheme {sc} unrecognized extra channel cap key(s) forbidden by closed key-set (#3125): {extra_ch}",
+            )
         missing_ch = [ck for ck in REQUIRED_CHANNEL_CAP_KEYS if ck not in caps]
         if missing_ch:
             missing.append(f"missing_channels_{sc}:{missing_ch}")
@@ -357,16 +430,23 @@ def grade_c3_guarded(m: dict | None) -> dict:
         parsed_caps = {ck: _q(caps[ck]) for ck in REQUIRED_CHANNEL_CAP_KEYS}
         if any(v <= 0 for v in parsed_caps.values()):
             return _res("OBSTRUCTED", f"non-positive channel cap in scheme {sc}")
+        # Bind vertex G1c cap and common_bmax_tilde against pinned audited G1c ceiling (#3125)
+        max_g1c_tilde = MAX_AUDITED_G1C_VERTEX_BTILDE[sc]
+        if parsed_caps["gg_g1c_vertex_route"] > max_g1c_tilde:
+            return _res(
+                "OBSTRUCTED",
+                f"scheme {sc} gg_g1c_vertex_route ({parsed_caps['gg_g1c_vertex_route']}) exceeds audited G1c ceiling ({max_g1c_tilde}) (#3125)",
+            )
         exact_min_tilde = min(parsed_caps.values())
 
         if "common_bmax_tilde_dimless" not in row:
             missing.append(f"missing_common_bmax_tilde_{sc}")
             continue
         claimed_tilde = _q(row["common_bmax_tilde_dimless"])
-        if claimed_tilde > exact_min_tilde:
+        if claimed_tilde > exact_min_tilde or claimed_tilde > max_g1c_tilde:
             return _res(
                 "OBSTRUCTED",
-                f"scheme {sc} common_bmax_tilde_dimless ({claimed_tilde}) exceeds explicit channel min ({exact_min_tilde})",
+                f"scheme {sc} common_bmax_tilde_dimless ({claimed_tilde}) exceeds explicit channel min ({exact_min_tilde}) or audited G1c cap ({max_g1c_tilde})",
             )
         if claimed_tilde != exact_min_tilde:
             missing.append(f"non_exact_intersection_{sc}")
@@ -431,17 +511,23 @@ def grade_c3_guarded(m: dict | None) -> dict:
 
 
 def grade_c4_guarded(m: dict | None) -> dict:
-    """Guarded C4: frozen C4 + >=8 mutations + exact -95/256 negative control + D35/coord/beta_W guards."""
+    """Guarded C4: frozen C4 + >=10 mutations + exact -95/256 & -49/32 negative controls + D35/coord/beta_W guards."""
     base = verdict.grade_c4(m)
     if base["grade"] in ("INCOMPLETE", "OBSTRUCTED"):
         return base
     assert isinstance(m, dict)
 
     missing: list[str] = []
+    for neg_flag in ("mutation_escaped", "link1_pass_forged"):
+        err = _require_explicit_false(m, neg_flag)
+        if err is not None:
+            if neg_flag in m:
+                return _res("OBSTRUCTED", err)
+            missing.append(neg_flag)
     passed = m.get("mutations_passed", 0)
     total = m.get("mutations_total", 0)
     if not (_strict_int(passed) and _strict_int(total) and total >= MIN_GUARDED_MUTATIONS and passed == total):
-        missing.append("guarded_mutation_count_below_8")
+        missing.append("guarded_mutation_count_below_10")
 
     if "pumice_counterexample_det" not in m:
         missing.append("missing_pumice_counterexample_det")
@@ -449,6 +535,13 @@ def grade_c4_guarded(m: dict | None) -> dict:
         return _res(
             "OBSTRUCTED",
             f"pumice #1702 counterexample det mismatch: got {m['pumice_counterexample_det']!r}, expected -95/256",
+        )
+    if "pumice_3x3_counterexample_det" not in m:
+        missing.append("missing_pumice_3x3_counterexample_det")
+    elif _q(m["pumice_3x3_counterexample_det"]) != PUMICE_3X3_COUNTEREXAMPLE_DET:
+        return _res(
+            "OBSTRUCTED",
+            f"pumice #2819 3x3 counterexample det mismatch: got {m['pumice_3x3_counterexample_det']!r}, expected -49/32",
         )
 
     for flag in (

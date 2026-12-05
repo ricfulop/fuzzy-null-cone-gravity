@@ -52,7 +52,7 @@ CORE_10_SLOTS = (
     ("quartz_a2b_dd", "quartz_a2b_dd.json"),
 )
 
-SUPPLEMENTAL_7_SLOTS = (
+SUPPLEMENTAL_10_SLOTS = (
     ("cipher_xa1_lumen_audit", "cipher_xa1_lumen_audit.json"),
     ("pumice_g1c_exact_ceiling", "pumice_g1c_exact_ceiling.json"),
     ("helix_xa4b_m1_signoff", "helix_xa4b_m1_signoff.json"),
@@ -60,6 +60,9 @@ SUPPLEMENTAL_7_SLOTS = (
     ("swift_quasar_w5_amendment", "swift_quasar_w5_amendment.json"),
     ("photon_a3b_g1", "photon_a3b_g1.json"),
     ("photon_a3b_g1_kernel_table", "photon_a3b_g1_kernel_table.json"),
+    ("quartz_a2c_continuum", "quartz_a2c_continuum.json"),
+    ("quasar_a3f_handoff", "quasar_a3f_handoff.json"),
+    ("photon_a3b_g0c_cert", "photon_a3b_g0c_cert.json"),
 )
 
 
@@ -171,7 +174,7 @@ def run_c1(check_live_scratch: Path | None = None) -> dict:
     for slot, vend in CORE_10_SLOTS:
         if verify_slot(slot, vend, True):
             core_verified += 1
-    for slot, vend in SUPPLEMENTAL_7_SLOTS:
+    for slot, vend in SUPPLEMENTAL_10_SLOTS:
         if verify_slot(slot, vend, False):
             sup_verified += 1
 
@@ -186,6 +189,9 @@ def run_c1(check_live_scratch: Path | None = None) -> dict:
     a3f_u0 = loaded["quasar_a3f_u0"]
     a3f_u1 = loaded["quasar_a3f_u1"]
     a2b = loaded["quartz_a2b_dd"]
+    a2c = loaded["quartz_a2c_continuum"]
+    a3f_h = loaded["quasar_a3f_handoff"]
+    a3b_g0c = loaded["photon_a3b_g0c_cert"]
 
     # Photon v2: scalar -1/720, Dirac +1/360, W NOT covered
     sc_v2 = Q(pv2["species"]["complex_scalar"]["beta_alpha_over_pi_m2"])
@@ -194,15 +200,20 @@ def run_c1(check_live_scratch: Path | None = None) -> dict:
     di_eu = Q(pv2["species"]["dirac"]["euclidean_Q_coefficient"])
     photon_w_not_covered = ("W sector not covered" in pv2["scope"]) and ("w_boson" not in pv2["species"])
 
-    # Helix X-A4b-M1 + A4b + W5 amendment: W+- beta_W = -1/240 in L_MP (= -beta_stored in L_E)
+    # Direct numeric check from pinned helix file (@helix #2821):
+    # beta_A5_w == -Fraction(helix["beta_weyl_L_E"]["w_boson"]) == Fraction(helix["w_boson_alpha_over_pi_mW2"]["bds08_mostly_plus_L_MP"]["RiemFF"])
+    w_eu_helix_beta = Q(helix["beta_weyl_L_E"]["w_boson"])
     w_eu_helix = Q(helix["w_boson_alpha_over_pi_mW2"]["L_E_euclidean_target_standard"]["RiemFF"])
     w_mp_helix = Q(helix["w_boson_alpha_over_pi_mW2"]["bds08_mostly_plus_L_MP"]["RiemFF"])
+    beta_a5_w_gate = Q(gate["harmonized_conventions"]["beta_mostly_plus_per_alpha_pi_m2"]["w_boson"])
+    assert beta_a5_w_gate == -w_eu_helix_beta == w_mp_helix == Q(-1, 240)
     w_eu_a4b = Q(a4b["w_boson_exact_handoff"]["beta_Lag_over_alpha_pi_mW2"])
     w_eu_w5 = Q(w5["coefficients"]["beta_weyl_L_E"]["w_boson"])
     w_mp_w5 = Q(w5["coefficients"]["L_MP_W_bds08"]["RiemFF"])
     helix_signed_off = (helix["verdict"] == "AUDITED_FIRST_PRINCIPLES_DERIVATION") and (helix["p5_w_exact"] is True)
     w5_sign_ref_ok = (
         w_mp_w5 == -w_eu_w5
+        and beta_a5_w_gate == -w_eu_helix_beta
         and Q(w5["coefficients"]["beta_weyl_L_E"]["complex_scalar"]) == -sc_v2
         and Q(w5["coefficients"]["beta_weyl_L_E"]["dirac"]) == -di_v2
         and "beta_A5 = -beta_stored" in w5["sign_convention"]["beta_A5_cross_reference"]
@@ -264,10 +275,18 @@ def run_c1(check_live_scratch: Path | None = None) -> dict:
     )
     a3_scope_ok = (
         a3b_g1["G1_grade"] == "PASS"
+        and a3b_g0c["certificate"] == "PASS"
+        and a3b_g0c["exact"]["total"] == 6
         and a3f_u0["grade"] == "VERIFIED_PASS"
         and a3f_u0["eft_selection_rules"]["theorem_u0_1a_zero_nonminimal_weyl_3pt_h_psi_psibar"] is True
         and a3f_u0["eft_selection_rules"]["zero_local_order_s2_counterterm_in_elastic_hpsi"] is True
         and a3f_u1["grade"] == "VERIFIED_PASS"
+        and a3f_h["verdict"]["overall_verdict"] == "A3F_CERTIFIED_FINITE_WINDOW"
+        and a3f_h["verdict"]["link1_full_pass_granted"] is False
+        and a3f_h["unit_highlights"]["U2_uniform_all_spin_tail_certified"] is False
+        and a2c["overall_verdict"] == "A2C_ALL3_CONTINUUM_CERTIFIED"
+        and a2c["c5_sign_upgrade_ready"] is False
+        and a2c["m4_moments_summary"]["zero_b2_b4_conflation"] is True
     )
 
     # --- Harmonization check 5: Quarantine ancestry (enforced above if inside git) ---
@@ -295,7 +314,7 @@ def run_c1(check_live_scratch: Path | None = None) -> dict:
         "upstream_pins_verified": core_verified,
         "upstream_pins_total": len(CORE_10_SLOTS),
         "supplemental_pins_verified": sup_verified,
-        "supplemental_pins_total": len(SUPPLEMENTAL_7_SLOTS),
+        "supplemental_pins_total": len(SUPPLEMENTAL_10_SLOTS),
         "convention_contradiction_found": len(contradictions) > 0,
         "contradictions": contradictions,
         "beta_w_sourced_to_helix_xa4b_and_a4b": beta_w_attr_ok,
@@ -330,9 +349,14 @@ def run_c1(check_live_scratch: Path | None = None) -> dict:
             "a1loop_H0_GeV_exact": a1loop["G2"]["G1c_import"]["H0_GeV"],
             "a1loop_G1_28p01": a1loop["G1_per_c1"]["28.01"]["G1_grade"],
             "a1loop_G2_grade": a1loop["G2"]["grade"],
+            "a3b_g0c_total_dim8_rank": a3b_g0c["exact"]["total"],
             "a3b_g1_grade": a3b_g1["G1_grade"],
             "a3f_u0_grade": a3f_u0["grade"],
             "a3f_u1_grade": a3f_u1["grade"],
+            "a3f_handoff_verdict": a3f_h["verdict"]["overall_verdict"],
+            "a3f_uniform_all_spin_tail_certified": a3f_h["unit_highlights"]["U2_uniform_all_spin_tail_certified"],
+            "a2c_continuum_b2_verdict": a2c["overall_verdict"],
+            "a2c_c5_sign_upgrade_ready": a2c["c5_sign_upgrade_ready"],
         },
         "quarantined_commits_excluded": list(QUARANTINED),
         "pin_audit_table": pin_records,

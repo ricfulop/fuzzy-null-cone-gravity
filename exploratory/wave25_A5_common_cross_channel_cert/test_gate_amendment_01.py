@@ -79,8 +79,9 @@ def _guarded_certified_fixture() -> dict:
         "C1": {
             "upstream_pins_verified": 10,
             "upstream_pins_total": 10,
-            "supplemental_pins_verified": 7,
-            "supplemental_pins_total": 7,
+            "supplemental_pins_verified": 10,
+            "supplemental_pins_total": 10,
+            "convention_contradiction_found": False,
             "beta_w_sourced_to_helix_xa4b_and_a4b": True,
             "beta_w_cited_to_photon_v2": False,
             "w5_euclidean_sign_flip_explicit": True,
@@ -94,6 +95,7 @@ def _guarded_certified_fixture() -> dict:
             },
         },
         "C2": {
+            "psd_violation_found": False,
             "per_species": {
                 sp: {
                     "block_psd_certified": True,
@@ -121,6 +123,7 @@ def _guarded_certified_fixture() -> dict:
             "fixed_t_positivity_claimed": False,
         },
         "C3": {
+            "corridor_inconsistency_found": False,
             "common_c1": "2801/100",
             "common_M_primary_GeV": f"{m_gev.numerator}/{m_gev.denominator}",
             "common_H0_GeV": f"{vg.COMMON_H0_G2_GEV.numerator}/{vg.COMMON_H0_G2_GEV.denominator}",
@@ -134,13 +137,14 @@ def _guarded_certified_fixture() -> dict:
             "dual_rtail_agreement_verified": True,
         },
         "C4": {
-            "mutations_passed": 8,
-            "mutations_total": 8,
+            "mutations_passed": 12,
+            "mutations_total": 12,
             "mutation_escaped": False,
             "link1_pass_forged": False,
             "open_blockers_disclosed": True,
             "erratum60_conditional_enforced": True,
             "pumice_counterexample_det": "-95/256",
+            "pumice_3x3_counterexample_det": "-49/32",
             "pumice_neg95_over_256_negative_control_passed": True,
             "d35_naive_fixed_t_rejected": True,
             "coord_overclaim_mutation_rejected": True,
@@ -190,9 +194,25 @@ def test_amendment_01_pins_and_frozen_immutability():
     assert verdict_sha == vg.FROZEN_VERDICT_SHA256 == amend["frozen_gate_untouched"]["verdict_py_sha256"]
     assert guarded_sha == amend["guarded_verdict_code"]["sha256"]
 
-    assert len(amend["supplemental_upstream_provenance"]) == 7
+    assert len(amend["supplemental_upstream_provenance"]) == 10
     for item in amend["supplemental_upstream_provenance"].values():
         assert len(item["sha256"]) == 64
+
+    # Live SHA-256 verification of all 18 vendored provenance files + numeric beta_W check (@helix #2821)
+    prov = HERE / "provenance"
+    manifest = vg.load_json_strict(prov / "manifest.json")
+    vendored_entries = {k: v for k, v in manifest.items() if k != "__external_p4_live_pins__"}
+    assert len(vendored_entries) == 18
+    for fname, entry in vendored_entries.items():
+        fpath = prov / fname
+        assert fpath.is_file(), f"missing vendored provenance file {fname}"
+        assert hashlib.sha256(fpath.read_bytes()).hexdigest() == entry["sha256"]
+
+    gate = vg.load_json_strict(HERE / "design_gate.json")
+    helix_h = vg.load_json_strict(prov / "helix_xa4b_m1_signoff.json")
+    assert Q(gate["harmonized_conventions"]["beta_mostly_plus_per_alpha_pi_m2"]["w_boson"]) == (
+        -Q(helix_h["beta_weyl_L_E"]["w_boson"])
+    ) == Q(-1, 240)
 
     # Exact rational H0 / m_e check matching @pumice #1871 & @cipher #1878
     consts = amend["exact_shared_scale_constants"]
@@ -202,6 +222,7 @@ def test_amendment_01_pins_and_frozen_immutability():
         consts["m_IR_over_M_exact"]["H0_over_me"]
     ) == vg.EXPECTED_MIR_OVER_M["H0_over_me"]
     assert Q(consts["pumice_1702_negative_control_det"]) == Q(-95, 256)
+    assert Q(consts["pumice_2819_3x3_negative_control_det"]) == Q(-49, 32)
 
 
 def test_old_frozen_fixture_rejected_by_guarded_verdict():
@@ -328,6 +349,36 @@ def test_c3_shared_scale_intersection_and_coordinate_mutations():
     m_naive = deepcopy(base)
     m_naive["C3"]["naive_fixed_t_bound_used"] = True
     assert vg.evaluate_all_guarded(m_naive)["a5_verdict"] == "A5-OBSTRUCTED"
+
+    # @pumice #3125 control 1: extra unrecognized key hh_a2c_dd_corridor='1' -> OBSTRUCTED
+    m_ext = deepcopy(base)
+    m_ext["C3"]["per_mir_scheme"]["1e-6"]["channel_bmax_tilde_caps"]["hh_a2c_dd_corridor"] = "1"
+    assert vg.evaluate_all_guarded(m_ext)["a5_verdict"] == "A5-OBSTRUCTED"
+
+    # @pumice #3125 control 2: uniform 10^6 rescaling of all 5 caps + common/converted fields -> OBSTRUCTED
+    m_scale = deepcopy(base)
+    r = m_scale["C3"]["per_mir_scheme"]["1e-6"]
+    for ck in list(r["channel_bmax_tilde_caps"].keys()):
+        r["channel_bmax_tilde_caps"][ck] = str(Q(r["channel_bmax_tilde_caps"][ck]) * 10**6)
+    for fld in ("common_bmax_tilde_dimless", "common_bmax_Mb_linear_dimless", "common_bmax_lower", "common_bmax_physical_GeV_inv"):
+        r[fld] = str(Q(r[fld]) * 10**6)
+    assert vg.evaluate_all_guarded(m_scale)["a5_verdict"] == "A5-OBSTRUCTED"
+
+
+def test_pumice_2819_malformed_negative_flags_and_3x3_neg49_over_32():
+    """Directly closes @pumice #2819: 6/6 malformed negative flags OBSTRUCT and 3x3 det=-49/32 caught."""
+    base = _guarded_certified_fixture()
+    for fkey in ("separate_entry_weights_used", "fixed_t_positivity_claimed"):
+        for bad_val in (1, "true", None):
+            m = deepcopy(base)
+            m["C2"][fkey] = bad_val
+            res = vg.evaluate_all_guarded(m)
+            assert res["a5_verdict"] == "A5-OBSTRUCTED", f"{fkey}={bad_val!r} escaped!"
+
+    chk3 = vg.check_3x3_symmetric_psd("1", "-3/4", "-3/4", "1", "-3/4", "1")
+    assert chk3["minors_2x2"] == ["7/16", "7/16", "7/16"]
+    assert chk3["det3"] == "-49/32"
+    assert chk3["is_psd"] is False
 
 
 def test_c1_c4_attribution_sign_and_bool_json_guards():

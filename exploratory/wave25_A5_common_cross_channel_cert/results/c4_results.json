@@ -10,7 +10,7 @@
   "gate": "C4",
   "guarded_grade": {
     "grade": "CERTIFIED",
-    "reason": "all 10/10 cross-channel mutations killed and open Link 1 blockers disclosed"
+    "reason": "all 12/12 cross-channel mutations killed and open Link 1 blockers disclosed"
   },
   "link1_pass_forged": false,
   "mutation_battery": [
@@ -83,7 +83,7 @@
       "killed": true,
       "note": "Exporting a b_max above the explicit 5-channel min intersection fails closed (#1748).",
       "observed_grade": "OBSTRUCTED",
-      "observed_reason": "scheme 1e-6 common_bmax_tilde_dimless (8447/5) exceeds explicit channel min (504)",
+      "observed_reason": "scheme 1e-6 common_bmax_tilde_dimless (8447/5) exceeds explicit channel min (504) or audited G1c cap (8447/5)",
       "target_gate": "C3"
     },
     {
@@ -103,30 +103,48 @@
       "observed_grade": "OBSTRUCTED",
       "observed_reason": "adversarial cross-channel mutation escaped or LINK1-PASS was forged",
       "target_gate": "C4"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M11_pumice_2819_malformed_flags_and_3x3_neg49_32",
+      "killed": true,
+      "note": "All 6 malformed negative flags (1/'true'/None) OBSTRUCT and 3x3 (1,-3/4) yields det3=-49/32 (#2819).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "6/6 malformed negative flags rejected + 3x3 pairwise-minors 7/16 but det3=-49/32 caught (#2819)",
+      "target_gate": "C2"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M12_pumice_3125_c3_extra_key_and_1e6_rescale",
+      "killed": true,
+      "note": "Both extra unrecognized cap key and 10^6 uniform cap rescaling OBSTRUCT under closed key-set + audited G1c cap (#3125).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-6 unrecognized extra channel cap key(s) forbidden by closed key-set (#3125): ['hh_a2c_dd_corridor']",
+      "target_gate": "C3"
     }
   ],
   "mutation_escaped": false,
-  "mutations_passed": 10,
-  "mutations_total": 10,
+  "mutations_passed": 12,
+  "mutations_total": 12,
   "open_blockers_disclosed": true,
   "open_link1_blockers_ledger": [
     {
-      "description": "60-digit multiprecision h-gamma factorization (G0b) and symbolic/degree-bounded G0c upper bound (#1662/#1784/#2784).",
+      "description": "G0c exact global rank=6 (0 elastic dim-8 contacts) is certified & cross-family verified (be1a873f...); 60-digit multiprecision G0b factorization stays in progress.",
       "id": "L1-OPEN-01",
-      "lane": "A3b G0b/G0c (photon)",
+      "lane": "A3b G0b (photon); G0c CLOSED (dim=6, #2906/#3122)",
       "status": "OPEN_IN_PROGRESS"
     },
     {
-      "description": "Half-integer spinning dispersive positivity box for h-psi beyond U0/U1.",
+      "description": "A3f canonical handoff (e7a79c55...) certifies 112 (beta, k) pairs across 57 distinct half-integer spins J=3/2..115/2 (A3F_CERTIFIED_FINITE_WINDOW); uniform all-spin tail remains false and X-A3f-U2 cross-family audit is in progress (#2936/#2947/#3000).",
       "id": "L1-OPEN-02",
-      "lane": "A3f U2-U4 (quasar)",
-      "status": "OPEN"
+      "lane": "A3f U2 uniform all-spin tail (quasar c47d25b6; cipher X-A3f-U2 in progress)",
+      "status": "OPEN_FINITE_WINDOW_CERTIFIED"
     },
     {
-      "description": "Full 2D continuum (sigma in [0,1], b) 4x4 graviton-graviton positivity beyond A2b finite-grid x_max=16 SOCP.",
+      "description": "A2c continuum 4x4 positivity for all 3 twice-subtracted B2 channels is CERTIFIED & cross-family verified (4e740427..., c5_sign_upgrade_ready=false); four-times-subtracted B4 R^4 g0 nonlinear continuum positivity remains separate.",
       "id": "L1-OPEN-03",
-      "lane": "A2c M3 (quartz)",
-      "status": "OPEN"
+      "lane": "hh B4 R^4 g0 continuum (A2c B2 CLOSED 4e740427... #3090/#3107)",
+      "status": "OPEN_B4_SEPARATE"
     },
     {
       "description": "Unconditional all-spin coupled (g2, beta^2) and species-bound G3 upgrade under @cipher #2744 intake contract.",
@@ -179,6 +197,16 @@
       "1/4"
     ]
   },
+  "pumice_2819_3x3_negative_control": {
+    "det3": "-49/32",
+    "is_psd": false,
+    "minors_2x2": [
+      "7/16",
+      "7/16",
+      "7/16"
+    ]
+  },
+  "pumice_3x3_counterexample_det": "-49/32",
   "pumice_counterexample_det": "-95/256",
   "pumice_neg95_over_256_negative_control_passed": true,
   "schema_version": "wave25-a5-c4-v1",

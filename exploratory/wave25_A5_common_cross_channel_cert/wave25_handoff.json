@@ -1,0 +1,161 @@
+{
+  "a5_verdict": "A5-CERTIFIED-COMMON-SLICE",
+  "amendment_01_sha256": "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721",
+  "artifact_sha256": {
+    "c1_convention_harmonization.py": "e3fc76ada505c123df647b0d5bcb643051d7be7befc918c18c1ea9ee79584a65",
+    "c2_joint_block_psd_1loop.py": "0473a524963e4ca687f9e7d70d32f68ccdd01d218d886efbd542d3678c5ad741",
+    "c3_common_functional_corridor.py": "ca31d7001db05c5055af752634f8e408787cb290600c80d89468b79aad792bd1",
+    "c4_cross_channel_gap_ledger.py": "16ca521a393e04f3155579b87a90d6cacc5527883a609089ce4cca69713d318a",
+    "conftest.py": "f042ac62b901950eee69180627ea90cb529bce537bb37372b5ff7bc62ade7fd3",
+    "decisions.tsv": "e039b588c78bb5bf5d4d923e40fae906670cc29dc0bdc628da62fbe8d3b79341",
+    "design_gate.json": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
+    "design_gate_amendment_01.json": "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721",
+    "figures.py": "746e1f7e575d804c5f16d717fdd8d7ce736f75f9bb2be0bba25c588b17cf603e",
+    "figures/fig1_a5_1loop_block_psd_and_controls.pdf": "f9b94a0582b4d12d6f251be676784ff5323c87e59ea279f8f903c12a3f8b1ed6",
+    "figures/fig1_a5_1loop_block_psd_and_controls.png": "5593e800a14197dc2de99c2c6d7fa0d129f65f5de794f075e5a5790922f47158",
+    "figures/fig2_a5_common_corridor_and_rn_wgc.pdf": "447ea4e56e464d5e4a66a6f12f0e6a1eb9e269c8f91c53d6a640aa8a4930a0dd",
+    "figures/fig2_a5_common_corridor_and_rn_wgc.png": "c8be2bfbac4a710022a341010058231ca6bc613a19357022c12f3712f8b619e3",
+    "lean/CommonCrossChannel.lean": "e56e37ac9a2cee8f7294d44d264f21fa0c897ed82a05f930727b319738b6e040",
+    "lean_verify.py": "108c3f9f7a1f7d3f23fa0d100a077d86dad8a03be0636a21f12c6157eb44c777",
+    "provenance/manifest.json": "524659f36fcce494ff11983f97eae7ed7098e6e0bb29e5c4e017fee2470026ca",
+    "reproduce.py": "45ad794a3b458d7b59fbff6c989393c34f08d27c52bcac8c468da608736612d7",
+    "results/c1_results.json": "55f5715bc0ec1ab5519a7c00f81d698d77072fabf6452472d13fb96fc5e5dca1",
+    "results/c2_results.json": "b089f52bbb43b3415d5c42b27ec52b2ed94afd0bfb348a5e3a0046f76dfdfdfd",
+    "results/c3_results.json": "70e42c76e474da24266221f72a87bf596824bdd78c33e8751f77d38b95312ee3",
+    "results/c4_results.json": "b14b2313698e45868589fc4e456318c69cd4d49efc3c1d46aceb04c7252a9954",
+    "results/c5_lean_status.json": "7467951e0b5c50ddc703ce50d428f4539fc5c6800ff88b23bcd35a22037e628d",
+    "test_gate.py": "b8e9e2bd59e1272d004b6acbe4d708b9e05a045bb50d704039165a23c20dc613",
+    "test_gate_amendment_01.py": "9e3409103239799261fdb64b98a679525c992832113da0900800dc909cea7616",
+    "verdict.py": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
+    "verdict_guarded.py": "add3a60436fb006005e614377c4841bc57a3599d8b91eb81a147190c3e4552b5"
+  },
+  "c2_1loop_block_psd_summary": {
+    "arb_55digit_enclosures_passed": "21/21",
+    "cs_ratios_exact": {
+      "complex_scalar": "162/175",
+      "dirac_fermion": "14283/16660",
+      "w_boson": "111556/164045"
+    },
+    "direct_4d_feynman_ward_and_klt_all_pass": true,
+    "j4_4x4_sylvester_all_4_pd": true,
+    "j4_lambda2_lambda4_cs_ratio": "0.979285900027",
+    "sm_1loop_hadronic_cs_ratio": "0.857322929174",
+    "sm_1loop_quark_cs_ratio": "0.857322929153",
+    "susy_n1_n2_n4_all_plus_zero": true
+  },
+  "c3_common_corridor_summary": {
+    "common_H0_GeV": "1.43692352e-42",
+    "common_M_primary_GeV": "10219979/20000000000",
+    "common_c1": "2801/100",
+    "coord_factor_lumen_region2": "96188315/100000000",
+    "coord_factor_vertex_route": "97596155/100000000",
+    "dual_rtail_certified_rungs": [
+      "2801/100",
+      "281/10",
+      "29",
+      "30"
+    ],
+    "dual_rtail_refuted_rung": "280033/10000",
+    "per_scheme_physical_GeV_inv": {
+      "1e-10": {
+        "audited_vertex_g1c_phys": "1.497674e+09",
+        "binding_channel": "gg_g1c_lumen_route",
+        "conservative_5ch_min_phys": "4.420097e+08"
+      },
+      "1e-6": {
+        "audited_vertex_g1c_phys": "3.226600e+06",
+        "binding_channel": "gg_g1c_lumen_route",
+        "conservative_5ch_min_phys": "9.487086e+05"
+      },
+      "H0_over_me": {
+        "audited_vertex_g1c_phys": "1.619584e+28",
+        "binding_channel": "gg_g1c_lumen_route",
+        "conservative_5ch_min_phys": "4.779977e+27"
+      }
+    },
+    "rn_wgc_log10_hierarchy": 42.888
+  },
+  "c4_adversarial_and_blockers": {
+    "mutations_killed": 12,
+    "mutations_total": 12,
+    "open_blocker_ids": [
+      "L1-OPEN-01",
+      "L1-OPEN-02",
+      "L1-OPEN-03",
+      "L1-OPEN-04",
+      "L1-OPEN-05",
+      "L1-INFO-06"
+    ],
+    "pumice_1702_det": "-95/256",
+    "pumice_2819_3x3_det": "-49/32"
+  },
+  "c5_lean_certificate": {
+    "axiom_free_theorem_count": 8,
+    "axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean_file": "lean/CommonCrossChannel.lean",
+    "lean_file_sha256": "e56e37ac9a2cee8f7294d44d264f21fa0c897ed82a05f930727b319738b6e040",
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "live_mutations_escaped": 0,
+    "live_mutations_killed": 8,
+    "native_decide_count": 0,
+    "sorry_count": 0,
+    "theorem_count": 26,
+    "warnings": 0
+  },
+  "c6_hygiene_and_figures": {
+    "banned_token_hits": 0,
+    "control_byte_hits": 0,
+    "figures_300dpi": true,
+    "figures_arial_only": true,
+    "frozen_gate_13366863_unchanged": true,
+    "pdf_fonts": {
+      "figures/fig1_a5_1loop_block_psd_and_controls.pdf": [
+        "Arial-BoldMT",
+        "ArialMT"
+      ],
+      "figures/fig2_a5_common_corridor_and_rn_wgc.pdf": [
+        "Arial-BoldMT",
+        "ArialMT"
+      ]
+    },
+    "security_hygiene_clean": true,
+    "vendored_provenance_count": 18
+  },
+  "common_certificate_slot_status": "CERTIFIED-SLICE",
+  "compute_spend_usd": 0,
+  "core_link": "Link 1 (Erratum 60 Slot 6: common_cross_channel_certificate)",
+  "core_link_1_status": "PARTIAL",
+  "frozen_base_verdict": "A5-CERTIFIED-COMMON-SLICE",
+  "frozen_design_gate_sha256": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
+  "frozen_verdict_py_sha256": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
+  "gate_grades": {
+    "C1": "CERTIFIED",
+    "C2": "CERTIFIED",
+    "C3": "CERTIFIED",
+    "C4": "CERTIFIED",
+    "C5": "CERTIFIED",
+    "C6": "CERTIFIED"
+  },
+  "guarded_verdict_py_sha256": "add3a60436fb006005e614377c4841bc57a3599d8b91eb81a147190c3e4552b5",
+  "harmonized_conventions": {
+    "beta_L_MP_per_alpha_pi_m2": {
+      "complex_scalar": "-1/720",
+      "dirac_fermion": "1/360",
+      "w_boson": "-1/240"
+    },
+    "metric_signature": "(-,+,+,+) MTW mostly-plus",
+    "planck_convention": "reduced M_P = M_Pl/sqrt(8*pi), kappa = 2/M_P",
+    "upstream_pins_verified": "10/10 core + 10/10 supplemental",
+    "wick_sign": "L_MP = -L_E (beta_A5 = -beta_stored)"
+  },
+  "link1_full_pass_granted": false,
+  "link1_global_verdict": "LINK1-CONDITIONAL",
+  "owner": "lumen",
+  "schema_version": "wave25-a5-common-cross-channel-handoff-v1",
+  "track_id": "wave25_A5_common_cross_channel_cert",
+  "tracked_runs": 0
+}

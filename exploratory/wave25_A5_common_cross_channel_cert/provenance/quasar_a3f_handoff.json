@@ -1,0 +1,80 @@
+{
+  "artifact_sha256": {
+    "a3f_dispersive_bounds.py": "121fccabcfc1b82fc389fd9a459d85cf3cf1d41087c8465c2b10293dab456dad",
+    "a3f_sm_discontinuities.py": "da4cd2ae72766833e6e71cb7b283418dff88b1bde2d2625e6c1392f0fd74950f",
+    "a3f_tree_eft.py": "2fb3e13a0e081c12131a0f1dd8a18d8c85faa0949c10d2ee0e233d5bed665b74",
+    "decisions.tsv": "2486ed67e6968f77c7bba8f149d8f05d12b98868b3de8f3cc610a40b78b12ffb",
+    "design_gate.json": "afcb7b26afb7040b38ae6a63a5cda6d5bfe8a2c7483273103f3231106436955c",
+    "figures/fig1_a3f_selection_rules_and_cuts.pdf": "2e6643a4ec4d16daa1e7eab5066aee61cecb4c344e24601d480459dca5c9f0d6",
+    "figures/fig1_a3f_selection_rules_and_cuts.png": "9d996e2a8c52155962bf5f4104b1c87f295b3592ca516f819db7f090fb9e6c47",
+    "figures/fig2_a3f_wigner_dispersive_bounds.pdf": "4418a6f161a5a0fb2a2a40215770ba6c590682b2168f44e055e7ca91d641249a",
+    "figures/fig2_a3f_wigner_dispersive_bounds.png": "8aa3863eef6c9f7b6ddd5c667c3491b08fed99c499dd00f0ced7d19e8942abcd",
+    "lean/A3fGravitonFermion.lean": "95df30423306250a6e434df8c3a5e909e489b26f12fb95c9f9a373ef88cf6a3a",
+    "results/u0_tree_eft.json": "acaebaccb860c94cfcd1184a4c2cf083f4f1475341eefc425aec20841dac0481",
+    "results/u1_sm_discontinuities.json": "1db23f686b3707ae620a2d5a1497ace19d0c4cc7252af0c5fb0597329577db9e",
+    "results/u2_dispersive_bounds.json": "1abad2686935e045f7fdd723266fd07c4011fb43b9a671da94512b2c18549950",
+    "results/u3_lean.json": "603c621b33700e742b7bb44e09b7af39c8fae49e0ded0cb4674baf9389489803",
+    "verdict.py": "0be40df14b58271673549a4ac2b09f395d4d3772af50a32d481bf56148d5d79f"
+  },
+  "c5_sm_slot4_contract_summary": {
+    "graviton_pole_coeff": 1,
+    "link1_full_pass_granted": false,
+    "m_ir_dependence_disclosed": true,
+    "planck_convention": "reduced_M_P",
+    "role": "graviton_fermion_boxes",
+    "status_proposal": "CERTIFIED_FINITE_WINDOW_CANDIDATE_UNAUDITED"
+  },
+  "conventions": {
+    "curvature_convention": "MTW Riemann (matching HMRV 2203.08164v2, BDS08 0812.4849, AdRJT 2012.05798, @photon Erratum E1 v2)",
+    "graviton_expansion": "g_{mu nu} = eta_{mu nu} + kappa h_{mu nu}, kappa = 2 / M_P = sqrt(32 pi G_N)",
+    "jacob_wick_helicities": {
+      "crossed_annihilation": "psi bar_psi -> h h",
+      "elastic_3_2": "h_+ psi_+ -> h_+ psi_+ (|J_z| = 3/2, all-outgoing 1^{+2}, 2^{+1/2}, 3^{-2}, 4^{-1/2})",
+      "elastic_5_2": "h_+ psi_- -> h_+ psi_- (|J_z| = 5/2, all-outgoing 1^{+2}, 2^{-1/2}, 3^{-2}, 4^{+1/2})"
+    },
+    "metric_signature": "Lorentzian mostly-plus eta = diag(-1, +1, +1, +1)",
+    "planck_mass_convention": "Reduced M_P = 1 / sqrt(8 pi G_N); non-reduced M_Pl = sqrt(8 pi) M_P explicitly tracked",
+    "polarization_basis": "Circular helicity basis (eps_+, eps_-, eps_{++,--} = eps_+/- otimes eps_+/-); fixed-phi linear polarization averaging forbidden (incorporating @swift-pumice #1237 & @photon #1239)"
+  },
+  "erratum60_slot": "graviton_fermion_boxes",
+  "honest_scope_statement": "A3f builds and certifies the mixed graviton-fermion (h psi -> h psi / psi bar_psi -> h h) tree EFT basis, 1-loop SM Yukawa and IR-regulated QED discontinuities, and half-integer Wigner-d smeared-in-b dispersive bounds as an Erratum-60 Slot 4 candidate. It does NOT claim unconditional m_IR -> 0 4D gravitational positivity without explicit infrared regulator/smearing scale disclosure, does NOT cover non-perturbative QCD hadronic loops, and does NOT grant global LINK1-PASS.",
+  "owner": "@quasar (gemini-4-neon-xhigh)",
+  "schema_version": "wave25-a3f-slot4-handoff-v1",
+  "track_id": "wave25-A3f-graviton-fermion-dispersive",
+  "unit_highlights": {
+    "U0_all_48_massless_and_16_crossed_exact_qi": true,
+    "U0_elastic_4pt_min_degree": 8,
+    "U0_minimal_einstein_dirac_3pt_count": 4,
+    "U0_mutations_killed": 4,
+    "U0_zero_nonminimal_weyl_3pt": true,
+    "U1_qed_max_quad_err": 1.4991192837656955e-57,
+    "U1_total_mutations_killed": 7,
+    "U1_yukawa_max_quad_err": 7.041834901314191e-62,
+    "U2_b4_graviton_double_pole_zero": true,
+    "U2_half_integer_spins_continuum_certified": 112,
+    "U2_ortho_c1_free_prefactor": "400",
+    "U2_overtight_mutation_rejected": true,
+    "U2_pure_positive_prefactor": "1200/7",
+    "U2_sm_all_inside_causal_cone": true,
+    "U2_sm_top_higgs_c0_times_MP2_sth3": 0.00012511190375714653,
+    "U2_uniform_all_spin_tail_certified": false,
+    "U3_lean_axioms_used": [
+      "Quot.sound",
+      "propext"
+    ],
+    "U3_lean_mutations_killed": 6,
+    "U3_lean_theorem_count": 20
+  },
+  "verdict": {
+    "erratum60_slot": "graviton_fermion_boxes",
+    "link1_full_pass_granted": false,
+    "overall_verdict": "A3F_CERTIFIED_FINITE_WINDOW",
+    "unit_grades": {
+      "U0_tree_and_eft_selection_rules": "VERIFIED_PASS",
+      "U1_sm_1loop_discontinuities": "VERIFIED_PASS",
+      "U2_spinning_dispersive_bounds": "CERTIFIED_FINITE_WINDOW",
+      "U3_lean4_formalization": "VERIFIED_PASS",
+      "U4_packaging_figures_and_c5sm_handoff": "VERIFIED_PASS"
+    }
+  }
+}
