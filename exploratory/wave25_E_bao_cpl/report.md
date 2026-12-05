@@ -1,6 +1,6 @@
 # E-BAO: BAO-only corridor for flat CPL dark energy, gate frozen before any grid
 
-**Verdict at this commit: `OPEN_GATE_PENDING`.** The gate is frozen, with four pre-grid amendments (A01–A04) from the cross-family audit #625. G0 (data pins) and G1 (Planck sound-horizon anchor) pass. The calibration fits G2a–c and the map gates G3–G4 are pending. No (w0, wa) map has been computed, and no Σ bound is claimed.
+**Verdict at this commit: `OPEN_GATE_PENDING`.** The gate is frozen, with six pre-grid amendments: A01–A04 from the cross-family audit #625, and A05–A06 by the lane before the first calibration fit. G0 (data pins) and G1 (Planck sound-horizon anchor) pass. The calibration fits G2a–c and the map gates G3–G4 are pending. No (w0, wa) map has been computed, and no Σ bound is claimed.
 
 ## Question
 
@@ -20,14 +20,16 @@ Which points of flat CPL dark energy, (w0, wa), does DESI DR2 BAO alone allow at
 
 Pre-registered region rule: profile χ² over (Ω_m, h, ω_b), with the Gaussian BBN term on ω_b, and Δχ² measured from the minimum over the prior box. Threshold 5.991. Prior box w0 ∈ [−3, 1], wa ∈ [−3, 2], w0 + wa < 0. ΛCDM is inside iff its Δχ² ≤ 5.991.
 
-## Pre-grid amendments (audit #625)
+## Pre-grid amendments
 
-Made after the cross-family audit #625 (swarm board, on commit 44bb44b) and before any grid run or calibration fit. No result motivated them. Each amendment is recorded in `design_gate.json` (`amendments`) and `decisions.tsv`. The original freeze stays in history at 44bb44b.
+A01–A04 were made after the cross-family audit #625 (swarm board, on commit 44bb44b). A05 and A06 were made by the lane. All were made before any grid run or calibration fit, and no result motivated them. Each amendment is recorded in `design_gate.json` (`amendments`) and `decisions.tsv`. The original freeze stays in history at 44bb44b.
 
 - **A01, r_d bracket.** At Ω_r = 0, r_d depends on ω_bc = Ω_m h² − ω_ν, so h·r_d scales as h^0.54 at fixed Ω_m. The profile over h absorbs a constant bracket, and the inferred H0 moves by about +1.85% at 0.99 and −1.85% at 1.01. The earlier statement that h cannot absorb the bracket is withdrawn (D12 is superseded). The audit reports χ²_ΛCDM invariant to 12 digits at Ω_r = 0 and a Δχ²_ΛCDM shift of ±4.8×10⁻⁴ with Ω_r included. Those numbers come from the audit and are not reproduced in this repository; the G2 code will reproduce them. G3 now checks that invariance (tolerance 0.01) and that the absorbing h lies in [0.45, 0.95]. A broken invariance or h-box check is a G3 FAIL even when membership also changes. A membership change gives RD_SENSITIVE only when G3 passes.
 - **A02, E(a)².** The formula uses dimensionless Ω_m, Ω_r and Ω_de, with Ω_de = 1 − Ω_m − Ω_r, so E(1)² = 1. With ω_m = Ω_m h² in the Ω_m slot, E(1)² is about 0.842 at Ω_m = 0.2975 and H0 = 68.51, not 1. The audit also flags a ~1.013 factor from the massive-neutrino term in the radiation density, with Δχ² ≈ 1.7×10⁻³. It is logged as a limit and not corrected.
 - **A03, verdict guards.** Region flags must be booleans. Δχ² values must be finite, non-negative and agree with membership. A post-grid pass needs a region record, so GRID_PERMITTED no longer hides one. `rd_fit_mpc` rejects non-positive or non-finite inputs. `grade_g0` rejects a non-finite covariance. Each guard has a test in `test_gate.py`. The post-grid check is stricter than the audit's wording: a G3 or G4 pass without a region raises, not only when both pass.
 - **A04, H0 text.** The 68.50 text value is in the Conclusions (Sec. IX, p. 33), not Sec. VI, per the audit. It is not re-read in this repository.
+- **A05, BAO-only Ω_r.** G2a and G2c have no h in the parameter set (they sample h·r_d), but E(a) needs Ω_r ∝ 1/h². In those variants Ω_r is evaluated at h_fid = 0.6736 (Planck 2018 central value), so Ω_r ≈ 9.2×10⁻⁵. Made before the first calibration fit. Its effect is reported with the G2a result.
+- **A06, G2a solver checks.** Made before the first G2a fit. The frozen G2a rules are unchanged. A G2a grade also needs every Nelder–Mead start converged within 0.001 fitted σ of the MAP, a finite-difference Newton step from the MAP below 0.001 fitted σ, and σ stable to 1e-4 relative at doubled Hessian steps. A failed check grades G2a FAIL. These guard the solver and add no physics threshold.
 
 ## Verdict classes
 

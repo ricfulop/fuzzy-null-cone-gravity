@@ -93,7 +93,9 @@
     "h_box": [0.4, 1.0],
     "omega_b": "Gaussian prior of prior_bbn, unbounded",
     "bbn_variant": "BAO plus BBN: profile over (Omega_m, h, omega_b), with r_d from rd_fit",
-    "bao_only_variant": "no BBN term; h * r_d is sampled directly; used only for G2a and G2c"
+    "bao_only_variant": "no BBN term; h * r_d is sampled directly; used only for G2a and G2c",
+    "h_fid_bao_only": 0.6736,
+    "h_fid_note": "A05: Planck 2018 central value. It sets Omega_r in the BAO-only variants (G2a, G2c), which have no h in their parameter set. No other use."
   },
   "observables": {
     "c_over_100_mpc": 2997.92458,
@@ -122,6 +124,7 @@
       "correlation": -0.92,
       "tolerance_sigma": 0.5,
       "sigma_ratio_window": [0.85, 1.15],
+      "numerical_preconditions": {"amendment": "A06", "nelder_mead_starts": [[0.2, 95.0], [0.3, 101.0], [0.4, 110.0], [0.25, 105.0]], "hessian_steps": [0.00001, 0.0001], "start_agreement_sigma": 0.001, "newton_step_sigma": 0.001, "sigma_double_step_relative": 0.0001},
       "source": "arXiv:2503.14738 eq. (17)"
     },
     "G2b": {
@@ -225,7 +228,9 @@
     {"id": "A01", "amends": ["r_d_bracket", "gates.G3", "decisions D12"], "reason": "audit #625 MAJOR-1: h absorbs a constant r_d bracket at fixed Omega_m, so the claim that h cannot absorb it is false; G3 FAIL (broken invariance or h-box) outranks a membership change", "pre_grid": true},
     {"id": "A02", "amends": ["model.E_of_a_squared", "model.Omega_r", "model.Omega_de"], "reason": "audit #625 MAJOR-2: lowercase omega_* were used where Omega_* were meant; with omega_m = Omega_m h^2 in the Omega_m slot, E(1)^2 is about 0.842 at Omega_m = 0.2975 and H0 = 68.51, not 1", "pre_grid": true},
     {"id": "A03", "amends": ["verdict.py", "test_gate.py", "post_grid_exports"], "reason": "audit #625 MAJOR-3: string or None flags were accepted, post-grid passes without a region returned GRID_PERMITTED (the guard now raises for any G3 or G4 pass without a region, stricter than the audit's both-pass wording), rd_fit_mpc returned complex values on non-positive input, grade_g0 accepted a non-finite covariance, and negative delta chi2 was accepted", "pre_grid": true},
-    {"id": "A04", "amends": ["informational_targets.H0_text_value"], "reason": "audit #625 citation note: the 68.50 text value is in Sec. IX (Conclusions), not Sec. VI", "pre_grid": true}
+    {"id": "A04", "amends": ["informational_targets.H0_text_value"], "reason": "audit #625 citation note: the 68.50 text value is in Sec. IX (Conclusions), not Sec. VI", "pre_grid": true},
+    {"id": "A05", "amends": ["bao_only_variant", "model.Omega_r"], "reason": "BAO-only variants (G2a, G2c) have no h in their parameter set, but E(a) needs Omega_r, which scales as 1/h^2. Omega_r is evaluated at the Planck 2018 central value h_fid = 0.6736 in those variants. The effect on E(z) is about 1e-4; the sensitivity at h = 0.60 and 0.75 is reported with the G2a result. No frozen value changes.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A06", "amends": ["calibration_targets.G2a", "gates.G2a"], "reason": "Pre-fit solver checks for the G2a fit. The frozen G2a rules (0.5 sigma MAP tolerance, sigma-ratio window) are unchanged. A G2a grade also needs: (i) every Nelder-Mead start converged and lies within 0.001 fitted sigma of the MAP; (ii) the finite-difference Newton step from the MAP is below 0.001 fitted sigma in both parameters; (iii) the fitted sigmas at Hessian steps delta and 2 delta agree to 1e-4 relative. A failed check grades G2a FAIL. These guard the solver against a grade from a non-converged fit and add no physics threshold. Made before the first G2a fit.", "pre_grid": true, "before_calibration_fit": true}
   ],
-  "freeze_note": "Frozen before any (w0, wa) grid or calibration fit. Amendments A01-A04 were made before any grid run or calibration fit, for the audit reasons recorded above; no result motivated them. Any change to these values after a grid run needs a new design file and a new record."
+  "freeze_note": "Frozen before any (w0, wa) grid or calibration fit. Amendments A01-A04 were made before any grid run or calibration fit, for the audit reasons recorded above. A05 and A06 were made before the first calibration fit (G2a). No result motivated any amendment. Any change to these values after a grid run needs a new design file and a new record."
 }
