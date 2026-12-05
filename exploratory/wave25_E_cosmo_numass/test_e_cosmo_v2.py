@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D87).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D88).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -7,6 +7,7 @@ Run from this folder, writing no bytecode and no pytest cache:
 Importing reproduce_v2 writes nothing. The cross-checks below use decimal arithmetic at high
 precision, which does not depend on Rule E, so a sign error in Rule E cannot hide in both places.
 """
+import contextvars
 import copy
 import pathlib
 import re
@@ -1356,6 +1357,72 @@ def test_T14_joins_the_roster_at_D87_and_no_other_registered_mutant_moves_a_flag
     for name in rp.MUTANTS:
         fails, _ = rp.run_checks(gate28, gate29, name)
         assert (fails["T14"] == []) == (name != "M7"), name
+
+
+# ---------------------------------------------------------------- the floor mode of a run, nested and copied calls (D88)
+
+def _before_T24_once(monkeypatch, body):
+    """Calls body() once, just before the first check_T24 of the next run. The check itself still runs and returns."""
+    original = rp.check_T24
+    done = []
+
+    def hooked(*args, **kwargs):
+        if not done:
+            done.append(True)
+            body()
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(rp, "check_T24", hooked)
+
+
+def test_D88_a_nested_M5_run_inside_an_M6_run_leaves_both_kill_sets_as_in_serial_runs(gates, monkeypatch):
+    gate28, gate29 = gates
+    serial_m6, _ = rp.run_checks(gate28, gate29, "M6")
+    serial_m5, _ = rp.run_checks(gate28, gate29, "M5")
+    inner = {}
+    _before_T24_once(monkeypatch, lambda: inner.update(rp.run_checks(gate28, gate29, "M5")[0]))
+    outer, _ = rp.run_checks(gate28, gate29, "M6")
+    assert inner == serial_m5
+    assert outer == serial_m6                      # the inner run restores the outer M6 pair on return
+    assert rp.floor_mode() == (False, False)       # outside any run the readers see the module pair
+
+
+def test_D88_a_run_in_a_copied_context_inside_an_M5_run_leaves_both_kill_sets_as_in_serial_runs(gates, monkeypatch):
+    gate28, gate29 = gates
+    serial_m5, _ = rp.run_checks(gate28, gate29, "M5")
+    serial_m6, _ = rp.run_checks(gate28, gate29, "M6")
+    inner = {}
+    # copy_context copies the running context, so the M6 run sets its pair in the copy and not in the outer M5 run
+    _before_T24_once(monkeypatch,
+                     lambda: inner.update(contextvars.copy_context().run(rp.run_checks, gate28, gate29, "M6")[0]))
+    outer, _ = rp.run_checks(gate28, gate29, "M5")
+    assert outer == serial_m5
+    assert inner == serial_m6
+
+
+def test_D88_an_exception_inside_a_run_restores_the_module_pair_and_the_baseline_is_unchanged(gates, monkeypatch):
+    gate28, gate29 = gates
+    baseline, _ = rp.run_checks(gate28, gate29)
+    original = rp.check_T24
+
+    def raises(*args, **kwargs):
+        raise RuntimeError("injected at T24")
+
+    monkeypatch.setattr(rp, "check_T24", raises)
+    with pytest.raises(RuntimeError):
+        rp.run_checks(gate28, gate29, "M6")
+    monkeypatch.setattr(rp, "check_T24", original)
+    assert rp._FLOOR_MODE.get() is None
+    assert rp.floor_mode() == (False, False)
+    again, _ = rp.run_checks(gate28, gate29)
+    assert again == baseline
+
+
+def test_D88_run_checks_does_not_write_the_module_pair(gates):
+    gate28, gate29 = gates
+    rp.run_checks(gate28, gate29, "M5")
+    rp.run_checks(gate28, gate29, "M6")
+    assert (rp.CENTRAL_IC19, rp.CENTRAL_LINEAR) == (False, False)
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

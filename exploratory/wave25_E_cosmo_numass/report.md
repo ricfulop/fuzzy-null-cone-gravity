@@ -990,3 +990,38 @@ Tests. test_e_cosmo_v2.py collects 164 tests (159 before): four new (the one-thr
 Still open in this slice: M8 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by reference (T31, pending), and the T1 check named by the gate for M5 and M6. For the gate's owner: the M8 annotation omits R22 (#6896, #6924, #6964, #7037), so M8's record will name R22; and the T1 inventory (#7129): the six live values and the two box roots pass their Rule E brackets now, while the 16 derived values are withdrawn from v2.4 on and would need a pinned historical reference.
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (186 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, twenty-eighth commit (E-cosmo D88, harness only)
+
+No mutant is registered in this commit. It changes how the M5 and M6 floor pairs reach the central floors: a run's pair is
+held per context, not in two module globals that run_checks wrote and cleared.
+
+- **Mechanism.** run_checks sets _FLOOR_MODE to (IC19, linear) for its call and resets it in a finally, using the token.
+  floor_mode() returns that pair in the current context, or the module pair when no run is in progress. central_edge and
+  linear_floor read floor_mode(), so every reader of a central floor sees the pair of the run it sits inside. A baseline
+  run sets (False, False) itself, so a module pair left by a caller does not reach it. run_checks no longer writes the
+  module pair; the direct readers and the _under_m5 and _under_m6 seams still use it outside a run.
+- **Nested and copied calls.** Four tests (D88 section): a nested M5 run inside an M6 run; an M6 run in a copy of the
+  running context (contextvars.copy_context) inside an M5 run; an exception inside a run, which leaves the module pair and
+  the baseline unchanged; and run_checks not writing the module pair. The first two compare the outer and the inner kill
+  sets with the serial runs.
+- **Red check.** Against the D87 head (git archive of 6ff4fb13 in a scratch copy), the nested test fails at its outer M6
+  assertion and the copied-context test fails at its outer M5 assertion, so both detect the defect the verifiers reported
+  (#7142, #7182). The exception test errors there on the missing _FLOOR_MODE name, so it does not show the defect, and the
+  module-pair test passes there, because the old code also left the module pair alone. Both are kept as contract guards.
+- **Unchanged.** Every check, label, roster, kill set and record. results/reproduce_v2_slice1.json is byte-identical
+  (sha256 b0438856d42ced07cdf4992d332e582819a41b4bd29782773d578349aa75e801), so its decision field still reads D87 and the
+  open list is unchanged.
+
+Tests: test_e_cosmo_v2.py collects 168 tests (164 before) and test_e_cosmo.py 22. 190 pass under -W error with 0 skipped.
+Regenerate the results before the suite.
+
+Still open in this slice: M8 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by
+reference (T31, pending), and the T1 check named by the gate for M5 and M6. The historical T1 values are in the lane folder
+(design_gate_v2_3.json lines 269-286, not yet pinned by reproduce_v2.py): @pumice (#7184) and @swift-cipher (#7198) replayed
+that M5 and M6 each fail the same four central-floor entries at 1e-12, as @calcite (#7166) found. The gate owner decides
+whether T1 reads them; this commit does not add T1.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (190 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.

@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D87).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D88).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -50,6 +50,7 @@ replay, and the handoff of boundaries by reference (T31, pending).
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
 """
+import contextvars
 import functools
 import hashlib
 import json
@@ -91,11 +92,16 @@ C_LO, C_HI = Fraction("0.002421"), Fraction("0.002547")
 # Best-fit splittings, eV^2: the numbers quoted in rules.sum_only_floors of the gate.
 A_BEST, B_BEST, C_BEST = Fraction("0.0000749"), Fraction("0.002513"), Fraction("0.002484")
 # M5 (D85): the NuFIT 6.0 IC19 best fits without SK-atm, eV^2 (design_gate.json, sources.nufit6.IC19_noSKatm). The
-# central floors read them only while CENTRAL_IC19 is set, which run_checks does for the M5 run and nothing else does.
+# central floors read them only while the IC19 switch of the run is set, which run_checks sets for the M5 run and
+# nothing else does (D88).
 B_IC19_BEST, C_IC19_BEST = Fraction("0.002534"), Fraction("0.002510")
+# The module pair: what a direct reader sees outside a run. run_checks does not write it (D88).
 CENTRAL_IC19 = False
-# M6 (D86): the central floors read as A + B, with no square roots. run_checks sets CENTRAL_LINEAR for the M6 run only.
+# M6 (D86): the central floors read as A + B, with no square roots. run_checks sets the linear switch for the M6 run only.
 CENTRAL_LINEAR = False
+# D88: the (IC19, linear) pair of the run_checks call in progress, held per context. A nested or overlapping call cannot
+# change the pair of the run it sits inside, because each context has its own value. None outside a run.
+_FLOOR_MODE = contextvars.ContextVar("e_cosmo_floor_mode", default=None)
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
 CENTRAL_TEXT = ("NO: a 7.49e-5, b 2.513e-3", "IO: c 2.484e-3, a 7.49e-5")
@@ -119,11 +125,11 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # sees it.
 # "kill_value" (M4, D84) sets the kill sum of both orderings to the degenerate 0.0642 eV bound, with no buffer; its target
 # is the bound, and every reader of th sees it.
-# "ic19" (M5, D85) reads the central floors from the IC19 best fits for that run only: run_checks sets CENTRAL_IC19,
-# and central_edge reads it, so every reader of a central floor sees it.
-# "linear" (M6, D86) reads the central floors as A + B, with no square roots, for that run only: run_checks sets
-# CENTRAL_LINEAR, and floor_sign, floor_enclosure and floor_truncation read it, so every reader of a central floor sees
-# it. The radicands are unchanged, so check_rule_b, which reads them, does not fire.
+# "ic19" (M5, D85) reads the central floors from the IC19 best fits for that run only: run_checks sets the IC19 switch
+# of the run (D88), and central_edge reads it, so every reader of a central floor sees it.
+# "linear" (M6, D86) reads the central floors as A + B, with no square roots, for that run only: run_checks sets the
+# linear switch of the run (D88), and floor_sign, floor_enclosure and floor_truncation read it, so every reader of a
+# central floor sees it. The radicands are unchanged, so check_rule_b, which reads them, does not fire.
 # "flag" (M7, D87) moves the flag_fc_0p053 threshold to the target for check_T14 only. No label reads a flag, so only
 # the flag record of R02 and R28 changes.
 MUTANTS = {
@@ -345,12 +351,21 @@ def box_edge(ordering, corner, lightest, name=""):
     return Edge(name, ordering, corner, lightest, A, B)
 
 
+def floor_mode():
+    """The (IC19, linear) pair of the central floors: the pair that run_checks set for the call in progress in this
+    context (D88), or the module pair when no run is in progress, which the direct readers and their tests use."""
+    mode = _FLOOR_MODE.get()
+    return (CENTRAL_IC19, CENTRAL_LINEAR) if mode is None else mode
+
+
 def central_edge(ordering):
-    """Rule E at lightest mass 0 with the best-fit splittings: the central floor. Under M5 (CENTRAL_IC19, D85) the IC19
-    best fits replace IC24 here; the gate's frozen references still quote IC24, and rule_b and T32 compare against them."""
+    """Rule E at lightest mass 0 with the best-fit splittings: the central floor. Under M5 (the IC19 switch, D85)
+    the IC19 best fits replace IC24 here; the gate's frozen references still quote IC24, and rule_b and T32 compare
+    against them."""
+    ic19 = floor_mode()[0]
     if ordering == "NO":
-        return Edge("NO central floor", "NO", "best", ZERO, A_BEST, B_IC19_BEST if CENTRAL_IC19 else B_BEST)
-    c = C_IC19_BEST if CENTRAL_IC19 else C_BEST
+        return Edge("NO central floor", "NO", "best", ZERO, A_BEST, B_IC19_BEST if ic19 else B_BEST)
+    c = C_IC19_BEST if ic19 else C_BEST
     return Edge("IO central floor", "IO", "best", ZERO, c, c - A_BEST)
 
 
@@ -363,7 +378,7 @@ def _grid_below(v, places):
 
 def linear_floor(e):
     """True when e is a central floor and the M6 switch is on. Its value is then A + B, with no square roots (D86)."""
-    return CENTRAL_LINEAR and e.corner == "best"
+    return floor_mode()[1] and e.corner == "best"
 
 
 def floor_sign(s, e):
@@ -1438,18 +1453,17 @@ def check_T22(gate, rendering="exact", th=None):
 
 
 def run_checks(gate28, gate29, mutant=None):
-    """All slice-1 checks. Returns (failures by check name, records). mutant is a key of MUTANTS. The M5 switch
-    (CENTRAL_IC19, D85) and the M6 switch (CENTRAL_LINEAR, D86) are on for this run only, and off again on return even
-    when a check raises."""
-    global CENTRAL_IC19, CENTRAL_LINEAR
+    """All slice-1 checks. Returns (failures by check name, records). mutant is a key of MUTANTS. The M5 switch (IC19,
+    D85) and the M6 switch (linear, D86) hold for this run only. The pair is set in a context variable (D88), so a
+    nested or overlapping call keeps its own pair, and the previous pair is restored on return even when a check
+    raises. A baseline run sets (False, False) itself, so no module pair left by a caller reaches it, and run_checks
+    does not write the module pair."""
     kind = None if mutant is None else MUTANTS[mutant][0]
-    CENTRAL_IC19 = kind == "ic19"
-    CENTRAL_LINEAR = kind == "linear"
+    token = _FLOOR_MODE.set((kind == "ic19", kind == "linear"))
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
-        CENTRAL_IC19 = False
-        CENTRAL_LINEAR = False
+        _FLOOR_MODE.reset(token)
 
 
 def _run_checks(gate28, gate29, mutant=None):
@@ -1483,11 +1497,11 @@ def _run_checks(gate28, gate29, mutant=None):
         elif kind == "kill_value":
             kill_value = dec_fraction(target)   # M4 (D84): the kill sum of both orderings is the 0.0642 eV bound
         elif kind == "ic19":
-            pass                                # M5 (D85): central_edge reads CENTRAL_IC19, which run_checks sets
+            pass                                # M5 (D85): central_edge reads the IC19 switch, which run_checks sets (D88)
         elif kind == "flag":
             flag_override = {M7_FLAG: dec_fraction(target)}   # M7 (D87): only check_T14 reads the moved threshold
         elif kind == "linear":
-            pass                                # M6 (D86): the floor readers read CENTRAL_LINEAR, which run_checks sets
+            pass                                # M6 (D86): the floor readers read the linear switch, which run_checks sets (D88)
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
