@@ -98,3 +98,31 @@ def test_leak_detector_catches_a_float_cast():
     finally:
         mp.mp.dps = old
         E.mom = real_mom
+
+
+def test_constants_binary_exact():
+    """@helix #2002: the 1e-30 probe cannot see a theta-independent binary64 factor, so every float constant and
+    float literal in the substituted engine must be a short dyadic rational (exactly representable)."""
+    import re
+    from fractions import Fraction
+
+    E, text = M.build()
+    consts = [E.KAPPA, E.S_EH, E.XI, E.BETA] + [float(x) for x in E.ETA.ravel()]
+    # sweep() holds only G0a sample points (E, theta, phi), never constants of the amplitude path; drop its body
+    i = text.index("def sweep(")
+    j = text.find("\ndef ", i + 1)
+    path_text = text[:i] + (text[j:] if j >= 0 else "")
+    lits = [float(x) for x in re.findall(r"(?<![\w.])(\d+\.\d+(?:e-?\d+)?)", path_text)]
+    assert lits, "literal scan found nothing"
+    for x in consts + lits:
+        f = Fraction(x)
+        assert f.denominator & (f.denominator - 1) == 0 and f.denominator <= 2 ** 4, x
+        assert abs(f.numerator) <= 2 ** 10, x
+    assert "math." not in text and "float(" not in text  # no binary64 transcendental or cast survives
+
+
+def test_constants_check_mutation():
+    from fractions import Fraction
+    bad = 0.1  # e.g. a coupling typed as a decimal
+    f = Fraction(bad)
+    assert not (f.denominator & (f.denominator - 1) == 0 and f.denominator <= 2 ** 4)
