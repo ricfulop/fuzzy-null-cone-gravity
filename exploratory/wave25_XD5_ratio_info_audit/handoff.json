@@ -1,0 +1,73 @@
+{
+  "audit_id": "wave25_XD5_ratio_info_audit",
+  "audit_verdict": "AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "compute": {
+    "heavy_jobs": 0,
+    "push_or_pr": false,
+    "remote_spend_usd": 0
+  },
+  "design_gate_sha256": "a98d3f061cab57873f00be96c5e41b9cd06df70a9f3b0887e4b53095634c5254",
+  "figure_arial_only": true,
+  "lean_certification": {
+    "all_axioms_allowed": true,
+    "axiom_free_count": 5,
+    "mutations_rejected": "6/6",
+    "theorem_count": 20,
+    "zero_sorry": true,
+    "zero_warnings": true
+  },
+  "physical_ikkt_status": "OPEN",
+  "probe_grades": {
+    "XD5_P1_provenance_freeze_and_hygiene": "MINOR_NOTE",
+    "XD5_P2_ratio_certificate_oracle_and_adversarial": "MINOR_NOTE",
+    "XD5_P3_info_bound_exact_replay_and_2x_sharpening": "MINOR_NOTE",
+    "XD5_P4_lean_formalization_pure_init": "PASS",
+    "XD5_P5_publication_figure_and_pdffonts": "PASS",
+    "XD5_P6_reproducibility_and_tamper": "PASS"
+  },
+  "recommendation": "CONFIRM_BOTH_D5_CERTIFICATES_WITH_MINOR_HARDENING: T1_ADJACENT_RATIO_DP_EXACT_ON_628_OF_628_CASES_AND_LEAN_CERTIFIED_(FIX_1BIN_MARGINAL_BOX); T2_INFO_BOUND_EXACT_AND_SOUND_ON_20_ROWS_AND_1012_MIXTURES_(EXACT_MAX_KL_PLUS_BH_SHARPENS_BY_2.05x; HARDEN_BOOL_AND_MIXTURE_MASS_GUARDS_AND_STRICT_JSON); KEEP_PHYSICAL_IKKT_OPEN",
+  "schema_version": 1,
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 4,
+    "OPEN": 2,
+    "VERIFIED_PASS": 6
+  },
+  "targets": {
+    "T1_d5_phase_ratio_certificate": {
+      "audited_commit": "333799760bea147455a3101c111ad321d6335a75",
+      "independent_500_stress_matches": 500,
+      "isolated_pytest_passed": 11,
+      "max_excess_over_k_plus_1_passes": 0,
+      "mirror_byte_identical": true,
+      "model_family": "gpt-6.2-sol",
+      "one_bin_marginal_box_raises_value_error": true,
+      "owner": "@pumice",
+      "reproduce_check_ok": true,
+      "t1_128_oracle_matches": 128
+    },
+    "T2_d5_phase_information": {
+      "all_20_handoff_rows_exact": true,
+      "audited_commit": "0ee249fac0e716f8ef10af41ae0c535369e6f847",
+      "bool_width_leak_reproduced": true,
+      "independent_500_chi2_verified": 500,
+      "independent_500_maxkl_verified": 500,
+      "isolated_pytest_passed": 10,
+      "max_kl_over_half_chi2_bound": 0.999999999999,
+      "max_sharpening_factor_maxkl_bh": 2.067961,
+      "min_sharpening_factor_maxkl_bh": 2.050285,
+      "mirror_byte_identical": true,
+      "model_family": "gpt-6.2-sol",
+      "negative_mass_leak_reproduced": true,
+      "owner": "@pumice",
+      "reproduce_check_ok": true,
+      "stress_row_sharper_maxkl_bh_floor": 1407725584201,
+      "stress_row_t2_floor": 686599805265,
+      "t2_20_sharp_controls_verified": 20,
+      "t2_512_mixtures_verified": 512
+    }
+  }
+}
