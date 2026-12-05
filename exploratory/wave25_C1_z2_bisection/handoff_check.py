@@ -9,7 +9,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HASHED = ["report.md", "decisions.tsv", "reproduce.py", "lean/C1Certificate.lean",
+HASHED = ["report.md", "decisions.tsv", "reproduce.py", "lean/C1Certificate.lean", "p5_local_charts_results.json",
           "p5_c1_flux_results.json", "p5_chirality_results.json", "p5_flux_lattice_results.json",
           "p5_euler_results.json"]
 
@@ -62,7 +62,7 @@ def expected():
         },
         "open": [
             "mixed vertical/horizontal integral classes in H^4(Y,Z)",
-            "independent chart check of the I6 node number -6/5",
+            "global engine computation of Ha(C1)^2 (node -6/5 verified in a local chart, p5_local_charts.py)",
             "other P3 witnesses (62 clean Option A, 177 Option B)",
             "vector-like triplet counts on C2 (genus 41), moduli stabilization, rank-3 Yukawa",
         ],

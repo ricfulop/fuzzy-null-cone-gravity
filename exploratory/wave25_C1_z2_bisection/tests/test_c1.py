@@ -18,6 +18,7 @@ import handoff_check  # noqa: E402
 import p4_global  # noqa: E402
 import p4b_yukawa  # noqa: E402
 import p5_c1_flux  # noqa: E402
+import p5_local_charts  # noqa: E402
 
 LEAN = os.path.expanduser("~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean")
 LEAN_FILE = os.path.join(HERE, "lean", "C1Certificate.lean")
@@ -57,6 +58,12 @@ def test_local_numbers_and_anomaly():
     assert (b(p5_c1_flux.E_HA, p5_c1_flux.E_10B), b(p5_c1_flux.E_HA, p5_c1_flux.E_MA)) == (Fr(3, 5), Fr(1, 5))
     assert -2 + b(p5_c1_flux.E_HA, p5_c1_flux.E_HA) == Fr(-6, 5)
     assert 1 * b(p5_c1_flux.E_HA, p5_c1_flux.E_10B) == 3 * b(p5_c1_flux.E_HA, p5_c1_flux.E_MA)
+
+
+def test_local_charts_recompute():
+    r = p5_local_charts.run()
+    assert r == load("p5_local_charts_results.json")
+    assert r["node_n_f"] == "-6/5" and r["E2C1_dot_HaC2"] == p5_c1_flux.E_HA[1]
 
 
 def test_mutation_wrong_10_weight_breaks_anomaly_identity():

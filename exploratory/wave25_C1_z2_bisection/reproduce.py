@@ -19,6 +19,7 @@ STAGES = [
     ("p5_flux_lattice.py", "p5_flux_lattice_results.json"),
     ("p5_chirality.py", "p5_chirality_results.json"),
     ("p5_c1_flux.py", "p5_c1_flux_results.json"),
+    ("p5_local_charts.py", "p5_local_charts_results.json"),
 ]
 
 

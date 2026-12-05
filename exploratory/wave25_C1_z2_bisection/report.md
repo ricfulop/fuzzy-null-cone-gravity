@@ -81,9 +81,14 @@ Tier labels: dimension-4 R-parity violation is forbidden by the exact Z2, while 
 
 1. **Mixed integral classes.** H^4(Y, Z) is not the orthogonal sum of its vertical, remainder and horizontal projections. A class with fractional vertical part and compensating horizontal part could in principle carry these chiralities with integral n_D3. Settling this needs the integral lattice and the (2,2) Hodge locus, which are not computed.
 2. **Local fibre data.**
-   - The I6 node number -6/5 comes from the excess-bundle degree (-2), not from an engine computation. It sets the 1123 denominator.
-   - The E6 and SU7 numbers are checked only through the anomaly identity 1 x E6 = 3 x SU7.
-   - An independent chart computation of the node is the first audit target.
+   - The I6 node number -6/5 sets the 1123 denominator. It is now checked in an explicit local chart (`p5_local_charts.py`):
+     - E2 is the ODP u v = y q inside smooth Y4.
+     - Ha(C1) and Ha(C2) meet cleanly along the fibre line, with excess rank 1 and degree -2.
+     - Hb(C1) meets Ha(C2) transversally in one point.
+     - So E2|C1 . Ha(C2) = -2 + 1 = -1, which equals the weight entry e_Ha,2 that gauge invariance requires. That is an independent consistency check.
+   - On C1, g = (b1/c1)(c0 X + c1 v), so the E6 limit K is disjoint from 10b (v e0 is in the SR ideal).
+   - The E6 and SU7 numbers are cross-checked by the anomaly identity 1 x E6 = 3 x SU7.
+   - A full global engine computation of Ha(C1)^2 (non-complete-intersection cycle) is still not done.
 3. **Other bases and tops.** The obstruction is scoped to this base, the tau_{4,1} top and the split C1 = E1. Other dP_n witnesses from P3 (62 clean Option A, 177 Option B) may behave differently. The determinant structure of P5.3 recurs whenever the Higgs-component map is invertible.
 4. **Not reached:** vector-like Higgs-triplet counts on C2 (genus 41), the hypercharge-flux tree coupling split (19A: 1-5%), moduli stabilization, and the C3 rank-3 Yukawa determinant.
 5. **Not done:** restriction surjectivity for gamma0 is coker 4 (X-C1-P4 B2). Global gamma0 sections all contain P. This was handled by the fixed-component analysis, not by a new base.
