@@ -69,7 +69,7 @@ The verdict is the highest class by precedence UNSOURCED > AMBIGUOUS > MISMATCH 
 
 **spline (#178, #267).**
 - R2-23 (PRD 102, 112011) is verified in the arXiv metadata of 2010.16098v2.
-- R2-24 (1.9 Mt·yr for ten years at a 0.19 Mt fiducial mass) is verified. The Fig. 149 caption says "for a single detector after 10 years (a 1.9 Mton·year exposure)" (line 12165), and the fiducial volume is 187 kton (line 9952; TABLE VII, line 3144). The frozen gate's pointer note said 188 kt; the source says 187 kt. Both round to 0.19 Mt, so the verdict does not change.
+- R2-24 (1.9 Mt·yr for ten years at a 0.19 Mt fiducial mass) is verified. The 1.9 Mt·yr exposure is TABLE XLVIII's for the 1TankHD design (lines 13932–13937). The 10-year single-detector exposure is TABLE XLIX's (lines 14097–14098), and its lead-in (lines 13934–13935) also gives 1.9 Mton·year. The 187 kton fiducial volume is TABLE VII's for HK-1TankHD (line 3144). Ten years at 0.187 Mt is 1.87 Mt·yr, which rounds to 1.9. The Fig. 149 caption (lines 12160–12165) belongs to a neutrino mass-hierarchy/octant figure and is not used as the nucleon-decay source. The frozen gate's pointer note said 188 kt; the source says 187 kt. Both round to 0.19 Mt, so the verdict does not change.
 
 ## Correction to round 1
 
@@ -84,7 +84,7 @@ Round 1's "no CL" applies to the p → e⁺π⁰ range and to the n → e⁻K⁺
 
 ## Reproduction checks
 
-These rows recompute the arithmetic the posts state. They sit outside the verdicts. REP-07 and REP-08 are text checks. REP-09a and REP-09b are arithmetic on Σm_ν bounds, so open limit 14 applies to them.
+These rows recompute the arithmetic the posts state. They sit outside the verdicts. REP-07 and REP-08 are text checks. REP-07 checks the wording of the Fig. 149 caption as the frozen gate names it (TC-14); that caption is for a neutrino figure, so R2-24 does not rely on it. REP-09a and REP-09b are arithmetic on Σm_ν bounds, so open limit 14 applies to them.
 
 | ID | Claim | Computed | Stated | Status |
 |---|---|---|---|---|
@@ -162,7 +162,7 @@ These rows recompute the arithmetic the posts state. They sit outside the verdic
 | R2-21 | arXiv:2203.11246v1 | abstract |
 | R2-22 | arXiv:2301.08361v2 | abstract (saved lines 61-67: the searched mass range); section heading 'Joint Planck and BOSS axion constraints' (line 154); Table 2 caption (lines 2175-2192: the 95% applies to the Ω_a h² column) |
 | R2-23 | arXiv:2010.16098v2 | the arXiv abstract page (saved by curl), metadata line 'Journal reference' |
-| R2-24 | arXiv:1805.04163v2 | Fig. 149 caption (saved lines 12160-12165: 'for a single detector after 10 years. (a 1.9 Mton·year exposure)'); the statement 'with 187 kton fiducial volume unless otherwise noticed' (lines 9951-9952); TABLE VII fiducial-volume row (line 3144) |
+| R2-24 | arXiv:1805.04163v2 | TABLE XLVIII lead-in and caption (saved lines 13932-13937; '1.9 Megaton·year exposure of the 1TankHD design', line 13937); TABLE XLIX caption (lines 14097-14098; 'A 10 year exposure of a single detector has been assumed', 1TankHD configuration; its lead-in at lines 13934-13935 also gives 'after a 1.9 Mton·year exposure'); TABLE VII fiducial-volume row for HK-1TankHD (line 3144; caption lines 3134-3137) |
 
 ## Honest open limits
 
