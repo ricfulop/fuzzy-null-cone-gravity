@@ -109,6 +109,12 @@ def test_p2_blowup_synthetic_lifting_and_contraction():
     cert_loc = contraction_and_isolation_cert(P_irr, cones_loc, walls_loc, Ring(P_irr.points, cones_loc), s, P_irr.active, [])
     assert cert_loc["S3"] == 9 and cert_loc["rank_G"] == 1 and cert_loc["isolated"] is True
 
+    # Deterministic tie_seed perturbation check
+    h_seed1 = p2_lifting_heights(P_irr, s, t["triangle"], variant=0, op_set=set(P_irr.active), tie_seed=1)
+    assert h_seed1 != h
+    cones_s1, _ = star_triangulation_int(P_irr, h_seed1)
+    assert verify_p2_star_in_frst(cones_s1, s, t["triangle"])[0] is True
+
     # Split 2-component control P(1,1,1,3,6)[12]
     P_split = build_weighted((1, 1, 1, 3, 6))
     t2 = enumerate_p2_triangles(P_split, P_split.active, 3)[0]
@@ -293,3 +299,76 @@ def test_make_figure_arial_and_no_warnings(tmp_path):
             assert font_lines, f"No fonts in {pdf}"
             for line in font_lines:
                 assert "Arial" in line, f"Non-Arial font in {pdf}: {line}"
+
+
+def test_check_outputs_and_tamper_mutations(tmp_path):
+    """Exercise reproduce.check_outputs() directly and prove 4 live tamper/hygiene rejections."""
+    import hashlib
+
+    gate_bytes = (HERE / "design_gate.json").read_bytes()
+    (tmp_path / "design_gate.json").write_bytes(gate_bytes)
+    gate_sha = hashlib.sha256(gate_bytes).hexdigest()
+
+    summary = {
+        "s0_calibration": "PASS",
+        "s1_frst_complete": True,
+        "n_controls_verified": 3,
+        "n_full_ring_checked": 649,
+        "n_isolated_contraction_certified": 0,
+        "n_disjoint_condensers_full": 649,
+        "n_strict_isolated_candidates": 0,
+        "n_o7_disjoint_and_fw_compatible": 0,
+    }
+    verdict = compute_verdict(summary)
+    results = {
+        "schema": "wave25_B4_results_v1",
+        "design_gate_sha256": gate_sha,
+        "verdict": verdict,
+        "summary": summary,
+        "stage1": {"s1_total_triangles": 649, "s1_frst_complete": True},
+        "stage2": {"s2_checked_count": 649},
+    }
+    handoff = {
+        "schema": "wave25_B4_handoff_v1",
+        "design_gate_sha256": gate_sha,
+        "verdict": verdict,
+        "summary": summary,
+        "link4_readiness": {
+            "status": "OPEN_GEOMETRY_ONLY_NO_STABILIZED_VACUUM",
+            "short_range_gravity_intake": {"model": "unmatched"},
+        },
+    }
+    (tmp_path / "results.json").write_text(json.dumps(results, allow_nan=False), encoding="utf-8")
+    (tmp_path / "handoff.json").write_text(json.dumps(handoff, allow_nan=False), encoding="utf-8")
+    chk = check_outputs(tmp_path)
+    assert chk["status"] == "CHECK_PASS" and chk["verdict"] == "OTHER_CHAMBER_P2_OBSTRUCTED_SCOPED"
+
+    # 1. Duplicate key rejection
+    (tmp_path / "handoff.json").write_text(
+        '{"schema":"wave25_B4_handoff_v1","schema":"tamper"}', encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="Duplicate JSON key"):
+        check_outputs(tmp_path)
+
+    # 2. NaN rejection
+    (tmp_path / "handoff.json").write_text(json.dumps(handoff, allow_nan=False), encoding="utf-8")
+    (tmp_path / "results.json").write_text(
+        json.dumps(results, allow_nan=False).replace("649", "NaN", 1), encoding="utf-8"
+    )
+    with pytest.raises(ValueError):
+        check_outputs(tmp_path)
+
+    # 3. Gate SHA-256 tamper rejection
+    (tmp_path / "results.json").write_text(json.dumps(results, allow_nan=False), encoding="utf-8")
+    bad_h = json.loads(json.dumps(handoff))
+    bad_h["design_gate_sha256"] = "0" * 64
+    (tmp_path / "handoff.json").write_text(json.dumps(bad_h, allow_nan=False), encoding="utf-8")
+    with pytest.raises(AssertionError):
+        check_outputs(tmp_path)
+
+    # 4. Gravity intake bypass rejection
+    bad_h2 = json.loads(json.dumps(handoff))
+    bad_h2["link4_readiness"]["short_range_gravity_intake"] = {"model": "single_yukawa"}
+    (tmp_path / "handoff.json").write_text(json.dumps(bad_h2, allow_nan=False), encoding="utf-8")
+    with pytest.raises(AssertionError):
+        check_outputs(tmp_path)

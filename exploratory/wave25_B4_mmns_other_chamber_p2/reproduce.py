@@ -253,14 +253,14 @@ def load_strict_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"), parse_constant=_reject_nan, object_pairs_hook=_no_dup_pairs)
 
 
-def check_outputs() -> dict:
+def check_outputs(base_dir: Path = HERE) -> dict:
     """Strictly verify committed results.json & handoff.json against design_gate.json & verdict.py."""
-    gate_bytes = (HERE / "design_gate.json").read_bytes()
+    gate_bytes = (base_dir / "design_gate.json").read_bytes()
     gate = json.loads(gate_bytes.decode("utf-8"), parse_constant=_reject_nan, object_pairs_hook=_no_dup_pairs)
     gate_sha = hashlib.sha256(gate_bytes).hexdigest()
 
-    results = load_strict_json(HERE / "results.json")
-    handoff = load_strict_json(HERE / "handoff.json")
+    results = load_strict_json(base_dir / "results.json")
+    handoff = load_strict_json(base_dir / "handoff.json")
 
     assert results["schema"] == "wave25_B4_results_v1"
     assert handoff["schema"] == "wave25_B4_handoff_v1"
