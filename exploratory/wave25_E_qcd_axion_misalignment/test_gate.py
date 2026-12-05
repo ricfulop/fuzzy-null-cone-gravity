@@ -45,6 +45,11 @@ def test_nonstandard_json_constant_is_rejected():
         parse_strict_json(b'{"x": NaN}')
 
 
+def test_duplicate_json_object_keys_are_rejected():
+    with pytest.raises(ValueError, match="duplicate JSON object key"):
+        parse_strict_json(b'{"x": 1, "x": 2}')
+
+
 def test_all_frozen_verdict_classes_are_reachable():
     gate = load_frozen_gate()
     outcomes = {
@@ -72,8 +77,14 @@ def test_scope_and_strict_threshold_boundaries():
     a_s = gate["fixed_inputs"]["A_s"]
     h_at_beta = 2.0 * 3.141592653589793 * f_i / d * (a_s * beta / (1.0 - beta)) ** 0.5
     result = classify_point(in_scope_point(H_I_GeV=h_at_beta), gate)
-    assert result["verdict"] == "CONDITIONAL_SURVIVES"
+    assert result["verdict"] == "UNDETERMINED"
+    assert result["reason"] == "STRICT_BOUNDARY_CONTACT"
     assert result["beta_iso"] == pytest.approx(beta, rel=1e-12)
+    assert classify_point(in_scope_point(H_I_GeV=h_at_beta * (1.0 - 1e-8)), gate)["verdict"] == "CONDITIONAL_SURVIVES"
+    assert classify_point(in_scope_point(H_I_GeV=h_at_beta * (1.0 + 1e-8)), gate)["verdict"] == "EXCLUDED_BY_CDI"
+    assert classify_point(in_scope_point(n_II=1.0), gate)["verdict"] == "CONDITIONAL_SURVIVES"
+    assert classify_point(in_scope_point(n_II=True), gate)["verdict"] == "INVALID"
+    assert classify_point(in_scope_point(n_II=1.5), gate)["verdict"] == "UNDETERMINED"
     assert classify_point(in_scope_point(H_I_GeV=2.0 * 3.141592653589793 * f_i), gate)["verdict"] == "PQ_RESTORED"
     assert classify_point(in_scope_point(n_II=2), gate)["verdict"] == "UNDETERMINED"
 

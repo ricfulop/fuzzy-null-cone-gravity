@@ -16,8 +16,21 @@ def _reject_constant(value: str) -> None:
     raise ValueError(f"non-RFC JSON constant: {value}")
 
 
+def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    parsed: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in parsed:
+            raise ValueError(f"duplicate JSON object key: {key}")
+        parsed[key] = value
+    return parsed
+
+
 def parse_strict_json(data: bytes) -> Any:
-    parsed = json.loads(data.decode("utf-8"), parse_constant=_reject_constant)
+    parsed = json.loads(
+        data.decode("utf-8"),
+        parse_constant=_reject_constant,
+        object_pairs_hook=_reject_duplicate_keys,
+    )
     json.dumps(parsed, allow_nan=False, ensure_ascii=False)
     return parsed
 

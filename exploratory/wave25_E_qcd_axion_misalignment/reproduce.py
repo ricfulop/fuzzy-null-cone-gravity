@@ -428,6 +428,10 @@ def _peak_rss_bytes() -> int:
     return int(peak if sys.platform == "darwin" else peak * 1024)
 
 
+def _read_handoff_file(path: Path) -> Any:
+    return parse_strict_json(path.read_bytes())
+
+
 def run_tracked() -> dict[str, Any]:
     started = time.monotonic()
     environment = check_environment_guards()
@@ -439,8 +443,7 @@ def run_tracked() -> dict[str, Any]:
     handoff = build_handoff(gate)
     print("STAGE phase=audit_export step=0 of=1", flush=True)
     _write_outputs(handoff)
-    with (ROOT / "handoff.json").open("rb") as stream:
-        actual_handoff = json.load(stream)
+    actual_handoff = _read_handoff_file(ROOT / "handoff.json")
     verified = verify_handoff(actual_handoff, handoff)
     if not verified:
         raise ArithmeticError("canonical handoff replay failed")
@@ -453,8 +456,7 @@ def run_tracked() -> dict[str, Any]:
         "handoff_replay": "PASS",
     }
     _write_outputs(handoff)
-    with (ROOT / "handoff.json").open("rb") as stream:
-        actual_handoff = json.load(stream)
+    actual_handoff = _read_handoff_file(ROOT / "handoff.json")
     if not verify_handoff(actual_handoff, handoff):
         raise ArithmeticError("written handoff does not replay byte-canonically")
     summary = handoff["summary"]

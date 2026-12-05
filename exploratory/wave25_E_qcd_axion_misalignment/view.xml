@@ -11,6 +11,10 @@
 <signal name="max_abundance_relative_residual" label="Maximum abundance residual" digits="3" better="lower" />
 <signal name="max_response_fd_relative_error" label="Maximum derivative check error" digits="3" better="lower" />
 <signal name="peak_rss_bytes" label="Peak resident memory (bytes)" digits="0" better="lower" />
-<signal name="load_1m_before" label="Spark 1-minute load before run" digits="2" better="lower" />
-<signal name="mem_available_before_bytes" label="Spark available memory before run (bytes)" digits="0" better="higher" />
-<signal name="memory_guard_minimum_bytes" label="Minimum memory required by guard (bytes)" digits="0" />
+<signal name="load_1m_before" label="Linux Spark 1-minute load before run" digits="2" better="lower" />
+<signal name="mem_available_before_bytes" label="Linux Spark available memory before run (bytes)" digits="0" better="higher" />
+<signal name="memory_guard_minimum_bytes" label="Linux Spark minimum available memory (bytes)" digits="0" />
+<signal name="cpu_idle_pct_before" label="Local CPU idle before run (%)" digits="2" better="higher" />
+<signal name="cpu_idle_min_pct" label="Minimum local CPU idle required (%)" digits="2" />
+<signal name="memory_free_pct_before" label="Local free memory before run (%)" digits="2" better="higher" />
+<signal name="memory_free_min_pct" label="Minimum local free memory required (%)" digits="2" />

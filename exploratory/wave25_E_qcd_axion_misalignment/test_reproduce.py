@@ -101,6 +101,13 @@ def test_local_headroom_parser_fails_closed_on_bad_telemetry(top_output, memory_
         reproduce._parse_local_headroom(top_output, memory_output)
 
 
+def test_handoff_readback_rejects_duplicate_json_keys(tmp_path):
+    path = tmp_path / "handoff.json"
+    path.write_bytes(b'{"row_count": 564, "row_count": 563}')
+    with pytest.raises(ValueError, match="duplicate JSON object key"):
+        reproduce._read_handoff_file(path)
+
+
 def test_abundance_solutions_reproduce_frozen_dark_matter_target():
     gate = load_frozen_gate()
     target = omega_dm(gate)
@@ -225,11 +232,17 @@ def test_threshold_and_pq_boundary_mutants_are_killed():
         "pq_broken": True,
         "standard_history": True,
     }
-    beta_mutation = source.replace('beta <= fixed["beta_iso_max"]', 'beta < fixed["beta_iso_max"]', 1)
-    assert beta_mutation != source
-    beta_module = _load_mutant_module("beta_mutant", beta_mutation, source_path)
-    assert classify_point(point, gate)["verdict"] == "CONDITIONAL_SURVIVES"
-    assert beta_module.classify_point(point, gate)["verdict"] == "EXCLUDED_BY_CDI"
+    boundary_mutation = source.replace(
+        'rel_tol=fixed["beta_iso_boundary_relative_tolerance"]',
+        "rel_tol=0.0",
+        1,
+    )
+    assert boundary_mutation != source
+    boundary_module = _load_mutant_module("boundary_mutant", boundary_mutation, source_path)
+    assert classify_point(point, gate)["verdict"] == "UNDETERMINED"
+    near_contact = dict(point, H_I_GeV=h_at_beta * (1.0 + 1e-13))
+    assert classify_point(near_contact, gate)["verdict"] == "UNDETERMINED"
+    assert boundary_module.classify_point(near_contact, gate)["verdict"] != "UNDETERMINED"
 
     pq_source = source.replace('point["H_I_GeV"] >= pq_ceiling', 'point["H_I_GeV"] > pq_ceiling', 1)
     assert pq_source != source

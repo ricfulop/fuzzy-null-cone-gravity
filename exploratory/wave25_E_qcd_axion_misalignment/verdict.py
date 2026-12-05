@@ -30,7 +30,7 @@ def classify_point(point: dict[str, Any], gate: dict[str, Any]) -> dict[str, flo
             return {"verdict": "INVALID"}
     if point["f_a_GeV"] <= 0 or point["f_I_GeV"] <= 0 or point["H_I_GeV"] < 0 or point["D"] <= 0:
         return {"verdict": "INVALID"}
-    if isinstance(point["n_II"], bool) or not isinstance(point["n_II"], int):
+    if not _number(point["n_II"]):
         return {"verdict": "INVALID"}
     if not all(isinstance(point[k], bool) for k in ("uncorrelated", "full_dm", "pq_broken", "standard_history")):
         return {"verdict": "INVALID"}
@@ -51,7 +51,21 @@ def classify_point(point: dict[str, Any], gate: dict[str, Any]) -> dict[str, flo
     axion_fraction = fixed["axion_fraction"]
     a_i = (axion_fraction * point["H_I_GeV"] * point["D"] / (2.0 * math.pi * point["f_I_GeV"])) ** 2
     beta = a_i / (fixed["A_s"] + a_i)
-    verdict = "CONDITIONAL_SURVIVES" if beta <= fixed["beta_iso_max"] else "EXCLUDED_BY_CDI"
+    beta_max = fixed["beta_iso_max"]
+    if math.isclose(
+        beta,
+        beta_max,
+        rel_tol=fixed["beta_iso_boundary_relative_tolerance"],
+        abs_tol=0.0,
+    ):
+        return {
+            "verdict": "UNDETERMINED",
+            "reason": "STRICT_BOUNDARY_CONTACT",
+            "A_I": a_i,
+            "beta_iso": beta,
+            "H_I_PQ_ceiling_GeV": pq_ceiling,
+        }
+    verdict = "CONDITIONAL_SURVIVES" if beta < beta_max else "EXCLUDED_BY_CDI"
     return {
         "verdict": verdict,
         "A_I": a_i,
