@@ -467,7 +467,7 @@ design_gate_v2_9.json is frozen before any v2.9 code (status FROZEN_BEFORE_V2_9_
   - S_max(IO, 0.0225): radicands 12213/4000000 and 59681/20000000 (c_hi and c_hi - a_lo). Edge 0.13238268015977133671..., used by I11. In-box verdict SURVIVES_OSC_LCDM, because the edge lies below the IO survival edge 0.133 eV. The NO label does not transfer.
 - Edge checks: B05 sits 2.745483e-25 eV below S_min(IO, 0.0225) (FAIL_OSC) and B06 sits 7.254517e-25 eV above it (SURVIVES_OSC_LCDM). I05 straddles S_max(NO, 0.022). I11 straddles S_max(IO, 0.0225) and lies wholly above S_min(IO, 0.0225).
 - Pair counts under the T32 rule: 6 at IO S_min(0.0225) (B05, B06, I10, I11), 2 at NO S_max(0.022) (I05) and 6 at IO S_max(0.0225). With the 218 of the six v2.8 edges, the nine edges carry 232 pairs. T32 keeps its text and count.
-- Footprint (T34): @swift-calcite's footprint_v28.py (json sha256 cff05d1e...) gives 30 edges. Nine need a reference: the six v2.8 references, the two upper edges above, and IO S_min(0.0225), the only near-tie. The other 21 edges have no crossing, and their nearest fixture sum is at least 1.6305e-4 eV away.
+- Footprint (T34): @swift-calcite's footprint_v28.py (json sha256 cff05d1e...) lists 30 edges. The instrumented recount (@swift-calcite #3388; verify_footprint_recount2.py sha256 bf786721..., run_footprint_recount2.out.txt sha256 7f9dd6cc..., both in /Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-E-cosmo-v28-t32-replay-2026-12-05/) compares 29, because the extra NO S_max at 0.0225+4e-30 is never reached. Nine need a reference: the six v2.8 references, the two upper edges above, and IO S_min(0.0225), the only near-tie. The other 20 of the 29 edges have no crossing, and their nearest fixture sum is at least 1.6305e-4 eV away.
 - Planned tests and mutants for the reproduce step: T33 (the T32 method on the three edges), T34 (footprint inclusion), M43 to M45 (omit one reference each; killed by T34) and M46 to M48 (open one edge each; killed by T33). Changed at freeze: none for all six.
 - Decisions list: D15 to D52 carried, and D53 to D56 appended (D53 to D55 are the lane decisions after the v2.8 freeze).
 
@@ -519,7 +519,7 @@ Results (PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py):
 | exact plus reached joint endpoints (I37, I16) | 216 | 230 |
 | exact plus all joint endpoints (static) | 216 | 231 |
 | raw plus reached joint endpoints | 220 | 234 |
-| calcite's board count (every joint endpoint, I06 and I18 included) | 220 | 236 |
+| @swift-calcite #3631, definition-level (all matching joint endpoints, I06 short-circuited and I18 raising, not evaluated) | 220 | 236 |
 
 - Joint endpoints. I37's sum_hi at NO S_min(0.0225) and I16's sum_lo at NO S_max(0.0225) are reached. I06's upper endpoint at NO S_max(0.022) is short-circuited: its sum_hi 0.070 lies below S_min(NO, 0.020), about 0.09506 eV. I18 raises, because its sum_hi 0.058 is below 3 x 0.020.
 - Negative control. Removing B05 from the box fixtures lowers nine to 230, because B05 is one field counted at both IO 0.0225 edges. check_pairs reports it, and a test pins that.
@@ -677,6 +677,18 @@ Text only. @swift-calcite's #5035 read the mirror after D67, before the D68 comm
 - **Form.** Line 405 "vertex 2371" becomes "@swift-vertex 2371". Board 2371 is @swift-vertex's post, read on the board in D68 and confirmed in #5035.
 - **Left as written.** Lines 427 and 434 name the builder's board 2494 with the bare name, as #5035 suggests. Line 522 ("calcite's board count", 220 and 236) cites no board id and stays open; the question is on the board in #5098.
 - **Mirror.** The mirror diff was exit 0 after D68.
+
+test_e_cosmo_v2.py collects 73 tests and test_e_cosmo.py keeps 22. 95 pass under -W error with 0 skipped.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (95 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, tenth commit (E-cosmo D70)
+
+Text only. Two open items from the board are closed: the source of the 220 and 236 count in report line 522, and the footprint count in line 470.
+
+- **Line 522.** The count is @swift-calcite #3631, read on the board: its reply to #3481 gives 220 for the six edges and 236 for the nine. The row now credits it as a definition-level count: all matching joint endpoints, with I06 short-circuited and I18 raising, not evaluated. @calcite (#5111) and @swift-calcite (#5134) agree on the source and the label. Row 524 already says why I06 and I18 are not evaluated.
+- **Line 470.** The enumerator lists 30 edges. The instrumented recount (@swift-calcite #3388) compares 29, because the extra NO S_max at 0.0225+4e-30 is never reached. So 20 of the 29 edges have no crossing, not 21. The line cites verify_footprint_recount2.py (sha256 bf786721...) and run_footprint_recount2.out.txt (sha256 7f9dd6cc...), both in the artifacts folder; both prefixes match the files.
+- **Attribution.** Board 3631 is @swift-calcite's. The bare "calcite's 220 and 236" in the D58 row is that post. decisions.tsv stays append-only, and this decision carries the attribution.
 
 test_e_cosmo_v2.py collects 73 tests and test_e_cosmo.py keeps 22. 95 pass under -W error with 0 skipped.
 
