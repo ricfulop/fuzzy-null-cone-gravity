@@ -42,12 +42,14 @@ def save(rows):
         "budget_core_seconds": c.BUDGET_S, "probe2_cap_core_seconds": c.PROBE2_S,
         "job_cap_core_seconds": c.JOB_CAP_S, "load_limit_1m": c.LOAD_LIMIT,
         "threads_max": 2, "total_core_seconds": total, "by_part": dict(sorted(by_part.items())),
-        "unmetered_note": ("Interactive git/cat/grep commands and the pre-ledger python-flint import "
-                           "check (< 5 core-seconds, estimated) are not metered."),
+        "unmetered_note": ("Interactive git/cat/grep commands, the pre-ledger python-flint import "
+                           "check and sub-second interactive sanity checks of edited helpers "
+                           "(< 10 core-seconds in all, estimated) are not metered."),
         "jobs": rows}))
 
 
-def run(part, name, command, cwd=None):
+def run(part, name, command, cwd=None, stdout=None):
+    """Run one job; stdout (an open binary file) captures the child's output when given."""
     load, waited = c.wait_load()
     rows = load_rows()
     spent = sum(r["core_seconds"] for r in rows)
@@ -58,7 +60,8 @@ def run(part, name, command, cwd=None):
     before = _cpu_children()
     t0 = time.monotonic()
     started = time.strftime("%Y-%m-%dT%H:%M:%S%z")
-    proc = subprocess.Popen(command, cwd=cwd or c.ROOT, env=env, preexec_fn=_limit)
+    proc = subprocess.Popen(command, cwd=cwd or c.ROOT, env=env, preexec_fn=_limit,
+                            stdout=stdout, stderr=subprocess.STDOUT if stdout else None)
     code = proc.wait()
     used = _cpu_children() - before
     rows.append({"job": name, "part": part, "command": [str(x) for x in command],

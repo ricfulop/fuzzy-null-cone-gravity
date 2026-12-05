@@ -114,8 +114,19 @@ def replay(envs, workdir):
     byte_qual = [k for k in byte if g[k]["result"]["class"] in ("PASS", "REJECT")]
     commit = [k for k, v in g.items() if v["result"].get("replay_policy") == "commit-backed"]
     commit_qual = [k for k in commit if g[k]["result"]["class"] in ("PASS", "REJECT")]
+    def scoped(policy):
+        return [k for k, v in g.items() if v["result"].get("replay_policy") == policy
+                and v["result"].get("scope") == "REPLAY-BENCHMARK"]
+
+    byte_rb, commit_rb = scoped("byte-only"), scoped("commit-backed")
     out["cross_env"] = {
         "same_ids": sorted(g) == sorted(a),
+        "F06_F07_byte_only_replay_benchmark_scope": len(byte_rb),
+        "F06_F07_byte_only_replay_benchmark_identical": sum(
+            g[k]["result"]["qualified_class"] == a[k]["result"]["qualified_class"] for k in byte_rb),
+        "F06_F07_commit_backed_replay_benchmark_scope_in_git": len(commit_rb),
+        "F06_F07_commit_backed_replay_benchmark_lost_in_archive": sum(
+            a[k]["result"]["qualified_class"] == "UNDECIDED[UNVERIFIED]" for k in commit_rb),
         "byte_only_records": len(byte),
         "byte_only_identical": sum(g[k]["result"]["qualified_class"] == a[k]["result"]["qualified_class"]
                                    for k in byte),

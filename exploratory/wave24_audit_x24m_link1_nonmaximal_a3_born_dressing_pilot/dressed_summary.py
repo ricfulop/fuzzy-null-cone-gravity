@@ -4,6 +4,8 @@ Reads results/dressed_exact.json (exact B), results/certified/*.json (ball enclo
 and B_soft) and results/dressed_float.json (float split).  Column = lambda (A_soft + ell B_soft)
 per unit coefficient, universal soft part only; the non-universal remainder enters A (all d) and,
 for d = 8, an unknown multiple of Phi[q^3] in B.  Interval arithmetic is mpmath.iv (outward).
+Every decimal string read back (25-digit ball endpoints, 30-digit exact B, the 15-digit A
+enclosures stored here) is widened outward by more than its rounding error before use.
 """
 import argparse
 import json
@@ -36,17 +38,31 @@ def qiv(x):
     return iv.mpf(x.numerator) / x.denominator
 
 
+def widen(lo, hi, digits):
+    """Interval [lo, hi] from decimal strings rounded to `digits` significant digits, widened outward by
+    10^(1 - digits) relative (twice the worst rounding error) so it still contains the true endpoints."""
+    lo, hi = mp.mpf(lo), mp.mpf(hi)
+    rel = mp.mpf(10) ** (1 - digits)
+    return iv.mpf([lo - abs(lo) * rel - mp.mpf("1e-60"), hi + abs(hi) * rel + mp.mpf("1e-60")])
+
+
+def out_strs(x, digits=15):
+    """Outward-rounded decimal strings of an interval: rounding to nearest after a one-unit outward step."""
+    lo, hi = ends(x)
+    rel = mp.mpf(10) ** (1 - digits)
+    return [mp.nstr(lo - abs(lo) * rel, digits), mp.nstr(hi + abs(hi) * rel, digits)]
+
+
 def cert(name, part):
     d = json.loads((c.RESULTS / "certified" / f"{name}_{part}.json").read_text())
     assert d["finite"]
-    return iv.mpf([d["lo"], d["hi"]]), mp.mpf(d["mid"])
+    return widen(d["lo"], d["hi"], 25), mp.mpf(d["mid"])
 
 
 def main():
     ex = json.loads((c.RESULTS / "dressed_exact.json").read_text())
     fl = json.loads((c.RESULTS / "dressed_float.json").read_text())["split"]
-    ell = iv.mpf([str(mp.mpf(c.ELL_WINDOW[0].numerator) / c.ELL_WINDOW[0].denominator),
-                  str(mp.mpf(c.ELL_WINDOW[1].numerator) / c.ELL_WINDOW[1].denominator)])
+    ell = iv.mpf([ends(qiv(c.ELL_WINDOW[0]))[0], ends(qiv(c.ELL_WINDOW[1]))[1]])   # exact endpoints, outward
     out = {"columns": {}, "pieces": {}, "checks": {}}
     exact_in_ball = True
     float_dev = mp.mpf(0)
@@ -57,30 +73,30 @@ def main():
         exact_in_ball &= bool(b_exact in b_iv)
         float_dev = max(float_dev, abs(fl[poly]["A"] - a_mid), abs(fl[poly]["B"] - b_exact))
         A = a_iv * k
-        B = iv.mpf(ex["columns"][col]["B_soft_per_lambda_ell"])  # exact, 30 digits
-        B = iv.mpf([ends(B)[0] - mp.mpf("1e-28"), ends(B)[1] + mp.mpf("1e-28")])
+        bstr = ex["columns"][col]["B_soft_per_lambda_ell"]       # exact value printed to 30 digits
+        B = widen(bstr, bstr, 30)
         zero = -A / B   # ell at which the universal soft column vanishes
         za, zb = ends(zero)
-        aa, ab = ends(A)
         ell_lo, ell_hi = ends(ell)
         out["columns"][col] = {
             "degree": ex["columns"][col]["degree"],
             "bare_C1_exact": ex["columns"][col]["bare_C1_exact"],
             "B_soft_exact_value": ex["columns"][col]["B_soft_per_lambda_ell"],
-            "A_soft_enclosure": [mp.nstr(aa, 15), mp.nstr(ab, 15)],
+            "A_soft_enclosure": out_strs(A),
             "remainder_independent_B": ex["columns"][col]["remainder_independent"],
             "soft_zero_ell": [mp.nstr(za, 10), mp.nstr(zb, 10)],
             "soft_zero_inside_window": bool(zb >= ell_lo and za <= ell_hi),
         }
     ba = mp.mpf(ex["columns"][A3]["B_soft_per_lambda_ell"])
-    a_a3 = iv.mpf([out["columns"][A3]["A_soft_enclosure"][0], out["columns"][A3]["A_soft_enclosure"][1]])
+    a_a3 = widen(*out["columns"][A3]["A_soft_enclosure"], 15)
+    b_a3 = widen(ex["columns"][A3]["B_soft_per_lambda_ell"], ex["columns"][A3]["B_soft_per_lambda_ell"], 30)
     for pid, (lo, hi) in c.LAMBDA_PIECES.items():
         lam = iv.mpf([ends(qiv(lo))[0], ends(qiv(hi))[1]])
         rows = {}
-        a3col = lam * (a_a3 + ell * iv.mpf(ba))
+        a3col = lam * (a_a3 + ell * b_a3)
         for col, info in out["columns"].items():
-            A = iv.mpf(info["A_soft_enclosure"])
-            B = iv.mpf(info["B_soft_exact_value"])
+            A = widen(*info["A_soft_enclosure"], 15)
+            B = widen(info["B_soft_exact_value"], info["B_soft_exact_value"], 30)
             val = lam * (A + ell * B)
             va, vb = ends(val)
             rows[col] = {"universal_soft_column": [mp.nstr(va, 8), mp.nstr(vb, 8)],

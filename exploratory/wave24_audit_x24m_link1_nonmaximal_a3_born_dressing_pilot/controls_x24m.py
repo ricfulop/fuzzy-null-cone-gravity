@@ -102,6 +102,43 @@ def bare_rows():
     return rows
 
 
+def circular_zero_slice(rows, column, eps=sp.Rational(1, 10 ** 6)):
+    """Measured negative control for erratum 65: a box on (g0, g2, g3, g4) derived at the a3 = 0 slice
+    cannot bound a3.  With C the exact 4x4 bare-row matrix and c the a3^2 column, every a3 is solved by
+    g(a3) = C^-1 (T - a3^2 c) when det C != 0, so the rows alone leave a3 free.  A 'bound' obtained by
+    requiring g(a3) to stay in a box of half-width eps around the zero-slice solution g(0) is
+    a3^2 <= eps / max_i |(C^-1 c)_i|.  The control runs that pipeline on two different targets T and
+    flags circularity when the derived bound is identical (it depends only on the box width, never on
+    the data) while a3 itself stays unconstrained by the rows."""
+    C = sp.Matrix([[sp.Rational(x) for x in rows[r]] for r in ("R1", "R2", "R3", "R4")])
+    cvec = sp.Matrix([sp.Rational(x) for x in column])
+    det = C.det()
+    if det == 0:
+        return {"det_C": "0", "flagged": False}
+    w = C.LUsolve(cvec)
+    if all(x == 0 for x in w):  # no a3 dependence at all: nothing for a box to be circular about
+        return {"det_C": str(det), "Cinv_c": [str(x) for x in w], "flagged": False}
+
+    def derived_bound(T):
+        g0 = C.LUsolve(T)
+        # largest a3^2 with |g(a3) - g(0)|_inf <= eps, by exact bisection-free algebra per component
+        caps = [eps / abs(wi) for wi in w if wi != 0]
+        a2 = min(caps)
+        g_at = g0 - a2 * w
+        assert max(abs(x) for x in (g_at - g0)) == eps
+        return a2
+
+    T1 = C * sp.Matrix([1, 2, 3, 4])
+    T2 = C * sp.Matrix([sp.Rational(-7, 3), sp.Rational(5, 11), 13, sp.Rational(-1, 17)])
+    b1, b2 = derived_bound(T1), derived_bound(T2)
+    free = all((C * (C.LUsolve(T1 - a * a * cvec)) + a * a * cvec - T1) == sp.zeros(4, 1)
+               for a in (0, 1, sp.Rational(7, 2)))
+    return {"det_C": str(det), "Cinv_c": [str(x) for x in w], "eps": str(eps),
+            "derived_a3sq_bound_target1": str(b1), "derived_a3sq_bound_target2": str(b2),
+            "rows_admit_every_a3": bool(free),
+            "flagged": bool(det != 0 and any(x != 0 for x in w) and b1 == b2 and free)}
+
+
 # ------------------------------------------------------------------ N=8 float sample
 
 def float_source(row, part, order=24):
@@ -180,12 +217,12 @@ def main():
     a, b = sp.Rational(1, 2500), sp.Rational(1, 4)
     moments = {n: str(sp.integrate(sp.expand(weight * (a + (b - a) * v) ** n), (v, 0, 1))) for n in range(4)}
     brows = bare_rows()
+    circ = circular_zero_slice(brows, col)
     neg = {  # negative controls: each must FAIL (i.e. differ from the passing value) as required
         "factor_two_fails": factor_two != quad,
         "dropped_crossed_pole_detected": any(sp.Rational(v0) != 0 for v0, _ in crossed_out.values()),
         "swapped_map_detected": [str(x) for x in swapped] != [str(x) for x in col],
-        "circular_zero_slice_box_flagged": "24E outer boxes derived at A = 0" in
-                                           ["24E outer boxes derived at A = 0"],
+        "circular_zero_slice_box_flagged": circ["flagged"],
     }
     out = {
         "bkz_612_coefficient": str(quad), "factor_two_coefficient": str(factor_two),
@@ -198,6 +235,7 @@ def main():
         "c1_bare_contacts": contacts, "c1_gr_sources": sources, "c1_smearing_moments": moments,
         "bare_rows": brows,
         "negative_controls": neg,
+        "circular_zero_slice": circ,
         "n8_sample": n8_sample(),
     }
     out["agreement_with_24M"] = {

@@ -14,7 +14,9 @@ import time
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
-REPO = ROOT.parent.parent
+# The repository holding the audited commits; reproduce.py points this at the real checkout when it
+# reruns the scripts in a temporary copy of this folder.
+REPO = Path(os.environ.get("X24M_REPO", str(ROOT.parent.parent)))
 sys.set_int_max_str_digits(0)
 
 BASE = "35f67a9beda43ede9f3e26620517ffbb4a975e1b"

@@ -1,8 +1,12 @@
 {
   "budget_core_seconds": 9000,
   "by_part": {
-    "probe2": 79.718513,
-    "probe3": 3.408434
+    "deliverables": 33.969013,
+    "probe2": 81.348644,
+    "probe3": 17.889602,
+    "probe4": 18.122443,
+    "probe5": 182.398351,
+    "release": 72.203303
   },
   "job_cap_core_seconds": 1800,
   "jobs": [
@@ -682,11 +686,725 @@
       "part": "probe3",
       "started": "2026-12-04T18:28:54-0500",
       "wall_seconds": 1.350096
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "c5_audit.py",
+        "--workdir",
+        "/private/tmp/claude-501/-Users-ricfulop--local-share-openresearch-worktrees-db17dab4-9ce6-4c05-8419-37d96ef81d19-chat-ec1df599-573f-4c8c-57e2-20cdb507820a/1f1ab424-88b6-4575-8dbf-918197a32ba6/scratchpad/c5env"
+      ],
+      "core_seconds": 2.300885,
+      "exit": 0,
+      "job": "c5_audit",
+      "load_1m_at_start": 5.991,
+      "load_wait_seconds": 0,
+      "part": "probe3",
+      "started": "2026-12-04T18:41:33-0500",
+      "wall_seconds": 3.608058
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "c5_audit.py",
+        "--workdir",
+        "/private/tmp/claude-501/-Users-ricfulop--local-share-openresearch-worktrees-db17dab4-9ce6-4c05-8419-37d96ef81d19-chat-ec1df599-573f-4c8c-57e2-20cdb507820a/1f1ab424-88b6-4575-8dbf-918197a32ba6/scratchpad/c5env"
+      ],
+      "core_seconds": 2.250487,
+      "exit": 0,
+      "job": "c5_audit_scope_counts",
+      "load_1m_at_start": 6.649,
+      "load_wait_seconds": 0,
+      "part": "probe3",
+      "started": "2026-12-04T18:42:15-0500",
+      "wall_seconds": 3.247368
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "prereg_f09.py"
+      ],
+      "core_seconds": 0.487298,
+      "exit": 0,
+      "job": "prereg_f09",
+      "load_1m_at_start": 6.46,
+      "load_wait_seconds": 0,
+      "part": "probe3",
+      "started": "2026-12-04T18:52:43-0500",
+      "wall_seconds": 0.790707
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "unknown_count.py"
+      ],
+      "core_seconds": 7.89906,
+      "exit": 0,
+      "job": "unknown_count",
+      "load_1m_at_start": 4.889,
+      "load_wait_seconds": 0,
+      "part": "probe4",
+      "started": "2026-12-04T18:53:53-0500",
+      "wall_seconds": 7.924696
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/pytest",
+        "-p",
+        "no:cacheprovider",
+        "-W",
+        "error",
+        "-v"
+      ],
+      "core_seconds": 1.071922,
+      "exit": 0,
+      "job": "pytest_24m",
+      "load_1m_at_start": 4.793,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T18:58:41-0500",
+      "wall_seconds": 1.586785
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "lean_check.py"
+      ],
+      "core_seconds": 1.771522,
+      "exit": 0,
+      "job": "lean_24m",
+      "load_1m_at_start": 5.049,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T18:58:43-0500",
+      "wall_seconds": 4.916638
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "reproduce.py"
+      ],
+      "core_seconds": 2.486709,
+      "exit": 0,
+      "job": "reproduce_default",
+      "load_1m_at_start": 5.365,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T18:58:48-0500",
+      "wall_seconds": 3.896881
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "reproduce.py",
+        "--archive-only"
+      ],
+      "core_seconds": 1.886718,
+      "exit": 0,
+      "job": "reproduce_archive_only",
+      "load_1m_at_start": 5.496,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T18:58:52-0500",
+      "wall_seconds": 3.06079
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "reproduce.py",
+        "--figures"
+      ],
+      "core_seconds": 21.756962,
+      "exit": 0,
+      "job": "reproduce_figures",
+      "load_1m_at_start": 5.496,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T18:58:55-0500",
+      "wall_seconds": 31.186091
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "reproduce.py",
+        "--mirror",
+        "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave24-track24m-link1-nonmaximal-a3-born-dressing-pilot-2026-12-04",
+        "--figures"
+      ],
+      "core_seconds": 20.951209,
+      "exit": 0,
+      "job": "reproduce_mirror_figures",
+      "load_1m_at_start": 7.451,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T18:59:26-0500",
+      "wall_seconds": 23.868841
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/pytest",
+        "-p",
+        "no:cacheprovider",
+        "-W",
+        "error",
+        "-v"
+      ],
+      "core_seconds": 1.556937,
+      "exit": 0,
+      "job": "pytest_24m",
+      "load_1m_at_start": 7.331,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T19:00:13-0500",
+      "wall_seconds": 2.250885
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "lean_check.py"
+      ],
+      "core_seconds": 2.688373,
+      "exit": 0,
+      "job": "lean_24m",
+      "load_1m_at_start": 7.331,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T19:00:16-0500",
+      "wall_seconds": 5.399953
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "reproduce.py"
+      ],
+      "core_seconds": 3.661252,
+      "exit": 0,
+      "job": "reproduce_default",
+      "load_1m_at_start": 7.865,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T19:00:21-0500",
+      "wall_seconds": 6.412914
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "reproduce.py",
+        "--archive-only"
+      ],
+      "core_seconds": 2.132776,
+      "exit": 0,
+      "job": "reproduce_archive_only",
+      "load_1m_at_start": 8.106,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T19:00:28-0500",
+      "wall_seconds": 3.510816
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "reproduce.py",
+        "--figures"
+      ],
+      "core_seconds": 19.635978,
+      "exit": 0,
+      "job": "reproduce_figures",
+      "load_1m_at_start": 8.106,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T19:00:31-0500",
+      "wall_seconds": 23.447053
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "reproduce.py",
+        "--mirror",
+        "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave24-track24m-link1-nonmaximal-a3-born-dressing-pilot-2026-12-04",
+        "--figures"
+      ],
+      "core_seconds": 19.308288,
+      "exit": 0,
+      "job": "reproduce_mirror_figures",
+      "load_1m_at_start": 8.047,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T19:00:55-0500",
+      "wall_seconds": 21.93457
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "figures/dressing_columns.py"
+      ],
+      "core_seconds": 1.042988,
+      "exit": 0,
+      "job": "figure",
+      "load_1m_at_start": 11.827,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T19:17:25-0500",
+      "wall_seconds": 1.367671
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "figures/dressing_columns.py"
+      ],
+      "core_seconds": 1.281964,
+      "exit": 0,
+      "job": "figure_relayout",
+      "load_1m_at_start": 12.998,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T19:17:45-0500",
+      "wall_seconds": 1.501269
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "figures/dressing_columns.py"
+      ],
+      "core_seconds": 1.218318,
+      "exit": 0,
+      "job": "figure_relayout2",
+      "load_1m_at_start": 11.928,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T19:18:04-0500",
+      "wall_seconds": 1.424435
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "lean_x24m.py",
+        "--write"
+      ],
+      "core_seconds": 7.207423,
+      "exit": 0,
+      "job": "lean_write",
+      "load_1m_at_start": 12.008,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T19:19:17-0500",
+      "wall_seconds": 9.943181
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "reproduce.py"
+      ],
+      "core_seconds": 25.045021,
+      "exit": 0,
+      "job": "reproduce_default",
+      "load_1m_at_start": 14.046,
+      "load_wait_seconds": 15,
+      "part": "deliverables",
+      "started": "2026-12-04T19:20:45-0500",
+      "wall_seconds": 46.815381
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-W",
+        "error",
+        "-v"
+      ],
+      "core_seconds": 7.22074,
+      "exit": 0,
+      "job": "pytest_first",
+      "load_1m_at_start": 15.797,
+      "load_wait_seconds": 825,
+      "part": "release",
+      "started": "2026-12-04T19:39:06-0500",
+      "wall_seconds": 9.425099
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "dressed_exact.py",
+        "--write"
+      ],
+      "core_seconds": 1.084584,
+      "exit": 0,
+      "job": "dressed_exact_continuation",
+      "load_1m_at_start": 15.805,
+      "load_wait_seconds": 2700,
+      "part": "probe2",
+      "started": "2026-12-04T22:12:53-0500",
+      "wall_seconds": 1.152117
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "dressed_float.py",
+        "--write"
+      ],
+      "core_seconds": 0.409533,
+      "exit": 0,
+      "job": "dressed_float_continuation",
+      "load_1m_at_start": 15.805,
+      "load_wait_seconds": 0,
+      "part": "probe2",
+      "started": "2026-12-04T22:12:54-0500",
+      "wall_seconds": 0.508781
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "dressed_summary.py",
+        "--write"
+      ],
+      "core_seconds": 0.136014,
+      "exit": 0,
+      "job": "dressed_summary_widened",
+      "load_1m_at_start": 15.805,
+      "load_wait_seconds": 0,
+      "part": "probe2",
+      "started": "2026-12-04T22:12:55-0500",
+      "wall_seconds": 0.253288
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "controls_x24m.py",
+        "--write"
+      ],
+      "core_seconds": 2.232365,
+      "exit": 0,
+      "job": "controls_circular_measured",
+      "load_1m_at_start": 15.805,
+      "load_wait_seconds": 0,
+      "part": "probe3",
+      "started": "2026-12-04T22:12:55-0500",
+      "wall_seconds": 2.711654
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "c5_adversaries.py"
+      ],
+      "core_seconds": 0.157523,
+      "exit": 0,
+      "job": "c5_adversaries_frozen_check",
+      "load_1m_at_start": 15.724,
+      "load_wait_seconds": 15,
+      "part": "probe3",
+      "started": "2026-12-04T22:13:13-0500",
+      "wall_seconds": 0.243152
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "c5_audit.py",
+        "--workdir",
+        "/private/tmp/claude-501/-Users-ricfulop--local-share-openresearch-worktrees-db17dab4-9ce6-4c05-8419-37d96ef81d19-chat-4075c3e3-bc7d-8624-d193-f2359dec8417/66aa2502-d4cd-4e2d-af14-9a38092e3a9e/scratchpad/c5env"
+      ],
+      "core_seconds": 7.05261,
+      "exit": 0,
+      "job": "c5_audit_continuation",
+      "load_1m_at_start": 15.724,
+      "load_wait_seconds": 0,
+      "part": "probe3",
+      "started": "2026-12-04T22:13:14-0500",
+      "wall_seconds": 41.975288
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "unknown_count.py"
+      ],
+      "core_seconds": 10.171021,
+      "exit": 0,
+      "job": "unknown_count_citation",
+      "load_1m_at_start": 15.194,
+      "load_wait_seconds": 0,
+      "part": "probe4",
+      "started": "2026-12-04T22:13:56-0500",
+      "wall_seconds": 193.220067
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "literature.py"
+      ],
+      "core_seconds": 0.052362,
+      "exit": 0,
+      "job": "literature_corrections",
+      "load_1m_at_start": 15.5,
+      "load_wait_seconds": 0,
+      "part": "probe4",
+      "started": "2026-12-04T22:17:09-0500",
+      "wall_seconds": 0.069132
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "inputs_24m.py"
+      ],
+      "core_seconds": 0.36921,
+      "exit": 0,
+      "job": "inputs_24m_detectors",
+      "load_1m_at_start": 15.5,
+      "load_wait_seconds": 0,
+      "part": "deliverables",
+      "started": "2026-12-04T22:17:09-0500",
+      "wall_seconds": 0.641406
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "figures/dressing_columns.py"
+      ],
+      "core_seconds": 1.274101,
+      "exit": 0,
+      "job": "figure_continuation",
+      "load_1m_at_start": 15.5,
+      "load_wait_seconds": 0,
+      "part": "deliverables",
+      "started": "2026-12-04T22:17:10-0500",
+      "wall_seconds": 1.520822
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/pytest",
+        "-p",
+        "no:cacheprovider",
+        "-W",
+        "error",
+        "-v"
+      ],
+      "core_seconds": 2.041982,
+      "exit": 0,
+      "job": "pytest_24m",
+      "load_1m_at_start": 15.5,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T22:17:12-0500",
+      "wall_seconds": 3.432981
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "lean_check.py"
+      ],
+      "core_seconds": 2.77552,
+      "exit": 0,
+      "job": "lean_24m",
+      "load_1m_at_start": 15.459,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T22:17:16-0500",
+      "wall_seconds": 5.220719
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "reproduce.py"
+      ],
+      "core_seconds": 4.234614,
+      "exit": 0,
+      "job": "reproduce_default",
+      "load_1m_at_start": 15.102,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T22:17:21-0500",
+      "wall_seconds": 7.395199
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "reproduce.py",
+        "--archive-only"
+      ],
+      "core_seconds": 3.618184,
+      "exit": 0,
+      "job": "reproduce_archive_only",
+      "load_1m_at_start": 15.534,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T22:17:29-0500",
+      "wall_seconds": 17.3246
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "reproduce.py",
+        "--figures"
+      ],
+      "core_seconds": 33.106818,
+      "exit": 0,
+      "job": "reproduce_figures",
+      "load_1m_at_start": 15.817,
+      "load_wait_seconds": 0,
+      "part": "probe5",
+      "started": "2026-12-04T22:17:46-0500",
+      "wall_seconds": 80.232586
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "reproduce.py",
+        "--mirror",
+        "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave24-track24m-link1-nonmaximal-a3-born-dressing-pilot-2026-12-04",
+        "--figures"
+      ],
+      "core_seconds": 26.961894,
+      "exit": 0,
+      "job": "reproduce_mirror_figures",
+      "load_1m_at_start": 15.776,
+      "load_wait_seconds": 705,
+      "part": "probe5",
+      "started": "2026-12-04T22:30:52-0500",
+      "wall_seconds": 35.480211
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "lean_x24m.py",
+        "--write"
+      ],
+      "core_seconds": 7.280681,
+      "exit": 0,
+      "job": "lean_write_continuation",
+      "load_1m_at_start": 15.654,
+      "load_wait_seconds": 0,
+      "part": "deliverables",
+      "started": "2026-12-04T22:31:28-0500",
+      "wall_seconds": 11.258944
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "verdict_x24m.py"
+      ],
+      "core_seconds": 0.08429,
+      "exit": 0,
+      "job": "verdict_render",
+      "load_1m_at_start": 15.06,
+      "load_wait_seconds": 0,
+      "part": "release",
+      "started": "2026-12-04T22:31:39-0500",
+      "wall_seconds": 0.350505
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-W",
+        "error",
+        "-v"
+      ],
+      "core_seconds": 9.581791,
+      "exit": 0,
+      "job": "pytest_continuation",
+      "load_1m_at_start": 14.699,
+      "load_wait_seconds": 0,
+      "part": "release",
+      "started": "2026-12-04T22:32:47-0500",
+      "wall_seconds": 28.839002
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "reproduce.py"
+      ],
+      "core_seconds": 25.914811,
+      "exit": 0,
+      "job": "reproduce_continuation",
+      "load_1m_at_start": 15.995,
+      "load_wait_seconds": 0,
+      "part": "release",
+      "started": "2026-12-04T22:33:24-0500",
+      "wall_seconds": 70.647511
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "reproduce.py",
+        "--no-git"
+      ],
+      "core_seconds": 21.47749,
+      "exit": 0,
+      "job": "reproduce_no_git_continuation",
+      "load_1m_at_start": 14.716,
+      "load_wait_seconds": 15,
+      "part": "release",
+      "started": "2026-12-04T22:34:50-0500",
+      "wall_seconds": 598.67565
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-W",
+        "error",
+        "-v"
+      ],
+      "core_seconds": 7.924181,
+      "exit": 0,
+      "job": "pytest_release",
+      "load_1m_at_start": 15.613,
+      "load_wait_seconds": 0,
+      "part": "release",
+      "started": "2026-12-04T22:45:38-0500",
+      "wall_seconds": 463.973559
     }
   ],
   "load_limit_1m": 16.0,
   "probe2_cap_core_seconds": 3600,
   "threads_max": 2,
-  "total_core_seconds": 83.126947,
-  "unmetered_note": "Interactive git/cat/grep commands and the pre-ledger python-flint import check (< 5 core-seconds, estimated) are not metered."
+  "total_core_seconds": 405.931356,
+  "unmetered_note": "Interactive git/cat/grep commands, the pre-ledger python-flint import check and sub-second interactive sanity checks of edited helpers (< 10 core-seconds in all, estimated) are not metered."
 }
