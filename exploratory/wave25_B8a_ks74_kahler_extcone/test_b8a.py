@@ -226,17 +226,102 @@ def test_k3_exact_farkas_duals_and_extcone_flop_walk() -> None:
 
 def test_k4_b8b_export_contract_complete_and_finite() -> None:
     gate, _, _, b8b, handoff = _load_results()
+    _, blobs, _ = pl.verify_and_load_pinned_inputs(LANE_DIR)
     req_fields = set(gate["b8a_to_b8b_export_contract"]["required_chamber_fields"])
+    b8b_req_fields = set(blobs["B8b_gate"]["b8_interface_contract"]["expects_from_B8a"])
+    assert len(b8b_req_fields) == 13
     assert b8b["frozen_b8a_design_gate_sha256"] == pl.FROZEN_DESIGN_GATE_SHA256
     assert b8b["frozen_b8b_design_gate_sha256"] == gate["pinned_upstream_blobs"]["B8b_gate"]["sha256"]
+    assert b8b["kahler_frame"] == "string_frame"
+    assert b8b["b8b_13field_contract_verified"] is True
     assert len(b8b["chambers"]) == 4
+
+    w8 = b8b["b6b_physical_scales"]["w[8]"]
+    assert w8["tau_target_approx_frame"] == "einstein_frame"
+    assert abs(w8["tau_E3_target_string_approx"] - w8["g_s"] * w8["tau_E3_target_einstein_approx"]) < 1e-12
+
     for cid, payload in b8b["chambers"].items():
         assert req_fields.issubset(set(payload.keys())), cid
+        assert b8b_req_fields.issubset(set(payload.keys())), cid
+        assert payload["ray_id"] == payload["target_ray"], cid
+        assert payload["fan_sha256"] == payload["primal_fan_sha256"], cid
+        assert payload["c2_dot_73"] == payload["c2_bulk_73"], cid
+        assert payload["kahler_frame"] == "string_frame", cid
+        assert payload["stretched_amb_tip_volume_frame"] == "string_frame", cid
+        assert payload["alpha_prime_curve_scale_frame"] == "string_frame_matched_to_tau_s_eq_gs_tau_E", cid
+        assert payload["stretched_feasible"] is True, cid
+        assert payload["stretched_aligned_feasible"] is False, cid
         assert len(payload["primal_fan_sha256"]) == 64
         assert len(payload["kappa_sparse_73"]) > 100
         assert len(payload["c2_bulk_73"]) == len(payload["bulk_rays_73"])
         assert len(payload["t_align_seed_73"]) == len(payload["bulk_rays_73"])
+        assert len(payload["stretched_amb_tip_t_73"]) == len(payload["bulk_rays_73"])
+        assert len(payload["stretched_cy3_tip_t_73"]) == len(payload["bulk_rays_73"])
+        assert len(payload["mori_amb_walls"]) == payload["mori_amb_walls_count"], cid
+        assert len(payload["mori_cy3_walls"]) == payload["mori_cy3_walls_count"], cid
+        assert (
+            payload["mori_cy3_walls_count"]
+            == payload["mori_cy3_cx_walls_count"] + payload["mori_cy3_eff_curves_count"]
+        ), cid
     assert handoff["b8b_export_sha256"] == pl.sha256_file(LANE_DIR / "results" / "b8a_chambers_for_b8b.json")[0]
+
+    # Verify @krypton #4242 same-frame string-unit R11 w[8] curve-scale values (< 1.0!)
+    r11 = b8b["chambers"]["KS_74_4_04_R11_canonical"]
+    assert r11["alpha_prime_curve_scale_at_w8_min_e3"] < 1.0
+    assert abs(r11["alpha_prime_curve_scale_at_w8_min_e3"] - 0.45791485) < 2e-6
+    assert abs(r11["alpha_prime_curve_scale_at_w8_max_e3"] - 0.00078614512) < 1e-8
+    assert abs(r11["stretched_amb_tip_volume_einstein_at_w8"] - r11["stretched_amb_tip_volume"] / (w8["g_s"] ** 1.5)) < 1e-3
+
+
+def test_k4_zero_lp_zero_fan_rebuild_farkas_replay_from_exported_walls() -> None:
+    """Independently verify ALL exported exact-Fraction Farkas duals directly against b8a_chambers_for_b8b.json walls (zero LP, zero fan rebuild)."""
+    _, _, k14, b8b, _ = _load_results()
+    k3 = k14["K3_extcone_and_farkas"]["chambers"]
+    checked_total = 0
+    for cid, k3_rec in k3.items():
+        ch_export = b8b["chambers"][cid]
+        n_cols = len(ch_export["bulk_rays_73"])
+        w_amb = ch_export["mori_amb_walls"]
+        w_cy3 = ch_export["mori_cy3_walls"]
+        for rkey, frec in k3_rec["exact_fraction_farkas_presolve"].items():
+            col_target = int(frec["bulk_col_idx"])
+            assert ch_export["bulk_rays_73"][col_target] == int(frec["ray"]), (cid, rkey)
+            for cone_key, wall_rows in (("contracted_bulk_KV", w_amb), ("contracted_bulk_CY3", w_cy3)):
+                cert = frec[cone_key]
+                assert cert["certified"] is True, (cid, rkey, cone_key)
+                acc = [Fraction(0)] * n_cols
+                wsum = Fraction(0)
+                for item in cert["dual_witness"]:
+                    ridx = int(item["wall_idx"])
+                    lam = Fraction(item["weight"])
+                    assert lam > 0, (cid, rkey, cone_key, ridx)
+                    assert 0 <= ridx < len(wall_rows), (cid, rkey, cone_key, ridx)
+                    wsum += lam
+                    for cidx, val in wall_rows[ridx]:
+                        acc[int(cidx)] += lam * Fraction(val)
+                assert wsum == Fraction(cert["exact_lower_bound"]), (cid, rkey, cone_key)
+                for j in range(n_cols):
+                    expected = Fraction(1) if j == col_target else Fraction(0)
+                    assert acc[j] == expected, (cid, rkey, cone_key, j, acc[j], expected)
+                checked_total += 1
+    assert checked_total == 36
+
+
+def test_k4_exported_walls_verify_stretched_tips_and_seed_inequalities() -> None:
+    """Verify stretched tips satisfy W t >= 1 and concave alignment seed lies on W t >= 0 boundary using ONLY exported walls."""
+    _, _, _, b8b, _ = _load_results()
+    for cid, ch in b8b["chambers"].items():
+        t_amb = ch["stretched_amb_tip_t_73"]
+        t_cy3 = ch["stretched_cy3_tip_t_73"]
+        t_seed = ch["t_align_seed_73"]
+
+        def _min_dot(rows: list[list[list[Any]]], vec: list[float]) -> float:
+            return min(sum(float(Fraction(val)) * vec[int(col)] for col, val in row) for row in rows)
+
+        assert _min_dot(ch["mori_amb_walls"], t_amb) >= 1.0 - 1e-6, cid
+        assert _min_dot(ch["mori_cy3_walls"], t_cy3) >= 1.0 - 1e-6, cid
+        min_seed = _min_dot(ch["mori_amb_walls"], t_seed)
+        assert -1e-6 <= min_seed <= 1e-4, (cid, min_seed)
 
 
 def test_k5_lean_certification_live_and_zero_choice() -> None:

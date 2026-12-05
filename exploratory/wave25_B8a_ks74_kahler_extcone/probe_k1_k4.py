@@ -110,6 +110,23 @@ def _frac_list_json(vals: list[Fraction]) -> list[Any]:
     return [int(v) if v.denominator == 1 else str(v) for v in vals]
 
 
+def _sparse_walls_json(W_frac: list[list[Fraction]]) -> list[list[list[Any]]]:
+    """Encode exact-Fraction Mori/effective-curve wall rows sparsely in bulk_rays_73 column order."""
+    return [
+        [[col, int(val) if val.denominator == 1 else str(val)] for col, val in enumerate(row) if val != 0]
+        for row in W_frac
+    ]
+
+
+_FRAME_CONVERSION_DOC: dict[str, str] = {
+    "definition": "Stretched curve bounds W t_s >= 1 and volumes (V_tip, tau) are in string frame (e^{-2 pi c_min} = e^{-2 pi}).",
+    "t_E_from_t_s": "t_s / sqrt(g_s)",
+    "tau_E_from_tau_s": "tau_s / g_s",
+    "V_E_from_V_s": "V_s / g_s^(3/2)",
+    "reference": "arXiv:2406.13751 pp. 15-16",
+}
+
+
 def run_probes_k1_to_k4(lane_dir: Path = pl.LANE_DIR, write_outputs: bool = True) -> dict[str, Any]:
     """Execute Probes K1, K2 (incl. K2a+K2b), K3, and K4 end-to-end."""
     gate, blobs, pin_audit = pl.verify_and_load_pinned_inputs(lane_dir)
@@ -118,18 +135,26 @@ def run_probes_k1_to_k4(lane_dir: Path = pl.LANE_DIR, write_outputs: bool = True
     b1b_by_id = {c["id"]: c for c in blobs["B1b_handoff"]["candidates"]}
     marks_by_fan = {m["primal_fan_sha256"]: m for m in blobs["B1b_case1_marks"]["case1_marks"]}
 
-    # Extract pinned B6b w[8], w[9], w[12], w[13], w[17], w[49] physical scales
+    # Extract pinned B6b w[8], w[9], w[12], w[13], w[17], w[49] physical scales (explicit Einstein & string frames)
     b6b_w = _b6b_witness_map(blobs["B6b_results"])
-    b6b_scales: dict[str, dict[str, float]] = {}
+    b6b_scales: dict[str, dict[str, Any]] = {}
     for widx in (8, 9, 12, 13, 17, 49):
         if widx in b6b_w:
             w0, gs = _extract_w0_gs(b6b_w[widx])
+            s_targ = math.log(1.0 / w0)
+            tau_e3_e = s_targ / (2.0 * math.pi)
+            tau_so8_e = 6.0 * tau_e3_e
             b6b_scales[f"w[{widx}]"] = {
                 "abs_W0": w0,
                 "g_s": gs,
-                "S_target_ln_inv_W0": math.log(1.0 / w0),
-                "tau_E3_target_approx": math.log(1.0 / w0) / (2.0 * math.pi),
-                "tau_SO8_target_approx": 6.0 * math.log(1.0 / w0) / (2.0 * math.pi),
+                "S_target_ln_inv_W0": s_targ,
+                "tau_target_approx_frame": "einstein_frame",
+                "tau_E3_target_approx": tau_e3_e,
+                "tau_SO8_target_approx": tau_so8_e,
+                "tau_E3_target_einstein_approx": tau_e3_e,
+                "tau_SO8_target_einstein_approx": tau_so8_e,
+                "tau_E3_target_string_approx": gs * tau_e3_e,
+                "tau_SO8_target_string_approx": gs * tau_so8_e,
                 "deltaS_rank1_pi_over_2gs": math.pi / (2.0 * gs),
                 "deltaS_e82_pi_over_gs": math.pi / gs,
             }
@@ -285,25 +310,37 @@ def run_probes_k1_to_k4(lane_dir: Path = pl.LANE_DIR, write_outputs: bool = True
             "extcone_flop_walk": walk,
         }
 
-        # K4: Pinned B8a -> B8b export record matching EVERY required_chamber_field in design_gate.json!
-        # Physical curve-volume scaling diagnostic at B6b w[8] (tau_E3 ~ 4.395):
-        # Under J -> lambda J, tau -> lambda^2 tau and v_C -> lambda v_C.
-        # At stretched tip (v_C >= 1), min_tau_E3 = tau_tip_E3_min; scaling to match median/min tau_E3 = 4.395
-        # yields min_curve_vol_at_w8 = sqrt(tau_E3_target / tau_E3_tip_min)!
+        # K4: Pinned B8a -> B8b export record matching EVERY required_chamber_field in frozen B8a design_gate.json
+        # AND EVERY expects_from_B8a field in pinned B8b design_gate.json (0b477a6c).
+        # Physical curve-volume scaling diagnostic at B6b w[8] in consistent STRING FRAME (@krypton #4242):
+        # S_E3 = 2 pi tau_E = (2 pi / g_s) tau_s => tau_E3_target_s = g_s * tau_E3_target_E.
+        # Under string-frame rescaling J_s -> lambda J_s, tau_s -> lambda^2 tau_s and v_{C,s} -> lambda v_{C,s},
+        # so matching tau_E3_s at the stretched tip (v_{C,s} >= 1) yields lambda_s = sqrt(g_s * tau_E3_E / tau_tip_s).
         tau_tip_arr = np.array(tip_amb["tau_tip"], dtype=float)
         n_so8 = len(geom["so8_rays"])
         tau_so8_tip = tau_tip_arr[:n_so8]
         tau_e3_tip = tau_tip_arr[n_so8:]
-        tau_e3_targ_w8 = b6b_scales["w[8]"]["tau_E3_target_approx"]
-        scale_to_w8_min_e3 = math.sqrt(tau_e3_targ_w8 / max(float(np.min(tau_e3_tip)), 1e-30))
-        scale_to_w8_max_e3 = math.sqrt(tau_e3_targ_w8 / max(float(np.max(tau_e3_tip)), 1e-30))
+        w8_gs = float(b6b_scales["w[8]"]["g_s"])
+        tau_e3_targ_w8_s = float(b6b_scales["w[8]"]["tau_E3_target_string_approx"])
+        scale_to_w8_min_e3 = math.sqrt(tau_e3_targ_w8_s / max(float(np.min(tau_e3_tip)), 1e-30))
+        scale_to_w8_max_e3 = math.sqrt(tau_e3_targ_w8_s / max(float(np.max(tau_e3_tip)), 1e-30))
+
+        c2_bulk_json = _frac_list_json(geom["c2_bulk"])
+        mori_amb_sparse = _sparse_walls_json(geom["W_bulk_frac"])
+        mori_cy3_sparse = _sparse_walls_json(geom["W_ce_frac"])
+        stretched_aligned_ok = bool(
+            tip_amb["feasible"]
+            and any(pair["ambient_KV"]["aligned_interior_achieved"] for pair in conc_results.values())
+        )
 
         k4_chambers_for_b8b[cid] = {
             "chamber_id": cid,
             "polytope_id": spec["polytope_id"],
             "target_ray": geom["target_ray"],
+            "ray_id": geom["target_ray"],
             "star_verts": geom["star_verts"],
             "primal_fan_sha256": geom["fan_sha256"],
+            "fan_sha256": geom["fan_sha256"],
             "parity_t": [int(x) for x in spec["parity_t"]],
             "bulk_rays_73": geom["bulk_rays"],
             "so8_rays_15": geom["so8_rays"],
@@ -314,19 +351,32 @@ def run_probes_k1_to_k4(lane_dir: Path = pl.LANE_DIR, write_outputs: bool = True
             "basis_complementary_plus_S_snf": geom["comp_plus_s_snf"],
             "s_diagonal_decoupled": geom["s_diagonal_decoupled"],
             "kappa_sparse_73": _sparse_kappa_json(geom["kappa_sparse"]),
-            "c2_bulk_73": _frac_list_json(geom["c2_bulk"]),
-            "mori_amb_walls_count": len(geom["W_bulk_frac"]),
-            "mori_cy3_walls_count": len(geom["W_bulk_cy3_subindices"]),
+            "c2_bulk_73": c2_bulk_json,
+            "c2_dot_73": c2_bulk_json,
+            "kahler_frame": "string_frame",
+            "mori_walls_encoding": "sparse_rows_col_idx_and_exact_int_or_fraction_str_in_bulk_rays_73_order",
+            "mori_amb_walls": mori_amb_sparse,
+            "mori_cy3_walls": mori_cy3_sparse,
+            "mori_amb_walls_count": len(mori_amb_sparse),
+            "mori_cy3_walls_count": len(mori_cy3_sparse),
+            "mori_cy3_cx_walls_count": len(geom["W_bulk_cy3_subindices"]),
+            "mori_cy3_eff_curves_count": len(geom["W_eff_frac"]),
             "stretched_amb_tip_volume": tip_amb["V_tip"],
+            "stretched_amb_tip_volume_frame": "string_frame",
+            "stretched_amb_tip_volume_einstein_at_w8": float(tip_amb["V_tip"]) / (w8_gs ** 1.5),
             "stretched_amb_min_c_dot_t": tip_amb["min_c_dot_t"],
             "stretched_amb_tau_K3": tip_amb["tau_K3"],
             "stretched_amb_tau_so8_range": [float(np.min(tau_so8_tip)), float(np.max(tau_so8_tip))],
             "stretched_amb_tau_e3_range": [float(np.min(tau_e3_tip)), float(np.max(tau_e3_tip))],
+            "stretched_amb_tip_t_73": tip_amb["t_tip"],
+            "stretched_cy3_tip_t_73": tip_cy3["t_tip"],
+            "alpha_prime_curve_scale_frame": "string_frame_matched_to_tau_s_eq_gs_tau_E",
             "alpha_prime_curve_scale_at_w8_min_e3": scale_to_w8_min_e3,
             "alpha_prime_curve_scale_at_w8_max_e3": scale_to_w8_max_e3,
             "concave_alignment_results": conc_results,
             "t_align_seed_73": best_t_seed,
             "stretched_feasible": bool(tip_amb["feasible"]),
+            "stretched_aligned_feasible": stretched_aligned_ok,
         }
 
     # Explicit basis-independent R11 vs R13 CY3 triple-intersection comparison (reconciling @voxel #3070)
@@ -352,15 +402,21 @@ def run_probes_k1_to_k4(lane_dir: Path = pl.LANE_DIR, write_outputs: bool = True
         "separate_bulk_tensors_required": True,
     }
 
-    # Verify K4 export contract keys against frozen design_gate.json
+    # Verify K4 export contract keys against BOTH frozen B8a design_gate.json AND pinned B8b design_gate.json
     req_fields = set(gate["b8a_to_b8b_export_contract"]["required_chamber_fields"])
+    b8b_req_fields = set(blobs["B8b_gate"]["b8_interface_contract"]["expects_from_B8a"])
     for cid, payload in k4_chambers_for_b8b.items():
-        missing = sorted(req_fields - set(payload.keys()))
-        if missing:
-            raise RuntimeError(f"K4 export missing required fields on {cid}: {missing}")
+        missing_b8a = sorted(req_fields - set(payload.keys()))
+        missing_b8b = sorted(b8b_req_fields - set(payload.keys()))
+        if missing_b8a or missing_b8b:
+            raise RuntimeError(
+                f"K4 export missing required fields on {cid}: b8a={missing_b8a}, b8b={missing_b8b}"
+            )
 
     bundle = {
         "schema_version": "wave25-B8a-probes-k1-k4-v1",
+        "kahler_frame": "string_frame",
+        "frame_conversion": _FRAME_CONVERSION_DOC,
         "pin_audit": pin_audit,
         "b6b_physical_scales": b6b_scales,
         "K1_geometry": {
@@ -383,6 +439,8 @@ def run_probes_k1_to_k4(lane_dir: Path = pl.LANE_DIR, write_outputs: bool = True
         "K4_b8b_export_meta": {
             "exported_chambers": list(k4_chambers_for_b8b.keys()),
             "contract_fields_verified": True,
+            "b8b_13field_contract_verified": True,
+            "kahler_frame": "string_frame",
             "output_relpath": "results/b8a_chambers_for_b8b.json",
         },
     }
@@ -393,6 +451,9 @@ def run_probes_k1_to_k4(lane_dir: Path = pl.LANE_DIR, write_outputs: bool = True
         "consumer_lane": "B8b-KS74-KKLT-Hessian-Link4",
         "frozen_b8a_design_gate_sha256": pl.FROZEN_DESIGN_GATE_SHA256,
         "frozen_b8b_design_gate_sha256": gate["pinned_upstream_blobs"]["B8b_gate"]["sha256"],
+        "kahler_frame": "string_frame",
+        "frame_conversion": _FRAME_CONVERSION_DOC,
+        "b8b_13field_contract_verified": True,
         "b6b_physical_scales": b6b_scales,
         "chambers": k4_chambers_for_b8b,
     }
@@ -401,7 +462,9 @@ def run_probes_k1_to_k4(lane_dir: Path = pl.LANE_DIR, write_outputs: bool = True
         res_dir = lane_dir / "results"
         res_dir.mkdir(parents=True, exist_ok=True)
         (res_dir / "b8a_k1_k4_results.json").write_text(pl.strict_json_dumps(bundle), encoding="utf-8")
-        (res_dir / "b8a_chambers_for_b8b.json").write_text(pl.strict_json_dumps(b8b_export_doc), encoding="utf-8")
+        (res_dir / "b8a_chambers_for_b8b.json").write_text(
+            pl.strict_json_dumps(b8b_export_doc, indent=None) + "\n", encoding="utf-8"
+        )
 
     return {"bundle": bundle, "b8b_export": b8b_export_doc}
 

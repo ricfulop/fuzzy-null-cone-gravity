@@ -239,10 +239,11 @@ def _build_handoff(
 
 def verify_handoff_integrity(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
     """Strictly verify wave25_handoff.json against every on-disk artifact and frozen verdict logic."""
-    gate, _, pin_audit = pl.verify_and_load_pinned_inputs(lane_dir)
+    gate, blobs, pin_audit = pl.verify_and_load_pinned_inputs(lane_dir)
     handoff = pl.strict_json_loads((lane_dir / "wave25_handoff.json").read_text(encoding="utf-8"))
     k2a_out = pl.strict_json_loads((lane_dir / "results" / "k2a_lin_equiv_all11.json").read_text(encoding="utf-8"))
     bundle = pl.strict_json_loads((lane_dir / "results" / "b8a_k1_k4_results.json").read_text(encoding="utf-8"))
+    b8b_export = pl.strict_json_loads((lane_dir / "results" / "b8a_chambers_for_b8b.json").read_text(encoding="utf-8"))
     lean_out = pl.strict_json_loads((lane_dir / "results" / "k5_lean_verification.json").read_text(encoding="utf-8"))
 
     # Verify every artifact SHA-256 listed in handoff
@@ -250,6 +251,21 @@ def verify_handoff_integrity(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
         actual_sha, _ = pl.sha256_file(lane_dir / rel)
         if actual_sha != expected_sha:
             raise ValueError(f"Artifact SHA mismatch for {rel}: {actual_sha} != {expected_sha}")
+
+    # Verify full 13-field B8b consumer contract and string-frame tags on exported chambers
+    b8b_req = set(blobs["B8b_gate"]["b8_interface_contract"]["expects_from_B8a"])
+    b8a_req = set(gate["b8a_to_b8b_export_contract"]["required_chamber_fields"])
+    if b8b_export.get("kahler_frame") != "string_frame":
+        raise ValueError("b8a_chambers_for_b8b.json missing kahler_frame == 'string_frame'")
+    for cid, row in b8b_export["chambers"].items():
+        if not b8a_req.issubset(row.keys()) or not b8b_req.issubset(row.keys()):
+            raise ValueError(f"b8a_chambers_for_b8b.json missing contract keys on {cid}")
+        if len(row["mori_amb_walls"]) != row["mori_amb_walls_count"]:
+            raise ValueError(f"mori_amb_walls count mismatch on {cid}")
+        if len(row["mori_cy3_walls"]) != row["mori_cy3_walls_count"]:
+            raise ValueError(f"mori_cy3_walls count mismatch on {cid}")
+        if row["stretched_aligned_feasible"] is not False:
+            raise ValueError(f"Unexpected stretched_aligned_feasible on obstructed chamber {cid}")
 
     if handoff["b8b_export_sha256"] != handoff["artifact_sha256"]["results/b8a_chambers_for_b8b.json"]:
         raise ValueError("b8b_export_sha256 disagrees with artifact_sha256")

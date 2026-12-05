@@ -7597,6 +7597,7 @@
     }
   },
   "K4_b8b_export_meta": {
+    "b8b_13field_contract_verified": true,
     "contract_fields_verified": true,
     "exported_chambers": [
       "KS_74_4_04_R11_canonical",
@@ -7604,6 +7605,7 @@
       "KS_74_4_28_R69_canonical",
       "KS_59_3_02_R7_positive_control"
     ],
+    "kahler_frame": "string_frame",
     "output_relpath": "results/b8a_chambers_for_b8b.json"
   },
   "b6b_physical_scales": {
@@ -7614,7 +7616,12 @@
       "deltaS_rank1_pi_over_2gs": 9.252367483754968,
       "g_s": 0.16977236686208735,
       "tau_E3_target_approx": 7.360474828121632,
-      "tau_SO8_target_approx": 44.16284896872979
+      "tau_E3_target_einstein_approx": 7.360474828121632,
+      "tau_E3_target_string_approx": 1.249605232799025,
+      "tau_SO8_target_approx": 44.16284896872979,
+      "tau_SO8_target_einstein_approx": 44.16284896872979,
+      "tau_SO8_target_string_approx": 7.49763139679415,
+      "tau_target_approx_frame": "einstein_frame"
     },
     "w[13]": {
       "S_target_ln_inv_W0": 46.247227293919025,
@@ -7623,7 +7630,12 @@
       "deltaS_rank1_pi_over_2gs": 9.252367483754968,
       "g_s": 0.16977236686208735,
       "tau_E3_target_approx": 7.360474828121632,
-      "tau_SO8_target_approx": 44.16284896872979
+      "tau_E3_target_einstein_approx": 7.360474828121632,
+      "tau_E3_target_string_approx": 1.249605232799025,
+      "tau_SO8_target_approx": 44.16284896872979,
+      "tau_SO8_target_einstein_approx": 44.16284896872979,
+      "tau_SO8_target_string_approx": 7.49763139679415,
+      "tau_target_approx_frame": "einstein_frame"
     },
     "w[17]": {
       "S_target_ln_inv_W0": 13.256015542451024,
@@ -7632,7 +7644,12 @@
       "deltaS_rank1_pi_over_2gs": 9.85755259084181,
       "g_s": 0.1593495253836383,
       "tau_E3_target_approx": 2.109760399284073,
-      "tau_SO8_target_approx": 12.658562395704438
+      "tau_E3_target_einstein_approx": 2.109760399284073,
+      "tau_E3_target_string_approx": 0.3361893182991123,
+      "tau_SO8_target_approx": 12.658562395704438,
+      "tau_SO8_target_einstein_approx": 12.658562395704438,
+      "tau_SO8_target_string_approx": 2.0171359097946735,
+      "tau_target_approx_frame": "einstein_frame"
     },
     "w[49]": {
       "S_target_ln_inv_W0": 41.61503483066357,
@@ -7641,7 +7658,12 @@
       "deltaS_rank1_pi_over_2gs": 9.277332251328044,
       "g_s": 0.16931551918602872,
       "tau_E3_target_approx": 6.623238500241503,
-      "tau_SO8_target_approx": 39.73943100144901
+      "tau_E3_target_einstein_approx": 6.623238500241503,
+      "tau_E3_target_string_approx": 1.1214170653612843,
+      "tau_SO8_target_approx": 39.73943100144902,
+      "tau_SO8_target_einstein_approx": 39.73943100144902,
+      "tau_SO8_target_string_approx": 6.728502392167706,
+      "tau_target_approx_frame": "einstein_frame"
     },
     "w[8]": {
       "S_target_ln_inv_W0": 27.615793245954123,
@@ -7650,7 +7672,12 @@
       "deltaS_rank1_pi_over_2gs": 9.407192312351416,
       "g_s": 0.1669782305537093,
       "tau_E3_target_approx": 4.395190002497376,
-      "tau_SO8_target_approx": 26.371140014984256
+      "tau_E3_target_einstein_approx": 4.395190002497376,
+      "tau_E3_target_string_approx": 0.7339010495643651,
+      "tau_SO8_target_approx": 26.371140014984256,
+      "tau_SO8_target_einstein_approx": 26.371140014984256,
+      "tau_SO8_target_string_approx": 4.40340629738619,
+      "tau_target_approx_frame": "einstein_frame"
     },
     "w[9]": {
       "S_target_ln_inv_W0": 27.615793245954123,
@@ -7659,9 +7686,22 @@
       "deltaS_rank1_pi_over_2gs": 9.407192312351416,
       "g_s": 0.1669782305537093,
       "tau_E3_target_approx": 4.395190002497376,
-      "tau_SO8_target_approx": 26.371140014984256
+      "tau_E3_target_einstein_approx": 4.395190002497376,
+      "tau_E3_target_string_approx": 0.7339010495643651,
+      "tau_SO8_target_approx": 26.371140014984256,
+      "tau_SO8_target_einstein_approx": 26.371140014984256,
+      "tau_SO8_target_string_approx": 4.40340629738619,
+      "tau_target_approx_frame": "einstein_frame"
     }
   },
+  "frame_conversion": {
+    "V_E_from_V_s": "V_s / g_s^(3/2)",
+    "definition": "Stretched curve bounds W t_s >= 1 and volumes (V_tip, tau) are in string frame (e^{-2 pi c_min} = e^{-2 pi}).",
+    "reference": "arXiv:2406.13751 pp. 15-16",
+    "t_E_from_t_s": "t_s / sqrt(g_s)",
+    "tau_E_from_tau_s": "tau_s / g_s"
+  },
+  "kahler_frame": "string_frame",
   "pin_audit": {
     "all_pins_verified": true,
     "ancestry": {
