@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D76).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D77).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -29,6 +29,9 @@ Scope so far:
     threshold; no label reads a flag); R24 to R27 carry the boundary pairs 0.126 and 0.1261, 0.177 and 0.1771, off at
     the threshold and on one step above; the non-strict reading of the two named flags (the gate's M14) changes
     exactly R24 and R26 (D76);
+  - T21: the four sum-only floors (rules.sum_only_floors) at lightest mass 0: F60 is a strict lower bound within 1e-60,
+    and each 24-place bracket satisfies L24 < F <= H24 by Rule E (H24 = L24 + 1e-24); the box sums B17 to B24 and the
+    interval sums I20 to I31 are the points of these brackets, with no lightest mass (D77);
   - input checks at every entry point, before any label (gate step 1; D63): TypeError for a binary64
     number or a bool; ValueError for a negative, non-finite or non-decimal value, for an unknown ordering,
     cosmology or guard bound, and for the 3x guard;
@@ -37,7 +40,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition
+Outside this work (later slices): the reported values (T22), mutants M1 to M42, the D53 partition
 replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
@@ -1124,6 +1127,100 @@ def uncovered_lightests(gate):
     return sorted(out)
 
 
+# ---------------------------------------------------------------- T21, the sum-only floors (D77)
+
+T21_STEP = Fraction(1, 10 ** 24)
+T21_READING = ("rules.sum_only_floors (T21, D77): F60 < F <= F60 + 1e-60 and L24 < F <= H24 with H24 = L24 + 1e-24, "
+               "both by Rule E at lightest mass 0; the sums of B17 to B24 and I20 to I31 are the points of these brackets")
+# box fixture -> (ordering, floor, k): the sum L24 + k * 1e-24, so k = 0 is the lower bracket end and k = 1 the upper
+T21_BOX = {"B17": ("NO", "floor_box3", 0), "B18": ("NO", "floor_box3", 1),
+           "B19": ("NO", "floor_central", 0), "B20": ("NO", "floor_central", 1),
+           "B21": ("IO", "floor_box3", 0), "B22": ("IO", "floor_box3", 1),
+           "B23": ("IO", "floor_central", 0), "B24": ("IO", "floor_central", 1)}
+# interval fixture -> (ordering, floor, lower k, upper k): one 1e-24 step, wholly below, across or above a bracket
+T21_INTERVAL = {"I20": ("NO", "floor_box3", -1, 0), "I21": ("NO", "floor_box3", 0, 1),
+                "I22": ("NO", "floor_box3", 1, 2), "I23": ("NO", "floor_central", -1, 0),
+                "I24": ("NO", "floor_central", 0, 1), "I25": ("NO", "floor_central", 1, 2),
+                "I26": ("IO", "floor_box3", -1, 0), "I27": ("IO", "floor_box3", 0, 1),
+                "I28": ("IO", "floor_box3", 1, 2), "I29": ("IO", "floor_central", -1, 0),
+                "I30": ("IO", "floor_central", 0, 1), "I31": ("IO", "floor_central", 1, 2)}
+POINT_NAME = {-1: "L24 - 1e-24", 0: "L24", 1: "H24", 2: "H24 + 1e-24"}
+
+
+def places_exactly(text, places):
+    """True when text is digits and a decimal point, with exactly the given number of digits after the point."""
+    return re.fullmatch(r"[0-9]+\.[0-9]{%d}" % places, text) is not None
+
+
+def sum_only_edge(ordering, kind):
+    """The sum-only floor at lightest mass 0 (rules.sum_only_floors): the 3-sigma box corner, or the best-fit splittings."""
+    if kind == "floor_box3":
+        return box_edge(ordering, "min", ZERO, "%s box3 floor" % ordering)
+    return central_edge(ordering)
+
+
+def check_T21(gate):
+    """T21 (D77). Returns (failures, record); nothing is written. For each sum-only floor, F60 < F <= F60 + 1e-60 and
+    L24 < F <= H24 by Rule E, where H24 = L24 + 1e-24, and each string has its stated decimal places. The box fixtures
+    B17 to B24 and the interval fixtures I20 to I31 are exactly the points of these brackets, written as sums with no
+    lightest mass. Their expected labels are not read here."""
+    fails, floors, lower = [], {}, {}
+    sd = gate["derived_expected"]["sum_only_floors_decimal"]
+    for ordering in ORDERINGS:
+        for kind in ("floor_box3", "floor_central"):
+            name = "%s %s" % (ordering, kind)
+            edge = sum_only_edge(ordering, kind)
+            block = sd[ordering][kind]
+            f60, low, high = block["F60"], block["bracket_24_below"], block["bracket_24_above"]
+            if not (places_exactly(f60, 60) and places_exactly(low, 24) and places_exactly(high, 24)):
+                fails.append("%s: a string does not have 60, 24 and 24 decimal places" % name)
+            F60, L, H = dec_fraction(f60), dec_fraction(low), dec_fraction(high)
+            sign_F60 = rule_e(F60, ZERO, edge.A, edge.B)
+            sign_up = rule_e(F60 + SIXTY, ZERO, edge.A, edge.B)
+            sign_L = rule_e(L, ZERO, edge.A, edge.B)
+            sign_H = rule_e(H, ZERO, edge.A, edge.B)
+            if sign_F60 != -1 or sign_up < 0:
+                fails.append("%s: F60 is not a strict lower bound within 1e-60 (signs %d, %d)"
+                             % (name, sign_F60, sign_up))
+            if sign_L != -1 or sign_H < 0:
+                fails.append("%s: the 24-place bracket is not L24 < F <= H24 (signs %d, %d)"
+                             % (name, sign_L, sign_H))
+            if H - L != T21_STEP:
+                fails.append("%s: H24 - L24 is not 1e-24" % name)
+            lower[(ordering, kind)] = L
+            floors[name] = {"F60": f60, "bracket_24_below": low, "bracket_24_above": high,
+                            "sign_F60": sign_F60, "sign_F60_plus_1e-60": sign_up,
+                            "sign_L24": sign_L, "sign_H24": sign_H}
+
+    def point(ordering, kind, k):
+        return fixed_decimal(lower[(ordering, kind)] + k * T21_STEP, 24)
+
+    by_box = {fx["id"]: fx for fx in gate["box_fixtures"]}
+    by_int = {fx["id"]: fx for fx in gate["interval_fixtures"]}
+    box_names, int_names = {}, {}
+    for fid, (ordering, kind, k) in T21_BOX.items():
+        box_names[fid] = "%s %s %s" % (ordering, kind, POINT_NAME[k])
+        fx = by_box.get(fid)
+        want = point(ordering, kind, k)
+        if fx is None:
+            fails.append("%s: missing from box_fixtures" % fid)
+        elif (fx.get("ordering"), fx.get("lightest_eV"), fx.get("sum_eV")) != (ordering, None, want):
+            fails.append("%s: the gate gives sum_eV %s, the %s is %s" % (fid, fx.get("sum_eV"), box_names[fid], want))
+    for iid, (ordering, kind, lo_k, hi_k) in T21_INTERVAL.items():
+        lo, hi = point(ordering, kind, lo_k), point(ordering, kind, hi_k)
+        int_names[iid] = ["%s %s %s" % (ordering, kind, POINT_NAME[lo_k]),
+                          "%s %s %s" % (ordering, kind, POINT_NAME[hi_k])]
+        fx = by_int.get(iid)
+        if fx is None:
+            fails.append("%s: missing from interval_fixtures" % iid)
+        elif ((fx.get("kind"), fx.get("ordering"), fx.get("lightest_eV")) != ("interval", ordering, None)
+              or (fx.get("sum_lo_eV"), fx.get("sum_hi_eV")) != (lo, hi)):
+            fails.append("%s: the gate gives (%s, %s), the bracket points are (%s, %s)"
+                         % (iid, fx.get("sum_lo_eV"), fx.get("sum_hi_eV"), lo, hi))
+    record = {"reading": T21_READING, "floors": floors, "box_fixtures": box_names, "interval_fixtures": int_names}
+    return fails, record
+
+
 def run_checks(gate28, gate29, mutant=None):
     """All slice-1 checks. Returns (failures by check name, records). mutant is a key of MUTANTS."""
     refs = list(gate29["boundary_references"])
@@ -1149,9 +1246,10 @@ def run_checks(gate28, gate29, mutant=None):
     fails["T17"], interval_outcomes = check_T17(gate29, th)
     fails["T24"], subregion_outcomes = check_T24(gate29, th)
     fails["T14"], flag_record = check_T14(gate29)
+    fails["T21"], sum_only_record = check_T21(gate29)
     return fails, {"edges": edge_records, "t34_rows": t34_rows, "points": n_points, "refs": len(refs),
                    "joints": joint_outcomes, "intervals": interval_outcomes, "subregions": subregion_outcomes,
-                   "flags": flag_record}
+                   "flags": flag_record, "sum_only_floors": sum_only_record}
 
 
 def build_report():
@@ -1197,7 +1295,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D76",
+        "decision": "D77",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1211,6 +1309,7 @@ def build_report():
         "subregions": rec["subregions"],
         "m15": contact_flips(gate29, thresholds(gate29)),
         "flags": rec["flags"],
+        "sum_only_floors": rec["sum_only_floors"],
         "joints": rec["joints"],
         "mutants": {m: {"kills": mutant_results[m], "expected": KILLED_BY[m],
                         "as_expected": mutant_results[m] == KILLED_BY[m]} for m in MUTANTS},
@@ -1218,7 +1317,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["T21", "T22", "M1-M42", "D53 partition replay",
+        "open_in_slice_1": ["T22", "M1-M42", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }
 

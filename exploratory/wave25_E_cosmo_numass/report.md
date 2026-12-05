@@ -778,3 +778,21 @@ Tests. test_e_cosmo_v2.py collects 102 tests (95 before): seven T14 tests. 124 p
 Still open in this slice: T21, T22, M1 to M42, the D53 partition replay, and the handoff by reference (T31, pending).
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (124 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, seventeenth commit (E-cosmo D77)
+
+T21 (the sum-only floors) is built. check_T21 reads the four floors from derived_expected.sum_only_floors_decimal and checks each one by rule E at lightest mass 0, against the edge the lane builds (box_edge at the 3-sigma corner, central_edge at the best-fit splittings). The eight box fixtures B17 to B24 and the twelve interval fixtures I20 to I31 are then checked as the points of those brackets.
+
+- **The brackets.** For each floor, F60 < F <= F60 + 1e-60, and L24 < F <= H24 with H24 = L24 + 1e-24, both by rule E. The strings have exactly 60, 24 and 24 decimal places. The signs are -1, +1, -1, +1 at all four floors (test: certified by rule E).
+- **A cross-check without rule E.** Each truncation is recomputed at 120 digits from the square roots of the radicands, which does not use rule E (test: high-precision truncations).
+- **The fixtures.** B17 and B18 are the lower and upper ends of the NO 3-sigma floor, B19 and B20 those of the NO central floor, and B21 to B24 the same for IO. I20 to I31 are the three 1e-24 steps around each bracket: one wholly below the floor, one across it and one wholly above it (test: by name). The fixture sums are compared as exact strings.
+- **Controls.** A tampered F60, a bracket shifted up one step, a fixture given the other end of its bracket, and a missing I31 are each caught (tests: tampered F60, bracket, fixture, missing).
+- **Not read here.** T21 reads sums, not labels. B17 to B24 carry their labels through check_points (rules 1 to 8, against each fixture's expect field). Of I20 to I31, only I21, I24, I27 and I30 are read by a check (T24, the straddles). The expected labels of the other eight (I20, I22, I23, I25, I26, I28, I29, I31) are not compared with the gate by any check yet; whether the lane reads them is the gate's owner's decision.
+
+Results sha256 8e0cbc51c9f06e2a346daf9c68cbb22d34378ecde53b261e00d75c506a1e98d7 (was 99de5cc73172bfe6f5721addc7d6dc9be71e2d48aa430042695797246c8290e4). The file changes in three places: the decision field (D77), a new sum_only_floors block, and T21 removed from the open list. The other checks, the pair counts 218 and 232, the mutants M43 to M48 and the T34 claim are unchanged; T34_gap_claim is still FAIL, as before.
+
+Tests. test_e_cosmo_v2.py collects 110 tests (102 before): eight T21 tests. 132 pass under -W error with 0 skipped.
+
+Still open in this slice: T22, M1 to M42, the D53 partition replay, and the handoff by reference (T31, pending).
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (132 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

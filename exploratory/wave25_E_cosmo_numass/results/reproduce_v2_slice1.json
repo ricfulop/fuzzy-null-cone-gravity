@@ -2,6 +2,7 @@
   "checks": {
     "T14": "PASS",
     "T17": "PASS",
+    "T21": "PASS",
     "T24": "PASS",
     "T28": "PASS",
     "T31": "PASS",
@@ -45,7 +46,7 @@
     "reached_edges": 29,
     "references": 9
   },
-  "decision": "D76",
+  "decision": "D77",
   "edges": [
     {
       "bracket_41_hi_eV": "0.05878431004734465005886877119732399109608",
@@ -936,7 +937,6 @@
     }
   },
   "open_in_slice_1": [
-    "T21",
     "T22",
     "M1-M42",
     "D53 partition replay",
@@ -1132,6 +1132,107 @@
         "reason": null
       }
     }
+  },
+  "sum_only_floors": {
+    "box_fixtures": {
+      "B17": "NO floor_box3 L24",
+      "B18": "NO floor_box3 H24",
+      "B19": "NO floor_central L24",
+      "B20": "NO floor_central H24",
+      "B21": "IO floor_box3 L24",
+      "B22": "IO floor_box3 H24",
+      "B23": "IO floor_central L24",
+      "B24": "IO floor_central H24"
+    },
+    "floors": {
+      "IO floor_box3": {
+        "F60": "0.097582372728257718947085316630290859366547488333974399237609",
+        "bracket_24_above": "0.097582372728257718947086",
+        "bracket_24_below": "0.097582372728257718947085",
+        "sign_F60": -1,
+        "sign_F60_plus_1e-60": 1,
+        "sign_H24": 1,
+        "sign_L24": -1
+      },
+      "IO floor_central": {
+        "F60": "0.098922326646596544784353714532732867204660430858916457794407",
+        "bracket_24_above": "0.098922326646596544784354",
+        "bracket_24_below": "0.098922326646596544784353",
+        "sign_F60": -1,
+        "sign_F60_plus_1e-60": 1,
+        "sign_H24": 1,
+        "sign_L24": -1
+      },
+      "NO floor_box3": {
+        "F60": "0.057826228915180421949464519000843842413927598494487623901443",
+        "bracket_24_above": "0.057826228915180421949465",
+        "bracket_24_below": "0.057826228915180421949464",
+        "sign_F60": -1,
+        "sign_F60_plus_1e-60": 1,
+        "sign_H24": 1,
+        "sign_L24": -1
+      },
+      "NO floor_central": {
+        "F60": "0.058784310047344650058868771197323991096078591840596908337058",
+        "bracket_24_above": "0.058784310047344650058869",
+        "bracket_24_below": "0.058784310047344650058868",
+        "sign_F60": -1,
+        "sign_F60_plus_1e-60": 1,
+        "sign_H24": 1,
+        "sign_L24": -1
+      }
+    },
+    "interval_fixtures": {
+      "I20": [
+        "NO floor_box3 L24 - 1e-24",
+        "NO floor_box3 L24"
+      ],
+      "I21": [
+        "NO floor_box3 L24",
+        "NO floor_box3 H24"
+      ],
+      "I22": [
+        "NO floor_box3 H24",
+        "NO floor_box3 H24 + 1e-24"
+      ],
+      "I23": [
+        "NO floor_central L24 - 1e-24",
+        "NO floor_central L24"
+      ],
+      "I24": [
+        "NO floor_central L24",
+        "NO floor_central H24"
+      ],
+      "I25": [
+        "NO floor_central H24",
+        "NO floor_central H24 + 1e-24"
+      ],
+      "I26": [
+        "IO floor_box3 L24 - 1e-24",
+        "IO floor_box3 L24"
+      ],
+      "I27": [
+        "IO floor_box3 L24",
+        "IO floor_box3 H24"
+      ],
+      "I28": [
+        "IO floor_box3 H24",
+        "IO floor_box3 H24 + 1e-24"
+      ],
+      "I29": [
+        "IO floor_central L24 - 1e-24",
+        "IO floor_central L24"
+      ],
+      "I30": [
+        "IO floor_central L24",
+        "IO floor_central H24"
+      ],
+      "I31": [
+        "IO floor_central H24",
+        "IO floor_central H24 + 1e-24"
+      ]
+    },
+    "reading": "rules.sum_only_floors (T21, D77): F60 < F <= F60 + 1e-60 and L24 < F <= H24 with H24 = L24 + 1e-24, both by Rule E at lightest mass 0; the sums of B17 to B24 and I20 to I31 are the points of these brackets"
   },
   "table_coverage": {
     "reached_masses_not_in_box_edges_decimal": [

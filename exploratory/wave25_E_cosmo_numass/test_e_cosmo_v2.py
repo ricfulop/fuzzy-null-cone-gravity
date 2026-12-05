@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D76).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D77).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -902,6 +902,95 @@ def test_base_run_has_no_kill(gates):
     gate28, gate29 = gates
     res, _ = rp.run_checks(gate28, gate29)
     assert [k for k in rp.KILL_CHECKS if res[k]] == []
+
+
+# ---------------------------------------------------------------- T21, the sum-only floors (D77)
+
+def test_T21_each_floor_bracket_is_certified_by_rule_E(gates):
+    _, gate29 = gates
+    fails, record = rp.check_T21(gate29)
+    assert fails == []
+    assert sorted(record["floors"]) == ["IO floor_box3", "IO floor_central", "NO floor_box3", "NO floor_central"]
+    for name, floor in record["floors"].items():
+        assert floor["sign_F60"] == -1, name
+        assert floor["sign_F60_plus_1e-60"] >= 0, name
+        assert floor["sign_L24"] == -1, name
+        assert floor["sign_H24"] >= 0, name
+
+
+def test_T21_the_brackets_are_the_high_precision_truncations_without_rule_E(gates):
+    _, gate29 = gates
+    sd = gate29["derived_expected"]["sum_only_floors_decimal"]
+    with localcontext() as ctx:
+        ctx.prec = 120
+        for ordering in ("NO", "IO"):
+            for kind in ("floor_box3", "floor_central"):
+                edge = rp.sum_only_edge(ordering, kind)
+                root = rp._dec(edge.A).sqrt() + rp._dec(edge.B).sqrt()
+                block = sd[ordering][kind]
+                assert int(root.scaleb(60)) == int(Decimal(block["F60"]).scaleb(60)), (ordering, kind)
+                assert int(root.scaleb(24)) == int(Decimal(block["bracket_24_below"]).scaleb(24)), (ordering, kind)
+                width = Decimal(block["bracket_24_above"]) - Decimal(block["bracket_24_below"])
+                assert width == Decimal("1e-24"), (ordering, kind)
+
+
+def test_T21_the_box_and_interval_fixtures_are_the_bracket_points_by_name(gates):
+    _, gate29 = gates
+    fails, record = rp.check_T21(gate29)
+    assert fails == []
+    assert len(record["box_fixtures"]) == 8 and len(record["interval_fixtures"]) == 12
+    assert record["box_fixtures"]["B17"] == "NO floor_box3 L24"
+    assert record["box_fixtures"]["B24"] == "IO floor_central H24"
+    assert record["interval_fixtures"]["I20"] == ["NO floor_box3 L24 - 1e-24", "NO floor_box3 L24"]
+    assert record["interval_fixtures"]["I22"] == ["NO floor_box3 H24", "NO floor_box3 H24 + 1e-24"]
+    assert record["interval_fixtures"]["I31"] == ["IO floor_central H24", "IO floor_central H24 + 1e-24"]
+
+
+def test_T21_a_tampered_F60_is_caught(gates):
+    _, gate29 = gates
+    tampered = copy.deepcopy(gate29)
+    block = tampered["derived_expected"]["sum_only_floors_decimal"]["NO"]["floor_box3"]
+    block["F60"] = block["bracket_24_below"] + "0" * 36     # 60 places, far below F: F60 + 1e-60 is still below F
+    fails, _ = rp.check_T21(tampered)
+    assert any(f.startswith("NO floor_box3: F60 is not a strict lower bound") for f in fails)
+
+
+def test_T21_a_bracket_that_does_not_have_L24_below_F_is_caught(gates):
+    _, gate29 = gates
+    tampered = copy.deepcopy(gate29)
+    block = tampered["derived_expected"]["sum_only_floors_decimal"]["IO"]["floor_central"]
+    shifted = F(block["bracket_24_below"]) + F(1, 10 ** 24)
+    block["bracket_24_below"] = rp.fixed_decimal(shifted, 24)
+    block["bracket_24_above"] = rp.fixed_decimal(shifted + F(1, 10 ** 24), 24)
+    fails, _ = rp.check_T21(tampered)
+    assert any(f.startswith("IO floor_central: the 24-place bracket is not L24 < F <= H24") for f in fails)
+
+
+def test_T21_a_fixture_that_is_not_its_bracket_point_is_caught(gates):
+    _, gate29 = gates
+    tampered = copy.deepcopy(gate29)
+    box = {fx["id"]: fx for fx in tampered["box_fixtures"]}
+    box["B19"]["sum_eV"] = box["B20"]["sum_eV"]             # the upper end where the lower end belongs
+    intervals = {fx["id"]: fx for fx in tampered["interval_fixtures"]}
+    intervals["I25"]["sum_lo_eV"] = intervals["I24"]["sum_lo_eV"]
+    fails, _ = rp.check_T21(tampered)
+    assert any(f.startswith("B19:") for f in fails)
+    assert any(f.startswith("I25:") for f in fails)
+
+
+def test_T21_a_missing_interval_fixture_is_caught(gates):
+    _, gate29 = gates
+    tampered = copy.deepcopy(gate29)
+    tampered["interval_fixtures"] = [fx for fx in tampered["interval_fixtures"] if fx["id"] != "I31"]
+    fails, _ = rp.check_T21(tampered)
+    assert fails == ["I31: missing from interval_fixtures"]
+
+
+def test_T21_is_a_pass_in_the_slice_run(gates):
+    gate28, gate29 = gates
+    fails, records = rp.run_checks(gate28, gate29)
+    assert fails["T21"] == []
+    assert records["sum_only_floors"]["box_fixtures"]["B24"] == "IO floor_central H24"
 
 
 # ---------------------------------------------------------------- hygiene
