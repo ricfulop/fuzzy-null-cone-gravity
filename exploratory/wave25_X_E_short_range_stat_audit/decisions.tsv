@@ -1,0 +1,7 @@
+id	decision	rationale
+D01	Freeze design_gate.json at dec80a3 before executing any checks	Pre-registers scope, targets (swift-boron a37b9b4, calcite 86c0d34), and dynamic verdict rules on research/wave25-X-cross-family-audit-argon off 70cee3f
+D02	Derive Lee global-2D Delta chi^2 = 6.17 - 3.3 + (alpha*/sigma)^2 budget from primary PDF 2002.11761 p.5	Resolves swift-boron's explicit open limit on +/-alpha95 and uncovers the lambda >= 79 um regime crossover where global-2D +/-alpha95 is narrower than fixed-lambda 1D 95%
+D03	Check 50-digit symmetric 2-sigma vs 0.95 and null-fluctuation (alpha*=0) breakdown across all 21 Table 11.4 rows	Independently confirms 0.9545 coverage (<= 0.310% err) while proving the 1.69014*sigma one-sided match is accidental (+18.33% breakdown at alpha*=0)
+D04	Test calcite v4 exact-Decimal straddle trichotomy and probe latent non-Decimal float wrapping on flat_circle_first_shell	Verifies all 10 boundary/straddle cases cleanly while catching that mutating lee_toroidal_min_range_um to float 30.2 breaks [30.2, 30.2] via binary64
+D05	Verify 2026 frontier status directly from Murata et al. arXiv:2605.18212v2 PDF	Independently certifies UW 2020 (52 um gap) and HUST 2020 (210 um gap) remain the active 1 um - 1 mm laboratory frontier through Sep 2026
+D06	Formalize 12 theorems in pure-Init Lean 4.36.0 with 4 live failing mutations	Machine-checks set-theoretic straddle trichotomy, global-2D crossover, null breakdown, crossing ladder, vDVZ 4/3 & 8/3, cut-radius scale invariance, and verdict soundness
