@@ -256,3 +256,128 @@ def test_sl4z_isomorphism_and_p2_mark_ks74_4_04():
     assert m["e3_condenser_count"] == 58 and m["so8_condenser_count"] == 15
     assert m["primal_fan_sha256"] == rec["fan_sha256"]
     assert m["short_range_gravity_intake"] == {"model": "unmatched"}
+
+
+def test_case1_p2_marks_addendum():
+    from fractions import Fraction
+    from build_case1_p2_addendum import certify_single_case1_mark, verify_c3_z3_monomial_action
+    from orientifold_b1b import parity_bits
+    from run_b1b_trilayers import _find_eq465_parity_vectors
+    from toric_b1b import det_q
+
+    case1_path = HERE / "case1_p2_marks.json"
+    if not case1_path.exists():
+        return
+
+    def _no_dups(pairs):
+        out = {}
+        for k, v in pairs:
+            assert k not in out, f"Duplicate JSON key: {k}"
+            out[k] = v
+        return out
+
+    raw = case1_path.read_text(encoding="utf-8")
+    data = json.loads(raw, object_pairs_hook=_no_dups)
+    json.dumps(data, allow_nan=False)
+
+    cs = data["census_summary"]
+    assert cs["total_b1b_torsion_free_trilayers_audited"] == 9
+    assert cs["b1b_eq465_certified_trilayers"] == 5
+    assert cs["b1b_case1_p2_polytopes_certified"] == 4
+    assert cs["b1_index2_case1_p2_polytopes_certified"] == 2
+    assert cs["total_certified_case1_polytopes"] == 6
+    assert cs["total_certified_case1_marks_exported"] == 11
+
+    marks = data["case1_marks"]
+    assert len(marks) == 11
+    seen_ids = set()
+    seen_keys = set()
+    for m in marks:
+        assert m["id"] not in seen_ids, f"Duplicate mark id: {m['id']}"
+        seen_ids.add(m["id"])
+        mk = (m["b2_vertex_hash_id"], m["primal_fan_sha256"], m["target_ray"], tuple(m["parity_t"]))
+        assert mk not in seen_keys, f"Duplicate full mark key: {mk}"
+        seen_keys.add(mk)
+        assert m["S_type"] == "dP0" and m["r_S"] == 1
+        assert m["s_is_o7"] is True and m["o7_hits_S"] is True
+        assert m["o7_meeting_S"] == [] and m["o3_on_S"] == 0
+        assert m["h11_minus"] == 0 and m["h21_plus"] == 0 and m["moritz_eq465_pass"] is True
+        assert m["orientifold_flux_lattice_status"] == "CERTIFIED_H3_MINUS"
+        # Both top-level and nested parity_t must exist and agree (closes voxel #1167/#1182 fallback)
+        assert m["recommended_orientifold"]["parity_t"] == m["parity_t"]
+        assert m["recommended_orientifold"]["s_is_o7"] is True
+        assert m["recommended_orientifold"]["o7_meeting_S"] == []
+        assert m["recommended_orientifold"]["o3_on_S"] == 0
+        # Exact local C^3/Z_3 proof
+        lp = m["local_c3_z3_proof"]
+        assert lp["c3_z3_local_action"] == [-1, -1, -1]
+        assert lp["c3_z3_det"] == -1
+        assert lp["c3_z3_orientifold_case"] == "CASE_I_ISOLATED_COMPACT_O7"
+        assert lp["all_10_degree3_monomials_verified"] is True
+        assert lp["odd_degree3_monomials_count"] == 10 and lp["even_degree3_monomials_count"] == 0
+        assert lp["even_monomials_in_Delta"] == [[0, 0, 0, 0]]
+        assert lp["tight_S_odd_count"] == 2 and lp["tight_S_total_count"] == 2
+        assert lp["hypersurface_generic_on_S"] is True
+        # Exact tadpole identities
+        L_all = Fraction(m["L_budget"])
+        ta = m["case1_tadpole_accounting"]
+        assert m["o3_count"] + m["sum_chi_o7"] == 4 * L_all
+        assert ta["sum_chi_O7_bulk_excluding_S"] == m["sum_chi_o7"] - 3
+        assert Fraction(ta["L_bulk_excluding_S_quotient"]) == L_all - Fraction(3, 4)
+        assert Fraction(ta["L_net_SU7_SO3_quotient"]) == L_all - Fraction(7, 2)
+        assert Fraction(ta["L_net_USp8_SU4_Sdual_quotient"]) == L_all - Fraction(7, 2)
+        assert Fraction(ta["L_net_SU8_SO4_quotient"]) == L_all - 4
+        # Strict Link 4 OPEN & 1-key unmatched gravity
+        assert m["short_range_gravity_intake"] == {"model": "unmatched"}
+        slots = m["link4_readiness_slots"]
+        assert len(slots) == 5
+        assert all(str(v).startswith("OPEN") for v in slots.values())
+
+    # Live from-scratch recertification of 3 representative Case I marks (torsion-free + index-2)
+    # plus 1 Case II contrast control and exact-zero B1B_SEED_58_4 — 100% self-contained!
+    by_parent_ray = {(m["parent_polytope_id"], m["target_ray"]): m for m in marks}
+    for key in (("KS_74_4_04", 11), ("KS_74_4_28", 69), ("KS_59_3_02", 7)):
+        m = by_parent_ray[key]
+        v_M = [tuple(int(x) for x in v) for v in m["dual_vertices_M"]]
+        P = ReflexivePolytope.from_vertices(ReflexivePolytope.from_vertices(v_M).normals)
+        rebuilt = certify_single_case1_mark(
+            P,
+            m["parent_polytope_id"],
+            m["source_lane"],
+            m["mirror_lattice_index"],
+            m["target_ray"],
+            m["star_verts"],
+            tuple(m["parity_t"]),
+            m.get("sl4z_b2_champion_bridge"),
+        )
+        assert rebuilt["primal_fan_sha256"] == m["primal_fan_sha256"]
+        assert rebuilt["sum_chi_o7"] == m["sum_chi_o7"]
+        assert rebuilt["o3_count"] == m["o3_count"]
+        assert rebuilt["local_c3_z3_proof"] == m["local_c3_z3_proof"]
+
+    # Contrast live with Case II KS_74_4_04 ray 7 -> (+1, +1, -1)
+    m04 = by_parent_ray[("KS_74_4_04", 11)]
+    P04 = ReflexivePolytope.from_vertices(
+        ReflexivePolytope.from_vertices([tuple(int(x) for x in v) for v in m04["dual_vertices_M"]]).normals
+    )
+    loc_c2 = verify_c3_z3_monomial_action(P04, 7, [2, 8, 13], (1, 1, 1, 1))
+    assert loc_c2["c3_z3_orientifold_case"] == "CASE_II_NONCOMPACT_BULK_O7_MEETING_S"
+    assert sorted(loc_c2["c3_z3_local_action"]) == [-1, 1, 1]
+    assert int(det_q(m04["sl4z_b2_champion_bridge"]["sl4z_matrix_U"])) == 1
+
+    # Verify exact-zero Case I pre-candidates on B1B_SEED_58_4
+    h2 = json.loads((HERE / "b1b_to_b2_handoff.json").read_text(encoding="utf-8"))
+    rec58 = next(c for c in h2["candidates"] if c["polytope_id"] == "B1B_SEED_58_4")
+    P58 = ReflexivePolytope.from_vertices([tuple(int(x) for x in v) for v in rec58["primal_vertices"]])
+    eq_ts_58 = _find_eq465_parity_vectors(P58)
+    scr58 = screen_2face_p2_and_dp1(P58, find_dp1=False, find_f0=False)
+    pbits58 = {i: parity_bits(P58.points[i]) for i in P58.active}
+    c1_pre_58 = [
+        h
+        for h in scr58["p2_hits"]
+        if h["zero_deficit"]
+        and pbits58[h["ray"]] in eq_ts_58
+        and all(pbits58[v] != pbits58[h["ray"]] for v in h["star_verts"])
+    ]
+    assert eq_ts_58 == [(1, 1, 1, 0)]
+    assert len(c1_pre_58) == 0
