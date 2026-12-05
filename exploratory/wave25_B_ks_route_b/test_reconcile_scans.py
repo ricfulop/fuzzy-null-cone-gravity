@@ -478,3 +478,82 @@ def test_mutation_a_census_count_at_74_4_moves_the_window_scan():
     window = rc.build(census=census)["b1b"]["window"]
     assert window["capped_rows_total"] == 526  # (74, 4) now contributes 40 rows instead of 30
     assert window["scan_matches_capped_census"] is False
+
+
+# ---- prism's Case I P2 marks (decision D10, board #1420): eleven marks on six trilayers -----------
+
+
+def _case1_mark(block: dict, mark_id: str) -> dict:
+    return next(e for e in block["marks"] if e["id"] == mark_id)
+
+
+def test_b1b_case1_inputs_match_their_pin():
+    assert rb.sha256_file(rc.B1B_CASE1) == rc.B1B_CASE1_SHA256
+    assert rc.build()["inputs"]["b1b_case1_p2_marks"]["pin_matches"] is True
+
+
+def test_b1b_case1_marks_match_the_census_summary():
+    case1 = rc.build()["b1b_case1"]
+    assert (case1["schema_version"], case1["decision_id"]) == ("wave25-b1b-case1-p2-marks-v1", "D10")
+    assert (case1["marks_count"], case1["census_summary_matches"]) == (11, True)
+    assert case1["marks_by_polytope"] == {
+        "KS_59_3_02": 2, "KS_74_4_04": 2, "KS_74_4_05": 2, "KS_74_4_28": 1, "KS_74_4_29": 2, "KS_75_3_08": 2}
+    # Mutation: dropping one mark from a copy breaks the match with prism's census summary.
+    mutant = copy.deepcopy(rc.read_b1b_case1())
+    mutant["case1_marks"] = mutant["case1_marks"][1:]
+    assert rc.build(b1b_case1=mutant)["b1b_case1"]["census_summary_matches"] is False
+
+
+def test_b1b_case1_marks_pass_every_identity():
+    block = rc.build()["b1b_case1"]
+    assert block["all_identities_hold"] is True and block["all_S_type_dP0"] is True
+    for e in block["marks"]:
+        assert e["L_budget"] == e["L_benchmark"]  # h21_plus = 0, so L is the benchmark
+        assert (e["h21_plus_zero"], e["L_identity_holds"], e["chi_identity_holds"], e["recommended_consistent"]) == (
+            True, True, True, True)
+        assert (e["S_locus_holds"], e["condenser_identity_holds"], e["eq465_holds"]) == (True, True, True)
+    anchor = _case1_mark(block, "KS_74_4_04_CASE1_R11_782c8242")
+    assert (anchor["N_O3"], anchor["sum_chi_O7"], 4 * int(anchor["L_budget"])) == (25, 135, 160)
+    index2 = _case1_mark(block, "KS_59_3_02_CASE1_R7_c6d57df3")
+    assert (index2["N_O3"], index2["sum_chi_O7"], 4 * int(index2["L_budget"])) == (19, 109, 128)
+
+
+def test_b1b_case1_marks_are_case_I_and_the_pinned_candidates_are_case_II():
+    block = rc.build()["b1b_case1"]
+    assert all(e["case_I_signature_holds"] for e in block["marks"])
+    assert block["case2_controls_are_case_II"] is True
+    assert (block["pinned_b1b_recommended_case_I_count"], block["pinned_b1b_recommended_case_II_count"]) == (0, 5)
+
+
+def test_b1b_case1_hashes_and_seed_match_the_pinned_b1b_handoff():
+    block = rc.build()["b1b_case1"]
+    for e in block["marks"]:
+        expected = True if e["parent_polytope_id"].startswith("KS_74_4_") else None
+        assert e["hash_matches_pinned_b1b_handoff"] is expected
+    assert sum(1 for e in block["marks"] if e["parent_polytope_id"].startswith("KS_74_4_")) == 7
+    # The two index-2 B1 champions: their hashes are in neither the pinned B1b handoff nor the pinned B1 v2 handoff.
+    for mark_hash in ("ks_h59_3_167d46278021", "ks_h75_3_10e89deb4185"):
+        assert rc._in_file(rc.B1B_HANDOFF, mark_hash) is False
+        assert rc._in_file(rc.B1V2_HANDOFF, mark_hash) is False
+    seed = block["seed"]
+    assert (seed["polytope_id"], seed["marks"], seed["zero_deficit_p2_stars"]) == ("B1B_SEED_58_4", 0, 66)
+    assert (seed["b2_vertex_hash_id"], seed["hash_matches_pinned_b1b_handoff"]) == ("ks_h58_4_d1056aa39c59", True)
+
+
+def test_b1b_case1_index_2_marks_sit_on_the_b1_champions_with_elimination_det_2():
+    doc = rc.build()
+    marks = doc["b1b_case1"]["marks"]
+    index2 = sorted({e["parent_polytope_id"] for e in marks if e["mirror_lattice_index"] == 2})
+    assert index2 == ["KS_59_3_02", "KS_75_3_08"]
+    assert all(e["mirror_lattice_index"] == 1 for e in marks if e["parent_polytope_id"].startswith("KS_74_4_"))
+    # Prism's B1 v2 handoff gives the same index-2 elimination determinant for these two champions (open limit 2).
+    assert [_b1v2(doc, pid)["mirror_divisor_basis_elim_det"] for pid in index2] == [2, 2]
+
+
+def test_mutation_an_o7_meeting_a_p2_breaks_the_case_I_signature():
+    mutant = copy.deepcopy(rc.read_b1b_case1())
+    target = mutant["case1_marks"][0]
+    target["recommended_orientifold"]["o7_meeting_S"] = ["O7_MUTANT"]
+    block = rc.build(b1b_case1=mutant)["b1b_case1"]
+    assert _case1_mark(block, target["id"])["case_I_signature_holds"] is False
+    assert block["all_identities_hold"] is False

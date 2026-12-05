@@ -9,11 +9,12 @@ Pinned inputs, all in this folder:
   inputs/prism_b1b_to_b2_handoff.json              B1b handoff (sha256 bbb78f42), five torsion-free candidates
   inputs/prism_b1b_handoff_summary.json            B1b lane summary (sha256 f115e2ba), the window scan count
   inputs/prism_b1b_sl4z_bridge_ks74_4_04.json      B1b SL(4,Z) bridge to pulsar's #1101 champion (sha256 d6fcedc1)
+  inputs/prism_b1b_case1_p2_marks.json             B1b Case I P2 marks, eleven marks (sha256 f98c46a1, board #1420)
 
 Writes scan_reconciliation.json (strict RFC-8259). Every count is exact. Favourability is not
 computed: B1's favorable flag is read as recorded and B2's selection as exported. Coverage is
 stated against catalogue rows only. Each B2 polytope carries its benchmark L beside the split
-L_true that the handoff or a cited board post fixes; the benchmark remains the L_budget field. Each B2 entry also carries its scope: the L_budget label, the handoff's LCS status for the sign flip, and the all-even net margins at the benchmark and at L_true (board #818). The b1_v2 block checks prism's B1 v2 handoff against the census, the B1 table and two identities (board #968). The b1b block checks prism's B1b handoff, its window scan and its SL(4,Z) bridge (board #1121).
+L_true that the handoff or a cited board post fixes; the benchmark remains the L_budget field. Each B2 entry also carries its scope: the L_budget label, the handoff's LCS status for the sign flip, and the all-even net margins at the benchmark and at L_true (board #818). The b1_v2 block checks prism's B1 v2 handoff against the census, the B1 table and two identities (board #968). The b1b block checks prism's B1b handoff, its window scan and its SL(4,Z) bridge (board #1121). The b1b_case1 block checks prism's Case I P2 marks against their census summary, the benchmark L, 4L = N_O3 + sum_chi_O7, the Case I signature, the S-locus and condenser identities and the pinned hashes (board #1420).
 
   python3 -I reconcile_scans.py           write scan_reconciliation.json
   python3 -I reconcile_scans.py --check   exit 1 when the committed file is not a fresh build
@@ -52,6 +53,8 @@ B1B_BRIDGE = os.path.join(HERE, "inputs", "prism_b1b_sl4z_bridge_ks74_4_04.json"
 B1B_HANDOFF_SHA256 = "bbb78f428d014a9a4d165ef5c48e52717ee0a07c2ded032a8f68343068faf1c8"
 B1B_SUMMARY_SHA256 = "f115e2baf7e8b7d03b53939f5492efa261a7fc3d1857c0bca1f69e5d43fbeab3"
 B1B_BRIDGE_SHA256 = "d6fcedc1a3d5d58a98e2e02cc1c60b0feef1c2e7e69bb12b5b8087b9b04b0a2e"
+B1B_CASE1 = os.path.join(HERE, "inputs", "prism_b1b_case1_p2_marks.json")
+B1B_CASE1_SHA256 = "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb"
 B1B_CHAMPIONS = ("B1B_SEED_58_4", "KS_74_4_04", "KS_74_4_05", "KS_74_4_28", "KS_74_4_29")  # prism's five torsion-free candidates (board #1121)
 B1B_PAIR_CAP = 40  # prism's B1b report, open limit 3: the first 40 TU Wien entries per pair
 B1B_WINDOW = [(h11, 4) for h11 in range(58, 81)] + [(h11, 3) for h11 in range(59, 81)]  # (h11, h21)
@@ -203,6 +206,10 @@ def read_b1b_summary(path: str = B1B_SUMMARY) -> dict:
 
 
 def read_b1b_bridge(path: str = B1B_BRIDGE) -> dict:
+    return rb._strict_load(path)
+
+
+def read_b1b_case1(path: str = B1B_CASE1) -> dict:
     return rb._strict_load(path)
 
 
@@ -433,9 +440,110 @@ def _b1b_block(census: dict, b1_rows: list, handoff: dict, summary: dict, bridge
     }
 
 
+P2_S3, P2_C2S, P2_R = 9, -6, 1  # the dP0 (P^2) divisor S: S^3 = 9, c2.S = -6, r = 1
+
+
+def _b1b_case1_block(case1: dict, handoff: dict) -> dict:
+    """Prism's Case I P2 marks (decision D10 in prism's lane, board #1420), pinned read-only and reconciled.
+
+    Each mark is a dP0 divisor S with s_is_o7 True: a compact O7 wraps S, no O7 or O3 meets S, and the local C^3/Z_3
+    action is (-1, -1, -1). Each mark has h21+ = 0, the benchmark L, 4L = N_O3 + sum_chi_O7, the S-locus numbers
+    (9, -6, 1), e3 + so8 = neutral and Eq. (4.65). The counts agree with prism's census summary. The four (74, 4)
+    marks carry the B2 vertex hashes of the pinned B1b handoff. The two index-2 B1 champions are not in that handoff,
+    and the pinned B1 v2 handoff carries no B2 vertex hash for them, so their hashes are not compared. The fan digests,
+    the tadpole and Freed-Witten accounting, the PFV and GV results and the four trilayers listed as Eq. (4.65) zeros
+    are prism's reports.
+    """
+    pinned = {c["polytope_id"]: c for c in handoff["candidates"]}
+    summary = case1["census_summary"]
+    entries = []
+    for m in case1["case1_marks"]:
+        ro = m["recommended_orientifold"]
+        name = m["parent_polytope_id"]
+        h11, h21 = rb._int(m["h11"]), rb._int(m["h21"])
+        bench = _benchmark(h11, h21)
+        L = rb._frac(m["L_budget"])
+        h21_plus = rb._int(m["h21_plus"])
+        o3, chi = rb._int(m["o3_count"]), rb._int(m["sum_chi_o7"])
+        e3, so8, neutral = (rb._int(m[k]) for k in ("e3_condenser_count", "so8_condenser_count", "neutral_condenser_rank"))
+        pinned_hash = pinned.get(name, {}).get("b2_vertex_hash_id")
+        case_I = (m["s_is_o7"] is True and ro["s_is_o7"] is True and m["o7_meeting_S"] == [] and ro["o7_meeting_S"] == []
+                  and rb._int(m["o3_on_S"]) == 0 and ro["c3_z3_orientifold_case"] == "CASE_I_ISOLATED_COMPACT_O7"
+                  and ro["c3_z3_local_action"] == [-1, -1, -1])
+        entries.append({
+            "id": m["id"],
+            "parent_polytope_id": name,
+            "h11": h11,
+            "h21": h21,
+            "h21_plus": h21_plus,
+            "h21_plus_zero": h21_plus == 0,
+            "L_budget": m["L_budget"],
+            "L_benchmark": str(bench),
+            "L_identity_holds": L == bench - h21_plus,
+            "N_O3": o3,
+            "sum_chi_O7": chi,
+            "chi_identity_holds": 4 * L == o3 + chi,
+            "recommended_consistent": rb._int(ro["N_O3"]) == o3 and rb._int(ro["sum_chi_O7"]) == chi,
+            "case_I_signature_holds": case_I,
+            "S_type": m["S_type"],
+            "S_locus_holds": (rb._int(m["S3"]), rb._int(m["c2S"]), rb._int(m["r_S"])) == (P2_S3, P2_C2S, P2_R),
+            "e3_condenser_count": e3,
+            "so8_condenser_count": so8,
+            "neutral_condenser_rank": neutral,
+            "condenser_identity_holds": e3 + so8 == neutral,
+            "eq465_holds": m["moritz_eq465_pass"] is True and ro["eq465_match"] is True,
+            "mirror_lattice_index": rb._int(m["mirror_lattice_index"]),
+            "b2_vertex_hash_id": m["b2_vertex_hash_id"],
+            "hash_matches_pinned_b1b_handoff": None if pinned_hash is None else pinned_hash == m["b2_vertex_hash_id"],
+        })
+    entries.sort(key=lambda e: (e["parent_polytope_id"], e["id"]))
+    names = sorted({e["parent_polytope_id"] for e in entries})
+    group_74_4 = sorted({e["parent_polytope_id"] for e in entries if (e["h11"], e["h21"]) == (74, 4)})
+    group_index2 = sorted({e["parent_polytope_id"] for e in entries if e["mirror_lattice_index"] == 2})
+    seed = summary["b1b_case1_exact_zero_polytopes"][0]
+    summary_matches = (
+        rb._int(summary["total_certified_case1_marks_exported"]) == len(entries)
+        and rb._int(summary["total_certified_case1_polytopes"]) == len(names)
+        and sorted(summary["b1b_case1_p2_polytope_ids"]) == group_74_4
+        and rb._int(summary["b1b_case1_p2_polytopes_certified"]) == len(group_74_4)
+        and sorted(summary["b1_index2_case1_p2_polytope_ids"]) == group_index2
+        and rb._int(summary["b1_index2_case1_p2_polytopes_certified"]) == len(group_index2)
+    )
+    flags = ("L_identity_holds", "chi_identity_holds", "recommended_consistent", "case_I_signature_holds",
+             "S_locus_holds", "condenser_identity_holds", "eq465_holds", "h21_plus_zero")
+    return {
+        "schema_version": case1["schema_version"],
+        "decision_id": case1["decision_id"],
+        "marks_count": len(entries),
+        "marks_by_polytope": {n: sum(1 for e in entries if e["parent_polytope_id"] == n) for n in names},
+        "census_summary_matches": summary_matches,
+        "all_identities_hold": all(e[f] for e in entries for f in flags),
+        "all_S_type_dP0": all(e["S_type"] == "dP0" for e in entries),
+        "pinned_b1b_recommended_case_I_count": sum(1 for c in handoff["candidates"]
+                                                    if c["recommended_orientifold"].get("s_is_o7") is True),
+        "pinned_b1b_recommended_case_II_count": sum(1 for c in handoff["candidates"]
+                                                     if c["recommended_orientifold"].get("s_is_o7") is False),
+        "case2_controls_are_case_II": all(c.get("s_is_o7") is False for c in case1["case2_comparison_controls"]),
+        "seed": {
+            "polytope_id": seed["polytope_id"],
+            "marks": sum(1 for e in entries if e["parent_polytope_id"] == seed["polytope_id"]),
+            "zero_deficit_p2_stars": rb._int(seed["total_zero_deficit_p2_stars"]),
+            "b2_vertex_hash_id": seed["b2_vertex_hash_id"],
+            "hash_matches_pinned_b1b_handoff": (seed["b2_vertex_hash_id"]
+                                                == pinned.get(seed["polytope_id"], {}).get("b2_vertex_hash_id")),
+        },
+        "prism_reported_eq465_zero_trilayers": sorted(summary["b1b_eq465_zero_trilayers"]),
+        "marks": entries,
+        "not_reproduced_here": ("the fan digests and FRST chambers, the O7 and E3 divisor geometry, the tadpole and "
+                                "Freed-Witten accounting, the PFV and GV results, and the four Eq. (4.65) zero trilayers "
+                                "listed above, all of which prism reports"),
+    }
+
+
 def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: list | None = None,
           handoff: dict | None = None, b1v2_handoff: dict | None = None, b1b_handoff: dict | None = None,
-          b1b_summary: dict | None = None, b1b_bridge: dict | None = None) -> dict:
+          b1b_summary: dict | None = None, b1b_bridge: dict | None = None,
+          b1b_case1: dict | None = None) -> dict:
     census = read_census_table() if census is None else census
     b1_rows = read_b1_rows() if b1_rows is None else b1_rows
     b2_polys = read_b2_polytopes() if b2_polys is None else b2_polys
@@ -444,6 +552,7 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
     b1b_handoff = read_b1b_handoff() if b1b_handoff is None else b1b_handoff
     b1b_summary = read_b1b_summary() if b1b_summary is None else b1b_summary
     b1b_bridge = read_b1b_bridge() if b1b_bridge is None else b1b_bridge
+    b1b_case1 = read_b1b_case1() if b1b_case1 is None else b1b_case1
     split = rb.lefschetz_split(b2_polys, handoff)
 
     # B1: rows per (h11, h21), checked against the census
@@ -532,6 +641,7 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
     b1b_sha = rb.sha256_file(B1B_HANDOFF)
     b1b_summary_sha = rb.sha256_file(B1B_SUMMARY)
     b1b_bridge_sha = rb.sha256_file(B1B_BRIDGE)
+    b1b_case1_sha = rb.sha256_file(B1B_CASE1)
 
     return {
         "schema": "wave25_B_scan_reconciliation/1",
@@ -540,7 +650,7 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
                   "Favourability is not computed: B1's favorable flag is read as recorded and B2's "
                   "selection as exported. Each B2 polytope carries the benchmark L_budget beside its "
                   "sourced Lefschetz split L_true, and its scope (the handoff's LCS status and the net margins "
-                  "at both L values). The b1_v2 block checks prism's B1 v2 handoff against the census, the B1 table and two identities. The b1b block checks prism's B1b handoff, its window scan and its SL(4,Z) bridge."),
+                  "at both L values). The b1_v2 block checks prism's B1 v2 handoff against the census, the B1 table and two identities. The b1b block checks prism's B1b handoff, its window scan and its SL(4,Z) bridge. The b1b_case1 block checks prism's Case I P2 marks against their own census summary, the benchmark L, 4L = N_O3 + sum_chi_O7, the Case I signature, the S-locus and condenser identities and the pinned hashes."),
         "inputs": {
             "census": {"file": "census_hodge_pairs.json", "pairs": len(census), "rows": sum(census.values())},
             "b1_catalog": {
@@ -586,6 +696,12 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
                 "pin_matches": b1b_bridge_sha == B1B_BRIDGE_SHA256,
                 "source": "prism's SL(4,Z) bridge from KS_74_4_04 to pulsar's #1101 champion (schema wave25-b1b-sl4z-bridge-v1)",
             },
+            "b1b_case1_p2_marks": {
+                "file": "inputs/prism_b1b_case1_p2_marks.json",
+                "sha256": b1b_case1_sha,
+                "pin_matches": b1b_case1_sha == B1B_CASE1_SHA256,
+                "source": "prism's Case I P2 marks, schema wave25-b1b-case1-p2-marks-v1 (decision D10 in prism's lane, board #1420)",
+            },
         },
         "b1": {
             "rows": len(b1_rows),
@@ -628,6 +744,7 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
         },
         "b1_v2": _b1v2_block(census, b1_rows, b1v2_handoff),
         "b1b": _b1b_block(census, b1_rows, b1b_handoff, b1b_summary, b1b_bridge),
+        "b1b_case1": _b1b_case1_block(b1b_case1, b1b_handoff),
         "primary_window": {
             "census_rows": window_rows,
             "census_pairs": window_pairs,
@@ -676,6 +793,9 @@ def main(argv: list | None = None) -> int:
     print("B1b: %d candidates; identities hold %s; window scan %d of %d census-capped rows" % (
         len(b1b["candidates"]), b1b["all_identities_hold"], b1b["window"]["summary_cgi_scanned"],
         b1b["window"]["capped_rows_total"]))
+    case1 = doc["b1b_case1"]
+    print("B1b Case I: %d marks; identities hold %s; census summary matches %s" % (
+        case1["marks_count"], case1["all_identities_hold"], case1["census_summary_matches"]))
     return 0
 
 

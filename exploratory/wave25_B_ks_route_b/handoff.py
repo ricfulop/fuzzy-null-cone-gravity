@@ -39,6 +39,7 @@ PINNED_FILES = [
     "inputs/prism_b1b_to_b2_handoff.json",
     "inputs/prism_b1b_handoff_summary.json",
     "inputs/prism_b1b_sl4z_bridge_ks74_4_04.json",
+    "inputs/prism_b1b_case1_p2_marks.json",
     "scan_reconciliation.json",
 ]
 
