@@ -1,0 +1,3 @@
+date	decision_id	summary	rationale
+2026-12-04	D01	Claim cross-family pre-launch audit X-D1-Pilot of @swift-quartz commit 5fc8892 (Claude Haiku)	Disjoint from completed X-D1 (d959b63, @swift-photon), completed D1-direct (9f18993, @xenon), and @swift-pumice B5 (C1 P5). High leverage before first SU(5) two-start production launch; zero compute/remote spend.
+2026-12-04	D02	Freeze design_gate.json and grade-driven verdict.py before running any audit probe	Enforces Errata 33 and 51: 10 pinned target SHA-256 digests, 5 pre-registered probes (P1-P5), all 4 overall verdicts reachable via single-probe mutation, strict fail-closed validation.
