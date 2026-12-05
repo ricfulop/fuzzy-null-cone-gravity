@@ -2,10 +2,13 @@
   "checks": {
     "all": true,
     "chi2_min_is_finite_and_non_negative": true,
+    "chi2_min_is_the_objective_at_map": true,
     "cov_exactly_symmetric": true,
     "cov_is_twice_inverse_hessian": true,
     "delta_chi2_inside_sigma_window": true,
+    "gradient_is_the_objective_gradient_at_map": true,
     "hessian_exactly_symmetric": true,
+    "hessian_is_the_objective_hessian_at_map": true,
     "hessian_positive_definite": true,
     "hessian_steps_are_the_frozen_steps": true,
     "map_inside_prior_box": true,
@@ -17,6 +20,7 @@
     "simplex_steps_are_the_frozen_steps": true,
     "starts_are_the_frozen_starts": true,
     "starts_chi2_agree_with_map": true,
+    "starts_chi2_are_the_objective_at_their_endpoints": true,
     "starts_converged_and_agree": true
   },
   "diagnostics": {
@@ -202,7 +206,7 @@
   "grade": "PASS",
   "inputs": {
     "bao_model.py": "495042f5b81c184ebd0fbffca67a1103a74a2e805dd29bc9e5042ec964c3aadb",
-    "calibrate_g2c.py": "c50b912c5e4a01d3288f51c1cefbc63c35384256f17d875ab32844438affb139",
+    "calibrate_g2c.py": "8e3e1db87da7ec55f611c4b9ea458e84e5e7560961654ea03d4940dccd677850",
     "calibration_status.json": "3dc16a7a189dea8c6cfca1d4b21da913e3390794bfb98049d3332d112a166fed",
     "data/desi_gaussian_bao_ALL_GCcomb_cov.txt": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
     "data/desi_gaussian_bao_ALL_GCcomb_mean.txt": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",

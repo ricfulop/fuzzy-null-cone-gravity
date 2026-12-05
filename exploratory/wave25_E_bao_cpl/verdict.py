@@ -85,6 +85,10 @@ G2C_KEYS = (
     "simplex_steps_are_the_frozen_steps",
     "map_inside_prior_box",
     "chi2_min_is_finite_and_non_negative",
+    "chi2_min_is_the_objective_at_map",
+    "gradient_is_the_objective_gradient_at_map",
+    "hessian_is_the_objective_hessian_at_map",
+    "starts_chi2_are_the_objective_at_their_endpoints",
     "sigmas_match_cov_diagonal",
     "cov_exactly_symmetric",
     "cov_is_twice_inverse_hessian",
@@ -733,6 +737,17 @@ DECIMAL_TEXT = re.compile(r"[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)
 DECIMAL_EXPONENT_LIMIT = 1000  # a stored value outside 10^(+-1000) is refused, so that no huge integer is ever formed
 COVARIANCE_GUARD = Fraction(1, 10**9)  # the 1e-9 relative bound of A16 (c) and A18 (c), decided exactly
 G2C_PRECISION_FLOOR = 40  # A15 rule 3: p is the least integer >= 40 with 10^(1-p) K <= 1e-9
+G2C_N_PARAMETERS = 4  # (Omega_m, P, w0, wa)
+G2C_OUTSIDE = 1.0e30  # the A08 objective outside its region, so never the MAP
+G2C_MEAN_PATH = HERE / "data" / "desi_gaussian_bao_ALL_GCcomb_mean.txt"
+G2C_COV_PATH = HERE / "data" / "desi_gaussian_bao_ALL_GCcomb_cov.txt"
+# The replay tolerances of the objective keys (board #3335), each set above its measured floor. On the producing machine a
+# replay is bit-identical to the stored record. Across four alternative chi2 summations and additive perturbations up to
+# 1e-14, chi2 values moved by at most 4e-15, the central-difference gradient by 5e-11 absolute, and the Hessian by 3e-8
+# relative to max(1, |H_ij|).
+G2C_OBJECTIVE_TOLERANCE = 1e-9  # relative to max(1, |chi2|): chi2_min and each start's chi2
+G2C_GRADIENT_TOLERANCE = 1e-8  # absolute, for each component of the gradient
+G2C_HESSIAN_TOLERANCE = 1e-6  # relative to max(1, |H_ij|), for each entry of the Hessian
 
 
 def _decimal(value, name):
@@ -891,10 +906,96 @@ def _delta_chi2_in_window(delta, design):
     return bool(math.isfinite(delta) and lo <= delta <= hi)
 
 
+def g2c_replay_inputs(design):
+    """The frozen inputs of the A08 objective (A05): the DR2 rows, the inverse covariance, and Omega_r at the frozen h_fid. The
+    producer and the judge both read them here, so the replay uses the same numbers (board #3335)."""
+    bm = _bao_model()
+    rows = read_mean_rows(G2C_MEAN_PATH)
+    data = np.array([row[1] for row in rows], dtype=float)
+    cov_inv = bm.inverse_covariance(read_covariance(G2C_COV_PATH))
+    nr = design["neutrino_radiation"]
+    h_fid = float(design["nuisance"]["h_fid_bao_only"])
+    orr = float(bm.omega_r(h_fid, nr["omega_gamma_h2"], nr["n_eff"], nr["neutrino_energy_factor"]))
+    return rows, data, cov_inv, orr
+
+
+def g2c_objective(rows, data, cov_inv, orr, design):
+    """The A08 objective: the chi2 of the BAO-only prediction at x = (Omega_m, P, w0, wa), and G2C_OUTSIDE outside the frozen
+    region (Omega_m in its box, P > 0, w0 and wa in the prior box, and w0 + wa < 0). The producer and the judge both call this
+    function, so the replay evaluates the producer's objective."""
+    bm = _bao_model()
+    om_lo, om_hi = design["nuisance"]["omega_m_box"]
+    w0_lo, w0_hi = design["model"]["prior_box"]["w0"]
+    wa_lo, wa_hi = design["model"]["prior_box"]["wa"]
+
+    def objective(x):
+        om, p, w0, wa = float(x[0]), float(x[1]), float(x[2]), float(x[3])
+        inside = om_lo <= om <= om_hi and p > 0.0 and w0_lo <= w0 <= w0_hi and wa_lo <= wa <= wa_hi and w0 + wa < 0.0
+        if not inside:
+            return G2C_OUTSIDE
+        return bm.chi2(bm.bao_vector(rows, om, p, orr, w0, wa), data, cov_inv)
+
+    return objective
+
+
+def g2c_unit(index, step):
+    e = np.zeros(G2C_N_PARAMETERS)
+    e[index] = step
+    return e
+
+
+def g2c_gradient(f, x, steps):
+    """Central differences at the frozen steps, in the producer's order of operations."""
+    grad = np.empty(G2C_N_PARAMETERS)
+    for i in range(G2C_N_PARAMETERS):
+        e = g2c_unit(i, steps[i])
+        grad[i] = (f(x + e) - f(x - e)) / (2.0 * steps[i])
+    return grad
+
+
+def g2c_hessian(f, x, steps):
+    """Central second differences at the frozen steps, in the producer's order of operations."""
+    f0 = f(x)
+    hess = np.empty((G2C_N_PARAMETERS, G2C_N_PARAMETERS))
+    for i in range(G2C_N_PARAMETERS):
+        e = g2c_unit(i, steps[i])
+        hess[i, i] = (f(x + e) - 2.0 * f0 + f(x - e)) / steps[i] ** 2
+    for i in range(G2C_N_PARAMETERS):
+        for j in range(i + 1, G2C_N_PARAMETERS):
+            ei, ej = g2c_unit(i, steps[i]), g2c_unit(j, steps[j])
+            value = (f(x + ei + ej) - f(x + ei - ej) - f(x - ei + ej) + f(x - ei - ej)) / (4.0 * steps[i] * steps[j])
+            hess[i, j] = value
+            hess[j, i] = value
+    return hess
+
+
+def _replay_agrees(replayed, stored, tolerance, scale):
+    """|replayed - stored| <= tolerance * scale. A non-finite value on either side never agrees."""
+    return bool(math.isfinite(replayed) and math.isfinite(stored) and abs(replayed - stored) <= tolerance * scale)
+
+
+def _g2c_replay(design, mapped, endpoints, steps):
+    """The A08 objective replayed at the stored MAP and at each stored endpoint, with the producer's functions (board #3335).
+    Returns None when the MAP is outside the region, where the objective is the constant G2C_OUTSIDE and has no derivative."""
+    if not _map_inside_prior_box(*mapped, design):
+        return None
+    rows, data, cov_inv, orr = g2c_replay_inputs(design)
+    objective = g2c_objective(rows, data, cov_inv, orr, design)
+    x = np.array(mapped, dtype=float)
+    return {
+        "chi2": objective(x),
+        "gradient": g2c_gradient(objective, x, steps),
+        "hessian": g2c_hessian(objective, x, steps),
+        "endpoints": [objective(np.array(point, dtype=float)) for point in endpoints],
+    }
+
+
 def g2c_checks(fit, design, chi2_g2a_min):
     """Each frozen G2c key as a boolean (A17 (f)), from the stored record and the G2a chi2_min, which is the reference of the
     window. A missing key, or a value of the wrong type or shape, raises as a malformed record. A singular or non-positive
-    definite Hessian gives False for the keys that need it and never raises (swift-vertex, #2929). "all" is the conjunction."""
+    definite Hessian gives False for the keys that need it and never raises (swift-vertex, #2929). The four objective keys replay
+    the A08 objective at the stored MAP and endpoints (board #3335): a moved MAP or a changed derivative gives False, and a MAP
+    outside the region gives False without a replay. "all" is the conjunction."""
     pre = design["calibration_targets"]["G2c"]["numerical_preconditions"]
     om = _real(fit["omega_m_map"], "omega_m_map")
     p_map = _real(fit["p_map_mpc"], "p_map_mpc")
@@ -926,6 +1027,8 @@ def g2c_checks(fit, design, chi2_g2a_min):
     sigma_exact = [Fraction(entry) for entry in sigma_text]
     sigma_float = [float(entry) for entry in sigma_text]  # binary64, used only for the comparisons of A17 (c)
     mapped = (om, p_map, w0, wa)
+    replay = _g2c_replay(design, mapped, run_x, frozen_steps)
+    h_float = [[float(entry) for entry in row] for row in h]
     checks = {
         "starts_converged_and_agree": bool(runs)
         and all(
@@ -949,6 +1052,23 @@ def g2c_checks(fit, design, chi2_g2a_min):
         "simplex_steps_are_the_frozen_steps": simplex == frozen_simplex,
         "map_inside_prior_box": _map_inside_prior_box(om, p_map, w0, wa, design),
         "chi2_min_is_finite_and_non_negative": math.isfinite(chi2_min) and chi2_min >= 0.0,
+        "chi2_min_is_the_objective_at_map": replay is not None
+        and _omega_r_is_frozen(fit, design)
+        and _replay_agrees(replay["chi2"], chi2_min, G2C_OBJECTIVE_TOLERANCE, max(1.0, abs(chi2_min))),
+        "gradient_is_the_objective_gradient_at_map": replay is not None
+        and all(_replay_agrees(replay["gradient"][k], grad[k], G2C_GRADIENT_TOLERANCE, 1.0) for k in range(4)),
+        "hessian_is_the_objective_hessian_at_map": replay is not None
+        and all(
+            _replay_agrees(replay["hessian"][i][j], h_float[i][j], G2C_HESSIAN_TOLERANCE, max(1.0, abs(h_float[i][j])))
+            for i in range(4)
+            for j in range(4)
+        ),
+        "starts_chi2_are_the_objective_at_their_endpoints": replay is not None
+        and bool(runs)
+        and all(
+            _map_inside_prior_box(*point, design) and _replay_agrees(value, c, G2C_OBJECTIVE_TOLERANCE, max(1.0, abs(c)))
+            for point, value, c in zip(run_x, replay["endpoints"], run_chi2)
+        ),
         "sigmas_match_cov_diagonal": _sigmas_match_cov_exact(sigma_exact, cov),
         "cov_exactly_symmetric": _exact_symmetric(cov),
         "cov_is_twice_inverse_hessian": _cov_is_twice_inverse_hessian_exact(cov, h),

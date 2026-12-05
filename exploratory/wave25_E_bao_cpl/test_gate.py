@@ -1895,15 +1895,24 @@ def _diagonal(values):
     return [[values[i] if i == j else Fraction(0) for j in range(n)] for i in range(n)]
 
 
-def test_g2c_keys_are_the_frozen_a17_set_derived_from_g2b():
+OBJECTIVE_REPLAY_KEYS = (
+    "chi2_min_is_the_objective_at_map",
+    "gradient_is_the_objective_gradient_at_map",
+    "hessian_is_the_objective_hessian_at_map",
+    "starts_chi2_are_the_objective_at_their_endpoints",
+)
+
+
+def test_g2c_keys_are_the_a17_set_and_the_four_objective_replay_keys():
     g2b = set(gate.load_json_strict(gate.CALIBRATION_G2B_PATH)["checks"])
     expected = (g2b - {"map_omega_m_within_tolerance", "map_h0_within_tolerance", "map_inside_nuisance_box"}) | {
         "map_inside_prior_box",
         "sigma_and_correlation_match_cov",
         "delta_chi2_inside_sigma_window",
+        *OBJECTIVE_REPLAY_KEYS,
     }
     assert set(gate.G2C_KEYS) | {"all"} == expected
-    assert len(gate.G2C_KEYS) == 17
+    assert len(gate.G2C_KEYS) == 21
     assert set(_g2c_record()["checks"]) == expected
 
 
@@ -2161,6 +2170,73 @@ def test_a_tampered_g2c_fit_cannot_grade_pass_even_with_matching_stored_checks(t
     grade, evidence = gate.grade_g2c(d)
     assert grade == "FAIL"
     assert evidence["checks"]["starts_are_the_frozen_starts"] is False
+
+
+def _g2c_fit_with(**changes):
+    fit = _g2c_fit()
+    fit.update(changes)
+    return fit
+
+
+def test_g2c_moved_w0_and_wa_with_the_stored_chi2_min_is_refused_by_the_objective_at_map():
+    d = _design()
+    for w0, wa in ((-2.0, 0.0), (-2.5, 1.0)):
+        checks = gate.g2c_checks(_g2c_fit_with(w0_map=w0, wa_map=wa), d, _g2a_chi2())
+        assert checks["map_inside_prior_box"] is True, (w0, wa)
+        assert checks["chi2_min_is_the_objective_at_map"] is False, (w0, wa)
+        assert checks["all"] is False, (w0, wa)
+
+
+def test_the_stored_g2c_record_passes_the_four_objective_replay_keys():
+    checks = gate.g2c_checks(_g2c_fit(), _design(), _g2a_chi2())
+    for name in OBJECTIVE_REPLAY_KEYS:
+        assert checks[name] is True, name
+
+
+def test_a_tampered_chi2_min_is_refused_by_the_objective_at_map():
+    checks = gate.g2c_checks(_g2c_fit_with(chi2_min=_g2c_fit()["chi2_min"] + 1e-6), _design(), _g2a_chi2())
+    assert checks["chi2_min_is_the_objective_at_map"] is False
+    assert checks["starts_chi2_are_the_objective_at_their_endpoints"] is True
+
+
+def test_a_tampered_start_chi2_is_refused_by_the_endpoint_replay():
+    fit = _g2c_fit()
+    fit["starts"][1]["chi2"] = fit["starts"][1]["chi2"] + 1e-7
+    checks = gate.g2c_checks(fit, _design(), _g2a_chi2())
+    assert checks["starts_chi2_are_the_objective_at_their_endpoints"] is False
+    assert checks["chi2_min_is_the_objective_at_map"] is True
+
+
+def test_an_endpoint_outside_the_region_cannot_pass_by_storing_the_outside_value():
+    fit = _g2c_fit()
+    fit["starts"][0]["x"][3] = 0.5  # w0 + wa > 0, so this endpoint lies outside the region
+    fit["starts"][0]["chi2"] = gate.G2C_OUTSIDE
+    checks = gate.g2c_checks(fit, _design(), _g2a_chi2())
+    assert checks["starts_chi2_are_the_objective_at_their_endpoints"] is False
+    assert checks["all"] is False
+
+
+def test_a_tampered_gradient_component_is_refused_by_the_gradient_replay():
+    fit = _g2c_fit()
+    fit["gradient"][2] = fit["gradient"][2] + 1e-7
+    checks = gate.g2c_checks(fit, _design(), _g2a_chi2())
+    assert checks["gradient_is_the_objective_gradient_at_map"] is False
+    assert checks["chi2_min_is_the_objective_at_map"] is True
+
+
+def test_a_tampered_hessian_entry_is_refused_by_the_hessian_replay():
+    fit = _g2c_fit()
+    fit["hessian"][1][1] = repr(float(fit["hessian"][1][1]) * (1.0 + 1e-4))
+    checks = gate.g2c_checks(fit, _design(), _g2a_chi2())
+    assert checks["hessian_is_the_objective_hessian_at_map"] is False
+    assert checks["gradient_is_the_objective_gradient_at_map"] is True
+
+
+def test_a_map_outside_the_region_gives_false_for_the_replay_keys_without_a_raise():
+    checks = gate.g2c_checks(_g2c_fit_with(wa_map=-3.5), _design(), _g2a_chi2())
+    assert checks["map_inside_prior_box"] is False
+    for name in OBJECTIVE_REPLAY_KEYS:
+        assert checks[name] is False, name
 
 
 def test_the_correlation_label_is_pinned_in_the_producer_the_judge_and_the_report():
