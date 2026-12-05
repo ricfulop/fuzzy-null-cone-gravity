@@ -16,7 +16,7 @@
     "hbar_c_mev_um": 197.3269804,
     "force_tail_fraction_max_for_diagnostic": 0.1
   },
-  "rule": "Require the entire box to lie strictly above the published range crossing, within the bounded use window. Apply the unit-coupling rule to a single mass-proportional attractive Yukawa term with alpha_lower >= 1. Apply the 30-um rule only as the published leading-mode screen for one dominant flat circle with pointlike, colocated lab matter. Use TEMPLATE_CHECK_REQUIRED for a tower or a background without a verified match. A box outside either exclusion rule receives NO_EXCLUSION_FROM_THIS_RULE.",
+  "rule": "Require the entire box to be contained in the bounded use window for a published exclusion. Apply the unit-coupling rule to a single mass-proportional attractive Yukawa term with alpha_lower >= 1. Apply the 30-um rule only as the published leading-mode screen for one dominant flat circle with pointlike, colocated lab matter. Use TEMPLATE_CHECK_REQUIRED for a tower or a background without a verified match. A box intersecting but not contained in its exclusion region receives UNRESOLVED_BOX_STRADDLE. A disjoint box receives NO_EXCLUSION_FROM_THIS_RULE.",
   "controls": {
     "yukawa_exclusion": {"model": "single_yukawa", "range_um": [40, 45], "alpha": [1, 1]},
     "yukawa_boundary_overlap": {"model": "single_yukawa", "range_um": [38, 45], "alpha": [1, 1]},
