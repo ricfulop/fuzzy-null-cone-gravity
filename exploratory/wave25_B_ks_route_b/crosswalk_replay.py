@@ -1,4 +1,4 @@
-"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948 and #1955; decisions D29 to D34).
+"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955 and #2320; decisions D29 to D35).
 
 Voxel's export, schema wave25-dual-mirror-fan-crosswalk/v1 from B6b commit fcc57db5, is pinned here byte for byte as
 inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json (sha256 832e4be6...5ddd). The replay checks its fan-level claims
@@ -41,10 +41,22 @@ is divisible by x (z - w); the chart's degree-3 monomials form two pairs. The mu
 statements of those boards, and the dense-orbit normal form of board #2236, are not replayed. They rest on generic
 coefficients or on polynomial algebra, which photon checked with SymPy (boards #2268 and #2277).
 
+Even family, orbit by orbit (board #2320; D35): the toric orbit of a cone tau, in either fan, is O(tau), and the zero
+cone gives the dense torus. A monomial w survives on O(tau) when <w, v> = -1 for every ray v of tau, which is exactly when
+its section does not vanish there. Each fan has 77 (source) and 81 (target) orbits, zero cone included, and each orbit
+keeps a surviving monomial. On 71 source and 75 target orbits a fixed monomial survives. On the other six of each fan,
+every surviving monomial is exchanged with a partner that does not survive, so the even section w + Tw restricts to the
+single monomial w. An orbit is singular exactly when its cone is not saturated (the rays are primitive, so the chart of
+the cone is a quotient of C^k by a group of order the gcd of its maximal minors, and that group has no pseudo-reflections).
+There are 16 singular orbits on the source fan and 18 on the target fan, each with one surviving monomial. Together they
+carry five monomials, three fixed and one exchanged pair, which gives four independent even coefficients. Taking those
+nonzero avoids the singular orbits. The genericity and Bertini steps that follow are cited, not re-derived.
+
 Not replayed: voxel's chamber-level claims (board #1953: Mori chambers), photon's GV continuation across the wall
 (board #1975), the flop-freeness and Kahler-cone conclusion drawn from it (board #1980), period and flux transport
 (boards #1991, #1996 and #2009), and the flux-box and primal R11 and R13 claims of board #2029. Those rest on B6b's toric
-and GLSM code and on the primal fan, which this lane does not pin, so they stay peer-reported.
+and GLSM code and on the primal fan, which this lane does not pin, so they stay peer-reported. The genericity and Bertini steps of board #2320, and the explicit six-monomial section of
+board #2353 with its first-order and circuit tests, are not replayed.
 """
 
 from __future__ import annotations
@@ -223,6 +235,31 @@ def _chart_exponents(w, rays):
     return tuple(1 + _dot(w, v) for v in rays)
 
 
+def _faces(cones):
+    """Every face of the given cones, the zero cone included: the toric orbits of a fan, the zero cone giving the dense torus."""
+    out = {frozenset()}
+    for cone in cones:
+        for k in range(1, len(cone) + 1):
+            out |= {frozenset(face) for face in itertools.combinations(sorted(cone), k)}
+    return out
+
+
+def _saturated(cone):
+    """True when the rays of the cone generate a saturated sublattice: the gcd of their maximal minors is 1.
+
+    The active rays are primitive (each has an entry +-1, as a test checks), so the chart of the cone is a quotient of
+    C^k by a group whose order is that gcd, times a torus, and the group has no pseudo-reflections. The toric orbit of the
+    cone is therefore singular exactly when the cone is not saturated."""
+    rows = [list(v) for v in sorted(cone)]
+    k = len(rows)
+    if k == 0:
+        return True
+    g = 0
+    for cols in itertools.combinations(range(4), k):
+        g = math.gcd(g, abs(_det([[row[c] for c in cols] for row in rows])))
+    return g == 1
+
+
 def replay_objects(export, bridge, handoff):
     """Run the fan-level checks on parsed objects; returns (name, passed, detail) triples."""
     results = []
@@ -399,6 +436,55 @@ def replay_objects(export, bridge, handoff):
     degree_three = sorted(e for e in chart_exp.values() if sum(e) == 3)
     check("the exchanged monomials of chart degree 3 are exactly the two pairs (1, 1, 1, 0) with (1, 1, 0, 1) and (2, 0, 1, 0) with (2, 0, 0, 1)",
           degree_three == [(1, 1, 0, 1), (1, 1, 1, 0), (2, 0, 0, 1), (2, 0, 1, 0)], degree_three)
+
+    # Even family, orbit by orbit (board #2320; D35). A surviving monomial of the orbit of tau is a w with <w, v> = -1 on
+    # every ray of tau. The dense torus is the zero cone, on which all 100 monomials survive.
+    src_orbits, tgt_orbits = _faces(mapped), _faces(target)
+    surviving = {tau: _monomials(points, tau) for tau in src_orbits | tgt_orbits}
+    partner = dict(zip(points, images))
+    fixed_points = {w for w in points if partner[w] == w}
+
+    def fixed_on(tau):
+        return any(w in fixed_points for w in surviving[tau])
+
+    def single_pairs_on(tau):
+        live = surviving[tau]
+        return bool(live) and all(w not in fixed_points and partner[w] not in live for w in live)
+
+    def nonzero_dims(orbits):
+        return sorted(Counter(len(tau) for tau in orbits if tau).items())
+
+    check("the toric orbits are 77 on the source fan and 81 on the target fan, zero cone included, with nonzero cones of dimensions 1 to 4 numbering 8, 23, 30, 15 and 8, 24, 32, 16",
+          len(src_orbits) == 77 and len(tgt_orbits) == 81
+          and nonzero_dims(src_orbits) == [(1, 8), (2, 23), (3, 30), (4, 15)]
+          and nonzero_dims(tgt_orbits) == [(1, 8), (2, 24), (3, 32), (4, 16)],
+          (len(src_orbits), len(tgt_orbits)))
+    check("every toric orbit of both fans carries a surviving monomial, so the even family has no base point on any orbit",
+          all(surviving[tau] for tau in src_orbits) and all(surviving[tau] for tau in tgt_orbits))
+    src_fixed = sum(1 for tau in src_orbits if fixed_on(tau))
+    tgt_fixed = sum(1 for tau in tgt_orbits if fixed_on(tau))
+    check("71 of the 77 source orbits and 75 of the 81 target orbits carry a fixed surviving monomial, which restricts to that monomial",
+          (src_fixed, tgt_fixed) == (71, 75), (src_fixed, tgt_fixed))
+    src_rest = [tau for tau in src_orbits if not fixed_on(tau)]
+    tgt_rest = [tau for tau in tgt_orbits if not fixed_on(tau)]
+    check("the remaining 6 source and 6 target orbits have only exchanged surviving monomials, each with a partner that does not survive, so each even section w + Tw restricts to the single monomial w",
+          len(src_rest) == 6 and len(tgt_rest) == 6 and all(single_pairs_on(tau) for tau in src_rest + tgt_rest),
+          (len(src_rest), len(tgt_rest)))
+    singular_src = [tau for tau in src_orbits if tau and not _saturated(tau)]
+    singular_tgt = [tau for tau in tgt_orbits if tau and not _saturated(tau)]
+    singular = singular_src + singular_tgt
+    check("the singular orbits, those of nonsaturated cones, number 16 on the source fan (dimensions 2, 3, 4: 1, 4, 11) and 18 on the target fan (1, 5, 12)",
+          nonzero_dims(singular_src) == [(2, 1), (3, 4), (4, 11)] and nonzero_dims(singular_tgt) == [(2, 1), (3, 5), (4, 12)],
+          (len(singular_src), len(singular_tgt)))
+    check("each singular orbit has exactly one surviving monomial, so its even section is a single monomial with a nonzero coefficient",
+          bool(singular) and all(len(surviving[tau]) == 1 for tau in singular),
+          sorted(Counter(len(surviving[tau]) for tau in singular).items()))
+    singular_monomials = {w for tau in singular for w in surviving[tau]}
+    check("the surviving monomials on the singular orbits are five: three fixed, (1, -1, -1, -1), (-1, 3, 0, -1) and (-1, -1, 6, 7), and one exchanged pair, (-1, -1, 2, -1) with (-1, -1, 2, 7), so four independent even coefficients",
+          singular_monomials == {(1, -1, -1, -1), (-1, 3, 0, -1), (-1, -1, 6, 7), (-1, -1, 2, -1), (-1, -1, 2, 7)}
+          and sum(1 for w in singular_monomials if w in fixed_points) == 3
+          and partner.get((-1, -1, 2, -1)) == (-1, -1, 2, 7),
+          sorted(singular_monomials))
     return results
 
 

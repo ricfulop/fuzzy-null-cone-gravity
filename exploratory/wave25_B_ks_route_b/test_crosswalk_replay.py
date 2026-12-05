@@ -1,4 +1,4 @@
-"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261 and #2291; decisions D29 to D34).
+"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291 and #2320; decisions D29 to D35).
 
 The replay pins the export byte for byte and checks its fan-level claims against the lane's own inputs. Each mutation
 below changes one thing in a copy of the export, and the replay must then report a failure on the named check.
@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import itertools
+import math
 from fractions import Fraction
 
 import pytest
@@ -39,12 +40,12 @@ def test_export_bytes_are_the_pinned_bytes():
 def test_replay_passes_every_check_on_the_pinned_inputs():
     results = cw.replay()
     assert _failed(results) == []
-    assert len(results) == 44
+    assert len(results) == 51
 
 
 def test_main_reports_pass_and_returns_zero(capsys):
     assert cw.main() == 0
-    assert "crosswalk replay: PASS | checks 44/44" in capsys.readouterr().out
+    assert "crosswalk replay: PASS | checks 51/51" in capsys.readouterr().out
 
 
 def test_mutation_dropping_a_target_cone_breaks_the_count_and_the_pseudomanifold():
@@ -312,3 +313,61 @@ def test_pair_exponent_and_chart_exponents_at_the_pinned_examples():
     assert cw._pair_k(cw._dual_action(cw._ints(cw.EXCHANGE), w)) == 1
     assert cw._chart_exponents((1, -1, -1, -1), cw.CHART_RAYS) == (0, 0, 0, 0)
     assert cw._chart_exponents(w, cw.CHART_RAYS) == (1, 1, 1, 0)
+
+
+def test_the_even_family_orbit_checks_pass_on_the_pinned_inputs_by_name():
+    passed = {name: ok for name, ok, _ in cw.replay()}
+    for name in (
+        "the toric orbits are 77 on the source fan and 81 on the target fan, zero cone included, with nonzero cones of dimensions 1 to 4 numbering 8, 23, 30, 15 and 8, 24, 32, 16",
+        "every toric orbit of both fans carries a surviving monomial, so the even family has no base point on any orbit",
+        "71 of the 77 source orbits and 75 of the 81 target orbits carry a fixed surviving monomial, which restricts to that monomial",
+        "the remaining 6 source and 6 target orbits have only exchanged surviving monomials, each with a partner that does not survive, so each even section w + Tw restricts to the single monomial w",
+        "the singular orbits, those of nonsaturated cones, number 16 on the source fan (dimensions 2, 3, 4: 1, 4, 11) and 18 on the target fan (1, 5, 12)",
+        "each singular orbit has exactly one surviving monomial, so its even section is a single monomial with a nonzero coefficient",
+        "the surviving monomials on the singular orbits are five: three fixed, (1, -1, -1, -1), (-1, 3, 0, -1) and (-1, -1, 6, 7), and one exchanged pair, (-1, -1, 2, -1) with (-1, -1, 2, 7), so four independent even coefficients",
+    ):
+        assert passed[name] is True, name
+
+
+def test_leaving_out_the_dense_torus_breaks_the_orbit_count(monkeypatch):
+    original = cw._faces
+    monkeypatch.setattr(cw, "_faces", lambda cones: {face for face in original(cones) if face})
+    failed = _failed(cw.replay_objects(*_objects()))
+    assert any("the toric orbits are 77 on the source fan" in name for name in failed)
+
+
+def test_identity_is_refused_by_the_even_family_orbit_checks(monkeypatch):
+    monkeypatch.setattr(cw, "EXCHANGE", cw.IDENTITY4)
+    failed = _failed(cw.replay_objects(*_objects()))
+    assert any("71 of the 77 source orbits" in name for name in failed)
+    assert any("the remaining 6 source and 6 target orbits" in name for name in failed)
+    assert any("the surviving monomials on the singular orbits are five" in name for name in failed)
+
+
+def test_a_saturation_test_that_accepts_every_cone_breaks_the_singular_orbit_checks(monkeypatch):
+    monkeypatch.setattr(cw, "_saturated", lambda cone: True)
+    failed = _failed(cw.replay_objects(*_objects()))
+    assert any("the singular orbits, those of nonsaturated cones" in name for name in failed)
+    assert any("each singular orbit has exactly one surviving monomial" in name for name in failed)
+    assert any("the surviving monomials on the singular orbits are five" in name for name in failed)
+
+
+def test_saturation_separates_smooth_cones_from_nonsmooth_ones():
+    e1, e2 = cw.IDENTITY4[0], cw.IDENTITY4[1]
+    assert cw._saturated(cw.IDENTITY4)
+    assert cw._saturated(())
+    assert cw._saturated((e1, e2))
+    assert not cw._saturated(((1, 0, 0, 0), (1, 2, 0, 0)))
+
+
+def test_faces_of_a_simplicial_cone_are_its_sixteen_faces():
+    faces = cw._faces([cw.IDENTITY4])
+    assert len(faces) == 16
+    assert frozenset() in faces
+
+
+def test_the_active_rays_are_primitive_so_singular_orbits_are_the_nonsaturated_cones():
+    export = sj.load(str(cw.EXPORT))
+    for key in ("source_mirror_fan", "target_mirror_fan"):
+        rays = cw._active(export[key])
+        assert len(rays) == 8 and all(math.gcd(*r) == 1 for r in rays), key
