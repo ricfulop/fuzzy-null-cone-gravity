@@ -189,10 +189,29 @@ def generate_audit_figure(results: dict[str, Any]) -> dict[str, Any]:
     )
 
     b6_info = results["B6_lean_certificates"]
+    b5_info = results["B5_p5_g4_flux_and_tadpole"]
+    b5a_lean = b5_info.get("B5a_lean_certificates", {})
+    b5b_lean = b5_info.get("B5b_lean_certificates", {})
+    tot_thms = (
+        b6_info["theorem_count"]
+        + b5a_lean.get("theorem_count", 0)
+        + b5b_lean.get("theorem_count", 0)
+    )
+    tot_mut_killed = (
+        b6_info["mutations_killed_count"]
+        + b5a_lean.get("mutations_killed_count", 0)
+        + b5b_lean.get("mutations_killed_count", 0)
+    )
+    tot_mut_total = (
+        b6_info["mutations_total"]
+        + b5a_lean.get("mutations_total", 0)
+        + b5b_lean.get("mutations_total", 0)
+    )
+    b5_grade = b5_info["grade"]
     overall = results["verdict"]["verdict"]
     fig.suptitle(
-        f"Wave 25 X-C1-P4/P5 Global Base Audit: {overall} | B1,B3,B6 PASS | B2,B4 CORRECTION_NEEDED | B5 OPEN | Lean 4.36: {b6_info['theorem_count']} thms, {b6_info['mutations_killed_count']}/{b6_info['mutations_total']} muts",
-        fontsize=9.5,
+        f"Wave 25 X-C1-P4/P5 Audit: {overall} | B1,B3,B6 PASS | B2,B4 CORR_NEEDED | B5 {b5_grade} | Lean 4.36: {tot_thms} thms, {tot_mut_killed}/{tot_mut_total} muts",
+        fontsize=9.0,
         fontweight="bold",
         y=0.98,
     )

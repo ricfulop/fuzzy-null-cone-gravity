@@ -903,15 +903,269 @@
         }
       }
     },
-    "B5b_vertical_flux_and_tadpole_grade": "OPEN",
-    "grade": "OPEN",
+    "B5b_lean_certificates": {
+      "axioms_allowed_only": true,
+      "axioms_map": {
+        "cartan_inverse_and_i6_ring_weights": [],
+        "fulton_excess_and_ac1_chiralities": [],
+        "prime_1123_obstruction_for_hypercharge": [
+          "propext",
+          "Quot.sound"
+        ],
+        "system_3x3_unique_solution_and_gram_posdef": [],
+        "vertical_no_go_det_and_nonintegral_split": []
+      },
+      "grade": "VERIFIED_PASS",
+      "lean_binary": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+      "mutations": {
+        "mut1_vertical_det": {
+          "killed": true,
+          "replaced_count": 1,
+          "returncode": 1
+        },
+        "mut2_fulton_excess_deg": {
+          "killed": true,
+          "replaced_count": 1,
+          "returncode": 1
+        },
+        "mut3_prime_1123_shift": {
+          "killed": true,
+          "replaced_count": 1,
+          "returncode": 1
+        },
+        "mut4_nd3_611847_shift": {
+          "killed": true,
+          "replaced_count": 1,
+          "returncode": 1
+        }
+      },
+      "mutations_killed_count": 4,
+      "mutations_total": 4,
+      "returncode": 0,
+      "source_checks": {
+        "no_admit": true,
+        "no_custom_axiom": true,
+        "no_native_decide": true,
+        "no_sorry": true,
+        "pure_init_no_import": true
+      },
+      "theorem_count": 5,
+      "theorems": [
+        "vertical_no_go_det_and_nonintegral_split",
+        "cartan_inverse_and_i6_ring_weights",
+        "fulton_excess_and_ac1_chiralities",
+        "system_3x3_unique_solution_and_gram_posdef",
+        "prime_1123_obstruction_for_hypercharge"
+      ],
+      "zero_warnings": true
+    },
+    "B5b_vertical_flux_and_tadpole": {
+      "grade": "OBSTRUCTED_SCOPED",
+      "part3_vertical_no_go": {
+        "A_CH_equals_minus_G1_identically": true,
+        "A_CH_gauge_inv_and_transversal": true,
+        "anomaly_holds_all_transversal": true,
+        "anomaly_residual_uncorrected_nonzero": true,
+        "dinf_e2_pushforward_zero": true,
+        "e6_excess_mult_used": 6,
+        "fibre_curves": {
+          "10": {
+            "C_dot_E": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            "C_dot_U": "1",
+            "rep": "10",
+            "sign": -1
+          },
+          "10b": {
+            "C_dot_E": [
+              "1",
+              "-1",
+              "0",
+              "1"
+            ],
+            "C_dot_U": "0",
+            "rep": "10",
+            "sign": 1
+          },
+          "5_H": {
+            "C_dot_E": [
+              "1",
+              "-1",
+              "0",
+              "0"
+            ],
+            "C_dot_U": "0",
+            "rep": "5bar",
+            "sign": -1
+          },
+          "5_M": {
+            "C_dot_E": [
+              "0",
+              "0",
+              "-1",
+              "1"
+            ],
+            "C_dot_U": "0",
+            "rep": "5bar",
+            "sign": 1
+          }
+        },
+        "flux_lattice": {
+          "h11_vertical_rank": 8,
+          "h22_vert_rank": 16,
+          "independent_deg2_cycles": 55,
+          "lattice_match_d5fd0db": true,
+          "n_constraints": 21,
+          "spanning_products": 78,
+          "transversal_allowed_rank": 2
+        },
+        "gram_G1_G2": [
+          [
+            "26/5",
+            "11/5"
+          ],
+          [
+            "11/5",
+            "53/10"
+          ]
+        ],
+        "higgs_component_map_det": "-78/25",
+        "pinned_match": true,
+        "ten_vs_tenb_agree_on_transversal": true,
+        "unique_vertical_chi10_3_total_H_0": {
+          "10": "3",
+          "5barH_C1": "-117/284",
+          "5barH_C2": "117/284",
+          "5barM": "3",
+          "G4_squared": "585/284",
+          "integral_component_chiralities": false,
+          "n_D3": "77373/568"
+        },
+        "vertical_no_go_verified": true
+      },
+      "part4_c1_split_obstruction": {
+        "A_C1_anomaly": "0",
+        "A_C1_chirality": {
+          "10": "3/5",
+          "5barH_C1": "-36/5",
+          "5barH_C2": "36/5",
+          "5barM": "3/5"
+        },
+        "A_C1_dot_A_C2": "-36/5",
+        "A_C1_squared": "36/5",
+        "anomaly_identity_1E6_eq_3SU7": true,
+        "b2_qC0_excess_audit": {
+          "both_subcases_no_extra_excess": true,
+          "subcases": {
+            "subcase_A": {
+              "b1_at_qC0": -1,
+              "beta0_at_qC0": 0,
+              "gamma1_at_qC0": 1,
+              "no_extra_E6_excess_at_qC0": true
+            },
+            "subcase_B": {
+              "b1_at_qC0": -1,
+              "beta0_at_qC0": -2,
+              "gamma1_at_qC0": 0,
+              "no_extra_E6_excess_at_qC0": true
+            }
+          }
+        },
+        "base_dP2_intersections": {
+          "C1_dot_C2": 6,
+          "C1_dot_M5": 3,
+          "C1_sq": -1,
+          "C2_sq": 108,
+          "CH_dot_M5": 74,
+          "CH_dot_b1": 16,
+          "CH_sq": 119,
+          "b0_dot_b1": 6,
+          "gamma1_dot_b1": 10,
+          "n_E6_C1": 1,
+          "n_SO12_C1": 0,
+          "n_SU7_C1": 3
+        },
+        "cartan_norm_gamma": "4/5",
+        "det_3x3": "20214/125",
+        "fulton_thm63_derived_deg": -2,
+        "gamma": [
+          "1/5",
+          "-3/5",
+          "-2/5",
+          "-1/5"
+        ],
+        "gram_3x3": [
+          [
+            "26/5",
+            "11/5",
+            "0"
+          ],
+          [
+            "11/5",
+            "53/10",
+            "-3/5"
+          ],
+          [
+            "0",
+            "-3/5",
+            "36/5"
+          ]
+        ],
+        "gram_3x3_positive_definite": true,
+        "gram_3x3_principal_minors": [
+          "26/5",
+          "568/25",
+          "20214/125"
+        ],
+        "local": {
+          "E6": "3/5",
+          "I6_node": "-6/5",
+          "SU7": "1/5"
+        },
+        "node_excess_deg_used": -2,
+        "pinned_match": true,
+        "prime_1123_obstruction": {
+          "coprime_numerator_to_1123": true,
+          "denominators_over_hypercharge_scan": [
+            4492,
+            22460
+          ],
+          "is_1123_prime": true,
+          "n_D3_integral_for_some_hypercharge": false,
+          "no_integral_hypercharge_with_1123_coprime_shift": true
+        },
+        "sigma_CH_squared": "-90",
+        "solution": {
+          "G4_squared_algebraic": "2340/1123",
+          "alpha": "-65/1123",
+          "chi_5barM": "3",
+          "n_D3_without_hypercharge": "611847/4492",
+          "x": "330/1123",
+          "y": "-780/1123"
+        },
+        "t_U_shift": "1/5"
+      },
+      "pinned_p5b_sha256": {
+        "p5_c1_flux_results.json": "8405f2d6ef677896000120a89179532bd54b33a0cc3036403b945de2e8bdd906",
+        "p5_chirality_results.json": "b9a19da818db932d76d1661715065d79859b90197ce25f92a09a817a204fc9ee",
+        "p5_flux_lattice_results.json": "664d6f726d02440c03a7dc32c1e4e82b998105cf3bc5f10b5257d31c726a966f"
+      },
+      "scope": "Scoped to algebraic vertical + A(C1) + hypercharge fluxes on tau_{4,1} over B = Bl_{Gamma_tilde} Bl_p P^3 with top Z2 bisection; mixed vertical/horizontal integral cohomology classes in H^4(Y4, Z) remain open."
+    },
+    "B5b_vertical_flux_and_tadpole_grade": "OBSTRUCTED_SCOPED",
+    "grade": "OBSTRUCTED_SCOPED",
     "handoff_screen_items": [
       "Check Erratum-26 Mori-boundary curve C0 = P cap S (Kbar_B.C0 = 0, C0^2 = -1) under shifted quantization.",
       "Check vertical vs bisection chirality parameter rank (1-param vs 2-param) inside transversal rank-2 H^{2,2}_vert(Y4).",
-      "Check hypercharge c^2 = -2 contribution to D3 tadpole with cited normalization against chi(Y4)/24 = 549/4."
+      "Check hypercharge c^2 = -2 contribution to D3 tadpole with cited normalization against chi(Y4)/24 = 549/4.",
+      "Explore mixed vertical/horizontal integral cohomology classes G4 in H^4(Y4, Z) outside algebraic (G1, G2, A(C1), c)."
     ],
     "p5_gate_sha256": "b55372b0ff2690d8dacc463321befaf7cca6c834d47a75fa0a9d7d818be5d2b7",
-    "status_note": "B5a (P5 part 1 fourfold ring 4d8a012 + part 2 chi(Y4)=3294 e925f64) independently VERIFIED_PASS via pure-algebraic Chow-ring SR pushforward + 6 Lean 4.36 theorems (4/4 mutations). B5b remains OPEN pending @helix P5 part 3 vertical flux lattice, chiral indices (3,3,0,0), shifted quantization, and integral n_D3 >= 0."
+    "status_note": "B5a (P5 part 1 fourfold ring 4d8a012 + part 2 chi(Y4)=3294 e925f64) VERIFIED_PASS (6 Lean thms, 4/4 muts). B5b (P5 part 3 vertical no-go d5fd0db + part 4 split A(C1) prime-1123 obstruction 17f811e) independently certified OBSTRUCTED_SCOPED via Chow-ring pairing + Fulton Thm 6.3 clean intersection (exc=-2, I6=-6/5) + B2 q_C0 zero-excess screen + 5 Lean 4.36.0 theorems (4/4 muts, including universal Bezout prime-1123 hypercharge no-go). Mixed vertical/horizontal integral classes in H^4(Y4, Z) remain OPEN."
   },
   "B6_lean_certificates": {
     "axioms_allowed_only": true,
@@ -1000,7 +1254,7 @@
   "compute": {
     "backend": "local_cpu_single_thread",
     "remote_spend_usd": 0,
-    "wall_seconds": 106.603
+    "wall_seconds": 102.925
   },
   "figure": {
     "dpi": 300,
@@ -1020,7 +1274,7 @@
     "p4b_results.json": "547f68661ffbaf2259494627d24c078e6d7d37b623c0f9c6053f21c3b1aa5abd"
   },
   "provenance": {
-    "head_sha": "a3259b07b72730d4bef2ec6ac34b1b3adc85dacb",
+    "head_sha": "fc3e145e08d8b9db9e7f56245a7e7733dca809ed",
     "merge_base_exit_codes": {
       "417c8be": 1,
       "a0a5f68": 1,
@@ -1038,12 +1292,12 @@
       "B2_base_loci_and_restriction_surjectivity": "CORRECTION_NEEDED",
       "B3_global_flatness_and_singularities": "VERIFIED_PASS",
       "B4_p4b_yukawa_incidence": "CORRECTION_NEEDED",
-      "B5_p5_g4_flux_and_tadpole": "OPEN",
+      "B5_p5_g4_flux_and_tadpole": "OBSTRUCTED_SCOPED",
       "B6_lean_certificates": "VERIFIED_PASS"
     },
     "reasons": [
-      "Core checks pass with corrections required or P5 G4 flux remains open."
+      "Ring verification failed or at least one global/flux probe found a scoped obstruction."
     ],
-    "verdict": "AUDIT_VERIFIED_WITH_CORRECTIONS"
+    "verdict": "AUDIT_OBSTRUCTED_SCOPED"
   }
 }

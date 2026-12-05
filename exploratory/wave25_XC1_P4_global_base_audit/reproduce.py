@@ -27,8 +27,10 @@ if str(LANE_DIR) not in sys.path:
 
 import audit_b1_b4
 import audit_b5a_p5_fourfold
+import audit_b5b_p5_flux_obstruction
 import lean_check
 import lean_check_p5a
+import lean_check_p5b
 import make_figures
 import verdict
 
@@ -81,23 +83,37 @@ def main() -> int:
     b6 = lean_check.run_probe_b6()
     b5a = audit_b5a_p5_fourfold.run_probe_b5a()
     b5a_lean = lean_check_p5a.run_lean_p5a()
+    b5b = audit_b5b_p5_flux_obstruction.run_probe_b5b()
+    b5b_lean = lean_check_p5b.run_lean_p5b()
+
+    b5_ok = (
+        b5a["grade"] == "VERIFIED_PASS"
+        and b5a_lean["grade"] == "VERIFIED_PASS"
+        and b5b["grade"] == "OBSTRUCTED_SCOPED"
+        and b5b_lean["grade"] == "VERIFIED_PASS"
+    )
+    b5_grade = "OBSTRUCTED_SCOPED" if b5_ok else "FAIL"
 
     b5 = {
-        "grade": "OPEN",
+        "grade": b5_grade,
         "B5a_p5_fourfold_ring_and_euler": b5a,
         "B5a_lean_certificates": b5a_lean,
-        "B5b_vertical_flux_and_tadpole_grade": "OPEN",
+        "B5b_vertical_flux_and_tadpole": b5b,
+        "B5b_lean_certificates": b5b_lean,
+        "B5b_vertical_flux_and_tadpole_grade": b5b["grade"],
         "status_note": (
-            "B5a (P5 part 1 fourfold ring 4d8a012 + part 2 chi(Y4)=3294 e925f64) independently VERIFIED_PASS "
-            "via pure-algebraic Chow-ring SR pushforward + 6 Lean 4.36 theorems (4/4 mutations). "
-            "B5b remains OPEN pending @helix P5 part 3 vertical flux lattice, chiral indices (3,3,0,0), "
-            "shifted quantization, and integral n_D3 >= 0."
+            "B5a (P5 part 1 fourfold ring 4d8a012 + part 2 chi(Y4)=3294 e925f64) VERIFIED_PASS (6 Lean thms, 4/4 muts). "
+            "B5b (P5 part 3 vertical no-go d5fd0db + part 4 split A(C1) prime-1123 obstruction 17f811e) independently "
+            "certified OBSTRUCTED_SCOPED via Chow-ring pairing + Fulton Thm 6.3 clean intersection (exc=-2, I6=-6/5) "
+            "+ B2 q_C0 zero-excess screen + 5 Lean 4.36.0 theorems (4/4 muts, including universal Bezout prime-1123 "
+            "hypercharge no-go). Mixed vertical/horizontal integral classes in H^4(Y4, Z) remain OPEN."
         ),
         "p5_gate_sha256": b14["pinned_targets_verified_sha256"]["design_gate_p5.json"],
         "handoff_screen_items": [
             "Check Erratum-26 Mori-boundary curve C0 = P cap S (Kbar_B.C0 = 0, C0^2 = -1) under shifted quantization.",
             "Check vertical vs bisection chirality parameter rank (1-param vs 2-param) inside transversal rank-2 H^{2,2}_vert(Y4).",
             "Check hypercharge c^2 = -2 contribution to D3 tadpole with cited normalization against chi(Y4)/24 = 549/4.",
+            "Explore mixed vertical/horizontal integral cohomology classes G4 in H^4(Y4, Z) outside algebraic (G1, G2, A(C1), c).",
         ],
     }
 
@@ -181,9 +197,20 @@ def main() -> int:
             "transversal_vertical_flux_rank": b5a["tau41_fourfold"]["vertical_flux_space"]["transversal_vertical_H22_rank"],
             "p5a_lean_theorem_count": b5a_lean["theorem_count"],
             "p5a_lean_mutations_killed": b5a_lean["mutations_killed_count"],
+            "higgs_component_map_det": b5b["part3_vertical_no_go"]["higgs_component_map_det"],
+            "vertical_unique_chi_H_C1": b5b["part3_vertical_no_go"]["unique_vertical_chi10_3_total_H_0"]["5barH_C1"],
+            "vertical_unique_G4_sq": b5b["part3_vertical_no_go"]["unique_vertical_chi10_3_total_H_0"]["G4_squared"],
+            "A_C1_squared": b5b["part4_c1_split_obstruction"]["A_C1_squared"],
+            "det_3x3": b5b["part4_c1_split_obstruction"]["det_3x3"],
+            "algebraic_G4_sq": b5b["part4_c1_split_obstruction"]["solution"]["G4_squared_algebraic"],
+            "n_D3_without_hypercharge": b5b["part4_c1_split_obstruction"]["solution"]["n_D3_without_hypercharge"],
+            "prime_1123_obstructed": b5b["part4_c1_split_obstruction"]["prime_1123_obstruction"]["no_integral_hypercharge_with_1123_coprime_shift"],
+            "p5b_lean_theorem_count": b5b_lean["theorem_count"],
+            "p5b_lean_mutations_killed": b5b_lean["mutations_killed_count"],
             "remote_spend_usd": 0,
         },
         "pinned_targets_verified_sha256": b14["pinned_targets_verified_sha256"],
+        "pinned_p5b_sha256": b5b["pinned_p5b_sha256"],
     }
     handoff_doc = {
         "payload": handoff_payload,

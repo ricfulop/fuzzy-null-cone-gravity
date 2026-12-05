@@ -36,8 +36,8 @@ def _load_strict(path: Path) -> dict:
 def test_b5a_chow_ring_euler_and_control():
     res = _load_strict(LANE_DIR / "results.json")
     b5 = res["B5_p5_g4_flux_and_tadpole"]
-    assert b5["grade"] == "OPEN"
-    assert b5["B5b_vertical_flux_and_tadpole_grade"] == "OPEN"
+    assert b5["grade"] == "OBSTRUCTED_SCOPED"
+    assert b5["B5b_vertical_flux_and_tadpole_grade"] == "OBSTRUCTED_SCOPED"
 
     p5a = b5["B5a_p5_fourfold_ring_and_euler"]
     assert p5a["grade"] == "VERIFIED_PASS"

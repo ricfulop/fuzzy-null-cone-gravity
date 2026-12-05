@@ -155,7 +155,9 @@ def test_results_and_overall_verdict():
     assert b4["pinned_p4b_match"] is True
 
     b5 = results["B5_p5_g4_flux_and_tadpole"]
-    assert b5["grade"] == "OPEN"
+    assert b5["grade"] == "OBSTRUCTED_SCOPED"
+    assert b5["B5a_p5_fourfold_ring_and_euler"]["grade"] == "VERIFIED_PASS"
+    assert b5["B5b_vertical_flux_and_tadpole"]["grade"] == "OBSTRUCTED_SCOPED"
 
     b6 = results["B6_lean_certificates"]
     assert b6["grade"] == "VERIFIED_PASS"
@@ -168,7 +170,7 @@ def test_results_and_overall_verdict():
     assert b6["mutations_total"] == 5
 
     recomputed_verdict = verdict.compute_verdict(results["verdict"]["grades"], gate=gate, gate_sha256=gate_sha)
-    assert results["verdict"]["verdict"] == "AUDIT_VERIFIED_WITH_CORRECTIONS"
+    assert results["verdict"]["verdict"] == "AUDIT_OBSTRUCTED_SCOPED"
     assert results["verdict"] == recomputed_verdict
 
 
@@ -275,7 +277,8 @@ def test_figure_300dpi_and_arial_fonts():
 def test_report_md_structure_and_decisions_rows():
     report_txt = (LANE_DIR / "report.md").read_text(encoding="utf-8")
     for required_token in (
-        "AUDIT_VERIFIED_WITH_CORRECTIONS",
+        "AUDIT_OBSTRUCTED_SCOPED",
+        "OBSTRUCTED_SCOPED",
         "VERIFIED_PASS",
         "MAJOR",
         "MINOR",
@@ -288,5 +291,5 @@ def test_report_md_structure_and_decisions_rows():
         assert required_token in report_txt
     lines = (LANE_DIR / "decisions.tsv").read_text(encoding="utf-8").splitlines()
     ids = [row.split("\t")[0] for row in lines[1:]]
-    assert len(ids) >= 8
+    assert len(ids) >= 10
     assert len(ids) == len(set(ids))

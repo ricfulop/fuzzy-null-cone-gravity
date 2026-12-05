@@ -1,12 +1,15 @@
 {
-  "canonical_sha256": "f1397827c09ae8cae3f28608f3587d0a0758bae571fc1e0612f133e9792ad88d",
+  "canonical_sha256": "5dc0da156601710395d27d09d9ea48a1c6357a83e8d790c44c2fd9a0608e9e48",
   "payload": {
     "gate_sha256": "19a82972f365cdc0cc3a5c1056dd51232807ea049b20dde6f7fcb2c6f274ea37",
     "headline_metrics": {
+      "A_C1_squared": "36/5",
       "Kbar_B_cubed": 38,
       "SO12_transverse_proven": true,
+      "algebraic_G4_sq": "2340/1123",
       "chi_Y4": 3294,
       "chi_over_24": "549/4",
+      "det_3x3": "20214/125",
       "g_C2": 41,
       "gamma0_dim_coker": 4,
       "gamma0_dim_h0_B": 244,
@@ -14,6 +17,7 @@
       "gamma0_dim_im_rho": 54,
       "gamma0_ord_P": 1,
       "global_higgs_subcases_pass": true,
+      "higgs_component_map_det": "-78/25",
       "kodaira_S_GUT": [
         0,
         0,
@@ -31,6 +35,7 @@
       ],
       "lean_mutations_killed": 5,
       "lean_theorem_count": 13,
+      "n_D3_without_hypercharge": "611847/4492",
       "n_E6": 6,
       "n_SO12": 10,
       "n_SU7_total": 64,
@@ -38,17 +43,27 @@
       "other_seven_surjective": true,
       "p5a_lean_mutations_killed": 4,
       "p5a_lean_theorem_count": 6,
+      "p5b_lean_mutations_killed": 4,
+      "p5b_lean_theorem_count": 5,
       "pi_star_c2_HSG": [
         "48",
         "-24",
         "-12"
       ],
+      "prime_1123_obstructed": true,
       "remote_spend_usd": 0,
       "smooth_control_conifold_diff": "-30",
-      "transversal_vertical_flux_rank": 2
+      "transversal_vertical_flux_rank": 2,
+      "vertical_unique_G4_sq": "585/284",
+      "vertical_unique_chi_H_C1": "-117/284"
     },
     "lane": "X-C1-P4/P5",
-    "overall_verdict": "AUDIT_VERIFIED_WITH_CORRECTIONS",
+    "overall_verdict": "AUDIT_OBSTRUCTED_SCOPED",
+    "pinned_p5b_sha256": {
+      "p5_c1_flux_results.json": "8405f2d6ef677896000120a89179532bd54b33a0cc3036403b945de2e8bdd906",
+      "p5_chirality_results.json": "b9a19da818db932d76d1661715065d79859b90197ce25f92a09a817a204fc9ee",
+      "p5_flux_lattice_results.json": "664d6f726d02440c03a7dc32c1e4e82b998105cf3bc5f10b5257d31c726a966f"
+    },
     "pinned_targets_verified_sha256": {
       "design_gate_p5.json": "b55372b0ff2690d8dacc463321befaf7cca6c834d47a75fa0a9d7d818be5d2b7",
       "p4_results.json": "dc6e4371ec7aada2097275f5d5fd98d46847a8fdb828688222432cc883726789",
@@ -59,7 +74,7 @@
       "B2_base_loci_and_restriction_surjectivity": "CORRECTION_NEEDED",
       "B3_global_flatness_and_singularities": "VERIFIED_PASS",
       "B4_p4b_yukawa_incidence": "CORRECTION_NEEDED",
-      "B5_p5_g4_flux_and_tadpole": "OPEN",
+      "B5_p5_g4_flux_and_tadpole": "OBSTRUCTED_SCOPED",
       "B6_lean_certificates": "VERIFIED_PASS"
     },
     "schema_version": 1
