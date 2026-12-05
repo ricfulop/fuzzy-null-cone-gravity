@@ -262,7 +262,7 @@ def test_lean_certificate_clean_and_mutations_killed() -> None:
 
 def test_matrix_results_fixtures_parity_and_stress() -> None:
     m = clf.load_strict_json(str(TRACK_DIR / "results" / "survival_matrix.json"))
-    assert len(m["ingested_artifacts"]) == 31
+    assert len(m["ingested_artifacts"]) == 32
     assert "wave25-E-cosmo-numass-2026-12-04/handoff.json" not in {
         v["path"] for v in m["ingested_artifacts"].values()
     }
@@ -421,8 +421,13 @@ def test_matrix_results_fixtures_parity_and_stress() -> None:
     assert m["e_schema_4986069a_pins"]["verified"] is True
     assert m["e_schema_4986069a_pins"]["literal_owner_commit"] == "7887dd4"
     assert m["e_schema_4986069a_pins"]["signoff_commit"] == "036e2c03"
+    assert m["e_schema_4986069a_pins"]["test_schema_py_sha256"] == "e3688f83e03a58fd35b41e4ba69b4c217d58916d38caf267fc9e82cad6b33a63"
+    assert m["e_schema_4986069a_pins"]["axiverse_verdict_py_sha256"] == "ffd5783cc0cdd5a2ea4d44e7257ac67fced3383b3589a4beaf49e52cde3aafc2"
     reg = m["link3_wave25_registry"]
     assert reg["lanes_verified"] == 5 and reg["synthetic_h4_excluded"] is True and reg["all_gate_5_open"] is True
+    assert reg["all_design_gate_upstream_pins_verified"] is True
+    assert reg["lanes"]["B8b_D12_D14"]["commit1_d12_sha256"] == "b635fd2e142f0c1fc94118ca543e257ce45c946c7c232f29aae53af0bfe332ec"
+    assert reg["lanes"]["B8b_D12_D14"]["commit1_d12_bytes_verified"] is True
 
 
 def test_figure_300dpi_and_arial_only_pdf() -> None:
@@ -813,7 +818,42 @@ def test_amd09_b2_layer1_layer2_v29_boundary_and_link3_registry() -> None:
     assert (v29_rep["boundary_references_passed"], v29_rep["boundary_references_total"]) == (9, 9)
     assert (v29_rep["boundary_references_t33_passed"], v29_rep["boundary_references_t33_total"]) == (3, 3)
 
-    # 3. Repository hygiene: zero banned 3-letter tokens across tracked files
+    # 3. @swift-boron #9389 F1: active digest + field enforcement for B8b D12 physical handoff & all design_gate pins
+    gate_doc = clf.load_strict_json_decimal(str(TRACK_DIR / "design_gate.json"))
+    ingested_live: dict[str, dict[str, object]] = {}
+    for k, rel_p in rep.INGESTED_REL_PATHS.items():
+        raw_b = (rep.SCRATCH_ROOT / rel_p).read_bytes()
+        ingested_live[k] = {
+            "path": rel_p,
+            "bytes": len(raw_b),
+            "sha256": hashlib.sha256(raw_b).hexdigest(),
+            "data": clf.loads_strict_json_decimal(raw_b.decode("utf-8")),
+        }
+    reg_live = rep._evaluate_link3_wave25_registry(ingested_live, gate_doc)
+    assert reg_live["lanes"]["B8b_D12_D14"]["commit1_d12_sha256"] == "b635fd2e142f0c1fc94118ca543e257ce45c946c7c232f29aae53af0bfe332ec"
+    assert reg_live["lanes"]["B8b_D12_D14"]["commit1_d12_bytes_verified"] is True
+
+    bad_sha_ing = copy.deepcopy(ingested_live)
+    bad_sha_ing["B8b_d12_handoff"]["sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="Upstream pin mismatch for B8b_d12_handoff"):
+        rep._evaluate_link3_wave25_registry(bad_sha_ing, gate_doc)
+
+    bad_claim_ing = copy.deepcopy(ingested_live)
+    bad_claim_ing["B8b_d12_handoff"]["data"]["link3_full_pass_claimed"] = True
+    with pytest.raises(ValueError, match="physical-only state"):
+        rep._evaluate_link3_wave25_registry(bad_claim_ing, gate_doc)
+
+    bad_full_marker_ing = copy.deepcopy(ingested_live)
+    bad_full_marker_ing["B8b_d12_handoff"]["data"]["verdict_reason"] = "FULL_C1_C2_LINK4_SURVIVES"
+    with pytest.raises(ValueError, match="FULL_C1_C2_LINK4_SURVIVES"):
+        rep._evaluate_link3_wave25_registry(bad_full_marker_ing, gate_doc)
+
+    bad_synth_ing = copy.deepcopy(ingested_live)
+    bad_synth_ing["B8b_d12_handoff"]["data"]["verdict_reason"] = "Synthetic H4 leak"
+    with pytest.raises(ValueError, match="synthetic marker"):
+        rep._evaluate_link3_wave25_registry(bad_synth_ing, gate_doc)
+
+    # 4. Repository hygiene: zero banned 3-letter tokens across tracked files
     banned = chr(111) + chr(114) + chr(120)
     for rel in (
         "classifier.py",
@@ -829,3 +869,30 @@ def test_amd09_b2_layer1_layer2_v29_boundary_and_link3_registry() -> None:
     ):
         txt = (TRACK_DIR / rel).read_text(encoding="utf-8").lower()
         assert banned not in txt, f"Banned token in {rel}"
+
+
+def test_boron_9389_f2_exhaustive_32768_aggregator_and_f3_single_caller() -> None:
+    import itertools
+
+    corridor_names = list(clf.ALLOWED_STATUSES_BY_CORRIDOR.keys())
+    allowed_lists = [sorted(clf.ALLOWED_STATUSES_BY_CORRIDOR[name]) for name in corridor_names]
+    total_combos = 0
+    for vac in (False, True):
+        for statuses in itertools.product(*allowed_lists):
+            total_combos += 1
+            slots = {name: {"required": True, "status": st} for name, st in zip(corridor_names, statuses)}
+            agg = clf.aggregate_candidate(slots, vacuum_stabilized_and_derived=vac)
+            assert agg["aggregate_status"] != "SURVIVES_DAY0"
+            assert agg["gate_5_open"] is True
+    assert total_combos == 32768
+
+    # F3 single-caller check: evaluate_axiverse_7887dd4_bundle is invoked only in owner parity replay (unwired from Link 3 / Gate 5 pending q4)
+    rep_src = (TRACK_DIR / "reproduce.py").read_text(encoding="utf-8")
+    tree = ast.parse(rep_src)
+    bundle_callers: list[str] = []
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef):
+            for sub in ast.walk(node):
+                if isinstance(sub, ast.Attribute) and sub.attr == "evaluate_axiverse_7887dd4_bundle":
+                    bundle_callers.append(node.name)
+    assert bundle_callers == ["_replay_bhsr_7887dd4_parity"]

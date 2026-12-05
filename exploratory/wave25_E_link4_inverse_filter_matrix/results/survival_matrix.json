@@ -1902,6 +1902,7 @@
   },
   "e_schema_4986069a_pins": {
     "axiverse_reference_json_sha256": "ae9403248172efff46eda9e6544c62a82a4c13b1fd60957b5ca6e531070bab9d",
+    "axiverse_verdict_py_sha256": "ffd5783cc0cdd5a2ea4d44e7257ac67fced3383b3589a4beaf49e52cde3aafc2",
     "literal_owner_commit": "7887dd4",
     "literal_reference_id": "e_axiverse_fa_7887dd4",
     "schema_json_sha256": "5586f74cf5917dc7b2fa5b3f548096fc9e27e68c753910a5534f4eb206732cb8",
@@ -1909,6 +1910,7 @@
     "signoff_commit": "036e2c03",
     "signoff_owner": "@swift-krypton",
     "target_commit": "4986069a1aeb6ec422316f3a780688db919adb35",
+    "test_schema_py_sha256": "e3688f83e03a58fd35b41e4ba69b4c217d58916d38caf267fc9e82cad6b33a63",
     "validate_py_sha256": "1e13706618dc1f4a68dec30b1d88a61da517c286f944d9f8f42284726256949f",
     "verified": true
   },
@@ -2575,6 +2577,11 @@
       "path": "wave25-B8a-ks74-kahler-extcone-2026-12-05/wave25_handoff.json",
       "sha256": "ad21ddd4d9cbd3a7012ce5ae45f21a18ad8395ac972faa93ff79e56d723a4b63"
     },
+    "B8b_d12_handoff": {
+      "bytes": 5997,
+      "path": "wave25-B8d-ks106-kahler-extcone-2026-12-05/inputs/b8b_d12_wave25_handoff.json",
+      "sha256": "b635fd2e142f0c1fc94118ca543e257ce45c946c7c232f29aae53af0bfe332ec"
+    },
     "B8b_d14_handoff": {
       "bytes": 6093,
       "path": "wave25-B8b-ks74-kklt-hessian-link4-2026-12-05/wave25_handoff.json",
@@ -3163,6 +3170,7 @@
     }
   ],
   "link3_wave25_registry": {
+    "all_design_gate_upstream_pins_verified": true,
     "all_gate_5_open": true,
     "all_link3_full_pass_claimed_false": true,
     "lanes": {
@@ -3205,8 +3213,9 @@
         "verdict": "OBSTRUCTED_SCOPED_KAHLER_ALIGNMENT"
       },
       "B8b_D12_D14": {
+        "commit1_d12_bytes_verified": true,
         "commit1_d12_commit": "8b4b9b02",
-        "commit1_d12_sha256": "b635fd2e142fb7be11e40ef29e653a7a265f26b36cd3a2c902a5f6f3c95f6b97",
+        "commit1_d12_sha256": "b635fd2e142f0c1fc94118ca543e257ce45c946c7c232f29aae53af0bfe332ec",
         "gate_5_credit": "OPEN",
         "h4_fabricated_proxy_spectrum_used": false,
         "link3_full_pass_claimed": false,

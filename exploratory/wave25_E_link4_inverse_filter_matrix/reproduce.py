@@ -51,6 +51,7 @@ INGESTED_REL_PATHS: dict[str, str] = {
     "C3_handoff": "wave25-C3-z3-z4-multisection-2026-12-04/handoff.json",
     "C2a_design_gate": "wave25-C2a-kt-z6-2026-12-04/design_gate.json",
     "B8a_d05_handoff": "wave25-B8a-ks74-kahler-extcone-2026-12-05/wave25_handoff.json",
+    "B8b_d12_handoff": "wave25-B8d-ks106-kahler-extcone-2026-12-05/inputs/b8b_d12_wave25_handoff.json",
     "B8b_d14_handoff": "wave25-B8b-ks74-kklt-hessian-link4-2026-12-05/wave25_handoff.json",
     "B8c_d09_handoff": "wave25-B8c-flux-alpha-prime-control-2026-12-05/wave25_b8c_handoff.json",
     "B1c_handoff": "wave25-B1c-high-L-ks-screen-2026-12-04/wave25_b1c_handoff.json",
@@ -2109,11 +2110,26 @@ def _replay_amd08_hardening(b1b_eval: dict[str, Any], b1b_raw: dict[str, Any]) -
     }
 
 
-def _verify_e_schema_4986069a_pins(ingested: dict[str, Any]) -> dict[str, Any]:
-    """Verify E-Schema v3.3.18 (4986069a) schema, axiverse_reference, validate.py, and 7887dd4/036e2c03 pins."""
-    expected_schema_sha = "5586f74cf5917dc7b2fa5b3f548096fc9e27e68c753910a5534f4eb206732cb8"
+def _load_amd09_upstream_pins(gate_doc: dict[str, Any] | None) -> dict[str, Any]:
+    if gate_doc is None:
+        gate_doc = clf.load_strict_json_decimal(str(TRACK_DIR / "design_gate.json"))
+    return gate_doc["amendment_history"]["AMD-09"]["upstream_pins"]
+
+
+def _verify_e_schema_4986069a_pins(
+    ingested: dict[str, Any],
+    gate_doc: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Verify E-Schema v3.3.18 (4986069a) schema, axiverse_reference, validate.py, test_schema.py, verdict.py, and 7887dd4/036e2c03 pins."""
+    pins = _load_amd09_upstream_pins(gate_doc)
+    es_pin = pins["e_schema_v3318"]
+    ax_pin = pins["e_axiverse_fa"]
+
+    expected_schema_sha = es_pin["schema_json_sha256"]
     expected_axref_sha = "ae9403248172efff46eda9e6544c62a82a4c13b1fd60957b5ca6e531070bab9d"
-    expected_val_sha = "1e13706618dc1f4a68dec30b1d88a61da517c286f944d9f8f42284726256949f"
+    expected_val_sha = es_pin["validate_py_sha256"]
+    expected_test_schema_sha = es_pin["test_schema_py_sha256"]
+    expected_ax_verdict_sha = ax_pin["verdict_py_sha256"]
 
     schema_item = ingested["E_schema_v3_3_18_schema"]
     axref_item = ingested["E_schema_v3_3_18_axiverse_ref"]
@@ -2122,10 +2138,17 @@ def _verify_e_schema_4986069a_pins(ingested: dict[str, Any]) -> dict[str, Any]:
     if axref_item["sha256"] != expected_axref_sha:
         raise ValueError(f"E-Schema axiverse_reference.json SHA mismatch: {axref_item['sha256']} != {expected_axref_sha}")
 
-    val_raw = (SCRATCH_ROOT / "wave25_E_survival_schema" / "source" / "validate.py").read_bytes()
-    val_sha = hashlib.sha256(val_raw).hexdigest()
+    val_sha = hashlib.sha256((SCRATCH_ROOT / "wave25_E_survival_schema" / "source" / "validate.py").read_bytes()).hexdigest()
     if val_sha != expected_val_sha:
         raise ValueError(f"E-Schema validate.py SHA mismatch: {val_sha} != {expected_val_sha}")
+    test_schema_sha = hashlib.sha256((SCRATCH_ROOT / "wave25_E_survival_schema" / "test_schema.py").read_bytes()).hexdigest()
+    if test_schema_sha != expected_test_schema_sha:
+        raise ValueError(f"E-Schema test_schema.py SHA mismatch: {test_schema_sha} != {expected_test_schema_sha}")
+    ax_verdict_sha = hashlib.sha256(
+        (SCRATCH_ROOT / "wave25_E_survival_schema" / "source" / "source" / "axiverse_owner" / "verdict.py").read_bytes()
+    ).hexdigest()
+    if ax_verdict_sha != expected_ax_verdict_sha:
+        raise ValueError(f"E-Axiverse verdict.py SHA mismatch: {ax_verdict_sha} != {expected_ax_verdict_sha}")
 
     axref = axref_item["data"]
     if axref.get("owner_commit") != "7887dd4":
@@ -2136,16 +2159,20 @@ def _verify_e_schema_4986069a_pins(ingested: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("axiverse_reference handoff_sha256 disagrees with ingested E_axiverse_fa_handoff")
     if axref.get("design_gate_sha256") != ingested["E_axiverse_fa_design_gate"]["sha256"]:
         raise ValueError("axiverse_reference design_gate_sha256 disagrees with ingested E_axiverse_fa_design_gate")
+    if axref.get("verdict_py_sha256") != ax_verdict_sha:
+        raise ValueError("axiverse_reference verdict_py_sha256 disagrees with vendored verdict.py")
     tau_min = axref["subcorridors"]["bhsr"]["tau_a_min_for_bhsr"]
     if tau_min != "0.31830988618379067153776752674502872406891929148092":
         raise ValueError(f"Unexpected tau_a_min_for_bhsr: {tau_min!r}")
 
     return {
-        "target_commit": "4986069a1aeb6ec422316f3a780688db919adb35",
+        "target_commit": es_pin["commit"],
         "schema_version": "v3.3.18",
         "schema_json_sha256": schema_item["sha256"],
         "axiverse_reference_json_sha256": axref_item["sha256"],
         "validate_py_sha256": val_sha,
+        "test_schema_py_sha256": test_schema_sha,
+        "axiverse_verdict_py_sha256": ax_verdict_sha,
         "literal_owner_commit": axref["owner_commit"],
         "literal_reference_id": axref["reference_id"],
         "signoff_commit": "036e2c03",
@@ -2154,8 +2181,57 @@ def _verify_e_schema_4986069a_pins(ingested: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _evaluate_link3_wave25_registry(ingested: dict[str, Any]) -> dict[str, Any]:
-    """Fail-closed physical-only registry across Wave 25 Link 3 lanes (B8a, B8b D12/D14, B8c, B1c, B6b/X-B6b)."""
+def _validate_physical_b8b_handoff(
+    b8b_doc: dict[str, Any],
+    label: str,
+    *,
+    reject_synthetic_word: bool,
+) -> None:
+    if (
+        b8b_doc["verdict"] != "OBSTRUCTED_NEUTRAL_RANK_OR_ALIGNMENT"
+        or b8b_doc["gate_5_credit"] != "OPEN"
+        or b8b_doc["link3_full_pass_claimed"] is not False
+        or b8b_doc["link4_day0_pass_claimed"] is not False
+        or b8b_doc["key_verified_metrics"]["h4_fabricated_proxy_spectrum_used"] is not False
+        or b8b_doc["physics_gates"]["hessian_146x146_fd_verified_pos_def"] is not False
+        or b8b_doc["physics_gates"]["link4_all_73_modes_and_corridors_survives_day0"] is not False
+    ):
+        raise ValueError(f"Unexpected {label} physical-only state: {b8b_doc.get('verdict')!r}")
+    serialized = clf.dumps_strict_json_decimal(b8b_doc)
+    if "FULL_C1_C2_LINK4_SURVIVES" in serialized:
+        raise ValueError(f"Forbidden FULL_C1_C2_LINK4_SURVIVES marker found in {label}")
+    if reject_synthetic_word and "synthetic" in serialized.lower():
+        raise ValueError(f"Forbidden synthetic marker found in {label}")
+
+
+def _evaluate_link3_wave25_registry(
+    ingested: dict[str, Any],
+    gate_doc: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Fail-closed physical-only registry across Wave 25 Link 3 lanes (B8a, B8b D12/D14, B8c, B1c, B6b/X-B6b) bound to design_gate.json."""
+    pins = _load_amd09_upstream_pins(gate_doc)
+    pin_checks = [
+        ("B8a_d05_handoff", pins["b8a_d05"]["wave25_handoff_sha256"]),
+        ("B8b_d12_handoff", pins["b8b_d12_physical_only"]["wave25_handoff_sha256"]),
+        ("B8c_d09_handoff", pins["b8c_d09"]["wave25_b8c_handoff_sha256"]),
+        ("B1c_handoff", pins["b1c_high_l"]["wave25_b1c_handoff_sha256"]),
+        ("B1c_results", pins["b1c_high_l"]["b1c_results_sha256"]),
+        ("B6b_results", pins["b6b"]["b6b_results_sha256"]),
+        ("XB6b_audit_results", pins["xb6b"]["audit_results_sha256"]),
+        ("B2_b1_to_b2_handoff", pins["b2_raw_upstream_handoffs"]["b1_to_b2_handoff_sha256"]),
+        ("B1b_to_B2_handoff", pins["b2_raw_upstream_handoffs"]["b1b_to_b2_handoff_sha256"]),
+        ("B1b_sl4z_bridge", pins["b2_raw_upstream_handoffs"]["sl4z_bridge_ks74_4_04_sha256"]),
+        ("E_cosmo_v2_9_design_gate", pins["e_cosmo_v29"]["design_gate_v2_9_sha256"]),
+        ("E_axiverse_fa_design_gate", pins["e_axiverse_fa"]["design_gate_sha256"]),
+    ]
+    for ing_key, pinned_sha in pin_checks:
+        actual_sha = ingested[ing_key]["sha256"]
+        if actual_sha != pinned_sha:
+            raise ValueError(f"Upstream pin mismatch for {ing_key}: {actual_sha} != {pinned_sha}")
+
+    if pins["b8b_d12_physical_only"].get("synthetic_h4_excluded") is not True:
+        raise ValueError("design_gate.json b8b_d12_physical_only must keep synthetic_h4_excluded=True")
+
     b8a = ingested["B8a_d05_handoff"]["data"]
     if (
         b8a["verdict"] != "OBSTRUCTED_SCOPED_KAHLER_ALIGNMENT"
@@ -2164,17 +2240,11 @@ def _evaluate_link3_wave25_registry(ingested: dict[str, Any]) -> dict[str, Any]:
     ):
         raise ValueError(f"Unexpected B8a D05 state: {b8a.get('verdict')!r}")
 
+    b8b_d12 = ingested["B8b_d12_handoff"]["data"]
+    _validate_physical_b8b_handoff(b8b_d12, "B8b D12", reject_synthetic_word=True)
+
     b8b = ingested["B8b_d14_handoff"]["data"]
-    if (
-        b8b["verdict"] != "OBSTRUCTED_NEUTRAL_RANK_OR_ALIGNMENT"
-        or b8b["gate_5_credit"] != "OPEN"
-        or b8b["link3_full_pass_claimed"] is not False
-        or b8b["link4_day0_pass_claimed"] is not False
-        or b8b["key_verified_metrics"]["h4_fabricated_proxy_spectrum_used"] is not False
-        or b8b["physics_gates"]["hessian_146x146_fd_verified_pos_def"] is not False
-        or b8b["physics_gates"]["link4_all_73_modes_and_corridors_survives_day0"] is not False
-    ):
-        raise ValueError(f"Unexpected B8b D14 physical-only state: {b8b.get('verdict')!r}")
+    _validate_physical_b8b_handoff(b8b, "B8b D14", reject_synthetic_word=False)
     if b8b["co_lane_final_pins"]["XB6b_audit_results"]["sha256"] != ingested["XB6b_audit_results"]["sha256"]:
         raise ValueError("B8b co_lane_final_pins XB6b SHA mismatch against ingested XB6b audit")
 
@@ -2218,6 +2288,7 @@ def _evaluate_link3_wave25_registry(ingested: dict[str, Any]) -> dict[str, Any]:
         "synthetic_h4_excluded": True,
         "all_link3_full_pass_claimed_false": True,
         "all_gate_5_open": True,
+        "all_design_gate_upstream_pins_verified": True,
         "lanes": {
             "B8a_D05": {
                 "commit": "d167930e",
@@ -2228,7 +2299,8 @@ def _evaluate_link3_wave25_registry(ingested: dict[str, Any]) -> dict[str, Any]:
             },
             "B8b_D12_D14": {
                 "commit1_d12_commit": "8b4b9b02",
-                "commit1_d12_sha256": "b635fd2e142fb7be11e40ef29e653a7a265f26b36cd3a2c902a5f6f3c95f6b97",
+                "commit1_d12_sha256": ingested["B8b_d12_handoff"]["sha256"],
+                "commit1_d12_bytes_verified": True,
                 "live_d14_commit": "9de0193a",
                 "live_d14_sha256": ingested["B8b_d14_handoff"]["sha256"],
                 "verdict": b8b["verdict"],
@@ -2544,9 +2616,10 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     )
     b1b_torsion_free_cascade = _evaluate_b1b_torsion_free_handoff(ingested["B1b_to_B2_handoff"]["data"])
     corridors_50d = _compute_corridors_50d()
+    gate_doc = clf.loads_strict_json_decimal(gate_bytes.decode("utf-8"))
     link3_matrix = _evaluate_link3_classes(ingested)
-    link3_wave25_registry = _evaluate_link3_wave25_registry(ingested)
-    e_schema_4986069a = _verify_e_schema_4986069a_pins(ingested)
+    link3_wave25_registry = _evaluate_link3_wave25_registry(ingested, gate_doc)
+    e_schema_4986069a = _verify_e_schema_4986069a_pins(ingested, gate_doc)
     gravity_replay = _replay_gravity_fixtures(
         ingested["gravity_12_fixtures"]["data"],
         ingested["gravity_v4_design_gate"]["data"],
