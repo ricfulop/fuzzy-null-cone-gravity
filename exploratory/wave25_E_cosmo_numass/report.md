@@ -1251,3 +1251,42 @@ T24.
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (220 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, thirty-fifth commit (E-cosmo D95)
+
+M16 is registered (gate v2.9, the M16 line, kind "binary64"). A finite binary64 number is accepted as its binary64 value,
+not rejected, for its run only, and T16 becomes a run check.
+
+- **M16** (kind "binary64") sets _BINARY64_INPUTS for its run only. checked_input reads it after the M10 guard and, for a
+  finite binary64 number, takes Fraction(value), the exact binary64 value. NaN and the infinities fail math.isfinite and
+  stay rejected.
+- **T6** (6): the binary64 input in each of the six entry slots of t6_battery: a point's sum and lightest mass, an
+  interval's sum_lo and sum_hi, and a joint's two lightest masses. On the gate each is rejected with TypeError; under M16
+  each is accepted.
+- **T16** (2), the numerics as a run check (new in this slice): label(0.1 + 0.001, NO) reads UNRESOLVED_CONVENTION under
+  M16, where the decimal 0.101 reads UNRESOLVED_CONTACT, since 0.1 + 0.001 is the binary64 value of 0.101, which lies above
+  the decimal edge; label(6/100, NO, 0.0225) raises the 3x guard ValueError instead of TypeError.
+
+The kill set is T6 and T16, as the gate's M16 line names. No other check fails under M16 (the test checks every KILL_CHECKS
+entry), and the baseline is unchanged: only T34_gap_claim is FAIL, and T16 is PASS on the gate.
+
+Results sha256 f5d213d199b94aa313a6c8c5fe75bd94e1a2516ad3b632badf8d842a1b832dcb (was
+96fae8d72be12425d49aaf99480436e435c21db77951ccfdfb3cbdbc47243f08). All 26 mutants are as expected, and the regenerated
+record differs from D94 only in the decision, the open list, the T16 check and the M16 entry.
+
+Tests. test_e_cosmo_v2.py collects 203 tests (198 before): one parametrized kill case (M16) and four new tests (T16 on the
+gate; the switch is off outside a run and, inside one, accepts a binary64 sum, rejects a binary64 NaN and trips the 3x guard
+on a binary64 lightest mass; M16 fails exactly T6 and T16; M16 kills by T16 and T6 and leaves the gate and the switch
+unchanged). 203 v2 and 22 v1 tests pass under -W error with 0 skipped (225 in total).
+
+Modelling choice, for the gate owner: M16 takes a finite binary64 number as its exact binary64 value, Fraction(value). A repr
+or rounded reading would take 0.1 + 0.001 as the decimal 0.101 and label it UNRESOLVED_CONTACT. The gate owner should confirm
+this reading.
+
+Still open in this slice: M17 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by reference
+(T31, pending), and the T1 check named by the gate for M5 and M6. For the gate owner: the M8 annotation omits R22; the M15
+annotation names no check, and the record shows that the probe I43.p5 also fails T24; the M16 reading above needs confirming.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (225 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.

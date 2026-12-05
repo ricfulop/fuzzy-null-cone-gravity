@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D94).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D95).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -9,6 +9,7 @@ precision, which does not depend on Rule E, so a sign error in Rule E cannot hid
 """
 import contextvars
 import copy
+import math
 import pathlib
 import re
 import sys
@@ -908,6 +909,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M11", ["T24", "T32", "points", "rows"]),
     ("M12", ["points", "rows"]),
     ("M15", ["T24", "points", "rows"]),
+    ("M16", ["T16", "T6"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1822,6 +1824,60 @@ def test_M15_kills_by_T24_points_and_rows_and_leaves_the_gate_and_the_switch_unc
         if name not in kills:
             assert fails[name] == [], name
     assert rp._V21_CONTACT.get() is False    # run_checks resets the switch on return
+
+
+# ---------------------------------------------------------------- T16, the numerics, as a check (D95)
+
+def test_T16_the_numerics_check_passes_on_the_gate(gates):
+    _, gate29 = gates
+    assert rp.check_T16(gate29, rp.thresholds(gate29)) == []
+
+
+# ---------------------------------------------------------------- M16, the binary64 number inputs accepted (D95)
+
+# The gate's M16 line names T6 and T16. Under M16 a finite binary64 number is accepted as its binary64 value instead of
+# rejected. The binary64 value of 0.1 + 0.001 is the binary64 value of 0.101, which lies above the decimal 0.101, so under
+# M16 it reads UNRESOLVED_CONVENTION where the decimal string reads UNRESOLVED_CONTACT.
+M16_KILLS = ["T16", "T6"]
+
+
+def test_M16_the_switch_is_off_outside_a_run_and_accepts_a_finite_binary64_number_inside_one(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    binary_sum = 0.1 + 0.001
+    with pytest.raises(TypeError):
+        rp.label(binary_sum, "NO", None, th)
+    token = rp._BINARY64_INPUTS.set(True)
+    try:
+        assert rp.label(binary_sum, "NO", None, th) == "UNRESOLVED_CONVENTION"
+        assert rp.label(F(101, 1000), "NO", None, th) == "UNRESOLVED_CONTACT"    # the decimal reading is unchanged
+        with pytest.raises(ValueError, match="3x guard"):
+            rp.label(F(6, 100), "NO", 0.0225, th)     # the accepted binary64 lightest mass trips the 3x guard
+        with pytest.raises(TypeError):
+            rp.label(math.nan, "NO", None, th)        # a non-finite binary64 number is still rejected
+    finally:
+        rp._BINARY64_INPUTS.reset(token)
+    with pytest.raises(TypeError):
+        rp.label(binary_sum, "NO", None, th)
+
+
+def test_M16_fails_the_six_T6_battery_entries_and_the_two_T16_numerics_and_no_other_check(gates):
+    gate28, gate29 = gates
+    fails, _ = rp.run_checks(gate28, gate29, "M16")
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M16_KILLS
+    assert len(fails["T6"]) == 6     # the six slots of the binary64 entry of T6_INPUTS
+    assert len(fails["T16"]) == 2    # the binary64 sum and the binary64 lightest mass
+
+
+def test_M16_kills_by_T16_and_T6_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M16")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    for name in rp.KILL_CHECKS:
+        if name not in M16_KILLS:
+            assert fails[name] == [], name
+    assert rp._BINARY64_INPUTS.get() is False     # run_checks resets the switch on return
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

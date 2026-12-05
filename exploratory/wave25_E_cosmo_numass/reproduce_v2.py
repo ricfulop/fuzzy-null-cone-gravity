@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D94).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D95).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -42,12 +42,14 @@ Scope so far:
   - T6 (D91): the gate's input battery, as a check: each input the gate names (a bool, a binary64 number, NaN, +inf,
     -inf, a non-decimal string, a negative value) raises the exception type and the message its guard gives at each entry
     point, the rules of T6 raise, and the gate's B16 and I18 raise as the gate expects;
+  - T16 (D95): the numerics, as a check: the gate's thresholds and point numbers are Decimal or string spellings that read as
+    exact rationals, and a binary64 sum or lightest mass raises TypeError at the label entry point, before any rule runs;
   - joint_outcome reads the four fixture numbers before its try (D65): a string that does not parse stops the
     check, and is never recorded as the RAISE label that I18, I34, I38, I39 and I40 expect;
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): mutants M16 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M12, M13, M14, M15, M30, M33, M38, M39 and M42 are registered), the D53 partition
+Outside this work (later slices): mutants M17 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M12, M13, M14, M15, M16, M30, M33, M38, M39 and M42 are registered), the D53 partition
 replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
@@ -124,6 +126,11 @@ _NONSTRICT_KILL = contextvars.ContextVar("e_cosmo_nonstrict_kill", default=False
 # taken: an exact survival edge survives, and an exact lightest kill edge is not UNRESOLVED_CONTACT. False outside a run;
 # run_checks sets it for the M15 run only.
 _V21_CONTACT = contextvars.ContextVar("e_cosmo_v21_contact", default=False)
+# D95: the M16 switch of the run in progress: checked_input accepts a finite binary64 number as its binary64 value, and
+# refuses nothing else new. False outside a run; run_checks sets it for the M16 run only.
+_BINARY64_INPUTS = contextvars.ContextVar("e_cosmo_binary64_inputs", default=False)
+# D95: the type of a binary64 number (the type of 1.0), read by the M16 guard in checked_input.
+BINARY64_TYPE = type(1.0)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -171,6 +178,8 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # "v21" (M15, D94) restores the v2.1 contact rule in full for that run only: run_checks sets _V21_CONTACT, and label
 # reads it, so every reader of label sees it: an exact survival edge survives, and an exact lightest kill edge is not
 # UNRESOLVED_CONTACT.
+# "binary64" (M16, D95) accepts a finite binary64 number in checked_input as its binary64 value, Fraction(value), for that
+# run only: run_checks sets _BINARY64_INPUTS, and T6 and T16 fail on each binary64 input that gets through.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -198,6 +207,7 @@ MUTANTS = {
     "M12": ("nonstrict", "kill comparisons non-strict: a sum or lightest mass equal to a kill edge is killed"),
     "M15": ("v21", "v2.1 contact rule restored in full: an exact survival edge survives, and an exact lightest kill edge "
                    "is not UNRESOLVED_CONTACT"),
+    "M16": ("binary64", "binary64 number inputs accepted as their binary64 values instead of rejected"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -216,11 +226,14 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              "M10": ["T6"],
              "M11": ["T24", "T32", "points", "rows"],
              "M12": ["points", "rows"],
-             "M15": ["T24", "points", "rows"]}
+             "M15": ["T24", "points", "rows"],
+             "M16": ["T16", "T6"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
-# no mutant before M10 changes a guard, so no kill set before D91 changes.
-KILL_CHECKS = ("constants", "rule_b", "T6", "T31", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22", "T14")
+# no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
+# changes a numerics input, so no kill set before D95 changes.
+KILL_CHECKS = ("constants", "rule_b", "T6", "T16", "T31", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22",
+               "T14")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
 EXPECTED_CROSSINGS = ("I05", "I11", "I12", "I14", "I19", "I21", "I24", "I27", "I30", "I43")
 
@@ -270,7 +283,8 @@ def dec_fraction(text):
 
 def checked_input(name, value):
     """Gate rules.evaluation_order, step 1, for one sum or lightest mass: a Fraction, a Decimal or a decimal
-    string, returned as an exact Fraction. Any other type (a binary64 number, a bool, None) raises TypeError.
+    string, returned as an exact Fraction. Any other type (a binary64 number, a bool, None) raises TypeError; under the M16
+    switch (D95) a finite binary64 number is returned as its binary64 value instead.
     A NaN, an infinity, a negative value, and a string that is not digits with an optional fraction part
     (such as 1/3 or 1e-2) raise ValueError."""
     if _LAX_GUARDS.get():   # M10 (D91): a bool counts as 1 or 0, and a NaN as 0, so the guard lets them through
@@ -278,6 +292,8 @@ def checked_input(name, value):
             return Fraction(int(value))
         if isinstance(value, Decimal) and value.is_nan():
             return ZERO
+    if _BINARY64_INPUTS.get() and isinstance(value, BINARY64_TYPE) and math.isfinite(value):
+        value = Fraction(value)   # M16 (D95): a finite binary64 number is accepted as its binary64 value, not rejected
     if isinstance(value, Fraction):
         q = value
     elif isinstance(value, Decimal):
@@ -1635,9 +1651,11 @@ def run_checks(gate28, gate29, mutant=None):
     marginal_token = _MARGINAL_CREDIT.set(kind == "marginal")
     nonstrict_token = _NONSTRICT_KILL.set(kind == "nonstrict")
     v21_token = _V21_CONTACT.set(kind == "v21")
+    binary64_token = _BINARY64_INPUTS.set(kind == "binary64")
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _BINARY64_INPUTS.reset(binary64_token)
         _V21_CONTACT.reset(v21_token)
         _NONSTRICT_KILL.reset(nonstrict_token)
         _MARGINAL_CREDIT.reset(marginal_token)
@@ -1645,6 +1663,44 @@ def run_checks(gate28, gate29, mutant=None):
         _DE_LCDM.reset(de_token)
         _ORDERING_SWAP.reset(swap_token)
         _FLOOR_MODE.reset(token)
+
+
+def check_T16(gate, th):
+    """T16 (D95), as a check: the numerics at the entry points. Each threshold spelling of the gate is a Decimal or a string
+    that reads as an exact rational, and each threshold in use is an exact rational; each gate number of a row, a box
+    fixture or a subregion probe is a Decimal or a string that dec_fraction reads exactly. A binary64 sum or lightest mass
+    raises TypeError at the label entry point, before any rule runs. The decimal string labels of T16 stay in the unit
+    tests, because their labels depend on the thresholds that the mutants move. Returns the list of failures."""
+    fails = []
+    for o in ORDERINGS:
+        for raw_key, key in (("survival_edge", "survival"), ("kill_sum", "kill_sum"), ("kill_lightest", "kill_lightest")):
+            if not isinstance(gate["thresholds"][o][raw_key], (Decimal, str)):
+                fails.append("threshold %s %s is not a Decimal or a string" % (o, raw_key))
+            if not isinstance(th[o][key], Fraction):
+                fails.append("threshold %s %s is not an exact rational" % (o, key))
+    for p in gate["rows"] + gate["box_fixtures"] + gate["subregion_probes"]:
+        for key in ("sum_eV", "lightest_eV"):
+            v = p[key]
+            if v is None:
+                continue
+            if not isinstance(v, (Decimal, str)):
+                fails.append("%s %s is not a Decimal or a string" % (p["id"], key))
+                continue
+            try:
+                dec_fraction(v)
+            except (TypeError, ValueError) as err:
+                fails.append("%s %s does not read exactly: %s" % (p["id"], key, err))
+    for what, call in (("sum", lambda: label(0.1 + 0.001, "NO", None, th)),
+                       ("lightest mass", lambda: label(Fraction(6, 100), "NO", 0.0225, th))):
+        try:
+            out = call()
+        except TypeError:
+            continue
+        except Exception as err:   # any other exception is not the TypeError that the gate names
+            fails.append("a binary64 %s raises %s, not TypeError" % (what, type(err).__name__))
+            continue
+        fails.append("a binary64 %s is accepted and reads %s, not TypeError" % (what, out))
+    return fails
 
 
 def _run_checks(gate28, gate29, mutant=None):
@@ -1695,6 +1751,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M12 (D93): label reads the non-strict switch, which run_checks sets
         elif kind == "v21":
             pass                                # M15 (D94): label reads the v2.1 contact switch, which run_checks sets
+        elif kind == "binary64":
+            pass                                # M16 (D95): checked_input reads the binary64 switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -1720,6 +1778,7 @@ def _run_checks(gate28, gate29, mutant=None):
     fails["points"], n_points = check_points(gate29, th)
     fails["rows"] = check_rows(gate29, th)
     fails["T6"] = check_T6(gate29, th)
+    fails["T16"] = check_T16(gate29, th)
     fails["T34"], fails["T34_gap_claim"], t34_rows = check_T34(gate29, refs)
     fails["pairs"] = check_pairs(gate28, gate29)
     fails["T28"], joint_outcomes = check_T28(gate29, th)
@@ -1776,7 +1835,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D94",
+        "decision": "D95",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1799,7 +1858,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M16-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M17-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M30, M33, M38, M39 and M42 are "
                             "registered)", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }
