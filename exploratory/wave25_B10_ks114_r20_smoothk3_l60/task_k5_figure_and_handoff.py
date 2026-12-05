@@ -329,7 +329,7 @@ def run_k5() -> dict[str, Any]:
     handoff: dict[str, Any] = {
         "schema_version": "wave25_b10_handoff_v1",
         "lane": "B10-KS114-R20-SmoothK3-L60",
-        "decision_id": "D02",
+        "decision_id": "D03",
         "owner": "pulsar",
         "routing_authority": "Director #9298 Option (b) disjoint Link 3 extension on KS_114_4_05 R20",
         "target_mark": {

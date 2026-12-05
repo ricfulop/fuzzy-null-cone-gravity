@@ -137,18 +137,37 @@ def test_lean_version_enforcement_missing_and_wrong_version(monkeypatch: pytest.
     with pytest.raises(RuntimeError):
         resolve_lean_bin()
 
+    bad_versions = [
+        "Lean (version 4.99.0, fake)",
+        "Lean (version 4.36.0-rc1, fake)",
+        "Lean (version 4.36.0.1, fake)",
+        "unparseable output without parens",
+    ]
     with tempfile.TemporaryDirectory() as td:
-        fake = Path(td) / "lean"
-        fake.write_text("#!/bin/sh\necho 'Lean (version 4.99.0, fake)'\n", encoding="utf-8")
-        fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
-        monkeypatch.setenv("LEAN_BIN", str(fake))
-        with pytest.raises(RuntimeError, match="4.36.0"):
-            resolve_lean_bin()
+        for idx, banner in enumerate(bad_versions):
+            fake = Path(td) / f"lean_{idx}"
+            fake.write_text(f"#!/bin/sh\necho '{banner}'\n", encoding="utf-8")
+            fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
+            monkeypatch.setenv("LEAN_BIN", str(fake))
+            with pytest.raises(RuntimeError, match="4.36.0"):
+                resolve_lean_bin()
 
     monkeypatch.delenv("LEAN_BIN", raising=False)
     lean_bin, ver_str = resolve_lean_bin()
     assert Path(lean_bin).is_file()
-    assert "4.36.0" in ver_str
+    assert "(version 4.36.0," in ver_str
+
+
+def test_zero_hardcoded_host_paths_and_all_files_raw_bytes_clean() -> None:
+    res = check_banned_token_and_controls()
+    assert res["clean"] is True and res["files_scanned"] >= 25
+    forbidden_prefixes = ("/" + "Users" + "/", "/" + "var/folders" + "/")
+    text_exts = {".py", ".json", ".md", ".tsv", ".lean", ".txt"}
+    for p in sorted(LANE_DIR.rglob("*")):
+        if p.is_file() and p.suffix in text_exts and "__pycache__" not in p.parts:
+            txt = p.read_text(encoding="utf-8")
+            for pref in forbidden_prefixes:
+                assert pref not in txt, f"Hardcoded host path {pref!r} in {p}"
 
 
 def _read_png_dpi(path: Path) -> tuple[float, float]:

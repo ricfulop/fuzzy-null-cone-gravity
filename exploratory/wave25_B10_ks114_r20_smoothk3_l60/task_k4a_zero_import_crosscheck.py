@@ -22,7 +22,7 @@ import sympy as sp
 from sympy.matrices.normalforms import smith_normal_form
 
 LANE_DIR = Path(__file__).resolve().parent
-SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+SCRATCH_ROOT = Path.home() / ".local/share/openresearch/files/scratch-db17dab4"
 
 
 def _strict_load(path: Path) -> Any:

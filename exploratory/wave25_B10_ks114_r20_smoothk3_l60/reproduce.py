@@ -48,19 +48,25 @@ DIGEST_KEY_TO_RELPATH: dict[str, str] = {
 
 def check_banned_token_and_controls() -> dict[str, Any]:
     exts = {".py", ".json", ".md", ".tsv", ".lean", ".txt"}
-    scanned = 0
+    tok_bytes = BANNED_TOKEN.encode("ascii")
+    all_scanned = 0
+    text_scanned = 0
     for p in sorted(LANE_DIR.rglob("*")):
-        if not p.is_file() or p.suffix not in exts or "__pycache__" in p.parts:
+        if not p.is_file() or "__pycache__" in p.parts:
             continue
-        raw = p.read_text(encoding="utf-8")
-        scanned += 1
-        if BANNED_TOKEN in raw.lower():
-            raise AssertionError(f"Banned 3-letter token detected in {p.relative_to(LANE_DIR)}")
+        raw_bytes = p.read_bytes()
+        all_scanned += 1
+        if tok_bytes in raw_bytes.lower():
+            raise AssertionError(f"Banned 3-letter token detected in raw bytes of {p.relative_to(LANE_DIR)}")
+        if p.suffix not in exts:
+            continue
+        raw = raw_bytes.decode("utf-8")
+        text_scanned += 1
         for ch in raw:
             cp = ord(ch)
             if (cp < 0x20 and ch not in ("\n", "\r", "\t")) or (0x7F <= cp <= 0x9F):
                 raise AssertionError(f"Forbidden control char U+{cp:04X} in {p.relative_to(LANE_DIR)}")
-    return {"files_scanned": scanned, "clean": True}
+    return {"files_scanned": all_scanned, "text_files_scanned": text_scanned, "clean": True}
 
 
 def check_k4a_ast_zero_import() -> dict[str, Any]:

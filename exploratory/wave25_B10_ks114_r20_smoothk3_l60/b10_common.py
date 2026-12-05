@@ -19,7 +19,12 @@ from scipy.spatial import ConvexHull
 import sympy as sp
 
 LANE_DIR = Path(__file__).resolve().parent
-SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+SCRATCH_ROOT = Path(
+    os.environ.get(
+        "WAVE25_SCRATCH_ROOT",
+        str(Path.home() / ".local/share/openresearch/files/scratch-db17dab4"),
+    )
+)
 GATE_PATH = LANE_DIR / "design_gate.json"
 VERDICT_PATH = LANE_DIR / "verdict.py"
 TEST_GATE_PATH = LANE_DIR / "test_gate.py"
@@ -73,7 +78,8 @@ def resolve_lean_bin(expected_version: str = EXPECTED_LEAN_VERSION) -> tuple[str
         if proc.returncode != 0:
             errors.append(f"{cand}: rc={proc.returncode} stderr={proc.stderr.strip()!r}")
             continue
-        if not re.search(rf"\bversion\s+{re.escape(expected_version)}\b", ver_str):
+        m_ver = re.search(r"\(version\s+([^,\s)]+)", ver_str)
+        if not m_ver or m_ver.group(1) != expected_version:
             errors.append(f"{cand}: version mismatch (expected {expected_version}, got {ver_str!r})")
             continue
         return cand, ver_str
