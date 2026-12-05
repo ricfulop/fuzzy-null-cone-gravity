@@ -143,14 +143,17 @@
    "title": "E2 LG residual sign at certify_ex2_allspin.py:1176 (lin - qv*Qv with stored -Q)"
   },
   {
-   "detail": "Rebuild + --check pass with certified_C_J1_ub = 0.1, K_tot_ub = 0, the K4_and_growth record removed, or B_cut 500 -> 501; the handoff records no K_tot. The grade can falsely pass.",
+   "detail": "Rebuild + --check pass with certified_C_J1_ub = 0.1, K_tot_ub = 0, the K4_and_growth record removed, or B_cut 500 -> 501 or 1000 (gap over the [18,500] finite band), pi/2 T2.x0_ig1 1/10 -> 1/5 or deleted, or L_cut 199 / true (spin 200 uncovered); the handoff records no K_tot. The grade can falsely pass on mutated coverage claims (no positivity counterexample at the archived partition).",
    "evidence": [
     "p5a_results.json",
     "p5b_results.json",
     "#5419",
     "#5426",
     "#5430",
-    "#5440"
+    "#5440",
+    "#5447",
+    "#5456",
+    "#5462"
    ],
    "id": "F03",
    "probe": "P5",
@@ -267,13 +270,16 @@
    "evidence": [
     "#5359",
     "#5363",
-    "#5391"
+    "#5391",
+    "#5448",
+    "#5458",
+    "#5467"
    ],
    "id": "I06",
    "probe": "P4",
    "severity": "INFO",
    "status": "NOTE",
-   "title": "Audit-supported stronger candidates (not target claims): b_HMRV >= 3.74e25 / 3.808e25 at H0/m_e"
+   "title": "Audit-supported stronger candidates (not target claims): b_HMRV >= 3.74e25 / 3.808e25 at H0/m_e; peer finite-spin K1 obstructions bracket the sufficient pi-ray cutoffs from above at b_tilde 3.8136e25 / 3,527,000 / 7,599 (gap <= 0.15%)"
   }
  ],
  "link1_pass_claimed": false,

@@ -73,8 +73,10 @@ LEDGER = [
     {"id": "F03", "severity": "MAJOR", "probe": "P5", "status": "OPEN",
      "title": "Verdict grades T3 from E2 booleans without replaying or binding the remainder evidence",
      "detail": "Rebuild + --check pass with certified_C_J1_ub = 0.1, K_tot_ub = 0, the K4_and_growth record removed, or "
-               "B_cut 500 -> 501; the handoff records no K_tot. The grade can falsely pass.",
-     "evidence": ["p5a_results.json", "p5b_results.json", "#5419", "#5426", "#5430", "#5440"]},
+               "B_cut 500 -> 501 or 1000 (gap over the [18,500] finite band), pi/2 T2.x0_ig1 1/10 -> 1/5 or deleted, or "
+               "L_cut 199 / true (spin 200 uncovered); the handoff records no K_tot. The grade can falsely pass on mutated "
+               "coverage claims (no positivity counterexample at the archived partition).",
+     "evidence": ["p5a_results.json", "p5b_results.json", "#5419", "#5426", "#5430", "#5440", "#5447", "#5456", "#5462"]},
     {"id": "F04", "severity": "MINOR", "probe": "P4", "status": "OPEN",
      "title": "report.md:74 rounds lower bounds up",
      "detail": "b_HMRV_max >= 3.649e25 printed; computed lower bound 3.648739e25 (pi). pi/2 7.124e25 vs 7.123571e25.",
@@ -108,8 +110,10 @@ LEDGER = [
      "title": "Audit self-corrections: tail bound a_k < 4/pi^(2k) (not 2/pi^(2k), #5090); pi b^3 C_inf reported 1.83; "
               "p3e2e float max should be exported outward if reused (#5319)", "evidence": ["#5124", "#5157", "#4875"]},
     {"id": "I06", "severity": "INFO", "probe": "P4", "status": "NOTE",
-     "title": "Audit-supported stronger candidates (not target claims): b_HMRV >= 3.74e25 / 3.808e25 at H0/m_e",
-     "evidence": ["#5359", "#5363", "#5391"]},
+     "title": "Audit-supported stronger candidates (not target claims): b_HMRV >= 3.74e25 / 3.808e25 at H0/m_e; "
+              "peer finite-spin K1 obstructions bracket the sufficient pi-ray cutoffs from above at b_tilde 3.8136e25 / "
+              "3,527,000 / 7,599 (gap <= 0.15%)",
+     "evidence": ["#5359", "#5363", "#5391", "#5448", "#5458", "#5467"]},
 ]
 
 
