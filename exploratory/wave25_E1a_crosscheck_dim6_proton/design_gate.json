@@ -1,19 +1,28 @@
 {
   "schema": "wave25-e1a-crosscheck-design-gate-v2",
-  "revision": 2,
-  "status": "FROZEN_BEFORE_REVISION_2_OUTPUTS",
+  "revision": 3,
+  "status": "FROZEN_BEFORE_REVISION_3_OUTPUTS",
   "supersedes": {
-    "revision": 1,
-    "sha256": "1246a587e38ffa0f84c0dea467e27e9e70be427fa1046153ede7f83bfadac28a",
-    "committed_with_outputs_in": "47b5574",
-    "note": "Revision 1 and its outputs were committed together, so its pre-generation freeze cannot be shown from git history. Revision 2 is committed alone, before any revision-2 output is generated. Every numeric input is unchanged."
+    "revision": 2,
+    "sha256": "01f113d92d3436898146e0eda7f19cecbf59e6f7a2d9a41afc4bb023b670dcf5",
+    "committed_with_outputs_in": "bdf821b",
+    "note": "Revision 2 was committed alone at 22e07c1, before any revision-2 output; its outputs are at bdf821b (run f514316c). Revision 3 changes labels and scope text only: every numeric input is unchanged. Revision 3 is committed alone, before any revision-3 output is generated."
   },
-  "revision_reason": "Review of run 89f9cfd2 (board #204): freeze provenance, whole-handoff replay and the triple label. Builder policy v1.1 (commit 3a04690, board #217): no universal normalization, exposure-labelled bounds, conditional scale gain.",
+  "earlier_revisions": [
+    {
+      "revision": 1,
+      "sha256": "1246a587e38ffa0f84c0dea467e27e9e70be427fa1046153ede7f83bfadac28a",
+      "committed_with_outputs_in": "47b5574",
+      "note": "Revision 1 and its outputs were committed together, so its pre-generation freeze cannot be shown from git history."
+    }
+  ],
+  "revision_reason": "Revision 2 review (board #204 and #217) is superseded by these findings. Board #471 (krypton): arXiv:2203.02029v2 states no confidence level for its 20-year Hyper-K reach (full text read 2026-12-04), so the 90% CL statement does not cover it. survival_class accepted NaN, inf and negative lifetimes (reproduced 2026-12-04). Builder policy v1.1 (commit 3a04690) is unchanged.",
   "lane": "Lane E1a cross-check: independent verifier of the dimension-6 p -> e+ pi0 corridor (builder: swift-cobalt). It checks derivations. It does not validate the builder's corridor or the sourced numbers.",
   "question": "Under the physical dimension-6 scaling tau/B proportional to M_X^4 alpha_G^-2, which one-loop unification anchors change survival class relative to the inverted Pillar 4 form tau proportional to (38/alpha_G^-1)^2, and how does each class depend on the normalization?",
   "scope": {
     "channel": "p -> e+ pi0",
-    "channel_convention": "tau/B = partial lifetime 1/Gamma(p -> e+ pi0); bounds at 90% CL",
+    "channel_convention": "tau/B = partial lifetime 1/Gamma(p -> e+ pi0); bounds at 90% CL for the Super-K lower bound and the 10-year Hyper-K candidate. The 20-year Hyper-K reach states no confidence level and is excluded from this statement.",
+    "classification_scope": "point predictions only. Closed prediction intervals and any threshold-straddling state are not covered by this revision.",
     "operator": "dimension-6 gauge-boson (X,Y) exchange at tree level",
     "excluded": [
       "dimension-5 triplet exchange",
@@ -29,21 +38,22 @@
       "role": "lower bound on tau/B(p -> e+ pi0), 90% CL",
       "exposure": "450 kton-years, Super-Kamiokande I-IV (enlarged fiducial volume)",
       "source": "Super-Kamiokande, arXiv:2010.16098, Phys. Rev. D 102 (2020) 112011",
-      "status": "value taken from a search excerpt on 2026-12-04; re-reading the paper is still pending"
+      "status": "value matches primary text (calcite, board #240; krypton, board #471): 2.4e34 yr at 90% CL for 450 kton-years. Channel, CL and exposure are restated in this gate."
     },
     "tau_hyperK_10yr_candidate_yr": {
       "value": 7.8e34,
       "role": "projected 90% CL sensitivity for p -> e+ pi0, single detector",
       "exposure": "1.9 Mton-years, one tank, 10 years",
-      "source": "attributed to the Hyper-Kamiokande design report arXiv:1805.04163; the 10-year run time follows the Fig. 149 caption as read by the source-check lane (board #255)",
-      "status": "value and run time attributed, not re-read by this lane; not yet checked by the source-check lane as of board #242"
+      "source": "Hyper-Kamiokande design report arXiv:1805.04163 (Table XLVIII; Fig. 149 caption for the 10-year run time)",
+      "status": "value matches primary text (calcite, board #240 and #255; krypton, board #471): 7.8e34 yr at 90% CL for 1.9 Mton-years over 10 years. Channel, CL and exposure are restated in this gate."
     },
     "tau_hyperK_20yr_snowmass_yr": {
       "value": 1.0e35,
-      "role": "projected reach for p -> e+ pi0",
-      "exposure": "3.8 Mton-years over 20 years (builder label; the excerpt does not state its exposure)",
-      "source": "Snowmass white paper arXiv:2203.02029, as excerpted; attribution from builder gate v1.1 (commit 3a04690)",
-      "status": "20-year projection, not 10-year; the Pillar 4 label '~10 yr' for 1e35 yr is therefore wrong; exposure check pending"
+      "role": "projected reach for p -> e+ pi0; confidence level not stated",
+      "exposure": "3.8 Mton-year over a period of 20 years of operation (arXiv:2203.02029v2 abstract)",
+      "confidence_level": "not stated. Section II, footer p. 3, gives 10^35 yr with no confidence level; the figure it cites (Itow, PoS ICRC2021 1192) is an image that was not read.",
+      "source": "Snowmass white paper arXiv:2203.02029v2, section II (full text read 2026-12-04); attribution from builder gate v1.1 (commit 3a04690)",
+      "status": "20-year projection, not 10-year: the Pillar 4 label '~10 yr' for 1e35 yr is wrong. Exposure matches the abstract; the confidence level is unstated, so this reach is not like-for-like with the 90% CL bounds and its scale gain is a reference only."
     },
     "tau_ref": {
       "value": 1.0e35,
@@ -98,11 +108,12 @@
     "one-loop meeting scale and alpha_G^-1 at each pairwise anchor",
     "third-coupling mismatch at each anchor, in alpha^-1 units",
     "sign of the alpha_G exponent under each scaling form (physical alpha_G^-2, Pillar 4 alpha_G^+2)",
-    "scale gain at fixed alpha_G^-1: (tau_HK / tau_SK)^(1/4) for the 10-year and 20-year projections"
+    "scale gain at fixed alpha_G^-1: (tau_HK / tau_SK)^(1/4) for the 10-year projection; for the 20-year projection a reference only, since its confidence level is unstated"
   ],
   "scale_gain_reference": {
     "hyperk_10yr_over_superK": 1.3426748071413253,
     "hyperk_20yr_over_superK": 1.4287202148493998,
+    "comparability": "hyperk_20yr_over_superK compares a 20-year reach with no stated confidence level against the 90% CL Super-K bound: not like-for-like; reported for reproduction only",
     "source": "builder gate v1.1 (commit 3a04690), conditional_scale_gain; checked here by independent computation"
   },
   "decision_rules": {
@@ -132,6 +143,8 @@
     "If the physical and inverted scalings agree on every anchor class, the scaling finding has no verdict impact; it is still recorded.",
     "If an input cannot be traced to a source, its verdict is reported as HOLD and never as PASS.",
     "If an anchor is reported as an exact triple meeting or a GUT result, this lane rejects the claim.",
-    "If an absolute partial lifetime is reported without its tau_ref condition, this lane rejects the claim."
+    "If an absolute partial lifetime is reported without its tau_ref condition, this lane rejects the claim.",
+    "If the 20-year Hyper-K reach is compared with a 90% CL bound as if like-for-like, this lane rejects the comparison.",
+    "If a lifetime is non-finite or non-positive, this lane rejects the input instead of classifying it."
   ]
 }
