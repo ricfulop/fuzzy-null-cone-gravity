@@ -1,0 +1,142 @@
+{
+  "schema_version": "wave25_c1b_design_gate_v1",
+  "lane_id": "wave25_C1b_nontoric_z2_bisection_atlas",
+  "title": "Wave 25 Link 3(c) Core Target 2: Smooth Non-Toric Genus-One F-Theory Z2-Bisection (tau_{4,1}) Global-Base Escape Atlas",
+  "owner": "@prism",
+  "date_frozen": "2026-12-05",
+  "branch": "research/wave25-C1b-nontoric-z2-bisection-atlas",
+  "base_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "quarantined_commits_must_not_be_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "compute_policy": {
+    "remote_spend_usd_cap": 0,
+    "tracked_runs_cap": 0,
+    "local_threads_cap": 1,
+    "nice_level": 19,
+    "zero_edits_to_papers": true,
+    "zero_edits_to_frozen_b1c": true
+  },
+  "upstream_pins": {
+    "origin_main": {
+      "commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4"
+    },
+    "b1c_frozen_sibling": {
+      "branch": "research/wave25-B1c-high-L-ks-screen",
+      "commit": "8509785ab9b1ae1df4d20b259e94ad045a0de080"
+    },
+    "xc1_p4_global_base_audit": {
+      "branch": "research/wave25-XC1-P4-global-base-audit",
+      "commit": "dffb2de0a2260cfef2ea6de9ce90de99d09630a3",
+      "results_json_sha256": "66d3667d59e50a8081dfd5a9609251ead55aa124000973f79b3180f439da25d2",
+      "results_json_bytes": 32852,
+      "handoff_json_sha256": "58b25c181d9d6fc65f5d0ff2c63ef3b265223ba89e460e0972e5e4559e7a688f",
+      "handoff_json_bytes": 2762
+    },
+    "xc1_z2_bisection_audit": {
+      "branch": "research/wave25-XC1-z2-bisection-audit",
+      "commit": "cb517c5159f4e285fa155e69706a8ae3df0096c5",
+      "handoff_json_sha256": "9b5838096f61a4c7d9da512ced125d15ffc645308694f7109985aa07bca3fd99",
+      "handoff_json_bytes": 4356
+    }
+  },
+  "benchmark_b1_expected": {
+    "base_name": "B1_Bl_Gamma4_Bl_p_P3",
+    "kbar_cubed": 38,
+    "chi_y4": 3294,
+    "chi_y4_over_24": "549/4",
+    "vertical_transversal_rank": 2,
+    "fulton_node_excess_deg": -2,
+    "i6_node_pairing": "-6/5",
+    "a_c1_squared": "36/5",
+    "det_k3": "20214/125",
+    "g4_sq_alg": "2340/1123",
+    "n_d3_without_hypercharge": "611847/4492",
+    "obstruction_prime": 1123,
+    "b2_fixed_component_present": true,
+    "b1_n_e6": 6,
+    "b1_n_so12": 10,
+    "b1_n_su7": 64
+  },
+  "h11_eq_1_nogo_control": {
+    "requires_c4_effective": true,
+    "requires_flat_fiber_S_Kbar_b2_zero": true,
+    "expected_feasible_count": 0
+  },
+  "atlas_families_preregistered": {
+    "family_A": {
+      "description": "Smooth non-toric curve blow-ups Bl_{tilde Gamma} Bl_p P^3 with S = tilde{E}_p = dP_m, b2 = a*H (b2.S = 0)",
+      "h11_base": 3,
+      "m_range": [2, 3, 4, 5, 6],
+      "d_range": [2, 3, 4, 5, 6],
+      "genus_tilde_range": [0, 1, 2],
+      "b2_H_coeff_range": [1, 2]
+    },
+    "family_B": {
+      "description": "Smooth non-toric curve blow-ups Bl_{tilde Gamma} Bl_p Q_3 (quadric 3-fold, index 3, H^3=2) with S = tilde{E}_p = dP_m, b2 = a*H",
+      "h11_base": 3,
+      "m_range": [2, 3, 4, 5, 6],
+      "d_range": [2, 3, 4, 5, 6],
+      "genus_tilde_range": [0, 1, 2],
+      "b2_H_coeff_range": [1, 2]
+    },
+    "family_C": {
+      "description": "Smooth non-toric del Pezzo 3-fold blow-ups Bl_{tilde Gamma} Bl_p V_k (k in {3,4,5}, index 2, H^3=k) with S = tilde{E}_p = dP_m, b2 = a*H",
+      "h11_base": 3,
+      "vk_degree_list": [3, 4, 5],
+      "m_range": [2, 3, 4, 5, 6],
+      "d_range": [2, 3, 4, 5, 6],
+      "genus_tilde_range": [0, 1],
+      "b2_H_coeff_range": [1]
+    },
+    "family_D": {
+      "description": "Smooth non-toric h^{1,1}(B)=4 bases: (D1) Bl_{tilde Gamma} Bl_p (P^1 x P^2) and (D2) Bl_{tilde Gamma2} Bl_{tilde Gamma1} Bl_p P^3 (disjoint curves, vertical rank >= 3 test)",
+      "h11_base": 4,
+      "d1_bidegree_max": 3,
+      "d1_m_range": [2, 3, 4],
+      "d2_curve_deg_range": [1, 2, 3, 4],
+      "d2_m_pair_sum_range": [2, 3, 4, 5]
+    }
+  },
+  "acceptance_criteria": {
+    "task_F1": {
+      "description": "Exact benchmark reproduction of B1 (chi=3294, det_K3=20214/125, n_D3=611847/4492), exact universal symbolic chi(Y4) & c2(Y4) polynomial in (Kbar_B, S, b2, c2_B), and h^{1,1}(B)=1 no-go proof",
+      "zero_residual_required": true
+    },
+    "task_F2": {
+      "description": "Exact geometric, base-locus, flatness, split-Higgs I6, Yukawa (n_E6 >= 1 on C1, n_SO12 >= 1 on C2), and ker(iota_*) hypercharge (-2)-class screen across all four preregistered Families A-D",
+      "requires_smooth_nontoric_base": true,
+      "requires_flat_fiber_no_b1_b2_S": true,
+      "requires_zero_forced_fixed_components": true,
+      "requires_ker_iota_star_minus2_class": true
+    },
+    "task_F3": {
+      "description": "Exact Q/Z shifted-quantization parity check (c2(Y4)*D_a*D_b mod 2), transversal vertical + A(C1) + hypercharge Gram/Fulton-excess solve for chi(10)=3, chi_H(C1)=chi_H(C2)=0, and exact D3 tadpole n_D3 = chi(Y4)/24 - G4^2/2 integrality & positivity audit",
+      "requires_exact_qq_arithmetic": true,
+      "requires_gram_posdef_hodge_riemann": true,
+      "escape_requires_integral_nonneg_n_d3": true,
+      "escape_requires_shifted_quantization_consistent": true
+    },
+    "task_F4": {
+      "description": "Pure-Init Lean 4.36.0 certification (>= 24 theorems, 0 Classical.choice, 0 warnings/sorry/native_decide, >= 10 live mutations rejected), zero-import stdlib cross-check, 300-dpi Arial-only figure, exhaustive leaf-tamper reproduce.py --check, and byte-identical mirror",
+      "min_lean_theorems": 24,
+      "max_classical_choice_axioms": 0,
+      "min_live_mutations_rejected": 10
+    }
+  },
+  "verdict_enum": [
+    "C1B_ESCAPE_CANDIDATE_FOUND",
+    "C1B_PARTIAL_ESCAPE_BASE_LOCUS_ONLY",
+    "C1B_OBSTRUCTED_SCOPED",
+    "C1B_BENCHMARK_MISMATCH",
+    "C1B_INCOMPLETE_OR_FAILED"
+  ],
+  "scope_locks": {
+    "link3_full_pass_claimed": false,
+    "link4_day0_pass_claimed": false,
+    "gate_5_credit": "OPEN",
+    "moduli_stabilization_claimed": false
+  }
+}
