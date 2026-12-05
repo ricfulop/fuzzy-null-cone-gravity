@@ -134,8 +134,9 @@ The bound is g2 M^2 MP^2 >= -[c1 log(M/m_IR) + 42 - 91 c1/30], with c1 = 28.01, 
 | allowed negativity (units 1/(M^2 MP^2)) | 2443.40 | 2462.81 |
 | g2_SM lower bound (same units) | 2.950e38 | 1.180e39 |
 | C_plus_SM inside | yes | yes |
-| C_reverse_SM excluded | yes | yes |
-| k* (largest excluded-sign scaling allowed) | 8.25e-36 | 2.08e-36 |
+| C_reverse_SM excluded (tested with g2_SM lower, D31) | yes | yes |
+| k* = allowed negativity / g2_SM lower (conservative, D31) | 8.282e-36 | 2.087e-36 |
+| k* with g2_SM total (informational) | 8.251e-36 | 2.079e-36 |
 
 How the lower bound is built:
 - It takes only the electron g2 and multiplies it by (1 - 1.86e-3), the widest hadronic shift from @lumen A4b M2.
@@ -186,6 +187,8 @@ No PASS credit: the HMRV fig. 5 boundary is uncertified SDPB output.
 | D25 | MAJOR (own, fixed; @pumice #2402) | f63a93a5 promotion accepted corrupted R_low counts and a relabelled G2 rung; now bound to frozen 101/199 counts and c1 = 28.01, G1c consistency required |
 | XA1G-m2 | MINOR (@cobalt, fixed D29) | M_W and the W beta 1/240 were literals; now bound to pinned inputs (w_sector_v1 mass_gev; A4b M1 f10e255 blob ef05a7da) with exact cross-checks |
 | D30 | MINOR (own, fixed; @pumice #2552) | Promotion ignored the R_low summary header; now requires L = 200 in both and Ig2 K_remainder = 60 |
+| XA1G-m1 | MINOR (@cobalt, fixed D31) | k*, C_reverse and C_scaled used g2_SM total (+0.37%); now g2_SM lower, total kept as informational and in the handoff |
+| XA1G-m3 | MINOR (@cobalt, fixed D25 + D31) | build_handoff bypasses: R_V0 literal True, G2_discriminates_sign unchecked, truthy non-bool flags and NaN accepted; now R_V0 = G0a, exact `is True` checks, int counts, strict loader on every result file |
 | D24 | MINOR (own, fixed) | c014b483 spelled the banned token in g1_rlow_extend.py's run-view marker; now built at runtime |
 
 ## Reproduce and test
@@ -196,7 +199,7 @@ PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project --with python-flint==0.
     --with pytest python -m pytest -p no:cacheprovider -W error -q test_a1loop.py
 ```
 
-`test_a1loop.py`: 69 tests, 0 skipped. They cover:
+`test_a1loop.py`: 79 tests, 0 skipped. They cover:
 - Headline numbers, plus independent recomputation of C_inf at b = 296.0625 for c1 = 28.0033 and 28.01.
 - Mutation tests:
   - c1 = 27.5 gives C_inf(1000) < 0.

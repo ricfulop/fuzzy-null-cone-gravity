@@ -117,10 +117,12 @@ def compute():
             "g2_SM_lower_units_1_over_M2MP2": g2n,
             "g2_SM_total_units_1_over_M2MP2": g2_total * M**2 * MP**2,
             "C_plus_SM_inside": g2n >= -neg,
-            "C_reverse_SM_excluded": -g2_total * M**2 * MP**2 < -neg,
+            # D31 (cobalt XA1G-m1): reverse-sign exclusion, k_star and C_scaled use the conservative g2_SM_lower
+            "C_reverse_SM_excluded": -g2n < -neg,
             "C_origin_inside": 0 >= -neg,
-            "k_star": neg / (g2_total * M**2 * MP**2),
-            "C_scaled": {str(k): (-k * g2_total * M**2 * MP**2 < -neg) for k in (1e-30, 1e-33, 1e-35, 1e-36, 1e-38)},
+            "k_star": neg / g2n,
+            "k_star_total_informational": neg / (g2_total * M**2 * MP**2),
+            "C_scaled": {str(k): (-k * g2n < -neg) for k in (1e-30, 1e-33, 1e-35, 1e-36, 1e-38)},
         }
     res["G2_pass_primary"] = bool(res["M_eq_me_primary"]["C_plus_SM_inside"])
     res["G2_discriminates_sign"] = bool(res["M_eq_me_primary"]["C_reverse_SM_excluded"])

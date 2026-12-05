@@ -81,7 +81,10 @@ def test_g2_g3_recomputes_and_headlines():
     p = stored["M_eq_me_primary"]
     assert math.isclose(p["allowed_negativity_units_1_over_M2MP2"], 2443.398, rel_tol=1e-6)
     assert math.isclose(p["g2_SM_lower_units_1_over_M2MP2"], 2.95026e38, rel_tol=1e-5)
-    assert math.isclose(p["k_star"], 8.2512e-36, rel_tol=1e-4)
+    assert math.isclose(p["k_star"], 8.2820e-36, rel_tol=1e-4)  # D31: conservative (g2_SM_lower)
+    assert math.isclose(p["k_star_total_informational"], 8.2512e-36, rel_tol=1e-4)
+    assert p["k_star"] == p["allowed_negativity_units_1_over_M2MP2"] / p["g2_SM_lower_units_1_over_M2MP2"]
+    assert p["k_star"] > p["k_star_total_informational"]
     assert stored["G2_pass_primary"] and stored["G2_discriminates_sign"]
     assert p["C_scaled"] == {"1e-30": True, "1e-33": True, "1e-35": True, "1e-36": False, "1e-38": False}
     assert math.isclose(stored["G3"]["beta_SM_fermions_plus_W_GeV-2"], -26.6534, rel_tol=1e-5)
@@ -292,7 +295,8 @@ def _patched_json(monkeypatch, name, mutate):
 
     def fake_loads(txt, *a, **k):
         d = real(txt, *a, **k)
-        if isinstance(txt, str) and txt == (HERE / name).read_text():
+        if (isinstance(txt, str) and txt == (HERE / name).read_text()) or (
+                isinstance(txt, bytes) and txt == (HERE / name).read_bytes()):
             d = mutate(copy.deepcopy(d))
         return d
     monkeypatch.setattr(reproduce.json, "loads", fake_loads)
@@ -334,8 +338,8 @@ def test_relabelled_g2_rung_fails(monkeypatch):
         d["c1_star"] = "281/10"
         return d
     real = json.loads
-    txt1 = (HERE / "g1_ig1_results_L200.json").read_text()
-    txt2 = (HERE / "g2_g3_results.json").read_text()
+    txt1 = (HERE / "g1_ig1_results_L200.json").read_bytes()
+    txt2 = (HERE / "g2_g3_results.json").read_bytes()
 
     def fake(txt, *a, **k):
         d = real(txt, *a, **k)
@@ -416,6 +420,57 @@ def test_mutation_w_coefficient_mismatch_raises(monkeypatch, path, value):
     monkeypatch.setattr(g2_g3_sm, "load_pinned", bad)
     with pytest.raises(ValueError, match="W input cross-check failed"):
         g2_g3_sm.compute()
+
+
+# ---------------------------------------------------------------- build_handoff bypasses (cobalt XA1G-m3, D31)
+def _with(monkeypatch, name, mutate):
+    _patched_json(monkeypatch, name, mutate)
+    return reproduce.build_handoff()
+
+
+def test_g0a_false_kills_r_v0_and_promotion(monkeypatch):
+    h = _with(monkeypatch, "g0_results.json", lambda d: {**d, "G0a_pass": False})
+    assert all(h["G1_per_c1"][c]["R_V0"] is False for c in LADDER) and h["G0_all_pass"] is False
+    assert all(h["G1_per_c1"][c]["G1_grade"] in ("OPEN", "FAIL") for c in LADDER) and h["G2"]["grade"] == "FAIL"
+
+
+def test_sign_discrimination_false_fails_g2(monkeypatch):
+    h = _with(monkeypatch, "g2_g3_results.json", lambda d: {**d, "G2_discriminates_sign": False})
+    assert h["G1_per_c1"]["28.01"]["G1_grade"] == "CERTIFIED" and h["G2"]["grade"] == "FAIL"
+
+
+@pytest.mark.parametrize("value", ["false", "true", 1, None])
+def test_truthy_non_bool_rejected(monkeypatch, value):
+    def m(d):
+        for r in d["results"]:
+            if r["c1"] == "28.01":
+                r["certified"] = value
+        return d
+    h = _with(monkeypatch, "cinf_cert_results.json", m)
+    assert h["G1_per_c1"]["28.01"]["G1_grade"] == "OPEN" and h["G2"]["grade"] == "FAIL"
+
+
+@pytest.mark.parametrize("value", ["true", 1])
+def test_truthy_g2_pass_flag_rejected(monkeypatch, value):
+    h = _with(monkeypatch, "g2_g3_results.json", lambda d: {**d, "G2_pass_primary": value})
+    assert h["G2"]["grade"] == "FAIL"
+
+
+def test_float_count_rejected(monkeypatch):
+    def m(d):
+        d["ladder"]["28.01"]["n_spins"] = d["ladder"]["28.01"]["n_certified_positive"] = 101.0
+        return d
+    assert _with(monkeypatch, "g1_ig1_results_L200.json", m)["G1_per_c1"]["28.01"]["G1_grade"] == "OPEN"
+
+
+def test_nan_in_results_file_rejected(monkeypatch):
+    real = reproduce._strict
+
+    def nan(b, name):
+        return real(b.replace(b'"G0a_pass": true', b'"G0a_pass": NaN') if name == "g0_results.json" else b, name)
+    monkeypatch.setattr(reproduce, "_strict", nan)
+    with pytest.raises(ValueError, match="non-RFC-8259"):
+        reproduce.build_handoff()
 
 
 def test_handoff_input_shas_match_pins():

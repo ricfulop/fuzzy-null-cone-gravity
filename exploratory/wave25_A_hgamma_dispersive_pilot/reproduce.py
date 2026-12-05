@@ -145,12 +145,11 @@ def g1c_import(g2):
 
 
 def build_handoff():
-    g0 = json.loads((HERE / "g0_results.json").read_text())
-    i1 = json.loads((HERE / "g1_ig1_results_L200.json").read_text())
-    i2 = json.loads((HERE / "g1_ig2_results_L200.json").read_text())
-    ci = json.loads((HERE / "cinf_cert_results.json").read_text())
-    la = json.loads((HERE / "tail_lemma_a.json").read_text())
-    g2 = json.loads((HERE / "g2_g3_results.json").read_text())
+    # D31 (cobalt XA1G-m3): every result file goes through the strict loader (no NaN/Infinity, no duplicates)
+    g0, i1, i2, ci, la, g2 = (_strict((HERE / n).read_bytes(), n) for n in (
+        "g0_results.json", "g1_ig1_results_L200.json", "g1_ig2_results_L200.json", "cinf_cert_results.json",
+        "tail_lemma_a.json", "g2_g3_results.json"))
+    r_v0 = g0["G0a_pass"] is True  # gate: R_V0 = M^4/m^4 x G0a, computed, never a literal (D31)
     ladder = ["28.0033", "28.01", "28.1", "29", "30"]
     cinf = {r["c1"]: r for r in ci["results"]}
     prov = rtail_provenance()
@@ -160,20 +159,20 @@ def build_handoff():
               and type(i2.get("K_remainder")) is int and i2["K_remainder"] == RLOW_IG2_K)
     for s in ladder:
         # D25 (pumice #2402): require the frozen L = 200 counts, not just "all certified"
-        rlow = hdr_ok and (i1["ladder"][s]["n_spins"] == i1["ladder"][s]["n_certified_positive"] == RLOW_COUNTS["Ig1"]
-                and i2["ladder"][s]["n_spins"] == i2["ladder"][s]["n_certified_positive"] == RLOW_COUNTS["Ig2"])
-        linf = bool(cinf[s]["certified"])
+        rlow = hdr_ok and all(type(f["ladder"][s][k]) is int and f["ladder"][s][k] == RLOW_COUNTS[lab]
+                              for f, lab in ((i1, "Ig1"), (i2, "Ig2")) for k in ("n_spins", "n_certified_positive"))
+        linf = cinf[s]["certified"] is True  # D31: a truthy string such as "false" is not True
         linf_neg = cinf[s]["mid"]["status"] == "NEGATIVE" or cinf[s]["low"]["status"] == "NEGATIVE"
         rtail_rigorous = all(Fraction(s) in p["_rungs"] for p in prov.values())  # D23: both audited routes
         if linf_neg:
             grade = "FAIL"
-        elif rlow and linf and rtail_rigorous:
+        elif r_v0 and rlow and linf and rtail_rigorous:
             grade = "CERTIFIED"
-        elif rlow and linf:
+        elif r_v0 and rlow and linf:
             grade = "CERTIFIED-FINITE"
         else:
             grade = "OPEN"
-        per_c1[s] = {"R_V0": True, "R_low_l_le_200_exact": rlow, "l_infinity_limit_certified": linf,
+        per_c1[s] = {"R_V0": r_v0, "R_low_l_le_200_exact": rlow, "l_infinity_limit_certified": linf,
                      "l_infinity_negative_certified": linf_neg, "R_tail_finite_l_gt_200_rigorous": rtail_rigorous,
                      "G1_grade": grade}
     c1_star = next((s for s in ladder if per_c1[s]["G1_grade"] in ("CERTIFIED", "CERTIFIED-FINITE")), None)
@@ -183,7 +182,9 @@ def build_handoff():
     g1c = g1c_import(g2)
     # D25 (pumice #2402): G2 is bound to the frozen rung 28.01 (#1596), independent of the recomputed c1_star,
     # and PASS requires the G1c import to agree with the G2 inputs.
-    if not (g2["G2_pass_primary"] and g2_c1 == G2_FROZEN_C1 and g1c["consistent_with_G2_inputs"]):
+    # D31 (cobalt XA1G-m3): PASS also needs the sign-discrimination control, with exact booleans
+    if not (g2["G2_pass_primary"] is True and g2["G2_discriminates_sign"] is True and g2_c1 == G2_FROZEN_C1
+            and g1c["consistent_with_G2_inputs"] is True):
         g2_grade = "FAIL"
     elif g2_grade_c1 == "CERTIFIED":
         g2_grade = "PASS"
@@ -195,18 +196,20 @@ def build_handoff():
         "schema": "wave25_A1_loop_handoff_v1",
         "lane": "Wave 25 lane A1-loop (Link 1): HMRV Example-1 IR-regulated functional, SM positive control",
         "design_gate_sha256": sha("design_gate.json"),
-        "G0_all_pass": bool(g0["G0a_pass"] and g0["G0b_pass"] and g0["G0c_pass"] and g0["G0d_pass"]),
+        "G0_all_pass": all(g0[k] is True for k in ("G0a_pass", "G0b_pass", "G0c_pass", "G0d_pass")),
         "G1_per_c1": per_c1,
         "c1_star": c1_star,
         "hmrv_delta_0p0033_refuted": per_c1["28.0033"]["G1_grade"] == "FAIL",
         "c1_28p0033_negative_at_b": cinf["28.0033"]["mid"].get("at"),
-        "tail_lemma_A_all_ladder": all(r["lemma_holds"] for r in la),
+        "tail_lemma_A_all_ladder": all(r["lemma_holds"] is True for r in la),
         "R_tail_provenance": {k: {kk: vv for kk, vv in v.items() if kk != "_rungs"} for k, v in prov.items()},
         "R_tail_routes_agree_28p0033_refuted": all(v["refutes_28p0033"] for v in prov.values()),
         "G2": {"c1_used": g2_c1, "M_GeV": prim["M_GeV"], "log_M_over_mIR": prim["log_M_over_mIR"],
                "allowed_negativity_units_1_over_M2MP2": prim["allowed_negativity_units_1_over_M2MP2"],
                "g2_SM_lower_units_1_over_M2MP2": prim["g2_SM_lower_units_1_over_M2MP2"],
-               "k_star": prim["k_star"], "SM_inside": g2["G2_pass_primary"],
+               "g2_SM_total_units_1_over_M2MP2": prim["g2_SM_total_units_1_over_M2MP2"],
+               "k_star": prim["k_star"], "k_star_total_informational": prim["k_star_total_informational"],
+               "SM_inside": g2["G2_pass_primary"],
                "reverse_SM_excluded": g2["G2_discriminates_sign"],
                "grade": g2_grade, "G1c_import": g1c},
         "G3_beta_SM_GeV-2": g2["G3"]["beta_SM_fermions_plus_W_GeV-2"],
