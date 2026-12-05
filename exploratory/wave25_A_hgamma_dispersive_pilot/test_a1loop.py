@@ -479,6 +479,17 @@ def test_nan_in_results_file_rejected(monkeypatch):
         reproduce.build_handoff()
 
 
+@pytest.mark.parametrize("label,k", [("M_eq_me_primary", 8.2666e-36), ("M_eq_2me_secondary", 2.0831e-36)])
+def test_between_threshold_k_separates_conservative_from_total(label, k):
+    # pumice #2606: between k*_total and k*_lower the total-SM test excludes the reverse sign, the conservative one admits it
+    p = _load("g2_g3_results.json")[label]
+    neg, lo, tot = (p["allowed_negativity_units_1_over_M2MP2"], p["g2_SM_lower_units_1_over_M2MP2"],
+                    p["g2_SM_total_units_1_over_M2MP2"])
+    assert p["k_star_total_informational"] < k < p["k_star"]
+    assert -k * tot < -neg and not (-k * lo < -neg)
+    assert math.isclose(p["k_star"] / p["k_star_total_informational"] - 1, 0.0037284, rel_tol=1e-4)
+
+
 def test_handoff_input_shas_match_pins():
     assert _load("wave25_handoff.json")["inputs_sha256"] == g2_g3_sm.PINS
 
