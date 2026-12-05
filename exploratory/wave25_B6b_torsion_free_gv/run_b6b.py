@@ -222,23 +222,23 @@ def make_figure(results_doc: dict[str, Any], out_dir: pathlib.Path) -> tuple[pat
                 label=cid,
                 zorder=3,
             )
-    # Overlay multi-shell Newton converged points for LP-complete passes
-    ms_pts = [
+    # Overlay multi-shell Newton converged points distinguishing 5-shell LP-complete (11) vs s2-only (2)
+    ms_5sh = [
         r
         for r in records
         if r["chamber_id"] == "KS_74_4_04_alt_15cone"
-        and r["lp_complete_s2"]
+        and r["lp_complete_multi"]
         and r["multi_shell_li2"]["stable_pass"]
     ]
-    if ms_pts:
+    if ms_5sh:
         ax.scatter(
-            [r["multi_shell_li2"]["gs"] for r in ms_pts],
-            [r["multi_shell_li2"]["w0_dkm"] for r in ms_pts],
+            [r["multi_shell_li2"]["gs"] for r in ms_5sh],
+            [r["multi_shell_li2"]["w0_dkm"] for r in ms_5sh],
             facecolors="none",
             edgecolors="#0E6251",
             linewidths=1.2,
             s=85,
-            label=f"Multi-shell Li_2 Newton ({len(ms_pts)} LP-complete)",
+            label=f"Multi-shell Li_2 ({len(ms_5sh)} 5-shell LP-complete)",
             zorder=4,
         )
     ax.axvline(0.25, color="#117A65", linestyle="--", linewidth=1.1)
@@ -377,11 +377,18 @@ def run_all() -> dict[str, Any]:
 
         pass_2sh = sum(1 for r in chamber_recs if r["passes_2shell_weak_gs_small_w0"])
         lp_s2_pass = sum(1 for r in chamber_recs if r["passes_2shell_weak_gs_small_w0"] and r["lp_complete_s2"])
-        ms_pass = sum(
+        ms_s2_pass = sum(
             1
             for r in chamber_recs
             if r["passes_2shell_weak_gs_small_w0"]
             and r["lp_complete_s2"]
+            and r["multi_shell_li2"]["stable_pass"]
+        )
+        ms_5sh_pass = sum(
+            1
+            for r in chamber_recs
+            if r["passes_2shell_weak_gs_small_w0"]
+            and r["lp_complete_multi"]
             and r["multi_shell_li2"]["stable_pass"]
         )
         chamber_summaries[cid] = {
@@ -404,7 +411,8 @@ def run_all() -> dict[str, Any]:
             "opposite_sign_2shell_count": sum(1 for r in chamber_recs if r["opposite_sign_2shell"]),
             "exact_hkty_weak_gs_small_w0_count": pass_2sh,
             "lp_complete_s2_pass_count": lp_s2_pass,
-            "multi_shell_stable_pass_count": ms_pass,
+            "multi_shell_stable_lp_s2_pass_count": ms_s2_pass,
+            "multi_shell_stable_lp_5shell_complete_count": ms_5sh_pass,
             "low_action_nonzero_gv_sample": [
                 {"q": list(q), "n_q": int(v)}
                 for q, v in sorted(nz_gv.items(), key=lambda kv: (sum(kv[0][i] * p_ref[i] for i in range(4)), kv[0]))[:15]
@@ -445,14 +453,21 @@ def run_all() -> dict[str, Any]:
         "verdict_vs_1297_toy": "AMENDED_fiber_sum_cancels_s_eq_1_8_to_3_8_shifts_gs_0.0874_to_0.1610",
     }
 
-    # Aggregate summary counts
+    # Aggregate summary counts (strictly separating 2-shell LP coverage [13] vs full 5-shell LP coverage [11])
     pass_cnt = sum(1 for r in all_records if r["passes_2shell_weak_gs_small_w0"])
     lp_s2_cnt = sum(1 for r in all_records if r["passes_2shell_weak_gs_small_w0"] and r["lp_complete_s2"])
-    lp_ms_cnt = sum(
+    lp_s2_ms_cnt = sum(
         1
         for r in all_records
         if r["passes_2shell_weak_gs_small_w0"]
         and r["lp_complete_s2"]
+        and r["multi_shell_li2"]["stable_pass"]
+    )
+    lp_5sh_ms_cnt = sum(
+        1
+        for r in all_records
+        if r["passes_2shell_weak_gs_small_w0"]
+        and r["lp_complete_multi"]
         and r["multi_shell_li2"]["stable_pass"]
     )
     case_i_fit_cnt = sum(
@@ -475,7 +490,7 @@ def run_all() -> dict[str, Any]:
             "non_integer_gv_count": non_integer_gv_total,
             "exact_hkty_weak_gs_small_w0_count": pass_cnt,
             "lp_complete_pass_count": lp_s2_cnt,
-            "multi_shell_stable_pass_count": lp_ms_cnt,
+            "multi_shell_stable_pass_count": lp_5sh_ms_cnt,
         }
     )
 
@@ -497,7 +512,8 @@ def run_all() -> dict[str, Any]:
             "non_integer_gv_count": non_integer_gv_total,
             "exact_hkty_weak_gs_small_w0_count": pass_cnt,
             "lp_complete_s2_pass_count": lp_s2_cnt,
-            "multi_shell_stable_lp_complete_pass_count": lp_ms_cnt,
+            "multi_shell_stable_lp_s2_pass_count": lp_s2_ms_cnt,
+            "multi_shell_stable_lp_5shell_complete_count": lp_5sh_ms_cnt,
             "case_i_su7xso3_tadpole_compatible_pass_count": case_i_fit_cnt,
             "ks74_28_pass_count": chamber_summaries["KS_74_4_28"]["exact_hkty_weak_gs_small_w0_count"],
             "ks74_04_native_16cone_pass_count": chamber_summaries["KS_74_4_04_native_16cone"]["exact_hkty_weak_gs_small_w0_count"],

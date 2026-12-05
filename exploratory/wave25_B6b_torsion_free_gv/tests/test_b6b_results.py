@@ -67,7 +67,8 @@ def test_exact_hkty_benchmarks_and_chamber_verdicts() -> None:
     assert sc["non_integer_gv_count"] == 0
     assert sc["exact_hkty_weak_gs_small_w0_count"] == 17
     assert sc["lp_complete_s2_pass_count"] == 13
-    assert sc["multi_shell_stable_lp_complete_pass_count"] == 13
+    assert sc["multi_shell_stable_lp_s2_pass_count"] == 13
+    assert sc["multi_shell_stable_lp_5shell_complete_count"] == 11
     assert sc["case_i_su7xso3_tadpole_compatible_pass_count"] == 13
     assert sc["ks74_28_pass_count"] == 0
     assert sc["ks74_04_native_16cone_pass_count"] == 0
@@ -84,6 +85,14 @@ def test_exact_hkty_benchmarks_and_chamber_verdicts() -> None:
     assert sg_vs_du["1/10"]["semigroup_count"] == 2 and sg_vs_du["1/10"]["dual_cone_count"] == 2
     assert sg_vs_du["1/5"]["semigroup_count"] == 4 and sg_vs_du["1/5"]["dual_cone_count"] == 5
     assert sg_vs_du["3/10"]["semigroup_count"] == 8 and sg_vs_du["3/10"]["dual_cone_count"] == 9
+    # Verify @krypton #1801 exact Li_2 multi-cover cancellation on KS_74_4_28#10 (C_{1/5} = -8 + 32/4 = 0 omitted)
+    exp10 = {x["s"]: x["C_li2"] for x in w10["result"]["exp_coeffs_li2"]}
+    assert exp10["1/10"] == "32" and exp10.get("1/5", "0") == "0" and exp10["3/10"] == "3038/9"
+
+    # Verify w[12], w[13] have lp_complete_s2=True and lp_complete_multi=False at frozen S_max=12
+    for idx in (12, 13):
+        rw = next(r for r in res["witness_records"] if r["chamber_id"] == "KS_74_4_04_alt_15cone" and r["witness_index"] == idx)
+        assert rw["lp_complete_s2"] is True and rw["lp_complete_multi"] is False and rw["multi_shell_li2"]["stable_pass"] is True
 
     d2 = dl["KS_74_4_28_2x2_alleven"]["result"]
     assert d2["s1"] == "1/4" and d2["S_s1_exact_gv"] == 32
