@@ -11,3 +11,19 @@ pre-registered D6 configurations.
 - `decisions.tsv`: methodological choices.
 
 Stage A (gates I1, I2) and Stage B (gates I3, I4) are run by `reproduce.py` after the freeze commit.
+
+Result: **SEED-PARTIAL [I3:massless_zero] -> HOLD** (I1 PASS, I2 PASS at P1, I3 FAIL on 15 certified-flat open
+moduli plus 48 uncomputed twisted sectors, I4 NOT_RUN). See `report.md`.
+
+Reproduce (from this folder, local CPU only):
+
+    python3 -B reproduce.py A          # control.json, seed.json, d6_sector.json
+    python3 -B reproduce.py B          # spectrum.json (only after a Stage A PASS)
+    python3 -B reproduce.py assemble   # results.json, wave24_handoff.json
+    python3 -B make_figures.py         # figures/
+    pytest -p no:cacheprovider -W error -v
+
+- `stagea.py`, `stageb.py`, `iwasawa.py`: the Stage A and Stage B computations and the Iwasawa geometry.
+- `handoff.py`: builds and checks `wave24_handoff.json`.
+- `lean/Iwasawa24N.lean`: exact arithmetic (Lean 4.36.0, pure Init).
+- `cpu_ledger.tsv`: every process, including debug, stopped and verification (stage V) runs.

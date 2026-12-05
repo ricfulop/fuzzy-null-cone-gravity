@@ -5,7 +5,10 @@ sha256 1fabb55d0ff21592e55f7c7124a2de367fb93329f2c827b40bbbba5a574c3647): same e
 and load guard; the ledger now also records the job's process CPU seconds and its status.
 """
 import os
+import signal
+import sys
 
+sys.dont_write_bytecode = True
 for _k, _v in (("OMP_NUM_THREADS", "2"), ("OPENBLAS_NUM_THREADS", "2"),
                ("MKL_NUM_THREADS", "2"), ("TORCH_NUM_THREADS", "4"),
                ("ELAN_OFFLINE", "1"), ("PYTHONDONTWRITEBYTECODE", "1")):
@@ -22,12 +25,19 @@ LEDGER_HEADER = ("job\tstage\tstarted_utc\tload_1min_at_check\tload_1min_at_star
                  "\twall_s\tcpu_s\tstatus\n")
 
 
-def load_guard(tag, limit=LOAD_LIMIT, max_wait_s=3600):
-    """Check the 1-minute load inside this process; back off while it is above the limit."""
+class LoadTimeout(Exception):
+    pass
+
+
+def load_guard(tag, limit=LOAD_LIMIT, max_wait_s=6 * 3600):
+    """Check the 1-minute load inside this process; back off while it is above the limit. The job never
+    starts above the limit: after max_wait_s the guard raises LoadTimeout instead of proceeding."""
     waited = 0
     first = os.getloadavg()[0]
     load = first
-    while load > limit and waited < max_wait_s:
+    while load > limit:
+        if waited >= max_wait_s:
+            raise LoadTimeout("%s: 1-minute load %.2f above %.1f after %d s" % (tag, load, limit, waited))
         time.sleep(30)
         waited += 30
         load = os.getloadavg()[0]
@@ -67,21 +77,89 @@ def append_ledger(row):
                 "\t{wall_s}\t{cpu_s}\t{status}\n".format(**row))
 
 
+class _Terminated(Exception):
+    pass
+
+
+def _on_term(signum, frame):
+    raise _Terminated("signal %d" % signum)
+
+
+def append_manual(row):
+    """Record a job that could not record itself (killed before the SIGTERM handler existed)."""
+    append_ledger(row)
+
+
+JOB_CPU_CAP_S = 1800      # 30 core-minutes per job (task budget); the frozen per-job ceiling is 0.5 core-h
+
+
+def _on_prof(signum, frame):
+    raise _Terminated("per-job CPU cap of %d s reached" % JOB_CPU_CAP_S)
+
+
 def run_job(tag, stage, fn, *args, **kwargs):
-    """Run fn in this process after the load guard; record wall and process CPU seconds."""
-    g = load_guard(tag)
+    """Run fn in this process after the load guard; record wall and process CPU seconds.
+    SIGTERM and the per-job CPU timer (ITIMER_PROF, process CPU) are turned into an exception so a stopped
+    job still writes its ledger row. A load-guard timeout is recorded as a job that did not start."""
+    signal.signal(signal.SIGTERM, _on_term)
+    signal.signal(signal.SIGPROF, _on_prof)
+    try:
+        g = load_guard(tag)
+    except (LoadTimeout, _Terminated) as e:
+        append_ledger({"job": tag, "stage": stage, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                       "load_1min_at_check": "NA", "load_1min_at_start": "NA", "waited_s": "NA",
+                       "wall_s": 0, "cpu_s": 0,
+                       "status": "not_started_load" if isinstance(e, LoadTimeout) else "not_started_signal"})
+        raise
     w0, c0 = time.time(), _cpu_now()
     status = "ok"
+    signal.setitimer(signal.ITIMER_PROF, JOB_CPU_CAP_S)
     try:
         out = fn(*args, **kwargs)
+    except _Terminated:
+        status = "terminated"
+        raise
     except Exception:
         status = "error"
         raise
     finally:
-        row = dict(g, stage=stage, wall_s=round(time.time() - w0, 3),
-                   cpu_s=round(_cpu_now() - c0, 3), status=status)
+        signal.setitimer(signal.ITIMER_PROF, 0)
+        cpu = round(_cpu_now() - c0, 3)
+        _JOBS_CPU[0] += cpu
+        row = dict(g, stage=stage, wall_s=round(time.time() - w0, 3), cpu_s=cpu, status=status)
         append_ledger(row)
     return out
+
+
+_JOBS_CPU = [0.0]
+_T0 = time.time()
+
+
+def record_process_overhead(tag, stage):
+    """Ledger row for this process's CPU outside its jobs (imports, load-guard polling, file writes), so the
+    ledger total is the full process CPU."""
+    append_ledger({"job": tag, "stage": stage, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(_T0)),
+                   "load_1min_at_check": "NA", "load_1min_at_start": "NA", "waited_s": "NA",
+                   "wall_s": round(time.time() - _T0, 3), "cpu_s": round(max(_cpu_now() - _JOBS_CPU[0], 0.0), 3),
+                   "status": "process_overhead"})
+
+
+def child_cpu_limit():
+    """preexec_fn for replay child processes: the same 30 core-minute cap as RLIMIT_CPU."""
+    import resource
+    resource.setrlimit(resource.RLIMIT_CPU, (JOB_CPU_CAP_S, JOB_CPU_CAP_S))
+
+
+def ledger_cpu(stage_prefix):
+    """Total CPU seconds in the ledger for rows whose stage starts with stage_prefix."""
+    tot = 0.0
+    with open(path(LEDGER), encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            parts = line.rstrip("\n").split("\t")
+            if parts[1].startswith(stage_prefix):
+                tot += float(parts[7])
+    return tot
 
 
 def _cpu_now():
