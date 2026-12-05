@@ -251,9 +251,12 @@ def test_live_arb_physics_mutations_and_right_endpoint_audit() -> None:
 
 
 def test_pumice_2898_overlapping_arb_ball_witness_refused() -> None:
-    """Regression test for @pumice #2898: M = diag(1, [[h, h], [h, h]], 1) at h = 2^100
-    with unit error on (1,2)/(2,1) (v=(0,1,-1,0) gives v^T M v = 0, |v|^T E |v| = 2) MUST
-    be refused in 80-bit Arb, while identity control with 0.1 error MUST pass."""
+    """Regression tests for BOTH isolated corner-checker branches:
+      1. @pumice #2898 (direct branch): M = diag(1, [[h, h], [h, h]], 1), h = 2^100,
+         unit off-diag error on (1,2)/(2,1), v = (0,1,-1,0) -> v^T M v = 0, |v|^T E |v| = 2.
+      2. @nickel #2915 (preconditioned branch): M = diag(1, [[4h, 2h], [2h, h]], 1), h = 2^100,
+         off-diag error 2 on (1,2)/(2,1), exact R = diag(1, 1/2, 1, 1), v = (0,1,-2,0) -> 0 vs 8.
+    Both MUST be refused with lower margin <= -2^20 in 80-bit Arb, while identity passes."""
     code = (
         "import json, sys; "
         f"sys.path.insert(0, {str(ROOT)!r}); "
@@ -261,13 +264,28 @@ def test_pumice_2898_overlapping_arb_ball_witness_refused() -> None:
         "import m3_continuum_4x4_arb as m3; "
         "ctx.prec = 80; "
         "h = arb(1 << 100); "
-        "M_bad = [[arb(1),arb(0),arb(0),arb(0)],[arb(0),h,h,arb(0)],[arb(0),h,h,arb(0)],[arb(0),arb(0),arb(0),arb(1)]]; "
-        "E_bad = [[arb(0)]*4 for _ in range(4)]; E_bad[1][2] = E_bad[2][1] = arb(1); "
-        "ok_bad, mg_bad = m3._check_corner_psd_arb(m3._prepare_corner_precond(M_bad), E_bad); "
+        # 1. @pumice #2898 direct-branch witness
+        "M_p = [[arb(1),arb(0),arb(0),arb(0)],[arb(0),h,h,arb(0)],[arb(0),h,h,arb(0)],[arb(0),arb(0),arb(0),arb(1)]]; "
+        "E_p = [[arb(0)]*4 for _ in range(4)]; E_p[1][2] = E_p[2][1] = arb(1); "
+        "ok_p, mg_p = m3._check_corner_psd_arb(m3._prepare_corner_precond(M_p), E_p); "
+        # 2. @nickel #2915 preconditioned-branch witness with exact R = diag(1, 1/2, 1, 1)
+        "M_n = [[arb(1),arb(0),arb(0),arb(0)],[arb(0),arb(4)*h,arb(2)*h,arb(0)],[arb(0),arb(2)*h,h,arb(0)],[arb(0),arb(0),arb(0),arb(1)]]; "
+        "E_n = [[arb(0)]*4 for _ in range(4)]; E_n[1][2] = E_n[2][1] = arb(2); "
+        "R_n = [[arb(1),arb(0),arb(0),arb(0)],[arb(0),arb(1)/arb(2),arb(0),arb(0)],[arb(0),arb(0),arb(1),arb(0)],[arb(0),arb(0),arb(0),arb(1)]]; "
+        "C_n = [[sum(R_n[p][i]*M_n[p][q]*R_n[q][j] for p in range(4) for q in range(4)) for j in range(4)] for i in range(4)]; "
+        "absR_n = [[abs(R_n[p][i]).upper() for i in range(4)] for p in range(4)]; "
+        "node_n = {'M': M_n, 'C': C_n, 'absR': absR_n, 'r_inv_ok': True}; "
+        "ok_n, mg_n = m3._check_corner_psd_arb(node_n, E_n); "
+        # 3. Identity positive control
         "M_id = [[arb(1 if i==j else 0) for j in range(4)] for i in range(4)]; "
         "E_id = [[arb(1)/arb(10) if i==j else arb(0) for j in range(4)] for i in range(4)]; "
         "ok_id, mg_id = m3._check_corner_psd_arb(m3._prepare_corner_precond(M_id), E_id); "
-        "print(json.dumps({'ok_bad': ok_bad, 'mg_bad_lt_0': bool(mg_bad < arb(0)), 'ok_id': ok_id, 'mg_id_gt_0': bool(mg_id > arb(0))}))"
+        "neg_cap = -arb(1 << 20); "
+        "print(json.dumps({"
+        "'ok_p': ok_p, 'mg_p_neg': bool(mg_p < neg_cap), "
+        "'ok_n': ok_n, 'mg_n_neg': bool(mg_n < neg_cap), "
+        "'ok_id': ok_id, 'mg_id_gt_0': bool(mg_id > arb(0))"
+        "}))"
     )
     proc = subprocess.run(
         [str(UV_BIN), "run", "--offline", "--isolated", "--no-project", "--with", "python-flint", "python3", "-B", "-c", code],
@@ -277,10 +295,9 @@ def test_pumice_2898_overlapping_arb_ball_witness_refused() -> None:
     )
     assert proc.returncode == 0, proc.stderr
     res = json.loads(proc.stdout)
-    assert res["ok_bad"] is False
-    assert res["mg_bad_lt_0"] is True
-    assert res["ok_id"] is True
-    assert res["mg_id_gt_0"] is True
+    assert res["ok_p"] is False and res["mg_p_neg"] is True
+    assert res["ok_n"] is False and res["mg_n_neg"] is True
+    assert res["ok_id"] is True and res["mg_id_gt_0"] is True
 
 
 def test_figures_exist_300dpi_and_arial_only_pdfs() -> None:
