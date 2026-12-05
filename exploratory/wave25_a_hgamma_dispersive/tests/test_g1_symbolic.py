@@ -72,6 +72,26 @@ def test_bracket_factor_lemma_on_free_spinors():
         assert sp.expand(_ang(lam[i], lam[j]) * _ang(lt[i], lt[j]) + sij) == 0
 
 
+def test_live_value_swap_gives_minus_sij(monkeypatch):
+    """D83 (@pumice #4086): bind the live g1_prefactor_check.value() itself, not only the formula. With a symbolic scalar
+    initializer, value * value(swap=True) = -s_ij exactly for both bracket types on all 12 ordered pairs (24 cases), so a
+    swap-only sign or bracket mutation in value() fails here directly."""
+    monkeypatch.setattr(G.CB, "Q", sp.Integer)
+    lam = [sp.symbols("a%d_0:2" % i) for i in range(1, 5)]
+    lt = [sp.symbols("b%d_0:2" % i) for i in range(1, 5)]
+    n = 0
+    for i in range(1, 5):
+        for j in range(1, 5):
+            if i == j:
+                continue
+            sij = _ang(lam[i - 1], lam[j - 1]) * _ang(lt[j - 1], lt[i - 1])
+            for ty in ("a", "s"):
+                brs = [(ty, i, j, 1)]
+                assert sp.expand(G.value(brs, lam, lt) * G.value(brs, lam, lt, swap=True) + sij) == 0
+                n += 1
+    assert n == 24
+
+
 def test_prefactor_symbolic_mutation_fails():
     hel, brs, _ = G.CLASSES["elastic_3"]
     assert sp.expand(ppbar_symbolic(brs) - (S ** 3 * U) ** 2) != 0  # elastic -1 modulus on elastic 3
