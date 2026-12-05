@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 from typing import Any
@@ -181,7 +182,8 @@ def make_figure(
     cols_c = [C_GREEN, C_PURPLE, C_BLUE]
     ax3.barh(y3, bar_vals, height=0.48, color=cols_c, edgecolor="#222222", linewidth=0.7)
     for i, val in enumerate(bar_vals):
-        ax3.text(val + 10.0, y3[i], f">= {val:.1f} decades", va="center", ha="left",
+        val_floor = math.floor(val * 100.0) / 100.0
+        ax3.text(val + 10.0, y3[i], f">= {val_floor:.2f} decades", va="center", ha="left",
                  fontsize=8.6, fontweight="bold", color=cols_c[i])
     ax3.set_yticks(y3)
     ax3.set_yticklabels(bar_names)
@@ -225,13 +227,18 @@ def make_figure(
         pt_tip["mpmath_50dps_fd_audit"]["max_fd_relative_error_overall"],
         pt_slp["mpmath_50dps_fd_audit"]["max_fd_relative_error_overall"],
     )
+    eps_max = max(pt_tip["eps_alpha_prime_abs_xi_hat_over_2VE"], pt_slp["eps_alpha_prime_abs_xi_hat_over_2VE"])
+    eps_ceil = math.ceil(eps_max * 1e9) / 1e9
+    m2_min = min(pt_tip["m2_all226_over_H2_min"], pt_slp["m2_all226_over_H2_min"])
+    m2_floor = math.floor(m2_min / 1e2) * 1e2
+    fd_ceil = math.ceil(fd_max * 1e22) / 1e22
     ax4.text(
         0.03, 0.96,
         f"Live 226x226 BBHL (\u03c7 = 220) at all_even #1 (g_s = 0.1418):\n"
-        f"BBHL \u03b5_\u03b1' <= {max(pt_tip['eps_alpha_prime_abs_xi_hat_over_2VE'], pt_slp['eps_alpha_prime_abs_xi_hat_over_2VE']):.2e} << 0.05\n"
-        f"K_metric strictly SPD; 0/226 tachyons (min M\u00b2/H\u00b2 >= {min(pt_tip['m2_all226_over_H2_min'], pt_slp['m2_all226_over_H2_min']):.1e})\n"
+        f"BBHL \u03b5_\u03b1' <= {eps_ceil:.2e} << 0.05\n"
+        f"K_metric strictly SPD; 0/226 tachyons (min M\u00b2/H\u00b2 >= {m2_floor:.2e})\n"
         f"Live tuned log10|A_max|: {pt_slp['log10_abs_A_max']:,.0f} (SLP) / {pt_tip['log10_abs_A_max']:,.0f} (Tip)\n"
-        f"50-digit FD rel. err <= {fd_max:.2e}; Link 3/4 NOT passed",
+        f"50-digit FD rel. err <= {fd_ceil:.2e}; Link 3/4 NOT passed",
         transform=ax4.transAxes, fontsize=7.8, va="top",
         bbox=dict(boxstyle="round,pad=0.35", facecolor="#F4F7FB", edgecolor=C_BLUE, linewidth=0.9),
     )
@@ -329,7 +336,7 @@ def run_k5() -> dict[str, Any]:
     handoff: dict[str, Any] = {
         "schema_version": "wave25_b10_handoff_v1",
         "lane": "B10-KS114-R20-SmoothK3-L60",
-        "decision_id": "D03",
+        "decision_id": "D04",
         "owner": "pulsar",
         "routing_authority": "Director #9298 Option (b) disjoint Link 3 extension on KS_114_4_05 R20",
         "target_mark": {
@@ -399,7 +406,7 @@ def run_k5() -> dict[str, Any]:
         },
         "open_scope_and_caveats": [
             "KS_114_4_05 R20 delivers the first Wave 25 all_even_both=True LP-complete covariant-DW=0 weak-coupling PFV champions (Q=36, g_s=0.1418/0.1439, |W_0|=9.56e-6; Q=44, g_s=0.2465/0.2477, |W_0|=1.69e-9) on a 113/113 unconditional zero-flux smooth-K3 torsion-free geometry, closing the B8c C2 M-lattice all_even obstruction at L=60.",
-            "However, K3 proves that exact-integer Farkas duals over the 512 CY3 Mori walls force tau_134^(s) >= 18 c^2 (17 unit-weight walls + 1 fiber wall on Hirzebruch F_2 E_134), yielding log10 exp(2 pi tau_134^(E)) >= 346.5 at c=1 for all_even #1 (and >= 341.5 at covariant DW=0, >= 650.5 at smallest-|W_0|). Live 226x226 tachyon-free BBHL AdS vacua exist only with astronomically tuned Pfaffian hierarchies (log10|A_max| >= 56,500 at SLP minimax), blocking O(1)-Pfaffian stretched-cone stabilization.",
+            "However, K3 proves that exact-integer Farkas duals over the 512 CY3 Mori walls force tau_134^(s) >= 18 c^2 (17 unit-weight walls + 1 fiber wall on Hirzebruch F_2 E_134), yielding log10 exp(2 pi tau_134^(E)) >= 346.45 at c=1 for all_even #1 (and >= 341.44 at covariant DW=0, >= 650.37 at smallest-|W_0|). Live 226x226 tachyon-free BBHL AdS vacua exist only with astronomically tuned Pfaffian hierarchies (log10|A_max| >= 56,546 at SLP minimax), blocking O(1)-Pfaffian stretched-cone stabilization.",
             "Mirror triangulation custody: K1 uses the canonical 16-cone mirror FRST (index=1, Sp(10,Z) verified); omitted GV tail above S_max=13 (verified 0.0 relative shift S13 vs S12 on 5-shell) and worldsheet/loop corrections remain open; extended Kahler flops beyond R20's single chamber are not explored here.",
         ],
         "artifact_sha256": artifact_digests,
