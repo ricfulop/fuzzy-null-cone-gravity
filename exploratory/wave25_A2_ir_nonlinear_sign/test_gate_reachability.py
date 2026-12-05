@@ -241,3 +241,18 @@ def test_lean_compiles_cleanly_and_kills_four_mutations() -> None:
                 check=False,
             )
             assert mproc.returncode != 0, f"Mutation {idx} unexpectedly compiled!"
+
+
+def test_clarabel_one_cone_smoke() -> None:
+    """Smoke test for Clarabel SOCP array casting, residuals, and RFC-8259 serialization."""
+    from nonlinear_sdp import _build_ir_safe_row_and_dispersion, evaluate_pair
+
+    tiny = _build_ir_safe_row_and_dispersion(J_max=2, N_x=6)
+    lin = evaluate_pair(tiny, 0.05, "linear_box")
+    nl = evaluate_pair(tiny, 0.05, "nonlinear_with_born")
+    assert lin["ok"] and nl["ok"]
+    assert lin["reflection_asymmetry_rel"] < 1e-8
+    assert nl["max_dual_residual"] < 1e-6
+    assert nl["max_unitarity_violation"] < 1e-6
+    serialized = json.dumps({"lin": lin, "nl": nl}, allow_nan=False)
+    assert isinstance(serialized, str) and len(serialized) > 50

@@ -34,13 +34,29 @@ def _cpu_seconds() -> float:
     return float(u_self.ru_utime + u_self.ru_stime + u_child.ru_utime + u_child.ru_stime)
 
 
-def _check_load_guard(max_load: float = 24.0) -> float:
-    load1 = float(os.getloadavg()[0])
-    if load1 > max_load:
-        raise RuntimeError(
-            f"Mac 1-minute load average {load1:.2f} exceeds guard limit {max_load:.1f}"
+def _check_load_guard(
+    max_load: float = 24.0,
+    max_wait_seconds: int = 300,
+    poll_interval: int = 15,
+) -> float:
+    """Wait politely if transient 1-min Mac load exceeds max_load, up to max_wait_seconds."""
+    waited = 0
+    while True:
+        load1 = float(os.getloadavg()[0])
+        if load1 <= max_load:
+            return load1
+        if waited >= max_wait_seconds:
+            raise RuntimeError(
+                f"Mac 1-minute load average {load1:.2f} still exceeds guard limit {max_load:.1f} "
+                f"after {waited}s backoff"
+            )
+        print(
+            f"[load-guard] 1-min load {load1:.2f} > {max_load:.1f}; backing off {poll_interval}s "
+            f"({waited}/{max_wait_seconds}s)",
+            flush=True,
         )
-    return load1
+        time.sleep(poll_interval)
+        waited += poll_interval
 
 
 def run_task_m1_lean(gate: dict[str, Any]) -> dict[str, Any]:
@@ -119,15 +135,43 @@ def run_all() -> dict[str, Any]:
 
     m1 = run_task_m1_lean(gate)
     c1 = _cpu_seconds()
+    (ROOT / "stage_M1.json").write_text(
+        json.dumps(m1, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+    )
+    print(f"[stage M1] grade={m1['grade']} theorems={m1['theorems_verified']} cpu={c1 - c0:.2f}s", flush=True)
 
     m2 = run_task_m2(gate)
     c2 = _cpu_seconds()
+    (ROOT / "stage_M2.json").write_text(
+        json.dumps(m2, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+    )
+    print(
+        f"[stage M2] grade={m2['grade']} scalar_a0={m2['scalar_best_certified_a0']} "
+        f"mhv_a0={m2['mhv_best_certified_a0_elim_g2']} cpu={c2 - c1:.2f}s",
+        flush=True,
+    )
 
     m3 = run_task_m3(gate)
     c3 = _cpu_seconds()
+    (ROOT / "stage_M3.json").write_text(
+        json.dumps(m3, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+    )
+    print(
+        f"[stage M3] grade={m3['grade']} eff_log={m3['published_benchmark_reproduction']['effective_log_replacement_vs_80pi']:.4f} "
+        f"cpu={c3 - c2:.2f}s",
+        flush=True,
+    )
 
     m4 = run_task_m4(gate)
     c4 = _cpu_seconds()
+    (ROOT / "stage_M4.json").write_text(
+        json.dumps(m4, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+    )
+    print(
+        f"[stage M4] grade={m4['grade']} lin_sym={m4['max_linear_box_symmetry_error']:.2e} "
+        f"nl_born_asym={m4['max_nonlinear_with_born_asymmetry']:.4e} cpu={c4 - c3:.2f}s",
+        flush=True,
+    )
 
     wall_s = time.monotonic() - t0
     load_end = float(os.getloadavg()[0])
