@@ -1,0 +1,174 @@
+{
+  "gate_sha256": "4542ef09c97ac04ae455e42bbbc2af045cd155c61e833ff6e3e7a85fd514fa42",
+  "not_claimable": [
+    "W mixed photon-graviton (R F F) coefficient",
+    "independent recomputation of 29/160 or 27/160 (none performed)",
+    "Im part, spectral density, positivity, matched box, LINK1-PASS, Lean certificate"
+  ],
+  "parent": "sm_light_spectrum_v1.json (Unit 1, sha256 cd81fa85...), not modified",
+  "schema": "wave25-A-w-sector-v1/1",
+  "sources": {
+    "AF24": {
+      "arxiv": "2408.03439",
+      "text_path": "sources/arxiv_2408_03439/fulltext.txt",
+      "text_sha256": "52c58e35cba5cb90432df5b403b194516c9bbd89c73f8dba8c6e7530a461544a"
+    },
+    "PH18": {
+      "arxiv": "1707.08106v2",
+      "pdf_bytes": 312432,
+      "pdf_sha256": "9fa488c4c8b919f8b56839d9848852e3bfc1bb359d8b00c8bd362ce61e25a1d7",
+      "text_path": "sources/arxiv_1707_08106/fulltext.txt",
+      "text_sha256": "211f634fdfc74b76b7796082d9308256f7590bd2f4ca5231353f451f8743f1b2"
+    }
+  },
+  "species": [
+    {
+      "eh_c1_per_nc_q4_alpha2_over_m4": "29/160",
+      "eh_c2_per_nc_q4_alpha2_over_m4": "27/160",
+      "eh_numeric_at_declared_mass": {
+        "c1_per_alpha2_gev_minus4": "4.34429625448e-9",
+        "c2_per_alpha2_gev_minus4": "4.04468961624e-9"
+      },
+      "eh_source": "PH18 eq. (30) and Table 1 vector row (unitary-gauge diagrammatic); AF24 eq. (3.33) at delta_1 = delta_2 = 0",
+      "eh_status": "SOURCED",
+      "kind": "complex spin-1 field (W+ and W- are its two halves); charge e; Yang-Mills gyromagnetic ratio g=2; no quadrupole",
+      "mass_gev": "80.3692",
+      "mass_gev_status": "declared, not cross-checked",
+      "name": "W",
+      "nc": 1,
+      "nc_q4": "1",
+      "q": "1",
+      "rff_dh_coefficients": "OPEN: no spin-1 mixed photon-graviton source found (see W5 search log)",
+      "rff_status": "OPEN",
+      "spin": 1,
+      "threshold_class": "heavy: m >= mu_IR = 1 GeV, integrated out under S1"
+    }
+  ],
+  "status": "W_EH_SOURCED_W_RFF_OPEN",
+  "tasks": {
+    "W1": {
+      "locators": {
+        "abstract_unitary_gauge": true,
+        "eq30_g1_29_over_160": true,
+        "eq30_g2_27_over_160": true,
+        "table1_vector_row": true,
+        "vanyashin_terentev_cited": true,
+        "yang_mills_form": true
+      },
+      "status": "PASS"
+    },
+    "W2": {
+      "ph18_spinor_row": {
+        "c1": "1/90",
+        "c2": "7/360"
+      },
+      "status": "PASS",
+      "unit1_spinor_anchor": {
+        "c1": "1/90",
+        "c2": "7/360"
+      }
+    },
+    "W3": {
+      "af24_delta0_pair": {
+        "c1": "29/160",
+        "c2": "27/160"
+      },
+      "ph18_vector_row": {
+        "c1": "29/160",
+        "c2": "27/160"
+      },
+      "status": "PASS"
+    },
+    "W4": {
+      "af24_delta_definitions": {
+        "delta1_dipole": true,
+        "delta2_quadrupole": true,
+        "minimal_first_term": true
+      },
+      "ph18_unitary_gauge": true,
+      "ph18_yang_mills_form": true,
+      "status": "PASS"
+    },
+    "W5": {
+      "searches": [
+        {
+          "hits_read": [
+            "2408.03439 (AF24, photon EH for spin 1 only)",
+            "2601.23279 (photon-graviton mixing Part 3: spinor and scalar loops only)",
+            "1202.4502 (photon-graviton amplitudes: massive scalars and spinors)",
+            "gr-qc/0412095 (photon-graviton mixing Part 1: spinor and scalar)"
+          ],
+          "keywords": [
+            "Drummond-Hathrell",
+            "photon graviton mixing",
+            "spin-1"
+          ],
+          "spin1_mixed_rff_found": false,
+          "tool": "alphaXiv discover_papers"
+        },
+        {
+          "hits_read": [
+            "1707.08106 (PH18, EH only, no gravity)",
+            "2507.15943 (massive spin-1 worldline, electromagnetic background only)"
+          ],
+          "keywords": [
+            "Euler-Heisenberg",
+            "charged vector boson",
+            "W boson",
+            "Vanyashin-Terentev"
+          ],
+          "spin1_mixed_rff_found": false,
+          "tool": "alphaXiv discover_papers"
+        },
+        {
+          "hits_read": [
+            "hep-ph/9312228 (W-loop photon-photon helicity amplitudes, no gravity)"
+          ],
+          "keywords": [
+            "photon-photon scattering",
+            "W boson loop",
+            "light-by-light"
+          ],
+          "spin1_mixed_rff_found": false,
+          "tool": "alphaXiv discover_papers"
+        },
+        {
+          "hits_read": [
+            "2507.15943 (EM only)",
+            "2601.19339 (nonlinear electrodynamics heat kernel, no spin-1 gravity)",
+            "2312.10816 (massive gravity heat kernel, no photon vector loop)"
+          ],
+          "keywords": [
+            "Drummond-Hathrell",
+            "heat kernel",
+            "vector field",
+            "curvature"
+          ],
+          "spin1_mixed_rff_found": false,
+          "tool": "alphaXiv discover_papers"
+        },
+        {
+          "hits_read": [
+            "1410.4148 (tree-level graviton-photon scattering)",
+            "2510.18966 (four-graviton loop with Proca field, no photon-graviton RFF)"
+          ],
+          "keywords": [
+            "photon-graviton",
+            "gravitational Ward identity",
+            "massive vector loop"
+          ],
+          "spin1_mixed_rff_found": false,
+          "tool": "alphaXiv discover_papers"
+        }
+      ],
+      "spin1_mixed_rff_found": false,
+      "status": "OPEN"
+    }
+  },
+  "unit": "Unit 3 of Lane A; gate unit3_w_sector_design_gate.json (commit 10e17ef, frozen before these checks)",
+  "verdict": {
+    "W_EH": "PASS",
+    "W_RFF": "OPEN",
+    "unit": "HOLD: W EH is sourced, but the W mixed photon-graviton coefficient is OPEN"
+  }
+}

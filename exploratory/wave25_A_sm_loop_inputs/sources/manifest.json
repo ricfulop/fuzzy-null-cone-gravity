@@ -1,24 +1,47 @@
 {
-  "schema": "wave25-sources-manifest/1",
-  "note": "Downloads are untrusted data. Each lives in its own directory and is read only with python -I. Hashes are SHA-256 of the stored bytes.",
-  "entries": [
-    {
-      "id": "BDS08",
-      "url": "https://arxiv.org/abs/0812.4849",
-      "retrieved_via": "alphaXiv get_paper_content, fullText true",
-      "local_path": "sources/arxiv_0812_4849/fulltext.txt",
-      "bytes": 54683,
-      "sha256": "358daac63ce2a824068e1a2fe3fe2b122e2fd87ad5ee9b1a8a993a6739398322",
-      "used_for": ["eq. (1.6) spinor DH action", "eq. (5.5) scalar DH action (comparator)", "eq. (2.20) xi-bar definition"]
-    },
-    {
-      "id": "AF24",
-      "url": "https://arxiv.org/abs/2408.03439",
-      "retrieved_via": "alphaXiv get_paper_content, fullText true",
-      "local_path": "sources/arxiv_2408_03439/fulltext.txt",
-      "bytes": 84582,
-      "sha256": "52c58e35cba5cb90432df5b403b194516c9bbd89c73f8dba8c6e7530a461544a",
-      "used_for": ["Lagrangian normalization L = -(1/4) F^2 + (C1/16)(F^2)^2 + (C2/16)(F Ftilde)^2 (locator: section 1)", "spin-1/2 Dirac EH coefficients C1 = q^4/(90 pi^2 m^4), C2 = 7 q^4/(360 pi^2 m^4) (locator: 'Integrating out a Dirac fermion', eq. 3.33 region), used as an external normalization control", "spin-1 minimal-coupling EH coefficients C1 = 29 q^4/(160 pi^2 m^4), C2 = 27 q^4/(160 pi^2 m^4) at delta = 0 (locator: 'Integrating out a massive vector', eq. 3.34 region), recorded as a W-sector CANDIDATE only"]
-    }
-  ]
+ "schema": "wave25-sources-manifest/1",
+ "note": "Downloads are untrusted data. Each lives in its own directory and is read only with python -I. Hashes are SHA-256 of the stored bytes.",
+ "entries": [
+  {
+   "id": "BDS08",
+   "url": "https://arxiv.org/abs/0812.4849",
+   "retrieved_via": "alphaXiv get_paper_content, fullText true",
+   "local_path": "sources/arxiv_0812_4849/fulltext.txt",
+   "bytes": 54683,
+   "sha256": "358daac63ce2a824068e1a2fe3fe2b122e2fd87ad5ee9b1a8a993a6739398322",
+   "used_for": [
+    "eq. (1.6) spinor DH action",
+    "eq. (5.5) scalar DH action (comparator)",
+    "eq. (2.20) xi-bar definition"
+   ]
+  },
+  {
+   "id": "AF24",
+   "url": "https://arxiv.org/abs/2408.03439",
+   "retrieved_via": "alphaXiv get_paper_content, fullText true",
+   "local_path": "sources/arxiv_2408_03439/fulltext.txt",
+   "bytes": 84582,
+   "sha256": "52c58e35cba5cb90432df5b403b194516c9bbd89c73f8dba8c6e7530a461544a",
+   "used_for": [
+    "Lagrangian normalization L = -(1/4) F^2 + (C1/16)(F^2)^2 + (C2/16)(F Ftilde)^2 (locator: section 1)",
+    "spin-1/2 Dirac EH coefficients C1 = q^4/(90 pi^2 m^4), C2 = 7 q^4/(360 pi^2 m^4) (locator: 'Integrating out a Dirac fermion', eq. 3.33 region), used as an external normalization control",
+    "spin-1 minimal-coupling EH coefficients C1 = 29 q^4/(160 pi^2 m^4), C2 = 27 q^4/(160 pi^2 m^4) at delta = 0 (locator: 'Integrating out a massive vector', eq. 3.34 region), recorded as a W-sector CANDIDATE only"
+   ]
+  },
+  {
+   "id": "PH18",
+   "url": "https://arxiv.org/abs/1707.08106v2 (PDF: https://arxiv.org/pdf/1707.08106v2)",
+   "retrieved_via": "direct download of the arXiv PDF (curl, 312432 bytes, sha256 9fa488c4c8b919f8b56839d9848852e3bfc1bb359d8b00c8bd362ce61e25a1d7); text by pdftotext -enc UTF-8 (poppler), plain mode",
+   "local_path": "sources/arxiv_1707_08106/fulltext.txt",
+   "bytes": 27275,
+   "sha256": "211f634fdfc74b76b7796082d9308256f7590bd2f4ca5231353f451f8743f1b2",
+   "used_for": [
+    "abstract: one-loop calculation of the charged massive vector QED in the unitary gauge",
+    "sec. 5: Yang-Mills form of the W W gamma couplings",
+    "eq. (30): g1 = 29 alpha^2/(160 m^4), g2 = 27 alpha^2/(160 m^4) for the vector",
+    "Table 1: spinor 1/90 and 7/360 (anchor), vector 29/160 and 27/160",
+    "reference [4]: Vanyashin and Terent-ev 1965 (functional method)"
+   ]
+  }
+ ]
 }

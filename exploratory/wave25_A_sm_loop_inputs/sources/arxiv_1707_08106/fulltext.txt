@@ -1,0 +1,794 @@
+Effective Euler-Heisenberg Lagrangians in models of QED
+Filip Přeučil∗ and Jiřı́ Hořejšı́†
+Institute of Particle and Nuclear Physics,
+Faculty of Mathematics and Physics, Charles University,
+V Holešovičkách 2, 180 00 Praha 8, Czech Republic
+
+arXiv:1707.08106v2 [hep-ph] 3 Aug 2017
+
+Abstract
+The main goal of this paper is a direct diagrammatic evaluation of the effective four-photon
+Lagrangian of the Euler-Heisenberg type for the quantum electrodynamics of massive charged
+vector bosons. This QED model is naturally embedded in the standard electroweak theory, and we
+have carried out the corresponding one-loop calculation in the unitary gauge. As far as we know,
+such a work has not been published before since usually the R-gauge techniques are preferred for
+the computation of loop Feynman diagrams. We have recovered the result obtained many years
+ago by Vanyashin and Terent’ev, who used a specific functional method. For completeness and for
+validation of our techniques, we have also redone the analogous calculations for scalar and spinor
+QED.
+PACS numbers: 12.20.Ds, 14.70.Fm
+Keywords: quantum electrodynamics, effective Lagrangians, light-by-light scattering, massive vector bosons
+
+∗
+†
+
+preucil@ipnp.troja.mff.cuni.cz
+horejsi@ipnp.troja.mff.cuni.cz
+
+1
+
+1.
+
+INTRODUCTION
+
+Effective Lagrangians of the Euler-Heisenberg (EH) type represent a time-honoured topic
+in quantum field theory (see e.g. [1] for a historical retrospective). The EH Lagrangian
+describes a direct interaction of low energy photons (e.g. light-by-light scattering) and
+represents a quantum correction to the classical Maxwell term. Its evaluation is in fact one
+of the earliest applications of spinor quantum electrodynamics (QED), as it dates back to
+the pioneering paper [2] by Euler and Heisenberg published in 1930s.
+A similar work has been done by Weisskopf within the framework of scalar QED [3]. In
+modern terms, the results of these seminal papers can be reproduced by means of functional
+methods used for the calculation of the one-loop effective action for QED in a classical
+electromagnetic background of constant field strength. Perhaps less known than the classic
+papers [2] and [3] is the work of Vanyashin and Terent’ev [4], who have calculated the
+EH effective Lagrangian within the QED of massive charged vector bosons using also an
+appropriate functional method. (In fact, the paper [4] may be better known for providing the
+first hint of asymptotic freedom in coupling constant renormalization within a non-Abelian
+gauge theory.) The original results of the above-mentioned papers have been subsequently
+extended and generalized in various ways — many relevant results in this area are reviewed
+in [5].
+Apart from the aforementioned functional techniques, an alternative way of finding the
+EH effective Lagrangian consists in a direct evaluation of Feynman diagrams. This amounts
+to calculating an appropriate one-loop scattering amplitude at the level of the fundamental
+theory (QED), then performing the low-energy expansion with respect to photon energies
+and matching the result to the tree-level amplitude corresponding to the form of the EH
+Lagrangian. Of course, the low-energy expansion in question can be understood equivalently
+as the large mass expansion with respect to the charged field in the closed loop. The best
+known “textbook” example of this sort is the process of light-by-light scattering within spinor
+QED described by box diagrams made of charged Dirac fields — the first full evaluation of
+the relevant one-loop diagrams has been done in [6].
+As for scalar QED, the explicit diagram calculations are not so easy to be found in
+the literature, but in principle one could extract them from some of the existing results
+concerning the full electroweak standard model (SM) treated within a renormalizable (e.g.
+’t Hooft-Feynman) gauge. The same could be said about the loops made of charged vector
+bosons. Some earlier papers to be mentioned in this context are e.g. [7] and [8], but it should
+also be noted that matching of the available SM results to the EH effective Lagrangian is by
+no means straightforward. From the technical point of view, the most challenging task would
+be a direct calculation of W boson loops within the U -gauge in SM. In fact, it is precisely
+the same as the evaluation of such loops within the QED alone, with the W W γ and W W γγ
+couplings of the Yang-Mills type. To the best of our knowledge, such a diagrammatic
+calculation has not been published previously. Performing such a tour de force should bring
+one an additional bonus of recovering the old result [4] obtained years ago by means of
+completely different methods.
+The rest of the paper is organized as follows. In the next section, the effective EH
+Lagrangian is specified, and the corresponding lowest order matrix element for a four-photon
+scattering process is shown. In Sec. 3, the familiar case of spinor QED is recapitulated,
+mostly for reference purposes. The case of scalar QED is treated in some detail in Sec. 4.
+Sec. 5 covers the main result of this paper: there the EH effective Lagrangian is evaluated
+2
+
+within the QED of massive charged vector bosons. Sec. 6 contains some concluding remarks.
+2.
+
+THE EH LAGRANGIAN
+
+As we have noted in Sec. 1, we will consider here the four-photon effective interactions
+only (otherwise the computational complexity seems to be prohibitive). To begin with,
+let us recall the familiar form of the EH effective Lagrangian. Taking into account the
+electromagnetic gauge invariance as well as the discrete symmetries C and P , this can be
+written as
+Leff. = g1 (Fµν F µν )2 + g2 (?Fµν F µν )2 ,
+(1)
+where Fµν is the electromagnetic field tensor and ?Fµν its dual, ?Fµν = 21 εµν%σ F %σ . The
+numbers g1 and g2 are some effective coupling constants of mass dimension −4.
+The Feynman rules for the relevant vertices can be extracted from (1) in a straightforward
+way, and the lowest order matrix element for a four-photon process can then be written as
+M = Γµν%σ (p1 , p2 , p3 ) εµ1 εν2 ε%3 εσ4 ,
+
+(2)
+
+where pi are the photon four-momenta, and εi ≡ ε(pi , hi ) are the corresponding polarization
+vectors, with hi denoting the photon helicities. The quantity Γµν%σ will be called occasionally
+the polarization tensor in what follows. The external photons are taken to be on the mass
+shell, and their physical polarizations are of course transverse. Thus, one has
+p2i = 0
+pi · εi = 0,
+
+i ∈ {1, 2, 3, 4}.
+
+(3)
+
+pi = 0
+
+(4)
+
+The momentum conservation amounts to
+4
+X
+i=1
+
+(we take all the photons as outgoing), and this leads immediately to the identity
+p1 · p2 + p1 · p3 + p2 · p3 = 0.
+
+(5)
+
+In what follows, we will write the polarization tensor Γµν%σ as a function of the three independent momenta p1 , p2 , and p3 satisfying the constraint (5), which will be utilized repeatedly
+in the subsequent considerations. For the sake of brevity of our formulae, we also introduce
+a shorthand notation
+iα ≡ (pi )α
+pi · pj ≡ hiji,
+
+(6)
+
+to be used throughout the paper.
+The evaluation of the matrix element (2) is not difficult but somewhat lengthy, so we will
+present only the final result. All the necessary calculational details can be found in [9]. The
+polarization tensor Γµν%σ can be split naturally into three parts according to the number of
+fully contracted momenta pairs (i.e. their scalar products). Such a decomposition can be
+written schematically as
+Γµν%σ = Γpppp + Γppg + Γgg ,
+(7)
+3
+
+where the meaning of the used symbols is as follows: Γpppp contains only the terms with
+the structure (pi )α (pj )β (pk )γ (pl )δ (this can be written as iα jβ kγ lδ in our shorthand notation), Γppg is composed only of the terms iα jβ gγδ hkli, and finally Γgg incorporates only the
+terms gαβ gγδ hijihkli, where i, j, k, l ∈ {1, 2, 3} are some external momenta, and α, β, γ, δ ∈
+{µ, ν, %, σ} are some tensor indices.
+Before displaying our results for the three terms in (7), there are two simple technical
+points to be mentioned. First, for the on-shell photons, all expressions containing squares
+of the external momenta p1 , p2 , or p3 effectively vanish and therefore do not appear in the
+tensor Γµν%σ . Further, due to the transversality of the photon polarizations, all longitudinal
+terms (i.e. those involving at least one element from the set {1µ , 2ν , 3% }) are discarded from
+Γµν%σ too.
+The final form of the tensor Γµν%σ is then the following
+X
+Γpppp = N
+(g2 − g1 )1ν 1% 2σ 3µ − g2 (1% 1σ 2µ 3ν )
+perm.
+
+Γgg = N
+
+X h g1
+perm.
+
+Γppg = N
+
+2
+
+− g2
+
+
+
+i
+gµν g%σ + g2 (gµσ gν% ) h12i2
+
+X h
+g1 
+g2 −
+1ν 2µ g%σ + (g1 − 2g2 )1% 3σ gµν
+2
+perm.
++ g2 (1% 3ν gµσ − 1% 2µ gνσ − 1ν 3µ g%σ
+− 1σ 2µ gν% + 1σ 2% gµν + 2µ 3σ gν%
+i
++ 1% 3µ gνσ − 3µ 3ν g%σ + 3µ 3σ gν% ) h12i,
+
+(8)
+
+P
+where N = 32, and
+perm. denotes a summation over all simultaneous permutations of
+{1, 2, 3} and {µ, ν, %}. For example,
+X
+1% 2σ gµν h13i = 1% 2σ gµν h13i + 2% 1σ gνµ h23i + 3µ 2σ g%ν h31i
+perm.
+
++ 1ν 3σ gµ% h12i + 2µ 3σ gν% h21i + 3ν 1σ g%µ h32i.
+
+(9)
+
+The expression for Γppg can be made a bit shorter if we use the identity (5). For instance,
+we can obtain a relation such as
+X
+(1% 2µ gνσ + 1ν 3µ g%σ + 1% 3ν gµσ )h12i = 0
+(10)
+perm.
+
+and many similar ones. Using them, the expression can be shrunk down to just seven terms.
+For clarity, here is the entire tensor again including the adjusted term
+X
+Γpppp = N
+(g2 − g1 )1ν 1% 2σ 3µ − g2 (1% 1σ 2µ 3ν )
+perm.
+
+Γgg = N
+
+X h g1
+perm.
+
+Γppg = N
+
+2
+
+− g2
+
+
+
+i
+gµν g%σ + g2 (gµσ gν% ) h12i2
+
+Xh
+g2 (1σ 3µ gν% − 1σ 3ν gµ% − 3µ 3ν g%σ + 3µ 3σ gν% )
+perm.
+
++ (g1 − g2 )(1% 3µ gνσ + 1% 3σ gµν )
+i
++ 2g2 (1% 3ν gµσ ) h12i.
+4
+
+(11)
+
+Clearly, the tensor (11) is symmetric under photon exchange, which correctly reflects the
+bosonic nature of photons. Also, it is straightforward (though somewhat tedious) to show
+that the polarization tensor satisfies the Ward identities
+Γµν%σ 1µ = 0
+Γµν%σ 2ν = 0
+Γµν%σ 3% = 0
+Γµν%σ (1σ + 2σ + 3σ ) = 0,
+
+(12)
+
+in accordance with the gauge invariance of the EH Lagrangian (1). Note that for the direct
+proof of these identities, the kinematic relations (3) and (5) are needed.
+Finally, we present a formula for the unpolarized differential cross section
+
+dσ
+s3 (3 + cos2 ϑ)2 
+2
+2
+2
+(s, ϑ) =
+(g
+−
+g
+)
++
+2(g
++
+g
+)
+,
+1
+2
+1
+2
+dΩ
+16π 2
+
+(13)
+
+which can be obtained by computing the quadratic invariant Γµν%σ Γµν%σ . Note that the
+momenta 1 and 2 should be reversed (i.e. 1µ → −1µ , 2µ → −2µ ) for this purpose, having in
+mind that all the photons are taken as outgoing in our original expression.
+As indicated in Sec. 1, the next step is to compute appropriate one-loop amplitudes of
+the four-photon process in question within various models of QED, perform the low-energy
+expansion, and then match the obtained polarization tensors to the effective one. Thus one
+can determine the corresponding coupling constants g1 and g2 . We are going to proceed in
+this way in the following three sections. Most of the calculations are too long to be presented
+here explicitly; the interested reader is referred to [9] for details.
+3.
+
+SPINOR QED
+
+Spinor QED is the best known case, and the corresponding result has been described in
+many textbooks (cf. e.g. [10]). The lowest order contribution to the considered process is
+given by the familiar one-loop box diagrams of the type shown in Fig. 1.
+
+Fig. 1. Spinor QED: Only box diagrams contribute. The internal lines represent propagators of
+the charged massive Dirac field.
+
+The evaluation of the one-loop amplitude is carried out using standard dimensional regularization technique. It is a well-known fact that while an individual box diagram contains
+a (logarithmic) ultraviolet (UV) divergence, the full four-photon amplitude is finite since
+the UV divergences are canceled upon taking into account all relevant permutations of the
+5
+
+external photon lines. Along with the UV divergences, some finite terms independent of the
+external momenta are eliminated as well.
+Let us also note that the low-energy expansion of the finite part of the amplitude can
+be performed before the integration over Feynman parameters, and thus one need not deal
+with polylogarithms, etc. — all expressions to be integrated are polynomials. Another
+crucial consequence of the aforementioned summation over the photon permutations is a
+cancellation of the finite terms involving only two external momenta: obviously, the survival
+of such terms would make the envisaged matching of the one-loop amplitude with the form
+(11) impossible. In other words, these unwanted terms would violate the gauge invariance.
+As in the previous section, the polarization tensor is split into three parts
+Γspin.
+pppp = Nspin.
+
+X
+
+3(1ν 1% 2σ 3µ ) − 7(1% 1σ 2µ 3ν )
+
+perm.
+
+Γspin.
+= Nspin.
+gg
+
+X
+
+(3gµ% gνσ − 7gµσ gν% )h12ih13i
+
+perm.
+
+Γspin.
+ppg = Nspin.
+
+Xh
+
+7(1σ 3µ gν% − 1σ 3ν gµ% − 3µ 3ν g%σ + 3µ 3σ gν% )
+
+perm.
+
+− 3(1% 3µ gνσ + 1% 3σ gµν )
+i
++ 14(1% 3ν gµσ ) h12i,
+
+(14)
+
+where Nspin. = 4α2 /45m4 , with m being the fermion mass.
+One may notice immediately that almost the entire tensor structure in (11) is thus reproduced. The only discrepancy is the Γspin.
+term. It is easy to guess that utilizing the identity
+gg
+(5) would now help. Squaring it yields
+h12ih13i =
+
+
+1
+h23i2 − h12i2 − h13i2 ,
+2
+
+(15)
+
+which implies
+X
+
+gµ% gνσ h12ih13i = −
+
+perm.
+
+1 X
+gµν g%σ h12i2 .
+2 perm.
+
+(16)
+
+Substituting this into Γspin.
+(the other part is processed in a similar way) then leads to
+gg
+Γspin.
+= Nspin.
+gg
+
+X
+
+(−5gµν g%σ + 7gµσ gν% )h12i2 .
+
+(17)
+
+perm.
+
+This is precisely what we need for matching with the expression (11). Thus, we get the
+familiar effective coupling constants (cf. e.g. [10])
+4Nspin.
+α2
+=
+N
+90m4
+7Nspin.
+7α2
+g2spin. =
+=
+.
+N
+360m4
+g1spin. =
+
+6
+
+(18)
+
+4.
+
+SCALAR QED
+
+The interaction Lagrangian for scalar QED has the familiar form
+Lint. = −ieAµ [φ† (∂ µ φ) − (∂ µ φ† )φ] + e2 Aµ Aµ φ† φ,
+
+(19)
+
+where φ denotes a charged scalar field. One is thus obviously led to three topologically
+distinct types of one-loop Feynman diagrams contributing to the considered four-photon
+process, namely the box, triangle, and the bubble, depicted in Fig. 2.
+
+Fig. 2. Scalar QED: Box, triangle, and bubble diagrams contribute. Dashed lines represent propagators of the charged massive scalar field.
+
+As in the case of spinor QED, all of them are individually only logarithmically divergent.
+The UV divergences mutually cancel in the sum of the three diagrams, and the fate of the
+gauge non-invariant finite terms (involving the wrong number of the external momenta) is
+the same. Unlike spinor QED, the latter terms drop out only upon using the kinematic
+identity (5). The rest of the computation is essentially the same as before, and the final
+form for the polarization tensor reads
+Γscal.
+pppp = Nscal.
+
+X
+
+−6(1ν 1% 2σ 3µ ) − 1% 1σ 2µ 3ν
+
+perm.
+
+Γscal.
+gg = Nscal.
+
+X
+
+4(gµν g%σ + gµσ gν% )h12i2
+
+perm.
+
++ (6gµν g%σ + 3gµσ gν% )h12ih13i
+Xh
+6(1% 3µ gνσ ) − 4(1σ 2µ gν% )
+Γscal.
+ppg = Nscal.
+perm.
+
++ 2(1% 3ν gµσ + 1% 3σ gµν )
+− 1σ 3ν gµ% − 3µ 3ν g%σ
+i
++ 3µ 3σ gν% − 3(1σ 3µ gν% ) h12i,
+
+(20)
+
+where Nscal. = α2 /45m4 , with m being the charged scalar boson mass.
+Employing the tricks mentioned in the preceding section (i.e. utilizing appropriately the
+7
+
+identity (5)), the expression (20) can be recast in the desired form
+X
+Γscal.
+−6(1ν 1% 2σ 3µ ) − 1% 1σ 2µ 3ν
+pppp = Nscal.
+perm.
+
+Γscal.
+gg = Nscal.
+
+X 5
+perm.
+
+Γscal.
+ppg = Nscal.
+
+2
+
+
+
+(gµ% gνσ ) + gµσ gν% h12i2
+
+Xh
+1σ 3µ gν% − 1σ 3ν gµ% − 3µ 3ν g%σ + 3µ 3σ gν%
+perm.
+
++ 6(1% 3µ gνσ + 1% 3σ gµν )
+i
++ 2(1% 3ν gµσ ) h12i,
+
+(21)
+
+and its direct comparison with (11) then yields
+7Nscal.
+7α2
+=
+N
+1440m4
+α2
+Nscal.
+=
+.
+g2scal. =
+N
+1440m4
+
+g1scal. =
+
+5.
+
+(22)
+
+VECTOR QED
+
+Now we proceed to the technically most difficult case, namely the QED of charged massive
+vector bosons W (for brevity, we use the term vector QED). As we have noted in Sec. 1,
+we will employ the Yang-Mills form of the interaction since it is naturally embedded in the
+standard electroweak theory formulated in the physical U -gauge. The relevant interaction
+Lagrangian thus can be written as
+Lint. = LW W γ + LW W γγ ,
+
+(23)
+
+where
+↔
+
+↔
+
+↔
+
+LW W γ ≡ −ie(Aµ Wν ∂ µ W †ν + Wµ Wν† ∂ µ Aν + Wµ† Aν ∂ µ W ν )
+LW W γγ ≡ −e2 (Wµ W †µ Aν Aν − Wµ Aµ Wν† Aν ).
+
+(24)
+
+It is then obvious that the one-loop Feynman diagrams for the considered four-photon process
+are topologically analogous to those encountered in scalar QED: we have to deal again with
+the box, triangle, and the bubble (see Fig. 3).
+The W boson propagator has the canonical U -gauge form
+Dµν (k) =
+
+−gµν + kµ kν /m2
+,
+k 2 − m2 + iε
+
+(25)
+
+and for the reader’s convenience, let us also recall that the Feynman rule corresponding to
+the trilinear interaction W W γ involves the function
+Vµν% (k, p, q) = (k − p)% gµν + (p − q)µ gν% + (q − k)ν gµ% .
+
+(26)
+
+where k, p, and q denote the four-momenta outgoing from the vertex. It is a common wisdom
+that the main source of technical difficulties in any U -gauge calculations is precisely the form
+8
+
+Fig. 3. Vector QED: Box, triangle, and bubble diagrams contribute. The internal lines represent
+propagators of the charged massive vector field.
+
+of the propagator (25): it behaves as a constant at infinity, and this in turn leads to a high
+degree of UV divergences occurring in the individual diagrams. An extra amount of work is
+thus needed to eliminate such spurious divergences before arriving at the final meaningful
+result (in fact, this is the price to be paid for the relatively low number of the relevant
+diagrams in comparison with the R-gauge calculations in SM). In any case, by combining
+the expressions (25) and (26) in the contributions of the diagrams in question, one gets a
+huge number of terms when the necessary algebraic manipulations are worked out in detail
+(it is easy to guess that the situation is particularly severe for the box diagram), and it
+would be practically impossible to proceed without using computer algebra systems such as
+Mathematica.
+Let us now summarize briefly the essential steps of our calculational algorithm. In the
+integral representing a considered diagram, we introduce Feynman parametrization and
+perform an appropriate shift of the loop momentum ` so as to make the denominator of
+the integrand an even function (i.e. a function of `2 ). As a book-keeping device, we will
+employ the rescaling ` → ξ` and then expand the numerator of the integrand in powers
+of the auxiliary parameter ξ. This allows us to isolate and process individually the terms
+involving even powers of ` (those containing the odd powers drop out immediately upon
+symmetric integration). The next step is to use the symmetric integration recipe
+`2
+gµν
+d
+`4
+`µ `ν `% `σ →
+(gµν g%σ + gµ% gνσ + gµσ gν% )
+d(d + 2)
+...,
+`µ `ν →
+
+(27)
+
+where d is the spacetime dimension (the parameter of dimensional regularization), and we
+denote `2n ≡ (`2 )n . Note that for a product of L loop momenta, the corresponding relation
+(27) has (L − 1)!! terms on its right-hand side. The rest of the calculation is then essentially
+the same as in the previous two sections — it incorporates the low-energy expansion followed
+by the integration over Feynman parameters.
+However, there are some special points to be mentioned here. Starting with the box
+diagram, it is easy to see that here the highest possible divergence would be octic. This
+corresponds to the power `12 in the integrand numerator (combined with the power `8 in
+the denominator). It turns out that such a potential divergence vanishes by itself, on purely
+algebraic grounds. Remarkably, the next-to-leading (sextic) divergence has the same fate. It
+is worth noting that these cancellations can be observed even before launching the routine
+of Feynman parametrization and the usual subsequent steps. Concerning quartic and lower
+9
+
+divergences, these are eliminated in the sum of the three diagrams in Fig. 3, together with
+all the unwanted finite terms, when dimensional regularization is carried out in the standard
+way.
+Another technical comment is perhaps in order here. With the growing number L of
+factors in products of the loop momenta, the relations (27) would obviously lead to an
+excessive proliferation of the terms to be taken into account. Fortunately, it turns out that
+upon some algebraic manipulations, the maximum relevant value of L is reduced to six (and
+the corresponding relation (27) thus yields fifteen terms only).
+It is also interesting to observe the role played by the kinematic identity (5) in the
+aforementioned cancellation mechanism in the three considered QED models. In spinor
+QED, it is not needed at all (neither for the UV divergences nor for the unwanted gauge
+non-invariant finite terms). In scalar QED, it must be employed for the elimination of the
+latter. Finally, in vector QED, it is necessary for eliminating both the UV divergences and
+the unwanted finite terms.
+The result of the calculational tour de force sketched above then reads
+Γvect.
+pppp = Nvect.
+
+X
+
+−36(1ν 1% 2σ 3µ ) − 486(1% 1σ 2µ 3ν )
+
+perm.
+
+Γvect.
+= Nvect.
+gg
+
+X
+
+(−70gµν g%σ + 504gµσ gν% )h12i2
+
+perm.
+
++ (328gµν g%σ + 18gµσ gν% )h12ih13i
+Xh
+Γvect.
+53(1σ 2% gµν + 1ν 3σ gµ% ) − 69(1ν 1σ gµ% + 1% 1σ gµν )
+ppg = Nvect.
+perm.
+
+− 184(1% 2µ gνσ + 1ν 3µ g%σ ) − 14(1ν 2µ g%σ )
+− 108(1ν 1% gµσ ) − 557(1σ 2µ gν% ) − 540(3µ 3ν g%σ )
++ 8(1% 3µ gνσ ) + 788(1% 3ν gµσ ) − 71(1σ 3µ gν% )
+i
+− 433(1σ 3ν gµ% ) + 417(3µ 3σ gν% ) − 521(1% 3σ gµν ) h12i,
+
+(28)
+
+where Nvect. = α2 /90m4 , with m being the vector boson mass. Utilizing the tricks explained
+earlier, this can be easily recast as
+Γvect.
+pppp = Nvect.
+
+X
+
+−36(1ν 1% 2σ 3µ ) − 486(1% 1σ 2µ 3ν )
+
+perm.
+
+= Nvect.
+Γvect.
+gg
+
+X
+
+(−225gµν g%σ + 486gµσ gν% )h12i2
+
+perm.
+
+Γvect.
+ppg = Nvect.
+
+Xh
+
+486(1σ 3µ gν% − 1σ 3ν gµ% − 3µ 3ν g%σ + 3µ 3σ gν% )
+
+perm.
+
++ 36(1% 3µ gνσ + 1% 3σ gµν )
+i
++ 972(1% 3ν gµσ ) h12i,
+
+(29)
+
+which matches correctly the tensor structure in (11). The relevant effective coupling con10
+
+stants are then
+29α2
+522Nvect.
+=
+N
+160m4
+27α2
+486Nvect.
+=
+g2vect. =
+.
+N
+160m4
+
+g1vect. =
+
+6.
+
+(30)
+
+CONCLUSION
+
+The main goal of the present work is a direct diagrammatic evaluation of the effective
+Lagrangian of the Euler-Heisenberg type for light-by-light scattering in the electrodynamics
+of charged massive vector bosons. This QED model is naturally embedded in the standard
+electroweak theory, and we have performed the calculation at the one-loop level in the
+physical U -gauge. We believe that such a calculation has not been published before since the
+R-gauge formalism is usually adopted as more feasible for standard model loop calculations.
+We have confirmed the old result [4] obtained by means of a functional technique.
+Our diagrammatic calculation may be viewed as a rather laborious technical exercise,
+but it is certainly gratifying that we have been able to reproduce the result [4] by means
+of an entirely different method. For the sake of completeness, we have also recovered the
+corresponding (perhaps better known) result for scalar QED. For validation of our methods
+and for comparison with other models, we have of course discussed first the familiar reference
+case of spinor QED. Our results are neatly summarized in Tab. 1, where we display the
+“reduced” effective coupling constants g̃1 and g̃2 defined in terms of the original constants g1
+and g2 appearing in (1) as g1,2 ≡ g̃1,2 α2 /m4 . Let us remark that our results are also consistent
+with those shown in the recent papers [11] and [12], where the heat kernel method has been
+employed for the calculation of the relevant effective Lagrangians.
+Version of QED
+g̃1
+g̃2
+spinor
+1/90 7/360
+scalar
+7/1440 1/1440
+vector
+29/160 27/160
+
+Tab. 1. Reduced effective coupling constants for the considered QED models.
+
+Light-by-light scattering is a fundamental quantum process, which should exist beyond
+any reasonable doubt, and its characteristics have been theoretically predicted since the
+early days of modern QED. It is also well known that its direct detection is an extremely
+difficult experimental task, and thus it remained elusive for many years.
+However, quite recently, there has been a remarkable progress in this direction, maybe
+from a somewhat unexpected side: it turns out that it is possible to detect the scattering of
+(quasi)real photons produced by colliding Pb-Pb beams at the LHC (see [13] for the original
+report of the measurements performed by the ATLAS Collaboration). Phenomenological
+analysis of such a setup can be found in several recent papers, see e.g. [14], [15], [16], and
+[17]. Thus, it is encouraging to see that such an old topic related to the basics of quantum
+field theory still retains its interest and exhibits some potential for a further research.
+11
+
+ACKNOWLEDGMENTS
+
+One of us (FP) thanks Dr. Karol Kampf and Dr. Jiřı́ Novotný for their help with
+Mathematica and for useful discussions. This work was supported by the Czech Science
+Foundation grant No. GACR15-180805.
+
+[1] G. V. Dunne, Int. J. Mod. Phys. A 27, 1260004 (2012), arXiv:1202.1557 [hep-th].
+[2] W. Heisenberg and H. Euler, Z. Phys. 98, 714 (1936), arXiv:physics/0605038 [physics.hist-ph].
+[3] V. Weisskopf, Kong. Dan. Vid. Sel. Mat. Fys. Med. 14N6, 1–39 (1936).
+[4] V. S. Vanyashin and M. V. Terent’ev, Sov. Phys. JETP 21, 375 (1965).
+[5] G. V. Dunne, in From Fields to Strings: Circumnavigating Theoretical Physics (World Scientific, 2005) pp. 445–522, arXiv:hep-th/0406216.
+[6] R. Karplus and M. Neuman, Phys. Rev. 80, 380 (1950).
+[7] H. König, Phys. Rev. D 50, 602 (1994).
+[8] X.-D. Jiang and X.-J. Zhou, Phys. Rev. D 47, 214 (1993).
+[9] F. Přeučil, Master’s thesis, Charles University (2014),
+http://ipnp.mff.cuni.cz/new/wp-content/uploads/2017/06/thesis.pdf.
+[10] C. Itzykson and J.-B. Zuber, Quantum Field Theory (Dover, 2005).
+[11] S. Fichet and G. von Gersdorff, J. High Energy Phys. 03, 102 (2014), arXiv:1311.6815 [hep-ph].
+[12] C. Baldenegro et al., J. High Energy Phys. 06, 142 (2017), arXiv:1703.10600 [hep-ph].
+[13] M. Aaboud et al. (ATLAS Collaboration), arXiv:1702.01625 [hep-ex] (2017).
+[14] D. d’Enterria and G. G. da Silveira, Phys. Rev. Lett. 111, 080405 (2013), Erratum: Phys.
+Rev. Lett. 116, 129901 (2016), arXiv:1305.7142 [hep-ph].
+[15] M. Klusek-Gawenda, P. Lebiedowicz, and A. Szczurek, Phys. Rev. C 93, 044907 (2016),
+arXiv:1601.07001 [nucl-th].
+[16] S. Fichet et al., J. High Energy Phys. 02, 165 (2015), arXiv:1411.6629 [hep-ph].
+[17] J. Ellis, N. E. Mavromatos, and T. You, Phys. Rev. Lett. 118, 261802 (2017), arXiv:1703.08450
+[hep-ph].
+
+12
+
+
