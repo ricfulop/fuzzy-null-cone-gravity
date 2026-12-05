@@ -1,0 +1,140 @@
+{
+  "schema": "wave25_XA1_g2g3_lean_status_v1",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_file": "AuditA1G2G3.lean",
+  "lean_file_sha256": "8c7731dc72e501716a3f35387c83f16109fa1c8fea048d677c95bf49021d2774",
+  "pure_init_zero_imports": true,
+  "compile_returncode": 0,
+  "warning_count": 0,
+  "theorem_count": 22,
+  "axiom_records_count": 22,
+  "axiom_free_theorem_count": 7,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "disallowed_axioms": {},
+  "axioms_by_theorem": {
+    "AuditA1G2G3.thm07_tail_lemma_a_sharp_threshold_witness": [],
+    "AuditA1G2G3.thm08_tail_lemma_a_five_ladder_rungs_exact_mu2": [],
+    "AuditA1G2G3.thm10_ig2_lower_bracket_positive_at_28p01": [],
+    "AuditA1G2G3.thm15_g2_c_scaled_threshold_bracketing": [],
+    "AuditA1G2G3.thm17_g3_species_charge_sums_exact": [],
+    "AuditA1G2G3.thm18_g3_dh_vs_hmrv_factor2_and_signs": [],
+    "AuditA1G2G3.thm22_audit_verdict_instance_amended_major": [],
+    "AuditA1G2G3.thm01_g0a_normalization_universal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA1G2G3.thm02_g0b_beta2_decoupling_universal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA1G2G3.thm03_g0c_nonlog_constant_universal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA1G2G3.thm04_g0d_large_b_leading_coeff_universal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AuditA1G2G3.thm05_tail_lemma_a_numerator_factorization_universal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA1G2G3.thm06_tail_lemma_a_universal_negativity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA1G2G3.thm09_ig2_monotone_magnitude_universal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA1G2G3.thm11_cinf_refutation_sign_separation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA1G2G3.thm12_g2_factor16_and_m_scaling_universal": [
+      "propext"
+    ],
+    "AuditA1G2G3.thm13_g2_sm_positivity_and_reverse_exclusion_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AuditA1G2G3.thm14_g2_k_star_conservative_ordering": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AuditA1G2G3.thm16_g1c_bmax_monotone_scaling": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA1G2G3.thm19_g3_hadronic_box_shift_gt_7pct": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA1G2G3.thm20_target_g1_g2_grade_state_machine_soundness": [
+      "propext"
+    ],
+    "AuditA1G2G3.thm21_audit_five_class_verdict_precedence": [
+      "propext"
+    ]
+  },
+  "mutations_total": 8,
+  "mutations_failed_as_expected": 8,
+  "mutations": [
+    {
+      "id": "M1_g0a_wrong_norm",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M1_g0a_wrong_norm.lean:65:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M2_g0d_wrong_threshold",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M2_g0d_wrong_threshold.lean:89:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M3_tail_lemma_a_above_84",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M3_tail_lemma_a_above_84.lean:275:68: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M4_mu2_28p01_corrupted",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M4_mu2_28p01_corrupted.lean:304:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M5_ig2_monotone_reversed",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M5_ig2_monotone_reversed.lean:485:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M6_g2_factor16_wrong",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M6_g2_factor16_wrong.lean:525:18: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M7_g3_hadronic_shift_overclaimed",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M7_g3_hadronic_shift_overclaimed.lean:702:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M8_verdict_wrong_class",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M8_verdict_wrong_class.lean:785:2: error: Tactic `decide` proved that the proposition"
+    }
+  ],
+  "all_pass": true
+}

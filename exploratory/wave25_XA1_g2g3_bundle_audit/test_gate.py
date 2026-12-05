@@ -152,7 +152,7 @@ def test_decisions_tsv_unique_ids_and_lane_hygiene() -> None:
     assert len(ids) == len(set(ids)) >= 8
 
     for path in sorted(LANE_DIR.rglob("*")):
-        if not path.is_file() or "__pycache__" in path.parts:
+        if not path.is_file() or "__pycache__" in path.parts or path.suffix in (".pdf", ".png"):
             continue
         raw = path.read_bytes()
         assert find_disallowed_control_bytes(raw) == [], f"Control bytes in {path.name}"

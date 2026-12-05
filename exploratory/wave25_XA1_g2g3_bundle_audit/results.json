@@ -1,0 +1,494 @@
+{
+  "schema": "wave25_XA1_g2g3_bundle_audit_results_v1",
+  "design_gate_sha256": "a0d4e1665dc7f15309753e48a63832654654f4b4a66e5a6afc6ff8aacb4df19b",
+  "verdict_py_sha256": "2176d9f48f06c0f4a8dd901fa0e8592fa47b5f4412c3e3b315b2571985443337",
+  "target_commit": "8471cb2fb6b6f96a288df2bf2483f02ca353983a",
+  "verdict_summary": {
+    "verdict": "AUDIT_AMENDED_MAJOR",
+    "counts": {
+      "CRITICAL": 0,
+      "MAJOR": 2,
+      "MINOR": 4,
+      "PASS": 6,
+      "OPEN": 2
+    },
+    "completed_probes": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "missing_probes": [],
+    "empty_probes": [],
+    "total_findings": 14
+  },
+  "P1": {
+    "base_is_ancestor": true,
+    "quarantine_rcs": {
+      "c3c4dca": 1,
+      "a0a5f68": 1,
+      "417c8be": 1
+    },
+    "quarantine_clean": true,
+    "design_gate_immutable_ce4c83f_to_8471cb2": true,
+    "pinned_files_checked": 20,
+    "pin_mismatches": {},
+    "total_files_at_8471cb2": 27,
+    "json_files_checked": 13,
+    "strict_json_errors": {},
+    "control_byte_hits": {},
+    "banned_token_hits": [],
+    "mirror_dir_exists": true,
+    "mirror_core_artifacts_present": true,
+    "isolated_pytest_returncode": 0,
+    "isolated_pytest_summary": "28 passed",
+    "reproduce_handoff_only_rc": 0,
+    "reproduce_handoff_byte_identical": true,
+    "target_test_checks_duplicate_json_keys": false,
+    "target_test_checks_control_bytes": false
+  },
+  "P2": {
+    "g0_all_exact_pass": true,
+    "g0_checks": {
+      "G0a": true,
+      "G0b": true,
+      "G0c": true,
+      "G0d": true
+    },
+    "g0_target_all_pass": true,
+    "tail_lemma_a_closed_form": "mu_j(c1) = 60*(j-1)*((c1-84)*j - 84) / prod_{r=2..7}(2j+r)",
+    "tail_lemma_a_max_exact_diff_j_0_to_40": "0",
+    "tail_lemma_a_all_mu2_exact_match": true,
+    "tail_lemma_a_universal_threshold_c1_max": 84,
+    "sharpness_witness": {
+      "mu_84_at_j100": "-33/4836344297",
+      "mu_85_at_j84": "0",
+      "mu_85_at_j85": "1/5600376760"
+    },
+    "ig2_monotone_magnitude_all_ladder_j_2_to_40": true,
+    "tail_lemma_a_ladder_rows": [
+      {
+        "c1": "28.0033",
+        "mu2_exact": "-979967/27720000",
+        "mu2_target": "-979967/27720000",
+        "mu2_exact_match": true,
+        "mu3_exact": "-279989/11440000",
+        "ig2_lower_bracket_exact": "1567967/144144000",
+        "ig2_lower_bracket_float": 0.01087778194028194
+      },
+      {
+        "c1": "28.01",
+        "mu2_exact": "-9799/277200",
+        "mu2_target": "-9799/277200",
+        "mu2_exact_match": true,
+        "mu3_exact": "-8399/343200",
+        "ig2_lower_bracket_exact": "15679/1441440",
+        "ig2_lower_bracket_float": 0.010877317127317127
+      },
+      {
+        "c1": "28.1",
+        "mu2_exact": "-89/2520",
+        "mu2_target": "-89/2520",
+        "mu2_exact_match": true,
+        "mu3_exact": "-839/34320",
+        "ig2_lower_bracket_exact": "1567/144144",
+        "ig2_lower_bracket_float": 0.010871073371073372
+      },
+      {
+        "c1": "29",
+        "mu2_exact": "-97/2772",
+        "mu2_target": "-97/2772",
+        "mu2_exact_match": true,
+        "mu3_exact": "-83/3432",
+        "ig2_lower_bracket_exact": "779/72072",
+        "ig2_lower_bracket_float": 0.010808635808635808
+      },
+      {
+        "c1": "30",
+        "mu2_exact": "-8/231",
+        "mu2_target": "-8/231",
+        "mu2_exact_match": true,
+        "mu3_exact": "-41/1716",
+        "ig2_lower_bracket_exact": "43/4004",
+        "ig2_lower_bracket_float": 0.01073926073926074
+      }
+    ],
+    "cinf_quad_vs_struve_b20_abs_diff": 6.4417931587234475e-62,
+    "cinf_28p0033_at_296p0625_60d": "-2.1829947965972741375e-12",
+    "cinf_28p0033_at_296p0625_target": -2.1829947965972743e-12,
+    "cinf_28p0033_at_296p0625_rel_diff": 7.442576153988332e-17,
+    "cinf_28p01_at_296p0625_60d": "2.4177126314524395708e-9",
+    "cinf_sign_separated_at_296p0625": true,
+    "cinf_tail_1000_checks": [
+      {
+        "c1": "28.0033",
+        "cinf_at_1000": 1.8993341841337705e-11,
+        "b3_cinf_at_1000": 0.018993341841337705,
+        "target_tail_f_lower": 0.009446470244899023,
+        "f_lower_strictly_below_true_b3_cinf": true
+      },
+      {
+        "c1": "28.01",
+        "cinf_at_1000": 8.180568648772184e-11,
+        "b3_cinf_at_1000": 0.08180568648772184,
+        "target_tail_f_lower": 0.0722615493412807,
+        "f_lower_strictly_below_true_b3_cinf": true
+      },
+      {
+        "c1": "28.1",
+        "cinf_at_1000": 9.255535996481057e-10,
+        "b3_cinf_at_1000": 0.9255535996481057,
+        "target_tail_f_lower": 0.9160461939195421,
+        "f_lower_strictly_below_true_b3_cinf": true
+      },
+      {
+        "c1": "29",
+        "cinf_at_1000": 9.363032731251944e-09,
+        "b3_cinf_at_1000": 9.363032731251945,
+        "target_tail_f_lower": 9.353892639702156,
+        "f_lower_strictly_below_true_b3_cinf": true
+      },
+      {
+        "c1": "30",
+        "cinf_at_1000": 1.8738009544145098e-08,
+        "b3_cinf_at_1000": 18.738009544145097,
+        "target_tail_f_lower": 18.729277579460618,
+        "f_lower_strictly_below_true_b3_cinf": true
+      }
+    ],
+    "finite_l_gt_200_rigorous_in_8471cb2": false
+  },
+  "P3": {
+    "max_rel_diff_vs_target": 3.893447176369922e-16,
+    "scales": {
+      "M_eq_me_primary": {
+        "M_GeV": 0.00051099895,
+        "log_M_over_mIR": 88.76692649950243,
+        "allowed_negativity": 2443.397944584396,
+        "g2_SM_lower": 2.9502594232816497e+38,
+        "g2_SM_total_pert": 2.96125925855341e+38,
+        "g2_SM_total_piK": 2.9557571332606584e+38,
+        "k_star_using_g2_total": 8.25121251213245e-36,
+        "k_star_using_g2_lower_conservative": 8.281976579085177e-36,
+        "k_star_using_g2_piK": 8.266572097853484e-36,
+        "k_star_lower_over_total_rel_gap": 0.003728429840764637,
+        "C_scaled_target": {
+          "1e-30": true,
+          "1e-33": true,
+          "1e-35": true,
+          "1e-36": false,
+          "1e-38": false
+        },
+        "C_scaled_conservative_lower": {
+          "1e-30": true,
+          "1e-33": true,
+          "1e-35": true,
+          "1e-36": false,
+          "1e-38": false
+        },
+        "C_scaled_identical": true,
+        "max_rel_diff_vs_target": 1.4184947744167069e-16
+      },
+      "M_eq_2me_secondary": {
+        "M_GeV": 0.0010219979,
+        "log_M_over_mIR": 89.46007368006238,
+        "allowed_negativity": 2462.8129971118806,
+        "g2_SM_lower": 1.1801037693126599e+39,
+        "g2_SM_total_pert": 1.184503703421364e+39,
+        "g2_SM_total_piK": 1.1823028533042634e+39,
+        "k_star_using_g2_total": 2.0791940033603952e-36,
+        "k_star_using_g2_lower_conservative": 2.086946132327263e-36,
+        "k_star_using_g2_piK": 2.0830644113129617e-36,
+        "k_star_lower_over_total_rel_gap": 0.003728429840764637,
+        "C_scaled_target": {
+          "1e-30": true,
+          "1e-33": true,
+          "1e-35": true,
+          "1e-36": false,
+          "1e-38": false
+        },
+        "C_scaled_conservative_lower": {
+          "1e-30": true,
+          "1e-33": true,
+          "1e-35": true,
+          "1e-36": false,
+          "1e-38": false
+        },
+        "C_scaled_identical": true,
+        "max_rel_diff_vs_target": 2.464799508803899e-16
+      }
+    },
+    "factor_16_resolved": true,
+    "mu_decoupled_ratio_me2_over_MP2": 4.4039470065835333e-44,
+    "alpha_sq": 5.325135452043289e-05,
+    "link1_pass_claimed_in_handoff": false,
+    "g2_grade_in_handoff": "PASS-CONDITIONAL-ON-R_TAIL",
+    "handoff_omits_g2_total": true,
+    "gate_vs_code_alpha_rel_diff": 6.129776161955808e-10,
+    "gate_vs_code_H0_rel_diff": 1.6368303303992127e-05,
+    "gate_vs_code_log_rel_diff": 1.8439792737695193e-07,
+    "g1c_bmax_present_in_results": false,
+    "g1c_bmax_present_in_report": false,
+    "g1c_sensitivity_1e6_1e10_present": false,
+    "g1c_constructive_table": [
+      {
+        "scheme": "H0/m_e",
+        "m_IR_over_M": 2.811989183148028e-39,
+        "allowed_negativity": 2443.397944584396,
+        "heavy_side_ir_shift_bound": 1.107415007418119e-76,
+        "b_max_rigorous": 8.673591308650987e+24,
+        "exceeds_tail_bhi_1000": true
+      },
+      {
+        "scheme": "H0/(2*m_e)",
+        "m_IR_over_M": 1.405994591574014e-39,
+        "allowed_negativity": 2462.8129971118806,
+        "heavy_side_ir_shift_bound": 2.7685375185452977e-77,
+        "b_max_rigorous": 1.376846796769481e+25,
+        "exceeds_tail_bhi_1000": true
+      },
+      {
+        "scheme": "1e-6",
+        "m_IR_over_M": 1e-06,
+        "allowed_negativity": 344.00878406191265,
+        "heavy_side_ir_shift_bound": 1.4004999968673085e-11,
+        "b_max_rigorous": 1727.9906394903317,
+        "exceeds_tail_bhi_1000": true
+      },
+      {
+        "scheme": "1e-10",
+        "m_IR_over_M": 1e-10,
+        "allowed_negativity": 601.9904178809655,
+        "heavy_side_ir_shift_bound": 1.4004999999996875e-19,
+        "b_max_rigorous": 802062.2050866048,
+        "exceeds_tail_bhi_1000": true
+      }
+    ]
+  },
+  "P4": {
+    "max_rel_diff_vs_target": 3.829165984944046e-16,
+    "species_rows": [
+      {
+        "name": "e",
+        "mass_GeV": "0.51099895e-3",
+        "g2_GeV-4": 190910932.74867544,
+        "beta_GeV-2": -24.71001110633004,
+        "g2_rel_diff": 1.9664273784739507e-16,
+        "beta_rel_diff": 1.5365247342467841e-16
+      },
+      {
+        "name": "mu",
+        "mass_GeV": "0.1056583755",
+        "g2_GeV-4": 0.10444679405230022,
+        "beta_GeV-2": -0.0005779697355259344,
+        "g2_rel_diff": 2.03867104416195e-16,
+        "beta_rel_diff": 1.452836659304622e-16
+      },
+      {
+        "name": "tau",
+        "mass_GeV": "1.77686",
+        "g2_GeV-4": 1.3058641139049059e-06,
+        "beta_GeV-2": -2.043650070124346e-06,
+        "g2_rel_diff": 1.164195289354104e-16,
+        "beta_rel_diff": 5.716247968577422e-17
+      },
+      {
+        "name": "u",
+        "mass_GeV": "2.16e-3",
+        "g2_GeV-4": 354365.99836874154,
+        "beta_GeV-2": -1.8439289819988371,
+        "g2_rel_diff": 7.259622594587999e-18,
+        "beta_rel_diff": 2.5164339173285635e-16
+      },
+      {
+        "name": "d",
+        "mass_GeV": "4.67e-3",
+        "g2_GeV-4": 1013.630206264547,
+        "beta_GeV-2": -0.09861839728750389,
+        "g2_rel_diff": 3.5012773254190715e-16,
+        "beta_rel_diff": 3.829165984944046e-16
+      },
+      {
+        "name": "s",
+        "mass_GeV": "0.0934",
+        "g2_GeV-4": 0.006335188789153419,
+        "beta_GeV-2": -0.0002465459932187597,
+        "g2_rel_diff": 3.1066560941969975e-16,
+        "beta_rel_diff": 1.5983449003280565e-16
+      },
+      {
+        "name": "c",
+        "mass_GeV": "1.27",
+        "g2_GeV-4": 2.965187530917008e-06,
+        "beta_GeV-2": -5.333892404001348e-06,
+        "g2_rel_diff": 9.896542864170952e-17,
+        "beta_rel_diff": 1.465107270559366e-16
+      },
+      {
+        "name": "b",
+        "mass_GeV": "4.18",
+        "g2_GeV-4": 1.579217468309352e-09,
+        "beta_GeV-2": -1.2309463866460496e-07,
+        "g2_rel_diff": 3.893447176369922e-16,
+        "beta_rel_diff": 3.5642501750554117e-16
+      },
+      {
+        "name": "t",
+        "mass_GeV": "172.57",
+        "g2_GeV-4": 8.697728611551335e-15,
+        "beta_GeV-2": -2.8888240731789966e-10,
+        "g2_rel_diff": 1.208660326820297e-16,
+        "beta_rel_diff": 1.7923040424994083e-16
+      }
+    ],
+    "components_GeV-2": {
+      "leptons_e_mu_tau": -24.710591119715637,
+      "light_quarks_u_d_s_current_mass": -1.9427939252795599,
+      "heavy_quarks_c_b_t": -5.457275925073271e-06,
+      "W_boson_lumen_f10e255": 1.4983902017480075e-09,
+      "charged_pi_K_sQED": 0.00017885097613772996
+    },
+    "beta_SM_perturbative_total_GeV-2": -26.65339050077273,
+    "beta_SM_piK_hadronic_endpoint_GeV-2": -24.710417724517033,
+    "beta_SM_hmrv_printed_sensitivity_GeV-2": -13.326695250386365,
+    "light_quark_share_of_pert_total": 0.07289106146639147,
+    "hadronic_box_beta_rel_width": -0.07289777171873751,
+    "beta2_M4_perturbative": 4.843786087101527e-11,
+    "beta2_M4_piK_hadronic_endpoint": 4.1633239538151504e-11,
+    "hadronic_box_beta2_M4_rel_width": 0.14048145831591788,
+    "g3_piK_endpoint_present_in_target": false,
+    "g3_label_numerical_only": true,
+    "mw_hardcoded_in_g2_g3_sm": true,
+    "w_sector_v1_rff_status": "OPEN",
+    "lumen_f10e255_pinned_in_inputs": false,
+    "g2_hadronic_piK_shift_vs_e": 3.2878338001621226e-11,
+    "g2_pert_uds_shift_vs_e": 0.001861494414141458
+  },
+  "P5": {
+    "cross_artifact_consistent": true,
+    "adversarial_mutations": {
+      "ADV1_G0a_false": {
+        "G0_all_pass": false,
+        "R_V0_28p01": true,
+        "G1_grade_28p01": "CERTIFIED-FINITE",
+        "G2_grade": "PASS-CONDITIONAL-ON-R_TAIL",
+        "bypassed": true
+      },
+      "ADV2_reverse_SM_not_excluded": {
+        "reverse_SM_excluded": false,
+        "G2_grade": "PASS-CONDITIONAL-ON-R_TAIL",
+        "bypassed": true
+      },
+      "ADV3_truthy_string_pass": {
+        "SM_inside": "false",
+        "G2_grade": "PASS-CONDITIONAL-ON-R_TAIL",
+        "bypassed": true
+      },
+      "ADV4_nan_allowed_neg": {
+        "accepted_by_build_handoff": true,
+        "allowed_neg_is_nan": true,
+        "G2_grade": "PASS-CONDITIONAL-ON-R_TAIL",
+        "bypassed": true
+      }
+    },
+    "adversarial_bypasses_count": 4
+  },
+  "P6_lean_summary": {
+    "lean_file": "AuditA1G2G3.lean",
+    "lean_file_sha256": "8c7731dc72e501716a3f35387c83f16109fa1c8fea048d677c95bf49021d2774",
+    "theorem_count": 22,
+    "axiom_free_theorem_count": 7,
+    "warning_count": 0,
+    "mutations_failed_as_expected": 8,
+    "mutations_total": 8,
+    "all_pass": true
+  },
+  "findings": [
+    {
+      "id": "XA1G-P1",
+      "probe": "P1",
+      "grade": "PASS",
+      "summary": "Clean lineage off 70cee3f (quarantine exit 1), design_gate.json immutable (ce4c83f==8471cb2), 20/20 SHA-256 pins verified, 0 control/banned/JSON errors across 27 files, clean-archive isolated replay PASS (28 passed), handoff byte-identical."
+    },
+    {
+      "id": "XA1G-m4",
+      "probe": "P1",
+      "grade": "MINOR",
+      "summary": "test_a1loop.py omits duplicate-JSON-key (object_pairs_hook) and disallowed-control-byte checks (0 actual defects in 8471cb2); audited strictly against immutable git commit 8471cb2 while target scratch mirror advanced with builder follow-up work."
+    },
+    {
+      "id": "XA1G-P2",
+      "probe": "P2",
+      "grade": "PASS",
+      "summary": "G0a-G0d exact (0 err); Tail Lemma A upgraded to universal closed form mu_j(c1)<0 iff c1<=84 (sharp witness mu_84(85)=0, mu_85(85)=+1/5600376760) plus universal Ig2 monotone decay |mu_(j+1)|<|mu_j|; 60-digit C_inf(28.0033,296.0625) matches to rel_diff=7.44e-17."
+    },
+    {
+      "id": "XA1G-O1",
+      "probe": "P2",
+      "grade": "OPEN",
+      "summary": "Uniform finite-l > 200 Hilb/Bernstein/Mehler-Dirichlet remainder bound remains uncertified at 8471cb2 (honestly tracked as R_tail_finite_l_gt_200_rigorous=false, G1=CERTIFIED-FINITE)."
+    },
+    {
+      "id": "XA1G-P3",
+      "probe": "P3",
+      "grade": "PASS",
+      "summary": "60-digit G2 replay reproduces all 9 Dirac + W rows, M=m_e and M=2m_e allowed negativity, g2_SM, k_star, and all 4 controls to max_rel_diff=3.89e-16; factor-16 resolved; Erratum-60 boundary honored (link1_pass_claimed=false, decoupled mu<<alpha^2)."
+    },
+    {
+      "id": "XA1G-M1",
+      "probe": "P3",
+      "grade": "MAJOR",
+      "summary": "Preregistered G1c_ir_scheme (design_gate.json & D04) completely omitted from 8471cb2 without amendment: neither b_max(m_IR) nor m_IR/M in {1e-6, 1e-10} sensitivity is computed or reported. Constructive audit bounds at c1=28.01: b_max(H0/m_e)=8.674e+24, b_max(1e-6)=1727.99 (neg=344.01), b_max(1e-10)=802062.2 (neg=601.99)."
+    },
+    {
+      "id": "XA1G-m1",
+      "probe": "P3",
+      "grade": "MINOR",
+      "summary": "wave25_handoff.json omits g2_SM_total while computing k_star and C_reverse_SM/C_scaled from non-conservative g2_total (incl. perturbative u,d quarks) instead of g2_SM_lower (+0.3728% gap: k*_lower=8.2820e-36 vs k*_total=8.2512e-36); minor alpha/H0 constant drift vs design_gate.json (log rel_diff=1.84e-07)."
+    },
+    {
+      "id": "XA1G-P4",
+      "probe": "P4",
+      "grade": "PASS",
+      "summary": "60-digit G3 replay reproduces perturbative Dirac + W beta_SM=-26.653391 GeV^-2, factor-2 HMRV sensitivity (-13.326695), beta^2 M^4, and (MP/m_e)^2 to max_rel_diff=3.83e-16, properly labeled NUMERICAL (no PASS credit)."
+    },
+    {
+      "id": "XA1G-M2",
+      "probe": "P4",
+      "grade": "MAJOR",
+      "summary": "Preregistered hadronic box (design_gate.json G2/G3 & D06: perturbative quarks vs charged pi/K sQED) omitted from G3: confined current-mass u/d/s quarks supply 7.289% (-1.9428 GeV^-2) of -26.6534 GeV^-2. Including opposite-sign pi/K sQED (+1.7885e-4 GeV^-2) widens beta_SM to [-26.6534, -24.7104] GeV^-2 (7.290%) and beta^2 M^4 to [4.163e-11, 4.844e-11] (14.048%)."
+    },
+    {
+      "id": "XA1G-m2",
+      "probe": "P4",
+      "grade": "MINOR",
+      "summary": "g2_g3_sm.py hardcodes M_W=80.3692 (instead of reading w_sector_v1.json) and hardcodes lumen f10e255 beta_W=+alpha/(240 pi m_W^2) without pinning a lumen input SHA-256 while pinned w_sector_v1.json still declares W_RFF=OPEN (numerically +1.50e-9 GeV^-2, <1e-10 relative)."
+    },
+    {
+      "id": "XA1G-O2",
+      "probe": "P4",
+      "grade": "OPEN",
+      "summary": "Non-perturbative dispersive hadronic HLbL/RFF, graviton-loop effects, external-graviton A2/A3b Compton channel, and certified G3 SDPB boundary remain outside 8471cb2 (link1_pass_claimed=false)."
+    },
+    {
+      "id": "XA1G-P5",
+      "probe": "P5",
+      "grade": "PASS",
+      "summary": "Cross-artifact numerical consistency verified across g0, tail_lemma_a, cinf, g2_g3, and wave25_handoff; all 5 target handoff tamper tests and input SHA-pin tamper test pass."
+    },
+    {
+      "id": "XA1G-m3",
+      "probe": "P5",
+      "grade": "MINOR",
+      "summary": "reproduce.py:build_handoff() exhibits 4/4 live isolated-archive state-machine/guard bypasses: R_V0 hardcoded literal True (G0a_pass=False still yields G1=CERTIFIED-FINITE & G2=PASS-CONDITIONAL-ON-R_TAIL), G2_discriminates_sign=False unchecked, truthy str 'false' accepted, and NaN accepted by plain json.loads."
+    },
+    {
+      "id": "XA1G-P6",
+      "probe": "P6",
+      "grade": "PASS",
+      "summary": "Pure-Init Lean 4.36.0 certificate (AuditA1G2G3.lean) compiled with 0 imports, 0 warnings, 22 theorems (7 axiom-free), allowed axioms only, and 8/8 live failing mutations."
+    }
+  ]
+}
