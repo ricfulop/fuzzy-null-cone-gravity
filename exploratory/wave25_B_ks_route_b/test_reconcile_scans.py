@@ -154,3 +154,28 @@ def test_tampering_the_committed_output_is_detected(tmp_path):
     with open(path, "w", encoding="utf-8") as handle:
         json.dump(doc, handle, indent=1, sort_keys=True, allow_nan=False)
     assert rc.verify(str(path)) != []
+
+
+# ---- the frozen B1 caps reproduce the B1 scan ---------------------------------------------
+
+
+def _b1_counts() -> dict:
+    counts: dict = {}
+    for row in rc.read_b1_rows():
+        key = (int(row["h11"]), int(row["h21"]))
+        counts[key] = counts.get(key, 0) + 1
+    return counts
+
+
+def test_frozen_b1_caps_reproduce_the_b1_scan():
+    predicted = rc.predict_b1_counts(rc.read_census_table())
+    assert predicted == _b1_counts()
+    assert sum(predicted.values()) == 164
+    assert rc.build()["b1"]["frozen_caps"]["mismatched_pairs"] == []
+
+
+def test_mutation_a_tighter_cap_breaks_the_reproduction():
+    census = rc.read_census_table()
+    counts = _b1_counts()
+    assert rc.predict_b1_counts(census, pair_cap=14) != counts
+    assert rc.predict_b1_counts(census, h21_cap=79) != counts

@@ -37,6 +37,8 @@ PRIMARY_WINDOW = {"h11_min": 2, "h12_max": 5}  # design_gate.json primary_window
 B1_H21 = (2, 3, 4)  # small h21 in the B1 gate (steer 42)
 B1_H11 = (15, 80)  # B1 G2 range (board post 203)
 B2_CHAMPIONS = ("ks_h60_4_a4c5f7b3b568", "ks_h61_4_2f7f7313ad51")  # board post 409
+B1_PAIR_CAP = 15  # design_gate.json frozen_ks_slice.max_polytopes_per_pair (commit 100246a)
+B1_H21_CAP = 80  # design_gate.json frozen_ks_slice.max_polytopes_per_h21 (commit 100246a)
 
 
 def _in_window(h11: int, h12: int) -> bool:
@@ -46,6 +48,26 @@ def _in_window(h11: int, h12: int) -> bool:
 def _benchmark(h11: int, h21: int) -> Fraction:
     """The Lefschetz benchmark (2 + h11 + h21) / 2 that B1 and B2 both print as L."""
     return Fraction(2 + h11 + h21, 2)
+
+
+def predict_b1_counts(census: dict, pair_cap: int = B1_PAIR_CAP, h21_cap: int = B1_H21_CAP) -> dict:
+    """Rows per Hodge pair that the frozen B1 selection rules take from the census.
+
+    Within each h21 in B1_H21, pairs are visited in ascending h11 over B1_H11. Each pair gives
+    min(census rows, pair_cap) rows until the h21 total reaches h21_cap; later pairs give none.
+    """
+    predicted = {}
+    for h21 in B1_H21:
+        remaining = h21_cap
+        for h11 in range(B1_H11[0], B1_H11[1] + 1):
+            c = census.get((h11, h21), 0)
+            if c == 0:
+                continue
+            take = min(c, pair_cap, remaining)
+            if take:
+                predicted[(h11, h21)] = take
+            remaining -= take
+    return predicted
 
 
 def read_census_table(path: str = CENSUS) -> dict:
@@ -85,6 +107,8 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
         if k in census and b1_count[k] != census[k]
     ]
     b1_in_window = sum(v for k, v in b1_count.items() if _in_window(*k))
+    predicted = predict_b1_counts(census)
+    frozen_mismatch = sorted(k for k in set(predicted) | set(b1_count) if predicted.get(k, 0) != b1_count.get(k, 0))
 
     # The G2 universe of B1: small h21 and 15 <= h11 <= 80
     universe = {k: v for k, v in census.items() if k[1] in B1_H21 and B1_H11[0] <= k[0] <= B1_H11[1]}
@@ -158,6 +182,12 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
             "pairs_partially_scanned": partial,
             "rows_off_benchmark_L": off_benchmark,
             "rows_inside_primary_window": b1_in_window,
+            "frozen_caps": {
+                "h21_cap": B1_H21_CAP,
+                "mismatched_pairs": [list(k) for k in frozen_mismatch],
+                "pair_cap": B1_PAIR_CAP,
+                "predicted_rows": sum(predicted.values()),
+            },
         },
         "universe": {
             "definition": "h21 in {2,3,4} and 15 <= h11 <= 80 (B1 G2 range)",
