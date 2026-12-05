@@ -2217,6 +2217,53 @@ def test_parent_weak_pair_does_not_synthesize_a_spectrum_note_ledger() -> None:
 
 
 @pytest.mark.parametrize(
+    "parameters",
+    [
+        {"coupling_GeV": "1e16", "scan": {"m_a_eV": "6.5e-13"}},
+        {"coupling_GeV": "1e16", "scan": [{"m_a_eV": "6.5e-13"}]},
+        {"coupling": "1e16", "scan": {"m_a_eV": "6.5e-13"}},
+        {"couplings": "1e16", "scan": [{"m_a_eV": "6.5e-13"}]},
+        {"coupling_GeV": "1e16", "spectrum_notes": [{"m_a_eV": "6.5e-13"}]},
+        {"coupling_GeV": "1e16", "axiverse_axion_note": {"m_a_eV": "6.5e-13"}},
+        {"coupling_GeV": "1e16", "calibration_note": {"m_a_eV": "6.5e-13"}},
+        {"mass_eV": "0.05", "coupling_GeV": "1e16"},
+    ],
+    ids=[
+        "root-dict-under-noncollection-key-remains-unpooled",
+        "root-list-under-noncollection-key-remains-unpooled",
+        "root-scalar-coupling-dict-split-remains-unpooled",
+        "root-scalar-couplings-list-split-remains-unpooled",
+        "root-spectrum-note-child-is-not-pooled-with-sibling-coupling",
+        "root-axion-note-child-is-not-pooled-with-sibling-coupling",
+        "root-calibration-note-child-is-not-pooled-with-sibling-coupling",
+        "generic-direct-root-pair-remains-neutral",
+    ],
+)
+def test_candidate_root_scan_keeps_its_documented_direct_key_boundary(
+    parameters: dict,
+) -> None:
+    document = synthetic_candidate()
+    candidate_parameters = document["candidate"]["parameters"]
+    candidate_parameters.update(parameters)
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(candidate_parameters)
+    validate_document(document)
+
+
+def test_candidate_root_still_inherits_weak_coupling_into_registered_collection() -> None:
+    document = synthetic_candidate()
+    candidate_parameters = document["candidate"]["parameters"]
+    candidate_parameters.update(
+        {
+            "coupling_GeV": "1e16",
+            "records": [{"m_a_eV": "6.5e-13"}],
+        }
+    )
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(candidate_parameters)
+    with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
+        validate_document(document)
+
+
+@pytest.mark.parametrize(
     ("identifier", "locator", "claim"),
     [
         (
