@@ -796,3 +796,21 @@ Tests. test_e_cosmo_v2.py collects 110 tests (102 before): eight T21 tests. 132 
 Still open in this slice: T22, M1 to M42, the D53 partition replay, and the handoff by reference (T31, pending).
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (132 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, eighteenth commit (E-cosmo D78)
+
+T22 (the reported values) is built, and M30 is registered as its control. check_T22 shows each reported value from its exact value and compares the shown decimal with the gate's report string:
+
+- **The floors.** Each sum-only floor is shown as its certified 60-place truncation (Rule E). It must equal its _report_F60 string in thresholds and its F60 string in derived_expected (test: exact rendering).
+- **The box edges.** Each of the 26 entries of derived_expected.box_edges_decimal is shown as its certified nearest 41-place value: Rule E against the midpoint of the two grid neighbours. Nine entries equal the lower end of the bracket and 17 the upper end, so the table is nearest rounding, not truncation (tests: nearest values match high-precision rounding without Rule E).
+- **The thresholds.** The six classifier thresholds (survival, kill_sum and kill_lightest, for NO and IO) are shown exactly at 60 places and must equal the gate's strings. A threshold has no second report string, so this check covers the rendering only (test: exact rendering).
+- **M30, as the control.** The same values shown from their binary64 nearest values (53 significant bits, ties to even, exact in Fractions) fail in all three categories. T22 is the only check that moves, so M30 is killed by T22 alone, as the gate says (tests: caught in every category; M30 in the mutant parametrization). The helper agrees with Python's binary64 on five sample values (test: binary64 helper).
+- **Tamper controls.** A changed _report_F60 string and a changed box-edge string are each caught (tests: tampered).
+
+Results sha256 cf48424b76eb4f80c426ebddb5bb5246b5f04bcd80b546bba71802cd9025a97a (was 8e0cbc51c9f06e2a346daf9c68cbb22d34378ecde53b261e00d75c506a1e98d7). The file changes in four places: the decision field (D78), a reported_values block, the M30 mutant and its kill, and T22 removed from the open list, which now reads M1-M42 with M30 registered at D78. The other checks, the pair counts 218 and 232, M43 to M48 and the T34 claim are unchanged; T34_gap_claim is still FAIL, as before.
+
+Tests. test_e_cosmo_v2.py collects 118 tests (110 before): seven T22 tests and the M30 case of the mutant test. 140 pass under -W error with 0 skipped.
+
+Still open in this slice: M1 to M42 (M30 is registered here), the D53 partition replay, and the handoff by reference (T31, pending).
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (140 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

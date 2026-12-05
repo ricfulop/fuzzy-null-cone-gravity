@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D77).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D78).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -891,6 +891,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
 @pytest.mark.parametrize("mutant, kills", [
     ("M43", ["T34"]), ("M44", ["T34"]), ("M45", ["T34"]),
     ("M46", ["T33"]), ("M47", ["T33"]), ("M48", ["T33"]),
+    ("M30", ["T22"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -991,6 +992,75 @@ def test_T21_is_a_pass_in_the_slice_run(gates):
     fails, records = rp.run_checks(gate28, gate29)
     assert fails["T21"] == []
     assert records["sum_only_floors"]["box_fixtures"]["B24"] == "IO floor_central H24"
+
+
+# ---------------------------------------------------------------- T22, the reported values (D78)
+
+def test_T22_exact_rendering_shows_every_reported_value_as_the_gate_writes_it(gates):
+    _, gate29 = gates
+    fails, record = rp.check_T22(gate29)
+    assert fails == []
+    assert record["floors_F60"]["NO floor_box3"] == gate29["thresholds"]["NO"]["floor_box3_report_F60"]
+    assert record["floors_F60"]["IO floor_central"] == gate29["thresholds"]["IO"]["floor_central_report_F60"]
+    assert len(record["floors_F60"]) == 4 and len(record["thresholds_60"]) == 6 and len(record["box_edges_41"]) == 26
+
+
+def test_T22_the_certified_truncations_match_high_precision_decimals_without_rule_E(gates):
+    with localcontext() as ctx:
+        ctx.prec = 120
+        for ordering in ("NO", "IO"):
+            for kind in ("floor_box3", "floor_central"):
+                e = rp.sum_only_edge(ordering, kind)
+                root = rp._dec(e.A).sqrt() + rp._dec(e.B).sqrt()
+                assert rp.certified_truncation(rp.ZERO, e.A, e.B, 60) == F(int(root.scaleb(60)), 10 ** 60)
+
+
+def test_T22_the_certified_nearest_values_match_high_precision_rounding_without_rule_E(gates):
+    _, gate29 = gates
+    table = gate29["derived_expected"]["box_edges_decimal"]
+    with localcontext() as ctx:
+        ctx.prec = 120
+        for ordering in table:
+            for lightest_text, corners in table[ordering].items():
+                x = rp.dec_fraction(lightest_text)
+                for corner_key in corners:
+                    e = rp.box_edge(ordering, rp.BOX_CORNERS[corner_key], x)
+                    root = rp._dec(e.lightest) + rp._dec(e.A).sqrt() + rp._dec(e.B).sqrt()
+                    want = F(int(root.scaleb(41) + Decimal("0.5")), 10 ** 41)
+                    assert rp.certified_nearest(e.lightest, e.A, e.B, 41) == want, (ordering, lightest_text, corner_key)
+
+
+def test_T22_the_binary64_helper_agrees_with_python_binary64_on_sample_values():
+    for q in (F(1, 10), F(133, 1000), F(101, 1000), F(3, 7), F(1, 3)):
+        assert rp.binary64_value(q) == F(float(q))     # an outside oracle; the lane itself never names binary64 numbers
+
+
+def test_T22_a_binary64_rendering_is_caught_in_every_category(gates):
+    _, gate29 = gates
+    fails, record = rp.check_T22(gate29, "binary64")
+    assert record["rendering"] == "binary64"
+    assert any(f.startswith("NO floor_box3: shown") for f in fails)
+    assert any(f.startswith("IO survival_edge: shown") for f in fails)
+    assert any(f.startswith("IO 0 S_max: shown") for f in fails)
+
+
+def test_T22_a_tampered_report_string_in_thresholds_is_caught(gates):
+    _, gate29 = gates
+    tampered = copy.deepcopy(gate29)
+    text = tampered["thresholds"]["NO"]["floor_box3_report_F60"]
+    tampered["thresholds"]["NO"]["floor_box3_report_F60"] = text[:-1] + ("2" if text[-1] != "2" else "3")
+    fails, _ = rp.check_T22(tampered)
+    assert any(f.startswith("NO floor_box3: shown") and "thresholds give" in f for f in fails)
+
+
+def test_T22_a_tampered_box_edge_string_is_caught(gates):
+    _, gate29 = gates
+    tampered = copy.deepcopy(gate29)
+    corners = tampered["derived_expected"]["box_edges_decimal"]["IO"]["0"]
+    text = corners["S_min"]
+    corners["S_min"] = text[:-1] + ("0" if text[-1] != "0" else "1")
+    fails, _ = rp.check_T22(tampered)
+    assert any(f.startswith("IO 0 S_min: shown") for f in fails)
 
 
 # ---------------------------------------------------------------- hygiene

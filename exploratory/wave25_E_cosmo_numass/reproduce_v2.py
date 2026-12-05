@@ -32,6 +32,10 @@ Scope so far:
   - T21: the four sum-only floors (rules.sum_only_floors) at lightest mass 0: F60 is a strict lower bound within 1e-60,
     and each 24-place bracket satisfies L24 < F <= H24 by Rule E (H24 = L24 + 1e-24); the box sums B17 to B24 and the
     interval sums I20 to I31 are the points of these brackets, with no lightest mass (D77);
+  - T22: the reported values (D78): each sum-only floor is shown as its certified 60-place truncation, each box edge
+    of derived_expected.box_edges_decimal as its certified nearest 41-place value, and each threshold as its exact
+    60-place decimal; every shown value equals the gate's report string, and the M30 control (the same values shown
+    from their binary64 nearest values) fails;
   - input checks at every entry point, before any label (gate step 1; D63): TypeError for a binary64
     number or a bool; ValueError for a negative, non-finite or non-decimal value, for an unknown ordering,
     cosmology or guard bound, and for the 3x guard;
@@ -40,7 +44,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): the reported values (T22), mutants M1 to M42, the D53 partition
+Outside this work (later slices): mutants M1 to M42 (M30 is registered with T22), the D53 partition
 replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
@@ -98,7 +102,8 @@ COSMOLOGIES = ("LCDM", "DE")
 GUARD_BOUNDS = ("lo", "hi")
 CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 rule with no contact branch (D75)
 
-# name -> (kind, edge id). "drop" removes the reference; "open" makes the edge a FAIL at equality.
+# name -> (kind, target). "drop" removes the reference; "open" makes the edge a FAIL at equality; "render" (M30, D78)
+# shows the reported values as binary64 values, and its target names what is shown.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -106,11 +111,13 @@ MUTANTS = {
     "M46": ("open", "S_min(IO, 0.0225)"),
     "M47": ("open", "S_max(NO, 0.022)"),
     "M48": ("open", "S_max(IO, 0.0225)"),
+    "M30": ("render", "reported values (T22)"),
 }
 # The check the gate names as the one that kills each mutant (alone).
-KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"]}
+KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
+             "M30": ["T22"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill.
-KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "T34", "T28", "T17", "T24")
+KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "T34", "T28", "T17", "T24", "T22")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
 EXPECTED_CROSSINGS = ("I05", "I11", "I12", "I14", "I19", "I21", "I24", "I27", "I30", "I43")
 
@@ -1221,16 +1228,122 @@ def check_T21(gate):
     return fails, record
 
 
+# ---------------------------------------------------------------- T22, the reported values (D78)
+
+RENDERINGS = ("exact", "binary64")
+BOX_CORNERS = {"S_min": "min", "S_max": "max"}
+T22_READING = ("reported values (T22, D78): each sum-only floor is shown as its certified 60-place truncation, each box "
+               "edge of derived_expected.box_edges_decimal as its certified nearest 41-place value, and each threshold as "
+               "its exact decimal at 60 places; each shown value equals the gate's report string, and the same values shown "
+               "from their binary64 nearest values (M30) do not")
+
+
+@functools.lru_cache(maxsize=None)
+def certified_truncation(x, A, B, places):
+    """The lower truncation of F = x + sqrt(A) + sqrt(B) to the given places: lo < F <= lo + 10^-places, by Rule E."""
+    with localcontext() as ctx:
+        ctx.prec = 120
+        approx = _dec(x) + _dec(A).sqrt() + _dec(B).sqrt()
+        units = int(approx.scaleb(places).to_integral_value(rounding=ROUND_FLOOR))
+    grid = Fraction(1, 10 ** places)
+    for k in (0, -1, 1):    # the approximation is far finer than one grid step; neighbours are a margin
+        lo = Fraction(units + k, 10 ** places)
+        if rule_e(lo, x, A, B) < 0 and rule_e(lo + grid, x, A, B) >= 0:
+            return lo
+    raise ArithmeticError("no certified %d-place truncation" % places)
+
+
+@functools.lru_cache(maxsize=None)
+def certified_nearest(x, A, B, places):
+    """The nearest value to F at the given places, by Rule E against the midpoint of the two grid neighbours of the
+    truncation. A midpoint that is exactly F raises ArithmeticError."""
+    lo = certified_truncation(x, A, B, places)
+    sign = rule_e(lo + Fraction(1, 2 * 10 ** places), x, A, B)    # the sign of (midpoint - F)
+    if sign == 0:
+        raise ArithmeticError("F is a midpoint at %d places" % places)
+    return lo if sign > 0 else lo + Fraction(1, 10 ** places)
+
+
+def binary64_value(q):
+    """The binary64 value nearest to a non-negative rational q, as an exact Fraction: 53 significant bits, ties to even.
+    Only the M30 control reads it (D78), to show the reported values as a binary64 literal would."""
+    if q == 0:
+        return q
+    k = 52 - (q.numerator.bit_length() - q.denominator.bit_length())
+    while q * Fraction(2) ** k >= 2 ** 53:
+        k -= 1
+    while q * Fraction(2) ** k < 2 ** 52:
+        k += 1
+    return Fraction(round(q * Fraction(2) ** k)) / Fraction(2) ** k
+
+
+def rendered_decimal(q, places, rendering):
+    """The decimal the report shows for the exact value q: q itself ("exact"), or the binary64 value nearest to q (M30)."""
+    if rendering not in RENDERINGS:
+        raise ValueError("unknown rendering %r" % (rendering,))
+    if rendering == "binary64":
+        q = binary64_value(q)
+    return fixed_decimal(q, places)
+
+
+def check_T22(gate, rendering="exact"):
+    """T22 (D78). Returns (failures, record); nothing is written. The report shows each sum-only floor as its certified
+    60-place truncation, each box edge of derived_expected.box_edges_decimal as its certified nearest 41-place value, and
+    each threshold as its exact decimal at 60 places. Every shown value must equal the gate's report string: the floors in
+    thresholds (keys ending _report_F60) and in derived_expected, the box edges in derived_expected, and each threshold at
+    60 places. A threshold has no second report string, so its check confirms that the classifier's exact value is shown
+    unchanged. rendering "binary64" is M30: the same values from their binary64 nearest values, which must fail."""
+    fails, floors, thresholds_shown, boxes = [], {}, {}, {}
+    sd = gate["derived_expected"]["sum_only_floors_decimal"]
+    for ordering in ORDERINGS:
+        for kind in ("floor_box3", "floor_central"):
+            name = "%s %s" % (ordering, kind)
+            edge = sum_only_edge(ordering, kind)
+            shown = rendered_decimal(certified_truncation(ZERO, edge.A, edge.B, 60), 60, rendering)
+            in_thresholds = gate["thresholds"][ordering][kind + "_report_F60"]
+            in_derived = sd[ordering][kind]["F60"]
+            if shown != in_thresholds:
+                fails.append("%s: shown %s, thresholds give %s" % (name, shown, in_thresholds))
+            if shown != in_derived:
+                fails.append("%s: shown %s, derived_expected gives %s" % (name, shown, in_derived))
+            floors[name] = shown
+    classifier = thresholds(gate)
+    for ordering in ORDERINGS:
+        for key, value in (("survival_edge", "survival"), ("kill_sum", "kill_sum"), ("kill_lightest", "kill_lightest")):
+            text = gate["thresholds"][ordering][key]
+            shown = rendered_decimal(classifier[ordering][value], 60, rendering)
+            if shown != fixed_decimal(dec_fraction(text), 60):
+                fails.append("%s %s: shown %s, the gate gives %s" % (ordering, key, shown, text))
+            thresholds_shown["%s %s" % (ordering, key)] = shown
+    table = gate["derived_expected"]["box_edges_decimal"]
+    for ordering in table:
+        for lightest_text, corners in table[ordering].items():
+            x = dec_fraction(lightest_text)
+            for corner_key, text in corners.items():
+                edge = box_edge(ordering, BOX_CORNERS[corner_key], x)
+                shown = rendered_decimal(certified_nearest(edge.lightest, edge.A, edge.B, 41), 41, rendering)
+                name = "%s %s %s" % (ordering, lightest_text, corner_key)
+                if shown != text:
+                    fails.append("%s: shown %s, derived_expected gives %s" % (name, shown, text))
+                boxes[name] = shown
+    record = {"reading": T22_READING, "rendering": rendering, "floors_F60": floors,
+              "thresholds_60": thresholds_shown, "box_edges_41": boxes}
+    return fails, record
+
+
 def run_checks(gate28, gate29, mutant=None):
     """All slice-1 checks. Returns (failures by check name, records). mutant is a key of MUTANTS."""
     refs = list(gate29["boundary_references"])
     closed_for = {}
+    rendering = "exact"
     if mutant is not None:
         kind, target = MUTANTS[mutant]
         if kind == "drop":
             refs = [r for r in refs if r["id"] != target]
-        else:
+        elif kind == "open":
             closed_for[target] = False
+        else:
+            rendering = "binary64"    # M30: only the rendering that T22 reads changes
     th = thresholds(gate29)
     refs_by_id = {r["id"]: r for r in refs}
     fails = {}
@@ -1247,9 +1360,10 @@ def run_checks(gate28, gate29, mutant=None):
     fails["T24"], subregion_outcomes = check_T24(gate29, th)
     fails["T14"], flag_record = check_T14(gate29)
     fails["T21"], sum_only_record = check_T21(gate29)
+    fails["T22"], reported_record = check_T22(gate29, rendering)
     return fails, {"edges": edge_records, "t34_rows": t34_rows, "points": n_points, "refs": len(refs),
                    "joints": joint_outcomes, "intervals": interval_outcomes, "subregions": subregion_outcomes,
-                   "flags": flag_record, "sum_only_floors": sum_only_record}
+                   "flags": flag_record, "sum_only_floors": sum_only_record, "reported": reported_record}
 
 
 def build_report():
@@ -1295,7 +1409,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D77",
+        "decision": "D78",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1310,6 +1424,7 @@ def build_report():
         "m15": contact_flips(gate29, thresholds(gate29)),
         "flags": rec["flags"],
         "sum_only_floors": rec["sum_only_floors"],
+        "reported_values": rec["reported"],
         "joints": rec["joints"],
         "mutants": {m: {"kills": mutant_results[m], "expected": KILLED_BY[m],
                         "as_expected": mutant_results[m] == KILLED_BY[m]} for m in MUTANTS},
@@ -1317,7 +1432,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["T22", "M1-M42", "D53 partition replay",
+        "open_in_slice_1": ["M1-M42 (M30 is registered with T22)", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }
 
