@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D78).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D79).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -892,6 +892,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M43", ["T34"]), ("M44", ["T34"]), ("M45", ["T34"]),
     ("M46", ["T33"]), ("M47", ["T33"]), ("M48", ["T33"]),
     ("M30", ["T22"]),
+    ("M38", ["T32"]), ("M39", ["T32"]), ("M42", ["T32"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -903,6 +904,25 @@ def test_base_run_has_no_kill(gates):
     gate28, gate29 = gates
     res, _ = rp.run_checks(gate28, gate29)
     assert [k for k in rp.KILL_CHECKS if res[k]] == []
+
+
+# ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)
+
+@pytest.mark.parametrize("rid", ["NO box3 floor", "S_min(NO, 0.0225)", "S_max(NO, 0.0225)"])
+def test_M38_M39_an_open_box_edge_reads_FAIL_at_equality_and_the_closed_one_does_not(gates, rid):
+    th = rp.thresholds(gates[1])
+    e = rp.edge_from_ref(_ref(gates[1], rid))
+    lt = None if e.lightest == 0 else e.lightest
+    assert rp.label(e, e.ordering, lt, th) != "FAIL_OSC"
+    assert rp.label(e, e.ordering, lt, th, closed=False) == "FAIL_OSC"
+
+
+@pytest.mark.parametrize("rid", ["NO central floor", "IO central floor"])
+def test_M42_a_sum_on_a_central_floor_is_MARGINAL_only_when_the_threshold_is_closed(gates, rid):
+    th = rp.thresholds(gates[1])
+    e = rp.edge_from_ref(_ref(gates[1], rid))
+    assert rp.label(e, e.ordering, None, th) != "MARGINAL_OSC"
+    assert rp.label(e, e.ordering, None, th, central_closed=True) == "MARGINAL_OSC"
 
 
 # ---------------------------------------------------------------- T21, the sum-only floors (D77)

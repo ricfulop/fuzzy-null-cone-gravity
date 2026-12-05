@@ -814,3 +814,21 @@ Tests. test_e_cosmo_v2.py collects 118 tests (110 before): seven T22 tests and t
 Still open in this slice: M1 to M42 (M30 is registered here), the D53 partition replay, and the handoff by reference (T31, pending).
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (140 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, nineteenth commit (E-cosmo D79)
+
+Three closure mutants of the v2.8 gate are registered: M38 and M39 open reference edges at equality, and M42 closes the central floors. Each is killed by T32 alone, as the gate names:
+
+- **M38** opens three lower references at equality: NO box3 floor, IO box3 floor and S_min(NO, 0.0225). It is one MUTANTS entry with a tuple target, opened through the closed_for mechanism that M46 to M48 use. At baseline the two box3 floors read MARGINAL_OSC and S_min(NO, 0.0225) reads SURVIVES_OSC_LCDM; under the mutant each reads FAIL_OSC at equality (test: an open box edge reads FAIL at equality, for each of the three).
+- **M39** opens S_max(NO, 0.0225) the same way. At baseline it reads UNRESOLVED_CONVENTION; under the mutant it reads FAIL_OSC.
+- **M42** closes the central floors: a sum equal to the NO or IO central floor reads MARGINAL_OSC, where the baseline reads SURVIVES_OSC_LCDM. It is a central_closed flag of label (default off) that check_edges alone passes (test: a sum on a central floor).
+
+Because only check_edges reads these flags, no other check can move. Each kill set is what the run gives, and each equals the gate's named killer (test: mutants killed by the check the gate names).
+
+Results sha256 cc3b54dd83cfef792087da7c956e196d2982458066d294092270c6d3ca419d3c (was cf48424b76eb4f80c426ebddb5bb5246b5f04bcd80b546bba71802cd9025a97a). The file changes in three places: the decision field (D79), three mutant entries (M38, M39 and M42, each killed by T32), and the open list, which now reads M1-M37, M40 and M41 (M14, M30, M38, M39 and M42 are registered). The other checks, the pair counts 218 and 232, M30, M43 to M48 and the T34 claim are unchanged; T34_gap_claim is still FAIL, as before.
+
+Tests. test_e_cosmo_v2.py collects 126 tests (118 before): eight new (three kill cases, three box-edge cases and two central-floor cases). 148 pass under -W error with 0 skipped.
+
+Still open in this slice: M1 to M37, M40 and M41 (the classifier thresholds, labels, guards, floors and interval rules, whose kill sets are not yet decided), the D53 partition replay, and the handoff by reference (T31, pending).
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (148 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D77).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D79).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -44,7 +44,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): mutants M1 to M42 (M30 is registered with T22), the D53 partition
+Outside this work (later slices): mutants M1 to M37, M40 and M41 (M14, M30, M38, M39 and M42 are registered), the D53 partition
 replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
@@ -102,7 +102,8 @@ COSMOLOGIES = ("LCDM", "DE")
 GUARD_BOUNDS = ("lo", "hi")
 CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 rule with no contact branch (D75)
 
-# name -> (kind, target). "drop" removes the reference; "open" makes the edge a FAIL at equality; "render" (M30, D78)
+# name -> (kind, target). "drop" removes the reference; "open" makes the edge a FAIL at equality, and a tuple target
+# opens each name in it (M38, D79); "centre" makes a sum equal to a central floor MARGINAL_OSC (M42, D79); "render" (M30, D78)
 # shows the reported values as binary64 values, and its target names what is shown.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
@@ -112,10 +113,14 @@ MUTANTS = {
     "M47": ("open", "S_max(NO, 0.022)"),
     "M48": ("open", "S_max(IO, 0.0225)"),
     "M30": ("render", "reported values (T22)"),
+    "M38": ("open", ("NO box3 floor", "IO box3 floor", "S_min(NO, 0.0225)")),
+    "M39": ("open", "S_max(NO, 0.0225)"),
+    "M42": ("centre", "NO central floor, IO central floor"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
-             "M30": ["T22"]}
+             "M30": ["T22"],
+             "M38": ["T32"], "M39": ["T32"], "M42": ["T32"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill.
 KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "T34", "T28", "T17", "T24", "T22")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -339,14 +344,15 @@ def thresholds(gate):
     return out
 
 
-def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gate"):
+def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gate", central_closed=False):
     """Gate rules.evaluation_order, steps 1 to 8, for one sum.
 
     s is a Fraction, a Decimal or a decimal string (a point), or an Edge (a box edge or floor, already exact).
     lightest is the same kinds of value, or None for a sum-only point. closed=False is the open-edge mutant: a sum
     equal to a box edge is FAIL_OSC. contact="v21" is M15 (D75): the v2.1 contact rule, with no contact branch, so an
     exact survival edge survives and an exact lightest kill edge is not UNRESOLVED_CONTACT. Step 1 runs first and raises
-    before any label (one_of, checked_input). The 3x guard raises ValueError (equality passes).
+    before any label (one_of, checked_input). The 3x guard raises ValueError (equality passes). central_closed=True is M42 (D79): a sum equal to a
+    central floor is MARGINAL_OSC.
     """
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
@@ -368,7 +374,8 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
             return "FAIL_OSC"
         if (c_lo == 0 or c_hi == 0) and not closed:
             return "FAIL_OSC"
-    if sign_diff(s, central_edge(ordering)) < 0:
+    c_central = sign_diff(s, central_edge(ordering))
+    if c_central < 0 or (c_central == 0 and central_closed):
         return "MARGINAL_OSC"
     if cosmology == "DE":
         return "UNRESOLVED_DE"
@@ -469,7 +476,7 @@ def check_T31(refs_by_id, gate):
     return fails
 
 
-def check_edges(gate28, gate29, refs, th, closed_for):
+def check_edges(gate28, gate29, refs, th, closed_for, central_closed=False):
     """T32 for the six v2.8 references and T33 for the three v2.9 references."""
     v28_ids = {r["id"] for r in gate28["boundary_references"]}
     dec_table = gate29["derived_expected"]["box_edges_decimal"]
@@ -495,9 +502,9 @@ def check_edges(gate28, gate29, refs, th, closed_for):
         inside = hi if e.corner in ("min", "best") else lo
         outside = lo if e.corner in ("min", "best") else hi
         want_in, want_out = expected_labels(ref)
-        got_edge = label(e, e.ordering, lt, th, closed=closed_for.get(rid, True))
-        got_in = label(inside, e.ordering, lt, th)
-        got_out = label(outside, e.ordering, lt, th)
+        got_edge = label(e, e.ordering, lt, th, closed=closed_for.get(rid, True), central_closed=central_closed)
+        got_in = label(inside, e.ordering, lt, th, central_closed=central_closed)
+        got_out = label(outside, e.ordering, lt, th, central_closed=central_closed)
         if got_edge != want_in:
             fails[tag].append("%s: edge label %s, gate says %s" % (rid, got_edge, want_in))
         if got_in != got_edge:
@@ -1335,13 +1342,17 @@ def run_checks(gate28, gate29, mutant=None):
     """All slice-1 checks. Returns (failures by check name, records). mutant is a key of MUTANTS."""
     refs = list(gate29["boundary_references"])
     closed_for = {}
+    central_closed = False
     rendering = "exact"
     if mutant is not None:
         kind, target = MUTANTS[mutant]
         if kind == "drop":
             refs = [r for r in refs if r["id"] != target]
         elif kind == "open":
-            closed_for[target] = False
+            for name in (target if isinstance(target, tuple) else (target,)):
+                closed_for[name] = False
+        elif kind == "centre":
+            central_closed = True    # M42: a sum equal to a central floor is MARGINAL_OSC
         else:
             rendering = "binary64"    # M30: only the rendering that T22 reads changes
     th = thresholds(gate29)
@@ -1350,7 +1361,7 @@ def run_checks(gate28, gate29, mutant=None):
     fails["constants"] = check_constants_in_gate(gate29)
     fails["rule_b"] = check_rule_b(refs)
     fails["T31"] = check_T31(refs_by_id, gate29)
-    edge_fails, edge_records = check_edges(gate28, gate29, refs, th, closed_for)
+    edge_fails, edge_records = check_edges(gate28, gate29, refs, th, closed_for, central_closed)
     fails["T32"], fails["T33"] = edge_fails["T32"], edge_fails["T33"]
     fails["points"], n_points = check_points(gate29, th)
     fails["T34"], fails["T34_gap_claim"], t34_rows = check_T34(gate29, refs)
@@ -1409,7 +1420,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D78",
+        "decision": "D79",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1432,7 +1443,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M1-M42 (M30 is registered with T22)", "D53 partition replay",
+        "open_in_slice_1": ["M1-M37, M40 and M41 (M14, M30, M38, M39 and M42 are registered)", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }
 
