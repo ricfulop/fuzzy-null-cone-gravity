@@ -154,7 +154,7 @@ def run_p4() -> Dict[str, Any]:
 
     # Certified representative rational Re(S) inside frozen [1/2, 7/2] window (first Table 3 benchmark ~ 1.020 -> 1):
     certified_res_exact = Fraction(1, 1)
-    weak_coupling_ok = any_weak_coupling_g_lt_1  # False: all 6/6 Table 3 benchmarks sit at Re(S) <= 1.04 (g_s ~ 0.98..1.38)!
+    weak_coupling_ok = any_weak_coupling_g_lt_1  # False: all 6/6 Table 3 benchmarks sit at Re(S) in [0.494, 1.038] (g_s in [0.982, 1.422])!
     iss_controlled = False  # ISS assumes 5 of 9 SU(3)_1 flavors decouple + uncomputed O(1) Kahler/operator hierarchies
 
     witness = {
@@ -170,7 +170,7 @@ def run_p4() -> Dict[str, Any]:
         "su4_bilinear_table": su4_bil,
         "su3_1_bilinear_table": su3_1_bil,
         "table3_60digit_sugra_audit": table3_audit,
-        "weak_coupling_note": "All 6/6 Table 3 TeV-scale uplift benchmarks require Re(S) in [0.53, 1.04], giving order-one/strong coupling g = 1/sqrt(Re(S)) in [0.98, 1.38] (far below MSSM unification Re(S) ~ 2), leaving nonperturbative dilaton Kahler corrections uncontrolled; at Re(S) ~ 2, Sec. 3.2 admits ISS Lambda_d and m_{3/2} collapse.",
+        "weak_coupling_note": "All 6/6 Table 3 TeV-scale uplift benchmarks require Re(S) in [0.494, 1.038], giving order-one/strong coupling g = 1/sqrt(Re(S)) in [0.982, 1.422] (far below MSSM unification Re(S) ~ 2), leaving nonperturbative dilaton Kahler corrections uncontrolled; at Re(S) ~ 2, Sec. 3.2 admits ISS Lambda_d and m_{3/2} collapse.",
     }
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     witness_rel = "results/witness_p4_dilaton_holomorphic.json"

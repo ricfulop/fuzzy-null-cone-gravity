@@ -1,30 +1,47 @@
-"""Verification tests for Wave 25 Lane C2c Probes P1-P4 and guarded D00 custody (D01)."""
+"""Full verification test suite for Wave 25 Lane C2c Probes P1-P6, Lean 4.36.0,
+pure-ASCII Arial-only figure, manifest/handoff integrity, and guarded D00 custody (D02).
+
+Runs with 0 skipped tests in BOTH git worktrees and .git-less scratch mirrors.
+"""
 
 from __future__ import annotations
 
 import copy
 import json
+import re
+import shutil
 from fractions import Fraction
 from pathlib import Path
 
 import pytest
 
-from p1_narain_spectrum import run_p1
-from p2_gs_anomalies import run_p2
-from p3_dflat_parity import run_p3
-from p4_racetrack_dilaton import run_p4
+from figures import verify_pdf_arial_only
+from reproduce import check_all
 from verdict import (
     GateValidationError,
     VERDICT_INCOMPLETE_OR_FAILED,
     VERDICT_OBSTRUCTED_BOTH,
     strict_json_loads,
 )
-from verdict_guarded import evaluate_guarded_from_records, verify_frozen_task0_custody
+from verdict_guarded import (
+    evaluate_guarded_from_manifest,
+    evaluate_guarded_from_records,
+    verify_frozen_task0_custody,
+)
 
 
 LANE_DIR = Path(__file__).resolve().parent
 RESULTS_DIR = LANE_DIR / "results"
+FIG_DIR = LANE_DIR / "figures"
+MANIFEST_PATH = LANE_DIR / "manifest.json"
+HANDOFF_PATH = LANE_DIR / "wave25_handoff.json"
 BANNED_TOKEN = chr(111) + chr(114) + chr(120)
+FORBIDDEN_HOST_PATHS = (
+    re.compile("/" + "Users/"),
+    re.compile("/" + "home/"),
+    re.compile("/" + "private/var/"),
+    re.compile("/" + "var/folders/"),
+)
 
 
 def test_01_frozen_task0_custody_zero_byte_drift() -> None:
@@ -93,49 +110,49 @@ def test_05_p4_holomorphic_su3_2_protection_and_60digit_racetrack() -> None:
     assert p4["claimed_grade"] == "OBSTRUCTED_SCOPED"
 
 
-def test_06_guarded_reducer_enforces_d00_m1_and_d00_m2_window(tmp_path: Path) -> None:
-    p1 = strict_json_loads((RESULTS_DIR / "P1_narain_spectrum_and_rigidity.json").read_text(encoding="utf-8"))
-    p2 = strict_json_loads((RESULTS_DIR / "P2_gs_anomalies_and_ky_unification.json").read_text(encoding="utf-8"))
-    p3 = strict_json_loads((RESULTS_DIR / "P3_dflat_fflat_and_discrete_parity.json").read_text(encoding="utf-8"))
-    p4 = strict_json_loads(
-        (RESULTS_DIR / "P4_holomorphic_masses_and_dilaton_racetrack.json").read_text(encoding="utf-8")
-    )
-    # Placeholder P5/P6 solely to test the D00_m2 ReS window boundary and P1-P4 reduction wiring
-    records = {
-        "P1_narain_spectrum_and_rigidity": p1,
-        "P2_gs_anomalies_and_ky_unification": p2,
-        "P3_dflat_fflat_and_discrete_parity": p3,
-        "P4_holomorphic_masses_and_dilaton_racetrack": p4,
-        "P5_lean_formalization": {
-            "probe_id": "P5_lean_formalization",
-            "model_id": "BKK_Z3_L30_1603_08313",
-            "control_classification": "physical",
-            "claimed_grade": "VERIFIED_PASS",
-            "theorem_count": 24,
-            "live_mutations_killed": 10,
-            "live_mutations_total": 10,
-            "compiler_warnings": 0,
-            "pure_init_zero_imports": True,
-            "axioms_used": ["propext"],
-        },
-        "P6_repro_hygiene_and_handoff": {
-            "probe_id": "P6_repro_hygiene_and_handoff",
-            "model_id": "BKK_Z3_L30_1603_08313",
-            "control_classification": "physical",
-            "claimed_grade": "VERIFIED_PASS",
-            "reproduce_check_passed": True,
-            "all_jsons_strict_rfc8259": True,
-            "zero_banned_tokens": True,
-            "mirror_diff_exit_zero": True,
-            "figure_arial_only_verified": True,
-            "link3_full_pass_granted": False,
-        },
-    }
-    res_ok = evaluate_guarded_from_records(records, LANE_DIR)
-    assert res_ok["verdict"] == VERDICT_OBSTRUCTED_BOTH
-    assert res_ok["link3_full_pass_granted"] is False
+def test_06_p5_lean_pure_init_26_theorems_and_12_mutations_killed() -> None:
+    p5 = strict_json_loads((RESULTS_DIR / "P5_lean_formalization.json").read_text(encoding="utf-8"))
+    assert p5["claimed_grade"] == "VERIFIED_PASS"
+    assert p5["pure_init_zero_imports"] is True
+    assert p5["compiler_warnings"] == 0
+    assert p5["theorem_count"] == 26
+    assert p5["live_mutations_killed"] == 12
+    assert p5["live_mutations_total"] == 12
+    assert set(p5["axioms_used"]).issubset({"propext"})
+    assert "Classical.choice" not in p5["axioms_used"]
+    assert "Quot.sound" not in p5["axioms_used"]
+    assert "sorryAx" not in p5["axioms_used"]
 
-    # D00_m2 live tamper: push certified_ReS_exact outside [1/2, 7/2] -> fails closed!
+
+def test_07_p6_reproduce_check_and_arial_only_pdf_figure() -> None:
+    out = check_all(full_mutations=False)
+    assert out["status"] == "PASS"
+    assert out["verdict"] == VERDICT_OBSTRUCTED_BOTH
+    assert out["link3_full_pass_granted"] is False
+    fonts = verify_pdf_arial_only(FIG_DIR / "c2c_nonclass3_asym_orbifold_summary.pdf")
+    assert len(fonts) >= 1
+    assert all("arial" in f.lower() for f in fonts)
+
+
+def test_08_guarded_manifest_and_tamper_kills(tmp_path: Path) -> None:
+    # 1. Production guarded manifest check passes on real lane artifacts
+    res = evaluate_guarded_from_manifest(MANIFEST_PATH, LANE_DIR)
+    assert res["verdict"] == VERDICT_OBSTRUCTED_BOTH
+    assert res["link3_full_pass_granted"] is False
+    assert res["errors"] == []
+
+    # 2. D00_m2 live tamper on certified_ReS_exact outside [1/2, 7/2] -> fails closed
+    records = {
+        pid: strict_json_loads((RESULTS_DIR / f"{pid}.json").read_text(encoding="utf-8"))
+        for pid in (
+            "P1_narain_spectrum_and_rigidity",
+            "P2_gs_anomalies_and_ky_unification",
+            "P3_dflat_fflat_and_discrete_parity",
+            "P4_holomorphic_masses_and_dilaton_racetrack",
+            "P5_lean_formalization",
+            "P6_repro_hygiene_and_handoff",
+        )
+    }
     bad_lo = copy.deepcopy(records)
     bad_lo["P4_holomorphic_masses_and_dilaton_racetrack"]["certified_ReS_exact"] = "1/3"
     assert evaluate_guarded_from_records(bad_lo, LANE_DIR)["verdict"] == VERDICT_INCOMPLETE_OR_FAILED
@@ -144,16 +161,29 @@ def test_06_guarded_reducer_enforces_d00_m1_and_d00_m2_window(tmp_path: Path) ->
     bad_hi["P4_holomorphic_masses_and_dilaton_racetrack"]["certified_ReS_exact"] = "4"
     assert evaluate_guarded_from_records(bad_hi, LANE_DIR)["verdict"] == VERDICT_INCOMPLETE_OR_FAILED
 
-    # D00_M1 live tamper: mutate 1 byte of design_gate.json in a temp lane copy -> raises!
+    # 3. D00_M1 live tamper on frozen Task-0 file in isolated copy -> raises
     for fname in ("design_gate.json", "verdict.py", "test_gate.py", "provenance_record.json"):
         (tmp_path / fname).write_bytes((LANE_DIR / fname).read_bytes())
     (tmp_path / "design_gate.json").write_bytes((LANE_DIR / "design_gate.json").read_bytes() + b" ")
     with pytest.raises(GateValidationError, match="custody violation"):
         verify_frozen_task0_custody(tmp_path)
 
+    # 4. Tamper 1 byte in a witness inside isolated lane copy -> caught by evaluate_guarded_from_manifest
+    lane_copy = tmp_path / "lane_copy"
+    shutil.copytree(LANE_DIR, lane_copy)
+    w_target = lane_copy / "results" / "witness_p3_u1x_parity.json"
+    w_target.write_bytes(w_target.read_bytes() + b" ")
+    with pytest.raises(GateValidationError, match="SHA-256 mismatch on obstruction witness"):
+        evaluate_guarded_from_manifest(lane_copy / "manifest.json", lane_copy)
 
-def test_07_all_lane_files_strict_json_and_zero_banned_tokens() -> None:
+
+def test_09_all_lane_files_strict_json_zero_banned_tokens_and_zero_host_paths() -> None:
+    handoff = strict_json_loads(HANDOFF_PATH.read_text(encoding="utf-8"))
+    assert handoff["verdict"] == VERDICT_OBSTRUCTED_BOTH
+    assert handoff["link3_full_pass_granted"] is False
+
     for path in sorted(LANE_DIR.rglob("*")):
+        assert "__pycache__" not in path.parts, f"Cache dir found: {path}"
         if path.is_file():
             raw = path.read_bytes()
             for byte in raw:
@@ -161,5 +191,7 @@ def test_07_all_lane_files_strict_json_and_zero_banned_tokens() -> None:
                     raise AssertionError(f"C0 byte {byte} in {path}")
             text = raw.decode("utf-8")
             assert BANNED_TOKEN not in text.lower(), f"Banned token in {path}"
+            for pat in FORBIDDEN_HOST_PATHS:
+                assert not pat.search(text), f"Hardcoded host path {pat.pattern!r} in {path}"
             if path.suffix == ".json":
                 strict_json_loads(text)

@@ -1,0 +1,107 @@
+{
+  "branch": "research/wave25-C2c-nonclass3-asym-orbifold",
+  "comparison_controls": [
+    "DFP_Class0_Sec8",
+    "DFP_Class1b_Sec9",
+    "DFP_Class2a_Sec10"
+  ],
+  "core_link": "Link 3 (non-Class-3 asymmetric heterotic orbifold preflight)",
+  "derived_grades": {
+    "P1_narain_spectrum_and_rigidity": "VERIFIED_PASS",
+    "P2_gs_anomalies_and_ky_unification": "OBSTRUCTED_SCOPED",
+    "P3_dflat_fflat_and_discrete_parity": "OBSTRUCTED_SCOPED",
+    "P4_holomorphic_masses_and_dilaton_racetrack": "OBSTRUCTED_SCOPED",
+    "P5_lean_formalization": "VERIFIED_PASS",
+    "P6_repro_hygiene_and_handoff": "VERIFIED_PASS"
+  },
+  "errors": [],
+  "frozen_task0_commit": "3869d89db7fc319805ceb1ec9133644cd6bacdf5",
+  "frozen_task0_sha256": {
+    "design_gate.json": "6c2214a1593786b7554b70b96d344e691a083b5fb1523e3fafeaf71b4ae7af42",
+    "provenance_record.json": "4434d6c73219ce3e90707516f16943541cc4dd38cfdf73ff7b94f279d57ca018",
+    "test_gate.py": "cd960daf84e3b59c3c8d73f338fd7180e6e9531d7c8df6acc7528686df44c59d",
+    "verdict.py": "972037cb5089721404ad7f0dd4916944dce9c9cb7a7f3a6e8052ba6ef1f555f0"
+  },
+  "generator_sha256": {
+    "figures.py": "3e8500625920a66d4378cd949726d86e3b412a2489564422cf740c74c95601c3",
+    "p1_narain_spectrum.py": "82836d193b8663775e361ed4f9c6ba08b7760c57f50f3a7ef6021577e0e0be86",
+    "p2_gs_anomalies.py": "7a61e8cdc6f9cd94ee113bb9d974536eba474e397f6b963feb2ef8caeb485605",
+    "p3_dflat_parity.py": "6a2ba87f4fdce2871c3778799cf1607ef84a82cfcad4ac41ecd100b8d576b8bd",
+    "p4_racetrack_dilaton.py": "f7ba98e49b6a11a48d5499aee3c2a7a87f76dcd48b89f63909036765b3dc8b49",
+    "p5_lean_formalization.py": "4d74a000d1b6414e2f2bad01d5788e7882d26d61485421f5dbcf9c6d7776a830",
+    "reproduce.py": "573ed46b4ae2efb883eec8bee3e97e05c23192e42322f5224061a3eea91b6a6a",
+    "verdict_guarded.py": "05edcc84aa9b5bb7f7432eecec16a08efe622e39b097ce9e348b18919b98b154"
+  },
+  "honest_scope_ceiling": "Preflight certifies scoped algebraic, anomaly, D/F-flatness, holomorphic-mass, 60-digit SUGRA, and Pure-Init Lean 4.36.0 obstructions on BKK-Z3-L30 alongside DFP non-Class-3 Class 0/1b/2a comparison controls. It does NOT claim full Link 3 closure or a universal no-go over all asymmetric orbifold constructions.",
+  "key_results": {
+    "P1_narain_even_self_dual_and_zero_moduli": {
+      "eq13_superpotential_invariants_verified": 13,
+      "glue_group_order": 768,
+      "net_chiral_generations": 3,
+      "nonstandard_neutral_marginal_currents": 0,
+      "table1_rows": 48,
+      "three_V_L_squared_exact": "8",
+      "untwisted_geometric_moduli_count": 0
+    },
+    "P2_gs_and_ky_obstruction": {
+      "abelian_cubic_triples_exact": 220,
+      "gs_delta_sq_eq8_per_copy": "5/12",
+      "gs_delta_sq_full_D3_exact": "15/4",
+      "k_Y_exact": "11/3",
+      "obstruction_code": "NONCANONICAL_KY_11_OVER_3",
+      "tree_sin2_theta_W_exact": "3/14"
+    },
+    "P3_u1x_singlet_nogo_and_parity": {
+      "breaking_lattice_snf_invariants": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dim4_proton_decay_forbidden": false,
+      "extra_continuous_u1_remaining": 2,
+      "obstruction_code": "UNBROKEN_NONANOMALOUS_U1X_AND_NO_DISCRETE_PARITY",
+      "surviving_sm_discrete_parity_order": 1,
+      "u1x_unbreakable_by_any_Y0_singlets": true
+    },
+    "P4_holomorphic_su3_2_and_racetrack": {
+      "certified_ReS_exact": "1",
+      "dilaton_hessian_positive_definite": true,
+      "obstruction_code": "HOLOMORPHIC_SU3_2_PROTECTION_AND_STRONG_COUPLING_GS_GE_1",
+      "racetrack_stationary_point_certified": true,
+      "su3_2_mass_operators_holomorphically_allowed": false,
+      "table3_benchmarks_audited": 6,
+      "weak_coupling_and_kahler_control_ok": false
+    },
+    "P5_lean_formalization": {
+      "axioms_used": [
+        "propext"
+      ],
+      "compiler_warnings": 0,
+      "lean_version_banner": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "live_mutations_killed": 12,
+      "live_mutations_total": 12,
+      "theorem_count": 26
+    },
+    "P6_figures_and_hygiene": {
+      "figure_pdf_fonts": [
+        "GOFYPY+Arial-BoldMT",
+        "GOFYPY+ArialMT"
+      ],
+      "files_checked": 26,
+      "json_files_checked": 10
+    }
+  },
+  "lane_id": "wave25_C2c_nonclass3_asym_orbifold",
+  "link3_full_pass_granted": false,
+  "manifest_file": "manifest.json",
+  "manifest_sha256": "4c56c25b982bceb9150637e9f17d6f861e76130e13da41e9c362b0e8a1a12964",
+  "primary_model_id": "BKK_Z3_L30_1603_08313",
+  "schema_version": "wave25_c2c_handoff_v1",
+  "verdict": "C2C_OBSTRUCTED_SCOPED_BOTH_C1_AND_C2C4"
+}
