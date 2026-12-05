@@ -220,3 +220,39 @@ def test_b1b_figure_arial_only_300dpi():
         for ln in font_lines:
             fname = ln.split()[0]
             assert ("ArialMT" in fname) or ("Arial-BoldMT" in fname), f"Non-Arial font: {fname}"
+
+
+def test_sl4z_isomorphism_and_p2_mark_ks74_4_04():
+    from toric_b1b import det_q
+    from run_b1b_trilayers import _evaluate_surface_hit
+
+    bridge_path = HERE / "sl4z_bridge_ks74_4_04.json"
+    if not bridge_path.exists():
+        return
+    br = json.loads(bridge_path.read_text(encoding="utf-8"))
+    U = br["sl4z_matrix_U"]
+    assert int(det_q(U)) == 1
+    assert br["source_b2_id"] == "ks_h74_4_83725afcb6a8"
+    assert br["target_b2_id"] == "ks_h74_4_ab37185cc002"
+
+    v_pred = [(-5, -3, -1, -2), (-4, -2, -1, 0), (0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0), (1, 1, 1, 2), (1, 1, 1, 1)]
+    v_04 = [tuple(int(x) for x in v) for v in br["p2_mark_b2_schema_v2"]["dual_vertices_M"]]
+    mapped = sorted(tuple(sum(v[k] * U[k][j] for k in range(4)) for j in range(4)) for v in v_pred)
+    assert mapped == sorted(v_04)
+
+    P_04 = ReflexivePolytope.from_vertices(ReflexivePolytope.from_vertices(v_04).normals)
+    scr_04 = screen_2face_p2_and_dp1(P_04, find_dp1=False, find_f0=False)
+    hit_04 = next(
+        h for h in scr_04["p2_hits"] if h["ray"] == br["p2_star_ray"] and sorted(h["star_verts"]) == sorted(br["p2_star_verts"])
+    )
+    rec = _evaluate_surface_hit(P_04, hit_04)
+    assert rec["g2_pass"] is True
+    assert rec["g3_pass_h21_zero"] is True
+    m = br["p2_mark_b2_schema_v2"]
+    assert m["S_type"] == "dP0"
+    assert m["h21_plus"] == 0
+    assert m["L_budget"] == "40"
+    assert m["sum_chi_o7"] == 139 and m["o3_count"] == 21
+    assert m["e3_condenser_count"] == 58 and m["so8_condenser_count"] == 15
+    assert m["primal_fan_sha256"] == rec["fan_sha256"]
+    assert m["short_range_gravity_intake"] == {"model": "unmatched"}

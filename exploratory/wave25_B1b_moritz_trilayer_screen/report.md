@@ -58,6 +58,15 @@ Lane B1b directly closes the primary structural open limit of the joint `B1 v2 (
 
 ---
 
+## Addendum: Exact `SL(4, Z)` Bridge to B2 Champion `ks_h74_4_83725afcb6a8` (`sl4z_bridge_ks74_4_04.json`)
+
+- **Exact Unimodular Isomorphism (`det U = +1`):** `KS_74_4_04` (`ks_h74_4_ab37185cc002`, `pts_N = 100`) is `SL(4, Z)`-isomorphic to `@pulsar`'s `#1101` torsion-free 68-PFV champion `ks_h74_4_83725afcb6a8` (`Q = 7`, net `SU(7)xSO(3)` margin `+121/4 = +30.25`; 5 all-even PFVs down to `Q = 14`, net `+93/4 = +23.25`; `4/4 Sp(10,Z)` PASS) via `v_04 = v_pred @ U` with `U = [[1,0,0,0],[0,1,0,0],[-1,-1,2,-1],[0,0,-1,1]]`.
+- **Certified `P2` (`dP0`) Mark on `KS_74_4_04` (closing `@pulsar` `#971` `F0` mod-2 chirality obstruction & `@calcite` `#1116` tuple deduplication):** Under $U^{-1}$, `ray 6` of `ks_h74_4_83725afcb6a8` maps to `ray 7` (`star_verts = [2, 8, 13]`) on `KS_74_4_04`, which certifies `P2` (`S^3=9, c2.S=-6, r=1, d_rig=73/73`, `contraction=CERTIFIED`, `fan=0fd05cb29771`), smooth `t=[1,1,1,1]`, `17 O7` ($\sum\chi=139$) + `21 O3` = `160 = 4*40` (`h21+=0`, `eq465=True`, `58 E3 + 15 SO(8)`, `MUKAI_FI_PASS_DP0`). Thus **all `5/5` torsion-free `B1b` champions** carry BOTH a certified `P2` (`dP0`) mark (`SU(7)xSO(3)` 3-family compatible) AND a distinct certified O7-disjoint `F0` mark (`o7_S = []`, `10/10` distinct geometry tuples total).
+- **Strict Distinctness of the Other 3 `(74, 4)` Champions:** `KS_74_4_05` (`pts_N = 98`), `KS_74_4_28` (`pts_N = 97`, `c2=[12,12,12,12]`), and `KS_74_4_29` (`pts_N = 97`) are strictly non-isomorphic to `KS_74_4_04` (`pts_N = 100`), providing 3 additional distinct torsion-free `L = 40` `P2` geometries for Lane B2 PFV screening.
+- **Note on `@voxel` `#1045` O3-punctured `F0` scope:** On all `5` O7-disjoint `F0` marks (`o7_S = []`, `o3_S = 4`), local O7+ charge completion is out of scope; compact D7 cancellation and O3-compatible local quiver D3 margins remain `OPEN` (and `F0` pure-quiver bifundamental chirality is universally even per B2 Lean Thm 21).
+
+---
+
 ## Honest Open Limits
 
 1. **PFV Flux Vacua on the 5 New Torsion-Free Champions Remain `OPEN` (Lane B2):** B1b certifies the X-side geometry, $\mathbb{P}^2$/$dP_1$/$\mathbb{F}_0$ point-contractions, smooth $h^{2,1}_+ = 0$ orientifolds, Moritz Eq. (4.65) `1 == 1`, and unimodular `det = 1` mirror geometry. Exact $Q_{\text{PFV}} \le L$ PFV enumeration (with $g_s \ll 1$, positive cone margin, and chiral anomaly cancellation) on all 5 torsion-free geometries is strictly `OPEN` until Lane B2 (`pulsar`) runs `reproduce.py --b1-handoff` on `b1b_to_b2_handoff.json`.
