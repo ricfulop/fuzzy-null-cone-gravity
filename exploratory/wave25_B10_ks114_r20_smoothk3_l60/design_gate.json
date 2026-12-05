@@ -1,0 +1,130 @@
+{
+  "schema_version": "wave25_b10_design_gate_v1",
+  "lane": "B10-KS114-R20-SmoothK3-L60",
+  "decision_id": "D00",
+  "owner": "pulsar",
+  "routing_authority": "Director #9298 Option (b) disjoint Link 3 extension on KS_114_4_05 R20 (113/113 smooth-K3 L=60)",
+  "target_mark": {
+    "mark_id": "KS_114_4_05_CASE1_P2_R20_e4fdfaa6",
+    "polytope_id": "KS_114_4_05",
+    "b2_vertex_hash_id": "ks_h114_4_b2a72f4a2a9b",
+    "primal_fan_sha256": "e4fdfaa61aa048042bf8f6f336146a35bdd9bcf65c1d8f43dee5332a22174e3c",
+    "primal_cones_count": 584,
+    "h11": 114,
+    "h21": 4,
+    "h11_minus": 0,
+    "h21_plus": 0,
+    "chi_cy3": 220,
+    "L_all_quotient": "60",
+    "L_net_SU7_SO3_quotient": "113/2",
+    "L_net_SU8_SO4_quotient": "56",
+    "target_ray_S": 20,
+    "star_verts": [2, 30, 31],
+    "smooth_k3_o7_ray": 152,
+    "smooth_k3_braun_h": [1, 0, 1],
+    "smooth_k3_chi": 24,
+    "smooth_k3_triple": 0,
+    "smooth_k3_c2_dot": 24,
+    "parity_t": [1, 1, 1, 1],
+    "rigid_e3_count": 88,
+    "rigid_so8_count": 25,
+    "bulk_condenser_full_rank": 113,
+    "unconditional_zero_flux_rank": 113,
+    "N_O3": 62
+  },
+  "upstream_pins": {
+    "b1c_results": {
+      "mirror_relpath": "wave25-B1c-high-L-ks-screen-2026-12-04/results/b1c_results.json",
+      "sha256": "42d51a597122bffcd9f4e98df1a272b3668a267601427c50b2bc5cb40d3a4661",
+      "bytes": 330413
+    },
+    "b1c_champion_polytopes": {
+      "mirror_relpath": "wave25-B1c-high-L-ks-screen-2026-12-04/inputs/champion_polytopes.json",
+      "sha256": "a067f15b94042b6f83995d5d7af400c8c5fcb8ac197700e3ff851a42cd0035cf",
+      "bytes": 8922
+    },
+    "b1c_handoff": {
+      "mirror_relpath": "wave25-B1c-high-L-ks-screen-2026-12-04/wave25_b1c_handoff.json",
+      "sha256": "5bd80caeb8c19a82441b7f018002a5d5bda264523845d544b3c2485f80176a36",
+      "bytes": 39131
+    },
+    "b6b_amd01_handoff": {
+      "mirror_relpath": "wave25-B6b-amd01-xb6b-closure-2026-12-05/wave25_b6b_handoff.json",
+      "sha256": "1b147c42a05c0a94a0a97a4941521d91a0bc99200c88ba7b0200e8d6b6612cce",
+      "bytes": 3240
+    },
+    "b8c_c2_m_lattice": {
+      "mirror_relpath": "wave25-B8c-flux-alpha-prime-control-2026-12-05/results/c2_m_lattice_obstructions.json",
+      "sha256": "cec88b1b8a1b21819be4702c9668e5e4482c6a4cd5a4b29a6dadfdc9a3c4d6a7",
+      "bytes": 52240
+    },
+    "b8c_c3_bbhl": {
+      "mirror_relpath": "wave25-B8c-flux-alpha-prime-control-2026-12-05/results/c3_bbhl_alpha_prime_control.json",
+      "sha256": "c60e402902717053c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d9f0",
+      "bytes": 36571
+    },
+    "b8d_m2a_lin_equiv_all10": {
+      "mirror_relpath": "wave25-B8d-ks106-kahler-extcone-2026-12-05/results/m2a_lin_equiv_all10.json",
+      "sha256": "87ca0f64be61c96e9aa558e18988d3ca8cf35e30b0253d16389c8a77e2ae3a6a",
+      "bytes": 120072
+    },
+    "b8d_handoff": {
+      "mirror_relpath": "wave25-B8d-ks106-kahler-extcone-2026-12-05/wave25_handoff.json",
+      "sha256": "f427418bc29a91627679556cd3477d131cad360f7741f58599ae93091a320f28",
+      "bytes": 6391
+    }
+  },
+  "thresholds": {
+    "weak_gs_max": 0.25,
+    "small_w0_max": 0.001,
+    "multi_shell_rel_shift_max": 0.25,
+    "bbhl_eps_alpha_prime_max": 0.05,
+    "sugra_dw_zero_tol": 1e-10,
+    "sugra_fd_rel_err_max": 1e-6,
+    "hkty_min_S_max": 12,
+    "lean_min_theorems": 24,
+    "lean_min_mutants_killed": 10
+  },
+  "tasks": {
+    "K1": {
+      "name": "Exact 4D mirror geometry, HKTY/GV invariants, even_M & all_even_both PFV racetrack audit (5-shell, all-shell, covariant DW=0 at 80 digits) on KS_114_4_05",
+      "result_file": "results/k1_hkty_gv_pfv_racetracks.json",
+      "references": [
+        "arXiv:2107.09064v3"
+      ]
+    },
+    "K2": {
+      "name": "Independent 584-cone primal fan & Chow ring, 113/113 zero-flux FW verification, smooth-K3 D_152 Whitney Cox ring, and 19 K3-E3 curve ambient lattice & square-free primitivity audit",
+      "result_file": "results/k2_smooth_k3_d152_lattice.json",
+      "expected_k3_e3_curves": 19,
+      "expected_k3_ambient_rank": 16,
+      "expected_k3_ambient_det": -15
+    },
+    "K3": {
+      "name": "Full 113-modulus Kahler cone, exact-Fraction R*=181/28 & K3-disjoint 94/94 R*=1, exact-Fraction Farkas Pfaffian walls, BBHL alpha'-control, and live 226x226 BBHL SUGRA Hessian with 50-digit mpmath FD",
+      "result_file": "results/k3_kahler_farkas_sugra_226.json",
+      "expected_full_R_star": "181/28",
+      "expected_k3_disjoint_R_star": "1"
+    },
+    "K4": {
+      "name": "AST-audited strict zero-import cross-check and Pure-Init Lean 4.36.0 formal certificate (B10Cert.lean)",
+      "crosscheck_result_file": "results/k4a_zero_import_crosscheck.json",
+      "lean_file": "lean/B10Cert.lean",
+      "lean_status_file": "results/k4b_lean_status.json"
+    },
+    "K5": {
+      "name": "300-dpi Arial-only 4-panel figure, fail-closed wave25_handoff.json, report.md, reproduce.py --check, full pytest suite, and byte-identical mirror replay",
+      "handoff_file": "wave25_handoff.json",
+      "figure_pdf": "figures/b10_ks114_r20_audit.pdf",
+      "figure_png": "figures/b10_ks114_r20_audit.png"
+    }
+  },
+  "non_negotiable_guards": {
+    "d00_files_immutable": ["design_gate.json", "verdict.py", "test_gate.py"],
+    "quarantine_commits_forbidden": ["c3c4dca", "a0a5f68", "417c8be"],
+    "remote_spend_usd_max": 0.0,
+    "link4_day0_pass_claimed_must_be_false": true,
+    "fabricated_proxy_spectrum_used_must_be_false": true,
+    "lean_classical_choice_forbidden": true
+  }
+}
