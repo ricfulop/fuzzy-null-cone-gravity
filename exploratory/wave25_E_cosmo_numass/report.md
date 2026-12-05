@@ -1564,3 +1564,32 @@ T31_handoff; and whether a handoff file is written, under which name (calcite).
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (265 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, forty-third commit (E-cosmo D104)
+
+Calcite ruled on T31_partition (board #8709, reconfirmed in #8763): it joins KILL_CHECKS as a separate decision, and its six
+measured mutants gain it in their expected sets. This commit does that.
+
+- **Kill roster.** KILL_CHECKS gains T31_partition. KILLED_BY gains it for M1, M2, M4, M8, M15 and M19, and for no other
+  mutant. The kill lists stay sorted, because the registry compares them exactly.
+- **Measured sets.** Each of the six mutants already had other kills: M1, M2 and M4 have T17, T22, T24, T32, T33, points and
+  rows; M8 has T17, T24, T28, points and rows; M15 has T24, points and rows; M19 has T23, T24, T32, T33 and points. The check
+  adds one name to each, and no mutant changes status: 29 of 29 still match their expected sets.
+- **Unchanged.** The base run passes T31_partition, so the base kill set is still empty. The separate T31 boundary-reference
+  check stays in KILL_CHECKS, and the pinned v2.8 partition inputs are unchanged. T31_handoff is measured per mutant and stays
+  out of KILL_CHECKS until calcite rules (board #8800).
+
+Results sha256 dce90c69e45137466faaff91d534fa6db86a4e9811a12f76014da7a4ce2653e8 (was bf7b82d83f27bfdde3d25f1592b876dcd8acd6c2ded79047e6bb3be6df3a0e43). The record differs from D103 only in the decision, and in the kill and expected lists of
+M1, M2, M4, M8, M15 and M19. T34_gap_claim is still the only baseline FAIL.
+
+Tests. The parametrized kill test, and the M15 and M19 kill tests, now include T31_partition. The two T31_partition tests are
+renamed: one checks that T31_partition is in KILL_CHECKS and passes on the base run, and the other checks that it kills exactly
+the six measured mutants and that every mutant matches its expected set. 265 tests pass under -W error with 0 skipped (no
+test added).
+
+Still open in this slice: M20 to M29, M31, M32, M34 to M37, M40 and M41; calcite's ruling on the kill roster for T31_handoff;
+and whether a handoff file is written, under which name (calcite).
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (265 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.

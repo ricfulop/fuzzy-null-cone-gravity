@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D103).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D104).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -896,23 +896,23 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M30", ["T22"]),
     ("M38", ["T32"]), ("M39", ["T32"]), ("M42", ["T32"]),
     ("M13", ["T17"]), ("M33", ["T24"]),
-    ("M1", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
-    ("M2", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
+    ("M1", ["T17", "T22", "T24", "T31_partition", "T32", "T33", "points", "rows"]),
+    ("M2", ["T17", "T22", "T24", "T31_partition", "T32", "T33", "points", "rows"]),
     ("M3", ["points", "rows"]),
-    ("M4", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
+    ("M4", ["T17", "T22", "T24", "T31_partition", "T32", "T33", "points", "rows"]),
     ("M5", ["T22", "T24", "T32", "T34", "points", "rule_b"]),
     ("M6", ["T22", "T24", "T32", "T34", "points", "rows"]),
     ("M7", ["T14"]),
-    ("M8", ["T17", "T24", "T28", "points", "rows"]),
+    ("M8", ["T17", "T24", "T28", "T31_partition", "points", "rows"]),
     ("M9", ["points", "rows"]),
     ("M10", ["T6"]),
     ("M11", ["T24", "T32", "points", "rows"]),
     ("M12", ["points", "rows"]),
-    ("M15", ["T24", "points", "rows"]),
+    ("M15", ["T24", "T31_partition", "points", "rows"]),
     ("M16", ["T16", "T6"]),
     ("M17", ["T17", "T23", "T28"]),
     ("M18", ["T17", "T23", "T24", "T28"]),
-    ("M19", ["T23", "T24", "T32", "T33", "points"]),
+    ("M19", ["T23", "T24", "T31_partition", "T32", "T33", "points"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1822,7 +1822,7 @@ def test_M15_kills_by_T24_points_and_rows_and_leaves_the_gate_and_the_switch_unc
     before = copy.deepcopy(gate29)
     fails, _ = rp.run_checks(gate28, gate29, "M15")
     assert gate29 == before                  # the mutant writes nothing into the gate
-    kills = ["T24", "points", "rows"]
+    kills = ["T24", "T31_partition", "points", "rows"]
     assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == kills
     for name in rp.KILL_CHECKS:
         if name not in kills:
@@ -2009,7 +2009,7 @@ def test_M17_fails_T17_T23_and_T28_only_and_leaves_the_gate_and_the_switch_uncha
 # input guards and the joint and interval rules are unchanged. The measured change set is the 14 point and probe labels
 # below, with kills points 14, T24 6, T32 2 and T33 3, and T17, T28 and the rows clean. M19 is independent of M17 (D98).
 # D101 (calcite #8499) adds T23 1: B26, the box fixture whose label moves to SURVIVES_OSC_LCDM.
-M19_KILLS = ["T23", "T24", "T32", "T33", "points"]
+M19_KILLS = ["T23", "T24", "T31_partition", "T32", "T33", "points"]
 M19_FLIPS = ["B01", "B04", "B05", "B07", "B08", "B10", "B14", "B26", "I19.p1", "I19.p2",
              "I43.p1", "I43.p2", "I43.p9", "I43.p10"]
 M19_FREEZE_FLIPS = ["B01", "B04", "B05", "B07", "B08", "B10", "B14"]
@@ -2277,9 +2277,9 @@ def _partition_record(gate28, th=None):
     return rp.check_T31_partition(gate28, rp.thresholds(gate28) if th is None else th)
 
 
-def test_T31_partition_is_a_measured_check_and_passes_on_the_base_run(gates):
+def test_T31_partition_is_a_kill_check_from_D104_and_passes_on_the_base_run(gates):
     gate28, gate29 = gates
-    assert "T31_partition" not in rp.KILL_CHECKS      # calcite has not ruled on it yet (D102)
+    assert "T31_partition" in rp.KILL_CHECKS          # calcite ruled it a kill check on #8709 (D104)
     fails, rec = rp.run_checks(gate28, gate29)
     assert fails["T31_partition"] == []
     assert rec["partition"]["probes"] == PROBE_COUNT == rec["partition"]["probes_holding"]
@@ -2359,13 +2359,14 @@ def test_T31_partition_fails_when_an_expect_moves_and_writes_nothing(gates):
     assert gate28 == before                                                             # the check reads and writes nothing
 
 
-def test_T31_partition_is_measured_under_the_label_mutants_and_no_other(gates):
+def test_T31_partition_kills_exactly_the_six_mutants_it_measures(gates):
     gate28, gate29 = gates
     measured = sorted(m for m in rp.MUTANTS if rp.run_checks(gate28, gate29, m)[0]["T31_partition"])
     assert measured == PARTITION_MEASURED_FAILS
     mutants = rp.build_report()["mutants"]
     assert sorted(m for m in mutants if mutants[m]["T31_partition_fails"]) == PARTITION_MEASURED_FAILS
-    assert all("T31_partition" not in mutants[m]["kills"] for m in mutants)
+    assert all(("T31_partition" in mutants[m]["kills"]) == (m in PARTITION_MEASURED_FAILS) for m in mutants)
+    assert all(mutants[m]["as_expected"] for m in mutants)
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)
