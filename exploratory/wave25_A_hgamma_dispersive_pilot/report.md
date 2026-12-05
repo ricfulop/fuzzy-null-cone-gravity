@@ -16,7 +16,7 @@ Cost: CPU on the local machine only, $0 remote spend. `reproduce.py` takes about
 | G1 finite l > 200, uniform remainder | not yet bounded | OPEN |
 | G1 overall grade at c1 = 28.01 | CERTIFIED-FINITE | the gate's computed verdict |
 | G2 SM positive control (M = m_e) | SM is inside the bound and the sign-reversed SM is excluded | PASS-CONDITIONAL-ON-R_TAIL |
-| G3 beta species row | beta_SM = -26.653 GeV^-2 | NUMERICAL, no PASS credit |
+| G3 beta species row | beta_SM in [-26.653, -24.710] GeV^-2 | NUMERICAL, no PASS credit |
 
 Link 1 PASS is **not** claimed (`link1_pass_claimed: false` in `wave25_handoff.json`).
 
@@ -73,7 +73,11 @@ Retraction (D10). The numerical claim in f87b5c8 was wrong. It said C_inf b^3 >=
 
 `tail_lemma_a.py` proves mu_j = int phi p^(2j) dp < 0 for every real j >= 2, at all five rungs. The proof applies Descartes to the numerator of mu_j(2 + t), whose coefficients are all negative.
 
-Consequence: the finite-l correction A(x) = -sum_{j>=2} mu_j x^j satisfies A(x) >= |mu_2| x^2 > 0. At c1 = 28.01, mu_2 = -9799/277200.
+Consequence for **Ig1 only**: the finite-l correction A_1(x) = -sum_{j>=2} mu_j x^j satisfies A_1(x) >= |mu_2| x^2 > 0. At c1 = 28.01, mu_2 = -9799/277200.
+
+Scope correction (@vertex #988, 442bddf, accepted as D17):
+- For Ig2 the y/(1+y) series alternates, so the bound above does not carry over directly.
+- @vertex's Lean proof (|mu_j| decreasing for j >= 2, c1 <= 84) gives A_2(x) >= (|mu_2| - |mu_3| x) x^2 >= (|mu_2| - |mu_3|) x^2. At c1 = 28.01 that is 0.010877 x^2, i.e. 30.8% of |mu_2| x^2 at x = 1.
 
 ### Finite l > 200 (OPEN)
 
@@ -125,7 +129,11 @@ Couplings, with the baseline amended per D12:
 - beta_W = +alpha/(240 pi m_W^2).
 
 Results:
-- beta_SM = -26.653 GeV^-2. The electron dominates; W contributes +1.5e-9.
+- beta_SM in [-26.653, -24.710] GeV^-2 (@photon #913).
+  - Lower end: perturbative quark loops at current masses; u and d supply 7.3%.
+  - Upper end: leptons, W and the charged-pion scalar loop (+1.7e-4).
+  - The electron alone gives -24.710; W contributes +1.5e-9.
+  - Quote the interval, not the point value.
 - Value at HMRV's printed normalisation: -13.33.
 - beta^2 M^4 at m_e: 4.84e-11.
 

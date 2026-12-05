@@ -88,6 +88,23 @@ def test_g2_g3_recomputes_and_headlines():
     assert math.isclose(stored["G3"]["beta_SM_fermions_plus_W_GeV-2"], -26.6534, rel_tol=1e-5)
 
 
+def test_g3_interval_and_per_poly_dump():
+    g3 = _load("g2_g3_results.json")["G3"]
+    lo, hi = g3["beta_SM_interval_GeV-2"]
+    assert math.isclose(lo, -26.6534, rel_tol=1e-5) and math.isclose(hi, -24.7104, rel_tol=1e-5)
+    d = _load("g1_per_poly_verdicts_L200.json")
+    assert d["n_rows"] == 1500 == len(d["rows"]) and all(r["verdict"] == "POS" for r in d["rows"])
+    for c1 in LADDER:
+        n1 = sum(r["c1"] == c1 and r["functional"] == "Ig1" for r in d["rows"])
+        n2 = sum(r["c1"] == c1 and r["functional"] == "Ig2_lower_K60" for r in d["rows"])
+        assert (n1, n2) == (101, 199)
+    mu = ig1.moments(Fr("28.01"), 201)
+    a = ig1.to_int_poly(ig1.lambda_poly(200, mu))
+    row = next(r for r in d["rows"] if r == {**r, "functional": "Ig1", "l": 200, "c1": "28.01"})
+    import g1_verdict_dump
+    assert row["int_poly_sha256"] == g1_verdict_dump.poly_sha(a)
+
+
 def test_handoff_matches_rebuild():
     assert _load("wave25_handoff.json") == json.loads(json.dumps(reproduce.build_handoff(), allow_nan=False))
     h = _load("wave25_handoff.json")

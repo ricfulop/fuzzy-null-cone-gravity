@@ -24,6 +24,7 @@ STEPS = [
     ["cinf_cert.py"],
     ["tail_lemma_a.py"],
     ["g2_g3_sm.py"],
+    ["g1_verdict_dump.py"],
 ]
 
 
@@ -87,6 +88,7 @@ def build_handoff():
                "reverse_SM_excluded": g2["G2_discriminates_sign"],
                "grade": g2_grade},
         "G3_beta_SM_GeV-2": g2["G3"]["beta_SM_fermions_plus_W_GeV-2"],
+        "G3_beta_SM_interval_GeV-2": g2["G3"]["beta_SM_interval_GeV-2"],
         "inputs_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((HERE / "inputs").iterdir())},
         "link1_pass_claimed": False,
         "remote_spend_usd": 0,

@@ -28,6 +28,7 @@ MP = 2.435e18            # reduced Planck mass, GeV (gate)
 H0 = 2.1332e-42 * 0.6736  # GeV (gate: Planck 2018)
 C1 = Fr("28.01")
 M_W = 80.3692            # GeV, PDG 2024 (declared here; W rows only)
+M_PI_CHARGED = 0.13957039  # GeV, PDG; charged-pion scalar loop for the hadronic end of the G3 interval (photon #913)
 HADRON_BOX_REL = 1.86e-3  # @lumen A4b M2: widest (naive current-quark) non-electron shift relative to electron g2
 
 
@@ -67,12 +68,15 @@ def compute():
         ncq2 = float(Fr(s["N_c_Q2"]))
         g2 = float(g2_dirac) * ncq4 * ALPHA**2 / m**4
         beta = float(beta_dirac) * ncq2 * ALPHA / (math.pi * m**2)
-        rows.append({"name": s["name"], "mass_GeV": s["mass_GeV"], "g2_GeV-4": g2, "beta_GeV-2": beta})
+        rows.append({"name": s["name"], "kind": s["kind"], "mass_GeV": s["mass_GeV"], "g2_GeV-4": g2,
+                     "beta_GeV-2": beta})
         g2_sum += g2
         beta_sum += beta
         beta_sum_hmrv += float(beta_dirac_hmrv) * ncq2 * ALPHA / (math.pi * m**2)
     g2_W = float(g2_w) * ALPHA**2 / M_W**4
     beta_W = ALPHA / (240 * math.pi * M_W**2)
+    beta_lept = sum(r["beta_GeV-2"] for r in rows if r["kind"] == "lepton")
+    beta_pi = ALPHA / (720 * math.pi * M_PI_CHARGED**2)
     g2_e = rows[[r["name"] for r in rows].index("e")]["g2_GeV-4"]
     g2_total = g2_sum + g2_W
     g2_lower = g2_e * (1 - HADRON_BOX_REL)  # conservative: electron only, minus widest hadronic box
@@ -96,6 +100,11 @@ def compute():
     res["G2_discriminates_sign"] = bool(res["M_eq_me_primary"]["C_reverse_SM_excluded"])
     res["G3"] = {"beta_SM_fermions_GeV-2": beta_sum, "beta_SM_fermions_plus_W_GeV-2": beta_sum + beta_W,
                  "beta_SM_hmrv_printed_sensitivity_GeV-2": beta_sum_hmrv + beta_W / 2,
+                 "beta_SM_interval_GeV-2": [beta_sum + beta_W, beta_lept + beta_W + beta_pi],
+                 "beta_SM_interval_note": ("lower end: perturbative quark loops at current masses (u/d share "
+                                           f"{(beta_sum - beta_lept) / beta_sum:.4f}); upper end: leptons + W + "
+                                           "charged-pion scalar loop +alpha/(720 pi m_pi^2); quote the interval, "
+                                           "not a point value (photon #913)"),
                  "beta2_M4_at_me": (beta_sum + beta_W) ** 2 * me**4,
                  "schematic_species_ratio_MP2_over_M2": (MP / me) ** 2,
                  "label": "NUMERICAL, no PASS credit (HMRV fig. 5 boundary is uncertified SDPB output)"}

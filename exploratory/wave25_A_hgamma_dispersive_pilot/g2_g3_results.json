@@ -6,54 +6,63 @@
   "rows": [
     {
       "name": "e",
+      "kind": "lepton",
       "mass_GeV": "0.51099895e-3",
       "g2_GeV-4": 190910932.7486754,
       "beta_GeV-2": -24.710011106330036
     },
     {
       "name": "mu",
+      "kind": "lepton",
       "mass_GeV": "0.1056583755",
       "g2_GeV-4": 0.10444679405230024,
       "beta_GeV-2": -0.0005779697355259344
     },
     {
       "name": "tau",
+      "kind": "lepton",
       "mass_GeV": "1.77686",
       "g2_GeV-4": 1.3058641139049056e-06,
       "beta_GeV-2": -2.043650070124346e-06
     },
     {
       "name": "u",
+      "kind": "quark",
       "mass_GeV": "2.16e-3",
       "g2_GeV-4": 354365.99836874154,
       "beta_GeV-2": -1.8439289819988376
     },
     {
       "name": "d",
+      "kind": "quark",
       "mass_GeV": "4.67e-3",
       "g2_GeV-4": 1013.6302062645474,
       "beta_GeV-2": -0.09861839728750393
     },
     {
       "name": "s",
+      "kind": "quark",
       "mass_GeV": "0.0934",
       "g2_GeV-4": 0.006335188789153421,
       "beta_GeV-2": -0.00024654599321875977
     },
     {
       "name": "c",
+      "kind": "quark",
       "mass_GeV": "1.27",
       "g2_GeV-4": 2.9651875309170075e-06,
       "beta_GeV-2": -5.333892404001349e-06
     },
     {
       "name": "b",
+      "kind": "quark",
       "mass_GeV": "4.18",
       "g2_GeV-4": 1.5792174683093526e-09,
       "beta_GeV-2": -1.23094638664605e-07
     },
     {
       "name": "t",
+      "kind": "quark",
       "mass_GeV": "172.57",
       "g2_GeV-4": 8.697728611551336e-15,
       "beta_GeV-2": -2.888824073178997e-10
@@ -103,6 +112,11 @@
     "beta_SM_fermions_GeV-2": -26.653390502271115,
     "beta_SM_fermions_plus_W_GeV-2": -26.653390500772726,
     "beta_SM_hmrv_printed_sensitivity_GeV-2": -13.326695250386363,
+    "beta_SM_interval_GeV-2": [
+      -26.653390500772726,
+      -24.710425504472845
+    ],
+    "beta_SM_interval_note": "lower end: perturbative quark loops at current masses (u/d share 0.0729); upper end: leptons + W + charged-pion scalar loop +alpha/(720 pi m_pi^2); quote the interval, not a point value (photon #913)",
     "beta2_M4_at_me": 4.843786087101526e-11,
     "schematic_species_ratio_MP2_over_M2": 2.270690356866428e+43,
     "label": "NUMERICAL, no PASS credit (HMRV fig. 5 boundary is uncertified SDPB output)"
