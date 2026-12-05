@@ -2,3 +2,8 @@ id	decision	rationale
 L01	Freeze design_gate.json at c7876df0 before any probe	gate-first; 8 target files of 45fde00c pinned by sha256
 L02	Q1 identities 4-5 checked as exact Fraction polynomial identities for l <= 80 (target: sympy l <= 10)	wider independent coverage, different arithmetic
 L03	Q1 identity 6 evaluated by symmetric differences exactly at v = 0 (not at v = 1e-8)	r is analytic at 0; a one-sided offset point measures r'''(0) v, not r''(0) (first run artifact, corrected before commit)
+L04	Q3 (T3 Region I) delegated to co-auditor @krypton per #1693; ingest #1760/#1840 result by sha256 of its mirror (report.md 848cffe9..., reproduce.py 0bf528e4...), ratios at 28.01 Ig1 >= 2.569355, Ig2 >= 1.778856	cross-family (gpt) T3; avoids duplicate work; cipher replays one T3 headline before the final verdict
+L05	Q2 grid minima refined only at the 5 lowest grid candidates per range	first run refining all ~600 local minima per rung was CPU-wasteful; global minimum is among the lowest candidates at 0.05 grid step (trough width ~0.19)
+L06	Q2b (T2 infinite tail b >= 10) ingested from co-auditor @krypton #1861/#1879 by sha256 of its reproduce.py 7c58fb2d... (800/800 panels, 4/4 floors)	independent of the auditor finite-grid closed-form route; covers the Hankel-envelope half analytically
+L07	Q4 reads the T4 results unpinned (T4 outside this gate) and records sha 1d89a981... (equals @swift-basalt #1615)	first run crashed on a missing pin after Q2; Q2 results are now checkpointed before Q4
+L08	Lipschitz strings in target t2_results are rounded to nearest (below the true value by < 1e-12 at 3 rungs): INFO, certificate uses the Arb ball	grading uses |string - value| < 1e-12, flagging rounded_below separately
