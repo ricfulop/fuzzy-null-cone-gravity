@@ -49,3 +49,20 @@ def test_photon_pole_cuts_finite_on_pole():
     lP, ltP = B.factor_square(L, Lt, 0, 1)
     cmin, cbeta = PP.cuts(L, Lt, lP, ltP)
     assert abs(cmin) > 1 and abs(cbeta) > 1
+
+
+def test_photon_pole_pins_graviton_record(tmp_path, monkeypatch):
+    """@helix #3071: the photon pole reads both graviton rows and pins the record by sha256 and dps."""
+    import hashlib
+    name = "a3b_g0b_beta_graviton_pole.json"
+    with open(os.path.join(HERE, "results", name), "rb") as f:
+        raw = f.read()
+    mp.mp.dps = 30
+    sha, dps, c_mm, c_pp = PP.graviton_reference(name)
+    assert sha == hashlib.sha256(raw).hexdigest() and dps == 30
+    assert abs(c_mm - 1) < mp.mpf("1e-18") and abs(c_pp - 1) < mp.mpf("1e-18") and c_mm != c_pp
+    # mutation: a tampered record changes the pin
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results" / name).write_bytes(raw.replace(b"0.99999999999999999979981", b"0.99999999999999999979982"))
+    monkeypatch.setattr(PP, "HERE", str(tmp_path))
+    assert PP.graviton_reference(name)[0] != sha

@@ -105,7 +105,7 @@ def build(dps=30, seed=11, rel_r="1e-5"):
     tol = mp.mpf(10) ** -20
     c_ok = all(abs(c - cs[0]) < tol for c in cs) and abs(abs(cs[0]) - 1) < tol
     return {"unit": "A3b G0b: beta-split graviton-pole residues vs kit beta 3-point cuts", "dps": dps, "seed": seed,
-            "circle_radius_rel": rel_r, "rows": rows, "c_common": mp.nstr(mp.re(cs[0]), 20),
+            "circle_radius_rel": rel_r, "rows": rows, "c_common": mp.nstr(mp.re(cs[0]), 25),
             "max_beta0_beta2_rel": mp.nstr(worst, 5), "pass_1e-20": bool(c_ok and worst < tol)}
 
 
