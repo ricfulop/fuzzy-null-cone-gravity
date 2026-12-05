@@ -52,11 +52,25 @@
         "final_commit": "753a0aa34a4382223ba692a0ecbe2b5060b3a959",
         "freeze_commit": "f22d8b78dafb33c7f224e7af4f5c48a9b08ebc74"
       }
+    },
+    "AMD-05": {
+      "closes_findings": [
+        "@calcite #1026 (E1b Hyper-K 10-yr 3.2e34 yr forecast-only metadata added alongside DUNE 1.3e34 yr + exact Decimal 5.89999999999999999999e33 -> EXCLUDED)",
+        "@lattice #1110 & @swift-pumice #1144 (E-cosmo v2.2 cd1fd14 / design_gate_v2_2.json 1c543911: UNRESOLVED_CONTACT on R06/R18/R19, 29/29 rows, 203/203 flags, 6/6 60-digit values_decimal, 0.103 eV -> UNRESOLVED_CONVENTION)",
+        "@calcite #1044, @voxel #1064, & @torus #1154 (B2 trilayer cascade exports full mark key (b2_vertex_hash_id, primal_fan_sha256, parity_t, target_ray, S_type) + mirror_lattice_index + exact (M, K_std) witness reconciliation separating appearances vs distinct vertex-flux tuples)",
+        "@calcite #1081/#1116 & @swift-basalt #1155 (live B1b handoff bbb78f42: 10 provenance records / 9 distinct torsion-free index-1 geometry tuples fail-closed + ALLOWED_GRAVITY_JSON_KEYS strict key whitelist rejecting flattened rows)"
+      ],
+      "prior_amd04_freeze": {
+        "classifier_sha256": "e18b9e9fbafd1da21d7cff85665ca66bda8b5eea07300df21871fd11d8583354",
+        "design_gate_sha256": "74deb9834c16128c7864b7e434947bcbf850febf1b037384a951bca607bbfcf5",
+        "final_commit": "8261930c886c3b957064c23787c6c94af9cc79a5",
+        "freeze_commit": "cfb023211fdbb54e5c2a591b12b6de99d943c60c"
+      }
     }
   },
   "classifier_code": {
     "path": "classifier.py",
-    "sha256": "e18b9e9fbafd1da21d7cff85665ca66bda8b5eea07300df21871fd11d8583354"
+    "sha256": "478f83dba9525900ce7a2144c254de0e21b50a4350cfc5228d40a62b8143ea0a"
   },
   "compute_guardrails": {
     "backend": "local_cpu",
@@ -126,9 +140,10 @@
         "9c744f7",
         "a0af55f",
         "066377e",
-        "65ef8a5"
+        "65ef8a5",
+        "dfcab6f"
       ],
-      "summary": "Kreuzer-Skarke favorable P2/dP1 orientifolds + PFVs (B1-PASS -> B2 Moritz trilayers KS_75_3_08 [L=40, 2 PFVs] & KS_59_3_02 [L=32, 70 PFVs] fail-closed; ks_h60_4 & ks_h61_4 open)"
+      "summary": "Kreuzer-Skarke favorable P2/dP1/F0 orientifolds + PFVs (live B1b dfcab6f bbb78f42 10 provenance records / 9 distinct torsion-free index-1 geometry tuples + B2 index-2 Moritz trilayers KS_75_3_08 [L=40, 2 PFVs] & KS_59_3_02 [L=32, 70 PFVs] fail-closed; ks_h60_4 & ks_h61_4 open)"
     }
   },
   "model_family": "Gemini",
@@ -142,8 +157,8 @@
     ],
     "handoff": "matrix_handoff.json",
     "lean_file": "lean/InverseFilterMatrix.lean",
-    "lean_min_mutations_killed": 12,
-    "lean_min_theorems": 32,
+    "lean_min_mutations_killed": 13,
+    "lean_min_theorems": 34,
     "report": "report.md",
     "reproduce": "reproduce.py",
     "results": "results/survival_matrix.json",
@@ -169,8 +184,8 @@
         "2503.14744",
         "2410.05380"
       ],
-      "audit_provenance": "@lattice design_gate_v2_1.json (sha256 f8f606d0, 27 rows, 7 FC/degenerate flags; v1 handoff withdrawn) + @calcite #926/#951 + @swift-krypton #451/#813/#967 + @helix #820",
-      "rule": "arXiv:2503.14744v3 p. 14 two-tier NuFIT 6.0 IC24 corridor: Eqs. (25)/(27) physical oscillation-prior survival edges (NO <= 0.101 eV, IO <= 0.133 eV) vs Eqs. (26)/(28) degenerate hard-cut approximation kill edges (NO > 0.105 eV, IO > 0.135 eV) with UNRESOLVED_CONVENTION buffer between, Eqs. (22)/(23) lightest-mass kills (NO > 0.023 eV, IO > 0.024 eV), 3-sigma box floors (NO 0.05782623 eV, IO 0.09758237 eV) FAIL_OSC, MARGINAL_OSC no survival credit, DE -> UNRESOLVED_DE, 7 non-killing degenerate/FC flags (adding FC 0.126/0.177 eV per v2.1), plus exact square-root-free Fraction splitting-box feasibility & clipped paired (sum, lightest) evaluation (#926/#951)"
+      "audit_provenance": "@lattice cd1fd14 design_gate_v2_2.json (sha256 1c543911, 29 rows, 203 flags, 6 values_decimal; v1 handoff withdrawn) + @swift-pumice #1144 + @calcite #926/#951 + @swift-krypton #451/#813/#967 + @helix #820",
+      "rule": "arXiv:2503.14744v3 p. 14 two-tier NuFIT 6.0 IC24 corridor (E-cosmo v2.2 cd1fd14): survival < 0.101/0.133 eV & lightest < 0.023/0.024 eV; UNRESOLVED_CONTACT at exact 0.101/0.133 or 0.023/0.024 boundary; UNRESOLVED_CONVENTION in (0.101, 0.105] NO / (0.133, 0.135] IO; KILLED_OSC_95 > 0.105/0.135 eV or lightest > 0.023/0.024 eV; 3-sigma box FAIL_OSC; MARGINAL_OSC no survival credit; DE -> UNRESOLVED_DE; 7 non-killing flags; 29 rows & 6 60-digit values_decimal; plus exact Fraction q^2 - 4ab splitting-box feasibility & clipped paired evaluation (#926/#951)"
     },
     "primordial_r_and_axion_cdi": {
       "arxiv": [
@@ -183,10 +198,11 @@
     "proton_dim5_p_Knu": {
       "arxiv": [
         "1408.1195",
+        "1805.04163",
         "2002.03005"
       ],
-      "audit_provenance": "@swift-xenon 0a3e70a/b56a079 + @swift-krypton #375 + @calcite #386/#431 + @swift-krypton #684",
-      "rule": "SK 90% CL tau_hi < 5.9e33 yr EXCLUDED (tau_lo <= 0 raises ValueError); contact UNRESOLVED; DUNE 400 kt-yr 1.3e34 yr forecast reports both fully_within and overlaps_forecast_reach"
+      "audit_provenance": "@swift-xenon 0a3e70a/b56a079 + @swift-krypton #375 + @calcite #386/#431/#1026 + @swift-krypton #684",
+      "rule": "SK 90% CL tau_hi < 5.9e33 yr EXCLUDED using exact Decimal (tau_lo <= 0 raises ValueError); contact UNRESOLVED; DUNE 400 kt-yr 1.3e34 yr and Hyper-K 10-yr 1.9 Mt-yr 3.2e34 yr forecasts report both fully_within and overlaps_forecast_reach"
     },
     "proton_dim6_p_epio": {
       "arxiv": [
@@ -201,8 +217,8 @@
       "arxiv": [
         "2002.11761"
       ],
-      "audit_provenance": "@calcite v4/v4.1 86c0d34/6dd9851 (gate fac4c5fe, #479/#503/#705/#890/#916/#1007/#1021) + @basalt #587 + @argon #898 + @swift-argon 381bd8cc + @swift-boron #965/#998",
-      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um using exact Decimal comparisons end-to-end (including loads_strict_json_decimal sibling intake), attractive a_lo > 0, every supplied lambda endpoint > 0, conflicting range_um/lambda_um aliases rejected via ValueError, explicit non-single_yukawa model labels routed fail-closed to TEMPLATE_CHECK_REQUIRED (#1007), complete {18w,54w,120w} harmonics, 7/7 raw-JSON fixture parity; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and COMPATIBLE/OPEN are forbidden"
+      "audit_provenance": "@calcite v4/v4.1 86c0d34/6dd9851 (gate fac4c5fe, #479/#503/#705/#890/#916/#1007/#1021/#1081/#1116) + @basalt #587 + @argon #898 + @swift-argon 381bd8cc + @swift-boron #965/#998",
+      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um using exact Decimal comparisons end-to-end (including loads_strict_json_decimal sibling intake), attractive a_lo > 0, every supplied lambda endpoint > 0, conflicting range_um/lambda_um aliases rejected via ValueError, ALLOWED_GRAVITY_JSON_KEYS whitelist rejecting flattened mark keys (#1081), explicit non-single_yukawa model labels routed fail-closed to TEMPLATE_CHECK_REQUIRED (#1007), complete {18w,54w,120w} harmonics, 7/7 raw-JSON fixture parity; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and COMPATIBLE/OPEN are forbidden"
     },
     "thermal_axiverse_and_modulus_dneff": {
       "arxiv": [

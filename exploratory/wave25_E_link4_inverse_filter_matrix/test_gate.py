@@ -1,4 +1,4 @@
-"""Gate validation and reconciled multi-corridor adversarial tests (Wave 25 E-Matrix, AMD-04)."""
+"""Gate validation and reconciled multi-corridor adversarial tests (Wave 25 E-Matrix, AMD-05)."""
 
 from __future__ import annotations
 
@@ -71,6 +71,8 @@ def test_design_gate_schema_amd01_and_classifier_sha() -> None:
     assert amd03["prior_amd02_freeze"]["freeze_commit"] == "7806f3d063a9397885e31ef57f8900d0c2837dff"
     amd04 = gate["amendment_history"]["AMD-04"]
     assert amd04["prior_amd03_freeze"]["freeze_commit"] == "f22d8b78dafb33c7f224e7af4f5c48a9b08ebc74"
+    amd05 = gate["amendment_history"]["AMD-05"]
+    assert amd05["prior_amd04_freeze"]["freeze_commit"] == "cfb023211fdbb54e5c2a591b12b6de99d943c60c"
     assert "c5d2a44" in gate["disjoint_scope_boundaries"]["e_schema_owned_by_swift_lumen"]
 
     clf_bytes = (TRACK_DIR / "classifier.py").read_bytes()
@@ -81,7 +83,7 @@ def test_design_gate_schema_amd01_and_classifier_sha() -> None:
 
 def test_decisions_tsv_and_repo_hygiene() -> None:
     lines = (TRACK_DIR / "decisions.tsv").read_text(encoding="utf-8").splitlines()
-    assert len(lines) >= 23
+    assert len(lines) >= 25
     assert lines[0].split("\t") == [
         "id",
         "decision",
@@ -330,13 +332,13 @@ def test_ecosmo_v2_two_tier_neutrino_rules_and_guards() -> None:
     assert clf.classify_neutrino_sum("NO", 0.102, 0.110)["status"] == "UNRESOLVED"
     assert clf.classify_neutrino_sum("NO", 0.06, 0.101)["status"] == "UNRESOLVED"
 
-    # Exact scalar evaluate_ecosmo_v2_point on inclusive edges & guards
+    # Exact scalar evaluate_ecosmo_v2_point per E-cosmo v2.2 UNRESOLVED_CONTACT & guards
     r06 = clf.evaluate_ecosmo_v2_point("NO", 0.101, lightest_eV=0.0222)
-    assert r06["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM" and r06["status"] == "COMPATIBLE"
+    assert r06["raw_ecosmo_v2_status"] == "UNRESOLVED_CONTACT" and r06["status"] == "UNRESOLVED"
     r08 = clf.evaluate_ecosmo_v2_point("NO", 0.105)
     assert r08["raw_ecosmo_v2_status"] == "UNRESOLVED_CONVENTION" and r08["status"] == "UNRESOLVED"
     r19 = clf.evaluate_ecosmo_v2_point("IO", 0.133, lightest_eV=0.024)
-    assert r19["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM" and r19["status"] == "COMPATIBLE"
+    assert r19["raw_ecosmo_v2_status"] == "UNRESOLVED_CONTACT" and r19["status"] == "UNRESOLVED"
 
     with pytest.raises(ValueError, match="3 \\* lightest"):
         clf.evaluate_ecosmo_v2_point("NO", 0.06, lightest_eV=0.025)
@@ -524,3 +526,49 @@ def test_calcite_1007_contradictory_gravity_metadata_and_boron_probes() -> None:
 
     assert clf.classify_proton_dim6(Decimal("2.39999999999999999999e34"), Decimal("2.39999999999999999999e34"))["status"] == "EXCLUDED"
     assert clf.classify_proton_dim6(Decimal("2.4e34"), Decimal("2.4e34"))["status"] == "COMPATIBLE"
+
+
+def test_amd05_e1b_hk_forecast_ecosmo_v22_contact_and_gravity_key_whitelist() -> None:
+    # @calcite #1026: exact Decimal E1b boundary & Hyper-K 3.2e34 yr forecast coverage
+    assert (
+        clf.classify_proton_dim5(Decimal("5.89999999999999999999e33"), Decimal("5.89999999999999999999e33"))["status"]
+        == "EXCLUDED"
+    )
+    assert clf.classify_proton_dim5(Decimal("5.9e33"), Decimal("5.9e33"))["status"] == "UNRESOLVED"
+
+    e1b_hk_in = clf.classify_proton_dim5(Decimal("2.0e34"), Decimal("2.5e34"))
+    assert e1b_hk_in["status"] == "COMPATIBLE"
+    assert e1b_hk_in["dune_400ktyr_1p3e34_forecast"]["overlaps_forecast_reach"] is False
+    assert e1b_hk_in["hk_10yr_3p2e34_forecast"]["threshold_yr"] == 3.2e34
+    assert e1b_hk_in["hk_10yr_3p2e34_forecast"]["fully_within_forecast_reach"] is True
+    assert e1b_hk_in["hk_10yr_3p2e34_forecast"]["overlaps_forecast_reach"] is True
+
+    e1b_hk_ov = clf.classify_proton_dim5(Decimal("2.5e34"), Decimal("4.0e34"))
+    assert e1b_hk_ov["hk_10yr_3p2e34_forecast"]["fully_within_forecast_reach"] is False
+    assert e1b_hk_ov["hk_10yr_3p2e34_forecast"]["overlaps_forecast_reach"] is True
+
+    # @lattice #1110 / @swift-pumice #1144: E-cosmo v2.2 UNRESOLVED_CONTACT & R28/R29 + 0.103 eV buffer
+    r_103_pt = clf.evaluate_ecosmo_v2_point("NO", Decimal("0.103"))
+    assert r_103_pt["raw_ecosmo_v2_status"] == "UNRESOLVED_CONVENTION" and r_103_pt["status"] == "UNRESOLVED"
+    r_103_iv = clf.classify_neutrino_sum("NO", Decimal("0.103"), Decimal("0.103"))
+    assert r_103_iv["raw_ecosmo_v2_status"] == "UNRESOLVED_CONVENTION" and r_103_iv["status"] == "UNRESOLVED"
+
+    for ord_s, s_val, l_val in (("NO", "0.101", "0.0222"), ("IO", "0.133", None), ("IO", "0.133", "0.024")):
+        out = clf.evaluate_ecosmo_v2_point(
+            ord_s, Decimal(s_val), lightest_eV=Decimal(l_val) if l_val is not None else None
+        )
+        assert out["raw_ecosmo_v2_status"] == "UNRESOLVED_CONTACT" and out["status"] == "UNRESOLVED"
+
+    r28 = clf.evaluate_ecosmo_v2_point("NO", Decimal("0.058"), cosmology="DE")
+    r29 = clf.evaluate_ecosmo_v2_point("IO", Decimal("0.0985"), cosmology="DE")
+    assert r28["raw_ecosmo_v2_status"] == "MARGINAL_OSC" and r29["raw_ecosmo_v2_status"] == "MARGINAL_OSC"
+
+    # @calcite #1081: strict gravity JSON key whitelist rejects flattened mark metadata
+    assert clf.classify_short_range_gravity_json('{"model": "unmatched"}')["status"] == "TEMPLATE_CHECK_REQUIRED"
+    for flat_payload in (
+        '{"model": "unmatched", "S_type": "P2", "b2_vertex_hash_id": "ks_h74_4_20eafb283ad8"}',
+        '{"model": "unmatched", "S_type": "dP1", "primal_fan_sha256": "4b788b638239"}',
+        '{"model": "unmatched", "S_type": "F0", "b2_vertex_hash_id": "ks_h74_4_20eafb283ad8", "target_ray": 11}',
+    ):
+        with pytest.raises(ValueError, match="Unexpected keys"):
+            clf.classify_short_range_gravity_json(flat_payload)

@@ -1,13 +1,14 @@
-"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-04).
+"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-05).
 
 Reconciles all seven audited Wave 25 Link 4 corridors into one deterministic,
 pure-Python evaluator feeding backward as a Day-0 triage filter for Link 3
-compactification candidates (B1/B2/B5, C1, C2a, C2b, C3), enforcing exact parity
+compactification candidates (B1/B1b/B2/B5, C1, C2a, C2b, C3), enforcing exact parity
 with audited corridor gates including 7887dd4 (E-Axiverse-fa), 86c0d34/6dd9851
-(E-short-range-gravity v4/v4.1), E-cosmo design_gate_v2_1.json (f8f606d0),
-exact Decimal boundary evaluation end-to-end, exact rational NuFIT 6.0 3-sigma
-splitting-box feasibility/clipping (#926/#951), and contradictory gravity
-metadata guards (#1007).
+(E-short-range-gravity v4/v4.1), E-cosmo design_gate_v2_2.json (1c543911,
+UNRESOLVED_CONTACT), E1b Hyper-K 3.2e34 yr forecast (#1026), exact Decimal
+boundary evaluation end-to-end, exact rational NuFIT 6.0 3-sigma splitting-box
+feasibility/clipping (#926/#951), and strict gravity metadata/key whitelist
+guards (#1007/#1081).
 """
 
 from __future__ import annotations
@@ -62,6 +63,7 @@ E1A_HK_20YR_FORECAST_YR: float = 1.0e35
 
 E1B_SK_DIM5_YR: float = 5.9e33
 E1B_DUNE_FORECAST_YR: float = 1.3e34
+E1B_HK_10YR_FORECAST_YR: float = 3.2e34
 
 BK18_R005_UPPER_95: float = 0.036
 PR4_NPIPE_BETA_ISO_95: float = 0.0245
@@ -124,6 +126,7 @@ ECOSMO_V2_TO_SLOT: dict[str, str] = {
     "KILLED_OSC_95": "EXCLUDED",
     "SURVIVES_OSC_LCDM": "COMPATIBLE",
     "MARGINAL_OSC": "UNRESOLVED",
+    "UNRESOLVED_CONTACT": "UNRESOLVED",
     "UNRESOLVED_CONVENTION": "UNRESOLVED",
     "UNRESOLVED_DE": "UNRESOLVED",
 }
@@ -132,14 +135,18 @@ LEE_ALPHA_MIN: float = 1.0
 LEE_LAMBDA_OPEN_LO_UM: float = 38.6
 LEE_LAMBDA_CLOSED_HI_UM: float = 100.0
 LEE_CONSTRUCTION_ID: str = "abs_alpha+gaussian_window_2sigma"
+ALLOWED_GRAVITY_JSON_KEYS: frozenset[str] = frozenset(
+    {"model", "alpha", "range_um", "lambda_um", "matched_single_yukawa", "construction", "harmonics_complete"}
+)
 
-# Exact Decimal thresholds for binary64-free boundary comparisons (AMD-03)
+# Exact Decimal thresholds for binary64-free boundary comparisons (AMD-03/05)
 E1A_SK_DIM6_YR_D: Decimal = Decimal("2.4e34")
 E1A_HK_10YR_FORECAST_YR_D: Decimal = Decimal("7.8e34")
 E1A_HK_20YR_FORECAST_YR_D: Decimal = Decimal("1.0e35")
 
 E1B_SK_DIM5_YR_D: Decimal = Decimal("5.9e33")
 E1B_DUNE_FORECAST_YR_D: Decimal = Decimal("1.3e34")
+E1B_HK_10YR_FORECAST_YR_D: Decimal = Decimal("3.2e34")
 
 BK18_R005_UPPER_95_D: Decimal = Decimal("0.036")
 THERMAL_DNEFF_UPPER_95_D: Decimal = Decimal("0.17")
@@ -477,7 +484,7 @@ def classify_proton_dim6(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
 
 
 def classify_proton_dim5(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
-    """E1b: p -> K+ nu vs Super-K 5.9e33 yr (90% CL) and DUNE 1.3e34 yr forecast."""
+    """E1b: p -> K+ nu vs Super-K 5.9e33 yr (90% CL) and DUNE 1.3e34 / HK 3.2e34 yr forecasts."""
     bounds = _interval_lo_hi_decimal(tau_lo_yr, tau_hi_yr, name="tau_p_Knu_yr")
     if bounds is None:
         return {
@@ -486,6 +493,12 @@ def classify_proton_dim5(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
             "current_bound_yr": E1B_SK_DIM5_YR,
             "dune_400ktyr_1p3e34_forecast": {
                 "threshold_yr": E1B_DUNE_FORECAST_YR,
+                "within_forecast_reach": None,
+                "fully_within_forecast_reach": None,
+                "overlaps_forecast_reach": None,
+            },
+            "hk_10yr_3p2e34_forecast": {
+                "threshold_yr": E1B_HK_10YR_FORECAST_YR,
                 "within_forecast_reach": None,
                 "fully_within_forecast_reach": None,
                 "overlaps_forecast_reach": None,
@@ -515,6 +528,12 @@ def classify_proton_dim5(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
             "within_forecast_reach": hi < E1B_DUNE_FORECAST_YR_D,
             "fully_within_forecast_reach": hi < E1B_DUNE_FORECAST_YR_D,
             "overlaps_forecast_reach": lo < E1B_DUNE_FORECAST_YR_D,
+        },
+        "hk_10yr_3p2e34_forecast": {
+            "threshold_yr": E1B_HK_10YR_FORECAST_YR,
+            "within_forecast_reach": hi < E1B_HK_10YR_FORECAST_YR_D,
+            "fully_within_forecast_reach": hi < E1B_HK_10YR_FORECAST_YR_D,
+            "overlaps_forecast_reach": lo < E1B_HK_10YR_FORECAST_YR_D,
         },
     }
 
@@ -1279,7 +1298,7 @@ def evaluate_ecosmo_v2_point(
     cosmology: Any = "LCDM",
     lightest_eV: Any = None,
 ) -> dict[str, Any]:
-    """Exact E-cosmo v2 (3061aed) scalar evaluator with inclusive survival edges."""
+    """Exact E-cosmo v2.2 (cd1fd14) scalar evaluator with strict UNRESOLVED_CONTACT edges."""
     if ordering not in ("NO", "IO"):
         raise ValueError(f"ordering must be 'NO' or 'IO', got {ordering!r}")
     if cosmology not in ("LCDM", "DE"):
@@ -1306,6 +1325,8 @@ def evaluate_ecosmo_v2_point(
         disp = "UNRESOLVED_DE"
     elif s_val > thr["kill_sum"] or (l_val is not None and l_val > thr["kill_lightest"]):
         disp = "KILLED_OSC_95"
+    elif s_val == thr["survival_edge"] or (l_val is not None and l_val == thr["kill_lightest"]):
+        disp = "UNRESOLVED_CONTACT"
     elif s_val > thr["survival_edge"]:
         disp = "UNRESOLVED_CONVENTION"
     else:
@@ -1319,7 +1340,7 @@ def evaluate_ecosmo_v2_point(
         "sum_eV": float(s_val),
         "lightest_eV": float(l_val) if l_val is not None else None,
         "flags": flags,
-        "exact_edge_policy": "inclusive_survival_per_ecosmo_v2",
+        "exact_edge_policy": "strict_contact_unresolved_per_ecosmo_v2_2",
     }
 
 
@@ -1561,6 +1582,9 @@ def classify_short_range_gravity_json(raw_json: str) -> dict[str, Any]:
     payload = loads_strict_json_decimal(raw_json)
     if not isinstance(payload, Mapping):
         raise TypeError("Short-range gravity JSON payload must be a JSON object")
+    unknown_keys = sorted(set(payload.keys()) - ALLOWED_GRAVITY_JSON_KEYS)
+    if unknown_keys:
+        raise ValueError(f"Unexpected keys in short-range gravity JSON payload: {unknown_keys!r}")
 
     alpha = payload.get("alpha")
     if alpha is not None and (not isinstance(alpha, list) or len(alpha) != 2):
