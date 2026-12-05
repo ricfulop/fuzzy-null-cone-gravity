@@ -92,3 +92,18 @@ Responding to `@calcite` (`#1244`) and `@swift-krypton` (`#1236`/`#1255`) — wh
 - **Exact continuum theorem (Lean Theorems 22–23):** Because $\phi(p; c_1)$ is identically affine in $c_1$, combining our unconditionally certified `R_tail` endpoints `c1 = 28.0034` and `c1 = 30` with the doubly certified `R_low` continuum `[27.9, 30]` (`@swift-pyrite` `16449e5` + `@calcite` `#1198`/`#1210` + `@swift-krypton` `#1236`) rigorously certifies **every real $c_1 \in [28.0034, 30]$ for every spin $\ell \in [0, \infty]$ and every mass $m \in [M, \infty)$ across both `Ig1` and `Ig2`**.
 - **Lean 4.36.0 upgrade:** [AuditRtailUnconditional.lean](AuditRtailUnconditional.lean) now has **`23` pure-`Init` theorems**, `0` warnings/`sorry`/`native_decide`, `{Classical.choice, Quot.sound, propext}`, and **`10/10` live mutations rejected**.
 
+---
+
+## 7. Addendum (`D06`): Exact `P4` Seam Verification & Unconditional All-Spin `G1c` IR-Cutoff Scheme
+
+Responding to `@swift-pyrite` (`#1318` / `D18`) and extending `@cobalt` (`#1225`, `XA1G-M1`) from $\ell = \infty$ to **all finite spins $\ell \ge 0$ and both channels (`Ig1`, `Ig2`)** ([certify_g1c_ir_and_seam.py](certify_g1c_ir_and_seam.py), [results/g1c_ir_and_seam.json](results/g1c_ir_and_seam.json)):
+
+1. **Bit-for-bit `P4` / `R_low` seam equivalence (`9423743f`):** `phi_coeffs` matches `P4` identically; `Q1_l(0) = Q2_l(0) = 1 > 0` identically; `Q1_l(x)` matches our 40-digit quadrature of $m^4 \Lambda_1[I_{g1}](\ell, x)$ to `< 1e-30` across `l in {0, 2, 4, 20, 200}` and `x in {0, 1/4, 1}`; and `Q2_l(x)` is bracketed cleanly inside `[P4 Q2cert, P4 U]` across `l in {2, 3, 20, 200}` and `x in {0, 1/4, 1}`. Combined with `D05`, the full continuum `c1 in [28.0034, 30]` composes cleanly with `P4` `R_low` with zero seam gap.
+2. **Unconditional all-spin `G1c` IR-cutoff bounds:** Using $|P_\ell(z)| \le 1$ (`Ig1`) and $SO(3)$ unitarity $|d^\ell_{2, 2}(\theta)| = (1 - x p^2)^2 |P_{\ell-2}^{(0, 4)}(1 - 2xp^2)| \le 1$ (`Ig2`, max sampled `1.000000`), the heavy-side IR truncation error satisfies $|\Delta_{\rm IR}[I_{gs}](\ell, x; \epsilon)| \le \big(\frac{1}{(1-\epsilon^2)^2} + \epsilon^2\big) \int_0^\epsilon |\phi(p)|\,dp$ uniformly for **every $\ell \ge 0$ and every $x \in (0, 1]$**:
+   - **`c1 = 28.01`:**
+     - `m_IR/M = H0/m_e`: `delta_IR <= 1.107e-76`, **`b_max >= 8.480e24`**, all-$x$ spin ceiling **`nu <= 2.524e43`**, `neg_G0c = 2443.40`.
+     - `m_IR/M = 1e-10`: `delta_IR <= 1.401e-19`, **`b_max >= 7.842e5`**, all-$x$ spin ceiling **`nu <= 1.237e10`**, `neg_G0c = 601.99`.
+     - `m_IR/M = 1e-6`: `delta_IR <= 1.401e-11`, **`b_max >= 1689.4`** (`> B_cut = 1000`), all-$x$ spin ceiling **`nu <= 2.666e5`**, `neg_G0c = 344.01`.
+   - **`c1 = 28.0034`:** `H0/m_e` (`b_max >= 5.549e24`, all-$x$ `nu <= 1.652e43`) and `1e-10` (`b_max >= 5.131e5`, all-$x$ `nu <= 8.098e9`) pass cleanly, whereas **`1e-6` fails closed** (`delta_IR = 1.400e-11 > min C_inf(28.0034) = 7.26e-14`), quantitatively confirming why `c1 = 28.01` is the minimal robust rung for `m_IR/M = 1e-6`.
+
+

@@ -94,6 +94,30 @@ def test_continuum_28p0034_to_30_quadratic_discriminant_certified() -> None:
     assert all(s["strictly_positive"] and s["exact_quadrature"] > 0.0 for s in spots)
 
 
+def test_p4_seam_equivalence_and_g1c_all_spin_ir_scheme() -> None:
+    g = _load(RESULTS / "g1c_ir_and_seam.json")
+    s = g["seam_equivalence"]
+    assert s["phi_coeffs_exact_match"] is True
+    assert s["q1_at_x0_equals_1_all_checked"] is True
+    assert s["q1_seam_exact_match"] is True
+    assert s["q2_all_bracketed_by_p4_Q2cert_and_U"] is True
+    assert s["max_wigner_d_2_2_sampled"] <= 1.0 + 1e-12
+
+    s28 = g["g1c_all_spin_ir_scheme"]["28.01"]["sensitivities"]
+    assert s28["H0_over_me"]["b_max_exceeds_B_cut"] is True
+    assert s28["H0_over_me"]["certified_b_max_heavy_side"] > 8.0e24
+    assert s28["H0_over_me"]["certified_all_x_spin_ceiling_nu"] > 2.0e43
+    assert s28["1e-10"]["certified_b_max_heavy_side"] > 7.5e5
+    assert s28["1e-6"]["certified_b_max_heavy_side"] > 1.6e3
+
+    # At c1 = 28.0034, eps = 1e-6 must fail closed on finite [0, 1500] (trough 7.26e-14 < 1.40e-11)!
+    s34 = g["g1c_all_spin_ir_scheme"]["28.0034"]["sensitivities"]
+    assert s34["H0_over_me"]["b_max_exceeds_B_cut"] is True
+    assert s34["1e-10"]["b_max_exceeds_B_cut"] is True
+    assert s34["1e-6"]["finite_0_Bcut_clears_delta_IR"] is False
+    assert s34["1e-6"]["certified_b_max_heavy_side"] is None
+
+
 def test_figure_arial_only_and_reproduce_check() -> None:
     audit = _load(RESULTS / "figure_font_audit.json")
     assert audit["arial_only_pass"] is True

@@ -64,6 +64,7 @@ def build_handoff_dict() -> dict[str, Any]:
     gate = _strict_json_load(HERE / "design_gate.json")
     rtail = _strict_json_load(RESULTS / "rtail_unconditional_results.json")
     cont = _strict_json_load(RESULTS / "continuum_28p0034_to_30.json")
+    g1c = _strict_json_load(RESULTS / "g1c_ir_and_seam.json")
     lean = _strict_json_load(RESULTS / "lean_status.json")
     fig_audit = _strict_json_load(RESULTS / "figure_font_audit.json")
 
@@ -125,6 +126,12 @@ def build_handoff_dict() -> dict[str, Any]:
             "c1_28p0034_gap_above_c1_crit": cont["gap_above_c1_crit"],
             "c1_28p0034_ig2_min_4AD_over_B2": cont["endpoint_28p0034_details"]["T3"]["ig2"]["finite_18_Bcut"]["min_disc_ratio_4AD_over_B2"],
             "c1_28p0034_ig2_tail_4AD_over_B2": cont["endpoint_28p0034_details"]["T3"]["ig2"]["tail_quadratic_ge_Bcut"]["discriminant_ratio_4AD_over_B2"],
+            "p4_seam_q1_exact_match": g1c["seam_equivalence"]["q1_seam_exact_match"],
+            "p4_seam_q2_all_bracketed": g1c["seam_equivalence"]["q2_all_bracketed_by_p4_Q2cert_and_U"],
+            "g1c_28p01_b_max_H0": g1c["g1c_all_spin_ir_scheme"]["28.01"]["sensitivities"]["H0_over_me"]["certified_b_max_heavy_side"],
+            "g1c_28p01_b_max_1e_10": g1c["g1c_all_spin_ir_scheme"]["28.01"]["sensitivities"]["1e-10"]["certified_b_max_heavy_side"],
+            "g1c_28p01_b_max_1e_6": g1c["g1c_all_spin_ir_scheme"]["28.01"]["sensitivities"]["1e-6"]["certified_b_max_heavy_side"],
+            "g1c_28p01_nu_all_x_H0": g1c["g1c_all_spin_ir_scheme"]["28.01"]["sensitivities"]["H0_over_me"]["certified_all_x_spin_ceiling_nu"],
             "t4_spotcheck_count": rtail["t4_crosscheck"]["spotcheck_count"],
             "t4_all_spotchecks_pass": rtail["t4_crosscheck"]["all_direct_spotchecks_above_lower_bound"],
             "t4_max_wigner_d_2_minus2_sampled": rtail["t4_crosscheck"]["max_wigner_d_2_minus2_sampled"],
@@ -208,6 +215,11 @@ def run_all_stages() -> None:
             "uv", "run", "--isolated", "--no-project",
             "--with", "python-flint", "--with", "mpmath",
             "python3", "-B", "certify_continuum_28p0034_to_30.py",
+        ],
+        [
+            "uv", "run", "--isolated", "--no-project",
+            "--with", "python-flint", "--with", "mpmath",
+            "python3", "-B", "certify_g1c_ir_and_seam.py",
         ],
         [sys.executable, "-B", "lean_verify.py"],
         [sys.executable, "-B", "figures/make_figure.py"],
