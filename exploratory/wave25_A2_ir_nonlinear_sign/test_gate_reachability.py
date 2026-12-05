@@ -264,3 +264,17 @@ def test_clarabel_one_cone_smoke() -> None:
     assert infeas["g0_min"] is None and infeas["g0_max"] is None
     infeas_json = json.dumps(infeas, allow_nan=False)
     assert "null" in infeas_json and "NaN" not in infeas_json and "Infinity" not in infeas_json
+
+
+def test_m2_nonpositive_tail_sentinel_strict_json() -> None:
+    """Verify M2 emits JSON null (never inf/nan) when lead_b3_coeff <= 0."""
+    import numpy as np
+    from ir_stripped import _hankel_tail_certificate
+
+    # f(u) = (1-u)^2 * (1 + 5u) has f'(0) = (+5 - 2)/q_max > 0 => lead_b3_coeff < 0
+    tc = _hankel_tail_certificate(np.array([1.0, 5.0]), q_max=0.5, edge_power=2, b_check_max=40.0)
+    assert tc["lead_b3_coeff"] < 0.0
+    assert tc["b_cert_threshold"] is None
+    assert tc["certified_all_b_positive"] is False
+    raw = json.dumps(tc, allow_nan=False)
+    assert '"b_cert_threshold": null' in raw
