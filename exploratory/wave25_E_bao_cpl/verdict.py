@@ -374,6 +374,8 @@ def g2a_checks(fit, design):
         "hessian_steps_are_the_frozen_steps": _pair(fit["steps"], "steps") == frozen_steps,
         "omega_r_is_the_frozen_h_fid_value": _omega_r_is_frozen(fit, design),
         "chi2_min_is_finite_and_non_negative": math.isfinite(chi2_min) and chi2_min >= 0.0,
+        "hessian_exactly_symmetric": _hessian_is_exactly_symmetric(_matrix2(fit["hessian"], "hessian")),
+        "hessian_positive_definite": _hessian_is_positive_definite(_matrix2(fit["hessian"], "hessian")),
         "sigma_and_correlation_match_cov": _cov_matches_sigmas(fit),
         "cov_is_twice_inverse_hessian": _cov_is_twice_inverse_hessian(fit),
     }
@@ -428,16 +430,38 @@ def _all_finite(*values):
     return all(bool(np.all(np.isfinite(np.asarray(value, dtype=float)))) for value in values)
 
 
+def _hessian_is_exactly_symmetric(hess):
+    """The stored Hessian is exactly symmetric, with no tolerance (A14). Required for G2a, G2b and G2c."""
+    if not _all_finite(hess):
+        return False
+    return _exact_symmetric(_exact_matrix(hess))
+
+
+def _hessian_is_positive_definite(hess):
+    """The stored Hessian has positive LDL^T pivots, exactly (A12, A14). _exact_ldl reads the lower triangle, so this is
+    meaningful only with exact symmetry, which is checked under its own key.
+    """
+    if not _all_finite(hess):
+        return False
+    return _exact_ldl(_exact_matrix(hess)) is not None
+
+
 def _hessian_is_symmetric_positive_definite(hess):
     """A07 check (iv), exact (A13): the stored Hessian of chi2 is exactly symmetric and positive definite.
 
     The 1e-9 symmetry tolerance and the float Cholesky test of A07, A09 and A11 are removed. An asymmetric Hessian is
     refused at any size of asymmetry, and positive definiteness is an exact LDL^T factorization with positive pivots.
     """
-    if not _all_finite(hess):
+    return _hessian_is_exactly_symmetric(hess) and _hessian_is_positive_definite(hess)
+
+
+def _cov_is_exactly_symmetric(cov):
+    """The stored covariance is exactly symmetric, with no tolerance (A14). Required for G2b and G2c, not for G2a, whose
+    record guard keeps its 1e-9 relative symmetry.
+    """
+    if not _all_finite(cov):
         return False
-    mat = _exact_matrix(hess)
-    return _exact_symmetric(mat) and _exact_ldl(mat) is not None
+    return _exact_symmetric(_exact_matrix(cov))
 
 
 def _cov_is_twice_inverse_hessian_n(cov, hess):
@@ -447,7 +471,9 @@ def _cov_is_twice_inverse_hessian_n(cov, hess):
     With R = H Cov H / 2 - H, the block matrix [[eps H, R], [R^T, eps H]] is congruent, through diag(F^-1, F^-1), to
     [[eps I, S], [S^T, eps I]], which is positive semidefinite exactly when ||S||_2 <= eps. The test is one exact
     semidefiniteness check of the stored values: H is never inverted or factored in floats, Cov is never averaged, and the
-    only tolerance is the bound itself. Cov and H must be exactly symmetric, and H exactly positive definite.
+    only tolerance is the bound itself. H must be exactly symmetric and exactly positive definite. Cov need not be exactly
+    symmetric: Cov - 2 H^-1 = 2 F^-T S F^-1, so the bound on ||S||_2 limits any asymmetry of Cov too. Callers that need
+    exact symmetry of Cov check it with _cov_is_exactly_symmetric.
     """
     if not _all_finite(cov, hess):
         return False
@@ -456,7 +482,7 @@ def _cov_is_twice_inverse_hessian_n(cov, hess):
     size = len(h)
     if len(c) != size:
         raise ValueError("Cov and the Hessian must have the same size")
-    if not (_exact_symmetric(c) and _exact_symmetric(h)) or _exact_ldl(h) is None:
+    if not _exact_symmetric(h) or _exact_ldl(h) is None:
         return False
     hch = _exact_matmul(h, _exact_matmul(c, h))
     r = [[hch[i][j] / 2 - h[i][j] for j in range(size)] for i in range(size)]
@@ -605,13 +631,15 @@ def g2b_checks(fit, design):
         "sigma_stable_at_double_step": all(
             abs(sigma_double[k] - sigmas[k]) <= pre["sigma_double_step_relative"] * sigmas[k] for k in range(3)
         ),
-        "hessian_symmetric_positive_definite": _hessian_is_symmetric_positive_definite(hess),
+        "hessian_exactly_symmetric": _hessian_is_exactly_symmetric(hess),
+        "hessian_positive_definite": _hessian_is_positive_definite(hess),
         "starts_are_the_frozen_starts": run_start == frozen_starts,
         "hessian_steps_are_the_frozen_steps": steps == frozen_steps,
         "simplex_steps_are_the_frozen_steps": simplex == frozen_simplex,
         "map_inside_nuisance_box": _map_inside_nuisance_box(om, h, omega_b, design),
         "chi2_min_is_finite_and_non_negative": math.isfinite(chi2_min) and chi2_min >= 0.0,
         "sigmas_match_cov_diagonal": _sigmas_match_cov_diagonal(sigmas, cov),
+        "cov_exactly_symmetric": _cov_is_exactly_symmetric(cov),
         "cov_is_twice_inverse_hessian": _cov_is_twice_inverse_hessian_n(cov, hess),
     }
     checks["all"] = all(checks.values())

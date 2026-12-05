@@ -517,6 +517,8 @@ EXPECTED_G2A_CHECKS = {
     "hessian_steps_are_the_frozen_steps",
     "omega_r_is_the_frozen_h_fid_value",
     "chi2_min_is_finite_and_non_negative",
+    "hessian_exactly_symmetric",
+    "hessian_positive_definite",
     "sigma_and_correlation_match_cov",
     "cov_is_twice_inverse_hessian",
     "all",
@@ -726,13 +728,15 @@ EXPECTED_G2B_CHECKS = {
     "newton_step_small",
     "newton_step_is_minus_hinv_gradient",
     "sigma_stable_at_double_step",
-    "hessian_symmetric_positive_definite",
+    "hessian_exactly_symmetric",
+    "hessian_positive_definite",
     "starts_are_the_frozen_starts",
     "hessian_steps_are_the_frozen_steps",
     "simplex_steps_are_the_frozen_steps",
     "map_inside_nuisance_box",
     "chi2_min_is_finite_and_non_negative",
     "sigmas_match_cov_diagonal",
+    "cov_exactly_symmetric",
     "cov_is_twice_inverse_hessian",
     "all",
 }
@@ -822,7 +826,7 @@ def test_an_indefinite_g2b_hessian_is_refused_by_the_positive_definite_rules():
     hess = [[2.0, 3.0, 0.0], [3.0, 2.0, 0.0], [0.0, 0.0, 1.0]]
     fit = _g2b_fit(G2B_MAP, G2B_SDS, hess=hess)
     checks = gate.g2b_checks(fit, d)
-    assert checks["hessian_symmetric_positive_definite"] is False
+    assert checks["hessian_positive_definite"] is False
     assert checks["cov_is_twice_inverse_hessian"] is False
     assert gate.judge_g2b(fit, d) == "FAIL"
 
@@ -1002,7 +1006,11 @@ G2B_MUTATIONS = [
         _g2b_hessian_doubled,
         {"cov_is_twice_inverse_hessian", "newton_step_is_minus_hinv_gradient"},
     ),
-    ("Cov off-diagonal moved alone", _g2b_cov_off_diagonal, {"cov_is_twice_inverse_hessian"}),
+    (
+        "Cov off-diagonal moved alone",
+        _g2b_cov_off_diagonal,
+        {"cov_exactly_symmetric", "cov_is_twice_inverse_hessian"},
+    ),
 ]
 
 
@@ -1291,7 +1299,7 @@ def test_a11_the_full_g2b_grader_refuses_an_extreme_asymmetric_hessian_without_a
     fit = _stored_g2b_fit()
     fit["hessian"] = [[1.0, sign * 1e308, 0.0], [-sign * 1e308, 1.0, 0.0], [0.0, 0.0, 1.0]]
     checks = gate.g2b_checks(fit, _design())
-    assert checks["hessian_symmetric_positive_definite"] is False
+    assert checks["hessian_exactly_symmetric"] is False
     assert gate.judge_g2b(fit, _design()) == "FAIL"
 
 
@@ -1472,12 +1480,11 @@ def test_a13_the_three_entry_witness_of_boards_2132_and_2134_separates_the_decim
     assert gate._cov_is_twice_inverse_hessian_n(cov, np.eye(3).tolist()) is expected
 
 
-def test_a13_asymmetry_is_refused_at_any_size():
+def test_a13_an_asymmetric_hessian_is_refused_at_any_size():
     tiny = 2.0 ** -60
     eye = np.eye(2).tolist()
     assert gate._hessian_is_symmetric_positive_definite([[1.0, tiny], [0.0, 1.0]]) is False
     assert gate._cov_is_twice_inverse_hessian_n(eye, [[1.0, tiny], [0.0, 1.0]]) is False
-    assert gate._cov_is_twice_inverse_hessian_n([[2.0, tiny], [0.0, 2.0]], eye) is False
 
 
 def test_a13_an_indefinite_or_singular_hessian_is_refused_exactly():
@@ -1500,3 +1507,112 @@ def test_a13_power_of_two_rescalings_of_the_archived_pairs_are_exact(record, sca
     cov, hess = _a11_rescaled(*_a11_pair(record), scales)
     assert gate._cov_is_twice_inverse_hessian_n(cov.tolist(), hess.tolist()) is True
     assert gate._hessian_is_symmetric_positive_definite(hess.tolist()) is True
+
+
+# --- A14: scope of the exact covariance check. G2a keeps the norm of its residual and its 1e-9 relative record guard.
+# Exact symmetry of H is required for G2a, G2b and G2c, and exact symmetry of Cov for G2b and G2c only. ---------------------
+
+
+def test_a14_is_recorded_before_the_g2c_fit():
+    amendments = _design()["amendments"]
+    a14 = [a for a in amendments if a["id"] == "A14"]
+    assert len(a14) == 1
+    assert a14[0]["pre_grid"] is True and a14[0]["before_calibration_fit"] is True
+    assert set(a14[0]["amends"]) == {"gates.G2a", "gates.G2b"}
+    assert amendments[-1]["id"] == "A14"
+
+
+@pytest.mark.parametrize("k, expected", [(30, True), (29, False)])
+def test_a14_an_asymmetric_cov_is_decided_by_its_norm_alone(k, expected):
+    # H = I and Cov = 2 (I + S) with S = a [[0, 1], [-1, 0]] and a = 2**-k, so ||S||_2 = a. The bound holds for k = 30 and
+    # fails for k = 29, and Cov is asymmetric in both cases. No symmetric part is taken (board #2256).
+    a = 2.0 ** -k
+    cov = [[2.0, 2.0 * a], [-2.0 * a, 2.0]]
+    assert gate._cov_is_exactly_symmetric(cov) is False
+    assert gate._cov_is_twice_inverse_hessian_n(cov, np.eye(2).tolist()) is expected
+
+
+def test_a14_a_one_sided_tiny_cov_asymmetry_is_inside_the_bound():
+    tiny = 2.0 ** -60
+    assert gate._cov_is_twice_inverse_hessian_n([[2.0, tiny], [0.0, 2.0]], np.eye(2).tolist()) is True
+
+
+def test_a14_asymmetry_beyond_the_norm_bound_and_zero_or_indefinite_cov_are_refused():
+    # Board #2266: C = [[2, 1e-8, 0], [-1e-8, 2, 0], [0, 0, 2]] has ||S||_2 = 5e-9. A zero or indefinite Cov also fails.
+    eye = np.eye(3).tolist()
+    assert gate._cov_is_twice_inverse_hessian_n([[2.0, 1e-8, 0.0], [-1e-8, 2.0, 0.0], [0.0, 0.0, 2.0]], eye) is False
+    assert gate._cov_is_twice_inverse_hessian_n([[0.0] * 3 for _ in range(3)], eye) is False
+    assert gate._cov_is_twice_inverse_hessian_n([[2.0, 0.0, 0.0], [0.0, 2.0, 0.0], [0.0, 0.0, -2.0]], eye) is False
+
+
+def test_a14_the_exact_symmetry_of_cov_has_no_tolerance():
+    assert gate._cov_is_exactly_symmetric([[2.0, 0.0], [0.0, 2.0]]) is True
+    assert gate._cov_is_exactly_symmetric([[2.0, 1e-300], [0.0, 2.0]]) is False
+    assert gate._cov_is_exactly_symmetric([[2.0, float("nan")], [float("nan"), 2.0]]) is False
+
+
+def test_a14_a_one_ulp_asymmetric_g2a_covariance_passes_as_the_frozen_norm_allows():
+    # Boards #2201, #2242 and #2250: the frozen G2a producer writes 2 inv(H) without symmetrizing it, so one ulp is legitimate.
+    d = _design()
+    fit = gate.load_json_strict(gate.CALIBRATION_PATH)["fit"]
+    fit["cov"][0][1] = float(np.nextafter(fit["cov"][0][1], np.inf))
+    assert fit["cov"][0][1] != fit["cov"][1][0]
+    checks = gate.g2a_checks(fit, d)
+    assert checks["sigma_and_correlation_match_cov"] is True
+    assert checks["cov_is_twice_inverse_hessian"] is True
+    assert checks["hessian_exactly_symmetric"] is True
+    assert gate.judge_g2a(fit, d) == "PASS"
+
+
+def test_a14_a_relative_cov_asymmetry_beyond_the_record_guard_still_fails_g2a():
+    # The record guard of A12, sigma_and_correlation_match_cov, keeps the 1e-9 relative symmetry of Cov for G2a.
+    d = _design()
+    fit = gate.load_json_strict(gate.CALIBRATION_PATH)["fit"]
+    fit["cov"][0][1] = fit["cov"][0][1] * (1.0 + 1e-8)
+    checks = gate.g2a_checks(fit, d)
+    assert checks["sigma_and_correlation_match_cov"] is False
+    assert gate.judge_g2a(fit, d) == "FAIL"
+
+
+def test_a14_a_one_ulp_asymmetric_g2a_hessian_is_refused_by_its_own_key():
+    d = _design()
+    fit = gate.load_json_strict(gate.CALIBRATION_PATH)["fit"]
+    fit["hessian"][0][1] = float(np.nextafter(fit["hessian"][0][1], np.inf))
+    checks = gate.g2a_checks(fit, d)
+    assert checks["hessian_exactly_symmetric"] is False
+    assert checks["all"] is False
+
+
+def test_a14_an_indefinite_g2a_hessian_is_refused_by_its_own_key():
+    checks = gate.g2a_checks(_correlated_fit(1.1), _design())
+    assert checks["hessian_exactly_symmetric"] is True
+    assert checks["hessian_positive_definite"] is False
+    assert checks["cov_is_twice_inverse_hessian"] is False
+
+
+def test_a14_a_one_ulp_asymmetric_g2b_covariance_is_refused_by_its_own_key():
+    d = _design()
+    fit = gate.load_json_strict(gate.CALIBRATION_G2B_PATH)["fit"]
+    fit["cov"][0][1] = float(np.nextafter(fit["cov"][0][1], np.inf))
+    checks = gate.g2b_checks(fit, d)
+    assert checks["cov_exactly_symmetric"] is False
+    assert checks["cov_is_twice_inverse_hessian"] is True
+    assert checks["all"] is False
+    assert gate.judge_g2b(fit, d) == "FAIL"
+
+
+def test_a14_the_norm_reads_the_stored_values_and_a_symmetric_midpoint_can_leave_the_bound():
+    # Board #2219: H = I3 and C = 2 (I + S), with S12 = a_hi, S21 = a_lo, S13 = b_lo and S31 = b_hi, one ulp apart in pairs.
+    # The raw C is inside the bound, and its stored symmetric midpoint is outside it. So the G2c norm is read on the stored,
+    # symmetrized values (boards #2209 and #2229), and the verdict never symmetrizes first.
+    a_lo = float.fromhex("0x1.84bc6eb0a9603p-31")
+    a_hi = float.fromhex("0x1.84bc6eb0a9604p-31")
+    b_lo = float.fromhex("0x1.84bc6eb0abd0fp-31")
+    b_hi = float.fromhex("0x1.84bc6eb0abd10p-31")
+    s = np.array([[0.0, a_hi, b_lo], [a_lo, 0.0, 0.0], [b_hi, 0.0, 0.0]])
+    raw = 2.0 * (np.eye(3) + s)
+    midpoint = 0.5 * (raw + raw.T)
+    eye = np.eye(3).tolist()
+    assert gate._cov_is_twice_inverse_hessian_n(raw.tolist(), eye) is True
+    assert gate._cov_is_exactly_symmetric(midpoint.tolist()) is True
+    assert gate._cov_is_twice_inverse_hessian_n(midpoint.tolist(), eye) is False
