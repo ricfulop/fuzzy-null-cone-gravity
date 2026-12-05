@@ -18,6 +18,7 @@ Run from this folder:
 """
 import hashlib
 import json
+import math
 import os
 
 import mpmath as mp
@@ -32,20 +33,20 @@ TOL = mp.mpf("1e-30")  # absolute; completed residuals are ~1e-47 at 50 digits
 MUT_MIN = mp.mpf("1e-6")  # a broken coefficient must move a residual at least this far
 RESULTS_NAME = "unit2_trace_completion_results.json"
 SIDECAR_NAME = "unit2_trace_completion_results.sha256.json"
-PINNED = {  # first 16 hex digits of SHA-256 at HEAD 9d555b3b, checked with shasum -a 256
-    "unit2_hgamma_port.py": "5ad2e09c9ef1a114",
-    "unit2_photon_control.py": "20ccbd6c31dc9656",
-    "unit2_ward_exact.py": "7e4b1bdb215284e8",
-    "unit2_u2t3_gate_amendment_2026-12-04.json": "d93c1950b767198d",
-    "unit2_design_gate.json": "a554642a5cc1336c",
+PINNED = {  # full SHA-256 at HEAD 9d555b3b, checked with shasum -a 256
+    "unit2_hgamma_port.py": "5ad2e09c9ef1a11458642d47c6a7d13ffc04ef66fa7d7658b77ce7284175a422",
+    "unit2_photon_control.py": "20ccbd6c31dc965623996ee510480f27e3e95e2468431b2dbfb65693a4d5e2a4",
+    "unit2_ward_exact.py": "7e4b1bdb215284e8742f5a0771ba3adc06d27cad1bce02805b5e1fd4ac6225b6",
+    "unit2_u2t3_gate_amendment_2026-12-04.json": "d93c1950b767198d7f9af206d6ee46b8b7c5811267b1f10432c47faadd100dda",
+    "unit2_design_gate.json": "a554642a5cc1336ce7fe5c389618888a048fd7b311dd0ea07272a194663ea9e0",
 }
 NEW_FILES = ["unit2_trace_completion.py", "test_unit2_trace_completion.py", RESULTS_NAME, SIDECAR_NAME]
 BANNED = chr(111) + chr(114) + chr(120)  # built at run time, never written literally
 
 
-def _sha16(name):
+def _sha256(name):
     with open(os.path.join(HERE, name), "rb") as fh:
-        return hashlib.sha256(fh.read()).hexdigest()[:16]
+        return hashlib.sha256(fh.read()).hexdigest()
 
 
 def _mp_list(v):
@@ -77,20 +78,48 @@ def _gauge_configs_by_xi():
 
 
 def _strict_loads(text):
+    """Strict RFC 8259 reader for the records: no raw C0 controls except tab, LF and CR, no duplicate
+    keys, no NaN or Infinity, no float literal that overflows to infinity, and no lone surrogates."""
+    for ch in text:
+        if ord(ch) < 0x20 and ch not in "\t\n\r":
+            raise ValueError("raw control character %#04x" % ord(ch))
+
     def _no_dup_keys(pairs):
         keys = [k for k, _ in pairs]
-        assert len(keys) == len(set(keys))
+        if len(keys) != len(set(keys)):
+            raise ValueError("duplicate key")
         return dict(pairs)
 
     def _reject_constant(name):
         raise ValueError("non-RFC-8259 constant " + name)
 
-    return json.loads(text, object_pairs_hook=_no_dup_keys, parse_constant=_reject_constant)
+    def _finite_float(token):
+        value = float(token)
+        if not math.isfinite(value):
+            raise ValueError("float literal overflows: " + token)
+        return value
+
+    obj = json.loads(text, object_pairs_hook=_no_dup_keys, parse_constant=_reject_constant,
+                     parse_float=_finite_float)
+    _reject_lone_surrogates(obj)
+    return obj
+
+
+def _reject_lone_surrogates(obj):
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            _reject_lone_surrogates(key)
+            _reject_lone_surrogates(value)
+    elif isinstance(obj, list):
+        for value in obj:
+            _reject_lone_surrogates(value)
+    elif isinstance(obj, str) and any(0xD800 <= ord(ch) <= 0xDFFF for ch in obj):
+        raise ValueError("lone surrogate in string")
 
 
 def test_pinned_upstream_files_are_unchanged():
     for name, digest in PINNED.items():
-        assert _sha16(name) == digest, name
+        assert _sha256(name) == digest, name
 
 
 def test_tt_modes_reproduce_the_port_exactly():
@@ -322,6 +351,46 @@ def test_sha256_sidecar_matches_the_results_bytes_and_is_canonical():
         "schema": "wave25-A-sha256/1",
         "sha256": hashlib.sha256(data).hexdigest(),
     }
+
+
+def test_strict_loads_refuses_overflow_surrogates_controls_and_duplicates():
+    for bad in ('{"a": 1e999}', '{"a": -1e999}', '{"\\ud800": 1}', '{"a": "\\udc00"}',
+                '{"a": 1}\x00', '{"a":\x0b1}', '{"a": 1, "a": 2}', '{"a": NaN}'):
+        with pytest.raises(ValueError):
+            _strict_loads(bad)
+    assert _strict_loads('{"a": "\\ud83d\\ude00", "b": 1.5}') == {"a": "\U0001f600", "b": 1.5}
+
+
+def test_empty_fit_is_refused_with_a_value_error():
+    with pytest.raises(ValueError, match="no configurations"):
+        tc.solve_coefficients([])
+
+
+def test_fit_refuses_when_the_on_shell_contact_identity_fails(monkeypatch):
+    # The fit uses d = cF - cC alone, which needs rc = -rf on shell. Doubling the contact column breaks
+    # that identity, so the helper must refuse on its on-shell check rather than fit a wrong model.
+    orig = tc.trace_columns
+
+    def doubled_contact(kin, e1, eps_up, m):
+        r0, rf, rc, rg = orig(kin, e1, eps_up, m)
+        return r0, rf, 2 * rc, rg
+
+    monkeypatch.setattr(tc, "trace_columns", doubled_contact)
+    with pytest.raises(ValueError, match="on-shell"):
+        tc.solve_coefficients(tc.graviton_ward_configs()[:4] + tc.photon_ward_configs()[:4])
+
+
+def test_reference_k2_is_the_kinematic_k2_at_both_points():
+    for key, (kin, _) in tc.points().items():
+        assert [kin["k2"][i] for i in range(4)] == [mp.mpf(v) for v in tc.K2_REF], key
+
+
+def test_xi_k2_values_are_the_minkowski_products_with_the_kinematic_k2():
+    for key, (kin, _) in tc.points().items():
+        want = [dot(x, kin["k2"]) for x in tc.XI_NONTRANSVERSE]
+        got = [mp.mpf(dot(x, tc.K2_REF)) for x in tc.XI_NONTRANSVERSE]
+        assert got == want, key
+    assert [str(dot(x, tc.K2_REF)) for x in tc.XI_NONTRANSVERSE] == ["5", "5", "5", "5", "5", "20"]
 
 
 def test_banned_token_absent_case_insensitively_from_new_files_and_names():

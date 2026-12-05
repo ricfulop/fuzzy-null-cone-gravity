@@ -48,11 +48,23 @@ The single source of truth is `spectrum_defs.py`. The builder `build_inputs.py` 
 - arXiv:2408.03439 (E. Alviani and A. Falkowski, "Matching and positivity beyond minimal coupling"). Full text at `sources/arxiv_2408_03439/fulltext.txt`, sha256 52c58e35cba5cb90432df5b403b194516c9bbd89c73f8dba8c6e7530a461544a, recorded in `sources/manifest.json`. Used as an external normalization control (spin-1/2 coefficients, eq. 3.33 region, which agree with ours) and for the W-sector candidate (spin-1 at delta = 0, eq. 3.34 region). Its spin-1 results are photon-photon EH only; it gives no mixed photon-graviton coefficients for spin 1.
 - PDG 2024 masses are declared inputs, not cross-checked.
 
+## Unit 2, U2-T2b: trace completion of the h-gamma vertex
+
+`unit2_trace_completion.py` adds the eta-trace terms, with coefficients (cF, cC, cG), to the U2-T2 port, which keeps only the traceless part. The completed amplitude uses (cF, cC, cG) = (1, 1, 1). An independent audit confirmed it with four minor notes. All four are closed here, and the results record is unchanged.
+
+- Fit over graviton and photon Ward configurations at 50 digits: cF - cC = 2.01e-52 (zero), cG = 1.0, residual 1.15e-46, cond(A^T A) = 54.5.
+- On-shell cancellation of the fermion and contact trace terms: max |P1 (dGamma_F + dGamma_C) P2| = 3.42e-47. The fermion term alone reaches 7.37e3, so the cancellation is not trivial.
+- Ward residuals with the completed vertices: 1.12e-47 (graviton) and 2.82e-47 (photon). With the trace terms set to zero (the port), the graviton residual is 850.
+- Not fixed by these identities: the common value cF = cC = 1. It multiplies a term that vanishes on shell, so the Ward identities cannot test it. It rests on the Feynman rules stated in the module.
+- The fit refuses an empty input, an on-shell failure (max |rf + rc| above 10^(-dps/2)), a singular system, and cond(A^T A) above 10^(dps/2). Graviton configurations alone are rank-deficient (cond about 8e50 at 50 digits) and are refused.
+- Tests: `test_unit2_trace_completion.py`, 34 passed, 0 skipped, under `-W error`. Decisions D14 and D15 are in `decisions.tsv`.
+
 ## Handoff files
 
 - `sm_light_spectrum_v1.json` with `sm_light_spectrum_v1.sha256.json`: the light-spectrum declaration, consumed by Lane A and the gate owner.
 - `controls.json` with `controls.sha256.json`: the T3 to T6 control values.
-- `design_gate.json` (frozen in commit edcef8f, before any computation) and `decisions.tsv` (12 rows, no duplicates).
+- `design_gate.json` (frozen in commit edcef8f, before any computation) and `decisions.tsv` (15 rows, D01 to D15, no duplicates).
+- `unit2_trace_completion_results.json` with `unit2_trace_completion_results.sha256.json` (sha256 5c3563116333000d158bdea95056cc731b76bba679a9baf00d40461a4eda9e4a): the U2-T2b record, described in the Unit 2 section.
 
 ## Honest Open Limits
 
@@ -73,6 +85,8 @@ The single source of truth is `spectrum_defs.py`. The builder `build_inputs.py` 
 ## Reproduce
 
 From this folder: `python3 -I -B build_inputs.py`, then `python3 -I -B controls.py`, then `python3 -I -B -m pytest -p no:cacheprovider -W error -v test_wave25_a_sm_loop_inputs.py` with the thread caps (`OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 TORCH_NUM_THREADS=4 ELAN_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1`).
+
+U2-T2b, from this folder: `python3 -I -B -m pytest -p no:cacheprovider -W error -rs -q test_unit2_trace_completion.py`. It recomputes the Ward residuals and checks the results record and its sidecar. It does not rewrite them.
 
 ## Compliance
 

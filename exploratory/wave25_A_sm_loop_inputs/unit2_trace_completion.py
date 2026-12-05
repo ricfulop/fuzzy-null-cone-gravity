@@ -44,7 +44,9 @@ mp.mp.dps = 50
 I = mp.mpc(0, 1)
 RESULTS = os.path.join(HERE, "unit2_trace_completion_results.json")
 
-# Six gauge modes with xi.k2 != 0 at both kinematic points (k2 = (5, 0, 0, -5), so xi.k2 = 5 xi0 + 5 xi3).
+# Reference k2 of both U2-T2 points. The test file checks it against unit2_hgamma_port.
+K2_REF = (5, 0, 0, -5)
+# Six gauge modes with xi.k2 != 0 at both kinematic points: xi.k2 = dot(xi, K2_REF) = 5 xi0 + 5 xi3.
 XI_NONTRANSVERSE = [
     [1, 0, 0, 0],
     [0, 0, 0, 1],
@@ -197,22 +199,33 @@ def trace_columns(kin, e1, eps_up, m):
 def solve_coefficients(configs):
     """Fit the on-shell Ward residual r0 + cF rf + cC rc + cG rg = 0 over configs.
 
-    On shell rc = -rf (checked separately), so the residual depends on the fermion and contact
+    On shell rc = -rf (checked by the helper), so the residual depends on the fermion and contact
     coefficients only through d = cF - cC. The fit is in (d, cG) with columns rf and rg. Pass
     graviton_ward_configs() + photon_ward_configs(). Graviton configs alone have rf = 2 rg, because
     e1.P = 0 there, and then only 2d + cG = 1 is fixed. Photon configs alone leave cG undetermined.
-    The helper refuses (ValueError) a singular system or one with cond(A^T A) > 10^(dps/2), which
-    keeps at least half the working digits, rather than returning a roundoff-selected answer.
+    The helper refuses (ValueError) an empty input, an input where max |rf + rc| exceeds 10^(-dps/2),
+    a singular system, and one with cond(A^T A) > 10^(dps/2). The last keeps at least half the
+    working digits, rather than returning a roundoff-selected answer.
     Returns ((d, cG), residual norm, cond(A^T A)), with cond = lambda_max / lambda_min.
     """
+    if not configs:
+        raise ValueError("fit refused: no configurations")
     rows, rhs = [], []
+    worst_onshell = mp.mpf(0)
     for kin, e1, eps_up, m in configs:
-        r0, rf, _, rg = trace_columns(kin, e1, eps_up, m)
+        r0, rf, rc, rg = trace_columns(kin, e1, eps_up, m)
+        worst_onshell = max(worst_onshell, max_abs(rf + rc))
         for i in range(4):
             for j in range(4):
                 for part in (mp.re, mp.im):
                     rows.append([part(rf[i, j]), part(rg[i, j])])
                     rhs.append(-part(r0[i, j]))
+    onshell_tol = mp.mpf(10) ** (-(mp.mp.dps // 2))
+    if worst_onshell > onshell_tol:
+        raise ValueError(
+            "fit refused: on-shell rc = -rf fails, max |rf + rc| = %s exceeds 10^(-dps/2) = %s"
+            % (mp.nstr(worst_onshell, 6), mp.nstr(onshell_tol, 6))
+        )
     A = mp.matrix(rows)
     b = mp.matrix(rhs)
     AtA = A.T * A
@@ -294,7 +307,7 @@ def results():
     for kin, e1, eps_up, m in photon_ward_configs():
         worst_photon = max(worst_photon, max_abs(ward_residual(amplitude(kin, e1, eps_up, m), kin, m)))
     out["photon_ward_max_residual_completed"] = mp.nstr(worst_photon, 6)
-    out["xi_k2_values"] = [str(5 * x[0] + 5 * x[3]) for x in XI_NONTRANSVERSE]
+    out["xi_k2_values"] = [str(dot(x, K2_REF)) for x in XI_NONTRANSVERSE]
     return out
 
 
