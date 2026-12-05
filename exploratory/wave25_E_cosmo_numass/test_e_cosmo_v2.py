@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D80).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D81).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -894,6 +894,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M30", ["T22"]),
     ("M38", ["T32"]), ("M39", ["T32"]), ("M42", ["T32"]),
     ("M13", ["T17"]), ("M33", ["T24"]),
+    ("M1", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -905,6 +906,56 @@ def test_base_run_has_no_kill(gates):
     gate28, gate29 = gates
     res, _ = rp.run_checks(gate28, gate29)
     assert [k for k in rp.KILL_CHECKS if res[k]] == []
+
+
+# ---------------------------------------------------------------- M1, the kill sum at the survival edge (D81)
+
+def test_rows_check_is_clean_on_the_gate(gates):
+    _, gate29 = gates
+    assert rp.check_rows(gate29, rp.thresholds(gate29)) == []
+
+
+def _m1_thresholds(gate):
+    return {o: dict(t, kill_sum=t["survival"]) for o, t in rp.thresholds(gate).items()}
+
+
+def _names(items):
+    return sorted(item.split(":")[0] for item in items)
+
+
+def test_M1_moves_exactly_the_four_rows_the_gate_names_each_to_KILLED_OSC_95(gates):
+    _, gate29 = gates
+    th, th1 = rp.thresholds(gate29), _m1_thresholds(gate29)
+    moved = [(r["id"], rp.point_outcome(r, th)[0], rp.point_outcome(r, th1)[0]) for r in gate29["rows"]
+             if rp.point_outcome(r, th)[0] != rp.point_outcome(r, th1)[0]]
+    assert moved == [(rid, "UNRESOLVED_CONVENTION", "KILLED_OSC_95") for rid in ("R07", "R08", "R12", "R20")]
+
+
+def test_M1_strict_edge_probes_move_only_above_the_survival_edge(gates):
+    _, gate29 = gates
+    th, th1 = rp.thresholds(gate29), _m1_thresholds(gate29)
+    eps = F(1, 10 ** 24)
+    for o in ("NO", "IO"):
+        s0 = th[o]["survival"]
+        probes = (s0 - eps, s0, s0 + eps)
+        assert [rp.label(s, o, None, th) for s in probes] == [
+            "SURVIVES_OSC_LCDM", "UNRESOLVED_CONTACT", "UNRESOLVED_CONVENTION"]
+        assert [rp.label(s, o, None, th1) for s in probes] == [
+            "SURVIVES_OSC_LCDM", "UNRESOLVED_CONTACT", "KILLED_OSC_95"]
+
+
+def test_M1_also_moves_five_points_one_interval_and_two_edges_the_row_list_does_not_name(gates):
+    """The gate's M1 line names the four rows. The kill sum is a threshold that every check reads, so M1 also moves
+    B03, B11 and I43.p6 to I43.p8 (points, and T24 for the probes), I17 (T17), the edges S_max(NO, 0.0225) and
+    S_max(NO, 0.022) (T32 and T33) and the reported kill sums (T22). This control names each one (D81)."""
+    gate28, gate29 = gates
+    fails, _ = rp.run_checks(gate28, gate29, "M1")
+    assert _names(fails["rows"]) == ["R07", "R08", "R12", "R20"]
+    assert _names(fails["points"]) == ["B03", "B11", "I43.p6", "I43.p7", "I43.p8"]
+    assert _names(fails["T17"]) == ["I17"]
+    assert _names(fails["T24"]) == ["I43.p6", "I43.p7", "I43.p8"]
+    assert _names(fails["T32"] + fails["T33"]) == ["S_max(NO, 0.022)", "S_max(NO, 0.0225)"]
+    assert _names(fails["T22"]) == ["IO kill_sum", "NO kill_sum"]
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)
