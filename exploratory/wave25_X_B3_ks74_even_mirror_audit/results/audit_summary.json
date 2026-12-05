@@ -1,0 +1,510 @@
+{
+  "audit_gate_sha256": "e0c54748d2593f4f9f14a4e330406ba17a34d99f7126a95f194f5237107e279e",
+  "audit_id": "X25-B3-KS74-MIRROR",
+  "auditor": "argon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "core_link": "Link 3",
+  "counts": {
+    "critical": 0,
+    "major": 0,
+    "minor": 2,
+    "open": 2,
+    "verified_pass": 8
+  },
+  "findings": [
+    {
+      "id": "B3-F01",
+      "location": "reproduce.py:55-82; handoff.py:26-45",
+      "severity": "MINOR",
+      "summary": "Offline verification entry point and handoff pin list omit the D29-D37 KS_74_4_04 mirror exports: handoff.py:PINNED_FILES (18 files) excludes inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json and inputs/voxel_ks74_4_04_six_monomial_even_mirror.json, and reproduce.py --offline never calls crosswalk_replay.replay(). Live tamper test on an isolated archive of eb565a6b confirms that corrupting both mirror JSON exports still yields exit 0 ('all committed outputs verify') from reproduce.py --offline (crosswalk_replay.py and pytest do catch the corruption). Zero impact on the verified mirror geometry; fix by adding both files to PINNED_FILES and invoking crosswalk_replay.replay() inside reproduce.offline().",
+      "verified": true
+    },
+    {
+      "id": "B3-F02",
+      "location": "strict_json.py:18-22; crosswalk_replay.py:766-768",
+      "severity": "MINOR",
+      "summary": "Two minor hardening/recomputation notes (both honestly disclosed in-lane, zero impact on integer mirror results): (a) strict_json.loads('{\"x\": 1e-400}') silently accepts nonzero float underflow to 0.0 (no floats occur in the integer mirror exports); (b) crosswalk_replay.py:766-768 checks det(H) == -37632 directly on the exported matrix H rather than recomputing H = [[168,168],[168,-56]] from support_in_common_frame[:4] and circuit (8,-7,-7,6) (closed independently here).",
+      "verified": true
+    }
+  ],
+  "lean": {
+    "admit_count": 0,
+    "axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean_version": "4.36.0",
+    "mutations_detail": [
+      {
+        "killed": true,
+        "name": "mut01_wrong_exchange_det",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut02_wrong_1_of_15_minimality",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut03_wrong_circuit_balance",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut04_wrong_log_hessian_det",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut05_wrong_tangent_index",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut06_wrong_verdict_precedence",
+        "returncode": 1
+      }
+    ],
+    "mutations_killed": 6,
+    "mutations_tested": 6,
+    "native_decide_count": 0,
+    "pure_init": true,
+    "returncode": 0,
+    "sorry_count": 0,
+    "status": "PASS",
+    "stderr": "",
+    "theorem_count": 20,
+    "theorems": [
+      "thm01_sl4z_bridge_det_one",
+      "thm02_exchange_involution_and_det",
+      "thm03_dual_lattice_100_partition",
+      "thm04_mirror_fan_volumes_and_circuit",
+      "thm05_orbit_and_singular_counts",
+      "thm06_six_monomial_T_action",
+      "thm07_m5_leaves_three_bad_orbits_order_ge_2",
+      "thm08_exact_1_of_15_minimality",
+      "thm09_critical_2cone_circuit_balance",
+      "thm10_circuit_product_and_square_identity",
+      "thm11_normal_exponents_and_A3_corank_order",
+      "thm12_tangent_character_index_four",
+      "thm13_log_hessian_from_exponents_and_det",
+      "thm14_universal_discriminant_scaling_invariance",
+      "thm15_negative_branch_fixed_point_jacobians",
+      "thm16_sign_branch_orbit_splitting",
+      "thm17_odd_mirror_T_divisibility_and_residual_lattice",
+      "thm18_odd_mirror_monodromy_order_and_resultant_eval",
+      "thm19_fi_cap_independent_cross_check",
+      "thm20_audit_verdict_soundness"
+    ],
+    "warnings": 0
+  },
+  "mirror_geometry_exact": {
+    "discriminant_and_A3_singularity": {
+      "all_A3_singularity_and_sign_branches_proven": true,
+      "circuit_product_exact": "782757789696/678223072849",
+      "circuit_product_is_square_of_884736_over_823543": true,
+      "log_hessian_derived_from_exponents": [
+        [
+          168,
+          168
+        ],
+        [
+          168,
+          -56
+        ]
+      ],
+      "log_hessian_det_derived": -37632,
+      "log_hessian_matches_export": true,
+      "normal_exponents_m4_m5": {
+        "m4": [
+          4,
+          0
+        ],
+        "m5": [
+          0,
+          2
+        ]
+      },
+      "primitive_2cone_circuit": [
+        8,
+        -7,
+        -7,
+        6
+      ],
+      "sign_branches": {
+        "negative_branch_b_minus7": {
+          "all_3x3_morse_hessians_nonzero": true,
+          "critical_point_count": 4,
+          "exchanged_pair_count": 1,
+          "fixed_point_count": 2,
+          "fixed_points_detail": [
+            {
+              "jacobian_eigenvalue_multiplicities": {
+                "-1": 3,
+                "1": 1
+              },
+              "point": [
+                "-1",
+                "-1"
+              ]
+            },
+            {
+              "jacobian_eigenvalue_multiplicities": {
+                "-1": 1,
+                "1": 3
+              },
+              "point": [
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        "positive_branch_b_plus7": {
+          "all_3x3_morse_hessians_nonzero": true,
+          "critical_point_count": 4,
+          "exchanged_pair_count": 2,
+          "fixed_point_count": 0,
+          "fixed_points_detail": []
+        }
+      },
+      "simultaneous_T_equivariance_ratio_t_minus2": true,
+      "tangent_character_index": 4,
+      "u1_corank1_quartic_orders_ok": true
+    },
+    "dual_polytope_and_involution": {
+      "TM_det": -1,
+      "TM_squared_is_I": true,
+      "TN_equals_TM_transpose": true,
+      "dual_lattice_point_count": 100,
+      "dual_vertices_count": 8,
+      "exchanged_monomial_count": 82,
+      "exchanged_pair_count": 41,
+      "fixed_monomial_count": 18
+    },
+    "minimality_1_of_15_proof": {
+      "all_15_candidates_table": [
+        {
+          "monomial": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "orders_on_3_bad_orbits": [
+            0,
+            1,
+            1
+          ],
+          "passes": true
+        },
+        {
+          "monomial": [
+            -1,
+            -1,
+            0,
+            1
+          ],
+          "orders_on_3_bad_orbits": [
+            1,
+            3,
+            3
+          ],
+          "passes": false
+        },
+        {
+          "monomial": [
+            -1,
+            -1,
+            1,
+            2
+          ],
+          "orders_on_3_bad_orbits": [
+            2,
+            5,
+            5
+          ],
+          "passes": false
+        },
+        {
+          "monomial": [
+            -1,
+            -1,
+            2,
+            3
+          ],
+          "orders_on_3_bad_orbits": [
+            3,
+            7,
+            7
+          ],
+          "passes": false
+        },
+        {
+          "monomial": [
+            -1,
+            -1,
+            3,
+            4
+          ],
+          "orders_on_3_bad_orbits": [
+            4,
+            9,
+            9
+          ],
+          "passes": false
+        },
+        {
+          "monomial": [
+            -1,
+            -1,
+            4,
+            5
+          ],
+          "orders_on_3_bad_orbits": [
+            5,
+            11,
+            11
+          ],
+          "passes": false
+        },
+        {
+          "monomial": [
+            -1,
+            -1,
+            5,
+            6
+          ],
+          "orders_on_3_bad_orbits": [
+            6,
+            13,
+            13
+          ],
+          "passes": false
+        },
+        {
+          "monomial": [
+            -1,
+            1,
+            -1,
+            -1
+          ],
+          "orders_on_3_bad_orbits": [
+            2,
+            2,
+            2
+          ],
+          "passes": false
+        },
+        {
+          "monomial": [
+            -1,
+            1,
+            0,
+            0
+          ],
+          "orders_on_3_bad_orbits": [
+            3,
+            4,
+            4
+          ],
+          "passes": false
+        },
+        {
+          "monomial": [
+            -1,
+            1,
+            1,
+            1
+          ],
+          "orders_on_3_bad_orbits": [
+            4,
+            6,
+            6
+          ],
+          "passes": false
+        },
+        {
+          "monomial": [
+            -1,
+            1,
+            2,
+            2
+          ],
+          "orders_on_3_bad_orbits": [
+            5,
+            8,
+            8
+          ],
+          "passes": false
+        },
+        {
+          "monomial": [
+            -1,
+            1,
+            3,
+            3
+          ],
+          "orders_on_3_bad_orbits": [
+            6,
+            10,
+            10
+          ],
+          "passes": false
+        },
+        {
+          "monomial": [
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "orders_on_3_bad_orbits": [
+            2,
+            2,
+            2
+          ],
+          "passes": false
+        },
+        {
+          "monomial": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "orders_on_3_bad_orbits": [
+            3,
+            4,
+            4
+          ],
+          "passes": false
+        },
+        {
+          "monomial": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "orders_on_3_bad_orbits": [
+            4,
+            6,
+            6
+          ],
+          "passes": false
+        }
+      ],
+      "bad_orbit_count_under_M5": 3,
+      "bad_orbit_ranks": [
+        3,
+        4,
+        4
+      ],
+      "bad_orbit_saturation_indices": [
+        1,
+        1,
+        1
+      ],
+      "passing_candidates": [
+        [
+          -1,
+          -1,
+          -1,
+          0
+        ]
+      ],
+      "remaining_fixed_candidates_count": 15,
+      "unique_1_of_15_proven": true
+    },
+    "odd_mirror_lattice_and_monodromy": {
+      "all_12_residuals_in_fixed_lattice": true,
+      "c2_wr_s7_order": 645120,
+      "k_minus1_pair_count": 12,
+      "monodromy_resultant_and_factorization_proven": true,
+      "residual_lattice_3x3_minor_gcd": 1,
+      "residual_lattice_snf_1_1_1_proven": true,
+      "resultant_at_plus_minus_8": 196644962304
+    },
+    "orbits_and_84_replay": {
+      "compulsory_singular_survivors_equal_M5": true,
+      "label_counts_match_export": true,
+      "orbit_checks_mismatches": 0,
+      "orbit_checks_total": 84,
+      "recomputed_label_counts": {
+        "independent_affine_columns": 75,
+        "relation_forces_zero_monomial_value": 3,
+        "unique_normal_linear_term": 5,
+        "unit_coefficient_circuit_product_nonunit": 1
+      },
+      "shared_orbits": 74,
+      "source_orbits": 77,
+      "source_singular_orbits": 16,
+      "target_orbits": 81,
+      "target_singular_orbits": 18,
+      "union_orbits": 84,
+      "union_singular_orbits": 19
+    },
+    "sl4z_and_fans": {
+      "det_U": 1,
+      "fan_circuit_exact_ok": true,
+      "local_flip_volume_both_sides": [
+        5,
+        5
+      ],
+      "mapped_rays_equal_target": true,
+      "shared_cone_count": 13,
+      "source_cone_count": 15,
+      "source_only_cone_count": 2,
+      "source_volume": 34,
+      "target_cone_count": 16,
+      "target_only_cone_count": 3,
+      "target_volume": 34
+    }
+  },
+  "provenance": {
+    "all_14_pins_match": true,
+    "baseline_ancestor_ok": true,
+    "f01_handoff_omits_mirror_pins": true,
+    "f01_reproduce_offline_misses_mirror_tamper": true,
+    "f02_hessian_exported_matrix_only": true,
+    "f02_strict_json_underflow_to_zero_accepted": true,
+    "isolated_pytest_197_ok": true,
+    "isolated_pytest_passed": 197,
+    "pin_checks": {
+      "crosswalk_replay.py": true,
+      "decisions.tsv": true,
+      "design_gate.json": true,
+      "handoff.py": true,
+      "inputs/prism_b1b_sl4z_bridge_ks74_4_04.json": true,
+      "inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json": true,
+      "inputs/voxel_ks74_4_04_six_monomial_even_mirror.json": true,
+      "lean/FiCapArithmetic.lean": true,
+      "lean/lean_status.json": true,
+      "report.md": true,
+      "reproduce.py": true,
+      "strict_json.py": true,
+      "test_crosswalk_replay.py": true,
+      "wave25_B_handoff.json": true
+    },
+    "pinned_sha256_count": 14,
+    "quarantine_all_excluded": true,
+    "quarantine_checks": {
+      "417c8be": true,
+      "a0a5f68": true,
+      "c3c4dca": true
+    },
+    "security_scan_hits": [],
+    "strict_json_all_pinned_ok": true,
+    "target_ficap_lean_ok": true
+  },
+  "scope": {
+    "c1_or_link3_pass_claimed": false,
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0,
+    "zero_target_imports_for_verdicts": true
+  },
+  "verdict": "CONFIRMED-WITH-MINOR-NOTES"
+}

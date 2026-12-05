@@ -1,0 +1,60 @@
+{
+  "audit_gate_sha256": "e0c54748d2593f4f9f14a4e330406ba17a34d99f7126a95f194f5237107e279e",
+  "audit_id": "X25-B3-KS74-MIRROR",
+  "audit_summary_sha256": "a3e706c0ed349f495191272f392af36f6e38ceeb3c29fe39469cb97cee702e2a",
+  "auditor": "argon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "core_link": "Link 3",
+  "counts": {
+    "critical": 0,
+    "major": 0,
+    "minor": 2,
+    "open": 2,
+    "verified_pass": 8
+  },
+  "findings": [
+    {
+      "id": "B3-F01",
+      "location": "reproduce.py:55-82; handoff.py:26-45",
+      "severity": "MINOR",
+      "summary": "Offline verification entry point and handoff pin list omit the D29-D37 KS_74_4_04 mirror exports: handoff.py:PINNED_FILES (18 files) excludes inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json and inputs/voxel_ks74_4_04_six_monomial_even_mirror.json, and reproduce.py --offline never calls crosswalk_replay.replay(). Live tamper test on an isolated archive of eb565a6b confirms that corrupting both mirror JSON exports still yields exit 0 ('all committed outputs verify') from reproduce.py --offline (crosswalk_replay.py and pytest do catch the corruption). Zero impact on the verified mirror geometry; fix by adding both files to PINNED_FILES and invoking crosswalk_replay.replay() inside reproduce.offline().",
+      "verified": true
+    },
+    {
+      "id": "B3-F02",
+      "location": "strict_json.py:18-22; crosswalk_replay.py:766-768",
+      "severity": "MINOR",
+      "summary": "Two minor hardening/recomputation notes (both honestly disclosed in-lane, zero impact on integer mirror results): (a) strict_json.loads('{\"x\": 1e-400}') silently accepts nonzero float underflow to 0.0 (no floats occur in the integer mirror exports); (b) crosswalk_replay.py:766-768 checks det(H) == -37632 directly on the exported matrix H rather than recomputing H = [[168,168],[168,-56]] from support_in_common_frame[:4] and circuit (8,-7,-7,6) (closed independently here).",
+      "verified": true
+    }
+  ],
+  "key_metrics": {
+    "TM_involution_det_minus1": true,
+    "all_14_pins_match": true,
+    "all_A3_singularity_and_sign_branches_proven": true,
+    "circuit_product_exact": "782757789696/678223072849",
+    "det_U_eq_1": true,
+    "dual_lattice_points": 100,
+    "f01_reproduce_offline_tamper_verified": true,
+    "f02_hardening_notes_verified": true,
+    "isolated_pytest_197_ok": true,
+    "lean_mutations_killed": 6,
+    "lean_theorem_count": 20,
+    "log_hessian_det_derived": -37632,
+    "minimality_1_of_15_proven": true,
+    "odd_mirror_monodromy_proven": true,
+    "odd_mirror_residual_snf_1_1_1_proven": true,
+    "orbits_84_exact_zero_mismatches": true,
+    "target_ficap_lean_ok": true
+  },
+  "schema_version": 1,
+  "scope": {
+    "c1_or_link3_pass_claimed": false,
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0,
+    "zero_target_imports_for_verdicts": true
+  },
+  "target_commit": "eb565a6bc68796121470fa4f767ef07232fd3c7a",
+  "verdict": "CONFIRMED-WITH-MINOR-NOTES"
+}
