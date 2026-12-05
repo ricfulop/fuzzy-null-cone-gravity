@@ -90,7 +90,7 @@ def test_every_unmet_case_is_a_real_acceptance_not_a_probe_artefact(report):
     # A gap only means something if the defective input came back accepted, not rejected or errored.
     assert report["probe_errors"] == []
     assert {c["status"] for c in report["cases"] if not c["met"]} == {"accepted"}
-    assert len(report["unmet"]) == 53
+    assert len(report["unmet"]) == 54
 
 
 def test_live_census_b1(report):
@@ -128,6 +128,23 @@ def test_raw_direct_b1b_keeps_both_alias_records_and_reports_one_shared_group(re
     assert c["distinct_geometry_tuples"] == 9
     assert c["shared_geometry_provenance_groups"] == [["KS_74_4_04", "KS_74_4_04_F0"]]
     assert c["upstream_dedup_merges"] == 0
+
+
+def test_live_b2_rows_pair_source_ids_with_provenance_paths(report):
+    # Calcite #2530: every B2-evaluated row pairs its source IDs with provenance paths by index.
+    c = report["source_pairs_census"]
+    assert c["rows"] == 10
+    assert c["aligned"] == 10
+    assert c["KS_74_4_04_pairs"] == [
+        ["KS_74_4_04", "candidates[2]"],
+        ["KS_74_4_04_F0", "candidates[2].f0_o7_disjoint_mark"],
+    ]
+
+
+def test_frozen_b2_marks_export_source_ids_but_no_provenance_paths(report):
+    pairs = report["full_b1b_baseline"]["mark_pairs"]
+    assert pairs and all(ids for _, ids, _ in pairs)
+    assert all(paths is None for _, _, paths in pairs)
 
 
 def test_live_geometry_census_is_19_of_19(report):
@@ -245,6 +262,42 @@ def test_full_b1b_duplicate_is_double_counted_on_the_frozen_b2_path(report):
 @pytest.mark.xfail(strict=True, reason=GAP)
 def test_d29_r2_full_b1b_duplicate_merges_to_64_and_keeps_source_id(report):
     assert unmet(report, "R2_full_b1b_KS_74_4_05_duplicate") == []
+
+
+@pytest.mark.xfail(strict=True, reason=GAP)
+def test_d29_r2_merge_preserves_source_id_provenance_pairs(report):
+    assert unmet(report, "R2_pairs_") == []
+
+
+def test_frozen_alias_control_is_accepted_as_a_separate_mark_with_ids_only(report):
+    # The gap is a merge that does not happen, not a rejection: the frozen code accepts the alias and keeps it apart.
+    o = find(report, "R2_pairs_full_b1b_KS_74_4_05_alias_merge")["outcome"]
+    assert o["status"] == "accepted"
+    assert (o["marks_evaluated"], o["trilayer_pfv_appearances"], o["trilayer_distinct_flux"]) == (11, 67, 32)
+    assert [ids for _, ids, _ in o["mark_pairs"] if probe.ALIAS_CONTROL_ID in ids] == [[probe.ALIAS_CONTROL_ID]]
+    assert all(paths is None for _, _, paths in o["mark_pairs"])
+
+
+def test_pair_checker_passes_pair_preserving_merges_and_fails_separate_sorting():
+    # Mutation control for the R2_pairs gap: the checker passes a pair-preserving merge in either input order
+    # and rejects a merge whose IDs and paths were sorted separately, a dropped pair, or an IDs-only export.
+    base = {"marks_evaluated": 10, "trilayer_pfv_appearances": 64, "trilayer_distinct_flux": 32}
+    case = {
+        "expect": "merge_once_pairs",
+        "source_id": probe.TEMPLATE_B_ID,
+        "expected_pairs": [(probe.TEMPLATE_B_ID, "candidates[0]"), (probe.ALIAS_CONTROL_ID, probe.ALIAS_CONTROL_PATH)],
+    }
+    k, a = probe.TEMPLATE_B_ID, probe.ALIAS_CONTROL_ID
+    p0, p1 = "candidates[0]", probe.ALIAS_CONTROL_PATH
+
+    def merged(ids, paths):
+        return {"status": "accepted", **base, "mark_pairs": [["KS_74_4_05", ids, paths]]}
+
+    assert probe.met(case, merged([k, a], [p0, p1]), base)
+    assert probe.met(case, merged([a, k], [p1, p0]), base)
+    assert not probe.met(case, merged([a, k], [p0, p1]), base)
+    assert not probe.met(case, merged([k], [p0]), base)
+    assert not probe.met(case, merged([k, a], None), base)
 
 
 @pytest.mark.xfail(strict=True, reason=GAP)

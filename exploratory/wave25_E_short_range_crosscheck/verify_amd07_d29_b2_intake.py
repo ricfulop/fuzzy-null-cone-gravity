@@ -62,6 +62,10 @@ B1B_RAW_SHA256 = "bbb78f428d014a9a4d165ef5c48e52717ee0a07c2ded032a8f68343068faf1
 TRILAYER = "CERTIFIED_H3_MINUS_LCS_TRILAYER"
 TEMPLATE_A_ID = "KS_75_3_08"
 TEMPLATE_B_ID = "KS_74_4_05"
+# Synthetic companion alias (calcite #2530): same five-field key and witness payload, distinct ID and path.
+# The ID sorts before TEMPLATE_B_ID and the path after its path, so sorting the two lists separately mispairs them.
+ALIAS_CONTROL_ID = "KS_74_3_99_ALIAS"
+ALIAS_CONTROL_PATH = "candidates[1]"
 FAIL_CLOSED = (TypeError, ValueError)
 FAN_SHA = re.compile(r"[0-9a-f]{64}")
 
@@ -308,6 +312,7 @@ def run(rep: types.ModuleType, payload: dict[str, Any], fn: str = "b2") -> dict[
         "exported_primal_fan": mark.get("primal_fan_sha256"),
         "exported_S_type": mark.get("S_type"),
         "mark_sources": [[m["polytope_id"], list(m["source_record_ids"])] for m in res["marks"]],
+        "mark_pairs": [[m["polytope_id"], list(m["source_record_ids"]), m.get("source_provenance_paths")] for m in res["marks"]],
         "gate_5_open": mark.get("gate_5_open"),
     }
 
@@ -330,6 +335,17 @@ def met(case: dict[str, Any], outcome: dict[str, Any], baseline: dict[str, Any])
         # After the merge, exactly one mark carries the duplicated row's source ID (calcite #2480).
         carriers = [sids for _, sids in outcome["mark_sources"] if case["source_id"] in sids]
         return len(carriers) == 1
+    if expect == "merge_once_pairs":
+        counts_ok = status == "accepted" and all(
+            outcome[k] == baseline[k] for k in ("marks_evaluated", "trilayer_pfv_appearances", "trilayer_distinct_flux")
+        )
+        if not counts_ok:
+            return False
+        # One merged mark must carry exactly the input (source_record_id, source_provenance_path) pairs, in any order.
+        carriers = [m for m in outcome["mark_pairs"] if case["source_id"] in m[1]]
+        if len(carriers) != 1 or carriers[0][2] is None or len(carriers[0][1]) != len(carriers[0][2]):
+            return False
+        return set(zip(carriers[0][1], carriers[0][2])) == set(case["expected_pairs"])
     raise ValueError(expect)
 
 
@@ -437,6 +453,15 @@ def raw_direct_census(rep: types.ModuleType, raw: dict[str, Any]) -> dict[str, A
     }
 
 
+def source_pairs_census(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    merged = next(r for r in rows if r["polytope_id"] == "KS_74_4_04")
+    return {
+        "rows": len(rows),
+        "aligned": sum(1 for r in rows if len(r["source_record_ids"]) == len(r["source_provenance_paths"])),
+        "KS_74_4_04_pairs": sorted([list(p) for p in zip(merged["source_record_ids"], merged["source_provenance_paths"])]),
+    }
+
+
 def build_report() -> dict[str, Any]:
     require_matrix_commit()
     gate_bytes = git_show("design_gate.json")
@@ -459,6 +484,10 @@ def build_report() -> dict[str, Any]:
     baseline = run(rep, {"results": [copy.deepcopy(template_a)]}, "b2")
     full_b1b = run(rep, {"results": copy.deepcopy(b1b_rows)}, "b2")
     duplicate_b = {"results": copy.deepcopy(b1b_rows) + [copy.deepcopy(template_b)]}
+    alias_b = copy.deepcopy(template_b)
+    alias_b["source_record_ids"] = [ALIAS_CONTROL_ID]
+    alias_b["source_provenance_paths"] = [ALIAS_CONTROL_PATH]
+    alias_payload = {"results": copy.deepcopy(b1b_rows) + [alias_b]}
     cases = (
         trilayer_cases(template_a)
         + b2_geometry_torsion_cases(template_a)
@@ -473,7 +502,18 @@ def build_report() -> dict[str, Any]:
                 "payload": duplicate_b,
                 "baseline_outcome": full_b1b,
                 "source_id": TEMPLATE_B_ID,
-            }
+            },
+            {
+                "name": "R2_pairs_full_b1b_KS_74_4_05_alias_merge",
+                "fn": "b2",
+                "requirement": "R2",
+                "expect": "merge_once_pairs",
+                "payload": alias_payload,
+                "baseline_outcome": full_b1b,
+                "source_id": TEMPLATE_B_ID,
+                "expected_pairs": list(zip(template_b["source_record_ids"], template_b["source_provenance_paths"]))
+                + [(ALIAS_CONTROL_ID, ALIAS_CONTROL_PATH)],
+            },
         ]
     )
 
@@ -560,6 +600,7 @@ def build_report() -> dict[str, Any]:
             "B1b_raw_records": torsion_census(raw_b1b_records(b1b_raw)),
         },
         "full_b1b_baseline": full_b1b,
+        "source_pairs_census": source_pairs_census(b1b_rows),
         "raw_direct_b1b": raw_direct_census(rep, b1b_raw),
         "by_requirement": by_requirement,
         "cases": results,
