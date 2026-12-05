@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import math
 import os
@@ -72,12 +73,23 @@ def _mutate_at_path(value, path):
         raise AssertionError(f"unhandled serialized value at {path}")
 
 
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def test_narrowed_gate_is_strict_json_and_preserves_presteer_freeze():
     gate = load_gate()
     assert gate["status"] == "FROZEN"
     assert gate["baseline_commit"] == "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca"
     assert gate["scope_amendment"]["sweeps_before_amendment"] == 0
     assert (ROOT / gate["scope_amendment"]["preserved_as"]).is_file()
+    amendment = gate["post_freeze_amendment"]
+    frozen_gate = ROOT / amendment["preserved_frozen_gate"]
+    old_handoff = ROOT / amendment["preserved_pre_amendment_handoff"]
+    assert _sha256(frozen_gate) == amendment["superseded_gate_sha256"]
+    assert _sha256(old_handoff) == amendment["superseded_handoff_sha256"]
+    assert amendment["sweeps_before_amendment"] == 0
+    assert gate["schema"] == "wave25.proton_decay_e1b_gate.v3"
     json.dumps(gate, allow_nan=False)
 
 
@@ -99,9 +111,10 @@ def test_current_and_future_partial_lifetime_inputs_are_frozen():
     future = gate["future_90cl_reference_sensitivities"]
     assert future["hyper_k_10y_1tank_1_9_mton_year_partial_lifetime_years"] == 3.2e34
     assert future[
-        "dune_400_kton_year_full_simulation_partial_lifetime_years_range"
-    ] == [8.7e33, 1.1e34]
-    assert future["dune_400_kton_year_background_free_partial_lifetime_years"] == 1.3e34
+        "dune_400_kton_year_p_to_nu_bar_K_plus_partial_lifetime_years"
+    ] == 1.3e34
+    assert "dune_400_kton_year_full_simulation_partial_lifetime_years_range" not in future
+    assert "dune_400_kton_year_background_free_partial_lifetime_years" not in future
 
 
 def test_reachability_controls_hit_fail_pass_hold_and_future_classes():
@@ -118,8 +131,8 @@ def test_reachability_controls_hit_fail_pass_hold_and_future_classes():
     )
     assert priority["current_limit"] == "PASS_CURRENT_LIMIT"
     assert priority["hyper_k_10y_reference"] == "BELOW_HYPER_K_REFERENCE"
-    assert priority["dune_400_kton_year_full_simulation"] == (
-        "CROSSES_OR_LIES_WITHIN_DUNE_FULL_SIMULATION_RANGE"
+    assert priority["dune_400_kton_year_p_to_nu_bar_K_plus_90cl"] == (
+        "BELOW_DUNE_K_NU_90CL_REFERENCE"
     )
     assert classify_interval(*controls["current_hold_control"], gate)[
         "current_limit"
@@ -127,14 +140,24 @@ def test_reachability_controls_hit_fail_pass_hold_and_future_classes():
     beyond = classify_interval(*controls["beyond_future_reference_control"], gate)
     assert beyond["current_limit"] == "PASS_CURRENT_LIMIT"
     assert beyond["hyper_k_10y_reference"] == "AT_OR_ABOVE_HYPER_K_REFERENCE"
+    assert beyond["dune_400_kton_year_p_to_nu_bar_K_plus_90cl"] == (
+        "AT_OR_ABOVE_DUNE_K_NU_90CL_REFERENCE"
+    )
     assert beyond["full_m02_c4"] == "NOT_ASSESSED_BY_THIS_SUBGATE"
+
+
+def test_current_limit_equality_is_unresolved_not_excluded():
+    gate = load_gate()
+    at_limit = gate["current_90cl_partial_lifetime_lower_limit_years"]
+    assert classify_interval(at_limit, at_limit, gate)["current_limit"] == (
+        "HOLD_CURRENT_LIMIT"
+    )
 
 
 def test_reported_sensitivity_multipliers_are_reproducible():
     values = build_handoff(load_gate())["future_to_current_sensitivity_multipliers"]
     assert values["hyper_k"] == 5.423728813559
-    assert values["dune_full_simulation_range"] == [1.474576271186, 1.864406779661]
-    assert values["dune_background_free_estimate"] == 2.203389830508
+    assert values["dune_p_to_nu_bar_K_plus_90cl"] == 2.203389830508
 
 
 def test_partial_width_conversion_uses_frozen_constants_and_ordering():
@@ -167,11 +190,20 @@ def test_mutating_the_frozen_current_limit_changes_the_subgate():
 
 def test_invalid_or_ambiguous_lifetime_intervals_are_rejected():
     gate = load_gate()
-    for interval in ((0, 1), (-1, 1), (2, 1), (1, math.inf), (math.nan, 2)):
+    for interval in (
+        (0, 1),
+        (-1, 1),
+        (2, 1),
+        (1, math.inf),
+        (math.nan, 2),
+        (True, True),
+        (False, 1),
+        (10**400, 10**400),
+    ):
         with pytest.raises(ValueError):
             classify_interval(*interval, gate)
-    with pytest.raises(ValueError):
-        partial_width_interval_GeV(2, 1, gate)
+        with pytest.raises(ValueError):
+            partial_width_interval_GeV(*interval, gate)
 
 
 def test_serialized_handoff_matches_frozen_recomputation():

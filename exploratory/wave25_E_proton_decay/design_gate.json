@@ -1,5 +1,5 @@
 {
-  "schema": "wave25.proton_decay_e1b_gate.v2",
+  "schema": "wave25.proton_decay_e1b_gate.v3",
   "status": "FROZEN",
   "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
   "lane": "E1b_dimension5_triplet_rpv_p_to_nu_bar_K_plus",
@@ -9,6 +9,17 @@
     "supersedes_gate_commit": "108d1cac93cbf97c40a3d3c697ae800c51b31695",
     "sweeps_before_amendment": 0,
     "preserved_as": "design_gate_presteer.json"
+  },
+  "post_freeze_amendment": {
+    "id": "A01",
+    "date": "2026-12-04",
+    "trigger": "independent primary-source audit, corroborated in swarm post #375",
+    "reason": "The former DUNE 8.7e33–1.1e34 y range is for p_to_e_plus_pi0, not p_to_nu_bar_K_plus; 1.3e34 y is the DUNE 90% CL p_to_K_plus_nu_bar projection, not a background-free estimate. The current-limit equality rule and numeric input validation are also aligned with the strict interval contract.",
+    "preserved_frozen_gate": "design_gate_v2_frozen.json",
+    "preserved_pre_amendment_handoff": "handoff_v2_pre_source_audit.json",
+    "superseded_gate_sha256": "fa5798518f75a8d6e1cc78328ffd512e6f8f70fb427fa9bece508f824770810a",
+    "superseded_handoff_sha256": "5d59e0634ab3fc97a40758f7866e1a6af507056cb2451e1180d2bceda31139d9",
+    "sweeps_before_amendment": 0
   },
   "question": "Does a frozen model's complete p_to_nu_bar_K_plus partial-lifetime interval pass the current limit, and how does it compare with the Hyper-K and DUNE reference sensitivities?",
   "scope": {
@@ -33,11 +44,7 @@
   "current_90cl_partial_lifetime_lower_limit_years": 5.9e33,
   "future_90cl_reference_sensitivities": {
     "hyper_k_10y_1tank_1_9_mton_year_partial_lifetime_years": 3.2e34,
-    "dune_400_kton_year_full_simulation_partial_lifetime_years_range": [
-      8.7e33,
-      1.1e34
-    ],
-    "dune_400_kton_year_background_free_partial_lifetime_years": 1.3e34
+    "dune_400_kton_year_p_to_nu_bar_K_plus_partial_lifetime_years": 1.3e34
   },
   "rate_conversion": {
     "seconds_per_julian_year": 31557600,
@@ -48,8 +55,8 @@
   "frozen_interval_rule": {
     "inputs": "lower and upper envelopes of the model-predicted p_to_nu_bar_K_plus partial lifetime after matching, dressing, running, and hadronic matrix elements",
     "current_pass": "lower envelope is strictly greater than the current 90% CL limit",
-    "current_fail": "upper envelope is at or below the current 90% CL limit",
-    "current_hold": "the interval intersects or touches the current limit without satisfying current_pass or current_fail",
+    "current_fail": "upper envelope is strictly below the current 90% CL limit",
+    "current_hold": "the interval intersects or touches the current limit, including equality, without satisfying current_pass or current_fail",
     "future_priority": "current_pass and the interval lies below a stated projected 90% CL reference sensitivity; this is a sensitivity target, not a current exclusion",
     "full_M02_credit": "never emitted by this lane; the paired p_to_e_plus_pi0, all-operator, unification, and Higgs gates remain mandatory"
   },
@@ -79,6 +86,14 @@
       "expected": "HOLD_CURRENT_LIMIT"
     },
     {
+      "name": "current_limit_equality_control",
+      "partial_lifetime_interval_years": [
+        5.9e33,
+        5.9e33
+      ],
+      "expected": "HOLD_CURRENT_LIMIT"
+    },
+    {
       "name": "beyond_future_reference_control",
       "partial_lifetime_interval_years": [
         4e34,
@@ -101,18 +116,14 @@
     {
       "arxiv": "2002.03005",
       "doi": null,
-      "role": "DUNE TDR full-simulation range and simplified background-free estimate"
-    },
-    {
-      "arxiv": "2210.07735",
-      "doi": "10.1103/PhysRevD.107.055016",
-      "role": "Independent comparison warning that projected backgrounds and efficiencies remain preliminary"
+      "role": "DUNE TDR §6.1.2 p_to_K_plus_nu_bar 90% CL projection; §6.1.3 used to disambiguate adjacent p_to_e_plus_pi0 and n_to_e_minus_K_plus projections"
     }
   ],
   "explicit_nonclaims": [
     "This lane does not calculate Wilson coefficients, triplet masses, dressed amplitudes, RPV couplings, or a model partial lifetime.",
     "Projected sensitivities are not current experimental exclusions.",
     "Passing this one channel is not a full M02 C4 pass, strict tier A pass, tier B pass, or derived Gate 5 falsifier.",
-    "The p_to_e_plus_pi0 quantitative rate corridor belongs to E1a and is not reproduced by this lane."
+    "The p_to_e_plus_pi0 quantitative rate corridor belongs to E1a and is not reproduced by this lane.",
+    "DUNE's 8.7e33–1.1e34 year 400 kton-year range is for p_to_e_plus_pi0 and its 1.1e34 year n_to_e_minus_K_plus projection is a neutron channel; neither is an E1b p_to_nu_bar_K_plus reference."
   ]
 }

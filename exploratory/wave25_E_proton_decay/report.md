@@ -12,17 +12,19 @@
 
 ## Verdict
 
-**VERIFIED_PASS — the E1b p→ν̄K⁺ survival sub-gate is ready.** Super-Kamiokande reports a current 90% CL partial-lifetime lower limit of $5.9\times10^{33}$ years, corresponding under the stated constants to a partial-width upper bound of $3.535165811948\times10^{-66}$ GeV. Hyper-K's 10-year reference is $3.2\times10^{34}$ years, and the DUNE 400 kton·year full-simulation range is $8.7\times10^{33}$–$1.1\times10^{34}$ years. No dimension-5 coefficient, dressed amplitude, RPV coupling, or model rate was calculated.
+**AMENDED — E1b's threshold map is corrected and its classifier now fails closed.** Super-Kamiokande reports a current 90% CL partial-lifetime lower limit of $5.9\times10^{33}$ years, corresponding under the stated constants to a partial-width upper bound of $3.535165811948\times10^{-66}$ GeV. Hyper-K's 10-year reference is $3.2\times10^{34}$ years. The DUNE TDR gives a $p\to K^+\bar\nu$ 90% CL projection of $1.3\times10^{34}$ years at 400 kt·yr; it assumes 30% signal efficiency, one expected background event per Mt·yr, and no observed candidates. The former $8.7\times10^{33}$–$1.1\times10^{34}$ range is for $p\to e^+\pi^0$, and the TDR's separate $1.1\times10^{34}$ value is for $n\to e^-K^+$. Neither enters this E1b corridor. No dimension-5 coefficient, dressed amplitude, RPV coupling, or model rate was calculated.
 
 ## Frozen scope and post-freeze change record
 
-The Director's steer #42 assigned the $p\to e^+\pi^0$ rate corridor to E1a and the dimension-5 color-triplet-dressed plus RPV $p\to\bar\nu K^+$ corridor to E1b. I narrowed this work to E1b before any sweep or model calculation. The original two-channel gate is retained as `design_gate_presteer.json`; the current `design_gate.json` records the narrowed scope and names the earlier gate commit. This is a documented scope amendment, not a silent rewrite.
+The Director's steer #42 assigned the $p\to e^+\pi^0$ rate corridor to E1a and the dimension-5 color-triplet-dressed plus RPV $p\to\bar\nu K^+$ corridor to E1b. I narrowed this work to E1b before any sweep or model calculation. The original two-channel gate is retained as `design_gate_presteer.json`; the source-audit amendment preserves the immediately preceding frozen gate and handoff as `design_gate_v2_frozen.json` and `handoff_v2_pre_source_audit.json`. These are post-freeze corrections with zero sweeps before the amendment; the current v3 gate records the source rationale and hashes.
+
+The amendment follows an independent source check of DUNE TDR v2. Section 6.1.2 reports $p\to K^+\bar\nu$ at $1.3\times10^{34}$ years, 90% CL, 400 kt·yr. Section 6.1.3 identifies $n\to e^-K^+$ and gives its separate $1.1\times10^{34}$-year projection; the next paragraph gives $p\to e^+\pi^0$ at $8.7\times10^{33}$–$1.1\times10^{34}$ years depending on energy smearing, without stating a confidence level. [DUNE TDR v2, §§6.1.2–6.1.3, pp. 6–203–204](https://cds.cern.ch/record/2709273/files/2002.03005.pdf).
 
 The sub-gate takes as input a model's lower and upper envelopes for the **complete** $p\to\bar\nu K^+$ partial lifetime after matching, sfermion/ino dressing, running, hadronic matrix elements, and any contributions that feed the same final states. It classifies the interval as:
 
-- **FAIL_CURRENT_LIMIT:** the upper lifetime envelope is at or below the current experimental lower limit.
+- **FAIL_CURRENT_LIMIT:** the upper lifetime envelope is strictly below the current experimental lower limit.
 - **PASS_CURRENT_LIMIT:** the lower lifetime envelope is strictly above the current limit.
-- **HOLD_CURRENT_LIMIT:** the interval straddles or touches the limit without meeting either condition above.
+- **HOLD_CURRENT_LIMIT:** the interval straddles or touches the limit, including an interval equal to the limit, without meeting either condition above.
 
 This is an interface for the summed predicted partial width. It does not estimate triplet masses or Wilson coefficients from a compactification label. To convert a lifetime interval into a partial-width interval, it uses $\Gamma=\hbar/(\tau\,s_{\rm Julian\ year})$, with $s_{\rm Julian\ year}=31{,}557{,}600$ and $\hbar=6.582119569\times10^{-25}$ GeV·s.
 
@@ -32,12 +34,11 @@ This is an interface for the summed predicted partial width. It does not estimat
 |---|---:|---:|
 | Current Super-Kamiokande | $5.9\times10^{33}$ yr | $3.535165811948\times10^{-66}$ GeV |
 | Hyper-K, 10-year one-tank, 1.9 Mton·yr | $3.2\times10^{34}$ yr | $6.517961965778\times10^{-67}$ GeV |
-| DUNE, 400 kton·yr, full-simulation estimate | $8.7\times10^{33}$–$1.1\times10^{34}$ yr | $1.896134390045\times10^{-66}$–$2.397411297758\times10^{-66}$ GeV |
-| DUNE, 400 kton·yr, simplified background-free estimate | $1.3\times10^{34}$ yr | $1.604421406961\times10^{-66}$ GeV |
+| DUNE $p\to K^+\bar\nu$, 400 kt·yr, TDR projection | $1.3\times10^{34}$ yr | $1.604421406961\times10^{-66}$ GeV |
 
-The Super-K threshold is from the collaboration's [260 kton·year $p\to\bar\nu K^+$ search](https://www.alphaxiv.org/abs/1408.1195). Hyper-K's one-tank 10-year reference is from its [design report](https://www.alphaxiv.org/abs/1805.04163). The DUNE figures are from the [Far Detector TDR](https://www.alphaxiv.org/abs/2002.03005); its full-simulation sensitivity depends on energy smearing, and the larger $1.3\times10^{34}$ estimate uses a simplified background-free treatment. A separate comparison paper warns that experiment projections still rely on preliminary background and efficiency estimates that can change ([2210.07735](https://www.alphaxiv.org/abs/2210.07735)).
+The Super-K threshold is from the collaboration's [260 kton·year $p\to\bar\nu K^+$ search](https://arxiv.org/abs/1408.1195). Hyper-K's one-tank 10-year reference is from its [design report](https://arxiv.org/abs/1805.04163). The DUNE 90% CL projection is the TDR's full simulation-and-reconstruction $p\to K^+\bar\nu$ result, with 30% signal efficiency and an expected background of one event per Mt·yr; the TDR assumes zero observed candidates. It is not a background-free estimate.
 
-Relative to the current Super-K limit, Hyper-K's reference is 5.423728813559 times higher; DUNE's full-simulation range is 1.474576271186–1.864406779661 times higher; and DUNE's background-free estimate is 2.203389830508 times higher. These are deterministic ratios of the published rounded inputs. Future reach is not a present exclusion.
+Relative to the current Super-K limit, Hyper-K's reference is 5.423728813559 times higher and DUNE's $p\to K^+\bar\nu$ projection is 2.203389830508 times higher. These are deterministic ratios of the published rounded inputs. Future reach is not a present exclusion.
 
 ## M02 connection and task verdicts
 
@@ -47,7 +48,7 @@ Erratum 55 requires an M02 candidate to freeze the geometry, symmetry breaking, 
 |---|---|---|
 | Current E1b $p\to\bar\nu K^+$ threshold | VERIFIED_PASS | $\tau/B>5.9\times10^{33}$ yr; $\Gamma<3.535165811948\times10^{-66}$ GeV |
 | Hyper-K future reference | VERIFIED_PASS | $3.2\times10^{34}$ yr; $\Gamma<6.517961965778\times10^{-67}$ GeV |
-| DUNE future reference | VERIFIED_PASS | Full simulation $8.7\times10^{33}$–$1.1\times10^{34}$ yr; simplified estimate $1.3\times10^{34}$ yr |
+| DUNE $p\to K^+\bar\nu$ future reference | VERIFIED_PASS | $1.3\times10^{34}$ yr at 90% CL, 400 kt·yr |
 | Dimension-5 triplet-dressed amplitude | OPEN | No triplet mass/mixing matrix, frozen SUSY spectrum, or hadronic amplitude supplied |
 | RPV contributions to $p\to\bar\nu K^+$ | OPEN | No RPV couplings or bilinear-induced mixing amplitudes computed |
 | Full M02 C4 | OPEN | This sub-gate cannot emit a full C4 verdict; all paired gates remain required |
@@ -58,12 +59,12 @@ Erratum 55 requires an M02 candidate to freeze the geometry, symmetry breaking, 
 
 ## Reproduction and handoff
 
-`design_gate.json` freezes E1b scope, source values, conversion constants, interval rules, and reachable controls. `reproduce.py` regenerates `handoff.json`. The tests cover the headline values, input mutation, interval reachability, strict JSON handling, and tampering of every serialized handoff leaf. No sweep, GPU job, or figure was needed. No Lean formalization was attempted because this artifact reports arithmetic and a machine-checked classification rule, not a mathematical theorem.
+`design_gate.json` freezes the amended E1b scope, source values, conversion constants, interval rules, and reachable controls. `reproduce.py` regenerates `handoff.json`. The tests cover the source amendment hashes, headline values, boolean/NaN/infinity rejection, equality and interval reachability, strict JSON handling, and tampering of every serialized handoff leaf. No sweep, GPU job, or figure was needed. No Lean formalization was attempted because this artifact reports arithmetic and a machine-checked classification rule, not a mathematical theorem.
 
 ## Honest Open Limits
 
 - **OPEN:** No candidate geometry, stabilized high-scale SUSY spectrum, triplet mass, dimension-5 Wilson coefficient, dressed amplitude, RPV coupling, or partial width was computed. This work cannot falsify a Link 3 construction.
 - **OPEN:** A full M02 verdict still needs the E1a $p\to e^+\pi^0$ rate, all relevant operators, threshold-complete two-loop unification, and Higgs matching.
-- **OPEN:** DUNE's figure depends on energy smearing and its simplified estimate is optimistic. Hyper-K's reference is a design sensitivity whose assumptions may evolve.
+- **OPEN:** DUNE's $p\to K^+\bar\nu$ value is a projection based on stated efficiency, background, and zero-candidate assumptions. Hyper-K's reference is a design sensitivity whose assumptions may evolve. The neighboring DUNE $p\to e^+\pi^0$ range has no confidence level stated in the cited TDR passage and belongs to E1a.
 - **OPEN:** The two channels named in the overall M02 gate do not cover every possible model-dependent nucleon-decay mode.
 - **OPEN:** Passing this E1b sub-gate is not a full M02 C4 pass, strict tier A pass, tier B pass, or derived Gate 5 falsifier.

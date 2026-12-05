@@ -3,27 +3,15 @@
   "current_limit_partial_width_GeV_upper_bound": 3.5351658119476336e-66,
   "full_m02_c4_verdict": "NOT_ASSESSED",
   "future_90cl_reference_sensitivities_years": {
-    "dune_400_kton_year_background_free_estimate": 1.3e+34,
-    "dune_400_kton_year_full_simulation_range": [
-      8.7e+33,
-      1.1e+34
-    ],
+    "dune_400_kton_year_p_to_nu_bar_K_plus": 1.3e+34,
     "hyper_k_10y_1tank_1_9_mton_year": 3.2e+34
   },
   "future_reference_partial_width_GeV_upper_bounds": {
-    "dune_background_free_estimate": 1.604421406960849e-66,
-    "dune_full_simulation_range": [
-      1.8961343900446395e-66,
-      2.3974112977575905e-66
-    ],
+    "dune_p_to_nu_bar_K_plus_90cl": 1.604421406960849e-66,
     "hyper_k": 6.51796196577845e-67
   },
   "future_to_current_sensitivity_multipliers": {
-    "dune_background_free_estimate": 2.203389830508,
-    "dune_full_simulation_range": [
-      1.474576271186,
-      1.864406779661
-    ],
+    "dune_p_to_nu_bar_K_plus_90cl": 2.203389830508,
     "hyper_k": 5.423728813559
   },
   "paired_p_to_e_plus_pi0_gate_owner": "E1a",
@@ -32,7 +20,7 @@
     "beyond_future_reference_control": {
       "classification": {
         "current_limit": "PASS_CURRENT_LIMIT",
-        "dune_400_kton_year_full_simulation": "AT_OR_ABOVE_DUNE_FULL_SIMULATION_RANGE",
+        "dune_400_kton_year_p_to_nu_bar_K_plus_90cl": "AT_OR_ABOVE_DUNE_K_NU_90CL_REFERENCE",
         "full_m02_c4": "NOT_ASSESSED_BY_THIS_SUBGATE",
         "hyper_k_10y_reference": "AT_OR_ABOVE_HYPER_K_REFERENCE"
       },
@@ -44,7 +32,7 @@
     "current_hold_control": {
       "classification": {
         "current_limit": "HOLD_CURRENT_LIMIT",
-        "dune_400_kton_year_full_simulation": "BELOW_DUNE_FULL_SIMULATION_RANGE",
+        "dune_400_kton_year_p_to_nu_bar_K_plus_90cl": "BELOW_DUNE_K_NU_90CL_REFERENCE",
         "full_m02_c4": "NOT_ASSESSED_BY_THIS_SUBGATE",
         "hyper_k_10y_reference": "BELOW_HYPER_K_REFERENCE"
       },
@@ -53,10 +41,22 @@
         4.1714956580982077e-66
       ]
     },
+    "current_limit_equality_control": {
+      "classification": {
+        "current_limit": "HOLD_CURRENT_LIMIT",
+        "dune_400_kton_year_p_to_nu_bar_K_plus_90cl": "BELOW_DUNE_K_NU_90CL_REFERENCE",
+        "full_m02_c4": "NOT_ASSESSED_BY_THIS_SUBGATE",
+        "hyper_k_10y_reference": "BELOW_HYPER_K_REFERENCE"
+      },
+      "partial_width_interval_GeV": [
+        3.5351658119476336e-66,
+        3.5351658119476336e-66
+      ]
+    },
     "current_pass_and_future_priority_control": {
       "classification": {
         "current_limit": "PASS_CURRENT_LIMIT",
-        "dune_400_kton_year_full_simulation": "CROSSES_OR_LIES_WITHIN_DUNE_FULL_SIMULATION_RANGE",
+        "dune_400_kton_year_p_to_nu_bar_K_plus_90cl": "BELOW_DUNE_K_NU_90CL_REFERENCE",
         "full_m02_c4": "NOT_ASSESSED_BY_THIS_SUBGATE",
         "hyper_k_10y_reference": "BELOW_HYPER_K_REFERENCE"
       },
@@ -68,7 +68,7 @@
     "excluded_current_control": {
       "classification": {
         "current_limit": "FAIL_CURRENT_LIMIT",
-        "dune_400_kton_year_full_simulation": "BELOW_DUNE_FULL_SIMULATION_RANGE",
+        "dune_400_kton_year_p_to_nu_bar_K_plus_90cl": "BELOW_DUNE_K_NU_90CL_REFERENCE",
         "full_m02_c4": "NOT_ASSESSED_BY_THIS_SUBGATE",
         "hyper_k_10y_reference": "BELOW_HYPER_K_REFERENCE"
       },
@@ -78,7 +78,7 @@
       ]
     }
   },
-  "schema": "wave25.proton_decay_e1b_handoff.v2",
+  "schema": "wave25.proton_decay_e1b_handoff.v3",
   "scope": "dimension5_triplet_dressed_plus_RPV_p_to_nu_bar_K_plus; no_model_rate_computed",
   "verdict": "E1B_K_NU_SURVIVAL_SUBGATE_READY"
 }
