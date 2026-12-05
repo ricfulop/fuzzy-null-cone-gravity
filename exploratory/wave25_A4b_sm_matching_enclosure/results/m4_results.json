@@ -1,5 +1,5 @@
 {
-  "case_count": 16,
+  "case_count": 23,
   "cases": [
     {
       "case_id": "P01_valid_M_eq_m_baseline",
@@ -12,7 +12,7 @@
         "PASS-SM-CONTRACT"
       ],
       "matched": true,
-      "reason": "all cross-channel guards satisfied (M_eq_m, reduced_MP, lorentzian_standard, b_crit~6.538e+24)"
+      "reason": "all cross-channel guards satisfied (M_eq_m, reduced_MP, lorentzian_standard, verified_continuum_enclosure)"
     },
     {
       "case_id": "P02_valid_M_eq_2m_secondary",
@@ -25,7 +25,7 @@
         "PASS-SM-CONTRACT"
       ],
       "matched": true,
-      "reason": "all cross-channel guards satisfied (M_eq_2m, reduced_MP, lorentzian_standard, b_crit~1.038e+25)"
+      "reason": "all cross-channel guards satisfied (M_eq_2m, reduced_MP, lorentzian_standard, verified_continuum_enclosure)"
     },
     {
       "case_id": "P03_valid_bds08_opposite_sign",
@@ -38,7 +38,7 @@
         "PASS-SM-CONTRACT"
       ],
       "matched": true,
-      "reason": "all cross-channel guards satisfied (M_eq_m, reduced_MP, bds08_opposite, b_crit~6.538e+24)"
+      "reason": "all cross-channel guards satisfied (M_eq_m, reduced_MP, bds08_opposite, verified_continuum_enclosure)"
     },
     {
       "case_id": "P04_valid_hmrv_factor2_sensitivity",
@@ -51,7 +51,33 @@
         "PASS-SENSITIVITY"
       ],
       "matched": true,
-      "reason": "all cross-channel guards satisfied (M_eq_2m, reduced_MP, lorentzian_standard, b_crit~1.038e+25)"
+      "reason": "all cross-channel guards satisfied (M_eq_2m, reduced_MP, lorentzian_standard, verified_continuum_enclosure)"
+    },
+    {
+      "case_id": "P05_valid_nonreduced_mpl",
+      "expected": [
+        "PASS",
+        "PASS-SM-CONTRACT"
+      ],
+      "got": [
+        "PASS",
+        "PASS-SM-CONTRACT"
+      ],
+      "matched": true,
+      "reason": "all cross-channel guards satisfied (M_eq_m, nonreduced_MPl, lorentzian_standard, verified_continuum_enclosure)"
+    },
+    {
+      "case_id": "P06_valid_quantitative_tail_budget",
+      "expected": [
+        "PASS",
+        "PASS-SM-CONTRACT"
+      ],
+      "got": [
+        "PASS",
+        "PASS-SM-CONTRACT"
+      ],
+      "matched": true,
+      "reason": "all cross-channel guards satisfied (M_eq_m, reduced_MP, lorentzian_standard, quantitative_tail_budget)"
     },
     {
       "case_id": "A01_missing_w_boson",
@@ -142,20 +168,20 @@
         "MIR-UNCONDITIONAL-CLAIM"
       ],
       "matched": true,
-      "reason": "finite m_IR/M=703/250000000000000000000000000000000000000000 cannot claim unconditional all-b positivity; sign flips past b_crit~6.538e+24"
+      "reason": "finite m_IR/M=703/250000000000000000000000000000000000000000 cannot claim unconditional all-b positivity; sign flips near b_crit~9.460e+24"
     },
     {
-      "case_id": "A08_bmax_exceeds_bcrit_1_over_eps",
+      "case_id": "A08_bmax_exceeds_certified_enclosure_1_over_eps",
       "expected": [
         "REJECT",
-        "BMAX-EXCEEDS-BCRIT"
+        "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE"
       ],
       "got": [
         "REJECT",
-        "BMAX-EXCEEDS-BCRIT"
+        "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE"
       ],
       "matched": true,
-      "reason": "b_max=3.550e+38 >= b_crit=6.538e+24 without disclosed O(eps^2) tail budget"
+      "reason": "b_max=3.55e+38 fails exact continuum positivity enclosure (asymptotic b_crit~9.45988e+24 is not sufficient)"
     },
     {
       "case_id": "A09_mir_undisclosed_cutoff",
@@ -168,7 +194,7 @@
         "MIR-BCRIT-UNDISCLOSED"
       ],
       "matched": true,
-      "reason": "must declare either b_max < b_crit or explicit eikonal_tail_budget_disclosed=true"
+      "reason": "must declare either cutoff b_max with positivity_enclosure or quantitative artifact-backed eikonal_tail_budget"
     },
     {
       "case_id": "A10_reversed_sm_box_interval",
@@ -208,6 +234,71 @@
       ],
       "matched": true,
       "reason": "submission must be a JSON object"
+    },
+    {
+      "case_id": "A13_nonreduced_mpl_zero_pole_coeff",
+      "expected": [
+        "REJECT",
+        "PLANCK-NORM"
+      ],
+      "got": [
+        "REJECT",
+        "PLANCK-NORM"
+      ],
+      "matched": true,
+      "reason": "nonreduced_MPl requires graviton_pole_coeff == 8 (8*pi/M_Pl^2 = 1/M_P^2), got 0"
+    },
+    {
+      "case_id": "A14_krypton_4054_inside_asymptotic_bcrit",
+      "expected": [
+        "REJECT",
+        "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE"
+      ],
+      "got": [
+        "REJECT",
+        "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE"
+      ],
+      "matched": true,
+      "reason": "b_max=4054 fails exact continuum positivity enclosure (asymptotic b_crit~4056 is not sufficient)"
+    },
+    {
+      "case_id": "A15_argon_280033_c0_not_globally_positive",
+      "expected": [
+        "REJECT",
+        "C0-NOT-GLOBALLY-POSITIVE"
+      ],
+      "got": [
+        "REJECT",
+        "C0-NOT-GLOBALLY-POSITIVE"
+      ],
+      "matched": true,
+      "reason": "c1=280033/10000 fails exact continuum global C_0(b)>=0 envelope on [10, inf) (e.g. c1=28.0033 < c1*)"
+    },
+    {
+      "case_id": "A16_krypton_1e35_boolean_tail_budget_only",
+      "expected": [
+        "REJECT",
+        "NONQUANTITATIVE-TAIL-BUDGET"
+      ],
+      "got": [
+        "REJECT",
+        "NONQUANTITATIVE-TAIL-BUDGET"
+      ],
+      "matched": true,
+      "reason": "bare Boolean eikonal_tail_budget_disclosed=true is rejected; require quantitative artifact-backed eikonal_tail_budget"
+    },
+    {
+      "case_id": "A17_cutoff_without_positivity_enclosure_artifact",
+      "expected": [
+        "HOLD",
+        "UNCERTIFIED-CUTOFF"
+      ],
+      "got": [
+        "HOLD",
+        "UNCERTIFIED-CUTOFF"
+      ],
+      "matched": true,
+      "reason": "cutoff-only submission requires an artifact-backed positivity_enclosure block certifying [0, 10] and crossing bracket"
     }
   ],
   "crashed_count": 0,
@@ -234,10 +325,25 @@
       "l1d_matching_enclosure",
       "sm_positive_control"
     ],
-    "required_count": 7
+    "required_count": 7,
+    "role_audit": {
+      "common_certificate": "status_'OPEN'",
+      "four_graviton_boxes": "status_'CANDIDATE_N8_ONLY'",
+      "graviton_fermion_boxes": "status_'OPEN'",
+      "graviton_photon_boxes": "status_'IN_PROGRESS'",
+      "l1d_matching_enclosure": "status_'CANDIDATE_UNAUDITED'",
+      "sm_light_spectrum": "status_'CANDIDATE_UNAUDITED'",
+      "sm_positive_control": "status_'CANDIDATE_UNAUDITED'"
+    }
   },
   "production_link1_conditional": true,
-  "schema": "wave25-a4b-m4/v1",
+  "registry_adversarial_controls": {
+    "R01_all_zero_shared_no_paths": "LINK1-CONDITIONAL",
+    "R02_shared_nonzero_digest": "LINK1-CONDITIONAL",
+    "R03_nonexistent_artifact_paths": "LINK1-CONDITIONAL",
+    "R04_verified_7role_tempdir_reachability": "LINK1-PASS"
+  },
+  "schema": "wave25-a4b-m4/v2",
   "synthetic_approved_registry_reachability": {
     "approved_count": 7,
     "approved_roles": [
@@ -251,7 +357,16 @@
     ],
     "link1_global_verdict": "LINK1-PASS",
     "missing_or_unapproved_roles": [],
-    "required_count": 7
+    "required_count": 7,
+    "role_audit": {
+      "common_certificate": "APPROVED_VERIFIED",
+      "four_graviton_boxes": "APPROVED_VERIFIED",
+      "graviton_fermion_boxes": "APPROVED_VERIFIED",
+      "graviton_photon_boxes": "APPROVED_VERIFIED",
+      "l1d_matching_enclosure": "APPROVED_VERIFIED",
+      "sm_light_spectrum": "APPROVED_VERIFIED",
+      "sm_positive_control": "APPROVED_VERIFIED"
+    }
   },
   "unit_clash_returns_reject": true,
   "upstream_provenance_verified": {

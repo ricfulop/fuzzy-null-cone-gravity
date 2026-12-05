@@ -90,6 +90,11 @@ def run_m5() -> dict:
             "evalLink1 A4bVerdict.certifiedSM r = Link1Verdict.conditional",
             "evalLink1 A4bVerdict.certifiedSM r = Link1Verdict.pass",
         ),
+        (
+            "M6_corrupt_nonreduced_pole_8_to_0",
+            "(c_pole = 8 ↔ c_pole - 8 = 0)",
+            "(c_pole = 0 ↔ c_pole - 8 = 0)",
+        ),
     ]
     mut_results = []
     killed = 0

@@ -270,13 +270,14 @@ def check_r_low_safety(c1_q: Q, eps_H0_me: arb, eps_H0_2me: arb) -> dict:
             xk *= x_q
         return acc
 
-    # Probe the critical large-b R_low frontier: l=200 with b = 2*l*sqrt(x) near 289.75 and x = 1 (b=400)!
+    # Probe the critical large-b R_low frontier: l=200 with b = 2*l*sqrt(x) near 289.75, 308.6165, and x = 1 (b=400)!
     probe_specs = [
         (2, Q(1)),
         (22, Q(1)),
         (66, Q(1)),
         (118, Q(13, 512)),  # cipher #99 c1=27.5 failure locus
-        (200, Q(28975, 40000) ** 2),  # b = 289.75 minimum of b^3 C_inf
+        (200, Q(28975, 40000) ** 2),  # b = 289.75
+        (200, Q(3086165, 4000000) ** 2),  # b = 308.6165 (argon #691 C_inf trough for c1=28.0033)
         (200, Q(1)),  # b = 400 (max b inside R_low!)
     ]
     r_low_probes = []
@@ -435,6 +436,292 @@ def certify_b_crit_and_sign_flips(c1_strs: list[str], eps_strs: list[str], eps_H
     }
 
 
+def _hankel_env_params_arb(c1_a: arb) -> tuple[arb, arb, arb, list[arb]]:
+    """Exact Mellin coefficients (A3, A5, A7) and Q(1+u) Taylor magnitudes [|d0|..|d3|]."""
+    q1 = c1_a
+    q2 = (arb(2100) - arb(51) * c1_a) / arb(8)
+    q3 = arb(63) * (c1_a - arb(60)) / arb(8)
+    d0 = q1 + q2 + q3
+    d1 = q1 + arb(2) * q2 + arb(3) * q3
+    d2 = q2 + arb(3) * q3
+    d3 = q3
+    A3 = arb(75) / arb(8) * (c1_a - arb(28))
+    A5 = arb(19845) - arb(1575) / arb(4) * c1_a
+    A7 = arb(14175) / arb(8) * c1_a - arb(212625) / arb(2)
+    return A3, A5, A7, [abs(d0), abs(d1), abs(d2), abs(d3)]
+
+
+def C0_hankel_env_lb_arb(b_a: arb, c1_a: arb) -> arb:
+    """Rigorous lower bound on C_0(b; c1) for any b > 0 via DLMF 10.9.10:
+    |H_0^(1)(b + i t)| <= sqrt(2/(pi*|b+it|)) e^-t <= sqrt(2/(pi*b)) e^-t (Re z > 0, Im z >= 0).
+    """
+    A3, A5, A7, ad = _hankel_env_params_arb(c1_a)
+    mellin = A3 / (b_a**3) + A5 / (b_a**5) + A7 / (b_a**7)
+    end_b = (arb(2) / (arb.pi() * b_a)).sqrt() / (b_a**4) * (
+        ad[0] * arb(6)
+        + ad[1] * arb(24) / b_a
+        + ad[2] * arb(120) / (b_a**2)
+        + ad[3] * arb(720) / (b_a**3)
+    )
+    return mellin - end_b
+
+
+def delta_max_arb(eps_a: arb, a_arbs: list[arb]) -> arb:
+    """Rigorous uniform upper bound |Delta_C(b, eps; c1)| <= sum_{n=1}^6 |a_n|/(n+1) eps^(n+1)."""
+    return sum(abs(an) * (eps_a ** (n + 1)) / arb(n + 1) for n, an in enumerate(a_arbs, start=1))
+
+
+def certify_continuum_positivity(
+    c1_strs: list[str],
+    eps_strs: list[str],
+    eps_H0_me: arb,
+    eps_H0_2me: arb,
+    witnesses: list[dict],
+) -> dict:
+    """Certify continuum positivity C_eps(b; c1) > 0 on ALL of [0, b_pos_certified_upper].
+
+    1. Verifies DLMF 10.9.10 Hankel integral identity to <1e-40 at 4 complex points.
+    2. Independently certifies c1=28.0033 negative eps=0 witness at b=308.61651235 (confirming argon #691)
+       and c1=28.1, eps=1e-6 negative witness at b=4054 (confirming krypton #698).
+    3. For all four globally positive frozen rungs c1 in {28.01, 28.1, 29, 30}:
+       - Certifies C_0(b) > 0 on ALL of [0, 10] via exact L_true = int_0^1 p |phi(p)| dp & N=100 grid.
+       - Certifies b^3 C_0(b) > 0 on ALL of [10, inf) via exact monotone partition of u=1/b in [0, 1/10].
+       - Certifies continuum C_eps(b) > 0 on ALL of [0, b_pos_certified_upper] (< b_star.lower) for
+         every frozen and physical eps witness.
+    """
+    # Step 1: Verify DLMF 10.9.10 integral representation to <1e-40
+    I_u = acb(0, 1)
+    dlmf_checks = []
+    for bv, tv in (("10", "0.5"), ("100", "3.0"), ("308.6", "0.01"), ("1000", "10.0")):
+        z = acb(arb(bv), arb(tv))
+        h0_k = (acb(2) / (acb.pi() * I_u)) * (-I_u * z).bessel_k(acb(0))
+
+        def f_u(u, _):
+            s = u * u
+            return acb(2) * (-s).exp() * (acb(1) + I_u * s / (acb(2) * z)) ** acb("-0.5")
+
+        integral_val = acb.integral(f_u, acb(0), acb(12)) / acb.pi().sqrt()
+        h0_dlmf = (acb(2) / (acb.pi() * z)).sqrt() * (I_u * (z - acb.pi() / arb(4))).exp() * integral_val
+        diff = abs(h0_k - h0_dlmf)
+        assert diff < arb("1e-40")
+        assert abs(integral_val) <= arb(1)
+        dlmf_checks.append({
+            "z": f"{bv}+{tv}i",
+            "abs_diff_upper": diff.upper().str(6, radius=False),
+            "integral_factor_abs_upper": abs(integral_val).upper().str(12, radius=False),
+        })
+
+    # Step 2: Independent direct Arb witnesses confirming argon #691 and krypton #698
+    c1_280033 = _arb_from_str("280033/10000")
+    b_argon = arb("308.61651235")
+    c0_argon = C0_arb(b_argon, c1_280033)
+    assert c0_argon < 0
+    argon_witness = {
+        "c1": "280033/10000",
+        "b": "308.61651235",
+        "C0": _ball_dict(c0_argon, 14),
+        "b3_times_C0": _ball_dict((b_argon**3) * c0_argon, 14),
+        "certified_negative_at_eps0": True,
+    }
+
+    c1_281 = _arb_from_str("281/10")
+    a_281 = [arb(a.numerator) / arb(a.denominator) for a in phi_coeffs_exact(Q("281/10"))]
+    ceps_krypton = C_eps_arb(arb(4054), arb("1e-6"), c1_281, a_281)
+    assert ceps_krypton < 0
+    krypton_witness = {
+        "c1": "281/10",
+        "eps": "1/1000000",
+        "b": "4054",
+        "C_eps": _ball_dict(ceps_krypton, 14),
+        "certified_negative_inside_asymptotic_bcrit": True,
+    }
+
+    # Step 3: Global C_0(b) >= 0 certification across all 5 frozen c1
+    sqrt_2_pi = (arb(2) / arb.pi()).sqrt()
+    per_c1_c0 = {}
+    for c1_s in c1_strs:
+        c1_q = Q(c1_s)
+        c1_a = arb(c1_q.numerator) / arb(c1_q.denominator)
+        if c1_s == "280033/10000":
+            per_c1_c0[c1_s] = {
+                "global_C0_nonnegative_certified": False,
+                "reason": "Below exact threshold c1* in (28.00331446, 28.00331447); certified C_0(308.61651235) < 0",
+                "negative_eps0_witness": argon_witness,
+            }
+            continue
+
+        # [0, 10] certification via exact L_true = int_0^1 p |phi(p)| dp and N=100 subintervals
+        q1 = c1_a
+        q2 = (arb(2100) - arb(51) * c1_a) / arb(8)
+        q3 = arb(63) * (c1_a - arb(60)) / arb(8)
+        disc = q2**2 - arb(4) * q1 * q3
+        r_pos = (-q2 - disc.sqrt()) / (arb(2) * q3)
+        assert arb(0) < r_pos < arb(1)
+        # Verify sign of phi on (0, r_pos) and (r_pos, 1) via midpoints
+        p_lo_mid = r_pos / arb(2)
+        p_hi_mid = (r_pos + arb(1)) / arb(2)
+        assert (q1 + q2 * p_lo_mid + q3 * p_lo_mid**2) > 0
+        assert (q1 + q2 * p_hi_mid + q3 * p_hi_mid**2) < 0
+
+        def p_phi(t, _):
+            return t * ((acb(1) - t) ** 3) * (acb(q1) * t + acb(q2) * (t**2) + acb(q3) * (t**3))
+
+        L_true = acb.integral(p_phi, acb(0), acb(r_pos)).real - acb.integral(p_phi, acb(r_pos), acb(1)).real
+        assert L_true > 0
+        N_small = 100
+        h_small = arb(10) / arb(N_small)
+        min_0_10_lb = None
+        for k in range(N_small):
+            b_mid = (arb(k) + arb("0.5")) * h_small
+            v_lb = C0_arb(b_mid, c1_a) - L_true * (h_small / arb(2))
+            assert v_lb > 0, f"[0,10] certification failed for c1={c1_s} at k={k}"
+            if min_0_10_lb is None or v_lb.lower() < min_0_10_lb:
+                min_0_10_lb = v_lb.lower()
+
+        # [10, inf) certification via monotone partition of u = 1/b in [0, 1/10]
+        A3, A5, A7, ad = _hankel_env_params_arb(c1_a)
+        assert A3 > 0 and A5 > 0 and A7 < 0
+        N_u = 200
+        min_b3_env_lb = None
+        for k in range(N_u):
+            u_lo = arb(k) / arb(10 * N_u)
+            u_hi = arb(k + 1) / arb(10 * N_u)
+            # Monotone exact lower bound on EVERY u in [u_lo, u_hi]:
+            # A3 + A5*u^2 >= A3 + A5*u_lo^2, A7*u^4 >= A7*u_hi^4, -end_u >= -end(u_hi)
+            f_lb = (
+                A3
+                + A5 * (u_lo**2)
+                + A7 * (u_hi**4)
+                - sqrt_2_pi
+                * (
+                    ad[0] * arb(6) * (u_hi ** (arb(3) / arb(2)))
+                    + ad[1] * arb(24) * (u_hi ** (arb(5) / arb(2)))
+                    + ad[2] * arb(120) * (u_hi ** (arb(7) / arb(2)))
+                    + ad[3] * arb(720) * (u_hi ** (arb(9) / arb(2)))
+                )
+            )
+            assert f_lb > 0, f"[10,inf) envelope failed for c1={c1_s} at u_k={k}"
+            if min_b3_env_lb is None or f_lb.lower() < min_b3_env_lb:
+                min_b3_env_lb = f_lb.lower()
+
+        per_c1_c0[c1_s] = {
+            "global_C0_nonnegative_certified": True,
+            "lipschitz_L_true": _ball_dict(L_true, 10),
+            "min_C0_on_0_10_lower": min_0_10_lb.str(12, radius=False),
+            "min_b3_C0_env_on_10_inf_lower": min_b3_env_lb.str(12, radius=False),
+            "interval_grid_0_10": N_small,
+            "interval_grid_u_10_inf": N_u,
+        }
+
+    # Step 4: Continuum positive-coverage upper bound b_pos_certified_upper for each (c1, eps)
+    eps_map = {s: _arb_from_str(s) for s in eps_strs}
+    eps_map["H0_over_me_primary"] = eps_H0_me
+    eps_map["H0_over_2me_secondary"] = eps_H0_2me
+
+    per_pair = []
+    for w in witnesses:
+        c1_s = w["c1"]
+        eps_lbl = w["eps_label"]
+        c1_q = Q(c1_s)
+        c1_a = arb(c1_q.numerator) / arb(c1_q.denominator)
+        a_arbs = [arb(a.numerator) / arb(a.denominator) for a in phi_coeffs_exact(c1_q)]
+        eps_a = eps_map[eps_lbl]
+        dmax = delta_max_arb(eps_a, a_arbs)
+        b_star_lo = arb(w["b_star_certified_zero"]["lower"])
+
+        if not per_c1_c0[c1_s]["global_C0_nonnegative_certified"]:
+            per_pair.append({
+                "c1": c1_s,
+                "eps_label": eps_lbl,
+                "global_C0_nonnegative_certified": False,
+                "b_pos_certified_upper": None,
+                "b_star_lower": w["b_star_certified_zero"]["lower"],
+                "delta_max_upper": dmax.upper().str(14, radius=False),
+                "note": "c1=28.0033 has negative eps=0 troughs at b in [296.05, 321.18]; do not admit as globally positive cutoff",
+            })
+            continue
+
+        # Verify [0, 10] stays strictly positive after subtracting dmax
+        min_0_10 = arb(per_c1_c0[c1_s]["min_C0_on_0_10_lower"])
+        assert min_0_10 > dmax, f"[0,10] failed positivity for c1={c1_s}, eps={eps_lbl}"
+
+        # Bisect for largest b_pos where C0_hankel_env_lb_arb(b, c1_a) - dmax > 0
+        lo_b = arb(10)
+        hi_b = arb(w["b_star_certified_zero"]["upper"]) * arb("1.5")
+        assert C0_hankel_env_lb_arb(lo_b, c1_a) > dmax
+        assert C0_hankel_env_lb_arb(hi_b, c1_a) < dmax
+        for _ in range(40):
+            mid_b = (lo_b + hi_b) / arb(2)
+            if C0_hankel_env_lb_arb(mid_b, c1_a) > dmax:
+                lo_b = mid_b
+            else:
+                hi_b = mid_b
+
+        # Certify EVERY real b in [10, b_pos_cert] via adaptive monotone interval cover of u = 1/b!
+        b_pos_cert = lo_b * arb("0.9999")
+        assert b_pos_cert < b_star_lo, f"b_pos_cert {b_pos_cert} not < b_star_lo {b_star_lo}"
+        A3, A5, A7, ad = _hankel_env_params_arb(c1_a)
+        u_start = arb(1) / b_pos_cert
+        u_end = arb(1) / arb(10)
+        min_ceps_lb = min_0_10 - dmax
+
+        # Seed geometric coarse intervals, then adaptively bisect any interval whose monotone lb <= 0
+        seed_pts = [u_start]
+        u_cur = u_start
+        while u_cur < u_end:
+            u_nxt = min(u_cur * arb("1.05"), u_end)
+            seed_pts.append(u_nxt)
+            u_cur = u_nxt
+        stack = [(seed_pts[i], seed_pts[i + 1]) for i in range(len(seed_pts) - 1)]
+        n_segs = 0
+        while stack:
+            u_lo, u_hi = stack.pop()
+            # Monotone exact lower bound on C_0(1/u) for ALL u in [u_lo, u_hi]:
+            # A3*u^3 + A5*u^5 >= A3*u_lo^3 + A5*u_lo^5; A7*u^7 >= A7*u_hi^7; -end(u) >= -end(u_hi)
+            c0_seg_lb = (
+                A3 * (u_lo**3)
+                + A5 * (u_lo**5)
+                + A7 * (u_hi**7)
+                - sqrt_2_pi
+                * (
+                    ad[0] * arb(6) * (u_hi ** (arb(9) / arb(2)))
+                    + ad[1] * arb(24) * (u_hi ** (arb(11) / arb(2)))
+                    + ad[2] * arb(120) * (u_hi ** (arb(13) / arb(2)))
+                    + ad[3] * arb(720) * (u_hi ** (arb(15) / arb(2)))
+                )
+            )
+            seg_margin = c0_seg_lb - dmax
+            if seg_margin > 0:
+                if seg_margin.lower() < min_ceps_lb:
+                    min_ceps_lb = seg_margin.lower()
+                n_segs += 1
+            else:
+                assert (u_hi - u_lo) > u_lo * arb("1e-9"), f"Continuum cover failed at c1={c1_s}, eps={eps_lbl}, u={u_lo}"
+                u_mid = (u_lo + u_hi) / arb(2)
+                stack.append((u_mid, u_hi))
+                stack.append((u_lo, u_mid))
+
+        per_pair.append({
+            "c1": c1_s,
+            "eps_label": eps_lbl,
+            "global_C0_nonnegative_certified": True,
+            "b_pos_certified_upper": b_pos_cert.lower().str(14, radius=False),
+            "b_star_lower": w["b_star_certified_zero"]["lower"],
+            "b_crit_asymptotic": w["b_crit_asymptotic"]["mid"],
+            "delta_max_upper": dmax.upper().str(14, radius=False),
+            "min_C_eps_on_0_to_b_pos_lower": min_ceps_lb.str(12, radius=False),
+            "verified_u_segments": n_segs,
+        })
+
+    return {
+        "dlmf_10_9_10_hankel_identity_checks": dlmf_checks,
+        "independent_argon_691_witness": argon_witness,
+        "independent_krypton_698_witness": krypton_witness,
+        "per_c1_global_C0_status": per_c1_c0,
+        "per_pair": per_pair,
+    }
+
+
 def audit_finite_transfer_bridge(c1_q: Q) -> dict:
     """Compare HMRV hard IR cutoff m_IR against 24E/BKZ finite-transfer window ln(E/M) in [-10, -4.2587]."""
     c1_a = arb(c1_q.numerator) / arb(c1_q.denominator)
@@ -484,25 +771,36 @@ def run_m3() -> dict:
 
     moments = compute_exact_low_energy_moments(c1_grid)
     r_low = check_r_low_safety(Q(c1_grid[0]), eps_H0_me, eps_H0_2me)
+    r_low_28p01 = check_r_low_safety(Q(c1_grid[1]), eps_H0_me, eps_H0_2me)
     b_crit = certify_b_crit_and_sign_flips(c1_grid, eps_grid, eps_H0_me, eps_H0_2me)
+    continuum = certify_continuum_positivity(c1_grid, eps_grid, eps_H0_me, eps_H0_2me, b_crit["witnesses"])
     bridge = audit_finite_transfer_bridge(Q(c1_grid[0]))
+    bridge_28p01 = audit_finite_transfer_bridge(Q(c1_grid[1]))
 
     result = {
         "schema": "wave25-a4b-m3/v1",
         "arb_precision_dps": ctx.dps,
         "c1_grid_count": len(c1_grid),
         "epsilon_witness_count": len(eps_grid),
+        "primary_certified_globally_positive_c1": c1_grid[1],
         "low_energy_moments": moments,
         "r_low_safety": r_low,
+        "r_low_safety_c1_28p01": r_low_28p01,
         "b_crit_certification": b_crit,
+        "continuum_positivity_enclosures": continuum,
         "finite_transfer_bridge": bridge,
+        "finite_transfer_bridge_c1_28p01": bridge_28p01,
         "checks": {
             "low_energy_moments_exact": True,
-            "r_low_margin_preserved": r_low["r_low_positivity_preserved_at_H0"],
+            "r_low_margin_preserved": r_low["r_low_positivity_preserved_at_H0"] and r_low_28p01["r_low_positivity_preserved_at_H0"],
             "b_crit_scaling_certified": True,
             "sign_flip_witness_verified": all(w["strict_sign_flip_certified"] for w in b_crit["witnesses"]),
             "negativity_amplitude_bounded": True,
             "finite_transfer_bridge_audited": True,
+            "continuum_positivity_certified_for_c1_ge_28p01": all(
+                continuum["per_c1_global_C0_status"][c]["global_C0_nonnegative_certified"]
+                for c in c1_grid[1:]
+            ),
             "r_low_positivity_broken_at_H0": False,
         },
     }

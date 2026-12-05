@@ -1,20 +1,27 @@
 {
   "a4b_verdict": "A4B-CERTIFIED-SM-MATCHING",
   "artifact_sha256": {
-    "lean_source": "9cb46f39249aea9ad9bab04c9713d94579b42d9f04034a84b275d896eded2c45",
+    "lean_source": "0d01aab8e5469325e523681b6995dbf60c0c7b5bfb895f2c788c53b31746700f",
     "m1_results": "ef05a7da1990ed505d324e3a717c337b43d43aff8a025fb3248c901c0c612d93",
     "m2_results": "29aa4a36a8f95761852d7f6c6b4e15e831b679ffb52f55a9d68884df73fbfc19",
-    "m3_results": "2071e8669d715edb5374fcb8b75177cd4c3c3df0a81b03dced53b14acde01dbf",
-    "m4_results": "57b8ecc9d7d0c8bf6438b94b50ee3d94150d7a93354fe6f02d7c7de231e1468d",
-    "m5_lean_status": "42fbfc27f14fb666be22852d030b3c3edc26839f03b7e812e7ce013aca9c4493"
+    "m3_results": "36ddc52bbd9ecd060192eb0191112128fedbf28de1bfaf4088c59a9c9a8f420b",
+    "m4_results": "1beab6cbb241fa5a44ecabab36284c6bb468c67c380d81b9dd3fd6bb0a7780e3",
+    "m5_lean_status": "0e6200cca70b910a1092d288a6319a91fb5035f1249bb8e5b359d41526ffac23"
   },
   "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
   "c5_sm_contract_summary": {
-    "cases_total": 16,
+    "cases_total": 23,
     "crashed_count": 0,
     "mismatched_count": 0,
     "production_erratum60_approved_slots": 0,
-    "production_erratum60_required_slots": 7
+    "production_erratum60_required_slots": 7,
+    "registry_adversarial_controls": {
+      "R01_all_zero_shared_no_paths": "LINK1-CONDITIONAL",
+      "R02_shared_nonzero_digest": "LINK1-CONDITIONAL",
+      "R03_nonexistent_artifact_paths": "LINK1-CONDITIONAL",
+      "R04_verified_7role_tempdir_reachability": "LINK1-PASS"
+    },
+    "schema": "wave25-a4b-m4/v2"
   },
   "c5_sm_contract_verdict": "READY",
   "core_link_1_status": "PARTIAL",
@@ -48,22 +55,31 @@
     ],
     "lean_version": "4.36.0",
     "live_mutations_escaped": 0,
-    "live_mutations_killed": 5,
+    "live_mutations_killed": 6,
     "native_decide_count": 0,
     "sorry_count": 0,
-    "theorem_count": 20,
+    "theorem_count": 22,
     "warnings": 0
   },
   "link1_global_verdict": "LINK1-CONDITIONAL",
   "mir_bcrit_handoff": {
-    "b_star_H0_over_2me": "1.03776530364e+25",
-    "b_star_H0_over_2me_AU": "13.39399712",
-    "b_star_H0_over_me": "6.53751175455e+24",
-    "b_star_H0_over_me_AU": "16.87537890",
-    "c1_anchor": "280033/10000",
+    "c1_280033_argon_witness_C0_at_308p6165": "-4.6124774890273e-12",
+    "c1_280033_global_C0_nonnegative": false,
+    "c1_280033_plateau_b_star_H0_over_2me": "1.03776530364e+25",
+    "c1_280033_plateau_b_star_H0_over_2me_AU": "13.39399712",
+    "c1_280033_plateau_b_star_H0_over_me": "6.53751175455e+24",
+    "c1_280033_plateau_b_star_H0_over_me_AU": "16.87537890",
+    "c1_2801_b_pos_certified_upper_H0_me": "9.4586273576761e+24",
+    "c1_2801_b_star_H0_over_2me": "1.50161939134e+25",
+    "c1_2801_b_star_H0_over_2me_AU": "19.38076531",
+    "c1_2801_b_star_H0_over_me": "9.45960940042e+24",
+    "c1_2801_b_star_H0_over_me_AU": "24.41823419",
+    "c1_2801_r_low_min_margin": "8.63854780496e-5",
+    "c1_2801_r_low_safety_ratio_at_H0_me": "7.799811498e+71",
     "certified_sign_flip_witnesses": 25,
-    "r_low_min_margin": "8.52487067064e-5",
-    "r_low_safety_ratio_at_H0_me": "7.699013142e+71"
+    "krypton_698_c1_28p1_eps_1e6_C_eps_at_4054": "-3.9985055979046e-15",
+    "krypton_698_c1_28p1_eps_1e6_b_pos_certified_upper": "4052.6127952263",
+    "primary_certified_globally_positive_c1": "2801/100"
   },
   "owner": "lumen",
   "schema": "wave25-a4b-handoff/v1",

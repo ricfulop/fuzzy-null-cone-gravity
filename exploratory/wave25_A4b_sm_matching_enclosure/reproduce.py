@@ -165,6 +165,23 @@ def build_results_and_handoff(
 
     pc_me = m2["sm_positive_controls"]["M_eq_me_primary"]
     pc_2me = m2["sm_positive_controls"]["M_eq_2me_secondary"]
+    cp = m3["continuum_positivity_enclosures"]
+    w_bcrit_h0_me_2801 = next(
+        w for w in m3["b_crit_certification"]["witnesses"]
+        if w["c1"] == "2801/100" and w["eps_label"] == "H0_over_me_primary"
+    )
+    w_bcrit_h0_2me_2801 = next(
+        w for w in m3["b_crit_certification"]["witnesses"]
+        if w["c1"] == "2801/100" and w["eps_label"] == "H0_over_2me_secondary"
+    )
+    pair_h0_me_2801 = next(
+        p for p in cp["per_pair"]
+        if p["c1"] == "2801/100" and p["eps_label"] == "H0_over_me_primary"
+    )
+    pair_krypton = next(
+        p for p in cp["per_pair"]
+        if p["c1"] == "281/10" and p["eps_label"] == "1/1000000"
+    )
     w_bcrit_h0_me = next(
         w for w in m3["b_crit_certification"]["witnesses"]
         if w["c1"] == "280033/10000" and w["eps_label"] == "H0_over_me_primary"
@@ -210,19 +227,30 @@ def build_results_and_handoff(
             "S3_non_e_over_e_physical_upper": m2["w_boson_impact"]["S3_sub_me_non_electron_over_electron_g2_physical"]["upper"],
         },
         "mir_bcrit_handoff": {
-            "c1_anchor": "280033/10000",
-            "r_low_min_margin": m3["r_low_safety"]["min_observed_R_low_margin"]["mid"],
-            "r_low_safety_ratio_at_H0_me": m3["r_low_safety"]["safety_ratio_min_margin_over_H0_shift"]["mid"],
-            "b_star_H0_over_me": w_bcrit_h0_me["b_star_certified_zero"]["mid"],
-            "b_star_H0_over_me_AU": w_bcrit_h0_me["physical_scale"]["b_star_AU"]["mid"],
-            "b_star_H0_over_2me": w_bcrit_h0_2me["b_star_certified_zero"]["mid"],
-            "b_star_H0_over_2me_AU": w_bcrit_h0_2me["physical_scale"]["b_star_AU"]["mid"],
+            "primary_certified_globally_positive_c1": "2801/100",
+            "c1_280033_global_C0_nonnegative": False,
+            "c1_280033_argon_witness_C0_at_308p6165": cp["independent_argon_691_witness"]["C0"]["mid"],
+            "c1_2801_r_low_min_margin": m3["r_low_safety_c1_28p01"]["min_observed_R_low_margin"]["mid"],
+            "c1_2801_r_low_safety_ratio_at_H0_me": m3["r_low_safety_c1_28p01"]["safety_ratio_min_margin_over_H0_shift"]["mid"],
+            "c1_2801_b_pos_certified_upper_H0_me": pair_h0_me_2801["b_pos_certified_upper"],
+            "c1_2801_b_star_H0_over_me": w_bcrit_h0_me_2801["b_star_certified_zero"]["mid"],
+            "c1_2801_b_star_H0_over_me_AU": w_bcrit_h0_me_2801["physical_scale"]["b_star_AU"]["mid"],
+            "c1_2801_b_star_H0_over_2me": w_bcrit_h0_2me_2801["b_star_certified_zero"]["mid"],
+            "c1_2801_b_star_H0_over_2me_AU": w_bcrit_h0_2me_2801["physical_scale"]["b_star_AU"]["mid"],
+            "krypton_698_c1_28p1_eps_1e6_b_pos_certified_upper": pair_krypton["b_pos_certified_upper"],
+            "krypton_698_c1_28p1_eps_1e6_C_eps_at_4054": cp["independent_krypton_698_witness"]["C_eps"]["mid"],
+            "c1_280033_plateau_b_star_H0_over_me": w_bcrit_h0_me["b_star_certified_zero"]["mid"],
+            "c1_280033_plateau_b_star_H0_over_me_AU": w_bcrit_h0_me["physical_scale"]["b_star_AU"]["mid"],
+            "c1_280033_plateau_b_star_H0_over_2me": w_bcrit_h0_2me["b_star_certified_zero"]["mid"],
+            "c1_280033_plateau_b_star_H0_over_2me_AU": w_bcrit_h0_2me["physical_scale"]["b_star_AU"]["mid"],
             "certified_sign_flip_witnesses": m3["b_crit_certification"]["witness_count"],
         },
         "c5_sm_contract_summary": {
+            "schema": m4["schema"],
             "cases_total": m4["case_count"],
             "mismatched_count": m4["mismatched_count"],
             "crashed_count": m4["crashed_count"],
+            "registry_adversarial_controls": m4["registry_adversarial_controls"],
             "production_erratum60_approved_slots": m4["production_erratum60_registry"]["approved_count"],
             "production_erratum60_required_slots": m4["production_erratum60_registry"]["required_count"],
         },

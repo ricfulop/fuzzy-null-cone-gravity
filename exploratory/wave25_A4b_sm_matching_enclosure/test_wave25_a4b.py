@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from fractions import Fraction as Q
+import hashlib
 import json
 from pathlib import Path
 import struct
@@ -67,7 +68,24 @@ def test_m3_mir_perturbation_and_bcrit_sign_flips():
     assert all(w["strict_sign_flip_certified"] for w in m3["b_crit_certification"]["witnesses"])
     assert float(m3["b_crit_certification"]["contour_vs_direct_checks"][1]["abs_diff_upper"]) < 1e-40
     assert float(m3["r_low_safety"]["safety_ratio_min_margin_over_H0_shift"]["lower"]) > 1e70
-    # Verify physical H0/m_e zero crossing is ~6.54e24 (13.7 orders of magnitude below 1/eps ~ 3.55e38)
+    assert float(m3["r_low_safety_c1_28p01"]["safety_ratio_min_margin_over_H0_shift"]["lower"]) > 1e70
+
+    # Verify continuum positivity enclosures (Argon #691 & Krypton #698)
+    cp = m3["continuum_positivity_enclosures"]
+    assert cp["per_c1_global_C0_status"]["280033/10000"]["global_C0_nonnegative_certified"] is False
+    assert float(cp["independent_argon_691_witness"]["C0"]["upper"]) < 0.0
+    assert float(cp["independent_krypton_698_witness"]["C_eps"]["upper"]) < 0.0
+    for c1_ok in ("2801/100", "281/10", "29", "30"):
+        assert cp["per_c1_global_C0_status"][c1_ok]["global_C0_nonnegative_certified"] is True
+    p_krypton = next(p for p in cp["per_pair"] if p["c1"] == "281/10" and p["eps_label"] == "1/1000000")
+    assert float(p_krypton["b_pos_certified_upper"]) < float(p_krypton["b_star_lower"]) < 4054.0
+
+    # Verify physical H0/m_e zero crossing at certified primary rung c1=28.01 (~9.46e24) and plateau witness at 28.0033 (~6.54e24)
+    w_h0_2801 = next(
+        w for w in m3["b_crit_certification"]["witnesses"]
+        if w["c1"] == "2801/100" and w["eps_label"] == "H0_over_me_primary"
+    )
+    assert 9.4e24 < float(w_h0_2801["b_star_certified_zero"]["mid"]) < 9.5e24
     w_h0 = next(
         w for w in m3["b_crit_certification"]["witnesses"]
         if w["c1"] == "280033/10000" and w["eps_label"] == "H0_over_me_primary"
@@ -79,10 +97,14 @@ def test_m3_mir_perturbation_and_bcrit_sign_flips():
     assert float(w_h0["C_eps_at_10p0_bcrit_plateau"]["upper"]) < 0.0
 
 
-def test_m4_contract_and_live_input_mutations():
+def test_m4_contract_and_live_input_mutations(tmp_path):
     m4 = json.loads((RESULTS_DIR / "m4_results.json").read_text(encoding="utf-8"))
     assert verdict.grade_m4(m4)["grade"] == "CERTIFIED"
     assert m4["mismatched_count"] == 0 and m4["crashed_count"] == 0
+    assert m4["case_count"] == 23
+
+    m3_sha = hashlib.sha256((RESULTS_DIR / "m3_results.json").read_bytes()).hexdigest()
+    m3_enc = {"artifact_path": "results/m3_results.json", "artifact_sha256": m3_sha}
 
     # Live input mutation tests directly calling classify_sm_submission (zero tautologies!)
     base = {
@@ -98,8 +120,9 @@ def test_m4_contract_and_live_input_mutations():
         },
         "m_ir_control": {
             "m_IR_over_M": "1/1000000",
-            "c1": "280033/10000",
-            "b_max": "500",
+            "c1": "281/10",
+            "b_max": "4000",
+            "positivity_enclosure": m3_enc,
             "all_b_unconditional_positivity_claimed": False,
         },
     }
@@ -120,20 +143,81 @@ def test_m4_contract_and_live_input_mutations():
     mut3["species"]["dirac_spinor"]["beta"] = "-1/720"
     assert c5sm.classify_sm_submission(mut3)["code"] == "BETA-FACTOR2"
 
-    # Mutate 4: push b_max past b_crit (1302 at eps=1e-6) -> REJECT[BMAX-EXCEEDS-BCRIT]
-    mut4 = deepcopy(base)
-    mut4["m_ir_control"]["b_max"] = "2000"
-    assert c5sm.classify_sm_submission(mut4)["code"] == "BMAX-EXCEEDS-BCRIT"
+    # Mutate 4 (Krypton #698 finding 1): b_max=4054 < asym 4056.003 MUST STILL BE REJECTED (with OR without enclosure!)
+    mut4a = deepcopy(base)
+    mut4a["m_ir_control"]["b_max"] = "4054"
+    assert c5sm.classify_sm_submission(mut4a)["code"] == "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE"
+    mut4b = deepcopy(mut4a)
+    del mut4b["m_ir_control"]["positivity_enclosure"]
+    assert c5sm.classify_sm_submission(mut4b)["code"] == "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE"
 
-    # Mutate 5: flip BDS08 sign under lorentzian_standard -> REJECT[BETA-MISMATCH]
-    mut5 = deepcopy(base)
-    mut5["species"]["w_boson"]["beta"] = "-1/240"
-    assert c5sm.classify_sm_submission(mut5)["code"] == "BETA-MISMATCH"
+    # Mutate 5 (Argon #691): c1=28.0033 fails global C_0>=0 -> REJECT[C0-NOT-GLOBALLY-POSITIVE]
+    mut5_c1 = deepcopy(base)
+    mut5_c1["m_ir_control"]["c1"] = "280033/10000"
+    mut5_c1["m_ir_control"]["b_max"] = "500"
+    assert c5sm.classify_sm_submission(mut5_c1)["code"] == "C0-NOT-GLOBALLY-POSITIVE"
 
-    # Mutate 6: pass float -> INVALID without uncaught exception
-    mut6 = deepcopy(base)
-    mut6["species"]["w_boson"]["g2"] = 2.8
-    assert c5sm.classify_sm_submission(mut6)["status"] == "INVALID"
+    # Mutate 6 (Krypton #698 finding 2): nonreduced_MPl with pole_coeff="0" & flag=True -> REJECT[PLANCK-NORM]
+    mut6_pole = deepcopy(base)
+    mut6_pole["planck_convention"] = "nonreduced_MPl"
+    mut6_pole["graviton_pole_coeff"] = "0"
+    mut6_pole["planck_conversion_8pi_applied"] = True
+    assert c5sm.classify_sm_submission(mut6_pole)["code"] == "PLANCK-NORM"
+    mut6_ok = deepcopy(mut6_pole)
+    mut6_ok["graviton_pole_coeff"] = "8"
+    assert c5sm.classify_sm_submission(mut6_ok)["status"] == "PASS"
+
+    # Mutate 7 (Krypton #698 finding 3): b_max=1e35 with bare Boolean tail budget -> REJECT[NONQUANTITATIVE-TAIL-BUDGET]
+    mut7_bool = deepcopy(base)
+    mut7_bool["m_ir_control"] = {
+        "m_IR_over_M": "1/1000000",
+        "c1": "281/10",
+        "b_max": "100000000000000000000000000000000000",
+        "eikonal_tail_budget_disclosed": True,
+        "all_b_unconditional_positivity_claimed": False,
+    }
+    assert c5sm.classify_sm_submission(mut7_bool)["code"] == "NONQUANTITATIVE-TAIL-BUDGET"
+
+    # Mutate 8: tampered SHA-256 on positivity_enclosure -> REJECT[UNVERIFIED-ENCLOSURE-ARTIFACT]
+    mut8_sha = deepcopy(base)
+    mut8_sha["m_ir_control"]["positivity_enclosure"] = {
+        "artifact_path": "results/m3_results.json",
+        "artifact_sha256": "0" * 64,
+    }
+    assert c5sm.classify_sm_submission(mut8_sha)["code"] == "UNVERIFIED-ENCLOSURE-ARTIFACT"
+
+    # Mutate 9: flip BDS08 sign under lorentzian_standard -> REJECT[BETA-MISMATCH]
+    mut9 = deepcopy(base)
+    mut9["species"]["w_boson"]["beta"] = "-1/240"
+    assert c5sm.classify_sm_submission(mut9)["code"] == "BETA-MISMATCH"
+
+    # Mutate 10: pass float -> INVALID without uncaught exception
+    mut10 = deepcopy(base)
+    mut10["species"]["w_boson"]["g2"] = 2.8
+    assert c5sm.classify_sm_submission(mut10)["status"] == "INVALID"
+
+    # Registry adversarial checks (Krypton #698 finding 4)
+    reg_zero = {r: {"status": "APPROVED", "sha256": "0" * 64} for r in c5sm.REQUIRED_ERRATUM60_ROLES}
+    assert c5sm.evaluate_erratum60_registry(reg_zero)["link1_global_verdict"] == "LINK1-CONDITIONAL"
+    reg_zero_nofiles = c5sm.evaluate_erratum60_registry(reg_zero, verify_files=False)
+    assert reg_zero_nofiles["link1_global_verdict"] == "LINK1-CONDITIONAL" and reg_zero_nofiles["approved_count"] == 0
+
+    # Real 7-role on-disk verified reachability in tmp_path -> LINK1-PASS
+    reg_real = {}
+    for idx, role in enumerate(c5sm.REQUIRED_ERRATUM60_ROLES, start=1):
+        rel = f"slot_{idx}_{role}.json"
+        raw = json.dumps({"role": role, "idx": idx}).encode("utf-8")
+        (tmp_path / rel).write_bytes(raw)
+        reg_real[role] = {
+            "status": "APPROVED",
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "artifact_path": rel,
+            "commit": f"deadbe{idx}",
+        }
+    assert c5sm.evaluate_erratum60_registry(reg_real, artifact_root=tmp_path)["link1_global_verdict"] == "LINK1-PASS"
+    # Tamper one file on disk -> drops back to LINK1-CONDITIONAL!
+    (tmp_path / "slot_1_sm_light_spectrum.json").write_bytes(b"tampered")
+    assert c5sm.evaluate_erratum60_registry(reg_real, artifact_root=tmp_path)["link1_global_verdict"] == "LINK1-CONDITIONAL"
 
 
 def test_m5_lean_certified():

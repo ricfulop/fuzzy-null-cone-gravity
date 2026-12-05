@@ -149,16 +149,16 @@ def make_fig1(m2: dict) -> list[str]:
 
 
 def make_fig2(m3: dict) -> list[str]:
-    """Fig 2: Certified 50-digit Arb b_crit scaling (eps^-2/3 vs naive 1/eps) & sign-flip collapse."""
+    """Fig 2: Certified 50-digit Arb b_crit scaling (eps^-2/3 vs naive 1/eps) & sign-flip collapse at certified rung c1=28.01."""
     witnesses = m3["b_crit_certification"]["witnesses"]
-    c1_target = "280033/10000"
+    c1_target = "2801/100"
     w_rows = [w for w in witnesses if w["c1"] == c1_target]
 
     eps_vals = np.array([float(w["eps"]["mid"]) for w in w_rows])
     b_star_vals = np.array([float(w["b_star_certified_zero"]["mid"]) for w in w_rows])
     b_crit_vals = np.array([float(w["b_crit_asymptotic"]["mid"]) for w in w_rows])
 
-    # Sort descending in eps for clean plotting
+    # Sort ascending in eps for clean plotting
     order = np.argsort(eps_vals)
     eps_vals = eps_vals[order]
     b_star_vals = b_star_vals[order]
@@ -169,15 +169,15 @@ def make_fig2(m3: dict) -> list[str]:
 
     # Panel A: log-log b_crit vs eps = m_IR / M
     eps_grid = np.logspace(-40, -1.5, 400)
-    c1_num = 28.0033
+    c1_num = 28.01
     pref_b3 = (75.0 * (c1_num - 28.0) / (4.0 * c1_num)) ** (1.0 / 3.0)
     b_asym_curve = pref_b3 * (eps_grid ** (-2.0 / 3.0))
     naive_curve = 1.0 / eps_grid
 
     ax1.loglog(eps_grid, naive_curve, "--", color="#777777", lw=1.4, label="Naive breakdown 1/eps")
-    ax1.loglog(eps_grid, b_asym_curve, "-", color="#1F78B4", lw=2.0, label="Exact b_crit ~ eps^(-2/3) (c1=28.0033)")
+    ax1.loglog(eps_grid, b_asym_curve, "-", color="#1F78B4", lw=2.0, label="Exact b_crit ~ eps^(-2/3) (c1=28.01 certified)")
     ax1.loglog(eps_vals, b_star_vals, "o", color="#D95F02", markersize=7, markeredgecolor="#222222", zorder=5,
-               label="Certified 50-digit Arb zeros b*")
+               label="Certified 50-digit Arb zeros b* (c1=28.01)")
 
     # Highlight 24E window E/M in [e^-10, e^-4.2587]
     e_lo, e_hi = math.exp(-10.0), math.exp(-4.2587)
@@ -185,21 +185,21 @@ def make_fig2(m3: dict) -> list[str]:
     ax1.axhline(400.0, color="#6A3D9A", linestyle=":", lw=1.2, label="R_low frontier b = 400 (l=200, m=M)")
 
     ax1.annotate(
-        "Physical H0/m_e:\nb* = 6.54e24 (16.9 AU)\n13.7 dex below 1/eps",
+        "Physical H0/m_e (c1=28.01):\nb_pos=9.46e24 (24.4 AU)\n13.6 dex below 1/eps",
         xy=(eps_vals[1], b_star_vals[1]),
-        xytext=(1e-34, 1e14),
+        xytext=(1e-34, 3e15),
         arrowprops={"arrowstyle": "->", "color": "#B22222", "lw": 1.2},
-        fontsize=8.3,
+        fontsize=8.2,
         color="#B22222",
         fontweight="bold",
         bbox={"boxstyle": "round,pad=0.25", "facecolor": "#FFF5EE", "edgecolor": "#D95F02", "lw": 0.8},
     )
     ax1.annotate(
-        "b^-5 lift at\neps = 1e-4\n(b*=119 vs 60.5)",
+        "b^-5 lift at eps=1e-4\n(b_pos=105.9 < b*=119.6)",
         xy=(eps_vals[-1], b_star_vals[-1]),
-        xytext=(1e-16, 2e2),
+        xytext=(3e-16, 2e11),
         arrowprops={"arrowstyle": "->", "color": "#222222", "lw": 1.0},
-        fontsize=8.0,
+        fontsize=7.9,
         bbox={"boxstyle": "round,pad=0.2", "facecolor": "white", "edgecolor": "#888888", "lw": 0.7},
     )
 
@@ -211,7 +211,7 @@ def make_fig2(m3: dict) -> list[str]:
     ax1.set_ylabel("Impact-parameter breakdown scale b")
     ax1.set_title("A. Large-b Breakdown Scale: Exact eps^(-2/3) vs 1/eps")
     ax1.grid(True, which="major", linestyle=":", alpha=0.5)
-    ax1.legend(loc="lower left", frameon=True, framealpha=0.94, fontsize=7.8)
+    ax1.legend(loc="lower left", frameon=True, framealpha=0.94, fontsize=7.6)
 
     # Panel B: Universal collapse of C_eps(b) / ((c1/2) eps^2) vs b / b_crit across 33 orders of magnitude in eps!
     r_grid = np.logspace(np.log10(0.45), np.log10(12.0), 300)
@@ -223,9 +223,9 @@ def make_fig2(m3: dict) -> list[str]:
 
     # Overlay certified Arb witness points at (0.5, b*/b_crit, 2.0, 10.0) for eps = 1e-6, 1e-10, H0/m_e
     plot_specs = [
-        ("1/1000000", "eps = 1e-6 (b_crit = 1.30e3)", "s", "#33A02C"),
-        ("1/10000000000", "eps = 1e-10 (b_crit = 6.05e5)", "^", "#6A3D9A"),
-        ("H0_over_me_primary", "eps = H0/m_e = 2.81e-39 (b_crit = 6.54e24)", "o", "#D95F02"),
+        ("1/1000000", "eps = 1e-6 (b_crit = 1.88e3)", "s", "#33A02C"),
+        ("1/10000000000", "eps = 1e-10 (b_crit = 8.75e5)", "^", "#6A3D9A"),
+        ("H0_over_me_primary", "eps = H0/m_e = 2.81e-39 (b_crit = 9.46e24)", "o", "#D95F02"),
     ]
     for label_key, leg_lbl, mk, col in plot_specs:
         row = next(w for w in w_rows if w["eps_label"] == label_key)
@@ -308,7 +308,7 @@ def make_fig3(m2: dict, m4: dict) -> list[str]:
         bbox={"boxstyle": "round,pad=0.25", "facecolor": "#EEF8EE", "edgecolor": "#33A02C", "lw": 0.8},
     )
 
-    # Panel B: M4 C5-SM v1 contract test battery outcomes (16 cases, 0 mismatch, 0 crash)
+    # Panel B: M4 C5-SM v2 contract test battery outcomes (23 cases, 0 mismatch, 0 crash)
     cases = m4["cases"]
     status_order = ["PASS", "HOLD", "REJECT", "INVALID"]
     counts = [sum(1 for c in cases if c["got"][0] == st) for st in status_order]
@@ -316,30 +316,30 @@ def make_fig3(m2: dict, m4: dict) -> list[str]:
     bar_cols = ["#33A02C", "#FF7F00", "#E31A1C", "#6A3D9A"]
     x2 = np.arange(len(status_order))
     b2 = ax2.bar(x2, counts, color=bar_cols, width=0.55, edgecolor="#222222", linewidth=0.7)
-    ax2.set_ylim(0, max(counts) + 2.3)
+    ax2.set_ylim(0, max(counts) + 3.4)
     ax2.set_xticks(x2)
     ax2.set_xticklabels(status_order, fontsize=9)
-    ax2.set_ylabel("Contract test fixtures (16 total)")
-    ax2.set_title("B. C5-SM v1 Fail-Closed Contract Battery (0 Mismatch)")
+    ax2.set_ylabel(f"Contract test fixtures ({len(cases)} total)")
+    ax2.set_title("B. C5-SM v2 Hardened Contract Battery (0 Mismatch)")
     ax2.grid(axis="y", linestyle=":", alpha=0.5)
-    notes = ["Valid SM\n& sens.", "Missing W+-\n/ m_IR", "16x/2x/sign/\nb_crit clash", "Reversed /\nfloat / bad"]
+    notes = ["Valid SM,\nMPl & tail", "Missing W+-\n/ uncert.", "4054 / 0-pole /\nbool / clashes", "Reversed /\nfloat / bad"]
     for rect, cnt, m_cnt, note in zip(b2, counts, matched_counts, notes):
         ax2.text(
             rect.get_x() + rect.get_width() / 2.0,
-            cnt + 0.18,
+            cnt + 0.22,
             f"{m_cnt}/{cnt} OK\n({note})",
             ha="center",
             va="bottom",
-            fontsize=8.0,
+            fontsize=7.9,
         )
     ax2.text(
         0.5,
-        0.92,
-        "Erratum-60 production registry: 0/7 approved -> LINK1-CONDITIONAL",
+        0.94,
+        "Erratum-60 registry: 0/7 approved -> LINK1-CONDITIONAL (R01-R04 verified)",
         transform=ax2.transAxes,
         ha="center",
         va="top",
-        fontsize=8.2,
+        fontsize=7.9,
         fontweight="bold",
         bbox={"boxstyle": "round,pad=0.25", "facecolor": "#FFF8E1", "edgecolor": "#FF7F00", "lw": 0.8},
     )

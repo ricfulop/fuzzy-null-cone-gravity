@@ -5,16 +5,21 @@ design_gate.json (does NOT duplicate Track 24M's 4-graviton C5 v2.2 classifier).
 
 Enforces six fail-closed cross-channel alignment and integrity guards:
   1. unit_match_M_2m         : rejects M=m vs M=2m (16x on g2/f2, 4x on beta) clashes.
-  2. graviton_pole_norm      : enforces explicit reduced M_P vs non-reduced M_Pl (8*pi factor)
-                               and universal Newtonian pole kappa/2 = 1/M_P.
+  2. graviton_pole_norm      : enforces explicit reduced M_P (pole_coeff=1) vs non-reduced
+                               M_Pl (pole_coeff=8 AND planck_conversion_8pi_applied=true).
   3. beta_factor2_guard      : enforces BDS08 vs Lorentzian sign convention AND rejects
                                HMRV's printed 1/2-size beta_hat as a primary baseline
                                (only admissible as an explicit sensitivity row).
   4. w_boson_present         : holds any SM light spectrum missing W+- EH or W+- DH (C*FF).
-  5. m_ir_negativity_disclosed: enforces b_max < b_crit(eps, c1) or explicit O(eps^2)
-                               large-b negativity budget for any finite-m_IR HMRV bound.
-  6. erratum60_7slot_registry: enforces all 7 Erratum-60 roles with verified 64-hex SHA-256
-                               digests before LINK1-PASS; production stays LINK1-CONDITIONAL.
+  5. m_ir_negativity_disclosed: binds cutoff PASS strictly to a verified continuum interval
+                               enclosure (exact rational Hankel-envelope verifier on [10, b_max]
+                               + SHA-256-verified M3 artifact for [0, 10] and crossing bracket)
+                               OR a quantitative, artifact-backed eikonal_tail_budget (rejecting
+                               asymptotic-only admissions and bare Boolean tail budgets).
+  6. erratum60_7slot_registry: enforces all 7 Erratum-60 roles with role-specific committed
+                               paths, commits, pairwise-distinct non-degenerate SHA-256 digests,
+                               and on-disk digest verification before LINK1-PASS; production
+                               stays LINK1-CONDITIONAL.
 
 Malformed inputs never raise uncaught exceptions; they return structured INVALID[...] verdicts.
 """
@@ -25,8 +30,10 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import tempfile
 
 HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parent.parent
 RESULTS_DIR = HERE / "results"
 SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
 
@@ -47,6 +54,9 @@ CANONICAL_M_EQ_M = {
     "w_boson": {"g2": Q(14, 5), "f2": Q(1, 10), "beta": Q(1, 240)},
 }
 
+# Exact rational upper bound on sqrt(2 / pi) = 0.79788456080286535587989...
+SQRT_2_OVER_PI_UB = Q(7978845608028654, 10**16)
+
 
 def _parse_q(val, field: str) -> Q:
     if type(val) not in (str, int):
@@ -54,8 +64,17 @@ def _parse_q(val, field: str) -> Q:
     return Q(val)
 
 
-def _is_sha256_hex(s) -> bool:
-    return isinstance(s, str) and len(s) == 64 and all(c in "0123456789abcdef" for c in s)
+def _is_hex(s, min_len: int, max_len: int) -> bool:
+    return (
+        isinstance(s, str)
+        and min_len <= len(s) <= max_len
+        and all(c in "0123456789abcdef" for c in s)
+    )
+
+
+def _is_nondegenerate_sha256(s) -> bool:
+    """Valid 64 lowercase hex digest rejecting all-zero and constant/trivial placeholders."""
+    return _is_hex(s, 64, 64) and len(set(s)) >= 4
 
 
 def _verdict(status: str, code: str, reason: str, details: dict | None = None) -> dict:
@@ -65,8 +84,239 @@ def _verdict(status: str, code: str, reason: str, details: dict | None = None) -
     return out
 
 
-def classify_sm_submission(record) -> dict:
+def _sqrt_q_ub(x: Q) -> Q:
+    """Exact rational upper bound >= sqrt(x) for any x >= 0 (guaranteed ret^2 >= x, >=32 bits)."""
+    if x < 0:
+        raise ValueError("sqrt of negative rational")
+    if x == 0:
+        return Q(0)
+    p, q = x.numerator, x.denominator
+    shift = max(0, (64 + q.bit_length() - p.bit_length()) // 2 + 1)
+    scaled_num = p << (2 * shift)
+    n = (scaled_num + q - 1) // q  # ceiling(x * 4^shift)
+    r = math.isqrt(n)
+    if r * r < n:
+        r += 1
+    out = Q(r, 1 << shift)
+    assert out * out >= x
+    return out
+
+
+def _phi_coeffs_exact(c1: Q) -> list[Q]:
+    """Exact rational coefficients [a_1, ..., a_6] of phi(p; c1)."""
+    q1 = c1
+    q2 = (Q(2100) - Q(51) * c1) / Q(8)
+    q3 = Q(63) * (c1 - Q(60)) / Q(8)
+    c_1m = [Q(1), Q(-3), Q(3), Q(-1)]
+    c_q = [Q(0), q1, q2, q3]
+    out = [Q(0)] * 7
+    for i, a in enumerate(c_1m):
+        for j, b in enumerate(c_q):
+            out[i + j] += a * b
+    return out[1:]
+
+
+def _delta_max_exact(c1: Q, eps: Q) -> Q:
+    """Exact rational uniform upper bound sum_{n=1}^6 |a_n|/(n+1) eps^(n+1) >= |Delta_C(b, eps; c1)|."""
+    a_list = _phi_coeffs_exact(c1)
+    tot = Q(0)
+    ep = eps
+    for n, an in enumerate(a_list, start=1):
+        ep *= eps  # eps^(n+1)
+        tot += abs(an) * ep / Q(n + 1)
+    return tot
+
+
+def _hankel_env_params_exact(c1: Q) -> tuple[Q, Q, Q, list[Q]]:
+    q1 = c1
+    q2 = (Q(2100) - Q(51) * c1) / Q(8)
+    q3 = Q(63) * (c1 - Q(60)) / Q(8)
+    d0 = q1 + q2 + q3
+    d1 = q1 + Q(2) * q2 + Q(3) * q3
+    d2 = q2 + Q(3) * q3
+    d3 = q3
+    A3 = Q(75, 8) * (c1 - Q(28))
+    A5 = Q(19845) - Q(1575, 4) * c1
+    A7 = Q(14175, 8) * c1 - Q(212625, 2)
+    return A3, A5, A7, [abs(d0), abs(d1), abs(d2), abs(d3)]
+
+
+def _c0_segment_lb_exact(u_lo: Q, u_hi: Q, A3: Q, A5: Q, A7: Q, ad: list[Q]) -> Q:
+    """Exact rational lower bound on C_0(1/u; c1) valid for ALL u in [u_lo, u_hi] (A3>0, A5>0, A7<0)."""
+    su = _sqrt_q_ub(u_hi)
+    u2_lo = u_lo * u_lo
+    u3_lo = u2_lo * u_lo
+    u5_lo = u3_lo * u2_lo
+    u2_hi = u_hi * u_hi
+    u4_hi = u2_hi * u2_hi
+    u5_hi = u4_hi * u_hi
+    u6_hi = u4_hi * u2_hi
+    u7_hi = u6_hi * u_hi
+    end_ub = SQRT_2_OVER_PI_UB * su * (
+        Q(6) * ad[0] * u4_hi
+        + Q(24) * ad[1] * u5_hi
+        + Q(120) * ad[2] * u6_hi
+        + Q(720) * ad[3] * u7_hi
+    )
+    return A3 * u3_lo + A5 * u5_lo + A7 * u7_hi - end_ub
+
+
+def _verify_global_c0_on_10_to_inf_exact(c1: Q) -> bool:
+    """Exact rational continuum proof that b^3 C_0(b; c1) > 0 for ALL b in [10, inf)."""
+    A3, A5, A7, ad = _hankel_env_params_exact(c1)
+    if not (A3 > 0 and A5 > 0 and A7 < 0):
+        return False
+    n_u = 200
+    for k in range(n_u):
+        u_lo = Q(k, 10 * n_u)
+        u_hi = Q(k + 1, 10 * n_u)
+        su = _sqrt_q_ub(u_hi)
+        u2_hi = u_hi * u_hi
+        u3_hi = u2_hi * u_hi
+        u4_hi = u2_hi * u2_hi
+        end_b3_ub = SQRT_2_OVER_PI_UB * su * (
+            Q(6) * ad[0] * u_hi
+            + Q(24) * ad[1] * u2_hi
+            + Q(120) * ad[2] * u3_hi
+            + Q(720) * ad[3] * u4_hi
+        )
+        f_lb = A3 + A5 * (u_lo * u_lo) + A7 * u4_hi - end_b3_ub
+        if f_lb <= 0:
+            return False
+    return True
+
+
+def _verify_continuum_positivity_on_10_to_bmax_exact(c1: Q, eps: Q, b_max: Q) -> bool:
+    """Exact rational continuum verifier proving C_eps(b; c1) > 0 for ALL b in [10, b_max].
+
+    Uses DLMF 10.9.10 Hankel envelope + exact uniform Delta_max(eps; c1) over an adaptive
+    monotone interval cover of u = 1/b in [1/b_max, 1/10]. Never trusts asymptotic b_crit!
+    """
+    A3, A5, A7, ad = _hankel_env_params_exact(c1)
+    if not (A3 > 0 and A5 > 0 and A7 < 0):
+        return False
+    if b_max <= Q(10):
+        return True
+    dmax = _delta_max_exact(c1, eps)
+    u_start = Q(1) / b_max
+    u_end = Q(1, 10)
+    # Fast fail at the outer boundary b = b_max (exact point bound u_lo = u_hi = u_start)
+    if _c0_segment_lb_exact(u_start, u_start, A3, A5, A7, ad) <= dmax:
+        return False
+
+    # Build compact dyadic seed grid in [u_start, u_end] (5-bit numerators, pure power-of-2 denominators -> zero Fraction blowup!)
+    exp_lo = u_start.numerator.bit_length() - u_start.denominator.bit_length() - 1
+    exp_hi = -3  # 2^-3 = 0.125 > 1/10
+    seed_pts = [u_start]
+    for e in range(exp_lo, exp_hi + 1):
+        # 16 ticks per octave: (16 + j) * 2^(e - 4) for j = 0..15 (ratio <= 17/16 = 1.0625)
+        shift_den = 4 - e
+        for j in range(16):
+            pt = Q(16 + j, 1 << shift_den) if shift_den >= 0 else Q((16 + j) << (-shift_den), 1)
+            if u_start < pt < u_end:
+                seed_pts.append(pt)
+    seed_pts.append(u_end)
+    stack = [(seed_pts[i], seed_pts[i + 1]) for i in range(len(seed_pts) - 1)]
+    segs = 0
+    while stack:
+        u_lo, u_hi = stack.pop()
+        if _c0_segment_lb_exact(u_lo, u_hi, A3, A5, A7, ad) > dmax:
+            segs += 1
+            if segs > 6000:
+                return False
+        else:
+            if (u_hi - u_lo) * Q(10**7) <= u_lo:
+                return False
+            u_mid = (u_lo + u_hi) / Q(2)
+            stack.append((u_mid, u_hi))
+            stack.append((u_lo, u_mid))
+    return True
+
+
+def _verify_artifact_file(
+    artifact_path,
+    sha256_hex,
+    allowed_roots: tuple[Path, ...],
+) -> tuple[Path | None, str | None]:
+    """Verify non-degenerate SHA-256, safe relative path, on-disk existence, and exact digest match."""
+    if not isinstance(artifact_path, str) or not artifact_path.strip():
+        return None, "missing_artifact_path"
+    if not _is_nondegenerate_sha256(sha256_hex):
+        return None, "degenerate_or_invalid_sha256"
+    rel = Path(artifact_path)
+    if rel.is_absolute() or ".." in rel.parts:
+        return None, "unsafe_artifact_path"
+    for root in allowed_roots:
+        root_res = root.resolve()
+        cand = (root_res / rel).resolve()
+        if not cand.is_relative_to(root_res):
+            continue
+        if cand.is_file():
+            actual = hashlib.sha256(cand.read_bytes()).hexdigest()
+            if actual == sha256_hex:
+                return cand, None
+            return None, "sha256_disk_mismatch"
+    return None, "file_not_found"
+
+
+def _check_enclosure_artifact_0_to_10_and_pair(
+    artifact_file: Path,
+    c1: Q,
+    eps: Q,
+    b_check: Q,
+) -> tuple[bool, str]:
+    """Verify [0, 10] C_0 lower bound > Delta_max and any archived crossing bracket in artifact."""
+    data = json.loads(artifact_file.read_text(encoding="utf-8"))
+    cp = data.get("continuum_positivity_enclosures")
+    if not isinstance(cp, dict):
+        return False, "artifact missing continuum_positivity_enclosures"
+    per_c1 = cp.get("per_c1_global_C0_status")
+    if not isinstance(per_c1, dict):
+        return False, "artifact missing per_c1_global_C0_status"
+
+    # Match c1 rationally (handles '281/10' vs '28.1' etc.)
+    c1_entry = None
+    for k, v in per_c1.items():
+        if Q(k) == c1:
+            c1_entry = v
+            break
+    if not isinstance(c1_entry, dict) or c1_entry.get("global_C0_nonnegative_certified") is not True:
+        return False, f"artifact does not certify global C_0 >= 0 for c1={c1}"
+
+    min_0_10_lb = Q(str(c1_entry["min_C0_on_0_10_lower"]))
+    if not (Q(0) < min_0_10_lb <= Q(1)):
+        return False, f"artifact [0,10] lower bound {min_0_10_lb} outside physical (0, 1] range"
+    dmax = _delta_max_exact(c1, eps)
+    if min_0_10_lb <= dmax:
+        return False, f"artifact [0,10] lower bound {min_0_10_lb} <= Delta_max {dmax}"
+
+    # If the artifact contains an explicit crossing bracket for this exact (c1, eps), enforce b_check <= b_pos < b*_lo
+    for row in cp.get("per_pair", ()):
+        if Q(row["c1"]) != c1:
+            continue
+        eps_lbl = row.get("eps_label", "")
+        row_eps = None
+        if "/" in eps_lbl or eps_lbl.isdigit():
+            try:
+                row_eps = Q(eps_lbl)
+            except Exception:
+                row_eps = None
+        if row_eps is not None and row_eps == eps:
+            b_pos_u = row.get("b_pos_certified_upper")
+            b_star_lo = row.get("b_star_lower")
+            if b_pos_u is None or b_star_lo is None:
+                return False, "artifact marks (c1, eps) uncertified"
+            if b_check > Q(str(b_pos_u)) or b_check >= Q(str(b_star_lo)):
+                return False, (
+                    f"b={float(b_check):.6g} exceeds certified artifact enclosure "
+                    f"b_pos={b_pos_u} (crossing lower bound b*_lo={b_star_lo})"
+                )
+    return True, "ok"
+
+
+def classify_sm_submission(record, *, artifact_root: Path | None = None) -> dict:
     """Fail-closed classifier for a Wave 25 Lane A SM matching/dispersive submission."""
+    allowed_roots = (artifact_root,) if artifact_root is not None else (HERE, REPO_ROOT, SCRATCH_ROOT)
     try:
         if not isinstance(record, dict):
             return _verdict("INVALID", "MALFORMED-RECORD", "submission must be a JSON object")
@@ -87,19 +337,26 @@ def classify_sm_submission(record) -> dict:
                 f"planck_convention must be 'reduced_MP' or 'nonreduced_MPl', got {p_conv!r}",
             )
         pole_coeff = _parse_q(record.get("graviton_pole_coeff"), "graviton_pole_coeff")
-        expected_pole = Q(1) if p_conv == "reduced_MP" else Q(8)  # 1/M_P^2 vs 8*pi/M_Pl^2 (coeff of pi omitted -> explicit check!)
-        if p_conv == "reduced_MP" and pole_coeff != Q(1):
-            return _verdict(
-                "REJECT",
-                "PLANCK-NORM",
-                f"reduced_MP requires graviton_pole_coeff == 1 (1/M_P^2), got {pole_coeff}",
-            )
-        if p_conv == "nonreduced_MPl" and record.get("planck_conversion_8pi_applied") is not True:
-            return _verdict(
-                "REJECT",
-                "PLANCK-NORM",
-                "nonreduced_MPl submission must declare planck_conversion_8pi_applied=true (M_Pl^2 = 8*pi*M_P^2)",
-            )
+        if p_conv == "reduced_MP":
+            if pole_coeff != Q(1):
+                return _verdict(
+                    "REJECT",
+                    "PLANCK-NORM",
+                    f"reduced_MP requires graviton_pole_coeff == 1 (1/M_P^2), got {pole_coeff}",
+                )
+        else:
+            if pole_coeff != Q(8):
+                return _verdict(
+                    "REJECT",
+                    "PLANCK-NORM",
+                    f"nonreduced_MPl requires graviton_pole_coeff == 8 (8*pi/M_Pl^2 = 1/M_P^2), got {pole_coeff}",
+                )
+            if record.get("planck_conversion_8pi_applied") is not True:
+                return _verdict(
+                    "REJECT",
+                    "PLANCK-NORM",
+                    "nonreduced_MPl submission must declare planck_conversion_8pi_applied=true (M_Pl^2 = 8*pi*M_P^2)",
+                )
 
         # Guard 3: Sign convention (lorentzian_standard vs bds08_opposite) & beta factor-2 baseline guard
         sign_conv = record.get("dh_sign_convention")
@@ -118,10 +375,9 @@ def classify_sm_submission(record) -> dict:
         species = record.get("species")
         if not isinstance(species, dict):
             return _verdict("INVALID", "MISSING-SPECIES", "species must be a mapping")
-
-        # Validate Dirac fermion anchor (mandatory in all SM submissions)
         if "dirac_spinor" not in species:
             return _verdict("HOLD", "MISSING-FERMION-SECTOR", "dirac_spinor entry absent")
+
         for sp_name in ("dirac_spinor", "complex_scalar", "w_boson"):
             if sp_name not in species:
                 continue
@@ -129,7 +385,6 @@ def classify_sm_submission(record) -> dict:
             if not isinstance(entry, dict):
                 return _verdict("INVALID", "MALFORMED-SPECIES", f"species.{sp_name} must be a dict")
             canon = CANONICAL_M_EQ_M[sp_name]
-            # Check EH g2 and f2 against declared threshold_unit
             if "g2" not in entry or "f2" not in entry:
                 return _verdict("HOLD", "INCOMPLETE-EH", f"species.{sp_name} missing g2 or f2")
             g2_v = _parse_q(entry["g2"], f"{sp_name}.g2")
@@ -141,7 +396,6 @@ def classify_sm_submission(record) -> dict:
                     f"{sp_name} EH (g2={g2_v}, f2={f2_v}) clashes with {unit} expected "
                     f"({canon['g2'] * eh_scale}, {canon['f2'] * eh_scale})",
                 )
-            # Check DH beta if supplied
             if entry.get("beta") is None:
                 if sp_name == "w_boson":
                     return _verdict("HOLD", "MISSING-W-SECTOR", "w_boson DH beta (C*FF) is absent/OPEN")
@@ -165,7 +419,7 @@ def classify_sm_submission(record) -> dict:
         if "w_boson" not in species:
             return _verdict("HOLD", "MISSING-W-SECTOR", "W+- boson sector absent from SM light spectrum")
 
-        # Guard 5: Finite-m_IR large-b breakdown / b_crit disclosure & compatibility
+        # Guard 5: Finite-m_IR continuum positivity enclosure & quantitative tail budget
         mir = record.get("m_ir_control")
         if not isinstance(mir, dict):
             return _verdict("HOLD", "MIR-BCRIT-UNDISCLOSED", "m_ir_control block missing")
@@ -173,31 +427,106 @@ def classify_sm_submission(record) -> dict:
         c1 = _parse_q(mir.get("c1"), "c1")
         if eps <= 0 or c1 <= Q(28):
             return _verdict("INVALID", "BAD-MIR-PARAMS", "require m_IR_over_M > 0 and c1 > 28")
-        # Asymptotic b_crit = ((75*(c1-28))/(4*c1))^(1/3) * eps^(-2/3)
-        b_crit_est = ((75.0 * float(c1 - 28)) / (4.0 * float(c1))) ** (1.0 / 3.0) * (float(eps) ** (-2.0 / 3.0))
+
+        b_crit_diag = ((75.0 * float(c1 - 28)) / (4.0 * float(c1))) ** (1.0 / 3.0) * (float(eps) ** (-2.0 / 3.0))
         if mir.get("all_b_unconditional_positivity_claimed") is True:
             return _verdict(
                 "REJECT",
                 "MIR-UNCONDITIONAL-CLAIM",
-                f"finite m_IR/M={eps} cannot claim unconditional all-b positivity; sign flips past b_crit~{b_crit_est:.3e}",
+                f"finite m_IR/M={eps} cannot claim unconditional all-b positivity; sign flips near b_crit~{b_crit_diag:.3e}",
             )
+
+        # Reject bare Boolean tail-budget flags without a structured quantitative object
+        tail_obj = mir.get("eikonal_tail_budget")
+        if mir.get("eikonal_tail_budget_disclosed") is True and not isinstance(tail_obj, dict):
+            return _verdict(
+                "REJECT",
+                "NONQUANTITATIVE-TAIL-BUDGET",
+                "bare Boolean eikonal_tail_budget_disclosed=true is rejected; require quantitative artifact-backed eikonal_tail_budget",
+            )
+
+        # Require certified global C_0(b) >= 0 on [10, inf) before admitting any finite-m_IR cutoff or tail budget
+        if not _verify_global_c0_on_10_to_inf_exact(c1):
+            return _verdict(
+                "REJECT",
+                "C0-NOT-GLOBALLY-POSITIVE",
+                f"c1={c1} fails exact continuum global C_0(b)>=0 envelope on [10, inf) (e.g. c1=28.0033 < c1*)",
+            )
+
         b_max = mir.get("b_max")
-        tail_budget = mir.get("eikonal_tail_budget_disclosed") is True
+        b_max_q = None
         if b_max is not None:
             b_max_q = _parse_q(b_max, "b_max")
             if b_max_q <= 0:
                 return _verdict("INVALID", "BAD-BMAX", "b_max must be positive")
-            if float(b_max_q) >= b_crit_est and not tail_budget:
+
+        if tail_obj is not None:
+            if not isinstance(tail_obj, dict):
+                return _verdict("INVALID", "BAD-TAIL-BUDGET", "eikonal_tail_budget must be a JSON object")
+            amp_bound = _parse_q(tail_obj.get("max_negativity_amplitude_bound"), "max_negativity_amplitude_bound")
+            rhs_margin = _parse_q(tail_obj.get("dispersive_rhs_margin"), "dispersive_rhs_margin")
+            b_tail_start = _parse_q(tail_obj.get("b_tail_start"), "b_tail_start")
+            if amp_bound <= 0 or rhs_margin <= 0 or b_tail_start <= 0:
+                return _verdict("INVALID", "BAD-TAIL-BUDGET", "tail budget bounds and b_tail_start must be positive")
+            if b_max_q is not None and b_tail_start > b_max_q:
+                return _verdict("INVALID", "BAD-TAIL-BUDGET", "b_tail_start cannot exceed b_max")
+            dmax_exact = _delta_max_exact(c1, eps)
+            if amp_bound < dmax_exact:
                 return _verdict(
                     "REJECT",
-                    "BMAX-EXCEEDS-BCRIT",
-                    f"b_max={float(b_max_q):.3e} >= b_crit={b_crit_est:.3e} without disclosed O(eps^2) tail budget",
+                    "INVALID-TAIL-BUDGET",
+                    f"max_negativity_amplitude_bound={float(amp_bound):.3e} < exact Delta_max={float(dmax_exact):.3e}",
                 )
-        elif not tail_budget:
+            if rhs_margin <= amp_bound:
+                return _verdict(
+                    "REJECT",
+                    "INVALID-TAIL-BUDGET",
+                    f"dispersive_rhs_margin={float(rhs_margin):.3e} does not strictly exceed negativity budget {float(amp_bound):.3e}",
+                )
+            art_file, art_err = _verify_artifact_file(
+                tail_obj.get("artifact_path"), tail_obj.get("artifact_sha256"), allowed_roots
+            )
+            if art_file is None:
+                return _verdict("REJECT", "UNVERIFIED-ENCLOSURE-ARTIFACT", f"tail budget artifact invalid: {art_err}")
+            if not _verify_continuum_positivity_on_10_to_bmax_exact(c1, eps, b_tail_start):
+                return _verdict(
+                    "REJECT",
+                    "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE",
+                    f"b_tail_start={float(b_tail_start):.6g} exceeds exact continuum positive enclosure on [10, b_tail_start]",
+                )
+            ok_art, msg_art = _check_enclosure_artifact_0_to_10_and_pair(art_file, c1, eps, b_tail_start)
+            if not ok_art:
+                return _verdict("REJECT", "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE", msg_art)
+            admission_mode = "quantitative_tail_budget"
+        elif b_max_q is not None:
+            # Strict cutoff-only mode: NEVER use asymptotic b_crit_diag to grant PASS!
+            if not _verify_continuum_positivity_on_10_to_bmax_exact(c1, eps, b_max_q):
+                return _verdict(
+                    "REJECT",
+                    "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE",
+                    f"b_max={float(b_max_q):.6g} fails exact continuum positivity enclosure (asymptotic b_crit~{b_crit_diag:.6g} is not sufficient)",
+                )
+            enc = mir.get("positivity_enclosure")
+            if not isinstance(enc, dict):
+                return _verdict(
+                    "HOLD",
+                    "UNCERTIFIED-CUTOFF",
+                    "cutoff-only submission requires an artifact-backed positivity_enclosure block certifying [0, 10] and crossing bracket",
+                )
+            art_file, art_err = _verify_artifact_file(
+                enc.get("artifact_path"), enc.get("artifact_sha256"), allowed_roots
+            )
+            if art_file is None:
+                return _verdict("REJECT", "UNVERIFIED-ENCLOSURE-ARTIFACT", f"positivity enclosure artifact invalid: {art_err}")
+            ok_art, msg_art = _check_enclosure_artifact_0_to_10_and_pair(art_file, c1, eps, b_max_q)
+            if not ok_art:
+                return _verdict("REJECT", "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE", msg_art)
+            admission_mode = "verified_continuum_enclosure"
+        else:
             return _verdict(
                 "HOLD",
                 "MIR-BCRIT-UNDISCLOSED",
-                "must declare either b_max < b_crit or explicit eikonal_tail_budget_disclosed=true",
+                "must declare either cutoff b_max with positivity_enclosure or quantitative artifact-backed eikonal_tail_budget",
             )
 
         # Check closed interval ordering if optional SM box is provided
@@ -213,29 +542,102 @@ def classify_sm_submission(record) -> dict:
         return _verdict(
             "PASS",
             tag,
-            f"all cross-channel guards satisfied ({unit}, {p_conv}, {sign_conv}, b_crit~{b_crit_est:.3e})",
-            {"b_crit_asymptotic": round(b_crit_est, 6) if b_crit_est < 1e12 else f"{b_crit_est:.6e}"},
+            f"all cross-channel guards satisfied ({unit}, {p_conv}, {sign_conv}, {admission_mode})",
+            {
+                "admission_mode": admission_mode,
+                "b_crit_asymptotic_diagnostic_only": round(b_crit_diag, 6) if b_crit_diag < 1e12 else f"{b_crit_diag:.6e}",
+            },
         )
     except Exception as exc:
         return _verdict("INVALID", "EXCEPTION-CAUGHT", f"{type(exc).__name__}: {exc}")
 
 
-def evaluate_erratum60_registry(registry: dict) -> dict:
-    """Evaluate the 7-slot Erratum-60 Link 1 global approval registry (fail-closed)."""
+def evaluate_erratum60_registry(
+    registry: dict,
+    *,
+    artifact_root: Path | None = None,
+    verify_files: bool = True,
+) -> dict:
+    """Evaluate the 7-slot Erratum-60 Link 1 global approval registry (strictly fail-closed).
+
+    Requires every role to supply:
+      - status == "APPROVED"
+      - valid 64-hex non-degenerate sha256 (rejects all-zero and trivial placeholder digests)
+      - pairwise-distinct sha256 across all 7 roles (no shared digest across distinct roles)
+      - role-specific, pairwise-distinct safe relative artifact_path
+      - valid 7-40 hex commit hash
+      - on-disk file existence and exact SHA-256 match (when verify_files=True, default).
+    """
     if not isinstance(registry, dict):
-        return {"link1_global_verdict": "LINK1-CONDITIONAL", "approved_count": 0, "missing_roles": list(REQUIRED_ERRATUM60_ROLES)}
-    missing = []
-    approved = []
+        return {
+            "link1_global_verdict": "LINK1-CONDITIONAL",
+            "approved_count": 0,
+            "required_count": len(REQUIRED_ERRATUM60_ROLES),
+            "approved_roles": [],
+            "missing_or_unapproved_roles": list(REQUIRED_ERRATUM60_ROLES),
+            "role_audit": {r: "registry_not_mapping" for r in REQUIRED_ERRATUM60_ROLES},
+        }
+
+    allowed_roots = (artifact_root,) if artifact_root is not None else (REPO_ROOT, HERE, SCRATCH_ROOT)
+
+    # First pass: collect digests and paths across roles to detect duplicates
+    sha_counts: dict[str, int] = {}
+    path_counts: dict[str, int] = {}
     for role in REQUIRED_ERRATUM60_ROLES:
         item = registry.get(role)
-        if (
-            isinstance(item, dict)
-            and item.get("status") == "APPROVED"
-            and _is_sha256_hex(item.get("sha256"))
-        ):
-            approved.append(role)
-        else:
+        if isinstance(item, dict):
+            s = item.get("sha256")
+            if isinstance(s, str):
+                sha_counts[s] = sha_counts.get(s, 0) + 1
+            p = item.get("artifact_path")
+            if isinstance(p, str) and p.strip():
+                path_counts[p] = path_counts.get(p, 0) + 1
+
+    approved = []
+    missing = []
+    role_audit = {}
+    for role in REQUIRED_ERRATUM60_ROLES:
+        item = registry.get(role)
+        if not isinstance(item, dict):
             missing.append(role)
+            role_audit[role] = "missing_entry"
+            continue
+        if item.get("status") != "APPROVED":
+            missing.append(role)
+            role_audit[role] = f"status_{item.get('status')!r}"
+            continue
+        sha = item.get("sha256")
+        if not _is_nondegenerate_sha256(sha):
+            missing.append(role)
+            role_audit[role] = "degenerate_or_invalid_sha256"
+            continue
+        if sha_counts.get(sha, 0) > 1:
+            missing.append(role)
+            role_audit[role] = "duplicate_sha256_across_roles"
+            continue
+        art_path = item.get("artifact_path")
+        if not isinstance(art_path, str) or not art_path.strip():
+            missing.append(role)
+            role_audit[role] = "missing_artifact_path"
+            continue
+        if path_counts.get(art_path, 0) > 1:
+            missing.append(role)
+            role_audit[role] = "duplicate_artifact_path_across_roles"
+            continue
+        commit = item.get("commit")
+        if not _is_hex(commit, 7, 40):
+            missing.append(role)
+            role_audit[role] = "missing_or_invalid_commit"
+            continue
+        if verify_files:
+            resolved, err = _verify_artifact_file(art_path, sha, allowed_roots)
+            if resolved is None:
+                missing.append(role)
+                role_audit[role] = err or "artifact_verification_failed"
+                continue
+        approved.append(role)
+        role_audit[role] = "APPROVED_VERIFIED"
+
     verdict_str = "LINK1-PASS" if not missing else "LINK1-CONDITIONAL"
     return {
         "link1_global_verdict": verdict_str,
@@ -243,16 +645,12 @@ def evaluate_erratum60_registry(registry: dict) -> dict:
         "required_count": len(REQUIRED_ERRATUM60_ROLES),
         "approved_roles": approved,
         "missing_or_unapproved_roles": missing,
+        "role_audit": role_audit,
     }
 
 
 def verify_upstream_provenance(gate: dict) -> dict:
-    """Read-only SHA-256 verification of all 8 pinned upstream Link 1 artifacts.
-
-    Immutable historical Wave 24 files and consumed sm_light_spectrum_v1.json must match
-    their frozen SHA-256 verbatim; live peer Wave 25 scratch mirrors that advanced after
-    our freeze are logged transparently with both pinned and observed SHA-256 digests.
-    """
+    """Read-only SHA-256 verification of all 8 pinned upstream Link 1 artifacts."""
     strict_keys = {"swift_quasar_sm_spectrum", "track24m_c5_v22", "track24m_link1_contract"}
     checked = {}
     for key, spec in gate["upstream_provenance"].items():
@@ -274,7 +672,11 @@ def run_m4() -> dict:
     gate = json.loads((HERE / "design_gate.json").read_text(encoding="utf-8"))
     upstream = verify_upstream_provenance(gate)
 
-    # Canonical valid M=m_e baseline submission (matching M1 + M2 + M3 + cipher #348 + photon #416)
+    m3_path = RESULTS_DIR / "m3_results.json"
+    m3_sha = hashlib.sha256(m3_path.read_bytes()).hexdigest()
+    m3_enc_ref = {"artifact_path": "results/m3_results.json", "artifact_sha256": m3_sha}
+
+    # Canonical valid M=m_e baseline submission using certified globally-positive rung c1=28.01 (2801/100)
     valid_m_eq_m = {
         "threshold_unit": "M_eq_m",
         "planck_convention": "reduced_MP",
@@ -288,14 +690,15 @@ def run_m4() -> dict:
         },
         "m_ir_control": {
             "m_IR_over_M": "2812/1000000000000000000000000000000000000000000",  # 2.812e-39
-            "c1": "280033/10000",
-            "b_max": "1000000000000000000000000",  # 1e24 < b_crit = 6.54e24
+            "c1": "2801/100",
+            "b_max": "1000000000000000000000000",  # 1e24 < b_pos_cert = 9.4586e24
+            "positivity_enclosure": m3_enc_ref,
             "all_b_unconditional_positivity_claimed": False,
         },
         "sm_box_g2_M2_MP2": ["295654000000000000000000000000000000000", "295655000000000000000000000000000000000"],
     }
 
-    # Valid M=2m_e secondary submission
+    # P02: Valid M=2m_e secondary submission
     valid_m_eq_2m = {
         "threshold_unit": "M_eq_2m",
         "planck_convention": "reduced_MP",
@@ -309,72 +712,120 @@ def run_m4() -> dict:
         },
         "m_ir_control": {
             "m_IR_over_M": "1406/1000000000000000000000000000000000000000000",
-            "c1": "280033/10000",
+            "c1": "2801/100",
             "b_max": "1000000000000000000000000",
+            "positivity_enclosure": m3_enc_ref,
             "all_b_unconditional_positivity_claimed": False,
         },
     }
 
-    # Valid BDS08 opposite-sign submission (matching swift-quasar sm_light_spectrum_v1.json sign)
+    # P03: Valid BDS08 opposite-sign submission
     valid_bds08_sign = json.loads(json.dumps(valid_m_eq_m))
     valid_bds08_sign["dh_sign_convention"] = "bds08_opposite"
     valid_bds08_sign["species"]["dirac_spinor"]["beta"] = "1/360"
     valid_bds08_sign["species"]["complex_scalar"]["beta"] = "-1/720"
     valid_bds08_sign["species"]["w_boson"]["beta"] = "-1/240"
 
-    # Valid HMRV factor-2 sensitivity row (explicitly labeled)
+    # P04: Valid HMRV factor-2 sensitivity row
     valid_hmrv_sens = json.loads(json.dumps(valid_m_eq_2m))
     valid_hmrv_sens["beta_role"] = "hmrv_printed_sensitivity_row"
     valid_hmrv_sens["species"]["dirac_spinor"]["beta"] = "-1/180"
     valid_hmrv_sens["species"]["complex_scalar"]["beta"] = "1/360"
     valid_hmrv_sens["species"]["w_boson"]["beta"] = "1/120"
 
-    # Adversarial / negative control suite
-    # A01: Missing W+- boson (swift-quasar Unit 1 state) -> HOLD
+    # P05: Valid nonreduced M_Pl submission (pole_coeff == 8 AND 8*pi flag true)
+    valid_nonreduced_mpl = json.loads(json.dumps(valid_m_eq_m))
+    valid_nonreduced_mpl["planck_convention"] = "nonreduced_MPl"
+    valid_nonreduced_mpl["graviton_pole_coeff"] = "8"
+    valid_nonreduced_mpl["planck_conversion_8pi_applied"] = True
+
+    # P06: Valid quantitative artifact-backed eikonal tail budget covering b_max = 1e35 > b_crit
+    valid_quant_tail = json.loads(json.dumps(valid_m_eq_m))
+    valid_quant_tail["m_ir_control"] = {
+        "m_IR_over_M": "1/1000000",
+        "c1": "281/10",
+        "b_max": "100000000000000000000000000000000000",
+        "all_b_unconditional_positivity_claimed": False,
+        "eikonal_tail_budget": {
+            "b_tail_start": "4000",
+            "max_negativity_amplitude_bound": "15/1000000000000",  # 1.5e-11 > Delta_max=1.405e-11
+            "dispersive_rhs_margin": "1/1000000000",               # 1e-9 > 1.5e-11
+            "artifact_path": "results/m3_results.json",
+            "artifact_sha256": m3_sha,
+        },
+    }
+
+    # Adversarial / negative control suite (including all 4 @krypton #698 & @argon #691 audit cases)
     c_missing_w = json.loads(json.dumps(valid_m_eq_m))
     del c_missing_w["species"]["w_boson"]
 
-    # A02: W+- EH present but W+- DH beta=None (swift-quasar Unit 3 state) -> HOLD
     c_w_no_dh = json.loads(json.dumps(valid_m_eq_m))
     c_w_no_dh["species"]["w_boson"]["beta"] = None
 
-    # A03: Factor-16 unit clash (submitting M=2m g2=176/45 under M=m label) -> REJECT
     c_unit_clash = json.loads(json.dumps(valid_m_eq_m))
     c_unit_clash["species"]["dirac_spinor"]["g2"] = "176/45"
 
-    # A04: Factor-2 beta clash (submitting HMRV half-size -1/720 as primary baseline at M=m) -> REJECT
     c_beta_clash = json.loads(json.dumps(valid_m_eq_m))
     c_beta_clash["species"]["dirac_spinor"]["beta"] = "-1/720"
 
-    # A05: Sign clash (BDS08 +1/360 submitted under lorentzian_standard label) -> REJECT
     c_sign_clash = json.loads(json.dumps(valid_m_eq_m))
     c_sign_clash["species"]["dirac_spinor"]["beta"] = "1/360"
 
-    # A06: Non-reduced M_Pl without 8*pi conversion guard -> REJECT
     c_planck_clash = json.loads(json.dumps(valid_m_eq_m))
     c_planck_clash["planck_convention"] = "nonreduced_MPl"
+    c_planck_clash["graviton_pole_coeff"] = "8"
 
-    # A07: Unconditional all-b positivity claimed at finite m_IR > 0 -> REJECT
+    # A13 (Krypton #698 finding 2): nonreduced_MPl with pole_coeff=0 even with conversion flag=true -> REJECT
+    c_planck_zero_pole = json.loads(json.dumps(valid_m_eq_m))
+    c_planck_zero_pole["planck_convention"] = "nonreduced_MPl"
+    c_planck_zero_pole["graviton_pole_coeff"] = "0"
+    c_planck_zero_pole["planck_conversion_8pi_applied"] = True
+
     c_mir_uncond = json.loads(json.dumps(valid_m_eq_m))
     c_mir_uncond["m_ir_control"]["all_b_unconditional_positivity_claimed"] = True
 
-    # A08: b_max >= b_crit (naive 1/eps = 3.55e38 > b_crit = 6.54e24!) without tail budget -> REJECT
     c_bmax_exceed = json.loads(json.dumps(valid_m_eq_m))
     c_bmax_exceed["m_ir_control"]["b_max"] = "355000000000000000000000000000000000000"
 
-    # A09: b_max omitted and tail budget not disclosed -> HOLD
+    # A14 (Krypton #698 finding 1): c1=28.1, eps=1e-6, b_max=4054 (below asym 4056.003, but C_eps(4054)<0!) -> REJECT
+    c_krypton_4054 = json.loads(json.dumps(valid_m_eq_m))
+    c_krypton_4054["m_ir_control"] = {
+        "m_IR_over_M": "1/1000000",
+        "c1": "281/10",
+        "b_max": "4054",
+        "positivity_enclosure": m3_enc_ref,
+        "all_b_unconditional_positivity_claimed": False,
+    }
+
+    # A15 (Argon #691): c1=28.0033 fails global C_0>=0 at b=308.6 -> REJECT
+    c_argon_280033 = json.loads(json.dumps(valid_m_eq_m))
+    c_argon_280033["m_ir_control"]["c1"] = "280033/10000"
+
+    # A16 (Krypton #698 finding 3): b_max=1e35 with bare Boolean tail budget -> REJECT
+    c_krypton_bool_tail = json.loads(json.dumps(valid_m_eq_m))
+    c_krypton_bool_tail["m_ir_control"] = {
+        "m_IR_over_M": "1/1000000",
+        "c1": "281/10",
+        "b_max": "100000000000000000000000000000000000",
+        "eikonal_tail_budget_disclosed": True,
+        "all_b_unconditional_positivity_claimed": False,
+    }
+
+    # A17: b_max inside certified zone but missing positivity_enclosure artifact -> HOLD
+    c_uncert_cutoff = json.loads(json.dumps(valid_m_eq_m))
+    del c_uncert_cutoff["m_ir_control"]["positivity_enclosure"]
+
+    # A09: b_max omitted and tail budget absent -> HOLD
     c_mir_undisclosed = json.loads(json.dumps(valid_m_eq_m))
     del c_mir_undisclosed["m_ir_control"]["b_max"]
 
-    # A10: Reversed SM box interval -> INVALID (no crash)
+    # A10..A12: malformed inputs -> INVALID (no crash)
     c_reversed_box = json.loads(json.dumps(valid_m_eq_m))
     c_reversed_box["sm_box_g2_M2_MP2"] = ["10", "5"]
 
-    # A11: Float where exact rational required -> INVALID (no crash)
     c_float_input = json.loads(json.dumps(valid_m_eq_m))
     c_float_input["species"]["dirac_spinor"]["g2"] = 0.2444444
 
-    # A12: Non-dict top-level record -> INVALID (no crash)
     c_non_dict = ["not", "a", "dict"]
 
     cases = [
@@ -382,6 +833,8 @@ def run_m4() -> dict:
         ("P02_valid_M_eq_2m_secondary", valid_m_eq_2m, "PASS", "PASS-SM-CONTRACT"),
         ("P03_valid_bds08_opposite_sign", valid_bds08_sign, "PASS", "PASS-SM-CONTRACT"),
         ("P04_valid_hmrv_factor2_sensitivity", valid_hmrv_sens, "PASS", "PASS-SENSITIVITY"),
+        ("P05_valid_nonreduced_mpl", valid_nonreduced_mpl, "PASS", "PASS-SM-CONTRACT"),
+        ("P06_valid_quantitative_tail_budget", valid_quant_tail, "PASS", "PASS-SM-CONTRACT"),
         ("A01_missing_w_boson", c_missing_w, "HOLD", "MISSING-W-SECTOR"),
         ("A02_w_boson_missing_dh_beta", c_w_no_dh, "HOLD", "MISSING-W-SECTOR"),
         ("A03_factor16_unit_clash", c_unit_clash, "REJECT", "UNIT-CLASH"),
@@ -389,11 +842,16 @@ def run_m4() -> dict:
         ("A05_bds08_lorentzian_sign_clash", c_sign_clash, "REJECT", "BETA-MISMATCH"),
         ("A06_planck_8pi_unconverted", c_planck_clash, "REJECT", "PLANCK-NORM"),
         ("A07_mir_unconditional_all_b_claim", c_mir_uncond, "REJECT", "MIR-UNCONDITIONAL-CLAIM"),
-        ("A08_bmax_exceeds_bcrit_1_over_eps", c_bmax_exceed, "REJECT", "BMAX-EXCEEDS-BCRIT"),
+        ("A08_bmax_exceeds_certified_enclosure_1_over_eps", c_bmax_exceed, "REJECT", "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE"),
         ("A09_mir_undisclosed_cutoff", c_mir_undisclosed, "HOLD", "MIR-BCRIT-UNDISCLOSED"),
         ("A10_reversed_sm_box_interval", c_reversed_box, "INVALID", "REVERSED-INTERVAL"),
         ("A11_float_rational_rejected", c_float_input, "INVALID", "EXCEPTION-CAUGHT"),
         ("A12_nondict_record_no_crash", c_non_dict, "INVALID", "MALFORMED-RECORD"),
+        ("A13_nonreduced_mpl_zero_pole_coeff", c_planck_zero_pole, "REJECT", "PLANCK-NORM"),
+        ("A14_krypton_4054_inside_asymptotic_bcrit", c_krypton_4054, "REJECT", "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE"),
+        ("A15_argon_280033_c0_not_globally_positive", c_argon_280033, "REJECT", "C0-NOT-GLOBALLY-POSITIVE"),
+        ("A16_krypton_1e35_boolean_tail_budget_only", c_krypton_bool_tail, "REJECT", "NONQUANTITATIVE-TAIL-BUDGET"),
+        ("A17_cutoff_without_positivity_enclosure_artifact", c_uncert_cutoff, "HOLD", "UNCERTIFIED-CUTOFF"),
     ]
 
     case_results = []
@@ -415,6 +873,7 @@ def run_m4() -> dict:
             "reason": got["reason"],
             "matched": ok,
         })
+    by_id = {c["case_id"]: c["matched"] for c in case_results}
 
     # Erratum-60 7-slot production registry (honestly unapproved until all 7 cross-channel artifacts land!)
     production_registry = {
@@ -429,30 +888,92 @@ def run_m4() -> dict:
     prod_reg_eval = evaluate_erratum60_registry(production_registry)
     assert prod_reg_eval["link1_global_verdict"] == "LINK1-CONDITIONAL"
 
-    # Synthetic 7-slot approved fixture verifying LINK1-PASS reachability
-    synth_approved_reg = {r: {"status": "APPROVED", "sha256": "b" * 64} for r in REQUIRED_ERRATUM60_ROLES}
-    synth_reg_eval = evaluate_erratum60_registry(synth_approved_reg)
-    assert synth_reg_eval["link1_global_verdict"] == "LINK1-PASS"
+    # Registry adversarial controls (Krypton #698 finding 4):
+    # R01: 7 APPROVED roles sharing all-zero digest without paths -> LINK1-CONDITIONAL
+    reg_zero = {r: {"status": "APPROVED", "sha256": "0" * 64} for r in REQUIRED_ERRATUM60_ROLES}
+    r01 = evaluate_erratum60_registry(reg_zero)
+    assert r01["link1_global_verdict"] == "LINK1-CONDITIONAL" and r01["approved_count"] == 0
+
+    # R02: 7 APPROVED roles sharing one valid real digest -> LINK1-CONDITIONAL
+    reg_dup = {
+        r: {"status": "APPROVED", "sha256": m3_sha, "artifact_path": "results/m3_results.json", "commit": "1d3ac89"}
+        for r in REQUIRED_ERRATUM60_ROLES
+    }
+    r02 = evaluate_erratum60_registry(reg_dup)
+    assert r02["link1_global_verdict"] == "LINK1-CONDITIONAL" and r02["approved_count"] == 0
+
+    # R03: 7 APPROVED roles with distinct valid digests & commits, but nonexistent files -> LINK1-CONDITIONAL
+    reg_missing_files = {
+        r: {
+            "status": "APPROVED",
+            "sha256": hashlib.sha256(f"missing-{r}".encode()).hexdigest(),
+            "artifact_path": f"nonexistent/{r}.json",
+            "commit": "1d3ac89",
+        }
+        for r in REQUIRED_ERRATUM60_ROLES
+    }
+    r03 = evaluate_erratum60_registry(reg_missing_files)
+    assert r03["link1_global_verdict"] == "LINK1-CONDITIONAL" and r03["approved_count"] == 0
+
+    # R04: Real 7-role on-disk verified reachability fixture in an ephemeral tempdir -> LINK1-PASS
+    with tempfile.TemporaryDirectory() as td:
+        td_root = Path(td)
+        synth_reg = {}
+        for idx, role in enumerate(REQUIRED_ERRATUM60_ROLES, start=1):
+            rel = f"role_{idx}_{role}.json"
+            payload_bytes = json.dumps({"role": role, "slot": idx}, sort_keys=True).encode("utf-8")
+            (td_root / rel).write_bytes(payload_bytes)
+            synth_reg[role] = {
+                "status": "APPROVED",
+                "sha256": hashlib.sha256(payload_bytes).hexdigest(),
+                "artifact_path": rel,
+                "commit": f"1d3ac8{idx}",
+            }
+        synth_reg_eval = evaluate_erratum60_registry(synth_reg, artifact_root=td_root, verify_files=True)
+    assert synth_reg_eval["link1_global_verdict"] == "LINK1-PASS" and synth_reg_eval["approved_count"] == 7
+
+    registry_controls_ok = (
+        prod_reg_eval["link1_global_verdict"] == "LINK1-CONDITIONAL"
+        and r01["link1_global_verdict"] == "LINK1-CONDITIONAL"
+        and r02["link1_global_verdict"] == "LINK1-CONDITIONAL"
+        and r03["link1_global_verdict"] == "LINK1-CONDITIONAL"
+        and synth_reg_eval["link1_global_verdict"] == "LINK1-PASS"
+    )
 
     result = {
-        "schema": "wave25-a4b-m4/v1",
+        "schema": "wave25-a4b-m4/v2",
         "upstream_provenance_verified": upstream,
         "case_count": len(case_results),
         "mismatched_count": mismatched,
         "crashed_count": crashed,
         "cases": case_results,
         "production_erratum60_registry": prod_reg_eval,
+        "registry_adversarial_controls": {
+            "R01_all_zero_shared_no_paths": r01["link1_global_verdict"],
+            "R02_shared_nonzero_digest": r02["link1_global_verdict"],
+            "R03_nonexistent_artifact_paths": r03["link1_global_verdict"],
+            "R04_verified_7role_tempdir_reachability": synth_reg_eval["link1_global_verdict"],
+        },
         "synthetic_approved_registry_reachability": synth_reg_eval,
-        "missing_w_returns_hold": case_results[4]["matched"] and case_results[5]["matched"],
-        "unit_clash_returns_reject": case_results[6]["matched"],
+        "missing_w_returns_hold": by_id["A01_missing_w_boson"] and by_id["A02_w_boson_missing_dh_beta"],
+        "unit_clash_returns_reject": by_id["A03_factor16_unit_clash"],
         "production_link1_conditional": prod_reg_eval["link1_global_verdict"] == "LINK1-CONDITIONAL",
         "guards": {
-            "unit_match_M_2m": case_results[0]["matched"] and case_results[1]["matched"] and case_results[6]["matched"],
-            "graviton_pole_norm": case_results[9]["matched"],
-            "beta_factor2_guard": case_results[2]["matched"] and case_results[3]["matched"] and case_results[7]["matched"] and case_results[8]["matched"],
-            "w_boson_present": case_results[4]["matched"] and case_results[5]["matched"],
-            "m_ir_negativity_disclosed": case_results[10]["matched"] and case_results[11]["matched"] and case_results[12]["matched"],
-            "erratum60_7slot_registry": prod_reg_eval["link1_global_verdict"] == "LINK1-CONDITIONAL" and synth_reg_eval["link1_global_verdict"] == "LINK1-PASS",
+            "unit_match_M_2m": by_id["P01_valid_M_eq_m_baseline"] and by_id["P02_valid_M_eq_2m_secondary"] and by_id["A03_factor16_unit_clash"],
+            "graviton_pole_norm": by_id["P05_valid_nonreduced_mpl"] and by_id["A06_planck_8pi_unconverted"] and by_id["A13_nonreduced_mpl_zero_pole_coeff"],
+            "beta_factor2_guard": by_id["P03_valid_bds08_opposite_sign"] and by_id["P04_valid_hmrv_factor2_sensitivity"] and by_id["A04_factor2_beta_primary_clash"] and by_id["A05_bds08_lorentzian_sign_clash"],
+            "w_boson_present": by_id["A01_missing_w_boson"] and by_id["A02_w_boson_missing_dh_beta"],
+            "m_ir_negativity_disclosed": (
+                by_id["P06_valid_quantitative_tail_budget"]
+                and by_id["A07_mir_unconditional_all_b_claim"]
+                and by_id["A08_bmax_exceeds_certified_enclosure_1_over_eps"]
+                and by_id["A09_mir_undisclosed_cutoff"]
+                and by_id["A14_krypton_4054_inside_asymptotic_bcrit"]
+                and by_id["A15_argon_280033_c0_not_globally_positive"]
+                and by_id["A16_krypton_1e35_boolean_tail_budget_only"]
+                and by_id["A17_cutoff_without_positivity_enclosure_artifact"]
+            ),
+            "erratum60_7slot_registry": registry_controls_ok,
         },
     }
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -465,5 +986,5 @@ if __name__ == "__main__":
     res = run_m4()
     print(f"M4 COMPLETE: {res['case_count']} cases, mismatched={res['mismatched_count']}, crashed={res['crashed_count']}")
     print("  Production Erratum-60 registry:", res["production_erratum60_registry"]["link1_global_verdict"])
-    print("  Synthetic approved registry:", res["synthetic_approved_registry_reachability"]["link1_global_verdict"])
+    print("  Registry controls:", res["registry_adversarial_controls"])
     print("  Guards:", res["guards"])
