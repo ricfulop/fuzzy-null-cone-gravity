@@ -1,0 +1,197 @@
+{
+  "track": "wave25_D_ikkt_su5_readiness",
+  "lane": "D1-direct (SU(5) direct massless IKKT readiness + D4/D5 producer + DGX Spark FP64 benchmark)",
+  "core_link": "Link 2 (non-perturbative 4D emergent spacetime, Erratum 36 & Erratum 62)",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "design_gate_sha256": "5e4e1d5aa92070c86e57655eb13076a2fd3c79a2275a72c903081e28e5038df7",
+  "readonly_24i_model_sha256": "50ad1f9b94583c3b0a25bf7df5bcedde66e587fdfe064fd1947226af210c1caa",
+  "unaudited_24i_notice": "Wave 24 Track 24I (REWEIGHT-GO at massless SU(4)) is UNAUDITED pending X24I. All certified and measured claims in this track rely exclusively on our own independent kernel, independent N=2,3,4,5 chains, and audited Errata 1-67.",
+  "grades": {
+    "kernel_cross_check": "PASS",
+    "negative_fermion": "PASS",
+    "negative_truncation": "PASS",
+    "d4_exporter_control": "PASS",
+    "calibration_su2_su3": "OPEN",
+    "su5_mixing_checkpoint": "OPEN",
+    "su5_mobility": "OPEN",
+    "su5_phase_snr": "OPEN",
+    "su5_ward": "OPEN",
+    "su5_start_agreement": "OPEN",
+    "su5_block_stability": "OPEN",
+    "su5_cutoff_stability": "OPEN",
+    "spark_run_completed": "INCOMPLETE",
+    "spark_fp64_parity": "INCOMPLETE",
+    "spark_gpu_beats_cpu_at_n5": "INCOMPLETE"
+  },
+  "computed_verdicts": {
+    "su5_verdict": "SU5-INCOMPLETE",
+    "spark_verdict": "SPARK-BENCH-UNAVAILABLE",
+    "core_link2_status": "PARTIAL",
+    "gate4_status": "OPEN",
+    "dgx_spark_production_spec_ready": false
+  },
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 1,
+    "VERIFIED_PASS": 6,
+    "OPEN": 1
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "criterion": "design_gate_freeze",
+      "severity": "VERIFIED_PASS",
+      "status": "CERTIFIED",
+      "summary": "Pre-computation design gate frozen at 8bf6e48; all 6 SU(5) and 4 Spark verdicts proven reachable with single-grade flip mutations."
+    },
+    {
+      "id": "F02",
+      "criterion": "independent_octonion_kernel_n2_to_n5",
+      "severity": "VERIFIED_PASS",
+      "status": "CERTIFIED_FINITE_POINTS",
+      "summary": "Independent octonion-Clifford kernel passes dual Pfaffian (Householder vs Parlett-Reid vs LAPACK LU <= 2.71e-14), analytic vs central-FD force (<= 6.15e-9), reflection conjugation, leapfrog reversal (<= 6.87e-15), N=2 unit phase +1, N=3 real-sign Im(w)=0, and drop_gamma10 negative control."
+    },
+    {
+      "id": "F03",
+      "criterion": "three_engine_representation_parity_n2_to_n6",
+      "severity": "VERIFIED_PASS",
+      "status": "CERTIFIED_FINITE_POINTS",
+      "summary": "Representation-independent cross-check against read-only 24I/@swift-quartz Pauli-word Model(N) (SHA-256 pinned) and PyTorch FP64 complex128 batched kernel matches exact_equal chirality across N=2..6 (dim 48..560): max log|Pf| err 3.86e-16, force err <= 3.79e-14, phase |dw| <= 1.33e-13."
+    },
+    {
+      "id": "F04",
+      "criterion": "n5_to_n6_l2_cache_cliff_scaling",
+      "severity": "VERIFIED_PASS",
+      "status": "NUMERICAL",
+      "summary": "Local 2-thread CPU 11-step + Pfaffian sweep scales sub-cubically at N=4->5 (q_45 = 2.23 zgetri / 2.25 lu_solve; 243.8 ms zgetri at SU(5)), then jumps super-cubically at N=5->6 (q_56 = 4.07 zgetri / 3.62 lu_solve; 1133.5 ms) as the 4.79 MB complex128 matrix spills L2 cache."
+    },
+    {
+      "id": "F05",
+      "criterion": "d4_nickel_and_d5_pumice_exporters",
+      "severity": "VERIFIED_PASS",
+      "status": "CERTIFIED",
+      "summary": "D4 quadrupole exporter passes @nickel #65 two-block pooling control (exact C=1/4 vs buggy i/4) and #46 commuting pair (3456/390625); D5 16-bin exporter closes all 3 @pumice #198 probes (0j, 2+0j, non-finite log_abs omitted; complex(-1, +-0.0) both canonicalized to bin 0)."
+    },
+    {
+      "id": "F06",
+      "criterion": "lean436_pure_init_formalization",
+      "severity": "VERIFIED_PASS",
+      "status": "CERTIFIED",
+      "summary": "Wave25D1Direct.lean compiles with Lean 4.36.0 pure Init: 15 theorems, 0 warnings, 0 sorry, axioms [Quot.sound, propext], 5/5 live breaking mutations killed."
+    },
+    {
+      "id": "F07",
+      "criterion": "spark_ssh_submission_stall_7272a438",
+      "severity": "MINOR",
+      "status": "OPEN",
+      "summary": "Tracked Spark SSH submission 7272a438 hung >15 min in submitting (0 workload logs; ~1.0 GB uncompressed repo snapshot) and was cancelled per Director Steer #411. Live GB10 GPU benchmark remains OPEN; analytic GB10 roofline and CPU-verified FP64 PyTorch kernel are ready."
+    },
+    {
+      "id": "F08",
+      "criterion": "direct_su5_two_start_sampling",
+      "severity": "OPEN",
+      "status": "OPEN",
+      "summary": "Single spark-0808 SU(5) two-start CPU pilot yielded to @swift-quartz per Director Steer #320 to prevent duplicate production runs. Direct SU(5) phase SNR, mixing tau_max, and large-N/Lorentzian emergence remain OPEN."
+    }
+  ],
+  "per_N_headline": {
+    "2": {
+      "dim_M": 48,
+      "ward_target": 54,
+      "cross_24i_phase_relation": "exact_equal",
+      "cross_24i_logpf_rel": 1.7372480689315133e-16,
+      "cross_24i_grad_rel": 6.95908390546626e-16,
+      "cross_24i_phase_eq_abs": 4.78391851965164e-16,
+      "torch_fp64_grad_rel": 5.008832773160862e-16,
+      "ours_lu_solve_11step_ms": 6.031291093677282,
+      "model24i_zgetri_11step_ms": 4.98254201374948
+    },
+    "3": {
+      "dim_M": 128,
+      "ward_target": 144,
+      "cross_24i_phase_relation": "exact_equal",
+      "cross_24i_logpf_rel": 2.394227189388503e-16,
+      "cross_24i_grad_rel": 9.893025519866202e-15,
+      "cross_24i_phase_eq_abs": 3.2219438346840692e-15,
+      "torch_fp64_grad_rel": 1.7684893890480531e-15,
+      "ours_lu_solve_11step_ms": 33.91191689297557,
+      "model24i_zgetri_11step_ms": 22.69495790824294
+    },
+    "4": {
+      "dim_M": 240,
+      "ward_target": 270,
+      "cross_24i_phase_relation": "exact_equal",
+      "cross_24i_logpf_rel": 0.0,
+      "cross_24i_grad_rel": 6.4921866231617175e-15,
+      "cross_24i_phase_eq_abs": 2.0491530007663448e-14,
+      "torch_fp64_grad_rel": 2.776473730081641e-15,
+      "ours_lu_solve_11step_ms": 132.0599999744445,
+      "model24i_zgetri_11step_ms": 85.57595801539719
+    },
+    "5": {
+      "dim_M": 384,
+      "ward_target": 432,
+      "cross_24i_phase_relation": "exact_equal",
+      "cross_24i_logpf_rel": 3.8608453212296884e-16,
+      "cross_24i_grad_rel": 2.4091660141759538e-14,
+      "cross_24i_phase_eq_abs": 4.661304951791234e-14,
+      "torch_fp64_grad_rel": 3.7880462540723184e-14,
+      "ours_lu_solve_11step_ms": 380.75374998152256,
+      "model24i_zgetri_11step_ms": 243.76356205902994
+    },
+    "6": {
+      "dim_M": 560,
+      "ward_target": 630,
+      "cross_24i_phase_relation": "exact_equal",
+      "cross_24i_logpf_rel": 3.046848363152626e-16,
+      "cross_24i_grad_rel": 5.637208465249038e-15,
+      "cross_24i_phase_eq_abs": 1.3285047889923404e-13,
+      "torch_fp64_grad_rel": 8.3312409661834e-15,
+      "ours_lu_solve_11step_ms": 1490.855042124167,
+      "model24i_zgetri_11step_ms": 1133.5285000968724
+    }
+  },
+  "scaling_exponents": {
+    "N2_to_N3": {
+      "ours_q": 1.7605565683695448,
+      "model24i_zgetri_q": 1.5458374342405157,
+      "dense_cubic_ratio": 18.96296296296296,
+      "model24i_zgetri_ratio": 4.554895442048556
+    },
+    "N3_to_N4": {
+      "ours_q": 2.1626967125173855,
+      "model24i_zgetri_q": 2.111427480772652,
+      "dense_cubic_ratio": 6.591796875,
+      "model24i_zgetri_ratio": 3.770703535181068
+    },
+    "N4_to_N5": {
+      "ours_q": 2.252953828860695,
+      "model24i_zgetri_q": 2.2272048618747142,
+      "dense_cubic_ratio": 4.096000000000001,
+      "model24i_zgetri_ratio": 2.8485052076796027
+    },
+    "N5_to_N6": {
+      "ours_q": 3.6177395115026103,
+      "model24i_zgetri_q": 4.073457102383514,
+      "dense_cubic_ratio": 3.1014901620370368,
+      "model24i_zgetri_ratio": 4.650114604997348
+    }
+  },
+  "lean_summary": {
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "theorem_count": 15,
+    "warnings": 0,
+    "sorry_count": 0,
+    "axioms_used": [
+      "Quot.sound",
+      "propext"
+    ],
+    "live_mutations_killed": 5,
+    "live_mutations_total": 5,
+    "passed": true
+  },
+  "remote_spend_usd": 0,
+  "git_push_or_pr": false,
+  "paper_folders_edited": false
+}
