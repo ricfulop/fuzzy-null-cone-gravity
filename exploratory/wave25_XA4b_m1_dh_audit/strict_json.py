@@ -1,8 +1,9 @@
 """Strict RFC-8259 JSON reading for the X-A4b-M1 lane: rejects NaN/Infinity, numbers that overflow binary64 (1e999)
-and duplicate object keys."""
+or round a nonzero value to zero (1e-400), and duplicate object keys. Subnormals and literal zeros are kept."""
 import json
 import math
 import os
+import re
 
 
 def _no_constant(x):
@@ -13,6 +14,8 @@ def _finite_float(text):
     value = float(text)
     if not math.isfinite(value):
         raise ValueError(f"JSON number {text} overflows binary64")
+    if value == 0.0 and re.search(r"[1-9]", re.split(r"[eE]", text)[0]):
+        raise ValueError(f"nonzero JSON number {text} underflows to zero in binary64")
     return value
 
 
