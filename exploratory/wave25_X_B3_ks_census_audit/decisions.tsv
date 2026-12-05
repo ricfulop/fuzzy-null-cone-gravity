@@ -1,0 +1,5 @@
+id	stage	decision	rationale	target_refs
+D01	gate_freeze	Pin target B3 e2dd2eb -> a0af55f on clean origin/main 70cee3f with 5 disjoint probes P1..P5	Pre-registered cross-family audit contract (Gemini auditing Claude Haiku) before writing or running audit code	e2dd2eb, a0af55f, 70cee3f
+D02	verdict_model	Use strict 4-way overall verdict reducer driven solely by P1..P5 measured grades	Enforces Erratum 33/51 so overall verdict cannot be hardcoded or decoupled from probe outcomes	verdict.py, design_gate.json
+D03	mirror_symmetry	Test exact Batyrev mirror-involution count symmetry table[h11,h12] == table[h12,h11] across all 30,108 pairs	Provides a whole-catalogue mathematical conservation check across all 473,800,776 rows beyond B3's point-pair checks	census_hodge_pairs.json
+D04	f0_resolution	Resolve B3 Open Limit #7 (F0 = P^1 x P^1 FI cap) and Lefschetz L_true reconciliation in pure-Init Lean 4.36.0	Demonstrates exact K_num rank=4, Mukai trace=0, cap=2 >= 2 under h11_minus=0 vs r_even=1 under swap, and L_true=(2+h11+h21)/2 - h21_+	B3 report.md #7, 48f903c, 2c03724
