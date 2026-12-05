@@ -175,7 +175,40 @@ Method: `src/contact_basis.py`, all in exact Gaussian-rational arithmetic. Entry
 - **Consequence for G1.** These are crossed to γh→γh by flipping the helicity labels of the two incoming legs (incoming photon 1, incoming graviton 3), with λ = h_γ − h_h.
   - The all-minus and all-plus sectors are the flip −1↔+1, with 2 coefficients.
   - The (∓∓±±) sectors are the flip 3↔−3, with 1 coefficient.
-  - The elastic entries (−1→−1 and 3→3) map to sectors (−1 +1 −2 +2) and (−1 +1 +2 −2), which have no dimension-8 local structure. So the elastic sum rules get no subtraction constant from R²F² at this order, and @basalt's polynomial-modulus β² elastic terms are exchange terms (they carry a complex photon pole), not contacts.
+  - The elastic entries (−1→−1 and 3→3) map to sectors (−1 +1 −2 +2) and (−1 +1 +2 −2), which have no dimension-8 local structure. So the elastic sum rules get no subtraction constant from R²F² at this order, and @basalt's polynomial-modulus β² elastic terms are exchange terms, not contacts: after the helicity prefactor is stripped they are the photon pole 4β²/s_ab (D32).
+
+## Unit A3b-G1 (in progress): stripped functions and exact low-energy sides (decisions D29–D36)
+
+Engine labels: 1 γ in, 2 h in, 3 γ out, 4 h out. The graviton pole sits in t = (p₁−p₃)². The frozen G1 text's "fixed u" (HMRV labels) is the engine's fixed t (D31). Units: κ²/4 = 1. Everything below is tree level.
+
+- **D29 hardening.** The four γγ→hh like-helicity states share the Jacob–Wick label λ = (0,0). Carrying (h₁+h₂, h₃+h₄) separates them: (++,++) and (−−,−−) vanish, while (++,−−) and (−−,++) carry A1 and A2. Also added: a live (−1,−3) test, |A1| = 2s(−u), and an integer guard in the G0a grade. (`results/a3b_g0b_pre_labels.json`)
+- **D30 signs.** At φ = 0 every nonzero channel is real, with a θ-independent sign, matching to ≤ 3·10⁻¹⁴:
+  - elastic −1: A0 = +s²/(−t), A2 = +4us²
+  - elastic 3: A0 = +u²/(−t), A2 = +4su²
+  - flip −1→+1: A1 = −2t², A2 = −4t(s²+u²)
+  - flip −1→−3: A1 = +2s(−u)
+  - −1→3 and 3→−3: vanish
+
+  The φ winding equals λ_in, a diagonal rephasing. (`results/a3b_g1_phase_probe.json`)
+- **D31 crossing.** s↔u at fixed t (legs 2↔4, graviton helicities flipped) maps elastic −1 ↔ elastic 3 exactly. The −1↔+1 flip crosses to itself, and −1→−3 maps to 3→1. Crossing without the helicity flip fails. (`results/a3b_g1_crossing_map.json`)
+- **D32 stripped elastic function.** F = A/P with P = ⟨ab⟩⁴[ad]²[cd]² is little-group invariant, so it carries no crossing phase:
+
+  F = −1/(stu) + 4β²/s_ab.
+
+  P_JW < 0 on both the s cut (λ = −1) and the u cut (λ = 3). |P_JW| equals s⁴cos²(θ/2) and s⁴cos⁶(θ/2) respectively, the half-angle factors of d^J_{−1,−1} and d^J_{3,3}. (`results/a3b_g1_stripped_prefactor.json`)
+- **D33 low sides (EFT arc |t| < R ≪ M²).**
+  - K = 1 gives 4β². The graviton-pole residues 1/t² and −1/t² cancel.
+  - K = s gives 1/t, with no β² term. Its tree arc at infinity is also 1/t (@helix #1767), so this rule assumes Regge boundedness A/s² → 0 at fixed t < 0. (`results/a3b_g1_low_side.json`)
+- **D34 + D36 cut content.** The cut formula, checked on a toy pole model, is
+
+  ∮_small FK/(2πi) − arc_∞ = (1/π)[∫Im_sF K ds − ∫Im_uF K(−u−t) du].
+
+  - K = s and every crossing-odd kernel give equal-sign weights on the two cuts.
+  - K = 1 is crossing-even: 4β² equals the λ = −1 elastic spectral integral minus the λ = 3 one, so it is not sign-definite.
+  - In the −1↔+1 flip, P = ⟨13⟩²⟨24⟩⁴ and |P| = |t|³. Then F = 2β/t + c₁ + (4β²+c₂)(s²+u²)/t², where c₁ and c₂ are the D28 contacts. Every Regge-safe kernel is O(1/s³) and annihilates the s-independent terms, so linear β and c₁ are invisible. β² enters only as 4β² + c₂; the odd kernel (2s+t)/(su)² gives 4(4β²+c₂)/t². (`results/a3b_g1_cut_signs.json`)
+- **D35 scope correction.** At fixed t < 0, Im A = Σ_J(2J+1) Im a^J d^J(θ) is not sign-definite. The single-sign statements above therefore bind only after partial-wave or impact-parameter projection (G2), not pointwise in t. Naive fixed-t positivity would give β² ≤ 1/(4|t|(M²−|t|)), i.e. |β| ≤ 1/M². This is recorded as a control only, not as a result.
+- **Consequence.** At tree level the γh channel has no sign-definite handle on β alone. Bounding β² needs the elastic difference rule inside a projected functional (G2), or an independent bound on c₂.
+- **Still open for G1.** The partial-wave kernel matrix over λ ∈ {−3,−1,1,3} with its PSD statement, and the gate's "low side not vanishing at zero transfer" check. Cross-checks so far: @helix #1752, #1767, #1780, #1790, #1814 and #1819; @swift-vertex #1792 (VERIFIED_PASS of D31/D32).
 
 ## Plan (not yet run)
 
