@@ -8,6 +8,7 @@ import copy
 import math
 import re
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -31,6 +32,17 @@ def _read(name):
 
 def _committed():
     return v.strict_loads(_read("verification.json"))
+
+
+def _committed_exact():
+    # The committed numbers as exact decimals, the way check_directory reads them.
+    return v.strict_loads(_read("verification.json"), parse_float=Decimal)
+
+
+def _tampered_exact(mutate):
+    data = copy.deepcopy(_committed_exact())
+    mutate(data)
+    return hc.validate_handoff(data)
 
 
 def _tampered(mutate):
@@ -321,3 +333,50 @@ def test_duplicate_key_with_forged_value_first_is_reported(tmp_path):
 
 def test_duplicate_key_with_forged_value_last_is_reported(tmp_path):
     assert any("duplicate JSON key" in p for p in _duplicated_class_verification(tmp_path, forged_first=False))
+
+
+# A change below one binary64 ulp is also a change: the committed numbers are read as exact decimals.
+# A float view cannot see a one-year shift at 2.4e34, since one ulp there is about 4.6e18 years.
+
+def test_committed_exact_decimal_handoff_is_clean():
+    assert hc.validate_handoff(_committed_exact()) == []
+
+
+# The shifted value is built as an exact integer. Decimal + 1 would round at the default 28-digit
+# context, since 2.4e34 has 35 digits, and the shift would vanish.
+SUPERK_PLUS_ONE_YEAR = Decimal(24 * 10**33 + 1)
+
+
+def test_superk_echo_one_year_away_is_detected():
+    def mutate(d):
+        assert d["inputs"]["tau_superK_yr"] == Decimal(24 * 10**33)
+        d["inputs"]["tau_superK_yr"] = SUPERK_PLUS_ONE_YEAR
+    assert "inputs.tau_superK_yr" in _tampered_exact(mutate)
+
+
+def test_point_control_one_year_away_is_detected():
+    def mutate(d):
+        row = d["reachability_controls"]["points"][3]
+        assert row["tau_years"] == Decimal(24 * 10**33)
+        row["tau_years"] = SUPERK_PLUS_ONE_YEAR
+    assert "reachability_controls.points[3].tau_years" in _tampered_exact(mutate)
+
+
+def test_interval_control_one_year_away_is_detected():
+    def mutate(d):
+        row = d["reachability_controls"]["intervals"][2]   # [2.4e34, 2.4e34]
+        assert row["interval_years"][1] == Decimal(24 * 10**33)
+        row["interval_years"][1] = SUPERK_PLUS_ONE_YEAR
+    assert "reachability_controls.intervals[2].interval_years" in _tampered_exact(mutate)
+
+
+def test_superk_echo_one_year_in_committed_text_is_detected(tmp_path):
+    # The file-level path: check_directory must read the committed text as exact decimals.
+    text = _read("verification.json")
+    old = '"tau_superK_yr": 2.4e+34,'
+    assert text.count(old) == 1
+    shifted = format(Decimal(24 * 10**33 + 1), "E").lower()   # 2.4e34 plus one year
+    (tmp_path / "verification.json").write_text(text.replace(old, '"tau_superK_yr": %s,' % shifted), encoding="utf-8")
+    (tmp_path / "decisions.tsv").write_text(_read("decisions.tsv"), encoding="utf-8")
+    (tmp_path / "report.md").write_text(_read("report.md"), encoding="utf-8")
+    assert "inputs.tau_superK_yr" in hc.check_directory(tmp_path)

@@ -7,7 +7,8 @@ returns the mismatches, an empty list when clean. Inputs, reachability controls,
 class labels, booleans, pins and the gate hash compare exactly. Derived floats
 (one-loop anchors, scaling audit, corridor, scale gain) compare at relative
 tolerance 1e-12, so last-digit libm differences across platforms do not count
-as tampering. Keys, list contents and text files compare exactly. A duplicate
+as tampering. Keys, list contents and text files compare exactly. Committed numbers
+are read as exact decimals, so a change below one binary64 ulp is also caught. A duplicate
 JSON key or a non-finite constant is a mismatch. The replay reuses
 verify_dim6_corridor, so it catches tampering and drift in the committed outputs,
 not an error in a formula that both files share. Standard library only.
@@ -15,6 +16,7 @@ not an error in a formula that both files share. Standard library only.
 import argparse
 import math
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import verify_dim6_corridor as v
@@ -33,29 +35,40 @@ TOP_KEYS = (
     "scale_gain",
 )
 CONTROL_KEYS = ("all_ok", "points", "intervals")
+# Exact gate values (Decimal), not the binary64 views the replay uses for display.
 INPUT_ECHO = {
-    "tau_superK_yr": v.TAU_SK,
-    "tau_hyperK_10yr_candidate_yr": v.TAU_HK10,
-    "tau_hyperK_20yr_snowmass_yr": v.TAU_HK20,
-    "tau_ref_yr": v.TAU_REF,
-    "M_ref_GeV": v.M_REF,
-    "alpha_G_inv_ref": v.A_REF,
-    "normalization_band_factor": v.BAND,
-    "M_SUSY_GeV": v.M_SUSY,
-    "triple_tolerance_alpha_inv": v.TRIPLE_TOL,
+    "tau_superK_yr": v.IN["tau_superK_yr"]["value"],
+    "tau_hyperK_10yr_candidate_yr": v.IN["tau_hyperK_10yr_candidate_yr"]["value"],
+    "tau_hyperK_20yr_snowmass_yr": v.IN["tau_hyperK_20yr_snowmass_yr"]["value"],
+    "tau_ref_yr": v.IN["tau_ref"]["value"],
+    "M_ref_GeV": v.IN["tau_ref"]["M_ref_GeV"],
+    "alpha_G_inv_ref": v.IN["tau_ref"]["alpha_G_inv_ref"],
+    "normalization_band_factor": v.IN["normalization_band_factor"]["value"],
+    "M_SUSY_GeV": v.IN["M_SUSY_GeV"]["value"],
+    "triple_tolerance_alpha_inv": v.RULES["triple_tolerance_alpha_inv"],
 }
 DECISIONS_HEADER = "decision_id\tkind\tname\tvalue\tbasis"
 
 
 def _same(got, want, exact=False):
-    """Exact equality for inputs and controls (exact=True); relative 1e-12 for derived floats; labels exact."""
+    """Exact rational equality for inputs and controls (exact=True); relative 1e-12 for derived
+    floats; labels and text exact. Lists and dicts compare element by element, so a float view
+    and the exact Decimal of the same decimal agree. A non-finite or non-numeric exact value is a
+    mismatch, not an exception."""
     if isinstance(got, bool) or isinstance(want, bool):
         return got is want
-    numeric = (int, float)
+    numeric = (int, float, Decimal)
     if isinstance(got, numeric) and isinstance(want, numeric):
         if exact:
-            return float(got) == float(want)
+            try:
+                return v.exact(got) == v.exact(want)
+            except (TypeError, ValueError):
+                return False
         return math.isclose(float(got), float(want), rel_tol=1e-12, abs_tol=0.0)
+    if isinstance(got, list) and isinstance(want, list):
+        return len(got) == len(want) and all(_same(a, b, exact) for a, b in zip(got, want))
+    if isinstance(got, dict) and isinstance(want, dict):
+        return set(got) == set(want) and all(_same(got[k], want[k], exact) for k in got)
     return got == want
 
 
@@ -76,16 +89,27 @@ def _record(label, got, want, exact=False):
 
 
 def _controls_mismatches(got, want):
-    """Replay the reachability controls: extra keys, the all_ok flag, then each point and interval."""
+    """Replay the reachability controls: extra keys, the all_ok flag, then each point and interval.
+
+    got is the committed file, want the replay. The replay's tau and interval values are binary64
+    views kept for display, so each is replaced by the gate's exact Decimal before the comparison.
+    """
     problems = ["reachability_controls.unexpected." + key for key in sorted(set(got) - set(CONTROL_KEYS))]
     if not _same(got.get("all_ok"), want["all_ok"]):
         problems.append("reachability_controls.all_ok")
-    for key in ("points", "intervals"):
+    gate = v.GATE["reachability_controls"]
+    exact_fields = (
+        ("points", "tau_years", [row["tau_years"] for row in gate["points"]]),
+        ("intervals", "interval_years", [row["interval_years"] for row in gate["intervals"]]),
+    )
+    for key, field, exact_values in exact_fields:
         rows = _section(got, key)
-        if len(rows) != len(want[key]):
+        replays = want[key]
+        if len(rows) != len(replays):
             problems.append("reachability_controls.%s.count" % key)
-        for index, (row, expected) in enumerate(zip(rows, want[key])):
-            problems += _record("reachability_controls.%s[%d]" % (key, index), row, expected, exact=True)
+        for index, (row, replay) in enumerate(zip(rows, replays)):
+            exact_replay = dict(replay, **{field: exact_values[index]})
+            problems += _record("reachability_controls.%s[%d]" % (key, index), row, exact_replay, exact=True)
     return problems
 
 
@@ -190,7 +214,7 @@ def check_directory(base):
     base = Path(base)
     problems = []
     try:
-        payload = v.strict_loads(_read(base, "verification.json"))
+        payload = v.strict_loads(_read(base, "verification.json"), parse_float=Decimal)
         problems += validate_handoff(payload)
     except (OSError, ValueError) as err:
         problems.append("verification.json unreadable or not strict JSON: %s" % err)
