@@ -250,33 +250,73 @@ def verify_nickel_commuting_pair_control() -> Dict[str, Any]:
 
 
 class D5PhaseBinAccumulator:
-    """Accumulates ordered phase-bin counts and Re/Im phase sums per block for @pumice D5 (#93)."""
+    """Accumulates ordered phase-bin counts and Re/Im phase sums per block for @pumice D5 (#93/#198).
 
-    def __init__(self, n_bins: int = 16) -> None:
+    Enforces strict input validation per @pumice #198:
+    - Rejects non-finite log_abs, non-finite phase components, or non-unit modulus
+      (|abs(w) - 1| > unit_tol, including singular Pfaffian w=0j or scaled w=2+0j),
+      incrementing omitted_mass_count.
+    - Canonicalizes the circular branch cut +pi to -pi so complex(-1, +0.0) and
+      complex(-1, -0.0) deterministically map to bin 0.
+    """
+
+    def __init__(self, n_bins: int = 16, unit_tol: float = 1e-9) -> None:
         self.n_bins = int(n_bins)
+        self.unit_tol = float(unit_tol)
         self.edges = np.linspace(-math.pi, math.pi, self.n_bins + 1)
         self.counts = np.zeros(self.n_bins, dtype=np.int64)
         self.re_sums = np.zeros(self.n_bins, dtype=np.float64)
         self.im_sums = np.zeros(self.n_bins, dtype=np.float64)
         self.omitted_count = 0
 
-    def add_phase(self, w: complex, omitted: bool = False) -> None:
-        if omitted or not (math.isfinite(w.real) and math.isfinite(w.imag)):
+    def add_phase(
+        self,
+        w: complex,
+        log_abs: float | None = None,
+        omitted: bool = False,
+    ) -> bool:
+        """Add one anchored unit phase sample. Returns True if binned, False if omitted."""
+        if omitted:
             self.omitted_count += 1
-            return
+            return False
+        if log_abs is not None and not math.isfinite(float(log_abs)):
+            self.omitted_count += 1
+            return False
+        if not (math.isfinite(w.real) and math.isfinite(w.imag)):
+            self.omitted_count += 1
+            return False
+        mag = math.hypot(w.real, w.imag)
+        if abs(mag - 1.0) > self.unit_tol:
+            self.omitted_count += 1
+            return False
         theta = math.atan2(w.imag, w.real)  # in [-pi, pi]
+        # Canonicalize circular branch cut +pi -> -pi (handles complex(-1, +0.0) == complex(-1, -0.0))
+        if theta >= math.pi - 1e-12 or theta <= -math.pi + 1e-12:
+            theta = -math.pi
         idx = int(np.searchsorted(self.edges, theta, side="right")) - 1
         idx = max(0, min(self.n_bins - 1, idx))
         self.counts[idx] += 1
         self.re_sums[idx] += float(w.real)
         self.im_sums[idx] += float(w.imag)
+        return True
 
-    def to_record(self, N: int, start: str, chain: str, block_id: int) -> Dict[str, Any]:
+    def to_record(
+        self,
+        N: int,
+        start: str,
+        chain: str,
+        block_id: int,
+        phase_convention: str = "anchored_irrep_su2_gamma10_iI16_branch_cut_minus_pi",
+        ensemble_provenance: str = "phase_quenched_S_B_minus_log_abs_Pf",
+    ) -> Dict[str, Any]:
         return {
             "N": int(N),
             "start": str(start),
             "chain": str(chain),
             "block_id": int(block_id),
+            "phase_convention": phase_convention,
+            "ensemble_provenance": ensemble_provenance,
+            "omitted_mass_scope": "finite_sample_count_only_not_population_bound",
             "bin_edges": [float(e) for e in self.edges],
             "counts": [int(c) for c in self.counts],
             "re_phase_sums": [float(v) for v in self.re_sums],

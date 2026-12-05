@@ -80,17 +80,36 @@ def test_d4_nickel_controls_and_d5_binning() -> None:
     assert cpair["passed"] is True
     assert abs(complex(*cpair["C_at_pstar"]) - 3456.0 / 390625.0) < 1e-13
 
-    # D5 phase-bin accumulator sum conservation
+    # D5 phase-bin accumulator sum conservation and @pumice #198 validation probes
     acc = D5PhaseBinAccumulator(n_bins=16)
     phases = [np.exp(1j * th) for th in np.linspace(-math.pi + 0.05, math.pi - 0.05, 50)]
     for w in phases:
-        acc.add_phase(complex(w))
-    acc.add_phase(complex(float("nan"), 0.0))
+        assert acc.add_phase(complex(w), log_abs=1.0) is True
+    # Probe 1: NaN rejected as omitted
+    assert acc.add_phase(complex(float("nan"), 0.0), log_abs=1.0) is False
+    # Probe 2: singular Pfaffian 0j rejected as omitted (not bin 8)
+    assert acc.add_phase(0j, log_abs=float("-inf")) is False
+    assert acc.add_phase(0j, log_abs=0.0) is False
+    # Probe 3: non-unit modulus 2+0j rejected as omitted
+    assert acc.add_phase(2.0 + 0.0j, log_abs=1.0) is False
+    # Probe 4: non-finite log_abs rejected even with unit phase
+    assert acc.add_phase(1.0 + 0.0j, log_abs=float("-inf")) is False
     rec = acc.to_record(N=5, start="test", chain="c0", block_id=0)
     assert sum(rec["counts"]) == 50
-    assert rec["omitted_mass_count"] == 1
+    assert rec["omitted_mass_count"] == 5
     assert abs(sum(rec["re_phase_sums"]) - sum(w.real for w in phases)) < 1e-12
     assert abs(sum(rec["im_phase_sums"]) - sum(w.imag for w in phases)) < 1e-12
+    assert rec["phase_convention"] == "anchored_irrep_su2_gamma10_iI16_branch_cut_minus_pi"
+    assert rec["omitted_mass_scope"] == "finite_sample_count_only_not_population_bound"
+
+    # Probe 5: circular branch cut +pi canonicalized to -pi -> BOTH map to bin 0
+    acc_cut = D5PhaseBinAccumulator(n_bins=16)
+    assert acc_cut.add_phase(complex(-1.0, +0.0), log_abs=0.0) is True
+    assert acc_cut.add_phase(complex(-1.0, -0.0), log_abs=0.0) is True
+    rec_cut = acc_cut.to_record(N=5, start="test", chain="cut", block_id=0)
+    assert rec_cut["counts"][0] == 2
+    assert sum(rec_cut["counts"][1:]) == 0
+    assert rec_cut["omitted_mass_count"] == 0
 
 
 def test_task1_verify_json_exists_and_passes() -> None:

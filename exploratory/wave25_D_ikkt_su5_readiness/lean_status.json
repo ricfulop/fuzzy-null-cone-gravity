@@ -1,0 +1,71 @@
+{
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "file": "Wave25D1Direct.lean",
+  "pure_init_only": true,
+  "exit_code": 0,
+  "warnings": 0,
+  "sorry_count": 0,
+  "theorem_count": 15,
+  "axioms_used": [
+    "Quot.sound",
+    "propext"
+  ],
+  "unexpected_axioms": [],
+  "axioms_by_theorem": {
+    "Wave25D1Direct.adjoint_dims": [],
+    "Wave25D1Direct.pfaffian_dims": [],
+    "Wave25D1Direct.ward_scaling_general": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave25D1Direct.ward_targets_exact": [],
+    "Wave25D1Direct.gamma_shape_divisibility": [],
+    "Wave25D1Direct.real_sign_rank_boundary": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave25D1Direct.half_pf_dim_even": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave25D1Direct.su5_dense_cubic_ratio": [],
+    "Wave25D1Direct.naive_cubic_underestimates_dense": [],
+    "Wave25D1Direct.su6_over_su5_dense_cubic": [],
+    "Wave25D1Direct.nickel_control65_exact_and_buggy_separated": [],
+    "Wave25D1Direct.pumice_d5_unit_modulus_gate": [],
+    "Wave25D1Direct.erratum68_mem_guard_clearance": [],
+    "Wave25D1Direct.verdict_kernel_fail_dominates": [
+      "propext"
+    ],
+    "Wave25D1Direct.verdict_all_pass_and_mixing_flip": []
+  },
+  "live_mutations": [
+    {
+      "id": "M1_wrong_su5_ward_target",
+      "exit_code": 1,
+      "killed_as_expected": true
+    },
+    {
+      "id": "M2_wrong_real_sign_boundary",
+      "exit_code": 1,
+      "killed_as_expected": true
+    },
+    {
+      "id": "M3_wrong_dense_cubic_factor",
+      "exit_code": 1,
+      "killed_as_expected": true
+    },
+    {
+      "id": "M4_wrong_nickel_conjugation_equality",
+      "exit_code": 1,
+      "killed_as_expected": true
+    },
+    {
+      "id": "M5_allow_zero_unit_modulus",
+      "exit_code": 1,
+      "killed_as_expected": true
+    }
+  ],
+  "all_mutations_killed": true,
+  "passed": true
+}

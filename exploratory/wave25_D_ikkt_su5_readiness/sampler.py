@@ -120,7 +120,7 @@ def run_hmc_chain(
 
         # Measure PRE-REFRESH observables (so Ward 4<S_B> is never mechanically enforced by radial refresh)
         obs = ker.compute_observables(x)
-        _, w = ker.fermion_logabs_and_unit_phase(x, engine="parlett_reid")
+        log_pf, w = ker.fermion_logabs_and_unit_phase(x, engine="parlett_reid")
 
         for k in OBS_KEYS:
             obs_buf[k].append(obs[k])
@@ -130,7 +130,7 @@ def run_hmc_chain(
         # Feed synchronized D4 (@nickel) and D5 (@pumice) accumulators
         X_mats = ker.coords_to_matrices(x)
         cur_d4.add_matrix_config(w, X_mats)
-        cur_d5.add_phase(w)
+        cur_d5.add_phase(w, log_abs=log_pf)
 
         if cur_d4.count >= export_block_size:
             d4_blocks.append(cur_d4.to_record(N=N, start=start_kind, chain=chain_name, block_id=block_id))
