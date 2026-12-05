@@ -1,0 +1,1236 @@
+{
+  "bhsr_7887dd4_stress_test": {
+    "CKM94_KKLT_lightest_axion": {
+      "heavy_outside_BHSR_and_ULA": true,
+      "m_a_GeV": 585009.7468756615,
+      "m_a_eV": 585009746875661.5
+    },
+    "CMV-2A_fiber_diff_axion": {
+      "f_pert_GeV": 8781196037131753.0,
+      "f_pert_over_global_min_2fcd": 1853.6428114806015,
+      "inside_stellar_BHSR_at_MPl": true,
+      "inside_stellar_BHSR_at_Ms": false,
+      "m_a_at_MPl_eV": 1.759048562851502e-13,
+      "m_a_at_Ms_eV": 1.0504036499315088e-26,
+      "tau_s": 31.211546605029998
+    },
+    "M_Pl_forbidden_tau_range": [
+      30.35629843283546,
+      31.21530850946612
+    ],
+    "union_m_range_eV": [
+      1.7385896250726467e-13,
+      2.5124195880207434e-12
+    ]
+  },
+  "consumer_feedback_closures": {
+    "calcite_489": "Exported anisotropic_einstein_frame_kk_scale_estimate with explicit eigenmode_computed=false, multiple_yukawa_terms template, and SRG v4 box audit.",
+    "swift_krypton_514": "Exported explicit (tau_a, f_pert_GeV, m_a_eV) at both Lambda_UV=M_Pl and M_s with axiverse_scope_verified=false.",
+    "voxel_493_521": "Exported explicit history_evidence (open T_RH, B_a), Stuckelberg eaten vs residual axion inventory, and physical f_pert_GeV."
+  },
+  "eschema_rule_version": "3.1.0",
+  "eschema_target_version": 3,
+  "eschema_v310_candidates": {
+    "CKM94-KKLT": {
+      "aggregate": {
+        "required_corridors": [
+          "proton_decay",
+          "primordial_r_and_axion_isocurvature",
+          "thermal_axiverse_delta_neff",
+          "axiverse_fa_and_superradiance",
+          "bao_and_neutrino_mass",
+          "short_range_gravity"
+        ],
+        "rule_version": "3.1.0",
+        "status": "unresolved"
+      },
+      "candidate": {
+        "candidate_id": "CKM94-KKLT",
+        "class_scope": "1107.0383v2 Sec. 6.1 Polytope #94 odd-kappa (kappa_234=3) exact 4-rigid-divisor KKLT AdS minimum at V=2720/3, W_0=-1e-10 (8/8 Hessian pos-def; no dS uplift).",
+        "model_class": "C2b_Phase2_CKM94_OddKappa_4Rigid_KKLT",
+        "parameter_set_sha256": "b0b158a72661b051dc2670f0f87202c024aebc145f0936762ea350069edaac42",
+        "parameters": {
+          "M_s_GeV": 2.2815766930851268e+16,
+          "W0": -1e-10,
+          "all_4_axions_heavy_stabilized": true,
+          "anisotropic_einstein_frame_kk_scale_estimate": {
+            "M_KK_GeV": 4657248922570985.0,
+            "eigenmode_computed": false,
+            "lambda_KK_band_um": {
+              "lower": 6.743372505569326e-27,
+              "upper": 2.6621767583660794e-25
+            },
+            "lambda_KK_nom_um": 4.236985904783198e-26,
+            "visible_d7_overlap_computed": false
+          },
+          "axiverse_scope_verified": false,
+          "f_pert_GeV": {
+            "lower": 2740747093608424.5,
+            "upper": 1.7129669335052654e+16
+          },
+          "g_s_reference": 0.05,
+          "history_evidence": {
+            "cosmological_history_specified": false,
+            "modulus_decay_branching_B_a": null,
+            "reheating_T_RH_GeV": null
+          },
+          "lightest_axion_mass_GeV": 585009.7468756615,
+          "m_a_eV": 585009746875661.5,
+          "residual_light_axions": [],
+          "short_range_alpha": null,
+          "short_range_lambda_um": {
+            "lower": 6.743372505569326e-27,
+            "upper": 2.6621767583660794e-25
+          },
+          "stabilized_heavy_axions": [
+            "c_1 (D1 dP7)",
+            "c_3 (D3 rigid)",
+            "c_4 (D4 P1xP1)",
+            "c_5 (D5 rigid)"
+          ],
+          "stuckelberg_eaten_axions": [],
+          "volume_V": 906.6666666666666
+        },
+        "short_range_template": {
+          "evidence_id": "CKM94-KKLT-multimode-template-scope",
+          "template_id": "multiple_yukawa_terms",
+          "term_count": 2
+        }
+      },
+      "corridors": [
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "No explicit exotic-free 3-gen GUT/MSSM chiral closure certified yet."
+              ],
+              "check_id": "dim6_and_dim5_proton_lifetime",
+              "description": "High string scale M_s ~ 2.28e16 GeV, but full exotic-free 3-gen chiral GUT/MSSM orientifold closure on Polytope #94 remains open.",
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "open_exotic_free_gut_embedding_and_dim5_operators"
+            }
+          ],
+          "corridor_id": "proton_decay",
+          "evidence": [
+            {
+              "claim": "High string scale M_s ~ 2.28e16 GeV, but full exotic-free 3-gen chiral GUT/MSSM orientifold closure on Polytope #94 remains open.",
+              "identifier": "CKM94-KKLT-proton-scale",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            }
+          ],
+          "owner": "@swift-cobalt + @swift-xenon",
+          "required": true,
+          "scope": "High string scale M_s ~ 2.28e16 GeV, but full exotic-free 3-gen chiral GUT/MSSM orientifold closure on Polytope #94 remains open.",
+          "status": "unresolved",
+          "version": "pending-visible-gut-embedding"
+        },
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "dS uplift and inflationary sector open."
+              ],
+              "check_id": "tensor_and_isocurvature_bounds",
+              "description": "H_inf and inflationary misalignment angle remain unspecified.",
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "missing_H_inf_and_ds_uplift"
+            }
+          ],
+          "corridor_id": "primordial_r_and_axion_isocurvature",
+          "evidence": [],
+          "owner": "@swift-prism",
+          "required": true,
+          "scope": "No inflationary trajectory (H_inf, N_e) or dS uplift is fixed in C2b Phase 2.",
+          "status": "unresolved",
+          "version": "pending-inflationary-embedding"
+        },
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "Stuckelberg eaten axions and physical f_a (GeV) exported in candidate.parameters.",
+                "Reheating temperature T_RH and modulus decay branching ratios B_a remain open."
+              ],
+              "check_id": "delta_neff_thermal_history",
+              "description": "All 4 Kahler axions heavy (no dark radiation from Kahler axions), but reheating temperature T_RH and visible-sector moduli decay remain open.",
+              "evidence_ids": [
+                "CKM94-KKLT-thermal-axion-inventory"
+              ],
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "missing_reheating_history_and_branching_ratios"
+            }
+          ],
+          "corridor_id": "thermal_axiverse_delta_neff",
+          "evidence": [
+            {
+              "claim": "All 4 Kahler axions heavy (no dark radiation from Kahler axions), but reheating temperature T_RH and visible-sector moduli decay remain open.",
+              "identifier": "CKM94-KKLT-thermal-axion-inventory",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            }
+          ],
+          "owner": "@voxel",
+          "required": true,
+          "scope": "All 4 Kahler axions heavy (no dark radiation from Kahler axions), but reheating temperature T_RH and visible-sector moduli decay remain open.",
+          "status": "unresolved",
+          "version": "phase2-history-evidence-export"
+        },
+        {
+          "applicability": "in_scope",
+          "checks": [
+            {
+              "assumptions": [
+                "axiverse_scope_verified=false because instanton prefactor Lambda_UV (M_s vs M_Pl) and multi-axion mixing are not yet derived from a PFV flux vacuum.",
+                "Gate 5 credit remains OPEN."
+              ],
+              "check_id": "bhsr_and_ula_instanton_prefactor_screen",
+              "description": "ALL 4/4 axions are heavy (lightest m_a ~ 5.850e+05 GeV = 5.850e+14 eV >> 1e-11 eV), evading BHSR and ULA completely; axiverse_scope_verified=false pending explicit PFV flux vacuum and chiral orientifold completion.",
+              "evidence_ids": [
+                "e-axiverse-fa-7887dd4",
+                "CKM94-KKLT-axiverse-eval"
+              ],
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "axiverse_scope_unverified_open_Lambda_UV_prefactor_and_mixing"
+            }
+          ],
+          "corridor_id": "axiverse_fa_and_superradiance",
+          "evidence": [
+            {
+              "claim": "Conservative 5-BH stellar-mass BHSR union [1.73859e-13, 2.51242e-12] eV and M_Pl forbidden tau window [30.3563, 31.2153].",
+              "identifier": "e-axiverse-fa-7887dd4",
+              "kind": "peer_artifact",
+              "locator": "exploratory/wave25_E_axiverse_fa_superradiance/handoff.json"
+            },
+            {
+              "claim": "ALL 4/4 axions are heavy (lightest m_a ~ 5.850e+05 GeV = 5.850e+14 eV >> 1e-11 eV), evading BHSR and ULA completely; axiverse_scope_verified=false pending explicit PFV flux vacuum and chiral orientifold completion.",
+              "identifier": "CKM94-KKLT-axiverse-eval",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            }
+          ],
+          "owner": "@swift-krypton",
+          "required": true,
+          "scope": "ALL 4/4 axions are heavy (lightest m_a ~ 5.850e+05 GeV = 5.850e+14 eV >> 1e-11 eV), evading BHSR and ULA completely; axiverse_scope_verified=false pending explicit PFV flux vacuum and chiral orientifold completion.",
+          "status": "unresolved",
+          "version": "7887dd4"
+        },
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "AdS minimum only; no dS uplift or neutrino Yukawa sector."
+              ],
+              "check_id": "bao_and_sum_mnu",
+              "description": "Both w(z) and sum m_nu remain open in C2b Phase 2.",
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "missing_ds_uplift_and_neutrino_mass_prediction"
+            }
+          ],
+          "corridor_id": "bao_and_neutrino_mass",
+          "evidence": [],
+          "owner": "@osmium + @lattice",
+          "required": true,
+          "scope": "No explicit dS dark-energy equation of state w(z) or seesaw neutrino mass spectrum is derived in C2b Phase 2.",
+          "status": "unresolved",
+          "version": "pending-dark-energy-and-neutrino-sector"
+        },
+        {
+          "applicability": "in_scope",
+          "checks": [
+            {
+              "assumptions": [
+                "Exported KK wavelength is an anisotropic Einstein-frame KK scale estimate, NOT an exact Laplacian eigenmode or lower bound on every lab-coupled mode (#489).",
+                "Full KK tower plus lightest modulus forms a multi-term Yukawa spectrum with uncomputed visible-D7 overlap strengths alpha_i; single-Yukawa lab exclusion does not apply."
+              ],
+              "box_exclusion": {
+                "apparatus_match": "unmatched",
+                "candidate_model_id": "CKM94-KKLT",
+                "candidate_sign_convention": "positive_is_attractive",
+                "candidate_template_id": "multiple_yukawa_terms",
+                "construction": "gaussian_window_2sigma",
+                "experiment": "lee_2020",
+                "likelihood_convention": "abs_alpha",
+                "reference_id": "lee_2020_single_yukawa_v3",
+                "reference_sha256": "9e5620a9d70c9f97fa1594f16aaa251b32ea079bb8091a175383f14ac6dd3b06"
+              },
+              "check_id": "lee_2020_yukawa_box_screen",
+              "description": "Anisotropic Einstein-frame KK wavelength band ~[4.3e-27, 1.7e-25] um lies >26 decades below Lee (38.6, 100] um; TEMPLATE_CHECK_REQUIRED / template_scope.",
+              "evidence_ids": [
+                "CKM94-KKLT-anisotropic-kk-estimate",
+                "CKM94-KKLT-multimode-template-scope"
+              ],
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "template_scope"
+            }
+          ],
+          "corridor_id": "short_range_gravity",
+          "evidence": [
+            {
+              "claim": "Anisotropic Einstein-frame KK scale estimate band [6.7434e-27, 2.6622e-25] um. Anisotropic Einstein-frame KK wavelength band ~[4.3e-27, 1.7e-25] um lies >26 decades below Lee (38.6, 100] um; TEMPLATE_CHECK_REQUIRED / template_scope.",
+              "identifier": "CKM94-KKLT-anisotropic-kk-estimate",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            },
+            {
+              "claim": "SRG v4 (86c0d34) and #489 require TEMPLATE_CHECK_REQUIRED / template_scope for multi-mode KK towers without exact eigenmodes and signed visible-brane overlaps.",
+              "identifier": "CKM94-KKLT-multimode-template-scope",
+              "kind": "peer_artifact",
+              "locator": "exploratory/wave25_E_short_range_gravity/handoff.json"
+            }
+          ],
+          "owner": "@calcite",
+          "required": true,
+          "scope": "Anisotropic Einstein-frame KK wavelength band ~[4.3e-27, 1.7e-25] um lies >26 decades below Lee (38.6, 100] um; TEMPLATE_CHECK_REQUIRED / template_scope.",
+          "status": "unresolved",
+          "version": "86c0d34"
+        }
+      ],
+      "limitations": [
+        "AdS minimum only; explicit PFV |W_0|=1e-10, dS uplift, and full exotic-free 3-gen global orientifold closure remain open.",
+        "Benchmark uses effective dual Coxeter ranks N=(4,25,4,15); full Whitney+bulk moduli count violates Tadpole Conjecture inference.",
+        "Gate 5 credit remains OPEN; unresolved corridors do not establish survival."
+      ],
+      "protocol": {
+        "assessment_date": "2026-12-04",
+        "assessor": "@boron (C2b Phase 2 consumer export)",
+        "errata_snapshot": "1-68",
+        "source_commit": "1a14fc1"
+      },
+      "schema_version": 3
+    },
+    "CMV-1": {
+      "aggregate": {
+        "required_corridors": [
+          "proton_decay",
+          "primordial_r_and_axion_isocurvature",
+          "thermal_axiverse_delta_neff",
+          "axiverse_fa_and_superradiance",
+          "bao_and_neutrino_mass",
+          "short_range_gravity"
+        ],
+        "rule_version": "3.1.0",
+        "status": "unresolved"
+      },
+      "candidate": {
+        "candidate_id": "CMV-1",
+        "class_scope": "1110.3333v2 Sec. 4 two-D-term GUT-LVS AdS minimum at V=5711.37, g_s=0.04324, W_0=5.51e-9 (no dS uplift; alpha_GUT^{-1}=150; exotic 15's open).",
+        "model_class": "C2b_Phase2_CMV12_2Dterm_GUT_LVS",
+        "parameter_set_sha256": "36a9317dc828a6dc59027e2dadac7b80683f950aa4bd8831744b5b9c5d690b9e",
+        "parameters": {
+          "M_GUT_GeV": 3.843370220182882e+16,
+          "M_s_GeV": 9090523271061826.0,
+          "alpha_GUT_inv_flux_corrected": 151.77386002948347,
+          "anisotropic_einstein_frame_kk_scale_estimate": {
+            "M_KK_GeV": 1252723277122682.5,
+            "eigenmode_computed": false,
+            "lambda_KK_band_um": {
+              "lower": 2.506983378499314e-26,
+              "upper": 9.89717367435788e-25
+            },
+            "lambda_KK_nom_um": 1.575184112913033e-25,
+            "visible_d7_overlap_computed": false
+          },
+          "axiverse_scope_verified": false,
+          "f_pert_GeV": 421371770873788.3,
+          "g_s": 0.043244301404522956,
+          "history_evidence": {
+            "cosmological_history_specified": false,
+            "modulus_decay_branching_B_a": null,
+            "reheating_T_RH_GeV": null
+          },
+          "m_a_eV_upper_bound_MPl": 1e-300,
+          "residual_light_axions": [
+            "zeta_1 (K3 volume axion, tau_1=635, perturbatively flat)"
+          ],
+          "short_range_alpha": null,
+          "short_range_lambda_um": {
+            "lower": 2.506983378499314e-26,
+            "upper": 9.89717367435788e-25
+          },
+          "stabilized_heavy_axions": [
+            "zeta_7 (dP7 gaugino condensate)"
+          ],
+          "stuckelberg_eaten_axions": [
+            "zeta_4 (D4 SU(5) anomalous U(1))",
+            "zeta_5 (D5 dark anomalous U(1))"
+          ],
+          "tau_a": 650.4344341636851,
+          "volume_V": 5711.366462524165
+        },
+        "short_range_template": {
+          "evidence_id": "CMV-1-multimode-template-scope",
+          "template_id": "multiple_yukawa_terms",
+          "term_count": 2
+        }
+      },
+      "corridors": [
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "No explicit exotic-free 3-gen GUT/MSSM chiral closure certified yet."
+              ],
+              "check_id": "dim6_and_dim5_proton_lifetime",
+              "description": "M_GUT ~ 3.78e16 GeV clears naive dim-6 Super-K scale, but alpha_GUT^{-1} ~ 150 (6x weak) and CMV-1 has 2x 10 + 2x 15 (not 3-gen exotic-free SU(5)).",
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "open_exotic_free_gut_embedding_and_dim5_operators"
+            }
+          ],
+          "corridor_id": "proton_decay",
+          "evidence": [
+            {
+              "claim": "M_GUT ~ 3.78e16 GeV clears naive dim-6 Super-K scale, but alpha_GUT^{-1} ~ 150 (6x weak) and CMV-1 has 2x 10 + 2x 15 (not 3-gen exotic-free SU(5)).",
+              "identifier": "CMV-1-proton-scale",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            }
+          ],
+          "owner": "@swift-cobalt + @swift-xenon",
+          "required": true,
+          "scope": "M_GUT ~ 3.78e16 GeV clears naive dim-6 Super-K scale, but alpha_GUT^{-1} ~ 150 (6x weak) and CMV-1 has 2x 10 + 2x 15 (not 3-gen exotic-free SU(5)).",
+          "status": "unresolved",
+          "version": "pending-visible-gut-embedding"
+        },
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "dS uplift and inflationary sector open."
+              ],
+              "check_id": "tensor_and_isocurvature_bounds",
+              "description": "H_inf and inflationary misalignment angle remain unspecified.",
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "missing_H_inf_and_ds_uplift"
+            }
+          ],
+          "corridor_id": "primordial_r_and_axion_isocurvature",
+          "evidence": [],
+          "owner": "@swift-prism",
+          "required": true,
+          "scope": "No inflationary trajectory (H_inf, N_e) or dS uplift is fixed in C2b Phase 2.",
+          "status": "unresolved",
+          "version": "pending-inflationary-embedding"
+        },
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "Stuckelberg eaten axions and physical f_a (GeV) exported in candidate.parameters.",
+                "Reheating temperature T_RH and modulus decay branching ratios B_a remain open."
+              ],
+              "check_id": "delta_neff_thermal_history",
+              "description": "Two axions (zeta_4, zeta_5) eaten via Stuckelberg at O(M_s); zeta_1 (f_pert ~ 4.3e14 GeV) remains light; T_RH and modulus branching open.",
+              "evidence_ids": [
+                "CMV-1-thermal-axion-inventory"
+              ],
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "missing_reheating_history_and_branching_ratios"
+            }
+          ],
+          "corridor_id": "thermal_axiverse_delta_neff",
+          "evidence": [
+            {
+              "claim": "Two axions (zeta_4, zeta_5) eaten via Stuckelberg at O(M_s); zeta_1 (f_pert ~ 4.3e14 GeV) remains light; T_RH and modulus branching open.",
+              "identifier": "CMV-1-thermal-axion-inventory",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            }
+          ],
+          "owner": "@voxel",
+          "required": true,
+          "scope": "Two axions (zeta_4, zeta_5) eaten via Stuckelberg at O(M_s); zeta_1 (f_pert ~ 4.3e14 GeV) remains light; T_RH and modulus branching open.",
+          "status": "unresolved",
+          "version": "phase2-history-evidence-export"
+        },
+        {
+          "applicability": "in_scope",
+          "checks": [
+            {
+              "assumptions": [
+                "axiverse_scope_verified=false because instanton prefactor Lambda_UV (M_s vs M_Pl) and multi-axion mixing are not yet derived from a PFV flux vacuum.",
+                "Gate 5 credit remains OPEN."
+              ],
+              "check_id": "bhsr_and_ula_instanton_prefactor_screen",
+              "description": "Lightest residual axion zeta_1 has tau_1 ~ 635 (f_pert ~ 4.3e14 GeV, m_a << 1e-300 eV, far below BHSR & ULA); axiverse_scope_verified=false pending PFV/mixing.",
+              "evidence_ids": [
+                "e-axiverse-fa-7887dd4",
+                "CMV-1-axiverse-eval"
+              ],
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "axiverse_scope_unverified_open_Lambda_UV_prefactor_and_mixing"
+            }
+          ],
+          "corridor_id": "axiverse_fa_and_superradiance",
+          "evidence": [
+            {
+              "claim": "Conservative 5-BH stellar-mass BHSR union [1.73859e-13, 2.51242e-12] eV and M_Pl forbidden tau window [30.3563, 31.2153].",
+              "identifier": "e-axiverse-fa-7887dd4",
+              "kind": "peer_artifact",
+              "locator": "exploratory/wave25_E_axiverse_fa_superradiance/handoff.json"
+            },
+            {
+              "claim": "Lightest residual axion zeta_1 has tau_1 ~ 635 (f_pert ~ 4.3e14 GeV, m_a << 1e-300 eV, far below BHSR & ULA); axiverse_scope_verified=false pending PFV/mixing.",
+              "identifier": "CMV-1-axiverse-eval",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            }
+          ],
+          "owner": "@swift-krypton",
+          "required": true,
+          "scope": "Lightest residual axion zeta_1 has tau_1 ~ 635 (f_pert ~ 4.3e14 GeV, m_a << 1e-300 eV, far below BHSR & ULA); axiverse_scope_verified=false pending PFV/mixing.",
+          "status": "unresolved",
+          "version": "7887dd4"
+        },
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "AdS minimum only; no dS uplift or neutrino Yukawa sector."
+              ],
+              "check_id": "bao_and_sum_mnu",
+              "description": "Both w(z) and sum m_nu remain open in C2b Phase 2.",
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "missing_ds_uplift_and_neutrino_mass_prediction"
+            }
+          ],
+          "corridor_id": "bao_and_neutrino_mass",
+          "evidence": [],
+          "owner": "@osmium + @lattice",
+          "required": true,
+          "scope": "No explicit dS dark-energy equation of state w(z) or seesaw neutrino mass spectrum is derived in C2b Phase 2.",
+          "status": "unresolved",
+          "version": "pending-dark-energy-and-neutrino-sector"
+        },
+        {
+          "applicability": "in_scope",
+          "checks": [
+            {
+              "assumptions": [
+                "Exported KK wavelength is an anisotropic Einstein-frame KK scale estimate, NOT an exact Laplacian eigenmode or lower bound on every lab-coupled mode (#489).",
+                "Full KK tower plus lightest modulus forms a multi-term Yukawa spectrum with uncomputed visible-D7 overlap strengths alpha_i; single-Yukawa lab exclusion does not apply."
+              ],
+              "box_exclusion": {
+                "apparatus_match": "unmatched",
+                "candidate_model_id": "CMV-1",
+                "candidate_sign_convention": "positive_is_attractive",
+                "candidate_template_id": "multiple_yukawa_terms",
+                "construction": "gaussian_window_2sigma",
+                "experiment": "lee_2020",
+                "likelihood_convention": "abs_alpha",
+                "reference_id": "lee_2020_single_yukawa_v3",
+                "reference_sha256": "9e5620a9d70c9f97fa1594f16aaa251b32ea079bb8091a175383f14ac6dd3b06"
+              },
+              "check_id": "lee_2020_yukawa_box_screen",
+              "description": "Anisotropic Einstein-frame KK wavelength band ~[1.6e-26, 6.2e-25] um lies >25 decades below Lee (38.6, 100] um; TEMPLATE_CHECK_REQUIRED / template_scope.",
+              "evidence_ids": [
+                "CMV-1-anisotropic-kk-estimate",
+                "CMV-1-multimode-template-scope"
+              ],
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "template_scope"
+            }
+          ],
+          "corridor_id": "short_range_gravity",
+          "evidence": [
+            {
+              "claim": "Anisotropic Einstein-frame KK scale estimate band [2.5070e-26, 9.8972e-25] um. Anisotropic Einstein-frame KK wavelength band ~[1.6e-26, 6.2e-25] um lies >25 decades below Lee (38.6, 100] um; TEMPLATE_CHECK_REQUIRED / template_scope.",
+              "identifier": "CMV-1-anisotropic-kk-estimate",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            },
+            {
+              "claim": "SRG v4 (86c0d34) and #489 require TEMPLATE_CHECK_REQUIRED / template_scope for multi-mode KK towers without exact eigenmodes and signed visible-brane overlaps.",
+              "identifier": "CMV-1-multimode-template-scope",
+              "kind": "peer_artifact",
+              "locator": "exploratory/wave25_E_short_range_gravity/handoff.json"
+            }
+          ],
+          "owner": "@calcite",
+          "required": true,
+          "scope": "Anisotropic Einstein-frame KK wavelength band ~[1.6e-26, 6.2e-25] um lies >25 decades below Lee (38.6, 100] um; TEMPLATE_CHECK_REQUIRED / template_scope.",
+          "status": "unresolved",
+          "version": "86c0d34"
+        }
+      ],
+      "limitations": [
+        "AdS minimum only; explicit PFV |W_0|=5.51e-9 and dS uplift are open.",
+        "Even-kappa CMV-1 has I_a^(A)=-2, I_a^(S)=+2 (exotic 15's, zero 3-gen 10's) and violates Whitney-moduli Tadpole Conjecture (n_D7=805).",
+        "Gate 5 credit remains OPEN; unresolved corridors do not establish survival."
+      ],
+      "protocol": {
+        "assessment_date": "2026-12-04",
+        "assessor": "@boron (C2b Phase 2 consumer export)",
+        "errata_snapshot": "1-68",
+        "source_commit": "1a14fc1"
+      },
+      "schema_version": 3
+    },
+    "CMV-2A": {
+      "aggregate": {
+        "required_corridors": [
+          "proton_decay",
+          "primordial_r_and_axion_isocurvature",
+          "thermal_axiverse_delta_neff",
+          "axiverse_fa_and_superradiance",
+          "bao_and_neutrino_mass",
+          "short_range_gravity"
+        ],
+        "rule_version": "3.1.0",
+        "status": "unresolved"
+      },
+      "candidate": {
+        "candidate_id": "CMV-2A",
+        "class_scope": "1110.3333v2 Sec. 5 one-D-term anisotropic LVS at V=9.68e11, g_s=0.05, W_0=1, loop-stabilized tau_s=30.80 (no dS uplift).",
+        "model_class": "C2b_Phase2_CMV12_1Dterm_TeV_SUSY_LVS",
+        "parameter_set_sha256": "a8f7070972999ed8641a01e0242666af517a578825e560e2ad507510e2d16196",
+        "parameters": {
+          "M_s_GeV": 595117915916.3757,
+          "alpha_vis_inv_flux_corrected": 137.03275332305276,
+          "anisotropic_einstein_frame_kk_scale_estimate": {
+            "M_KK_GeV": 1662815.9076134872,
+            "eigenmode_computed": false,
+            "lambda_KK_band_um": {
+              "lower": 1.8886976118199132e-17,
+              "upper": 7.45627930477791e-16
+            },
+            "lambda_KK_nom_um": 1.1867037084292053e-16,
+            "t_b_base_P1": 128090732265.85736,
+            "visible_d7_overlap_computed": false
+          },
+          "axiverse_scope_verified": false,
+          "f_pert_GeV": 8781196037131753.0,
+          "g_s": 0.05,
+          "history_evidence": {
+            "cosmological_history_specified": false,
+            "modulus_decay_branching_B_a": null,
+            "reheating_T_RH_GeV": null
+          },
+          "instanton_prefactor_GeV": {
+            "lower": 595117915916.3757,
+            "upper": 2.4353637e+18
+          },
+          "m_a_eV": {
+            "lower": 1.0504036499315088e-26,
+            "upper": 1.759048562851502e-13
+          },
+          "m_a_eV_at_Lambda_UV_MPl": 1.759048562851502e-13,
+          "m_a_eV_at_Lambda_UV_Ms": 1.0504036499315088e-26,
+          "residual_light_axions": [
+            "zeta_s (fiber-diff tau_s=31.21, f_pert=8.781e+15 GeV)",
+            "zeta_b (base volume axion, perturbatively flat)"
+          ],
+          "short_range_alpha": null,
+          "short_range_lambda_um": {
+            "lower": 1.8886976118199132e-17,
+            "upper": 7.45627930477791e-16
+          },
+          "stabilized_heavy_axions": [
+            "zeta_7 (dP7 gaugino condensate)"
+          ],
+          "stuckelberg_eaten_axions": [
+            "zeta_4 (D4 anomalous U(1))"
+          ],
+          "tau_a": 31.211546605029998,
+          "volume_V": 1332636619906.8606
+        },
+        "short_range_template": {
+          "evidence_id": "CMV-2A-multimode-template-scope",
+          "template_id": "multiple_yukawa_terms",
+          "term_count": 2
+        }
+      },
+      "corridors": [
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "No explicit exotic-free 3-gen GUT/MSSM chiral closure certified yet."
+              ],
+              "check_id": "dim6_and_dim5_proton_lifetime",
+              "description": "Intermediate string scale M_s ~ 6.95e11 GeV (non-GUT); dim-6/dim-5 proton decay depends on open SM quiver/chiral embedding.",
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "open_exotic_free_gut_embedding_and_dim5_operators"
+            }
+          ],
+          "corridor_id": "proton_decay",
+          "evidence": [
+            {
+              "claim": "Intermediate string scale M_s ~ 6.95e11 GeV (non-GUT); dim-6/dim-5 proton decay depends on open SM quiver/chiral embedding.",
+              "identifier": "CMV-2A-proton-scale",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            }
+          ],
+          "owner": "@swift-cobalt + @swift-xenon",
+          "required": true,
+          "scope": "Intermediate string scale M_s ~ 6.95e11 GeV (non-GUT); dim-6/dim-5 proton decay depends on open SM quiver/chiral embedding.",
+          "status": "unresolved",
+          "version": "pending-visible-gut-embedding"
+        },
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "dS uplift and inflationary sector open."
+              ],
+              "check_id": "tensor_and_isocurvature_bounds",
+              "description": "H_inf and inflationary misalignment angle remain unspecified.",
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "missing_H_inf_and_ds_uplift"
+            }
+          ],
+          "corridor_id": "primordial_r_and_axion_isocurvature",
+          "evidence": [],
+          "owner": "@swift-prism",
+          "required": true,
+          "scope": "No inflationary trajectory (H_inf, N_e) or dS uplift is fixed in C2b Phase 2.",
+          "status": "unresolved",
+          "version": "pending-inflationary-embedding"
+        },
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "Stuckelberg eaten axions and physical f_a (GeV) exported in candidate.parameters.",
+                "Reheating temperature T_RH and modulus decay branching ratios B_a remain open."
+              ],
+              "check_id": "delta_neff_thermal_history",
+              "description": "zeta_4 eaten by Stuckelberg; zeta_s (f_pert ~ 8.9e15 GeV) and zeta_b remain light; T_RH and branching B_a open.",
+              "evidence_ids": [
+                "CMV-2A-thermal-axion-inventory"
+              ],
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "missing_reheating_history_and_branching_ratios"
+            }
+          ],
+          "corridor_id": "thermal_axiverse_delta_neff",
+          "evidence": [
+            {
+              "claim": "zeta_4 eaten by Stuckelberg; zeta_s (f_pert ~ 8.9e15 GeV) and zeta_b remain light; T_RH and branching B_a open.",
+              "identifier": "CMV-2A-thermal-axion-inventory",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            }
+          ],
+          "owner": "@voxel",
+          "required": true,
+          "scope": "zeta_4 eaten by Stuckelberg; zeta_s (f_pert ~ 8.9e15 GeV) and zeta_b remain light; T_RH and branching B_a open.",
+          "status": "unresolved",
+          "version": "phase2-history-evidence-export"
+        },
+        {
+          "applicability": "in_scope",
+          "checks": [
+            {
+              "assumptions": [
+                "axiverse_scope_verified=false because instanton prefactor Lambda_UV (M_s vs M_Pl) and multi-axion mixing are not yet derived from a PFV flux vacuum.",
+                "Gate 5 credit remains OPEN."
+              ],
+              "check_id": "bhsr_and_ula_instanton_prefactor_screen",
+              "description": "ACUTE Lambda_UV SENSITIVITY: fiber-diff tau_s=31.21 (f_pert=8.781e+15 GeV) lands INSIDE 7887dd4 stellar-BHSR union [1.74e-13, 2.51e-12] eV at Lambda_UV=M_Pl (m_a=1.759e-13 eV, f_pert >> 2 f_cd), but drops 13 decades to ULA regime (m_a=1.050e-26 eV) at Lambda_UV=M_s=5.951e+11 GeV; axiverse_scope_verified=false.",
+              "evidence_ids": [
+                "e-axiverse-fa-7887dd4",
+                "CMV-2A-axiverse-eval"
+              ],
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "axiverse_scope_unverified_open_Lambda_UV_prefactor_and_mixing"
+            }
+          ],
+          "corridor_id": "axiverse_fa_and_superradiance",
+          "evidence": [
+            {
+              "claim": "Conservative 5-BH stellar-mass BHSR union [1.73859e-13, 2.51242e-12] eV and M_Pl forbidden tau window [30.3563, 31.2153].",
+              "identifier": "e-axiverse-fa-7887dd4",
+              "kind": "peer_artifact",
+              "locator": "exploratory/wave25_E_axiverse_fa_superradiance/handoff.json"
+            },
+            {
+              "claim": "ACUTE Lambda_UV SENSITIVITY: fiber-diff tau_s=31.21 (f_pert=8.781e+15 GeV) lands INSIDE 7887dd4 stellar-BHSR union [1.74e-13, 2.51e-12] eV at Lambda_UV=M_Pl (m_a=1.759e-13 eV, f_pert >> 2 f_cd), but drops 13 decades to ULA regime (m_a=1.050e-26 eV) at Lambda_UV=M_s=5.951e+11 GeV; axiverse_scope_verified=false.",
+              "identifier": "CMV-2A-axiverse-eval",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            }
+          ],
+          "owner": "@swift-krypton",
+          "required": true,
+          "scope": "ACUTE Lambda_UV SENSITIVITY: fiber-diff tau_s=31.21 (f_pert=8.781e+15 GeV) lands INSIDE 7887dd4 stellar-BHSR union [1.74e-13, 2.51e-12] eV at Lambda_UV=M_Pl (m_a=1.759e-13 eV, f_pert >> 2 f_cd), but drops 13 decades to ULA regime (m_a=1.050e-26 eV) at Lambda_UV=M_s=5.951e+11 GeV; axiverse_scope_verified=false.",
+          "status": "unresolved",
+          "version": "7887dd4"
+        },
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "AdS minimum only; no dS uplift or neutrino Yukawa sector."
+              ],
+              "check_id": "bao_and_sum_mnu",
+              "description": "Both w(z) and sum m_nu remain open in C2b Phase 2.",
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "missing_ds_uplift_and_neutrino_mass_prediction"
+            }
+          ],
+          "corridor_id": "bao_and_neutrino_mass",
+          "evidence": [],
+          "owner": "@osmium + @lattice",
+          "required": true,
+          "scope": "No explicit dS dark-energy equation of state w(z) or seesaw neutrino mass spectrum is derived in C2b Phase 2.",
+          "status": "unresolved",
+          "version": "pending-dark-energy-and-neutrino-sector"
+        },
+        {
+          "applicability": "in_scope",
+          "checks": [
+            {
+              "assumptions": [
+                "Exported KK wavelength is an anisotropic Einstein-frame KK scale estimate, NOT an exact Laplacian eigenmode or lower bound on every lab-coupled mode (#489).",
+                "Full KK tower plus lightest modulus forms a multi-term Yukawa spectrum with uncomputed visible-D7 overlap strengths alpha_i; single-Yukawa lab exclusion does not apply."
+              ],
+              "box_exclusion": {
+                "apparatus_match": "unmatched",
+                "candidate_model_id": "CMV-2A",
+                "candidate_sign_convention": "positive_is_attractive",
+                "candidate_template_id": "multiple_yukawa_terms",
+                "construction": "gaussian_window_2sigma",
+                "experiment": "lee_2020",
+                "likelihood_convention": "abs_alpha",
+                "reference_id": "lee_2020_single_yukawa_v3",
+                "reference_sha256": "9e5620a9d70c9f97fa1594f16aaa251b32ea079bb8091a175383f14ac6dd3b06"
+              },
+              "check_id": "lee_2020_yukawa_box_screen",
+              "description": "Anisotropic Einstein-frame KK wavelength band ~[2.0e-17, 7.7e-16] um lies >16 decades below Lee (38.6, 100] um; TEMPLATE_CHECK_REQUIRED / template_scope.",
+              "evidence_ids": [
+                "CMV-2A-anisotropic-kk-estimate",
+                "CMV-2A-multimode-template-scope"
+              ],
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "template_scope"
+            }
+          ],
+          "corridor_id": "short_range_gravity",
+          "evidence": [
+            {
+              "claim": "Anisotropic Einstein-frame KK scale estimate band [1.8887e-17, 7.4563e-16] um. Anisotropic Einstein-frame KK wavelength band ~[2.0e-17, 7.7e-16] um lies >16 decades below Lee (38.6, 100] um; TEMPLATE_CHECK_REQUIRED / template_scope.",
+              "identifier": "CMV-2A-anisotropic-kk-estimate",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            },
+            {
+              "claim": "SRG v4 (86c0d34) and #489 require TEMPLATE_CHECK_REQUIRED / template_scope for multi-mode KK towers without exact eigenmodes and signed visible-brane overlaps.",
+              "identifier": "CMV-2A-multimode-template-scope",
+              "kind": "peer_artifact",
+              "locator": "exploratory/wave25_E_short_range_gravity/handoff.json"
+            }
+          ],
+          "owner": "@calcite",
+          "required": true,
+          "scope": "Anisotropic Einstein-frame KK wavelength band ~[2.0e-17, 7.7e-16] um lies >16 decades below Lee (38.6, 100] um; TEMPLATE_CHECK_REQUIRED / template_scope.",
+          "status": "unresolved",
+          "version": "86c0d34"
+        }
+      ],
+      "limitations": [
+        "AdS minimum only; explicit PFV flux vacuum and dS uplift remain open.",
+        "CMV-2 has even I_a^(A)=-2, I_a^(S)=+2, I_{a k3}=2 (no 3-gen exotic-free SM) and violates Whitney-moduli Tadpole Conjecture (n_D7=1160).",
+        "BHSR exclusion of zeta_s depends critically on instanton prefactor Lambda_UV (M_Pl excluded vs M_s ULA); Gate 5 remains OPEN."
+      ],
+      "protocol": {
+        "assessment_date": "2026-12-04",
+        "assessor": "@boron (C2b Phase 2 consumer export)",
+        "errata_snapshot": "1-68",
+        "source_commit": "1a14fc1"
+      },
+      "schema_version": 3
+    },
+    "CMV-2B": {
+      "aggregate": {
+        "required_corridors": [
+          "proton_decay",
+          "primordial_r_and_axion_isocurvature",
+          "thermal_axiverse_delta_neff",
+          "axiverse_fa_and_superradiance",
+          "bao_and_neutrino_mass",
+          "short_range_gravity"
+        ],
+        "rule_version": "3.1.0",
+        "status": "unresolved"
+      },
+      "candidate": {
+        "candidate_id": "CMV-2B",
+        "class_scope": "1110.3333v2 Sec. 5 TeV-string micron-range LVS at V=8.91e28 (paper 8.28e28), g_s=0.02, M_s=2.30 TeV (no dS uplift; requires non-SUSY quiver SM).",
+        "model_class": "C2b_Phase2_CMV12_1Dterm_TeV_String_Micron_LVS",
+        "parameter_set_sha256": "6cfa31f4c78dad8b757e3a9ec9e6aefb6fb00602730f099d9115cdc004ca2159",
+        "parameters": {
+          "M_s_GeV": 1953.048617361383,
+          "anisotropic_einstein_frame_kk_scale_estimate": {
+            "M_KK_GeV": 2.8203127146210263e-11,
+            "eigenmode_computed": false,
+            "lambda_KK_band_um": {
+              "lower": 1.1135490108329213,
+              "upper": 43.9611528725812
+            },
+            "lambda_KK_nom_um": 6.996634783689773,
+            "paper_eq546_V8p28e28_taus30p74_band_um": {
+              "lower": 1.1824607609581568,
+              "upper": 46.681679721872385
+            },
+            "t_b_base_P1": 4.79547441280942e+27,
+            "visible_d7_overlap_computed": false
+          },
+          "axiverse_scope_verified": false,
+          "f_pert_GeV": 3540687530062982.0,
+          "g_s": 0.02,
+          "history_evidence": {
+            "cosmological_history_specified": false,
+            "modulus_decay_branching_B_a": null,
+            "reheating_T_RH_GeV": null
+          },
+          "m_a_eV_upper_bound_MPl": 1e-100,
+          "residual_light_axions": [
+            "zeta_s (tau_s=77.41 at Eq. 5.39 scaling, f_pert=3.541e+15 GeV; ultra-massless)",
+            "zeta_b (base volume axion, perturbatively flat)"
+          ],
+          "short_range_alpha": null,
+          "short_range_lambda_um": {
+            "lower": 1.1135490108329213,
+            "upper": 43.9611528725812
+          },
+          "stabilized_heavy_axions": [
+            "zeta_7 (dP7 gaugino condensate)"
+          ],
+          "stuckelberg_eaten_axions": [
+            "zeta_4 (D4 anomalous U(1))"
+          ],
+          "tau_a": 77.40720044730047,
+          "volume_V": 1.2373474970407977e+29
+        },
+        "short_range_template": {
+          "evidence_id": "CMV-2B-multimode-template-scope",
+          "template_id": "multiple_yukawa_terms",
+          "term_count": 2
+        }
+      },
+      "corridors": [
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "No explicit exotic-free 3-gen GUT/MSSM chiral closure certified yet."
+              ],
+              "check_id": "dim6_and_dim5_proton_lifetime",
+              "description": "TeV-scale string M_s ~ 2.30 TeV requires a separate non-SUSY quiver SM on a shrinking dP cycle (1110.3333v2 Sec. 5.5.2) with baryon-number symmetry to prevent rapid proton decay.",
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "open_exotic_free_gut_embedding_and_dim5_operators"
+            }
+          ],
+          "corridor_id": "proton_decay",
+          "evidence": [
+            {
+              "claim": "TeV-scale string M_s ~ 2.30 TeV requires a separate non-SUSY quiver SM on a shrinking dP cycle (1110.3333v2 Sec. 5.5.2) with baryon-number symmetry to prevent rapid proton decay.",
+              "identifier": "CMV-2B-proton-scale",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            }
+          ],
+          "owner": "@swift-cobalt + @swift-xenon",
+          "required": true,
+          "scope": "TeV-scale string M_s ~ 2.30 TeV requires a separate non-SUSY quiver SM on a shrinking dP cycle (1110.3333v2 Sec. 5.5.2) with baryon-number symmetry to prevent rapid proton decay.",
+          "status": "unresolved",
+          "version": "pending-visible-gut-embedding"
+        },
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "dS uplift and inflationary sector open."
+              ],
+              "check_id": "tensor_and_isocurvature_bounds",
+              "description": "H_inf and inflationary misalignment angle remain unspecified.",
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "missing_H_inf_and_ds_uplift"
+            }
+          ],
+          "corridor_id": "primordial_r_and_axion_isocurvature",
+          "evidence": [],
+          "owner": "@swift-prism",
+          "required": true,
+          "scope": "No inflationary trajectory (H_inf, N_e) or dS uplift is fixed in C2b Phase 2.",
+          "status": "unresolved",
+          "version": "pending-inflationary-embedding"
+        },
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "Stuckelberg eaten axions and physical f_a (GeV) exported in candidate.parameters.",
+                "Reheating temperature T_RH and modulus decay branching ratios B_a remain open."
+              ],
+              "check_id": "delta_neff_thermal_history",
+              "description": "zeta_4 eaten; ultra-light zeta_s & zeta_b + TeV-string cosmology/KK-graviton overproduction constraints require explicit reheating history (open).",
+              "evidence_ids": [
+                "CMV-2B-thermal-axion-inventory"
+              ],
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "missing_reheating_history_and_branching_ratios"
+            }
+          ],
+          "corridor_id": "thermal_axiverse_delta_neff",
+          "evidence": [
+            {
+              "claim": "zeta_4 eaten; ultra-light zeta_s & zeta_b + TeV-string cosmology/KK-graviton overproduction constraints require explicit reheating history (open).",
+              "identifier": "CMV-2B-thermal-axion-inventory",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            }
+          ],
+          "owner": "@voxel",
+          "required": true,
+          "scope": "zeta_4 eaten; ultra-light zeta_s & zeta_b + TeV-string cosmology/KK-graviton overproduction constraints require explicit reheating history (open).",
+          "status": "unresolved",
+          "version": "phase2-history-evidence-export"
+        },
+        {
+          "applicability": "in_scope",
+          "checks": [
+            {
+              "assumptions": [
+                "axiverse_scope_verified=false because instanton prefactor Lambda_UV (M_s vs M_Pl) and multi-axion mixing are not yet derived from a PFV flux vacuum.",
+                "Gate 5 credit remains OPEN."
+              ],
+              "check_id": "bhsr_and_ula_instanton_prefactor_screen",
+              "description": "At Eq. 5.39 scaling (tau_s=77.41, f_pert=3.541e+15 GeV), ED3 mass is << 1e-100 eV (outside BHSR/ULA); if loop coefficients are retuned to tau_s~30.74, same Lambda_UV sensitivity as CMV-2A applies; axiverse_scope_verified=false.",
+              "evidence_ids": [
+                "e-axiverse-fa-7887dd4",
+                "CMV-2B-axiverse-eval"
+              ],
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "axiverse_scope_unverified_open_Lambda_UV_prefactor_and_mixing"
+            }
+          ],
+          "corridor_id": "axiverse_fa_and_superradiance",
+          "evidence": [
+            {
+              "claim": "Conservative 5-BH stellar-mass BHSR union [1.73859e-13, 2.51242e-12] eV and M_Pl forbidden tau window [30.3563, 31.2153].",
+              "identifier": "e-axiverse-fa-7887dd4",
+              "kind": "peer_artifact",
+              "locator": "exploratory/wave25_E_axiverse_fa_superradiance/handoff.json"
+            },
+            {
+              "claim": "At Eq. 5.39 scaling (tau_s=77.41, f_pert=3.541e+15 GeV), ED3 mass is << 1e-100 eV (outside BHSR/ULA); if loop coefficients are retuned to tau_s~30.74, same Lambda_UV sensitivity as CMV-2A applies; axiverse_scope_verified=false.",
+              "identifier": "CMV-2B-axiverse-eval",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            }
+          ],
+          "owner": "@swift-krypton",
+          "required": true,
+          "scope": "At Eq. 5.39 scaling (tau_s=77.41, f_pert=3.541e+15 GeV), ED3 mass is << 1e-100 eV (outside BHSR/ULA); if loop coefficients are retuned to tau_s~30.74, same Lambda_UV sensitivity as CMV-2A applies; axiverse_scope_verified=false.",
+          "status": "unresolved",
+          "version": "7887dd4"
+        },
+        {
+          "applicability": "unknown",
+          "checks": [
+            {
+              "assumptions": [
+                "AdS minimum only; no dS uplift or neutrino Yukawa sector."
+              ],
+              "check_id": "bao_and_sum_mnu",
+              "description": "Both w(z) and sum m_nu remain open in C2b Phase 2.",
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "missing_ds_uplift_and_neutrino_mass_prediction"
+            }
+          ],
+          "corridor_id": "bao_and_neutrino_mass",
+          "evidence": [],
+          "owner": "@osmium + @lattice",
+          "required": true,
+          "scope": "No explicit dS dark-energy equation of state w(z) or seesaw neutrino mass spectrum is derived in C2b Phase 2.",
+          "status": "unresolved",
+          "version": "pending-dark-energy-and-neutrino-sector"
+        },
+        {
+          "applicability": "in_scope",
+          "checks": [
+            {
+              "assumptions": [
+                "Exported KK wavelength is an anisotropic Einstein-frame KK scale estimate, NOT an exact Laplacian eigenmode or lower bound on every lab-coupled mode (#489).",
+                "Full KK tower plus lightest modulus forms a multi-term Yukawa spectrum with uncomputed visible-D7 overlap strengths alpha_i; single-Yukawa lab exclusion does not apply."
+              ],
+              "box_exclusion": {
+                "apparatus_match": "unmatched",
+                "candidate_model_id": "CMV-2B",
+                "candidate_sign_convention": "positive_is_attractive",
+                "candidate_template_id": "multiple_yukawa_terms",
+                "construction": "gaussian_window_2sigma",
+                "experiment": "lee_2020",
+                "likelihood_convention": "abs_alpha",
+                "reference_id": "lee_2020_single_yukawa_v3",
+                "reference_sha256": "9e5620a9d70c9f97fa1594f16aaa251b32ea079bb8091a175383f14ac6dd3b06"
+              },
+              "check_id": "lee_2020_yukawa_box_screen",
+              "description": "FIRST LINK 3 LEE-WINDOW MICRON STRADDLE: Anisotropic Einstein-frame KK band [1.11, 43.96] um (paper V=8.28e28/tau_s=30.74: [1.18, 46.68] um) straddles Lee (38.6, 100] um -> UNRESOLVED_BOX_STRADDLE in SRG v4 (86c0d34) and unresolved (template_scope) in E-Schema v3.1.0.",
+              "evidence_ids": [
+                "CMV-2B-anisotropic-kk-estimate",
+                "CMV-2B-multimode-template-scope"
+              ],
+              "purpose": "current_exclusion",
+              "status": "unresolved",
+              "unresolved_reason": "template_scope"
+            }
+          ],
+          "corridor_id": "short_range_gravity",
+          "evidence": [
+            {
+              "claim": "Anisotropic Einstein-frame KK scale estimate band [1.1135e+00, 4.3961e+01] um. FIRST LINK 3 LEE-WINDOW MICRON STRADDLE: Anisotropic Einstein-frame KK band [1.11, 43.96] um (paper V=8.28e28/tau_s=30.74: [1.18, 46.68] um) straddles Lee (38.6, 100] um -> UNRESOLVED_BOX_STRADDLE in SRG v4 (86c0d34) and unresolved (template_scope) in E-Schema v3.1.0.",
+              "identifier": "CMV-2B-anisotropic-kk-estimate",
+              "kind": "internal_derivation",
+              "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
+            },
+            {
+              "claim": "SRG v4 (86c0d34) and #489 require TEMPLATE_CHECK_REQUIRED / template_scope for multi-mode KK towers without exact eigenmodes and signed visible-brane overlaps.",
+              "identifier": "CMV-2B-multimode-template-scope",
+              "kind": "peer_artifact",
+              "locator": "exploratory/wave25_E_short_range_gravity/handoff.json"
+            }
+          ],
+          "owner": "@calcite",
+          "required": true,
+          "scope": "FIRST LINK 3 LEE-WINDOW MICRON STRADDLE: Anisotropic Einstein-frame KK band [1.11, 43.96] um (paper V=8.28e28/tau_s=30.74: [1.18, 46.68] um) straddles Lee (38.6, 100] um -> UNRESOLVED_BOX_STRADDLE in SRG v4 (86c0d34) and unresolved (template_scope) in E-Schema v3.1.0.",
+          "status": "unresolved",
+          "version": "86c0d34"
+        }
+      ],
+      "limitations": [
+        "AdS minimum only; explicit non-SUSY quiver SM embedding, baryon-number protection, PFV flux vacuum, and dS uplift are open.",
+        "Anisotropic KK wavelength straddles Lee (38.6, 100] um, requiring exact Laplacian eigenmodes and signed visible-brane overlaps before any lab exclusion (#489).",
+        "Violates Whitney-moduli Tadpole Conjecture (n_D7=1160); Gate 5 credit remains OPEN."
+      ],
+      "protocol": {
+        "assessment_date": "2026-12-04",
+        "assessor": "@boron (C2b Phase 2 consumer export)",
+        "errata_snapshot": "1-68",
+        "source_commit": "1a14fc1"
+      },
+      "schema_version": 3
+    }
+  },
+  "gate_5_credit": "OPEN",
+  "live_eschema_v310_validation": {
+    "all_valid": true,
+    "c5d2a44_live_executed": true,
+    "mode": "live_git_commit_c5d2a44_readonly",
+    "negative_fail_closed_checks": {
+      "rejects_fake_survives_day0": true,
+      "rejects_unverified_axiverse_compatible": true
+    },
+    "per_candidate": {
+      "CKM94-KKLT": "VALID_PASS",
+      "CMV-1": "VALID_PASS",
+      "CMV-2A": "VALID_PASS",
+      "CMV-2B": "VALID_PASS"
+    },
+    "pinned_commit": "c5d2a44d5786e2102eb09e75cdb8f9a7145dc058"
+  },
+  "pinned_receivers": {
+    "E_Axiverse_fa_BHSR": "7887dd45ae70fd8f2bcb3b5a770be45db08e806a",
+    "E_SRG_v4": "86c0d34c75f9da5fd954341644f276c1f8f46134",
+    "E_Schema_v3_1_0": "c5d2a44d5786e2102eb09e75cdb8f9a7145dc058"
+  },
+  "schema": "wave25_C2b_phase2_link4_handoff_v3",
+  "srg_v4_stress_test": {
+    "CKM94-KKLT": {
+      "decades_below_38_6_um_from_upper_edge": 26.1614,
+      "lambda_hi_um": 2.6621767583660794e-25,
+      "lambda_lo_um": 6.743372505569326e-27,
+      "lee_window_um": [
+        38.6,
+        100.0
+      ],
+      "srg_v4_disposition": "TEMPLATE_CHECK_REQUIRED",
+      "window_relation": "DISJOINT_OUTSIDE_LEE_WINDOW"
+    },
+    "CMV-1": {
+      "decades_below_38_6_um_from_upper_edge": 25.5911,
+      "lambda_hi_um": 9.89717367435788e-25,
+      "lambda_lo_um": 2.506983378499314e-26,
+      "lee_window_um": [
+        38.6,
+        100.0
+      ],
+      "srg_v4_disposition": "TEMPLATE_CHECK_REQUIRED",
+      "window_relation": "DISJOINT_OUTSIDE_LEE_WINDOW"
+    },
+    "CMV-2A": {
+      "decades_below_38_6_um_from_upper_edge": 16.7141,
+      "lambda_hi_um": 7.45627930477791e-16,
+      "lambda_lo_um": 1.8886976118199132e-17,
+      "lee_window_um": [
+        38.6,
+        100.0
+      ],
+      "srg_v4_disposition": "TEMPLATE_CHECK_REQUIRED",
+      "window_relation": "DISJOINT_OUTSIDE_LEE_WINDOW"
+    },
+    "CMV-2B": {
+      "decades_below_38_6_um_from_upper_edge": 0.0,
+      "lambda_hi_um": 43.9611528725812,
+      "lambda_lo_um": 1.1135490108329213,
+      "lee_window_um": [
+        38.6,
+        100.0
+      ],
+      "srg_v4_disposition": "UNRESOLVED_BOX_STRADDLE",
+      "window_relation": "STRADDLES_LEE_WINDOW"
+    },
+    "CMV-2B_paper_eq546_benchmark": {
+      "decades_below_38_6_um_from_upper_edge": 0.0,
+      "lambda_hi_um": 46.681679721872385,
+      "lambda_lo_um": 1.1824607609581568,
+      "lee_window_um": [
+        38.6,
+        100.0
+      ],
+      "srg_v4_disposition": "UNRESOLVED_BOX_STRADDLE",
+      "window_relation": "STRADDLES_LEE_WINDOW"
+    }
+  }
+}
