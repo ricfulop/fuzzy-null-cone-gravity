@@ -1,0 +1,26 @@
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_6965b8a3-1420-5903-180b-ff5ceb9c4a12/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/inputs/ikkt_a.py:150: RuntimeWarning: invalid value encountered in subtract
+  C = P - P.transpose(1, 0, 2, 3)
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_6965b8a3-1420-5903-180b-ff5ceb9c4a12/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/inputs/ikkt_a.py:152: RuntimeWarning: overflow encountered in square
+  S2 = float(np.sum(self.mass2[:, None] * X ** 2))
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_6965b8a3-1420-5903-180b-ff5ceb9c4a12/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/inputs/ikkt_a.py:152: RuntimeWarning: invalid value encountered in multiply
+  S2 = float(np.sum(self.mass2[:, None] * X ** 2))
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_6965b8a3-1420-5903-180b-ff5ceb9c4a12/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/inputs/ikkt_a.py:153: RuntimeWarning: invalid value encountered in subtract
+  S3 = self.myf * (1j * self.Om * np.trace(Xm[0] @ (Xm[1] @ Xm[2] - Xm[2] @ Xm[1])))
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_6965b8a3-1420-5903-180b-ff5ceb9c4a12/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/inputs/ikkt_a.py:162: RuntimeWarning: invalid value encountered in subtract
+  C = P - P.transpose(1, 0, 2, 3)                        # C[I,J] = [X_I, X_J]
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_6965b8a3-1420-5903-180b-ff5ceb9c4a12/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/inputs/ikkt_a.py:166: RuntimeWarning: invalid value encountered in subtract
+  G[0] += my * (Xm[1] @ Xm[2] - Xm[2] @ Xm[1])
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_6965b8a3-1420-5903-180b-ff5ceb9c4a12/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/inputs/ikkt_a.py:166: RuntimeWarning: invalid value encountered in multiply
+  G[0] += my * (Xm[1] @ Xm[2] - Xm[2] @ Xm[1])
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_6965b8a3-1420-5903-180b-ff5ceb9c4a12/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/inputs/ikkt_a.py:167: RuntimeWarning: invalid value encountered in subtract
+  G[1] += my * (Xm[2] @ Xm[0] - Xm[0] @ Xm[2])
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_6965b8a3-1420-5903-180b-ff5ceb9c4a12/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/inputs/ikkt_a.py:167: RuntimeWarning: invalid value encountered in multiply
+  G[1] += my * (Xm[2] @ Xm[0] - Xm[0] @ Xm[2])
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_6965b8a3-1420-5903-180b-ff5ceb9c4a12/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/inputs/ikkt_a.py:168: RuntimeWarning: invalid value encountered in subtract
+  G[2] += my * (Xm[0] @ Xm[1] - Xm[1] @ Xm[0])
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_6965b8a3-1420-5903-180b-ff5ceb9c4a12/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/inputs/ikkt_a.py:168: RuntimeWarning: invalid value encountered in multiply
+  G[2] += my * (Xm[0] @ Xm[1] - Xm[1] @ Xm[0])
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_6965b8a3-1420-5903-180b-ff5ceb9c4a12/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/inputs/ikkt_a.py:151: RuntimeWarning: overflow encountered in square
+  S4 = 0.25 * float(np.sum(np.abs(C) ** 2))            # -1/4 Tr[X,X]^2 = 1/4 ||[X,X]||^2
+su3_hmc_plus chunk 0: sweeps 0->9046, cpu 900.0s (total 900.0), acc 0.000, eps 0.0200, file su3_hmc_plus_c000.npz
+su3_hmc_plus: complete (900.0 CPU s)
