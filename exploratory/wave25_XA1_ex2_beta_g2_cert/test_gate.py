@@ -193,6 +193,8 @@ def test_calcite_2750_e4_metadata_mutations_all_rejected() -> None:
         ("omitted_used_axioms", lambda p: p["e4_lean"].pop("used_axioms")),
         ("mathlib_import", lambda p: p["e4_lean"].__setitem__("imports", ["Mathlib"])),
         ("mixed_mathlib_import", lambda p: p["e4_lean"].__setitem__("imports", ["Init", "Mathlib"])),
+        ("dup_init_import_calcite_3538", lambda p: p["e4_lean"].__setitem__("imports", ["Init", "Init"])),
+        ("dup_used_axiom", lambda p: p["e4_lean"].__setitem__("used_axioms", ["propext", "propext"])),
         ("omitted_imports", lambda p: p["e4_lean"].pop("imports")),
         ("empty_imports", lambda p: p["e4_lean"].__setitem__("imports", [])),
     ]

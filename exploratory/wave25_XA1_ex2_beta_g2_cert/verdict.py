@@ -140,11 +140,11 @@ def compute_verdict(payload: dict[str, Any]) -> dict[str, Any]:
         and axioms_present
         and type(axioms) is list
         and all(type(a) is str for a in axioms)
+        and len(axioms) == len(set(axioms))
         and set(axioms).issubset(ALLOWED_AXIOMS)
         and imports_present
         and type(imports) is list
-        and all(type(im) is str for im in imports)
-        and set(imports) == {"Init"}
+        and imports == ["Init"]
     )
 
     # E5: Provenance & figures

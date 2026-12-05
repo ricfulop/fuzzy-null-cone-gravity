@@ -199,3 +199,41 @@ def test_handoff_matches_recomputed_and_100pct_scalar_leaf_tamper_rejected() -> 
     for path, val in leaves:
         if type(val) is float:
             assert math.isfinite(val), f"Non-finite float at {path}: {val}"
+
+
+def test_krypton_3552_result_to_verdict_binding_regressions() -> None:
+    """Live regression tests closing BOTH @krypton #3552 binding findings (zero bool coercion + E3 replay)."""
+    from reproduce import _validate_e2_binding, _validate_e3_deterministic_replay
+
+    gate = strict_json_load(HERE / "design_gate.json")
+    e2 = strict_json_load(RESULTS / "e2_allspin_certification.json")
+    e3 = strict_json_load(RESULTS / "e3_g3_sm_upgrade.json")
+    loaded_inputs = {
+        fname: strict_json_load(HERE / "inputs" / fname)
+        for fname in gate["pinned_sm_inputs"]
+    }
+
+    # Control: untouched artifacts pass strict binding
+    _validate_e2_binding(e2)
+    _validate_e3_deterministic_replay(gate, e2, e3, loaded_inputs)
+
+    # Finding #1 (@krypton #3552): zeroing E3 primary conservative N_SM_max in BOTH headline and nested
+    # with summary_flags left True MUST fail closed!
+    e3_zero = copy.deepcopy(e3)
+    g3p = e3_zero["scales"]["M_eq_me_primary"]["g3_certified_pi2"]
+    g3p["N_SM_max_conservative_upper"] = 0.0
+    g3p["species_bounds"]["conservative_g2_total_beta_lo"]["N_SM_max_upper"] = 0.0
+    with pytest.raises(ValueError, match="Deterministic replay mismatch"):
+        _validate_e3_deterministic_replay(gate, e2, e3_zero, loaded_inputs)
+
+    # Finding #2 (@krypton #3552): replacing E2 pi/2.t3_ig1_certified with string "false" MUST raise ValueError!
+    e2_str = copy.deepcopy(e2)
+    e2_str["rays"]["pi/2"]["t3_ig1_certified"] = "false"
+    with pytest.raises(ValueError, match="Expected native bool"):
+        _validate_e2_binding(e2_str)
+
+    # Also test string "false" inside nested T3 block:
+    e2_str2 = copy.deepcopy(e2)
+    e2_str2["rays"]["pi/2"]["T3"]["ig1"]["certified"] = "false"
+    with pytest.raises(ValueError, match="Expected native bool"):
+        _validate_e2_binding(e2_str2)
