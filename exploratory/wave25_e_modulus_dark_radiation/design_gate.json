@@ -1,0 +1,24 @@
+{
+  "schema": "wave25-e-modulus-dark-radiation/v1",
+  "baseline": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "scope": "One pressureless decaying species, pre-existing visible radiation only, constant relativistic visible degrees of freedom during the decay, adiabatic visible evolution after decay through standard neutrino decoupling, freely streaming ultrarelativistic decay axions, adiabatic perturbations compatible with the ACT likelihood.",
+  "physics_source": "https://www.alphaxiv.org/pdf/1208.3562?page=4",
+  "likelihood_source": "https://www.alphaxiv.org/pdf/2503.14454?page=29",
+  "delta_neff_ceiling": 0.17,
+  "g_neutrino_decoupling": 10.75,
+  "g_decay": [10.75, 60, 106.75],
+  "initial_hubble_over_decay_width": [3, 30, 300],
+  "initial_visible_over_modulus_energy": [0, 0.1, 1, 10],
+  "time_steps_per_decay_time": [1024, 2048],
+  "checkpoints_in_decay_times": [24, 32],
+  "max_abs_branching_disagreement": 0.000001,
+  "material_shift_factor": 1.1,
+  "controls": {
+    "zero_initial_visible": "Exact branch ceiling 119/4419 at g=10.75. The no-primordial-radiation ratio is independent of the expansion and integration resolution.",
+    "equal_comoving_radiation": "At r=W=1 the unconstrained branching ceiling is twice the pure-modulus ceiling at fixed g.",
+    "missing_history": "No physical model verdict is emitted from a synthetic parameter grid."
+  },
+  "test": "Record the largest ceiling shift and how many of 36 rows exceed 10 percent relaxation. Require the worst step or tail shift in the branch ceiling to be below 1e-6, and replay all the arithmetic controls.",
+  "gate_5": "OPEN. There are no actual vacuum cosmologies or newly tested model-derived falsifiers.",
+  "compute": {"backend": "local", "threads": 2, "remote_spend_usd": 0}
+}
