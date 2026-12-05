@@ -1,0 +1,132 @@
+{
+  "schema_version": "wave25-a4-l1d-gate-v1",
+  "track_id": "wave25_A4_l1d_matching_enclosure",
+  "owner": "quasar",
+  "core_link": "Link 1 (4D quantum gravity and light/matter EFT, Erratum 36 & Erratum 60)",
+  "mechanism_for_pass": "Replaces 24E's unproved |rho|<=21 hypothesis bound and prose-only A1-A3 argument with a first-principles D=4 Type II T6 cusp-to-finite-transfer scheme conversion and rigorous python-flint Arb modular/tail enclosure, tested inside Track 24M's C5 v2.2 contract and formalized in pure-Init Lean 4.36.0.",
+  "git_baseline": {
+    "origin_main_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commit_forbidden": "c3c4dca",
+    "paper_folders_untouched": [
+      "paper1/",
+      "paper2/",
+      "paper3_su3_kms/",
+      "paper4_4d_graviton_bootstrap/"
+    ]
+  },
+  "provenance_anchors": {
+    "track24e_matching": {
+      "mirror_rel": "wave24-track24e-link1-one-loop-inclusion-island-2026-12-04/matching24e.py",
+      "description": "24E L1-d hypothesis bound (|rho|<=21) and tolerance ladder"
+    },
+    "track24e_one_loop_ab": {
+      "mirror_rel": "wave24-track24e-link1-one-loop-inclusion-island-2026-12-04/one_loop_ab.py",
+      "description": "24E finite-transfer Beta(3,3) smeared arc moments and N=8 soft/cut-matched kernels"
+    },
+    "track17c_matching_v2": {
+      "mirror_rel": "wave24-track24e-link1-one-loop-inclusion-island-2026-12-04/vendor/17c_matching_v2.json",
+      "description": "17C T6 keyhole modular finite parts and c_log_at_gap = (0, 0, 6.0436588571868855e-6, 1.4036222567496516e-7)"
+    },
+    "audit_x24e_report": {
+      "mirror_rel": "wave24-audit-x24e-link1-one-loop-inclusion-island-2026-12-04/report.md",
+      "description": "X24E Sec. 3 L1-d CONDITIONAL audit and certification blueprint"
+    },
+    "track24m_c5_v22": {
+      "mirror_rel": "wave24-track24m-link1-nonmaximal-a3-born-dressing-pilot-2026-12-04/c5_interface_v22.py",
+      "description": "Track 24M hardened C5 v2.2 classifier (consumed read-only, not duplicated)"
+    },
+    "primary_literature": [
+      "arXiv:0801.0322v1 (Green-Russo-Vanhove: M_L / M_R split and unitarity thresholds)",
+      "arXiv:1502.03377v2 (Pioline: D=4 T6 genus-one modular integral and cusp structure)",
+      "arXiv:1502.06698v2 (D'Hoker-Green-Vanhove: Eqs. 2.9, 5.6, 5.7, 7.17-7.18)",
+      "arXiv:1902.04180v3 (D'Hoker-Kaidi: Eqs. 2.25, 5.18-5.26 full Fourier series of C_{2,1,1})",
+      "arXiv:1906.01652v3 (D'Hoker-Green: Sec. 3-4 & App. B exact M_R cusp integral)",
+      "arXiv:2103.12728v2 (Bern-Kosmopoulos-Zhiboedov: 4D IR-safe gravitational dispersion)"
+    ]
+  },
+  "frozen_window": {
+    "contacts": ["g0", "g2", "g3", "g4"],
+    "mass_powers": [6, 10, 12, 14],
+    "lambda_range": ["1/1600", "1/100"],
+    "t6_benchmark_lambda": "1/800",
+    "t6_benchmark_g_s": "1/10",
+    "t6_benchmark_M_gap_over_M_s": "1/2",
+    "lnE_window": ["-10", "-42587/10000"],
+    "rows": {
+      "R1": {"moment": "cf3", "a": "1/2500", "b": "1/4", "s_power": 1},
+      "R2": {"moment": "cf3", "a": "1/2500", "b": "1/16", "s_power": 1},
+      "R3": {"moment": "cf5", "a": "1/2500", "b": "1/4", "s_power": 3},
+      "R4": {"moment": "cf5", "a": "1/2500", "b": "1/16", "s_power": 3}
+    },
+    "t6_dyadic_reference": ["309/8192", "17/16384", "3/4096", "1/16384"],
+    "window_rho_warning": "At ln E = -10 and M_s/M_gap = 2, 2*ln(M_s/E) = 20 + 2*ln(2) = 21.386294... > 21; enclosure must cover the entire closed ln E interval [-10, -4.2587] without assuming |rho|<=21."
+  },
+  "tasks": {
+    "M1_cusp_matching": {
+      "description": "First-principles D=4 T6 M_R cusp integral vs 24E finite-transfer source + dressings across G^2, G*g0, G*g2, G*g3, g0^2",
+      "gates": {
+        "G1a_box_identity": "Exact algebraic equivalence of 4D N=8 scalar box sum I4(s,t)+I4(t,u)+I4(u,s) with 24E soft source (1/eps^2 and -pi^2 cancel identically; zero polynomial contact shift from G^2).",
+        "G1b_logL_cancellation": "Exact symbolic cancellation of ln L between M_L (16C/17C Laurent 1/tau2 terms: 0, 0, 5*zeta(5)/(4*pi^2), zeta(3)^2/(4*pi^2)) and M_R at D=4 through weight 4 (D^8 R^4).",
+        "G1c_nonanalytic_match": "Exact symbolic match of all non-analytic ln(-x) and ln^2(-x) discontinuities in M_R^{(D=4)} against 24E cut-matched dressings D[g0], D[g2], D[g3] plus exact J=0 g0^2 2-particle unitarity cut, with any discrepancy logged explicitly as a genuine scheme/truncation difference.",
+        "G1d_finite_projection": "Rigorous python-flint Arb projection of the finite analytic remainder onto (g0, g2, g3, g4) at >= 2 independent kinematic ratios AND onto the 4 frozen Beta(3,3) smeared arc rows R1..R4 across ln E in [-10, -4.2587], with explicit separation of zero-free-counterterm Type II T6 shifts vs UV-agnostic EFT local counterterm freedom."
+      },
+      "tolerances": {
+        "arb_precision_bits": 128,
+        "max_enclosure_rel_width_conversion": "1/1000",
+        "independent_ratio_agreement_tol": "1/1000000000"
+      }
+    },
+    "M2_modular_enclosure": {
+      "description": "Rigorous python-flint Arb enclosure of T6 (R=sqrt(alpha'), B=0) modular finite parts (E00, E10, E01, E20) with certified bounds on lattice truncation, cusp cutoff, Eisenstein Bessel tail, and ALL omitted C_{2,1,1} Fourier modes.",
+      "gates": {
+        "G2a_e00_e10_e01_arb": "Rigorous Arb intervals for E00, E10, E01 containing 16C/X17C benchmarks (0.94134952785, 0.12764204983, 1.82569166782) with certified radius <= 1e-8.",
+        "G2b_e20_c211_rigorous_tail": "Rigorous Arb interval for E20 including certified upper bound on all omitted C_{2,1,1} Fourier modes (closing X17C Sec. 5 critique) and verifying inclusion of X17C higher-mode benchmark 0.79371792658.",
+        "G2c_tree_plus_genus1_box": "Exact rational outward-rounded box for T6 tree + genus-1 keyhole + M1 scheme-conversion shift at M_gap = M_s/2."
+      }
+    },
+    "M3_c5_v22_classification": {
+      "description": "End-to-end classification of the certified provenance-pinned T6 conversion box inside Track 24M's C5 v2.2 classifier across the full frozen window plus adversarial negative controls.",
+      "gates": {
+        "G3a_t6_certified_class": "Provenance-pinned T6 conversion box classified over ln E in [-10, -4.2587] at lambda = 1/800 without synthetic tolerance padding.",
+        "G3b_negative_controls": "Bare unconverted keyhole_genus_one record returns UNDECIDED; reversed interval returns INVALID; shifted box exceeding certified outer boundary returns REJECT or UNDECIDED."
+      }
+    },
+    "M4_lean_formalization": {
+      "description": "Pure-Init Lean 4.36.0 machine-checked proofs of A1-A3 mass-power selection rules, cutoff-L cancellation, rational interval conversion soundness, and ordered verdict logic.",
+      "gates": {
+        "G4a_compile_clean": "Zero warnings, zero sorry, no native_decide, axioms subset of {propext, Classical.choice, Quot.sound}.",
+        "G4b_live_mutations": "At least 3 independent live source mutations fail compilation."
+      }
+    }
+  },
+  "verdict_rules": {
+    "item_grades": ["CERTIFIED", "CONDITIONAL", "OPEN", "FAIL"],
+    "overall_verdicts": [
+      "L1D-CERTIFIED-T6-SLICE",
+      "L1D-CONDITIONAL-PARTIAL",
+      "L1D-OPEN-GAP",
+      "L1D-FAIL-OBSTRUCTED"
+    ],
+    "mapping": {
+      "L1D-FAIL-OBSTRUCTED": "Any of M1..M4 has grade FAIL.",
+      "L1D-CERTIFIED-T6-SLICE": "All four items M1..M4 have grade CERTIFIED (note: certifies L1-d on the T6 N=8 MHV benchmark only; SM light spectrum & mixed channels remain separate Erratum 60 requirements for full LINK1-PASS).",
+      "L1D-CONDITIONAL-PARTIAL": "No FAIL, at least M1 and M2 are CERTIFIED or CONDITIONAL with at least one CONDITIONAL and no unresolved FAIL.",
+      "L1D-OPEN-GAP": "No FAIL, and at least one item is OPEN (blocking certification)."
+    },
+    "reachability_witnesses": {
+      "L1D-CERTIFIED-T6-SLICE": {"M1": "CERTIFIED", "M2": "CERTIFIED", "M3": "CERTIFIED", "M4": "CERTIFIED"},
+      "L1D-CONDITIONAL-PARTIAL": {"M1": "CONDITIONAL", "M2": "CERTIFIED", "M3": "CERTIFIED", "M4": "CERTIFIED"},
+      "L1D-OPEN-GAP": {"M1": "OPEN", "M2": "CERTIFIED", "M3": "OPEN", "M4": "CERTIFIED"},
+      "L1D-FAIL-OBSTRUCTED": {"M1": "FAIL", "M2": "CERTIFIED", "M3": "CERTIFIED", "M4": "CERTIFIED"}
+    }
+  },
+  "compute_policy": {
+    "remote_usd_cap": 0,
+    "max_local_threads": 2,
+    "mac_load_guard": 24,
+    "spark_ssh_host": "100.76.107.42",
+    "spark_max_threads": 16,
+    "estimated_core_hours": 1.5
+  },
+  "honest_scope_statement": "Certifying L1-d on the T6 N=8 MHV benchmark upgrades the scheme-conversion gate from HYPOTHESIS_BOUND to CERTIFIED for that UV-complete string benchmark and quantifies UV-agnostic EFT counterterm freedom. Full LINK1-PASS under Erratum 60 additionally requires the Standard Model light spectrum, mixed graviton-photon and graviton-fermion channels, and a joint cross-channel certificate."
+}
