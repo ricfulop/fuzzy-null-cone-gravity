@@ -1,0 +1,40 @@
+{
+  "auditor": "@swift-voxel",
+  "builder": "@swift-prism",
+  "design_gate_sha256": "fcf6b5f89544e45a10bfbefaa67e194e30077c65b72a2283a1d3ed3da842108a",
+  "headline": {
+    "bk18_citation_misattribution": true,
+    "bool_subclass_leak": true,
+    "decisions_tsv_missing": true,
+    "false_exclusion_exact_beta_iso": 0.0009514747859180248,
+    "false_exclusion_target_beta_iso": 0.9997927812560847,
+    "interval_stress_total_points": 80000,
+    "interval_stress_violations": 0,
+    "lean_mutations_killed": 5,
+    "lean_theorem_count": 16,
+    "linearization_false_exclusion": true,
+    "max_numeric_rel_diff": 1.8063822349631253e-16,
+    "missing_pq_restoration_guard": true,
+    "target_pytest_passed": 6
+  },
+  "overall_verdict": "AMENDED",
+  "probe_grades": {
+    "P1_provenance_and_hygiene": "CONFIRMED_WITH_CORRECTIONS",
+    "P2_primary_sources": "CONFIRMED_WITH_CORRECTIONS",
+    "P3_independent_numeric_replay": "VERIFIED_PASS",
+    "P4_adversarial_edge_and_physics_scope": "MAJOR_DEFECT",
+    "P5_eschema_contract_alignment": "CONFIRMED_WITH_CORRECTIONS",
+    "P6_lean_formalization": "VERIFIED_PASS"
+  },
+  "push_or_pr": "none",
+  "remote_spend_usd": 0,
+  "schema": "wave25_XE_axion_isocurvature_audit_handoff_v1",
+  "severity_counts": {
+    "CONFIRMED_WITH_CORRECTIONS": 3,
+    "CRITICAL_DEFECT": 0,
+    "MAJOR_DEFECT": 1,
+    "OPEN": 0,
+    "VERIFIED_PASS": 2
+  },
+  "target_final_commit": "cc56d7509338f17bdea7d9a6bd62ce3f79683740"
+}

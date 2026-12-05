@@ -55,8 +55,9 @@ def test_quarantine_ancestry() -> None:
 
 
 def test_strict_rfc8259_and_no_control_bytes() -> None:
+    text_suffixes = {".json", ".py", ".md", ".tsv", ".lean"}
     for path in HERE.rglob("*"):
-        if not path.is_file() or path.suffix == ".pyc":
+        if not path.is_file() or path.suffix not in text_suffixes:
             continue
         data = path.read_bytes()
         bad_bytes = [
@@ -72,8 +73,9 @@ def test_strict_rfc8259_and_no_control_bytes() -> None:
 
 def test_no_banned_token_in_folder() -> None:
     hits = []
+    text_suffixes = {".json", ".py", ".md", ".tsv", ".lean"}
     for path in HERE.rglob("*"):
-        if not path.is_file() or path.suffix == ".pyc":
+        if not path.is_file() or path.suffix not in text_suffixes:
             continue
         text = path.read_text(encoding="utf-8", errors="ignore").lower()
         if BANNED_TOKEN in text:

@@ -1,0 +1,103 @@
+{
+  "axioms_by_theorem": {
+    "AxionIsoAudit.audit_verdict_reachable": [],
+    "AxionIsoAudit.beta_iso_inversion_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AxionIsoAudit.beta_iso_lt_one": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AxionIsoAudit.beta_iso_monotone": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AxionIsoAudit.beta_iso_strict_inversion_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AxionIsoAudit.critical_dominates": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AxionIsoAudit.h_ceil_enclosure_hi": [],
+    "AxionIsoAudit.h_ceil_enclosure_lo": [],
+    "AxionIsoAudit.h_r_enclosure_hi": [],
+    "AxionIsoAudit.h_r_enclosure_lo": [],
+    "AxionIsoAudit.harmonic_exact_saturation_le_two": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AxionIsoAudit.harmonic_exact_saturation_lt_two": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AxionIsoAudit.linearized_exceeds_exact_ceiling": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AxionIsoAudit.strict_boundary_eq_is_undecided": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AxionIsoAudit.strict_interval_classifier_monotone": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AxionIsoAudit.strict_interval_classifier_sound": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "axioms_valid": true,
+  "exit_code": 0,
+  "has_native_decide": false,
+  "has_sorry": false,
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutations": [
+    {
+      "description": "Flip beta_iso < 1 inequality direction",
+      "failed_as_expected": true,
+      "id": "M1_beta_gt_one",
+      "returncode": 1
+    },
+    {
+      "description": "Tighten lower enclosure of H_*(r=0.036) past exact value",
+      "failed_as_expected": true,
+      "id": "M2_hr_lo_overshoot",
+      "returncode": 1
+    },
+    {
+      "description": "Tighten upper enclosure of H_ceil below exact value",
+      "failed_as_expected": true,
+      "id": "M3_hceil_hi_undershoot",
+      "returncode": 1
+    },
+    {
+      "description": "Lower exact non-Gaussian harmonic saturation ceiling from 2 to 1",
+      "failed_as_expected": true,
+      "id": "M4_harmonic_saturation_to_one",
+      "returncode": 1
+    },
+    {
+      "description": "Claim boundary equality classifies as survives instead of undecided",
+      "failed_as_expected": true,
+      "id": "M5_boundary_eq_survives",
+      "returncode": 1
+    }
+  ],
+  "mutations_killed": 5,
+  "mutations_total": 5,
+  "passed": true,
+  "pure_init_only": true,
+  "stderr": "",
+  "stdout": "'AxionIsoAudit.beta_iso_lt_one' depends on axioms: [propext, Quot.sound]\n'AxionIsoAudit.beta_iso_monotone' depends on axioms: [propext, Quot.sound]\n'AxionIsoAudit.beta_iso_inversion_iff' depends on axioms: [propext, Quot.sound]\n'AxionIsoAudit.beta_iso_strict_inversion_iff' depends on axioms: [propext, Quot.sound]\n'AxionIsoAudit.harmonic_exact_saturation_le_two' depends on axioms: [propext, Quot.sound]\n'AxionIsoAudit.harmonic_exact_saturation_lt_two' depends on axioms: [propext, Quot.sound]\n'AxionIsoAudit.linearized_exceeds_exact_ceiling' depends on axioms: [propext, Quot.sound]\n'AxionIsoAudit.h_r_enclosure_lo' does not depend on any axioms\n'AxionIsoAudit.h_r_enclosure_hi' does not depend on any axioms\n'AxionIsoAudit.h_ceil_enclosure_lo' does not depend on any axioms\n'AxionIsoAudit.h_ceil_enclosure_hi' does not depend on any axioms\n'AxionIsoAudit.strict_boundary_eq_is_undecided' depends on axioms: [propext, Quot.sound]\n'AxionIsoAudit.strict_interval_classifier_sound' depends on axioms: [propext, Quot.sound]\n'AxionIsoAudit.strict_interval_classifier_monotone' depends on axioms: [propext, Quot.sound]\n'AxionIsoAudit.critical_dominates' depends on axioms: [propext, Quot.sound]\n'AxionIsoAudit.audit_verdict_reachable' does not depend on any axioms\n",
+  "theorem_count": 16,
+  "unique_axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "warning_count": 0,
+  "warnings": []
+}
