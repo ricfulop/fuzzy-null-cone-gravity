@@ -1,9 +1,16 @@
-# E-Schema v3.3.15 handoff audit
+# E-Schema v3.3.16 handoff audit
 
 Date: 2026-12-05
-Scope: order-independent anchoring and reuse of optional, fully bound candidate axiverse screen evidence, including legacy records without exact-method fields. No Link 3 candidate was scored and no compute job was launched.
+Scope: registry-wide placement and linkage checks for candidate axiverse screen evidence, plus strict placement of axiverse assessments. Order-independent reuse of the same fully bound current-exclusion record remains supported. No Link 3 candidate was scored and no compute job was launched.
 
-## v3.3.15 change
+## v3.3.16 change
+
+- Every `candidate_axiverse_screen` record in a corridor evidence registry must be linked by a check, and such records may be stored or linked only in `axiverse_fa_and_superradiance`. The current-exclusion assessment must bind each linked record to the candidate and its declared subcorridor; future-sensitivity checks may reuse only that same record after current-anchor validation.
+- An `axiverse_assessment` is rejected on every check except `axiverse_fa_and_superradiance` / `current_exclusion`, including future-sensitivity and foreign-corridor checks. A linked screen still triggers assessment validation if either or both assessment containers are missing.
+- Added regression coverage for legacy and exact registry records, unlinked records, foreign-corridor references, misplaced assessments, absent containers, and valid same-record future reuse in either check order. No compute job was launched.
+- Verification: isolated `python3 -B -m pytest -p no:cacheprovider -W error exploratory/wave25_E_survival_schema/test_schema.py` passed **164/164** in `23.03s`; template validation, strict JSON decoding of four contract/reference files, and `git diff --check` passed.
+
+## v3.3.15 change (prior)
 
 - Dispatch every check-linked `candidate_axiverse_screen` evidence record, not only records marked with the exact method or witness list. Each linked record must have a valid subcorridor and match that subcorridor's `evidence_id`; all supplied subcorridor evidence IDs receive candidate, digest, pin, status, scope, and claim binding.
 - Such records may be linked only from the axiverse corridor. A current-exclusion check must validate the binding before future-sensitivity checks may reuse the same record; future-only or substituted records reject. Evidence-free exact `OPEN` remains valid only when no candidate screen record is linked. No tests were run for v3.3.15.

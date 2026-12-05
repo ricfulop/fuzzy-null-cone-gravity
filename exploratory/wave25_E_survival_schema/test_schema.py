@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from pathlib import Path
 from decimal import Decimal, localcontext
 from fractions import Fraction
@@ -100,7 +101,7 @@ def synthetic_candidate() -> dict:
         "corridors": corridors,
         "aggregate": {
             "status": "survives_day0",
-            "rule_version": "3.3.15",
+            "rule_version": "3.3.16",
             "required_corridors": sorted(CORRIDOR_IDS),
         },
         "limitations": ["Synthetic fixture only; no physics claim."],
@@ -539,6 +540,49 @@ def _rebind_axiverse_parameter_digest(document: dict) -> None:
         typed = evidence.get("candidate_axiverse_screen")
         if typed is not None:
             typed["parameter_set_sha256"] = candidate["parameter_set_sha256"]
+
+
+def _clone_candidate_screen_record(
+    document: dict, identifier: str, *, exact: bool, typed_payload_only: bool = False
+) -> dict:
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "axiverse_fa_and_superradiance")
+    original = next(e for e in row["evidence"] if e.get("kind") == "candidate_axiverse_screen")
+    clone = deepcopy(original)
+    clone["identifier"] = identifier
+    if typed_payload_only:
+        clone["kind"] = "peer_artifact"
+    typed = clone["candidate_axiverse_screen"]
+    if exact:
+        typed["evaluation_method"] = "exact_rational_direct_bhsr_v1"
+        typed["exact_excluding_bhs"] = []
+    else:
+        typed.pop("evaluation_method", None)
+        typed.pop("exact_excluding_bhs", None)
+    return clone
+
+
+def _future_sensitivity_check(evidence_ids: list[str], assessment: dict | None = None) -> dict:
+    check = {
+        "check_id": "synthetic-future-axiverse-screen",
+        "purpose": "future_sensitivity",
+        "status": "projected_test_priority",
+        "description": "Synthetic future sensitivity control.",
+        "assumptions": ["test fixture only"],
+        "comparison": {
+            "lhs": 1.0,
+            "operator": "<=",
+            "rhs": 2.0,
+            "unit": "arbitrary-test-units",
+            "interpretation": "Synthetic future test-priority condition only.",
+            "quantity": "synthetic_measure",
+            "threshold_label": "synthetic-future-bound",
+            "candidate_label": "synthetic-future-bound",
+        },
+        "evidence_ids": evidence_ids,
+    }
+    if assessment is not None:
+        check["axiverse_assessment"] = assessment
+    return check
 
 
 @pytest.mark.parametrize(
@@ -1009,6 +1053,109 @@ def test_axiverse_candidate_without_stabilized_inputs_remains_unresolved() -> No
     row["checks"][0]["unresolved_reason"] = "missing_stabilized_inputs"
     document["aggregate"]["status"] = "unresolved"
     validate_document(document)
+
+
+@pytest.mark.parametrize("corridor_id", sorted(CORRIDOR_IDS))
+@pytest.mark.parametrize("exact", [False, True], ids=["legacy", "exact"])
+@pytest.mark.parametrize("typed_payload_only", [False, True], ids=["typed-kind", "hidden-payload"])
+def test_candidate_screen_registry_entries_must_be_linked_and_axiverse_local(
+    corridor_id: str, exact: bool, typed_payload_only: bool
+) -> None:
+    document = synthetic_candidate()
+    _install_axiverse_assessment(document, "OPEN")
+    cloned_record = _clone_candidate_screen_record(
+        document,
+        f"orphan-screen:{corridor_id}:{exact}:{typed_payload_only}",
+        exact=exact,
+        typed_payload_only=typed_payload_only,
+    )
+    target = next(row for row in document["corridors"] if row["corridor_id"] == corridor_id)
+    target["evidence"].append(cloned_record)
+
+    with pytest.raises(ValueError, match="candidate axiverse screen evidence"):
+        validate_document(document)
+
+
+@pytest.mark.parametrize(
+    "corridor_id",
+    sorted(CORRIDOR_IDS - {"axiverse_fa_and_superradiance"}),
+)
+@pytest.mark.parametrize("exact", [False, True], ids=["legacy", "exact"])
+@pytest.mark.parametrize("typed_payload_only", [False, True], ids=["typed-kind", "hidden-payload"])
+def test_candidate_screen_links_are_rejected_from_foreign_corridors(
+    corridor_id: str, exact: bool, typed_payload_only: bool
+) -> None:
+    document = synthetic_candidate()
+    axis = _install_axiverse_assessment(document, "OPEN")
+    screen_id = f"foreign-screen:{corridor_id}:{exact}:{typed_payload_only}"
+    cloned_record = _clone_candidate_screen_record(
+        document, screen_id, exact=exact, typed_payload_only=typed_payload_only
+    )
+    target = next(row for row in document["corridors"] if row["corridor_id"] == corridor_id)
+    target["evidence"].append(cloned_record)
+    target["checks"][0]["evidence_ids"].append(screen_id)
+
+    with pytest.raises(ValueError, match="candidate axiverse screen evidence"):
+        validate_document(document)
+
+
+@pytest.mark.parametrize(
+    ("corridor_id", "purpose"),
+    [
+        (corridor_id, purpose)
+        for corridor_id in sorted(CORRIDOR_IDS)
+        for purpose in ("current_exclusion", "future_sensitivity")
+        if corridor_id != "axiverse_fa_and_superradiance" or purpose != "current_exclusion"
+    ],
+)
+def test_axiverse_assessment_is_limited_to_axiverse_current_exclusion(
+    corridor_id: str, purpose: str
+) -> None:
+    document = synthetic_candidate()
+    axis = _install_axiverse_assessment(document, "OPEN")
+    current_check = axis["checks"][0]
+    forged_assessment = deepcopy(current_check["axiverse_assessment"])
+    forged_assessment["candidate_id"] = "UNRELATED-CANDIDATE"
+
+    target = next(row for row in document["corridors"] if row["corridor_id"] == corridor_id)
+    if purpose == "current_exclusion":
+        target["checks"][0]["axiverse_assessment"] = forged_assessment
+    else:
+        evidence_ids = [target["evidence"][0]["identifier"]]
+        if corridor_id == "axiverse_fa_and_superradiance":
+            evidence_ids.append(current_check["evidence_ids"][-1])
+        target["checks"].append(_future_sensitivity_check(evidence_ids, forged_assessment))
+
+    with pytest.raises(ValueError, match="axiverse_assessment is only valid"):
+        validate_document(document)
+
+
+@pytest.mark.parametrize("insert_before_current", [False, True], ids=["after-anchor", "before-anchor"])
+def test_future_check_may_reuse_only_the_validated_current_screen(
+    insert_before_current: bool,
+) -> None:
+    document = synthetic_candidate()
+    axis = _install_axiverse_assessment(document, "OPEN")
+    current_check = axis["checks"][0]
+    future_check = _future_sensitivity_check(
+        [axis["evidence"][0]["identifier"], current_check["evidence_ids"][-1]]
+    )
+    if insert_before_current:
+        axis["checks"].insert(0, future_check)
+    else:
+        axis["checks"].append(future_check)
+
+    validate_document(document)
+
+
+def test_check_linked_candidate_screen_still_requires_assessment_when_both_containers_are_absent() -> None:
+    document = synthetic_candidate()
+    axis = _install_axiverse_assessment(document, "OPEN")
+    axis["checks"][0].pop("axiverse_assessment")
+    document["candidate"]["parameters"].pop("axiverse_subcorridors")
+
+    with pytest.raises(ValueError, match="all three owner subcorridor records"):
+        validate_document(document)
 
 
 def test_raw_json_short_range_contacts_preserve_decimal_precision() -> None:

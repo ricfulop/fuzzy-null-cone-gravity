@@ -1155,6 +1155,29 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
         source_by_id = {source["identifier"]: source for source in corridor["evidence"]}
         if len(source_id_list) != len(source_ids):
             errors.append(f"{cid}: evidence identifiers must be unique within a corridor")
+
+        candidate_screen_source_ids = {
+            source["identifier"]
+            for source in corridor["evidence"]
+            if _is_candidate_axiverse_screen_record(source)
+        }
+        if candidate_screen_source_ids:
+            if cid != "axiverse_fa_and_superradiance":
+                errors.append(
+                    f"{cid}: candidate axiverse screen evidence can only be stored in the axiverse corridor"
+                )
+            linked_candidate_screen_source_ids = {
+                source_id
+                for check in checks
+                for source_id in _candidate_axiverse_screen_ids_linked_by_check(check, source_by_id)
+            }
+            unlinked_candidate_screen_source_ids = (
+                candidate_screen_source_ids - linked_candidate_screen_source_ids
+            )
+            if unlinked_candidate_screen_source_ids:
+                errors.append(
+                    f"{cid}: every candidate axiverse screen evidence record must be linked by a check"
+                )
         check_statuses = [check["status"] for check in checks]
 
         check_ids = [check["check_id"] for check in checks]
@@ -1183,6 +1206,12 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
             check_id = check["check_id"]
             check_status = check["status"]
             purpose = check["purpose"]
+            if "axiverse_assessment" in check and not (
+                cid == "axiverse_fa_and_superradiance" and purpose == "current_exclusion"
+            ):
+                errors.append(
+                    f"{cid}/{check_id}: axiverse_assessment is only valid on the axiverse current-exclusion check"
+                )
             linked_screen_ids = _candidate_axiverse_screen_ids_linked_by_check(check, source_by_id)
             linked_candidate_screen = bool(linked_screen_ids)
             if linked_candidate_screen and cid != "axiverse_fa_and_superradiance":
