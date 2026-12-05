@@ -953,3 +953,21 @@ Tests. test_e_cosmo_v2.py collects 152 tests (146 before): six new (the parametr
 Still open in this slice: M6 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by reference (T31, pending), and the T1 check named by the gate for M5 and M6.
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (174 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, twenty-sixth commit (E-cosmo D86)
+
+M6 is registered: the square roots dropped from the floor sums (gate v2.9, the M6 line), scoped to the two central floors. Its kill set is six checks, because every check that compares a sum or an edge with the central floor reads it:
+
+- **M6** (kind "linear") is switched on by run_checks for its run only (CENTRAL_LINEAR). A central floor (corner "best") is then A + B: NO 0.0025879 eV and IO 0.0048931 eV, where the square-root sums are 0.0587843 eV and 0.0989223 eV. The box floors keep their square roots (test: the switch moves two edges and no box edge).
+- Readers, one line each, as #6919 asks. **points** and **rows** through label: B18, B19, B22, B23, B28 and B30 go from MARGINAL_OSC to SURVIVES_OSC_LCDM; R02 and R16 go to SURVIVES_OSC_LCDM, and R28 and R29 (DE) go to UNRESOLVED_DE. **T24**: the endpoint labels of I24 and I30 (SURVIVES_OSC_LCDM where the gate expects UNRESOLVED_INTERVAL). **T22**: the reported 60-place value of each central floor (one place below A + B). **T21**: the two central brackets (reported, not a kill). **T32**: the two central references (the F60 check and their labels), and the two box-floor labels, because label compares each edge with the central floor. **T34**: the central floors leave the footprint, and I24 and I30 leave the crossing intervals; the gap claim is unchanged.
+- Unchanged: the box floors' values and the S_min(0) interval prescreen (T17 has no failures, so I14, I15, I21 and I27 keep their labels); T28, T31, T33, and rule_b. rule_b and T31 read the frozen references through the raw Rule E and the radicands, not through the new helpers, so they do not see the mutant (test: both are empty under M6). T34_gap_claim is the same single baseline FAIL as before.
+
+Scope for the gate's owner. The gate's M6 line says "the square roots dropped from the floor sums", which could also cover the box floors. The all-four-floor reading (the box floors without square roots too) is not registered. #6855 and #6919 report it on the lane's tree at 10 points, 7 rows, T17 I14 and I15, and T24 I14, I21 and I27; that is their measurement, not one repeated here. The gate owner should choose which reading M6 is. T1, which the gate names for M5 and M6, is still not in the lane.
+
+Results sha256 e1312fcd8d1163978ab654bb5fc41bb02747118cbf8c5bde7561422b89adf078 (was 505a616409b034b3adc57985ee1b0edbba92689971ef44289bfa86e668cfe1eb). Against D85 the results file differs only in the decision field (D86), the M6 entry, and the open list (M7 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 are open; M1 to M6, M13, M14, M30, M33, M38, M39 and M42 are registered). All 18 mutants have as_expected true, and the baseline checks are unchanged (only T34_gap_claim is FAIL).
+
+Tests. test_e_cosmo_v2.py collects 159 tests (152 before): six new (the switch, the sums and their truncation, the floor_sign value layer, the kill set with the gate and the switch unchanged, the named fixtures, and the T21 and T34-gap reports), and one more parametrized kill case (M6). 159 v2 tests and 22 v1 tests pass under -W error with 0 skipped (181 in total). Regenerate the results before the suite.
+
+Still open in this slice: M7 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by reference (T31, pending), and the T1 check named by the gate for M5 and M6. For the gate's owner: the M6 scope above, the T21 roster question (now M5 and M6), and the M8 annotation that omits R22 (#6896, #6924).
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (181 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

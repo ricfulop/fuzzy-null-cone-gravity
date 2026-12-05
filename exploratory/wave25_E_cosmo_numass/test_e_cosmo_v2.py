@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D85).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D86).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -899,6 +899,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M3", ["points", "rows"]),
     ("M4", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
     ("M5", ["T22", "T24", "T32", "T34", "points", "rule_b"]),
+    ("M6", ["T22", "T24", "T32", "T34", "points", "rows"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1230,6 +1231,94 @@ def test_M5_reports_the_floor_brackets_outside_the_roster_and_the_gate_T1_is_not
     assert sorted(set(_names(fails["T21"]))) == ["IO floor_central", "NO floor_central"]
     assert "T21" not in rp.KILL_CHECKS
     assert "T1" not in fails
+
+
+# ---------------------------------------------------------------- M6, the central floors without square roots (D86)
+
+def _under_m6(fn):
+    """Calls fn with the M6 switch on, and switches it off again."""
+    rp.CENTRAL_LINEAR = True
+    try:
+        return fn()
+    finally:
+        rp.CENTRAL_LINEAR = False
+
+
+def test_M6_switches_only_the_two_central_floors_and_no_box_edge():
+    assert not rp.CENTRAL_LINEAR
+    for o in ("NO", "IO"):
+        assert not rp.linear_floor(rp.central_edge(o))
+        assert _under_m6(lambda o=o: rp.linear_floor(rp.central_edge(o)))
+        for corner in ("min", "max"):
+            box = rp.box_edge(o, corner, rp.ZERO)
+            assert not _under_m6(lambda box=box: rp.linear_floor(box))
+            assert _under_m6(lambda box=box: rp.floor_enclosure(box)) == rp.enclosure(box.lightest, box.A, box.B)
+    assert not rp.CENTRAL_LINEAR
+
+
+def test_M6_central_floors_are_the_sums_without_square_roots_and_the_square_root_floors_are_unchanged():
+    """#6841 and #6855: under M6 the central floors are A + B, NO 0.0025879 eV and IO 0.0048931 eV. Off the switch they
+    are the square-root sums, NO 0.0587843 eV and IO 0.0989223 eV (D86)."""
+    no, io = rp.central_edge("NO"), rp.central_edge("IO")
+    assert (no.A, no.B) == (rp.A_BEST, rp.B_BEST)
+    assert (io.A, io.B) == (rp.C_BEST, rp.C_BEST - rp.A_BEST)
+    assert no.A + no.B == F("0.0025879") and io.A + io.B == F("0.0048931")
+    assert abs(_floor(no) - Decimal("0.058784310047344650058868771197")) < Decimal("1e-30")
+    assert abs(_floor(io) - Decimal("0.098922326646596544784353714532")) < Decimal("1e-30")
+    for edge in (no, io):
+        lo, hi = _under_m6(lambda edge=edge: rp.floor_enclosure(edge))
+        assert lo < edge.A + edge.B <= hi and hi - lo == rp.GRID
+        t = _under_m6(lambda edge=edge: rp.floor_truncation(edge, 60))
+        assert t < edge.A + edge.B <= t + rp.SIXTY
+        assert t == edge.A + edge.B - rp.SIXTY    # A + B is on the 60-place grid, so the strict truncation sits one place below
+
+
+def test_M6_floor_sign_compares_exactly_with_the_sum_and_off_the_switch_with_the_square_root_sum():
+    no = rp.central_edge("NO")
+    v = no.A + no.B
+    probes = (v - F(1, 10 ** 30), v, v + F(1, 10 ** 30))
+    assert [_under_m6(lambda s=s: rp.floor_sign(s, no)) for s in probes] == [-1, 0, 1]
+    assert _under_m6(lambda: rp.sign_diff(v, no)) == 0
+    assert [rp.floor_sign(s, no) for s in probes] == [-1, -1, -1]   # the square-root sum is about 0.0588 eV
+
+
+def test_M6_kills_by_the_six_registered_checks_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M6")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert not rp.CENTRAL_LINEAR                  # the switch is off again after the run
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == ["T22", "T24", "T32", "T34", "points", "rows"]
+    assert fails["rule_b"] == [] and fails["T31"] == []   # the frozen radicands and their Rule E certificates are unchanged
+    assert fails["T17"] == [] and fails["T28"] == []      # the box-floor prescreen and T28 are unchanged
+
+
+def test_M6_names_the_fixtures_each_registered_check_reports(gates):
+    gate28, gate29 = gates
+    fails, _ = rp.run_checks(gate28, gate29, "M6")
+    assert _names(fails["points"]) == ["B18", "B19", "B22", "B23", "B28", "B30"]   # MARGINAL_OSC to SURVIVES_OSC_LCDM
+    assert _names(fails["rows"]) == ["R02", "R16", "R28", "R29"]                   # R28 and R29 are DE rows
+    assert _names(fails["T24"]) == ["I24", "I30"]
+    assert len(fails["T32"]) == 8                 # the two central references (F60 and labels) and the two box-floor labels
+    assert sorted(set(_names(fails["T32"]))) == ["IO box3 floor", "IO central floor", "NO box3 floor", "NO central floor"]
+    assert sorted(set(_names(fails["T22"]))) == ["IO floor_central", "NO floor_central"]
+    t34 = fails["T34"]
+    assert len(t34) == 2
+    assert t34[0].startswith("footprint ['IO box3 floor', 'NO box3 floor', 'S_max(IO, 0.0225)', 'S_max(NO, 0.022)', ")
+    assert t34[1].startswith("crossing intervals ['I05', 'I11', 'I12', 'I14', 'I19', 'I21', 'I27', 'I43']")   # no I24, I30
+
+
+def test_M6_reports_the_floor_brackets_outside_the_roster_and_the_gate_T1_is_not_in_the_lane(gates):
+    """The gate's line for M6 says 'T1 fails', and the lane has no T1 (D85, open item). T21 reads the four sum-only floors:
+    under M6 the two central brackets fail and the two box brackets pass. T21 is reported but is not a kill (D86)."""
+    gate28, gate29 = gates
+    base, _ = rp.run_checks(gate28, gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M6")
+    assert len(fails["T21"]) == 4
+    assert sorted(set(_names(fails["T21"]))) == ["IO floor_central", "NO floor_central"]
+    assert "T21" not in rp.KILL_CHECKS
+    assert "T1" not in fails
+    assert fails["T34_gap_claim"] == base["T34_gap_claim"]   # the printed gap claim is the same as the baseline's
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

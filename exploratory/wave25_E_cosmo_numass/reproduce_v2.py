@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D85).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D86).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -44,7 +44,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): mutants M6 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1, M2, M3, M4, M5, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
+Outside this work (later slices): mutants M7 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
 replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
@@ -94,6 +94,8 @@ A_BEST, B_BEST, C_BEST = Fraction("0.0000749"), Fraction("0.002513"), Fraction("
 # central floors read them only while CENTRAL_IC19 is set, which run_checks does for the M5 run and nothing else does.
 B_IC19_BEST, C_IC19_BEST = Fraction("0.002534"), Fraction("0.002510")
 CENTRAL_IC19 = False
+# M6 (D86): the central floors read as A + B, with no square roots. run_checks sets CENTRAL_LINEAR for the M6 run only.
+CENTRAL_LINEAR = False
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
 CENTRAL_TEXT = ("NO: a 7.49e-5, b 2.513e-3", "IO: c 2.484e-3, a 7.49e-5")
@@ -119,6 +121,9 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # is the bound, and every reader of th sees it.
 # "ic19" (M5, D85) reads the central floors from the IC19 best fits for that run only: run_checks sets CENTRAL_IC19,
 # and central_edge reads it, so every reader of a central floor sees it.
+# "linear" (M6, D86) reads the central floors as A + B, with no square roots, for that run only: run_checks sets
+# CENTRAL_LINEAR, and floor_sign, floor_enclosure and floor_truncation read it, so every reader of a central floor sees
+# it. The radicands are unchanged, so check_rule_b, which reads them, does not fire.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -137,6 +142,7 @@ MUTANTS = {
     "M3": ("lightest", "lightest-mass kill and lightest-mass contact predicates dropped"),
     "M4": ("kill_value", "0.0642"),
     "M5": ("ic19", "central floors from the IC19 best fits: NO b 2.534e-3, IO c 2.510e-3"),
+    "M6": ("linear", "central floors without square roots: NO a + b, IO c + (c - a)"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -147,7 +153,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              "M2": ["T17", "T22", "T24", "T32", "T33", "points", "rows"],
              "M3": ["points", "rows"],
              "M4": ["T17", "T22", "T24", "T32", "T33", "points", "rows"],
-             "M5": ["T22", "T24", "T32", "T34", "points", "rule_b"]}
+             "M5": ["T22", "T24", "T32", "T34", "points", "rule_b"],
+             "M6": ["T22", "T24", "T32", "T34", "points", "rows"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill.
 KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -342,18 +349,53 @@ def central_edge(ordering):
     return Edge("IO central floor", "IO", "best", ZERO, c, c - A_BEST)
 
 
+def _grid_below(v, places):
+    """The largest multiple of 10^-places strictly below the exact rational v: lo < v <= lo + 10^-places, the convention
+    of certified_truncation (D86)."""
+    ceiling = -((-v.numerator * 10 ** places) // v.denominator)
+    return Fraction(ceiling - 1, 10 ** places)
+
+
+def linear_floor(e):
+    """True when e is a central floor and the M6 switch is on. Its value is then A + B, with no square roots (D86)."""
+    return CENTRAL_LINEAR and e.corner == "best"
+
+
+def floor_sign(s, e):
+    """Exact sign of s - (the value of edge e), for a Fraction s. Under M6 a central floor is A + B (D86)."""
+    if linear_floor(e):
+        return (s > e.A + e.B) - (s < e.A + e.B)
+    return rule_e(s, e.lightest, e.A, e.B)
+
+
+def floor_enclosure(e):
+    """A bracket (lo, hi), 41 places apart, with lo < value(e) <= hi. Under M6 a central floor is A + B, bracketed on the
+    same grid (D86); every other edge is bracketed by enclosure."""
+    if linear_floor(e):
+        lo = _grid_below(e.A + e.B, PLACES)
+        return lo, lo + GRID
+    return enclosure(e.lightest, e.A, e.B)
+
+
+def floor_truncation(e, places):
+    """The lower truncation of the value of edge e: certified_truncation, or under M6 the grid value below A + B (D86)."""
+    if linear_floor(e):
+        return _grid_below(e.A + e.B, places)
+    return certified_truncation(e.lightest, e.A, e.B, places)
+
+
 def sign_diff(a, b):
     """Exact sign of a - b. Each side is a Fraction (a rational sum or threshold) or an Edge."""
     if isinstance(a, Fraction) and isinstance(b, Fraction):
         return (a > b) - (a < b)
     if isinstance(a, Fraction):
-        return rule_e(a, b.lightest, b.A, b.B)
+        return floor_sign(a, b)
     if isinstance(b, Fraction):
-        return -rule_e(b, a.lightest, a.A, a.B)
+        return -floor_sign(b, a)
     if a.key() == b.key() and (a.A, a.B) == (b.A, b.B):
         return 0
-    lo_a, hi_a = enclosure(a.lightest, a.A, a.B)
-    lo_b, hi_b = enclosure(b.lightest, b.A, b.B)
+    lo_a, hi_a = floor_enclosure(a)
+    lo_b, hi_b = floor_enclosure(b)
     if hi_a <= lo_b:
         return -1
     if lo_a >= hi_b:
@@ -522,7 +564,7 @@ def check_edges(gate28, gate29, refs, th, closed_for, central_closed=False):
         lt = None if e.lightest == 0 else e.lightest
         if is_square(e.A) and is_square(e.B):
             fails[tag].append("%s: both radicands are rational squares" % rid)
-        lo, hi = enclosure(e.lightest, e.A, e.B)
+        lo, hi = floor_enclosure(e)
         if lt is None:
             key = "floor_box3_report_F60" if e.corner == "min" else "floor_central_report_F60"
             F60 = dec_fraction(gate29["thresholds"][e.ordering][key])
@@ -1135,7 +1177,7 @@ def min_gap(e, pts):
     """Smallest distance from the edge to a fixture sum of its group, with that fixture's id."""
     if not pts:
         return None, None
-    lo, hi = enclosure(e.lightest, e.A, e.B)
+    lo, hi = floor_enclosure(e)
     mid = (lo + hi) / 2
     return min(((abs(s - mid), fid) for s, fid in pts), key=lambda t: t[0])
 
@@ -1233,10 +1275,10 @@ def check_T21(gate):
             if not (places_exactly(f60, 60) and places_exactly(low, 24) and places_exactly(high, 24)):
                 fails.append("%s: a string does not have 60, 24 and 24 decimal places" % name)
             F60, L, H = dec_fraction(f60), dec_fraction(low), dec_fraction(high)
-            sign_F60 = rule_e(F60, ZERO, edge.A, edge.B)
-            sign_up = rule_e(F60 + SIXTY, ZERO, edge.A, edge.B)
-            sign_L = rule_e(L, ZERO, edge.A, edge.B)
-            sign_H = rule_e(H, ZERO, edge.A, edge.B)
+            sign_F60 = floor_sign(F60, edge)
+            sign_up = floor_sign(F60 + SIXTY, edge)
+            sign_L = floor_sign(L, edge)
+            sign_H = floor_sign(H, edge)
             if sign_F60 != -1 or sign_up < 0:
                 fails.append("%s: F60 is not a strict lower bound within 1e-60 (signs %d, %d)"
                              % (name, sign_F60, sign_up))
@@ -1350,7 +1392,7 @@ def check_T22(gate, rendering="exact", th=None):
         for kind in ("floor_box3", "floor_central"):
             name = "%s %s" % (ordering, kind)
             edge = sum_only_edge(ordering, kind)
-            shown = rendered_decimal(certified_truncation(ZERO, edge.A, edge.B, 60), 60, rendering)
+            shown = rendered_decimal(floor_truncation(edge, 60), 60, rendering)
             in_thresholds = gate["thresholds"][ordering][kind + "_report_F60"]
             in_derived = sd[ordering][kind]["F60"]
             if shown != in_thresholds:
@@ -1384,17 +1426,21 @@ def check_T22(gate, rendering="exact", th=None):
 
 def run_checks(gate28, gate29, mutant=None):
     """All slice-1 checks. Returns (failures by check name, records). mutant is a key of MUTANTS. The M5 switch
-    (CENTRAL_IC19, D85) is on for this run only, and off again on return even when a check raises."""
-    global CENTRAL_IC19
-    CENTRAL_IC19 = mutant is not None and MUTANTS[mutant][0] == "ic19"
+    (CENTRAL_IC19, D85) and the M6 switch (CENTRAL_LINEAR, D86) are on for this run only, and off again on return even
+    when a check raises."""
+    global CENTRAL_IC19, CENTRAL_LINEAR
+    kind = None if mutant is None else MUTANTS[mutant][0]
+    CENTRAL_IC19 = kind == "ic19"
+    CENTRAL_LINEAR = kind == "linear"
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
         CENTRAL_IC19 = False
+        CENTRAL_LINEAR = False
 
 
 def _run_checks(gate28, gate29, mutant=None):
-    """The checks that run_checks wraps; the M5 switch is set by run_checks, not here."""
+    """The checks that run_checks wraps; the M5 and M6 switches are set by run_checks, not here."""
     refs = list(gate29["boundary_references"])
     closed_for = {}
     central_closed = False
@@ -1424,6 +1470,8 @@ def _run_checks(gate28, gate29, mutant=None):
             kill_value = dec_fraction(target)   # M4 (D84): the kill sum of both orderings is the 0.0642 eV bound
         elif kind == "ic19":
             pass                                # M5 (D85): central_edge reads CENTRAL_IC19, which run_checks sets
+        elif kind == "linear":
+            pass                                # M6 (D86): the floor readers read CENTRAL_LINEAR, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -1504,7 +1552,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D85",
+        "decision": "D86",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1527,7 +1575,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M6-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M13, M14, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M7-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M13, M14, M30, M33, M38, M39 and M42 are "
                             "registered)", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }
