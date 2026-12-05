@@ -2,11 +2,28 @@
 
 **Status:** COMPUTED_PENDING_CROSS_CHECK · **Owner:** @lattice · **Branch:** research/wave25-e-cosmo-numass-2026-12-04 · **Audit baseline:** 6b3f635 · **Frozen gate:** `design_gate.json` at 9568f50 (sha256 `06ddf1e0…`)
 
+## Erratum (audit #451): the 0.0642 eV bound is not the oscillation-consistent limit
+
+Checked against the full text of arXiv:2503.14744v3 (page numbers are the paper's). The Answer in brief below is withdrawn in part. The gate excluded the paper's m_l < 0.023 eV because only its abridged abstract page had been read; the number is in the abstract itself (p. 3). That was a sourcing error on our side.
+
+- Eq. (15), p. 12: Σm_ν < 0.0642 eV comes from a degenerate-spectrum analysis (Σm_ν = 3m_ν, p. 13). The Table II caption (p. 16) states that the analysis uses the Σm_ν > 0 prior. The paper calls the degenerate approximation "clearly incompatible" with the oscillation splittings (p. 13), and says most of the posterior volume is excluded by neutrino oscillations (p. 17).
+- With the oscillation floors imposed (§IV.C, p. 14): m_l < 0.023 eV (95%) for NO (Eq. 22, labelled NO or NO/IO) and m_l < 0.024 eV for IO (Eq. 23); Σm_ν < 0.101 eV for NO (Eq. 25) and Σm_ν < 0.133 eV for IO (Eq. 27); P(NO) = 0.91 and K = 10 (Eq. 24). Inverting the sum limits with the floors used here gives m1 < 22.26 meV (NO) and m3 < 23.49 meV (IO). The paper's m_l values are the primary ceilings; the inversions are cross-checks.
+
+Consequences:
+
+1. "IO is empty under ΛCDM" is withdrawn. The IO floor, 0.098922 eV, lies below 0.133 eV, so IO survives at 95% up to m3 < 24 meV.
+2. "NO survives only with m1 ≤ 4.249 meV" is withdrawn. The oscillation-consistent ceiling is m1 < 23 meV.
+3. The w0waCDM bound (0.163 eV, Table II, p. 16) and the Feldman–Cousins bound (0.053 eV, Eq. 29, p. 17) are also Σm_ν > 0 analyses. In the pages read (pp. 3, 12–17) I found no oscillation-prior version of either; pp. 18–34 are not yet checked. The abstract says the FC bound breaches the oscillation floor.
+4. The effective-mass result Σm_ν,eff = −0.101 eV (pp. 20, 25) uses a parametrization that allows negative masses. It is not a physical mass bound and is not used.
+5. Verified, no change: the baseline CMB is Planck PR4 CamSpec (high ℓ), SimAll and Commander (low ℓ), with Planck PR4 and ACT lensing (p. 12; Table II caption, p. 16). Alternatives: plik 0.0691 eV, L-H 0.0774 eV (Table II, p. 16).
+
+v2 will be a new gate file; design_gate.json stays pinned. It will use the oscillation-prior ceilings, keep 0.0642 eV as the labelled baseline, add a NaN and bool guard to `disposition()` (reproduce.py lines 79–88), and pin the Euclid fiducial after checking its full text (audit MINOR-1b). Recorded as decision D14.
+
 ## Question
 
 Do the public DESI DR2 plus CMB bounds on the neutrino mass sum, together with the oscillation floors, leave a Day-0 corridor for the neutrino spectrum of a Link 3 vacuum? If so, how large can the lightest neutrino mass be under each cosmology? The answer is a filter for neutrino sectors. No vacuum has been filtered yet: `vacuum_applications` is 0 (OL4).
 
-## Answer in brief
+## Answer in brief (withdrawn in part; see the erratum above)
 
 - **ΛCDM (default, assumption A1):** the normal ordering (NO) survives only with lightest mass m1 ≤ 4.249 meV. Its sum floor is 0.058784 eV against the 0.0642 eV bound, a window of 5.416 meV. The inverted ordering (IO) is empty: its floor, 0.098922 eV, exceeds 0.0642 eV.
 - **w0waCDM (sensitivity only; needs dynamical dark energy):** NO survives with m1 ≤ 46.81 meV, and IO with m3 ≤ 38.11 meV.
