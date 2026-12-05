@@ -1,42 +1,56 @@
 {
-  "schema": "wave25-e1a-crosscheck-design-gate-v1",
-  "lane": "Lane E1a cross-check: independent verifier of the dimension-6 p -> e+ pi0 corridor (builder: swift-cobalt)",
-  "question": "Under the physical dimension-6 scaling tau proportional to M_X^4 alpha_G^-2, does any one-loop unification anchor change its survival class relative to the inverted Wave 10 Pillar 4 form tau proportional to (38/alpha_G^-1)^2, and is that class robust to the normalization band?",
+  "schema": "wave25-e1a-crosscheck-design-gate-v2",
+  "revision": 2,
+  "status": "FROZEN_BEFORE_REVISION_2_OUTPUTS",
+  "supersedes": {
+    "revision": 1,
+    "sha256": "1246a587e38ffa0f84c0dea467e27e9e70be427fa1046153ede7f83bfadac28a",
+    "committed_with_outputs_in": "47b5574",
+    "note": "Revision 1 and its outputs were committed together, so its pre-generation freeze cannot be shown from git history. Revision 2 is committed alone, before any revision-2 output is generated. Every numeric input is unchanged."
+  },
+  "revision_reason": "Review of run 89f9cfd2 (board #204): freeze provenance, whole-handoff replay and the triple label. Builder policy v1.1 (commit 3a04690, board #217): no universal normalization, exposure-labelled bounds, conditional scale gain.",
+  "lane": "Lane E1a cross-check: independent verifier of the dimension-6 p -> e+ pi0 corridor (builder: swift-cobalt). It checks derivations. It does not validate the builder's corridor or the sourced numbers.",
+  "question": "Under the physical dimension-6 scaling tau/B proportional to M_X^4 alpha_G^-2, which one-loop unification anchors change survival class relative to the inverted Pillar 4 form tau proportional to (38/alpha_G^-1)^2, and how does each class depend on the normalization?",
   "scope": {
     "channel": "p -> e+ pi0",
+    "channel_convention": "tau/B = partial lifetime 1/Gamma(p -> e+ pi0); bounds at 90% CL",
     "operator": "dimension-6 gauge-boson (X,Y) exchange at tree level",
     "excluded": [
       "dimension-5 triplet exchange",
       "RPV p -> nubar K+",
       "two-loop running and threshold effects beyond the stated one-loop threshold",
       "lattice recomputation of the hadronic matrix element and renormalization factor"
-    ]
+    ],
+    "normalization": "absolute lifetimes are conditional on tau_ref; no universal normalization is asserted"
   },
   "inputs": {
     "tau_superK_yr": {
       "value": 2.4e34,
-      "role": "lower bound on the partial lifetime tau/B(p -> e+ pi0), 90% CL, compared with the partial lifetime 1/Gamma(p -> e+ pi0)",
-      "source": "Super-Kamiokande, arXiv:2010.16098 (A. Takenaka et al.), enlarged fiducial volume, 450 kton-yr",
-      "status": "value taken from a search excerpt on 2026-12-04; to be re-read in the paper"
+      "role": "lower bound on tau/B(p -> e+ pi0), 90% CL",
+      "exposure": "450 kton-years, Super-Kamiokande I-IV (enlarged fiducial volume)",
+      "source": "Super-Kamiokande, arXiv:2010.16098, Phys. Rev. D 102 (2020) 112011",
+      "status": "value taken from a search excerpt on 2026-12-04; re-reading the paper is still pending"
     },
     "tau_hyperK_10yr_candidate_yr": {
       "value": 7.8e34,
-      "role": "projected 90% CL sensitivity for p -> e+ pi0",
-      "source": "value quoted by a 2020 accelerator-neutrino oscillation paper, per a search excerpt. The search also listed arXiv:2002.04890 (Three-flavour oscillations with accelerator neutrino beams), which was not opened. Hyper-K design report arXiv:1805.04163 not yet read.",
-      "status": "UNVERIFIED: the run time behind this number is not confirmed as 10 years"
+      "role": "projected 90% CL sensitivity for p -> e+ pi0, single detector",
+      "exposure": "1.9 Mton-years, one tank, 10 years",
+      "source": "attributed to the Hyper-Kamiokande design report arXiv:1805.04163; the 10-year run time follows the Fig. 149 caption as read by the source-check lane (board #255)",
+      "status": "value and run time attributed, not re-read by this lane; not yet checked by the source-check lane as of board #242"
     },
     "tau_hyperK_20yr_snowmass_yr": {
       "value": 1.0e35,
       "role": "projected reach for p -> e+ pi0",
-      "source": "Snowmass white paper arXiv:2203.02029 as excerpted by a search: about 1e35 yr from 20 years of running",
-      "status": "20-year figure, not 10-year; the Pillar 4 label '~10 yr' for 1e35 yr is therefore suspect"
+      "exposure": "3.8 Mton-years over 20 years (builder label; the excerpt does not state its exposure)",
+      "source": "Snowmass white paper arXiv:2203.02029, as excerpted; attribution from builder gate v1.1 (commit 3a04690)",
+      "status": "20-year projection, not 10-year; the Pillar 4 label '~10 yr' for 1e35 yr is therefore wrong; exposure check pending"
     },
     "tau_ref": {
       "value": 1.0e35,
       "M_ref_GeV": 1.0e16,
       "alpha_G_inv_ref": 38.0,
       "source": "inherited normalization: exploratory/wave10_pillar4_experimental_predictions/channel345_gw_cmb_sm_bounds.py lines 320-322",
-      "status": "inherited, NOT independently derived (open limit)"
+      "status": "inherited, NOT derived; sensitivity reference only under the normalization policy below"
     },
     "M_Z_GeV": {
       "value": 91.1876,
@@ -75,6 +89,22 @@
       "status": "ASSUMED sensitivity parameter, NOT a measured uncertainty"
     }
   },
+  "normalization_policy": {
+    "tau_ref": "Sensitivity reference only. Absolute partial lifetimes are reported as conditional on tau_ref and are never a benchmark prediction.",
+    "builder_policy": "Builder gate v1.1 (commit 3a04690) forbids a universal tau_ref(M_X, alpha_GUT). A benchmark normalization must come from named Wilson-coefficient, running, flavor and lattice inputs, which this lane does not derive.",
+    "window_rule": "For each physical anchor, report the factors f of tau_ref over which the anchor is HYPERK_10YR_FALSIFIABLE: f in [tau_superK / tau_physical, tau_hyperK_10yr_candidate / tau_physical)."
+  },
+  "normalization_free_outputs": [
+    "one-loop meeting scale and alpha_G^-1 at each pairwise anchor",
+    "third-coupling mismatch at each anchor, in alpha^-1 units",
+    "sign of the alpha_G exponent under each scaling form (physical alpha_G^-2, Pillar 4 alpha_G^+2)",
+    "scale gain at fixed alpha_G^-1: (tau_HK / tau_SK)^(1/4) for the 10-year and 20-year projections"
+  ],
+  "scale_gain_reference": {
+    "hyperk_10yr_over_superK": 1.3426748071413253,
+    "hyperk_20yr_over_superK": 1.4287202148493998,
+    "source": "builder gate v1.1 (commit 3a04690), conditional_scale_gain; checked here by independent computation"
+  },
   "decision_rules": {
     "scaling_physical": "tau = tau_ref * (M_X / M_ref)^4 * (alpha_G^-1 / alpha_ref^-1)^2 (from Gamma proportional to alpha_G^2 / M_X^4)",
     "scaling_inverted": "tau = tau_ref * (M_X / M_ref)^4 * (alpha_ref^-1 / alpha_G^-1)^2 (Pillar 4 form, compared only)",
@@ -85,7 +115,13 @@
     },
     "robust": "a class is ROBUST when it is identical at tau / normalization_band_factor and at tau * normalization_band_factor",
     "triple_tolerance_alpha_inv": 1.0,
-    "triple_status": "GUT_CANDIDATE when the third coupling, run to the meeting scale, differs from alpha_G^-1 by less than triple_tolerance_alpha_inv; otherwise NOT_TRIPLE_UNIFIED"
+    "triple_status": "WITHIN_TOLERANCE when the third coupling, run to the meeting scale, differs from alpha_G^-1 by less than triple_tolerance_alpha_inv; otherwise OUTSIDE_TOLERANCE. WITHIN_TOLERANCE is a pairwise-anchor condition only. It is not an exact triple meeting and not a GUT claim."
+  },
+  "class_vocabulary_map": {
+    "EXCLUDED_NOW": "already_excluded",
+    "HYPERK_10YR_FALSIFIABLE": "within_forecast_corridor",
+    "BEYOND_HYPERK_10YR": "beyond_reference_forecast (10-year scenario; the 20-year scenario is 1e35 yr)",
+    "incomplete": "not assigned by this lane: the vacuum, the M_X/M_U relation, Wilson coefficients, running and lattice inputs are absent"
   },
   "flags": {
     "FLAG_SCALING": "an anchor whose class differs between the physical and the inverted scaling",
@@ -94,6 +130,8 @@
   "outputs": ["verification.json", "decisions.tsv", "report.md"],
   "kill_criteria": [
     "If the physical and inverted scalings agree on every anchor class, the scaling finding has no verdict impact; it is still recorded.",
-    "If an input cannot be traced to a source, its verdict is reported as HOLD and never as PASS."
+    "If an input cannot be traced to a source, its verdict is reported as HOLD and never as PASS.",
+    "If an anchor is reported as an exact triple meeting or a GUT result, this lane rejects the claim.",
+    "If an absolute partial lifetime is reported without its tau_ref condition, this lane rejects the claim."
   ]
 }
