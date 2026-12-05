@@ -106,7 +106,7 @@ def _get_recommended_orientifold(cand: dict[str, Any]) -> dict[str, Any]:
 def _extract_validated_o7_hits_s(cand: dict[str, Any]) -> bool:
     """Extract strict-bool o7_hits_S from top-level and reconcile optional recommended_orientifold.o7_hits_S (@basalt #1524)."""
     cid = cand.get("id")
-    top_v = _require_strict_bool(cand["o7_hits_S"], "o7_hits_S", cid)
+    top_v = _require_strict_bool(cand.get("o7_hits_S"), "o7_hits_S", cid)
     rec_orient = _get_recommended_orientifold(cand)
     rec_v = rec_orient.get("o7_hits_S")
     if rec_v is not None:

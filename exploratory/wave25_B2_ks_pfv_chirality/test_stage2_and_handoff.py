@@ -863,6 +863,25 @@ def test_strict_bool_and_duplicate_key_intake_guards(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="conflicting s_is_o7"):
         run_b1_handoff(in_dup, tmp_path / "dup_out.json")
 
+    # End-to-end public run_b1_handoff rejects string-bool bypass mutations (@swift-pulsar #1607)
+    for idx_m, bad_cand in enumerate(
+        [
+            {**base, "id": "BAD_PAIR", "o7_hits_S": "false", "s_is_o7": "false"},
+            {**base, "id": "BAD_SIS", "s_is_o7": "false"},
+            {**base, "id": "BAD_NESTED_SIS", "recommended_orientifold": {"s_is_o7": "false"}},
+            {**base, "id": "BAD_NESTED_O7", "recommended_orientifold": {"o7_hits_S": "false"}},
+            {**base, "id": "BAD_RO_CONTAINER", "recommended_orientifold": "not-an-object"},
+        ]
+    ):
+        in_m = tmp_path / f"pub_bad_bool_{idx_m}.json"
+        in_m.write_text(json.dumps({"candidates": [bad_cand]}), encoding="utf-8")
+        with pytest.raises(ValueError):
+            run_b1_handoff(in_m, tmp_path / f"pub_bad_out_{idx_m}.json")
+
+    # Missing o7_hits_S raises ValueError even when helper is called directly (@swift-pulsar #1607)
+    with pytest.raises(ValueError, match="strict JSON boolean"):
+        _extract_validated_o7_hits_s({"id": "MISSING_O7"})
+
 
 def test_case1_p2_marks_evaluated_replay() -> None:
     """Verify live Case I (s_is_o7=True) B1b -> B2 evaluation across all 11 certified marks (case1_p2_marks.json)."""
@@ -949,3 +968,100 @@ def test_case1_p2_marks_evaluated_replay() -> None:
     w10 = by_id["KS_74_4_28_CASE1_R69_53b6e8b0"]["all_certified_pfv_witnesses"][10]
     assert w10["M"] == [4, 2, -10, 0] and w10["K_pub"] == [-2, -3, 5, 0] and w10["Q_PFV"] == "32"
     assert Fraction(73, 2) - Fraction(w10["Q_PFV"]) == Fraction(9, 2)
+
+    # @voxel #1648 witness-level Case I budget: 184/193 appearances & 99/104 distinct tuples fit L_all - 7/2
+    fit_appearances = 0
+    distinct_all: dict[tuple[Any, ...], tuple[Fraction, Fraction, bool]] = {}
+    for rec in by_id.values():
+        l_net = Fraction(rec["L_budget"]) - Fraction(7, 2)
+        b2v = rec["b2_vertex_hash_id"]
+        for w in rec["all_certified_pfv_witnesses"]:
+            q_val = Fraction(w["Q_PFV"])
+            fits = q_val <= l_net
+            if fits:
+                fit_appearances += 1
+            is_ae = all(x % 2 == 0 for x in w["M"]) and all(x % 2 == 0 for x in w["K_pub"])
+            distinct_all[(b2v, tuple(w["M"]), tuple(w["K_std"]))] = (q_val, l_net, is_ae)
+    assert fit_appearances == 184
+    assert len(distinct_all) == 104
+    assert sum(1 for q_val, l_net, _ in distinct_all.values() if q_val <= l_net) == 99
+    ae_tuples = [(q_val, l_net) for q_val, l_net, is_ae in distinct_all.values() if is_ae]
+    assert len(ae_tuples) == 8 and all(q_val <= l_net for q_val, l_net in ae_tuples)
+
+
+def test_case1_crosswalk_and_primal_rays_replay() -> None:
+    """Verify exact D23 vs case1_p2_marks 64-hex crosswalk, KS_74_4_28 R69 [64,70,73] audit, and KS_74_4_04 primal T action.
+
+    Closes @calcite #1531, @torus #1685, @swift-pulsar #1806, and unblocks @torus #2145.
+    """
+    from reproduce import _strict_json_loads
+
+    cw_path = ROOT / "case1_crosswalk_and_primal_rays.json"
+    cw = _strict_json_loads(cw_path.read_text(encoding="utf-8"))
+    json.dumps(cw, allow_nan=False)
+
+    assert cw["case1_p2_marks_sha256"] == "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb"
+
+    # 1. Exact 7-star D23 crosswalk: 4/4 shared stars match case1_p2_marks.json to all 64 hex chars
+    d23 = cw["d23_seven_star_crosswalk"]
+    assert d23["distinct_polytope_ray_pairs_count"] == 6
+    assert d23["exploratory_star_records_count"] == 7
+    assert d23["exact_full_fan_matches_with_case1_p2_marks"] == 4
+    assert d23["additional_d23_only_marks_count"] == 3
+    assert d23["union_distinct_canonical_case1_marks_count"] == 14
+    assert len(d23["records"]) == 7
+    for rec in d23["records"]:
+        assert len(rec["canonical_compact_fan_sha256"]) == 64
+        assert len(rec["d23_post1515_default_spaced_sha256"]) == 64
+        assert rec["canonical_compact_fan_sha256"] != rec["d23_post1515_default_spaced_sha256"]
+
+    # Cross-check all 4 matched 64-hex fan digests directly against case1_p2_handoff_evaluated.json
+    ev = _strict_json_loads((ROOT / "case1_p2_handoff_evaluated.json").read_text(encoding="utf-8"))
+    ev_fans = {r["polytope_id"]: r["b1_mark_key"]["primal_fan_sha256"] for r in ev["results"]}
+    matched = [r for r in d23["records"] if r["exact_match_in_case1_p2_marks"]]
+    assert len(matched) == 4
+    for r in matched:
+        assert ev_fans[r["matched_case1_mark_id"]] == r["canonical_compact_fan_sha256"]
+
+    # 2. KS_74_4_28 R69 10-star audit (@torus #1685): 9 NOT_BIG + 1 CERTIFIED ([64,70,73])
+    r69 = cw["ks_74_4_28_r69_star_contraction_audit"]
+    assert r69["total_unimodular_stars"] == 10
+    assert r69["certified_count"] == 1
+    assert r69["not_big_count"] == 9
+    cert = [s for s in r69["stars"] if s["contraction_status"] == "CERTIFIED"]
+    assert len(cert) == 1
+    assert cert[0]["star_verts"] == [64, 70, 73]
+    assert cert[0]["matches_pinned_KS_74_4_28_CASE1_R69"] is True
+    assert cert[0]["canonical_compact_fan_sha256"] == ev_fans["KS_74_4_28_CASE1_R69_53b6e8b0"]
+
+    # 3. KS_74_4_04 canonical 100-point primal lattice + exact T involution (@torus #2145)
+    p04 = cw["ks_74_4_04_canonical_primal_lattice_and_T_action"]
+    pts = [tuple(pt) for pt in p04["primal_points_N"]]
+    assert len(pts) == 100 and pts[0] == (0, 0, 0, 0)
+    assert pts[1:] == sorted(pts[1:])
+    assert len(p04["active_primal_ray_indices"]) == 78
+    T = p04["dual_row_involution_T"]
+    perm = p04["primal_point_permutation_under_T"]
+    assert len(perm) == 100 and set(perm) == set(range(100))
+    # Verify T^2 = I, T @ v == pts[perm[i]], T @ parity_t == parity_t (mod 2) in N/2N, and R11 <-> R13 star swap
+    t_par = [1, 1, 1, 1]
+    t_par_img = [sum(T[r][c] * t_par[c] for c in range(4)) % 2 for r in range(4)]
+    assert t_par_img == [1, 1, 1, 1]
+    for i, v in enumerate(pts):
+        assert perm[perm[i]] == i
+        img = tuple(sum(T[r][c] * v[c] for c in range(4)) for r in range(4))
+        assert img == pts[perm[i]]
+    # Verify exact pairing invariance <u @ T, T @ v> == <u, v> across all dual vertices x 100 primal points
+    for u in p04["dual_vertices_M"]:
+        uT = tuple(sum(u[r] * T[r][c] for r in range(4)) for c in range(4))
+        assert (sum(a * b for a, b in zip(uT, t_par)) % 2) == (sum(a * b for a, b in zip(u, t_par)) % 2)
+        for i, v in enumerate(pts):
+            assert sum(a * b for a, b in zip(uT, pts[perm[i]])) == sum(a * b for a, b in zip(u, v))
+    swaps = p04["key_case1_swaps"]
+    assert swaps["R11_coord"] == [-1, -1, 1, 1] and swaps["R11_image_index"] == 13
+    assert swaps["R13_coord"] == [-1, -1, 1, 3] and swaps["R13_image_index"] == 11
+    assert swaps["R11_star_image_indices"] == [2, 7, 36]
+    assert swaps["R13_star_image_indices"] == [2, 5, 32]
+    # Verify star barycenter identities v1+v2+v3 == 3*vS for both R11 and R13
+    for s_idx, star in [(11, [2, 5, 32]), (13, [2, 7, 36])]:
+        assert tuple(sum(pts[a][k] for a in star) for k in range(4)) == tuple(3 * pts[s_idx][k] for k in range(4))
