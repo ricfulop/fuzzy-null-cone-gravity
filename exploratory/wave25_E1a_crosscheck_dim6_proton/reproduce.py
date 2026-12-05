@@ -1,28 +1,42 @@
 #!/usr/bin/env python3
-"""Entry point for the Lane E1a cross-check: regenerate, validate the handoff, run the tests.
+"""Entry point for the Lane E1a cross-check, revision 2.
 
-Every step runs in this folder with -B, so no bytecode or pytest cache is written.
+1. Replay the committed handoff (verification.json, decisions.tsv, report.md) from the frozen gate.
+   This runs before any regeneration, so the committed files are what gets checked.
+2. Regenerate the outputs into a temporary folder and replay that handoff as well.
+3. Run the tests with -W error and no pytest cache.
+Every step runs with -B, so no bytecode is written in this folder.
 """
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STEPS = (
-    [sys.executable, "-B", "verify_dim6_corridor.py"],
-    [sys.executable, "-B", "handoff_check.py"],
-    [sys.executable, "-B", "-m", "pytest", "-p", "no:cacheprovider", "-W", "error", "-v",
-     "test_verify_dim6.py", "test_handoff_tamper.py"],
-)
+PY = [sys.executable, "-B"]
+PYTEST = PY + [
+    "-m", "pytest", "-p", "no:cacheprovider", "-W", "error", "-v",
+    "test_verify_dim6.py", "test_handoff_tamper.py",
+]
+
+
+def _run(cmd):
+    print("+ " + " ".join(cmd), flush=True)
+    return subprocess.run(cmd, cwd=str(HERE), check=False).returncode
 
 
 def main():
-    for cmd in STEPS:
-        print("+ " + " ".join(cmd), flush=True)
-        completed = subprocess.run(cmd, cwd=str(HERE), check=False)
-        if completed.returncode != 0:
-            return completed.returncode
-    return 0
+    code = _run(PY + ["handoff_check.py"])
+    if code:
+        return code
+    with tempfile.TemporaryDirectory(prefix="e1a_regen_") as scratch:
+        code = _run(PY + ["verify_dim6_corridor.py", "--out", scratch])
+        if code:
+            return code
+        code = _run(PY + ["handoff_check.py", "--dir", scratch])
+        if code:
+            return code
+    return _run(PYTEST)
 
 
 if __name__ == "__main__":

@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Handoff validator for the Lane E1a cross-check.
+"""Handoff replay for the Lane E1a cross-check, revision 2.
 
-validate_handoff and validate_decisions recompute every derived field from the
-frozen design_gate.json and return the list of mismatches (empty when clean).
-The recomputation reuses verify_dim6_corridor, so it catches tampering and drift
-in the committed outputs, not an error in a formula that both files share.
+check_directory replays a folder's handoff from the frozen design_gate.json:
+verification.json field by field, decisions.tsv and report.md line by line. It
+returns the mismatches, an empty list when clean. Numbers compare at relative
+tolerance 1e-12, so last-digit libm differences across platforms do not count
+as tampering. Strings, keys, list contents and text files compare exactly.
+The replay reuses verify_dim6_corridor, so it catches tampering and drift in
+the committed outputs, not an error in a formula that both files share.
 Standard library only.
 """
+import argparse
 import json
 import math
 import sys
@@ -16,7 +20,7 @@ import verify_dim6_corridor as v
 
 HERE = Path(__file__).resolve().parent
 
-TOP_KEYS = ("design_gate_sha256", "inputs", "scaling_audit", "anchors", "corridor", "summary")
+TOP_KEYS = ("design_gate_sha256", "inputs", "scaling_audit", "anchors", "corridor", "summary", "scale_gain")
 INPUT_ECHO = {
     "tau_superK_yr": v.TAU_SK,
     "tau_hyperK_10yr_candidate_yr": v.TAU_HK10,
@@ -60,8 +64,25 @@ def _record(label, got, want):
     ]
 
 
+def _text_mismatches(label, text, expected):
+    """Exact comparison of a text file with its replay, reported line by line."""
+    if text == expected:
+        return []
+    got_lines = text.splitlines()
+    want_lines = expected.splitlines()
+    problems = []
+    if len(got_lines) != len(want_lines):
+        problems.append("%s line count %d != %d" % (label, len(got_lines), len(want_lines)))
+    for line_no, (got, want) in enumerate(zip(got_lines, want_lines), 1):
+        if got != want:
+            problems.append("%s line %d" % (label, line_no))
+    if not problems:
+        problems.append("%s trailing text" % label)
+    return problems
+
+
 def validate_handoff(payload):
-    """Return the mismatches between a verification payload and a fresh recomputation."""
+    """Return the mismatches between verification.json content and a fresh replay."""
     if not isinstance(payload, dict):
         return ["payload not an object"]
     problems = ["payload.unexpected." + key for key in sorted(set(payload) - set(TOP_KEYS))]
@@ -93,28 +114,67 @@ def validate_handoff(payload):
     for got, want in zip(got_corridor, corridor):
         problems += _record("corridor[%g]" % want["alpha_G_inv"], got, want)
 
-    if payload.get("summary") != v.summarize(anchors):
-        problems.append("summary")
+    summary = payload.get("summary")
+    if isinstance(summary, dict):
+        problems += _record("summary", summary, v.summarize(anchors))
+    else:
+        problems.append("summary not an object")
+
+    gain = payload.get("scale_gain")
+    if isinstance(gain, dict):
+        problems += _record("scale_gain", gain, v.scale_gain())
+    else:
+        problems.append("scale_gain not an object")
     return problems
+
+
+def _decisions_text():
+    rows = [DECISIONS_HEADER] + ["\t".join(row) for row in v.decision_rows(v.build_anchors())]
+    return "\n".join(rows) + "\n"
+
+
+def _report_text():
+    anchors = v.build_anchors()
+    return v.render_report(anchors, v.scaling_audit(), v.summarize(anchors), v.corridor_rows())
 
 
 def validate_decisions(text):
-    """Return the mismatches between decisions.tsv text and the fresh decision table."""
-    expected = [DECISIONS_HEADER] + ["\t".join(row) for row in v.decision_rows(v.build_anchors())]
-    got = text.splitlines()
+    """Return the mismatches between decisions.tsv and a fresh replay."""
+    return _text_mismatches("decisions.tsv", text, _decisions_text())
+
+
+def validate_report(text):
+    """Return the mismatches between report.md and a fresh replay."""
+    return _text_mismatches("report.md", text, _report_text())
+
+
+def _read(base, name):
+    return (base / name).read_bytes().decode("utf-8")
+
+
+def check_directory(base):
+    """Replay the three handoff files found in base. Unreadable or non-strict files are mismatches."""
+    base = Path(base)
     problems = []
-    if len(got) != len(expected):
-        problems.append("decisions.tsv row count %d != %d" % (len(got), len(expected)))
-    for line_no, (line, want) in enumerate(zip(got, expected), 1):
-        if line != want:
-            problems.append("decisions.tsv line %d" % line_no)
+    try:
+        payload = json.loads(_read(base, "verification.json"), parse_constant=_reject)
+        problems += validate_handoff(payload)
+    except (OSError, ValueError) as err:
+        problems.append("verification.json unreadable or not strict JSON: %s" % err)
+    for name, check in (("decisions.tsv", validate_decisions), ("report.md", validate_report)):
+        try:
+            problems += check(_read(base, name))
+        except (OSError, ValueError) as err:
+            problems.append("%s unreadable: %s" % (name, err))
     return problems
 
 
-def main():
-    payload = json.loads((HERE / "verification.json").read_text(encoding="utf-8"), parse_constant=_reject)
-    problems = validate_handoff(payload)
-    problems += validate_decisions((HERE / "decisions.tsv").read_text(encoding="utf-8"))
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Replay the E1a handoff from the frozen gate.")
+    parser.add_argument("--dir", type=Path, default=HERE,
+                        help="folder holding verification.json, decisions.tsv and report.md (default: this folder)")
+    args = parser.parse_args(argv)
+    problems = check_directory(args.dir)
     for problem in problems:
         print("MISMATCH", problem)
     print("handoff mismatches: %d" % len(problems))

@@ -1,7 +1,8 @@
-"""Handoff tamper tests for the Lane E1a cross-check. Run through reproduce.py with -W error.
+"""Handoff tamper and replay tests for the Lane E1a cross-check, revision 2. Run through reproduce.py with -W error.
 
-Each test edits an in-memory copy of the committed outputs, or a string copy of
-decisions.tsv, and checks that handoff_check reports the change. No committed file is written.
+Each tamper test edits an in-memory copy of a committed output, or a string copy of a committed
+text file, and checks that the replay reports the change. Nothing committed is written. The replay
+into a temporary folder writes only there.
 """
 import copy
 import json
@@ -15,13 +16,20 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import handoff_check as hc  # noqa: E402
+import verify_dim6_corridor as v  # noqa: E402
 
 MSSM_ALPHA1_ALPHA2 = "anchors[MSSM_1TeV:alpha1=alpha2]"
+HEADLINE_OLD = "- Flipped by the scaling correction: MSSM_1TeV:alpha1=alpha2."
+HEADLINE_NEW = "- Flipped by the scaling correction: none."
+WINDOW_HEADING = "## Normalization windows for HYPERK_10YR_FALSIFIABLE"
+
+
+def _read(name):
+    return (HERE / name).read_bytes().decode("utf-8")
 
 
 def _committed():
-    text = (HERE / "verification.json").read_text(encoding="utf-8")
-    return json.loads(text, parse_constant=hc._reject)
+    return json.loads(_read("verification.json"), parse_constant=hc._reject)
 
 
 def _tampered(mutate):
@@ -35,7 +43,21 @@ def test_committed_handoff_is_clean():
 
 
 def test_committed_decisions_are_clean():
-    assert hc.validate_decisions((HERE / "decisions.tsv").read_text(encoding="utf-8")) == []
+    assert hc.validate_decisions(_read("decisions.tsv")) == []
+
+
+def test_committed_report_is_clean():
+    assert hc.validate_report(_read("report.md")) == []
+
+
+def test_committed_directory_replays_clean():
+    assert hc.check_directory(HERE) == []
+
+
+def test_regenerated_outputs_replay_clean(tmp_path):
+    # Regenerate into a scratch folder and replay that handoff: the writer and the replay must agree.
+    v.main(["--out", str(tmp_path)])
+    assert hc.check_directory(tmp_path) == []
 
 
 def test_tampered_class_label_is_detected():
@@ -91,6 +113,19 @@ def test_tampered_corridor_value_is_detected():
     assert any(p.startswith("corridor[") for p in _tampered(mutate))
 
 
+def test_erased_summary_field_is_detected():
+    # Review case (board #204): erasing a summary field passed all v1 tests.
+    assert "summary.within_tolerance" in _tampered(lambda d: d["summary"].pop("within_tolerance"))
+
+
+def test_zeroed_hyperk20_mass_is_detected():
+    # Review case (board #204): zeroing one Hyper-K 20-year mass passed all v1 tests.
+    def mutate(d):
+        row = next(r for r in d["corridor"] if r["alpha_G_inv"] == 26.0)
+        row["M_hyperK20_physical_GeV"] = 0.0
+    assert "corridor[26].M_hyperK20_physical_GeV" in _tampered(mutate)
+
+
 def test_non_object_anchor_is_reported_not_crashed():
     problems = _tampered(lambda d: d["anchors"].__setitem__(0, "not an object"))
     assert problems
@@ -101,16 +136,64 @@ def test_non_object_payload_is_reported():
 
 
 def test_duplicated_decisions_row_is_detected():
-    lines = (HERE / "decisions.tsv").read_text(encoding="utf-8").splitlines()
+    lines = _read("decisions.tsv").splitlines()
     tampered = "\n".join(lines + [lines[1]]) + "\n"
     assert hc.validate_decisions(tampered)
 
 
 def test_edited_decisions_row_is_detected():
-    text = (HERE / "decisions.tsv").read_text(encoding="utf-8")
+    text = _read("decisions.tsv")
     tampered = text.replace("EXCLUDED_NOW", "BEYOND_HYPERK_10YR", 1)
     assert tampered != text
     assert hc.validate_decisions(tampered)
+
+
+def test_decisions_trailing_text_is_detected():
+    assert hc.validate_decisions(_read("decisions.tsv").rstrip("\n"))
+
+
+def test_tampered_report_headline_is_detected():
+    text = _read("report.md")
+    tampered = text.replace(HEADLINE_OLD, HEADLINE_NEW)
+    assert tampered != text
+    assert hc.validate_report(tampered)
+
+
+def test_report_trailing_text_is_detected():
+    assert hc.validate_report(_read("report.md").rstrip("\n"))
+
+
+def test_tampered_scale_gain_is_detected():
+    problems = _tampered(lambda d: d["scale_gain"].__setitem__("hyperk_10yr_over_superK", 1.001))
+    assert "scale_gain.hyperk_10yr_over_superK" in problems
+
+
+def test_missing_scale_gain_is_detected():
+    assert "scale_gain not an object" in _tampered(lambda d: d.pop("scale_gain"))
+
+
+def test_tampered_window_factor_is_detected():
+    def mutate(d):
+        d["anchors"][3]["hyperk10_window_factor_hi"] *= 1.01
+    assert MSSM_ALPHA1_ALPHA2 + ".hyperk10_window_factor_hi" in _tampered(mutate)
+
+
+def test_tampered_triple_label_is_detected():
+    problems = _tampered(lambda d: d["anchors"][3].__setitem__("triple_status", "GUT_CANDIDATE"))
+    assert MSSM_ALPHA1_ALPHA2 + ".triple_status" in problems
+
+
+def test_tampered_window_table_in_report_is_detected():
+    text = _read("report.md")
+    tampered = text.replace(WINDOW_HEADING, "## Normalisation windows for HYPERK_10YR_FALSIFIABLE")
+    assert tampered != text
+    assert hc.validate_report(tampered)
+
+
+def test_nonstrict_handoff_file_is_reported(tmp_path):
+    (tmp_path / "verification.json").write_text('{"x": NaN}', encoding="utf-8")
+    problems = hc.check_directory(tmp_path)
+    assert any("not strict JSON" in p for p in problems)
 
 
 def test_nonfinite_constants_are_rejected_by_the_loader():

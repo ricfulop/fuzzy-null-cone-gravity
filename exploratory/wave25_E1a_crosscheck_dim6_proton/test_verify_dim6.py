@@ -16,6 +16,7 @@ import verify_dim6_corridor as v  # noqa: E402
 # Built from code points so that this file never contains the banned token itself.
 BANNED = "".join(chr(c) for c in (111, 114, 120))
 ORACLE_POINTS = ((1.0e16, 26.0), (2.0e16, 50.0), (5.0e15, 42.0))
+REV1_SHA256 = "1246a587e38ffa0f84c0dea467e27e9e70be427fa1046153ede7f83bfadac28a"
 
 
 def _reject(token):
@@ -105,15 +106,22 @@ def test_one_loop_meetings_are_roots():
     assert checked == 6
 
 
-def test_sm_nonsusy_has_no_triple_meeting():
+def test_sm_nonsusy_has_no_within_tolerance_anchor():
     summary = _load_strict(HERE / "verification.json")["summary"]
-    assert summary["sm_nonsusy_triple_meetings"] == []
+    assert summary["sm_nonsusy_within_tolerance"] == []
 
 
-def test_mssm_anchors_are_triple_candidates():
+def test_mssm_anchors_are_within_tolerance_pairwise_only():
     anchors = [a for a in _load_strict(HERE / "verification.json")["anchors"] if a.get("frame") == "MSSM_1TeV"]
     assert len(anchors) == 3
-    assert sum(1 for a in anchors if a["triple_status"] == "GUT_CANDIDATE") >= 2
+    assert sum(1 for a in anchors if a["triple_status"] == "WITHIN_TOLERANCE") >= 2
+    assert all(a["triple_status"] in ("WITHIN_TOLERANCE", "OUTSIDE_TOLERANCE") for a in anchors)
+
+
+def test_mssm_third_coupling_mismatches_match_reviewer_values():
+    anchors = [a for a in _load_strict(HERE / "verification.json")["anchors"] if a.get("frame") == "MSSM_1TeV"]
+    got = sorted(a["third_coupling_mismatch"] for a in anchors)
+    assert got == pytest.approx([0.351, 0.602, 0.843], abs=5e-4)
 
 
 def test_recorded_classes_match_recomputed_classes():
@@ -156,6 +164,37 @@ def test_gate_inputs_carry_status_or_source():
     gate = _load_strict(HERE / "design_gate.json")
     for name, item in gate["inputs"].items():
         assert ("status" in item) or ("source" in item), name
+
+
+def test_scale_gain_matches_builder_reference():
+    ref = v.GATE["scale_gain_reference"]
+    got = v.scale_gain()
+    for key in ("hyperk_10yr_over_superK", "hyperk_20yr_over_superK"):
+        assert got[key] == pytest.approx(ref[key], rel=1e-12)
+
+
+def test_normalization_window_brackets_class():
+    for a in _load_strict(HERE / "verification.json")["anchors"]:
+        if "class_physical" not in a:
+            continue
+        tau = a["tau_physical_yr"]
+        lo, hi = a["hyperk10_window_factor_lo"], a["hyperk10_window_factor_hi"]
+        assert lo < hi
+        assert v.survival_class(tau * lo * (1 + 1e-9)) == "HYPERK_10YR_FALSIFIABLE"
+        assert v.survival_class(tau * lo * (1 - 1e-6)) == "EXCLUDED_NOW"
+        assert v.survival_class(tau * hi * (1 - 1e-9)) == "HYPERK_10YR_FALSIFIABLE"
+        assert v.survival_class(tau * hi * (1 + 1e-6)) == "BEYOND_HYPERK_10YR"
+
+
+def test_class_vocabulary_covers_every_class():
+    mapping = v.GATE["class_vocabulary_map"]
+    assert set(mapping) == {"EXCLUDED_NOW", "HYPERK_10YR_FALSIFIABLE", "BEYOND_HYPERK_10YR", "incomplete"}
+
+
+def test_gate_revision_two_supersedes_revision_one():
+    gate = _load_strict(HERE / "design_gate.json")
+    assert gate["revision"] == 2
+    assert gate["supersedes"]["sha256"] == REV1_SHA256
 
 
 def test_no_banned_token_in_folder_names_or_contents():

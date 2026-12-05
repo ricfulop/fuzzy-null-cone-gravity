@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Independent cross-check of the Lane E1a dimension-6 p -> e+ pi0 corridor.
+"""Independent cross-check of the Lane E1a dimension-6 p -> e+ pi0 corridor, revision 2.
 
-Reads design_gate.json, which is frozen before the run, and writes
-verification.json, decisions.tsv and report.md beside this file.
-Standard library only. Every number is traced to design_gate.json.
+Reads design_gate.json (revision 2, committed before any revision-2 output) and writes
+verification.json, decisions.tsv and report.md to --out (default: this folder).
+Standard library only. Every number traces to design_gate.json.
+
+Normalization-free outputs: one-loop pairwise anchors and their mismatches, the scaling
+exponents, and the scale gain. Conditional outputs: absolute partial lifetimes, classes,
+normalization windows, the scaling audit and the corridor. All of these depend on tau_ref.
 """
+import argparse
 import hashlib
 import json
 import math
@@ -39,6 +44,9 @@ BAND = float(IN["normalization_band_factor"]["value"])
 TRIPLE_TOL = float(RULES["triple_tolerance_alpha_inv"])
 
 PAIRS = (((0, 1), 2, "alpha1=alpha2"), ((0, 2), 1, "alpha1=alpha3"), ((1, 2), 0, "alpha2=alpha3"))
+CLASSES = ("EXCLUDED_NOW", "HYPERK_10YR_FALSIFIABLE", "BEYOND_HYPERK_10YR")
+WITHIN = "WITHIN_TOLERANCE"
+OUTSIDE = "OUTSIDE_TOLERANCE"
 
 
 def tau_physical(m_gev, alpha_inv):
@@ -67,6 +75,14 @@ def survival_class(tau):
     if tau < TAU_HK10:
         return "HYPERK_10YR_FALSIFIABLE"
     return "BEYOND_HYPERK_10YR"
+
+
+def scale_gain():
+    """Mass-threshold ratio at fixed alpha_G^-1. M is proportional to tau^(1/4) in both scaling forms."""
+    return {
+        "hyperk_10yr_over_superK": (TAU_HK10 / TAU_SK) ** 0.25,
+        "hyperk_20yr_over_superK": (TAU_HK20 / TAU_SK) ** 0.25,
+    }
 
 
 def couplings_at(start_scale, start_inv, b, scale):
@@ -117,7 +133,7 @@ def build_anchors():
                 "alpha_G_inv": alpha_g_inv,
                 "meeting_residual": abs(inv[i] - inv[j]),
                 "third_coupling_mismatch": mismatch,
-                "triple_status": "GUT_CANDIDATE" if mismatch < TRIPLE_TOL else "NOT_TRIPLE_UNIFIED",
+                "triple_status": WITHIN if mismatch < TRIPLE_TOL else OUTSIDE,
                 "tau_physical_yr": tau_p,
                 "class_physical": class_p,
                 "tau_inverted_yr": tau_i,
@@ -126,6 +142,8 @@ def build_anchors():
                 "class_at_band_low": class_low,
                 "class_at_band_high": class_high,
                 "robust_physical": class_low == class_high,
+                "hyperk10_window_factor_lo": TAU_SK / tau_p,
+                "hyperk10_window_factor_hi": TAU_HK10 / tau_p,
             })
     return anchors
 
@@ -167,10 +185,10 @@ def summarize(anchors):
     return {
         "flipped_by_scaling": [x["anchor"] for x in physical if x["flag_scaling"]],
         "not_robust_to_band": [x["anchor"] for x in physical if not x["robust_physical"]],
-        "gut_candidates": [x["anchor"] for x in physical if x["triple_status"] == "GUT_CANDIDATE"],
-        "sm_nonsusy_triple_meetings": [
+        "within_tolerance": [x["anchor"] for x in physical if x["triple_status"] == WITHIN],
+        "sm_nonsusy_within_tolerance": [
             x["anchor"] for x in physical
-            if x["frame"] == "SM_nonSUSY" and x["triple_status"] == "GUT_CANDIDATE"
+            if x["frame"] == "SM_nonSUSY" and x["triple_status"] == WITHIN
         ],
     }
 
@@ -182,19 +200,19 @@ def decision_rows(anchors):
         ("D02", "scaling", "inverted", "Pillar 4 form compared only; equal to physical at alpha_G^-1 = 38",
          "channel345_gw_cmb_sm_bounds.py line 322"),
         ("D03", "bound", "superK_epi0", "%.6e yr" % TAU_SK,
-         "Super-Kamiokande arXiv:2010.16098; excerpt, paper re-read pending"),
+         "Super-Kamiokande arXiv:2010.16098, 90% CL, 450 kton-years; excerpt, paper re-read pending"),
         ("D04", "bound", "hyperK_10yr_candidate", "%.6e yr" % TAU_HK10,
-         "UNVERIFIED run time"),
+         "attributed to arXiv:1805.04163 at 1.9 Mton-years, 10 years; not re-read by this lane"),
         ("D05", "bound", "hyperK_20yr_snowmass", "%.6e yr" % TAU_HK20,
-         "Snowmass arXiv:2203.02029; 20 years of running"),
+         "attributed to arXiv:2203.02029; 3.8 Mton-years over 20 years is the builder label; excerpt has no exposure"),
         ("D06", "normalization", "tau_ref", "%.6e yr at M=%.1e GeV, alpha^-1=%g" % (TAU_REF, M_REF, A_REF),
-         "inherited from Pillar 4; not derived"),
+         "inherited from Pillar 4; not derived; sensitivity reference only (gate revision 2)"),
         ("D07", "assumption", "normalization_band", "%g" % BAND,
          "sensitivity parameter only"),
         ("D08", "assumption", "M_SUSY", "%g GeV" % M_SUSY,
          "threshold for MSSM-like anchors"),
         ("D09", "assumption", "triple_tolerance", "%g" % TRIPLE_TOL,
-         "alpha_inv units for GUT_CANDIDATE"),
+         "alpha_inv units; WITHIN_TOLERANCE is a pairwise condition, not a triple meeting"),
     ]
     for n, a in enumerate(anchors, 1):
         decision_id = "A%02d" % n
@@ -208,16 +226,16 @@ def decision_rows(anchors):
     return rows
 
 
-def write_decisions(anchors):
+def write_decisions(anchors, out=HERE):
     lines = ["decision_id\tkind\tname\tvalue\tbasis"]
     for row in decision_rows(anchors):
         lines.append("\t".join(row))
-    (HERE / "decisions.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out / "decisions.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def anchor_table(anchors):
     head = ("| anchor | M_X [GeV] | alpha_G^-1 | tau physical [yr] | class physical | "
-            "tau inverted [yr] | class inverted | robust | triple |")
+            "tau inverted [yr] | class inverted | robust | triple status |")
     rule = "|---|---|---|---|---|---|---|---|---|"
     out = [head, rule]
     for a in anchors:
@@ -228,6 +246,45 @@ def anchor_table(anchors):
             a["anchor"], a["scale_GeV"], a["alpha_G_inv"], a["tau_physical_yr"], a["class_physical"],
             a["tau_inverted_yr"], a["class_inverted"], "yes" if a["robust_physical"] else "no",
             a["triple_status"]))
+    return "\n".join(out)
+
+
+def mismatch_table(anchors):
+    head = "| anchor | M_X [GeV] | alpha_G^-1 | third-coupling mismatch [alpha^-1] | triple status |"
+    rule = "|---|---|---|---|---|"
+    out = [head, rule]
+    for a in anchors:
+        if "scale_GeV" not in a:
+            out.append("| %s | - | - | - | %s |" % (a["anchor"], a["status"]))
+            continue
+        out.append("| %s | %.4e | %.3f | %.4f | %s |" % (
+            a["anchor"], a["scale_GeV"], a["alpha_G_inv"], a["third_coupling_mismatch"], a["triple_status"]))
+    return "\n".join(out)
+
+
+def window_table(anchors):
+    head = "| anchor | tau physical at tau_ref [yr] | tau_ref factors giving HYPERK_10YR_FALSIFIABLE |"
+    rule = "|---|---|---|"
+    out = [head, rule]
+    for a in anchors:
+        if "class_physical" not in a:
+            out.append("| %s | - | - |" % a["anchor"])
+            continue
+        out.append("| %s | %.4e | [%.4e, %.4e) |" % (
+            a["anchor"], a["tau_physical_yr"], a["hyperk10_window_factor_lo"], a["hyperk10_window_factor_hi"]))
+    return "\n".join(out)
+
+
+def scale_gain_table():
+    rec = scale_gain()
+    ref = GATE["scale_gain_reference"]
+    head = "| quantity | recomputed | builder v1.1 | absolute difference |"
+    rule = "|---|---|---|---|"
+    out = [head, rule]
+    labels = (("hyperk_10yr_over_superK", "Hyper-K 10 yr over Super-K"),
+              ("hyperk_20yr_over_superK", "Hyper-K 20 yr over Super-K"))
+    for key, label in labels:
+        out.append("| %s | %.12f | %.12f | %.1e |" % (label, rec[key], ref[key], abs(rec[key] - ref[key])))
     return "\n".join(out)
 
 
@@ -245,7 +302,7 @@ def corridor_table(rows):
     return "\n".join(out)
 
 
-def write_report(anchors, audit, summary, corridor):
+def render_report(anchors, audit, summary, corridor):
     scale_rows = ["| alpha_G^-1 | tau physical [yr] | tau inverted [yr] | inverted/physical | (38/alpha^-1)^4 |",
                   "|---|---|---|---|---|"]
     for r in audit:
@@ -253,55 +310,97 @@ def write_report(anchors, audit, summary, corridor):
             r["alpha_G_inv"], r["tau_physical_yr"], r["tau_inverted_yr"],
             r["ratio_inverted_over_physical"], r["expected_ratio"]))
     text = [
-        "# E1a cross-check: dimension-6 p -> e+ pi0 corridor",
+        "# E1a cross-check, revision 2: dimension-6 p -> e+ pi0 corridor",
         "",
-        "Independent recomputation from the frozen `design_gate.json` "
-        "(sha256 `%s`). Stdlib only. Outputs: `verification.json`, `decisions.tsv`." % GATE_SHA256,
+        "Independent recomputation from the frozen `design_gate.json` (revision 2, sha256 `%s`). "
+        "Stdlib only. Outputs: `verification.json`, `decisions.tsv`, `report.md`. It checks derivations only; "
+        "the sourced numbers are checked separately." % GATE_SHA256,
         "",
-        "## Headline",
+        "Absolute partial lifetimes below are conditional on the inherited normalization `tau_ref`, which is not "
+        "derived here. They are not benchmark predictions: the builder's gate v1.1 (commit 3a04690) forbids a "
+        "universal normalization.",
+        "",
+        "## Normalization-free results",
+        "",
+        "- Scaling. The physical dimension-6 form has tau/B proportional to M_X^4 (alpha_G^-1)^2, that is alpha_G^-2. "
+        "The Pillar 4 form is proportional to alpha_G^+2. The sign of the alpha_G exponent is the only scaling "
+        "difference, and it does not depend on tau_ref.",
+        "- Scale gain at fixed alpha_G^-1, (tau_HK / tau_SK)^(1/4), against the builder's conditional values:",
+        "",
+        scale_gain_table(),
+        "",
+        "- One-loop pairwise meetings. WITHIN_TOLERANCE means only that the third coupling lies within the tolerance "
+        "of a pairwise meeting. It is not an exact triple meeting and not a GUT claim.",
+        "",
+        mismatch_table(anchors),
+        "",
+        "## Conditional on the inherited normalization",
         "",
         "- Flipped by the scaling correction: %s." % (", ".join(summary["flipped_by_scaling"]) or "none"),
         "- Not robust to the assumed x%g normalization band: %s." % (
             BAND, ", ".join(summary["not_robust_to_band"]) or "none"),
-        "- Triple-unification candidates: %s." % (", ".join(summary["gut_candidates"]) or "none"),
-        "- SM non-SUSY triple meetings: %s." % (", ".join(summary["sm_nonsusy_triple_meetings"]) or "none"),
+        "- Within-tolerance pairwise anchors (not triple meetings): %s." % (
+            ", ".join(summary["within_tolerance"]) or "none"),
+        "- SM non-SUSY within-tolerance anchors: %s." % (", ".join(summary["sm_nonsusy_within_tolerance"]) or "none"),
         "",
-        "Every headline is conditional on the inherited normalization (`tau_ref`), which is not derived here.",
+        "Each class holds only at the stated normalization. The window table gives, for each physical anchor, the "
+        "range of tau_ref factors over which it stays HYPERK_10YR_FALSIFIABLE.",
         "",
-        "## Scaling audit at M_X = 1e16 GeV",
-        "",
-        "\n".join(scale_rows),
-        "",
-        "## One-loop unification anchors",
+        "## Anchor table (conditional on tau_ref)",
         "",
         anchor_table(anchors),
         "",
-        "## Corridor",
+        "## Normalization windows for HYPERK_10YR_FALSIFIABLE",
         "",
-        "Mass thresholds at which each bound is reached, for each scaling form. Every alpha_G^-1 on the "
-        "0.5 grid from 20 to 60 is in `verification.json` under `corridor`.",
+        window_table(anchors),
+        "",
+        "## Scaling audit at M_X = 1e16 GeV (conditional on tau_ref)",
+        "",
+        "\n".join(scale_rows),
+        "",
+        "## Corridor (conditional on tau_ref)",
+        "",
+        "Mass thresholds at which each bound is reached, for each scaling form. Every alpha_G^-1 on the 0.5 grid "
+        "from 20 to 60 is in `verification.json` under `corridor`.",
         "",
         corridor_table(corridor),
         "",
         "## Honest Open Limits",
         "",
-        "1. The absolute normalization (tau_ref = 1e35 yr at M_X = 1e16 GeV, alpha_G^-1 = 38) is inherited "
-        "from Pillar 4 and is not derived from the hadronic matrix element or the renormalization factor. "
-        "It is assumed to be the partial lifetime 1/Gamma(p -> e+ pi0), the quantity bounded by tau/B.",
-        "2. The Super-Kamiokande bound 2.4e34 yr is taken from a search excerpt and must be re-read in arXiv:2010.16098.",
-        "3. The Hyper-Kamiokande 10-year candidate 7.8e34 yr is unverified. The 1e35 yr figure is a 20-year "
-        "Snowmass number per the excerpt, so the Pillar 4 label '~10 yr' needs review.",
-        "4. Running is one loop only. The SUSY threshold is set at 1 TeV, so two-loop and threshold effects are not estimated.",
-        "5. The triple-unification tolerance (1.0 in alpha^-1) and the normalization band (x3) are assumptions. "
+        "1. The absolute normalization (tau_ref = 1e35 yr at M_X = 1e16 GeV, alpha_G^-1 = 38) is inherited from "
+        "Pillar 4. It is not derived from the hadronic matrix element or the renormalization factor, and under the "
+        "gate's normalization policy it is a sensitivity reference only. The partial lifetime 1/Gamma(p -> e+ pi0) "
+        "is assumed to be the quantity bounded by tau/B.",
+        "2. The Super-Kamiokande bound 2.4e34 yr is taken from a search excerpt. The re-read of arXiv:2010.16098 is pending.",
+        "3. The Hyper-Kamiokande 7.8e34 yr is attributed to arXiv:1805.04163 at 1.9 Mton-years and 10 years. This lane has "
+        "not re-read it, and the source-check lane has not yet checked these numbers.",
+        "4. The 1e35 yr figure is attributed to arXiv:2203.02029 at 3.8 Mton-years and 20 years. The excerpt does not state "
+        "the exposure, and the Pillar 4 label '~10 yr' is inconsistent with the 20-year attribution.",
+        "5. Running is one loop only. The SUSY threshold is set at 1 TeV, so two-loop and threshold effects are not estimated.",
+        "6. The triple tolerance (1.0 in alpha^-1), the normalization band (x3) and the 1 TeV threshold are assumptions. "
         "The marginal MSSM anchors depend on them.",
-        "6. Dimension-5 triplet exchange and RPV p -> nubar K+ are outside this check (Lane E1b).",
-        "7. This is a verifier. It does not validate the builder's corridor; it recomputes the same quantity on the frozen inputs.",
+        "7. Gauge-boson mass matching and the M_X/M_U threshold relation are not derived. The one-loop meeting scale is "
+        "used as M_X, so anchor lifetimes are conditional on that identification.",
+        "8. Dimension-5 triplet exchange and RPV p -> nubar K+ are outside this check (Lane E1b).",
+        "9. This is a verifier. It does not validate the builder's corridor; it recomputes the same quantities from the frozen inputs.",
+        "10. Revision 1 was committed with its outputs in 47b5574, so its pre-generation freeze cannot be shown from history. "
+        "Revision 2 was committed alone in 22e07c1, before any revision-2 output.",
         "",
     ]
-    (HERE / "report.md").write_text("\n".join(text), encoding="utf-8")
+    return "\n".join(text)
 
 
-def main():
+def write_report(anchors, audit, summary, corridor, out=HERE):
+    (out / "report.md").write_text(render_report(anchors, audit, summary, corridor), encoding="utf-8")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Regenerate the E1a cross-check outputs from the frozen gate.")
+    parser.add_argument("--out", type=Path, default=HERE,
+                        help="folder for verification.json, decisions.tsv and report.md (default: this folder)")
+    args = parser.parse_args(argv)
+    out = args.out
+    out.mkdir(parents=True, exist_ok=True)
     anchors = build_anchors()
     audit = scaling_audit()
     corridor = corridor_rows()
@@ -323,16 +422,17 @@ def main():
         "anchors": anchors,
         "corridor": corridor,
         "summary": summary,
+        "scale_gain": scale_gain(),
     }
-    (HERE / "verification.json").write_text(
+    (out / "verification.json").write_text(
         json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    write_decisions(anchors)
-    write_report(anchors, audit, summary, corridor)
+    write_decisions(anchors, out)
+    write_report(anchors, audit, summary, corridor, out)
     print("design_gate sha256:", GATE_SHA256)
     print(anchor_table(anchors))
     print("flipped_by_scaling:", summary["flipped_by_scaling"])
     print("not_robust_to_band:", summary["not_robust_to_band"])
-    print("wrote verification.json, decisions.tsv, report.md")
+    print("wrote verification.json, decisions.tsv, report.md to", out)
 
 
 if __name__ == "__main__":

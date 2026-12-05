@@ -1,17 +1,62 @@
-# E1a cross-check: dimension-6 p -> e+ pi0 corridor
+# E1a cross-check, revision 2: dimension-6 p -> e+ pi0 corridor
 
-Independent recomputation from the frozen `design_gate.json` (sha256 `1246a587e38ffa0f84c0dea467e27e9e70be427fa1046153ede7f83bfadac28a`). Stdlib only. Outputs: `verification.json`, `decisions.tsv`.
+Independent recomputation from the frozen `design_gate.json` (revision 2, sha256 `01f113d92d3436898146e0eda7f19cecbf59e6f7a2d9a41afc4bb023b670dcf5`). Stdlib only. Outputs: `verification.json`, `decisions.tsv`, `report.md`. It checks derivations only; the sourced numbers are checked separately.
 
-## Headline
+Absolute partial lifetimes below are conditional on the inherited normalization `tau_ref`, which is not derived here. They are not benchmark predictions: the builder's gate v1.1 (commit 3a04690) forbids a universal normalization.
+
+## Normalization-free results
+
+- Scaling. The physical dimension-6 form has tau/B proportional to M_X^4 (alpha_G^-1)^2, that is alpha_G^-2. The Pillar 4 form is proportional to alpha_G^+2. The sign of the alpha_G exponent is the only scaling difference, and it does not depend on tau_ref.
+- Scale gain at fixed alpha_G^-1, (tau_HK / tau_SK)^(1/4), against the builder's conditional values:
+
+| quantity | recomputed | builder v1.1 | absolute difference |
+|---|---|---|---|
+| Hyper-K 10 yr over Super-K | 1.342674807141 | 1.342674807141 | 0.0e+00 |
+| Hyper-K 20 yr over Super-K | 1.428720214849 | 1.428720214849 | 0.0e+00 |
+
+- One-loop pairwise meetings. WITHIN_TOLERANCE means only that the third coupling lies within the tolerance of a pairwise meeting. It is not an exact triple meeting and not a GUT claim.
+
+| anchor | M_X [GeV] | alpha_G^-1 | third-coupling mismatch [alpha^-1] | triple status |
+|---|---|---|---|---|
+| SM_nonSUSY:alpha1=alpha2 | 1.0310e+13 | 42.412 | 5.5824 | OUTSIDE_TOLERANCE |
+| SM_nonSUSY:alpha1=alpha3 | 2.4299e+14 | 40.350 | 3.6545 | OUTSIDE_TOLERANCE |
+| SM_nonSUSY:alpha2=alpha3 | 9.7064e+16 | 47.024 | 10.5822 | OUTSIDE_TOLERANCE |
+| MSSM_1TeV:alpha1=alpha2 | 9.8492e+15 | 26.030 | 0.6023 | WITHIN_TOLERANCE |
+| MSSM_1TeV:alpha1=alpha3 | 1.4608e+16 | 25.616 | 0.3513 | WITHIN_TOLERANCE |
+| MSSM_1TeV:alpha2=alpha3 | 2.5367e+16 | 25.880 | 0.8432 | WITHIN_TOLERANCE |
+
+## Conditional on the inherited normalization
 
 - Flipped by the scaling correction: MSSM_1TeV:alpha1=alpha2.
 - Not robust to the assumed x3 normalization band: MSSM_1TeV:alpha1=alpha2, MSSM_1TeV:alpha1=alpha3.
-- Triple-unification candidates: MSSM_1TeV:alpha1=alpha2, MSSM_1TeV:alpha1=alpha3, MSSM_1TeV:alpha2=alpha3.
-- SM non-SUSY triple meetings: none.
+- Within-tolerance pairwise anchors (not triple meetings): MSSM_1TeV:alpha1=alpha2, MSSM_1TeV:alpha1=alpha3, MSSM_1TeV:alpha2=alpha3.
+- SM non-SUSY within-tolerance anchors: none.
 
-Every headline is conditional on the inherited normalization (`tau_ref`), which is not derived here.
+Each class holds only at the stated normalization. The window table gives, for each physical anchor, the range of tau_ref factors over which it stays HYPERK_10YR_FALSIFIABLE.
 
-## Scaling audit at M_X = 1e16 GeV
+## Anchor table (conditional on tau_ref)
+
+| anchor | M_X [GeV] | alpha_G^-1 | tau physical [yr] | class physical | tau inverted [yr] | class inverted | robust | triple status |
+|---|---|---|---|---|---|---|---|---|
+| SM_nonSUSY:alpha1=alpha2 | 1.0310e+13 | 42.412 | 1.4075e+23 | EXCLUDED_NOW | 9.0705e+22 | EXCLUDED_NOW | yes | OUTSIDE_TOLERANCE |
+| SM_nonSUSY:alpha1=alpha3 | 2.4299e+14 | 40.350 | 3.9310e+28 | EXCLUDED_NOW | 3.0921e+28 | EXCLUDED_NOW | yes | OUTSIDE_TOLERANCE |
+| SM_nonSUSY:alpha2=alpha3 | 9.7064e+16 | 47.024 | 1.3593e+39 | BEYOND_HYPERK_10YR | 5.7965e+38 | BEYOND_HYPERK_10YR | yes | OUTSIDE_TOLERANCE |
+| MSSM_1TeV:alpha1=alpha2 | 9.8492e+15 | 26.030 | 4.4156e+34 | HYPERK_10YR_FALSIFIABLE | 2.0054e+35 | BEYOND_HYPERK_10YR | no | WITHIN_TOLERANCE |
+| MSSM_1TeV:alpha1=alpha3 | 1.4608e+16 | 25.616 | 2.0694e+35 | BEYOND_HYPERK_10YR | 1.0021e+36 | BEYOND_HYPERK_10YR | no | WITHIN_TOLERANCE |
+| MSSM_1TeV:alpha2=alpha3 | 2.5367e+16 | 25.880 | 1.9205e+36 | BEYOND_HYPERK_10YR | 8.9270e+36 | BEYOND_HYPERK_10YR | yes | WITHIN_TOLERANCE |
+
+## Normalization windows for HYPERK_10YR_FALSIFIABLE
+
+| anchor | tau physical at tau_ref [yr] | tau_ref factors giving HYPERK_10YR_FALSIFIABLE |
+|---|---|---|
+| SM_nonSUSY:alpha1=alpha2 | 1.4075e+23 | [1.7051e+11, 5.5416e+11) |
+| SM_nonSUSY:alpha1=alpha3 | 3.9310e+28 | [6.1054e+05, 1.9842e+06) |
+| SM_nonSUSY:alpha2=alpha3 | 1.3593e+39 | [1.7657e-05, 5.7385e-05) |
+| MSSM_1TeV:alpha1=alpha2 | 4.4156e+34 | [5.4353e-01, 1.7665e+00) |
+| MSSM_1TeV:alpha1=alpha3 | 2.0694e+35 | [1.1598e-01, 3.7693e-01) |
+| MSSM_1TeV:alpha2=alpha3 | 1.9205e+36 | [1.2497e-02, 4.0615e-02) |
+
+## Scaling audit at M_X = 1e16 GeV (conditional on tau_ref)
 
 | alpha_G^-1 | tau physical [yr] | tau inverted [yr] | inverted/physical | (38/alpha^-1)^4 |
 |---|---|---|---|---|
@@ -19,18 +64,7 @@ Every headline is conditional on the inherited normalization (`tau_ref`), which 
 | 38.0 | 1.0000e+35 | 1.0000e+35 | 1.0000 | 1.0000 |
 | 50.0 | 1.7313e+35 | 5.7760e+34 | 0.3336 | 0.3336 |
 
-## One-loop unification anchors
-
-| anchor | M_X [GeV] | alpha_G^-1 | tau physical [yr] | class physical | tau inverted [yr] | class inverted | robust | triple |
-|---|---|---|---|---|---|---|---|---|
-| SM_nonSUSY:alpha1=alpha2 | 1.0310e+13 | 42.412 | 1.4075e+23 | EXCLUDED_NOW | 9.0705e+22 | EXCLUDED_NOW | yes | NOT_TRIPLE_UNIFIED |
-| SM_nonSUSY:alpha1=alpha3 | 2.4299e+14 | 40.350 | 3.9310e+28 | EXCLUDED_NOW | 3.0921e+28 | EXCLUDED_NOW | yes | NOT_TRIPLE_UNIFIED |
-| SM_nonSUSY:alpha2=alpha3 | 9.7064e+16 | 47.024 | 1.3593e+39 | BEYOND_HYPERK_10YR | 5.7965e+38 | BEYOND_HYPERK_10YR | yes | NOT_TRIPLE_UNIFIED |
-| MSSM_1TeV:alpha1=alpha2 | 9.8492e+15 | 26.030 | 4.4156e+34 | HYPERK_10YR_FALSIFIABLE | 2.0054e+35 | BEYOND_HYPERK_10YR | no | GUT_CANDIDATE |
-| MSSM_1TeV:alpha1=alpha3 | 1.4608e+16 | 25.616 | 2.0694e+35 | BEYOND_HYPERK_10YR | 1.0021e+36 | BEYOND_HYPERK_10YR | no | GUT_CANDIDATE |
-| MSSM_1TeV:alpha2=alpha3 | 2.5367e+16 | 25.880 | 1.9205e+36 | BEYOND_HYPERK_10YR | 8.9270e+36 | BEYOND_HYPERK_10YR | yes | GUT_CANDIDATE |
-
-## Corridor
+## Corridor (conditional on tau_ref)
 
 Mass thresholds at which each bound is reached, for each scaling form. Every alpha_G^-1 on the 0.5 grid from 20 to 60 is in `verification.json` under `corridor`.
 
@@ -48,10 +82,13 @@ Mass thresholds at which each bound is reached, for each scaling form. Every alp
 
 ## Honest Open Limits
 
-1. The absolute normalization (tau_ref = 1e35 yr at M_X = 1e16 GeV, alpha_G^-1 = 38) is inherited from Pillar 4 and is not derived from the hadronic matrix element or the renormalization factor. It is assumed to be the partial lifetime 1/Gamma(p -> e+ pi0), the quantity bounded by tau/B.
-2. The Super-Kamiokande bound 2.4e34 yr is taken from a search excerpt and must be re-read in arXiv:2010.16098.
-3. The Hyper-Kamiokande 10-year candidate 7.8e34 yr is unverified. The 1e35 yr figure is a 20-year Snowmass number per the excerpt, so the Pillar 4 label '~10 yr' needs review.
-4. Running is one loop only. The SUSY threshold is set at 1 TeV, so two-loop and threshold effects are not estimated.
-5. The triple-unification tolerance (1.0 in alpha^-1) and the normalization band (x3) are assumptions. The marginal MSSM anchors depend on them.
-6. Dimension-5 triplet exchange and RPV p -> nubar K+ are outside this check (Lane E1b).
-7. This is a verifier. It does not validate the builder's corridor; it recomputes the same quantity on the frozen inputs.
+1. The absolute normalization (tau_ref = 1e35 yr at M_X = 1e16 GeV, alpha_G^-1 = 38) is inherited from Pillar 4. It is not derived from the hadronic matrix element or the renormalization factor, and under the gate's normalization policy it is a sensitivity reference only. The partial lifetime 1/Gamma(p -> e+ pi0) is assumed to be the quantity bounded by tau/B.
+2. The Super-Kamiokande bound 2.4e34 yr is taken from a search excerpt. The re-read of arXiv:2010.16098 is pending.
+3. The Hyper-Kamiokande 7.8e34 yr is attributed to arXiv:1805.04163 at 1.9 Mton-years and 10 years. This lane has not re-read it, and the source-check lane has not yet checked these numbers.
+4. The 1e35 yr figure is attributed to arXiv:2203.02029 at 3.8 Mton-years and 20 years. The excerpt does not state the exposure, and the Pillar 4 label '~10 yr' is inconsistent with the 20-year attribution.
+5. Running is one loop only. The SUSY threshold is set at 1 TeV, so two-loop and threshold effects are not estimated.
+6. The triple tolerance (1.0 in alpha^-1), the normalization band (x3) and the 1 TeV threshold are assumptions. The marginal MSSM anchors depend on them.
+7. Gauge-boson mass matching and the M_X/M_U threshold relation are not derived. The one-loop meeting scale is used as M_X, so anchor lifetimes are conditional on that identification.
+8. Dimension-5 triplet exchange and RPV p -> nubar K+ are outside this check (Lane E1b).
+9. This is a verifier. It does not validate the builder's corridor; it recomputes the same quantities from the frozen inputs.
+10. Revision 1 was committed with its outputs in 47b5574, so its pre-generation freeze cannot be shown from history. Revision 2 was committed alone in 22e07c1, before any revision-2 output.
