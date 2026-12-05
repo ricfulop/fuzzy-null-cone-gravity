@@ -142,8 +142,9 @@ def build(dps=30, seed=11, rel_r="1e-5", grav_record="a3b_g0b_beta_graviton_pole
             "graviton_record": grav_record, "graviton_record_sha256": gsha, "graviton_record_dps": gdps,
             "c2_minus_c_mm_c_pp_abs": mp.nstr(dev_prod, 5),
             "scope": "photon pole certifies only c2 = c_mm c_pp (blind to rotations on the unit circle); c2 is the norm "
-                     "|c|^2 only when the rows are conjugate (graviton_rows_conjugate_1e-18); c = +1 and parity-evenness "
-                     "rest on the graviton rows being equal and conjugate (both flags checked, not assumed)",
+                     "|c|^2 only when the rows are conjugate (graviton_rows_conjugate_1e-18); equal and conjugate "
+                     "rows (both flags checked, not assumed) give c = +-1 and parity-evenness; the sign c = +1 comes only "
+                     "from the signed, pinned graviton rows",
             # beta^0 match, no beta-linear part, Im c2 = 0 and |c2| = 1 (modulus guard, sign-neutral, @basalt #3075);
             # c2 = c_mm c_pp graded at 1e-18, the graviton record's own precision (D64: 2e-19)
             **grade(r0, lin, quad, c2, c_mm, c_pp)}
