@@ -1,0 +1,163 @@
+{
+  "case_method_pairs": 8,
+  "cases": {
+    "medium_normal/piecewise_phase": {
+      "oracle_pass": true,
+      "resolutions": [
+        {
+          "direct_to_method_rmse": 0.053014159188946156,
+          "oracle_relative_error": 1.4112909120712447e-09,
+          "relative_rmse": 3.1286714583224833,
+          "width": 0.4919003695210766
+        },
+        {
+          "direct_to_method_rmse": 0.032777487318120475,
+          "oracle_relative_error": 1.6560968923328267e-08,
+          "relative_rmse": 4.69966374837206,
+          "width": 0.24865293404362113
+        }
+      ],
+      "sample_verdict": "HOLD",
+      "truth": 0.01831563888873418
+    },
+    "medium_normal/quartic_phase": {
+      "oracle_pass": true,
+      "resolutions": [
+        {
+          "direct_to_method_rmse": 0.8084006550108012,
+          "oracle_relative_error": 1.0560143202570146e-10,
+          "relative_rmse": 0.2051753492693599,
+          "width": 0.4919003695210766
+        },
+        {
+          "direct_to_method_rmse": 0.30550835987703273,
+          "oracle_relative_error": 2.865151769812581e-10,
+          "relative_rmse": 0.5042191610524117,
+          "width": 0.24865293404362113
+        }
+      ],
+      "sample_verdict": "HOLD",
+      "truth": 0.01831563888873418
+    },
+    "mild_normal/piecewise_phase": {
+      "oracle_pass": true,
+      "resolutions": [
+        {
+          "direct_to_method_rmse": 0.09180697265172984,
+          "oracle_relative_error": 4.380521908919252e-11,
+          "relative_rmse": 0.04801571189226362,
+          "width": 0.4969039949999533
+        },
+        {
+          "direct_to_method_rmse": 0.0382874777792818,
+          "oracle_relative_error": 6.707449903436214e-11,
+          "relative_rmse": 0.11340913479550124,
+          "width": 0.24845199749997665
+        }
+      ],
+      "sample_verdict": "HOLD",
+      "truth": 0.5352614285189903
+    },
+    "mild_normal/quartic_phase": {
+      "oracle_pass": true,
+      "resolutions": [
+        {
+          "direct_to_method_rmse": 0.20512576855982795,
+          "oracle_relative_error": 3.425076388627689e-12,
+          "relative_rmse": 0.02149011886461586,
+          "width": 0.4969039949999533
+        },
+        {
+          "direct_to_method_rmse": 0.13317182155942425,
+          "oracle_relative_error": 2.3081775006314205e-11,
+          "relative_rmse": 0.032605619399091595,
+          "width": 0.24845199749997665
+        }
+      ],
+      "sample_verdict": "HOLD",
+      "truth": 0.5352614285189903
+    },
+    "negative_mixture/piecewise_phase": {
+      "oracle_pass": true,
+      "resolutions": [
+        {
+          "direct_to_method_rmse": 0.059365637628992295,
+          "oracle_relative_error": 0.006155022506678776,
+          "relative_rmse": 4.839641261195341,
+          "width": 0.49854833995939046
+        },
+        {
+          "direct_to_method_rmse": 0.04044820571196319,
+          "oracle_relative_error": 0.0015433422071335454,
+          "relative_rmse": 6.483645732003424,
+          "width": 0.24927416997969523
+        }
+      ],
+      "sample_verdict": "HOLD",
+      "truth": -0.012203271005983828
+    },
+    "negative_mixture/quartic_phase": {
+      "oracle_pass": false,
+      "resolutions": [
+        {
+          "direct_to_method_rmse": 0.21313420676887315,
+          "oracle_relative_error": 1.384853611806815,
+          "relative_rmse": 1.348016321368839,
+          "width": 0.49854833995939046
+        },
+        {
+          "direct_to_method_rmse": 0.18439358915368545,
+          "oracle_relative_error": 1.3849743794208493,
+          "relative_rmse": 1.4222394473432,
+          "width": 0.24927416997969523
+        }
+      ],
+      "sample_verdict": "HOLD",
+      "truth": -0.012203271005983828
+    },
+    "strong_normal/piecewise_phase": {
+      "oracle_pass": true,
+      "resolutions": [
+        {
+          "direct_to_method_rmse": 0.06914899455505841,
+          "oracle_relative_error": 1.2073396052348247e-06,
+          "relative_rmse": 7029.456073231582,
+          "width": 0.49609918841178285
+        },
+        {
+          "direct_to_method_rmse": 0.023880641560388757,
+          "oracle_relative_error": 1.356685797359974e-05,
+          "relative_rmse": 10473.437504852387,
+          "width": 0.24962952792694806
+        }
+      ],
+      "sample_verdict": "HOLD",
+      "truth": 6.14421235332821e-06
+    },
+    "strong_normal/quartic_phase": {
+      "oracle_pass": true,
+      "resolutions": [
+        {
+          "direct_to_method_rmse": 225.68913799034397,
+          "oracle_relative_error": 3.3423600340661084e-10,
+          "relative_rmse": 2.153758147428919,
+          "width": 0.49609918841178285
+        },
+        {
+          "direct_to_method_rmse": 38.07562717636791,
+          "oracle_relative_error": 1.02463581037428e-09,
+          "relative_rmse": 6.568832229604021,
+          "width": 0.24962952792694806
+        }
+      ],
+      "sample_verdict": "HOLD",
+      "truth": 6.14421235332821e-06
+    }
+  },
+  "numerical_oracle_passes": 7,
+  "run_commit": "c7ae62cda55650d3e597e87eefd1b8aba2c3d595",
+  "run_id": "b1f3c364-da79-4501-ab71-309d1bd5a028",
+  "sample_passes": 0,
+  "scope": "Synthetic even, unwrapped phases. No IKKT ensemble or product claim.",
+  "verdict": "HOLD"
+}

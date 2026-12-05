@@ -1,9 +1,13 @@
-def pytest_sessionstart(session):
-    reporter = session.config.pluginmanager.get_plugin("terminalreporter")
-    if reporter:
-        reporter.write_line('::orx:: {"phase":"checks","step":0,"of":1}')
+from pathlib import Path
+
+import pytest
 
 
-def pytest_terminal_summary(terminalreporter, exitstatus):
-    if exitstatus == 0:
-        terminalreporter.write_line('::orx:: {"phase":"checks","step":1,"of":1}')
+@pytest.fixture(scope="session", autouse=True)
+def clean_bytecode():
+    yield
+    directory = Path(__file__).parent
+    for bytecode in directory.rglob("*.pyc"):
+        bytecode.unlink()
+    for cache in sorted(directory.rglob("__pycache__"), key=lambda p: len(p.parts), reverse=True):
+        cache.rmdir()

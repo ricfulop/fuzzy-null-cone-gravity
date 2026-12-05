@@ -32,3 +32,12 @@ samples from a readily evaluable log density.
 
 The restricted-mean equation and the reason to test smoothing are described in
 [Lucini et al., §2 and §3](https://www.alphaxiv.org/abs/1901.07602).
+
+## Reproduction
+
+Run `python3 -B reproduce.py` to verify the archived measurements against
+the frozen gate and print the checked handoff. Run
+`python3 -B reproduce.py --simulate` to regenerate synthetic measurement rows.
+Use `python3 -B -m pytest -p no:cacheprovider -W error -v` to verify the
+reconstruction, negative controls, and handoff. The original run and the
+archive are linked in [the report](report.md).

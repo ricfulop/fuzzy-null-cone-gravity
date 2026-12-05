@@ -6,8 +6,6 @@ import math
 from pathlib import Path
 import random
 
-import orx_run
-
 
 @dataclass(frozen=True)
 class PhaseControl:
@@ -175,39 +173,34 @@ def main():
     gate = json.loads(Path(__file__).with_name("design_gate.json").read_text())
     controls = [PhaseControl(**case) for case in gate["cases"]]
     widths = gate["max_window_widths"]
-    with orx_run.progress(phase="phase_benchmark", total=len(controls) * len(widths),
-                          unit="cases and resolutions") as progress:
-        oracle_passes = 0
-        sample_passes = 0
-        summary = {}
-        for case_index, control in enumerate(controls):
-            truth = control.truth
-            oracle_gates = {method.__name__: True for method in METHODS}
-            for width_index, max_width in enumerate(widths):
-                width, oracle, replicates, direct, budgets = evaluate(control, max_width, gate)
-                direct_error = relative_rmse(direct, truth)
-                fine = width_index == len(widths) - 1
-                for method in METHODS:
-                    name = method.__name__
-                    sample_error = relative_rmse(replicates[name], truth)
-                    oracle_error = abs(method(oracle, width) - truth) / abs(truth)
-                    gain = direct_error / sample_error
-                    oracle_gates[name] &= oracle_error <= gate["max_relative_oracle_error"]
-                    row = dict(case=control.name, method=name, width=width, truth=truth,
-                               oracle_error=oracle_error, relative_rmse=sample_error, rmse_gain=gain)
-                    progress.row("controls", **row)
-                    if fine:
-                        oracle_ok = oracle_gates[name]
-                        passed = (oracle_ok and sample_error <= gate["max_relative_rmse"]
-                                  and gain >= gate["min_direct_to_method_rmse"])
-                        oracle_passes += oracle_ok
-                        sample_passes += passed
-                        summary[f"{control.name}/{name}"] = "PASS" if passed else "HOLD"
-                    print(json.dumps({**row, "direct": direct, "replicates": replicates[name],
-                                      "proposal_budgets": budgets}, allow_nan=False), flush=True)
-                progress.step(case_index * len(widths) + width_index + 1,
-                              sample_passes=sample_passes, oracle_passes=oracle_passes)
-        print(json.dumps(summary, allow_nan=False), flush=True)
+    oracle_passes = 0
+    sample_passes = 0
+    summary = {}
+    for control in controls:
+        truth = control.truth
+        oracle_gates = {method.__name__: True for method in METHODS}
+        for width_index, max_width in enumerate(widths):
+            width, oracle, replicates, direct, budgets = evaluate(control, max_width, gate)
+            direct_error = relative_rmse(direct, truth)
+            fine = width_index == len(widths) - 1
+            for method in METHODS:
+                name = method.__name__
+                sample_error = relative_rmse(replicates[name], truth)
+                oracle_error = abs(method(oracle, width) - truth) / abs(truth)
+                gain = direct_error / sample_error
+                oracle_gates[name] &= oracle_error <= gate["max_relative_oracle_error"]
+                row = dict(case=control.name, method=name, width=width, truth=truth,
+                           oracle_error=oracle_error, relative_rmse=sample_error, rmse_gain=gain)
+                if fine:
+                    oracle_ok = oracle_gates[name]
+                    passed = (oracle_ok and sample_error <= gate["max_relative_rmse"]
+                              and gain >= gate["min_direct_to_method_rmse"])
+                    oracle_passes += oracle_ok
+                    sample_passes += passed
+                    summary[f"{control.name}/{name}"] = "PASS" if passed else "HOLD"
+                print(json.dumps({**row, "direct": direct, "replicates": replicates[name],
+                                  "proposal_budgets": budgets}, allow_nan=False), flush=True)
+    print(json.dumps(summary, allow_nan=False), flush=True)
 
 
 if __name__ == "__main__":
