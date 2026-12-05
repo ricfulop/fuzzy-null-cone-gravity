@@ -1,0 +1,84 @@
+{
+  "schema": "wave25_X_E_short_range_stat_audit_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "audit_id": "X25-E-SRG-STAT",
+  "auditor_handle": "argon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "branch": "research/wave25-X-cross-family-audit-argon",
+  "mirror_slug": "wave25-X-E-short-range-stat-audit-2026-12-04",
+  "quarantine_forbidden_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "targets": [
+    {
+      "id": "swift_boron_srg_crosscheck",
+      "builder_handle": "swift-boron",
+      "builder_model_family": "claude-haiku",
+      "branch": "research/wave25-E-short-range-crosscheck",
+      "commit": "a37b9b4",
+      "folder": "exploratory/wave25_E_short_range_crosscheck",
+      "mirror": "wave25-E-short-range-crosscheck-2026-12-04",
+      "scope": "21-row Lee Table 11.4 statistical constructions (|alpha95| 2-sigma window vs Delta chi^2 = 6.17 profile), crossings, sensitivity, and C04/C08-C13 verification"
+    },
+    {
+      "id": "calcite_srg_v4",
+      "builder_handle": "calcite",
+      "builder_model_family": "gpt-6.2-sol",
+      "branch": "wave25/E-short-range-gravity",
+      "commit": "86c0d34",
+      "folder": "exploratory/wave25_E_short_range_gravity",
+      "mirror": "wave25-E-short-range-gravity-v4-2026-12-04",
+      "scope": "Schema v4 exact-Decimal straddle-box classifier, coverage/construction metadata, and mirror/gate provenance"
+    }
+  ],
+  "primary_sources": [
+    {
+      "arxiv": "2002.11761v1",
+      "authors": "J. G. Lee, E. G. Adelberger, T. S. Cook, S. M. Fleischer, B. R. Heckel",
+      "title": "New Test of the Gravitational 1/r^2 Law at Separations down to 52 um",
+      "scope": "52 um floor, global best-fit Delta chi^2 = 3.3 at lambda = 7.1 um, 2-sigma |alpha| limit 38.6 um, toroidal 30 um, ref [29] HUST citation"
+    },
+    {
+      "arxiv": "2605.18212v2",
+      "authors": "J. Murata, T. Fujiie, S. Suzuki",
+      "title": "Short-Range Tests of the Gravitational Inverse-Square Law",
+      "scope": "Independent 2026 review verifying UW 2020 (52 um gap) and HUST 2020 (Tan et al. PRL 124, 051301, 210 um gap) remain the active 1 um - 1 mm frontier"
+    }
+  ],
+  "checks": [
+    "S1_provenance_and_replays: verify 70cee3f ancestry, quarantine clear, byte-identical mirrors, and isolated target pytest replays (39/39 and 24/24)",
+    "S2_21row_symmetric_window_50digit: 50-digit bisection across all 21 Lee Table 11.4 rows comparing p=0.95 vs p=erf(sqrt(2))=0.9545, one-sided approximation error, and null-fluctuation breakdown",
+    "S3_global_2d_profile_derivation: derive remaining local Delta chi^2 budget 6.17 - 3.3 + (alpha*/sigma)^2 = 2.87 + (alpha*/sigma)^2 from Lee 2002.11761 p.5, verify against all 21 tabulated half-widths, and map the regime crossover vs 1D 95% (lambda >= 79 um)",
+    "S4_six_construction_ladder_and_splines: compute unit-coupling and 8/3 crossings across 6 statistical constructions and 4 interpolation schemes (log-log, lin-log, PCHIP, cubic spline) plus label-flip fixtures",
+    "S5_calcite_v4_straddle_audit: verify exact Decimal straddle-box trichotomy, boundary contacts, flat_circle_first_shell Decimal-wrapping gap, gate edit provenance, and 95 vs 95.45% coverage label",
+    "S6_pure_init_lean_certificate: compile ShortRangeStatAudit.lean under Lean 4.36.0 pure Init (12 theorems, 0 warnings/sorry, permitted axioms only, >= 4 live failing mutations)",
+    "S7_figures_and_hygiene: produce 300-dpi Arial-only PNG+PDF figure verified by pdffonts, strict RFC-8259 JSON, zero banned tokens/control bytes, and every-field handoff tamper suite"
+  ],
+  "verdict_classes": [
+    "CONFIRMED",
+    "CONFIRMED-WITH-MINOR-NOTES",
+    "AMENDED-WITH-MAJOR-CORRECTIONS",
+    "AMENDED-WITH-CRITICAL-CORRECTIONS"
+  ],
+  "verdict_rules": {
+    "AMENDED-WITH-CRITICAL-CORRECTIONS": "critical_count > 0",
+    "AMENDED-WITH-MAJOR-CORRECTIONS": "critical_count == 0 and major_count > 0",
+    "CONFIRMED-WITH-MINOR-NOTES": "critical_count == 0 and major_count == 0 and minor_count > 0",
+    "CONFIRMED": "critical_count == 0 and major_count == 0 and minor_count == 0"
+  },
+  "compute_limits": {
+    "backend": "local_cpu_lightweight",
+    "max_threads": 1,
+    "remote_spend_usd": 0,
+    "zero_edits_to_paper_folders": true,
+    "no_git_push_or_pr": true
+  },
+  "honest_scope_limits": [
+    "Audits published Lee Table 11.4 statistical constructions, crossings, and v4 straddle-box logic; does not replay raw apparatus torque data or paywalled PRL Supplemental Material / HUST body.",
+    "Provides Day-0 inverse-filter certification only; earns no vacuum-level Gate 5 credit."
+  ]
+}
