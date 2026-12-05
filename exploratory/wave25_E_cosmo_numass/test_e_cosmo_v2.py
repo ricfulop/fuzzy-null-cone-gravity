@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D65).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D66).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -533,6 +533,15 @@ def test_exact_drops_only_the_four_pairs_of_I38_and_says_so(gates):
     assert (pairs["six"]["raw"], pairs["six"]["exact"]) == (218, 214)
     assert (pairs["nine"]["raw"], pairs["nine"]["exact"]) == (232, 228)
     assert "I38" in rp.PAIR_READING
+
+
+def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
+    """D66: the gate's builder named the raw reading as intended (#4803). The item leaves the open list, and the
+    reading records the sign-off."""
+    report = rp.build_report()
+    assert not any("T32/T33" in item for item in report["open_in_slice_1"])
+    assert "#4803" in rp.PAIR_READING and "218" in rp.PAIR_READING
+    assert (report["pairs"]["six"]["raw"], report["pairs"]["nine"]["raw"]) == (218, 232)
 
 
 # ---------------------------------------------------------------- mutants M43 to M48

@@ -627,3 +627,17 @@ joint_outcome reads all four fixture numbers before its try (prism's polish note
 test_e_cosmo_v2.py collects 72 tests, one of them new here; test_e_cosmo.py keeps 22. 94 pass under -W error with 0 skipped.
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (94 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, sixth commit (E-cosmo D66)
+
+The gate's builder closes the pair-count item (@calcite, #4803). The intended headline is the raw count, 218 (six edges) and 232 (nine); exact 214 and 228 is its restriction to non-raising fixtures. No count, verdict or pin changes. The results file changes in three strings (the decision label, the open item and the pair-count reading); its sha256 moves from 5a6b9333babae63bfe8c2526 to 16c3a67a4ce3b2286a593a7e085597a95b04c6dc3ed42d95aefd3740d4713da4.
+
+- **The sign-off.** Calcite recounted the pinned 445f7f7e gate with exact Decimal keys: each raw sum field is paired with its ordering and own lightest mass, sum-only fields with the floors, and joints are excluded from the headline counts. Those pairs give 218 and 232. Restricting them to non-raising fixtures gives 214 and 228, because I38 contributes two endpoints at each of the two NO 0.0225 edges. I35 has a lightest mass absent from the reference list and contributes zero.
+- **What the lane changes.** The open list drops the T32/T33 item. The scope bullet and the reading string record the sign-off, and the paragraph on work outside this slice no longer asks the builder to name the reading.
+- **Test.** test_the_pair_count_item_is_closed_by_the_builder_sign_off checks that no open item names T32/T33, that the reading cites #4803, and that the raw counts are 218 and 232.
+- **Replays.** Argon, basalt, xenon and cipher replayed D64 at 5a6b9333 (#4805, #4807, #4819, #4829), and prism corroborated it (#4813). Those replays predate this commit, so the new sha needs its own replay.
+- **Not changed here.** The older bare-handle citations (report lines 199 to 441, decisions D1 to D60) are not edited in this commit. The verifier has taken those lookups (#4793).
+
+test_e_cosmo_v2.py collects 73 tests, one of them new here; test_e_cosmo.py keeps 22. 95 pass under -W error with 0 skipped.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (95 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
