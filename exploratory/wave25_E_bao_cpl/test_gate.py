@@ -1076,3 +1076,76 @@ def test_g2c_preconditions_are_frozen_inside_the_prior_box():
     assert len(pre["hessian_steps"]) == 4 and all(step > 0.0 for step in pre["hessian_steps"])
     assert pre["starts_chi2_agreement_abs"] > 0.0
     assert spec["sigma_window"] == FROZEN["sigma_window"]
+
+
+# --- A09: scale-free covariance guard for the G2a and G2b records -----------------------------------
+
+
+def test_a09_is_recorded_before_the_g2c_fit():
+    a09 = [a for a in _design()["amendments"] if a["id"] == "A09"]
+    assert len(a09) == 1
+    assert a09[0]["pre_grid"] is True and a09[0]["before_calibration_fit"] is True
+    assert set(a09[0]["amends"]) == {"calibration_targets.G2a", "calibration_targets.G2b", "gates.G2a", "gates.G2b"}
+
+
+def test_a09_tolerance_is_the_frozen_numerical_bound():
+    assert gate.COV_CONGRUENCE_TOLERANCE == 1e-9
+
+
+def test_a09_archived_covariances_pass_the_congruence_guard():
+    g2a = gate.load_json_strict(gate.CALIBRATION_PATH)["fit"]
+    g2b = gate.load_json_strict(gate.CALIBRATION_G2B_PATH)["fit"]
+    assert gate._cov_is_twice_inverse_hessian(g2a) is True
+    assert gate._cov_is_twice_inverse_hessian_n(g2b["cov"], g2b["hessian"]) is True
+
+
+def test_a09_refuses_the_coordinated_variance_ratio_that_the_absolute_tolerance_accepted():
+    cov, hess = np.diag([2.0, 2.0, 1e-12]), np.diag([1.0, 1.0, 1e21])
+    # the absolute-tolerance rule that A09 replaces accepted this pair
+    assert np.allclose(cov, 2.0 * np.linalg.inv(hess), rtol=1e-9, atol=1e-12 * 2.0)
+    assert gate._cov_is_twice_inverse_hessian_n(cov.tolist(), hess.tolist()) is False
+
+
+def test_a09_refuses_the_same_coordinated_pair_through_the_g2a_rule():
+    fit = {"cov": [[2.0, 0.0], [0.0, 1e-12]], "hessian": [[1.0, 0.0], [0.0, 1e21]]}
+    assert gate._cov_is_twice_inverse_hessian(fit) is False
+
+
+@pytest.mark.parametrize("k", [0, 19, 20, 50, 300])
+def test_a09_a_factor_two_variance_error_is_refused_at_every_unit_scale(k):
+    # H = I with Cov = diag(2, 2, 4) is off by a factor two in the third variance. Reparameterising the third
+    # coordinate by 2**-k changes both matrices, and the congruence residual does not move, so every scale refuses.
+    hess = np.diag([1.0, 1.0, 4.0 ** k])
+    bad_cov = np.diag([2.0, 2.0, 4.0 * 4.0 ** (-k)])
+    good_cov = 2.0 * np.linalg.inv(hess)
+    assert gate._cov_is_twice_inverse_hessian_n(bad_cov.tolist(), hess.tolist()) is False
+    assert gate._cov_is_twice_inverse_hessian_n(good_cov.tolist(), hess.tolist()) is True
+
+
+def test_a09_full_norm_refuses_a_residual_that_the_symmetry_tolerance_accepts():
+    a, b = 1e-9 - 1e-19, 1e-9 + 5e-19
+    cov = [[2.0, 2.0 * a], [2.0 * b, 2.0]]
+    assert np.allclose(cov, np.transpose(cov), rtol=1e-9, atol=0.0)
+    assert gate._cov_is_twice_inverse_hessian_n(cov, np.eye(2).tolist()) is False
+
+
+@pytest.mark.parametrize(
+    "h_scale, cov_scale, expected",
+    [
+        (1e-308, 1.0, False),  # H = 1e-308 I with a unit covariance: residual 1
+        (1e-308, 1e308, False),  # residual 1/2; 2 H^-1 = 2e308 is not representable
+        (1e308, 1e308, False),  # the congruence product overflows and is refused without a warning
+        (2e-308, 1e308, True),  # exact: 2 H^-1 = 1e308 I
+        (1e308, 2e-308, True),  # exact: 2 H^-1 = 2e-308 I
+        (1e-300, 2e300, True),
+        (1e300, 2e-300, True),
+    ],
+)
+def test_a09_extreme_scales_are_judged_without_warnings(h_scale, cov_scale, expected):
+    hess = (h_scale * np.eye(3)).tolist()
+    cov = (cov_scale * np.eye(3)).tolist()
+    assert gate._cov_is_twice_inverse_hessian_n(cov, hess) is expected
+
+
+def test_a09_a_non_finite_newton_reference_is_refused_without_a_warning():
+    assert gate._newton_is_minus_hinv_gradient([0.0, 0.0], (1e-308 * np.eye(2)).tolist(), [1e10, 1e10]) is False

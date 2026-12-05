@@ -288,19 +288,12 @@ def _positive_definite_pair(cov, hess):
     return True
 
 
+COV_CONGRUENCE_TOLERANCE = 1e-9  # numerical consistency bound for the A06 covariance rule (A09), not a physics threshold
+
+
 def _cov_is_twice_inverse_hessian(fit):
-    """A06 covariance rule: Cov = 2 H^-1, with H the Hessian of chi2 at the MAP, and both positive definite."""
-    cov = np.array(_matrix2(fit["cov"], "cov"), dtype=float)
-    hess = np.array(_matrix2(fit["hessian"], "hessian"), dtype=float)
-    if not (np.all(np.isfinite(cov)) and np.all(np.isfinite(hess))):
-        return False
-    try:
-        expected = 2.0 * np.linalg.inv(hess)
-    except np.linalg.LinAlgError:
-        return False
-    scale = float(np.max(np.abs(expected)))
-    equal = bool(np.allclose(cov, expected, rtol=1e-9, atol=1e-12 * scale))
-    return equal and _positive_definite_pair(cov, hess)
+    """A06 covariance rule for G2a: Cov = 2 H^-1, checked by the shared scale-free form (A09)."""
+    return _cov_is_twice_inverse_hessian_n(_matrix2(fit["cov"], "cov"), _matrix2(fit["hessian"], "hessian"))
 
 
 def g2a_checks(fit, design):
@@ -412,24 +405,29 @@ def _hessian_is_symmetric_positive_definite(hess):
 
 
 def _cov_is_twice_inverse_hessian_n(cov, hess):
-    """Cov = 2 H^-1 with H the Hessian of chi2. Cov is symmetric and positive definite, and H is positive definite."""
+    """Cov = 2 H^-1 with H the Hessian of chi2, both positive definite (A06), in the scale-free form of A09.
+
+    With H = L L^T (Cholesky), Cov = 2 H^-1 is equivalent to 0.5 L^T Cov L = I. The full 2-norm of that residual is
+    dimensionless and unchanged by a diagonal rescaling of the parameters, so no entry of Cov can hide behind a
+    tolerance set by another entry, as an absolute tolerance does. H is never inverted. Overflow and invalid
+    operations are refused, not warned.
+    """
     if not _all_finite(cov, hess):
         return False
     mat_c = np.asarray(cov, dtype=float)
+    mat_h = np.asarray(hess, dtype=float)
     try:
-        expected = 2.0 * np.linalg.inv(np.asarray(hess, dtype=float))
-    except np.linalg.LinAlgError:
+        with np.errstate(over="raise", invalid="raise"):
+            if not _positive_definite_pair(mat_c, mat_h):
+                return False
+            factor = np.linalg.cholesky(mat_h)
+            congruence = 0.5 * (factor.T @ mat_c @ factor)
+            if not np.all(np.isfinite(congruence)):
+                return False
+            residual = np.linalg.norm(congruence - np.eye(mat_h.shape[0]), 2)
+    except (FloatingPointError, np.linalg.LinAlgError):
         return False
-    scale = float(np.max(np.abs(expected)))
-    if not bool(np.allclose(mat_c, expected, rtol=1e-9, atol=1e-12 * scale)):
-        return False
-    if not np.allclose(mat_c, mat_c.T, rtol=1e-9, atol=0.0):
-        return False
-    try:
-        np.linalg.cholesky(mat_c)
-    except np.linalg.LinAlgError:
-        return False
-    return _hessian_is_symmetric_positive_definite(hess)
+    return bool(residual <= COV_CONGRUENCE_TOLERANCE)
 
 
 def _newton_is_minus_hinv_gradient(newton, hess, grad):
@@ -437,8 +435,11 @@ def _newton_is_minus_hinv_gradient(newton, hess, grad):
     if not _all_finite(newton, hess, grad):
         return False
     try:
-        expected = -np.linalg.solve(np.asarray(hess, dtype=float), np.asarray(grad, dtype=float))
-    except np.linalg.LinAlgError:
+        with np.errstate(over="raise", invalid="raise"):
+            expected = -np.linalg.solve(np.asarray(hess, dtype=float), np.asarray(grad, dtype=float))
+    except (FloatingPointError, np.linalg.LinAlgError):
+        return False
+    if not _all_finite(expected):
         return False
     scale = float(np.max(np.abs(expected)))
     return bool(np.allclose(np.asarray(newton, dtype=float), expected, rtol=1e-9, atol=1e-12 * scale))
