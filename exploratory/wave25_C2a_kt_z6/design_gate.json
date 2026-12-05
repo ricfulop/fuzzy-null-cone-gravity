@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "design_gate_revision": 3,
+  "design_gate_revision": 4,
   "wave": "25",
   "lane": "C2a",
   "title": "Kakushadze-Tye asymmetric Z6 F1 heterotic model: C1 plus exact matter-parity feasibility",
-  "status_at_freeze": "G0_TABLE_V_PARTIAL_AUDIT_FROZEN_REVISION_3",
+  "status_at_freeze": "G0_TABLE_V_PARTIAL_AUDIT_FROZEN_REVISION_4_LOCAL_PREFLIGHT",
   "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
   "supersedes_gate_commit": "cdfdf19",
   "quarantine_check": {
@@ -71,7 +71,7 @@
     "source": "Kakushadze and Tye, hep-th/9701057v3, Table V, p. 25; arXiv PDF SHA-256 is recorded in source_table_f1.json.",
     "frozen_input_sha256": {
       "source_table_f1.json": "d16d6dd9daef822bf11cef510989a1c2852b57a4f7fdd5caa07a6cf80b8d42fa",
-      "g0_run_plan.json": "a55064d4941c4ee6ab876eaf1807b9d2a0fb1209248ec89eaa36e5a8bc29815e"
+      "g0_run_plan.json": "f38509f56a193983e9753b184adecc760e5592b057842a99982156f1e055bdd4"
     },
     "frozen_expected": {
       "left_10": 6,
@@ -93,25 +93,30 @@
     "runs_authorized_by_this_gate": true,
     "remote_spend_usd": 0,
     "gpu": "not used; this is a deterministic CPU-only source-table audit",
-    "backend": "tracked SSH job on the user's DGX Spark host 100.76.107.42 (spark-0808), as permitted by Director steer #143; no cloud spend",
+    "backend": "Tracked local run using explicit --backend local; Spark SSH remains paused; no cloud spend.",
     "launch_unit": "One run of the frozen G0 Table V partial audit only; no candidate scan, parameter sweep, sampling, or model inference.",
     "runtime_guards": {
       "threads_per_job": 1,
-      "loadavg_1m_max": 24.0,
+      "max_threads_per_job": 2,
+      "cpu_idle_min_pct": 15.0,
+      "cpu_telemetry_command": "top -l 1 -n 0",
+      "memory_free_min_pct": 25.0,
+      "memory_telemetry_command": "memory_pressure",
       "estimated_peak_rss_mib": 64,
-      "minimum_mem_available_multiple": 2,
-      "check_in_process_before_audit": true,
+      "check_before_audit": true,
       "record_peak_rss": true,
-      "target_platform": "Linux aarch64"
+      "target_platform": "Darwin arm64",
+      "swarm_active_run_limit_exclusive": 2,
+      "swarm_slot_check": "swarm_who immediately before launch; honor B1 v2/B5 priority"
     },
-    "parallelism": "At most one heavy job in this track; one CPU thread. On spark-0808, obey the in-process MemAvailable >= 2 x estimated peak RSS and load guards; abort before the audit if either fails.",
+    "parallelism": "One CPU thread for this lightweight deterministic audit (hard cap two threads/job). Launch only with explicit --backend local, fewer than two active swarm runs, CPU idle >=15%, free memory >=25%, and after Director-priority B1 v2/B5 slots clear. Do not use raw load average or Spark SSH.",
     "prohibited": [
       "Do not import, copy, or execute quarantined c3c4dca or its descendants.",
       "Do not edit paper1, paper2, paper3_su3_kms, or paper4_4d_graviton_bootstrap.",
       "Do not run or duplicate active Wave 24 work."
     ]
   },
-  "pre_registration_note": "Revision 1 is retained in git history at commit 3d2eee9. Before any sweep, a peer cross-check and the original F1 source showed that the earlier gate had frozen the SO(10) parent rather than the more direct three-family SU(5) F1 daughter. This revision changes the candidate scope and parity hypothesis only; no numerical sweep or candidate scan has been run.",
+  "pre_registration_note": "Revision 1 is retained in git history at commit 3d2eee9. Revision 3 corrected the candidate scope from the SO(10) parent to the direct three-family SU(5) F1 daughter. Revision 4 changes only execution routing and runtime admission: the frozen F1 rows, exact expectations, scientific scope, and verdict are unchanged. Local admission uses top CPU idle and memory_pressure free percentage; swarm occupancy and Director priority are checked immediately before submission. No source-table audit run has been launched.",
   "references": [
     {
       "kind": "primary_paper",
@@ -130,7 +135,13 @@
     {
       "kind": "binding_errata",
       "path": "artifacts/wave24-briefs-2026-12-04/COMMON_ADDENDUM.md",
-      "items": [44, 49, 55, 58, 67]
+      "items": [
+        44,
+        49,
+        55,
+        58,
+        67
+      ]
     }
   ]
 }

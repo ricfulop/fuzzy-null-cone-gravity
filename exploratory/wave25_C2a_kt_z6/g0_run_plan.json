@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "experiment": "wave25-C2a-G0-F1-table-v-chiral-index",
-  "frozen_gate_revision": 3,
+  "frozen_gate_revision": 4,
   "run_count": 1,
   "hypothesis": "An exact transcription of the F1 SU(5)-charged Table V rows reproduces three net 10+bar5 families and zero SU(5)^3 anomaly.",
   "inputs": [
@@ -30,26 +30,75 @@
     "all_charge_coordinates_integral": true
   },
   "run": {
-    "backend": "ssh",
-    "host": "100.76.107.42",
-    "expected_host_identity": "spark-0808",
-    "platform": "Linux aarch64",
+    "backend": "local",
+    "platform": "Darwin arm64",
     "threads": 1,
+    "max_threads_per_run": 2,
     "cloud_spend_usd": 0,
-    "loadavg_1m_max": 24.0,
+    "cpu_idle_min_pct": 15.0,
+    "cpu_telemetry_command": [
+      "top",
+      "-l",
+      "1",
+      "-n",
+      "0"
+    ],
+    "memory_free_min_pct": 25.0,
+    "memory_telemetry_command": [
+      "memory_pressure"
+    ],
+    "swarm_active_run_limit_exclusive": 2,
+    "swarm_slots_must_be_checked_immediately_before_launch": true,
+    "slot_priority_precondition": "Do not launch while Director-priority B1 v2 or B5 is waiting for the same slot.",
     "estimated_peak_rss_mib": 64,
-    "minimum_mem_available_multiple": 2,
-    "memory_guard_before_audit": true,
     "peak_rss_recorded": true
   },
   "stages": [
-    {"phase": "guard", "of": 1, "unit": "preflight_checks"},
-    {"phase": "audit", "of": 8, "unit": "source_rows"},
-    {"phase": "export", "of": 1, "unit": "handoff"}
+    {
+      "phase": "guard",
+      "of": 1,
+      "unit": "preflight_checks"
+    },
+    {
+      "phase": "audit",
+      "of": 8,
+      "unit": "source_rows"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "handoff"
+    }
   ],
   "stop_rules": [
-    "Stop before source arithmetic if host identity, platform, load, or memory preflight fails.",
-    "Report SCOPED_FAIL on any source-row hash or expected-index mismatch; do not infer a parity or stabilization verdict."
+    "Stop before source arithmetic if the explicit local backend, Darwin arm64 host, CPU-idle threshold, free-memory threshold, or thread cap fails.",
+    "Immediately before tracked submission, stop if swarm_who reports two or more active runs or a higher-priority B1 v2/B5 claim is waiting for the slot.",
+    "Stop and preserve the partial output if any source/input hash, frozen integer expectation, or handoff tamper check fails."
   ],
-  "outputs": ["results.json", "handoff.json", "stdout JSON summary"]
+  "outputs": [
+    "results.json",
+    "handoff.json",
+    "stdout JSON summary"
+  ],
+  "runtime_guard": {
+    "check_before_audit": true,
+    "abort_before_audit_if": [
+      "backend is not explicit local",
+      "platform is not Darwin arm64",
+      "CPU idle is below 15 percent in top -l 1 -n 0",
+      "system-wide free memory is below 25 percent in memory_pressure",
+      "thread count exceeds two"
+    ],
+    "external_launch_preconditions": [
+      "swarm_who immediately before submission confirms fewer than two active runs",
+      "no higher-priority B1 v2 or B5 claim is waiting for the available local slot"
+    ],
+    "record": [
+      "cpu_idle_pct",
+      "memory_free_pct",
+      "threads",
+      "peak_rss_bytes"
+    ],
+    "raw_load_average_is_not_a_guard": true
+  }
 }
