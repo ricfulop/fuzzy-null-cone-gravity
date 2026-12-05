@@ -1,0 +1,121 @@
+{
+  "schema": "wave25_XU2_t2b_trace_completion_audit_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-05",
+  "audit_lane": "X-U2-T2b: Cross-Family Verification and Pure-Init Lean 4.36.0 Audit of Wave 25 Core Link 1 U2-T2b (h gamma -> f fbar Trace Completion, c73b2188 / 75358050)",
+  "auditor": {
+    "handle": "cobalt",
+    "model_family": "gemini-4-neon-xhigh"
+  },
+  "target": {
+    "builder_handle": "swift-quasar",
+    "builder_model_family": "haiku",
+    "core_link": "Core Link 1 Unit 2 (h gamma -> f fbar non-traceless graviton trace completion, Ward identities, and exact 2-parameter (d, cG) determination)",
+    "target_folder": "exploratory/wave25_A_sm_loop_inputs",
+    "target_mirror_dir": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-A-sm-loop-inputs-2026-12-04",
+    "base_commit_origin_main": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commits_must_not_be_ancestors": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ],
+    "pinned_commits": {
+      "u2t2b_initial_commit": "8e5a8b4ad7cecb17134836d8f4417a304137bcfc",
+      "u2t2b_latest_code_commit": "75358050",
+      "target_head_commit": "c73b2188ba693875cbb395a06809f43f10033282"
+    },
+    "pinned_file_sha256_at_target_head": {
+      "unit2_trace_completion.py": "e393e90be6d1e0921477463c7f1a5135fa8cb97a2ca06b4cabbe79bdacf75cc3",
+      "test_unit2_trace_completion.py": "33987dd56fdf36b6bf74ccd7f2a7928306398363df6f67ce5792024d4d5e516d",
+      "unit2_trace_completion_results.json": "5c3563116333000d158bdea95056cc731b76bba679a9baf00d40461a4eda9e4a",
+      "unit2_trace_completion_results.sha256.json": "d552f67c6b3b62e75ace9cdbb33a87dae72ac5a6af29e297ee754ed8ae19a6f6",
+      "unit2_hgamma_port.py": "5ad2e09c9ef1a11458642d47c6a7d13ffc04ef66fa7d7658b77ce7284175a422",
+      "test_unit2_hgamma_port.py": "19b88be273a03d8b5e68d64e3b6b30ef6e6ac0e3fdf13e801cbc8d41eb8e0a93",
+      "unit2_ward_exact.py": "7e4b1bdb215284e8742f5a0771ba3adc06d27cad1bce02805b5e1fd4ac6225b6",
+      "unit2_ward_results.json": "563438bdcce6fd6a3523d30435bc4e3c177efdc1963fae9671154b7c6bf45ca4",
+      "unit2_design_gate.json": "a554642a5cc1336ce7fe5c389618888a048fd7b311dd0ea07272a194663ea9e0",
+      "design_gate.json": "cc2056e93db030e37093871bb69d1a24dd5e46c0a2b93ec697e0c01a3609f556",
+      "decisions.tsv": "c31fd79377083ddba37684dfe6fbe12d1aec8f0b64b028a8b54e28d089c67c28",
+      "report.md": "0461fae1efcc2f2f351eec84dbb862ffc09d26105ee7aa71733a73b4294e0122"
+    }
+  },
+  "zero_overlap_scope": {
+    "distinct_from": [
+      "wave25-X-U2-T1-photon-control-audit-2026-12-04 (audited U2-T1 photon control only)",
+      "wave25-XA-a1b4-u2t2-audit-2026-12-04 (audited U2-T2 at 9aa3812 before U2-T2b existed)",
+      "wave25-X-A-u2t3-closed-form-audit-2026-12-04 (argon: audited U2-T3 closed-form and amendment)",
+      "wave25-XA3b-g0bpre-beta-wff-audit-2026-12-04 (cobalt: audited photon A3b G0b-pre 0e8f906f)"
+    ],
+    "new_coverage": [
+      "Provenance, 12-file SHA-256 pinning at c73b2188, strict RFC-8259 JSON/hygiene scan, and unmodified clean-archive isolated pytest -W error replay of U2-T2b",
+      "Independent zero-import high-precision (mpmath 60+ dps) derivation of the 3 eta_{mu nu} trace vertices (fermion hff, contact hgff, photon hgg) directly from sqrt(-g) L_Dirac + sqrt(-g) L_Maxwell, verifying exact agreement with unit2_trace_completion.py",
+      "Independent verification of non-traceless graviton diffeomorphism Ward identities (eps = k xi + xi k with xi.k != 0), photon U(1) Ward identities, TT decoupling (tr(eps)=0 exact invariance), and 1-parameter on-shell fermion+contact cancellation (cF - cC = 0) across fresh out-of-sample boosts, masses (m=0 and m>0), and random gauge vectors",
+      "Independent singular-value / condition-number audit of solve_coefficients (exact 2x2 normal-equation Gram eigenvalues lambda_max/lambda_min, rank-deficient 3-parameter degeneracy vs 2-parameter (d, cG) uniqueness, and adversarial singular/ill-conditioned refusal tests)",
+      "Adversarial code, strict-JSON, tamper, and cross-artifact consistency audit of unit2_trace_completion.py, test_unit2_trace_completion.py, unit2_trace_completion_results.json, decisions.tsv, and report.md",
+      "Zero-import Pure-Init Lean 4.36.0 formalization (>=20 theorems, >=7 live failing mutations) proving 4D EM stress-tensor conformal tracelessness (cG = 1), 1-parameter on-shell (cF, cC) gauge nullspace, exact TT decoupling, pure-gauge trace identity tr(k xi + xi k) = 2(k.xi), 2x2 Gram matrix positivity and discriminant inequality T^2 >= 4D, 72-config grid combinatorics, and 5-class audit verdict precedence"
+    ]
+  },
+  "probes": [
+    {
+      "id": "P1",
+      "name": "provenance_pins_hygiene_and_clean_archive_replay",
+      "description": "Verify ancestry off 70cee3f, quarantine exit 1 (c3c4dca, a0a5f68, 417c8be), all 12 pinned SHA-256 digests at c73b2188, sha256 sidecar match, strict RFC-8259 duplicate-key/NaN/control/banned-token hygiene, and unmodified isolated pytest -W error replay of test_unit2_trace_completion.py and test_unit2_hgamma_port.py."
+    },
+    {
+      "id": "P2",
+      "name": "independent_from_scratch_trace_vertex_and_ward_derivation",
+      "description": "Independently derive the hff, hgff contact, and hgg eta_{mu nu} trace vertices from sqrt(-g)(L_Dirac + L_Maxwell) at 65 dps with zero target imports, cross-check against unit2_trace_completion.py, and verify general non-TT graviton Ward, photon U(1) Ward, and exact TT decoupling across both target and fresh out-of-sample massive/massless boosted kinematics."
+    },
+    {
+      "id": "P3",
+      "name": "onshell_nullspace_two_param_solve_and_conditioning_audit",
+      "description": "Verify exact on-shell fermion+contact trace pair cancellation (M_F + M_C = 0 for arbitrary cF = cC), verify rank-2 degeneracy of the 3-parameter (cF, cC, cG) system vs exact uniqueness of (d = cF - cC = 0, cG = 1), independently recompute the 2x2 Gram eigenvalues lambda_max/lambda_min, and fuzz singular/near-singular/adversarial refusal paths in solve_coefficients."
+    },
+    {
+      "id": "P4",
+      "name": "live_coefficient_mutations_and_offshell_sensitivity",
+      "description": "Run live mutations perturbing cF alone, cC alone, cG alone (0, -1, +2), and flipping relative signs on both massive and massless kinematics, verifying each non-gauge-invariant mutation breaks the general graviton Ward identity while preserving TT amplitudes and photon U(1) Ward."
+    },
+    {
+      "id": "P5",
+      "name": "serialization_tamper_and_cross_artifact_consistency",
+      "description": "Audit unit2_trace_completion.py, test_unit2_trace_completion.py, unit2_trace_completion_results.json, unit2_trace_completion_results.sha256.json, decisions.tsv, and report.md for strict RFC-8259 JSON, surrogate/duplicate-key guards, byte-identical regeneration, non-tautological tests, and exact numerical consistency."
+    },
+    {
+      "id": "P6",
+      "name": "pure_init_lean_formalization_and_mutation_certification",
+      "description": "Compile zero-import Pure-Init Lean 4.36.0 certificate (AuditU2T2b.lean) with >=20 theorems, 0 warnings, 0 unfinished obligations, axioms subset {propext, Classical.choice, Quot.sound}, and >=7 live failing mutations."
+    }
+  ],
+  "tolerances": {
+    "ward_residual_abs_tol": 1e-40,
+    "tt_decoupling_abs_tol": 1e-45,
+    "coeff_error_abs_tol": 1e-40,
+    "cond_number_rel_tol": 1e-12,
+    "lean_min_theorems": 20,
+    "lean_min_failing_mutations": 7
+  },
+  "severity_rubric": {
+    "CRITICAL": "Refutes any trace vertex sign or coefficient (cF - cC != 0 or cG != 1), breaks general graviton or photon U(1) Ward identity, breaks TT decoupling vs U2-T2, breaks conditioning/singularity refusal on rank-deficient inputs, or fails unmodified clean-archive replay.",
+    "MAJOR": "Substantive mathematical, conditioning, statistical, scope, or provenance defect in solve_coefficients, condition-number definition, serialized outputs, or cross-artifact claims without refuting the underlying trace-completed vertices.",
+    "MINOR": "Non-fatal defensive guard omission (duplicate keys, surrogate keys, non-finite float literals), minor documentation/report omission, or test coverage gap that does not affect core mathematical results or verdicts.",
+    "PASS": "Independently reproduced and verified within preregistered tolerance.",
+    "OPEN": "Honest open physics or engineering stage outside U2-T2b scope (e.g., off-shell 1-loop renormalization, full graviton-photon dispersive bounds, global LINK1-PASS)."
+  },
+  "verdict_precedence": [
+    "AUDIT_INCOMPLETE",
+    "AUDIT_REFUTED_CRITICAL",
+    "AUDIT_AMENDED_MAJOR",
+    "AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+    "AUDIT_CONFIRMED"
+  ],
+  "compute_budget": {
+    "max_threads": 2,
+    "heavy_compute_jobs": 0,
+    "remote_spend_usd": 0
+  },
+  "honest_scope": [
+    "Read-only cross-family audit of swift-quasar U2-T2b at immutable commit c73b2188; zero edits to target branch or mirror, zero edits to paper1-paper4, zero git push or PR.",
+    "Audit certifies U2-T2b tree-level h gamma -> f fbar trace completion and Ward identities; it does not claim global LINK1-PASS."
+  ]
+}
