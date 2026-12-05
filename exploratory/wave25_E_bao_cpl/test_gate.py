@@ -6,6 +6,7 @@ deliverable hygiene contract. No test is skipped.
 """
 
 import copy
+import csv
 import math
 import sys
 from fractions import Fraction
@@ -20,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
+import region_grid as rg  # noqa: E402
 import verdict as gate  # noqa: E402
 
 BANNED = chr(111) + chr(114) + chr(120)
@@ -60,6 +62,9 @@ TOP_LEVEL_FILES = {
     "calibration_g2b_status.json",
     "calibrate_g2c.py",
     "calibration_g2c_status.json",
+    "region_grid.py",
+    "region_grid_status.json",
+    "region_grid_map.csv",
 }
 DATA_FILES = {"desi_gaussian_bao_ALL_GCcomb_mean.txt", "desi_gaussian_bao_ALL_GCcomb_cov.txt"}
 
@@ -2927,3 +2932,93 @@ def test_the_correlation_label_is_pinned_in_the_producer_the_judge_and_the_repor
     phrase = "p-digit quotient of the stored sigmas (A16 (c))"
     for name in ("calibrate_g2c.py", "verdict.py", "report.md"):
         assert phrase in (HERE / name).read_text(encoding="utf-8"), name
+
+
+# --- D01 region grid (region_grid.py: a read-only diagnostic that grades G3 and G4 for the record it writes) ---
+
+REGION_STATUS_PATH = HERE / "region_grid_status.json"
+REGION_MAP_PATH = HERE / "region_grid_map.csv"
+COARSE_NODE_COUNT = 6290  # 81 x 101 coarse nodes at step 0.05 with w0 + wa < 0
+
+
+def test_fast_bao_vector_equals_the_frozen_bao_vector_on_random_points():
+    ctx = rg.setup()
+    rng = np.random.default_rng(11)
+    for _ in range(25):
+        om = rng.uniform(0.05, 0.95)
+        p = rng.uniform(60.0, 160.0)
+        orr = rng.uniform(1e-6, 1e-4)
+        w0 = rng.uniform(-3.0, 1.0)
+        wa = rng.uniform(-3.0, 2.0)
+        frozen = _bm().bao_vector(ctx["rows"], om, p, orr, w0, wa)
+        fast = rg.bao_fast(ctx, om, p, orr, w0, wa)
+        assert float(np.max(np.abs(frozen - fast) / np.abs(frozen))) <= 1e-12
+
+
+def test_coarse_grid_is_the_frozen_node_set():
+    ctx = rg.setup()
+    nodes = rg.coarse_nodes(ctx, 1)
+    assert len(nodes) == COARSE_NODE_COUNT
+    assert all(w0 + wa < 0.0 for w0, wa in nodes)
+    assert all(-3.0 <= w0 <= 1.0 and -3.0 <= wa <= 2.0 for w0, wa in nodes)
+    assert (-1.0, 0.0) in nodes
+
+
+def test_exit_distance_stops_at_the_first_edge_of_the_admissible_set():
+    ctx = rg.setup()
+    mle = (-0.2, -2.7)
+    for theta in np.linspace(0.0, 2.0 * math.pi, 73)[:-1]:
+        d0, d1 = math.cos(theta), math.sin(theta)
+        t = rg.exit_distance(ctx, mle, d0, d1)
+        w0, wa = mle[0] + t * d0, mle[1] + t * d1
+        assert min(abs(w0 + 3.0), abs(w0 - 1.0), abs(wa + 3.0), abs(wa - 2.0), abs(w0 + wa)) < 1e-9
+        assert -3.0 - 1e-9 <= w0 <= 1.0 + 1e-9 and -3.0 - 1e-9 <= wa <= 2.0 + 1e-9 and w0 + wa <= 1e-9
+        assert rg.admissible(ctx, mle[0] + 0.999 * t * d0, mle[1] + 0.999 * t * d1)
+
+
+def _per_factor(delta, h, spread=1e-12, bracket=0.004, edge=False):
+    point = {"t": 0.0, "w0": 0.0, "wa": 0.0, "dchi2": 0.0, "spread": spread, "h": h}
+    rays = [
+        {"k": k, "edge": edge, "t_exit": 1.0, "lo": point, "hi": point, "bracket": 0.0 if edge else bracket}
+        for k in range(72)
+    ]
+    return {"lcdm": {"delta_chi2": delta, "h": h, "inside": delta <= gate.DELTA_CHI2_THRESHOLD}, "mle": {"spread": spread}, "rays": rays}
+
+
+def _per(d099=4.66, d100=4.66, d101=4.66, h=0.68, **kwargs):
+    return {"0.99": _per_factor(d099, h, **kwargs), "1.00": _per_factor(d100, h, **kwargs), "1.01": _per_factor(d101, h, **kwargs)}
+
+
+def test_g3_passes_a_consistent_bracket_and_refuses_a_broken_one():
+    ctx = rg.setup()
+    assert rg.grade_g3(ctx, _per())["grade"] == "PASS"
+    assert rg.grade_g3(ctx, _per(d101=4.66 + 0.02))["grade"] == "FAIL"
+    assert rg.grade_g3(ctx, _per(h=0.97))["grade"] == "FAIL"
+
+
+def test_g4_refuses_an_unresolved_ray_a_disagreeing_start_or_a_missing_ray():
+    ctx = rg.setup()
+    assert rg.grade_g4(ctx, _per(), 72)["grade"] == "PASS"
+    assert rg.grade_g4(ctx, _per(bracket=0.01), 72)["grade"] == "FAIL"
+    assert rg.grade_g4(ctx, _per(spread=0.02), 72)["grade"] == "FAIL"
+    assert rg.grade_g4(ctx, _per(), 71)["grade"] == "FAIL"
+
+
+def test_the_region_record_passes_the_frozen_judge_and_reproduces_the_stored_verdict():
+    status = gate.load_json_strict(REGION_STATUS_PATH)
+    for name, digest in status["inputs"].items():
+        assert gate.sha256_of(HERE / name) == digest, name
+    assert status["settings"]["n_rays"] == 72 and status["settings"]["coarse_stride"] == 1
+    gate._check_region(status["region_record"])
+    grades = dict(gate.compute_grades(gate.load_json_strict(gate.DESIGN_PATH))[0])
+    grades["G3"] = status["G3"]["grade"]
+    grades["G4"] = status["G4"]["grade"]
+    assert gate.verdict(grades, status["region_record"]) == status["verdict"]
+    assert gate.verdict(grades, status["region_record"]) in gate.VERDICT_CLASSES
+
+
+def test_the_map_file_holds_every_coarse_node_at_each_bracket_factor():
+    with open(REGION_MAP_PATH, "r", encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == 3 * COARSE_NODE_COUNT
+    assert {row["factor"] for row in rows} == {"0.99", "1.00", "1.01"}
