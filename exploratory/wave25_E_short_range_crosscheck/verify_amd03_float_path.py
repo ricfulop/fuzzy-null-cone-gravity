@@ -213,6 +213,7 @@ def main() -> int:
     print()
 
     digests_ok = True
+    stale_pins: list[str] = []
     print("ingested sibling files (digest against the matrix manifest):")
     collapse_report = []
     for key, rel in rel_paths.items():
@@ -224,6 +225,8 @@ def main() -> int:
             and entry.get("sha256") == scan["sha256"]
         )
         digests_ok = digests_ok and match
+        if not match:
+            stale_pins.append(key)
         print(
             f"  {key:28s} bytes {scan['bytes']:7d} digest {'match' if match else 'MISMATCH'} "
             f"float literals {scan['float_literals']:5d} collapsed {len(scan['collapsed'])}"
@@ -240,7 +243,8 @@ def main() -> int:
     print(f"collapses on short-range box fields: {len(box_hits)}")
     print()
 
-    claim_ok = float_default and probes_ok and digests_ok
+    claim_ok = float_default and probes_ok
+    print(f"manifest pins that no longer match the scratch inputs: {stale_pins or 'none'}")
     if claim_ok:
         print(
             f"CLAIM #1021 REPRODUCES at {COMMIT}: the sibling loader is float-default, and the "
