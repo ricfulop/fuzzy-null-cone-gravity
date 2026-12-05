@@ -463,3 +463,18 @@ def exact_volume(cubic: list[list[list[int]]], p: list[Fraction]) -> Fraction:
                 if k != 0:
                     tot += Fraction(k) * p[a] * p[b] * p[c]
     return tot / 6
+
+
+def exact_divisor_volumes(cubic: list[list[list[int]]], p: list[Fraction]) -> list[Fraction]:
+    """Compute tau_a = (1/2) sum_{b,c} kappa_{abc} p^b p^c."""
+    d = len(p)
+    taus: list[Fraction] = []
+    for a in range(d):
+        val = Fraction(0)
+        for b in range(d):
+            for c in range(d):
+                k = cubic[a][b][c]
+                if k != 0:
+                    val += Fraction(k) * p[b] * p[c]
+        taus.append(val / 2)
+    return taus

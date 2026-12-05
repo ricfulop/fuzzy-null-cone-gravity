@@ -17,7 +17,8 @@ if str(ROOT / "lean") not in sys.path:
     sys.path.insert(0, str(ROOT / "lean"))
 
 from lean_verify import verify_lean  # noqa: E402
-from toric_snf import build_trilayer_mirror_geometry, enumerate_effective_mori_curves  # noqa: E402
+import run_b6  # noqa: E402
+from toric_snf import build_trilayer_mirror_geometry, enumerate_effective_mori_curves, exact_divisor_volumes  # noqa: E402
 from verdict import VALID_OVERALL_VERDICTS, compute_verdict  # noqa: E402
 
 
@@ -77,6 +78,10 @@ def test_snf_z2_torsion_and_72_witnesses_exact() -> None:
             total_w += 1
             n_calc = [[sum(g["cubic"][a][b][c] * int(w["M"][c]) for c in range(3)) for b in range(3)] for a in range(3)]
             assert n_calc == w["N_matrix"]
+        # Smoke-check run_b6 evaluation on witness 0
+        rec0 = run_b6.evaluate_pfv_racetrack(pid, 0, ws[0], g, eff, [0.1, 1.0, 10.0], 0.25, 0.01)
+        assert rec0["Q_PFV"] == str(ws[0]["Q_PFV"])
+        assert len(exact_divisor_volumes(g["cubic"], p_samples[0])) == 3
     assert total_w == 72
 
 
