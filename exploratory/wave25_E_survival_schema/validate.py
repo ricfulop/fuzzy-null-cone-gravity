@@ -806,6 +806,23 @@ def _axiverse_assessment_errors(
     ):
         errors.append("axiverse_fa_and_superradiance: owner assessment is not bound to the verified candidate parameter set")
 
+    linked_exact_bhsr_ids: list[str] = []
+    for linked_id in check.get("evidence_ids", []):
+        linked_record = source_by_id.get(linked_id) if isinstance(linked_id, str) else None
+        linked_typed = (
+            linked_record.get("candidate_axiverse_screen")
+            if isinstance(linked_record, dict)
+            else None
+        )
+        if isinstance(linked_typed, dict) and (
+            linked_typed.get("evaluation_method") == EXACT_RATIONAL_DIRECT_BHSR_METHOD
+            or "exact_excluding_bhs" in linked_typed
+        ):
+            if linked_typed.get("subcorridor_id") != "bhsr":
+                errors.append("axiverse_fa_and_superradiance: exact BHSR evidence must identify the bhsr subcorridor")
+            else:
+                linked_exact_bhsr_ids.append(linked_id)
+
     applicable_statuses: list[str] = []
     for subcorridor_id in ("bhsr", "qcd_cooling", "ula_structure"):
         data = assessment[subcorridor_id]
@@ -816,6 +833,12 @@ def _axiverse_assessment_errors(
         evidence_id = data.get("evidence_id")
         evidence = source_by_id.get(evidence_id) if isinstance(evidence_id, str) else None
         typed = evidence.get("candidate_axiverse_screen") if isinstance(evidence, dict) else None
+        if subcorridor_id == "bhsr" and linked_exact_bhsr_ids and (
+            evaluation_method != EXACT_RATIONAL_DIRECT_BHSR_METHOD
+            or len(linked_exact_bhsr_ids) != 1
+            or evidence_id != linked_exact_bhsr_ids[0]
+        ):
+            errors.append("axiverse_fa_and_superradiance/bhsr: check-linked exact evidence must be named by the subcorridor record")
         if "exact_excluding_bhs" in data and evaluation_method != EXACT_RATIONAL_DIRECT_BHSR_METHOD:
             errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: exact witness list requires the exact rational method")
         if isinstance(typed, dict):

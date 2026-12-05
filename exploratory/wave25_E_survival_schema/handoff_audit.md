@@ -1,12 +1,19 @@
-# E-Schema v3.3.11 handoff audit
+# E-Schema v3.3.12 handoff audit
 
 Date: 2026-12-04  
-Scope: optional, fully bound typed evidence with status-specific claims for exact direct-BHSR `OPEN` rows. No Link 3 candidate was scored and no compute job was launched.
+Scope: consistent linking of optional, fully bound typed evidence with status-specific claims for exact direct-BHSR `OPEN` rows. No Link 3 candidate was scored and no compute job was launched.
 
-## v3.3.11 change
+## v3.3.12 change
+
+- Any exact direct-BHSR record linked from the corridor check must also be named by `bhsr.evidence_id`; the IDs must resolve to one matching record, and exact metadata on another subcorridor is rejected. This closes the path where check-linked exact evidence could avoid candidate-identity and witness binding because the subcorridor omitted its evidence ID.
+- An exact `OPEN` may omit evidence only when the check links no exact direct-BHSR evidence. Existing candidate digest, status-specific claim, method, scope, and witness checks continue to apply when evidence is linked. No tests were run for v3.3.12.
+
+## Prior v3.3.11 and earlier changes
+
+### v3.3.11 change
 
 - Linked exact direct-BHSR `OPEN` evidence must use the claim `Candidate-specific exact rational direct BHSR replay of the pinned owner rules returned OPEN.` The existing exclusion claim remains reserved for `EXCLUDED`; exact `OPEN` rows without an evidence ID remain valid. Any supplied evidence remains bound to candidate identity, parameter digest, pinned reference tuple, subcorridor, method, status, scope, and complete witness list; decisive results still require evidence.
-- Migrating a tagged exact `OPEN` record requires updating the aggregate rule version and the outer evidence claim. The candidate parameter digest and typed evidence payload do not change. No tests were run for v3.3.11.
+- Migrating a tagged exact `OPEN` record requires updating the aggregate rule version and the outer evidence claim. The candidate parameter digest and typed evidence payload do not change.
 
 ## Prior v3.3.10 and earlier changes
 
