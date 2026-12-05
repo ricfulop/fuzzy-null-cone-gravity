@@ -448,6 +448,133 @@ def _qcd_exact_replay_status(data: dict[str, Any], scope_verified: Any, gate: di
     return "OPEN"
 
 
+def _sqrt_upper_fraction(value: Fraction, decimal_places: int = 80) -> Fraction:
+    """Return an exact rational upper bound for sqrt(value)."""
+    if value < 0:
+        raise ValueError("square-root enclosure requires a non-negative value")
+    scale = 10**decimal_places
+    scaled_numerator = value.numerator * scale * scale
+    root = math.isqrt(scaled_numerator // value.denominator)
+    if root * root * value.denominator < scaled_numerator:
+        root += 1
+    return Fraction(root, scale)
+
+
+def _direct_bhsr_exclusion_certified(
+    data: dict[str, Any], excluding_bhs: Any, gate: dict[str, Any]
+) -> bool:
+    """Recheck every strict m=1 exclusion condition with exact or outward bounds.
+
+    This certificate covers the direct (m_a, f_pert) route. Geometry-derived
+    boxes stay open for exclusions until their transcendental mass map has an
+    equivalent certified enclosure.
+    """
+    if data.get("route") != "direct" or not isinstance(excluding_bhs, list) or not excluding_bhs:
+        return False
+    mass_iv = _numeric_interval(data.get("m_a_eV"))
+    f_iv = _numeric_interval(data.get("f_pert_GeV"))
+    if (
+        mass_iv is None
+        or f_iv is None
+        or any(endpoint is None for endpoint in (*mass_iv, *f_iv))
+    ):
+        return False
+
+    try:
+        m_lo, m_hi = (_exact_fraction(endpoint) for endpoint in mass_iv)
+        f_lo = _exact_fraction(f_iv[0])
+        if m_lo <= 0 or m_hi < m_lo or f_lo <= 0:
+            return False
+
+        constants = gate["physical_constants"]
+        rules = gate["primary_sources"]["bhsr_physics_rules"]
+        catalog = gate["primary_sources"]["bhsr_stellar_catalog"]
+        solar_energy = _exact_fraction(constants["solar_gravitational_energy_eV"])
+        hbar = _exact_fraction(constants["hbar_eV_s"])
+        sec_per_year = _exact_fraction(constants["sec_per_julian_year"])
+        salpeter = _exact_fraction(constants["salpeter_timescale_yr"])
+        alpha_cap = _exact_fraction(rules["m1_perturbative_alpha_max"])
+        efold_required = _exact_fraction(rules["efold_requirement"])
+        binary_prefactor = _exact_fraction(rules["binary_disruption_prefactor"])
+        safety = _exact_fraction(rules["f_CD_safety_margin_factor"])
+        f_ref = _exact_fraction(rules["f_CD_reference_GeV"])
+        t_ref = _exact_fraction(rules["f_CD_t_ref_yr"])
+        mu_ref = _exact_fraction(rules["f_CD_mu_ref_eV"])
+        alpha_ref = _exact_fraction(rules["f_CD_alpha_ref"])
+        a_ref = _exact_fraction(rules["f_CD_a_ref"])
+
+        for bh_name in excluding_bhs:
+            bh = catalog.get(bh_name) if isinstance(bh_name, str) else None
+            if not isinstance(bh, dict) or bh.get("role") != "conservative_day0_screen":
+                continue
+            mass_center = _exact_fraction(bh["mass_Msun"])
+            mass_bh_lo = mass_center - _exact_fraction(bh["mass_err_minus"])
+            mass_bh_hi = mass_center + _exact_fraction(bh["mass_err_plus"])
+            spin_value = bh.get("spin_lower_2sigma", bh.get("spin_lower_3sigma"))
+            spin = _exact_fraction(spin_value)
+            t_eff = min(_exact_fraction(bh["age_low_yr"]), salpeter)
+            p_orb = _exact_fraction(bh["P_orb_days"])
+            companion_hi = _exact_fraction(bh["M_comp_Msun"]) + _exact_fraction(
+                bh.get("M_comp_err_plus", 0)
+            )
+            if mass_bh_lo <= 0 or mass_bh_hi < mass_bh_lo or not 0 < spin < 1 or t_eff <= 0 or p_orb <= 0:
+                continue
+
+            alpha_box_lo = m_lo * mass_bh_lo / solar_energy
+            alpha_box_hi = m_hi * mass_bh_hi / solar_energy
+            if alpha_box_hi > alpha_cap:
+                continue
+
+            # Exact comparison alpha_box_hi < a/[2(1+sqrt(1-a^2))].
+            kerr_rhs = spin - 2 * alpha_box_hi
+            if kerr_rhs <= 0 or 4 * alpha_box_hi**2 * (1 - spin**2) >= kerr_rhs**2:
+                continue
+
+            # Raise the positive ninth-root binary-tide threshold to power 9.
+            binary_alpha_power9 = (
+                binary_prefactor**9
+                * mass_bh_lo**2
+                / p_orb**2
+                / spin
+                * (1 + companion_hi / mass_bh_lo)
+            )
+            if alpha_box_lo**9 < binary_alpha_power9:
+                continue
+
+            # Bound each growth-rate corner from below. The only irrational
+            # term is sqrt(1-spin^2), enclosed above with exact integer math.
+            r_plus_upper = 1 + _sqrt_upper_fraction(1 - spin**2)
+            corner_efolds_lower: list[Fraction] = []
+            for mass_axion in (m_lo, m_hi):
+                for mass_bh in (mass_bh_lo, mass_bh_hi):
+                    alpha = mass_axion * mass_bh / solar_energy
+                    gap_lower = spin - 2 * alpha * r_plus_upper
+                    if gap_lower <= 0:
+                        corner_efolds_lower.append(Fraction(0))
+                    else:
+                        rate_lower = alpha**8 * mass_axion * gap_lower / 24 / hbar
+                        corner_efolds_lower.append(rate_lower * sec_per_year * t_eff)
+            if min(corner_efolds_lower) <= efold_required:
+                continue
+
+            # Compare f_pert > safety * f_CD by raising both positive sides
+            # to the fourth power, eliminating all fractional powers exactly.
+            alpha_fcd = m_lo * mass_bh_lo / solar_energy
+            fcd_power4 = (
+                f_ref**4
+                * (t_ref / t_eff) ** 2
+                * (mu_ref / m_lo) ** 2
+                * (alpha_ref / alpha_fcd) ** 10
+                * (a_ref / spin) ** 3
+            )
+            if f_lo**4 <= safety**4 * fcd_power4:
+                continue
+            return True
+    except (ArithmeticError, KeyError, TypeError, ValueError):
+        return False
+    return False
+
+
 def _replay_axiverse_subcorridor(subcorridor_id: str, data: dict[str, Any], scope_verified: Any) -> str:
     """Recompute one claimed owner status from the pinned evaluator and gate."""
     owner, gate = _load_pinned_axiverse_owner()
@@ -457,6 +584,17 @@ def _replay_axiverse_subcorridor(subcorridor_id: str, data: dict[str, Any], scop
     if subcorridor_id == "bhsr":
         route = data.get("route")
         if route == "iib_instanton":
+            try:
+                reference = _load_axiverse_reference()
+                tau = _numeric_interval(data.get("tau_a"))
+                tau_cutoff = Decimal(reference["subcorridors"]["bhsr"]["tau_a_min_for_bhsr"])
+                if tau is None or tau[0] is None or tau[1] is None or tau[0] < tau_cutoff:
+                    return "OPEN"
+                packed_tau = _owner_number_tree(_owner_interval_object(data.get("tau_a")))
+                if not isinstance(packed_tau, list) or packed_tau[0] < 1.0 / math.pi:
+                    return "OPEN"
+            except (ArithmeticError, KeyError, TypeError, ValueError):
+                return "OPEN"
             cfg["tau_a"] = _owner_interval_object(data.get("tau_a"))
             cfg["instanton_prefactor_GeV"] = _owner_interval_object(data.get("instanton_prefactor_GeV"))
         elif route == "direct":
@@ -501,6 +639,12 @@ def _replay_axiverse_subcorridor(subcorridor_id: str, data: dict[str, Any], scop
     }.get(raw_status, "OPEN")
     if subcorridor_id == "qcd_cooling":
         return _qcd_exact_replay_status(data, scope_verified, gate)
+    if subcorridor_id == "bhsr":
+        if data.get("route") == "iib_instanton" and mapped_status in {"EXCLUDED", "SURVIVES_DAY0"}:
+            return "OPEN"
+        if mapped_status == "EXCLUDED":
+            if not _direct_bhsr_exclusion_certified(data, result.get("excluding_bhs"), gate):
+                return "OPEN"
     return mapped_status
 
 

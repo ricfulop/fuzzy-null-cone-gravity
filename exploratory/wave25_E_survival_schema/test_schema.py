@@ -15,6 +15,7 @@ from validate import (
     _comparison_outcome,
     _axiverse_inputs_complete,
     _load_pinned_axiverse_owner,
+    _owner_number_tree,
     _replay_axiverse_subcorridor,
     _parameter_digest,
     strict_json_loads,
@@ -98,7 +99,7 @@ def synthetic_candidate() -> dict:
         "corridors": corridors,
         "aggregate": {
             "status": "survives_day0",
-            "rule_version": "3.3.2",
+            "rule_version": "3.3.3",
             "required_corridors": sorted(CORRIDOR_IDS),
         },
         "limitations": ["Synthetic fixture only; no physics claim."],
@@ -155,6 +156,25 @@ def test_pinned_axiverse_replay_accepts_normalized_interval_objects() -> None:
     }
     assert _axiverse_inputs_complete("ula_structure", ula, reference)
     assert _replay_axiverse_subcorridor("ula_structure", ula, True) == "SURVIVES_DAY0"
+
+
+def test_direct_bhsr_near_cutoff_false_exclusions_stay_open() -> None:
+    owner, gate = _load_pinned_axiverse_owner()
+    cases = (
+        ("2.09890377361083150676130473122964e-13", "1e-12"),
+        ("3.25796220043893013469380504970240e-13", "1.5e-12"),
+    )
+    for lower, upper in cases:
+        mass = {"lower": Decimal(lower), "upper": Decimal(upper)}
+        owner_cfg = {
+            "applicable": True,
+            "scope_verified": True,
+            "m_a_eV": mass,
+            "f_pert_GeV": Decimal("1e16"),
+        }
+        assert owner.evaluate_bhsr(_owner_number_tree(owner_cfg), gate)["status"] == "EXCLUDED_95"
+        data = {"applicable": True, "route": "direct", **owner_cfg}
+        assert _replay_axiverse_subcorridor("bhsr", data, True) == "OPEN"
 
 
 def test_dfsz_owner_replay_gates_local_dm_fraction_on_admx_applicability() -> None:
@@ -288,16 +308,42 @@ def test_axiverse_replay_maps_nonfinite_owner_results_to_open() -> None:
 def test_iib_tau_at_exact_decimal_cutoff_stays_open_after_outward_conversion() -> None:
     reference = strict_json_loads((HERE / "axiverse_reference.json").read_text(encoding="utf-8"))
     tau_min = Decimal(reference["subcorridors"]["bhsr"]["tau_a_min_for_bhsr"])
-    bhsr = {
-        "applicable": True,
-        "route": "iib_instanton",
-        "tau_a": tau_min,
-        "instanton_prefactor_GeV": Decimal("1e14"),
-    }
-    assert _axiverse_inputs_complete("bhsr", bhsr, reference)
-    assert _replay_axiverse_subcorridor("bhsr", bhsr, True) == "OPEN"
+    for prefactor in ("1e-8", "0.0015", "0.03"):
+        bhsr = {
+            "applicable": True,
+            "route": "iib_instanton",
+            "tau_a": tau_min,
+            "instanton_prefactor_GeV": Decimal(prefactor),
+        }
+        assert _axiverse_inputs_complete("bhsr", bhsr, reference)
+        assert _replay_axiverse_subcorridor("bhsr", bhsr, True) == "OPEN"
     bhsr["tau_a"] = Decimal("0.3183098861837907")
-    assert _replay_axiverse_subcorridor("bhsr", bhsr, True) == "SURVIVES_DAY0"
+    assert _replay_axiverse_subcorridor("bhsr", bhsr, True) == "OPEN"
+
+
+def test_iib_owner_decisive_results_stay_open_without_certified_mass_map() -> None:
+    owner, gate = _load_pinned_axiverse_owner()
+    tau = Decimal.from_float(1.0 / 3.141592653589793)
+    for prefactor, owner_status in (
+        ("1e-8", "WITHIN_SCREEN"),
+        ("0.0015", "WITHIN_SCREEN"),
+        ("0.03", "EXCLUDED_95"),
+    ):
+        lam = Decimal(prefactor)
+        owner_cfg = {
+            "applicable": True,
+            "scope_verified": True,
+            "tau_a": {"lower": tau, "upper": tau},
+            "instanton_prefactor_GeV": {"lower": lam, "upper": lam},
+        }
+        assert owner.evaluate_bhsr(_owner_number_tree(owner_cfg), gate)["status"] == owner_status
+        data = {
+            "applicable": True,
+            "route": "iib_instanton",
+            "tau_a": tau,
+            "instanton_prefactor_GeV": lam,
+        }
+        assert _replay_axiverse_subcorridor("bhsr", data, True) == "OPEN"
 
 
 def test_axiverse_subcorridor_claim_cannot_hide_under_unresolved_or_out_of_scope() -> None:
@@ -876,6 +922,19 @@ def test_axiverse_iib_instanton_route_requires_tau_at_least_one_over_pi() -> Non
         validate_document(document)
 
     bhsr["tau_a"] = 0.31830988618379067153776752674502872406891929148092
+    _rebind_axiverse_parameter_digest(document)
+    bhsr["status"] = "OPEN"
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "axiverse_fa_and_superradiance")
+    row["status"] = "unresolved"
+    check = row["checks"][0]
+    check["status"] = "unresolved"
+    check["unresolved_reason"] = "owner_screen_open"
+    check["axiverse_assessment"]["status"] = "OPEN"
+    document["aggregate"]["status"] = "unresolved"
+    for evidence in row["evidence"]:
+        candidate_screen = evidence.get("candidate_axiverse_screen")
+        if candidate_screen is not None:
+            candidate_screen["status"] = "OPEN"
     _rebind_axiverse_parameter_digest(document)
     validate_document(document)
 
