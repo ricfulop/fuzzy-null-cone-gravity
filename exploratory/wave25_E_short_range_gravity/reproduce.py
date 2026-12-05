@@ -125,17 +125,22 @@ def build_handoff():
             }
         )
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "design_gate_sha256": hashlib.sha256(GATE.read_bytes()).hexdigest(),
         "published_confidence_percent": gate["confidence_percent"],
         "published_sources": gate["sources"],
         "single_yukawa": {
+            "likelihood_convention": "abs_alpha",
+            "candidate_alpha_sign_convention": "positive_is_attractive",
             "alpha_at_least": inputs["single_yukawa_unit_coupling"],
             "lambda_strictly_above_um": radii[1],
             "use_upper_um_inclusive": inputs["single_yukawa_use_upper_um"],
             "mass_crossing_mev": round(inputs["hbar_c_mev_um"] / radii[1], 12),
         },
         "flat_circle_first_shell": {
+            "likelihood_convention": "other",
+            "likelihood_description": "published_toroidal_leading_mode_interpretation",
+            "candidate_alpha_sign_convention": "positive_is_attractive",
             "alpha": [strength_num, strength_den],
             "radius_strictly_above_um": radii[0],
             "use_upper_um_exclusive": separation,
