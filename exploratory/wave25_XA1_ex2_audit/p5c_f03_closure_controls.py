@@ -15,15 +15,22 @@ P5b/@pumice #5404 doubled pi b_hmrv/nu ceilings, and @pumice #5437 doubled pi b_
 reported as tail_ir_closed and does not enter f03_closed.
 
 Per control the harness records failure_stage (write_handoff, check, verdict_downgrade, or null when undetected) and
-failure_class (custody_digest when the error names a sha256/digest/custody/pin mismatch, else evidence_check), plus
-the last two non-frame stderr lines, scratch path redacted (@calcite #9186), so a D07 replay shows why each control fails. Two POSITIVE controls
-(a design_gate.json custody tamper and the #3552(2) string flag) check the classifier and set classifier_ok.
+failure_reason, read from the final exception line (stderr, or stdout when stderr is empty), plus the last two
+non-frame lines with the scratch path redacted (@calcite #9186). Reasons: custody_digest (design_gate.json modified,
+SHA/digest mismatch); evidence reasons scalar_dyadic_mismatch, join_split_mismatch, gate_value_mismatch, type_check,
+missing_block, replay_mismatch, numeric_guard, verdict_downgrade; and unclassified for empty or unrelated text.
+failure_class is custody_digest, evidence_check or unclassified. Two POSITIVE controls (a design_gate.json custody
+tamper and the #3552(2) string flag) must give custody_digest and type_check; they set classifier_ok.
+v3 (@calcite #9258, @basalt #9256): the "pinned" word no longer counts as custody; f03_closed also needs classifier_ok
+and an evidence_check class on every F03 row; scalar_dyadic_only lists rows that stopped at scalar/dyadic consistency,
+which this harness does not count as numerical-margin coverage (scalar-only edits; see @pumice #9252 for coherent
+scalar+dyadic edits).
 
 Each control starts from a fresh git archive of the target folder at TARGET_COMMIT and edits one result field (E2 or E3). It
 then runs the target's own `reproduce.py --write-handoff` and `--check`. Target code runs only inside the scratch copy.
 A control is DETECTED if either call fails or the regenerated overall verdict is no longer the PASS string.
 
-F03 closes when the baseline passes and every F03 control is detected. At 6503cf13 the expected result is
+F03 closes when the baseline passes, classifier_ok holds and every F03 control is detected as evidence_check. At 6503cf13 the expected result is
 baseline_ok = true with all ten F03 controls undetected; that is the F03 evidence this harness reproduces.
 
 Run: PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 nice -n 19 uv run --isolated --no-project python \
@@ -139,9 +146,27 @@ TAIL_IR = {"p5b_tail_c0_eff_x10_pi": (E2, c0x10),
 # evidence tamper (#3552(2) string flag). They must be detected with the stated class; they enter no verdict.
 POSITIVE = {"pos_custody_design_gate_tamper": ("design_gate.json", lambda d: d.__setitem__("p5c_tamper", True)),
             "pos_evidence_string_flag": (E2, lambda d: d["rays"][RAY].__setitem__("t3_ig1_certified", "false"))}
-POS_EXPECT = {"pos_custody_design_gate_tamper": "custody_digest", "pos_evidence_string_flag": "evidence_check"}
+POS_EXPECT = {"pos_custody_design_gate_tamper": "custody_digest", "pos_evidence_string_flag": "type_check"}
 CONTROLS = {"baseline": None, **F03, **TAIL_IR, **POSITIVE}
-CUSTODY = re.compile(r"sha256|digest|custody|\bpin(ned)?\b|hash|modified!|\b[0-9a-f]{64}\b", re.I)
+REASONS = [("custody_digest", r"design_gate\.json modified|\bSHA(-?256)? mismatch|digest mismatch"),
+           ("scalar_dyadic_mismatch", r"disagrees with dyadic"),
+           ("join_split_mismatch", r"join mismatch|split mismatch"),
+           ("gate_value_mismatch", r"mismatches frozen gate"),
+           ("type_check", r"Expected native"),
+           ("missing_block", r"missing \S+ block"),
+           ("replay_mismatch", r"replay mismatch|disagrees with|binding"),
+           ("numeric_guard", r"below exact bound|exceed|margin|drift|bound|floor|witness|fail")]
+
+
+def classify(stage, last):
+    if stage is None:
+        return None, None
+    if stage == "verdict_downgrade":
+        return "verdict_downgrade", "evidence_check"
+    for name, pat in REASONS:
+        if last and re.search(pat, last, re.I):
+            return name, "custody_digest" if name == "custody_digest" else "evidence_check"
+    return "unclassified", "unclassified"
 
 
 def main():
@@ -160,9 +185,9 @@ def main():
         if w.returncode == 0:
             verdict = json.loads((t / "wave25_handoff.json").read_text())["verdict"]["overall_verdict"]
         if w.returncode != 0:
-            stage, tail = "write_handoff", w.stderr
+            stage, tail = "write_handoff", w.stderr.strip() or w.stdout
         elif c.returncode != 0:
-            stage, tail = "check", c.stderr
+            stage, tail = "check", c.stderr.strip() or c.stdout
         elif verdict != PASS:
             stage, tail = "verdict_downgrade", ""
         else:
@@ -170,21 +195,29 @@ def main():
         frames = [e for e in (tail or "").replace(str(root), "<scratch>").strip().splitlines()
                   if not e.lstrip().startswith("File \"")]
         lines = [e[:240] for e in frames[-2:]]
-        cls = None if stage is None else ("custody_digest" if any(CUSTODY.search(e) for e in lines) else "evidence_check")
+        reason, cls = classify(stage, frames[-1] if frames else "")
         rows[tag] = {"group": "baseline" if spec is None else (
                      "F03" if tag in F03 else "TAIL_IR" if tag in TAIL_IR else "POSITIVE"),
                      "write_rc": w.returncode, "check_rc": c.returncode if c is not None else None,
                      "verdict": verdict, "detected": stage is not None, "failure_stage": stage,
-                     "failure_class": cls, "error_tail": lines}
+                     "failure_reason": reason, "failure_class": cls, "error_tail": lines}
         print(tag, rows[tag], flush=True)
     base = rows["baseline"]
     baseline_ok = base["write_rc"] == 0 and base["check_rc"] == 0 and base["verdict"] == PASS
     undetected = sorted(k for k in F03 if not rows[k]["detected"])
     tail_undetected = sorted(k for k in TAIL_IR if not rows[k]["detected"])
-    out = {"schema": "wave25_XA1_ex2_audit_p5c_v2", "target_commit": commit, "controls": rows,
-           "baseline_ok": baseline_ok, "undetected": undetected, "f03_closed": baseline_ok and not undetected,
-           "tail_ir_undetected": tail_undetected, "tail_ir_closed": baseline_ok and not tail_undetected,
-           "classifier_ok": all(rows[k]["detected"] and rows[k]["failure_class"] == v for k, v in POS_EXPECT.items())}
+    classifier_ok = (rows["pos_custody_design_gate_tamper"]["failure_class"] == "custody_digest"
+                     and all(rows[k]["failure_reason"] == v for k, v in POS_EXPECT.items()))
+    not_evidence = sorted(k for k in F03 if rows[k]["detected"] and rows[k]["failure_class"] != "evidence_check")
+    tail_not_evidence = sorted(k for k in TAIL_IR if rows[k]["detected"] and rows[k]["failure_class"] != "evidence_check")
+    out = {"schema": "wave25_XA1_ex2_audit_p5c_v3", "target_commit": commit, "controls": rows,
+           "baseline_ok": baseline_ok, "classifier_ok": classifier_ok,
+           "undetected": undetected, "f03_not_evidence_check": not_evidence,
+           "f03_closed": baseline_ok and classifier_ok and not undetected and not not_evidence,
+           "tail_ir_undetected": tail_undetected, "tail_ir_not_evidence_check": tail_not_evidence,
+           "tail_ir_closed": baseline_ok and classifier_ok and not tail_undetected and not tail_not_evidence,
+           "scalar_dyadic_only": sorted(k for k in {**F03, **TAIL_IR}
+                                        if rows[k]["failure_reason"] == "scalar_dyadic_mismatch")}
     (HERE / name).write_text(json.dumps(out, indent=1, sort_keys=True, allow_nan=False) + "\n")
     print(json.dumps({k: v for k, v in out.items() if k != "controls"}, indent=1))
 

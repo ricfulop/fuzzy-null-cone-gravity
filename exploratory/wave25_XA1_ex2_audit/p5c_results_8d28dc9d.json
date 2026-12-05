@@ -10,6 +10,7 @@
     "ValueError: Scalar e3.ir.pi.ig1.b_hmrv_max_lb=7.297478511746629e+25 disagrees with dyadic float_outward=3.6487392558733144e+25"
    ],
    "failure_class": "evidence_check",
+   "failure_reason": "scalar_dyadic_mismatch",
    "failure_stage": "write_handoff",
    "group": "TAIL_IR",
    "verdict": null,
@@ -23,6 +24,7 @@
     "ValueError: e2.pi/2.T3.ig1 missing K4_and_growth block"
    ],
    "failure_class": "evidence_check",
+   "failure_reason": "missing_block",
    "failure_stage": "write_handoff",
    "group": "F03",
    "verdict": null,
@@ -36,6 +38,7 @@
     "ValueError: Scalar e2.pi/2.T3.ig1.K4.K_tot_ub=999.0 disagrees with dyadic float_outward=14.736379683078745"
    ],
    "failure_class": "evidence_check",
+   "failure_reason": "scalar_dyadic_mismatch",
    "failure_stage": "write_handoff",
    "group": "F03",
    "verdict": null,
@@ -49,6 +52,7 @@
     "ValueError: Scalar e2.pi/2.T3.ig1.K4.K_tot_ub=0.0 disagrees with dyadic float_outward=14.736379683078745"
    ],
    "failure_class": "evidence_check",
+   "failure_reason": "scalar_dyadic_mismatch",
    "failure_stage": "write_handoff",
    "group": "F03",
    "verdict": null,
@@ -62,6 +66,7 @@
     "ValueError: Scalar e3.ir.pi.ig1.b_tilde_max_lb=7.424948617911659e+25 disagrees with dyadic float_outward=3.7124743089558293e+25"
    ],
    "failure_class": "evidence_check",
+   "failure_reason": "scalar_dyadic_mismatch",
    "failure_stage": "write_handoff",
    "group": "TAIL_IR",
    "verdict": null,
@@ -75,6 +80,7 @@
     "ValueError: e2.pi/2.T3.ig1 B_cut join mismatch: finite_hi=500, ch.B_cut=500, tail.B_cut=501"
    ],
    "failure_class": "evidence_check",
+   "failure_reason": "join_split_mismatch",
    "failure_stage": "write_handoff",
    "group": "F03",
    "verdict": null,
@@ -88,6 +94,7 @@
     "ValueError: E2 pi/2 T2 x0 split mismatch: got ('1/5', '1/10'), expected '1/10'"
    ],
    "failure_class": "evidence_check",
+   "failure_reason": "join_split_mismatch",
    "failure_stage": "write_handoff",
    "group": "F03",
    "verdict": null,
@@ -101,6 +108,7 @@
     "ValueError: e2.pi/2.T3.ig1 B_cut join mismatch: finite_hi=500, ch.B_cut=500, tail.B_cut=1000"
    ],
    "failure_class": "evidence_check",
+   "failure_reason": "join_split_mismatch",
    "failure_stage": "write_handoff",
    "group": "F03",
    "verdict": null,
@@ -114,6 +122,7 @@
     "ValueError: e2.pi.T3.ig2 B_cut join mismatch: finite_hi=500, ch.B_cut=500, tail.B_cut=1000"
    ],
    "failure_class": "evidence_check",
+   "failure_reason": "join_split_mismatch",
    "failure_stage": "write_handoff",
    "group": "F03",
    "verdict": null,
@@ -127,6 +136,7 @@
     "ValueError: E2 L_cut=199 invalid or mismatches frozen gate L_cut_rlow=200"
    ],
    "failure_class": "evidence_check",
+   "failure_reason": "gate_value_mismatch",
    "failure_stage": "write_handoff",
    "group": "F03",
    "verdict": null,
@@ -140,6 +150,7 @@
     "ValueError: Expected native int for e2.L_cut, got bool: True"
    ],
    "failure_class": "evidence_check",
+   "failure_reason": "type_check",
    "failure_stage": "write_handoff",
    "group": "F03",
    "verdict": null,
@@ -150,6 +161,7 @@
    "detected": false,
    "error_tail": [],
    "failure_class": null,
+   "failure_reason": null,
    "failure_stage": null,
    "group": "baseline",
    "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
@@ -163,6 +175,7 @@
     "ValueError: Scalar e2.certified_C_J1_ub=0.1 disagrees with dyadic float_outward=0.8416886037855114"
    ],
    "failure_class": "evidence_check",
+   "failure_reason": "scalar_dyadic_mismatch",
    "failure_stage": "write_handoff",
    "group": "F03",
    "verdict": null,
@@ -176,6 +189,7 @@
     "ValueError: Scalar e2.pi.T3.ig1.tail.c0_eff_quadratic_lb=22.116566212625468 disagrees with dyadic float_outward=2.211656621262547"
    ],
    "failure_class": "evidence_check",
+   "failure_reason": "scalar_dyadic_mismatch",
    "failure_stage": "write_handoff",
    "group": "TAIL_IR",
    "verdict": null,
@@ -189,6 +203,7 @@
     "ValueError: design_gate.json modified! got 83066111729ecf0771bdea8bebffdb5a4f1453a52832dd954832a6644ad61c45, expected b7557c59ab727b2abb35a799440488c4e57c58af48e49a90490a2cf71bb8cf94"
    ],
    "failure_class": "custody_digest",
+   "failure_reason": "custody_digest",
    "failure_stage": "write_handoff",
    "group": "POSITIVE",
    "verdict": null,
@@ -202,6 +217,7 @@
     "ValueError: Expected native bool for e2.pi/2.t3_ig1_certified, got str: 'false'"
    ],
    "failure_class": "evidence_check",
+   "failure_reason": "type_check",
    "failure_stage": "write_handoff",
    "group": "POSITIVE",
    "verdict": null,
@@ -209,8 +225,18 @@
   }
  },
  "f03_closed": true,
- "schema": "wave25_XA1_ex2_audit_p5c_v2",
+ "f03_not_evidence_check": [],
+ "scalar_dyadic_only": [
+  "5404_double_pi_bhmrv",
+  "5426_K_tot_ub_999",
+  "5426_K_tot_ub_zero",
+  "5437_double_pi_btilde_bhmrv",
+  "p5b_certified_C_J1_ub_0p1",
+  "p5b_tail_c0_eff_x10_pi"
+ ],
+ "schema": "wave25_XA1_ex2_audit_p5c_v3",
  "tail_ir_closed": true,
+ "tail_ir_not_evidence_check": [],
  "tail_ir_undetected": [],
  "target_commit": "8d28dc9d",
  "undetected": []
