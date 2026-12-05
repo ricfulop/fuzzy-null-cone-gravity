@@ -57,7 +57,7 @@ CHUNK_CPU_S = 300.0
 CHECKPOINT_CPU_S = 960.0
 TAU_LATEST_CPU_S = 1200.0
 LEDGER_CAP_CPU_S = 7200.0
-SWEEP_MARGIN = 1.25  # amendment_5: a sweep is reserved at 1.25 x the largest measured sweep plus the largest tail
+SWEEP_MARGIN = 1.25  # amendment_5: a sweep is reserved at 1.25 x (the largest measured sweep + the largest tail)
 MEM_FACTOR = 2.0
 MEM_ESTIMATE_INITIAL = 1.5e9
 MEM_REFRESH_FACTOR = 1.5
@@ -216,8 +216,9 @@ class Guard:
 class Ledger:
     """Process CPU seconds charged across pre-flight, regression and both starts (amendment_2).
 
-    Before a sweep starts, its cost is reserved: SWEEP_MARGIN times the largest sweep of the same N measured in
-    this process, plus the largest chunk tail (amendment_5). A size with no measured sweep reserves nothing.
+    Before a sweep starts, its cost is reserved: SWEEP_MARGIN times the sum of the largest sweep of the same N
+    measured in this process and the largest chunk tail (amendment_5). A size with no measured sweep reserves
+    nothing.
     """
 
     def __init__(self, cap):
@@ -258,13 +259,20 @@ class Env:
         self.manifest = {"chunks": []}
         self._models = {}
 
-    def live_cpu(self):
-        """The ledger total with the process CPU since the last charge included."""
-        return self.ledger.used + (self.clock() - self.mark)
+    def live_cpu(self, now=None):
+        """The ledger total with the process CPU since the last charge, up to the reading now, included."""
+        if now is None:
+            now = self.clock()
+        return self.ledger.used + (now - self.mark)
 
-    def charge(self):
-        """Charge the process CPU since the last charge, once. Returns the amount charged."""
-        now = self.clock()
+    def charge(self, now=None):
+        """Charge the process CPU since the last charge, once, up to the reading now. Returns the amount charged.
+
+        Without now the clock is read here. A caller that has just taken a reading passes it, so the charge adds
+        no reading of its own (basalt #9243, M2).
+        """
+        if now is None:
+            now = self.clock()
         cpu = now - self.mark
         self.ledger.add(cpu)
         self.mark = now
@@ -424,26 +432,40 @@ def run_chain(spec, env):
     checkpoint = None
     index = 0
     while True:
-        if env.live_cpu() >= env.ledger.cap:
+        # One clock reading per pass. Each exit charges the CPU up to a reading the start has already taken
+        # (basalt #9243, M2), so an exit adds no reading of its own.
+        now = env.clock()
+        cpu_used = now - cpu0
+        if env.live_cpu(now) >= env.ledger.cap:
             status = "BUDGET-STOP"
+            env.charge(now)
             break
-        cpu_used = env.clock() - cpu0
         if limit is not None and chain.sweep >= limit:
+            env.charge(now)
             break
         if budget is not None and cpu_used >= budget - 1e-9:
+            env.charge(now)
+            break
+        # Not even one sweep fits under the cap with its reserve: stop before the host gates (amendment_5, M3).
+        if env.live_cpu(now) + env.ledger.reserve(spec["n"]) >= env.ledger.cap:
+            status = "BUDGET-STOP"
+            env.charge(now)
             break
         verdict = env.guard.memory_ok()
         if verdict != "ok":
             status = verdict
+            env.charge()                       # a gate that failed has spent CPU since the last reading
             break
         verdict = env.guard.load_ok()
         if verdict != "ok":
             status = verdict
+            env.charge()
             break
-        cpu_used = env.clock() - cpu0          # read again: the gates spend CPU too (basalt #9123, R3)
-        stop = next_stop(cpu_used, budget)
-        chunk_rows, chunk_side, chunk_ids = [], [], []
+        # One reading after the gates, which spend CPU too (basalt #9123, R3). It gives the stop point and the
+        # start of the chunk, so no second reading can cross a stop point between them (basalt #9243, M5).
         now = env.clock()
+        stop = next_stop(now - cpu0, budget)
+        chunk_rows, chunk_side, chunk_ids = [], [], []
         chunk_cpu0 = now
         hit_ledger_cap = False
         while True:
@@ -456,7 +478,7 @@ def run_chain(spec, env):
                 break
             # Refuse the sweep when the ledger, with the uncharged CPU and the reserve for this sweep and its
             # chunk tail, would reach the cap (amendment_5; basalt #9123, R1).
-            if env.ledger.used + (now - env.mark) + env.ledger.reserve(spec["n"]) >= env.ledger.cap:
+            if env.live_cpu(now) + env.ledger.reserve(spec["n"]) >= env.ledger.cap:
                 hit_ledger_cap = True
                 break
             sweep_start = now
@@ -470,6 +492,7 @@ def run_chain(spec, env):
         if not chunk_rows:
             if hit_ledger_cap:
                 status = "BUDGET-STOP"
+                env.charge(now)
                 break
             continue                            # the budget or the limit was reached: the checks at the top end the start
         chunk_cpu = now - chunk_cpu0

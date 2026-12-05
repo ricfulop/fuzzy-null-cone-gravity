@@ -293,8 +293,7 @@ def test_every_cpu_second_of_a_chain_is_charged_exactly_once(monkeypatch):
     env.write_chunk = slow_write
     result = rp.run_chain(_spec("charged_once", cpu_budget=3.0), env)
     assert result["status"] == "COMPLETE"
-    env.charge()
-    assert env.ledger.used == pytest.approx(ticker.t)
+    assert env.ledger.used == pytest.approx(ticker.t)      # no flush: run_chain charges its own exit (M2)
     assert env.ledger.used == pytest.approx(0.1 + 3.0 + 0.25)
 
 
@@ -318,6 +317,92 @@ def test_the_preflight_protocol_and_its_record_are_charged(monkeypatch):
     assert passed is True
     assert record["verdict"] == "PREFLIGHT-PASS"
     assert env.ledger.used == pytest.approx(3.5)
+
+
+def test_an_exit_before_the_first_sweep_charges_the_cpu_already_spent():
+    # basalt #9243, M2: CPU between the last charge and an early exit (the start's set-up, in the probe) was lost
+    ticker = _Ticker()
+    env = _ticked_env(fresh_dir("early_exit"), ticker)
+    env.ledger = rp.Ledger(1.0)
+    env.ledger.add(0.9)
+    ticker.spend(0.25)                        # the start's own set-up, before its first reading
+    result = rp.run_chain(_spec("early_exit"), env)
+    assert result["status"] == "BUDGET-STOP"
+    assert result["sweeps"] == 0
+    assert env.ledger.used == pytest.approx(1.15)
+
+
+def test_cpu_a_gate_spends_before_a_budget_stop_is_charged(monkeypatch):
+    # basalt #9243, M2: a gate that spent CPU after the last chunk left the ledger 0.03 short at the budget stop
+    ticker = _Ticker()
+    _sweeps_cost(monkeypatch, ticker, 299.99)
+    gates = {"memory": 0}
+
+    def memory_gate():
+        gates["memory"] += 1
+        if gates["memory"] > 1:              # every gate reading after the first spends 0.03 CPU s
+            ticker.spend(0.03)
+        return 1e12
+
+    env = _ticked_env(fresh_dir("gate_then_budget"), ticker, read_mem=memory_gate)
+    result = rp.run_chain(_spec("gate_then_budget", cpu_budget=600.0), env)
+    assert result["status"] == "COMPLETE"
+    assert ticker.t == pytest.approx(600.01)
+    assert env.ledger.used == pytest.approx(ticker.t)
+
+
+def test_a_start_with_less_than_one_reserved_sweep_left_does_not_read_the_host():
+    # basalt #9243, M3: 8.9 CPU s used of 10.0, with 1.25 reserved for the next N = 5 sweep. The start must end
+    # BUDGET-STOP before the memory and load gates, not LOAD-BACKOFF after them.
+    ticker = _Ticker()
+    reads = {"memory": 0, "load": 0}
+
+    def read_mem():
+        reads["memory"] += 1
+        return 1e12
+
+    def read_load():
+        reads["load"] += 1
+        return 20.0
+
+    env = _ticked_env(fresh_dir("reserve_before_gates"), ticker, read_mem=read_mem, read_load=read_load)
+    env.ledger = rp.Ledger(10.0)
+    env.ledger.record_sweep(5, 1.0)          # reserve(5) = 1.25 x (1.0 + 0.0)
+    env.ledger.add(8.9)
+    result = rp.run_chain(_spec("reserve_before_gates"), env)
+    assert result["status"] == "BUDGET-STOP"
+    assert result["sweeps"] == 0
+    assert result["chunks"] == 0
+    assert reads == {"memory": 0, "load": 0}
+    assert env.ledger.used == pytest.approx(8.9)
+
+
+def test_the_chunk_start_is_read_once_after_the_gates(monkeypatch):
+    # basalt #9243, M5: two readings after the gates could straddle a stop point, and the start then went back
+    # through the gates for a chunk that had not begun. This clock moves only once the load gate has run.
+    ticker = _Ticker()
+    _sweeps_cost(monkeypatch, ticker, 0.5)
+    state = {"armed": False, "loads": 0}
+    eps = 0.001
+
+    def clock():
+        if state["armed"]:
+            ticker.spend(eps)                # each reading after the load gate moves the clock by eps
+        return ticker()
+
+    def read_load():
+        state["loads"] += 1
+        if not state["armed"]:
+            ticker.t = 300.0 - 1.5 * eps     # the next two readings are 299.9995 and 300.0005
+            state["armed"] = True
+        return 1.0
+
+    env = rp.Env(fresh_dir("read_once"), clock=clock, sleep=lambda seconds: None, read_mem=lambda: 1e12,
+                 read_load=read_load, peak=lambda: 1e8, emit=lambda text: None)
+    result = rp.run_chain(_spec("read_once", sweep_limit=1), env)
+    assert result["status"] == "COMPLETE"
+    assert result["chunks"] == 1
+    assert state["loads"] == 1
 
 
 # ----------------------------------------------------------------- strict JSON, chunks and manifest
