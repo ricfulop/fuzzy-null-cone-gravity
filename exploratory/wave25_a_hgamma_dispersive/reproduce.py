@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(HERE, "src"))
 import checks  # noqa: E402
 import dh_crosscheck  # noqa: E402
 import eh_map  # noqa: E402
+import handoff  # noqa: E402
 import heat_kernel_dh  # noqa: E402
 import stress_check  # noqa: E402
 
@@ -35,12 +36,18 @@ def build():
     }
 
 
-def main(out=os.path.join(HERE, "results", "a1_treekit_checks.json")):
-    data = build()
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w") as f:
+def _write(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
         json.dump(data, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
+
+
+def main(out=os.path.join(HERE, "results", "a1_treekit_checks.json")):
+    data = build()
+    _write(out, data)
+    _write(os.path.join(os.path.dirname(out), "beta_g2_handoff.json"),
+           handoff.build(data["a1b_eh_control"], data["a1b3_heat_kernel_dh"]))
     return data
 
 
