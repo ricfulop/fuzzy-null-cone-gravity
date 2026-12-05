@@ -1,0 +1,12 @@
+id	date	decision	rationale	refs
+D01	2026-12-05	Freeze design_gate.json before reading target code; P1-P4 scope d8fe83d7	Audit hygiene; gate verdict_rules and severity definitions fixed in advance	design_gate.json
+D02	2026-12-05	Amendment 01: P5 binding checks run at 6503cf13 with its own pin set	Target fixes landed after the gate; P1-P4 evidence stays at d8fe83d7	design_gate_amendment_01.json
+D03	2026-12-05	P2c spread gate amended and graded NUMERICAL, not exact	Two-route witnesses; disclosed rather than promoted	p2c_results.json
+D04	2026-12-05	Grade the Liouville-Green series defect MAJOR (F01), repaired by audit	Step unproven as written; clean-room K_tot < 102.5 against the 185 margin restores the claim	p3e2c_results.json; p3e2e_results.json
+D05	2026-12-05	Grade the line-1176 residual sign MAJOR (F02), repaired by audit	Wrong residual bound; arb sup|r/u| enclosure replaces it	p3e2e_results.json; #5168 #5184
+D06	2026-12-05	Grade handoff T3 and coverage binding MAJOR (F03), open	Gate MAJOR definition: the grade can falsely pass; 3 audit plus 6 peer tampers rebuild to PASS	p5b_results.json; #5426 #5440 #5447 #5456 #5462 #5488
+D07	2026-12-05	Grade report.md:74 rounding up of lower bounds MINOR (F04)	Wording; the true bound 3.648739e25 still supports the claim within rounding	p4_results.json
+D08	2026-12-05	Correct own tail bound to a_k < 4/pi^(2k)	Peers showed 2/pi^(2k) false; recorded as INFO I05	#5090 #5311
+D09	2026-12-05	Verdict AUDIT_FINDINGS_MAJOR from the frozen rule, not CONFIRMED_WITH_CORRECTIONS wording	Gate verdict_rules are closed; any MAJOR selects FINDINGS_MAJOR even when claims hold after repair	audit_verdict.json
+D10	2026-12-05	Harden the reducer: exact key sets, raw rc/verdict re-derivation, overflow and underflow tokens rejected	Peer reducer controls showed vacuous all(), summary/raw mismatch and parser edges	#5476 #5497 #5506 #5522
+D11	2026-12-05	Ex2 not promoted into A1-loop or A5 until a D07 closes F03; L1-OPEN-04 stays open	Second Lane A gate key on A5 Amendment 06	#5546
