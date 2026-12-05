@@ -28,6 +28,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import re
 from collections import defaultdict
 from decimal import Decimal
@@ -43,8 +44,36 @@ PINNED_B1B_CASE1_MARKS_RELPATH = "wave25-B1b-moritz-trilayer-screen-2026-12-04/c
 PINNED_B1B_CASE1_MARKS_SHA256 = "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb"
 PINNED_B1C_RESULTS_RELPATH = "wave25-B1c-high-L-ks-screen-2026-12-04/results/b1c_results.json"
 PINNED_B1C_RESULTS_SHA256 = "42d51a597122bffcd9f4e98df1a272b3668a267601427c50b2bc5cb40d3a4661"
-DEFAULT_SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+DEFAULT_SCRATCH_ROOT = (
+    Path(os.environ["WAVE25_SCRATCH_ROOT"])
+    if os.environ.get("WAVE25_SCRATCH_ROOT")
+    else Path.home() / ".local/share/openresearch/files/scratch-db17dab4"
+)
 _GEOMETRY_REGISTRY_CACHE: dict[str, dict[tuple[str, str, str], dict[str, Any]]] = {}
+
+PHYSICAL_VACUUM_CLASSIFICATION = "PHYSICAL_VACUUM_CANDIDATE"
+SYNTHETIC_CONTROL_CLASSIFICATION = "SYNTHETIC_PIPELINE_VERIFICATION_NOT_PHYSICAL_VACUUM"
+BANNED_PHYSICAL_TOKENS: frozenset[str] = frozenset(
+    {
+        "SYNTHETIC",
+        "CALIBRATION",
+        "CONTROL",
+        "MOCK",
+        "PROXY",
+        "FIXTURE",
+        "PLACEHOLDER",
+        "TEST",
+        "DUMMY",
+        "FAKE",
+    }
+)
+REQUIRED_PHYSICAL_EVIDENCE_SLOTS: frozenset[str] = frozenset(
+    {
+        "h1_calibration",
+        "h2_nullspace_and_farkas",
+        "h3_kklt_hessian_and_obstruction",
+    }
+)
 
 REQUIRED_NON_AXION_CORRIDORS: frozenset[str] = frozenset(
     {
@@ -292,6 +321,51 @@ def mat_exact_inertia(A: list[list[Any]]) -> tuple[int, int, int]:
                     M[j][i] = val
         active = rest
     return (n_pos, n_zero, n_neg)
+
+
+def _rational_solve_consistent(A: list[list[Any]], b: list[Any]) -> list[Fraction] | None:
+    """Exact RREF solver over Fraction for general (possibly singular) square A z = b (#4992/#4679/#4693).
+
+    Returns a particular solution z with exact zero residual if b lies in range(A), or None if inconsistent.
+    """
+    A_norm = _normalize_exact_matrix(A, require_square=True, require_symmetric=False, allow_empty=True, name="A")
+    n = len(A_norm)
+    b_norm = _normalize_exact_vector(b, expected_len=n, name="b")
+    M = [A_norm[i][:] + [b_norm[i]] for i in range(n)]
+    pivot_cols: list[tuple[int, int]] = []
+    row = 0
+    for col in range(n):
+        piv = None
+        for r in range(row, n):
+            if M[r][col] != 0:
+                piv = r
+                break
+        if piv is None:
+            continue
+        if piv != row:
+            M[row], M[piv] = M[piv], M[row]
+        pv = M[row][col]
+        for c in range(col, n + 1):
+            M[row][c] /= pv
+        for r in range(n):
+            if r != row and M[r][col] != 0:
+                fac = M[r][col]
+                for c in range(col, n + 1):
+                    M[r][c] -= fac * M[row][c]
+        pivot_cols.append((row, col))
+        row += 1
+        if row == n:
+            break
+    for r in range(row, n):
+        if M[r][n] != 0:
+            return None
+    z = [Fraction(0)] * n
+    for r, col in pivot_cols:
+        z[col] = M[r][n]
+    for i in range(n):
+        if _vec_dot(A_norm[i], z) != b_norm[i]:
+            return None
+    return z
 
 
 def rational_solve(A: list[list[Any]], b: list[Any]) -> list[Fraction]:
@@ -749,8 +823,21 @@ def certify_divisor_coord_fourier_isolation_exact(
         if s_var_q < 0:
             raise ValueError("s_variation_L1 must be non-negative")
         B_gronwall = (L_s_hat * s_var_q) / (Fraction(1) - delta_H)
-    if T_forced is not None or u_budget_forced is not None or y0_H0_sq_forced is not None or ydot0_G_sq_forced is not None:
-        # Finite-time spectator trajectory gate (#4170/#4174/#4193/#4478):
+    u0_q_check = to_exact_fraction(u0_forced)
+    if u0_q_check < 0:
+        raise ValueError("u0_forced must be non-negative")
+    if d_tube_nonlinear is not None and to_exact_fraction(d_tube_nonlinear) <= 0:
+        raise ValueError("d_tube_nonlinear must be strictly positive")
+    finite_time_requested = (
+        T_forced is not None
+        or u_budget_forced is not None
+        or y0_H0_sq_forced is not None
+        or ydot0_G_sq_forced is not None
+        or d_tube_nonlinear is not None
+        or u0_q_check != 0
+    )
+    if finite_time_requested:
+        # Finite-time spectator trajectory gate (#4170/#4174/#4193/#4478/#4959):
         # requires BOTH linearized axis-response bound AND nonlinear Fourier tube bootstrap on the same potential!
         if T_forced is None or s_variation_L1 is None or u_budget_forced is None:
             reasons.append("incomplete_finite_time_trajectory_specification")
@@ -758,7 +845,7 @@ def certify_divisor_coord_fourier_isolation_exact(
             reasons.append("spectator_lmi_failed_for_finite_time_bound")
         else:
             T_q = to_exact_fraction(T_forced)
-            u0_q = to_exact_fraction(u0_forced)
+            u0_q = u0_q_check
             u_bud_q = to_exact_fraction(u_budget_forced)
             if T_q < 0 or u0_q < 0 or u_bud_q <= 0:
                 raise ValueError("Require T_forced >= 0, u0_forced >= 0, u_budget_forced > 0")
@@ -868,10 +955,16 @@ def certify_divisor_coord_fourier_isolation_exact(
                         reasons.append("nonlinear_spectator_tube_bootstrap_failed")
 
             finite_time_trajectory_certified = bool(linearized_axis_response_pass and nonlinear_tube_bootstrap_pass)
+    elif R_force > 0:
+        # Nonzero normal force actively drives spectators off-axis (#4951/#5313): cannot certify decisive
+        # isolation without finite-time linearized + nonlinear tube trajectory bounds!
+        reasons.append("nonzero_normal_force_requires_finite_time_tube_certificate")
 
     isolated = len(reasons) == 0
+    decisive_ok = bool(isolated and (R_force == 0 or finite_time_trajectory_certified))
     return {
-        "decisive_certificate": isolated,
+        "decisive_certificate": decisive_ok,
+        "requires_finite_time_certificate": bool(R_force > 0),
         "exact_fraction_zero_sqrt": True,
         "g_norm": g_norm,
         "M_v_exact": M_v,
@@ -2221,36 +2314,69 @@ def certify_conservative_tube_energy_barriers_exact(
         if boundary_type == "axial_disk" and lam < 0:
             raise ValueError("axial_disk S-procedure requires s_proc_lambda >= 0 (#4666/#4668)")
         M_mat = [[K_f[i][j] + lam * H0_f[i][j] for j in range(dim)] for i in range(dim)]
-        if not mat_is_exact_spd(M_mat):
+        if mat_is_exact_spd(M_mat):
+            quad_pen = _vec_dot(F_f, rational_solve(M_mat, F_f))
+            margin = v0 - (lam * d2) / 2 - quad_pen / 2 - e0
+            return {
+                "exact_fraction_zero_sqrt": True,
+                "mode": "anisotropic_schur",
+                "boundary_type": boundary_type,
+                "s_proc_lambda_exact": lam,
+                "shifted_matrix_spd": True,
+                "shifted_matrix_psd": True,
+                "rhs_in_range": True,
+                "margin_exact": margin,
+                "barrier_certified": bool(margin > 0),
+            }
+        if not mat_is_exact_psd(M_mat):
             return {
                 "exact_fraction_zero_sqrt": True,
                 "mode": "anisotropic_schur",
                 "boundary_type": boundary_type,
                 "s_proc_lambda_exact": lam,
                 "shifted_matrix_spd": False,
+                "shifted_matrix_psd": False,
+                "rhs_in_range": False,
                 "barrier_certified": False,
                 "margin_exact": None,
             }
-        quad_pen = _vec_dot(F_f, rational_solve(M_mat, F_f))
+        # Singular PSD generalized Schur complement (#4992 / #4679 / #4693):
+        # inf_y (F^T y + y^T M y / 2) = -F^T z / 2 iff F in range(M) (exact M z = F), else -infinity!
+        z_sol = _rational_solve_consistent(M_mat, F_f)
+        if z_sol is None:
+            return {
+                "exact_fraction_zero_sqrt": True,
+                "mode": "anisotropic_schur",
+                "boundary_type": boundary_type,
+                "s_proc_lambda_exact": lam,
+                "shifted_matrix_spd": False,
+                "shifted_matrix_psd": True,
+                "rhs_in_range": False,
+                "barrier_certified": False,
+                "margin_exact": None,
+            }
+        quad_pen = _vec_dot(F_f, z_sol)
         margin = v0 - (lam * d2) / 2 - quad_pen / 2 - e0
         return {
             "exact_fraction_zero_sqrt": True,
             "mode": "anisotropic_schur",
             "boundary_type": boundary_type,
             "s_proc_lambda_exact": lam,
-            "shifted_matrix_spd": True,
+            "shifted_matrix_spd": False,
+            "shifted_matrix_psd": True,
+            "rhs_in_range": True,
             "margin_exact": margin,
             "barrier_certified": bool(margin > 0),
         }
 
-    # Isotropic closed-form branch (#4616 / #4625)
+    # Isotropic closed-form branch (#4616 / #4625 / #4936 / #4970)
     if kappa_iso is None or Q_iso is None:
         raise ValueError("Provide either (K_mat, H0_spec, F_vec, s_proc_lambda) or (kappa_iso, Q_iso)")
     kap = to_exact_fraction(kappa_iso)
     Q = to_exact_fraction(Q_iso)
     if kap <= 0 or Q < 0:
         raise ValueError("Require kappa_iso > 0 and Q_iso >= 0")
-    if Q <= (kap * kap) * d2:
+    if boundary_type == "axial_disk" and Q <= (kap * kap) * d2:
         margin = v0 - Q / (2 * kap) - e0
         return {
             "exact_fraction_zero_sqrt": True,
@@ -2555,7 +2681,146 @@ def load_pinned_upstream_geometry_registry(
     return registry
 
 
-def reduce_b8b_from_acyclic_manifest(
+def _is_valid_commit_ref(val: Any) -> bool:
+    return isinstance(val, str) and bool(re.fullmatch(r"[0-9a-f]{7,40}", val))
+
+
+def _find_banned_physical_token(text: str) -> str | None:
+    tokens = [tok for tok in re.split(r"[^A-Z0-9]+", text.upper()) if tok]
+    for tok in tokens:
+        if tok in BANNED_PHYSICAL_TOKENS:
+            return tok
+    return None
+
+
+def _require_physical_classification(doc: dict[str, Any], label: str) -> None:
+    """Enforce strict physical-vacuum classification and zero synthetic/mock/proxy markers (#9100)."""
+    cc = doc.get("control_classification")
+    if cc != PHYSICAL_VACUUM_CLASSIFICATION:
+        raise ValueError(
+            f"Production reducer rejected {label}: control_classification must be "
+            f"{PHYSICAL_VACUUM_CLASSIFICATION!r}, got {cc!r} (#9100)"
+        )
+    for field in ("classification", "schema"):
+        if field in doc:
+            val = doc[field]
+            if not isinstance(val, str) or not val:
+                raise ValueError(f"Production reducer rejected {label}: invalid {field}={val!r}")
+            bad = _find_banned_physical_token(val)
+            if bad is not None:
+                raise ValueError(
+                    f"Production reducer rejected {label}: banned non-physical token {bad!r} in {field}={val!r} (#9100)"
+                )
+    if "fabricated_proxy_spectrum_used" in doc and doc["fabricated_proxy_spectrum_used"] is not False:
+        raise ValueError(
+            f"Production reducer rejected {label}: fabricated_proxy_spectrum_used must be False (#9100)"
+        )
+
+
+def _reject_banned_markers_in_artifact(doc: dict[str, Any], label: str) -> None:
+    """Reject any non-physical/synthetic/mock classification markers on digest-bound evidence artifacts (#9100)."""
+    for field in ("control_classification", "classification", "schema"):
+        if field in doc:
+            val = doc[field]
+            if not isinstance(val, str):
+                raise ValueError(f"Invalid {field} type in {label}: {val!r}")
+            bad = _find_banned_physical_token(val)
+            if bad is not None:
+                raise ValueError(
+                    f"Production reducer rejected {label}: banned non-physical token {bad!r} in {field}={val!r} (#9100)"
+                )
+
+
+def _verify_physical_base_gates_against_evidence(
+    candidate_id: str,
+    bound_fan_sha: str,
+    manifest: dict[str, Any],
+    base_physics_gates: dict[str, Any],
+    physical_evidence_blobs: dict[str, bytes] | None,
+) -> dict[str, str]:
+    """Verify digest-bound H1/H2/H3 physical evidence blobs and block spoofed base_physics_gates (#9100)."""
+    exp_phys = manifest.get("expected_physical_evidence_sha256")
+    if not isinstance(exp_phys, dict) or set(exp_phys.keys()) != REQUIRED_PHYSICAL_EVIDENCE_SLOTS:
+        raise ValueError(
+            "Production reducer requires manifest expected_physical_evidence_sha256 covering exactly "
+            f"{sorted(REQUIRED_PHYSICAL_EVIDENCE_SLOTS)} (#9100)"
+        )
+    if not isinstance(physical_evidence_blobs, dict) or set(physical_evidence_blobs.keys()) != REQUIRED_PHYSICAL_EVIDENCE_SLOTS:
+        raise ValueError(
+            "Production reducer requires digest-bound physical_evidence_blobs covering exactly "
+            f"{sorted(REQUIRED_PHYSICAL_EVIDENCE_SLOTS)} (#9100)"
+        )
+
+    parsed_docs: dict[str, dict[str, Any]] = {}
+    verified_shas: dict[str, str] = {}
+    for slot in sorted(REQUIRED_PHYSICAL_EVIDENCE_SLOTS):
+        exp_sha = exp_phys[slot]
+        if not _is_valid_sha256(exp_sha):
+            raise ValueError(f"Invalid expected_physical_evidence_sha256 for {slot!r}: {exp_sha!r}")
+        blob = physical_evidence_blobs[slot]
+        if not isinstance(blob, (bytes, bytearray)):
+            raise TypeError(f"physical_evidence_blobs[{slot!r}] must be bytes")
+        actual_sha = hashlib.sha256(bytes(blob)).hexdigest()
+        if actual_sha != exp_sha:
+            raise ValueError(f"Physical evidence SHA mismatch for {slot!r}: {actual_sha} != {exp_sha}")
+        doc = loads_strict_json_decimal(bytes(blob).decode("utf-8"))
+        if not isinstance(doc, dict):
+            raise ValueError(f"Physical evidence {slot!r} must be a JSON object")
+        _reject_banned_markers_in_artifact(doc, f"physical evidence {slot}")
+        parsed_docs[slot] = doc
+        verified_shas[slot] = actual_sha
+
+    non_link4_gates = [k for k in REQUIRED_GATES if not k.startswith("link4_")]
+    for g in non_link4_gates:
+        if g not in base_physics_gates or type(base_physics_gates[g]) is not bool:
+            raise TypeError(f"base_physics_gates[{g!r}] must be strictly bool")
+
+    h1_doc = parsed_docs["h1_calibration"]
+    h2_doc = parsed_docs["h2_nullspace_and_farkas"]
+    h3_doc = parsed_docs["h3_kklt_hessian_and_obstruction"]
+
+    h1_certified = bool(
+        h1_doc.get("h1_calibration_pass") is True
+        and isinstance(h1_doc.get("pairing_result"), dict)
+        and h1_doc["pairing_result"].get("all_x_strictly_gt_2") is True
+    )
+    h2_certified = bool(
+        h2_doc.get("h2_task_verdict") == "CERTIFIED_EXACT_H2_COMPLETE"
+        and isinstance(h2_doc.get("part_c_r11_contracted_bulk_farkas_16of16"), dict)
+        and h2_doc["part_c_r11_contracted_bulk_farkas_16of16"].get("all_16_farkas_duals_exact_zero_residual") is True
+        and isinstance(h2_doc.get("part_d_triangulation_independent_spread_duals_13of13"), dict)
+        and h2_doc["part_d_triangulation_independent_spread_duals_13of13"].get("all_13_exact_match") is True
+    )
+
+    h3_summary = h3_doc.get("h3_summary") if isinstance(h3_doc.get("h3_summary"), dict) else {}
+    vac_cert = h3_doc.get("physical_vacuum_gate_cert")
+    vac_cert_valid = bool(
+        isinstance(vac_cert, dict)
+        and vac_cert.get("control_classification") == PHYSICAL_VACUUM_CLASSIFICATION
+        and vac_cert.get("candidate_id") == candidate_id
+        and vac_cert.get("primal_fan_sha256") == bound_fan_sha
+        and vac_cert.get("physical_bulk_kklt_vacuum_found") is True
+        and (not candidate_id.startswith("KS_74_4_") or h3_summary.get("physical_bulk_kklt_vacuum_found_on_74_4") is True)
+    )
+
+    certified: dict[str, bool] = {
+        "h1_ckm94_pairing_calibration_pass": h1_certified,
+        "h2_ker_q_nullspace_control_pass": h2_certified,
+    }
+    for g in non_link4_gates:
+        if g not in certified:
+            certified[g] = bool(vac_cert_valid and isinstance(vac_cert, dict) and vac_cert.get(g) is True)
+
+    for g in non_link4_gates:
+        if base_physics_gates[g] is True and not certified[g]:
+            raise ValueError(
+                f"Production reducer rejected unproven base_physics_gates[{g!r}]=True: "
+                f"contradicts digest-bound physical evidence for {candidate_id!r} (#9100)"
+            )
+    return verified_shas
+
+
+def _reduce_b8b_acyclic_manifest_core(
     task_status: dict[str, str],
     base_physics_gates: dict[str, Any],
     manifest_bytes: bytes,
@@ -2563,19 +2828,18 @@ def reduce_b8b_from_acyclic_manifest(
     solution_bytes: bytes,
     corridor_evidence_blobs: dict[str, bytes],
     *,
+    synthetic_control_mode: bool,
+    physical_evidence_blobs: dict[str, bytes] | None = None,
+    scope_certificate_blobs: dict[str, bytes] | None = None,
+    corridor_owner_blobs: dict[str, bytes] | None = None,
     scratch_root: Path = DEFAULT_SCRATCH_ROOT,
     geometry_registry: dict[tuple[str, str, str], dict[str, Any]] | None = None,
     allow_synthetic_expected_h11: int | None = None,
     bhsr_owner_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Fail-closed acyclic 3-layer byte-bound Link 4 ledger reducer (#3637/#3643/#3666/#3719/#3722/#3760/#3774/#4066/#4067/#4176/#4273).
+    if not synthetic_control_mode and allow_synthetic_expected_h11 is not None:
+        raise ValueError("Production reduce_b8b_from_acyclic_manifest does not permit allow_synthetic_expected_h11 (#9100)")
 
-    Production path (`allow_synthetic_expected_h11=None`) binds `(candidate_id, primal_fan_sha256,
-    S_type, source_handoff_sha256)` directly against the SHA-256-verified code-pinned upstream
-    geometry registry (`B1b` `f98c46a1...` + `B1c` `42d51a59...`) and derives `h11` &
-    `expected_bulk_modes = h11 - 1` strictly from that upstream record — rejecting omitted `h11`,
-    mismatched `h11`, fan/surface swaps, AND relabeled synthetic IDs like `KS_2_4_17` or `KS_105_4_17`.
-    """
     if not _is_valid_sha256(expected_manifest_sha256):
         raise ValueError(f"Invalid expected_manifest_sha256: {expected_manifest_sha256!r}")
     actual_manifest_sha = hashlib.sha256(manifest_bytes).hexdigest()
@@ -2586,9 +2850,22 @@ def reduce_b8b_from_acyclic_manifest(
     if not isinstance(manifest, dict):
         raise ValueError("Manifest JSON must be an object")
 
+    if synthetic_control_mode:
+        if manifest.get("control_classification") != SYNTHETIC_CONTROL_CLASSIFICATION:
+            raise ValueError(
+                "Synthetic control reducer requires manifest control_classification == "
+                f"{SYNTHETIC_CONTROL_CLASSIFICATION!r}, got {manifest.get('control_classification')!r}"
+            )
+    else:
+        _require_physical_classification(manifest, "manifest")
+
     candidate_id = manifest.get("candidate_id")
     if not _is_valid_candidate_id(candidate_id):
         raise ValueError(f"Invalid or placeholder manifest candidate_id: {candidate_id!r}")
+    if not synthetic_control_mode:
+        bad_cid = _find_banned_physical_token(candidate_id)
+        if bad_cid is not None:
+            raise ValueError(f"Production reducer rejected candidate_id containing non-physical token {bad_cid!r}: {candidate_id!r}")
 
     if "h11" not in manifest:
         raise ValueError("Manifest missing mandatory native-int h11 (#4066/#4067)")
@@ -2602,7 +2879,7 @@ def reduce_b8b_from_acyclic_manifest(
     bound_source_handoff_sha: str | None = None
 
     if allow_synthetic_expected_h11 is None:
-        # Production path: bind (candidate_id, primal_fan_sha256, S_type, source_handoff_sha256) to code-pinned upstream geometry!
+        # Bind (candidate_id, primal_fan_sha256, S_type, source_handoff_sha256) to code-pinned upstream geometry!
         fan_sha = manifest.get("primal_fan_sha256")
         s_type = manifest.get("S_type")
         src_sha = manifest.get("source_handoff_sha256")
@@ -2642,6 +2919,17 @@ def reduce_b8b_from_acyclic_manifest(
             )
         h11 = allow_synthetic_expected_h11
 
+    verified_phys_evidence_shas: dict[str, str] | None = None
+    if not synthetic_control_mode:
+        assert bound_fan_sha is not None
+        verified_phys_evidence_shas = _verify_physical_base_gates_against_evidence(
+            candidate_id=candidate_id,
+            bound_fan_sha=bound_fan_sha,
+            manifest=manifest,
+            base_physics_gates=base_physics_gates,
+            physical_evidence_blobs=physical_evidence_blobs,
+        )
+
     derived_bulk_modes = h11 - 1
     expected_bulk_modes = manifest.get("expected_bulk_modes")
     if type(expected_bulk_modes) is not int or expected_bulk_modes != derived_bulk_modes:
@@ -2668,6 +2956,14 @@ def reduce_b8b_from_acyclic_manifest(
     solution = loads_strict_json_decimal(solution_bytes.decode("utf-8"))
     if not isinstance(solution, dict):
         raise ValueError("Solution JSON must be an object")
+    if synthetic_control_mode:
+        if solution.get("control_classification") != SYNTHETIC_CONTROL_CLASSIFICATION:
+            raise ValueError(
+                "Synthetic control reducer requires solution control_classification == "
+                f"{SYNTHETIC_CONTROL_CLASSIFICATION!r}, got {solution.get('control_classification')!r}"
+            )
+    else:
+        _require_physical_classification(solution, "solution")
     if solution.get("candidate_id") != candidate_id:
         raise ValueError("Solution candidate_id does not match manifest candidate_id")
     if solution.get("expected_bulk_modes") != expected_bulk_modes:
@@ -2704,6 +3000,40 @@ def reduce_b8b_from_acyclic_manifest(
         if sv is not True or not scope_ev_ok:
             unverified_modes_held_open.append(mid)
             continue
+
+        if not synthetic_control_mode:
+            # Production path (#9100): scope_verified=True MUST bind a digest-verified physical certificate blob!
+            assert isinstance(ev, dict)
+            cert_sha = ev.get("certificate_sha256")
+            prov_ref = ev.get("provenance_commit_ref")
+            if not _is_valid_sha256(cert_sha):
+                raise ValueError(
+                    f"Production mode {mid} scope_evidence missing valid 64-hex certificate_sha256 (#9100)"
+                )
+            if not _is_valid_commit_ref(prov_ref):
+                raise ValueError(
+                    f"Production mode {mid} scope_evidence missing valid provenance_commit_ref (#9100)"
+                )
+            if not isinstance(scope_certificate_blobs, dict) or cert_sha not in scope_certificate_blobs:
+                raise ValueError(
+                    f"Production mode {mid} missing digest-bound scope_certificate_blobs[{cert_sha!r}] (#9100)"
+                )
+            cblob = scope_certificate_blobs[cert_sha]
+            if not isinstance(cblob, (bytes, bytearray)):
+                raise TypeError(f"scope_certificate_blobs[{cert_sha!r}] must be bytes")
+            actual_csha = hashlib.sha256(bytes(cblob)).hexdigest()
+            if actual_csha != cert_sha:
+                raise ValueError(f"Mode {mid} scope certificate SHA mismatch: {actual_csha} != {cert_sha}")
+            cdoc_scope = loads_strict_json_decimal(bytes(cblob).decode("utf-8"))
+            if not isinstance(cdoc_scope, dict):
+                raise ValueError(f"Mode {mid} scope certificate must be a JSON object")
+            _require_physical_classification(cdoc_scope, f"mode {mid} scope certificate")
+            if cdoc_scope.get("candidate_id") != candidate_id or cdoc_scope.get("mode_id") != mid:
+                raise ValueError(f"Mode {mid} scope certificate candidate_id/mode_id mismatch (#9100)")
+            if cdoc_scope.get("provenance_commit_ref") != prov_ref:
+                raise ValueError(f"Mode {mid} scope certificate provenance_commit_ref mismatch (#9100)")
+            if not all(cdoc_scope.get(flag) is True for flag in REQUIRED_SCOPE_EVIDENCE_FLAGS):
+                raise ValueError(f"Mode {mid} scope certificate does not certify all required scope flags (#9100)")
 
         replayed = evaluate_bhsr_exact_rational(rec["m_a_eV"], rec["f_pert_GeV"], gate=bhsr_gate)
         rep_status = replayed["status"]
@@ -2747,6 +3077,8 @@ def reduce_b8b_from_acyclic_manifest(
         cdoc = loads_strict_json_decimal(bytes(blob).decode("utf-8"))
         if not isinstance(cdoc, dict):
             raise ValueError(f"Corridor {cid!r} evidence JSON must be an object")
+        if not synthetic_control_mode:
+            _require_physical_classification(cdoc, f"corridor {cid}")
         if cdoc.get("corridor_id") != cid:
             raise ValueError(f"Corridor evidence corridor_id mismatch: {cdoc.get('corridor_id')!r} != {cid!r}")
         if cdoc.get("candidate_id") != candidate_id:
@@ -2762,6 +3094,29 @@ def reduce_b8b_from_acyclic_manifest(
         if ver is not True:
             corridors_held_open.append(cid)
             continue
+        if not synthetic_control_mode:
+            # Production path (#9100): verified=True corridor MUST bind digest-verified physical owner evidence!
+            own_sha = cdoc.get("owner_evidence_sha256")
+            own_ref = cdoc.get("owner_commit_ref")
+            own_lane = cdoc.get("owner_lane")
+            if not _is_valid_sha256(own_sha):
+                raise ValueError(f"Production corridor {cid!r} missing valid 64-hex owner_evidence_sha256 (#9100)")
+            if not _is_valid_commit_ref(own_ref):
+                raise ValueError(f"Production corridor {cid!r} missing valid owner_commit_ref (#9100)")
+            if not isinstance(own_lane, str) or not own_lane or _find_banned_physical_token(own_lane) is not None:
+                raise ValueError(f"Production corridor {cid!r} missing valid physical owner_lane: {own_lane!r} (#9100)")
+            if not isinstance(corridor_owner_blobs, dict) or cid not in corridor_owner_blobs:
+                raise ValueError(f"Production corridor {cid!r} missing digest-bound corridor_owner_blobs[{cid!r}] (#9100)")
+            oblob = corridor_owner_blobs[cid]
+            if not isinstance(oblob, (bytes, bytearray)):
+                raise TypeError(f"corridor_owner_blobs[{cid!r}] must be bytes")
+            actual_osha = hashlib.sha256(bytes(oblob)).hexdigest()
+            if actual_osha != own_sha:
+                raise ValueError(f"Corridor {cid!r} owner evidence SHA mismatch: {actual_osha} != {own_sha}")
+            odoc = loads_strict_json_decimal(bytes(oblob).decode("utf-8"))
+            if not isinstance(odoc, dict):
+                raise ValueError(f"Corridor {cid!r} owner evidence must be a JSON object")
+            _reject_banned_markers_in_artifact(odoc, f"corridor {cid} owner evidence")
         if cst == "EXCLUDED":
             decisive_excluded_corridors.append(cid)
         elif cst == "SURVIVES_DAY0":
@@ -2794,7 +3149,8 @@ def reduce_b8b_from_acyclic_manifest(
     gates["link4_all_73_modes_and_corridors_survives_day0"] = all_modes_and_corridors_survive
 
     out = reduce_b8b_verdict(task_status, gates)
-    out["acyclic_manifest_audit"] = {
+    audit_block: dict[str, Any] = {
+        "control_only": synthetic_control_mode,
         "candidate_id": candidate_id,
         "upstream_geometry_registry_bound": upstream_bound,
         "primal_fan_sha256": bound_fan_sha,
@@ -2819,4 +3175,100 @@ def reduce_b8b_from_acyclic_manifest(
         "missing_surviving_corridor_ids": sorted(REQUIRED_NON_AXION_CORRIDORS - verified_surviving_corridors),
         "missing_pinned_corridor_blobs": missing_pinned_blobs,
     }
+    if verified_phys_evidence_shas is not None:
+        audit_block["verified_physical_evidence_sha256"] = verified_phys_evidence_shas
+
+    if synthetic_control_mode:
+        return {
+            "control_only": True,
+            "control_classification": SYNTHETIC_CONTROL_CLASSIFICATION,
+            "production_verdict_claimed": False,
+            "synthetic_control_verdict": out["verdict"],
+            "synthetic_gate_5_credit": out["gate_5_credit"],
+            "synthetic_link3_full_pass_flag": out["link3_full_pass_claimed"],
+            "synthetic_link4_day0_pass_flag": out["link4_day0_pass_claimed"],
+            "synthetic_verdict_reason": out["reason"],
+            "acyclic_manifest_audit": audit_block,
+        }
+
+    out["control_only"] = False
+    out["control_classification"] = PHYSICAL_VACUUM_CLASSIFICATION
+    out["acyclic_manifest_audit"] = audit_block
     return out
+
+
+def reduce_b8b_from_acyclic_manifest(
+    task_status: dict[str, str],
+    base_physics_gates: dict[str, Any],
+    manifest_bytes: bytes,
+    expected_manifest_sha256: str,
+    solution_bytes: bytes,
+    corridor_evidence_blobs: dict[str, bytes],
+    *,
+    physical_evidence_blobs: dict[str, bytes] | None = None,
+    scope_certificate_blobs: dict[str, bytes] | None = None,
+    corridor_owner_blobs: dict[str, bytes] | None = None,
+    scratch_root: Path = DEFAULT_SCRATCH_ROOT,
+    geometry_registry: dict[tuple[str, str, str], dict[str, Any]] | None = None,
+    bhsr_owner_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Production fail-closed acyclic 3-layer byte-bound Link 4 ledger reducer (#3637-#4273, #9100).
+
+    Strictly enforces PHYSICAL_VACUUM_CANDIDATE classification across manifest, solution, scope
+    certificates, and corridor blobs; rejects all synthetic/control/mock/proxy markers; binds
+    `(candidate_id, primal_fan_sha256, S_type, source_handoff_sha256)` to the SHA-256-verified
+    code-pinned upstream geometry registry; cross-checks `base_physics_gates` against digest-bound
+    `physical_evidence_blobs` (H1/H2/H3); and requires digest-bound physical provenance blobs for
+    every `scope_verified=True` mode and every `verified=True` corridor.
+    """
+    return _reduce_b8b_acyclic_manifest_core(
+        task_status=task_status,
+        base_physics_gates=base_physics_gates,
+        manifest_bytes=manifest_bytes,
+        expected_manifest_sha256=expected_manifest_sha256,
+        solution_bytes=solution_bytes,
+        corridor_evidence_blobs=corridor_evidence_blobs,
+        synthetic_control_mode=False,
+        physical_evidence_blobs=physical_evidence_blobs,
+        scope_certificate_blobs=scope_certificate_blobs,
+        corridor_owner_blobs=corridor_owner_blobs,
+        scratch_root=scratch_root,
+        geometry_registry=geometry_registry,
+        allow_synthetic_expected_h11=None,
+        bhsr_owner_dir=bhsr_owner_dir,
+    )
+
+
+def reduce_b8b_synthetic_control_from_acyclic_manifest(
+    task_status: dict[str, str],
+    base_physics_gates: dict[str, Any],
+    manifest_bytes: bytes,
+    expected_manifest_sha256: str,
+    solution_bytes: bytes,
+    corridor_evidence_blobs: dict[str, bytes],
+    *,
+    scratch_root: Path = DEFAULT_SCRATCH_ROOT,
+    geometry_registry: dict[tuple[str, str, str], dict[str, Any]] | None = None,
+    allow_synthetic_expected_h11: int | None = None,
+    bhsr_owner_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Explicitly separated non-production synthetic pipeline verification entry point (#9100).
+
+    Requires `control_classification == SYNTHETIC_PIPELINE_VERIFICATION_NOT_PHYSICAL_VACUUM` on
+    both manifest and solution, exercises the full cryptographic SHA-256 / upstream-geometry /
+    exact-rational BHSR pipeline, and NEVER emits untagged production `verdict` or `gate_5_credit`
+    keys (`control_only=True`, `production_verdict_claimed=False`).
+    """
+    return _reduce_b8b_acyclic_manifest_core(
+        task_status=task_status,
+        base_physics_gates=base_physics_gates,
+        manifest_bytes=manifest_bytes,
+        expected_manifest_sha256=expected_manifest_sha256,
+        solution_bytes=solution_bytes,
+        corridor_evidence_blobs=corridor_evidence_blobs,
+        synthetic_control_mode=True,
+        scratch_root=scratch_root,
+        geometry_registry=geometry_registry,
+        allow_synthetic_expected_h11=allow_synthetic_expected_h11,
+        bhsr_owner_dir=bhsr_owner_dir,
+    )

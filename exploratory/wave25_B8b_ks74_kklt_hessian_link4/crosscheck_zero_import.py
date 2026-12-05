@@ -23,7 +23,7 @@ import mpmath as mp
 import numpy as np
 
 LANE_DIR = Path(__file__).resolve().parent
-SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+SCRATCH_ROOT = Path.home() / ".local/share/openresearch/files/scratch-db17dab4"
 
 
 def _strict_loads(raw: str) -> Any:

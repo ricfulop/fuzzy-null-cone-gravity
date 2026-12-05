@@ -407,7 +407,7 @@ def test_voxel_4478_nonlinear_escape_control_and_amd05_final_colane_custody() ->
             f"prior_amendment_0{idx}_sha256"
         ]
     repo_root = HERE.parents[1]
-    scratch_root = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+    scratch_root = Path.home() / ".local/share/openresearch/files/scratch-db17dab4"
     has_git = (repo_root / ".git").exists()
     for slot, info in amd5["co_lane_final_upstream_pins"].items():
         if has_git:
@@ -454,3 +454,84 @@ def test_voxel_4478_nonlinear_escape_control_and_amd05_final_colane_custody() ->
     )
     assert rad_4666["barrier_certified"] is True
     assert rad_4666["margin_exact"] == Fraction(28119, 7920800)
+
+
+def test_d13_4936_4970_4992_4951_4959_5313_exact_h4_controls() -> None:
+    # #4936 / #4970: isotropic radial_sphere MUST NOT drop into interior axial_disk shortcut when Q <= kap^2 d^2!
+    iso_rad = certify_conservative_tube_energy_barriers_exact(
+        V0=2, E0=Fraction(33, 16), d_radius=Fraction(1, 2), kappa_iso=1, Q_iso=0, boundary_type="radial_sphere"
+    )
+    assert iso_rad["mode"] == "isotropic_boundary"
+    assert iso_rad["barrier_certified"] is True
+    assert iso_rad["a_exact"] == Fraction(1, 16)
+    assert iso_rad["s_proc_lambda_exact"] == Fraction(-3, 4)
+    assert iso_rad["margin_exact"] == Fraction(1, 32)
+    iso_disk = certify_conservative_tube_energy_barriers_exact(
+        V0=2, E0=Fraction(33, 16), d_radius=Fraction(1, 2), kappa_iso=1, Q_iso=0, boundary_type="axial_disk"
+    )
+    assert iso_disk["mode"] == "isotropic_interior"
+    assert iso_disk["barrier_certified"] is False
+    assert iso_disk["margin_exact"] == Fraction(-1, 16)
+
+    # #4992 (#4679 / #4693): singular PSD generalized Schur complement on radial_sphere (M = diag(0, 99) at lam = -1)
+    psd_ok = certify_conservative_tube_energy_barriers_exact(
+        V0=2,
+        E0=Fraction(21, 10),
+        d_radius=Fraction(1, 2),
+        K_mat=[[1, 0], [0, 100]],
+        H0_spec=[[1, 0], [0, 1]],
+        F_vec=[0, 2],
+        s_proc_lambda=-1,
+        boundary_type="radial_sphere",
+    )
+    assert psd_ok["shifted_matrix_spd"] is False
+    assert psd_ok["shifted_matrix_psd"] is True
+    assert psd_ok["rhs_in_range"] is True
+    assert psd_ok["barrier_certified"] is True
+    assert psd_ok["margin_exact"] == Fraction(19, 3960)
+
+    # #4693: 2^-80 force component in ker(M) makes F not in range(M) -> MUST REJECT!
+    for bad_F in ([Fraction(1, 1 << 80), 2], [Fraction(1, 1 << 80), 0]):
+        psd_bad = certify_conservative_tube_energy_barriers_exact(
+            V0=2,
+            E0=Fraction(21, 10),
+            d_radius=Fraction(1, 2),
+            K_mat=[[1, 0], [0, 100]],
+            H0_spec=[[1, 0], [0, 1]],
+            F_vec=bad_F,
+            s_proc_lambda=-1,
+            boundary_type="radial_sphere",
+        )
+        assert psd_bad["shifted_matrix_psd"] is True
+        assert psd_bad["rhs_in_range"] is False
+        assert psd_bad["barrier_certified"] is False
+        assert psd_bad["margin_exact"] is None
+
+    # #4951 / #5313: nonzero normal force (eps=2^-24) omitting finite-time inputs MUST NOT return decisive_certificate=True!
+    eps24 = Fraction(1, 1 << 24)
+    terms_driven = [
+        ([1, 0], -3, 0),
+        ([0, 1], -1, eps24),
+        ([1, 1], 0, -eps24 / 2),
+        ([1, -1], 0, eps24 / 2),
+    ]
+    r_no_ft = certify_divisor_coord_fourier_isolation_exact(terms_driven, [[1, 0], [0, 1]], [1, 0])
+    assert r_no_ft["force_gate_pass"] is True
+    assert r_no_ft["requires_finite_time_certificate"] is True
+    assert r_no_ft["decisive_certificate"] is False
+    assert r_no_ft["fixed_saxion_potential_isolated"] is False
+    assert "nonzero_normal_force_requires_finite_time_tube_certificate" in r_no_ft["failure_reasons"]
+
+    # #4959: partial finite-time specs (d_tube_nonlinear alone or nonzero u0_forced alone) MUST fail closed!
+    sep_terms = [([1, 0], -3, 0), ([0, 1], -1, 0)]
+    r_part_d = certify_divisor_coord_fourier_isolation_exact(
+        sep_terms, [[1, 0], [0, 1]], [1, 0], d_tube_nonlinear=Fraction(1, 2)
+    )
+    assert r_part_d["decisive_certificate"] is False
+    assert "incomplete_finite_time_trajectory_specification" in r_part_d["failure_reasons"]
+
+    r_part_u0 = certify_divisor_coord_fourier_isolation_exact(
+        sep_terms, [[1, 0], [0, 1]], [1, 0], u0_forced=Fraction(1, 4)
+    )
+    assert r_part_u0["decisive_certificate"] is False
+    assert "incomplete_finite_time_trajectory_specification" in r_part_u0["failure_reasons"]

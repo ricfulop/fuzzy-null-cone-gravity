@@ -23,7 +23,7 @@ if str(LANE_DIR) not in sys.path:
 
 from verdict import dumps_strict_json, loads_strict_json
 
-SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+SCRATCH_ROOT = Path.home() / ".local/share/openresearch/files/scratch-db17dab4"
 
 UPSTREAM_PINS_H3: dict[str, dict[str, str]] = {
     "B8a_D05_chambers_for_b8b": {

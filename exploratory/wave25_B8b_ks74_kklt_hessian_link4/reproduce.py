@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -18,7 +19,11 @@ from typing import Any
 
 LANE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = LANE_DIR.parents[1]
-SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+SCRATCH_ROOT = (
+    Path(os.environ["WAVE25_SCRATCH_ROOT"])
+    if os.environ.get("WAVE25_SCRATCH_ROOT")
+    else Path.home() / ".local/share/openresearch/files/scratch-db17dab4"
+)
 if str(LANE_DIR) not in sys.path:
     sys.path.insert(0, str(LANE_DIR))
 
@@ -225,6 +230,7 @@ def check_lane_integrity(
         for ref, files in (
             ("0b477a6c", ("design_gate.json", "verdict.py", "test_gate.py")),
             ("687a062f", ("amendment_01.json", "amendment_02.json", "amendment_03.json", "amendment_04.json")),
+            ("8b4b9b02", ("amendment_05.json",)),
         ):
             for fn in files:
                 old = subprocess.check_output(
@@ -261,19 +267,22 @@ def main() -> None:
     parser.add_argument("--build", action="store_true", help="Build wave25_handoff.json deterministically")
     parser.add_argument("--check", action="store_true", help="Verify all pins, JSONs, PDF fonts, and every handoff leaf")
     parser.add_argument("--full", action="store_true", help="With --check, also re-run H1-H4, Lean H5b, and figures")
+    parser.add_argument("--scratch-root", type=Path, default=SCRATCH_ROOT, help="Override scratch mirror root directory")
     args = parser.parse_args()
 
     if not args.build and not args.check:
         parser.error("Specify --build and/or --check")
 
+    scratch_root = args.scratch_root
+
     if args.build:
-        payload = build_expected_handoff(LANE_DIR, SCRATCH_ROOT)
+        payload = build_expected_handoff(LANE_DIR, scratch_root)
         out_path = LANE_DIR / "wave25_handoff.json"
         out_path.write_text(dumps_strict_json(payload), encoding="utf-8")
         print(f"BUILT {out_path.name} (sha256={_sha256_file(out_path)[:16]}..., verdict={payload['verdict']})")
 
     if args.check:
-        res = check_lane_integrity(LANE_DIR, SCRATCH_ROOT, run_full=args.full)
+        res = check_lane_integrity(LANE_DIR, scratch_root, run_full=args.full)
         print(
             f"REPRODUCE --CHECK PASS: verdict={res['verdict']} | gate_5_credit={res['gate_5_credit']} "
             f"| {res['strict_json_files_checked']} strict JSONs | handoff_sha={res['handoff_sha256'][:16]}..."

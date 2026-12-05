@@ -39,7 +39,7 @@ N_BULK_MODES = 73
 
 PINNED_BHSR_VERDICT_PY_SHA256 = "ffd5783cc0cdd5a2ea4d44e7257ac67fced3383b3589a4beaf49e52cde3aafc2"
 PINNED_BHSR_DESIGN_GATE_SHA256 = "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268"
-DEFAULT_SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+DEFAULT_SCRATCH_ROOT = Path.home() / ".local/share/openresearch/files/scratch-db17dab4"
 
 # Exact 5 non-axion corridor IDs from E-Schema v3.3.17 (a30762c1 template.json:95)
 REQUIRED_NON_AXION_CORRIDORS: frozenset[str] = frozenset(

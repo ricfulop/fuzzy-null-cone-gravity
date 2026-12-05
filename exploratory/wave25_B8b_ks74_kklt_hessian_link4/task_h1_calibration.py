@@ -32,7 +32,7 @@ if str(HERE) not in sys.path:
 
 from verdict import loads_strict_json
 
-SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+SCRATCH_ROOT = Path.home() / ".local/share/openresearch/files/scratch-db17dab4"
 
 
 def _mp_cholesky_lower(A: mp.matrix) -> mp.matrix:

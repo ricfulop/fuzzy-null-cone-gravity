@@ -29,12 +29,14 @@ import pytest
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
-SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+SCRATCH_ROOT = Path.home() / ".local/share/openresearch/files/scratch-db17dab4"
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from b8b_exact_h4 import (
+    PHYSICAL_VACUUM_CLASSIFICATION,
     REQUIRED_NON_AXION_CORRIDORS,
+    SYNTHETIC_CONTROL_CLASSIFICATION,
     certify_approx_plane_spectator_floor_exact,
     certify_centered_binomial_bucket_quadrature_exact,
     certify_charge_lattice_bucket_second_order_exact,
@@ -55,6 +57,7 @@ from b8b_exact_h4 import (
     mat_exact_inertia,
     mat_is_exact_spd,
     reduce_b8b_from_acyclic_manifest,
+    reduce_b8b_synthetic_control_from_acyclic_manifest,
 )
 from b8b_ledger_guard import two_channel_saxion_decoupling, verify_git_and_scratch_custody
 from verdict import REQUIRED_GATES, REQUIRED_TASKS, loads_strict_json
@@ -691,6 +694,7 @@ def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_ma
                 rec.update(mode_overrides[i])
             modes.append(rec)
         sol_doc = {
+            "control_classification": SYNTHETIC_CONTROL_CLASSIFICATION,
             "candidate_id": cand_id,
             "expected_bulk_modes": n_modes,
             "mode_certificates": modes,
@@ -702,6 +706,7 @@ def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_ma
         exp_corr_shas: dict[str, str] = {}
         for cid in sorted(REQUIRED_NON_AXION_CORRIDORS):
             cdoc: dict[str, object] = {
+                "control_classification": SYNTHETIC_CONTROL_CLASSIFICATION,
                 "corridor_id": cid,
                 "candidate_id": cand_id,
                 "solution_sha256": sol_sha,
@@ -715,6 +720,7 @@ def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_ma
             exp_corr_shas[cid] = hashlib.sha256(b).hexdigest()
 
         manifest_doc: dict[str, object] = {
+            "control_classification": SYNTHETIC_CONTROL_CLASSIFICATION,
             "candidate_id": cand_id,
             "primal_fan_sha256": fan_sha,
             "S_type": s_type,
@@ -729,31 +735,44 @@ def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_ma
         man_sha = hashlib.sha256(man_bytes).hexdigest()
         return man_bytes, man_sha, sol_bytes, corr_blobs
 
-    # 1. Upstream-geometry-bound 105-mode KS_106_4_17 clean bundle (#3722/#4067/#4176/#4273) -> SURVIVES_DAY0!
+    # 1. Upstream-geometry-bound 105-mode KS_106_4_17 clean synthetic bundle (#3722/#4067/#4176/#4273/#9100):
+    #    MUST BE REJECTED by production reducer and cleanly verified by explicit synthetic-control entry point!
     man_b, man_sha, sol_b, corr_b = _build_bundle(105, geo_pin=PIN_106)
-    r_ok = reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_b, man_sha, sol_b, corr_b)
-    assert r_ok["verdict"] == "FULL_C1_C2_LINK4_SURVIVES_DAY0"
+    with pytest.raises(ValueError, match="Production reducer rejected manifest"):
+        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_b, man_sha, sol_b, corr_b)
+    r_ok = reduce_b8b_synthetic_control_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_b, man_sha, sol_b, corr_b)
+    assert r_ok["control_only"] is True
+    assert r_ok["production_verdict_claimed"] is False
+    assert "verdict" not in r_ok and "gate_5_credit" not in r_ok
+    assert r_ok["synthetic_control_verdict"] == "FULL_C1_C2_LINK4_SURVIVES_DAY0"
     assert r_ok["acyclic_manifest_audit"]["upstream_geometry_registry_bound"] is True
     assert r_ok["acyclic_manifest_audit"]["expected_bulk_modes"] == 105
     assert r_ok["acyclic_manifest_audit"]["frozen_73mod_scope_match"] is False
 
-    # 1b. #4066 / #4067 / #4273: omitted h11, self-declared h11=105/2, incomplete 1-mode, & fake KS_2_4_17 relabeling ALL REJECTED!
+    # 1b. #4066 / #4067 / #4273 / #9143: omitted h11, self-declared h11=105/2, incomplete 1-mode & 104-of-105-mode under h11=106, & fake KS_2_4_17 relabeling ALL REJECTED/HELD OPEN!
     m_noh11, m_noh11_sha, s_1, c_1 = _build_bundle(1, geo_pin=PIN_106, include_h11=False)
     with pytest.raises(ValueError, match="missing mandatory native-int h11"):
-        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_noh11, m_noh11_sha, s_1, c_1)
+        reduce_b8b_synthetic_control_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_noh11, m_noh11_sha, s_1, c_1)
     m_trunc, m_trunc_sha, s_trunc, c_trunc = _build_bundle(104, geo_pin=PIN_106, h11_override=105)
     with pytest.raises(ValueError, match="disagrees with pinned upstream geometry h11"):
-        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_trunc, m_trunc_sha, s_trunc, c_trunc)
+        reduce_b8b_synthetic_control_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_trunc, m_trunc_sha, s_trunc, c_trunc)
     m_inc, m_inc_sha, s_inc, c_inc = _build_bundle(105, geo_pin=PIN_106, num_mode_rows=1)
-    r_inc = reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_inc, m_inc_sha, s_inc, c_inc)
-    assert r_inc["verdict"] != "FULL_C1_C2_LINK4_SURVIVES_DAY0"
+    r_inc = reduce_b8b_synthetic_control_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_inc, m_inc_sha, s_inc, c_inc)
+    assert r_inc["synthetic_control_verdict"] != "FULL_C1_C2_LINK4_SURVIVES_DAY0"
     assert r_inc["acyclic_manifest_audit"]["full_mode_ledger"] is False
+    # Direct 104-of-105-row incomplete ledger under correct h11=106 (@swift-nickel #9143)!
+    m_104r, m_104r_sha, s_104r, c_104r = _build_bundle(105, geo_pin=PIN_106, num_mode_rows=104)
+    r_104r = reduce_b8b_synthetic_control_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_104r, m_104r_sha, s_104r, c_104r)
+    assert r_104r["acyclic_manifest_audit"]["full_mode_ledger"] is False
+    assert r_104r["acyclic_manifest_audit"]["n_mode_rows"] == 104
+    assert r_104r["synthetic_control_verdict"] == "BULK_73MOD_KKLT_CERTIFIED_CONDITIONAL_OPEN"
+    assert r_104r["synthetic_gate_5_credit"] == "OPEN"
     # #4273 (@swift-voxel): freshly hashed synthetic relabeled KS_2_4_17 or KS_105_4_17 REJECTED against code-pinned registry!
     m_fake, m_fake_sha, s_fake, c_fake = _build_bundle(
         1, geo_pin=("KS_2_4_17_CASE1_P2_R19_FAKE", PIN_106[1], PIN_106[2], PIN_106[3])
     )
     with pytest.raises(ValueError, match="not found in code-pinned upstream geometry registry"):
-        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_fake, m_fake_sha, s_fake, c_fake)
+        reduce_b8b_synthetic_control_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_fake, m_fake_sha, s_fake, c_fake)
 
     # 2. #3643 + #3637: exact Cyg_X1_Cnsrv threshold exclusion + joint (mass, status) swap -> REJECTED!
     f_cyg_above = "43183203011870.9882660889040716324322002739"
@@ -762,14 +781,14 @@ def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_ma
         geo_pin=PIN_74,
         mode_overrides={72: {"m_a_eV": "6.5e-13", "f_pert_GeV": f_cyg_above, "bhsr_status": "EXCLUDED_95"}},
     )
-    r_ex = reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_ex, man_ex_sha, sol_ex, corr_ex)
-    assert r_ex["verdict"] == "BULK_73MOD_KKLT_CERTIFIED_LINK4_EXCLUDED"
+    r_ex = reduce_b8b_synthetic_control_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_ex, man_ex_sha, sol_ex, corr_ex)
+    assert r_ex["synthetic_control_verdict"] == "BULK_73MOD_KKLT_CERTIFIED_LINK4_EXCLUDED"
     assert r_ex["acyclic_manifest_audit"]["decisive_excluded_modes"] == [
         {"mode_id": 72, "exact_excluding_bhs": ["Cyg_X1_Cnsrv"]}
     ]
     _, _, sol_swapped, _ = _build_bundle(73, geo_pin=PIN_74)
     with pytest.raises(ValueError, match="Solution bytes SHA mismatch"):
-        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_ex, man_ex_sha, sol_swapped, corr_ex)
+        reduce_b8b_synthetic_control_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_ex, man_ex_sha, sol_swapped, corr_ex)
 
     # 3. #3666 / #3719 / #3760: flipping a corridor blob from SURVIVES_DAY0 to EXCLUDED under same manifest -> REJECTED!
     tampered_corr = dict(corr_b)
@@ -777,7 +796,7 @@ def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_ma
     cdoc_flip["status"] = "EXCLUDED"
     tampered_corr["short_range_gravity"] = _dump_canonical(cdoc_flip)
     with pytest.raises(ValueError, match="evidence SHA mismatch"):
-        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_b, man_sha, sol_b, tampered_corr)
+        reduce_b8b_synthetic_control_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_b, man_sha, sol_b, tampered_corr)
 
     # 4. #3719 duplicate status key in corridor blob -> rejected by strict JSON!
     dup_corr = dict(corr_b)
@@ -787,6 +806,180 @@ def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_ma
     man_dup_b = _dump_canonical(man_dup_doc)
     dup_corr["short_range_gravity"] = dup_blob
     with pytest.raises(ValueError, match="Duplicate JSON object key"):
-        reduce_b8b_from_acyclic_manifest(
+        reduce_b8b_synthetic_control_from_acyclic_manifest(
             _done_tasks(), _certified_bulk_gates(), man_dup_b, hashlib.sha256(man_dup_b).hexdigest(), sol_b, dup_corr
+        )
+
+
+def test_swift_helix_9100_production_trust_boundary_hardening() -> None:
+    """Comprehensive trust-boundary regression tests closing @swift-helix #9100."""
+    PIN_74 = (
+        "KS_74_4_04_CASE1_R11_782c8242",
+        "782c824266ef7fb4ba9aa436f6ea3c173172ed2c24586b38d4b9bc04cfda35fa",
+        "dP0",
+        "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb",
+    )
+    cand_id, fan_sha, s_type, src_sha = PIN_74
+    phys_blobs = {
+        "h1_calibration": (HERE / "results" / "h1_calibration.json").read_bytes(),
+        "h2_nullspace_and_farkas": (HERE / "results" / "h2_nullspace_and_farkas.json").read_bytes(),
+        "h3_kklt_hessian_and_obstruction": (HERE / "results" / "h3_kklt_hessian_and_obstruction.json").read_bytes(),
+    }
+    phys_shas = {k: hashlib.sha256(v).hexdigest() for k, v in phys_blobs.items()}
+
+    honest_base_gates = {
+        "h1_ckm94_pairing_calibration_pass": True,
+        "h2_ker_q_nullspace_control_pass": True,
+        "b8a_stretched_aligned_chamber_available": False,
+        "forward_73mod_diw_converged_and_x_gt_2": False,
+        "hessian_146x146_fd_verified_pos_def": False,
+        "b8c_alpha_prime_and_gv_control_certified": False,
+        "unconditional_73_zero_flux_and_torsion_verified": False,
+        "local_S_quiver_and_ds_uplift_verified": False,
+    }
+
+    def _make_phys_bundle(
+        *,
+        man_extra: dict[str, object] | None = None,
+        sol_extra: dict[str, object] | None = None,
+        modes: list[dict[str, object]] | None = None,
+        corridors: dict[str, dict[str, object]] | None = None,
+    ):
+        sol_doc: dict[str, object] = {
+            "schema": "b8b_physical_solution_v1",
+            "control_classification": PHYSICAL_VACUUM_CLASSIFICATION,
+            "fabricated_proxy_spectrum_used": False,
+            "candidate_id": cand_id,
+            "expected_bulk_modes": 73,
+            "mode_certificates": modes if modes is not None else [],
+        }
+        if sol_extra:
+            sol_doc.update(sol_extra)
+        sol_b = _dump_canonical(sol_doc)
+        sol_sha = hashlib.sha256(sol_b).hexdigest()
+
+        corr_b: dict[str, bytes] = {}
+        corr_shas: dict[str, str] = {}
+        for cid, cdoc in (corridors or {}).items():
+            c_full = dict(cdoc)
+            c_full.setdefault("solution_sha256", sol_sha)
+            b = _dump_canonical(c_full)
+            corr_b[cid] = b
+            corr_shas[cid] = hashlib.sha256(b).hexdigest()
+
+        man_doc: dict[str, object] = {
+            "schema": "b8b_acyclic_manifest_v1",
+            "control_classification": PHYSICAL_VACUUM_CLASSIFICATION,
+            "candidate_id": cand_id,
+            "h11": 74,
+            "expected_bulk_modes": 73,
+            "primal_fan_sha256": fan_sha,
+            "S_type": s_type,
+            "source_handoff_sha256": src_sha,
+            "expected_physical_evidence_sha256": phys_shas,
+            "solution_sha256": sol_sha,
+            "expected_corridor_evidence_sha256": corr_shas,
+        }
+        if man_extra:
+            man_doc.update(man_extra)
+        man_b = _dump_canonical(man_doc)
+        return man_b, hashlib.sha256(man_b).hexdigest(), sol_b, corr_b
+
+    # 1. Valid physical fail-closed B8b bundle passes production reducer cleanly with Gate 5 OPEN!
+    mb, msha, sb, cb = _make_phys_bundle()
+    r_phys = reduce_b8b_from_acyclic_manifest(
+        _done_tasks(), honest_base_gates, mb, msha, sb, cb, physical_evidence_blobs=phys_blobs
+    )
+    assert r_phys["control_only"] is False
+    assert r_phys["verdict"] == "OBSTRUCTED_NEUTRAL_RANK_OR_ALIGNMENT"
+    assert r_phys["gate_5_credit"] == "OPEN"
+
+    # 2. Anti-confusion in reverse: synthetic control entry point REJECTS PHYSICAL_VACUUM_CANDIDATE manifest!
+    with pytest.raises(ValueError, match="Synthetic control reducer requires manifest control_classification"):
+        reduce_b8b_synthetic_control_from_acyclic_manifest(_done_tasks(), honest_base_gates, mb, msha, sb, cb)
+
+    # 3. Production reducer does NOT accept allow_synthetic_expected_h11 keyword backdoor!
+    with pytest.raises(TypeError):
+        reduce_b8b_from_acyclic_manifest(  # type: ignore[call-arg]
+            _done_tasks(), honest_base_gates, mb, msha, sb, cb, physical_evidence_blobs=phys_blobs, allow_synthetic_expected_h11=74
+        )
+
+    # 4. Production reducer REJECTS missing physical_evidence_blobs & REJECTS spoofed base_physics_gates!
+    with pytest.raises(ValueError, match="digest-bound physical_evidence_blobs"):
+        reduce_b8b_from_acyclic_manifest(_done_tasks(), honest_base_gates, mb, msha, sb, cb)
+    with pytest.raises(ValueError, match="unproven base_physics_gates"):
+        reduce_b8b_from_acyclic_manifest(
+            _done_tasks(), _certified_bulk_gates(), mb, msha, sb, cb, physical_evidence_blobs=phys_blobs
+        )
+
+    # 5. Production reducer REJECTS banned schema token even if control_classification claims physical!
+    mb_syn_s, msha_syn_s, sb_syn_s, cb_syn_s = _make_phys_bundle(sol_extra={"schema": "b8b_synthetic_solution_v1"})
+    with pytest.raises(ValueError, match="banned non-physical token 'SYNTHETIC'"):
+        reduce_b8b_from_acyclic_manifest(
+            _done_tasks(), honest_base_gates, mb_syn_s, msha_syn_s, sb_syn_s, cb_syn_s, physical_evidence_blobs=phys_blobs
+        )
+
+    # 6. Production reducer REJECTS bare boolean scope_evidence without digest-bound physical certificate blob!
+    bare_mode = {
+        "mode_id": 0,
+        "m_a_eV": "1e-6",
+        "f_pert_GeV": "1e12",
+        "scope_verified": True,
+        "scope_evidence": _valid_scope_ev(),
+    }
+    mb_m, msha_m, sb_m, cb_m = _make_phys_bundle(modes=[bare_mode])
+    with pytest.raises(ValueError, match="missing valid 64-hex certificate_sha256"):
+        reduce_b8b_from_acyclic_manifest(
+            _done_tasks(), honest_base_gates, mb_m, msha_m, sb_m, cb_m, physical_evidence_blobs=phys_blobs
+        )
+
+    # 7. Production reducer REJECTS synthetic-tagged scope certificate blob!
+    bad_cert_blob = _dump_canonical(
+        {
+            "control_classification": SYNTHETIC_CONTROL_CLASSIFICATION,
+            "candidate_id": cand_id,
+            "mode_id": 0,
+            "provenance_commit_ref": "8b4b9b02",
+            **_valid_scope_ev(),
+        }
+    )
+    bad_cert_sha = hashlib.sha256(bad_cert_blob).hexdigest()
+    pinned_bad_mode = {
+        "mode_id": 0,
+        "m_a_eV": "1e-6",
+        "f_pert_GeV": "1e12",
+        "scope_verified": True,
+        "scope_evidence": {
+            **_valid_scope_ev(),
+            "certificate_sha256": bad_cert_sha,
+            "provenance_commit_ref": "8b4b9b02",
+        },
+    }
+    mb_sc, msha_sc, sb_sc, cb_sc = _make_phys_bundle(modes=[pinned_bad_mode])
+    with pytest.raises(ValueError, match="Production reducer rejected mode 0 scope certificate"):
+        reduce_b8b_from_acyclic_manifest(
+            _done_tasks(),
+            honest_base_gates,
+            mb_sc,
+            msha_sc,
+            sb_sc,
+            cb_sc,
+            physical_evidence_blobs=phys_blobs,
+            scope_certificate_blobs={bad_cert_sha: bad_cert_blob},
+        )
+
+    # 8. Production reducer REJECTS bare fixture corridor blob (missing owner_evidence_sha256 / corridor_owner_blobs)!
+    bare_corr = {
+        "short_range_gravity": {
+            "control_classification": PHYSICAL_VACUUM_CLASSIFICATION,
+            "corridor_id": "short_range_gravity",
+            "candidate_id": cand_id,
+            "verified": True,
+            "status": "SURVIVES_DAY0",
+        }
+    }
+    mb_c, msha_c, sb_c, cb_c = _make_phys_bundle(corridors=bare_corr)
+    with pytest.raises(ValueError, match="missing valid 64-hex owner_evidence_sha256"):
+        reduce_b8b_from_acyclic_manifest(
+            _done_tasks(), honest_base_gates, mb_c, msha_c, sb_c, cb_c, physical_evidence_blobs=phys_blobs
         )

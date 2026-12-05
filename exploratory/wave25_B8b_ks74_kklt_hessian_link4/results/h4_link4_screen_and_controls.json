@@ -8,8 +8,8 @@
     "classification": "PHYSICAL_VERDICT_FAIL_CLOSED",
     "fabricated_proxy_spectrum_used": false,
     "open_scope_not_closed_by_this_obstruction": [
-      "Non-ambient Noether-Lefschetz flux on KS_74_4_28 R69 D_96 (rank-13 {160,40,10} glue coset with -F^2 >= 2) paired with X-B6b w[2] (Re(tau)=10, g_s=0.119450, |W_0|=3.214e-4).",
-      "Full-rank (105/105, ker(q)=0, smooth K3 O7) KS_106_4_17 R19/R30 105-modulus Kahler/Hessian stabilization & same-sign Re(tau)!=0 racetracks.",
+      "Non-ambient Noether-Lefschetz flux on KS_74_4_28 R69 D_96 (rank-13 {160,40,10} glue coset with -F^2 >= 2) paired with X-B6b w[2] (c0_init=10, tau_re=10.000163, relative phase (s2-s1)Re(tau)=1/2, g_s=0.119450, |W_0|=3.214e-4).",
+      "Full-rank (105/105 on P2/dP0 rows R19/R30, ker(q)=0, smooth K3 O7; dP1/F0 rows remain 104/105) KS_106_4_17 105-modulus Kahler/Hessian stabilization & same-sign Re(tau)!=0 racetracks.",
       "Non-SUSY (D_I W != 0) or non-neutral / mobile-divisor instanton completions (noting chi > 0 => xi_BBHL < 0 obstructs standard LVS)."
     ],
     "physical_bulk_kklt_vacuum_available_on_74_4": false,
@@ -25,6 +25,7 @@
       "local_S_quiver_and_ds_uplift_verified": false,
       "unconditional_73_zero_flux_and_torsion_verified": false
     },
+    "production_acyclic_manifest_verdict_matches": true,
     "upstream_evidence_sha256": {
       "h1_calibration.json": "7f975c346ae9985074877be3133cf18d1098e05d331080fb78786ab54bb2ab96",
       "h2_nullspace_and_farkas.json": "156750eabb01ef248a40e99b93ca713fba287482d9bccf32179d3023991e9be3",
@@ -42,13 +43,19 @@
   "synthetic_pipeline_verification_controls": {
     "classification": "SYNTHETIC_PIPELINE_VERIFICATION_NOT_PHYSICAL_VACUUM",
     "code_pinned_upstream_geometry_registry_size": 21,
+    "control_only": true,
     "exact_h4_dynamical_controls": {
       "binomial_4330_4485_deriv_sq_exact": "10431",
       "chebyshev_4363_abs_bound_exact": "9/64",
       "isotropic_face_barrier_4616_4625_margin_exact": "33/1088",
+      "isotropic_radial_sphere_4936_4970_margin_exact": "1/32",
+      "nonzero_force_missing_ft_4951_5313_rejected": true,
+      "partial_ft_spec_4959_rejected": true,
       "positive_nonlinear_tube_certified": true,
       "saxion_kkt_3698_pass": true,
       "signed_radial_schur_4668_margin_exact": "135/3184",
+      "singular_psd_out_of_range_4693_4992_rejected": true,
+      "singular_psd_schur_4679_4992_margin_exact": "19/3960",
       "voxel_4478_linearized_flag_separated": true,
       "voxel_4478_nonlinear_escape_rejected": true
     },
@@ -59,11 +66,20 @@
       "quench_below_Q": "WITHIN_SCREEN",
       "quench_exact_Q": "WITHIN_SCREEN"
     },
-    "ks106_104mod_truncation_error": "Manifest h11 (105) disagrees with pinned upstream geometry h11 (106) for 'KS_106_4_17_CASE1_P2_R19_ef94b3dd'",
-    "ks106_104mod_truncation_rejected": true,
-    "ks106_105mod_survives_day0_verdict": "FULL_C1_C2_LINK4_SURVIVES_DAY0",
-    "r11_73mod_single_mode_exclusion_veto_verdict": "BULK_73MOD_KKLT_CERTIFIED_LINK4_EXCLUDED",
-    "r11_73mod_survives_day0_verdict": "FULL_C1_C2_LINK4_SURVIVES_DAY0"
+    "ks106_104mod_header_spoof_truncation_error": "Manifest h11 (105) disagrees with pinned upstream geometry h11 (106) for 'KS_106_4_17_CASE1_P2_R19_ef94b3dd'",
+    "ks106_104mod_header_spoof_truncation_rejected": true,
+    "ks106_104of105_row_incomplete_ledger_held_open_9143": true,
+    "ks106_104of105_row_incomplete_ledger_verdict": "BULK_73MOD_KKLT_CERTIFIED_CONDITIONAL_OPEN",
+    "ks106_105mod_synthetic_survives_day0_verdict": "FULL_C1_C2_LINK4_SURVIVES_DAY0",
+    "production_trust_boundary_controls_9100": {
+      "production_accepts_physical_fail_closed_manifest": true,
+      "production_rejects_spoofed_base_physics_gates": true,
+      "production_rejects_synthetic_105mod_bundle": true,
+      "production_rejects_synthetic_73mod_bundle": true
+    },
+    "production_verdict_claimed": false,
+    "r11_73mod_synthetic_single_mode_exclusion_veto_verdict": "BULK_73MOD_KKLT_CERTIFIED_LINK4_EXCLUDED",
+    "r11_73mod_synthetic_survives_day0_verdict": "FULL_C1_C2_LINK4_SURVIVES_DAY0"
   },
   "task_id": "H4"
 }
