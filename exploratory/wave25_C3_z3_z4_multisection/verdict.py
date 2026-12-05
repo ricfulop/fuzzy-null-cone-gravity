@@ -52,12 +52,28 @@ def z3_charge_ledger(charges: dict[str, int]) -> dict[str, int]:
     }
 
 
+def z3_anomaly_ledger(charges: dict[str, int], right_handed_neutrino_charge: int) -> dict[str, int]:
+    """Recompute the audited SU(5)^2 and gravitational Z3 residues for three families."""
+    q10 = charges["10_matter"]
+    q5m = charges["5bar_matter"]
+    qhu = charges["5_Hu"]
+    qhd = charges["5bar_Hd"]
+    matter_gravity = 3 * (10 * q10 + 5 * q5m) + 5 * qhu + 5 * qhd
+    return {
+        "su5_squared_z3_mod3": (3 * (3 * q10 + q5m) + qhu + qhd) % 3,
+        "gravity_squared_z3_no_rhns_mod3": matter_gravity % 3,
+        "gravity_squared_z3_three_rhns_mod3": (matter_gravity + 3 * right_handed_neutrino_charge) % 3,
+    }
+
+
 def derive_z3_witnesses(gate: dict[str, Any]) -> list[dict[str, Any]]:
     source = gate["z3_strict_tier_a_cross_audit"]
     results = []
     for witness in source["witnesses"]:
         charges = witness["charges_mod3"]
         operators = z3_charge_ledger(charges)
+        anomaly_residues = z3_anomaly_ledger(charges, witness["right_handed_neutrino_charge_mod3"])
+        anomaly_free = all(residue == 0 for residue in anomaly_residues.values())
         operator_pass = (
             all(operators[k] == 0 for k in (
                 "up_yukawa_10_10_5Hu",
@@ -78,9 +94,11 @@ def derive_z3_witnesses(gate: dict[str, Any]) -> list[dict[str, Any]]:
             "name": witness["name"],
             "charges_mod3": charges,
             "operator_charge_mod3": operators,
+            "anomaly_residues_mod3": anomaly_residues,
             "right_handed_neutrino_charge_mod3": witness["right_handed_neutrino_charge_mod3"],
             "dirac_neutrino_allowed": dirac_nu,
-            "anomaly_free_in_cross_audit": witness["anomaly_free_in_cross_audit"],
+            "anomaly_free_in_cross_audit": anomaly_free,
+            "cross_audit_anomaly_flag_matches_recomputation": witness.get("anomaly_free_in_cross_audit") is anomaly_free,
             "strict_tier_a_operator_gate_pass": operator_pass,
         })
     return results

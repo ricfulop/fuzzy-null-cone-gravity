@@ -37,6 +37,8 @@ This distinction is consistent with the binding project errata: an abstract disc
 
 The X-C3 exact charge scan found two anomaly-free SU(5)×Z3 witnesses. Their Yukawa and bare-μ residues vanish, both dimension-four RPV residues are nonzero, and a right-handed-neutrino charge allows a Dirac neutrino coupling. The `QQQL` dimension-five operator remains allowed in both SU(5) witnesses, so this is not a proton-lifetime pass.
 
+Following the X25-C3 reducer review, `verdict.py` now derives the anomaly residues from each charge tuple for three families rather than trusting the gate's stored audit boolean. It evaluates `A_SU(5)^2-Z3 = 3(3q10+q5bar)+qHu+qHd`, `A_grav^2-Z3 = 3(10q10+5q5bar)+5qHu+5qHd` without right-handed neutrinos, and the latter plus `3qN` with three right-handed neutrinos, all modulo 3. Both witnesses give `(0,0,0)`; the stored audit flag is emitted only as a comparison against the recomputation.
+
 | Witness | `(10_M, 5bar_M, 5_Hu, 5bar_Hd)` mod 3 | Up / down / μ | Dim-4 residues | `QQQL` | `q_N` for Dirac ν |
 |---|---|---|---|---|---:|
 | Z3-A | `(1,0,1,2)` | `(0,0,0)` | `(1,1)` forbidden | 0 allowed | 2 |
