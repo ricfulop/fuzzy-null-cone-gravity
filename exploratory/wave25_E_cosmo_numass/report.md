@@ -472,3 +472,29 @@ design_gate_v2_9.json is frozen before any v2.9 code (status FROZEN_BEFORE_V2_9_
 - Decisions list: D15 to D52 carried, and D53 to D56 appended (D53 to D55 are the lane decisions after the v2.8 freeze).
 
 The reproduce step (T1 to T34, M1 to M48, handoff by reference, exact decimal strings) is the next lane step. No tracked launch: Director hold #1323/#1583 stands.
+
+## Reproduce step, slice 1 (E-cosmo D57)
+
+Slice 1 is exploratory/wave25_E_cosmo_numass/reproduce_v2.py (standard library only; importing it writes nothing; running it writes results/reproduce_v2_slice1.json). test_e_cosmo_v2.py has 46 tests and test_e_cosmo.py keeps its 22. Both pass under -W error with 0 skipped (68 in total).
+
+Pins and reading: design_gate_v2_8.json (sha256 befaacb7...6d27) and design_gate_v2_9.json (sha256 b0451d7e...0730) are checked before parsing. Numbers are read as Decimal, NaN, infinities and duplicate keys are rejected, and the text must be ASCII. Rule E is Fraction arithmetic and refuses any non-Fraction argument, so no binary64 value reaches a verdict.
+
+Results (python3 reproduce_v2.py):
+
+- Rule B: the NuFIT 6.0 constants, which rules.box_range quotes, and the best-fit splittings, which rules.sum_only_floors quotes, reproduce the radicands and splittings of all nine references (PASS).
+- T31 (NO 0.0225 probes): each pair of probes is one 41-place step apart and lies strictly around its edge by Rule E. No interval endpoint equals a bracket (PASS). The handoff by reference stays pending.
+- T32 and T33 (six v2.8 and three v2.9 edges): each edge is irrational (its radicands are not both rational squares), and its 41-place bracket is certified by Rule E alone. The gate's decimal or F60 value sits at a bracket end. The edge label, the in-box neighbour label and the outside label match the gate (PASS). Edge labels: S_min(NO, 0.0225) and S_min(IO, 0.0225) SURVIVES_OSC_LCDM; S_max(NO, 0.0225) and S_max(NO, 0.022) UNRESOLVED_CONVENTION; S_max(IO, 0.0225) SURVIVES_OSC_LCDM; the two box floors MARGINAL_OSC; the two central floors SURVIVES_OSC_LCDM.
+- Points: rules 1 to 8 reproduce every label of the 30 box fixtures and the 14 subregion probes, including the two 3x guard raises (PASS).
+- T34 footprint: the footprint is exactly the nine named references (PASS). The crossings are the ten step (ii) intervals I05, I11, I12, I14, I19, I21, I24, I27, I30 and I43. IO S_min(0.0225) is the only footprint edge with no crossing. Its near-ties are B05 (2.7455e-25 eV below it) and B06 (7.2545e-25 eV above it), checked in decimal arithmetic.
+- Mutants: M43, M44 and M45 are caught by T34 alone, and M46, M47 and M48 by T33 alone, as the gate names them.
+
+Findings (no verdict changes):
+
+1. The printed gap bound in T34 does not hold. T34 says the non-footprint edges are at least 1.6305e-4 eV from every fixture sum in their group. The closest is S_max(NO, 0.0231) to box fixture B12 (lightest 0.0231), at 1.63049977e-4 eV, which is 2.3e-11 eV short. The check is reported as a claim (T34_gap_claim) and is not a kill check. v2.9 is pinned and is not edited.
+2. Candidate count. T34 counts 30 candidate (ordering, corner, lightest) edges. This enumeration gives 31: the 24 decision edges of box_edges_decimal (S_max at lightest 0 excluded), the two central floors, the pair at 0.0231, the pair at 0.022500...03 (guard controls I33, I35, I42) and S_max at 0.022500...04 (the hull end of joint I42). I have not reproduced 30. The footprint is the same either way, since the extra edges have no crossing and no fixture sum within 1e-12 eV.
+3. Table coverage. box_edges_decimal does not list NO lightest 0.0231, 0.022500...03 or 0.022500...04, although non-raising fixtures use them.
+4. Wording. T34's phrase "IO S_min(0.0225) is the only near-tie" is read as "the only footprint edge with no crossing". B01 to B04, B17 to B30 and the probes also lie within 1e-12 eV of other footprint edges.
+
+Open in slice 1 (later slices): interval rules (T17, T24, T25), the joint rule (T28), flags (T14), sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition replay, the T32 and T33 pair counts (218 and 232), the labels of the 29 rows, and the handoff by reference (T31). The reproduce step is not complete, so AMD-09 should not treat reproduce_v2.py as the complete step.
+
+Commands from this folder: PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -p no:cacheprovider -W error -v test_e_cosmo_v2.py (and test_e_cosmo.py); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

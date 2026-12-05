@@ -1,0 +1,718 @@
+{
+  "checks": {
+    "T31": "PASS",
+    "T32": "PASS",
+    "T33": "PASS",
+    "T34": "PASS",
+    "T34_gap_claim": "FAIL",
+    "constants": "PASS",
+    "points": "PASS",
+    "rule_b": "PASS"
+  },
+  "claims": {
+    "T34_printed_gap_bound": {
+      "edge": "S_max(NO, 0.0231)",
+      "exact_minimum_gap_eV": "0.000163049977",
+      "holds": false,
+      "nearest_fixture": "B12",
+      "non_footprint_edges_with_fixtures": 19,
+      "printed_bound_eV": "1.6305e-4"
+    }
+  },
+  "counts": {
+    "candidate_edges": 31,
+    "footprint": [
+      "IO box3 floor",
+      "IO central floor",
+      "NO box3 floor",
+      "NO central floor",
+      "S_max(IO, 0.0225)",
+      "S_max(NO, 0.022)",
+      "S_max(NO, 0.0225)",
+      "S_min(IO, 0.0225)",
+      "S_min(NO, 0.0225)"
+    ],
+    "point_expectations": 44,
+    "references": 9
+  },
+  "decision": "D57",
+  "edges": [
+    {
+      "bracket_41_hi_eV": "0.05782622891518042194946451900084384241393",
+      "bracket_41_lo_eV": "0.05782622891518042194946451900084384241392",
+      "corner": "min",
+      "crossing_intervals": [
+        "I14",
+        "I21"
+      ],
+      "edge_label": "MARGINAL_OSC",
+      "footprint": true,
+      "in_box_label": "MARGINAL_OSC",
+      "lightest_eV": "0",
+      "name": "NO box3 floor",
+      "near_fixtures": [
+        "B17",
+        "B18",
+        "B27",
+        "I20",
+        "I21",
+        "I22"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.0000692",
+        "0.002451"
+      ],
+      "tag": "T32"
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.005",
+      "name": "S_min(NO, 0.005)",
+      "near_fixtures": [],
+      "nearest_fixture": "R10",
+      "nearest_fixture_sum_gap_eV": "0.000534910335",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0000942",
+        "0.002476"
+      ]
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.005",
+      "name": "S_max(NO, 0.005)",
+      "near_fixtures": [],
+      "nearest_fixture": "R10",
+      "nearest_fixture_sum_gap_eV": "0.001290923367",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0001055",
+        "0.002603"
+      ]
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.02",
+      "name": "S_min(NO, 0.020)",
+      "near_fixtures": [],
+      "nearest_fixture": "I04",
+      "nearest_fixture_sum_gap_eV": "0.003944218797",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0004692",
+        "0.002851"
+      ]
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.02",
+      "name": "S_max(NO, 0.020)",
+      "near_fixtures": [],
+      "nearest_fixture": "I04",
+      "nearest_fixture_sum_gap_eV": "0.002508635185",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0004805",
+        "0.002978"
+      ]
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.021",
+      "name": "S_min(NO, 0.021)",
+      "near_fixtures": [],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0005102",
+        "0.002892"
+      ]
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.021",
+      "name": "S_max(NO, 0.021)",
+      "near_fixtures": [],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0005215",
+        "0.003019"
+      ]
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.022",
+      "name": "S_min(NO, 0.022)",
+      "near_fixtures": [],
+      "nearest_fixture": "I05",
+      "nearest_fixture_sum_gap_eV": "0.000304155637",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0005532",
+        "0.002935"
+      ]
+    },
+    {
+      "bracket_41_hi_eV": "0.10109455007006113415229860384593750575125",
+      "bracket_41_lo_eV": "0.10109455007006113415229860384593750575124",
+      "corner": "max",
+      "crossing_intervals": [
+        "I05"
+      ],
+      "edge_label": "UNRESOLVED_CONVENTION",
+      "footprint": true,
+      "in_box_label": "UNRESOLVED_CONVENTION",
+      "lightest_eV": "0.022",
+      "name": "S_max(NO, 0.022)",
+      "near_fixtures": [],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.0005645",
+        "0.003062"
+      ],
+      "tag": "T33"
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0222",
+      "name": "S_min(NO, 0.0222)",
+      "near_fixtures": [],
+      "nearest_fixture": "R06",
+      "nearest_fixture_sum_gap_eV": "0.000835451758",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.00056204",
+        "0.00294384"
+      ]
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0222",
+      "name": "S_max(NO, 0.0222)",
+      "near_fixtures": [],
+      "nearest_fixture": "R06",
+      "nearest_fixture_sum_gap_eV": "0.000559679586",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.00057334",
+        "0.00307084"
+      ]
+    },
+    {
+      "bracket_41_hi_eV": "0.1008691420896633098730462986203873391757",
+      "bracket_41_lo_eV": "0.10086914208966330987304629862038733917569",
+      "corner": "min",
+      "crossing_intervals": [
+        "I12",
+        "I19",
+        "I43"
+      ],
+      "edge_label": "SURVIVES_OSC_LCDM",
+      "footprint": true,
+      "in_box_label": "SURVIVES_OSC_LCDM",
+      "lightest_eV": "0.0225",
+      "name": "S_min(NO, 0.0225)",
+      "near_fixtures": [
+        "B01",
+        "B02",
+        "I19.p2",
+        "I19.p3",
+        "I43.p2",
+        "I43.p3"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.00057545",
+        "0.00295725"
+      ],
+      "tag": "T32"
+    },
+    {
+      "bracket_41_hi_eV": "0.10225894737214260193995442347856075932399",
+      "bracket_41_lo_eV": "0.10225894737214260193995442347856075932398",
+      "corner": "max",
+      "crossing_intervals": [
+        "I43"
+      ],
+      "edge_label": "UNRESOLVED_CONVENTION",
+      "footprint": true,
+      "in_box_label": "UNRESOLVED_CONVENTION",
+      "lightest_eV": "0.0225",
+      "name": "S_max(NO, 0.0225)",
+      "near_fixtures": [
+        "B03",
+        "B04",
+        "I43.p8",
+        "I43.p9"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.00058675",
+        "0.00308425"
+      ],
+      "tag": "T32"
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.023",
+      "name": "S_min(NO, 0.023)",
+      "near_fixtures": [],
+      "nearest_fixture": "B11",
+      "nearest_fixture_sum_gap_eV": "0.000952496261",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0005982",
+        "0.00298"
+      ]
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.023",
+      "name": "S_max(NO, 0.023)",
+      "near_fixtures": [],
+      "nearest_fixture": "B11",
+      "nearest_fixture_sum_gap_eV": "0.000428523829",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0006095",
+        "0.003107"
+      ]
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.024",
+      "name": "S_min(NO, 0.024)",
+      "near_fixtures": [],
+      "nearest_fixture": "R11",
+      "nearest_fixture_sum_gap_eV": "0.000181033797",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0006452",
+        "0.003027"
+      ]
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.024",
+      "name": "S_max(NO, 0.024)",
+      "near_fixtures": [],
+      "nearest_fixture": "R11",
+      "nearest_fixture_sum_gap_eV": "0.001182740279",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0006565",
+        "0.003154"
+      ]
+    },
+    {
+      "bracket_41_hi_eV": "0.09758237272825771894708531663029085936655",
+      "bracket_41_lo_eV": "0.09758237272825771894708531663029085936654",
+      "corner": "min",
+      "crossing_intervals": [
+        "I27"
+      ],
+      "edge_label": "MARGINAL_OSC",
+      "footprint": true,
+      "in_box_label": "MARGINAL_OSC",
+      "lightest_eV": "0",
+      "name": "IO box3 floor",
+      "near_fixtures": [
+        "B21",
+        "B22",
+        "B29",
+        "I26",
+        "I27",
+        "I28"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "IO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.002421",
+        "0.0023405"
+      ],
+      "tag": "T32"
+    },
+    {
+      "bracket_41_hi_eV": "0.12995900992914688563471527454828623050805",
+      "bracket_41_lo_eV": "0.12995900992914688563471527454828623050804",
+      "corner": "min",
+      "crossing_intervals": [],
+      "edge_label": "SURVIVES_OSC_LCDM",
+      "footprint": true,
+      "in_box_label": "SURVIVES_OSC_LCDM",
+      "lightest_eV": "0.0225",
+      "name": "S_min(IO, 0.0225)",
+      "near_fixtures": [
+        "B05",
+        "B06"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "IO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.00292725",
+        "0.00284675"
+      ],
+      "tag": "T33"
+    },
+    {
+      "bracket_41_hi_eV": "0.13238268015977133671650829569276814529923",
+      "bracket_41_lo_eV": "0.13238268015977133671650829569276814529922",
+      "corner": "max",
+      "crossing_intervals": [
+        "I11"
+      ],
+      "edge_label": "SURVIVES_OSC_LCDM",
+      "footprint": true,
+      "in_box_label": "SURVIVES_OSC_LCDM",
+      "lightest_eV": "0.0225",
+      "name": "S_max(IO, 0.0225)",
+      "near_fixtures": [],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "IO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.00305325",
+        "0.00298405"
+      ],
+      "tag": "T33"
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.024",
+      "name": "S_min(IO, 0.024)",
+      "near_fixtures": [],
+      "nearest_fixture": "B13",
+      "nearest_fixture_sum_gap_eV": "0.000250507796",
+      "ordering": "IO",
+      "radicands_with_x2": [
+        "0.002997",
+        "0.0029165"
+      ]
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.024",
+      "name": "S_max(IO, 0.024)",
+      "near_fixtures": [],
+      "nearest_fixture": "B13",
+      "nearest_fixture_sum_gap_eV": "0.002145005991",
+      "ordering": "IO",
+      "radicands_with_x2": [
+        "0.003123",
+        "0.0030538"
+      ]
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0241",
+      "name": "S_min(IO, 0.0241)",
+      "near_fixtures": [],
+      "nearest_fixture": "R22",
+      "nearest_fixture_sum_gap_eV": "0.001062079473",
+      "ordering": "IO",
+      "radicands_with_x2": [
+        "0.00300181",
+        "0.00292131"
+      ]
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0241",
+      "name": "S_max(IO, 0.0241)",
+      "near_fixtures": [],
+      "nearest_fixture": "R22",
+      "nearest_fixture_sum_gap_eV": "0.001331528622",
+      "ordering": "IO",
+      "radicands_with_x2": [
+        "0.00312781",
+        "0.00305861"
+      ]
+    },
+    {
+      "bracket_41_hi_eV": "0.05878431004734465005886877119732399109608",
+      "bracket_41_lo_eV": "0.05878431004734465005886877119732399109607",
+      "corner": "best",
+      "crossing_intervals": [
+        "I14",
+        "I24"
+      ],
+      "edge_label": "SURVIVES_OSC_LCDM",
+      "footprint": true,
+      "in_box_label": "SURVIVES_OSC_LCDM",
+      "lightest_eV": "0",
+      "name": "NO central floor",
+      "near_fixtures": [
+        "B19",
+        "B20",
+        "B28",
+        "I23",
+        "I24",
+        "I25"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "outside_label": "MARGINAL_OSC",
+      "radicands_with_x2": [
+        "0.0000749",
+        "0.002513"
+      ],
+      "tag": "T32"
+    },
+    {
+      "bracket_41_hi_eV": "0.09892232664659654478435371453273286720467",
+      "bracket_41_lo_eV": "0.09892232664659654478435371453273286720466",
+      "corner": "best",
+      "crossing_intervals": [
+        "I30"
+      ],
+      "edge_label": "SURVIVES_OSC_LCDM",
+      "footprint": true,
+      "in_box_label": "SURVIVES_OSC_LCDM",
+      "lightest_eV": "0",
+      "name": "IO central floor",
+      "near_fixtures": [
+        "B23",
+        "B24",
+        "B30",
+        "I29",
+        "I30",
+        "I31"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "IO",
+      "outside_label": "MARGINAL_OSC",
+      "radicands_with_x2": [
+        "0.002484",
+        "0.0024091"
+      ],
+      "tag": "T32"
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0231",
+      "name": "S_min(NO, 0.0231)",
+      "near_fixtures": [],
+      "nearest_fixture": "B12",
+      "nearest_fixture_sum_gap_eV": "0.001216226417",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.00060281",
+        "0.00298461"
+      ]
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0231",
+      "name": "S_max(NO, 0.0231)",
+      "near_fixtures": [],
+      "nearest_fixture": "B12",
+      "nearest_fixture_sum_gap_eV": "0.000163049977",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.00061411",
+        "0.00311161"
+      ]
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.022500000000000000000000000003",
+      "name": "S_min(NO, 0.022500000000000000000000000003)",
+      "near_fixtures": [],
+      "nearest_fixture": "B26",
+      "nearest_fixture_sum_gap_eV": "0.033369142090",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.000575450000000000000000000000135000000000000000000000000009",
+        "0.002957250000000000000000000000135000000000000000000000000009"
+      ]
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.022500000000000000000000000003",
+      "name": "S_max(NO, 0.022500000000000000000000000003)",
+      "near_fixtures": [],
+      "nearest_fixture": "B26",
+      "nearest_fixture_sum_gap_eV": "0.034758947372",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.000586750000000000000000000000135000000000000000000000000009",
+        "0.003084250000000000000000000000135000000000000000000000000009"
+      ]
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.022500000000000000000000000004",
+      "name": "S_max(NO, 0.022500000000000000000000000004)",
+      "near_fixtures": [],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.000586750000000000000000000000180000000000000000000000000016",
+        "0.003084250000000000000000000000180000000000000000000000000016"
+      ]
+    }
+  ],
+  "failures": {
+    "T34_gap_claim": [
+      "S_max(NO, 0.0231): nearest fixture B12 is 0.000163049977 eV away, below the printed 1.6305e-4"
+    ]
+  },
+  "gate": "wave25_E_cosmo_numass_reproduce_slice1",
+  "mutants": {
+    "M43": {
+      "as_expected": true,
+      "expected": [
+        "T34"
+      ],
+      "kills": [
+        "T34"
+      ]
+    },
+    "M44": {
+      "as_expected": true,
+      "expected": [
+        "T34"
+      ],
+      "kills": [
+        "T34"
+      ]
+    },
+    "M45": {
+      "as_expected": true,
+      "expected": [
+        "T34"
+      ],
+      "kills": [
+        "T34"
+      ]
+    },
+    "M46": {
+      "as_expected": true,
+      "expected": [
+        "T33"
+      ],
+      "kills": [
+        "T33"
+      ]
+    },
+    "M47": {
+      "as_expected": true,
+      "expected": [
+        "T33"
+      ],
+      "kills": [
+        "T33"
+      ]
+    },
+    "M48": {
+      "as_expected": true,
+      "expected": [
+        "T33"
+      ],
+      "kills": [
+        "T33"
+      ]
+    }
+  },
+  "open_in_slice_1": [
+    "T17",
+    "T24",
+    "T25",
+    "T28",
+    "T14",
+    "T21",
+    "T22",
+    "M1-M42",
+    "D53 partition replay",
+    "T32/T33 pair counts (218, 232)",
+    "handoff by reference (T31, pending)"
+  ],
+  "pins": {
+    "design_gate_v2_8.json": "befaacb76bb10dc9447afd39eb4b95f696d9d2ae6241f85c35604986b3556d27",
+    "design_gate_v2_9.json": "b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730"
+  },
+  "table_coverage": {
+    "used_by_non_raising_fixtures_not_in_box_edges_decimal": [
+      [
+        "NO",
+        "0.022500000000000000000000000003"
+      ],
+      [
+        "NO",
+        "0.022500000000000000000000000004"
+      ],
+      [
+        "NO",
+        "0.0231"
+      ]
+    ]
+  }
+}
