@@ -1,0 +1,134 @@
+{
+  "schema_version": "wave25-d3-v1",
+  "lane": "D3",
+  "title": "Link 2 Massless 10D Euclidean IKKT Norm-Regulated Holomorphic Gradient Flow Preflight (N=2,3,4)",
+  "core_link": 2,
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "scope": "Finite-N massless 10D Euclidean SU(N) IKKT (N=2,3,4) norm-regulated nonlinear holomorphic gradient flow (generalized Lefschetz thimble) with exact tangent Jacobian det J_T. Strictly no Complex Langevin, no linear contours, no polarized Omega->0 emergence claim. Errata 1-67 govern.",
+  "method_guardrails": {
+    "complex_langevin_allowed": false,
+    "linear_contour_allowed": false,
+    "polarized_omega_to_zero_allowed": false,
+    "remote_spend_usd": 0.0,
+    "max_threads_blas": 2,
+    "max_threads_accelerate": 1,
+    "max_load1": 24.0
+  },
+  "conventions": {
+    "coordinates": "Z_I = sum_{a=0}^{d-1} z_{I,a} T_a in sl(N, C), d = N^2 - 1, D = 10*d, Tr(T_a T_b) = delta_{ab}, [T_a, T_b] = i f_{abc} T_c with real totally antisymmetric f_{abc}.",
+    "boson_action": "S_B(z) = -1/4 sum_{I,J} Tr([Z_I, Z_J]^2) = +1/4 sum_{I,J,c} C_{IJ,c}(z)^2, holomorphic quartic polynomial in z.",
+    "fermion_matrix": "M_{alpha a, beta b}(z) = -sum_{I=0}^9 gammaBar^I_{alpha beta} Tr(T_a [Z_I, T_b]), size 16d x 16d, complex skew-symmetric and holomorphic in z; Komatsu et al. (2411.18678 App. A) Weyl basis with gammaBar^10 = i I_16.",
+    "full_action": "S_full(z) = S_B(z) - log Pf M(z); phase normalized to unit reference at irreducible SU(2) spin-(N-1)/2 triplet on axes I=0,1,2.",
+    "ward_targets": {
+      "2": 54.0,
+      "3": 144.0,
+      "4": 270.0,
+      "5": 432.0,
+      "6": 630.0
+    },
+    "flow_equation": "dz/dt = alpha(z) * conj(G(z)), alpha(z) = (1 + ||G(z)||_2^2 / g0^2)^(-1/2), g0 = 20.0, integrated via 4-stage RK4 alongside exact tangent Jacobian dJ/dt = alpha * conj(H(z) J) - (alpha^3 / g0^2) * conj(G(z)) outer Re((H(z)^T conj(G(z)))^T J), J(0) = I_D.",
+    "effective_action_and_phase": "S_eff(x; T) = Re S_full(phi_T(x)) - log|det J_T(x)|; residual phase w_T(x) = (det J_T(x)/|det J_T(x)|) * (Pf M(phi_T(x))/(|Pf M(phi_T(x))| * phase0)) * exp(-i Im S_B(phi_T(x))).",
+    "d4_quadrupole_reference": "Export nickel #56 four additive complex sums (D, U_+, U_-, M) on real-Hermitian T=0 reference blocks only (never mislabeled as flowed D4 physics)."
+  },
+  "flow_parameters": {
+    "g0": 20.0,
+    "rk_steps_nominal": 4,
+    "rk_steps_refine": 8
+  },
+  "kernel_checks": {
+    "seed": 25301,
+    "configs_per_N": 3,
+    "N_list": [2, 3, 4],
+    "fd_eps": 1e-6,
+    "flow_T_check": 0.015,
+    "tol": {
+      "boson_abs": 1e-11,
+      "logabs_abs": 1e-10,
+      "phase_abs": 1e-10,
+      "grad_rel": 1e-10,
+      "hessian_sym_abs": 1e-11,
+      "hessian_fd_rel": 2e-5,
+      "jacobian_fd_rel": 5e-6,
+      "logdet_fd_abs": 5e-6,
+      "im_drift_max": 1e-4,
+      "rk_convergence_min_ratio": 8.0,
+      "negative_wrong_conj_im_drift_min": 1e-3,
+      "negative_drop_gamma10_phase_diff_min": 1e-4
+    }
+  },
+  "stages": {
+    "su2_control": {
+      "N": 2,
+      "seed": 25321,
+      "T_ladder": [0.0, 0.015, 0.035, 0.070],
+      "warmup": 200,
+      "sweeps": 1000,
+      "hmc_h": 0.08,
+      "hmc_steps_range": [7, 13],
+      "rwm_sigma": 0.09,
+      "radial_refresh_every": 8,
+      "ward_z_max": 3.5,
+      "min_swap_accept": 0.20,
+      "min_abs_logdet_shift_Tmax": 0.25,
+      "min_blocks": 8,
+      "max_im_drift": 1e-3
+    },
+    "su3_flow": {
+      "N": 3,
+      "starts": {
+        "spread": {"seed": 25331, "init": "spread"},
+        "commuting": {"seed": 25332, "init": "near_commuting"}
+      },
+      "T_ladder": [0.0, 0.005, 0.012, 0.022],
+      "warmup": 120,
+      "sweeps": 480,
+      "hmc_h": 0.065,
+      "hmc_steps_range": [7, 13],
+      "rwm_sigma": 0.055,
+      "radial_refresh_every": 8,
+      "t0_ref_sweeps": 1600,
+      "t0_ref_warmup": 200,
+      "ward_z_max": 3.5,
+      "start_z_max": 3.5,
+      "min_swap_accept": 0.15,
+      "min_blocks": 8,
+      "max_im_drift_median": 5e-4,
+      "max_bad_trajectory_frac": 0.05,
+      "bad_im_drift_cutoff": 5e-2,
+      "min_sv_cutoff": 1e-6,
+      "d4_p_grid": [0.0, 0.5, 1.0, 1.5, 2.0]
+    },
+    "su4_bench": {
+      "N": 4,
+      "seed": 25341,
+      "hmc_warmup": 120,
+      "hmc_sweeps": 360,
+      "hmc_h": 0.055,
+      "hmc_steps_range": [7, 13],
+      "radial_refresh_every": 8,
+      "flow_sample_count": 24,
+      "T_list": [0.004, 0.010],
+      "dgx_spark_fp64_speedup_conservative": 15.0,
+      "dgx_spark_feasibility_sec_per_sample_max": 5.0
+    }
+  },
+  "promotion_thresholds": {
+    "phase_gain_sigma_min": 3.0,
+    "min_jacobian_phase_abs": 0.50,
+    "min_efficiency_ratio_for_go": 0.50,
+    "phase_degradation_sigma_stop": 3.0
+  },
+  "budget_cpu_seconds": {
+    "hard_cap": 3600,
+    "kernel_cap": 300,
+    "su2_cap": 600,
+    "su3_cap": 2100,
+    "su4_cap": 600
+  },
+  "verdict_classes": [
+    "HF-GO",
+    "HF-HOLD",
+    "HF-STOP",
+    "HF-INCOMPLETE"
+  ]
+}
