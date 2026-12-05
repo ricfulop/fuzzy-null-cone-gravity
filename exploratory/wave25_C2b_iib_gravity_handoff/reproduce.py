@@ -67,12 +67,18 @@ def _template(reason):
     return {"verdict": "TEMPLATE_CHECK_REQUIRED", "reason": reason, "lambda_um": None}
 
 
+def _invalid(reason):
+    return {"verdict": "INVALID", "reason": reason, "lambda_um": None}
+
+
 def classify(candidate, gate=None):
     gate = gate or read_json(GATE_PATH)
     if not isinstance(candidate, dict):
         raise ValueError("candidate must be a JSON object")
-    if candidate.get("schema_version") != 1:
-        return _template("unsupported or missing candidate schema version")
+    if type(candidate.get("schema_version")) is not int or candidate["schema_version"] != 1:
+        return _invalid("schema_version must be integer 1")
+    if not _nonempty_text(candidate, "candidate_id"):
+        return _invalid("candidate_id must be a nonempty string")
 
     required = set(gate["required_candidate_fields"])
     missing = sorted(required - set(candidate))
@@ -129,12 +135,36 @@ def classify(candidate, gate=None):
     omitted = candidate["omitted_mode_bound"]
     if (
         not isinstance(omitted, dict)
-        or set(omitted) != {"status", "max_abs_alpha", "evidence_id"}
-        or omitted.get("status") != "none_in_test_window"
+        or set(omitted) != {"status", "max_abs_alpha", "evidence_id", "coverage"}
+        or omitted.get("status") != "none_in_measured_response"
         or _decimal(omitted.get("max_abs_alpha"), "max_abs_alpha") != 0
         or not _nonempty_text(omitted, "evidence_id")
     ):
         return _template("omitted-mode contribution is unresolved")
+    coverage = omitted["coverage"]
+    coverage_fields = {"torque_channels", "fitted_separations_um", "fitted_yukawa_range_um", "response_fit_id"}
+    if not isinstance(coverage, dict) or set(coverage) != coverage_fields:
+        return _template("omitted-mode evidence lacks apparatus coverage")
+    channels = coverage["torque_channels"]
+    if (
+        not isinstance(channels, list)
+        or not channels
+        or any(not isinstance(channel, str) or not channel.strip() for channel in channels)
+        or len(set(channels)) != len(channels)
+        or not _nonempty_text(coverage, "response_fit_id")
+    ):
+        return _template("omitted-mode evidence is not bound to identified torque channels and a response fit")
+    separation_coverage = interval(coverage, "fitted_separations_um", positive=True)
+    lambda_coverage = interval(coverage, "fitted_yukawa_range_um", positive=True)
+    required_separations = tuple(Decimal(value) for value in gate["constants"]["apparatus_fitted_separation_um"])
+    required_lambda_range = tuple(Decimal(value) for value in gate["constants"]["apparatus_fitted_yukawa_range_um"])
+    if (
+        separation_coverage[0] > required_separations[0]
+        or separation_coverage[1] < required_separations[1]
+        or lambda_coverage[0] > required_lambda_range[0]
+        or lambda_coverage[1] < required_lambda_range[1]
+    ):
+        return _template("omitted-mode evidence does not cover all measured torque separations and fitted Yukawa ranges")
 
     response = candidate["matched_response"]
     if (

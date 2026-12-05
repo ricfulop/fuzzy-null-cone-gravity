@@ -27,6 +27,19 @@ def test_matched_single_attractive_spin_two_inside_entire_window_is_excluded():
     assert reproduce.classify(copy.deepcopy(BASE))["verdict"] == "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
 
 
+def test_candidate_id_must_be_present_and_nonempty():
+    for value in (None, "", "  "):
+        case = copy.deepcopy(BASE)
+        case["candidate_id"] = value
+        assert reproduce.classify(case)["verdict"] == "INVALID"
+
+
+def test_boolean_schema_version_is_not_integer_one():
+    case = copy.deepcopy(BASE)
+    case["schema_version"] = True
+    assert reproduce.classify(case)["verdict"] == "INVALID"
+
+
 @pytest.mark.parametrize(
     "mutation",
     [
@@ -40,6 +53,9 @@ def test_matched_single_attractive_spin_two_inside_entire_window_is_excluded():
         lambda case: case["matched_response"].update({"status": "unresolved"}),
         lambda case: case["matched_response"].update({"kind": "full_tower"}),
         lambda case: case["modes"].append(copy.deepcopy(case["modes"][0])),
+        lambda case: case["omitted_mode_bound"]["coverage"].update({"fitted_yukawa_range_um": [38.6, 100]}),
+        lambda case: case["omitted_mode_bound"]["coverage"].update({"torque_channels": []}),
+        lambda case: case["omitted_mode_bound"]["coverage"].update({"fitted_separations_um": [52, 100]}),
     ],
 )
 def test_missing_or_unresolved_physics_routes_to_template(mutation):
@@ -71,6 +87,16 @@ def test_geometry_only_and_kk_scale_only_are_not_exclusions():
 def test_any_other_light_force_requires_joint_response():
     case = copy.deepcopy(BASE)
     case["other_light_forces"] = [{"spin": 0, "mass_mev": [0.001, 0.002], "alpha_gn_signed": [0.01, 0.02]}]
+    assert reproduce.classify(case)["verdict"] == "TEMPLATE_CHECK_REQUIRED"
+
+
+def test_120_um_omitted_mode_is_inside_the_fitted_scan_but_outside_decision_window():
+    decision_window = [38.6, 100]
+    fitted_scan = [5, 9000]
+    omitted_mode_lambda = 120
+    assert decision_window[1] < omitted_mode_lambda < fitted_scan[1]
+    case = copy.deepcopy(BASE)
+    case["omitted_mode_bound"]["coverage"]["fitted_yukawa_range_um"] = decision_window
     assert reproduce.classify(case)["verdict"] == "TEMPLATE_CHECK_REQUIRED"
 
 
