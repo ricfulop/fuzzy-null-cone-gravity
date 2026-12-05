@@ -1,0 +1,109 @@
+{
+  "task": "T1_treekit_and_fermion_attraction",
+  "factorization_and_crossing": {
+    "boson_a1": {
+      "n_assignments": 256,
+      "n_channel_checks": 3072,
+      "n_nonzero_amplitudes": 36,
+      "n_nonzero_residues": 300,
+      "max_rel_residue_error": 1.8351859415684764e-31
+    },
+    "fermion_a3a": {
+      "n_assignments": 896,
+      "n_channel_checks": 10752,
+      "n_nonzero_amplitudes": 48,
+      "n_nonzero_residues": 288,
+      "max_rel_residue_error": 1.1136490210784378e-31
+    },
+    "universal_internal_propagator_rule": {
+      "formula": "s_ij * M_4 -> sum_X base_sign * i^{+2 h_X} * M_3^L * M_3^R",
+      "base_sign_across_all_6_channel_classes": -1,
+      "all_6_classes_identical": true,
+      "channel_class_roots": {
+        "hhhh_h": -1,
+        "ghgh_g": -1,
+        "ffhh_f_minus": -1,
+        "ffhh_f_plus": -1,
+        "gggg_h": -1,
+        "ffgg_h": -1
+      }
+    },
+    "all_24_permutations_crossing_max_rel_err": 7.682705733369356e-81
+  },
+  "first_principles_attraction_proof": {
+    "signature": "(+,-,-,-)",
+    "small_angle_param_x": "1/1000",
+    "t_over_s": -9.99999000001e-07,
+    "qed_calibration": {
+      "like_charge_e_minus_e_minus_repulsion": {
+        "+1,+1": -1.0,
+        "+1,-1": -0.999999000001,
+        "-1,+1": -0.999999000001,
+        "-1,-1": -1.0
+      },
+      "opposite_charge_e_minus_e_plus_attraction": {
+        "+1,+1": 1.0,
+        "+1,-1": 0.999999000001,
+        "-1,+1": 0.999999000001,
+        "-1,-1": 1.0
+      },
+      "attractive_sign_convention": "M * (-t) > 0"
+    },
+    "universal_gravitational_attraction_all_36_elastic_channels": {
+      "n_channels_verified": 36,
+      "all_exact_forward_equal_plus_1": true,
+      "max_small_angle_deviation_from_1": 4.999984875020402e-06,
+      "max_small_angle_imag": 0.0,
+      "sample_channels": {
+        "ff:+1,+1": {
+          "exact_forward_limit": "1",
+          "small_angle_x_1e-3_real": 0.99999925000075,
+          "small_angle_x_1e-3_imag": 0.0
+        },
+        "ff:+1,-1": {
+          "exact_forward_limit": "1",
+          "small_angle_x_1e-3_real": 0.9999987500015,
+          "small_angle_x_1e-3_imag": 0.0
+        },
+        "fh:+1,+1": {
+          "exact_forward_limit": "1",
+          "small_angle_x_1e-3_real": 0.999997000006125,
+          "small_angle_x_1e-3_imag": 0.0
+        },
+        "fh:+1,-1": {
+          "exact_forward_limit": "1",
+          "small_angle_x_1e-3_real": 0.999997000006125,
+          "small_angle_x_1e-3_imag": 0.0
+        },
+        "fg:+1,+1": {
+          "exact_forward_limit": "1",
+          "small_angle_x_1e-3_real": 0.999999500000375,
+          "small_angle_x_1e-3_imag": 0.0
+        },
+        "fg:+1,-1": {
+          "exact_forward_limit": "1",
+          "small_angle_x_1e-3_real": 0.999998500001875,
+          "small_angle_x_1e-3_imag": 0.0
+        },
+        "gh:+1,+1": {
+          "exact_forward_limit": "1",
+          "small_angle_x_1e-3_real": 0.999997000006,
+          "small_angle_x_1e-3_imag": 0.0
+        },
+        "gg:+1,+1": {
+          "exact_forward_limit": "1",
+          "small_angle_x_1e-3_real": 1.0,
+          "small_angle_x_1e-3_imag": 0.0
+        },
+        "hh:+1,+1": {
+          "exact_forward_limit": "1",
+          "small_angle_x_1e-3_real": 0.999995000015125,
+          "small_angle_x_1e-3_imag": 0.0
+        }
+      }
+    },
+    "closes_photon_D08_open_limit": true,
+    "proof_summary": "Independent 4D Weyl-representation Dirac spinor + photon/graviton stress-tensor contraction through the de Donder graviton propagator, calibrated against QED e-e- repulsion (-1) and e-e+ attraction (+1), proves M_grav * (-t) / ((kappa/2)^2 s^2) = +1 exactly across all 36 elastic helicity-preserving channels (hh, hg, hf, gh, gg, gf, fh, fg, ff) with zero spinor-helicity in-state phase assumption."
+  },
+  "cpu_seconds": 4.44
+}
