@@ -310,7 +310,8 @@ def test_graviton_rows_pass_is_signed_and_phase_checked():
 
 
 GRAVITON_DPS60_SHA256 = {11: "d145d557a389a02e5b8a3478f65b0d8c666ff648e0d25184573f660e2c2a0dd8",  # D87
-                         17: "e8200faea868ddcc9258aaa92f57e68bc0ec52def8e20b71babb0ec4e2bb3bf8"}  # D92
+                         17: "e8200faea868ddcc9258aaa92f57e68bc0ec52def8e20b71babb0ec4e2bb3bf8",  # D92
+                         23: "1750862e32c33174ffab9a6116e201acce9206132ccebe312721dccadd1797c6"}  # D94
 
 
 def test_graviton_pole_records_dps60():
