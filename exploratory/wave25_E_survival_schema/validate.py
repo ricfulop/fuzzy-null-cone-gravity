@@ -51,6 +51,14 @@ CANDIDATE_MODEL_RESPONSE_CLAIM = (
 PARAMETER_DIGEST_ALGORITHM = "exact_decimal_tagged_json_v1"
 
 
+def _is_exact_bhsr_evidence_record(record: Any) -> bool:
+    typed = record.get("candidate_axiverse_screen") if isinstance(record, dict) else None
+    return isinstance(typed, dict) and (
+        typed.get("evaluation_method") == EXACT_RATIONAL_DIRECT_BHSR_METHOD
+        or "exact_excluding_bhs" in typed
+    )
+
+
 def load_schema() -> dict[str, Any]:
     schema = strict_json_loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
@@ -814,10 +822,7 @@ def _axiverse_assessment_errors(
             if isinstance(linked_record, dict)
             else None
         )
-        if isinstance(linked_typed, dict) and (
-            linked_typed.get("evaluation_method") == EXACT_RATIONAL_DIRECT_BHSR_METHOD
-            or "exact_excluding_bhs" in linked_typed
-        ):
+        if _is_exact_bhsr_evidence_record(linked_record):
             if linked_typed.get("subcorridor_id") != "bhsr":
                 errors.append("axiverse_fa_and_superradiance: exact BHSR evidence must identify the bhsr subcorridor")
             else:
@@ -1107,12 +1112,23 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
             check_id = check["check_id"]
             check_status = check["status"]
             purpose = check["purpose"]
+            linked_exact_bhsr = any(
+                _is_exact_bhsr_evidence_record(
+                    source_by_id.get(source_id) if isinstance(source_id, str) else None
+                )
+                for source_id in check.get("evidence_ids", [])
+            )
+            if linked_exact_bhsr and (
+                cid != "axiverse_fa_and_superradiance" or purpose != "current_exclusion"
+            ):
+                errors.append(f"{cid}/{check_id}: exact direct-BHSR evidence can only be linked from the axiverse current-exclusion check")
             if any(source_id not in source_ids for source_id in check.get("evidence_ids", [])):
                 errors.append(f"{cid}/{check_id}: evidence_ids must resolve to corridor evidence")
             if cid == "axiverse_fa_and_superradiance" and (
                 (purpose == "current_exclusion" and check_status in {"compatible", "incompatible"})
                 or "axiverse_assessment" in check
                 or (purpose == "current_exclusion" and "axiverse_subcorridors" in candidate_parameters)
+                or linked_exact_bhsr
             ):
                 errors.extend(
                     _axiverse_assessment_errors(
