@@ -85,6 +85,24 @@ def test_duplicate_key_and_nonfinite_rejected(rdir):
     (rdir / "p4b_results.json").write_text('{"P4b_pass": true, "numeric": -1e400}')
     with pytest.raises(ValueError, match="overflowing"):
         AV.build(rdir)
+    for tok in ("-1e-400", "1e-400"):
+        (rdir / "p4b_results.json").write_text('{"P4b_pass": true, "numeric": %s}' % tok)
+        with pytest.raises(ValueError, match="underflows"):
+            AV.build(rdir)
+    for tok in ("0.0", "-0.0", "0e-999"):
+        (rdir / "zero.json").write_text('{"v": %s}' % tok)
+        assert AV.strict_load(rdir / "zero.json") == {"v": 0.0}
+
+
+def test_negative_rel_token_rejected_end_to_end(rdir):
+    path = rdir / "p4_results.json"
+    d = json.loads(path.read_text())
+    d["E3_vs_replay_rel"]["ratio"] = "@@"
+    path.write_text(json.dumps(d).replace('"@@"', "-1e-400"))
+    with pytest.raises(ValueError, match="underflows"):
+        AV.build(rdir)
+    path.write_text(json.dumps(d).replace('"@@"', "0.0"))
+    assert AV.build(rdir)["verdict"] == "AUDIT_FINDINGS_MAJOR"
 
 
 def test_gate_rules_and_ledger_schema_enforced(rdir):

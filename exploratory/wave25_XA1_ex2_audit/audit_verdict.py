@@ -8,6 +8,7 @@ in the ledger as corroboration; the verdict depends only on the audit's own resu
 Run: PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project python audit_verdict.py
 """
 import json
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -35,6 +36,8 @@ def strict_load(path):
         v = float(tok)
         if v in (float("inf"), float("-inf")):
             raise ValueError(f"non-finite overflowing number {tok[:40]} in {path.name}")
+        if v == 0 and Decimal(tok) != 0:
+            raise ValueError(f"nonzero number {tok[:40]} underflows to zero in {path.name}")
         return v
     return json.loads(path.read_text(), object_pairs_hook=hook, parse_constant=bad, parse_float=finite_float)
 
