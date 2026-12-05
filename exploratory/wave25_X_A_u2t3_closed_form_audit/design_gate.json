@@ -1,0 +1,76 @@
+{
+  "schema": "wave25.X_A_u2t3_closed_form_audit.design_gate.v1",
+  "audit_id": "X25-A-U2T3",
+  "status": "FROZEN_BEFORE_TARGET_CODE_READ_OR_EXECUTION",
+  "freeze_date": "2026-12-04",
+  "core_link": "Link 1",
+  "auditor": {
+    "handle": "@argon",
+    "model_family": "gemini-4-neon-xhigh",
+    "cross_family_policy": "Strictly cross-family audit (Gemini auditing Claude-Haiku @swift-quasar U2-T3 claim check eaf5b4d6) with zero imports of target code for any symbolic, analytic, numeric, or logical verdict."
+  },
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "target": {
+    "builder_handle": "@swift-quasar",
+    "builder_model_family": "claude-haiku-5.5",
+    "git_commit": "eaf5b4d645fec1af43828e0c4bd18a63bb1b65ef",
+    "repo_path": "exploratory/wave25_A_sm_loop_inputs",
+    "frozen_unit2_gate_commit": "f3b687e",
+    "pinned_sha256": {
+      "unit2_design_gate.json": "a554642a5cc1336ce7fe5c389618888a048fd7b311dd0ea07272a194663ea9e0",
+      "unit2_hgamma_port.py": "5ad2e09c9ef1a11458642d47c6a7d13ffc04ef66fa7d7658b77ce7284175a422",
+      "u2t3_claim_check.py": "b06f7db5780111cba742761d3e14eec93d66d9ddb9c1d04d777a7c3948adfca0",
+      "u2t3_claim_check_results.json": "3a6ed644cf40bdf079ac824129aba697fcd073e23d411bb20d775aefb2a47a60",
+      "u2t3_claim_check_results.sha256.json": "02faab5b875fe74c2d779fd760f21ef1ed5db485ad9fbad0a2eab8e6381efed9",
+      "test_u2t3_cd_identity.py": "d6107e5f07af6306bbff884560567d39bef585f10154a75a55e9f4813cf7ddca",
+      "test_u2t3_claim_check.py": "862127ebe39c480c5f6a1a2d408c885897eb256e2a660ebfea3bfbda64d69cba",
+      "test_u2t3_phi_invariance.py": "402dace0c2df78f1c19bafd37acd7e4362bc4796f3809f5d88c975b4b3997102"
+    }
+  },
+  "preregistered_probes": {
+    "P1_provenance_pins_and_hygiene": {
+      "description": "Verify 70cee3f ancestry, 3/3 quarantine exclusion, all 8 pinned SHA-256 digests at eaf5b4d6, immutability of unit2_design_gate.json vs f3b687e, u2t3_claim_check_results.sha256.json match, strict RFC-8259 JSON (duplicate-key & non-finite check), security hygiene, and isolated target code inspection."
+    },
+    "P2_symbolic_cd_cancellation_proof": {
+      "description": "Zero-import symbolic 4D Dirac algebra proof that s-channel photon exchange (C) and the 4-point h-gamma-f-fbar contact vertex (D) cancel identically (C + D = 0 as a 4x4 matrix) for every transverse-traceless graviton polarization and transverse photon polarization, plus exact characterization of the non-TT trace/longitudinal terms that break C + D = 0."
+    },
+    "P3_exact_closed_form_angular_integrals": {
+      "description": "Zero-import symbolic SymPy derivation of the exact helicity-resolved differential cross sections |M_{same}(beta, cos theta)|^2 and |M_{opp}(beta, cos theta)|^2 and exact elementary closed-form angular integrals S_same(beta), S_opp(beta), S_avg(beta) for all beta in (0, 1), cross-checked against 60-digit Gauss-Legendre / mpmath quadrature to < 1e-50."
+    },
+    "P4_exact_threshold_uv_and_dispersive_moments": {
+      "description": "Exact analytic Taylor series at threshold beta -> 0+ (P-wave beta^3 for |J_z|=1 same helicity, D-wave beta^5 for |J_z|=3 opposite helicity, zero beta^1 term), exact UV beta -> 1- expansion (S_opp -> 2/3, S_same -> 0, S_avg -> 1/3, zero O(1) collinear logarithm, exact subleading (m^2/s) ln(s/m^2) and (m^2/s) terms), exact dispersive moments M_n = int_1^infty dr / r^(n+1) S(beta(r)) for n = 2, 3, 4, and 50-digit comparison against every numerical entry of u2t3_claim_check_results.json."
+    },
+    "P5_pure_init_lean_formalization": {
+      "description": "Offline pure-Init Lean 4.36.0 formalization (>= 16 theorems, >= 6 live failing mutations, 0 warnings, 0 sorry, 0 native_decide, axioms subset {propext, Classical.choice, Quot.sound}) covering centrifugal-barrier threshold exponents (P-wave 2L+1=3, D-wave 2L+1=5), exact rational threshold and UV coefficients (1/3, 8/15, 2/3, 1/3), exact C+D=0 algebraic identity and drop_D/double_C mutation equivalence, exact rational dispersive moment ratios, frozen-gate FAIL classification, and 4-class audit verdict soundness."
+    },
+    "P6_figures_reproducibility_and_tamper_suite": {
+      "description": "300-dpi Arial-only 4-panel PNG+PDF figure verified with pdffonts and visual inspection, deterministic reproduce.py --check, dynamic 4-class verdict reachability tests, every-leaf handoff tamper tests, and byte-identical scratch mirror."
+    }
+  },
+  "verdict_classes": [
+    "CONFIRMED-EXACT",
+    "CONFIRMED-WITH-MINOR-NOTES",
+    "AMENDED-WITH-MAJOR-CORRECTIONS",
+    "AMENDED-WITH-CRITICAL-CORRECTIONS"
+  ],
+  "verdict_precedence": {
+    "critical_gt_0": "AMENDED-WITH-CRITICAL-CORRECTIONS",
+    "major_gt_0": "AMENDED-WITH-MAJOR-CORRECTIONS",
+    "minor_gt_0": "CONFIRMED-WITH-MINOR-NOTES",
+    "otherwise": "CONFIRMED-EXACT"
+  },
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0,
+    "zero_target_code_imports_for_verdicts": true,
+    "no_paper_folder_edits": true,
+    "no_git_push_or_pr": true,
+    "director_1238_security_hygiene": true,
+    "director_1323_tracked_launch_hold_respected": true
+  }
+}
