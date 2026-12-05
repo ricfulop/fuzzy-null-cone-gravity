@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D99).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D100).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -911,6 +911,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M15", ["T24", "points", "rows"]),
     ("M16", ["T16", "T6"]),
     ("M17", ["T17", "T28"]),
+    ("M18", ["T17", "T24", "T28"]),
     ("M19", ["T24", "T32", "T33", "points"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
@@ -2068,6 +2069,96 @@ def test_M19_fails_points_T24_T32_and_T33_only_and_leaves_the_gate_and_the_switc
     assert len(fails["T32"]) == 2
     assert len(fails["T33"]) == 3
     assert rp._POINT_BOXFREE.get() is False       # run_checks resets the switch
+
+
+# ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)
+
+# The gate's M18 line is classify_interval with no box-range check, and the endpoints read without the box. calcite #8375
+# confirms the #8134 preflight: after the interval validation and the upper 3x guard, a fixed-lightest interval reads its
+# endpoints max(sum_lo, 3 x lightest) and sum_hi with the lightest-mass box step off. The sum-only path is unchanged, and
+# I35 reaches the rule through its equal-bound delegation. The measured change set is the seven fixtures below, with kills
+# T17 3, T24 2 and T28 1. The gate's freeze list (B01, B04, B05, B07, B08, B10, B14, I01, I04, I12) is provenance only.
+M18_KILLS = ["T17", "T24", "T28"]
+M18_FLIPS = ["I01", "I04", "I12", "I19", "I33", "I35", "I36"]
+
+
+def _m18_on():
+    return rp._INTERVAL_BOXFREE.set(True)
+
+
+def _m18_off(token):
+    rp._INTERVAL_BOXFREE.reset(token)
+
+
+def test_M18_the_switch_is_off_outside_a_run_and_inside_one_the_lower_endpoint_is_three_lightest(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    fx = next(f for f in gate29["interval_fixtures"] if f["id"] == "I36")
+    assert rp._INTERVAL_BOXFREE.get() is False
+    assert rp.interval_outcome(fx, th)[0] == "FAIL_OSC"                  # the box-range check, outside a run
+    token = _m18_on()
+    try:
+        assert rp.interval_outcome(fx, th)[0] == "SURVIVES_OSC_LCDM"     # the lower endpoint is max(0.06, 0.0675) = 0.0675
+        assert rp.classify_interval("NO", "LCDM", F(6, 100), F(8, 100), F(225, 10000), th) == "SURVIVES_OSC_LCDM"
+        with pytest.raises(ValueError, match="3x guard"):
+            rp.classify_interval("NO", "LCDM", F(6, 100), F(6, 100), F(3, 100), th)    # the upper 3x guard is kept
+        with pytest.raises(ValueError, match="sum_lo above sum_hi"):
+            rp.classify_interval("NO", "LCDM", F(8, 100), F(6, 100), F(225, 10000), th)   # the validation is kept
+    finally:
+        _m18_off(token)
+    assert rp._INTERVAL_BOXFREE.get() is False
+
+
+def test_M18_changes_exactly_the_seven_interval_and_joint_labels_and_no_point(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m18_on()
+    try:
+        m18 = _all_outcomes(gate29, th)
+    finally:
+        _m18_off(token)
+    assert sorted(i for i in base if base[i] != m18[i]) == sorted(M18_FLIPS)
+    assert all(m18[i] == "SURVIVES_OSC_LCDM" for i in M18_FLIPS)
+
+
+def test_M18_reads_I36_and_I37_without_a_raise_as_T23_requires(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    token = _m18_on()
+    try:
+        got = _all_outcomes(gate29, th)
+    finally:
+        _m18_off(token)
+    assert not str(got["I36"]).startswith("RAISE") and not str(got["I37"]).startswith("RAISE")
+
+
+def test_M18_leaves_the_sum_only_path_unchanged(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    cases = [("NO", F(1, 100), F(2, 100)), ("NO", F(6, 100), F(8, 100)), ("IO", F(5, 100), F(12, 100))]
+    base = [rp.classify_interval(o, "LCDM", lo, hi, None, th) for o, lo, hi in cases]
+    token = _m18_on()
+    try:
+        got = [rp.classify_interval(o, "LCDM", lo, hi, None, th) for o, lo, hi in cases]
+    finally:
+        _m18_off(token)
+    assert got == base
+
+
+def test_M18_fails_T17_T24_and_T28_only_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M18")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M18_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M18_KILLS:
+            assert fails[name] == [], name
+    assert len(fails["T17"]) == 3                 # I01, I04 and I12 among I01 to I18
+    assert len(fails["T24"]) == 2                 # the straddles I12 and I19
+    assert len(fails["T28"]) == 1                 # I35, the equal-bound joint
+    assert rp._INTERVAL_BOXFREE.get() is False    # run_checks resets the switch
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

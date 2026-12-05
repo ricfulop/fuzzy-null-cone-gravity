@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D99).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D100).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -141,6 +141,11 @@ _CORNER_CONSENSUS = contextvars.ContextVar("e_cosmo_corner_consensus", default=F
 # applies the same box edges before its endpoint labels (classify_interval), so the interval verdicts do not move. The 3x
 # guard, the sum-only floor and the input guards are unchanged. False outside a run; run_checks sets it for the M19 run only.
 _POINT_BOXFREE = contextvars.ContextVar("e_cosmo_point_boxfree", default=False)
+# D100: the M18 switch of the run in progress (scope from calcite #8375, which confirms the #8134 preflight). After the
+# interval validation and the upper 3x guard, a fixed-lightest interval reads its endpoints max(sum_lo, 3 x lightest) and
+# sum_hi with the lightest-mass box step off, so the fixed-lightest box-range checks are removed. The sum-only path is
+# unchanged. False outside a run; run_checks sets it for the M18 run only.
+_INTERVAL_BOXFREE = contextvars.ContextVar("e_cosmo_interval_boxfree", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -193,6 +198,9 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # "corner_joint" (M17, D97; scope D98, calcite #8116) reads an unequal-bounds joint from its four raw corners, each with the
 # lightest-mass box step removed (label box=False), a corner below 3 x its lightest mass skipped, and no hull check
 # (_CORNER_CONSENSUS), for that run only. The point rule is unchanged: the point-box change is M19.
+# "interval_box" (M18, D100; scope calcite #8375) removes the fixed-lightest box-range checks of classify_interval: after the
+# validation and the upper 3x guard, a fixed-lightest interval reads max(sum_lo, 3 x lightest) and sum_hi with the box step
+# off, for that run only (_INTERVAL_BOXFREE). The sum-only path is unchanged.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -223,6 +231,8 @@ MUTANTS = {
     "M16": ("binary64", "binary64 number inputs accepted as their binary64 values instead of rejected"),
     "M17": ("corner_joint", "an unequal-bounds joint read from its four raw corners, each with the box rule removed, "
                             "invalid corners skipped, no hull check"),
+    "M18": ("interval_box", "the fixed-lightest box-range checks removed: the endpoints max(sum_lo, 3 x lightest) and sum_hi "
+                            "read with the box step off, the sum-only path kept"),
     "M19": ("point_box", "the point rule with the lightest-mass box check removed for every label call, the floor and "
                          "the guards kept"),
 }
@@ -247,6 +257,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              "M16": ["T16", "T6"],
              # M17 (D98): the live set under the mutant, measured (calcite #8116); not a gate name
              "M17": ["T17", "T28"],
+             # M18 (D100): the live set under the mutant, measured (calcite #8375); not a gate name
+             "M18": ["T17", "T24", "T28"],
              # M19 (D99): the live set under the mutant, measured (calcite #8263); not a gate name
              "M19": ["T24", "T32", "T33", "points"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
@@ -966,6 +978,13 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
         raise ValueError("sum_lo above sum_hi")
     if lightest is not None and sum_hi < 3 * lightest:
         raise ValueError("3x guard on lightest")
+    if _INTERVAL_BOXFREE.get() and lightest is not None:   # M18 (D100): no fixed-lightest box-range checks, box-free endpoints
+        lo_label = label(max(sum_lo, 3 * lightest), ordering, lightest, th, cosmology, contact=contact, box=False)
+        if not compare_ends:
+            return lo_label
+        if label(sum_hi, ordering, lightest, th, cosmology, contact=contact, box=False) != lo_label:
+            return "UNRESOLVED_INTERVAL"
+        return lo_label
     floor = box_edge(ordering, "min", ZERO if lightest is None else lightest)
     top = None if lightest is None else box_edge(ordering, "max", lightest)
     if sign_diff(sum_hi, floor) < 0:
@@ -1703,9 +1722,11 @@ def run_checks(gate28, gate29, mutant=None):
     binary64_token = _BINARY64_INPUTS.set(kind == "binary64")
     corner_token = _CORNER_CONSENSUS.set(kind == "corner_joint")
     point_token = _POINT_BOXFREE.set(kind == "point_box")   # M19 (D99): the box step is off for every label call, M19 run only
+    interval_token = _INTERVAL_BOXFREE.set(kind == "interval_box")   # M18 (D100): the fixed-lightest box-range checks are off, M18 only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _INTERVAL_BOXFREE.reset(interval_token)
         _POINT_BOXFREE.reset(point_token)
         _CORNER_CONSENSUS.reset(corner_token)
         _BINARY64_INPUTS.reset(binary64_token)
@@ -1808,6 +1829,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M16 (D95): checked_input reads the binary64 switch, which run_checks sets
         elif kind == "corner_joint":
             pass                                # M17 (D98): classify_joint reads the corner switch, which run_checks sets
+        elif kind == "interval_box":
+            pass                                # M18 (D100): classify_interval reads the interval switch, which run_checks sets
         elif kind == "point_box":
             pass                                # M19 (D99): label reads the point-box switch, which run_checks sets
         elif kind == "interval":
@@ -1892,7 +1915,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D99",
+        "decision": "D100",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1915,7 +1938,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M18, M20-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M19, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M20-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M30, M33, M38, M39 and M42 are "
                             "registered)", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }

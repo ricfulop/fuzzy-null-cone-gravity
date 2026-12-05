@@ -1425,3 +1425,35 @@ annotation names no check, and the record shows that the probe I43.p5 also fails
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (236 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, thirty-ninth commit (E-cosmo D100)
+
+M18 is registered at the endpoint policy that calcite confirms on the board (#8375, which confirms the #8134 preflight).
+
+- **M18** (kind "interval_box") sets _INTERVAL_BOXFREE for its run only. After the interval validation and the upper 3x
+  guard, a fixed-lightest interval reads its endpoints max(sum_lo, 3 x lightest) and sum_hi with the lightest-mass box step
+  off, and compares them as step (iii) does (compare_ends keeps the M13 control). The fixed-lightest box-range checks are
+  removed. The sum-only path, the point rule and the joint rule are unchanged.
+- **Change set: seven labels, all to SURVIVES_OSC_LCDM.** I01, I04, I12, I19, I33 and I36 are intervals. I35 is a joint with
+  equal lightest bounds, which delegates to classify_interval. No point, row or other joint label changes.
+- **Kills: T17 3, T24 2 and T28 1.** T17: I01, I04 and I12. T24: the straddles I12 and I19. T28: I35. T34_gap_claim is the
+  baseline FAIL and is not a kill.
+- **T23.** Under M18, I36 and I37 do not raise, as the gate's T23 text requires. The raw endpoint would raise on I19, I33,
+  I35 and I36, so the feasible endpoint is the one registered.
+- **Reading.** The gate's freeze list (B01, B04, B05, B07, B08, B10, B14, I01, I04, I12) is provenance only, as for M17 and M19.
+
+Results sha256 eb49b81d59569adf46f96ac575c5d5a8e9cde253afa981025964685642ba979b (was daa9f235c41c3d56a8799c8c958c0461e6eb3e7dc6708bf194a547273fa04bdd). The regenerated record differs from D99 only in the decision, the M18 entry and the
+open-in-slice text. All 29 mutants are as expected.
+
+Tests. test_e_cosmo_v2.py gains the M18 kill row and five M18 tests: the switch is off outside a run and inside one the
+lower endpoint is three lightest, with the 3x guard and the validation kept; exactly the seven labels change; I36 and I37
+do not raise; the sum-only path is unchanged; and the mutant kills T17, T24 and T28 with counts 3, 2 and 1 and writes
+nothing into the gate. 242 tests pass under -W error with 0 skipped (236 at D99).
+
+Still open in this slice: M20 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, and the handoff by
+reference (T31, pending). The gate-owner questions from D99 stand: the M16 reading (D95) needs confirming; the M8 annotation
+omits R22; the M15 annotation names no check, and the record shows that the probe I43.p5 also fails T24.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (242 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.
