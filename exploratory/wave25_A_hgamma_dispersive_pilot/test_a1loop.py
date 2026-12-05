@@ -365,6 +365,44 @@ def test_pinned_file_with_duplicate_key_rejected(monkeypatch, tmp_path):
         reproduce.load_pinned("dup.json", hashlib.sha256(f.read_bytes()).hexdigest())
 
 
+# ---------------------------------------------------------------- W inputs pinned (cobalt XA1G-m2, D29)
+def test_w_inputs_bound_to_pinned_sources():
+    w = _load("g2_g3_results.json")["W_inputs"]
+    assert w["M_W_GeV"] == g2_g3_sm.M_W_DECLARED == "80.3692" and all(w["checks"].values())
+    assert (w["beta_W_alpha_over_pi_m2"], w["g2_W_alpha2_over_m4"]) == ("1/240", "14/5")
+
+
+def test_a4b_blob_equals_source_commit():
+    src = subprocess.run(["git", "show", "f10e255:exploratory/wave25_A4b_sm_matching_enclosure/results/m1_results.json"],
+                         cwd=HERE, capture_output=True, check=True).stdout
+    assert hashlib.sha256(src).hexdigest() == g2_g3_sm.PINS["a4b_m1_results_f10e255.json"]
+
+
+def test_mutation_declared_m_w_mismatch_raises(monkeypatch):
+    monkeypatch.setattr(g2_g3_sm, "M_W_DECLARED", "80.377")
+    with pytest.raises(ValueError, match="W input cross-check failed"):
+        g2_g3_sm.compute()
+
+
+@pytest.mark.parametrize("path,value", [
+    (("drummond_hathrell_a6", "species", "w_boson", "beta_Lag_over_alpha_pi_m2"), "1/120"),
+    (("euler_heisenberg", "species", "w_boson", "g2_over_alpha2_m4"), "28/5"),
+])
+def test_mutation_w_coefficient_mismatch_raises(monkeypatch, path, value):
+    orig = g2_g3_sm.load_pinned
+
+    def bad():
+        d = copy.deepcopy(orig())
+        node = d["a4b_m1_results_f10e255.json"]
+        for k in path[:-1]:
+            node = node[k]
+        node[path[-1]] = value
+        return d
+    monkeypatch.setattr(g2_g3_sm, "load_pinned", bad)
+    with pytest.raises(ValueError, match="W input cross-check failed"):
+        g2_g3_sm.compute()
+
+
 def test_handoff_input_shas_match_pins():
     assert _load("wave25_handoff.json")["inputs_sha256"] == g2_g3_sm.PINS
 
