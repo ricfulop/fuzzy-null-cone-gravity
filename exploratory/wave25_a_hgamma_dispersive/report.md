@@ -98,6 +98,27 @@ New amplitudes (fermion f, all outgoing; s = s₁₂, t = s₁₃, u = s₁₄):
 - **Consequence.** The β that enters the sum rules, I_g ⊃ −4β²u/M_P², is the action coefficient of W FF. So A1b-3's β_Dirac = −α/(360πm²) applies to the sum rules with no extra normalisation factor.
 - **Mutations.** Replacing W by R leaves h unchanged but breaks the β² terms: f moves to 1.2× and g(u|s,t) to a range of 0.24 to 4.3×. A factor 2 in the β vertex is detected.
 
+## Unit A3b-G0a: external-graviton Feynman engine vs spinor kit: VERIFIED_PASS (after one recorded harness fix)
+
+Gate: `a3b/design_gate.json` (frozen at 2e64fee) plus amendment 01 (`a3b/design_gate_amendment_01.json`, Jacob–Wick indices and the Director #668 launch rule; pass rules unchanged). Engine: `src/compton_feynman.py`. Every vertex and both propagators are read off the Einstein–Maxwell action with a multilinear nilpotent algebra; no Feynman rule is typed in. Entry point: `python3 a3b/run_g0a.py`, single thread, about 12 CPU-min, untracked, $0. Output: `results/a3b_g0a.json`.
+
+| check | value |
+|---|---|
+| points (γh→γh and γγ→hh, all 32 helicity configurations × 4 kinematic points) | 128 (32 nonzero) |
+| max relative modulus error vs kit | 3.65e-15 |
+| graviton gauge ξ = 3.7 vs ξ = 1 | 3.7e-15 |
+| overall EH sign flipped (S_EH = +1) | 3.4e-15 |
+| mutation: drop γγhh contact | 3.36 (detected) |
+| mutation: drop hhh vertex | 2.23 (detected) |
+
+Run 1 was graded FAIL by the frozen rule. The physics numbers were identical, but the drop-hhh hook tested only the first side of each channel, while the hh pair is always the second side, so the mutation was a no-op (3.4e-15). The hook now tests both sides. The run-1 output is kept as `results/a3b_g0a_run1_hook_defect.json` (decision D21).
+
+Measured side results:
+- In de Donder gauge (ξ = 1), the s-channel graviton diagram contributes ≤ 6e-16 to all four nonzero γγ→hh configurations. The hhh mutation is therefore detected only through the γh→γh t-channel.
+- All 12 helicity-flip γh→γh configurations vanish at tree level in Einstein–Maxwell (amendment 01). The forward and backward angular powers equal |λ_out ∓ λ_in| − 2 with λ = h_γ − h_h.
+
+Scope: tree level, minimal coupling, modulus comparison. Phase conventions are not compared. G0b (β factorization), G0c (dimension-8 contact basis), G1–G3 are not yet run.
+
 ## Plan (not yet run)
 
 - **A2:** a frozen `design_gate.json` for the IR-regulated, impact-parameter-smeared mixed hγ positivity functional. It adds the EFT data: RF F non-minimal γγh coupling, F⁴ (a₁, a₂), R²F², and R³ (a₃ enters only quadratically; see H09 and errata 63/65). It also adds an SM positive control: the electron-loop Euler–Heisenberg and Drummond–Hathrell coefficients.

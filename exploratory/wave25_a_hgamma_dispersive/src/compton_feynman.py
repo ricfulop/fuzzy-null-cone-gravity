@@ -229,10 +229,11 @@ def amplitude(E, theta, phi, species, lam_phys):
     for (a, b), (c, d) in (((0, 1), (2, 3)), ((0, 2), (1, 3)), ((0, 3), (1, 2))):
         A, B = [ext[a], ext[b]], [ext[c], ext[d]]
         pair = sorted(x[0] for x in A)
+        sides = (pair, sorted(x[0] for x in B))
         if pair == ["g", "h"]:
             tot += exchange(A, B, "g")       # photon exchange
-        elif pair == ["g", "g"] or (pair == ["h", "h"] and INCLUDE_HHH):
-            tot += exchange(A, B, "h")       # graviton exchange (needs the hhh vertex if a side is hh)
+        elif INCLUDE_HHH or ["h", "h"] not in sides:
+            tot += exchange(A, B, "h")       # graviton exchange (uses the hhh vertex on an hh side)
     if INCLUDE_CONTACT:
         tot += vertex(ext)
     return tot
