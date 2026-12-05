@@ -53,6 +53,24 @@ def test_m2_modular_finite_parts_and_benchmarks():
     assert h["reproduces_17c_1mode_11digits"] is True
     assert h["reproduces_x17c_2mode_11digits"] is True
     assert h["all_modes_inside_2mode_certified_box"] is True
+    assert h["x17c_2mode_inside_2mode_certified_box"] is True
+    assert h["x17c_2mode_inside_tight_all_modes_box"] is False
+    assert 5.8e-8 < h["x17c_2mode_minus_tight_all_modes_upper"] < 5.9e-8
+
+    # Strict interval subset containment (not mere overlap), per @pumice #706 audit
+    lo2 = Q(h["e20_2mode_certified_enclosure_arb"]["lo"])
+    hi2 = Q(h["e20_2mode_certified_enclosure_arb"]["hi"])
+    lo_all = Q(h["e20_all_modes_certified_arb"]["lo"])
+    hi_all = Q(h["e20_all_modes_certified_arb"]["hi"])
+    x17c_q = Q("0.79371792658")
+    assert lo2 <= lo_all <= hi_all <= hi2
+    assert lo2 <= x17c_q <= hi2
+    assert hi_all < x17c_q
+
+    # Regression guard: Region I sqrt must forward analytic=outer_analytic to Arb
+    m2_src = (ROOT / "m2_modular_enclosure.py").read_text(encoding="utf-8")
+    assert ".sqrt(analytic=outer_analytic)" in m2_src
+
     # Higher-mode M>=3 shift is strictly negative and resolved at >150 sigma above Arb radius
     sh = h["e20_higher_modes_M_ge_3_shift_arb"]
     assert Q(sh["hi"]) < 0

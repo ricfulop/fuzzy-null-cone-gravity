@@ -666,7 +666,7 @@ def integrate_domain_arb(integrand_val, which: str, c211_mode_set: str = "all", 
 
     # Region I: t1 in [0, 1/2], t2 in [sqrt(1 - t1^2), 1] via t2 = lo + (1 - lo)*v
     def outer_r1(t1, outer_analytic):
-        lo = (1 - t1 * t1).sqrt()
+        lo = (1 - t1 * t1).sqrt(analytic=outer_analytic)
         span = 1 - lo
 
         def inner_r1(v, _ia):
@@ -1009,20 +1009,34 @@ def run() -> dict:
         certified_E["E01"].rad() <= 1e-8
         and certified_E["E01"].overlaps(arb_interval(BENCHMARKS_16C_X17C["E01"] - bench_half_ulp, BENCHMARKS_16C_X17C["E01"] + bench_half_ulp))
     )
-    # Check X17C 2-mode benchmark agreement AND all-modes certified containment
+    # Check X17C 2-mode benchmark agreement AND strict interval containment
     x17c_2mode_reproduced = bool(
         e20_x17c.overlaps(arb_interval(BENCHMARKS_16C_X17C["E20_x17c_2mode"] - bench_half_ulp, BENCHMARKS_16C_X17C["E20_x17c_2mode"] + bench_half_ulp))
     )
     x17c_1mode_reproduced = bool(
         e20_1mode.overlaps(arb_interval(BENCHMARKS_16C_X17C["E20_17c_1mode"] - bench_half_ulp, BENCHMARKS_16C_X17C["E20_17c_1mode"] + bench_half_ulp))
     )
-    all_modes_inside_2mode_cert = bool(certified_E["E20"].overlaps(e20_2mode_cert))
+    e20_2mode_lo, e20_2mode_hi = arb_outward(e20_2mode_cert, digits=10**15)
+    e20_all_lo, e20_all_hi = arb_outward(certified_E["E20"], digits=10**15)
+    all_modes_inside_2mode_cert = bool(
+        e20_2mode_cert.contains(certified_E["E20"])
+        and e20_2mode_lo <= e20_all_lo <= e20_all_hi <= e20_2mode_hi
+    )
+    x17c_bench_q = BENCHMARKS_16C_X17C["E20_x17c_2mode"]
+    x17c_2mode_inside_2mode_cert = bool(
+        e20_2mode_cert.contains(q_to_arb(x17c_bench_q))
+        and e20_2mode_lo <= x17c_bench_q <= e20_2mode_hi
+    )
+    x17c_2mode_inside_tight_all_modes = bool(e20_all_lo <= x17c_bench_q <= e20_all_hi)
+    x17c_2mode_above_tight_all_modes_upper = float(x17c_bench_q - e20_all_hi)
     e20_rigorous_tail_ok = bool(
         certified_E["E20"].rad() <= 1e-8
         and max_s_dual_err < 1e-18
         and all_modes_inside_2mode_cert
     )
-    x17c_benchmark_contained = bool(e00_ok and e10_ok and e01_ok and x17c_2mode_reproduced and x17c_1mode_reproduced)
+    x17c_benchmark_contained = bool(
+        e00_ok and e10_ok and e01_ok and x17c_2mode_reproduced and x17c_1mode_reproduced and x17c_2mode_inside_2mode_cert
+    )
 
     # G2c: Build certified T6 Tree + Genus-1 Keyhole + M1 Conversion Boxes at M_gap = M_s/2
     m1_data = json.loads((ROOT / "results" / "m1_cusp_matching.json").read_text(encoding="utf-8"))
@@ -1101,6 +1115,9 @@ def run() -> dict:
             "reproduces_17c_1mode_11digits": x17c_1mode_reproduced,
             "reproduces_x17c_2mode_11digits": x17c_2mode_reproduced,
             "all_modes_inside_2mode_certified_box": all_modes_inside_2mode_cert,
+            "x17c_2mode_inside_2mode_certified_box": x17c_2mode_inside_2mode_cert,
+            "x17c_2mode_inside_tight_all_modes_box": x17c_2mode_inside_tight_all_modes,
+            "x17c_2mode_minus_tight_all_modes_upper": x17c_2mode_above_tight_all_modes_upper,
         },
         "t6_gap_coefficients": {
             "tree_at_gap": {k: arb_record(tree_gap[k]) for k in CONTACTS},

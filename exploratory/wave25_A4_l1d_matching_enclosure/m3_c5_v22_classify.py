@@ -256,7 +256,7 @@ def run() -> dict:
             "track24m_c5_v22_sha256": c5_sha,
             "track24m_row_model_sha256": rm_sha,
             "m2_modular_enclosure_sha256": m2_sha,
-            "m2_git_commit_pin": M2_COMMIT_PIN,
+            "m2_initial_commit": M2_COMMIT_PIN,
             "synthetic_tolerance_padding": ["0", "0", "0", "0"],
         },
         "classifications": {
