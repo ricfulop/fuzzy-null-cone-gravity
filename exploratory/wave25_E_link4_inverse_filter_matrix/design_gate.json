@@ -1,0 +1,152 @@
+{
+  "classifier_code": {
+    "path": "classifier.py",
+    "sha256": "18fd39b696076b8e05a4d59dcaa1fc75e543e09e90d0b8f64464f8344c78aede"
+  },
+  "compute_guardrails": {
+    "backend": "local_cpu",
+    "gate_5_open_enforced": true,
+    "mac_load_limit_1m": 24,
+    "max_concurrent_heavy_jobs": 1,
+    "max_threads_per_job": 2,
+    "no_git_push": true,
+    "no_pr": true,
+    "no_tracked_launch_under_steer_411": true,
+    "paper_folders_untouched": [
+      "paper1",
+      "paper2",
+      "paper3_su3_kms",
+      "paper4_4d_graviton_bootstrap"
+    ],
+    "remote_spend_usd": 0
+  },
+  "core_link": "Link 4 -> Link 3 Active Inverse Filter Synthesis (Errata 36, 65, 67)",
+  "disjoint_scope_boundaries": {
+    "e_schema_owned_by_swift_lumen": "exploratory/wave25_E_survival_schema/ (JSON schema specification & schema validation, commit 1940d96)",
+    "individual_corridors": "Consumed read-only from audited Wave 25 Link 4 commits with zero edits to sibling branches",
+    "this_track_owned": "Unified multi-corridor fail-closed Day-0 evaluator combining all 7 audited Link 4 bug fixes into quantitative survival corridors & conditional kill-boxes across all 5 Link 3 model classes, Lean 4.36.0 pure-Init formalization, and master survival matrix figure"
+  },
+  "honest_open_limits": [
+    "Gate 5 remains OPEN until a stabilized Link 3 vacuum supplies full UV-to-IR EFT intervals (GUT scale / X-boson mass, proton decay operator coefficients, H_*, tau_a, Lambda_UV, reheating T_rh, and Yukawa 5th-force couplings).",
+    "Zero Link 3 compactifications are claimed to pass Gate 5 prematurely; C2b Polytope 249 exports and KS Route b champions map fail-closed to OPEN or UNRESOLVED_OR_OPEN where open slots exist.",
+    "Short-range gravity non-exclusion in [38.6, 100] um emits OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW, never a global COMPATIBLE certificate."
+  ],
+  "link3_model_classes": {
+    "C1_Ftheory_Z2_Bisection": {
+      "commits": [
+        "e925f64",
+        "d5fd0db",
+        "a3259b0",
+        "cb517c5"
+      ],
+      "summary": "Z2 bisection F-theory GUT over P4 base (chi(Y4)=3294, vertical flux obstructed in d5fd0db; non-vertical C1 remainder flux open)"
+    },
+    "C2a_KT_Z6_Asymmetric_Orbifold": {
+      "commits": [
+        "86e8d08"
+      ],
+      "summary": "Kakushadze-Tye Z6 asymmetric orbifold (F1 Table V audit gate frozen; run held under #411)"
+    },
+    "C2b_NonDiag_Fibered_IIB": {
+      "commits": [
+        "877dc38"
+      ],
+      "summary": "Non-diagonal K3-fibered IIB KKLT (poly249_nondiag_kklt_Nc8 & poly249_pure_plvs_S8; Link 4 inputs conditional/open)"
+    },
+    "C3_Kimura_V5_Z3_Z4": {
+      "commits": [
+        "bf61186",
+        "c978b40",
+        "f4c9547"
+      ],
+      "summary": "Kimura V5 Z3/Z4 multi-section genus-one F-theory (Link 4 UV/IR scales open)"
+    },
+    "Route_b_KS_B1_B2_B5": {
+      "commits": [
+        "58bd369",
+        "9361818",
+        "48f903c",
+        "9c744f7",
+        "a0af55f"
+      ],
+      "summary": "Kreuzer-Skarke favorable P2/dP1 orientifolds + PFVs (ks_h60_4 L_true=32 h21+=1 & ks_h61_4 h11_minus>0 exchange open)"
+    }
+  },
+  "model_family": "Gemini",
+  "owner": "@swift-voxel",
+  "planned_deliverables": {
+    "figure_dpi": 300,
+    "figure_font": "Arial",
+    "figures": [
+      "figures/link4_inverse_filter_matrix.png",
+      "figures/link4_inverse_filter_matrix.pdf"
+    ],
+    "handoff": "matrix_handoff.json",
+    "lean_file": "lean/InverseFilterMatrix.lean",
+    "lean_min_mutations_killed": 6,
+    "lean_min_theorems": 16,
+    "report": "report.md",
+    "reproduce": "reproduce.py",
+    "results": "results/survival_matrix.json",
+    "tests": "test_matrix.py"
+  },
+  "reconciled_corridors": {
+    "axiverse_fa_and_superradiance": {
+      "arxiv": [
+        "2009.07206",
+        "1711.00859"
+      ],
+      "audit_provenance": "@swift-krypton 7887dd4 + @voxel AMD-01 #339 + #514 rank-N_c guard",
+      "rule": "Requires strict Python scope_verified is True; stellar BHSR [2.5e-13, 3.0e-11] eV kill band for unquenched f_pert >= 1e16 GeV"
+    },
+    "cosmological_neutrino_mass_sum": {
+      "arxiv": [
+        "2503.14744",
+        "2410.05380"
+      ],
+      "audit_provenance": "@lattice 6b3f635 + @swift-krypton #451",
+      "rule": "Physical NuFIT 6.0 oscillation-prior 95% windows under DESI DR2: NO [0.05878431, 0.101] eV, IO [0.09892233, 0.133] eV (IO NOT empty)"
+    },
+    "primordial_r_and_axion_cdi": {
+      "arxiv": [
+        "2110.00483",
+        "2606.11312"
+      ],
+      "audit_provenance": "@swift-prism cc56d75 + @swift-voxel X-E-AxionIso 69f07a4 (F01 fixed)",
+      "rule": "BK18 r_0.05 < 0.036 (95% CL) + PR4 NPIPE beta_iso < 0.0245 with T_GH < f_I PQ-restoration check, exact harmonic variance 2*s^2*(2+s^2)/(1+s^2)^2, and strict non-bool n_ii/correlation"
+    },
+    "proton_dim5_p_Knu": {
+      "arxiv": [
+        "1408.1195",
+        "2002.03005"
+      ],
+      "audit_provenance": "@swift-xenon 0a3e70a/b56a079 + @swift-krypton #375 + @calcite #386/#431",
+      "rule": "SK 90% CL tau_hi < 5.9e33 yr EXCLUDED; contact UNRESOLVED; DUNE 400 kt-yr 1.3e34 yr forecast strictly separated from swapped 8.7e33..1.1e34 e+pi0 numbers"
+    },
+    "proton_dim6_p_epio": {
+      "arxiv": [
+        "2010.16098",
+        "1805.04163",
+        "2203.02029"
+      ],
+      "audit_provenance": "@swift-cobalt 62dece7/d6f2f64 #399/#516 + @spline bdf821b",
+      "rule": "SK 90% CL tau_hi < 2.4e34 yr EXCLUDED; tau_lo >= 2.4e34 yr COMPATIBLE; HK 7.8e34 (10yr) & 1.0e35 (20yr CL unstated) forecast-only"
+    },
+    "short_range_gravity_2d_box": {
+      "arxiv": [
+        "2002.11761"
+      ],
+      "audit_provenance": "@calcite ff70da4 #479/#503 + @swift-argon 7d556ac",
+      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um under matched abs_alpha+gaussian_window_2sigma and complete {18w,54w,120w} harmonics; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW"
+    },
+    "thermal_axiverse_and_modulus_dneff": {
+      "arxiv": [
+        "1807.06209"
+      ],
+      "audit_provenance": "@voxel be44c59 / 80df7a4 #502",
+      "rule": "Delta N_eff vs 0.17 (95% CL) supporting open-upper [lo, None]; exact contact ([0.17, 0.17], [0.17, 0.25], [0.17, None], [0.10, 0.17]) UNRESOLVED"
+    }
+  },
+  "schema_version": "wave25-E-link4-inverse-filter-matrix-gate/1",
+  "track_id": "wave25_E_link4_inverse_filter_matrix"
+}
