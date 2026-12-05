@@ -265,7 +265,7 @@ def _exact_entry_row(kin, m, e1, eps_up):
 
 
 def test_exact_entry_rows_at_both_points_give_d_zero_and_cG_one():
-    # Exact-row fixture (swift-pumice, #2260) at xi = (1,0,0,0), rows for e = e_x, e = k1 and e = e_x + k1/5.
+    # Exact-row fixture (pumice, #2260) at xi = (1,0,0,0), rows for e = e_x, e = k1 and e = e_x + k1/5.
     # 'sym' (the archived point): (96,48,48), (360,0,0), (168,48,48).
     # 'gen' (the second U2-T2 point): (40,20,20), (400,0,0), (120,20,20).
     expected = {
