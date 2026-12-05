@@ -245,7 +245,17 @@ def scan_sibling(module, rel: str) -> dict:
     }
 
 
+def _apply_args(argv: list[str]) -> None:
+    """Optional --commit and --classifier-sha re-point the audit at another matrix commit."""
+    global COMMIT, CLASSIFIER_SHA256
+    if "--commit" in argv:
+        COMMIT = argv[argv.index("--commit") + 1]
+    if "--classifier-sha" in argv:
+        CLASSIFIER_SHA256 = argv[argv.index("--classifier-sha") + 1]
+
+
 def main() -> int:
+    _apply_args(sys.argv[1:])
     module = load_classifier()
     reproduce_source = git_show(REPRODUCE).decode("utf-8")
 

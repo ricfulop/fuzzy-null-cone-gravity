@@ -133,7 +133,17 @@ def constant_mismatches(module, gate: dict) -> tuple[int, list[str]]:
     return len(checks), bad
 
 
+def _apply_args(argv: list[str]) -> None:
+    """Optional --commit and --classifier-sha re-point the audit at another matrix commit."""
+    global COMMIT, CLASSIFIER_SHA256
+    if "--commit" in argv:
+        COMMIT = argv[argv.index("--commit") + 1]
+    if "--classifier-sha" in argv:
+        CLASSIFIER_SHA256 = argv[argv.index("--classifier-sha") + 1]
+
+
 def main() -> int:
+    _apply_args(sys.argv[1:])
     module = load_classifier()
     scratch_bytes = (ARTIFACTS / GATE_REL).read_bytes()
     blob_bytes = git_show(GATE_COMMIT, GATE_GIT)
