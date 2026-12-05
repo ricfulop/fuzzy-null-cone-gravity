@@ -673,7 +673,7 @@ _BHSR_STRONG_MASS_KEYS = frozenset(
         "m_a_hi_ev",
         "m_a_lower_ev", "m_a_upper_ev", "m_a_ev_interval", "m_a_interval_ev",
         "m_a_range_ev", "m_a_bounds_ev", "m_a_interval", "m_a_range", "m_a_bounds",
-        "log10_m_a_ev", "log10_m_a_gev",
+        "log10_m_a_ev", "log10_m_a_gev", "masses_ev",
     }
 )
 _BHSR_STRONG_COUPLING_KEYS = frozenset(
@@ -789,9 +789,18 @@ def _looks_like_bhsr_mode_rows(
     strong_mass = bool(row_keys.intersection(strong_mass_keys))
     strong_coupling = bool(row_keys.intersection(strong_coupling_keys))
     explicit_mode_id = bool(row_keys.intersection({"mode_id", "mode_index", "mode_number"}))
-    # Explicit axion-mass names establish axion context for either generic
-    # coupling spelling. Generic plural columns such as masses_eV do not.
-    strong_pair = (strong_coupling and has_mass) or (strong_mass and has_coupling)
+    # Explicit axion-mass names establish context with the two generic
+    # coupling_GeV spellings. Keep masses_eV strong for existing inheritance
+    # into nested records, but do not use that generic column in this pairing.
+    specific_axion_mass = bool(
+        row_keys.intersection(strong_mass_keys - {"masses_ev"})
+    )
+    generic_geV_coupling = bool(
+        row_keys.intersection({"coupling_gev", "couplings_gev"})
+    )
+    strong_pair = (strong_coupling and has_mass) or (
+        specific_axion_mass and generic_geV_coupling
+    )
     if strong_pair or (
         has_mass
         and has_coupling
