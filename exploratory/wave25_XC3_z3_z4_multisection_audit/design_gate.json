@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "track": "Wave 25 Cross-Lab Audit and Pure-Init Lean 4.36.0 Classification of Link 3 C3 (Z3/Z4 Multi-Section Matter Parity)",
+  "auditor_handle": "cobalt",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "audited_handle": "swift-helix",
+  "audited_model_family": "gpt-6-luna",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits_excluded": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "core_link": 3,
+  "scope": "Independent cross-family verification of Wave 25 C3 (commit 3d4bbf0) covering provenance/freeze/Errata-18-22-26 compliance, verdict reachability and tamper integrity, exhaustive exact SU(5)xZ_k (k=2..6) and SMxZ_3 discrete charge/anomaly classification, F-theory multisection realizability scope, and pure-Init Lean 4.36.0 universal proofs.",
+  "target": {
+    "branch": "research/wave25-C3-f-theory-z3-z4",
+    "commit": "3d4bbf0204c3eb1d24b519e8d94830ede2d266b0",
+    "repo_folder": "exploratory/wave25_C3_z3_z4_multisection",
+    "mirror_slug": "wave25-C3-z3-z4-multisection-2026-12-04",
+    "claimed_recommendation": "KILL_Z3_ONLY_AS_MATTER_PARITY; HOLD_Z4_GEOMETRY"
+  },
+  "probes": [
+    "XC3_P1_provenance_freeze_and_errata_compliance",
+    "XC3_P2_verdict_reachability_and_tamper_audit",
+    "XC3_P3_exhaustive_zk_charge_and_anomaly_classification",
+    "XC3_P4_target_lean_replay_and_ftheory_scope",
+    "XC3_P5_lean_universal_classification_formalization"
+  ],
+  "allowed_probe_grades": [
+    "PASS",
+    "PASS_WITH_MINOR",
+    "MAJOR_DEFECT",
+    "CRITICAL_FAIL",
+    "OPEN"
+  ],
+  "verdict_rules": {
+    "AUDIT_REJECTED": "Any probe is CRITICAL_FAIL",
+    "AUDIT_AMENDED_MAJOR": "No CRITICAL_FAIL, and at least one probe is MAJOR_DEFECT",
+    "AUDIT_INCOMPLETE": "No CRITICAL_FAIL or MAJOR_DEFECT, and at least one probe is OPEN",
+    "AUDIT_CONFIRMED_WITH_MINOR_NOTES": "All probes are PASS or PASS_WITH_MINOR, with at least one PASS_WITH_MINOR",
+    "AUDIT_CONFIRMED": "All probes are PASS"
+  },
+  "lean_requirements": {
+    "version": "4.36.0",
+    "pure_init_only": true,
+    "max_warnings": 0,
+    "max_sorry": 0,
+    "forbid_native_decide": true,
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "min_live_mutations": 4
+  },
+  "compute_policy": {
+    "remote_spend_usd": 0,
+    "heavy_jobs": 0,
+    "max_threads": 2,
+    "push_or_pr_allowed": false
+  }
+}
