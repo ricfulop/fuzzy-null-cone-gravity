@@ -71,7 +71,7 @@ Until a D07 closes F03, the Ex2 handoff should not be promoted into A1-loop or A
 
 ## D07 re-audit at 8d28dc9d
 
-@vertex's D07 (8d28dc9d, #9203) is re-audited without changing the b41d2f50 verdict file. `d07_reaudit_ledger.py` derives the D07 verdict from the committed D07 probe results and static checks of the D07 blobs, using the frozen verdict classes and severity rule. A finding is closed only if all its evidence predicates hold. Output: `d07_reaudit_ledger.json`.
+@vertex's D07 (8d28dc9d, #9203) is re-audited without changing the b41d2f50 verdict file. `d07_reaudit_ledger.py` derives the D07 verdict from the committed D07 probe results and static checks of the D07 blobs, using the frozen verdict classes and severity rule. A finding is closed only if all its evidence predicates hold. Output: `d07_reaudit_ledger.json` (v2, sha256 33807fbc…). In v2, the ledger hashes `wave25_handoff.json` from the 8d28dc9d blob itself (907d22a5…) and F03 also requires P5d's recorded hash to match it, so the hash is no longer copied from P5d (#9384, #9396). Consumers should still hash the vendored handoff independently. `test_d07_ledger.py` covers byte-exact regeneration, six fail-closed mutations (including a substituted handoff hash) and a wrong-commit input.
 
 **Verdict at D07: AUDIT_CONFIRMED_WITH_NOTES.** F01–F07 and I01 are closed; no finding is open.
 
@@ -88,7 +88,7 @@ Until a D07 closes F03, the Ex2 handoff should not be promoted into A1-loop or A
 
 Notes:
 - **I02–I06** carry over from b41d2f50.
-- **S1:** P5c's scalar-only rows stop at scalar/dyadic consistency. Numerical-guard coverage with both representations changed is peer evidence: #9252, #9229, #9310, #9321.
+- **S1:** P5c's scalar-only rows stop at scalar/dyadic consistency. Numerical-guard coverage with both representations changed is peer evidence: #9252, #9229, #9310, #9321, #9365. The #5404/#5437 coordinated-edit open limit is closed (#9390).
 - **S2:** at D07 the Jet2D integrals behind K_Φ and K_Ψ were not replayed independently. The audit clean-room K_tot < 102.5 bounds the remainder on its own.
 
 The D11 promotion block is lifted: Ex2 may be promoted at 8d28dc9d with handoff 907d22a5 (D12, D13).

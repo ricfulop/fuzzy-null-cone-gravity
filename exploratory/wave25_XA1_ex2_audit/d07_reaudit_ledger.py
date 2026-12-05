@@ -4,8 +4,11 @@ Reads the committed D07 probe results (P5c v3, P5d, P5b) and the static checks l
 re-audit verdict with the frozen design_gate.json classes and severity rule: any open CRITICAL gives AUDIT_REFUTED,
 any open MAJOR gives AUDIT_FINDINGS_MAJOR, any open MINOR or recorded note gives AUDIT_CONFIRMED_WITH_NOTES.
 A finding is closed only if every one of its evidence predicates holds; a missing or malformed results file raises.
+v2 (@calcite #9384, @pumice #9396): handoff_sha256 is hashed here from the 8d28dc9d blob, not copied from P5d, and
+F03 also needs P5d's recorded handoff hash to equal it.
 Run from this folder: PYTHONDONTWRITEBYTECODE=1 uv run -q --isolated --no-project python -B d07_reaudit_ledger.py
 """
+import hashlib
 import json
 import subprocess
 from fractions import Fraction
@@ -25,9 +28,12 @@ def load(name):
     return d
 
 
+def blob_bytes(rel):
+    return subprocess.run(["git", "show", f"{TC}:{TP}/{rel}"], cwd=TOP, capture_output=True, check=True).stdout
+
+
 def blob(rel):
-    return subprocess.run(["git", "show", f"{TC}:{TP}/{rel}"], cwd=TOP, capture_output=True, text=True,
-                          check=True).stdout
+    return blob_bytes(rel).decode()
 
 
 def main():
@@ -41,6 +47,7 @@ def main():
     c0 = e2["rays"]["pi/2"]["T3"]["ig2"]["tail_ge_Bcut"]
     c0d = c0["c0_eff_quadratic_lb_dyadic"]
     c0_exact = Fraction(int(c0d["man"])) * Fraction(2) ** c0d["exp"]
+    handoff_sha = hashlib.sha256(blob_bytes("wave25_handoff.json")).hexdigest()
     checks = {
         "F01_q_series_2k_minus_1": "Q(2 * k - 1) * a_k / Q(4)" in cert,
         "F01_q_series_64_over_4k_minus_63": "(Q(64) / Q(4 ** k) - Q(63))" in cert,
@@ -49,6 +56,7 @@ def main():
         "F01_F02_K_tot_max_below_audit_bound_102p5": kmax < 102.5,
         "F03_p5c_f03_closed": p5c["f03_closed"] is True and p5c["classifier_ok"] is True
         and p5c["undetected"] == [] and p5c["f03_not_evidence_check"] == [],
+        "F03_handoff_sha_matches_blob": p5d["handoff_sha256"] == handoff_sha,
         "F03_p5d_pass": p5d["P5d_pass"] is True and p5d["handoff_records_T3_remainder_constants"] is True
         and p5d["handoff_overall_verdict"] == PASS,
         "F04_report_rounds_down": "b_HMRV_max >= 3.6487e+25" in rep and ">= 7.1235e+25" in rep,
@@ -61,7 +69,7 @@ def main():
     }
     need = {"F01": ["F01_q_series_2k_minus_1", "F01_q_series_64_over_4k_minus_63", "F01_F02_K_tot_max_below_audit_bound_102p5"],
             "F02": ["F02_residual_plus_sign", "F02_exact_origin_values", "F01_F02_K_tot_max_below_audit_bound_102p5"],
-            "F03": ["F03_p5c_f03_closed", "F03_p5d_pass"],
+            "F03": ["F03_p5c_f03_closed", "F03_p5d_pass", "F03_handoff_sha_matches_blob"],
             "F04": ["F04_report_rounds_down"], "F05": ["F05_p5c_tail_ir_closed", "F05_p5b_all_detected"],
             "F06": ["F06_directed_dyadic_down"], "F07": ["F07_print_rounding_ratio_recorded"], "I01": ["I01_comment_fixed"]}
     sev = {"F01": "MAJOR", "F02": "MAJOR", "F03": "MAJOR", "F04": "MINOR", "F05": "MINOR", "F06": "MINOR",
@@ -84,8 +92,8 @@ def main():
         verdict = "AUDIT_CONFIRMED_WITH_NOTES"
     else:
         verdict = "AUDIT_CONFIRMED"
-    out = {"schema": "wave25_XA1_ex2_audit_d07_ledger_v1", "target_commit": TC, "prior_verdict_commit": "b41d2f50",
-           "prior_verdict": "AUDIT_FINDINGS_MAJOR", "handoff_sha256": p5d["handoff_sha256"],
+    out = {"schema": "wave25_XA1_ex2_audit_d07_ledger_v2", "target_commit": TC, "prior_verdict_commit": "b41d2f50",
+           "prior_verdict": "AUDIT_FINDINGS_MAJOR", "handoff_sha256": handoff_sha,
            "K_tot_ub_max": kmax, "checks": checks, "findings": findings, "open_findings": open_, "notes": notes,
            "verdict_at_d07": verdict}
     (HERE / "d07_reaudit_ledger.json").write_text(json.dumps(out, indent=1, sort_keys=True, allow_nan=False) + "\n")

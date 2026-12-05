@@ -6,6 +6,7 @@
   "F01_q_series_64_over_4k_minus_63": true,
   "F02_exact_origin_values": true,
   "F02_residual_plus_sign": true,
+  "F03_handoff_sha_matches_blob": true,
   "F03_p5c_f03_closed": true,
   "F03_p5d_pass": true,
   "F04_report_rounds_down": true,
@@ -38,7 +39,8 @@
    "closed_at_d07": true,
    "evidence": [
     "F03_p5c_f03_closed",
-    "F03_p5d_pass"
+    "F03_p5d_pass",
+    "F03_handoff_sha_matches_blob"
    ],
    "severity": "MAJOR"
   },
@@ -89,7 +91,7 @@
  "open_findings": [],
  "prior_verdict": "AUDIT_FINDINGS_MAJOR",
  "prior_verdict_commit": "b41d2f50",
- "schema": "wave25_XA1_ex2_audit_d07_ledger_v1",
+ "schema": "wave25_XA1_ex2_audit_d07_ledger_v2",
  "target_commit": "8d28dc9d",
  "verdict_at_d07": "AUDIT_CONFIRMED_WITH_NOTES"
 }
