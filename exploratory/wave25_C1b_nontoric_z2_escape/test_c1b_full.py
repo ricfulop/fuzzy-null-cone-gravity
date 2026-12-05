@@ -7,11 +7,13 @@ import shutil
 import subprocess
 import sys
 
+import matplotlib
 import pytest
 
 import make_figures as mf
 import reproduce as rep
 import verdict as v0
+import verdict_guarded_v3 as vg3
 
 LANE_DIR = Path(__file__).resolve().parent
 
@@ -70,11 +72,17 @@ def test_figure_arial_only_deterministic_and_lean_certificate_hygiene(tmp_path: 
     assert len(fonts) >= 1
     assert all("arial" in f.lower() for f in fonts)
 
-    # Verify regenerating both PNG and PDF into a fresh mirror matches committed bytes bit-for-bit
+    # Verify two-run self-determinism & Arial-only fonts on ANY matplotlib version (cipher #10156 MINOR-1, helix #10179),
+    # and exact bit-identity against committed figures under the pinned reference matplotlib==3.10.6.
     mirror = _copy_lane_gitless(tmp_path / "fig_det")
-    fig_res = mf.build_figure(mirror)
-    assert fig_res["png_sha256"] == rep._sha256_file(png_path)
-    assert fig_res["pdf_sha256"] == rep._sha256_file(pdf_path)
+    fig_res_1 = mf.build_figure(mirror)
+    fig_res_2 = mf.build_figure(mirror)
+    assert fig_res_1["figure_arial_only_pass"] is True
+    assert fig_res_1["png_sha256"] == fig_res_2["png_sha256"]
+    assert fig_res_1["pdf_sha256"] == fig_res_2["pdf_sha256"]
+    if matplotlib.__version__ == "3.10.6":
+        assert fig_res_1["png_sha256"] == rep._sha256_file(png_path)
+        assert fig_res_1["pdf_sha256"] == rep._sha256_file(pdf_path)
 
     g5 = v0.strict_load_file(LANE_DIR / "results" / "g5_lean_status.json")
     assert g5["lean_version"] == "4.36.0"
@@ -179,3 +187,23 @@ def test_raw_result_frozen_custody_and_hygiene_tampers_rejected(tmp_path: Path) 
     rep_md.write_text(rep_md.read_text("utf-8") + "\n" + "/" + "Users/fake/path\n", encoding="utf-8")
     with pytest.raises(AssertionError):
         rep.check_all(mirror_h)
+
+
+def test_b7_projected_360_79_negative_control_rejected(tmp_path: Path) -> None:
+    """Negative control (helix #10127, calcite #10161): B7 projected norm 360/79 & tadpole 7009/79 -> GATE_ERROR."""
+    mirror = _copy_lane_gitless(tmp_path / "b7_proj_360_79")
+    g4_path = mirror / "results" / "g4_quantization_tadpole.json"
+    g4 = json.loads(g4_path.read_text("utf-8"))
+    b7 = g4["quantization_audits"][7]
+    b7["G4_squared_algebraic"] = "360/79"
+    b7["n_D3_without_hypercharge"] = "7009/79"
+    b7["bounded_coset_residue"] = "57/79"
+    b7["bounded_coset_m_max"] = 88
+    b7.pop("horizontal_orthogonal_flux_coset", None)
+    g4_path.write_text(json.dumps(g4, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+    manifest = {rel: rep._sha256_file(mirror / rel) for rel in vg3.RAW_RESULT_KEYS}
+    res = vg3.evaluate_from_result_files_v3(manifest, mirror, gate_dir=mirror)
+    assert res["overall_verdict"] == "GATE_ERROR"
+    assert any("3x3 chirality Gram M solve 360/77" in e for e in res["errors"])
+    assert any("g4 witness values mismatch g4 on B7_BlL4_BlL3_B0_dP4_FlatOptB" in e for e in res["errors"])

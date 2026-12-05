@@ -9,6 +9,7 @@ Exact-arithmetic, Lean 4.36.0-certified, and zero-import-reproducible F-theory $
 ## Dependencies
 
 - Python `>= 3.11` with `pytest`, `matplotlib`, and `numpy` (required by `make_figures.py` and `test_c1b_full.py`).
+- Bit-exact committed figure bytes (`PNG` `118b0400…`, `PDF` `98db2a8c…`) were generated with `matplotlib==3.10.6` and `numpy==2.3.3`. Other `matplotlib` versions still pass `reproduce.py --check` (which checks the committed files directly) and the full `pytest` suite (which verifies two-run self-determinism and Arial-only fonts on any version, plus byte-equality to committed figures when `matplotlib==3.10.6`).
 - `pdffonts` (Poppler) for Arial-only PDF font verification in `reproduce.py --check`.
 - Lean `4.36.0` (only required for `--full` regeneration of `lean/Wave25C1bCert.lean`; `--check` and `pytest` run offline without invoking Lean).
 
@@ -25,8 +26,8 @@ python3 -I -B reproduce.py --check
 # 2. Complete verification & forgery-rejection suite (using system Python with pytest, matplotlib, numpy)
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -I -B -m pytest -p no:cacheprovider -W error -q
 
-# 2b. Complete verification suite in an isolated uv environment
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run --with pytest --with matplotlib --with numpy \
+# 2b. Complete verification suite in an isolated uv environment (pinned to reference matplotlib/numpy for bit-exact figure check)
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run --with pytest --with matplotlib==3.10.6 --with numpy==2.3.3 \
   python -I -B -m pytest -p no:cacheprovider -W error -q
 
 # 3. Standalone zero-import crosscheck (stdlib only, zero third-party packages)
