@@ -689,6 +689,7 @@ _BHSR_STRONG_COUPLING_KEYS = frozenset(
     }
 )
 _BHSR_TAU_KEYS = frozenset({"tau_a", "instanton_prefactor_gev"})
+_BHSR_GENERIC_WEAK_COUPLING_KEYS = frozenset({"coupling_gev", "couplings_gev"})
 
 
 def _looks_like_bhsr_mode_rows(
@@ -796,7 +797,7 @@ def _looks_like_bhsr_mode_rows(
         row_keys.intersection(strong_mass_keys - {"masses_ev"})
     )
     generic_geV_coupling = bool(
-        row_keys.intersection({"coupling_gev", "couplings_gev"})
+        row_keys.intersection(_BHSR_GENERIC_WEAK_COUPLING_KEYS)
     )
     strong_pair = (strong_coupling and has_mass) or (
         specific_axion_mass and generic_geV_coupling
@@ -877,9 +878,31 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
                 child_dicts > 1
                 and (bool(path_tokens.intersection(collection_tokens)) or indexed_mapping)
             )
-            direct_keys = {str(key).lower().replace("-", "_") for key in node}
+            norm_items = [
+                (str(key).lower().replace("-", "_"), child)
+                for key, child in node.items()
+            ]
+            direct_keys = {key for key, _ in norm_items}
+            direct_inherited_keys = set(direct_keys.intersection(field_keys))
+            direct_inherited_keys.difference_update(
+                key
+                for key, child in norm_items
+                if key in _BHSR_GENERIC_WEAK_COUPLING_KEYS and child is None
+            )
+            scalar_coupling_aliases = (
+                frozenset({"coupling_gev"})
+                if any(
+                    key in {"coupling", "couplings"}
+                    and child is not None
+                    and not isinstance(child, (dict, list))
+                    for key, child in norm_items
+                )
+                else frozenset()
+            )
             child_inherited = (
-                inherited_keys | frozenset(direct_keys.intersection(field_keys))
+                inherited_keys
+                | frozenset(direct_inherited_keys)
+                | scalar_coupling_aliases
                 if not is_owner_scalar_record
                 else frozenset()
             )
@@ -903,12 +926,18 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
                     bool(child_inherited.intersection(strong_keys | _BHSR_TAU_KEYS))
                     or axion_context
                 )
+                inherited_generic_coupling = bool(
+                    child_inherited.intersection(_BHSR_GENERIC_WEAK_COUPLING_KEYS)
+                )
+                # Carry weak generic coupling fields only across collection
+                # edges. Each child row still needs axion or mode evidence,
+                # such as an explicit axion-mass alias, to reject.
                 child_keys = (
                     child_inherited
                     if (
                         isinstance(child, (dict, list))
                         and child_collection_context
-                        and inherited_axion_fields
+                        and (inherited_axion_fields or inherited_generic_coupling)
                     )
                     else frozenset()
                 )
