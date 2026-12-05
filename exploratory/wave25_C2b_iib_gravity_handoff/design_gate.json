@@ -13,7 +13,8 @@
       "https://arxiv.org/abs/2002.11761",
       "https://arxiv.org/abs/hep-ph/0611184"
     ],
-    "confidence_percent": 95
+    "published_confidence_percent": 95,
+    "gaussian_2sigma_coverage_percent": 95.45
   },
   "constants": {
     "hbar_c_mev_um": "197.3269804",
@@ -56,6 +57,11 @@
       "decision_id": "G12",
       "source": "X-E-Schema-C2bBridge #634 XAB-M1",
       "change": "Pin and require Lee Fig. 5 construction gaussian_window_2sigma on both the reference filter and matched response."
+    },
+    {
+      "decision_id": "G13",
+      "source": "X25-E-SRG-STAT #862 SRGS01",
+      "change": "Keep Lee's published 95% label distinct from the 95.45% numerical coverage of the pinned two-sided Gaussian 2sigma construction."
     }
   ],
   "verdicts": [

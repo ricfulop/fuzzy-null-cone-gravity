@@ -268,7 +268,8 @@ def build_handoff():
         "likelihood_convention": gate["reference_filter"]["likelihood_convention"],
         "single_yukawa_limit": {
             "source": gate["reference_filter"]["likelihood_source"],
-            "confidence_percent": gate["reference_filter"]["confidence_percent"],
+            "published_confidence_percent": gate["reference_filter"]["published_confidence_percent"],
+            "gaussian_2sigma_coverage_percent": float(gate["reference_filter"]["gaussian_2sigma_coverage_percent"]),
             "mode_sign_subset": "attractive_only",
             "signed_alpha_min_inclusive": gate["constants"]["single_yukawa_alpha_min_inclusive"],
             "comparison_quantity": "abs_alpha",

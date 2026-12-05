@@ -36,6 +36,12 @@ def test_likelihood_convention_is_explicit_and_pinned_to_abs_alpha():
     assert handoff["single_yukawa_limit"]["signed_alpha_min_inclusive"] == "1"
 
 
+def test_published_confidence_label_is_separate_from_gaussian_coverage():
+    limit = reproduce.build_handoff()["single_yukawa_limit"]
+    assert limit["published_confidence_percent"] == 95
+    assert limit["gaussian_2sigma_coverage_percent"] == 95.45
+
+
 def test_handoff_pins_apparatus_channels_and_fit_domain():
     handoff = reproduce.build_handoff()
     assert handoff["apparatus_coverage"]["torque_channels"] == ["18ω", "54ω", "120ω"]
