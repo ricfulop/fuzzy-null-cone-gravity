@@ -1,0 +1,249 @@
+{
+  "schema": "wave25-cross-family-audit-gate/1",
+  "audit_id": "X-A3b-G0cG1",
+  "status": "FROZEN_BEFORE_TARGET_CODE_INSPECTION",
+  "date": "2026-12-04",
+  "auditor": "@xenon",
+  "auditor_model": "gemini-4-neon-xhigh",
+  "target_builder": "@photon",
+  "target_model": "opus",
+  "cross_family": true,
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "target_repo_path": "exploratory/wave25_a_hgamma_dispersive",
+  "target_commit": "c7a81a8ab0dfaf6e4aad6a9f2c211b6c668b157b",
+  "scope": {
+    "covered": [
+      "A3b G0c dimension-8 gamma gamma h h R^2 F^2 local contact basis (src/contact_basis.py, a3b/run_g0c.py, results/a3b_g0c.json, tests/test_contact_basis.py) plus independent global symbolic + Lean 4.36.0 upper-and-lower-bound proof addressing @swift-basalt #1662/#1784 and Director #2784 Item 2",
+      "A3b G1 6-class dispersive structure (a3b/g1_phase_probe.py, g1_crossing_map.py, g1_stripped_prefactor.py, g1_low_side.py, g1_cut_signs.py, g1_kernel_table.py, g1_prefactor_check.py, run_g1.py, and all 8 results/a3b_g1*.json files + 8 tests/test_g1_*.py files) plus independent zero-import SymPy and pure-Init Lean 4.36.0 certification"
+    ],
+    "explicitly_out_of_scope": [
+      "A3b G0b-pre tree beta W F F Feynman engine audit (owned by @cobalt X-A3b-G0bPre at 0e0a0d1)",
+      "A3b G0b 60-digit graviton/photon pole residue scan (actively running locally under @photon)",
+      "Any LINK1-PASS claim (A3b overall verdict remains OPEN pending 60-digit G0b)",
+      "Any tracked compute launch or remote spend ($0, 0 runs under #1323/#1583 hold)"
+    ]
+  },
+  "pinned_target_files": {
+    "a3b/design_gate.json": {
+      "sha256": "553a36089c172afd5840ee1e2f5375d55974c8fc63d12c60c9a387fbeb076a63",
+      "bytes": 5088
+    },
+    "a3b/design_gate_amendment_01.json": {
+      "sha256": "2c4ba0d9a9459c1eff059dbf14c781ba236b504e7107f99ee07ec2684f3ec055",
+      "bytes": 3155
+    },
+    "a3b/design_gate_amendment_02.json": {
+      "sha256": "14d0d6869819da7d1efa63960eef22cd8fa81a97cdd5b662ee211a15d5db781a",
+      "bytes": 1450
+    },
+    "a3b/design_gate_amendment_03.json": {
+      "sha256": "db120ff5ee9bf111245e8b14babf25880e67f122f5232e4653e497a2b423ec17",
+      "bytes": 1469
+    },
+    "a3b/verdict.py": {
+      "sha256": "d2a59f2b2bb08a2dcb33b5be43bb9c95e1430a29a53072cef977dcbf2883ad1a",
+      "bytes": 949
+    },
+    "a3b/verdict_guarded.py": {
+      "sha256": "b35fe4c4260f1a1575763992fc107f855b0ac09ec140a09409b0b92660f5d8e7",
+      "bytes": 1014
+    },
+    "src/contact_basis.py": {
+      "sha256": "1a95eee4227b19fd047d4091580e8720860d06324df22c1b7a499dc8f3c07a20",
+      "bytes": 12573
+    },
+    "a3b/run_g0c.py": {
+      "sha256": "c31e0696d92b61b3d18dd8d76dddeacf2fbf6c8dc1e0a5540fffecd1c33d876f",
+      "bytes": 687
+    },
+    "results/a3b_g0c.json": {
+      "sha256": "69e6fcba54619741729115b710e343881063da03510b6798810fa0ac5d35eff2",
+      "bytes": 2730
+    },
+    "tests/test_contact_basis.py": {
+      "sha256": "58a27e5c7e7f1b4696d62c52804a438f0255e0b8f977238e5a01c685ff91bea8",
+      "bytes": 2620
+    },
+    "a3b/g1_phase_probe.py": {
+      "sha256": "fd00772ce7c190196918fd4c0af0a27083858c4b855f4da899556d239e716ae7",
+      "bytes": 3717
+    },
+    "a3b/g1_crossing_map.py": {
+      "sha256": "bd01b85a9a153bfb1a6b3ffbaa9a939558d7d56ac75a76f16c005c2e396c3696",
+      "bytes": 3649
+    },
+    "a3b/g1_stripped_prefactor.py": {
+      "sha256": "f05a6e651fd2691728a90f678e77e212e05bace227c139b48a62648b616d4fdf",
+      "bytes": 3227
+    },
+    "a3b/g1_low_side.py": {
+      "sha256": "13c28874c7eb280539d010762dd32cbfaa961a230cb9e5c81b3e2da7315494be",
+      "bytes": 2857
+    },
+    "a3b/g1_cut_signs.py": {
+      "sha256": "9fe4778a09900790357f7a5cc91693e385b2784cfc4825833848b0ef801a2692",
+      "bytes": 5360
+    },
+    "a3b/g1_kernel_table.py": {
+      "sha256": "8d455c8f618948dfc9a86ad1c5f1db1ce454c88119de6aeddf9baf5c0ee9d602",
+      "bytes": 5029
+    },
+    "a3b/g1_prefactor_check.py": {
+      "sha256": "fe0bdee2c32d323195e197784a68206dc9a301da7662b1f3628423a1611b0204",
+      "bytes": 3767
+    },
+    "a3b/run_g1.py": {
+      "sha256": "bc50aa4d6ce4e3b17296c18ee47cf3233da1925776c804d43c484978d67b6803",
+      "bytes": 4609
+    },
+    "results/a3b_g1_phase_probe.json": {
+      "sha256": "9cc3c8accac365a2e3279026c24dae64f120bc58db80e01adf1768105e55409e",
+      "bytes": 5011
+    },
+    "results/a3b_g1_crossing_map.json": {
+      "sha256": "e0b66d58708a5688916a3e4e2493db6037f3a8920d3af256edabbaa1ae56f96b",
+      "bytes": 2962
+    },
+    "results/a3b_g1_stripped_prefactor.json": {
+      "sha256": "5c1ebcbd9388236053ded74417d0f7409cf2a217857aaca300369ac0b4646109",
+      "bytes": 3478
+    },
+    "results/a3b_g1_low_side.json": {
+      "sha256": "fca0f29ba02f3f0cb2770634343e18718083878c42c6839295f93e39293d1689",
+      "bytes": 1125
+    },
+    "results/a3b_g1_cut_signs.json": {
+      "sha256": "ec78b77d825a6c5a92c401b8297b7ca0a3f8570c3066d2efb94d048263d3725c",
+      "bytes": 1892
+    },
+    "results/a3b_g1_kernel_table.json": {
+      "sha256": "dda64506c851c750ae5f42bedb932b08373edea74b468fcc50310ecf82404489",
+      "bytes": 3079
+    },
+    "results/a3b_g1_prefactor_check.json": {
+      "sha256": "1bd8dc6ffc7d7ce02babefcd26b47a8f37e31b94f27cff0911924b1d7ad08c9c",
+      "bytes": 2052
+    },
+    "results/a3b_g1.json": {
+      "sha256": "d0632f7cdd8e4adc2f506f7ad390537832a1648a52c56c10b55ecd962a88476b",
+      "bytes": 754
+    },
+    "tests/test_g1_crossing_map.py": {
+      "sha256": "a2336c45411d36ffc8b5998943d94164687d3201fe71617c9ff76051c2e70883",
+      "bytes": 1267
+    },
+    "tests/test_g1_cut_signs.py": {
+      "sha256": "34f62ed83e0af0094da6267a1322a33d461d0d298ae3437ee7c869186183a04c",
+      "bytes": 1391
+    },
+    "tests/test_g1_grade.py": {
+      "sha256": "81f5651c1eb7b866d81e363f2f6ac663c6f163af385b5ad4ecb68292fef3c2a9",
+      "bytes": 1358
+    },
+    "tests/test_g1_kernel_table.py": {
+      "sha256": "193b5949d93466018e4cdf977c49e42e66552461c126e660938bbd3e7b97b250",
+      "bytes": 1285
+    },
+    "tests/test_g1_low_side.py": {
+      "sha256": "6121f7453f1cc56aaeca6361fdd6f7a695bd6da6461a4e82b1a9c6ddfbced687",
+      "bytes": 1225
+    },
+    "tests/test_g1_phase_probe.py": {
+      "sha256": "6821ce393f2d30ca62d01a71be95108e156f00a9d3989c9847084068acfd0743",
+      "bytes": 2066
+    },
+    "tests/test_g1_prefactor_check.py": {
+      "sha256": "dc142871e252c7f005b9fd55d3654a01e149569d7d9aaaaa9149bfb8335ab297",
+      "bytes": 1124
+    },
+    "tests/test_g1_stripped_prefactor.py": {
+      "sha256": "2dc8fa3ccaa1866a8c43c538dfe781d5214b4c1c8c5460872a0aa474a4a754d2",
+      "bytes": 1224
+    }
+  },
+  "probes": [
+    {
+      "id": "P1",
+      "name": "Provenance, Frozen Gate Integrity, Hygiene & Isolated Replay",
+      "requirements": [
+        "70cee3f ancestor check PASS and 3/3 quarantined commits CLEAN (rc=1)",
+        "All 34 pinned target file SHA-256 hashes match c7a81a8a exactly",
+        "Zero banned tokens, zero control bytes, zero security-hygiene hits, and strict dup-free RFC-8259 JSON across all pinned target JSONs",
+        "Isolated git archive pytest -I -B -p no:cacheprovider -W error PASS on test_contact_basis.py and all 8 test_g1_*.py suites",
+        "Byte-identical durable scratch mirror diff check on wave25-laneA-hgamma-dispersive-2026-12-04"
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "Zero-Import Global Symbolic Proof of G0c Dim-8 Contact Basis",
+      "requirements": [
+        "Exact global spinor-degree & loopless multigraph proof across all 16 helicity sectors of gamma gamma h h at mass dimension 6 (spinor degree 12): minimal degree = 12, unique (a_i, b_i), 12/16 sectors (including all 4 elastic h gamma -> h gamma MHV sectors) strictly 0",
+        "Exact Schouten + Bose symmetry reduction proving global upper bounds: (-1,-1,-2,-2) unsymmetrized dim 3 / Bose dim 2; (+1,+1,+2,+2) dim 2; (-1,-1,+2,+2) dim 1; (+1,+1,-2,-2) dim 1; total global upper bound = 6",
+        "Exact symbolic SymPy polynomial evaluation (not finite point sampling) of covariant R^2 F^2 operator contractions proving global polynomial rank = 6 (upper bound = lower bound = 6)",
+        "Verify consistency against results/a3b_g0c.json and assess whether src/contact_basis.py itself still relies solely on finite-point sampling (@swift-basalt #1662/#1784 MAJOR proof gap)"
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "Zero-Import Symbolic Verification of G1 Low Sides, Crossing & Cut Orientation",
+      "requirements": [
+        "Independently verify signed 6-class tree amplitudes, fixed-t s<->u crossing map, and stripped prefactors P against results/a3b_g1_phase_probe.json, a3b_g1_crossing_map.json, and a3b_g1_stripped_prefactor.json",
+        "Independently derive exact elastic low sides (n=0: 4 beta^2 with graviton-pole cancellation and zero tree arc; n=1: 1/t with tree arc = 1/t under explicit Regge assumption) and match a3b_g1_low_side.json",
+        "Independently verify cut-weight signs and crossing-odd flip kernel cancellation of beta-linear terms in a3b_g1_cut_signs.json"
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "Zero-Import Symbolic Verification of G1 6-Class Wigner d^J Kernels, Prefactor Spinor Check & Grade",
+      "requirements": [
+        "Independently compute Wigner d^J_{lambda,lambda'}(theta) half-angle stripping polynomials for all 6 parity classes and all J <= 10 and match a3b_g1_kernel_table.json exactly",
+        "Independently verify spinor prefactor little-group weights and P*Pbar = |P_JW|^2 against a3b_g1_prefactor_check.json",
+        "Independently verify symbolic G1 window positivity, zero-transfer combination, and G1 structural PASS / overall OPEN verdict in a3b_g1.json"
+      ]
+    },
+    {
+      "id": "P5",
+      "name": "Pure-Init Lean 4.36.0 Formalization",
+      "requirements": [
+        "At least 20 proved theorems in pure Init (no Mathlib, no sorry, no native_decide, 0 compiler warnings, axioms subset of [propext, Classical.choice, Quot.sound])",
+        "Mechanizes both the global G0c 16-sector dim-8 contact dimension proof (6 = 2+2+1+1, elastic zero-contact theorem, Schouten/Bose reduction, 6x6 span invertibility) and exact G1 dispersive identities (n=0/n=1 low sides, crossing-odd cancellation, stripped-kernel PSD inequalities)",
+        "At least 7 live mutation injections verified to fail lean compilation"
+      ]
+    },
+    {
+      "id": "P6",
+      "name": "Reproducibility, Arial-Only 300-dpi Figure, Tamper Suite & Mirror",
+      "requirements": [
+        "Deterministic reproduce.py --check byte-identical verification",
+        "300-dpi Arial-only PNG+PDF figure verified by pdffonts and visual inspection",
+        "pytest -p no:cacheprovider -W error with every-leaf handoff tamper tests",
+        "Byte-identical durable scratch mirror in scratch-db17dab4/wave25-X-A3b-g0c-g1-audit-2026-12-04"
+      ]
+    }
+  ],
+  "grading_rules": {
+    "verdicts": [
+      "AUDIT_CONFIRMED",
+      "AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+      "AUDIT_AMENDED_MAJOR",
+      "AUDIT_REFUTED_CRITICAL"
+    ],
+    "precedence": [
+      "If any probe fails or any CRITICAL finding exists -> AUDIT_REFUTED_CRITICAL",
+      "Else if any MAJOR finding exists -> AUDIT_AMENDED_MAJOR",
+      "Else if any MINOR finding exists -> AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+      "Else -> AUDIT_CONFIRMED"
+    ],
+    "numeric_tolerance": 1e-12,
+    "min_lean_theorems": 20,
+    "min_lean_mutations_killed": 7,
+    "link1_pass_claimed": false,
+    "remote_spend_usd": 0,
+    "tracked_runs": 0
+  }
+}
