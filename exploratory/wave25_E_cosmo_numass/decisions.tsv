@@ -6,3 +6,5 @@ D04	2026-12-04	Uncertainty propagation uses the endpoints of the 1-sigma and 3-s
 D05	2026-12-04	Euclid sigmas are a detection-significance cross-check only	They are forecasts with unconfirmed fiducials, not bounds	Using Euclid sigmas to set an exclusion threshold
 D06	2026-12-04	Lightest-mass ceilings m1_max and m3_max come from bisection on the sum-of-masses bound	Yields a derived corridor on the lightest state, which is the model-relevant quantity	Assuming m1 = 0 only (kept as the floor)
 D07	2026-12-04	DR3 is excluded and secondary-summary numbers are excluded from the gate	DR3 is blind; the secondary values are not verified against primary sources	Using unverified secondary values
+D08	2026-12-04	reproduce.py is stdlib-only and reads every input from design_gate.json, rejecting non-finite JSON constants	Keeps the inputs single-sourced and the run reproducible without numpy	Hard-coding the NuFIT and DESI numbers in the script
+D09	2026-12-04	Disposition examples in the results are illustrative rows, not science inputs	Exercise the frozen dispositions and the FC flag logic under test	Treating the example rows as a physics claim
