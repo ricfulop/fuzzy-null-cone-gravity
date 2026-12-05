@@ -1,0 +1,392 @@
+"""Tests for the pilot driver (run_pilot.py). No production sampling. The only chains run here are
+N = 2 mechanics checks and one fake-clock run; their outputs go to a temporary folder inside this
+folder, which the module removes at teardown.
+
+Run from this folder with:
+    OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 \
+    python3 -m pytest -p no:cacheprovider -W error -v
+"""
+import json
+import os
+import re
+import shutil
+import sys
+
+import numpy as np
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.dont_write_bytecode = True
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "vendor"))
+
+import run_pilot as rp  # noqa: E402
+import sidecar as sc  # noqa: E402
+from kernel.model import Model  # noqa: E402
+
+TMP = os.path.join(HERE, ".test_tmp")
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _cleanup():
+    yield
+    shutil.rmtree(TMP, ignore_errors=True)
+    for root, dirs, files in os.walk(HERE):
+        for name in files:
+            if name.endswith(".pyc"):
+                os.remove(os.path.join(root, name))
+        for name in dirs:
+            if name == "__pycache__":
+                shutil.rmtree(os.path.join(root, name), ignore_errors=True)
+
+
+def fresh_dir(name):
+    path = os.path.join(TMP, name)
+    shutil.rmtree(path, ignore_errors=True)
+    os.makedirs(path)
+    return path
+
+
+def quiet_env(out, clock=lambda: 0.0):
+    return rp.Env(out, clock=clock, sleep=lambda seconds: None, read_mem=lambda: 1e12,
+                  read_load=lambda: 1.0, peak=lambda: 1e8, emit=lambda text: None)
+
+
+def read_json(name):
+    with open(os.path.join(HERE, name), "r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+# ----------------------------------------------------------------- schedule
+
+def test_next_stop_schedule_includes_960_and_1200():
+    assert rp.next_stop(0.0, 2400.0) == 300.0
+    assert rp.next_stop(300.0, 2400.0) == 600.0
+    assert rp.next_stop(900.0, 2400.0) == 960.0
+    assert rp.next_stop(960.0, 2400.0) == 1200.0
+    assert rp.next_stop(1200.0, 2400.0) == 1500.0
+    assert rp.next_stop(2100.0, 2400.0) == 2400.0
+
+
+def test_next_stop_without_budget_is_every_300_seconds():
+    assert rp.next_stop(0.0, None) == 300.0
+    assert rp.next_stop(300.0, None) == 600.0
+    assert rp.next_stop(599.5, None) == 600.0
+
+
+# ----------------------------------------------------------------- guards and ledger
+
+def test_memory_guard_backs_off_five_times_then_stops():
+    sleeps = []
+    guard = rp.Guard(read_mem=lambda: 1.0e9, read_load=lambda: 1.0, sleep=sleeps.append)
+    assert guard.memory_ok() == "MEMORY-BACKOFF"
+    assert sleeps == [60.0] * 5
+
+
+def test_memory_guard_recovers_when_memory_returns():
+    values = iter([1.0e9, 1.0e9, 4.0e9])
+    sleeps = []
+    guard = rp.Guard(read_mem=lambda: next(values), read_load=lambda: 1.0, sleep=sleeps.append)
+    assert guard.memory_ok() == "ok"
+    assert sleeps == [60.0, 60.0]
+
+
+def test_load_guard_backs_off_then_stops_and_recovers():
+    sleeps = []
+    guard = rp.Guard(read_mem=lambda: 1e12, read_load=lambda: 20.0, sleep=sleeps.append)
+    assert guard.load_ok() == "LOAD-BACKOFF"
+    assert len(sleeps) == 5
+    values = iter([20.0, 3.0])
+    later = []
+    recovering = rp.Guard(read_mem=lambda: 1e12, read_load=lambda: next(values), sleep=later.append)
+    assert recovering.load_ok() == "ok"
+    assert later == [60.0]
+
+
+def test_memory_estimate_is_replaced_by_the_largest_measured_peak():
+    guard = rp.Guard(read_mem=lambda: 1e12, read_load=lambda: 1.0, sleep=lambda seconds: None)
+    assert guard.estimate == 1.5e9
+    guard.record_peak(2.0e9)
+    assert guard.estimate == pytest.approx(3.0e9)
+    guard.record_peak(1.0e9)
+    assert guard.estimate == pytest.approx(3.0e9)
+
+
+def test_peak_rss_converts_to_bytes_per_platform():
+    import resource
+
+    raw = float(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    assert rp.peak_rss_bytes("darwin") == pytest.approx(raw, rel=1e-3)
+    assert rp.peak_rss_bytes("linux") == pytest.approx(raw * 1024.0, rel=1e-3)
+
+
+def test_meminfo_parser_reads_memavailable_in_bytes():
+    path = os.path.join(fresh_dir("meminfo"), "meminfo")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write("MemTotal:       127000000 kB\nMemAvailable:   14680064 kB\n")
+    assert rp.read_mem_available(path) == pytest.approx(14680064 * 1024.0)
+
+
+def test_meminfo_parser_refuses_a_file_without_memavailable():
+    path = os.path.join(fresh_dir("meminfo_missing"), "meminfo")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write("MemTotal:       127000000 kB\n")
+    with pytest.raises(RuntimeError):
+        rp.read_mem_available(path)
+
+
+def test_ledger_counts_and_refuses_overrun():
+    ledger = rp.Ledger(7200.0)
+    ledger.add(5000.0)
+    assert ledger.remaining() == pytest.approx(2200.0)
+    ledger.add(2300.0)
+    assert ledger.remaining() < 0
+
+
+# ----------------------------------------------------------------- strict JSON, chunks and manifest
+
+def test_dump_strict_refuses_nan_and_writes_complex_pairs():
+    with pytest.raises(ValueError):
+        rp.dump_strict({"x": float("nan")})
+    assert json.loads(rp.dump_strict({"z": 1 + 2j}))["z"] == [1.0, 2.0]
+
+
+def test_run_chain_writes_chunk_files_that_verify_on_a_fake_clock():
+    out = fresh_dir("fake_clock")
+    ticks = {"t": 0.0}
+
+    def clock():
+        ticks["t"] += 0.05
+        return ticks["t"]
+
+    env = quiet_env(out, clock=clock)
+    spec = {"name": "fake", "n": 2, "seed": 31, "init": "spread", "h0": 0.08, "sidecar": False,
+            "cpu_budget": 2.0, "sweep_limit": None, "tau_check": False}
+    result = rp.run_chain(spec, env)
+    assert result["status"] == "COMPLETE"
+    assert result["sweeps"] > 10
+    assert result["cpu_s"] >= 2.0
+    chunks = env.manifest["chunks"]
+    assert chunks, "at least one chunk file must be written"
+    with open(os.path.join(out, "manifest.json"), "r", encoding="utf-8") as handle:
+        assert json.load(handle)["chunks"] == chunks
+    stored = []
+    for entry in chunks:
+        path = os.path.join(out, entry["file"])
+        assert rp.sha256_file(path) == entry["sha256"]
+        with np.load(path, allow_pickle=False) as data:
+            stored.append(data["rows"])
+    assert np.array_equal(np.vstack(stored), result["rows"])
+
+
+def test_tampering_with_a_chunk_changes_its_sha256():
+    out = fresh_dir("tamper")
+    env = quiet_env(out)
+    rows = np.ones((4, len(rp.ROW_FIELDS)))
+    base = env.write_chunk("tamper", 0, rows, np.zeros((0, sc.ROW_LENGTH), complex), np.zeros(0, int),
+                           np.zeros((10, 24)), {"start": "tamper"})
+    entry = env.manifest["chunks"][-1]
+    path = os.path.join(out, base)
+    assert entry["file"] == base
+    assert rp.sha256_file(path) == entry["sha256"]
+    with open(path, "ab") as handle:
+        handle.write(b"\x00")
+    assert rp.sha256_file(path) != entry["sha256"]
+
+
+# ----------------------------------------------------------------- sampler mechanics
+
+def test_initial_positions_follow_the_frozen_seeds():
+    d = 24
+    spread = rp.initial_positions("spread", np.random.default_rng(rp.SEED_SPREAD), 5, d)
+    assert np.array_equal(spread, np.random.default_rng(51001).normal(0, 0.45, (10, d)))
+    near = rp.initial_positions("near_commuting", np.random.default_rng(rp.SEED_NEAR_COMMUTING), 5, d)
+    ref = np.random.default_rng(51002)
+    expected = ref.normal(0, 0.18, (10, d))
+    expected[:, -4:] += ref.normal(0, 0.85, (10, 4))
+    assert np.array_equal(near, expected)
+
+
+def test_refresh_shortcut_matches_a_direct_kernel_evaluation():
+    model = Model(5)
+    rng = np.random.default_rng(5)
+    x = rng.normal(0, 0.45, (10, model.d))
+    chain = rp.Chain(model, x, rng, 0.048, False)
+    chain._refresh()
+    direct = model.evaluate(chain.x)
+    assert chain.state[3] == pytest.approx(direct[3], rel=1e-9)
+    assert chain.state[4] == pytest.approx(direct[4], rel=1e-9)
+    assert chain.state[0] == pytest.approx(direct[0], rel=1e-9, abs=1e-8)
+    scale = np.max(np.abs(direct[1]))
+    assert np.max(np.abs(chain.state[1] - direct[1])) <= 1e-7 * scale
+    assert np.max(np.abs(chain.state[2] - direct[2])) <= 1e-9 * np.max(np.abs(direct[2]))
+
+
+def test_refresh_gradient_formula_detects_a_wrong_scaling():
+    model = Model(5)
+    rng = np.random.default_rng(5)
+    x = rng.normal(0, 0.45, (10, model.d))
+    state = model.evaluate(x)
+    _, boson_gradient = model.boson(x, model.adjoint(x))
+    t = 1.3
+    direct = model.evaluate(t * x)[1]
+    scale = np.max(np.abs(direct))
+    right = t**3 * boson_gradient + (state[1] - boson_gradient) / t
+    wrong = t**2 * boson_gradient + (state[1] - boson_gradient) / t
+    assert np.max(np.abs(right - direct)) <= 1e-7 * scale
+    assert np.max(np.abs(wrong - direct)) > 1e-2 * scale
+
+
+def test_sampler_mechanics_on_a_small_chain_are_well_formed():
+    model = Model(2)
+    rng = np.random.default_rng(21)
+    x = rng.normal(0, 0.45, (10, model.d))
+    chain = rp.Chain(model, x, rng, 0.08, False)
+    rows = []
+    for _ in range(30):
+        row, side = chain.sweep_once()
+        assert side is None
+        rows.append(row)
+    rows = np.array(rows)
+    assert rows.shape == (30, len(rp.ROW_FIELDS))
+    assert set(np.unique(rows[:, 2])) <= {0.0, 1.0}
+    assert np.all(rows[:, 8] > 0)
+    assert np.all(rows[:, 6] > 0)
+    assert np.all(np.abs(np.hypot(rows[:, 0], rows[:, 1]) - 1.0) < 1e-9)
+    assert chain.sweep == 30
+
+
+# ----------------------------------------------------------------- checkpoint and regression
+
+def _post_rows(phase_real):
+    n_post = len(phase_real)
+    rows = np.zeros((rp.BURN + n_post, len(rp.ROW_FIELDS)))
+    rows[rp.BURN:, 0] = phase_real
+    rows[:, 6] = 432.0
+    rows[:, 8] = 3.0 + 0.1 * np.random.default_rng(9).standard_normal(len(rows))
+    return rows
+
+
+def test_tau_checkpoint_passes_iid_and_blocks_slow_mixing():
+    iid = _post_rows(np.random.default_rng(4).standard_normal(1500))
+    ok = rp.tau_checkpoint(iid, cpu_used=960.0, sweeps_done=2100)
+    assert ok["status"] == "PASS"
+    assert ok["low_rows"] is False
+    assert ok["n_post_projection"] == int(np.floor(2400.0 / (960.0 / 2100.0))) - 600
+    noise = np.random.default_rng(6).standard_normal(1500)
+    slow = np.zeros(1500)
+    for t in range(1, 1500):
+        slow[t] = 0.995 * slow[t - 1] + noise[t]
+    bad = rp.tau_checkpoint(_post_rows(slow), cpu_used=960.0, sweeps_done=2100)
+    assert bad["status"] == "BLOCKED-MIXING"
+    assert bad["tau_max"] > bad["tau_star"]
+
+
+def test_tau_checkpoint_flags_fewer_than_a_thousand_rows():
+    short = _post_rows(np.random.default_rng(2).standard_normal(400))
+    assert rp.tau_checkpoint(short, cpu_used=1200.0, sweeps_done=1900)["low_rows"] is True
+
+
+def _regression_result(shift, seed=8):
+    rng = np.random.default_rng(seed)
+    rows = np.zeros((rp.BURN + 2400, len(rp.ROW_FIELDS)))
+    assert rows.shape[0] == rp.REGRESSION_SWEEPS
+    sd = 0.0167 * np.sqrt(2400)
+    rows[rp.BURN:, 0] = rp.REG_REFERENCE_PHASE[0] + shift + sd * rng.standard_normal(2400)
+    rows[rp.BURN:, 1] = rp.REG_REFERENCE_PHASE[1]
+    rows[:, 6] = 432.0
+    rows[:, 8] = 3.0 + 0.1 * rng.standard_normal(len(rows))
+    return {"name": "regression_n4", "n": 4, "status": "COMPLETE", "rows": rows,
+            "side_rows": np.zeros((0, sc.ROW_LENGTH), complex), "side_ids": np.zeros(0, int),
+            "cpu_s": 450.0, "sweeps": rp.REGRESSION_SWEEPS, "h_final": 0.05, "checkpoint": None,
+            "chunks": 2}
+
+
+def test_regression_check_passes_at_the_reference_and_fails_when_shifted():
+    assert rp.regression_check(_regression_result(0.0))["pass"] is True
+    shifted = rp.regression_check(_regression_result(0.5))
+    assert shifted["pass"] is False
+    assert shifted["gap"] > shifted["limit"]
+
+
+def test_regression_fails_when_the_chain_stops_early():
+    result = _regression_result(0.0)
+    result["status"] = "BUDGET-STOP"
+    assert rp.regression_check(result)["pass"] is False
+
+
+# ----------------------------------------------------------------- sidecar block export
+
+def test_d4c_blocks_are_additive_and_hold_on_a_zero_denominator():
+    model = Model(5)
+    rng = np.random.default_rng(12)
+    size = 50
+    rows = np.zeros((rp.BURN + 2 * size, len(rp.ROW_FIELDS)))
+    ids, side = [], []
+    for block in range(2):
+        for k in range(4):
+            sweep = rp.BURN + block * size + 1 + 5 * k
+            x = rng.normal(0, 0.45, (10, model.d))
+            if block == 0:
+                phase = np.exp(1j * rng.uniform(-0.3, 0.3))
+            else:
+                phase = 1.0 + 0j if k % 2 == 0 else -1.0 + 0j
+            ids.append(sweep)
+            side.append(sc.sidecar_row(x, model.basis, phase))
+    result = {"rows": rows, "side_ids": np.array(ids), "side_rows": np.array(side)}
+    exported = rp.d4c_export(result, size)
+    assert [b["count"] for b in exported] == [4, 4]
+    assert exported[0]["first_sample_index"] == rp.BURN + 1
+    assert exported[0]["status"] == "OK"
+    assert exported[1]["status"] == "HOLD-ZERO-DENOMINATOR"
+    assert exported[1]["D"] == [0.0, 0.0]
+    assert "momenta" not in exported[1]
+    direct = sc.aggregate(np.array(side)[:4])
+    assert exported[0]["D"] == pytest.approx([float(direct["D"].real), float(direct["D"].imag)], abs=1e-14)
+    for k, item in enumerate(direct["per_momentum"]):
+        expected = [float(item["C"].real), float(item["C"].imag)]
+        assert exported[0]["momenta"][k]["C"] == pytest.approx(expected, abs=1e-14)
+
+
+def test_d4c_export_holds_an_empty_block_instead_of_dividing():
+    model = Model(5)
+    x = np.random.default_rng(3).normal(0, 0.45, (10, model.d))
+    rows = np.zeros((rp.BURN + 50, len(rp.ROW_FIELDS)))
+    filled = {"rows": rows, "side_ids": np.array([rp.BURN + 1]),
+              "side_rows": np.array([sc.sidecar_row(x, model.basis, 1.0 + 0j)])}
+    assert rp.d4c_export(filled, 50)[0]["status"] == "OK"
+    empty = {"rows": rows, "side_ids": np.zeros(0, int), "side_rows": np.zeros((0, sc.ROW_LENGTH), complex)}
+    assert rp.d4c_export(empty, 50)[0]["status"] == "HOLD-EMPTY-BLOCK"
+
+
+# ----------------------------------------------------------------- frozen constants and portability
+
+def test_driver_constants_match_the_frozen_records():
+    gate = read_json("design_gate.json")
+    a1 = read_json("amendment_1.json")
+    a2 = read_json("amendment_2.json")
+    conv = gate["conventions"]
+    assert rp.H0_PILOT == conv["h_initial"] == 0.048
+    assert rp.BURN == conv["warmup_sweeps"] == 600
+    assert conv["ward_target_4SB"] == 18 * (rp.PILOT_N**2 - 1) == 432
+    assert gate["starts"]["spread"]["seed"] == rp.SEED_SPREAD
+    assert gate["starts"]["near_commuting"]["seed"] == rp.SEED_NEAR_COMMUTING
+    assert gate["budget"]["per_start_cpu_s"] == rp.PER_START_CPU_S == 2400
+    assert gate["budget"]["chunk_cpu_s"] == rp.CHUNK_CPU_S == 300
+    assert gate["budget"]["ledger_cap_cpu_s"] == rp.LEDGER_CAP_CPU_S == 7200
+    assert gate["checkpoint"]["at_cpu_s"] == rp.CHECKPOINT_CPU_S == 960
+    estimate = re.match(r"([0-9.e+]+)", a1["memory_guard"]["estimated_peak_rss_bytes"]).group(1)
+    assert float(estimate) == rp.MEM_ESTIMATE_INITIAL == 1.5e9
+    assert rp.LOAD_LIMIT == 16.0
+    assert sc.GRID == tuple(a1["sidecar_D4c"]["momentum_grid"])
+    assert a2["regression_n4"]["seed"] == rp.SEED_REGRESSION
+    assert a2["regression_n4"]["h0"] == rp.H0_REGRESSION
+    assert tuple(a2["regression_n4"]["reference_phase_complex"]) == rp.REG_REFERENCE_PHASE
+    assert a2["regression_n4"]["reference_phase_se"] == rp.REG_REFERENCE_SE
+
+
+def test_driver_has_no_absolute_host_paths():
+    with open(os.path.join(HERE, "run_pilot.py"), "r", encoding="utf-8") as handle:
+        text = handle.read()
+    for fragment in ("/Users/", "/opt/homebrew", "/private/tmp", "/Volumes/"):
+        assert fragment not in text
