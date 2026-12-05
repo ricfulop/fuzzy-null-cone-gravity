@@ -456,18 +456,18 @@ def two_channel_saxion_decoupling(
     static_eq_disp_norm = 0.25 * (A_drive**2) * static_norm
     delta_lambda_0 = -2.0 * float(np.dot(b0_eig, static_disp_eig))
 
-    # Dynamical (omega = 2m) channel: per-eigenmode resonance & spectral norm (#3294)
+    # Dynamical (omega = 2m) channel: ZERO source cutoff (#3449/#3634) + spectral norm (#3294)
     gaps = eigvals - omega_drive_sq
     min_abs_gap = float(np.min(np.abs(gaps)))
     min_rel_gap = min_abs_gap / omega_drive_sq
-    resonant_hit = any(abs(g) <= tol_res_gap * omega_drive_sq and abs(bt) > 1e-15 for g, bt in zip(gaps, b2m_eig))
+    resonant_hit = any(abs(g) <= tol_res_gap * omega_drive_sq and bt != 0.0 for g, bt in zip(gaps, b2m_eig))
 
     if resonant_hit:
         signed_2m_contraction: float | None = None
         steady_state_2m_norm: float = math.inf
         delta_lambda_total: float | None = None
     else:
-        dyn_disp_eig = np.array([bt / g if abs(bt) > 1e-15 else 0.0 for bt, g in zip(b2m_eig, gaps)], dtype=float)
+        dyn_disp_eig = np.array([bt / g if bt != 0.0 else 0.0 for bt, g in zip(b2m_eig, gaps)], dtype=float)
         signed_2m_contraction = -float(np.dot(b2m_eig, dyn_disp_eig))
         steady_state_2m_norm = float(np.linalg.norm(dyn_disp_eig))
         delta_lambda_total = delta_lambda_0 + signed_2m_contraction

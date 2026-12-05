@@ -1,0 +1,1643 @@
+"""B8b D08 Exact-Fraction, Divisor-Coordinate, Square-Root-Free H4 Engine & Acyclic Byte-Bound Ledger.
+
+Zero Cholesky, zero eigh, zero binary64 rounding, zero square roots on decisive certificates.
+Leaves frozen 0b477a6c (design_gate.json, verdict.py, test_gate.py) and amendments 01-03 untouched.
+
+Implements:
+  1. Exact Fraction linear algebra & inertia primitives (mat_is_exact_spd, mat_is_exact_psd,
+     mat_exact_inertia with 1x1 + 2x2 hyperbolic pivots, rational_solve, rational_nullspace).
+  2. Basis-independent canonical Fourier support-graph separation via q1^T G^{-1} q2 != 0
+     (#3569, #3605, #3628).
+  3. Exact divisor-coordinate Fourier force Gram & sqrt-free R^2 g (-lambda_v) <= delta^2 M_v^3
+     (#3422, #3438, #3476, #3483, #3515, #3567, #3582, #3588, #3604, #3667).
+  4. Exact congruence spectator LMIs & v-scale-invariant Gronwall + forced spectator energy bounds
+     (#3405, #3493, #3500, #3511, #3528, #3550, #3573, #3685).
+  5. Exact interval quartic enclosure (#3562), eigenpair inertia/residual/frequency-drift (#3767,
+     #3785), force projection leakage (#3834, #3851), and rank-1 axial-slack quadratic Hessian
+     leakage with both general H0 - h G + l A_v >= 0 spectator floor (#3887) and lightest-mode
+     inertia floor (#3856, #3869).
+  6. Exact divisor-coordinate steady saxion KKT resonance solve + finite-time, growing-drive, &
+     short-time joint cancellation bounds via exact_sum_sqrt_le (#3328, #3393, #3634, #3661,
+     #3698, #3720, #3748, #3750, #3823, #3868).
+  7. Exact-rational direct BHSR evaluator (matching E-Schema a30762c1 exact_rational_direct_bhsr_v1
+     + all 5 direct predicates over Fraction, #3637) and acyclic 3-layer byte-bound manifest/
+     solution/corridor ledger reducer (#3643, #3666, #3719, #3722, #3749, #3760, #3774).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+from collections import defaultdict
+from decimal import Decimal
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+from verdict import REQUIRED_GATES, reduce_b8b_verdict
+
+PINNED_BHSR_DESIGN_GATE_SHA256 = "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268"
+PINNED_BHSR_VERDICT_PY_SHA256 = "ffd5783cc0cdd5a2ea4d44e7257ac67fced3383b3589a4beaf49e52cde3aafc2"
+DEFAULT_SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+
+REQUIRED_NON_AXION_CORRIDORS: frozenset[str] = frozenset(
+    {
+        "proton_decay",
+        "primordial_r_and_axion_isocurvature",
+        "thermal_axiverse_delta_neff",
+        "bao_and_neutrino_mass",
+        "short_range_gravity",
+    }
+)
+VALID_BHSR_MODE_STATUSES: frozenset[str] = frozenset(
+    {"EXCLUDED_95", "WITHIN_SCREEN", "FLAGGED_SENSITIVITY", "OPEN"}
+)
+REQUIRED_SCOPE_EVIDENCE_FLAGS: tuple[str, ...] = (
+    "decisive_certificate",
+    "fixed_saxion_potential_isolated",
+    "whitened_spectator_positivity_pass",
+    "saxion_decoupling_pass",
+)
+_HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+_PLACEHOLDER_PREFIXES = ("REPLACE_WITH_", "TBD", "TODO", "UNKNOWN", "ANONYMOUS", "DUMMY", "PLACEHOLDER")
+_EXACT_BHSR_GATE_CACHE: dict[str, dict[str, Any]] = {}
+
+
+def _is_valid_sha256(val: Any) -> bool:
+    return isinstance(val, str) and bool(_HEX64_RE.fullmatch(val)) and val != ("0" * 64)
+
+
+def _is_valid_candidate_id(val: Any) -> bool:
+    if not isinstance(val, str) or not val or val != val.strip():
+        return False
+    upper = val.upper()
+    return not any(upper.startswith(p) for p in _PLACEHOLDER_PREFIXES)
+
+
+def _reject_constant(token: str) -> Any:
+    raise ValueError(f"Non-RFC-8259 constant rejected: {token!r}")
+
+
+def _no_dup_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"Duplicate JSON object key rejected: {k!r}")
+        out[k] = v
+    return out
+
+
+def loads_strict_json_decimal(text: str) -> Any:
+    """Strict RFC-8259 JSON parser preserving exact decimal values via Decimal (no binary64 loss)."""
+    if "\x00" in text:
+        raise ValueError("NUL byte rejected in strict JSON")
+    return json.loads(
+        text,
+        parse_constant=_reject_constant,
+        parse_float=Decimal,
+        object_pairs_hook=_no_dup_pairs,
+    )
+
+
+def to_exact_fraction(val: Any, *, allow_float: bool = False) -> Fraction:
+    """Strictly parse int, Fraction, Decimal, or decimal string into exact Fraction (rejects bool)."""
+    if isinstance(val, bool):
+        raise TypeError(f"bool is not a valid rational scalar: {val!r}")
+    if isinstance(val, Fraction):
+        return val
+    if isinstance(val, int):
+        return Fraction(val)
+    if isinstance(val, Decimal):
+        if not val.is_finite():
+            raise ValueError(f"Non-finite Decimal rejected: {val!r}")
+        return Fraction(val)
+    if isinstance(val, str):
+        s = val.strip()
+        if not s:
+            raise ValueError("Empty string is not a valid rational scalar")
+        d = Decimal(s)
+        if not d.is_finite():
+            raise ValueError(f"Non-finite decimal string rejected: {val!r}")
+        return Fraction(d)
+    if allow_float and isinstance(val, float):
+        if not math.isfinite(val):
+            raise ValueError(f"Non-finite float rejected: {val!r}")
+        return Fraction(val)
+    raise TypeError(f"Expected exact rational representation (int/Fraction/Decimal/str), got {type(val).__name__}")
+
+
+def _check_symmetric(A: list[list[Fraction]]) -> int:
+    n = len(A)
+    for i in range(n):
+        if len(A[i]) != n:
+            raise ValueError("Matrix must be square")
+        for j in range(i + 1, n):
+            if A[i][j] != A[j][i]:
+                raise ValueError(f"Matrix is not symmetric at ({i},{j})")
+    return n
+
+
+def mat_is_exact_spd(A: list[list[Fraction]]) -> bool:
+    """Certify exact strict positive definiteness via Fraction LDL^T (zero floats/sqrt, #3511/#3573)."""
+    n = _check_symmetric(A)
+    M = [row[:] for row in A]
+    for k in range(n):
+        d = M[k][k]
+        if d <= 0:
+            return False
+        for i in range(k + 1, n):
+            factor = M[i][k] / d
+            for j in range(i, n):
+                val = M[i][j] - factor * M[k][j]
+                M[i][j] = val
+                M[j][i] = val
+    return True
+
+
+def mat_is_exact_psd(A: list[list[Fraction]]) -> bool:
+    """Certify exact positive semidefiniteness via Fraction Schur complement (handles rank-deficient PSD)."""
+    n = _check_symmetric(A)
+    M = [row[:] for row in A]
+    for k in range(n):
+        d = M[k][k]
+        if d < 0:
+            return False
+        if d == 0:
+            for j in range(k + 1, n):
+                if M[k][j] != 0:
+                    return False
+            continue
+        for i in range(k + 1, n):
+            factor = M[i][k] / d
+            for j in range(i, n):
+                val = M[i][j] - factor * M[k][j]
+                M[i][j] = val
+                M[j][i] = val
+    return True
+
+
+def mat_exact_inertia(A: list[list[Fraction]]) -> tuple[int, int, int]:
+    """Compute exact (n_pos, n_zero, n_neg) inertia of symmetric Fraction matrix via exact congruence (#3767/#3829/#3873)."""
+    n = _check_symmetric(A)
+    M = [row[:] for row in A]
+    active = list(range(n))
+    n_pos = 0
+    n_zero = 0
+    n_neg = 0
+    while active:
+        diag_piv = next((idx for idx in active if M[idx][idx] != 0), None)
+        if diag_piv is not None:
+            d = M[diag_piv][diag_piv]
+            if d > 0:
+                n_pos += 1
+            else:
+                n_neg += 1
+            rest = [idx for idx in active if idx != diag_piv]
+            for i in rest:
+                fac = M[i][diag_piv] / d
+                for j in rest:
+                    if j >= i:
+                        val = M[i][j] - fac * M[diag_piv][j]
+                        M[i][j] = val
+                        M[j][i] = val
+            active = rest
+            continue
+        pair = None
+        for a_i in range(len(active)):
+            p = active[a_i]
+            for a_j in range(a_i + 1, len(active)):
+                q = active[a_j]
+                if M[p][q] != 0:
+                    pair = (p, q)
+                    break
+            if pair is not None:
+                break
+        if pair is None:
+            n_zero += len(active)
+            break
+        p, q = pair
+        a = M[p][q]
+        n_pos += 1
+        n_neg += 1
+        rest = [idx for idx in active if idx != p and idx != q]
+        for i in rest:
+            mip, miq = M[i][p], M[i][q]
+            for j in rest:
+                if j >= i:
+                    val = M[i][j] - (mip * M[q][j] + miq * M[p][j]) / a
+                    M[i][j] = val
+                    M[j][i] = val
+        active = rest
+    return (n_pos, n_zero, n_neg)
+
+
+def rational_solve(A: list[list[Fraction]], b: list[Fraction]) -> list[Fraction]:
+    """Exact Gaussian elimination over Fraction for nonsingular square A x = b."""
+    n = len(A)
+    if len(b) != n:
+        raise ValueError("Dimension mismatch in rational_solve")
+    M = [A[i][:] + [b[i]] for i in range(n)]
+    for col in range(n):
+        piv = None
+        for r in range(col, n):
+            if M[r][col] != 0:
+                piv = r
+                break
+        if piv is None:
+            raise ValueError("Singular matrix in rational_solve")
+        if piv != col:
+            M[col], M[piv] = M[piv], M[col]
+        pv = M[col][col]
+        for c in range(col, n + 1):
+            M[col][c] /= pv
+        for r in range(n):
+            if r != col and M[r][col] != 0:
+                fac = M[r][col]
+                for c in range(col, n + 1):
+                    M[r][c] -= fac * M[col][c]
+    return [M[i][n] for i in range(n)]
+
+
+def rational_nullspace(A: list[list[Fraction]]) -> list[list[Fraction]]:
+    """Exact RREF over Fraction returning basis vectors spanning ker(A) (each vector length n_cols)."""
+    if not A:
+        return []
+    m = len(A)
+    n = len(A[0])
+    M = [row[:] for row in A]
+    piv_cols: list[int] = []
+    r = 0
+    for c in range(n):
+        piv = None
+        for i in range(r, m):
+            if M[i][c] != 0:
+                piv = i
+                break
+        if piv is None:
+            continue
+        M[r], M[piv] = M[piv], M[r]
+        pv = M[r][c]
+        M[r] = [x / pv for x in M[r]]
+        for i in range(m):
+            if i != r and M[i][c] != 0:
+                fac = M[i][c]
+                M[i] = [M[i][j] - fac * M[r][j] for j in range(n)]
+        piv_cols.append(c)
+        r += 1
+        if r == m:
+            break
+    piv_set = set(piv_cols)
+    free_cols = [c for c in range(n) if c not in piv_set]
+    basis: list[list[Fraction]] = []
+    for fc in free_cols:
+        vec = [Fraction(0)] * n
+        vec[fc] = Fraction(1)
+        for row_idx, pc in enumerate(piv_cols):
+            vec[pc] = -M[row_idx][fc]
+        basis.append(vec)
+    return basis
+
+
+def _vec_dot(u: list[Fraction], v: list[Fraction]) -> Fraction:
+    return sum((a * b for a, b in zip(u, v)), Fraction(0))
+
+
+def _mat_vec(A: list[list[Fraction]], v: list[Fraction]) -> list[Fraction]:
+    return [_vec_dot(row, v) for row in A]
+
+
+def _mat_transpose(A: list[list[Fraction]]) -> list[list[Fraction]]:
+    if not A:
+        return []
+    return [[A[i][j] for i in range(len(A))] for j in range(len(A[0]))]
+
+
+def _mat_mul(A: list[list[Fraction]], B: list[list[Fraction]]) -> list[list[Fraction]]:
+    Bt = _mat_transpose(B)
+    return [[_vec_dot(row, col) for col in Bt] for row in A]
+
+
+def _mat_add_scaled(
+    A: list[list[Fraction]], B: list[list[Fraction]], scale_a: Fraction, scale_b: Fraction
+) -> list[list[Fraction]]:
+    n = len(A)
+    return [[scale_a * A[i][j] + scale_b * B[i][j] for j in range(n)] for i in range(n)]
+
+
+def rational_sqrt_upper(x: Fraction, bits: int = 80) -> Fraction:
+    """Certified exact rational upper bound r >= sqrt(x) with r^2 >= x (zero floats)."""
+    if x < 0:
+        raise ValueError("Cannot upper-bound sqrt of negative Fraction")
+    if x == 0:
+        return Fraction(0)
+    p, q = x.numerator, x.denominator
+    prod = p * q
+    shift = max(0, bits - (prod.bit_length() // 2) + 2)
+    scaled = prod << (2 * shift)
+    root = math.isqrt(scaled)
+    if root * root < scaled:
+        root += 1
+    r = Fraction(root, q << shift)
+    assert r * r >= x
+    return r
+
+
+def rational_sqrt_lower(x: Fraction, bits: int = 80) -> Fraction:
+    """Certified exact rational lower bound r <= sqrt(x) with r^2 <= x (zero floats)."""
+    if x < 0:
+        raise ValueError("Cannot lower-bound sqrt of negative Fraction")
+    if x == 0:
+        return Fraction(0)
+    p, q = x.numerator, x.denominator
+    prod = p * q
+    shift = max(0, bits - (prod.bit_length() // 2) + 2)
+    scaled = prod << (2 * shift)
+    root = math.isqrt(scaled)
+    r = Fraction(root, q << shift)
+    assert r * r <= x
+    return r
+
+
+def exact_sum_sqrt_le(u: Fraction, v: Fraction, t: Fraction) -> bool:
+    """Exact sqrt-free test of sqrt(u) + sqrt(v) <= t for nonnegative rationals u, v, t (#3823 + #3868).
+
+    Enforces u >= 0, v >= 0, t >= 0 BEFORE checking r := t^2 - u - v >= 0 and r^2 >= 4*u*v.
+    """
+    u_f = to_exact_fraction(u)
+    v_f = to_exact_fraction(v)
+    t_f = to_exact_fraction(t)
+    if u_f < 0 or v_f < 0 or t_f < 0:
+        raise ValueError("exact_sum_sqrt_le requires nonnegative rationals u, v, t")
+    r = t_f * t_f - u_f - v_f
+    return bool(r >= 0 and (r * r >= 4 * u_f * v_f))
+
+
+def certify_lmi_bound_exact(H0: list[list[Fraction]], M: list[list[Fraction]], rel_bits: int = 40) -> Fraction:
+    """Certify tight exact rational c >= 0 such that -c*H0 <= M <= c*H0 via exact Fraction PSD checks (#3500)."""
+    n = _check_symmetric(H0)
+    _check_symmetric(M)
+    if n == 0 or all(M[i][j] == 0 for i in range(n) for j in range(n)):
+        return Fraction(0)
+    if not mat_is_exact_spd(H0):
+        raise ValueError("H0 must be strictly positive definite for LMI certification")
+    if n == 1:
+        exact_c = abs(M[0][0] / H0[0][0])
+        assert mat_is_exact_psd(_mat_add_scaled(H0, M, exact_c, Fraction(-1)))
+        assert mat_is_exact_psd(_mat_add_scaled(H0, M, exact_c, Fraction(1)))
+        return exact_c
+    Hinv_M_cols = [rational_solve(H0, [M[i][j] for i in range(n)]) for j in range(n)]
+    tr_sq = Fraction(0)
+    for i in range(n):
+        for j in range(n):
+            tr_sq += Hinv_M_cols[j][i] * Hinv_M_cols[i][j]
+    hi = rational_sqrt_upper(tr_sq, bits=40)
+    assert mat_is_exact_psd(_mat_add_scaled(H0, M, hi, Fraction(-1)))
+    assert mat_is_exact_psd(_mat_add_scaled(H0, M, hi, Fraction(1)))
+    lo = Fraction(0)
+    for _ in range(rel_bits):
+        mid = (lo + hi) / 2
+        if mat_is_exact_psd(_mat_add_scaled(H0, M, mid, Fraction(-1))) and mat_is_exact_psd(
+            _mat_add_scaled(H0, M, mid, Fraction(1))
+        ):
+            hi = mid
+        else:
+            lo = mid
+    assert mat_is_exact_psd(_mat_add_scaled(H0, M, hi, Fraction(-1)))
+    assert mat_is_exact_psd(_mat_add_scaled(H0, M, hi, Fraction(1)))
+    return hi
+
+
+def certify_gram_2x2_upper(g11: Fraction, g12: Fraction, g22: Fraction, bits: int = 80) -> Fraction:
+    """Certify exact rational r >= 0 such that r^2 I - [[g11, g12], [g12, g22]] >= 0 (#3582)."""
+    if g11 < 0 or g22 < 0 or g11 * g22 < g12 * g12:
+        raise ValueError("Invalid non-PSD 2x2 Gram matrix")
+    if g11 == 0 and g22 == 0:
+        return Fraction(0)
+    disc = (g11 - g22) ** 2 + 4 * g12 * g12
+    lam_hi = (g11 + g22 + rational_sqrt_upper(disc, bits=bits)) / 2
+    r = rational_sqrt_upper(lam_hi, bits=bits)
+    r2 = r * r
+    assert r2 >= g11 and r2 >= g22 and (r2 - g11) * (r2 - g22) >= g12 * g12
+    return r
+
+
+def merge_exact_fourier_terms(
+    terms: list[tuple[list[Any], Any, Any]],
+) -> list[tuple[tuple[Fraction, ...], Fraction, Fraction]]:
+    """Canonicalize and merge exact-equal wavevectors (folding -q into +q, dropping exact zero terms)."""
+    merged_cos: dict[tuple[Fraction, ...], Fraction] = defaultdict(Fraction)
+    merged_sin: dict[tuple[Fraction, ...], Fraction] = defaultdict(Fraction)
+    for q_raw, c_raw, s_raw in terms:
+        q = [to_exact_fraction(x) for x in q_raw]
+        c = to_exact_fraction(c_raw)
+        s = to_exact_fraction(s_raw)
+        if all(x == 0 for x in q):
+            continue
+        first_nz = next(x for x in q if x != 0)
+        if first_nz < 0:
+            q = [-x for x in q]
+            s = -s
+        key = tuple(q)
+        merged_cos[key] += c
+        merged_sin[key] += s
+    out: list[tuple[tuple[Fraction, ...], Fraction, Fraction]] = []
+    for key in sorted(set(merged_cos.keys()) | set(merged_sin.keys())):
+        c = merged_cos[key]
+        s = merged_sin[key]
+        if c != 0 or s != 0:
+            out.append((key, c, s))
+    return out
+
+
+def certify_fourier_support_components_exact(
+    terms: list[tuple[list[Any], Any, Any]],
+    G_metric: list[list[Fraction]],
+) -> dict[str, Any]:
+    """Basis-independent Fourier support-graph separation in divisor coordinates (#3569/#3605/#3628)."""
+    if not mat_is_exact_spd(G_metric):
+        raise ValueError("Kinetic metric G_metric must be exact SPD")
+    merged = merge_exact_fourier_terms(terms)
+    m = len(merged)
+    if m == 0:
+        return {"n_merged_terms": 0, "components": []}
+    qs = [list(t[0]) for t in merged]
+    Ginv_qs = [rational_solve(G_metric, q) for q in qs]
+
+    adj: list[list[int]] = [[] for _ in range(m)]
+    for i in range(m):
+        for j in range(i + 1, m):
+            if _vec_dot(qs[i], Ginv_qs[j]) != 0:
+                adj[i].append(j)
+                adj[j].append(i)
+
+    visited = [False] * m
+    components: list[dict[str, Any]] = []
+    n_dim = len(G_metric)
+    for start in range(m):
+        if visited[start]:
+            continue
+        stack = [start]
+        visited[start] = True
+        comp: list[int] = []
+        while stack:
+            u = stack.pop()
+            comp.append(u)
+            for nb in adj[u]:
+                if not visited[nb]:
+                    visited[nb] = True
+                    stack.append(nb)
+        comp.sort()
+        comp_qs = [qs[idx] for idx in comp]
+        rank = n_dim - len(rational_nullspace(comp_qs))
+        axis_dir = Ginv_qs[comp[0]] if rank == 1 else None
+        components.append(
+            {
+                "term_indices": comp,
+                "rank": rank,
+                "isolated_1d": rank == 1,
+                "axis_direction_divisor_coords": axis_dir,
+            }
+        )
+    return {"n_merged_terms": m, "components": components}
+
+
+def certify_divisor_coord_fourier_isolation_exact(
+    terms: list[tuple[list[Any], Any, Any]],
+    G_metric: list[list[Fraction]],
+    v_dir: list[Any],
+    delta_force: Fraction = Fraction(1, 10**6),
+    delta_spectator_hess: Fraction = Fraction(1, 10**6),
+    s_variation_L1: Any | None = None,
+    T_forced: Any | None = None,
+    u0_forced: Any = Fraction(0),
+) -> dict[str, Any]:
+    """100% Exact-Fraction, Divisor-Coordinate, Sqrt-Free Fixed-Saxion H4 Certificate."""
+    n = _check_symmetric(G_metric)
+    if not mat_is_exact_spd(G_metric):
+        raise ValueError("G_metric must be exact SPD")
+    v = [to_exact_fraction(x) for x in v_dir]
+    if len(v) != n or all(x == 0 for x in v):
+        raise ValueError("v_dir must be a nonzero vector of length n")
+
+    Gv = _mat_vec(G_metric, v)
+    g_norm = _vec_dot(v, Gv)
+    assert g_norm > 0
+
+    merged = merge_exact_fourier_terms(terms)
+    grad0 = [Fraction(0)] * n
+    H0 = [[Fraction(0)] * n for _ in range(n)]
+    M_v = Fraction(0)
+    lam_v = Fraction(0)
+
+    B_perp_cols = rational_nullspace([Gv])
+    assert len(B_perp_cols) == n - 1
+    B_perp = _mat_transpose(B_perp_cols) if B_perp_cols else []
+    B_perp_T = B_perp_cols
+
+    force_sin: dict[Fraction, list[Fraction]] = defaultdict(lambda: [Fraction(0)] * n)
+    force_cos: dict[Fraction, list[Fraction]] = defaultdict(lambda: [Fraction(0)] * n)
+    spec_cos: dict[Fraction, list[list[Fraction]]] = defaultdict(lambda: [[Fraction(0)] * n for _ in range(n)])
+    spec_sin: dict[Fraction, list[list[Fraction]]] = defaultdict(lambda: [[Fraction(0)] * n for _ in range(n)])
+
+    for q_tup, c, s in merged:
+        q = list(q_tup)
+        qv = _vec_dot(q, v)
+        for i in range(n):
+            grad0[i] += s * q[i]
+            for j in range(n):
+                H0[i][j] += (-c) * q[i] * q[j]
+        M_v += (-c) * (qv**2)
+        lam_v += c * (qv**4)
+
+        if n > 1:
+            if qv == 0:
+                for i in range(n):
+                    force_cos[Fraction(0)][i] += (-s) * q[i]
+            else:
+                sign = Fraction(1) if qv > 0 else Fraction(-1)
+                omega = abs(qv)
+                for i in range(n):
+                    force_sin[omega][i] += (c * sign) * q[i]
+                    force_cos[omega][i] += (-s) * q[i]
+                    for j in range(n):
+                        spec_cos[omega][i][j] += (-c) * q[i] * q[j]
+                        spec_sin[omega][i][j] += (-s * sign) * q[i] * q[j]
+
+    reasons: list[str] = []
+    if any(x != 0 for x in grad0):
+        reasons.append("non_zero_exact_grad0")
+    if not mat_is_exact_spd(H0):
+        reasons.append("H0_not_exact_spd")
+    if M_v <= 0:
+        reasons.append("non_positive_M_v")
+    if lam_v >= 0:
+        reasons.append("non_negative_exact_quartic_lambda_v")
+
+    H0_v = _mat_vec(H0, v)
+    if any(_vec_dot(bcol, H0_v) != 0 for bcol in B_perp_cols):
+        reasons.append("v_not_exact_generalized_eigenvector_of_H0_wrt_G")
+
+    def _spec_covec_dot(beta: list[Fraction], gamma: list[Fraction]) -> Fraction:
+        Ginv_gamma = rational_solve(G_metric, gamma)
+        return _vec_dot(beta, Ginv_gamma) - (_vec_dot(beta, v) * _vec_dot(gamma, v)) / g_norm
+
+    all_force_freqs = sorted(set(force_sin.keys()) | set(force_cos.keys()))
+    r_dc = Fraction(0)
+    r_pos_sum = Fraction(0)
+    for freq in all_force_freqs:
+        fc = force_cos.get(freq, [Fraction(0)] * n)
+        if freq == 0:
+            r_dc = rational_sqrt_upper(_spec_covec_dot(fc, fc))
+        else:
+            fs = force_sin.get(freq, [Fraction(0)] * n)
+            g11 = _spec_covec_dot(fs, fs)
+            g12 = _spec_covec_dot(fs, fc)
+            g22 = _spec_covec_dot(fc, fc)
+            r_pos_sum += certify_gram_2x2_upper(g11, g12, g22)
+    R_force = r_dc + r_pos_sum
+
+    force_gate_pass = False
+    if M_v > 0 and lam_v < 0:
+        df = to_exact_fraction(delta_force)
+        lhs = (R_force * R_force) * g_norm * (-lam_v)
+        rhs = (df * df) * (M_v**3)
+        force_gate_pass = lhs <= rhs
+        if not force_gate_pass:
+            reasons.append("exact_sqrt_free_force_budget_exceeded")
+
+    H_perp_0 = _mat_mul(B_perp_T, _mat_mul(H0, B_perp)) if n > 1 else []
+    delta_H = Fraction(0)
+    L_s_hat = Fraction(0)
+    lmi_pass = True
+    if n > 1 and mat_is_exact_spd(H_perp_0):
+        all_spec_freqs = sorted(set(spec_cos.keys()) | set(spec_sin.keys()))
+        for freq in all_spec_freqs:
+            C_proj = _mat_mul(B_perp_T, _mat_mul(spec_cos[freq], B_perp))
+            S_proj = _mat_mul(B_perp_T, _mat_mul(spec_sin[freq], B_perp))
+            c_w = certify_lmi_bound_exact(H_perp_0, C_proj)
+            s_w = certify_lmi_bound_exact(H_perp_0, S_proj)
+            delta_H += 2 * c_w + s_w
+            L_s_hat += freq * (c_w + s_w)
+        if delta_H >= 1 or delta_H > to_exact_fraction(delta_spectator_hess):
+            lmi_pass = False
+            reasons.append("exact_congruence_spectator_lmi_exceeded")
+    elif n > 1:
+        lmi_pass = False
+        reasons.append("H_perp_0_not_exact_spd")
+
+    B_gronwall: Fraction | None = None
+    forced_u_upper_float: float | None = None
+    if s_variation_L1 is not None and lmi_pass and delta_H < 1:
+        B_gronwall = (L_s_hat * to_exact_fraction(s_variation_L1)) / (Fraction(1) - delta_H)
+        if T_forced is not None:
+            forced_u_upper_float = math.exp(0.5 * float(B_gronwall)) * float(
+                to_exact_fraction(u0_forced) + to_exact_fraction(T_forced) * R_force
+            )
+
+    return {
+        "decisive_certificate": True,
+        "exact_fraction_zero_sqrt": True,
+        "g_norm": g_norm,
+        "M_v_exact": M_v,
+        "lambda_v_exact": lam_v,
+        "R_force_exact_upper": R_force,
+        "force_gate_pass": force_gate_pass,
+        "delta_H_lmi_exact": delta_H,
+        "L_s_hat_gronwall_exact": L_s_hat,
+        "lmi_positivity_pass": lmi_pass,
+        "B_gronwall_exact": B_gronwall,
+        "forced_u_upper_float": forced_u_upper_float,
+        "fixed_saxion_potential_isolated": len(reasons) == 0,
+        "failure_reasons": reasons,
+    }
+
+
+def certify_quartic_interval_enclosure_exact(
+    terms_with_rel_radius: list[tuple[Any, Any, Any]],
+) -> dict[str, Any]:
+    """Exact interval enclosure on V_xxxx = sum c_k k^4 with independent relative radius r_k (#3562)."""
+    center = Fraction(0)
+    half_width = Fraction(0)
+    for k_raw, c_raw, r_raw in terms_with_rel_radius:
+        k = to_exact_fraction(k_raw)
+        c = to_exact_fraction(c_raw)
+        r = to_exact_fraction(r_raw)
+        if r < 0:
+            raise ValueError("Relative radius must be non-negative")
+        term = c * (k**4)
+        center += term
+        half_width += abs(term) * r
+    lo = center - half_width
+    hi = center + half_width
+    if hi < 0:
+        sign_cert = "CERTIFIED_ATTRACTIVE_NEGATIVE"
+    elif lo > 0:
+        sign_cert = "CERTIFIED_REPULSIVE_POSITIVE"
+    else:
+        sign_cert = "OPEN_SPANS_ZERO"
+    return {
+        "V_xxxx_center": center,
+        "V_xxxx_half_width": half_width,
+        "V_xxxx_lo": lo,
+        "V_xxxx_hi": hi,
+        "quartic_sign_status": sign_cert,
+    }
+
+
+def certify_divisor_coord_saxion_exact(
+    G_s: list[list[Fraction]],
+    H_s: list[list[Fraction]],
+    C_vec: list[Any],
+    g_prime_vec: list[Any],
+    m_ax_sq: Any,
+    lambda_frozen: Any,
+    A_drive: Any = Fraction(1),
+    T_duration: Any | None = None,
+    rho_lower: Any | None = None,
+    tol_rel_shift: Any = Fraction(5, 100),
+    tol_disp: Any = Fraction(1, 10),
+    tol_ft_amp: Any = Fraction(1, 10),
+) -> dict[str, Any]:
+    """100% Exact-Fraction, Divisor-Coordinate, Sqrt-Free Steady & Finite-Time Saxion Certificate."""
+    n = _check_symmetric(G_s)
+    _check_symmetric(H_s)
+    if not mat_is_exact_spd(G_s):
+        raise ValueError("G_s must be exact SPD")
+    if not mat_is_exact_spd(H_s):
+        raise ValueError("H_s must be exact SPD")
+    m2 = to_exact_fraction(m_ax_sq)
+    lam = to_exact_fraction(lambda_frozen)
+    A = to_exact_fraction(A_drive)
+    tol_rs = to_exact_fraction(tol_rel_shift)
+    tol_d = to_exact_fraction(tol_disp)
+    tol_ft = to_exact_fraction(tol_ft_amp)
+    if m2 <= 0:
+        raise ValueError("m_ax_sq must be positive")
+    if lam >= 0:
+        raise ValueError("lambda_frozen must be negative")
+
+    C = [to_exact_fraction(x) for x in C_vec]
+    gp = [to_exact_fraction(x) for x in g_prime_vec]
+    b0 = [m2 * gp[i] - C[i] for i in range(n)]
+    b2m = [m2 * gp[i] + C[i] for i in range(n)]
+    A2_4 = (A * A) / 4
+    A4_16 = A2_4 * A2_4
+
+    z0 = rational_solve(H_s, b0)
+    delta_lam_0 = -2 * _vec_dot(b0, z0)
+    z0_Gs_sq = _vec_dot(z0, _mat_vec(G_s, z0))
+    static_eq_disp_sq = A4_16 * z0_Gs_sq
+
+    D = _mat_add_scaled(H_s, G_s, Fraction(1), -4 * m2)
+    N_cols = rational_nullspace(D)
+    resonant_hit = any(_vec_dot(ncol, b2m) != 0 for ncol in N_cols)
+
+    z2m: list[Fraction] | None = None
+    z2m_Gs_sq: Fraction | None = None
+    signed_2m_contraction: Fraction | None = None
+    delta_lam_total: Fraction | None = None
+    if not resonant_hit:
+        k = len(N_cols)
+        if k == 0:
+            z2m = rational_solve(D, b2m)
+        else:
+            Gs_N = [_mat_vec(G_s, ncol) for ncol in N_cols]
+            KKT = [[Fraction(0)] * (n + k) for _ in range(n + k)]
+            for i in range(n):
+                for j in range(n):
+                    KKT[i][j] = D[i][j]
+                for a in range(k):
+                    KKT[i][n + a] = Gs_N[a][i]
+                    KKT[n + a][i] = Gs_N[a][i]
+            rhs = b2m + [Fraction(0)] * k
+            sol = rational_solve(KKT, rhs)
+            z2m = sol[:n]
+            assert _mat_vec(D, z2m) == b2m
+            assert all(_vec_dot(Gs_N[a], z2m) == 0 for a in range(k))
+        z2m_Gs_sq = _vec_dot(z2m, _mat_vec(G_s, z2m))
+        signed_2m_contraction = -_vec_dot(b2m, z2m)
+        delta_lam_total = delta_lam_0 + signed_2m_contraction
+
+    tol_shift_ok = abs(delta_lam_0) <= tol_rs * abs(lam)
+    steady_pass = bool(
+        (not resonant_hit)
+        and tol_shift_ok
+        and (delta_lam_total is not None and abs(delta_lam_total) <= tol_rs * abs(lam))
+        and (static_eq_disp_sq <= tol_d * tol_d)
+        and (z2m_Gs_sq is not None and A4_16 * z2m_Gs_sq <= tol_d * tol_d)
+    )
+
+    ft_sep_pass: bool | None = None
+    ft_joint_pass: bool | None = None
+    ft_pass: bool | None = None
+    ft_stat_sq_exact: Fraction | None = None
+    ft_dyn_sq_exact: Fraction | None = None
+    ft_joint_u_sq_exact: Fraction | None = None
+    ft_joint_v_sq_exact: Fraction | None = None
+    if T_duration is not None:
+        T = to_exact_fraction(T_duration)
+        if T < 0:
+            raise ValueError("T_duration must be non-negative")
+        rho = Fraction(0) if rho_lower is None else to_exact_fraction(rho_lower)
+        if rho < 0:
+            raise ValueError("rho_lower must be non-negative")
+        if rho > 0:
+            if not mat_is_exact_psd(_mat_add_scaled(H_s, G_s, Fraction(1), -(rho * rho))):
+                raise ValueError("Certified H_s >= rho^2 G_s failed for supplied rho_lower")
+        omega_lo = rational_sqrt_lower(4 * m2, bits=60)
+
+        b0_Ginv_sq = _vec_dot(b0, rational_solve(G_s, b0))
+        b2m_Ginv_sq = _vec_dot(b2m, rational_solve(G_s, b2m))
+
+        stat_fac = (T * T) / 2 if rho == 0 else min((T * T) / 2, T / rho)
+        ft_stat_sq_exact = min(A4_16 * (stat_fac * stat_fac) * b0_Ginv_sq, 4 * A4_16 * z0_Gs_sq)
+
+        dyn_fac = min((T * T) / 2, T / (rho + omega_lo))
+        dyn_duhamel_sq = A4_16 * (dyn_fac * dyn_fac) * b2m_Ginv_sq
+        ft_dyn_sq_exact = min(dyn_duhamel_sq, 4 * A4_16 * z2m_Gs_sq) if z2m_Gs_sq is not None else dyn_duhamel_sq
+
+        ft_sep_pass = exact_sum_sqrt_le(ft_stat_sq_exact, ft_dyn_sq_exact, tol_ft)
+
+        bdiff = [b0[i] - b2m[i] for i in range(n)]
+        bdiff_Ginv_sq = _vec_dot(bdiff, rational_solve(G_s, bdiff))
+        ft_joint_u_sq_exact = A4_16 * (((T * T) / 2) ** 2) * bdiff_Ginv_sq
+        ft_joint_v_sq_exact = A4_16 * (((4 * m2 * (T**4)) / 24) ** 2) * b2m_Ginv_sq
+        ft_joint_pass = exact_sum_sqrt_le(ft_joint_u_sq_exact, ft_joint_v_sq_exact, tol_ft)
+
+        ft_pass = bool(tol_shift_ok and (ft_sep_pass or ft_joint_pass))
+
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "b0": b0,
+        "b2m": b2m,
+        "delta_lambda_0_static": delta_lam_0,
+        "static_equilibrium_disp_Gs_sq": static_eq_disp_sq,
+        "resonant_contact_hit": resonant_hit,
+        "z2m_exact": z2m,
+        "z2m_Gs_sq": z2m_Gs_sq,
+        "signed_2m_contraction": signed_2m_contraction,
+        "delta_lambda_total": delta_lam_total,
+        "steady_state_decoupling_pass": steady_pass,
+        "ft_stat_sq_exact": ft_stat_sq_exact,
+        "ft_dyn_sq_exact": ft_dyn_sq_exact,
+        "ft_joint_u_sq_exact": ft_joint_u_sq_exact,
+        "ft_joint_v_sq_exact": ft_joint_v_sq_exact,
+        "finite_time_separate_pass": ft_sep_pass,
+        "finite_time_joint_short_time_pass": ft_joint_pass,
+        "finite_time_decoupling_pass": ft_pass,
+    }
+
+
+def certify_eigenpair_residual_and_drift_exact(
+    H: list[list[Fraction]],
+    G: list[list[Fraction]],
+    v_approx: list[Any],
+    mu_approx: Any,
+    delta_gap: Any,
+    wavevectors: list[list[Any]],
+) -> dict[str, Any]:
+    """Certify isolated generalized eigenpair residual & frequency-drift bounds without Cholesky/sqrt (#3767/#3785)."""
+    n = _check_symmetric(H)
+    _check_symmetric(G)
+    if not mat_is_exact_spd(G):
+        raise ValueError("G must be exact SPD")
+    v = [to_exact_fraction(x) for x in v_approx]
+    mu = to_exact_fraction(mu_approx)
+    delta = to_exact_fraction(delta_gap)
+    if delta <= 0:
+        raise ValueError("delta_gap must be strictly positive")
+
+    _, z_lo, neg_lo = mat_exact_inertia(_mat_add_scaled(H, G, Fraction(1), -(mu - delta)))
+    _, z_hi, neg_hi = mat_exact_inertia(_mat_add_scaled(H, G, Fraction(1), -(mu + delta)))
+    unique_isolated_in_band = (z_lo == 0) and (z_hi == 0) and (neg_hi - neg_lo == 1)
+
+    Gv = _mat_vec(G, v)
+    Hv = _mat_vec(H, v)
+    g_norm = _vec_dot(v, Gv)
+    r = [Hv[i] - mu * Gv[i] for i in range(n)]
+    r_Ginv_r = _vec_dot(r, rational_solve(G, r))
+    eta_sq = r_Ginv_r / g_norm
+
+    certified = bool(unique_isolated_in_band and (eta_sq < delta * delta))
+    delta_sq = delta * delta
+    vec_err_G_sq_upper = (2 * g_norm * eta_sq) / delta_sq if certified else None
+    freq_drift_sq_uppers: list[Fraction] | None = None
+    freq_drift_uppers: list[Fraction] | None = None
+    if certified:
+        freq_drift_sq_uppers = []
+        freq_drift_uppers = []
+        for q_raw in wavevectors:
+            q = [to_exact_fraction(x) for x in q_raw]
+            q_Ginv_q = _vec_dot(q, rational_solve(G, q))
+            d_sq = (2 * g_norm * q_Ginv_q * eta_sq) / delta_sq
+            freq_drift_sq_uppers.append(d_sq)
+            freq_drift_uppers.append(rational_sqrt_upper(d_sq, bits=60))
+
+    return {
+        "unique_isolated_in_band": unique_isolated_in_band,
+        "eta_sq_exact": eta_sq,
+        "delta_gap_sq_exact": delta_sq,
+        "eigenpair_gap_certified": certified,
+        "eigenvector_err_G_sq_upper": vec_err_G_sq_upper,
+        "freq_drift_sq_uppers": freq_drift_sq_uppers,
+        "freq_drift_uppers": freq_drift_uppers,
+    }
+
+
+def certify_growing_drive_divisor_coord_exact(
+    G_s: list[list[Fraction]],
+    H_s: list[list[Fraction]],
+    b_covec: list[Any],
+    rho_lower: Any,
+    I_int: Any,
+    tol_amp: Any = Fraction(1, 10),
+) -> dict[str, Any]:
+    """100% Exact-Fraction, Sqrt-Free Divisor-Coordinate Growing-Drive Saxion Bound (#3328 + #3750)."""
+    _check_symmetric(G_s)
+    _check_symmetric(H_s)
+    if not mat_is_exact_spd(G_s):
+        raise ValueError("G_s must be exact SPD")
+    rho = to_exact_fraction(rho_lower)
+    I_val = to_exact_fraction(I_int)
+    tol = to_exact_fraction(tol_amp)
+    if rho <= 0 or I_val < 0 or tol < 0:
+        raise ValueError("Require rho > 0, I_int >= 0, tol_amp >= 0")
+    if not mat_is_exact_psd(_mat_add_scaled(H_s, G_s, Fraction(1), -(rho * rho))):
+        raise ValueError("Certified H_s >= rho^2 G_s failed for supplied rho_lower")
+    b = [to_exact_fraction(x) for x in b_covec]
+    b_Ginv_b = _vec_dot(b, rational_solve(G_s, b))
+    amp_sq_upper = (I_val * I_val * b_Ginv_b) / (rho * rho)
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "amp_Gs_sq_upper": amp_sq_upper,
+        "tol_amp_sq": tol * tol,
+        "growing_drive_pass": bool(amp_sq_upper <= tol * tol),
+    }
+
+
+def certify_force_projection_leakage_exact(
+    G: list[list[Fraction]],
+    v_approx: list[Any],
+    beta_covec: list[Any],
+    eta_sq: Any,
+    delta_gap_sq: Any,
+) -> dict[str, Any]:
+    """Exact squared nominal spectator projection & eigenvector-drift force leakage (#3834 + #3851)."""
+    _check_symmetric(G)
+    if not mat_is_exact_spd(G):
+        raise ValueError("G must be exact SPD")
+    v = [to_exact_fraction(x) for x in v_approx]
+    beta = [to_exact_fraction(x) for x in beta_covec]
+    eta2 = to_exact_fraction(eta_sq)
+    d2 = to_exact_fraction(delta_gap_sq)
+    if eta2 < 0 or d2 <= 0:
+        raise ValueError("Require eta_sq >= 0 and delta_gap_sq > 0")
+    Gv = _mat_vec(G, v)
+    g_norm = _vec_dot(v, Gv)
+    beta_Ginv_beta = _vec_dot(beta, rational_solve(G, beta))
+    bv = _vec_dot(beta, v)
+    nominal_proj_sq = beta_Ginv_beta - (bv * bv) / g_norm
+    leakage_sq = (eta2 * beta_Ginv_beta) / d2
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "nominal_spectator_proj_sq": nominal_proj_sq,
+        "drift_leakage_sq": leakage_sq,
+        "full_covec_norm_sq": beta_Ginv_beta,
+    }
+
+
+def certify_spectator_floor_lmi_exact(
+    G: list[list[Fraction]],
+    H0: list[list[Fraction]],
+    v_approx: list[Any],
+    h_floor: Any,
+    ell_slack: Any,
+    eta_sq: Any,
+    delta_gap_sq: Any,
+) -> dict[str, Any]:
+    """Certify true spectator floor h_{min,perp} = h - ell*(eta^2/delta^2) > 0 via H0 - h*G + ell*A_v >= 0 (#3887)."""
+    n = _check_symmetric(G)
+    _check_symmetric(H0)
+    if not mat_is_exact_spd(G):
+        raise ValueError("G must be exact SPD")
+    v = [to_exact_fraction(x) for x in v_approx]
+    h = to_exact_fraction(h_floor)
+    ell = to_exact_fraction(ell_slack)
+    eta2 = to_exact_fraction(eta_sq)
+    d2 = to_exact_fraction(delta_gap_sq)
+    if ell < 0 or eta2 < 0 or d2 <= 0:
+        raise ValueError("Invalid parameter signs in spectator floor LMI")
+    Gv = _mat_vec(G, v)
+    g_norm = _vec_dot(v, Gv)
+    M = [[H0[i][j] - h * G[i][j] + ell * (Gv[i] * Gv[j]) / g_norm for j in range(n)] for i in range(n)]
+    lmi_ok = mat_is_exact_psd(M)
+    h_min_perp = h - (ell * eta2) / d2
+    certified = bool(lmi_ok and h_min_perp > 0)
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "lmi_psd": lmi_ok,
+        "h_min_perp_exact": h_min_perp if certified else None,
+        "spectator_floor_certified": certified,
+    }
+
+
+def certify_rank_one_slack_hessian_leakage_exact(
+    G: list[list[Fraction]],
+    H0: list[list[Fraction]],
+    C_harmonic: list[list[Fraction]],
+    v_approx: list[Any],
+    h_min: Any,
+    c_slack: Any,
+    kappa_slack: Any,
+    eta_sq: Any,
+    delta_gap_sq: Any,
+    *,
+    ell_floor_slack: Any | None = None,
+    lightest_mode_spectator_floor: bool = False,
+    mu_approx: Any | None = None,
+    delta_gap: Any | None = None,
+) -> dict[str, Any]:
+    """Exact quadratic-in-angle Hessian leakage bound via rank-one axial slack A_v (#3856 + #3869 + #3887)."""
+    n = _check_symmetric(G)
+    _check_symmetric(H0)
+    _check_symmetric(C_harmonic)
+    if not mat_is_exact_spd(G):
+        raise ValueError("G must be exact SPD")
+    v = [to_exact_fraction(x) for x in v_approx]
+    hm_in = to_exact_fraction(h_min)
+    c = to_exact_fraction(c_slack)
+    kap = to_exact_fraction(kappa_slack)
+    eta2 = to_exact_fraction(eta_sq)
+    d2 = to_exact_fraction(delta_gap_sq)
+    if hm_in <= 0 or c < 0 or kap < 0 or eta2 < 0 or d2 <= 0:
+        raise ValueError("Invalid parameter signs in rank-one slack Hessian leakage certificate")
+
+    if ell_floor_slack is not None:
+        # General #3887 spectator-floor LMI H0 - h*G + ell*A_v >= 0 -> h_min_perp = h - ell*(eta^2/delta^2) > 0
+        fl = certify_spectator_floor_lmi_exact(G, H0, v, hm_in, ell_floor_slack, eta2, d2)
+        if not fl["spectator_floor_certified"]:
+            raise ValueError("Spectator floor LMI H0 - h*G + ell*A_v >= 0 failed (#3887)")
+        hm_eff = fl["h_min_perp_exact"]
+        floor_mode = "general_lmi_3887"
+    elif lightest_mode_spectator_floor:
+        if mu_approx is None or delta_gap is None:
+            raise ValueError("mu_approx and delta_gap required for lightest_mode_spectator_floor (#3869)")
+        if not mat_is_exact_spd(H0):
+            raise ValueError("H0 must be exact SPD for lightest_mode_spectator_floor (#3907 blocks tachyonic lambda_1 <= 0)")
+        mu = to_exact_fraction(mu_approx)
+        dg = to_exact_fraction(delta_gap)
+        if dg <= 0 or dg * dg != d2 or eta2 >= d2:
+            raise ValueError("Invalid (delta_gap, eta_sq) for lightest-mode certification")
+        _, z_lo, neg_lo = mat_exact_inertia(_mat_add_scaled(H0, G, Fraction(1), -(mu - dg)))
+        _, z_hi, neg_hi = mat_exact_inertia(_mat_add_scaled(H0, G, Fraction(1), -(mu + dg)))
+        if not (z_lo == 0 and neg_lo == 0 and z_hi == 0 and neg_hi == 1):
+            raise ValueError("Target mode not certified as unique lightest eigenvalue in (mu-delta, mu+delta)")
+        _, _, neg_hm = mat_exact_inertia(_mat_add_scaled(H0, G, Fraction(1), -hm_in))
+        if neg_hm != 1:
+            raise ValueError(f"Expected n_neg(H0 - h_min_perp*G) == 1 for spectator floor, got {neg_hm}")
+        hm_eff = hm_in
+        floor_mode = "lightest_inertia_3869"
+    else:
+        if not mat_is_exact_psd(_mat_add_scaled(H0, G, Fraction(1), -hm_in)):
+            raise ValueError("H0 >= h_min * G certification failed")
+        hm_eff = hm_in
+        floor_mode = "full_space_3856"
+
+    Gv = _mat_vec(G, v)
+    g_norm = _vec_dot(v, Gv)
+    M_bound = [[c * H0[i][j] + kap * (Gv[i] * Gv[j]) / g_norm for j in range(n)] for i in range(n)]
+    upper_ok = mat_is_exact_psd(_mat_add_scaled(M_bound, C_harmonic, Fraction(1), Fraction(-1)))
+    lower_ok = mat_is_exact_psd(_mat_add_scaled(M_bound, C_harmonic, Fraction(1), Fraction(1)))
+    lmi_certified = bool(upper_ok and lower_ok)
+    rel_bound = (c + (kap * eta2) / (d2 * hm_eff)) if lmi_certified else None
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "floor_mode": floor_mode,
+        "effective_h_min_perp": hm_eff,
+        "lmi_certified": lmi_certified,
+        "relative_true_spectator_curvature_bound": rel_bound,
+    }
+
+
+def certify_approx_plane_spectator_floor_exact(
+    G: list[list[Fraction]],
+    H0: list[list[Fraction]],
+    v_approx: list[Any],
+    mu_approx: Any,
+    lam1_lo: Any,
+    h_exact_plane: Any,
+) -> dict[str, Any]:
+    """Certify exact-plane spectator floor h on w^perp_G AND reduced floor h-(h-lam1_lo)*s^2 on v^perp_G (#3895/#3907/#3908)."""
+    n = _check_symmetric(G)
+    _check_symmetric(H0)
+    if not mat_is_exact_spd(G):
+        raise ValueError("G must be exact SPD")
+    if not mat_is_exact_spd(H0):
+        raise ValueError("H0 must be exact SPD (#3907)")
+    v = [to_exact_fraction(x) for x in v_approx]
+    mu = to_exact_fraction(mu_approx)
+    l1_lo = to_exact_fraction(lam1_lo)
+    h = to_exact_fraction(h_exact_plane)
+    if l1_lo <= 0 or h <= mu or h < l1_lo:
+        raise ValueError("Require 0 < lam1_lo <= h and mu < h")
+    if not mat_is_exact_psd(_mat_add_scaled(H0, G, Fraction(1), -l1_lo)):
+        raise ValueError("H0 >= lam1_lo * G certification failed")
+    _, _, neg_h = mat_exact_inertia(_mat_add_scaled(H0, G, Fraction(1), -h))
+    if neg_h != 1:
+        raise ValueError(f"Expected exactly 1 eigenvalue < h on exact spectator plane, got {neg_h}")
+
+    Gv = _mat_vec(G, v)
+    Hv = _mat_vec(H0, v)
+    g_norm = _vec_dot(v, Gv)
+    if g_norm <= 0:
+        raise ValueError("v_approx must be nonzero")
+    r = [Hv[i] - mu * Gv[i] for i in range(n)]
+    eta_sq = _vec_dot(r, rational_solve(G, r)) / g_norm
+    gap = h - mu
+    sin_sq_upper = eta_sq / (gap * gap)
+    if sin_sq_upper >= 1:
+        raise ValueError("Residual too large to certify angle sin^2(theta) < 1")
+    h_approx_plane = h - (h - l1_lo) * sin_sq_upper
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "exact_plane_floor": h,
+        "lam1_lo_certified": l1_lo,
+        "eta_sq_exact": eta_sq,
+        "sin_sq_upper_exact": sin_sq_upper,
+        "approx_plane_floor_exact": h_approx_plane,
+        "approx_plane_positive": bool(h_approx_plane > 0),
+    }
+
+
+def certify_directional_frequency_drift_exact(
+    G: list[list[Fraction]],
+    v_approx: list[Any],
+    q_covec: list[Any],
+    sin_upper: Any,
+    cos_lower: Any,
+    budget_d: Any | None = None,
+) -> dict[str, Any]:
+    """Sqrt-free directional frequency drift |q^T(w-v)| <= sqrt(g q_perp^T G^-1 q_perp s^2) + |q^T v| s^2/(1+c_lo) (#3905)."""
+    n = _check_symmetric(G)
+    if not mat_is_exact_spd(G):
+        raise ValueError("G must be exact SPD")
+    v = [to_exact_fraction(x) for x in v_approx]
+    q = [to_exact_fraction(x) for x in q_covec]
+    s = to_exact_fraction(sin_upper)
+    c_lo = to_exact_fraction(cos_lower)
+    if s < 0 or s >= 1 or c_lo < 0 or c_lo * c_lo > Fraction(1) - s * s:
+        raise ValueError("Invalid (sin_upper, cos_lower): require 0 <= s < 1, c_lo >= 0, c_lo^2 <= 1 - s^2")
+    Gv = _mat_vec(G, v)
+    g_norm = _vec_dot(v, Gv)
+    if g_norm <= 0:
+        raise ValueError("v_approx must be nonzero")
+    qv = _vec_dot(q, v)
+    alpha = qv / g_norm
+    q_perp = [q[i] - alpha * Gv[i] for i in range(n)]
+    qp_Ginv_qp = _vec_dot(q_perp, rational_solve(G, q_perp))
+    b_long = abs(qv) * (s * s) / (Fraction(1) + c_lo)
+    b_trans_sq = g_norm * qp_Ginv_qp * (s * s)
+    b_trans_upper = rational_sqrt_upper(b_trans_sq, bits=60)
+
+    budget_pass: bool | None = None
+    if budget_d is not None:
+        d = to_exact_fraction(budget_d)
+        if d < 0:
+            raise ValueError("budget_d must be non-negative")
+        rem = d - b_long
+        budget_pass = bool(rem >= 0 and rem * rem >= b_trans_sq)
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "longitudinal_bound_exact": b_long,
+        "transverse_bound_sq_exact": b_trans_sq,
+        "transverse_bound_upper": b_trans_upper,
+        "total_drift_upper": b_long + b_trans_upper,
+        "budget_pass": budget_pass,
+    }
+
+
+def certify_relative_phase_bucket_exact(
+    G: list[list[Fraction]],
+    v_approx: list[Any],
+    bucket_terms: list[tuple[list[Any], Any]],
+    q_anchor: list[Any],
+    L_max: Any,
+    sin_upper: Any,
+    cos_lower: Any,
+    anchor_freq_upper: Any,
+) -> dict[str, Any]:
+    """Relative phase grouping for bucket norm, variation, & Hessian derivative over |s| <= L_max (#3915 + #3925)."""
+    n = _check_symmetric(G)
+    if not mat_is_exact_spd(G):
+        raise ValueError("G must be exact SPD")
+    v = [to_exact_fraction(x) for x in v_approx]
+    q_star = [to_exact_fraction(x) for x in q_anchor]
+    L = to_exact_fraction(L_max)
+    w_star_hi = to_exact_fraction(anchor_freq_upper)
+    if L < 0 or w_star_hi < 0:
+        raise ValueError("Require L_max >= 0 and anchor_freq_upper >= 0")
+
+    B_sum = Fraction(0)
+    E_phase = Fraction(0)
+    sum_Bj_dj = Fraction(0)
+    term_drifts: list[Fraction] = []
+    for q_raw, B_raw in bucket_terms:
+        qj = [to_exact_fraction(x) for x in q_raw]
+        Bj = to_exact_fraction(B_raw)
+        B_sum += Bj
+        dq = [qj[i] - q_star[i] for i in range(n)]
+        drift_info = certify_directional_frequency_drift_exact(G, v, dq, sin_upper, cos_lower)
+        dj = abs(_vec_dot(dq, v)) + drift_info["total_drift_upper"]
+        term_drifts.append(dj)
+        E_phase += abs(Bj) * min(Fraction(2), L * dj)
+        sum_Bj_dj += abs(Bj) * dj
+
+    abs_B = abs(B_sum)
+    bucket_norm_upper = abs_B + E_phase
+    variation_upper = min(Fraction(2), L * w_star_hi) * abs_B + E_phase
+    derivative_upper = w_star_hi * bucket_norm_upper + sum_Bj_dj
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "B_sum_exact": B_sum,
+        "term_relative_freq_uppers": term_drifts,
+        "E_phase_exact": E_phase,
+        "bucket_norm_upper": bucket_norm_upper,
+        "variation_upper": variation_upper,
+        "derivative_upper": derivative_upper,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Exact-Rational Direct BHSR Replay (#3637, matching E-Schema a30762c1)
+# ---------------------------------------------------------------------------
+
+def load_pinned_bhsr_gate_exact(owner_dir: Path | None = None) -> dict[str, Any]:
+    """Load and SHA-256-verify pinned 7887dd4 E-Axiverse-fa design_gate.json via exact Decimal parsing."""
+    candidates: list[Path] = []
+    if owner_dir is not None:
+        candidates.append(Path(owner_dir))
+    else:
+        candidates.append(DEFAULT_SCRATCH_ROOT / "wave25-E-axiverse-fa-superradiance-2026-12-04")
+        candidates.append(Path(__file__).resolve().parents[1] / "wave25_E_axiverse_fa_superradiance")
+    resolved_dir = next(
+        (c.resolve() for c in candidates if (c / "design_gate.json").exists() and (c / "verdict.py").exists()),
+        None,
+    )
+    if resolved_dir is None:
+        raise FileNotFoundError("Unable to locate pinned 7887dd4 E-Axiverse-fa design_gate.json & verdict.py")
+    key = str(resolved_dir)
+    if key in _EXACT_BHSR_GATE_CACHE:
+        return _EXACT_BHSR_GATE_CACHE[key]
+    g_bytes = (resolved_dir / "design_gate.json").read_bytes()
+    v_bytes = (resolved_dir / "verdict.py").read_bytes()
+    g_sha = hashlib.sha256(g_bytes).hexdigest()
+    v_sha = hashlib.sha256(v_bytes).hexdigest()
+    if g_sha != PINNED_BHSR_DESIGN_GATE_SHA256:
+        raise ValueError(f"Pinned 7887dd4 design_gate.json SHA mismatch: {g_sha} != {PINNED_BHSR_DESIGN_GATE_SHA256}")
+    if v_sha != PINNED_BHSR_VERDICT_PY_SHA256:
+        raise ValueError(f"Pinned 7887dd4 verdict.py SHA mismatch: {v_sha} != {PINNED_BHSR_VERDICT_PY_SHA256}")
+    gate = loads_strict_json_decimal(g_bytes.decode("utf-8"))
+    _EXACT_BHSR_GATE_CACHE[key] = gate
+    return gate
+
+
+def _efold_corner_exceeds_exact(alpha: Fraction, spin: Fraction, amplitude: Fraction, requirement: Fraction) -> bool:
+    if not (0 < alpha and 0 < spin < 1 and 0 < amplitude and requirement >= 0):
+        return False
+    b = amplitude * (spin - 2 * alpha) - requirement
+    k = 2 * amplitude * alpha
+    return b > 0 and b * b > k * k * (1 - spin * spin)
+
+
+def _alpha_strict_lt_kerr_omega(alpha: Fraction, spin: Fraction) -> bool:
+    rhs = spin - 2 * alpha
+    return rhs > 0 and 4 * alpha * alpha * (1 - spin * spin) < rhs * rhs
+
+
+def _alpha_le_kerr_omega(alpha: Fraction, spin: Fraction) -> bool:
+    rhs = spin - 2 * alpha
+    return rhs > 0 and 4 * alpha * alpha * (1 - spin * spin) <= rhs * rhs
+
+
+def _parse_exact_positive_interval(val: Any, name: str) -> tuple[Fraction, Fraction]:
+    if isinstance(val, list):
+        if len(val) != 2:
+            raise ValueError(f"{name} interval must have length 2")
+        lo = to_exact_fraction(val[0])
+        hi = to_exact_fraction(val[1])
+        if lo <= 0 or hi < lo:
+            raise ValueError(f"{name} interval invalid: [{lo}, {hi}]")
+        return (lo, hi)
+    s = to_exact_fraction(val)
+    if s <= 0:
+        raise ValueError(f"{name} must be strictly positive, got {s}")
+    return (s, s)
+
+
+def evaluate_bhsr_exact_rational(
+    m_a_eV: Any,
+    f_pert_GeV: Any,
+    gate: dict[str, Any] | None = None,
+    owner_dir: Path | None = None,
+) -> dict[str, Any]:
+    """100% Exact-Fraction direct BHSR classifier (zero binary64 collapse, closing #3637 / #3175 / #3248 / #3267)."""
+    if gate is None:
+        gate = load_pinned_bhsr_gate_exact(owner_dir)
+    m_lo, m_hi = _parse_exact_positive_interval(m_a_eV, "m_a_eV")
+    f_lo, f_hi = _parse_exact_positive_interval(f_pert_GeV, "f_pert_GeV")
+
+    constants = gate["physical_constants"]
+    rules = gate["primary_sources"]["bhsr_physics_rules"]
+    catalog = gate["primary_sources"]["bhsr_stellar_catalog"]
+
+    e_sun = to_exact_fraction(constants["solar_gravitational_energy_eV"])
+    hbar = to_exact_fraction(constants["hbar_eV_s"])
+    sec_yr = to_exact_fraction(constants["sec_per_julian_year"])
+    t_sal = to_exact_fraction(constants["salpeter_timescale_yr"])
+
+    alpha_m1_cap = to_exact_fraction(rules["m1_perturbative_alpha_max"])
+    alpha_ext_cap = to_exact_fraction(rules["extended_alpha_max"])
+    efold_req = to_exact_fraction(rules["efold_requirement"])
+    bin_pref = to_exact_fraction(rules["binary_disruption_prefactor"])
+    safety_hi = to_exact_fraction(rules["f_CD_safety_margin_factor"])
+    quench_lo = to_exact_fraction(rules["quenched_safety_factor_below_f_CD"])
+    a_max_cap = to_exact_fraction(rules["a_max_physical_cap"])
+    f_ref = to_exact_fraction(rules["f_CD_reference_GeV"])
+    t_ref = to_exact_fraction(rules["f_CD_t_ref_yr"])
+    mu_ref = to_exact_fraction(rules["f_CD_mu_ref_eV"])
+    alpha_ref = to_exact_fraction(rules["f_CD_alpha_ref"])
+    a_ref = to_exact_fraction(rules["f_CD_a_ref"])
+    ext_f_floor = to_exact_fraction(rules["stellar_extended_f_pert_sensitivity_floor_GeV"])
+
+    conservative_bhs = sorted(
+        (k, v) for k, v in catalog.items() if isinstance(v, dict) and v.get("role") == "conservative_day0_screen"
+    )
+
+    excluding_bhs: list[str] = []
+    straddling_bhs: list[str] = []
+    extended_m_bhs: list[str] = []
+    all_quenched = True
+
+    for bh_name, bh in conservative_bhs:
+        m_c = to_exact_fraction(bh["mass_Msun"])
+        m_bh_lo = m_c - to_exact_fraction(bh["mass_err_minus"])
+        m_bh_hi = m_c + to_exact_fraction(bh["mass_err_plus"])
+        a_lo = to_exact_fraction(bh.get("spin_lower_2sigma", bh.get("spin_lower_3sigma")))
+        t_eff = min(to_exact_fraction(bh["age_low_yr"]), t_sal)
+        t_hi = min(to_exact_fraction(bh["age_high_yr"]), t_sal)
+        p_orb = to_exact_fraction(bh["P_orb_days"])
+        m_comp_hi = to_exact_fraction(bh["M_comp_Msun"]) + to_exact_fraction(bh.get("M_comp_err_plus", 0))
+
+        alpha_box_lo = m_lo * m_bh_lo / e_sun
+        alpha_box_hi = m_hi * m_bh_hi / e_sun
+
+        # Binary tidal 9th-power exact thresholds
+        bin_lo_p9 = (bin_pref**9) * (m_bh_lo**2) / (p_orb**2) / a_lo * (1 + m_comp_hi / m_bh_lo)
+        bin_hi_any_p9 = (bin_pref**9) * (m_bh_hi**2) / (p_orb**2) / a_max_cap
+
+        # Exact 4-corner e-fold checks
+        corner_ok = []
+        for m_ax in (m_lo, m_hi):
+            for m_bh in (m_bh_lo, m_bh_hi):
+                al = m_ax * m_bh / e_sun
+                amp = (al**8) * m_ax * t_eff * sec_yr / (24 * hbar)
+                corner_ok.append(_efold_corner_exceeds_exact(al, a_lo, amp, efold_req))
+
+        # Exact f_CD^4 worst (exclusion) & best (quenching)
+        fcd_worst_p4 = (
+            (f_ref**4)
+            * ((t_ref / t_eff) ** 2)
+            * ((mu_ref / m_lo) ** 2)
+            * ((alpha_ref / alpha_box_lo) ** 10)
+            * ((a_ref / a_lo) ** 3)
+        )
+        fcd_best_p4 = (
+            (f_ref**4)
+            * ((t_ref / t_hi) ** 2)
+            * ((mu_ref / m_hi) ** 2)
+            * ((alpha_ref / alpha_box_hi) ** 10)
+            * ((a_ref / a_max_cap) ** 3)
+        )
+
+        # Quenching check: f_hi < quench_lo * f_CD_best_lo  <=>  f_hi^4 < quench_lo^4 * f_CD_best_p4
+        if not ((f_hi**4) < (quench_lo**4) * fcd_best_p4):
+            all_quenched = False
+
+        # Exclusion check (exact match to E-Schema a30762c1 _direct_bhsr_exclusion_certified)
+        in_full_m1 = (
+            alpha_box_hi <= alpha_m1_cap
+            and _alpha_strict_lt_kerr_omega(alpha_box_hi, a_lo)
+            and (alpha_box_lo**9 >= bin_lo_p9)
+            and all(corner_ok)
+        )
+        if in_full_m1 and ((f_lo**4) > (safety_hi**4) * fcd_worst_p4):
+            excluding_bhs.append(bh_name)
+
+        # Straddle check
+        mass_overlaps_m1 = (
+            (alpha_box_hi**9 >= bin_hi_any_p9)
+            and (alpha_box_lo <= alpha_m1_cap)
+            and _alpha_le_kerr_omega(alpha_box_lo, a_lo)
+        )
+        if mass_overlaps_m1 and any(corner_ok) and ((f_hi**4) >= (quench_lo**4) * fcd_best_p4):
+            if bh_name not in excluding_bhs:
+                straddling_bhs.append(bh_name)
+
+        # Extended higher-m check
+        if alpha_box_lo > alpha_m1_cap and alpha_box_hi <= alpha_ext_cap and f_lo >= ext_f_floor:
+            extended_m_bhs.append(bh_name)
+
+    if excluding_bhs:
+        return {
+            "status": "EXCLUDED_95",
+            "evaluation_method": "exact_rational_direct_bhsr_v1",
+            "exact_excluding_bhs": sorted(excluding_bhs),
+        }
+
+    smbh_lo, smbh_hi = (to_exact_fraction(x) for x in rules["smbh_reference_band_eV"])
+    st_lo, st_hi = (to_exact_fraction(x) for x in rules["stellar_full_sensitivity_band_eV"])
+    smbh_f_floor = to_exact_fraction(rules["smbh_f_pert_sensitivity_floor_GeV"])
+
+    disjoint_smbh = m_hi < smbh_lo or m_lo > smbh_hi
+    disjoint_stellar = m_hi < st_lo or m_lo > st_hi
+
+    if disjoint_smbh and disjoint_stellar:
+        return {"status": "WITHIN_SCREEN", "evaluation_method": "exact_rational_direct_bhsr_v1", "exact_excluding_bhs": []}
+    if disjoint_smbh and conservative_bhs and all_quenched:
+        return {"status": "WITHIN_SCREEN", "evaluation_method": "exact_rational_direct_bhsr_v1", "exact_excluding_bhs": []}
+    if disjoint_stellar and f_hi < smbh_f_floor:
+        return {"status": "WITHIN_SCREEN", "evaluation_method": "exact_rational_direct_bhsr_v1", "exact_excluding_bhs": []}
+    if straddling_bhs:
+        return {
+            "status": "OPEN",
+            "evaluation_method": "exact_rational_direct_bhsr_v1",
+            "exact_excluding_bhs": [],
+            "straddling_bhs": sorted(straddling_bhs),
+        }
+    if m_lo >= smbh_lo and m_hi <= smbh_hi and f_lo >= smbh_f_floor:
+        return {"status": "FLAGGED_SENSITIVITY", "evaluation_method": "exact_rational_direct_bhsr_v1", "exact_excluding_bhs": []}
+    if extended_m_bhs:
+        return {
+            "status": "FLAGGED_SENSITIVITY",
+            "evaluation_method": "exact_rational_direct_bhsr_v1",
+            "exact_excluding_bhs": [],
+            "extended_bhs": sorted(extended_m_bhs),
+        }
+    return {"status": "OPEN", "evaluation_method": "exact_rational_direct_bhsr_v1", "exact_excluding_bhs": []}
+
+
+# ---------------------------------------------------------------------------
+# Acyclic 3-Layer Byte-Bound Manifest & Ledger Reducer (#3643/#3666/#3719/#3722/#3760/#3774)
+# ---------------------------------------------------------------------------
+
+def reduce_b8b_from_acyclic_manifest(
+    task_status: dict[str, str],
+    base_physics_gates: dict[str, Any],
+    manifest_bytes: bytes,
+    expected_manifest_sha256: str,
+    solution_bytes: bytes,
+    corridor_evidence_blobs: dict[str, bytes],
+    *,
+    bhsr_owner_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Fail-closed acyclic 3-layer byte-bound Link 4 ledger reducer (#3637/#3643/#3666/#3719/#3722/#3760/#3774).
+
+    Acyclic 3-layer trust chain:
+      Layer 1: `solution_bytes` (pure physics spectrum + mode certificates) -> `solution_sha256`.
+      Layer 2: `corridor_evidence_blobs[cid]` (each non-axion corridor artifact committing to
+               `corridor_id, candidate_id, solution_sha256, status, verified`) -> `corridor_sha256[cid]`.
+      Layer 3: `manifest_bytes` (outer manifest committing to `candidate_id, expected_bulk_modes,
+               solution_sha256, expected_corridor_evidence_sha256`) -> `expected_manifest_sha256`.
+    Derives every mode's `(m_a_eV, f_pert_GeV)` & `scope_evidence` directly from hashed `solution_bytes`,
+    replays exact-rational direct BHSR (`evaluate_bhsr_exact_rational`), and derives every non-axion
+    corridor verdict directly from hashed `corridor_evidence_blobs` pinned in `manifest_bytes`.
+    """
+    if not _is_valid_sha256(expected_manifest_sha256):
+        raise ValueError(f"Invalid expected_manifest_sha256: {expected_manifest_sha256!r}")
+    actual_manifest_sha = hashlib.sha256(manifest_bytes).hexdigest()
+    if actual_manifest_sha != expected_manifest_sha256:
+        raise ValueError(f"Manifest SHA mismatch: {actual_manifest_sha} != {expected_manifest_sha256}")
+
+    manifest = loads_strict_json_decimal(manifest_bytes.decode("utf-8"))
+    if not isinstance(manifest, dict):
+        raise ValueError("Manifest JSON must be an object")
+
+    candidate_id = manifest.get("candidate_id")
+    if not _is_valid_candidate_id(candidate_id):
+        raise ValueError(f"Invalid or placeholder manifest candidate_id: {candidate_id!r}")
+
+    expected_bulk_modes = manifest.get("expected_bulk_modes")
+    if type(expected_bulk_modes) is not int or expected_bulk_modes <= 0:
+        raise ValueError(f"Invalid expected_bulk_modes: {expected_bulk_modes!r}")
+    if "h11" in manifest:
+        h11 = manifest["h11"]
+        if type(h11) is not int or h11 - 1 != expected_bulk_modes:
+            raise ValueError(f"Manifest h11 - 1 ({h11!r} - 1) != expected_bulk_modes ({expected_bulk_modes})")
+
+    expected_sol_sha = manifest.get("solution_sha256")
+    if not _is_valid_sha256(expected_sol_sha):
+        raise ValueError(f"Invalid manifest solution_sha256: {expected_sol_sha!r}")
+    actual_sol_sha = hashlib.sha256(solution_bytes).hexdigest()
+    if actual_sol_sha != expected_sol_sha:
+        raise ValueError(f"Solution bytes SHA mismatch: {actual_sol_sha} != {expected_sol_sha}")
+
+    exp_corr_shas = manifest.get("expected_corridor_evidence_sha256")
+    if not isinstance(exp_corr_shas, dict):
+        raise ValueError("Manifest expected_corridor_evidence_sha256 must be a dict")
+    for cid, csha in exp_corr_shas.items():
+        if cid not in REQUIRED_NON_AXION_CORRIDORS:
+            raise ValueError(f"Unknown corridor_id in manifest expected_corridor_evidence_sha256: {cid!r}")
+        if not _is_valid_sha256(csha):
+            raise ValueError(f"Invalid corridor SHA for {cid!r}: {csha!r}")
+
+    solution = loads_strict_json_decimal(solution_bytes.decode("utf-8"))
+    if not isinstance(solution, dict):
+        raise ValueError("Solution JSON must be an object")
+    if solution.get("candidate_id") != candidate_id:
+        raise ValueError("Solution candidate_id does not match manifest candidate_id")
+    if solution.get("expected_bulk_modes") != expected_bulk_modes:
+        raise ValueError("Solution expected_bulk_modes does not match manifest expected_bulk_modes")
+
+    mode_certs = solution.get("mode_certificates")
+    if not isinstance(mode_certs, list):
+        raise ValueError("Solution mode_certificates must be a list")
+
+    bhsr_gate = load_pinned_bhsr_gate_exact(bhsr_owner_dir)
+
+    seen_ids: set[int] = set()
+    decisive_excluded_modes: list[dict[str, Any]] = []
+    unverified_modes_held_open: list[int] = []
+    verified_surviving_modes: list[int] = []
+    flagged_sensitivity_modes: list[int] = []
+
+    for rec in mode_certs:
+        if not isinstance(rec, dict):
+            raise TypeError("Every mode_certificates entry must be a dict")
+        mid = rec.get("mode_id")
+        if type(mid) is not int or not (0 <= mid < expected_bulk_modes):
+            raise ValueError(f"Invalid mode_id (expected int in 0..{expected_bulk_modes - 1}): {mid!r}")
+        if mid in seen_ids:
+            raise ValueError(f"Duplicate mode_id in solution mode_certificates: {mid}")
+        seen_ids.add(mid)
+
+        sv = rec.get("scope_verified")
+        if type(sv) is not bool:
+            raise TypeError(f"mode {mid} scope_verified must be strictly bool")
+        ev = rec.get("scope_evidence")
+        scope_ev_ok = isinstance(ev, dict) and all(ev.get(flag) is True for flag in REQUIRED_SCOPE_EVIDENCE_FLAGS)
+
+        if sv is not True or not scope_ev_ok:
+            unverified_modes_held_open.append(mid)
+            continue
+
+        replayed = evaluate_bhsr_exact_rational(rec["m_a_eV"], rec["f_pert_GeV"], gate=bhsr_gate)
+        rep_status = replayed["status"]
+        if "bhsr_status" in rec:
+            claimed = rec["bhsr_status"]
+            if claimed not in VALID_BHSR_MODE_STATUSES:
+                raise ValueError(f"mode {mid} invalid bhsr_status: {claimed!r}")
+            if claimed != rep_status:
+                raise ValueError(
+                    f"mode {mid} claimed bhsr_status={claimed!r} disagrees with exact-rational replay={rep_status!r}"
+                )
+
+        if rep_status == "EXCLUDED_95":
+            decisive_excluded_modes.append(
+                {"mode_id": mid, "exact_excluding_bhs": replayed["exact_excluding_bhs"]}
+            )
+        elif rep_status == "WITHIN_SCREEN":
+            verified_surviving_modes.append(mid)
+        elif rep_status == "FLAGGED_SENSITIVITY":
+            flagged_sensitivity_modes.append(mid)
+        else:
+            unverified_modes_held_open.append(mid)
+
+    # Verify Layer-2 corridor evidence blobs against Layer-3 manifest SHA pins & Layer-1 solution_sha256
+    if not isinstance(corridor_evidence_blobs, dict):
+        raise TypeError("corridor_evidence_blobs must be a dict[str, bytes]")
+    decisive_excluded_corridors: list[str] = []
+    verified_surviving_corridors: set[str] = set()
+    corridors_held_open: list[str] = []
+
+    for cid, blob in corridor_evidence_blobs.items():
+        if cid not in REQUIRED_NON_AXION_CORRIDORS:
+            raise ValueError(f"Anonymous or unknown corridor blob rejected: {cid!r}")
+        if cid not in exp_corr_shas:
+            raise ValueError(f"Corridor {cid!r} not pinned in manifest expected_corridor_evidence_sha256")
+        if not isinstance(blob, (bytes, bytearray)):
+            raise TypeError(f"Corridor {cid!r} blob must be bytes")
+        blob_sha = hashlib.sha256(bytes(blob)).hexdigest()
+        if blob_sha != exp_corr_shas[cid]:
+            raise ValueError(f"Corridor {cid!r} evidence SHA mismatch: {blob_sha} != {exp_corr_shas[cid]}")
+        cdoc = loads_strict_json_decimal(bytes(blob).decode("utf-8"))
+        if not isinstance(cdoc, dict):
+            raise ValueError(f"Corridor {cid!r} evidence JSON must be an object")
+        if cdoc.get("corridor_id") != cid:
+            raise ValueError(f"Corridor evidence corridor_id mismatch: {cdoc.get('corridor_id')!r} != {cid!r}")
+        if cdoc.get("candidate_id") != candidate_id:
+            raise ValueError(f"Corridor {cid!r} candidate_id mismatch")
+        if cdoc.get("solution_sha256") != actual_sol_sha:
+            raise ValueError(f"Corridor {cid!r} solution_sha256 does not bind Layer-1 solution_sha256")
+        ver = cdoc.get("verified")
+        if type(ver) is not bool:
+            raise TypeError(f"Corridor {cid!r} verified must be strictly bool")
+        cst = cdoc.get("status")
+        if cst not in ("EXCLUDED", "SURVIVES_DAY0", "OPEN", "NOT_APPLICABLE"):
+            raise ValueError(f"Corridor {cid!r} invalid status: {cst!r}")
+        if ver is not True:
+            corridors_held_open.append(cid)
+            continue
+        if cst == "EXCLUDED":
+            decisive_excluded_corridors.append(cid)
+        elif cst == "SURVIVES_DAY0":
+            verified_surviving_corridors.add(cid)
+        else:
+            corridors_held_open.append(cid)
+
+    # Check if any manifest-pinned corridor blob was omitted
+    missing_pinned_blobs = sorted(set(exp_corr_shas.keys()) - set(corridor_evidence_blobs.keys()))
+    corridor_excluded = len(decisive_excluded_corridors) > 0
+    corridors_all_survive = (
+        verified_surviving_corridors == REQUIRED_NON_AXION_CORRIDORS
+        and len(corridors_held_open) == 0
+        and len(missing_pinned_blobs) == 0
+    )
+
+    any_excluded = bool(len(decisive_excluded_modes) > 0 or corridor_excluded)
+    full_mode_ledger = len(mode_certs) == expected_bulk_modes and len(seen_ids) == expected_bulk_modes
+    all_modes_and_corridors_survive = bool(
+        (not any_excluded)
+        and full_mode_ledger
+        and len(verified_surviving_modes) == expected_bulk_modes
+        and len(flagged_sensitivity_modes) == 0
+        and len(unverified_modes_held_open) == 0
+        and corridors_all_survive
+    )
+
+    gates = {k: base_physics_gates[k] for k in REQUIRED_GATES if not k.startswith("link4_")}
+    gates["link4_any_mode_or_corridor_excluded"] = any_excluded
+    gates["link4_all_73_modes_and_corridors_survives_day0"] = all_modes_and_corridors_survive
+
+    out = reduce_b8b_verdict(task_status, gates)
+    out["acyclic_manifest_audit"] = {
+        "candidate_id": candidate_id,
+        "expected_bulk_modes": expected_bulk_modes,
+        "frozen_73mod_scope_match": expected_bulk_modes == 73,
+        "manifest_sha256": actual_manifest_sha,
+        "solution_sha256": actual_sol_sha,
+        "bhsr_owner_gate_sha256": PINNED_BHSR_DESIGN_GATE_SHA256,
+        "bhsr_owner_verdict_sha256": PINNED_BHSR_VERDICT_PY_SHA256,
+        "bhsr_evaluation_method": "exact_rational_direct_bhsr_v1",
+        "n_mode_rows": len(mode_certs),
+        "full_mode_ledger": full_mode_ledger,
+        "decisive_excluded_modes": sorted(decisive_excluded_modes, key=lambda x: x["mode_id"]),
+        "unverified_modes_held_open": sorted(unverified_modes_held_open),
+        "flagged_sensitivity_mode_ids": sorted(flagged_sensitivity_modes),
+        "verified_surviving_mode_count": len(verified_surviving_modes),
+        "decisive_excluded_corridor_ids": sorted(decisive_excluded_corridors),
+        "corridors_all_survive": corridors_all_survive,
+        "missing_surviving_corridor_ids": sorted(REQUIRED_NON_AXION_CORRIDORS - verified_surviving_corridors),
+        "missing_pinned_corridor_blobs": missing_pinned_blobs,
+    }
+    return out

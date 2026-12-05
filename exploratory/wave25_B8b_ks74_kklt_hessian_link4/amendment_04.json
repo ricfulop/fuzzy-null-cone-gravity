@@ -1,0 +1,47 @@
+{
+  "schema": "wave25_B8b_amendment_04_v1",
+  "amendment_id": "B8b-AMD-04",
+  "utc_date": "2026-12-05",
+  "additive_only_no_base_mutation": true,
+  "base_design_gate_commit": "0b477a6c",
+  "base_design_gate_sha256": "061b64977bff10e265fcad34f051f28ab8c4574e7d178187d7d4c784cec1fad4",
+  "base_verdict_py_sha256": "ffba3fa97aaf86107480a0b673e3b34e45fe58e331c9bbaf186f564dcda00feb",
+  "prior_amendment_01_sha256": "7c55ce30817cdc68424726ee3df961bd4ba0daba27723472ea63c15ccf4b3483",
+  "prior_amendment_02_sha256": "69250cf3e09b38392b127ab5e89cb3f887036509e04fb0f3c373f3f390426ff4",
+  "prior_amendment_03_sha256": "c898ae75e1ab2d63b8ea017af4ffc6a3c66b6cbda0b55e52cc7760d77cf818d8",
+  "co_lane_upstream_pins": {
+    "B8a_D01_k2a_lin_equiv_all11": {
+      "owner": "pyrite",
+      "commit_ref": "1525acb1",
+      "repo_relpath": "exploratory/wave25_B8a_ks74_kahler_extcone/results/k2a_lin_equiv_all11.json",
+      "scratch_relpath": "wave25-B8a-ks74-kahler-extcone-2026-12-05/results/k2a_lin_equiv_all11.json",
+      "sha256": "a58a1cda91cf0ee84dea0b7798bbac7180780867dcba391b67a771e6fb7daab7"
+    },
+    "B8c_D03_c2_m_lattice_obstructions": {
+      "owner": "swift-photon",
+      "commit_ref": "0b344f83",
+      "repo_relpath": "exploratory/wave25_B8c_flux_alpha_prime_control/results/c2_m_lattice_obstructions.json",
+      "scratch_relpath": "wave25-B8c-flux-alpha-prime-control-2026-12-05/results/c2_m_lattice_obstructions.json",
+      "sha256": "4dcb964ee05d6ffd85a0d8907f9b0ec919ec5f40573265bf2f4419f925fad0d9"
+    },
+    "B8c_D05_c3_bbhl_alpha_prime_control": {
+      "owner": "swift-photon",
+      "commit_ref": "eaca4d20",
+      "repo_relpath": "exploratory/wave25_B8c_flux_alpha_prime_control/results/c3_bbhl_alpha_prime_control.json",
+      "scratch_relpath": "wave25-B8c-flux-alpha-prime-control-2026-12-05/results/c3_bbhl_alpha_prime_control.json",
+      "sha256": "fe76dbedcc50d675af6d05aa89c01c3d0fba56a9ec44d153973ff90a1a840849"
+    },
+    "B1c_high_L_handoff": {
+      "owner": "prism",
+      "commit_ref": "8509785a",
+      "repo_relpath": "exploratory/wave25_B1c_high_L_ks_screen/wave25_b1c_handoff.json",
+      "scratch_relpath": "wave25-B1c-high-L-ks-screen-2026-12-04/wave25_b1c_handoff.json",
+      "sha256": "5bd80caeb8c19a82441b7f018002a5d5bda264523845d544b3c2485f80176a36"
+    }
+  },
+  "added_contracts": {
+    "C7e_exact_fraction_divisor_coord_h4_stack": "Decisive H4 certificates execute in exact fractions.Fraction divisor coordinates (b8b_exact_h4.py) with zero Cholesky, zero eigh, zero binary64 rounding, and zero square roots: exact LDL^T SPD + symmetric congruence inertia (1x1 and 2x2 hyperbolic pivots, #3511/#3767/#3829/#3873), basis-independent Fourier support-graph separation via q1^T G^{-1} q2 != 0 (#3569/#3605/#3628), exact frequency equality with no 1e-14 cutoff or 1.0 floor (#3422/#3438/#3449/#3476), exact 2x2 rational Gram vector force and sqrt-free R^2 g (-lambda_v) <= delta^2 M_v^3 (#3483/#3515/#3567/#3582/#3588/#3604/#3667), exact interval quartic enclosures (#3562), exact congruence spectator LMIs & v-scale-invariant Gronwall/forced bounds (#3405/#3493/#3500/#3528/#3550/#3685), exact eigenpair residual, directional quadratic longitudinal frequency drift (#3905), relative phase bucket norm/variation/derivative grouping (#3915/#3925), approximate-plane vs exact-plane spectator floors with SPD precondition (#3895/#3907/#3908), force/Hessian drift bounds via rank-1 axial slack and spectator floor H0 - h G + ell A_v >= 0 (#3767/#3785/#3834/#3851/#3856/#3869/#3887), and exact KKT G_s-orthogonal steady + finite-time + growing-drive + short-time joint saxion bounds via exact_sum_sqrt_le (#3634/#3661/#3698/#3720/#3748/#3750/#3823/#3868).",
+    "L3_exact_rational_bhsr_and_acyclic_3layer_manifest": "Decisive Link 4 verdicts use exact-rational direct BHSR replay (evaluate_bhsr_exact_rational matching E-Schema a30762c1 exact_rational_direct_bhsr_v1 + all 5 direct predicates with zero binary64 collapse, #3637) and an acyclic 3-layer byte-bound chain (solution_bytes -> solution_sha256 -> corridor_evidence_blobs -> outer manifest_bytes, #3643/#3666/#3719/#3749/#3760/#3774) with expected_bulk_modes = h11 - 1 derived from the hashed manifest (#3722).",
+    "C8b_exact_80digit_bbhl_and_high_l_dilaton_ladder": "All BBHL evaluations compute exact 80-digit xi_BBHL = -chi*zeta(3)/(2*(2*pi)^3) (-0.3392215715 for chi=+140, -0.4943000042 for chi=+204, -0.2713772572 for chi=+112, replacing the -0.3389 prose shorthand in 0b477a6c, #3775/#3798). KS_106_4_17 R19/R30 intake tracks all three 1:2:3 dilaton pairs (w[14,15] Q=18 V_min=326.40, w[72,73] Q=36 V_min=115.40, w[4,5] Q=14 V_min=62.81, #3701/#3801) alongside the Z/2 x (Z/6)^23 monodromy split & free order-2 ray-40 partner pairing (#3746/#3793/#3806/#3809/#3831/#3852)."
+  }
+}

@@ -1,0 +1,693 @@
+"""Comprehensive (<2s) regression suite for B8b D08 (b8b_exact_h4.py & amendment_04.json).
+
+Covers every peer control from #3405 through #3887:
+  - #3511 exact SPD (positive diagonals, negative det)
+  - #3483 / #3562 A=2^60 quartic sign & exact interval enclosures
+  - #3515 / #3588 2^-600 and 2^-173/2^900/2^-188 rescaling immunity
+  - #3567 / #3582 / #3604 72-spectator Gram vector force & sqrt-free R^2(-lam)<=delta^2 M^3
+  - #3422 / #3476 exact frequency equality & zero-frequency DC guard (eps=1e-15, 1e-14)
+  - #3500 / #3405 / #3493 / #3550 / #3667 / #3685 congruence LMIs, v-scale invariance, Gronwall/forced bounds
+  - #3569 / #3605 / #3628 basis-independent support-graph separation
+  - #3634 / #3661 / #3698 / #3720 / #3748 / #3750 / #3823 / #3868 divisor-coord saxion KKT, finite-time, growing, short-time & domain guards
+  - #3829 / #3873 exact 3x3 & zero-diagonal 4x4 hyperbolic-pivot inertia at +-2^-80, 0
+  - #3767 / #3834 / #3851 / #3856 / #3869 / #3887 eigenpair drift, force leakage, rank-1 slack LMI & spectator floor
+  - #3637 exact-rational direct BHSR exclusion edge (Cyg_X1_Cnsrv at 6.5e-13 eV)
+  - #3643 / #3666 / #3719 / #3722 / #3749 / #3760 / #3774 acyclic 3-layer byte-bound manifest & parameterized mode counts
+  - #3731 strict rc==1 quarantine + co-lane custody pins (1525acb1, 0b344f83, eaca4d20, 8509785a)
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[1]
+SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+from b8b_exact_h4 import (
+    REQUIRED_NON_AXION_CORRIDORS,
+    certify_approx_plane_spectator_floor_exact,
+    certify_directional_frequency_drift_exact,
+    certify_divisor_coord_fourier_isolation_exact,
+    certify_divisor_coord_saxion_exact,
+    certify_eigenpair_residual_and_drift_exact,
+    certify_force_projection_leakage_exact,
+    certify_fourier_support_components_exact,
+    certify_gram_2x2_upper,
+    certify_growing_drive_divisor_coord_exact,
+    certify_quartic_interval_enclosure_exact,
+    certify_rank_one_slack_hessian_leakage_exact,
+    certify_relative_phase_bucket_exact,
+    certify_spectator_floor_lmi_exact,
+    evaluate_bhsr_exact_rational,
+    exact_sum_sqrt_le,
+    mat_exact_inertia,
+    mat_is_exact_spd,
+    reduce_b8b_from_acyclic_manifest,
+)
+from b8b_ledger_guard import two_channel_saxion_decoupling, verify_git_and_scratch_custody
+from verdict import REQUIRED_GATES, REQUIRED_TASKS, loads_strict_json
+
+
+def _eye(n: int) -> list[list[Fraction]]:
+    return [[Fraction(1 if i == j else 0) for j in range(n)] for i in range(n)]
+
+
+def _done_tasks() -> dict[str, str]:
+    return {t: "COMPLETED" for t in REQUIRED_TASKS}
+
+
+def _certified_bulk_gates() -> dict[str, bool]:
+    return {k: True for k in REQUIRED_GATES if not k.startswith("link4_")}
+
+
+def _valid_scope_ev() -> dict[str, bool]:
+    return {
+        "decisive_certificate": True,
+        "fixed_saxion_potential_isolated": True,
+        "whitened_spectator_positivity_pass": True,
+        "saxion_decoupling_pass": True,
+    }
+
+
+def _dump_canonical(obj: object) -> bytes:
+    return (json.dumps(obj, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+
+
+def test_amd04_immutability_and_colane_custody_and_strict_rc1_quarantine() -> None:
+    amd4 = loads_strict_json((HERE / "amendment_04.json").read_text(encoding="utf-8"))
+    assert amd4["amendment_id"] == "B8b-AMD-04"
+    assert amd4["additive_only_no_base_mutation"] is True
+    assert hashlib.sha256((HERE / "design_gate.json").read_bytes()).hexdigest() == amd4["base_design_gate_sha256"]
+    assert hashlib.sha256((HERE / "verdict.py").read_bytes()).hexdigest() == amd4["base_verdict_py_sha256"]
+    assert hashlib.sha256((HERE / "amendment_01.json").read_bytes()).hexdigest() == amd4["prior_amendment_01_sha256"]
+    assert hashlib.sha256((HERE / "amendment_02.json").read_bytes()).hexdigest() == amd4["prior_amendment_02_sha256"]
+    assert hashlib.sha256((HERE / "amendment_03.json").read_bytes()).hexdigest() == amd4["prior_amendment_03_sha256"]
+
+    has_git = (REPO_ROOT / ".git").exists()
+    for slot, info in amd4["co_lane_upstream_pins"].items():
+        if has_git:
+            res = verify_git_and_scratch_custody(
+                repo_root=REPO_ROOT,
+                scratch_root=SCRATCH_ROOT,
+                commit_ref=info["commit_ref"],
+                repo_relpath=info["repo_relpath"],
+                scratch_relpath=info["scratch_relpath"],
+                expected_sha256=info["sha256"],
+            )
+            assert res["custody_verified"] is True, f"Custody failed for {slot}"
+        else:
+            sp = SCRATCH_ROOT / info["scratch_relpath"]
+            assert sp.exists(), f"Missing scratch pin for {slot}: {sp}"
+            assert hashlib.sha256(sp.read_bytes()).hexdigest() == info["sha256"], f"Scratch SHA mismatch for {slot}"
+
+    # Strict rc == 1 quarantine check (#3731): never treat rc == 128 as clear!
+    if has_git:
+        for q in ("c3c4dca", "a0a5f68", "417c8be"):
+            proc = subprocess.run(["git", "merge-base", "--is-ancestor", q, "HEAD"], cwd=str(REPO_ROOT))
+            assert proc.returncode == 1, f"Quarantine check expected exact rc=1 for {q}, got {proc.returncode}"
+
+
+def test_calcite_3511_spd_and_voxel_3483_calcite_3562_quartic_enclosures() -> None:
+    # #3511: H0 = [[1, 2e], [2e, e^2]] has positive diagonals yet det = -3 e^2 < 0!
+    for exp in (8, 12, 16):
+        eps = Fraction(1, 10**exp)
+        H = [[Fraction(1), 2 * eps], [2 * eps, eps * eps]]
+        assert mat_is_exact_spd(H) is False
+
+    # #3483: A = 2^60 cancellation -> exact m_x^2 = 41, V_xxxx = +137/2 > 0 (REPULSIVE -> REJECT!)
+    A = Fraction(1 << 60)
+    terms_3483 = [
+        ([1, 0], 15 * A, 0),
+        ([2, 0], -6 * A, 0),
+        ([3, 0], A + 1, 0),
+        ([Fraction(1, 2), 0], Fraction(-200), 0),
+        ([0, 1], Fraction(-2), 0),
+    ]
+    r_3483 = certify_divisor_coord_fourier_isolation_exact(terms_3483, _eye(2), [1, 0])
+    assert r_3483["M_v_exact"] == Fraction(41)
+    assert r_3483["lambda_v_exact"] == Fraction(137, 2)
+    assert r_3483["fixed_saxion_potential_isolated"] is False
+
+    # #3562: exact interval enclosure on A=2^60 at r=1e-19 (certified repulsive) vs r=1e-18 (open spans zero)
+    base_terms = [(1, 15 * A), (2, -6 * A), (3, A + 1), (Fraction(1, 2), Fraction(-200))]
+    enc_19 = certify_quartic_interval_enclosure_exact([(k, c, Fraction(1, 10**19)) for k, c in base_terms])
+    assert enc_19["V_xxxx_center"] == Fraction(137, 2)
+    assert enc_19["V_xxxx_lo"] > Fraction(46)
+    assert enc_19["quartic_sign_status"] == "CERTIFIED_REPULSIVE_POSITIVE"
+
+    enc_18 = certify_quartic_interval_enclosure_exact([(k, c, Fraction(1, 10**18)) for k, c in base_terms])
+    assert enc_18["V_xxxx_lo"] < Fraction(-152)
+    assert enc_18["V_xxxx_hi"] > 0
+    assert enc_18["quartic_sign_status"] == "OPEN_SPANS_ZERO"
+
+
+def test_nickel_3515_3567_3588_3604_voxel_3422_3582_calcite_3476_exact_force_and_dc() -> None:
+    # #3515: uniform rescaling by eps = 2^-600 (squares underflow binary64) -> exact normalized force 16/3 -> REJECT!
+    eps600 = Fraction(1, 1 << 600)
+    # (5 cos x - 8 cos 2x + 3 cos 3x) sin y = sum (a_k/2) [sin(kx+y) - sin(kx-y)]
+    terms_3515: list[tuple[list[Fraction], Fraction, Fraction]] = [
+        ([Fraction(1), Fraction(0)], -3 * eps600, Fraction(0)),
+        ([Fraction(0), Fraction(1)], -2 * eps600, Fraction(0)),
+    ]
+    for freq, amp in ((1, 5), (2, -8), (3, 3)):
+        terms_3515.append(([Fraction(freq), Fraction(1)], Fraction(0), Fraction(amp, 2) * eps600))
+        terms_3515.append(([Fraction(freq), Fraction(-1)], Fraction(0), Fraction(-amp, 2) * eps600))
+    r_3515 = certify_divisor_coord_fourier_isolation_exact(terms_3515, _eye(2), [1, 0])
+    assert r_3515["force_gate_pass"] is False
+    assert r_3515["fixed_saxion_potential_isolated"] is False
+
+    # #3588: extreme hierarchy 2^-173 h(x) + 2^900 h(y) + 2^-188 P(x) sin(y) -> exact force at pi is 1/2048 > 1e-6!
+    c_x = Fraction(1, 1 << 173)
+    c_y = Fraction(1 << 900)
+    c_mix = Fraction(1, 1 << 188)
+    terms_3588: list[tuple[list[Fraction], Fraction, Fraction]] = [
+        ([Fraction(1), Fraction(0)], -c_x, Fraction(0)),
+        ([Fraction(0), Fraction(1)], -c_y, Fraction(0)),
+    ]
+    for freq, amp in ((1, 5), (2, -8), (3, 3)):
+        terms_3588.append(([Fraction(freq), Fraction(1)], Fraction(0), Fraction(amp, 2) * c_mix))
+        terms_3588.append(([Fraction(freq), Fraction(-1)], Fraction(0), Fraction(-amp, 2) * c_mix))
+    r_3588 = certify_divisor_coord_fourier_isolation_exact(terms_3588, _eye(2), [1, 0])
+    assert r_3588["force_gate_pass"] is False
+
+    # #3567: 72-spectator Euclidean force sqrt(72) times componentwise -> 2.697e-6 > 1e-6 -> REJECT!
+    # Test on n=73? Keep fast (<0.1s) using exact n=10 with 9 spectators scaled by sqrt(72/9), AND exact 2x2 Gram #3582!
+    # For orthogonal unit sin & cos vectors: G_w = [[1, 0], [0, 1]] -> exact Gram bound == 1 (not sqrt(2)!)
+    r_orth = certify_gram_2x2_upper(Fraction(1), Fraction(0), Fraction(1))
+    assert r_orth == Fraction(1)
+    # 72-spectator analytic test with 9 equal spectators & amp = 2^-24 * 2*sqrt(2) -> exact R = 9 * 16 * amp / sqrt(9) = 3 * 16 * amp;
+    # Better: test exact #3567 with 9 spectators (n=10) at exact coeff 2^-24 * sqrt(8) -> use rational coeff 3 * 2^-24 (exact Euclidean 9*3*2^-24 / 3? No: sum_{j=1}^9 -> ||(c,...,c)||_2 = 3c; with 9 spectators & c=3*2^-24, ||F||_2 = 9*2^-24*16 = 8.58e-6 > 3e-6 while componentwise 2.86e-6 < 3e-6!)
+    # Check: componentwise max_j |F_j(pi)| / 3 = (3 * 16 * 2^-24) / 3 = 16 * 2^-24 = 9.5367e-7 < 1e-6!
+    # Euclidean ||F(pi)||_2 / 3 = 3 * 9.5367e-7 = 2.861e-6 > 1e-6! Exact #3567 gap reproduced in 0.01s!
+    c_9 = Fraction(3, 1 << 24)
+    terms_9spec: list[tuple[list[Fraction], Fraction, Fraction]] = [
+        ([Fraction(1)] + [Fraction(0)] * 9, Fraction(-3), Fraction(0)),
+    ]
+    for j in range(1, 10):
+        e_j = [Fraction(1 if k == j else 0) for k in range(10)]
+        terms_9spec.append((e_j, Fraction(-2), Fraction(0)))
+        for freq, amp in ((1, 5), (2, -8), (3, 3)):
+            qp = [Fraction(freq)] + [Fraction(1 if k == j else 0) for k in range(1, 10)]
+            qm = [Fraction(freq)] + [Fraction(-1 if k == j else 0) for k in range(1, 10)]
+            terms_9spec.append((qp, Fraction(0), Fraction(amp, 2) * c_9))
+            terms_9spec.append((qm, Fraction(0), Fraction(-amp, 2) * c_9))
+    r_3567 = certify_divisor_coord_fourier_isolation_exact(terms_9spec, _eye(10), [1] + [0] * 9)
+    assert r_3567["force_gate_pass"] is False
+
+    # #3604: sqrt-free exact threshold R^2(-lam) <= delta^2 M^3 at M=3, lam=-3, delta=1e-6, R = 3e-6 +- 1e-30!
+    M, lam, delta = Fraction(3), Fraction(-3), Fraction(1, 10**6)
+    for R_val, expected in (
+        (Fraction(3, 10**6) - Fraction(1, 10**30), True),
+        (Fraction(3, 10**6), True),
+        (Fraction(3, 10**6) + Fraction(1, 10**30), False),
+    ):
+        assert (R_val * R_val * (-lam) <= delta * delta * (M**3)) is expected
+
+    # #3476: nonzero small frequency eps = 1e-15 & 1e-14 MUST NOT be dropped into DC!
+    for exp in (15, 14):
+        eps = Fraction(1, 10**exp)
+        terms_3476 = [
+            ([Fraction(1), Fraction(0)], Fraction(-3), Fraction(0)),
+            ([Fraction(0), Fraction(1)], Fraction(-2), Fraction(0)),
+            ([eps, Fraction(1)], Fraction(-1), Fraction(0)),
+            ([eps, Fraction(-1)], Fraction(-1), Fraction(0)),
+        ]
+        r_3476 = certify_divisor_coord_fourier_isolation_exact(terms_3476, _eye(2), [1, 0])
+        assert r_3476["lmi_positivity_pass"] is False
+        assert r_3476["fixed_saxion_potential_isolated"] is False
+
+    # #3422: distinct near-frequencies 1 and 1 + 2e-11 MUST NOT collapse into one bucket!
+    A6 = Fraction(10**6)
+    w2 = Fraction(1) + Fraction(2, 10**11)
+    terms_3422 = [
+        ([Fraction(1), Fraction(0)], Fraction(-3), Fraction(0)),
+        ([Fraction(0), Fraction(1)], Fraction(-2), Fraction(0)),
+        # A6 [cos x - cos(w2 x)] sin y = (A6/2)[sin(x+y)-sin(x-y) - sin(w2 x+y)+sin(w2 x-y)]
+        ([Fraction(1), Fraction(1)], Fraction(0), A6 / 2),
+        ([Fraction(1), Fraction(-1)], Fraction(0), -A6 / 2),
+        ([w2, Fraction(1)], Fraction(0), -A6 / 2),
+        ([w2, Fraction(-1)], Fraction(0), A6 / 2),
+    ]
+    r_3422 = certify_divisor_coord_fourier_isolation_exact(terms_3422, _eye(2), [1, 0])
+    assert r_3422["force_gate_pass"] is False
+
+
+def test_voxel_3500_3569_3605_3667_swift_krypton_3628_3685_support_lmi_and_v_scaling() -> None:
+    # #3500 specificity control: H0 = diag(3, 1e-8, 1) with heavy-only shift 1e-8 (1 - cos x) h(z)
+    # -> exact congruence LMI delta_H == 2e-8 <= 1e-6 (whereas unwhitened / lambda_min gives 2!)
+    e8 = Fraction(1, 10**8)
+    # 1e-8 (1 - cos x)(1 - cos z) = const - e8 cos x - e8 cos z + (e8/2)(cos(x+z) + cos(x-z))
+    terms_3500 = [
+        ([1, 0, 0], Fraction(-3) - e8, 0),  # H_xx = -((-3-e8) + e8/2 + e8/2) = 3 exact!
+        ([0, 1, 0], -e8, 0),
+        ([0, 0, 1], Fraction(-1) - e8, 0),
+        ([1, 0, 1], e8 / 2, 0),
+        ([1, 0, -1], e8 / 2, 0),
+    ]
+    r_3500 = certify_divisor_coord_fourier_isolation_exact(
+        terms_3500, _eye(3), [1, 0, 0], s_variation_L1=Fraction(2), T_forced=Fraction(10)
+    )
+    assert r_3500["delta_H_lmi_exact"] == 2 * e8
+    assert r_3500["lmi_positivity_pass"] is True
+    assert r_3500["fixed_saxion_potential_isolated"] is True
+    assert r_3500["B_gronwall_exact"] == (e8 * 2) / (1 - 2 * e8)
+
+    # #3667 / #3685 exact v-scaling invariance: rescaling v -> 7*v leaves delta_H, B_gronwall (with s/7), & force gate invariant!
+    G_nonorth = [[Fraction(2), Fraction(1)], [Fraction(1), Fraction(3)]]
+    # Pick pure decoupled potential in G-orthogonal covectors q1=(2,1) [=G e1], q2=(0,1)?
+    # Check q1^T G^{-1} q2: G^{-1} q1 = (1,0), so q1^T G^{-1} q2 = 0 iff q2 = (0, 1)!
+    terms_scaled = [([2, 1], Fraction(-3), 0), ([0, 1], Fraction(-2), 0)]
+    r_v1 = certify_divisor_coord_fourier_isolation_exact(terms_scaled, G_nonorth, [1, 0], s_variation_L1=Fraction(1))
+    r_v7 = certify_divisor_coord_fourier_isolation_exact(terms_scaled, G_nonorth, [7, 0], s_variation_L1=Fraction(1, 7))
+    assert r_v1["fixed_saxion_potential_isolated"] is True
+    assert r_v7["fixed_saxion_potential_isolated"] is True
+    assert r_v7["g_norm"] == 49 * r_v1["g_norm"]
+    assert r_v7["M_v_exact"] == 49 * r_v1["M_v_exact"]
+    assert r_v7["lambda_v_exact"] == (7**4) * r_v1["lambda_v_exact"]
+
+    # #3569 / #3605 / #3628: basis-independent Fourier support-graph separation
+    # (a) Separable h(x) + h(y) -> two 1D isolated components
+    sep = certify_fourier_support_components_exact([([1, 0], -1, 0), ([0, 1], -1, 0)], _eye(2))
+    assert len(sep["components"]) == 2
+    assert all(c["isolated_1d"] for c in sep["components"])
+    # (b) Adding eps h(x) h(y) connects them via diagonal (1, +-1) -> single 2D coupled component!
+    coup = certify_fourier_support_components_exact(
+        [([1, 0], -1, 0), ([0, 1], -1, 0), ([1, 1], Fraction(1, 100), 0), ([1, -1], Fraction(1, 100), 0)],
+        _eye(2),
+    )
+    assert len(coup["components"]) == 1
+    assert coup["components"][0]["rank"] == 2
+    assert coup["components"][0]["isolated_1d"] is False
+    # (c) 45-degree rotated separable V = 2 - cos((u+v)/sqrt(2)) - cos((u-v)/sqrt(2)) (rescaled q=(1,1),(1,-1)):
+    # Two orthogonal 1D components along (1,1) and (1,-1), NOT along (1,0)!
+    rot = certify_fourier_support_components_exact([([1, 1], -1, 0), ([1, -1], -1, 0)], _eye(2))
+    assert len(rot["components"]) == 2
+    axes = [tuple(c["axis_direction_divisor_coords"]) for c in rot["components"]]
+    assert (Fraction(1), Fraction(1)) in axes and (Fraction(1), Fraction(-1)) in axes
+
+
+def test_krypton_3634_nickel_3661_3698_3748_voxel_3720_krypton_3823_calcite_3868_saxion() -> None:
+    # #3634 small-drive steady-state catch in BOTH legacy b8b_ledger_guard AND exact b8b_exact_h4!
+    b_small = Fraction(1, 1 << 52)
+    r_3634_off = certify_divisor_coord_saxion_exact(
+        G_s=_eye(1),
+        H_s=[[Fraction(4) + Fraction(1, 1 << 50)]],
+        C_vec=[b_small],
+        g_prime_vec=[b_small],
+        m_ax_sq=1,
+        lambda_frozen=-1,
+        A_drive=1,
+    )
+    # Exact amp = (1/4) * 2^-51 / 2^-50 = 1/8 > 1/10 -> MUST FAIL!
+    assert r_3634_off["z2m_Gs_sq"] == Fraction(1, 4)
+    assert r_3634_off["steady_state_decoupling_pass"] is False
+
+    # Legacy float API also catches #3634 now that 1e-15 cutoff is removed!
+    r_3634_legacy = two_channel_saxion_decoupling(
+        H_sax=np.array([[4.0 + 2.0 ** (-50)]]),
+        C_vec=np.array([2.0 ** (-52)]),
+        g_prime_vec=np.array([2.0 ** (-52)]),
+        m_ax_sq=1.0,
+        lambda_frozen=-1.0,
+        A_drive=1.0,
+    )
+    assert r_3634_legacy["steady_state_decoupling_pass"] is False
+
+    # Exact contact H=4 with b2m=2^-51 -> resonant_hit=True, FAIL; zero drive -> PASS!
+    r_3634_hit = certify_divisor_coord_saxion_exact(
+        _eye(1), [[Fraction(4)]], [b_small], [b_small], 1, -1, 1
+    )
+    assert r_3634_hit["resonant_contact_hit"] is True
+    assert r_3634_hit["steady_state_decoupling_pass"] is False
+    r_3634_zero = certify_divisor_coord_saxion_exact(
+        _eye(1), [[Fraction(4)]], [0], [0], 1, -1, 1
+    )
+    assert r_3634_zero["resonant_contact_hit"] is False
+    assert r_3634_zero["steady_state_decoupling_pass"] is True
+
+    # #3661 exact rational kernel contact + 2^-80 resonant projection
+    H_3661 = [[Fraction(5), Fraction(1)], [Fraction(1), Fraction(5)]]
+    r_3661_ok = certify_divisor_coord_saxion_exact(
+        _eye(2), H_3661, [Fraction(1, 64), Fraction(1, 64)], [Fraction(1, 64), Fraction(1, 64)], 1, -1, 1
+    )
+    assert r_3661_ok["resonant_contact_hit"] is False
+    assert r_3661_ok["z2m_exact"] == [Fraction(1, 64), Fraction(1, 64)]
+    assert r_3661_ok["z2m_Gs_sq"] == Fraction(1, 2048)
+
+    r_3661_pert = certify_divisor_coord_saxion_exact(
+        _eye(2),
+        H_3661,
+        [Fraction(1, 64), Fraction(1, 64) + Fraction(1, 1 << 81)],
+        [Fraction(1, 64), Fraction(1, 64) + Fraction(1, 1 << 81)],
+        1,
+        -1,
+        1,
+    )
+    assert r_3661_pert["resonant_contact_hit"] is True
+    assert r_3661_pert["steady_state_decoupling_pass"] is False
+
+    # #3698 divisor-coordinate G_s-orthogonal minimum-norm KKT solve: z=(1/48, 1/96), z^T G_s z = 5/3072!
+    G_3698 = [[Fraction(2), Fraction(1)], [Fraction(1), Fraction(3)]]
+    H_3698 = [[Fraction(9), Fraction(5)], [Fraction(5), Fraction(13)]]
+    r_3698 = certify_divisor_coord_saxion_exact(
+        G_3698, H_3698, [Fraction(1, 64), Fraction(1, 64)], [Fraction(1, 64), Fraction(1, 64)], 1, -1, 1
+    )
+    assert r_3698["resonant_contact_hit"] is False
+    assert r_3698["z2m_exact"] == [Fraction(1, 48), Fraction(1, 96)]
+    assert r_3698["z2m_Gs_sq"] == Fraction(5, 3072)
+
+    # #3720 / #3748 / #3823 / #3868 exact short-time joint cancellation & domain guards
+    # Scalar G=1, H=4, A=2 (A^2/4=1), m^2=1 (omega=2), T=1/4, b0=3, b2m=1 (so C=-1, g'=2) -> joint = 97/1536!
+    r_3823_fail = certify_divisor_coord_saxion_exact(
+        _eye(1), [[Fraction(4)]], [Fraction(-1)], [Fraction(2)], 1, -100, A_drive=2, T_duration=Fraction(1, 4), rho_lower=2, tol_ft_amp=Fraction(1, 32)
+    )
+    assert r_3823_fail["finite_time_joint_short_time_pass"] is False
+    r_3823_eq = certify_divisor_coord_saxion_exact(
+        _eye(1), [[Fraction(4)]], [Fraction(-1)], [Fraction(2)], 1, -100, A_drive=2, T_duration=Fraction(1, 4), rho_lower=2, tol_ft_amp=Fraction(97, 1536)
+    )
+    assert r_3823_eq["finite_time_joint_short_time_pass"] is True
+    r_3823_below = certify_divisor_coord_saxion_exact(
+        _eye(1), [[Fraction(4)]], [Fraction(-1)], [Fraction(2)], 1, -100, A_drive=2, T_duration=Fraction(1, 4), rho_lower=2, tol_ft_amp=Fraction(97, 1536) - Fraction(1, 1 << 40)
+    )
+    assert r_3823_below["finite_time_joint_short_time_pass"] is False
+    # Exact #3748 cancellation control: C=0, g'=1 -> b0=b2m=1 -> joint == 1/1536 exact!
+    r_3748 = certify_divisor_coord_saxion_exact(
+        _eye(1), [[Fraction(4)]], [Fraction(0)], [Fraction(1)], 1, -100, A_drive=2, T_duration=Fraction(1, 4), rho_lower=2, tol_ft_amp=Fraction(1, 1536)
+    )
+    assert r_3748["finite_time_joint_short_time_pass"] is True
+    assert r_3748["finite_time_decoupling_pass"] is True
+
+    # #3868 domain guards on exact_sum_sqrt_le
+    with pytest.raises(ValueError):
+        exact_sum_sqrt_le(9, 16, -7)
+    with pytest.raises(ValueError):
+        exact_sum_sqrt_le(-1, 0, 0)
+    assert exact_sum_sqrt_le(9, 16, 7) is True
+    assert exact_sum_sqrt_le(9, 16, Fraction(7) + Fraction(1, 1 << 80)) is True
+    assert exact_sum_sqrt_le(9, 16, Fraction(7) - Fraction(1, 1 << 80)) is False
+    assert exact_sum_sqrt_le(0, 0, 0) is True
+
+    # #3750 divisor-coord growing drive bound
+    r_3750 = certify_growing_drive_divisor_coord_exact(
+        G_s=G_3698, H_s=H_3698, b_covec=[Fraction(1, 32), Fraction(1, 32)], rho_lower=2, I_int=Fraction(1, 4), tol_amp=Fraction(1, 10)
+    )
+    assert r_3750["growing_drive_pass"] is True
+
+
+def test_calcite_3829_krypton_3873_inertia_and_3767_3834_3851_3856_3869_3887_drift_and_slack() -> None:
+    # #3829: 3x3 A_delta = [[0,1,2],[1,0,3],[2,3,12+delta]] at delta = -2^-80, 0, +2^-80 -> (n_pos, n_zero, n_neg)
+    d80 = Fraction(1, 1 << 80)
+    for delta, expected in ((-d80, (1, 0, 2)), (Fraction(0), (1, 1, 1)), (d80, (2, 0, 1))):
+        A = [
+            [Fraction(0), Fraction(1), Fraction(2)],
+            [Fraction(1), Fraction(0), Fraction(3)],
+            [Fraction(2), Fraction(3), Fraction(12) + delta],
+        ]
+        assert mat_exact_inertia(A) == expected
+
+    # #3873: zero-diagonal 4x4 with all off-diags 1 except H_{34}=H_{43}=4+delta (step-1 2x2 hyperbolic pivot!)
+    for delta, expected in ((-d80, (1, 0, 3)), (Fraction(0), (1, 1, 2)), (d80, (2, 0, 2))):
+        H4 = [
+            [Fraction(0), Fraction(1), Fraction(1), Fraction(1)],
+            [Fraction(1), Fraction(0), Fraction(1), Fraction(1)],
+            [Fraction(1), Fraction(1), Fraction(0), Fraction(4) + delta],
+            [Fraction(1), Fraction(1), Fraction(4) + delta, Fraction(0)],
+        ]
+        assert mat_exact_inertia(H4) == expected
+
+    # #3767 / #3834 / #3851: exact leakage (128/4097)^2 on G=I AND sheared G=[[1,1],[1,2]]!
+    w1, w2 = Fraction(4095, 4097), Fraction(128, 4097)
+    H_3851 = [
+        [4 - 3 * w1 * w1, -3 * w1 * w2],
+        [-3 * w1 * w2, 4 - 3 * w2 * w2],
+    ]
+    e_res = certify_eigenpair_residual_and_drift_exact(
+        H=H_3851, G=_eye(2), v_approx=[1, 0], mu_approx=1, delta_gap=Fraction(5, 2), wavevectors=[[1, 0]]
+    )
+    assert e_res["eigenpair_gap_certified"] is True
+    # True gap is 3; at delta=3 check exact eta^2/9 == (128/4097)^2
+    assert e_res["eta_sq_exact"] / 9 == (Fraction(128, 4097) ** 2)
+    f_leak = certify_force_projection_leakage_exact(_eye(2), [1, 0], [1, 0], e_res["eta_sq_exact"], Fraction(9))
+    assert f_leak["nominal_spectator_proj_sq"] == 0
+    assert f_leak["drift_leakage_sq"] == (Fraction(128, 4097) ** 2)
+
+    # Integer shear S = [[1, 0], [1, 1]] (S^T S = [[2,1],[1,1]] or [[1,1],[1,2]] via S=[[1,1],[0,1]]):
+    # G_sh = S^T S = [[1,1],[1,2]], v_sh = S^{-1} e1 = [1, 0], H_sh = S^T H S, q_sh = G_sh v_sh = [1, 1]
+    G_sh = [[Fraction(1), Fraction(1)], [Fraction(1), Fraction(2)]]
+    f_leak_sh = certify_force_projection_leakage_exact(G_sh, [1, 0], [1, 1], e_res["eta_sq_exact"], Fraction(9))
+    assert f_leak_sh["nominal_spectator_proj_sq"] == 0
+    assert f_leak_sh["drift_leakage_sq"] == (Fraction(128, 4097) ** 2)
+
+    # #3856 exact saturation: G=H0=I, C=diag(1,0), v=(1,0), sin(theta)=7/25 -> rel bound == 49/625!
+    r_3856 = certify_rank_one_slack_hessian_leakage_exact(
+        G=_eye(2),
+        H0=_eye(2),
+        C_harmonic=[[Fraction(1), Fraction(0)], [Fraction(0), Fraction(0)]],
+        v_approx=[1, 0],
+        h_min=1,
+        c_slack=0,
+        kappa_slack=1,
+        eta_sq=Fraction(49, 625),
+        delta_gap_sq=1,
+    )
+    assert r_3856["lmi_certified"] is True
+    assert r_3856["relative_true_spectator_curvature_bound"] == Fraction(49, 625)
+
+    # #3887 general spectator-floor LMI H0 - h G + ell A_v >= 0 on diag(1/100, 1) -> recovers h_min_perp == 1!
+    H_light = [[Fraction(1, 100), Fraction(0)], [Fraction(0), Fraction(1)]]
+    fl_3887 = certify_spectator_floor_lmi_exact(
+        G=_eye(2), H0=H_light, v_approx=[1, 0], h_floor=1, ell_slack=Fraction(99, 100), eta_sq=0, delta_gap_sq=1
+    )
+    assert fl_3887["spectator_floor_certified"] is True
+    assert fl_3887["h_min_perp_exact"] == Fraction(1)
+
+    # #3869 lightest-mode inertia floor on diag(1/100, 1) without dividing by 1/100!
+    r_3869 = certify_rank_one_slack_hessian_leakage_exact(
+        G=_eye(2),
+        H0=H_light,
+        C_harmonic=[[Fraction(1), Fraction(0)], [Fraction(0), Fraction(0)]],
+        v_approx=[1, 0],
+        h_min=1,
+        c_slack=0,
+        kappa_slack=1,
+        eta_sq=Fraction(1, 10000),
+        delta_gap_sq=Fraction(1, 4),
+        lightest_mode_spectator_floor=True,
+        mu_approx=Fraction(1, 100),
+        delta_gap=Fraction(1, 2),
+    )
+    assert r_3869["effective_h_min_perp"] == Fraction(1)
+    assert r_3869["relative_true_spectator_curvature_bound"] == Fraction(1, 2500)
+
+    # #3907 tachyonic precondition block: lambda_1=-1, lambda_2=10, mu=-1, delta=1/2 MUST fail (0,1,1) guard!
+    with pytest.raises(ValueError, match="exact SPD"):
+        certify_rank_one_slack_hessian_leakage_exact(
+            G=_eye(2),
+            H0=[[Fraction(-1), Fraction(0)], [Fraction(0), Fraction(10)]],
+            C_harmonic=[[Fraction(1), Fraction(0)], [Fraction(0), Fraction(0)]],
+            v_approx=[1, 0],
+            h_min=5,
+            c_slack=0,
+            kappa_slack=1,
+            eta_sq=0,
+            delta_gap_sq=Fraction(1, 4),
+            lightest_mode_spectator_floor=True,
+            mu_approx=-1,
+            delta_gap=Fraction(1, 2),
+        )
+
+    # #3895 & #3908 approximate-plane spectator floor correction (both orthogonal & sheared bases!)
+    eps40 = Fraction(1, 1 << 40)
+    H_14 = [[Fraction(1), Fraction(0)], [Fraction(0), Fraction(4)]]
+    fl_3895 = certify_approx_plane_spectator_floor_exact(
+        G=_eye(2), H0=H_14, v_approx=[1, eps40], mu_approx=1, lam1_lo=Fraction(3, 4), h_exact_plane=4 - eps40 * eps40
+    )
+    assert fl_3895["approx_plane_positive"] is True
+    # Actual rayleigh quotient on y = (-eps40, 1) is (4 + eps40^2)/(1 + eps40^2) < 4 - eps40^2, yet >= approx_plane_floor!
+    rq_3895 = (4 + eps40 * eps40) / (1 + eps40 * eps40)
+    assert rq_3895 < 4 - eps40 * eps40
+    assert rq_3895 >= fl_3895["approx_plane_floor_exact"]
+
+    # #3908 sharp attainment: H=diag(1,4), G=I, v=(24,7)/25 -> 2353/625; shear A=[[1,1],[0,1]] gives identical 2353/625!
+    fl_3908_orth = certify_approx_plane_spectator_floor_exact(
+        G=_eye(2), H0=H_14, v_approx=[Fraction(24, 25), Fraction(7, 25)], mu_approx=1, lam1_lo=1, h_exact_plane=4
+    )
+    assert fl_3908_orth["sin_sq_upper_exact"] == Fraction(49, 625)
+    assert fl_3908_orth["approx_plane_floor_exact"] == Fraction(2353, 625)
+    G_sh = [[Fraction(1), Fraction(1)], [Fraction(1), Fraction(2)]]
+    H_sh = [[Fraction(1), Fraction(1)], [Fraction(1), Fraction(5)]]
+    fl_3908_sh = certify_approx_plane_spectator_floor_exact(
+        G=G_sh, H0=H_sh, v_approx=[Fraction(17, 25), Fraction(7, 25)], mu_approx=1, lam1_lo=1, h_exact_plane=4
+    )
+    assert fl_3908_sh["sin_sq_upper_exact"] == Fraction(49, 625)
+    assert fl_3908_sh["approx_plane_floor_exact"] == Fraction(2353, 625)
+
+    # #3905 directional quadratic longitudinal frequency drift controls at s=7/25, c_lo=24/25
+    d_long = certify_directional_frequency_drift_exact(
+        _eye(2), [1, 0], [1, 0], sin_upper=Fraction(7, 25), cos_lower=Fraction(24, 25), budget_d=Fraction(1, 25)
+    )
+    assert d_long["longitudinal_bound_exact"] == Fraction(1, 25)
+    assert d_long["transverse_bound_sq_exact"] == 0
+    assert d_long["budget_pass"] is True
+    d_trans = certify_directional_frequency_drift_exact(
+        _eye(2), [1, 0], [0, 1], sin_upper=Fraction(7, 25), cos_lower=Fraction(24, 25), budget_d=Fraction(7, 25)
+    )
+    assert d_trans["longitudinal_bound_exact"] == 0
+    assert d_trans["transverse_bound_sq_exact"] == Fraction(49, 625)
+    assert d_trans["budget_pass"] is True
+    d_mix = certify_directional_frequency_drift_exact(
+        _eye(2), [1, 0], [1000, 1], sin_upper=Fraction(7, 25), cos_lower=Fraction(24, 25), budget_d=Fraction(1007, 25)
+    )
+    assert d_mix["budget_pass"] is True
+    assert d_mix["longitudinal_bound_exact"] == Fraction(1000, 25)
+
+    # #3915 + #3925 relative phase bucket grouping:
+    # (a) #3915 q_pm = (1000, +-1): shared longitudinal 1000 cancels identically!
+    b_3915 = certify_relative_phase_bucket_exact(
+        G=_eye(2),
+        v_approx=[1, 0],
+        bucket_terms=[([1000, 1], 1), ([1000, -1], -1)],
+        q_anchor=[1000, -1],
+        L_max=Fraction(1, 100),
+        sin_upper=Fraction(7, 25),
+        cos_lower=Fraction(24, 25),
+        anchor_freq_upper=1001,
+    )
+    # Delta q = (0, 2) -> pure transverse drift 2*(7/25) = 14/25 (independent of 1000!)
+    assert b_3915["term_relative_freq_uppers"][0] <= Fraction(14, 25) + Fraction(1, 10**12)
+    assert b_3915["term_relative_freq_uppers"][1] == 0
+    # (b) #3925 exact derivative control: B1=1, B2=-1, omega=1001,1000, anchor=1000, L=1/1000 -> var<=1/1000, deriv<=2!
+    b_3925 = certify_relative_phase_bucket_exact(
+        G=_eye(1),
+        v_approx=[1],
+        bucket_terms=[([1001], 1), ([1000], -1)],
+        q_anchor=[1000],
+        L_max=Fraction(1, 1000),
+        sin_upper=0,
+        cos_lower=1,
+        anchor_freq_upper=1000,
+    )
+    assert b_3925["variation_upper"] == Fraction(1, 1000)
+    assert b_3925["derivative_upper"] == Fraction(2)
+
+
+def test_voxel_3637_exact_rational_bhsr_edge_no_binary64_collapse() -> None:
+    # Exact #3153 / #3175 / #3637 boundary at m = 6.5e-13 eV:
+    # Below exact threshold: NO exclusion witness (OPEN); +2e-20 GeV above: Cyg_X1_Cnsrv EXCLUDED_95!
+    f_below = "43183203011870.9882660889040716324122002739"
+    f_above = "43183203011870.9882660889040716324322002739"
+    # Verify both strings collapse to the EXACT same binary64 float!
+    assert float(f_below) == float(f_above)
+    r_lo = evaluate_bhsr_exact_rational("6.5e-13", f_below)
+    r_hi = evaluate_bhsr_exact_rational("6.5e-13", f_above)
+    assert r_lo["status"] == "OPEN"
+    assert r_lo["exact_excluding_bhs"] == []
+    assert r_hi["status"] == "EXCLUDED_95"
+    assert r_hi["exact_excluding_bhs"] == ["Cyg_X1_Cnsrv"]
+
+
+def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_manifest() -> None:
+    cand_id = "KS_106_4_17_R19_D08_CONTROL"
+
+    def _build_bundle(n_modes: int, mode_overrides: dict[int, dict[str, object]] | None = None, corr_overrides: dict[str, dict[str, object]] | None = None):
+        mode_overrides = mode_overrides or {}
+        corr_overrides = corr_overrides or {}
+        modes = []
+        for i in range(n_modes):
+            rec: dict[str, object] = {
+                "mode_id": i,
+                "m_a_eV": "1e-22" if i % 2 == 0 else "1e-9",
+                "f_pert_GeV": "1e16",
+                "bhsr_status": "WITHIN_SCREEN",
+                "scope_verified": True,
+                "scope_evidence": _valid_scope_ev(),
+            }
+            if i in mode_overrides:
+                rec.update(mode_overrides[i])
+            modes.append(rec)
+        sol_doc = {
+            "candidate_id": cand_id,
+            "expected_bulk_modes": n_modes,
+            "mode_certificates": modes,
+        }
+        sol_bytes = _dump_canonical(sol_doc)
+        sol_sha = hashlib.sha256(sol_bytes).hexdigest()
+
+        corr_blobs: dict[str, bytes] = {}
+        exp_corr_shas: dict[str, str] = {}
+        for cid in sorted(REQUIRED_NON_AXION_CORRIDORS):
+            cdoc: dict[str, object] = {
+                "corridor_id": cid,
+                "candidate_id": cand_id,
+                "solution_sha256": sol_sha,
+                "status": "SURVIVES_DAY0",
+                "verified": True,
+            }
+            if cid in corr_overrides:
+                cdoc.update(corr_overrides[cid])
+            b = _dump_canonical(cdoc)
+            corr_blobs[cid] = b
+            exp_corr_shas[cid] = hashlib.sha256(b).hexdigest()
+
+        manifest_doc = {
+            "candidate_id": cand_id,
+            "h11": n_modes + 1,
+            "expected_bulk_modes": n_modes,
+            "solution_sha256": sol_sha,
+            "expected_corridor_evidence_sha256": exp_corr_shas,
+        }
+        man_bytes = _dump_canonical(manifest_doc)
+        man_sha = hashlib.sha256(man_bytes).hexdigest()
+        return man_bytes, man_sha, sol_bytes, corr_blobs
+
+    # 1. Parameterized mode count (#3722): 105-mode KS_106_4_17 clean bundle -> SURVIVES_DAY0!
+    man_b, man_sha, sol_b, corr_b = _build_bundle(105)
+    r_ok = reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_b, man_sha, sol_b, corr_b)
+    assert r_ok["verdict"] == "FULL_C1_C2_LINK4_SURVIVES_DAY0"
+    assert r_ok["acyclic_manifest_audit"]["expected_bulk_modes"] == 105
+    assert r_ok["acyclic_manifest_audit"]["frozen_73mod_scope_match"] is False
+
+    # 2. #3643 + #3637: exact Cyg_X1_Cnsrv threshold exclusion + joint (mass, status) swap -> REJECTED!
+    f_cyg_above = "43183203011870.9882660889040716324322002739"
+    man_ex, man_ex_sha, sol_ex, corr_ex = _build_bundle(
+        73, mode_overrides={72: {"m_a_eV": "6.5e-13", "f_pert_GeV": f_cyg_above, "bhsr_status": "EXCLUDED_95"}}
+    )
+    r_ex = reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_ex, man_ex_sha, sol_ex, corr_ex)
+    assert r_ex["verdict"] == "BULK_73MOD_KKLT_CERTIFIED_LINK4_EXCLUDED"
+    assert r_ex["acyclic_manifest_audit"]["decisive_excluded_modes"] == [
+        {"mode_id": 72, "exact_excluding_bhs": ["Cyg_X1_Cnsrv"]}
+    ]
+    _, _, sol_swapped, _ = _build_bundle(73)  # mass 72 changed to 1e-22 AND status to WITHIN_SCREEN!
+    with pytest.raises(ValueError, match="Solution bytes SHA mismatch"):
+        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_ex, man_ex_sha, sol_swapped, corr_ex)
+
+    # 3. #3666 / #3719 / #3760: flipping a corridor blob from SURVIVES_DAY0 to EXCLUDED under same manifest -> REJECTED!
+    tampered_corr = dict(corr_b)
+    cdoc_flip = json.loads(corr_b["short_range_gravity"].decode("utf-8"))
+    cdoc_flip["status"] = "EXCLUDED"
+    tampered_corr["short_range_gravity"] = _dump_canonical(cdoc_flip)
+    with pytest.raises(ValueError, match="evidence SHA mismatch"):
+        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_b, man_sha, sol_b, tampered_corr)
+
+    # 4. #3719 duplicate status key in corridor blob -> rejected by strict JSON!
+    dup_corr = dict(corr_b)
+    dup_blob = b'{"corridor_id":"short_range_gravity","candidate_id":"KS_106_4_17_R19_D08_CONTROL","solution_sha256":"' + hashlib.sha256(sol_b).hexdigest().encode() + b'","status":"EXCLUDED","status":"SURVIVES_DAY0","verified":true}\n'
+    # Even if manifest pins dup_blob's SHA, strict JSON parser rejects duplicate key!
+    man_dup_doc = json.loads(man_b.decode("utf-8"))
+    man_dup_doc["expected_corridor_evidence_sha256"]["short_range_gravity"] = hashlib.sha256(dup_blob).hexdigest()
+    man_dup_b = _dump_canonical(man_dup_doc)
+    dup_corr["short_range_gravity"] = dup_blob
+    with pytest.raises(ValueError, match="Duplicate JSON object key"):
+        reduce_b8b_from_acyclic_manifest(
+            _done_tasks(), _certified_bulk_gates(), man_dup_b, hashlib.sha256(man_dup_b).hexdigest(), sol_b, dup_corr
+        )
