@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D97).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D98).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -910,7 +910,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M12", ["points", "rows"]),
     ("M15", ["T24", "points", "rows"]),
     ("M16", ["T16", "T6"]),
-    ("M17", ["T17", "T24", "T28", "T32", "T33", "points"]),
+    ("M17", ["T17", "T28"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1882,16 +1882,15 @@ def test_M16_kills_by_T16_and_T6_and_leaves_the_gate_and_the_switch_unchanged(ga
     assert rp._BINARY64_INPUTS.get() is False     # run_checks resets the switch on return
 
 
-# ---------------------------------------------------------------- M17, the point rule without the box check (D97)
+# ---------------------------------------------------------------- M17, the corner reading of a joint (D98)
 
-# The gate's M17 line names B01, B04, B05, B07, B08, B10, B14 and I06, I08, I16; its freeze list is provenance only.
-# Measured on the gate (calcite #8092, pumice #8096, calcite #8106), M17 changes 19 labels: 14 point and probe labels,
-# where the lightest-mass box check is removed for every reader of label, and 5 joints, read from their four raw corners
-# with the invalid corners skipped and no hull check. The live kill set is the six checks in M17_KILLS. The malformed
-# joints still raise, and the 3x guard of the point rule is kept.
-M17_KILLS = ["T17", "T24", "T28", "T32", "T33", "points"]
-M17_POINT_FLIPS = ["B01", "B04", "B05", "B07", "B08", "B10", "B14", "B26", "I19.p1", "I19.p2", "I43.p1", "I43.p2",
-                   "I43.p9", "I43.p10"]
+# The gate's M17 line reads each raw corner of an unequal-bounds joint with the box rule removed, and takes the consensus of
+# the feasible corners after the joint's own guard (calcite #8116, which revises #8092 and supersedes the D97 scope). The
+# five joints below change under M17, the live kill set is T17 and T28, and the point rule is unchanged: the point-box
+# change is M19's, and the 19-flip replay is the composition of the two. The gate's freeze list (B01, B04, B05, B07, B08,
+# B10, B14, I06, I08, I16) is provenance only. The malformed joints still raise, and a corner below 3 x its lightest mass
+# is skipped.
+M17_KILLS = ["T17", "T28"]
 M17_JOINT_FLIPS = ["I06", "I08", "I16", "I37", "I42"]
 
 
@@ -1910,62 +1909,63 @@ def _all_outcomes(gate, th):
     return out
 
 
-def _m17_switches_on():
-    return rp._BOXFREE_POINTS.set(True), rp._CORNER_CONSENSUS.set(True)
+def _m17_on():
+    return rp._CORNER_CONSENSUS.set(True)
 
 
-def _m17_switches_off(tokens):
-    rp._CORNER_CONSENSUS.reset(tokens[1])
-    rp._BOXFREE_POINTS.reset(tokens[0])
+def _m17_off(token):
+    rp._CORNER_CONSENSUS.reset(token)
 
 
-def test_M17_the_switches_are_off_outside_a_run_and_inside_one_the_point_rule_has_no_box_check(gates):
+def test_M17_the_switch_is_off_outside_a_run_and_inside_one_only_the_joint_corners_are_box_free(gates):
     _, gate29 = gates
     th = rp.thresholds(gate29)
     fx = next(f for f in gate29["interval_fixtures"] if f["id"] == "I06")
-    assert rp._BOXFREE_POINTS.get() is False and rp._CORNER_CONSENSUS.get() is False
+    assert rp._CORNER_CONSENSUS.get() is False
     assert rp.label(F(6, 100), "NO", F(2, 100), th) == "FAIL_OSC"      # the box check, outside a run
     assert rp.joint_outcome(fx, th=th)[0] == "FAIL_OSC"                 # the hull check, outside a run
-    tokens = _m17_switches_on()
+    token = _m17_on()
     try:
-        assert rp.label(F(6, 100), "NO", F(2, 100), th) == "SURVIVES_OSC_LCDM"   # no box check on a point
-        assert rp.joint_outcome(fx, th=th)[0] == "SURVIVES_OSC_LCDM"            # the corners, inside a run
+        assert rp.label(F(6, 100), "NO", F(2, 100), th) == "FAIL_OSC"   # the point rule keeps its box check under M17
+        assert rp.label(F(6, 100), "NO", F(2, 100), th, box=False) == "SURVIVES_OSC_LCDM"   # a corner read is box-free
+        assert rp.joint_outcome(fx, th=th)[0] == "SURVIVES_OSC_LCDM"    # the corners, inside a run
         with pytest.raises(ValueError, match="3x guard"):
-            rp.label(F(6, 100), "NO", F(3, 100), th)    # the point rule keeps the 3x guard
+            rp.label(F(6, 100), "NO", F(3, 100), th, box=False)         # the 3x guard is kept on a corner read
     finally:
-        _m17_switches_off(tokens)
-    assert rp._BOXFREE_POINTS.get() is False and rp._CORNER_CONSENSUS.get() is False
+        _m17_off(token)
+    assert rp._CORNER_CONSENSUS.get() is False
 
 
-def test_M17_moves_I06_I08_I16_I37_and_I42_and_the_malformed_joints_still_raise(gates):
+def test_M17_moves_I06_I08_I16_I37_and_I42_keeps_the_M34_raise_and_the_malformed_joints_still_raise(gates):
     _, gate29 = gates
     th = rp.thresholds(gate29)
     fixtures = {f["id"]: f for f in gate29["interval_fixtures"]}
-    tokens = _m17_switches_on()
+    token = _m17_on()
     try:
         got = {i: rp.joint_outcome(fixtures[i], th=th)[0] for i in M17_JOINT_FLIPS}
         assert got == {"I06": "SURVIVES_OSC_LCDM", "I08": "SURVIVES_OSC_LCDM", "I16": "UNRESOLVED_CONVENTION",
                        "I37": "UNRESOLVED_INTERVAL", "I42": "SURVIVES_OSC_LCDM"}
+        # the M34 control reads I42 with the high guard, which still raises; T28 names I42 only
+        assert rp.joint_outcome(fixtures["I42"], guard_bound="hi", th=th) == (
+            "RAISE_ValueError", "3x guard on lightest_hi")
         assert rp.joint_outcome(fixtures["I35"], th=th)[0] == "FAIL_OSC"   # equal bounds: the interval rule, unchanged
         for i, reason in (("I18", "3x guard on lightest_lo"), ("I34", "3x guard on lightest_lo"),
                           ("I39", "lightest_lo above lightest_hi"), ("I40", "missing lightest bound")):
             assert rp.joint_outcome(fixtures[i], th=th) == ("RAISE_ValueError", reason), i
     finally:
-        _m17_switches_off(tokens)
+        _m17_off(token)
 
 
-def test_M17_changes_exactly_the_19_measured_labels_and_no_other_fixture(gates):
+def test_M17_changes_exactly_the_five_joint_labels_and_no_point_or_interval(gates):
     _, gate29 = gates
     th = rp.thresholds(gate29)
     base = _all_outcomes(gate29, th)
-    tokens = _m17_switches_on()
+    token = _m17_on()
     try:
         m17 = _all_outcomes(gate29, th)
     finally:
-        _m17_switches_off(tokens)
-    changed = sorted(i for i in base if base[i] != m17[i])
-    assert changed == sorted(M17_POINT_FLIPS + M17_JOINT_FLIPS)
-    assert len(changed) == 19
+        _m17_off(token)
+    assert sorted(i for i in base if base[i] != m17[i]) == sorted(M17_JOINT_FLIPS)
 
 
 def test_M17_the_off_gate_controls_survive_when_the_invalid_corner_is_skipped(gates):
@@ -1977,14 +1977,14 @@ def test_M17_the_off_gate_controls_survive_when_the_invalid_corner_is_skipped(ga
         {"ordering": "NO", "cosmology": "LCDM", "sum_lo_eV": "0.067", "sum_hi_eV": "0.072",
          "lightest_lo_eV": "0.022", "lightest_hi_eV": "0.025"},
     ]
-    tokens = _m17_switches_on()
+    token = _m17_on()
     try:
         assert [rp.joint_outcome(fx, th=th)[0] for fx in controls] == ["SURVIVES_OSC_LCDM", "SURVIVES_OSC_LCDM"]
     finally:
-        _m17_switches_off(tokens)
+        _m17_off(token)
 
 
-def test_M17_fails_the_measured_six_checks_and_leaves_the_gate_and_the_switches_unchanged(gates):
+def test_M17_fails_T17_and_T28_only_and_leaves_the_gate_and_the_switch_unchanged(gates):
     gate28, gate29 = gates
     before = copy.deepcopy(gate29)
     fails, _ = rp.run_checks(gate28, gate29, "M17")
@@ -1993,13 +1993,9 @@ def test_M17_fails_the_measured_six_checks_and_leaves_the_gate_and_the_switches_
     for name in rp.KILL_CHECKS:
         if name not in M17_KILLS:
             assert fails[name] == [], name
-    assert len(fails["points"]) == 14             # the 14 point and probe labels
     assert len(fails["T17"]) == 3                 # I06, I08 and I16 among I01 to I18
-    assert len(fails["T24"]) == 6
     assert len(fails["T28"]) == 5                 # the five joints
-    assert len(fails["T32"]) == 2
-    assert len(fails["T33"]) == 3
-    assert rp._BOXFREE_POINTS.get() is False and rp._CORNER_CONSENSUS.get() is False   # run_checks resets both
+    assert rp._CORNER_CONSENSUS.get() is False    # run_checks resets the switch
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

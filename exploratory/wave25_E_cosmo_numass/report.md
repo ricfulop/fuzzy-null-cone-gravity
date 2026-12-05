@@ -1294,6 +1294,8 @@ Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTEC
 
 ## Reproduce step, slice 2, thirty-sixth commit (E-cosmo D97)
 
+Correction at D98 (calcite #8116, which revises #8092): the M17 scope in this section is superseded. M17 is the five-joint corner mutation, with kills T17 and T28. The point-box change described here belongs to M19, which is registered separately: its points, T24, T32 and T33 kills are M19's, not M17's. The commit d9ae5fce stays as history, and the D98 row in decisions.tsv records the change.
+
 M17 is registered (gate v2.9, the M17 line, kind "corner_joint") at the full measured scope that calcite recommended on
 the board (#8092). It combines the two parts that the board measured separately (#8096, #8106): the point rule without
 the lightest-mass box check, for every reader of label, and an unequal-bounds joint read from its four raw corners, with
@@ -1331,6 +1333,56 @@ Still open in this slice: M18 to M29, M31, M32, M34 to M37, M40 and M41, the D53
 (T31, pending), and the T1 check named by the gate for M5 and M6. For the gate owner: the M16 reading (D95) needs
 confirming; the M17 freeze list (ten fixtures) and the M19 list (seven) differ from the measured sets above; the M8
 annotation omits R22; the M15 annotation names no check, and the record shows that the probe I43.p5 also fails T24.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (231 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.
+
+## Reproduce step, slice 2, thirty-seventh commit (E-cosmo D98)
+
+M17 is re-registered as the five-joint corner mutation that calcite recommends on the board (#8116). It supersedes the D97
+scope (commit d9ae5fce, which carried the point-box change). The point-box change is M19's, and it is not in M17.
+
+- **M17** (kind "corner_joint") sets _CORNER_CONSENSUS for its run only. classify_joint, after its input checks and the
+  equal-bounds branch, returns corner_consensus. Each of the four raw corners is read by label with box=False, which
+  removes the lightest-mass box step for that call only. A corner with sum below 3 x its lightest mass is skipped, and the
+  joint is the common label of the corners read, or UNRESOLVED_INTERVAL. The hull checks do not run under M17. The point
+  rule has no switch under M17, so every point, probe and interval read is unchanged.
+- **Change set: five joints.** I06, I08 and I42 change to SURVIVES_OSC_LCDM, I16 to UNRESOLVED_CONVENTION, and I37 to
+  UNRESOLVED_INTERVAL. The pinned gate's freeze list (B01, B04, B05, B07, B08, B10, B14, I06, I08, I16) is provenance: it
+  names the seven M19 points and omits I37 and I42.
+- **Malformed joints still raise** before the corner step: I18 and I34 (3x guard on lightest_lo), I39 (lightest_lo above
+  lightest_hi), and I40 (missing lightest bound). I35, the equal-bound joint, stays FAIL_OSC through the interval rule. The
+  M34 control reads I42 with the high guard, which raises RAISE_ValueError, so T28 names I42 only, as the gate says.
+- **Off-gate controls** (sum 0.067 to 0.069 and 0.067 to 0.072, lightest 0.022 to 0.025) survive under the skip (#8080).
+
+The kill set is T17 and T28. T17 is 3 (I06, I08 and I16 among I01 to I18), and T28 is 5 (the five joints). Points, T24,
+T32, T33 and rows are clean, and every other KILL_CHECKS entry passes. The gate is unchanged, and the test compares it with
+its pinned copy. Pumice's corner-only replay on isolated f803c622 (#8118) gives the same T17 and T28 counts under skip and
+clip, and gives T28 6 under raise, which this lane does not use.
+
+**The 19-flip replay is the composition of M17 and M19.** M17 flips the five joints above (T17 3, T28 5). M19, the point
+rule without the box check, flips the 14 point and probe labels (B01, B04, B05, B07, B08, B10, B14, B26, I19.p1, I19.p2,
+I43.p1, I43.p2, I43.p9, I43.p10), with kills points 14 and T24 6. Under the global label reading M19 also gives T32 2 and
+T33 3; under the fixture-only reading (box-free only in check_points, check_rows and check_T24, #8112) T32 and T33 stay
+clean. The union of the two kill sets is the six-check set of the 19-flip replay (#8096, #8106, #8195). M19's scope is for
+the gate owner to decide, and M19 is not registered here.
+
+Results sha256 c8bace4538488ffee64d434758841623fc3a6cecc1a91a91597d74196574b941 (was
+356dab5004797c42ab665d341563fa3e03893bcdc3b2110d0d2fe3abec53e0c5). The regenerated record differs from D97 only in the
+decision and the M17 entry. All 27 mutants are as expected.
+
+Tests. test_e_cosmo_v2.py collects 209 tests, as before: one parametrized kill case (M17: T17 and T28) and five M17 tests.
+The switch is off outside a run; inside one, only the corner reads are box-free, the point rule keeps its box check, and the
+3x guard holds on a corner; the five joints move, and the M34 raise and the malformed joints hold; exactly the five joints
+change; the off-gate controls survive under the skip; M17 fails T17 and T28 and leaves the gate and the switch unchanged.
+209 v2 and 22 v1 tests pass under -W error with 0 skipped (231 in total).
+
+Still open in this slice: M18 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by reference
+(T31, pending), and the T1 check named by the gate for M5 and M6. M19 is next, after the gate owner decides its scope (global
+or fixture-only, #8112). The M18 preflight (#8134) and the M17 and M18 composition (#8140) are diagnostics, not
+registrations. For the gate owner: the M16 reading (D95) needs confirming; the M8 annotation omits R22; the M15 annotation
+names no check, and the record shows that the probe I43.p5 also fails T24.
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (231 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I

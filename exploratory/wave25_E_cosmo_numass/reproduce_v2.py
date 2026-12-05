@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D97).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D98).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -131,11 +131,10 @@ _V21_CONTACT = contextvars.ContextVar("e_cosmo_v21_contact", default=False)
 _BINARY64_INPUTS = contextvars.ContextVar("e_cosmo_binary64_inputs", default=False)
 # D95: the type of a binary64 number (the type of 1.0), read by the M16 guard in checked_input.
 BINARY64_TYPE = type(1.0)
-# D97: the M17 switches of the run in progress. _BOXFREE_POINTS: label skips the lightest-mass box step (the point rule
-# without the box check) for every reader of label. _CORNER_CONSENSUS: classify_joint reads an unequal-bounds joint from
-# its four raw corners, each one skipped when it sits below 3 x its lightest mass, and gives their common label or
-# UNRESOLVED_INTERVAL, with no hull check. False outside a run; run_checks sets both for the M17 run only.
-_BOXFREE_POINTS = contextvars.ContextVar("e_cosmo_boxfree_points", default=False)
+# D98: the M17 switch of the run in progress (scope from calcite #8116). classify_joint reads an unequal-bounds joint by
+# corner_consensus: each of its four raw corners is read by label with box=False, the lightest-mass box step removed for
+# that call only; a corner below 3 x its lightest mass is skipped, and the joint is their common label or
+# UNRESOLVED_INTERVAL, with no hull check. False outside a run; run_checks sets it for the M17 run only.
 _CORNER_CONSENSUS = contextvars.ContextVar("e_cosmo_corner_consensus", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
@@ -186,8 +185,9 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # UNRESOLVED_CONTACT.
 # "binary64" (M16, D95) accepts a finite binary64 number in checked_input as its binary64 value, Fraction(value), for that
 # run only: run_checks sets _BINARY64_INPUTS, and T6 and T16 fail on each binary64 input that gets through.
-# "corner_joint" (M17, D97) skips the lightest-mass box step of label for every reader (_BOXFREE_POINTS), and reads an
-# unequal-bounds joint from its four raw corners with no hull check (_CORNER_CONSENSUS), for that run only.
+# "corner_joint" (M17, D97; scope D98, calcite #8116) reads an unequal-bounds joint from its four raw corners, each with the
+# lightest-mass box step removed (label box=False), a corner below 3 x its lightest mass skipped, and no hull check
+# (_CORNER_CONSENSUS), for that run only. The point rule is unchanged: the point-box change is M19.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -216,8 +216,8 @@ MUTANTS = {
     "M15": ("v21", "v2.1 contact rule restored in full: an exact survival edge survives, and an exact lightest kill edge "
                    "is not UNRESOLVED_CONTACT"),
     "M16": ("binary64", "binary64 number inputs accepted as their binary64 values instead of rejected"),
-    "M17": ("corner_joint", "point rule without the lightest-mass box check; an unequal-bounds joint read from its four "
-                            "raw corners, invalid corners skipped, no hull check"),
+    "M17": ("corner_joint", "an unequal-bounds joint read from its four raw corners, each with the box rule removed, "
+                            "invalid corners skipped, no hull check"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -238,8 +238,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              "M12": ["points", "rows"],
              "M15": ["T24", "points", "rows"],
              "M16": ["T16", "T6"],
-             # M17 (D97): the live set under the mutant, measured (calcite #8092, #8106); not a gate name
-             "M17": ["T17", "T24", "T28", "T32", "T33", "points"]}
+             # M17 (D98): the live set under the mutant, measured (calcite #8116); not a gate name
+             "M17": ["T17", "T28"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -537,7 +537,7 @@ def thresholds(gate):
     return out
 
 
-def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gate", central_closed=False):
+def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gate", central_closed=False, box=True):
     """Gate rules.evaluation_order, steps 1 to 8, for one sum.
 
     s is a Fraction, a Decimal or a decimal string (a point), or an Edge (a box edge or floor, already exact).
@@ -547,8 +547,9 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
     before any label (one_of, checked_input). The 3x guard raises ValueError (equality passes). central_closed=True is M42 (D79): a sum equal to a
     central floor is MARGINAL_OSC. _MARGINAL_CREDIT (M11, D92) replaces that verdict by the survival verdict of the
     cosmology, for the M11 run only. _NONSTRICT_KILL (M12, D93) makes the two kill comparisons non-strict, for the M12
-    run only. _V21_CONTACT (M15, D94) makes contact v21 for the M15 run only. _BOXFREE_POINTS (M17, D97) skips the lightest-mass box step for the M17 run
-    only, for every reader of label.
+    run only. _V21_CONTACT (M15, D94) makes contact v21 for the M15 run only. box=False (M17, D98) skips the lightest-mass box step for that call only:
+    corner_consensus reads the four raw corners of a joint this way, under _CORNER_CONSENSUS. The 3x guard and the
+    sum-only floor are unchanged.
     """
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
@@ -565,7 +566,7 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
         c = sign_diff(s, box_edge(ordering, "min", ZERO))          # floor_box3 = S_min(0)
         if c < 0 or (c == 0 and not closed):
             return "FAIL_OSC"
-    elif not _BOXFREE_POINTS.get():   # M17 (D97): the point rule without the box check, for every reader of label
+    elif box:   # box=False (M17, D98) skips this step for that call only
         c_lo = sign_diff(s, box_edge(ordering, "min", lightest))
         c_hi = sign_diff(s, box_edge(ordering, "max", lightest))
         if c_lo < 0 or c_hi > 0:
@@ -971,11 +972,11 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
 
 
 def corner_consensus(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi, th, contact="gate"):
-    """M17 (D97), the corner reading of an unequal-bounds joint, after the input checks of classify_joint. The four raw
-    corners (sum_lo or sum_hi, with lightest_lo or lightest_hi) are each read by label, which runs without the
-    lightest-mass box check under _BOXFREE_POINTS. A corner below 3 x its lightest mass is skipped, where label would
-    raise its 3x guard. The joint is the common label of the corners read, and UNRESOLVED_INTERVAL when they differ.
-    th=None raises TypeError."""
+    """M17 (D98), the corner reading of an unequal-bounds joint, after the input checks of classify_joint. The four raw
+    corners (sum_lo or sum_hi, with lightest_lo or lightest_hi) are each read by label with box=False, so the lightest-mass
+    box step is removed for those reads only; the point rule is unchanged. A corner below 3 x its lightest mass is skipped,
+    where label would raise its 3x guard. The joint is the common label of the corners read, and UNRESOLVED_INTERVAL when
+    they differ. th=None raises TypeError."""
     if th is None:
         raise TypeError("the corner reading reads point labels, which need the thresholds th")
     labels = set()
@@ -983,7 +984,7 @@ def corner_consensus(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_
         for m in (lightest_lo, lightest_hi):
             if sign_diff(s, 3 * m) < 0:
                 continue   # an infeasible corner (sum below 3 x lightest) is skipped, not raised
-            labels.add(label(s, ordering, m, th, cosmology, contact=contact))
+            labels.add(label(s, ordering, m, th, cosmology, contact=contact, box=False))
     if not labels:
         raise ValueError("no corner is feasible under sum >= 3 x lightest")
     return labels.pop() if len(labels) == 1 else "UNRESOLVED_INTERVAL"
@@ -999,7 +1000,7 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
     or sum_lo > S_max(lightest_hi), and UNRESOLVED_INTERVAL when neither holds. The joint text names no cosmology
     label, so a DE joint keeps these labels: cosmology is checked and not otherwise used. A joint with lightest_lo
     below lightest_hi never returns a survival or kill label (OL15). contact is passed to the interval rule when the bounds
-    are equal (M15 is contact="v21", D75). _CORNER_CONSENSUS (M17, D97) replaces the rule after the equal-bounds branch by
+    are equal (M15 is contact="v21", D75). _CORNER_CONSENSUS (M17, D98) replaces the rule after the equal-bounds branch by
     corner_consensus for the M17 run only, with no hull check."""
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
@@ -1022,7 +1023,7 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
         if th is None:
             raise TypeError("equal lightest bounds use the interval rule, which needs the thresholds th")
         return classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest_lo, th, contact=contact)
-    if _CORNER_CONSENSUS.get():   # M17 (D97): the corner reading, with no hull check, for the M17 run only
+    if _CORNER_CONSENSUS.get():   # M17 (D98): the corner reading, with no hull check, for the M17 run only
         return corner_consensus(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi, th, contact=contact)
     if sign_diff(sum_hi, box_edge(ordering, "min", lightest_lo, "")) < 0:
         return "FAIL_OSC"
@@ -1687,13 +1688,11 @@ def run_checks(gate28, gate29, mutant=None):
     nonstrict_token = _NONSTRICT_KILL.set(kind == "nonstrict")
     v21_token = _V21_CONTACT.set(kind == "v21")
     binary64_token = _BINARY64_INPUTS.set(kind == "binary64")
-    boxfree_token = _BOXFREE_POINTS.set(kind == "corner_joint")
     corner_token = _CORNER_CONSENSUS.set(kind == "corner_joint")
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
         _CORNER_CONSENSUS.reset(corner_token)
-        _BOXFREE_POINTS.reset(boxfree_token)
         _BINARY64_INPUTS.reset(binary64_token)
         _V21_CONTACT.reset(v21_token)
         _NONSTRICT_KILL.reset(nonstrict_token)
@@ -1793,7 +1792,7 @@ def _run_checks(gate28, gate29, mutant=None):
         elif kind == "binary64":
             pass                                # M16 (D95): checked_input reads the binary64 switch, which run_checks sets
         elif kind == "corner_joint":
-            pass                                # M17 (D97): label and classify_joint read the switches, which run_checks sets
+            pass                                # M17 (D98): classify_joint reads the corner switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -1876,7 +1875,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D97",
+        "decision": "D98",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
