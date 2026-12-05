@@ -1,7 +1,7 @@
-"""Pins for the AMD-08 ship (E-Matrix 9e75dfed, voxel #3074) against the D29 probe, and for calcite #3060's Decimal
+"""Pins for the AMD-08 ship (E-Matrix 9e75dfed, swift-voxel #3074) against the D29 probe, and for swift-calcite #3060's Decimal
 gravity-order fixtures at that commit. AMD-07 (2b51d60f) is the negative control: the same fixtures reproduce the output
 calcite saved there. It also pins calcite #3228's KS_74_4_04 provenance-swap variants through the reducer at the ship,
-with two strict-xfail gaps for the two layers of AMD-09 (voxel #3285).
+with two strict-xfail gaps for the two layers of AMD-09 (swift-voxel #3285).
 
 Each replay runs on its own instance of the probe module, loaded from this lane's file, so the module that
 test_verify_amd07_d29_b2_intake.py pins to 2b51d60f is never changed. Read-only; no runs, no spend.
@@ -200,11 +200,11 @@ def test_negative_control_the_same_fixtures_reproduce_the_amd07_output(amd07_gra
 
 
 GAP_TOP_LEVEL = (
-    "AMD-09 layer 1 (voxel #3285): top-level source_provenance_paths must equal b1_mark_provenance; a top-level-only "
+    "AMD-09 layer 1 (swift-voxel #3285): top-level source_provenance_paths must equal b1_mark_provenance; a top-level-only "
     "swap is accepted at 9e75dfed (calcite #3228)"
 )
 GAP_BOTH_COPIES = (
-    "AMD-09 layer 2 (voxel #3285): (source_record_id, provenance_path) pairs must resolve against the pinned upstream "
+    "AMD-09 layer 2 (swift-voxel #3285): (source_record_id, provenance_path) pairs must resolve against the pinned upstream "
     "source; a swap of both copies is accepted by the reducer at 9e75dfed (calcite #3228)"
 )
 KS_74_4_04_CORRECT = {("KS_74_4_04", "candidates[2]"), ("KS_74_4_04_F0", "candidates[2].f0_o7_disjoint_mark")}
@@ -301,11 +301,11 @@ def test_amd09_gap_both_copies_provenance_swap_is_rejected(ship_reducer):
 
 
 GAP_B1_RAW_PIN = (
-    "AMD-09 layer 2 pin (voxel #3906): the probe pins the B1 evaluated file (dcd33c18...) and the B1b raw handoff "
+    "AMD-09 layer 2 pin (swift-voxel #3906): the probe pins the B1 evaluated file (dcd33c18...) and the B1b raw handoff "
     "(bbb78f42...), but not the B1 raw handoff (142e3ff7...) that the B1 rows name, so layer 2 cannot bind a B1 row"
 )
 GAP_ALIAS_BOTH_COPIES = (
-    "AMD-09 layer 2 (voxel #3906): an alias whose top-level and b1_mark_provenance both name a non-upstream pair is "
+    "AMD-09 layer 2 (swift-voxel #3906): an alias whose top-level and b1_mark_provenance both name a non-upstream pair is "
     "accepted at 9e75dfed; once source_handoff_sha256 binds the pair it must be rejected"
 )
 B1_RAW_SHA256_EXPECTED = "142e3ff76f154ac7cb28faf4210bbea83fded77785b698a1e6d3461862aacd1b"

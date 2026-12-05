@@ -284,7 +284,7 @@ def test_d29_r2_merge_preserves_source_id_provenance_pairs(report):
 
 
 def test_alias_control_merges_into_one_mark_with_ids_only_at_the_ship(report):
-    # Calcite #2652 and voxel #2658: the alias merges into the template's mark, but the pair is reduced to its IDs.
+    # Calcite #2652 and swift-voxel #2658: the alias merges into the template's mark, but the pair is reduced to its IDs.
     o = find(report, "R2_pairs_full_b1b_KS_74_4_05_alias_merge")["outcome"]
     assert o["status"] == "accepted"
     assert (o["marks_evaluated"], o["trilayer_pfv_appearances"], o["trilayer_distinct_flux"]) == (10, 64, 32)
@@ -384,7 +384,7 @@ def test_d29_r2_conflicting_gravity_intakes_rejected_in_both_orders(report):
 
 
 def test_merged_gravity_follows_the_first_row_at_the_ship(report):
-    # Calcite #2678 and voxel #2696: the duplicate merges silently, and its gravity status and aggregate are the first row's.
+    # Calcite #2678 and swift-voxel #2696: the duplicate merges silently, and its gravity status and aggregate are the first row's.
     unmatched_first = find(report, "R2_gravity_conflict_unmatched_then_matched_rejected")["outcome"]
     matched_first = find(report, "R2_gravity_conflict_matched_then_unmatched_rejected")["outcome"]
     assert unmatched_first["status"] == matched_first["status"] == "accepted"
@@ -395,7 +395,7 @@ def test_merged_gravity_follows_the_first_row_at_the_ship(report):
 
 
 def test_all_pass_flip_duplicate_is_rejected_at_the_ship(report):
-    # Voxel #2688: a flipped all_pass changes the passing set, which the duplicate signature sees. It is the control
+    # swift-voxel #2688: a flipped all_pass changes the passing set, which the duplicate signature sees. It is the control
     # beside the certificate edits that the same signature merges silently.
     control = find(report, "R2_control_witness_all_pass_flip_duplicate_rejected")
     assert control["status"] == "rejected" and control["met"] is True

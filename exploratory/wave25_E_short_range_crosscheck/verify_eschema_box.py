@@ -34,7 +34,7 @@ LANE = Path(__file__).resolve().parent
 ARTIFACTS = Path.home() / ".local/share/openresearch/files/scratch-db17dab4"
 V3_DIR = ARTIFACTS / "wave25-E-short-range-gravity-v3-2026-12-04"
 ESCHEMA_REL = "exploratory/wave25_E_survival_schema"
-COMMIT = "d0183df4"  # E-Schema v3.3.0 (lumen #1559); --commit selects another pinned commit
+COMMIT = "d0183df4"  # E-Schema v3.3.0 (swift-lumen #1559); --commit selects another pinned commit
 TEMPLATE_ID = "single_attractive_yukawa"
 FIXTURE_SCOPE = (
     "Synthetic box-fixture candidate. The apparatus match is a fixture stub, "

@@ -511,7 +511,7 @@ def mutate_witness(row: dict[str, Any], widx: int, name: str) -> dict[str, Any]:
     elif name == "all_pass_contradiction":
         w["checks"]["cone_interior"] = False  # all_pass stays True
     elif name == "all_pass_flip":
-        w["all_pass"] = False  # control (voxel #2688): the passing set shrinks, so the duplicate signature must see it
+        w["all_pass"] = False  # control (swift-voxel #2688): the passing set shrinks, so the duplicate signature must see it
     elif name == CONTROL_MUTATION:
         w["K_std"][0] = int(w["K_std"][0]) + 1000  # moves the (vertex, M, K_std) flux tuple; visible beside the clean row
     else:

@@ -1,4 +1,4 @@
-"""Pins for the AMD-08 ship's E-cosmo point output (9e75dfed), as argon #3049 and lattice #3059 raised it.
+"""Pins for the AMD-08 ship's E-cosmo point output (9e75dfed), as swift-argon #3049 and lattice #3059 raised it.
 
 evaluate_ecosmo_v2_point decides every verdict on exact Decimal, but echoes sum_eV and lightest_eV as binary64. The first
 test pins the current behaviour: three near-edge controls get three different verdicts while sum_eV is the same float for

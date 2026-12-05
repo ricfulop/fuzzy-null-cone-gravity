@@ -1,4 +1,4 @@
-"""Pins for the E-cosmo v2.9 parity replay that voxel #3327 cites (116/116), at the AMD-08 ship (9e75dfed).
+"""Pins for the E-cosmo v2.9 parity replay that swift-voxel #3327 cites (116/116), at the AMD-08 ship (9e75dfed).
 
 The gates are design_gate_v2_8.json and design_gate_v2_9.json at 445f7f7e. The replay is reproduce's
 _replay_ecosmo_v2_parity at 9e75dfed, loaded through this lane's probe module, so the probe pinned to 2b51d60f is not
