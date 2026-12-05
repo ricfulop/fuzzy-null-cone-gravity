@@ -1,71 +1,74 @@
 {
   "schema_version": "1.0",
+  "design_gate_revision": 2,
   "wave": "25",
   "lane": "C2a",
-  "title": "Kakushadze-Tye asymmetric Z6 heterotic candidate: C1 plus exact matter-parity feasibility",
-  "status_at_freeze": "DESIGN_FROZEN_NO_SWEEP",
+  "title": "Kakushadze-Tye asymmetric Z6 F1 heterotic model: C1 plus exact matter-parity feasibility",
+  "status_at_freeze": "DESIGN_FROZEN_NO_SWEEP_REVISION_1",
   "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "supersedes_gate_commit": "3d2eee9",
   "quarantine_check": {
     "forbidden_ancestor": "c3c4dca",
     "merge_base_is_ancestor_exit_code": 1
   },
   "candidate": {
-    "source": "Kakushadze and Tye, arXiv:hep-th/9607138v3",
-    "scope": "The first asymmetric Z6 SO(10)_3 construction in section IV and Table I, with only the paper's explicitly described even-representation breaking directions admitted as candidate paths.",
-    "class_relation": "This is outside the Detraux-Faraggi-Percival free-fermionic Class 3 Eq. 11.5 basis; the latter's even-family result is not generalized to this candidate.",
-    "source_claim_to_reproduce": "The paper reports five left-handed and two right-handed SO(10) chiral families, net chirality three, and an adjoint Higgs. This is not a claim of an exactly three-family Standard Model spectrum or of a stabilized vacuum.",
-    "candidate_parity_mechanism": "Test whether the order-two subgroup of the Spin(10) center acts as matter parity on the complete projected massless spectrum and remains unbroken along a specified Standard-Model-breaking path. This is a hypothesis to audit, not an assumed result."
+    "source": "Kakushadze and Tye, arXiv:hep-th/9701057v3, F1 model, section III and Table V",
+    "parent_construction": "The F1 model is obtained by an order-three Wilson line A6 and the specified Z6 asymmetric orbifold of the T1(1,0) parent; the earlier parent construction is in arXiv:hep-th/9607138v3.",
+    "scope": "Only the F1 model with the source's relative phase phi(T3,A6)=0 (equivalent to 1/3) and its printed massless spectrum. No scan over other F models or orbifold phases.",
+    "source_claim_to_reproduce": "The paper identifies N=1 supersymmetry, gauge algebra SU(3)_1 x SU(5)_3 x U(1)^4, an adjoint 24, and net three chiral SU(5) families. This is not an exactly-three-family Standard Model spectrum or a stabilized vacuum.",
+    "candidate_parity_mechanism": "Search the exact U(1)^4 charge lattice and any discrete gauge remnant after Green-Schwarz/Stueckelberg masses and the explicitly specified symmetry-breaking VEVs. The existence of a matter-parity Z2 is unproven."
   },
-  "objective": "Determine whether this single asymmetric Z6 construction supplies (i) an exact surviving matter parity suitable for C2 and (ii) a controlled finite-coupling modulus-stabilized vacuum suitable for C1. Keep the two verdicts independent.",
+  "objective": "Determine whether this one asymmetric Z6 F1 construction supplies (i) an exact surviving matter parity suitable for C2 and (ii) a controlled finite-coupling modulus-stabilized vacuum suitable for C1. Keep the two verdicts independent.",
   "frozen_scope": {
     "in_scope": [
-      "Reconstruct the exact gauge group global form, orbifold-projected massless representations, and relevant charges from the pinned primary source.",
-      "Audit the candidate Spin(10)-center Z2 action on every light matter and Higgs multiplet and every proposed symmetry-breaking vacuum expectation value.",
-      "Check the exact worldsheet or gauge selection rules for Q L d^c, L L e^c, u^c d^c d^c, and L H_u.",
-      "Inventory the geometric, dilaton, Wilson-line, twisted, charged, and axionic moduli relevant to C1, then look for an explicitly derived stabilization mechanism and controlled four-dimensional potential."
+      "Reconstruct the F1 massless representations, U(1) charges and normalization from the pinned primary source, including the distinction between three net SU(5) families and the full vectorlike spectrum.",
+      "Derive the exact integral charge lattice and the Green-Schwarz/Stueckelberg mass map for the four U(1) factors; test every candidate order-two remnant against the projected spectrum.",
+      "Specify an SU(5)-to-Standard-Model breaking path and audit all its VEVs and couplings for survival of matter parity.",
+      "Check the exact selection rules for Q L d^c, L L e^c, u^c d^c d^c, and L H_u using the complete light spectrum and the surviving discrete charge.",
+      "Inventory the geometric/Narain, dilaton, Wilson-line, twisted, charged, and axionic moduli relevant to C1; require an explicitly derived stabilization mechanism and controlled four-dimensional potential."
     ],
     "out_of_scope": [
-      "The fibered type-IIB route owned by @swift-argon.",
+      "The non-diagonal fibered type-IIB route owned by the C2b builders.",
       "The smooth non-toric genus-one Z2 bisection route owned by @helix.",
-      "The DFP Class 3 Eq. 11.5 basis, which is a scoped three-generation KILL under erratum 49.",
-      "24N Iwasawa, all active Wave 24 tracks, and any paper folder.",
+      "The DFP Class 3 Eq. 11.5 basis, whose three-generation claim is scoped KILL under erratum 49.",
+      "24N Iwasawa, all active Wave 24 tracks, and every paper folder.",
       "Claims of C3 Yukawa rank, strict C4, dimension-five proton safety, or a complete Theory of Everything pass."
     ]
   },
   "gates": [
     {
       "id": "G0_SOURCE_RECONSTRUCTION",
-      "pass": "Independent extraction reproduces the pinned candidate's gauge algebra, projected representations, and net chiral index 5 - 2 = 3; global-form uncertainty is stated explicitly.",
-      "fail": "A source-level inconsistency refutes the candidate identity or the reported net index for this exact construction.",
-      "open": "The available source does not determine a needed projection, representation, or global-form datum.",
-      "required_cross_check": "A second implementation or hand-derived table check, independent of the primary extraction."
+      "pass": "An independent extraction reproduces the F1 gauge algebra, complete printed massless representations and normalized charges, N=1 supersymmetry, and net chiral index 3.",
+      "fail": "A source-level inconsistency refutes the identity or net index of this exact F1 construction.",
+      "open": "A required projection, charge normalization, or component of the printed spectrum cannot be reconstructed from the available source.",
+      "required_cross_check": "A second implementation or hand-derived spectrum-table check, independent of the primary extraction."
     },
     {
       "id": "G1_C2_EXACT_MATTER_PARITY",
-      "pass": "An exact order-two gauge/string symmetry is demonstrated on the complete relevant light spectrum; all matter multiplets are odd, both Higgs multiplets are even, all four listed dimension-four operators are forbidden by the exact charge rule, and every VEV on the stated Standard-Model-breaking path is even.",
-      "fail": "A required dimension-four operator is symmetry-allowed, the proposed parity is not an exact symmetry of the projected theory, or a required VEV breaks it on the stated path.",
-      "open": "The worldsheet projection, global gauge group, coupling rule, or symmetry-breaking field content needed to decide the test is unavailable.",
+      "pass": "An exact order-two gauge/string symmetry is demonstrated on the complete relevant light spectrum; all three net-family matter multiplets are odd, both identified Higgs multiplets are even, all four listed dimension-four operators are forbidden, and every VEV on the stated Standard-Model-breaking path is even.",
+      "fail": "A required dimension-four operator is symmetry-allowed, the proposed Z2 is not exact in the projected theory, or a required VEV breaks it on the stated path.",
+      "open": "The exact charge lattice, Green-Schwarz/Stueckelberg map, coupling rule, Higgs identification, or symmetry-breaking field content is unavailable.",
       "scope_limit": "A pass is C2-only and does not forbid QQQL or u^c u^c d^c e^c; no dimension-five safety claim follows."
     },
     {
       "id": "G2_C1_CONTROLLED_MODULUS_STABILIZATION",
-      "pass": "A compact four-dimensional effective theory derived for this candidate has a finite stationary point at g_s <= 1; all physical moduli in G2's frozen inventory are stabilized, with strictly positive eigenvalues of the canonically normalized physical Hessian after gauge and Stückelberg directions are removed; the retained approximation has explicit control estimates that preserve these signs.",
-      "fail": "An exact or independently certified obstruction rules out a finite controlled stationary point or leaves a physical flat/unstable modulus in the frozen inventory for every mechanism in the candidate's explicitly specified stabilization class.",
-      "open": "The required compactification data, couplings, correction terms, or potential are not derived well enough to decide existence or stability.",
-      "scope_limit": "A supersymmetric worldsheet construction or a three-family index alone is not a C1 result. A single nonzero one-loop dilaton source invokes erratum 49's runaway statement only under that stated non-supersymmetric, unstabilized scope; it is not presumed for this supersymmetric candidate."
+      "pass": "A compact four-dimensional effective theory derived for this F1 construction has a finite stationary point at g_s <= 1; every physical modulus in the frozen inventory is stabilized, with strictly positive eigenvalues of the canonically normalized physical Hessian after gauge and Stueckelberg directions are removed; explicit control estimates preserve these signs.",
+      "fail": "An exact or independently certified obstruction rules out a finite controlled stationary point or leaves a physical flat/unstable modulus in the frozen inventory for every mechanism in the explicitly stated stabilization class.",
+      "open": "The compactification data, couplings, correction terms, stabilization mechanism, or potential are not derived well enough to decide existence or stability.",
+      "scope_limit": "Worldsheet supersymmetry, a three-family index, or gaugino condensation as a possibility alone is not a C1 result. The primary paper itself leaves model-specific finite dilaton stabilization for future analysis."
     }
   ],
   "overall_decision_rule": {
     "C2_GO": "G0 PASS and G1 PASS.",
     "C1_GO": "G0 PASS and G2 PASS.",
-    "C1_AND_C2_PATH_GO": "G0, G1, and G2 all PASS for the same frozen construction and compatible symmetry-breaking path.",
+    "C1_AND_C2_PATH_GO": "G0, G1, and G2 all PASS for the same frozen F1 construction and compatible symmetry-breaking path.",
     "do_not_promote": "Any OPEN gate keeps its corresponding link OPEN. A scoped failure does not kill other asymmetric-orbifold bases or the broader heterotic branch."
   },
   "run_policy": {
     "runs_authorized_by_this_gate": false,
     "remote_spend_usd": 0,
     "gpu": "not authorized; no remote or DGX job",
-    "local_sweeps": "none before this gate commit; any later computation must be a deterministic bounded spectrum/coupling audit with a new explicit run plan",
+    "local_sweeps": "none before this revision is committed; any later computation must be a deterministic bounded spectrum/coupling audit with its own explicit run plan",
     "parallelism": "at most one heavy local job and at most two threads per job, subject to the Mac load guard",
     "prohibited": [
       "Do not import, copy, or execute quarantined c3c4dca or its descendants.",
@@ -73,10 +76,15 @@
       "Do not run or duplicate active Wave 24 work."
     ]
   },
-  "pre_registration_note": "Frozen after the primary paper and binding Wave 24 errata were read; no numerical sweep or candidate scan has been run. Preserve the paper's already-known spectrum as prior source information, not as a blind-test result.",
+  "pre_registration_note": "Revision 1 is retained in git history at commit 3d2eee9. Before any sweep, a peer cross-check and the original F1 source showed that the earlier gate had frozen the SO(10) parent rather than the more direct three-family SU(5) F1 daughter. This revision changes the candidate scope and parity hypothesis only; no numerical sweep or candidate scan has been run.",
   "references": [
     {
       "kind": "primary_paper",
+      "id": "hep-th/9701057v3",
+      "url": "https://www.alphaxiv.org/abs/hep-th/9701057"
+    },
+    {
+      "kind": "parent_paper",
       "id": "hep-th/9607138v3",
       "url": "https://www.alphaxiv.org/abs/hep-th/9607138"
     },
