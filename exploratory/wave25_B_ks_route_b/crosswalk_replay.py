@@ -1,4 +1,4 @@
-"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364, #2476, #2742 and #2914; decisions D29 to D41).
+"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364, #2476, #2742, #2914 and #3310; decisions D29 to D42).
 
 Voxel's export, schema wave25-dual-mirror-fan-crosswalk/v1 from B6b commit fcc57db5, is pinned here byte for byte as
 inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json (sha256 832e4be6...5ddd). The replay checks its fan-level claims
@@ -99,11 +99,19 @@ sends b to -b. The exchange's transpose inverts u, and 2u is not 0 mod 16, so co
 changes it. The circuit's multiplier product is +1, so a^8 c^6 / b^14 is unchanged, while s = a^4 c^3 / b^7 changes sign: the
 critical specialization (8, -7, -7, 6, 1, 1) lies on s = -K and its translate (8, 7, 7, 6, 1, 1) on s = +K, with K = 8^4 6^3 / 7^7
 and K^2 the discriminant value. The sign comes from the half-difference (b1 - b2)/2 = (0, 0, 0, -4), whose character is -1,
-while the midpoint m that carries the relation has trivial character, k(m) = 0. The sixteenth-root translations that commute with the exchange are exactly those with fourth
-coordinate 1, that is exponent 0 mod 16. The five coefficient weights (a, m, c, u1, u2), with m the midpoint of the pair, have
-affine kernel spanned by (4, -7, 3, 0, 0), but their affine invariant factors are (1, 1, 1, 4), not the (1, 1, 2, 4) stated at
-#2914, so that Smith claim is not reproduced. The torus-isomorphism argument and the complete invariant as an orbit statement
-stay peer-reported.
+while the midpoint m that carries the relation has trivial character, k(m) = 0. The sixteenth-root translations that commute
+with the exchange are exactly those whose fourth exponent is 0 mod 16. The five coefficient weights (a, m, c, u1, u2), with m
+the midpoint of the pair, have affine kernel spanned by (4, -7, 3, 0, 0), and with the fourth coordinate kept their affine
+invariant factors are (1, 1, 1, 4). The six monomials give (1, 1, 1, 4, 8) affine and (1, 1, 1, 8) linear, as D42 replays.
+The torus-isomorphism argument and the complete invariant as an orbit statement stay peer-reported.
+
+Voxel's commuting-torus Smith matrix (board #3310; D42) is the same weight matrix with its fourth coordinate dropped, on the
+commuting torus z_4 = 1. Its five rows are the first three exponents of a, b, c, u1 and u2 with the scaling weight 1
+prepended, and b1 and b2 give one row. The checks rebuild the rows from the pinned export, reduce them by the first row to
+the block (0, 0, 3), (0, 0, 7), (0, 4, 1), (2, 0, 0), compute the invariant factors (1, 1, 2, 4), verify that (4, -7, 3, 0, 0)
+is a primitive relation among the rows with rank 4, and compare the rows with the D39 affine matrix. The six-monomial factors
+above are replayed on the full torus in the same step. The step from the rank and the relation to the connected subtorus and
+the orbit invariant is cited from #3310 and not re-derived.
 
 Not replayed: voxel's chamber-level claims (board #1953: Mori chambers), photon's GV continuation across the wall
 (board #1975), the flop-freeness and Kahler-cone conclusion drawn from it (board #1980), period and flux transport
@@ -169,6 +177,8 @@ MARKS = HERE / "inputs" / "prism_b1b_case1_p2_marks.json"  # the Case I marks th
 MARKS_SHA256 = "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb"
 TRANSLATION = (1, 1, -2, 2)  # board #2914: (zeta, zeta, zeta^-2, zeta^2) as exponents of zeta = exp(2 pi i/16)
 ZETA_ORDER = 16
+VOXEL_SMITH_ROWS = ((1, -1, -1, -1), (1, -1, -1, 2), (1, -1, -1, 6), (1, -1, 3, 0), (1, 1, -1, -1))  # board #3310 (D42)
+VOXEL_SMITH_KERNEL = (4, -7, 3, 0, 0)  # the primitive relation of D39
 
 
 def _det(rows):
@@ -899,14 +909,68 @@ def replay_sign_branches(six, translation=TRANSLATION):
     factors = _invariant_factors(affine)
     check("the five coefficient weights (a, m, c, u1, u2), with m the midpoint of the exchanged pair, have affine kernel "
           "spanned by the primitive relation (4, -7, 3, 0, 0), so the invariant monomials are the powers of a^4 c^3 / b^7",
-          kernel_ok, "invariant factors " + str(factors) + ("" if factors == (1, 1, 2, 4)
-                                                             else ", not the (1, 1, 2, 4) stated at #2914"))
+          kernel_ok, "invariant factors " + str(factors) + ", with the fourth coordinate kept; board #3310's (1, 1, 2, 4) "
+          "drops that coordinate (D42)")
 
     commuting = [v for v in itertools.product(range(ZETA_ORDER), repeat=4)
                  if all((x - y) % ZETA_ORDER == 0 for x, y in zip(_dual_action(transposed, v), v))]
     check("the sixteenth-root translations that commute with the exchange are exactly those with fourth coordinate 1, "
           "that is fourth exponent 0 mod 16: 4096 of 65536",
           len(commuting) == ZETA_ORDER ** 3 and all(v[3] % ZETA_ORDER == 0 for v in commuting), len(commuting))
+    return results
+
+
+def replay_voxel_smith(six, rows=VOXEL_SMITH_ROWS, kernel=VOXEL_SMITH_KERNEL):
+    """Replay voxel's Smith matrix on the commuting torus z_4 = 1 (board #3310; D42) against the pinned six-monomial export.
+    The five rows are the first three exponents of a, b, c, u1 and u2, with the scaling weight 1 prepended; b1 and b2 give
+    one row, because they agree on their first three exponents. The checks rebuild the rows from the export, reduce them by
+    the first row, compute the invariant factors, verify the primitive relation and the rank, compare the rows with the D39
+    affine matrix, and replay the six-monomial factors that the D39 reason states for the full torus. The step from the rank
+    and the relation to the connected subtorus and the orbit invariant is cited from #3310, not re-derived.
+    Returns (name, passed, detail) triples."""
+    results = []
+
+    def check(name, passed, detail=""):
+        results.append((name, bool(passed), detail))
+
+    support = [tuple(int(x) for x in w) for w in six["support_in_common_frame"]]
+    roles = six["discriminant"]["coefficient_roles"]
+    a, c = int(roles["a"]), int(roles["c"])
+    b1, b2 = (int(k) for k in roles["b"])
+    unit_1, unit_2 = (-1, 3, 0, -1), (1, -1, -1, -1)
+    others = [w for i, w in enumerate(support) if i not in (a, c, b1, b2)]
+    R = [tuple(r) for r in rows]
+    matrix = [list(r) for r in R]
+
+    check("the pair's first three exponents agree, and the export's other two monomials are (-1, 3, 0, -1) and (1, -1, -1, -1)",
+          support[b1][:3] == support[b2][:3] and others == [unit_1, unit_2], others)
+    chosen = [support[a], support[b1], support[c]] + others
+    derived = [(1,) + w[:3] for w in chosen]
+    check("the rows (1, first three exponents) of a, b, c, u1 and u2, computed from the export, are voxel's five rows of #3310",
+          derived == list(R), derived)
+    diff = [tuple(r[i] - R[0][i] for i in range(4)) for r in R[1:]]
+    block = [d[1:] for d in diff]
+    check("subtracting the first row from the other four leaves a unit scaling pivot and the block (0, 0, 3), (0, 0, 7), "
+          "(0, 4, 1), (2, 0, 0)",
+          R[0][0] == 1 and all(d[0] == 0 for d in diff) and block == [(0, 0, 3), (0, 0, 7), (0, 4, 1), (2, 0, 0)], block)
+    factors = _invariant_factors(matrix)
+    check("the invariant factors of voxel's 5 x 4 matrix are (1, 1, 2, 4)", factors == (1, 1, 2, 4), factors)
+    relation_ok = (len(kernel) == 5 and all(sum(kernel[j] * R[j][i] for j in range(5)) == 0 for i in range(4))
+                   and math.gcd(*[abs(x) for x in kernel]) == 1 and _rank(matrix) == 4)
+    check("%s is a primitive relation among the five rows, and the rows have rank 4; the step to the connected subtorus "
+          "is cited from #3310, not replayed" % (tuple(kernel),), relation_ok, _rank(matrix))
+    summed = [support[b1][i] + support[b2][i] for i in range(4)]
+    midpoint = tuple(x // 2 for x in summed)
+    weights = [support[a], midpoint, support[c]] + others
+    full = [[1] + list(w) for w in weights]
+    check("the D39 affine matrix of (a, m, c, u1, u2) is voxel's matrix once its fourth coordinate is dropped, and with "
+          "that coordinate kept its invariant factors are (1, 1, 1, 4)",
+          all(x % 2 == 0 for x in summed) and [row[:4] for row in full] == matrix
+          and _invariant_factors(full) == (1, 1, 1, 4), _invariant_factors(full))
+    affine_six = _invariant_factors([[1] + list(w) for w in support])
+    linear_six = _invariant_factors([list(w) for w in support])
+    check("the six monomials have affine invariant factors (1, 1, 1, 4, 8) and linear factors (1, 1, 1, 8), as the D39 "
+          "reason states", affine_six == (1, 1, 1, 4, 8) and linear_six == (1, 1, 1, 8), (affine_six, linear_six))
     return results
 
 
@@ -1065,7 +1129,7 @@ def replay(export_path=EXPORT, bridge_path=BRIDGE, handoff_path=HANDOFF, six_pat
     primal = sj.load(str(primal_path))
     marks = sj.load(str(marks_path))
     return (digests + replay_objects(export, bridge, handoff) + replay_six_monomial(six, export)
-            + replay_sign_branches(six) + replay_primal(primal, marks))
+            + replay_sign_branches(six) + replay_voxel_smith(six) + replay_primal(primal, marks))
 
 
 def main():

@@ -13,7 +13,7 @@
   4. b2_stage1_replay.json recomputes exactly from the pinned B2 export;
   5. wave25_B_handoff.json verifies its headline fields and every sha256 pin;
   6. scan_reconciliation.json recomputes from its pinned B1, B2, B1 v2 and B1b inputs;
-  7. the crosswalk replay of D29 to D39 passes, and each pinned voxel, pulsar and prism input has its digest.
+  7. the crosswalk replay of D29 to D42 passes, and each pinned voxel, pulsar and prism input has its digest.
 """
 
 from __future__ import annotations
@@ -51,7 +51,7 @@ def check_gate() -> dict:
 
 
 def crosswalk_problems() -> list:
-    """Replay the D29 to D39 crosswalk. Return each failed check, or the refusal of a pinned input whose bytes changed."""
+    """Replay the D29 to D42 crosswalk. Return each failed check, or the refusal of a pinned input whose bytes changed."""
     try:
         results = cw.replay()
     except ValueError as error:

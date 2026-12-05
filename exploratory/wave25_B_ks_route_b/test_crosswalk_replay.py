@@ -1,4 +1,4 @@
-"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291, #2320, #2338, #2353, #2364, #2476, #2742 and #2914; decisions D29 to D41).
+"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291, #2320, #2338, #2353, #2364, #2476, #2742 and #2914; decisions D29 to D42).
 
 The replay pins the export byte for byte and checks its fan-level claims against the lane's own inputs. Each mutation
 below changes one thing in a copy of the export, and the replay must then report a failure on the named check.
@@ -40,12 +40,12 @@ def test_export_bytes_are_the_pinned_bytes():
 def test_replay_passes_every_check_on_the_pinned_inputs():
     results = cw.replay()
     assert _failed(results) == []
-    assert len(results) == 109
+    assert len(results) == 116
 
 
 def test_main_reports_pass_and_returns_zero(capsys):
     assert cw.main() == 0
-    assert "crosswalk replay: PASS | checks 109/109" in capsys.readouterr().out
+    assert "crosswalk replay: PASS | checks 116/116" in capsys.readouterr().out
 
 
 def test_mutation_dropping_a_target_cone_breaks_the_count_and_the_pseudomanifold():
@@ -823,3 +823,49 @@ def test_reproduce_reports_a_changed_pinned_input_instead_of_passing(monkeypatch
 
     monkeypatch.setattr(cw, "replay", refuse)
     assert rp.crosswalk_problems() == [message]
+
+
+def _voxel_smith_failed(rows=cw.VOXEL_SMITH_ROWS, kernel=cw.VOXEL_SMITH_KERNEL, mutate=lambda six: None):
+    _, six = _six_objects()
+    mutate(six)
+    return _failed(cw.replay_voxel_smith(six, rows=rows, kernel=kernel))
+
+
+def test_the_voxel_smith_checks_pass_on_the_pinned_inputs_by_name():
+    _, six = _six_objects()
+    results = cw.replay_voxel_smith(six)
+    prefixes = (
+        "the pair's first three exponents agree",
+        "the rows (1, first three exponents)",
+        "subtracting the first row from the other four",
+        "the invariant factors of voxel's 5 x 4 matrix",
+        "(4, -7, 3, 0, 0) is a primitive relation among the five rows",
+        "the D39 affine matrix of (a, m, c, u1, u2)",
+        "the six monomials have affine invariant factors",
+    )
+    assert len(results) == len(prefixes) == 7
+    for prefix, (name, passed, _) in zip(prefixes, results):
+        assert name.startswith(prefix) and passed is True, name
+
+
+def test_mutation_changed_voxel_row_is_caught():
+    rows = ((1, -1, -1, -1), (1, -1, -1, 3), (1, -1, -1, 6), (1, -1, 3, 0), (1, 1, -1, -1))
+    failed = _voxel_smith_failed(rows=rows)
+    assert any(name.startswith("the rows (1, first three exponents)") for name in failed)
+    assert any(name.startswith("subtracting the first row from the other four") for name in failed)
+    assert any("is a primitive relation among the five rows" in name for name in failed)
+
+
+def test_mutation_wrong_or_nonprimitive_kernel_is_caught():
+    assert any("is a primitive relation among the five rows" in name
+               for name in _voxel_smith_failed(kernel=(4, -7, 3, 0, 1)))
+    assert any("is a primitive relation among the five rows" in name
+               for name in _voxel_smith_failed(kernel=(8, -14, 6, 0, 0)))
+
+
+def test_mutation_unequal_pair_restriction_is_caught():
+    def mutate(six):
+        six["support_in_common_frame"][2][0] = 0
+
+    failed = _voxel_smith_failed(mutate=mutate)
+    assert any(name.startswith("the pair's first three exponents agree") for name in failed)
