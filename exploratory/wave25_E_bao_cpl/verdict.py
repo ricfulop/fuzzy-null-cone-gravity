@@ -14,6 +14,7 @@ import hashlib
 import json
 import math
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -470,45 +471,70 @@ def _cov_is_twice_inverse_hessian_n(cov, hess):
     return bool(residual <= COV_CONGRUENCE_TOLERANCE)
 
 
-NEWTON_RESIDUAL_TOLERANCE = 1e-9  # relative bound on the Hessian-normalized Newton residual (A10), not a physics threshold
+NEWTON_RESIDUAL_TOLERANCE = 1e-9  # relative bound on the Newton residual (A10, exact form A12), not a physics threshold
+NEWTON_RESIDUAL_BOUND_SQUARED = Fraction(repr(NEWTON_RESIDUAL_TOLERANCE)) ** 2  # exact (1e-9)^2, with no binary64 rounding
+
+
+def _exact_ldl(mat):
+    """Exact LDL^T factorization of a symmetric matrix of Fractions (A12).
+
+    Returns the unit lower-triangular factor and the pivots, or None unless every pivot is strictly positive, which is
+    the condition for the matrix to be positive definite.
+    """
+    n = len(mat)
+    unit = [[Fraction(0)] * n for _ in range(n)]
+    pivot = [Fraction(0)] * n
+    for j in range(n):
+        s = mat[j][j] - sum((unit[j][k] * unit[j][k] * pivot[k] for k in range(j)), Fraction(0))
+        if s <= 0:
+            return None
+        pivot[j] = s
+        unit[j][j] = Fraction(1)
+        for i in range(j + 1, n):
+            t = mat[i][j] - sum((unit[i][k] * unit[j][k] * pivot[k] for k in range(j)), Fraction(0))
+            unit[i][j] = t / s
+    return unit, pivot
+
+
+def _exact_inverse_quadratic(factor, vec):
+    """vec^T H^-1 vec for H = L D L^T, by forward substitution alone (A12).
+
+    With w = L^-1 vec the form is the sum of w_i^2 / d_i. No inverse of H and no square root is formed, so it is exact.
+    """
+    unit, pivot = factor
+    w = []
+    for i, value in enumerate(vec):
+        w.append(value - sum((unit[i][k] * w[k] for k in range(i)), Fraction(0)))
+    return sum((w[i] * w[i] / pivot[i] for i in range(len(w))), Fraction(0))
 
 
 def _newton_is_minus_hinv_gradient(newton, hess, grad):
-    """A07 check (ii), second part, in the scale-free form of A10: the stored Newton step solves H step = -grad.
+    """A07 check (ii), second part, in the exact form of A12: the stored Newton step solves H step = -grad to 1e-9.
 
-    With H = L L^T (Cholesky), the step solves the system when a + b = 0, where a = L^T step and b = L^-1 grad. Under a
-    diagonal rescaling of the parameters a and b are unchanged, so the residual ||a + b|| / ||b|| is dimensionless, and a
-    small component cannot hide behind the largest one. Both vectors are divided by a common scale before the norms,
-    which are taken with math.hypot, so binary64 neither overflows nor underflows. A zero gradient needs a zero step.
-    H is factored, never inverted.
+    The stored binary64 values are read exactly, as rationals, so no rounding enters the verdict. H must be exactly
+    symmetric and exactly positive definite. With r = H step + grad, the step passes when r^T H^-1 r is at most
+    (1e-9)^2 grad^T H^-1 grad, the squared form of ||L^-1 r|| <= 1e-9 ||L^-1 grad|| for H = L L^T. Both forms are
+    evaluated by forward substitution on an LDL^T factorization, so H is never inverted. The test is exact: it does not
+    depend on the parameter units, on common scaling, or on subnormal rounding, and no prescaling is applied. A zero
+    gradient requires a zero step. A non-finite value is refused; vectors and a matrix of different lengths raise.
     """
     if not _all_finite(newton, hess, grad):
         return False
-    d = np.asarray(newton, dtype=float)
-    g = np.asarray(grad, dtype=float)
-    if not np.any(g != 0.0):
-        return bool(np.all(d == 0.0))
-    mat_h = np.asarray(hess, dtype=float)
-    try:
-        with np.errstate(over="raise", invalid="raise"):
-            if not np.allclose(mat_h, mat_h.T, rtol=1e-9, atol=0.0):
-                return False
-            factor = np.linalg.cholesky(mat_h)
-            a = factor.T @ d
-            b = np.linalg.solve(factor, g)
-    except (FloatingPointError, np.linalg.LinAlgError):
+    n = len(grad)
+    if len(newton) != n or len(hess) != n or any(len(row) != n for row in hess):
+        raise ValueError("step, gradient and Hessian must share one length")
+    mat = [[Fraction(float(value)) for value in row] for row in hess]
+    if any(mat[i][j] != mat[j][i] for i in range(n) for j in range(i)):
         return False
-    if not _all_finite(a, b):
+    factor = _exact_ldl(mat)
+    if factor is None:
         return False
-    scale = max(float(np.max(np.abs(a))), float(np.max(np.abs(b))))
-    if not (scale > 0.0 and math.isfinite(scale)):
-        return False
-    a_s, b_s = a / scale, b / scale
-    b_norm = math.hypot(*b_s)
-    if b_norm == 0.0:
-        return False  # the transformed gradient vanished, so the step cannot be judged
-    residual = math.hypot(*(a_s + b_s)) / b_norm
-    return bool(residual <= NEWTON_RESIDUAL_TOLERANCE)
+    step = [Fraction(float(value)) for value in newton]
+    g = [Fraction(float(value)) for value in grad]
+    r = [sum((mat[i][j] * step[j] for j in range(n)), Fraction(0)) + g[i] for i in range(n)]
+    lhs = _exact_inverse_quadratic(factor, r)
+    rhs = NEWTON_RESIDUAL_BOUND_SQUARED * _exact_inverse_quadratic(factor, g)
+    return bool(lhs <= rhs)
 
 
 def _sigmas_match_cov_diagonal(sigmas, cov):

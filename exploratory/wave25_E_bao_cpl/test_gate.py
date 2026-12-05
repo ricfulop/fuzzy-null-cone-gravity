@@ -8,6 +8,7 @@ deliverable hygiene contract. No test is skipped.
 import copy
 import math
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -1199,8 +1200,8 @@ def test_a10_a_zero_gradient_requires_a_zero_step():
     assert gate._newton_is_minus_hinv_gradient([1e-300, 0.0, 0.0], eye, [0.0, 0.0, 0.0]) is False
 
 
-def test_a10_a_vanished_transformed_gradient_is_refused():
-    # b = L^-1 grad underflows to zero at H = 1e300 I, so the step cannot be judged and is refused
+def test_a10_a_tiny_gradient_with_a_zero_step_is_refused_exactly():
+    # Exact arithmetic does not underflow: the residual is the gradient itself (1e-300 against H = 1e300 I), so it is refused
     hess = (1e300 * np.eye(3)).tolist()
     assert gate._newton_is_minus_hinv_gradient([0.0, 0.0, 0.0], hess, [1e-300, 0.0, 0.0]) is False
 
@@ -1288,3 +1289,99 @@ def test_a11_the_full_g2b_grader_refuses_an_extreme_asymmetric_hessian_without_a
     checks = gate.g2b_checks(fit, _design())
     assert checks["hessian_symmetric_positive_definite"] is False
     assert gate.judge_g2b(fit, _design()) == "FAIL"
+
+
+# --- A12: exact rational form of the Newton residual for the G2b record ----------------------------
+
+
+def test_a12_is_recorded_before_the_g2c_fit():
+    a12 = [a for a in _design()["amendments"] if a["id"] == "A12"]
+    assert len(a12) == 1
+    assert a12[0]["pre_grid"] is True and a12[0]["before_calibration_fit"] is True
+    assert set(a12[0]["amends"]) == {"calibration_targets.G2b", "gates.G2b"}
+
+
+def test_a12_bound_is_the_exact_square_of_the_frozen_tolerance():
+    assert gate.NEWTON_RESIDUAL_BOUND_SQUARED == Fraction(1, 10**18)
+
+
+def test_a12_archived_g2b_record_is_exactly_symmetric_and_inside_the_exact_bound():
+    fit = gate.load_json_strict(gate.CALIBRATION_G2B_PATH)["fit"]
+    hess = fit["hessian"]
+    assert all(hess[i][j] == hess[j][i] for i in range(3) for j in range(3))
+    assert gate._newton_is_minus_hinv_gradient(fit["newton_step"], hess, fit["gradient"]) is True
+
+
+@pytest.mark.parametrize("m, expected", [(3, False), (4, True), (5, False)])
+def test_a12_subnormal_doubled_steps_are_decided_exactly(m, expected):
+    # Board #1990: H = diag(1, 1, 4), step (0, 0, -u) with u = 2**-1074, gradient (0, 0, m u). The exact relative residual
+    # is |4 - m| / m, so m = 3 and m = 5 fail and m = 4 is the valid control.
+    u = 2.0 ** -1074
+    hess = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 4.0]]
+    assert gate._newton_is_minus_hinv_gradient([0.0, 0.0, -u], hess, [0.0, 0.0, m * u]) is expected
+
+
+def test_a12_the_wide_range_control_is_judged_exactly():
+    # Board #1995: H = diag(u, u, 1), step (2**1022, 2**1023, 0), gradient -H step. Each product is exact, so the residual is zero.
+    u = 2.0 ** -1074
+    hess = [[u, 0.0, 0.0], [0.0, u, 0.0], [0.0, 0.0, 1.0]]
+    step = [2.0 ** 1022, 2.0 ** 1023, 0.0]
+    grad = [-u * step[0], -u * step[1], 0.0]
+    assert gate._newton_is_minus_hinv_gradient(step, hess, grad) is True
+
+
+@pytest.mark.parametrize("k", [1, 10, 20, 24, 26, 30, 40, 52])
+def test_a12_a_correlated_valid_system_passes_and_its_doubled_step_fails(k):
+    # Boards #1981 and #2011: a correlated block with diagonal (1 + v)/2 and off-diagonal (1 - v)/2, v = 2**-k, and a unit
+    # direction. Every entry is exact in binary64 for k <= 52, and the valid step (1, -1, 0) has zero residual.
+    v = 2.0 ** -k
+    a, b = (1.0 + v) / 2.0, (1.0 - v) / 2.0
+    hess = [[a, b, 0.0], [b, a, 0.0], [0.0, 0.0, 1.0]]
+    grad = [-v, v, 0.0]
+    assert gate._newton_is_minus_hinv_gradient([1.0, -1.0, 0.0], hess, grad) is True
+    assert gate._newton_is_minus_hinv_gradient([2.0, -2.0, 0.0], hess, grad) is False
+
+
+@pytest.mark.parametrize("power", [-600, -300, 0, 300, 600])
+def test_a12_the_verdict_is_unchanged_by_a_power_of_two_common_scale(power):
+    # Scaling H and the gradient by 2**power scales both quadratic forms by the same factor, so the ratio is unchanged.
+    s = 2.0 ** power
+    v = 2.0 ** -26
+    a, b = (1.0 + v) / 2.0, (1.0 - v) / 2.0
+    hess = [[a * s, b * s, 0.0], [b * s, a * s, 0.0], [0.0, 0.0, s]]
+    grad = [-v * s, v * s, 0.0]
+    assert gate._newton_is_minus_hinv_gradient([1.0, -1.0, 0.0], hess, grad) is True
+    assert gate._newton_is_minus_hinv_gradient([2.0, -2.0, 0.0], hess, grad) is False
+
+
+def test_a12_the_hessian_must_be_exactly_symmetric_not_merely_within_a_tolerance():
+    # The float guard of A07 (iv) accepts a relative asymmetry of 2**-52 and keeps doing so; the exact Newton residual does not.
+    hess = [[2.0, 1.0], [1.0 + 2.0 ** -52, 2.0]]
+    assert gate._hessian_is_symmetric_positive_definite(hess) is True
+    assert gate._newton_is_minus_hinv_gradient([0.0, 0.0], hess, [0.0, 0.0]) is False
+
+
+def test_a12_an_indefinite_or_singular_hessian_is_refused_exactly():
+    indefinite = [[1.0, 0.0], [0.0, -1.0]]
+    singular = [[1.0, 1.0], [1.0, 1.0]]
+    assert gate._newton_is_minus_hinv_gradient([0.0, 0.0], indefinite, [0.0, 0.0]) is False
+    assert gate._newton_is_minus_hinv_gradient([1.0, -1.0], singular, [0.0, 0.0]) is False
+
+
+@pytest.mark.parametrize("exponent, expected", [(-30, True), (-29, False)])
+def test_a12_the_frozen_bound_is_decided_exactly(exponent, expected):
+    # H = I, gradient (1, 0, 0), step (-1 + eps, 0, 0): the exact relative residual is eps. 2**-30 is below 1e-9, 2**-29 above.
+    eps = 2.0 ** exponent
+    eye = np.eye(3).tolist()
+    assert gate._newton_is_minus_hinv_gradient([-1.0 + eps, 0.0, 0.0], eye, [1.0, 0.0, 0.0]) is expected
+
+
+def test_a12_non_finite_inputs_are_refused_without_a_warning():
+    eye = np.eye(2).tolist()
+    assert gate._newton_is_minus_hinv_gradient([float("nan"), 0.0], eye, [1.0, 0.0]) is False
+    assert gate._newton_is_minus_hinv_gradient([0.0, 0.0], [[float("inf"), 0.0], [0.0, 1.0]], [1.0, 0.0]) is False
+
+
+def test_a12_vectors_and_matrix_of_different_lengths_are_refused_as_malformed():
+    with pytest.raises(ValueError):
+        gate._newton_is_minus_hinv_gradient([0.0, 0.0], np.eye(3).tolist(), [0.0, 0.0, 0.0])
