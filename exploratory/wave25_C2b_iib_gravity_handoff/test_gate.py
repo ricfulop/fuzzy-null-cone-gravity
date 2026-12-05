@@ -1,0 +1,130 @@
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+import reproduce
+
+
+GATE = reproduce.read_json(reproduce.GATE_PATH)
+BASE = GATE["controls"]["matched_single_attractive_inside_window"]["candidate"]
+
+
+def test_frozen_controls_are_reachable_and_correct():
+    handoff = reproduce.build_handoff()
+    assert all(row["matches_expected"] for row in handoff["controls"].values())
+    assert set(row["actual"]["verdict"] for row in handoff["controls"].values()) == {
+        "PUBLISHED_SINGLE_YUKAWA_EXCLUSION",
+        "NO_EXCLUSION_FROM_THIS_RULE",
+        "TEMPLATE_CHECK_REQUIRED",
+    }
+    assert handoff["new_prospective_tests"] == 0
+    assert handoff["vacuum_level_gate5_credit"] is False
+
+
+def test_matched_single_attractive_spin_two_inside_entire_window_is_excluded():
+    assert reproduce.classify(copy.deepcopy(BASE))["verdict"] == "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        lambda case: case.pop("frame_provenance"),
+        lambda case: case.update({"frame_provenance": {"status": "verified"}}),
+        lambda case: case["frame_provenance"].update({"mass_energy_frame": "Einstein"}),
+        lambda case: case["modes"][0].pop("visible_matter_overlap"),
+        lambda case: case["modes"][0]["visible_matter_overlap"].pop("profile_provenance"),
+        lambda case: case.update({"other_light_forces_complete": False}),
+        lambda case: case["omitted_mode_bound"].update({"status": "unresolved"}),
+        lambda case: case["matched_response"].update({"status": "unresolved"}),
+        lambda case: case["matched_response"].update({"kind": "full_tower"}),
+        lambda case: case["modes"].append(copy.deepcopy(case["modes"][0])),
+    ],
+)
+def test_missing_or_unresolved_physics_routes_to_template(mutation):
+    case = copy.deepcopy(BASE)
+    mutation(case)
+    assert reproduce.classify(case)["verdict"] == "TEMPLATE_CHECK_REQUIRED"
+
+
+@pytest.mark.parametrize(
+    "alpha,mass",
+    [
+        ([0.9, 1.2], [4.0, 4.8]),
+        ([-1.2, -1.0], [4.0, 4.8]),
+        ([1.0, 1.2], [4.0, 5.2]),
+        ([1.0, 1.2], [1.8, 2.0]),
+    ],
+)
+def test_strength_or_range_outside_entire_box_does_not_exclude(alpha, mass):
+    case = copy.deepcopy(BASE)
+    case["modes"][0]["alpha_gn_signed"] = alpha
+    case["modes"][0]["mass_mev"] = mass
+    assert reproduce.classify(case)["verdict"] == "NO_EXCLUSION_FROM_THIS_RULE"
+
+
+def test_geometry_only_and_kk_scale_only_are_not_exclusions():
+    assert reproduce.classify({"schema_version": 1, "candidate_id": "g", "stabilized_background_id": "g"})["verdict"] == "TEMPLATE_CHECK_REQUIRED"
+
+
+def test_any_other_light_force_requires_joint_response():
+    case = copy.deepcopy(BASE)
+    case["other_light_forces"] = [{"spin": 0, "mass_mev": [0.001, 0.002], "alpha_gn_signed": [0.01, 0.02]}]
+    assert reproduce.classify(case)["verdict"] == "TEMPLATE_CHECK_REQUIRED"
+
+
+def test_reversed_and_nonfinite_intervals_are_invalid():
+    case = copy.deepcopy(BASE)
+    case["modes"][0]["mass_mev"] = [4.8, 4.0]
+    with pytest.raises(ValueError):
+        reproduce.classify(case)
+    case = copy.deepcopy(BASE)
+    case["modes"][0]["mass_mev"] = [4.0, float("nan")]
+    with pytest.raises(ValueError):
+        reproduce.classify(case)
+
+
+def test_rfc8259_reader_rejects_duplicate_keys_and_nan(tmp_path):
+    duplicate = tmp_path / "duplicate.json"
+    duplicate.write_text('{"x":1,"x":2}', encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate"):
+        reproduce.read_json(duplicate)
+    nonfinite = tmp_path / "nonfinite.json"
+    nonfinite.write_text('{"x":NaN}', encoding="utf-8")
+    with pytest.raises(ValueError, match="non-RFC-8259"):
+        reproduce.read_json(nonfinite)
+
+
+def test_handoff_matches_replay_and_rejects_every_leaf_tamper(tmp_path):
+    canonical = reproduce.json_bytes(reproduce.build_handoff())
+    handoff_path = tmp_path / "handoff.json"
+    handoff_path.write_bytes(canonical)
+    reproduce.verify_handoff(handoff_path)
+    original = json.loads(canonical)
+
+    def leaves(value, path=()):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                yield from leaves(child, path + (key,))
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                yield from leaves(child, path + (index,))
+        else:
+            yield path
+
+    for path in leaves(original):
+        mutant = copy.deepcopy(original)
+        target = mutant
+        for key in path[:-1]:
+            target = target[key]
+        leaf = target[path[-1]]
+        target[path[-1]] = "tampered" if leaf != "tampered" else "tampered-again"
+        handoff_path.write_bytes(reproduce.json_bytes(mutant))
+        with pytest.raises(ValueError, match="canonical replay"):
+            reproduce.verify_handoff(handoff_path)
+
+
+def test_reproduce_entrypoint_replays_checked_in_handoff():
+    assert Path(reproduce.HANDOFF_PATH).exists()
+    reproduce.verify_handoff()

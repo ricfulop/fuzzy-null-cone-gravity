@@ -1,0 +1,52 @@
+{
+  "apparatus_likelihood_replay": false,
+  "controls": {
+    "geometry_only": {
+      "actual": {
+        "lambda_um": null,
+        "reason": "missing required fields: frame_provenance, matched_response, modes, omitted_mode_bound, other_light_forces, other_light_forces_complete",
+        "verdict": "TEMPLATE_CHECK_REQUIRED"
+      },
+      "expected_verdict": "TEMPLATE_CHECK_REQUIRED",
+      "matches_expected": true
+    },
+    "matched_single_attractive_inside_window": {
+      "actual": {
+        "lambda_um": [
+          "41.10978758333333333333333333",
+          "49.3317451"
+        ],
+        "reason": "entire matched attractive spin-2 box lies inside the published single-term exclusion window",
+        "verdict": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
+      },
+      "expected_verdict": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION",
+      "matches_expected": true
+    },
+    "unresolved_tower": {
+      "actual": {
+        "lambda_um": null,
+        "reason": "missing required fields: frame_provenance",
+        "verdict": "TEMPLATE_CHECK_REQUIRED"
+      },
+      "expected_verdict": "TEMPLATE_CHECK_REQUIRED",
+      "matches_expected": true
+    },
+    "weak_or_repulsive_coupling": {
+      "actual": {
+        "lambda_um": [
+          "41.10978758333333333333333333",
+          "49.3317451"
+        ],
+        "reason": "the entire parameter box does not satisfy the published single-term exclusion conditions",
+        "verdict": "NO_EXCLUSION_FROM_THIS_RULE"
+      },
+      "expected_verdict": "NO_EXCLUSION_FROM_THIS_RULE",
+      "matches_expected": true
+    }
+  },
+  "design_gate_sha256": "e1fa868f87d587d6aff8f48a99b0b575e770e92b046562ec0d6e3481ace83f41",
+  "new_prospective_tests": 0,
+  "reference_filter_sha256": "1045e127023f3096c732d9b4552e9c7a341b3630ceb72c92e558643b02f935f0",
+  "schema_version": 1,
+  "vacuum_level_gate5_credit": false
+}

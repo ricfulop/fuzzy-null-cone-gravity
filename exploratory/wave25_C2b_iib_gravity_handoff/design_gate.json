@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "lane": "C2b non-diagonal fibered IIB short-range observable handoff",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "scope": "A conservative adapter from a stabilized Link 3 candidate to the published short-range-gravity single-Yukawa screen. It does not infer a lab spectrum from geometry, perform an apparatus likelihood fit, or award vacuum-level survival credit.",
+  "reference_filter": {
+    "artifact": "wave25-E-short-range-gravity-2026-12-04/design_gate.json",
+    "sha256": "1045e127023f3096c732d9b4552e9c7a341b3630ceb72c92e558643b02f935f0",
+    "sources": [
+      "https://arxiv.org/abs/2002.11761",
+      "https://arxiv.org/abs/hep-ph/0611184"
+    ],
+    "confidence_percent": 95
+  },
+  "constants": {
+    "hbar_c_mev_um": "197.3269804",
+    "single_yukawa_lambda_min_strict_um": "38.6",
+    "single_yukawa_lambda_max_inclusive_um": "100",
+    "single_yukawa_alpha_min_inclusive": "1",
+    "single_yukawa_required_spin": 2,
+    "flat_circle_first_shell_radius_min_strict_um": "30",
+    "flat_circle_first_shell_radius_max_strict_um": "52",
+    "flat_circle_first_shell_alpha": "2.666666666666666666666666667"
+  },
+  "required_candidate_fields": [
+    "schema_version",
+    "candidate_id",
+    "stabilized_background_id",
+    "frame_provenance",
+    "modes",
+    "matched_response",
+    "other_light_forces",
+    "other_light_forces_complete",
+    "omitted_mode_bound"
+  ],
+  "single_yukawa_rule": "Apply the 95% published unit-strength limit only when the entire lab-frame wavelength interval lies strictly above 38.6 um and at or below 100 um, the signed coupling interval is wholly attractive with alpha >= 1 relative to measured G_N, the mode has spin 2, and the single-term response is explicitly matched. Wavelength is [hbar_c/E_max, hbar_c/E_min] for a positive lab-frame mass-energy interval [E_min,E_max].",
+  "template_rule": "Geometry-only or KK-scale-only inputs, an unresolved or multi-mode tower, missing frame conversion or matter overlap provenance, unbounded omitted modes, another light force, or an unmatched apparatus response return TEMPLATE_CHECK_REQUIRED. The flat-circle first-shell result is not applied by this adapter; it remains a separate leading-mode-only template and does not exclude a full tower.",
+  "verdicts": [
+    "PUBLISHED_SINGLE_YUKAWA_EXCLUSION",
+    "NO_EXCLUSION_FROM_THIS_RULE",
+    "TEMPLATE_CHECK_REQUIRED",
+    "INVALID"
+  ],
+  "controls": {
+    "matched_single_attractive_inside_window": {
+      "candidate": {
+        "schema_version": 1,
+        "candidate_id": "synthetic-control-single-yukawa",
+        "stabilized_background_id": "synthetic-vacuum-1",
+        "frame_provenance": {
+          "status": "verified",
+          "metric_frame": "laboratory",
+          "mass_energy_frame": "laboratory",
+          "stabilized_background_id": "synthetic-vacuum-1",
+          "conversion_derivation": "synthetic-control-only",
+          "measured_G_N_reference": "synthetic-control-only",
+          "evidence_id": "synthetic-frame-evidence"
+        },
+        "modes": [
+          {
+            "mode_id": "grav-1",
+            "spin": 2,
+            "mass_mev": [4.0, 4.8],
+            "alpha_gn_signed": [1.0, 1.2],
+            "visible_matter_overlap": {
+              "attractor": [0.9, 1.0],
+              "test_mass": [0.9, 1.0],
+              "profile_provenance": "synthetic-control-only"
+            }
+          }
+        ],
+        "matched_response": {
+          "status": "verified",
+          "kind": "single_yukawa",
+          "evidence_id": "synthetic-response-match"
+        },
+        "other_light_forces": [],
+        "other_light_forces_complete": true,
+        "omitted_mode_bound": {
+          "status": "none_in_test_window",
+          "max_abs_alpha": 0.0,
+          "evidence_id": "synthetic-omitted-mode-bound"
+        }
+      },
+      "expected_verdict": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
+    },
+    "geometry_only": {
+      "candidate": {
+        "schema_version": 1,
+        "candidate_id": "geometry-only-control",
+        "stabilized_background_id": "synthetic-vacuum-2"
+      },
+      "expected_verdict": "TEMPLATE_CHECK_REQUIRED"
+    },
+    "unresolved_tower": {
+      "candidate": {
+        "schema_version": 1,
+        "candidate_id": "tower-control",
+        "stabilized_background_id": "synthetic-vacuum-3",
+        "modes": [
+          {"mode_id": "n1", "spin": 2, "mass_mev": [4.0, 4.8], "alpha_gn_signed": [1.0, 2.0], "visible_matter_overlap": {"attractor": [0.5, 1.0], "test_mass": [0.5, 1.0], "profile_provenance": "synthetic-control-only"}},
+          {"mode_id": "n2", "spin": 2, "mass_mev": [8.0, 9.0], "alpha_gn_signed": [1.0, 2.0], "visible_matter_overlap": {"attractor": [0.5, 1.0], "test_mass": [0.5, 1.0], "profile_provenance": "synthetic-control-only"}}
+        ],
+        "matched_response": {"status": "unresolved", "kind": "full_tower", "evidence_id": ""},
+        "other_light_forces": [],
+        "other_light_forces_complete": true,
+        "omitted_mode_bound": {"status": "unresolved", "max_abs_alpha": 2.0, "evidence_id": ""}
+      },
+      "expected_verdict": "TEMPLATE_CHECK_REQUIRED"
+    },
+    "weak_or_repulsive_coupling": {
+      "candidate": {
+        "schema_version": 1,
+        "candidate_id": "weak-control",
+        "stabilized_background_id": "synthetic-vacuum-4",
+        "frame_provenance": {
+          "status": "verified",
+          "metric_frame": "laboratory",
+          "mass_energy_frame": "laboratory",
+          "stabilized_background_id": "synthetic-vacuum-4",
+          "conversion_derivation": "synthetic-control-only",
+          "measured_G_N_reference": "synthetic-control-only",
+          "evidence_id": "synthetic-frame-evidence"
+        },
+        "modes": [
+          {
+            "mode_id": "grav-1",
+            "spin": 2,
+            "mass_mev": [4.0, 4.8],
+            "alpha_gn_signed": [-1.0, 0.9],
+            "visible_matter_overlap": {"attractor": [0.9, 1.0], "test_mass": [0.9, 1.0], "profile_provenance": "synthetic-control-only"}
+          }
+        ],
+        "matched_response": {"status": "verified", "kind": "single_yukawa", "evidence_id": "synthetic-response-match"},
+        "other_light_forces": [],
+        "other_light_forces_complete": true,
+        "omitted_mode_bound": {"status": "none_in_test_window", "max_abs_alpha": 0.0, "evidence_id": "synthetic-omitted-mode-bound"}
+      },
+      "expected_verdict": "NO_EXCLUSION_FROM_THIS_RULE"
+    }
+  },
+  "limits": {
+    "new_prospective_tests": 0,
+    "apparatus_likelihood_replay": false,
+    "vacuum_level_gate5_credit": false,
+    "geometry_alone_exclusion": false,
+    "full_tower_exclusion": false
+  }
+}
