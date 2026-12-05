@@ -39,12 +39,12 @@ def test_export_bytes_are_the_pinned_bytes():
 def test_replay_passes_every_check_on_the_pinned_inputs():
     results = cw.replay()
     assert _failed(results) == []
-    assert len(results) == 33
+    assert len(results) == 34
 
 
 def test_main_reports_pass_and_returns_zero(capsys):
     assert cw.main() == 0
-    assert "crosswalk replay: PASS | checks 33/33" in capsys.readouterr().out
+    assert "crosswalk replay: PASS | checks 34/34" in capsys.readouterr().out
 
 
 def test_mutation_dropping_a_target_cone_breaks_the_count_and_the_pseudomanifold():
@@ -211,11 +211,18 @@ def test_dropping_a_target_cone_breaks_the_exchange_invariance():
     assert any("maps the 16 target cones" in name for name in failed)
 
 
-def test_the_three_exchange_checks_pass_on_the_pinned_inputs_by_name():
+def test_the_exchange_checks_pass_on_the_pinned_inputs_by_name():
     passed = {name: ok for name, ok, _ in cw.replay()}
     for name in (
         "the exchange T is an involution with det -1 (T^2 = I, det T = -1)",
         "the exchange maps the 16 target cones and the 15 mapped source cones (U T U^-1) onto themselves: 31 of 31",
         "the exchange permutes the 10 exceptional strata and fixes the stratum monomial (dual action T w)",
+        "the exchange fixes 18 of the 100 monomials and swaps the other 82 in 41 pairs, so the even and odd coefficient spaces have dimensions 59 and 41",
     ):
         assert passed[name] is True, name
+
+
+def test_identity_is_refused_by_the_monomial_count(monkeypatch):
+    monkeypatch.setattr(cw, "EXCHANGE", cw.IDENTITY4)
+    failed = _failed(cw.replay_objects(*_objects()))
+    assert any("fixes 18 of the 100 monomials" in name for name in failed)

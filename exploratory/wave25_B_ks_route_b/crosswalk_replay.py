@@ -21,7 +21,8 @@ that a generic anticanonical hypersurface misses those orbits. The statement is 
 
 Exchange (boards #2029 and #2045; D31): the involution T of board #2029, transcribed as EXCHANGE, has T^2 = I and
 det T = -1, and maps the 16 target cones and the 15 mapped source cones (U T U^-1) onto themselves. It permutes the ten
-exceptional strata and fixes the unique monomial, as its dual action on the anticanonical lattice requires.
+exceptional strata and fixes the unique monomial, as its dual action on the anticanonical lattice requires. On the 100 monomials it fixes 18 and exchanges the other 82
+in 41 pairs (board #2151; D32).
 
 Not replayed: voxel's chamber-level claims (board #1953: Mori chambers), photon's GV continuation across the wall
 (board #1975), period and flux transport (boards #1991, #1996 and #2009), and the flux-box and primal R11 and R13 claims
@@ -109,6 +110,11 @@ def _pseudomanifold(cones):
 
 def _matmul(a, b):
     return tuple(tuple(sum(a[i][k] * b[k][j] for k in range(len(b))) for j in range(len(b[0]))) for i in range(len(a)))
+
+
+def _dual_action(T, w):
+    """The action of the exchange on N: w -> T w (column), that is w @ T^T for row vectors."""
+    return tuple(sum(T[i][j] * w[j] for j in range(4)) for i in range(4))
 
 
 def _solve(rows, rhs):
@@ -285,9 +291,18 @@ def replay_objects(export, bridge, handoff):
     check("the exchange maps the 16 target cones and the 15 mapped source cones (U T U^-1) onto themselves: 31 of 31",
           (moved_tgt, moved_src) == (16, 15) and len(target) == 16 and len(mapped) == 15, (moved_tgt, moved_src))
     permuted = all(frozenset(_vecmat(r, T) for r in s) in exceptional for s in exceptional)
-    dual_w0 = tuple(sum(T[i][j] * STRATUM_MONOMIAL[j] for j in range(4)) for i in range(4))
+    dual_w0 = _dual_action(T, STRATUM_MONOMIAL)
     check("the exchange permutes the 10 exceptional strata and fixes the stratum monomial (dual action T w)",
           permuted and len(exceptional) == 10 and dual_w0 == STRATUM_MONOMIAL, dual_w0)
+
+    images = [_dual_action(T, w) for w in points]
+    point_set = set(points)
+    fixed = sum(1 for w, image in zip(points, images) if image == w)
+    check("the exchange fixes 18 of the 100 monomials and swaps the other 82 in 41 pairs, so the even and odd coefficient spaces have dimensions 59 and 41",
+          all(image in point_set for image in images)
+          and all(_dual_action(T, image) == w for w, image in zip(points, images))
+          and fixed == 18 and len(points) - fixed == 82,
+          (fixed, (len(points) - fixed) // 2))
     return results
 
 
