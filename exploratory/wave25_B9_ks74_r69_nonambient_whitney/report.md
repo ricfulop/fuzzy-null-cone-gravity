@@ -47,7 +47,9 @@ Lane `B9` resolves **both** escape channels from fluxless `SO(8)` on `KS_74_4_28
 | **W4** | `results/w4_cross_geometry_controls.json` (`1ef2b6ab…`) | `4/4` controls (`R11`, `R13` `D_99` non-factorized `2,4,9,16,25`; `KS_106_4_17` `R19`, `R30` `D_140` forced factorized `k+1`, `19` K3-`E3` = `{x_0=0}` slice) | **COMPLETED** |
 | **W5a** | `results/w5_zero_import_crosscheck.json` | AST-audited stdlib-only exact-`Fraction` replay of all `6` pins, `5` Farkas/injectivity certs, `G12`, `80` disc elements, `22×22` K3 gluing, `4`-flux `-2 I_4`, and `w[2]` tadpole | **COMPLETED** |
 | **W5b** | `lean/B9R69Cert.lean` + `results/w5_lean_status.json` | Pure-`Init` Lean 4.36.0 (`0` imports): **`28` theorems** (`21` zero-axiom, **`0` `Classical.choice`**, `0` warnings/`sorry`) + **`12/12` live mutations rejected** | **COMPLETED** |
-| **W6** | `figures/b9_r69_nonambient_whitney_overview.{png,pdf}`, `wave25_handoff.json` | `300`-dpi Arial-only 4-panel figure, `0` banned tokens, strict RFC-8259 JSONs, `100%` exhaustive every-leaf handoff tamper test + `12/12` pin/Task-0 tamper tests | **COMPLETED** |
+| **W6** | `figures/b9_r69_nonambient_whitney_overview.{png,pdf}`, `wave25_handoff.json` | `300`-dpi strictly `ArialMT`/`Arial-BoldMT` 4-panel figure (closing `#9600` italic note), `0` banned tokens, strict RFC-8259 JSONs, `100%` exhaustive every-leaf handoff tamper + `12/12` pin/Task-0 + `6/6` coherent multi-file tamper tests | **COMPLETED** |
+
+*(Precision note per `@torus #9600`: exact rational pins on `KS_74_4_28 w[2]` are `s1 = 1/8`, `s2 = 7/40`, `Δs = 1/20`, 2-shell seed `Re(tau)_0 = 1/(2Δs) = 10`, and relative phase `Δs·Re(tau)_0 = 1/2`; the 5-shell `10.000162952227065` and covariant `10.000189778643923` entries are pinned IEEE-754 float64 reference echoes verified bit-for-bit against `inputs/xb6b_audit_results.json`.)*
 
 ---
 

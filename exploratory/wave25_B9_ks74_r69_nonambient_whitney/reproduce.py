@@ -77,7 +77,7 @@ def check_png_dpi_300(png_path: Path) -> int:
 
 
 def check_pdf_arial_only(pdf_path: Path) -> list[str]:
-    """Verify every embedded BaseFont in PDF is strictly Arial."""
+    """Verify every embedded BaseFont in PDF is strictly ArialMT or Arial-BoldMT."""
     raw = pdf_path.read_bytes()
     fonts = sorted(
         set(
@@ -87,9 +87,10 @@ def check_pdf_arial_only(pdf_path: Path) -> list[str]:
     )
     if not fonts:
         raise ValueError(f"No BaseFont entries found in {pdf_path}")
-    non_arial = [f for f in fonts if "Arial" not in f]
-    if non_arial:
-        raise ValueError(f"Non-Arial fonts in {pdf_path}: {non_arial}")
+    allowed = {"ArialMT", "Arial-BoldMT"}
+    bad = [f for f in fonts if f.split("+")[-1] not in allowed]
+    if bad:
+        raise ValueError(f"Non-allowed fonts in {pdf_path}: {bad} (allowed: {sorted(allowed)})")
     return fonts
 
 
