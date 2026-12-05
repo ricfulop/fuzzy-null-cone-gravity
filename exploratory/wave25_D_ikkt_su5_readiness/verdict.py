@@ -1,6 +1,6 @@
-"""Frozen verdict reducer for Wave 25 Lane D-SU5 (massless IKKT SU(5) readiness & Holomorphic Flow).
+"""Frozen verdict reducer for Wave 25 Lane D1-direct (massless IKKT SU(5) readiness & DGX Spark FP64 benchmark).
 
-All top-level and sub-track verdicts are computed strictly from per-item grades,
+All top-level and benchmark verdicts are computed strictly from per-item grades,
 never hard-coded (Erratum 33 reachability rule & Erratum 51 grade-driven verdict rule).
 """
 from __future__ import annotations
@@ -11,7 +11,9 @@ REQUIRED_SU5_KEYS = (
     "kernel_cross_check",
     "negative_fermion",
     "negative_truncation",
+    "d4_exporter_control",
     "calibration_su2_su3",
+    "su5_mixing_checkpoint",
     "su5_mobility",
     "su5_phase_snr",
     "su5_ward",
@@ -20,11 +22,10 @@ REQUIRED_SU5_KEYS = (
     "su5_cutoff_stability",
 )
 
-REQUIRED_HOLOFLOW_KEYS = (
-    "holoflow_exact_control",
-    "holoflow_n3_cauchy_stability",
-    "holoflow_n3_phase_gain",
-    "holoflow_n5_cost_viable",
+REQUIRED_SPARK_KEYS = (
+    "spark_fp64_parity",
+    "spark_gpu_beats_cpu_at_n5",
+    "spark_run_completed",
 )
 
 VALID_ITEM_GRADES = {"PASS", "MARGINAL", "FAIL", "INCOMPLETE", "OPEN"}
@@ -43,33 +44,52 @@ def reduce_su5_verdict(grades: Dict[str, str]) -> str:
     """Compute top-level SU(5) readiness verdict strictly from frozen per-item grades."""
     _check_grades(grades, REQUIRED_SU5_KEYS)
 
-    # 1. Kernel or negative-control or small-N calibration failure is an immediate kernel fail.
-    kernel_keys = ("kernel_cross_check", "negative_fermion", "negative_truncation", "calibration_su2_su3")
+    # 1. Kernel, negative controls, D4 synthetic control, or small-N calibration failure.
+    kernel_keys = (
+        "kernel_cross_check",
+        "negative_fermion",
+        "negative_truncation",
+        "d4_exporter_control",
+        "calibration_su2_su3",
+    )
     if any(grades[k] == "FAIL" for k in kernel_keys):
         return "SU5-KERNEL-FAIL"
     if any(grades[k] in ("INCOMPLETE", "OPEN") for k in kernel_keys):
         return "SU5-INCOMPLETE"
 
-    # 2. Decisive direct SU(5) failure after qualified mobility:
+    # 2. 40% mixing checkpoint stop (per @swift-quartz #96 tau_max > 20.3 dense floor).
+    if grades["su5_mixing_checkpoint"] == "FAIL":
+        return "SU5-BLOCKED-MIXING"
+
+    # 3. Decisive direct SU(5) failure after qualified mobility:
     #    either phase SNR < 2.0 (FAIL) or independent starts diverge after mobility (FAIL).
     if grades["su5_mobility"] == "PASS":
         if grades["su5_phase_snr"] == "FAIL" or grades["su5_start_agreement"] == "FAIL":
             return "SU5-SIGN-DECAY-SWITCH-TO-SOLVER"
 
-    # 3. Missing mobility or failed/incomplete Ward prevents qualification.
-    if grades["su5_mobility"] != "PASS" or grades["su5_ward"] != "PASS":
+    # 4. Missing mobility, checkpoint, or failed/incomplete Ward prevents qualification.
+    if (
+        grades["su5_mixing_checkpoint"] != "PASS"
+        or grades["su5_mobility"] != "PASS"
+        or grades["su5_ward"] != "PASS"
+    ):
         return "SU5-INCOMPLETE"
 
-    # 4. Remaining required items must not be INCOMPLETE/OPEN for a GO or MARGINAL verdict.
-    post_mobility = ("su5_phase_snr", "su5_start_agreement", "su5_block_stability", "su5_cutoff_stability")
+    # 5. Remaining required items must not be INCOMPLETE/OPEN for a GO or MARGINAL verdict.
+    post_mobility = (
+        "su5_phase_snr",
+        "su5_start_agreement",
+        "su5_block_stability",
+        "su5_cutoff_stability",
+    )
     if any(grades[k] in ("INCOMPLETE", "OPEN") for k in post_mobility):
         return "SU5-INCOMPLETE"
 
-    # 5. All PASS -> SU5-REWEIGHT-GO.
+    # 6. All PASS -> SU5-REWEIGHT-GO.
     if all(grades[k] == "PASS" for k in post_mobility):
         return "SU5-REWEIGHT-GO"
 
-    # 6. Marginal phase SNR (2 <= SNR < 5) or a single secondary robustness failure/marginal.
+    # 7. Marginal phase SNR (2 <= SNR < 5) or a single secondary robustness issue.
     secondary_issues = sum(
         1 for k in ("su5_block_stability", "su5_cutoff_stability") if grades[k] != "PASS"
     )
@@ -77,40 +97,33 @@ def reduce_su5_verdict(grades: Dict[str, str]) -> str:
         if secondary_issues <= 1:
             return "SU5-REWEIGHT-MARGINAL-PREP-SOLVER"
 
-    # Multiple robustness failures without decisive sign-decay kill -> INCOMPLETE.
     return "SU5-INCOMPLETE"
 
 
-def reduce_holoflow_verdict(grades: Dict[str, str]) -> str:
-    """Compute Holomorphic Gradient Flow preflight verdict strictly from per-item grades."""
-    _check_grades(grades, REQUIRED_HOLOFLOW_KEYS)
+def reduce_spark_verdict(grades: Dict[str, str]) -> str:
+    """Compute DGX Spark FP64 throughput benchmark verdict strictly from per-item grades."""
+    _check_grades(grades, REQUIRED_SPARK_KEYS)
 
-    if grades["holoflow_exact_control"] != "PASS":
-        return "HOLOFLOW-FAIL"
-
-    if grades["holoflow_n3_cauchy_stability"] != "PASS" or grades["holoflow_n3_phase_gain"] == "FAIL":
-        return "HOLOFLOW-STOKES-OR-PHASE-BLOCKED"
-
-    if grades["holoflow_n5_cost_viable"] != "PASS":
-        return "HOLOFLOW-COST-LIMITED"
-
-    if grades["holoflow_n3_phase_gain"] == "PASS":
-        return "HOLOFLOW-VIABLE-PREFLIGHT"
-
-    return "HOLOFLOW-STOKES-OR-PHASE-BLOCKED"
+    if grades["spark_run_completed"] != "PASS":
+        return "SPARK-BENCH-UNAVAILABLE"
+    if grades["spark_fp64_parity"] != "PASS":
+        return "SPARK-FP64-PARITY-FAIL"
+    if grades["spark_gpu_beats_cpu_at_n5"] == "PASS":
+        return "SPARK-FP64-VERIFIED-SPEEDUP"
+    return "SPARK-FP64-VERIFIED-CPU-FASTER"
 
 
 def reduce_all(grades: Dict[str, str]) -> Dict[str, Any]:
-    """Return both computed verdicts and per-link status summary."""
+    """Return both computed verdicts and Link 2 status summary."""
     su5_v = reduce_su5_verdict(grades)
-    hf_v = reduce_holoflow_verdict(grades)
+    sp_v = reduce_spark_verdict(grades)
     return {
         "su5_verdict": su5_v,
-        "holoflow_verdict": hf_v,
+        "spark_verdict": sp_v,
         "core_link2_status": "PARTIAL",
         "gate4_status": "OPEN",
-        "dgx_spark_ready_for_gate_i_review": (
+        "dgx_spark_production_spec_ready": (
             su5_v in ("SU5-REWEIGHT-GO", "SU5-REWEIGHT-MARGINAL-PREP-SOLVER", "SU5-SIGN-DECAY-SWITCH-TO-SOLVER")
-            and hf_v != "HOLOFLOW-FAIL"
+            and sp_v in ("SPARK-FP64-VERIFIED-SPEEDUP", "SPARK-FP64-VERIFIED-CPU-FASTER")
         ),
     }

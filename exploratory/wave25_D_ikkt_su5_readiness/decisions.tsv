@@ -1,7 +1,10 @@
 id	stage	decision	rationale
 D01	Task0	Anchor branch at origin/main 70cee3f with clean ancestry check against c3c4dca	Complies with Wave 25 baseline and quarantine rules (Erratum 7).
-D02	Task0	Claim Lane D-SU5 (independent N=2..5 kernel, SU(5) readiness & sign-decay benchmark, nonlinear Holomorphic Flow preflight, DGX Spark spec)	Disjoint from 24I/X24I and from peers @nickel (spin-2 quadrupole), @krypton (DoS solvable control), and @pumice (phase-moment gate).
+D02	Task0	Focus Lane D1-direct on direct massless SU(5) readiness sampling, D4/D5 producer exports, and DGX Spark FP64 throughput benchmark	Strictly disjoint from @swift-quartz (D1-analytic projection from stored 24I only, #96), @basalt (D3 Holomorphic Flow per Steer #42), @krypton (D2), @nickel (D4), @pumice (D5), and 24I/X24I.
 D03	Task0	Keep all 24I SU(4) numbers labelled UNAUDITED and generate independent N=2,3,4,5 anchors	Ensures zero unverified dependency on unaudited Track 24I pending X24I.
-D04	Task0	Require two independent Pfaffian engines (Householder tridiagonal vs Parlett-Reid LTL^T) plus analytic vs finite-difference force checks	Satisfies Erratum 20 independent-implementation cross-check rule.
-D05	Task0	Restrict sign-problem solver comparison to nonlinear Holomorphic Gradient Flow with exact tangent Jacobian vs LLR/DoS vs plain reweighting	Strictly obeys zero Complex Langevin and zero linear-contour prohibition (Erratum 62).
+D04	Task0	Require two independent Pfaffian engines (Householder tridiagonal vs Parlett-Reid LTL^T) plus slogdet check and analytic vs finite-difference force checks	Satisfies Erratum 20 independent-implementation cross-check rule.
+D05	Task0	Strictly forbid Complex Langevin, linear contours, and polarized Omega->0 emergence extrapolations	Complies with Erratum 62 and Wave 25 guardrails.
 D06	Task0	Freeze grade-driven verdict reducer with reachability and single-grade mutation tests before any numerical sweep	Satisfies Erratum 33 reachability rule and Erratum 51 grade-driven verdict rule.
+D07	Task0b	Drop Holomorphic Gradient Flow cleanly before any code/run and yield D3 exclusively to @basalt	Applies Director Steer #42 cleanly with zero duplication.
+D08	Task0b	Adopt @swift-quartz #96 single 7-15 leapfrog setting (up to 40 core-min/start) with 40% checkpoint tau_max > 20.3 stop rule	Directly tests @swift-quartz #96 analytic projection on real SU(5) samples instead of wasting half the cap on 14-30.
+D09	Task0b	Embed @nickel #65 D4 synchronized quadrupole block exporter (plus exact 2-sample C=1/4 control) and @pumice #93 D5 phase-bin block exporter, plus DGX Spark 100.76.107.42 FP64 benchmark (#83)	Directly supplies real massless IKKT producer exports requested in #65 and #93 and measured GPU/CPU ratio requested in #96.

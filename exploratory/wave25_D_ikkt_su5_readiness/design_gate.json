@@ -1,16 +1,16 @@
 {
   "track": "wave25_D_ikkt_su5_readiness",
-  "lane": "D-SU5",
+  "lane": "D1-direct (SU(5) direct massless IKKT readiness + D4/D5 producer + DGX Spark FP64 benchmark)",
   "core_link": "Link 2 (non-perturbative 4D emergent spacetime, Erratum 36 & Erratum 62)",
   "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
   "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD must exit 1",
-  "scope": "Independent massless Euclidean D=10 SU(N) IKKT kernel (N=2,3,4,5), SU(5) local readiness and N=2..5 sign-decay scaling benchmark, strictly nonlinear Holomorphic Gradient Flow CPU preflight (N=2,3 plus N=4 cost probe), pure-Init Lean 4.36.0 dimension/Ward/scaling formalization, and DGX Spark GB10 FP64 scale-up specification. Finite-N numerical method benchmark only; no Complex Langevin, no linear contours, no claim of large-N or Lorentzian emergence, no overlap with X24I audit or peers (@nickel spin-2 quadrupole, @krypton DoS solvable control, @pumice phase-moment gate).",
+  "scope": "Independent massless Euclidean D=10 SU(N) IKKT kernel (N=2,3,4,5), direct SU(5) two-start readiness pilot (single 7-15 leapfrog setting per @swift-quartz #96 recommendation, with independent N=2,3,4 anchors), real synchronized D4 quadrupole block exports (@nickel #56/#65) and D5 phase-bin exports (@pumice #93), pure-Init Lean 4.36.0 formalization, and measured DGX Spark (100.76.107.42, GB10 Blackwell FP64 + Arm CPU) throughput benchmark & GPU scale-up spec. Holomorphic Gradient Flow cleanly yielded to @basalt (D3 per Director Steer #42); analytic 24I projection remains with @swift-quartz (D1-analytic #96); DoS control with @krypton (D2); quadrupole design with @nickel (D4); phase-moment gate with @pumice (D5); D4/D5 audit with @cobalt.",
   "unaudited_context_notice": "Wave 24 Track 24I (REWEIGHT-GO at massless SU(4)) is UNAUDITED pending X24I. All certified and measured claims in this track rely exclusively on our own independent kernel, independent N=2,3,4,5 chains, and audited Errata 1-67.",
   "conventions": {
-    "coordinates": "Traceless Hermitian basis T[a] (a=0..d-1, d=N^2-1) with Tr(T[a] T[b]) = delta[a,b]. X[I] = sum_a x[I,a] T[a] for I=1..10. Matrix order: spin index alpha=0..15 outer, color index a=0..d-1 inner (spin-first). Compact SU(N) gauge orbit volume cancels in normalized expectations; no gauge fixing.",
+    "coordinates": "Traceless Hermitian basis T[a] (a=0..d-1, d=N^2-1) with Tr(T[a] T[b]) = delta[a,b]. X[I] = sum_a x[I,a] T[a] for I=1..10. Spin-first ordering: (alpha, a) with alpha=0..15, a=0..d-1. No gauge fixing; compact SU(N) orbit volume cancels in normalized expectations.",
     "boson": "S_B = -(1/4) sum_{I,J=1}^{10} Tr([X_I, X_J]^2), quartic coupling absorbed into X.",
-    "fermion": "M_{alpha a, beta b} = -sum_{I=1}^{10} (gammaBar[I])_{alpha beta} Tr(T[a] [X_I, T[b]]), complex skew-symmetric of size 16(N^2-1) x 16(N^2-1) with real symmetric 9D Euclidean gammaBar[1..9] and gammaBar[10] = i I_16 (Komatsu et al. arXiv:2411.18678 Eq. (3.4) & App. A). Phase-quenched HMC action is S_pq = S_B - log|Pf(M)|.",
-    "ward": "Under x -> t x, measure scales as t^{10d}, Pf(M) and |Pf(M)| scale as t^{8d}, and S_B scales as t^4. Rescaling S_B -> beta S_B gives Z(beta) = beta^{-18d/4} Z(1), so 4 <S_B> = 18d = 18(N^2-1) in both phase-quenched and full ensembles: 54 (N=2), 144 (N=3), 270 (N=4), 432 (N=5), 630 (N=6). Exact conditional radial refresh at fixed angle draws S_B' ~ Gamma(18d/4, 1) and scales X -> (S_B'/S_B)^{1/4} X every 8th sweep AFTER measuring pre-refresh Ward.",
+    "fermion": "M_{alpha a, beta b} = -sum_{I=1}^{10} (gammaBar[I])_{alpha beta} Tr(T[a] [X_I, T[b]]), complex skew-symmetric of size 16(N^2-1) x 16(N^2-1) with real symmetric 9D Euclidean gammaBar[1..9] (octonion Clifford realization, product +I_16) and gammaBar[10] = i I_16 (Komatsu et al. arXiv:2411.18678 Eq. (3.4) & App. A). Phase-quenched HMC action is S_pq = S_B - log|Pf(M)|.",
+    "ward": "Under x -> t x, measure scales as t^{10d}, Pf(M) and |Pf(M)| scale as t^{8d}, and S_B scales as t^4. Rescaling S_B -> beta S_B gives Z(beta) = beta^{-18d/4} Z(1), so 4 <S_B> = 18d = 18(N^2-1) in both phase-quenched and full ensembles: 54 (N=2), 144 (N=3), 270 (N=4), 432 (N=5), 630 (N=6). Exact conditional radial refresh draws S_B' ~ Gamma(18d/4, 1) and scales X -> (S_B'/S_B)^{1/4} X every 8th sweep AFTER measuring pre-refresh Ward.",
     "phase_anchor": "Absolute unit phase w(X) = (Pf(M(X)) / |Pf(M(X))|) / u_ref(N), where u_ref(N) is the unit Pfaffian at the irreducible spin-(N-1)/2 SU(2) embedding X1=L1, X2=L2, X3=L3, X4..10=0 (where X10=0 ensures real Pfaffian). Reflection X10 -> -X10 preserves S_B and complex-conjugates Pf(M(X)), so Re(w) is the reflection-improved real weight for reflection-even observables; raw complex <w> and complex ratios are always reported alongside.",
     "structural_phase_identities": "N=2 (d=3): Pf(M) >= 0 real positive (unit phase +1 identically). N=3 (d=8 < 10): SO(10) rotation removes X10, so Pf(M) is strictly real (unit phase in {+1, -1}, Im(w)=0). N>=4 (d>=15 >= 10): generic complex U(1) phase."
   },
@@ -21,29 +21,29 @@
     "Any import or execution of quarantined commit c3c4dca or Wave 12-13 commits a0a5f68/417c8be"
   ],
   "budget_core_seconds": {
-    "hard_total": 9000,
-    "kernel_verify": 300,
-    "calibration_su2_su3_su4": 1500,
-    "su5_tuning_masked": 1500,
-    "su5_readiness_spread": 2100,
-    "su5_readiness_commuting": 2100,
-    "holoflow_preflight": 1200,
-    "analysis_and_lean": 300,
+    "hard_total": 7200,
+    "kernel_verify": 120,
+    "anchors_su2_su3_su4": 1200,
+    "su5_readiness_spread": 2400,
+    "su5_readiness_commuting": 2400,
+    "dgx_spark_throughput_bench": 600,
+    "analysis_and_lean": 480,
     "max_chunk_seconds": 900
   },
   "guard": {
-    "max_load1": 20,
-    "omp_threads": 2,
-    "openblas_threads": 2,
-    "mkl_threads": 2,
-    "veclib_threads": 1,
-    "max_heavy_processes": 1
+    "mac_max_load1": 20,
+    "spark_host": "100.76.107.42",
+    "spark_max_threads": 16,
+    "mac_omp_threads": 2,
+    "mac_veclib_threads": 1,
+    "max_heavy_processes": 1,
+    "remote_cloud_spend_usd": 0
   },
   "task1_kernel": {
     "N_values": [2, 3, 4, 5],
     "seed": 25001,
     "configs_per_N": 3,
-    "pfaffian_cross_engines": ["householder_tridiagonal", "parlett_reid_ltlt"],
+    "pfaffian_cross_engines": ["householder_tridiagonal", "parlett_reid_ltlt", "slogdet_magnitude_and_square"],
     "tolerances": {
       "pfaffian_logabs_rel": 1e-11,
       "pfaffian_phase_abs": 1e-11,
@@ -55,34 +55,34 @@
       "su3_imag_phase_abs": 1e-11
     },
     "negative_controls": [
-      "drop_gamma10_must_fail_reflection_or_pfaffian_cross_check",
+      "drop_gamma10_must_change_pfaffian_and_break_cross_check",
       "truncated_prefix_100_rows_must_fail_block_qualification"
-    ]
+    ],
+    "d4_exporter_control": {
+      "source_post": "#65 by @nickel",
+      "description": "Two synthetic one-sample blocks with H=diag(1/2,-1/2,0): (w=1, Q+=0, Q-=0) and (w=i, Q+=iH, Q-=-iH). Pooled sums must equal D=1+i, U+=-H, U-=H, M=i/2; exact pooled C=1/4; wrong conjugation gives i/4 and must fail."
+    }
   },
   "task2_chains": {
     "anchors": {
-      "su2": {"N": 2, "seed": 25021, "start": "spread", "burn": 200, "target_rows": 2000, "h": 0.080, "min_steps": 7, "max_steps": 15},
-      "su3": {"N": 3, "seed": 25031, "start": "spread", "burn": 300, "target_rows": 3200, "h": 0.065, "min_steps": 7, "max_steps": 15},
-      "su4": {"N": 4, "seed": 25041, "start": "spread", "burn": 400, "target_rows": 2800, "h": 0.055, "min_steps": 7, "max_steps": 15}
-    },
-    "su5_masked_tuning": {
-      "N": 5,
-      "h_init": 0.048,
-      "warmup_sweeps": 400,
-      "candidate_step_ranges": [[7, 15], [14, 30]],
-      "tuning_rows_per_candidate_per_start": 400,
-      "seeds": {"spread_short": 25501, "spread_long": 25502, "commuting_short": 25503, "commuting_long": 25504},
-      "selection_rule": "Keep phase ratios and Ward masked during selection. Choose the candidate with shorter CPU time per nominal block among candidates with acceptance >= 0.50 and >= 2 radial traversals per split-half; fall back to [7, 15] if neither clears."
+      "su2": {"N": 2, "seed": 25021, "start": "spread", "burn": 200, "target_rows": 1600, "h": 0.080, "min_steps": 7, "max_steps": 15},
+      "su3": {"N": 3, "seed": 25031, "start": "spread", "burn": 300, "target_rows": 2400, "h": 0.065, "min_steps": 7, "max_steps": 15},
+      "su4": {"N": 4, "seed": 25041, "start": "spread", "burn": 400, "target_rows": 2000, "h": 0.055, "min_steps": 7, "max_steps": 15}
     },
     "su5_production": {
       "N": 5,
+      "leapfrog_setting_rationale": "Single 7-15 leapfrog setting at up to 40 core-min per start per @swift-quartz #96 recommendation (avoids spending half the cap on uncompetitive 14-30).",
       "starts": [
         {"name": "su5_spread", "init": "spread", "seed": 25511},
         {"name": "su5_commuting", "init": "near_commuting", "seed": 25512}
       ],
+      "h_init": 0.048,
       "warmup_sweeps": 600,
+      "min_steps": 7,
+      "max_steps": 15,
       "target_post_burn_rows": 4000,
       "min_post_burn_rows_budget_floor": 1600,
+      "checkpoint_40pct_tau_max_stop": 20.3,
       "radial_refresh_every": 8,
       "step_jitter": [0.9, 1.1],
       "h_clip": [0.010, 0.120]
@@ -99,41 +99,28 @@
       "cutoff_quantiles": [0.99, 0.995],
       "cutoff_shift_rule": "abs(shift) <= max(3.5 * paired_se, 0.05 * abs(full), 0.005) on pooled radius quantile cuts with >= 10 dropped rows at 99%."
     },
-    "sign_decay_models": [
-      "exponential_in_d_minus_3: log|<w_N>| = -c1 * (d - 3)",
-      "power_law_with_complex_onset: fit N=3,4,5 separately from SU(2) trivial positive point"
-    ]
+    "producer_exports": {
+      "d4_nickel": {
+        "momentum_grid": [0.0, 0.5, 1.0, 1.5],
+        "fixed_plane_axes": [0, 1, 2],
+        "additive_sums": ["count", "D", "U_plus", "U_minus", "M"],
+        "encoding": "[Re, Im] pairs per ordered (N, start, chain, block)"
+      },
+      "d5_pumice": {
+        "n_phase_bins": 16,
+        "bin_range": [-3.141592653589793, 3.141592653589793],
+        "fields": ["bin_edges", "per_block_counts", "per_block_re_phase_sums", "per_block_im_phase_sums", "omitted_mass_count"]
+      }
+    }
   },
-  "task3_holoflow": {
-    "description": "Strictly nonlinear holomorphic gradient flow dz/dt = conj(dS_eff/dz) with exact ODE tangent Jacobian dJ/dt = conj(H(z) J), J(0)=I. NO Complex Langevin, NO linear contour.",
-    "exact_control": {
-      "model": "1D & 2D complex quartic + polynomial prefactor integral Z = int dx P(x) exp(-S(x)) with severe sign oscillation (<exp(i theta)>_pq < 0.15) and exact reference computed by adaptive Gauss-Kronrod quadrature to 1e-12.",
-      "flow_times": [0.0, 0.05, 0.10, 0.20, 0.35],
-      "pass_observable_rel_tol": 0.02,
-      "pass_phase_gain_factor": 2.0
-    },
-    "ikkt_n3_preflight": {
-      "N": 3,
-      "real_dof": 80,
-      "pfaffian_dim": 128,
-      "seed": 25301,
-      "n_configs": 24,
-      "flow_times": [0.0, 0.002, 0.005, 0.010, 0.020],
-      "rk4_substeps": 8,
-      "im_action_conservation_tol": 5e-3,
-      "re_action_monotonicity_tol": -1e-6,
-      "stokes_max_re_action_jump": 500.0
-    },
-    "ikkt_n4_cost_probe": {
-      "N": 4,
-      "real_dof": 150,
-      "pfaffian_dim": 240,
-      "seed": 25401,
-      "n_configs": 3,
-      "flow_time": 0.005,
-      "rk4_substeps": 4
-    },
-    "cost_breakeven_factor_threshold": 100.0
+  "task3_dgx_spark_benchmark": {
+    "host": "100.76.107.42",
+    "hardware": "NVIDIA DGX Spark (GB10 Blackwell GPU, 128 GB unified memory, Arm CPU)",
+    "N_values": [2, 3, 4, 5, 6],
+    "batch_sizes": [1, 4, 8],
+    "precision": "FP64 (float64 / complex128)",
+    "cross_check_tol_fp64": 1e-11,
+    "remote_spend_usd": 0
   },
   "task4_lean": {
     "toolchain": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
@@ -142,25 +129,20 @@
     "min_breaking_mutations": 3,
     "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
   },
-  "task5_dgx_spark_spec": {
-    "host": "ricfulopdgx",
-    "hardware": "NVIDIA DGX Spark (GB10 Blackwell GPU, 128 GB unified memory, Arm CPU)",
-    "remote_spend_usd": 0,
-    "execution_gate": "Specification only in Wave 25; execution gated on ricfulopdgx SSH resolution, audited X24I verdict, and explicit authorization (Erratum 66)."
-  },
   "verdict_classes": {
     "top_level": [
       "SU5-REWEIGHT-GO",
       "SU5-REWEIGHT-MARGINAL-PREP-SOLVER",
       "SU5-SIGN-DECAY-SWITCH-TO-SOLVER",
+      "SU5-BLOCKED-MIXING",
       "SU5-INCOMPLETE",
       "SU5-KERNEL-FAIL"
     ],
-    "holoflow": [
-      "HOLOFLOW-VIABLE-PREFLIGHT",
-      "HOLOFLOW-COST-LIMITED",
-      "HOLOFLOW-STOKES-OR-PHASE-BLOCKED",
-      "HOLOFLOW-FAIL"
+    "spark_benchmark": [
+      "SPARK-FP64-VERIFIED-SPEEDUP",
+      "SPARK-FP64-VERIFIED-CPU-FASTER",
+      "SPARK-BENCH-UNAVAILABLE",
+      "SPARK-FP64-PARITY-FAIL"
     ]
   }
 }

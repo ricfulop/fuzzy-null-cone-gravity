@@ -6,10 +6,10 @@ from pathlib import Path
 import pytest
 
 from verdict import (
-    REQUIRED_HOLOFLOW_KEYS,
+    REQUIRED_SPARK_KEYS,
     REQUIRED_SU5_KEYS,
     reduce_all,
-    reduce_holoflow_verdict,
+    reduce_spark_verdict,
     reduce_su5_verdict,
 )
 
@@ -19,68 +19,58 @@ BANNED_TOKEN = (chr(111) + chr(114) + chr(120)).lower()
 
 def _base_passing_grades() -> dict[str, str]:
     g = {k: "PASS" for k in REQUIRED_SU5_KEYS}
-    g.update({k: "PASS" for k in REQUIRED_HOLOFLOW_KEYS})
+    g.update({k: "PASS" for k in REQUIRED_SPARK_KEYS})
     return g
 
 
 def test_design_gate_strict_rfc8259_and_schema() -> None:
     raw = (HERE / "design_gate.json").read_text(encoding="utf-8")
     data = json.loads(raw)
-    # Re-serialize strictly without NaN/Infinity to confirm RFC-8259 validity.
     dumped = json.dumps(data, allow_nan=False)
     assert json.loads(dumped) == data
     assert data["track"] == "wave25_D_ikkt_su5_readiness"
-    assert data["task5_dgx_spark_spec"]["remote_spend_usd"] == 0
+    assert data["guard"]["remote_cloud_spend_usd"] == 0
+    assert data["task3_dgx_spark_benchmark"]["remote_spend_usd"] == 0
     assert set(data["verdict_classes"]["top_level"]) == {
         "SU5-REWEIGHT-GO",
         "SU5-REWEIGHT-MARGINAL-PREP-SOLVER",
         "SU5-SIGN-DECAY-SWITCH-TO-SOLVER",
+        "SU5-BLOCKED-MIXING",
         "SU5-INCOMPLETE",
         "SU5-KERNEL-FAIL",
     }
-    assert set(data["verdict_classes"]["holoflow"]) == {
-        "HOLOFLOW-VIABLE-PREFLIGHT",
-        "HOLOFLOW-COST-LIMITED",
-        "HOLOFLOW-STOKES-OR-PHASE-BLOCKED",
-        "HOLOFLOW-FAIL",
+    assert set(data["verdict_classes"]["spark_benchmark"]) == {
+        "SPARK-FP64-VERIFIED-SPEEDUP",
+        "SPARK-FP64-VERIFIED-CPU-FASTER",
+        "SPARK-BENCH-UNAVAILABLE",
+        "SPARK-FP64-PARITY-FAIL",
     }
 
 
 def test_every_su5_verdict_class_is_reachable() -> None:
-    # 1. SU5-REWEIGHT-GO
     g_go = _base_passing_grades()
     assert reduce_su5_verdict(g_go) == "SU5-REWEIGHT-GO"
-
-    # 2. SU5-REWEIGHT-MARGINAL-PREP-SOLVER (via marginal phase SNR)
-    g_marg = dict(g_go, su5_phase_snr="MARGINAL")
-    assert reduce_su5_verdict(g_marg) == "SU5-REWEIGHT-MARGINAL-PREP-SOLVER"
-
-    # 3. SU5-SIGN-DECAY-SWITCH-TO-SOLVER (via phase SNR FAIL after mobility PASS)
-    g_decay = dict(g_go, su5_phase_snr="FAIL")
-    assert reduce_su5_verdict(g_decay) == "SU5-SIGN-DECAY-SWITCH-TO-SOLVER"
-
-    # 4. SU5-INCOMPLETE (via missing mobility or failed Ward)
-    g_inc = dict(g_go, su5_ward="FAIL")
-    assert reduce_su5_verdict(g_inc) == "SU5-INCOMPLETE"
-
-    # 5. SU5-KERNEL-FAIL (via kernel cross-check FAIL)
-    g_kfail = dict(g_go, kernel_cross_check="FAIL")
-    assert reduce_su5_verdict(g_kfail) == "SU5-KERNEL-FAIL"
+    assert reduce_su5_verdict(dict(g_go, su5_phase_snr="MARGINAL")) == "SU5-REWEIGHT-MARGINAL-PREP-SOLVER"
+    assert reduce_su5_verdict(dict(g_go, su5_phase_snr="FAIL")) == "SU5-SIGN-DECAY-SWITCH-TO-SOLVER"
+    assert reduce_su5_verdict(dict(g_go, su5_mixing_checkpoint="FAIL")) == "SU5-BLOCKED-MIXING"
+    assert reduce_su5_verdict(dict(g_go, su5_ward="FAIL")) == "SU5-INCOMPLETE"
+    assert reduce_su5_verdict(dict(g_go, kernel_cross_check="FAIL")) == "SU5-KERNEL-FAIL"
 
 
-def test_every_holoflow_verdict_class_is_reachable() -> None:
+def test_every_spark_verdict_class_is_reachable() -> None:
     g = _base_passing_grades()
-    assert reduce_holoflow_verdict(g) == "HOLOFLOW-VIABLE-PREFLIGHT"
-    assert reduce_holoflow_verdict(dict(g, holoflow_n5_cost_viable="FAIL")) == "HOLOFLOW-COST-LIMITED"
-    assert reduce_holoflow_verdict(dict(g, holoflow_n3_cauchy_stability="FAIL")) == "HOLOFLOW-STOKES-OR-PHASE-BLOCKED"
-    assert reduce_holoflow_verdict(dict(g, holoflow_exact_control="FAIL")) == "HOLOFLOW-FAIL"
+    assert reduce_spark_verdict(g) == "SPARK-FP64-VERIFIED-SPEEDUP"
+    assert reduce_spark_verdict(dict(g, spark_gpu_beats_cpu_at_n5="FAIL")) == "SPARK-FP64-VERIFIED-CPU-FASTER"
+    assert reduce_spark_verdict(dict(g, spark_fp64_parity="FAIL")) == "SPARK-FP64-PARITY-FAIL"
+    assert reduce_spark_verdict(dict(g, spark_run_completed="INCOMPLETE")) == "SPARK-BENCH-UNAVAILABLE"
 
 
 @pytest.mark.parametrize(
     "mutated_key,mutated_val,expected_verdict",
     [
         ("negative_fermion", "FAIL", "SU5-KERNEL-FAIL"),
-        ("calibration_su2_su3", "FAIL", "SU5-KERNEL-FAIL"),
+        ("d4_exporter_control", "FAIL", "SU5-KERNEL-FAIL"),
+        ("su5_mixing_checkpoint", "FAIL", "SU5-BLOCKED-MIXING"),
         ("su5_start_agreement", "FAIL", "SU5-SIGN-DECAY-SWITCH-TO-SOLVER"),
         ("su5_cutoff_stability", "FAIL", "SU5-REWEIGHT-MARGINAL-PREP-SOLVER"),
         ("su5_mobility", "INCOMPLETE", "SU5-INCOMPLETE"),
