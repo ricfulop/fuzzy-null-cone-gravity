@@ -27,6 +27,21 @@ PH18_PDF_SHA = "9fa488c4c8b919f8b56839d9848852e3bfc1bb359d8b00c8bd362ce61e25a1d7
 PH18_PDF_BYTES = 312432
 AF24_TEXT_SHA = "52c58e35cba5cb90432df5b403b194516c9bbd89c73f8dba8c6e7530a461544a"
 M_W_GEV = "80.3692"  # declared PDG-style input, not cross-checked here
+AF24_VECTOR_PHRASE = "Integrating out a massive vector"  # spin-1 result in the stored AF24 text
+AF24_VECTOR_LABEL = "(3.34)"  # the spin-1 pair; eq. (3.33) is the Dirac pair (1/90, 7/360)
+GATE_TASK_IDS = ["W1", "W2", "W3", "W4", "W5", "W6"]
+MANIFEST = os.path.join(HERE, "unit3_files.sha256.json")
+MANIFEST_FILES = [
+    "build_w_sector.py",
+    "test_w_sector.py",
+    "unit3_w_sector_design_gate.json",
+    "w_sector_v1.json",
+    "w_sector_v1.sha256.json",
+    "report_unit3.md",
+    "sources/arxiv_1707_08106/fulltext.txt",
+    "sources/arxiv_2408_03439/fulltext.txt",
+    "sources/manifest.json",
+]
 
 # Searches run for W5 before the gate was frozen are logged here (see the report).
 W5_SEARCH_LOG = [
@@ -48,6 +63,13 @@ W5_SEARCH_LOG = [
      "spin1_mixed_rff_found": False,
      "hits_read": ["1410.4148 (tree-level graviton-photon scattering)", "2510.18966 (four-graviton loop with Proca field, no photon-graviton RFF)"]},
 ]
+
+
+MANIFEST_SCHEMA = "wave25-A-file-manifest/1"
+UNIT1_JSON = os.path.join(HERE, "sm_light_spectrum_v1.json")
+UNIT1_MPL_NON_REDUCED = "1.22089e19"
+# Unit 1's DH-basis key names and units. Unit 3 must not declare any of them (board #477).
+CURVATURE_KEY = re.compile(r"Ricci|Riem|divF|RF2|pi_over_m2|per_unit_N_c_Q2")
 
 
 def read_text(path):
@@ -105,6 +127,18 @@ def af24_delta0_pair(text):
     return {"c1": F(int(pairs[0]), 160), "c2": F(int(pairs[1]), 160)}
 
 
+def af24_eq_label_after(text, phrase):
+    """The first equation label printed after a phrase in the stored AF24 text, e.g. '(3.34)'."""
+    t = norm(text)
+    m = re.search(re.escape(phrase), t)
+    if m is None:
+        raise ValueError("AF24 phrase not found: " + phrase)
+    lab = re.search(r"\((3\.\d+)\)", t[m.end():])
+    if lab is None:
+        raise ValueError("no equation label after: " + phrase)
+    return "(" + lab.group(1) + ")"
+
+
 def af24_delta_definitions(text):
     t = norm(text)
     return {
@@ -136,7 +170,8 @@ def run_checks(ph18_text, af24_text, gate_sha):
     anchor = unit1_anchor()
     w2 = rows["spinor"]["c1"] == anchor["c1"] and rows["spinor"]["c2"] == anchor["c2"]
     af = af24_delta0_pair(af24_text)
-    w3 = af["c1"] == rows["vector"]["c1"] and af["c2"] == rows["vector"]["c2"]
+    label = af24_eq_label_after(af24_text, AF24_VECTOR_PHRASE)
+    w3 = af["c1"] == rows["vector"]["c1"] and af["c2"] == rows["vector"]["c2"] and label == AF24_VECTOR_LABEL
     defs = af24_delta_definitions(af24_text)
     w4 = w1 and all(defs.values()) and loc["yang_mills_form"]
     return {
@@ -144,7 +179,7 @@ def run_checks(ph18_text, af24_text, gate_sha):
         "W2": {"status": "PASS" if w2 else "FAIL",
                "ph18_spinor_row": {"c1": str(rows["spinor"]["c1"]), "c2": str(rows["spinor"]["c2"])},
                "unit1_spinor_anchor": {"c1": str(anchor["c1"]), "c2": str(anchor["c2"])}},
-        "W3": {"status": "PASS" if w3 else "FAIL",
+        "W3": {"status": "PASS" if w3 else "FAIL", "af24_eq_label": label,
                "af24_delta0_pair": {"c1": str(af["c1"]), "c2": str(af["c2"])},
                "ph18_vector_row": {"c1": str(rows["vector"]["c1"]), "c2": str(rows["vector"]["c2"])}},
         "W4": {"status": "PASS" if w4 else "FAIL", "af24_delta_definitions": defs,
@@ -163,6 +198,11 @@ def build_declaration():
     if sha256_file(AF24_TEXT) != AF24_TEXT_SHA:
         raise ValueError("AF24 stored text hash mismatch")
     gate_sha = sha256_file(GATE)
+    with open(GATE, encoding="utf-8") as fh:
+        gate_obj = strict_loads(fh.read())
+    problems = gate_problems(gate_obj)
+    if problems:
+        raise ValueError("gate binding failed: " + "; ".join(problems))
     checks = run_checks(ph18, af24, gate_sha)
     rows = parse_ph18_rows(ph18)
     w = {
@@ -177,7 +217,7 @@ def build_declaration():
         "threshold_class": "heavy: m >= mu_IR = 1 GeV, integrated out under S1",
         "eh_c1_per_nc_q4_alpha2_over_m4": "%d/%d" % (rows["vector"]["c1"].numerator, rows["vector"]["c1"].denominator),
         "eh_c2_per_nc_q4_alpha2_over_m4": "%d/%d" % (rows["vector"]["c2"].numerator, rows["vector"]["c2"].denominator),
-        "eh_source": "PH18 eq. (30) and Table 1 vector row (unitary-gauge diagrammatic); AF24 eq. (3.33) at delta_1 = delta_2 = 0",
+        "eh_source": "PH18 eq. (30) and Table 1 vector row (unitary-gauge diagrammatic); AF24 eq. %s at delta_1 = delta_2 = 0" % AF24_VECTOR_LABEL,
         "eh_status": "SOURCED",
         "eh_numeric_at_declared_mass": w_numeric_c1_c2_per_gev4(),
         "rff_dh_coefficients": "OPEN: no spin-1 mixed photon-graviton source found (see W5 search log)",
@@ -210,8 +250,112 @@ def build_declaration():
     return decl
 
 
+def strict_loads(text):
+    """RFC-8259 loader: NaN, Infinity and -Infinity are rejected."""
+    def bad(c):
+        raise ValueError("non-RFC-8259 constant: " + c)
+    return json.loads(text, parse_constant=bad)
+
+
+def gate_problems(gate):
+    """Binding checks between the frozen gate and the stored PH18 record. Empty means consistent."""
+    problems = []
+    sources = gate.get("sources") or []
+    if not sources or sources[0].get("pdf_sha256") != PH18_PDF_SHA:
+        problems.append("gate PH18 pdf_sha256 does not match the recorded PDF hash")
+    ids = [t.get("id") for t in gate.get("tasks", [])]
+    if ids != GATE_TASK_IDS:
+        problems.append("gate task ids are %r, expected %r" % (ids, GATE_TASK_IDS))
+    return problems
+
+
+def verify_declaration_bytes(text):
+    """Problems with a declaration text. Empty means it is exactly what a fresh build from the stored sources gives."""
+    try:
+        strict_loads(text)
+    except ValueError as exc:
+        return ["not strict RFC-8259: %s" % exc]
+    fresh = dumps_strict(build_declaration())
+    return [] if text == fresh else ["bytes differ from a fresh build from the stored sources"]
+
+
 def dumps_strict(obj):
     return json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=True, allow_nan=False) + "\n"
+
+
+def manifest_problems(text, base=HERE):
+    """Re-hash every manifest entry from the bytes on disk. An empty list means every record matches."""
+    try:
+        obj = strict_loads(text)
+    except ValueError as exc:
+        return ["manifest is not strict RFC-8259 JSON: %s" % exc]
+    if not isinstance(obj, dict) or obj.get("schema") != MANIFEST_SCHEMA:
+        return ["manifest schema is not " + MANIFEST_SCHEMA]
+    entries = obj.get("files")
+    if not isinstance(entries, list):
+        return ["manifest has no files list"]
+    problems = []
+    names = [e.get("file") if isinstance(e, dict) else None for e in entries]
+    if names != MANIFEST_FILES:
+        problems.append("manifest file list differs from MANIFEST_FILES")
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("file"), str):
+            problems.append("malformed manifest entry")
+            continue
+        with open(os.path.join(base, entry["file"]), "rb") as fh:
+            data = fh.read()
+        if entry.get("bytes") != len(data):
+            problems.append("byte count differs: " + entry["file"])
+        if entry.get("sha256") != hashlib.sha256(data).hexdigest():
+            problems.append("sha256 differs: " + entry["file"])
+    return problems
+
+
+def unit1_convention_problems(obj):
+    """Tripwire for two conventions downstream consumers must not mix (board #477, point 3).
+
+    Unit 1 must keep naming the BDS08 sign convention for its DH basis, and the non-reduced
+    M_Pl it declares. The reduced Planck mass is a different quantity and is not accepted here.
+    """
+    dh = obj.get("dh_spinor_basis") if isinstance(obj, dict) else None
+    norm = obj.get("normalization") if isinstance(obj, dict) else None
+    sign = dh.get("sign_convention") if isinstance(dh, dict) else None
+    mpl = norm.get("M_Pl_GeV_non_reduced") if isinstance(norm, dict) else None
+    problems = []
+    if not isinstance(sign, str) or "BDS08" not in sign:
+        problems.append("Unit 1 DH sign convention is missing or does not name BDS08")
+    if mpl != UNIT1_MPL_NON_REDUCED:
+        problems.append("Unit 1 M_Pl_GeV_non_reduced is not " + UNIT1_MPL_NON_REDUCED)
+    return problems
+
+
+def curvature_key_problems(obj):
+    """Tripwire: Unit 3 declares no curvature-coupled coefficient, so no DH sign convention enters it."""
+    bad = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if CURVATURE_KEY.search(key):
+                    bad.append(key)
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(obj)
+    return ["curvature-coupled key declared: " + key for key in bad]
+
+
+def write_file_manifest():
+    """sha256 and byte count of every new file in this unit, so each file has a record (W6)."""
+    entries = []
+    for rel in MANIFEST_FILES:
+        with open(os.path.join(HERE, rel), "rb") as fh:
+            data = fh.read()
+        entries.append({"file": rel, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+    with open(MANIFEST, "w", encoding="utf-8") as fh:
+        fh.write(dumps_strict({"schema": MANIFEST_SCHEMA, "files": entries}))
 
 
 def main():
@@ -223,6 +367,7 @@ def main():
     rec = {"schema": "wave25-A-sha256/1", "file": "w_sector_v1.json", "bytes": len(text.encode("utf-8")), "sha256": digest}
     with open(OUT_SHA, "w", encoding="utf-8") as fh:
         fh.write(dumps_strict(rec))
+    write_file_manifest()
     print("W1", decl["tasks"]["W1"]["status"], "| W2", decl["tasks"]["W2"]["status"],
           "| W3", decl["tasks"]["W3"]["status"], "| W4", decl["tasks"]["W4"]["status"], "| W5", decl["tasks"]["W5"]["status"])
     print("W_EH", decl["verdict"]["W_EH"], "| W_RFF", decl["verdict"]["W_RFF"])

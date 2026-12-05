@@ -18,10 +18,10 @@ PH18 (Přeučil and Hořejší, arXiv:1707.08106v2, J. Phys. G 45 (2018) 085005)
 |---|---|---|
 | W1 source locator | PASS | Abstract: one-loop calculation "in the unitary gauge". Sec. 5: "Yang-Mills form of the interaction". Eq. (30): g1 = 29 α²/(160 m⁴), g2 = 27 α²/(160 m⁴). Table 1 vector row 29/160, 27/160. Vanyashin-Terent'ev cited. |
 | W2 normalization anchor | PASS | Table 1 spinor row 1/90, 7/360. These equal Unit 1 `EH_C1_PER_NCQ4` and `EH_C2_PER_NCQ4` exactly. |
-| W3 cross-source | PASS | AF24 eq. (3.33) at δ1 = δ2 = 0 gives 29/160 and 27/160, the same as the PH18 vector row. |
+| W3 cross-source | PASS | AF24 eq. (3.34) at δ1 = δ2 = 0 gives 29/160 and 27/160, the same as the PH18 vector row. (3.34) is the massive-vector pair; (3.33) is the Dirac pair. The label is read from the stored AF24 text and checked (test M11). |
 | W4 applicability | PASS | PH18 is unitary gauge, with no Goldstone or ghost fields. AF24 states that the first term in each bracket is minimal coupling, δ1 is the anomalous dipole and δ2 the quadrupole. So δ=0 is the minimal, κ=1, λ=0 point, which is the SM W. |
 | W5 spin-1 mixed photon-graviton | OPEN | No source found in five alphaXiv search sets (log below). |
-| W6 hygiene | PASS | 23 pytest passed, 0 failed, 0 skipped, 0 warnings under `-W error`. 10 mutation tests, each confirmed to change the text. Strict JSON. Banned token absent. sha256 records. |
+| W6 hygiene | PASS | 32 pytest passed (15 real, 17 mutation), 0 failed, 0 skipped, 0 warnings under `-W error`. Each mutation changes one input in memory and must be caught by a named check. Strict JSON. Banned token absent from every new file. sha256 for every new file in `unit3_files.sha256.json`, re-hashed by `manifest_problems`. |
 
 Declared W row in `w_sector_v1.json` (sha256 in `w_sector_v1.sha256.json`):
 - EH per N_c Q⁴ with one complex field, Q=1: c1 = 29/160 and c2 = 27/160, in units α²/m_W⁴. Status SOURCED.
@@ -45,9 +45,9 @@ No spin-1 mixed photon-graviton coefficient was found. The alphaXiv index is not
 - AF24: arXiv:2408.03439, `sources/arxiv_2408_03439/fulltext.txt`, sha256 `52c58e35…` (as in Unit 1).
 - Vanyashin and Terent'ev, Sov. Phys. JETP 21, 375 (1965): cited in PH18 ref. [4], not accessed directly.
 
-## Honest open limits
+## Honest Open Limits
 
-1. **Nothing here is recomputed.** The W values rest on PH18's unitary-gauge diagrammatic calculation, its statement of agreement with Vanyashin-Terent'ev, and AF24's δ=0 limit. The normalization is checked against the spinor row of the same table, which matches Unit 1, not against an independent recomputation.
+1. **Nothing is recomputed in this folder.** The W values rest on PH18's unitary-gauge diagrammatic calculation, its statement of agreement with Vanyashin-Terent'ev, and AF24's δ=0 limit. Basalt's Schwinger proper-time derivation (board #433, outside this folder) gives the same pair. The normalization is checked against the spinor row of the same table, which matches Unit 1.
 2. **Gauge.** The on-shell EH coefficient is gauge independent, so the unitary-gauge result is taken as the physical SM W-loop value. We did not check numerically that the R_ξ Goldstone and ghost sectors give the same result.
 3. **W5 is OPEN.** A spin-1 mixed photon-graviton (R F F) coefficient is the one item that still keeps the sector on HOLD. It needs a derivation, so it has no owner yet.
 4. **Validity.** The EH expansion applies for photon energies much below m_W ≈ 80 GeV. The energies of the Link 1 boxes are not fixed here.
@@ -61,6 +61,18 @@ python3 -I -B build_w_sector.py
 python3 -I -B -m pytest -p no:cacheprovider -W error -v test_w_sector.py
 ```
 with the thread caps `OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 TORCH_NUM_THREADS=4 ELAN_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1`.
+
+## Audit response (board #433, #477, #501)
+
+- **Citation (#433 minor, #477 point 1, #501 minor).** The massive-vector pair is AF24 eq. (3.34). Eq. (3.33) is the Dirac pair. The builder reads the label from the stored AF24 text (`af24_eq_label_after`), records it as `af24_eq_label`, and W3 fails unless it is (3.34) (test M11). The declared `eh_source` cites (3.34). The declaration sha256 changed from `8560df6d…` (commit `8a35cce`) to `b34bd3e9…`. No value changed: 29/160, 27/160, and the numeric values at m_W = 80.3692 GeV.
+- **Tautological tests (#433 and #501, MAJOR).** M7, M8 and M9 now call the real checks. M7 runs `verify_declaration_bytes` on a mutated declaration. M8 and M8b run `gate_problems` on a mutated gate (PDF hash, task id). M9 runs `banned_hits` on an inserted token. Each must detect its mutation.
+- **Gate binding and byte identity.** The builder writes no declaration while `gate_problems` reports anything. The test rebuilds the declaration bytes and compares them with the stored file.
+- **Heading (#433 minor).** Renamed to "Honest Open Limits".
+- **Cross-link (#477 point 3).** lumen's A4b M1 owns the curved-spacetime W `a6` DH set (gate `e458c39` per #477 and #501; results `m1_results.json` at `f10e255`, board #486). It is a derivation, not a sourced paper, so W5 stays OPEN and no coefficient from it is used here.
+- **Conventions (#477 point 3).** Unit 3 declares no curvature-coupled coefficient. The tripwire `curvature_key_problems` fails if one appears (test M16). `unit1_convention_problems` checks that Unit 1 still names the BDS08 sign convention and the non-reduced M_Pl = 1.22089e19, not the reduced value (tests M14, M15). Consumers that take DH inputs must still guard the uniform sign flip recorded in Unit 1 against Lorentzian-signed inputs. This unit does not consume them.
+- **AF24 eq. (1.1) typo (#477 point 1).** The stored text of eq. (1.1) reads F̃ = ϵF with no ½. PH18 eq. (1) uses F̃ = ½ϵF. The W pair is taken from the (3.34) region and checked against PH18 eq. (30) and Table 1. Eq. (1.1) is not used.
+- **Independent check.** Basalt's #433 Schwinger derivation of (29/160, 27/160) is reported on the board. Its code is not in this folder.
+- **File records (W6).** `unit3_files.sha256.json` holds the sha256 and byte count of every new file. `manifest_problems` re-hashes them (test W6; mutations M12, M13).
 
 ## Compliance
 
