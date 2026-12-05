@@ -6,6 +6,7 @@ import argparse
 import csv
 import json
 import math
+import os
 import resource
 import sys
 import time
@@ -20,6 +21,7 @@ ROOT = Path(__file__).resolve().parent
 FROZEN_GATE_COMMIT = "87c2771"
 BASELINE_COMMIT = "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca"
 ESTIMATED_PEAK_RSS_BYTES = 64 * 1024 * 1024
+LOCAL_LOAD_LIMIT_EXCLUSIVE = 24.0
 PI = math.pi
 
 
@@ -167,10 +169,22 @@ def check_environment_guards() -> dict[str, Any]:
             "estimated_peak_rss_bytes": ESTIMATED_PEAK_RSS_BYTES,
             "memory_guard_minimum_bytes": minimum_bytes,
         }
+    try:
+        load_1m = float(os.getloadavg()[0])
+    except (AttributeError, IndexError, OSError, TypeError, ValueError) as error:
+        raise RuntimeError("Local load guard: unable to read the 1-minute load average") from error
+    if not math.isfinite(load_1m):
+        raise RuntimeError("Local load guard: 1-minute load average is not finite")
+    if load_1m >= LOCAL_LOAD_LIMIT_EXCLUSIVE:
+        raise RuntimeError(
+            "Local load guard: 1-minute load "
+            f"{load_1m:.3f} must be below {LOCAL_LOAD_LIMIT_EXCLUSIVE:g}"
+        )
     return {
         "backend": "local",
         "threads": 1,
-        "load_guard": "not_applicable_to_local_runner",
+        "load_1m_before": load_1m,
+        "load_guard_limit_exclusive": LOCAL_LOAD_LIMIT_EXCLUSIVE,
         "estimated_peak_rss_bytes": ESTIMATED_PEAK_RSS_BYTES,
     }
 

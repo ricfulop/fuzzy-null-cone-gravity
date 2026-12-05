@@ -8,11 +8,13 @@ from pathlib import Path
 
 import pytest
 
+import reproduce
 from gate_contract import DEFAULT_GATE, load_frozen_gate, parse_strict_json
 from reproduce import (
     abundance_response,
     build_handoff,
     check_fixed_configuration,
+    check_environment_guards,
     finite_difference_response,
     omega_axion,
     omega_dm,
@@ -23,6 +25,35 @@ from verdict import classify_point
 
 
 ROOT = Path(__file__).parent
+
+
+def _mock_local_platform(monkeypatch, load_reader):
+    monkeypatch.setattr(reproduce, "sys", types.SimpleNamespace(platform="darwin"))
+    monkeypatch.setattr(reproduce, "os", types.SimpleNamespace(getloadavg=load_reader))
+
+
+def test_local_load_guard_accepts_and_records_load_below_limit(monkeypatch):
+    _mock_local_platform(monkeypatch, lambda: (23.999, 20.0, 18.0))
+    result = check_environment_guards()
+    assert result["backend"] == "local"
+    assert result["load_1m_before"] == 23.999
+    assert result["load_guard_limit_exclusive"] == 24.0
+
+
+@pytest.mark.parametrize("load_1m", [24.0, 24.001, math.inf, math.nan])
+def test_local_load_guard_rejects_limit_contacts_and_nonfinite_values(monkeypatch, load_1m):
+    _mock_local_platform(monkeypatch, lambda: (load_1m, 20.0, 18.0))
+    with pytest.raises(RuntimeError, match="Local load guard"):
+        check_environment_guards()
+
+
+def test_local_load_guard_fails_closed_when_load_average_is_unavailable(monkeypatch):
+    def unavailable():
+        raise OSError("fixture: load average unavailable")
+
+    _mock_local_platform(monkeypatch, unavailable)
+    with pytest.raises(RuntimeError, match="unable to read the 1-minute load average"):
+        check_environment_guards()
 
 
 def test_abundance_solutions_reproduce_frozen_dark_matter_target():
