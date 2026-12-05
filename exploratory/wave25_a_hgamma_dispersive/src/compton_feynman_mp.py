@@ -4,8 +4,10 @@ The float engine is the single source: this module reads its text, checks its sh
 the declared mechanical substitutions SUBS (complex -> mpmath objects, math -> mpmath, linalg.solve -> mpmath LU),
 and executes the result in its own namespace. No physics is retyped. Set mp.mp.dps before calling amplitude().
 Constants left as Python literals are exact in binary (1j, 0.5, 2.0, 6.0, the 0/1/-1 metric), so mpmath promotes them
-without loss. Status (D42): reproduces s^2/(-t) to all 30 digits at (E, theta) = (0.7, 1.2), but one amplitude costs
-about 485 s at dps 30 (object einsum against the dense nil tensor); the G0b scan needs a faster nil product first.
+without loss. Status: D42 reproduced s^2/(-t) to all 30 digits at (E, theta) = (0.7, 1.2) in about 485 s (object einsum
+against the dense nil tensor); D44 replaces the nil products in this path only by sparse disjoint-pair sums (make_fast),
+giving the same 30 digits in about 10 s, and at 60 digits the -1 -> +1 flip beta split matches |A1| = 2t^2 and
+A2/A1 = 2(s^2+u^2)/t to 1e-60 (3 beta values in about 46 s).
 """
 from __future__ import annotations
 
@@ -27,7 +29,58 @@ SUBS = [
     ("return -VA @ np.linalg.solve(K, VBv)", "return -sum(VA[i] * x for i, x in enumerate(mp.lu_solve(mp.matrix(K.tolist()), mp.matrix(VBv.tolist()))))"),
     ("return complex(T.amp4(list(species), hels, l, lt))", "return T.amp4(list(species), hels, l, lt)"),
     ("    mp.mp.dps = 30\n", ""),
+    ('np.einsum("i,j,ijk->k", ', "nilmul("),
 ]
+
+
+def _pairs(nc):
+    return [(i, j) for i in range(nc) for j in range(nc) if i & j == 0 and (i | j) < nc]
+
+
+def make_fast(mod):
+    """Sparse nil products for the mp path: out[.., i|j] += a[.., i] * b[.., j] over disjoint (i, j), skipping zero slices."""
+    np_ = mod.np
+
+    def nz(arr):
+        return [i for i in range(arr.shape[-1]) if any(x != 0 for x in arr[..., i].ravel())]
+
+    def nilmul(a, b, _S=None):
+        nc = mod.NC
+        out = np_.zeros(nc, dtype=object)
+        ia, ib = nz(a), nz(b)
+        for i in ia:
+            for j in ib:
+                if i & j == 0:
+                    out[i | j] = out[i | j] + a[i] * b[j]
+        return out
+
+    def nm(spec, *arrs):
+        if len(arrs) == 1:
+            return np_.einsum(spec, *arrs)
+        lhs, rhs = spec.split("->")
+        ins = lhs.split(",")
+        out, cur = arrs[0], ins[0]
+        for idx, b in zip(ins[1:], arrs[1:]):
+            keep = "".join(dict.fromkeys(cur + idx))
+            nc = mod.NC
+            res = None
+            ia, ib = nz(out), nz(b)
+            for i in ia:
+                for j in ib:
+                    if i & j:
+                        continue
+                    term = np_.einsum(f"{cur},{idx}->{keep}", out[..., i], b[..., j])
+                    if res is None:
+                        res = np_.zeros(term.shape + (nc,), dtype=object)
+                    res[..., i | j] = res[..., i | j] + term
+            if res is None:
+                shape = np_.einsum(f"{cur},{idx}->{keep}", out[..., 0], b[..., 0]).shape
+                res = np_.zeros(shape + (nc,), dtype=object)
+            out, cur = res, keep
+        return np_.einsum(f"{cur}Z->{rhs}Z", out)
+
+    mod.nilmul, mod.nm = nilmul, nm
+    return mod
 
 
 def source_sha():
@@ -45,5 +98,6 @@ def build():
     mod = types.ModuleType("compton_feynman_mp_engine")
     mod.__file__ = SRC
     sys.path.insert(0, HERE)
+    mod.__dict__["nilmul"] = None  # bound by make_fast before any call
     exec(compile(text, SRC + " [mp]", "exec"), mod.__dict__)
-    return mod, text
+    return make_fast(mod), text
