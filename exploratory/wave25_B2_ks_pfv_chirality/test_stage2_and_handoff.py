@@ -252,9 +252,9 @@ def test_lean_status_clean_and_all_mutations_rejected() -> None:
     assert status["warnings"] == 0
     assert status["sorry_count"] == 0
     assert status["native_decide_count"] == 0
-    assert status["theorem_count"] == 24
+    assert status["theorem_count"] == 25
     assert status["axioms_within_allowed"] is True
-    assert status["mutations_tested"] >= 15
+    assert status["mutations_tested"] >= 16
     assert status["mutations_rejected"] == status["mutations_tested"]
 
 
@@ -557,12 +557,15 @@ def test_b1b_surface_type_and_o7_template_dispatch_guards(tmp_path: Path) -> Non
     assert set(r_p2["short_range_gravity_intake"].keys()) == {"model"}
     assert set(r_f0["short_range_gravity_intake"].keys()) == {"model"}
 
-    # P2 mark (Case I, s_is_o7=True): ONLY dP0 quiver rows, SU(7)xSO(3) PASS with +121/4
+    # P2 mark (Case I, s_is_o7=True): ONLY dP0 quiver rows, SU(7)xSO(3) PASS with exact
+    # 1706.06128 Eq. (3.40) SO(8)-on-S replacement: L_bulk = 40 - 3/4 = 157/4 -> 157/4 - 7 - 11/4 = 59/2
     assert len(r_p2["quiver_rows"]) == 3
     assert all(q["S_type"] == "dP0" for q in r_p2["quiver_rows"])
     p2_su7 = next(q for q in r_p2["quiver_rows"] if q["quiver_model_id"] == "dP0_orient_SO3_SU7")
     assert p2_su7["grade"] == "PASS"
-    assert p2_su7["net_margin_after_local_quiver"] == "121/4"
+    assert p2_su7["case_I_replaced_so8_on_S_quotient"] == "3/4"
+    assert p2_su7["L_bulk_excluding_S_SO8"] == "157/4"
+    assert p2_su7["net_margin_after_local_quiver"] == "59/2"
     assert p2_su7["orientifold_template_status"] == "MATCHED_CASE_I_COMPACT_O7_WRAPS_S"
 
     # O7-disjoint F0 mark: ZERO dP0 rows; ONLY F0 row with O7+ margin strictly OPEN & mod-2 FAIL

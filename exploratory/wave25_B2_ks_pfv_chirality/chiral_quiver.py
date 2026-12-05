@@ -768,6 +768,8 @@ def evaluate_polytope_pfv_against_quivers(
             and (marked_s_is_o7 is None)
         )
         ref_case_i_margin: str | None = None
+        case_i_so8_replaced: str | None = None
+        l_bulk_excl_s: str | None = None
 
         if o7_template_mismatch:
             # @voxel #1045: local O7+ charge completion is out of scope for O7-disjoint marks
@@ -798,15 +800,24 @@ def evaluate_polytope_pfv_against_quivers(
             template_status = "UNAPPLICABLE_OR_FLAVOR_D7_OPEN"
         else:
             dq = Fraction(dq_str)
-            net_margin = margin - dq
             if qm["orientifold_type"] == "exchange":
                 # Budget L=(2+h11+h21)/2 assumes h11_minus=0; exchange orientifold L requires B1 involution!
+                net_margin = margin - dq
                 checks["tadpole_margin_nonnegative"] = "OPEN"
                 template_status = "OPEN_EXCHANGE_INVOLUTION_REQUIRED"
             elif marked_s is not None and requires_case_i_s_is_o7 and marked_s_is_o7 is True:
+                # Per arXiv:1706.06128v3 Sec. 3.3 Eq. (3.40), when s_is_o7=True the SO(8) stack on S=P^2
+                # (chi(P^2)/4 = 3/4 in L_budget) is replaced by the local fractional-D3 quiver + O7+ on S.
+                # Deduct 3/4 so L_bulk = L_budget - 3/4 is never double-counted against deltaQ_local_quotient.
+                so8_on_s = Fraction(3, 4)
+                l_bulk = l_bud - so8_on_s
+                net_margin = l_bulk - q_pfv - dq
+                case_i_so8_replaced = str(so8_on_s)
+                l_bulk_excl_s = str(l_bulk)
                 checks["tadpole_margin_nonnegative"] = (net_margin >= 0)
                 template_status = "MATCHED_CASE_I_COMPACT_O7_WRAPS_S"
             else:
+                net_margin = margin - dq
                 checks["tadpole_margin_nonnegative"] = (net_margin >= 0)
                 template_status = (
                     "MATCHED_LOCAL_O7_ON_S"
@@ -838,6 +849,9 @@ def evaluate_polytope_pfv_against_quivers(
             row["marked_o7_hits_S"] = marked_o7_hits_s
             row["marked_s_is_o7"] = marked_s_is_o7
             row["orientifold_template_status"] = template_status
+            if case_i_so8_replaced is not None:
+                row["case_I_replaced_so8_on_S_quotient"] = case_i_so8_replaced
+                row["L_bulk_excluding_S_SO8"] = l_bulk_excl_s
             if ref_case_i_margin is not None:
                 row["reference_case_I_margin_if_s_is_o7"] = ref_case_i_margin
             if b1_mark_key is not None:

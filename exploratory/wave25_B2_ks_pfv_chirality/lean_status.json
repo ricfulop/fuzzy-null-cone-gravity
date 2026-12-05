@@ -1,14 +1,15 @@
 {
   "lean_version": "4.36.0",
   "file": "B2Certify.lean",
-  "sha256": "44ebaf7042faa844fa37d3121937d3322883a3dfc293596c58c0acb79ccc22f4",
+  "sha256": "acc445a1698fb725c0403a7d7d3eb1e77c7571570a85334a6daf6e79f66fe11a",
   "pure_init_only": true,
   "returncode": 0,
   "warnings": 0,
   "sorry_count": 0,
   "native_decide_count": 0,
-  "theorem_count": 24,
+  "theorem_count": 25,
   "theorems": [
+    "Wave25B2.case_i_ks74_4_04_and_05_s_is_o7_tadpole_certificate",
     "Wave25B2.dP0_exch_trinification_and_LR",
     "Wave25B2.dP0_mukai_cyclic_three",
     "Wave25B2.dP0_orient_SO_anomaly_cancel",
@@ -40,8 +41,8 @@
     "propext"
   ],
   "axioms_within_allowed": true,
-  "mutations_tested": 15,
-  "mutations_rejected": 15,
+  "mutations_tested": 16,
+  "mutations_rejected": 16,
   "mutation_details": [
     {
       "mutation_id": "mut1_mukai_fi_allow_dP2",
@@ -115,6 +116,11 @@
     },
     {
       "mutation_id": "mut15_h58_evenM_margin_wrong",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "mut16_case_i_so8_replacement_wrong",
       "returncode": 1,
       "rejected": true
     }
