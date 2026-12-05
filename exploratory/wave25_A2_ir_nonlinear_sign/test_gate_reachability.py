@@ -134,7 +134,7 @@ def test_verdict_reachability_all_classes() -> None:
         },
         {
             "best_abs_g0_ir_scalar": 150.0,
-            "best_abs_g0_ir_mhv": 220.0,
+            "best_abs_g0_ir_mhv": 1.0,  # uncertified estimate MUST NOT exclude reverse_T6
             "best_abs_g0_dd_strip": 120.0,
             "best_abs_g0_nonlinear_sdp": 190.0,
             "t6_positive_retained": True,
@@ -144,6 +144,8 @@ def test_verdict_reachability_all_classes() -> None:
         gate,
     )
     assert res_partial["overall_verdict"] == "SIGN_ESCAPE_PARTIAL"
+    assert res_partial["control_exclusions"]["reverse_T6"] is False
+    assert res_partial["best_overall_abs_g0"] == 120.0
 
     # 5. SIGN_ESCAPE_FAIL
     res_fail = compute_verdict(

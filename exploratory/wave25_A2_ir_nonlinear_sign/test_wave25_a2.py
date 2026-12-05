@@ -155,20 +155,34 @@ def test_every_handoff_field_tamper_detected() -> None:
 def test_input_mutation_changes_physics_outputs() -> None:
     """Mutating a key physics input must measurably change M2/M3/M4 outputs."""
     from dd_strip import evaluate_dd_strip
+    from ir_stripped import optimize_mhv_graviton_stripped
     from nonlinear_sdp import _build_ir_safe_row_and_dispersion, evaluate_pair
 
-    # M3 mutation: doubling Y0 changes the DD-strip graviton bound
+    # M2 mutation: shrinking q_max raises optimal a0
+    m2_a = optimize_mhv_graviton_stripped(q_max=0.75, degree=6, edge_power=3, eliminate_g2=False)
+    m2_b = optimize_mhv_graviton_stripped(q_max=0.55, degree=6, edge_power=3, eliminate_g2=False)
+    assert m2_a["success"] and m2_b["success"]
+    assert m2_b["a0_optimal"] - m2_a["a0_optimal"] > 10.0
+
+    # M3 mutation: shifting Y0 changes the DD-strip graviton bound
     b1 = evaluate_dd_strip(Y0_Lambda=65.0, m_spectral_max=41)
     b2 = evaluate_dd_strip(Y0_Lambda=55.0, m_spectral_max=41)
     assert abs(b1["bound_coeff_per_GN"] - b2["bound_coeff_per_GN"]) > 10.0
 
-    # M4 mutation: flipping Born sign flips asymmetry direction of g0_min vs g0_max
+    # M4 mutation: at sub-Planckian lambda=0.01, flipping Born sign shifts g0_min & g0_max
     d = _build_ir_safe_row_and_dispersion(J_max=4, N_x=10)
-    r_pos = evaluate_pair(d, 0.1, "nonlinear_with_born")
+    r_pos = evaluate_pair(d, 0.01, "nonlinear_with_born")
     d_neg = copy.deepcopy(d)
     d_neg["B_born"] = -d["B_born"]
-    r_neg = evaluate_pair(d_neg, 0.1, "nonlinear_with_born")
-    assert abs(r_pos["g0_min"] - r_neg["g0_min"]) > 1e-3
+    r_neg = evaluate_pair(d_neg, 0.01, "nonlinear_with_born")
+    assert r_pos["ok"] and r_neg["ok"]
+    assert abs(r_pos["g0_min"] - r_neg["g0_min"]) > 0.1
+    assert abs(r_pos["g0_max"] - r_neg["g0_max"]) > 0.1
+
+    # Super-Planckian lambda=0.1 must cleanly report infeasible with JSON null metrics
+    r_super = evaluate_pair(d, 0.1, "nonlinear_with_born")
+    assert r_super["ok"] is False
+    assert r_super["g0_min"] is None and r_super["g0_max"] is None
 
 
 def test_physics_headline_invariants() -> None:

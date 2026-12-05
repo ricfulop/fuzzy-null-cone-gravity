@@ -65,15 +65,16 @@ def compute_verdict(
     nonlinear_symmetry_broken = bool(reach_metrics.get("nonlinear_symmetry_broken", False))
     mhv_certified_valid = bool(reach_metrics.get("mhv_certified_valid", False))
 
+    # Only include certified/valid bounds in finite_candidates; never let an uncertified
+    # MHV 1-loop scaling estimate (mhv_certified_valid=False) claim control exclusions.
+    raw_candidates = [
+        best_abs_g0_ir_scalar,
+        best_abs_g0_ir_mhv if mhv_certified_valid else None,
+        best_abs_g0_dd_strip,
+        best_abs_g0_nonlinear_sdp,
+    ]
     finite_candidates = [
-        float(v)
-        for v in (
-            best_abs_g0_ir_scalar,
-            best_abs_g0_ir_mhv,
-            best_abs_g0_dd_strip,
-            best_abs_g0_nonlinear_sdp,
-        )
-        if v is not None and float(v) > 0.0
+        float(v) for v in raw_candidates if v is not None and float(v) > 0.0
     ]
     best_overall_abs_g0 = min(finite_candidates) if finite_candidates else float("inf")
 

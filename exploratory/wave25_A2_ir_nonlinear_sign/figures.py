@@ -144,7 +144,7 @@ def make_fig2_stripped_convergence_and_tail(results: dict[str, Any]) -> None:
     ax1.set_ylabel("Optimal a0 = psi'(0) (units M = 1)", fontsize=10, fontweight="bold")
     ax1.set_title("M2 Functional Convergence vs Degree", fontsize=10.8, fontweight="bold")
     ax1.grid(True, alpha=0.25)
-    ax1.legend(fontsize=8.2, loc="upper right")
+    ax1.legend(fontsize=8.2, loc="center right", frameon=True, framealpha=0.92)
 
     # Right: b^3 * H_psi(b) for best scalar functional showing analytic 1/b^3 positivity tail
     best_sc = min(
@@ -215,7 +215,9 @@ def make_fig3_nonlinear_unitarity_asymmetry(results: dict[str, Any]) -> None:
     ax2.set_xlabel("Coupling lambda = G * M_gap^2", fontsize=10, fontweight="bold")
     ax2.set_ylabel("Bound tightening factor vs linear box", fontsize=10, fontweight="bold")
     ax2.set_title("M4 Quantitative Tightening on Zero-Transfer Row", fontsize=10.8, fontweight="bold")
-    ax2.xaxis.set_major_formatter(FuncFormatter(_plain_log_formatter))
+    ax2.set_xticks(lams_sh)
+    ax2.set_xticklabels([f"{x:g}" for x in lams_sh])
+    ax2.minorticks_off()
     ax2.grid(True, which="major", alpha=0.25)
     ax2.legend(fontsize=8.2, loc="best")
 
