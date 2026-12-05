@@ -34,7 +34,171 @@ import a3f_tree_eft as u0_mod  # noqa: E402
 import a3f_sm_discontinuities as u1_mod  # noqa: E402
 import a3f_dispersive_bounds as u2_mod  # noqa: E402
 import lean_verify as u3_mod  # noqa: E402
-from verdict import grade_u4_packaging, reduce_verdict  # noqa: E402
+from verdict import (  # noqa: E402
+    grade_u0_tree_eft,
+    grade_u1_sm_discontinuities,
+    grade_u2_dispersive_bounds,
+    grade_u3_lean,
+    grade_u4_packaging,
+    reduce_verdict,
+)
+
+# D07 (@pumice #2936, @cipher #3312 m3, @helix #3281): code-pinned uniform all-spin tail certificates.
+# Empty because NO uniform all-spin tail certificate exists for A3f; any attempt to claim
+# uniform_all_spin_tail_certified = True fails closed unless an independently pinned certificate
+# passes SHA-256 verification and clears the k=55 -> 56 window-to-tail handoff (<= 3.077096e-6 at k=55).
+PINNED_UNIFORM_TAIL_CERTS: dict[str, str] = {}
+EXACT_K55_PURE_MIN_UB = 3.077096332965e-6
+
+
+def _require_strict_bool(val: object, name: str) -> bool:
+    if type(val) is not bool:
+        raise ValueError(f"Gate field {name!r} must be an exact bool, got {type(val).__name__}: {val!r}")
+    return val
+
+
+def _require_strict_int(val: object, name: str) -> int:
+    if type(val) is not int:
+        raise ValueError(f"Gate field {name!r} must be an exact int, got {type(val).__name__}: {val!r}")
+    return val
+
+
+def verify_uniform_tail_certificate(cert_rel: object) -> bool:
+    """Fail-closed verifier for any claimed uniform all-spin tail certificate (D07)."""
+    if type(cert_rel) is not str or cert_rel not in PINNED_UNIFORM_TAIL_CERTS:
+        raise ValueError(
+            "uniform_all_spin_tail_certified=True requires an independently code-pinned "
+            "uniform-tail certificate in PINNED_UNIFORM_TAIL_CERTS (D07 / @pumice #2936)."
+        )
+    cert_path = HERE / cert_rel
+    if not cert_path.is_file():
+        raise ValueError(f"Pinned uniform-tail certificate missing: {cert_rel}")
+    actual_sha = sha256_file(cert_path)
+    expected_sha = PINNED_UNIFORM_TAIL_CERTS[cert_rel]
+    if actual_sha != expected_sha:
+        raise ValueError(f"Uniform-tail certificate SHA mismatch: {actual_sha} != {expected_sha}")
+    cert = load_strict_json(cert_path)
+    if _require_strict_bool(cert.get("certified"), "uniform_tail_cert.certified") is not True:
+        raise ValueError("Uniform-tail certificate has certified != True")
+    lb_k55 = cert.get("lb_at_k55")
+    lb_k56 = cert.get("lb_at_k56")
+    if not (isinstance(lb_k55, (int, float)) and not isinstance(lb_k55, bool)):
+        raise ValueError("Uniform-tail certificate missing numeric lb_at_k55")
+    if not (isinstance(lb_k56, (int, float)) and not isinstance(lb_k56, bool)):
+        raise ValueError("Uniform-tail certificate missing numeric lb_at_k56")
+    if not (lb_k56 > 0 and lb_k55 <= EXACT_K55_PURE_MIN_UB):
+        raise ValueError(
+            f"Uniform-tail certificate fails k=55->56 handoff (#3281): lb_k55={lb_k55}, lb_k56={lb_k56}"
+        )
+    return True
+
+
+def recompute_and_verify_unit_grades(
+    u0: dict, u1: dict, u2: dict, u3: dict, u4_grade: str
+) -> dict[str, str]:
+    """Fail-closed D07 guard wrapper around frozen verdict.py (zero mutation to frozen verdict.py):
+    enforces exact bool/int types (closing @cipher m3), recomputes U0..U3 from raw measured fields,
+    refuses stored-vs-recomputed grade mismatches, requires distinct_J >= 50 (closing i6), and
+    forbids uniform_all_spin_tail_certified=True without a passing pinned tail cert (closing #2936/#3281).
+    """
+    # --- U0 ---
+    u0_qi = u0["exact_qi_feynman_checks"]
+    u0_mp = u0["mpmath_60digit_and_a3a_crosscheck"]
+    u0_eft = u0["eft_selection_rules"]
+    u0_recomp = grade_u0_tree_eft(
+        exact_qi_matches=_require_strict_bool(u0_qi["all_exact_qi"], "u0.all_exact_qi"),
+        mpmath_matches_within_tol=_require_strict_bool(u0_mp["within_1e_45"], "u0.within_1e_45"),
+        ward_identities_pass=_require_strict_bool(u0_qi["massive_dirac_check"]["ward_exact_zero"], "u0.ward_exact_zero"),
+        mutations_killed=_require_strict_int(u0_qi["mutations_killed"], "u0.mutations_killed"),
+        a3a_forward_crosscheck_ok=_require_strict_bool(u0_mp["a3a_forward_crosscheck_ok"], "u0.a3a_ok"),
+        selection_rules_proved=_require_strict_bool(u0_eft["selection_rules_proved"], "u0.selection_rules_proved"),
+    )
+    if u0.get("grade") != u0_recomp:
+        raise ValueError(f"U0 stored grade {u0.get('grade')!r} != recomputed {u0_recomp!r}")
+
+    # --- U1 ---
+    u1_qi = u1["exact_qi_ward_and_mutations"]
+    u1_num = u1["sixty_digit_quadrature_and_sm_benchmarks"]
+    u1_recomp = grade_u1_sm_discontinuities(
+        yukawa_ward_ok=_require_strict_bool(u1_qi["yukawa_ward_exact_zero"], "u1.yukawa_ward"),
+        yukawa_closed_form_ok=(
+            _require_strict_bool(u1_qi["yukawa_pointwise_all_one"], "u1.yukawa_pointwise")
+            and _require_strict_bool(u1_num["yukawa_quadrature_verification"]["within_1e_35"], "u1.yukawa_quad")
+        ),
+        yukawa_mutations_killed=_require_strict_int(u1_qi["yukawa_mutations_killed"], "u1.yukawa_muts"),
+        qed_ward_ok=(
+            _require_strict_bool(u1_qi["qed_graviton_ward_exact_zero"], "u1.qed_grav_ward")
+            and _require_strict_bool(u1_qi["qed_photon_ward_exact_zero"], "u1.qed_phot_ward")
+        ),
+        qed_closed_form_ok=(
+            _require_strict_bool(u1_qi["qed_pointwise_all_one"], "u1.qed_pointwise")
+            and _require_strict_bool(u1_num["qed_quadrature_verification"]["within_1e_35"], "u1.qed_quad")
+        ),
+        qed_mutations_killed=_require_strict_int(u1_qi["qed_mutations_killed"], "u1.qed_muts"),
+        ir_regulator_disclosed=isinstance(u1_num["qed_quadrature_verification"].get("ir_regulator_scheme"), str)
+        and bool(u1_num["qed_quadrature_verification"]["ir_regulator_scheme"].strip()),
+    )
+    if u1.get("grade") != u1_recomp:
+        raise ValueError(f"U1 stored grade {u1.get('grade')!r} != recomputed {u1_recomp!r}")
+
+    # --- U2 (strict bools + distinct_J >= 50 + mandatory pinned tail cert for True) ---
+    u2_id = u2["sum_rule_identities"]
+    u2_cert = u2["continuum_finite_spin_certification"]
+    u2_pure = u2_cert["pure_positive_alpha_7_10"]
+    u2_ortho = u2_cert["ortho_c1_free_alpha_3_10"]
+    u2_mut = u2_cert["overtight_mutation_control_ortho_alpha_4_10_k6_beta5"]
+    u2_bess = u2["bessel_large_j_and_m_ir"]
+    u2_sm = u2["sm_positive_control"]
+
+    tail_flag = _require_strict_bool(u2.get("uniform_all_spin_tail_certified"), "u2.uniform_all_spin_tail_certified")
+    if tail_flag is True:
+        verify_uniform_tail_certificate(u2.get("uniform_tail_certificate_rel"))
+
+    pure_pairs = _require_strict_int(u2_pure["channel_pairs_beta_k_count"], "u2.pure.channel_pairs")
+    ortho_pairs = _require_strict_int(u2_ortho["channel_pairs_beta_k_count"], "u2.ortho.channel_pairs")
+    pure_distinct_j = _require_strict_int(u2_pure["distinct_half_integer_spins_J_count"], "u2.pure.distinct_J")
+    ortho_distinct_j = _require_strict_int(u2_ortho["distinct_half_integer_spins_J_count"], "u2.ortho.distinct_J")
+    if min(pure_distinct_j, ortho_distinct_j) < 50:
+        raise ValueError(f"U2 distinct half-integer J count < 50: pure={pure_distinct_j}, ortho={ortho_distinct_j}")
+
+    all_fin_pos = (
+        _require_strict_bool(u2_pure["all_certified"], "u2.pure.all_certified")
+        and _require_strict_bool(u2_ortho["all_certified"], "u2.ortho.all_certified")
+        and _require_strict_bool(u2_mut["rejected_as_expected"], "u2.mut.rejected_as_expected")
+    )
+    mir_disclosed = isinstance(u2_bess.get("m_ir_sensitivity_table"), list) and len(u2_bess["m_ir_sensitivity_table"]) >= 4
+    u2_recomp = grade_u2_dispersive_bounds(
+        exact_pole_cancellation_ok=_require_strict_bool(u2_id["all_identities_exact"], "u2.all_identities_exact"),
+        finite_spins_certified_count=min(pure_pairs, ortho_pairs),
+        all_finite_spins_positive=all_fin_pos,
+        bessel_large_j_matched=_require_strict_bool(u2_bess["bessel_large_j_matched"], "u2.bessel_large_j_matched"),
+        sm_positive_control_inside_cone=_require_strict_bool(u2_sm["all_sm_positive_controls_inside_cone"], "u2.sm_inside"),
+        mir_dependence_disclosed=mir_disclosed,
+        uniform_all_spin_tail_certified=tail_flag,
+    )
+    if u2.get("grade") != u2_recomp:
+        raise ValueError(f"U2 stored grade {u2.get('grade')!r} != recomputed {u2_recomp!r}")
+
+    # --- U3 ---
+    u3_recomp = grade_u3_lean(
+        compiles_clean=_require_strict_bool(u3["compiles_clean"], "u3.compiles_clean"),
+        zero_warnings=(not _require_strict_bool(u3["has_warning"], "u3.has_warning")),
+        zero_sorry_and_forbidden=_require_strict_bool(u3["zero_sorry_and_forbidden"], "u3.zero_sorry"),
+        theorem_count=_require_strict_int(u3["theorem_count"], "u3.theorem_count"),
+        axioms_subset_allowed=_require_strict_bool(u3["axioms_subset_allowed"], "u3.axioms_subset_allowed"),
+        zero_classical_choice=_require_strict_bool(u3["zero_classical_choice"], "u3.zero_classical_choice"),
+        mutations_killed=_require_strict_int(u3["mutations_killed"], "u3.mutations_killed"),
+    )
+    if u3.get("grade") != u3_recomp:
+        raise ValueError(f"U3 stored grade {u3.get('grade')!r} != recomputed {u3_recomp!r}")
+
+    return {
+        "U0_tree_and_eft_selection_rules": u0_recomp,
+        "U1_sm_1loop_discontinuities": u1_recomp,
+        "U2_spinning_dispersive_bounds": u2_recomp,
+        "U3_lean4_formalization": u3_recomp,
+        "U4_packaging_figures_and_c5sm_handoff": u4_grade,
+    }
 
 
 def _reject_const(token: str) -> None:
@@ -136,13 +300,7 @@ def build_handoff_dict() -> dict[str, object]:
         security_hygiene_clean=bool(hyg["clean"]),
     )
 
-    grades = {
-        "U0_tree_and_eft_selection_rules": str(u0["grade"]),
-        "U1_sm_1loop_discontinuities": str(u1["grade"]),
-        "U2_spinning_dispersive_bounds": str(u2["grade"]),
-        "U3_lean4_formalization": str(u3["grade"]),
-        "U4_packaging_figures_and_c5sm_handoff": u4_grade,
-    }
+    grades = recompute_and_verify_unit_grades(u0, u1, u2, u3, u4_grade)
     verdict_obj = reduce_verdict(grades)
 
     pinned_files = [
@@ -152,6 +310,8 @@ def build_handoff_dict() -> dict[str, object]:
         "a3f_tree_eft.py",
         "a3f_sm_discontinuities.py",
         "a3f_dispersive_bounds.py",
+        "reproduce.py",
+        "report.md",
         "lean/A3fGravitonFermion.lean",
         "results/u0_tree_eft.json",
         "results/u1_sm_discontinuities.json",
@@ -164,6 +324,9 @@ def build_handoff_dict() -> dict[str, object]:
     ]
     artifact_sha256 = {rel: sha256_file(HERE / rel) for rel in pinned_files}
 
+    u2_pure = u2["continuum_finite_spin_certification"]["pure_positive_alpha_7_10"]
+    u2_ortho = u2["continuum_finite_spin_certification"]["ortho_c1_free_alpha_3_10"]
+
     return {
         "schema_version": "wave25-a3f-slot4-handoff-v1",
         "track_id": gate["track_id"],
@@ -171,6 +334,17 @@ def build_handoff_dict() -> dict[str, object]:
         "erratum60_slot": gate["erratum60_slot"],
         "conventions": gate["conventions"],
         "verdict": verdict_obj,
+        "cross_family_audit_provenance": {
+            "u2_audit_track": "X-A3f-U2",
+            "u2_auditor": "@cipher (opus)",
+            "u2_audit_commit": "554aea7e",
+            "u2_audit_verdict_sha256": "b9740f34f3266fda0f0939f11ca663d0cd6148a1eab466e8a6ebc605b96a4e4d",
+            "u2_audit_verdict": "AUDIT_CONFIRMED_WITH_NOTES",
+            "u2_audit_severity_counts": {"critical": 0, "major": 0, "minor": 3, "info": 6},
+            "u2_audited_base_commit": "c47d25b6",
+            "u2_audited_base_handoff_sha256": "e7a79c55fcb33914518348252e7a49463bd16406d54d541be308dd526269355f",
+            "co_reviews_closed_in_D07": ["@pumice #2936/#3209/#3233/#3290", "@cipher #3127/#3160/#3266/#3312/#3437", "@helix #3050/#3176/#3201/#3242/#3281"],
+        },
         "unit_highlights": {
             "U0_all_48_massless_and_16_crossed_exact_qi": u0["exact_qi_feynman_checks"]["all_exact_qi"],
             "U0_mutations_killed": u0["exact_qi_feynman_checks"]["mutations_killed"],
@@ -184,9 +358,14 @@ def build_handoff_dict() -> dict[str, object]:
                 + u1["exact_qi_ward_and_mutations"]["qed_mutations_killed"]
             ),
             "U2_b4_graviton_double_pole_zero": u2["sum_rule_identities"]["b4_graviton_double_pole_identically_zero"],
-            "U2_half_integer_spins_continuum_certified": u2["continuum_finite_spin_certification"]["pure_positive_alpha_7_10"]["total_half_integer_spins_certified"],
-            "U2_pure_positive_prefactor": u2["continuum_finite_spin_certification"]["pure_positive_alpha_7_10"]["upper_bound_prefactor"],
-            "U2_ortho_c1_free_prefactor": u2["continuum_finite_spin_certification"]["ortho_c1_free_alpha_3_10"]["upper_bound_prefactor"],
+            "U2_channel_pairs_beta_k_per_functional": u2_pure["channel_pairs_beta_k_count"],
+            "U2_total_functional_channel_certificates": u2_pure["channel_pairs_beta_k_count"] + u2_ortho["channel_pairs_beta_k_count"],
+            "U2_distinct_half_integer_spins_J": u2_pure["distinct_half_integer_spins_J_count"],
+            "U2_pure_positive_prefactor": u2_pure["upper_bound_prefactor"],
+            "U2_ortho_c1_free_prefactor": u2_ortho["upper_bound_prefactor"],
+            "U2_ortho_c2_coeff_exact": u2["sum_rule_identities"]["c2_moment_coeffs_exact"]["ortho_c2_coeff"],
+            "U2_exact_k55_x1_min_pure": u2_pure["exact_endpoint_k55_beta5_x1_minus_tail"],
+            "U2_exact_k55_x1_min_ortho": u2_ortho["exact_endpoint_k55_beta5_x1_minus_tail"],
             "U2_overtight_mutation_rejected": u2["continuum_finite_spin_certification"]["overtight_mutation_control_ortho_alpha_4_10_k6_beta5"]["rejected_as_expected"],
             "U2_sm_top_higgs_c0_times_MP2_sth3": u2["sm_positive_control"]["top_higgs_ir_finite"]["c0_total_times_MP2_sth3"],
             "U2_sm_all_inside_causal_cone": u2["sm_positive_control"]["all_sm_positive_controls_inside_cone"],
@@ -195,9 +374,10 @@ def build_handoff_dict() -> dict[str, object]:
             "U3_lean_mutations_killed": u3["mutations_killed"],
             "U3_lean_axioms_used": u3["axioms_used_union"],
         },
+        "explicit_premises": u2["explicit_premises"],
         "c5_sm_slot4_contract_summary": {
             "role": "graviton_fermion_boxes",
-            "status_proposal": "CERTIFIED_FINITE_WINDOW_CANDIDATE_UNAUDITED",
+            "status_proposal": "CERTIFIED_FINITE_WINDOW_U2_AUDITED_D07",
             "planck_convention": "reduced_M_P",
             "graviton_pole_coeff": 1,
             "m_ir_dependence_disclosed": True,

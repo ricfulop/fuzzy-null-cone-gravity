@@ -59,6 +59,11 @@ MUTATIONS: list[tuple[str, str, str]] = [
         "reduceVerdict measured = .A3F_CERTIFIED_FINITE_WINDOW ∧",
         "reduceVerdict measured = .A3F_CERTIFIED_DISPERSIVE ∧",
     ),
+    (
+        "mut7_wrong_ortho_c2_coeff",
+        "(-19) * 29 * 80640 * 1013760 := by",
+        "(-17) * 29 * 80640 * 1013760 := by",
+    ),
 ]
 
 

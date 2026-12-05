@@ -195,9 +195,9 @@ def make_fig2() -> None:
     ax1.text(1.7, 1.5e-12, "IR floor Delta_IR (m_IR/M = 1e-6)", fontsize=8.0, color="#6a3d9a", fontweight="bold")
 
     ax1.annotate(
-        "112 half-int spins certified\nvia 75-dps Ruffini-Horner iv\n(iv lb >= 2.55e-6 pure / 5.47e-7 c1-free,\nmax 39 boxes, zero grid gaps)",
-        xy=(56.5, 2.5e-6), xytext=(6.2, 6.0e-11),
-        fontsize=7.8, color="#1a1a1a",
+        "112 (beta,k) pairs/func (57 distinct J)\n75-dps Ruffini-Horner iv enclosure\n(lb >= 2.55e-6 pure / 5.47e-7 c1-free;\ntrue k=55 min 3.08e-6 / 4.24e-6)",
+        xy=(56.5, 2.5e-6), xytext=(4.8, 4.5e-11),
+        fontsize=7.6, color="#1a1a1a",
         bbox=dict(boxstyle="round,pad=0.32", facecolor="#eef6ff", edgecolor="#4c78a8", linewidth=0.9),
         arrowprops=dict(arrowstyle="->", color="#4c78a8", lw=1.0, connectionstyle="arc3,rad=-0.14"),
     )
@@ -226,10 +226,10 @@ def make_fig2() -> None:
 
     xp = np.arange(len(cats))
     ax2.plot(xp, ub_ortho, marker="s", color="#2e8b57", lw=2.0, markersize=6.5,
-             label="Causal UB: c1-free (400 * [ln(M/2m_IR) - 25/12])")
+             label="c1-free UB: 400 * L(m_IR/M)  [c0 - (19/15312) c2 M^4]")
     ax2.plot(xp, ub_pure, marker="o", color="#1f4e79", lw=2.0, markersize=6.5,
-             label="Causal UB: pure-pos ((1200/7) * [...])")
-    ax2.fill_between(xp, 1e-6, ub_pure, color="#d9ecff", alpha=0.45, label="Certified causal corridor (0 < c_{hpsi,0} <= UB)")
+             label="Pure-pos UB: (1200/7) * L(m_IR/M)  [c0 - (3/112) c1 M^2 + ...]")
+    ax2.fill_between(xp, 1e-6, ub_pure, color="#d9ecff", alpha=0.45, label="Certified causal corridor (forward 0 <= c0; smeared <= UB)")
 
     ax2.scatter([0, 1, 2], sm_qed, color="#d62728", marker="^", s=72, zorder=5,
                 label="SM e-gamma 1-loop positive control (U1)")
@@ -239,7 +239,7 @@ def make_fig2() -> None:
     ax2.set_yscale("log")
     ax2.set_xticks(xp)
     ax2.set_xticklabels(cats, fontsize=8.8)
-    ax2.set_ylabel("Dimensionless Coupling  c_{hpsi,0} * M_P^2 * M^6", fontweight="bold")
+    ax2.set_ylabel("Dimensionless Coupling / Smeared Bound  (* M_P^2 M^6)", fontweight="bold")
     ax2.set_title("(b) Causal Corridor vs SM Positive Controls (U1 -> U2)", fontweight="bold", pad=10)
     ax2.set_ylim(2e-5, 1.5e5)
     ax2.grid(True, which="both", linestyle=":", alpha=0.45)

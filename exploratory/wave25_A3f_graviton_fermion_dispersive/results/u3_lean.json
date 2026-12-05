@@ -40,7 +40,11 @@
       "propext"
     ],
     "A3fGravitonFermion.thm19_verdict_all_five_classes_reachable_and_erratum60_guard": [],
-    "A3fGravitonFermion.thm20_measured_a3f_verdict_is_certified_finite_window": []
+    "A3fGravitonFermion.thm20_measured_a3f_verdict_is_certified_finite_window": [],
+    "A3fGravitonFermion.thm21_c2_moment_coefficients_exact": [],
+    "A3fGravitonFermion.thm22_b4_symmetric_residue_criterion_int": [
+      "propext"
+    ]
   },
   "axioms_subset_allowed": true,
   "axioms_used_union": [
@@ -48,7 +52,7 @@
     "propext"
   ],
   "compiles_clean": true,
-  "elapsed_seconds": 24.437,
+  "elapsed_seconds": 20.763,
   "forbidden_hits": [],
   "grade": "VERIFIED_PASS",
   "has_warning": false,
@@ -78,11 +82,15 @@
     "mut6_wrong_measured_verdict": {
       "rejected_by_kernel": true,
       "returncode": 1
+    },
+    "mut7_wrong_ortho_c2_coeff": {
+      "rejected_by_kernel": true,
+      "returncode": 1
     }
   },
-  "mutations_killed": 6,
-  "mutations_total": 6,
-  "theorem_count": 20,
+  "mutations_killed": 7,
+  "mutations_total": 7,
+  "theorem_count": 22,
   "unit": "U3_lean4_formalization",
   "zero_classical_choice": true,
   "zero_sorry_and_forbidden": true

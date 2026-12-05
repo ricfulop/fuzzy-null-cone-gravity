@@ -18,6 +18,7 @@ for p_str in (str(HERE), str(LEAN_DIR)):
     if p_str not in sys.path:
         sys.path.insert(0, p_str)
 
+import pytest  # noqa: E402
 import lean_verify as u3_mod  # noqa: E402
 import reproduce as rep_mod  # noqa: E402
 from verdict import reduce_verdict  # noqa: E402
@@ -69,12 +70,12 @@ def test_u3_lean_serialized_and_live_compile():
     assert ser["compiles_clean"] is True
     assert ser["has_warning"] is False
     assert ser["zero_sorry_and_forbidden"] is True
-    assert ser["theorem_count"] == 20
+    assert ser["theorem_count"] == 22
     assert ser["theorem_count"] >= 18
     assert ser["axioms_subset_allowed"] is True
     assert ser["zero_classical_choice"] is True
     assert "Classical.choice" not in ser["axioms_used_union"]
-    assert ser["mutations_killed"] == 6
+    assert ser["mutations_killed"] == 7
     assert ser["mutations_killed"] == ser["mutations_total"]
 
     proc = u3_mod.run_lean(LEAN_DIR / "A3fGravitonFermion.lean")
@@ -82,7 +83,7 @@ def test_u3_lean_serialized_and_live_compile():
     assert "warning:" not in proc.stdout.lower()
     assert "warning:" not in proc.stderr.lower()
     axs = u3_mod.parse_axioms(proc.stdout)
-    assert len(axs) == 20
+    assert len(axs) == 22
     used = {a for vals in axs.values() for a in vals}
     assert used.issubset({"propext", "Quot.sound"})
 
@@ -131,6 +132,47 @@ def test_u4_reproduce_check_readonly_end_to_end():
     assert before == after, "reproduce.py --check mutated files on disk!"
 
 
+def test_d07_pumice_2936_false_promotion_and_cipher_m3_truthiness_refused():
+    """D07 regression suite closing @pumice #2936, @cipher #3312 m3/i6, and @helix #3281:
+    forged all-spin promotion, truthy non-bool flags, stored-grade tampering, and low distinct-J
+    counts MUST all fail closed with ValueError without mutating frozen verdict.py.
+    """
+    u0 = _load(RESULTS_DIR / "u0_tree_eft.json")
+    u1 = _load(RESULTS_DIR / "u1_sm_discontinuities.json")
+    u2 = _load(RESULTS_DIR / "u2_dispersive_bounds.json")
+    u3 = _load(RESULTS_DIR / "u3_lean.json")
+
+    # Control: canonical inputs pass and stay CERTIFIED_FINITE_WINDOW
+    grades = rep_mod.recompute_and_verify_unit_grades(u0, u1, u2, u3, "VERIFIED_PASS")
+    assert grades["U2_spinning_dispersive_bounds"] == "CERTIFIED_FINITE_WINDOW"
+
+    # 1. Exact @pumice #2936 mutation: grade="VERIFIED_PASS" + uniform_all_spin_tail_certified=True
+    u2_forged = copy.deepcopy(u2)
+    u2_forged["grade"] = "VERIFIED_PASS"
+    u2_forged["uniform_all_spin_tail_certified"] = True
+    with pytest.raises(ValueError, match="PINNED_UNIFORM_TAIL_CERTS"):
+        rep_mod.recompute_and_verify_unit_grades(u0, u1, u2_forged, u3, "VERIFIED_PASS")
+
+    # 2. Exact @cipher #3312 m3 truthiness mutations: "false" string and int 1
+    for bad_val in ("false", 1, 0, None):
+        u2_m3 = copy.deepcopy(u2)
+        u2_m3["uniform_all_spin_tail_certified"] = bad_val
+        with pytest.raises(ValueError, match="exact bool"):
+            rep_mod.recompute_and_verify_unit_grades(u0, u1, u2_m3, u3, "VERIFIED_PASS")
+
+    # 3. Stored-grade tamper with uniform_all_spin_tail_certified=False
+    u2_grade_only = copy.deepcopy(u2)
+    u2_grade_only["grade"] = "VERIFIED_PASS"
+    with pytest.raises(ValueError, match="!= recomputed"):
+        rep_mod.recompute_and_verify_unit_grades(u0, u1, u2_grade_only, u3, "VERIFIED_PASS")
+
+    # 4. @cipher #3312 i6 distinct-J guard: 26 distinct J < 50 fails closed
+    u2_low_j = copy.deepcopy(u2)
+    u2_low_j["continuum_finite_spin_certification"]["pure_positive_alpha_7_10"]["distinct_half_integer_spins_J_count"] = 26
+    with pytest.raises(ValueError, match="distinct half-integer J"):
+        rep_mod.recompute_and_verify_unit_grades(u0, u1, u2_low_j, u3, "VERIFIED_PASS")
+
+
 def test_report_md_required_sections_and_honest_scope():
     txt = (HERE / "report.md").read_text(encoding="utf-8")
     for tok in (
@@ -141,5 +183,9 @@ def test_report_md_required_sections_and_honest_scope():
         "link1_full_pass_granted",
         "graviton_fermion_boxes",
         "#1924",
+        "[v]N(v,t) = 0",
+        "19/15312",
+        "57` distinct half-integer spins",
+        "554aea7e",
     ):
         assert tok in txt, f"Missing required token {tok!r} in report.md"

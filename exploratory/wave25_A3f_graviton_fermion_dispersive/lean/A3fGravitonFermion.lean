@@ -306,6 +306,34 @@ theorem thm20_measured_a3f_verdict_is_certified_finite_window :
     link1FullPassGranted measured = false := by
   exact ⟨rfl, rfl⟩
 
+-- ============================================================================
+-- Section 5: Post-Audit D07 Closures (c_2 O(p^4) Moments & Symmetric Residue Criterion)
+-- ============================================================================
+
+/-- Thm 21: Exact O(p^4) c_2 moment coefficients (closing @cipher #3127 m2):
+    M7 = 7! * 4! / (2^8 * 12!) = 1 / 1013760,
+    pure-positive M5 / M1 = 1 / 672,
+    c1-free orthogonalized (a0*M5 + a1*M7) / M1 = -19 / 15312. -/
+theorem thm21_c2_moment_coefficients_exact :
+    -- M7 = 5040 * 24 / (256 * 479001600) = 1 / 1013760
+    (5040 * 24 * 1013760 : Int) = 256 * 479001600 ∧
+    -- M5 / M1 = 120 / 80640 = 1 / 672
+    (120 * 672 : Int) = 80640 ∧
+    -- (56/29 * 1/80640 - 1008/29 * 1/1013760) * 120 = -19 / 15312
+    -- Cleared exact integer identity: 120 * (56 * 1013760 - 1008 * 80640) * 15312 = (-19) * 29 * 80640 * 1013760
+    (120 * (56 * 1013760 - 1008 * 80640) * 15312 : Int) = (-19) * 29 * 80640 * 1013760 := by
+  decide
+
+/-- Thm 22: Universal cleared-integer B_4 graviton residue sum criterion for crossing-symmetric
+    numerators N = n0 + n1*s*u + n2*(s^2+u^2) + b2*(s^3+u^3) (@cipher #3160, @helix #3176, @pumice #3209):
+    the cleared residue numerator 2*(n1 - 2*n2 + 3*b2*t) vanishes identically whenever n1 = 2*n2 and b2 = 0
+    (and in particular for U2's pinned N = 1: n1 = n2 = b2 = 0). -/
+theorem thm22_b4_symmetric_residue_criterion_int (n1 n2 b2 t : Int)
+    (h1 : n1 = 2 * n2) (h2 : b2 = 0) :
+    2 * (n1 - 2 * n2 + 3 * b2 * t) = 0 := by
+  rw [h1, h2]
+  simp
+
 end A3fGravitonFermion
 
 #print axioms A3fGravitonFermion.thm01_nonminimal_weyl_3pt_nogo
@@ -328,3 +356,5 @@ end A3fGravitonFermion
 #print axioms A3fGravitonFermion.thm18_verdict_certified_dispersive_iff
 #print axioms A3fGravitonFermion.thm19_verdict_all_five_classes_reachable_and_erratum60_guard
 #print axioms A3fGravitonFermion.thm20_measured_a3f_verdict_is_certified_finite_window
+#print axioms A3fGravitonFermion.thm21_c2_moment_coefficients_exact
+#print axioms A3fGravitonFermion.thm22_b4_symmetric_residue_criterion_int
