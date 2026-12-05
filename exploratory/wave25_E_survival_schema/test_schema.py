@@ -17,6 +17,7 @@ from validate import (
     _comparison_outcome,
     _axiverse_inputs_complete,
     _efold_corner_exceeds_requirement,
+    _has_unreplayed_bhsr_mode_ledger,
     _load_pinned_axiverse_owner,
     _owner_number_tree,
     _replay_axiverse_subcorridor,
@@ -1743,6 +1744,34 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
             {"records": [{"mass": "6.5e-13", "f_a": "1e16"}]},
         ),
         (
+            "fields",
+            {"ma_eV": "6.5e-13", "fa_GeV": "1e16"},
+        ),
+        (
+            "bhsr_mode_ledger",
+            {"columns": ["m_a_eV", "f_pert_GeV"], "rows": [["6.5e-13", "1e16"]]},
+        ),
+        (
+            "bhsr_mode_ledger",
+            "b8b_73mode_bhsr_ledger.json",
+        ),
+        (
+            "payload",
+            {"f_pert_GeV": "1e16", "modes": [{"m_a_eV": "6.5e-13"}]},
+        ),
+        (
+            "payload",
+            {"mass": {"eV": "6.5e-13"}, "coupling": {"f_pert_GeV": "1e16"}},
+        ),
+        (
+            "axiverse_inputs",
+            {"log10_m_a_eV": "-12", "log10_f_a_GeV": "16"},
+        ),
+        (
+            "axiverse_inputs",
+            {"masses_eV": ["6.5e-13"], "decay_constants_GeV": ["1e16"]},
+        ),
+        (
             "bhsr_mode_ledger",
             [
                 {"tau_a": "27", "instanton_prefactor_GeV": "1e16"},
@@ -1752,18 +1781,43 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
     ],
     ids=[
         "singleton-row", "mixed-rows", "fa-alias", "dict-of-dicts", "neutral-axions",
-        "singleton-neutral-axions", "neutral-nested-record", "tau-instanton",
+        "singleton-neutral-axions", "neutral-nested-record", "ma-fa-alias", "ledger-columns",
+        "ledger-path-string", "parent-child-row", "split-nested-fields", "log10-fields", "columnar-fields",
+        "tau-instanton",
     ],
 )
 def test_surviving_aggregate_rejects_unreplayed_bhsr_mode_shapes(field: str, payload: object) -> None:
     document = synthetic_candidate()
-    document["candidate"]["parameters"][field] = payload
-    _rebind_axiverse_parameter_digest(document)
+    parameters = document["candidate"]["parameters"]
+    parameters[field] = payload
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(parameters)
     with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
         validate_document(document)
 
 
-def test_corridor_evidence_ledger_reference_cannot_support_survival() -> None:
+@pytest.mark.parametrize(
+    ("identifier", "locator", "claim"),
+    [
+        (
+            "bhsr_mode_ledger_73",
+            "b8b_73mode_bhsr_ledger.json",
+            "Unreplayed 73-mode BHSR spectrum ledger including mode 72.",
+        ),
+        (
+            "superradiance_mode_ledger_73",
+            "b8b_73_superradiance_modes.json",
+            "Unreplayed 73-mode black-hole superradiance spectrum including mode 72.",
+        ),
+        (
+            "bhsr_73modes_table",
+            "b8b_73mode_bhsr.json",
+            "BHSR 73mode table including mode72.",
+        ),
+    ],
+)
+def test_corridor_evidence_ledger_reference_cannot_support_survival(
+    identifier: str, locator: str, claim: str
+) -> None:
     document = synthetic_candidate()
     axiverse = next(
         corridor
@@ -1773,9 +1827,45 @@ def test_corridor_evidence_ledger_reference_cannot_support_survival() -> None:
     axiverse["evidence"].append(
         {
             "kind": "peer_artifact",
-            "identifier": "bhsr_mode_ledger_73",
+            "identifier": identifier,
+            "locator": locator,
+            "claim": claim,
+            "sha256": "a" * 64,
+        }
+    )
+    with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
+        validate_document(document)
+
+
+def test_axiverse_corridor_ledger_evidence_caps_compatible_status() -> None:
+    document = synthetic_candidate()
+    axiverse = _install_all_axiverse_subcorridors_survive(document)
+    axiverse["evidence"].append(
+        {
+            "kind": "peer_artifact",
+            "identifier": "mode_ledger_73",
             "locator": "b8b_73mode_bhsr_ledger.json",
-            "claim": "Unreplayed 73-mode BHSR spectrum ledger including mode 72.",
+            "claim": "Unreplayed 73-mode spectrum ledger.",
+            "sha256": "a" * 64,
+        }
+    )
+    with pytest.raises(ValueError, match="candidate verdict must be unresolved"):
+        validate_document(document)
+
+
+def test_foreign_corridor_ledger_evidence_cannot_support_survival() -> None:
+    document = synthetic_candidate()
+    short_range = next(
+        corridor
+        for corridor in document["corridors"]
+        if corridor["corridor_id"] == "short_range_gravity"
+    )
+    short_range["evidence"].append(
+        {
+            "kind": "peer_artifact",
+            "identifier": "mode_ledger_73",
+            "locator": "b8b_73mode_bhsr_ledger.json",
+            "claim": "Unreplayed 73-mode spectrum ledger.",
             "sha256": "a" * 64,
         }
     )
@@ -1788,20 +1878,52 @@ def test_axiverse_model_metadata_does_not_look_like_a_mode_ledger() -> None:
     _install_all_axiverse_subcorridors_survive(document)
     parameters = document["candidate"]["parameters"]
     parameters["axiverse_model"] = {"family": "single_field_kklt"}
+    parameters["axiverse_model_metadata"] = {"family": "single_field_kklt", "mode_id": 1}
+    parameters["axiverse_axion_note"] = {"text": "single-field model note"}
+    parameters["neutrino_note"] = {"mass_eV": "0.05", "coupling_GeV": "1e16"}
     parameters["axiverse_subcorridors"]["bhsr"]["axion_note"] = {"text": "scalar model note"}
     parameters["axiverse_subcorridors"]["qcd_cooling"]["axion_note"] = {"text": "scope note"}
     _rebind_axiverse_parameter_digest(document)
     validate_document(document)
 
 
-@pytest.mark.parametrize("field", ["axions", "extra_rows"])
-def test_nested_mode_rows_inside_scalar_axiverse_record_are_not_exempt(field: str) -> None:
+def test_single_axion_mode_owner_evidence_is_not_a_ledger_reference() -> None:
+    document = synthetic_candidate()
+    row = _install_all_axiverse_subcorridors_survive(document)
+    row["evidence"].append(
+        {
+            "kind": "peer_artifact",
+            "identifier": "axiverse_single_mode_check",
+            "locator": "owner_scalar_check.json",
+            "claim": "Single axion mode satisfies scalar BHSR check.",
+        }
+    )
+    validate_document(document)
+
+
+@pytest.mark.parametrize(
+    ("subcorridor_id", "field"),
+    [
+        ("bhsr", "axions"),
+        ("bhsr", "extra_rows"),
+        ("bhsr", "bhsr_mode_ledger"),
+        ("qcd_cooling", "extra_rows"),
+        ("qcd_cooling", "bhsr_mode_ledger"),
+        ("ula_structure", "extra_rows"),
+    ],
+)
+def test_nested_mode_rows_inside_scalar_axiverse_record_are_not_exempt(
+    subcorridor_id: str, field: str
+) -> None:
     document = synthetic_candidate()
     _install_all_axiverse_subcorridors_survive(document)
     parameters = document["candidate"]["parameters"]
-    parameters["axiverse_subcorridors"]["bhsr"][field] = [
-        {"mode_id": 72, "m_a_eV": "6.5e-13", "f_pert_GeV": "1e16"}
-    ]
+    payload: object = (
+        "b8b_73mode_bhsr_ledger.json"
+        if field == "bhsr_mode_ledger"
+        else [{"mode_id": 72, "m_a_eV": "6.5e-13", "f_pert_GeV": "1e16"}]
+    )
+    parameters["axiverse_subcorridors"][subcorridor_id][field] = payload
     _rebind_axiverse_parameter_digest(document)
     with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
         validate_document(document)
@@ -1809,12 +1931,62 @@ def test_nested_mode_rows_inside_scalar_axiverse_record_are_not_exempt(field: st
 
 def test_unrelated_mass_only_and_coupling_only_rows_are_not_combined() -> None:
     document = synthetic_candidate()
-    document["candidate"]["parameters"]["bhsr_meta"] = [
+    parameters = document["candidate"]["parameters"]
+    parameters["bhsr_meta"] = [
         {"mass": "unrelated metadata"},
         {"coupling_GeV": "unrelated metadata"},
     ]
-    _rebind_axiverse_parameter_digest(document)
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(parameters)
     validate_document(document)
+
+
+def test_split_axiverse_rows_and_neutrino_metadata_are_not_combined() -> None:
+    document = synthetic_candidate()
+    parameters = document["candidate"]["parameters"]
+    parameters["axiverse_inputs"] = [
+        {"m_a_eV": "unrelated metadata"},
+        {"f_pert_GeV": "unrelated metadata"},
+    ]
+    parameters["neutrino_note"] = {"mass_eV": "0.05", "coupling_GeV": "1e16"}
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(parameters)
+    validate_document(document)
+
+
+@pytest.mark.parametrize(
+    "parameters",
+    [
+        {
+            "axiverse-subcorridors": {
+                "bhsr": {"m_a_eV": "6.5e-13", "f_pert_GeV": "1e16"}
+            }
+        },
+        {
+            "AXIVERSE_SUBCORRIDORS": {
+                "bhsr": {"m_a_eV": "6.5e-13", "f_pert_GeV": "1e16"}
+            }
+        },
+        {
+            "metadata": {
+                "axiverse_subcorridors": {
+                    "bhsr": {"m_a_eV": "6.5e-13", "f_pert_GeV": "1e16"}
+                }
+            }
+        },
+    ],
+    ids=["hyphen-shadow-key", "case-shadow-key", "nested-shadow-key"],
+)
+def test_shadow_axiverse_subcorridor_paths_are_scanned(parameters: dict) -> None:
+    assert _has_unreplayed_bhsr_mode_ledger(parameters)
+
+
+def test_list_shaped_axiverse_subcorridor_path_is_scanned() -> None:
+    assert _has_unreplayed_bhsr_mode_ledger(
+        {
+            "axiverse_subcorridors": [
+                {"bhsr": {"m_a_eV": "6.5e-13", "f_pert_GeV": "1e16"}}
+            ]
+        }
+    )
 
 
 @pytest.mark.parametrize("corridor_id, parameters", [
