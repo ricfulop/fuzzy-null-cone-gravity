@@ -122,6 +122,13 @@ def test_noncommuting_gauge_covariance_tensor_projection_and_extent_bound():
     assert np.linalg.norm(value) <= 1
 
 
+@pytest.mark.parametrize("momentum", [True, False, np.bool_(True), np.array(False)])
+def test_boolean_momentum_is_rejected(momentum):
+    matrices = rank_one_configuration(np.eye(10)[0], (-1, 1))
+    with pytest.raises(ValueError, match="non-Boolean"):
+        quadrupole(matrices, momentum)
+
+
 @pytest.mark.parametrize("invalid", ['{"a": 1, "a": 2}', '{"a": NaN}', '{"a": Infinity}'])
 def test_json_rejects_invalid_handoff(invalid):
     with pytest.raises(ValueError):

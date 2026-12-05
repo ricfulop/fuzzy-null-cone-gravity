@@ -7,7 +7,7 @@
 | Test a fixed-plane Euclidean tensor projection | VERIFIED_PASS, exact geometry control and numerical implementation check | 5 projected components |
 | Test whether covariance can arise from orientation alone | VERIFIED_PASS, exact fourth moments | $C(0)=1/12$ |
 | Separate finite-momentum geometry from identical inertia | VERIFIED_PASS, exact commuting control | $C(p_*)=3456/390625$ |
-| Diagnose a scale-limit failure of the normalized correlator | MAJOR, analytic bound | $|C|leq 1/epsilon+1/epsilon^2$ |
+| Diagnose a scale-limit failure of the normalized correlator | MAJOR, analytic bound | $\lvert C\rvert\leq \epsilon^{-1}+\epsilon^{-2}$ |
 | Establish propagating four-dimensional spin-2 physics | OPEN | 0 IKKT samples |
 
 Severity tally is 0 CRITICAL, 1 MAJOR, 0 MINOR, 3 VERIFIED_PASS and 1 OPEN. The design was frozen at commit `c048d1d16fe354972499f5d9f83071572c57564a` before evaluation. The first evaluation returned HOLD because two predicted fractions omitted a factor of 3. The correction at `52739e0b0ebfd7dc8516fadc80cd1acd50153dda` followed the first result and preceded the replay. An independent rational calculation verifies the corrected values. The fixtures, estimands, implementation and tolerance were held fixed and the original HOLD reproduces. [First evaluation](first_evaluation.json) · [Design gate](design_gate.json) · [Handoff](handoff.json) · [Reproduction script](reproduce.py)

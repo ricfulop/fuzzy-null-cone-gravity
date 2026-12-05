@@ -24,8 +24,8 @@ def quadrupole(matrices, momentum):
         raise ValueError("matrices must be Hermitian")
     if not np.allclose(np.trace(matrices, axis1=1, axis2=2), 0, rtol=0, atol=1e-12):
         raise ValueError("matrices must be traceless")
-    if not np.isrealobj(momentum) or not np.isfinite(momentum):
-        raise ValueError("momentum must be finite and real")
+    if np.asarray(momentum).dtype.kind == "b" or not np.isrealobj(momentum) or not np.isfinite(momentum):
+        raise ValueError("momentum must be finite, real and non-Boolean")
     extent = np.linalg.norm(matrices.ravel()) / np.sqrt(size)
     if not np.isfinite(extent) or extent == 0:
         raise ValueError("configuration has no finite, nonzero extent")
