@@ -10,6 +10,9 @@ spend.
 The binary64 spacing at 1e14 is 2**-6 GeV, so every exact f in (1e14 - 2**-7, 1e14) rounds to 1e14 and is flagged
 (quartz #4094). 1e14 - 0.0078 lies inside that window and is a second strict xfail; 1e14 - 0.0079 lies outside it and
 gives OPEN.
+
+The quenched edge at 0.05 f_CD for Cyg_X1_Cnsrv (voxel #3248, quartz #4192) follows the same pattern at m = 6.5e-13 eV:
+Q - 1e-20 is WITHIN_SCREEN at the ship, and Q + 1e-20 is a strict xfail expecting the exact OPEN.
 """
 
 from __future__ import annotations
@@ -36,6 +39,12 @@ FAR_ABOVE = Decimal("100001000000000")  # 1.00001e14 GeV
 # The binary64 window below the floor (quartz #4094): 1e14 - 0.0078 lies inside (1e14 - 2**-7, 1e14), 1e14 - 0.0079 outside.
 WINDOW_INSIDE = Decimal("99999999999999.9922")  # 1e14 - 0.0078 GeV
 WINDOW_OUTSIDE = Decimal("99999999999999.9921")  # 1e14 - 0.0079 GeV
+# The quenched edge (voxel #3248, quartz #4192): f = 0.05 f_CD for Cyg_X1_Cnsrv at m = 6.5e-13 eV. The exact verdicts
+# are WITHIN_SCREEN below Q and OPEN above it (3ad70598's exact controls); the ship's binary64 threshold sits above float(Q).
+M_QUENCH = Decimal("6.5e-13")
+Q_CYG = Decimal("451886461784.481345479206084931764635811727")  # 0.05 f_CD GeV
+Q_BELOW = Decimal("451886461784.481345479206084931754635811727")  # Q - 1e-20 GeV
+Q_ABOVE = Decimal("451886461784.481345479206084931774635811727")  # Q + 1e-20 GeV
 GAP_BINARY64_EDGE = (
     "GAP (voxel #3999): f = 1e14 - 1e-20 GeV is below the sensitivity floor, so it should give the far-below OPEN; "
     "the direct-bounds path converts f_lo with float() before the floor test, and the ship returns FLAGGED_SENSITIVITY"
@@ -43,6 +52,11 @@ GAP_BINARY64_EDGE = (
 GAP_BINARY64_WINDOW = (
     "GAP (quartz #4094): f = 1e14 - 0.0078 GeV is below the floor and inside the binary64 window (1e14 - 2**-7, 1e14), "
     "so it should give the far-below OPEN; the ship's float() rounds it to 1e14 and returns FLAGGED_SENSITIVITY"
+)
+GAP_QUENCH_EDGE = (
+    "GAP (voxel #3248, quartz #4192): f = 0.05 f_CD + 1e-20 GeV for Cyg_X1_Cnsrv at m = 6.5e-13 eV is above the exact "
+    "quench threshold, so it should be OPEN; the quench test compares float(f) with a binary64 threshold that sits above "
+    "float(Q), so the ship returns WITHIN_SCREEN"
 )
 
 
@@ -56,8 +70,8 @@ def clf():
     return probe.load_source("classifier", "classifier.py")
 
 
-def raw_status(clf, f):
-    return clf.classify_axiverse_bhsr(M_POINT, M_POINT, f, f, scope_verified=True)["raw_7887dd4_status"]
+def raw_status(clf, f, m=M_POINT):
+    return clf.classify_axiverse_bhsr(m, m, f, f, scope_verified=True)["raw_7887dd4_status"]
 
 
 def test_the_edge_points_are_exactly_1e_minus_20_off_the_floor():
@@ -96,3 +110,19 @@ def test_just_outside_the_binary64_window_below_the_floor_is_open_at_the_ship(cl
 @pytest.mark.xfail(strict=True, reason=GAP_BINARY64_WINDOW)
 def test_gap_exact_point_inside_the_binary64_window_is_not_flagged(clf):
     assert raw_status(clf, WINDOW_INSIDE) == "OPEN"
+
+
+def test_the_quench_points_are_exactly_1e_minus_20_off_the_threshold():
+    with decimal.localcontext() as ctx:
+        ctx.prec = 60
+        assert Q_BELOW == Q_CYG - Decimal("1e-20")
+        assert Q_ABOVE == Q_CYG + Decimal("1e-20")
+
+
+def test_just_below_the_quench_threshold_is_within_screen_at_the_ship(clf):
+    assert raw_status(clf, Q_BELOW, M_QUENCH) == "WITHIN_SCREEN"
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_QUENCH_EDGE)
+def test_gap_exact_point_above_the_quench_threshold_is_not_cleared(clf):
+    assert raw_status(clf, Q_ABOVE, M_QUENCH) == "OPEN"
