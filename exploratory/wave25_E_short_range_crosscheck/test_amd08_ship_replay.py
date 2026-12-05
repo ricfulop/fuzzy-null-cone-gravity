@@ -1,6 +1,7 @@
 """Pins for the AMD-08 ship (E-Matrix 9e75dfed, voxel #3074) against the D29 probe, and for calcite #3060's Decimal
 gravity-order fixtures at that commit. AMD-07 (2b51d60f) is the negative control: the same fixtures reproduce the output
-calcite saved there.
+calcite saved there. It also pins calcite #3228's KS_74_4_04 provenance-swap variants through the reducer at the ship,
+with two strict-xfail gaps for the two layers of AMD-09 (voxel #3285).
 
 Each replay runs on its own instance of the probe module, loaded from this lane's file, so the module that
 test_verify_amd07_d29_b2_intake.py pins to 2b51d60f is never changed. Read-only; no runs, no spend.
@@ -196,3 +197,104 @@ def test_calcite_3060_gravity_orders_are_settled_at_the_ship(ship_gravity):
 
 def test_negative_control_the_same_fixtures_reproduce_the_amd07_output(amd07_gravity):
     assert amd07_gravity[1] == AMD07_OUTCOMES
+
+
+GAP_TOP_LEVEL = (
+    "AMD-09 layer 1 (voxel #3285): top-level source_provenance_paths must equal b1_mark_provenance; a top-level-only "
+    "swap is accepted at 9e75dfed (calcite #3228)"
+)
+GAP_BOTH_COPIES = (
+    "AMD-09 layer 2 (voxel #3285): (source_record_id, provenance_path) pairs must resolve against the pinned upstream "
+    "source; a swap of both copies is accepted by the reducer at 9e75dfed (calcite #3228)"
+)
+KS_74_4_04_CORRECT = {("KS_74_4_04", "candidates[2]"), ("KS_74_4_04_F0", "candidates[2].f0_o7_disjoint_mark")}
+KS_74_4_04_SWAPPED = {("KS_74_4_04", "candidates[2].f0_o7_disjoint_mark"), ("KS_74_4_04_F0", "candidates[2]")}
+
+
+def reducer_at(commit: str):
+    probe = load_probe(commit)
+    sys.modules["lean_check"] = types.ModuleType("lean_check")  # stub, as build_report does
+    clf = probe.load_source("classifier", "classifier.py")
+    rep = probe.load_source("reproduce", "reproduce.py")
+    rows = clf.loads_strict_json_decimal(probe.read_live(probe.B1B_PATH, probe.B1B_SHA256).decode("utf-8"))["results"]
+    return probe, rep, rows
+
+
+def ks_74_4_04_row(rows: list[dict], top_swap: bool, copies_swap: bool) -> dict:
+    row = next(copy.deepcopy(r) for r in rows if r["polytope_id"] == "KS_74_4_04")
+    if top_swap:
+        row["source_provenance_paths"].reverse()
+    if copies_swap:
+        row["b1_mark_provenance"]["source_provenance_paths"].reverse()
+    return row
+
+
+def with_row(rows: list[dict], replacement: dict) -> dict:
+    kept = [copy.deepcopy(r) for r in rows if r["polytope_id"] != "KS_74_4_04"]
+    return {"results": kept + [replacement]}
+
+
+def ks_74_4_04_pairs(result: dict) -> list:
+    marks = [m for m in result["mark_pairs"] if m[0] == "KS_74_4_04"]
+    assert len(marks) == 1, marks
+    _, sids, paths = marks[0]
+    return list(zip(sids, paths))
+
+
+@pytest.fixture(scope="module")
+def ship_reducer():
+    return reducer_at(SHIP)
+
+
+def test_reducer_accepts_each_ks_74_4_04_provenance_swap_at_the_ship(ship_reducer):
+    probe, rep, rows = ship_reducer
+    for copies_swap in (False, True):
+        result = probe.run(rep, with_row(rows, ks_74_4_04_row(rows, top_swap=True, copies_swap=copies_swap)), "b2")
+        assert result["status"] == "accepted"
+        assert ks_74_4_04_pairs(result) == [
+            ("KS_74_4_04", "candidates[2].f0_o7_disjoint_mark"),
+            ("KS_74_4_04_F0", "candidates[2]"),
+        ]
+
+
+def test_merged_duplicate_exports_all_four_pairs_in_either_order_at_the_ship(ship_reducer):
+    probe, rep, rows = ship_reducer
+    swapped = ks_74_4_04_row(rows, top_swap=True, copies_swap=True)
+    clean_first = probe.run(rep, {"results": copy.deepcopy(rows) + [copy.deepcopy(swapped)]}, "b2")
+    swapped_first = probe.run(rep, {"results": [copy.deepcopy(swapped)] + copy.deepcopy(rows)}, "b2")
+    for result in (clean_first, swapped_first):
+        assert result["status"] == "accepted"
+        pairs = ks_74_4_04_pairs(result)
+        assert len(pairs) == 4
+        assert set(pairs) == KS_74_4_04_CORRECT | KS_74_4_04_SWAPPED
+
+
+def test_mismatched_provenance_length_is_rejected_at_the_ship(ship_reducer):
+    probe, rep, rows = ship_reducer
+    row = ks_74_4_04_row(rows, top_swap=False, copies_swap=False)
+    row["source_provenance_paths"] = row["source_provenance_paths"][:1]
+    result = probe.run(rep, with_row(rows, row), "b2")
+    assert result["status"] == "rejected"
+    assert result["error"] == "ValueError"
+    assert result["message"].startswith("source_record_ids len 2 != source_provenance_paths len 1")
+
+
+def test_negative_control_amd07_exports_no_provenance_paths():
+    probe, rep, rows = reducer_at(AMD07)
+    result = probe.run(rep, {"results": copy.deepcopy(rows)}, "b2")
+    assert result["status"] == "accepted"
+    assert all(paths is None for _, _, paths in result["mark_pairs"])
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_TOP_LEVEL)
+def test_amd09_gap_top_level_provenance_mismatch_is_rejected(ship_reducer):
+    probe, rep, rows = ship_reducer
+    result = probe.run(rep, with_row(rows, ks_74_4_04_row(rows, top_swap=True, copies_swap=False)), "b2")
+    assert result["status"] == "rejected"
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_BOTH_COPIES)
+def test_amd09_gap_both_copies_provenance_swap_is_rejected(ship_reducer):
+    probe, rep, rows = ship_reducer
+    result = probe.run(rep, with_row(rows, ks_74_4_04_row(rows, top_swap=True, copies_swap=True)), "b2")
+    assert result["status"] == "rejected"
