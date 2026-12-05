@@ -1,0 +1,101 @@
+# Wave 25 Lane D3 Report: Massless 10D Euclidean IKKT Norm-Regulated Holomorphic Flow Preflight ($N = 2, 3, 4$)
+
+**Computed Verdict (`verdict.py`, frozen at `9de877f`):** **`HF-INCOMPLETE`** (`8 PASS`, `1 NEUTRAL`, `3 FAIL` across 12 frozen gates; `$0` remote spend; `1,938.44 CPU s` local tracked run `fc27c225-f485-4b9c-a2cc-0944d3b2be92` on commit `aed32047a646e85dfd311b4e6883ae1dd8507fb1`).
+
+**Core Link 2 Advancement Statement:** This lane establishes four quantitative, reproducible benchmarks for nonlinear contour deformation in massless 10D Euclidean IKKT (zero Complex Langevin, zero linear contours, zero polarized $\Omega \to 0$ emergence shortcuts, Erratum 62 compliant):
+1. **Exact Active-Jacobian Verification (`VERIFIED_PASS`):** Dual independent holomorphic kernels agree to $\le 9.24 \times 10^{-16}$ (`N=2,3,4`), exact rank-1 tangent Jacobian ODEs match central finite differences to $\le 2.86 \times 10^{-10}$, the $SU(2)$ active-Jacobian control ($\langle\ln|\det J_T|\rangle = +2.827$) reproduces exact $4\langle S_B(\phi_T)\rangle = 54$ within $0.35\sigma\text{–}1.24\sigma$ across all 4 replicas, and $SU(4)$ tempered flow reproduces exact Cauchy-theorem complex Ward $4\langle S_B(\phi_T)\rangle_{\text{full}} = 270$ within $0.20\sigma\text{–}0.94\sigma$ across all 3 replicas with `0` bad trajectories.
+2. **Structural $SU(3)$ Real-Subspace Obstruction (`CERTIFIED_THEOREM` / `FAIL` on one near-nodal float64 edge):** On $\mathbb{R}^{80}$ at $N = 3$, rank $\le 8 < 10$ forces $\mathrm{Pf}\,M(x) \in \mathbb{R}$ identically, making $\mathbb{R}^{80} \subset \mathbb{C}^{80}$ an exact invariant submanifold of norm-regulated holomorphic gradient flow (proved in pure-Init Lean 4.36.0; `max|Im phi_T| = 1.43e-13`, `max|Im Pf| = 1.56e-13`; one of 32 near-nodal probes hit `max|Im G| = 1.64e-11 > 1.0e-11` via $O(\epsilon_{\rm mach}/\sigma_{\min}(M))$ inversion roundoff, honestly grading the frozen gate `FAIL`). **$N = 4$ ($D = 150$, $M$ $240\times 240$) is the minimal $N$ where holomorphic flow enters $\mathbb{C}^D$ non-trivially.**
+3. **Honest Two-Start Equilibration Catch & Decisive Cost-Efficiency Bottleneck (`MAJOR`):** At $SU(4)$, replica exchange achieved high mobility (`25` round trips/start, swap acceptance `0.84–0.94`), yet the two disjoint starts (`spread` vs `commuting`) disagreed in average phase by **`3.10\sigma`** at $T = 0$ (`0.378 ± 0.081` vs `0.745 ± 0.087`) and **`3.64\sigma`** at $T = 0.0022$ (`0.253 ± 0.158` vs `0.882 ± 0.069`), forcing `HF-INCOMPLETE`. Crucially, even setting equilibration aside, exact dense-Jacobian holomorphic flow incurs a **`47.37x` sweep cost ratio** (per-eval `406.6x` at $N=4$), yielding net efficiency $\eta(T)/\eta(0) = 0.0428 \ll 0.50$, while the 16-config 5-$T$ diagnostic reveals that the real bosonic+modulus gradient overwhelms the phase gradient by **`~80x`** (`mean ||phi_T - x|| = 0.090` vs `mean max|Im phi_T| = 0.0011` at $T = 0.005$, importance-reweighted phase declining `0.354 -> 0.247`). Future Link 2 contour methods at $N \ge 4$ must therefore use **phase-targeted / orthogonalized contours** plus **sub-$O(D^3)$ Jacobian estimators**.
+4. **Verified $SU(3)$ and $SU(4)$ $T=0$ Reference Exports for D4 & D5 (`VERIFIED_PASS` accounting, physical interpretation `HOLD`):** `8 x 200 = 1,600` $SU(3)$ rows and `8 x 75 = 600` $SU(4)$ rows (`0` invalid across all `16/16` joined blocks) pass `90/90` division-free pairwise envelope checks (`|A(p)| <= 0.02233 << 0.6666666800`), exact denominator stability (`|D|/n = 0.66625` / `0.50246`, min LOO projections `0.61857` / `0.44022 >= 0.05`), and exact $SU(3)$ 4-bin histogram and tensor-payload checks.
+
+---
+
+## 1. Provenance & Frozen Gate Integrity
+
+| Record | Value |
+|---|---|
+| Baseline commit (`origin/main`) | `70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca` (quarantined commits `c3c4dca`, `a0a5f68`, `417c8be` verified non-ancestors) |
+| Pre-sweep freeze v1 / v2 (`AMD-01`) | `65c8965281901b8717d660da21c066c5769c2f17` / `9de877f86ef822b30c00a2bbfd3097156126fc90` |
+| Frozen immutable files (`9de877f` byte-identical) | `design_gate.json`, `verdict.py`, `test_verdict.py` |
+| Tracked local run & commit | Run `fc27c225-f485-4b9c-a2cc-0944d3b2be92` on commit `aed32047a646e85dfd311b4e6883ae1dd8507fb1` |
+| Compute host & cost | macOS arm64 (`Python 3.13.7`), `1,938.44 CPU s` (`<= 3,600s` hard cap), `peak_rss = 484.89 MiB`, **`$0` remote spend** |
+| Post-run wrap-up hardening | `reproduce.py`, `sampler.py` (for future runs), `figures.py`, `report.md`, `decisions.tsv`, `test_d3_handoff.py` (`fc27c225` JSON outputs retained byte-identical to run directory) |
+
+---
+
+## 2. Certified Exact vs Numerical Findings Summary
+
+| Gate / Item | Category | Frozen Grade | Audit Label | Exact Measured Result |
+|---|---|---|---|---|
+| Pure-Init Lean 4.36.0 (`IKKTHolomorphicFlow.lean`) | Certified | N/A | `VERIFIED_PASS` | `16` theorems, `0` warnings, `0` sorry, `0` `native_decide`, axioms `{propext, Quot.sound}`, `4/4` live mutations rejected |
+| `kernel_cross_check` ($N = 2, 3, 4$) | Numerical | `PASS` | `VERIFIED_PASS` | Dual-kernel `max_grad_rel`: `3.40e-16` ($N=2$), `5.51e-16` ($N=3$), `9.24e-16` ($N=4$); `max_hess_fd_rel <= 2.23e-9`; `max_phase_err <= 4.93e-15` |
+| `jacobian_fd_check` ($N = 2, 3, 4$) | Numerical | `PASS` | `VERIFIED_PASS` | `jac_fd_rel = 1.71e-10` ($N=2$), `2.86e-10` ($N=3$), `logdet_fd_abs <= 2.99e-10`; $N=4$ RK4 `im_drift = 1.58e-9 rad` (`15.85x` $O(h^4)$ refinement) |
+| `negative_controls` ($N = 4$) | Numerical | `PASS` | `VERIFIED_PASS` | Dropping $\bar\Gamma^{10}$ shifts complex phase by `1.7727`; wrong conjugation induces `im_drift = 0.1045 rad` |
+| `su2_zero_bias_control` ($T \in [0, 0.024]$) | Numerical | `PASS` | `VERIFIED_PASS` | `800` sweeps, `157` round trips, swaps `0.65–0.84`; `4<S_B> = 53.44±0.49, 53.72±0.79, 53.02±0.79, 54.64±0.97` (all `<= 1.24 sigma` of `54`) at `log|det J| = +2.827` |
+| `su3_real_invariance_obstruction` ($N = 3$) | Certified + Numerical | `FAIL` | `MINOR` (near-nodal float64 edge) | Algebraic theorem certified in Lean; `32` probes give `max|Im Pf| = 1.56e-13`, `max|Im phi_T| = 1.43e-13` (`<= 1e-11`), but `1` near-nodal probe (`real_nodal_wall_sign_flips = 2`) amplifies `M^{-1}` roundoff to `max|Im G| = 1.640e-11 > 1.0e-11` |
+| `su4_cauchy_ward` ($N = 4$, target `270`) | Numerical | `PASS` | `VERIFIED_PASS` | Pooled complex Ward: `267.50±6.54` (`0.38 sigma`, $T=0$), `271.02±5.16` (`0.20 sigma`, $T=0.001`), `262.62±7.82` (`0.94 sigma`, $T=0.0022$); $T=0$ ref `265.71±3.49` (`1.23 sigma`) |
+| `su4_flow_stability` ($N = 4$) | Numerical | `PASS` | `VERIFIED_PASS` | `0` numerical errors, `bad_trajectory_frac = 0.0`, `im_drift_median = 3.34e-10 rad`, `im_drift_max = 5.57e-5 rad`, `sv_min_M = 0.0350`, `sv_min_J = 0.9452` |
+| `su4_jacobian_phase` ($N = 4$) | Numerical | `PASS` | `VERIFIED_PASS` | `Re<det J/|det J|> = 0.99997` ($T=0.001$), `0.99985` ($T=0.0022$); `0.9877–0.9996` across 5-$T$ probes up to $T = 0.005$ |
+| `su4_dgx_cost_feasibility` ($N = 2..6$) | Numerical | `PASS` | `VERIFIED_PASS` | Fitted exponent $D^{2.817}$ (`0.0233s`, `0.323s`, `2.210s`); projects `7.84 CPU s` (`0.52s` at 15x DGX FP64) at $N=5$ ($D=240$), `22.69 CPU s` at $N=6$ |
+| `su4_mobility_and_starts` ($N = 4$) | Numerical | `FAIL` | `MAJOR` (under-equilibrated phase) | Replica swaps `0.844–0.938` (`25` round trips/start), but `spread` vs `commuting` average phase disagrees by `3.10 sigma` ($T=0$) and `3.64 sigma` ($T=0.0022$) over `64` sweeps |
+| `su4_phase_improvement` ($N = 4$) | Numerical | `NEUTRAL` | `OPEN` | `spread`: `0.378 -> 0.253` (`-0.59 sigma`); `commuting`: `0.745 -> 0.882` (`+2.26 sigma`); pooled `diff = +0.117 ± 0.058` (`2.02 sigma < 2.5 sigma`, confounded by start gap) |
+| `su4_efficiency_vs_reweight` ($N = 4$) | Numerical | `FAIL` | `MAJOR` (cost bottleneck) | Empirical sweep cost ratio `47.37x` (`2.029 / 47.37 = 0.0428 << 0.50`); 5-$T$ diagnostic shows `~80x` real-over-imag flow displacement (`0.090` vs `0.0011`) |
+| D4 & D5 $T=0$ Reference Exports (`SU(3)`, `SU(4)`) | Accounting | N/A | `VERIFIED_PASS` (physics `HOLD`) | `16/16` joined blocks, `0` invalid, `90/90` `|A(p)| <= 0.02233 << 0.6667`, `pooled_C_err = 0.0`; D4b `SNR = 3.945` ($SU(3)$) & `3.026` ($SU(4)$) stay `HOLD` (`< 5`) |
+
+---
+
+## 3. Detailed Scientific Analysis
+
+### 3.1 Certified Algebraic Guarantees (Pure-Init Lean 4.36.0)
+`IKKTHolomorphicFlow.lean` compiles with zero external dependencies (`Lean 4.36.0`, `ELAN_OFFLINE=1`, `0` warnings, `0` `sorry`, `0` `native_decide`, axioms strictly `{propext, Quot.sound}`, `4/4` live mutations failing with type errors). Its 16 theorems certify:
+- Exact Ward targets $4\langle S_B\rangle = 18(N^2-1) \in \{54, 144, 270, 432, 630\}$ for $N = 2..6$ and even Weyl fermion matrix dimensions $16(N^2-1)$.
+- Exact radial degree identity $10 d - 8 d = 2 d \implies 4\langle S_B\rangle = 18 d$.
+- Exact norm-regulated flow stationary phase $\mathrm{Im}(G \cdot \dot z) = 0$, monotone real action growth $\mathrm{Re}(G \cdot \dot z) = \alpha \|G\|^2 \ge 0$, and strict global velocity bound $\|\dot z\|^2 < g_0^2$ preventing finite-time blowup and preserving trivial asymptotic homology.
+- Exact $X_{10}$-reflection pairing ($\mathrm{Im}(w + \bar w) = 0$) justifying the Cauchy complex Ward identity $\langle 4 S_B(\phi_T)\rangle_{\text{full}} = \mathrm{Re}\langle w_T \cdot 4 S_B(\phi_T)\rangle_T / \mathrm{Re}\langle w_T\rangle_T$.
+- Exact real-subspace invariance (`real_subspace_flow_invariant`, `real_subspace_multistep_invariant`): whenever $\mathrm{Im}\,G(x) = 0$ on $\mathbb{R}^D$, every single-step and multi-step Euler/RK iterate stays strictly inside $\mathbb{R}^D$.
+
+### 3.2 Stage 1 Dual-Kernel Verification & Cost Scaling ($N = 2, 3, 4 \to 5, 6$)
+Figure 1 (`figures/fig1_kernel_and_cost_scaling.png`) displays the measured evaluation cost scaling and dual-kernel residuals from `kernel_checks.json`:
+- Independent structure-constant LAPACK/Parlett–Reid (`kernel_fast.py`) and dense matrix commutator/Householder (`kernel_reference.py`) kernels match on complexified configurations to `max_grad_rel = 3.40e-16` ($N=2$), `5.51e-16` ($N=3$), and `9.24e-16` ($N=4$).
+- Analytic holomorphic Hessians match central finite differences to `3.03e-10` ($N=2$), `3.24e-10` ($N=3$), and `2.23e-9` ($N=4$), with symmetry residual $\le 5.12 \times 10^{-14}$.
+- Exact rank-1-updated tangent Jacobian integration matches central FD to `jac_fd_rel = 1.71e-10` ($N=2$) and `2.86e-10` ($N=3$), with `logdet_fd_abs <= 2.99e-10`.
+- Measured CPU cost per flow+Jacobian evaluation (`rk_steps=2`) scales as $D^{2.817}$ across $D \in \{30, 80, 150\}$ (`0.0233 s`, `0.323 s`, `2.210 s`), vs real-axis PQ evaluation times (`0.00039 s`, `0.00195 s`, `0.00621 s` — a `59x / 166x / 407x` per-evaluation multiplier). Extrapolating $D^{2.817}$ projects `7.84 CPU s` (`0.52 s` at conservative 15x DGX Spark FP64) at $N=5$ ($D=240$) and `22.69 CPU s` at $N=6$ ($D=350$).
+
+### 3.3 Stage 2 Exact $SU(2)$ Control & Stage 3 $SU(3)$ Obstruction
+Figure 2 (`figures/fig2_su2_control_and_su3_obstruction.png`) summarizes the two lower-$N$ benchmarks:
+- **$SU(2)$ active-Jacobian control (`su2_control.json`):** Across 4 parallel-tempered replicas $T \in \{0.0, 0.005, 0.012, 0.024\}$ (`800` sweeps, `157` round trips, swap acceptance `0.843 / 0.760 / 0.650`), $\phi_T$ produces a large Jacobian weight shift (`mean log|det J_T| = +2.827`, `delta_S_re = +2.062` at $T=0.024$). Including the exact $\det J_T$ factor recovers $4\langle S_B(\phi_T)\rangle = 54.64 \pm 0.97$ ($0.66\sigma$ from exact `54`), with all 4 replicas within $1.24\sigma$ and `total_phase_re = 1.0000000000000000`.
+- **$SU(3)$ real-subspace invariance obstruction (`su3_reality_and_ref.json`):** On 32 thermalized $SU(3)$ configurations probed at $T = 0.004$, `max|Im Pf| = 1.564e-13` and `max|Im phi_T| = 1.431e-13` (both ~70x below `1e-11`), with `26` negative and `6` positive real Pfaffian signs (`2` real nodal-wall sign flips). One near-nodal configuration amplified floating-point matrix-inversion roundoff in $M^{-1}$ to `max|Im G| = 1.640e-11`, exceeding the frozen `1.0e-11` tolerance by `1.64x`. Under our strict no-goalpost-moving rule, `su3_real_invariance_obstruction` remains graded `FAIL` in `results.json`, while the exact mathematical obstruction stands proved in Lean and verified to `1.43e-13` on the flowed coordinates themselves.
+- **$SU(3)$ $T=0$ reference (`1,600` sweeps, `8 x 200` blocks):** `accept_rate = 0.9125`, `Re<w> = 0.66625 ± 0.16888` (`SNR = 3.945`, `1,333` pos / `267` neg), `4<S_B>_rw = 143.40 ± 0.54` (`1.13 sigma` from `144`). Ordered block sign means are `(-0.42, 1.00, 0.53, 0.89, 0.58, 1.00, 0.75, 1.00)` (block 0 contributes `73.88%` of squared deviations; halves `0.5000` vs `0.8325`), reflecting slow crossing of the codim-1 real Pfaffian nodal wall (all 8 blocks retained).
+
+### 3.4 Stage 4 $SU(4)$ Two-Start Tempered Flow & 5-$T$ Diagnostic
+Figure 3 (`figures/fig3_su4_tempered_flow_phase_and_ward.png`) displays the central $N = 4$ findings (`su4_flow.json`):
+- **Disjoint-start phase disagreement (`3.10–3.64 sigma`):** Despite high replica-exchange mobility (`25` round trips and swap rates `0.844–0.938` in both starts) and exact agreement in Cauchy Ward (`0.21–0.48 sigma`), `spread` (`64` sweeps, `24` warmup) yielded `Re<w_T> = 0.378±0.081` ($T=0$), `0.256±0.176` ($T=0.001$), `0.253±0.158` ($T=0.0022$), while `commuting` yielded `0.745±0.087`, `0.774±0.104`, `0.882±0.069` (compare independent 600-sweep $T=0$ reference: `0.502 ± 0.166`, `4<S_B>_rw = 265.71 ± 3.49`). A 64-sweep budget is too short to equilibrate slow $SU(4)$ phase sectors across disjoint starts.
+- **Exact Cauchy-theorem complex Ward (`PASS`):** Pooled reweighted $4\langle S_B(\phi_T)\rangle_{\text{full}} = 267.50 \pm 6.54$ ($T=0$), $271.02 \pm 5.16$ ($T=0.001$), and $262.62 \pm 7.82$ ($T=0.0022$) — all within $0.94\sigma$ of exact `270`, confirming exact homology and complex tangent Jacobian weighting.
+- **5-$T$ fixed-ensemble diagnostic (`16` thermal configs, $T \in [0.0005, 0.005]$):** Reveals the core dynamical bottleneck of standard holomorphic gradient flow in massless 10D IKKT. As $T$ increases from `0.0005` to `0.0050`, `delta_S_re` rises from `+0.419` to `+4.328` while `log|det J_T|` closely tracks it from `+0.417` to `+4.136`; the residual Jacobian phase stays benign (`0.9877–0.9996`), yet total displacement `mean ||phi_T - x||` grows to `0.0902` while `mean max|Im phi_T|` reaches only `0.00112` (**`~80x` smaller**). Exact importance-reweighted phase moves downward (`0.354 -> 0.337 -> 0.306 -> 0.269 -> 0.247`, ESS `15.93 -> 12.16 / 16`), while worst-case `im_drift_max` rises from `4.31e-9 rad` ($T=0.0005$) to `0.0464 rad` ($T=0.0035$) as `rk_steps=2` encounters near-nodal stiffness.
+- **Efficiency verdict (`FAIL`):** At `47.37x` empirical sweep overhead, even the inflated inverse-variance pooled gain `(0.781/0.548)^2 = 2.029` yields $\eta(T)/\eta(0) = 0.0428 \ll 0.50$. Standard dense-Jacobian holomorphic flow is ~23x–400x too expensive relative to real-axis reweighting at $N=4$.
+
+### 3.5 D4 Quadrupole & D5 Phase-Moment $T = 0$ Reference Exports
+Audited fail-closed in `reproduce.py` (enforcing D4/D5 contracts from commits `5c36688`, `e83971a`, `74ec6c3`):
+- **Provenance & join alignment:** Enclosing `p_grid = [0.0, 0.5, 1.0, 1.5, 2.0]` matches frozen `design_gate.json` (`4` shared grid points `[0, 0.5, 1, 2]` with D4 without interpolation; `1.5` is D3-native). Both-sides `block_id` uniqueness, exact `0..7` binding against `phase.n_blocks`, per-block `count == phase.block_size` (`200` for $SU(3)$, `75` for $SU(4)$), total `n_used` (`1,600` / `600`), and `n_invalid == 0` pass across all `16/16` blocks. Primary row-set alignment is the shared `s`-loop in `aed3204` `sampler.py` (`s < n_blocks * b_size`, `b_idx = s // b_size`), corroborated by reconstructed `(w_bar, se_complex)` matching `phase` to `<= 2.78e-17`.
+- **Division-free pairwise envelope & denominator stability:** Across all `90/90` block+pooled momentum entries (`45` $SU(3)$ + `45` $SU(4)$), $|A(p)| = |(DM - \operatorname{tr}(U_- U_+))/n^2| \le 0.02217$ ($SU(3)$) / `0.02233` ($SU(4)$), well inside the tolerance-adjusted bound $(2/3)(1 + 10^{-8})^2 \approx 0.6666666800$. Phase-rotation-invariant denominator checks clear `eps = 0.05` (`|D|/n = 0.66625` / `0.50246`, min LOO projections `0.61857` / `0.44022`), and recomputed `pooled_C_p` matches saved values to `0.000e+00`.
+- **$SU(3)$ real-sector checks:** Only bins `{0, 7, 8, 15}` are occupied with totals `(132, 527, 806, 135)` (`n_pos = b_7 + b_8 = 1,333`, `n_neg = b_0 + b_15 = 267`, other 12 bins `0`), `max|Re(D_b) - (n_+ - n_-)| = 0.0 <= 2.00001e-6`, `max||U_- - U_+^\dagger||_F = 8.14e-15 <= 3.2660e-6`, `max|Im M| = 1.26e-15 <= 1.3334e-6`.
+- **Scope limits on D4/D5:** Denominator stability does **not** calibrate physical quadrupole uncertainty; both $SU(3)$ (`SNR = 3.945`) and $SU(4)$ (`SNR = 3.026`) stay **`HOLD`** under D4b's `SNR >= 5` floor. Exact positive-rescaling invariance of `d4_quadrupole_sample` holds for $r^2 \ge 10^{-30}$; clipped configurations obey $Q_{\rm clip}(p) = f\,Q_{\rm exact}(\sqrt{f}\,p)$ with $f = r^2/\max(r^2, 10^{-30}) \in (0,1]$, preserving $\|Q_{\rm clip}\|_F^2 \le 2/3$. Physical D5 certificates remain `OPEN` (outward phase-error and joint bin-mass bounds are not proved here).
+
+---
+
+## 4. Verification & Reproducibility
+
+- Replay & verify handoff: `python3 -B -W error reproduce.py --check` (`REPRODUCE CHECK PASS: HF-INCOMPLETE`)
+- Pure-Init Lean 4.36.0 certification: `ELAN_OFFLINE=1 python3 -B lean_verify.py` (`16` theorems, `0` warnings, `0` sorry, `4/4` mutations fail)
+- Full test suite (unit, physics controls, D4/D5 peer fixtures, join/truncation/width/grid mutations, every-leaf handoff tamper, Arial-only `pdffonts`, 300-dpi PNGs, `report.md` hygiene, freeze immutability vs `9de877f`): `pytest -p no:cacheprovider -W error -v`
+
+---
+
+## Honest Open Limits
+
+1. **Under-equilibrated $SU(4)$ two-start phase (`HF-INCOMPLETE`):** Sixty-four post-warmup sweeps at $N = 4$ left a `3.10 sigma` ($T=0$) / `3.64 sigma` ($T=0.0022$) phase discrepancy between `spread` and `commuting` starts despite `25` replica round trips per start. No claim of $SU(4)$ phase improvement is made.
+2. **Real-gradient dominance & $O(D^3)$ Jacobian bottleneck:** In massless 10D IKKT, unguided holomorphic gradient flow displaces configurations `~80x` farther along real directions than imaginary directions at $T \le 0.005$ while incurring `47.4x` sweep cost overhead (`406.6x` per eval). Testing larger $T$ without phase-targeted flow or adaptive step control hits near-nodal stiffness (`im_drift_max = 0.046 rad` at $T = 0.0035$).
+3. **One near-nodal $SU(3)$ gradient roundoff excess (`1.64e-11` vs `1.0e-11`):** Although the exact real-subspace invariance theorem is machine-checked in Lean and `max|Im phi_T| = 1.43e-13`, one near-nodal probe out of 32 exceeded the frozen `1e-11` gradient tolerance via $O(\epsilon_{\rm mach}/\sigma_{\min}(M))$ inversion error; the frozen gate is left honestly `FAIL`.
+4. **Unverified minimum radius on `fc27c225` $T=0$ summaries:** Commit `aed3204` (`fc27c225`) logged `radius_median` and `radius_p99` without `min_r2` or `n_radius_clipped`, so the exact count of radius-floor-clipped rows ($r^2 < 10^{-30}$) is unverified on `fc27c225` (while the clipping-safe $\|Q_{\rm clip}\|_F^2 \le 2/3$ and $|A(p)|$ bounds still hold unconditionally). Post-run patched `sampler.py` adds `min_r2` and `n_radius_clipped` for future runs.
+5. **Single enclosing `p_grid` on `fc27c225` D4 export:** Because `aed3204` stores `p_grid` once on the enclosing `d4_export`, single-grid replay verifies grid order and tensor axis length but cannot independently detect an unlabelled intra-block momentum permutation; per-record ordered-grid checking is enforced in `pool_d4_records` for multi-record consumers.
+6. **Physical D4 quadrupole & D5 certificates remain `HOLD` / `OPEN`:** Both $T=0$ reference chains (`SNR = 3.945` at $SU(3)$, `3.026` at $SU(4)$) stay `HOLD` under D4b's `SNR >= 5` floor, no physical emergence or Lorentzian spacetime conclusion is drawn (Erratum 62), and DGX Spark FP64 projections (`15x`) are empirical CPU extrapolations not yet benchmarked on `spark-0808` hardware due to the `#411`/`#542` Spark SSH pause.

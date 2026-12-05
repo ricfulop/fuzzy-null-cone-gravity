@@ -80,6 +80,9 @@ def draw_all() -> list[str]:
     ax1.loglog(d_meas, pq_times, "^-", color="#2e7d32", lw=1.6, ms=6.0, label="Real-axis PQ eval (CPU)")
     ax1.xaxis.set_major_formatter(FuncFormatter(_plain_log_fmt))
     ax1.yaxis.set_major_formatter(FuncFormatter(_plain_log_fmt))
+    ax1.set_xticks([30, 80, 150, 240, 350])
+    ax1.set_xticklabels(["30", "80", "150", "240", "350"])
+    ax1.xaxis.set_minor_formatter(plt.NullFormatter())
     ax1.set_xlabel("Complexified dimension D = 10(N^2 - 1)")
     ax1.set_ylabel("CPU seconds per evaluation")
     ax1.set_title("A. Holomorphic Flow + Jacobian Cost Scaling")
@@ -95,6 +98,7 @@ def draw_all() -> list[str]:
     ax2.bar(x_pos, grad_errs, width=w, color="#2e7d32", label="Holomorphic grad rel err")
     ax2.bar(x_pos + w, hess_errs, width=w, color="#d35400", label="Analytic vs FD Hessian rel err")
     ax2.set_yscale("log")
+    ax2.set_ylim(1e-16, 5e-8)
     ax2.yaxis.set_major_formatter(FuncFormatter(_plain_log_fmt))
     ax2.set_xticks(x_pos)
     ax2.set_xticklabels(["SU(2)\nD=30", "SU(3)\nD=80", "SU(4)\nD=150"])
@@ -121,7 +125,9 @@ def draw_all() -> list[str]:
     ax1_r.plot(ts2, lj2, "s--", color="#2e7d32", lw=1.4, label="Mean log|det J_T|")
     ax1_r.set_ylabel("Mean log|det J_T|", color="#2e7d32")
     ax1_r.grid(False)
-    ax1.legend(loc="lower left", frameon=True)
+    h1, l1 = ax1.get_legend_handles_labels()
+    h2, l2 = ax1_r.get_legend_handles_labels()
+    ax1.legend(h1 + h2, l1 + l2, loc="upper left", frameon=True, fontsize=8)
 
     obs3 = s3_doc["real_subspace_obstruction"]
     bars_lbl = ["max|Im Pf|", "max|Im G|", "max|Im phi_T|"]
@@ -143,33 +149,59 @@ def draw_all() -> list[str]:
     fig.tight_layout()
     _save(fig, "fig2_su2_control_and_su3_obstruction")
 
-    # Figure 3: SU(4) two-start tempered holomorphic flow phase decomposition & Cauchy Ward.
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.2))
+    # Figure 3: SU(4) two-start disagreement, Cauchy Ward, and 5-T multi-T flow diagnostic.
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(13.8, 4.1))
     pooled = s4_doc["pooled_by_T"]
+    sp_reps = s4_doc["starts"]["spread"]["replicas"]
+    cm_reps = s4_doc["starts"]["commuting"]["replicas"]
     ts4 = [row["T"] for row in pooled]
-    tot_ph = [row["total_phase_re"] for row in pooled]
-    tot_se = [row["total_phase_se"] for row in pooled]
-    act_ph = [row["action_phase_re"] for row in pooled]
-    act_se = [row["action_phase_se"] for row in pooled]
-    jac_ph = [row["jac_phase_re"] for row in pooled]
-    jac_se = [row["jac_phase_se"] for row in pooled]
 
-    ax1.errorbar(ts4, tot_ph, yerr=tot_se, fmt="o-", color="#1f4e79", lw=2.0, capsize=4, label="Total Re<w_T>")
-    ax1.errorbar(ts4, act_ph, yerr=act_se, fmt="s--", color="#2e7d32", lw=1.5, capsize=3, label="Action phase Re<exp(-i Im S)>")
-    ax1.errorbar(ts4, jac_ph, yerr=jac_se, fmt="^:", color="#d35400", lw=1.5, capsize=3, label="Jacobian phase Re<det J/|det J|>")
-    ax1.set_xlabel("Flow time T (SU(4), pooled 2 starts)")
+    sp_ph = [r["total_phase"]["mean_re"] for r in sp_reps]
+    sp_se = [r["total_phase"]["se_re"] for r in sp_reps]
+    cm_ph = [r["total_phase"]["mean_re"] for r in cm_reps]
+    cm_se = [r["total_phase"]["se_re"] for r in cm_reps]
+    jac_ph = [row["jac_phase_re"] for row in pooled]
+
+    ax1.errorbar(ts4, sp_ph, yerr=sp_se, fmt="o-", color="#c0392b", lw=1.9, capsize=4, label="Spread start Re<w_T>")
+    ax1.errorbar(ts4, cm_ph, yerr=cm_se, fmt="s-", color="#1f4e79", lw=1.9, capsize=4, label="Commuting start Re<w_T>")
+    ax1.plot(ts4, jac_ph, "^--", color="#2e7d32", lw=1.5, label="Jacobian phase Re<det J/|det J|>")
+    ax1.set_xlabel("Flow time T (SU(4), 64 sweeps)")
     ax1.set_ylabel("Average phase real part")
-    ax1.set_title("A. SU(4) Tempered Flow Phase Decomposition")
-    ax1.legend(loc="best", frameon=True)
+    ax1.set_ylim(-0.22, 1.10)
+    ax1.set_title("A. SU(4) Disjoint Starts (3.1-3.6 sigma gap)")
+    ax1.legend(loc="lower left", frameon=True, fontsize=8)
 
     w4 = [row["ward_rw"] for row in pooled]
     w4_se = [row["ward_se"] for row in pooled]
-    ax2.errorbar(ts4, w4, yerr=w4_se, fmt="o-", color="#1f4e79", lw=1.8, capsize=4, label="Reweighted 4<S_B(phi_T)>")
+    ax2.errorbar(ts4, w4, yerr=w4_se, fmt="o-", color="#1f4e79", lw=1.9, capsize=4, label="Pooled 4<S_B(phi_T)>_full")
     ax2.axhline(270.0, color="#c0392b", ls="--", lw=1.4, label="Exact Cauchy Ward = 270")
     ax2.set_xlabel("Flow time T (SU(4), pooled 2 starts)")
     ax2.set_ylabel("4 <S_B(phi_T)>_full")
-    ax2.set_title("B. SU(4) Cauchy-Theorem Complex Ward Check")
-    ax2.legend(loc="best", frameon=True)
+    ax2.set_ylim(242.0, 290.0)
+    ax2.set_title("B. SU(4) Cauchy-Theorem Complex Ward")
+    ax2.legend(loc="lower left", frameon=True, fontsize=8)
+
+    probes = s4_doc["multi_T_probes"]
+    tp = [p["T"] for p in probes]
+    disp = [p["displacement_mean"] for p in probes]
+    imz = [p["max_imag_z_mean"] for p in probes]
+    imp_ph = [p["importance_reweighted_phase_re"] for p in probes]
+
+    ax3.semilogy(tp, disp, "o-", color="#1f4e79", lw=1.9, label="Mean ||phi_T - x|| (real-dom.)")
+    ax3.semilogy(tp, imz, "s--", color="#8e44ad", lw=1.8, label="Mean max|Im phi_T| (~80x smaller)")
+    ax3.set_ylim(1.5e-5, 0.25)
+    ax3.yaxis.set_major_formatter(FuncFormatter(_plain_log_fmt))
+    ax3.set_xlabel("Flow time T (16 thermal SU(4) configs)")
+    ax3.set_ylabel("Flow displacement magnitude")
+    ax3.set_title("C. 5-T Diagnostic: Real vs Imag Flow")
+    ax3_r = ax3.twinx()
+    ax3_r.plot(tp, imp_ph, "^:", color="#d35400", lw=1.7, label="Importance-rw Re<w_T>")
+    ax3_r.set_ylabel("Importance-rw Re<w_T>", color="#d35400")
+    ax3_r.set_ylim(0.15, 0.45)
+    ax3_r.grid(False)
+    h1, l1 = ax3.get_legend_handles_labels()
+    h2, l2 = ax3_r.get_legend_handles_labels()
+    ax3.legend(h1 + h2, l1 + l2, loc="lower right", frameon=True, fontsize=7.5)
     fig.tight_layout()
     _save(fig, "fig3_su4_tempered_flow_phase_and_ward")
 

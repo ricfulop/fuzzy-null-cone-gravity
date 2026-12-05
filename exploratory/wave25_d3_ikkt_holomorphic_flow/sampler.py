@@ -1,6 +1,7 @@
 """Exact T=0 HMC, Tempered Holomorphic-Flow MCMC, block jackknife, and D4 real-axis exports."""
 from __future__ import annotations
 
+import bisect
 import math
 import time
 
@@ -8,6 +9,156 @@ import numpy as np
 
 from flow import integrate_flow, populate_flow_phase
 from kernel_fast import HolomorphicIKKT
+
+PHASE_BIN_EDGES_16: tuple[float, ...] = tuple(
+    -math.pi + (2.0 * math.pi * k) / 16.0 for k in range(17)
+)
+
+
+def assign_phase_bin_16(w: complex) -> int:
+    """Assign a unit-modulus phase to one of 16 bins on [-pi, pi) with exact branch-cut handling.
+
+    Fixes signed-zero splitting at -1 +- 0j (krypton #327/#350, pumice #353):
+    exact negative real axis (w.real < 0, w.imag == 0) maps to bin 0;
+    tiny positive imaginary values whose atan2 rounds to +pi map to bin 15;
+    all other angles use bisect_right over PHASE_BIN_EDGES_16.
+    """
+    if w.real < 0.0 and w.imag == 0.0:
+        return 0
+    ang = float(math.atan2(w.imag, w.real))
+    if w.real < 0.0 and w.imag > 0.0 and ang >= math.pi:
+        return 15
+    idx = bisect.bisect_right(PHASE_BIN_EDGES_16, ang) - 1
+    return min(15, max(0, idx))
+
+
+def check_d4_denominator(
+    counts: list[int],
+    d_sums: list[complex],
+    eps: float = 0.05,
+    zero_var_policy: str = "EMPIRICAL_ZERO_VARIANCE_UNMIXED",
+) -> dict[str, object]:
+    """Phase-rotation-invariant denominator stability & complex phase-SNR guard (nickel #351/#359, krypton #368).
+
+    Checks:
+      1. Pooled |D|/n >= eps
+      2. Every delete-one-block magnitude |D - D_b| / (n - n_b) >= eps
+      3. Every delete-one-block aligned projection Re(conj(D/|D|) * (D - D_b)) / (n - n_b) >= eps
+      4. Explicit zero-variance policy ('CONSTANT_EXACT' vs 'EMPIRICAL_ZERO_VARIANCE_UNMIXED' -> HOLD)
+
+    Separately reports d4b_snr_ge_5 so denominator stability is never conflated with D4b uncertainty calibration (#374).
+    """
+    if len(counts) != len(d_sums) or len(counts) < 2:
+        raise ValueError("check_d4_denominator requires >= 2 matched blocks")
+    if any(isinstance(c, bool) or not isinstance(c, int) or c <= 0 for c in counts):
+        raise ValueError("Block counts must be strictly positive integers")
+    for d in d_sums:
+        if not (math.isfinite(d.real) and math.isfinite(d.imag)):
+            raise ValueError("Non-finite phase sum D_b")
+    if zero_var_policy not in ("CONSTANT_EXACT", "EMPIRICAL_ZERO_VARIANCE_UNMIXED"):
+        raise ValueError(f"Unsupported zero_var_policy: {zero_var_policy!r}")
+
+    k_blocks = len(counts)
+    n_tot = sum(counts)
+    d_tot = sum(d_sums, 0.0 + 0.0j)
+    w_bar = d_tot / float(n_tot)
+    pooled_mag = float(abs(w_bar))
+
+    v_blocks = [d / float(n) for d, n in zip(d_sums, counts)]
+    v_mean = sum(v_blocks, 0.0 + 0.0j) / float(k_blocks)
+    se2 = sum(abs(v - v_mean) ** 2 for v in v_blocks) / float(k_blocks * (k_blocks - 1))
+    se_complex = float(math.sqrt(se2))
+    if se_complex == 0.0:
+        snr_val = None
+        zero_var_status = zero_var_policy
+    else:
+        snr_val = float(abs(w_bar) / se_complex)
+        zero_var_status = "NONZERO_VARIANCE"
+
+    loo_mags: list[float] = []
+    loo_projs: list[float] = []
+    if pooled_mag < eps:
+        return {
+            "status": "HOLD",
+            "reason": "pooled_mag_below_floor",
+            "eps": float(eps),
+            "pooled_mag": pooled_mag,
+            "w_bar": [float(w_bar.real), float(w_bar.imag)],
+            "se_complex": se_complex,
+            "snr": snr_val,
+            "zero_var_status": zero_var_status,
+            "d4b_snr_ge_5": bool(snr_val is not None and snr_val >= 5.0),
+            "loo_mags": loo_mags,
+            "loo_projs": loo_projs,
+        }
+
+    u_hat = d_tot / abs(d_tot)
+    for b in range(k_blocks):
+        n_rem = n_tot - counts[b]
+        d_rem = d_tot - d_sums[b]
+        loo_mags.append(float(abs(d_rem) / float(n_rem)))
+        loo_projs.append(float((u_hat.conjugate() * d_rem).real / float(n_rem)))
+
+    for b, mag in enumerate(loo_mags):
+        if mag < eps:
+            return {
+                "status": "HOLD",
+                "reason": f"loo_mag_below_floor:{b}",
+                "eps": float(eps),
+                "pooled_mag": pooled_mag,
+                "w_bar": [float(w_bar.real), float(w_bar.imag)],
+                "se_complex": se_complex,
+                "snr": snr_val,
+                "zero_var_status": zero_var_status,
+                "d4b_snr_ge_5": bool(snr_val is not None and snr_val >= 5.0),
+                "loo_mags": loo_mags,
+                "loo_projs": loo_projs,
+            }
+
+    for b, proj in enumerate(loo_projs):
+        if proj < eps:
+            return {
+                "status": "HOLD",
+                "reason": f"loo_direction_reversal:{b}",
+                "eps": float(eps),
+                "pooled_mag": pooled_mag,
+                "w_bar": [float(w_bar.real), float(w_bar.imag)],
+                "se_complex": se_complex,
+                "snr": snr_val,
+                "zero_var_status": zero_var_status,
+                "d4b_snr_ge_5": bool(snr_val is not None and snr_val >= 5.0),
+                "loo_mags": loo_mags,
+                "loo_projs": loo_projs,
+            }
+
+    if se_complex == 0.0 and zero_var_policy == "EMPIRICAL_ZERO_VARIANCE_UNMIXED":
+        return {
+            "status": "HOLD",
+            "reason": "empirical_zero_variance_unmixed",
+            "eps": float(eps),
+            "pooled_mag": pooled_mag,
+            "w_bar": [float(w_bar.real), float(w_bar.imag)],
+            "se_complex": se_complex,
+            "snr": snr_val,
+            "zero_var_status": zero_var_status,
+            "d4b_snr_ge_5": False,
+            "loo_mags": loo_mags,
+            "loo_projs": loo_projs,
+        }
+
+    return {
+        "status": "OK",
+        "reason": "pass",
+        "eps": float(eps),
+        "pooled_mag": pooled_mag,
+        "w_bar": [float(w_bar.real), float(w_bar.imag)],
+        "se_complex": se_complex,
+        "snr": snr_val,
+        "zero_var_status": zero_var_status,
+        "d4b_snr_ge_5": bool(snr_val is not None and snr_val >= 5.0),
+        "loo_mags": loo_mags,
+        "loo_projs": loo_projs,
+    }
 
 
 def initial_config(model: HolomorphicIKKT, init_kind: str, rng: np.random.Generator) -> np.ndarray:
@@ -234,6 +385,7 @@ def run_t0_reference_hmc(
             "n_invalid": 0,
             "max_abs_im_w": 0.0,
             "phase_bin_counts_16": [0] * 16,
+            "phase_bin_sum_re_w_16": [0.0] * 16,
         }
         for b in range(n_blocks)
     ]
@@ -271,9 +423,11 @@ def run_t0_reference_hmc(
             if not (np.isfinite(w.real) and np.isfinite(w.imag) and abs(abs(w) - 1.0) < 1e-8):
                 d5b["n_invalid"] += 1
             else:
+                is_valid = True
                 if model.n <= 3:
                     if im_abs > 1e-8:
                         d5b["n_invalid"] += 1
+                        is_valid = False
                     elif w.real >= 0.0:
                         d5b["n_pos"] += 1
                     else:
@@ -283,9 +437,10 @@ def run_t0_reference_hmc(
                         d5b["n_pos"] += 1
                     else:
                         d5b["n_neg"] += 1
-                ang = float(np.angle(w))  # in (-pi, pi]
-                bin_id = min(15, max(0, int(((ang + math.pi) / (2.0 * math.pi)) * 16.0)))
-                d5b["phase_bin_counts_16"][bin_id] += 1
+                if is_valid:
+                    bin_id = assign_phase_bin_16(complex(w))
+                    d5b["phase_bin_counts_16"][bin_id] += 1
+                    d5b["phase_bin_sum_re_w_16"][bin_id] += float(w.real)
 
         if d4_blocks is not None and s < n_blocks * b_size:
             b_idx = s // b_size
@@ -338,19 +493,31 @@ def run_t0_reference_hmc(
                     ],
                 }
             )
-        c_pooled = []
-        for pi in range(len(d4_p_grid)):
-            cval = m_tot[pi] / d_tot - np.trace(um_tot[pi] @ up_tot[pi]) / (d_tot * d_tot)
-            c_pooled.append([float(cval.real), float(cval.imag)])
+        denom_guard = check_d4_denominator(
+            [int(blk["count"]) for blk in d4_blocks],
+            [complex(blk["D"]) for blk in d4_blocks],
+            eps=0.05,
+            zero_var_policy="CONSTANT_EXACT" if model.n == 2 else "EMPIRICAL_ZERO_VARIANCE_UNMIXED",
+        )
+        if denom_guard["status"] == "OK":
+            c_pooled: list[list[float]] | None = []
+            for pi in range(len(d4_p_grid)):
+                cval = m_tot[pi] / d_tot - np.trace(um_tot[pi] @ up_tot[pi]) / (d_tot * d_tot)
+                c_pooled.append([float(cval.real), float(cval.imag)])
+        else:
+            c_pooled = None
         d4_export = {
             "scope": "real_hermitian_t0_reference_only",
             "plane_axes": [0, 1, 2, 3],
             "momentum_axis": 3,
             "p_grid": [float(p) for p in d4_p_grid],
+            "status": denom_guard["status"],
+            "denominator_check": denom_guard,
             "pooled_C_p": c_pooled,
             "blocks": ser_blocks,
         }
 
+    r2_vals = radii * radii
     return {
         "N": model.n,
         "seed": seed,
@@ -362,6 +529,8 @@ def run_t0_reference_hmc(
         "sec_per_sweep": float(cpu_sec / sweeps),
         "radius_median": float(np.median(radii)),
         "radius_p99": float(np.quantile(radii, 0.99)),
+        "min_r2": float(np.min(r2_vals)),
+        "n_radius_clipped": int(np.sum(r2_vals < 1e-30)),
         "phase": phase_stat,
         "ward_pq": ward_pq,
         "ward_rw": ward_rw,
