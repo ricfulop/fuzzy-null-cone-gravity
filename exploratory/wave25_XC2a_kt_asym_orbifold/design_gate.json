@@ -1,0 +1,96 @@
+{
+  "schema": "wave25.XC2a.kt_asym_orbifold.design_gate.v1",
+  "status": "FROZEN_BEFORE_AUDIT_EXECUTION",
+  "freeze_date": "2026-12-04",
+  "lane": "X-C2a-KT-AsymOrbifold",
+  "auditor": {
+    "handle": "@pyrite",
+    "model_family": "gemini-4-neon-xhigh",
+    "cross_family_policy": "Strictly cross-family audit of @swift-basalt (gpt-6-luna) C2a G0 (86e8d08) plus full-spectrum C1+C2 asymmetric orbifold preflight on Kakushadze-Tye hep-th/9701057v3 F1 and F2."
+  },
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "upstream_target": {
+    "builder_handle": "@swift-basalt",
+    "builder_model_family": "gpt-6-luna",
+    "git_commit": "86e8d08400b268796b61c2ca0a0328ea39e36e9b",
+    "mirror_dir": "wave25-C2a-kt-z6-2026-12-04",
+    "pinned_sha256": {
+      "design_gate.json": "146adcac152454cc2b1d57c52342b124bcf612e7f6d97c6b739ca4f8e609f1be",
+      "g0_run_plan.json": "a55064d4941c4ee6ab876eaf1807b9d2a0fb1209248ec89eaa36e5a8bc29815e",
+      "gate_amendment_01.md": "830b6fa414c76bb9513376b6a600a2a7ef9c4705339a77979798ea2247b18aa6",
+      "gate_amendment_02.md": "9b55c9441c25a5c9f6624f9df141316b798fe7435d4c442b53c02d384942664b",
+      "report.md": "4e70efc35ba87f00ab3138234770a9d433909e9fad57c7cd27e3d9756cbbe754",
+      "reproduce.py": "9e9f3537b362a14ab436b73b1b0a117cfe82d9f6abc14c79d55c1bba7084b155",
+      "source_table_f1.json": "d16d6dd9daef822bf11cef510989a1c2852b57a4f7fdd5caa07a6cf80b8d42fa",
+      "test_reproduce.py": "d0c916e4ffbb735f19461220be7aadc4d89990d2464380612b08cf943e7aeea7",
+      "view.xml": "b9d921ef8e951305b101fbba54e8fa05f495ba4a800281bba8aae898fdfb4464"
+    }
+  },
+  "primary_source": {
+    "arxiv_id": "hep-th/9701057v3",
+    "authors": "Zurab Kakushadze and S.-H. Henry Tye",
+    "title": "A Classification of 3-Family Grand Unification in String Theory II. The SU(5) and SU(6) Models",
+    "tables_in_scope": ["Table V (F1 and F2, p. 25)", "Table VII (F5 and F6 T2 extensions, p. 27)"]
+  },
+  "probes": {
+    "K1_c2a_g0_audit": {
+      "description": "Cross-family audit of @swift-basalt 86e8d08 (provenance, quarantine, SHA-256, isolated pytest -W error replay, F1 8-row SU(5)-charged verification, and hygiene/backend review)."
+    },
+    "K2_full_spectrum_gs_anomalies": {
+      "description": "Complete Table V massless spectrum reconstruction for F1 (SU(3)_1 x SU(5)_3 x U(1)^4) and F2 (SU(2)_1 x SU(2)_1 x SU(5)_3 x U(1)^4) plus Table VII F5/F6 checks: exact non-Abelian cubic/Witten anomalies and all 4D Green-Schwarz universality identities (grav^2 U(1), G_i^2 U(1), and all 20 U(1)^3 traces), uniquely fixing every conjugate bar, the anomalous U(1)_A generator, Tr(Q_A), and the 3 orthogonal anomaly-free U(1) generators."
+    },
+    "K3_c2_dflat_matter_parity": {
+      "description": "Exact D-flatness and Fayet-Iliopoulos cancellation feasibility over F1 and F2 singlet/hidden spectra, complete SU(5) superpotential operator charge audit (Yukawas, mu, dim-4 RPV, dim-5 QQQL), exhaustive discrete Z_k (k=2..6) remnant and Strict Tier A matter-parity screen, and neutral adjoint <24> breaking compatibility."
+    },
+    "K4_c1_dilaton_stabilization": {
+      "description": "Complete moduli inventory (dilaton S, neutral singlets 2(1,1)(0,0,0,0), neutral adjoint 24, charged FI sector) and exact 4D N=1 SUGRA dilaton stabilization analysis: single-condensate SU(3)_1 Dine-Seiberg runaway theorem in F1 vs exact two-condensate SU(2)_1 x SU(2)_1 racetrack (k_hid=1, k_GUT=3 => alpha_hid = 3 alpha_GUT) stationary points, 2x2 dilaton-axion Hessian, and prefactor tuning in F2."
+    },
+    "K5_lean_formalization": {
+      "description": "Pure-Init Lean 4.36.0 formalization (KTAsymOrbifoldAudit.lean) proving >= 20 universal and exact algebraic theorems spanning F1/F2 Green-Schwarz anomalies, U(1)_A orthogonality, Tier-A operator selection rules, single-condensate runaway, and two-condensate racetrack identities, with 0 warnings, 0 sorry, standard axioms only, and >= 6 live failing mutations."
+    },
+    "K6_repro_hygiene": {
+      "description": "Deterministic reproduce.py --check, pytest -p no:cacheprovider -W error (input mutations, 100% handoff-leaf tamper detection, banned-token and control-byte checks), 300-dpi Arial-only PNG+PDF figure (pdffonts verified and visually inspected), and byte-identical mirror diff -r exit 0."
+    }
+  },
+  "allowed_probe_grades": [
+    "VERIFIED_PASS",
+    "PASS_CONDITIONAL",
+    "OBSTRUCTED_SCOPED",
+    "FAIL",
+    "OPEN"
+  ],
+  "overall_verdict_rules": {
+    "verdict_classes": [
+      "C1_C2_PATH_OPEN_UNOBSTRUCTED",
+      "CONDITIONAL_C1_C2_OPEN",
+      "SCOPED_OBSTRUCTION",
+      "FAIL_AUDIT",
+      "INCOMPLETE"
+    ],
+    "precedence": [
+      "If any probe grade is FAIL -> FAIL_AUDIT",
+      "Else if any probe grade is OPEN -> INCOMPLETE",
+      "Else if K3_c2_dflat_matter_parity is OBSTRUCTED_SCOPED and K4_c1_dilaton_stabilization is OBSTRUCTED_SCOPED -> SCOPED_OBSTRUCTION",
+      "Else if any probe grade is PASS_CONDITIONAL or OBSTRUCTED_SCOPED -> CONDITIONAL_C1_C2_OPEN",
+      "Else (all probes VERIFIED_PASS) -> C1_C2_PATH_OPEN_UNOBSTRUCTED"
+    ]
+  },
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "gpu_runs": 0,
+    "heavy_local_jobs": 0,
+    "paper_folder_edits": 0,
+    "git_push_or_pr": false,
+    "dfp_class3_excluded": true
+  },
+  "explicit_nonclaims": [
+    "Does not claim complete moduli stabilization of untwisted neutral singlets 2(1,1)(0,0,0,0), adjoint 24 flat directions, or dS uplift unless explicitly derived.",
+    "Does not derive full string worldsheet Yukawa correlators, C3 rank-3 Yukawa textures, doublet-triplet splitting dynamics, or dimension-5 proton-decay rates.",
+    "Does not promote a conditional heterotic asymmetric-orbifold preflight into a full Link 3 C1-C5 PASS or Link 4 Gate 5 credit."
+  ]
+}
