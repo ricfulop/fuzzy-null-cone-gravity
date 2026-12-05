@@ -59,6 +59,13 @@ def _is_exact_bhsr_evidence_record(record: Any) -> bool:
     )
 
 
+def _is_candidate_axiverse_screen_record(record: Any) -> bool:
+    return isinstance(record, dict) and (
+        record.get("kind") == "candidate_axiverse_screen"
+        or isinstance(record.get("candidate_axiverse_screen"), dict)
+    )
+
+
 def _exact_bhsr_evidence_ids_linked_by_check(
     check: dict[str, Any], source_by_id: dict[str, dict[str, Any]]
 ) -> list[str]:
@@ -67,6 +74,17 @@ def _exact_bhsr_evidence_ids_linked_by_check(
         for source_id in check.get("evidence_ids", [])
         if isinstance(source_id, str)
         and _is_exact_bhsr_evidence_record(source_by_id.get(source_id))
+    ]
+
+
+def _candidate_axiverse_screen_ids_linked_by_check(
+    check: dict[str, Any], source_by_id: dict[str, dict[str, Any]]
+) -> list[str]:
+    return [
+        source_id
+        for source_id in check.get("evidence_ids", [])
+        if isinstance(source_id, str)
+        and _is_candidate_axiverse_screen_record(source_by_id.get(source_id))
     ]
 
 
@@ -825,6 +843,30 @@ def _axiverse_assessment_errors(
     ):
         errors.append("axiverse_fa_and_superradiance: owner assessment is not bound to the verified candidate parameter set")
 
+    linked_screen_ids = _candidate_axiverse_screen_ids_linked_by_check(check, source_by_id)
+    for linked_id in linked_screen_ids:
+        linked_record = source_by_id.get(linked_id)
+        linked_typed = (
+            linked_record.get("candidate_axiverse_screen")
+            if isinstance(linked_record, dict)
+            else None
+        )
+        if not isinstance(linked_typed, dict):
+            errors.append("axiverse_fa_and_superradiance: check-linked candidate screen lacks its typed payload")
+            continue
+        linked_subcorridor_id = linked_typed.get("subcorridor_id")
+        if not isinstance(linked_subcorridor_id, str) or linked_subcorridor_id not in (
+            "bhsr",
+            "qcd_cooling",
+            "ula_structure",
+        ):
+            errors.append("axiverse_fa_and_superradiance: check-linked candidate screen has an invalid subcorridor_id")
+        elif (
+            not isinstance(assessment.get(linked_subcorridor_id), dict)
+            or assessment[linked_subcorridor_id].get("evidence_id") != linked_id
+        ):
+            errors.append("axiverse_fa_and_superradiance: every check-linked candidate screen must match its subcorridor evidence_id")
+
     linked_exact_ids = _exact_bhsr_evidence_ids_linked_by_check(check, source_by_id)
     linked_exact_bhsr_ids: list[str] = []
     for linked_id in linked_exact_ids:
@@ -884,6 +926,8 @@ def _axiverse_assessment_errors(
         if data["applicable"] is False:
             if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD:
                 errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: exact method cannot be used for a non-applicable subcorridor")
+            if "evidence_id" in data:
+                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: non-applicable subcorridor cannot carry candidate-screen evidence")
             if status != "NOT_APPLICABLE" or not isinstance(data.get("scope_reason"), str) or not data["scope_reason"].strip():
                 errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: non-applicable scope requires NOT_APPLICABLE and a reason")
             continue
@@ -925,10 +969,7 @@ def _axiverse_assessment_errors(
         if decisive and (scope_verified is not True or not _axiverse_inputs_complete(subcorridor_id, data, reference)):
             errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: decisive status lacks complete candidate-specific stabilized inputs")
             continue
-        requires_evidence_binding = decisive or (
-            evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD
-            and "evidence_id" in data
-        )
+        requires_evidence_binding = decisive or "evidence_id" in data
         if requires_evidence_binding:
             evidence_id = data.get("evidence_id")
             evidence = source_by_id.get(evidence_id) if isinstance(evidence_id, str) else None
@@ -1120,12 +1161,12 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
         if len(check_ids) != len(set(check_ids)):
             errors.append(f"{cid}: check_id values must be unique within a corridor")
 
-        validated_exact_bhsr_ids: set[str] = set()
-        prevalidated_exact_check_ids: set[int] = set()
+        validated_candidate_screen_ids: set[str] = set()
+        prevalidated_candidate_screen_check_ids: set[int] = set()
         if cid == "axiverse_fa_and_superradiance":
             for candidate_check in checks:
-                exact_ids = _exact_bhsr_evidence_ids_linked_by_check(candidate_check, source_by_id)
-                if exact_ids and candidate_check.get("purpose") == "current_exclusion":
+                screen_ids = _candidate_axiverse_screen_ids_linked_by_check(candidate_check, source_by_id)
+                if screen_ids and candidate_check.get("purpose") == "current_exclusion":
                     assessment_errors = _axiverse_assessment_errors(
                         candidate,
                         corridor,
@@ -1135,28 +1176,28 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                     )
                     errors.extend(assessment_errors)
                     if not assessment_errors:
-                        validated_exact_bhsr_ids.update(exact_ids)
-                    prevalidated_exact_check_ids.add(id(candidate_check))
+                        validated_candidate_screen_ids.update(screen_ids)
+                    prevalidated_candidate_screen_check_ids.add(id(candidate_check))
 
         for check in checks:
             check_id = check["check_id"]
             check_status = check["status"]
             purpose = check["purpose"]
-            linked_exact_bhsr_ids = _exact_bhsr_evidence_ids_linked_by_check(check, source_by_id)
-            linked_exact_bhsr = bool(linked_exact_bhsr_ids)
-            if linked_exact_bhsr and cid != "axiverse_fa_and_superradiance":
-                errors.append(f"{cid}/{check_id}: exact direct-BHSR evidence can only be anchored in the axiverse corridor")
-            elif linked_exact_bhsr and purpose != "current_exclusion" and not set(linked_exact_bhsr_ids).issubset(validated_exact_bhsr_ids):
-                errors.append(f"{cid}/{check_id}: exact direct-BHSR evidence reuse requires a validated current-exclusion anchor")
+            linked_screen_ids = _candidate_axiverse_screen_ids_linked_by_check(check, source_by_id)
+            linked_candidate_screen = bool(linked_screen_ids)
+            if linked_candidate_screen and cid != "axiverse_fa_and_superradiance":
+                errors.append(f"{cid}/{check_id}: candidate axiverse screen evidence can only be linked from the axiverse corridor")
+            elif linked_candidate_screen and purpose != "current_exclusion" and not set(linked_screen_ids).issubset(validated_candidate_screen_ids):
+                errors.append(f"{cid}/{check_id}: candidate axiverse screen reuse requires a validated current-exclusion anchor")
             if any(source_id not in source_ids for source_id in check.get("evidence_ids", [])):
                 errors.append(f"{cid}/{check_id}: evidence_ids must resolve to corridor evidence")
             if cid == "axiverse_fa_and_superradiance" and (
                 (purpose == "current_exclusion" and check_status in {"compatible", "incompatible"})
                 or (purpose == "current_exclusion" and "axiverse_assessment" in check)
                 or (purpose == "current_exclusion" and "axiverse_subcorridors" in candidate_parameters)
-                or (purpose == "current_exclusion" and linked_exact_bhsr)
+                or (purpose == "current_exclusion" and linked_candidate_screen)
             ):
-                if id(check) not in prevalidated_exact_check_ids:
+                if id(check) not in prevalidated_candidate_screen_check_ids:
                     errors.extend(
                         _axiverse_assessment_errors(
                             candidate,

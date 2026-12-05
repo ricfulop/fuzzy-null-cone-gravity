@@ -1,12 +1,19 @@
-# E-Schema v3.3.14 handoff audit
+# E-Schema v3.3.15 handoff audit
 
-Date: 2026-12-04  
-Scope: order-independent anchoring and reuse of optional, fully bound typed evidence with status-specific claims for exact direct-BHSR `OPEN` rows. No Link 3 candidate was scored and no compute job was launched.
+Date: 2026-12-05
+Scope: order-independent anchoring and reuse of optional, fully bound candidate axiverse screen evidence, including legacy records without exact-method fields. No Link 3 candidate was scored and no compute job was launched.
 
-## v3.3.14 change
+## v3.3.15 change
 
-- The axiverse current-exclusion check must anchor each exact BHSR record; its assessment is prevalidated before scanning checks, so future-sensitivity checks may reuse that same record regardless of document order. Future-only citations and substitutions reject. Exact evidence cited from another corridor remains invalid, and linked evidence triggers assessment validation even if assessment containers are absent.
-- An exact `OPEN` may omit typed evidence only when no exact BHSR evidence is linked by any check. No tests were run for v3.3.14.
+- Dispatch every check-linked `candidate_axiverse_screen` evidence record, not only records marked with the exact method or witness list. Each linked record must have a valid subcorridor and match that subcorridor's `evidence_id`; all supplied subcorridor evidence IDs receive candidate, digest, pin, status, scope, and claim binding.
+- Such records may be linked only from the axiverse corridor. A current-exclusion check must validate the binding before future-sensitivity checks may reuse the same record; future-only or substituted records reject. Evidence-free exact `OPEN` remains valid only when no candidate screen record is linked. No tests were run for v3.3.15.
+
+## Prior v3.3.14 and earlier changes
+
+### v3.3.14 change
+
+- The axiverse current-exclusion check anchors each exact BHSR record; its assessment is prevalidated before scanning checks, so future-sensitivity checks may reuse that same record regardless of document order. v3.3.15 broadens this binding and reuse rule to legacy candidate-screen records.
+- An exact `OPEN` may omit typed evidence only when no exact BHSR evidence is linked by any check.
 
 ## Prior v3.3.13 and earlier changes
 
