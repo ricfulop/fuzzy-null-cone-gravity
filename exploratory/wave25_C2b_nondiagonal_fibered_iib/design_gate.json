@@ -1,0 +1,148 @@
+{
+  "schema_version": "wave25-c2b-design-gate-v1",
+  "track": "wave25_C2b_nondiagonal_fibered_iib",
+  "owner": "@boron",
+  "core_link": "Link 3 (C1+C2) with Link 4 Day-0 handoff",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD must exit 1",
+  "scope": "Non-diagonal fibered Type IIB Calabi-Yau threefold moduli stabilization (C1) and chiral orientifold/D7 compatibility (C2) explicitly outside killed leading-order diagonal LVS (Decision D2, Errata 51, 53, 55), strictly disjoint from 24K/X24K (orome), 24N (Iwasawa IIA), Lane B (KS Route b), C1 (F-theory Z2 bisection), C2a (Kakushadze-Tye Z6), and C3 (F-theory Z3/Z4).",
+  "goal_alignment": {
+    "core_link_target": "Core Link 3 (C1 full moduli stabilization with positive Hessian + C2 chiral D7 compatibility) and Core Link 4 interface (Fibre Inflation r, axiverse Delta N_eff, short-range KK spectrum).",
+    "mechanism": "Test whether non-diagonal K3-fibered Type IIB geometries (Polytope 249 h11=3, P4_{1,1,2,2,6}[12] h11=2, P4_{1,1,2,2,2}[8] h11=2, and coupled non-diagonal intersecting-divisor deformations) escape D2's small-cycle stretch floor (g_s tau_s >= 2) and diagonal-divisor absence via (i) perturbative LVS (BBHL + 1-loop log + winding/F4) plus non-perturbative axion lifting, (ii) non-diagonal K3-fibered KKLT/racetrack, or (iii) coupled non-diagonal LVS, while certifying exact structural obstructions where they hold."
+  },
+  "primary_sources": [
+    {
+      "id": "CCQ08",
+      "arxiv": "0805.1029",
+      "role": "K3-fibered CY3 volume forms, Berg-Haack-Pajer string-loop scaling, P4_{1,1,2,2,6}[12] and 3-modulus K3 fibration"
+    },
+    {
+      "id": "LS22",
+      "arxiv": "2203.03362",
+      "role": "Perturbative LVS (pLVS) master potential, Polytope 249 (h11=3, h21=115, chi=-224, V=2 t1 t2 t3), orientifold involutions, Table 3 benchmarks S1-S9"
+    },
+    {
+      "id": "GHSV22",
+      "arxiv": "2204.06009",
+      "role": "Loop-control, local alpha'^3 / D7-O7 corrections, and parametric EFT control bounds in Type IIB"
+    },
+    {
+      "id": "BCLS24",
+      "arxiv": "2406.01694",
+      "role": "Global embedding of Fibre Inflation in pLVS on Polytope 249, Table I benchmarks M1-M8"
+    },
+    {
+      "id": "X23G",
+      "commit": "1b3520a",
+      "role": "Audited Erratum 53 LVS stretch thresholds (u = g_s tau_s >= 2; |chi_hat| >= 366.85/550.28/1100.56), covering-space tadpole convention Q_D3_cover vs (2/3)(h21_- + 1)"
+    }
+  ],
+  "frozen_thresholds": {
+    "weak_coupling_max_gs": "3/10",
+    "unit_stretch_min_tau_str": "2",
+    "curve_stretch_min_t_str": "1",
+    "alpha_prime_expansion_max_ratio": "1/10",
+    "loop_over_bbhl_control_max_ratio": "1/2",
+    "independent_crosscheck_max_rel_err": "1/1000000000",
+    "tadpole_conjecture_cover_coeff": "2/3",
+    "tadpole_conjecture_strong_cover_coeff": "4/3",
+    "bf_bound_ads4_m2L2": "-9/4",
+    "pi_enclosure": ["314159265/100000000", "314159266/100000000"],
+    "zeta3_enclosure": ["120205690/100000000", "120205691/100000000"],
+    "zeta2_enclosure": ["164493406/100000000", "164493407/100000000"]
+  },
+  "geometries": [
+    {
+      "id": "poly249",
+      "name": "Kreuzer-Skarke Polytope 249 (LS22 Sec. 5)",
+      "h11": 3,
+      "h21": 115,
+      "chi": -224,
+      "volume_poly": "2*t1*t2*t3",
+      "kahler_cone": "t1 > 0, t2 > 0, t3 > 0",
+      "c2_dot_D": [24, 24, 24],
+      "divisor_basis_topology": ["K3", "K3", "K3"],
+      "o7_involutions": [
+        {"name": "x7_flip", "O7_class": [2, 2, 2], "chi_O7": 240, "n_O3": 0, "h11_minus": 0},
+        {"name": "x1_flip", "O7_class": [2, 0, 0], "chi_O7": 48, "n_O3": 0, "h11_minus": 0}
+      ]
+    },
+    {
+      "id": "p11226_12",
+      "name": "Weighted projective K3 fibration P4_{1,1,2,2,6}[12] (CCQ08 Sec. 3.3)",
+      "h11": 2,
+      "h21": 128,
+      "chi": -252,
+      "volume_poly": "t1*t2^2 + (2/3)*t2^3",
+      "kahler_cone": "t1 > 0, t2 > 0",
+      "c2_dot_D": [24, 52],
+      "divisor_basis_topology": ["K3", "generic_nef"],
+      "o7_involutions": [
+        {"name": "z5_flip", "O7_class": [2, 4], "chi_O7": 256, "n_O3": 0, "h11_minus": 0}
+      ]
+    },
+    {
+      "id": "p11222_8",
+      "name": "Weighted projective K3 fibration P4_{1,1,2,2,2}[8] (Candelas et al.)",
+      "h11": 2,
+      "h21": 86,
+      "chi": -168,
+      "volume_poly": "2*t1*t2^2 + (4/3)*t2^3",
+      "kahler_cone": "t1 > 0, t2 > 0",
+      "c2_dot_D": [24, 56],
+      "divisor_basis_topology": ["K3", "generic_nef"],
+      "o7_involutions": [
+        {"name": "quadric_o7", "O7_class": [2, 2], "chi_O7": 160, "n_O3": 0, "h11_minus": 0}
+      ]
+    },
+    {
+      "id": "coupled_nondiag_lvs",
+      "name": "Parametric coupled non-diagonal 3-modulus K3-fibered deformation of V = t1*t2^2 - d*t3^3 + eps*t3*t2^2",
+      "h11": 3,
+      "h21": 115,
+      "chi": -224,
+      "volume_poly": "t1*t2^2 - (2/3)*t3^3 + eps*t3*t2^2",
+      "kahler_cone": "t1 > 0, t2 > 0, t3 < 0 (blowup convention) or shifted Mori cone",
+      "eps_grid": ["0", "1/20", "1/10", "1/5", "1/2", "1"]
+    }
+  ],
+  "tasks": {
+    "T1_fibred_lvs_inheritance": {
+      "allowed_grades": ["INHERITED_WITH_COUPLED_TEST", "COUPLED_ESCAPE_FOUND", "FAIL", "OPEN"],
+      "description": "Certify exact leading stretch inheritance 2 d (g_s tau_s)^(3/2) = xi_hat for all decoupled fibered LVS V = f_{3/2}(tau_big) - d tau_s^(3/2), and test coupled cross-term eps != 0 in exact N=1 SUGRA."
+    },
+    "T2_plvs_loop_control_and_axion_nogo": {
+      "allowed_grades": ["OBSTRUCTED_PURE_PERTURBATIVE", "ESCAPED_PERTURBATIVE", "OPEN"],
+      "description": "Certify (a) |Delta Y_1loop|/|Delta Y_BBHL| = 1 + (8 zeta(2)/(3 zeta(3))) g_s^2 > 1 at the leading pLVS minimum and (b) exact >= 1 massless axion no-go theorem for all W_np = 0 D-flat vacua."
+    },
+    "T3_poly249_exact_sugra_and_np_lifting": {
+      "allowed_grades": ["PASS_CONTROLLED_C1", "CONDITIONAL_NP_LIFTING", "OBSTRUCTED_CONTROL", "OPEN"],
+      "description": "Exact full N=1 SUGRA audit of Polytope 249 (LS22 S1-S9, BCLS24 M1-M8, topological Pi_7=144 vs 124 and S2 typo check) plus magnetized-divisor non-perturbative axion lifting."
+    },
+    "T4_nondiagonal_kklt_racetrack_and_coupled": {
+      "allowed_grades": ["PASS_POSITIVE_HESSIAN", "CONDITIONAL_ADS_SUSY", "OBSTRUCTED", "OPEN"],
+      "description": "Exact N=1 SUGRA solution of non-diagonal K3-fibered KKLT/racetrack on P4_{1,1,2,2,6}[12], P4_{1,1,2,2,2}[8], and Polytope 249 (no diagonal blowup, no pLVS loop breakdown), checking strict positive Hessian vs BF-stable AdS, unit stretch, alpha' control, and required |W0| + divisor rigidification."
+    },
+    "T5_chiral_d7_tadpole_and_link4_handoff": {
+      "allowed_grades": ["PASS", "CONDITIONAL", "FAIL", "OPEN"],
+      "description": "Certify orientifold fixed loci, Lefschetz h21_pm, covering/quotient D3 tadpole vs tadpole conjecture, Freed-Witten integrality, chiral D7 intersection spectrum I_ab, and structured Link 4 handoff for @voxel, @calcite, @swift-prism."
+    },
+    "T6_lean_and_independent_crosscheck": {
+      "allowed_grades": ["PASS", "FAIL", "OPEN"],
+      "description": "Pure-Init Lean 4.36.0 formalization (0 warnings, 0 sorry, standard axioms only, >= 3 live failing mutations) plus independent-implementation numerical cross-check <= 1e-9."
+    }
+  },
+  "verdict_classes": [
+    "GO_C1_PREFLIGHT",
+    "CONDITIONAL_C1_C2_OPEN",
+    "SCOPED_OBSTRUCTION",
+    "INCOMPLETE"
+  ],
+  "compute_policy": {
+    "remote_spend_usd": 0,
+    "backend": "local_cpu_lightweight",
+    "max_threads": 2,
+    "max_local_load1": 24,
+    "no_push_no_pr_no_paper_edits": true
+  }
+}
