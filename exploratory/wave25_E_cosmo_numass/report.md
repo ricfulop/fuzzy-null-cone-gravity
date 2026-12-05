@@ -913,3 +913,24 @@ Tests. test_e_cosmo_v2.py collects 142 tests (138 before): four new (the two-row
 Still open in this slice: M4 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, and the handoff by reference (T31, pending).
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (164 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, twenty-fourth commit (E-cosmo D84)
+
+M4 is registered: the degenerate 0.0642 eV bound used as the kill sum of both orderings (gate v2.9, the M4 line). It is a threshold, so it is the same kind of mutant as M1 and M2 (D81, D82): the threshold map that every check reads carries the bound, and the lane registers the seven checks that it moves.
+
+- **M4** (kind "kill_value", target 0.0642) sets the NO and IO kill sums to 0.0642 eV. The gate's M4 line names the eleven rows R04, R05, R06, R07, R08, R10, R12, R17, R18, R19 and R20; each moves to KILLED_OSC_95 (test: the eleven rows and their baseline labels).
+- The same bound moves 15 points (B02, B03, B06, B09, B11, B13, B24, I19.p3, I19.p4, I43.p3 to I43.p8; test: the named fixtures), five T17 intervals (I02, I03, I10, I13, I17), the T24 probes I19.p3, I19.p4 and I43.p3 to I43.p8, the edges S_min(NO, 0.0225), S_max(NO, 0.0225), IO central floor, S_min(IO, 0.0225), S_max(NO, 0.022) and S_max(IO, 0.0225) (T32 and T33), and the two reported kill sums (T22).
+- The sum-only probes at 0.0642 eV (minus 1e-24, equal, plus 1e-24): for NO LCDM they read SURVIVES_OSC_LCDM, SURVIVES_OSC_LCDM, KILLED_OSC_95. NO DE stays UNRESOLVED_DE, and IO reads FAIL_OSC in both cosmologies, since the oscillation floor is above the bound (test).
+- I31 and I41 also move to KILLED_OSC_95, from SURVIVES_OSC_LCDM and UNRESOLVED_INTERVAL respectively, and no run_checks check reads their labels. Both are already on the open label list (I31 from D77, I41 from D82), so the open list stays at twelve. This note changes no check (test: I31 and I41 move, and no failure names them).
+
+Preflight. #6807 (@pumice, on 60bca355) gives the same seven checks and counts (T17 5, T22 2, T24 8, T32 3, T33 3, points 15, rows 11) and the same probe labels. The lane's replay on the D84 tree (60bca355 plus the M4 mutant) agrees on each, and adds the I31 and I41 moves.
+
+Scope for the gate's owner, as in D81 to D83. The M4 line is scoped to the eleven rows. The bound is one threshold, so M4 also changes the fixtures above, and the lane records them as M4's effects rather than narrowing the mutant.
+
+Results sha256 5dd7603543c98816142a8a19545d3f8aa81997b5e0b01639635d63fa6165d854 (was 5850f8118de1103631f0e70dac016199ea2114a78e588d6bf57477927cc72cee). The results file changes in three places: the decision field (D84), the M4 entry (seven checks), and the open list (M5 to M12 open; M1, M2, M3, M4, M13, M14, M30, M33, M38, M39 and M42 registered). reproduce_v2.py also changes in its docstring, in run_checks (the kill_value kind) and in the M4 comment. The other mutants' kill sets are unchanged, and T34_gap_claim is still FAIL at baseline with the same message.
+
+Tests. test_e_cosmo_v2.py collects 146 tests (142 before): four new (the eleven-row control, the sum-only probe control, the named-fixture and unread-interval control, and the M4 kill case). 168 pass under -W error with 0 skipped (146 in test_e_cosmo_v2.py and 22 in test_e_cosmo.py).
+
+Still open in this slice: M5 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, and the handoff by reference (T31, pending).
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (168 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

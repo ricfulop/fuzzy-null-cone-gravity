@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D83).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D84).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -897,6 +897,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M1", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
     ("M2", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
     ("M3", ["points", "rows"]),
+    ("M4", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1071,6 +1072,84 @@ def test_M3_splits_into_the_kill_predicate_and_the_contact_predicate_and_the_uni
     assert moved_kill == ["B12", "R11", "R22"]
     assert moved_contact == ["B11"]
     assert _moved_point_ids(gate29, th, _m3_thresholds(gate29)) == sorted(moved_kill + moved_contact)
+
+
+# ---------------------------------------------------------------- M4, the degenerate 0.0642 eV bound as the kill sum (D84)
+
+def _m4_thresholds(gate):
+    bound = rp.dec_fraction("0.0642")
+    return {o: dict(t, kill_sum=bound) for o, t in rp.thresholds(gate).items()}
+
+
+def _moved_interval_ids(gate, th_b, th_m):
+    """The IDs of the interval and joint fixtures whose label changes between two threshold maps."""
+    moved = []
+    for fx in gate["interval_fixtures"]:
+        if fx.get("kind") == "joint":
+            a, _ = rp.joint_outcome(fx, th=th_b)
+            b, _ = rp.joint_outcome(fx, th=th_m)
+        else:
+            a, _ = rp.interval_outcome(fx, th_b)
+            b, _ = rp.interval_outcome(fx, th_m)
+        if a != b:
+            moved.append(fx["id"])
+    return sorted(moved)
+
+
+def test_M4_moves_exactly_the_eleven_rows_the_gate_names_to_KILLED_OSC_95(gates):
+    _, gate29 = gates
+    th, th4 = rp.thresholds(gate29), _m4_thresholds(gate29)
+    moved = [(r["id"], rp.point_outcome(r, th)[0], rp.point_outcome(r, th4)[0]) for r in gate29["rows"]
+             if rp.point_outcome(r, th)[0] != rp.point_outcome(r, th4)[0]]
+    assert moved == [("R04", "SURVIVES_OSC_LCDM", "KILLED_OSC_95"),
+                     ("R05", "SURVIVES_OSC_LCDM", "KILLED_OSC_95"),
+                     ("R06", "UNRESOLVED_CONTACT", "KILLED_OSC_95"),
+                     ("R07", "UNRESOLVED_CONVENTION", "KILLED_OSC_95"),
+                     ("R08", "UNRESOLVED_CONVENTION", "KILLED_OSC_95"),
+                     ("R10", "SURVIVES_OSC_LCDM", "KILLED_OSC_95"),
+                     ("R12", "UNRESOLVED_CONVENTION", "KILLED_OSC_95"),
+                     ("R17", "SURVIVES_OSC_LCDM", "KILLED_OSC_95"),
+                     ("R18", "UNRESOLVED_CONTACT", "KILLED_OSC_95"),
+                     ("R19", "UNRESOLVED_CONTACT", "KILLED_OSC_95"),
+                     ("R20", "UNRESOLVED_CONVENTION", "KILLED_OSC_95")]
+
+
+def test_M4_sum_only_probes_at_the_bound_read_SURVIVES_SURVIVES_KILLED_for_NO_LCDM_and_the_other_cells_do_not_move(gates):
+    _, gate29 = gates
+    th, th4 = rp.thresholds(gate29), _m4_thresholds(gate29)
+    bound = rp.dec_fraction("0.0642")
+    eps = F(1, 10 ** 24)
+    probes = (bound - eps, bound, bound + eps)
+    assert [rp.label(s, "NO", None, th4, "LCDM") for s in probes] == [
+        "SURVIVES_OSC_LCDM", "SURVIVES_OSC_LCDM", "KILLED_OSC_95"]
+    # NO DE stays UNRESOLVED_DE (rule 4 returns before the kill check); IO fails the oscillation floor in both cosmologies.
+    for ordering, cosmology, expected in (("NO", "DE", "UNRESOLVED_DE"), ("IO", "LCDM", "FAIL_OSC"),
+                                          ("IO", "DE", "FAIL_OSC")):
+        assert [rp.label(s, ordering, None, th, cosmology) for s in probes] == [expected] * 3
+        assert [rp.label(s, ordering, None, th4, cosmology) for s in probes] == [expected] * 3
+
+
+def test_M4_names_the_failing_fixtures_of_each_check_and_leaves_I31_and_I41_unread_by_every_check(gates):
+    """The gate's M4 line names the eleven rows. The bound is the kill sum of both orderings, which every check reads, so
+    M4 also moves 15 points, 8 T24 items, 5 T17 intervals, 3 + 3 edges and the two reported kill sums (D84). Two interval
+    fixtures move too, I31 and I41, and no run_checks check reads their labels: both are on the open label list (D77, D82).
+    This control names each one."""
+    gate28, gate29 = gates
+    fails, _ = rp.run_checks(gate28, gate29, "M4")
+    th, th4 = rp.thresholds(gate29), _m4_thresholds(gate29)
+    assert _names(fails["rows"]) == ["R04", "R05", "R06", "R07", "R08", "R10", "R12", "R17", "R18", "R19", "R20"]
+    assert _names(fails["points"]) == ["B02", "B03", "B06", "B09", "B11", "B13", "B24",
+                                       "I19.p3", "I19.p4", "I43.p3", "I43.p4", "I43.p5", "I43.p6", "I43.p7", "I43.p8"]
+    assert _names(fails["T17"]) == ["I02", "I03", "I10", "I13", "I17"]
+    assert _names(fails["T24"]) == ["I19.p3", "I19.p4", "I43.p3", "I43.p4", "I43.p5", "I43.p6", "I43.p7", "I43.p8"]
+    assert _names(fails["T32"]) == ["IO central floor", "S_max(NO, 0.0225)", "S_min(NO, 0.0225)"]
+    assert _names(fails["T33"]) == ["S_max(IO, 0.0225)", "S_max(NO, 0.022)", "S_min(IO, 0.0225)"]
+    assert _names(fails["T22"]) == ["IO kill_sum", "NO kill_sum"]
+    moved = _moved_interval_ids(gate29, th, th4)
+    assert moved == ["I02", "I03", "I10", "I13", "I17", "I31", "I41"]
+    assert [i for i in moved if i not in _names(fails["T17"])] == ["I31", "I41"]
+    named = {item.split(":")[0] for items in fails.values() for item in items}
+    assert "I31" not in named and "I41" not in named
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D83).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D84).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -44,7 +44,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): mutants M4 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1, M2, M3, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
+Outside this work (later slices): mutants M5 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1, M2, M3, M4, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
 replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
@@ -111,6 +111,8 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # "survival" (M2, D82) sets the survival edge equal to the kill sum, with no buffer; every reader of th sees it.
 # "lightest" (M3, D83) drops the lightest-mass kill and lightest-mass contact predicates in label(); every reader of th
 # sees it.
+# "kill_value" (M4, D84) sets the kill sum of both orderings to the degenerate 0.0642 eV bound, with no buffer; its target
+# is the bound, and every reader of th sees it.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -127,6 +129,7 @@ MUTANTS = {
     "M1": ("kill", "kill_sum set equal to the survival edge, no buffer"),
     "M2": ("survival", "survival edge set equal to the kill sum, no buffer"),
     "M3": ("lightest", "lightest-mass kill and lightest-mass contact predicates dropped"),
+    "M4": ("kill_value", "0.0642"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -135,7 +138,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              "M13": ["T17"], "M33": ["T24"],
              "M1": ["T17", "T22", "T24", "T32", "T33", "points", "rows"],
              "M2": ["T17", "T22", "T24", "T32", "T33", "points", "rows"],
-             "M3": ["points", "rows"]}
+             "M3": ["points", "rows"],
+             "M4": ["T17", "T22", "T24", "T32", "T33", "points", "rows"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill.
 KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -1378,6 +1382,7 @@ def run_checks(gate28, gate29, mutant=None):
     kill_sum_at_survival = False
     survival_at_kill = False
     lightest_off = False
+    kill_value = None
     rendering = "exact"
     if mutant is not None:
         kind, target = MUTANTS[mutant]
@@ -1394,6 +1399,8 @@ def run_checks(gate28, gate29, mutant=None):
             survival_at_kill = True       # M2 (D82): the survival edge is the kill sum, with no buffer
         elif kind == "lightest":
             lightest_off = True           # M3 (D83): the lightest-mass kill and contact predicates are dropped
+        elif kind == "kill_value":
+            kill_value = dec_fraction(target)   # M4 (D84): the kill sum of both orderings is the 0.0642 eV bound
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -1407,6 +1414,8 @@ def run_checks(gate28, gate29, mutant=None):
         th = {o: dict(t, survival=t["kill_sum"]) for o, t in th.items()}
     if lightest_off:
         th = {o: dict(t, lightest_kill=False, lightest_contact=False) for o, t in th.items()}
+    if kill_value is not None:
+        th = {o: dict(t, kill_sum=kill_value) for o, t in th.items()}
     refs_by_id = {r["id"]: r for r in refs}
     fails = {}
     fails["constants"] = check_constants_in_gate(gate29)
@@ -1472,7 +1481,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D83",
+        "decision": "D84",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1495,7 +1504,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M4-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M13, M14, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M5-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M13, M14, M30, M33, M38, M39 and M42 are "
                             "registered)", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }
