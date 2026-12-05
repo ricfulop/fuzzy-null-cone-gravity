@@ -672,7 +672,8 @@ def _correlated_fit(rho):
     cov = np.array([[s_om * s_om, rho * s_om * s_p], [rho * s_om * s_p, s_p * s_p]])
     fit["correlation"] = rho
     fit["cov"] = cov.tolist()
-    fit["hessian"] = (2.0 * np.linalg.inv(cov)).tolist()
+    h = 2.0 * np.linalg.inv(cov)
+    fit["hessian"] = (0.5 * (h + h.T)).tolist()  # exactly symmetric, so the exact checks judge only definiteness (A13)
     return fit
 
 
@@ -683,7 +684,8 @@ def test_an_indefinite_covariance_is_refused_though_the_consistency_guards_pass(
     fit = _correlated_fit(1.1)
     checks = gate.g2a_checks(fit, d)
     assert checks["sigma_and_correlation_match_cov"] is True
-    assert gate._positive_definite_pair(np.array(fit["cov"]), np.array(fit["hessian"])) is False
+    assert gate._hessian_is_symmetric_positive_definite(fit["hessian"]) is False
+    assert gate._cov_is_twice_inverse_hessian_n(fit["cov"], fit["hessian"]) is False
     assert np.linalg.eigvalsh(np.array(fit["hessian"]))[0] < 0.0
     assert checks["cov_is_twice_inverse_hessian"] is False
     assert gate.judge_g2a(fit, d) == "FAIL"
@@ -692,7 +694,8 @@ def test_an_indefinite_covariance_is_refused_though_the_consistency_guards_pass(
 def test_a_positive_definite_covariance_with_real_correlation_is_still_accepted():
     d = _design()
     fit = _correlated_fit(0.5)
-    assert gate._positive_definite_pair(np.array(fit["cov"]), np.array(fit["hessian"])) is True
+    assert gate._hessian_is_symmetric_positive_definite(fit["hessian"]) is True
+    assert gate._cov_is_twice_inverse_hessian_n(fit["cov"], fit["hessian"]) is True
     assert gate.g2a_checks(fit, d)["cov_is_twice_inverse_hessian"] is True
     assert gate.judge_g2a(fit, d) == "PASS"
 
@@ -1229,9 +1232,11 @@ def _a11_pair(record):
 
 
 def _a11_rescaled(cov, hess, scales):
-    # x = S y: the Hessian transforms as S H S and the covariance as S^-1 Cov S^-1, so the pair stays consistent
+    # x = S y: the Hessian transforms as S H S and the covariance as S^-1 Cov S^-1. Each entry multiplies the same two
+    # factors in either order, so a symmetric pair stays exactly symmetric after rescaling (A13).
     s = np.asarray(scales, dtype=float)
-    return (cov / s[:, None]) / s[None, :], (hess * s[:, None]) * s[None, :]
+    inv = 1.0 / s
+    return cov * np.outer(inv, inv), hess * np.outer(s, s)
 
 
 def test_a11_is_recorded_before_the_g2c_fit():
@@ -1278,7 +1283,6 @@ def test_a11_an_extreme_asymmetric_pair_is_refused_without_a_warning(sign):
     hess = [[1.0, sign * 1e308], [-sign * 1e308, 1.0]]
     cov = [[2.0, 0.0], [0.0, 2.0]]
     assert gate._hessian_is_symmetric_positive_definite(hess) is False
-    assert gate._positive_definite_pair(cov, hess) is False
     assert gate._cov_is_twice_inverse_hessian_n(cov, hess) is False
 
 
@@ -1355,9 +1359,10 @@ def test_a12_the_verdict_is_unchanged_by_a_power_of_two_common_scale(power):
 
 
 def test_a12_the_hessian_must_be_exactly_symmetric_not_merely_within_a_tolerance():
-    # The float guard of A07 (iv) accepts a relative asymmetry of 2**-52 and keeps doing so; the exact Newton residual does not.
+    # The float guard of A07 (iv) accepted a relative asymmetry of 2**-52 under its 1e-9 tolerance. A13 removes that tolerance,
+    # so the exact Hessian check and the exact Newton residual both refuse the pair.
     hess = [[2.0, 1.0], [1.0 + 2.0 ** -52, 2.0]]
-    assert gate._hessian_is_symmetric_positive_definite(hess) is True
+    assert gate._hessian_is_symmetric_positive_definite(hess) is False
     assert gate._newton_is_minus_hinv_gradient([0.0, 0.0], hess, [0.0, 0.0]) is False
 
 
@@ -1385,3 +1390,113 @@ def test_a12_non_finite_inputs_are_refused_without_a_warning():
 def test_a12_vectors_and_matrix_of_different_lengths_are_refused_as_malformed():
     with pytest.raises(ValueError):
         gate._newton_is_minus_hinv_gradient([0.0, 0.0], np.eye(3).tolist(), [0.0, 0.0, 0.0])
+
+
+# --- A13: exact covariance block and exact Hessian check, replacing the float forms of A07 (iv), A09 and A11 ----------------
+
+
+def test_a13_is_recorded_before_the_g2c_fit():
+    a13 = [a for a in _design()["amendments"] if a["id"] == "A13"]
+    assert len(a13) == 1
+    assert a13[0]["pre_grid"] is True and a13[0]["before_calibration_fit"] is True
+    assert set(a13[0]["amends"]) == {"calibration_targets.G2a", "calibration_targets.G2b", "gates.G2a", "gates.G2b"}
+
+
+def test_a13_bound_is_the_exact_decimal_and_not_the_binary64_value():
+    assert gate.COV_BLOCK_TOLERANCE == Fraction(1, 10**9)
+    assert gate.COV_BLOCK_TOLERANCE != Fraction(1e-9)
+    assert gate.COV_BLOCK_TOLERANCE ** 2 == gate.NEWTON_RESIDUAL_BOUND_SQUARED
+
+
+def test_a13_archived_pairs_are_exactly_symmetric_and_pass_the_exact_checks():
+    for path, record in ((gate.CALIBRATION_PATH, "G2a"), (gate.CALIBRATION_G2B_PATH, "G2b")):
+        fit = gate.load_json_strict(path)["fit"]
+        assert gate._exact_symmetric(gate._exact_matrix(fit["cov"])), record
+        assert gate._exact_symmetric(gate._exact_matrix(fit["hessian"])), record
+        assert gate._cov_is_twice_inverse_hessian_n(fit["cov"], fit["hessian"]) is True, record
+        assert gate._hessian_is_symmetric_positive_definite(fit["hessian"]) is True, record
+
+
+def _k_family_pair(k, eps=1e-9):
+    # Board #2067: H = I and Cov = 2 (I + S), with S = eps [[0, 1, q], [1, 0, 0], [q, 0, 0]] and q = 2**-k.
+    q = 2.0 ** -k
+    s = [[0.0, eps, eps * q], [eps, 0.0, 0.0], [eps * q, 0.0, 0.0]]
+    cov = [[2.0 * ((1.0 if i == j else 0.0) + s[i][j]) for j in range(3)] for i in range(3)]
+    return cov, np.eye(3).tolist()
+
+
+@pytest.mark.parametrize("k", [0, 24, 26, 30, 40, 60])
+def test_a13_the_k_family_of_board_2067_is_refused_exactly(k):
+    # The spectral norm of S is eps sqrt(1 + q^2). The binary64 value of 1e-9 exceeds the decimal bound, so each k lies above it.
+    eps, q = Fraction(1e-9), Fraction(2.0 ** -k)
+    assert eps * eps * (1 + q * q) > gate.COV_BLOCK_TOLERANCE ** 2
+    cov, eye = _k_family_pair(k)
+    assert gate._cov_is_twice_inverse_hessian_n(cov, eye) is False
+
+
+@pytest.mark.parametrize("k, expected", [(25, False), (26, True)])
+def test_a13_the_q_term_decides_the_k_family_at_the_decimal_bound(k, expected):
+    # One ulp below the binary64 value of 1e-9 lies about 1.4e-16 relative inside the decimal bound, so the residual
+    # eps sqrt(1 + q^2) is inside it exactly when q^2 is at most about 2.9e-16, that is k >= 26.
+    cov, eye = _k_family_pair(k, eps=float(np.nextafter(1e-9, 0.0)))
+    assert gate._cov_is_twice_inverse_hessian_n(cov, eye) is expected
+
+
+@pytest.mark.parametrize("k, expected", [(31, True), (30, False)])
+def test_a13_a_non_identity_hessian_is_decided_at_the_exact_threshold(k, expected):
+    # H = [[3, 1], [1, 1]] and Cov = 2 H^-1 + x [[0, 1], [1, 0]] with x = 2**-k. The residual H^(1/2) (x [[0, 1], [1, 0]] / 2) H^(1/2)
+    # has spectral norm x (1 + sqrt(3)) / 2, about 1.366 x: at most 1e-9 for x = 2**-31 and above it for x = 2**-30.
+    x = 2.0 ** -k
+    hess = [[3.0, 1.0], [1.0, 1.0]]
+    cov = [[1.0, -1.0 + x], [-1.0 + x, 3.0]]
+    assert gate._cov_is_twice_inverse_hessian_n(cov, hess) is expected
+
+
+def test_a13_the_contact_at_the_decimal_bound_is_decided_exactly():
+    below = float(np.nextafter(1e-9, 0.0))
+    eye = np.eye(2).tolist()
+    assert gate._cov_is_twice_inverse_hessian_n([[2.0, 2.0 * below], [2.0 * below, 2.0]], eye) is True
+    assert gate._cov_is_twice_inverse_hessian_n([[2.0, 2.0 * 1e-9], [2.0 * 1e-9, 2.0]], eye) is False
+    above = float(np.nextafter(1e-9, 1.0))
+    assert gate._cov_is_twice_inverse_hessian_n([[2.0, 2.0 * above], [2.0 * above, 2.0]], eye) is False
+
+
+@pytest.mark.parametrize("k, expected", [(4, True), (5, False), (6, False)])
+def test_a13_the_three_entry_witness_of_boards_2132_and_2134_separates_the_decimal_bound(k, expected):
+    # H = I3 and Cov = 2 (I + S), with S12 = S21 = nextafter(binary64 1e-9, 0) and S13 = S31 = k 2**-58. The residual norm is
+    # sqrt(a^2 + b^2): inside the decimal bound for k = 4 and above it for k = 5 and 6. The binary64 bound would accept k = 5.
+    a = float(np.nextafter(1e-9, 0.0))
+    b = k * 2.0 ** -58
+    s = [[0.0, a, b], [a, 0.0, 0.0], [b, 0.0, 0.0]]
+    cov = [[2.0 * ((1.0 if i == j else 0.0) + s[i][j]) for j in range(3)] for i in range(3)]
+    assert gate._cov_is_twice_inverse_hessian_n(cov, np.eye(3).tolist()) is expected
+
+
+def test_a13_asymmetry_is_refused_at_any_size():
+    tiny = 2.0 ** -60
+    eye = np.eye(2).tolist()
+    assert gate._hessian_is_symmetric_positive_definite([[1.0, tiny], [0.0, 1.0]]) is False
+    assert gate._cov_is_twice_inverse_hessian_n(eye, [[1.0, tiny], [0.0, 1.0]]) is False
+    assert gate._cov_is_twice_inverse_hessian_n([[2.0, tiny], [0.0, 2.0]], eye) is False
+
+
+def test_a13_an_indefinite_or_singular_hessian_is_refused_exactly():
+    assert gate._hessian_is_symmetric_positive_definite([[1.0, 0.0], [0.0, -1.0]]) is False
+    assert gate._hessian_is_symmetric_positive_definite([[1.0, 1.0], [1.0, 1.0]]) is False
+    assert gate._cov_is_twice_inverse_hessian_n([[2.0, 0.0], [0.0, -2.0]], [[1.0, 0.0], [0.0, -1.0]]) is False
+    assert gate._cov_is_twice_inverse_hessian_n([[2.0, 0.0], [0.0, 2.0]], [[1.0, 1.0], [1.0, 1.0]]) is False
+
+
+A13_POWER_SCALES = [
+    ("G2a", (2.0 ** -200, 2.0 ** 200)),
+    ("G2a", (2.0 ** -300, 2.0 ** 100)),
+    ("G2b", (2.0 ** -200, 1.0, 2.0 ** 200)),
+    ("G2b", (2.0 ** -300, 2.0 ** 100, 1.0)),
+]
+
+
+@pytest.mark.parametrize("record, scales", A13_POWER_SCALES)
+def test_a13_power_of_two_rescalings_of_the_archived_pairs_are_exact(record, scales):
+    cov, hess = _a11_rescaled(*_a11_pair(record), scales)
+    assert gate._cov_is_twice_inverse_hessian_n(cov.tolist(), hess.tolist()) is True
+    assert gate._hessian_is_symmetric_positive_definite(hess.tolist()) is True

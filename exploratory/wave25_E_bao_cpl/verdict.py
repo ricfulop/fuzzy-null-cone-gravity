@@ -274,54 +274,55 @@ def _cov_matches_sigmas(fit):
     )
 
 
-def _symmetric_within_tolerance(mat):
-    return bool(np.allclose(mat, mat.T, rtol=1e-9, atol=0.0))
-
-
-def _equilibrate(hess):
-    """Jacobi equilibration of a Hessian (A11): D = diag(sqrt(H_ii)) and H -> D^-1 H D^-1, which has unit diagonal.
-
-    The scaling is applied in two stages, row and then column, so that no product of two scales is ever formed.
-    """
-    d = np.sqrt(np.diag(hess))
-    s = 1.0 / d
-    return d, (hess * s[:, None]) * s[None, :]
-
-
-def _equilibrate_pair(cov, hess):
-    """The stored pair under the same equilibration (A11): Cov -> D Cov D with H -> D^-1 H D^-1.
-
-    A diagonal congruence leaves the A09 residual unchanged in exact arithmetic, so only rounding can move. Rounding in
-    the equilibrated pair does not depend on the parameter units, which the raw spectrum does (board #1964).
-    """
-    d, hess_eq = _equilibrate(hess)
-    return (cov * d[:, None]) * d[None, :], hess_eq
-
-
-def _positive_definite_pair(cov, hess):
-    """The stored pair is symmetric, the Hessian is positive definite, and Cov has a Cholesky factor (A07, A09, A11).
-
-    Positive definiteness is decided by a successful Cholesky factorization of the equilibrated matrices. The eigenvalues
-    of the raw Hessian are not used: their rounding is relative to the largest entry, so the verdict would depend on the
-    parameter units. Overflow and invalid operations are refused, not warned.
-    """
-    cov = np.asarray(cov, dtype=float)
-    hess = np.asarray(hess, dtype=float)
-    try:
-        with np.errstate(over="raise", invalid="raise"):
-            if not (_symmetric_within_tolerance(cov) and _symmetric_within_tolerance(hess)):
-                return False
-            if not np.all(np.diag(hess) > 0.0):
-                return False
-            cov_eq, hess_eq = _equilibrate_pair(cov, hess)
-            np.linalg.cholesky(hess_eq)
-            np.linalg.cholesky(cov_eq)
-    except (FloatingPointError, np.linalg.LinAlgError):
-        return False
-    return True
-
-
 COV_CONGRUENCE_TOLERANCE = 1e-9  # numerical consistency bound for the A06 covariance rule (A09), not a physics threshold
+COV_BLOCK_TOLERANCE = Fraction(repr(COV_CONGRUENCE_TOLERANCE))  # the same bound as an exact decimal, 1/10^9 (A13)
+
+
+def _exact_matrix(value):
+    """A square matrix of stored binary64 values, read exactly as rationals (A12, A13). A ragged matrix raises."""
+    size = len(value)
+    if any(len(row) != size for row in value):
+        raise ValueError("matrix must be square")
+    return [[Fraction(float(entry)) for entry in row] for row in value]
+
+
+def _exact_symmetric(mat):
+    """Exact symmetry with no tolerance (A13). An asymmetric matrix is refused, and no symmetric part is taken."""
+    size = len(mat)
+    return all(mat[i][j] == mat[j][i] for i in range(size) for j in range(i))
+
+
+def _exact_matmul(a, b):
+    """Exact product of rational matrices (A13)."""
+    inner = len(b)
+    width = len(b[0])
+    return [
+        [sum((a[i][t] * b[t][j] for t in range(inner)), Fraction(0)) for j in range(width)] for i in range(len(a))
+    ]
+
+
+def _exact_positive_semidefinite(mat):
+    """Exact positive semidefiniteness of a symmetric matrix of Fractions, by Gaussian elimination (A13).
+
+    A negative pivot refutes it. A zero pivot is admissible only when the rest of its row is zero, and then that variable
+    is decoupled and skipped. A zero pivot with a nonzero entry in its row leaves a principal 2 x 2 minor of determinant
+    below zero, so the matrix is refused. A positive pivot is eliminated exactly.
+    """
+    work = [list(row) for row in mat]
+    size = len(work)
+    for j in range(size):
+        pivot = work[j][j]
+        if pivot < 0:
+            return False
+        if pivot == 0:
+            if any(work[j][k] != 0 for k in range(j + 1, size)):
+                return False
+            continue
+        for i in range(j + 1, size):
+            factor = work[i][j] / pivot
+            for k in range(j + 1, size):
+                work[i][k] -= factor * work[j][k]
+    return True
 
 
 def _cov_is_twice_inverse_hessian(fit):
@@ -428,47 +429,41 @@ def _all_finite(*values):
 
 
 def _hessian_is_symmetric_positive_definite(hess):
-    """A07 check (iv): the stored Hessian of chi2 is symmetric and positive definite (A11: a guarded Cholesky test)."""
+    """A07 check (iv), exact (A13): the stored Hessian of chi2 is exactly symmetric and positive definite.
+
+    The 1e-9 symmetry tolerance and the float Cholesky test of A07, A09 and A11 are removed. An asymmetric Hessian is
+    refused at any size of asymmetry, and positive definiteness is an exact LDL^T factorization with positive pivots.
+    """
     if not _all_finite(hess):
         return False
-    mat = np.asarray(hess, dtype=float)
-    try:
-        with np.errstate(over="raise", invalid="raise"):
-            if not _symmetric_within_tolerance(mat):
-                return False
-            if not np.all(np.diag(mat) > 0.0):
-                return False
-            _, mat_eq = _equilibrate(mat)
-            np.linalg.cholesky(mat_eq)
-    except (FloatingPointError, np.linalg.LinAlgError):
-        return False
-    return True
+    mat = _exact_matrix(hess)
+    return _exact_symmetric(mat) and _exact_ldl(mat) is not None
 
 
 def _cov_is_twice_inverse_hessian_n(cov, hess):
-    """Cov = 2 H^-1 with H the Hessian of chi2, both positive definite (A06), in the equilibrated form of A09 and A11.
+    """A06 covariance rule, exact (A13): Cov = 2 H^-1 with H symmetric and positive definite, to the A09 bound.
 
-    With H = L L^T (Cholesky of the equilibrated Hessian), Cov = 2 H^-1 is equivalent to 0.5 L^T Cov L = I. The full
-    2-norm of that residual is dimensionless and unchanged by a diagonal rescaling of the parameters, so no entry of Cov
-    can hide behind a tolerance set by another entry. H is never inverted. Overflow and invalid operations read as FAIL.
+    Write H = F F^T for any invertible F, and S = F^T Cov F / 2 - I, so that the A09 residual is the spectral norm of S.
+    With R = H Cov H / 2 - H, the block matrix [[eps H, R], [R^T, eps H]] is congruent, through diag(F^-1, F^-1), to
+    [[eps I, S], [S^T, eps I]], which is positive semidefinite exactly when ||S||_2 <= eps. The test is one exact
+    semidefiniteness check of the stored values: H is never inverted or factored in floats, Cov is never averaged, and the
+    only tolerance is the bound itself. Cov and H must be exactly symmetric, and H exactly positive definite.
     """
     if not _all_finite(cov, hess):
         return False
-    mat_c = np.asarray(cov, dtype=float)
-    mat_h = np.asarray(hess, dtype=float)
-    try:
-        with np.errstate(over="raise", invalid="raise"):
-            if not _positive_definite_pair(mat_c, mat_h):
-                return False
-            cov_eq, hess_eq = _equilibrate_pair(mat_c, mat_h)
-            factor = np.linalg.cholesky(hess_eq)
-            congruence = 0.5 * (factor.T @ cov_eq @ factor)
-            if not np.all(np.isfinite(congruence)):
-                return False
-            residual = np.linalg.norm(congruence - np.eye(mat_h.shape[0]), 2)
-    except (FloatingPointError, np.linalg.LinAlgError):
+    h = _exact_matrix(hess)
+    c = _exact_matrix(cov)
+    size = len(h)
+    if len(c) != size:
+        raise ValueError("Cov and the Hessian must have the same size")
+    if not (_exact_symmetric(c) and _exact_symmetric(h)) or _exact_ldl(h) is None:
         return False
-    return bool(residual <= COV_CONGRUENCE_TOLERANCE)
+    hch = _exact_matmul(h, _exact_matmul(c, h))
+    r = [[hch[i][j] / 2 - h[i][j] for j in range(size)] for i in range(size)]
+    eps_h = [[COV_BLOCK_TOLERANCE * h[i][j] for j in range(size)] for i in range(size)]
+    upper = [eps_h[i] + r[i] for i in range(size)]
+    lower = [[r[j][i] for j in range(size)] + eps_h[i] for i in range(size)]
+    return _exact_positive_semidefinite(upper + lower)
 
 
 NEWTON_RESIDUAL_TOLERANCE = 1e-9  # relative bound on the Newton residual (A10, exact form A12), not a physics threshold
