@@ -31,8 +31,10 @@ def bds08_alpha_over_pi_m2():
 
 
 def run(spin_override=None):
+    def bad(x):
+        raise ValueError(x)
     with open(os.path.join(HERE, "p5_a6_results.json")) as fh:
-        p5 = json.load(fh)["L_alpha_over_pi_m2"]
+        p5 = json.loads(fh.read(), parse_constant=bad)["L_alpha_over_pi_m2"]
     spin, scal = bds08_alpha_over_pi_m2()
     if spin_override:
         spin.update(spin_override)
