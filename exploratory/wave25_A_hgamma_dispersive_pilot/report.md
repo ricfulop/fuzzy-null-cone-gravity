@@ -185,6 +185,7 @@ No PASS credit: the HMRV fig. 5 boundary is uncertified SDPB output.
 | G0 comment | MINOR | Mellin-order comment inverted (@swift-pyrite) |
 | D25 | MAJOR (own, fixed; @pumice #2402) | f63a93a5 promotion accepted corrupted R_low counts and a relabelled G2 rung; now bound to frozen 101/199 counts and c1 = 28.01, G1c consistency required |
 | XA1G-m2 | MINOR (@cobalt, fixed D29) | M_W and the W beta 1/240 were literals; now bound to pinned inputs (w_sector_v1 mass_gev; A4b M1 f10e255 blob ef05a7da) with exact cross-checks |
+| D30 | MINOR (own, fixed; @pumice #2552) | Promotion ignored the R_low summary header; now requires L = 200 in both and Ig2 K_remainder = 60 |
 | D24 | MINOR (own, fixed) | c014b483 spelled the banned token in g1_rlow_extend.py's run-view marker; now built at runtime |
 
 ## Reproduce and test
@@ -195,7 +196,7 @@ PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project --with python-flint==0.
     --with pytest python -m pytest -p no:cacheprovider -W error -q test_a1loop.py
 ```
 
-`test_a1loop.py`: 63 tests, 0 skipped. They cover:
+`test_a1loop.py`: 69 tests, 0 skipped. They cover:
 - Headline numbers, plus independent recomputation of C_inf at b = 296.0625 for c1 = 28.0033 and 28.01.
 - Mutation tests:
   - c1 = 27.5 gives C_inf(1000) < 0.

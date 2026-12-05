@@ -310,6 +310,21 @@ def test_corrupt_rlow_counts_block_promotion(monkeypatch, pair):
         monkeypatch.undo()
 
 
+@pytest.mark.parametrize("name,key,value", [
+    ("g1_ig1_results_L200.json", "L", 198), ("g1_ig1_results_L200.json", "L", 0),
+    ("g1_ig1_results_L200.json", "L", 200.0), ("g1_ig1_results_L200.json", "L", "200"),
+    ("g1_ig2_results_L200.json", "L", 198), ("g1_ig2_results_L200.json", "K_remainder", 40),
+])
+def test_corrupt_rlow_header_blocks_promotion(monkeypatch, name, key, value):
+    def m(d):
+        d[key] = value
+        return d
+    _patched_json(monkeypatch, name, m)
+    h = reproduce.build_handoff()
+    assert all(h["G1_per_c1"][c]["G1_grade"] in ("OPEN", "FAIL") for c in LADDER)
+    assert h["c1_star"] is None and h["G2"]["grade"] == "FAIL"
+
+
 def test_relabelled_g2_rung_fails(monkeypatch):
     def drop(d):
         d["ladder"]["28.01"]["n_certified_positive"] -= 1

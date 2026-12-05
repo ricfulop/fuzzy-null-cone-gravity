@@ -64,6 +64,8 @@ G1C_PIN = {"file": "provenance/pumice_g1c_exact_ceiling_handoff.json",
            "board": "#1871"}
 G1C_COORD_FACTORS = {"vertex_bands": "0.97596155", "lumen_region2_component_shift_informational": "0.96188315"}
 AUDIT_OK = ("AUDIT_CONFIRMED", "AUDIT_CONFIRMED_WITH_NOTES")
+RLOW_L = 200  # frozen R_low spin cutoff (header "L" of both g1_*_results_L200.json)
+RLOW_IG2_K = 60  # frozen Ig2 lower-bound remainder order (header "K_remainder")
 RLOW_COUNTS = {"Ig1": 101, "Ig2": 199}  # even l in [2, 200] and all l in [2, 200] at L = 200 (frozen)
 G2_FROZEN_C1 = "28.01"  # frozen G2 rung (pumice #1596); never re-derived from c1_star
 
@@ -153,9 +155,12 @@ def build_handoff():
     cinf = {r["c1"]: r for r in ci["results"]}
     prov = rtail_provenance()
     per_c1 = {}
+    # D30 (pumice #2552): the declared cutoff (and Ig2 remainder order) must match the promoted label
+    hdr_ok = (type(i1.get("L")) is int and i1["L"] == RLOW_L and type(i2.get("L")) is int and i2["L"] == RLOW_L
+              and type(i2.get("K_remainder")) is int and i2["K_remainder"] == RLOW_IG2_K)
     for s in ladder:
         # D25 (pumice #2402): require the frozen L = 200 counts, not just "all certified"
-        rlow = (i1["ladder"][s]["n_spins"] == i1["ladder"][s]["n_certified_positive"] == RLOW_COUNTS["Ig1"]
+        rlow = hdr_ok and (i1["ladder"][s]["n_spins"] == i1["ladder"][s]["n_certified_positive"] == RLOW_COUNTS["Ig1"]
                 and i2["ladder"][s]["n_spins"] == i2["ladder"][s]["n_certified_positive"] == RLOW_COUNTS["Ig2"])
         linf = bool(cinf[s]["certified"])
         linf_neg = cinf[s]["mid"]["status"] == "NEGATIVE" or cinf[s]["low"]["status"] == "NEGATIVE"
