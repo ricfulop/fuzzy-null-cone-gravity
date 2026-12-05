@@ -1710,14 +1710,12 @@ def test_a17_is_recorded_before_the_g2c_fit_and_settles_the_g2c_contract():
     assert a17[0]["pre_grid"] is True and a17[0]["before_calibration_fit"] is True
     assert set(a17[0]["amends"]) == {"calibration_targets.G2c", "gates.G2c"}
     assert ids.index("A17") == ids.index("A16") + 1
-    assert amendments[-1]["id"] == "A17"
+    assert ids.index("A18") == ids.index("A17") + 1
     assert "A17 was made after the G2a and G2b fits and before any G2c fit" in d["freeze_note"]
     rows = [line.split("\t") for line in (HERE / "decisions.tsv").read_text(encoding="utf-8").splitlines()]
     assert all(len(row) == 5 for row in rows)
-    assert rows[-1][0] == "A17" and rows[-1][4] == "AMENDMENT"
+    assert any(row[0] == "A17" and row[4] == "AMENDMENT" for row in rows)
     report = (HERE / "report.md").read_text(encoding="utf-8")
-    assert "with seventeen pre-grid amendments" in report
-    assert "A08 to A17" in report
     assert "A17, settlement of the G2c contract before the fit" in report
 
 
@@ -1725,3 +1723,69 @@ def test_a17_the_window_endpoints_are_the_binary64_values_of_g2c_window():
     lo, hi = gate.g2c_window(_design())
     assert (lo, hi) == (4.6264239967849425, 5.048501630480656)
     assert lo < hi
+
+
+# --- A18: exact arithmetic of the G2c correlation and its guards, recorded before the G2c fit. -----------------------
+
+def test_a18_is_recorded_before_the_g2c_fit_and_pins_the_exact_correlation_arithmetic():
+    d = _design()
+    amendments = d["amendments"]
+    ids = [a["id"] for a in amendments]
+    a18 = [a for a in amendments if a["id"] == "A18"]
+    assert len(a18) == 1
+    assert a18[0]["pre_grid"] is True and a18[0]["before_calibration_fit"] is True
+    assert set(a18[0]["amends"]) == {"calibration_targets.G2c", "gates.G2c"}
+    assert ids.index("A18") == ids.index("A17") + 1
+    assert amendments[-1]["id"] == "A18"
+    assert "A18 was made after the G2a and G2b fits and before any G2c fit" in d["freeze_note"]
+    rows = [line.split("\t") for line in (HERE / "decisions.tsv").read_text(encoding="utf-8").splitlines()]
+    assert all(len(row) == 5 for row in rows)
+    assert rows[-1][0] == "A18" and rows[-1][4] == "AMENDMENT"
+    report = (HERE / "report.md").read_text(encoding="utf-8")
+    assert "with eighteen pre-grid amendments" in report
+    assert "A08 to A18" in report
+    assert "A18, exact arithmetic of the G2c correlation" in report
+
+
+def _exact_two_way_guard(c12, s1, s2, rho):
+    """A18 (c): the two-way test of A16 (c)(ii) and |rho| < 1, decided in Fraction on the stored decimal values."""
+    from decimal import Decimal
+
+    r = Fraction(Decimal(c12)) / (Fraction(Decimal(s1)) * Fraction(Decimal(s2)))
+    x = Fraction(Decimal(rho))
+    tol = Fraction(1, 10**9)
+    return abs(x - r) <= tol * abs(r) and abs(r - x) <= tol * abs(x) and abs(x) < 1
+
+
+def test_a18_the_grading_fixture_of_krypton_is_refused_exactly_and_the_next_decimal_passes():
+    boundary = "0.003333333330000000003333333330000000003333"
+    next_decimal = "0.003333333330000000003333333330000000003334"
+    assert _exact_two_way_guard("0.001", "0.3", "1", boundary) is False
+    assert _exact_two_way_guard("0.001", "0.3", "1", next_decimal) is True
+
+
+def test_a18_the_natural_form_differs_from_the_producer_route_on_some_control_and_the_grade_is_unchanged():
+    import random
+    from decimal import Decimal, ROUND_HALF_EVEN, localcontext
+
+    rng = random.Random(20261204)
+    p = 40
+    differs = 0
+    for _ in range(400):
+        a = Decimal(rng.randrange(10**39, 10**40))
+        b = Decimal(rng.randrange(10**39, 10**40))
+        with localcontext() as ctx:
+            ctx.prec = p
+            ctx.rounding = ROUND_HALF_EVEN
+            s1 = a.sqrt()
+            s2 = b.sqrt()
+            rho_target = Decimal(rng.randrange(-9 * 10**39, 9 * 10**39)) / Decimal(10**40)
+            c12 = rho_target * s1 * s2
+            r = Fraction(c12) / (Fraction(s1) * Fraction(s2))
+            exact = Decimal(r.numerator) / Decimal(r.denominator)
+            natural = c12 / (s1 * s2)
+        assert _exact_two_way_guard(c12, s1, s2, exact) is True
+        assert _exact_two_way_guard(c12, s1, s2, natural) is True
+        if exact != natural:
+            differs += 1
+    assert differs >= 1
