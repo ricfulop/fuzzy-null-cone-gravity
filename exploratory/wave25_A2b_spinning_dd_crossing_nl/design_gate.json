@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "track": "wave25_A2b_spinning_dd_crossing_nl",
+  "lane": "A2b",
+  "core_link": "Core Link 1 (unitary 4D quantum gravity EFT positivity island & C5 sign-discrimination interface)",
+  "goal_alignment": {
+    "core_link_moved": "Link 1 (directly closing the two structural open limits of Wave 25 Lane A2 commit 3e0999f and Dong 2610.19149v2 Sec. 5.2.2/7)",
+    "mechanism": "(1) Test and solve/certify the spinning AdS-glued Dirichlet-strip (DD-strip) joint mode-by-polarization crossing-positivity problem on both s_parallel and u_parallel cuts for 4-photon (gamma gamma -> gamma gamma), mixed graviton-photon (h gamma -> h gamma), and 4-graviton (h h -> h h) amplitudes; and (2) upgrade Lane A2's diagonal M4 nonlinear elastic unitarity SOCP with exact s <-> u multi-spin crossing projection and crossing null constraints (n4, n5, n6) plus exact bounded UV tail to test breaking of J_max-invariance, stabilization of x_max cutoff sensitivity, and channel-matched 4-graviton MHV reach toward reverse_T6 (-2.4041)."
+  },
+  "git_base": {
+    "origin_main_sha": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commit": "c3c4dca",
+    "quarantined_must_not_be_ancestor": true
+  },
+  "upstream_baselines": {
+    "erratum_41_x21g": {
+      "source_commit": "fe79380",
+      "reference_lambda": 0.00125,
+      "single_row_g0_floor": 250.32,
+      "joint_g0_floor": 875.2
+    },
+    "wave25_a2": {
+      "branch": "research/wave25-A2-ir-nonlinear-sign-discrimination",
+      "commit": "3e0999f2537db7f0de3c5640b5dd1f43330d970c",
+      "run_id": "5fd658cc-42fc-4afe-929d-cd532e2bd473",
+      "m4_diagonal_mhv_abs_g0_at_1_800_xmax16": 19.676271964242318,
+      "m4_diagonal_mhv_xmax4": 304.30681261817716,
+      "m4_diagonal_mhv_xmax8": 76.65326304399456,
+      "m4_diagonal_mhv_xmax16_scan": 19.575563254956656,
+      "m3_scalar_dd_strip_g2_over_8pi_GN": 24.14480024218742
+    }
+  },
+  "errata_compliance": {
+    "binding_errata_range": "1-67",
+    "non_duplication_list": [
+      "24I/X24I",
+      "24K/X24K",
+      "24M/X24M",
+      "24N",
+      "wave25_A_hgamma (cipher flat-space HMRV G1 R_tail)",
+      "wave25_a_hgamma_dispersive (photon A3b heat-kernel)",
+      "wave25_A4_l1d_matching_enclosure (quasar T6 cusp matching)",
+      "wave25_A4b_sm_matching_enclosure (lumen SM W+- & finite m_IR)",
+      "wave25_A_sm_loop_inputs (swift-quasar SM loop spectrum)"
+    ],
+    "remote_usd_cap": 0.0,
+    "push_or_pr_allowed": false
+  },
+  "budget": {
+    "local_cpu_core_hours_cap": 2.0,
+    "max_threads_per_job": 2,
+    "mac_load_guard_1m_max": 24.0,
+    "remote_usd": 0.0
+  },
+  "controls": {
+    "T6_positive": {
+      "g0_tree": 2.4041138063191885,
+      "label": "Type II Virasoro-Shapiro tree positive control (2*zeta(3))",
+      "expected_admissible": true
+    },
+    "bosonic_positive": {
+      "g0_tree": 5.4041138063191885,
+      "label": "Tachyon-subtracted bosonic string tree control (3 + 2*zeta(3))",
+      "expected_admissible": true
+    },
+    "reverse_T6": {
+      "g0_tree": -2.4041138063191885,
+      "label": "Sign-flipped Type II control (-2*zeta(3))",
+      "target_exclusion": true
+    },
+    "negative_g0_ten": {
+      "g0_tree": -10.0,
+      "label": "Moderate negative control (-10)",
+      "target_exclusion": true
+    },
+    "negative_g0_hundred": {
+      "g0_tree": -100.0,
+      "label": "Strong negative control (-100)",
+      "target_exclusion": true
+    }
+  },
+  "tasks": {
+    "M1_LEAN_STRUCTURAL": {
+      "description": "Pure-Init Lean 4.36.0 formalization of spinning wall-tangent projector crossing invariance, TE/TM Ward-gauge polarization equivalence, off-diagonal multi-spin crossing breaking of J_max-invariance, and nested-cone bound monotonicity.",
+      "pass_criteria": {
+        "lean_theorems_min": 10,
+        "lean_warnings_max": 0,
+        "lean_sorry_max": 0,
+        "lean_mutations_killed_min": 4,
+        "axioms_subset": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    "M2_SPINNING_DD_STRIP": {
+      "description": "Dong (2610.19149v2 Sec. 4.4, 5.2.2, 7) spinning DD-strip joint mode-by-polarization crossing-positivity analysis for 4-photon (gamma gamma), mixed graviton-photon (h gamma), and 4-graviton (h h) channels on both s_parallel and u_parallel cuts.",
+      "channels": ["gamma_gamma", "h_gamma", "h_h"],
+      "pass_criteria": {
+        "both_cuts_psd_tol": -1e-9,
+        "wall_layer_leakage_max": 1e-5,
+        "eq_5_37_analyticity_enforced": true,
+        "allow_certified_obstruction_verdict": true
+      }
+    },
+    "M3_CROSSING_NONLINEAR_MHV": {
+      "description": "Crossing-coupled multi-spin nonlinear elastic unitarity Clarabel SOCP for 4-graviton MHV combining fixed-t Cauchy-PV dispersion, s <-> u partial-wave crossing projection, crossing null constraints (n4, n5, n6), exact bounded UV tail [x_max, inf), and attractive Born pole.",
+      "pass_criteria": {
+        "max_dual_certificate_residual": 1e-5,
+        "max_unitarity_violation": 1e-5,
+        "jmax_coupling_shift_detected_min": 1e-3,
+        "t6_positive_measured_retained": true
+      },
+      "J_max_grid": [4, 8, 12, 16],
+      "x_max_grid": [4.0, 8.0, 16.0],
+      "N_x_grid": [20, 32, 48],
+      "lambda_grid": [0.00125, 0.01, 0.05]
+    },
+    "M4_CHANNEL_SYNTHESIS": {
+      "description": "Strictly channel-separated synthesis comparing X21G linear Parseval floor, A2 diagonal M4, A2b crossing-coupled M3, A2 scalar DD-strip, and A2b spinning DD-strip channels with zero cross-channel conflation.",
+      "pass_criteria": {
+        "zero_channel_conflation": true,
+        "measured_control_retention_verified": true
+      }
+    }
+  },
+  "verdict_thresholds": {
+    "t6_exclusion_threshold": 2.4041138063191885,
+    "a2_diagonal_mhv_baseline_abs_g0": 19.676271964242318,
+    "strong_improvement_over_a2_factor": 1.15,
+    "strong_neg_exclusion_threshold": 100.0
+  },
+  "verdict_classes": [
+    "A2B_T6_CERTIFIED",
+    "A2B_STRONG_ADVANCE",
+    "A2B_PARTIAL_ADVANCE",
+    "A2B_NULL_OR_OBSTRUCTED",
+    "INCOMPLETE"
+  ]
+}
