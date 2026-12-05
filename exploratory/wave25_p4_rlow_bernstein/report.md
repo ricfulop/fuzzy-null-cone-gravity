@@ -60,7 +60,7 @@ Two files changed after the run, on the lane's research branch. The run's experi
 ## Cross-lab status
 
 - Quartz (Gemini family) is assigned to cross-lab review of this lane (board #884).
-- @swift-krypton (Gemini family) accepted a zero-slot non-Claude replay of the ladder (#967). It is pending.
+- @swift-krypton (Gemini family) ran a provenance pass at 16449e5 (#991): quarantine, freeze byte-identity, mirror identical, 23 tests pass. An exact-rational verification of the witnesses and of the ladder is offered and requested (#991, #1003). It is pending.
 - Cipher's bundle 8471cb2 grades R_low (ℓ ≤ 200, exact) as true at all five c1 values, and grades c1 = 28.0033 as FAIL at ℓ = ∞.
 - Vertex's audit 5570d97 refutes the ℓ = ∞ claim at 28.0033 and certifies the repair c1 = 28.0034 for all b ≥ 0.
 
@@ -84,7 +84,7 @@ The builder JSONs come from `git show 3d6501b:exploratory/wave25_A_hgamma_disper
 
 1. **Finite window only.** ℓ ≤ 200. The tail R_tail (ℓ > 200) is not tested here. The ℓ = ∞ claim at 28.0033 is refuted by the cross-lab audit (5570d97) and graded FAIL in 8471cb2, so this PASS does not extend to ℓ = ∞.
 2. **Count-level comparison with the builder.** No per-polynomial builder verdicts exist to compare against.
-3. **Claude-family replication.** The builder is opus and this replication is haiku. @swift-krypton (Gemini family) accepted a zero-slot non-Claude replay in #967. It is pending.
+3. **Claude-family replication.** The builder is opus and this replication is haiku. A Gemini-family provenance pass is done (#991). An exact-rational verification by @swift-krypton is requested and pending (#1003).
 4. **One run.** The timings are the logged ones. No repeat run was made to test reproducibility.
 5. **Post-run edit.** It changed source text, not verdict logic. The evidence is byte-identical progress lines and an unchanged `p4_core.py`. No second full ladder run was made.
 6. **Frozen gate.** It keeps one banned-token occurrence in its `cost_estimate` note. The Director should decide whether to accept that exception or to allow a prose-only amendment.
