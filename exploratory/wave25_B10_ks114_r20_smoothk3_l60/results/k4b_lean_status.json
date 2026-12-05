@@ -1,0 +1,144 @@
+{
+  "all_theorems_zero_axioms": false,
+  "axiom_map": {
+    "k1_all_even_2K_scaling_law": [],
+    "k1_all_even_champ1_c0_exact": [],
+    "k1_all_even_champ1_exact_pfv_equations": [],
+    "k1_all_even_champ1_parity_and_Q": [],
+    "k1_all_even_champ1_weak_gs_and_covDW": [],
+    "k1_all_even_champ2_parity_and_Q": [],
+    "k1_l60_case1_tadpole_identities": [],
+    "k1_mirror_cubic_all_even_and_hrr": [],
+    "k1_p_ref_interior_mori_positive": [],
+    "k1_smallest_w0_champ_Q_and_weak_gs": [],
+    "k2_all26_bulk_o7_frozen": [],
+    "k2_bulk_113_partition": [],
+    "k2_cross_geometry_det_comparison": [],
+    "k2_d152_19_curves_rank16_signature": [],
+    "k2_d152_sym_k_section_counts": [],
+    "k2_det_neg_15_square_free": [],
+    "k2_discriminant_Z15_zero_nonzero_isotropic": [],
+    "k2_nikulin_margin_plus_5": [],
+    "k2_o3_and_lefschetz_sum_240": [],
+    "k2_smooth_k3_d152_topology": [],
+    "k3_e110_f2_universal_bound": [],
+    "k3_e134_17_unit_farkas_weights": [],
+    "k3_e134_f2_universal_bound": [],
+    "k3_e134_log10_wall_gt_341_all_even_covDW": [],
+    "k3_e134_log10_wall_gt_346_all_even_5shell": [],
+    "k3_e134_log10_wall_gt_650_smallest_w0": [],
+    "k3_full_r_star_181_over_28_bounds": [],
+    "k3_k3_disjoint_94_r_star_eq_1": [],
+    "k3_sugra_226_mode_count": [],
+    "k3_sugra_ads4_bf_bound_universal": [
+      "propext"
+    ]
+  },
+  "compile_returncode": 0,
+  "compile_zero_warnings": true,
+  "hygiene_violations": [],
+  "k4b_lean_pure_init_pass": true,
+  "lean_file": "lean/B10Cert.lean",
+  "lean_file_sha256": "dece14b4564298f3ee0693b609699bb0cc7a75f6500a313dcee66510222acdbc",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutant_results": [
+    {
+      "killed": true,
+      "mutant_id": "M01_K1_l60_case1_budget",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M02_K1_champ1_Q_wrong",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M03_K1_champ1_Kp_nonzero",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M04_K1_champ2_margin",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M05_K1_mori_interior",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M06_K2_bulk_113_sum",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M07_K2_d152_sym_k",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M08_K2_det_15_squarefree",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M09_K2_Z15_isotropic",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M10_K3_r_star_181_28",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M11_K3_e134_farkas_sum",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M12_K3_e134_log10_wall_346",
+      "returncode": 1
+    }
+  ],
+  "mutants_killed": 12,
+  "mutants_total": 12,
+  "pure_init_zero_imports": true,
+  "schema_version": "wave25_b10_k4b_lean_status_v1",
+  "theorem_count": 30,
+  "theorems": [
+    "k1_l60_case1_tadpole_identities",
+    "k1_all_even_champ1_parity_and_Q",
+    "k1_all_even_champ2_parity_and_Q",
+    "k1_mirror_cubic_all_even_and_hrr",
+    "k1_all_even_champ1_exact_pfv_equations",
+    "k1_all_even_2K_scaling_law",
+    "k1_all_even_champ1_c0_exact",
+    "k1_all_even_champ1_weak_gs_and_covDW",
+    "k1_smallest_w0_champ_Q_and_weak_gs",
+    "k1_p_ref_interior_mori_positive",
+    "k2_bulk_113_partition",
+    "k2_smooth_k3_d152_topology",
+    "k2_d152_sym_k_section_counts",
+    "k2_all26_bulk_o7_frozen",
+    "k2_d152_19_curves_rank16_signature",
+    "k2_det_neg_15_square_free",
+    "k2_discriminant_Z15_zero_nonzero_isotropic",
+    "k2_nikulin_margin_plus_5",
+    "k2_o3_and_lefschetz_sum_240",
+    "k2_cross_geometry_det_comparison",
+    "k3_full_r_star_181_over_28_bounds",
+    "k3_k3_disjoint_94_r_star_eq_1",
+    "k3_e134_f2_universal_bound",
+    "k3_e110_f2_universal_bound",
+    "k3_e134_17_unit_farkas_weights",
+    "k3_e134_log10_wall_gt_346_all_even_5shell",
+    "k3_e134_log10_wall_gt_341_all_even_covDW",
+    "k3_e134_log10_wall_gt_650_smallest_w0",
+    "k3_sugra_226_mode_count",
+    "k3_sugra_ads4_bf_bound_universal"
+  ],
+  "uses_classical_choice": false
+}
