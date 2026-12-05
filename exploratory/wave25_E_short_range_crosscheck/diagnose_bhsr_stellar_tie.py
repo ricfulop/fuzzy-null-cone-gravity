@@ -6,8 +6,11 @@ whether that exclusion is decided by a rounding-sized margin.
 
 For each lambda it reports:
   - owner and matrix statuses at the degenerate float box (tau = 1/pi, lambda);
-  - for each conservative BH, the signed relative margin of each of the owner's five
-    exclusion conditions (a negative margin means the condition fails);
+  - for each conservative BH, the signed margin of each of the owner's five exclusion
+    conditions, (big - small) / max(big, small) over the two sides of the inequality
+    (a negative margin means the condition fails). This is the larger-side convention
+    nickel #1963 reconciled against Arb; the threshold-only denominator used in #1920
+    (margins 0.41-0.72) is superseded;
   - the status of the owner's direct-box evaluation when the mass box is widened outward
     by k binary64 ulps on each side. A verdict that flips to OPEN at a few ulps is
     rounding-decided.
@@ -66,6 +69,11 @@ def matrix_status(cl: types.ModuleType, lam: float) -> dict[str, Any]:
     }
 
 
+def margin(big: float, small: float) -> float:
+    """Signed slack of big > small, relative to the larger side: (big - small) / max(big, small)."""
+    return (big - small) / max(big, small)
+
+
 def owner_margins(owner: types.ModuleType, gate: dict[str, Any], lam: float) -> dict[str, Any]:
     constants = gate["physical_constants"]
     rules = gate["primary_sources"]["bhsr_physics_rules"]
@@ -97,11 +105,11 @@ def owner_margins(owner: types.ModuleType, gate: dict[str, Any], lam: float) -> 
         ]
         f_cd_worst_hi = owner.f_cd_spindown_cutoff_GeV(m_lo, m_bh_lo, a_lo, t_eff, constants, rules)
         terms = {
-            "alpha_box_hi <= alpha_m1_cap": (alpha_m1_cap - alpha_box_hi) / alpha_m1_cap,
-            "alpha_box_hi < alpha_sr_cap": (alpha_sr_cap - alpha_box_hi) / alpha_sr_cap,
-            "alpha_box_lo >= alpha_bin_lo": (alpha_box_lo - alpha_bin_lo) / alpha_bin_lo,
-            "min corner efolds > efold_req": (min(corners) - efold_req) / efold_req,
-            "f_lo > safety * f_cd_worst_hi": (f_lo - safety_hi * f_cd_worst_hi) / f_lo,
+            "alpha_box_hi <= alpha_m1_cap": margin(alpha_m1_cap, alpha_box_hi),
+            "alpha_box_hi < alpha_sr_cap": margin(alpha_sr_cap, alpha_box_hi),
+            "alpha_box_lo >= alpha_bin_lo": margin(alpha_box_lo, alpha_bin_lo),
+            "min corner efolds > efold_req": margin(min(corners), efold_req),
+            "f_lo > safety * f_cd_worst_hi": margin(f_lo, safety_hi * f_cd_worst_hi),
         }
         all_hold = all(v > 0 for v in terms.values())
         binding = min(terms, key=lambda k: terms[k])
