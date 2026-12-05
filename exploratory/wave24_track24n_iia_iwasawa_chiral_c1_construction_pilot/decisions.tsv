@@ -1,0 +1,13 @@
+decision	choice	reason
+twist integer	k = 2	the O6 fixed-component count per species is 8 only for even k (pencil: k = 1 merges components to 6); CFI ask even metric-flux quanta; k = 1 kept as a sensitivity
+string units	l_s = 2 pi sqrt(alpha') = 1	flux quanta are then plain integers over the unit-volume y-lattice; volumes and g_s thresholds are stated in these units
+P1 completion stacks	c = (1,-1)(1,1)(1,0), d = (1,1)(1,1)(0,1), e = (1,0)(0,1)(0,1)	erratum 65 count: an O6-parallel-only completion leaves 2 C3 axions flat; c and d are closed calibrated cycles whose chi vectors with b's reach rank 3, so the closed untwisted sector can be fully stabilised
+stack multiplicity	N = 2 (U(1)) for P1	smallest CSU-even stack; keeps Q = 4 and f1 = 12
+candidate fluxes	f2 = -20, f3 = 20, e0 = 400	smallest even isotropic choice with predicted g_s <= 0.3, t_i >= 1 and spin-2 m^2 L_H^2 >= 100 (spin-2 ratio = (20 pi^2/3) F/f1 depends only on F/f1)
+family	(f2, f3, e0) = (-20 p, 20 p, 400 p^4), n = p^4	integral realisation of a = 1, b = c = 1/4 of eq. (3.26)
+EFT convention	W = e0 - f1 T2 T3 - f2 T1 T3 + f3 T1 T2 - k T1 sum Phi	relative signs fixed by requiring the 10D point to be supersymmetric (I1.P2), as in the CFI form (3.12)
+orbifold	Z2 x Z2 without discrete torsion	CSU chiral-index rule and U(N/2) apply; discrete torsion is the named next step for rigid branes
+massless definition	|m^2 L^2| <= 1e-20 after removing eaten directions; open directions counted only when certified (exact symmetries)	the count is a certified lower bound; uncomputed partners do not enter
+KK lower bound	exact scalar lambda_1 only; no all-field bound implemented	the task forbids a spin-2 PASS; I4.kk_lower_bound is at best OPEN here, recorded as unreachable PASS (erratum 33)
+stop rule and I4 diagnostics	I4 NOT_RUN as a gate if I3 fails; diagnostics still reported	Task 2 asks for g_s, volumes and the KK hierarchy against n
+replay of 24L	verbatim copies run in a child process (replay24l/)	24L modules import their own common.py; a child process keeps them isolated; child CPU is added to the ledger
