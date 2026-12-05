@@ -2,8 +2,13 @@
 
 Read-only use of the frozen judge (verdict.py), run with python3 -B. It changes no rule, record or grade and writes
 nothing. Released: w0 and wa beyond the prior box. Kept: Omega_m in its nuisance box, P > 0, and the design's constraint
-w0 + wa < 0. The region is {profile delta chi2 <= DELTA_CHI2_THRESHOLD}, measured from the stored G2c MAP. Its projection
-onto one coordinate is where that coordinate's profile, minimised over the other two, crosses the level.
+w0 + wa < 0. The BAO-only region is {profile delta chi2 <= DELTA_CHI2_THRESHOLD}, measured from the stored G2c MAP. Its
+projection onto one coordinate is where that coordinate's profile, minimised over the other two, crosses the level.
+
+Scope: this is the BAO-only surface, the G2c objective with P profiled out in closed form, no BBN term, and Omega_r at
+h_fid_bao_only. It is a diagnostic. The pre-registered region statistic (decisions.tsv D01; design_gate.json region_rule)
+profiles over (Omega_m, h, omega_b) with the Gaussian BBN term. This script does not compute it, so its output is not the
+graded region, its touch flags, or LCDM membership under D01.
 
 The BAO prediction is exactly 1/P times a vector A(Omega_m, w0, wa), so the chi2 minimum over P > 0 is closed form:
 chi2 = d.W.d - (A.W.d)^2 / (A.W.A), attained at P = (A.W.A) / (A.W.d) wherever A.W.d > 0. The MAP check below replays the
@@ -94,6 +99,8 @@ def main():
         r = minimise(lambda v: chi_at(float(v[0]), w0, float(v[1])), starts)
         return float(r.fun), float(r.x[0]), float(r.x[1])
 
+    print("BAO-only surface (G2c objective, P profiled, no BBN term): a diagnostic, not the D01 region.")
+    print()
     # 1. The closed form against the frozen objective, and the honest delta chi2.
     print(f"frozen objective at the stored MAP: {frozen([om_m, p_m, w0_m, wa_m])!r}; stored chi2_min {chi_min!r}")
     chi_map, p_map = prof.at(om_m, w0_m, wa_m)
