@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D107).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D108).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -915,6 +915,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M19", ["T23", "T24", "T31_partition", "T32", "T33", "points"]),
     ("M20", ["T24", "T31_partition", "T32", "T33", "points"]),
     ("M21", ["T23", "T24", "T31_partition", "T32", "T33", "points", "rows"]),
+    ("M22", ["T17", "T23", "T28"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -2373,6 +2374,122 @@ def test_M21_leaves_the_interval_joint_flag_sum_only_and_reported_records_unchan
     _, under = rp.run_checks(gate28, gate29, "M21")
     for key in ("intervals", "joints", "flags", "sum_only_floors", "reported", "handoff"):
         assert under[key] == base[key], key
+
+
+# ---------------------------------------------------------------- M22, the joint hull exits removed (D108)
+
+# calcite #9789 scopes the mutation: both hull FAIL_OSC exits of classify_joint are suppressed, and nothing else. An unequal-bounds
+# joint that passes the input checks, the lower-end 3x guard and the equal-bound interval delegation returns UNRESOLVED_INTERVAL
+# instead of FAIL_OSC. The upper-end 3x guard, the malformed-input checks, the equal-bound rule (I35), the corner reading of M17
+# and the point and interval rules are not touched. Replayed on e31f9cee, exactly four joint labels move: I06, I08, I37 and I42,
+# each from FAIL_OSC to UNRESOLVED_INTERVAL. The measured kill set is T17 (I06 and I08), T23 (I37) and T28 (all four). M22 adds
+# no check, and T31_partition and T31_handoff measure nothing new. The run-level record moves only at the intervals I06 and I08,
+# the four joints and T23's I37; its base blocks are the base run's, so the record differs from D107 only in the decision, the
+# open list and the M22 entry.
+M22_JOINT_FLIPS = ["I06", "I08", "I37", "I42"]
+M22_KILLS = ["T17", "T23", "T28"]
+
+
+def _m22_on():
+    return rp._JOINT_HULL_OFF.set(True)
+
+
+def _m22_off(token):
+    rp._JOINT_HULL_OFF.reset(token)
+
+
+def test_M22_the_switch_is_off_outside_a_run_and_on_only_inside_one_and_leaves_the_point_rule_and_M17_alone(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    fx = next(f for f in gate29["interval_fixtures"] if f["id"] == "I06")
+    assert rp._JOINT_HULL_OFF.get() is False
+    assert rp.joint_outcome(fx, th=th)[0] == "FAIL_OSC"                  # the hull exit, outside a run
+    token = _m22_on()
+    try:
+        assert rp.joint_outcome(fx, th=th)[0] == "UNRESOLVED_INTERVAL"  # the hull exits are off, inside a run
+        assert rp.label(F(6, 100), "NO", F(2, 100), th) == "FAIL_OSC"   # the point rule keeps its box check under M22
+        assert rp._CORNER_CONSENSUS.get() is False                       # M22 does not switch M17 on
+    finally:
+        _m22_off(token)
+    assert rp._JOINT_HULL_OFF.get() is False
+
+
+def test_M22_keeps_the_input_checks_the_3x_guards_and_the_equal_bound_delegation(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    fixtures = {f["id"]: f for f in gate29["interval_fixtures"]}
+    malformed = dict(fixtures["I06"], sum_lo_eV="0.0.58")                # read before the joint rule, so M22 leaves it alone
+    with pytest.raises(ValueError) as base_exc:
+        rp.joint_outcome(malformed, th=th)
+    token = _m22_on()
+    try:
+        with pytest.raises(ValueError) as m22_exc:
+            rp.joint_outcome(malformed, th=th)
+        assert rp.joint_outcome(fixtures["I42"], guard_bound="hi", th=th) == (rp.RAISE, "3x guard on lightest_hi")
+        assert rp.joint_outcome(fixtures["I35"], th=th)[0] == "FAIL_OSC"  # equal bounds: the interval rule, unchanged
+        for i, reason in (("I18", "3x guard on lightest_lo"), ("I34", "3x guard on lightest_lo"),
+                          ("I39", "lightest_lo above lightest_hi"), ("I40", "missing lightest bound")):
+            assert rp.joint_outcome(fixtures[i], th=th) == (rp.RAISE, reason), i
+    finally:
+        _m22_off(token)
+    assert str(m22_exc.value) == str(base_exc.value)
+
+
+def test_M22_changes_exactly_I06_I08_I37_and_I42_from_FAIL_OSC_to_UNRESOLVED_INTERVAL(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m22_on()
+    try:
+        m22 = _all_outcomes(gate29, th)
+    finally:
+        _m22_off(token)
+    assert sorted(i for i in base if base[i] != m22[i]) == sorted(M22_JOINT_FLIPS)
+    assert {base[i] for i in M22_JOINT_FLIPS} == {"FAIL_OSC"}
+    assert {m22[i] for i in M22_JOINT_FLIPS} == {"UNRESOLVED_INTERVAL"}
+
+
+def test_M22_fails_T17_T23_and_T28_only_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M22")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M22_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M22_KILLS:
+            assert fails[name] == [], name
+    assert sorted(line.split(":", 1)[0] for line in fails["T17"]) == ["I06", "I08"]
+    assert [line.split(":", 1)[0] for line in fails["T23"]] == ["I37"]
+    assert sorted(line.split(":", 1)[0] for line in fails["T28"]) == M22_JOINT_FLIPS
+    assert rp._JOINT_HULL_OFF.get() is False      # run_checks resets the switch
+
+
+def test_M22_is_independent_of_M17_and_under_both_switches_the_corner_reading_decides_every_label(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    fixtures = {f["id"]: f for f in gate29["interval_fixtures"]}
+    token17 = _m17_on()
+    try:
+        m17 = _all_outcomes(gate29, th)
+        token22 = _m22_on()
+        try:
+            both = _all_outcomes(gate29, th)
+            assert rp.joint_outcome(fixtures["I06"], th=th)[0] == "SURVIVES_OSC_LCDM"   # the corner reading, inside both runs
+        finally:
+            _m22_off(token22)
+    finally:
+        _m17_off(token17)
+    assert both == m17                                                   # the corner reading comes before the hull exits
+
+
+def test_M22_changes_only_the_four_joint_labels_their_interval_records_and_T23_I37(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M22")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == ["intervals", "joints", "t23"]
+    assert sorted(i for i in base["intervals"] if base["intervals"][i] != under["intervals"][i]) == ["I06", "I08"]
+    assert sorted(i for i in base["joints"] if base["joints"][i] != under["joints"][i]) == M22_JOINT_FLIPS
+    assert sorted(i for i in base["t23"]["outcomes"] if base["t23"]["outcomes"][i] != under["t23"]["outcomes"][i]) == ["I37"]
 
 
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)

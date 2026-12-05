@@ -1707,3 +1707,42 @@ Still open in this slice: M22 to M29, M31, M32, M34 to M37, M40 and M41, and the
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (282 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, forty-seventh commit (E-cosmo D108)
+
+Calcite scoped M22 in #9789 on e31f9cee, after the D107 review (#9754). This commit records M22 under that ruling and nothing
+else.
+
+- **Mutant.** M22 (joint_hull) suppresses both hull FAIL_OSC exits of classify_joint: the sum_hi check against the lower
+  lightest-mass box edge and the sum_lo check against the upper box edge, each of which returned FAIL_OSC for an
+  unequal-bounds joint. The switch _JOINT_HULL_OFF is on only inside an M22 run, so the joint returns UNRESOLVED_INTERVAL there.
+- **Scope.** The input checks, the lower-end and upper-end 3x guards, the equal-bound delegation (I35) and the M17 corner
+  reading are unchanged. The corner reading returns before the hull exits, so under M17 the M22 switch has no effect: with both
+  switches on, every label equals the M17 run's (pinned by the suite).
+- **Kill roster.** KILL_CHECKS is unchanged and M22 adds no check. KILLED_BY["M22"] is T17, T23 and T28. No other mutant's
+  kill set changes.
+- **Measured set.** Four joints move, all from FAIL_OSC to UNRESOLVED_INTERVAL: I06 and I08 (the freeze examples; T17 reads
+  both), I37 (T23 reads it) and I42 (T28 reads it). T28 fails on all four. The other eight joints keep their labels, and no box
+  point, probe, row or other interval moves. T31_partition and T31_handoff measure nothing new under M22 (zero lines each). The
+  base run still has T34_gap_claim as its only FAIL.
+- **Record.** The run-level record moves at the intervals I06 and I08, at the joints I06, I08, I37 and I42, and at T23's I37
+  (holds True to False). The M34 control read of I06, I08 and I37 moves; I42's control reads the high guard and stays a raise.
+  The base blocks are the base run's, so the regenerated record differs from D107 only in the decision, the open list and the
+  M22 entry. Checked against e31f9cee: the top-level keys that differ are decision, mutants and open_in_slice_1, and the only
+  mutant that differs is M22.
+- **Unchanged.** T21, T17 and T28 (#9499); design_gate_v2_9.json (sha256 b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730);
+  design_gate_v2_8.json; the handoff block (six v2.8 and nine v2.9 records); and every other mutant's record.
+
+Results sha256 d3ba43d8d0672353aafd9f0135028c2106770d4183c183b2af4013547e584ce9 (was a41b84ab594ea1c9b8f06709fe69be0af914a9e5fa3ce7c910f27e2c951d8f57).
+The suite's fresh-build test reproduces the file byte for byte.
+
+Tests. 289 passed under -W error with 0 skipped, against 282 at D107: six M22 tests (the switch and the point rule, the input
+checks, the guards and the equal-bound delegation, the four flips, the kill set and the gate, the M17 independence, and the
+record) and one parametrized kill-table case.
+
+Still open in this slice: M23 to M29, M31, M32, M34 to M37, M40 and M41, and the gate-owner scope rulings for them. M23 waits for
+calcite's review of M22.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (289 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
+python3 -I -B reproduce_v2.py.

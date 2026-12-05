@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D107).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D108).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -55,7 +55,7 @@ Scope so far:
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
     bracket, and no bracket or long decimal appears in the handoff. It kills M5, the one mutant it measures.
 
-Outside this work (later slices): mutants M22 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M21, M30, M33, M38, M39 and M42 are registered).
+Outside this work (later slices): mutants M23 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M22, M30, M33, M38, M39 and M42 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -159,6 +159,10 @@ _BINARY64_COMPARE = contextvars.ContextVar("e_cosmo_binary64_compare", default=F
 # FAIL_OSC, for the sum-only rejection below floor_box3 and the fixed-mass rejection outside the closed box. False outside a
 # run; run_checks sets it for the M21 run only.
 _POINT_RULE2_RAISE = contextvars.ContextVar("e_cosmo_point_rule2_raise", default=False)
+# D108: the M22 switch of the run in progress (scope calcite #9789 on e31f9cee): both hull exits of classify_joint are off, so an
+# unequal-bounds joint that passes the input checks, the lower-end 3x guard and the equal-bound delegation returns
+# UNRESOLVED_INTERVAL. False outside a run; run_checks sets it for the M22 run only.
+_JOINT_HULL_OFF = contextvars.ContextVar("e_cosmo_joint_hull_off", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -257,6 +261,9 @@ MUTANTS = {
     "M21": ("point_raise", "point rule 2 raises ValueError instead of FAIL_OSC: the sum-only rejection "
                            "below floor_box3 and the fixed-mass box rejection, in label step 2; the interval and joint branches, the point guard "
                            "and the central-floor disposition kept"),
+    "M22": ("joint_hull", "both hull exits of classify_joint removed: the sum_hi and sum_lo box checks never return FAIL_OSC, "
+                          "so an unequal-bounds joint returns UNRESOLVED_INTERVAL after the input checks, the 3x guard and the "
+                          "equal-bound delegation, which are kept"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -287,7 +294,9 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              # point flips are calcite's list in #9062; its interval flips are read by T24 only where they straddle.
              "M20": ["T24", "T31_partition", "T32", "T33", "points"],
              # M21 (D107): measured under the mutant (#9098 asked for the full set after D106); T23, T24 and T31_partition read the moved points.
-             "M21": ["T23", "T24", "T31_partition", "T32", "T33", "points", "rows"]}
+             "M21": ["T23", "T24", "T31_partition", "T32", "T33", "points", "rows"],
+             # M22 (D108): measured under the mutant (calcite #9789 on e31f9cee); not a gate name. Its four joint flips are I06, I08, I37 and I42.
+             "M22": ["T17", "T23", "T28"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -297,7 +306,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # six mutants it measures, and no other set changes. T31_handoff (D103) joins at D105 on calcite's ruling (#8813): it kills M5
 # alone, the one mutant it measures, and no other set changes. M20 (D106) adds no check: the roster is unchanged, and the
 # binary64 switch is off outside an M20 run, so no other kill set changes. M21 (D107) adds no check either: the roster is
-# unchanged, and the point rule 2 switch is off outside an M21 run.
+# unchanged, and the point rule 2 switch is off outside an M21 run. M22 (D108) adds no check either: T17, T23 and T28 already read
+# the joints it moves, and the hull switch is off outside an M22 run.
 KILL_CHECKS = ("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -1113,7 +1123,8 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
     label, so a DE joint keeps these labels: cosmology is checked and not otherwise used. A joint with lightest_lo
     below lightest_hi never returns a survival or kill label (OL15). contact is passed to the interval rule when the bounds
     are equal (M15 is contact="v21", D75). _CORNER_CONSENSUS (M17, D98) replaces the rule after the equal-bounds branch by
-    corner_consensus for the M17 run only, with no hull check."""
+    corner_consensus for the M17 run only, with no hull check. _JOINT_HULL_OFF (M22, D108) turns both hull exits off for the M22
+    run only, so the joint returns UNRESOLVED_INTERVAL."""
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
     one_of("guard_bound", guard_bound, GUARD_BOUNDS)
@@ -1137,9 +1148,10 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
         return classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest_lo, th, contact=contact)
     if _CORNER_CONSENSUS.get():   # M17 (D98): the corner reading, with no hull check, for the M17 run only
         return corner_consensus(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi, th, contact=contact)
-    if box_sign(sum_hi, box_edge(ordering, "min", lightest_lo, "")) < 0:
+    hull_off = _JOINT_HULL_OFF.get()   # M22 (D108): both hull exits are off for the M22 run only
+    if not hull_off and box_sign(sum_hi, box_edge(ordering, "min", lightest_lo, "")) < 0:
         return "FAIL_OSC"
-    if box_sign(sum_lo, box_edge(ordering, "max", lightest_hi, "")) > 0:
+    if not hull_off and box_sign(sum_lo, box_edge(ordering, "max", lightest_hi, "")) > 0:
         return "FAIL_OSC"
     return "UNRESOLVED_INTERVAL"
 
@@ -2142,9 +2154,11 @@ def run_checks(gate28, gate29, mutant=None):
     interval_token = _INTERVAL_BOXFREE.set(kind == "interval_box")   # M18 (D100): the fixed-lightest box-range checks are off, M18 only
     box64_token = _BINARY64_COMPARE.set(kind == "binary64_box")   # M20 (D106): the box and floor comparisons read binary64, M20 only
     rule2_token = _POINT_RULE2_RAISE.set(kind == "point_raise")   # M21 (D107): point rule 2 raises, M21 run only
+    hull_token = _JOINT_HULL_OFF.set(kind == "joint_hull")   # M22 (D108): both joint hull exits are off, M22 run only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _JOINT_HULL_OFF.reset(hull_token)
         _POINT_RULE2_RAISE.reset(rule2_token)
         _BINARY64_COMPARE.reset(box64_token)
         _INTERVAL_BOXFREE.reset(interval_token)
@@ -2258,6 +2272,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M20 (D106): label, classify_interval and classify_joint read the box switch
         elif kind == "point_raise":
             pass                                # M21 (D107): label reads the point rule 2 switch, which run_checks sets
+        elif kind == "joint_hull":
+            pass                                # M22 (D108): classify_joint reads the hull switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2349,7 +2365,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D107",
+        "decision": "D108",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2377,7 +2393,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M22-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M23-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M30, M33, M38, M39 and M42 are "
                             "registered)"],
     }
 
