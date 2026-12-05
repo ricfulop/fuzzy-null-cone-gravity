@@ -1,16 +1,23 @@
 """Check the E-Schema v3 short-range box rule against the fixtures and probes.
 
-Read-only. The schema's validate.py is imported from the pinned source mirror
-with bytecode off, so nothing is written there. Each candidate document is built
-from the pinned template and written as raw JSON, so the fixture digits reach
-the validator unchanged. The text is read back with the schema's own strict
-loader. calcite's v4 classify runs on the same inputs for comparison.
+Read-only. The E-Schema files are read through git at COMMIT (E-Schema v3.2.0,
+3b858528), checked against PINS_BY_COMMIT, and executed from their git bytes, so
+neither the scratch mirror nor the working tree is read for them and nothing is
+written. Each candidate document is built from the pinned template and written as
+raw JSON, so the fixture digits reach the validator unchanged. The text is read
+back with the schema's own strict loader. calcite's v4 classify runs on the same
+inputs for comparison.
+
+Usage: python3 -B verify_eschema_box.py [--commit <sha>]. 742f38e4 is the commit the
+lane's earlier box verdicts were produced against; run it with --commit for a
+differential against 3b858528.
 """
 
 import hashlib
-import importlib.util
 import json
+import subprocess
 import sys
+import types
 from copy import deepcopy
 from decimal import Decimal
 from functools import lru_cache
@@ -20,15 +27,27 @@ from verify_v4_straddle import calcite_v4, fixture_cases, gate_inputs
 
 sys.dont_write_bytecode = True
 
+LANE = Path(__file__).resolve().parent
 ARTIFACTS = Path.home() / ".local/share/openresearch/files/scratch-db17dab4"
-SCHEMA_DIR = ARTIFACTS / "wave25_E_survival_schema" / "source"
 V3_DIR = ARTIFACTS / "wave25-E-short-range-gravity-v3-2026-12-04"
+ESCHEMA_REL = "exploratory/wave25_E_survival_schema"
+COMMIT = "3b858528"  # E-Schema v3.2.0 (#1296); --commit selects another pinned commit
 
-PINS = {
-    SCHEMA_DIR / "validate.py": "8d9d397b7e69ef915094fc6b8d7f4858eea2e430c72f9d0373d201ce311c2d3f",
-    SCHEMA_DIR / "schema.json": "c117d7df439d3aac5577687b59e658fcb6fd0d236f32ebf5a01da41ccaccfcf3",
-    SCHEMA_DIR / "short_range_reference.json": "a8515df4f707a51d55883d385dc7ba6d98cd7d2e824df647400a15db524fca71",
-    SCHEMA_DIR / "template.json": "89b3bd6c1c6119dd1a11dcf7313dde4decbb126ada8ab666d18f97cc36df11da",
+# sha256 of each file's bytes at a pinned E-Schema commit.
+PINS_BY_COMMIT = {
+    "742f38e4": {  # research: register matched short-range box rules (the lane's earlier pins)
+        "validate.py": "8d9d397b7e69ef915094fc6b8d7f4858eea2e430c72f9d0373d201ce311c2d3f",
+        "schema.json": "c117d7df439d3aac5577687b59e658fcb6fd0d236f32ebf5a01da41ccaccfcf3",
+        "short_range_reference.json": "a8515df4f707a51d55883d385dc7ba6d98cd7d2e824df647400a15db524fca71",
+        "template.json": "89b3bd6c1c6119dd1a11dcf7313dde4decbb126ada8ab666d18f97cc36df11da",
+    },
+    "3b858528": {  # research: bind E-Schema verdicts to owner evidence (v3.2.0)
+        "validate.py": "72d4b0abe82f5acb0702042b5a3ea1f180c79fdda0aab716c11b299502db4331",
+        "schema.json": "f0c621c8cbe907a79c6d989f83c1aabfa6e4e840d477564c179e2df1c41c1bad",
+        "short_range_reference.json": "a8515df4f707a51d55883d385dc7ba6d98cd7d2e824df647400a15db524fca71",
+        "template.json": "00be8f334c7fdc4d44150ea8297b109aeaabdd159e6c0188cdb95366354eec1e",
+        "axiverse_reference.json": "74ec4593074a784cc168d622b579b775d8e7fa81a97a6cde2fb473b7f4e39823",
+    },
 }
 
 STATUSES = ("incompatible", "unresolved", "open_not_excluded_by_bounded_window")
@@ -91,34 +110,59 @@ def sha256_of(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def pinned(path):
-    if sha256_of(path) != PINS[path]:
-        raise ValueError(f"{path} differs from the pinned version")
-    return path
+@lru_cache(maxsize=None)
+def git_show(commit, name):
+    """One E-Schema file's bytes at a commit, from git. The working tree and scratch are not read."""
+    return subprocess.run(
+        ["git", "-C", str(LANE), "show", f"{commit}:{ESCHEMA_REL}/{name}"],
+        check=True,
+        capture_output=True,
+    ).stdout
+
+
+class _GitFile:
+    """The read_text() of one file at COMMIT, for the schema's sibling reads."""
+
+    def __init__(self, name):
+        self.name = name
+
+    def read_text(self, encoding="utf-8"):
+        return git_show(COMMIT, self.name).decode(encoding)
+
+
+class _GitDir:
+    """Stands in for the schema directory: validate.py reads its sibling JSON files through it."""
+
+    def __truediv__(self, name):
+        return _GitFile(name)
 
 
 @lru_cache(maxsize=None)
 def schema_module():
-    for path in PINS:
-        pinned(path)
-    spec = importlib.util.spec_from_file_location(
-        "eschema_v3_validate", SCHEMA_DIR / "validate.py"
-    )
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    """validate.py at COMMIT, executed from its git bytes after every pinned digest is checked."""
+    for name, digest in PINS_BY_COMMIT[COMMIT].items():
+        if hashlib.sha256(git_show(COMMIT, name)).hexdigest() != digest:
+            raise ValueError(f"{COMMIT}:{ESCHEMA_REL}/{name} differs from the pinned version")
+    name = f"eschema_validate_{COMMIT}"
+    module = types.ModuleType(name)
+    module.__file__ = f"{COMMIT}:{ESCHEMA_REL}/validate.py"
+    sys.modules[name] = module
+    exec(compile(git_show(COMMIT, "validate.py"), module.__file__, "exec"), module.__dict__)
+    module.HERE = _GitDir()
+    module.SCHEMA_PATH = module.HERE / "schema.json"
     return module
 
 
 @lru_cache(maxsize=None)
 def template():
-    text = pinned(SCHEMA_DIR / "template.json").read_text(encoding="utf-8")
-    return schema_module().strict_json_loads(text)
+    return schema_module().strict_json_loads(git_show(COMMIT, "template.json").decode("utf-8"))
 
 
 @lru_cache(maxsize=None)
 def reference():
-    text = pinned(SCHEMA_DIR / "short_range_reference.json").read_text(encoding="utf-8")
-    return schema_module().strict_json_loads(text)
+    return schema_module().strict_json_loads(
+        git_show(COMMIT, "short_range_reference.json").decode("utf-8")
+    )
 
 
 def reference_check():
@@ -288,7 +332,16 @@ def float_loader_control():
     return "accepted"
 
 
+def _apply_args(argv):
+    """Optional --commit selects another pinned E-Schema commit; the default is the current one."""
+    global COMMIT
+    if "--commit" in argv:
+        COMMIT = argv[argv.index("--commit") + 1]
+
+
 def main():
+    _apply_args(sys.argv[1:])
+    print(f"E-Schema commit {COMMIT}: {len(PINS_BY_COMMIT[COMMIT])} pinned files")
     cases = all_cases()
     print(f"{'case':34s} {'E-Schema':38s} {'calcite v4':34s} accept  reject-other  agree")
     all_ok = True

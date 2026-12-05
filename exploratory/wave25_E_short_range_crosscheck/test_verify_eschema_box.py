@@ -1,19 +1,22 @@
 """Checks of the E-Schema v3 short-range box rule, run through verify_eschema_box."""
 
+import hashlib
+
 from verify_eschema_box import (
-    PINS,
+    COMMIT,
+    PINS_BY_COMMIT,
     agrees_with_calcite,
     all_cases,
     evaluate,
     float_loader_control,
+    git_show,
     reference_check,
-    sha256_of,
 )
 
 
 def test_schema_files_are_the_pinned_versions():
-    for path, digest in PINS.items():
-        assert sha256_of(path) == digest, path
+    for name, digest in PINS_BY_COMMIT[COMMIT].items():
+        assert hashlib.sha256(git_show(COMMIT, name)).hexdigest() == digest, name
 
 
 def test_sixteen_cases_are_the_twelve_fixtures_and_the_four_basalt_probes():
