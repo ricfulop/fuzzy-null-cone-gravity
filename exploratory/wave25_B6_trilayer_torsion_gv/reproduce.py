@@ -84,11 +84,134 @@ def verify_committed_outputs() -> dict:
     return {"check": "PASS", "overall_verdict": v["overall_verdict"], "records": len(recomputed)}
 
 
+def rebuild_outputs() -> dict:
+    """Offline deterministic rebuild from pinned inputs (0 remote/compute slots)."""
+    gate = _strict_load(HERE / "design_gate.json")
+    lean_doc = verify_lean(HERE / "results" / "lean_status.json")
+    b1 = _strict_load(HERE / gate["pinned_inputs"]["b1_to_b2_handoff_json"]["path"])
+    b2 = _strict_load(HERE / gate["pinned_inputs"]["b1_handoff_evaluated_json"]["path"])
+    b1_by_id = {c["polytope_id"]: c for c in b1["candidates"]}
+    b2_by_id = {r["polytope_id"]: r for r in b2["results"]}
+    ratio_scan = [float(x) for x in gate["parameters"]["gv_prefactor_ratio_scan"]]
+    max_deg = int(gate["parameters"]["mori_combination_max_degree"])
+    weak_gs = float(gate["parameters"]["weak_coupling_gs_max"])
+    small_w0 = float(gate["parameters"]["small_w0_benchmark_threshold"])
+
+    poly_summaries = {}
+    all_records = []
+    for targ in gate["targets"]:
+        pid = targ["polytope_id"]
+        cand = b1_by_id[pid]
+        ws = b2_by_id[pid]["all_certified_pfv_witnesses"]
+        p_samples = [[Fraction(x) for x in w["p"]] for w in ws]
+        geom = build_trilayer_mirror_geometry(cand["dual_vertices_M"], require_positive_p_samples=p_samples)
+        eff = enumerate_effective_mori_curves(geom["mori_generators"], max_deg=max_deg)
+        poly_summaries[pid] = {
+            "polytope_id": pid,
+            "b2_vertex_hash_id": targ["b2_vertex_hash_id"],
+            "L_true": targ["L_true"],
+            "mirror_lattice_index": geom["mirror_lattice_index"],
+            "snf_points": geom["snf_points"],
+            "snf_vertices": geom["snf_vertices"],
+            "all_points_fourth_coord_even": geom["all_points_fourth_coord_even"],
+            "brauer_z2_torsion": geom["mirror_lattice_index"] == 2,
+            "mori_generators": geom["mori_generators"],
+            "effective_mori_curves_deg_le_3": len(eff),
+            "cubic": geom["cubic"],
+            "c2": geom["c2"],
+            "distinct_integral_phases_observed": geom["distinct_integral_phases_observed"],
+            "n_matrix_recomputed_exact": True,
+        }
+        for idx, w in enumerate(ws):
+            all_records.append(run_b6.evaluate_pfv_racetrack(pid, idx, w, geom, eff, ratio_scan, weak_gs, small_w0))
+
+    active_cnt = sum(1 for r in all_records if r["has_active_racetrack_hierarchy"])
+    all_even_cnt = sum(1 for r in all_records if r["all_even_both"])
+    all_even_race = sum(1 for r in all_records if r["all_even_both"] and r["has_active_racetrack_hierarchy"])
+    weak_all_even = sum(1 for r in all_records if r["all_even_both"] and r["passes_weak_gs_and_small_w0"])
+    weak_any = sum(1 for r in all_records if r["passes_weak_gs_and_small_w0"])
+    max_ds = max(r["delta_s"] for r in all_records)
+    best_all_even_w0 = min(
+        (r["best_w0_in_rho_scan"] for r in all_records if r["all_even_both"] and r["best_w0_in_rho_scan"] is not None),
+        default=None,
+    )
+    verdict_info = compute_verdict(
+        {
+            "lean_pass": bool(lean_doc["pass"]),
+            "pins_ok": True,
+            "total_pfvs_evaluated": len(all_records),
+            "active_racetrack_count": active_cnt,
+            "all_even_active_racetrack_count": all_even_race,
+            "weak_gs_racetrack_count": weak_all_even,
+        }
+    )
+    prior_res = _strict_load(HERE / "results" / "b6_results.json")
+    results_doc = {
+        "schema": "wave25_b6_results/1",
+        "overall_verdict": verdict_info["overall_verdict"],
+        "headroom": prior_res["headroom"],
+        "pins_ok": True,
+        "lean_pass": bool(lean_doc["pass"]),
+        "lean_theorems": lean_doc["theorem_count"],
+        "lean_mutants_killed": lean_doc["mutants_killed"],
+        "polytopes": poly_summaries,
+        "summary_counts": {
+            "total_pfvs_evaluated": len(all_records),
+            "all_even_pfvs": all_even_cnt,
+            "mixed_parity_pfvs": len(all_records) - all_even_cnt,
+            "active_racetrack_count": active_cnt,
+            "all_even_active_racetrack_count": all_even_race,
+            "weak_gs_all_even_racetrack_count": weak_all_even,
+            "weak_gs_any_parity_racetrack_count": weak_any,
+            "max_delta_s": max_ds,
+            "best_all_even_w0_est": best_all_even_w0,
+        },
+        "witness_records": all_records,
+    }
+    res_path = HERE / "results" / "b6_results.json"
+    res_path.write_text(json.dumps(results_doc, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    png_path, pdf_path = run_b6.make_figure(results_doc, HERE / "figures")
+    handoff_doc = {
+        "schema": "wave25_b6_handoff/1",
+        "lane": gate["lane"],
+        "overall_verdict": verdict_info["overall_verdict"],
+        "scope": verdict_info["scope"],
+        "design_gate_sha256": hashlib.sha256((HERE / "design_gate.json").read_bytes()).hexdigest(),
+        "headline": results_doc["summary_counts"],
+        "lean": {
+            "lean_version": lean_doc["lean_version"],
+            "theorem_count": lean_doc["theorem_count"],
+            "mutants_killed": lean_doc["mutants_killed"],
+            "no_classical_choice": lean_doc["checks"]["no_classical_choice"],
+        },
+        "link4_readiness_slots": {
+            "thermal_axiverse_delta_neff": "OPEN_no_reheating_or_light_mode_census",
+            "axiverse_fa_and_superradiance": "OPEN_no_stabilized_tau_a_or_exact_HKTY_GV",
+            "proton_decay_C4": "OPEN_local_GUT_unbroken",
+            "short_range_gravity": "OPEN_no_stabilized_KK_scale",
+        },
+        "pinned_outputs_sha256": {
+            "b6_results_json": hashlib.sha256(res_path.read_bytes()).hexdigest(),
+            "lean_status_json": hashlib.sha256((HERE / "results" / "lean_status.json").read_bytes()).hexdigest(),
+            "figure_png": hashlib.sha256(png_path.read_bytes()).hexdigest(),
+            "figure_pdf": hashlib.sha256(pdf_path.read_bytes()).hexdigest(),
+        },
+    }
+    (HERE / "wave25_b6_handoff.json").write_text(
+        json.dumps(handoff_doc, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+    )
+    return {"rebuilt": True, "overall_verdict": verdict_info["overall_verdict"], **results_doc["summary_counts"]}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
-    _ = parser.parse_args(argv)
-    out = verify_committed_outputs()
+    parser.add_argument("--rebuild", action="store_true")
+    args = parser.parse_args(argv)
+    if args.rebuild:
+        out = rebuild_outputs()
+    else:
+        out = verify_committed_outputs()
     print(json.dumps(out))
     return 0
 

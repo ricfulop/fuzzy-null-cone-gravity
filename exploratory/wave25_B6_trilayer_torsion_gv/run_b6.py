@@ -164,9 +164,9 @@ def evaluate_pfv_racetrack(
             r_key = f"rho_{rho:g}"
             if eff_ratio > 1.0 and delta_s > 0.0:
                 gs = (2.0 * math.pi * delta_s) / math.log(eff_ratio)
-                # Racetrack amplitude |W0| ~ s1*|mq1| * (1 - s1/s2) * exp(-2*pi*s1/gs)
+                # Racetrack amplitude |W0| = |A1| * (1 - s1/s2) * exp(-2*pi*s1/gs) for W = A1 e^{2*pi*i*s1*tau} + A2 e^{2*pi*i*s2*tau}
                 expo = -2.0 * math.pi * s1 / gs
-                w0_est = abs(s1 * mq1 * (1.0 - s1 / s2)) * math.exp(expo) if expo > -700.0 else 0.0
+                w0_est = abs(mq1 * (1.0 - s1 / s2)) * math.exp(expo) if expo > -700.0 else 0.0
                 gs_by_rho[r_key] = gs
                 w0_by_rho[r_key] = w0_est
                 if gs <= weak_gs_max and w0_est <= small_w0_thr:

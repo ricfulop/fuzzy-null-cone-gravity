@@ -67,13 +67,32 @@ def test_b6_results_and_separation_witnesses() -> None:
     assert sc["mixed_parity_pfvs"] == 66
     assert sc["active_racetrack_count"] == 72
     assert sc["weak_gs_all_even_racetrack_count"] == 0
-    assert sc["weak_gs_any_parity_racetrack_count"] == 7
+    assert sc["weak_gs_any_parity_racetrack_count"] == 2
 
     recs = res["witness_records"]
     assert recs[1]["all_even_both"] is True and recs[1]["Q_PFV"] == "12"
     assert recs[29]["all_even_both"] is True and recs[29]["passes_weak_gs_and_small_w0"] is False
-    assert recs[68]["all_even_both"] is False and recs[68]["passes_weak_gs_and_small_w0"] is True
-    assert recs[68]["gs_by_rho"]["rho_10"] < 0.25
+    assert abs(recs[29]["best_w0_in_rho_scan"] - 1.0 / 30.0) < 1e-12
+    for idx in (8, 34, 35, 36, 63):
+        assert recs[idx]["passes_weak_gs_and_small_w0"] is False
+    for idx in (68, 69):
+        assert recs[idx]["all_even_both"] is False and recs[idx]["passes_weak_gs_and_small_w0"] is True
+        assert recs[idx]["gs_by_rho"]["rho_10"] < 0.25
+        assert abs(recs[idx]["w0_est_by_rho"]["rho_10"] - 8.230452674897119e-5) < 1e-12
+
+
+def test_krypton_1141_two_exponential_saddle_exact() -> None:
+    import math
+
+    s1, s2 = 1.0 / 20.0, 1.0 / 10.0
+    mq1, mq2, rho = 2.0, 8.0, 10.0
+    eff = (s2 * mq2 * rho) / (s1 * mq1)
+    gs = (2.0 * math.pi * (s2 - s1)) / math.log(eff)
+    w0 = abs(mq1 * (1.0 - s1 / s2)) * math.exp(-2.0 * math.pi * s1 / gs)
+    assert abs(gs - (2.0 * math.pi * 0.05) / math.log(80.0)) < 1e-14
+    assert abs(gs - 0.071693) < 1e-6
+    assert abs(w0 - 0.0125) < 1e-14
+    assert w0 > 0.01
 
 
 def test_figure_pdffonts_arial_only() -> None:
