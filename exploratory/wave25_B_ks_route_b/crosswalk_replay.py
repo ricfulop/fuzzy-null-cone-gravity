@@ -1,4 +1,4 @@
-"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364, #2476, #2742, #2914, #3310, #3870 and #4013; decisions D29 to D44).
+"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364, #2476, #2742, #2914, #3310, #3870, #3904, #3946 and #4013; decisions D29 to D45).
 
 Voxel's export, schema wave25-dual-mirror-fan-crosswalk/v1 from B6b commit fcc57db5, is pinned here byte for byte as
 inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json (sha256 832e4be6...5ddd). The replay checks its fan-level claims
@@ -116,6 +116,8 @@ the orbit invariant is cited from #3310 and not re-derived.
 Dual face of the edge (board #4013; D44): pulsar's confirmation that F(99, 82) is the M-side dual face of the N-edge
 conv(v99, v82) is replayed against the pinned primal list and active rays. The four facets through the two points meet only
 in them, and the dual face has exactly the five pinned M-side lattice points, which span a two-dimensional face.
+
+Critical orbit and sign flip (boards #3946 and #3904; D45): on the pinned six-monomial export, the circuit values (8, -7, -7, 6) give u^3/t = -7a/(8b) and u^4 = -6b/(7c). The exchanged pair carries equal b, so the third ratio gives t^8 = 1, and eliminating u gives t^4 = -K/I with I = a^4 c^3/b^7 and K = 8^4 6^3/7^7. The orbit is computed exactly in Q(exp(2 pi i/8)): on I = -K, two rational points and one orbit over Q(i); on I = +K, one orbit of size four over Q(zeta8) with no real point; the translation (zeta, zeta, zeta^-2, zeta^2) carries the first locus onto the second. For the sign flip, the exponents give z4^8 = 1 (the pair stays equal), z4^28 = -1 (I changes sign) and z1^2 = z4 (the u2/a ratio stays unchanged). Every admissible z1 is a primitive sixteenth root, so the field is Q(zeta16), and no real rescaling flips the sign.
 
 Not replayed: voxel's chamber-level claims (board #1953: Mori chambers), photon's GV continuation across the wall
 (board #1975), the flop-freeness and Kahler-cone conclusion drawn from it (board #1980), period and flux transport
@@ -1041,6 +1043,194 @@ def replay_orbit_substitution(rows=VOXEL_SMITH_ROWS, relation=VOXEL_SMITH_KERNEL
     return results
 
 
+K_CRITICAL = Fraction(8 ** 4 * 6 ** 3, 7 ** 7)  # board #3946's K = 8^4 6^3 / 7^7 (D45)
+CRITICAL_POINTS = (  # ((a, b, c), exponents j of t = x^j, x = exp(2 pi i/8), that solve the orbit equations at (a, b, c))
+    ((8, -7, 6), (0, 2, 4, 6)),  # I = -K: t = 1, i, -1, -i
+    ((8, 7, 6), (1, 3, 5, 7)),  # I = +K: t a primitive eighth root
+    ((Fraction(8, 7), 1, Fraction(-6, 7)), (0, 2, 4, 6)),  # I = -K
+    ((Fraction(8, 7), 1, Fraction(6, 7)), (1, 3, 5, 7)),  # I = +K
+    ((Fraction(24, 5), Fraction(-21, 5), Fraction(18, 5)), (0, 2, 4, 6)),  # (8, -7, 6) times 3/5: the same I
+    ((1, 1, 1), ()),  # I = 1: off the discriminant locus, so no orbit
+)
+
+
+def _c8(r, e):
+    """The normal form of r x^e in Q(x), x = exp(2 pi i/8) with x^4 = -1: the exponent is taken in 0..3 and the sign of x^4
+    goes into r, so that distinct normal forms are distinct elements."""
+    e %= 8
+    if e >= 4:
+        return (-Fraction(r), e - 4)
+    return (Fraction(r), e)
+
+
+def _c8_mul(p, q):
+    return _c8(p[0] * q[0], p[1] + q[1])
+
+
+def _c8_inv(p):
+    return _c8(1 / p[0], -p[1])
+
+
+def _c8_pow(p, n):
+    out = _c8(1, 0)
+    for _ in range(n):
+        out = _c8_mul(out, p)
+    return out
+
+
+def _c8_galois(p, k):
+    """The image of p under the automorphism x -> x^k of Q(x), for an odd k."""
+    return _c8(p[0], p[1] * k)
+
+
+def _zeta16_c8(e):
+    """zeta^e as a normal form, with zeta = exp(2 pi i/16) and x = zeta^2; None when e is odd, since zeta is not in Q(x)."""
+    e %= 16
+    return _c8(1, e // 2) if e % 2 == 0 else None
+
+
+def _critical_orbit(a, b, c):
+    """The points of the critical orbit at (a, b, c), as (j, u, t) with t = x^j. The circuit's ratios u^3 = alpha t and
+    u^4 = beta, with alpha = -7a/(8b) and beta = -6b/(7c), force u = (beta/alpha)/t, so the test runs over t alone."""
+    alpha = Fraction(-7) * a / (8 * b)
+    beta = Fraction(-6) * b / (7 * c)
+    out = []
+    for j in range(8):
+        t = _c8(1, j)
+        u = _c8_mul(_c8(beta / alpha, 0), _c8_inv(t))
+        if _c8_pow(u, 3) == _c8_mul(_c8(alpha, 0), t) and _c8_pow(u, 4) == _c8(beta, 0):
+            out.append((j, u, t))
+    return out
+
+
+def _galois_orbits(points):
+    """Partition a set of points (u, t) of Q(x)^2 into the orbits of the automorphisms x -> x^k, k odd."""
+    remaining = set(points)
+    orbits = []
+    while remaining:
+        p = remaining.pop()
+        orbit = {(_c8_galois(p[0], k), _c8_galois(p[1], k)) for k in (1, 3, 5, 7)}
+        orbits.append(orbit)
+        remaining -= orbit
+    return orbits
+
+
+def replay_critical_orbit(six, translation=TRANSLATION, points=CRITICAL_POINTS):
+    """Replay the exact part of voxel's critical-point claim (board #3946; D45) and the exponent part of the sign-flip claim
+    (board #3904; D45) on the pinned six-monomial export. The critical points are computed in Q(x), x = exp(2 pi i/8), as
+    normal forms, so every comparison is exact. The circuit's ratios force u = (beta/alpha)/t, and the third ratio, of the
+    two equal values -7 on the exchanged pair, gives t^8 = 1, so the eighth roots of unity are exhaustive. Eliminating u gives
+    t^4 = beta^3/alpha^4 = -K/I. The sign flip is checked on exponents: under c_m -> c_m z^m, I is multiplied by
+    z^(0, 0, 0, 28), the pair stays equal iff z4^8 = 1, and the u2/a ratio stays unchanged iff z1^2 = z4. Every admissible z1
+    is a sixteenth root of unity with z4 = z1^2, so Q(z1) = Q(zeta16); no real rescaling flips I, since z4^28 >= 0 for real
+    z4. The first two entries of points are the I = -K and I = +K specializations. Not replayed: the torus-isomorphism
+    argument, the analytic type of the discriminant, and any rescaling outside the exponent conditions of #3904. Returns
+    (name, passed, detail) triples."""
+    results = []
+
+    def check(name, passed, detail=""):
+        results.append((name, bool(passed), detail))
+
+    def pairing(w, e):
+        return sum(w[i] * e[i] for i in range(4)) % 16
+
+    def points_at(entry):
+        a_, b_, c_ = (Fraction(v) for v in entry)
+        return {(u, t) for _, u, t in _critical_orbit(a_, b_, c_)}
+
+    support = [tuple(int(x) for x in w) for w in six["support_in_common_frame"]]
+    roles = six["discriminant"]["coefficient_roles"]
+    a, c = int(roles["a"]), int(roles["c"])
+    b1, b2 = (int(k) for k in roles["b"])
+    m1, m2, m3, m4 = support[a], support[b1], support[b2], support[c]
+    u2 = (1, -1, -1, -1)
+    weights_ok = (
+        {m1, m2, m3, m4} == set(SIX_CIRCUIT) and len(SIX_CIRCUIT) == 4
+        and m1 == (-1, -1, -1, 0) and m4 == (-1, -1, 6, 7) and {m2, m3} == {(-1, -1, 2, -1), (-1, -1, 2, 7)}
+        and all(SIX_CIRCUIT[m] == w for m, w in ((m1, 8), (m2, -7), (m3, -7), (m4, 6)))
+        and all(sum(w * m[i] for m, w in SIX_CIRCUIT.items()) == 0 for i in range(4))
+        and sum(SIX_CIRCUIT.values()) == 0 and u2 in support)
+    check("the export's a and c and exchanged pair b1, b2 carry the circuit values 8, -7, -7, 6 on (-1, -1, -1, 0), "
+          "(-1, -1, 2, -1), (-1, -1, 2, 7) and (-1, -1, 6, 7), the affine relation of SIX_CIRCUIT holds, and u2 is a "
+          "support monomial", weights_ok, (m1, m2, m3, m4))
+    d21 = tuple(m2[i] - m1[i] for i in range(4))
+    d43 = tuple(m4[i] - m3[i] for i in range(4))
+    d32 = tuple(m3[i] - m2[i] for i in range(4))
+    check("the three ratios of the circuit values are m2/m1 with exponent (0, 0, 3, -1) for u^3/t, m4/m3 with exponent "
+          "(0, 0, 4, 0) for u^4, and m3/m2 with exponent (0, 0, 0, 8) for t^8 = 1, its values -7 agreeing and the even "
+          "family taking equal b on the exchanged pair",
+          (d21, d43, d32) == ((0, 0, 3, -1), (0, 0, 4, 0), (0, 0, 0, 8)) and SIX_CIRCUIT[m2] == SIX_CIRCUIT[m3],
+          (d21, d43, d32))
+
+    for entry, expected in points:
+        a_, b_, c_ = (Fraction(v) for v in entry)
+        exps = tuple(j for j, _, _ in _critical_orbit(a_, b_, c_))
+        alpha, beta = Fraction(-7) * a_ / (8 * b_), Fraction(-6) * b_ / (7 * c_)
+        identity = beta ** 3 / alpha ** 4 == -K_CRITICAL / (a_ ** 4 * c_ ** 3 / b_ ** 7)
+        label = ", ".join(str(v) for v in entry)
+        check(f"at (a, b, c) = ({label}): beta^3/alpha^4 = -K/I, and the exponents j of the eighth roots t = x^j that solve "
+              f"u^3 = alpha t and u^4 = beta are {tuple(expected)}",
+              identity and exps == tuple(expected), (exps, identity))
+
+    minus = points_at(points[0][0])
+    plus = points_at(points[1][0])
+    minus_orbits = _galois_orbits(minus)
+    plus_orbits = _galois_orbits(plus)
+    rational = {p for p in minus if p[0][1] == 0 and p[1][1] == 0}
+    quadratic = [o for o in minus_orbits if len(o) == 2]
+    check("I = -K at (8, -7, 6): two rational points (t = 1, -1), one Galois orbit of size 2 over Q(i) (t = i, -i), and "
+          "nothing else",
+          sorted(len(o) for o in minus_orbits) == [1, 1, 2] and len(minus) == 4 and len(rational) == 2
+          and set().union(*minus_orbits) == minus and bool(quadratic)
+          and {p[1] for p in quadratic[0]} == {_c8(1, 2), _c8(1, 6)},
+          sorted(len(o) for o in minus_orbits))
+    real_plus = {p for p in plus if _c8_galois(p[0], 7) == p[0] and _c8_galois(p[1], 7) == p[1]}
+    check("I = +K at (8, 7, 6): one Galois orbit of size 4 with t a primitive eighth root (field Q(zeta8)), and no real point",
+          len(plus) == 4 and [len(o) for o in plus_orbits] == [4] and set().union(*plus_orbits) == plus
+          and not real_plus and all(p[1][1] % 2 == 1 for p in plus),
+          [len(o) for o in plus_orbits])
+    discriminants = [Fraction(v[0]) ** 8 * Fraction(v[2]) ** 6 / Fraction(v[1]) ** 14 for v, _ in points[:2]]
+    check("the discriminant a^8 c^6 / b^14 at both loci is K^2 = 782757789696/678223072849",
+          all(d == K_CRITICAL ** 2 for d in discriminants) and K_CRITICAL ** 2 == Fraction(782757789696, 678223072849),
+          discriminants)
+
+    w3, w4 = _zeta16_c8(-translation[2]), _zeta16_c8(-translation[3])
+    image = ({(_c8_mul(u, w3), _c8_mul(t, w4)) for (u, t) in minus}
+             if w3 is not None and w4 is not None else None)
+    check("the translation (zeta, zeta, zeta^-2, zeta^2) carries the critical points of (8, -7, 6) onto those of (8, 7, 6), "
+          "with (u, t) -> (z3^-1 u, z4^-1 t)", image is not None and image == plus,
+          None if image is None else len(image))
+    moved = (_c8_mul(_c8(1, 0), w3), _c8_mul(_c8(1, 0), w4)) if w3 is not None and w4 is not None else None
+    check("the translation carries the point (1, 1) of (8, -7, 6) to (x, x^7) = (zeta^2, zeta^-2), a point of the I = +K orbit",
+          moved == (_c8(1, 1), _c8(1, 7)) and moved in plus, moved)
+
+    I_exp = tuple(4 * m1[i] + 3 * m4[i] - 7 * m2[i] for i in range(4))
+    ratio_exp = tuple(u2[i] - m1[i] for i in range(4))
+    e_translation = tuple(x % 16 for x in translation)
+    check("a^4 c^3 / b^7 is multiplied by z^(0, 0, 0, 28) under c_m -> c_m z^m (exponent 4 m1 + 3 m4 - 7 m2 = (0, 0, 0, 28)), "
+          "and the translation multiplies it by -1",
+          I_exp == (0, 0, 0, 28) and pairing(I_exp, e_translation) == 8, (I_exp, pairing(I_exp, e_translation)))
+    check("the b pair stays equal under the rescaling iff z^(0, 0, 0, 8) = 1 (m3 - m2 = (0, 0, 0, 8)), and the translation "
+          "has character 1 on it", d32 == (0, 0, 0, 8) and pairing(d32, e_translation) == 0, d32)
+    check("the coefficients of u2 and a keep their ratio iff z^(2, 0, 0, -1) = 1 (u2 - a = (2, 0, 0, -1)), and the translation "
+          "has character 1 on it", ratio_exp == (2, 0, 0, -1) and pairing(ratio_exp, e_translation) == 0, ratio_exp)
+
+    admissible = [e for e in itertools.product(range(16), repeat=4)
+                  if pairing(I_exp, e) == 8 and pairing(d32, e) == 0 and pairing(ratio_exp, e) == 0]
+    check("over all sixteenth-root exponent vectors, the admissible rescalings (I flipped, pair kept, u2/a kept) are the "
+          "2048 vectors with e1 odd and e4 = 2 e1 mod 16, with e2 and e3 free",
+          len(admissible) == 2048 and all(e[0] % 2 == 1 and e[3] == (2 * e[0]) % 16 for e in admissible), len(admissible))
+    check(f"the translation (zeta, zeta, zeta^-2, zeta^2), with exponent vector {e_translation} mod 16, is admissible",
+          e_translation in set(admissible), e_translation)
+    odd_first = sorted({e[0] for e in admissible})
+    phi = sum(1 for e in range(16) if math.gcd(e, 16) == 1)
+    check("every admissible z1 is a primitive sixteenth root, so Q(z1) = Q(zeta16), of degree phi(16) = 8",
+          odd_first == list(range(1, 16, 2)) and phi == 8, (odd_first, phi))
+    check("no real rescaling flips I: z4^28 >= 0 for real z4, and the real sixteenth roots e4 in {0, 8} give 28 e4 = 0 mod 16, "
+          "not 8", all((28 * e) % 16 != 8 for e in (0, 8)), [(28 * e) % 16 for e in (0, 8)])
+    return results
+
+
 def replay_dual_face(primal, first=82, second=99, expected=PULSAR_DUAL_FACE):
     """Replay pulsar's confirmation (board #4013; D44) that F(99, 82) is the M-side dual face of the N-edge conv(v99, v82),
     against the pinned primal list and the eight pinned active rays. The M-side polytope is conv(active rays), and its
@@ -1227,7 +1417,8 @@ def replay(export_path=EXPORT, bridge_path=BRIDGE, handoff_path=HANDOFF, six_pat
     primal = sj.load(str(primal_path))
     marks = sj.load(str(marks_path))
     return (digests + replay_objects(export, bridge, handoff) + replay_six_monomial(six, export)
-            + replay_sign_branches(six) + replay_voxel_smith(six) + replay_orbit_substitution() + replay_primal(primal, marks) + replay_dual_face(primal))
+            + replay_sign_branches(six) + replay_voxel_smith(six) + replay_orbit_substitution()
+            + replay_critical_orbit(six) + replay_primal(primal, marks) + replay_dual_face(primal))
 
 
 def main():

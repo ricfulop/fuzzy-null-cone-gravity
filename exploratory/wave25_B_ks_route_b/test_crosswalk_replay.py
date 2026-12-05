@@ -1,4 +1,4 @@
-"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291, #2320, #2338, #2353, #2364, #2476, #2742 and #2914; decisions D29 to D44).
+"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291, #2320, #2338, #2353, #2364, #2476, #2742, #2914, #3904, #3946 and #4013; decisions D29 to D45).
 
 The replay pins the export byte for byte and checks its fan-level claims against the lane's own inputs. Each mutation
 below changes one thing in a copy of the export, and the replay must then report a failure on the named check.
@@ -40,12 +40,12 @@ def test_export_bytes_are_the_pinned_bytes():
 def test_replay_passes_every_check_on_the_pinned_inputs():
     results = cw.replay()
     assert _failed(results) == []
-    assert len(results) == 122
+    assert len(results) == 142
 
 
 def test_main_reports_pass_and_returns_zero(capsys):
     assert cw.main() == 0
-    assert "crosswalk replay: PASS | checks 122/122" in capsys.readouterr().out
+    assert "crosswalk replay: PASS | checks 142/142" in capsys.readouterr().out
 
 
 def test_mutation_dropping_a_target_cone_breaks_the_count_and_the_pseudomanifold():
@@ -915,3 +915,96 @@ def test_mutation_another_second_point_breaks_the_dual_face():
 def test_mutation_wrong_expected_point_breaks_only_the_dual_face_points():
     expected = (cw.PULSAR_DUAL_FACE - {(0, 0, 0, 1)}) | {(0, 0, 1, 0)}
     assert _failed(cw.replay_dual_face(sj.load(str(cw.PRIMAL)), expected=expected)) == [DUAL_FACE_NAMES[1]]
+
+
+def _critical_failed(translation=cw.TRANSLATION, points=cw.CRITICAL_POINTS, mutate=lambda six: None):
+    _, six = _six_objects()
+    mutate(six)
+    return _failed(cw.replay_critical_orbit(six, translation, points))
+
+
+CRITICAL_PREFIXES = (
+    "the export's a and c and exchanged pair",
+    "the three ratios of the circuit values",
+    "at (a, b, c) = (8, -7, 6)",
+    "at (a, b, c) = (8, 7, 6)",
+    "at (a, b, c) = (8/7, 1, -6/7)",
+    "at (a, b, c) = (8/7, 1, 6/7)",
+    "at (a, b, c) = (24/5, -21/5, 18/5)",
+    "at (a, b, c) = (1, 1, 1)",
+    "I = -K at (8, -7, 6)",
+    "I = +K at (8, 7, 6)",
+    "the discriminant a^8 c^6 / b^14",
+    "the translation (zeta, zeta, zeta^-2, zeta^2) carries",
+    "the translation carries the point (1, 1)",
+    "a^4 c^3 / b^7 is multiplied by",
+    "the b pair stays equal",
+    "the coefficients of u2 and a keep their ratio",
+    "over all sixteenth-root exponent vectors",
+    "the translation (zeta, zeta, zeta^-2, zeta^2), with exponent vector",
+    "every admissible z1 is a primitive sixteenth root",
+    "no real rescaling flips I",
+)
+
+
+def test_the_critical_orbit_checks_pass_on_the_pinned_inputs_by_name():
+    _, six = _six_objects()
+    results = cw.replay_critical_orbit(six)
+    assert len(results) == len(CRITICAL_PREFIXES) == 20
+    for prefix, (name, passed, _) in zip(CRITICAL_PREFIXES, results):
+        assert name.startswith(prefix) and passed is True, name
+
+
+def test_mutation_wrong_orbit_exponents_are_caught():
+    points = (((8, -7, 6), (0, 2, 4)),) + cw.CRITICAL_POINTS[1:]
+    assert any(name.startswith("at (a, b, c) = (8, -7, 6)") for name in _critical_failed(points=points))
+
+
+def test_mutation_claimed_orbit_off_the_discriminant_locus_is_caught():
+    points = cw.CRITICAL_POINTS[:5] + (((1, 1, 1), (0, 2, 4, 6)),)
+    failed = _critical_failed(points=points)
+    assert [name.split(":")[0] for name in failed] == ["at (a, b, c) = (1, 1, 1)"]
+
+
+def test_mutation_translation_that_keeps_the_sign_is_caught():
+    failed = _critical_failed(translation=(1, 1, -2, 4))
+    assert any(name.startswith("a^4 c^3 / b^7 is multiplied by") for name in failed)
+    assert any(name.startswith("the translation (zeta, zeta, zeta^-2, zeta^2) carries") for name in failed)
+    assert any(name.startswith("the translation (zeta, zeta, zeta^-2, zeta^2), with exponent vector") for name in failed)
+
+
+def test_mutation_translation_that_moves_the_pair_is_caught():
+    failed = _critical_failed(translation=(1, 1, -2, 1))
+    assert any(name.startswith("the b pair stays equal") for name in failed)
+    assert any(name.startswith("the translation (zeta, zeta, zeta^-2, zeta^2) carries") for name in failed)
+
+
+def test_mutation_translation_that_breaks_the_u2_ratio_is_caught():
+    failed = _critical_failed(translation=(2, 2, -4, 2))
+    assert any(name.startswith("the coefficients of u2 and a keep their ratio") for name in failed)
+    assert any(name.startswith("the translation (zeta, zeta, zeta^-2, zeta^2), with exponent vector") for name in failed)
+
+
+def test_mutation_wrong_role_for_c_is_caught():
+    def mutate(six):
+        six["discriminant"]["coefficient_roles"]["c"] = six["discriminant"]["coefficient_roles"]["a"]
+
+    assert any(name.startswith("the export's a and c and exchanged pair") for name in _critical_failed(mutate=mutate))
+
+
+def test_cyclotomic_normal_forms_and_galois_orbits():
+    x = cw._c8(1, 1)
+    assert cw._c8_pow(x, 4) == (Fraction(-1), 0)
+    assert cw._c8_mul(x, cw._c8_inv(x)) == cw._c8(1, 0)
+    assert cw._c8_inv(x) == cw._c8(-1, 3)
+    assert cw._c8_galois(x, 3) == cw._c8(1, 3) and cw._c8_galois(x, 7) == cw._c8(-1, 3)
+    i_point = (cw._c8(1, 2), cw._c8(1, 2))
+    neg_i_point = (cw._c8(-1, 2), cw._c8(-1, 2))
+    one = (cw._c8(1, 0), cw._c8(1, 0))
+    assert sorted(len(o) for o in cw._galois_orbits({i_point, neg_i_point, one})) == [1, 2]
+
+
+def test_zeta16_characters_are_eighth_roots_only_for_even_exponents():
+    assert cw._zeta16_c8(2) == cw._c8(1, 1)
+    assert cw._zeta16_c8(-2) == cw._c8(1, 7)
+    assert cw._zeta16_c8(1) is None
