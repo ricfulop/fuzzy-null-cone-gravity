@@ -131,3 +131,65 @@ def test_binary64_reading_of_the_numeric_lightest_mass_gives_216(gate):
     t32 = [pairs(fields, o, m) for o, m, _ in T32_EDGES]
     assert t32[4] == t32[5] == 41  # R12 at 0.0225 falls out of both NO 0.0225 edges
     assert sum(t32) == 216
+
+
+def bounds_differ(item):
+    # calcite's test (board #4017): lightest_lo_eV != lightest_hi_eV, where a missing bound counts as different.
+    lo, hi = item.get("lightest_lo_eV"), item.get("lightest_hi_eV")
+    if lo is None and hi is None:
+        return False
+    return lo is None or hi is None or Decimal(str(lo)) != Decimal(str(hi))
+
+
+def sum_fields_with_i35_at(gate, i35_mass):
+    # sum_fields, with I35 read as a non-joint whose lightest mass is i35_mass (None: a sum-only field).
+    fields = []
+    for family in ("rows", "box_fixtures", "subregion_probes"):
+        fields += [(item["ordering"], lightest(item)) for item in gate[family]]
+    for item in gate["interval_fixtures"]:
+        if item["id"] == "I35":
+            fields += [(item["ordering"], i35_mass)] * 2
+        elif item["kind"] != "joint":
+            fields += [(item["ordering"], lightest(item))] * 2
+    return fields
+
+
+def nine_pair_counts(fields):
+    return [pairs(fields, o, m) for o, m, _ in T32_EDGES] + [pairs(fields, o, m) for o, m, _ in T33_EDGES.values()]
+
+
+def test_the_joint_label_matches_the_lightest_bound_keys_and_i35_is_degenerate(gate):
+    # The gate labels a joint by kind. The same twelve intervals are exactly those with a lightest_lo_eV key, a
+    # lightest_hi_eV key and no lightest_eV key. I35 is the degenerate joint: its exact lo and hi are equal (D37's
+    # equality control, the base of D46's I42).
+    intervals = gate["interval_fixtures"]
+    assert len(intervals) == 43
+    joint = {item["id"] for item in intervals if item["kind"] == "joint"}
+    assert len(joint) == 12
+    assert joint == {item["id"] for item in intervals if "lightest_lo_eV" in item}
+    assert joint == {item["id"] for item in intervals if "lightest_hi_eV" in item}
+    assert joint == {item["id"] for item in intervals if "lightest_eV" not in item}
+    i35 = next(item for item in intervals if item["id"] == "I35")
+    assert Decimal(str(i35["lightest_lo_eV"])) == Decimal(str(i35["lightest_hi_eV"]))
+
+
+def test_a_naive_lo_ne_hi_test_misses_exactly_the_degenerate_i35(gate):
+    intervals = gate["interval_fixtures"]
+    joint = {item["id"] for item in intervals if item["kind"] == "joint"}
+    naive = {item["id"] for item in intervals if bounds_differ(item)}
+    assert joint - naive == {"I35"}
+    assert naive - joint == set()
+
+
+def test_calcite_reading_of_i35_as_fixed_at_its_exact_lo_keeps_the_nine_counts(gate):
+    # calcite's script (count_pairs_d54_d56.py) reads I35 as fixed at lightest_lo; that exact mass matches no edge.
+    i35 = next(item for item in gate["interval_fixtures"] if item["id"] == "I35")
+    counts = nine_pair_counts(sum_fields_with_i35_at(gate, Decimal(str(i35["lightest_lo_eV"]))))
+    assert counts == [n for _, _, n in T32_EDGES] + [n for _, _, n in T33_EDGES.values()]
+
+
+def test_reading_i35_as_sum_only_moves_both_no_sum_only_edges_to_41(gate):
+    # A mutation control: read as a sum-only field, I35 gives 222 rather than 218, so the nine counts depend on its label.
+    counts = nine_pair_counts(sum_fields_with_i35_at(gate, None))
+    assert counts == [41, 41, 28, 28, 42, 42, 6, 2, 6]
+    assert sum(counts[:6]) == 222
