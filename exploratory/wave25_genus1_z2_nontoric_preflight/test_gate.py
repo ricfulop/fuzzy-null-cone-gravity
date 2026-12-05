@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -120,6 +121,7 @@ def test_gate_parser_rejects_duplicate_keys_and_nonfinite_values():
         V.load_handoff_bytes(b'{"value":1,"value":2}')
     with pytest.raises(ValueError):
         V.load_handoff_bytes(b'{"value":Infinity}')
+    assert V.load_handoff_bytes(b'{"value":1e400}') == {"value": Decimal("1e400")}
 
 
 def test_nonobject_handoff_fails_closed():

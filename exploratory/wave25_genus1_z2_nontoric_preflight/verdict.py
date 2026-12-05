@@ -7,6 +7,7 @@ matter, tadpole cancellation, or a stabilized vacuum.
 from __future__ import annotations
 
 from collections.abc import Mapping
+from decimal import Decimal
 import hashlib
 import json
 
@@ -36,6 +37,7 @@ def _load_object_bytes(raw: bytes, label: str) -> dict:
         raw.decode("utf-8"),
         object_pairs_hook=unique_object,
         parse_constant=reject_constant,
+        parse_float=Decimal,
     )
     if not isinstance(data, dict):
         raise ValueError(f"{label} JSON root must be an object")
