@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D73).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D74).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -541,6 +541,119 @@ def test_T17_the_3x_guard_reads_sum_hi_and_equality_passes(gates):
     assert rp.classify_interval("NO", "LCDM", F(675, 10000), F(675, 10000), lo, th) == "FAIL_OSC"   # equal to 3 x lo
     with pytest.raises(ValueError, match="3x guard on lightest"):
         rp.classify_interval("NO", "LCDM", F(600, 10000), F(675, 10000) - F(1, 10 ** 30), lo, th)
+
+
+# ---------------------------------------------------------------- T24, the straddles and the subregion probes (D74)
+
+PROBE_COUNT = 14
+# The edges each straddle's interval crosses (lo < edge < hi), worked out by hand from the fixture ends and then checked
+# by Rule E. I24 and I30 cross the central floors and are UNRESOLVED_INTERVAL by step (iii); the rest by step (ii).
+CROSSED = {
+    "I05": {("NO", "max", F(11, 500))},
+    "I11": {("IO", "max", F(9, 400))},
+    "I12": {("NO", "min", F(9, 400))},
+    "I14": {("NO", "min", F(0)), ("NO", "best", F(0))},
+    "I19": {("NO", "min", F(9, 400))},
+    "I21": {("NO", "min", F(0))},
+    "I24": {("NO", "best", F(0))},
+    "I27": {("IO", "min", F(0))},
+    "I30": {("IO", "best", F(0))},
+    "I43": {("NO", "min", F(9, 400)), ("NO", "max", F(9, 400))},
+}
+# The labels of the clip control of T24 (mutant M33): only the fixed-lightest straddles are clipped, so I14, I21, I24,
+# I27 and I30 keep their sum-only verdicts.
+CLIPPED = {"I05": "UNRESOLVED_INTERVAL", "I11": "SURVIVES_OSC_LCDM", "I12": "SURVIVES_OSC_LCDM",
+           "I14": "UNRESOLVED_INTERVAL", "I19": "SURVIVES_OSC_LCDM", "I21": "UNRESOLVED_INTERVAL",
+           "I24": "UNRESOLVED_INTERVAL", "I27": "UNRESOLVED_INTERVAL", "I30": "UNRESOLVED_INTERVAL",
+           "I43": "UNRESOLVED_INTERVAL"}
+
+
+def _crossed(fx):
+    """The edges an interval fixture's interval crosses, as (ordering, corner, lightest) keys: the box floor, the central
+    floor, and for a box mass the box top too. Rule E decides each crossing."""
+    ordering = fx["ordering"]
+    x = None if fx.get("lightest_eV") is None else rp.dec_fraction(fx["lightest_eV"])
+    lo, hi = rp.dec_fraction(fx["sum_lo_eV"]), rp.dec_fraction(fx["sum_hi_eV"])
+    edges = [rp.box_edge(ordering, "min", rp.ZERO), rp.central_edge(ordering)]
+    if x is not None:
+        edges += [rp.box_edge(ordering, "min", x), rp.box_edge(ordering, "max", x)]
+    return {e.key() for e in edges if rp.sign_diff(lo, e) < 0 and rp.sign_diff(hi, e) > 0}
+
+
+def test_T24_the_ten_straddles_read_UNRESOLVED_INTERVAL_unclipped(gates):
+    _, gate29 = gates
+    fails, outcomes = rp.check_T24(gate29, rp.thresholds(gate29))
+    assert fails == []
+    assert sorted(outcomes["straddles"]) == sorted(rp.STRADDLES) == sorted(CROSSED)
+    assert {v["label"] for v in outcomes["straddles"].values()} == {"UNRESOLVED_INTERVAL"}
+
+
+def test_T24_the_straddle_list_is_the_one_the_gate_text_names(gates):
+    _, gate29 = gates
+    text = next(t for t in gate29["tests_planned"] if t.startswith("T24"))
+    assert tuple(re.findall(r"\bI\d{2}\b", text)) == rp.STRADDLES
+
+
+def test_T24_each_straddle_crosses_the_edges_worked_out_by_hand(gates):
+    _, gate29 = gates
+    by_id = {fx["id"]: fx for fx in gate29["interval_fixtures"]}
+    assert {fid: _crossed(by_id[fid]) for fid in rp.STRADDLES} == CROSSED
+
+
+def test_T24_clip_control_is_M33_and_moves_exactly_the_fixtures_the_gate_names(gates):
+    _, gate29 = gates
+    m33 = next(m for m in gate29["mutations_planned"] if m.startswith("M33"))
+    named = re.findall(r"\bI\d{2}\b", m33)
+    fails, outcomes = rp.check_T24(gate29, rp.thresholds(gate29), clip=True)
+    moved = sorted(f.split(":")[0] for f in fails)
+    assert moved == named == ["I11", "I12", "I19"]
+    assert {k: v["label"] for k, v in outcomes["straddles"].items()} == CLIPPED
+
+
+def test_T24_probes_give_the_gate_verdicts_and_lie_inside_their_parents(gates):
+    _, gate29 = gates
+    _, outcomes = rp.check_T24(gate29, rp.thresholds(gate29))
+    probes = outcomes["probes"]
+    assert len(probes) == PROBE_COUNT == len(gate29["subregion_probes"])
+    assert {k: v["label"] for k, v in probes.items()} == {p["id"]: p["expect"] for p in gate29["subregion_probes"]}
+    assert all(v["inside_parent"] for v in probes.values())
+
+
+def test_T24_the_41_digit_probes_are_the_enclosures_of_the_two_box_edges(gates):
+    _, gate29 = gates
+    got = {p["id"]: rp.dec_fraction(p["sum_eV"]) for p in gate29["subregion_probes"]}
+    smin, smax = rp.box_edge("NO", "min", F(9, 400)), rp.box_edge("NO", "max", F(9, 400))
+    lo, hi = rp.enclosure(smin.lightest, smin.A, smin.B)
+    assert hi - lo == F(1, 10 ** 41)
+    assert got["I19.p2"] == got["I43.p2"] == lo
+    assert got["I19.p3"] == got["I43.p3"] == hi
+    lo2, hi2 = rp.enclosure(smax.lightest, smax.A, smax.B)
+    assert hi2 - lo2 == F(1, 10 ** 41)
+    assert got["I43.p8"] == lo2 and got["I43.p9"] == hi2
+
+
+def test_T24_the_containment_check_is_not_vacuous(gates):
+    _, gate29 = gates
+    parent = next(fx for fx in gate29["interval_fixtures"] if fx["id"] == "I43")
+
+    def probe(ordering="NO", cosmology="LCDM", lightest="0.0225", sum_eV="0.1005"):
+        return {"ordering": ordering, "cosmology": cosmology, "lightest_eV": lightest, "sum_eV": sum_eV}
+
+    assert rp.inside_parent(probe(), parent)                  # the lower endpoint itself
+    assert rp.inside_parent(probe(sum_eV="0.1025"), parent)   # the upper endpoint itself
+    assert not rp.inside_parent(probe(sum_eV="0.1026"), parent)
+    assert not rp.inside_parent(probe(ordering="IO"), parent)
+    assert not rp.inside_parent(probe(cosmology="DE"), parent)
+    assert not rp.inside_parent(probe(lightest="0.022"), parent)
+
+
+def test_T24_a_probe_outside_its_parent_with_the_wrong_verdict_fails_twice(gates):
+    _, gate29 = gates
+    bad = copy.deepcopy(gate29)
+    next(p for p in bad["subregion_probes"] if p["id"] == "I43.p6")["sum_eV"] = "0.1030"
+    fails, _ = rp.check_T24(bad, rp.thresholds(bad))
+    assert "I43.p6: not inside its parent I43" in fails
+    assert "I43.p6: the reference gives FAIL_OSC, the probe expects UNRESOLVED_CONVENTION" in fails
 
 
 def test_T16_decimal_strings_give_the_exact_labels(gates):

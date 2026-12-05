@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D73).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D74).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -20,6 +20,9 @@ Scope so far:
   - T17: the interval rule on I01 to I18 (rules.interval, steps (i) to (iii); D73). An interval wholly outside the box
     is FAIL_OSC; one that straddles an edge or the floor is UNRESOLVED_INTERVAL and is not clipped; one inside takes
     the point label at both ends when the two labels agree. Joints in that range go through rules.joint;
+  - T24: the ten straddling intervals of the gate's list read UNRESOLVED_INTERVAL and none is clipped (the clip control
+    is M33, which moves I11, I12 and I19); each subregion probe gives its stated verdict under the reference and lies
+    inside its parent (D74);
   - input checks at every entry point, before any label (gate step 1; D63): TypeError for a binary64
     number or a bool; ValueError for a negative, non-finite or non-decimal value, for an unknown ordering,
     cosmology or guard bound, and for the 3x guard;
@@ -28,7 +31,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): the interval fixtures beyond I18 (T24, T25), flags (T14),
+Outside this work (later slices): T25, flags (T14),
 sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition replay, and the handoff of
 boundaries by reference (T31, pending).
 
@@ -96,7 +99,7 @@ MUTANTS = {
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill.
-KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "T34", "T28", "T17")
+KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "T34", "T28", "T17", "T24")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
 EXPECTED_CROSSINGS = ("I05", "I11", "I12", "I14", "I19", "I21", "I24", "I27", "I30", "I43")
 
@@ -836,6 +839,83 @@ def check_T17(gate, th, compare_ends=True):
     return fails, outcomes
 
 
+# ---------------------------------------------------------------- T24, the straddles and the subregion probes (D74)
+
+# The ten straddling intervals that the gate's T24 names (D49; I05 and I11 were added at v2.8, D51).
+STRADDLES = ("I05", "I11", "I12", "I14", "I19", "I21", "I24", "I27", "I30", "I43")
+
+
+def clipped_interval_outcome(fx, th):
+    """The clip control of T24, which is the gate's mutant M33: a straddling interval at a fixed lightest mass is clipped
+    to the closed box (to S_min(x) from below, and to S_max(x) from above) before classification. A sum-only interval is
+    not clipped, because M33 names fixed lightest masses only. A clipped end moves to the 41-place enclosure of its box
+    edge, just inside the box. The gate forbids clipping (T24), so this is a negative control."""
+    ordering = fx["ordering"]
+    lightest = None if fx.get("lightest_eV") is None else dec_fraction(fx["lightest_eV"])
+    sum_lo, sum_hi = dec_fraction(fx["sum_lo_eV"]), dec_fraction(fx["sum_hi_eV"])
+    if lightest is not None:
+        floor, top = box_edge(ordering, "min", lightest), box_edge(ordering, "max", lightest)
+        if sign_diff(sum_lo, floor) < 0:
+            sum_lo = enclosure(floor.lightest, floor.A, floor.B)[1]
+        if sign_diff(sum_hi, top) > 0:
+            sum_hi = enclosure(top.lightest, top.A, top.B)[0]
+    try:
+        out = classify_interval(ordering, fx["cosmology"], sum_lo, sum_hi, lightest, th)
+    except ValueError as err:
+        return RAISE, str(err)
+    return out, None
+
+
+def probe_outcome(p, th):
+    """The label of a subregion probe under rules 1 to 8: (label, None), or (RAISE, the ValueError message). The sum is
+    read before the try, as in joint_outcome."""
+    lightest = None if p.get("lightest_eV") is None else dec_fraction(p["lightest_eV"])
+    s = dec_fraction(p["sum_eV"])
+    try:
+        out = label(s, p["ordering"], lightest, th, p["cosmology"])
+    except ValueError as err:
+        return RAISE, str(err)
+    return out, None
+
+
+def inside_parent(p, parent):
+    """A probe lies in its parent interval: the same ordering, cosmology and lightest mass, and sum_lo <= sum <= sum_hi."""
+    if p["ordering"] != parent["ordering"] or p["cosmology"] != parent["cosmology"]:
+        return False
+    p_light = None if p.get("lightest_eV") is None else dec_fraction(p["lightest_eV"])
+    parent_light = None if parent.get("lightest_eV") is None else dec_fraction(parent["lightest_eV"])
+    if p_light != parent_light:
+        return False
+    s = dec_fraction(p["sum_eV"])
+    return dec_fraction(parent["sum_lo_eV"]) <= s <= dec_fraction(parent["sum_hi_eV"])
+
+
+def check_T24(gate, th, clip=False):
+    """T24 (D74): each straddling interval reads UNRESOLVED_INTERVAL, which the gate expects, and no verdict is clipped.
+    Each subregion probe gives its stated verdict under the reference, and lies inside its parent interval. clip=True is
+    the control M33: each fixed-lightest straddle is clipped before classification, and the check then fails on the
+    straddles whose verdict moves. Returns (failures, outcomes),
+    where outcomes holds the straddles and the probes, each with its label and reason."""
+    by_id = {fx["id"]: fx for fx in gate["interval_fixtures"]}
+    fails = []
+    outcomes = {"straddles": {}, "probes": {}}
+    for fid in STRADDLES:
+        fx = by_id[fid]
+        out, reason = clipped_interval_outcome(fx, th) if clip else interval_outcome(fx, th)
+        outcomes["straddles"][fid] = {"label": out, "reason": reason}
+        if fx["expect"] != "UNRESOLVED_INTERVAL" or out != fx["expect"]:
+            fails.append("%s: the rule gives %s, the gate expects %s" % (fid, out, fx["expect"]))
+    for p in gate["subregion_probes"]:
+        out, reason = probe_outcome(p, th)
+        inside = inside_parent(p, by_id[p["parent"]])
+        outcomes["probes"][p["id"]] = {"label": out, "reason": reason, "inside_parent": inside}
+        if out != p["expect"]:
+            fails.append("%s: the reference gives %s, the probe expects %s" % (p["id"], out, p["expect"]))
+        if not inside:
+            fails.append("%s: not inside its parent %s" % (p["id"], p["parent"]))
+    return fails, outcomes
+
+
 def footprint_evidence(e, spans, pts):
     """Why an edge is in the footprint: the ids of the step (ii) intervals it crosses (lo < edge < hi),
     and the ids of the fixtures whose sums lie within NEAR of it."""
@@ -921,8 +1001,9 @@ def run_checks(gate28, gate29, mutant=None):
     fails["pairs"] = check_pairs(gate28, gate29)
     fails["T28"], joint_outcomes = check_T28(gate29)
     fails["T17"], interval_outcomes = check_T17(gate29, th)
+    fails["T24"], subregion_outcomes = check_T24(gate29, th)
     return fails, {"edges": edge_records, "t34_rows": t34_rows, "points": n_points, "refs": len(refs),
-                   "joints": joint_outcomes, "intervals": interval_outcomes}
+                   "joints": joint_outcomes, "intervals": interval_outcomes, "subregions": subregion_outcomes}
 
 
 def build_report():
@@ -968,7 +1049,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D73",
+        "decision": "D74",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -979,6 +1060,7 @@ def build_report():
                    "footprint": sorted(e["name"] for e in edges if e["footprint"])},
         "pairs": {**pair_counts(gate29, six_ids), "reading": PAIR_READING},
         "intervals": rec["intervals"],
+        "subregions": rec["subregions"],
         "joints": rec["joints"],
         "mutants": {m: {"kills": mutant_results[m], "expected": KILLED_BY[m],
                         "as_expected": mutant_results[m] == KILLED_BY[m]} for m in MUTANTS},
@@ -986,7 +1068,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["T24", "T25", "T14", "T21", "T22", "M1-M42", "D53 partition replay",
+        "open_in_slice_1": ["T25", "T14", "T21", "T22", "M1-M42", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }
 
