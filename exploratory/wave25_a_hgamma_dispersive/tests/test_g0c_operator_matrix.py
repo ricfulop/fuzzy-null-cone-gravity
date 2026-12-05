@@ -12,9 +12,6 @@ import sympy as sp
 import contact_basis as CB
 from contact_basis import Q, ang
 
-H = sp.I / 2
-
-
 def _a(l, i, j):
     return ang(l[i], l[j])
 
@@ -94,7 +91,7 @@ def test_redundancies_exact():
 
 def test_six_operators_span_basis():
     M = sp.Matrix([ROWS[n] for n in EXPECTED])
-    assert sp.simplify(M.det()) != 0 and M.rank() == 6
+    assert sp.simplify(M.det() + sp.I / 8) == 0 and M.rank() == 6  # det = -i/8 (@basalt #2871, @swift-pumice #2933)
     assert sp.Matrix([ROWS[n] for n in ROWS]).rank() == 6
 
 
