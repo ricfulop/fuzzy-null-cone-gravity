@@ -195,8 +195,8 @@ def run_c4() -> dict:
 
     # M10: Erratum 60 forged LINK1-PASS rejected
     m10_payload = {
-        "mutations_passed": 17,
-        "mutations_total": 17,
+        "mutations_passed": 18,
+        "mutations_total": 18,
         "mutation_escaped": False,
         "link1_pass_forged": True,
         "open_blockers_disclosed": True,
@@ -360,10 +360,30 @@ def run_c4() -> dict:
     record("M17_pumice_3743_display_float_double_tamper", "C3", "OBSTRUCTED", g17,
            "Doubling only common_bmax_physical_GeV_inv_float while keeping exact rational cap intact OBSTRUCTS (#3743).")
 
+    # M18: @pumice #3764 — deleting nonbinding a4b_m3_sm_corridor while doubling 1e-10 Lumen cap (234817 -> 469634) MUST STILL OBSTRUCT
+    m18 = deepcopy(c3)
+    r10 = m18["per_mir_scheme"]["1e-10"]
+    del r10["channel_bmax_tilde_caps"]["a4b_m3_sm_corridor"]
+    del r10["channel_bmax_tilde_floats"]["a4b_m3_sm_corridor"]
+    r10["channel_bmax_tilde_caps"]["gg_g1c_lumen_route"] = "469634/1"
+    r10["channel_bmax_tilde_floats"]["gg_g1c_lumen_route"] = "4.696340e+05"
+    r10["common_bmax_tilde_dimless"] = "469634/1"
+    r10["common_bmax_tilde_float"] = "4.696340e+05"
+    mb2 = Q(469634) * vg.MAX_SAFE_COORD_FACTOR_LUMEN_R2
+    phys2 = mb2 / vg.COMMON_M_PRIMARY_GEV
+    r10["common_bmax_Mb_linear_dimless"] = f"{mb2.numerator}/{mb2.denominator}"
+    r10["common_bmax_lower"] = f"{mb2.numerator}/{mb2.denominator}"
+    r10["common_bmax_Mb_linear_float"] = f"{float(mb2):.6e}"
+    r10["common_bmax_physical_GeV_inv"] = f"{phys2.numerator}/{phys2.denominator}"
+    r10["common_bmax_physical_GeV_inv_float"] = f"{float(phys2):.6e}"
+    g18 = vg.grade_c3_guarded(m18)
+    record("M18_pumice_3764_delete_a4b_and_double_lumen_cap", "C3", "OBSTRUCTED", g18,
+           "Deleting nonbinding a4b_m3_sm_corridor no longer skips present caps: doubled Lumen cap 469634 still OBSTRUCTS (#3764).")
+
     passed_count = sum(1 for m in mutations if m["killed"])
     total_count = len(mutations)
     escaped = passed_count != total_count
-    assert not escaped and passed_count == 17
+    assert not escaped and passed_count == 18
 
     open_blockers = [
         {

@@ -88,17 +88,18 @@ def test_live_c1_through_c6_physics_and_math_assertions():
     assert c3["rn_wgc_mostly_plus_audit"]["extremality_shift_strictly_positive"] is True
     assert c3["rn_wgc_mostly_plus_audit"]["log10_hierarchy_ratio"] > 42.0
 
-    # C4 checks: 17/17 mutations killed, -95/256, -49/32, and -39407/99225 negative controls
+    # C4 checks: 18/18 mutations killed, -95/256, -49/32, and -39407/99225 negative controls
     c4 = res["C4"]
-    assert c4["mutations_passed"] == 17 and c4["mutations_total"] == 17
+    assert c4["mutations_passed"] == 18 and c4["mutations_total"] == 18
     assert c4["pumice_counterexample_det"] == "-95/256"
     assert c4["pumice_3x3_counterexample_det"] == "-49/32"
     assert c4["pumice_3185_j0_4_upper_bound"] == "-39407/99225"
     assert len(c4["open_link1_blockers_ledger"]) == 7
 
-    # Handoff exact rational & downward-floored display checks (#3743)
+    # Handoff exact rational & downward-floored display checks (#3743/#3764)
     h = vg.load_json_strict(HERE / "wave25_handoff.json")
     for sc, blk in h["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"].items():
+        assert blk["certified_3ch_subcorridor_valid"] is True
         q_ex = Q(blk["certified_3ch_min_phys_exact"])
         q_fl = Q(blk["certified_3ch_min_phys_floor"])
         assert q_fl <= q_ex and (q_ex - q_fl) * 10**6 <= q_ex
@@ -174,6 +175,37 @@ def test_live_input_mutations_flip_recomputed_verdict():
     m3d = deepcopy(base)
     m3d["C3"]["per_mir_scheme"]["1e-10"]["common_bmax_physical_GeV_inv_float"] = "8.840194e+08"
     assert vg.evaluate_all_guarded(m3d)["a5_verdict"] == "A5-OBSTRUCTED"
+
+    # Mutate real C3: #3764 (a) delete nonbinding a4b_m3_sm_corridor + double 1e-10 Lumen cap -> OBSTRUCTED (and verify_handoff_payload fails!)
+    m3e = deepcopy(base)
+    r10 = m3e["C3"]["per_mir_scheme"]["1e-10"]
+    del r10["channel_bmax_tilde_caps"]["a4b_m3_sm_corridor"]
+    del r10["channel_bmax_tilde_floats"]["a4b_m3_sm_corridor"]
+    r10["channel_bmax_tilde_caps"]["gg_g1c_lumen_route"] = "469634/1"
+    r10["channel_bmax_tilde_floats"]["gg_g1c_lumen_route"] = "4.696340e+05"
+    r10["common_bmax_tilde_dimless"] = "469634/1"
+    r10["common_bmax_tilde_float"] = "4.696340e+05"
+    mb2 = Q(469634) * vg.MAX_SAFE_COORD_FACTOR_LUMEN_R2
+    phys2 = mb2 / vg.COMMON_M_PRIMARY_GEV
+    r10["common_bmax_Mb_linear_dimless"] = f"{mb2.numerator}/{mb2.denominator}"
+    r10["common_bmax_lower"] = f"{mb2.numerator}/{mb2.denominator}"
+    r10["common_bmax_Mb_linear_float"] = f"{float(mb2):.6e}"
+    r10["common_bmax_physical_GeV_inv"] = f"{phys2.numerator}/{phys2.denominator}"
+    r10["common_bmax_physical_GeV_inv_float"] = f"{float(phys2):.6e}"
+    assert vg.evaluate_all_guarded(m3e)["a5_verdict"] == "A5-OBSTRUCTED"
+    rebuilt_obs = reproduce.build_handoff(write=False, c3_override=m3e["C3"])
+    assert rebuilt_obs["a5_verdict"] == "A5-OBSTRUCTED"
+    assert rebuilt_obs["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_subcorridor_valid"] is False
+    assert rebuilt_obs["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_min_phys_exact"] is None
+    assert reproduce.verify_handoff_payload(rebuilt_obs, fresh=rebuilt_obs)  # fails closed even on rebuilt handoff!
+
+    # Mutate real C3: #3764 (b) delete ONLY a4b_m3_sm_corridor -> handoff refuses certified_3ch_min_phys_* on 1e-10!
+    m3f = deepcopy(base["C3"])
+    del m3f["per_mir_scheme"]["1e-10"]["channel_bmax_tilde_caps"]["a4b_m3_sm_corridor"]
+    del m3f["per_mir_scheme"]["1e-10"]["channel_bmax_tilde_floats"]["a4b_m3_sm_corridor"]
+    rebuilt_part = reproduce.build_handoff(write=False, c3_override=m3f)
+    assert rebuilt_part["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_subcorridor_valid"] is False
+    assert rebuilt_part["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_min_phys_exact"] is None
 
     # Mutate real C4: forge LINK1-PASS
     m4 = deepcopy(base)

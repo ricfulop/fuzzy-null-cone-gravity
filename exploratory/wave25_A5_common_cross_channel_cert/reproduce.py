@@ -30,6 +30,7 @@ PDFFONTS_BIN = Path("/opt/homebrew/bin/pdffonts")
 AMEND01_SHA256 = "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721"
 AMEND02_SHA256 = "212dd3b7f180cbbd222ecc9b49ce97c62b85a795afd7d28ef4856e917ffb8fa4"
 AMEND03_SHA256 = "d4ba5ef271e47d32aec289785dc804d0f21bd51f2a47d0b7d431c4bea6365822"
+AMEND04_SHA256 = "2c6d3d78c305a73028ab9bf0ca93a8f9db9053938846b9c854b34e676ec9f8fc"
 BANNED_TOKEN = bytes((111, 114, 120))
 SECURITY_TOKENS = (
     b"h" + b"f_",
@@ -44,6 +45,7 @@ PINNED_ARTIFACTS = (
     "design_gate_amendment_01.json",
     "design_gate_amendment_02.json",
     "design_gate_amendment_03.json",
+    "design_gate_amendment_04.json",
     "verdict.py",
     "verdict_guarded.py",
     "decisions.tsv",
@@ -208,7 +210,8 @@ def _check_frozen_13366863_immutability() -> bool:
     a1_sha = _sha256(HERE / "design_gate_amendment_01.json")
     a2_sha = _sha256(HERE / "design_gate_amendment_02.json")
     a3_sha = _sha256(HERE / "design_gate_amendment_03.json")
-    amend3 = vg.load_json_strict(HERE / "design_gate_amendment_03.json")
+    a4_sha = _sha256(HERE / "design_gate_amendment_04.json")
+    amend4 = vg.load_json_strict(HERE / "design_gate_amendment_04.json")
     vg_sha = _sha256(HERE / "verdict_guarded.py")
     return (
         gate_sha == vg.FROZEN_GATE_SHA256
@@ -216,18 +219,14 @@ def _check_frozen_13366863_immutability() -> bool:
         and a1_sha == AMEND01_SHA256
         and a2_sha == AMEND02_SHA256
         and a3_sha == AMEND03_SHA256
-        and vg_sha == amend3["guarded_verdict_code"]["sha256"]
+        and a4_sha == AMEND04_SHA256
+        and vg_sha == amend4["guarded_verdict_code"]["sha256"]
     )
 
 
 def _check_vendored_provenance() -> tuple[bool, int]:
     """Verify strict 3-way equality (vendored == manifest == frozen_or_promoted SHA) + pinned amendment anchors (#3419/#3692)."""
-    if (
-        _sha256(HERE / "design_gate.json") != vg.FROZEN_GATE_SHA256
-        or _sha256(HERE / "design_gate_amendment_01.json") != AMEND01_SHA256
-        or _sha256(HERE / "design_gate_amendment_02.json") != AMEND02_SHA256
-        or _sha256(HERE / "design_gate_amendment_03.json") != AMEND03_SHA256
-    ):
+    if not _check_frozen_13366863_immutability():
         return False, 0
     prov = HERE / "provenance"
     gate = vg.load_json_strict(HERE / "design_gate.json")
@@ -306,10 +305,60 @@ def compute_c6_measurement(*, mirror_diff_zero: bool = True) -> dict:
     return m
 
 
-def build_handoff(*, write: bool = True) -> dict:
+def _row_all_3_certified_routes_pass(ev_c3_grade: str, row: dict) -> bool:
+    """Emit certified_3ch_min_phys_* ONLY when C3 is not OBSTRUCTED and all 3 certified routes & conversions pass (#3764)."""
+    if ev_c3_grade in ("OBSTRUCTED", "INCOMPLETE") or not isinstance(row, dict):
+        return False
+    caps = row.get("channel_bmax_tilde_caps")
+    if not isinstance(caps, dict):
+        return False
+    if not all(ck in caps for ck in vg.CERTIFIED_IMPACT_CAP_KEYS):
+        return False
+    ps = row.get("channel_cap_proof_status")
+    if not isinstance(ps, dict) or not all(ps.get(ck) == "CERTIFIED_IMPACT_PARAMETER_CAP" for ck in vg.CERTIFIED_IMPACT_CAP_KEYS):
+        return False
+    needed = (
+        "common_bmax_tilde_dimless",
+        "common_bmax_Mb_linear_dimless",
+        "common_bmax_lower",
+        "common_bmax_physical_GeV_inv",
+        "coord_factor_vertex_route",
+        "coord_factor_lumen_region2",
+        "binding_channel",
+    )
+    return all(k in row for k in needed)
+
+
+def _export_scheme_phys(ev_c3_grade: str, row: dict) -> dict:
+    if not _row_all_3_certified_routes_pass(ev_c3_grade, row):
+        return {
+            "certified_3ch_subcorridor_valid": False,
+            "certified_3ch_min_phys_exact": None,
+            "certified_3ch_min_phys_floor": None,
+            "audited_vertex_g1c_phys_exact": None,
+            "audited_vertex_g1c_phys_floor": None,
+            "binding_channel": None,
+        }
+    q_phys = Q(row["common_bmax_physical_GeV_inv"])
+    q_vtx = (
+        Q(row["channel_bmax_tilde_caps"]["gg_g1c_vertex_route"])
+        * Q(row["coord_factor_vertex_route"])
+        / vg.COMMON_M_PRIMARY_GEV
+    )
+    return {
+        "certified_3ch_subcorridor_valid": True,
+        "certified_3ch_min_phys_exact": f"{q_phys.numerator}/{q_phys.denominator}",
+        "certified_3ch_min_phys_floor": _floor_sci_6(q_phys),
+        "audited_vertex_g1c_phys_exact": f"{q_vtx.numerator}/{q_vtx.denominator}",
+        "audited_vertex_g1c_phys_floor": _floor_sci_6(q_vtx),
+        "binding_channel": row["binding_channel"],
+    }
+
+
+def build_handoff(*, write: bool = True, c3_override: dict | None = None) -> dict:
     c1 = vg.load_json_strict(HERE / "results" / "c1_results.json")
     c2 = vg.load_json_strict(HERE / "results" / "c2_results.json")
-    c3 = vg.load_json_strict(HERE / "results" / "c3_results.json")
+    c3 = vg.load_json_strict(HERE / "results" / "c3_results.json") if c3_override is None else c3_override
     c4 = vg.load_json_strict(HERE / "results" / "c4_results.json")
     c5 = vg.load_json_strict(HERE / "results" / "c5_lean_status.json")
     c6 = compute_c6_measurement(mirror_diff_zero=True)
@@ -328,6 +377,7 @@ def build_handoff(*, write: bool = True) -> dict:
         "amendment_01_sha256": _sha256(HERE / "design_gate_amendment_01.json"),
         "amendment_02_sha256": _sha256(HERE / "design_gate_amendment_02.json"),
         "amendment_03_sha256": _sha256(HERE / "design_gate_amendment_03.json"),
+        "amendment_04_sha256": _sha256(HERE / "design_gate_amendment_04.json"),
         "frozen_verdict_py_sha256": _sha256(HERE / "verdict.py"),
         "guarded_verdict_py_sha256": _sha256(HERE / "verdict_guarded.py"),
         "a5_verdict": ev["a5_verdict"],
@@ -368,19 +418,7 @@ def build_handoff(*, write: bool = True) -> dict:
             "coord_factor_vertex_route": "97596155/100000000",
             "coord_factor_lumen_region2": "96188315/100000000",
             "per_scheme_physical_GeV_inv": {
-                sc: (lambda row, q_phys, q_vtx: {
-                    "certified_3ch_min_phys_exact": f"{q_phys.numerator}/{q_phys.denominator}",
-                    "certified_3ch_min_phys_floor": _floor_sci_6(q_phys),
-                    "audited_vertex_g1c_phys_exact": f"{q_vtx.numerator}/{q_vtx.denominator}",
-                    "audited_vertex_g1c_phys_floor": _floor_sci_6(q_vtx),
-                    "binding_channel": row["binding_channel"],
-                })(
-                    c3["per_mir_scheme"][sc],
-                    Q(c3["per_mir_scheme"][sc]["common_bmax_physical_GeV_inv"]),
-                    Q(c3["per_mir_scheme"][sc]["channel_bmax_tilde_caps"]["gg_g1c_vertex_route"])
-                    * Q(c3["per_mir_scheme"][sc]["coord_factor_vertex_route"])
-                    / vg.COMMON_M_PRIMARY_GEV,
-                )
+                sc: _export_scheme_phys(ev["grades"]["C3"]["grade"], c3["per_mir_scheme"][sc])
                 for sc in ("H0_over_me", "1e-10", "1e-6")
             },
             "withheld_unproved_channels": ["hpsi_u1_ir_control", "hh_a2b_dd_corridor"],
@@ -429,10 +467,18 @@ def build_handoff(*, write: bool = True) -> dict:
 
 
 def verify_handoff_payload(stored: dict, *, fresh: dict | None = None) -> list[str]:
-    """Compare a candidate handoff dict strictly against freshly recomputed build_handoff(write=False)."""
+    """Compare a candidate handoff dict strictly against freshly recomputed build_handoff(write=False),
+    and fail closed on anchor/provenance/OBSTRUCTED failures even on a freshly rebuilt tampered handoff (#3758/#3764)."""
     mismatches: list[str] = []
     if fresh is None:
         fresh = build_handoff(write=False)
+
+    if not fresh.get("c6_hygiene_and_figures", {}).get("frozen_gate_13366863_unchanged", False):
+        mismatches.append("anchor_immutability_failed: frozen 13366863 or amendment 01-04 SHA mismatch (#3758)")
+    if fresh.get("c6_hygiene_and_figures", {}).get("vendored_provenance_count") != 18:
+        mismatches.append("vendored_provenance_3way_check_failed (#3758)")
+    if fresh.get("a5_verdict") == "A5-OBSTRUCTED":
+        mismatches.append("live_recomputed_verdict_is_A5-OBSTRUCTED")
 
     # Check every pinned artifact hash on disk
     for rel, expected_sha in fresh["artifact_sha256"].items():

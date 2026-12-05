@@ -3,17 +3,19 @@
   "amendment_01_sha256": "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721",
   "amendment_02_sha256": "212dd3b7f180cbbd222ecc9b49ce97c62b85a795afd7d28ef4856e917ffb8fa4",
   "amendment_03_sha256": "d4ba5ef271e47d32aec289785dc804d0f21bd51f2a47d0b7d431c4bea6365822",
+  "amendment_04_sha256": "2c6d3d78c305a73028ab9bf0ca93a8f9db9053938846b9c854b34e676ec9f8fc",
   "artifact_sha256": {
     "c1_convention_harmonization.py": "609099330e1cdedd9b2b0e8b7ec0565b53a22f1a6a5e8c644df472ad9e061148",
     "c2_joint_block_psd_1loop.py": "0473a524963e4ca687f9e7d70d32f68ccdd01d218d886efbd542d3678c5ad741",
     "c3_common_functional_corridor.py": "b99dd6eda0ee225927845eb10c48ce34ad5e0b73402fb80075d8326aa98d1717",
-    "c4_cross_channel_gap_ledger.py": "98de87fe9e569b5dc61fbec30dca1b37443ad7059ca155cd345fac7a9f7afd59",
+    "c4_cross_channel_gap_ledger.py": "f27377bf4cfa5671c17a10322da2bc6616725fd2eacc0be7578d5e8001b510ca",
     "conftest.py": "f042ac62b901950eee69180627ea90cb529bce537bb37372b5ff7bc62ade7fd3",
     "decisions.tsv": "e039b588c78bb5bf5d4d923e40fae906670cc29dc0bdc628da62fbe8d3b79341",
     "design_gate.json": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
     "design_gate_amendment_01.json": "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721",
     "design_gate_amendment_02.json": "212dd3b7f180cbbd222ecc9b49ce97c62b85a795afd7d28ef4856e917ffb8fa4",
     "design_gate_amendment_03.json": "d4ba5ef271e47d32aec289785dc804d0f21bd51f2a47d0b7d431c4bea6365822",
+    "design_gate_amendment_04.json": "2c6d3d78c305a73028ab9bf0ca93a8f9db9053938846b9c854b34e676ec9f8fc",
     "figures.py": "743b84ad0080edb93cdcb5d20bd6aeb8b30df53d54ec024a2a18ead24214b3dd",
     "figures/fig1_a5_1loop_block_psd_and_controls.pdf": "146190233aeeac7f2ba34f1a58178dba9a085e7668c8673a2e76e0efe14e0836",
     "figures/fig1_a5_1loop_block_psd_and_controls.png": "f18e53e7dba5d9da2aff23b20a643e7bfdda37e4b6202bc6ff38cff3f0d2f45f",
@@ -22,16 +24,16 @@
     "lean/CommonCrossChannel.lean": "ecf29b6ad62480f866833d61441499f97bf6a4d662a98e93909e1404201be8f5",
     "lean_verify.py": "9eaeb28c43d556e43de27eb54520bb1b2d52f275617244efdd90dc692498ad0b",
     "provenance/manifest.json": "b0694f2d3b952d1116b30930fa0c9b1b1eb170ea836896e0dd47627da0eed0ba",
-    "reproduce.py": "8b6cd1bcd4e004856168d4a310df3a7646c88acccf7a42e082e597a1abd6b7cd",
+    "reproduce.py": "6dac5a121df83f1f8aae53fb0e07db6575a42ad714844b125868d84277773853",
     "results/c1_results.json": "43b4ee5e013965322dac4e06f75ecae7fd8e7051bb01d3a19609c6654e85bae5",
     "results/c2_results.json": "b089f52bbb43b3415d5c42b27ec52b2ed94afd0bfb348a5e3a0046f76dfdfdfd",
     "results/c3_results.json": "43f922548012cfa90706ea2769eaa85695413a4e65dc1c1661fa22d566c94ca9",
-    "results/c4_results.json": "dbd46b3d05662f4dbf530315e44c0ef87e1f5ed8c1f0e8582630ba912e67f7b7",
+    "results/c4_results.json": "a5a465139d7782524dca42e0591aba698a25441c2ef38964c08f79da8d14541e",
     "results/c5_lean_status.json": "ac595b1b20b570227f82f2a6ae3d235f139203aca24d5f7e94d01d7efe32b56b",
     "test_gate.py": "b8e9e2bd59e1272d004b6acbe4d708b9e05a045bb50d704039165a23c20dc613",
-    "test_gate_amendment_01.py": "5a840b8ea3fe7e3ca40cd59e149e97ca5a0bfb73088db88d1dfb141237ece82b",
+    "test_gate_amendment_01.py": "09f3173c47f41addb713988321ec414d6d5d3dd4d8a9b92be3edc0f117ef3ace",
     "verdict.py": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
-    "verdict_guarded.py": "49bbffa6bf57667629cc538485ae9180fb335a8c5bcc667e8159a288eca39828"
+    "verdict_guarded.py": "1523b7ab58f0c6a2e6ac1d5ef98d49bc0b3410d468fd6cfd552692e7e323abd8"
   },
   "c2_1loop_block_psd_summary": {
     "arb_55digit_enclosures_passed": "21/21",
@@ -66,21 +68,24 @@
         "audited_vertex_g1c_phys_floor": "1.497674e+09",
         "binding_channel": "gg_g1c_lumen_route",
         "certified_3ch_min_phys_exact": "410666392061000/929089",
-        "certified_3ch_min_phys_floor": "4.420097e+08"
+        "certified_3ch_min_phys_floor": "4.420097e+08",
+        "certified_3ch_subcorridor_valid": true
       },
       "1e-6": {
         "audited_vertex_g1c_phys_exact": "32975788851400/10219979",
         "audited_vertex_g1c_phys_floor": "3.226600e+06",
         "binding_channel": "gg_g1c_lumen_route",
         "certified_3ch_min_phys_exact": "1385111736000/1459997",
-        "certified_3ch_min_phys_floor": "9.487086e+05"
+        "certified_3ch_min_phys_floor": "9.487086e+05",
+        "certified_3ch_subcorridor_valid": true
       },
       "H0_over_me": {
         "audited_vertex_g1c_phys_exact": "15047375177900000000000000000000000/929089",
         "audited_vertex_g1c_phys_floor": "1.619583e+28",
         "binding_channel": "gg_g1c_lumen_route",
         "certified_3ch_min_phys_exact": "48851261482659745863842624294841000/10219979",
-        "certified_3ch_min_phys_floor": "4.779976e+27"
+        "certified_3ch_min_phys_floor": "4.779976e+27",
+        "certified_3ch_subcorridor_valid": true
       }
     },
     "rn_wgc_log10_hierarchy": 42.888,
@@ -90,8 +95,8 @@
     ]
   },
   "c4_adversarial_and_blockers": {
-    "mutations_killed": 17,
-    "mutations_total": 17,
+    "mutations_killed": 18,
+    "mutations_total": 18,
     "open_blocker_ids": [
       "L1-OPEN-01",
       "L1-OPEN-02",
@@ -156,7 +161,7 @@
     "C5": "CERTIFIED",
     "C6": "CERTIFIED"
   },
-  "guarded_verdict_py_sha256": "49bbffa6bf57667629cc538485ae9180fb335a8c5bcc667e8159a288eca39828",
+  "guarded_verdict_py_sha256": "1523b7ab58f0c6a2e6ac1d5ef98d49bc0b3410d468fd6cfd552692e7e323abd8",
   "harmonized_conventions": {
     "beta_L_MP_per_alpha_pi_m2": {
       "complex_scalar": "-1/720",

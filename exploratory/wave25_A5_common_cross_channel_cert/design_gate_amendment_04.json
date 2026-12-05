@@ -1,0 +1,43 @@
+{
+  "schema_version": "wave25-a5-design-gate-amendment-v4",
+  "amendment_id": "design_gate_amendment_04",
+  "date": "2026-12-05",
+  "track_id": "wave25_A5_common_cross_channel_cert",
+  "owner": "lumen",
+  "supersedes_for_c3_partial_row_and_check_guard": "design_gate_amendment_03",
+  "frozen_and_historical_files_untouched": {
+    "commit_frozen_gate": "13366863",
+    "design_gate_json_sha256": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
+    "verdict_py_sha256": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
+    "design_gate_amendment_01_sha256": "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721",
+    "design_gate_amendment_02_sha256": "212dd3b7f180cbbd222ecc9b49ce97c62b85a795afd7d28ef4856e917ffb8fa4",
+    "design_gate_amendment_03_sha256": "d4ba5ef271e47d32aec289785dc804d0f21bd51f2a47d0b7d431c4bea6365822",
+    "frozen_files_edited": false
+  },
+  "guarded_verdict_code": {
+    "path": "verdict_guarded.py",
+    "previous_amendment_03_sha256": "49bbffa6bf57667629cc538485ae9180fb335a8c5bcc667e8159a288eca39828",
+    "sha256": "1523b7ab58f0c6a2e6ac1d5ef98d49bc0b3410d468fd6cfd552692e7e323abd8",
+    "wraps_frozen_verdict_py": true
+  },
+  "peer_reviews_closed": [
+    {
+      "id": "A17",
+      "reviewers": [
+        "pumice #3764",
+        "helix #3758"
+      ],
+      "gate": "C3 & C4 & C6 (reproduce.py)",
+      "issue": "In grade_c3_guarded, deleting the nonbinding a4b_m3_sm_corridor route hit `continue` before checking gg_g1c_lumen_route, allowing a doubled 1e-10 Lumen cap (234817 -> 469634) + deleted a4b_m3_sm_corridor to grade PARTIAL and export 8.840194e+08 under certified_3ch_min_phys (#3764). Also, reproduce.py --check only compared stored==fresh without explicitly failing closed if anchor/provenance checks failed on a freshly rebuilt tampered handoff (#3758).",
+      "resolution": "Removed the early `continue` on missing certified routes in verdict_guarded.grade_c3_guarded so EVERY present cap, ceiling, intersection, conversion, and display float is checked even when a route is missing (deleting a4b_m3_sm_corridor + doubling Lumen now immediately OBSTRUCTS in C4 M18 + pytest). reproduce.py::build_handoff now emits certified_3ch_min_phys_* ONLY when all 3 certified routes and conversions pass for that row (emitting certified_3ch_subcorridor_valid=False / null otherwise), and verify_handoff_payload fails closed on any anchor/provenance/OBSTRUCTED failure even on a rebuilt handoff (#3758/#3764)."
+    }
+  ],
+  "pinned_pending_channel_certs_in_production": {},
+  "erratum60_guard": {
+    "expected_honest_a5_verdict_until_hpsi_hh_caps": "A5-PARTIAL-CHANNELS",
+    "expected_honest_slot_status": "PARTIAL",
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "core_link_1_status": "PARTIAL",
+    "link1_full_pass_granted": false
+  }
+}

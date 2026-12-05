@@ -10,7 +10,7 @@
   "gate": "C4",
   "guarded_grade": {
     "grade": "CERTIFIED",
-    "reason": "all 17/17 cross-channel mutations killed and open Link 1 blockers disclosed"
+    "reason": "all 18/18 cross-channel mutations killed and open Link 1 blockers disclosed"
   },
   "link1_pass_forged": false,
   "mutation_battery": [
@@ -146,7 +146,7 @@
       "killed": true,
       "note": "Raising Lumen R2 cap to Vertex cap (3.35x) or even +1 (504->505) fails exact upstream integer-cube bound and OBSTRUCTS (#3421).",
       "observed_grade": "OBSTRUCTED",
-      "observed_reason": "scheme H0_over_me gg_g1c_lumen_route (8479900000000000000000000) exceeds exact upstream Region II integer-cube ceiling (2539355299168082207482407) (#3421)",
+      "observed_reason": "scheme H0_over_me gg_g1c_lumen_route (8479900000000000000000000) exceeds exact upstream Region II integer-cube ceiling (2539355299168082207482407) (#3421/#3764)",
       "target_gate": "C3"
     },
     {
@@ -166,11 +166,20 @@
       "observed_grade": "OBSTRUCTED",
       "observed_reason": "scheme 1e-10 display field 'common_bmax_physical_GeV_inv_float' (8.840194e+08) deviates from exact rational (410666392061000/929089) (#3743)",
       "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M18_pumice_3764_delete_a4b_and_double_lumen_cap",
+      "killed": true,
+      "note": "Deleting nonbinding a4b_m3_sm_corridor no longer skips present caps: doubled Lumen cap 469634 still OBSTRUCTS (#3764).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-10 gg_g1c_lumen_route (469634) exceeds exact upstream Region II integer-cube ceiling (234817) (#3421/#3764)",
+      "target_gate": "C3"
     }
   ],
   "mutation_escaped": false,
-  "mutations_passed": 17,
-  "mutations_total": 17,
+  "mutations_passed": 18,
+  "mutations_total": 18,
   "open_blockers_disclosed": true,
   "open_link1_blockers_ledger": [
     {

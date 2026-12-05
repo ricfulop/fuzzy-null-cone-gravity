@@ -482,8 +482,8 @@ def grade_c3_guarded(
             )
         missing_cert = [ck for ck in CERTIFIED_IMPACT_CAP_KEYS if ck not in caps]
         if missing_cert:
+            # Record missing certified route WITHOUT skipping checks on remaining present caps (#3764)!
             missing.append(f"missing_certified_channels_{sc}:{missing_cert}")
-            continue
         missing_pending = [ck for ck in PENDING_IMPACT_CAP_KEYS if ck not in caps]
         if missing_pending:
             # Withheld unproven h-psi/hh channels keep C3 CONDITIONAL while ALL certified-cap checks below still execute (#3185/#3421)!
@@ -546,28 +546,32 @@ def grade_c3_guarded(
                         f"scheme {sc} pending channel {ck!r} ({parsed_caps[ck]}) exceeds pinned certificate ceiling ({max_pend})",
                     )
 
-        # Bind ALL 3 certified impact-parameter channels to their exact upstream derivations (#3125/#3421):
+        # Bind EVERY present certified impact-parameter channel to its exact upstream derivation (#3125/#3421/#3764):
         max_g1c_tilde = MAX_AUDITED_G1C_VERTEX_BTILDE[sc]
-        if parsed_caps["gg_g1c_vertex_route"] > max_g1c_tilde:
+        if "gg_g1c_vertex_route" in parsed_caps and parsed_caps["gg_g1c_vertex_route"] > max_g1c_tilde:
             return _res(
                 "OBSTRUCTED",
                 f"scheme {sc} gg_g1c_vertex_route ({parsed_caps['gg_g1c_vertex_route']}) exceeds audited G1c ceiling ({max_g1c_tilde}) (#3125)",
             )
-        b_lumen = parsed_caps["gg_g1c_lumen_route"]
         max_lumen = MAX_AUDITED_LUMEN_R2_BTILDE[sc]
-        if b_lumen > max_lumen or (b_lumen ** 3) * AUDITED_DELTA_IR_UPPER[sc] >= LUMEN_EFF_A_EXACT:
-            return _res(
-                "OBSTRUCTED",
-                f"scheme {sc} gg_g1c_lumen_route ({b_lumen}) exceeds exact upstream Region II integer-cube ceiling ({max_lumen}) (#3421)",
-            )
-        b_a4b = parsed_caps["a4b_m3_sm_corridor"]
+        if "gg_g1c_lumen_route" in parsed_caps:
+            b_lumen = parsed_caps["gg_g1c_lumen_route"]
+            if b_lumen > max_lumen or (b_lumen ** 3) * AUDITED_DELTA_IR_UPPER[sc] >= LUMEN_EFF_A_EXACT:
+                return _res(
+                    "OBSTRUCTED",
+                    f"scheme {sc} gg_g1c_lumen_route ({b_lumen}) exceeds exact upstream Region II integer-cube ceiling ({max_lumen}) (#3421/#3764)",
+                )
         max_a4b = MAX_AUDITED_A4B_M3_BTILDE[sc]
-        if b_a4b > max_a4b or (sc != "H0_over_me" and (b_a4b ** 3) * AUDITED_DELTA_IR_UPPER[sc] >= A4B_ASYM_A_EXACT):
-            return _res(
-                "OBSTRUCTED",
-                f"scheme {sc} a4b_m3_sm_corridor ({b_a4b}) exceeds exact upstream A4b M3 ceiling ({max_a4b}) (#3421)",
-            )
+        if "a4b_m3_sm_corridor" in parsed_caps:
+            b_a4b = parsed_caps["a4b_m3_sm_corridor"]
+            if b_a4b > max_a4b or (sc != "H0_over_me" and (b_a4b ** 3) * AUDITED_DELTA_IR_UPPER[sc] >= A4B_ASYM_A_EXACT):
+                return _res(
+                    "OBSTRUCTED",
+                    f"scheme {sc} a4b_m3_sm_corridor ({b_a4b}) exceeds exact upstream A4b M3 ceiling ({max_a4b}) (#3421)",
+                )
 
+        if not parsed_caps:
+            continue
         exact_min_tilde = min(parsed_caps.values())
 
         if "common_bmax_tilde_dimless" not in row:
@@ -630,15 +634,18 @@ def grade_c3_guarded(
             )
 
         # Verify every display float string against its exact rational (closes @pumice #3743):
-        vtx_mb_exact = parsed_caps["gg_g1c_vertex_route"] * fv
-        vtx_phys_exact = vtx_mb_exact / COMMON_M_PRIMARY_GEV
-        display_checks = (
+        display_checks: list[tuple[str, Q]] = [
             ("common_bmax_tilde_float", claimed_tilde),
             ("common_bmax_Mb_linear_float", claimed_mb),
             ("common_bmax_physical_GeV_inv_float", claimed_phys),
-            ("audited_vertex_g1c_Mb_linear_float", vtx_mb_exact),
-            ("audited_vertex_g1c_physical_GeV_inv_float", vtx_phys_exact),
-        )
+        ]
+        if "gg_g1c_vertex_route" in parsed_caps:
+            vtx_mb_exact = parsed_caps["gg_g1c_vertex_route"] * fv
+            vtx_phys_exact = vtx_mb_exact / COMMON_M_PRIMARY_GEV
+            display_checks.extend([
+                ("audited_vertex_g1c_Mb_linear_float", vtx_mb_exact),
+                ("audited_vertex_g1c_physical_GeV_inv_float", vtx_phys_exact),
+            ])
         for dkey, exact_val in display_checks:
             if dkey in row:
                 try:
@@ -821,7 +828,7 @@ def evaluate_all_guarded(
         slot_status = "PARTIAL"
 
     return {
-        "amendment": "design_gate_amendment_03",
+        "amendment": "design_gate_amendment_04",
         "grades": grades,
         "frozen_base_verdict": frozen_base_verdict,
         "a5_verdict": a5_verdict,
