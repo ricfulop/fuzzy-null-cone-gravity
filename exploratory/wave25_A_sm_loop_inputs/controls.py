@@ -146,10 +146,40 @@ def sums_exact():
     }
 
 
+def external_2408_03439():
+    """External control and W-sector candidate from Alviani and Falkowski, arXiv:2408.03439.
+
+    The paper writes L = -(1/4) F^2 + (C1/16)(F^2)^2 + (C2/16)(F Ftilde)^2 and C_i = Y_i q^4/(pi^2 m^4).
+    Since q^4/(16 pi^2) = alpha^2, the coefficients in units alpha^2/m^4 are c_i = Y_i.
+    Spin-1/2 values (Y1, Y2) = (1/90, 7/360) are an external normalization control.
+    Spin-1 values at delta = 0 (Y1, Y2) = (29/160, 27/160) are a W-sector CANDIDATE only.
+    Applicability to the SM W, whose Goldstone and ghost sectors are not in the spin-1 minimal EFT, is OPEN.
+    """
+    y_half = {"c1": Fraction(1, 90), "c2": Fraction(7, 360)}
+    y_w_candidate = {"c1": Fraction(29, 160), "c2": Fraction(27, 160)}
+    return {
+        "source": "arXiv:2408.03439 (Alviani, Falkowski), sources/arxiv_2408_03439/fulltext.txt",
+        "normalization": "C_i = Y_i q^4/(pi^2 m^4), c_i = Y_i in units alpha^2/m^4 (since q^4/(16 pi^2) = alpha^2)",
+        "spin_half_control": {
+            "Y_c1": fs(y_half["c1"]),
+            "Y_c2": fs(y_half["c2"]),
+            "matches_schwinger_constants": bool(y_half["c1"] == d.EH_C1_PER_NCQ4 and y_half["c2"] == d.EH_C2_PER_NCQ4),
+        },
+        "spin_one_candidate": {
+            "Y_c1": fs(y_w_candidate["c1"]),
+            "Y_c2": fs(y_w_candidate["c2"]),
+            "delta": "0 (minimal on-shell coupling)",
+            "status": "CANDIDATE_NOT_EMITTED_IN_SM_TABLE",
+            "applicability": "OPEN: Goldstone and ghost sectors of the SM W in R_xi gauge are not in the spin-1 minimal EFT; the mixed RFF coefficients for spin-1 are not in this source",
+        },
+    }
+
+
 def build():
     return {
         "schema": "wave25-A-controls/1",
         "T3_euler_heisenberg_schwinger": schwinger_eh(),
+        "T3_external_control_2408_03439": external_2408_03439(),
         "T4_breit_wheeler": breit_wheeler(),
         "T5_exact_sums": sums_exact(),
         "T6_normalization": normalization(),

@@ -134,6 +134,9 @@ def check_T3_eh(mod=d):
         errs.append("Schwinger c1 disagrees with the constant")
     if sch["c2_per_N_c_Q4_units_alpha2_over_m4"] != fs(mod.EH_C2_PER_NCQ4):
         errs.append("Schwinger c2 disagrees with the constant")
+    ext = ct.external_2408_03439()
+    if not ext["spin_half_control"]["matches_schwinger_constants"]:
+        errs.append("external spin-1/2 control (arXiv:2408.03439) disagrees with the constants")
     return errs
 
 

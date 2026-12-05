@@ -12,11 +12,11 @@
 |---|---|---|---|
 | T1 species inventory | PASS | VERIFIED_PASS, exact | 9 charged Dirac flavours (3 leptons N_c=1; 6 quarks N_c=3); sum N_c = 21; 42 charged Weyl = 45 - 3 neutrinos |
 | T2 DH coefficients | PASS | VERIFIED_PASS, exact | Per Dirac species, N_c Q^2 times (1/144, -13/360, 1/360, 1/30) in units alpha/(pi m^2), reduced from BDS08 eq. (1.6) |
-| T3 Euler-Heisenberg | PASS | VERIFIED_PASS, exact (sympy) | Schwinger expansion gives 1:7 ratio and prefactor 2 alpha^2/45; c1 = alpha^2/(90 m^4), c2 = 7 alpha^2/(360 m^4) per N_c Q^4 |
+| T3 Euler-Heisenberg | PASS | VERIFIED_PASS, exact (sympy) | Schwinger expansion gives 1:7 ratio and prefactor 2 alpha^2/45; c1 = alpha^2/(90 m^4), c2 = 7 alpha^2/(360 m^4) per N_c Q^4; external control arXiv:2408.03439 (spin-1/2) agrees |
 | T4 Breit-Wheeler | PASS | VERIFIED_PASS, numerical (50 digits) | Threshold sigma/(pi beta) = 1 + 1.3e-8 at beta = 1e-4; asymptotic relative error 4.0e-8 at s = 1e8 m^2 |
 | T5 exact sums and S1 split | PASS | VERIFIED_PASS, exact | Sum N_c Q^2 = 8; sum N_c Q^4 = 44/9; heavy {tau, c, b, t}: 4 and 20/9; light {e, mu, u, d, s}: 4 and 8/3 |
 | T6 normalization | PASS | VERIFIED_PASS, numerical | M_gap = M_Pl sqrt(lambda): 3.052e17 GeV at lambda = 1/1600 and 1.22089e18 GeV at 1/100, matching the 24E window; G = 6.708832e-39 GeV^-2, relative difference 3e-7 from the reference |
-| T7 W and neutral sector | OPEN (W); ZERO (neutral) | OPEN | W+- listed as OPEN with no coefficient emitted; neutrinos, Z, H, gluons and photon at tree level listed as zero |
+| T7 W and neutral sector | OPEN (W); ZERO (neutral) | OPEN | W+- listed as OPEN with no coefficient emitted in the SM table. A photon-EH candidate for a minimal spin-1 at delta = 0 (arXiv:2408.03439: c1 = 29/160, c2 = 27/160 in alpha^2/m^4) is recorded in controls.json only; Goldstone and ghost applicability OPEN. Neutrinos, Z, H, gluons and photon at tree level listed as zero |
 | T8 hygiene | PASS | VERIFIED_PASS | 24 tests passed, 0 failed, 0 skipped, 0 warnings under `pytest -p no:cacheprovider -W error`; 14 mutation tests; sha256 records; strict JSON; banned token absent; decisions.tsv has no duplicate rows |
 
 ## Severity tally
@@ -45,6 +45,7 @@ The single source of truth is `spectrum_defs.py`. The builder `build_inputs.py` 
 - BDS08: I. Bastianelli, F. Davila, C. Schubert, arXiv:0812.4849, "Gravitational corrections to the Euler-Heisenberg Lagrangian". Full text stored at `sources/arxiv_0812_4849/fulltext.txt`, sha256 358daac63ce2a824068e1a2fe3fe2b122e2fd87ad5ee9b1a8a993a6739398322, recorded in `sources/manifest.json`. Used for eq. (1.6), eq. (5.5) and eq. (2.20).
 - arXiv:2602.06083 (Deb, Desai, Ghosh) was checked. It defines the same DH operator basis, but it does not print the numerical coefficients, so it is not a numerical source.
 - Breit-Wheeler (1934) and Schwinger (1951) are used as standard formulas. The tests check their limits and the Heisenberg-Euler normalization, not an independent text.
+- arXiv:2408.03439 (E. Alviani and A. Falkowski, "Matching and positivity beyond minimal coupling"). Full text at `sources/arxiv_2408_03439/fulltext.txt`, sha256 52c58e35cba5cb90432df5b403b194516c9bbd89c73f8dba8c6e7530a461544a, recorded in `sources/manifest.json`. Used as an external normalization control (spin-1/2 coefficients, eq. 3.33 region, which agree with ours) and for the W-sector candidate (spin-1 at delta = 0, eq. 3.34 region). Its spin-1 results are photon-photon EH only; it gives no mixed photon-graviton coefficients for spin 1.
 - PDG 2024 masses are declared inputs, not cross-checked.
 
 ## Handoff files
@@ -67,6 +68,7 @@ The single source of truth is `spectrum_defs.py`. The builder `build_inputs.py` 
 10. **Not claimed.** No L1-d certification, no matched Wilson boxes, no graviton-fermion channel, no common certificate, no SM positive control, no LINK1-PASS, and no physical reach or falsifier claim.
 11. **Gravity side undeclared.** Photon and graviton self-loops and other gauge-gravity loops are not declared.
 12. **Decisions still open.** The Lane A gate owner has to choose between S1, S2 and S3 (decision D02). Until they do, the scheme here is a proposal, not a binding one.
+13. **W candidate applicability.** arXiv:2408.03439 gives photon-EH coefficients for a minimal on-shell spin-1 particle: c1 = 29 alpha^2/(160 m^4) and c2 = 27 alpha^2/(160 m^4) at delta = 0. The SM W loop in R_xi gauge also carries Goldstone and ghost contributions, which the spin-1 minimal EFT does not include. So these numbers are not shown to be the SM W-loop coefficients, and they are not in the SM table. The mixed photon-graviton coefficients for spin 1 are absent from that source. Both points stay OPEN.
 
 ## Reproduce
 
