@@ -14,6 +14,23 @@ HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "p4_results.json"
 BUDGET_S = 3600.0
 T0 = time.time()
+PLAN_TOTAL = {"ladder": 1500, "controls": 309}
+_EMITTED = {"ladder": 0, "controls": 0}
+
+
+def orx_line(obj):
+    """One progress line in the ::orx:: format read by the run engine."""
+    print("::orx:: " + json.dumps(obj, sort_keys=True, allow_nan=False), flush=True)
+
+
+def emit(phase, of, rec):
+    """Step and row reports for one polynomial (or self-test) in a phase."""
+    _EMITTED[phase] += 1
+    orx_line({"phase": phase, "step": _EMITTED[phase], "of": of, "unit": "polynomials"})
+    orx_line({"row": phase, "m": {"l": rec["l"],
+                                  "c1": float(F(rec["c1"])),
+                                  "certified": 1 if rec["verdict"] == "CERTIFIED" else 0,
+                                  "seconds": float(rec.get("seconds") or 0.0)}})
 
 
 def over_budget():
@@ -30,9 +47,16 @@ def record(functional, l, c1):
     return r
 
 
-def block(c1):
-    recs = [record("Q1", l, c1) for l in range(0, 201, 2)]
-    recs += [record("Q2", l, c1) for l in range(2, 201)]
+def block(c1, phase):
+    recs = []
+    for l in range(0, 201, 2):
+        r = record("Q1", l, c1)
+        emit(phase, PLAN_TOTAL[phase], r)
+        recs.append(r)
+    for l in range(2, 201):
+        r = record("Q2", l, c1)
+        emit(phase, PLAN_TOTAL[phase], r)
+        recs.append(r)
     return recs
 
 
@@ -46,13 +70,15 @@ def summarize(recs):
 def controls():
     out = {}
     c1 = F(279, 10)
-    recs = block(c1)
+    recs = block(c1, "controls")
     out["C1"] = {"c1": "279/10", "expect": "all 300 CERTIFIED", "counts": summarize(recs),
                  "match": all(r["verdict"] == "CERTIFIED" for r in recs)}
     x = F(13, 512)
     c1 = F(55, 2)
     q1 = core.verdict_for("Q1", 118, c1)
     q2 = core.verdict_for("Q2", 118, c1)
+    emit("controls", PLAN_TOTAL["controls"], q1)
+    emit("controls", PLAN_TOTAL["controls"], q2)
     _, up2, _ = core.Q2_bounds(118, c1)
     q1_val = core.exact_value(core.Q1_coeffs(118, c1), x)
     q2_val = core.exact_value(up2, x)
@@ -63,11 +89,15 @@ def controls():
                            and (q1_val < 0 or q2_val < 0))}
     q1 = core.verdict_for("Q1", 66, F(27))
     q2 = core.verdict_for("Q2", 66, F(27))
+    emit("controls", PLAN_TOTAL["controls"], q1)
+    emit("controls", PLAN_TOTAL["controls"], q2)
     out["C3"] = {"c1": "27", "l": 66, "Q1": q1, "Q2": q2,
                  "expect": "FAIL for Q1_66 or Q2_66",
                  "match": q1["verdict"] == "FAIL" or q2["verdict"] == "FAIL"}
     q1 = core.verdict_for("Q1", 22, F(25))
     q2 = core.verdict_for("Q2", 22, F(25))
+    emit("controls", PLAN_TOTAL["controls"], q1)
+    emit("controls", PLAN_TOTAL["controls"], q2)
     out["C4"] = {"c1": "25", "l": 22, "Q1": q1, "Q2": q2,
                  "expect": "FAIL for Q1_22 or Q2_22",
                  "match": q1["verdict"] == "FAIL" or q2["verdict"] == "FAIL"}
@@ -79,6 +109,9 @@ def controls():
                  "positive_certified": pos, "negative_witness": None if w is None else str(w),
                  "negative_not_certified": neg_ok,
                  "match": pos and neg_ok and w is not None and F(1, 2) < w <= 1}
+    for ok in (pos, neg_ok, w is not None):
+        emit("controls", PLAN_TOTAL["controls"], {"l": 0, "c1": "1",
+                                                  "verdict": "CERTIFIED" if ok else "OPEN"})
     return out
 
 
@@ -87,8 +120,9 @@ def main():
     all_records = []
     fail_seen = False
     open_seen = False
+    orx_line({"phase": "ladder", "of": PLAN_TOTAL["ladder"], "unit": "polynomials"})
     for c1 in core.LADDER:
-        recs = block(c1)
+        recs = block(c1, "ladder")
         all_records += recs
         counts = summarize(recs)
         ladder[str(c1)] = {"counts": counts,

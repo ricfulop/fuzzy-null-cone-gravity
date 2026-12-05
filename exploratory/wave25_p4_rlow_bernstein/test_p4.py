@@ -126,3 +126,18 @@ def test_small_Q1_are_certified(l):
 
 def test_small_Q2_l2_certified_at_binding_c1():
     assert core.verdict_for("Q2", 2, F(280033, 10000))["verdict"] == "CERTIFIED"
+
+
+def test_progress_lines_are_orx_json(capsys):
+    import json as _json
+
+    import run_p4
+    rec = {"functional": "Q1", "l": 4, "c1": "280033/10000", "verdict": "CERTIFIED", "seconds": 0.1}
+    run_p4.emit("ladder", 1500, rec)
+    lines = capsys.readouterr().out.strip().splitlines()
+    assert len(lines) == 2
+    assert all(line.startswith("::orx:: ") for line in lines)
+    step = _json.loads(lines[0][len("::orx:: "):])
+    assert step == {"phase": "ladder", "step": run_p4._EMITTED["ladder"], "of": 1500, "unit": "polynomials"}
+    row = _json.loads(lines[1][len("::orx:: "):])
+    assert row["row"] == "ladder" and row["m"]["certified"] == 1 and row["m"]["l"] == 4
