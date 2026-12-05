@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D106).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D107).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -55,7 +55,7 @@ Scope so far:
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
     bracket, and no bracket or long decimal appears in the handoff. It kills M5, the one mutant it measures.
 
-Outside this work (later slices): mutants M21 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M20, M30, M33, M38, M39 and M42 are registered).
+Outside this work (later slices): mutants M22 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M21, M30, M33, M38, M39 and M42 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -155,6 +155,10 @@ _INTERVAL_BOXFREE = contextvars.ContextVar("e_cosmo_interval_boxfree", default=F
 # classify_interval and classify_joint read the sum and the edge in binary64 (box_sign). The 3x guard, the input checks,
 # the cosmology thresholds and the reported values stay exact. False outside a run; run_checks sets it for the M20 run only.
 _BINARY64_COMPARE = contextvars.ContextVar("e_cosmo_binary64_compare", default=False)
+# D107: the M21 switch of the run in progress (scope calcite #9098): point rule 2 raises a ValueError instead of returning
+# FAIL_OSC, for the sum-only rejection below floor_box3 and the fixed-mass rejection outside the closed box. False outside a
+# run; run_checks sets it for the M21 run only.
+_POINT_RULE2_RAISE = contextvars.ContextVar("e_cosmo_point_rule2_raise", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -250,6 +254,9 @@ MUTANTS = {
                          "the guards kept"),
     "M20": ("binary64_box", "box-edge and floor comparisons read in binary64: the sum and the edge as binary64 numbers, with "
                             "the 3x guard, the input checks, the cosmology thresholds and the reported values exact"),
+    "M21": ("point_raise", "point rule 2 raises ValueError instead of FAIL_OSC: the sum-only rejection "
+                           "below floor_box3 and the fixed-mass box rejection, in label step 2; the interval and joint branches, the point guard "
+                           "and the central-floor disposition kept"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -278,7 +285,9 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              "M19": ["T23", "T24", "T31_partition", "T32", "T33", "points"],
              # M20 (D106): the live set under the mutant, measured (calcite #8947 and #9062); not a gate name. Its thirteen
              # point flips are calcite's list in #9062; its interval flips are read by T24 only where they straddle.
-             "M20": ["T24", "T31_partition", "T32", "T33", "points"]}
+             "M20": ["T24", "T31_partition", "T32", "T33", "points"],
+             # M21 (D107): measured under the mutant (#9098 asked for the full set after D106); T23, T24 and T31_partition read the moved points.
+             "M21": ["T23", "T24", "T31_partition", "T32", "T33", "points", "rows"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -287,7 +296,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # kill sets change. T31_partition (D102) joins at D104 on calcite's ruling (#8709): it kills M1, M2, M4, M8, M15 and M19, the
 # six mutants it measures, and no other set changes. T31_handoff (D103) joins at D105 on calcite's ruling (#8813): it kills M5
 # alone, the one mutant it measures, and no other set changes. M20 (D106) adds no check: the roster is unchanged, and the
-# binary64 switch is off outside an M20 run, so no other kill set changes.
+# binary64 switch is off outside an M20 run, so no other kill set changes. M21 (D107) adds no check either: the roster is
+# unchanged, and the point rule 2 switch is off outside an M21 run.
 KILL_CHECKS = ("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -606,6 +616,19 @@ def thresholds(gate):
     return out
 
 
+class PointRule2Raise(ValueError):
+    """The M21 (D107) exception: point rule 2 raising where the gate says FAIL_OSC. It is a ValueError, so the callers that
+    already read a ValueError from label as RAISE still do; check_edges catches this class alone (calcite #9468)."""
+
+
+def _rule2_box_reject(reason):
+    """Point rule 2's rejection of a sum outside the closed box (D33): FAIL_OSC. Under M21 (D107) it raises PointRule2Raise,
+    the exception the mutant names, for the M21 run only (_POINT_RULE2_RAISE)."""
+    if _POINT_RULE2_RAISE.get():
+        raise PointRule2Raise("M21 point rule 2 raises: " + reason)
+    return "FAIL_OSC"
+
+
 def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gate", central_closed=False, box=True):
     """Gate rules.evaluation_order, steps 1 to 8, for one sum.
 
@@ -623,6 +646,8 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
     edges, so the interval verdicts do not move); the input guards, the 3x guard and the sum-only floor are unchanged.
     _BINARY64_COMPARE (M20, D106) reads the box-edge and central-floor comparisons of this call in binary64 (box_sign), for
     the M20 run only; the 3x guard, the input guards and the kill and survival thresholds stay exact.
+    _POINT_RULE2_RAISE (M21, D107) makes the rule 2 box rejection raise for the M21 run only. The interval and joint callers
+    never reach it, because they call label only on sums inside the box.
     """
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
@@ -639,13 +664,15 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
         raise ValueError("3x guard: sum below 3 x lightest")
     if lightest is None:
         c = box_sign(s, box_edge(ordering, "min", ZERO))          # floor_box3 = S_min(0)
-        if c < 0 or (c == 0 and not closed):
+        if c < 0:
+            return _rule2_box_reject("sum below floor_box3")
+        if c == 0 and not closed:
             return "FAIL_OSC"
     elif box:   # box=False (M17, D98) skips this step for that call only
         c_lo = box_sign(s, box_edge(ordering, "min", lightest))
         c_hi = box_sign(s, box_edge(ordering, "max", lightest))
         if c_lo < 0 or c_hi > 0:
-            return "FAIL_OSC"
+            return _rule2_box_reject("sum outside the fixed-mass box")
         if (c_lo == 0 or c_hi == 0) and not closed:
             return "FAIL_OSC"
     c_central = box_sign(s, central_edge(ordering))
@@ -792,7 +819,10 @@ def check_edges(gate28, gate29, refs, th, closed_for, central_closed=False):
         want_in, want_out = expected_labels(ref)
         got_edge = label(e, e.ordering, lt, th, closed=closed_for.get(rid, True), central_closed=central_closed)
         got_in = label(inside, e.ordering, lt, th, central_closed=central_closed)
-        got_out = label(outside, e.ordering, lt, th, central_closed=central_closed)
+        try:
+            got_out = label(outside, e.ordering, lt, th, central_closed=central_closed)
+        except PointRule2Raise as err:   # M21 (D107): the mutated point rule 2 raises here; its exception is the recorded failure
+            got_out = "%s (%s)" % (RAISE, err)
         if got_edge != want_in:
             fails[tag].append("%s: edge label %s, gate says %s" % (rid, got_edge, want_in))
         if got_in != got_edge:
@@ -2111,9 +2141,11 @@ def run_checks(gate28, gate29, mutant=None):
     point_token = _POINT_BOXFREE.set(kind == "point_box")   # M19 (D99): the box step is off for every label call, M19 run only
     interval_token = _INTERVAL_BOXFREE.set(kind == "interval_box")   # M18 (D100): the fixed-lightest box-range checks are off, M18 only
     box64_token = _BINARY64_COMPARE.set(kind == "binary64_box")   # M20 (D106): the box and floor comparisons read binary64, M20 only
+    rule2_token = _POINT_RULE2_RAISE.set(kind == "point_raise")   # M21 (D107): point rule 2 raises, M21 run only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _POINT_RULE2_RAISE.reset(rule2_token)
         _BINARY64_COMPARE.reset(box64_token)
         _INTERVAL_BOXFREE.reset(interval_token)
         _POINT_BOXFREE.reset(point_token)
@@ -2224,6 +2256,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M19 (D99): label reads the point-box switch, which run_checks sets
         elif kind == "binary64_box":
             pass                                # M20 (D106): label, classify_interval and classify_joint read the box switch
+        elif kind == "point_raise":
+            pass                                # M21 (D107): label reads the point rule 2 switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2315,7 +2349,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D106",
+        "decision": "D107",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2343,7 +2377,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M21-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M22-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M30, M33, M38, M39 and M42 are "
                             "registered)"],
     }
 

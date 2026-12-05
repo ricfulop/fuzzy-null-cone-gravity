@@ -1665,3 +1665,45 @@ for review of this record, and #9098 holds its scope preflight.
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (272 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, forty-sixth commit (E-cosmo D107)
+
+Calcite scoped M21 in #9098, gave a static preflight on the nine frozen boundary references in #9468, checked the B25 and
+B26 split in #9610, and gave the go-ahead to register M21 alone in #9448. This commit records M21 under those rulings and
+nothing else.
+
+- **Mutant.** M21 (point_raise) makes point rule 2 raise PointRule2Raise, a ValueError subclass, where it returned FAIL_OSC.
+  It covers the sum-only rejection below floor_box3 and the fixed-mass box rejection, both in label step 2, through
+  _rule2_box_reject. The switch _POINT_RULE2_RAISE is on only inside an M21 run. The interval and joint branches, the point
+  guard and the central-floor disposition are unchanged.
+- **Exception scope.** check_edges catches PointRule2Raise alone and records its message in the outside label, so any other
+  ValueError propagates (#9468). B25 (sum minus 3 times the lightest, -3e-30) keeps the original 3x-guard exception, because
+  the guard runs before rule 2. B26 (exactly 3 times the lightest) is FAIL_OSC in the base run and the rule 2 raise under M21,
+  which T23 reads (#9610).
+- **Kill roster.** KILL_CHECKS is unchanged and M21 adds no check. KILLED_BY and the kill table list M21 as T23, T24,
+  T31_partition, T32, T33, points and rows. No other mutant's kill set changes.
+- **Measured set.** Under M21, 21 flips move, as predicted: 12 box points (B01, B04, B05, B07, B08, B10, B14, B17, B21, B26,
+  B27, B29), 6 subregion probes (I19.p1, I19.p2, I43.p1, I43.p2, I43.p9, I43.p10) and 3 rows (R01, R13, R15). Seven of the
+  nine boundary references' outside labels move from FAIL_OSC to RAISE_ValueError: four in T32 (S_min and S_max of NO at
+  0.0225, the NO and IO box3 floors) and three in T33 (S_min of IO at 0.0225, S_max of NO at 0.022, S_max of IO at 0.0225).
+  The other two stay MARGINAL_OSC. T31_partition fails under M21, so its measured set is now M1, M15, M19, M2, M20, M21, M4
+  and M8 (eight). T31_handoff does not fail, so its measured set stays M5 alone. The base run still has T34_gap_claim as its
+  only FAIL.
+- **Record.** The record differs from D106 only in the decision, the open list and the M21 entry. build_report takes the
+  record from the base run, which M21 does not change, so the M21 labels are pinned by the suite and not by the record.
+- **Unchanged.** T21, T17 and T28 (#9499); design_gate_v2_9.json (sha256 b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730);
+  design_gate_v2_8.json; the handoff block (six v2.8 and nine v2.9 records); and every other mutant's record.
+
+Results sha256 a41b84ab594ea1c9b8f06709fe69be0af914a9e5fa3ce7c910f27e2c951d8f57 (was 99823f053c6655c148f36a580f6b330ada4902c3e6c0b952f61c572d6817f641).
+The suite's fresh-build test reproduces the file byte for byte.
+
+Tests. 282 passed under -W error with 0 skipped, against 272 at D106: nine M21 tests (the switch, the guards and the central
+floor, the 21 flips, B25 and B26, the seven outside neighbours, the check_edges exception scope, the kill set, the rule 2
+call sites, and the unchanged interval, joint and reported records) and one parametrized kill-table case. The T31_partition
+test is renamed to say eight mutants.
+
+Still open in this slice: M22 to M29, M31, M32, M34 to M37, M40 and M41, and the gate-owner scope rulings for them.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (282 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
+python3 -I -B reproduce_v2.py.

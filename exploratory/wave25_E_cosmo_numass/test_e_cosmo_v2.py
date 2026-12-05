@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D106).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D107).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -914,6 +914,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M18", ["T17", "T23", "T24", "T28"]),
     ("M19", ["T23", "T24", "T31_partition", "T32", "T33", "points"]),
     ("M20", ["T24", "T31_partition", "T32", "T33", "points"]),
+    ("M21", ["T23", "T24", "T31_partition", "T32", "T33", "points", "rows"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -2191,6 +2192,189 @@ def test_M20_fails_points_T24_T31_partition_T32_and_T33_only_and_leaves_the_gate
     assert rp._BINARY64_COMPARE.get() is False                          # run_checks resets the switch
 
 
+# ---------------------------------------------------------------- M21, point rule 2 raises ValueError (D107)
+
+# calcite #9098 scopes the mutation: a ValueError in point rule 2 only, which the v2.9 gate defines to include the fixed-mass box
+# rejection and the sum-only rejection below floor_box3. The point guard, the central-floor disposition and the interval and joint
+# rejection branches are not touched. The static inventory predicted 12 box points, 6 subregion probes and 3 rows moving from
+# FAIL_OSC to RAISE_ValueError; the measured run moves exactly those 21 labels. The outside neighbour of seven of the nine
+# references then raises inside check_edges, and T32 and T33 record the exception as their failure. The measured kill set is
+# T23, T24, T31_partition, T32, T33, points and rows: T23 reads B26, T24 reads the six probes, and T31_partition reads the probes
+# and the outside neighbours of its edges, so each fails through the same moved labels.
+M21_BOX_FLIPS = ["B01", "B04", "B05", "B07", "B08", "B10", "B14", "B17", "B21", "B26", "B27", "B29"]
+M21_PROBE_FLIPS = ["I19.p1", "I19.p2", "I43.p1", "I43.p2", "I43.p9", "I43.p10"]
+M21_ROW_FLIPS = ["R01", "R13", "R15"]
+M21_KILLS = ["T23", "T24", "T31_partition", "T32", "T33", "points", "rows"]
+M21_EDGE_RAISES = {"S_min(NO, 0.0225)": "sum outside the fixed-mass box", "S_max(NO, 0.0225)": "sum outside the fixed-mass box",
+                   "NO box3 floor": "sum below floor_box3", "IO box3 floor": "sum below floor_box3",
+                   "S_min(IO, 0.0225)": "sum outside the fixed-mass box", "S_max(NO, 0.022)": "sum outside the fixed-mass box",
+                   "S_max(IO, 0.0225)": "sum outside the fixed-mass box"}
+M21_T32_RAISES = ["IO box3 floor", "NO box3 floor", "S_max(NO, 0.0225)", "S_min(NO, 0.0225)"]
+M21_T33_RAISES = ["S_max(IO, 0.0225)", "S_max(NO, 0.022)", "S_min(IO, 0.0225)"]
+
+
+def _m21_on():
+    return rp._POINT_RULE2_RAISE.set(True)
+
+
+def _m21_off(token):
+    rp._POINT_RULE2_RAISE.reset(token)
+
+
+def test_M21_the_switch_is_off_outside_a_run_and_on_only_inside_one(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    assert rp._POINT_RULE2_RAISE.get() is False
+    assert rp.label(F(1, 10 ** 6), "NO", None, th) == "FAIL_OSC"        # below floor_box3, outside a run
+    assert rp.label(F(6, 100), "NO", F(2, 100), th) == "FAIL_OSC"       # below the fixed-mass box, outside a run
+    token = _m21_on()
+    try:
+        with pytest.raises(ValueError, match="M21 point rule 2 raises: sum below floor_box3"):
+            rp.label(F(1, 10 ** 6), "NO", None, th)
+        with pytest.raises(ValueError, match="M21 point rule 2 raises: sum outside the fixed-mass box"):
+            rp.label(F(6, 100), "NO", F(2, 100), th)
+    finally:
+        _m21_off(token)
+    assert rp._POINT_RULE2_RAISE.get() is False
+
+
+def test_M21_the_3x_guard_the_input_checks_and_the_central_floor_disposition_are_unchanged(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    centres = [(o, rp.central_edge(o)) for o in ("NO", "IO")]
+    base = {(o, cc): rp.label(e, o, None, th, central_closed=cc) for o, e in centres for cc in (False, True)}
+    token = _m21_on()
+    try:
+        with pytest.raises(ValueError, match="3x guard"):
+            rp.label(F(6, 100) - F(1, 10 ** 30), "NO", F(2, 100), th)  # the guard is not rule 2
+        with pytest.raises(ValueError, match="ordering must be one of"):
+            rp.label(F(6, 100), "XX", None, th)                         # the input checks are not rule 2
+        under = {(o, cc): rp.label(e, o, None, th, central_closed=cc) for o, e in centres for cc in (False, True)}
+    finally:
+        _m21_off(token)
+    assert under == base
+
+
+def test_M21_changes_exactly_the_21_predicted_labels_and_no_interval_or_joint(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m21_on()
+    try:
+        m21 = _all_outcomes(gate29, th)
+    finally:
+        _m21_off(token)
+    flips = sorted(i for i in base if base[i] != m21[i])
+    assert flips == sorted(M21_BOX_FLIPS + M21_PROBE_FLIPS + M21_ROW_FLIPS)
+    assert {base[i] for i in flips} == {"FAIL_OSC"}                    # every flip is FAIL_OSC to RAISE_ValueError
+    assert {m21[i] for i in flips} == {rp.RAISE}
+
+
+def test_M21_B25_keeps_the_3x_guard_exception_and_B26_is_the_rule_2_raise_that_T23_reads(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    fx25 = next(p for p in gate29["box_fixtures"] if p["id"] == "B25")   # sum - 3 x lightest = -3e-30: the guard raises first
+    fx26 = next(p for p in gate29["box_fixtures"] if p["id"] == "B26")   # sum = 3 x lightest exactly: the guard passes
+    base25, base26 = rp.point_outcome(fx25, th), rp.point_outcome(fx26, th)
+    token = _m21_on()
+    try:
+        m25, m26 = rp.point_outcome(fx25, th), rp.point_outcome(fx26, th)
+    finally:
+        _m21_off(token)
+    assert base25 == m25 == (rp.RAISE, "3x guard: sum below 3 x lightest")  # the guard precedes rule 2, so M21 leaves it
+    assert base26 == ("FAIL_OSC", None)
+    assert m26 == (rp.RAISE, "M21 point rule 2 raises: sum outside the fixed-mass box")
+
+
+def test_M21_the_seven_outside_neighbours_raise_and_T32_and_T33_record_the_message(gates):
+    gate28, gate29 = gates
+    fails, rec = rp.run_checks(gate28, gate29, "M21")
+    raised = {r["id"]: r["outside_label"] for r in rec["edges"] if r["outside_label"].startswith(rp.RAISE)}
+    assert sorted(raised) == sorted(M21_EDGE_RAISES)
+    for rid, reason in M21_EDGE_RAISES.items():
+        assert raised[rid] == "%s (M21 point rule 2 raises: %s)" % (rp.RAISE, reason), rid
+    assert sorted(line.split(":", 1)[0] for line in fails["T32"]) == M21_T32_RAISES
+    assert sorted(line.split(":", 1)[0] for line in fails["T33"]) == M21_T33_RAISES
+    assert all(": outside neighbour %s (" % rp.RAISE in line for line in fails["T32"] + fails["T33"])
+
+
+def test_M21_check_edges_records_only_the_M21_exception_and_lets_any_other_ValueError_propagate(gates, monkeypatch):
+    gate28, gate29 = gates
+    refs = list(gate29["boundary_references"])[:1]
+    th = rp.thresholds(gate29)
+    real = rp.label
+    calls = []
+
+    def label_with_an_unrelated_outside_failure(s, ordering, lightest, th_, *args, **kwargs):
+        calls.append(s)
+        if len(calls) == 3:                                             # the outside neighbour, third label call of check_edges
+            raise ValueError("unrelated outside failure")
+        return real(s, ordering, lightest, th_, *args, **kwargs)
+
+    monkeypatch.setattr(rp, "label", label_with_an_unrelated_outside_failure)
+    token = _m21_on()
+    try:
+        with pytest.raises(ValueError, match="unrelated outside failure"):
+            rp.check_edges(gate28, gate29, refs, th, {})
+    finally:
+        _m21_off(token)
+    assert len(calls) == 3
+
+
+def test_M21_fails_T23_T24_T31_partition_T32_T33_points_and_rows_only_and_leaves_the_gates_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before28, before29 = copy.deepcopy(gate28), copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M21")
+    assert gate28 == before28 and gate29 == before29                   # the mutant writes nothing into either gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M21_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M21_KILLS:
+            assert fails[name] == [], name
+    assert len(fails["points"]) == 18                                  # 12 box points and 6 probes
+    assert len(fails["rows"]) == 3
+    assert len(fails["T24"]) == 6
+    assert len(fails["T23"]) == 1 and fails["T23"][0].startswith("B26:")
+    assert len(fails["T31_partition"]) == 14
+    assert len(fails["T32"]) == 4
+    assert len(fails["T33"]) == 3
+    assert rp._POINT_RULE2_RAISE.get() is False                        # run_checks resets the switch
+
+
+def test_M21_reaches_rule_2_only_from_the_point_and_edge_callers_and_never_from_an_interval_or_joint(gates):
+    gate28, gate29 = gates
+    reaches = []
+    original = rp._rule2_box_reject
+
+    def spy(reason):
+        frame = sys._getframe(1)                                       # the label() frame that reached rule 2
+        chain = []
+        while frame is not None and len(chain) < 6:
+            chain.append(frame.f_code.co_name)
+            frame = frame.f_back
+        reaches.append(tuple(chain[1:]))
+        return original(reason)
+
+    rp._rule2_box_reject = spy
+    try:
+        rp.run_checks(gate28, gate29, "M21")
+    finally:
+        rp._rule2_box_reject = original
+    assert rp._rule2_box_reject is original
+    assert len(reaches) == 49                                          # 7 edges, 18 points, 6 partition, 14 partition-cell reads, ...
+    assert {c[0] for c in reaches} == {"check_edges", "check_points", "point_outcome"}
+    interval_or_joint = ("classify_interval", "classify_joint", "interval_outcome", "joint_outcome",
+                         "clipped_interval_outcome", "fixture_outcome")
+    assert not any(name in c for c in reaches for name in interval_or_joint)
+
+
+def test_M21_leaves_the_interval_joint_flag_sum_only_and_reported_records_unchanged(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M21")
+    for key in ("intervals", "joints", "flags", "sum_only_floors", "reported", "handoff"):
+        assert under[key] == base[key], key
+
+
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)
 
 # The gate's M18 line is classify_interval with no box-range check, and the endpoints read without the box. calcite #8375
@@ -2387,8 +2571,9 @@ PARTITION_BRACKETS = {
 # The subregion probes that sit on the two edge brackets, and the one cell each selects.
 PARTITION_PROBE_CELLS = {"I19.p2": 1, "I19.p3": 3, "I43.p2": 1, "I43.p3": 3, "I43.p8": 5, "I43.p9": 7}
 # The only mutants whose labels move at a breakpoint or a probe, measured at D102, with M20 added at D106 (I19.p2, I43.p2 and
-# I43.p9 move under it). Every other mutant passes this check.
-PARTITION_MEASURED_FAILS = ["M1", "M15", "M19", "M2", "M20", "M4", "M8"]
+# I43.p9 move under it) and M21 at D107 (its probes I19.p1 to I43.p10 and the outside neighbours of its edges move under it).
+# Every other mutant passes this check.
+PARTITION_MEASURED_FAILS = ["M1", "M15", "M19", "M2", "M20", "M21", "M4", "M8"]
 
 
 def _partition_record(gate28, th=None):
@@ -2477,7 +2662,7 @@ def test_T31_partition_fails_when_an_expect_moves_and_writes_nothing(gates):
     assert gate28 == before                                                             # the check reads and writes nothing
 
 
-def test_T31_partition_kills_exactly_the_seven_mutants_it_measures(gates):
+def test_T31_partition_kills_exactly_the_eight_mutants_it_measures(gates):
     gate28, gate29 = gates
     measured = sorted(m for m in rp.MUTANTS if rp.run_checks(gate28, gate29, m)[0]["T31_partition"])
     assert measured == PARTITION_MEASURED_FAILS
