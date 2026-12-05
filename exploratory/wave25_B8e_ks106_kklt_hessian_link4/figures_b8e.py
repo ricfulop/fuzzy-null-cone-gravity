@@ -139,9 +139,9 @@ def build_overview_figure(scratch_root: Path = DEFAULT_SCRATCH_ROOT) -> dict[str
 
     ax.plot(c_pts, r30_slp, "o-", color=OKABE["vermilion"], linewidth=1.8, markersize=5, label="R30_can SLP minimax spread")
     ax.plot(c_pts, r19_slp, "s-", color=OKABE["blue"], linewidth=1.8, markersize=5, label="R19_can SLP minimax spread")
-    ax.plot(c_grid, lb_r30 * (c_grid ** 2), "--", color=OKABE["vermilion"], linewidth=1.5, label="R30 exact-Q rank-2 LB (312.1 * c_min^2)")
-    ax.plot(c_grid, lb_r19_f * (c_grid ** 2), "-.", color=OKABE["orange"], linewidth=1.4, label="R19_flop exact-Q rank-2 LB (66.9 * c_min^2)")
-    ax.plot(c_grid, lb_r19_c * (c_grid ** 2), "--", color=OKABE["blue"], linewidth=1.5, label="R19_can exact-Q rank-2 LB (33.4 * c_min^2)")
+    ax.plot(c_grid, lb_r30 * (c_grid ** 2), "--", color=OKABE["vermilion"], linewidth=1.5, label="R30 exact-Q rank-2 LB (>= 312.05 * c_min^2)")
+    ax.plot(c_grid, lb_r19_f * (c_grid ** 2), "-.", color=OKABE["orange"], linewidth=1.4, label="R19_flop exact-Q rank-2 LB (>= 66.86 * c_min^2)")
+    ax.plot(c_grid, lb_r19_c * (c_grid ** 2), "--", color=OKABE["blue"], linewidth=1.5, label="R19_can exact-Q rank-2 LB (>= 33.43 * c_min^2)")
 
     ax.set_yscale("log")
     ax.set_xlim(0.05, 1.08)
@@ -210,10 +210,10 @@ def build_overview_figure(scratch_root: Path = DEFAULT_SCRATCH_ROOT) -> dict[str
     x_r30_1 = _compute_sorted_x_sv(ch_r30, xi_bbhl, 1.0)
     x_r30_r = _compute_sorted_x_sv(ch_r30, xi_bbhl, lam_r30)
 
-    ax.plot(modes, x_r30_1, "-", color=OKABE["vermilion"], linewidth=1.6, label=f"R30_can lam=1 (min={x_r30_1[0]:.1f})")
-    ax.plot(modes, x_r19_1, "-", color=OKABE["blue"], linewidth=1.6, label=f"R19_can lam=1 (min={x_r19_1[0]:.1f})")
-    ax.plot(modes, x_r30_r, "--", color=OKABE["orange"], linewidth=1.4, label=f"R30_can rescaled (min={x_r30_r[0]:.1f})")
-    ax.plot(modes, x_r19_r, "--", color=OKABE["sky_blue"], linewidth=1.4, label=f"R19_can rescaled (min={x_r19_r[0]:.1f})")
+    ax.plot(modes, x_r30_1, "-", color=OKABE["vermilion"], linewidth=1.6, label=f"R30_can lam=1 (min >= {math.floor(x_r30_1[0]*10)/10:.1f})")
+    ax.plot(modes, x_r19_1, "-", color=OKABE["blue"], linewidth=1.6, label=f"R19_can lam=1 (min >= {math.floor(x_r19_1[0]*10)/10:.1f})")
+    ax.plot(modes, x_r30_r, "--", color=OKABE["orange"], linewidth=1.4, label=f"R30_can rescaled (min >= {math.floor(x_r30_r[0]*10)/10:.1f})")
+    ax.plot(modes, x_r19_r, "--", color=OKABE["sky_blue"], linewidth=1.4, label=f"R19_can rescaled (min >= {math.floor(x_r19_r[0]*10)/10:.1f})")
     ax.axhline(2.0, color=OKABE["black"], linestyle=":", linewidth=1.4, label="SUSY-AdS stability cutoff x = 2")
     ax.axhspan(0.5, 2.0, color=OKABE["vermilion"], alpha=0.10)
 
@@ -226,7 +226,7 @@ def build_overview_figure(scratch_root: Path = DEFAULT_SCRATCH_ROOT) -> dict[str
     ax.text(
         0.03,
         0.95,
-        "NOT a physical controlled vacuum (benchmark only)\n80d R19 DW=1.15e-85, Cholesky pairing=2.91e-81\npi-shifted rays: R19 [118,119,123], R30 +[126,128]\nExact-Fraction BHSR: 105/105 WITHIN_SCREEN",
+        "NOT a physical controlled vacuum (benchmark only)\n80d R19 DW <= 1.15e-85, pairing <= 2.92e-81\npi-shifted rays: R19 [118,119,123], R30 +[126,128]\nExact-Fraction BHSR: 105/105 WITHIN_SCREEN",
         transform=ax.transAxes,
         va="top",
         ha="left",
@@ -254,7 +254,7 @@ def build_overview_figure(scratch_root: Path = DEFAULT_SCRATCH_ROOT) -> dict[str
 
     # Plot key certified points
     # 1. Counterexample #9363/#9378: (c=0.5, beta=2.2) -> FAIL (sigma_min = 1.880)
-    ax.scatter([0.5], [2.2], color=OKABE["vermilion"], s=65, zorder=6, marker="X", label="#9363/#9378 counterex. (sigma_min=1.88 < 2)")
+    ax.scatter([0.5], [2.2], color=OKABE["vermilion"], s=65, zorder=6, marker="X", label="#9363/#9378 counterex. (sigma_min <= 1.881 < 2)")
     ax.annotate("FAIL\n(0.5, 2.2)", xy=(0.5, 2.2), xytext=(0.62, 1.72), fontsize=7.5, fontweight="bold", color=OKABE["vermilion"], arrowprops={"arrowstyle": "->", "color": OKABE["vermilion"], "lw": 0.9})
 
     # 2. Regime 1 pass: (c=0.5, beta=2.5) -> PASS
