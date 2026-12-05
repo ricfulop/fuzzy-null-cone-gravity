@@ -1,0 +1,197 @@
+"""Stage 2 chiral quiver, Lean 4.36.0, Arial-only figure, and every-field handoff tamper tests."""
+
+from __future__ import annotations
+
+import copy
+import json
+import subprocess
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from chiral_quiver import (
+    build_dp0_mukai_system,
+    build_dp1_mukai_system,
+    build_local_quiver_catalog,
+    mukai_fi_screen,
+)
+from verdict import overall_verdict, quiver_row_grade
+
+ROOT = Path(__file__).resolve().parent
+PDFFONTS_BIN = Path("/opt/homebrew/bin/pdffonts")
+
+
+def _validate_handoff_consistency(handoff: dict[str, Any], s1: dict[str, Any], s2: dict[str, Any]) -> None:
+    """Strict cross-file validator catching ANY tampered headline field in b2_handoff.json."""
+    assert handoff["schema_version"] == "wave25_B2_handoff_v2"
+    assert handoff["lane"] == "B2"
+    assert handoff["design_gate_sha256"] == s1["design_gate_sha256"]
+    assert handoff["stage1_results_sha256"] == s2["stage1_results_sha256"]
+
+    verdicts = overall_verdict(
+        s1["controls"]["grades"],
+        s1["polytopes"],
+        s2["evaluated_rows"],
+        expected_cohort_count=s1["expected_cohort_count"],
+    )
+    assert handoff["controls_grade"] == verdicts["controls_grade"]
+    assert handoff["stage1_verdict"] == verdicts["stage1_verdict"]
+    assert handoff["stage2_verdict"] == verdicts["stage2_verdict"]
+    assert handoff["overall_verdict"] == verdicts["overall_verdict"]
+    assert handoff["orientifold_flux_lattice_status"] == "COVERING_BENCHMARK_CONDITIONAL"
+
+    assert handoff["polytopes_scanned_count"] == s1["polytopes_scanned_count"]
+    assert handoff["polytopes_with_pfv_count"] == s1["polytopes_with_pfv_count"]
+    assert handoff["total_certified_pfv_count"] == s1["total_certified_pfv_count"]
+    assert handoff["stage2_pass_row_count"] == s2["summary_counts"]["pass_rows"]
+    assert handoff["stage2_open_row_count"] == s2["summary_counts"]["open_rows"]
+    assert handoff["stage2_fail_row_count"] == s2["summary_counts"]["fail_rows"]
+
+    from hashlib import sha256
+    actual_s2_sha = sha256((ROOT / "stage2_chiral_results.json").read_bytes()).hexdigest()
+    assert handoff["stage2_results_sha256"] == actual_s2_sha
+
+    expected_ids = [
+        p["id"]
+        for p in sorted(
+            [x for x in s1["polytopes"] if x["certified_pfv_count"] > 0],
+            key=lambda x: (-x["certified_pfv_count"], x["id"]),
+        )
+    ]
+    assert [row["id"] for row in handoff["top_polytopes_for_B1_orientifold_promotion"]] == expected_ids
+    for row in handoff["top_polytopes_for_B1_orientifold_promotion"]:
+        src_p = next(p for p in s1["polytopes"] if p["id"] == row["id"])
+        assert row["h11"] == src_p["h11"]
+        assert row["h21"] == src_p["h21"]
+        assert row["L_benchmark"] == src_p["L_budget"]
+        assert row["p2_ray_count"] == src_p["p2_ray_count"]
+        assert row["certified_pfv_count"] == src_p["certified_pfv_count"]
+        assert row["min_Q_PFV"] == src_p["pfv_summary"]["min_Q_PFV"]
+        assert row["max_margin_L_minus_Q"] == src_p["pfv_summary"]["max_margin_L_minus_Q"]
+        assert row["max_cone_margin"] == src_p["pfv_summary"]["max_cone_margin"]
+        assert row["best_local_quiver_pass"] == "dP0_orient_SO3_SU7"
+        expected_net = str(Fraction(src_p["L_budget"]) - Fraction(src_p["pfv_summary"]["min_Q_PFV"]) - Fraction(11, 4))
+        assert row["net_margin_after_SU7xSO3"] == expected_net
+
+
+def test_mukai_fi_uniqueness_and_dp0_dp1_systems() -> None:
+    for n in range(9):
+        sf = mukai_fi_screen(n, "sign_flip")
+        assert sf["mukai_fi_admissible"] == (n <= 1)
+        ex = mukai_fi_screen(n, "exchange")
+        assert ex["mukai_fi_admissible"] is True
+
+    dp0 = build_dp0_mukai_system()
+    assert dp0["adjacency"] == [[0, -3, 3], [3, 0, -3], [-3, 3, 0]]
+    dp1 = build_dp1_mukai_system()
+    assert dp1["fi_rank"] == 2
+    assert dp1["fi_det"] == "-2"
+
+    cat = {m["model_id"]: m for m in build_local_quiver_catalog()}
+    assert cat["dP0_orient_SO3_SU7"]["deltaQ_local_cover"] == "11/2"
+    assert cat["dP0_orient_SO3_SU7"]["deltaQ_local_quotient"] == "11/4"
+    assert cat["dP0_orient_SO_SU5"]["checks_static"]["ads_runaway_free"] is False
+    assert cat["dP0_exch_LR_232_flavor"]["deltaQ_local_quotient"] == "3/2"
+    assert cat["dP0_exch_SM_321_no_flavor_U1_mix"]["checks_static"]["massless_hypercharge_compatible"] is False
+    assert cat["dP0_orient_USp2_U3_no_flavor_U1_mix"]["checks_static"]["massless_hypercharge_compatible"] is False
+    assert cat["dP1_orient_2pair_SU6xSU2"]["deltaQ_local_cover"] == "5"
+    assert cat["dP1_orient_2pair_SU6xSU2"]["deltaQ_local_quotient"] == "5/2"
+
+
+def test_stage2_results_and_verdicts_replay() -> None:
+    s1 = json.loads((ROOT / "stage1_pfv_results.json").read_text(encoding="utf-8"))
+    s2 = json.loads((ROOT / "stage2_chiral_results.json").read_text(encoding="utf-8"))
+    json.dumps(s2, allow_nan=False)
+
+    for row in s2["evaluated_rows"]:
+        assert quiver_row_grade(row["checks"]) == row["grade"]
+
+    recomputed = overall_verdict(
+        s1["controls"]["grades"],
+        s1["polytopes"],
+        s2["evaluated_rows"],
+        expected_cohort_count=s1["expected_cohort_count"],
+    )
+    assert recomputed == s2["verdicts"]
+    assert recomputed["overall_verdict"] == "B2-PFV-CHIRAL-CANDIDATE"
+    assert s2["summary_counts"]["pass_rows"] == 6
+    assert s2["summary_counts"]["fail_rows"] == 36
+    assert s2["summary_counts"]["open_rows"] == 18
+
+
+def test_handoff_every_headline_field_tamper_detected() -> None:
+    """Erratum 38 / X16A: tampering ANY serialized field in b2_handoff.json MUST fail."""
+    s1 = json.loads((ROOT / "stage1_pfv_results.json").read_text(encoding="utf-8"))
+    s2 = json.loads((ROOT / "stage2_chiral_results.json").read_text(encoding="utf-8"))
+    handoff = json.loads((ROOT / "b2_handoff.json").read_text(encoding="utf-8"))
+    json.dumps(handoff, allow_nan=False)
+
+    # Unmodified handoff must pass
+    _validate_handoff_consistency(handoff, s1, s2)
+
+    # Every top-level scalar field tamper must raise AssertionError
+    for key, val in handoff.items():
+        if key == "top_polytopes_for_B1_orientifold_promotion":
+            continue
+        mut = copy.deepcopy(handoff)
+        mut[key] = (val + 1) if isinstance(val, int) else f"{val}_TAMPERED"
+        with pytest.raises(AssertionError):
+            _validate_handoff_consistency(mut, s1, s2)
+
+    # Every nested field in the top polytope entry must also fail when tampered
+    for nested_key, nval in handoff["top_polytopes_for_B1_orientifold_promotion"][0].items():
+        mut = copy.deepcopy(handoff)
+        mut["top_polytopes_for_B1_orientifold_promotion"][0][nested_key] = (
+            (nval + 1) if isinstance(nval, int) else f"{nval}_TAMPERED"
+        )
+        with pytest.raises(AssertionError):
+            _validate_handoff_consistency(mut, s1, s2)
+
+
+def test_lean_status_clean_and_all_mutations_rejected() -> None:
+    status = json.loads((ROOT / "lean_status.json").read_text(encoding="utf-8"))
+    json.dumps(status, allow_nan=False)
+    assert status["lean_version"] == "4.36.0"
+    assert status["pure_init_only"] is True
+    assert status["returncode"] == 0
+    assert status["warnings"] == 0
+    assert status["sorry_count"] == 0
+    assert status["native_decide_count"] == 0
+    assert status["theorem_count"] == 13
+    assert status["axioms_within_allowed"] is True
+    assert status["mutations_tested"] >= 5
+    assert status["mutations_rejected"] == status["mutations_tested"]
+
+
+def test_figure_arial_only_and_300_dpi() -> None:
+    png_path = ROOT / "figures" / "b2_pfv_and_mukai_fi.png"
+    pdf_path = ROOT / "figures" / "b2_pfv_and_mukai_fi.pdf"
+    assert png_path.exists() and png_path.stat().st_size > 10_000
+    assert pdf_path.exists() and pdf_path.stat().st_size > 5_000
+
+    # Verify Arial-only fonts via pdffonts
+    proc = subprocess.run(
+        [str(PDFFONTS_BIN), str(pdf_path)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    lines = [ln for ln in proc.stdout.splitlines()[2:] if ln.strip()]
+    assert len(lines) >= 1, "No fonts detected in PDF"
+    for ln in lines:
+        font_raw = ln.split()[0]
+        font_base = font_raw.split("+", 1)[-1]
+        assert font_base in ("ArialMT", "Arial-BoldMT"), f"Disallowed PDF font: {font_raw}"
+
+    # Verify 300 dpi PNG metadata via PNG pHYs chunk (11811 pixels/meter == 300 dpi)
+    raw = png_path.read_bytes()
+    idx = raw.find(b"pHYs")
+    assert idx != -1, "Missing pHYs DPI chunk in PNG"
+    x_ppm = int.from_bytes(raw[idx + 4 : idx + 8], "big")
+    y_ppm = int.from_bytes(raw[idx + 8 : idx + 12], "big")
+    unit = raw[idx + 12]
+    assert unit == 1
+    assert abs(x_ppm * 0.0254 - 300.0) < 1.0
+    assert abs(y_ppm * 0.0254 - 300.0) < 1.0

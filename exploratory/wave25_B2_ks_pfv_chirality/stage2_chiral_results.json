@@ -1,0 +1,3013 @@
+{
+  "stage1_results_sha256": "de5a7a8efadb7baf43b19c8c50b7ccf378a2f5c89cc83175661355896b8fd4df",
+  "mukai_fi_sign_flip_table_dP0_to_dP8": [
+    {
+      "n_blowups": 0,
+      "S_label": "dP0",
+      "r_S": 1,
+      "k0_rank": 3,
+      "orientifold_type": "sign_flip",
+      "parity_trace": 1,
+      "max_unitary_pairs": 1,
+      "fixed_nodes_min": 1,
+      "mukai_fi_admissible": true
+    },
+    {
+      "n_blowups": 1,
+      "S_label": "dP1",
+      "r_S": 2,
+      "k0_rank": 4,
+      "orientifold_type": "sign_flip",
+      "parity_trace": 0,
+      "max_unitary_pairs": 2,
+      "fixed_nodes_min": 0,
+      "mukai_fi_admissible": true
+    },
+    {
+      "n_blowups": 2,
+      "S_label": "dP2",
+      "r_S": 3,
+      "k0_rank": 5,
+      "orientifold_type": "sign_flip",
+      "parity_trace": -1,
+      "max_unitary_pairs": 2,
+      "fixed_nodes_min": 1,
+      "mukai_fi_admissible": false
+    },
+    {
+      "n_blowups": 3,
+      "S_label": "dP3",
+      "r_S": 4,
+      "k0_rank": 6,
+      "orientifold_type": "sign_flip",
+      "parity_trace": -2,
+      "max_unitary_pairs": 3,
+      "fixed_nodes_min": 0,
+      "mukai_fi_admissible": false
+    },
+    {
+      "n_blowups": 4,
+      "S_label": "dP4",
+      "r_S": 5,
+      "k0_rank": 7,
+      "orientifold_type": "sign_flip",
+      "parity_trace": -3,
+      "max_unitary_pairs": 3,
+      "fixed_nodes_min": 1,
+      "mukai_fi_admissible": false
+    },
+    {
+      "n_blowups": 5,
+      "S_label": "dP5",
+      "r_S": 6,
+      "k0_rank": 8,
+      "orientifold_type": "sign_flip",
+      "parity_trace": -4,
+      "max_unitary_pairs": 4,
+      "fixed_nodes_min": 0,
+      "mukai_fi_admissible": false
+    },
+    {
+      "n_blowups": 6,
+      "S_label": "dP6",
+      "r_S": 7,
+      "k0_rank": 9,
+      "orientifold_type": "sign_flip",
+      "parity_trace": -5,
+      "max_unitary_pairs": 4,
+      "fixed_nodes_min": 1,
+      "mukai_fi_admissible": false
+    },
+    {
+      "n_blowups": 7,
+      "S_label": "dP7",
+      "r_S": 8,
+      "k0_rank": 10,
+      "orientifold_type": "sign_flip",
+      "parity_trace": -6,
+      "max_unitary_pairs": 5,
+      "fixed_nodes_min": 0,
+      "mukai_fi_admissible": false
+    },
+    {
+      "n_blowups": 8,
+      "S_label": "dP8",
+      "r_S": 9,
+      "k0_rank": 11,
+      "orientifold_type": "sign_flip",
+      "parity_trace": -7,
+      "max_unitary_pairs": 5,
+      "fixed_nodes_min": 1,
+      "mukai_fi_admissible": false
+    }
+  ],
+  "dp0_mukai_verification": {
+    "adjacency": [
+      [
+        0,
+        -3,
+        3
+      ],
+      [
+        3,
+        0,
+        -3
+      ],
+      [
+        -3,
+        3,
+        0
+      ]
+    ],
+    "regular_d3_sum": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "dp1_mukai_verification": {
+    "euler_matrix": [
+      [
+        1,
+        2,
+        3,
+        5
+      ],
+      [
+        0,
+        1,
+        1,
+        3
+      ],
+      [
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "adjacency": [
+      [
+        0,
+        2,
+        1,
+        -3
+      ],
+      [
+        -2,
+        0,
+        1,
+        1
+      ],
+      [
+        -1,
+        -1,
+        0,
+        2
+      ],
+      [
+        3,
+        -1,
+        -2,
+        0
+      ]
+    ],
+    "involution_tau": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "fi_vectors_d5": [
+      [
+        "-1",
+        "0"
+      ],
+      [
+        "-1",
+        "2"
+      ]
+    ],
+    "fi_det": "-2",
+    "fi_rank": 2
+  },
+  "quiver_catalog": [
+    {
+      "model_id": "dP0_orient_SO_SU5",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(5)",
+      "source": "arXiv:1706.06128 Sec. 2.2 (ADS runaway)",
+      "flavor_D7_required": false,
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "mukai_fi_info": {
+        "n_blowups": 0,
+        "S_label": "dP0",
+        "r_S": 1,
+        "k0_rank": 3,
+        "orientifold_type": "sign_flip",
+        "parity_trace": 1,
+        "max_unitary_pairs": 1,
+        "fixed_nodes_min": 1,
+        "mukai_fi_admissible": true
+      },
+      "cubic_anomaly_residuals": {
+        "SU_N": 0
+      },
+      "generations": 3,
+      "u1_stueckelberg_d5_coupling": "5",
+      "hypercharge_mechanism": "nonabelian_GUT_embedded_massless_before_breaking",
+      "deltaQ_local_cover": "7/2",
+      "deltaQ_local_quotient": "7/4",
+      "global_flavor_D3_status": "NONE_REQUIRED_LOCAL_D7_D5_CANCELLED",
+      "checks_static": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": false
+      }
+    },
+    {
+      "model_id": "dP0_orient_SO3_SU7",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(7) x SO(3)",
+      "source": "arXiv:1706.06128 Sec. 2.3 & Eq. (3.40)",
+      "flavor_D7_required": false,
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "mukai_fi_info": {
+        "n_blowups": 0,
+        "S_label": "dP0",
+        "r_S": 1,
+        "k0_rank": 3,
+        "orientifold_type": "sign_flip",
+        "parity_trace": 1,
+        "max_unitary_pairs": 1,
+        "fixed_nodes_min": 1,
+        "mukai_fi_admissible": true
+      },
+      "cubic_anomaly_residuals": {
+        "SU_N": 0
+      },
+      "generations": 3,
+      "u1_stueckelberg_d5_coupling": "7",
+      "hypercharge_mechanism": "nonabelian_GUT_embedded_massless_before_breaking",
+      "deltaQ_local_cover": "11/2",
+      "deltaQ_local_quotient": "11/4",
+      "global_flavor_D3_status": "NONE_REQUIRED_LOCAL_D7_D5_CANCELLED",
+      "checks_static": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true
+      }
+    },
+    {
+      "model_id": "dP0_orient_USp2_U3_no_flavor_U1_mix",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(3) x USp(2) x U(1)_massive",
+      "source": "arXiv:1706.06128 Sec. 2.1 + exact Stueckelberg check",
+      "flavor_D7_required": true,
+      "local_chiral_spectrum_class": "SM_direct_FAIL_massive_U1_without_flavor_mixing",
+      "mukai_fi_info": {
+        "n_blowups": 0,
+        "S_label": "dP0",
+        "r_S": 1,
+        "k0_rank": 3,
+        "orientifold_type": "sign_flip",
+        "parity_trace": 1,
+        "max_unitary_pairs": 1,
+        "fixed_nodes_min": 1,
+        "mukai_fi_admissible": true
+      },
+      "cubic_anomaly_residuals": {
+        "SU3_pure_quiver_without_flavor": 9
+      },
+      "generations": 3,
+      "u1_stueckelberg_d5_coupling": "3",
+      "hypercharge_mechanism": "FAIL_unique_quiver_U1_is_the_massive_FI_generator",
+      "deltaQ_local_cover": "OPEN_requires_flavor_D7",
+      "deltaQ_local_quotient": "OPEN_requires_flavor_D7",
+      "global_flavor_D3_status": "OPEN",
+      "checks_static": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": false,
+        "three_generations": true,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": true
+      }
+    },
+    {
+      "model_id": "dP0_exch_trinification_333",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3)^3",
+      "source": "arXiv:1304.0022 Sec. 2.1",
+      "flavor_D7_required": false,
+      "local_chiral_spectrum_class": "GUT_trinification_requires_breaking_not_compact_C2",
+      "mukai_fi_info": {
+        "n_blowups": 0,
+        "S_label": "exchanged_dP0",
+        "r_S": 1,
+        "k0_rank": 3,
+        "orientifold_type": "exchange",
+        "parity_trace": null,
+        "max_unitary_pairs": 2,
+        "fixed_nodes_min": 0,
+        "mukai_fi_admissible": true
+      },
+      "cubic_anomaly_residuals": {
+        "SU3_0": 0,
+        "SU3_1": 0,
+        "SU3_2": 0
+      },
+      "generations": 3,
+      "u1_stueckelberg_det": "-27",
+      "hypercharge_mechanism": "nonabelian_SU3^3_embedded_massless_before_breaking",
+      "deltaQ_local_cover": "6",
+      "deltaQ_local_quotient": "3",
+      "global_flavor_D3_status": "NONE_REQUIRED_EXACT_REGULAR_D3",
+      "checks_static": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true
+      }
+    },
+    {
+      "model_id": "dP0_exch_LR_232_flavor",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3)_c x SU(2)_L x SU(2)_R x U(1)_{B-L}",
+      "source": "arXiv:1304.0022 Sec. 3.2 Eq. (3.13)",
+      "flavor_D7_required": true,
+      "local_chiral_spectrum_class": "LR_requires_breaking_and_compact_flavor_D7_not_compact_C2",
+      "mukai_fi_info": {
+        "n_blowups": 0,
+        "S_label": "exchanged_dP0",
+        "r_S": 1,
+        "k0_rank": 3,
+        "orientifold_type": "exchange",
+        "parity_trace": null,
+        "max_unitary_pairs": 2,
+        "fixed_nodes_min": 0,
+        "mukai_fi_admissible": true
+      },
+      "cubic_anomaly_residuals": {
+        "SU2_L": 0,
+        "SU3_c": 0,
+        "SU2_R": 0
+      },
+      "flavor_multiplicities": [
+        3,
+        0,
+        3
+      ],
+      "generations": 3,
+      "u1_BL_mixed_d7_d5": [
+        "0",
+        "0"
+      ],
+      "hypercharge_mechanism": "CONDITIONAL_massless_B_minus_L_requires_compact_flavor_D7_embedding",
+      "deltaQ_local_cover": "3",
+      "deltaQ_local_quotient": "3/2",
+      "global_flavor_D3_status": "OPEN_local_frac_only_compact_flavor_D7_required",
+      "checks_static": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": true
+      }
+    },
+    {
+      "model_id": "dP0_exch_SM_321_no_flavor_U1_mix",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3) x SU(2) x U(1)_Y_massive",
+      "source": "arXiv:1304.0022 Sec. 2.1-2.2 + exact Mukai D5 check",
+      "flavor_D7_required": true,
+      "local_chiral_spectrum_class": "SM_direct_FAIL_massive_Y_without_flavor_U1_mixing",
+      "mukai_fi_info": {
+        "n_blowups": 0,
+        "S_label": "exchanged_dP0",
+        "r_S": 1,
+        "k0_rank": 3,
+        "orientifold_type": "exchange",
+        "parity_trace": null,
+        "max_unitary_pairs": 2,
+        "fixed_nodes_min": 0,
+        "mukai_fi_admissible": true
+      },
+      "cubic_anomaly_residuals": {
+        "with_minimal_flavor_m3": 0
+      },
+      "generations": 3,
+      "pure_quiver_Y_d7_d5": [
+        "0",
+        "1/2"
+      ],
+      "hypercharge_mechanism": "FAIL_nonzero_pure_quiver_D5_coupling_1/2_Stueckelberg_mass",
+      "deltaQ_local_cover": "2",
+      "deltaQ_local_quotient": "1",
+      "global_flavor_D3_status": "OPEN",
+      "checks_static": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": true
+      }
+    },
+    {
+      "model_id": "dP1_orient_2pair_SU5",
+      "S_type": "dP1",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(5) + singlet",
+      "source": "First-principles dP1 exceptional collection (O,O(H-E),O(H),O(2H-E)) with tau=(0 3)(1 2)",
+      "flavor_D7_required": false,
+      "local_chiral_spectrum_class": "GUT_dP1_requires_opposite_orientifold_arrow_signs_and_breaking_not_compact_C2",
+      "mukai_fi_info": {
+        "n_blowups": 1,
+        "S_label": "dP1",
+        "r_S": 2,
+        "k0_rank": 4,
+        "orientifold_type": "sign_flip",
+        "parity_trace": 0,
+        "max_unitary_pairs": 2,
+        "fixed_nodes_min": 0,
+        "mukai_fi_admissible": true
+      },
+      "dp1_fi_det": "-2",
+      "dp1_fi_rank": 2,
+      "cubic_anomaly_residuals": {
+        "SU_NA": 0,
+        "SU_NB": 0
+      },
+      "generations": 3,
+      "hypercharge_mechanism": "nonabelian_embedded_massless_both_quiver_U1s_Stueckelberg_massive",
+      "deltaQ_local_cover": "4",
+      "deltaQ_local_quotient": "2",
+      "global_flavor_D3_status": "OPEN_requires_explicit_opposite_sign_Oplane_embedding",
+      "checks_static": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": false
+      }
+    },
+    {
+      "model_id": "dP1_orient_2pair_SU6xSU2",
+      "S_type": "dP1",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(6) x SU(2)",
+      "source": "First-principles dP1 exceptional collection (O,O(H-E),O(H),O(2H-E)) with tau=(0 3)(1 2)",
+      "flavor_D7_required": false,
+      "local_chiral_spectrum_class": "GUT_dP1_requires_opposite_orientifold_arrow_signs_and_breaking_not_compact_C2",
+      "mukai_fi_info": {
+        "n_blowups": 1,
+        "S_label": "dP1",
+        "r_S": 2,
+        "k0_rank": 4,
+        "orientifold_type": "sign_flip",
+        "parity_trace": 0,
+        "max_unitary_pairs": 2,
+        "fixed_nodes_min": 0,
+        "mukai_fi_admissible": true
+      },
+      "dp1_fi_det": "-2",
+      "dp1_fi_rank": 2,
+      "cubic_anomaly_residuals": {
+        "SU_NA": 0,
+        "SU_NB": 0
+      },
+      "generations": 3,
+      "hypercharge_mechanism": "nonabelian_embedded_massless_both_quiver_U1s_Stueckelberg_massive",
+      "deltaQ_local_cover": "5",
+      "deltaQ_local_quotient": "5/2",
+      "global_flavor_D3_status": "OPEN_requires_explicit_opposite_sign_Oplane_embedding",
+      "checks_static": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": true
+      }
+    },
+    {
+      "model_id": "dP2_orient_sign_flip_obstructed_control",
+      "S_type": "dP2",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "OBSTRUCTED_Mukai_FI",
+      "source": "Exact Mukai-FI theorem (explains 24K orome dP2/dP3 ceiling)",
+      "flavor_D7_required": true,
+      "local_chiral_spectrum_class": "OBSTRUCTED_MUKAI_FI_SIGN_FLIP",
+      "mukai_fi_info": {
+        "n_blowups": 2,
+        "S_label": "dP2",
+        "r_S": 3,
+        "k0_rank": 5,
+        "orientifold_type": "sign_flip",
+        "parity_trace": -1,
+        "max_unitary_pairs": 2,
+        "fixed_nodes_min": 1,
+        "mukai_fi_admissible": false
+      },
+      "cubic_anomaly_residuals": {},
+      "generations": 0,
+      "hypercharge_mechanism": "OBSTRUCTED",
+      "deltaQ_local_cover": "NA",
+      "deltaQ_local_quotient": "NA",
+      "global_flavor_D3_status": "OBSTRUCTED",
+      "checks_static": {
+        "mukai_fi_admissible": false,
+        "nonabelian_anomaly_free": false,
+        "three_generations": false,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": false
+      }
+    },
+    {
+      "model_id": "dP3_orient_sign_flip_obstructed_control",
+      "S_type": "dP3",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "OBSTRUCTED_Mukai_FI",
+      "source": "Exact Mukai-FI theorem (explains 24K orome dP2/dP3 ceiling)",
+      "flavor_D7_required": true,
+      "local_chiral_spectrum_class": "OBSTRUCTED_MUKAI_FI_SIGN_FLIP",
+      "mukai_fi_info": {
+        "n_blowups": 3,
+        "S_label": "dP3",
+        "r_S": 4,
+        "k0_rank": 6,
+        "orientifold_type": "sign_flip",
+        "parity_trace": -2,
+        "max_unitary_pairs": 3,
+        "fixed_nodes_min": 0,
+        "mukai_fi_admissible": false
+      },
+      "cubic_anomaly_residuals": {},
+      "generations": 0,
+      "hypercharge_mechanism": "OBSTRUCTED",
+      "deltaQ_local_cover": "NA",
+      "deltaQ_local_quotient": "NA",
+      "global_flavor_D3_status": "OBSTRUCTED",
+      "checks_static": {
+        "mukai_fi_admissible": false,
+        "nonabelian_anomaly_free": false,
+        "three_generations": false,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": false
+      }
+    }
+  ],
+  "summary_counts": {
+    "total_evaluated_rows": 60,
+    "pass_rows": 6,
+    "open_rows": 18,
+    "fail_rows": 36
+  },
+  "passing_candidates": [
+    {
+      "row_id": "ks_h69_3_f4916d38e121__dP0_orient_SO3_SU7",
+      "polytope_id": "ks_h69_3_f4916d38e121",
+      "h11": 69,
+      "h21": 3,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -6
+      ],
+      "pfv_K_pub": [
+        -1,
+        -2,
+        4
+      ],
+      "Q_PFV": "18",
+      "L_budget": "37",
+      "quiver_model_id": "dP0_orient_SO3_SU7",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(7) x SO(3)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "11/4",
+      "net_margin_after_local_quiver": "65/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "PASS"
+    },
+    {
+      "row_id": "ks_h60_4_c63640a8080b__dP0_orient_SO3_SU7",
+      "polytope_id": "ks_h60_4_c63640a8080b",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -10,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        0,
+        2,
+        -1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_orient_SO3_SU7",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(7) x SO(3)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "11/4",
+      "net_margin_after_local_quiver": "49/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "PASS"
+    },
+    {
+      "row_id": "ks_h60_4_f81a935fa423__dP0_orient_SO3_SU7",
+      "polytope_id": "ks_h60_4_f81a935fa423",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        6,
+        -4,
+        4,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        4,
+        -2,
+        1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_orient_SO3_SU7",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(7) x SO(3)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "11/4",
+      "net_margin_after_local_quiver": "49/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "PASS"
+    },
+    {
+      "row_id": "ks_h60_4_a4c5f7b3b568__dP0_orient_SO3_SU7",
+      "polytope_id": "ks_h60_4_a4c5f7b3b568",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        2,
+        -2
+      ],
+      "pfv_K_pub": [
+        -1,
+        1,
+        -3,
+        1
+      ],
+      "Q_PFV": "6",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_orient_SO3_SU7",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(7) x SO(3)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "11/4",
+      "net_margin_after_local_quiver": "97/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "PASS"
+    },
+    {
+      "row_id": "ks_h61_4_b48650a8b309__dP0_orient_SO3_SU7",
+      "polytope_id": "ks_h61_4_b48650a8b309",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        0,
+        -10,
+        2
+      ],
+      "pfv_K_pub": [
+        -1,
+        0,
+        2,
+        -5
+      ],
+      "Q_PFV": "16",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP0_orient_SO3_SU7",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(7) x SO(3)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "11/4",
+      "net_margin_after_local_quiver": "59/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "PASS"
+    },
+    {
+      "row_id": "ks_h61_4_2f7f7313ad51__dP0_orient_SO3_SU7",
+      "polytope_id": "ks_h61_4_2f7f7313ad51",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        0,
+        0
+      ],
+      "pfv_K_pub": [
+        -1,
+        3,
+        1,
+        -2
+      ],
+      "Q_PFV": "4",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP0_orient_SO3_SU7",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(7) x SO(3)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "11/4",
+      "net_margin_after_local_quiver": "107/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "PASS"
+    }
+  ],
+  "verdicts": {
+    "controls_grade": "PASS",
+    "stage1_verdict": "B2-PFV-FOUND",
+    "stage2_verdict": "B2-CHIRAL-PASS",
+    "overall_verdict": "B2-PFV-CHIRAL-CANDIDATE"
+  },
+  "honest_scope_disclaimer": "Stage 2 PASS rows certify exact local fractional-brane anomaly cancellation, Mukai-FI rank saturation, ADS runaway absence, and Q_PFV + deltaQ_local <= L under the COVERING_BENCHMARK_CONDITIONAL Lefschetz budget L = (2+h11+h21)/2. They are local GUT candidates (SU(7)xSO(3) requiring Higgsing to SM), NOT compact C1/C2/C3/C4 vacua. Explicit X-side orientifold involution sigma (H^3_- quantization, N_O3, sum chi(O7), neutral condenser rank), GV small-W0/g_s stabilization, global Freed-Witten/K-theory completion, and positive Hessian remain OPEN.",
+  "elapsed_sec": 0.0049,
+  "evaluated_rows": [
+    {
+      "row_id": "ks_h69_3_f4916d38e121__dP0_orient_SO_SU5",
+      "polytope_id": "ks_h69_3_f4916d38e121",
+      "h11": 69,
+      "h21": 3,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -6
+      ],
+      "pfv_K_pub": [
+        -1,
+        -2,
+        4
+      ],
+      "Q_PFV": "18",
+      "L_budget": "37",
+      "quiver_model_id": "dP0_orient_SO_SU5",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(5)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "7/4",
+      "net_margin_after_local_quiver": "69/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h69_3_f4916d38e121__dP0_orient_SO3_SU7",
+      "polytope_id": "ks_h69_3_f4916d38e121",
+      "h11": 69,
+      "h21": 3,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -6
+      ],
+      "pfv_K_pub": [
+        -1,
+        -2,
+        4
+      ],
+      "Q_PFV": "18",
+      "L_budget": "37",
+      "quiver_model_id": "dP0_orient_SO3_SU7",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(7) x SO(3)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "11/4",
+      "net_margin_after_local_quiver": "65/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "PASS"
+    },
+    {
+      "row_id": "ks_h69_3_f4916d38e121__dP0_orient_USp2_U3_no_flavor_U1_mix",
+      "polytope_id": "ks_h69_3_f4916d38e121",
+      "h11": 69,
+      "h21": 3,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -6
+      ],
+      "pfv_K_pub": [
+        -1,
+        -2,
+        4
+      ],
+      "Q_PFV": "18",
+      "L_budget": "37",
+      "quiver_model_id": "dP0_orient_USp2_U3_no_flavor_U1_mix",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(3) x USp(2) x U(1)_massive",
+      "local_chiral_spectrum_class": "SM_direct_FAIL_massive_U1_without_flavor_mixing",
+      "deltaQ_local_quotient": "OPEN_requires_flavor_D7",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": false,
+        "three_generations": true,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h69_3_f4916d38e121__dP0_exch_trinification_333",
+      "polytope_id": "ks_h69_3_f4916d38e121",
+      "h11": 69,
+      "h21": 3,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -6
+      ],
+      "pfv_K_pub": [
+        -1,
+        -2,
+        4
+      ],
+      "Q_PFV": "18",
+      "L_budget": "37",
+      "quiver_model_id": "dP0_exch_trinification_333",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3)^3",
+      "local_chiral_spectrum_class": "GUT_trinification_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "3",
+      "net_margin_after_local_quiver": "16",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h69_3_f4916d38e121__dP0_exch_LR_232_flavor",
+      "polytope_id": "ks_h69_3_f4916d38e121",
+      "h11": 69,
+      "h21": 3,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -6
+      ],
+      "pfv_K_pub": [
+        -1,
+        -2,
+        4
+      ],
+      "Q_PFV": "18",
+      "L_budget": "37",
+      "quiver_model_id": "dP0_exch_LR_232_flavor",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3)_c x SU(2)_L x SU(2)_R x U(1)_{B-L}",
+      "local_chiral_spectrum_class": "LR_requires_breaking_and_compact_flavor_D7_not_compact_C2",
+      "deltaQ_local_quotient": "3/2",
+      "net_margin_after_local_quiver": "35/2",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h69_3_f4916d38e121__dP0_exch_SM_321_no_flavor_U1_mix",
+      "polytope_id": "ks_h69_3_f4916d38e121",
+      "h11": 69,
+      "h21": 3,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -6
+      ],
+      "pfv_K_pub": [
+        -1,
+        -2,
+        4
+      ],
+      "Q_PFV": "18",
+      "L_budget": "37",
+      "quiver_model_id": "dP0_exch_SM_321_no_flavor_U1_mix",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3) x SU(2) x U(1)_Y_massive",
+      "local_chiral_spectrum_class": "SM_direct_FAIL_massive_Y_without_flavor_U1_mixing",
+      "deltaQ_local_quotient": "1",
+      "net_margin_after_local_quiver": "18",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h69_3_f4916d38e121__dP1_orient_2pair_SU5",
+      "polytope_id": "ks_h69_3_f4916d38e121",
+      "h11": 69,
+      "h21": 3,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -6
+      ],
+      "pfv_K_pub": [
+        -1,
+        -2,
+        4
+      ],
+      "Q_PFV": "18",
+      "L_budget": "37",
+      "quiver_model_id": "dP1_orient_2pair_SU5",
+      "S_type": "dP1",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(5) + singlet",
+      "local_chiral_spectrum_class": "GUT_dP1_requires_opposite_orientifold_arrow_signs_and_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "2",
+      "net_margin_after_local_quiver": "17",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h69_3_f4916d38e121__dP1_orient_2pair_SU6xSU2",
+      "polytope_id": "ks_h69_3_f4916d38e121",
+      "h11": 69,
+      "h21": 3,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -6
+      ],
+      "pfv_K_pub": [
+        -1,
+        -2,
+        4
+      ],
+      "Q_PFV": "18",
+      "L_budget": "37",
+      "quiver_model_id": "dP1_orient_2pair_SU6xSU2",
+      "S_type": "dP1",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(6) x SU(2)",
+      "local_chiral_spectrum_class": "GUT_dP1_requires_opposite_orientifold_arrow_signs_and_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "5/2",
+      "net_margin_after_local_quiver": "33/2",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h69_3_f4916d38e121__dP2_orient_sign_flip_obstructed_control",
+      "polytope_id": "ks_h69_3_f4916d38e121",
+      "h11": 69,
+      "h21": 3,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -6
+      ],
+      "pfv_K_pub": [
+        -1,
+        -2,
+        4
+      ],
+      "Q_PFV": "18",
+      "L_budget": "37",
+      "quiver_model_id": "dP2_orient_sign_flip_obstructed_control",
+      "S_type": "dP2",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "OBSTRUCTED_Mukai_FI",
+      "local_chiral_spectrum_class": "OBSTRUCTED_MUKAI_FI_SIGN_FLIP",
+      "deltaQ_local_quotient": "NA",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": false,
+        "nonabelian_anomaly_free": false,
+        "three_generations": false,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": false
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h69_3_f4916d38e121__dP3_orient_sign_flip_obstructed_control",
+      "polytope_id": "ks_h69_3_f4916d38e121",
+      "h11": 69,
+      "h21": 3,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -6
+      ],
+      "pfv_K_pub": [
+        -1,
+        -2,
+        4
+      ],
+      "Q_PFV": "18",
+      "L_budget": "37",
+      "quiver_model_id": "dP3_orient_sign_flip_obstructed_control",
+      "S_type": "dP3",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "OBSTRUCTED_Mukai_FI",
+      "local_chiral_spectrum_class": "OBSTRUCTED_MUKAI_FI_SIGN_FLIP",
+      "deltaQ_local_quotient": "NA",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": false,
+        "nonabelian_anomaly_free": false,
+        "three_generations": false,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": false
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_c63640a8080b__dP0_orient_SO_SU5",
+      "polytope_id": "ks_h60_4_c63640a8080b",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -10,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        0,
+        2,
+        -1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_orient_SO_SU5",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(5)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "7/4",
+      "net_margin_after_local_quiver": "53/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_c63640a8080b__dP0_orient_SO3_SU7",
+      "polytope_id": "ks_h60_4_c63640a8080b",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -10,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        0,
+        2,
+        -1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_orient_SO3_SU7",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(7) x SO(3)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "11/4",
+      "net_margin_after_local_quiver": "49/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "PASS"
+    },
+    {
+      "row_id": "ks_h60_4_c63640a8080b__dP0_orient_USp2_U3_no_flavor_U1_mix",
+      "polytope_id": "ks_h60_4_c63640a8080b",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -10,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        0,
+        2,
+        -1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_orient_USp2_U3_no_flavor_U1_mix",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(3) x USp(2) x U(1)_massive",
+      "local_chiral_spectrum_class": "SM_direct_FAIL_massive_U1_without_flavor_mixing",
+      "deltaQ_local_quotient": "OPEN_requires_flavor_D7",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": false,
+        "three_generations": true,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_c63640a8080b__dP0_exch_trinification_333",
+      "polytope_id": "ks_h60_4_c63640a8080b",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -10,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        0,
+        2,
+        -1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_exch_trinification_333",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3)^3",
+      "local_chiral_spectrum_class": "GUT_trinification_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "3",
+      "net_margin_after_local_quiver": "12",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h60_4_c63640a8080b__dP0_exch_LR_232_flavor",
+      "polytope_id": "ks_h60_4_c63640a8080b",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -10,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        0,
+        2,
+        -1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_exch_LR_232_flavor",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3)_c x SU(2)_L x SU(2)_R x U(1)_{B-L}",
+      "local_chiral_spectrum_class": "LR_requires_breaking_and_compact_flavor_D7_not_compact_C2",
+      "deltaQ_local_quotient": "3/2",
+      "net_margin_after_local_quiver": "27/2",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h60_4_c63640a8080b__dP0_exch_SM_321_no_flavor_U1_mix",
+      "polytope_id": "ks_h60_4_c63640a8080b",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -10,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        0,
+        2,
+        -1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_exch_SM_321_no_flavor_U1_mix",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3) x SU(2) x U(1)_Y_massive",
+      "local_chiral_spectrum_class": "SM_direct_FAIL_massive_Y_without_flavor_U1_mixing",
+      "deltaQ_local_quotient": "1",
+      "net_margin_after_local_quiver": "14",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_c63640a8080b__dP1_orient_2pair_SU5",
+      "polytope_id": "ks_h60_4_c63640a8080b",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -10,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        0,
+        2,
+        -1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP1_orient_2pair_SU5",
+      "S_type": "dP1",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(5) + singlet",
+      "local_chiral_spectrum_class": "GUT_dP1_requires_opposite_orientifold_arrow_signs_and_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "2",
+      "net_margin_after_local_quiver": "13",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_c63640a8080b__dP1_orient_2pair_SU6xSU2",
+      "polytope_id": "ks_h60_4_c63640a8080b",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -10,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        0,
+        2,
+        -1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP1_orient_2pair_SU6xSU2",
+      "S_type": "dP1",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(6) x SU(2)",
+      "local_chiral_spectrum_class": "GUT_dP1_requires_opposite_orientifold_arrow_signs_and_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "5/2",
+      "net_margin_after_local_quiver": "25/2",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h60_4_c63640a8080b__dP2_orient_sign_flip_obstructed_control",
+      "polytope_id": "ks_h60_4_c63640a8080b",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -10,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        0,
+        2,
+        -1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP2_orient_sign_flip_obstructed_control",
+      "S_type": "dP2",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "OBSTRUCTED_Mukai_FI",
+      "local_chiral_spectrum_class": "OBSTRUCTED_MUKAI_FI_SIGN_FLIP",
+      "deltaQ_local_quotient": "NA",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": false,
+        "nonabelian_anomaly_free": false,
+        "three_generations": false,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": false
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_c63640a8080b__dP3_orient_sign_flip_obstructed_control",
+      "polytope_id": "ks_h60_4_c63640a8080b",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        8,
+        2,
+        -10,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        0,
+        2,
+        -1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP3_orient_sign_flip_obstructed_control",
+      "S_type": "dP3",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "OBSTRUCTED_Mukai_FI",
+      "local_chiral_spectrum_class": "OBSTRUCTED_MUKAI_FI_SIGN_FLIP",
+      "deltaQ_local_quotient": "NA",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": false,
+        "nonabelian_anomaly_free": false,
+        "three_generations": false,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": false
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_f81a935fa423__dP0_orient_SO_SU5",
+      "polytope_id": "ks_h60_4_f81a935fa423",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        6,
+        -4,
+        4,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        4,
+        -2,
+        1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_orient_SO_SU5",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(5)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "7/4",
+      "net_margin_after_local_quiver": "53/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_f81a935fa423__dP0_orient_SO3_SU7",
+      "polytope_id": "ks_h60_4_f81a935fa423",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        6,
+        -4,
+        4,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        4,
+        -2,
+        1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_orient_SO3_SU7",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(7) x SO(3)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "11/4",
+      "net_margin_after_local_quiver": "49/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "PASS"
+    },
+    {
+      "row_id": "ks_h60_4_f81a935fa423__dP0_orient_USp2_U3_no_flavor_U1_mix",
+      "polytope_id": "ks_h60_4_f81a935fa423",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        6,
+        -4,
+        4,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        4,
+        -2,
+        1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_orient_USp2_U3_no_flavor_U1_mix",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(3) x USp(2) x U(1)_massive",
+      "local_chiral_spectrum_class": "SM_direct_FAIL_massive_U1_without_flavor_mixing",
+      "deltaQ_local_quotient": "OPEN_requires_flavor_D7",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": false,
+        "three_generations": true,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_f81a935fa423__dP0_exch_trinification_333",
+      "polytope_id": "ks_h60_4_f81a935fa423",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        6,
+        -4,
+        4,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        4,
+        -2,
+        1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_exch_trinification_333",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3)^3",
+      "local_chiral_spectrum_class": "GUT_trinification_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "3",
+      "net_margin_after_local_quiver": "12",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h60_4_f81a935fa423__dP0_exch_LR_232_flavor",
+      "polytope_id": "ks_h60_4_f81a935fa423",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        6,
+        -4,
+        4,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        4,
+        -2,
+        1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_exch_LR_232_flavor",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3)_c x SU(2)_L x SU(2)_R x U(1)_{B-L}",
+      "local_chiral_spectrum_class": "LR_requires_breaking_and_compact_flavor_D7_not_compact_C2",
+      "deltaQ_local_quotient": "3/2",
+      "net_margin_after_local_quiver": "27/2",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h60_4_f81a935fa423__dP0_exch_SM_321_no_flavor_U1_mix",
+      "polytope_id": "ks_h60_4_f81a935fa423",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        6,
+        -4,
+        4,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        4,
+        -2,
+        1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_exch_SM_321_no_flavor_U1_mix",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3) x SU(2) x U(1)_Y_massive",
+      "local_chiral_spectrum_class": "SM_direct_FAIL_massive_Y_without_flavor_U1_mixing",
+      "deltaQ_local_quotient": "1",
+      "net_margin_after_local_quiver": "14",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_f81a935fa423__dP1_orient_2pair_SU5",
+      "polytope_id": "ks_h60_4_f81a935fa423",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        6,
+        -4,
+        4,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        4,
+        -2,
+        1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP1_orient_2pair_SU5",
+      "S_type": "dP1",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(5) + singlet",
+      "local_chiral_spectrum_class": "GUT_dP1_requires_opposite_orientifold_arrow_signs_and_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "2",
+      "net_margin_after_local_quiver": "13",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_f81a935fa423__dP1_orient_2pair_SU6xSU2",
+      "polytope_id": "ks_h60_4_f81a935fa423",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        6,
+        -4,
+        4,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        4,
+        -2,
+        1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP1_orient_2pair_SU6xSU2",
+      "S_type": "dP1",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(6) x SU(2)",
+      "local_chiral_spectrum_class": "GUT_dP1_requires_opposite_orientifold_arrow_signs_and_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "5/2",
+      "net_margin_after_local_quiver": "25/2",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h60_4_f81a935fa423__dP2_orient_sign_flip_obstructed_control",
+      "polytope_id": "ks_h60_4_f81a935fa423",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        6,
+        -4,
+        4,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        4,
+        -2,
+        1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP2_orient_sign_flip_obstructed_control",
+      "S_type": "dP2",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "OBSTRUCTED_Mukai_FI",
+      "local_chiral_spectrum_class": "OBSTRUCTED_MUKAI_FI_SIGN_FLIP",
+      "deltaQ_local_quotient": "NA",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": false,
+        "nonabelian_anomaly_free": false,
+        "three_generations": false,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": false
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_f81a935fa423__dP3_orient_sign_flip_obstructed_control",
+      "polytope_id": "ks_h60_4_f81a935fa423",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        6,
+        -4,
+        4,
+        0
+      ],
+      "pfv_K_pub": [
+        -2,
+        4,
+        -2,
+        1
+      ],
+      "Q_PFV": "18",
+      "L_budget": "33",
+      "quiver_model_id": "dP3_orient_sign_flip_obstructed_control",
+      "S_type": "dP3",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "OBSTRUCTED_Mukai_FI",
+      "local_chiral_spectrum_class": "OBSTRUCTED_MUKAI_FI_SIGN_FLIP",
+      "deltaQ_local_quotient": "NA",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": false,
+        "nonabelian_anomaly_free": false,
+        "three_generations": false,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": false
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_a4c5f7b3b568__dP0_orient_SO_SU5",
+      "polytope_id": "ks_h60_4_a4c5f7b3b568",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        2,
+        -2
+      ],
+      "pfv_K_pub": [
+        -1,
+        1,
+        -3,
+        1
+      ],
+      "Q_PFV": "6",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_orient_SO_SU5",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(5)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "7/4",
+      "net_margin_after_local_quiver": "101/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_a4c5f7b3b568__dP0_orient_SO3_SU7",
+      "polytope_id": "ks_h60_4_a4c5f7b3b568",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        2,
+        -2
+      ],
+      "pfv_K_pub": [
+        -1,
+        1,
+        -3,
+        1
+      ],
+      "Q_PFV": "6",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_orient_SO3_SU7",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(7) x SO(3)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "11/4",
+      "net_margin_after_local_quiver": "97/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "PASS"
+    },
+    {
+      "row_id": "ks_h60_4_a4c5f7b3b568__dP0_orient_USp2_U3_no_flavor_U1_mix",
+      "polytope_id": "ks_h60_4_a4c5f7b3b568",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        2,
+        -2
+      ],
+      "pfv_K_pub": [
+        -1,
+        1,
+        -3,
+        1
+      ],
+      "Q_PFV": "6",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_orient_USp2_U3_no_flavor_U1_mix",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(3) x USp(2) x U(1)_massive",
+      "local_chiral_spectrum_class": "SM_direct_FAIL_massive_U1_without_flavor_mixing",
+      "deltaQ_local_quotient": "OPEN_requires_flavor_D7",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": false,
+        "three_generations": true,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_a4c5f7b3b568__dP0_exch_trinification_333",
+      "polytope_id": "ks_h60_4_a4c5f7b3b568",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        2,
+        -2
+      ],
+      "pfv_K_pub": [
+        -1,
+        1,
+        -3,
+        1
+      ],
+      "Q_PFV": "6",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_exch_trinification_333",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3)^3",
+      "local_chiral_spectrum_class": "GUT_trinification_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "3",
+      "net_margin_after_local_quiver": "24",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h60_4_a4c5f7b3b568__dP0_exch_LR_232_flavor",
+      "polytope_id": "ks_h60_4_a4c5f7b3b568",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        2,
+        -2
+      ],
+      "pfv_K_pub": [
+        -1,
+        1,
+        -3,
+        1
+      ],
+      "Q_PFV": "6",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_exch_LR_232_flavor",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3)_c x SU(2)_L x SU(2)_R x U(1)_{B-L}",
+      "local_chiral_spectrum_class": "LR_requires_breaking_and_compact_flavor_D7_not_compact_C2",
+      "deltaQ_local_quotient": "3/2",
+      "net_margin_after_local_quiver": "51/2",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h60_4_a4c5f7b3b568__dP0_exch_SM_321_no_flavor_U1_mix",
+      "polytope_id": "ks_h60_4_a4c5f7b3b568",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        2,
+        -2
+      ],
+      "pfv_K_pub": [
+        -1,
+        1,
+        -3,
+        1
+      ],
+      "Q_PFV": "6",
+      "L_budget": "33",
+      "quiver_model_id": "dP0_exch_SM_321_no_flavor_U1_mix",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3) x SU(2) x U(1)_Y_massive",
+      "local_chiral_spectrum_class": "SM_direct_FAIL_massive_Y_without_flavor_U1_mixing",
+      "deltaQ_local_quotient": "1",
+      "net_margin_after_local_quiver": "26",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_a4c5f7b3b568__dP1_orient_2pair_SU5",
+      "polytope_id": "ks_h60_4_a4c5f7b3b568",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        2,
+        -2
+      ],
+      "pfv_K_pub": [
+        -1,
+        1,
+        -3,
+        1
+      ],
+      "Q_PFV": "6",
+      "L_budget": "33",
+      "quiver_model_id": "dP1_orient_2pair_SU5",
+      "S_type": "dP1",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(5) + singlet",
+      "local_chiral_spectrum_class": "GUT_dP1_requires_opposite_orientifold_arrow_signs_and_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "2",
+      "net_margin_after_local_quiver": "25",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_a4c5f7b3b568__dP1_orient_2pair_SU6xSU2",
+      "polytope_id": "ks_h60_4_a4c5f7b3b568",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        2,
+        -2
+      ],
+      "pfv_K_pub": [
+        -1,
+        1,
+        -3,
+        1
+      ],
+      "Q_PFV": "6",
+      "L_budget": "33",
+      "quiver_model_id": "dP1_orient_2pair_SU6xSU2",
+      "S_type": "dP1",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(6) x SU(2)",
+      "local_chiral_spectrum_class": "GUT_dP1_requires_opposite_orientifold_arrow_signs_and_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "5/2",
+      "net_margin_after_local_quiver": "49/2",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h60_4_a4c5f7b3b568__dP2_orient_sign_flip_obstructed_control",
+      "polytope_id": "ks_h60_4_a4c5f7b3b568",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        2,
+        -2
+      ],
+      "pfv_K_pub": [
+        -1,
+        1,
+        -3,
+        1
+      ],
+      "Q_PFV": "6",
+      "L_budget": "33",
+      "quiver_model_id": "dP2_orient_sign_flip_obstructed_control",
+      "S_type": "dP2",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "OBSTRUCTED_Mukai_FI",
+      "local_chiral_spectrum_class": "OBSTRUCTED_MUKAI_FI_SIGN_FLIP",
+      "deltaQ_local_quotient": "NA",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": false,
+        "nonabelian_anomaly_free": false,
+        "three_generations": false,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": false
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h60_4_a4c5f7b3b568__dP3_orient_sign_flip_obstructed_control",
+      "polytope_id": "ks_h60_4_a4c5f7b3b568",
+      "h11": 60,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        2,
+        -2
+      ],
+      "pfv_K_pub": [
+        -1,
+        1,
+        -3,
+        1
+      ],
+      "Q_PFV": "6",
+      "L_budget": "33",
+      "quiver_model_id": "dP3_orient_sign_flip_obstructed_control",
+      "S_type": "dP3",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "OBSTRUCTED_Mukai_FI",
+      "local_chiral_spectrum_class": "OBSTRUCTED_MUKAI_FI_SIGN_FLIP",
+      "deltaQ_local_quotient": "NA",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": false,
+        "nonabelian_anomaly_free": false,
+        "three_generations": false,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": false
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h61_4_b48650a8b309__dP0_orient_SO_SU5",
+      "polytope_id": "ks_h61_4_b48650a8b309",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        0,
+        -10,
+        2
+      ],
+      "pfv_K_pub": [
+        -1,
+        0,
+        2,
+        -5
+      ],
+      "Q_PFV": "16",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP0_orient_SO_SU5",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(5)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "7/4",
+      "net_margin_after_local_quiver": "63/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h61_4_b48650a8b309__dP0_orient_SO3_SU7",
+      "polytope_id": "ks_h61_4_b48650a8b309",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        0,
+        -10,
+        2
+      ],
+      "pfv_K_pub": [
+        -1,
+        0,
+        2,
+        -5
+      ],
+      "Q_PFV": "16",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP0_orient_SO3_SU7",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(7) x SO(3)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "11/4",
+      "net_margin_after_local_quiver": "59/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "PASS"
+    },
+    {
+      "row_id": "ks_h61_4_b48650a8b309__dP0_orient_USp2_U3_no_flavor_U1_mix",
+      "polytope_id": "ks_h61_4_b48650a8b309",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        0,
+        -10,
+        2
+      ],
+      "pfv_K_pub": [
+        -1,
+        0,
+        2,
+        -5
+      ],
+      "Q_PFV": "16",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP0_orient_USp2_U3_no_flavor_U1_mix",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(3) x USp(2) x U(1)_massive",
+      "local_chiral_spectrum_class": "SM_direct_FAIL_massive_U1_without_flavor_mixing",
+      "deltaQ_local_quotient": "OPEN_requires_flavor_D7",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": false,
+        "three_generations": true,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h61_4_b48650a8b309__dP0_exch_trinification_333",
+      "polytope_id": "ks_h61_4_b48650a8b309",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        0,
+        -10,
+        2
+      ],
+      "pfv_K_pub": [
+        -1,
+        0,
+        2,
+        -5
+      ],
+      "Q_PFV": "16",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP0_exch_trinification_333",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3)^3",
+      "local_chiral_spectrum_class": "GUT_trinification_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "3",
+      "net_margin_after_local_quiver": "29/2",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h61_4_b48650a8b309__dP0_exch_LR_232_flavor",
+      "polytope_id": "ks_h61_4_b48650a8b309",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        0,
+        -10,
+        2
+      ],
+      "pfv_K_pub": [
+        -1,
+        0,
+        2,
+        -5
+      ],
+      "Q_PFV": "16",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP0_exch_LR_232_flavor",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3)_c x SU(2)_L x SU(2)_R x U(1)_{B-L}",
+      "local_chiral_spectrum_class": "LR_requires_breaking_and_compact_flavor_D7_not_compact_C2",
+      "deltaQ_local_quotient": "3/2",
+      "net_margin_after_local_quiver": "16",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h61_4_b48650a8b309__dP0_exch_SM_321_no_flavor_U1_mix",
+      "polytope_id": "ks_h61_4_b48650a8b309",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        0,
+        -10,
+        2
+      ],
+      "pfv_K_pub": [
+        -1,
+        0,
+        2,
+        -5
+      ],
+      "Q_PFV": "16",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP0_exch_SM_321_no_flavor_U1_mix",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3) x SU(2) x U(1)_Y_massive",
+      "local_chiral_spectrum_class": "SM_direct_FAIL_massive_Y_without_flavor_U1_mixing",
+      "deltaQ_local_quotient": "1",
+      "net_margin_after_local_quiver": "33/2",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h61_4_b48650a8b309__dP1_orient_2pair_SU5",
+      "polytope_id": "ks_h61_4_b48650a8b309",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        0,
+        -10,
+        2
+      ],
+      "pfv_K_pub": [
+        -1,
+        0,
+        2,
+        -5
+      ],
+      "Q_PFV": "16",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP1_orient_2pair_SU5",
+      "S_type": "dP1",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(5) + singlet",
+      "local_chiral_spectrum_class": "GUT_dP1_requires_opposite_orientifold_arrow_signs_and_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "2",
+      "net_margin_after_local_quiver": "31/2",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h61_4_b48650a8b309__dP1_orient_2pair_SU6xSU2",
+      "polytope_id": "ks_h61_4_b48650a8b309",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        0,
+        -10,
+        2
+      ],
+      "pfv_K_pub": [
+        -1,
+        0,
+        2,
+        -5
+      ],
+      "Q_PFV": "16",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP1_orient_2pair_SU6xSU2",
+      "S_type": "dP1",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(6) x SU(2)",
+      "local_chiral_spectrum_class": "GUT_dP1_requires_opposite_orientifold_arrow_signs_and_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "5/2",
+      "net_margin_after_local_quiver": "15",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h61_4_b48650a8b309__dP2_orient_sign_flip_obstructed_control",
+      "polytope_id": "ks_h61_4_b48650a8b309",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        0,
+        -10,
+        2
+      ],
+      "pfv_K_pub": [
+        -1,
+        0,
+        2,
+        -5
+      ],
+      "Q_PFV": "16",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP2_orient_sign_flip_obstructed_control",
+      "S_type": "dP2",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "OBSTRUCTED_Mukai_FI",
+      "local_chiral_spectrum_class": "OBSTRUCTED_MUKAI_FI_SIGN_FLIP",
+      "deltaQ_local_quotient": "NA",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": false,
+        "nonabelian_anomaly_free": false,
+        "three_generations": false,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": false
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h61_4_b48650a8b309__dP3_orient_sign_flip_obstructed_control",
+      "polytope_id": "ks_h61_4_b48650a8b309",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        0,
+        -10,
+        2
+      ],
+      "pfv_K_pub": [
+        -1,
+        0,
+        2,
+        -5
+      ],
+      "Q_PFV": "16",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP3_orient_sign_flip_obstructed_control",
+      "S_type": "dP3",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "OBSTRUCTED_Mukai_FI",
+      "local_chiral_spectrum_class": "OBSTRUCTED_MUKAI_FI_SIGN_FLIP",
+      "deltaQ_local_quotient": "NA",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": false,
+        "nonabelian_anomaly_free": false,
+        "three_generations": false,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": false
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h61_4_2f7f7313ad51__dP0_orient_SO_SU5",
+      "polytope_id": "ks_h61_4_2f7f7313ad51",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        0,
+        0
+      ],
+      "pfv_K_pub": [
+        -1,
+        3,
+        1,
+        -2
+      ],
+      "Q_PFV": "4",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP0_orient_SO_SU5",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(5)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "7/4",
+      "net_margin_after_local_quiver": "111/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h61_4_2f7f7313ad51__dP0_orient_SO3_SU7",
+      "polytope_id": "ks_h61_4_2f7f7313ad51",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        0,
+        0
+      ],
+      "pfv_K_pub": [
+        -1,
+        3,
+        1,
+        -2
+      ],
+      "Q_PFV": "4",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP0_orient_SO3_SU7",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(7) x SO(3)",
+      "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "11/4",
+      "net_margin_after_local_quiver": "107/4",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "PASS"
+    },
+    {
+      "row_id": "ks_h61_4_2f7f7313ad51__dP0_orient_USp2_U3_no_flavor_U1_mix",
+      "polytope_id": "ks_h61_4_2f7f7313ad51",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        0,
+        0
+      ],
+      "pfv_K_pub": [
+        -1,
+        3,
+        1,
+        -2
+      ],
+      "Q_PFV": "4",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP0_orient_USp2_U3_no_flavor_U1_mix",
+      "S_type": "dP0",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(3) x USp(2) x U(1)_massive",
+      "local_chiral_spectrum_class": "SM_direct_FAIL_massive_U1_without_flavor_mixing",
+      "deltaQ_local_quotient": "OPEN_requires_flavor_D7",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": false,
+        "three_generations": true,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h61_4_2f7f7313ad51__dP0_exch_trinification_333",
+      "polytope_id": "ks_h61_4_2f7f7313ad51",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        0,
+        0
+      ],
+      "pfv_K_pub": [
+        -1,
+        3,
+        1,
+        -2
+      ],
+      "Q_PFV": "4",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP0_exch_trinification_333",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3)^3",
+      "local_chiral_spectrum_class": "GUT_trinification_requires_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "3",
+      "net_margin_after_local_quiver": "53/2",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": true,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h61_4_2f7f7313ad51__dP0_exch_LR_232_flavor",
+      "polytope_id": "ks_h61_4_2f7f7313ad51",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        0,
+        0
+      ],
+      "pfv_K_pub": [
+        -1,
+        3,
+        1,
+        -2
+      ],
+      "Q_PFV": "4",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP0_exch_LR_232_flavor",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3)_c x SU(2)_L x SU(2)_R x U(1)_{B-L}",
+      "local_chiral_spectrum_class": "LR_requires_breaking_and_compact_flavor_D7_not_compact_C2",
+      "deltaQ_local_quotient": "3/2",
+      "net_margin_after_local_quiver": "28",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h61_4_2f7f7313ad51__dP0_exch_SM_321_no_flavor_U1_mix",
+      "polytope_id": "ks_h61_4_2f7f7313ad51",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        0,
+        0
+      ],
+      "pfv_K_pub": [
+        -1,
+        3,
+        1,
+        -2
+      ],
+      "Q_PFV": "4",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP0_exch_SM_321_no_flavor_U1_mix",
+      "S_type": "exchanged_dPn",
+      "orientifold_type": "exchange",
+      "gauge_group": "SU(3) x SU(2) x U(1)_Y_massive",
+      "local_chiral_spectrum_class": "SM_direct_FAIL_massive_Y_without_flavor_U1_mixing",
+      "deltaQ_local_quotient": "1",
+      "net_margin_after_local_quiver": "57/2",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": "OPEN"
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h61_4_2f7f7313ad51__dP1_orient_2pair_SU5",
+      "polytope_id": "ks_h61_4_2f7f7313ad51",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        0,
+        0
+      ],
+      "pfv_K_pub": [
+        -1,
+        3,
+        1,
+        -2
+      ],
+      "Q_PFV": "4",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP1_orient_2pair_SU5",
+      "S_type": "dP1",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(5) + singlet",
+      "local_chiral_spectrum_class": "GUT_dP1_requires_opposite_orientifold_arrow_signs_and_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "2",
+      "net_margin_after_local_quiver": "55/2",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h61_4_2f7f7313ad51__dP1_orient_2pair_SU6xSU2",
+      "polytope_id": "ks_h61_4_2f7f7313ad51",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        0,
+        0
+      ],
+      "pfv_K_pub": [
+        -1,
+        3,
+        1,
+        -2
+      ],
+      "Q_PFV": "4",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP1_orient_2pair_SU6xSU2",
+      "S_type": "dP1",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "SU(6) x SU(2)",
+      "local_chiral_spectrum_class": "GUT_dP1_requires_opposite_orientifold_arrow_signs_and_breaking_not_compact_C2",
+      "deltaQ_local_quotient": "5/2",
+      "net_margin_after_local_quiver": "27",
+      "checks": {
+        "mukai_fi_admissible": true,
+        "nonabelian_anomaly_free": true,
+        "three_generations": true,
+        "massless_hypercharge_compatible": "OPEN",
+        "ads_runaway_free": true,
+        "tadpole_margin_nonnegative": true
+      },
+      "grade": "OPEN"
+    },
+    {
+      "row_id": "ks_h61_4_2f7f7313ad51__dP2_orient_sign_flip_obstructed_control",
+      "polytope_id": "ks_h61_4_2f7f7313ad51",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        0,
+        0
+      ],
+      "pfv_K_pub": [
+        -1,
+        3,
+        1,
+        -2
+      ],
+      "Q_PFV": "4",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP2_orient_sign_flip_obstructed_control",
+      "S_type": "dP2",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "OBSTRUCTED_Mukai_FI",
+      "local_chiral_spectrum_class": "OBSTRUCTED_MUKAI_FI_SIGN_FLIP",
+      "deltaQ_local_quotient": "NA",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": false,
+        "nonabelian_anomaly_free": false,
+        "three_generations": false,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": false
+      },
+      "grade": "FAIL"
+    },
+    {
+      "row_id": "ks_h61_4_2f7f7313ad51__dP3_orient_sign_flip_obstructed_control",
+      "polytope_id": "ks_h61_4_2f7f7313ad51",
+      "h11": 61,
+      "h21": 4,
+      "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+      "pfv_M": [
+        2,
+        -2,
+        0,
+        0
+      ],
+      "pfv_K_pub": [
+        -1,
+        3,
+        1,
+        -2
+      ],
+      "Q_PFV": "4",
+      "L_budget": "67/2",
+      "quiver_model_id": "dP3_orient_sign_flip_obstructed_control",
+      "S_type": "dP3",
+      "orientifold_type": "sign_flip",
+      "gauge_group": "OBSTRUCTED_Mukai_FI",
+      "local_chiral_spectrum_class": "OBSTRUCTED_MUKAI_FI_SIGN_FLIP",
+      "deltaQ_local_quotient": "NA",
+      "net_margin_after_local_quiver": null,
+      "checks": {
+        "mukai_fi_admissible": false,
+        "nonabelian_anomaly_free": false,
+        "three_generations": false,
+        "massless_hypercharge_compatible": false,
+        "ads_runaway_free": false,
+        "tadpole_margin_nonnegative": false
+      },
+      "grade": "FAIL"
+    }
+  ]
+}

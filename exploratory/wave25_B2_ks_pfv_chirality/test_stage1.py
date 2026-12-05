@@ -141,14 +141,25 @@ def test_fast_quadratic_solver_matches_bruteforce_exactly() -> None:
     )
     fast_set = {(tuple(r["M"]), tuple(r["K_pub"])) for r in fast["top_by_lowest_Q"]}
 
-    # Independent brute-force scan over the exact same box
+    # Independent brute-force scan over the exact same box (pre-filtering only M invertibility & shifts)
+    from pfv_engine import contract_cubic, period_shifts
+    from toric_mirror import det_q
+
     brute_set = set()
     for m_tup in product((-2, 0, 2), repeat=4):
         first_nz = next((x for x in m_tup if x != 0), 0)
         if first_nz <= 0 or sum(abs(x) for x in m_tup) > 4:
             continue
+        lin, const = period_shifts(mg["cubic"], mg["c2"], m_tup, ncf=0)
+        if const.denominator != 1 or any(x.denominator != 1 for x in lin):
+            continue
+        if int(det_q(contract_cubic(mg["cubic"], m_tup))) == 0:
+            continue
         for k_tup in product(range(-3, 4), repeat=4):
             if all(x == 0 for x in k_tup):
+                continue
+            neg_mk = -sum(mv * kv for mv, kv in zip(m_tup, k_tup))
+            if neg_mk <= 0 or Fraction(neg_mk, 2) > l_bud:
                 continue
             rec = verify_pfv_exact(
                 mg["cubic"], mg["c2"], mg["mori_generators"], m_tup, k_tup, l_bud, ncf=0
