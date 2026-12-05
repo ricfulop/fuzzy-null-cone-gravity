@@ -56,7 +56,9 @@ def grade(r0, lin, quad, c2, c_mm, c_pp, tol=mp.mpf(10) ** -20, tol_c=mp.mpf(10)
     c2 = c_mm c_pp graded at the graviton record's precision."""
     return {"pass_1e-20": bool(abs(r0 - 1) < tol and abs(lin) < tol * abs(quad) and abs(mp.im(c2)) < tol
                                and abs(abs(c2) - 1) < tol),
-            "c2_consistent_with_graviton_1e-18": bool(abs(c2 - c_mm * c_pp) < tol_c)}
+            "c2_consistent_with_graviton_1e-18": bool(abs(c2 - c_mm * c_pp) < tol_c),
+            # orthogonal parity/reality statement, from the graviton rows only (@helix #3112, @quartz #3131)
+            "graviton_rows_equal_1e-18": bool(abs(c_mm - c_pp) < tol_c)}
 
 
 def graviton_reference(grav_record):

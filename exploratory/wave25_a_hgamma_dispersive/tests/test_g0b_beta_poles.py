@@ -84,3 +84,7 @@ def test_photon_pole_grade_semantics():
     assert PP.grade(c2=-one, c_mm=i, c_pp=i, **ok)["c2_consistent_with_graviton_1e-18"]
     assert not PP.grade(c2=one, c_mm=i, c_pp=i, **ok)["c2_consistent_with_graviton_1e-18"]
     assert not PP.grade(r0=one, lin=mp.mpf("1e-10"), quad=one, c2=one, c_mm=one, c_pp=one)["pass_1e-20"]
+    # parity/reality flag: equal rows for parity-even, unequal for a parity-odd phase (photon pole still consistent)
+    assert PP.grade(c2=one, c_mm=one, c_pp=one, **ok)["graviton_rows_equal_1e-18"]
+    g = PP.grade(c2=one, c_mm=i, c_pp=-i, **ok)
+    assert g["c2_consistent_with_graviton_1e-18"] and not g["graviton_rows_equal_1e-18"]
