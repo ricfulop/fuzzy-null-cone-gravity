@@ -96,7 +96,8 @@ def _beta1_ratios(seed, cut_orders=None):
 def test_beta1_cuts_come_from_one_rational_function(seed):
     """D91: the beta-linear cuts of the graviton pole (s13) and both photon poles (s12, s14), in both helicity rows, are
     residues of ONE closed-form amplitude with one common constant (|r/r_s13 - 1| < 1e-30 on all 6 rows; measured
-    <= 2e-49 at dps 40). The s13 constant is what the engine graviton rows measure as c = +1 (D64-D87), so the engine
+    1.44e-32 at dps 40 and 1.70e-52 at dps 60, i.e. dps - 8 digits at circle radius 1e-8; D93 erratum to D91's
+    2e-49, which was |Im r_s13|, @swift-pumice #4750). The s13 constant is what the engine graviton rows measure as c = +1 (D64-D87), so the engine
     beta^1 photon-pole runs are predicted to give c = +1 as well, with the same kit continuation."""
     mp.mp.dps = 40
     r = _beta1_ratios(seed)
@@ -107,7 +108,7 @@ def test_beta1_cuts_come_from_one_rational_function(seed):
         assert all(abs(r[(cfg, ch)] / ref - 1) < mp.mpf("1e-30") for ch in ("s12", "s14"))
 
 
-def test_beta1_cross_channel_old_continuation_mutant_fails(monkeypatch):
+def test_beta1_cross_channel_old_continuation_mutant_fails():
     """Mutation: continuing -P as (lam, -lt) flips the photon-exchange rows (i^-2h = -1) but not the graviton row."""
     def old(hels, channel, L, Lt, lP, ltP):
         (a, b), (c, d) = I.CHANNELS[channel]
@@ -123,5 +124,5 @@ def test_beta1_cross_channel_old_continuation_mutant_fails(monkeypatch):
         return mp.mpc(0), c1, mp.mpc(0)
     mp.mp.dps = 40
     r = _beta1_ratios(11, cut_orders=old)
-    assert any(abs(r[(cfg, ch)] / r[(cfg, "s13")] + 1) < mp.mpf("1e-30")
+    assert all(abs(r[(cfg, ch)] / r[(cfg, "s13")] + 1) < mp.mpf("1e-30")
                for cfg in ((-1, 2, -1, -2), (1, -2, 1, 2)) for ch in ("s12", "s14"))
