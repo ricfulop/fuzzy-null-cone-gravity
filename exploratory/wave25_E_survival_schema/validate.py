@@ -1209,6 +1209,12 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
         if candidate.get("parameter_set_sha256") != actual_parameter_digest:
             errors.append("decisive aggregate parameter_set_sha256 must match candidate.parameters")
     corridors = document["corridors"]
+    if document["aggregate"]["status"] == "survives_day0" and any(
+        _has_unreplayed_bhsr_mode_ledger(corridor) for corridor in corridors
+    ):
+        errors.append(
+            "survives_day0 aggregate cannot include a corridor-attached BHSR mode ledger without a registered replay"
+        )
     ids = [corridor["corridor_id"] for corridor in corridors]
     if set(ids) != CORRIDOR_IDS or len(ids) != len(CORRIDOR_IDS):
         errors.append("corridors must contain each of the six supported IDs exactly once")

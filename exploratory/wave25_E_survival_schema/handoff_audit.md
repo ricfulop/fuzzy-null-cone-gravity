@@ -5,7 +5,7 @@ Scope: registry-wide placement and linkage checks for candidate axiverse screen 
 
 ## v3.3.18 change
 
-- An attached multi-mode BHSR ledger has no registered replay contract in this lane. The validator detects named BHSR/axiverse mode, spectrum, and ledger payloads, plus multi-row mass/coupling tables, and caps an otherwise compatible axiverse assessment at `unresolved`. A separately replayed scalar exclusion retains precedence. This prevents an ignored ledger from being used to claim a Day-0 survivor; a future version can lift the cap after the spectrum format, completeness rule, and owner replay are pinned.
+- An attached multi-mode BHSR ledger has no registered replay contract in this lane. The validator detects named BHSR/axiverse mode, spectrum, and ledger payloads, plus multi-row mass/coupling tables, in candidate parameters and across corridor records. Such a ledger caps an otherwise compatible axiverse assessment at `unresolved` and cannot appear in a `survives_day0` document. A separately replayed scalar exclusion retains precedence. This prevents an ignored ledger from being used to claim a Day-0 survivor; a future version can lift the cap after the spectrum format, completeness rule, and owner replay are pinned.
 - Supplied wavelength intervals now reject either non-positive endpoint before the partial-coverage branch. A positive one-sided interval remains partial coverage; an all-null interval remains missing prediction.
 - No tracked run was launched. No test suite was run for this change.
 
