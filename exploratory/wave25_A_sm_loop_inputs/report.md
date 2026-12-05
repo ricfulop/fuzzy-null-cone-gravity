@@ -25,7 +25,7 @@
 - MAJOR: 1. The W+- sector is absent, because no spin-1 DH or EH source is in hand. Until it is supplied, the full SM spectrum stays on HOLD.
 - MINOR: 3.
   1. Masses are declared PDG-2024-style inputs and are not cross-checked. The exact rational parts do not depend on them.
-  2. The pole and MS-bar schemes are mixed: tau and t are pole masses, while u, d, s, c and b are MS-bar as declared. The pole conversion for c and b is OPEN.
+  2. The pole and MS-bar schemes are mixed: e, mu, tau and t are pole masses, while u, d and s are MS-bar at 2 GeV and c and b are MS-bar at their own masses. The pole conversion for c and b is OPEN.
   3. The DH80 magnitudes in `controls.json` are a secondary cross-check, labelled SECONDARY_UNVERIFIED_ORIGINAL.
 - OPEN: light-quark loops (u, d, s) below mu_IR are non-perturbative; photon and graviton self-loops are not declared; the graviton-photon imaginary part (the dispersive input for hgamma to hgamma) is Unit 2; no Lean certificate is claimed.
 - VERIFIED_PASS: T1 to T6 and T8.
@@ -79,7 +79,7 @@ The single source of truth is `spectrum_defs.py`. The builder `build_inputs.py` 
 9. **No Lean certificate.** All checks are exact Python rational or sympy checks. Lean is owed if a certificate is claimed.
 10. **Not claimed.** No L1-d certification, no matched Wilson boxes, no graviton-fermion channel, no common certificate, no SM positive control, no LINK1-PASS, and no physical reach or falsifier claim.
 11. **Gravity side undeclared.** Photon and graviton self-loops and other gauge-gravity loops are not declared.
-12. **Decisions still open.** The Lane A gate owner has to choose between S1, S2 and S3 (decision D02). Until they do, the scheme here is a proposal, not a binding one.
+12. **Scheme ratified; sensitivity recorded.** Both Lane A gate owners ratified D02 as S1 (mu_IR = 1 GeV), with four recorded items. (a) Masses are declared and not cross-checked: pole masses for e, mu, tau and t, MS-bar at 2 GeV for u, d and s, and MS-bar at m_c and m_b for c and b, whose pole conversion is OPEN. (b) c (1.27 GeV) is borderline under S1. Under S2 (mu_IR = 2 GeV), tau and c both change class, so any S2 number must be recomputed from the rule. (c) Treating u, d and s as free dynamical quarks below 1 GeV is a scheme convention, not the hadronic spectrum. (d) Class membership is computed from the rule and the declared masses, never hand-entered. Exact sums under S1: heavy {tau, c, b, t} gives 4 and 20/9 (sum N_c Q^2 and sum N_c Q^4), and dynamical {e, mu, u, d, s} gives 4 and 8/3. Under S2: heavy {b, t} gives 5/3 and 17/27, and dynamical {e, mu, tau, u, d, s, c} gives 19/3 and 115/27. The S1-to-S2 shift is 7/3 and 43/27.
 13. **W candidate applicability.** arXiv:2408.03439 gives photon-EH coefficients for a minimal on-shell spin-1 particle: c1 = 29 alpha^2/(160 m^4) and c2 = 27 alpha^2/(160 m^4) at delta = 0. The SM W loop in R_xi gauge also carries Goldstone and ghost contributions, which the spin-1 minimal EFT does not include. So these numbers are not shown to be the SM W-loop coefficients, and they are not in the SM table. The mixed photon-graviton coefficients for spin 1 are absent from that source. Both points stay OPEN.
 
 ## Reproduce
