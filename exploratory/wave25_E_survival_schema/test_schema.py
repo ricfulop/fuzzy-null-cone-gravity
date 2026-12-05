@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from decimal import Decimal, localcontext
+from fractions import Fraction
 
 import pytest
 
@@ -13,6 +14,7 @@ from validate import (
     CORRIDOR_IDS,
     _comparison_outcome,
     _axiverse_inputs_complete,
+    _load_pinned_axiverse_owner,
     _replay_axiverse_subcorridor,
     _parameter_digest,
     strict_json_loads,
@@ -96,7 +98,7 @@ def synthetic_candidate() -> dict:
         "corridors": corridors,
         "aggregate": {
             "status": "survives_day0",
-            "rule_version": "3.3.1",
+            "rule_version": "3.3.2",
             "required_corridors": sorted(CORRIDOR_IDS),
         },
         "limitations": ["Synthetic fixture only; no physics claim."],
@@ -168,13 +170,103 @@ def test_dfsz_owner_replay_gates_local_dm_fraction_on_admx_applicability() -> No
     assert not _axiverse_inputs_complete("qcd_cooling", dfsz, reference)
 
     dfsz["admx_dfsz_applicable"] = True
-    dfsz["local_dm_fraction"] = Decimal("0.9999999999999999999")
-    assert _replay_axiverse_subcorridor("qcd_cooling", dfsz, True) == "OPEN"
-    assert not _axiverse_inputs_complete("qcd_cooling", dfsz, reference)
+    for fraction in (
+        Decimal("0.9999999999999999999"),
+        Decimal("1.0000000000000000001"),
+        Decimal("1.01"),
+        Decimal("2"),
+    ):
+        dfsz["local_dm_fraction"] = fraction
+        assert _replay_axiverse_subcorridor("qcd_cooling", dfsz, True) == "OPEN"
+        assert not _axiverse_inputs_complete("qcd_cooling", dfsz, reference)
 
     dfsz["local_dm_fraction"] = {"lower": Decimal("1"), "upper": None}
     assert _replay_axiverse_subcorridor("qcd_cooling", dfsz, True) == "OPEN"
     assert not _axiverse_inputs_complete("qcd_cooling", dfsz, reference)
+
+    dfsz.update({"f_a_GeV": Decimal("2e12"), "local_dm_fraction": Decimal("1")})
+    assert _replay_axiverse_subcorridor("qcd_cooling", dfsz, True) == "EXCLUDED"
+    assert _axiverse_inputs_complete("qcd_cooling", dfsz, reference)
+
+
+def test_dfsz_exact_admx_containment_rejects_float_rounded_upper_edge() -> None:
+    for fa in (Decimal("1743840188975.6131"), Decimal("1743840188975.6132")):
+        dfsz = {
+            "applicable": True,
+            "qcd_model_class": "DFSZ",
+            "admx_dfsz_applicable": True,
+            "f_a_GeV": fa,
+            "local_dm_fraction": Decimal("1"),
+        }
+        assert _replay_axiverse_subcorridor("qcd_cooling", dfsz, True) == "OPEN"
+
+
+def _decimal_neighbors(value: Fraction, places: int = 40) -> tuple[Decimal, Decimal]:
+    scale = 10**places
+    scaled = value * scale
+    floor = scaled.numerator // scaled.denominator
+    ceiling = floor if scaled.denominator == 1 else floor + 1
+    with localcontext() as context:
+        context.prec = places + 30
+        return Decimal(floor) / Decimal(scale), Decimal(ceiling) / Decimal(scale)
+
+
+def test_dfsz_exact_rational_checks_both_admx_band_edges() -> None:
+    _, gate = _load_pinned_axiverse_owner()
+    qcd = gate["primary_sources"]["qcd_axion_corridor"]
+    mass_base = Fraction(qcd["m_a_at_1e12_GeV_uEV"])
+    mass_sigma = Fraction(qcd["m_a_sigma_total_uEV"])
+    band_lo, band_hi = (Fraction(value) for value in qcd["admx_dfsz_current_band_uEV"])
+    fa_at_upper_mass_edge = (mass_base + mass_sigma) * 10**12 / band_hi
+    fa_at_lower_mass_edge = (mass_base - mass_sigma) * 10**12 / band_lo
+    assert fa_at_upper_mass_edge < fa_at_lower_mass_edge
+    upper_edge_below, upper_edge_above = _decimal_neighbors(fa_at_upper_mass_edge)
+    lower_edge_below, lower_edge_above = _decimal_neighbors(fa_at_lower_mass_edge)
+
+    def status(fa: Decimal) -> str:
+        return _replay_axiverse_subcorridor(
+            "qcd_cooling",
+            {
+                "applicable": True,
+                "qcd_model_class": "DFSZ",
+                "admx_dfsz_applicable": True,
+                "f_a_GeV": fa,
+                "local_dm_fraction": Decimal("1"),
+            },
+            True,
+        )
+
+    assert status(upper_edge_below) == "OPEN"
+    assert status(upper_edge_above) == "EXCLUDED"
+    assert status(lower_edge_below) == "EXCLUDED"
+    assert status(lower_edge_above) == "OPEN"
+
+
+def test_ksvz_exact_rational_cooling_edges_keep_strict_contact() -> None:
+    _, gate = _load_pinned_axiverse_owner()
+    qcd = gate["primary_sources"]["qcd_axion_corridor"]
+    with localcontext() as context:
+        context.prec = 100
+        mass_base = Decimal(qcd["m_a_at_1e12_GeV_uEV"])
+        mass_sigma = Decimal(qcd["m_a_sigma_total_uEV"])
+        mass_limit_uEV = Decimal(qcd["ksvz_m_a_upper_95_meV"]) * 1000
+        lower_mass_contact = (mass_base - mass_sigma) * Decimal("1e12") / mass_limit_uEV
+        upper_mass_contact = (mass_base + mass_sigma) * Decimal("1e12") / mass_limit_uEV
+    delta = Decimal("1e-18")
+
+    def status(fa: Decimal) -> str:
+        return _replay_axiverse_subcorridor(
+            "qcd_cooling",
+            {"applicable": True, "qcd_model_class": "KSVZ", "f_a_GeV": fa},
+            True,
+        )
+
+    assert status(lower_mass_contact - delta) == "EXCLUDED"
+    assert status(lower_mass_contact) == "OPEN"
+    assert status(lower_mass_contact + delta) == "OPEN"
+    assert status(upper_mass_contact - delta) == "OPEN"
+    assert status(upper_mass_contact) == "OPEN"
+    assert status(upper_mass_contact + delta) == "SURVIVES_DAY0"
 
 
 def test_ula_owner_replay_requires_exact_table_mass_singleton() -> None:

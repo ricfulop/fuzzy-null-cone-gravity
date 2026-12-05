@@ -7,6 +7,7 @@ import importlib.util
 import json
 import math
 from decimal import Decimal
+from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -395,6 +396,58 @@ def _owner_interval_object(value: Any) -> Any:
     return {"lower": interval[0], "upper": interval[1]}
 
 
+def _exact_fraction(value: Any) -> Fraction:
+    """Convert a finite JSON numeric value to its exact rational value."""
+    if isinstance(value, bool) or not isinstance(value, (int, float, Decimal)):
+        raise ValueError("exact QCD comparisons require finite numeric inputs")
+    exact = value if isinstance(value, Decimal) else Decimal(str(value))
+    if not exact.is_finite():
+        raise ValueError("exact QCD comparisons require finite numeric inputs")
+    return Fraction(exact)
+
+
+def _qcd_exact_replay_status(data: dict[str, Any], scope_verified: Any, gate: dict[str, Any]) -> str:
+    """Apply the pinned QCD threshold rules without binary64-derived mass edges."""
+    if scope_verified is not True:
+        return "OPEN"
+    f_a = _numeric_interval(data.get("f_a_GeV"))
+    if f_a is None or f_a[0] is None or f_a[1] is None or f_a[0] <= 0:
+        return "OPEN"
+    qcd = gate["primary_sources"]["qcd_axion_corridor"]
+    try:
+        f_lo, f_hi = (_exact_fraction(endpoint) for endpoint in f_a)
+        mass_base = _exact_fraction(qcd["m_a_at_1e12_GeV_uEV"])
+        mass_sigma = _exact_fraction(qcd["m_a_sigma_total_uEV"])
+        mass_lo_numerator = (mass_base - mass_sigma) * 10**12
+        mass_hi_numerator = (mass_base + mass_sigma) * 10**12
+        model_class = data.get("qcd_model_class")
+        if model_class == "KSVZ":
+            limit_uEV = _exact_fraction(qcd["ksvz_m_a_upper_95_meV"]) * 1000
+            if mass_lo_numerator > limit_uEV * f_hi:
+                return "EXCLUDED"
+            if mass_hi_numerator < limit_uEV * f_lo:
+                return "SURVIVES_DAY0"
+            return "OPEN"
+        if model_class == "DFSZ":
+            if data.get("admx_dfsz_applicable") is not True:
+                return "OPEN"
+            fraction = _numeric_interval(data.get("local_dm_fraction"))
+            if fraction is None or fraction[0] is None or fraction[1] is None:
+                return "OPEN"
+            if fraction[0] != 1 or fraction[1] != 1:
+                return "OPEN"
+            band_lo, band_hi = (
+                _exact_fraction(endpoint)
+                for endpoint in qcd["admx_dfsz_current_band_uEV"]
+            )
+            if mass_lo_numerator >= band_lo * f_hi and mass_hi_numerator <= band_hi * f_lo:
+                return "EXCLUDED"
+            return "OPEN"
+    except (ArithmeticError, KeyError, TypeError, ValueError):
+        return "OPEN"
+    return "OPEN"
+
+
 def _replay_axiverse_subcorridor(subcorridor_id: str, data: dict[str, Any], scope_verified: Any) -> str:
     """Recompute one claimed owner status from the pinned evaluator and gate."""
     owner, gate = _load_pinned_axiverse_owner()
@@ -439,13 +492,16 @@ def _replay_axiverse_subcorridor(subcorridor_id: str, data: dict[str, Any], scop
     if _contains_nonfinite(result):
         return "OPEN"
     raw_status = result.get("status") if isinstance(result, dict) else None
-    return {
+    mapped_status = {
         "EXCLUDED_95": "EXCLUDED",
         "WITHIN_SCREEN": "SURVIVES_DAY0",
         "OPEN": "OPEN",
         "FLAGGED_SENSITIVITY": "FLAGGED_FOR_FOLLOWUP",
         "NOT_APPLICABLE": "NOT_APPLICABLE",
     }.get(raw_status, "OPEN")
+    if subcorridor_id == "qcd_cooling":
+        return _qcd_exact_replay_status(data, scope_verified, gate)
+    return mapped_status
 
 
 def _axiverse_inputs_complete(subcorridor_id: str, data: dict[str, Any], reference: dict[str, Any]) -> bool:
@@ -483,7 +539,8 @@ def _axiverse_inputs_complete(subcorridor_id: str, data: dict[str, Any], referen
                 and fraction is not None
                 and fraction[0] is not None
                 and fraction[1] is not None
-                and fraction[0] >= 1
+                and fraction[0] == 1
+                and fraction[1] == 1
             )
         if model_class == "DFSZ":
             return False
