@@ -1,0 +1,57 @@
+{
+  "schema": "wave25-e-thermal-axiverse/v1",
+  "baseline": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "scope": "Free-streaming ultrarelativistic real scalars that achieved Bose-Einstein equilibrium and decoupled before neutrinos in the instantaneous approximation. Each group has bounds on its coupled-bath entropy degrees of freedom and its subsequent visible entropy dilution before neutrino decoupling. Standard neutrino and photon evolution thereafter, and additive nonnegative contributions only.",
+  "neutrino_decoupling_entropy_dof": 10.75,
+  "sm_plateau_entropy_dof": 106.75,
+  "decimal_places": 12,
+  "observed": {
+    "id": "ACT_DR6_P_ACT_LB_POSITIVE_EXCESS",
+    "upper": 0.17,
+    "confidence": 0.95,
+    "source": "https://www.alphaxiv.org/pdf/2503.14454?page=29"
+  },
+  "forecast_scenarios": [
+    {
+      "id": "SO_PLANCK_NOMINAL",
+      "sigma": 0.07,
+      "status": "published design forecast with systematics proxy",
+      "source": "https://www.alphaxiv.org/pdf/1808.07445?page=47"
+    },
+    {
+      "id": "SO_PLANCK_GOAL",
+      "sigma": 0.05,
+      "status": "published design forecast with negligible additional systematics",
+      "source": "https://www.alphaxiv.org/pdf/1808.07445?page=47"
+    },
+    {
+      "id": "CMB_S4_HISTORICAL_DESIGN",
+      "sigma": 0.03,
+      "status": "historical design sensitivity only, project shut down",
+      "source": "https://www.alphaxiv.org/pdf/1907.04473?page=41"
+    }
+  ],
+  "forecast_multipliers": {
+    "null_median_one_sided_95": 1.644854,
+    "null_median_5sigma": 5,
+    "null_95_power_at_5sigma": 6.644854
+  },
+  "observed_decision": {
+    "TENSION_95": "Verified lower endpoint strictly exceeds observed upper limit.",
+    "WITHIN_95_SCREEN": "Verified upper endpoint strictly below observed upper limit.",
+    "OPEN": "Required scope or evidence absent, upper endpoint unbounded without an excluding lower endpoint, or interval meets the limit."
+  },
+  "synthetic_controls": [
+    "sm_plateau_1",
+    "sm_plateau_6",
+    "sm_plateau_7",
+    "sm_plateau_7_diluted_twice",
+    "mixed_6_plateau_plus_1_g60",
+    "missing_thermal_history",
+    "unknown_remainder_blows_no_exclusion",
+    "unknown_remainder_preserves_excluding_lower",
+    "interval_crosses_limit"
+  ],
+  "gate_5": "OPEN. This is one class-level Day-0 screen and zero new model-derived conditional falsifier tests. The forecast columns are single-hypothesis sensitivities, with no observed comparison or program-wide significance.",
+  "success": "Exact and replayable thermal corridor, live reachability of all classification labels including unknowns, ACT 6/7 cutoff checked independently, no claim about a specific compactification."
+}
