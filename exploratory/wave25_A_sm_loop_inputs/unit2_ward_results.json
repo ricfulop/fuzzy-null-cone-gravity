@@ -1,0 +1,461 @@
+{
+  "clifford_checks": {
+    "anticommutator_is_2g": true,
+    "gamma0_hermitian_gammai_antihermitian": true
+  },
+  "contact_projection_vanishes_for_physical_graviton": {
+    "gen": true,
+    "sym": true
+  },
+  "conventions": {
+    "arithmetic": "exact sympy rationals with Gaussian unit I",
+    "couplings": "kappa = e = Q = 1",
+    "mass_units": "m = 3 in the units of each kinematic point; no physical scale claimed",
+    "metric": "diag(1,-1,-1,-1)",
+    "representation": "Dirac"
+  },
+  "diagnostics": [
+    {
+      "check": "graviton_ward_xi_a_without_D",
+      "nonzero": true,
+      "point": "sym",
+      "trace": "3848"
+    },
+    {
+      "check": "graviton_ward_xi_c_without_D",
+      "nonzero": true,
+      "point": "sym",
+      "trace": "38792"
+    },
+    {
+      "check": "graviton_ward_xi_a_without_D",
+      "nonzero": true,
+      "point": "gen",
+      "trace": "32200/9"
+    },
+    {
+      "check": "graviton_ward_xi_c_without_D",
+      "nonzero": true,
+      "point": "gen",
+      "trace": "72200"
+    }
+  ],
+  "diagram_note": "The gate's orders text lists fermion exchange and the contact vertex. Diagram D, the s-channel photon through the h-gamma-gamma vertex, is included here. The diagnostic rows *_without_D show the graviton identity fails without it.",
+  "gate": {
+    "file": "unit2_design_gate.json",
+    "gate_commit": "f3b687e",
+    "task": "U2-T2"
+  },
+  "kinematic_points": {
+    "gen": {
+      "k1": [
+        "5",
+        "0",
+        "0",
+        "5"
+      ],
+      "k2": [
+        "5",
+        "0",
+        "0",
+        "-5"
+      ],
+      "p1": [
+        "5",
+        "4/3",
+        "8/3",
+        "8/3"
+      ],
+      "p2": [
+        "5",
+        "-4/3",
+        "-8/3",
+        "-8/3"
+      ]
+    },
+    "sym": {
+      "k1": [
+        "5",
+        "0",
+        "0",
+        "5"
+      ],
+      "k2": [
+        "5",
+        "0",
+        "0",
+        "-5"
+      ],
+      "p1": [
+        "5",
+        "16/5",
+        "0",
+        "12/5"
+      ],
+      "p2": [
+        "5",
+        "-16/5",
+        "0",
+        "-12/5"
+      ]
+    }
+  },
+  "mutations": [
+    {
+      "detected": true,
+      "name": "flip_A",
+      "nonzero_checks": [
+        "photon_ward_physical_graviton",
+        "photon_ward_pure_gauge_graviton",
+        "graviton_ward_xi_a",
+        "graviton_ward_xi_b",
+        "graviton_ward_xi_c",
+        "graviton_ward_xi_parallel_k2",
+        "graviton_ward_xi_a_photon_e2"
+      ],
+      "point": "sym"
+    },
+    {
+      "detected": true,
+      "name": "flip_A",
+      "nonzero_checks": [
+        "photon_ward_physical_graviton",
+        "photon_ward_pure_gauge_graviton",
+        "graviton_ward_xi_a",
+        "graviton_ward_xi_b",
+        "graviton_ward_xi_c",
+        "graviton_ward_xi_parallel_k2",
+        "graviton_ward_xi_a_photon_e2"
+      ],
+      "point": "gen"
+    },
+    {
+      "detected": true,
+      "name": "flip_B",
+      "nonzero_checks": [
+        "photon_ward_physical_graviton",
+        "photon_ward_pure_gauge_graviton",
+        "graviton_ward_xi_a",
+        "graviton_ward_xi_b",
+        "graviton_ward_xi_c",
+        "graviton_ward_xi_parallel_k2",
+        "graviton_ward_xi_a_photon_e2"
+      ],
+      "point": "sym"
+    },
+    {
+      "detected": true,
+      "name": "flip_B",
+      "nonzero_checks": [
+        "photon_ward_physical_graviton",
+        "photon_ward_pure_gauge_graviton",
+        "graviton_ward_xi_a",
+        "graviton_ward_xi_b",
+        "graviton_ward_xi_c",
+        "graviton_ward_xi_parallel_k2",
+        "graviton_ward_xi_a_photon_e2"
+      ],
+      "point": "gen"
+    },
+    {
+      "detected": true,
+      "name": "flip_C",
+      "nonzero_checks": [
+        "photon_ward_pure_gauge_graviton",
+        "graviton_ward_xi_a",
+        "graviton_ward_xi_b",
+        "graviton_ward_xi_c",
+        "graviton_ward_xi_a_photon_e2"
+      ],
+      "point": "sym"
+    },
+    {
+      "detected": true,
+      "name": "flip_C",
+      "nonzero_checks": [
+        "photon_ward_pure_gauge_graviton",
+        "graviton_ward_xi_a",
+        "graviton_ward_xi_b",
+        "graviton_ward_xi_c",
+        "graviton_ward_xi_a_photon_e2"
+      ],
+      "point": "gen"
+    },
+    {
+      "detected": true,
+      "name": "double_C",
+      "nonzero_checks": [
+        "photon_ward_pure_gauge_graviton",
+        "graviton_ward_xi_a",
+        "graviton_ward_xi_b",
+        "graviton_ward_xi_c",
+        "graviton_ward_xi_a_photon_e2"
+      ],
+      "point": "sym"
+    },
+    {
+      "detected": true,
+      "name": "double_C",
+      "nonzero_checks": [
+        "photon_ward_pure_gauge_graviton",
+        "graviton_ward_xi_a",
+        "graviton_ward_xi_b",
+        "graviton_ward_xi_c",
+        "graviton_ward_xi_a_photon_e2"
+      ],
+      "point": "gen"
+    },
+    {
+      "detected": true,
+      "name": "flip_D",
+      "nonzero_checks": [
+        "graviton_ward_xi_a",
+        "graviton_ward_xi_b",
+        "graviton_ward_xi_c",
+        "graviton_ward_xi_parallel_k2",
+        "graviton_ward_xi_a_photon_e2"
+      ],
+      "point": "sym"
+    },
+    {
+      "detected": true,
+      "name": "flip_D",
+      "nonzero_checks": [
+        "graviton_ward_xi_a",
+        "graviton_ward_xi_b",
+        "graviton_ward_xi_c",
+        "graviton_ward_xi_parallel_k2",
+        "graviton_ward_xi_a_photon_e2"
+      ],
+      "point": "gen"
+    },
+    {
+      "detected": true,
+      "name": "drop_D",
+      "nonzero_checks": [
+        "graviton_ward_xi_a",
+        "graviton_ward_xi_b",
+        "graviton_ward_xi_c",
+        "graviton_ward_xi_parallel_k2",
+        "graviton_ward_xi_a_photon_e2"
+      ],
+      "point": "sym"
+    },
+    {
+      "detected": true,
+      "name": "drop_D",
+      "nonzero_checks": [
+        "graviton_ward_xi_a",
+        "graviton_ward_xi_b",
+        "graviton_ward_xi_c",
+        "graviton_ward_xi_parallel_k2",
+        "graviton_ward_xi_a_photon_e2"
+      ],
+      "point": "gen"
+    },
+    {
+      "detected": true,
+      "name": "A_momentum_sum_sign",
+      "nonzero_checks": [
+        "photon_ward_physical_graviton",
+        "photon_ward_pure_gauge_graviton",
+        "graviton_ward_xi_a",
+        "graviton_ward_xi_b",
+        "graviton_ward_xi_c",
+        "graviton_ward_xi_parallel_k2",
+        "graviton_ward_xi_a_photon_e2"
+      ],
+      "point": "sym"
+    },
+    {
+      "detected": true,
+      "name": "A_momentum_sum_sign",
+      "nonzero_checks": [
+        "photon_ward_physical_graviton",
+        "photon_ward_pure_gauge_graviton",
+        "graviton_ward_xi_a",
+        "graviton_ward_xi_b",
+        "graviton_ward_xi_c",
+        "graviton_ward_xi_parallel_k2",
+        "graviton_ward_xi_a_photon_e2"
+      ],
+      "point": "gen"
+    }
+  ],
+  "not_claimable": [
+    "any Im part beyond the fermion pair",
+    "U2-T1 photon control, U2-T3 threshold and high-energy limits (not computed in this step)",
+    "any positivity bound or matched Wilson box",
+    "any LINK1-PASS",
+    "any Lean certificate"
+  ],
+  "photon_ward_note": "The contact vertex is proportional to eps_{mu nu} k1^nu. For the physical graviton this vanishes (see contact_projection_vanishes_for_physical_graviton), so photon_ward_physical_graviton does not test diagram C. The pure-gauge-graviton photon row does test C, and the mutation flip_C is detected only there.",
+  "physical_squared": [
+    {
+      "point": "sym",
+      "real_and_positive": true,
+      "trace": "153427968/5784025"
+    },
+    {
+      "point": "gen",
+      "real_and_positive": true,
+      "trace": "3682432/233289"
+    }
+  ],
+  "polarisations": {
+    "gauge_vectors_upper": {
+      "xi_a": [
+        "0",
+        "1",
+        "1",
+        "0"
+      ],
+      "xi_b": [
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      "xi_c": [
+        "2",
+        "1",
+        "-1",
+        "-2"
+      ],
+      "xi_parallel_k2": [
+        "1",
+        "0",
+        "0",
+        "-1"
+      ]
+    },
+    "graviton_physical_upper": [
+      [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "photon_physical_upper": [
+      "0",
+      "1",
+      "0",
+      "0"
+    ],
+    "photon_second_transverse_upper": [
+      "0",
+      "0",
+      "1",
+      "0"
+    ]
+  },
+  "schema": "wave25-A-unit2-ward/1",
+  "verdict": {
+    "U2-T2": "PASS"
+  },
+  "ward_checks": [
+    {
+      "check": "photon_ward_physical_graviton",
+      "point": "sym",
+      "trace": "0",
+      "zero": true
+    },
+    {
+      "check": "photon_ward_pure_gauge_graviton",
+      "point": "sym",
+      "trace": "0",
+      "zero": true
+    },
+    {
+      "check": "graviton_ward_xi_a",
+      "point": "sym",
+      "trace": "0",
+      "zero": true
+    },
+    {
+      "check": "graviton_ward_xi_b",
+      "point": "sym",
+      "trace": "0",
+      "zero": true
+    },
+    {
+      "check": "graviton_ward_xi_c",
+      "point": "sym",
+      "trace": "0",
+      "zero": true
+    },
+    {
+      "check": "graviton_ward_xi_parallel_k2",
+      "point": "sym",
+      "trace": "0",
+      "zero": true
+    },
+    {
+      "check": "graviton_ward_xi_a_photon_e2",
+      "point": "sym",
+      "trace": "0",
+      "zero": true
+    },
+    {
+      "check": "photon_ward_physical_graviton",
+      "point": "gen",
+      "trace": "0",
+      "zero": true
+    },
+    {
+      "check": "photon_ward_pure_gauge_graviton",
+      "point": "gen",
+      "trace": "0",
+      "zero": true
+    },
+    {
+      "check": "graviton_ward_xi_a",
+      "point": "gen",
+      "trace": "0",
+      "zero": true
+    },
+    {
+      "check": "graviton_ward_xi_b",
+      "point": "gen",
+      "trace": "0",
+      "zero": true
+    },
+    {
+      "check": "graviton_ward_xi_c",
+      "point": "gen",
+      "trace": "0",
+      "zero": true
+    },
+    {
+      "check": "graviton_ward_xi_parallel_k2",
+      "point": "gen",
+      "trace": "0",
+      "zero": true
+    },
+    {
+      "check": "graviton_ward_xi_a_photon_e2",
+      "point": "gen",
+      "trace": "0",
+      "zero": true
+    }
+  ]
+}
