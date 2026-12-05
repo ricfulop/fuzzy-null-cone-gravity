@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D62).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D63).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -366,27 +366,27 @@ def test_T28_guard_on_lightest_hi_changes_exactly_I42(gates):
 
 def test_T28_input_checks_raise_before_any_label():
     with pytest.raises(ValueError, match="missing lightest bound"):
-        rp.classify_joint("NO", F(6, 100), F(7, 100), None, F(22, 1000))
+        rp.classify_joint("NO", "LCDM", F(6, 100), F(7, 100), None, F(22, 1000))
     with pytest.raises(ValueError, match="lightest_lo above lightest_hi"):
-        rp.classify_joint("NO", F(6, 100), F(7, 100), F(24, 1000), F(20, 1000))
+        rp.classify_joint("NO", "LCDM", F(6, 100), F(7, 100), F(24, 1000), F(20, 1000))
     with pytest.raises(ValueError, match="sum_lo above sum_hi"):
-        rp.classify_joint("NO", F(8, 100), F(7, 100), F(20, 1000), F(22, 1000))
+        rp.classify_joint("NO", "LCDM", F(8, 100), F(7, 100), F(20, 1000), F(22, 1000))
     with pytest.raises(ValueError, match="3x guard on lightest_lo"):
-        rp.classify_joint("NO", F(5, 100), F(5, 100), F(20, 1000), F(22, 1000))
+        rp.classify_joint("NO", "LCDM", F(5, 100), F(5, 100), F(20, 1000), F(22, 1000))
 
 
 def test_T28_hull_tests_name_the_edge_that_fails():
-    assert rp.classify_joint("NO", F(60, 1000), F(70, 1000), F(20, 1000), F(22, 1000)) == "FAIL_OSC"      # I06: lower
-    assert rp.classify_joint("NO", F(100, 1000), F(1005, 10000), F(20, 1000), F(21, 1000)) == "FAIL_OSC"  # I08: upper
-    assert rp.classify_joint("NO", F(100, 1000), F(102, 1000), F(20, 1000), F(24, 1000)) == "UNRESOLVED_INTERVAL"
+    assert rp.classify_joint("NO", "LCDM", F(60, 1000), F(70, 1000), F(20, 1000), F(22, 1000)) == "FAIL_OSC"      # I06: lower
+    assert rp.classify_joint("NO", "LCDM", F(100, 1000), F(1005, 10000), F(20, 1000), F(21, 1000)) == "FAIL_OSC"  # I08: upper
+    assert rp.classify_joint("NO", "LCDM", F(100, 1000), F(102, 1000), F(20, 1000), F(24, 1000)) == "UNRESOLVED_INTERVAL"
 
 
 def test_T28_guard_reads_lightest_lo_only_and_equality_passes():
-    assert rp.classify_joint("NO", F(60, 1000), F(61, 1000), F(20, 1000), F(100, 1000)) == "FAIL_OSC"
+    assert rp.classify_joint("NO", "LCDM", F(60, 1000), F(61, 1000), F(20, 1000), F(100, 1000)) == "FAIL_OSC"
     lo, hi = F(225, 10000) + F(3, 10 ** 30), F(225, 10000) + F(4, 10 ** 30)
-    assert rp.classify_joint("NO", F(6, 100), 3 * lo, lo, hi) == "FAIL_OSC"                  # I42: sum_hi = 3 x lo
+    assert rp.classify_joint("NO", "LCDM", F(6, 100), 3 * lo, lo, hi) == "FAIL_OSC"                  # I42: sum_hi = 3 x lo
     with pytest.raises(ValueError, match="3x guard"):
-        rp.classify_joint("NO", F(6, 100), 3 * lo - F(3, 10 ** 30), lo, hi)                  # 3e-30 below the guard
+        rp.classify_joint("NO", "LCDM", F(6, 100), 3 * lo - F(3, 10 ** 30), lo, hi)                  # 3e-30 below the guard
 
 
 def test_T28_equal_bounds_use_the_interval_rule_at_that_mass(gates):
@@ -394,7 +394,90 @@ def test_T28_equal_bounds_use_the_interval_rule_at_that_mass(gates):
     i35 = next(f for f in gate29["interval_fixtures"] if f["id"] == "I35")
     assert rp.joint_outcome(i35) == ("FAIL_OSC", None)
     with pytest.raises(NotImplementedError):   # inside the box at 0.0225: steps (ii) and (iii), a later slice
-        rp.classify_joint("NO", F(1010, 10000), F(1015, 10000), F(225, 10000), F(225, 10000))
+        rp.classify_joint("NO", "LCDM", F(1010, 10000), F(1015, 10000), F(225, 10000), F(225, 10000))
+
+
+# ---------------------------------------------------------------- input checks at every entry point (T6, T16; D63)
+
+def test_T6_a_binary64_number_or_a_bool_raises_TypeError(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    with pytest.raises(TypeError):
+        rp.label(0.1 + 0.001, "NO", None, th)                 # T16: the binary64 value 0.101 raises TypeError
+    with pytest.raises(TypeError):
+        rp.label(F(6, 100), "NO", 0.0225, th)
+    with pytest.raises(TypeError):
+        rp.label(F(6, 100), "NO", True, th)
+    with pytest.raises(TypeError):
+        rp.classify_joint("NO", "LCDM", 0.06, F(7, 100), F(20, 1000), F(22, 1000))
+    with pytest.raises(TypeError):
+        rp.classify_joint("NO", "LCDM", F(6, 100), F(7, 100), True, F(22, 1000))
+    with pytest.raises(TypeError):
+        rp.dec_fraction(0.06)
+    with pytest.raises(TypeError):
+        rp.dec_fraction(True)
+
+
+def test_T6_nan_infinity_negative_and_nondecimal_raise_ValueError(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    for bad, why in ((Decimal("NaN"), "not finite"), (Decimal("Infinity"), "not finite"),
+                     (Decimal("-Infinity"), "not finite"), ("NaN", "not a decimal string"),
+                     ("Infinity", "not a decimal string"), ("1/3", "not a decimal string")):
+        with pytest.raises(ValueError, match=why):
+            rp.label(bad, "NO", None, th)
+    with pytest.raises(ValueError, match="sum is negative"):
+        rp.label(F(-1, 100), "NO", None, th)
+    with pytest.raises(ValueError, match="lightest is negative"):
+        rp.label(F(6, 100), "NO", F(-225, 10000), th)
+    with pytest.raises(ValueError, match="sum_lo is negative"):
+        rp.classify_joint("NO", "LCDM", F(-1, 100), F(102, 1000), F(20, 1000), F(24, 1000))
+    with pytest.raises(ValueError, match="sum_hi is negative"):
+        rp.classify_joint("NO", "LCDM", F(0), F(-1, 100), F(20, 1000), F(24, 1000))
+    with pytest.raises(ValueError, match="lightest_hi is negative"):
+        rp.classify_joint("NO", "LCDM", F(100, 1000), F(102, 1000), F(20, 1000), F(-24, 1000))
+
+
+def test_T6_unknown_ordering_cosmology_or_guard_bound_raise(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    with pytest.raises(ValueError, match="ordering"):
+        rp.label(F(6, 100), "XX", None, th)
+    with pytest.raises(ValueError, match="cosmology"):
+        rp.label(F(6, 100), "NO", None, th, cosmology="BAD")
+    with pytest.raises(ValueError, match="ordering"):
+        rp.classify_joint("XX", "LCDM", F(6, 100), F(7, 100), F(20, 1000), F(22, 1000))
+    with pytest.raises(ValueError, match="cosmology"):
+        rp.classify_joint("NO", "BAD", F(6, 100), F(7, 100), F(20, 1000), F(22, 1000))
+    with pytest.raises(ValueError, match="cosmology"):      # equal bounds: checked before the interval step
+        rp.classify_joint("NO", "BAD", F(1010, 10000), F(1015, 10000), F(225, 10000), F(225, 10000))
+    with pytest.raises(ValueError, match="guard_bound must be one of lo, hi"):
+        rp.classify_joint("NO", "LCDM", F(6, 100), F(7, 100), F(20, 1000), F(22, 1000), guard_bound="typo")
+
+
+def test_T28_the_interval_step_repeats_the_interval_input_checks():
+    with pytest.raises(ValueError, match="sum_lo above sum_hi"):
+        rp.classify_interval_outside("NO", "LCDM", F(8, 100), F(7, 100), F(225, 10000))
+    with pytest.raises(ValueError, match="3x guard on lightest"):
+        rp.classify_interval_outside("NO", "LCDM", F(5, 100), F(5, 100), F(225, 10000))
+    with pytest.raises(ValueError, match="missing lightest bound"):
+        rp.classify_interval_outside("NO", "LCDM", F(1010, 10000), F(1015, 10000), None)
+    with pytest.raises(ValueError, match="cosmology"):
+        rp.classify_interval_outside("NO", "BAD", F(1010, 10000), F(1015, 10000), F(225, 10000))
+    assert rp.classify_interval_outside("NO", "DE", F(6, 100), F(7, 100), F(225, 10000)) == "FAIL_OSC"
+
+
+def test_T28_the_joint_text_names_no_cosmology_label_so_a_DE_joint_keeps_the_joint_labels():
+    assert rp.classify_joint("NO", "DE", F(6, 100), F(7, 100), F(20, 1000), F(22, 1000)) == "FAIL_OSC"
+    assert rp.classify_joint("NO", "DE", F(100, 1000), F(102, 1000), F(20, 1000), F(24, 1000)) == "UNRESOLVED_INTERVAL"
+
+
+def test_T16_decimal_strings_give_the_exact_labels(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    assert rp.label("0.101", "NO", None, th) == "UNRESOLVED_CONTACT"      # T16: the decimal string 0.101, NO, LCDM
+    assert rp.label(Decimal("0.101"), "NO", None, th) == "UNRESOLVED_CONTACT"
+    assert rp.label("0.100", "NO", None, th) == "SURVIVES_OSC_LCDM"
 
 
 # ---------------------------------------------------------------- the printed T34 bound and the readings (D61, D62)

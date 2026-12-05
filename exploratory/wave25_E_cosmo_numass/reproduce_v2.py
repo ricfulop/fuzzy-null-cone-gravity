@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D62).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D63).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -16,6 +16,9 @@ Scope so far:
     joint readings beside them (D58), with the readings named in D62;
   - T28: the joint rule on the twelve joint fixtures and on I38, and the joint guard on lightest_lo
     (I42 is the only joint that the guard on lightest_hi changes, M34) (D60);
+  - input checks at every entry point, before any label (gate step 1; D63): TypeError for a binary64
+    number or a bool; ValueError for a negative, non-finite or non-decimal value, for an unknown ordering,
+    cosmology or guard bound, and for the 3x guard;
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
@@ -68,6 +71,10 @@ CENTRAL_TEXT = ("NO: a 7.49e-5, b 2.513e-3", "IO: c 2.484e-3, a 7.49e-5")
 CONSTANTS = {"a_lo": A_LO, "a_hi": A_HI, "b_lo": B_LO, "b_hi": B_HI, "c_lo": C_LO, "c_hi": C_HI}
 LABEL_IN_TEXT = re.compile(r"\b(SURVIVES_OSC_LCDM|UNRESOLVED_CONVENTION|UNRESOLVED_CONTACT|MARGINAL_OSC|FAIL_OSC)\b")
 PLAIN_NUMBER = re.compile(r"[0-9]+(?:\.[0-9]+)?(?:/[0-9]+)?\Z")
+DECIMAL_STRING = re.compile(r"[0-9]+(?:\.[0-9]+)?\Z")   # gate step 1: digits with an optional fraction part only
+ORDERINGS = ("NO", "IO")
+COSMOLOGIES = ("LCDM", "DE")
+GUARD_BOUNDS = ("lo", "hi")
 
 # name -> (kind, edge id). "drop" removes the reference; "open" makes the edge a FAIL at equality.
 MUTANTS = {
@@ -116,14 +123,47 @@ def strict_load(path, pin):
 
 def dec_fraction(text):
     """Exact value of a number from the gate: a plain decimal or fraction string, or a JSON number
-    that parse_strict has already read as a Decimal (its spelling is exact in Fraction)."""
+    that parse_strict has already read as a Decimal (its spelling is exact in Fraction). Any other type,
+    including a binary64 number or a bool, raises TypeError."""
+    if not isinstance(text, (Decimal, str)):
+        raise TypeError("expected a Decimal or a string, not %s" % type(text).__name__)
     if isinstance(text, Decimal):
         if not text.is_finite():
             raise ValueError("non-finite number in gate")
         return Fraction(text)
-    if not isinstance(text, str) or not PLAIN_NUMBER.match(text):
+    if not PLAIN_NUMBER.match(text):
         raise ValueError("not a plain decimal or fraction string: %r" % (text,))
     return Fraction(text)
+
+
+def checked_input(name, value):
+    """Gate rules.evaluation_order, step 1, for one sum or lightest mass: a Fraction, a Decimal or a decimal
+    string, returned as an exact Fraction. Any other type (a binary64 number, a bool, None) raises TypeError.
+    A NaN, an infinity, a negative value, and a string that is not digits with an optional fraction part
+    (such as 1/3 or 1e-2) raise ValueError."""
+    if isinstance(value, Fraction):
+        q = value
+    elif isinstance(value, Decimal):
+        if not value.is_finite():
+            raise ValueError("%s is not finite" % name)
+        q = Fraction(value)
+    elif isinstance(value, str):
+        if not DECIMAL_STRING.match(value):
+            raise ValueError("%s is not a decimal string: %r" % (name, value))
+        q = Fraction(value)
+    else:
+        raise TypeError("%s must be a Decimal or a decimal string, not %s" % (name, type(value).__name__))
+    if q < 0:
+        raise ValueError("%s is negative" % name)
+    return q
+
+
+def one_of(name, value, allowed):
+    """An ordering, a cosmology or a guard bound must be one of the named strings (gate step 1). Anything else
+    raises ValueError, so an unknown guard bound can never be read as the lightest_hi control."""
+    if value not in allowed:
+        raise ValueError("%s must be one of %s, not %r" % (name, ", ".join(allowed), value))
+    return value
 
 
 def exact_decimal(q):
@@ -273,10 +313,17 @@ def thresholds(gate):
 def label(s, ordering, lightest, th, cosmology="LCDM", closed=True):
     """Gate rules.evaluation_order, steps 1 to 8, for one sum.
 
-    s is a Fraction (a point) or an Edge (a box edge or floor). lightest is a Fraction, or None for a
-    sum-only point. closed=False is the open-edge mutant: a sum equal to a box edge is FAIL_OSC.
-    Raises ValueError when the 3x guard fails (step 1; equality passes).
+    s is a Fraction, a Decimal or a decimal string (a point), or an Edge (a box edge or floor, already exact).
+    lightest is the same kinds of value, or None for a sum-only point. closed=False is the open-edge mutant: a sum
+    equal to a box edge is FAIL_OSC. Step 1 runs first and raises before any label (one_of, checked_input). The 3x
+    guard raises ValueError (equality passes).
     """
+    one_of("ordering", ordering, ORDERINGS)
+    one_of("cosmology", cosmology, COSMOLOGIES)
+    if not isinstance(s, Edge):
+        s = checked_input("sum", s)
+    if lightest is not None:
+        lightest = checked_input("lightest", lightest)
     if lightest is not None and sign_diff(s, 3 * lightest) < 0:
         raise ValueError("3x guard: sum below 3 x lightest")
     if lightest is None:
@@ -621,10 +668,22 @@ def check_pairs(gate28, gate29):
 
 # ---------------------------------------------------------------- T28, the joint rule (D60)
 
-def classify_interval_outside(ordering, sum_lo, sum_hi, lightest):
-    """Step (i) of rules.interval at one lightest mass: FAIL_OSC when the sum interval lies wholly outside the closed
-    box. Steps (ii) and (iii) belong to T17 and T24, which are not in this slice, so an interval that is not wholly
-    outside raises NotImplementedError rather than returning a label that is not yet reproduced."""
+def classify_interval_outside(ordering, cosmology, sum_lo, sum_hi, lightest):
+    """Step (i) of rules.interval at one lightest mass, after the interval's own input checks (step 1, sum_lo above
+    sum_hi, and the 3x guard on sum_hi): FAIL_OSC when the sum interval lies wholly outside the closed box. Steps (ii)
+    and (iii) belong to T17 and T24, which are not in this slice, so an interval that is not wholly outside raises
+    NotImplementedError rather than returning a label that is not yet reproduced."""
+    one_of("ordering", ordering, ORDERINGS)
+    one_of("cosmology", cosmology, COSMOLOGIES)
+    sum_lo = checked_input("sum_lo", sum_lo)
+    sum_hi = checked_input("sum_hi", sum_hi)
+    if lightest is None:
+        raise ValueError("missing lightest bound")
+    lightest = checked_input("lightest", lightest)
+    if sum_lo > sum_hi:
+        raise ValueError("sum_lo above sum_hi")
+    if sum_hi < 3 * lightest:
+        raise ValueError("3x guard on lightest")
     if sign_diff(sum_hi, box_edge(ordering, "min", lightest, "")) < 0:
         return "FAIL_OSC"
     if sign_diff(sum_lo, box_edge(ordering, "max", lightest, "")) > 0:
@@ -632,13 +691,21 @@ def classify_interval_outside(ordering, sum_lo, sum_hi, lightest):
     raise NotImplementedError("interval rule steps (ii) and (iii) are not in this slice")
 
 
-def classify_joint(ordering, sum_lo, sum_hi, lightest_lo, lightest_hi, guard_bound="lo"):
-    """rules.joint (D33, D37, D43, OL15). Raises ValueError before any label for a missing lightest bound,
-    lightest_lo above lightest_hi, sum_lo above sum_hi, or sum_hi below 3 x lightest_lo (equality passes; the guard
-    reads lightest_lo, never lightest_hi; guard_bound="hi" is only the M34 control of T28).
-    Equal bounds are the interval rule at that mass. Otherwise the joint is
+def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi, guard_bound="lo"):
+    """rules.joint (D33, D37, D43, OL15), after the input checks of step 1. Raises ValueError before any label for a
+    missing lightest bound, lightest_lo above lightest_hi, sum_lo above sum_hi, or sum_hi below 3 x lightest_lo
+    (equality passes; the guard reads lightest_lo, never lightest_hi; guard_bound="hi" is only the M34 control of
+    T28). If lightest_lo = lightest_hi the call is the interval rule at that mass (I35). Otherwise the joint is
     FAIL_OSC when sum_hi < S_min(lightest_lo) or sum_lo > S_max(lightest_hi), and UNRESOLVED_INTERVAL when neither
-    holds. A joint never returns a survival or kill label."""
+    holds. The joint text names no cosmology label, so a DE joint keeps these labels: cosmology is checked and not
+    otherwise used. A joint never returns a survival or kill label."""
+    one_of("ordering", ordering, ORDERINGS)
+    one_of("cosmology", cosmology, COSMOLOGIES)
+    one_of("guard_bound", guard_bound, GUARD_BOUNDS)
+    sum_lo = checked_input("sum_lo", sum_lo)
+    sum_hi = checked_input("sum_hi", sum_hi)
+    lightest_lo = None if lightest_lo is None else checked_input("lightest_lo", lightest_lo)
+    lightest_hi = None if lightest_hi is None else checked_input("lightest_hi", lightest_hi)
     if lightest_lo is None or lightest_hi is None:
         raise ValueError("missing lightest bound")
     if lightest_lo > lightest_hi:
@@ -649,7 +716,7 @@ def classify_joint(ordering, sum_lo, sum_hi, lightest_lo, lightest_hi, guard_bou
     if sum_hi < 3 * guard_x:
         raise ValueError("3x guard on lightest_%s" % guard_bound)
     if lightest_lo == lightest_hi:
-        return classify_interval_outside(ordering, sum_lo, sum_hi, lightest_lo)
+        return classify_interval_outside(ordering, cosmology, sum_lo, sum_hi, lightest_lo)
     if sign_diff(sum_hi, box_edge(ordering, "min", lightest_lo, "")) < 0:
         return "FAIL_OSC"
     if sign_diff(sum_lo, box_edge(ordering, "max", lightest_hi, "")) > 0:
@@ -665,14 +732,17 @@ def joint_outcome(fx, guard_bound="lo"):
         lo = None if fx.get("lightest_lo_eV") is None else dec_fraction(fx["lightest_lo_eV"])
         hi = None if fx.get("lightest_hi_eV") is None else dec_fraction(fx["lightest_hi_eV"])
     try:
-        label = classify_joint(fx["ordering"], dec_fraction(fx["sum_lo_eV"]), dec_fraction(fx["sum_hi_eV"]),
-                               lo, hi, guard_bound=guard_bound)
+        label = classify_joint(fx["ordering"], fx["cosmology"], dec_fraction(fx["sum_lo_eV"]),
+                               dec_fraction(fx["sum_hi_eV"]), lo, hi, guard_bound=guard_bound)
     except ValueError as err:
         return RAISE, str(err)
     return label, None
 
 
-T28_EXTRA = ("I38",)   # a single-mass interval that rules.joint names among its raises; equal bounds reach its check
+# rules.joint: "If lightest_lo = lightest_hi the call is classify_interval at that lightest mass (I35)". classify_joint
+# makes that delegation after its own checks, so I35 reaches the interval step. I38 is a single-mass interval that
+# rules.joint names among its raises; it raises before the delegation.
+T28_EXTRA = ("I38",)
 
 
 def check_T28(gate):

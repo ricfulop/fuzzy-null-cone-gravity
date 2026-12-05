@@ -587,3 +587,18 @@ Naming only: no count, verdict or gate change.
 test_e_cosmo_v2.py has 64 tests, three of them new here; test_e_cosmo.py keeps 22. 86 pass under -W error with 0 skipped.
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (86 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, third commit (E-cosmo D63)
+
+Input checks at every entry point. No count, verdict or results change: the results file regenerates byte for byte.
+
+- **Step 1 (T6, T16).** checked_input takes a Fraction, a Decimal or a decimal string and returns an exact Fraction. A binary64 number, a bool or any other type raises TypeError. NaN, an infinity, a negative value, 1/3 and 1e-2 raise ValueError. one_of refuses an unknown ordering, cosmology or guard bound with a ValueError. label, classify_joint and classify_interval_outside run these checks before any label. Edges passed to label are the box's own exact edges and are not re-checked. dec_fraction still reads the gate's fraction strings (18 of them, in its arrays) as written.
+- **Before and after.** Measured with the lane's own functions. label(0.06, NO, lightest 0.0225) raised AttributeError and now raises TypeError. label(-1/100, NO, no lightest) gave FAIL_OSC and now raises ValueError. label with cosmology BAD gave SURVIVES_OSC_LCDM and now raises ValueError. classify_joint with sum_lo -1/100 gave UNRESOLVED_INTERVAL and now raises ValueError. With sum_lo 0.06 it gave FAIL_OSC and now raises TypeError. A bool lightest_lo gave ValueError (True reads as 1) and now raises TypeError. guard_bound "typo" gave FAIL_OSC, the lightest_hi control, and now raises ValueError. label("0.101", NO, no lightest) gives UNRESOLVED_CONTACT, as T16 requires.
+- **Signatures.** classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi) and classify_interval_outside(ordering, cosmology, sum_lo, sum_hi, lightest) follow rules.joint and rules.interval. The joint text names only FAIL_OSC and UNRESOLVED_INTERVAL, so a DE joint keeps those labels. No joint fixture is DE, so no count moves. That is a reading: the joint text gives DE joints no label of their own.
+- **Interval step.** classify_interval_outside repeats the interval's own checks (sum_lo above sum_hi, and the 3x guard on sum_hi), as rules.interval requires.
+- **I35 (calcite #4408).** rules.joint says that if lightest_lo = lightest_hi the call is classify_interval at that mass. classify_joint makes that delegation after its own checks, and the T28 comment now quotes the line. I38 raises before the delegation.
+- **Reading to confirm.** An exponent form such as 1e-2 is refused as a non-decimal string. If the gate meant exponent forms to be valid, this is stricter than the gate. The fixtures write plain decimals, so no count depends on it.
+
+test_e_cosmo_v2.py has 70 tests, six of them new here; test_e_cosmo.py keeps 22. 92 pass under -W error with 0 skipped.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (92 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
