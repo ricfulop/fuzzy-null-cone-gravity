@@ -1055,3 +1055,24 @@ def test_a_non_finite_g2b_record_value_fails_closed(path, value):
     fit = _stored_g2b_fit()
     _set_path(fit, path, value)
     assert gate.judge_g2b(fit, _design()) == "FAIL"
+
+
+def test_g2c_preconditions_are_frozen_inside_the_prior_box():
+    d = _design()
+    spec = d["calibration_targets"]["G2c"]
+    pre = spec["numerical_preconditions"]
+    assert pre["amendment"] == "A08"
+    assert any(a["id"] == "A08" and a["before_calibration_fit"] is True for a in d["amendments"])
+    om_lo, om_hi = d["nuisance"]["omega_m_box"]
+    (w0_lo, w0_hi), (wa_lo, wa_hi) = d["model"]["prior_box"]["w0"], d["model"]["prior_box"]["wa"]
+    lcdm_w0, lcdm_wa = -1.0, 0.0
+    assert w0_lo < lcdm_w0 < w0_hi and wa_lo < lcdm_wa < wa_hi, "LCDM must lie inside the prior box"
+    assert lcdm_w0 + lcdm_wa < 0.0
+    assert len(pre["nelder_mead_starts"]) == 4
+    for om, p, w0, wa in pre["nelder_mead_starts"]:
+        assert om_lo < om < om_hi and p > 0.0
+        assert w0_lo < w0 < w0_hi and wa_lo < wa < wa_hi and w0 + wa < 0.0
+    assert len(pre["nelder_mead_simplex_steps"]) == 4 and all(step > 0.0 for step in pre["nelder_mead_simplex_steps"])
+    assert len(pre["hessian_steps"]) == 4 and all(step > 0.0 for step in pre["hessian_steps"])
+    assert pre["starts_chi2_agreement_abs"] > 0.0
+    assert spec["sigma_window"] == FROZEN["sigma_window"]
