@@ -1932,7 +1932,73 @@ def test_literature_table_and_isocurvature_evidence_are_not_mode_ledgers() -> No
             "claim": "Planck axion isocurvature power spectrum bound is satisfied.",
         }
     )
+    isocurvature["evidence"].append(
+        {
+            "kind": "primary_literature",
+            "identifier": "planck_axion_isocurvature_mode_bound",
+            "locator": "paper/isocurvature-table-4",
+            "claim": "Planck constrains the axion isocurvature mode contribution to the primordial power spectrum.",
+        }
+    )
+    short_range = next(
+        corridor
+        for corridor in document["corridors"]
+        if corridor["corridor_id"] == "short_range_gravity"
+    )
+    short_range["evidence"].extend(
+        [
+            {
+                "kind": "primary_literature",
+                "identifier": "axion_likelihood_ledger",
+                "locator": "paper/likelihood-appendix",
+                "claim": "The axion likelihood ledger summarizes the fit.",
+            },
+            {
+                "kind": "primary_literature",
+                "identifier": "literature_axion_mode_count",
+                "locator": "paper/table-3",
+                "claim": "The likelihood fits 73 axion modes; see Table 3.",
+            },
+        ]
+    )
     validate_document(document)
+
+
+@pytest.mark.parametrize(
+    ("identifier", "claim"),
+    [
+        (
+            "candidate_mode_survival_summary",
+            "All 73 axion modes survive day 0; see Table 3.",
+        ),
+        (
+            "candidate_mode_survival_summary",
+            "Table 3 lists seventy-three axion modes, all surviving day 0.",
+        ),
+        ("axion_modes_73", "Candidate spectrum table attached."),
+    ],
+    ids=["numeric-count", "spelled-count", "candidate-artifact-id"],
+)
+def test_outside_corridor_candidate_axion_survival_claim_is_rejected(
+    identifier: str, claim: str
+) -> None:
+    document = synthetic_candidate()
+    short_range = next(
+        corridor
+        for corridor in document["corridors"]
+        if corridor["corridor_id"] == "short_range_gravity"
+    )
+    short_range["evidence"].append(
+        {
+            "kind": "peer_artifact",
+            "identifier": identifier,
+            "locator": "candidate/mode-summary.json",
+            "claim": claim,
+            "sha256": "a" * 64,
+        }
+    )
+    with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
+        validate_document(document)
 
 
 def test_axiverse_corridor_ledger_evidence_caps_compatible_status() -> None:
@@ -2011,6 +2077,23 @@ def test_spectrum_note_still_scans_nested_mode_payloads() -> None:
         "payload": {"m_a_eV": "6.5e-13", "f_pert_GeV": "1e16"},
     }
     _rebind_axiverse_parameter_digest(document)
+    with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
+        validate_document(document)
+
+
+@pytest.mark.parametrize(
+    "note",
+    [
+        {"status": "b8b_73mode_bhsr_ledger.json"},
+        {"status": "single_scalar", "locator": "b8b_73mode_bhsr_ledger.json"},
+    ],
+    ids=["ledger-in-status", "ledger-locator-next-to-status"],
+)
+def test_spectrum_note_status_cannot_hide_a_ledger_reference(note: dict[str, str]) -> None:
+    document = synthetic_candidate()
+    parameters = document["candidate"]["parameters"]
+    parameters["axiverse_spectrum_note"] = note
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(parameters)
     with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
         validate_document(document)
 

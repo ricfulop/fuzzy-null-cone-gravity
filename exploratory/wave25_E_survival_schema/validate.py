@@ -818,7 +818,8 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
                 note_status_only = (
                     bool(key_tokens.intersection({"note", "notes"}))
                     and isinstance(child, dict)
-                    and set(child).issubset({"status"})
+                    and set(child) == {"status"}
+                    and child.get("status") == "single_scalar"
                 )
                 attached_ledger_key = bool(context_tokens.intersection(system_tokens)) and (
                     bool(key_tokens.intersection(ledger_tokens)) or key_tokens in ({"axion"}, {"axions"})
@@ -870,29 +871,45 @@ def _corridor_evidence_references_unreplayed_bhsr_ledger(corridor: dict[str, Any
         ).lower()
         tokens = set(re.findall(r"[a-z]+", text))
         is_axiverse_corridor = corridor.get("corridor_id") == "axiverse_fa_and_superradiance"
-        has_axion_context = is_axiverse_corridor or bool(
-            tokens.intersection({"bhsr", "axiverse", "axion", "axions", "superradiance"})
-        )
+        has_bhsr_context = bool(tokens.intersection({"bhsr", "superradiance"}))
+        has_axion_context = bool(tokens.intersection({"axion", "axions"}))
         has_ledger = bool(tokens.intersection({"ledger", "ledgers"}))
+        number_words = (
+            r"(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)"
+            r"(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?"
+        )
         has_candidate_count = bool(
             re.search(
-                r"(?:^|[^a-z])\d{2,}\s*(?:[-_ ]?)(?:mode|modes|field|fields)(?:$|[^a-z])",
+                rf"(?:^|[^a-z])(?:\d{{2,}}|{number_words})\s*(?:[-_ ]?)"
+                rf"(?:axions?\s*[-_ ]?)?(?:mode|modes|field|fields)(?:$|[^a-z])",
                 text,
             )
         )
         normalized_identifier = str(record.get("identifier", "")).lower()
-        has_candidate_table_id = bool(
+        has_candidate_artifact_id = bool(
             re.search(
-                r"(?:bhsr|axiverse|superradiance)[_-]"
-                r"(?:mode|modes|spectrum|spectra|ledger|table)[_-]\d{2,}(?:\D|$)",
+                r"(?:bhsr|axiverse|superradiance|axion|axions)[_-]"
+                r"(?:mode|modes|spectrum|spectra|ledger|table|catalog|dataset)[_-]\d{2,}(?:\D|$)",
                 normalized_identifier,
             )
+        )
+        is_peer_artifact = record.get("kind") == "peer_artifact"
+        candidate_artifact_signal = is_peer_artifact and has_candidate_artifact_id
+        candidate_verdict_tokens = {
+            "survive", "survives", "surviving", "survived", "exclude", "excludes",
+            "excluded", "exclusion", "compatible", "incompatible", "accepted", "rejected",
+        }
+        candidate_axion_verdict = (
+            is_peer_artifact
+            and has_axion_context
+            and has_candidate_count
+            and bool(tokens.intersection(candidate_verdict_tokens))
         )
         has_multimode_signal = (
             "unreplayed" in tokens
             or "modes" in tokens
             or has_candidate_count
-            or has_candidate_table_id
+            or candidate_artifact_signal
         )
         has_artifact_shape = has_ledger or (
             has_multimode_signal
@@ -902,7 +919,13 @@ def _corridor_evidence_references_unreplayed_bhsr_ledger(corridor: dict[str, Any
                 )
             )
         )
-        if has_axion_context and has_artifact_shape:
+        evidence_context = (
+            is_axiverse_corridor
+            or has_bhsr_context
+            or candidate_axion_verdict
+            or candidate_artifact_signal
+        )
+        if evidence_context and has_artifact_shape:
             return True
     return False
 
