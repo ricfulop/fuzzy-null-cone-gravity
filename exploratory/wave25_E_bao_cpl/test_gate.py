@@ -53,6 +53,7 @@ TOP_LEVEL_FILES = {
     "report.md",
     "gate_status.json",
     "bao_model.py",
+    "region_edges.py",
     "calibrate_g2.py",
     "calibration_status.json",
     "calibrate_g2b.py",
