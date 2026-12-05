@@ -164,13 +164,13 @@ Both publication figures pass live `pdffonts` verification with **100% Arial-onl
 - `figures/fig1_wgc_g2_f2_plane_and_ibeta2_erratum.{png,pdf}` — (A) Certified all-spin `f_3`-free WGC exclusion polygon in `(g_2, f_2)` vs Wave 25 Ex1 and SM; (B) Erratum 1 printed `1/(2(1-y)^2)` double pole vs sign-corrected finite polynomials.
 - `figures/fig2_matrix_psd_rn_wgc_and_lin_beta.{png,pdf}` — (A) Certified 2x2 matrix PSD & live off-diagonal mutation control on `lin_beta_matrix` (`l = 4`, `det_ub <= -0.152 < 0` with diagonals unchanged); (B) Certified IR ceilings across all 3 `A5` shared scales (`>= 7.8x` above `A5` binding caps).
 
-### Offline Reproduction Commands
+### Offline Reproduction Commands & Verifier Scope
 
 ```bash
-# Fast pure-stdlib verification of all E1..E5 results, exact Fraction replay, Lean SHA, fonts & handoff:
-PYTHONDONTWRITEBYTECODE=1 python3 -B exploratory/wave25_A1c_wgc_matrix_cert/reproduce.py --check
+# Fast pure-stdlib verification (works under both python3 -B and isolated python3 -I -B):
+PYTHONDONTWRITEBYTECODE=1 python3 -I -B exploratory/wave25_A1c_wgc_matrix_cert/reproduce.py --check
 
-# Full pytest gate + adversarial replay + 100% every-scalar-leaf handoff tamper suite:
+# Full pytest gate + coherent-dyadic + bool->int coercion + 100% every-scalar-leaf handoff tamper suite:
 PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider -W error -v \
   exploratory/wave25_A1c_wgc_matrix_cert/test_gate.py \
   exploratory/wave25_A1c_wgc_matrix_cert/test_a1c_cert.py
@@ -179,3 +179,8 @@ PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider -W error -v \
 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 nice -n 19 python3 -B \
   exploratory/wave25_A1c_wgc_matrix_cert/reproduce.py --run-all
 ```
+
+**Verifier Scope & Custody Notes (Cross-Family Audit Clarifications):**
+- Zero hardcoded user paths hold across **all non-frozen lane files**; the frozen Task-0 `design_gate.json:7` (`be4383af`, byte-immutable) retains its original `scratch_mirror_dir` metadata path.
+- `reproduce.py --check` enforces strict JSON-typed deep equality (`bool` vs `int` preserved), exact pure-`Fraction` replay of all 6 functionals' moments/floors, in-domain `T4` & Band-2 endpoint ceilings on `r_low_min_*_lb` and `t3_min_*_lb`, E2-derived IR `delta_const` & `2*atan(1/3)` `nu_all_x` bounds, and Machin-`pi` 3-roster SM replay. Independent interval-floor recomputation of `R_low`/`T2`/`T3` requires running `certify_wgc_matrix_allspin.py` (`~616s` Arb), and standalone `.git`-less mirrors treat `git_provenance` as recorded metadata; downstream intake must therefore pin the frozen `wave25_handoff.json` and `results/e2_wgc_matrix_allspin.json` SHA-256 digests alongside the signed-off commit.
+

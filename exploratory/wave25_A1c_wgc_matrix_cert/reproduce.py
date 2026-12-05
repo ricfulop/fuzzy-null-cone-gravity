@@ -33,9 +33,12 @@ from fractions import Fraction as Q
 from pathlib import Path
 from typing import Any
 
+LANE = Path(__file__).resolve().parent
+if str(LANE) not in sys.path:
+    sys.path.insert(0, str(LANE))
+
 import verdict as V
 
-LANE = Path(__file__).resolve().parent
 INPUTS = LANE / "inputs"
 RESULTS = LANE / "results"
 HANDOFF = LANE / "wave25_handoff.json"
@@ -59,6 +62,21 @@ def _fail(msg: str) -> None:
 def _req(cond: bool, msg: str) -> None:
     if not cond:
         _fail(msg)
+
+
+def _strict_json_equal(a: Any, b: Any) -> bool:
+    """Recursive JSON equality preserving exact Python scalar types (rejects True == 1 / False == 0)."""
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        if a.keys() != b.keys():
+            return False
+        return all(_strict_json_equal(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        if len(a) != len(b):
+            return False
+        return all(_strict_json_equal(x, y) for x, y in zip(a, b))
+    return bool(a == b)
 
 
 def _dyadic_to_q(d: Any, direction: str) -> Q:
@@ -386,9 +404,53 @@ def _verify_e2_replay(e2: dict[str, Any], gate: dict[str, Any]) -> None:
         # T3 Band 2 relative error strictly < 0.85
         eps_b2 = _dyadic_to_q(b["t3_band2_eps_max_ub"], "upper")
         _req(Q(0) <= eps_b2 < Q(85, 100), f"E2 {bname} band2_eps_max_ub out of range: {eps_b2}")
-        _req(type(b["t3_b_tail"]) is int and b["t3_b_tail"] >= 50, f"E2 {bname} t3_b_tail invalid")
+        b_tail_i = b["t3_b_tail"]
+        _req(type(b_tail_i) is int and b_tail_i >= 50, f"E2 {bname} t3_b_tail invalid")
         _req(len(b["t4_spots"]) == b["t4_spot_check_count"], f"E2 {bname} t4_spots len mismatch")
         _req(all(type(sp["pass"]) is bool and sp["pass"] is True for sp in b["t4_spots"]), f"E2 {bname} T4 spot fail")
+
+        # Cross-check exported R_low and T3 Band-1 lower bounds against BOTH in-domain T4 spot values
+        # AND exact asymptotic Band-2 endpoint ceilings at b = b_tail (closes @voxel #10065 & @calcite #10066!):
+        rlow_sc = _dyadic_to_q(b["r_low_min_scalar_lb"], "lower")
+        t3_sc = _dyadic_to_q(b["t3_min_scalar_lb"], "lower")
+        b_tail_q = Q(b_tail_i)
+        t3_sc_asymp_ub = (Q(1) + eps_b2) * a_floor / (b_tail_q ** 3)
+        _req(t3_sc <= t3_sc_asymp_ub,
+             f"E2 {bname} t3_min_scalar_lb exceeds Band-2 endpoint ceiling at b_tail={b_tail_i}")
+        if bspec["matrix_psd_required"]:
+            rlow_det = _dyadic_to_q(b["r_low_min_det_lb"], "lower")
+            t3_det = _dyadic_to_q(b["t3_min_det_lb"], "lower")
+            t3_det_asymp_ub = ((Q(1) + eps_b2) ** 2) * a11p * a22 / (b_tail_q ** 6)
+            _req(t3_det <= t3_det_asymp_ub,
+                 f"E2 {bname} t3_min_det_lb exceeds Band-2 endpoint det ceiling at b_tail={b_tail_i}")
+
+        l_cut_i = e2["l_cut"]
+        x0_q = Q(e2["x0_rational"])
+        for sp in b["t4_spots"]:
+            sp_l = sp["l"]
+            sp_x = Q(sp["x"])
+            if sp["sector"] == "V^o":
+                sp_sc_vals = [Q(sp["val"])]
+            else:
+                v1m_eff = Q(sp["V1m"]) / sp_x if bspec["exact_duality_boundary_l0_vm0"] else Q(sp["V1m"])
+                sp_sc_vals = [Q(sp["V1p"]), v1m_eff, Q(sp["V2p"])]
+            sp_min_sc = min(sp_sc_vals)
+            if 2 <= sp_l <= l_cut_i:
+                _req(rlow_sc <= sp_min_sc,
+                     f"E2 {bname} r_low_min_scalar_lb exceeds in-domain T4 spot (l={sp_l}, x={sp['x']})")
+                if bspec["matrix_psd_required"] and "det" in sp:
+                    _req(rlow_det <= Q(sp["det"]),
+                         f"E2 {bname} r_low_min_det_lb exceeds in-domain T4 spot (l={sp_l}, x={sp['x']})")
+            elif sp_l > l_cut_i and sp_x <= x0_q:
+                # Safe upper bound on b = 2*(l+1/2)*asin(sqrt(x)): since asin(t) <= t*(1+t^2) for t <= 1/2,
+                # b^2 <= 4*(l+1/2)^2 * x * (1+x)^2. Check if spot lies strictly inside T3 Band 1 (b <= b_tail).
+                b_sq_ub = Q(4) * ((Q(sp_l) + Q(1, 2)) ** 2) * sp_x * ((Q(1) + sp_x) ** 2)
+                if b_sq_ub <= b_tail_q * b_tail_q:
+                    _req(t3_sc <= sp_min_sc,
+                         f"E2 {bname} t3_min_scalar_lb exceeds in-domain T3 Band-1 T4 spot (l={sp_l}, x={sp['x']})")
+                    if bspec["matrix_psd_required"] and "det" in sp:
+                        _req(t3_det <= Q(sp["det"]),
+                             f"E2 {bname} t3_min_det_lb exceeds in-domain T3 Band-1 T4 spot (l={sp_l}, x={sp['x']})")
 
     # Live mutation control positive-diagonal witness check
     mc = e2["matrix_det_mutation_control"]
@@ -620,6 +682,11 @@ def build_handoff(
         e2 = V.load_strict_json(RESULTS / "e2_wgc_matrix_allspin.json")
         e3 = V.load_strict_json(RESULTS / "e3_sm_rn_wgc_and_ir.json")
         e4 = V.load_strict_json(RESULTS / "lean_status.json")
+        _verify_decisions_tsv()
+        _verify_e1_replay(e1, gate)
+        _verify_e2_replay(e2, gate)
+        _verify_e3_replay(e3, e2, gate)
+        _verify_e4_replay(e4, gate)
         _verify_e5_figures_and_fonts(gate)
         hygiene_ok, hygiene_hits = _scan_hygiene()
         _req(hygiene_ok, f"Hygiene violations: {hygiene_hits}")
@@ -802,9 +869,13 @@ def verify_handoff_file(
         "e5_summary",
         "artifact_sha256",
     ):
-        _req(handoff.get(key) == expected_handoff[key], f"Handoff field {key!r} drifted from verified source artifacts")
+        _req(_strict_json_equal(handoff.get(key), expected_handoff[key]),
+             f"Handoff field {key!r} drifted (value or JSON type) from verified source artifacts")
 
-    # Verify git_provenance block shape & cleanliness (allowing standalone mirror replay without .git!)
+    # Verify git_provenance block shape & cleanliness:
+    #   - Inside a git worktree: require head to be a valid real ancestor commit of HEAD.
+    #   - Inside a standalone .git-less mirror: git_provenance is recorded metadata only
+    #     (downstream intake MUST bind the frozen handoff & E2 SHA-256 digests alongside the commit).
     gp = handoff.get("git_provenance")
     _req(isinstance(gp, dict) and type(gp.get("clean")) is bool and gp["clean"] is True,
          "Handoff git_provenance not clean")
@@ -813,6 +884,13 @@ def verify_handoff_file(
     if gp.get("mode") == "git_worktree":
         _req(type(gp.get("head")) is str and bool(re.fullmatch(r"[0-9a-f]{40}", gp["head"])),
              "Handoff git_provenance head invalid")
+        _req(gp["head"] != "0" * 40, "Handoff git_provenance head cannot be all-zero")
+        if expected_handoff.get("git_provenance", {}).get("mode") == "git_worktree":
+            r_h = subprocess.run(
+                ["git", "-C", str(LANE), "merge-base", "--is-ancestor", gp["head"], "HEAD"],
+                capture_output=True, text=True, check=False,
+            )
+            _req(r_h.returncode == 0, f"Handoff git_provenance head {gp['head']} is not an ancestor of HEAD")
         _req(gp.get("required_ancestor") == gate["parent_baseline"]["required_ancestor"],
              "Handoff required_ancestor mismatch")
         _req(type(gp.get("required_ancestor_ok")) is bool and gp["required_ancestor_ok"] is True,
@@ -820,7 +898,8 @@ def verify_handoff_file(
         _req(type(gp.get("quarantine_clean")) is bool and gp["quarantine_clean"] is True,
              "Handoff quarantine_clean not True")
         for qsha in gate["parent_baseline"]["quarantined_commits_must_not_be_ancestors"]:
-            _req(gp.get("quarantined_rc", {}).get(qsha) == 1, f"Quarantined commit {qsha} rc != 1")
+            rc_v = gp.get("quarantined_rc", {}).get(qsha)
+            _req(type(rc_v) is int and rc_v == 1, f"Quarantined commit {qsha} rc != native int 1")
 
     return handoff
 

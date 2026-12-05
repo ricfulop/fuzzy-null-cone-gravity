@@ -187,6 +187,21 @@ def test_100pct_every_scalar_leaf_tamper_on_handoff_caught(tmp_path: Path) -> No
             uncaught.append(path)
         except Exception:
             pass
+    # Also sweep EVERY bool leaf with same-value int coercion (True -> 1, False -> 0, @pumice #10062)!
+    bool_uncaught: list[tuple[Any, ...]] = []
+    for path in checked:
+        old = _get_path(base, path)
+        if type(old) is not bool:
+            continue
+        mut = copy.deepcopy(base)
+        _set_path(mut, path, int(old))
+        tmp_h.write_text(json.dumps(mut), encoding="utf-8")
+        try:
+            R.verify_handoff_file(tmp_h, expected, GATE)
+            bool_uncaught.append(path)
+        except Exception:
+            pass
+    assert not bool_uncaught, f"Uncaught bool->int coercion leaves: {bool_uncaught}"
     assert not uncaught, f"Uncaught handoff leaf tampers: {uncaught}"
 
 
@@ -287,17 +302,30 @@ def test_live_adversarial_replay_tamper_controls(tmp_path: Path) -> None:
     with pytest.raises(RuntimeError, match="g2 exact rational replay mismatch"):
         R._verify_e3_replay(m_e3f, e2, GATE)
 
+    # Control 13 (@voxel #10065 probe: lin_beta_matrix.r_low_min_det_lb = 10^6 contradicts R_low T4 spot!):
+    m_e2d = copy.deepcopy(e2)
+    m_e2d["benchmarks"]["lin_beta_matrix"]["r_low_min_det_lb"] = {"man": "1000000", "exp": 0, "float_outward": 1000000.0}
+    with pytest.raises(RuntimeError, match="r_low_min_det_lb exceeds in-domain T4 spot"):
+        R._verify_e2_replay(m_e2d, GATE)
+
+    # Control 14 (@calcite #10066 probe: lin_beta_matrix.t3_min_det_lb = 2^100 contradicts T3 Band-2 & T4!):
+    m_e2e = copy.deepcopy(e2)
+    m_e2e["benchmarks"]["lin_beta_matrix"]["t3_min_det_lb"] = {"man": "1", "exp": 100, "float_outward": float(2 ** 100)}
+    with pytest.raises(RuntimeError, match="t3_min_det_lb exceeds"):
+        R._verify_e2_replay(m_e2e, GATE)
+
 
 def test_lean_verify_portable_binary_and_version_guards(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Verify lean_verify.py has zero hardcoded user paths and fails closed on missing or wrong Lean version."""
+    """Verify lean_verify.py has zero hardcoded user paths and fails closed on missing or wrong/suffixed Lean version."""
     import lean_verify as LV
 
     monkeypatch.setenv("LEAN_BIN", str(tmp_path / "nonexistent_lean"))
     with pytest.raises(FileNotFoundError):
         LV.resolve_lean_bin()
 
-    fake_lean = tmp_path / "fake_lean"
-    fake_lean.write_text("#!/bin/sh\necho 'Lean (version 4.99.0, fake)'\n", encoding="utf-8")
-    fake_lean.chmod(0o755)
-    with pytest.raises(RuntimeError, match="Lean version mismatch"):
-        LV.probe_lean_version(fake_lean, required_version="4.36.0")
+    for bad_ver in ("4.99.0", "4.36.0-rc1", "4.36.0.1"):
+        fake_lean = tmp_path / f"fake_lean_{bad_ver}"
+        fake_lean.write_text(f"#!/bin/sh\necho 'Lean (version {bad_ver}, fake)'\n", encoding="utf-8")
+        fake_lean.chmod(0o755)
+        with pytest.raises(RuntimeError, match="Lean version mismatch"):
+            LV.probe_lean_version(fake_lean, required_version="4.36.0")

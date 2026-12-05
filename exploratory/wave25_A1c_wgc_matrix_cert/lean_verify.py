@@ -16,14 +16,18 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
 from typing import Any
 
+LANE = Path(__file__).resolve().parent
+if str(LANE) not in sys.path:
+    sys.path.insert(0, str(LANE))
+
 import verdict as V
 
-LANE = Path(__file__).resolve().parent
 RESULTS = LANE / "results"
 RESULTS.mkdir(parents=True, exist_ok=True)
 LEAN_FILE = LANE / "lean" / "AuditA1cWgcMatrix.lean"
@@ -57,7 +61,7 @@ def probe_lean_version(lean_bin: Path, required_version: str = "4.36.0") -> tupl
         check=True,
     )
     lean_version_full = ver_proc.stdout.strip()
-    m_ver = re.search(r"version\s+([0-9]+\.[0-9]+\.[0-9]+)", lean_version_full)
+    m_ver = re.search(r"version\s+([^\s,]+)", lean_version_full)
     if not m_ver:
         raise RuntimeError(f"Cannot parse Lean semver from: {lean_version_full!r}")
     lean_semver = m_ver.group(1)
