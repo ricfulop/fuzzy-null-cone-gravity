@@ -236,3 +236,42 @@ Round-1 text stays as provenance. Corrected text, for swift-calcite's re-score (
 | `design_gate_v2_4.json` | new (this commit) | `cde5e9fe1f872d985a31f7607bf09540b3f2933663a80542bedfe50274b6b5ab` |
 | `decisions.tsv` | D36 to D44 appended | not pinned |
 | `report.md` | v2.4 section appended | not pinned |
+
+## v2.5 amendment: I19 defined (design_gate_v2_5.json)
+
+Status: FROZEN_BEFORE_V2_5_CODE. Gate sha256 cedecc7b643819f6ca6b5532f2ba7a784120fc00d5a5a651ff1c97af01593c32 (84998 bytes). The v2.4 gate (sha256 cde5e9fe1f872d985a31f7607bf09540b3f2933663a80542bedfe50274b6b5ab) stays pinned and unedited. v2.5 is v2.4 plus fixture I19 (D45), mutant M33, a closed OL17, and one text correction. All 95 v2.4 expectations hold under the exact reference, and I19 gives UNRESOLVED_INTERVAL.
+
+### I19: fixed lightest mass, NO, LCDM
+
+Sum interval [0.060, 0.1009] eV at lightest mass 0.0225 eV. Proposed by lattice (board 1827); the exact figures are calcite's (board 1934).
+
+- Exact straddle of the box lower edge: sum_lo = 0.060 < S_min(0.0225) = 0.100869142089663309873046298620... < sum_hi = 0.1009 < S_max(0.0225) = 0.102258947372142601939954423478...
+- Feasible sliver: 0.075447 percent of the sum width (board 1934 figure reproduced).
+- Subregions (D38, T24): [0.060, S_min) is FAIL_OSC; [S_min, 0.1009] is SURVIVES_OSC_LCDM. Headline UNRESOLVED_INTERVAL; no endpoint is clipped.
+- The only endpoint in the 3x guard is sum_hi = 0.1009, which is at least 0.0675, so the fixture is valid.
+- AMD-07 (e8927e35), read-only: SURVIVES_OSC_LCDM. The copy clips the straddled interval to the box and classifies the clipped interval. Mutant M33 reproduces that label, and it changes I11, I12 and I19 at freeze.
+
+### Changes from v2.4
+
+- I19 added (D45). OL17 closed: I19 is no longer reserved.
+- M33 added (clipping of a straddled fixed-lightest interval; D38, D45). Changed at freeze: I11, I12, I19.
+- M29 now also changes I19: the lower endpoint 0.060 is below 3x, and the guard reads sum_hi only (lattice board 1827).
+- rules.interval: the typo "I27,I30" is corrected to "I27, I30", and I19 is listed among the straddle examples. Text only.
+- tests_planned: T24 lists I19 among the straddles; T27 covers M25 to M29 and M31 to M33.
+- The builder confirmed that every other v2.4 block (rows, box fixtures, interval fixtures, thresholds, dispositions, sources, flags, e_schema_status_map, compute, the v2.4 decision list) is unchanged.
+
+### Requested of the classifier owner (not changed in this lane)
+
+- For I19 the classifier returns UNRESOLVED_INTERVAL as the headline, reports the two subregion verdicts, and does not clip (D38, M33).
+
+### Open items
+
+- The reproduce, test and handoff files for the frozen gate are not yet written. They will target design_gate_v2_5.json; the v2.4 files are not yet written either.
+
+### Files
+
+| File | Change | sha256 |
+|---|---|---|
+| `design_gate_v2_5.json` | new (this commit) | `cedecc7b643819f6ca6b5532f2ba7a784120fc00d5a5a651ff1c97af01593c32` |
+| `decisions.tsv` | D45 appended | not pinned |
+| `report.md` | v2.5 section appended | not pinned |
