@@ -1,0 +1,35 @@
+{
+  "schema_version": "wave25_B9_design_gate_amendment_01_v1",
+  "amendment_id": "AMEND01",
+  "lane_id": "wave25_B9_ks74_r69_nonambient_whitney",
+  "frozen_task0_commit": "115b043f",
+  "frozen_task0_sha256": {
+    "design_gate.json": "bcece8d03dd0efe343cc66ad5388abda9b3a9248b7a3c19c0cc885cb3b5317e0",
+    "verdict.py": "fc34b5128481514bbefdbfe7f730a4006706c0d6d112d81519a3115eae8f90f2",
+    "test_gate.py": "f463d0837d1d9fe1ad4f7331788eb16fa866e4c12e418b752aba85a12e877069"
+  },
+  "verdict_guarded_sha256": "5c709369c2a80149aa5675001ef4978e6baa7ab1ad7c50a415ec00a24ce2b56c",
+  "w2_re_tau_clarification": {
+    "reason": "Frozen design_gate.json (115b043f) recorded w2_re_tau_exact='1/2', which is the exact half-period phase shift (s2 - s1)*Re(tau) = 1/2. Keeping frozen Task-0 immutable, Amendment 01 explicitly pins both s1=1/8, s2=7/40 (delta_s=1/20), actual 2-shell Re(tau)=10, 5-shell Re(tau)=10.000162952227065, and their product (s2 - s1)*Re(tau)_2shell = 1/2.",
+    "s1_exact": "1/8",
+    "s2_exact": "7/40",
+    "delta_s_exact": "1/20",
+    "two_shell_re_tau_exact": "10",
+    "phase_shift_exact": "1/2",
+    "five_shell_tau_re": 10.000162952227065,
+    "covariant_DW_tau_re": 10.000189778643923
+  },
+  "strengthened_nonambient_gluing_checks": {
+    "require_isotropic_elements_count": 2,
+    "require_unique_nontrivial_isotropic_half_f_i10": true,
+    "require_g_k3_det": -1,
+    "require_g_k3_all_even": true,
+    "require_abs_det_h22": "1/80",
+    "require_four_orthogonal_norm_minus2_gram": [
+      [-2, 0, 0, 0],
+      [0, -2, 0, 0],
+      [0, 0, -2, 0],
+      [0, 0, 0, -2]
+    ]
+  }
+}

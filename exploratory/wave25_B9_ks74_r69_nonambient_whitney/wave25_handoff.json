@@ -1,0 +1,186 @@
+{
+  "amendment_id": "AMEND01",
+  "artifact_sha256": {
+    "design_gate.json": "bcece8d03dd0efe343cc66ad5388abda9b3a9248b7a3c19c0cc885cb3b5317e0",
+    "design_gate_amendment_01.json": "03e2c4d1ce42f073e1353999558490785af6db9ce93f298dfdbcb1541fc069e8",
+    "figures/b9_r69_nonambient_whitney_overview.pdf": "552a72c78842e0345e7fce5b8a2d1aa8041432b5d240a8bc59842682a7f89c59",
+    "figures/b9_r69_nonambient_whitney_overview.png": "0238802511214bd27f6620e2aba4c21236ab46f5f8ba9a5fb51415b52cb98b69",
+    "lean/B9R69Cert.lean": "087559b684728cb40fba50d04db4c60766b1efd12b10cd3e8426fdfb774b806e",
+    "results/w1_whitney_cox_ring.json": "5db6987e1174b45e16731c81a9e7ee0db1fee7af2cb98af4d9cb03822f2ff996",
+    "results/w2_nikulin_k3_gluing.json": "2e949ff4c293b75963f4cdb4e9bf88ff2f9703e051bdadf67b835d7d58e35618",
+    "results/w3_gauge_instanton_tadpole.json": "e92770469b878dca8ace77fee163ae538628e0fefba881832599b81ac09110fc",
+    "results/w4_cross_geometry_controls.json": "1ef2b6ab162f3ec1c644d11e22281fef5e211c726fde1755072f7a6975e74b86",
+    "results/w5_lean_status.json": "e7f4bb7d58e82f0881ee664aa5ae9ae35320a6ab42f275637157c2907ba03bc5",
+    "results/w5_zero_import_crosscheck.json": "9562899845763f5d06bae654f5036935daa15325fff5a9a8c705bce1abe8099b",
+    "test_gate.py": "f463d0837d1d9fe1ad4f7331788eb16fa866e4c12e418b752aba85a12e877069",
+    "verdict.py": "fc34b5128481514bbefdbfe7f730a4006706c0d6d112d81519a3115eae8f90f2",
+    "verdict_guarded.py": "5c709369c2a80149aa5675001ef4978e6baa7ab1ad7c50a415ec00a24ce2b56c"
+  },
+  "frozen_task0_commit": "115b043f",
+  "lane_id": "wave25_B9_ks74_r69_nonambient_whitney",
+  "link4_readiness_note": "Conditional Link 3 escape: R69 D_96 Whitney recombination is provably forced-factorized (dQ_D3=0), while non-ambient Noether-Lefschetz flux in L_perp = <+8> + <+10> + E8(-1) constructively restores 73/73 neutral rank with 0 chiral modes on all 58 rigid E3s, exact D-flatness on the entire 74D Kahler cone, and Q_flux = 4 leaving +27/2 (+13.5) Case I headroom on KS_74_4_28 w[2]. Link 3 full pass remains FALSE pending 5-parameter CY3+D7 Hodge-locus realization, hidden U(1) / non-abelian bundle completion, and 73-modulus non-uniform Kahler stabilization (m* = 107/39).",
+  "owner": "@cobalt",
+  "parent_origin_main": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "schema_version": "wave25_B9_handoff_v1",
+  "summary": {
+    "W1_whitney_cox_ring": {
+      "c2_dot_d96": 32,
+      "chi_d96": 28,
+      "d96_cube": -4,
+      "delta_q_d3_whitney_quotient": "0",
+      "r69_d96_h0_counts": {
+        "1": 2,
+        "2": 3,
+        "4": 5,
+        "6": 7,
+        "8": 9
+      },
+      "r69_whitney_mode": "FORCED_FACTORIZED",
+      "status": "COMPLETED",
+      "v_over_u_orientifold_parity": -1.0,
+      "whitney_e3_clean": false,
+      "whitney_fw_clean": false,
+      "whitney_min_flux_d3_quotient": "0"
+    },
+    "W2_nikulin_lattice": {
+      "d96_ambient_rank": 16,
+      "d96_m1_count": 4,
+      "det_h22": "1/80",
+      "f_i10_half_in_dual_amb": true,
+      "f_i10_primitive_verified": true,
+      "four_orthogonal_norm_minus2_gram": [
+        [
+          -2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          -2
+        ]
+      ],
+      "g_k3_all_even": true,
+      "g_k3_det": -1,
+      "isotropic_elements_count": 2,
+      "k3_min_ambient_rank": 12,
+      "k3_min_brown_invariant_mod8": 6,
+      "k3_min_det": -80,
+      "k3_min_even_verified": true,
+      "k3_min_inertia": [
+        1,
+        11,
+        0
+      ],
+      "k3_orth_rank": 10,
+      "l_perp_inertia": [
+        2,
+        8,
+        0
+      ],
+      "l_perp_model": "<+8> + <+10> + E8(-1)",
+      "nikulin_existence_status": "EXISTS_ORTHOGONAL_GLUE",
+      "orth_min_neg_norm_lower_bound": "2",
+      "status": "COMPLETED",
+      "unique_nontrivial_isotropic_equals_half_f_i10": true
+    },
+    "W3_gauge_instanton_tadpole": {
+      "b8a_r69_m_star_exact": "107/39",
+      "d_term_flat_entire_kahler_cone": true,
+      "diagnostic_2x2_margin_post_d7_quotient": "-11/2",
+      "min_nonambient_flux_d3_quotient": "4",
+      "net_margin_post_d7_quotient": "27/2",
+      "r11_over_r69_spread_ratio": "1313/107",
+      "r69_delta_nonzero_rank": 73,
+      "r69_e3_restored_count": 4,
+      "r69_rigid_e3_zero_chiral_count": 58,
+      "r69_rigid_o7_zero_chiral_count": 15,
+      "status": "COMPLETED",
+      "visible_S_disjoint_from_d96": true,
+      "w2_case1_headroom_quotient": "35/2",
+      "w2_case1_l_net_quotient": "73/2",
+      "w2_covariant_DW_gs": 0.12275029323770432,
+      "w2_five_shell_gs": 0.11944960277960241,
+      "w2_five_shell_w0_dkm": 0.00032139204063079434,
+      "w2_q_pfv_quotient": "19",
+      "w2_re_tau_exact": "1/2",
+      "w2_s1_exact": "1/8",
+      "w2_s2_exact": "7/40",
+      "w2_two_shell_re_tau_exact": "10"
+    },
+    "W4_cross_geometry_controls": {
+      "controls_checked": 4,
+      "ks106_d140_checked": true,
+      "ks106_k3_e3_count": 19,
+      "ks106_r19_d140_h0_deg8_total": 9,
+      "r11_d99_checked": true,
+      "r11_d99_h0_deg8_even": 15,
+      "r11_d99_h0_deg8_total": 25,
+      "r13_d99_checked": true,
+      "status": "COMPLETED"
+    },
+    "W5_crosscheck_and_lean": {
+      "lean_classical_choice_count": 0,
+      "lean_live_mutations_rejected": 12,
+      "lean_live_mutations_total": 12,
+      "lean_sorry_count": 0,
+      "lean_theorems_proved": 28,
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "lean_warnings": 0,
+      "status": "COMPLETED",
+      "zero_axiom_theorems": 21,
+      "zero_import_crosscheck_pass": true
+    },
+    "W6_packaging": {
+      "banned_token_count": 0,
+      "figure_arial_only": true,
+      "figure_dpi": 300,
+      "figure_pdf_fonts": [
+        "BWGHJF+Arial-ItalicMT",
+        "GOFYPY+Arial-BoldMT",
+        "GOFYPY+ArialMT"
+      ],
+      "handoff_leaf_tamper_verified": true,
+      "status": "COMPLETED"
+    },
+    "provenance": {
+      "link3_full_pass_claimed": false,
+      "max_cpu_threads_used": 1,
+      "pinned_input_sha256": {
+        "b1c_results": "42d51a597122bffcd9f4e98df1a272b3668a267601427c50b2bc5cb40d3a4661",
+        "b2_full_h2_fw_witnesses": "48215f3286bdb5737b18aabaf7ca67b997875022208f9ef1b3c72c9f32a2671e",
+        "b8a_chambers_for_b8b": "d6acfeec44b2e798501e4b10514bd26989dbf2e9093210d596a029fbdb44e5d2",
+        "b8b_handoff": "b635fd2e142f0c1fc94118ca543e257ce45c946c7c232f29aae53af0bfe332ec",
+        "case1_p2_marks": "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb",
+        "xb6b_audit_results": "8fd60920f48159174fc70a82c32df33605f38d81e31a82d7f30da53539fb6d91"
+      },
+      "remote_spend_usd": 0,
+      "tracked_runs_count": 0
+    }
+  },
+  "verdict_evaluation": {
+    "amendment_id": "AMEND01",
+    "errors": [],
+    "link3_full_pass_claimed": false,
+    "nonambient_net_margin_quotient": "27/2",
+    "nonambient_viable": true,
+    "task0_verdict": "WHITNEY_FORCED_FACTORIZED_NONAMBIENT_ONLY_CONDITIONAL",
+    "verdict": "WHITNEY_FORCED_FACTORIZED_NONAMBIENT_ONLY_CONDITIONAL",
+    "whitney_net_margin_quotient": "35/2",
+    "whitney_viable": false
+  }
+}

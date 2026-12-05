@@ -1,0 +1,112 @@
+{
+  "bbhl_and_kahler_diagnostics": {
+    "b8a_r11_m_star_exact": "101/3",
+    "b8a_r69_m_star_exact": "107/39",
+    "b8a_r69_stretched_amb_tip_volume": 129940325.975841,
+    "chi_KS_74_4_28": 140,
+    "r11_over_r69_spread_ratio": "1313/107",
+    "v_einstein_10pct_bbhl_ctrl_cov_DW": "39.4384337119365723",
+    "v_einstein_10pct_bbhl_ctrl_holo": "41.0843482000557908",
+    "v_einstein_positivity_floor_cov_DW": "3.94384337119365723",
+    "v_einstein_positivity_floor_holo": "4.10843482000557908",
+    "xi_bbhl_80d": "-0.339221571525521990734799",
+    "xi_hat_w2_cov_DW": "-7.88768674238731446",
+    "xi_hat_w2_holo": "-8.21686964001115815"
+  },
+  "d_term_flat_entire_kahler_cone": true,
+  "diagnostic_2x2_control": {
+    "Q_PFV_quotient": "38",
+    "clears_case1_tadpole": false,
+    "gs": 0.23889920555920482,
+    "margin_post_d7_quotient": "-11/2",
+    "margin_pre_d7_quotient": "-3/2"
+  },
+  "flux_witness_pinned_from_xb6b": {
+    "c0_init_exact": "10",
+    "chamber_id": "KS_74_4_28",
+    "covariant_DW_gs": 0.12275029323770432,
+    "covariant_DW_tau_re": 10.000189778643923,
+    "covariant_DW_w0_dkm": 0.0003133146847830086,
+    "delta_s": "1/20",
+    "five_shell_gs": 0.11944960277960241,
+    "five_shell_tau_im": 8.3717314811428,
+    "five_shell_tau_re": 10.000162952227065,
+    "five_shell_w0_dkm": 0.00032139204063079434,
+    "phase_shift_delta_s_times_re_tau": "1/2",
+    "s1": "1/8",
+    "s2": "7/40",
+    "witness_index": 2
+  },
+  "gauge_completion_branches": [
+    {
+      "branch_id": "U4_uniform_nonambient",
+      "brane_image_chiral_index_on_m1": 0,
+      "d3_flux_quotient": "4",
+      "dark_u1_decoupled_from_visible_S": true,
+      "flux_assignment": "F_1 = F_2 = F_3 = F_4 = (1/2, 0, e_0 + e_2)",
+      "nl_hodge_conditions": 1,
+      "stueckelberg_mass_from_ambient": 0,
+      "unbroken_gauge_group_on_d96": "SU(4) x U(1)"
+    },
+    {
+      "branch_id": "U2xU2_split_orthogonal",
+      "brane_image_chiral_index_on_m1": 0,
+      "d3_flux_quotient": "4",
+      "dark_u1_decoupled_from_visible_S": true,
+      "flux_assignment": "F_1=F_2=(1/2,0,e_0+e_2), F_3=F_4=(1/2,0,e_0+e_4)",
+      "nl_hodge_conditions": 2,
+      "stueckelberg_mass_from_ambient": 0,
+      "unbroken_gauge_group_on_d96": "SU(2) x SU(2) x U(1)^2"
+    },
+    {
+      "branch_id": "U1_4_maximally_split_orthogonal",
+      "brane_image_chiral_index_on_m1": 0,
+      "d3_flux_quotient": "4",
+      "dark_u1_decoupled_from_visible_S": true,
+      "flux_assignment": "4 mutually orthogonal norm-(-2) classes F_1..F_4 (Gram = -2 I_4)",
+      "nl_hodge_conditions": 4,
+      "stueckelberg_mass_from_ambient": 0,
+      "unbroken_gauge_group_on_d96": "U(1)^4"
+    },
+    {
+      "branch_id": "nonabelian_SO8_w2_bundle_note",
+      "d3_flux_quotient": "OPEN_BUNDLE_MODULI",
+      "dark_u1_decoupled_from_visible_S": true,
+      "flux_assignment": "Non-abelian SO(8) bundle with w_2(V) = [F_I10] mod 2 (slope-stable / flat)",
+      "nl_hodge_conditions": 0,
+      "note": "Complementary dark-photon-free option; explicit slope-stable non-abelian c_2(V) optimization left open.",
+      "stueckelberg_mass_from_ambient": null,
+      "unbroken_gauge_group_on_d96": "subgroup of SO(8) without U(1) factor"
+    }
+  ],
+  "honest_open_downstream_gates": [
+    "Realize F_1 in H^{1,1}(D_96) inside the 5-parameter (h^{2,1}(X)=4 + h^{2,0}(D_96)=1) CY3+D7 period map at the w[2] flux vacuum (parameter count 5 >= 1 favorable, explicit period map check OPEN).",
+    "Resolve hidden-sector dark U(1) phenomenology (decoupled from visible S=P^2) or construct explicit non-abelian w_2(V)=[F_I10] bundle.",
+    "Resolve 73-modulus non-uniform Pfaffian Kahler stabilization under R69 spread m* = 107/39 and negative-xi_BBHL control, followed by Link 4 E-Axiverse-fa / E-cosmo spectrum audit."
+  ],
+  "min_nonambient_flux_d3_cover": "8",
+  "min_nonambient_flux_d3_quotient": "4",
+  "net_margin_post_d7_cover": "27",
+  "net_margin_post_d7_quotient": "27/2",
+  "r69_delta0_base_rank": 69,
+  "r69_delta_nonzero_rank": 73,
+  "r69_e3_restored_count": 4,
+  "r69_e3_restored_rays": [
+    2,
+    11,
+    62,
+    79
+  ],
+  "r69_rank_independent_of_d96_gaugino_condensation": true,
+  "r69_rigid_e3_zero_chiral_count": 58,
+  "r69_rigid_o7_zero_chiral_count": 15,
+  "schema_version": "wave25_B9_w3_gauge_instanton_tadpole_v1",
+  "status": "COMPLETED",
+  "visible_S_disjoint_from_d96": true,
+  "w2_case1_headroom_quotient": "35/2",
+  "w2_case1_l_net_quotient": "73/2",
+  "w2_phase_shift_note": "design_gate.json field w2_re_tau_exact='1/2' records the half-period phase shift (s2 - s1)*Re(tau) = (1/20)*10 = 1/2; actual 2-shell Re(tau) = 10 and 5-shell Re(tau) = 10.000162952227065 (amendment 01).",
+  "w2_q_pfv_quotient": "19",
+  "w2_re_tau_exact": "1/2",
+  "w2_two_shell_re_tau_exact": "10"
+}
