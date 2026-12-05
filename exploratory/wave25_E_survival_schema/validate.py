@@ -16,6 +16,7 @@ CORRIDOR_IDS = {
     "proton_decay",
     "primordial_r_and_axion_isocurvature",
     "thermal_axiverse_delta_neff",
+    "axiverse_fa_and_superradiance",
     "bao_and_neutrino_mass",
     "short_range_gravity",
 }
@@ -66,6 +67,8 @@ def _comparison_outcome(comparison: dict[str, Any]) -> str:
     def scalar_outcome(value: float) -> str:
         if operator == "<":
             holds = value < rhs
+            if value == rhs:
+                return "unresolved"
         elif operator == "<=":
             holds = value <= rhs
         elif operator == "=":
@@ -74,6 +77,8 @@ def _comparison_outcome(comparison: dict[str, Any]) -> str:
             holds = value >= rhs
         elif operator == ">":
             holds = value > rhs
+            if value == rhs:
+                return "unresolved"
         elif operator == "in":
             holds = rhs[0] <= value <= rhs[1]
         elif operator == "not_in":
@@ -94,7 +99,7 @@ def _comparison_outcome(comparison: dict[str, Any]) -> str:
     if operator == "<":
         if upper is not None and upper < rhs:
             return "satisfied"
-        if lower is not None and lower >= rhs:
+        if lower is not None and lower > rhs:
             return "violated"
     elif operator == "<=":
         if upper is not None and upper <= rhs:
@@ -104,7 +109,7 @@ def _comparison_outcome(comparison: dict[str, Any]) -> str:
     elif operator == ">":
         if lower is not None and lower > rhs:
             return "satisfied"
-        if upper is not None and upper <= rhs:
+        if upper is not None and upper < rhs:
             return "violated"
     elif operator == ">=":
         if lower is not None and lower >= rhs:
@@ -139,16 +144,44 @@ def _same_numeric_value(left: Any, right: Any) -> bool:
     return False
 
 
+def _numeric_interval(value: Any) -> tuple[float | None, float | None] | None:
+    """Return a validated closed scalar/interval, or None for missing/malformed data."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)) and math.isfinite(value):
+        return float(value), float(value)
+    if (
+        isinstance(value, dict)
+        and set(value) == {"lower", "upper"}
+        and all(
+            endpoint is None
+            or (
+                isinstance(endpoint, (int, float))
+                and not isinstance(endpoint, bool)
+                and math.isfinite(endpoint)
+            )
+            for endpoint in value.values()
+        )
+    ):
+        lower, upper = value["lower"], value["upper"]
+        if lower is None and upper is None:
+            return None
+        if lower is not None and upper is not None and lower > upper:
+            return None
+        return lower, upper
+    return None
+
+
 def _semantic_errors(document: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     corridors = document["corridors"]
     ids = [corridor["corridor_id"] for corridor in corridors]
     if set(ids) != CORRIDOR_IDS or len(ids) != len(CORRIDOR_IDS):
-        errors.append("corridors must contain each of the five supported IDs exactly once")
+        errors.append("corridors must contain each of the six supported IDs exactly once")
 
     required_ids = {corridor["corridor_id"] for corridor in corridors if corridor["required"]}
-    if not required_ids:
-        errors.append("at least one corridor must be required")
+    if required_ids != CORRIDOR_IDS or len(corridors) != len(CORRIDOR_IDS):
+        errors.append("all six supported corridors must be required")
     declared_required = document["aggregate"]["required_corridors"]
     if len(declared_required) != len(set(declared_required)) or set(declared_required) != required_ids:
         errors.append("aggregate.required_corridors must exactly match required corridor rows")
@@ -175,6 +208,7 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
             if any(source_id not in source_ids for source_id in check.get("evidence_ids", [])):
                 errors.append(f"{cid}/{check_id}: evidence_ids must resolve to corridor evidence")
             comparison = check.get("comparison")
+            box_exclusion = check.get("box_exclusion")
             if comparison:
                 threshold_label = comparison["threshold_label"]
                 lhs = comparison["lhs"]
@@ -182,6 +216,8 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                     errors.append(f"{cid}/{check_id}: candidate and threshold labels must match")
                 if cid == "short_range_gravity" and threshold_label not in {"abs_alpha", "signed_positive"}:
                     errors.append(f"{cid}/{check_id}: short-range bound needs abs_alpha or signed_positive label")
+                if cid == "short_range_gravity" and purpose == "current_exclusion":
+                    errors.append(f"{cid}/{check_id}: a standalone comparison cannot decide the conjunctive Yukawa box")
                 if check_status in {"compatible", "incompatible", "projected_test_priority", "beyond_projected_sensitivity"}:
                     outcome = _comparison_outcome(comparison)
                     expected_outcome = (
@@ -199,6 +235,44 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                 cid != "short_range_gravity" or purpose != "current_exclusion"
             ):
                 errors.append(f"{cid}/{check_id}: bounded-window open status is only valid for a current short-range check")
+            if box_exclusion is not None:
+                if cid != "short_range_gravity" or purpose != "current_exclusion":
+                    errors.append(f"{cid}/{check_id}: Yukawa box rule is only valid for current short-range checks")
+                if comparison is not None:
+                    errors.append(f"{cid}/{check_id}: a Yukawa box rule cannot also carry a standalone comparison")
+                if check_status not in {"incompatible", "unresolved", "open_not_excluded_by_bounded_window"}:
+                    errors.append(f"{cid}/{check_id}: Yukawa box rule cannot establish compatibility")
+                alpha_interval = _numeric_interval(document["candidate"]["parameters"].get("short_range_alpha"))
+                lambda_interval = _numeric_interval(document["candidate"]["parameters"].get("short_range_lambda_um"))
+                expected_box_status = "unresolved"
+                reason = "missing_prediction"
+                if box_exclusion["likelihood_convention"] != "abs_alpha":
+                    reason = "unsupported_likelihood_convention"
+                elif box_exclusion["candidate_sign_convention"] != "attractive_positive":
+                    reason = "template_scope"
+                elif alpha_interval is not None and lambda_interval is not None:
+                    alpha_lower, alpha_upper = alpha_interval
+                    lambda_lower, lambda_upper = lambda_interval
+                    if alpha_lower is None or alpha_upper is None or lambda_lower is None or lambda_upper is None:
+                        reason = "partial_coverage"
+                    elif alpha_lower <= 0:
+                        reason = "template_scope"
+                    else:
+                        if alpha_lower >= 1.0 and lambda_lower > 38.6 and lambda_upper <= 100.0:
+                            expected_box_status = "incompatible"
+                        else:
+                            expected_box_status = "open_not_excluded_by_bounded_window"
+                        reason = ""
+                if check_status != expected_box_status:
+                    errors.append(f"{cid}/{check_id}: box outcome must be {expected_box_status}")
+                if expected_box_status == "unresolved" and check.get("unresolved_reason") != reason:
+                    errors.append(f"{cid}/{check_id}: unresolved_reason must be {reason} for this box rule")
+            elif cid == "short_range_gravity" and purpose == "current_exclusion" and check_status in {
+                "compatible",
+                "incompatible",
+                "open_not_excluded_by_bounded_window",
+            }:
+                errors.append(f"{cid}/{check_id}: a decisive short-range result requires the conjunctive Yukawa box rule")
 
         if applicability == "out_of_scope" and status != "not_applicable":
             errors.append(f"{cid}: out-of-scope corridor must be not_applicable")
@@ -232,6 +306,9 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                 errors.append(f"{cid}: in-scope corridor cannot be not_applicable")
 
     short_range = next(row for row in corridors if row["corridor_id"] == "short_range_gravity")
+    short_box_checks = [check for check in short_range["checks"] if "box_exclusion" in check]
+    if len(short_box_checks) > 1:
+        errors.append("short_range_gravity: the current Yukawa box may be evaluated only once")
     short_alpha = document["candidate"]["parameters"].get("short_range_alpha")
     alpha_bound_checks = [
         check
@@ -272,9 +349,9 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                 if not _same_numeric_value(check["comparison"]["lhs"], short_alpha):
                     errors.append(f"{check['check_id']}: compared alpha must match the candidate alpha input")
         if alpha_lower is None or alpha_lower <= 0:
-            if short_range["applicability"] != "unknown" or short_range["status"] != "unresolved":
+            if short_range["status"] != "unresolved":
                 errors.append("non-positive or sign-uncertain alpha requires an unresolved short-range template check")
-            if any(check["status"] != "unresolved" for check in short_range["checks"]):
+            if any(check["status"] not in {"unresolved", "not_applicable"} for check in short_range["checks"]):
                 errors.append("non-positive or sign-uncertain alpha cannot receive a Yukawa verdict")
 
     required_rows = [row for row in corridors if row["required"]]

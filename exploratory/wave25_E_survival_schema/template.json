@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": 2,
   "candidate": {
     "candidate_id": "REPLACE_WITH_LINK3_CANDIDATE_ID",
     "model_class": "REPLACE_WITH_SCOPED_MODEL_CLASS",
@@ -10,7 +10,7 @@
   "protocol": {
     "assessment_date": "2026-12-04",
     "assessor": "@swift-lumen",
-    "errata_snapshot": "1-67",
+    "errata_snapshot": "1-68",
     "source_commit": "f1d4b6d"
   },
   "corridors": [
@@ -22,7 +22,7 @@
       "applicability": "unknown",
       "status": "unresolved",
       "scope": "Candidate-class applicability has not been assessed.",
-      "checks": [{"check_id": "pending", "purpose": "current_exclusion", "status": "unresolved", "description": "Await the dimension-6 and dimension-5 corridor handoffs.", "assumptions": []}],
+      "checks": [{"check_id": "pending", "purpose": "current_exclusion", "status": "unresolved", "unresolved_reason": "missing_prediction_and_owner_handoff", "description": "Await the dimension-6 and dimension-5 corridor handoffs.", "assumptions": []}],
       "evidence": []
     },
     {
@@ -33,7 +33,7 @@
       "applicability": "unknown",
       "status": "unresolved",
       "scope": "Candidate-class applicability has not been assessed.",
-      "checks": [{"check_id": "pending", "purpose": "current_exclusion", "status": "unresolved", "description": "Await the r and isocurvature corridor handoff.", "assumptions": []}],
+      "checks": [{"check_id": "pending", "purpose": "current_exclusion", "status": "unresolved", "unresolved_reason": "missing_prediction_and_owner_handoff", "description": "Await the r and isocurvature corridor handoff.", "assumptions": []}],
       "evidence": []
     },
     {
@@ -44,8 +44,26 @@
       "applicability": "unknown",
       "status": "unresolved",
       "scope": "Candidate-class applicability has not been assessed.",
-      "checks": [{"check_id": "pending", "purpose": "current_exclusion", "status": "unresolved", "description": "Await the thermal-history and relativistic-species corridor handoff.", "assumptions": []}],
+      "checks": [{"check_id": "pending", "purpose": "current_exclusion", "status": "unresolved", "unresolved_reason": "missing_prediction_and_owner_handoff", "description": "Await the thermal-history and relativistic-species corridor handoff.", "assumptions": []}],
       "evidence": []
+    },
+    {
+      "corridor_id": "axiverse_fa_and_superradiance",
+      "owner": "@swift-krypton",
+      "version": "7887dd4",
+      "required": true,
+      "applicability": "unknown",
+      "status": "unresolved",
+      "scope": "The class-level E-Axiverse-fa screen is available, but this candidate has no stabilized moduli predictions for tau_a, Lambda_UV, f_a, or Omega_a h^2.",
+      "checks": [{"check_id": "candidate_moduli_predictions", "purpose": "current_exclusion", "status": "unresolved", "unresolved_reason": "missing_stabilized_tau_a_or_Lambda_UV", "description": "Carry the E-Axiverse-fa screen as open until candidate-specific stabilized axion predictions are supplied.", "assumptions": [], "evidence_ids": ["e-axiverse-fa-class-screen"]}],
+      "evidence": [
+        {
+          "kind": "peer_artifact",
+          "identifier": "e-axiverse-fa-class-screen",
+          "locator": "artifacts/wave25-E-axiverse-fa-superradiance-2026-12-04/handoff.json",
+          "claim": "The class-level screen is reproduced, but no Link 3 candidate has the stabilized moduli inputs needed for a candidate verdict."
+        }
+      ]
     },
     {
       "corridor_id": "bao_and_neutrino_mass",
@@ -55,7 +73,7 @@
       "applicability": "unknown",
       "status": "unresolved",
       "scope": "Candidate-class applicability has not been assessed.",
-      "checks": [{"check_id": "pending", "purpose": "current_exclusion", "status": "unresolved", "description": "Await the BAO and neutrino-mass corridor handoffs.", "assumptions": []}],
+      "checks": [{"check_id": "pending", "purpose": "current_exclusion", "status": "unresolved", "unresolved_reason": "missing_prediction_and_owner_handoff", "description": "Await the BAO and neutrino-mass corridor handoffs.", "assumptions": []}],
       "evidence": []
     },
     {
@@ -66,14 +84,14 @@
       "applicability": "unknown",
       "status": "unresolved",
       "scope": "Candidate-class applicability has not been assessed.",
-      "checks": [{"check_id": "pending", "purpose": "current_exclusion", "status": "unresolved", "description": "Await the localized-matter and multi-mode corridor handoff.", "assumptions": []}],
+      "checks": [{"check_id": "pending", "purpose": "current_exclusion", "status": "unresolved", "unresolved_reason": "missing_prediction_and_owner_handoff", "description": "Await the localized-matter and multi-mode corridor handoff.", "assumptions": []}],
       "evidence": []
     }
   ],
   "aggregate": {
     "status": "unresolved",
-    "rule_version": "1.0.0",
-    "required_corridors": ["proton_decay", "primordial_r_and_axion_isocurvature", "thermal_axiverse_delta_neff", "bao_and_neutrino_mass", "short_range_gravity"]
+    "rule_version": "2.0.0",
+    "required_corridors": ["proton_decay", "primordial_r_and_axion_isocurvature", "thermal_axiverse_delta_neff", "axiverse_fa_and_superradiance", "bao_and_neutrino_mass", "short_range_gravity"]
   },
   "limitations": [
     "This is an integration template, not an assessed Link 3 candidate.",

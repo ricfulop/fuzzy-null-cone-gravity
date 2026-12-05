@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from validate import CORRIDOR_IDS, strict_json_loads, validate_document, validate_file
+from validate import CORRIDOR_IDS, _comparison_outcome, strict_json_loads, validate_document, validate_file
 
 
 HERE = Path(__file__).resolve().parent
@@ -17,24 +17,26 @@ def synthetic_candidate() -> dict:
     corridors = []
     for corridor_id in sorted(CORRIDOR_IDS):
         evidence_id = f"synthetic-source:{corridor_id}"
-        bound_label = "abs_alpha" if corridor_id == "short_range_gravity" else f"synthetic:{corridor_id}"
+        bound_label = f"synthetic:{corridor_id}"
+        out_of_scope = corridor_id == "short_range_gravity"
         corridors.append(
             {
                 "corridor_id": corridor_id,
                 "owner": "synthetic-test-only",
                 "version": "synthetic-1",
                 "required": True,
-                "applicability": "in_scope",
-                "status": "compatible",
+                "applicability": "out_of_scope" if out_of_scope else "in_scope",
+                "status": "not_applicable" if out_of_scope else "compatible",
                 "scope": "Synthetic numeric fixture; no physics claim.",
+                **({"scope_reason": "Synthetic fixture omits the short-range template."} if out_of_scope else {}),
                 "checks": [
                     {
                         "check_id": "synthetic-bound",
                         "purpose": "current_exclusion",
-                        "status": "compatible",
+                        "status": "not_applicable" if out_of_scope else "compatible",
                         "description": "Synthetic condition lhs <= rhs.",
                         "assumptions": ["test fixture only"],
-                        "comparison": {
+                        **({"comparison": {
                             "lhs": 1.0,
                             "operator": "<=",
                             "rhs": 2.0,
@@ -43,7 +45,7 @@ def synthetic_candidate() -> dict:
                             "quantity": "synthetic_measure",
                             "threshold_label": bound_label,
                             "candidate_label": bound_label,
-                        },
+                        }} if not out_of_scope else {}),
                         "evidence_ids": [evidence_id],
                     }
                 ],
@@ -58,7 +60,7 @@ def synthetic_candidate() -> dict:
             }
         )
     return {
-        "schema_version": "1.0.0",
+        "schema_version": 2,
         "candidate": {
             "candidate_id": "SYNTHETIC-ONLY",
             "model_class": "test-fixture",
@@ -69,13 +71,13 @@ def synthetic_candidate() -> dict:
         "protocol": {
             "assessment_date": "2026-12-04",
             "assessor": "test",
-            "errata_snapshot": "1-67",
+            "errata_snapshot": "1-68",
             "source_commit": "f1d4b6d",
         },
         "corridors": corridors,
         "aggregate": {
             "status": "survives_day0",
-            "rule_version": "1.0.0",
+            "rule_version": "2.0.0",
             "required_corridors": sorted(CORRIDOR_IDS),
         },
         "limitations": ["Synthetic fixture only; no physics claim."],
@@ -88,6 +90,13 @@ def test_staged_template_is_unresolved_not_a_pass() -> None:
 
 def test_synthetic_complete_candidate_reaches_day0_pass() -> None:
     validate_document(synthetic_candidate())
+
+
+def test_schema_version_is_integer_v2() -> None:
+    document = synthetic_candidate()
+    document["schema_version"] = "2"
+    with pytest.raises(ValueError, match="schema validation failed"):
+        validate_document(document)
 
 
 def test_future_test_priority_does_not_exclude_or_change_day0_result() -> None:
@@ -128,16 +137,7 @@ def test_future_test_priority_does_not_exclude_or_change_day0_result() -> None:
 def test_short_range_likelihood_label_changes_bound_outcome(
     lambda_um: float, alpha: float, label: str, threshold: float, expected: str
 ) -> None:
-    document = synthetic_candidate()
-    document["candidate"]["parameters"]["short_range_alpha"] = alpha
-    document["candidate"]["parameters"]["short_range_lambda_um"] = lambda_um
-    row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
-    row["status"] = expected
-    check = row["checks"][0]
-    check["status"] = expected
-    check["check_id"] = f"{label}_alpha_at_{lambda_um:g}_um"
-    check["description"] = "Synthetic convention fixture; no new observational limit."
-    check["comparison"] = {
+    comparison = {
         "lhs": alpha,
         "operator": "<=",
         "rhs": threshold,
@@ -147,16 +147,98 @@ def test_short_range_likelihood_label_changes_bound_outcome(
         "threshold_label": label,
         "candidate_label": label,
     }
-    if expected == "incompatible":
+    outcome = _comparison_outcome(comparison)
+    assert outcome == ("violated" if expected == "incompatible" else "satisfied")
+
+
+def _install_yukawa_box(document: dict, status: str) -> dict:
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
+    row["applicability"] = "in_scope"
+    row.pop("scope_reason", None)
+    row["status"] = "incompatible" if status == "incompatible" else "unresolved"
+    check = row["checks"][0]
+    check.pop("comparison", None)
+    check["status"] = status
+    if status == "unresolved":
+        check["unresolved_reason"] = "missing_prediction"
+    else:
+        check.pop("unresolved_reason", None)
+    check["box_exclusion"] = {
+        "rule_id": "lee_2020_single_yukawa_abs_alpha",
+        "likelihood_convention": "abs_alpha",
+        "candidate_sign_convention": "attractive_positive",
+        "coverage": {
+            "alpha_min_inclusive": 1.0,
+            "lambda_um_lower_exclusive": 38.6,
+            "lambda_um_upper_inclusive": 100.0,
+        },
+    }
+    if status == "incompatible":
         document["aggregate"]["status"] = "excluded"
         document["aggregate"]["exclusion_reasons"] = [f"{row['corridor_id']}/{check['check_id']}"]
+    else:
+        document["aggregate"]["status"] = "unresolved"
+        document["aggregate"].pop("exclusion_reasons", None)
+    return row
+
+
+@pytest.mark.parametrize(
+    "alpha, lambda_um, expected",
+    [
+        (1.0, {"lower": 38.601, "upper": 100.0}, "incompatible"),
+        (1.0, {"lower": 100.0, "upper": 100.0}, "incompatible"),
+        (1.0, {"lower": 38.6, "upper": 38.6}, "open_not_excluded_by_bounded_window"),
+        (1.0, {"lower": 38.6, "upper": 50.0}, "open_not_excluded_by_bounded_window"),
+        (1.0, {"lower": 99.0, "upper": 100.001}, "open_not_excluded_by_bounded_window"),
+        (0.01, {"lower": 50.0, "upper": 50.0}, "open_not_excluded_by_bounded_window"),
+        ({"lower": 0.99, "upper": 2.0}, {"lower": 40.0, "upper": 50.0}, "open_not_excluded_by_bounded_window"),
+    ],
+)
+def test_short_range_exclusion_requires_the_whole_yukawa_box(alpha: object, lambda_um: object, expected: str) -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["short_range_alpha"] = alpha
+    document["candidate"]["parameters"]["short_range_lambda_um"] = lambda_um
+    row = _install_yukawa_box(document, expected)
+    row["checks"][0]["status"] = expected
+    validate_document(document)
+
+
+def test_short_range_rule_cannot_change_its_likelihood_or_coverage() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["short_range_alpha"] = 1.0
+    document["candidate"]["parameters"]["short_range_lambda_um"] = {"lower": 40.0, "upper": 50.0}
+    row = _install_yukawa_box(document, "incompatible")
+    row["checks"][0]["box_exclusion"]["coverage"]["lambda_um_lower_exclusive"] = 38.5
+    with pytest.raises(ValueError, match="schema validation failed"):
+        validate_document(document)
+
+
+def test_short_range_box_without_complete_prediction_stays_unresolved() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["short_range_lambda_um"] = None
+    row = _install_yukawa_box(document, "unresolved")
+    row["checks"][0]["unresolved_reason"] = "missing_prediction"
     validate_document(document)
 
 
 def test_short_range_label_mismatch_is_rejected() -> None:
     document = synthetic_candidate()
     row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
-    row["checks"][0]["comparison"]["candidate_label"] = "signed_positive"
+    row["applicability"] = "in_scope"
+    row["status"] = "unresolved"
+    check = row["checks"][0]
+    check["status"] = "unresolved"
+    check["unresolved_reason"] = "template_scope"
+    check["comparison"] = {
+        "lhs": 1.0,
+        "operator": "<=",
+        "rhs": 0.877,
+        "unit": "dimensionless",
+        "interpretation": "Synthetic label-mismatch fixture.",
+        "quantity": "alpha",
+        "threshold_label": "abs_alpha",
+        "candidate_label": "signed_positive",
+    }
     with pytest.raises(ValueError, match="labels must match"):
         validate_document(document)
 
@@ -164,7 +246,16 @@ def test_short_range_label_mismatch_is_rejected() -> None:
 def test_unlabeled_bound_is_rejected() -> None:
     document = synthetic_candidate()
     row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
-    row["checks"][0]["comparison"].pop("threshold_label")
+    check = row["checks"][0]
+    check["comparison"] = {
+        "lhs": 1.0,
+        "operator": "<=",
+        "rhs": 0.877,
+        "unit": "dimensionless",
+        "interpretation": "Synthetic unlabeled-bound fixture.",
+        "quantity": "alpha",
+        "candidate_label": "abs_alpha",
+    }
     with pytest.raises(ValueError, match="schema validation failed"):
         validate_document(document)
 
@@ -176,7 +267,8 @@ def test_short_range_negative_alpha_stays_unresolved_without_exception() -> None
     row["applicability"] = "unknown"
     row["status"] = "unresolved"
     row["checks"][0]["status"] = "unresolved"
-    row["checks"][0].pop("comparison")
+    row["checks"][0]["unresolved_reason"] = "template_scope"
+    row["checks"][0].pop("comparison", None)
     document["aggregate"]["status"] = "unresolved"
     validate_document(document)
 
@@ -202,7 +294,9 @@ def test_short_range_negative_alpha_stays_unresolved_without_exception() -> None
     "interval, expected",
     [
         ({"lower": 6.0e33, "upper": 7.0e33}, "compatible"),
-        ({"lower": 5.0e33, "upper": 5.9e33}, "incompatible"),
+        ({"lower": 5.0e33, "upper": 5.8e33}, "incompatible"),
+        ({"lower": 5.0e33, "upper": 5.9e33}, "unresolved"),
+        ({"lower": 5.9e33, "upper": 5.9e33}, "unresolved"),
         ({"lower": 5.0e33, "upper": 6.0e33}, "unresolved"),
     ],
 )
@@ -213,6 +307,8 @@ def test_proton_lifetime_interval_uses_both_endpoints(interval: dict, expected: 
     check = row["checks"][0]
     check["check_id"] = "current_sk_p_to_nubar_k_partial_lifetime"
     check["status"] = expected
+    if expected == "unresolved":
+        check["unresolved_reason"] = "boundary_equality" if interval["upper"] == 5.9e33 else "interval_straddle"
     check["comparison"] = {
         "lhs": interval,
         "operator": ">",
@@ -237,6 +333,7 @@ def test_reversed_candidate_interval_is_rejected() -> None:
     row["status"] = "unresolved"
     check = row["checks"][0]
     check["status"] = "unresolved"
+    check["unresolved_reason"] = "missing_prediction"
     check["comparison"] = {
         "lhs": {"lower": 7.0e33, "upper": 5.0e33},
         "operator": ">",
@@ -279,14 +376,35 @@ def test_known_threshold_without_candidate_prediction_stays_unresolved() -> None
     validate_document(document)
 
 
+def test_thermal_contact_with_strict_ceiling_stays_unresolved() -> None:
+    document = synthetic_candidate()
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "thermal_axiverse_delta_neff")
+    row["status"] = "unresolved"
+    check = row["checks"][0]
+    check["status"] = "unresolved"
+    check["unresolved_reason"] = "boundary_equality"
+    check["comparison"] = {
+        "lhs": 0.17,
+        "operator": ">",
+        "rhs": 0.17,
+        "unit": "delta_N_eff",
+        "interpretation": "Thermal contribution must strictly exceed the ceiling to exclude.",
+        "quantity": "delta_N_eff",
+        "threshold_label": "act_dr6_95_positive_excess_ceiling",
+        "candidate_label": "act_dr6_95_positive_excess_ceiling",
+    }
+    document["aggregate"]["status"] = "unresolved"
+    validate_document(document)
+
+
 def test_rule_coverage_gap_does_not_become_day0_compatibility() -> None:
     document = synthetic_candidate()
     row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
-    row["status"] = "unresolved"
+    document["candidate"]["parameters"]["short_range_alpha"] = 0.5
+    document["candidate"]["parameters"]["short_range_lambda_um"] = 120.0
+    row = _install_yukawa_box(document, "open_not_excluded_by_bounded_window")
     check = row["checks"][0]
     check["status"] = "open_not_excluded_by_bounded_window"
-    check.pop("comparison")
-    document["aggregate"]["status"] = "unresolved"
     validate_document(document)
 
     row["status"] = "compatible"
@@ -298,6 +416,13 @@ def test_rule_coverage_gap_does_not_become_day0_compatibility() -> None:
 def test_mutation_missing_required_evidence_is_rejected() -> None:
     document = synthetic_candidate()
     document["corridors"][0]["checks"][0].pop("evidence_ids")
+    with pytest.raises(ValueError, match="schema validation failed"):
+        validate_document(document)
+
+
+def test_mutation_cannot_mark_a_corridor_optional() -> None:
+    document = synthetic_candidate()
+    document["corridors"][0]["required"] = False
     with pytest.raises(ValueError, match="schema validation failed"):
         validate_document(document)
 
@@ -320,6 +445,7 @@ def test_mutation_unresolved_check_cannot_hide_failed_comparison() -> None:
     document = synthetic_candidate()
     check = document["corridors"][0]["checks"][0]
     check["status"] = "unresolved"
+    check["unresolved_reason"] = "boundary_equality"
     check["comparison"]["lhs"] = 3.0
     with pytest.raises(ValueError, match="semantic validation failed"):
         validate_document(document)
