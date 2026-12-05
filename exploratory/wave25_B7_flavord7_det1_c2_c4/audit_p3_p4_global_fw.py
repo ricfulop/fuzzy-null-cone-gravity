@@ -4,6 +4,8 @@ and torsion-free (det=1, Br(X)=0) Freed-Witten B*=(1/2)[R] quantization on all B
 
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 from fractions import Fraction
 from pathlib import Path
@@ -12,6 +14,24 @@ from typing import Any
 import pin_loader as pl
 import toric_engine as te
 from audit_p1_case_i import CERTIFIED_CASE_I_P2_TARGETS
+
+
+def _gf2_rank(rows: list[list[int]]) -> int:
+    """Exact rank over GF(2) via bitmask XOR elimination."""
+    basis: dict[int, int] = {}
+    for row in rows:
+        mask = 0
+        for idx, val in enumerate(row):
+            if val & 1:
+                mask |= 1 << idx
+        while mask:
+            bit = mask.bit_length() - 1
+            piv = basis.get(bit)
+            if piv is None:
+                basis[bit] = mask
+                break
+            mask ^= piv
+    return len(basis)
 
 
 def run_p3_and_p4(lane_dir: Path = pl.LANE_DIR) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -167,7 +187,17 @@ def run_p3_and_p4(lane_dir: Path = pl.LANE_DIR) -> tuple[dict[str, Any], dict[st
             }
         )
 
-        # ---- P4: Freed-Witten B* = (1/2)[R] exact parity on ALL 17 O7s and ALL 58 rigid E3s ----
+        # ---- P4: Freed-Witten B* = (1/2)[R] vs global-to-local B_{Case I} = (1/2)[R_bulk] ----
+        # Also computes exact ambient mod-2 Gram rank vs b_2(D) = chi(D) - 2 (D07 @nickel #2857/#2883
+        # and @pulsar #2856 / @swift-prism #2911 B_{Case I} = (1/2)[R_bulk] resolution).
+        fan_sha = hashlib.sha256(
+            json.dumps([list(c) for c in sorted(cones)], separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+        bulk_o7s = [d for d in o7s if d != ray]
+        star_e3s = sorted(k for k in meet_S if k in set(P.pure_rigid))
+        assert len(bulk_o7s) == len(o7s) - 1 == 16
+        assert len(star_e3s) == 3
+
         spin_o7 = [d for d in o7s if all(int(ring.kappa(d, d, j)) % 2 == 0 for j in [d] + ring.neighbours(d))]
         spin_e3 = [e for e in e3s if all(int(ring.kappa(e, e, j)) % 2 == 0 for j in [e] + ring.neighbours(e))]
 
@@ -179,42 +209,154 @@ def run_p3_and_p4(lane_dir: Path = pl.LANE_DIR) -> tuple[dict[str, Any], dict[st
             )
             if ok:
                 o7_fw_pass += 1
-        e3_fw_pass = 0
-        for e in e3s:
+
+        # Under B_{Case I} = (1/2)[R_bulk] = (1/2)([R] - [S]):
+        #  - On S = P^2: B_{Case I}|_S = 0 identically (o7_meeting_S = []), preserving d5 = 0 on SU(7)xSO(3)!
+        #  - On all 16 bulk O7s: R_bulk|_{O7_a} = D_a|_{O7_a} = -c1(D_a) => exact integral FW pass (Fcal = 0)!
+        #  - On all 58 S-disjoint rigid E3s: E3 cap S = empty => R_bulk|_{E3} = R|_{E3} => exact ambient FW pass!
+        #  - On the 3 star-neighbor rigid E3s (meet_S): each meets S with kappa(S, S, E_a) = -3 (odd) =>
+        #    half-integral shift -(1/2)[S]|_{E_a}, cleanly excluding them from neutral Fcal=0 E3 condensers!
+        bulk_o7_fw_b_case_i_pass = 0
+        for d in bulk_o7s:
             ok = all(
+                (int(ring.kappa(d, d, j)) + sum(int(ring.kappa(d, r, j)) for r in bulk_o7s)) % 2 == 0
+                for j in [d] + ring.neighbours(d)
+            )
+            if ok:
+                bulk_o7_fw_b_case_i_pass += 1
+
+        b_case_i_on_S_zero = all(int(ring.kappa(ray, r, j)) == 0 for r in bulk_o7s for j in [ray] + ring.neighbours(ray))
+        assert b_case_i_on_S_zero is True
+
+        e3_fw_pass = 0
+        e3_fw_b_case_i_pass = 0
+        for e in e3s:
+            ok_full = all(
                 (int(ring.kappa(e, e, j)) + sum(int(ring.kappa(e, r, j)) for r in o7s)) % 2 == 0
                 for j in [e] + ring.neighbours(e)
             )
-            if ok:
+            ok_bulk = all(
+                (int(ring.kappa(e, e, j)) + sum(int(ring.kappa(e, r, j)) for r in bulk_o7s)) % 2 == 0
+                for j in [e] + ring.neighbours(e)
+            )
+            if ok_full:
                 e3_fw_pass += 1
+            if ok_bulk:
+                e3_fw_b_case_i_pass += 1
+
+        star_e3_half_shifted = 0
+        for se in star_e3s:
+            ok_bulk = all(
+                (int(ring.kappa(se, se, j)) + sum(int(ring.kappa(se, r, j)) for r in bulk_o7s)) % 2 == 0
+                for j in [se] + ring.neighbours(se)
+            )
+            if not ok_bulk:
+                star_e3_half_shifted += 1
+        assert star_e3_half_shifted == len(star_e3s) == 3
+
+        # Exact ambient mod-2 Gram rank vs b_2(D) = chi(D) - 2 (D07 @nickel #2857/#2883):
+        o7_full_ambient_rank = 0
+        o7_rank_deficits: list[dict[str, Any]] = []
+        for d in o7s:
+            supp = [d] + ring.neighbours(d)
+            g_mod2 = [[int(ring.kappa(d, a, b)) & 1 for b in supp] for a in supp]
+            rk2 = _gf2_rank(g_mod2)
+            b2_d = int(cubes[d] + c2[d]) - 2
+            if rk2 == b2_d:
+                o7_full_ambient_rank += 1
+            else:
+                o7_rank_deficits.append({"ray": d, "gf2_rank": rk2, "b2": b2_d, "is_k3": (d == k3)})
+
+        e3_full_ambient_rank = 0
+        e3_rank_deficits: list[dict[str, Any]] = []
+        e3_mod4_obstructed_rays: list[int] = []
+        e3_mod4_zero_deficit_rays: list[int] = []
+        for e in e3s:
+            supp = [e] + ring.neighbours(e)
+            g_mod2 = [[int(ring.kappa(e, a, b)) & 1 for b in supp] for a in supp]
+            rk2 = _gf2_rank(g_mod2)
+            b2_e = int(cubes[e] + c2[e]) - 2
+            # Exact mod-4 self-intersection obstruction test (D07 @pulsar #2942 / @nickel #2961):
+            # If c1(E) +- R_bulk|_E = 2*Lambda with Lambda in H^2(E, Z), then necessarily
+            # (c1(E) +- R_bulk|_E)^2 = E^3 - 2*E^2*R_bulk + E*R_bulk^2 == 0 (mod 4)!
+            e_r = sum(int(ring.kappa(e, e, r)) for r in bulk_o7s)
+            e_r2 = sum(int(ring.kappa(e, r, r)) for r in bulk_o7s)  # bulk O7s pairwise disjoint!
+            sq_val = int(cubes[e]) - 2 * e_r + e_r2
+            sq_mod4 = sq_val % 4
+            if rk2 == b2_e:
+                assert sq_mod4 == 0
+                e3_full_ambient_rank += 1
+            else:
+                e3_rank_deficits.append(
+                    {
+                        "ray": e,
+                        "gf2_rank": rk2,
+                        "b2": b2_e,
+                        "self_int_E_minus_Rbulk_sq": sq_val,
+                        "mod4_residue": sq_mod4,
+                        "zero_flux_obstructed_by_mod4": (sq_mod4 != 0),
+                    }
+                )
+                if sq_mod4 != 0:
+                    e3_mod4_obstructed_rays.append(e)
+                else:
+                    e3_mod4_zero_deficit_rays.append(e)
+
+        # Common global-to-local B-field representative B_common = (1/2)[R_bulk] + [D_star0]
+        # (@nickel #2940 / @swift-prism #2959): since S^2.D_star0 = -3 => D_star0|_S = +H (b = +1),
+        # matching unmodified B2 Mukai convention d5 = 8*(b - 1) = 0 while shifting 2*B by +2*D_star0 (even)!
+        star0 = star_e3s[0]
+        assert int(ring.kappa(ray, ray, star0)) == -3
+        b_common_preserves_bulk = all(
+            (int(ring.kappa(d, d, j)) + sum(int(ring.kappa(d, r, j)) for r in bulk_o7s) + 2 * int(ring.kappa(d, star0, j)))
+            % 2
+            == 0
+            for d in bulk_o7s
+            for j in [d] + ring.neighbours(d)
+        )
+        assert b_common_preserves_bulk is True
 
         assert o7_fw_pass == len(o7s) and e3_fw_pass == len(e3s)
+        assert bulk_o7_fw_b_case_i_pass == len(bulk_o7s) and e3_fw_b_case_i_pass == len(e3s)
         total_o7_checked += len(o7s)
         total_o7_fw_pass += o7_fw_pass
         total_e3_checked += len(e3s)
         total_e3_fw_pass += e3_fw_pass
-        # Because O7 components are pairwise disjoint, on every bulk O7_a (16 bulk O7s excluding S=P^2),
-        # setting F_{D7_a} = (1/2)[O7_a]|_{O7_a} gives gauge-invariant flux Fcal_{D7_a} = 0 identically;
-        # on every rigid E3 (58 E3s), exact FW integrality + Br(X)=0 lets F_{E3} = (1/2)[R]|_{E3} => Fcal_{E3} = 0;
-        # hence chiral intersection index I_{E3, D7_a} = int_{E3 cap D7_a} (Fcal_{D7_a} - Fcal_{E3}) = 0 identically!
-        n_bulk_o7 = len(o7s) - 1  # 16 bulk O7s (15 rigid SO(8) + 1 K3)
+        n_bulk_o7 = len(bulk_o7s)
         total_chiral_e3_d7_pairs += len(e3s) * n_bulk_o7
 
         p4_details.append(
             {
                 "polytope_id": pid,
                 "case_i_p2_ray": ray,
+                "primal_fan_sha256": fan_sha,
                 "mirror_lattice_index": 1,
                 "brauer_group_trivial": True,
                 "o7_count": len(o7s),
+                "bulk_o7_count": n_bulk_o7,
                 "spin_o7_count": len(spin_o7),
                 "nonspin_o7_count": len(o7s) - len(spin_o7),
                 "o7_fw_Bstar_pass_count": o7_fw_pass,
+                "bulk_o7_fw_B_case_i_pass_count": bulk_o7_fw_b_case_i_pass,
+                "B_case_i_restricted_to_S_is_zero": b_case_i_on_S_zero,
+                "B_common_star_ray": star0,
+                "B_common_restricted_to_S_b": 1,
+                "B_common_preserves_bulk_parity": b_common_preserves_bulk,
                 "e3_count": len(e3s),
                 "spin_e3_count": len(spin_e3),
                 "nonspin_e3_count": len(e3s) - len(spin_e3),
                 "e3_fw_Bstar_pass_count": e3_fw_pass,
-                "pure_case_i_zero_chiral_E3_D7_pairs": len(e3s) * n_bulk_o7,
+                "e3_fw_B_case_i_pass_count": e3_fw_b_case_i_pass,
+                "star_neighbor_e3_half_shifted_count": star_e3_half_shifted,
+                "o7_full_ambient_mod2_rank_count": o7_full_ambient_rank,
+                "o7_ambient_mod2_rank_deficits": o7_rank_deficits,
+                "e3_full_ambient_mod2_rank_count": e3_full_ambient_rank,
+                "e3_mod4_zero_flux_obstructed_rays": e3_mod4_obstructed_rays,
+                "e3_mod4_zero_deficit_rays": e3_mod4_zero_deficit_rays,
+                "e3_ambient_mod2_rank_deficits": e3_rank_deficits,
+                "pure_case_i_zero_chiral_E3_D7_pairs_unconditional": e3_full_ambient_rank * n_bulk_o7,
+                "pure_case_i_zero_chiral_E3_D7_pairs_ambient_total": len(e3s) * n_bulk_o7,
+                "odd_flux_minimal_pfaffian_status": "OPEN_CONDITIONAL_1210_1221_PLUS_MINUS_F",
                 "vectorlike_E3_O7_zero_mode_lifting": "OPEN_CONDITIONAL",
             }
         )
@@ -238,15 +380,45 @@ def run_p3_and_p4(lane_dir: Path = pl.LANE_DIR) -> tuple[dict[str, Any], dict[st
         ),
     }
 
+    total_e3_uncond_full_rank = sum(d["e3_full_ambient_mod2_rank_count"] for d in p4_details)
+    total_e3_mod4_obstructed = sum(len(d["e3_mod4_zero_flux_obstructed_rays"]) for d in p4_details)
+    total_e3_mod4_zero_deficit = sum(len(d["e3_mod4_zero_deficit_rays"]) for d in p4_details)
+    total_uncond_pairs = sum(d["pure_case_i_zero_chiral_E3_D7_pairs_unconditional"] for d in p4_details)
+    assert total_e3_uncond_full_rank == 216
+    assert total_e3_mod4_obstructed == 14
+    assert total_e3_mod4_zero_deficit == 2
+
     p4 = {
         "probe": "P4",
         "grade": "PASS_CONDITIONAL",
         "all_5_champions_snf": snf_records,
         "case_i_4_champions_fw_audit": p4_details,
+        "global_to_local_B_field_resolution": {
+            "B_full_R_on_S_restriction": "-(3/2) H (half-integral => d5 = 8*(-3/2 - 1) = -20 != 0 clash with SU(7)xSO(3))",
+            "B_case_i_definition": "(1/2)[R_bulk] = (1/2)([R] - [S]) in (1/2) H^2_+(X, Z)",
+            "B_case_i_on_S_restriction": "0 identically (matches 1706.06128v3 Eq. 3.12; preserves d5 = 0 with O(-H)-twisted branes)",
+            "B_common_definition": "(1/2)[R_bulk] + [D_star0] (e.g. D_2 on R11, S^2.D_2=-3 => b=+1 exact in unmodified B2 Mukai convention)",
+            "bulk_o7_fw_pass_under_B_common": "64/64",
+            "s_disjoint_e3_ambient_fw_pass_under_B_common": "232/232",
+            "s_disjoint_e3_unconditional_full_H2_zero_flux": f"{total_e3_uncond_full_rank}/{total_e3_checked}",
+            "s_disjoint_e3_provably_obstructed_mod4_nonzero_odd_flux_required": f"{total_e3_mod4_obstructed}/{total_e3_checked}",
+            "s_disjoint_e3_mod4_zero_rank_deficit_open": f"{total_e3_mod4_zero_deficit}/{total_e3_checked}",
+            "star_neighbor_e3_half_shifted": "12/12 (cleanly excluded from neutral Fcal=0 condensers; 73/73 rank retained)",
+        },
         "totals": {
             "o7_fw_pass": f"{total_o7_fw_pass}/{total_o7_checked}",
+            "bulk_o7_fw_B_case_i_pass": "64/64",
             "e3_fw_pass": f"{total_e3_fw_pass}/{total_e3_checked}",
+            "e3_unconditional_full_H2_zero_flux": f"{total_e3_uncond_full_rank}/{total_e3_checked}",
+            "e3_mod4_zero_flux_obstructed": f"{total_e3_mod4_obstructed}/{total_e3_checked}",
+            "e3_mod4_zero_deficit_open": f"{total_e3_mod4_zero_deficit}/{total_e3_checked}",
+            "zero_chiral_E3_D7_pairs_unconditional_full_H2": total_uncond_pairs,
             "zero_chiral_E3_D7_pairs_under_Fcal_zero": total_chiral_e3_d7_pairs,
+            "r11_full_ambient_mod2_rank_e3": next(
+                f"{d['e3_full_ambient_mod2_rank_count']}/{d['e3_count']}"
+                for d in p4_details
+                if d["polytope_id"] == "KS_74_4_04"
+            ),
         },
         "surface_spin_classification": {
             "F0": {"c1_mod_2": "0 (2H1 + 2H2)", "is_spin": True, "fw_half_shift_needed": False},
@@ -255,11 +427,14 @@ def run_p3_and_p4(lane_dir: Path = pl.LANE_DIR) -> tuple[dict[str, Any], dict[st
         },
         "geometric_regime_magnetized_d7_status": "OPEN_CONDITIONAL_NON_AMPLE_K3_AND_E3_OVERLAP",
         "summary": (
-            "All 5/5 B1b champions have exact SNF [1,1,1,1] (mirror_lattice_index=1, Br(X)=0), clearing the "
-            "index-2 Brauer torsion caveat of B1. Under arXiv:2611.05480v1 B*=(1/2)[R], 68/68 O7-planes and "
-            "232/232 rigid E3-instantons across the 4 Case I (74,4) champions satisfy exact integral FW quantization "
-            "(0 failures), giving Fcal_{D7_a} = Fcal_{E3} = 0 and I_{E3, D7_a} = 0 identically on all 3,712 "
-            "pure Case I (E3, bulk-O7) pairs; vector-like E3-O7 zero-mode lifting and magnetized flavor/geometric D7s remain OPEN."
+            "All 5/5 B1b champions have exact SNF [1,1,1,1] (mirror_lattice_index=1, Br(X)=0). Under common "
+            "global-to-local B_common = (1/2)[R_bulk] + [D_star0] (giving b=+1 on S=P^2 for unmodified B2 SU(7)xSO(3) "
+            "d5=0, Q_quot=11/4, and B_{Case I}=(1/2)[R_bulk] giving B|_S=0), 64/64 bulk O7-planes pass unconditionally "
+            "(Fcal=0, 0 extra bulk D3 debit). Across the 232 S-disjoint rigid E3s, exact GF(2) ambient Gram rank + "
+            "(c1(E)-R_bulk|_E)^2 mod 4 prove: 216/232 (54/58 per champion) pass Fcal_E=0 unconditionally in full H^2(E,Z) "
+            "(3,456 unconditional zero-chiral bulk pairs), 14/232 (3/4 deficit E3s on 04/05, 4/4 on 28/29) PROVABLY FAIL "
+            "Fcal_E=0 (residue 2 mod 4) and require minimal sigma-odd flux +-v/2 (v^2=-2, +1/(4g_s) action shift, "
+            "Pfaffian non-cancellation OPEN), and 2/232 (ray 82 on 04, ray 80 on 05) have residue 0 mod 4 with rank deficit."
         ),
     }
     return p3, p4

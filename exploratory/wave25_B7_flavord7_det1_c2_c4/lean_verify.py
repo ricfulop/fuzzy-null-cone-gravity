@@ -55,6 +55,8 @@ THEOREM_NAMES = [
     "B7FlavorD7Audit.thm22_verdict_no_certified_without_rpv_tadpole",
     "B7FlavorD7Audit.thm23_verdict_observed_b7_outcome",
     "B7FlavorD7Audit.thm24_verdict_all_four_classes_reachable",
+    "B7FlavorD7Audit.thm25_p4_b_case_i_local_d5_zero",
+    "B7FlavorD7Audit.thm26_p4_r11_ambient_gram_rank_split",
 ]
 
 LIVE_MUTATIONS: list[tuple[str, str, str]] = [
@@ -72,6 +74,8 @@ LIVE_MUTATIONS: list[tuple[str, str, str]] = [
         "theorem thm23_verdict_observed_b7_outcome :\n    reduceVerdict\n      .VERIFIED_PASS .PASS_CONDITIONAL .PASS_CONDITIONAL .PASS_CONDITIONAL\n      .VERIFIED_PASS .VERIFIED_PASS\n      true true false false false = .CONDITIONAL_CASE_I_OR_FLAVOR_D7_OPEN",
         "theorem thm23_verdict_observed_b7_outcome :\n    reduceVerdict\n      .VERIFIED_PASS .PASS_CONDITIONAL .PASS_CONDITIONAL .PASS_CONDITIONAL\n      .VERIFIED_PASS .VERIFIED_PASS\n      true true false false false = .FLAVOR_D7_C2C4_CANDIDATE_CERTIFIED",
     ),
+    ("mut11_p4_d5_minus20_to_0", "(4 * ((-3 : Int) - 2) = -20)", "(4 * ((-3 : Int) - 2) = 0)"),
+    ("mut12_p4_r11_rank_54_to_55", "54 + 3 + 1 = 58 ∧", "55 + 3 + 1 = 58 ∧"),
 ]
 
 

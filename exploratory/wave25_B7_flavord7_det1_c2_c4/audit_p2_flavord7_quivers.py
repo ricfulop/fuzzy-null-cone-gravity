@@ -372,15 +372,17 @@ def audit_p2d_dp0_case_i_with_and_without_flavors() -> dict[str, Any]:
     #             so our bounds are 100% conservative (both <= 3 << margin 28..33!!)!
 
     # Exact quotient D3 charge of isolated Case I dP0 (O7^-, h=0: SO(N1-4) x SU(N1))
-    # from 1612.00853v1 Eq. (6.4) & 1706.06128v3 s3.3 Eq. (3.40):
-    #   Q_D3_quot(N1) = N1/2 - 3/4  (covering space: N1 - 3/2; e.g. N1=7 => 11/2 covering = 11/4 quotient).
+    # from 1612.00853v1 Eq. (6.4) & 1706.06128v3 s2.1-2.3 & s3.3 (p. 16 local charge prose,
+    # distinct from Eq. (3.40) bulk T-brane/O7 total):
+    #   Q_D3_quot(N1) = N1/2 - 3/4  (covering space: N1 - 3/2; e.g. N1=7 => 11/2 covering = 11/4 quotient,
+    #   combining branes-only zero-D5 Mukai charge (N0+N1)/4 = 5/2 with the local orientifold +1/4 shift).
     # When embedded in a global orientifold whose L_all = (N_O3 + sum_{all O7} chi(O7))/4 ALREADY
     # counts O7_S + 8 D7s (+chi(P^2)/4 = +3/4), replacing O7_S + 8 D7s by the local singularity
     # reduces the bulk budget to L_bulk = L_all - 3/4 (= 157/4 at L_all = 40), giving:
     #   Q_flux + Q_D3_quot(N1) <= L_all - 3/4  <=>  Q_flux + (N1/2) <= L_all!
     # At N1 = 7 (SU(7) x SO(3)): Q_D3_quot = 11/4, total debit vs L_all = 11/4 + 3/4 = 7/2,
     # leaving max flux Q_flux <= 40 - 7/2 = 73/2 = 36.5 (confirming @voxel #1434 & @prism #1473).
-    # We record BOTH exact L_bulk-adjusted debit (Q_D3_quot + 3/4 = N1/2) AND naive B2 Q_D3_quot.
+    # We record BOTH exact L_bulk-adjusted debit (Q_D3_quot + 3/4 = N1/2) AND branes-only Mukai 5/2.
 
     models = []
     for name, n0, n1, q_d3_1612, b2_dq, ads_safe, has_higgs, rpv_status in [

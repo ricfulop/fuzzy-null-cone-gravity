@@ -11,6 +11,8 @@ P1b: All 8 alternate Eq. (4.65) parity-matching rays across all 5 B1b det=1 cham
 from __future__ import annotations
 
 from fractions import Fraction
+import hashlib
+import json
 from pathlib import Path
 from typing import Any
 
@@ -82,6 +84,9 @@ def _certify_one_mark(
     )
     oris = te.enumerate_15_parity_orientifolds(P, ring, ray, meet_S, cubes, c2)
     o = next(x for x in oris if tuple(x["parity_t"]) == target_t)
+    fan_sha = hashlib.sha256(
+        json.dumps([list(c) for c in sorted(cones)], separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
     return {
         "ray": ray,
         "point": list(P.points[ray]),
@@ -91,6 +96,7 @@ def _certify_one_mark(
         "frst_seed": seed,
         "frst_cones": len(cones),
         "frst_vol": vol,
+        "primal_fan_sha256": fan_sha,
         "S3": int(cubes[ray]),
         "c2_dot_S": int(c2[ray]),
         "gram_rank": r,

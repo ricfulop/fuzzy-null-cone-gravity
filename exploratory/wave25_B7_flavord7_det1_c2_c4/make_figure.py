@@ -50,7 +50,7 @@ def render_summary_figure(results: dict[str, Any], out_dir: Path) -> dict[str, s
     fig.text(
         0.5,
         0.905,
-        "Zero tracked runs ($0) | Verdict: CONDITIONAL_CASE_I_OR_FLAVOR_D7_OPEN | 24 Pure-Init Lean 4.36.0 Thms (10/10 Mut) | All 5 B1b det=1 Champions",
+        "Zero tracked runs ($0) | Verdict: CONDITIONAL_CASE_I_OR_FLAVOR_D7_OPEN | 26 Pure-Init Lean 4.36.0 Thms (12/12 Mut) | All 5 B1b det=1 Champions",
         ha="center",
         va="center",
         fontsize=9.2,
@@ -213,7 +213,7 @@ def render_summary_figure(results: dict[str, Any], out_dir: Path) -> dict[str, s
     ax_c.set_xticklabels(pids_short, fontsize=8.4, fontweight="bold")
     ax_c.set_ylim(0, 102)
     ax_c.set_ylabel("Divisor Count per (74,4) det=1 CY3", fontsize=8.4, fontweight="bold")
-    ax_c.set_title("(c) K3-O7 Mobility & B*=(1/2)[R] FW (P3-P4)", fontsize=9.6, fontweight="bold", pad=8)
+    ax_c.set_title("(c) K3-O7 Mobility & B_CaseI=(1/2)[R_bulk] FW (P3-P4)", fontsize=9.2, fontweight="bold", pad=8)
     ax_c.legend(loc="upper right", fontsize=6.9, frameon=True, facecolor="white", edgecolor="#cccccc")
     ax_c.grid(axis="y", linestyle=":", alpha=0.45, color="#888888")
     ax_c.set_axisbelow(True)
@@ -225,10 +225,10 @@ def render_summary_figure(results: dict[str, Any], out_dir: Path) -> dict[str, s
         0.025,
         0.965,
         "All 4/4: SNF=[1,1,1,1], Br(X)=0\n"
-        "68/68 O7 & 232/232 E3 FW PASS\n"
-        "I(E3, D7_a)=0 on 3,712 bulk pairs\n"
-        "D_K3 Whitney: n_pp=-48/-60 < 0\n"
-        "chi_o(8D_K3)=-1120/-1448 (non-ample)",
+        "B_common=(1/2)[R_bulk]+D_star0 (b=1)\n"
+        "64/64 bulk O7 & 216/232 E3 uncond\n"
+        "14/232 E3 odd-flux (mod 4) + 2 open\n"
+        "D_K3 Whitney: n_pp=-48/-60 < 0",
         transform=ax_c.transAxes,
         fontsize=6.5,
         va="top",

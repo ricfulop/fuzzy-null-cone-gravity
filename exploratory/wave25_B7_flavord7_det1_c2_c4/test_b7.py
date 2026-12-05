@@ -106,11 +106,13 @@ def test_05_results_and_handoff_strict_rfc8259_json() -> None:
         txt = (LANE_DIR / rel).read_text(encoding="utf-8")
         obj = pl.loads_strict_json(txt)
         assert isinstance(obj, dict)
-    # Duplicate key must be rejected by strict loader
+    # Duplicate key, NaN, and float overflow must be rejected by strict loader
     with pytest.raises(ValueError):
         pl.loads_strict_json('{"a": 1, "a": 2}')
     with pytest.raises(ValueError):
         pl.loads_strict_json('{"a": NaN}')
+    with pytest.raises(ValueError):
+        pl.loads_strict_json('{"a": 1e400}')
 
 
 def test_06_p1a_zero_of_twenty_previously_marked_rays() -> None:
@@ -140,6 +142,7 @@ def test_07_p1b_all_eight_case_i_rays_certified_and_voxel_counts() -> None:
         assert w["L_budget"] == "40"
         assert w["L_bulk_after_O7_S_debit"] == "157/4"
         assert w["sum_chi_O7"] + w["N_O3"] == 160
+        assert len(w["primal_fan_sha256"]) == 64
 
 
 def test_08_p1b_exact_racetrack_tadpole_margins() -> None:
@@ -200,19 +203,33 @@ def test_11_p4_snf_det1_and_freed_witten_exact_pass() -> None:
         assert s["mirror_lattice_index"] == 1
         assert s["brauer_torsion_free"] is True
     assert p4["totals"]["o7_fw_pass"] == "68/68"
+    assert p4["totals"]["bulk_o7_fw_B_case_i_pass"] == "64/64"
     assert p4["totals"]["e3_fw_pass"] == "232/232"
+    assert p4["totals"]["e3_unconditional_full_H2_zero_flux"] == "216/232"
+    assert p4["totals"]["e3_mod4_zero_flux_obstructed"] == "14/232"
+    assert p4["totals"]["e3_mod4_zero_deficit_open"] == "2/232"
+    assert p4["totals"]["zero_chiral_E3_D7_pairs_unconditional_full_H2"] == 3456
     assert p4["totals"]["zero_chiral_E3_D7_pairs_under_Fcal_zero"] == 3712
+    assert p4["totals"]["r11_full_ambient_mod2_rank_e3"] == "54/58"
+    for c in p4["case_i_4_champions_fw_audit"]:
+        assert c["B_case_i_restricted_to_S_is_zero"] is True
+        assert c["B_common_restricted_to_S_b"] == 1
+        assert c["B_common_preserves_bulk_parity"] is True
+        assert c["bulk_o7_fw_B_case_i_pass_count"] == 16
+        assert c["e3_fw_B_case_i_pass_count"] == 58
+        assert c["star_neighbor_e3_half_shifted_count"] == 3
+        assert len(c["primal_fan_sha256"]) == 64
 
 
 def test_12_p5_lean_live_compilation_axioms_and_10_mutations() -> None:
     res = pl.loads_strict_json((LANE_DIR / "results" / "b7_results.json").read_text(encoding="utf-8"))
     live_p5 = p5_mod.verify_lean(LANE_DIR / "lean" / "B7FlavorD7Audit.lean")
     assert live_p5["grade"] == "VERIFIED_PASS"
-    assert live_p5["theorem_count"] == 24
+    assert live_p5["theorem_count"] == 26
     assert live_p5["warnings_count"] == 0
     assert live_p5["forbidden_token_hits"] == 0
-    assert live_p5["mutations_tested"] == 10
-    assert live_p5["mutations_rejected"] == 10
+    assert live_p5["mutations_tested"] == 12
+    assert live_p5["mutations_rejected"] == 12
     assert set(live_p5["axioms_used_union"]) <= {"propext", "Classical.choice", "Quot.sound"}
     assert live_p5["lean_sha256"] == res["probes"]["P5"]["lean_sha256"]
 

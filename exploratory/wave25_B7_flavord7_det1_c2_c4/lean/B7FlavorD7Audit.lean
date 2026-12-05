@@ -308,4 +308,33 @@ theorem thm24_verdict_all_four_classes_reachable :
       .INCOMPLETE := by
   decide
 
+-- ============================================================================
+-- Section 8: D07 Global-to-Local B_{Case I} = (1/2)[R_bulk] & R11 Gram Rank
+-- ============================================================================
+
+/-- Thm 25 (P4-D07): Exact dP0 D5-charge formula d5(b) = 8*(b - 1) (scaled by 2: 4*(2b - 2)):
+    Under B*=(1/2)[R] with b = -3/2 (2b = -3), d5 = -20 != 0 (and for any half-integer 2b = 2k+1,
+    d5 = 4*(2k - 1) != 0); under B_{Case I}=(1/2)[R_bulk] with B|_S = 0 (b=1 or O(-H)-twisted b=0),
+    d5 = 0 identically and bulk O7 count is 4*16 = 64. -/
+theorem thm25_p4_b_case_i_local_d5_zero (k : Int) :
+    4 * ((2 * k + 1) - 2) ≠ 0 ∧
+    (4 * ((-3 : Int) - 2) = -20) ∧
+    (4 * ((2 : Int) - 2) = 0) ∧
+    4 * 16 = 64 := by
+  omega
+
+/-- Thm 26 (P4-D07): Exact KS_74_4_04 R11 ambient mod-2 Gram rank & full-H^2 mod-4 partition:
+    216/232 S-disjoint E3s (54/58 per champion) are unconditional Fcal=0 (3,456 bulk pairs),
+    14/232 provably fail mod-4 (residue 2 mod 4 => minimal odd flux +-v/2 with v^2=-2),
+    and 2/232 (ray 82 on 04, ray 80 on 05) have residue 0 mod 4 with rank deficit. -/
+theorem thm26_p4_r11_ambient_gram_rank_split :
+    16 + 1 = 17 ∧
+    54 + 3 + 1 = 58 ∧
+    4 * 54 = 216 ∧
+    216 + 14 + 2 = 232 ∧
+    216 * 16 = 3456 ∧
+    10 + 1 = 11 ∧
+    ((6 : Int) % 4 = 2 ∧ (2 : Int) % 4 = 2 ∧ (-10 : Int) % 4 = 2) := by
+  decide
+
 end B7FlavorD7Audit

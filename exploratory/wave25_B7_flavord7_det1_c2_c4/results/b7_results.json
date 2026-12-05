@@ -694,6 +694,7 @@
             "frst_seed": 0,
             "frst_cones": 389,
             "frst_vol": 488,
+            "primal_fan_sha256": "d1fe15274a4c217ef83359f155f3f7dd77a18b9a860b613f7901abc4e0362117",
             "S3": 9,
             "c2_dot_S": -6,
             "gram_rank": 1,
@@ -758,6 +759,7 @@
             "frst_seed": 0,
             "frst_cones": 386,
             "frst_vol": 488,
+            "primal_fan_sha256": "0025d17b050ccc6447728ccb163a0f63e4b1ca838e8094fd4c1fafe1e374af38",
             "S3": 9,
             "c2_dot_S": -6,
             "gram_rank": 1,
@@ -822,6 +824,7 @@
             "frst_seed": 0,
             "frst_cones": 378,
             "frst_vol": 480,
+            "primal_fan_sha256": "53b6e8b04e323e24163e60d86a9b8f2da70b2cc48ddf23bcf349500382632fc9",
             "S3": 9,
             "c2_dot_S": -6,
             "gram_rank": 1,
@@ -886,6 +889,7 @@
             "frst_seed": 0,
             "frst_cones": 386,
             "frst_vol": 504,
+            "primal_fan_sha256": "782c824266ef7fb4ba9aa436f6ea3c173172ed2c24586b38d4b9bc04cfda35fa",
             "S3": 9,
             "c2_dot_S": -6,
             "gram_rank": 1,
@@ -950,6 +954,7 @@
             "frst_seed": 0,
             "frst_cones": 385,
             "frst_vol": 504,
+            "primal_fan_sha256": "7fc44eadfb20933eae12e11d5070486a3a7d19d4f76d1fe4cb119227fe28071e",
             "S3": 9,
             "c2_dot_S": -6,
             "gram_rank": 1,
@@ -1014,6 +1019,7 @@
             "frst_seed": 0,
             "frst_cones": 392,
             "frst_vol": 504,
+            "primal_fan_sha256": "71590d8334e4c84fa4417dd88ca56fc42597af54d914da135cb8e343a695775d",
             "S3": 9,
             "c2_dot_S": -6,
             "gram_rank": 1,
@@ -1078,6 +1084,7 @@
             "frst_seed": 0,
             "frst_cones": 382,
             "frst_vol": 504,
+            "primal_fan_sha256": "0239875bfedb51110bb06db63a798556b186810a66a8ceea961a29ee075f702a",
             "S3": 9,
             "c2_dot_S": -6,
             "gram_rank": 1,
@@ -1142,6 +1149,7 @@
             "frst_seed": 0,
             "frst_cones": 378,
             "frst_vol": 480,
+            "primal_fan_sha256": "303c02cf4c114ee393c663e23f12977ac59268e8be34be0e84eb4e508f9c3d78",
             "S3": 9,
             "c2_dot_S": -6,
             "gram_rank": 1,
@@ -2214,72 +2222,340 @@
         {
           "polytope_id": "KS_74_4_04",
           "case_i_p2_ray": 11,
+          "primal_fan_sha256": "782c824266ef7fb4ba9aa436f6ea3c173172ed2c24586b38d4b9bc04cfda35fa",
           "mirror_lattice_index": 1,
           "brauer_group_trivial": true,
           "o7_count": 17,
+          "bulk_o7_count": 16,
           "spin_o7_count": 0,
           "nonspin_o7_count": 17,
           "o7_fw_Bstar_pass_count": 17,
+          "bulk_o7_fw_B_case_i_pass_count": 16,
+          "B_case_i_restricted_to_S_is_zero": true,
+          "B_common_star_ray": 2,
+          "B_common_restricted_to_S_b": 1,
+          "B_common_preserves_bulk_parity": true,
           "e3_count": 58,
           "spin_e3_count": 14,
           "nonspin_e3_count": 44,
           "e3_fw_Bstar_pass_count": 58,
-          "pure_case_i_zero_chiral_E3_D7_pairs": 928,
+          "e3_fw_B_case_i_pass_count": 58,
+          "star_neighbor_e3_half_shifted_count": 3,
+          "o7_full_ambient_mod2_rank_count": 16,
+          "o7_ambient_mod2_rank_deficits": [
+            {
+              "ray": 99,
+              "gf2_rank": 12,
+              "b2": 26,
+              "is_k3": true
+            }
+          ],
+          "e3_full_ambient_mod2_rank_count": 54,
+          "e3_mod4_zero_flux_obstructed_rays": [
+            16,
+            24,
+            40
+          ],
+          "e3_mod4_zero_deficit_rays": [
+            82
+          ],
+          "e3_ambient_mod2_rank_deficits": [
+            {
+              "ray": 16,
+              "gf2_rank": 6,
+              "b2": 8,
+              "self_int_E_minus_Rbulk_sq": 6,
+              "mod4_residue": 2,
+              "zero_flux_obstructed_by_mod4": true
+            },
+            {
+              "ray": 24,
+              "gf2_rank": 7,
+              "b2": 9,
+              "self_int_E_minus_Rbulk_sq": 2,
+              "mod4_residue": 2,
+              "zero_flux_obstructed_by_mod4": true
+            },
+            {
+              "ray": 40,
+              "gf2_rank": 6,
+              "b2": 8,
+              "self_int_E_minus_Rbulk_sq": 6,
+              "mod4_residue": 2,
+              "zero_flux_obstructed_by_mod4": true
+            },
+            {
+              "ray": 82,
+              "gf2_rank": 8,
+              "b2": 14,
+              "self_int_E_minus_Rbulk_sq": 0,
+              "mod4_residue": 0,
+              "zero_flux_obstructed_by_mod4": false
+            }
+          ],
+          "pure_case_i_zero_chiral_E3_D7_pairs_unconditional": 864,
+          "pure_case_i_zero_chiral_E3_D7_pairs_ambient_total": 928,
+          "odd_flux_minimal_pfaffian_status": "OPEN_CONDITIONAL_1210_1221_PLUS_MINUS_F",
           "vectorlike_E3_O7_zero_mode_lifting": "OPEN_CONDITIONAL"
         },
         {
           "polytope_id": "KS_74_4_05",
           "case_i_p2_ray": 18,
+          "primal_fan_sha256": "d1fe15274a4c217ef83359f155f3f7dd77a18b9a860b613f7901abc4e0362117",
           "mirror_lattice_index": 1,
           "brauer_group_trivial": true,
           "o7_count": 17,
+          "bulk_o7_count": 16,
           "spin_o7_count": 1,
           "nonspin_o7_count": 16,
           "o7_fw_Bstar_pass_count": 17,
+          "bulk_o7_fw_B_case_i_pass_count": 16,
+          "B_case_i_restricted_to_S_is_zero": true,
+          "B_common_star_ray": 4,
+          "B_common_restricted_to_S_b": 1,
+          "B_common_preserves_bulk_parity": true,
           "e3_count": 58,
           "spin_e3_count": 6,
           "nonspin_e3_count": 52,
           "e3_fw_Bstar_pass_count": 58,
-          "pure_case_i_zero_chiral_E3_D7_pairs": 928,
+          "e3_fw_B_case_i_pass_count": 58,
+          "star_neighbor_e3_half_shifted_count": 3,
+          "o7_full_ambient_mod2_rank_count": 16,
+          "o7_ambient_mod2_rank_deficits": [
+            {
+              "ray": 97,
+              "gf2_rank": 14,
+              "b2": 26,
+              "is_k3": true
+            }
+          ],
+          "e3_full_ambient_mod2_rank_count": 54,
+          "e3_mod4_zero_flux_obstructed_rays": [
+            15,
+            31,
+            71
+          ],
+          "e3_mod4_zero_deficit_rays": [
+            80
+          ],
+          "e3_ambient_mod2_rank_deficits": [
+            {
+              "ray": 15,
+              "gf2_rank": 6,
+              "b2": 8,
+              "self_int_E_minus_Rbulk_sq": 6,
+              "mod4_residue": 2,
+              "zero_flux_obstructed_by_mod4": true
+            },
+            {
+              "ray": 31,
+              "gf2_rank": 7,
+              "b2": 9,
+              "self_int_E_minus_Rbulk_sq": 2,
+              "mod4_residue": 2,
+              "zero_flux_obstructed_by_mod4": true
+            },
+            {
+              "ray": 71,
+              "gf2_rank": 7,
+              "b2": 9,
+              "self_int_E_minus_Rbulk_sq": 2,
+              "mod4_residue": 2,
+              "zero_flux_obstructed_by_mod4": true
+            },
+            {
+              "ray": 80,
+              "gf2_rank": 8,
+              "b2": 12,
+              "self_int_E_minus_Rbulk_sq": 0,
+              "mod4_residue": 0,
+              "zero_flux_obstructed_by_mod4": false
+            }
+          ],
+          "pure_case_i_zero_chiral_E3_D7_pairs_unconditional": 864,
+          "pure_case_i_zero_chiral_E3_D7_pairs_ambient_total": 928,
+          "odd_flux_minimal_pfaffian_status": "OPEN_CONDITIONAL_1210_1221_PLUS_MINUS_F",
           "vectorlike_E3_O7_zero_mode_lifting": "OPEN_CONDITIONAL"
         },
         {
           "polytope_id": "KS_74_4_28",
           "case_i_p2_ray": 69,
+          "primal_fan_sha256": "53b6e8b04e323e24163e60d86a9b8f2da70b2cc48ddf23bcf349500382632fc9",
           "mirror_lattice_index": 1,
           "brauer_group_trivial": true,
           "o7_count": 17,
+          "bulk_o7_count": 16,
           "spin_o7_count": 0,
           "nonspin_o7_count": 17,
           "o7_fw_Bstar_pass_count": 17,
+          "bulk_o7_fw_B_case_i_pass_count": 16,
+          "B_case_i_restricted_to_S_is_zero": true,
+          "B_common_star_ray": 64,
+          "B_common_restricted_to_S_b": 1,
+          "B_common_preserves_bulk_parity": true,
           "e3_count": 58,
           "spin_e3_count": 7,
           "nonspin_e3_count": 51,
           "e3_fw_Bstar_pass_count": 58,
-          "pure_case_i_zero_chiral_E3_D7_pairs": 928,
+          "e3_fw_B_case_i_pass_count": 58,
+          "star_neighbor_e3_half_shifted_count": 3,
+          "o7_full_ambient_mod2_rank_count": 16,
+          "o7_ambient_mod2_rank_deficits": [
+            {
+              "ray": 96,
+              "gf2_rank": 14,
+              "b2": 26,
+              "is_k3": true
+            }
+          ],
+          "e3_full_ambient_mod2_rank_count": 54,
+          "e3_mod4_zero_flux_obstructed_rays": [
+            2,
+            11,
+            62,
+            79
+          ],
+          "e3_mod4_zero_deficit_rays": [],
+          "e3_ambient_mod2_rank_deficits": [
+            {
+              "ray": 2,
+              "gf2_rank": 6,
+              "b2": 8,
+              "self_int_E_minus_Rbulk_sq": 6,
+              "mod4_residue": 2,
+              "zero_flux_obstructed_by_mod4": true
+            },
+            {
+              "ray": 11,
+              "gf2_rank": 7,
+              "b2": 9,
+              "self_int_E_minus_Rbulk_sq": 2,
+              "mod4_residue": 2,
+              "zero_flux_obstructed_by_mod4": true
+            },
+            {
+              "ray": 62,
+              "gf2_rank": 6,
+              "b2": 8,
+              "self_int_E_minus_Rbulk_sq": 6,
+              "mod4_residue": 2,
+              "zero_flux_obstructed_by_mod4": true
+            },
+            {
+              "ray": 79,
+              "gf2_rank": 7,
+              "b2": 9,
+              "self_int_E_minus_Rbulk_sq": 2,
+              "mod4_residue": 2,
+              "zero_flux_obstructed_by_mod4": true
+            }
+          ],
+          "pure_case_i_zero_chiral_E3_D7_pairs_unconditional": 864,
+          "pure_case_i_zero_chiral_E3_D7_pairs_ambient_total": 928,
+          "odd_flux_minimal_pfaffian_status": "OPEN_CONDITIONAL_1210_1221_PLUS_MINUS_F",
           "vectorlike_E3_O7_zero_mode_lifting": "OPEN_CONDITIONAL"
         },
         {
           "polytope_id": "KS_74_4_29",
           "case_i_p2_ray": 52,
+          "primal_fan_sha256": "303c02cf4c114ee393c663e23f12977ac59268e8be34be0e84eb4e508f9c3d78",
           "mirror_lattice_index": 1,
           "brauer_group_trivial": true,
           "o7_count": 17,
+          "bulk_o7_count": 16,
           "spin_o7_count": 1,
           "nonspin_o7_count": 16,
           "o7_fw_Bstar_pass_count": 17,
+          "bulk_o7_fw_B_case_i_pass_count": 16,
+          "B_case_i_restricted_to_S_is_zero": true,
+          "B_common_star_ray": 28,
+          "B_common_restricted_to_S_b": 1,
+          "B_common_preserves_bulk_parity": true,
           "e3_count": 58,
           "spin_e3_count": 2,
           "nonspin_e3_count": 56,
           "e3_fw_Bstar_pass_count": 58,
-          "pure_case_i_zero_chiral_E3_D7_pairs": 928,
+          "e3_fw_B_case_i_pass_count": 58,
+          "star_neighbor_e3_half_shifted_count": 3,
+          "o7_full_ambient_mod2_rank_count": 16,
+          "o7_ambient_mod2_rank_deficits": [
+            {
+              "ray": 96,
+              "gf2_rank": 17,
+              "b2": 27,
+              "is_k3": true
+            }
+          ],
+          "e3_full_ambient_mod2_rank_count": 54,
+          "e3_mod4_zero_flux_obstructed_rays": [
+            15,
+            64,
+            75,
+            78
+          ],
+          "e3_mod4_zero_deficit_rays": [],
+          "e3_ambient_mod2_rank_deficits": [
+            {
+              "ray": 15,
+              "gf2_rank": 6,
+              "b2": 8,
+              "self_int_E_minus_Rbulk_sq": 6,
+              "mod4_residue": 2,
+              "zero_flux_obstructed_by_mod4": true
+            },
+            {
+              "ray": 64,
+              "gf2_rank": 7,
+              "b2": 9,
+              "self_int_E_minus_Rbulk_sq": 2,
+              "mod4_residue": 2,
+              "zero_flux_obstructed_by_mod4": true
+            },
+            {
+              "ray": 75,
+              "gf2_rank": 6,
+              "b2": 8,
+              "self_int_E_minus_Rbulk_sq": 6,
+              "mod4_residue": 2,
+              "zero_flux_obstructed_by_mod4": true
+            },
+            {
+              "ray": 78,
+              "gf2_rank": 10,
+              "b2": 12,
+              "self_int_E_minus_Rbulk_sq": -10,
+              "mod4_residue": 2,
+              "zero_flux_obstructed_by_mod4": true
+            }
+          ],
+          "pure_case_i_zero_chiral_E3_D7_pairs_unconditional": 864,
+          "pure_case_i_zero_chiral_E3_D7_pairs_ambient_total": 928,
+          "odd_flux_minimal_pfaffian_status": "OPEN_CONDITIONAL_1210_1221_PLUS_MINUS_F",
           "vectorlike_E3_O7_zero_mode_lifting": "OPEN_CONDITIONAL"
         }
       ],
+      "global_to_local_B_field_resolution": {
+        "B_full_R_on_S_restriction": "-(3/2) H (half-integral => d5 = 8*(-3/2 - 1) = -20 != 0 clash with SU(7)xSO(3))",
+        "B_case_i_definition": "(1/2)[R_bulk] = (1/2)([R] - [S]) in (1/2) H^2_+(X, Z)",
+        "B_case_i_on_S_restriction": "0 identically (matches 1706.06128v3 Eq. 3.12; preserves d5 = 0 with O(-H)-twisted branes)",
+        "B_common_definition": "(1/2)[R_bulk] + [D_star0] (e.g. D_2 on R11, S^2.D_2=-3 => b=+1 exact in unmodified B2 Mukai convention)",
+        "bulk_o7_fw_pass_under_B_common": "64/64",
+        "s_disjoint_e3_ambient_fw_pass_under_B_common": "232/232",
+        "s_disjoint_e3_unconditional_full_H2_zero_flux": "216/232",
+        "s_disjoint_e3_provably_obstructed_mod4_nonzero_odd_flux_required": "14/232",
+        "s_disjoint_e3_mod4_zero_rank_deficit_open": "2/232",
+        "star_neighbor_e3_half_shifted": "12/12 (cleanly excluded from neutral Fcal=0 condensers; 73/73 rank retained)"
+      },
       "totals": {
         "o7_fw_pass": "68/68",
+        "bulk_o7_fw_B_case_i_pass": "64/64",
         "e3_fw_pass": "232/232",
-        "zero_chiral_E3_D7_pairs_under_Fcal_zero": 3712
+        "e3_unconditional_full_H2_zero_flux": "216/232",
+        "e3_mod4_zero_flux_obstructed": "14/232",
+        "e3_mod4_zero_deficit_open": "2/232",
+        "zero_chiral_E3_D7_pairs_unconditional_full_H2": 3456,
+        "zero_chiral_E3_D7_pairs_under_Fcal_zero": 3712,
+        "r11_full_ambient_mod2_rank_e3": "54/58"
       },
       "surface_spin_classification": {
         "F0": {
@@ -2299,19 +2575,19 @@
         }
       },
       "geometric_regime_magnetized_d7_status": "OPEN_CONDITIONAL_NON_AMPLE_K3_AND_E3_OVERLAP",
-      "summary": "All 5/5 B1b champions have exact SNF [1,1,1,1] (mirror_lattice_index=1, Br(X)=0), clearing the index-2 Brauer torsion caveat of B1. Under arXiv:2611.05480v1 B*=(1/2)[R], 68/68 O7-planes and 232/232 rigid E3-instantons across the 4 Case I (74,4) champions satisfy exact integral FW quantization (0 failures), giving Fcal_{D7_a} = Fcal_{E3} = 0 and I_{E3, D7_a} = 0 identically on all 3,712 pure Case I (E3, bulk-O7) pairs; vector-like E3-O7 zero-mode lifting and magnetized flavor/geometric D7s remain OPEN."
+      "summary": "All 5/5 B1b champions have exact SNF [1,1,1,1] (mirror_lattice_index=1, Br(X)=0). Under common global-to-local B_common = (1/2)[R_bulk] + [D_star0] (giving b=+1 on S=P^2 for unmodified B2 SU(7)xSO(3) d5=0, Q_quot=11/4, and B_{Case I}=(1/2)[R_bulk] giving B|_S=0), 64/64 bulk O7-planes pass unconditionally (Fcal=0, 0 extra bulk D3 debit). Across the 232 S-disjoint rigid E3s, exact GF(2) ambient Gram rank + (c1(E)-R_bulk|_E)^2 mod 4 prove: 216/232 (54/58 per champion) pass Fcal_E=0 unconditionally in full H^2(E,Z) (3,456 unconditional zero-chiral bulk pairs), 14/232 (3/4 deficit E3s on 04/05, 4/4 on 28/29) PROVABLY FAIL Fcal_E=0 (residue 2 mod 4) and require minimal sigma-odd flux +-v/2 (v^2=-2, +1/(4g_s) action shift, Pfaffian non-cancellation OPEN), and 2/232 (ray 82 on 04, ray 80 on 05) have residue 0 mod 4 with rank deficit."
     },
     "P5": {
       "probe": "P5",
       "grade": "VERIFIED_PASS",
       "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
       "lean_file": "lean/B7FlavorD7Audit.lean",
-      "lean_sha256": "22b9395263a023a79f5e97a75378b768728fe15d2894dc0227d642700695b44f",
+      "lean_sha256": "f3edf5d9570b96dae1b03c71196d260aff971400f4031296c5ae3d1fa8f59800",
       "pure_init_zero_imports": true,
       "warnings_count": 0,
       "forbidden_token_hits": 0,
-      "theorem_count": 24,
-      "axiom_free_theorem_count": 15,
+      "theorem_count": 26,
+      "axiom_free_theorem_count": 16,
       "axioms_used_union": [
         "Classical.choice",
         "Quot.sound",
@@ -2368,10 +2644,16 @@
           "propext"
         ],
         "B7FlavorD7Audit.thm23_verdict_observed_b7_outcome": [],
-        "B7FlavorD7Audit.thm24_verdict_all_four_classes_reachable": []
+        "B7FlavorD7Audit.thm24_verdict_all_four_classes_reachable": [],
+        "B7FlavorD7Audit.thm25_p4_b_case_i_local_d5_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "B7FlavorD7Audit.thm26_p4_r11_ambient_gram_rank_split": []
       },
-      "mutations_tested": 10,
-      "mutations_rejected": 10,
+      "mutations_tested": 12,
+      "mutations_rejected": 12,
       "mutation_results": [
         {
           "mutation": "mut01_p1a_lefschetz_150_to_152",
@@ -2420,6 +2702,16 @@
         },
         {
           "mutation": "mut10_verdict_false_promotion",
+          "rejected": true,
+          "returncode": 1
+        },
+        {
+          "mutation": "mut11_p4_d5_minus20_to_0",
+          "rejected": true,
+          "returncode": 1
+        },
+        {
+          "mutation": "mut12_p4_r11_rank_54_to_55",
           "rejected": true,
           "returncode": 1
         }

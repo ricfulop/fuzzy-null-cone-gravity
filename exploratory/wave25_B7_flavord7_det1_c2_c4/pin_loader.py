@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -32,10 +33,17 @@ def loads_strict_json(raw: bytes | str) -> Any:
     def _reject_const(token: str) -> None:
         raise ValueError(f"Forbidden non-RFC8259 JSON constant: {token!r}")
 
+    def _parse_finite_float(token: str) -> float:
+        val = float(token)
+        if not math.isfinite(val):
+            raise ValueError(f"Non-finite JSON float overflow: {token!r}")
+        return val
+
     return json.loads(
         text,
         object_pairs_hook=_reject_dups,
         parse_constant=_reject_const,
+        parse_float=_parse_finite_float,
     )
 
 
