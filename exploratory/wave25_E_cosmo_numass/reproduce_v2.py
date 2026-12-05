@@ -51,9 +51,9 @@ Scope so far:
   - T31_partition (D102; a kill check from D104 on calcite #8709): calcite's partition invariant (board 2494, D53) for the
     straddles I19 and I43 on the v2.8 gate, with the cells, the 14 subregion probes and the 20 single inclusion flips. It
     kills M1, M2, M4, M8, M15 and M19, the six mutants it measures.
-  - T31_handoff (D103): the handoff carries each boundary of the v2.8 and v2.9 gates by reference (D50), never as a
-    decimal: each record equals its gate entry, rebuilds its radicands and certified bracket, and no bracket or long
-    decimal appears in the handoff. Measured per mutant and not a kill check.
+  - T31_handoff (D103; a kill check from D105 on calcite #8813): the handoff carries each boundary of the v2.8 and v2.9
+    gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
+    bracket, and no bracket or long decimal appears in the handoff. It kills M5, the one mutant it measures.
 
 Outside this work (later slices): mutants M20 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M19, M30, M33, M38, M39 and M42 are registered).
 
@@ -250,7 +250,7 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              "M2": ["T17", "T22", "T24", "T31_partition", "T32", "T33", "points", "rows"],
              "M3": ["points", "rows"],
              "M4": ["T17", "T22", "T24", "T31_partition", "T32", "T33", "points", "rows"],
-             "M5": ["T22", "T24", "T32", "T34", "points", "rule_b"],
+             "M5": ["T22", "T24", "T31_handoff", "T32", "T34", "points", "rule_b"],
              "M6": ["T22", "T24", "T32", "T34", "points", "rows"],
              "M7": ["T14"],
              "M8": ["T17", "T24", "T28", "T31_partition", "points", "rows"],
@@ -272,9 +272,10 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # changes a numerics input, so no kill set before D95 changes. T23 joined at D101 with the guard on the eight
 # fixtures B25, B26 and I32 to I37: M17, M18 and M19 move some of them and no other mutant does, so only their
 # kill sets change. T31_partition (D102) joins at D104 on calcite's ruling (#8709): it kills M1, M2, M4, M8, M15 and M19, the
-# six mutants it measures, and no other set changes. T31_handoff (D103) is measured per mutant, not a kill check until calcite rules.
-KILL_CHECKS = ("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22",
-               "T14", "T23")
+# six mutants it measures, and no other set changes. T31_handoff (D103) joins at D105 on calcite's ruling (#8813): it kills M5
+# alone, the one mutant it measures, and no other set changes.
+KILL_CHECKS = ("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
+               "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
 EXPECTED_CROSSINGS = ("I05", "I11", "I12", "I14", "I19", "I21", "I24", "I27", "I30", "I43")
 
@@ -2269,7 +2270,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D104",
+        "decision": "D105",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},

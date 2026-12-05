@@ -1593,3 +1593,32 @@ and whether a handoff file is written, under which name (calcite).
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (265 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, forty-fourth commit (E-cosmo D105)
+
+Calcite ruled on T31_handoff (board #8813, answering #8800): it joins KILL_CHECKS as a separate decision, and M5 is its only
+kill. This commit does that. The handoff stays the handoff block of the canonical slice-1 results JSON, six v2.8 and nine v2.9
+records, with no standalone handoff file.
+
+- **Kill roster.** KILL_CHECKS gains T31_handoff after T31_partition. KILLED_BY gains it for M5 and for no other mutant.
+  The M5 kill list stays sorted.
+- **Measured set.** T31_handoff fails under M5 alone, where the handoff fails to rebuild the frozen radicands. M5's kill set
+  is now T22, T24, T31_handoff, T32, T34, points and rule_b. The base run passes it, so the base kill set is still empty.
+  29 of 29 mutants still match their expected sets.
+- **Unchanged.** The T31 boundary-reference check, T31_partition, the pinned v2.8 and v2.9 gates and the handoff record
+  itself. T34_gap_claim is still the only baseline FAIL.
+
+Results sha256 9ff895732d08b02d5e7f4bb35f5613ccbbedb8e8abbdec0ca542e480420f1770 (was dce90c69e45137466faaff91d534fa6db86a4e9811a12f76014da7a4ce2653e8). The record differs from D104 only in the decision, and in the M5 kill and expected
+lists.
+
+Tests. The M5 kill test and its parametrized entry include T31_handoff, and the test name now says seven registered checks.
+The two T31_handoff tests are renamed: one checks that T31_handoff is in KILL_CHECKS and passes on the base run, and the
+other checks that it kills exactly M5 and that every mutant matches its expected set. A stale comment in the T31_partition
+section (test line 2257) said the check was not a kill check; it now gives the D104 state. 265 tests pass under -W error
+with 0 skipped (no test added).
+
+Still open in this slice: M20 to M29, M31, M32, M34 to M37, M40 and M41, and the gate-owner scope rulings for them.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (265 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.

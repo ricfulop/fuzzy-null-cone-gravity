@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D104).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D105).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -900,7 +900,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M2", ["T17", "T22", "T24", "T31_partition", "T32", "T33", "points", "rows"]),
     ("M3", ["points", "rows"]),
     ("M4", ["T17", "T22", "T24", "T31_partition", "T32", "T33", "points", "rows"]),
-    ("M5", ["T22", "T24", "T32", "T34", "points", "rule_b"]),
+    ("M5", ["T22", "T24", "T31_handoff", "T32", "T34", "points", "rule_b"]),
     ("M6", ["T22", "T24", "T32", "T34", "points", "rows"]),
     ("M7", ["T14"]),
     ("M8", ["T17", "T24", "T28", "T31_partition", "points", "rows"]),
@@ -1210,13 +1210,13 @@ def test_M5_floors_move_by_the_amounts_the_preflight_reported():
     assert abs((mut["IO"] - base["IO"]) - Decimal("0.0005243059675")) < Decimal("1e-13")
 
 
-def test_M5_kills_by_the_six_registered_checks_and_leaves_the_gate_and_the_switch_unchanged(gates):
+def test_M5_kills_by_the_seven_registered_checks_and_leaves_the_gate_and_the_switch_unchanged(gates):
     gate28, gate29 = gates
     before = copy.deepcopy(gate29)
     fails, _ = rp.run_checks(gate28, gate29, "M5")
     assert gate29 == before                       # the mutant writes nothing into the gate
     assert not rp.CENTRAL_IC19                    # the switch is off again after the run
-    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == ["T22", "T24", "T32", "T34", "points", "rule_b"]
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == ["T22", "T24", "T31_handoff", "T32", "T34", "points", "rule_b"]
     assert fails["rows"] == []                    # the row check stays clean under M5
 
 
@@ -2254,7 +2254,7 @@ def test_T23_each_switch_breaks_exactly_the_fixtures_it_moves_and_no_window_rais
 
 # Calcite's partition invariant (board 2494, D53) on the v2.8 gate: I19 and I43 are cut at their breakpoints into the cells
 # below, each with its verdict. The edges S_min and S_max have no decimal of their own, so each is read at its certified
-# 41-place bracket (floor and ceiling). The check is measured per mutant and is not a kill check until calcite rules (D102).
+# 41-place bracket (floor and ceiling). The check is measured per mutant; calcite made it a kill check on #8709 (D104).
 PARTITION_CELLS = {
     "I19": [(0, True, 0, True, "FAIL_OSC"), (0, False, 1, False, "FAIL_OSC"), (1, True, 1, True, "SURVIVES_OSC_LCDM"),
             (1, False, 2, False, "SURVIVES_OSC_LCDM"), (2, True, 2, True, "SURVIVES_OSC_LCDM")],
@@ -2548,7 +2548,7 @@ def test_T22_a_tampered_box_edge_string_is_caught(gates):
 
 # ---------------------------------------------------------------- T31_handoff, the handoff by reference (D103)
 
-HANDOFF_MEASURED_FAILS = ["M5"]   # measured on the base gates at D103; not a kill check
+HANDOFF_MEASURED_FAILS = ["M5"]   # measured on the base gates at D103; a kill check from D105, and M5 is its only kill
 
 
 def _handoff(gates):
@@ -2559,10 +2559,10 @@ def _rec(handoff, gate_name, name):
     return next(r for r in handoff[gate_name] if r["name"] == name)
 
 
-def test_T31_handoff_passes_on_the_base_run_and_is_not_a_kill_check(gates):
+def test_T31_handoff_is_a_kill_check_from_D105_and_passes_on_the_base_run(gates):
     fails, record = rp.run_checks(gates[0], gates[1])
     assert fails["T31_handoff"] == []
-    assert "T31_handoff" not in rp.KILL_CHECKS
+    assert "T31_handoff" in rp.KILL_CHECKS          # calcite ruled it a kill check on #8813 (D105)
     assert record["handoff"] == _handoff(gates)
 
 
@@ -2653,13 +2653,14 @@ def test_T31_handoff_gives_a_shared_boundary_one_record_in_both_gates(gates):
     assert any("two gates give different records" in f for f in rp.check_T31_handoff(handoff, gate28, changed))
 
 
-def test_T31_handoff_is_measured_per_mutant_and_no_kill_set_changes(gates):
+def test_T31_handoff_kills_exactly_the_mutant_it_measures(gates):
     gate28, gate29 = gates
     measured = sorted(m for m in rp.MUTANTS if rp.run_checks(gate28, gate29, m)[0]["T31_handoff"])
     assert measured == HANDOFF_MEASURED_FAILS
     mutants = rp.build_report()["mutants"]
     assert sorted(m for m in mutants if mutants[m]["T31_handoff_fails"]) == HANDOFF_MEASURED_FAILS
-    assert all("T31_handoff" not in mutants[m]["kills"] for m in mutants)
+    assert all(("T31_handoff" in mutants[m]["kills"]) == (m in HANDOFF_MEASURED_FAILS) for m in mutants)
+    assert all(mutants[m]["as_expected"] for m in mutants)
 
 
 # ---------------------------------------------------------------- hygiene
