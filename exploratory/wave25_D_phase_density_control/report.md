@@ -40,6 +40,24 @@ and evidence of within-window equilibration and between-window overlap.
 These are conditions for a transfer test, and this package leaves the
 audited SU(5) readiness decision to D1.
 
+## Independent audit
+
+The independent D2 audit at `91fb2df` reproduced the frozen HOLD
+(7/8 numerical-oracle gates and 0/8 sampled gates). Closed-form restricted
+Gaussian integrals and independent Fourier integration confirmed the
+quartic sign reversal on the negative mixture. At window width 0.020,
+the quartic estimate remained positive at 0.0046984, with exact target
+−0.0122033. The independent negative-mixture estimates agreed with the
+original signed quartic replay within 1.58 × 10⁻¹² at the frozen widths.
+[Independent D2 audit](../wave25-X-D2-phase-density-audit-2026-12-04/report.md)
+
+The audit also measured the fine strong-normal piecewise oracle's relative
+error of 1.357 × 10⁻⁵, compared with 8.51 × 10⁻¹¹ when the exact Gaussian
+slopes replace the finite bisection. Both clear the frozen oracle threshold.
+The run remains pinned at `c7ae62c`. The follow-up audit confirmed closure
+of D2A06 after `d94aa8e` added the configurable Spark load ceiling.
+No Spark workload was used for this check.
+
 ## Honest Open Limits
 
 Eight IID synthetic replications per setting give descriptive RMSEs.
