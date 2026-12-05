@@ -308,3 +308,32 @@ def test_witness_N_matrices_export_replays_det_and_linear_system() -> None:
             assert p[0] == 0
         assert sum(Fraction(k) * pv for k, pv in zip(K, p)) == 0
         assert Fraction(-sum(m * k for m, k in zip(M, K)), 2) == Fraction(row["Q_PFV"])
+
+
+def test_b1_handoff_vertex_hash_join_and_moritz_scope() -> None:
+    """Verify @voxel #710 B1-alias <-> B2 vertex-hash ID preservation and Moritz Eq. 4.65 scope gating."""
+    from reproduce import canonical_ks_vertex_hash_id, classify_b1_lcs_pfv_scope
+
+    verts_59_3 = [
+        [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0],
+        [-2, 0, -1, 0], [-2, -1, 0, 0], [1, 1, 1, 2], [-3, -1, -1, -2],
+    ]
+    verts_75_3 = [
+        [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0],
+        [1, 1, 1, 2], [-4, -2, -1, 0], [-5, -3, -1, -2],
+    ]
+    verts_58_4 = [
+        [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [1, 1, 1, 2],
+        [-3, -1, -1, -2], [-2, 0, -1, 0], [-2, -1, 0, 0], [1, 1, 1, 1],
+    ]
+    # Exact match to @voxel #710 verified join (order-invariant)
+    assert canonical_ks_vertex_hash_id(59, 3, verts_59_3) == "ks_h59_3_167d46278021"
+    assert canonical_ks_vertex_hash_id(59, 3, list(reversed(verts_59_3))) == "ks_h59_3_167d46278021"
+    assert canonical_ks_vertex_hash_id(75, 3, verts_75_3) == "ks_h75_3_10e89deb4185"
+    assert canonical_ks_vertex_hash_id(58, 4, verts_58_4) == "ks_h58_4_d1056aa39c59"
+
+    # Moritz Eq. (4.65) LCS scope classification
+    assert classify_b1_lcs_pfv_scope("CERTIFIED_H3_MINUS", 0, 0, 1) == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
+    assert classify_b1_lcs_pfv_scope("COVERING_BENCHMARK_CONDITIONAL", 0, 1, 0) == "NON_LCS_SIGN_FLIP_BENCHMARK_ONLY"
+    assert classify_b1_lcs_pfv_scope("CERTIFIED_H3_MINUS", 0, 0, 0) == "NON_LCS_SIGN_FLIP_BENCHMARK_ONLY"
+    assert classify_b1_lcs_pfv_scope("COVERING_BENCHMARK_CONDITIONAL", 2, 0, 0) == "CONDITIONAL_REQUIRES_SUBLATTICE_AND_LCS_CHECK"

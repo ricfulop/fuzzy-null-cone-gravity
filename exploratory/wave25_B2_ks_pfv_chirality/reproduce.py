@@ -12,9 +12,11 @@ Modes:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from fractions import Fraction
 from pathlib import Path
+from typing import Any
 
 from chiral_quiver import build_local_quiver_catalog, evaluate_polytope_pfv_against_quivers
 from lean_verify import verify_lean
@@ -28,7 +30,35 @@ from verdict import quiver_row_grade
 ROOT = Path(__file__).resolve().parent
 
 
-def run_b1_handoff(handoff_path: Path) -> Path:
+def canonical_ks_vertex_hash_id(
+    h11: int, h21: int, dual_vertices_m: list[list[int]] | list[tuple[int, ...]]
+) -> str:
+    """Compute B2's canonical vertex-hash ID matching ks_fetch.py (closes @voxel #710 join)."""
+    verts = sorted(tuple(int(x) for x in v) for v in dual_vertices_m)
+    digest = hashlib.sha256(repr(verts).encode("utf-8")).hexdigest()[:12]
+    return f"ks_h{int(h11)}_{int(h21)}_{digest}"
+
+
+def classify_b1_lcs_pfv_scope(
+    orientifold_status: str,
+    h11_minus: int,
+    h21_plus: int,
+    trilayer_count: int,
+) -> str:
+    """Classify LCS PFV admissibility under Moritz (2305.06363 Sec. 4.8 Eq. 4.65)."""
+    if (
+        orientifold_status == "CERTIFIED_H3_MINUS"
+        and h11_minus == 0
+        and h21_plus == 0
+        and trilayer_count >= 1
+    ):
+        return "CERTIFIED_H3_MINUS_LCS_TRILAYER"
+    if h11_minus == 0 and (h21_plus > 0 or trilayer_count == 0):
+        return "NON_LCS_SIGN_FLIP_BENCHMARK_ONLY"
+    return "CONDITIONAL_REQUIRES_SUBLATTICE_AND_LCS_CHECK"
+
+
+def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
     """Evaluate B1 certified orientifold geometry records with exact PFV + quiver screen."""
     gate = json.loads((ROOT / "design_gate.json").read_text(encoding="utf-8"))
     req_fields = set(gate["b1_b2_handoff_schema"]["required_fields"])
@@ -43,21 +73,49 @@ def run_b1_handoff(handoff_path: Path) -> Path:
         missing = sorted(req_fields - set(cand.keys()))
         if missing:
             raise ValueError(f"B1 candidate {cand.get('id')} missing fields: {missing}")
+        h11 = int(cand["h11"])
         h21 = int(cand["h21"])
         if str(h21) not in boxes:
             continue
-        pair = ReflexivePair([tuple(int(x) for x in v) for v in cand["dual_vertices_M"]])
+        verts_m = [tuple(int(x) for x in v) for v in cand["dual_vertices_M"]]
+        pair = ReflexivePair(verts_m)
         trilayer_hits = check_moritz_trilayer(pair)
         gravity_intake = cand.get("short_range_gravity_intake", {"model": "unmatched"})
         poly_id = cand.get("polytope_id", cand["id"])
+        b2_vid = canonical_ks_vertex_hash_id(h11, h21, verts_m)
+        h11_minus = int(cand["h11_minus"])
+        h21_plus = int(cand["h21_plus"])
+        h21_minus = int(cand["h21_minus"])
+        moritz_lcs_ok: bool | None = (len(trilayer_hits) > 0) if h11_minus == 0 else None
+        lcs_scope = classify_b1_lcs_pfv_scope(
+            str(cand["orientifold_flux_lattice_status"]),
+            h11_minus,
+            h21_plus,
+            len(trilayer_hits),
+        )
+        link4_slots = {
+            "thermal_axiverse_delta_neff": "OPEN_no_reheating_or_light_mode_census",
+            "axiverse_fa_and_superradiance": "OPEN_no_stabilized_tau_a_or_Lambda_UV",
+            "proton_decay_C4": "OPEN_local_GUT_unbroken",
+            "short_range_gravity": "OPEN_no_stabilized_KK_scale",
+        }
         geom = build_mirror_period_geometry(pair, allow_simplicial_trilayer=True)
         if geom is None or not geom["monodromy_Sp_Z_all_pass"]:
             results.append(
                 {
                     "id": cand["id"],
                     "polytope_id": poly_id,
+                    "b2_vertex_hash_id": b2_vid,
+                    "h11": h11,
+                    "h21": h21,
+                    "h11_minus": h11_minus,
+                    "h21_plus": h21_plus,
+                    "h21_minus": h21_minus,
                     "short_range_gravity_intake": gravity_intake,
+                    "link4_readiness_slots": link4_slots,
                     "moritz_trilayer_hits": trilayer_hits,
+                    "moritz_eq465_lcs_compatible": moritz_lcs_ok,
+                    "lcs_pfv_scope": lcs_scope,
                     "status": "MIRROR_FRST_OR_SPZ_UNAVAILABLE",
                 }
             )
@@ -76,7 +134,7 @@ def run_b1_handoff(handoff_path: Path) -> Path:
         )
         poly_rec = {
             "id": cand["id"],
-            "h11": int(cand["h11"]),
+            "h11": h11,
             "h21": h21,
             "L_budget": str(l_bud),
             "orientifold_flux_lattice_status": cand["orientifold_flux_lattice_status"],
@@ -93,14 +151,21 @@ def run_b1_handoff(handoff_path: Path) -> Path:
             {
                 "id": cand["id"],
                 "polytope_id": poly_id,
-                "h11": int(cand["h11"]),
+                "b2_vertex_hash_id": b2_vid,
+                "h11": h11,
                 "h21": h21,
+                "h11_minus": h11_minus,
+                "h21_plus": h21_plus,
+                "h21_minus": h21_minus,
                 "L_budget": str(l_bud),
                 "orientifold_flux_lattice_status": cand["orientifold_flux_lattice_status"],
+                "moritz_eq465_lcs_compatible": moritz_lcs_ok,
+                "lcs_pfv_scope": lcs_scope,
                 "S_type": cand["S_type"],
                 "o7_hits_S": cand["o7_hits_S"],
                 "neutral_condenser_rank": cand["neutral_condenser_rank"],
                 "short_range_gravity_intake": gravity_intake,
+                "link4_readiness_slots": link4_slots,
                 "moritz_trilayer_hits": trilayer_hits,
                 "mirror_smooth_unimodular": geom["smooth_unimodular"],
                 "mirror_basis_method": geom["basis_method"],
@@ -113,12 +178,12 @@ def run_b1_handoff(handoff_path: Path) -> Path:
             }
         )
 
-    out_path = ROOT / "b1_handoff_evaluated.json"
-    out_path.write_text(
+    dest = out_path if out_path is not None else (ROOT / "b1_handoff_evaluated.json")
+    dest.write_text(
         json.dumps({"source_handoff": str(handoff_path), "results": results}, indent=2, allow_nan=False) + "\n",
         encoding="utf-8",
     )
-    return out_path
+    return dest
 
 
 def main() -> None:
