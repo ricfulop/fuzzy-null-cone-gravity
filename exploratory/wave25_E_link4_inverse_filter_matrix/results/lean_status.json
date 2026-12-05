@@ -65,6 +65,12 @@
     ],
     "e1a_equality_non_excluded": [],
     "e1b_dune_strictly_extends_sk": [],
+    "e1b_hk_strictly_extends_dune": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ecosmo_v2_2_survival_edge_contact_unresolved": [],
     "ecosmo_v2_buffer_and_marginal_unresolved": [],
     "ecosmo_v2_de_above_floor_never_excluded": [
       "propext",
@@ -103,7 +109,7 @@
   "has_native_decide": false,
   "has_sorry": false,
   "lean_file": "lean/InverseFilterMatrix.lean",
-  "lean_file_sha256": "ef0405ff72dcc5cda95cc0f9e2dae63b3d78f766a5106aa3a08b8203ffd295e9",
+  "lean_file_sha256": "e351bfe8be95adefd261ae42942137596604078993fed4f0adb8ab6a23205f91",
   "lean_version": "4.36.0",
   "mutations": [
     {
@@ -165,13 +171,18 @@
       "exit_code": 1,
       "id": "M12_splitting_corner_ignores_qsq",
       "killed": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M13_ecosmo_v2_2_contact_survives",
+      "killed": true
     }
   ],
-  "mutations_killed": 12,
-  "mutations_total": 12,
+  "mutations_killed": 13,
+  "mutations_total": 13,
   "pure_init_only": true,
   "schema": "wave25-E-matrix-lean-status/1",
-  "theorem_count": 32,
+  "theorem_count": 34,
   "theorems": [
     "aggregate_append_excluded",
     "aggregate_excluded_dominates",
@@ -194,6 +205,8 @@
     "desi_dr2_no_window_nonempty",
     "e1a_equality_non_excluded",
     "e1b_dune_strictly_extends_sk",
+    "e1b_hk_strictly_extends_dune",
+    "ecosmo_v2_2_survival_edge_contact_unresolved",
     "ecosmo_v2_buffer_and_marginal_unresolved",
     "ecosmo_v2_de_above_floor_never_excluded",
     "ecosmo_v2_io_two_tier_order",

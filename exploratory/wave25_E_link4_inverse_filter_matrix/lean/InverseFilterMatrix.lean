@@ -348,6 +348,7 @@ def classifyNuV2 (ord : NuOrdering) (cosmo : NuCosmology) (s : Nat) : SlotStatus
     | .de => SlotStatus.unresolved
     | .lcdm =>
       if s > killSum then SlotStatus.excluded
+      else if s == survivalEdge then SlotStatus.unresolved
       else if s > survivalEdge then SlotStatus.unresolved
       else SlotStatus.compatible
 
@@ -417,6 +418,19 @@ theorem gravity_non_single_yukawa_model_never_excludes (matched : Bool) (aLo aHi
     classifyGravityJsonModel false matched aLo aHi lLo lHi = SlotStatus.templateRequired := by
   rfl
 
+-- (33) E-cosmo v2.2 exact survival-edge contact (0.101 NO, 0.133 IO) and DE marginal rows map to UNRESOLVED (#1110/#1144).
+theorem ecosmo_v2_2_survival_edge_contact_unresolved :
+    classifyNuV2 .no .lcdm 101000000 = SlotStatus.unresolved ∧
+    classifyNuV2 .io .lcdm 133000000 = SlotStatus.unresolved ∧
+    classifyNuV2 .no .de 58000000 = SlotStatus.unresolved ∧
+    classifyNuV2 .io .de 98500000 = SlotStatus.unresolved := by
+  decide
+
+-- (34) E1b Hyper-K 10-yr forecast (3.2e34 yr) strictly extends DUNE 400 kt-yr (1.3e34 yr) and SK observed (5.9e33 yr), scaled 10^32 yr.
+theorem e1b_hk_strictly_extends_dune :
+    (59 : Nat) < 130 ∧ (130 : Nat) < 320 := by
+  omega
+
 #print axioms aggregate_excluded_dominates
 #print axioms aggregate_append_excluded
 #print axioms aggregate_survives_iff_all_compatible
@@ -449,3 +463,5 @@ theorem gravity_non_single_yukawa_model_never_excludes (matched : Bool) (aLo aHi
 #print axioms decimal_precision_lambda_38p6_and_100_exact
 #print axioms exact_splitting_algebraic_sign_926
 #print axioms gravity_non_single_yukawa_model_never_excludes
+#print axioms ecosmo_v2_2_survival_edge_contact_unresolved
+#print axioms e1b_hk_strictly_extends_dune

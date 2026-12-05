@@ -1,4 +1,4 @@
-"""Compile pure-Init Lean 4.36.0 theorems and run 12 live Lean mutation checks."""
+"""Compile pure-Init Lean 4.36.0 theorems and run 13 live Lean mutation checks."""
 
 from __future__ import annotations
 
@@ -135,6 +135,11 @@ def check_lean() -> dict[str, Any]:
             "M12_splitting_corner_ignores_qsq",
             r"else decide \(q \* q ≥ 4 \* a \* b\)",
             "else true",
+        ),
+        (
+            "M13_ecosmo_v2_2_contact_survives",
+            r"else if s == survivalEdge then SlotStatus\.unresolved",
+            "else if s == survivalEdge then SlotStatus.compatible",
         ),
     ]
 

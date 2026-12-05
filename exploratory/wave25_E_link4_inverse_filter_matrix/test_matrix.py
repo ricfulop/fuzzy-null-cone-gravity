@@ -1,4 +1,4 @@
-"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-04)."""
+"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-05)."""
 
 from __future__ import annotations
 
@@ -76,6 +76,7 @@ def validate_handoff(
     ecosmo_p = matrix_doc["ecosmo_v2_parity"]
     dec_p = matrix_doc["decimal_precision_replay"]
     trilayer_p = matrix_doc["b2_moritz_trilayer_cascade"]
+    b1b_p = matrix_doc["b1b_torsion_free_cascade"]
     grav = matrix_doc["gravity_conformance_replay"]
     stress = matrix_doc["stress_benchmark_10k"]
     f01 = matrix_doc["xe_axion_iso_f01_replay"]
@@ -92,12 +93,17 @@ def validate_handoff(
         "bhsr_684_counterexamples_total": bhsr_p["counterexamples_684_total"],
         "b2_trilayer_marks_evaluated": trilayer_p["marks_evaluated"],
         "b2_trilayer_pfvs_tracked": trilayer_p["trilayer_pfvs_tracked"],
+        "b2_trilayer_distinct_vertex_flux_tuples": trilayer_p["trilayer_distinct_vertex_flux_tuples"],
+        "b1b_provenance_records_evaluated": b1b_p["provenance_records_evaluated"],
+        "b1b_distinct_geometry_tuples": b1b_p["distinct_geometry_tuples"],
         "decimal_precision_passed": dec_p["passed"],
         "decimal_precision_total": dec_p["total"],
         "gravity_raw_json_7_passed": dec_p["raw_json_7_passed"],
         "gravity_raw_json_7_total": dec_p["raw_json_7_total"],
         "ecosmo_v2_derived_passed": ecosmo_p["derived_passed"],
         "ecosmo_v2_derived_total": ecosmo_p["derived_total"],
+        "ecosmo_v2_values_decimal_passed": ecosmo_p["values_decimal_passed"],
+        "ecosmo_v2_values_decimal_total": ecosmo_p["values_decimal_total"],
         "ecosmo_v2_flags_passed": ecosmo_p["flags_passed"],
         "ecosmo_v2_flags_total": ecosmo_p["flags_total"],
         "ecosmo_v2_rows_passed": ecosmo_p["rows_passed"],
@@ -159,28 +165,44 @@ def test_lean_certificate_clean_and_mutations_killed() -> None:
     assert lean_doc["has_native_decide"] is False
     assert lean_doc["pure_init_only"] is True
     assert lean_doc["allowed_axioms_only"] is True
-    assert lean_doc["theorem_count"] == 32
-    assert lean_doc["mutations_total"] == 12
-    assert lean_doc["mutations_killed"] == 12
+    assert lean_doc["theorem_count"] == 34
+    assert lean_doc["mutations_total"] == 13
+    assert lean_doc["mutations_killed"] == 13
 
 
 def test_matrix_results_fixtures_parity_and_stress() -> None:
     m = clf.load_strict_json(str(TRACK_DIR / "results" / "survival_matrix.json"))
-    assert len(m["ingested_artifacts"]) == 15
+    assert len(m["ingested_artifacts"]) == 16
     assert "wave25-E-cosmo-numass-2026-12-04/handoff.json" not in {
         v["path"] for v in m["ingested_artifacts"].values()
     }
 
     dec_p = m["decimal_precision_replay"]
     assert dec_p["raw_json_7_total"] == 7 and dec_p["raw_json_7_passed"] == 7
-    assert dec_p["total"] == 14 and dec_p["passed"] == 14
+    assert dec_p["total"] == 16 and dec_p["passed"] == 16
 
     b2_tri = m["b2_moritz_trilayer_cascade"]
     assert b2_tri["marks_evaluated"] == 9
+    assert b2_tri["distinct_mark_geometry_tuples"] == 9
     assert b2_tri["certified_trilayer_marks"] == 2
-    assert b2_tri["trilayer_pfvs_tracked"] == 72
+    assert b2_tri["trilayer_pfv_appearances_across_marks"] == 72
+    assert b2_tri["trilayer_distinct_vertex_flux_tuples"] == 72
+    assert b2_tri["all_trilayer_witness_counts_reconciled"] is True
+    assert b2_tri["trilayer_mirror_lattice_indices"] == [2, 2]
     assert b2_tri["all_fail_closed"] is True
     assert b2_tri["zero_gate5_credits"] is True
+
+    b1b = m["b1b_torsion_free_cascade"]
+    assert b1b["provenance_records_evaluated"] == 10
+    assert b1b["parent_records"] == 5 and b1b["nested_f0_records"] == 5
+    assert b1b["distinct_geometry_tuples"] == 9
+    assert len(b1b["shared_geometry_provenance_groups"]) == 1
+    assert sorted(b1b["shared_geometry_provenance_groups"][0]["source_ids"]) == ["KS_74_4_04", "KS_74_4_04_F0"]
+    assert b1b["all_torsion_free_index_1"] is True
+    assert b1b["all_gravity_slots_open_no_kk"] is True
+    assert b1b["all_template_check_required"] is True
+    assert b1b["all_fail_closed"] is True
+    assert b1b["zero_gate5_credits"] is True
 
     bhsr_p = m["bhsr_7887dd4_parity"]
     assert bhsr_p["pinned_parameters_exact_match"] is True
@@ -194,10 +216,13 @@ def test_matrix_results_fixtures_parity_and_stress() -> None:
     assert ecosmo_p["derived_total"] == 16
     assert ecosmo_p["derived_passed"] == 16
     assert ecosmo_p["derived_max_abs_err"] < 1e-12
-    assert ecosmo_p["rows_total"] == 27
-    assert ecosmo_p["rows_passed"] == 27
-    assert ecosmo_p["flags_total"] == 189
-    assert ecosmo_p["flags_passed"] == 189
+    assert ecosmo_p["values_decimal_total"] == 6
+    assert ecosmo_p["values_decimal_passed"] == 6
+    assert ecosmo_p["values_decimal_max_abs_err"] <= 1e-58
+    assert ecosmo_p["rows_total"] == 29
+    assert ecosmo_p["rows_passed"] == 29
+    assert ecosmo_p["flags_total"] == 203
+    assert ecosmo_p["flags_passed"] == 203
     assert ecosmo_p["interval_controls_total"] == 15
     assert ecosmo_p["interval_controls_passed"] == 15
 
@@ -325,3 +350,79 @@ def test_calcite_1021_decimal_sibling_loader_no_false_exclusions() -> None:
         True, clf.LEE_CONSTRUCTION_ID, True,
     )
     assert r_lam["status"] == "UNRESOLVED"
+
+
+def test_calcite_1044_and_voxel_1064_b2_mark_key_and_witness_mutations() -> None:
+    b2_eval_path = rep.SCRATCH_ROOT / rep.INGESTED_REL_PATHS["B2_b1_trilayer_evaluated"]
+    b2_eval = clf.loads_strict_json_decimal(b2_eval_path.read_text(encoding="utf-8"))
+    base = rep._evaluate_b2_moritz_trilayers(b2_eval)
+    assert base["marks_evaluated"] == 9
+    assert base["trilayer_pfv_appearances_across_marks"] == 72
+    assert base["trilayer_distinct_vertex_flux_tuples"] == 72
+    assert base["all_trilayer_witness_counts_reconciled"] is True
+
+    # #1044: all 5/5 mutations on KS_59_3_02 MUST alter the cascade output
+    m1 = copy.deepcopy(b2_eval)
+    m1["results"][1]["S_type"] = "F0"
+    assert rep._evaluate_b2_moritz_trilayers(m1)["marks"][1]["S_type"] == "F0"
+
+    m2 = copy.deepcopy(b2_eval)
+    m2["results"][1]["b1_mark_provenance"]["primal_fan_sha256"] = "0" * 64
+    assert rep._evaluate_b2_moritz_trilayers(m2)["marks"][1]["primal_fan_sha256"] == "0" * 64
+
+    m3 = copy.deepcopy(b2_eval)
+    m3["results"][1]["b1_mark_provenance"]["parity_t"] = [1, 0, 1, 0]
+    assert rep._evaluate_b2_moritz_trilayers(m3)["marks"][1]["parity_t"] == [1, 0, 1, 0]
+
+    m4 = copy.deepcopy(b2_eval)
+    m4["results"][1]["b1_mark_provenance"]["target_ray"] = 99
+    assert rep._evaluate_b2_moritz_trilayers(m4)["marks"][1]["target_ray"] == 99
+
+    m5 = copy.deepcopy(b2_eval)
+    m5["results"][1]["all_certified_pfv_witnesses"] = []
+    res_m5 = rep._evaluate_b2_moritz_trilayers(m5)
+    assert res_m5["trilayer_pfv_appearances_across_marks"] == 2
+    assert res_m5["trilayer_distinct_vertex_flux_tuples"] == 2
+    assert res_m5["all_trilayer_witness_counts_reconciled"] is False
+    assert res_m5["marks"][1]["witness_count_reconciled"] is False
+
+    # @voxel #1064: 2 synthetic surface marks sharing 1 vertex/flux tuple -> 2 appearances, 1 distinct PFV, 0 G5 credits
+    shared_w = copy.deepcopy(b2_eval["results"][0]["all_certified_pfv_witnesses"][:1])
+    row_a = copy.deepcopy(b2_eval["results"][0])
+    row_a["S_type"] = "dP0"
+    row_a["certified_pfv_count"] = 1
+    row_a["all_certified_pfv_witnesses"] = shared_w
+    row_b = copy.deepcopy(b2_eval["results"][0])
+    row_b["S_type"] = "F0"
+    row_b["certified_pfv_count"] = 1
+    row_b["all_certified_pfv_witnesses"] = copy.deepcopy(shared_w)
+    probe = rep._evaluate_b2_moritz_trilayers({"results": [row_a, row_b]})
+    assert probe["marks_evaluated"] == 2
+    assert probe["distinct_mark_geometry_tuples"] == 2
+    assert probe["trilayer_pfv_appearances_across_marks"] == 2
+    assert probe["trilayer_distinct_vertex_flux_tuples"] == 1
+    assert probe["zero_gate5_credits"] is True
+
+
+def test_calcite_1081_1116_live_b1b_cascade_and_flattened_rejection() -> None:
+    b1b_path = rep.SCRATCH_ROOT / rep.INGESTED_REL_PATHS["B1b_to_B2_handoff"]
+    b1b_data = clf.loads_strict_json_decimal(b1b_path.read_text(encoding="utf-8"))
+    res = rep._evaluate_b1b_torsion_free_handoff(b1b_data)
+    assert res["provenance_records_evaluated"] == 10
+    assert res["parent_records"] == 5 and res["nested_f0_records"] == 5
+    assert res["distinct_geometry_tuples"] == 9
+    assert len(res["shared_geometry_provenance_groups"]) == 1
+    assert sorted(res["shared_geometry_provenance_groups"][0]["source_ids"]) == ["KS_74_4_04", "KS_74_4_04_F0"]
+    assert res["all_torsion_free_index_1"] is True
+    assert res["all_gravity_slots_open_no_kk"] is True
+    assert res["all_template_check_required"] is True
+    assert res["all_fail_closed"] is True
+    assert res["zero_gate5_credits"] is True
+
+    # #1081: 3/3 flattened P2/dP1/F0 records rejected by strict gravity key whitelist
+    for s_type in ("P2", "dP1", "F0"):
+        payload = clf.dumps_strict_json(
+            {"model": "unmatched", "S_type": s_type, "b2_vertex_hash_id": "ks_h74_4_20eafb283ad8", "target_ray": 11}
+        )
+        with pytest.raises(ValueError, match="Unexpected keys"):
+            clf.classify_short_range_gravity_json(payload)
