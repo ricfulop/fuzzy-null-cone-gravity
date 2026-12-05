@@ -111,6 +111,7 @@ def build(dps=30, seed=11, rel_r="1e-5"):
     tol = mp.mpf(10) ** -20
     return {"unit": "A3b G0b: beta-split graviton-pole residues vs kit beta 3-point cuts", "dps": dps, "seed": seed,
             "circle_radius_rel": rel_r, "rows": rows, "c_common": mp.nstr(mp.re(cs[0]), 25),
+            "c_common_imag": mp.nstr(mp.im(cs[0]), 5),  # D85 (@helix #4268): a phase is visible at top level
             "max_beta0_beta2_rel": mp.nstr(worst, 5), "pass_1e-20": rows_pass(cs, worst, tol)}
 
 
