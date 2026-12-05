@@ -18,10 +18,15 @@ Feynman rules, with signature (+,-,-,-), g = eta + h, and the port's kappa and i
 The first terms are the port's. The second terms are the trace terms. T_EM is traceless, so the
 completed hgg vertex annihilates eps = eta. The port's hgg bracket does not, which the tests check.
 The coefficients (cF, cC, cG) multiply the three trace terms. The completed amplitude uses (1, 1, 1).
+Scope: the photon Ward identity (e1 -> k1) does not test cG. There F(k1, e1) = 0, so the s-channel
+vanishes for every cG. It detects only the fermion-minus-contact difference. cG is fixed by the
+graviton identity alone. The fit's d-column assumes rc = -rf on shell, and the cancellation metric
+checks that assumption.
 
 Run tests from this folder:  python3 -I -B -m pytest -p no:cacheprovider -W error -q test_unit2_trace_completion.py
 Write the results record:    python3 -I -B unit2_trace_completion.py --write
 """
+import hashlib
 import json
 import os
 import sys
@@ -279,12 +284,28 @@ def _canonical_text(obj):
     return json.dumps(obj, indent=2, sort_keys=True, allow_nan=False) + "\n"
 
 
+SIDECAR = os.path.join(HERE, "unit2_trace_completion_results.sha256.json")
+
+
+def sidecar_text(text):
+    """sha256 record of the results bytes, in the same schema as the other Unit 2 records."""
+    data = text.encode("utf-8")
+    return _canonical_text({
+        "bytes": len(data),
+        "file": os.path.basename(RESULTS),
+        "schema": "wave25-A-sha256/1",
+        "sha256": hashlib.sha256(data).hexdigest(),
+    })
+
+
 def main(argv):
     text = _canonical_text(results())
     if "--write" in argv:
         with open(RESULTS, "w", encoding="utf-8") as fh:
             fh.write(text)
-        print("wrote", RESULTS)
+        with open(SIDECAR, "w", encoding="utf-8") as fh:
+            fh.write(sidecar_text(text))
+        print("wrote", RESULTS, "and", SIDECAR)
     else:
         sys.stdout.write(text)
 

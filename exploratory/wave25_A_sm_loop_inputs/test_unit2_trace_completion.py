@@ -4,11 +4,13 @@ The trace terms multiply tr(eps) and vanish for traceless modes, so the TT check
 port exactly, and zero trace coefficients must reproduce the port for every configuration. The Ward
 checks use pure-gauge gravitons with xi.k2 != 0, which U2-T2 does not test, in the CM frame and in
 two boosted frames where e1.P != 0. On shell the fermion and contact trace terms cancel as a pair,
-so only cF - cC and cG are fixed. The fit gives cF - cC = 0 and cG = 1, and the mutation tests check
-that each broken coefficient is caught.
+so only cF - cC and cG are fixed. The fit gives cF - cC = 0 and cG = 1.
+
+Scope: the photon Ward identity does not test cG, because the s-channel vanishes for e1 = k1. The
+mutation controls below therefore put cG on the graviton identity and the cancellation metric alone.
 
 Run from this folder:
-  python3 -I -B -m pytest -p no:cacheprovider -W error -q test_unit2_trace_completion.py
+  python3 -I -B -m pytest -p no:cacheprovider -W error -q -rs test_unit2_trace_completion.py
 """
 import hashlib
 import json
@@ -24,6 +26,8 @@ from unit2_photon_control import METRIC, dot
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOL = mp.mpf("1e-30")  # absolute; completed residuals are ~1e-47 at 50 digits
 MUT_MIN = mp.mpf("1e-6")  # a broken coefficient must move a residual at least this far
+RESULTS_NAME = "unit2_trace_completion_results.json"
+SIDECAR_NAME = "unit2_trace_completion_results.sha256.json"
 PINNED = {  # first 16 hex digits of SHA-256 at HEAD 9d555b3b, checked with shasum -a 256
     "unit2_hgamma_port.py": "5ad2e09c9ef1a114",
     "unit2_photon_control.py": "20ccbd6c31dc9656",
@@ -31,11 +35,7 @@ PINNED = {  # first 16 hex digits of SHA-256 at HEAD 9d555b3b, checked with shas
     "unit2_u2t3_gate_amendment_2026-12-04.json": "d93c1950b767198d",
     "unit2_design_gate.json": "a554642a5cc1336c",
 }
-NEW_FILES = [
-    "unit2_trace_completion.py",
-    "test_unit2_trace_completion.py",
-    "unit2_trace_completion_results.json",
-]
+NEW_FILES = ["unit2_trace_completion.py", "test_unit2_trace_completion.py", RESULTS_NAME, SIDECAR_NAME]
 BANNED = chr(111) + chr(114) + chr(120)  # built at run time, never written literally
 
 
@@ -70,6 +70,18 @@ def _gauge_configs_by_xi():
                 eps_up = hp.pure_gauge(kin["k2"], tc.boost_vec(lam, _mp_list(xi)))
                 groups[i].append((kin, e1, eps_up, m))
     return groups
+
+
+def _strict_loads(text):
+    def _no_dup_keys(pairs):
+        keys = [k for k, _ in pairs]
+        assert len(keys) == len(set(keys))
+        return dict(pairs)
+
+    def _reject_constant(name):
+        raise ValueError("non-RFC-8259 constant " + name)
+
+    return json.loads(text, object_pairs_hook=_no_dup_keys, parse_constant=_reject_constant)
 
 
 def test_pinned_upstream_files_are_unchanged():
@@ -123,6 +135,18 @@ def test_fermion_and_contact_trace_terms_cancel_on_shell():
     assert worst_single >= mp.mpf("1e-3")
 
 
+def test_cancellation_metric_is_moved_by_contact_or_fermion_doubling():
+    # The cancellation headline is a control on its own: doubling either trace vertex must move it.
+    worst_contact = mp.mpf(0)
+    worst_fermion = mp.mpf(0)
+    for kin, e1, eps_up, m in tc.graviton_ward_configs() + tc.photon_ward_configs():
+        _, rf, rc, _ = tc.trace_columns(kin, e1, eps_up, m)
+        worst_contact = max(worst_contact, tc.max_abs(rf + 2 * rc))
+        worst_fermion = max(worst_fermion, tc.max_abs(2 * rf + rc))
+    assert worst_contact >= MUT_MIN
+    assert worst_fermion >= MUT_MIN
+
+
 def test_graviton_ward_closes_for_nontransverse_gauge_modes():
     cfgs = tc.graviton_ward_configs()
     assert len(cfgs) == 2 * 3 * 2 * len(tc.XI_NONTRANSVERSE)
@@ -141,11 +165,40 @@ def test_photon_ward_closes_for_all_graviton_modes():
     assert _worst(tc.photon_ward_configs(), (1, 1, 1)) <= TOL
 
 
+def test_photon_ward_residual_is_moved_by_a_fermion_minus_contact_mismatch():
+    cfgs = tc.photon_ward_configs()
+    assert _worst(cfgs, (1, 0, 1)) >= MUT_MIN
+    assert _worst(cfgs, (0, 1, 1)) >= MUT_MIN
+
+
+def test_photon_identity_is_blind_to_cG_because_the_s_channel_vanishes_for_e1_equals_k1():
+    for kin, e1, eps_up, m in tc.photon_ward_configs():
+        eps_low = hp.lower2(eps_up)
+        assert tc.max_abs(tc.s_channel(kin["k1"], kin["k2"], e1, eps_low, 1, 1)) <= TOL
+    cfgs = tc.photon_ward_configs()
+    assert _worst(cfgs, (1, 1, 0)) <= TOL
+    assert _worst(cfgs, (1, 1, 2)) <= TOL
+
+
 def test_fit_gives_zero_fermion_minus_contact_and_unit_hgg_coefficient():
     (d, cg), resid = tc.solve_coefficients(tc.graviton_ward_configs())
     assert abs(d) <= TOL
     assert abs(cg - 1) <= TOL
     assert resid <= TOL
+
+
+def test_fit_cG_halves_when_the_hgg_trace_term_is_doubled(monkeypatch):
+    # The fit solves r0 + d rf + cG rg = 0, and rg is linear in the hgg trace weight, so doubling the
+    # weight must halve the fitted cG. This is the fit's own mutation control.
+    orig = tc.hgg_vertex
+
+    def doubled(eps_low, fa, fb, kappa=1, c=1):
+        return orig(eps_low, fa, fb, kappa, 2 * c)
+
+    monkeypatch.setattr(tc, "hgg_vertex", doubled)
+    (d, cg), _ = tc.solve_coefficients(tc.graviton_ward_configs())
+    assert abs(d) <= TOL
+    assert abs(cg - mp.mpf("0.5")) <= TOL
 
 
 @pytest.mark.parametrize("coeffs", [(1, 1, 0), (1, 1, -1), (0, 1, 1), (1, 0, 1), (2, 1, 1)])
@@ -159,24 +212,31 @@ def test_common_fermion_contact_value_is_unconstrained_on_shell():
 
 
 def test_results_record_is_strict_json_and_matches_recomputation():
-    path = os.path.join(HERE, "unit2_trace_completion_results.json")
-    with open(path, encoding="utf-8") as fh:
+    with open(os.path.join(HERE, RESULTS_NAME), encoding="utf-8") as fh:
         text = fh.read()
-
-    def _no_dup_keys(pairs):
-        keys = [k for k, _ in pairs]
-        assert len(keys) == len(set(keys))
-        return dict(pairs)
-
-    def _reject_constant(name):
-        raise ValueError("non-RFC-8259 constant " + name)
-
-    rec = json.loads(text, object_pairs_hook=_no_dup_keys, parse_constant=_reject_constant)
+    rec = _strict_loads(text)
     assert text == tc._canonical_text(rec)
     assert rec == tc.results()
 
 
-def test_banned_token_absent_from_new_files():
+def test_sha256_sidecar_matches_the_results_bytes_and_is_canonical():
+    with open(os.path.join(HERE, RESULTS_NAME), "rb") as fh:
+        data = fh.read()
+    with open(os.path.join(HERE, SIDECAR_NAME), encoding="utf-8") as fh:
+        text = fh.read()
+    rec = _strict_loads(text)
+    assert text == tc._canonical_text(rec)
+    assert rec == {
+        "bytes": len(data),
+        "file": RESULTS_NAME,
+        "schema": "wave25-A-sha256/1",
+        "sha256": hashlib.sha256(data).hexdigest(),
+    }
+
+
+def test_banned_token_absent_case_insensitively_from_new_files_and_names():
+    needle = BANNED.encode("ascii")
     for name in NEW_FILES:
-        with open(os.path.join(HERE, name), encoding="utf-8") as fh:
-            assert BANNED not in fh.read(), name
+        assert BANNED not in name.lower(), name
+        with open(os.path.join(HERE, name), "rb") as fh:
+            assert needle not in fh.read().lower(), name
