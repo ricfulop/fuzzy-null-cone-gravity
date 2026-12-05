@@ -10,7 +10,7 @@
   "gate": "C4",
   "guarded_grade": {
     "grade": "CERTIFIED",
-    "reason": "all 18/18 cross-channel mutations killed and open Link 1 blockers disclosed"
+    "reason": "all 19/19 cross-channel mutations killed and open Link 1 blockers disclosed"
   },
   "link1_pass_forged": false,
   "mutation_battery": [
@@ -175,11 +175,20 @@
       "observed_grade": "OBSTRUCTED",
       "observed_reason": "scheme 1e-10 gg_g1c_lumen_route (469634) exceeds exact upstream Region II integer-cube ceiling (234817) (#3421/#3764)",
       "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M19_pumice_3948_binding_withheld_and_nickel_3944_omissions",
+      "killed": true,
+      "note": "Withheld binding_channel hh_a2b_dd_corridor OBSTRUCTS (#3948); missing row & missing common_bmax_lower return structured CONDITIONAL without KeyError (#3944).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-10 declared binding_channel 'hh_a2b_dd_corridor' is absent or withheld from caps (#3948)",
+      "target_gate": "C3"
     }
   ],
   "mutation_escaped": false,
-  "mutations_passed": 18,
-  "mutations_total": 18,
+  "mutations_passed": 19,
+  "mutations_total": 19,
   "open_blockers_disclosed": true,
   "open_link1_blockers_ledger": [
     {
@@ -189,9 +198,9 @@
       "status": "OPEN_IN_PROGRESS"
     },
     {
-      "description": "X-A3f-U2 cross-family audit closed at 554aea7e (AUDIT_CONFIRMED_WITH_NOTES, 0C/0M/3m/6i, verified #3446) and A3f D07 landed at e38a20bf; finite window (112 (beta,k) pairs, 57 distinct J) is certified while uniform all-spin tail remains false.",
+      "description": "A3f D08 (7cb5f42a, 1539aa8f...) is double cross-family verified (#3987/#3988) and pinned in A5; finite window (112 (beta,k) pairs, 57 distinct J) is certified while uniform all-spin tail remains false.",
       "id": "L1-OPEN-02",
-      "lane": "A3f U2 uniform all-spin tail (X-A3f-U2 closed 554aea7e #3437; A3f D07 e38a20bf #3670)",
+      "lane": "A3f U2 uniform all-spin tail (X-A3f-U2 closed 554aea7e #3437; A3f D08 7cb5f42a #3964/#3987/#3988 pinned)",
       "status": "OPEN_FINITE_WINDOW_CERTIFIED"
     },
     {

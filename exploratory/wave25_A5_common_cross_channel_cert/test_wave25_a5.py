@@ -88,9 +88,9 @@ def test_live_c1_through_c6_physics_and_math_assertions():
     assert c3["rn_wgc_mostly_plus_audit"]["extremality_shift_strictly_positive"] is True
     assert c3["rn_wgc_mostly_plus_audit"]["log10_hierarchy_ratio"] > 42.0
 
-    # C4 checks: 18/18 mutations killed, -95/256, -49/32, and -39407/99225 negative controls
+    # C4 checks: 19/19 mutations killed, -95/256, -49/32, and -39407/99225 negative controls
     c4 = res["C4"]
-    assert c4["mutations_passed"] == 18 and c4["mutations_total"] == 18
+    assert c4["mutations_passed"] == 19 and c4["mutations_total"] == 19
     assert c4["pumice_counterexample_det"] == "-95/256"
     assert c4["pumice_3x3_counterexample_det"] == "-49/32"
     assert c4["pumice_3185_j0_4_upper_bound"] == "-39407/99225"
@@ -207,6 +207,28 @@ def test_live_input_mutations_flip_recomputed_verdict():
     assert rebuilt_part["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_subcorridor_valid"] is False
     assert rebuilt_part["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_min_phys_exact"] is None
 
+    # Mutate real C3: #3948 set 1e-10.binding_channel = withheld hh_a2b_dd_corridor -> OBSTRUCTED + null export!
+    m3g = deepcopy(base)
+    m3g["C3"]["per_mir_scheme"]["1e-10"]["binding_channel"] = "hh_a2b_dd_corridor"
+    assert vg.evaluate_all_guarded(m3g)["a5_verdict"] == "A5-OBSTRUCTED"
+    rebuilt_bch = reproduce.build_handoff(write=False, c3_override=m3g["C3"])
+    assert rebuilt_bch["a5_verdict"] == "A5-OBSTRUCTED"
+    assert rebuilt_bch["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_subcorridor_valid"] is False
+    assert rebuilt_bch["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["binding_channel"] is None
+
+    # Mutate real C3: #3944 omit entire 1e-10 row OR omit common_bmax_lower -> structured CONDITIONAL + null export, zero KeyError!
+    m3h = deepcopy(base["C3"])
+    del m3h["per_mir_scheme"]["1e-10"]
+    rebuilt_miss_row = reproduce.build_handoff(write=False, c3_override=m3h)
+    assert rebuilt_miss_row["gate_grades"]["C3"] == "CONDITIONAL"
+    assert rebuilt_miss_row["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_subcorridor_valid"] is False
+
+    m3i = deepcopy(base["C3"])
+    del m3i["per_mir_scheme"]["1e-10"]["common_bmax_lower"]
+    rebuilt_miss_low = reproduce.build_handoff(write=False, c3_override=m3i)
+    assert rebuilt_miss_low["gate_grades"]["C3"] == "CONDITIONAL"
+    assert rebuilt_miss_low["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"]["1e-10"]["certified_3ch_subcorridor_valid"] is False
+
     # Mutate real C4: forge LINK1-PASS
     m4 = deepcopy(base)
     m4["C4"]["link1_pass_forged"] = True
@@ -223,7 +245,12 @@ def test_c1_helix_3419_two_file_swap_and_c3_pumice_3185_upstream_fail_closed(tmp
     def _clone(sub: str) -> Path:
         dst = tmp_path / sub
         dst.mkdir()
-        for f in ("design_gate.json", "design_gate_amendment_01.json", "design_gate_amendment_02.json"):
+        for f in (
+            "design_gate.json",
+            "design_gate_amendment_01.json",
+            "design_gate_amendment_02.json",
+            "design_gate_amendment_05.json",
+        ):
             shutil.copy2(HERE / f, dst / f)
         shutil.copytree(HERE / "provenance", dst / "provenance")
         return dst

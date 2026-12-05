@@ -110,9 +110,10 @@ def run_c1(check_live_scratch: Path | None = None, *, root_dir: Path = HERE) -> 
     gate = vg.load_json_strict(root_dir / "design_gate.json")
     amend = vg.load_json_strict(root_dir / "design_gate_amendment_01.json")
     amend2 = vg.load_json_strict(root_dir / "design_gate_amendment_02.json")
+    amend5 = vg.load_json_strict(root_dir / "design_gate_amendment_05.json")
     manifest = vg.load_json_strict(prov_dir / "manifest.json")
     ext_p4 = manifest["__external_p4_live_pins__"]
-    promotions = amend2["upstream_pin_promotions"]
+    promotions = {**amend2["upstream_pin_promotions"], **amend5["upstream_pin_promotions"]}
 
     contradictions: list[str] = []
     pin_records: dict[str, dict] = {}

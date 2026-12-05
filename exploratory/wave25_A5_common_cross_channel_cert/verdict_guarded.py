@@ -586,8 +586,13 @@ def grade_c3_guarded(
         if claimed_tilde != exact_min_tilde:
             missing.append(f"non_exact_intersection_{sc}")
         bch = row.get("binding_channel")
-        if bch not in parsed_caps:
+        if bch is None:
             missing.append(f"missing_binding_channel_{sc}")
+        elif bch not in parsed_caps:
+            return _res(
+                "OBSTRUCTED",
+                f"scheme {sc} declared binding_channel {bch!r} is absent or withheld from caps (#3948)",
+            )
         elif parsed_caps[bch] != exact_min_tilde:
             return _res(
                 "OBSTRUCTED",
@@ -608,7 +613,11 @@ def grade_c3_guarded(
         binding_factor = min(fv, fl)
         linear_mb_upper = claimed_tilde * binding_factor
 
-        if "common_bmax_Mb_linear_dimless" not in row or "common_bmax_physical_GeV_inv" not in row:
+        if (
+            "common_bmax_Mb_linear_dimless" not in row
+            or "common_bmax_lower" not in row
+            or "common_bmax_physical_GeV_inv" not in row
+        ):
             missing.append(f"missing_converted_caps_{sc}")
             continue
         claimed_mb = _q(row["common_bmax_Mb_linear_dimless"])
@@ -828,7 +837,7 @@ def evaluate_all_guarded(
         slot_status = "PARTIAL"
 
     return {
-        "amendment": "design_gate_amendment_04",
+        "amendment": "design_gate_amendment_05",
         "grades": grades,
         "frozen_base_verdict": frozen_base_verdict,
         "a5_verdict": a5_verdict,

@@ -102,6 +102,7 @@ def _copy_a5_inputs(dst: Path) -> None:
         "design_gate.json",
         "design_gate_amendment_01.json",
         "design_gate_amendment_02.json",
+        "design_gate_amendment_05.json",
     ):
         shutil.copy2(HERE / fname, dst / fname)
     shutil.copytree(HERE / "provenance", dst / "provenance")
@@ -195,8 +196,8 @@ def run_c4() -> dict:
 
     # M10: Erratum 60 forged LINK1-PASS rejected
     m10_payload = {
-        "mutations_passed": 18,
-        "mutations_total": 18,
+        "mutations_passed": 19,
+        "mutations_total": 19,
         "mutation_escaped": False,
         "link1_pass_forged": True,
         "open_blockers_disclosed": True,
@@ -380,10 +381,25 @@ def run_c4() -> dict:
     record("M18_pumice_3764_delete_a4b_and_double_lumen_cap", "C3", "OBSTRUCTED", g18,
            "Deleting nonbinding a4b_m3_sm_corridor no longer skips present caps: doubled Lumen cap 469634 still OBSTRUCTS (#3764).")
 
+    # M19: @pumice #3948 (withheld binding_channel -> OBSTRUCTED) + @nickel #3944 (omitted row / common_bmax_lower -> structured CONDITIONAL, zero KeyError)
+    m19a = deepcopy(c3)
+    m19a["per_mir_scheme"]["1e-10"]["binding_channel"] = "hh_a2b_dd_corridor"
+    g19a = vg.grade_c3_guarded(m19a)
+    m19b = deepcopy(c3)
+    del m19b["per_mir_scheme"]["1e-10"]["common_bmax_lower"]
+    g19b = vg.grade_c3_guarded(m19b)
+    m19c = deepcopy(c3)
+    del m19c["per_mir_scheme"]["1e-10"]
+    g19c = vg.grade_c3_guarded(m19c)
+    assert g19a["grade"] == "OBSTRUCTED" and g19b["grade"] == "CONDITIONAL" and g19c["grade"] == "CONDITIONAL"
+    record("M19_pumice_3948_binding_withheld_and_nickel_3944_omissions", "C3", "OBSTRUCTED",
+           g19a if g19a["grade"] == "OBSTRUCTED" and g19b["grade"] == "CONDITIONAL" and g19c["grade"] == "CONDITIONAL" else g19b,
+           "Withheld binding_channel hh_a2b_dd_corridor OBSTRUCTS (#3948); missing row & missing common_bmax_lower return structured CONDITIONAL without KeyError (#3944).")
+
     passed_count = sum(1 for m in mutations if m["killed"])
     total_count = len(mutations)
     escaped = passed_count != total_count
-    assert not escaped and passed_count == 18
+    assert not escaped and passed_count == 19
 
     open_blockers = [
         {
@@ -394,9 +410,9 @@ def run_c4() -> dict:
         },
         {
             "id": "L1-OPEN-02",
-            "lane": "A3f U2 uniform all-spin tail (X-A3f-U2 closed 554aea7e #3437; A3f D07 e38a20bf #3670)",
+            "lane": "A3f U2 uniform all-spin tail (X-A3f-U2 closed 554aea7e #3437; A3f D08 7cb5f42a #3964/#3987/#3988 pinned)",
             "status": "OPEN_FINITE_WINDOW_CERTIFIED",
-            "description": "X-A3f-U2 cross-family audit closed at 554aea7e (AUDIT_CONFIRMED_WITH_NOTES, 0C/0M/3m/6i, verified #3446) and A3f D07 landed at e38a20bf; finite window (112 (beta,k) pairs, 57 distinct J) is certified while uniform all-spin tail remains false.",
+            "description": "A3f D08 (7cb5f42a, 1539aa8f...) is double cross-family verified (#3987/#3988) and pinned in A5; finite window (112 (beta,k) pairs, 57 distinct J) is certified while uniform all-spin tail remains false.",
         },
         {
             "id": "L1-OPEN-03",

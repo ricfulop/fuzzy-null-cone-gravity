@@ -31,6 +31,7 @@ AMEND01_SHA256 = "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a417
 AMEND02_SHA256 = "212dd3b7f180cbbd222ecc9b49ce97c62b85a795afd7d28ef4856e917ffb8fa4"
 AMEND03_SHA256 = "d4ba5ef271e47d32aec289785dc804d0f21bd51f2a47d0b7d431c4bea6365822"
 AMEND04_SHA256 = "2c6d3d78c305a73028ab9bf0ca93a8f9db9053938846b9c854b34e676ec9f8fc"
+AMEND05_SHA256 = "c4783f41d79516515f76fc6a7b9871b638335fabacece06475db6f3f35195814"
 BANNED_TOKEN = bytes((111, 114, 120))
 SECURITY_TOKENS = (
     b"h" + b"f_",
@@ -46,6 +47,7 @@ PINNED_ARTIFACTS = (
     "design_gate_amendment_02.json",
     "design_gate_amendment_03.json",
     "design_gate_amendment_04.json",
+    "design_gate_amendment_05.json",
     "verdict.py",
     "verdict_guarded.py",
     "decisions.tsv",
@@ -211,7 +213,8 @@ def _check_frozen_13366863_immutability() -> bool:
     a2_sha = _sha256(HERE / "design_gate_amendment_02.json")
     a3_sha = _sha256(HERE / "design_gate_amendment_03.json")
     a4_sha = _sha256(HERE / "design_gate_amendment_04.json")
-    amend4 = vg.load_json_strict(HERE / "design_gate_amendment_04.json")
+    a5_sha = _sha256(HERE / "design_gate_amendment_05.json")
+    amend5 = vg.load_json_strict(HERE / "design_gate_amendment_05.json")
     vg_sha = _sha256(HERE / "verdict_guarded.py")
     return (
         gate_sha == vg.FROZEN_GATE_SHA256
@@ -220,7 +223,8 @@ def _check_frozen_13366863_immutability() -> bool:
         and a2_sha == AMEND02_SHA256
         and a3_sha == AMEND03_SHA256
         and a4_sha == AMEND04_SHA256
-        and vg_sha == amend4["guarded_verdict_code"]["sha256"]
+        and a5_sha == AMEND05_SHA256
+        and vg_sha == amend5["guarded_verdict_code"]["sha256"]
     )
 
 
@@ -232,8 +236,9 @@ def _check_vendored_provenance() -> tuple[bool, int]:
     gate = vg.load_json_strict(HERE / "design_gate.json")
     amend1 = vg.load_json_strict(HERE / "design_gate_amendment_01.json")
     amend2 = vg.load_json_strict(HERE / "design_gate_amendment_02.json")
+    amend5 = vg.load_json_strict(HERE / "design_gate_amendment_05.json")
     manifest = vg.load_json_strict(prov / "manifest.json")
-    promotions = amend2["upstream_pin_promotions"]
+    promotions = {**amend2["upstream_pin_promotions"], **amend5["upstream_pin_promotions"]}
 
     # Build authorized SHA map by mirror_rel from frozen design_gate.json + amendment_01 + amendment_02 promotions
     authorized_by_rel: dict[str, str] = {}
@@ -326,7 +331,14 @@ def _row_all_3_certified_routes_pass(ev_c3_grade: str, row: dict) -> bool:
         "coord_factor_lumen_region2",
         "binding_channel",
     )
-    return all(k in row for k in needed)
+    if not all(k in row for k in needed):
+        return False
+    # Binding route MUST be one of the 3 validated certified minimizers (#3948):
+    bch = row["binding_channel"]
+    if bch not in vg.CERTIFIED_IMPACT_CAP_KEYS:
+        return False
+    cert_vals = {ck: Q(caps[ck]) for ck in vg.CERTIFIED_IMPACT_CAP_KEYS}
+    return cert_vals[bch] == min(cert_vals.values())
 
 
 def _export_scheme_phys(ev_c3_grade: str, row: dict) -> dict:
@@ -378,6 +390,7 @@ def build_handoff(*, write: bool = True, c3_override: dict | None = None) -> dic
         "amendment_02_sha256": _sha256(HERE / "design_gate_amendment_02.json"),
         "amendment_03_sha256": _sha256(HERE / "design_gate_amendment_03.json"),
         "amendment_04_sha256": _sha256(HERE / "design_gate_amendment_04.json"),
+        "amendment_05_sha256": _sha256(HERE / "design_gate_amendment_05.json"),
         "frozen_verdict_py_sha256": _sha256(HERE / "verdict.py"),
         "guarded_verdict_py_sha256": _sha256(HERE / "verdict_guarded.py"),
         "a5_verdict": ev["a5_verdict"],
@@ -418,7 +431,7 @@ def build_handoff(*, write: bool = True, c3_override: dict | None = None) -> dic
             "coord_factor_vertex_route": "97596155/100000000",
             "coord_factor_lumen_region2": "96188315/100000000",
             "per_scheme_physical_GeV_inv": {
-                sc: _export_scheme_phys(ev["grades"]["C3"]["grade"], c3["per_mir_scheme"][sc])
+                sc: _export_scheme_phys(ev["grades"]["C3"]["grade"], c3.get("per_mir_scheme", {}).get(sc))
                 for sc in ("H0_over_me", "1e-10", "1e-6")
             },
             "withheld_unproved_channels": ["hpsi_u1_ir_control", "hh_a2b_dd_corridor"],
