@@ -38,19 +38,36 @@ def test_design_gate_strict_json_and_provenance():
 
 
 def test_quarantine_not_ancestor():
-    proc_c3 = subprocess.run(
-        ["git", "merge-base", "--is-ancestor", "c3c4dca", "HEAD"],
-        cwd=HERE,
-        capture_output=True,
+    in_git = (
+        subprocess.run(
+            ["git", "rev-parse", "--is-inside-work-tree"],
+            cwd=HERE,
+            capture_output=True,
+        ).returncode
+        == 0
     )
-    assert proc_c3.returncode == 1
-    for bad_sha in ("a0a5f68", "417c8be"):
-        proc = subprocess.run(
-            ["git", "merge-base", "--is-ancestor", bad_sha, "HEAD"],
+    if in_git:
+        proc_c3 = subprocess.run(
+            ["git", "merge-base", "--is-ancestor", "c3c4dca", "HEAD"],
             cwd=HERE,
             capture_output=True,
         )
-        assert proc.returncode != 0, f"Quarantined commit {bad_sha} is an ancestor!"
+        assert proc_c3.returncode == 1
+        for bad_sha in ("a0a5f68", "417c8be"):
+            proc = subprocess.run(
+                ["git", "merge-base", "--is-ancestor", bad_sha, "HEAD"],
+                cwd=HERE,
+                capture_output=True,
+            )
+            assert proc.returncode != 0, f"Quarantined commit {bad_sha} is an ancestor!"
+    else:
+        # Extracted run snapshot / standalone mirror without .git: verify clean provenance & zero quarantined imports
+        gate = json.loads((HERE / "design_gate.json").read_text(), parse_constant=_reject_nan)
+        assert gate["base_commit"] == "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca"
+        for fname in ("toric_frst.py", "screen_p2.py", "reproduce.py", "verdict.py", "OtherChamberP2.lean"):
+            text = (HERE / fname).read_text(encoding="utf-8")
+            for forbidden in ("c3c4dca", "a0a5f68", "417c8be", "wave24_audit", "paper1", "paper2", "paper3", "paper4"):
+                assert forbidden not in text, f"Forbidden quarantine/paper reference {forbidden} in {fname}"
 
 
 def test_decisions_tsv_no_duplicates():
