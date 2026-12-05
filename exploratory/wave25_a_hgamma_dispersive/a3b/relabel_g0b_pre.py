@@ -7,7 +7,6 @@ pattern per label, pinned to the sha256 of the stored scan.
 from __future__ import annotations
 
 import hashlib
-import json
 import os
 import sys
 
@@ -33,5 +32,5 @@ def build():
 
 if __name__ == "__main__":
     with open(os.path.join(HERE, "results", "a3b_g0b_pre_labels.json"), "w") as f:
-        json.dump(build(), f, indent=2, sort_keys=True, allow_nan=False)
+        strict_json.dump(build(), f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")

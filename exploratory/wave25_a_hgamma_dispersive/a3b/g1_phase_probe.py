@@ -8,13 +8,13 @@ about 3 CPU-min. Writes results/a3b_g1_phase_probe.json.
 from __future__ import annotations
 
 import cmath
-import json
 import math
 import os
 import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "src"))
+import strict_json  # noqa: E402
 import compton_feynman as C  # noqa: E402
 
 SP = ("g", "h", "g", "h")
@@ -76,7 +76,7 @@ def build():
 if __name__ == "__main__":
     d = build()
     with open(os.path.join(HERE, "results", "a3b_g1_phase_probe.json"), "w") as f:
-        json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
+        strict_json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
     for n, r in d["channels"].items():
         print(n, r["lambda_in_out"], {k: {kk: (round(vv, 6) if isinstance(vv, float) else vv) for kk, vv in v.items()}

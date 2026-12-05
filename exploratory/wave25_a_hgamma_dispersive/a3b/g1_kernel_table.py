@@ -10,14 +10,16 @@ random Gram matrix as a harness control. Writes results/a3b_g1_kernel_table.json
 """
 from __future__ import annotations
 
-import json
 import os
+import sys
 import random
 
 import sympy as sp
 from sympy.physics.quantum.spin import Rotation
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(HERE, "src"))
+import strict_json  # noqa: E402
 JMAX = 10
 th, s, t = sp.symbols("theta s t")
 x = sp.symbols("x")  # cos theta
@@ -86,7 +88,7 @@ def build():
 if __name__ == "__main__":
     d = build()
     with open(os.path.join(HERE, "results", "a3b_g1_kernel_table.json"), "w") as f:
-        json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
+        strict_json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
     for k, r in d["classes"].items():
         print(k, r["lambda_in_out"], r["abs_P_over_half_angle"], r["P_strips_exactly_half_angle_times_power_of_s"],

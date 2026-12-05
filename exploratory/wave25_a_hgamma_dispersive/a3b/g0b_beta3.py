@@ -7,7 +7,6 @@ A3_beta(1+,2+,3h+) = 2 beta [13]^2 [23]^2 and A3_beta(1-,2-,3h-) = 2 beta <13>^2
 """
 from __future__ import annotations
 
-import json
 import os
 import random
 import sys
@@ -16,6 +15,7 @@ import mpmath as mp
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "src"))
+import strict_json  # noqa: E402
 import beta3_mp as B  # noqa: E402
 import treekit as T  # noqa: E402
 
@@ -59,6 +59,6 @@ def build(dps=40, seed=5, n=3):
 if __name__ == "__main__":
     d = build()
     with open(os.path.join(HERE, "results", "a3b_g0b_beta3.json"), "w") as f:
-        json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
+        strict_json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
-    print(json.dumps(d, indent=1))
+    print(strict_json.dumps(d, indent=1))

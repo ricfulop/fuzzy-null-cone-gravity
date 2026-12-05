@@ -1,6 +1,5 @@
 """A1b-2: Drummond-Hathrell beta cross-source check (exact arithmetic)."""
 import copy
-import json
 import os
 from fractions import Fraction as Fr
 
@@ -37,7 +36,7 @@ def test_mutation_wrong_charge_unit_detected():
 def test_serialized_and_tamper():
     with open(RESULT) as f:
         data = strict_json.load(f)
-    fresh = strict_json.loads(json.dumps(reproduce.build()["a1b2_dh_crosscheck"], sort_keys=True))
+    fresh = strict_json.loads(strict_json.dumps(reproduce.build()["a1b2_dh_crosscheck"], sort_keys=True))
     assert data["a1b2_dh_crosscheck"] == fresh
     bad = copy.deepcopy(data)
     bad["a1b2_dh_crosscheck"]["ratio_hmrv_2m_over_cr14"]["fermion"] = "1"

@@ -9,12 +9,14 @@ matrix. Writes results/a3b_g1_crossing_map.json.
 """
 from __future__ import annotations
 
-import json
 import os
+import sys
 import random
 from fractions import Fraction as Fr
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(HERE, "src"))
+import strict_json  # noqa: E402
 
 # signed closed forms (D30), engine units MP = 1, phi = 0; key = (lam_phys tuple, beta order)
 FORMS = {
@@ -72,7 +74,7 @@ def build(n=6, seed=20261204):
 if __name__ == "__main__":
     d = build()
     with open(os.path.join(HERE, "results", "a3b_g1_crossing_map.json"), "w") as f:
-        json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
+        strict_json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
     for r in d["rows"]:
         print(r["lambda_in_out"], r["beta_order"], "->", r["crossed_lambda_in_out"], r["matched_via"],

@@ -1,5 +1,4 @@
 """A3b G1 pre-design (D31): fixed-t s <-> u crossing closes the signed tree forms on the gamma h channel matrix."""
-import json
 import os
 import sys
 

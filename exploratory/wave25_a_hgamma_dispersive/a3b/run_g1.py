@@ -13,7 +13,6 @@ smearing; G1 asserts the structure, not a bound.
 """
 from __future__ import annotations
 
-import json
 import os
 import sys
 
@@ -79,6 +78,6 @@ if __name__ == "__main__":
            "scope": "tree level; positivity binds only after partial-wave/impact-parameter projection and the G2 IR "
                     "regulator (D35); gate fixed-u = engine fixed t (D31); n = 1 and K_a rules assume A/s^2 -> 0 (D33)"}
     with open(os.path.join(R, "a3b_g1.json"), "w") as f:
-        json.dump(out, f, indent=2, sort_keys=True, allow_nan=False)
+        strict_json.dump(out, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
-    print(json.dumps(out, indent=1))
+    print(strict_json.dumps(out, indent=1))

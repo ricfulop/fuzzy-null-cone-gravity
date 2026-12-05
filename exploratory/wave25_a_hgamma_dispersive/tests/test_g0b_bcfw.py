@@ -1,5 +1,4 @@
 """A3b G0b machinery (D48): BCFW shift invariants, residue quadrature, stored graviton-pole factorization probe."""
-import json
 import os
 import random
 

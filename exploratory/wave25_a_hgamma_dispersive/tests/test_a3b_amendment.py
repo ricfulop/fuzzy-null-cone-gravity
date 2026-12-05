@@ -1,6 +1,5 @@
 """A3b gate amendment 01: pinned to the frozen gate, Jacob-Wick indices checked against the spinor kit."""
 import hashlib
-import json
 import math
 import os
 import sys

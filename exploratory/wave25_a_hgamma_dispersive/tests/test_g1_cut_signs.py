@@ -1,5 +1,4 @@
 """A3b G1 (D34): cut orientation, elastic sum-rule signs, flip-channel Regge-safe content."""
-import json
 import os
 import sys
 

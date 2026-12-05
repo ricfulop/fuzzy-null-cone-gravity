@@ -1,6 +1,5 @@
 """A3b G1 grade (D41): computed from the frozen pass rule; every evidence key is load-bearing."""
 import copy
-import json
 import os
 import sys
 

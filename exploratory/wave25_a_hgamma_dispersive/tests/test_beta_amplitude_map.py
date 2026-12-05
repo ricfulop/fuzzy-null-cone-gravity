@@ -1,6 +1,5 @@
 """A1b-4: action beta W F F -> HMRV (2.12) amplitudes; Weyl vs Riemann mutation; tamper."""
 import copy
-import json
 import os
 
 import beta_amplitude_map as B
@@ -39,7 +38,7 @@ def test_mutation_factor_two_in_beta_vertex_detected(monkeypatch):
 def test_serialized_and_tamper():
     with open(RESULT) as f:
         data = strict_json.load(f)
-    fresh = strict_json.loads(json.dumps(reproduce.build()["a1b4_beta_amplitude_map"], sort_keys=True))
+    fresh = strict_json.loads(strict_json.dumps(reproduce.build()["a1b4_beta_amplitude_map"], sort_keys=True))
     assert data["a1b4_beta_amplitude_map"] == fresh
     bad = copy.deepcopy(data)
     bad["a1b4_beta_amplitude_map"]["checks"]["h(s,t,u) M^{+++-} order beta"]["ratio_max"] = 2.0

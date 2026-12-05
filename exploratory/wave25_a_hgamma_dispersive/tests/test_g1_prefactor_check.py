@@ -1,5 +1,4 @@
 """A3b G1 (D40): exact spinor check of the D38 prefactor column."""
-import json
 import os
 import sys
 

@@ -1,5 +1,4 @@
 """A3b G1 (D38): six-class kernels regular on the cuts; prefactors strip the d^J half-angle factors; PSD control."""
-import json
 import os
 import sys
 

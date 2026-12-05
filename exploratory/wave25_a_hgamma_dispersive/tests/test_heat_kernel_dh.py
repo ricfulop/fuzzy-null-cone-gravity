@@ -1,6 +1,5 @@
 """A1b-3: heat-kernel rederivation of the Drummond-Hathrell coefficients (exact arithmetic)."""
 import copy
-import json
 import os
 import random
 from fractions import Fraction as Fr
@@ -78,7 +77,7 @@ def test_mutation_reduction_detected(monkeypatch):
 def test_serialized_and_tamper(built):
     with open(RESULT) as f:
         data = strict_json.load(f)
-    fresh = strict_json.loads(json.dumps(built, sort_keys=True))
+    fresh = strict_json.loads(strict_json.dumps(built, sort_keys=True))
     assert data["a1b3_heat_kernel_dh"] == fresh
     bad = copy.deepcopy(data)
     bad["a1b3_heat_kernel_dh"]["dirac"]["Q"] = "-1/720"

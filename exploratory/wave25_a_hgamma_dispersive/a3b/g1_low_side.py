@@ -9,12 +9,14 @@ Writes results/a3b_g1_low_side.json (sympy, exact).
 """
 from __future__ import annotations
 
-import json
 import os
+import sys
 
 import sympy as sp
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(HERE, "src"))
+import strict_json  # noqa: E402
 s, t, beta = sp.symbols("s t beta")
 u = -s - t
 F0 = -1 / (s * t * u)
@@ -53,6 +55,6 @@ def build():
 if __name__ == "__main__":
     d = build()
     with open(os.path.join(HERE, "results", "a3b_g1_low_side.json"), "w") as f:
-        json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
+        strict_json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
-    print(json.dumps(d["sum_rules"], indent=1))
+    print(strict_json.dumps(d["sum_rules"], indent=1))

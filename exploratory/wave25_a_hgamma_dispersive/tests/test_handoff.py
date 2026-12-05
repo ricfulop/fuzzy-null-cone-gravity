@@ -1,6 +1,5 @@
 """Gate-owner handoff: values derived from the kit, tamper and mutation detection."""
 import copy
-import json
 import os
 from fractions import Fraction as Fr
 
@@ -19,7 +18,7 @@ def _load(name):
 
 def _fresh():
     d = _load("a1_treekit_checks.json")
-    return strict_json.loads(json.dumps(handoff.build(d["a1b_eh_control"], d["a1b3_heat_kernel_dh"]), sort_keys=True))
+    return strict_json.loads(strict_json.dumps(handoff.build(d["a1b_eh_control"], d["a1b3_heat_kernel_dh"]), sort_keys=True))
 
 
 def test_handoff_values():
@@ -53,7 +52,7 @@ def test_mutation_sign_map_requires_matching_ratio(monkeypatch):
 
 def _fresh_v2():
     d = _load("a1_treekit_checks.json")
-    return strict_json.loads(json.dumps(handoff.build_v2(d["a1b_eh_control"], d["a1b3_heat_kernel_dh"]), sort_keys=True))
+    return strict_json.loads(strict_json.dumps(handoff.build_v2(d["a1b_eh_control"], d["a1b3_heat_kernel_dh"]), sort_keys=True))
 
 
 def test_v2_sign_values_and_v1_pin():
@@ -78,5 +77,5 @@ def test_v2_mutation_dropping_wick_sign_detected(monkeypatch):
     hk = copy.deepcopy(d["a1b3_heat_kernel_dh"])
     for k in ("dirac", "scalar_minimal"):
         hk[k]["Q"] = str(-Fr(hk[k]["Q"]))  # equivalent to omitting L = -L_E
-    bad = strict_json.loads(json.dumps(handoff.build_v2(d["a1b_eh_control"], hk), sort_keys=True))
+    bad = strict_json.loads(strict_json.dumps(handoff.build_v2(d["a1b_eh_control"], hk), sort_keys=True))
     assert bad["species"]["dirac"]["beta_alpha_over_pi_m2"] != _load("beta_g2_handoff_v2.json")["species"]["dirac"]["beta_alpha_over_pi_m2"]

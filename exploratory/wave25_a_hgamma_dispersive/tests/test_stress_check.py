@@ -1,6 +1,5 @@
 """A3a-2: first-principles (Dirac + Maxwell stress tensor) check that promotes D08 to a derivation."""
 import copy
-import json
 import os
 
 import reproduce
@@ -33,7 +32,7 @@ def test_mutation_wrong_sign_maxwell_tensor(monkeypatch):
 def test_serialized_and_tamper():
     with open(RESULT) as f:
         data = strict_json.load(f)
-    fresh = strict_json.loads(json.dumps(reproduce.build()["a3a2_stress_tensor_check"], sort_keys=True))
+    fresh = strict_json.loads(strict_json.dumps(reproduce.build()["a3a2_stress_tensor_check"], sort_keys=True))
     assert data["a3a2_stress_tensor_check"] == fresh
     bad = copy.deepcopy(data)
     bad["a3a2_stress_tensor_check"]["summary"]["n_points"] = 47

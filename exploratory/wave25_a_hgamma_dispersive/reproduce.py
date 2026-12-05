@@ -1,12 +1,12 @@
 """Wave 25 lane A entry point: regenerate every serialized result of this folder."""
 from __future__ import annotations
 
-import json
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "src"))
+import strict_json  # noqa: E402
 
 import beta_amplitude_map  # noqa: E402
 import checks  # noqa: E402
@@ -41,7 +41,7 @@ def build():
 def _write(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
-        json.dump(data, f, indent=2, sort_keys=True, allow_nan=False)
+        strict_json.dump(data, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
 
 
@@ -56,4 +56,4 @@ def main(out=os.path.join(HERE, "results", "a1_treekit_checks.json")):
 
 
 if __name__ == "__main__":
-    print(json.dumps(main(), indent=2, sort_keys=True))
+    print(strict_json.dumps(main(), indent=2, sort_keys=True))

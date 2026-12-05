@@ -1,5 +1,4 @@
 """D50: A1b-4 gamma gamma h 3-point vertices (mp port) in the kit normalization."""
-import json
 import os
 import random
 import sys

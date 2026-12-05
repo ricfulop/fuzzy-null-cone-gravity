@@ -1,5 +1,4 @@
 """A3b G1 (D33): exact elastic low-energy sides; tree n = 1 arc at infinity is nonzero (@helix #1767)."""
-import json
 import os
 import sys
 

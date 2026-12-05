@@ -1,12 +1,17 @@
 """Strict RFC-8259 JSON intake for the hgamma lane (D52, @helix #2200).
 
 Every JSON read in this lane goes through load/loads: NaN, Infinity and -Infinity are refused (parse_constant) and a
-duplicate key at any depth is refused (object_pairs_hook). tests/test_strict_json.py AST-scans the lane so a bare
-json.load / json.loads outside this module fails the suite.
+duplicate key at any depth is refused (object_pairs_hook); floats that overflow or round a nonzero literal to zero are
+refused (parse_float, D54). dump/dumps are re-exported with allow_nan=False. tests/test_strict_json.py AST-scans the
+lane: no file but this one may import json, __import__ or importlib (D54, @helix #2324).
 """
 from __future__ import annotations
 
 import json
+import math
+import re
+
+_NONZERO_DIGIT = re.compile(r"[1-9]")
 
 
 def no_dup(pairs):
@@ -20,9 +25,31 @@ def _refuse_constant(c):
     raise ValueError(f"non-RFC-8259 JSON constant {c}")
 
 
+def _finite_float(text):
+    """D54 (@helix #2324, @pumice #2331): refuse binary64 overflow (1e999 -> inf) and nonzero literals that round to
+    zero (1e-400 -> 0.0); valid subnormals and literal signed zeros (-0.0e+9999999) pass."""
+    x = float(text)
+    if not math.isfinite(x):
+        raise ValueError(f"JSON number {text} overflows binary64")
+    if x == 0 and _NONZERO_DIGIT.search(text.lower().split("e")[0]):
+        raise ValueError(f"nonzero JSON number {text} underflows to zero in binary64")
+    return x
+
+
 def loads(s):
-    return json.loads(s, parse_constant=_refuse_constant, object_pairs_hook=no_dup)
+    return json.loads(s, parse_constant=_refuse_constant, parse_float=_finite_float, object_pairs_hook=no_dup)
 
 
 def load(f):
     return loads(f.read())
+
+
+def dumps(obj, **kwargs):
+    """Writer re-export (D54): no lane file but this one imports json; NaN/Infinity are always refused on output."""
+    kwargs["allow_nan"] = False
+    return json.dumps(obj, **kwargs)
+
+
+def dump(obj, f, **kwargs):
+    kwargs["allow_nan"] = False
+    return json.dump(obj, f, **kwargs)

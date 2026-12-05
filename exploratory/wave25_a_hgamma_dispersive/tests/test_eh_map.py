@@ -1,6 +1,5 @@
 """A1b-1: Euler-Heisenberg -> HMRV (g2, f2) map, factor-16 resolution, graviton-pole cross-check."""
 import copy
-import json
 import os
 from fractions import Fraction as Fr
 
@@ -52,7 +51,7 @@ def test_graviton_pole_normalisation_matches_hmrv():
 def test_serialized_and_tamper():
     with open(RESULT) as f:
         data = strict_json.load(f)
-    fresh = strict_json.loads(json.dumps(reproduce.build()["a1b_eh_control"], sort_keys=True))
+    fresh = strict_json.loads(strict_json.dumps(reproduce.build()["a1b_eh_control"], sort_keys=True))
     assert data["a1b_eh_control"] == fresh
     bad = copy.deepcopy(data)
     bad["a1b_eh_control"]["spinor"]["ghat2_units_alpha2_over_M4_M_eq_2m"] = "11/45"

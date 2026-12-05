@@ -9,13 +9,13 @@ Writes results/a3b_g1_prefactor_check.json.
 """
 from __future__ import annotations
 
-import json
 import os
 import random
 import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "src"))
+import strict_json  # noqa: E402
 import contact_basis as CB  # noqa: E402
 
 # (bracket type 'a' angle / 's' square, i, j, power), legs 1..4
@@ -74,7 +74,7 @@ def build(n=5, seed=1893):
 if __name__ == "__main__":
     d = build()
     with open(os.path.join(HERE, "results", "a3b_g1_prefactor_check.json"), "w") as f:
-        json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
+        strict_json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
     for k, r in d["classes"].items():
         print(k, r["weights_from_brackets"], r["weights_match"], r["PPbar_over_target"])

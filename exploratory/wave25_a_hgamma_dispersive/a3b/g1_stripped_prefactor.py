@@ -11,11 +11,13 @@ beta^2 part 4/s_ab reproduces both elastic A2 forms. Writes results/a3b_g1_strip
 """
 from __future__ import annotations
 
-import json
 import os
+import sys
 from fractions import Fraction as Fr
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(HERE, "src"))
+import strict_json  # noqa: E402
 CS = [Fr(k, 7) for k in range(-6, 7)]  # cos theta, excluding the forward and backward points
 
 
@@ -55,6 +57,6 @@ def build(s=Fr(3)):
 if __name__ == "__main__":
     d = build()
     with open(os.path.join(HERE, "results", "a3b_g1_stripped_prefactor.json"), "w") as f:
-        json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
+        strict_json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
     print(d["P_sign_both_cuts"], d["all_checks"], len(d["rows"]))

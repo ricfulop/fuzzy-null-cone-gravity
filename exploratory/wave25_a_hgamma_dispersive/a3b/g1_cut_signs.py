@@ -19,12 +19,14 @@ Writes results/a3b_g1_cut_signs.json.
 """
 from __future__ import annotations
 
-import json
 import os
+import sys
 
 import sympy as sp
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(HERE, "src"))
+import strict_json  # noqa: E402
 s, t, beta, c1, c2, gs, gu, m2 = sp.symbols("s t beta c1 c2 g_s g_u m2")
 u = -s - t
 
@@ -91,6 +93,6 @@ def build():
 if __name__ == "__main__":
     d = build()
     with open(os.path.join(HERE, "results", "a3b_g1_cut_signs.json"), "w") as f:
-        json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
+        strict_json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
-    print(json.dumps({k: d[k] for k in ("toy_cut_formula_checks", "elastic", "flip_regge_safe")}, indent=1))
+    print(strict_json.dumps({k: d[k] for k in ("toy_cut_formula_checks", "elastic", "flip_regge_safe")}, indent=1))

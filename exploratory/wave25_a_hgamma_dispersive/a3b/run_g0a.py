@@ -1,12 +1,12 @@
 """A3b G0a entry point: writes results/a3b_g0a.json (about 10 CPU-min; 1 thread)."""
 from __future__ import annotations
 
-import json
 import os
 import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "src"))
+import strict_json  # noqa: E402
 
 import compton_feynman as C  # noqa: E402
 
@@ -50,6 +50,6 @@ def grade_from(out):
 if __name__ == "__main__":
     data = build()
     with open(os.path.join(HERE, "results", "a3b_g0a.json"), "w") as f:
-        json.dump(data, f, indent=2, sort_keys=True, allow_nan=False)
+        strict_json.dump(data, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
-    print(json.dumps(data, indent=2, sort_keys=True))
+    print(strict_json.dumps(data, indent=2, sort_keys=True))

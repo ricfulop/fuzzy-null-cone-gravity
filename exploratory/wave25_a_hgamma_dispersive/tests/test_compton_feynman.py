@@ -1,7 +1,7 @@
 """A3b G0a: external-graviton Feynman engine (actions only) vs spinor tree kit; gauge and mutations."""
 import copy
-import json
 import os
+import sys
 
 import pytest
 
@@ -42,11 +42,9 @@ def _strict(path):
 
 
 def _grade_from():
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("run_g0a", os.path.join(HERE, "a3b", "run_g0a.py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod.grade_from
+    sys.path.insert(0, os.path.join(HERE, "a3b"))  # plain import; importlib is banned lane-wide (D54)
+    import run_g0a
+    return run_g0a.grade_from
 
 
 def test_serialized_sweep_and_tamper():

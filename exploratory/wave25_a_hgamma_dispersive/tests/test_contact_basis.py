@@ -1,5 +1,4 @@
 """A3b G0c: dimension-8 gamma gamma h h contact basis; exact enumeration, operator span, controls, tamper."""
-import json
 import os
 import random
 

@@ -1,6 +1,5 @@
 """A3b G1 preflight (D30): engine-frame signs and phi winding of the six gamma h -> gamma h channels."""
 import copy
-import json
 import os
 import strict_json  # noqa: E402  (src on sys.path via conftest)
 

@@ -1,6 +1,5 @@
 """A3b frozen gate: strict JSON, required fields, verdict reachability and single-grade mutations."""
 import itertools
-import json
 import os
 import sys
 

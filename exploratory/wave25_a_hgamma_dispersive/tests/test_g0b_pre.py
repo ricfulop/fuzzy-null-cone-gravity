@@ -1,6 +1,5 @@
 """A3b G0b-pre: beta W F F in the engine; closed forms (cross-checked with @basalt #1369) and serialized scan."""
 import hashlib
-import json
 import math
 import sys
 import os

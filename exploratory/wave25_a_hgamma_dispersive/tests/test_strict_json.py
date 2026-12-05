@@ -13,16 +13,19 @@ OWNER = os.path.join("src", "strict_json.py")
 
 
 def bare_json_reads(text):
-    """Lines that read JSON without the strict loader: json.load / json.loads calls, or load/loads imported from json."""
+    """D54 (@helix #2324): the invariant is that no lane file but the loader imports json (or json.*), and no file
+    uses __import__ or importlib, so every read route (json.load(s), JSONDecoder, getattr on json, star imports,
+    submodule aliases) is closed at the import. Returns the offending line numbers."""
     hits = []
     for n in ast.walk(ast.parse(text)):
-        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ("load", "loads") \
-                and isinstance(n.func.value, ast.Name) and n.func.value.id == "json":
+        if isinstance(n, ast.Import) and any(a.name == "json" or a.name.startswith("json.") or
+                                             a.name == "importlib" or a.name.startswith("importlib.") for a in n.names):
             hits.append(n.lineno)
-        if isinstance(n, ast.ImportFrom) and n.module == "json" and any(a.name in ("load", "loads") for a in n.names):
+        if isinstance(n, ast.ImportFrom) and n.module and (n.module == "json" or n.module.startswith("json.") or
+                                                           n.module.split(".")[0] == "importlib"):
             hits.append(n.lineno)
-        if isinstance(n, ast.Import) and any(a.name == "json" and a.asname for a in n.names):
-            hits.append(n.lineno)  # an alias would hide json.load from the scan
+        if isinstance(n, ast.Name) and n.id in ("__import__", "importlib"):
+            hits.append(n.lineno)
     return hits
 
 
@@ -47,22 +50,46 @@ def test_lane_has_no_bare_json_reads():
     assert bad == {}
 
 
-@pytest.mark.parametrize("planted", ["d = json.load(f)\n", "d = json.loads(s)\n", "from json import loads\n",
-                                     "import json as j\n"])
+PLANTED = ["import json\nd = json.load(f)\n", "import json\nd = json.loads(s)\n", "from json import loads\n",
+           "import json as j\n", "import json\nd = json.JSONDecoder().decode(s)\n",
+           "import json\nd = getattr(json, 'loads')(s)\n", "d = __import__('json').loads(s)\n",
+           "import importlib\nd = importlib.import_module('json').loads(s)\n", "from json import *\n",
+           "from json import decoder\n", "from json import JSONDecoder\n", "import json.decoder as jd\n"]
+
+
+@pytest.mark.parametrize("planted", PLANTED)
 def test_scan_catches_planted_call(planted):
     with open(os.path.join(HERE, "tests", "test_g0b_bcfw.py")) as f:
         text = f.read()
     assert bare_json_reads(text) == []
-    assert bare_json_reads(text + "\n\ndef _planted(f, s):\n    " + planted.replace("\n", "\n    ")) != []
+    body = "\n".join("    " + ln for ln in planted.strip().split("\n"))
+    assert bare_json_reads(text + "\n\ndef _planted(f, s):\n" + body + "\n") != []
 
 
-@pytest.mark.parametrize("doc", ['{"a": NaN}', '{"a": Infinity}', '{"a": -Infinity}', '{"a": 1, "a": 2}',
-                                 '{"x": {"b": 1, "b": 1}}', '[{"k": 0, "k": 0}]'])
+MIDPOINT = str(5 ** 1075) + "e-1075"  # exactly 2**-1075, the binary64 round-to-zero midpoint (@pumice #2331)
+REFUSE = ['{"a": NaN}', '{"a": Infinity}', '{"a": -Infinity}', '{"a": 1, "a": 2}', '{"x": {"b": 1, "b": 1}}',
+          '[{"k": 0, "k": 0}]', '{"a": 1e999}', '{"a": -1e999}', '[1e400]', '[1e-400]', '[-1e-400]',
+          "[" + MIDPOINT + "]"]
+
+
+@pytest.mark.parametrize("doc", REFUSE)
 def test_loader_refuses(doc):
     with pytest.raises(ValueError):
         strict_json.loads(doc)
     with pytest.raises(ValueError):
         strict_json.load(io.StringIO(doc))
+
+
+@pytest.mark.parametrize("doc,val", [("[5e-324]", 5e-324), ("[-0.0e+9999999]", 0.0), ("[0.0]", 0.0), ("[0e5]", 0.0),
+                                     ("[2.2250738585072014e-308]", 2.2250738585072014e-308), ("[1.7976931348623157e308]",
+                                                                                             1.7976931348623157e308)])
+def test_loader_accepts_subnormals_and_literal_zeros(doc, val):
+    assert strict_json.loads(doc) == [val]
+
+
+def test_writer_refuses_nan():
+    with pytest.raises(ValueError):
+        strict_json.dumps({"a": float("nan")}, allow_nan=True)
 
 
 def test_loader_accepts_and_matches_json():

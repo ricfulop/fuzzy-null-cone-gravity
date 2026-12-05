@@ -7,7 +7,6 @@ Untracked, single thread, about 2 CPU-min.
 """
 from __future__ import annotations
 
-import json
 import os
 import random
 import sys
@@ -16,6 +15,7 @@ import mpmath as mp
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "src"))
+import strict_json  # noqa: E402
 import compton_feynman_mp as M  # noqa: E402
 import contact_basis as CB  # noqa: E402
 import g0b_bcfw as B  # noqa: E402
@@ -52,6 +52,6 @@ def build(dps=30, seed=11):
 if __name__ == "__main__":
     d = build()
     with open(os.path.join(HERE, "results", "a3b_g0b_bcfw_probe.json"), "w") as f:
-        json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
+        strict_json.dump(d, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
-    print(json.dumps(d, indent=1))
+    print(strict_json.dumps(d, indent=1))

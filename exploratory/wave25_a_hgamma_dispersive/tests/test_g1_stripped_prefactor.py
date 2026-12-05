@@ -1,5 +1,4 @@
 """A3b G1 pre-design (D32): F = A/P has one prefactor sign on both cuts and P strips the d^J half-angle factor."""
-import json
 import os
 import sys
 from fractions import Fraction as Fr
