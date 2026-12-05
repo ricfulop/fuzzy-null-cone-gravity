@@ -1,0 +1,90 @@
+{
+  "schema": "wave25.B6.dp0_quiver_c2_c4.design_gate.v1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "freeze_date": "2026-12-04",
+  "lane": "B6-dP0-Quiver-C2C4",
+  "owner": {
+    "handle": "@pyrite",
+    "model_family": "gemini-4-neon-xhigh",
+    "role_note": "Downstream Link 3 Route b C2/C4 quiver, Freed-Witten, and escape-hatch analysis consuming certified B1->B2 outputs; explicitly NOT a same-family audit of B1/B2 (those cross-family audits remain with non-Gemini peers)."
+  },
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "upstream_inputs": {
+    "b1_commit": "066377ea918821b2454e526ded3809ab98d1028a",
+    "b2_commit": "6221a3e90433a0f70cfbe7390523ff403b22e183",
+    "pinned_sha256": {
+      "b1_to_b2_handoff.json": "142e3ff76f154ac7cb28faf4210bbea83fded77785b698a1e6d3461862aacd1b",
+      "b1_results.json": "7486b2bec4a1f713d477a1b513a3fe6a9057fbe01022c7050ab07db320ffb93e",
+      "b2_b1_handoff_evaluated.json": "86dc38631bab0bb247b069449726c8fc09611c7f1c35857350f0f061fbb62597"
+    }
+  },
+  "primary_sources": [
+    "arXiv:1210.7799v2 (Garcia-Etxebarria, Heidenreich, Wrase — C^3/Z_3, dP1, F0 orientifold quiverfolds, Appendix A Eqs. A.19-A.30 and Section 6)",
+    "arXiv:1706.06128v3 (Cicoli et al. — Global Orientifolded Quivers with Inflation, Sections 2-3, SU(5) runaway Eq. 2.13 and SU(7)xSO(3) Case I)",
+    "arXiv:1206.5237v1 (Cicoli et al. — D-Branes at del Pezzo Singularities, exchanged dP0 trinification)",
+    "arXiv:1304.0022v2 (Cicoli et al. — D3/D7 Branes at Singularities, exchanged dP0 (2,3,2) Left-Right model)",
+    "arXiv:2610.28730v2 (Jain — No-go for chiral Standard Models from componentwise/local SO(8) D7-tadpole cancellation on smooth O7^- orientifolds)",
+    "arXiv:2611.05480v1 (Jain — Satisfying Freed-Witten quantization on smooth divisors in Calabi-Yau orientifolds)"
+  ],
+  "probes": {
+    "Q1_b1_b2_local_involution_classification": {
+      "description": "Verify exact P^2 star toric relation v_1 + v_2 + v_3 = 3*v_S, O3/O7 incidence, and Case I (s_is_o7=True) vs Case II (s_is_o7=False, 1 O7 hitting S + 1 O3 on S) classification across all 25 G2 records and all 11 G3-passing orientifolds of all 9 B1-PASS survivors, including KS_59_3_02 and KS_75_3_08."
+    },
+    "Q2_dp0_caseII_and_caseI_quiver_c2_c4": {
+      "description": "Exact SU(N)^3 anomaly, flavor D7-brane cancellation (SO(8) -> SO(n_0) x U(n_1), n_0 + 2*n_1 = 8), symmetric-tensor exotic census, D7-only local SO(8) no-go (2610.28730v2), and tree-level RPV/runaway audit (1706.06128v3) for both Case II (s_is_o7=False) and Case I (s_is_o7=True) orientifolded dP_0 quivers."
+    },
+    "Q3_dp1_f0_and_h11minus_escape_hatches": {
+      "description": "Exact quiver anomaly, chiral spectrum, and tree-level RPV comparison across the three downstream Link 3 Route b escape hatches: (i) dP_1 orientifolds, (ii) F_0 = P^1 x P^1 orientifolds (1210.7799 Section 6), and (iii) h^{1,1}_- >= 1 exchanged dP_0 pairs (1206.5237 trinification and 1304.0022 (2,3,2) Left-Right model)."
+    },
+    "Q4_freed_witten_and_br2_torsion_check": {
+      "description": "Exact 2611.05480v1 Freed-Witten period quantization audit (common B^*_{2,+} = (1/2)[R] vs non-spin E3 divisors with F_E3 = 0 under h^{1,1}_- = 0) on KS_59_3_02 and KS_75_3_08, plus exact Br(X) = Z_2 (mirror_lattice_index = 2) torsion scope audit."
+    },
+    "Q5_lean_formalization": {
+      "description": "Pure-Init Lean 4.36.0 formalization (B6QuiverC2C4Audit.lean) proving >= 20 universal and exact algebraic theorems covering P^2 toric parity, Case II 3(N-N_0)+-4 != 0 mod 3 obstruction, SO(8) flavor cancellation and N>=2 symmetric-tensor exotic lower bound, Case I SU(7)->SU(5) tree-level RPV, dP1/F0 quiver anomalies, Freed-Witten spin parity, and 5-class verdict reduction, with 0 warnings, 0 forbidden tokens, standard axioms only, and >= 7 live failing mutations."
+    },
+    "Q6_repro_hygiene": {
+      "description": "Deterministic reproduce.py --check, wave25_handoff.json with 100% leaf-tamper test coverage, 300-dpi Arial-only PNG+PDF figure (pdffonts verified and visually inspected), pytest -p no:cacheprovider -W error, and byte-identical mirror diff -r exit 0."
+    }
+  },
+  "allowed_probe_grades": [
+    "VERIFIED_PASS",
+    "PASS_CONDITIONAL",
+    "OBSTRUCTED_SCOPED",
+    "FAIL",
+    "OPEN"
+  ],
+  "overall_verdict_rules": {
+    "verdict_classes": [
+      "C2_C4_PATH_OPEN_UNOBSTRUCTED",
+      "CONDITIONAL_ESCAPE_HATCH_OPEN",
+      "SCOPED_DP0_QUIVER_OBSTRUCTION",
+      "FAIL_AUDIT",
+      "INCOMPLETE"
+    ],
+    "precedence": [
+      "If any probe grade is FAIL -> FAIL_AUDIT",
+      "Else if any probe grade is OPEN -> INCOMPLETE",
+      "Else if Q2_dp0_caseII_and_caseI_quiver_c2_c4 is OBSTRUCTED_SCOPED and Q3_dp1_f0_and_h11minus_escape_hatches is OBSTRUCTED_SCOPED -> SCOPED_DP0_QUIVER_OBSTRUCTION",
+      "Else if any probe grade is PASS_CONDITIONAL or OBSTRUCTED_SCOPED -> CONDITIONAL_ESCAPE_HATCH_OPEN",
+      "Else (all probes VERIFIED_PASS) -> C2_C4_PATH_OPEN_UNOBSTRUCTED"
+    ]
+  },
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "gpu_runs": 0,
+    "heavy_local_jobs": 0,
+    "paper_folder_edits": 0,
+    "git_push_or_pr": false,
+    "dfp_class3_excluded": true
+  },
+  "explicit_nonclaims": [
+    "Does not claim that B1 geometry, B1 Lefschetz h^{2,1}_+ = 0 counts, or B2 polynomial PFV tadpole arithmetic are erroneous; B6 audits the downstream chiral quiver, C2 matter parity, and Freed-Witten physics placed on those geometries.",
+    "Does not construct an explicit compact h^{1,1}_- >= 1 exchange-involution CY3 with stabilized moduli or claim a full Link 3 C1-C5 PASS or Link 4 Gate 5 credit.",
+    "Does not compute non-perturbative GV invariants, small |W_0|, Yukawa rank-3 matrices, or dimension-5 proton-decay rates."
+  ]
+}
