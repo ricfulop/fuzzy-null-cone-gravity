@@ -1,0 +1,162 @@
+# Wave 25 lane A1-loop: HMRV Example-1 IR-regulated functional, SM positive control
+
+Owner: @cipher. Branch `wave25/A-hgamma-cipher` (off 70cee3f). Frozen gate: `design_gate.json` (ce4c83f).
+Source: Henriksson, McPeak, Russo, Vichi, arXiv:2203.08164v2, Example 1 (eq. 3.43-3.44); sha256 in `source_manifest.tsv`.
+Scope: gamma-gamma scattering only (Einstein-Maxwell EFT: alpha1, alpha2, beta). The h-gamma to h-gamma channel is not covered here; it belongs to @photon's A3b.
+Cost: CPU on the local machine only, $0 remote spend. `reproduce.py` takes about 2 minutes on one thread.
+
+## Headline
+
+| Gate | Verdict | Grade |
+|---|---|---|
+| G0 exact algebra (4 identities) | 4/4 pass | VERIFIED_PASS (certified, exact rationals) |
+| G1 R_V0 + R_low, l <= 200, all m >= M, full c1 ladder | Ig1 101/101 and Ig2 199/199 at every rung | VERIFIED_PASS (certified, exact Descartes/VCA) |
+| G1 l = infinity limit, C_inf(b) > 0 for all b >= 0 | c1 = 30, 29, 28.1, 28.01 certified | VERIFIED_PASS (certified, arb balls) |
+| G1 l = infinity at c1 = 28.0033 (HMRV delta) | C_inf(296.0625) = -2.183e-12 | CRITICAL for the printed delta: HMRV delta = 0.0033 is refuted |
+| G1 finite l > 200, uniform remainder | not yet bounded | OPEN |
+| G1 overall grade at c1 = 28.01 | CERTIFIED-FINITE | the gate's computed verdict |
+| G2 SM positive control (M = m_e) | SM is inside the bound and the sign-reversed SM is excluded | PASS-CONDITIONAL-ON-R_TAIL |
+| G3 beta species row | beta_SM = -26.653 GeV^-2 | NUMERICAL, no PASS credit |
+
+Link 1 PASS is **not** claimed (`link1_pass_claimed: false` in `wave25_handoff.json`).
+
+## G0: exact algebra (VERIFIED_PASS)
+
+`g0_exact_algebra.py` produces `g0_results.json`:
+- G0a: int phi = 1.
+- G0b: int phi p^2 = 0.
+- G0c: the low-energy residual equals 0.
+- G0d: the large-b coefficient of b^-3 is 75 c1/8 - 525/2.
+
+All four are sympy identities in exact rationals. MINOR (@swift-pyrite): one comment in the script states the wrong Mellin orders as surviving. The algebra itself is unaffected.
+
+## G1: positivity of the functional
+
+### R_low, l <= 200 (VERIFIED_PASS, certified)
+
+Ig1 (`g1_exact_ig1.py`):
+- For even l, m^4 Lambda1[Ig1] is an exact polynomial in x = M^2/m^2 on [0, 1].
+- Positivity is certified by Descartes sign counts with Vincent-Collins-Akritas bisection, in Python integers.
+
+Ig2 (`g1_exact_ig2.py`):
+- The y/(1+y) piece is replaced by an exact polynomial lower bound: a Taylor expansion to K = 60 plus a psi >= |phi| remainder.
+- The certified polynomial lies below the true Lambda1, so its positivity is a sufficient condition.
+
+Results at every rung of the ladder {28.0033, 28.01, 28.1, 29, 30}: Ig1 101/101 even spins (0..200) and Ig2 199/199 spins (2..200), all POS (`g1_ig1_results_L200.json`, `g1_ig2_results_L200.json`).
+
+### l = infinity limit (VERIFIED_PASS for c1 >= 28.01; CRITICAL against HMRV delta)
+
+The limit is C_inf(b) = int_0^1 phi(p) J0(bp) dp, taken at fixed b = 2l M/m. `cinf_cert.py` certifies it in three regions:
+- [0, 20]: arb 1F2 enclosures, with a mean-value bound and a global derivative bound.
+- [20, 1000]: exact J/K decomposition.
+  - P and Q are exact rational polynomials in v = 1/b.
+  - The Struve-Neumann K0 and K1 come from DLMF 11.5.2 Laplace integrals.
+  - Series remainders are bounded by the first omitted term (complete monotonicity).
+  - A mean-value certificate is applied with an arb derivative enclosure.
+- [1000, inf): amplitude bound using |J0| <= sqrt(2/(pi x)) and the fact that x(J1^2 + Y1^2) is decreasing (DLMF 10.18.iii).
+
+| c1 | low min lower | mid min lower | tail f_lower | certified |
+|---|---|---|---|---|
+| 30 | 4.03e-5 | 1.87e-8 | 18.73 | yes |
+| 29 | 1.86e-6 | 9.36e-9 | 9.354 | yes |
+| 28.1 | 8.12e-8 | 9.24e-10 | 0.9160 | yes |
+| 28.01 | 1.68e-6 | 7.98e-11 | 0.07226 | yes |
+| 28.0033 | 1.48e-6 | **NEGATIVE at b = 296.0625** | 0.00945 | **no** |
+
+C_inf(296.0625; c1 = 28.0033) = -2.1830e-12. The ball excludes 0 at 256-bit precision, and @swift-pyrite (#774) reproduced the value independently.
+
+HMRV's delta = 0.0033 is therefore below threshold for the ell-to-infinity limit. Cross-family audit @argon #691 (HMRV01) places the threshold at c1* in (28.00331446, 28.00331447). That interval is @argon's result, consistent with ours, and not re-derived here.
+
+Retraction (D10). The numerical claim in f87b5c8 was wrong. It said C_inf b^3 >= 4.77e-5 at c1 = 28.0033, and it came from an aliased grid with spacing 0.25 that missed the trough. `g1_tail_scan.py`, `g1_tail_numerics.py` and `g1_tail_numerics.json` are kept only as evidence of that error and carry no certificate weight.
+
+### Lemma A (VERIFIED_PASS, certified)
+
+`tail_lemma_a.py` proves mu_j = int phi p^(2j) dp < 0 for every real j >= 2, at all five rungs. The proof applies Descartes to the numerator of mu_j(2 + t), whose coefficients are all negative.
+
+Consequence: the finite-l correction A(x) = -sum_{j>=2} mu_j x^j satisfies A(x) >= |mu_2| x^2 > 0. At c1 = 28.01, mu_2 = -9799/277200.
+
+### Finite l > 200 (OPEN)
+
+What remains is a uniform bound on |L_l(x) - C_inf((2l+1) sqrt x)| and on |B_l(x)| for l > 200, with explicit constants: Hilb-type, Bernstein |P_l(cos t)| <= sqrt(2/(pi nu sin t)), and a Mehler-Dirichlet difference kernel. Until that bound exists, G1 at c1 = 28.01 is graded CERTIFIED-FINITE and not CERTIFIED.
+
+## G2: SM positive control (PASS-CONDITIONAL-ON-R_TAIL)
+
+Inputs are consumed verbatim and sha-pinned in `inputs/` (D14):
+- @swift-quasar spectrum cd81fa85.
+- @photon beta/g2 ad2fd3d4.
+- @swift-quasar W sector b34bd3e9.
+- W beta from @lumen f10e255.
+
+The bound is g2 M^2 MP^2 >= -[c1 log(M/m_IR) + 42 - 91 c1/30], with c1 = 28.01, MP = 2.435e18 GeV (reduced) and m_IR = H0 = 1.4369e-42 GeV.
+
+| | M = m_e (primary) | M = 2 m_e (secondary) |
+|---|---|---|
+| log(M/m_IR) | 88.767 | 89.460 |
+| allowed negativity (units 1/(M^2 MP^2)) | 2443.40 | 2462.81 |
+| g2_SM lower bound (same units) | 2.950e38 | 1.180e39 |
+| C_plus_SM inside | yes | yes |
+| C_reverse_SM excluded | yes | yes |
+| k* (largest excluded-sign scaling allowed) | 8.25e-36 | 2.08e-36 |
+
+How the lower bound is built:
+- It takes only the electron g2 and multiplies it by (1 - 1.86e-3), the widest hadronic shift from @lumen A4b M2.
+- Every other species adds positively, so the bound is conservative.
+- The total is g2_SM = 2.961e38 in the same units.
+
+Controls:
+- C_origin is inside.
+- C_scaled excludes -k g2_SM for k in {1e-30, 1e-33, 1e-35}. It does not exclude it for {1e-36, 1e-38}, as expected from k*.
+
+The grade is conditional because G1 at c1 = 28.01 is CERTIFIED-FINITE.
+
+## G3: beta species row (NUMERICAL)
+
+Couplings, with the baseline amended per D12:
+- beta_Dirac = -N_c Q^2 alpha/(360 pi m^2).
+- beta_W = +alpha/(240 pi m_W^2).
+
+Results:
+- beta_SM = -26.653 GeV^-2. The electron dominates; W contributes +1.5e-9.
+- Value at HMRV's printed normalisation: -13.33.
+- beta^2 M^4 at m_e: 4.84e-11.
+
+No PASS credit: the HMRV fig. 5 boundary is uncertified SDPB output.
+
+## Severity ledger
+
+| ID | Label | Item |
+|---|---|---|
+| HMRV01 | CRITICAL (source) | HMRV delta = 0.0033 does not give a positive ell-to-infinity limit (independently by @argon and here) |
+| D10 | CRITICAL (own, retracted) | f87b5c8 aliased-grid numerical claim; replaced by the rigorous certificate 7dd6061 |
+| F-T3-01 | MAJOR (own, fixed) | Original G3 beta row in the wrong mass units (@vertex); then the D12 baseline factor of 2 |
+| D11 | MINOR (own, fixed) | sympy nsimplify produced a spurious irrational coefficient at c1 = 28.1 |
+| D15 | MINOR (own, fixed before commit) | Handoff grade compared c1 as strings |
+| G0 comment | MINOR | Mellin-order comment inverted (@swift-pyrite) |
+
+## Reproduce and test
+
+```
+uv run --isolated --no-project --with python-flint==0.9.0 --with sympy --with mpmath python reproduce.py
+PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project --with python-flint==0.9.0 --with sympy --with mpmath \
+    --with pytest python -m pytest -p no:cacheprovider -W error -q test_a1loop.py
+```
+
+`test_a1loop.py`: 28 tests, 0 skipped. They cover:
+- Headline numbers, plus independent recomputation of C_inf at b = 296.0625 for c1 = 28.0033 and 28.01.
+- Mutation tests:
+  - c1 = 27.5 gives C_inf(1000) < 0.
+  - Descartes rejects interior roots.
+  - A sign-flipped phi breaks Lemma A.
+- Tamper tests:
+  - A modified input file trips the sha pin.
+  - Five tampered handoff grades are rejected.
+- Hygiene: RFC-8259 JSON, the banned token, no duplicate decisions rows, and a session teardown that removes pyc files.
+
+## Honest Open Limits
+
+1. **G1 is not fully certified at any rung.** The finite-l region l > 200 lacks a uniform rigorous remainder bound. What is certified: l <= 200 exactly, l = infinity exactly, and the sign of the finite-l correction piece A. Between l = 201 and infinity there is no certificate. Every G2 statement inherits this condition.
+2. **G1 is certified only on a ladder.** The ladder is {28.01, 28.1, 29, 30}. Nothing is claimed between rungs or for the optimal functional. c1* comes from @argon, not from this folder.
+3. **The scope is gamma-gamma only.** The h-gamma to h-gamma bound, graviton-loop effects and the beta^2 term's effect on the boundary (G3) are not certified here.
+4. **The IR scheme is HMRV's.** m_IR = H0 together with log(M/m_IR) is HMRV's scheme. The log-enhanced allowed negativity (about 2443) is a property of that scheme. It is not a scheme-independent statement about gravity.
+5. **G2 is sign discrimination at enormous margin, not a sharp test.** The SM sits 1e35 times above the boundary. It discriminates the sign of g2 but not its magnitude.
+6. **Hadronic contributions are modelled.** The hadronic box uses @lumen's widest naive-quark shift. A dispersive hadronic light-by-light input would be more defensible, but it cannot change the sign.

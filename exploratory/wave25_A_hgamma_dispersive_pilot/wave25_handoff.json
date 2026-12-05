@@ -1,0 +1,71 @@
+{
+  "schema": "wave25_A1_loop_handoff_v1",
+  "lane": "Wave 25 lane A1-loop (Link 1): HMRV Example-1 IR-regulated functional, SM positive control",
+  "design_gate_sha256": "c4c046771efa5efe88da1f80f70de4510be6690fc051d27b054d3a97a3eadee9",
+  "G0_all_pass": true,
+  "G1_per_c1": {
+    "28.0033": {
+      "R_V0": true,
+      "R_low_l_le_200_exact": true,
+      "l_infinity_limit_certified": false,
+      "l_infinity_negative_certified": true,
+      "R_tail_finite_l_gt_200_rigorous": false,
+      "G1_grade": "FAIL"
+    },
+    "28.01": {
+      "R_V0": true,
+      "R_low_l_le_200_exact": true,
+      "l_infinity_limit_certified": true,
+      "l_infinity_negative_certified": false,
+      "R_tail_finite_l_gt_200_rigorous": false,
+      "G1_grade": "CERTIFIED-FINITE"
+    },
+    "28.1": {
+      "R_V0": true,
+      "R_low_l_le_200_exact": true,
+      "l_infinity_limit_certified": true,
+      "l_infinity_negative_certified": false,
+      "R_tail_finite_l_gt_200_rigorous": false,
+      "G1_grade": "CERTIFIED-FINITE"
+    },
+    "29": {
+      "R_V0": true,
+      "R_low_l_le_200_exact": true,
+      "l_infinity_limit_certified": true,
+      "l_infinity_negative_certified": false,
+      "R_tail_finite_l_gt_200_rigorous": false,
+      "G1_grade": "CERTIFIED-FINITE"
+    },
+    "30": {
+      "R_V0": true,
+      "R_low_l_le_200_exact": true,
+      "l_infinity_limit_certified": true,
+      "l_infinity_negative_certified": false,
+      "R_tail_finite_l_gt_200_rigorous": false,
+      "G1_grade": "CERTIFIED-FINITE"
+    }
+  },
+  "c1_star": "28.01",
+  "hmrv_delta_0p0033_refuted": true,
+  "c1_28p0033_negative_at_b": 296.0625,
+  "tail_lemma_A_all_ladder": true,
+  "G2": {
+    "c1_used": "28.01",
+    "M_GeV": 0.00051099895,
+    "log_M_over_mIR": 88.76692649950243,
+    "allowed_negativity_units_1_over_M2MP2": 2443.3979445843966,
+    "g2_SM_lower_units_1_over_M2MP2": 2.9502594232816497e+38,
+    "k_star": 8.251212512132452e-36,
+    "SM_inside": true,
+    "reverse_SM_excluded": true,
+    "grade": "PASS-CONDITIONAL-ON-R_TAIL"
+  },
+  "G3_beta_SM_GeV-2": -26.653390500772726,
+  "inputs_sha256": {
+    "beta_g2_handoff.json": "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc",
+    "sm_light_spectrum_v1.json": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+    "w_sector_v1.json": "b34bd3e93279a0ce9e27ddfb5cc8757a2f2a61715e1268868cc971bae552fa4f"
+  },
+  "link1_pass_claimed": false,
+  "remote_spend_usd": 0
+}
