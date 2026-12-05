@@ -1,0 +1,296 @@
+{
+ "claims_hold_after_audit_repair": true,
+ "evidence_checks": [
+  {
+   "check": "provenance",
+   "ok": true,
+   "probe": "P1"
+  },
+  {
+   "check": "table2_eq3p54",
+   "ok": true,
+   "probe": "P2"
+  },
+  {
+   "check": "e1_exact_layer",
+   "ok": true,
+   "probe": "P2"
+  },
+  {
+   "check": "e1_witnesses_numerical",
+   "ok": true,
+   "probe": "P2"
+  },
+  {
+   "check": "p3a",
+   "ok": true,
+   "probe": "P3"
+  },
+  {
+   "check": "p3b",
+   "ok": true,
+   "probe": "P3"
+  },
+  {
+   "check": "p3c0",
+   "ok": true,
+   "probe": "P3"
+  },
+  {
+   "check": "p3c",
+   "ok": true,
+   "probe": "P3"
+  },
+  {
+   "check": "p3d",
+   "ok": true,
+   "probe": "P3"
+  },
+  {
+   "check": "p3f",
+   "ok": true,
+   "probe": "P3"
+  },
+  {
+   "check": "p3e1",
+   "ok": true,
+   "probe": "P3"
+  },
+  {
+   "check": "p3e2a",
+   "ok": true,
+   "probe": "P3"
+  },
+  {
+   "check": "p3e2b_probe_within",
+   "ok": true,
+   "probe": "P3"
+  },
+  {
+   "check": "p3e2c_lg_finding",
+   "ok": true,
+   "probe": "P3"
+  },
+  {
+   "check": "p3e2e_lg_constants",
+   "ok": true,
+   "probe": "P3"
+  },
+  {
+   "check": "e3_replay",
+   "ok": true,
+   "probe": "P4"
+  },
+  {
+   "check": "b_hmrv_rounding_finding",
+   "ok": true,
+   "probe": "P4"
+  },
+  {
+   "check": "tail_floors_b500",
+   "ok": true,
+   "probe": "P4"
+  },
+  {
+   "check": "target_isolated_6503cf13",
+   "ok": true,
+   "probe": "P5"
+  },
+  {
+   "check": "binding_controls",
+   "ok": true,
+   "probe": "P5"
+  }
+ ],
+ "evidence_failed": [],
+ "ledger": [
+  {
+   "detail": "s=1 drops (2k-1) and flips sign; s=2 uses (1-64/4^k) for (64/4^k-63). K_LG and K_Psi bounded the wrong functions. Corrected clean-room K_tot < 102.5 (K_LG < 34.76, K_Phi < 37.81, K_Psi < 29.93) clears 185.",
+   "evidence": [
+    "p3e2c_results.json",
+    "p3e2d_kpsi_float_estimate.txt",
+    "p3e2e_results.json",
+    "#5090",
+    "#5108",
+    "#5124",
+    "#5128",
+    "#5148",
+    "#5157",
+    "#5168",
+    "#5218",
+    "#5241",
+    "#5275",
+    "#5319",
+    "#5337"
+   ],
+   "id": "F01",
+   "probe": "P3",
+   "severity": "MAJOR",
+   "status": "REPAIRED_BY_AUDIT",
+   "title": "E2 T3 Liouville-Green series (_make_Q_series_coeffs) is not the channel-ODE potential"
+  },
+  {
+   "detail": "The true residual is (Q''-Q'/u+Q/u^2)+qQ for either sign of Q; r/u(0) = 7/240 and 3367/240.",
+   "evidence": [
+    "p3e2e_results.json",
+    "#5168",
+    "#5184"
+   ],
+   "id": "F02",
+   "probe": "P3",
+   "severity": "MAJOR",
+   "status": "REPAIRED_BY_AUDIT",
+   "title": "E2 LG residual sign at certify_ex2_allspin.py:1176 (lin - qv*Qv with stored -Q)"
+  },
+  {
+   "detail": "Rebuild + --check pass with certified_C_J1_ub = 0.1, K_tot_ub = 0, the K4_and_growth record removed, or B_cut 500 -> 501; the handoff records no K_tot. The grade can falsely pass.",
+   "evidence": [
+    "p5a_results.json",
+    "p5b_results.json",
+    "#5419",
+    "#5426",
+    "#5430",
+    "#5440"
+   ],
+   "id": "F03",
+   "probe": "P5",
+   "severity": "MAJOR",
+   "status": "OPEN",
+   "title": "Verdict grades T3 from E2 booleans without replaying or binding the remainder evidence"
+  },
+  {
+   "detail": "b_HMRV_max >= 3.649e25 printed; computed lower bound 3.648739e25 (pi). pi/2 7.124e25 vs 7.123571e25.",
+   "evidence": [
+    "p4_results.json",
+    "#5339",
+    "#5394"
+   ],
+   "id": "F04",
+   "probe": "P4",
+   "severity": "MINOR",
+   "status": "OPEN",
+   "title": "report.md:74 rounds lower bounds up"
+  },
+  {
+   "detail": "Doubled pi b_hmrv/nu (and b_tilde) exports and E2 c0_eff x10 rebuild to PASS; the overall verdict is unaffected but headline metrics are.",
+   "evidence": [
+    "p5b_results.json",
+    "#5404",
+    "#5437"
+   ],
+   "id": "F05",
+   "probe": "P5",
+   "severity": "MINOR",
+   "status": "OPEN",
+   "title": "Exported IR ceilings and E3 tail inputs are not bound to their derivation"
+  },
+  {
+   "detail": "pi/2 ig2 c0_eff 69.45664269384976 is 3.6e-15 above the Arb endpoint; plain float exports. No numerical impact (P4b floors exceed by ~7.7%).",
+   "evidence": [
+    "p5b_results.json",
+    "p4b_results.json",
+    "#3579",
+    "#3625"
+   ],
+   "id": "F06",
+   "probe": "P5",
+   "severity": "MINOR",
+   "status": "OPEN",
+   "title": "E2 -> E3 float serialization not directed"
+  },
+  {
+   "detail": "psi4 of the printed rows is 11.6x-841x the print-rounding bound, so 'rounding' misattributes it.",
+   "evidence": [
+    "p2b_results.json"
+   ],
+   "id": "F07",
+   "probe": "P2",
+   "severity": "MINOR",
+   "status": "OPEN",
+   "title": "E1 attributes the psi_p4 drift (bug2) to print rounding"
+  },
+  {
+   "evidence": [
+    "#5339",
+    "#5394"
+   ],
+   "id": "I01",
+   "probe": "P4",
+   "severity": "INFO",
+   "status": "NOTE",
+   "title": "Stale comment 4 mu1 = +0.672540 (certify_g3_sm_and_ir.py:403); true value 463/700"
+  },
+  {
+   "evidence": [
+    "p5a_results.json"
+   ],
+   "id": "I02",
+   "probe": "P5",
+   "severity": "INFO",
+   "status": "NOTE",
+   "title": "Two target tests fall back without .git (gate show, ancestry); ancestry checked from the repo"
+  },
+  {
+   "evidence": [
+    "p2c_results.json"
+   ],
+   "id": "I03",
+   "probe": "P2",
+   "severity": "INFO",
+   "status": "NOTE",
+   "title": "P2c witnesses are NUMERICAL (two routes); spread gate amended and disclosed; bug6 print-cell sensitivity"
+  },
+  {
+   "evidence": [
+    "p3b_results.json",
+    "p3c_results.json"
+   ],
+   "id": "I04",
+   "probe": "P3",
+   "severity": "INFO",
+   "status": "NOTE",
+   "title": "Audit-side notes: P3b spot check casts to binary64 (#4229); r(1,1) := 1/2 scope (#4224); unitarity lemma |J| <= s^-2 for all l (#4594); key naming (#3839)"
+  },
+  {
+   "evidence": [
+    "#5124",
+    "#5157",
+    "#4875"
+   ],
+   "id": "I05",
+   "probe": "P3",
+   "severity": "INFO",
+   "status": "NOTE",
+   "title": "Audit self-corrections: tail bound a_k < 4/pi^(2k) (not 2/pi^(2k), #5090); pi b^3 C_inf reported 1.83; p3e2e float max should be exported outward if reused (#5319)"
+  },
+  {
+   "evidence": [
+    "#5359",
+    "#5363",
+    "#5391"
+   ],
+   "id": "I06",
+   "probe": "P4",
+   "severity": "INFO",
+   "status": "NOTE",
+   "title": "Audit-supported stronger candidates (not target claims): b_HMRV >= 3.74e25 / 3.808e25 at H0/m_e"
+  }
+ ],
+ "link1_pass_claimed": false,
+ "majors_open": [
+  "F03"
+ ],
+ "p5_commit": "6503cf13",
+ "remote_spend_usd": 0,
+ "schema": "wave25_XA1_ex2_audit_verdict_v1",
+ "severity_counts": {
+  "CRITICAL": 0,
+  "INFO": 6,
+  "MAJOR": 3,
+  "MINOR": 4
+ },
+ "summary": "E1 forensic classes, E2 repaired functionals (R_low, T2 on 5/5 rays, T3) and E3 numbers hold. T3 as shipped is not certified (F01, F02); it is repaired by audit with K_tot < 102.5. The handoff verdict binding (F03) remains open for a D07.",
+ "target_commit": "d8fe83d7",
+ "tracked_runs": 0,
+ "verdict": "AUDIT_FINDINGS_MAJOR"
+}
