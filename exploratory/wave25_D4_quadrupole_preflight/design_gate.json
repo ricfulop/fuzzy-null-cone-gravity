@@ -89,8 +89,11 @@
       "A separately derived gauge-invariant gravitational source, including any fermion insertions, ordering, normalization, and Ward/contact terms on the unprojected correlator.",
       "An N-matched conversion from dimensionless p on X_3 to physical momentum, plus controls for scalar/vector contamination and held-out scales."
     ],
-    "analytic_bound_for_current_Q": "For the fixed radius-normalized Q and z=<w>, |C(p)| <= |z|^-1 + |z|^-2. If |z_N| >= epsilon > 0 uniformly in N, then p_N^2 C_N(p_N) -> 0 for any p_N -> 0.",
-    "pole_interpretation": "Under the uniform phase-floor hypothesis, the current fixed-normalization Q cannot have a nonzero massless 1/p^2 residue. If the hypothesis fails, this bound is inconclusive; it still does not identify Q as a physical graviton source.",
+    "pointwise_quadrupole_norm_bound": "For real p, diagonalizing Hermitian X_3 gives Q(p)=sum_i exp(i p lambda_i) STF(G_i), where G_i are real PSD 3x3 Gram matrices, t_i=tr G_i, and sum_i t_i<=1. Since ||STF(G_i)||_F^2<=2 t_i^2/3, the triangle inequality yields ||Q(p)||_F^2<=2/3.",
+    "analytic_bound_for_current_Q": "For n finite samples with unit-modulus phase weights |w_i|=1 and z=D/n with D!=0, z^2 C(p)=(1/(2 n^2)) sum_{i,j} w_i w_j ||Q_i-Q_j||_F^2, with Q_minus=Q_plus^dagger. This is the exact independent-draw-with-replacement identity; Var_PQ(Q)=E_PQ||Q-E_PQ Q||_F^2, hence |z|^2 |C(p)|<=Var_PQ(Q(p))<=2/3.",
+    "phase_floor_implication": "If ell_N is an independently validated lower bound ell_N<=|z_N| and |p_N|/ell_N->0, then p_N^2|C_N(p_N)|<=(2/3)(|p_N|/ell_N)^2->0.",
+    "necessary_signal_phase_ceiling": "If p^2 |C(p)|>=1, then |z|<=sqrt(2/3)|p|; ceilings are 0.204124 at p=0.25 and 0.408248 at p=0.5.",
+    "pole_interpretation": "For nonzero z, the fixed-normalization Q cannot have a nonzero massless 1/p^2 residue along a sequence with an independently validated phase floor ell_N<=|z_N| and |p_N|/ell_N->0. Without such phase control this bound is inconclusive; it still does not identify Q as a physical graviton source.",
     "prohibited_inference": "Do not fit the six-point geometry diagnostic as a graviton pole or propagation speed. A matched physical source must be derived separately.",
     "real_time_gate": "A Euclidean candidate requires a justified Euclidean-to-Lorentzian continuation or an independent Lorentzian observable before real-time propagation language.",
     "acceptance_scope": "Geometry-form-factor diagnostics only until all physical prerequisites pass; no full quantum-gravity or nonlinear-consistency claim."

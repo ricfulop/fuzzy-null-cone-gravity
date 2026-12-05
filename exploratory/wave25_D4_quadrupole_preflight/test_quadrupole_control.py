@@ -110,6 +110,26 @@ def test_mutated_prior_d4_headline_is_rejected():
         validate_gate(mutated)
 
 
+def test_mutated_phase_variance_bound_is_rejected():
+    gate = strict_json(HERE / "design_gate.json")
+    mutated = deepcopy(gate)
+    mutated["future_physical_graviton_gate"]["analytic_bound_for_current_Q"] = (
+        "For nonzero z, |C(p)| <= |z|^-1 + |z|^-2."
+    )
+    with pytest.raises(ValueError, match="finite-sample pairwise identity changed"):
+        validate_gate(mutated)
+
+
+def test_mutated_necessary_signal_phase_ceiling_is_rejected():
+    gate = strict_json(HERE / "design_gate.json")
+    mutated = deepcopy(gate)
+    mutated["future_physical_graviton_gate"]["necessary_signal_phase_ceiling"] = (
+        "If p^2 |C(p)|>=1, then |z|<=|p|."
+    )
+    with pytest.raises(ValueError, match="necessary phase ceiling changed"):
+        validate_gate(mutated)
+
+
 def test_mutated_zero_mode_claim_cannot_pass():
     gate = strict_json(HERE / "design_gate.json")
     mutated = deepcopy(gate)
@@ -154,3 +174,78 @@ def test_pooled_complex_sufficient_statistics_give_exact_export_control():
     assert stats["M"] == 0.5j
     assert abs(stats["C"] - 0.25) < 1e-15
     assert abs(conjugated_plus_mean_mutant(stats) - 0.25j) < 1e-15
+
+
+def test_finite_sample_pairwise_identity_and_two_thirds_tight_case():
+    q_values = []
+    for axis in range(3):
+        q = [[0j for _ in range(3)] for _ in range(3)]
+        for diagonal in range(3):
+            q[diagonal][diagonal] = (2.0 / 3.0) if diagonal == axis else (-1.0 / 3.0)
+        q_values.append(q)
+
+    for weights in ((1 + 0j, 1 + 0j, 1 + 0j), (1 + 0j, 1j, -1 + 0j)):
+        samples = []
+        for weight, q in zip(weights, q_values):
+            q_minus = [[q[j][i].conjugate() for j in range(3)] for i in range(3)]
+            samples.append((weight, q, q_minus))
+        stats = aggregate_sufficient_statistics(samples)
+        n = len(samples)
+        z = sum(weights) / n
+        assert abs(stats["D"]) > 0.0
+        pairwise = 0j
+        for i, (_, q_i, _) in enumerate(samples):
+            for j, (_, q_j, _) in enumerate(samples):
+                diff_norm_sq = sum(
+                    abs(q_i[a][b] - q_j[a][b]) ** 2
+                    for a in range(3)
+                    for b in range(3)
+                )
+                pairwise += weights[i] * weights[j] * diff_norm_sq
+        pairwise /= 2 * n * n
+        assert abs(z * z * stats["C"] - pairwise) < 1e-14
+        assert abs(z) ** 2 * abs(stats["C"]) <= 2.0 / 3.0 + 1e-14
+
+    with pytest.raises(ValueError, match="phase denominator is zero"):
+        aggregate_sufficient_statistics(
+            [(1 + 0j, q_values[0], q_values[0]), (-1 + 0j, q_values[1], q_values[1])]
+        )
+    unweighted = aggregate_sufficient_statistics(
+        [(1 + 0j, q, q) for q in q_values]
+    )
+    assert abs(unweighted["C"] - 2.0 / 3.0) < 1e-14
+
+
+def test_pairwise_identity_handles_complex_symmetric_q_values():
+    axes = []
+    for axis in range(3):
+        q = [[0j for _ in range(3)] for _ in range(3)]
+        for diagonal in range(3):
+            q[diagonal][diagonal] = (2.0 / 3.0) if diagonal == axis else (-1.0 / 3.0)
+        axes.append(q)
+    phases = (1 + 0j, 1j, -1j)
+    q_values = [
+        [[0.5 * phase * q[i][j] for j in range(3)] for i in range(3)]
+        for phase, q in zip(phases, axes)
+    ]
+    weights = (1 + 0j, 1j, -1 + 0j)
+    samples = []
+    for weight, q in zip(weights, q_values):
+        q_minus = [[q[j][i].conjugate() for j in range(3)] for i in range(3)]
+        samples.append((weight, q, q_minus))
+    stats = aggregate_sufficient_statistics(samples)
+
+    pairwise = 0j
+    for i, q_i in enumerate(q_values):
+        for j, q_j in enumerate(q_values):
+            diff_norm_sq = sum(
+                abs(q_i[a][b] - q_j[a][b]) ** 2
+                for a in range(3)
+                for b in range(3)
+            )
+            pairwise += weights[i] * weights[j] * diff_norm_sq
+    pairwise /= 2 * len(samples) ** 2
+    z = stats["D"] / len(samples)
+    assert any(q_values[1][i][i].imag != 0.0 for i in range(3))
+    assert abs(z * z * stats["C"] - pairwise) < 1e-14
+    assert abs(z) ** 2 * abs(stats["C"]) <= 2.0 / 3.0 + 1e-14

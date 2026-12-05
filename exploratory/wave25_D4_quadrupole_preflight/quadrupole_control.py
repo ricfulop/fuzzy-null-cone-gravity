@@ -83,6 +83,21 @@ def validate_gate(gate: dict) -> None:
     }
     if any(prior.get(key) != value for key, value in expected_prior.items()):
         raise ValueError("prior D4 control result changed")
+    future = gate["future_physical_graviton_gate"]
+    if "||Q(p)||_F^2<=2/3" not in future["pointwise_quadrupole_norm_bound"]:
+        raise ValueError("pointwise quadrupole norm bound changed")
+    pairwise_bound = future["analytic_bound_for_current_Q"]
+    if "z^2 C(p)" not in pairwise_bound or "with-replacement identity" not in pairwise_bound:
+        raise ValueError("finite-sample pairwise identity changed")
+    if "|z|^2 |C(p)|<=Var_PQ(Q(p))<=2/3" not in pairwise_bound:
+        raise ValueError("phase-weighted variance bound changed")
+    phase_ceiling = future["necessary_signal_phase_ceiling"]
+    if (
+        "sqrt(2/3)|p|" not in phase_ceiling
+        or "0.204124" not in phase_ceiling
+        or "0.408248" not in phase_ceiling
+    ):
+        raise ValueError("necessary phase ceiling changed")
 
 
 def planted_anisotropy(diagonal: tuple[Fraction, Fraction, Fraction]):
