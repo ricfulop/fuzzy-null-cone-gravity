@@ -19,6 +19,7 @@
       "propext",
       "Quot.sound"
     ],
+    "b2_dedup_validates_gravity_and_rejects_cert_conflict": [],
     "bhsr_7887dd4_conservative_union_and_ksvz_order": [
       "propext",
       "Classical.choice",
@@ -27,6 +28,7 @@
     "bhsr_log_disjoint_and_nonfinite_safe": [
       "propext"
     ],
+    "bhsr_three_region_disjoint_no_endpoint_mix": [],
     "bhsr_unverified_always_open": [],
     "box_closed_upper_1000_contained": [],
     "box_contained_implies_intersects": [
@@ -74,6 +76,9 @@
       "Quot.sound"
     ],
     "ecosmo_v2_2_survival_edge_contact_unresolved": [],
+    "ecosmo_v2_8_outside_box_fail_osc_and_straddle_unclipped": [
+      "propext"
+    ],
     "ecosmo_v2_buffer_and_marginal_unresolved": [],
     "ecosmo_v2_de_above_floor_never_excluded": [
       "propext",
@@ -105,6 +110,7 @@
     "paired_empty_splitting_box_gives_no_exclusion_credit": [
       "propext"
     ],
+    "qcd_dfsz_requires_exact_unit_dm_fraction": [],
     "thermal_below_17_compatible": [
       "propext",
       "Quot.sound"
@@ -121,7 +127,7 @@
   "has_native_decide": false,
   "has_sorry": false,
   "lean_file": "lean/InverseFilterMatrix.lean",
-  "lean_file_sha256": "f07fedb4937c072592d81f81d11152c7918af9858e8c6fc8d042d1a7f80a89c7",
+  "lean_file_sha256": "70ea3320f42b6afeb0cb6c13925240e9a51c7798f85ffdba8abc0015dfab1d0a",
   "lean_version": "4.36.0",
   "mutations": [
     {
@@ -208,21 +214,43 @@
       "exit_code": 1,
       "id": "M17_bhsr_nonfinite_claims_excluded",
       "killed": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M18_bhsr_cross_band_claims_disjoint",
+      "killed": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M19_qcd_dfsz_gt1_dm_excludes",
+      "killed": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M20_ecosmo_v2_8_straddle_clips_to_compatible",
+      "killed": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M21_b2_dedup_skips_second_row_gravity",
+      "killed": true
     }
   ],
-  "mutations_killed": 17,
-  "mutations_total": 17,
+  "mutations_killed": 21,
+  "mutations_total": 21,
   "pure_init_only": true,
   "schema": "wave25-E-matrix-lean-status/1",
-  "theorem_count": 38,
+  "theorem_count": 42,
   "theorems": [
     "aggregate_append_excluded",
     "aggregate_excluded_dominates",
     "aggregate_noncompatible_blocks_survival",
     "aggregate_survives_iff_all_compatible",
     "aggregate_with_bounded_gravity_never_survives",
+    "b2_dedup_validates_gravity_and_rejects_cert_conflict",
     "bhsr_7887dd4_conservative_union_and_ksvz_order",
     "bhsr_log_disjoint_and_nonfinite_safe",
+    "bhsr_three_region_disjoint_no_endpoint_mix",
     "bhsr_unverified_always_open",
     "box_closed_upper_1000_contained",
     "box_contained_implies_intersects",
@@ -240,6 +268,7 @@
     "e1b_dune_strictly_extends_sk",
     "e1b_hk_strictly_extends_dune",
     "ecosmo_v2_2_survival_edge_contact_unresolved",
+    "ecosmo_v2_8_outside_box_fail_osc_and_straddle_unclipped",
     "ecosmo_v2_buffer_and_marginal_unresolved",
     "ecosmo_v2_de_above_floor_never_excluded",
     "ecosmo_v2_io_two_tier_order",
@@ -250,6 +279,7 @@
     "harmonic_exact_saturation_lt_two",
     "linear_exceeds_exact_ceiling",
     "paired_empty_splitting_box_gives_no_exclusion_credit",
+    "qcd_dfsz_requires_exact_unit_dm_fraction",
     "thermal_below_17_compatible",
     "thermal_exact_contacts_unresolved",
     "thermal_open_upper_above_17_excluded",

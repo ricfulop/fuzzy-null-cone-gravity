@@ -1,4 +1,4 @@
-"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-07)."""
+"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-08)."""
 
 from __future__ import annotations
 
@@ -71,12 +71,12 @@ def validate_handoff(
 
     pc = handoff.get("policy_contracts")
     expected_pc = {
-        "gravity_raw_json_default_mode": "strict_explicit_3_evidence_fields_required_no_implicit_defaults",
-        "ecosmo_empty_paired_splitting_box": "UNRESOLVED_INTERVAL_no_exclusion_credit_matching_v2_2_T17",
-        "ecosmo_nonempty_joint_box_clipping": "exact_Fraction_clipped_feasible_axes_beyond_v2_2_deferred_joint",
-        "axiverse_bhsr_large_tau_disjoint_mass": "60_digit_decimal_log_space_below_2p6e_21_eV_plus_nonfinite_fail_closed_OPEN",
-        "e1a_hk10_convention_separation": "E1a_rev4_fa8f21fe_uses_le_7p8e34_vs_EMatrix_strict_lt_7p8e34_with_strict_decimal_and_json_guard",
-        "b2_mark_identity_and_witness_validation": "redundant_o7_consistency_5tuple_dedup_conflict_reject_native_int_rank_h21_minus",
+        "gravity_raw_json_default_mode": "strict_explicit_3_evidence_fields_and_shared_mapping_signature",
+        "ecosmo_empty_paired_splitting_box": "FAIL_OSC_outside_closed_nufit6_box_per_ecosmo_v2_8_d38",
+        "ecosmo_nonempty_joint_box_clipping": "unclipped_UNRESOLVED_INTERVAL_with_symbolic_rule_b_edges_per_ecosmo_v2_8_d38",
+        "axiverse_bhsr_large_tau_disjoint_mass": "outward_64_digit_3_region_enclosure_plus_direct_decimal_and_1_over_pi_strip_OPEN",
+        "e1a_e1b_strict_decimal_and_fraction": "exact_Fraction_comparisons_classify_proton_dim5_json_and_dumps_strict_json_decimal",
+        "b2_mark_identity_and_witness_validation": "r2b_geom_r2c_torsion_r6_gravity_signature_witness_cert_and_aligned_pairs",
         "numeric_precision_scope": {
             "exact_decimal_or_fraction": [
                 "short_range_gravity_2d_box",
@@ -86,9 +86,10 @@ def validate_handoff(
                 "proton_dim5_p_Knu",
                 "primordial_r_bk18",
                 "axiverse_ula_table2_7887dd4",
+                "axiverse_qcd_axion_7887dd4",
             ],
-            "decimal_intake_binary64_evaluator": [
-                "axiverse_bhsr_in_band_and_qcd_7887dd4",
+            "outward_64digit_log_or_decimal_then_binary64": [
+                "axiverse_bhsr_7887dd4",
                 "harmonic_axion_cdi",
             ],
         },
@@ -104,11 +105,13 @@ def validate_handoff(
     dec_p = matrix_doc["decimal_precision_replay"]
     trilayer_p = matrix_doc["b2_moritz_trilayer_cascade"]
     b1b_b2_p = matrix_doc["b2_b1b_evaluated_cascade"]
+    case1_p = matrix_doc["b2_case1_p2_evaluated_cascade"]
     b1b_p = matrix_doc["b1b_torsion_free_cascade"]
     grav = matrix_doc["gravity_conformance_replay"]
     stress = matrix_doc["stress_benchmark_10k"]
     f01 = matrix_doc["xe_axion_iso_f01_replay"]
     amd07 = matrix_doc["amd07_hardening_replay"]
+    amd08 = matrix_doc["amd08_hardening_replay"]
     expected_hl = {
         "corridors_reconciled": len(clf.CORRIDOR_IDS),
         "link3_classes_evaluated": len(l3_rows),
@@ -129,20 +132,26 @@ def validate_handoff(
         "b1b_b2_pfv_appearances": b1b_b2_p["trilayer_pfv_appearances_across_marks"],
         "b1b_b2_distinct_flux_tuples": b1b_b2_p["trilayer_distinct_vertex_flux_tuples"],
         "b1b_b2_case_i_s_is_o7_true_count": b1b_b2_p["case_i_s_is_o7_true_count"],
+        "b2_case1_p2_marks_evaluated": case1_p["marks_evaluated"],
+        "b2_case1_p2_s_is_o7_true_count": case1_p["case_i_s_is_o7_true_count"],
+        "b2_case1_p2_distinct_cy3": case1_p["distinct_certified_polytopes_with_pfv"],
+        "b2_case1_p2_pfv_appearances": case1_p["trilayer_pfv_appearances_across_marks"],
+        "b2_case1_p2_distinct_flux_tuples": case1_p["trilayer_distinct_vertex_flux_tuples"],
         "decimal_precision_passed": dec_p["passed"],
         "decimal_precision_total": dec_p["total"],
         "gravity_raw_json_7_passed": dec_p["raw_json_7_passed"],
         "gravity_raw_json_7_total": dec_p["raw_json_7_total"],
-        "ecosmo_v2_derived_passed": ecosmo_p["derived_passed"],
-        "ecosmo_v2_derived_total": ecosmo_p["derived_total"],
-        "ecosmo_v2_values_decimal_passed": ecosmo_p["values_decimal_passed"],
-        "ecosmo_v2_values_decimal_total": ecosmo_p["values_decimal_total"],
-        "ecosmo_v2_flags_passed": ecosmo_p["flags_passed"],
-        "ecosmo_v2_flags_total": ecosmo_p["flags_total"],
-        "ecosmo_v2_rows_passed": ecosmo_p["rows_passed"],
-        "ecosmo_v2_rows_total": ecosmo_p["rows_total"],
-        "ecosmo_interval_controls_passed": ecosmo_p["interval_controls_passed"],
-        "ecosmo_interval_controls_total": ecosmo_p["interval_controls_total"],
+        "ecosmo_v2_8_sum_floors_passed": ecosmo_p["sum_only_floors_passed"],
+        "ecosmo_v2_8_sum_floors_total": ecosmo_p["sum_only_floors_total"],
+        "ecosmo_v2_8_values_decimal_passed": ecosmo_p["values_decimal_passed"],
+        "ecosmo_v2_8_values_decimal_total": ecosmo_p["values_decimal_total"],
+        "ecosmo_v2_8_box_roots_passed": ecosmo_p["box_roots_passed"],
+        "ecosmo_v2_8_box_roots_total": ecosmo_p["box_roots_total"],
+        "ecosmo_v2_8_flags_passed": ecosmo_p["flags_passed"],
+        "ecosmo_v2_8_flags_total": ecosmo_p["flags_total"],
+        "ecosmo_v2_8_expectations_passed": ecosmo_p["all_v2_8_expectations_passed"],
+        "ecosmo_v2_8_expectations_total": ecosmo_p["all_v2_8_expectations_total"],
+        "ecosmo_v2_8_t24_symbolic_crossings": ecosmo_p["t24_symbolic_crossings_total"],
         "gravity_fixtures_passed": grav["cases_passed"],
         "gravity_fixtures_total": grav["cases_total"],
         "gravity_v4_controls_passed": grav["v4_controls_passed"],
@@ -164,6 +173,14 @@ def validate_handoff(
         "amd07_b2_mutations_total": amd07["b2_mutations_total"],
         "amd07_proton_dim6_strict_passed": amd07["proton_dim6_strict_passed"],
         "amd07_proton_dim6_strict_total": amd07["proton_dim6_strict_total"],
+        "amd08_bhsr_3region_hostile_passed": amd08["bhsr_3region_hostile_passed"],
+        "amd08_bhsr_3region_hostile_total": amd08["bhsr_3region_hostile_total"],
+        "amd08_qcd_ula_exact_passed": amd08["qcd_ula_exact_passed"],
+        "amd08_qcd_ula_exact_total": amd08["qcd_ula_exact_total"],
+        "amd08_b2_b1b_provenance_passed": amd08["b2_b1b_provenance_passed"],
+        "amd08_b2_b1b_provenance_total": amd08["b2_b1b_provenance_total"],
+        "amd08_e1b_json_decimal_passed": amd08["e1b_json_decimal_passed"],
+        "amd08_e1b_json_decimal_total": amd08["e1b_json_decimal_total"],
     }
     if set(hl.keys()) != set(expected_hl.keys()):
         raise ValueError("headline keys mismatch")
@@ -206,14 +223,14 @@ def test_lean_certificate_clean_and_mutations_killed() -> None:
     assert lean_doc["has_native_decide"] is False
     assert lean_doc["pure_init_only"] is True
     assert lean_doc["allowed_axioms_only"] is True
-    assert lean_doc["theorem_count"] == 38
-    assert lean_doc["mutations_total"] == 17
-    assert lean_doc["mutations_killed"] == 17
+    assert lean_doc["theorem_count"] == 42
+    assert lean_doc["mutations_total"] == 21
+    assert lean_doc["mutations_killed"] == 21
 
 
 def test_matrix_results_fixtures_parity_and_stress() -> None:
     m = clf.load_strict_json(str(TRACK_DIR / "results" / "survival_matrix.json"))
-    assert len(m["ingested_artifacts"]) == 18
+    assert len(m["ingested_artifacts"]) == 19
     assert "wave25-E-cosmo-numass-2026-12-04/handoff.json" not in {
         v["path"] for v in m["ingested_artifacts"].values()
     }
@@ -246,6 +263,17 @@ def test_matrix_results_fixtures_parity_and_stress() -> None:
     assert b2_b1b["all_fail_closed"] is True
     assert b2_b1b["zero_gate5_credits"] is True
 
+    b2_case1 = m["b2_case1_p2_evaluated_cascade"]
+    assert b2_case1["marks_evaluated"] == 11
+    assert b2_case1["distinct_mark_geometry_tuples"] == 11
+    assert b2_case1["case_i_s_is_o7_true_count"] == 11
+    assert b2_case1["distinct_certified_polytopes_with_pfv"] == 5
+    assert b2_case1["trilayer_pfv_appearances_across_marks"] == 193
+    assert b2_case1["trilayer_distinct_vertex_flux_tuples"] == 104
+    assert b2_case1["all_trilayer_witness_counts_reconciled"] is True
+    assert b2_case1["all_fail_closed"] is True
+    assert b2_case1["zero_gate5_credits"] is True
+
     b1b = m["b1b_torsion_free_cascade"]
     assert b1b["provenance_records_evaluated"] == 10
     assert b1b["parent_records"] == 5 and b1b["nested_f0_records"] == 5
@@ -266,10 +294,12 @@ def test_matrix_results_fixtures_parity_and_stress() -> None:
     assert bhsr_p["counterexamples_684_passed"] == 4
 
     ecosmo_p = m["ecosmo_v2_parity"]
+    assert ecosmo_p["gate_version"] == "v2.8"
     assert ecosmo_p["thresholds_exact_match"] is True
-    assert ecosmo_p["derived_total"] == 16
-    assert ecosmo_p["derived_passed"] == 16
-    assert ecosmo_p["derived_max_abs_err"] < 1e-12
+    assert ecosmo_p["sum_only_floors_total"] == 4
+    assert ecosmo_p["sum_only_floors_passed"] == 4
+    assert ecosmo_p["box_roots_total"] == 2
+    assert ecosmo_p["box_roots_passed"] == 2
     assert ecosmo_p["values_decimal_total"] == 6
     assert ecosmo_p["values_decimal_passed"] == 6
     assert ecosmo_p["values_decimal_max_abs_err"] <= 1e-58
@@ -277,8 +307,15 @@ def test_matrix_results_fixtures_parity_and_stress() -> None:
     assert ecosmo_p["rows_passed"] == 29
     assert ecosmo_p["flags_total"] == 203
     assert ecosmo_p["flags_passed"] == 203
-    assert ecosmo_p["interval_controls_total"] == 19
-    assert ecosmo_p["interval_controls_passed"] == 19
+    assert ecosmo_p["box_fixtures_total"] == 30
+    assert ecosmo_p["box_fixtures_passed"] == 30
+    assert ecosmo_p["interval_controls_total"] if False else ecosmo_p["interval_fixtures_total"] == 43
+    assert ecosmo_p["interval_fixtures_passed"] == 43
+    assert ecosmo_p["subregion_probes_total"] == 14
+    assert ecosmo_p["subregion_probes_passed"] == 14
+    assert ecosmo_p["all_v2_8_expectations_total"] == 116
+    assert ecosmo_p["all_v2_8_expectations_passed"] == 116
+    assert ecosmo_p["t24_symbolic_crossings_total"] == 12
 
     grav = m["gravity_conformance_replay"]
     assert grav["cases_total"] == 12
@@ -319,6 +356,16 @@ def test_matrix_results_fixtures_parity_and_stress() -> None:
         "b2_mutations_total": 7,
         "proton_dim6_strict_passed": 4,
         "proton_dim6_strict_total": 4,
+    }
+    assert m["amd08_hardening_replay"] == {
+        "bhsr_3region_hostile_passed": 8,
+        "bhsr_3region_hostile_total": 8,
+        "qcd_ula_exact_passed": 3,
+        "qcd_ula_exact_total": 3,
+        "b2_b1b_provenance_passed": 21,
+        "b2_b1b_provenance_total": 21,
+        "e1b_json_decimal_passed": 3,
+        "e1b_json_decimal_total": 3,
     }
 
 
@@ -426,20 +473,25 @@ def test_calcite_1044_and_voxel_1064_b2_mark_key_and_witness_mutations() -> None
     assert base["trilayer_distinct_vertex_flux_tuples"] == 72
     assert base["all_trilayer_witness_counts_reconciled"] is True
 
-    # #1044: all 5/5 mutations on KS_59_3_02 MUST alter the cascade output
+    # #1044: all 5/5 valid consistent mutations on KS_59_3_02 MUST alter the cascade output
     m1 = copy.deepcopy(b2_eval)
     m1["results"][1]["S_type"] = "F0"
+    m1["results"][1]["b1_mark_key"]["S_type"] = "F0"
+    m1["results"][1]["b1_mark_provenance"]["S_type"] = "F0"
     assert rep._evaluate_b2_moritz_trilayers(m1)["marks"][1]["S_type"] == "F0"
 
     m2 = copy.deepcopy(b2_eval)
+    m2["results"][1]["b1_mark_key"]["primal_fan_sha256"] = "0" * 64
     m2["results"][1]["b1_mark_provenance"]["primal_fan_sha256"] = "0" * 64
     assert rep._evaluate_b2_moritz_trilayers(m2)["marks"][1]["primal_fan_sha256"] == "0" * 64
 
     m3 = copy.deepcopy(b2_eval)
+    m3["results"][1]["b1_mark_key"]["parity_t"] = [1, 0, 1, 0]
     m3["results"][1]["b1_mark_provenance"]["parity_t"] = [1, 0, 1, 0]
     assert rep._evaluate_b2_moritz_trilayers(m3)["marks"][1]["parity_t"] == [1, 0, 1, 0]
 
     m4 = copy.deepcopy(b2_eval)
+    m4["results"][1]["b1_mark_key"]["target_ray"] = 99
     m4["results"][1]["b1_mark_provenance"]["target_ray"] = 99
     assert rep._evaluate_b2_moritz_trilayers(m4)["marks"][1]["target_ray"] == 99
 
@@ -462,10 +514,14 @@ def test_calcite_1044_and_voxel_1064_b2_mark_key_and_witness_mutations() -> None
     shared_w = copy.deepcopy(b2_eval["results"][0]["all_certified_pfv_witnesses"][:1])
     row_a = copy.deepcopy(b2_eval["results"][0])
     row_a["S_type"] = "dP0"
+    row_a["b1_mark_key"]["S_type"] = "dP0"
+    row_a["b1_mark_provenance"]["S_type"] = "dP0"
     row_a["certified_pfv_count"] = 1
     row_a["all_certified_pfv_witnesses"] = shared_w
     row_b = copy.deepcopy(b2_eval["results"][0])
     row_b["S_type"] = "F0"
+    row_b["b1_mark_key"]["S_type"] = "F0"
+    row_b["b1_mark_provenance"]["S_type"] = "F0"
     row_b["certified_pfv_count"] = 1
     row_b["all_certified_pfv_witnesses"] = copy.deepcopy(shared_w)
     probe = rep._evaluate_b2_moritz_trilayers({"results": [row_a, row_b]})
@@ -546,3 +602,96 @@ def test_amd07_calcite_1468_1497_b2_identity_and_witness_mutations() -> None:
         fn(m_w["results"][target_idx]["all_certified_pfv_witnesses"][0])
         with pytest.raises(exc_type):
             rep._evaluate_b2_moritz_trilayers(m_w)
+
+
+def test_amd08_b2_b1b_provenance_r2b_r2c_r6_witness_and_pairs() -> None:
+    from decimal import Decimal
+
+    b1b_eval = clf.loads_strict_json_decimal(
+        (rep.SCRATCH_ROOT / rep.INGESTED_REL_PATHS["B2_b1b_trilayer_evaluated"]).read_text(encoding="utf-8")
+    )
+    b1b_raw = clf.loads_strict_json_decimal(
+        (rep.SCRATCH_ROOT / rep.INGESTED_REL_PATHS["B1b_to_B2_handoff"]).read_text(encoding="utf-8")
+    )
+    case1_eval = clf.loads_strict_json_decimal(
+        (rep.SCRATCH_ROOT / rep.INGESTED_REL_PATHS["B2_case1_p2_evaluated"]).read_text(encoding="utf-8")
+    )
+    row_b = copy.deepcopy(next(r for r in b1b_eval["results"] if r["polytope_id"] == "KS_74_4_05"))
+    cand_b = copy.deepcopy(next(c for c in b1b_raw["candidates"] if c["polytope_id"] == "KS_74_4_05"))
+
+    # #2530/#2652: alias merge preserves index-aligned (source_record_id, source_provenance_path) pairs in both orders
+    alias_b = copy.deepcopy(row_b)
+    alias_b["source_record_ids"] = ["KS_74_3_99_ALIAS"]
+    alias_b["source_provenance_paths"] = ["candidates[5]"]
+    m_fwd = rep._evaluate_b2_moritz_trilayers({"results": [copy.deepcopy(row_b), copy.deepcopy(alias_b)]})["marks"][0]
+    m_rev = rep._evaluate_b2_moritz_trilayers({"results": [copy.deepcopy(alias_b), copy.deepcopy(row_b)]})["marks"][0]
+    assert m_fwd["source_provenance_pairs"] == [["KS_74_4_05", "candidates[0]"], ["KS_74_3_99_ALIAS", "candidates[5]"]]
+    assert m_rev["source_provenance_pairs"] == [["KS_74_3_99_ALIAS", "candidates[5]"], ["KS_74_4_05", "candidates[0]"]]
+
+    # #2599: 5/5 witness-certificate conflicts rejected on duplicate rows
+    widx = next(i for i, w in enumerate(row_b["all_certified_pfv_witnesses"]) if w.get("all_pass") is True)
+    for wmut in ("K_pub", "p", "N_matrix", "Q_PFV", "all_pass_contradiction"):
+        row_mut = copy.deepcopy(row_b)
+        w = row_mut["all_certified_pfv_witnesses"][widx]
+        if wmut == "K_pub":
+            w["K_pub"][0] = int(w["K_pub"][0]) + 1
+        elif wmut == "p":
+            w["p"][0] = "1/3"
+        elif wmut == "N_matrix":
+            w["N_matrix"][0][0] = int(w["N_matrix"][0][0]) + 1
+        elif wmut == "Q_PFV":
+            w["Q_PFV"] = "8"
+        else:
+            w["checks"]["cone_interior"] = False
+        with pytest.raises(ValueError, match="Conflicting duplicate"):
+            rep._evaluate_b2_moritz_trilayers({"results": [copy.deepcopy(row_b), row_mut]})
+
+    # #2665/#2678: malformed or conflicting gravity intake rejected in BOTH duplicate orders, while range_um==lambda_um merges
+    row_bad_g = copy.deepcopy(row_b)
+    row_bad_g["short_range_gravity_intake"]["unsupported_field"] = 1
+    for pair in ([copy.deepcopy(row_b), row_bad_g], [row_bad_g, copy.deepcopy(row_b)]):
+        with pytest.raises(ValueError, match="Unexpected keys"):
+            rep._evaluate_b2_moritz_trilayers({"results": pair})
+
+    row_matched_g = copy.deepcopy(row_b)
+    row_matched_g["short_range_gravity_intake"] = {
+        "model": "single_yukawa",
+        "matched_single_yukawa": True,
+        "construction": clf.LEE_CONSTRUCTION_ID,
+        "harmonics_complete": True,
+        "alpha": [1, 1],
+        "range_um": [Decimal("50"), Decimal("50")],
+    }
+    for pair in ([copy.deepcopy(row_b), copy.deepcopy(row_matched_g)], [copy.deepcopy(row_matched_g), copy.deepcopy(row_b)]):
+        with pytest.raises(ValueError, match="Conflicting duplicate"):
+            rep._evaluate_b2_moritz_trilayers({"results": pair})
+
+    row_alias_g = copy.deepcopy(row_matched_g)
+    row_alias_g["short_range_gravity_intake"] = {
+        "model": "single_yukawa",
+        "matched_single_yukawa": True,
+        "construction": clf.LEE_CONSTRUCTION_ID,
+        "harmonics_complete": True,
+        "alpha": [Decimal("1.0"), 1],
+        "lambda_um": [Decimal("5e1"), Decimal("50.0")],
+    }
+    alias_grav_res = rep._evaluate_b2_moritz_trilayers({"results": [copy.deepcopy(row_matched_g), row_alias_g]})
+    assert alias_grav_res["marks_evaluated"] == 1
+
+    # R2b & R2c across B2 and direct B1b + #2539 native bool checks + Case I live replay
+    with pytest.raises(ValueError, match="contradictory torsion"):
+        rep._evaluate_b2_moritz_trilayers({"results": [{**copy.deepcopy(row_b), "mirror_lattice_index": 2}]})
+    with pytest.raises(TypeError, match="native bool"):
+        rep._evaluate_b1b_torsion_free_handoff({"candidates": [{**copy.deepcopy(cand_b), "o_plane_disjoint_S": 1}]})
+    with pytest.raises(ValueError, match="Conflicting torsion metadata"):
+        row_b_diff_t = copy.deepcopy(row_b)
+        row_b_diff_t["S_type"] = "F0"
+        row_b_diff_t["b1_mark_key"]["S_type"] = "F0"
+        row_b_diff_t["b1_mark_provenance"]["S_type"] = "F0"
+        row_b_diff_t["mirror_lattice_index"] = 2
+        row_b_diff_t["mirror_torsion_free"] = False
+        rep._evaluate_b2_moritz_trilayers({"results": [copy.deepcopy(row_b), row_b_diff_t]})
+
+    c1_res = rep._evaluate_b2_moritz_trilayers(case1_eval)
+    assert c1_res["marks_evaluated"] == 11 and c1_res["case_i_s_is_o7_true_count"] == 11
+    assert c1_res["zero_gate5_credits"] is True

@@ -15,6 +15,7 @@ import hashlib
 import math
 import pathlib
 import random
+import re
 import sys
 from typing import Any
 
@@ -26,8 +27,10 @@ if str(TRACK_DIR) not in sys.path:
 import classifier as clf  # noqa: E402
 import lean_check  # noqa: E402
 
-EXPECTED_GATE_SHA256 = "93481a493c6f70190436f3c4332e25ce3e244cb10c70bc1ba60fe3fdd37b7c42"
-EXPECTED_CLASSIFIER_SHA256 = "e37a1945e40d58078deebb9e7a5655c4e46fe4d543c342e195196c79d3454e69"
+EXPECTED_GATE_SHA256 = "0c014fd052955fb4b4ccbf5184a829acb62b2c9d4c7caa64aa63d27e6b8c3848"
+EXPECTED_CLASSIFIER_SHA256 = "24d835cdf4422721a8b69ce76da5aa973dd99956189743fee1815c9f2f32acf2"
+
+_FAN_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 OUT_MATRIX = TRACK_DIR / "results" / "survival_matrix.json"
 OUT_LEAN = TRACK_DIR / "results" / "lean_status.json"
@@ -39,6 +42,7 @@ INGESTED_REL_PATHS: dict[str, str] = {
     "B2_handoff": "wave25-B2-ks-pfv-chirality-2026-12-04/b2_handoff.json",
     "B2_b1_trilayer_evaluated": "wave25-B2-ks-pfv-chirality-2026-12-04/b1_handoff_evaluated.json",
     "B2_b1b_trilayer_evaluated": "wave25-B2-ks-pfv-chirality-2026-12-04/b1b_handoff_evaluated.json",
+    "B2_case1_p2_evaluated": "wave25-B2-ks-pfv-chirality-2026-12-04/case1_p2_handoff_evaluated.json",
     "C1_p5_chirality": "wave25-C1-z2-bisection-2026-12-04/p5_chirality_results.json",
     "C2b_link4_handoff": "wave25-C2b-nondiagonal-fibered-iib-2026-12-04/link4_handoff.json",
     "C3_handoff": "wave25-C3-z3-z4-multisection-2026-12-04/handoff.json",
@@ -50,7 +54,7 @@ INGESTED_REL_PATHS: dict[str, str] = {
     "gravity_v4p1_handoff": "wave25-E-short-range-gravity-v4.1-2026-12-04/handoff.json",
     "E_axiverse_fa_design_gate": "wave25-E-axiverse-fa-superradiance-2026-12-04/design_gate.json",
     "E_axiverse_fa_handoff": "wave25-E-axiverse-fa-superradiance-2026-12-04/handoff.json",
-    "E_cosmo_v2_2_design_gate": "wave25-E-cosmo-numass-2026-12-04/design_gate_v2_2.json",
+    "E_cosmo_v2_8_design_gate": "wave25-E-cosmo-numass-2026-12-04/design_gate_v2_8.json",
     "XE_axion_iso_handoff": "wave25-XE-axion-isocurvature-audit-2026-12-04/audit_handoff.json",
 }
 
@@ -213,6 +217,7 @@ def _evaluate_link3_classes(ingested: dict[str, Any]) -> list[dict[str, Any]]:
     b2 = ingested["B2_handoff"]["data"]
     b2_eval = ingested["B2_b1_trilayer_evaluated"]["data"]
     b2_b1b_eval = ingested["B2_b1b_trilayer_evaluated"]["data"]
+    b2_case1_eval = ingested["B2_case1_p2_evaluated"]["data"]
     b1b = ingested["B1b_to_B2_handoff"]["data"]
     c1 = ingested["C1_p5_chirality"]["data"]
     c2b = ingested["C2b_link4_handoff"]["data"]
@@ -221,7 +226,7 @@ def _evaluate_link3_classes(ingested: dict[str, Any]) -> list[dict[str, Any]]:
 
     classes_out: list[dict[str, Any]] = []
 
-    # 1. KS Route b (B1/B1b/B2/B5 + B1/B1b -> B2 Moritz trilayers)
+    # 1. KS Route b (B1/B1b/B2/B5 + B1/B1b -> B2 Moritz trilayers + Case I P2)
     b2_corr = {
         "proton_dim6_p_epio": clf.classify_proton_dim6(None, None),
         "proton_dim5_p_Knu": clf.classify_proton_dim5(None, None),
@@ -246,6 +251,9 @@ def _evaluate_link3_classes(ingested: dict[str, Any]) -> list[dict[str, Any]]:
     b1b_distinct_poly = int(b2_b1b_eval["distinct_certified_polytopes_with_pfv_count"])
     b1b_distinct_flux = int(b2_b1b_eval["distinct_certified_pfv_flux_tuples_count"])
     b1b_witness_rows = int(b2_b1b_eval["exported_certified_pfv_witness_rows_count"])
+    case1_distinct_poly = int(b2_case1_eval["distinct_certified_polytopes_with_pfv_count"])
+    case1_distinct_flux = int(b2_case1_eval["distinct_certified_pfv_flux_tuples_count"])
+    case1_witness_rows = int(b2_case1_eval["exported_certified_pfv_witness_rows_count"])
     classes_out.append(
         {
             "class_id": "Route_b_KS_B1_B2_B5",
@@ -253,7 +261,9 @@ def _evaluate_link3_classes(ingested: dict[str, Any]) -> list[dict[str, Any]]:
                 f"{b2['overall_verdict']} ({b2['total_certified_pfv_count']} B2 PFVs + "
                 f"{b2_eval['certified_h3_minus_lcs_trilayer_with_pfv_count']} index-2 trilayers [{trilayer_pfvs} PFVs] + "
                 f"live B1b->B2 59b5c98 {b1b_distinct_poly} torsion-free det=1 CY3s "
-                f"[{b1b_distinct_flux} distinct / {b1b_witness_rows} mark-witness rows, Case II s_is_o7=False OPEN]; "
+                f"[{b1b_distinct_flux} distinct / {b1b_witness_rows} mark-witness rows, Case II s_is_o7=False OPEN] + "
+                f"live Case I P2 836d600f {len(b2_case1_eval['results'])} marks / {case1_distinct_poly} CY3s "
+                f"[{case1_distinct_flux} distinct / {case1_witness_rows} witness rows, s_is_o7=True OPEN]; "
                 f"{len(b1b['candidates'])} B1b seeds, B5 L_true=32 open)"
             ),
             "physical_corridors": b2_corr,
@@ -715,10 +725,86 @@ def _replay_decimal_precision_fixtures(raw_json_fixtures: dict[str, Any]) -> dic
     }
 
 
+def _canonical_type_tagged_value(val: Any) -> tuple[Any, ...]:
+    """Recursively canonicalize witness/metadata values preserving exact runtime types and exact decimals."""
+    if val is None:
+        return ("none", None)
+    if type(val) is bool:
+        return ("bool", val)
+    if type(val) is int:
+        return ("int", val)
+    if isinstance(val, decimal.Decimal):
+        if not val.is_finite():
+            raise ValueError(f"Non-finite Decimal in witness: {val!r}")
+        from fractions import Fraction
+        q = Fraction(val)
+        return ("rat", q.numerator, q.denominator)
+    if isinstance(val, float):
+        if not math.isfinite(val):
+            raise ValueError(f"Non-finite float in witness: {val!r}")
+        return ("float", val)
+    if isinstance(val, str):
+        return ("str", val)
+    if isinstance(val, (list, tuple)):
+        return ("seq", tuple(_canonical_type_tagged_value(x) for x in val))
+    if isinstance(val, dict):
+        items = []
+        for k in sorted(val.keys()):
+            if not isinstance(k, str):
+                raise TypeError(f"Witness dict keys must be str, got {type(k).__name__}")
+            items.append((k, _canonical_type_tagged_value(val[k])))
+        return ("map", tuple(items))
+    raise TypeError(f"Unsupported type in witness certificate: {type(val).__name__}")
+
+
+def _validate_fan_parity_ray(fan: Any, parity: Any, target_ray: Any, context_label: str) -> tuple[str, list[int], int]:
+    if not isinstance(fan, str) or _FAN_SHA256_RE.fullmatch(fan) is None:
+        raise ValueError(f"{context_label} primal_fan_sha256 must be 64-char lowercase hex, got {fan!r}")
+    if not isinstance(parity, list) or len(parity) != 4:
+        raise ValueError(f"{context_label} parity_t must be 4-element list, got {parity!r}")
+    for idx, bit in enumerate(parity):
+        if type(bit) is not int or bit not in (0, 1):
+            raise TypeError(f"{context_label} parity_t[{idx}] must be native int in {{0, 1}}, got {bit!r}")
+    if type(target_ray) is not int or target_ray < 0:
+        if isinstance(target_ray, int) and type(target_ray) is not int:
+            raise TypeError(f"{context_label} target_ray must be native int, got {target_ray!r}")
+        if not isinstance(target_ray, int):
+            raise TypeError(f"{context_label} target_ray must be native int, got {target_ray!r}")
+        raise ValueError(f"{context_label} target_ray must be >= 0, got {target_ray!r}")
+    return fan, list(parity), target_ray
+
+
+def _validate_torsion_pair(
+    index: Any,
+    flag: Any,
+    vertex_id: str,
+    seen_vertex_torsion: dict[str, tuple[int, bool]],
+    context_label: str,
+) -> tuple[int, bool]:
+    if type(index) is not int:
+        raise TypeError(f"{context_label} mirror_lattice_index must be native int, got {index!r}")
+    if index < 1:
+        raise ValueError(f"{context_label} mirror_lattice_index must be >= 1, got {index!r}")
+    if type(flag) is not bool:
+        raise TypeError(f"{context_label} mirror_torsion_free must be native bool, got {flag!r}")
+    if flag != (index == 1):
+        raise ValueError(
+            f"{context_label} contradictory torsion metadata: mirror_lattice_index={index}, mirror_torsion_free={flag}"
+        )
+    pair = (index, flag)
+    if vertex_id in seen_vertex_torsion and seen_vertex_torsion[vertex_id] != pair:
+        raise ValueError(
+            f"Conflicting torsion metadata for {vertex_id}: {seen_vertex_torsion[vertex_id]!r} vs {pair!r}"
+        )
+    seen_vertex_torsion[vertex_id] = pair
+    return pair
+
+
 def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
-    """Fail-closed intake of B1/B1b -> B2 Moritz trilayers with O7 consistency, 5-tuple dedup, and witness validation."""
+    """Fail-closed intake of B1/B1b -> B2 Moritz trilayers with R2b/R2c/R6/witness/pair hardening."""
     marks_out: list[dict[str, Any]] = []
     seen_geom: dict[tuple[str, str, tuple[int, ...], int, str], dict[str, Any]] = {}
+    seen_vertex_torsion: dict[str, tuple[int, bool]] = {}
     distinct_vertex_flux_tuples: set[tuple[str, tuple[int, ...], tuple[int, ...]]] = set()
     distinct_polytopes_with_pfv: set[str] = set()
     trilayer_declared_pfv_count = 0
@@ -738,6 +824,8 @@ def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
 
         for sec_name in ("b1_mark_key", "b1_mark_provenance"):
             sec = row.get(sec_name)
+            if sec is not None and not isinstance(sec, dict):
+                raise TypeError(f"{sec_name} must be dict when present, got {type(sec).__name__}")
             if isinstance(sec, dict):
                 for fk, top_val in (("o7_hits_S", o7_hits_raw), ("s_is_o7", s_is_o7_raw)):
                     if fk in sec:
@@ -751,28 +839,93 @@ def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
         if type(h21m) is not int or h21m <= 0:
             raise TypeError(f"h21_minus must be positive native int, got {h21m!r}")
 
-        prov = row.get("b1_mark_provenance", {})
-        mk = row.get("b1_mark_key", {})
-        primal_fan_sha256 = str(prov.get("primal_fan_sha256", mk.get("primal_fan_sha256", "")))
-        parity_t = [int(x) for x in prov.get("parity_t", mk.get("parity_t", []))]
-        target_ray = int(prov.get("target_ray", mk.get("target_ray", -1)))
-        s_type = str(row.get("S_type", ""))
-        mirror_idx = int(row.get("mirror_lattice_index", -1))
-        mirror_tf = bool(row.get("mirror_torsion_free", False))
-        source_record_ids = [
-            str(x) for x in row.get("source_record_ids", prov.get("source_record_ids", [row["polytope_id"]]))
-        ]
+        b2_vhid = row.get("b2_vertex_hash_id")
+        if not isinstance(b2_vhid, str) or not b2_vhid:
+            raise TypeError(f"b2_vertex_hash_id must be non-empty str, got {b2_vhid!r}")
+        s_type = row.get("S_type")
+        if not isinstance(s_type, str) or not s_type:
+            raise TypeError(f"S_type must be non-empty str, got {s_type!r}")
 
+        prov = row.get("b1_mark_provenance") or {}
+        mk = row.get("b1_mark_key") or {}
+        for sec_name, sec in (("b1_mark_key", mk), ("b1_mark_provenance", prov)):
+            if "b2_vertex_hash_id" in sec and sec["b2_vertex_hash_id"] != b2_vhid:
+                raise ValueError(f"Conflicting b2_vertex_hash_id in {sec_name}: {sec['b2_vertex_hash_id']!r} != {b2_vhid!r}")
+            if "S_type" in sec and sec["S_type"] != s_type:
+                raise ValueError(f"Conflicting S_type in {sec_name}: {sec['S_type']!r} != {s_type!r}")
+
+        # Validate every present container of (primal_fan_sha256, parity_t, target_ray) and enforce agreement (R2b).
+        geom_sources: list[tuple[str, tuple[str, list[int], int]]] = []
+        for label, src_map in (("b1_mark_provenance", prov), ("b1_mark_key", mk)):
+            if any(k in src_map for k in ("primal_fan_sha256", "parity_t", "target_ray")):
+                parsed = _validate_fan_parity_ray(
+                    src_map.get("primal_fan_sha256"),
+                    src_map.get("parity_t"),
+                    src_map.get("target_ray"),
+                    f"b2.{label}",
+                )
+                geom_sources.append((label, parsed))
+        if not geom_sources:
+            parsed = _validate_fan_parity_ray(
+                row.get("primal_fan_sha256"),
+                row.get("parity_t"),
+                row.get("target_ray"),
+                "b2.row",
+            )
+            geom_sources.append(("row", parsed))
+        primal_fan_sha256, parity_t, target_ray = geom_sources[0][1]
+        for other_label, other_geom in geom_sources[1:]:
+            if other_geom != (primal_fan_sha256, parity_t, target_ray):
+                raise ValueError(
+                    f"Conflicting geometry key between {geom_sources[0][0]} and {other_label}: "
+                    f"{geom_sources[0][1]!r} != {other_geom!r}"
+                )
+
+        # Validate torsion metadata strictly and enforce per-vertex consistency (R2c).
+        mirror_idx, mirror_tf = _validate_torsion_pair(
+            row.get("mirror_lattice_index"),
+            row.get("mirror_torsion_free"),
+            b2_vhid,
+            seen_vertex_torsion,
+            "b2.row",
+        )
+
+        # Validate source_record_ids & index-aligned source_provenance_paths (#2530/#2652).
+        raw_sids = row.get("source_record_ids", prov.get("source_record_ids", [row["polytope_id"]]))
+        if not isinstance(raw_sids, list) or not raw_sids or not all(isinstance(x, str) and x for x in raw_sids):
+            raise TypeError(f"source_record_ids must be non-empty list of non-empty str, got {raw_sids!r}")
+        raw_paths = row.get("source_provenance_paths", prov.get("source_provenance_paths"))
+        if raw_paths is not None:
+            if not isinstance(raw_paths, list) or not all(isinstance(x, str) and x for x in raw_paths):
+                raise TypeError(f"source_provenance_paths must be list of non-empty str, got {raw_paths!r}")
+            if len(raw_paths) != len(raw_sids):
+                raise ValueError(
+                    f"source_record_ids len {len(raw_sids)} != source_provenance_paths len {len(raw_paths)}"
+                )
+            row_pairs: list[tuple[str, str | None]] = list(zip(raw_sids, raw_paths))
+        else:
+            row_pairs = [(sid, None) for sid in raw_sids]
+
+        # Validate gravity intake on EVERY row BEFORE dedup (#2665/#2678/#2694/#2709/#2723).
+        gravity_intake = row.get("short_range_gravity_intake")
+        if not isinstance(gravity_intake, dict):
+            raise TypeError("short_range_gravity_intake must be a dict")
+        grav_res = clf.classify_short_range_gravity_mapping(gravity_intake)
+        grav_sig = clf.canonical_short_range_gravity_signature(gravity_intake)
+
+        # Validate witnesses strictly and build full canonical witness certificate tuple (#2599).
         witnesses = row.get("all_certified_pfv_witnesses", [])
         if not isinstance(witnesses, list):
             raise TypeError("all_certified_pfv_witnesses must be list")
         passing_list: list[tuple[tuple[int, ...], tuple[int, ...]]] = []
+        canon_witness_list: list[tuple[Any, ...]] = []
         for w in witnesses:
             if not isinstance(w, dict):
                 raise TypeError("witness entry must be dict")
             ap = w.get("all_pass")
             if type(ap) is not bool:
                 raise TypeError(f"witness all_pass must be native bool, got {ap!r}")
+            canon_witness_list.append(_canonical_type_tagged_value(w))
             if ap is not True:
                 continue
             for vec_name in ("M", "K_std"):
@@ -790,9 +943,12 @@ def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
         mark_mk = set(passing_list)
 
         is_trilayer = row.get("lcs_pfv_scope") == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
-        declared_cnt = int(row["certified_pfv_count"])
+        declared_cnt = row.get("certified_pfv_count")
+        if type(declared_cnt) is not int or declared_cnt < 0:
+            raise TypeError(f"certified_pfv_count must be non-negative native int, got {declared_cnt!r}")
+
         geom_key = (
-            row["b2_vertex_hash_id"],
+            b2_vhid,
             primal_fan_sha256,
             tuple(parity_t),
             target_ray,
@@ -801,24 +957,35 @@ def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
         sig = (
             o7_hits_raw,
             s_is_o7_raw,
+            mirror_idx,
+            mirror_tf,
+            h21m,
             row["lcs_pfv_scope"],
             declared_cnt,
-            tuple(sorted(mark_mk)),
+            str(row["L_budget"]),
+            grav_sig,
+            tuple(sorted(canon_witness_list)),
         )
         if geom_key in seen_geom:
             if seen_geom[geom_key]["sig"] != sig:
                 raise ValueError(f"Conflicting duplicate geometry key {geom_key!r}")
             existing_entry = seen_geom[geom_key]["out_entry"]
-            for sid in source_record_ids:
-                if sid not in existing_entry["source_record_ids"]:
+            existing_has_paths = existing_entry["source_provenance_paths"] is not None
+            if existing_has_paths != (raw_paths is not None):
+                raise ValueError(f"Conflicting source_provenance_paths presence on duplicate {geom_key!r}")
+            existing_pair_set = seen_geom[geom_key]["pair_set"]
+            for sid, spath in row_pairs:
+                if (sid, spath) not in existing_pair_set:
+                    existing_pair_set.add((sid, spath))
                     existing_entry["source_record_ids"].append(sid)
+                    if spath is not None:
+                        existing_entry["source_provenance_paths"].append(spath)
+                        existing_entry["source_provenance_pairs"].append([sid, spath])
             continue
 
         if s_is_o7_raw is True:
             case_i_s_is_o7_true_count += 1
 
-        gravity_intake = dict(row["short_range_gravity_intake"])
-        grav_res = clf.classify_short_range_gravity_json(clf.dumps_strict_json(gravity_intake))
         corr = {
             "proton_dim6_p_epio": clf.classify_proton_dim6(None, None),
             "proton_dim5_p_Knu": clf.classify_proton_dim5(None, None),
@@ -842,16 +1009,19 @@ def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
             trilayer_pfv_appearances += len(mark_mk)
             trilayer_indices.append(mirror_idx)
             if len(mark_mk) > 0:
-                distinct_polytopes_with_pfv.add(str(row["b2_vertex_hash_id"]))
+                distinct_polytopes_with_pfv.add(b2_vhid)
             if not reconciled:
                 all_trilayer_reconciled = False
             for m_vec, k_vec in mark_mk:
-                distinct_vertex_flux_tuples.add((row["b2_vertex_hash_id"], m_vec, k_vec))
+                distinct_vertex_flux_tuples.add((b2_vhid, m_vec, k_vec))
 
+        dedup_pairs: list[tuple[str, str | None]] = list(dict.fromkeys(row_pairs))
         out_entry = {
             "polytope_id": row["polytope_id"],
-            "source_record_ids": list(dict.fromkeys(source_record_ids)),
-            "b2_vertex_hash_id": row["b2_vertex_hash_id"],
+            "source_record_ids": [sid for sid, _ in dedup_pairs],
+            "source_provenance_paths": [sp for _, sp in dedup_pairs] if raw_paths is not None else None,
+            "source_provenance_pairs": [[sid, sp] for sid, sp in dedup_pairs] if raw_paths is not None else None,
+            "b2_vertex_hash_id": b2_vhid,
             "S_type": s_type,
             "primal_fan_sha256": primal_fan_sha256,
             "parity_t": parity_t,
@@ -871,7 +1041,7 @@ def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
             "aggregate_status": agg["aggregate_status"],
             "gate_5_open": agg["gate_5_open"],
         }
-        seen_geom[geom_key] = {"sig": sig, "out_entry": out_entry}
+        seen_geom[geom_key] = {"sig": sig, "out_entry": out_entry, "pair_set": set(dedup_pairs)}
         marks_out.append(out_entry)
 
     return {
@@ -901,6 +1071,7 @@ def _evaluate_b1b_torsion_free_handoff(b1b_data: dict[str, Any]) -> dict[str, An
     """Fail-closed intake of live B1b (dfcab6f / bbb78f42) parent + nested F0 torsion-free records."""
     records_out: list[dict[str, Any]] = []
     geom_groups: dict[tuple[str, str, tuple[int, ...], int, str], list[str]] = {}
+    seen_vertex_torsion: dict[str, tuple[int, bool]] = {}
     parent_count = 0
     nested_count = 0
     all_torsion_free = True
@@ -917,8 +1088,10 @@ def _evaluate_b1b_torsion_free_handoff(b1b_data: dict[str, Any]) -> dict[str, An
                 parent_count += 1
             else:
                 nested_count += 1
-            gravity_intake = dict(rec["short_range_gravity_intake"])
-            grav_res = clf.classify_short_range_gravity_json(clf.dumps_strict_json(gravity_intake))
+            gravity_intake = rec.get("short_range_gravity_intake")
+            if not isinstance(gravity_intake, dict):
+                raise TypeError("short_range_gravity_intake must be a dict")
+            grav_res = clf.classify_short_range_gravity_mapping(gravity_intake)
             corr = {
                 "proton_dim6_p_epio": clf.classify_proton_dim6(None, None),
                 "proton_dim5_p_Knu": clf.classify_proton_dim5(None, None),
@@ -930,8 +1103,33 @@ def _evaluate_b1b_torsion_free_handoff(b1b_data: dict[str, Any]) -> dict[str, An
             }
             agg = clf.aggregate_candidate(corr)
 
-            mirror_idx = int(rec["mirror_lattice_index"])
-            mirror_tf = bool(rec["mirror_torsion_free"])
+            b2_vhid = rec.get("b2_vertex_hash_id")
+            if not isinstance(b2_vhid, str) or not b2_vhid:
+                raise TypeError(f"b2_vertex_hash_id must be non-empty str, got {b2_vhid!r}")
+            s_type = rec.get("S_type")
+            if not isinstance(s_type, str) or not s_type:
+                raise TypeError(f"S_type must be non-empty str, got {s_type!r}")
+            fan, parity_list, ray = _validate_fan_parity_ray(
+                rec.get("primal_fan_sha256"),
+                rec.get("parity_t"),
+                rec.get("target_ray"),
+                f"b1b.{role}",
+            )
+            mirror_idx, mirror_tf = _validate_torsion_pair(
+                rec.get("mirror_lattice_index"),
+                rec.get("mirror_torsion_free"),
+                b2_vhid,
+                seen_vertex_torsion,
+                f"b1b.{role}",
+            )
+
+            o7_hits_raw = rec.get("o7_hits_S")
+            if type(o7_hits_raw) is not bool:
+                raise TypeError(f"b1b.{role} o7_hits_S must be native bool, got {o7_hits_raw!r}")
+            o_disjoint_raw = rec.get("o_plane_disjoint_S")
+            if type(o_disjoint_raw) is not bool:
+                raise TypeError(f"b1b.{role} o_plane_disjoint_S must be native bool, got {o_disjoint_raw!r}")
+
             if not (mirror_tf and mirror_idx == 1):
                 all_torsion_free = False
             grav_readiness = str(rec["link4_readiness_slots"]["short_range_gravity"])
@@ -942,13 +1140,13 @@ def _evaluate_b1b_torsion_free_handoff(b1b_data: dict[str, Any]) -> dict[str, An
             if agg["aggregate_status"] != "UNRESOLVED_OR_OPEN" or agg["gate_5_open"] is not True:
                 all_fail_closed = False
 
-            parity_tuple = tuple(int(x) for x in rec["parity_t"])
+            parity_tuple = tuple(parity_list)
             geom_key = (
-                str(rec["b2_vertex_hash_id"]),
-                str(rec["primal_fan_sha256"]),
+                b2_vhid,
+                fan,
                 parity_tuple,
-                int(rec["target_ray"]),
-                str(rec["S_type"]),
+                ray,
+                s_type,
             )
             geom_groups.setdefault(geom_key, []).append(str(rec["id"]))
 
@@ -959,14 +1157,14 @@ def _evaluate_b1b_torsion_free_handoff(b1b_data: dict[str, Any]) -> dict[str, An
                     "record_role": role,
                     "b2_vertex_hash_id": geom_key[0],
                     "primal_fan_sha256": geom_key[1],
-                    "parity_t": list(parity_tuple),
+                    "parity_t": parity_list,
                     "target_ray": geom_key[3],
                     "S_type": geom_key[4],
                     "L_budget": str(rec["L_budget"]),
                     "mirror_lattice_index": mirror_idx,
                     "mirror_torsion_free": mirror_tf,
-                    "o7_hits_S": bool(rec["o7_hits_S"]),
-                    "o_plane_disjoint_S": bool(rec["o_plane_disjoint_S"]),
+                    "o7_hits_S": o7_hits_raw,
+                    "o_plane_disjoint_S": o_disjoint_raw,
                     "gravity_readiness_slot": grav_readiness,
                     "gravity_slot": grav_res["status"],
                     "aggregate_status": agg["aggregate_status"],
@@ -1001,28 +1199,52 @@ def _evaluate_b1b_torsion_free_handoff(b1b_data: dict[str, Any]) -> dict[str, An
     }
 
 
+def _to_decimal_or_none(val: Any) -> decimal.Decimal | None:
+    if val is None:
+        return None
+    if isinstance(val, decimal.Decimal):
+        return val
+    return decimal.Decimal(str(val))
+
+
 def _replay_ecosmo_v2_parity(ecosmo_gate: dict[str, Any]) -> dict[str, Any]:
-    # 1. Exact threshold parity against design_gate_v2.json (3061aed)
+    # 1. Exact threshold parity against design_gate_v2_8.json (2e34d2bf)
     gate_thr = ecosmo_gate["thresholds"]
     thr_match = True
     for ord_key in ("NO", "IO"):
-        for fld, val in clf.ECOSMO_V2_THRESHOLDS[ord_key].items():
-            if not math.isclose(float(gate_thr[ord_key][fld]), val, rel_tol=0.0, abs_tol=1e-15):
+        for fld in ("survival_edge", "kill_sum", "kill_lightest"):
+            if decimal.Decimal(str(gate_thr[ord_key][fld])) != clf.ECOSMO_V2_THRESHOLDS_D[ord_key][fld]:
                 thr_match = False
 
-    # 2. Independent 60-digit Decimal recomputation of all 16/16 derived_expected values
+    # 2. Exact Rule E verification of sum_only_floors_decimal (4/4), 60-digit values_decimal (6/6), & box_roots_decimal (2/2)
     nf = ecosmo_gate["sources"]["nufit6"]
+    sum_floors = ecosmo_gate["derived_expected"]["sum_only_floors_decimal"]
+    sum_floors_passed = 0
+    for ord_key, corner, f_key in (
+        ("NO", "min", "floor_box3"),
+        ("NO", "best", "floor_central"),
+        ("IO", "min", "floor_box3"),
+        ("IO", "best", "floor_central"),
+    ):
+        entry = sum_floors[ord_key][f_key]
+        b_lo = decimal.Decimal(entry["bracket_24_below"])
+        b_hi = decimal.Decimal(entry["bracket_24_above"])
+        f60 = decimal.Decimal(entry["F60"])
+        if (
+            clf.compare_sum_vs_splitting_corner_exact(ord_key, corner, b_lo, decimal.Decimal(0)) == -1
+            and clf.compare_sum_vs_splitting_corner_exact(ord_key, corner, f60, decimal.Decimal(0)) == -1
+            and clf.compare_sum_vs_splitting_corner_exact(ord_key, corner, b_hi, decimal.Decimal(0)) == 1
+        ):
+            sum_floors_passed += 1
+
     with decimal.localcontext() as ctx:
         ctx.prec = 65
         d21_best = decimal.Decimal(str(nf["dm2_21_e5_eV2"]["best"])) * decimal.Decimal("1e-5")
         d21_3min = decimal.Decimal(str(nf["dm2_21_e5_eV2"]["sigma3_min"])) * decimal.Decimal("1e-5")
         d21_3max = decimal.Decimal(str(nf["dm2_21_e5_eV2"]["sigma3_max"])) * decimal.Decimal("1e-5")
 
-        d31_no_best = decimal.Decimal(str(nf["IC24_SKatm"]["NO_dm2_31_e3_eV2"]["best"])) * decimal.Decimal("1e-3")
         d31_no_3min = decimal.Decimal(str(nf["IC24_SKatm"]["NO_dm2_31_e3_eV2"]["sigma3_min"])) * decimal.Decimal("1e-3")
         d31_no_3max = decimal.Decimal(str(nf["IC24_SKatm"]["NO_dm2_31_e3_eV2"]["sigma3_max"])) * decimal.Decimal("1e-3")
-
-        d32_io_best = abs(decimal.Decimal(str(nf["IC24_SKatm"]["IO_dm2_32_e3_eV2"]["best"]))) * decimal.Decimal("1e-3")
         d32_io_3min = abs(decimal.Decimal(str(nf["IC24_SKatm"]["IO_dm2_32_e3_eV2"]["sigma3_max"]))) * decimal.Decimal("1e-3")
 
         def sum_no(ml: decimal.Decimal, d21: decimal.Decimal, d31: decimal.Decimal) -> decimal.Decimal:
@@ -1051,24 +1273,6 @@ def _replay_ecosmo_v2_parity(ecosmo_gate: dict[str, Any]) -> dict[str, Any]:
                     hi = mid
             return (lo + hi) / 2
 
-        recomp: dict[str, decimal.Decimal] = {
-            "floor_central_NO_eV": sum_no(decimal.Decimal(0), d21_best, d31_no_best),
-            "floor_central_IO_eV": sum_io(decimal.Decimal(0), d21_best, d32_io_best),
-            "floor_box3_NO_eV": sum_no(decimal.Decimal(0), d21_3min, d31_no_3min),
-            "floor_box3_IO_eV": sum_io(decimal.Decimal(0), d21_3max, d32_io_3min),
-            "lightest_max_NO_at_0p101_eV": solve_no(decimal.Decimal("0.101"), d21_best, d31_no_best),
-            "lightest_max_NO_at_0p105_eV": solve_no(decimal.Decimal("0.105"), d21_best, d31_no_best),
-            "lightest_max_IO_at_0p133_eV": solve_io(decimal.Decimal("0.133"), d21_best, d32_io_best),
-            "lightest_max_IO_at_0p135_eV": solve_io(decimal.Decimal("0.135"), d21_best, d32_io_best),
-            "sum_NO_at_lightest_0p023_central_eV": sum_no(decimal.Decimal("0.023"), d21_best, d31_no_best),
-            "sum_IO_at_lightest_0p024_central_eV": sum_io(decimal.Decimal("0.024"), d21_best, d32_io_best),
-            "box_min_sum_NO_at_lightest_0p023_eV": sum_no(decimal.Decimal("0.023"), d21_3min, d31_no_3min),
-            "box_min_sum_IO_at_lightest_0p024_eV": sum_io(decimal.Decimal("0.024"), d21_3max, d32_io_3min),
-            "NO_box_lightest_where_box_min_sum_is_0p101_eV": solve_no(decimal.Decimal("0.101"), d21_3min, d31_no_3min),
-            "IO_sliver_lightest_where_box_min_sum_is_0p133_eV": solve_io(decimal.Decimal("0.133"), d21_3max, d32_io_3min),
-            "window_NO_survive_width_eV": decimal.Decimal("0.101") - sum_no(decimal.Decimal(0), d21_best, d31_no_best),
-            "window_IO_survive_width_eV": decimal.Decimal("0.133") - sum_io(decimal.Decimal(0), d21_best, d32_io_best),
-        }
         recomp_60d: dict[str, decimal.Decimal] = {
             "box_sum_min_NO_at_lightest_0p020_eV": sum_no(decimal.Decimal("0.020"), d21_3min, d31_no_3min),
             "box_sum_min_NO_at_lightest_0p022_eV": sum_no(decimal.Decimal("0.022"), d21_3min, d31_no_3min),
@@ -1077,19 +1281,10 @@ def _replay_ecosmo_v2_parity(ecosmo_gate: dict[str, Any]) -> dict[str, Any]:
             "box_sum_max_NO_at_lightest_0p021_eV": sum_no(decimal.Decimal("0.021"), d21_3max, d31_no_3max),
             "box_sum_max_NO_at_lightest_0p022_eV": sum_no(decimal.Decimal("0.022"), d21_3max, d31_no_3max),
         }
-
-    expected_vals = ecosmo_gate["derived_expected"]["values"]
-    derived_passed = 0
-    max_abs_err = 0.0
-    derived_details: dict[str, Any] = {}
-    for k, exp_v in expected_vals.items():
-        got_v = float(recomp[k])
-        err = abs(got_v - float(exp_v))
-        max_abs_err = max(max_abs_err, err)
-        ok = err <= float(ecosmo_gate["derived_expected"]["tolerance_abs"])
-        if ok:
-            derived_passed += 1
-        derived_details[k] = {"recomputed": got_v, "gate_expected": float(exp_v), "abs_err": err, "match": ok}
+        recomp_roots: dict[str, decimal.Decimal] = {
+            "NO_lightest_where_box_min_sum_is_0p101_eV": solve_no(decimal.Decimal("0.101"), d21_3min, d31_no_3min),
+            "IO_lightest_where_box_min_sum_is_0p133_eV": solve_io(decimal.Decimal("0.133"), d21_3max, d32_io_3min),
+        }
 
     expected_vals_dec = ecosmo_gate["derived_expected"]["values_decimal"]
     values_decimal_passed = 0
@@ -1100,7 +1295,13 @@ def _replay_ecosmo_v2_parity(ecosmo_gate: dict[str, Any]) -> dict[str, Any]:
         if err_d <= decimal.Decimal("1e-58"):
             values_decimal_passed += 1
 
-    # 3. Replay all 29/29 pre-registered E-cosmo v2.2 rows & 203/203 flags against evaluate_ecosmo_v2_point
+    box_roots_passed = sum(
+        1
+        for k, exp_s in ecosmo_gate["derived_expected"]["box_roots_decimal"].items()
+        if abs(recomp_roots[k] - decimal.Decimal(str(exp_s))) <= decimal.Decimal("1e-39")
+    )
+
+    # 3. Replay all 29/29 rows & 203/203 flags against evaluate_ecosmo_v2_point
     rows_passed = 0
     flags_passed = 0
     flags_total = 0
@@ -1108,9 +1309,9 @@ def _replay_ecosmo_v2_parity(ecosmo_gate: dict[str, Any]) -> dict[str, Any]:
     for row in ecosmo_gate["rows"]:
         out = clf.evaluate_ecosmo_v2_point(
             row["ordering"],
-            row["sum_eV"],
+            _to_decimal_or_none(row["sum_eV"]),
             cosmology=row["cosmology"],
-            lightest_eV=row["lightest_eV"],
+            lightest_eV=_to_decimal_or_none(row["lightest_eV"]),
         )
         disp_ok = out["raw_ecosmo_v2_status"] == row["expect"]
         flag_matches = sum(1 for fk, fv in row["flags"].items() if out["flags"][fk] is fv)
@@ -1129,50 +1330,99 @@ def _replay_ecosmo_v2_parity(ecosmo_gate: dict[str, Any]) -> dict[str, Any]:
             }
         )
 
-    # 4. Replay 19 interval, paired splitting-box & E-cosmo v2.2 T17(a-d) controls (#926, #951, #1164)
-    interval_controls = [
-        ("iv_no_fail_osc", ("NO", 0.050, 0.055), {}, "FAIL_OSC", "EXCLUDED"),
-        ("iv_no_marginal_osc", ("NO", 0.0580, 0.0585), {}, "MARGINAL_OSC", "UNRESOLVED"),
-        ("iv_no_survives", ("NO", 0.060, 0.080), {}, "SURVIVES_OSC_LCDM", "COMPATIBLE"),
-        ("iv_no_convention", ("NO", 0.102, 0.104), {}, "UNRESOLVED_CONVENTION", "UNRESOLVED"),
-        ("iv_no_killed_sum", ("NO", 0.106, 0.120), {}, "KILLED_OSC_95", "EXCLUDED"),
-        ("iv_io_convention", ("IO", 0.134, 0.1345), {}, "UNRESOLVED_CONVENTION", "UNRESOLVED"),
-        ("iv_io_killed_lightest", ("IO", 0.1335, 0.1345), {"lightest_lo_eV": 0.0241, "lightest_hi_eV": 0.0242}, "KILLED_OSC_95", "EXCLUDED"),
-        ("iv_no_de", ("NO", 0.060, 0.150), {"cosmology": "DE"}, "UNRESOLVED_DE", "UNRESOLVED"),
-        ("iv_no_exact_edge_eschema", ("NO", 0.060, 0.101), {}, "UNRESOLVED_BOUNDARY_OR_STRADDLE", "UNRESOLVED"),
-        ("paired_926_case1_empty_box_unresolved", ("NO", decimal.Decimal("0.060"), decimal.Decimal("0.070")), {"lightest_lo_eV": decimal.Decimal("0.020"), "lightest_hi_eV": decimal.Decimal("0.022")}, "UNRESOLVED_INTERVAL", "UNRESOLVED"),
-        ("paired_926_case2_empty_box_unresolved", ("NO", decimal.Decimal("0.090"), decimal.Decimal("0.099")), {"lightest_lo_eV": decimal.Decimal("0.0225"), "lightest_hi_eV": decimal.Decimal("0.0225")}, "UNRESOLVED_INTERVAL", "UNRESOLVED"),
-        ("paired_926_case3_straddle", ("NO", decimal.Decimal("0.100"), decimal.Decimal("0.102")), {"lightest_lo_eV": decimal.Decimal("0.020"), "lightest_hi_eV": decimal.Decimal("0.024")}, "UNRESOLVED_BOUNDARY_OR_STRADDLE", "UNRESOLVED"),
-        ("paired_926_case4_clipped_compat", ("NO", decimal.Decimal("0.100"), decimal.Decimal("0.1009")), {"lightest_lo_eV": decimal.Decimal("0.020"), "lightest_hi_eV": decimal.Decimal("0.024")}, "SURVIVES_OSC_LCDM", "COMPATIBLE"),
-        ("paired_951_below_corner_empty_unresolved", ("NO", decimal.Decimal("0.090"), decimal.Decimal("0.100869142089663309873046")), {"lightest_lo_eV": decimal.Decimal("0.0225"), "lightest_hi_eV": decimal.Decimal("0.0225")}, "UNRESOLVED_INTERVAL", "UNRESOLVED"),
-        ("paired_951_above_corner_compat", ("NO", decimal.Decimal("0.090"), decimal.Decimal("0.100869142089663309873047")), {"lightest_lo_eV": decimal.Decimal("0.0225"), "lightest_hi_eV": decimal.Decimal("0.0225")}, "SURVIVES_OSC_LCDM", "COMPATIBLE"),
-        ("t17a_no_straddle", ("NO", decimal.Decimal("0.100"), decimal.Decimal("0.102")), {"lightest_lo_eV": decimal.Decimal("0.022"), "lightest_hi_eV": decimal.Decimal("0.022")}, "UNRESOLVED_BOUNDARY_OR_STRADDLE", "UNRESOLVED"),
-        ("t17b_no_joint_straddle", ("NO", decimal.Decimal("0.100"), decimal.Decimal("0.102")), {"lightest_lo_eV": decimal.Decimal("0.020"), "lightest_hi_eV": decimal.Decimal("0.024")}, "UNRESOLVED_BOUNDARY_OR_STRADDLE", "UNRESOLVED"),
-        ("t17c_no_joint_empty_box_unresolved", ("NO", decimal.Decimal("0.100"), decimal.Decimal("0.1005")), {"lightest_lo_eV": decimal.Decimal("0.020"), "lightest_hi_eV": decimal.Decimal("0.021")}, "UNRESOLVED_INTERVAL", "UNRESOLVED"),
-        ("t17d_no_fixed_empty_box_unresolved", ("NO", decimal.Decimal("0.0990"), decimal.Decimal("0.0995")), {"lightest_lo_eV": decimal.Decimal("0.020"), "lightest_hi_eV": decimal.Decimal("0.020")}, "UNRESOLVED_INTERVAL", "UNRESOLVED"),
-    ]
+    # 4. Replay all 30/30 v2.8 box_fixtures
+    box_passed = 0
+    for fx in ecosmo_gate["box_fixtures"]:
+        try:
+            out = clf.evaluate_ecosmo_v2_point(
+                fx["ordering"],
+                _to_decimal_or_none(fx["sum_eV"]),
+                cosmology=fx["cosmology"],
+                lightest_eV=_to_decimal_or_none(fx["lightest_eV"]),
+            )
+            actual = out["raw_ecosmo_v2_status"]
+        except ValueError:
+            actual = "RAISE_ValueError"
+        if actual == fx["expect"]:
+            box_passed += 1
+
+    # 5. Replay all 43/43 v2.8 interval_fixtures & verify 12/12 Rule B symbolic crossings across the 10 T24 intervals
     iv_passed = 0
-    for _, args, kw, exp_raw, exp_slot in interval_controls:
-        res = clf.classify_neutrino_sum(*args, **kw)
-        if res["raw_ecosmo_v2_status"] == exp_raw and res["status"] == exp_slot:
+    t24_ids = {"I05", "I11", "I12", "I14", "I19", "I21", "I24", "I27", "I30", "I43"}
+    symbolic_crossings_total = 0
+    for fx in ecosmo_gate["interval_fixtures"]:
+        try:
+            if fx["kind"] == "interval":
+                l_d = _to_decimal_or_none(fx["lightest_eV"])
+                out = clf.classify_neutrino_sum(
+                    fx["ordering"],
+                    _to_decimal_or_none(fx["sum_lo_eV"]),
+                    _to_decimal_or_none(fx["sum_hi_eV"]),
+                    cosmology=fx["cosmology"],
+                    lightest_lo_eV=l_d,
+                    lightest_hi_eV=l_d,
+                )
+            else:
+                out = clf.classify_neutrino_sum(
+                    fx["ordering"],
+                    _to_decimal_or_none(fx["sum_lo_eV"]),
+                    _to_decimal_or_none(fx["sum_hi_eV"]),
+                    cosmology=fx["cosmology"],
+                    lightest_lo_eV=_to_decimal_or_none(fx["lightest_lo_eV"]),
+                    lightest_hi_eV=_to_decimal_or_none(fx["lightest_hi_eV"]),
+                )
+            actual = out["raw_ecosmo_v2_status"]
+            if fx["id"] in t24_ids:
+                symbolic_crossings_total += len(out["symbolic_boundary_crossings"])
+        except ValueError:
+            actual = "RAISE_ValueError"
+        if actual == fx["expect"]:
             iv_passed += 1
 
+    # 6. Replay all 14/14 v2.8 subregion_probes
+    probe_passed = 0
+    for pr in ecosmo_gate["subregion_probes"]:
+        out = clf.evaluate_ecosmo_v2_point(
+            pr["ordering"],
+            _to_decimal_or_none(pr["sum_eV"]),
+            cosmology=pr["cosmology"],
+            lightest_eV=_to_decimal_or_none(pr["lightest_eV"]),
+        )
+        if out["raw_ecosmo_v2_status"] == pr["expect"]:
+            probe_passed += 1
+
+    all_fixtures_total = (
+        len(ecosmo_gate["rows"])
+        + len(ecosmo_gate["box_fixtures"])
+        + len(ecosmo_gate["interval_fixtures"])
+        + len(ecosmo_gate["subregion_probes"])
+    )
+    all_fixtures_passed = rows_passed + box_passed + iv_passed + probe_passed
+
     return {
+        "gate_version": "v2.8",
         "thresholds_exact_match": thr_match,
-        "derived_total": len(expected_vals),
-        "derived_passed": derived_passed,
-        "derived_max_abs_err": max_abs_err,
+        "sum_only_floors_passed": sum_floors_passed,
+        "sum_only_floors_total": 4,
+        "box_roots_passed": box_roots_passed,
+        "box_roots_total": 2,
         "values_decimal_total": len(expected_vals_dec),
         "values_decimal_passed": values_decimal_passed,
         "values_decimal_max_abs_err": values_decimal_max_abs_err,
-        "derived_details": derived_details,
         "rows_total": len(ecosmo_gate["rows"]),
         "rows_passed": rows_passed,
         "flags_total": flags_total,
         "flags_passed": flags_passed,
         "rows": row_results,
-        "interval_controls_total": len(interval_controls),
-        "interval_controls_passed": iv_passed,
+        "box_fixtures_total": len(ecosmo_gate["box_fixtures"]),
+        "box_fixtures_passed": box_passed,
+        "interval_fixtures_total": len(ecosmo_gate["interval_fixtures"]),
+        "interval_fixtures_passed": iv_passed,
+        "subregion_probes_total": len(ecosmo_gate["subregion_probes"]),
+        "subregion_probes_passed": probe_passed,
+        "all_v2_8_expectations_total": all_fixtures_total,
+        "all_v2_8_expectations_passed": all_fixtures_passed,
+        "t24_symbolic_crossings_total": symbolic_crossings_total,
     }
 
 
@@ -1402,6 +1652,119 @@ def _replay_amd07_hardening(b1b_eval: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _replay_amd08_hardening(b1b_eval: dict[str, Any], b1b_raw: dict[str, Any]) -> dict[str, Any]:
+    """Verify AMD-08 BHSR 3-region hostile context (8), QCD DFSZ (3), R2b/R2c/R6/witness/pairs (21), and E1b JSON (3)."""
+    from decimal import Context, Decimal, DivisionByZero, InvalidOperation, Overflow, localcontext
+
+    bhsr_passed = 0
+    hostile = Context(prec=16, Emax=1, Emin=-1, traps=[InvalidOperation, DivisionByZero, Overflow])
+    with localcontext(hostile):
+        bhsr_checks = [
+            clf.classify_axiverse_bhsr(Decimal("1e-450"), Decimal("1e-400"), Decimal("1e16"), Decimal("1e16"), True)["raw_7887dd4_status"] == "WITHIN_SCREEN",
+            clf.classify_axiverse_bhsr(Decimal("9.7e-17"), Decimal("9.9e-15"), Decimal("1e16"), Decimal("1e16"), True)["raw_7887dd4_status"] == "WITHIN_SCREEN",
+            clf.classify_axiverse_bhsr(Decimal("2e-10"), Decimal("1e12"), Decimal("1e16"), Decimal("1e16"), True)["raw_7887dd4_status"] == "WITHIN_SCREEN",
+            clf.classify_axiverse_bhsr(scope_verified=True, tau_a=Decimal("732935614.3"), instanton_prefactor_GeV=Decimal("1e500000000"))["raw_7887dd4_status"] == "WITHIN_SCREEN",
+            clf.classify_axiverse_bhsr(scope_verified=True, tau_a=[Decimal("29.0"), Decimal("30.0")], instanton_prefactor_GeV=Decimal("1e16"))["raw_7887dd4_status"] == "WITHIN_SCREEN",
+            clf.classify_axiverse_bhsr(scope_verified=True, tau_a=Decimal("28.48528426630784699557"), instanton_prefactor_GeV=Decimal("1e5000000000"))["raw_7887dd4_status"] == "WITHIN_SCREEN",
+            clf.classify_axiverse_bhsr(scope_verified=True, tau_a=Decimal("1e1000000000"), instanton_prefactor_GeV=Decimal("1e4"))["raw_7887dd4_status"] == "OPEN",
+            clf.classify_axiverse_bhsr(scope_verified=True, tau_a=clf.INV_PI_LO_64, instanton_prefactor_GeV=Decimal("1e4"))["raw_7887dd4_status"] == "OPEN",
+        ]
+        bhsr_passed = sum(1 for c in bhsr_checks if c)
+
+    qcd_checks = [
+        clf.classify_axiverse_qcd_axion({"applicable": True, "scope_verified": True, "model_class": "DFSZ", "f_a_GeV": Decimal("1.75e12"), "local_dm_fraction": Decimal("1.0000000000000001")})["raw_7887dd4_status"] == "OPEN",
+        clf.classify_axiverse_qcd_axion({"applicable": True, "scope_verified": True, "model_class": "DFSZ", "f_a_GeV": Decimal("1.75e12"), "local_dm_fraction": Decimal("1")})["raw_7887dd4_status"] == "EXCLUDED_95",
+        clf.classify_axiverse_ula({"applicable": True, "scope_verified": True, "m_a_eV": Decimal("1e-26"), "omega_a_h2": Decimal("0.005")}, strict_decimal=True).get("evaluation_method") == "exact_decimal_ula_table2_v1",
+    ]
+    qcd_ula_passed = sum(1 for c in qcd_checks if c)
+
+    # Provenance & witness checks against KS_74_4_05 & raw B1b
+    prov_passed = 0
+    row_b = copy.deepcopy(next(r for r in b1b_eval["results"] if r["polytope_id"] == "KS_74_4_05"))
+    alias_b = copy.deepcopy(row_b)
+    alias_b["source_record_ids"] = ["KS_74_3_99_ALIAS"]
+    alias_b["source_provenance_paths"] = ["candidates[5]"]
+    merged_pairs = _evaluate_b2_moritz_trilayers({"results": [copy.deepcopy(row_b), alias_b]})
+    m0 = merged_pairs["marks"][0]
+    if m0["source_provenance_pairs"] == [["KS_74_4_05", "candidates[0]"], ["KS_74_3_99_ALIAS", "candidates[5]"]]:
+        prov_passed += 1
+
+    widx = next(i for i, w in enumerate(row_b["all_certified_pfv_witnesses"]) if w.get("all_pass") is True)
+    for wmut in ("K_pub", "p", "N_matrix", "Q_PFV", "all_pass_contradiction"):
+        m_w = copy.deepcopy(row_b)
+        w = m_w["all_certified_pfv_witnesses"][widx]
+        if wmut == "K_pub":
+            w["K_pub"][0] = int(w["K_pub"][0]) + 1
+        elif wmut == "p":
+            w["p"][0] = "1/3"
+        elif wmut == "N_matrix":
+            w["N_matrix"][0][0] = int(w["N_matrix"][0][0]) + 1
+        elif wmut == "Q_PFV":
+            w["Q_PFV"] = "8"
+        else:
+            w["checks"]["cone_interior"] = False
+        try:
+            _evaluate_b2_moritz_trilayers({"results": [copy.deepcopy(row_b), m_w]})
+        except ValueError:
+            prov_passed += 1
+
+    # R2b + R2c + R6 mutations (15 checks)
+    r_bad_gravity_2nd = copy.deepcopy(row_b)
+    r_bad_gravity_2nd["short_range_gravity_intake"]["unsupported_field"] = 1
+    r_valid_conflict = copy.deepcopy(row_b)
+    r_valid_conflict["short_range_gravity_intake"] = {
+        "model": "single_yukawa",
+        "matched_single_yukawa": True,
+        "construction": clf.LEE_CONSTRUCTION_ID,
+        "harmonics_complete": True,
+        "alpha": [1, 1],
+        "range_um": [Decimal("50"), Decimal("50")],
+    }
+    b1b_cand = copy.deepcopy(next(c for c in b1b_raw["candidates"] if c["polytope_id"] == "KS_74_4_05"))
+    r2_muts: list[tuple[str, dict[str, Any], tuple[type[Exception], ...]]] = [
+        ("b2", {"results": [copy.deepcopy(row_b), r_bad_gravity_2nd]}, (ValueError,)),
+        ("b2", {"results": [r_bad_gravity_2nd, copy.deepcopy(row_b)]}, (ValueError,)),
+        ("b2", {"results": [copy.deepcopy(row_b), r_valid_conflict]}, (ValueError,)),
+        ("b2", {"results": [r_valid_conflict, copy.deepcopy(row_b)]}, (ValueError,)),
+        ("b2", {"results": [{**copy.deepcopy(row_b), "b1_mark_provenance": {**row_b["b1_mark_provenance"], "parity_t": [True, True, True, True]}}]}, (TypeError, ValueError)),
+        ("b2", {"results": [{**copy.deepcopy(row_b), "b1_mark_key": {**row_b["b1_mark_key"], "S_type": "F0"}}]}, (ValueError,)),
+        ("b2", {"results": [{**copy.deepcopy(row_b), "b1_mark_provenance": {**row_b["b1_mark_provenance"], "primal_fan_sha256": "bad"}}]}, (ValueError,)),
+        ("b2", {"results": [{**copy.deepcopy(row_b), "b1_mark_provenance": {**row_b["b1_mark_provenance"], "target_ray": 1.5}}]}, (TypeError, ValueError)),
+        ("b2", {"results": [{**copy.deepcopy(row_b), "mirror_lattice_index": True}]}, (TypeError, ValueError)),
+        ("b2", {"results": [{**copy.deepcopy(row_b), "mirror_torsion_free": "false"}]}, (TypeError, ValueError)),
+        ("b2", {"results": [{**copy.deepcopy(row_b), "mirror_lattice_index": 2}]}, (ValueError,)),
+        ("b1b", {"candidates": [{**copy.deepcopy(b1b_cand), "o7_hits_S": "true"}]}, (TypeError,)),
+        ("b1b", {"candidates": [{**copy.deepcopy(b1b_cand), "o_plane_disjoint_S": 0}]}, (TypeError,)),
+        ("b1b", {"candidates": [{**copy.deepcopy(b1b_cand), "mirror_torsion_free": False}]}, (ValueError,)),
+        ("b1b", {"candidates": [{**copy.deepcopy(b1b_cand), "parity_t": [1, 0, 1]}]}, (ValueError,)),
+    ]
+    for kind, pl, exc_types in r2_muts:
+        try:
+            if kind == "b2":
+                _evaluate_b2_moritz_trilayers(pl)
+            else:
+                _evaluate_b1b_torsion_free_handoff(pl)
+        except exc_types:
+            prov_passed += 1
+
+    e1b_checks = [
+        clf.classify_proton_dim5_json('{"tau_p_Knu_yr": 5.9e33}')["status"] == "UNRESOLVED",
+        clf.classify_proton_dim5_json('{"tau_p_Knu_yr": [6.0e33, 2.0e34]}')["status"] == "COMPATIBLE",
+        clf.loads_strict_json_decimal(clf.dumps_strict_json_decimal({"x": Decimal("0.999999999999999999999")})) == {"x": Decimal("0.999999999999999999999")},
+    ]
+
+    return {
+        "bhsr_3region_hostile_passed": bhsr_passed,
+        "bhsr_3region_hostile_total": len(bhsr_checks),
+        "qcd_ula_exact_passed": qcd_ula_passed,
+        "qcd_ula_exact_total": len(qcd_checks),
+        "b2_b1b_provenance_passed": prov_passed,
+        "b2_b1b_provenance_total": 1 + 5 + len(r2_muts),
+        "e1b_json_decimal_passed": sum(1 for c in e1b_checks if c),
+        "e1b_json_decimal_total": len(e1b_checks),
+    }
+
+
 def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     gate_bytes = (TRACK_DIR / "design_gate.json").read_bytes()
     clf_bytes = (TRACK_DIR / "classifier.py").read_bytes()
@@ -1428,10 +1791,11 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     bhsr_union = ingested["E_axiverse_fa_handoff"]["data"]["bhsr_conservative_union"]
     bhsr_bands = _compute_bhsr_kill_bands(float(bhsr_union["m_min_eV"]), float(bhsr_union["m_max_eV"]))
     bhsr_parity = _replay_bhsr_7887dd4_parity(ingested["E_axiverse_fa_design_gate"]["data"])
-    ecosmo_v2_parity = _replay_ecosmo_v2_parity(ingested["E_cosmo_v2_2_design_gate"]["data"])
+    ecosmo_v2_parity = _replay_ecosmo_v2_parity(ingested["E_cosmo_v2_8_design_gate"]["data"])
     decimal_replay = _replay_decimal_precision_fixtures(ingested["gravity_raw_json_7_fixtures"]["data"])
     b2_trilayer_cascade = _evaluate_b2_moritz_trilayers(ingested["B2_b1_trilayer_evaluated"]["data"])
     b2_b1b_evaluated_cascade = _evaluate_b2_moritz_trilayers(ingested["B2_b1b_trilayer_evaluated"]["data"])
+    b2_case1_p2_evaluated_cascade = _evaluate_b2_moritz_trilayers(ingested["B2_case1_p2_evaluated"]["data"])
     b1b_torsion_free_cascade = _evaluate_b1b_torsion_free_handoff(ingested["B1b_to_B2_handoff"]["data"])
     corridors_50d = _compute_corridors_50d()
     link3_matrix = _evaluate_link3_classes(ingested)
@@ -1443,6 +1807,10 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     gravity_replay["v4p1_gaussian_window_coverage_percent"] = float(ingested["gravity_v4p1_handoff"]["data"]["single_yukawa"]["gaussian_window_coverage_percent"])
     stress_10k = _stress_benchmark_10k()
     amd07_replay = _replay_amd07_hardening(ingested["B2_b1b_trilayer_evaluated"]["data"])
+    amd08_replay = _replay_amd08_hardening(
+        ingested["B2_b1b_trilayer_evaluated"]["data"],
+        ingested["B1b_to_B2_handoff"]["data"],
+    )
 
     # Cross-check against X-E-AxionIso audited counterexample (69f07a4)
     xe_iso = ingested["XE_axion_iso_handoff"]["data"]["headline"]
@@ -1482,10 +1850,12 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         "decimal_precision_replay": decimal_replay,
         "b2_moritz_trilayer_cascade": b2_trilayer_cascade,
         "b2_b1b_evaluated_cascade": b2_b1b_evaluated_cascade,
+        "b2_case1_p2_evaluated_cascade": b2_case1_p2_evaluated_cascade,
         "b1b_torsion_free_cascade": b1b_torsion_free_cascade,
         "gravity_conformance_replay": gravity_replay,
         "stress_benchmark_10k": stress_10k,
         "amd07_hardening_replay": amd07_replay,
+        "amd08_hardening_replay": amd08_replay,
         "lean_summary": {
             "exit_code": lean_status["exit_code"],
             "warning_count": lean_status["warning_count"],
@@ -1513,12 +1883,12 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "results/lean_status.json": hashlib.sha256(lean_text.encode("utf-8")).hexdigest(),
         },
         "policy_contracts": {
-            "gravity_raw_json_default_mode": "strict_explicit_3_evidence_fields_required_no_implicit_defaults",
-            "ecosmo_empty_paired_splitting_box": "UNRESOLVED_INTERVAL_no_exclusion_credit_matching_v2_2_T17",
-            "ecosmo_nonempty_joint_box_clipping": "exact_Fraction_clipped_feasible_axes_beyond_v2_2_deferred_joint",
-            "axiverse_bhsr_large_tau_disjoint_mass": "60_digit_decimal_log_space_below_2p6e_21_eV_plus_nonfinite_fail_closed_OPEN",
-            "e1a_hk10_convention_separation": "E1a_rev4_fa8f21fe_uses_le_7p8e34_vs_EMatrix_strict_lt_7p8e34_with_strict_decimal_and_json_guard",
-            "b2_mark_identity_and_witness_validation": "redundant_o7_consistency_5tuple_dedup_conflict_reject_native_int_rank_h21_minus",
+            "gravity_raw_json_default_mode": "strict_explicit_3_evidence_fields_and_shared_mapping_signature",
+            "ecosmo_empty_paired_splitting_box": "FAIL_OSC_outside_closed_nufit6_box_per_ecosmo_v2_8_d38",
+            "ecosmo_nonempty_joint_box_clipping": "unclipped_UNRESOLVED_INTERVAL_with_symbolic_rule_b_edges_per_ecosmo_v2_8_d38",
+            "axiverse_bhsr_large_tau_disjoint_mass": "outward_64_digit_3_region_enclosure_plus_direct_decimal_and_1_over_pi_strip_OPEN",
+            "e1a_e1b_strict_decimal_and_fraction": "exact_Fraction_comparisons_classify_proton_dim5_json_and_dumps_strict_json_decimal",
+            "b2_mark_identity_and_witness_validation": "r2b_geom_r2c_torsion_r6_gravity_signature_witness_cert_and_aligned_pairs",
             "numeric_precision_scope": {
                 "exact_decimal_or_fraction": [
                     "short_range_gravity_2d_box",
@@ -1528,9 +1898,10 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
                     "proton_dim5_p_Knu",
                     "primordial_r_bk18",
                     "axiverse_ula_table2_7887dd4",
+                    "axiverse_qcd_axion_7887dd4",
                 ],
-                "decimal_intake_binary64_evaluator": [
-                    "axiverse_bhsr_in_band_and_qcd_7887dd4",
+                "outward_64digit_log_or_decimal_then_binary64": [
+                    "axiverse_bhsr_7887dd4",
                     "harmonic_axion_cdi",
                 ],
             },
@@ -1557,20 +1928,26 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "b1b_b2_pfv_appearances": b2_b1b_evaluated_cascade["trilayer_pfv_appearances_across_marks"],
             "b1b_b2_distinct_flux_tuples": b2_b1b_evaluated_cascade["trilayer_distinct_vertex_flux_tuples"],
             "b1b_b2_case_i_s_is_o7_true_count": b2_b1b_evaluated_cascade["case_i_s_is_o7_true_count"],
+            "b2_case1_p2_marks_evaluated": b2_case1_p2_evaluated_cascade["marks_evaluated"],
+            "b2_case1_p2_s_is_o7_true_count": b2_case1_p2_evaluated_cascade["case_i_s_is_o7_true_count"],
+            "b2_case1_p2_distinct_cy3": b2_case1_p2_evaluated_cascade["distinct_certified_polytopes_with_pfv"],
+            "b2_case1_p2_pfv_appearances": b2_case1_p2_evaluated_cascade["trilayer_pfv_appearances_across_marks"],
+            "b2_case1_p2_distinct_flux_tuples": b2_case1_p2_evaluated_cascade["trilayer_distinct_vertex_flux_tuples"],
             "decimal_precision_passed": decimal_replay["passed"],
             "decimal_precision_total": decimal_replay["total"],
             "gravity_raw_json_7_passed": decimal_replay["raw_json_7_passed"],
             "gravity_raw_json_7_total": decimal_replay["raw_json_7_total"],
-            "ecosmo_v2_derived_passed": ecosmo_v2_parity["derived_passed"],
-            "ecosmo_v2_derived_total": ecosmo_v2_parity["derived_total"],
-            "ecosmo_v2_values_decimal_passed": ecosmo_v2_parity["values_decimal_passed"],
-            "ecosmo_v2_values_decimal_total": ecosmo_v2_parity["values_decimal_total"],
-            "ecosmo_v2_flags_passed": ecosmo_v2_parity["flags_passed"],
-            "ecosmo_v2_flags_total": ecosmo_v2_parity["flags_total"],
-            "ecosmo_v2_rows_passed": ecosmo_v2_parity["rows_passed"],
-            "ecosmo_v2_rows_total": ecosmo_v2_parity["rows_total"],
-            "ecosmo_interval_controls_passed": ecosmo_v2_parity["interval_controls_passed"],
-            "ecosmo_interval_controls_total": ecosmo_v2_parity["interval_controls_total"],
+            "ecosmo_v2_8_sum_floors_passed": ecosmo_v2_parity["sum_only_floors_passed"],
+            "ecosmo_v2_8_sum_floors_total": ecosmo_v2_parity["sum_only_floors_total"],
+            "ecosmo_v2_8_values_decimal_passed": ecosmo_v2_parity["values_decimal_passed"],
+            "ecosmo_v2_8_values_decimal_total": ecosmo_v2_parity["values_decimal_total"],
+            "ecosmo_v2_8_box_roots_passed": ecosmo_v2_parity["box_roots_passed"],
+            "ecosmo_v2_8_box_roots_total": ecosmo_v2_parity["box_roots_total"],
+            "ecosmo_v2_8_flags_passed": ecosmo_v2_parity["flags_passed"],
+            "ecosmo_v2_8_flags_total": ecosmo_v2_parity["flags_total"],
+            "ecosmo_v2_8_expectations_passed": ecosmo_v2_parity["all_v2_8_expectations_passed"],
+            "ecosmo_v2_8_expectations_total": ecosmo_v2_parity["all_v2_8_expectations_total"],
+            "ecosmo_v2_8_t24_symbolic_crossings": ecosmo_v2_parity["t24_symbolic_crossings_total"],
             "gravity_fixtures_passed": gravity_replay["cases_passed"],
             "gravity_fixtures_total": gravity_replay["cases_total"],
             "gravity_v4_controls_passed": gravity_replay["v4_controls_passed"],
@@ -1592,6 +1969,14 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "amd07_b2_mutations_total": amd07_replay["b2_mutations_total"],
             "amd07_proton_dim6_strict_passed": amd07_replay["proton_dim6_strict_passed"],
             "amd07_proton_dim6_strict_total": amd07_replay["proton_dim6_strict_total"],
+            "amd08_bhsr_3region_hostile_passed": amd08_replay["bhsr_3region_hostile_passed"],
+            "amd08_bhsr_3region_hostile_total": amd08_replay["bhsr_3region_hostile_total"],
+            "amd08_qcd_ula_exact_passed": amd08_replay["qcd_ula_exact_passed"],
+            "amd08_qcd_ula_exact_total": amd08_replay["qcd_ula_exact_total"],
+            "amd08_b2_b1b_provenance_passed": amd08_replay["b2_b1b_provenance_passed"],
+            "amd08_b2_b1b_provenance_total": amd08_replay["b2_b1b_provenance_total"],
+            "amd08_e1b_json_decimal_passed": amd08_replay["e1b_json_decimal_passed"],
+            "amd08_e1b_json_decimal_total": amd08_replay["e1b_json_decimal_total"],
         },
     }
 

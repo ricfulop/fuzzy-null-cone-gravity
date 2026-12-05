@@ -137,7 +137,7 @@ def build_figures() -> None:
     for spine in ax_a.spines.values():
         spine.set_visible(False)
     ax_a.set_title(
-        "A. Fail-Closed Link 3 x Link 4 Survival Matrix (AMD-07, Gate 5: OPEN)",
+        "A. Fail-Closed Link 3 x Link 4 Survival Matrix (AMD-08, Gate 5: OPEN)",
         fontsize=10.8,
         fontweight="bold",
         pad=26,
@@ -211,7 +211,7 @@ def build_figures() -> None:
     ax_b2.set_ylim(-0.6, 1.85)
     ax_b2.set_xlim(45.0, 228.0)
     ax_b2.set_xlabel("Sum m_nu [meV] (95% CL, DESI DR2 + CMB)", fontsize=8.8, fontweight="bold")
-    ax_b2.set_title("B2. E-cosmo v2 Two-Tier Neutrino Corridors (#784/#813)", fontsize=10.1, fontweight="bold", loc="left")
+    ax_b2.set_title("B2. E-cosmo v2.8 Two-Tier Neutrino Corridors (#784/#2633)", fontsize=10.1, fontweight="bold", loc="left")
     ax_b2.grid(axis="x", linestyle=":", alpha=0.5)
     ax_b2.legend(loc="upper right", fontsize=7.3, frameon=True, ncol=2)
 

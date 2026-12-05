@@ -523,3 +523,57 @@ theorem bhsr_log_disjoint_and_nonfinite_safe (hasNonFinite : Bool) (inner : Slot
 
 #print axioms ula_off_grid_or_nondegenerate_never_excludes
 #print axioms bhsr_log_disjoint_and_nonfinite_safe
+
+def bhsrWholeBoxDisjoint (loBelowLow hiBelowLow loInGap hiInGap loAboveHigh : Bool) : Bool :=
+  (loBelowLow && hiBelowLow) || (loInGap && hiInGap) || loAboveHigh
+
+-- (39) BHSR 3-region whole-box disjointness refuses mixed cross-band endpoints (#1555/#1575/#1586).
+theorem bhsr_three_region_disjoint_no_endpoint_mix :
+    bhsrWholeBoxDisjoint true true false false false = true ∧
+    bhsrWholeBoxDisjoint false false true true false = true ∧
+    bhsrWholeBoxDisjoint false false false false true = true ∧
+    bhsrWholeBoxDisjoint true false false true false = false := by
+  decide
+
+def dmIsExactOne (fracScaled : Nat) : Bool :=
+  fracScaled == 100
+
+def classifyQcdDfsz (dmExactOne inAdmxBand : Bool) : SlotStatus :=
+  if dmExactOne && inAdmxBand then SlotStatus.excluded else SlotStatus.openSlot
+
+-- (40) ADMX DFSZ QCD axion exclusion requires exact 100% DM fraction, refusing >1 or <1 (#1696/#1711).
+theorem qcd_dfsz_requires_exact_unit_dm_fraction :
+    classifyQcdDfsz (dmIsExactOne 100) true = SlotStatus.excluded ∧
+    classifyQcdDfsz (dmIsExactOne 101) true = SlotStatus.openSlot ∧
+    classifyQcdDfsz (dmIsExactOne 99) true = SlotStatus.openSlot := by
+  decide
+
+def classifyNuV28Interval (whollyOutsideBox straddlesBoxEdge endpointsMatch : Bool) (inner : SlotStatus) : SlotStatus :=
+  if whollyOutsideBox then SlotStatus.excluded
+  else if straddlesBoxEdge then SlotStatus.unresolved
+  else if endpointsMatch then inner
+  else SlotStatus.unresolved
+
+-- (41) E-cosmo v2.8 wholly-outside intervals emit FAIL_OSC while edge-straddling intervals remain unclipped UNRESOLVED (#1668/#2633).
+theorem ecosmo_v2_8_outside_box_fail_osc_and_straddle_unclipped (inner : SlotStatus) (endpointsMatch : Bool) :
+    classifyNuV28Interval true false endpointsMatch inner = SlotStatus.excluded ∧
+    classifyNuV28Interval false true endpointsMatch inner = SlotStatus.unresolved := by
+  simp [classifyNuV28Interval]
+
+def b2DedupAccept (gravityValid keysConsistent geomNew certMatch : Bool) : Bool :=
+  if !gravityValid || !keysConsistent then false
+  else if geomNew then true
+  else certMatch
+
+-- (42) B2 dedup validates pre-merge gravity intake on every row regardless of arrival order and rejects witness-certificate conflicts (#2599/#2665/#2678).
+theorem b2_dedup_validates_gravity_and_rejects_cert_conflict :
+    b2DedupAccept true true true false = true ∧
+    b2DedupAccept true true false true = true ∧
+    b2DedupAccept false true false true = false ∧
+    b2DedupAccept true true false false = false := by
+  decide
+
+#print axioms bhsr_three_region_disjoint_no_endpoint_mix
+#print axioms qcd_dfsz_requires_exact_unit_dm_fraction
+#print axioms ecosmo_v2_8_outside_box_fail_osc_and_straddle_unclipped
+#print axioms b2_dedup_validates_gravity_and_rejects_cert_conflict

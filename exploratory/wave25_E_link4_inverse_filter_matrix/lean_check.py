@@ -1,4 +1,4 @@
-"""Compile pure-Init Lean 4.36.0 theorems and run 15 live Lean mutation checks."""
+"""Compile pure-Init Lean 4.36.0 theorems and run 21 live Lean mutation checks."""
 
 from __future__ import annotations
 
@@ -160,6 +160,26 @@ def check_lean() -> dict[str, Any]:
             "M17_bhsr_nonfinite_claims_excluded",
             r"else if hasNonFinite then SlotStatus\.openSlot",
             "else if hasNonFinite then SlotStatus.excluded",
+        ),
+        (
+            "M18_bhsr_cross_band_claims_disjoint",
+            r"\(loBelowLow && hiBelowLow\) \|\| \(loInGap && hiInGap\) \|\| loAboveHigh",
+            "(loBelowLow && hiBelowLow) || (loBelowLow && hiInGap) || loAboveHigh",
+        ),
+        (
+            "M19_qcd_dfsz_gt1_dm_excludes",
+            r"fracScaled == 100",
+            "fracScaled ≥ 100",
+        ),
+        (
+            "M20_ecosmo_v2_8_straddle_clips_to_compatible",
+            r"else if straddlesBoxEdge then SlotStatus\.unresolved",
+            "else if straddlesBoxEdge then SlotStatus.compatible",
+        ),
+        (
+            "M21_b2_dedup_skips_second_row_gravity",
+            r"if !gravityValid \|\| !keysConsistent then false",
+            "if (!gravityValid && geomNew) || !keysConsistent then false",
         ),
     ]
 
