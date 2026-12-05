@@ -1,0 +1,7 @@
+id	decision	reason
+P01	Three configurations drawn from default_rng(52001): generic N(0,0.45^2), Cartan-shifted with scale 0.35 and N(0,0.8^2) on the N-1 Cartan columns, and near-anchor reference plus 0.23 times a draw	The gate fixed the count (3) and the seed but not the recipes. The recipes mirror the 24I kernel checks, so the pre-flight covers the same regimes.
+P02	Reversal uses two leapfrog steps of size 0.012 and reversed momentum	24I kernel checks use this step for reversal; the gate asks for a reversal check without fixing the step.
+P03	Continuity uses 32 substeps per drift segment along the 2-step trajectory	Matches the 24I continuity protocol and the gate text. Gating is on the maximum adjacent phase increment only; agreement along the path is not gated.
+P04	The N = 4 row is a sanity row with seed 52002 and does not gate the verdict	It confirms the vendored code path at a size 24I already validated. The gate's N = 4 regression is the sampling-based anchor, run later.
+P05	Pilot code is the vendored 24I kernel/model.py and reference.py only; sampler.py and storage.py are not vendored	sampler.py imports storage.py, which is specific to the 24I run. The pilot driver is written fresh.
+P06	Negative control is Model(5, drop_last=True) on the same configurations, judged against the same tolerances	This is the gate's deletion of the gamma-bar-10 term. A pass means the cross-check can detect that deletion.
