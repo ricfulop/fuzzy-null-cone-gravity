@@ -180,9 +180,16 @@ def _resolve_bhsr_boxes(
     cfg: dict[str, Any], gate: dict[str, Any]
 ) -> tuple[tuple[float, float] | None, tuple[float, float] | None, str | None]:
     constants = gate["physical_constants"]
-    if "tau_a" in cfg and ("m_a_eV" not in cfg or "f_pert_GeV" not in cfg):
+    if "tau_a" in cfg and (cfg.get("m_a_eV") is None or cfg.get("f_pert_GeV") is None):
         if cfg["tau_a"] is None or cfg.get("instanton_prefactor_GeV") is None:
             return (None, None, "Geometry-only tau_a missing instanton_prefactor_GeV.")
+        if cfg.get("scope_verified") is not True:
+            return (
+                None,
+                None,
+                "BHSR geometry-mode scope_verified must be explicitly true "
+                "(verified wrapping, canonical mode, single dominant cosine f_pert=f_a).",
+            )
         tau_iv = parse_interval(cfg["tau_a"], "bhsr.tau_a", positive=True)
         lam_iv = parse_interval(
             cfg["instanton_prefactor_GeV"], "bhsr.instanton_prefactor_GeV", positive=True
@@ -192,8 +199,8 @@ def _resolve_bhsr_boxes(
 
     if cfg.get("m_a_eV") is None or cfg.get("f_pert_GeV") is None:
         return (None, None, "Missing m_a_eV or f_pert_GeV interval.")
-    if not cfg.get("scope_verified", False):
-        return (None, None, "BHSR scope_verified is false.")
+    if cfg.get("scope_verified") is not True:
+        return (None, None, "BHSR scope_verified must be explicitly true.")
     m_iv = parse_interval(cfg["m_a_eV"], "bhsr.m_a_eV", positive=True)
     f_iv = parse_interval(cfg["f_pert_GeV"], "bhsr.f_pert_GeV", positive=True)
     return (m_iv, f_iv, None)
@@ -377,7 +384,7 @@ def evaluate_qcd_axion(cfg: dict[str, Any], gate: dict[str, Any]) -> dict[str, A
             "reason": "QCD axion corridor marked not applicable.",
             "dmradio_gut_target": False,
         }
-    if not cfg.get("scope_verified", False) or cfg.get("f_a_GeV") is None:
+    if cfg.get("scope_verified") is not True or cfg.get("f_a_GeV") is None:
         return {
             "status": "OPEN",
             "reason": "Missing f_a_GeV or unverified QCD coupling scope.",
@@ -453,7 +460,7 @@ def evaluate_ula(cfg: dict[str, Any], gate: dict[str, Any]) -> dict[str, Any]:
     """Evaluate ULA CMB+LSS structure corridor against Rogers et al. Table 2."""
     if not cfg.get("applicable", True):
         return {"status": "NOT_APPLICABLE", "reason": "ULA corridor marked not applicable."}
-    if not cfg.get("scope_verified", False) or cfg.get("omega_a_h2") is None or cfg.get("m_a_eV") is None:
+    if cfg.get("scope_verified") is not True or cfg.get("omega_a_h2") is None or cfg.get("m_a_eV") is None:
         return {"status": "OPEN", "reason": "Missing m_a_eV, omega_a_h2, or scope_verified."}
 
     m_val = _parse_number(cfg["m_a_eV"], "ula.m_a_eV", positive=True)

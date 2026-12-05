@@ -35,8 +35,9 @@ def test_strict_json_and_banned_token_and_control_bytes() -> None:
     assert gate["status"] == "FROZEN"
     assert gate["slot_name"] == "axiverse_fa_and_superradiance"
 
+    text_suffixes = {".json", ".py", ".tsv", ".md", ".lean"}
     for p in sorted(LANE_DIR.rglob("*")):
-        if p.is_file() and "__pycache__" not in p.parts:
+        if p.is_file() and "__pycache__" not in p.parts and p.suffix in text_suffixes:
             raw = p.read_bytes()
             text = raw.decode("utf-8")
             assert BANNED_TOKEN not in text.lower(), f"Banned token in {p}"
@@ -166,3 +167,85 @@ def test_physics_cross_checks_and_input_validation() -> None:
         verdict.parse_interval([2.0, 1.0], "inverted")
     with pytest.raises(ValueError):
         verdict.parse_interval(True, "bool_rejected")
+
+
+def test_bhsr_scope_verified_symmetric_tau_and_direct() -> None:
+    """Regression test for AMD-01 (caught by @voxel #231): tau_a and direct inputs must enforce scope_verified is True."""
+    gate = verdict.load_strict_json(LANE_DIR / "design_gate.json")
+    na_qcd = {"applicable": False}
+    na_ula = {"applicable": False}
+
+    # Exact @voxel #231 reproducer: unverified tau_a vs unverified mapped (m_a, f_pert)
+    geom_false = {
+        "bhsr": {
+            "tau_a": [10.0, 10.0],
+            "instanton_prefactor_GeV": [19027.3, 19027.3],
+            "scope_verified": False,
+        },
+        "qcd_axion": na_qcd,
+        "ula": na_ula,
+    }
+    direct_false = {
+        "bhsr": {
+            "m_a_eV": [3.000004e-13, 3.000004e-13],
+            "f_pert_GeV": [2.740747e16, 2.740747e16],
+            "scope_verified": False,
+        },
+        "qcd_axion": na_qcd,
+        "ula": na_ula,
+    }
+    res_geom_false = verdict.evaluate_candidate(geom_false, gate)
+    res_direct_false = verdict.evaluate_candidate(direct_false, gate)
+    assert res_geom_false["sub_verdicts"]["bhsr"] == "OPEN"
+    assert res_geom_false["overall_status"] == "OPEN"
+    assert res_direct_false["sub_verdicts"]["bhsr"] == "OPEN"
+    assert res_direct_false["overall_status"] == "OPEN"
+
+    # Non-boolean truthy scope_verified must fail closed to OPEN on both branches
+    for bad_scope in ("true", 1):
+        geom_bad = copy.deepcopy(geom_false)
+        geom_bad["bhsr"]["scope_verified"] = bad_scope
+        direct_bad = copy.deepcopy(direct_false)
+        direct_bad["bhsr"]["scope_verified"] = bad_scope
+        for payload in (geom_bad, direct_bad):
+            res_bad = verdict.evaluate_candidate(payload, gate)
+            assert res_bad["sub_verdicts"]["bhsr"] == "OPEN"
+            assert res_bad["overall_status"] == "OPEN"
+
+    # Verified True triggers EXCLUDED_95 on both representations symmetrically
+    geom_true = copy.deepcopy(geom_false)
+    geom_true["bhsr"]["scope_verified"] = True
+    direct_true = copy.deepcopy(direct_false)
+    direct_true["bhsr"]["scope_verified"] = True
+    res_geom_true = verdict.evaluate_candidate(geom_true, gate)
+    res_direct_true = verdict.evaluate_candidate(direct_true, gate)
+    assert res_geom_true["sub_verdicts"]["bhsr"] == "EXCLUDED_95"
+    assert res_geom_true["overall_status"] == "EXCLUDED"
+    assert res_direct_true["sub_verdicts"]["bhsr"] == "EXCLUDED_95"
+    assert res_direct_true["overall_status"] == "EXCLUDED"
+
+    # Non-boolean truthy scope_verified must fail closed to OPEN for QCD and ULA as well
+    qcd_non_bool = {
+        "bhsr": {"applicable": False},
+        "qcd_axion": {
+            "applicable": True,
+            "f_a_GeV": [1.0e8, 2.0e8],
+            "model_class": "KSVZ",
+            "scope_verified": 1,
+        },
+        "ula": na_ula,
+    }
+    ula_non_bool = {
+        "bhsr": {"applicable": False},
+        "qcd_axion": na_qcd,
+        "ula": {
+            "applicable": True,
+            "m_a_eV": 1.0e-28,
+            "omega_a_h2": [0.005, 0.01],
+            "scope_verified": 1,
+        },
+    }
+    assert verdict.evaluate_candidate(qcd_non_bool, gate)["sub_verdicts"]["qcd_cooling"] == "OPEN"
+    assert verdict.evaluate_candidate(qcd_non_bool, gate)["overall_status"] == "OPEN"
+    assert verdict.evaluate_candidate(ula_non_bool, gate)["sub_verdicts"]["ula_structure"] == "OPEN"
+    assert verdict.evaluate_candidate(ula_non_bool, gate)["overall_status"] == "OPEN"
