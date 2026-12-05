@@ -1,4 +1,4 @@
-"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151 and #2186; decisions D29 to D33).
+"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261 and #2291; decisions D29 to D34).
 
 The replay pins the export byte for byte and checks its fan-level claims against the lane's own inputs. Each mutation
 below changes one thing in a copy of the export, and the replay must then report a failure on the named check.
@@ -39,12 +39,12 @@ def test_export_bytes_are_the_pinned_bytes():
 def test_replay_passes_every_check_on_the_pinned_inputs():
     results = cw.replay()
     assert _failed(results) == []
-    assert len(results) == 39
+    assert len(results) == 44
 
 
 def test_main_reports_pass_and_returns_zero(capsys):
     assert cw.main() == 0
-    assert "crosswalk replay: PASS | checks 39/39" in capsys.readouterr().out
+    assert "crosswalk replay: PASS | checks 44/44" in capsys.readouterr().out
 
 
 def test_mutation_dropping_a_target_cone_breaks_the_count_and_the_pseudomanifold():
@@ -276,3 +276,39 @@ def test_unimodular_pair_accepts_the_target_wall_and_refuses_a_doubled_pair():
     v0, _, _, v3, _ = cw.CIRCUIT_RAYS
     assert cw._unimodular_pair(v0, v3)
     assert not cw._unimodular_pair((2, 0, 0, 0), (0, 2, 0, 0))
+
+
+def test_the_global_component_and_chart_checks_pass_on_the_pinned_inputs_by_name():
+    passed = {name: ok for name, ok, _ in cw.replay()}
+    for name in (
+        "the exchanged monomials have minimum toric vanishing order 1 on v0 = (-2, -1, 0, 0) and 0 on each of the other seven active rays",
+        "each exchanged pair differs by (0, 0, 0, k) with k = w0 + w1 - 2 w2 + 2 w3 nonzero and k(Tw) = -k(w), so every odd basis section is divisible by t - 1 with t = chi(0, 0, 0, 1)",
+        "12 of the 41 exchanged pairs have |k| = 1",
+        "on the unimodular target cone {v0, v3, v1, v2} with chart coordinates (x, y, z, w) on (v0, v3, v1, v2), the exchanged monomials have minimum x-exponent 1, minimum y-exponent 0 and unequal z and w exponents, and T swaps z and w, so every odd basis section is divisible by x (z - w)",
+        "the exchanged monomials of chart degree 3 are exactly the two pairs (1, 1, 1, 0) with (1, 1, 0, 1) and (2, 0, 1, 0) with (2, 0, 0, 1)",
+    ):
+        assert passed[name] is True, name
+
+
+def test_identity_is_refused_by_the_global_component_and_chart_checks(monkeypatch):
+    monkeypatch.setattr(cw, "EXCHANGE", cw.IDENTITY4)
+    failed = _failed(cw.replay_objects(*_objects()))
+    assert any("minimum toric vanishing order 1 on v0" in name for name in failed)
+    assert any("12 of the 41 exchanged pairs" in name for name in failed)
+    assert any("chart degree 3" in name for name in failed)
+    assert any("unimodular target cone" in name for name in failed)
+
+
+def test_a_chart_that_is_not_a_unimodular_target_cone_is_refused(monkeypatch):
+    v0, v3, v1 = cw.CIRCUIT_RAYS[0], cw.CIRCUIT_RAYS[3], cw.CIRCUIT_RAYS[1]
+    monkeypatch.setattr(cw, "CHART_RAYS", (v0, v3, v1, (0, 0, 0, 2)))
+    failed = _failed(cw.replay_objects(*_objects()))
+    assert any("unimodular target cone" in name for name in failed)
+
+
+def test_pair_exponent_and_chart_exponents_at_the_pinned_examples():
+    w = (-1, 2, 0, -1)
+    assert cw._pair_k(w) == -1
+    assert cw._pair_k(cw._dual_action(cw._ints(cw.EXCHANGE), w)) == 1
+    assert cw._chart_exponents((1, -1, -1, -1), cw.CHART_RAYS) == (0, 0, 0, 0)
+    assert cw._chart_exponents(w, cw.CHART_RAYS) == (1, 1, 1, 0)

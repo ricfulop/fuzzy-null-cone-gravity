@@ -1,4 +1,4 @@
-"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948 and #1955; decisions D29 to D33).
+"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948 and #1955; decisions D29 to D34).
 
 Voxel's export, schema wave25-dual-mirror-fan-crosswalk/v1 from B6b commit fcc57db5, is pinned here byte for byte as
 inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json (sha256 832e4be6...5ddd). The replay checks its fan-level claims
@@ -31,6 +31,15 @@ that monomial vanishes along the stratum's orbit. On the target wall {v0, v3} th
 degree at least 2, the source strata have 1, 3 and 1, and the wall cone is smooth (a 2 x 2 minor of its rays is -1).
 The consequences for singularity and smoothness of the hypersurface follow from these orders by standard multiplicity
 facts, which are cited, not re-derived.
+
+Global components and chart (boards #2261 and #2291; D34): each exchanged pair differs by a power of t = chi^(0,0,0,1),
+since w - Tw = (0, 0, 0, k) with k = w0 + w1 - 2 w2 + 2 w3 nonzero, so every odd basis section is divisible by t - 1.
+The minimum toric vanishing order over the exchanged monomials is 1 on v0 and 0 on the other seven active rays, and 12
+of the 41 pairs have |k| = 1. On the unimodular target cone {v0, v3, v1, v2}, with chart coordinates (x, y, z, w) on
+those rays, the exchanged monomials have x-exponent at least 1 and unequal z and w exponents, so every odd basis section
+is divisible by x (z - w); the chart's degree-3 monomials form two pairs. The multiplicity-one and triple-crossing
+statements of those boards, and the dense-orbit normal form of board #2236, are not replayed. They rest on generic
+coefficients or on polynomial algebra, which photon checked with SymPy (boards #2268 and #2277).
 
 Not replayed: voxel's chamber-level claims (board #1953: Mori chambers), photon's GV continuation across the wall
 (board #1975), the flop-freeness and Kahler-cone conclusion drawn from it (board #1980), period and flux transport
@@ -68,6 +77,7 @@ ACTIVE_TARGET = frozenset(
 FACET_POINT = (-1, 0, 0, 0)
 CIRCUIT_RAYS = ((-2, -1, 0, 0), (-1, -1, 2, -1), (0, 0, 0, 1), (0, 0, 1, 0), (0, 1, 0, 0))
 WEIGHTS = (1, -2, -2, 4, -1)
+CHART_RAYS = (CIRCUIT_RAYS[0], CIRCUIT_RAYS[3], CIRCUIT_RAYS[1], CIRCUIT_RAYS[2])  # (v0, v3, v1, v2): board #2261's chart
 STRATUM_MONOMIAL = (1, -1, -1, -1)
 ANTICANONICAL_POINTS = 100  # the origin and the 99 non-origin boundary points of the primal side
 EXCHANGE = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-1, -1, 2, -1))  # board #2029, transcribed; checked here
@@ -201,6 +211,16 @@ def _lowest_degree(monomials, rays):
 def _unimodular_pair(a, b):
     """True when a 2 x 2 minor of the rows a and b is +-1, so the cone they span is smooth."""
     return any(abs(a[i] * b[j] - a[j] * b[i]) == 1 for i, j in itertools.combinations(range(4), 2))
+
+
+def _pair_k(w):
+    """The exponent k = w0 + w1 - 2 w2 + 2 w3 of the exchange: w - T w = (0, 0, 0, k), so the pair is a power of t."""
+    return w[0] + w[1] - 2 * w[2] + 2 * w[3]
+
+
+def _chart_exponents(w, rays):
+    """The exponents of the monomial w in the smooth chart of a cone: 1 + <w, v> for each of its rays v, in order."""
+    return tuple(1 + _dot(w, v) for v in rays)
 
 
 def replay_objects(export, bridge, handoff):
@@ -351,6 +371,34 @@ def replay_objects(export, bridge, handoff):
     even_degrees = [_normal_degree(STRATUM_MONOMIAL, tau) for tau in exceptional]
     check("the even surviving monomial (1, -1, -1, -1) has normal degree 0 on each exceptional stratum",
           bool(exceptional) and all(d == 0 for d in even_degrees), even_degrees)
+
+    # Global components and chart (boards #2261 and #2291; D34). T fixes v0 and v3, swaps v1 and v2, and each exchanged
+    # pair (w, Tw) differs by (0, 0, 0, k).
+    ray_minima = [min((1 + _dot(w, rho) for w in exchanged), default=None) for rho in sorted(tgt_active)]
+    check("the exchanged monomials have minimum toric vanishing order 1 on v0 = (-2, -1, 0, 0) and 0 on each of the other seven active rays",
+          bool(exchanged) and ray_minima == [1 if rho == CIRCUIT_RAYS[0] else 0 for rho in sorted(tgt_active)],
+          ray_minima)
+    ks = [_pair_k(w) for w in exchanged]
+    pair_form = all(tuple(x - y for x, y in zip(w, _dual_action(T, w))) == (0, 0, 0, _pair_k(w)) for w in exchanged)
+    check("each exchanged pair differs by (0, 0, 0, k) with k = w0 + w1 - 2 w2 + 2 w3 nonzero and k(Tw) = -k(w), so every odd basis section is divisible by t - 1 with t = chi(0, 0, 0, 1)",
+          bool(exchanged) and pair_form and all(k != 0 for k in ks)
+          and all(_pair_k(_dual_action(T, w)) == -_pair_k(w) for w in exchanged),
+          sorted(Counter(abs(k) for k in ks).items()))
+    unit_pairs = sum(1 for k in ks if abs(k) == 1) // 2
+    check("12 of the 41 exchanged pairs have |k| = 1", len(exchanged) == 82 and unit_pairs == 12, unit_pairs)
+    chart_exp = {w: _chart_exponents(w, CHART_RAYS) for w in exchanged}
+    min_x = min((e[0] for e in chart_exp.values()), default=None)
+    min_y = min((e[1] for e in chart_exp.values()), default=None)
+    chart_det = _det(CHART_RAYS)
+    swaps = all(_chart_exponents(_dual_action(T, w), CHART_RAYS) == (e[0], e[1], e[3], e[2])
+                for w, e in chart_exp.items())
+    check("on the unimodular target cone {v0, v3, v1, v2} with chart coordinates (x, y, z, w) on (v0, v3, v1, v2), the exchanged monomials have minimum x-exponent 1, minimum y-exponent 0 and unequal z and w exponents, and T swaps z and w, so every odd basis section is divisible by x (z - w)",
+          bool(exchanged) and frozenset(CHART_RAYS) in target and abs(chart_det) == 1 and min_x == 1 and min_y == 0
+          and all(e[2] != e[3] for e in chart_exp.values()) and swaps,
+          (chart_det, min_x, min_y))
+    degree_three = sorted(e for e in chart_exp.values() if sum(e) == 3)
+    check("the exchanged monomials of chart degree 3 are exactly the two pairs (1, 1, 1, 0) with (1, 1, 0, 1) and (2, 0, 1, 0) with (2, 0, 0, 1)",
+          degree_three == [(1, 1, 0, 1), (1, 1, 1, 0), (2, 0, 0, 1), (2, 0, 1, 0)], degree_three)
     return results
 
 
