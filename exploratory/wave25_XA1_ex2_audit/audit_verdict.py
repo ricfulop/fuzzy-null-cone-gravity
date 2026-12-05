@@ -16,6 +16,8 @@ SEVERITIES = ("CRITICAL", "MAJOR", "MINOR", "INFO")
 P3E2B_KEYS = {"pi/2:ig1", "pi/2:ig2", "pi:ig1", "pi:ig2"}
 E3_COVER_KEYS = {"N_cons", "N_tight", "kstar", "neg"}
 E3_REL_KEYS = E3_COVER_KEYS | {"ratio"}
+P5B_CONTROLS = {"baseline", "3552_1_nsm_zero", "3552_2_string_false", "5404_double_pi_bhmrv", "tail_c0_eff_x10_pi",
+                "finite_T3_margin_negative", "certified_C_J1_ub_0p1"}
 EXPECTED_UNDETECTED = ["5404_double_pi_bhmrv", "certified_C_J1_ub_0p1", "tail_c0_eff_x10_pi"]
 
 
@@ -67,9 +69,12 @@ def evidence(R):
     e.append(("P4", "tail_floors_b500", is_true(R["p4b_results"].get("P4b_pass"))))
     e.append(("P5", "target_isolated_6503cf13", is_true(R["p5a_results"].get("P5a_pass"))))
     p5b = R["p5b_results"]
-    e.append(("P5", "binding_controls", is_true(p5b.get("baseline_ok")) and p5b.get("undetected") == EXPECTED_UNDETECTED
-              and all(is_true(p5b["controls"][k]["detected"]) for k in ("3552_1_nsm_zero", "3552_2_string_false",
-                                                                          "finite_T3_margin_negative"))))
+    ctl = p5b.get("controls")
+    flags_native = (isinstance(ctl, dict) and set(ctl) == P5B_CONTROLS
+                    and all(isinstance(v, dict) and isinstance(v.get("detected"), bool) for v in ctl.values()))
+    derived = sorted(k for k, v in ctl.items() if k != "baseline" and v["detected"] is False) if flags_native else None
+    e.append(("P5", "binding_controls", is_true(p5b.get("baseline_ok")) and flags_native
+              and derived == p5b.get("undetected") == EXPECTED_UNDETECTED))
     return e
 
 
