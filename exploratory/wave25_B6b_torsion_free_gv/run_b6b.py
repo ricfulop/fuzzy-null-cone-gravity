@@ -107,6 +107,184 @@ def _verify_sl4z_bridge(bridge: dict[str, Any], nat_verts: list[list[int]], alt_
     }
 
 
+CHAMBER_PFV_COUNT_KEYS = (
+    "pfv_count",
+    "all_even_pfvs",
+    "opposite_sign_2shell_count",
+    "same_sign_2shell_count",
+    "opposite_sign_weak_gs_small_w0_count",
+    "same_sign_nonzero_axion_weak_gs_small_w0_count",
+    "exact_hkty_weak_gs_small_w0_count",
+    "lp_complete_s2_pass_count",
+    "multi_shell_stable_lp_s2_pass_count",
+    "multi_shell_stable_lp_5shell_complete_count",
+)
+
+
+def compute_chamber_pfv_counts(chamber_recs: list[dict[str, Any]]) -> dict[str, int]:
+    """Deterministically derive per-chamber PFV aggregate counts from witness_records."""
+    pass_2sh = sum(1 for r in chamber_recs if r["passes_2shell_weak_gs_small_w0"])
+    opp_pass = sum(1 for r in chamber_recs if r["passes_2shell_weak_gs_small_w0"] and r["opposite_sign_2shell"])
+    same_pass = sum(1 for r in chamber_recs if r["passes_2shell_weak_gs_small_w0"] and r["same_sign_2shell"])
+    lp_s2_pass = sum(1 for r in chamber_recs if r["passes_2shell_weak_gs_small_w0"] and r["lp_complete_s2"])
+    ms_s2_pass = sum(
+        1
+        for r in chamber_recs
+        if r["passes_2shell_weak_gs_small_w0"]
+        and r["lp_complete_s2"]
+        and r["multi_shell_li2"]["stable_pass"]
+    )
+    ms_5sh_pass = sum(
+        1
+        for r in chamber_recs
+        if r["passes_2shell_weak_gs_small_w0"]
+        and r["lp_complete_multi"]
+        and r["multi_shell_li2"]["stable_pass"]
+    )
+    return {
+        "pfv_count": len(chamber_recs),
+        "all_even_pfvs": sum(1 for r in chamber_recs if r["all_even_both"]),
+        "opposite_sign_2shell_count": sum(1 for r in chamber_recs if r["opposite_sign_2shell"]),
+        "same_sign_2shell_count": sum(1 for r in chamber_recs if r["same_sign_2shell"]),
+        "opposite_sign_weak_gs_small_w0_count": opp_pass,
+        "same_sign_nonzero_axion_weak_gs_small_w0_count": same_pass,
+        "exact_hkty_weak_gs_small_w0_count": pass_2sh,
+        "lp_complete_s2_pass_count": lp_s2_pass,
+        "multi_shell_stable_lp_s2_pass_count": ms_s2_pass,
+        "multi_shell_stable_lp_5shell_complete_count": ms_5sh_pass,
+    }
+
+
+def compute_summary_counts(
+    all_records: list[dict[str, Any]],
+    chamber_summaries: dict[str, dict[str, Any]],
+    bad_integrability_total: int,
+    non_integer_gv_total: int,
+) -> dict[str, int]:
+    """Deterministically aggregate summary_counts from witness_records and chamber_summaries."""
+    pass_cnt = sum(1 for r in all_records if r["passes_2shell_weak_gs_small_w0"])
+    opp_cnt = sum(1 for r in all_records if r["passes_2shell_weak_gs_small_w0"] and r["opposite_sign_2shell"])
+    same_cnt = sum(1 for r in all_records if r["passes_2shell_weak_gs_small_w0"] and r["same_sign_2shell"])
+    lp_s2_cnt = sum(1 for r in all_records if r["passes_2shell_weak_gs_small_w0"] and r["lp_complete_s2"])
+    lp_s2_ms_cnt = sum(
+        1
+        for r in all_records
+        if r["passes_2shell_weak_gs_small_w0"]
+        and r["lp_complete_s2"]
+        and r["multi_shell_li2"]["stable_pass"]
+    )
+    lp_5sh_ms_cnt = sum(
+        1
+        for r in all_records
+        if r["passes_2shell_weak_gs_small_w0"]
+        and r["lp_complete_multi"]
+        and r["multi_shell_li2"]["stable_pass"]
+    )
+    case_i_fit_cnt = sum(
+        1
+        for r in all_records
+        if r["passes_2shell_weak_gs_small_w0"]
+        and r["lp_complete_s2"]
+        and r["multi_shell_li2"]["stable_pass"]
+        and r["case_i_su7xso3_tadpole_compatible"]
+    )
+    return {
+        "total_pfvs_evaluated": len(all_records),
+        "chambers_evaluated": len(chamber_summaries),
+        "bad_integrability_count": bad_integrability_total,
+        "non_integer_gv_count": non_integer_gv_total,
+        "opposite_sign_weak_gs_small_w0_count": opp_cnt,
+        "same_sign_nonzero_axion_weak_gs_small_w0_count": same_cnt,
+        "exact_hkty_weak_gs_small_w0_count": pass_cnt,
+        "lp_complete_s2_pass_count": lp_s2_cnt,
+        "multi_shell_stable_lp_s2_pass_count": lp_s2_ms_cnt,
+        "multi_shell_stable_lp_5shell_complete_count": lp_5sh_ms_cnt,
+        "case_i_su7xso3_tadpole_compatible_pass_count": case_i_fit_cnt,
+        "ks74_28_pass_count": int(chamber_summaries["KS_74_4_28"]["exact_hkty_weak_gs_small_w0_count"]),
+        "ks74_04_native_16cone_pass_count": int(chamber_summaries["KS_74_4_04_native_16cone"]["exact_hkty_weak_gs_small_w0_count"]),
+        "ks74_04_alt_15cone_pass_count": int(chamber_summaries["KS_74_4_04_alt_15cone"]["exact_hkty_weak_gs_small_w0_count"]),
+        "ks74_05_pass_count": int(chamber_summaries["KS_74_4_05"]["exact_hkty_weak_gs_small_w0_count"]),
+        "all_even_exact_pass_count": sum(1 for r in all_records if r["all_even_both"] and r["passes_2shell_weak_gs_small_w0"]),
+    }
+
+
+def compute_verdict_from_summary(
+    summary_counts: dict[str, int],
+    *,
+    lean_pass: bool,
+    pins_ok: bool,
+    benchmarks_ok: bool,
+) -> dict[str, Any]:
+    """Compute guarded verdict from deterministically aggregated summary_counts."""
+    return compute_verdict_guarded(
+        {
+            "lean_pass": bool(lean_pass),
+            "pins_ok": bool(pins_ok),
+            "benchmarks_ok": bool(benchmarks_ok),
+            "total_pfvs_evaluated": summary_counts["total_pfvs_evaluated"],
+            "bad_integrability_count": summary_counts["bad_integrability_count"],
+            "non_integer_gv_count": summary_counts["non_integer_gv_count"],
+            "opposite_sign_weak_gs_small_w0_count": summary_counts["opposite_sign_weak_gs_small_w0_count"],
+            "same_sign_nonzero_axion_weak_gs_small_w0_count": summary_counts["same_sign_nonzero_axion_weak_gs_small_w0_count"],
+            "exact_hkty_weak_gs_small_w0_count": summary_counts["exact_hkty_weak_gs_small_w0_count"],
+            "lp_complete_pass_count": summary_counts["lp_complete_s2_pass_count"],
+            "multi_shell_stable_lp_s2_pass_count": summary_counts["multi_shell_stable_lp_s2_pass_count"],
+            "multi_shell_stable_pass_count": summary_counts["multi_shell_stable_lp_5shell_complete_count"],
+            "case_i_su7xso3_tadpole_compatible_pass_count": summary_counts["case_i_su7xso3_tadpole_compatible_pass_count"],
+            "ks74_28_pass_count": summary_counts["ks74_28_pass_count"],
+            "ks74_04_native_16cone_pass_count": summary_counts["ks74_04_native_16cone_pass_count"],
+            "ks74_04_alt_15cone_pass_count": summary_counts["ks74_04_alt_15cone_pass_count"],
+            "ks74_05_pass_count": summary_counts["ks74_05_pass_count"],
+        }
+    )
+
+
+def build_diagnostic_leads(
+    all_records: list[dict[str, Any]],
+    diag_cfg: dict[str, Any],
+    geom28: dict[str, Any],
+    erays28: list[tuple[int, ...]],
+    gv28_all: dict[tuple[int, ...], int],
+    p_ref28: list[int],
+    S_max28: int,
+    params: dict[str, Any],
+) -> dict[str, Any]:
+    """Deterministically build diagnostic_leads_1297 from witness_records and KS_74_4_28 GV data."""
+    w10_rec = next(r for r in all_records if r["chamber_id"] == "KS_74_4_28" and r["witness_index"] == 10)
+    nz28 = {q: v for q, v in gv28_all.items() if v != 0}
+    diag_2x2 = _evaluate_diagnostic_2x2(
+        diag_cfg["KS_74_4_28_2x2_alleven"],
+        geom28,
+        erays28,
+        nz28,
+        p_ref28,
+        S_max28,
+        params,
+    )
+    w41_rec = next(r for r in all_records if r["chamber_id"] == "KS_74_4_04_alt_15cone" and r["witness_index"] == 41)
+    return {
+        "KS_74_4_28_w10": {
+            "result": w10_rec,
+            "mori_semigroup_vs_dual_cone": audit_mori_semigroup_vs_dual_cone(
+                geom28["mori_generators"],
+                erays28,
+                [Fraction(x) for x in w10_rec["p"]],
+                gv28_all,
+                w10_rec["M"],
+            ),
+            "verdict_vs_1297_toy": "REFUTED_no_s1_over_10_cancellation_A1_32_A2_minus8_eff_ratio_0.5_lt_1",
+        },
+        "KS_74_4_28_2x2_alleven": {
+            "result": diag_2x2,
+            "verdict_vs_1297_toy": "AMENDED_XB6B_M1_same_sign_nonzero_axion_Re_tau_5_racetrack_gs_0.2389_exceeds_CaseI_cap_73_over_2",
+        },
+        "KS_74_4_04_alt_w41": {
+            "result": w41_rec,
+            "verdict_vs_1297_toy": "AMENDED_fiber_sum_cancels_s_eq_1_8_to_3_8_shifts_gs_0.0874_to_0.1610",
+        },
+    }
+
+
 def _evaluate_diagnostic_2x2(
     diag_cfg: dict[str, Any],
     geom28: dict[str, Any],
@@ -525,24 +703,7 @@ def run_all() -> dict[str, Any]:
             chamber_recs.append(rec)
             all_records.append(rec)
 
-        pass_2sh = sum(1 for r in chamber_recs if r["passes_2shell_weak_gs_small_w0"])
-        opp_pass = sum(1 for r in chamber_recs if r["passes_2shell_weak_gs_small_w0"] and r["opposite_sign_2shell"])
-        same_pass = sum(1 for r in chamber_recs if r["passes_2shell_weak_gs_small_w0"] and r["same_sign_2shell"])
-        lp_s2_pass = sum(1 for r in chamber_recs if r["passes_2shell_weak_gs_small_w0"] and r["lp_complete_s2"])
-        ms_s2_pass = sum(
-            1
-            for r in chamber_recs
-            if r["passes_2shell_weak_gs_small_w0"]
-            and r["lp_complete_s2"]
-            and r["multi_shell_li2"]["stable_pass"]
-        )
-        ms_5sh_pass = sum(
-            1
-            for r in chamber_recs
-            if r["passes_2shell_weak_gs_small_w0"]
-            and r["lp_complete_multi"]
-            and r["multi_shell_li2"]["stable_pass"]
-        )
+        chamber_counts = compute_chamber_pfv_counts(chamber_recs)
         chamber_summaries[cid] = {
             "chamber_id": cid,
             "polytope_id": pid,
@@ -558,16 +719,7 @@ def run_all() -> dict[str, Any]:
             "nonzero_gv_count": gv_res["nonzero_gv_count"],
             "bad_integrability_count": gv_res["bad_integrability_count"],
             "non_integer_gv_count": gv_res["non_integer_gv_count"],
-            "pfv_count": len(chamber_recs),
-            "all_even_pfvs": sum(1 for r in chamber_recs if r["all_even_both"]),
-            "opposite_sign_2shell_count": sum(1 for r in chamber_recs if r["opposite_sign_2shell"]),
-            "same_sign_2shell_count": sum(1 for r in chamber_recs if r["same_sign_2shell"]),
-            "opposite_sign_weak_gs_small_w0_count": opp_pass,
-            "same_sign_nonzero_axion_weak_gs_small_w0_count": same_pass,
-            "exact_hkty_weak_gs_small_w0_count": pass_2sh,
-            "lp_complete_s2_pass_count": lp_s2_pass,
-            "multi_shell_stable_lp_s2_pass_count": ms_s2_pass,
-            "multi_shell_stable_lp_5shell_complete_count": ms_5sh_pass,
+            **chamber_counts,
             "low_action_nonzero_gv_sample": [
                 {"q": list(q), "n_q": int(v)}
                 for q, v in sorted(nz_gv.items(), key=lambda kv: (sum(kv[0][i] * p_ref[i] for i in range(4)), kv[0]))[:15]
@@ -575,106 +727,30 @@ def run_all() -> dict[str, Any]:
         }
 
     # Audit #1297 diagnostic leads & #1346 Mori semigroup vs dual Kahler cone
-    diag_leads = {}
-    w10_rec = next(r for r in all_records if r["chamber_id"] == "KS_74_4_28" and r["witness_index"] == 10)
-    diag_leads["KS_74_4_28_w10"] = {
-        "result": w10_rec,
-        "mori_semigroup_vs_dual_cone": audit_mori_semigroup_vs_dual_cone(
-            geom_cache["KS_74_4_28"]["mori_generators"],
-            erays_cache["KS_74_4_28"],
-            [Fraction(x) for x in w10_rec["p"]],
-            gv_cache["KS_74_4_28"],
-            w10_rec["M"],
-        ),
-        "verdict_vs_1297_toy": "REFUTED_no_s1_over_10_cancellation_A1_32_A2_minus8_eff_ratio_0.5_lt_1",
-    }
-    nz28 = {q: v for q, v in gv_cache["KS_74_4_28"].items() if v != 0}
-    diag_2x2 = _evaluate_diagnostic_2x2(
-        gate["diagnostic_leads_1297"]["KS_74_4_28_2x2_alleven"],
+    diag_leads = build_diagnostic_leads(
+        all_records,
+        gate["diagnostic_leads_1297"],
         geom_cache["KS_74_4_28"],
         erays_cache["KS_74_4_28"],
-        nz28,
-        gate["targets"][0]["p_ref"],
+        gv_cache["KS_74_4_28"],
+        [int(x) for x in gate["targets"][0]["p_ref"]],
         int(gate["targets"][0]["S_max"]),
         params,
     )
-    diag_leads["KS_74_4_28_2x2_alleven"] = {
-        "result": diag_2x2,
-        "verdict_vs_1297_toy": "AMENDED_XB6B_M1_same_sign_nonzero_axion_Re_tau_5_racetrack_gs_0.2389_exceeds_CaseI_cap_73_over_2",
-    }
-    w41_rec = next(r for r in all_records if r["chamber_id"] == "KS_74_4_04_alt_15cone" and r["witness_index"] == 41)
-    diag_leads["KS_74_4_04_alt_w41"] = {
-        "result": w41_rec,
-        "verdict_vs_1297_toy": "AMENDED_fiber_sum_cancels_s_eq_1_8_to_3_8_shifts_gs_0.0874_to_0.1610",
-    }
 
     # Aggregate summary counts (combining opp-sign Re(tau)=0 [17] + same-sign Re(tau)!=0 [1] = 18)
-    pass_cnt = sum(1 for r in all_records if r["passes_2shell_weak_gs_small_w0"])
-    opp_cnt = sum(1 for r in all_records if r["passes_2shell_weak_gs_small_w0"] and r["opposite_sign_2shell"])
-    same_cnt = sum(1 for r in all_records if r["passes_2shell_weak_gs_small_w0"] and r["same_sign_2shell"])
-    lp_s2_cnt = sum(1 for r in all_records if r["passes_2shell_weak_gs_small_w0"] and r["lp_complete_s2"])
-    lp_s2_ms_cnt = sum(
-        1
-        for r in all_records
-        if r["passes_2shell_weak_gs_small_w0"]
-        and r["lp_complete_s2"]
-        and r["multi_shell_li2"]["stable_pass"]
-    )
-    lp_5sh_ms_cnt = sum(
-        1
-        for r in all_records
-        if r["passes_2shell_weak_gs_small_w0"]
-        and r["lp_complete_multi"]
-        and r["multi_shell_li2"]["stable_pass"]
-    )
-    case_i_fit_cnt = sum(
-        1
-        for r in all_records
-        if r["passes_2shell_weak_gs_small_w0"]
-        and r["lp_complete_s2"]
-        and r["multi_shell_li2"]["stable_pass"]
-        and r["case_i_su7xso3_tadpole_compatible"]
+    summary_counts = compute_summary_counts(
+        all_records,
+        chamber_summaries,
+        bad_integrability_total,
+        non_integer_gv_total,
     )
 
-    summary_counts = {
-        "total_pfvs_evaluated": len(all_records),
-        "chambers_evaluated": len(chamber_summaries),
-        "bad_integrability_count": bad_integrability_total,
-        "non_integer_gv_count": non_integer_gv_total,
-        "opposite_sign_weak_gs_small_w0_count": opp_cnt,
-        "same_sign_nonzero_axion_weak_gs_small_w0_count": same_cnt,
-        "exact_hkty_weak_gs_small_w0_count": pass_cnt,
-        "lp_complete_s2_pass_count": lp_s2_cnt,
-        "multi_shell_stable_lp_s2_pass_count": lp_s2_ms_cnt,
-        "multi_shell_stable_lp_5shell_complete_count": lp_5sh_ms_cnt,
-        "case_i_su7xso3_tadpole_compatible_pass_count": case_i_fit_cnt,
-        "ks74_28_pass_count": chamber_summaries["KS_74_4_28"]["exact_hkty_weak_gs_small_w0_count"],
-        "ks74_04_native_16cone_pass_count": chamber_summaries["KS_74_4_04_native_16cone"]["exact_hkty_weak_gs_small_w0_count"],
-        "ks74_04_alt_15cone_pass_count": chamber_summaries["KS_74_4_04_alt_15cone"]["exact_hkty_weak_gs_small_w0_count"],
-        "ks74_05_pass_count": chamber_summaries["KS_74_4_05"]["exact_hkty_weak_gs_small_w0_count"],
-        "all_even_exact_pass_count": sum(1 for r in all_records if r["all_even_both"] and r["passes_2shell_weak_gs_small_w0"]),
-    }
-
-    verdict_info = compute_verdict_guarded(
-        {
-            "lean_pass": bool(lean_doc["pass"]),
-            "pins_ok": pins_ok,
-            "benchmarks_ok": bool(bench["all_pass"]),
-            "total_pfvs_evaluated": len(all_records),
-            "bad_integrability_count": bad_integrability_total,
-            "non_integer_gv_count": non_integer_gv_total,
-            "opposite_sign_weak_gs_small_w0_count": opp_cnt,
-            "same_sign_nonzero_axion_weak_gs_small_w0_count": same_cnt,
-            "exact_hkty_weak_gs_small_w0_count": pass_cnt,
-            "lp_complete_pass_count": lp_s2_cnt,
-            "multi_shell_stable_lp_s2_pass_count": lp_s2_ms_cnt,
-            "multi_shell_stable_pass_count": lp_5sh_ms_cnt,
-            "case_i_su7xso3_tadpole_compatible_pass_count": case_i_fit_cnt,
-            "ks74_28_pass_count": summary_counts["ks74_28_pass_count"],
-            "ks74_04_native_16cone_pass_count": summary_counts["ks74_04_native_16cone_pass_count"],
-            "ks74_04_alt_15cone_pass_count": summary_counts["ks74_04_alt_15cone_pass_count"],
-            "ks74_05_pass_count": summary_counts["ks74_05_pass_count"],
-        }
+    verdict_info = compute_verdict_from_summary(
+        summary_counts,
+        lean_pass=bool(lean_doc["pass"]),
+        pins_ok=pins_ok,
+        benchmarks_ok=bool(bench["all_pass"]),
     )
 
     results_doc = {

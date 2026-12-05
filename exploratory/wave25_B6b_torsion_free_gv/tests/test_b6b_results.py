@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import pathlib
 import shutil
@@ -256,15 +257,92 @@ def test_xb6b_m2_real_every_leaf_and_all_4_input_tamper_rejected(tmp_path: pathl
             verify_committed_outputs(root=copy_root, custody_only=True)
         p.write_text(orig_txt, encoding="utf-8")
 
-    # Mutate all formerly-unchecked leaves simultaneously (XB6B-M2 exact probe replay)
+    # Simultaneous 11-leaf handoff + all 4 pinned-input tamper attack (XB6B-M2 & @swift-prism #4548)
     bad_handoff = copy.deepcopy(handoff)
     bad_handoff["schema"] = "TAMPERED_SCHEMA"
+    bad_handoff["amendment_id"] = "TAMPERED_AMD"
     bad_handoff["lane"] = "TAMPERED_LANE"
+    bad_handoff["overall_verdict"] = "TAMPERED_VERDICT"
     bad_handoff["scope"] = "FULL_TOE_PROVED_TAMPERED"
     bad_handoff["lean"]["theorem_count"] = 999
     bad_handoff["lean"]["no_classical_choice"] = False
     for slot_k in bad_handoff["link4_readiness_slots"]:
         bad_handoff["link4_readiness_slots"][slot_k] = "CLOSED_PROVED_TAMPERED"
+    assert len(_iter_leaf_paths_diff(handoff, bad_handoff)) == 11
     (copy_root / "wave25_b6b_handoff.json").write_text(json.dumps(bad_handoff, indent=2) + "\n", encoding="utf-8")
+    for rel in (
+        "inputs/b1b_to_b2_handoff.json",
+        "inputs/sl4z_bridge_ks74_4_04.json",
+        "inputs/b1b_handoff_evaluated.json",
+        "inputs/b2_design_gate.json",
+    ):
+        p = copy_root / rel
+        p.write_text(p.read_text(encoding="utf-8").rstrip() + " \n", encoding="utf-8")
     with pytest.raises(AssertionError):
         verify_committed_outputs(root=copy_root, custody_only=True)
+
+
+def _iter_leaf_paths_diff(a, b) -> list[tuple]:
+    la = list(_iter_leaf_paths(a))
+    lb = list(_iter_leaf_paths(b))
+    return [pa for (pa, va), (_, vb) in zip(la, lb) if va != vb]
+
+
+def test_xb6b_m2_coherent_tamper_rejected_custody_and_full(tmp_path: pathlib.Path) -> None:
+    res_orig = run_b6b._strict_load(ROOT / "results" / "b6b_results.json")
+    handoff_orig = run_b6b._strict_load(ROOT / "wave25_b6b_handoff.json")
+
+    # 1. Coherent summary/chamber/handoff tamper (exact=25 across results, chamber, and handoff+SHA):
+    #    passes compute_verdict_guarded hierarchy alone, MUST fail both custody_only and full modes.
+    copy_a = tmp_path / "coherent_summary"
+    shutil.copytree(ROOT, copy_a, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+    res_a = copy.deepcopy(res_orig)
+    res_a["summary_counts"]["exact_hkty_weak_gs_small_w0_count"] = 25
+    res_a["summary_counts"]["opposite_sign_weak_gs_small_w0_count"] = 24
+    res_a["summary_counts"]["ks74_04_alt_15cone_pass_count"] = 24
+    res_a["chambers"]["KS_74_4_04_alt_15cone"]["exact_hkty_weak_gs_small_w0_count"] = 24
+    res_a["chambers"]["KS_74_4_04_alt_15cone"]["opposite_sign_weak_gs_small_w0_count"] = 24
+    res_a_path = copy_a / "results" / "b6b_results.json"
+    res_a_path.write_text(json.dumps(res_a, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+    handoff_a = copy.deepcopy(handoff_orig)
+    handoff_a["headline"] = res_a["summary_counts"]
+    handoff_a["pinned_outputs_sha256"]["b6b_results_json"] = hashlib.sha256(res_a_path.read_bytes()).hexdigest()
+    (copy_a / "wave25_b6b_handoff.json").write_text(json.dumps(handoff_a, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+    with pytest.raises(AssertionError, match="chamber aggregate mismatch|summary_counts mismatch"):
+        verify_committed_outputs(root=copy_a, custody_only=True)
+    with pytest.raises(AssertionError, match="chamber aggregate mismatch|summary_counts mismatch"):
+        verify_committed_outputs(root=copy_a, custody_only=False)
+
+    # 2. Full coherent record+chamber+summary+handoff forgery:
+    #    passes custody_only internal recount, MUST fail full recomputation from pinned inputs.
+    copy_b = tmp_path / "coherent_full"
+    shutil.copytree(ROOT, copy_b, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+    res_b = copy.deepcopy(res_orig)
+    forged_rec = next(
+        r
+        for r in res_b["witness_records"]
+        if r["chamber_id"] == "KS_74_4_04_alt_15cone" and r["witness_index"] == 0
+    )
+    assert forged_rec["passes_2shell_weak_gs_small_w0"] is False
+    forged_rec["passes_2shell_weak_gs_small_w0"] = True
+    forged_rec["opposite_sign_2shell"] = True
+    forged_rec["same_sign_2shell"] = False
+    alt_recs = [r for r in res_b["witness_records"] if r["chamber_id"] == "KS_74_4_04_alt_15cone"]
+    res_b["chambers"]["KS_74_4_04_alt_15cone"].update(run_b6b.compute_chamber_pfv_counts(alt_recs))
+    res_b["summary_counts"] = run_b6b.compute_summary_counts(res_b["witness_records"], res_b["chambers"], 0, 0)
+    res_b_path = copy_b / "results" / "b6b_results.json"
+    res_b_path.write_text(json.dumps(res_b, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+    lean_b = run_b6b._strict_load(copy_b / "results" / "lean_status.json")
+    fig_b = run_b6b.inspect_figure_outputs(
+        copy_b / "figures" / "b6b_torsion_free_hkty_gv.png",
+        copy_b / "figures" / "b6b_torsion_free_hkty_gv.pdf",
+    )
+    handoff_b = run_b6b.build_expected_handoff(copy_b, res_b, lean_b, fig_b)
+    (copy_b / "wave25_b6b_handoff.json").write_text(json.dumps(handoff_b, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+    assert verify_committed_outputs(root=copy_b, custody_only=True)["exact_passes"] == 19
+    with pytest.raises(AssertionError, match="Recomputed witness_records mismatch"):
+        verify_committed_outputs(root=copy_b, custody_only=False)
