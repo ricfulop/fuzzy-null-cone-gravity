@@ -32,7 +32,7 @@ def remove_local_bytecode():
 
 def test_frozen_gate_and_file_hygiene():
     assert hashlib.sha256(GATE.read_bytes()).hexdigest() == (
-        "1045e127023f3096c732d9b4552e9c7a341b3630ceb72c92e558643b02f935f0"
+        "fac4c5fe554426b90d2f7338cc0090a4d18b3c72b832ab49210e6e41ecbba290"
     )
     banned = bytes([111, 114, 120])
     for path in GATE.parent.iterdir():
@@ -50,9 +50,9 @@ def test_frozen_gate_and_file_hygiene():
 def test_reachable_control_verdicts():
     assert build_handoff()["control_verdicts"] == {
         "yukawa_exclusion": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION",
-        "yukawa_boundary_overlap": "NO_EXCLUSION_FROM_THIS_RULE",
-        "weaker_coupling": "NO_EXCLUSION_FROM_THIS_RULE",
-        "outside_yukawa_window": "NO_EXCLUSION_FROM_THIS_RULE",
+        "yukawa_boundary_overlap": "UNRESOLVED_BOX_STRADDLE",
+        "weaker_coupling": "UNRESOLVED_BOX_STRADDLE",
+        "outside_yukawa_window": "UNRESOLVED_BOX_STRADDLE",
         "circle_screen": "PUBLISHED_LEADING_MODE_EXCLUSION_ONLY",
         "circle_boundary": "NO_EXCLUSION_FROM_THIS_RULE",
         "full_tower": "TEMPLATE_CHECK_REQUIRED",
@@ -71,7 +71,7 @@ def test_key_input_mutation_disables_control_exclusions():
         case = controls[control]
         assert classify(case, inputs).startswith("PUBLISHED_")
         mutated = {**inputs, key: value}
-        assert classify(case, mutated) == "NO_EXCLUSION_FROM_THIS_RULE"
+        assert classify(case, mutated) == "UNRESOLVED_BOX_STRADDLE"
 
 
 @pytest.mark.parametrize(
@@ -104,11 +104,14 @@ def test_json_reader_rejects_ambiguous_or_nonfinite_inputs(raw, tmp_path):
 @pytest.mark.parametrize(
     "range_json,alpha_json,expected",
     [
-        ("[50,100.0000000000000000001]", "[1,1]", "NO_EXCLUSION_FROM_THIS_RULE"),
-        ("[50,50]", "[0.999999999999999999999,1]", "NO_EXCLUSION_FROM_THIS_RULE"),
+        ("[50,100.0000000000000000001]", "[1,1]", "UNRESOLVED_BOX_STRADDLE"),
+        ("[50,50]", "[0.999999999999999999999,1]", "UNRESOLVED_BOX_STRADDLE"),
         ("[38.60000000000000000001,50]", "[1,1]", "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"),
-        ("[38.6,50]", "[1,1]", "NO_EXCLUSION_FROM_THIS_RULE"),
+        ("[38.6,50]", "[1,1]", "UNRESOLVED_BOX_STRADDLE"),
         ("[50,100]", "[1,1]", "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"),
+        ("[100,120]", "[1,1]", "UNRESOLVED_BOX_STRADDLE"),
+        ("[38.6,120]", "[0.99,2]", "UNRESOLVED_BOX_STRADDLE"),
+        ("[20,38.6]", "[1,1]", "NO_EXCLUSION_FROM_THIS_RULE"),
     ],
 )
 def test_cli_preserves_decimal_box_boundaries(range_json, alpha_json, expected, tmp_path):
@@ -127,7 +130,7 @@ def test_cli_preserves_decimal_box_boundaries(range_json, alpha_json, expected, 
 
 def test_published_numbers_and_independent_tail_sum():
     handoff = build_handoff()
-    assert handoff["schema_version"] == 3
+    assert handoff["schema_version"] == 4
     assert handoff["published_confidence_percent"] == 95
     assert handoff["single_yukawa"]["likelihood_convention"] == "abs_alpha"
     assert handoff["single_yukawa"]["construction"] == "gaussian_window_2sigma"

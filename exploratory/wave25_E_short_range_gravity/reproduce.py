@@ -75,15 +75,21 @@ def classify(row, inputs):
     if model == "flat_circle_full_tower":
         return "TEMPLATE_CHECK_REQUIRED"
     if model == "single_yukawa":
-        alpha_lower, _ = interval(row, "alpha")
-        if (
-            alpha_lower >= Decimal(str(inputs["single_yukawa_unit_coupling"]))
-            and Decimal(str(inputs["lee_single_yukawa_unit_coupling_min_range_um"])) < lower
-            and upper <= Decimal(str(inputs["single_yukawa_use_upper_um"]))
-        ):
+        alpha_lower, alpha_upper = interval(row, "alpha")
+        alpha_cut = Decimal(str(inputs["single_yukawa_unit_coupling"]))
+        min_range = Decimal(str(inputs["lee_single_yukawa_unit_coupling_min_range_um"]))
+        max_range = Decimal(str(inputs["single_yukawa_use_upper_um"]))
+        if alpha_lower >= alpha_cut and min_range < lower and upper <= max_range:
             return "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
-    elif inputs["lee_toroidal_min_range_um"] < lower <= upper < inputs["lee_closest_separation_um"]:
-        return "PUBLISHED_LEADING_MODE_EXCLUSION_ONLY"
+        if alpha_upper >= alpha_cut and min_range < upper and lower <= max_range:
+            return "UNRESOLVED_BOX_STRADDLE"
+    else:
+        min_range = inputs["lee_toroidal_min_range_um"]
+        max_range = inputs["lee_closest_separation_um"]
+        if min_range < lower and upper < max_range:
+            return "PUBLISHED_LEADING_MODE_EXCLUSION_ONLY"
+        if min_range < upper and lower < max_range:
+            return "UNRESOLVED_BOX_STRADDLE"
     return "NO_EXCLUSION_FROM_THIS_RULE"
 
 
@@ -129,7 +135,7 @@ def build_handoff():
             }
         )
     return {
-        "schema_version": 3,
+        "schema_version": 4,
         "design_gate_sha256": hashlib.sha256(GATE.read_bytes()).hexdigest(),
         "published_confidence_percent": gate["confidence_percent"],
         "published_sources": gate["sources"],

@@ -28,7 +28,10 @@ Provide the interval across all controlled model uncertainty. The screen uses st
 | One derived attractive mass-proportional term, with the stated coupling and range intervals | `PUBLISHED_SINGLE_YUKAWA_EXCLUSION` applies when the entire box is excluded by the rule. The candidate's matching calculation must justify a single-term response over the experiment. |
 | One dominant flat circle with pointlike colocated visible matter, supplied as its first-shell template | `PUBLISHED_LEADING_MODE_EXCLUSION_ONLY` flags a conflict in that template. Carry the full-tower result as open. |
 | Flat-circle full tower, warped or multi-scale geometry, nonuniversal coupling, unknown lab-frame spectrum or only a volume | `TEMPLATE_CHECK_REQUIRED`. The route needs a matched mass-and-overlap prediction and a corresponding experimental response. |
-| Matched template whose interval falls outside or straddles a rule | `NO_EXCLUSION_FROM_THIS_RULE`. The rest of the experimental exclusion curve and other measurements can still apply. |
+| Matched template whose interval intersects the exclusion region and extends outside it | `UNRESOLVED_BOX_STRADDLE`. Report the overlap without ruling out the whole box. |
+| Matched template whose interval is disjoint from this rule | `NO_EXCLUSION_FROM_THIS_RULE`. The rest of the experimental exclusion curve and other measurements can still apply. |
+
+The v4 handoff gives these two outcomes separate labels. This bounded-window rule cannot certify compatibility across the whole short-range gravity corridor. An aggregate requiring every in-scope corridor to be compatible therefore remains open when this is its only gravity rule.
 
 Link 3 builders can use this rule for any of the live construction routes once they can supply a response. Record the light spin-2 spectrum in the laboratory frame after the same stabilization used for C1, its wavefunctions sampled by visible matter, and any light scalar, vector, or screened forces. A point-contraction certificate, Kähler volume, PFV tadpole budget, chiral index, or ratio $m_{\mathrm{KK}}L_{\mathrm{AdS}}$ alone provides insufficient information in this screen.
 
