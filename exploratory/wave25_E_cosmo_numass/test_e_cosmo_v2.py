@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D108).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D109).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -916,6 +916,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M20", ["T24", "T31_partition", "T32", "T33", "points"]),
     ("M21", ["T23", "T24", "T31_partition", "T32", "T33", "points", "rows"]),
     ("M22", ["T17", "T23", "T28"]),
+    ("M23", ["T17", "T24"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -2490,6 +2491,161 @@ def test_M22_changes_only_the_four_joint_labels_their_interval_records_and_T23_I
     assert sorted(i for i in base["intervals"] if base["intervals"][i] != under["intervals"][i]) == ["I06", "I08"]
     assert sorted(i for i in base["joints"] if base["joints"][i] != under["joints"][i]) == M22_JOINT_FLIPS
     assert sorted(i for i in base["t23"]["outcomes"] if base["t23"]["outcomes"][i] != under["t23"]["outcomes"][i]) == ["I37"]
+
+
+# ---------------------------------------------------------------- M23, a straddle takes its in-box endpoint (D109)
+
+# calcite #9921 sets the scope: proceed to M23 alone under the gate-order ruling of #9789, and keep its in-box endpoint disposition
+# distinct from the boundary-clipping control M33. The gate's M23 line reads "a straddling interval takes the disposition of its
+# in-box endpoint (implicit clipping)". The switch _STRADDLE_INBOX is on for the M23 run only. A straddle (step (ii) of
+# classify_interval, UNRESOLVED_INTERVAL in the base run) with exactly one endpoint in the box returns the point label of that
+# endpoint, unclipped: sum_lo when the top edge is the one crossed, sum_hi when the floor is. A straddle with no endpoint in the
+# box (I43, which crosses both edges) stays UNRESOLVED_INTERVAL. Seven straddles move: I05, I11, I12, I14 and I19 to
+# SURVIVES_OSC_LCDM, and I21 and I27 to MARGINAL_OSC. The gate's M23 line names I05, I11, I12 and I14 as changed at freeze and
+# omits I19, I21 and I27, which the mutant also moves. M33 agrees with M23 on I11, I12 and I19 and differs on I05, I14, I21 and I27, which M33 leaves
+# UNRESOLVED_INTERVAL. The kill set is T17 (I05, I11, I12, I14) and T24 (the seven straddles). M23 adds no check, and
+# T31_partition and T31_handoff measure nothing new.
+M23_FLIPS = ["I05", "I11", "I12", "I14", "I19", "I21", "I27"]
+M23_IN_BOX = {"I05": "sum_lo", "I11": "sum_lo", "I12": "sum_hi", "I14": "sum_hi", "I19": "sum_hi", "I21": "sum_hi",
+              "I27": "sum_hi"}
+M23_KILLS = ["T17", "T24"]
+
+
+def _m23_on():
+    return rp._STRADDLE_INBOX.set(True)
+
+
+def _m23_off(token):
+    rp._STRADDLE_INBOX.reset(token)
+
+
+def test_M23_the_switch_is_off_outside_a_run_and_on_only_inside_one_and_leaves_the_point_rule_alone(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    fx = next(f for f in gate29["interval_fixtures"] if f["id"] == "I05")
+    assert rp._STRADDLE_INBOX.get() is False
+    assert rp.interval_outcome(fx, th) == ("UNRESOLVED_INTERVAL", None)           # the straddle, outside a run
+    token = _m23_on()
+    try:
+        assert rp.interval_outcome(fx, th) == ("SURVIVES_OSC_LCDM", None)         # the in-box endpoint, inside a run
+        assert rp.label(F(6, 100), "NO", F(2, 100), th) == "FAIL_OSC"             # the point rule keeps its box check
+        assert rp._JOINT_HULL_OFF.get() is False                                  # M23 does not switch M22 on
+    finally:
+        _m23_off(token)
+    assert rp._STRADDLE_INBOX.get() is False
+
+
+def test_M23_takes_the_label_of_the_one_in_box_endpoint_of_each_straddle(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    fixtures = {f["id"]: f for f in gate29["interval_fixtures"]}
+    token = _m23_on()
+    try:
+        for fid, end in M23_IN_BOX.items():
+            fx = fixtures[fid]
+            lightest = None if fx["lightest_eV"] is None else rp.dec_fraction(fx["lightest_eV"])
+            expected = rp.label(rp.dec_fraction(fx[end + "_eV"]), rp.dispatch_ordering(fx["ordering"]), lightest, th,
+                                rp.dispatch_cosmology(fx["cosmology"]))
+            assert rp.interval_outcome(fx, th) == (expected, None), fid
+    finally:
+        _m23_off(token)
+
+
+def test_M23_leaves_the_straddle_with_no_in_box_endpoint_and_the_step_iii_intervals_unchanged(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    fixtures = {f["id"]: f for f in gate29["interval_fixtures"]}
+    token = _m23_on()
+    try:
+        assert rp.interval_outcome(fixtures["I43"], th) == ("UNRESOLVED_INTERVAL", None)   # crosses both edges: no in-box endpoint
+        assert rp.interval_outcome(fixtures["I24"], th) == ("UNRESOLVED_INTERVAL", None)   # step (iii): the endpoints differ
+        assert rp.interval_outcome(fixtures["I30"], th) == ("UNRESOLVED_INTERVAL", None)   # step (iii)
+        assert rp.interval_outcome(fixtures["I02"], th) == ("UNRESOLVED_INTERVAL", None)   # step (iii)
+        assert rp.interval_outcome(fixtures["I01"], th) == ("FAIL_OSC", None)              # step (i), not a straddle
+    finally:
+        _m23_off(token)
+
+
+def test_M23_changes_exactly_the_seven_straddle_labels_and_no_point_joint_or_other_interval(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m23_on()
+    try:
+        m23 = _all_outcomes(gate29, th)
+    finally:
+        _m23_off(token)
+    assert sorted(i for i in base if base[i] != m23[i]) == M23_FLIPS
+    assert {base[i] for i in M23_FLIPS} == {"UNRESOLVED_INTERVAL"}
+    assert {i: m23[i] for i in M23_FLIPS} == {
+        "I05": "SURVIVES_OSC_LCDM", "I11": "SURVIVES_OSC_LCDM", "I12": "SURVIVES_OSC_LCDM", "I14": "SURVIVES_OSC_LCDM",
+        "I19": "SURVIVES_OSC_LCDM", "I21": "MARGINAL_OSC", "I27": "MARGINAL_OSC"}
+
+
+def test_M23_is_not_the_M33_clip_and_the_clip_control_leaves_I05_I14_I21_and_I27_unchanged(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    fixtures = {f["id"]: f for f in gate29["interval_fixtures"]}
+    token = _m23_on()
+    try:
+        m23 = {i: rp.interval_outcome(fixtures[i], th)[0] for i in M23_FLIPS}
+    finally:
+        _m23_off(token)
+    clip = {i: rp.clipped_interval_outcome(fixtures[i], th)[0] for i in M23_FLIPS}
+    assert clip == {"I05": "UNRESOLVED_INTERVAL", "I11": "SURVIVES_OSC_LCDM", "I12": "SURVIVES_OSC_LCDM",
+                    "I14": "UNRESOLVED_INTERVAL", "I19": "SURVIVES_OSC_LCDM", "I21": "UNRESOLVED_INTERVAL",
+                    "I27": "UNRESOLVED_INTERVAL"}                                                  # M33, D80
+    assert sorted(i for i in M23_FLIPS if m23[i] != clip[i]) == ["I05", "I14", "I21", "I27"]
+    assert all(m23[i] == clip[i] for i in ("I11", "I12", "I19"))
+
+
+def test_M23_fails_T17_and_T24_only_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M23")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M23_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M23_KILLS:
+            assert fails[name] == [], name
+    assert sorted(line.split(":", 1)[0] for line in fails["T17"]) == ["I05", "I11", "I12", "I14"]
+    assert sorted(line.split(":", 1)[0] for line in fails["T24"]) == M23_FLIPS
+    assert rp._STRADDLE_INBOX.get() is False      # run_checks resets the switch
+
+
+def test_M23_and_M22_are_independent_their_flips_are_the_union_with_both_switches_on(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token23 = _m23_on()
+    try:
+        m23 = _all_outcomes(gate29, th)
+    finally:
+        _m23_off(token23)
+    token22 = rp._JOINT_HULL_OFF.set(True)
+    try:
+        m22 = _all_outcomes(gate29, th)
+        token23 = _m23_on()
+        try:
+            both = _all_outcomes(gate29, th)
+        finally:
+            _m23_off(token23)
+    finally:
+        rp._JOINT_HULL_OFF.reset(token22)
+    assert sorted(i for i in base if base[i] != both[i]) == sorted(M23_FLIPS + M22_JOINT_FLIPS)
+    assert all(both[i] == m23[i] for i in M23_FLIPS)     # the straddles move as under M23 alone
+    assert all(both[i] == m22[i] for i in M22_JOINT_FLIPS)   # the joints move as under M22 alone
+
+
+def test_M23_changes_only_the_interval_record_of_I05_I11_I12_I14_and_the_straddle_record_of_the_seven(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M23")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == ["intervals", "subregions"]
+    assert sorted(i for i in base["intervals"] if base["intervals"][i] != under["intervals"][i]) == ["I05", "I11", "I12", "I14"]
+    moved = [i for i in base["subregions"]["straddles"]
+             if base["subregions"]["straddles"][i] != under["subregions"]["straddles"][i]]
+    assert sorted(moved) == M23_FLIPS
 
 
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)

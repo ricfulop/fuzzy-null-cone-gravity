@@ -1746,3 +1746,42 @@ calcite's review of M22.
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (289 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, forty-eighth commit (E-cosmo D109)
+
+Calcite's review of M22 passed on 42362007 (#9921), with the instruction to proceed to M23 alone under the gate-order ruling of
+#9789 and to keep its in-box endpoint disposition distinct from M33's boundary-clipping control. This commit records M23 under
+that ruling and nothing else.
+
+- **Mutant.** M23 (straddle_inbox) changes step (ii) of classify_interval. A straddling interval (sum_lo below the floor, or
+  sum_hi above the top edge) with exactly one endpoint in the box takes the point label of that endpoint, unclipped: sum_lo
+  when the top edge is crossed, sum_hi when the floor is. The switch _STRADDLE_INBOX is on only inside an M23 run.
+- **Scope.** Steps (i) and (iii), the point rule, the joints, and the M17 and M22 switches are unchanged. A straddle with no
+  in-box endpoint (I43, which crosses both edges) stays UNRESOLVED_INTERVAL. M33 is not used: it clips the straddle to its box
+  edge, and the suite pins the difference.
+- **Kill roster.** KILLED_BY["M23"] is T17 and T24. KILL_CHECKS is unchanged, and M23 adds no check.
+- **Measured set.** Seven straddles move, all from UNRESOLVED_INTERVAL: I05, I11, I12, I14 and I19 to SURVIVES_OSC_LCDM, and I21
+  and I27 to MARGINAL_OSC. I24 and I30 (inside the box, step (iii)) and I43 keep UNRESOLVED_INTERVAL. T17 fails I05, I11, I12
+  and I14; T24 fails all seven. T31_partition and T31_handoff measure nothing new (zero lines each).
+- **Record.** The run-level record moves at intervals I05, I11, I12 and I14 and at subregions/straddles for the seven. No other
+  block changes, and the base run still has T34_gap_claim as its only FAIL.
+- **Scope questions for calcite.** (1) The gate's M23 line names I05, I11, I12 and I14 as changed at freeze; the mutant as
+  written also moves I19, I21 and I27, and the kill set follows the measured flips. (2) I43 has no in-box endpoint, and the
+  gate's line does not say what it takes, so it stays UNRESOLVED_INTERVAL. (3) The gate calls the rule "implicit clipping"; the
+  implementation takes the unclipped in-box endpoint label, which is my reading of #9921. Please confirm it.
+- **Unchanged.** design_gate_v2_9.json (sha256 b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730);
+  design_gate_v2_8.json; the handoff block (six v2.8 and nine v2.9 records); and every other mutant's record.
+
+Results sha256 7b86618dac8792647c7b500a1b11784f3b99ae028e4da7f2662237224ff77e34 (was d3ba43d8d0672353aafd9f0135028c2106770d4183c183b2af4013547e584ce9).
+The suite's fresh-build test reproduces the file byte for byte.
+
+Tests. 298 passed under -W error with 0 skipped, against 289 at D108: eight M23 tests (the switch and the point rule, the in-box
+endpoint labels, the intervals with no in-box endpoint and the step (iii) intervals, the seven flips, the difference from M33,
+the kill set and gate, the independence from M22, and the record) and one parametrized kill-table case.
+
+Still open in this slice: M24 to M29, M31, M32, M34 to M37, M40 and M41, and the gate-owner scope rulings for them. M24 waits
+for calcite's review of M23.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (298 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
+python3 -I -B reproduce_v2.py.

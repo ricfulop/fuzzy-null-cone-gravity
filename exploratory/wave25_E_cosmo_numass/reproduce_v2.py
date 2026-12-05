@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D108).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D109).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -55,7 +55,7 @@ Scope so far:
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
     bracket, and no bracket or long decimal appears in the handoff. It kills M5, the one mutant it measures.
 
-Outside this work (later slices): mutants M23 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M22, M30, M33, M38, M39 and M42 are registered).
+Outside this work (later slices): mutants M24 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M23, M30, M33, M38, M39 and M42 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -163,6 +163,10 @@ _POINT_RULE2_RAISE = contextvars.ContextVar("e_cosmo_point_rule2_raise", default
 # unequal-bounds joint that passes the input checks, the lower-end 3x guard and the equal-bound delegation returns
 # UNRESOLVED_INTERVAL. False outside a run; run_checks sets it for the M22 run only.
 _JOINT_HULL_OFF = contextvars.ContextVar("e_cosmo_joint_hull_off", default=False)
+# D109: the M23 switch of the run in progress (calcite #9921, the gate-order ruling of #9789): a straddling interval takes the
+# label of its one in-box endpoint, unclipped, where M33 clips it to the box edge. False outside a run; run_checks sets it for
+# the M23 run only.
+_STRADDLE_INBOX = contextvars.ContextVar("e_cosmo_straddle_inbox", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -264,6 +268,8 @@ MUTANTS = {
     "M22": ("joint_hull", "both hull exits of classify_joint removed: the sum_hi and sum_lo box checks never return FAIL_OSC, "
                           "so an unequal-bounds joint returns UNRESOLVED_INTERVAL after the input checks, the 3x guard and the "
                           "equal-bound delegation, which are kept"),
+    "M23": ("straddle_inbox", "a straddling interval takes the label of its one in-box endpoint, unclipped; a straddle with no "
+                              "in-box endpoint stays UNRESOLVED_INTERVAL"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -296,7 +302,11 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              # M21 (D107): measured under the mutant (#9098 asked for the full set after D106); T23, T24 and T31_partition read the moved points.
              "M21": ["T23", "T24", "T31_partition", "T32", "T33", "points", "rows"],
              # M22 (D108): measured under the mutant (calcite #9789 on e31f9cee); not a gate name. Its four joint flips are I06, I08, I37 and I42.
-             "M22": ["T17", "T23", "T28"]}
+             "M22": ["T17", "T23", "T28"],
+             # M23 (D109): measured under the mutant (calcite #9921, the gate-order ruling of #9789); not a gate name. Its straddle
+             # flips are I05, I11, I12, I14, I19, I21 and I27; the gate's M23 line names I05, I11, I12 and I14 as changed at freeze, and
+             # the kill set follows the measured flips.
+             "M23": ["T17", "T24"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -307,7 +317,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # alone, the one mutant it measures, and no other set changes. M20 (D106) adds no check: the roster is unchanged, and the
 # binary64 switch is off outside an M20 run, so no other kill set changes. M21 (D107) adds no check either: the roster is
 # unchanged, and the point rule 2 switch is off outside an M21 run. M22 (D108) adds no check either: T17, T23 and T28 already read
-# the joints it moves, and the hull switch is off outside an M22 run.
+# the joints it moves, and the hull switch is off outside an M22 run. M23 (D109) adds no check either: T17 and T24 already read
+# the straddles it moves, and the straddle switch is off outside an M23 run.
 KILL_CHECKS = ("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -1056,7 +1067,9 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
     < sum_hi. (iii) Otherwise the point label at sum_lo when it equals the point label at sum_hi, and UNRESOLVED_INTERVAL
     when they differ. Step (iii) is sound because, inside the box for fixed ordering, cosmology and lightest mass, the
     point labels are monotone in sum. compare_ends=False is the control mutant of T17: step (iii) returns the label at
-    sum_lo without comparing the two endpoints. contact is passed to each point label (M15 is contact="v21", D75)."""
+    sum_lo without comparing the two endpoints. contact is passed to each point label (M15 is contact="v21", D75). _STRADDLE_INBOX (M23, D109) makes a straddle take the
+    label of its one in-box endpoint, unclipped, for the M23 run only; a straddle with no in-box endpoint stays
+    UNRESOLVED_INTERVAL. M33's clip to the box edge is a different control and is not used here."""
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
     one_of("contact", contact, CONTACTS)
@@ -1082,6 +1095,11 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
     if top is not None and box_sign(sum_lo, top) > 0:
         return "FAIL_OSC"
     if box_sign(sum_lo, floor) < 0 or (top is not None and box_sign(sum_hi, top) > 0):
+        if _STRADDLE_INBOX.get():   # M23 (D109): the straddle takes the label of its one in-box endpoint, unclipped
+            lo_in = box_sign(sum_lo, floor) >= 0 and (top is None or box_sign(sum_lo, top) <= 0)
+            hi_in = box_sign(sum_hi, floor) >= 0 and (top is None or box_sign(sum_hi, top) <= 0)
+            if lo_in != hi_in:   # exactly one endpoint is in the box; with neither, the straddle stays UNRESOLVED_INTERVAL
+                return label(sum_lo if lo_in else sum_hi, ordering, lightest, th, cosmology, contact=contact)
         return "UNRESOLVED_INTERVAL"
     # Now sum_lo >= S_min(x), and S_min(x) >= 3 x lightest (each square root in it is at least x), so label's own
     # 3x guard cannot raise at either endpoint.
@@ -2155,9 +2173,11 @@ def run_checks(gate28, gate29, mutant=None):
     box64_token = _BINARY64_COMPARE.set(kind == "binary64_box")   # M20 (D106): the box and floor comparisons read binary64, M20 only
     rule2_token = _POINT_RULE2_RAISE.set(kind == "point_raise")   # M21 (D107): point rule 2 raises, M21 run only
     hull_token = _JOINT_HULL_OFF.set(kind == "joint_hull")   # M22 (D108): both joint hull exits are off, M22 run only
+    straddle_token = _STRADDLE_INBOX.set(kind == "straddle_inbox")   # M23 (D109): a straddle takes its in-box endpoint, M23 run only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _STRADDLE_INBOX.reset(straddle_token)
         _JOINT_HULL_OFF.reset(hull_token)
         _POINT_RULE2_RAISE.reset(rule2_token)
         _BINARY64_COMPARE.reset(box64_token)
@@ -2274,6 +2294,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M21 (D107): label reads the point rule 2 switch, which run_checks sets
         elif kind == "joint_hull":
             pass                                # M22 (D108): classify_joint reads the hull switch, which run_checks sets
+        elif kind == "straddle_inbox":
+            pass                                # M23 (D109): classify_interval reads the straddle switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2365,7 +2387,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D108",
+        "decision": "D109",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2393,7 +2415,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M23-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M24-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M30, M33, M38, M39 and M42 are "
                             "registered)"],
     }
 
