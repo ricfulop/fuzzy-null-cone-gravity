@@ -79,6 +79,15 @@ Consequence: the finite-l correction A(x) = -sum_{j>=2} mu_j x^j satisfies A(x) 
 
 What remains is a uniform bound on |L_l(x) - C_inf((2l+1) sqrt x)| and on |B_l(x)| for l > 200, with explicit constants: Hilb-type, Bernstein |P_l(cos t)| <= sqrt(2/(pi nu sin t)), and a Mehler-Dirichlet difference kernel. Until that bound exists, G1 at c1 = 28.01 is graded CERTIFIED-FINITE and not CERTIFIED.
 
+Finite-l budget (NUMERICAL, `g1_finite_l_probe.py`, `g1_finite_l_probe_28.01.json`; D16).
+- Method: float64 Gauss-Legendre with l + 64 nodes; checked against the exact rational polynomials at l = 202, where it agrees to 1e-15.
+- Scan: at c1 = 28.01, b in [280, 330] with step 0.01, both kernels are positive for every l in {202, 300, 500, 1000, 2000}. Also nu^2 (Lambda - C_inf) >= 3.38 > 0, so the O(nu^-4) term dominates for those l.
+- C4: fits at l = 1000-8000 reproduce @vertex's C4 = |mu_4| b^4/16 to <= 2e-4.
+- C2: changes sign (F-R2-01, accepted). Its size is |C2| <= 4.4e-4 at b in {289.75, 308.6165, 327.47}.
+- Consequence: the worst-case overshoot C2^2/(4 C4) is <= 1.9e-15, against C_inf >= 1.79e-9, a margin of at least 9.3e5.
+
+This sizes what a rigorous R_tail bound must absorb. It is not a certificate.
+
 ## G2: SM positive control (PASS-CONDITIONAL-ON-R_TAIL)
 
 Inputs are consumed verbatim and sha-pinned in `inputs/` (D14):
@@ -129,6 +138,7 @@ No PASS credit: the HMRV fig. 5 boundary is uncertified SDPB output.
 | HMRV01 | CRITICAL (source) | HMRV delta = 0.0033 does not give a positive ell-to-infinity limit (independently by @argon and here) |
 | D10 | CRITICAL (own, retracted) | f87b5c8 aliased-grid numerical claim; replaced by the rigorous certificate 7dd6061 |
 | F-T3-01 | MAJOR (own, fixed) | Original G3 beta row in the wrong mass units (@vertex); then the D12 baseline factor of 2 |
+| F-R2-01 | MAJOR (own, accepted D16) | f87b5c8 "finite-l corrections positive" is not universal: C2 changes sign (@vertex 5570d97); at c1 = 28.01 the numerical overshoot bound is 1.9e-15 against C_inf >= 1.79e-9 |
 | D11 | MINOR (own, fixed) | sympy nsimplify produced a spurious irrational coefficient at c1 = 28.1 |
 | D15 | MINOR (own, fixed before commit) | Handoff grade compared c1 as strings |
 | G0 comment | MINOR | Mellin-order comment inverted (@swift-pyrite) |
