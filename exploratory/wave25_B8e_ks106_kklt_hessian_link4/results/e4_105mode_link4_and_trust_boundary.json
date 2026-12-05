@@ -1,0 +1,92 @@
+{
+  "e4_summary": {
+    "all_trust_boundary_and_bhsr_controls_passed": true,
+    "gate_5_credit": "OPEN",
+    "physical_verdict": "OBSTRUCTED_WORLDSHEET_OR_PFAFFIAN_CONTROL"
+  },
+  "nonuniform_pfaffian_105mode_bhsr_benchmarks": {
+    "KS_106_4_17_R19_canonical": {
+      "classification": "NON_UNIFORM_PFAFFIAN_BENCHMARK_NOT_PHYSICAL_VACUUM",
+      "exact_rational_bhsr_status_counts": {
+        "WITHIN_SCREEN": 105
+      },
+      "f_eig_max_GeV": 271262954159491.53,
+      "f_eig_min_GeV": 3347494659824.318,
+      "m_ax_max_eV": 1.7425086729545305e+20,
+      "m_ax_min_eV": 9256960815054548.0,
+      "n_modes_screened": 105
+    },
+    "KS_106_4_17_R30_canonical": {
+      "classification": "NON_UNIFORM_PFAFFIAN_BENCHMARK_NOT_PHYSICAL_VACUUM",
+      "exact_rational_bhsr_status_counts": {
+        "WITHIN_SCREEN": 105
+      },
+      "f_eig_max_GeV": 131127738940034.88,
+      "f_eig_min_GeV": 921252625178.8579,
+      "m_ax_max_eV": 1.431370413242803e+20,
+      "m_ax_min_eV": 1251176016740066.5,
+      "n_modes_screened": 105
+    }
+  },
+  "physical_candidate_link4_gate_reduction": {
+    "classification": "PHYSICAL_VERDICT_FAIL_CLOSED",
+    "fabricated_proxy_spectrum_used": false,
+    "open_scope_not_closed_by_this_obstruction": [
+      "Sub-stretched worldsheet-controlled regime (c_min < 1) with explicit non-perturbative 19 K3-E3 Pfaffian prefactors A_e(z, Phi) and full worldsheet instanton resummation on KS_106_4_17 P2/dP0 rows R19/R30.",
+      "Explicit open-string stabilization of the 4 smooth disjoint K3 D7-pair positions (218 real scalars) clearing the 4D Schur-complement SUSY mass gate alongside alpha'/GV certification from B8c.",
+      "Same-sign Re(tau)!=0 racetracks on KS_106_4_17 (or KS_114_4_05 R20 L=60) and non-ambient Noether-Lefschetz / Whitney flux completions on KS_74_4_28 R69 w[2] (owned by B9)."
+    ],
+    "physics_gates": {
+      "b8c_alpha_prime_and_gv_control_certified": false,
+      "b8e_controlled_worldsheet_and_pfaffian_vacuum_available": false,
+      "coupled_218x218_d7_position_schur_certified": false,
+      "e1_b8d_intake_and_farkas_nogo_verified": true,
+      "e2_bbhl_metric_and_pareto_frontier_verified": true,
+      "forward_105mod_diw_converged_and_x_gt_2": false,
+      "hessian_210x210_fd_verified_pos_def": false,
+      "link4_all_105_modes_and_corridors_survives_day0": false,
+      "link4_any_mode_or_corridor_excluded": false,
+      "physical_19_k3_e3_pfaffians_and_local_S_ds_uplift_verified": false
+    },
+    "production_acyclic_manifest_verdict_matches": true,
+    "upstream_evidence_sha256": {
+      "b8c_c3_bbhl_control": "c60e402902717053c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d9f0",
+      "b8d_chambers_for_b8b": "e0a8eee8d0da769b3d4f4d176179547e9fab5cdaabf68833b3019b07e5906242",
+      "e1_b8d_intake_and_farkas_nogo": "8476f6beb6f17a89b03e5b80612e0f9f656ce3f5a73b5199dd57b069d73af967",
+      "e2_worldsheet_vs_pfaffian_frontier": "21d4dbb0c85c52c9fbc325f07567775592fdf3db46c5896d91cddc378b394c3c",
+      "e3_210x210_hessian_and_218x218_schur": "2622b8053df55a0cf4f42e8a90b66e72f5c2baa23017cb7a57444fb871e6915e"
+    },
+    "verdict_output": {
+      "gate_5_credit": "OPEN",
+      "link3_full_pass_claimed": false,
+      "link4_day0_pass_claimed": false,
+      "reason": "No KS_106_4_17 105-modulus vacuum satisfies simultaneous stretched worldsheet control, bounded physical Pfaffian hierarchy, and B8c alpha'/GV control (while 86-source truncation is obstructed for all Pfaffians by exact CY3 Farkas-to-F-term duals).",
+      "verdict": "OBSTRUCTED_WORLDSHEET_OR_PFAFFIAN_CONTROL"
+    }
+  },
+  "schema": "wave25_B8e_task_e4_v1",
+  "synthetic_pipeline_verification_controls": {
+    "classification": "SYNTHETIC_PIPELINE_VERIFICATION_NOT_PHYSICAL_VACUUM",
+    "control_only": true,
+    "exact_rational_bhsr_edges": {
+      "binary64_collapses_both_boundary_pairs": true,
+      "exclusion_above_2fCD_by_1e_20": "EXCLUDED_95",
+      "exclusion_below_2fCD_by_1e_20": "OPEN",
+      "quench_above_Q_by_1e_20": "OPEN",
+      "quench_below_Q_by_1e_20": "WITHIN_SCREEN",
+      "quench_below_Q_by_3e_31": "WITHIN_SCREEN"
+    },
+    "ks106_104mod_header_spoof_rejected": true,
+    "ks106_104of105_row_incomplete_ledger_held_open": true,
+    "ks106_105mod_synthetic_single_mode_exclusion_veto": "BULK_105MOD_KKLT_CERTIFIED_LINK4_EXCLUDED",
+    "ks106_105mod_synthetic_survives_verdict": "FULL_C1_C2_LINK4_SURVIVES_DAY0",
+    "production_trust_boundary_controls": {
+      "production_accepts_physical_fail_closed_manifest": true,
+      "production_rejects_spoofed_b8c_gate": true,
+      "production_rejects_spoofed_worldsheet_gate": true,
+      "production_rejects_synthetic_105mod_bundle": true
+    },
+    "production_verdict_claimed": false
+  },
+  "task_id": "E4"
+}
