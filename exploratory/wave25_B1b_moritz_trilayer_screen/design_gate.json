@@ -1,0 +1,132 @@
+{
+  "schema_version": "wave25-b1b-gate-v1",
+  "track": "wave25_B1b_moritz_trilayer_screen",
+  "lane": "B1b",
+  "owner": "prism",
+  "core_link": "Link 3 (C1-first moduli stabilization, Route b: Torsion-free det=1 Moritz trilayer & Hirzebruch F0 X-side point-contraction and CERTIFIED_H3_MINUS orientifold certification)",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantine_ancestor_forbidden": "c3c4dca",
+  "disjoint_from": [
+    "Wave 24 active tracks (24I/X24I, X24K, X24M, 24N)",
+    "Wave 25 Lane B1 (066377e: frozen 164-row small-h21 catalog ending at (58,4)_13 with 2 index-2 det=2 trilayers)",
+    "Wave 25 Lane B2 (pulsar: mirror-side Q<=L PFV flux enumeration and chiral quiver anomalies)",
+    "Wave 25 Lane B3 (torus: full KS Parquet census and replay harness)",
+    "Wave 25 Lane B4 (swift-vertex: MMNS orome/aule/manwe other Kahler chambers)",
+    "Wave 25 Lane B5 (swift-cipher: GL(4,Z) h11_->0 exchange involutions on ks_h60_4 and ks_h61_4)"
+  ],
+  "regression_controls": {
+    "orome_AdS": {
+      "source_key": "mmns",
+      "h11": 93,
+      "h21": 5,
+      "p2_triangles": 312,
+      "p2_strict_ready": 312,
+      "sum_chi_O7": 166,
+      "N_O3": 34,
+      "h21_plus": 0,
+      "L_budget": "50"
+    },
+    "aule_AdS": {
+      "source_key": "mmns",
+      "h11": 93,
+      "h21": 5,
+      "p2_triangles": 300,
+      "p2_strict_ready": 300,
+      "sum_chi_O7": 160,
+      "N_O3": 40,
+      "h21_plus": 0,
+      "L_budget": "50"
+    },
+    "KS_75_3_08": {
+      "source_key": "b1_trilayer_control",
+      "b2_vertex_hash_id": "ks_h75_3_10e89deb4185",
+      "h11": 75,
+      "h21": 3,
+      "mirror_lattice_index": 2,
+      "h21_plus": 0,
+      "L_budget": "40",
+      "certified_h3_minus_orientifolds": 2
+    },
+    "KS_59_3_02": {
+      "source_key": "b1_trilayer_control",
+      "b2_vertex_hash_id": "ks_h59_3_167d46278021",
+      "h11": 59,
+      "h21": 3,
+      "mirror_lattice_index": 2,
+      "h21_plus": 0,
+      "L_budget": "32",
+      "certified_h3_minus_orientifolds": 2
+    }
+  },
+  "trilayer_target_slice": {
+    "anchor_torsion_free_seed": {
+      "b2_vertex_hash_id": "ks_h58_4_d1056aa39c59",
+      "h11": 58,
+      "h21": 4,
+      "L_target": "32",
+      "dual_vertices_M": [
+        [1, 0, 0, 0],
+        [0, 1, 0, 0],
+        [0, 0, 1, 0],
+        [1, 1, 1, 2],
+        [-3, -1, -1, -2],
+        [-2, 0, -1, 0],
+        [-2, -1, 0, 0],
+        [1, 1, 1, 1]
+      ]
+    },
+    "hodge_list_url": "https://hep.itp.tuwien.ac.at/~kreuzer/pub/misc/alltoric.spec.gz",
+    "hodge_list_sha256": "5101f5a8f98b664c70424b2aaf9846c15121207bea4d57e389adf98984fd0038",
+    "cgi_url_template": "https://quark.itp.tuwien.ac.at/cgi-bin/cy/cydata.cgi?h11={h11}&h12={h21}&L={limit}",
+    "target_hodge_windows": [
+      {"h21": 4, "h11_min": 58, "h11_max": 80, "max_per_pair": 40},
+      {"h21": 3, "h11_min": 59, "h11_max": 80, "max_per_pair": 40}
+    ],
+    "require_favorable_X": true,
+    "require_favorable_mirror": true,
+    "require_facet_interior_M_ge_1": true,
+    "require_moritz_trilayer_axis": true,
+    "require_torsion_free_mirror_det_eq_1": true,
+    "surface_families_screened": ["P2", "dP1", "F0"],
+    "max_trilayer_candidates_g2": 30,
+    "max_b2_handoff_candidates": 15,
+    "cache_dir": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-B1b-ks-cache"
+  },
+  "gates": {
+    "G0_lean_trilayer_f0": {
+      "description": "Pure-Init Lean 4.36.0 formalization of F0 Mukai-FI, Moritz Eq. 4.65 cancellation, torsion-free vs index-2 parity splitting, and 5-class verdict soundness compiles with 0 warnings, 0 gaps, permitted axioms only, and >= 6 live mutations rejected.",
+      "min_theorems": 20,
+      "min_mutations_rejected": 6
+    },
+    "G1_controls": {
+      "description": "All 4 exact regression controls (orome_AdS, aule_AdS, KS_75_3_08, KS_59_3_02) reproduce Hodge, P2 strict-ready, Lefschetz h21_plus=0, and exact L_budget with zero errors."
+    },
+    "G2_torsion_free_contraction": {
+      "description": "At least 1 favorable torsion-free (det=1) Moritz trilayer passes certified strictly-convex FRST and exact ambient-nef point-contraction for P2 (dP0), dP1, or Hirzebruch F0 with zero engine errors."
+    },
+    "G3_torsion_free_h21_zero_fi": {
+      "description": "At least 1 G2-certified torsion-free Moritz trilayer admits a smooth O5-free O7-disjoint h11_-=0 single-parity orientifold with exact Lefschetz h21_plus=0 (CERTIFIED_H3_MINUS), Moritz Eq. 4.65 LHS==RHS, and Lean-certified Mukai-FI pass (tracking O-plane-disjoint hits separately)."
+    },
+    "G4_b2_dual_id_handoff": {
+      "description": "All G3 torsion-free CERTIFIED_H3_MINUS survivors export exact mirror (kappa_tilde, c2_tilde, Mori) with unimodular mirror_lattice_index=1, dual B1b/B2 vertex-hash IDs, 18 locked B2 schema v2 fields, short_range_gravity_intake unmatched, and canonical Link 4 OPEN slots."
+    }
+  },
+  "verdict_classes": [
+    "B1B-TORSION-FREE-PASS",
+    "B1B-G2-ONLY-HOLD",
+    "B1B-SEARCH-EXHAUSTED",
+    "B1B-OPEN",
+    "B1B-FAIL"
+  ],
+  "compute_budget": {
+    "backend": "local",
+    "explicit_local_flag_required": true,
+    "remote_spend_usd_cap": 0.0,
+    "max_threads": 2,
+    "min_cpu_idle_pct": 15.0,
+    "min_memory_free_pct": 25.0,
+    "max_concurrent_swarm_runs": 2,
+    "max_wall_seconds": 900
+  },
+  "mirror_slug": "wave25-B1b-moritz-trilayer-screen-2026-12-04"
+}
