@@ -4,6 +4,7 @@ import random
 import sys
 
 import mpmath as mp
+import pytest
 
 import beta3_mp as B3
 import contact_basis as CB
@@ -65,7 +66,52 @@ def test_photon_pole_pins_graviton_record(tmp_path, monkeypatch):
     (tmp_path / "results").mkdir()
     (tmp_path / "results" / name).write_bytes(raw.replace(b"0.99999999999999999979981", b"0.99999999999999999979982"))
     monkeypatch.setattr(PP, "HERE", str(tmp_path))
-    assert PP.graviton_reference(name)[0] != sha
+    with pytest.raises(ValueError, match="sha256"):
+        PP.graviton_reference(name)
+
+
+def test_photon_pole_binds_graviton_rows(tmp_path, monkeypatch):
+    """@pumice #3151: scaling the rows by 2 and 1/2 (product kept) or adding a duplicate row is refused, both by the
+    independent sha256 pin and, with a matching pin supplied, by the one-row-per-helicity check."""
+    import hashlib
+    name = "a3b_g0b_beta_graviton_pole.json"
+    with open(os.path.join(HERE, "results", name), "rb") as f:
+        raw = f.read()
+    assert hashlib.sha256(raw).hexdigest() == PP.PINNED_GRAVITON_SHA256[name]
+    d = strict_json.loads(raw.decode("utf-8"))
+    scaled = strict_json.loads(raw.decode("utf-8"))
+    for r, k in zip(scaled["rows"], ("2", "0.5")):
+        r["c_real"] = mp.nstr(mp.mpf(r["c_real"]) * mp.mpf(k), 25)
+    dup = strict_json.loads(raw.decode("utf-8"))
+    bad_row = dict(d["rows"][0], c_real="-1.0")
+    dup["rows"] = [bad_row] + dup["rows"]
+    relabel = strict_json.loads(raw.decode("utf-8"))
+    relabel["rows"][0]["config_all_out"] = [1, -2, 1, 2]
+    (tmp_path / "results").mkdir()
+    monkeypatch.setattr(PP, "HERE", str(tmp_path))
+    mp.mp.dps = 30
+    for rec, needle in ((scaled, None), (dup, "exactly one row"), (relabel, "configuration")):
+        b = strict_json.dumps(rec, indent=1).encode("utf-8")
+        (tmp_path / "results" / name).write_bytes(b)
+        with pytest.raises(ValueError, match="sha256"):  # default pin refuses changed bytes
+            PP.graviton_reference(name)
+        if needle:  # even with a matching pin supplied, the row structure is refused
+            with pytest.raises(ValueError, match=needle):
+                PP.graviton_reference(name, expected_sha256=hashlib.sha256(b).hexdigest())
+    with pytest.raises(ValueError, match="sha256"):  # an unpinned record name is refused
+        (tmp_path / "results" / "other.json").write_bytes(raw)
+        PP.graviton_reference("other.json")
+
+
+def test_photon_pole_cli():
+    """@swift-pumice #3162, @quartz #3171: the CLI selects dps, radius and graviton record; unpinned records refused."""
+    assert PP.parse_args([]) == ({"dps": 30, "seed": 11, "rel_r": "1e-5",
+                                  "grav_record": "a3b_g0b_beta_graviton_pole.json"}, "a3b_g0b_beta_photon_pole.json")
+    kw, out = PP.parse_args(["40", "1e-4"])
+    assert kw["dps"] == 40 and kw["rel_r"] == "1e-4" and out == "a3b_g0b_beta_photon_pole_dps40.json"
+    for argv in (["40", "1e-4", "unpinned.json"], ["30", "1e-5", "a", "b"]):
+        with pytest.raises(SystemExit):
+            PP.parse_args(argv)
 
 
 def test_photon_pole_grade_semantics():

@@ -12,7 +12,7 @@ Checks: (R(1) - R(-1))/2 = 0; R(0) * (-8) = minimal cut / (ds12/dz); (R(1) + R(-
 with a hard-coded +1. For beta_e R F F + beta_o R F F~, c_pp = beta_e + i beta_o and c_mm = beta_e - i beta_o, so this
 pole measures beta_e^2 + beta_o^2 only; the sign and parity (beta_o = 0) come from the graviton rows (@helix #3005,
 #3029, #3083, #3095; @quartz #3079, #3088; @basalt #3075). The beta 3-point in kit normalization is the
-D50 form. Writes results/a3b_g0b_beta_photon_pole.json. Untracked, single thread; run only under the #668 load guard.
+D50 form. CLI [dps [rel_r [grav_record]]] (D70); the graviton record is bound by an independent sha256 pin. Untracked, single thread; run only under the #668 load guard.
 """
 from __future__ import annotations
 
@@ -61,13 +61,35 @@ def grade(r0, lin, quad, c2, c_mm, c_pp, tol=mp.mpf(10) ** -20, tol_c=mp.mpf(10)
             "graviton_rows_equal_1e-18": bool(abs(c_mm - c_pp) < tol_c)}
 
 
-def graviton_reference(grav_record):
-    """Pinned graviton-pole reference (@helix #3071): (sha256 of the record bytes, its dps, c_mm, c_pp)."""
+# independently supplied sha256 of each graviton record the photon pole may bind to (@pumice #3151); a record that is
+# not listed here, or whose bytes do not match, is refused
+PINNED_GRAVITON_SHA256 = {
+    "a3b_g0b_beta_graviton_pole.json": "5da3c522ec9a61ea720b454cf1af761c8ffc21f328aa6b3f1986364ae62937b9",
+}
+GRAVITON_ROWS = {"minus-minus": [-1, 2, -1, -2], "plus-plus": [1, -2, 1, 2]}
+
+
+def graviton_reference(grav_record, expected_sha256=None):
+    """Pinned graviton-pole reference (@helix #3071, @pumice #3151): (sha256, dps, c_mm, c_pp). The record bytes must
+    match an expected sha256 supplied apart from the record (default: PINNED_GRAVITON_SHA256), and the record must hold
+    exactly one row of each helicity with its configuration, so a duplicate or relabelled row cannot pass silently."""
     with open(os.path.join(HERE, "results", grav_record), "rb") as f:
         graw = f.read()
+    sha = hashlib.sha256(graw).hexdigest()
+    expected = expected_sha256 if expected_sha256 is not None else PINNED_GRAVITON_SHA256.get(grav_record)
+    if expected is None or sha != expected:
+        raise ValueError(f"graviton record {grav_record} sha256 {sha} does not match the expected pin {expected}")
     grav = strict_json.loads(graw.decode("utf-8"))
-    cs = {r["name"]: mp.mpc(mp.mpf(r["c_real"]), mp.mpf(r["c_imag"])) for r in grav["rows"]}
-    return hashlib.sha256(graw).hexdigest(), grav["dps"], cs["minus-minus"], cs["plus-plus"]
+    rows = grav["rows"]
+    names = [r["name"] for r in rows]
+    if sorted(names) != sorted(GRAVITON_ROWS):
+        raise ValueError(f"graviton record needs exactly one row of each helicity, got {names}")
+    cs = {}
+    for r in rows:
+        if r["config_all_out"] != GRAVITON_ROWS[r["name"]]:
+            raise ValueError(f"graviton row {r['name']} has configuration {r['config_all_out']}")
+        cs[r["name"]] = mp.mpc(mp.mpf(r["c_real"]), mp.mpf(r["c_imag"]))
+    return sha, grav["dps"], cs["minus-minus"], cs["plus-plus"]
 
 
 def build(dps=30, seed=11, rel_r="1e-5", grav_record="a3b_g0b_beta_graviton_pole.json"):
@@ -119,9 +141,25 @@ def build(dps=30, seed=11, rel_r="1e-5", grav_record="a3b_g0b_beta_graviton_pole
             **grade(r0, lin, quad, c2, c_mm, c_pp)}
 
 
+def parse_args(argv):
+    """CLI (@swift-pumice #3162, @quartz #3171): [dps [rel_r [grav_record]]]; returns (build kwargs, output name).
+    dps 30 writes a3b_g0b_beta_photon_pole.json, any other dps writes a3b_g0b_beta_photon_pole_dps<dps>.json."""
+    if len(argv) > 3:
+        raise SystemExit("usage: g0b_beta_photon_pole.py [dps [rel_r [grav_record]]]")
+    dps = int(argv[0]) if argv else 30
+    rel_r = argv[1] if len(argv) > 1 else "1e-5"
+    mp.mpf(rel_r)  # must parse
+    grav = argv[2] if len(argv) > 2 else "a3b_g0b_beta_graviton_pole.json"
+    if grav not in PINNED_GRAVITON_SHA256:
+        raise SystemExit(f"graviton record {grav} has no pinned sha256")
+    out = "a3b_g0b_beta_photon_pole.json" if dps == 30 else f"a3b_g0b_beta_photon_pole_dps{dps}.json"
+    return {"dps": dps, "seed": 11, "rel_r": rel_r, "grav_record": grav}, out
+
+
 if __name__ == "__main__":
-    d = build()
-    with open(os.path.join(HERE, "results", "a3b_g0b_beta_photon_pole.json"), "w") as f:
+    kw, out = parse_args(sys.argv[1:])
+    d = build(**kw)
+    with open(os.path.join(HERE, "results", out), "w") as f:
         strict_json.dump(d, f, indent=2, sort_keys=True)
         f.write("\n")
     print(strict_json.dumps(d, indent=1))
