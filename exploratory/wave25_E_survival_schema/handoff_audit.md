@@ -1,13 +1,20 @@
-# E-Schema v3.3.9 handoff audit
+# E-Schema v3.3.10 handoff audit
 
 Date: 2026-12-04  
-Scope: order-independent method/witness validation and candidate-bound typed evidence for exact direct-BHSR `OPEN` rows. No Link 3 candidate was scored and no compute job was launched.
+Scope: optional but fully bound typed evidence for exact direct-BHSR `OPEN` rows. No Link 3 candidate was scored and no compute job was launched.
 
-## v3.3.9 change
+## v3.3.10 change
+
+- Correctly replayed exact direct-BHSR `OPEN` rows may omit typed evidence. If an evidence ID is supplied, the referenced record must be linked from the check and bind the candidate ID, parameter digest, pinned reference tuple, subcorridor, method, status, scope, claim, and complete witness list. Decisive statuses continue to require this candidate-bound evidence.
+- Exact method/witness validation remains before the non-applicable early exit, and the strict helper applicability/scope guard remains in force. No tests were run for v3.3.10.
+
+## Prior v3.3.9 and earlier changes
+
+### v3.3.9 change
 
 - Method and witness-field consistency checks now run before the non-applicable early exit, so non-applicable rows cannot carry an exact or unsupported method or an untagged witness list.
-- Tagged direct-BHSR records, including `OPEN`, require typed candidate evidence bound to candidate ID, parameter digest, pinned reference tuple, method, status, scope, and the complete witness list. The list is recomputed from every conservative pinned catalog entry; mismatches are validation errors and a correctly replayed empty list remains valid for an open interval.
-- The v3.3.7 helper scope guard remains in force. No tests were run for v3.3.9.
+- Tagged direct-BHSR records, including `OPEN`, were required to carry typed candidate evidence bound to candidate ID, parameter digest, pinned reference tuple, method, status, scope, and the complete witness list. v3.3.10 relaxes only the evidence-presence requirement for `OPEN`; it retains full validation when evidence is supplied and for all decisive results. The witness list is recomputed from every conservative pinned catalog entry.
+- The v3.3.7 helper scope guard remains in force.
 
 ## Prior v3.3.8 and earlier changes
 

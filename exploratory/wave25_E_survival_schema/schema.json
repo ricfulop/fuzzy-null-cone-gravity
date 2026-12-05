@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:fuzzy-null-cone-gravity:wave25:day0-survival-filter:3",
   "title": "Wave 25 Link 4 Day-0 Survival Filter v3",
-  "description": "Evidence-bearing envelope for model-class-specific Link 4 corridors. Semantic rule version 3.3.9 replays the pinned axiverse evaluator with conservative interval inputs, exact rational QCD thresholds, and explicitly identified exact rational direct-route BHSR exclusions with named witnesses and strict applicability/scope guards, and binds short-range verdicts to exact candidate coordinates. Scientific limits are supplied by corridor owners; this schema does not invent or combine them.",
+  "description": "Evidence-bearing envelope for model-class-specific Link 4 corridors. Semantic rule version 3.3.10 replays the pinned axiverse evaluator with conservative interval inputs, exact rational QCD thresholds, and explicitly identified exact rational direct-route BHSR exclusions with named witnesses and strict applicability/scope guards; exact OPEN results may omit typed evidence, but any supplied evidence is candidate-bound, while decisive results require it. Short-range verdicts are bound to exact candidate coordinates. Scientific limits are supplied by corridor owners; this schema does not invent or combine them.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "candidate", "protocol", "corridors", "aggregate", "limitations"],
@@ -22,7 +22,7 @@
       "required": ["status", "rule_version", "required_corridors"],
       "properties": {
         "status": {"enum": ["excluded", "survives_day0", "unresolved"]},
-        "rule_version": {"const": "3.3.9"},
+        "rule_version": {"const": "3.3.10"},
         "required_corridors": {
           "type": "array",
           "minItems": 1,

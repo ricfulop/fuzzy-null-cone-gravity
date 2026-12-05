@@ -100,7 +100,7 @@ def synthetic_candidate() -> dict:
         "corridors": corridors,
         "aggregate": {
             "status": "survives_day0",
-            "rule_version": "3.3.9",
+            "rule_version": "3.3.10",
             "required_corridors": sorted(CORRIDOR_IDS),
         },
         "limitations": ["Synthetic fixture only; no physics claim."],

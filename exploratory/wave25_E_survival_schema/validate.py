@@ -881,7 +881,11 @@ def _axiverse_assessment_errors(
         if decisive and (scope_verified is not True or not _axiverse_inputs_complete(subcorridor_id, data, reference)):
             errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: decisive status lacks complete candidate-specific stabilized inputs")
             continue
-        if decisive or evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD:
+        requires_evidence_binding = decisive or (
+            evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD
+            and "evidence_id" in data
+        )
+        if requires_evidence_binding:
             evidence_id = data.get("evidence_id")
             evidence = source_by_id.get(evidence_id) if isinstance(evidence_id, str) else None
             typed = evidence.get("candidate_axiverse_screen") if isinstance(evidence, dict) else None
