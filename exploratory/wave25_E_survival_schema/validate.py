@@ -448,16 +448,22 @@ def _qcd_exact_replay_status(data: dict[str, Any], scope_verified: Any, gate: di
     return "OPEN"
 
 
-def _sqrt_upper_fraction(value: Fraction, decimal_places: int = 80) -> Fraction:
-    """Return an exact rational upper bound for sqrt(value)."""
-    if value < 0:
-        raise ValueError("square-root enclosure requires a non-negative value")
-    scale = 10**decimal_places
-    scaled_numerator = value.numerator * scale * scale
-    root = math.isqrt(scaled_numerator // value.denominator)
-    if root * root * value.denominator < scaled_numerator:
-        root += 1
-    return Fraction(root, scale)
+def _efold_corner_exceeds_requirement(
+    alpha: Fraction, spin: Fraction, amplitude: Fraction, requirement: Fraction
+) -> bool:
+    """Check a strict Kerr e-fold bound using rational arithmetic only.
+
+    The corner condition is ``A * (a - 2 alpha (1 + sqrt(1-a^2))) > R``.
+    Writing ``B = A * (a - 2 alpha) - R`` and ``K = 2 A alpha`` makes this
+    equivalent to ``B > 0`` and ``B^2 > K^2 (1-a^2)``. The positivity check
+    preserves the direction when squaring, and the strict comparisons retain
+    exact contact as non-exclusion.
+    """
+    if not (0 < alpha and 0 < spin < 1 and 0 < amplitude and requirement >= 0):
+        return False
+    b = amplitude * (spin - 2 * alpha) - requirement
+    k = 2 * amplitude * alpha
+    return b > 0 and b * b > k * k * (1 - spin * spin)
 
 
 def _direct_bhsr_exclusion_certified(
@@ -541,20 +547,22 @@ def _direct_bhsr_exclusion_certified(
             if alpha_box_lo**9 < binary_alpha_power9:
                 continue
 
-            # Bound each growth-rate corner from below. The only irrational
-            # term is sqrt(1-spin^2), enclosed above with exact integer math.
-            r_plus_upper = 1 + _sqrt_upper_fraction(1 - spin**2)
-            corner_efolds_lower: list[Fraction] = []
+            # Check each growth-rate corner without approximating the Kerr
+            # square root. Squaring is exact after requiring the left side to
+            # be positive, so strict contact cannot become an exclusion.
+            corners_clear = True
             for mass_axion in (m_lo, m_hi):
                 for mass_bh in (mass_bh_lo, mass_bh_hi):
                     alpha = mass_axion * mass_bh / solar_energy
-                    gap_lower = spin - 2 * alpha * r_plus_upper
-                    if gap_lower <= 0:
-                        corner_efolds_lower.append(Fraction(0))
-                    else:
-                        rate_lower = alpha**8 * mass_axion * gap_lower / 24 / hbar
-                        corner_efolds_lower.append(rate_lower * sec_per_year * t_eff)
-            if min(corner_efolds_lower) <= efold_required:
+                    amplitude = alpha**8 * mass_axion * t_eff * sec_per_year / (24 * hbar)
+                    if not _efold_corner_exceeds_requirement(
+                        alpha, spin, amplitude, efold_required
+                    ):
+                        corners_clear = False
+                        break
+                if not corners_clear:
+                    break
+            if not corners_clear:
                 continue
 
             # Compare f_pert > safety * f_CD by raising both positive sides

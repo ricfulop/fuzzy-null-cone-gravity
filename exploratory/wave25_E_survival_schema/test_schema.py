@@ -14,6 +14,7 @@ from validate import (
     CORRIDOR_IDS,
     _comparison_outcome,
     _axiverse_inputs_complete,
+    _efold_corner_exceeds_requirement,
     _load_pinned_axiverse_owner,
     _owner_number_tree,
     _replay_axiverse_subcorridor,
@@ -99,7 +100,7 @@ def synthetic_candidate() -> dict:
         "corridors": corridors,
         "aggregate": {
             "status": "survives_day0",
-            "rule_version": "3.3.3",
+            "rule_version": "3.3.4",
             "required_corridors": sorted(CORRIDOR_IDS),
         },
         "limitations": ["Synthetic fixture only; no physics claim."],
@@ -175,6 +176,18 @@ def test_direct_bhsr_near_cutoff_false_exclusions_stay_open() -> None:
         assert owner.evaluate_bhsr(_owner_number_tree(owner_cfg), gate)["status"] == "EXCLUDED_95"
         data = {"applicable": True, "route": "direct", **owner_cfg}
         assert _replay_axiverse_subcorridor("bhsr", data, True) == "OPEN"
+
+
+def test_bhsr_efold_corner_uses_exact_strict_rational_boundary() -> None:
+    alpha = Fraction(1, 20)
+    spin = Fraction(3, 5)
+    amplitude = Fraction(1)
+    exact_efolds = Fraction(21, 50)
+    tiny = Fraction(1, 10**60)
+
+    assert not _efold_corner_exceeds_requirement(alpha, spin, amplitude, exact_efolds)
+    assert _efold_corner_exceeds_requirement(alpha, spin, amplitude, exact_efolds - tiny)
+    assert not _efold_corner_exceeds_requirement(alpha, spin, amplitude, exact_efolds + tiny)
 
 
 def test_dfsz_owner_replay_gates_local_dm_fraction_on_admx_applicability() -> None:
