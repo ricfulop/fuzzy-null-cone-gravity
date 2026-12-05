@@ -2,13 +2,18 @@
 
 The exclusion edge (swift-krypton #3175): f = 2 f_CD(Cyg_X1_Cnsrv) at m = 6.5e-13 eV. The ship's exclusion test compares binary64
 values, so the points 1e-20 GeV either side of the edge round to one double and the ship returns EXCLUDED_95 at both. The
-exact side is OPEN below the edge and EXCLUDED_95 above it: efac0369's and 687a062f's evaluate_bhsr_exact_rational on the pinned gate
-(read-only replays; swift-krypton's E-Schema 738f7b75 replay agrees).
+exact side is OPEN below the edge and EXCLUDED_95 above it: efac0369's and 687a062f's evaluate_bhsr_exact_rational on the pinned
+gate (read-only replays; swift-krypton's E-Schema 738f7b75 replay agrees).
 
 The SMBH floor (calcite #3267): f = 1e15 GeV at m = 2.6e-21, 1e-18 and 9.6e-17 eV (the two SMBH band edges and 1e-18). The
 ship's WITHIN_SCREEN branch tests float(f_hi) < 1e15, and 1e15 - 1e-20 rounds to 1e15, so the ship returns OPEN where the
 exact side gives WITHIN_SCREEN (these masses are outside the stellar band). The far-below, floor and far-above points agree
 with the exact side at the ship.
+
+The binary64 tie window below the floor (calcite #4602, replayed at 687a062f by swift-boron): f in [1e15 - 1/16, 1e15) rounds to
+1e15 under round-to-nearest-even, because the binary64 spacing below 1e15 is 1/8 and 1e15 has an even significand. So
+1e15 - 1/16 - 1e-20 sits below the window, rounds to 1e15 - 1/8, and gives WITHIN_SCREEN at the ship, while 1e15 - 1/32 and
+1e15 - 1/16 + 1e-20 sit inside the window and give OPEN. The exact side gives WITHIN_SCREEN at all three.
 
 The strict xfails flip to XPASS when the exact rational direct check lands in AMD-09; unmark them then. Read-only; no runs,
 no spend.
@@ -36,6 +41,10 @@ SMBH_FLOOR = Decimal("1000000000000000")  # 1e15 GeV
 SMBH_BELOW = Decimal("999999999999999.99999999999999999999")  # 1e15 - 1e-20 GeV
 SMBH_FAR_BELOW = Decimal("999999999999999")  # 1e15 - 1 GeV
 SMBH_FAR_ABOVE = Decimal("1000000000000001")  # 1e15 + 1 GeV
+# The binary64 tie window [1e15 - 1/16, 1e15) (calcite #4602): one point below it, two inside it.
+TIE_BELOW = Decimal("999999999999999.93749999999999999999")  # 1e15 - 1/16 - 1e-20 GeV
+TIE_MID = Decimal("999999999999999.96875")  # 1e15 - 1/32 GeV
+TIE_ABOVE = Decimal("999999999999999.93750000000000000001")  # 1e15 - 1/16 + 1e-20 GeV
 SMBH_MASSES = [Decimal("2.6e-21"), Decimal("1e-18"), Decimal("9.6e-17")]  # eV: the two SMBH band edges and 1e-18
 GAP_EXCLUSION_EDGE = (
     "GAP (swift-krypton #3175): f = 2 f_CD(Cyg_X1_Cnsrv) - 1e-20 GeV lies below the exact exclusion edge, so it should be OPEN "
@@ -46,6 +55,11 @@ GAP_SMBH_EDGE = (
     "GAP (calcite #3267): f = 1e15 - 1e-20 GeV lies below the SMBH floor, with m outside the stellar band, so it should be "
     "WITHIN_SCREEN (the exact replay at efac0369 and calcite's exact prototype agree); the WITHIN_SCREEN branch tests "
     "float(f_hi) < 1e15, float(1e15 - 1e-20) is 1e15, so the ship returns OPEN"
+)
+GAP_SMBH_WINDOW = (
+    "GAP (calcite #4602, replayed by swift-boron): f = 1e15 - 1/32 GeV and 1e15 - 1/16 + 1e-20 GeV lie inside the binary64 tie "
+    "window [1e15 - 1/16, 1e15), so both round to 1e15 and the ship returns OPEN; the exact side is WITHIN_SCREEN (below the "
+    "floor, outside the stellar band)"
 )
 
 
@@ -79,9 +93,23 @@ def test_the_smbh_edge_point_is_exactly_1e_minus_20_below_the_floor():
         assert SMBH_FLOOR - SMBH_BELOW == Decimal("1e-20")
 
 
+def test_the_tie_points_are_where_the_window_says():
+    with decimal.localcontext() as ctx:
+        ctx.prec = 60
+        assert SMBH_FLOOR - Decimal("0.0625") - TIE_BELOW == Decimal("1e-20")
+        assert SMBH_FLOOR - Decimal("0.0625") + Decimal("1e-20") == TIE_ABOVE
+        assert SMBH_FLOOR - Decimal("0.03125") == TIE_MID
+
+
 def test_each_edge_pair_rounds_to_one_binary64_value():
     assert float(X_BELOW) == float(X_ABOVE)
     assert float(SMBH_BELOW) == float(SMBH_FLOOR) == 1e15
+
+
+def test_the_tie_window_points_round_to_one_binary64_pattern():
+    # Below the window: 1e15 - 1/8. Inside the window (tie-to-even at 1e15 - 1/16 goes to 1e15): 1e15.
+    assert float(TIE_BELOW) == 1e15 - 0.125
+    assert float(TIE_MID) == float(TIE_ABOVE) == 1e15
 
 
 def test_just_above_the_exclusion_edge_is_excluded_at_the_ship(clf):
@@ -113,3 +141,15 @@ def test_the_smbh_floor_and_above_are_flagged_at_the_ship(clf, m, f):
 )
 def test_gap_exact_point_just_below_the_smbh_floor_is_within_screen(clf, m):
     assert raw_status(clf, SMBH_BELOW, m) == "WITHIN_SCREEN"
+
+
+@pytest.mark.parametrize("m", SMBH_MASSES, ids=[str(m) for m in SMBH_MASSES])
+def test_just_below_the_tie_window_is_within_screen_at_the_ship(clf, m):
+    assert raw_status(clf, TIE_BELOW, m) == "WITHIN_SCREEN"
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_SMBH_WINDOW)
+@pytest.mark.parametrize("f", [TIE_MID, TIE_ABOVE], ids=["window_mid", "window_above"])
+@pytest.mark.parametrize("m", SMBH_MASSES, ids=[str(m) for m in SMBH_MASSES])
+def test_gap_exact_point_inside_the_tie_window_is_within_screen(clf, m, f):
+    assert raw_status(clf, f, m) == "WITHIN_SCREEN"
