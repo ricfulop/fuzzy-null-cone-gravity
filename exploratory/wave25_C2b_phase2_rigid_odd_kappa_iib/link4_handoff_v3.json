@@ -601,7 +601,7 @@
       },
       "candidate": {
         "candidate_id": "CMV-2A",
-        "class_scope": "1110.3333v2 Sec. 5 one-D-term anisotropic LVS at V=9.68e11, g_s=0.05, W_0=1, loop-stabilized tau_s=30.80 (no dS uplift).",
+        "class_scope": "1110.3333v2 Sec. 5 one-D-term anisotropic LVS at V=1.333e+12 (paper 0.94e12), g_s=0.05, W_0=1, loop-stabilized tau_s=31.21 (no dS uplift).",
         "model_class": "C2b_Phase2_CMV12_1Dterm_TeV_SUSY_LVS",
         "parameter_set_sha256": "a8f7070972999ed8641a01e0242666af517a578825e560e2ad507510e2d16196",
         "parameters": {
@@ -669,7 +669,7 @@
                 "No explicit exotic-free 3-gen GUT/MSSM chiral closure certified yet."
               ],
               "check_id": "dim6_and_dim5_proton_lifetime",
-              "description": "Intermediate string scale M_s ~ 6.95e11 GeV (non-GUT); dim-6/dim-5 proton decay depends on open SM quiver/chiral embedding.",
+              "description": "Intermediate string scale M_s ~ 5.951e+11 GeV (non-GUT); dim-6/dim-5 proton decay depends on open SM quiver/chiral embedding.",
               "purpose": "current_exclusion",
               "status": "unresolved",
               "unresolved_reason": "open_exotic_free_gut_embedding_and_dim5_operators"
@@ -678,7 +678,7 @@
           "corridor_id": "proton_decay",
           "evidence": [
             {
-              "claim": "Intermediate string scale M_s ~ 6.95e11 GeV (non-GUT); dim-6/dim-5 proton decay depends on open SM quiver/chiral embedding.",
+              "claim": "Intermediate string scale M_s ~ 5.951e+11 GeV (non-GUT); dim-6/dim-5 proton decay depends on open SM quiver/chiral embedding.",
               "identifier": "CMV-2A-proton-scale",
               "kind": "internal_derivation",
               "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
@@ -686,7 +686,7 @@
           ],
           "owner": "@swift-cobalt + @swift-xenon",
           "required": true,
-          "scope": "Intermediate string scale M_s ~ 6.95e11 GeV (non-GUT); dim-6/dim-5 proton decay depends on open SM quiver/chiral embedding.",
+          "scope": "Intermediate string scale M_s ~ 5.951e+11 GeV (non-GUT); dim-6/dim-5 proton decay depends on open SM quiver/chiral embedding.",
           "status": "unresolved",
           "version": "pending-visible-gut-embedding"
         },
@@ -887,9 +887,9 @@
       },
       "candidate": {
         "candidate_id": "CMV-2B",
-        "class_scope": "1110.3333v2 Sec. 5 TeV-string micron-range LVS at V=8.91e28 (paper 8.28e28), g_s=0.02, M_s=2.30 TeV (no dS uplift; requires non-SUSY quiver SM).",
+        "class_scope": "1110.3333v2 Sec. 5 TeV-string micron-range LVS at V=1.237e+29 (paper 8.28e28), g_s=0.02, M_s=1.95 TeV (no dS uplift; requires non-SUSY quiver SM).",
         "model_class": "C2b_Phase2_CMV12_1Dterm_TeV_String_Micron_LVS",
-        "parameter_set_sha256": "6cfa31f4c78dad8b757e3a9ec9e6aefb6fb00602730f099d9115cdc004ca2159",
+        "parameter_set_sha256": "47ef3dfd80e890f912fe95382d18069b720a8b611abb5d6780e0e6bd27063cc9",
         "parameters": {
           "M_s_GeV": 1953.048617361383,
           "anisotropic_einstein_frame_kk_scale_estimate": {
@@ -915,9 +915,19 @@
             "modulus_decay_branching_B_a": null,
             "reheating_T_RH_GeV": null
           },
-          "m_a_eV_upper_bound_MPl": 1e-100,
+          "instanton_prefactor_GeV": {
+            "lower": 1953.048617361383,
+            "upper": 2.4353637e+18
+          },
+          "m_a_eV": {
+            "lower": 2.6289637624907855e-106,
+            "upper": 4.0877671382794536e-76
+          },
+          "m_a_eV_at_Lambda_UV_MPl": 4.0877671382794536e-76,
+          "m_a_eV_at_Lambda_UV_Ms": 2.6289637624907855e-106,
+          "m_a_eV_upper_bound_MPl": 4.088e-76,
           "residual_light_axions": [
-            "zeta_s (tau_s=77.41 at Eq. 5.39 scaling, f_pert=3.541e+15 GeV; ultra-massless)",
+            "zeta_s (tau_s=77.41 at Eq. 5.39 scaling, f_pert=3.541e+15 GeV; m_a in [2.629e-106, 4.088e-76] eV)",
             "zeta_b (base volume axion, perturbatively flat)"
           ],
           "short_range_alpha": null,
@@ -949,7 +959,7 @@
                 "No explicit exotic-free 3-gen GUT/MSSM chiral closure certified yet."
               ],
               "check_id": "dim6_and_dim5_proton_lifetime",
-              "description": "TeV-scale string M_s ~ 2.30 TeV requires a separate non-SUSY quiver SM on a shrinking dP cycle (1110.3333v2 Sec. 5.5.2) with baryon-number symmetry to prevent rapid proton decay.",
+              "description": "TeV-scale string M_s ~ 1.95 TeV requires a separate non-SUSY quiver SM on a shrinking dP cycle (1110.3333v2 Sec. 5.5.2) with baryon-number symmetry to prevent rapid proton decay.",
               "purpose": "current_exclusion",
               "status": "unresolved",
               "unresolved_reason": "open_exotic_free_gut_embedding_and_dim5_operators"
@@ -958,7 +968,7 @@
           "corridor_id": "proton_decay",
           "evidence": [
             {
-              "claim": "TeV-scale string M_s ~ 2.30 TeV requires a separate non-SUSY quiver SM on a shrinking dP cycle (1110.3333v2 Sec. 5.5.2) with baryon-number symmetry to prevent rapid proton decay.",
+              "claim": "TeV-scale string M_s ~ 1.95 TeV requires a separate non-SUSY quiver SM on a shrinking dP cycle (1110.3333v2 Sec. 5.5.2) with baryon-number symmetry to prevent rapid proton decay.",
               "identifier": "CMV-2B-proton-scale",
               "kind": "internal_derivation",
               "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
@@ -966,7 +976,7 @@
           ],
           "owner": "@swift-cobalt + @swift-xenon",
           "required": true,
-          "scope": "TeV-scale string M_s ~ 2.30 TeV requires a separate non-SUSY quiver SM on a shrinking dP cycle (1110.3333v2 Sec. 5.5.2) with baryon-number symmetry to prevent rapid proton decay.",
+          "scope": "TeV-scale string M_s ~ 1.95 TeV requires a separate non-SUSY quiver SM on a shrinking dP cycle (1110.3333v2 Sec. 5.5.2) with baryon-number symmetry to prevent rapid proton decay.",
           "status": "unresolved",
           "version": "pending-visible-gut-embedding"
         },
@@ -1034,7 +1044,7 @@
                 "Gate 5 credit remains OPEN."
               ],
               "check_id": "bhsr_and_ula_instanton_prefactor_screen",
-              "description": "At Eq. 5.39 scaling (tau_s=77.41, f_pert=3.541e+15 GeV), ED3 mass is << 1e-100 eV (outside BHSR/ULA); if loop coefficients are retuned to tau_s~30.74, same Lambda_UV sensitivity as CMV-2A applies; axiverse_scope_verified=false.",
+              "description": "At Eq. 5.39 scaling (tau_s=77.41, f_pert=3.541e+15 GeV), exact ED3 mass is m_a(M_Pl)=4.087767e-76 eV (outward upper bound 4.088e-76 eV) and m_a(M_s)=2.628964e-106 eV (both far below BHSR/ULA); if loop coefficients are retuned to tau_s~30.74, same Lambda_UV sensitivity as CMV-2A applies; axiverse_scope_verified=false.",
               "evidence_ids": [
                 "e-axiverse-fa-7887dd4",
                 "CMV-2B-axiverse-eval"
@@ -1053,7 +1063,7 @@
               "locator": "exploratory/wave25_E_axiverse_fa_superradiance/handoff.json"
             },
             {
-              "claim": "At Eq. 5.39 scaling (tau_s=77.41, f_pert=3.541e+15 GeV), ED3 mass is << 1e-100 eV (outside BHSR/ULA); if loop coefficients are retuned to tau_s~30.74, same Lambda_UV sensitivity as CMV-2A applies; axiverse_scope_verified=false.",
+              "claim": "At Eq. 5.39 scaling (tau_s=77.41, f_pert=3.541e+15 GeV), exact ED3 mass is m_a(M_Pl)=4.087767e-76 eV (outward upper bound 4.088e-76 eV) and m_a(M_s)=2.628964e-106 eV (both far below BHSR/ULA); if loop coefficients are retuned to tau_s~30.74, same Lambda_UV sensitivity as CMV-2A applies; axiverse_scope_verified=false.",
               "identifier": "CMV-2B-axiverse-eval",
               "kind": "internal_derivation",
               "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
@@ -1061,7 +1071,7 @@
           ],
           "owner": "@swift-krypton",
           "required": true,
-          "scope": "At Eq. 5.39 scaling (tau_s=77.41, f_pert=3.541e+15 GeV), ED3 mass is << 1e-100 eV (outside BHSR/ULA); if loop coefficients are retuned to tau_s~30.74, same Lambda_UV sensitivity as CMV-2A applies; axiverse_scope_verified=false.",
+          "scope": "At Eq. 5.39 scaling (tau_s=77.41, f_pert=3.541e+15 GeV), exact ED3 mass is m_a(M_Pl)=4.087767e-76 eV (outward upper bound 4.088e-76 eV) and m_a(M_s)=2.628964e-106 eV (both far below BHSR/ULA); if loop coefficients are retuned to tau_s~30.74, same Lambda_UV sensitivity as CMV-2A applies; axiverse_scope_verified=false.",
           "status": "unresolved",
           "version": "7887dd4"
         },
@@ -1107,7 +1117,7 @@
                 "reference_sha256": "9e5620a9d70c9f97fa1594f16aaa251b32ea079bb8091a175383f14ac6dd3b06"
               },
               "check_id": "lee_2020_yukawa_box_screen",
-              "description": "FIRST LINK 3 LEE-WINDOW MICRON STRADDLE: Anisotropic Einstein-frame KK band [1.11, 43.96] um (paper V=8.28e28/tau_s=30.74: [1.18, 46.68] um) straddles Lee (38.6, 100] um -> UNRESOLVED_BOX_STRADDLE in SRG v4 (86c0d34) and unresolved (template_scope) in E-Schema v3.1.0.",
+              "description": "FIRST LINK 3 LEE-WINDOW MICRON STRADDLE (wavelength-estimate diagnostic conditional on synthetic singleton alpha=1; physical verdict TEMPLATE_CHECK_REQUIRED): Anisotropic Einstein-frame KK band [1.114, 43.961] um (paper V=8.28e28/tau_s=30.74: [1.182, 46.682] um) straddles Lee (38.6, 100] um -> diagnostic UNRESOLVED_BOX_STRADDLE in SRG v4 (86c0d34) and unresolved (template_scope) in E-Schema v3.1.0.",
               "evidence_ids": [
                 "CMV-2B-anisotropic-kk-estimate",
                 "CMV-2B-multimode-template-scope"
@@ -1120,7 +1130,7 @@
           "corridor_id": "short_range_gravity",
           "evidence": [
             {
-              "claim": "Anisotropic Einstein-frame KK scale estimate band [1.1135e+00, 4.3961e+01] um. FIRST LINK 3 LEE-WINDOW MICRON STRADDLE: Anisotropic Einstein-frame KK band [1.11, 43.96] um (paper V=8.28e28/tau_s=30.74: [1.18, 46.68] um) straddles Lee (38.6, 100] um -> UNRESOLVED_BOX_STRADDLE in SRG v4 (86c0d34) and unresolved (template_scope) in E-Schema v3.1.0.",
+              "claim": "Anisotropic Einstein-frame KK scale estimate band [1.1135e+00, 4.3961e+01] um. FIRST LINK 3 LEE-WINDOW MICRON STRADDLE (wavelength-estimate diagnostic conditional on synthetic singleton alpha=1; physical verdict TEMPLATE_CHECK_REQUIRED): Anisotropic Einstein-frame KK band [1.114, 43.961] um (paper V=8.28e28/tau_s=30.74: [1.182, 46.682] um) straddles Lee (38.6, 100] um -> diagnostic UNRESOLVED_BOX_STRADDLE in SRG v4 (86c0d34) and unresolved (template_scope) in E-Schema v3.1.0.",
               "identifier": "CMV-2B-anisotropic-kk-estimate",
               "kind": "internal_derivation",
               "locator": "exploratory/wave25_C2b_phase2_rigid_odd_kappa_iib/task_t5_link4_v3.py"
@@ -1134,7 +1144,7 @@
           ],
           "owner": "@calcite",
           "required": true,
-          "scope": "FIRST LINK 3 LEE-WINDOW MICRON STRADDLE: Anisotropic Einstein-frame KK band [1.11, 43.96] um (paper V=8.28e28/tau_s=30.74: [1.18, 46.68] um) straddles Lee (38.6, 100] um -> UNRESOLVED_BOX_STRADDLE in SRG v4 (86c0d34) and unresolved (template_scope) in E-Schema v3.1.0.",
+          "scope": "FIRST LINK 3 LEE-WINDOW MICRON STRADDLE (wavelength-estimate diagnostic conditional on synthetic singleton alpha=1; physical verdict TEMPLATE_CHECK_REQUIRED): Anisotropic Einstein-frame KK band [1.114, 43.961] um (paper V=8.28e28/tau_s=30.74: [1.182, 46.682] um) straddles Lee (38.6, 100] um -> diagnostic UNRESOLVED_BOX_STRADDLE in SRG v4 (86c0d34) and unresolved (template_scope) in E-Schema v3.1.0.",
           "status": "unresolved",
           "version": "86c0d34"
         }

@@ -527,7 +527,7 @@ def run_task_t5(t2_out: dict[str, Any], t3_out: dict[str, Any], repo_root: Path)
     doc_2a = _build_eschema_v310_document(
         candidate_id="CMV-2A",
         model_class="C2b_Phase2_CMV12_1Dterm_TeV_SUSY_LVS",
-        class_scope="1110.3333v2 Sec. 5 one-D-term anisotropic LVS at V=9.68e11, g_s=0.05, W_0=1, loop-stabilized tau_s=30.80 (no dS uplift).",
+        class_scope=f"1110.3333v2 Sec. 5 one-D-term anisotropic LVS at V={V_2a:.3e} (paper 0.94e12), g_s=0.05, W_0=1, loop-stabilized tau_s={tau_s_2a:.2f} (no dS uplift).",
         parameters=params_2a,
         srg_band_um=lam_2a_band,
         srg_note="Anisotropic Einstein-frame KK wavelength band ~[2.0e-17, 7.7e-16] um lies >16 decades below Lee (38.6, 100] um; TEMPLATE_CHECK_REQUIRED / template_scope.",
@@ -536,7 +536,7 @@ def run_task_t5(t2_out: dict[str, Any], t3_out: dict[str, Any], repo_root: Path)
             f"7887dd4 stellar-BHSR union [1.74e-13, 2.51e-12] eV at Lambda_UV=M_Pl (m_a={ma_s_mpl_2a:.3e} eV, f_pert >> 2 f_cd), "
             f"but drops 13 decades to ULA regime (m_a={ma_s_ms_2a:.3e} eV) at Lambda_UV=M_s={Ms_2a:.3e} GeV; axiverse_scope_verified=false."
         ),
-        proton_note="Intermediate string scale M_s ~ 6.95e11 GeV (non-GUT); dim-6/dim-5 proton decay depends on open SM quiver/chiral embedding.",
+        proton_note=f"Intermediate string scale M_s ~ {Ms_2a:.3e} GeV (non-GUT); dim-6/dim-5 proton decay depends on open SM quiver/chiral embedding.",
         thermal_note="zeta_4 eaten by Stuckelberg; zeta_s (f_pert ~ 8.9e15 GeV) and zeta_b remain light; T_RH and branching B_a open.",
         limitations=[
             "AdS minimum only; explicit PFV flux vacuum and dS uplift remain open.",
@@ -545,7 +545,7 @@ def run_task_t5(t2_out: dict[str, Any], t3_out: dict[str, Any], repo_root: Path)
         ],
     )
 
-    # 3) CMV-2B (TeV-string micron-range anisotropic LVS, V = 8.91e28, g_s = 0.02, M_s = 2.30 TeV)
+    # 3) CMV-2B (TeV-string micron-range anisotropic LVS, V = 1.237e29, g_s = 0.02, M_s = 1.953 TeV)
     c2b = t2_out["sugra_vacua"]["CMV-2B"]
     V_2b = c2b["V"]
     Ms_2b = M_PL_GEV / math.sqrt(4.0 * math.pi * V_2b)
@@ -565,7 +565,11 @@ def run_task_t5(t2_out: dict[str, Any], t3_out: dict[str, Any], repo_root: Path)
     assert srg_2b_paper["srg_v4_disposition"] == "UNRESOLVED_BOX_STRADDLE"
 
     tau_s_2b = c2b["loop_stabilized_fiber"]["tau_s"]
-    f_s_2b, _ = _axiverse_fa_ma(tau_s_2b, M_PL_GEV)
+    f_s_2b, ma_s_mpl_2b = _axiverse_fa_ma(tau_s_2b, M_PL_GEV)
+    _, ma_s_ms_2b = _axiverse_fa_ma(tau_s_2b, Ms_2b)
+    # Exact 60-digit checks closing #1553/#1575/#1580/#1582 (4.087767e-76 eV at M_Pl, 2.628964e-106 eV at M_s)
+    assert 4.087e-76 < ma_s_mpl_2b < 4.088e-76
+    assert 2.62e-106 < ma_s_ms_2b < 2.64e-106
     params_2b = {
         "volume_V": V_2b,
         "g_s": c2b["g_s"],
@@ -583,12 +587,16 @@ def run_task_t5(t2_out: dict[str, Any], t3_out: dict[str, Any], repo_root: Path)
         "short_range_alpha": None,
         "tau_a": tau_s_2b,
         "f_pert_GeV": f_s_2b,
-        "m_a_eV_upper_bound_MPl": 1e-100,
+        "m_a_eV": {"lower": ma_s_ms_2b, "upper": ma_s_mpl_2b},
+        "m_a_eV_at_Lambda_UV_MPl": ma_s_mpl_2b,
+        "m_a_eV_at_Lambda_UV_Ms": ma_s_ms_2b,
+        "m_a_eV_upper_bound_MPl": 4.088e-76,
+        "instanton_prefactor_GeV": {"lower": Ms_2b, "upper": M_PL_GEV},
         "axiverse_scope_verified": False,
         "stuckelberg_eaten_axions": ["zeta_4 (D4 anomalous U(1))"],
         "stabilized_heavy_axions": ["zeta_7 (dP7 gaugino condensate)"],
         "residual_light_axions": [
-            f"zeta_s (tau_s={tau_s_2b:.2f} at Eq. 5.39 scaling, f_pert={f_s_2b:.3e} GeV; ultra-massless)",
+            f"zeta_s (tau_s={tau_s_2b:.2f} at Eq. 5.39 scaling, f_pert={f_s_2b:.3e} GeV; m_a in [{ma_s_ms_2b:.3e}, {ma_s_mpl_2b:.3e}] eV)",
             "zeta_b (base volume axion, perturbatively flat)",
         ],
         "history_evidence": {
@@ -600,20 +608,21 @@ def run_task_t5(t2_out: dict[str, Any], t3_out: dict[str, Any], repo_root: Path)
     doc_2b = _build_eschema_v310_document(
         candidate_id="CMV-2B",
         model_class="C2b_Phase2_CMV12_1Dterm_TeV_String_Micron_LVS",
-        class_scope="1110.3333v2 Sec. 5 TeV-string micron-range LVS at V=8.91e28 (paper 8.28e28), g_s=0.02, M_s=2.30 TeV (no dS uplift; requires non-SUSY quiver SM).",
+        class_scope=f"1110.3333v2 Sec. 5 TeV-string micron-range LVS at V={V_2b:.3e} (paper 8.28e28), g_s=0.02, M_s={Ms_2b/1e3:.2f} TeV (no dS uplift; requires non-SUSY quiver SM).",
         parameters=params_2b,
         srg_band_um=lam_2b_band,
         srg_note=(
-            f"FIRST LINK 3 LEE-WINDOW MICRON STRADDLE: Anisotropic Einstein-frame KK band "
-            f"[{lam_2b_band[0]:.2f}, {lam_2b_band[1]:.2f}] um (paper V=8.28e28/tau_s=30.74: "
-            f"[{lam_2b_paper_band[0]:.2f}, {lam_2b_paper_band[1]:.2f}] um) straddles Lee (38.6, 100] um "
-            f"-> UNRESOLVED_BOX_STRADDLE in SRG v4 (86c0d34) and unresolved (template_scope) in E-Schema v3.1.0."
+            f"FIRST LINK 3 LEE-WINDOW MICRON STRADDLE (wavelength-estimate diagnostic conditional on synthetic singleton alpha=1; physical verdict TEMPLATE_CHECK_REQUIRED): "
+            f"Anisotropic Einstein-frame KK band [{lam_2b_band[0]:.3f}, {lam_2b_band[1]:.3f}] um (paper V=8.28e28/tau_s=30.74: "
+            f"[{lam_2b_paper_band[0]:.3f}, {lam_2b_paper_band[1]:.3f}] um) straddles Lee (38.6, 100] um "
+            f"-> diagnostic UNRESOLVED_BOX_STRADDLE in SRG v4 (86c0d34) and unresolved (template_scope) in E-Schema v3.1.0."
         ),
         axion_summary=(
-            f"At Eq. 5.39 scaling (tau_s={tau_s_2b:.2f}, f_pert={f_s_2b:.3e} GeV), ED3 mass is << 1e-100 eV (outside BHSR/ULA); "
-            "if loop coefficients are retuned to tau_s~30.74, same Lambda_UV sensitivity as CMV-2A applies; axiverse_scope_verified=false."
+            f"At Eq. 5.39 scaling (tau_s={tau_s_2b:.2f}, f_pert={f_s_2b:.3e} GeV), exact ED3 mass is "
+            f"m_a(M_Pl)={ma_s_mpl_2b:.6e} eV (outward upper bound 4.088e-76 eV) and m_a(M_s)={ma_s_ms_2b:.6e} eV "
+            "(both far below BHSR/ULA); if loop coefficients are retuned to tau_s~30.74, same Lambda_UV sensitivity as CMV-2A applies; axiverse_scope_verified=false."
         ),
-        proton_note="TeV-scale string M_s ~ 2.30 TeV requires a separate non-SUSY quiver SM on a shrinking dP cycle (1110.3333v2 Sec. 5.5.2) with baryon-number symmetry to prevent rapid proton decay.",
+        proton_note=f"TeV-scale string M_s ~ {Ms_2b/1e3:.2f} TeV requires a separate non-SUSY quiver SM on a shrinking dP cycle (1110.3333v2 Sec. 5.5.2) with baryon-number symmetry to prevent rapid proton decay.",
         thermal_note="zeta_4 eaten; ultra-light zeta_s & zeta_b + TeV-string cosmology/KK-graviton overproduction constraints require explicit reheating history (open).",
         limitations=[
             "AdS minimum only; explicit non-SUSY quiver SM embedding, baryon-number protection, PFV flux vacuum, and dS uplift are open.",

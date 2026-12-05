@@ -135,6 +135,13 @@ def test_t5_live_eschema_v310_and_link4_corridors(handoff_data: dict[str, Any], 
     assert t5["srg_v4_stress_test"]["CMV-2B"]["srg_v4_disposition"] == "UNRESOLVED_BOX_STRADDLE"
     assert t5["bhsr_7887dd4_stress_test"]["CMV-2A_fiber_diff_axion"]["inside_stellar_BHSR_at_MPl"] is True
     assert t5["bhsr_7887dd4_stress_test"]["CMV-2A_fiber_diff_axion"]["inside_stellar_BHSR_at_Ms"] is False
+    # Regression test closing #1553/#1575/#1580/#1582 (CMV-2B exact M_Pl and M_s mass export)
+    p2b = link4_data["eschema_v310_candidates"]["CMV-2B"]["candidate"]["parameters"]
+    assert 4.087767e-76 < p2b["m_a_eV_at_Lambda_UV_MPl"] < 4.087768e-76
+    assert 2.62896e-106 < p2b["m_a_eV_at_Lambda_UV_Ms"] < 2.62897e-106
+    assert p2b["m_a_eV_at_Lambda_UV_MPl"] <= p2b["m_a_eV_upper_bound_MPl"] <= 4.088e-76
+    assert p2b["m_a_eV"]["lower"] == p2b["m_a_eV_at_Lambda_UV_Ms"]
+    assert p2b["m_a_eV"]["upper"] == p2b["m_a_eV_at_Lambda_UV_MPl"]
     # Re-run live E-Schema v3.1.0 validation directly
     t5_live, _ = run_task_t5(handoff_data["tasks"]["T2"], handoff_data["tasks"]["T3"], REPO_ROOT)
     assert t5_live["live_eschema_v310_validation"]["all_valid"] is True
