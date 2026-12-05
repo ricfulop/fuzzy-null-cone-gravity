@@ -275,4 +275,71 @@ def test_all_six_pinned_inputs_and_task0_tamper_rejected(tmp_path: Path) -> None
             reproduce.run_check(lane_copy, run_zero_import=False)
         tpath.write_bytes(orig_bytes)
 
-    reproduce.run_check(lane_copy, run_zero_import=False)
+    reproduce.run_check(lane_copy, run_zero_import=True)
+
+
+def test_coherent_results_plus_handoff_tamper_rejected(tmp_path: Path) -> None:
+    """Coherent multi-file tamper (editing BOTH results/w*.json AND wave25_handoff.json + SHAs)
+    must be rejected by reproduce.run_check(..., run_zero_import=True), closing #9394-class attacks.
+    """
+    lane_copy = _copy_lane_for_tamper(tmp_path)
+    reproduce.run_check(lane_copy, run_zero_import=True)
+
+    def _apply_coherent(res_rel: str, mutate_res_fn: Any) -> None:
+        res_path = lane_copy / res_rel
+        orig_res = res_path.read_bytes()
+        orig_ho = (lane_copy / "wave25_handoff.json").read_bytes()
+        try:
+            data = reproduce.load_strict_json(res_path)
+            mutate_res_fn(data)
+            res_path.write_text(
+                json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + "\n",
+                encoding="utf-8",
+            )
+            # Reconstruct a coherent wave25_handoff.json matching the tampered result + its SHA!
+            coherently_rebuilt = reproduce.build_summary_and_handoff(lane_copy)
+            (lane_copy / "wave25_handoff.json").write_text(
+                json.dumps(coherently_rebuilt, indent=2, sort_keys=True, allow_nan=False)
+                + "\n",
+                encoding="utf-8",
+            )
+            with pytest.raises(ValueError):
+                reproduce.run_check(lane_copy, run_zero_import=True)
+        finally:
+            res_path.write_bytes(orig_res)
+            (lane_copy / "wave25_handoff.json").write_bytes(orig_ho)
+
+    # 1. Coherent attack on W1 R69 h0 count (9 -> 25)
+    _apply_coherent(
+        "results/w1_whitney_cox_ring.json",
+        lambda d: d["r69_d96_h0_counts"].__setitem__("8", 25),
+    )
+    # 2. Coherent attack fabricating an off-polytope ray point in W1 Farkas support
+    _apply_coherent(
+        "results/w1_whitney_cox_ring.json",
+        lambda d: d["cox_ring_r69"]["farkas_bounds"]["m0_hi"]["support"][0].__setitem__(
+            2, [-1, 0, 0, 99]
+        ),
+    )
+    # 3. Coherent attack on W2 K3 Gram entry
+    _apply_coherent(
+        "results/w2_nikulin_k3_gluing.json",
+        lambda d: d["k3_min_gram_12x12"][0].__setitem__(0, -4),
+    )
+    # 4. Coherent attack on W3 pinned w[2] g_s
+    _apply_coherent(
+        "results/w3_gauge_instanton_tadpole.json",
+        lambda d: d["flux_witness_pinned_from_xb6b"].__setitem__("five_shell_gs", 0.05),
+    )
+    # 5. Coherent attack on W4 KS_106 K3-E3 count (19 -> 18)
+    _apply_coherent(
+        "results/w4_cross_geometry_controls.json",
+        lambda d: d.__setitem__("ks106_k3_e3_count", 18),
+    )
+    # 6. Coherent attack inflating Lean theorem count (28 -> 30) in w5_lean_status.json
+    _apply_coherent(
+        "results/w5_lean_status.json",
+        lambda d: d.__setitem__("lean_theorems_proved", 30),
+    )
+
+    reproduce.run_check(lane_copy, run_zero_import=True)

@@ -363,8 +363,8 @@ def run_check(root: Path = HERE, run_zero_import: bool = True) -> dict[str, Any]
             "(every-leaf custody check failed)"
         )
 
-    if run_zero_import and root == HERE:
-        zres = run_zero_import_verification()
+    if run_zero_import:
+        zres = run_zero_import_verification(root, write_output=False)
         if not zres.get("zero_import_crosscheck_pass"):
             raise ValueError("Zero-import crosscheck failed")
 
