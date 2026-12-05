@@ -2,3 +2,6 @@ id	stage	decision	reason	commit
 D01	gate	freeze audit gate before reading target outputs in detail	lane protocol; Director #850 assignment	see git log
 D02	gate	never execute target code; recompute from scratch	independence of the cross-family audit	see git log
 D03	P0	P0 replays target pytest and the M1 script only inside a git-archive temp dir	gate P0 allows isolated replay; recomputation probes never execute target code	see git log
+D04	P5	fix conventions from an explicit 4D metric (Vassilevich 2.5-2.10), Taylor-exact at x = 0	target conventions not trusted; s = -1 (vector Omega = -R), spinor Omega_grav = -(1/4) gg R, Lichnerowicz -R/4	see git log
+D05	P5	derive the W operator E_rn = -Ric - 2ie F_rn from 1/2|DW-DW|^2 + |D.W|^2 plus the g = 2 doubling	target uses the transposed bundle convention (E_F and Omega_grav both sign-flipped); traces at O(e^2) are invariant, so this is equivalent	see git log
+D06	P5	mutation controls: reversed g = 2 sign and wrong vector Omega sign must break W numbers and SUSY sums	guards against a silent convention cancellation	see git log
