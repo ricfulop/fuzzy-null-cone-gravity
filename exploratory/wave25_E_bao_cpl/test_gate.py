@@ -11,6 +11,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 
+import numpy as np  # noqa: E402
 import pytest  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -49,6 +50,9 @@ TOP_LEVEL_FILES = {
     "decisions.tsv",
     "report.md",
     "gate_status.json",
+    "bao_model.py",
+    "calibrate_g2.py",
+    "calibration_status.json",
 }
 DATA_FILES = {"desi_gaussian_bao_ALL_GCcomb_mean.txt", "desi_gaussian_bao_ALL_GCcomb_cov.txt"}
 
@@ -122,10 +126,14 @@ def test_gate_and_class_names_match_code():
 
 
 def test_status_at_freeze_matches_computed_grades():
+    # G2a is now graded from calibration_status.json. Its status at freeze stays PENDING as recorded.
     d = _design()
     grades, _ = gate.compute_grades(d)
-    for name in gate.ALL_GATES:
+    for name in ("G0", "G1"):
         assert d["gates"][name]["status_at_freeze"] == grades[name], name
+    for name in gate.ALL_GATES:
+        if name not in ("G0", "G1"):
+            assert d["gates"][name]["status_at_freeze"] == "PENDING", name
 
 
 def test_g0_data_pins_and_layout_pass():
@@ -314,3 +322,149 @@ def test_banned_token_absent_from_every_path_and_file():
 def test_no_bytecode_or_cache_directories_are_left_behind():
     assert not list(HERE.rglob("__pycache__"))
     assert not list(HERE.rglob("*.pyc"))
+
+
+def _bm():
+    import bao_model
+
+    return bao_model
+
+
+def _fid_orr():
+    d = _design()
+    nr = d["neutrino_radiation"]
+    return _bm().omega_r(d["nuisance"]["h_fid_bao_only"], nr["omega_gamma_h2"], nr["n_eff"], nr["neutrino_energy_factor"])
+
+
+def test_bao_only_h_fid_is_the_planck_central_value():
+    assert _design()["nuisance"]["h_fid_bao_only"] == 0.6736
+    assert 9.0e-5 < _fid_orr() < 9.4e-5
+
+
+def test_cpl_expansion_is_normalised_at_zero_redshift():
+    bm = _bm()
+    for om, w0, wa in ((0.2975, -1.0, 0.0), (0.30, -0.5, -1.0), (0.35, -0.8, 0.3)):
+        assert float(bm.e_of_z(0.0, om, _fid_orr(), w0, wa)) == pytest.approx(1.0, abs=1e-15)
+
+
+def test_lcdm_expansion_matches_its_closed_form():
+    bm = _bm()
+    om, orr = 0.2975, _fid_orr()
+    z = np.linspace(0.0, 2.33, 41)
+    closed = np.sqrt(om * (1.0 + z) ** 3 + orr * (1.0 + z) ** 4 + (1.0 - om - orr))
+    assert np.max(np.abs(bm.e_of_z(z, om, orr, -1.0, 0.0) - closed)) < 1e-14
+
+
+def test_einstein_de_sitter_comoving_integral_matches_closed_form():
+    bm = _bm()
+    z = np.array([0.295, 0.51, 1.484, 2.33])
+    closed = 2.0 * (1.0 - (1.0 + z) ** -0.5)
+    assert np.max(np.abs(bm.comoving_integral(z, 1.0, 0.0, -1.0, 0.0) - closed)) < 1e-12
+
+
+def test_quadrature_order_does_not_change_the_integral():
+    bm = _bm()
+    z = np.array([0.295, 2.33])
+    lo = bm.comoving_integral(z, 0.2975, _fid_orr(), -0.8, -0.4, order=48)
+    hi = bm.comoving_integral(z, 0.2975, _fid_orr(), -0.8, -0.4, order=96)
+    assert np.max(np.abs(lo - hi) / hi) < 1e-12
+
+
+def test_dv_is_the_geometric_mean_of_dm_and_dh():
+    bm = _bm()
+    om, p, orr, z = 0.2975, 101.54, _fid_orr(), 0.51
+    ic = bm.comoving_integral(z, om, orr, -1.0, 0.0)[0]
+    ez = float(bm.e_of_z(z, om, orr, -1.0, 0.0))
+    dm = bm.C_OVER_100_MPC * ic / p
+    dh = bm.C_OVER_100_MPC / (ez * p)
+    dv_model = bm.bao_vector([[z, 0.0, "DV_over_rs"]], om, p, orr)[0]
+    assert dv_model == pytest.approx((z * dm * dm * dh) ** (1.0 / 3.0), rel=1e-13)
+
+
+def _fit_like(om, p, s_om, s_p, starts=None, newton=(0.0, 0.0), double=None):
+    if starts is None:
+        starts = [{"start": [om, p], "x": [om, p], "chi2": 0.0, "success": True}]
+    if double is None:
+        double = (s_om, s_p)
+    return {
+        "omega_m_map": om,
+        "p_map_mpc": p,
+        "sigma_omega_m": s_om,
+        "sigma_p_mpc": s_p,
+        "starts": starts,
+        "newton_step": list(newton),
+        "sigma_at_double_step": list(double),
+    }
+
+
+def test_g2a_judge_applies_the_frozen_rules_at_their_edges():
+    d = _design()
+    spec = d["calibration_targets"]["G2a"]
+    (om_t, om_sd), (p_t, p_sd) = spec["targets"]["Omega_m"], spec["targets"]["h_r_d_mpc"]
+    judge = gate.judge_g2a
+    assert judge(_fit_like(om_t + 0.49 * om_sd, p_t - 0.49 * p_sd, om_sd, p_sd), d) == "PASS"
+    assert judge(_fit_like(om_t + 0.51 * om_sd, p_t, om_sd, p_sd), d) == "FAIL"
+    assert judge(_fit_like(om_t, p_t + 0.51 * p_sd, om_sd, p_sd), d) == "FAIL"
+    assert judge(_fit_like(om_t, p_t, 0.84 * om_sd, p_sd), d) == "FAIL"
+    assert judge(_fit_like(om_t, p_t, 0.86 * om_sd, p_sd), d) == "PASS"
+    assert judge(_fit_like(om_t, p_t, 1.16 * om_sd, p_sd), d) == "FAIL"
+    assert judge(_fit_like(om_t, p_t, om_sd, 1.16 * p_sd), d) == "FAIL"
+    assert judge(_fit_like(float("nan"), p_t, om_sd, p_sd), d) == "FAIL"
+    off_map = [{"start": [0.0, 0.0], "x": [om_t + 0.5 * om_sd, p_t], "chi2": 0.0, "success": True}]
+    assert judge(_fit_like(om_t, p_t, om_sd, p_sd, starts=off_map), d) == "FAIL"
+    unconverged = [{"start": [0.0, 0.0], "x": [om_t, p_t], "chi2": 0.0, "success": False}]
+    assert judge(_fit_like(om_t, p_t, om_sd, p_sd, starts=unconverged), d) == "FAIL"
+    assert judge(_fit_like(om_t, p_t, om_sd, p_sd, newton=(0.01 * om_sd, 0.0)), d) == "FAIL"
+    assert judge(_fit_like(om_t, p_t, om_sd, p_sd, double=(1.001 * om_sd, p_sd)), d) == "FAIL"
+
+
+def test_g2a_record_is_strict_current_and_self_consistent():
+    d = _design()
+    record = gate.load_json_strict(gate.CALIBRATION_PATH)
+    assert record["schema"] == gate.CALIBRATION_SCHEMA and record["stage"] == "G2a"
+    assert record["inputs"] == {name: gate.sha256_of(HERE / name) for name in gate.G2A_INPUTS}
+    assert record["checks"] == gate.g2a_checks(record["fit"], d)
+    assert record["grade"] == gate.judge_g2a(record["fit"], d)
+    assert gate.grade_g2a(d)[0] == record["grade"]
+
+
+def test_g2a_fit_reproduces_the_stored_record_to_1e6():
+    import calibrate_g2
+
+    d = _design()
+    stored = gate.load_json_strict(gate.CALIBRATION_PATH)
+    fresh = calibrate_g2.build_record(d)
+    for key in ("omega_m_map", "p_map_mpc", "sigma_omega_m", "sigma_p_mpc", "correlation", "chi2_min"):
+        assert abs(fresh["fit"][key] - stored["fit"][key]) < 1e-6 * max(1.0, abs(stored["fit"][key])), key
+    for label, row in stored["sensitivity"].items():
+        for key in ("omega_m_map", "p_map_mpc"):
+            assert abs(fresh["sensitivity"][label][key] - row[key]) < 1e-6, (label, key)
+    assert fresh["grade"] == stored["grade"]
+    assert fresh["inputs"] == stored["inputs"]
+
+
+def test_stale_g2a_record_is_pending_not_graded(tmp_path, monkeypatch):
+    d = _design()
+    record = gate.load_json_strict(gate.CALIBRATION_PATH)
+    record["inputs"]["bao_model.py"] = "0" * 64
+    target = tmp_path / "calibration_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_PATH", target)
+    grade, evidence = gate.grade_g2a(d)
+    assert grade == "PENDING" and "bao_model.py" in evidence["reason"]
+    assert gate.compute_grades(d)[0]["G2a"] == "PENDING"
+
+
+def test_missing_g2a_record_is_pending(tmp_path, monkeypatch):
+    monkeypatch.setattr(gate, "CALIBRATION_PATH", tmp_path / "absent.json")
+    assert gate.grade_g2a(_design())[0] == "PENDING"
+
+
+def test_g2a_record_that_disagrees_with_its_numbers_is_refused(tmp_path, monkeypatch):
+    record = gate.load_json_strict(gate.CALIBRATION_PATH)
+    record["grade"] = "FAIL" if record["grade"] == "PASS" else "PASS"
+    target = tmp_path / "calibration_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_PATH", target)
+    with pytest.raises(ValueError):
+        gate.grade_g2a(_design())

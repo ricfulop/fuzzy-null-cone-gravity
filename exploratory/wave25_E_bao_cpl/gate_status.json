@@ -15,6 +15,22 @@
       "rd_eq2_mpc": 147.2091468798678,
       "relative_difference": 0.0008100270573648706,
       "tolerance_fraction": 0.01
+    },
+    "G2a": {
+      "checks": {
+        "all": true,
+        "map_h_r_d_within_tolerance": true,
+        "map_omega_m_within_tolerance": true,
+        "newton_step_small": true,
+        "sigma_h_r_d_ratio_in_window": true,
+        "sigma_omega_m_ratio_in_window": true,
+        "sigma_stable_at_double_step": true,
+        "starts_converged_and_agree": true
+      },
+      "omega_m_map": 0.2971359551130375,
+      "p_map_mpc": 101.54910551738715,
+      "sigma_omega_m": 0.008615547368017118,
+      "sigma_p_mpc": 0.7358828695525059
     }
   },
   "frozen_derived": {
@@ -27,7 +43,7 @@
   "grades": {
     "G0": "PASS",
     "G1": "PASS",
-    "G2a": "PENDING",
+    "G2a": "PASS",
     "G2b": "PENDING",
     "G2c": "PENDING",
     "G3": "PENDING",
@@ -36,7 +52,6 @@
   "grid_run": false,
   "lane": "E-BAO",
   "pending": {
-    "G2a": "LCDM BAO-only calibration fit not yet run",
     "G2b": "LCDM BBN-calibrated calibration fit not yet run",
     "G2c": "w0waCDM BAO-only calibration fit not yet run",
     "G3": "region not computed, so the r_d bracket is not evaluated",

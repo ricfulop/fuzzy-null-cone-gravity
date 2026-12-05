@@ -1,6 +1,6 @@
 # E-BAO: BAO-only corridor for flat CPL dark energy, gate frozen before any grid
 
-**Verdict at this commit: `OPEN_GATE_PENDING`.** The gate is frozen, with six pre-grid amendments: A01–A04 from the cross-family audit #625, and A05–A06 by the lane before the first calibration fit. G0 (data pins) and G1 (Planck sound-horizon anchor) pass. The calibration fits G2a–c and the map gates G3–G4 are pending. No (w0, wa) map has been computed, and no Σ bound is claimed.
+**Verdict at this commit: `OPEN_GATE_PENDING`.** The gate is frozen, with six pre-grid amendments: A01–A04 from the cross-family audit #625, and A05–A06 by the lane before the first calibration fit. G0 (data pins), G1 (Planck sound-horizon anchor) and G2a (BAO-only ΛCDM calibration) pass. G2b–c (calibration fits) and the map gates G3–G4 are pending. No (w0, wa) map has been computed, and no Σ bound is claimed.
 
 ## Question
 
@@ -12,7 +12,7 @@ Which points of flat CPL dark energy, (w0, wa), does DESI DR2 BAO alone allow at
 |---|---|---|
 | G0 | sha256 of both DR2 files match the pins; 13 rows in the frozen layout; 13×13 covariance, symmetric, positive definite and finite | PASS |
 | G1 | eq. (2) sound horizon at the Planck base within 1% of r_drag = 147.09 Mpc | PASS (147.209 Mpc, 0.081%) |
-| G2a | flat ΛCDM, BAO-only: MAP reproduces Ω_m = 0.2975 ± 0.0086 and h r_d = 101.54 ± 0.73 Mpc within 0.5σ; Hessian σ ratios in [0.85, 1.15] | PENDING |
+| G2a | flat ΛCDM, BAO-only: MAP reproduces Ω_m = 0.2975 ± 0.0086 and h r_d = 101.54 ± 0.73 Mpc within 0.5σ; Hessian σ ratios in [0.85, 1.15] | PASS |
 | G2b | flat ΛCDM with the BBN prior: MAP reproduces Ω_m = 0.2977 ± 0.0086 and H0 = 68.51 ± 0.58 within 0.5σ | PENDING |
 | G2c | flat w0waCDM, BAO-only: Δχ²_MAP against ΛCDM inside [4.626, 5.049], the paper's 1.7σ band | PENDING |
 | G3 | region recomputed at r_d × {0.99, 1.00, 1.01}; ΛCDM Δχ² invariant within 0.01 at 0.99 and 1.01; absorbing ΛCDM h inside [0.45, 0.95]; a membership change gives RD_SENSITIVE only if these checks pass | PENDING |
@@ -50,7 +50,9 @@ A01–A04 were made after the cross-family audit #625 (swarm board, on commit 44
 - **G0.** DR2 mean: sha256 `9ac154ab…0585`, 13 rows. Covariance: sha256 `252a1432…e509`, 13×13, symmetric, Cholesky succeeds. Both hashes equal the pins and the hashes recorded in the wave17 (17F) and wave19 (19F) data manifests.
 - **G1.** eq. (2) at ω_b = 0.02237, ω_bc = 0.02237 + 0.1200 = 0.14237, N_eff = 3.046 gives r_d = 147.209 Mpc. The difference from 147.09 ± 0.26 Mpc is 0.12 Mpc, or 0.081%, inside the 1% tolerance. This checks the sound-horizon fit on the BBN path only. It does not test the BAO likelihood.
 - **G2c window.** Using the two-sided coverage convention of the paper (eq. 22), the 1.7σ preference with its ±0.05 rounding (N in [1.65, 1.75)) maps to Δχ² in [4.626, 5.049] for 2 dof.
-- Machine record: `gate_status.json`, written by `verdict.py`.
+- **G2a, BAO-only ΛCDM: PASS.** Free (Ω_m, P = h r_d) on the 13-point Gaussian, with Ω_r at h_fid = 0.6736 (A05). MAP Ω_m = 0.297136 ± 0.008616, against the target 0.2975 ± 0.0086 (0.04σ away). MAP P = 101.5491 ± 0.7359 Mpc, against 101.54 ± 0.73 (0.01σ away). σ ratios 1.0018 and 1.0081, inside [0.85, 1.15]. Correlation −0.9241, against the paper's −0.92. χ²_min = 10.284 for 11 dof. A06 solver checks, all passing: the four Nelder–Mead starts converge to the same point within 1e-8; the Newton step from the MAP is about 1e-7 σ; σ changes by under 2e-6 relative at doubled Hessian steps. Reproduce with `calibrate_g2.py`, which writes `calibration_status.json`. `verdict.py` regrades that record from its stored numbers and refuses it when the input hashes are stale or the grade disagrees with the numbers.
+- **G2a sensitivity (reported, not gated).** With Ω_r = 0, Ω_m = 0.297462 and P = 101.5398 Mpc, which are 0.04σ and 0.01σ from the fiducial. These agree with the Ω_m = 0.29746 and P = 101.540 in the cross-family pre-check of audit #625 (swarm board). With h = 0.60 and h = 0.75, the MAP moves by under 0.01σ in both parameters, so the A05 choice of h_fid does not affect G2a.
+- Machine records: `calibration_status.json` (G2a, written by `calibrate_g2.py`) and `gate_status.json` (written by `verdict.py`).
 
 ## Source notes
 
@@ -71,6 +73,9 @@ A01–A04 were made after the cross-family audit #625 (swarm board, on commit 44
 9. **Scope of the claim.** Nothing here claims evidence for or against evolving dark energy. The paper's statement that w_a = 0 is not excluded at 95% for BAO-only data is a prediction that the map will be checked against (G2c and the map), not an input.
 10. **Post-grid exports are fixed in advance.** A region record must report LCDM membership and Δχ² at each r_d factor, and the touch flag as a boolean. The verdict refuses records that break this (A03): non-bool flags, and Δχ² that is missing, non-finite, negative or inconsistent with membership. h and H0 at each factor are reported, not gated.
 11. **Radiation term double count.** The radiation term (1 + 0.2271 N_eff) counts neutrino energy that ω_ν also enters through Ω_m. The audit reports a ~1.013 factor and Δχ² ≈ 1.7×10⁻³ from this. It is logged, not corrected in this gate.
+12. **G2a checks the likelihood implementation, not DESI's chain.** The fit uses the Gaussian 13-point file. The MAP lies within 0.05σ of the paper's BAO-only ΛCDM values, and the σ ratios are within 1% of 1, but this is one calibration point. It does not test the shape of DESI's posterior.
+13. **A G2a pass says nothing about the map.** G2b (BBN-profiled ΛCDM), G2c (w0waCDM against ΛCDM) and the grid are still pending, so the verdict remains `OPEN_GATE_PENDING`.
+14. **The A06 solver checks are part of the grade.** A non-converged or unstable fit grades G2a FAIL, which stops the lane (STOP_CALIBRATION). It is not rescued by a second run with new settings. Any change to `bao_model.py`, `calibrate_g2.py` or `design_gate.json` makes the record stale, and the verdict then reports G2a PENDING until the fit is rerun.
 
 ## Reproduce
 

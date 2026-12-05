@@ -1,0 +1,149 @@
+{
+  "checks": {
+    "all": true,
+    "map_h_r_d_within_tolerance": true,
+    "map_omega_m_within_tolerance": true,
+    "newton_step_small": true,
+    "sigma_h_r_d_ratio_in_window": true,
+    "sigma_omega_m_ratio_in_window": true,
+    "sigma_stable_at_double_step": true,
+    "starts_converged_and_agree": true
+  },
+  "fit": {
+    "chi2_min": 10.28403411763575,
+    "correlation": -0.9240615722520232,
+    "cov": [
+      [
+        7.422765645054668e-05,
+        -0.0058585815273804265
+      ],
+      [
+        -0.0058585815273804265,
+        0.5415235977008305
+      ]
+    ],
+    "gradient": [
+      2.9124080924702863e-05,
+      7.901590493020194e-07
+    ],
+    "h_fid": 0.6736,
+    "hessian": [
+      [
+        184409.66531585442,
+        1995.0729077677918
+      ],
+      [
+        1995.0729077677918,
+        25.27737912316752
+      ]
+    ],
+    "newton_step": [
+      1.2336994683082631e-09,
+      -1.2863198431325029e-07
+    ],
+    "omega_m_map": 0.2971359551130375,
+    "omega_r": 9.217295956494267e-05,
+    "p_map_mpc": 101.54910551738715,
+    "sigma_at_double_step": [
+      0.008615562098549795,
+      0.7358843323058114
+    ],
+    "sigma_omega_m": 0.008615547368017118,
+    "sigma_p_mpc": 0.7358828695525059,
+    "starts": [
+      {
+        "chi2": 10.284034117635807,
+        "start": [
+          0.2,
+          95.0
+        ],
+        "success": true,
+        "x": [
+          0.2971359549979938,
+          101.54910544217604
+        ]
+      },
+      {
+        "chi2": 10.28403411763575,
+        "start": [
+          0.3,
+          101.0
+        ],
+        "success": true,
+        "x": [
+          0.2971359551130375,
+          101.54910551738715
+        ]
+      },
+      {
+        "chi2": 10.284034117635763,
+        "start": [
+          0.4,
+          110.0
+        ],
+        "success": true,
+        "x": [
+          0.2971359546924849,
+          101.54910547793699
+        ]
+      },
+      {
+        "chi2": 10.284034117635755,
+        "start": [
+          0.25,
+          105.0
+        ],
+        "success": true,
+        "x": [
+          0.29713595451545927,
+          101.54910551522022
+        ]
+      }
+    ],
+    "steps": [
+      1e-05,
+      0.0001
+    ]
+  },
+  "grade": "PASS",
+  "inputs": {
+    "bao_model.py": "495042f5b81c184ebd0fbffca67a1103a74a2e805dd29bc9e5042ec964c3aadb",
+    "calibrate_g2.py": "ad1d40419adcaedaf57d50d43e81c3549a3cba1409f23b02336601d3be6c1eb4",
+    "data/desi_gaussian_bao_ALL_GCcomb_cov.txt": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+    "data/desi_gaussian_bao_ALL_GCcomb_mean.txt": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+    "design_gate.json": "84771fc316d32ba88a67cf12510fb588fb1ff2cd65677a618c22a1d5895c8ccd"
+  },
+  "lane": "E-BAO",
+  "model": "flat LCDM, BAO-only, (Omega_m, P = h r_d) free, Omega_r at h_fid (A05), DESI DR2 13-point Gaussian mean and covariance",
+  "schema": "wave25-E-bao-cpl/calibration-g2a/v1",
+  "sensitivity": {
+    "h_0.60": {
+      "omega_m_map": 0.2970511149273819,
+      "omega_r": 0.00011617299574222224,
+      "p_map_mpc": 101.55153534076902,
+      "shift_omega_m_in_fiducial_sigma": -0.009847335523976469,
+      "shift_p_in_fiducial_sigma": 0.0033019159466935516,
+      "sigma_omega_m": 0.008615499540942768,
+      "sigma_p_mpc": 0.7359323906953597
+    },
+    "h_0.75": {
+      "omega_m_map": 0.2971989587988333,
+      "omega_r": 7.435071727502223e-05,
+      "p_map_mpc": 101.54730109023784,
+      "shift_omega_m_in_fiducial_sigma": 0.0073127896701838165,
+      "shift_p_in_fiducial_sigma": -0.002452057554223132,
+      "sigma_omega_m": 0.008615591443935115,
+      "sigma_p_mpc": 0.7358469479595047
+    },
+    "omega_r_zero": {
+      "omega_m_map": 0.29746181987545955,
+      "omega_r": 0.0,
+      "p_map_mpc": 101.53977316080837,
+      "shift_omega_m_in_fiducial_sigma": 0.03782287398613389,
+      "shift_p_in_fiducial_sigma": -0.012681850556538081,
+      "sigma_omega_m": 0.008615761375383462,
+      "sigma_p_mpc": 0.7356956750109976
+    }
+  },
+  "stage": "G2a"
+}

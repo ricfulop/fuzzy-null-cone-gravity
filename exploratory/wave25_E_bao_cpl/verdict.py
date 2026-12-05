@@ -1,7 +1,8 @@
 """Frozen E-BAO gate: pre-grid evaluation and the grade-driven verdict map.
 
 Lane E-BAO, wave 25. Running this file rewrites gate_status.json. It evaluates
-G0 (data pins) and G1 (Planck sound-horizon anchor). G2a-c (calibration fits),
+G0 (data pins) and G1 (Planck sound-horizon anchor) are evaluated here. G2a is graded
+from calibration_status.json, written by calibrate_g2.py. G2b-c (calibration fits),
 G3 (r_d bracket) and G4 (grid closure) stay PENDING until the model and the
 (w0, wa) map exist. The verdict map is driven by grades; test_gate.py checks
 its reachability and its single-grade flips.
@@ -35,6 +36,15 @@ VERDICT_CLASSES = (
     "REGION_TOUCHES_PRIOR_BOX",
     "LCDM_INSIDE_95",
     "LCDM_OUTSIDE_95",
+)
+CALIBRATION_PATH = HERE / "calibration_status.json"
+CALIBRATION_SCHEMA = "wave25-E-bao-cpl/calibration-g2a/v1"
+G2A_INPUTS = (
+    "design_gate.json",
+    "data/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+    "data/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+    "bao_model.py",
+    "calibrate_g2.py",
 )
 PENDING_REASON = {
     "G2a": "LCDM BAO-only calibration fit not yet run",
@@ -180,19 +190,87 @@ def grade_g1(design):
     }
 
 
+def g2a_checks(fit, design):
+    """Each frozen G2a rule and A06 solver check as a boolean, from the stored fit numbers only.
+
+    A missing key raises. A non-finite number fails every comparison it enters, so it cannot pass.
+    """
+    spec = design["calibration_targets"]["G2a"]
+    pre = spec["numerical_preconditions"]
+    (om_target, om_sd), (p_target, p_sd) = spec["targets"]["Omega_m"], spec["targets"]["h_r_d_mpc"]
+    lo, hi = spec["sigma_ratio_window"]
+    tol = spec["tolerance_sigma"]
+    om, p = fit["omega_m_map"], fit["p_map_mpc"]
+    s_om, s_p = fit["sigma_omega_m"], fit["sigma_p_mpc"]
+    newton_om, newton_p = fit["newton_step"]
+    s2_om, s2_p = fit["sigma_at_double_step"]
+    starts = fit["starts"]
+    checks = {
+        "map_omega_m_within_tolerance": abs(om - om_target) <= tol * om_sd,
+        "map_h_r_d_within_tolerance": abs(p - p_target) <= tol * p_sd,
+        "sigma_omega_m_ratio_in_window": lo <= s_om / om_sd <= hi,
+        "sigma_h_r_d_ratio_in_window": lo <= s_p / p_sd <= hi,
+        "starts_converged_and_agree": bool(starts)
+        and all(
+            start["success"] is True
+            and abs(start["x"][0] - om) <= pre["start_agreement_sigma"] * s_om
+            and abs(start["x"][1] - p) <= pre["start_agreement_sigma"] * s_p
+            for start in starts
+        ),
+        "newton_step_small": abs(newton_om) <= pre["newton_step_sigma"] * s_om
+        and abs(newton_p) <= pre["newton_step_sigma"] * s_p,
+        "sigma_stable_at_double_step": abs(s2_om - s_om) <= pre["sigma_double_step_relative"] * s_om
+        and abs(s2_p - s_p) <= pre["sigma_double_step_relative"] * s_p,
+    }
+    checks["all"] = all(checks.values())
+    return checks
+
+
+def judge_g2a(fit, design):
+    return "PASS" if g2a_checks(fit, design)["all"] else "FAIL"
+
+
+def grade_g2a(design):
+    """G2a from calibration_status.json. No record or stale inputs give PENDING. A record that disagrees with its own numbers raises."""
+    if not CALIBRATION_PATH.exists():
+        return "PENDING", {"reason": PENDING_REASON["G2a"]}
+    record = load_json_strict(CALIBRATION_PATH)
+    if record.get("schema") != CALIBRATION_SCHEMA or record.get("stage") != "G2a":
+        raise ValueError("calibration_status.json is not a G2a record")
+    inputs = record["inputs"]
+    if set(inputs) != set(G2A_INPUTS):
+        raise ValueError("G2a record must carry exactly the hashes: " + ", ".join(G2A_INPUTS))
+    stale = [name for name in G2A_INPUTS if sha256_of(HERE / name) != inputs[name]]
+    if stale:
+        return "PENDING", {"reason": "stale G2a record, inputs changed since the fit: " + ", ".join(stale)}
+    checks = g2a_checks(record["fit"], design)
+    grade = "PASS" if checks["all"] else "FAIL"
+    if record["grade"] != grade or record["checks"] != checks:
+        raise ValueError("G2a record disagrees with its own stored numbers")
+    fit = record["fit"]
+    return grade, {
+        "checks": checks,
+        "omega_m_map": fit["omega_m_map"],
+        "p_map_mpc": fit["p_map_mpc"],
+        "sigma_omega_m": fit["sigma_omega_m"],
+        "sigma_p_mpc": fit["sigma_p_mpc"],
+    }
+
+
 def compute_grades(design):
     g0, e0 = grade_g0(design)
     g1, e1 = grade_g1(design)
+    g2a, e2a = grade_g2a(design)
     grades = {
         "G0": g0,
         "G1": g1,
-        "G2a": "PENDING",
+        "G2a": g2a,
         "G2b": "PENDING",
         "G2c": "PENDING",
         "G3": "PENDING",
         "G4": "PENDING",
     }
-    return grades, {"G0": e0, "G1": e1}
+    return grades, {"G0": e0, "G1": e1, "G2a": e2a}
 
 
 def _check_region(region):
