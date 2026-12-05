@@ -254,3 +254,9 @@ def test_probe_is_read_only_and_reads_sources_from_git():
     }
     assert not calls & {"write_text", "write_bytes", "unlink", "rmtree", "mkdir", "touch", "rename", "remove"}
     assert '"show"' in src
+
+
+def test_fast_fail_names_git_dir_when_the_matrix_commit_is_unreadable(tmp_path, monkeypatch):
+    monkeypatch.setenv("GIT_DIR", str(tmp_path))  # an empty directory is not a repository
+    with pytest.raises(RuntimeError, match="GIT_DIR"):
+        probe.require_matrix_commit()

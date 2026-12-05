@@ -74,6 +74,24 @@ def git_show(rel: str) -> bytes:
     ).stdout
 
 
+def require_matrix_commit() -> None:
+    """Fail fast, naming GIT_DIR, when the matrix commit is unreadable from this lane.
+
+    A bare copy of the lane has no object store, so each git show would fail deep inside the loader. Replays
+    outside the repository need GIT_DIR=<repo>/.git (for a worktree, the main repository's .git).
+    """
+    done = subprocess.run(
+        ["git", "-C", str(LANE), "rev-parse", "--verify", "--quiet", f"{MATRIX_COMMIT}^{{commit}}"],
+        capture_output=True,
+        text=True,
+    )
+    if done.returncode != 0:
+        raise RuntimeError(
+            f"matrix commit {MATRIX_COMMIT} is not readable from {LANE}; "
+            "set GIT_DIR to the repository's .git directory and rerun"
+        )
+
+
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -401,6 +419,7 @@ def census(rep: types.ModuleType, clf: types.ModuleType, path: Path, expected_sh
 
 
 def build_report() -> dict[str, Any]:
+    require_matrix_commit()
     gate_bytes = git_show("design_gate.json")
     clf_bytes = git_show("classifier.py")
     repro_bytes = git_show("reproduce.py")
