@@ -1213,3 +1213,78 @@ def test_a10_an_extreme_hessian_is_refused_by_the_g2b_checks_without_a_warning()
     assert checks["cov_is_twice_inverse_hessian"] is False
     assert checks["newton_step_is_minus_hinv_gradient"] is False
     assert checks["all"] is False
+
+
+# --- A11: equilibrated, Cholesky-based guards for the stored pairs ---------------------------------
+
+G2A_SCALES = [(1e-140, 1e140), (1e-10, 1e10), (1.0, 1.0), (1e10, 1e-10), (1e140, 1e-140)]
+G2B_SCALES = [(1e-140, 1.0, 1e140), (1e-10, 1.0, 1e10), (1.0, 1.0, 1.0), (1e10, 1.0, 1e-10), (1e140, 1e-140, 1.0)]
+
+
+def _a11_pair(record):
+    path = gate.CALIBRATION_PATH if record == "G2a" else gate.CALIBRATION_G2B_PATH
+    fit = gate.load_json_strict(path)["fit"]
+    return np.asarray(fit["cov"], dtype=float), np.asarray(fit["hessian"], dtype=float)
+
+
+def _a11_rescaled(cov, hess, scales):
+    # x = S y: the Hessian transforms as S H S and the covariance as S^-1 Cov S^-1, so the pair stays consistent
+    s = np.asarray(scales, dtype=float)
+    return (cov / s[:, None]) / s[None, :], (hess * s[:, None]) * s[None, :]
+
+
+def test_a11_is_recorded_before_the_g2c_fit():
+    a11 = [a for a in _design()["amendments"] if a["id"] == "A11"]
+    assert len(a11) == 1
+    assert a11[0]["pre_grid"] is True and a11[0]["before_calibration_fit"] is True
+    assert set(a11[0]["amends"]) == {"calibration_targets.G2a", "calibration_targets.G2b", "gates.G2a", "gates.G2b"}
+
+
+def test_a11_archived_pairs_pass_the_equilibrated_guards():
+    cov, hess = _a11_pair("G2a")
+    assert gate._cov_is_twice_inverse_hessian_n(cov.tolist(), hess.tolist()) is True
+    cov, hess = _a11_pair("G2b")
+    assert gate._cov_is_twice_inverse_hessian_n(cov.tolist(), hess.tolist()) is True
+    assert gate._hessian_is_symmetric_positive_definite(hess.tolist()) is True
+
+
+@pytest.mark.parametrize("scales", G2A_SCALES)
+def test_a11_the_genuine_g2a_pair_passes_under_diagonal_rescalings(scales):
+    cov, hess = _a11_rescaled(*_a11_pair("G2a"), scales)
+    assert gate._cov_is_twice_inverse_hessian_n(cov.tolist(), hess.tolist()) is True
+
+
+@pytest.mark.parametrize("scales", G2B_SCALES)
+def test_a11_the_genuine_g2b_pair_passes_under_diagonal_rescalings(scales):
+    cov, hess = _a11_rescaled(*_a11_pair("G2b"), scales)
+    assert gate._cov_is_twice_inverse_hessian_n(cov.tolist(), hess.tolist()) is True
+    assert gate._hessian_is_symmetric_positive_definite(hess.tolist()) is True
+
+
+@pytest.mark.parametrize("record, scales_list", [("G2a", G2A_SCALES), ("G2b", G2B_SCALES)])
+def test_a11_a_factor_two_variance_error_is_refused_under_every_rescaling(record, scales_list):
+    base_cov, base_hess = _a11_pair(record)
+    for scales in scales_list:
+        cov, hess = _a11_rescaled(base_cov, base_hess, scales)
+        for i in range(base_cov.shape[0]):
+            bad = cov.copy()
+            bad[i, i] *= 2.0
+            assert gate._cov_is_twice_inverse_hessian_n(bad.tolist(), hess.tolist()) is False
+
+
+@pytest.mark.parametrize("sign", [1.0, -1.0])
+def test_a11_an_extreme_asymmetric_pair_is_refused_without_a_warning(sign):
+    hess = [[1.0, sign * 1e308], [-sign * 1e308, 1.0]]
+    cov = [[2.0, 0.0], [0.0, 2.0]]
+    assert gate._hessian_is_symmetric_positive_definite(hess) is False
+    assert gate._positive_definite_pair(cov, hess) is False
+    assert gate._cov_is_twice_inverse_hessian_n(cov, hess) is False
+
+
+@pytest.mark.parametrize("sign", [1.0, -1.0])
+def test_a11_the_full_g2b_grader_refuses_an_extreme_asymmetric_hessian_without_a_warning(sign):
+    fit = _stored_g2b_fit()
+    fit["hessian"] = [[1.0, sign * 1e308, 0.0], [-sign * 1e308, 1.0, 0.0], [0.0, 0.0, 1.0]]
+    checks = gate.g2b_checks(fit, _design())
+    assert checks["hessian_symmetric_positive_definite"] is False
+    assert gate.judge_g2b(fit, _design()) == "FAIL"

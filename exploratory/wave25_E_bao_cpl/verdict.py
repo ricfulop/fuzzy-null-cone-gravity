@@ -273,17 +273,49 @@ def _cov_matches_sigmas(fit):
     )
 
 
+def _symmetric_within_tolerance(mat):
+    return bool(np.allclose(mat, mat.T, rtol=1e-9, atol=0.0))
+
+
+def _equilibrate(hess):
+    """Jacobi equilibration of a Hessian (A11): D = diag(sqrt(H_ii)) and H -> D^-1 H D^-1, which has unit diagonal.
+
+    The scaling is applied in two stages, row and then column, so that no product of two scales is ever formed.
+    """
+    d = np.sqrt(np.diag(hess))
+    s = 1.0 / d
+    return d, (hess * s[:, None]) * s[None, :]
+
+
+def _equilibrate_pair(cov, hess):
+    """The stored pair under the same equilibration (A11): Cov -> D Cov D with H -> D^-1 H D^-1.
+
+    A diagonal congruence leaves the A09 residual unchanged in exact arithmetic, so only rounding can move. Rounding in
+    the equilibrated pair does not depend on the parameter units, which the raw spectrum does (board #1964).
+    """
+    d, hess_eq = _equilibrate(hess)
+    return (cov * d[:, None]) * d[None, :], hess_eq
+
+
 def _positive_definite_pair(cov, hess):
-    """The producer refuses a Hessian with a non-positive eigenvalue (calibrate_g2.py). The stored pair must therefore be
-    symmetric, the Hessian's eigenvalues must all be positive, and Cov must have a Cholesky factor."""
-    for matrix in (cov, hess):
-        if not np.allclose(matrix, matrix.T, rtol=1e-9, atol=0.0):
-            return False
-    if not np.all(np.linalg.eigvalsh(hess) > 0.0):
-        return False
+    """The stored pair is symmetric, the Hessian is positive definite, and Cov has a Cholesky factor (A07, A09, A11).
+
+    Positive definiteness is decided by a successful Cholesky factorization of the equilibrated matrices. The eigenvalues
+    of the raw Hessian are not used: their rounding is relative to the largest entry, so the verdict would depend on the
+    parameter units. Overflow and invalid operations are refused, not warned.
+    """
+    cov = np.asarray(cov, dtype=float)
+    hess = np.asarray(hess, dtype=float)
     try:
-        np.linalg.cholesky(cov)
-    except np.linalg.LinAlgError:
+        with np.errstate(over="raise", invalid="raise"):
+            if not (_symmetric_within_tolerance(cov) and _symmetric_within_tolerance(hess)):
+                return False
+            if not np.all(np.diag(hess) > 0.0):
+                return False
+            cov_eq, hess_eq = _equilibrate_pair(cov, hess)
+            np.linalg.cholesky(hess_eq)
+            np.linalg.cholesky(cov_eq)
+    except (FloatingPointError, np.linalg.LinAlgError):
         return False
     return True
 
@@ -395,22 +427,29 @@ def _all_finite(*values):
 
 
 def _hessian_is_symmetric_positive_definite(hess):
-    """A07 check (iv): the stored Hessian of chi2 is symmetric, and all its eigenvalues are positive."""
+    """A07 check (iv): the stored Hessian of chi2 is symmetric and positive definite (A11: a guarded Cholesky test)."""
     if not _all_finite(hess):
         return False
     mat = np.asarray(hess, dtype=float)
-    if not np.allclose(mat, mat.T, rtol=1e-9, atol=0.0):
+    try:
+        with np.errstate(over="raise", invalid="raise"):
+            if not _symmetric_within_tolerance(mat):
+                return False
+            if not np.all(np.diag(mat) > 0.0):
+                return False
+            _, mat_eq = _equilibrate(mat)
+            np.linalg.cholesky(mat_eq)
+    except (FloatingPointError, np.linalg.LinAlgError):
         return False
-    return bool(np.all(np.linalg.eigvalsh(mat) > 0.0))
+    return True
 
 
 def _cov_is_twice_inverse_hessian_n(cov, hess):
-    """Cov = 2 H^-1 with H the Hessian of chi2, both positive definite (A06), in the scale-free form of A09.
+    """Cov = 2 H^-1 with H the Hessian of chi2, both positive definite (A06), in the equilibrated form of A09 and A11.
 
-    With H = L L^T (Cholesky), Cov = 2 H^-1 is equivalent to 0.5 L^T Cov L = I. The full 2-norm of that residual is
-    dimensionless and unchanged by a diagonal rescaling of the parameters, so no entry of Cov can hide behind a
-    tolerance set by another entry, as an absolute tolerance does. H is never inverted. Overflow and invalid
-    operations are refused, not warned.
+    With H = L L^T (Cholesky of the equilibrated Hessian), Cov = 2 H^-1 is equivalent to 0.5 L^T Cov L = I. The full
+    2-norm of that residual is dimensionless and unchanged by a diagonal rescaling of the parameters, so no entry of Cov
+    can hide behind a tolerance set by another entry. H is never inverted. Overflow and invalid operations read as FAIL.
     """
     if not _all_finite(cov, hess):
         return False
@@ -420,8 +459,9 @@ def _cov_is_twice_inverse_hessian_n(cov, hess):
         with np.errstate(over="raise", invalid="raise"):
             if not _positive_definite_pair(mat_c, mat_h):
                 return False
-            factor = np.linalg.cholesky(mat_h)
-            congruence = 0.5 * (factor.T @ mat_c @ factor)
+            cov_eq, hess_eq = _equilibrate_pair(mat_c, mat_h)
+            factor = np.linalg.cholesky(hess_eq)
+            congruence = 0.5 * (factor.T @ cov_eq @ factor)
             if not np.all(np.isfinite(congruence)):
                 return False
             residual = np.linalg.norm(congruence - np.eye(mat_h.shape[0]), 2)
