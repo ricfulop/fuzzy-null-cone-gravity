@@ -8,3 +8,7 @@ D06	Hadrons boxed between perturbative quarks and charged pi/K sQED	Light-quark 
 D07	Paper PDF kept out of repo; only URL and sha256 recorded	Redistribution; provenance via hash
 D08	R_tail split as C_inf(b) (l=infinity Bessel limit) plus finite-l correction	Numerics show finite-l values exceed C_inf by O(l^-4) at the critical b; the l=infinity limit is binding
 D09	C_inf evaluated by Bessel/Struve recursion I_n=J1/b+(n-1)J0/b^2-(n-1)^2 I_{n-2}/b^2	Quadrature of oscillatory J0 too slow at b>300; closed form matches quadrature to 16 digits
+D10	RETRACTION of f87b5c8 numerical claim (min C_inf b^3 = 4.77e-5 at b=289.75, positive at c1=28.0033)	Cross-family audit argon #691 (HMRV01 CRITICAL): negative troughs of width < 0.25 at b in [296.05,321.18] were missed by the 0.25 grid; confirmed independently by cinf_cert.py (NEGATIVE at b=296.0625, value -2.18e-12). g1_tail_numerics.json kept as original evidence
+D11	cinf_cert.py: drop sympy nsimplify on phi coefficients	nsimplify turned the exact p^6 coefficient at c1=28.1 into an irrational expression; exact Rational arithmetic now used
+D12	G3 beta baseline amended post-freeze to beta_Dirac = -N_c Q^2 alpha/(360 pi m^2), beta_scalar = +Q^2 alpha/(720 pi m^2)	photon 233fce1/7cf6eea heat-kernel + amplitude map, lumen f10e255, swift-cipher #390; supersedes F-T3-01 row (#348), which is kept as a sensitivity row; HMRV printed beta-hat is 1/2 of true value
+D13	C_inf tail region starts at b_hi = 1000 (was 6000 in draft)	Amplitude bound certifies from b=600 for c1>=28.01; 1000 leaves margin
