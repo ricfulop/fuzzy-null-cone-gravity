@@ -1,0 +1,12 @@
+<view headline="partial_g0_pass">
+  <text>Bounded Table V audit only: {net_10_families} net 10 families, {net_bar5_families} net bar5 families, {vectorlike_5_pairs} vectorlike 5 pairs, SU(5)^3 anomaly coefficient {su5_cubic_anomaly_coefficient}; peak RSS {peak_rss_mib} MiB. Broader G0 remains OPEN.</text>
+</view>
+<signal name="partial_g0_pass" label="Partial G0 result" unit="boolean" digits="0" better="higher" labels='{"1":"PARTIAL_G0_PASS","0":"SCOPED_FAIL"}' />
+<signal name="net_10_families" label="Net 10 families" unit="families" digits="0" better="higher" />
+<signal name="net_bar5_families" label="Net bar5 families" unit="families" digits="0" better="higher" />
+<signal name="vectorlike_5_pairs" label="Vectorlike 5 pairs" unit="pairs" digits="0" />
+<signal name="su5_cubic_anomaly_coefficient" label="SU(5)^3 anomaly coefficient" unit="coefficient" digits="0" />
+<signal name="rows_checked" label="Source rows checked" unit="rows" digits="0" />
+<signal name="loadavg_1m" label="Spark 1-minute load" unit="load" digits="2" />
+<signal name="mem_available_mib" label="Start MemAvailable" unit="MiB" digits="0" />
+<signal name="peak_rss_mib" label="Peak RSS" unit="MiB" digits="0" />

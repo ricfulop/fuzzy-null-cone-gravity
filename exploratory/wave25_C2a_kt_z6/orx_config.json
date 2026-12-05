@@ -1,0 +1,14 @@
+{
+  "plan": [
+    {"phase": "guard", "of": 1, "unit": "preflight_checks"},
+    {"phase": "audit", "of": 8, "unit": "source_rows"},
+    {"phase": "export", "of": 1, "unit": "handoff"}
+  ],
+  "brief": {
+    "question": "Does the frozen F1 Table V SU(5)-charged spectrum reproduce three net 10+bar5 families and zero cubic SU(5) anomaly?",
+    "healthy": "The guard, all eight frozen source rows, the strict-JSON export, and the source/input hashes complete. Verdict remains partial G0 only.",
+    "noise": "Runtime and load variation are operational metadata only; they do not change the exact integer index result.",
+    "worth_a_flag": "Any ABORTED_GUARD, source hash mismatch, unexpected index/anomaly, missing peak RSS, or handoff tamper requires review; do not infer a full G0, C1, or C2 pass."
+  },
+  "watch": {"minGapS": 30, "maxGapS": 300}
+}

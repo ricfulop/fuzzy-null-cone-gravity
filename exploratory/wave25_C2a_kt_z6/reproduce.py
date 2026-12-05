@@ -335,6 +335,7 @@ def run_audit() -> dict[str, Any]:
     HANDOFF_PATH.write_text(json.dumps(handoff, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     validate_handoff(handoff, core_summary)
     _orx_report("export", 1, 1, "handoff", {
+        "partial_g0_pass": 1,
         "net_10_families": summary["net_10_families"],
         "net_bar5_families": summary["net_bar5_families"],
         "vectorlike_5_pairs": summary["vectorlike_5_pairs"],
