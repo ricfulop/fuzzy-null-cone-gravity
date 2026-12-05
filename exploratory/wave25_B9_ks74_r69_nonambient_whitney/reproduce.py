@@ -25,7 +25,7 @@ from verdict_guarded import evaluate_guarded_verdict  # noqa: E402
 from verify_zero_import import run_zero_import_verification  # noqa: E402
 
 
-AMEND01_SHA256 = "03e2c4d1ce42f073e1353999558490785af6db9ce93f298dfdbcb1541fc069e8"
+AMEND01_SHA256 = "3b8d5885bf415c8b02a8dca25452ffee9fe70629a7ff6704dd22b8f1aa10ed41"
 BANNED_TOKEN = (chr(111) + chr(114) + chr(120)).encode("ascii")
 
 
@@ -221,6 +221,9 @@ def build_summary_and_handoff(root: Path) -> dict[str, Any]:
         },
         "W3_gauge_instanton_tadpole": {
             "status": w3["status"],
+            "w2_canonical_witness_label": amend["w2_re_tau_clarification"][
+                "canonical_witness_label"
+            ],
             "w2_s1_exact": w3["flux_witness_pinned_from_xb6b"]["s1"],
             "w2_s2_exact": w3["flux_witness_pinned_from_xb6b"]["s2"],
             "w2_q_pfv_quotient": w3["w2_q_pfv_quotient"],
@@ -228,6 +231,12 @@ def build_summary_and_handoff(root: Path) -> dict[str, Any]:
             "w2_case1_headroom_quotient": w3["w2_case1_headroom_quotient"],
             "w2_re_tau_exact": w3["w2_re_tau_exact"],
             "w2_two_shell_re_tau_exact": w3["w2_two_shell_re_tau_exact"],
+            "w2_five_shell_tau_re": w3["flux_witness_pinned_from_xb6b"][
+                "five_shell_tau_re"
+            ],
+            "w2_covariant_DW_tau_re": w3["flux_witness_pinned_from_xb6b"][
+                "covariant_DW_tau_re"
+            ],
             "w2_five_shell_gs": w3["flux_witness_pinned_from_xb6b"]["five_shell_gs"],
             "w2_five_shell_w0_dkm": w3["flux_witness_pinned_from_xb6b"]["five_shell_w0_dkm"],
             "w2_covariant_DW_gs": w3["flux_witness_pinned_from_xb6b"]["covariant_DW_gs"],

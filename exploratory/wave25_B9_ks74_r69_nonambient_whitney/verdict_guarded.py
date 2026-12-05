@@ -43,7 +43,8 @@ def evaluate_guarded_verdict(
         w3 = summary.get("W3_gauge_instanton_tadpole", {})
         w2 = summary.get("W2_nikulin_lattice", {})
 
-        # 1. Verify exact w[2] phase identity (s2 - s1) * Re(tau)_2shell == 1/2
+        # 1. Verify exact w[2] phase identity (s2 - s1) * Re(tau)_2shell == 1/2,
+        #    canonical renamed witness label, and solved 80-digit Re(tau) rows
         try:
             s1 = Fraction(w3.get("w2_s1_exact", ""))
             s2 = Fraction(w3.get("w2_s2_exact", ""))
@@ -58,6 +59,18 @@ def evaluate_guarded_verdict(
             if (s2 - s1) * re_tau_2s != phase or phase != Fraction(1, 2):
                 extra_errors.append(
                     f"AMEND01 phase identity failed: ({s2}-{s1})*{re_tau_2s} != {phase}"
+                )
+            if w3.get("w2_canonical_witness_label") != w2_clar["canonical_witness_label"]:
+                extra_errors.append(
+                    f"AMEND01 canonical witness label mismatch: {w3.get('w2_canonical_witness_label')!r}"
+                )
+            if w3.get("w2_five_shell_tau_re") != w2_clar["five_shell_tau_re"]:
+                extra_errors.append(
+                    f"AMEND01 five_shell_tau_re mismatch: {w3.get('w2_five_shell_tau_re')!r}"
+                )
+            if w3.get("w2_covariant_DW_tau_re") != w2_clar["covariant_DW_tau_re"]:
+                extra_errors.append(
+                    f"AMEND01 covariant_DW_tau_re mismatch: {w3.get('w2_covariant_DW_tau_re')!r}"
                 )
         except (ValueError, ZeroDivisionError, KeyError, TypeError) as exc:
             extra_errors.append(f"AMEND01 w[2] phase check failed: {exc}")

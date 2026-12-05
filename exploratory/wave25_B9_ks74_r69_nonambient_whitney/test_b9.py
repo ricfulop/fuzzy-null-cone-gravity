@@ -191,9 +191,24 @@ def test_amend01_verdict_guarded_negative_guards() -> None:
         == "WHITNEY_FORCED_FACTORIZED_NONAMBIENT_ONLY_CONDITIONAL"
     )
 
-    # Wrong 2-shell Re(tau) rejected
+    # Wrong 2-shell Re(tau) rejected (flipped from Task-0: "1/2" as seed is rejected)
     s = copy.deepcopy(base_summary)
     s["W3_gauge_instanton_tadpole"]["w2_two_shell_re_tau_exact"] = "1/2"
+    assert evaluate_guarded_verdict(s, gate, amend)["verdict"] == "INCONCLUSIVE_OPEN"
+
+    # Superseded misnamed Task-0 witness label rejected
+    s = copy.deepcopy(base_summary)
+    s["W3_gauge_instanton_tadpole"]["w2_canonical_witness_label"] = (
+        "KS_74_4_28_w2_same_sign_Re_tau_half"
+    )
+    assert evaluate_guarded_verdict(s, gate, amend)["verdict"] == "INCONCLUSIVE_OPEN"
+
+    # Wrong solved 5-shell or covariant Re(tau) rejected
+    s = copy.deepcopy(base_summary)
+    s["W3_gauge_instanton_tadpole"]["w2_five_shell_tau_re"] = 0.5
+    assert evaluate_guarded_verdict(s, gate, amend)["verdict"] == "INCONCLUSIVE_OPEN"
+    s = copy.deepcopy(base_summary)
+    s["W3_gauge_instanton_tadpole"]["w2_covariant_DW_tau_re"] = 0.5
     assert evaluate_guarded_verdict(s, gate, amend)["verdict"] == "INCONCLUSIVE_OPEN"
 
     # Extra isotropic element breaks automatic primitivity -> rejected

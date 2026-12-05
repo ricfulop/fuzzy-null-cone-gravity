@@ -8,9 +8,11 @@
     "verdict.py": "fc34b5128481514bbefdbfe7f730a4006706c0d6d112d81519a3115eae8f90f2",
     "test_gate.py": "f463d0837d1d9fe1ad4f7331788eb16fa866e4c12e418b752aba85a12e877069"
   },
-  "verdict_guarded_sha256": "5c709369c2a80149aa5675001ef4978e6baa7ab1ad7c50a415ec00a24ce2b56c",
+  "verdict_guarded_sha256": "36fe7bc82073e952aaad0b7f31679707026fc348b4a9914a7e968ee0c8d1958f",
   "w2_re_tau_clarification": {
-    "reason": "Frozen design_gate.json (115b043f) recorded w2_re_tau_exact='1/2', which is the exact half-period phase shift (s2 - s1)*Re(tau) = 1/2. Keeping frozen Task-0 immutable, Amendment 01 explicitly pins both s1=1/8, s2=7/40 (delta_s=1/20), actual 2-shell Re(tau)=10, 5-shell Re(tau)=10.000162952227065, and their product (s2 - s1)*Re(tau)_2shell = 1/2.",
+    "reason": "Closing #9144/#9174/#9195/#9298 without editing frozen Task-0 (115b043f): frozen design_gate.json recorded w2_re_tau_exact='1/2' (the exact half-period relative shell phase (s2 - s1)*Re(tau) = 1/2) under the misnamed label KS_74_4_28_w2_same_sign_Re_tau_half. Amendment 01 keeps Task-0 immutable while binding the renamed canonical witness label, exact seed c0=10, relative phase 1/2, and solved 80-digit 5-shell and covariant Re(tau) rows as separate guarded quantities.",
+    "superseded_task0_witness_label": "KS_74_4_28_w2_same_sign_Re_tau_half",
+    "canonical_witness_label": "KS_74_4_28_w2_same_sign_c0_10_phase_half",
     "s1_exact": "1/8",
     "s2_exact": "7/40",
     "delta_s_exact": "1/20",
