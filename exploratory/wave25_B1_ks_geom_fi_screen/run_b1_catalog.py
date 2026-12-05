@@ -268,27 +268,27 @@ def _evaluate_candidate_frst(P: ReflexivePolytope, hit: dict[str, object]) -> di
     }
 
 
-def _select_diverse_trials(scr: dict[str, object], max_p2: int = 6, max_dp1: int = 2) -> list[dict[str, object]]:
-    """Select diverse zero-deficit rays across distinct 2-faces so localized NOT_BIG walls are bypassed."""
+def _select_diverse_trials(scr: dict[str, object], max_p2: int = 8, max_dp1: int = 2) -> list[dict[str, object]]:
+    """Select diverse zero-deficit rays across 2-faces (up to 2 rays/face) so localized NOT_BIG walls are bypassed."""
     p2_zd = [h for h in scr["p2_hits"] if h["zero_deficit"]]
     dp1_zd = [h for h in scr["dp1_hits"] if h["zero_deficit"]]
     trials: list[dict[str, object]] = []
     seen_rays: set[tuple[str, int]] = set()
-    seen_faces: set[tuple[int, ...]] = set()
+    face_counts: dict[tuple[int, ...], int] = {}
 
-    # First pass: 1 ray per distinct 2-face (P2)
+    # Pass 1: 1 ray per distinct 2-face (up to 4 faces)
     for h in p2_zd:
         ft = tuple(h["tight_facets"])
-        if ft not in seen_faces and ("P2", h["ray"]) not in seen_rays and len(trials) < max_p2:
+        if face_counts.get(ft, 0) == 0 and ("P2", h["ray"]) not in seen_rays and len(trials) < min(4, max_p2):
             trials.append(h)
-            seen_faces.add(ft)
+            face_counts[ft] = 1
             seen_rays.add(("P2", h["ray"]))
-    # Second pass: fill remaining P2 slots across distinct rays
+    # Pass 2: allow a 2nd ray per face / remaining distinct P2 rays up to max_p2
     for h in p2_zd:
         if ("P2", h["ray"]) not in seen_rays and len(trials) < max_p2:
             trials.append(h)
             seen_rays.add(("P2", h["ray"]))
-    # Third pass: dP1 slots
+    # Pass 3: dP1 slots
     for h in dp1_zd:
         if ("dP1", h["ray"]) not in seen_rays and len(trials) < max_p2 + max_dp1:
             trials.append(h)
@@ -310,7 +310,7 @@ def _rank_best_orientifold(oris: list[dict[str, object]]) -> dict[str, object]:
 
 
 def _evaluate_polytope_best(pid: str, P: ReflexivePolytope, scr: dict[str, object]) -> dict[str, object]:
-    trials = _select_diverse_trials(scr, max_p2=6, max_dp1=2)
+    trials = _select_diverse_trials(scr, max_p2=8, max_dp1=2)
     best_rec = None
     for hit in trials:
         try:
@@ -642,6 +642,7 @@ def main() -> None:
                 "disjoint_rigid_rank": rec["disjoint_rigid_rank"],
                 "e3_condenser_count": bo["e3_condenser_count"],
                 "so8_condenser_count": bo["so8_condenser_count"],
+                "short_range_gravity_intake": {"model": "unmatched"},
                 "recommended_orientifold": bo,
                 "all_g3_orientifolds_count": len(rec["g3_passing_orientifolds"]),
                 "mirror_geometry": mirror_geom,
