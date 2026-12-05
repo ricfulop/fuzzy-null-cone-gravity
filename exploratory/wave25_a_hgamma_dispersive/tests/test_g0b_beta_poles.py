@@ -309,7 +309,8 @@ def test_graviton_rows_pass_is_signed_and_phase_checked():
         assert _graviton_record_strict_pass(d) is expect and d["pass_1e-20"] is expect  # D64 miss, D73 pass unchanged
 
 
-GRAVITON_DPS60_SHA256 = {11: "d145d557a389a02e5b8a3478f65b0d8c666ff648e0d25184573f660e2c2a0dd8"}  # D87
+GRAVITON_DPS60_SHA256 = {11: "d145d557a389a02e5b8a3478f65b0d8c666ff648e0d25184573f660e2c2a0dd8",  # D87
+                         17: "e8200faea868ddcc9258aaa92f57e68bc0ec52def8e20b71babb0ec4e2bb3bf8"}  # D92
 
 
 def test_graviton_pole_records_dps60():
