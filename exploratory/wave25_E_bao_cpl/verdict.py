@@ -259,7 +259,9 @@ def _omega_r_is_frozen(fit, design):
 
 
 def _cov_matches_sigmas(fit):
-    """Cov is symmetric, its diagonal is the squared sigmas, and the correlation is cov_12 / (sigma_1 sigma_2)."""
+    """Cov is symmetric to 1e-9 relative in both comparisons, as A11 and A12 required (A14, board #2287). Its diagonal is
+    the squared sigmas, and the correlation is cov_12 / (sigma_1 sigma_2).
+    """
     (c_oo, c_op), (c_po, c_pp) = _matrix2(fit["cov"], "cov")
     s_om = _real(fit["sigma_omega_m"], "sigma_omega_m")
     s_p = _real(fit["sigma_p_mpc"], "sigma_p_mpc")
@@ -268,6 +270,7 @@ def _cov_matches_sigmas(fit):
         return False
     return (
         _close(c_po, c_op, 1e-9)
+        and _close(c_op, c_po, 1e-9)
         and _close(c_oo, s_om * s_om, 1e-9)
         and _close(c_pp, s_p * s_p, 1e-9)
         and _close(rho, c_op / (s_om * s_p), 1e-9)

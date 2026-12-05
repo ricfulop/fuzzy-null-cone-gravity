@@ -1616,3 +1616,26 @@ def test_a14_the_norm_reads_the_stored_values_and_a_symmetric_midpoint_can_leave
     assert gate._cov_is_twice_inverse_hessian_n(raw.tolist(), eye) is True
     assert gate._cov_is_exactly_symmetric(midpoint.tolist()) is True
     assert gate._cov_is_twice_inverse_hessian_n(midpoint.tolist(), eye) is False
+
+
+@pytest.mark.parametrize("power", [-80, 0, 80])
+def test_a14_the_covariance_symmetry_guard_of_g2a_is_two_way_as_in_a11_and_a12(power):
+    # Board #2287: this contact pair passes the one-way comparison and fails the reverse one. A11 and A12 applied both,
+    # through allclose(C, C.T, rtol=1e-9). Power-of-two scalings are exact and keep the pair at the contact.
+    root = 2.0 ** (power // 2)
+    scale = root * root
+    c_op = -float.fromhex("0x1.7ff2b17445a5ap-9") * scale
+    c_po = -float.fromhex("0x1.7ff2b16dd49a5p-9") * scale
+    assert gate._close(c_po, c_op, 1e-9) is True
+    assert gate._close(c_op, c_po, 1e-9) is False
+
+    def record(lower):
+        return {
+            "cov": [[scale, c_op], [lower, scale]],
+            "sigma_omega_m": root,
+            "sigma_p_mpc": root,
+            "correlation": c_op / scale,
+        }
+
+    assert gate._cov_matches_sigmas(record(c_op)) is True
+    assert gate._cov_matches_sigmas(record(c_po)) is False
