@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D74).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D75).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -23,6 +23,8 @@ Scope so far:
   - T24: the ten straddling intervals of the gate's list read UNRESOLVED_INTERVAL and none is clipped (the clip control
     is M33, which moves I11, I12 and I19); each subregion probe gives its stated verdict under the reference and lies
     inside its parent (D74);
+  - T25: the M15 flip set, the v2.1 contact rule restored in full: the rows and interval fixtures whose label changes
+    are computed, not written into the gate (D75); M15 is checked against the pinned v2.1 gate's rules 4 to 7;
   - input checks at every entry point, before any label (gate step 1; D63): TypeError for a binary64
     number or a bool; ValueError for a negative, non-finite or non-decimal value, for an unknown ordering,
     cosmology or guard bound, and for the 3x guard;
@@ -31,7 +33,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): T25, flags (T14),
+Outside this work (later slices): flags (T14),
 sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition replay, and the handoff of
 boundaries by reference (T31, pending).
 
@@ -50,9 +52,11 @@ from fractions import Fraction
 
 HERE = pathlib.Path(__file__).resolve().parent
 GATE28_PATH = HERE / "design_gate_v2_8.json"
+GATE21_PATH = HERE / "design_gate_v2_1.json"
 GATE29_PATH = HERE / "design_gate_v2_9.json"
 OUTPUT_PATH = HERE / "results" / "reproduce_v2_slice1.json"
 PIN28 = "befaacb76bb10dc9447afd39eb4b95f696d9d2ae6241f85c35604986b3556d27"
+PIN21 = "f8f606d0690e1cc8fce12efcc4d00fa78c908f0c1921c7a7a37efad15f5ef417"
 PIN29 = "b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730"
 
 PLACES = 41
@@ -86,6 +90,7 @@ DECIMAL_STRING = re.compile(r"[0-9]+(?:\.[0-9]+)?\Z")   # gate step 1: digits wi
 ORDERINGS = ("NO", "IO")
 COSMOLOGIES = ("LCDM", "DE")
 GUARD_BOUNDS = ("lo", "hi")
+CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 rule with no contact branch (D75)
 
 # name -> (kind, edge id). "drop" removes the reference; "open" makes the edge a FAIL at equality.
 MUTANTS = {
@@ -321,16 +326,18 @@ def thresholds(gate):
     return out
 
 
-def label(s, ordering, lightest, th, cosmology="LCDM", closed=True):
+def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gate"):
     """Gate rules.evaluation_order, steps 1 to 8, for one sum.
 
     s is a Fraction, a Decimal or a decimal string (a point), or an Edge (a box edge or floor, already exact).
     lightest is the same kinds of value, or None for a sum-only point. closed=False is the open-edge mutant: a sum
-    equal to a box edge is FAIL_OSC. Step 1 runs first and raises before any label (one_of, checked_input). The 3x
-    guard raises ValueError (equality passes).
+    equal to a box edge is FAIL_OSC. contact="v21" is M15 (D75): the v2.1 contact rule, with no contact branch, so an
+    exact survival edge survives and an exact lightest kill edge is not UNRESOLVED_CONTACT. Step 1 runs first and raises
+    before any label (one_of, checked_input). The 3x guard raises ValueError (equality passes).
     """
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
+    one_of("contact", contact, CONTACTS)
     if not isinstance(s, Edge):
         s = checked_input("sum", s)
     if lightest is not None:
@@ -355,8 +362,9 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True):
     t = th[ordering]
     if sign_diff(s, t["kill_sum"]) > 0 or (lightest is not None and lightest > t["kill_lightest"]):
         return "KILLED_OSC_95"
-    if sign_diff(s, t["survival"]) == 0 or (lightest is not None and lightest == t["kill_lightest"]):
-        return "UNRESOLVED_CONTACT"
+    if contact == "gate":
+        if sign_diff(s, t["survival"]) == 0 or (lightest is not None and lightest == t["kill_lightest"]):
+            return "UNRESOLVED_CONTACT"
     if sign_diff(s, t["survival"]) > 0:
         return "UNRESOLVED_CONVENTION"
     return "SURVIVES_OSC_LCDM"
@@ -679,7 +687,7 @@ def check_pairs(gate28, gate29):
 
 # ---------------------------------------------------------------- T28, the joint rule (D60)
 
-def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare_ends=True):
+def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare_ends=True, contact="gate"):
     """rules.interval (D33, D37, D38, D40, D43; T17), steps (i) to (iii), for one sum interval at one lightest mass.
     lightest is None for a sum-only interval: its box is the floor S_min(0), and it has no upper edge.
 
@@ -689,9 +697,10 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
     < sum_hi. (iii) Otherwise the point label at sum_lo when it equals the point label at sum_hi, and UNRESOLVED_INTERVAL
     when they differ. Step (iii) is sound because, inside the box for fixed ordering, cosmology and lightest mass, the
     point labels are monotone in sum. compare_ends=False is the control mutant of T17: step (iii) returns the label at
-    sum_lo without comparing the two endpoints."""
+    sum_lo without comparing the two endpoints. contact is passed to each point label (M15 is contact="v21", D75)."""
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
+    one_of("contact", contact, CONTACTS)
     sum_lo = checked_input("sum_lo", sum_lo)
     sum_hi = checked_input("sum_hi", sum_hi)
     if lightest is not None:
@@ -710,15 +719,16 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
         return "UNRESOLVED_INTERVAL"
     # Now sum_lo >= S_min(x), and S_min(x) >= 3 x lightest (each square root in it is at least x), so label's own
     # 3x guard cannot raise at either endpoint.
-    lo_label = label(sum_lo, ordering, lightest, th, cosmology)
+    lo_label = label(sum_lo, ordering, lightest, th, cosmology, contact=contact)
     if not compare_ends:
         return lo_label
-    if label(sum_hi, ordering, lightest, th, cosmology) != lo_label:
+    if label(sum_hi, ordering, lightest, th, cosmology, contact=contact) != lo_label:
         return "UNRESOLVED_INTERVAL"
     return lo_label
 
 
-def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi, guard_bound="lo", th=None):
+def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi, guard_bound="lo", th=None,
+                   contact="gate"):
     """rules.joint (D33, D37, D43, OL15), after the input checks of step 1. Raises ValueError before any label for a
     missing lightest bound, lightest_lo above lightest_hi, sum_lo above sum_hi, or sum_hi below 3 x lightest_lo
     (equality passes; the guard reads lightest_lo, never lightest_hi; guard_bound="hi" is only the M34 control of
@@ -726,10 +736,12 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
     th; th=None with equal bounds raises TypeError. Otherwise the joint is FAIL_OSC when sum_hi < S_min(lightest_lo)
     or sum_lo > S_max(lightest_hi), and UNRESOLVED_INTERVAL when neither holds. The joint text names no cosmology
     label, so a DE joint keeps these labels: cosmology is checked and not otherwise used. A joint with lightest_lo
-    below lightest_hi never returns a survival or kill label (OL15)."""
+    below lightest_hi never returns a survival or kill label (OL15). contact is passed to the interval rule when the bounds
+    are equal (M15 is contact="v21", D75)."""
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
     one_of("guard_bound", guard_bound, GUARD_BOUNDS)
+    one_of("contact", contact, CONTACTS)
     sum_lo = checked_input("sum_lo", sum_lo)
     sum_hi = checked_input("sum_hi", sum_hi)
     lightest_lo = None if lightest_lo is None else checked_input("lightest_lo", lightest_lo)
@@ -746,7 +758,7 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
     if lightest_lo == lightest_hi:
         if th is None:
             raise TypeError("equal lightest bounds use the interval rule, which needs the thresholds th")
-        return classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest_lo, th)
+        return classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest_lo, th, contact=contact)
     if sign_diff(sum_hi, box_edge(ordering, "min", lightest_lo, "")) < 0:
         return "FAIL_OSC"
     if sign_diff(sum_lo, box_edge(ordering, "max", lightest_hi, "")) > 0:
@@ -754,7 +766,7 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
     return "UNRESOLVED_INTERVAL"
 
 
-def joint_outcome(fx, guard_bound="lo", th=None):
+def joint_outcome(fx, guard_bound="lo", th=None, contact="gate"):
     """classify_joint on one joint fixture: (label, None), or (RAISE, the ValueError message). The four fixture
     numbers are read before the try (D65): a string that does not parse raises here and is never recorded as the
     RAISE label that a fixture expects. Only classify_joint's own ValueError becomes RAISE."""
@@ -765,7 +777,8 @@ def joint_outcome(fx, guard_bound="lo", th=None):
         hi = None if fx.get("lightest_hi_eV") is None else dec_fraction(fx["lightest_hi_eV"])
     sum_lo, sum_hi = dec_fraction(fx["sum_lo_eV"]), dec_fraction(fx["sum_hi_eV"])
     try:
-        label = classify_joint(fx["ordering"], fx["cosmology"], sum_lo, sum_hi, lo, hi, guard_bound=guard_bound, th=th)
+        label = classify_joint(fx["ordering"], fx["cosmology"], sum_lo, sum_hi, lo, hi, guard_bound=guard_bound, th=th,
+                               contact=contact)
     except ValueError as err:
         return RAISE, str(err)
     return label, None
@@ -802,7 +815,7 @@ def check_T28(gate):
 T17_IDS = tuple("I%02d" % i for i in range(1, 19))
 
 
-def interval_outcome(fx, th, compare_ends=True):
+def interval_outcome(fx, th, compare_ends=True, contact="gate"):
     """classify_interval on one interval fixture: (label, None), or (RAISE, the ValueError message). As in
     joint_outcome, the fixture numbers are read before the try, so a number that does not parse is never recorded as
     a RAISE label. A sum-only fixture has lightest_eV null."""
@@ -810,7 +823,7 @@ def interval_outcome(fx, th, compare_ends=True):
     sum_lo, sum_hi = dec_fraction(fx["sum_lo_eV"]), dec_fraction(fx["sum_hi_eV"])
     try:
         out = classify_interval(fx["ordering"], fx["cosmology"], sum_lo, sum_hi, lightest, th,
-                                compare_ends=compare_ends)
+                                compare_ends=compare_ends, contact=contact)
     except ValueError as err:
         return RAISE, str(err)
     return out, None
@@ -866,13 +879,13 @@ def clipped_interval_outcome(fx, th):
     return out, None
 
 
-def probe_outcome(p, th):
-    """The label of a subregion probe under rules 1 to 8: (label, None), or (RAISE, the ValueError message). The sum is
-    read before the try, as in joint_outcome."""
+def point_outcome(p, th, contact="gate"):
+    """The label of a point (a subregion probe, a box fixture or a row) under rules 1 to 8: (label, None), or (RAISE, the
+    ValueError message). The sum is read before the try, as in joint_outcome. contact="v21" is M15 (D75)."""
     lightest = None if p.get("lightest_eV") is None else dec_fraction(p["lightest_eV"])
     s = dec_fraction(p["sum_eV"])
     try:
-        out = label(s, p["ordering"], lightest, th, p["cosmology"])
+        out = label(s, p["ordering"], lightest, th, p["cosmology"], contact=contact)
     except ValueError as err:
         return RAISE, str(err)
     return out, None
@@ -906,7 +919,7 @@ def check_T24(gate, th, clip=False):
         if fx["expect"] != "UNRESOLVED_INTERVAL" or out != fx["expect"]:
             fails.append("%s: the rule gives %s, the gate expects %s" % (fid, out, fx["expect"]))
     for p in gate["subregion_probes"]:
-        out, reason = probe_outcome(p, th)
+        out, reason = point_outcome(p, th)
         inside = inside_parent(p, by_id[p["parent"]])
         outcomes["probes"][p["id"]] = {"label": out, "reason": reason, "inside_parent": inside}
         if out != p["expect"]:
@@ -914,6 +927,55 @@ def check_T24(gate, th, clip=False):
         if not inside:
             fails.append("%s: not inside its parent %s" % (p["id"], p["parent"]))
     return fails, outcomes
+
+
+# ---------------------------------------------------------------- T25, the M15 flip set (D75)
+
+def fixture_outcome(fx, th, contact="gate"):
+    """The label (or RAISE) of one interval fixture, read as check_T17 reads it: a joint through joint_outcome and an
+    interval through interval_outcome. The gate's kinds are 'interval' and 'joint' only; any other kind raises."""
+    if fx.get("kind") == "joint":
+        return joint_outcome(fx, th=th, contact=contact)
+    if fx.get("kind") == "interval":
+        return interval_outcome(fx, th, contact=contact)
+    raise ValueError("unknown fixture kind %r" % (fx.get("kind"),))
+
+
+def v21_rules(s, lightest, ordering, cosmology, th21):
+    """The v2.1 gate's evaluation rules 4 to 7, read as written in design_gate_v2_1.json (rules.evaluation_order): DE gives
+    UNRESOLVED_DE; a sum above kill_sum, or a lightest mass above kill_lightest, is KILLED_OSC_95 (both strict, so an exact
+    kill edge does not kill); a sum above the survival edge is UNRESOLVED_CONVENTION; otherwise SURVIVES. Rules 1 to 3
+    (validation and the floors) are the same in v2.1 and v2.9 and are not repeated here."""
+    if cosmology == "DE":
+        return "UNRESOLVED_DE"
+    t = th21[ordering]
+    if sign_diff(s, t["kill_sum"]) > 0 or (lightest is not None and lightest > t["kill_lightest"]):
+        return "KILLED_OSC_95"
+    if sign_diff(s, t["survival"]) > 0:
+        return "UNRESOLVED_CONVENTION"
+    return "SURVIVES_OSC_LCDM"
+
+
+def contact_flips(gate, th):
+    """T25 (D75): the expectations that change when the v2.1 contact rule is restored in full (M15). Each row and each
+    interval fixture is labelled twice, under the gate's contact rule and under M15 (contact="v21"). The result holds only
+    the fixtures whose label changes, each with the gate's label, the M15 label and the gate's expectation. The box
+    fixtures and subregion probes are labelled the same way, as information: T25's scope is the rows and the intervals.
+    Nothing is written into the gate (D42)."""
+    out = {"rows": {}, "intervals": {}, "box_fixtures_and_probes": {}}
+    for key, fixtures in (("rows", gate["rows"]),
+                          ("box_fixtures_and_probes", gate["box_fixtures"] + gate["subregion_probes"])):
+        for fx in fixtures:
+            base, _ = point_outcome(fx, th)
+            m15, _ = point_outcome(fx, th, contact="v21")
+            if base != m15:
+                out[key][fx["id"]] = {"gate": base, "M15": m15, "expect": fx["expect"]}
+    for fx in gate["interval_fixtures"]:
+        base, _ = fixture_outcome(fx, th)
+        m15, _ = fixture_outcome(fx, th, contact="v21")
+        if base != m15:
+            out["intervals"][fx["id"]] = {"gate": base, "M15": m15, "expect": fx["expect"]}
+    return out
 
 
 def footprint_evidence(e, spans, pts):
@@ -1049,7 +1111,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D74",
+        "decision": "D75",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1061,6 +1123,7 @@ def build_report():
         "pairs": {**pair_counts(gate29, six_ids), "reading": PAIR_READING},
         "intervals": rec["intervals"],
         "subregions": rec["subregions"],
+        "m15": contact_flips(gate29, thresholds(gate29)),
         "joints": rec["joints"],
         "mutants": {m: {"kills": mutant_results[m], "expected": KILLED_BY[m],
                         "as_expected": mutant_results[m] == KILLED_BY[m]} for m in MUTANTS},
@@ -1068,7 +1131,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["T25", "T14", "T21", "T22", "M1-M42", "D53 partition replay",
+        "open_in_slice_1": ["T14", "T21", "T22", "M1-M42", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }
 

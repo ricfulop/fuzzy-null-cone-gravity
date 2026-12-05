@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D74).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D75).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -654,6 +654,104 @@ def test_T24_a_probe_outside_its_parent_with_the_wrong_verdict_fails_twice(gates
     fails, _ = rp.check_T24(bad, rp.thresholds(bad))
     assert "I43.p6: not inside its parent I43" in fails
     assert "I43.p6: the reference gives FAIL_OSC, the probe expects UNRESOLVED_CONVENTION" in fails
+
+
+# ---------------------------------------------------------------- T25, the M15 flip set (D75)
+
+def test_T25_the_row_flip_set_is_R06_R18_R19_and_each_reads_SURVIVES_under_M15(gates):
+    _, gate29 = gates
+    flips = rp.contact_flips(gate29, rp.thresholds(gate29))
+    assert sorted(flips["rows"]) == ["R06", "R18", "R19"]
+    for rid in ("R06", "R18", "R19"):
+        assert flips["rows"][rid] == {"gate": "UNRESOLVED_CONTACT", "M15": "SURVIVES_OSC_LCDM",
+                                      "expect": "UNRESOLVED_CONTACT"}
+
+
+def test_T25_the_flip_set_is_exactly_the_rows_the_gate_labels_UNRESOLVED_CONTACT(gates):
+    """M15 removes only the contact return of label, so the rows it changes are the rows the gate labels contact."""
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    contact_rows = {r["id"] for r in gate29["rows"] if rp.point_outcome(r, th)[0] == "UNRESOLVED_CONTACT"}
+    assert set(rp.contact_flips(gate29, th)["rows"]) == contact_rows == {"R06", "R18", "R19"}
+
+
+def test_T25_precondition_every_row_gives_its_expected_label_under_the_gate(gates):
+    """The flip set is a set of expectations, so the labels it starts from must be the gate's own (labels only; flags
+    are T14)."""
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    for r in gate29["rows"]:
+        assert rp.point_outcome(r, th) == (r["expect"], None), r["id"]
+
+
+def test_T25_R19_sits_on_both_contact_edges_and_M15_reads_SURVIVES_not_KILLED(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    r19 = next(r for r in gate29["rows"] if r["id"] == "R19")
+    s, x = rp.dec_fraction(r19["sum_eV"]), rp.dec_fraction(r19["lightest_eV"])
+    assert s == th["IO"]["survival"] and x == th["IO"]["kill_lightest"]   # the kill test is strict, so x does not kill
+    assert rp.label(s, "IO", x, th, "LCDM") == "UNRESOLVED_CONTACT"
+    assert rp.label(s, "IO", x, th, "LCDM", contact="v21") == "SURVIVES_OSC_LCDM"
+
+
+def test_T25_the_interval_flip_set_is_empty_and_I41_stays_UNRESOLVED_INTERVAL_under_M15(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    assert rp.contact_flips(gate29, th)["intervals"] == {}
+    i41 = next(fx for fx in gate29["interval_fixtures"] if fx["id"] == "I41")
+    assert rp.interval_outcome(i41, th) == ("UNRESOLVED_INTERVAL", None)
+    # under M15 the 0.1010 end reads SURVIVES and the 0.1015 end CONVENTION, so the two ends still differ
+    assert rp.interval_outcome(i41, th, contact="v21") == ("UNRESOLVED_INTERVAL", None)
+
+
+def test_T25_M15_is_the_pinned_v21_rules_on_every_point_the_contact_rule_reaches(gates):
+    """The v2.1 gate's rules 4 to 7 (design_gate_v2_1.json, pinned) give the label that M15 gives on each row, box fixture
+    and probe that the floors (rules 2 and 3) do not decide. The thresholds of v2.9 and v2.1 are equal."""
+    _, gate29 = gates
+    gate21 = rp.strict_load(rp.GATE21_PATH, rp.PIN21)
+    th, th21 = rp.thresholds(gate29), rp.thresholds(gate21)
+    assert th == th21
+    checked = 0
+    for p in gate29["rows"] + gate29["box_fixtures"] + gate29["subregion_probes"]:
+        base, _ = rp.point_outcome(p, th)
+        if base in ("FAIL_OSC", "MARGINAL_OSC", rp.RAISE):
+            continue
+        s = rp.dec_fraction(p["sum_eV"])
+        x = None if p["lightest_eV"] is None else rp.dec_fraction(p["lightest_eV"])
+        m15, _ = rp.point_outcome(p, th, contact="v21")
+        assert m15 == rp.v21_rules(s, x, p["ordering"], p["cosmology"], th21), p["id"]
+        checked += 1
+    assert checked == 40   # 29 rows, 30 box fixtures and 14 probes, less 21 FAIL_OSC, 10 MARGINAL_OSC and 2 raises
+
+
+def test_T25_points_outside_the_T25_scope_that_M15_changes_are_the_gate_CONTACT_points(gates):
+    _, gate29 = gates
+    flips = rp.contact_flips(gate29, rp.thresholds(gate29))["box_fixtures_and_probes"]
+    contact = {p["id"] for p in gate29["box_fixtures"] + gate29["subregion_probes"]
+               if p["expect"] == "UNRESOLVED_CONTACT"}
+    assert set(flips) == contact == {"B11", "B13", "I43.p5"}
+    assert flips["B11"]["M15"] == "UNRESOLVED_CONVENTION"    # NO 0.023 eV, sum 0.1030: above the survival edge
+    assert flips["B13"]["M15"] == "SURVIVES_OSC_LCDM"        # IO 0.024 eV, sum 0.1330: on the survival edge
+    assert flips["I43.p5"]["M15"] == "SURVIVES_OSC_LCDM"     # NO 0.0225 eV, sum 0.1010: on the survival edge
+
+
+def test_T25_an_unknown_contact_rule_raises_before_any_label_is_returned(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    with pytest.raises(ValueError):
+        rp.label(F(101, 1000), "NO", None, th, contact="v22")   # the sum is on the survival edge; still no label
+    with pytest.raises(ValueError):
+        rp.classify_interval("NO", "LCDM", F(1, 100), F(101, 1000), None, th, contact="v22")
+    with pytest.raises(ValueError):
+        rp.classify_joint("NO", "LCDM", F(1, 100), F(101, 1000), F(0), F(0), th=th, contact="v22")
+
+
+def test_T25_the_default_is_the_gate_contact_rule_and_v21_is_the_other_reading(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    s = F(101, 1000)
+    assert rp.label(s, "NO", None, th) == rp.label(s, "NO", None, th, "LCDM", True, "gate") == "UNRESOLVED_CONTACT"
+    assert rp.label(s, "NO", None, th, contact="v21") == "SURVIVES_OSC_LCDM"
 
 
 def test_T16_decimal_strings_give_the_exact_labels(gates):
