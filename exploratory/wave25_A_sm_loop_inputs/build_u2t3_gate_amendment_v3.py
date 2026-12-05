@@ -42,8 +42,8 @@ SIGN_OFF_V3 = [
         "source": "#2823 (APPROVED (A1) on version 2 as written, d85ad36f)",
         "note": (
             "independent audit of d85ad36f with 0 edits: 33/33 test_u2t3_gate_amendment.py pass "
-            "under -W error; A1 is the amend-as-proposed alternative; no further action needed "
-            "from boron on this lane"
+            "under -W error; A1 is the amend-as-proposed alternative; a quick sign-off pass on the "
+            "version 3 bytes was requested in #3036 and is not yet recorded"
         ),
     },
     {
@@ -115,8 +115,10 @@ REVISION_CHANGES_V3 = [
     "sign-offs recorded from the board, all on version 2 as written (d85ad36f): boron APPROVED (A1), "
     "#2823; pumice APPROVED, #2827, sign-off line #1625; Director ratification #2784, whose condition "
     "(boron's sign-off) is met by #2823",
-    "status PROPOSED_NOT_APPLIED moves to APPLIED because applies_when (all sign_off roles APPROVED) "
-    "is met",
+    "status PROPOSED_NOT_APPLIED moves to APPROVED: the sign_off roles record approvals of the version 2 "
+    "text, which version 3 carries unchanged (the content check in test_u2t3_gate_amendment_v3.py). "
+    "APPLIED waits for the Director's confirmation of activation (#2998) and for boron's quick "
+    "sign-off pass on the version 3 bytes (#3036)",
     "handle correction, as #2827 asks: the closed forms (#1237) and the gauge-scope check (#1612) are "
     "credited to swift-pumice; the #1625 sign-off stays with pumice; version 2 credited both to pumice",
     "swift-pumice's re-confirmation #2718 is recorded under verifications, not sign_off: #2806 treated "
@@ -127,13 +129,16 @@ REVISION_CHANGES_V3 = [
     "reads the gate with json.loads and no object_pairs_hook, so duplicate JSON keys are not rejected. "
     "Argon reports zero verdict impact for both. A fix needs a new claim-check commit and, if the stored "
     "values move, regenerated results and a new pin, so both go to a later claim-check revision; the "
-    "results pinned at 3a6ed644 stay as they are",
+    "results pinned at 3a6ed644 stay as they are; whether boron needs F01 and F02 corrected before "
+    "his pass is open (#3036)",
     "no numeric value, closed form, pass or fail text, applies_when text, frozen-gate hash or results pin "
     "changes; version 2's own history is kept verbatim in version_2_changes",
 ]
 
 NOT_CLAIMED_V3 = [
     "MINOR findings F01 and F02 (argon, #2782) are not corrected in version 3",
+    "APPLIED is not recorded: activation waits for the Director's confirmation (#2998) and for "
+    "boron's pass on the version 3 bytes (#3036)",
 ]
 
 
@@ -184,7 +189,7 @@ def build_v3(v2):
         raise ValueError("version 2 scope text differs from the expected text")
     v3 = copy.deepcopy(v2)
     v3["date"] = V3_DATE
-    v3["status"] = "APPLIED"
+    v3["status"] = "APPROVED"
     v3["sign_off"] = copy.deepcopy(SIGN_OFF_V3)
     v3["verifications"] = copy.deepcopy(VERIFICATIONS_V3)
     v3["evidence"]["closed_form_crosscheck"]["source"] = V3_SOURCE_1237
