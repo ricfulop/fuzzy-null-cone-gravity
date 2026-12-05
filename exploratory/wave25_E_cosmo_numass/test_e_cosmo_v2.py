@@ -903,6 +903,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M6", ["T22", "T24", "T32", "T34", "points", "rows"]),
     ("M7", ["T14"]),
     ("M8", ["T17", "T24", "T28", "points", "rows"]),
+    ("M9", ["points", "rows"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1498,6 +1499,70 @@ def test_M8_leaves_the_gate_the_box_edges_the_floors_and_T14_unchanged(gates):
     for name in ("constants", "rule_b", "T31", "T32", "T33", "T34", "T21", "T22", "T14"):
         assert fails[name] == [], name
     assert rp._ORDERING_SWAP.get() is False  # run_checks resets the swap on return
+
+
+# ---------------------------------------------------------------- M9, the DE fixtures classified with the LCDM ceilings (D90)
+
+# The gate's M9 line (design_gate_v2_9.json, line 1472) names these six rows, and the measured record is the same six.
+M9_ROWS = ["R14", "R23", "R24", "R25", "R26", "R27"]
+# The labels of the DE fixtures under M9: the box fixtures B14 and B15, and the rows R13 to R29 (DE rows only).
+M9_DE_LABELS = {"B14": "FAIL_OSC", "B15": "UNRESOLVED_CONVENTION", "R13": "FAIL_OSC", "R14": "SURVIVES_OSC_LCDM",
+                "R23": "KILLED_OSC_95", "R24": "KILLED_OSC_95", "R25": "KILLED_OSC_95", "R26": "KILLED_OSC_95",
+                "R27": "KILLED_OSC_95", "R28": "MARGINAL_OSC", "R29": "MARGINAL_OSC"}
+
+
+def test_M9_the_dispatch_is_the_identity_outside_a_run_and_LCDM_for_a_DE_fixture_inside_one():
+    assert [rp.dispatch_cosmology(c) for c in ("LCDM", "DE")] == ["LCDM", "DE"]
+    token = rp._DE_LCDM.set(True)
+    try:
+        assert [rp.dispatch_cosmology(c) for c in ("LCDM", "DE")] == ["LCDM", "LCDM"]
+        assert rp.dispatch_cosmology("XX") == "XX"    # a cosmology that is neither LCDM nor DE is left for step 1
+    finally:
+        rp._DE_LCDM.reset(token)
+    assert rp.dispatch_cosmology("DE") == "DE"
+
+
+def test_M9_labels_each_DE_point_as_the_LCDM_path_does_and_leaves_each_LCDM_point_alone(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    points = gate29["box_fixtures"] + gate29["rows"] + gate29["subregion_probes"]
+    token = rp._DE_LCDM.set(True)
+    try:
+        swapped = [rp.point_outcome(p, th)[0] for p in points]
+    finally:
+        rp._DE_LCDM.reset(token)
+    baseline = [rp.point_outcome(p, th)[0] for p in points]
+    direct = []
+    for p in points:
+        cosmology = "LCDM" if p["cosmology"] == "DE" else p["cosmology"]
+        lightest = None if p.get("lightest_eV") is None else rp.dec_fraction(p["lightest_eV"])
+        try:
+            direct.append(rp.label(rp.dec_fraction(p["sum_eV"]), p["ordering"], lightest, th, cosmology))
+        except ValueError:
+            direct.append(rp.RAISE)
+    assert swapped == direct
+    assert {p["id"]: out for p, out in zip(points, swapped) if p["cosmology"] == "DE"} == M9_DE_LABELS
+    for p, under, plain in zip(points, swapped, baseline):
+        if p["cosmology"] == "LCDM":
+            assert under == plain, p["id"]
+
+
+def test_M9_flips_exactly_B15_and_the_six_rows_the_gate_names(gates):
+    gate28, gate29 = gates
+    fails, _ = rp.run_checks(gate28, gate29, "M9")
+    assert fails["points"] == ["B15: label UNRESOLVED_CONVENTION, gate says UNRESOLVED_DE"]
+    assert len(fails["rows"]) == 6
+    assert _names(fails["rows"]) == M9_ROWS
+
+
+def test_M9_leaves_the_gate_the_box_edges_the_floors_and_the_other_checks_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M9")
+    assert gate29 == before                  # the mutant writes nothing into the gate
+    for name in ("constants", "rule_b", "T31", "T32", "T33", "T34", "T28", "T17", "T24", "T21", "T22", "T14"):
+        assert fails[name] == [], name
+    assert rp._DE_LCDM.get() is False        # run_checks resets the switch on return
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

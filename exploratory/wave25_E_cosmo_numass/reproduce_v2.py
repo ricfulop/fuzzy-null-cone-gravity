@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D89).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D90).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -44,7 +44,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): mutants M9 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M8, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
+Outside this work (later slices): mutants M10 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M9, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
 replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
@@ -104,6 +104,9 @@ CENTRAL_LINEAR = False
 _FLOOR_MODE = contextvars.ContextVar("e_cosmo_floor_mode", default=None)
 # D89: the M8 ordering swap of the run in progress, False outside a run. run_checks sets it for the M8 run only.
 _ORDERING_SWAP = contextvars.ContextVar("e_cosmo_ordering_swap", default=False)
+# D90: the M9 switch of the run in progress: each DE fixture is classified with the LCDM cosmology. False outside a
+# run. run_checks sets it for the M9 run only.
+_DE_LCDM = contextvars.ContextVar("e_cosmo_de_lcdm", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -138,6 +141,10 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # "swap" (M8, D89) classifies each fixture with the other ordering's edges and thresholds, for that run only: run_checks
 # sets _ORDERING_SWAP, and the fixture entry points read it through dispatch_ordering. The box edges, the floors and the
 # T21 and T22 readers are not fixtures, so they are not swapped.
+# "de_lcdm" (M9, D90) classifies each DE fixture with the LCDM cosmology, so it meets the LCDM ceilings (the kill sum and
+# the survival edge of its ordering) instead of UNRESOLVED_DE. run_checks sets _DE_LCDM for the M9 run only, and the
+# fixture entry points read it through dispatch_cosmology. The box and central-floor checks come before the DE branch of
+# label, so B14, R13, R28 and R29 keep their labels.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -159,6 +166,7 @@ MUTANTS = {
     "M6": ("linear", "central floors without square roots: NO a + b, IO c + (c - a)"),
     "M7": ("flag", "0.0588"),
     "M8": ("swap", "NO and IO labels swapped at the fixture dispatch"),
+    "M9": ("de_lcdm", "DE fixtures classified with the LCDM cosmology"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -172,7 +180,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              "M5": ["T22", "T24", "T32", "T34", "points", "rule_b"],
              "M6": ["T22", "T24", "T32", "T34", "points", "rows"],
              "M7": ["T14"],
-             "M8": ["T17", "T24", "T28", "points", "rows"]}
+             "M8": ["T17", "T24", "T28", "points", "rows"],
+             "M9": ["points", "rows"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes.
 KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22", "T14")
@@ -372,6 +381,14 @@ def dispatch_ordering(ordering):
     if _ORDERING_SWAP.get() and ordering in OTHER_ORDERING:
         return OTHER_ORDERING[ordering]
     return ordering
+
+
+def dispatch_cosmology(cosmology):
+    """The cosmology whose ceilings classify a fixture: its own, or under M9 (D90) LCDM for a DE fixture. A value that is
+    neither LCDM nor DE is returned unchanged, so step 1 still refuses it."""
+    if _DE_LCDM.get() and cosmology == "DE":
+        return "LCDM"
+    return cosmology
 
 
 def central_edge(ordering):
@@ -634,7 +651,7 @@ def check_points(gate, th):
         s = dec_fraction(fx["sum_eV"])
         lt = None if fx["lightest_eV"] is None else dec_fraction(fx["lightest_eV"])
         try:
-            got = label(s, dispatch_ordering(fx["ordering"]), lt, th, cosmology=fx["cosmology"])
+            got = label(s, dispatch_ordering(fx["ordering"]), lt, th, cosmology=dispatch_cosmology(fx["cosmology"]))
         except ValueError:
             got = RAISE
         n += 1
@@ -919,7 +936,7 @@ def joint_outcome(fx, guard_bound="lo", th=None, contact="gate"):
         hi = None if fx.get("lightest_hi_eV") is None else dec_fraction(fx["lightest_hi_eV"])
     sum_lo, sum_hi = dec_fraction(fx["sum_lo_eV"]), dec_fraction(fx["sum_hi_eV"])
     try:
-        label = classify_joint(dispatch_ordering(fx["ordering"]), fx["cosmology"], sum_lo, sum_hi, lo, hi, guard_bound=guard_bound, th=th,
+        label = classify_joint(dispatch_ordering(fx["ordering"]), dispatch_cosmology(fx["cosmology"]), sum_lo, sum_hi, lo, hi, guard_bound=guard_bound, th=th,
                                contact=contact)
     except ValueError as err:
         return RAISE, str(err)
@@ -964,7 +981,7 @@ def interval_outcome(fx, th, compare_ends=True, contact="gate"):
     lightest = None if fx.get("lightest_eV") is None else dec_fraction(fx["lightest_eV"])
     sum_lo, sum_hi = dec_fraction(fx["sum_lo_eV"]), dec_fraction(fx["sum_hi_eV"])
     try:
-        out = classify_interval(dispatch_ordering(fx["ordering"]), fx["cosmology"], sum_lo, sum_hi, lightest, th,
+        out = classify_interval(dispatch_ordering(fx["ordering"]), dispatch_cosmology(fx["cosmology"]), sum_lo, sum_hi, lightest, th,
                                 compare_ends=compare_ends, contact=contact)
     except ValueError as err:
         return RAISE, str(err)
@@ -1015,7 +1032,7 @@ def clipped_interval_outcome(fx, th):
         if sign_diff(sum_hi, top) > 0:
             sum_hi = enclosure(top.lightest, top.A, top.B)[0]
     try:
-        out = classify_interval(ordering, fx["cosmology"], sum_lo, sum_hi, lightest, th)
+        out = classify_interval(ordering, dispatch_cosmology(fx["cosmology"]), sum_lo, sum_hi, lightest, th)
     except ValueError as err:
         return RAISE, str(err)
     return out, None
@@ -1027,7 +1044,7 @@ def point_outcome(p, th, contact="gate"):
     lightest = None if p.get("lightest_eV") is None else dec_fraction(p["lightest_eV"])
     s = dec_fraction(p["sum_eV"])
     try:
-        out = label(s, dispatch_ordering(p["ordering"]), lightest, th, p["cosmology"], contact=contact)
+        out = label(s, dispatch_ordering(p["ordering"]), lightest, th, dispatch_cosmology(p["cosmology"]), contact=contact)
     except ValueError as err:
         return RAISE, str(err)
     return out, None
@@ -1477,9 +1494,11 @@ def run_checks(gate28, gate29, mutant=None):
     kind = None if mutant is None else MUTANTS[mutant][0]
     token = _FLOOR_MODE.set((kind == "ic19", kind == "linear"))
     swap_token = _ORDERING_SWAP.set(kind == "swap")
+    de_token = _DE_LCDM.set(kind == "de_lcdm")
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _DE_LCDM.reset(de_token)
         _ORDERING_SWAP.reset(swap_token)
         _FLOOR_MODE.reset(token)
 
@@ -1522,6 +1541,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M6 (D86): the floor readers read the linear switch, which run_checks sets (D88)
         elif kind == "swap":
             pass                                # M8 (D89): the fixture entry points read the swap, which run_checks sets
+        elif kind == "de_lcdm":
+            pass                                # M9 (D90): the fixture entry points read the DE switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -1602,7 +1623,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D89",
+        "decision": "D90",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1625,7 +1646,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M9-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M13, M14, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M10-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M13, M14, M30, M33, M38, M39 and M42 are "
                             "registered)", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }

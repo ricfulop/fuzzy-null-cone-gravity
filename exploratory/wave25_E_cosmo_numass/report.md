@@ -1064,3 +1064,39 @@ For the gate owner: the M8 annotation omits R22.
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (195 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, thirtieth commit (E-cosmo D90)
+
+M9 is registered: the DE fixtures are classified with the LCDM ceilings (gate v2.9, the M9 line, kind de_lcdm). Its kill
+set is points and rows:
+
+- **M9** (kind "de_lcdm") sets the DE switch _DE_LCDM for its run only, as M8 sets the swap (D89). The five fixture entry
+  points read the cosmology through dispatch_cosmology, so a DE fixture is labelled as LCDM: label then returns the LCDM
+  label (the kill sum, the survival edge and the contact rule) in place of UNRESOLVED_DE. The box and central-floor checks
+  in label come first and are unchanged.
+- **Fixtures.** The gate's DE fixtures are B14 and B15 (box) and R13 to R29 (rows). No subregion probe and no interval or
+  joint fixture is DE. Under M9, B14 and R13 stay FAIL_OSC, R28 and R29 stay MARGINAL_OSC, and five labels change from
+  UNRESOLVED_DE: B15 to UNRESOLVED_CONVENTION, R14 to SURVIVES_OSC_LCDM, and R23 to R27 to KILLED_OSC_95.
+- **Counts.** points 1 (B15), rows 6 (R14, R23, R24, R25, R26 and R27). T14, T17, T21, T22, T24, T28, T32, T33, T34,
+  rule_b and the constants check are clean. The preflight (#7365) measured the same kill set.
+- **Rows.** The gate's M9 line names these six rows, and the record is the same six, so the gate's annotation needs no
+  correction (contrast the R22 omission in M8, D89).
+- **Unchanged.** The gate, the box edges, the floors and the central floors do not move. The switch is off outside a run
+  (test: the identity).
+
+Results sha256 2fcd51608245749b363f42872aace1b112934020513c1eb4ece1f3f815540501 (was
+51b36a9f4f17797f21b1aa57eb7e82d8ff4036829f55ac9049247c93d857844e). Against D89 the file differs in three places: the
+decision field (D90), the M9 entry (expected and kills points and rows; as_expected true), and the open list (M10 to M12
+and the rest). All 21 mutants are as expected, and the baseline is unchanged (only T34_gap_claim is FAIL).
+
+Tests. test_e_cosmo_v2.py collects 178 tests (173 before): one parametrized kill case (M9) and four new tests (the dispatch
+identity, the per-point labels, the points and rows named, and the gate and checks unchanged). 178 v2 and 22 v1 tests pass
+under -W error with 0 skipped (200 in total). Regenerate the results before the suite.
+
+Still open in this slice: M10 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff
+by reference (T31, pending), and the T1 check named by the gate for M5 and M6. M10 needs its T6 check, which is not in the
+lane. For the gate owner: the M8 annotation omits R22; the M9 annotation matches the record.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (200 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.
