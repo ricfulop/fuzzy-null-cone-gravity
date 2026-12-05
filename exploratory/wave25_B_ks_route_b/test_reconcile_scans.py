@@ -8,6 +8,7 @@ requires the check to fail.
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 
@@ -16,6 +17,7 @@ import pytest
 import census_stage0 as cs
 import reconcile_scans as rc
 import replay_b2_stage1 as rb
+import strict_json as sj
 
 HERE = Path(rc.HERE)
 
@@ -566,6 +568,58 @@ def test_b1b_case1_hashes_and_seed_match_the_pinned_b1b_handoff():
     seed = block["seed"]
     assert (seed["polytope_id"], seed["marks"], seed["zero_deficit_p2_stars"]) == ("B1B_SEED_58_4", 0, 66)
     assert (seed["b2_vertex_hash_id"], seed["hash_matches_pinned_b1b_handoff"]) == ("ks_h58_4_d1056aa39c59", True)
+
+
+# ---- B2 vertex hash: a reconstruction, checked on the five pinned B1b ids and the index-2 marks ----
+
+
+def _dual_set(vertices) -> list:
+    return sorted(tuple(int(x) for x in row) for row in vertices)
+
+
+def _b2_vertex_hash(h11: int, h21: int, dual_vertices) -> str:
+    """ks_h{h11}_{h21}_ plus the first 12 hex digits of sha256 of repr(sorted dual vertices).
+
+    A reconstruction, found by a search over serializations on the five pinned B1b ids. The index-2
+    marks were not part of that search, so their agreement in the join test is a held-out check.
+    """
+    digest = hashlib.sha256(repr(_dual_set(dual_vertices)).encode("utf-8")).hexdigest()
+    return "ks_h%d_%d_%s" % (h11, h21, digest[:12])
+
+
+def test_b2_vertex_hash_reproduces_the_five_pinned_b1b_ids():
+    candidates = sj.load(rc.B1B_HANDOFF)["candidates"]
+    assert len(candidates) == 5
+    for c in candidates:
+        assert _b2_vertex_hash(int(c["h11"]), int(c["h21"]), c["dual_vertices_M"]) == c["b2_vertex_hash_id"], c["polytope_id"]
+
+
+def test_every_case_I_mark_joins_its_pinned_parent_and_the_index_2_hashes_recompute():
+    marks = rc.read_b1b_case1()["case1_marks"]
+    docs = (sj.load(rc.B1B_HANDOFF), sj.load(rc.B1V2_HANDOFF))
+    parents = {c["polytope_id"]: c for doc in docs for c in doc["candidates"]}
+    assert len(marks) == 11
+    assert len({(m["primal_fan_sha256"], tuple(m["parity_t"]), m["target_ray"], m["S_type"]) for m in marks}) == 11
+    pinned, recomputed = 0, 0
+    for m in marks:
+        p = parents[m["parent_polytope_id"]]
+        assert _dual_set(m["dual_vertices_M"]) == _dual_set(p["dual_vertices_M"]), m["id"]
+        assert (int(m["h11"]), int(m["h21"])) == (int(p["h11"]), int(p["h21"])), m["id"]
+        if "b2_vertex_hash_id" in p:
+            assert m["b2_vertex_hash_id"] == p["b2_vertex_hash_id"], m["id"]
+            pinned += 1
+        else:
+            assert _b2_vertex_hash(int(p["h11"]), int(p["h21"]), p["dual_vertices_M"]) == m["b2_vertex_hash_id"], m["id"]
+            recomputed += 1
+    assert (pinned, recomputed) == (7, 4)
+
+
+def test_mutation_a_changed_dual_vertex_breaks_the_recomputed_hash():
+    candidate = copy.deepcopy(sj.load(rc.B1B_HANDOFF)["candidates"][0])
+    h11, h21 = int(candidate["h11"]), int(candidate["h21"])
+    assert _b2_vertex_hash(h11, h21, candidate["dual_vertices_M"]) == candidate["b2_vertex_hash_id"]
+    candidate["dual_vertices_M"][0][0] = int(candidate["dual_vertices_M"][0][0]) + 1
+    assert _b2_vertex_hash(h11, h21, candidate["dual_vertices_M"]) != candidate["b2_vertex_hash_id"]
 
 
 def test_b1b_case1_index_2_marks_sit_on_the_b1_champions_with_elimination_det_2():
