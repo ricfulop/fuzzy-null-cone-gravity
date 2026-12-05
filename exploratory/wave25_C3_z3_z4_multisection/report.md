@@ -2,7 +2,7 @@
 
 ## Verdict
 
-**HOLD the anomaly-free Z3 Strict Tier A charge class and HOLD the published Z4 geometry on `V5`.** The cross-family audit found two exact SU(5)×Z3 operator-safe charge witnesses, but neither is assigned to geometric matter surfaces or a stabilized vacuum. Z3 still has no order-two subgroup and is not literal matter parity.
+**HOLD the anomaly-free Z3 Strict Tier A charge class and HOLD the published Z4 geometry on `V5`.** The Z4 target's charge-level G0 now passes only under the independently audited assumption of three right-handed neutrinos with `q_N = 1 mod 4`; its gravity residue is `1 mod 4` without them and `0 mod 4` with them. Neither discrete charge class is assigned to geometric matter surfaces or a stabilized vacuum. Z3 still has no order-two subgroup and is not literal matter parity.
 
 ## Link scoreboard
 
@@ -21,6 +21,7 @@
 - **C3A02 — corrected in commit `bf61186`:** the V5 four-section source is Kimura arXiv:1608.07219, not 1607.02978.
 - **C3A03 — partially amended:** `verdict.py` now derives HOLD/GO grades and C1/C2/C4 witness flags from explicit G1–G4 evidence inputs; `GO_LOCAL_CANDIDATE` and `GO_GLOBAL_CANDIDATE` have reducer branches. Branch reachability/mutation tests and the remaining amendment audit are still pending, so no GO grade is claimed.
 - **C3A04 — open:** generic V5 Chern data must be checked and recomputed after SU(5) tuning/resolution; the restricted-curve hypercharge-splitting obstruction needs a candidate-specific route. The audit's stronger Z4 assignment `(1,3,2,0)` with a charge-2 singlet is also not yet wired into the gate; the current `(1,1,2,2)` comparison allows bare `QQQL`.
+- **Z4 anomaly qualification:** the reducer no longer treats the operator residues alone as G0 evidence. It recomputes `SU(5)^2-Z4 = 0`, `grav^2-Z4 = 1` without right-handed neutrinos, and `grav^2-Z4 = 0` with three `q_N = 1 mod 4` neutrinos. The separately pinned `z4_anomaly_assumptions.json` binds that conditional charge-level result to X-C3 audit report SHA-256 `038431de…`; changing the assumed charges, multiplicity, or source binding closes the Z4 G0 path. The geometry, matter-surface assignment, and stabilized-vacuum gates remain open.
 - **Physical scope remains open:** no exact Tate–Shafarevich order, matter-surface realization, fluxed chiral spectrum, stabilization, or proton-lifetime prediction has been established. <file path="artifacts/wave25-X-C3-z3-z4-multisection-audit-2026-12-04/report.md" />
 
 ### Literature evidence
@@ -58,6 +59,8 @@ For the target assignment `(10_m, 5bar_m, 5_Hu, 5bar_Hd) = (1,1,2,2) mod 4`, the
 | `10 5bar_m 5bar_m` | 3 | forbidden dimension-four RPV |
 | `5bar_m 5_Hu` | 3 | forbidden dimension-four bilinear |
 | `10 10 10 5bar_m` | 0 | allowed dimension-five operator; lifetime remains a separate gate |
+
+The anomaly reducer uses three generations and the explicit assumption `N_R = 3`, `q_N = 1 mod 4` from the X-C3 cross-family audit (`V01–V04`; report SHA-256 `038431de6ac2e55751d9b234e04b8b9d441265c4c45503cfd6072204e731a955`). Direct charge arithmetic gives `SU(5)^2-Z4 = 16 = 0 mod 4`; the gravitational residue is `65 = 1 mod 4` without right-handed neutrinos and `65 + 3×1 = 68 = 0 mod 4` under the declared assumption. The corresponding Z4 G0 pass is conditional on this exact source-bound input; it does not establish that the V5 geometry realizes those neutrinos or charges.
 
 These charges are a hypothetical target for a future GUT tuning; they have not been assigned to matter surfaces in the V5 family. The pure-`Init` Lean file certifies finite-group and integer adjunction arithmetic only. It does not prove smoothness, flatness, an exact Tate-Shafarevich group, flux quantization or physical consistency.
 
