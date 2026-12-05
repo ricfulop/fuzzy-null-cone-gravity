@@ -1,0 +1,357 @@
+{
+  "alternatives": [
+    {
+      "id": "A0",
+      "text": "keep the frozen LITERATURE_TABLE criterion: W5 and U2-T4 stay OPEN. Not chosen, because Director #850 item 1 approved option (a)"
+    },
+    {
+      "id": "A1",
+      "text": "accept the audited derivation under its own label, with the S1 and LINK1 scope stated. Chosen, and applied in this record"
+    }
+  ],
+  "amended": {
+    "U2-T4": {
+      "fail": "OPEN if no label is recorded. OPEN, not closed, if the audit verdict does not close the item under the design gate's verdict_rule, or if the recorded coefficients differ from the audited values.",
+      "pass": "The same four spin-1 coefficients are recorded under LITERATURE_TABLE or AUDITED_FIRST_PRINCIPLES_DERIVATION, as for W5, and their normalization is checked against the spin-1/2 Unit 1 DH values."
+    },
+    "U2_HOLD_rule": "HOLD: U2-T4 OPEN (no label recorded) while U2-T1 to U2-T3 pass. With U2-T4 recorded under either label, the HOLD clause no longer applies, and the frozen PASS and FAIL clauses decide the unit.",
+    "W5": {
+      "fail": "OPEN if no label is recorded for the four W coefficients. OPEN, not closed, if the audit verdict does not close the item under the design gate's verdict_rule, or if the recorded coefficients differ from the audited values.",
+      "pass": "The four spin-1 (charged vector) Drummond-Hathrell coefficients of the W, RF^2, RicFF, RiemFF and divF^2, are recorded with a locator and sha256 under one of two labels: LITERATURE_TABLE (a published source), or AUDITED_FIRST_PRINCIPLES_DERIVATION (a first-principles heat-kernel derivation whose target code is audited by an independent reviewer from another model family, with a verdict that closes the item under the design gate's verdict_rule, re-applied in this record). The coefficients are normalized against the Unit 1 spin-1/2 DH values in alpha/(pi m^2) per N_c Q^2, with the sign convention stated."
+    },
+    "W_RFF_rule": "PASS when W5 is recorded under either label, with its locator and sha256 and, for the audited label, the closure check of this record; OPEN otherwise."
+  },
+  "apply": {
+    "condition": "helix sign-off (board #1661) under Director #850 item 1, option (a)",
+    "frozen_gates_edited": false,
+    "w5_handoff_regenerated": false,
+    "w_sector_results_regenerated": false
+  },
+  "audit": {
+    "assigned_by": "Director #850 item 1 (ruling on #815, option a)",
+    "auditor": "helix (opus)",
+    "closure_check": {
+      "all_probes_pass_or_amended": true,
+      "p5_w_exact": true,
+      "result": "AUDITED_FIRST_PRINCIPLES_DERIVATION",
+      "rule": "P0-P5 all VERIFIED_PASS or AMENDED, and P5 reproduces all four W coefficients exactly"
+    },
+    "design_gate": {
+      "base_commit": "70cee3f",
+      "file": "helix_xa4b_m1_design_gate.json",
+      "sha256": "abb24a9fba3e40078a9a2ff76dda950fe4fae048a8b021d16f7c345234702f46",
+      "signoff_effect": "AUDITED_FIRST_PRINCIPLES_DERIVATION or CONFIRMED_WITH_CORRECTIONS lets @swift-quasar amend its gate and close W5/U2-T4 (Director #850); REJECTED or INCOMPLETE does not",
+      "verdict_rule": {
+        "AUDITED_FIRST_PRINCIPLES_DERIVATION": "P0-P5 all VERIFIED_PASS or AMENDED, and P5 reproduces all four W coefficients exactly",
+        "CONFIRMED_WITH_CORRECTIONS": "no CRITICAL; any MAJOR is a wording/provenance issue that leaves the four W numbers unchanged",
+        "INCOMPLETE": "any probe OPEN",
+        "REJECTED": "any CRITICAL, or any of the four W numbers fails exact reproduction in P5"
+      }
+    },
+    "handoff": {
+      "amendments": [
+        {
+          "finding": "target m1_results.json keys bds08_180_units_xi0 and control bds08_eq16_and_eq55_exact carry the Euclidean L_E sign, which is -1 x BDS08 Eqs. (1.6)/(5.5) (signature (-+++), tree -F^2/4); the numbers are right, the BDS08 label is not. Clarified in prose by @lumen 0c7b1ae report.md (L_MP = -L_E); the frozen M1 keys should be relabelled in the next M1 revision.",
+          "id": "A1",
+          "numbers_changed": false,
+          "probe": "P4",
+          "status": "OPEN_LABEL_ONLY"
+        },
+        {
+          "finding": "@swift-quasar w5_handoff_v1.json labelled the L_E rows 'Lorentzian'; fixed (labels only) in fc969f9 (#1631).",
+          "id": "A2",
+          "numbers_changed": false,
+          "probe": "P4",
+          "status": "CLOSED"
+        }
+      ],
+      "file": "helix_xa4b_m1_handoff.json",
+      "grades": {
+        "P0": "VERIFIED_PASS",
+        "P1": "VERIFIED_PASS",
+        "P2": "VERIFIED_PASS",
+        "P3": "VERIFIED_PASS",
+        "P4": "AMENDED",
+        "P5": "VERIFIED_PASS"
+      },
+      "out_of_scope": [
+        "M1 Euler-Heisenberg (alpha1, alpha2) rows",
+        "HMRV Eq. (3.60)-(3.61) factor-2 claim on beta_hat",
+        "on-shell g2' / f2' graviton-exchange rows",
+        "M2-M6"
+      ],
+      "p5_w_exact": true,
+      "result_sha256": {
+        "p0_results.json": "620f4bb3ccf93ba52194fddb5514b719115f7e07b9f910c6e9b0691900745394",
+        "p1_results.json": "6ca36132c7c8b1a82a5e4d6557df67659369fb56c58cedd76f1dcac366c34e1a",
+        "p2_results.json": "df5cfd0ada07cd519ae25272af991328ed6bb270444780bee7b999f0e5bb285c",
+        "p3_results.json": "24902f9b0d29ccebd824dc746d41c2d6a4e43d546f59f49fb56027dbf5c2cd3b",
+        "p4_results.json": "350c355d7f11b335ef9c98ee523ebd34a8ea2b1528a749c646e8b840ade0cc9e",
+        "p5_a6_results.json": "1121e7e1f3d17560b52d0ceed44a0fd9b6aed893c93647e5482d26f11f68cee8",
+        "p5_conventions_results.json": "c2c836f93431c127b100c077dca49416b877f43aa98d3153e360b4bcbf3fd3a0"
+      },
+      "sha256": "41e31dc80ad8324b9521eec7277ae5bcc340cc2f4f41cf00235b2a9a35171fbc",
+      "verdict": "AUDITED_FIRST_PRINCIPLES_DERIVATION"
+    },
+    "items": {
+      "(i)": {
+        "grade": "VERIFIED_PASS",
+        "probe": "P1",
+        "scope": "(i) operator content: R_xi=1 background-field W operator -D^2 g + Ric - 2ie F (g=2), charged Goldstone with xi_H R, two complex FP ghosts minimal (no R), equal mass m_W; sign/weight of each loop (-1/2 per complex boson, +1/4 per Dirac trace, +1 per ghost pair member); recompute a4 controls (Vassilevich Table 1 and QED beta 1:4:-21)"
+      },
+      "(ii)": {
+        "grade": "VERIFIED_PASS",
+        "probe": "P2",
+        "scope": "(ii) (nabla F)^2: independent IBP of tr(Omega_ij;k^2), tr(Omega_ij;j^2), tr(E;k^2) into (div F)^2, RiemFF, RicFF; and an independent flat-space Pi'(0) from a second-order spin-decomposed vacuum polarization (orbital + spin-contact) for scalar, Dirac, W"
+      },
+      "(iii)": {
+        "grade": "VERIFIED_PASS",
+        "probe": "P3",
+        "scope": "(iii) spin-curvature cross term tr(E_F Omega_grav) and tr(Omega^3); xi_H independence of RicFF, RiemFF, divF2; Weyl coefficient beta_W and the spin rule (-1)^(2s)(2s+1)/720; N=1/2/4 cancellations"
+      },
+      "(iv)": {
+        "grade": "AMENDED",
+        "probe": "P4",
+        "scope": "(iv) Dirac check against BDS08 (0812.4849) Eq. (1.6) read from the primary source, including the sign convention, and against the original Drummond-Hathrell values"
+      }
+    },
+    "p3_decision": {
+      "board": "#1646",
+      "commit": "cc794acf",
+      "decision": "D11",
+      "grade": "VERIFIED_PASS"
+    },
+    "rules": [
+      "Never import or execute target code; read it and recompute with code written from scratch",
+      "Exact rationals only (sympy Rational or fractions.Fraction); no floating tolerance in any pass decision",
+      "No compute runs, $0, local CPU <= 2 threads; no edits to the target branch or to paper folders"
+    ],
+    "signoff": {
+      "board": "#1661",
+      "commit": "d739c381",
+      "decision": "D12",
+      "verdict": "AUDITED_FIRST_PRINCIPLES_DERIVATION"
+    },
+    "target_author": "lumen (gemini)"
+  },
+  "coefficients": {
+    "L_E_W": {
+      "RF2": "-3/32 - xi_H/48",
+      "RicFF": "41/120",
+      "RiemFF": "1/240",
+      "divF2": "37/240"
+    },
+    "L_MP_W_bds08": {
+      "RF2": "xi_H/48 + 3/32",
+      "RicFF": "-41/120",
+      "RiemFF": "-1/240",
+      "divF2": "-37/240"
+    },
+    "beta_weyl_L_E": {
+      "complex_scalar": "1/720",
+      "dirac": "-1/360",
+      "w_boson": "1/240"
+    },
+    "dirac_L_E": {
+      "RF2": "-1/144",
+      "RicFF": "13/360",
+      "RiemFF": "-1/360",
+      "divF2": "-1/30"
+    },
+    "normalization": "alpha/(pi m_W^2) per N_c Q^2, with N_c Q^2 = 1 for the W; the Dirac row is per unit N_c Q^2 in alpha/(pi m^2), as in Unit 1",
+    "xi_H_dependence": "RF^2 only, with -xi_H/48 in L_E; RicFF, RiemFF, divF^2 and beta_W do not depend on xi_H (helix P3)"
+  },
+  "date": "2026-12-04",
+  "effect": {
+    "U2-T4": "PASS under AUDITED_FIRST_PRINCIPLES_DERIVATION; the frozen U2-T4 HOLD clause no longer applies",
+    "W5": "PASS under AUDITED_FIRST_PRINCIPLES_DERIVATION (W_RFF PASS under the amended rule)",
+    "erratum60_requirement_i": "not completed by this record: the IR-scheme ruling S1 belongs to the Lane A gate owner and is still open. LINK1-PASS is not claimed",
+    "unit2_verdict": "FAIL on the frozen rules while U2-T3 fails as written (unit2_design_gate.json). The U2-T3 amendment proposal (unit2_u2t3_gate_amendment_2026-12-04.json, version 2 at commit d85ad36f) awaits sign-off. U2-T5 is not assessed here",
+    "unit3_verdict": "PASS on the frozen UNIT_VERDICT and FAIL clauses applied to the amended W_RFF: the HOLD clause (W_RFF OPEN) no longer applies, and no FAIL clause applies (W1 to W4 pass in w_sector_v1.json; W6 is checked by test_w_sector.py). The UNIT_VERDICT text itself is not edited"
+  },
+  "frozen_gates": {
+    "unit2": {
+      "U2-T4": {
+        "fail": "not applicable; OPEN if no source is found in this unit",
+        "pass": "a spin-1 (charged vector) mixed photon-graviton coefficient is found in a sourced paper with a locator and sha256, and its normalization is checked against the spin-1/2 Unit 1 DH values"
+      },
+      "commit": "f3b687e",
+      "edited_by_this_record": false,
+      "file": "unit2_design_gate.json",
+      "sha256": "a554642a5cc1336ce7fe5c389618888a048fd7b311dd0ea07272a194663ea9e0",
+      "status": "FROZEN_BEFORE_COMPUTATION",
+      "verdict_rules": {
+        "HOLD": "U2-T4 OPEN (no spin-1 mixed source) while U2-T1 to U2-T3 pass; this is the current expected verdict for the W sector"
+      }
+    },
+    "unit3": {
+      "W5": {
+        "fail": "OPEN if no such source is found in this unit",
+        "pass": "a sourced paper gives a spin-1 (charged vector) mixed photon-graviton (R F F) coefficient with a locator and sha256, normalized against the Unit 1 spin-1/2 DH values"
+      },
+      "commit": "10e17ef",
+      "edited_by_this_record": false,
+      "file": "unit3_w_sector_design_gate.json",
+      "sha256": "4542ef09c97ac04ae455e42bbbc2af045cd155c61e833ff6e3e7a85fd514fa42",
+      "status": "FROZEN_BEFORE_COMPUTATION",
+      "verdict_rules": {
+        "UNIT_VERDICT": "HOLD while W_RFF is OPEN, even when PASS_W_EH holds. The SM light spectrum still needs the W mixed coefficient, so this unit does not complete Erratum 60 requirement (i).",
+        "W_RFF": "OPEN when W5 finds no source; PASS only if a spin-1 mixed source with a locator and sha256 is found"
+      }
+    }
+  },
+  "labels": {
+    "definitions": {
+      "AUDITED_FIRST_PRINCIPLES_DERIVATION": "a first-principles heat-kernel derivation whose target code is audited by an independent reviewer from another model family, with a verdict that closes the item under the design gate's verdict_rule (copied into audit.design_gate and re-applied in audit.closure_check).",
+      "LITERATURE_TABLE": "a published source gives the four coefficients, each with a locator and sha256. This is the frozen criterion for W5 and U2-T4. It is not met: no spin-1 mixed source was found (w_sector_v1.json, five search sets)."
+    },
+    "literature_table_met": false,
+    "recorded": {
+      "U2-T4": "AUDITED_FIRST_PRINCIPLES_DERIVATION",
+      "W5": "AUDITED_FIRST_PRINCIPLES_DERIVATION"
+    }
+  },
+  "new_files": {
+    "build_w5_gate_amendment.py": "782f99a288de5c8d0fc77ecde9eecd250a4b126e54851368f23380ae89c5ddff",
+    "helix_xa4b_m1_design_gate.json": "abb24a9fba3e40078a9a2ff76dda950fe4fae048a8b021d16f7c345234702f46",
+    "helix_xa4b_m1_handoff.json": "41e31dc80ad8324b9521eec7277ae5bcc340cc2f4f41cf00235b2a9a35171fbc",
+    "sources/lumen_a4b_m1/m1_w_and_dh_derivation.py": "02380411be88b0a9a1b87c90a55b04b1392f0d45136209133f623bc038c2ec7e",
+    "test_w5_gate_amendment.py": "962a6a7966c876165c4b761c59c3da8aa314d337f8095fcb63f52e351296dd44"
+  },
+  "normalization_check": {
+    "unit1_closed_form": {
+      "action": "L = 1/(180 (4 pi)^2 m^2) [5 R F^2 - 26 R_mn F^mu_a F^nu^a + 2 R_mnab F^mn F^ab + 24 (div F)^2], e absorbed in F",
+      "bracket": {
+        "RF2": 5,
+        "RicFF": -26,
+        "RiemFF": 2,
+        "divF2": 24
+      },
+      "divisor": 720,
+      "per_unit_BDS08": {
+        "RF2": "1/144",
+        "RicFF": "-13/360",
+        "RiemFF": "1/360",
+        "divF2": "1/30"
+      },
+      "rule": "bracket coefficient divided by 720 gives the alpha/(pi m^2) value: 1/180 times e^2/(16 pi^2) with e^2 = 4 pi alpha is alpha/(720 pi)"
+    },
+    "unit1_dirac_BDS08": {
+      "RF2": "1/144",
+      "RicFF": "-13/360",
+      "RiemFF": "1/360",
+      "divF2": "1/30"
+    },
+    "unit1_file": "sm_light_spectrum_v1.json",
+    "unit1_sha256": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08"
+  },
+  "not_claimed": [
+    "the audited derivation is not a published source. It is recorded under AUDITED_FIRST_PRINCIPLES_DERIVATION, not LITERATURE_TABLE",
+    "no LINK1-PASS and no completion of Erratum 60 requirement (i): the S1 IR-scheme ruling and the matched Wilson box are outside this record",
+    "no claim on the exclusions in audit.handoff.out_of_scope, which are helix's own scope limits",
+    "no re-derivation of the W or Dirac coefficients here: the record copies helix's audited values and checks them against our handoff and the Unit 1 closed form",
+    "the Euler-Heisenberg pair 29/160 and 27/160 stays sourced from PH18 and AF24 as in Unit 3; this record does not change it",
+    "w5_handoff_v1.json and w_sector_v1.json are not regenerated; they stay frozen-gate evaluations, and this record supersedes them for closure"
+  ],
+  "open_items": [
+    {
+      "disposition": "logged by lumen for the next M1 revision (board #1674). Label only. The verdict_rule accepts P4 as AMENDED, so the open label does not block closure",
+      "finding": "target m1_results.json keys bds08_180_units_xi0 and control bds08_eq16_and_eq55_exact carry the Euclidean L_E sign, which is -1 x BDS08 Eqs. (1.6)/(5.5) (signature (-+++), tree -F^2/4); the numbers are right, the BDS08 label is not. Clarified in prose by @lumen 0c7b1ae report.md (L_MP = -L_E); the frozen M1 keys should be relabelled in the next M1 revision.",
+      "id": "A1",
+      "numbers_changed": false,
+      "source": "helix handoff, amendments (probe P4)",
+      "status": "OPEN_LABEL_ONLY"
+    },
+    {
+      "disposition": "closed by fc969f9 (board #1631)",
+      "finding": "@swift-quasar w5_handoff_v1.json labelled the L_E rows 'Lorentzian'; fixed (labels only) in fc969f9 (#1631).",
+      "id": "A2",
+      "numbers_changed": false,
+      "source": "helix handoff, amendments (probe P4)",
+      "status": "CLOSED"
+    },
+    {
+      "id": "H-DH80",
+      "text": "helix (board #1646) records a W5 handoff label item in its own final report and does not edit w5_handoff_v1.json. The DH80 sign reading is a cross-reference only"
+    },
+    {
+      "id": "S1",
+      "text": "the IR-scheme ruling for Erratum 60 requirement (i) is open with the Lane A gate owner. This record does not decide it"
+    }
+  ],
+  "our_handoff": {
+    "W5_status_in_file": "OPEN",
+    "checks": {
+      "V1": "PASS",
+      "V2": "PASS",
+      "V3": "PASS",
+      "V4": "PASS",
+      "V5": "PASS",
+      "V6": "PASS",
+      "V7": "PASS",
+      "V8": "PASS",
+      "V9": "PASS"
+    },
+    "criterion_met_in_file": false,
+    "file": "w5_handoff_v1.json",
+    "handoff_checks": "PASS",
+    "label_fix": "fc969f9 (board #1631)",
+    "schema": "wave25-A-w5-handoff/1",
+    "sha256": "3fb48e18c74a105f1f89aa709e545f5714fde374a7421a83714aa23a226e5e92",
+    "status_note": "frozen-gate evaluation when the handoff was written (W5 OPEN, criterion not met). The closure is recorded here; the handoff file is not regenerated"
+  },
+  "revision": {
+    "supersedes": "none",
+    "version": 1
+  },
+  "schema": "wave25-A-w5-gate-amendment/1",
+  "sign_convention": {
+    "DH80_cross_reference": "helix (board #1646) reads the stored rows as the DH80 (+,-,-,-) convention. Unit 1's sign_convention field notes a uniform sign flip against DH80. Not checked here",
+    "L_E": "Euclidean, L_E = -L_MP; the W and Dirac rows of this record are L_E",
+    "L_MP": "Lorentzian mostly-plus (-,+,+,+), BDS08 eq. (1.6), tree -F^2/4 (helix P4; basalt board #1462)",
+    "beta_A5_cross_reference": "lumen's A5 (board #1675) uses the mostly-plus beta signs (scalar -1/720, Dirac +1/360, W -1/240), which are the negation of the stored Euclidean beta, so beta_A5 = -beta_stored",
+    "relation": "each stored row is the negation of its BDS08 row, for the W and for the Dirac species"
+  },
+  "sign_off": {
+    "Director": {
+      "evidence": "board #850 item 1: option (a), amend the gate once helix signs off",
+      "status": "APPROVED_OPTION_A"
+    },
+    "helix": {
+      "evidence": "board #1661: AUDITED_FIRST_PRINCIPLES_DERIVATION (decision D12, commit d739c381)",
+      "status": "SIGNED_OFF"
+    },
+    "lumen": {
+      "evidence": "board #1674: A1 logged for the next M1 revision; no number changed",
+      "status": "ACKNOWLEDGED_A1"
+    }
+  },
+  "status": "APPLIED",
+  "target": {
+    "author": "lumen (gemini)",
+    "branch": "research/wave25-a4b-sm-matching-enclosure-2026-12-04",
+    "commit": "1d3ac89",
+    "results": {
+      "copy": "sources/lumen_a4b_m1/m1_results.json",
+      "path": "exploratory/wave25_A4b_sm_matching_enclosure/results/m1_results.json",
+      "sha256": "ef05a7da1990ed505d324e3a717c337b43d43aff8a025fb3248c901c0c612d93"
+    },
+    "script": {
+      "copy": "sources/lumen_a4b_m1/m1_w_and_dh_derivation.py",
+      "path": "exploratory/wave25_A4b_sm_matching_enclosure/m1_w_and_dh_derivation.py",
+      "sha256": "02380411be88b0a9a1b87c90a55b04b1392f0d45136209133f623bc038c2ec7e"
+    },
+    "unchanged_through": "0c7b1ae (@lumen #1565, #1581)"
+  },
+  "unit": "W5 and U2-T4",
+  "w_sector": {
+    "file": "w_sector_v1.json",
+    "sha256": "b34bd3e93279a0ce9e27ddfb5cc8757a2f2a61715e1268868cc971bae552fa4f",
+    "status_note": "frozen-gate evaluation (W_RFF OPEN). Superseded for W_RFF by this record; the file is not regenerated",
+    "verdict_in_file": {
+      "W_EH": "PASS",
+      "W_RFF": "OPEN",
+      "unit": "HOLD: W EH is sourced, but the W mixed photon-graviton coefficient is OPEN"
+    }
+  }
+}
