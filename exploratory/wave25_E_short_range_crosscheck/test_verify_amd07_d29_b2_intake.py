@@ -18,6 +18,9 @@ GAP_TORSION = "reading of D29, not an explicit item: torsion metadata native and
 GAP_GRAVITY = "reading of D29, not an explicit item: every row of a duplicate is validated before it merges (calcite #2665)"
 GAP_GRAVITY_CONFLICT = "reading of D29, not an explicit item: a duplicate with a different gravity intake is a conflict and is rejected (calcite #2678)"
 GAP_DIRECT_BOOL = "reading of D29 R1, not an explicit item: native-bool O7 flags on the direct B1b intake (calcite #2539)"
+GAP_DECIMAL_SINGLE = "reading (AMD-08, calcite #2694): a valid Decimal gravity intake is accepted; the ship refuses it at serialization"
+GAP_DECIMAL_ORDER = "reading (AMD-08, calcite #2694): a duplicate with a Decimal gravity row is accepted whatever the row order"
+GAP_DECIMAL_CONFLICT = "reading (AMD-08, calcite #2694): duplicates with different canonical gravity intakes are rejected"
 GATE_SHA = "93481a493c6f70190436f3c4332e25ce3e244cb10c70bc1ba60fe3fdd37b7c42"
 CLASSIFIER_SHA = "e37a1945e40d58078deebb9e7a5655c4e46fe4d543c342e195196c79d3454e69"
 B_TAG = "KS_74_4_05"
@@ -88,11 +91,16 @@ def test_r5_top_level_native_bool_control_is_enforced(report):
     assert all("native bool" in c["outcome"]["message"] for c in controls)
 
 
-def test_every_unmet_case_is_a_real_acceptance_not_a_probe_artefact(report):
-    # A gap only means something if the defective input came back accepted, not rejected or errored.
+def test_every_unmet_case_is_real_behaviour_not_a_probe_artefact(report):
+    # A gap only means something if it is real behaviour: a defective input accepted, or a valid input refused by TypeError.
     assert report["probe_errors"] == []
-    assert {c["status"] for c in report["cases"] if not c["met"]} == {"accepted"}
-    assert len(report["unmet"]) == 54
+    unmet_cases = [c for c in report["cases"] if not c["met"]]
+    assert all(c["status"] == "accepted" for c in unmet_cases if c["expect"] == "reject")
+    assert all(
+        c["status"] == "rejected" and c["outcome"]["error"] == "TypeError"
+        for c in unmet_cases if c["expect"] == "accept"
+    )
+    assert len(report["unmet"]) == 59
 
 
 def test_live_census_b1(report):
@@ -421,6 +429,42 @@ def test_direct_b1b_coerces_non_bool_flags_at_the_ship(report):
 def test_direct_b1b_native_bool_control_is_accepted(report):
     control = find(report, "R1b_control_o_plane_native_bool_accepted")
     assert control["status"] == "accepted" and control["met"] is True
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_DECIMAL_SINGLE)
+def test_valid_decimal_gravity_intake_is_accepted_alone(report):
+    assert unmet(report, "R7_decimal_single_") == []
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_DECIMAL_ORDER)
+def test_decimal_duplicate_is_accepted_whatever_the_row_order(report):
+    assert unmet(report, "R7_decimal_order_accepted_") == []
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_DECIMAL_CONFLICT)
+def test_decimal_duplicates_with_different_gravity_are_rejected(report):
+    assert unmet(report, "R7_decimal_conflict_") == []
+
+
+def test_decimal_single_intake_is_refused_by_serialization_not_by_validation(report):
+    singles = cases(report, "R7_decimal_single_")
+    assert len(singles) == 2
+    for c in singles:
+        assert c["status"] == "rejected" and c["outcome"]["error"] == "TypeError"
+        assert "Decimal is not JSON serializable" in c["outcome"]["message"]
+
+
+def test_decimal_second_row_is_never_classified_so_the_first_row_gravity_survives(report):
+    # Calcite #2694 / #2665 pattern: the merged mark keeps the first row's gravity and aggregate.
+    skipped = find(report, "R7_decimal_order_accepted_integer_first")["outcome"]
+    assert skipped["status"] == "accepted" and skipped["gravity_slot"] == "EXCLUDED"
+    unmatched_first = find(report, "R7_decimal_conflict_unmatched_first_then_alias_rejected")["outcome"]
+    assert unmatched_first["status"] == "accepted" and unmatched_first["gravity_slot"] == "TEMPLATE_CHECK_REQUIRED"
+
+
+def test_decimal_first_row_refuses_the_whole_duplicate_by_serialization(report):
+    first = find(report, "R7_decimal_conflict_alias_first_then_unmatched_rejected")["outcome"]
+    assert first["status"] == "rejected" and first["error"] == "TypeError"
 
 
 def test_probe_is_read_only_and_reads_sources_from_git():

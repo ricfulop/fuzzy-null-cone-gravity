@@ -612,6 +612,49 @@ def gravity_conflict_cases(row: dict[str, Any], lee_id: str) -> list[dict[str, A
     ]
 
 
+def gravity_decimal_cases(row: dict[str, Any], clf: types.ModuleType) -> list[dict[str, Any]]:
+    # Calcite #2694: Decimal-valued gravity intakes. B2 serialization raises TypeError on them, and a duplicate's
+    # second row is never classified, so the outcome of a same-key pair depends on the order of its rows.
+    base = f'"model":"single_yukawa","matched_single_yukawa":true,"harmonics_complete":true,"construction":"{clf.LEE_CONSTRUCTION_ID}"'
+    integer = clf.loads_strict_json_decimal("{" + base + ',"alpha":[1,1],"range_um":[50,50]}')
+    alias = clf.loads_strict_json_decimal("{" + base + ',"alpha":[1.0,1e0],"lambda_um":[5e1,50.0]}')
+    shifted = clf.loads_strict_json_decimal(
+        "{" + base + ',"alpha":[1.000000000000000000000001,1.000000000000000000000001],"range_um":[50,50]}'
+    )
+
+    def with_intake(intake: Any) -> dict[str, Any]:
+        out = copy.deepcopy(row)
+        out["short_range_gravity_intake"] = copy.deepcopy(intake)
+        return out
+
+    i_row, a_row, s_row = with_intake(integer), with_intake(alias), with_intake(shifted)
+    u_row = with_intake({"model": "unmatched"})
+    cases: list[dict[str, Any]] = []
+    add_case(cases, "R7_decimal_single_alias_accepted", "R7", "b2", {"results": [copy.deepcopy(a_row)]}, "accept")
+    add_case(cases, "R7_decimal_single_shifted_accepted", "R7", "b2", {"results": [copy.deepcopy(s_row)]}, "accept")
+    add_case(
+        cases, "R7_decimal_order_accepted_alias_first", "R7", "b2",
+        {"results": [copy.deepcopy(a_row), copy.deepcopy(i_row)]}, "accept",
+    )
+    add_case(
+        cases, "R7_decimal_order_accepted_integer_first", "R7", "b2",
+        {"results": [copy.deepcopy(i_row), copy.deepcopy(a_row)]}, "accept",
+    )
+    add_case(
+        cases, "R7_decimal_conflict_integer_first_then_shifted_rejected", "R7", "b2",
+        {"results": [copy.deepcopy(i_row), copy.deepcopy(s_row)]}, "reject",
+    )
+    add_case(
+        cases, "R7_decimal_conflict_unmatched_first_then_alias_rejected", "R7", "b2",
+        {"results": [copy.deepcopy(u_row), copy.deepcopy(a_row)]}, "reject",
+    )
+    add_case(
+        cases, "R7_decimal_conflict_alias_first_then_unmatched_rejected", "R7", "b2",
+        {"results": [copy.deepcopy(a_row), copy.deepcopy(u_row)]}, "reject",
+    )
+    return cases
+
+
 def build_report() -> dict[str, Any]:
     require_matrix_commit()
     gate_bytes = git_show("design_gate.json")
@@ -679,6 +722,7 @@ def build_report() -> dict[str, Any]:
             ],
             *gravity_order_cases(template_b),
             *gravity_conflict_cases(template_b, clf.LEE_CONSTRUCTION_ID),
+            *gravity_decimal_cases(template_b, clf),
             {
                 "name": "R2_control_witness_all_pass_flip_duplicate_rejected",
                 "fn": "b2",
