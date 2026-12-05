@@ -1,0 +1,92 @@
+{
+  "track": "Wave 25 D4: massless IKKT spin-2 quadrupole observable preflight",
+  "status": "FROZEN_DESIGN_ONLY",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "branch": "research/wave25-d4-quadrupole-observable",
+  "scope": {
+    "target_model": "Real-Hermitian, Euclidean, D=10, unpolarized, massless full-phase IKKT SU(N); finite-N conventions are inherited only after the independent X24I audit.",
+    "current_work": "Exact SO(3) symmetric-traceless projector and synthetic fixed-radius isotropic control; no matrix-model sampling.",
+    "excluded": [
+      "No Complex Langevin, linear-contour IKKT, polarization regulator, or Omega-to-zero extrapolation.",
+      "No claim that a finite-N zero-momentum quadrupole susceptibility is a massless pole, a dispersion relation, 4D propagation, or gravitational consistency.",
+      "No reuse of polarized or thermal Mini-IKKT results as full-phase massless IKKT evidence."
+    ]
+  },
+  "project_conventions": {
+    "bosonic_action": "S_B = -1/4 sum_{I,J=1}^{10} Tr([X_I,X_J]^2), with coupling absorbed into X.",
+    "fermion_measure": "Pf(M) exp(-S_B); phase-quenched sampling would target |Pf(M)| exp(-S_B), and any phase reweighting must use independently audited full-phase conventions.",
+    "reference_status": "Wave 24 Track 24I is an unaudited reference; its SU(4) phase estimate is not evidence for the D4 observable. Do not duplicate X24I sampling or claim its audit result before it lands."
+  },
+  "zero_momentum_diagnostic": {
+    "matrix_inertia": "T_ij = Tr(X_i X_j)/N for a separately justified candidate three-dimensional subspace.",
+    "quadrupole": "Q_ij = T_ij - delta_ij T_kk/3.",
+    "channel": "The five-dimensional SO(3) symmetric-traceless channel; a nonzero <Q_ij Q_kl> is a susceptibility/anisotropy diagnostic.",
+    "grade": "DIAGNOSTIC_ONLY",
+    "zero_momentum_can_pass_propagation": false,
+    "reason": "The zero-dimensional matrix integral supplies neither a spatial separation nor a nonzero 3+1D momentum variable. A finite covariance at k=0 has no pole location, residue, dispersion, or propagation speed to measure."
+  },
+  "analytic_isotropic_control": {
+    "control_only": true,
+    "construction": "Let d=N^2-1 and draw the 3d real coefficients x_ia uniformly on the sphere sum_{i=1}^3 sum_{a=1}^d x_ia^2=R^2. Set T_ij=sum_a x_ia x_ja and q_ij=T_ij/R^2-delta_ij/3.",
+    "projector": "P2_ij,kl = (delta_ik delta_jl + delta_il delta_jk)/2 - delta_ij delta_kl/3.",
+    "exact_mean": "E[q_ij]=0.",
+    "exact_covariance": "E[q_ij q_kl] = 2/[3(3d+2)] P2_ij,kl.",
+    "orthonormal_component_covariance": "For any orthonormal STF basis E^A with Tr(E^A E^B)=delta_AB, E[q_A q_B]=2/[3(3d+2)] delta_AB.",
+    "coefficient_examples": {
+      "SU2": "2/33",
+      "SU3": "1/39",
+      "SU4": "2/141"
+    },
+    "limitations": "This control checks projector normalization and isotropy only. It does not include the IKKT action, Pfaffian, gauge-orbit measure, emergent coordinates, or a graviton propagator."
+  },
+  "future_nonzero_momentum_gate": {
+    "state": "BLOCKED_ON_OPERATOR_AND_GEOMETRY_DEFINITION",
+    "prerequisites": [
+      "An audited full-phase massless-IKKT ensemble and independent-start/block/tail uncertainty treatment.",
+      "A dynamical, unregulated identification of a 3+1D emergent subspace and its coordinate map; axes cannot be selected by hand after seeing the quadrupole.",
+      "A gauge-invariant tensor insertion with a frozen ordering/symmetrized-trace prescription, normalization, and a Ward-identity test."
+    ],
+    "candidate_evidence_after_prerequisites": [
+      "Measure a connected transverse-traceless tensor two-point function at nonzero physical momentum on at least five momentum shells, with one shell held out of the fit.",
+      "Compare a massless-pole-plus-regular-term form against massive and no-pole controls; require a positive residue under the frozen Euclidean convention and stable held-out prediction.",
+      "Check tensor transversality/Ward residuals and scalar/vector contamination, and repeat across N and emergent-volume windows.",
+      "A real-time propagation claim additionally requires a justified Euclidean-to-Lorentzian continuation or an independent Lorentzian observable."
+    ],
+    "nonzero_momentum_fit": "G2(k^2) = Z2/k^2 + c0 + c1 k^2 is a provisional comparison form, not a frozen physical prediction; operator matching and the finite-N k-window must be justified before data collection.",
+    "acceptance_scope": "At most a finite-regulator, finite-N Euclidean massless-pole candidate. No full quantum-gravity or nonlinear consistency claim."
+  },
+  "verdict_rules": {
+    "VERIFIED_PASS": "The exact synthetic control identities and the finite SO(3) projector checks reproduce their rational targets. This grade applies only to the control implementation.",
+    "HOLD": "Current lane result: no audited full-phase tensor data, no frozen physical tensor insertion, and no justified emergent 3+1D coordinate map. Any k=0-only evidence remains diagnostic.",
+    "FAIL": "The control implementation violates exact symmetry, trace, projector, or covariance identities; repair the method before any model interpretation.",
+    "PROPAGATION_PASS_REACHABLE_ONLY_AFTER": "All future nonzero-momentum prerequisites and candidate-evidence checks above are met on independent audited data; this still does not establish full nonlinear gravitational consistency."
+  },
+  "resources": {
+    "runs": 0,
+    "remote_spend_usd": 0,
+    "gpu": "Not requested or authorized by this lane.",
+    "banned_methods": ["Complex Langevin", "linear-contour IKKT", "polarized Omega-to-zero inference"]
+  },
+  "applicable_errata": [
+    "Erratum 8: do not equate distinct regulators or promote a limited check to full gravitational consistency.",
+    "Errata 20 and 52: finite-N polarized IKKT is method credit only, not full-phase unpolarized IKKT or dynamical 3+1D emergence.",
+    "Erratum 62: polarized Omega studies do not settle massless IKKT emergence; the unpolarized full-phase route is distinct."
+  ],
+  "literature": [
+    {
+      "id": "arXiv:2303.08012",
+      "url": "https://arxiv.org/abs/2303.08012",
+      "use": "One-loop emergent-gravity analysis specifies a brane configuration M^{3,1} x K; it informs the need to identify the background and coordinates rather than infer them from a global quadrupole."
+    },
+    {
+      "id": "arXiv:1806.05907",
+      "url": "https://arxiv.org/abs/1806.05907",
+      "use": "Fuzzy-H^4 fluctuation analysis distinguishes underlying propagating modes from a classical graviton that behaves as an auxiliary field in that setup; a spin-2 label alone is insufficient."
+    },
+    {
+      "id": "arXiv:1901.03522",
+      "url": "https://arxiv.org/abs/1901.03522",
+      "use": "Covariant quantum-spacetime analysis derives metric/graviton modes around a specified momentum-space background; this is background-dependent theoretical evidence, not an empirical zero-mode correlator result."
+    }
+  ]
+}
