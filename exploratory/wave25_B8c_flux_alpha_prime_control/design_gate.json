@@ -1,0 +1,175 @@
+{
+  "b8_interface_contract": {
+    "consumes_from_B6b": [
+      "witness_index",
+      "chamber_id",
+      "M",
+      "K_pub",
+      "p_flat",
+      "N_matrix",
+      "Q_PFV",
+      "multi_shell_li2.gs",
+      "multi_shell_li2.w0_dkm",
+      "lp_complete_s2",
+      "lp_complete_multi"
+    ],
+    "consumes_from_B7": [
+      "polytope_id",
+      "case_i_p2_ray",
+      "case_i_p2_star",
+      "primal_fan_sha256",
+      "L_all",
+      "L_bulk",
+      "L_net",
+      "o7_rays",
+      "e3_rays",
+      "so8_rays",
+      "p4_free_lattice_fw_partition"
+    ],
+    "exports_to_B8b": [
+      "witness_id",
+      "chamber_id",
+      "g_s",
+      "W0_abs_dkm",
+      "Q_PFV",
+      "case_i_margin",
+      "fan_binding_verified",
+      "xi_bbhl",
+      "alpha_prime_gv_control_certified"
+    ],
+    "optional_high_L_intake": [
+      "KS_106_4_17",
+      "KS_114_4_03",
+      "KS_114_4_05"
+    ]
+  },
+  "base_commit": "37e2de51",
+  "compute_budget": {
+    "execution_mode": "local_zero_slot_exact_fraction_mpmath_and_lean",
+    "policy_note": "Honors Director #1323/#2784/#3087 tracked-launch hold pending #1235 and keeps host CPU light during peer G0b runs.",
+    "remote_spend_usd": 0,
+    "tracked_runs_allowed": 0
+  },
+  "frozen_utc_date": "2026-12-05",
+  "lane": "B8c_KS74_Flux_AlphaPrime_Control",
+  "model_family": "openrouter/google/gemini-4-hydrogen",
+  "owner": "swift-photon",
+  "peer_hardened_contracts": {
+    "C1_primal_fan_and_parity_binding_krypton_2805_voxel_2946_3070": "Explicitly bind B6b (fcc57db5) flux witnesses w[8,9,12,13,17] and KS_74_4_05/28 records to exact B7 (b56d3070) / B2 (836d600f) primal fans (R11 782c8242..., R13 7fc44ead..., R69 53b6e8b0...), parity t=(1,1,1,1), Case I L_net=73/2 margin, index-2 bulk charge lattice, and R11<->R13 transport; never mix R11 and R13 bulk intersection rings.",
+    "C2_triangulation_independent_m_lattice_obstruction_3244_3263_3306": "Certify exact Fraction M-equivalence spread bounds across all 5/5 B1b det=1 champions in K_ext, led by KS_74_4_04 m*=(1,1,0,0) (sum_w=+6 on [78..82], sum_w=-100, K3=0 => 35/3 E3-only, 101/3 KKLT(6,1), 110/3 all-rigid, pigeonhole 78-5=73<74, Pfaffian hierarchy bounds |A_{a*}/A_{b*}| >= 1.77e87 at tau_min=1 and >= 2.3e390 at w[8]/w[9], plus compound #3052 ray-82 flux suppression and #3304 70/73 vs 71/73 neutral-rank accounting).",
+    "C3_contracted_and_stretched_cone_locks_3274": "Certify both full Case I stretched locks (W_S=0 => t^S <= -1/3 < 0 via H.J=-3 t^S >= 1 on CY curves; t^S <= -8/3 in K_V) and contracted 73-modulus bulk boundary locks (t^S=0 => t^{78..82} >= [68.5, 80.875, 60.5, 98.0, 109.0] on contracted CY curves and [1600, 1515, 1570, 1532, 2131] on contracted K_V), proving dropping E82 fails D_{82} W = 0 even at t^S = 0.",
+    "C4_negative_bbhl_xi_and_alpha_prime_gv_control": "Compute exact chi(KS_74_4_04)=+140 => xi_BBHL = -140*zeta(3)/(2*(2*pi)^3) = -0.3389 < 0 (ruling out standard BBHL LVS), verify V > |xi_hat|/2 and |xi_hat|/(2V) << 1, and evaluate worldsheet-instanton exp(-2*pi C_w.J) & string-loop (g_s) control at B6b + B8a/B8b volume regimes.",
+    "C5_no_unclaimed_link4_gate5_credit": "Report B8c flux bindings, M-lattice obstructions, and alpha'/GV controls strictly without claiming stabilized Link 4 survival unless an aligned B8a/B8b chamber passes all controls."
+  },
+  "physics_gates": [
+    "upstream_pins_and_quarantine_verified",
+    "b6b_to_b7_primal_fan_binding_verified",
+    "ks74_04_m_lattice_101_3_obstruction_certified",
+    "ks74_04_contracted_bulk_t82_locked_positive",
+    "bbhl_negative_xi_lvs_obstructed",
+    "worldsheet_gv_and_alpha_prime_control_evaluated",
+    "kklt_stabilized_chamber_passed_controls",
+    "high_l_intake_evaluated",
+    "lean_pure_init_and_zero_import_verified"
+  ],
+  "quarantine_forbidden_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "required_ancestor": "70cee3f",
+  "required_tasks": [
+    "C1_b6b_flux_basis_and_case_i_fan_binding",
+    "C2_exact_m_lattice_and_kahler_cone_obstruction_certificates",
+    "C3_negative_bbhl_xi_and_gv_worldsheet_alpha_prime_control",
+    "C4_optional_high_L_intake_and_r69_comparison",
+    "C5_zero_import_crosscheck_and_pure_init_lean",
+    "C6_figures_reproduce_check_and_tamper_suite"
+  ],
+  "schema": "wave25_B8c_ks74_flux_alpha_prime_control_design_gate_v1",
+  "three_way_b8_split": {
+    "B8a_owner": "pyrite",
+    "B8a_scope": "Exact 74-modulus intersection rings (separate R11, R13, R69), CY3 Mori walls, extended-cone bistellar flop walk, concave alignment certificates, and Lean geometry proofs.",
+    "B8b_owner": "boron",
+    "B8b_scope": "80-digit forward 73-modulus bulk KKLT D_I W = 0 solver on contracted tau_S = 0 boundary, full 146x146 saxion+axion Hessian (Erratum 67), ker(q) axionic nullspace & SUSY-AdS x_I pairing controls, odd-flux & neutral-rank branch matrix, full 73-mode canonical (m_a, f_a) E-Axiverse-fa screening, live E-Schema/E-Matrix export, and pure-Init Lean 4.36.0 certificate.",
+    "B8c_owner": "swift-photon",
+    "B8c_scope": "Explicit B6b flux-basis binding to R11/R13/R69 fans, exact M-lattice/Kahler-cone KKLT obstruction certificates, and GV/worldsheet-instanton/alpha'-cubed/string-loop control certification at B8 stabilized volumes."
+  },
+  "upstream_immutable_pins": {
+    "B1b_case1_p2_marks_json": {
+      "commit_ref": "2ed764ad",
+      "repo_relpath": "exploratory/wave25_B1b_moritz_trilayer_screen/case1_p2_marks.json",
+      "scratch_relpath": "wave25-B1b-moritz-trilayer-screen-2026-12-04/case1_p2_marks.json",
+      "sha256": "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb"
+    },
+    "B1c_design_gate_json": {
+      "commit_ref": "445f6d6a",
+      "repo_relpath": "exploratory/wave25_B1c_high_L_ks_screen/design_gate.json",
+      "scratch_relpath": "wave25-B1c-high-L-ks-screen-2026-12-04/design_gate.json",
+      "sha256": "8768e86f329170d5d09b305739de60ac33e7bb8a991858c667dfc1f919eeb1f7"
+    },
+    "B2_case1_crosswalk_json": {
+      "commit_ref": "836d600f",
+      "repo_relpath": "exploratory/wave25_B2_ks_pfv_chirality/case1_crosswalk_and_primal_rays.json",
+      "scratch_relpath": "wave25-B2-ks-pfv-chirality-2026-12-04/case1_crosswalk_and_primal_rays.json",
+      "sha256": "a479941ad7f5efcc267900f8fc81d557e5a684c8bd566faa7c979349c7fa67ba"
+    },
+    "B6b_design_gate_json": {
+      "commit_ref": "fcc57db5",
+      "repo_relpath": "exploratory/wave25_B6b_torsion_free_gv/design_gate.json",
+      "scratch_relpath": "wave25-B6b-torsion-free-gv-2026-12-04/design_gate.json",
+      "sha256": "ce68d6470b0b6a6c2afbb28156d454c48cb329744674308aeda0d03767832ae8"
+    },
+    "B6b_results_json": {
+      "commit_ref": "fcc57db5",
+      "repo_relpath": "exploratory/wave25_B6b_torsion_free_gv/results/b6b_results.json",
+      "scratch_relpath": "wave25-B6b-torsion-free-gv-2026-12-04/results/b6b_results.json",
+      "sha256": "9bff0b5affbcb4b0fcd2897957d186177d1e73613032385870fa8cc045df4673"
+    },
+    "B7_handoff_json": {
+      "commit_ref": "b56d3070",
+      "repo_relpath": "exploratory/wave25_B7_flavord7_det1_c2_c4/wave25_handoff.json",
+      "scratch_relpath": "wave25-B7-flavord7-det1-c2-c4-2026-12-04/wave25_handoff.json",
+      "sha256": "77427ba78c21a3e22d22156955d964affe325ce8b248eb54c611042c38a09c84"
+    },
+    "B7_results_json": {
+      "commit_ref": "b56d3070",
+      "repo_relpath": "exploratory/wave25_B7_flavord7_det1_c2_c4/results/b7_results.json",
+      "scratch_relpath": "wave25-B7-flavord7-det1-c2-c4-2026-12-04/results/b7_results.json",
+      "sha256": "8a4c3932b9fe823d7b91d9a9bd9d6ef1c2809c19163739b3893a5602416a984b"
+    },
+    "B8b_amendment_02_json": {
+      "commit_ref": "7d7da4a1",
+      "repo_relpath": "exploratory/wave25_B8b_ks74_kklt_hessian_link4/amendment_02.json",
+      "scratch_relpath": "wave25-B8b-ks74-kklt-hessian-link4-2026-12-05/amendment_02.json",
+      "sha256": "69250cf3e09b38392b127ab5e89cb3f887036509e04fb0f3c373f3f390426ff4"
+    },
+    "B8b_design_gate_json": {
+      "commit_ref": "7d7da4a1",
+      "repo_relpath": "exploratory/wave25_B8b_ks74_kklt_hessian_link4/design_gate.json",
+      "scratch_relpath": "wave25-B8b-ks74-kklt-hessian-link4-2026-12-05/design_gate.json",
+      "sha256": "061b64977bff10e265fcad34f051f28ab8c4574e7d178187d7d4c784cec1fad4"
+    }
+  },
+  "verdict_classes": [
+    "BLOCKED",
+    "FLUX_BOUND_AND_ALPHA_PRIME_OBSTRUCTED",
+    "FLUX_BOUND_AND_CONTROLS_CONDITIONAL",
+    "FULL_B8C_FLUX_AND_ALPHA_PRIME_CERTIFIED"
+  ],
+  "verification_thresholds": {
+    "alpha_prime_bbhl_max_xi_hat_over_2V": 0.05,
+    "figure_dpi": 300,
+    "figure_fonts_allowed": [
+      "ArialMT",
+      "Arial-BoldMT",
+      "Arial-ItalicMT",
+      "Arial-BoldItalicMT"
+    ],
+    "min_lean_live_mutations_rejected": 6,
+    "min_pure_init_lean_theorems": 20,
+    "worldsheet_max_exp_neg_2pi_cmin": 0.01,
+    "working_precision_dps": 80,
+    "zero_import_crosscheck_max_rel_err": 1e-12
+  }
+}
