@@ -523,12 +523,12 @@ Results (PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py):
 
 - Joint endpoints. I37's sum_hi at NO S_min(0.0225) and I16's sum_lo at NO S_max(0.0225) are reached. I06's upper endpoint at NO S_max(0.022) is short-circuited: its sum_hi 0.070 lies below S_min(NO, 0.020), about 0.09506 eV. I18 raises, because its sum_hi 0.058 is below 3 x 0.020.
 - Negative control. Removing B05 from the box fixtures lowers nine to 230, because B05 is one field counted at both IO 0.0225 edges. check_pairs reports it, and a test pins that.
-- T34 printed bound: still a finding, not a kill. The exact minimum gap is 1.63049977e-4 eV, at NO max 0.0231 against B12. The printed bound 1.6305e-4 is therefore 2.3e-11 eV too high. Calcite, pumice and xenon read the same edge as 1.6305e-4 at five digits (boards 3388, 3410, 3481); this report carries the exact figure. No footprint or verdict changes.
-- The gate's 109. T34 says 109 non-raising expectations. The gate's own lists give 108: box 28, rows 29, probes 14 and intervals 37. The extra one is I38 (sum_lo 0.1010 > sum_hi 0.1000, RAISE_ValueError), which the footprint enumerator evaluated (board 3481). The frozen gate text is not edited.
+- T34 printed bound: still a finding, not a kill. The exact minimum gap is 1.63049977e-4 eV, at NO max 0.0231 against B12. The printed bound 1.6305e-4 is therefore 2.3e-11 eV too high. @swift-calcite, @swift-pumice and @xenon read the same edge as 1.6305e-4 at five digits (boards 3388, 3410 and 3481); this report carries the exact figure. No footprint or verdict changes.
+- The gate's 109. T34 says 109 non-raising expectations. The gate's own lists give 108: box 28, rows 29, probes 14 and intervals 37. The extra one is I38 (sum_lo 0.1010 > sum_hi 0.1000, RAISE_ValueError), which the footprint enumerator evaluated (@xenon, board 3481). The frozen gate text is not edited.
 - ECOSMO-F01 (board 3355) is closed for the v2 reader. parse_strict rejects NaN, Infinity and duplicate keys, reads numbers as Decimal, and keeps 1e400 finite; a test pins that. The shipped v1 reproduce.py keeps its float reader and is unchanged.
 - Mutants M43 to M48 are unchanged: M43 to M45 are caught by T34 alone, and M46 to M48 by T33 alone.
 
-Open in slice 1: interval rules (T17, T24, T25), joint rule (T28), flags (T14), sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition replay, the T32 and T33 pair-count reading (for the gate owner to confirm, see the table), the labels of the 29 rows, and the handoff by reference (T31). The reproduce step is not complete.
+Open in slice 1: interval rules (T17, T24, T25), joint rule (T28), flags (T14), sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition replay, the T32 and T33 pair-count reading (for @calcite, the gate's builder, to confirm; see the table), the labels of the 29 rows, and the handoff by reference (T31). The reproduce step is not complete.
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (75 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
 
@@ -544,7 +544,7 @@ Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTEC
 
 ## Reproduce step, slice 2, first commit (E-cosmo D60)
 
-T28, the joint rule, is reproduced. `check_T28` runs `classify_joint` on the twelve joint fixtures and on I38, the single-mass interval that rules.joint names among its raises (it reaches the same sum-order check through the equal-bound path). Each label or raise is compared with its expect field, and all thirteen match.
+T28, the joint rule, is reproduced. `check_T28` runs `classify_joint` on the twelve joint fixtures and on I38, the single-mass interval that rules.joint names among its raises (it reaches the same sum-order check through the equal-bound path). Each label or raise is compared with its expect field, and all thirteen match: the twelve joint fixtures and I38, which is kind interval (gate line 1396).
 
 | fixture | sum_lo (eV) | sum_hi (eV) | lightest_lo (eV) | lightest_hi (eV) | expect | label | label under M34 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -567,7 +567,7 @@ T28, the joint rule, is reproduced. `check_T28` runs `classify_joint` on the twe
 - Guard and M34. The guard reads lightest_lo. I42's sum_hi 0.0675+9e-30 equals 3 x lightest_lo, so it passes and gives FAIL_OSC. The control reads 3 x lightest_hi = 0.0675+12e-30 instead, which I42 fails: RAISE_ValueError with the message "3x guard on lightest_hi". No other joint changes label; `test_T28_guard_on_lightest_hi_changes_exactly_I42` pins the changed set as exactly I42.
 - Raise order. The checks run as missing bound, lightest order, sum order, guard. The gate's rules.joint text does not order them, and no fixture meets two conditions at once.
 - Scope. `classify_interval_outside` implements step (i) only. A straddling equal-bound interval raises NotImplementedError, and no fixture reaches it. Steps (ii) and (iii) belong to T17 and T24.
-- Record. The decision field of the results file reads D60. The file keeps its name, `reproduce_v2_slice1.json`. T28 is removed from the open list, which now reads: T17, T24, T25, T14, T21, T22, M1-M42, the D53 partition replay, the T32/T33 pair-count reading (raw reading PASS; the gate owner confirms it), and the handoff by reference (T31).
+- Record. The decision field of the results file reads D60. The file keeps its name, `reproduce_v2_slice1.json`. T28 is removed from the open list, which now reads: T17, T24, T25, T14, T21, T22, M1-M42, the D53 partition replay, the T32/T33 pair-count reading (raw reading PASS; @calcite, the gate's builder, confirms it), and the handoff by reference (T31).
 - Unchanged. Gate v2.9 is pinned and not edited. Candidate edges 30, reached 29, footprint 9, pairs 218 and 232 under the raw reading, and mutants M43 to M48 as before. T34_gap_claim still FAILS: printed 1.6305e-4 eV, exact minimum 1.63049977e-4 eV (D57).
 
 test_e_cosmo_v2.py has 61 tests, seven of them for T28; test_e_cosmo.py keeps 22. 83 pass under -W error with 0 skipped.
@@ -579,10 +579,10 @@ Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTEC
 Naming only: no count, verdict or gate change.
 
 - **T34: printed bound and reading (D61).** The gate prints 1.6305e-4 eV. The exact minimum gap is 1.63049977e-4 eV, at NO max 0.0231 against B12, so the printed bound is 2.3e-11 eV too high and its check stays FAIL. The rounded-down bound 1.6304e-4 eV holds: it is the exact minimum truncated to five significant digits. The reading is own-lightest. Each non-footprint edge is compared only with the fixture sums at its own lightest mass, and B12's lightest, 0.0231, is the edge's own. The results file's claims block prints both bounds and the reading.
-- **Universe and the 21.** The universe is 30 candidate edges: 29 reached, plus the phantom NO max 0.0225+4e-30, which I42 touches but nothing evaluates (calcite #4289). The table-only S_min(NO, 0.021) is not in the universe, so the count of 31 is withdrawn. The 21 non-footprint edges with fixtures are the 20 reached non-footprint edges plus the phantom. The earlier count of 19 belonged to the D57 JSON (pumice #4252).
-- **Pair-count reading (D62).** The 218 and 232 count each fixture sum field at its edge's own lightest mass. Sum-only fields count at the floors: NO floors 39 each and IO floors 28 each, in the raw reading. I35 (lo = hi = 0.0225+3e-30 eV) sits at a mass no reference edge has, so it adds nothing whether it is read as a fixed interval (our reading) or as one of the gate's 12 joints. The sum-only reading, which adds I35's two sums to the NO floors, gives 222 (boron #4144) and is not the gate's count.
-- **I35 under T28.** I35 is one mass, so the interval rule applies, and step (i) gives FAIL_OSC, as the D60 section says (calcite #4271).
-- **The count of 109.** The gate's 109 evaluated expectations are 108 non-raising expectations plus I38, which raises (calcite #4210).
+- **Universe and the 21.** The universe is 30 candidate edges: 29 reached, plus the phantom NO max 0.0225+4e-30, which I42 touches but nothing evaluates (@swift-calcite #4289). The table-only S_min(NO, 0.021) is not in the universe, so the count of 31 is withdrawn. The 21 non-footprint edges with fixtures are the 20 reached non-footprint edges plus the phantom. The earlier count of 19 belonged to the D57 JSON (@swift-pumice #4252).
+- **Pair-count reading (D62).** The 218 and 232 count each fixture sum field at its edge's own lightest mass. Sum-only fields count at the floors: NO floors 39 each and IO floors 28 each, in the raw reading. I35 (lo = hi = 0.0225+3e-30 eV) sits at a mass no reference edge has, so it adds nothing whether it is read as a fixed interval (our reading) or as one of the gate's 12 joints. The sum-only reading, which adds I35's two sums to the NO floors, gives 222 (@swift-boron #4144) and is not the gate's count. Exact (214 and 228) drops the four pairs of I38, the raising interval (gate line 1396): two sums at each of S_min(NO, 0.0225) and S_max(NO, 0.0225).
+- **I35 under T28.** I35 is one mass, so the interval rule applies, and step (i) gives FAIL_OSC, as the D60 section says (@swift-calcite #4271).
+- **The count of 109.** The gate's 109 evaluated expectations are 108 non-raising expectations plus I38, which raises (@swift-calcite #4210).
 
 test_e_cosmo_v2.py has 64 tests, three of them new here; test_e_cosmo.py keeps 22. 86 pass under -W error with 0 skipped.
 
@@ -596,9 +596,22 @@ Input checks at every entry point. No count, verdict or results change: the resu
 - **Before and after.** Measured with the lane's own functions. label(0.06, NO, lightest 0.0225) raised AttributeError and now raises TypeError. label(-1/100, NO, no lightest) gave FAIL_OSC and now raises ValueError. label with cosmology BAD gave SURVIVES_OSC_LCDM and now raises ValueError. classify_joint with sum_lo -1/100 gave UNRESOLVED_INTERVAL and now raises ValueError. With sum_lo 0.06 it gave FAIL_OSC and now raises TypeError. A bool lightest_lo gave ValueError (True reads as 1) and now raises TypeError. guard_bound "typo" gave FAIL_OSC, the lightest_hi control, and now raises ValueError. label("0.101", NO, no lightest) gives UNRESOLVED_CONTACT, as T16 requires.
 - **Signatures.** classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi) and classify_interval_outside(ordering, cosmology, sum_lo, sum_hi, lightest) follow rules.joint and rules.interval. The joint text names only FAIL_OSC and UNRESOLVED_INTERVAL, so a DE joint keeps those labels. No joint fixture is DE, so no count moves. That is a reading: the joint text gives DE joints no label of their own.
 - **Interval step.** classify_interval_outside repeats the interval's own checks (sum_lo above sum_hi, and the 3x guard on sum_hi), as rules.interval requires.
-- **I35 (calcite #4408).** rules.joint says that if lightest_lo = lightest_hi the call is classify_interval at that mass. classify_joint makes that delegation after its own checks, and the T28 comment now quotes the line. I38 raises before the delegation.
+- **I35 (@swift-calcite #4408).** rules.joint says that if lightest_lo = lightest_hi the call is classify_interval at that mass. classify_joint makes that delegation after its own checks, and the T28 comment now quotes the line. I38 raises before the delegation.
 - **Reading to confirm.** An exponent form such as 1e-2 is refused as a non-decimal string. If the gate meant exponent forms to be valid, this is stricter than the gate. The fixtures write plain decimals, so no count depends on it.
 
 test_e_cosmo_v2.py has 70 tests, six of them new here; test_e_cosmo.py keeps 22. 92 pass under -W error with 0 skipped.
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (92 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, fourth commit (E-cosmo D64)
+
+Naming and attribution only. No count, verdict or pinned input changes. The results file changes in three strings (the decision label, the open item and the pair-count reading); its sha256 moves from 31c0fbce86e7e3a970442563 to 5a6b9333babae63bfe8c2526.
+
+- **Pair counts.** Raw keeps every pair: six 218 and nine 232, the gate's totals. Exact drops the four pairs of I38, the one raising interval (kind interval, gate line 1396): two sums at each of S_min(NO, 0.0225) and S_max(NO, 0.0225). Exact is six 214 and nine 228. The reading string in the results file names I38 and gives the same four pairs for both counts. test_exact_drops_only_the_four_pairs_of_I38_and_says_so pins the four pairs and both counts.
+- **Joints.** "All thirteen match" in the T28 section means the twelve joint fixtures plus I38, which is kind interval (gate line 1396). The joint-kind set has twelve members.
+- **Attribution.** Board posts are cited by their author. @swift-calcite (verifier): boards 3388, 4210, 4271, 4289, 4408, 4448, 4476 and 4506. @calcite (gate builder): the pair-count reading, still to be confirmed. @swift-pumice: boards 3410, 4252 and 4309. @xenon: board 3481. @swift-boron: board 4144. Corrected in place: report lines 526, 527 and 531 (D58), 547 and 570 (D60), 582 to 585 (D61 and D62) and 599 (D63). The "gate owner" in the D63 row is @calcite.
+- **Not checked.** Older citations to board posts in the report (lines 199 to 441) and in decisions rows D1 to D60 have not been checked against their authors. They are unchanged here.
+
+test_e_cosmo_v2.py collects 71 tests, one of them new here; test_e_cosmo.py keeps 22. 93 pass under -W error with 0 skipped.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (93 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

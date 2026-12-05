@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D63).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D64).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -24,8 +24,8 @@ Scope so far:
 
 Outside this work (later slices): the interval rules beyond step (i) (T17, T24, T25), flags (T14),
 sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition replay, and the handoff of
-boundaries by reference (T31, pending). Which pair-count reading the gate intends is for the gate
-owner to name (D58).
+boundaries by reference (T31, pending). Which pair-count reading the gate intends is for @calcite, the gate's
+builder, to name (D58).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -55,7 +55,9 @@ MIN_GAP = Fraction(16305, 10 ** 8)    # 1.6305e-4 eV, the T34 claim for non-foot
 ROUNDED_DOWN_GAP = Fraction(16304, 10 ** 8)   # the exact minimum truncated to five significant digits (D61)
 T34_READING = "own-lightest: each edge is compared with the fixture sums at its own lightest mass (D61)"
 PAIR_READING = ("sum fields at their own lightest mass; sum-only fields at the NO and IO floors; I35 at its own mass "
-                "as a fixed interval, the same counts as a joint (D62)")
+                "as a fixed interval, the same counts as a joint (D62); raw keeps every pair, and exact drops the four "
+                "pairs of I38, the one raising interval (kind interval, gate line 1396): two sums at each of "
+                "S_min(NO, 0.0225) and S_max(NO, 0.0225) (D64)")
 ZERO = Fraction(0)
 RAISE = "RAISE_ValueError"
 
@@ -895,7 +897,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D62",
+        "decision": "D64",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -913,7 +915,7 @@ def build_report():
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
         "open_in_slice_1": ["T17", "T24", "T25", "T14", "T21", "T22", "M1-M42", "D53 partition replay",
-                            "T32/T33 pair-count reading (raw reading PASS; the gate owner confirms it)",
+                            "T32/T33 pair-count reading (raw reading PASS; @calcite, the gate's builder, confirms it)",
                             "handoff by reference (T31, pending)"],
     }
 

@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D63).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D64).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -512,6 +512,16 @@ def test_I35_mass_matches_no_reference_edge_so_the_pair_counts_do_not_depend_on_
     assert ("NO", lo) not in masses
     pairs = rp.pair_counts(gate29, [r["id"] for r in gate28["boundary_references"]])
     assert pairs["six"]["raw"] == 218 and pairs["nine"]["raw"] == 232
+
+
+def test_exact_drops_only_the_four_pairs_of_I38_and_says_so(gates):
+    gate28, gate29 = gates
+    pairs = rp.pair_counts(gate29, [r["id"] for r in gate28["boundary_references"]])
+    gaps = {name: row["raw"] - row["exact"] for name, row in pairs["per_reference"].items() if row["raw"] != row["exact"]}
+    assert gaps == {"S_min(NO, 0.0225)": 2, "S_max(NO, 0.0225)": 2}     # two sums of I38 at each NO 0.0225 edge
+    assert (pairs["six"]["raw"], pairs["six"]["exact"]) == (218, 214)
+    assert (pairs["nine"]["raw"], pairs["nine"]["exact"]) == (232, 228)
+    assert "I38" in rp.PAIR_READING
 
 
 # ---------------------------------------------------------------- mutants M43 to M48
