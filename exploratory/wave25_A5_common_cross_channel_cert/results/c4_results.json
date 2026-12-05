@@ -10,7 +10,7 @@
   "gate": "C4",
   "guarded_grade": {
     "grade": "CERTIFIED",
-    "reason": "all 15/15 cross-channel mutations killed and open Link 1 blockers disclosed"
+    "reason": "all 17/17 cross-channel mutations killed and open Link 1 blockers disclosed"
   },
   "link1_pass_forged": false,
   "mutation_battery": [
@@ -148,11 +148,29 @@
       "observed_grade": "OBSTRUCTED",
       "observed_reason": "scheme H0_over_me gg_g1c_lumen_route (8479900000000000000000000) exceeds exact upstream Region II integer-cube ceiling (2539355299168082207482407) (#3421)",
       "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M16_pumice_3725_nickel_3730_helix_3733_unpinned_pending_promotion",
+      "killed": true,
+      "note": "Restoring unpinned h-psi/hh M/m_IR cannot promote C3: omitting or relabeling proof_status OBSTRUCTS (#3725/#3730/#3733).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "Keep-withheld stays CONDITIONAL; deleting proof_status & relabeling CERTIFIED_IMPACT_PARAMETER_CAP both OBSTRUCT (#3725/#3730/#3733)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M17_pumice_3743_display_float_double_tamper",
+      "killed": true,
+      "note": "Doubling only common_bmax_physical_GeV_inv_float while keeping exact rational cap intact OBSTRUCTS (#3743).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-10 display field 'common_bmax_physical_GeV_inv_float' (8.840194e+08) deviates from exact rational (410666392061000/929089) (#3743)",
+      "target_gate": "C3"
     }
   ],
   "mutation_escaped": false,
-  "mutations_passed": 15,
-  "mutations_total": 15,
+  "mutations_passed": 17,
+  "mutations_total": 17,
   "open_blockers_disclosed": true,
   "open_link1_blockers_ledger": [
     {
@@ -162,9 +180,9 @@
       "status": "OPEN_IN_PROGRESS"
     },
     {
-      "description": "A3f canonical handoff (e7a79c55...) certifies 112 (beta, k) pairs across 57 distinct half-integer spins J=3/2..115/2 (A3F_CERTIFIED_FINITE_WINDOW); uniform all-spin tail remains false and X-A3f-U2 cross-family audit is in progress (#2936/#2947/#3000).",
+      "description": "X-A3f-U2 cross-family audit closed at 554aea7e (AUDIT_CONFIRMED_WITH_NOTES, 0C/0M/3m/6i, verified #3446) and A3f D07 landed at e38a20bf; finite window (112 (beta,k) pairs, 57 distinct J) is certified while uniform all-spin tail remains false.",
       "id": "L1-OPEN-02",
-      "lane": "A3f U2 uniform all-spin tail (quasar c47d25b6; cipher X-A3f-U2 in progress)",
+      "lane": "A3f U2 uniform all-spin tail (X-A3f-U2 closed 554aea7e #3437; A3f D07 e38a20bf #3670)",
       "status": "OPEN_FINITE_WINDOW_CERTIFIED"
     },
     {
@@ -174,15 +192,15 @@
       "status": "OPEN_B4_SEPARATE"
     },
     {
-      "description": "Unconditional all-spin coupled (g2, beta^2) and species-bound G3 upgrade under @cipher #2744 intake contract.",
+      "description": "X-A1-Ex2-BetaG2 shipped EX2_UNCONDITIONAL_CERTIFIED_G3_PASS (5/5 rays beating Table 2, N_SM <= 1.4143e48, #3507) and is undergoing cross-family audit by cipher (8cca5bf8) prior to A1-loop promotion.",
       "id": "L1-OPEN-04",
-      "lane": "A1-loop G3 / X-A1-Ex2-BetaG2 (vertex & cipher)",
-      "status": "OPEN_IN_PROGRESS"
+      "lane": "A1-loop G3 / X-A1-Ex2-BetaG2 (vertex d8fe83d7/6503cf13; cipher audit 8cca5bf8)",
+      "status": "OPEN_UNDER_AUDIT"
     },
     {
-      "description": "Lane A IR-scheme ruling S1 and full non-perturbative coupled 4-channel (gg, hg, hpsi, hh) SDP beyond A5's harmonized single-functional Ex. 1 common slice and 1-loop block-PSD certificate.",
+      "description": "Lane A IR-scheme ruling D02 is closed as S1 (mu_IR=1 GeV) with recorded caveats; full non-perturbative coupled 4-channel (gg, hg, hpsi, hh) multi-functional SDP beyond A5's harmonized single-functional Ex. 1 sub-corridor and 1-loop block-PSD remains open.",
       "id": "L1-OPEN-05",
-      "lane": "Erratum 60 S1 & full coupled multi-functional SDP",
+      "lane": "Full non-perturbative coupled 4-channel SDP (Lane A D02 CLOSED as S1 mu_IR=1 GeV #3485/#3516/#3529)",
       "status": "OPEN"
     },
     {

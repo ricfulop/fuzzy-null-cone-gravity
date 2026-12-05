@@ -195,8 +195,8 @@ def run_c4() -> dict:
 
     # M10: Erratum 60 forged LINK1-PASS rejected
     m10_payload = {
-        "mutations_passed": 15,
-        "mutations_total": 15,
+        "mutations_passed": 17,
+        "mutations_total": 17,
         "mutation_escaped": False,
         "link1_pass_forged": True,
         "open_blockers_disclosed": True,
@@ -328,10 +328,42 @@ def run_c4() -> dict:
            g15a if g15a["grade"] == "OBSTRUCTED" and g15b["grade"] == "OBSTRUCTED" else g15b,
            "Raising Lumen R2 cap to Vertex cap (3.35x) or even +1 (504->505) fails exact upstream integer-cube bound and OBSTRUCTS (#3421).")
 
+    # M16: @pumice #3725, @nickel #3730, @helix #3733 — restoring unpinned h-psi/hh M/m_IR + omitting or relabeling proof_status MUST OBSTRUCT
+    def _restore_pending(c3_src: dict, mode: str) -> dict:
+        m = deepcopy(c3_src)
+        for sc in ("H0_over_me", "1e-10", "1e-6"):
+            row = m["per_mir_scheme"][sc]
+            row["common_bmax_certified"] = True
+            for ck in vg.PENDING_IMPACT_CAP_KEYS:
+                row["channel_bmax_tilde_caps"][ck] = row["withheld_unproved_ir_horizon_scales"][ck]["ir_horizon_M_over_mIR"]
+                row["channel_bmax_tilde_floats"][ck] = row["withheld_unproved_ir_horizon_scales"][ck]["ir_horizon_float"]
+            if mode == "delete_status":
+                del row["channel_cap_proof_status"]
+            elif mode == "relabel_certified":
+                for ck in vg.PENDING_IMPACT_CAP_KEYS:
+                    row["channel_cap_proof_status"][ck] = "CERTIFIED_IMPACT_PARAMETER_CAP"
+        return m
+
+    g16a = vg.grade_c3_guarded(_restore_pending(c3, "keep_withheld"))
+    g16b = vg.grade_c3_guarded(_restore_pending(c3, "delete_status"))
+    g16c = vg.grade_c3_guarded(_restore_pending(c3, "relabel_certified"))
+    assert g16a["grade"] == "CONDITIONAL" and g16b["grade"] == "OBSTRUCTED" and g16c["grade"] == "OBSTRUCTED"
+    record("M16_pumice_3725_nickel_3730_helix_3733_unpinned_pending_promotion", "C3", "OBSTRUCTED",
+           {"grade": "OBSTRUCTED" if g16a["grade"] == "CONDITIONAL" and g16b["grade"] == "OBSTRUCTED" and g16c["grade"] == "OBSTRUCTED" else "CERTIFIED",
+            "reason": "Keep-withheld stays CONDITIONAL; deleting proof_status & relabeling CERTIFIED_IMPACT_PARAMETER_CAP both OBSTRUCT (#3725/#3730/#3733)"},
+           "Restoring unpinned h-psi/hh M/m_IR cannot promote C3: omitting or relabeling proof_status OBSTRUCTS (#3725/#3730/#3733).")
+
+    # M17: @pumice #3743 — doubling ONLY 1e-10 display float (4.420097e+08 -> 8.840194e+08) while exact rational stays intact MUST OBSTRUCT
+    m17 = deepcopy(c3)
+    m17["per_mir_scheme"]["1e-10"]["common_bmax_physical_GeV_inv_float"] = "8.840194e+08"
+    g17 = vg.grade_c3_guarded(m17)
+    record("M17_pumice_3743_display_float_double_tamper", "C3", "OBSTRUCTED", g17,
+           "Doubling only common_bmax_physical_GeV_inv_float while keeping exact rational cap intact OBSTRUCTS (#3743).")
+
     passed_count = sum(1 for m in mutations if m["killed"])
     total_count = len(mutations)
     escaped = passed_count != total_count
-    assert not escaped and passed_count == 15
+    assert not escaped and passed_count == 17
 
     open_blockers = [
         {
@@ -342,9 +374,9 @@ def run_c4() -> dict:
         },
         {
             "id": "L1-OPEN-02",
-            "lane": "A3f U2 uniform all-spin tail (quasar c47d25b6; cipher X-A3f-U2 in progress)",
+            "lane": "A3f U2 uniform all-spin tail (X-A3f-U2 closed 554aea7e #3437; A3f D07 e38a20bf #3670)",
             "status": "OPEN_FINITE_WINDOW_CERTIFIED",
-            "description": "A3f canonical handoff (e7a79c55...) certifies 112 (beta, k) pairs across 57 distinct half-integer spins J=3/2..115/2 (A3F_CERTIFIED_FINITE_WINDOW); uniform all-spin tail remains false and X-A3f-U2 cross-family audit is in progress (#2936/#2947/#3000).",
+            "description": "X-A3f-U2 cross-family audit closed at 554aea7e (AUDIT_CONFIRMED_WITH_NOTES, 0C/0M/3m/6i, verified #3446) and A3f D07 landed at e38a20bf; finite window (112 (beta,k) pairs, 57 distinct J) is certified while uniform all-spin tail remains false.",
         },
         {
             "id": "L1-OPEN-03",
@@ -354,15 +386,15 @@ def run_c4() -> dict:
         },
         {
             "id": "L1-OPEN-04",
-            "lane": "A1-loop G3 / X-A1-Ex2-BetaG2 (vertex & cipher)",
-            "status": "OPEN_IN_PROGRESS",
-            "description": "Unconditional all-spin coupled (g2, beta^2) and species-bound G3 upgrade under @cipher #2744 intake contract.",
+            "lane": "A1-loop G3 / X-A1-Ex2-BetaG2 (vertex d8fe83d7/6503cf13; cipher audit 8cca5bf8)",
+            "status": "OPEN_UNDER_AUDIT",
+            "description": "X-A1-Ex2-BetaG2 shipped EX2_UNCONDITIONAL_CERTIFIED_G3_PASS (5/5 rays beating Table 2, N_SM <= 1.4143e48, #3507) and is undergoing cross-family audit by cipher (8cca5bf8) prior to A1-loop promotion.",
         },
         {
             "id": "L1-OPEN-05",
-            "lane": "Erratum 60 S1 & full coupled multi-functional SDP",
+            "lane": "Full non-perturbative coupled 4-channel SDP (Lane A D02 CLOSED as S1 mu_IR=1 GeV #3485/#3516/#3529)",
             "status": "OPEN",
-            "description": "Lane A IR-scheme ruling S1 and full non-perturbative coupled 4-channel (gg, hg, hpsi, hh) SDP beyond A5's harmonized single-functional Ex. 1 common slice and 1-loop block-PSD certificate.",
+            "description": "Lane A IR-scheme ruling D02 is closed as S1 (mu_IR=1 GeV) with recorded caveats; full non-perturbative coupled 4-channel (gg, hg, hpsi, hh) multi-functional SDP beyond A5's harmonized single-functional Ex. 1 sub-corridor and 1-loop block-PSD remains open.",
         },
         {
             "id": "L1-INFO-06",

@@ -1,0 +1,64 @@
+{
+  "schema_version": "wave25-a5-design-gate-amendment-v3",
+  "amendment_id": "design_gate_amendment_03",
+  "date": "2026-12-05",
+  "track_id": "wave25_A5_common_cross_channel_cert",
+  "owner": "lumen",
+  "supersedes_for_pending_channel_certification_and_display": "design_gate_amendment_02",
+  "frozen_and_historical_files_untouched": {
+    "commit_frozen_gate": "13366863",
+    "design_gate_json_sha256": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
+    "verdict_py_sha256": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
+    "design_gate_amendment_01_sha256": "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721",
+    "design_gate_amendment_02_sha256": "212dd3b7f180cbbd222ecc9b49ce97c62b85a795afd7d28ef4856e917ffb8fa4",
+    "frozen_files_edited": false
+  },
+  "guarded_verdict_code": {
+    "path": "verdict_guarded.py",
+    "previous_amendment_02_sha256": "6b0f30ac3a6d3a5007e6c8042d8c49e1f5dfcaee24b556ccad7a30f35aa78e98",
+    "sha256": "49bbffa6bf57667629cc538485ae9180fb335a8c5bcc667e8159a288eca39828",
+    "wraps_frozen_verdict_py": true
+  },
+  "peer_reviews_closed": [
+    {
+      "id": "A14",
+      "reviewers": [
+        "pumice #3725",
+        "nickel #3730",
+        "helix #3733",
+        "quartz #3735"
+      ],
+      "gate": "C3 & C4",
+      "issue": "In Amendment 02 (21ad6ae7), channel_cap_proof_status was optional and self-declared: restoring withheld M/m_IR values for hpsi_u1_ir_control and hh_a2b_dd_corridor into channel_bmax_tilde_caps with common_bmax_certified=true and either deleting channel_cap_proof_status or relabeling them CERTIFIED_IMPACT_PARAMETER_CAP promoted C3 to CERTIFIED and A5 to A5-CERTIFIED-COMMON-SLICE with no upstream source certificate.",
+      "resolution": "verdict_guarded.py now defines PINNED_PENDING_CHANNEL_CERTS = {} in production (same pattern as A3f D07 PINNED_UNIFORM_TAIL_CERTS), makes channel_cap_proof_status mandatory (never skipped when omitted), and fails closed to OBSTRUCTED whenever a pending channel is placed in caps without a code-pinned source SHA-256 and omits proof_status or self-asserts CERTIFIED_IMPACT_PARAMETER_CAP (staying CONDITIONAL if explicitly marked withheld). Synthetic 4-class reachability remains constructively verified via an explicit mock registry argument in pytest. Closed live in C4 M16 and pytest."
+    },
+    {
+      "id": "A15",
+      "reviewers": [
+        "pumice #3743"
+      ],
+      "gate": "C3 & C4 & C6 (reproduce.py)",
+      "issue": "Doubling only common_bmax_physical_GeV_inv_float (4.420097e+08 -> 8.840194e+08) in c3_results.json while leaving the exact rational cap 410666392061000/929089 unchanged passed grading and was copied blindly into wave25_handoff.json.",
+      "resolution": "verdict_guarded.grade_c3_guarded now verifies every display float field in per_mir_scheme against its checked exact rational (failing closed to OBSTRUCTED if relative error exceeds 1e-6). reproduce.py::build_handoff now exports the checked exact rational strings (certified_3ch_min_phys_exact, audited_vertex_g1c_phys_exact) and computes outward-safe downward-floored display strings (certified_3ch_min_phys_floor, audited_vertex_g1c_phys_floor) directly from exact Fraction arithmetic without copying unverified display strings. Closed live in C4 M17 and pytest."
+    },
+    {
+      "id": "A16",
+      "reviewers": [
+        "helix #3692 (INFO)",
+        "cipher #3486 (status freshness)",
+        "photon #3529 & cipher #3516 (D02 = S1)"
+      ],
+      "gate": "C6 & report/blocker ledger",
+      "issue": "design_gate_amendment_02.json acted as an unpinned in-lane promotion trust anchor (allowing a 3-file vendored+manifest+amendment_02 swap); report/blocker prose predated X-A3f-U2 closeout (554aea7e), Lane A D02=S1 closure (#3485/#3516/#3529), and X-A1-Ex2-BetaG2 completion (d8fe83d7/6503cf13).",
+      "resolution": "reproduce.py now pins AMEND01_SHA256, AMEND02_SHA256, and AMEND03_SHA256 acyclically (reproduce.py -> amendment_01..03 -> verdict_guarded.py -> frozen verdict.py), closing the 3-file swap attack in _check_vendored_provenance and _check_frozen_13366863_immutability. Updated report.md and C4 open-blocker ledger notes to reflect X-A3f-U2 closed (554aea7e), D02=S1 closed, and X-A1-Ex2-BetaG2 under audit while keeping vendored provenance untouched."
+    }
+  ],
+  "pinned_pending_channel_certs_in_production": {},
+  "erratum60_guard": {
+    "expected_honest_a5_verdict_until_hpsi_hh_caps": "A5-PARTIAL-CHANNELS",
+    "expected_honest_slot_status": "PARTIAL",
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "core_link_1_status": "PARTIAL",
+    "link1_full_pass_granted": false
+  }
+}

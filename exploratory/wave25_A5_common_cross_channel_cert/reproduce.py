@@ -13,6 +13,7 @@ Zero hardcoded verdict outcomes (Erratum 51). Link 1 global verdict remains LINK
 from __future__ import annotations
 
 import argparse
+from fractions import Fraction as Q
 import hashlib
 from pathlib import Path
 import re
@@ -26,6 +27,9 @@ if str(HERE) not in sys.path:
 import verdict_guarded as vg
 
 PDFFONTS_BIN = Path("/opt/homebrew/bin/pdffonts")
+AMEND01_SHA256 = "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721"
+AMEND02_SHA256 = "212dd3b7f180cbbd222ecc9b49ce97c62b85a795afd7d28ef4856e917ffb8fa4"
+AMEND03_SHA256 = "d4ba5ef271e47d32aec289785dc804d0f21bd51f2a47d0b7d431c4bea6365822"
 BANNED_TOKEN = bytes((111, 114, 120))
 SECURITY_TOKENS = (
     b"h" + b"f_",
@@ -39,6 +43,7 @@ PINNED_ARTIFACTS = (
     "design_gate.json",
     "design_gate_amendment_01.json",
     "design_gate_amendment_02.json",
+    "design_gate_amendment_03.json",
     "verdict.py",
     "verdict_guarded.py",
     "decisions.tsv",
@@ -172,14 +177,58 @@ def _scan_hygiene() -> dict:
     }
 
 
+def _floor_sci_6(val: Q) -> str:
+    """Exact pure-Fraction downward-floored scientific notation (7 sig figs, guaranteed Q(out) <= val, #3743)."""
+    assert val > 0
+    # Find exact base-10 exponent e such that 10^e <= val < 10^(e+1)
+    e = 0
+    scaled = val
+    while scaled >= 10:
+        scaled /= 10
+        e += 1
+    while scaled < 1:
+        scaled *= 10
+        e -= 1
+    # Floor mantissa * 10^6 using exact integer division (no float hop!)
+    m_int = (scaled * 10**6).numerator // (scaled * 10**6).denominator
+    if m_int == 10**7:
+        m_int //= 10
+        e += 1
+    lead = m_int // 10**6
+    frac = m_int % 10**6
+    sign = "+" if e >= 0 else "-"
+    out = f"{lead}.{frac:06d}e{sign}{abs(e):02d}"
+    assert Q(out) <= val
+    return out
+
+
 def _check_frozen_13366863_immutability() -> bool:
     gate_sha = _sha256(HERE / "design_gate.json")
     verd_sha = _sha256(HERE / "verdict.py")
-    return (gate_sha == vg.FROZEN_GATE_SHA256) and (verd_sha == vg.FROZEN_VERDICT_SHA256)
+    a1_sha = _sha256(HERE / "design_gate_amendment_01.json")
+    a2_sha = _sha256(HERE / "design_gate_amendment_02.json")
+    a3_sha = _sha256(HERE / "design_gate_amendment_03.json")
+    amend3 = vg.load_json_strict(HERE / "design_gate_amendment_03.json")
+    vg_sha = _sha256(HERE / "verdict_guarded.py")
+    return (
+        gate_sha == vg.FROZEN_GATE_SHA256
+        and verd_sha == vg.FROZEN_VERDICT_SHA256
+        and a1_sha == AMEND01_SHA256
+        and a2_sha == AMEND02_SHA256
+        and a3_sha == AMEND03_SHA256
+        and vg_sha == amend3["guarded_verdict_code"]["sha256"]
+    )
 
 
 def _check_vendored_provenance() -> tuple[bool, int]:
-    """Verify strict 3-way equality (vendored == manifest == frozen_or_promoted SHA) across all 18 vendored files (#3419)."""
+    """Verify strict 3-way equality (vendored == manifest == frozen_or_promoted SHA) + pinned amendment anchors (#3419/#3692)."""
+    if (
+        _sha256(HERE / "design_gate.json") != vg.FROZEN_GATE_SHA256
+        or _sha256(HERE / "design_gate_amendment_01.json") != AMEND01_SHA256
+        or _sha256(HERE / "design_gate_amendment_02.json") != AMEND02_SHA256
+        or _sha256(HERE / "design_gate_amendment_03.json") != AMEND03_SHA256
+    ):
+        return False, 0
     prov = HERE / "provenance"
     gate = vg.load_json_strict(HERE / "design_gate.json")
     amend1 = vg.load_json_strict(HERE / "design_gate_amendment_01.json")
@@ -278,6 +327,7 @@ def build_handoff(*, write: bool = True) -> dict:
         "frozen_design_gate_sha256": _sha256(HERE / "design_gate.json"),
         "amendment_01_sha256": _sha256(HERE / "design_gate_amendment_01.json"),
         "amendment_02_sha256": _sha256(HERE / "design_gate_amendment_02.json"),
+        "amendment_03_sha256": _sha256(HERE / "design_gate_amendment_03.json"),
         "frozen_verdict_py_sha256": _sha256(HERE / "verdict.py"),
         "guarded_verdict_py_sha256": _sha256(HERE / "verdict_guarded.py"),
         "a5_verdict": ev["a5_verdict"],
@@ -318,11 +368,19 @@ def build_handoff(*, write: bool = True) -> dict:
             "coord_factor_vertex_route": "97596155/100000000",
             "coord_factor_lumen_region2": "96188315/100000000",
             "per_scheme_physical_GeV_inv": {
-                sc: {
-                    "certified_3ch_min_phys": c3["per_mir_scheme"][sc]["common_bmax_physical_GeV_inv_float"],
-                    "audited_vertex_g1c_phys": c3["per_mir_scheme"][sc]["audited_vertex_g1c_physical_GeV_inv_float"],
-                    "binding_channel": c3["per_mir_scheme"][sc]["binding_channel"],
-                }
+                sc: (lambda row, q_phys, q_vtx: {
+                    "certified_3ch_min_phys_exact": f"{q_phys.numerator}/{q_phys.denominator}",
+                    "certified_3ch_min_phys_floor": _floor_sci_6(q_phys),
+                    "audited_vertex_g1c_phys_exact": f"{q_vtx.numerator}/{q_vtx.denominator}",
+                    "audited_vertex_g1c_phys_floor": _floor_sci_6(q_vtx),
+                    "binding_channel": row["binding_channel"],
+                })(
+                    c3["per_mir_scheme"][sc],
+                    Q(c3["per_mir_scheme"][sc]["common_bmax_physical_GeV_inv"]),
+                    Q(c3["per_mir_scheme"][sc]["channel_bmax_tilde_caps"]["gg_g1c_vertex_route"])
+                    * Q(c3["per_mir_scheme"][sc]["coord_factor_vertex_route"])
+                    / vg.COMMON_M_PRIMARY_GEV,
+                )
                 for sc in ("H0_over_me", "1e-10", "1e-6")
             },
             "withheld_unproved_channels": ["hpsi_u1_ir_control", "hh_a2b_dd_corridor"],

@@ -99,6 +99,11 @@ PENDING_IMPACT_CAP_KEYS = (
 )
 REQUIRED_CHANNEL_CAP_KEYS = CERTIFIED_IMPACT_CAP_KEYS + PENDING_IMPACT_CAP_KEYS
 
+# Code-pinned audited source certificates for the two pending impact-parameter channels (#3725/#3730/#3733).
+# Empty in production until audited upstream flat-space impact-parameter upper caps exist for h-psi and h-h!
+# Synthetic reachability tests may pass an explicit mock registry to grade_c3_guarded / evaluate_all_guarded.
+PINNED_PENDING_CHANNEL_CERTS: dict[str, dict[str, Any]] = {}
+
 MIN_SUPPLEMENTAL_PINS = 10
 MIN_GUARDED_MUTATIONS = 10
 PUMICE_COUNTEREXAMPLE_DET = Q(-95, 256)
@@ -380,12 +385,23 @@ def grade_c2_guarded(m: dict | None) -> dict:
     )
 
 
-def grade_c3_guarded(m: dict | None) -> dict:
-    """Guarded C3: frozen C3 + explicit common (c1, M, H0, m_IR/M), closed-key min-intersection, audited G1c cap, and coordinate factors."""
+def grade_c3_guarded(
+    m: dict | None,
+    *,
+    pinned_pending_channel_certs: dict[str, dict[str, Any]] | None = None,
+) -> dict:
+    """Guarded C3: frozen C3 + explicit common (c1, M, H0, m_IR/M), exact upstream-bound caps,
+    code-pinned pending-channel certificates (#3725/#3730/#3733), display-float consistency (#3743),
+    and route-safe coordinate factors."""
     base = verdict.grade_c3(m)
     if base["grade"] in ("INCOMPLETE", "OBSTRUCTED"):
         return base
     assert isinstance(m, dict)
+    cert_registry = (
+        PINNED_PENDING_CHANNEL_CERTS
+        if pinned_pending_channel_certs is None
+        else pinned_pending_channel_certs
+    )
 
     if m.get("naive_fixed_t_bound_used") is True:
         return _res(
@@ -473,24 +489,62 @@ def grade_c3_guarded(m: dict | None) -> dict:
             # Withheld unproven h-psi/hh channels keep C3 CONDITIONAL while ALL certified-cap checks below still execute (#3185/#3421)!
             missing.append(f"unproved_impact_parameter_caps_{sc}:{missing_pending}")
 
-        # Optional proof-status cross-check: if a pending channel is present in caps without CERTIFIED_IMPACT_PARAMETER_CAP status, refuse CERTIFIED!
+        # Mandatory proof-status & code-pinned source-certificate guard for pending channels (#3725/#3730/#3733/#3735):
         proof_status = row.get("channel_cap_proof_status")
-        if isinstance(proof_status, dict):
-            for ck in PENDING_IMPACT_CAP_KEYS:
-                if ck in caps:
-                    if proof_status.get(ck) != "CERTIFIED_IMPACT_PARAMETER_CAP":
-                        missing.append(f"unproved_status_{sc}:{ck}")
-                else:
-                    if proof_status.get(ck) == "CERTIFIED_IMPACT_PARAMETER_CAP":
+        if not isinstance(proof_status, dict):
+            if any(ck in caps for ck in PENDING_IMPACT_CAP_KEYS):
+                return _res(
+                    "OBSTRUCTED",
+                    f"scheme {sc} omitted channel_cap_proof_status while placing pending channel(s) in caps (#3725/#3730/#3733)",
+                )
+            missing.append(f"missing_channel_cap_proof_status_{sc}")
+        else:
+            for ck in CERTIFIED_IMPACT_CAP_KEYS:
+                if proof_status.get(ck) != "CERTIFIED_IMPACT_PARAMETER_CAP":
+                    missing.append(f"certified_status_missing_{sc}:{ck}")
+
+        source_pins = row.get("pending_channel_source_pins")
+        for ck in PENDING_IMPACT_CAP_KEYS:
+            pinned_cert = cert_registry.get(ck)
+            declared_st = proof_status.get(ck) if isinstance(proof_status, dict) else None
+            if ck not in caps:
+                if declared_st == "CERTIFIED_IMPACT_PARAMETER_CAP":
+                    return _res(
+                        "OBSTRUCTED",
+                        f"scheme {sc} channel {ck!r} claimed CERTIFIED_IMPACT_PARAMETER_CAP while withheld from caps",
+                    )
+            else:
+                if pinned_cert is None:
+                    # Production default: no audited source certificate exists for h-psi / h-h!
+                    if declared_st == "CERTIFIED_IMPACT_PARAMETER_CAP":
                         return _res(
                             "OBSTRUCTED",
-                            f"scheme {sc} channel {ck!r} claimed CERTIFIED_IMPACT_PARAMETER_CAP while withheld from caps",
+                            f"scheme {sc} channel {ck!r} self-asserted CERTIFIED_IMPACT_PARAMETER_CAP with no code-pinned source certificate (#3725/#3730/#3733)",
+                        )
+                    missing.append(f"unpinned_pending_channel_{sc}:{ck}")
+                else:
+                    if declared_st != "CERTIFIED_IMPACT_PARAMETER_CAP":
+                        missing.append(f"unproved_status_{sc}:{ck}")
+                    elif not isinstance(source_pins, dict) or source_pins.get(ck) != pinned_cert.get("sha256"):
+                        return _res(
+                            "OBSTRUCTED",
+                            f"scheme {sc} pending channel {ck!r} missing or mismatched code-pinned source SHA-256 (#3733)",
                         )
 
         present_keys = [ck for ck in REQUIRED_CHANNEL_CAP_KEYS if ck in caps]
         parsed_caps = {ck: _q(caps[ck]) for ck in present_keys}
         if any(v <= 0 for v in parsed_caps.values()):
             return _res("OBSTRUCTED", f"non-positive channel cap in scheme {sc}")
+
+        # If a code-pinned cert exists for a present pending channel, enforce its exact audited ceiling too:
+        for ck in PENDING_IMPACT_CAP_KEYS:
+            if ck in parsed_caps and ck in cert_registry:
+                max_pend = _q(cert_registry[ck]["max_b_tilde_by_scheme"][sc])
+                if parsed_caps[ck] > max_pend:
+                    return _res(
+                        "OBSTRUCTED",
+                        f"scheme {sc} pending channel {ck!r} ({parsed_caps[ck]}) exceeds pinned certificate ceiling ({max_pend})",
+                    )
 
         # Bind ALL 3 certified impact-parameter channels to their exact upstream derivations (#3125/#3421):
         max_g1c_tilde = MAX_AUDITED_G1C_VERTEX_BTILDE[sc]
@@ -574,6 +628,42 @@ def grade_c3_guarded(m: dict | None) -> dict:
                 "OBSTRUCTED",
                 f"scheme {sc} physical cap ({claimed_phys}) exceeds M*b / M ({phys_upper})",
             )
+
+        # Verify every display float string against its exact rational (closes @pumice #3743):
+        vtx_mb_exact = parsed_caps["gg_g1c_vertex_route"] * fv
+        vtx_phys_exact = vtx_mb_exact / COMMON_M_PRIMARY_GEV
+        display_checks = (
+            ("common_bmax_tilde_float", claimed_tilde),
+            ("common_bmax_Mb_linear_float", claimed_mb),
+            ("common_bmax_physical_GeV_inv_float", claimed_phys),
+            ("audited_vertex_g1c_Mb_linear_float", vtx_mb_exact),
+            ("audited_vertex_g1c_physical_GeV_inv_float", vtx_phys_exact),
+        )
+        for dkey, exact_val in display_checks:
+            if dkey in row:
+                try:
+                    dval = _q(row[dkey])
+                except Exception:
+                    return _res("OBSTRUCTED", f"scheme {sc} malformed display field {dkey!r}: {row[dkey]!r}")
+                if abs(dval - exact_val) * 10**6 > exact_val:
+                    return _res(
+                        "OBSTRUCTED",
+                        f"scheme {sc} display field {dkey!r} ({row[dkey]}) deviates from exact rational ({exact_val}) (#3743)",
+                    )
+        if "channel_bmax_tilde_floats" in row:
+            cfloats = row["channel_bmax_tilde_floats"]
+            if not isinstance(cfloats, dict) or set(cfloats.keys()) != set(parsed_caps.keys()):
+                return _res("OBSTRUCTED", f"scheme {sc} channel_bmax_tilde_floats key mismatch (#3743)")
+            for ck, fstr in cfloats.items():
+                try:
+                    dval = _q(fstr)
+                except Exception:
+                    return _res("OBSTRUCTED", f"scheme {sc} malformed channel float {ck!r}: {fstr!r}")
+                if abs(dval - parsed_caps[ck]) * 10**6 > parsed_caps[ck]:
+                    return _res(
+                        "OBSTRUCTED",
+                        f"scheme {sc} channel float {ck!r} ({fstr}) deviates from exact cap ({parsed_caps[ck]}) (#3743)",
+                    )
 
     if missing:
         return _worse(base, _res("CONDITIONAL", f"C3 guarded checks incomplete: {missing}", {"missing": missing}))
@@ -692,14 +782,21 @@ def grade_c6_guarded(m: dict | None) -> dict:
     return base
 
 
-def evaluate_all_guarded(measurements: dict) -> dict:
-    """Evaluate A5 under Amendment 01 guarded rules (wraps frozen verdict.py without mutating it)."""
+def evaluate_all_guarded(
+    measurements: dict,
+    *,
+    pinned_pending_channel_certs: dict[str, dict[str, Any]] | None = None,
+) -> dict:
+    """Evaluate A5 under Amendments 01-03 guarded rules (wraps frozen verdict.py without mutating it)."""
     if not isinstance(measurements, dict):
         raise ValueError("measurements must be a dict")
     grades = {
         "C1": grade_c1_guarded(measurements.get("C1")),
         "C2": grade_c2_guarded(measurements.get("C2")),
-        "C3": grade_c3_guarded(measurements.get("C3")),
+        "C3": grade_c3_guarded(
+            measurements.get("C3"),
+            pinned_pending_channel_certs=pinned_pending_channel_certs,
+        ),
         "C4": grade_c4_guarded(measurements.get("C4")),
         "C5": grade_c5_guarded(measurements.get("C5")),
         "C6": grade_c6_guarded(measurements.get("C6")),
@@ -724,7 +821,7 @@ def evaluate_all_guarded(measurements: dict) -> dict:
         slot_status = "PARTIAL"
 
     return {
-        "amendment": "design_gate_amendment_02",
+        "amendment": "design_gate_amendment_03",
         "grades": grades,
         "frozen_base_verdict": frozen_base_verdict,
         "a5_verdict": a5_verdict,

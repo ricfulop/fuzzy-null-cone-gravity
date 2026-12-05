@@ -88,13 +88,23 @@ def test_live_c1_through_c6_physics_and_math_assertions():
     assert c3["rn_wgc_mostly_plus_audit"]["extremality_shift_strictly_positive"] is True
     assert c3["rn_wgc_mostly_plus_audit"]["log10_hierarchy_ratio"] > 42.0
 
-    # C4 checks: 15/15 mutations killed, -95/256, -49/32, and -39407/99225 negative controls
+    # C4 checks: 17/17 mutations killed, -95/256, -49/32, and -39407/99225 negative controls
     c4 = res["C4"]
-    assert c4["mutations_passed"] == 15 and c4["mutations_total"] == 15
+    assert c4["mutations_passed"] == 17 and c4["mutations_total"] == 17
     assert c4["pumice_counterexample_det"] == "-95/256"
     assert c4["pumice_3x3_counterexample_det"] == "-49/32"
     assert c4["pumice_3185_j0_4_upper_bound"] == "-39407/99225"
     assert len(c4["open_link1_blockers_ledger"]) == 7
+
+    # Handoff exact rational & downward-floored display checks (#3743)
+    h = vg.load_json_strict(HERE / "wave25_handoff.json")
+    for sc, blk in h["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"].items():
+        q_ex = Q(blk["certified_3ch_min_phys_exact"])
+        q_fl = Q(blk["certified_3ch_min_phys_floor"])
+        assert q_fl <= q_ex and (q_ex - q_fl) * 10**6 <= q_ex
+        qv_ex = Q(blk["audited_vertex_g1c_phys_exact"])
+        qv_fl = Q(blk["audited_vertex_g1c_phys_floor"])
+        assert qv_fl <= qv_ex and (qv_ex - qv_fl) * 10**6 <= qv_ex
 
     # C5 checks: 27 Lean theorems, 9/9 live mutations killed, 0 warnings/sorry/native_decide
     c5 = res["C5"]
@@ -143,6 +153,27 @@ def test_live_input_mutations_flip_recomputed_verdict():
         rw["common_bmax_lower"] = f"{mb.numerator}/{mb.denominator}"
         rw["common_bmax_physical_GeV_inv"] = f"{phys.numerator}/{phys.denominator}"
     assert vg.evaluate_all_guarded(m3b)["a5_verdict"] == "A5-OBSTRUCTED"
+
+    # Mutate real C3: #3725 / #3730 / #3733 restore unpinned h-psi/hh M/m_IR + omit or relabel proof_status -> OBSTRUCTED
+    for mode in ("delete_status", "relabel_certified"):
+        m3c = deepcopy(base)
+        for sc in ("H0_over_me", "1e-10", "1e-6"):
+            rw = m3c["C3"]["per_mir_scheme"][sc]
+            rw["common_bmax_certified"] = True
+            for ck in vg.PENDING_IMPACT_CAP_KEYS:
+                rw["channel_bmax_tilde_caps"][ck] = rw["withheld_unproved_ir_horizon_scales"][ck]["ir_horizon_M_over_mIR"]
+                rw["channel_bmax_tilde_floats"][ck] = rw["withheld_unproved_ir_horizon_scales"][ck]["ir_horizon_float"]
+            if mode == "delete_status":
+                del rw["channel_cap_proof_status"]
+            else:
+                for ck in vg.PENDING_IMPACT_CAP_KEYS:
+                    rw["channel_cap_proof_status"][ck] = "CERTIFIED_IMPACT_PARAMETER_CAP"
+        assert vg.evaluate_all_guarded(m3c)["a5_verdict"] == "A5-OBSTRUCTED"
+
+    # Mutate real C3: #3743 double ONLY 1e-10 display float while exact cap stays intact -> OBSTRUCTED
+    m3d = deepcopy(base)
+    m3d["C3"]["per_mir_scheme"]["1e-10"]["common_bmax_physical_GeV_inv_float"] = "8.840194e+08"
+    assert vg.evaluate_all_guarded(m3d)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # Mutate real C4: forge LINK1-PASS
     m4 = deepcopy(base)

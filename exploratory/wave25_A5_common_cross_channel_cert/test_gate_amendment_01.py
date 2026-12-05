@@ -28,8 +28,23 @@ import verdict_guarded as vg
 HERE = Path(__file__).resolve().parent
 
 
+def _mock_pending_channel_certs() -> dict:
+    """Explicit synthetic mock source-certificate registry for constructive 4-class reachability tests (#3730/#3733)."""
+    vtx = vg.MAX_AUDITED_G1C_VERTEX_BTILDE
+    return {
+        "hpsi_u1_ir_control": {
+            "sha256": "a" * 64,
+            "max_b_tilde_by_scheme": {sc: f"{(vtx[sc] * 10).numerator}/{(vtx[sc] * 10).denominator}" for sc in verdict.REQUIRED_MIR_SCHEMES},
+        },
+        "hh_a2b_dd_corridor": {
+            "sha256": "b" * 64,
+            "max_b_tilde_by_scheme": {sc: f"{(vtx[sc] * 5).numerator}/{(vtx[sc] * 5).denominator}" for sc in verdict.REQUIRED_MIR_SCHEMES},
+        },
+    }
+
+
 def _guarded_certified_fixture() -> dict:
-    """Complete synthetic fixture satisfying every Amendment 01 guarded rule."""
+    """Complete synthetic fixture satisfying every Amendments 01-03 guarded rule (when paired with _mock_pending_channel_certs)."""
     # Exact complex-scalar ++ 1-loop Gram values (gg=1/60, cr=2/175, hh=8/945, ratio=162/175)
     # used as a valid PSD structural witness; real per-species values are derived in C2.
     m_gg = "1/60"
@@ -68,6 +83,10 @@ def _guarded_certified_fixture() -> dict:
             },
             "channel_cap_proof_status": {
                 ck: "CERTIFIED_IMPACT_PARAMETER_CAP" for ck in vg.REQUIRED_CHANNEL_CAP_KEYS
+            },
+            "pending_channel_source_pins": {
+                "hpsi_u1_ir_control": "a" * 64,
+                "hh_a2b_dd_corridor": "b" * 64,
             },
             "binding_channel": "gg_g1c_lumen_route",
             "common_bmax_tilde_dimless": f"{bl.numerator}/{bl.denominator}",
@@ -187,23 +206,32 @@ def _guarded_certified_fixture() -> dict:
 def test_amendment_01_pins_and_frozen_immutability():
     amend = vg.load_json_strict(HERE / "design_gate_amendment_01.json")
     amend2 = vg.load_json_strict(HERE / "design_gate_amendment_02.json")
+    amend3 = vg.load_json_strict(HERE / "design_gate_amendment_03.json")
     assert amend["amendment_id"] == "design_gate_amendment_01"
     assert amend2["amendment_id"] == "design_gate_amendment_02"
+    assert amend3["amendment_id"] == "design_gate_amendment_03"
     assert amend["frozen_gate_untouched"]["frozen_files_edited"] is False
     assert amend2["frozen_gate_untouched"]["frozen_files_edited"] is False
+    assert amend3["frozen_and_historical_files_untouched"]["frozen_files_edited"] is False
 
-    # Frozen 13366863 files AND historical Amendment 01 JSON must remain byte-identical
+    # Frozen 13366863 files AND historical Amendment 01 & 02 JSONs must remain byte-identical
     gate_sha = hashlib.sha256((HERE / "design_gate.json").read_bytes()).hexdigest()
     verdict_sha = hashlib.sha256((HERE / "verdict.py").read_bytes()).hexdigest()
     amend1_sha = hashlib.sha256((HERE / "design_gate_amendment_01.json").read_bytes()).hexdigest()
+    amend2_sha = hashlib.sha256((HERE / "design_gate_amendment_02.json").read_bytes()).hexdigest()
     guarded_sha = hashlib.sha256((HERE / "verdict_guarded.py").read_bytes()).hexdigest()
 
     assert gate_sha == vg.FROZEN_GATE_SHA256 == amend["frozen_gate_untouched"]["design_gate_json_sha256"]
     assert gate_sha == amend2["frozen_gate_untouched"]["design_gate_json_sha256"]
+    assert gate_sha == amend3["frozen_and_historical_files_untouched"]["design_gate_json_sha256"]
     assert verdict_sha == vg.FROZEN_VERDICT_SHA256 == amend["frozen_gate_untouched"]["verdict_py_sha256"]
     assert verdict_sha == amend2["frozen_gate_untouched"]["verdict_py_sha256"]
+    assert verdict_sha == amend3["frozen_and_historical_files_untouched"]["verdict_py_sha256"]
     assert amend1_sha == amend2["frozen_gate_untouched"]["design_gate_amendment_01_sha256"]
-    assert guarded_sha == amend2["guarded_verdict_code"]["sha256"]
+    assert amend1_sha == amend3["frozen_and_historical_files_untouched"]["design_gate_amendment_01_sha256"]
+    assert amend2_sha == amend3["frozen_and_historical_files_untouched"]["design_gate_amendment_02_sha256"]
+    assert guarded_sha == amend3["guarded_verdict_code"]["sha256"]
+    assert vg.PINNED_PENDING_CHANNEL_CERTS == {}
 
     assert len(amend["supplemental_upstream_provenance"]) == 10
     for item in amend["supplemental_upstream_provenance"].values():
@@ -269,8 +297,13 @@ def test_old_frozen_fixture_rejected_by_guarded_verdict():
 
 def test_guarded_reachability_all_four_classes_and_erratum60():
     base = _guarded_certified_fixture()
+    mock_certs = _mock_pending_channel_certs()
 
-    out_cert = vg.evaluate_all_guarded(base)
+    # In production (PINNED_PENDING_CHANNEL_CERTS == {}), self-asserting CERTIFIED_IMPACT_PARAMETER_CAP MUST OBSTRUCT (#3725/#3730/#3733)!
+    assert vg.evaluate_all_guarded(base)["a5_verdict"] == "A5-OBSTRUCTED"
+
+    # With explicit code-pinned mock source certificates, all 4 verdict classes are constructively reachable:
+    out_cert = vg.evaluate_all_guarded(base, pinned_pending_channel_certs=mock_certs)
     assert out_cert["a5_verdict"] == "A5-CERTIFIED-COMMON-SLICE"
     assert out_cert["common_certificate_slot_status"] == "CERTIFIED-SLICE"
     assert out_cert["link1_global_verdict"] == "LINK1-CONDITIONAL"
@@ -278,19 +311,19 @@ def test_guarded_reachability_all_four_classes_and_erratum60():
 
     part = deepcopy(base)
     part["C3"]["p4_l_le_200_scope_preserved"] = False
-    out_part = vg.evaluate_all_guarded(part)
+    out_part = vg.evaluate_all_guarded(part, pinned_pending_channel_certs=mock_certs)
     assert out_part["a5_verdict"] == "A5-PARTIAL-CHANNELS"
     assert out_part["common_certificate_slot_status"] == "PARTIAL"
 
     obs = deepcopy(base)
     obs["C2"]["separate_entry_weights_used"] = True
-    out_obs = vg.evaluate_all_guarded(obs)
+    out_obs = vg.evaluate_all_guarded(obs, pinned_pending_channel_certs=mock_certs)
     assert out_obs["a5_verdict"] == "A5-OBSTRUCTED"
     assert out_obs["common_certificate_slot_status"] == "FAIL"
 
     inc = deepcopy(base)
     del inc["C3"]
-    out_inc = vg.evaluate_all_guarded(inc)
+    out_inc = vg.evaluate_all_guarded(inc, pinned_pending_channel_certs=mock_certs)
     assert out_inc["a5_verdict"] == "A5-INCOMPLETE"
     assert out_inc["common_certificate_slot_status"] == "OPEN"
 
@@ -325,6 +358,7 @@ def test_pumice_1702_neg95_over_256_counterexample_and_c2_mutations():
     assert vg.evaluate_all_guarded(m_ft)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # Omitting crossing-odd flip kernel or no-elastic-contact flag degrades to PARTIAL
+    mock_certs = _mock_pending_channel_certs()
     for flag in (
         "common_measure_verified",
         "entry_weight_matrix_psd_pointwise",
@@ -335,52 +369,53 @@ def test_pumice_1702_neg95_over_256_counterexample_and_c2_mutations():
     ):
         m_flag = deepcopy(base)
         m_flag["C2"][flag] = False
-        assert vg.evaluate_all_guarded(m_flag)["a5_verdict"] == "A5-PARTIAL-CHANNELS"
+        assert vg.evaluate_all_guarded(m_flag, pinned_pending_channel_certs=mock_certs)["a5_verdict"] == "A5-PARTIAL-CHANNELS"
 
 
 def test_c3_shared_scale_intersection_and_coordinate_mutations():
     base = _guarded_certified_fixture()
+    mock_certs = _mock_pending_channel_certs()
 
     # Mismatched common c1 -> OBSTRUCTED
     m_c1 = deepcopy(base)
     m_c1["C3"]["per_mir_scheme"]["1e-6"]["common_c1"] = "280033/10000"
-    assert vg.evaluate_all_guarded(m_c1)["a5_verdict"] == "A5-OBSTRUCTED"
+    assert vg.evaluate_all_guarded(m_c1, pinned_pending_channel_certs=mock_certs)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # Using old D07 H0 literal 1.4369e-42 instead of frozen G2 1.43692352e-42 (#1846) -> OBSTRUCTED
     m_h0 = deepcopy(base)
     m_h0["C3"]["common_H0_GeV"] = "14369/10000000000000000000000000000000000000000000000"
-    assert vg.evaluate_all_guarded(m_h0)["a5_verdict"] == "A5-OBSTRUCTED"
+    assert vg.evaluate_all_guarded(m_h0, pinned_pending_channel_certs=mock_certs)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # Claiming common_bmax_tilde above explicit channel min -> OBSTRUCTED
     m_min = deepcopy(base)
     m_min["C3"]["per_mir_scheme"]["1e-10"]["common_bmax_tilde_dimless"] = "234818"
-    assert vg.evaluate_all_guarded(m_min)["a5_verdict"] == "A5-OBSTRUCTED"
+    assert vg.evaluate_all_guarded(m_min, pinned_pending_channel_certs=mock_certs)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # Wrong binding_channel claim -> OBSTRUCTED
     m_bch = deepcopy(base)
     m_bch["C3"]["per_mir_scheme"]["1e-10"]["binding_channel"] = "hpsi_u1_ir_control"
-    assert vg.evaluate_all_guarded(m_bch)["a5_verdict"] == "A5-OBSTRUCTED"
+    assert vg.evaluate_all_guarded(m_bch, pinned_pending_channel_certs=mock_certs)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # Using unshifted factor 0.97143 for lumen Region II (#1906 counterexample!) -> OBSTRUCTED
     m_cf = deepcopy(base)
     m_cf["C3"]["per_mir_scheme"]["1e-6"]["coord_factor_lumen_region2"] = "97143/100000"
-    assert vg.evaluate_all_guarded(m_cf)["a5_verdict"] == "A5-OBSTRUCTED"
+    assert vg.evaluate_all_guarded(m_cf, pinned_pending_channel_certs=mock_certs)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # Skipping coordinate conversion (setting linear M*b == b_tilde directly) -> OBSTRUCTED
     m_lin = deepcopy(base)
     m_lin["C3"]["per_mir_scheme"]["1e-6"]["common_bmax_Mb_linear_dimless"] = "504/1"
     m_lin["C3"]["per_mir_scheme"]["1e-6"]["common_bmax_lower"] = "504/1"
-    assert vg.evaluate_all_guarded(m_lin)["a5_verdict"] == "A5-OBSTRUCTED"
+    assert vg.evaluate_all_guarded(m_lin, pinned_pending_channel_certs=mock_certs)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # Using naive fixed-t beta bound (D35 #1817/#1825) -> OBSTRUCTED
     m_naive = deepcopy(base)
     m_naive["C3"]["naive_fixed_t_bound_used"] = True
-    assert vg.evaluate_all_guarded(m_naive)["a5_verdict"] == "A5-OBSTRUCTED"
+    assert vg.evaluate_all_guarded(m_naive, pinned_pending_channel_certs=mock_certs)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # @pumice #3125 control 1: extra unrecognized key hh_a2c_dd_corridor='1' -> OBSTRUCTED
     m_ext = deepcopy(base)
     m_ext["C3"]["per_mir_scheme"]["1e-6"]["channel_bmax_tilde_caps"]["hh_a2c_dd_corridor"] = "1"
-    assert vg.evaluate_all_guarded(m_ext)["a5_verdict"] == "A5-OBSTRUCTED"
+    assert vg.evaluate_all_guarded(m_ext, pinned_pending_channel_certs=mock_certs)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # @pumice #3125 control 2: uniform 10^6 rescaling of all 5 caps + common/converted fields -> OBSTRUCTED
     m_scale = deepcopy(base)
@@ -389,7 +424,7 @@ def test_c3_shared_scale_intersection_and_coordinate_mutations():
         r["channel_bmax_tilde_caps"][ck] = str(Q(r["channel_bmax_tilde_caps"][ck]) * 10**6)
     for fld in ("common_bmax_tilde_dimless", "common_bmax_Mb_linear_dimless", "common_bmax_lower", "common_bmax_physical_GeV_inv"):
         r[fld] = str(Q(r[fld]) * 10**6)
-    assert vg.evaluate_all_guarded(m_scale)["a5_verdict"] == "A5-OBSTRUCTED"
+    assert vg.evaluate_all_guarded(m_scale, pinned_pending_channel_certs=mock_certs)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # @pumice #3421 control 1: raising ONLY Lumen cap to Vertex cap (3.35x) + updating derived fields -> OBSTRUCTED
     m_lum = deepcopy(base)
@@ -403,7 +438,7 @@ def test_c3_shared_scale_intersection_and_coordinate_mutations():
         rw["common_bmax_Mb_linear_dimless"] = f"{mb.numerator}/{mb.denominator}"
         rw["common_bmax_lower"] = f"{mb.numerator}/{mb.denominator}"
         rw["common_bmax_physical_GeV_inv"] = f"{phys.numerator}/{phys.denominator}"
-    assert vg.evaluate_all_guarded(m_lum)["a5_verdict"] == "A5-OBSTRUCTED"
+    assert vg.evaluate_all_guarded(m_lum, pinned_pending_channel_certs=mock_certs)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # @pumice #3421 control 2: withholding unproved h-psi & h-h -> C3=CONDITIONAL, A5-PARTIAL-CHANNELS (still OBSTRUCTS on Lumen inflation!)
     m_wh = deepcopy(base)
@@ -421,6 +456,17 @@ def test_c3_shared_scale_intersection_and_coordinate_mutations():
     m_wh["C3"]["per_mir_scheme"]["1e-6"]["channel_bmax_tilde_caps"]["gg_g1c_lumen_route"] = "505/1"
     m_wh["C3"]["per_mir_scheme"]["1e-6"]["common_bmax_tilde_dimless"] = "505/1"
     assert vg.evaluate_all_guarded(m_wh)["a5_verdict"] == "A5-OBSTRUCTED"
+
+    # @pumice #3725 / @nickel #3730 / @helix #3733: deleting proof_status with pending channels in caps -> OBSTRUCTED!
+    m_del_st = deepcopy(base)
+    for sc in verdict.REQUIRED_MIR_SCHEMES:
+        del m_del_st["C3"]["per_mir_scheme"][sc]["channel_cap_proof_status"]
+    assert vg.evaluate_all_guarded(m_del_st)["a5_verdict"] == "A5-OBSTRUCTED"
+
+    # @pumice #3743: doubling display float while exact cap stays intact -> OBSTRUCTED!
+    m_disp = deepcopy(base)
+    m_disp["C3"]["per_mir_scheme"]["1e-10"]["common_bmax_physical_GeV_inv_float"] = "8.840194e+08"
+    assert vg.evaluate_all_guarded(m_disp, pinned_pending_channel_certs=mock_certs)["a5_verdict"] == "A5-OBSTRUCTED"
 
 
 def test_pumice_2819_malformed_negative_flags_and_3x3_neg49_over_32():
@@ -448,9 +494,10 @@ def test_c1_c4_attribution_sign_and_bool_json_guards():
     assert vg.evaluate_all_guarded(m_bw)["a5_verdict"] == "A5-OBSTRUCTED"
 
     # Omitting W5 Euclidean L_E = -L_MP sign flip (#1860) -> PARTIAL
+    mock_certs = _mock_pending_channel_certs()
     m_w5 = deepcopy(base)
     m_w5["C1"]["w5_euclidean_sign_flip_explicit"] = False
-    assert vg.evaluate_all_guarded(m_w5)["a5_verdict"] == "A5-PARTIAL-CHANNELS"
+    assert vg.evaluate_all_guarded(m_w5, pinned_pending_channel_certs=mock_certs)["a5_verdict"] == "A5-PARTIAL-CHANNELS"
 
     # Wrong -95/256 negative control det in C4 -> OBSTRUCTED
     m_c4 = deepcopy(base)
