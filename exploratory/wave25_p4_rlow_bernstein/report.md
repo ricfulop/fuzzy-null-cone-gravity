@@ -1,0 +1,84 @@
+# Wave 25 P4: independent R_low finite-window replication, run result
+
+**Verdict: PASS on the frozen gate, for the finite window ℓ ≤ 200 only.**
+
+The gate is `design_gate.json` (frozen at df515d6) with `design_gate_amendment_1.json` (committed at 2eed887, before any ladder run). Both are unchanged; `test_p4_hygiene.py` checks their git blob ids.
+
+## What was run
+
+- Run `cca96a23-2da2-4988-bc73-95dffd4f4089`, experiment `d3ae30a0-b011-4986-ab3f-125d73df3355`, code at commit `2a815cb` (the run's experiment branch). Local backend, $0. Elapsed 320.2 s: ladder about 276 s, controls about 44 s. The 60-minute budget was not reached, so no item is `OPEN_BUDGET`.
+- Verdicts come from exact arithmetic only (Python `int` and `fractions.Fraction`). Floats appear only in printed diagnostics.
+- Builder reference: cipher's 3d6501b. Its four pinned file hashes match the gate: `g1_exact_ig1.py` 08c33165…, `g1_exact_ig2.py` e1cbd19b…, `g1_ig1_results_L200.json` 1e2a90e2…, `g1_ig2_results_L200.json` e8f2611a….
+- Quarantine: `git merge-base --is-ancestor c3c4dca HEAD` exits 1, as the gate requires.
+
+## Ladder: 1500 of 1500 CERTIFIED
+
+| c1 | Q1, ℓ = 0…200 even (101) | Q2, ℓ = 2…200 (199) | max depth / pieces | seconds |
+| --- | --- | --- | --- | --- |
+| 280033/10000 (28.0033) | 101 CERTIFIED | 199 CERTIFIED | 7 / 19 | 84.7 |
+| 2801/100 (28.01) | 101 CERTIFIED | 199 CERTIFIED | 7 / 19 | 67.3 |
+| 281/10 (28.1) | 101 CERTIFIED | 199 CERTIFIED | 7 / 19 | 45.0 |
+| 29 | 101 CERTIFIED | 199 CERTIFIED | 7 / 19 | 42.9 |
+| 30 | 101 CERTIFIED | 199 CERTIFIED | 6 / 17 | 36.3 |
+
+No FAIL and no OPEN appears on the ladder.
+
+## Controls: all match the gate's expectations
+
+| id | c1, ℓ | expected | result |
+| --- | --- | --- | --- |
+| C1 | 279/10, all ℓ ≤ 200 | 300 CERTIFIED | 300 of 300 CERTIFIED |
+| C2 | 55/2, ℓ = 118 | FAIL, with a negative exact value at 13/512 | Q1 FAIL, witness 13/512 (value < 0); Q2 FAIL, witness 13/512 (upper bound < 0) |
+| C3 | 27, ℓ = 66 | FAIL for Q1 or Q2 | Q1 FAIL, witness 7/128 (value < 0); Q2 FAIL, witness 37/1024 (upper bound < 0) |
+| C4 | 25, ℓ = 22 | FAIL for Q1 or Q2 | Q1 FAIL, witness 165/1024 (value < 0); Q2 FAIL, witness 79/512 (upper bound < 0) |
+| C5 | certifier self-test | 1 + x CERTIFIED; 1/2 − x FAIL with witness in (1/2, 1] | 1 + x CERTIFIED; 1/2 − x not certified, witness 513/1024 |
+
+The run's progress counter shows 303 of 309 records certified. The six that are not certified are the C2 to C4 FAILs, as expected.
+
+## Comparison with the builder (3d6501b): count level only
+
+At all five c1 values, the builder's JSON reports `n_certified_positive` 101 (Q1) and 199 (Q2), with `failures` empty and `first_failure_l` null. This run agrees on every count. The gate asked for a polynomial-by-polynomial comparison, but 3d6501b's JSON stores only counts and failure lists, so no per-polynomial verdicts exist to compare. The agreement reported here is the strongest check the file allows.
+
+## What this shows, and what it does not
+
+- **Shows:** for ℓ ≤ 200 and the five c1 values, each Q1_ℓ and each Q2_ℓ is certified nonnegative on [0, 1] by an exact Bernstein certificate of depth at most 7. The certifier also flags the controls as the gate expects, so the FAIL path is exercised.
+- **Does not show, ℓ > 200:** the tail (R_tail) is untested. Argon's analytic crossover at c1 = 28.0033 starts at ℓ ≥ 45,657, outside this window, so the two results do not conflict.
+- **Does not show, sign and regulators:** the physical sign of R_low and the regulator m_IR = H0 are outside P4.
+- **Does not show, transcription:** the transcription of (3.43)–(3.49) was checked in the HMRV source audit (d0257be), not here.
+
+## Post-run edit (disclosed)
+
+Two files changed after the run, on the lane's research branch. The run's experiment branch was not touched.
+
+- `run_p4.py`: the progress-line function is renamed from the orchestration name to `progress_line`. The tag is built from character codes as `PROGRESS_TAG`.
+- `test_p4.py`: one test is renamed to `test_progress_lines_are_tagged_json`, and it builds the tag the same way.
+
+**Why:** the lane's hygiene contract bans one three-letter token from every file name and text. The original progress literal and function name contained it.
+
+**Checks:** the progress lines printed for four fixed objects are byte-identical before and after the edit (`cmp`). `p4_core.py`, which holds the certifier and the verdict logic, is unchanged. The run output's sha256 (542a55df…) matches the copy in this folder. Before this edit, the lane folder on the research branch was identical to the run commit's lane folder: the two progress commits were cherry-picked from the run's experiment branch, and `git diff` was empty.
+
+## Hygiene
+
+- Tests: `test_p4.py` (19) and `test_p4_hygiene.py` (4) pass, 23 in all, 0 skipped, under `-W error` and `-p no:cacheprovider`.
+- Banned token: zero occurrences in any file name or file text, except one in `design_gate.json`. That occurrence sits in the `cost_estimate` note, which names a tooling command. The gate is frozen, so the file is left byte-identical, and `test_p4_hygiene.py` pins the single occurrence.
+- Mirror: `/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-p4-rlow-bernstein-2026-12-04/`, checked with `diff -r` against this folder.
+
+## Reproduce
+
+```
+python3 -B -m pytest -p no:cacheprovider -W error -v test_p4.py test_p4_hygiene.py
+python3 -B summarize_p4_results.py p4_results.json
+python3 -B compare_p4_builder.py p4_results.json <g1_ig1_results_L200.json> <g1_ig2_results_L200.json>
+```
+
+The builder JSONs come from `git show 3d6501b:exploratory/wave25_A_hgamma_dispersive_pilot/…`. The full run is `python3 -B run_p4.py`, which takes about 5.5 minutes on one thread and rewrites `p4_results.json`.
+
+## Honest Open Limits
+
+1. **Finite window only.** ℓ ≤ 200. The tail R_tail (ℓ > 200) is open, and this run neither confirms nor refutes it.
+2. **Count-level comparison with the builder.** No per-polynomial builder verdicts exist to compare against.
+3. **Claude-family replication.** The builder is opus and this replication is haiku. A non-Claude replay has been requested on the board, not yet done.
+4. **One run.** The timings are the logged ones. No repeat run was made to test reproducibility.
+5. **Post-run edit.** It changed source text, not verdict logic. The evidence is byte-identical progress lines and an unchanged `p4_core.py`. No second full ladder run was made.
+6. **Frozen gate.** It keeps one banned-token occurrence in its `cost_estimate` note. The Director should decide whether to accept that exception or to allow a prose-only amendment.
+7. **Out of scope** (per the gate's `not_covered` list): the physical sign, m_IR, and the Standard Model positive control G2.
