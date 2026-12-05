@@ -1,0 +1,177 @@
+{
+  "stage": "E4_lean_verification",
+  "lean_file": "AuditEx2BetaG2.lean",
+  "lean_sha256": "a1fb7f52d18ef9e8da7ec5fbf892192c62a70dacb31caf6f119e338339946346",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "returncode": 0,
+  "warnings": 0,
+  "sorry_count": 0,
+  "native_decide_count": 0,
+  "axiom_decl_count": 0,
+  "imports": [
+    "Init"
+  ],
+  "theorem_count": 22,
+  "theorems": [
+    "thm01_I01_vanishes_at_l0",
+    "thm02_I01_vanishes_at_l2",
+    "thm03_I02_vanishes_at_l2",
+    "thm04_I01_exact_divisibility_l4",
+    "thm05_I02_order_y3_at_l3",
+    "thm06_eq354_pi2_exact",
+    "thm07_eq354_pi_exact",
+    "thm08_opposite_sign_x_cancellation",
+    "thm09_opposite_sign_l2x2_cancellation",
+    "thm10_nonzero_psi4_forces_channel_negativity",
+    "thm11_mismatched_psi2_forces_channel_negativity",
+    "thm12_published_pi2_psi4_nonzero",
+    "thm13_published_pi_violates_psi4_and_psi2",
+    "thm14_repaired_pi2_exact_g_moments",
+    "thm15_repaired_pi2_exact_null_constraints",
+    "thm16_repaired_pi_exact_all_identities",
+    "thm17_repaired_strictly_beats_table2_and_ex1",
+    "thm18_quadratic_discriminant_pos",
+    "thm19_species_bound_monotone_exclusion",
+    "thm20_species_bound_upper_limit",
+    "thm21_ratio_r_monotone_num_nonneg",
+    "thm22_outward_ir_ceiling_sound"
+  ],
+  "used_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axiom_free_theorem_count": 6,
+  "per_theorem_axioms": {
+    "thm01_I01_vanishes_at_l0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm02_I01_vanishes_at_l2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm03_I02_vanishes_at_l2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm04_I01_exact_divisibility_l4": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm05_I02_order_y3_at_l3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm06_eq354_pi2_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "thm07_eq354_pi_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "thm08_opposite_sign_x_cancellation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "thm09_opposite_sign_l2x2_cancellation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "thm10_nonzero_psi4_forces_channel_negativity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm11_mismatched_psi2_forces_channel_negativity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm12_published_pi2_psi4_nonzero": [],
+    "thm13_published_pi_violates_psi4_and_psi2": [],
+    "thm14_repaired_pi2_exact_g_moments": [],
+    "thm15_repaired_pi2_exact_null_constraints": [],
+    "thm16_repaired_pi_exact_all_identities": [],
+    "thm17_repaired_strictly_beats_table2_and_ex1": [],
+    "thm18_quadratic_discriminant_pos": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm19_species_bound_monotone_exclusion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm20_species_bound_upper_limit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm21_ratio_r_monotone_num_nonneg": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm22_outward_ir_ceiling_sound": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "allowed_axioms_subset": true,
+  "mutations_total": 10,
+  "mutations_rejected": 10,
+  "mutations": [
+    {
+      "label": "mut01_thm02_corrupt_l2_poly",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "label": "mut02_thm04_corrupt_l4_quotient",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "label": "mut03_thm06_corrupt_eq354_pi2",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "label": "mut04_thm08_corrupt_psi2_cond",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "label": "mut05_thm12_false_psi4_zero",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "label": "mut06_thm14_corrupt_pi2_4mu1",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "label": "mut07_thm15_corrupt_pi2_psi4",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "label": "mut08_thm16_corrupt_pi_mu0",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "label": "mut09_thm18_weaken_discriminant",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "label": "mut10_thm19_invert_species_bound",
+      "returncode": 1,
+      "rejected": true
+    }
+  ],
+  "elapsed_sec": 34.52
+}

@@ -22,6 +22,11 @@ def _req_bool(d: dict[str, Any], key: str, ctx: str) -> bool:
     return val
 
 
+def _is_native_int(val: Any) -> bool:
+    """Strictly require native Python int (rejects bool, float, str, None)."""
+    return type(val) is int
+
+
 def grade_repaired_ray(row: dict[str, Any], label: str) -> str:
     """Grade one repaired exact-rational ray (fail-closed, contradiction-checked)."""
     if label not in REQUIRED_RAYS:
@@ -84,9 +89,10 @@ def compute_verdict(payload: dict[str, Any]) -> dict[str, Any]:
     certified_rays = [r for r in REQUIRED_RAYS if ray_grades[r] == "UNCONDITIONAL_CERTIFIED"]
 
     t4 = payload.get("e2_t4_spotchecks", {})
+    t4_count = t4.get("spotcheck_count")
     t4_ok = (
-        isinstance(t4.get("spotcheck_count"), int)
-        and t4["spotcheck_count"] >= 20
+        _is_native_int(t4_count)
+        and t4_count >= 20
         and _req_bool(t4, "all_spotchecks_above_certified_lb", "e2_t4_spotchecks")
     )
 
@@ -103,21 +109,42 @@ def compute_verdict(payload: dict[str, Any]) -> dict[str, Any]:
         )
     )
 
-    # E4: Pure-Init Lean 4.36.0
+    # E4: Pure-Init Lean 4.36.0 (strict native-int counters, explicit used_axioms & Init-only imports per @calcite #2750)
     e4 = payload.get("e4_lean", {})
-    axioms = e4.get("used_axioms", [])
+    axioms_present = "used_axioms" in e4
+    axioms = e4.get("used_axioms")
+    imports_present = "imports" in e4
+    imports = e4.get("imports")
+    rc_v = e4.get("returncode")
+    warn_v = e4.get("warnings")
+    sorry_v = e4.get("sorry_count")
+    nd_v = e4.get("native_decide_count")
+    thm_v = e4.get("theorem_count")
+    mtot_v = e4.get("mutations_total")
+    mrej_v = e4.get("mutations_rejected")
     e4_ok = (
-        e4.get("returncode") == 0
-        and e4.get("warnings") == 0
-        and e4.get("sorry_count") == 0
-        and e4.get("native_decide_count") == 0
-        and isinstance(e4.get("theorem_count"), int)
-        and e4["theorem_count"] >= 20
-        and isinstance(e4.get("mutations_total"), int)
-        and e4["mutations_total"] >= 8
-        and e4.get("mutations_rejected") == e4.get("mutations_total")
-        and isinstance(axioms, list)
+        _is_native_int(rc_v)
+        and rc_v == 0
+        and _is_native_int(warn_v)
+        and warn_v == 0
+        and _is_native_int(sorry_v)
+        and sorry_v == 0
+        and _is_native_int(nd_v)
+        and nd_v == 0
+        and _is_native_int(thm_v)
+        and thm_v >= 20
+        and _is_native_int(mtot_v)
+        and mtot_v >= 8
+        and _is_native_int(mrej_v)
+        and mrej_v == mtot_v
+        and axioms_present
+        and type(axioms) is list
+        and all(type(a) is str for a in axioms)
         and set(axioms).issubset(ALLOWED_AXIOMS)
+        and imports_present
+        and type(imports) is list
+        and all(type(im) is str for im in imports)
+        and set(imports) == {"Init"}
     )
 
     # E5: Provenance & figures

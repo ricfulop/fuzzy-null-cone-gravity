@@ -82,6 +82,7 @@ def _sample_passing_payload() -> dict:
             "mutations_total": 8,
             "mutations_rejected": 8,
             "used_axioms": ["Classical.choice", "Quot.sound", "propext"],
+            "imports": ["Init"],
         },
         "provenance": {"clean_ancestry_no_quarantine": True},
         "figures": {
@@ -178,6 +179,37 @@ def test_single_mutations_fail_closed_and_contradictions_raise() -> None:
         grade_repaired_ray(m6, "pi/2")
 
 
+def test_calcite_2750_e4_metadata_mutations_all_rejected() -> None:
+    """All 7 pre-code E4 reducer mutations flagged by @calcite #2750 (+ bool T4 count) fail closed!"""
+    base = _sample_passing_payload()
+    assert compute_verdict(base)["overall_verdict"] == "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS"
+
+    mutations = [
+        ("bool_returncode", lambda p: p["e4_lean"].__setitem__("returncode", False)),
+        ("bool_warnings", lambda p: p["e4_lean"].__setitem__("warnings", False)),
+        ("bool_native_decide", lambda p: p["e4_lean"].__setitem__("native_decide_count", False)),
+        ("float_sorry_count", lambda p: p["e4_lean"].__setitem__("sorry_count", 0.0)),
+        ("float_mutations_rejected", lambda p: p["e4_lean"].__setitem__("mutations_rejected", 8.0)),
+        ("omitted_used_axioms", lambda p: p["e4_lean"].pop("used_axioms")),
+        ("mathlib_import", lambda p: p["e4_lean"].__setitem__("imports", ["Mathlib"])),
+        ("mixed_mathlib_import", lambda p: p["e4_lean"].__setitem__("imports", ["Init", "Mathlib"])),
+        ("omitted_imports", lambda p: p["e4_lean"].pop("imports")),
+        ("empty_imports", lambda p: p["e4_lean"].__setitem__("imports", [])),
+    ]
+    for label, fn in mutations:
+        mut = copy.deepcopy(base)
+        fn(mut)
+        v = compute_verdict(mut)
+        assert v["overall_verdict"] == "AUDIT_INCOMPLETE", f"Mutation {label} was not rejected: {v}"
+        assert v["e4_lean_pass"] is False, f"Mutation {label} left e4_lean_pass True"
+
+    # Also verify bool T4 spotcheck_count cannot slip through isinstance(..., int):
+    mut_t4 = copy.deepcopy(base)
+    mut_t4["e2_t4_spotchecks"]["spotcheck_count"] = True
+    assert compute_verdict(mut_t4)["e2_t4_spotchecks_pass"] is False
+    assert compute_verdict(mut_t4)["overall_verdict"] == "EX2_PARTIAL_CERTIFIED_ONLY"
+
+
 def test_decisions_tsv_no_duplicates() -> None:
     lines = [
         ln.strip()
@@ -208,6 +240,12 @@ def test_hygiene_no_control_bytes_or_banned_token() -> None:
 
 
 def test_clean_ancestry_and_quarantine_non_ancestry() -> None:
+    if not (REPO_ROOT / ".git").exists():
+        # .git-less scratch mirror copy: verify recorded provenance block in wave25_handoff.json
+        handoff = _strict_json_load(HERE / "wave25_handoff.json")
+        assert isinstance(handoff, dict)
+        assert handoff["ancestry"]["clean_ancestry_no_quarantine"] is True
+        return
     rc_base = subprocess.run(
         ["git", "merge-base", "--is-ancestor", "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca", "HEAD"],
         cwd=str(REPO_ROOT),
