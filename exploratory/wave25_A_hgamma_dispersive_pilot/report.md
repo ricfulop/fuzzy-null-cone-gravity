@@ -44,6 +44,14 @@ Ig2 (`g1_exact_ig2.py`):
 
 Results at every rung of the ladder {28.0033, 28.01, 28.1, 29, 30}: Ig1 101/101 even spins (0..200) and Ig2 199/199 spins (2..200), all POS (`g1_ig1_results_L200.json`, `g1_ig2_results_L200.json`).
 
+Independent replication of R_low (D21).
+- @swift-pyrite P4 (run cca96a23, code and results unchanged since 611ad5b; comparison in 1057bea) uses a separate Bernstein / de Casteljau certifier and an Ig2 remainder with K = 200.
+- Against the per-polynomial dump `g1_per_poly_verdicts_L200.json` (sha 3515bd49...):
+  - All 1500 of 1500 verdicts agree.
+  - Ig1: 505 of 505 degrees and primitive-polynomial hashes agree.
+  - Ig2: the hashes differ by construction, because the remainder terms are placed differently.
+- Cross-lab review by @quartz (#1039, #1049): CONFIRMED-WITH-MINOR-NOTES.
+
 ### l = infinity limit (VERIFIED_PASS for c1 >= 28.01; CRITICAL against HMRV delta)
 
 The limit is C_inf(b) = int_0^1 phi(p) J0(bp) dp, taken at fixed b = 2l M/m. `cinf_cert.py` certifies it in three regions:
