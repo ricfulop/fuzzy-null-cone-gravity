@@ -1,14 +1,16 @@
-"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-02).
+"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-03).
 
 Reconciles all seven audited Wave 25 Link 4 corridors into one deterministic,
 pure-Python evaluator feeding backward as a Day-0 triage filter for Link 3
 compactification candidates (B1/B2/B5, C1, C2a, C2b, C3), enforcing exact parity
-with audited corridor gates including 7887dd4 (E-Axiverse-fa), 86c0d34
-(E-short-range-gravity v4), and 3061aed (E-cosmo v2).
+with audited corridor gates including 7887dd4 (E-Axiverse-fa), 86c0d34/6dd9851
+(E-short-range-gravity v4/v4.1), 3061aed (E-cosmo v2), and exact Decimal boundary
+evaluation end-to-end.
 """
 
 from __future__ import annotations
 
+from decimal import Decimal
 import json
 import math
 from typing import Any, Mapping
@@ -114,6 +116,29 @@ LEE_ALPHA_MIN: float = 1.0
 LEE_LAMBDA_OPEN_LO_UM: float = 38.6
 LEE_LAMBDA_CLOSED_HI_UM: float = 100.0
 LEE_CONSTRUCTION_ID: str = "abs_alpha+gaussian_window_2sigma"
+
+# Exact Decimal thresholds for binary64-free boundary comparisons (AMD-03)
+E1A_SK_DIM6_YR_D: Decimal = Decimal("2.4e34")
+E1A_HK_10YR_FORECAST_YR_D: Decimal = Decimal("7.8e34")
+E1A_HK_20YR_FORECAST_YR_D: Decimal = Decimal("1.0e35")
+
+E1B_SK_DIM5_YR_D: Decimal = Decimal("5.9e33")
+E1B_DUNE_FORECAST_YR_D: Decimal = Decimal("1.3e34")
+
+BK18_R005_UPPER_95_D: Decimal = Decimal("0.036")
+THERMAL_DNEFF_UPPER_95_D: Decimal = Decimal("0.17")
+
+ECOSMO_V2_THRESHOLDS_D: dict[str, dict[str, Decimal]] = {
+    ord_key: {k: Decimal(str(v)) for k, v in vals.items()}
+    for ord_key, vals in ECOSMO_V2_THRESHOLDS.items()
+}
+ECOSMO_V2_FLAG_THRESHOLDS_D: dict[str, Decimal] = {
+    k: Decimal(str(v)) for k, v in ECOSMO_V2_FLAG_THRESHOLDS.items()
+}
+
+LEE_ALPHA_MIN_D: Decimal = Decimal("1")
+LEE_LAMBDA_OPEN_LO_UM_D: Decimal = Decimal("38.6")
+LEE_LAMBDA_CLOSED_HI_UM_D: Decimal = Decimal("100")
 
 # Exact pinned E-Axiverse-fa (commit 7887dd4) constants, physics rules, 5-BH catalog, QCD & ULA tables.
 AXIVERSE_7887DD4_CONSTANTS: dict[str, float] = {
@@ -263,19 +288,30 @@ def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return out
 
 
-def loads_strict_json(text: str) -> Any:
+def loads_strict_json(text: str, *, parse_float: Any = float) -> Any:
     """Parse JSON strictly per RFC 8259, rejecting NaN/Infinity and duplicate keys."""
     return json.loads(
         text,
+        parse_float=parse_float,
         parse_constant=_reject_json_constant,
         object_pairs_hook=_reject_duplicate_json_keys,
     )
 
 
-def load_strict_json(path: str) -> Any:
+def load_strict_json(path: str, *, parse_float: Any = float) -> Any:
     """Load and parse a UTF-8 JSON file strictly per RFC 8259."""
     with open(path, "r", encoding="utf-8") as handle:
-        return loads_strict_json(handle.read())
+        return loads_strict_json(handle.read(), parse_float=parse_float)
+
+
+def loads_strict_json_decimal(text: str) -> Any:
+    """Parse JSON strictly per RFC 8259 preserving arbitrary-precision Decimal numbers."""
+    return loads_strict_json(text, parse_float=Decimal)
+
+
+def load_strict_json_decimal(path: str) -> Any:
+    """Load and parse a UTF-8 JSON file strictly per RFC 8259 with exact Decimal numbers."""
+    return load_strict_json(path, parse_float=Decimal)
 
 
 def dumps_strict_json(obj: Any) -> str:
@@ -284,9 +320,14 @@ def dumps_strict_json(obj: Any) -> str:
 
 
 def _finite_float(value: Any, name: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    if isinstance(value, bool) or not isinstance(value, (int, float, Decimal)):
         raise TypeError(f"{name} must be finite float/int (not bool), got {type(value).__name__}")
-    out = float(value)
+    if isinstance(value, Decimal):
+        if not value.is_finite():
+            raise ValueError(f"{name} must be finite, got {value!r}")
+        out = float(value)
+    else:
+        out = float(value)
     if not math.isfinite(out):
         raise ValueError(f"{name} must be finite, got {value!r}")
     return out
@@ -297,6 +338,48 @@ def _positive_finite(value: Any, name: str) -> float:
     if out <= 0.0:
         raise ValueError(f"{name} must be strictly positive, got {out}")
     return out
+
+
+def _finite_decimal(value: Any, name: str) -> Decimal:
+    if isinstance(value, bool) or not isinstance(value, (int, float, Decimal)):
+        raise TypeError(f"{name} must be finite real (not bool), got {type(value).__name__}")
+    if isinstance(value, Decimal):
+        if not value.is_finite():
+            raise ValueError(f"{name} must be finite, got {value!r}")
+        return value
+    if isinstance(value, int):
+        return Decimal(value)
+    if not math.isfinite(value):
+        raise ValueError(f"{name} must be finite, got {value!r}")
+    return Decimal(str(value))
+
+
+def _positive_decimal(value: Any, name: str) -> Decimal:
+    out = _finite_decimal(value, name)
+    if out <= Decimal(0):
+        raise ValueError(f"{name} must be strictly positive, got {out}")
+    return out
+
+
+def _interval_lo_hi_decimal(
+    lo: Any,
+    hi: Any,
+    *,
+    allow_none_hi: bool = False,
+    name: str = "interval",
+) -> tuple[Decimal, Decimal | None] | None:
+    lo_d = _finite_decimal(lo, f"{name}.lo") if lo is not None else None
+    hi_d = _finite_decimal(hi, f"{name}.hi") if hi is not None else None
+
+    if lo_d is None:
+        return None
+    if hi_d is None:
+        if allow_none_hi:
+            return (lo_d, None)
+        return None
+    if lo_d > hi_d:
+        raise ValueError(f"{name} lower bound {lo_d} exceeds upper bound {hi_d}")
+    return (lo_d, hi_d)
 
 
 def _interval_lo_hi(
@@ -340,7 +423,7 @@ def _parse_scalar_or_interval(val: Any, name: str, *, positive: bool = True) -> 
 
 def classify_proton_dim6(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
     """E1a: p -> e+ pi0 vs Super-K 2.4e34 yr (90% CL) with HK forecasts separated."""
-    bounds = _interval_lo_hi(tau_lo_yr, tau_hi_yr, name="tau_p_epio_yr")
+    bounds = _interval_lo_hi_decimal(tau_lo_yr, tau_hi_yr, name="tau_p_epio_yr")
     if bounds is None:
         return {
             "status": "UNRESOLVED",
@@ -353,13 +436,13 @@ def classify_proton_dim6(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
         }
     lo, hi = bounds
     assert hi is not None
-    if lo <= 0.0:
+    if lo <= Decimal(0):
         raise ValueError(f"tau_p_epio_yr must be strictly positive: [{lo}, {hi}]")
 
-    if hi < E1A_SK_DIM6_YR:
+    if hi < E1A_SK_DIM6_YR_D:
         status = "EXCLUDED"
         reason = "upper_below_sk_2p4e34_yr_90cl"
-    elif lo >= E1A_SK_DIM6_YR:
+    elif lo >= E1A_SK_DIM6_YR_D:
         status = "COMPATIBLE"
         reason = "lower_at_or_above_sk_2p4e34_yr_90cl"
     else:
@@ -370,16 +453,16 @@ def classify_proton_dim6(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
         "status": status,
         "reason": reason,
         "current_bound_yr": E1A_SK_DIM6_YR,
-        "hk_10yr_7p8e34_within_reach": hi < E1A_HK_10YR_FORECAST_YR,
-        "hk_10yr_7p8e34_overlaps_reach": lo < E1A_HK_10YR_FORECAST_YR,
-        "hk_20yr_1e35_cl_unstated_within_reach": hi < E1A_HK_20YR_FORECAST_YR,
-        "hk_20yr_1e35_cl_unstated_overlaps_reach": lo < E1A_HK_20YR_FORECAST_YR,
+        "hk_10yr_7p8e34_within_reach": hi < E1A_HK_10YR_FORECAST_YR_D,
+        "hk_10yr_7p8e34_overlaps_reach": lo < E1A_HK_10YR_FORECAST_YR_D,
+        "hk_20yr_1e35_cl_unstated_within_reach": hi < E1A_HK_20YR_FORECAST_YR_D,
+        "hk_20yr_1e35_cl_unstated_overlaps_reach": lo < E1A_HK_20YR_FORECAST_YR_D,
     }
 
 
 def classify_proton_dim5(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
     """E1b: p -> K+ nu vs Super-K 5.9e33 yr (90% CL) and DUNE 1.3e34 yr forecast."""
-    bounds = _interval_lo_hi(tau_lo_yr, tau_hi_yr, name="tau_p_Knu_yr")
+    bounds = _interval_lo_hi_decimal(tau_lo_yr, tau_hi_yr, name="tau_p_Knu_yr")
     if bounds is None:
         return {
             "status": "UNRESOLVED",
@@ -394,13 +477,13 @@ def classify_proton_dim5(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
         }
     lo, hi = bounds
     assert hi is not None
-    if lo <= 0.0:
+    if lo <= Decimal(0):
         raise ValueError(f"tau_p_Knu_yr must be strictly positive: [{lo}, {hi}]")
 
-    if hi < E1B_SK_DIM5_YR:
+    if hi < E1B_SK_DIM5_YR_D:
         status = "EXCLUDED"
         reason = "upper_below_sk_5p9e33_yr_90cl"
-    elif lo > E1B_SK_DIM5_YR:
+    elif lo > E1B_SK_DIM5_YR_D:
         status = "COMPATIBLE"
         reason = "lower_strictly_above_sk_5p9e33_yr_90cl"
     else:
@@ -413,9 +496,9 @@ def classify_proton_dim5(tau_lo_yr: Any, tau_hi_yr: Any) -> dict[str, Any]:
         "current_bound_yr": E1B_SK_DIM5_YR,
         "dune_400ktyr_1p3e34_forecast": {
             "threshold_yr": E1B_DUNE_FORECAST_YR,
-            "within_forecast_reach": hi < E1B_DUNE_FORECAST_YR,
-            "fully_within_forecast_reach": hi < E1B_DUNE_FORECAST_YR,
-            "overlaps_forecast_reach": lo < E1B_DUNE_FORECAST_YR,
+            "within_forecast_reach": hi < E1B_DUNE_FORECAST_YR_D,
+            "fully_within_forecast_reach": hi < E1B_DUNE_FORECAST_YR_D,
+            "overlaps_forecast_reach": lo < E1B_DUNE_FORECAST_YR_D,
         },
     }
 
@@ -504,19 +587,19 @@ def classify_tensor_and_axion_cdi(
     axion_params: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """BK18 r_0.05 < 0.036 + Planck PR4 NPIPE beta_iso < 0.0245 with X-E-AxionIso guards."""
-    r_bounds = _interval_lo_hi(r_lo, r_hi, name="tensor_r")
+    r_bounds = _interval_lo_hi_decimal(r_lo, r_hi, name="tensor_r")
     if r_bounds is None:
         tensor_status = "UNRESOLVED"
         tensor_reason = "missing_tensor_prediction"
     else:
         lo_r, hi_r = r_bounds
         assert hi_r is not None
-        if lo_r < 0.0:
+        if lo_r < Decimal(0):
             raise ValueError(f"tensor_r cannot be negative: [{lo_r}, {hi_r}]")
-        if lo_r > BK18_R005_UPPER_95:
+        if lo_r > BK18_R005_UPPER_95_D:
             tensor_status = "EXCLUDED"
             tensor_reason = "r_lo_exceeds_bk18_0p036"
-        elif hi_r < BK18_R005_UPPER_95:
+        elif hi_r < BK18_R005_UPPER_95_D:
             tensor_status = "COMPATIBLE"
             tensor_reason = "r_hi_below_bk18_0p036"
         else:
@@ -1104,7 +1187,7 @@ def evaluate_axiverse_7887dd4_bundle(candidate: Mapping[str, Any]) -> dict[str, 
 
 def classify_thermal_dneff(dneff_lo: Any, dneff_hi: Any) -> dict[str, Any]:
     """Thermal Delta N_eff vs 0.17 (95% CL) supporting lower-only bounds [lo, None]."""
-    bounds = _interval_lo_hi(
+    bounds = _interval_lo_hi_decimal(
         dneff_lo,
         dneff_hi,
         allow_none_hi=True,
@@ -1117,13 +1200,13 @@ def classify_thermal_dneff(dneff_lo: Any, dneff_hi: Any) -> dict[str, Any]:
             "threshold": THERMAL_DNEFF_UPPER_95,
         }
     lo, hi = bounds
-    if lo < 0.0:
+    if lo < Decimal(0):
         raise ValueError(f"thermal_dneff cannot be negative: [{lo}, {hi}]")
 
-    if lo > THERMAL_DNEFF_UPPER_95:
+    if lo > THERMAL_DNEFF_UPPER_95_D:
         status = "EXCLUDED"
         reason = "lower_strictly_above_0p17"
-    elif hi is not None and hi < THERMAL_DNEFF_UPPER_95:
+    elif hi is not None and hi < THERMAL_DNEFF_UPPER_95_D:
         status = "COMPATIBLE"
         reason = "upper_strictly_below_0p17"
     else:
@@ -1149,19 +1232,19 @@ def evaluate_ecosmo_v2_point(
         raise ValueError(f"ordering must be 'NO' or 'IO', got {ordering!r}")
     if cosmology not in ("LCDM", "DE"):
         raise ValueError(f"cosmology must be 'LCDM' or 'DE', got {cosmology!r}")
-    s_val = _finite_float(sum_eV, "sum_mnu_eV")
-    if s_val < 0.0:
+    s_val = _finite_decimal(sum_eV, "sum_mnu_eV")
+    if s_val < Decimal(0):
         raise ValueError(f"sum_mnu_eV must be non-negative, got {s_val}")
-    l_val: float | None = None
+    l_val: Decimal | None = None
     if lightest_eV is not None:
-        l_val = _finite_float(lightest_eV, "lightest_eV")
-        if l_val < 0.0:
+        l_val = _finite_decimal(lightest_eV, "lightest_eV")
+        if l_val < Decimal(0):
             raise ValueError(f"lightest_eV must be non-negative, got {l_val}")
-        if s_val < 3.0 * l_val:
+        if s_val < Decimal(3) * l_val:
             raise ValueError(f"sum_mnu_eV ({s_val}) cannot be below 3 * lightest_eV ({l_val})")
 
-    thr = ECOSMO_V2_THRESHOLDS[ordering]
-    flags = {name: (s_val > val) for name, val in ECOSMO_V2_FLAG_THRESHOLDS.items()}
+    thr = ECOSMO_V2_THRESHOLDS_D[ordering]
+    flags = {name: (s_val > val) for name, val in ECOSMO_V2_FLAG_THRESHOLDS_D.items()}
 
     if s_val < thr["floor_box3"]:
         disp = "FAIL_OSC"
@@ -1181,8 +1264,8 @@ def evaluate_ecosmo_v2_point(
         "raw_ecosmo_v2_status": disp,
         "ordering": ordering,
         "cosmology": cosmology,
-        "sum_eV": s_val,
-        "lightest_eV": l_val,
+        "sum_eV": float(s_val),
+        "lightest_eV": float(l_val) if l_val is not None else None,
         "flags": flags,
         "exact_edge_policy": "inclusive_survival_per_ecosmo_v2",
     }
@@ -1210,7 +1293,7 @@ def classify_neutrino_sum(
     if ordering not in ("NO", "IO"):
         raise ValueError(f"ordering must be 'NO', 'IO', or None, got {ordering!r}")
 
-    bounds = _interval_lo_hi(sum_lo_eV, sum_hi_eV, name="sum_mnu_eV")
+    bounds = _interval_lo_hi_decimal(sum_lo_eV, sum_hi_eV, name="sum_mnu_eV")
     if bounds is None:
         return {
             "status": "UNRESOLVED",
@@ -1221,29 +1304,30 @@ def classify_neutrino_sum(
         }
     lo, hi = bounds
     assert hi is not None
-    if lo < 0.0:
+    if lo < Decimal(0):
         raise ValueError(f"sum_mnu_eV cannot be negative: [{lo}, {hi}]")
 
-    l_lo: float | None = None
-    l_hi: float | None = None
+    l_lo: Decimal | None = None
+    l_hi: Decimal | None = None
     if lightest_lo_eV is not None or lightest_hi_eV is not None:
         if lightest_lo_eV is None or lightest_hi_eV is None:
             raise ValueError("lightest_lo_eV and lightest_hi_eV must both be provided when either is non-None")
-        l_lo = _finite_float(lightest_lo_eV, "lightest_eV.lo")
-        l_hi = _finite_float(lightest_hi_eV, "lightest_eV.hi")
-        if l_lo < 0.0:
+        l_lo = _finite_decimal(lightest_lo_eV, "lightest_eV.lo")
+        l_hi = _finite_decimal(lightest_hi_eV, "lightest_eV.hi")
+        if l_lo < Decimal(0):
             raise ValueError(f"lightest_eV cannot be negative: [{l_lo}, {l_hi}]")
         if l_lo > l_hi:
             raise ValueError(f"lightest_eV lower bound {l_lo} exceeds upper bound {l_hi}")
-        if hi < 3.0 * l_lo:
+        if hi < Decimal(3) * l_lo:
             raise ValueError(f"sum_mnu_eV upper bound ({hi}) cannot be below 3 * lightest_lo_eV ({l_lo})")
 
-    thr = ECOSMO_V2_THRESHOLDS[ordering]
-    f_box3 = thr["floor_box3"]
-    f_cent = thr["floor_central"]
-    s_edge = thr["survival_edge"]
-    k_sum = thr["kill_sum"]
-    k_light = thr["kill_lightest"]
+    thr_d = ECOSMO_V2_THRESHOLDS_D[ordering]
+    thr_f = ECOSMO_V2_THRESHOLDS[ordering]
+    f_box3 = thr_d["floor_box3"]
+    f_cent = thr_d["floor_central"]
+    s_edge = thr_d["survival_edge"]
+    k_sum = thr_d["kill_sum"]
+    k_light = thr_d["kill_lightest"]
 
     if hi < f_box3:
         status = "EXCLUDED"
@@ -1278,21 +1362,21 @@ def classify_neutrino_sum(
         raw_status = "UNRESOLVED_BOUNDARY_OR_STRADDLE"
         reason = "contacts_or_straddles_floor_survival_or_kill_boundary"
 
-    flags_upper = {name: (hi > val) for name, val in ECOSMO_V2_FLAG_THRESHOLDS.items()}
-    flags_guaranteed = {name: (lo > val) for name, val in ECOSMO_V2_FLAG_THRESHOLDS.items()}
+    flags_upper = {name: (hi > val) for name, val in ECOSMO_V2_FLAG_THRESHOLDS_D.items()}
+    flags_guaranteed = {name: (lo > val) for name, val in ECOSMO_V2_FLAG_THRESHOLDS_D.items()}
     return {
         "status": status,
         "raw_ecosmo_v2_status": raw_status,
         "reason": reason,
         "ordering": ordering,
         "cosmology": cosmology,
-        "floor_box3_eV": f_box3,
-        "floor_central_eV": f_cent,
-        "floor_eV": f_cent,
-        "survival_edge_eV": s_edge,
-        "ceiling_eV": s_edge,
-        "kill_sum_eV": k_sum,
-        "kill_lightest_eV": k_light,
+        "floor_box3_eV": thr_f["floor_box3"],
+        "floor_central_eV": thr_f["floor_central"],
+        "floor_eV": thr_f["floor_central"],
+        "survival_edge_eV": thr_f["survival_edge"],
+        "ceiling_eV": thr_f["survival_edge"],
+        "kill_sum_eV": thr_f["kill_sum"],
+        "kill_lightest_eV": thr_f["kill_lightest"],
         "flags_upper": flags_upper,
         "flags_guaranteed": flags_guaranteed,
         "exact_edge_policy": "strict_contact_unresolved_per_eschema",
@@ -1308,13 +1392,13 @@ def classify_short_range_gravity(
     construction: Any,
     harmonics_complete: Any,
 ) -> dict[str, Any]:
-    """Lee et al. 2020 exact 2D box [1, inf) x (38.6, 100] um under single-Yukawa match."""
+    """Lee et al. 2020 exact 2D box [1, inf) x (38.6, 100] um using exact Decimal comparisons."""
     if lam_lo_um is not None:
-        _positive_finite(lam_lo_um, "short_range_lambda_um.lo")
+        _positive_decimal(lam_lo_um, "short_range_lambda_um.lo")
     if lam_hi_um is not None:
-        _positive_finite(lam_hi_um, "short_range_lambda_um.hi")
-    a_bounds = _interval_lo_hi(alpha_lo, alpha_hi, name="short_range_alpha")
-    l_bounds = _interval_lo_hi(lam_lo_um, lam_hi_um, name="short_range_lambda_um")
+        _positive_decimal(lam_hi_um, "short_range_lambda_um.hi")
+    a_bounds = _interval_lo_hi_decimal(alpha_lo, alpha_hi, name="short_range_alpha")
+    l_bounds = _interval_lo_hi_decimal(lam_lo_um, lam_hi_um, name="short_range_lambda_um")
 
     if (
         type(matched_single_yukawa) is not bool
@@ -1334,16 +1418,16 @@ def classify_short_range_gravity(
     l_lo, l_hi = l_bounds
     assert a_hi is not None and l_hi is not None
 
-    if a_lo <= 0.0:
+    if a_lo <= Decimal(0):
         return {
             "status": "TEMPLATE_CHECK_REQUIRED",
             "reason": "non_positive_or_sign_uncertain_alpha_outside_attractive_scope",
         }
 
     contained = (
-        a_lo >= LEE_ALPHA_MIN
-        and l_lo > LEE_LAMBDA_OPEN_LO_UM
-        and l_hi <= LEE_LAMBDA_CLOSED_HI_UM
+        a_lo >= LEE_ALPHA_MIN_D
+        and l_lo > LEE_LAMBDA_OPEN_LO_UM_D
+        and l_hi <= LEE_LAMBDA_CLOSED_HI_UM_D
     )
     if contained:
         return {
@@ -1352,9 +1436,9 @@ def classify_short_range_gravity(
         }
 
     intersects = (
-        a_hi >= LEE_ALPHA_MIN
-        and l_hi > LEE_LAMBDA_OPEN_LO_UM
-        and l_lo <= LEE_LAMBDA_CLOSED_HI_UM
+        a_hi >= LEE_ALPHA_MIN_D
+        and l_hi > LEE_LAMBDA_OPEN_LO_UM_D
+        and l_lo <= LEE_LAMBDA_CLOSED_HI_UM_D
     )
     if intersects:
         return {
@@ -1366,6 +1450,43 @@ def classify_short_range_gravity(
         "status": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
         "reason": "box_disjoint_from_38p6_100um_window_not_global_pass",
     }
+
+
+def classify_short_range_gravity_json(raw_json: str) -> dict[str, Any]:
+    """Parse raw JSON with exact Decimal numbers and classify short-range gravity."""
+    payload = loads_strict_json_decimal(raw_json)
+    if not isinstance(payload, Mapping):
+        raise TypeError("Short-range gravity JSON payload must be a JSON object")
+
+    alpha = payload.get("alpha")
+    if alpha is not None and (not isinstance(alpha, list) or len(alpha) != 2):
+        raise ValueError("short_range alpha must be a 2-element list when supplied")
+    lam = payload["range_um"] if "range_um" in payload else payload.get("lambda_um")
+    if lam is not None and (not isinstance(lam, list) or len(lam) != 2):
+        raise ValueError("short_range range_um must be a 2-element list when supplied")
+
+    a_lo = alpha[0] if isinstance(alpha, list) else None
+    a_hi = alpha[1] if isinstance(alpha, list) else None
+    l_lo = lam[0] if isinstance(lam, list) else None
+    l_hi = lam[1] if isinstance(lam, list) else None
+
+    if "matched_single_yukawa" in payload:
+        matched = payload["matched_single_yukawa"]
+    elif payload.get("model") == "single_yukawa":
+        matched = True
+    else:
+        matched = False
+
+    default_const = LEE_CONSTRUCTION_ID if payload.get("model") == "single_yukawa" else "unmatched"
+    return classify_short_range_gravity(
+        a_lo,
+        a_hi,
+        l_lo,
+        l_hi,
+        matched,
+        payload.get("construction", default_const),
+        payload.get("harmonics_complete", matched is True and payload.get("model") == "single_yukawa"),
+    )
 
 
 def aggregate_candidate(

@@ -25,11 +25,24 @@
         "final_commit": "716d6fe0cde509a688c80bb8bf66be45b5aeec3e",
         "freeze_commit": "0db012925f78d90505f0713755f0ad5646c0e1a9"
       }
+    },
+    "AMD-03": {
+      "closes_findings": [
+        "@calcite #916 (3/4 raw-JSON exact-Decimal short-range gravity precision divergences & 2 false exclusions closed via loads_strict_json_decimal + _finite_decimal + Decimal LEE comparisons + classify_short_range_gravity_json)",
+        "@swift-photon #889 item 3 (exact Decimal boundary comparisons across E-cosmo v2, thermal, proton, and tensor thresholds; 0.101/0.105/0.133/0.17 preserved without binary64 perturbation)",
+        "Cascade & sibling alignment: B1-PASS 066377e -> B2 65ef8a5 Moritz trilayers (KS_75_3_08 + KS_59_3_02, b1_handoff_evaluated.json sha256 86dc3863...), Gravity v4.1 6dd9851 (#890), E-Schema v3.1.0 c5d2a44 (#915), C3 3e23ce9 (#914)"
+      ],
+      "prior_amd02_freeze": {
+        "classifier_sha256": "e7221398a87fe396d459804125f3abb50b49eb123f6a20d2f895d80441361521",
+        "design_gate_sha256": "ba63ff1e68b0851481106afe163f5c2ab2131b68de8f880286559549fdaad096",
+        "final_commit": "41a4a3e60d297486abd9b2b24f5f9cf0bc5648e7",
+        "freeze_commit": "7806f3d063a9397885e31ef57f8900d0c2837dff"
+      }
     }
   },
   "classifier_code": {
     "path": "classifier.py",
-    "sha256": "e7221398a87fe396d459804125f3abb50b49eb123f6a20d2f895d80441361521"
+    "sha256": "c40e954aa320b9d4234e446411d5979b8127105580c5cf54ea6c764703e2fd55"
   },
   "compute_guardrails": {
     "backend": "local_cpu",
@@ -50,7 +63,7 @@
   },
   "core_link": "Link 4 -> Link 3 Active Inverse Filter Synthesis (Errata 36, 65, 67)",
   "disjoint_scope_boundaries": {
-    "e_schema_owned_by_swift_lumen": "exploratory/wave25_E_survival_schema/ (JSON schema specification & v3 validator, commit 742f38e)",
+    "e_schema_owned_by_swift_lumen": "exploratory/wave25_E_survival_schema/ (JSON schema specification & v3.1.0 validator, commit c5d2a44)",
     "individual_corridors": "Consumed read-only from audited Wave 25 Link 4 commits with zero edits to sibling branches",
     "this_track_owned": "Unified multi-corridor fail-closed Day-0 evaluator combining all 7 audited Link 4 bug fixes into quantitative survival corridors & conditional kill-boxes across all 5 Link 3 model classes, Lean 4.36.0 pure-Init formalization, and master survival matrix figure"
   },
@@ -86,7 +99,8 @@
       "commits": [
         "bf61186",
         "c978b40",
-        "f4c9547"
+        "f4c9547",
+        "3e23ce9"
       ],
       "summary": "Kimura V5 Z3/Z4 multi-section genus-one F-theory (Link 4 UV/IR scales open)"
     },
@@ -96,9 +110,11 @@
         "9361818",
         "3b223b0",
         "9c744f7",
-        "a0af55f"
+        "a0af55f",
+        "066377e",
+        "65ef8a5"
       ],
-      "summary": "Kreuzer-Skarke favorable P2/dP1 orientifolds + PFVs (ks_h60_4 L_true=32 h21+=1 & ks_h61_4 h11_minus>0 exchange open)"
+      "summary": "Kreuzer-Skarke favorable P2/dP1 orientifolds + PFVs (B1-PASS -> B2 Moritz trilayers KS_75_3_08 [L=40, 2 PFVs] & KS_59_3_02 [L=32, 70 PFVs] fail-closed; ks_h60_4 & ks_h61_4 open)"
     }
   },
   "model_family": "Gemini",
@@ -113,7 +129,7 @@
     "handoff": "matrix_handoff.json",
     "lean_file": "lean/InverseFilterMatrix.lean",
     "lean_min_mutations_killed": 10,
-    "lean_min_theorems": 28,
+    "lean_min_theorems": 30,
     "report": "report.md",
     "reproduce": "reproduce.py",
     "results": "results/survival_matrix.json",
@@ -171,8 +187,8 @@
       "arxiv": [
         "2002.11761"
       ],
-      "audit_provenance": "@calcite v4 86c0d34 (gate a7275d7, #479/#503/#705) + @basalt #587 + @swift-argon 7d556ac",
-      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um requiring attractive a_lo > 0, every supplied lambda endpoint > 0, matched abs_alpha+gaussian_window_2sigma, and complete harmonics; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and COMPATIBLE/OPEN are forbidden"
+      "audit_provenance": "@calcite v4/v4.1 86c0d34/6dd9851 (gate fac4c5fe, #479/#503/#705/#890/#916) + @basalt #587 + @argon #898 + @swift-argon 381bd8cc",
+      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um using exact Decimal comparisons, attractive a_lo > 0, every supplied lambda endpoint > 0, matched abs_alpha+gaussian_window_2sigma, and complete harmonics; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and COMPATIBLE/OPEN are forbidden"
     },
     "thermal_axiverse_and_modulus_dneff": {
       "arxiv": [

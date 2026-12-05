@@ -1,7 +1,8 @@
-"""Gate validation and reconciled multi-corridor adversarial tests (Wave 25 E-Matrix, AMD-02)."""
+"""Gate validation and reconciled multi-corridor adversarial tests (Wave 25 E-Matrix, AMD-03)."""
 
 from __future__ import annotations
 
+from decimal import Decimal
 import hashlib
 import math
 import pathlib
@@ -66,7 +67,9 @@ def test_design_gate_schema_amd01_and_classifier_sha() -> None:
     assert amd01["prior_unit1_freeze"]["commit"] == "a80d946eae693e4b02bef430866f7cdac7bf180f"
     amd02 = gate["amendment_history"]["AMD-02"]
     assert amd02["prior_amd01_freeze"]["freeze_commit"] == "0db012925f78d90505f0713755f0ad5646c0e1a9"
-    assert "742f38e" in gate["disjoint_scope_boundaries"]["e_schema_owned_by_swift_lumen"]
+    amd03 = gate["amendment_history"]["AMD-03"]
+    assert amd03["prior_amd02_freeze"]["freeze_commit"] == "7806f3d063a9397885e31ef57f8900d0c2837dff"
+    assert "c5d2a44" in gate["disjoint_scope_boundaries"]["e_schema_owned_by_swift_lumen"]
 
     clf_bytes = (TRACK_DIR / "classifier.py").read_bytes()
     actual_sha = hashlib.sha256(clf_bytes).hexdigest()
@@ -76,7 +79,7 @@ def test_design_gate_schema_amd01_and_classifier_sha() -> None:
 
 def test_decisions_tsv_and_repo_hygiene() -> None:
     lines = (TRACK_DIR / "decisions.tsv").read_text(encoding="utf-8").splitlines()
-    assert len(lines) >= 19
+    assert len(lines) >= 21
     assert lines[0].split("\t") == [
         "id",
         "decision",
@@ -343,6 +346,42 @@ def test_ecosmo_v2_two_tier_neutrino_rules_and_guards() -> None:
         clf.evaluate_ecosmo_v2_point("NO", True)
     with pytest.raises(ValueError, match="finite"):
         clf.evaluate_ecosmo_v2_point("NO", math.nan)
+
+
+def test_calcite_916_and_photon_889_exact_decimal_precision() -> None:
+    # #916: All 4 @calcite raw-JSON precision fixtures preserved end-to-end via Decimal JSON loader
+    p1 = '{"model": "single_yukawa", "alpha": [0.999999999999999999999, 0.999999999999999999999], "range_um": [50, 50]}'
+    p2 = '{"model": "single_yukawa", "alpha": [1, 1], "range_um": [50, 100.0000000000000000001]}'
+    p3 = '{"model": "single_yukawa", "alpha": [1, 1], "range_um": [38.60000000000000000001, 50]}'
+    p4 = '{"model": "single_yukawa", "alpha": [1, 1], "range_um": [40, 40]}'
+
+    assert clf.classify_short_range_gravity_json(p1)["status"] == "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW"
+    assert clf.classify_short_range_gravity_json(p2)["status"] == "UNRESOLVED"
+    assert clf.classify_short_range_gravity_json(p3)["status"] == "EXCLUDED"
+    assert clf.classify_short_range_gravity_json(p4)["status"] == "EXCLUDED"
+
+    # Explicit loads_strict_json_decimal + direct classify_short_range_gravity call parity
+    d1 = clf.loads_strict_json_decimal(p1)
+    assert isinstance(d1["alpha"][0], Decimal)
+    assert (
+        clf.classify_short_range_gravity(
+            d1["alpha"][0], d1["alpha"][1], d1["range_um"][0], d1["range_um"][1], True, clf.LEE_CONSTRUCTION_ID, True
+        )["status"]
+        == "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW"
+    )
+
+    # #916 strict parser checks on Decimal loader
+    with pytest.raises(ValueError, match="Duplicate JSON object key"):
+        clf.loads_strict_json_decimal('{"a": 1.0, "a": 2.0}')
+    with pytest.raises(ValueError, match="Non-RFC-8259"):
+        clf.loads_strict_json_decimal('{"a": NaN}')
+
+    # #889 item 3: Exact Decimal boundary checks on E-cosmo v2 and thermal corridors
+    assert clf.evaluate_ecosmo_v2_point("NO", Decimal("0.10100000000000000001"))["raw_ecosmo_v2_status"] == "UNRESOLVED_CONVENTION"
+    assert clf.evaluate_ecosmo_v2_point("NO", Decimal("0.10500000000000000001"))["raw_ecosmo_v2_status"] == "KILLED_OSC_95"
+    assert clf.evaluate_ecosmo_v2_point("IO", Decimal("0.13300000000000000001"))["raw_ecosmo_v2_status"] == "UNRESOLVED_CONVENTION"
+    assert clf.classify_thermal_dneff(Decimal("0.17000000000000000001"), None)["status"] == "EXCLUDED"
+    assert clf.classify_thermal_dneff(Decimal("0.05"), Decimal("0.16999999999999999999"))["status"] == "COMPATIBLE"
 
 
 def test_conjunctive_aggregator_amd01_guards() -> None:
