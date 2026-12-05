@@ -10,3 +10,4 @@ D08	Use f_a in [1e10,1e17] GeV with 141 log-spaced points	Finite diagnostic doma
 D09	Report r from standard vacuum tensor mapping only	Conditional conversion, not a claim that the model predicts tensor production
 D10	No stochastic sampling or graphics	The solver is a deterministic root-and-interval calculation; no plot is needed to expose its result
 D11	Check the local 1-minute load in-process and require load < 24 before work begins	The Spark SSH cancellation exposed that the saved local runner only recorded the load guard as not applicable; enforce the Mac launch guard inside the runner and record the sampled load
+D12	Supersede D11 with CPU-idle and free-memory headroom checks on macOS	Director steer #668 attributes high load averages to wait bursts; require CPU idle >= 15% and memory_pressure free >= 25%, record both readings, and verify active runs < 2 externally before an explicit local launch

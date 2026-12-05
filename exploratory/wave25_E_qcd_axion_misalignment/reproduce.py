@@ -6,8 +6,9 @@ import argparse
 import csv
 import json
 import math
-import os
+import re
 import resource
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -21,7 +22,8 @@ ROOT = Path(__file__).resolve().parent
 FROZEN_GATE_COMMIT = "87c2771"
 BASELINE_COMMIT = "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca"
 ESTIMATED_PEAK_RSS_BYTES = 64 * 1024 * 1024
-LOCAL_LOAD_LIMIT_EXCLUSIVE = 24.0
+LOCAL_CPU_IDLE_MIN_PCT = 15.0
+LOCAL_MEMORY_FREE_MIN_PCT = 25.0
 PI = math.pi
 
 
@@ -141,6 +143,38 @@ def check_fixed_configuration(gate: dict[str, Any]) -> dict[str, float]:
     return actual
 
 
+def _parse_local_headroom(top_output: str, memory_pressure_output: str) -> dict[str, float]:
+    cpu_match = re.search(
+        r"CPU usage:.*?,\s*[0-9]+(?:\.[0-9]+)?%\s*sys,\s*"
+        r"([0-9]+(?:\.[0-9]+)?)%\s*idle",
+        top_output,
+    )
+    memory_match = re.search(
+        r"System-wide memory free percentage:\s*([0-9]+(?:\.[0-9]+)?)%",
+        memory_pressure_output,
+    )
+    if cpu_match is None or memory_match is None:
+        raise RuntimeError("Local headroom guard: telemetry output is missing CPU idle or free memory")
+    cpu_idle_pct = float(cpu_match.group(1))
+    memory_free_pct = float(memory_match.group(1))
+    if not all(math.isfinite(value) and 0.0 <= value <= 100.0 for value in (cpu_idle_pct, memory_free_pct)):
+        raise RuntimeError("Local headroom guard: telemetry percentages must be finite and in [0, 100]")
+    return {"cpu_idle_pct": cpu_idle_pct, "memory_free_pct": memory_free_pct}
+
+
+def _read_local_headroom() -> dict[str, float]:
+    try:
+        top_result = subprocess.run(
+            ["top", "-l", "1", "-n", "0"], check=True, capture_output=True, text=True
+        )
+        memory_result = subprocess.run(
+            ["memory_pressure"], check=True, capture_output=True, text=True
+        )
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise RuntimeError("Local headroom guard: telemetry command failed") from error
+    return _parse_local_headroom(top_result.stdout, memory_result.stdout)
+
+
 def check_environment_guards() -> dict[str, Any]:
     if sys.platform.startswith("linux"):
         load_1m = float(Path("/proc/loadavg").read_text(encoding="ascii").split()[0])
@@ -169,22 +203,24 @@ def check_environment_guards() -> dict[str, Any]:
             "estimated_peak_rss_bytes": ESTIMATED_PEAK_RSS_BYTES,
             "memory_guard_minimum_bytes": minimum_bytes,
         }
-    try:
-        load_1m = float(os.getloadavg()[0])
-    except (AttributeError, IndexError, OSError, TypeError, ValueError) as error:
-        raise RuntimeError("Local load guard: unable to read the 1-minute load average") from error
-    if not math.isfinite(load_1m):
-        raise RuntimeError("Local load guard: 1-minute load average is not finite")
-    if load_1m >= LOCAL_LOAD_LIMIT_EXCLUSIVE:
+    headroom = _read_local_headroom()
+    cpu_idle_pct = headroom["cpu_idle_pct"]
+    memory_free_pct = headroom["memory_free_pct"]
+    if cpu_idle_pct < LOCAL_CPU_IDLE_MIN_PCT:
         raise RuntimeError(
-            "Local load guard: 1-minute load "
-            f"{load_1m:.3f} must be below {LOCAL_LOAD_LIMIT_EXCLUSIVE:g}"
+            f"Local CPU guard: idle {cpu_idle_pct:.3f}% is below {LOCAL_CPU_IDLE_MIN_PCT:g}%"
+        )
+    if memory_free_pct < LOCAL_MEMORY_FREE_MIN_PCT:
+        raise RuntimeError(
+            f"Local memory guard: free {memory_free_pct:.3f}% is below {LOCAL_MEMORY_FREE_MIN_PCT:g}%"
         )
     return {
         "backend": "local",
         "threads": 1,
-        "load_1m_before": load_1m,
-        "load_guard_limit_exclusive": LOCAL_LOAD_LIMIT_EXCLUSIVE,
+        "cpu_idle_pct_before": cpu_idle_pct,
+        "cpu_idle_min_pct": LOCAL_CPU_IDLE_MIN_PCT,
+        "memory_free_pct_before": memory_free_pct,
+        "memory_free_min_pct": LOCAL_MEMORY_FREE_MIN_PCT,
         "estimated_peak_rss_bytes": ESTIMATED_PEAK_RSS_BYTES,
     }
 
@@ -432,7 +468,15 @@ def run_tracked() -> dict[str, Any]:
         "max_response_fd_relative_error": summary["max_response_fd_relative_error"],
         "peak_rss_bytes": handoff["run_metadata"]["peak_rss_bytes"],
     }
-    for name in ("load_1m_before", "mem_available_before_bytes", "memory_guard_minimum_bytes"):
+    for name in (
+        "load_1m_before",
+        "mem_available_before_bytes",
+        "memory_guard_minimum_bytes",
+        "cpu_idle_pct_before",
+        "cpu_idle_min_pct",
+        "memory_free_pct_before",
+        "memory_free_min_pct",
+    ):
         if name in handoff["run_metadata"]:
             metrics[name] = handoff["run_metadata"][name]
     for name, value in metrics.items():

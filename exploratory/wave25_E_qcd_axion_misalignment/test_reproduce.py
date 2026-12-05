@@ -27,33 +27,78 @@ from verdict import classify_point
 ROOT = Path(__file__).parent
 
 
-def _mock_local_platform(monkeypatch, load_reader):
+def _mock_local_platform(monkeypatch, cpu_idle_pct, memory_free_pct):
     monkeypatch.setattr(reproduce, "sys", types.SimpleNamespace(platform="darwin"))
-    monkeypatch.setattr(reproduce, "os", types.SimpleNamespace(getloadavg=load_reader))
+    monkeypatch.setattr(
+        reproduce,
+        "_read_local_headroom",
+        lambda: {"cpu_idle_pct": cpu_idle_pct, "memory_free_pct": memory_free_pct},
+    )
 
 
-def test_local_load_guard_accepts_and_records_load_below_limit(monkeypatch):
-    _mock_local_platform(monkeypatch, lambda: (23.999, 20.0, 18.0))
+def test_local_telemetry_parser_reads_cpu_idle_and_free_memory():
+    result = reproduce._parse_local_headroom(
+        "CPU usage: 47.87% user, 24.48% sys, 27.63% idle",
+        "System-wide memory free percentage: 66%",
+    )
+    assert result == {"cpu_idle_pct": 27.63, "memory_free_pct": 66.0}
+
+
+def test_local_headroom_reader_calls_the_required_macos_telemetry(monkeypatch):
+    calls = []
+    outputs = {
+        ("top", "-l", "1", "-n", "0"): "CPU usage: 50% user, 20% sys, 30% idle",
+        ("memory_pressure",): "System-wide memory free percentage: 40%",
+    }
+
+    def fake_run(command, *, check, capture_output, text):
+        calls.append(tuple(command))
+        assert check is True
+        assert capture_output is True
+        assert text is True
+        return types.SimpleNamespace(stdout=outputs[tuple(command)])
+
+    monkeypatch.setattr(reproduce.subprocess, "run", fake_run)
+    assert reproduce._read_local_headroom() == {"cpu_idle_pct": 30.0, "memory_free_pct": 40.0}
+    assert calls == [("top", "-l", "1", "-n", "0"), ("memory_pressure",)]
+
+
+def test_local_headroom_guard_accepts_and_records_inclusive_thresholds(monkeypatch):
+    _mock_local_platform(monkeypatch, 15.0, 25.0)
     result = check_environment_guards()
     assert result["backend"] == "local"
-    assert result["load_1m_before"] == 23.999
-    assert result["load_guard_limit_exclusive"] == 24.0
+    assert result["cpu_idle_pct_before"] == 15.0
+    assert result["cpu_idle_min_pct"] == 15.0
+    assert result["memory_free_pct_before"] == 25.0
+    assert result["memory_free_min_pct"] == 25.0
 
 
-@pytest.mark.parametrize("load_1m", [24.0, 24.001, math.inf, math.nan])
-def test_local_load_guard_rejects_limit_contacts_and_nonfinite_values(monkeypatch, load_1m):
-    _mock_local_platform(monkeypatch, lambda: (load_1m, 20.0, 18.0))
-    with pytest.raises(RuntimeError, match="Local load guard"):
+@pytest.mark.parametrize(
+    ("cpu_idle_pct", "memory_free_pct", "message"),
+    [
+        (14.999, 66.0, "Local CPU guard"),
+        (27.63, 24.999, "Local memory guard"),
+    ],
+)
+def test_local_headroom_guard_rejects_values_below_threshold(
+    monkeypatch, cpu_idle_pct, memory_free_pct, message
+):
+    _mock_local_platform(monkeypatch, cpu_idle_pct, memory_free_pct)
+    with pytest.raises(RuntimeError, match=message):
         check_environment_guards()
 
 
-def test_local_load_guard_fails_closed_when_load_average_is_unavailable(monkeypatch):
-    def unavailable():
-        raise OSError("fixture: load average unavailable")
-
-    _mock_local_platform(monkeypatch, unavailable)
-    with pytest.raises(RuntimeError, match="unable to read the 1-minute load average"):
-        check_environment_guards()
+@pytest.mark.parametrize(
+    ("top_output", "memory_output"),
+    [
+        ("CPU usage: 50% user, 20% sys, n/a idle", "System-wide memory free percentage: 66%"),
+        ("CPU usage: 50% user, 20% sys, nan% idle", "System-wide memory free percentage: 66%"),
+        ("CPU usage: 50% user, 20% sys, 30% idle", "System-wide memory free percentage: 101%"),
+    ],
+)
+def test_local_headroom_parser_fails_closed_on_bad_telemetry(top_output, memory_output):
+    with pytest.raises(RuntimeError, match="Local headroom guard"):
+        reproduce._parse_local_headroom(top_output, memory_output)
 
 
 def test_abundance_solutions_reproduce_frozen_dark_matter_target():
