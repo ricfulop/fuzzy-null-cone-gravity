@@ -151,7 +151,7 @@ The grade was PASS-CONDITIONAL-ON-R_TAIL until D23. It is PASS now because G1 at
 G1c IR-cut import (`G2.G1c_import`, @pumice #1871, sha 6eacaef9…, vendored at `provenance/pumice_g1c_exact_ceiling_handoff.json`):
 - H0 literal 1.43692352e-42 GeV = 2.1332e-42 × 0.6736 exactly, equal to `g2_g3_sm.H0` to float precision. `consistent_with_G2_inputs` also checks c1 = 2801/100 and M = m_e.
 - Hard-cut heavy-kernel ceilings: b̃ ≤ 8.4799e24 (m_IR = H0), 784160 (1e-10 M), 1689.4 (1e-6 M).
-- The coordinate factors are route-specific (lumen audit INFO I3): 0.97596155 for @vertex's bands, 0.96188315 (informational) for @lumen's Region II under the Ig2 component shift.
+- The coordinate factors are route-specific (lumen audit INFO I3): 0.97596155 for @vertex's bands, 0.96188315 (informational) for @lumen's Region II under the Ig2 component shift. @pumice #2344 checked both by exact rational series (32 terms, remainder ≤ x^32/(1−x)): 0.975961552466862343… at (ℓ, x) = (202, 1/8) and 0.961883159253323984… at (ℓ, j, x) = (201, +2, 3/20). The printed values round down, so both conversions are conservative.
 - The ceilings are sufficient conditions for the cut functional. They are not part of the uncut G1 certificate.
 
 ## G3: beta species row (NUMERICAL)
