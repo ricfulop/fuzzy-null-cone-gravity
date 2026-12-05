@@ -89,3 +89,55 @@ def test_engine_point_precision_dps30_vs_dps80():
         return E.amplitude_ext(B.externals(I.SPECIES, hels, a, t, P.refs(a, t)))
     lo, hi = point(30), point(80)
     assert abs(lo - hi) / abs(hi) < mp.mpf("1e-22")
+
+
+BETA1_RECORDS_SHA256 = {  # D97: engine runs (dps, seed) -> sha256
+    (30, 11): "2ba80f6de6ce053a5cfaf46f473bed5ea3b0ad0bfac72dc0d1b1035c63a60b94",
+    (60, 11): "7f5f7cae8a5936c11aecd5e89faa9a402c320aff9a81d4b076237cffc62701a0",
+    (60, 17): "bffb890f1ace9b9009fe7f067baa5bc2f9e22499f29bb02ea840c9ce791abc33",
+    (60, 23): "c0d4960b1afcacd561b26cc5933763784a37d2c53c47884992f856ea3b6623ae"}
+
+
+def _regrade_beta1(d):
+    """Regrade a stored record from its printed fields with the signed D84 rule (every row c = +1, beta^0 and beta^2
+    residues below tol relative to the beta-linear residue), via the producer's own rows_pass."""
+    mp.mp.dps = max(40, int(d["dps"]))
+    cs = [mp.mpc(mp.mpf(r["c_real"]), mp.mpf(r["c_imag"])) for r in d["rows"]]
+    worst = max((max(mp.mpf(r["beta0_residue_rel"]), mp.mpf(r["beta2_residue_rel"])) for r in d["rows"]),
+                default=mp.mpf(0))  # an empty record fails closed through rows_pass (empty cs)
+    return P.rows_pass(cs, worst, mp.mpf(10) ** -20)
+
+
+def test_beta1_engine_records():
+    """D97: stored engine runs give signed c = +1 on all four D89 rows (the D91 prediction, fixed before the run), with
+    the rows in ROWS order; a sign flip, a 1e-19 offset, a beta^2 leak or a dropped row must fail the regrade."""
+    import hashlib
+    import strict_json
+    for (dps, seed), sha in BETA1_RECORDS_SHA256.items():
+        name = P.parse_args([str(dps), "1e-5", str(seed)])[1]
+        with open(os.path.join(HERE, "results", name), "rb") as f:
+            raw = f.read()
+        assert hashlib.sha256(raw).hexdigest() == sha
+        d = strict_json.loads(raw.decode("utf-8"))
+        assert d["dps"] == dps and d["seed"] == seed and d["pass_1e-20"] is True
+        def keys(rows):
+            return [(r["name"], tuple(r["config_all_out"]), r["channel"], r["branch"]) for r in rows]
+        assert keys(d["rows"]) == [(n, h, c, b) for n, h, c, b in P.ROWS]
+        assert keys(d["rows"][::-1]) != keys(d["rows"])  # reversed rows fail the order check (@swift-boron #6359)
+        assert _regrade_beta1(d) is True
+        flip = [dict(r) for r in d["rows"]]
+        flip[2]["c_real"] = "-" + flip[2]["c_real"]
+        assert _regrade_beta1(dict(d, rows=flip)) is False
+        off = [dict(r) for r in d["rows"]]
+        off[0]["c_real"] = "1.0000000000000000001"
+        assert _regrade_beta1(dict(d, rows=off)) is False
+        leak = [dict(r) for r in d["rows"]]
+        leak[1]["beta2_residue_rel"] = "1e-19"
+        assert _regrade_beta1(dict(d, rows=leak)) is False
+        assert _regrade_beta1(dict(d, rows=[])) is False
+        imag = [dict(r) for r in d["rows"]]
+        imag[3]["c_imag"] = "1e-19"  # @swift-boron #6359
+        assert _regrade_beta1(dict(d, rows=imag)) is False
+        b0 = [dict(r) for r in d["rows"]]
+        b0[2]["beta0_residue_rel"] = "1e-19"
+        assert _regrade_beta1(dict(d, rows=b0)) is False
