@@ -3,18 +3,20 @@
 The gates are design_gate_v2_8.json and design_gate_v2_9.json at 445f7f7e. The replay is reproduce's
 _replay_ecosmo_v2_parity at 9e75dfed, loaded through this lane's probe module, so the probe pinned to 2b51d60f is not
 changed. The file pins the gate bytes, the 116/116 count, v2.8/v2.9 output equality, the seven gate sections the replay
-reads, and the radicand lemma for the three T33 edges. One strict xfail records the gap that the replay reads no v2.9
-boundary entry. Read-only; no runs, no spend.
+reads, the radicand lemma for the three T33 edges, and the 41-place neighbours of those edges. One strict xfail records
+the gap that the replay reads no v2.9 boundary entry. Read-only; no runs, no spend.
 """
 
 from __future__ import annotations
 
 import ast
+import decimal
 import hashlib
 import importlib.util
 import subprocess
 import sys
 import types
+from decimal import ROUND_FLOOR, Decimal
 from fractions import Fraction
 from math import isqrt
 from pathlib import Path
@@ -39,6 +41,28 @@ REPLAY_SECTIONS = {
     "box_fixtures", "interval_fixtures", "subregion_probes",
 }
 T33_IDS = ["S_min(IO, 0.0225)", "S_max(NO, 0.022)", "S_max(IO, 0.0225)"]
+# Each T33 edge's 41-place neighbours (floor, and floor + 1e-41), with the verdict the ship's evaluator gives below and
+# above the edge.
+T33_NEIGHBOURS = {
+    "S_min(IO, 0.0225)": (
+        "0.12995900992914688563471527454828623050804",
+        "0.12995900992914688563471527454828623050805",
+        "FAIL_OSC",
+        "SURVIVES_OSC_LCDM",
+    ),
+    "S_max(NO, 0.022)": (
+        "0.10109455007006113415229860384593750575124",
+        "0.10109455007006113415229860384593750575125",
+        "UNRESOLVED_CONVENTION",
+        "FAIL_OSC",
+    ),
+    "S_max(IO, 0.0225)": (
+        "0.13238268015977133671650829569276814529922",
+        "0.13238268015977133671650829569276814529923",
+        "SURVIVES_OSC_LCDM",
+        "FAIL_OSC",
+    ),
+}
 
 
 def git_show(commit: str, path: str) -> bytes:
@@ -52,6 +76,17 @@ def gate_bytes(name: str) -> bytes:
 def is_rational_square(q: Fraction) -> bool:
     n, d = q.numerator, q.denominator
     return isqrt(n) ** 2 == n and isqrt(d) ** 2 == d
+
+
+def sign_root_sum_minus(p: Fraction, q: Fraction, t: Fraction) -> int:
+    """Exact sign of sqrt(p) + sqrt(q) - t, for rationals p, q >= 0 and t."""
+    if t < 0:
+        return 1
+    r = t * t - p - q
+    if r < 0:
+        return 1
+    lhs, rhs = 4 * p * q, r * r
+    return (lhs > rhs) - (lhs < rhs)
 
 
 def replay_reads(commit: str = SHIP) -> tuple[set, int]:
@@ -96,11 +131,12 @@ def test_gate_bytes_match_the_pinned_hashes():
         assert hashlib.sha256(gate_bytes(name)).hexdigest() == digest, name
 
 
-def test_v28_gate_is_the_same_blob_at_2e34d2bf():
-    blob = subprocess.check_output(
-        ["git", "-C", str(LANE), "rev-parse", f"2e34d2bf:{GATE_DIR}/{V28_GATE}"], text=True
-    ).strip()
-    assert blob == V28_BLOB_AT_2E34D2BF
+def test_v28_gate_blob_id_is_the_same_at_2e34d2bf_and_445f7f7e():
+    for commit in ("2e34d2bf", GATE_COMMIT):
+        blob = subprocess.check_output(
+            ["git", "-C", str(LANE), "rev-parse", f"{commit}:{GATE_DIR}/{V28_GATE}"], text=True
+        ).strip()
+        assert blob == V28_BLOB_AT_2E34D2BF, commit
 
 
 def test_v29_gate_replays_to_116_of_116_at_the_ship(replays):
@@ -140,6 +176,29 @@ def test_v29_t33_edges_are_irrational_by_the_radicand_lemma(gates):
         offsets = sorted(r - lightest * lightest for r in roots)
         splittings = sorted(Fraction(text.split("=")[-1].strip()) for text in entry["splittings"].values())
         assert offsets == splittings, entry["id"]
+
+
+def test_v29_t33_neighbours_at_41_places_take_the_gate_stated_sides(ship, gates):
+    clf, _ = ship
+    by_id = {e["id"]: e for e in gates[V29_GATE]["boundary_references"]}
+    ulp = Decimal("1E-41")
+    for edge_id, (lo_text, hi_text, below, above) in T33_NEIGHBOURS.items():
+        entry = by_id[edge_id]
+        ml = Decimal(entry["lightest_eV"])
+        p, q = (Fraction(text) for text in entry["radicands_with_x2"])
+        with decimal.localcontext() as ctx:
+            ctx.prec = 90
+            edge = ml + (Decimal(p.numerator) / Decimal(p.denominator)).sqrt()
+            edge += (Decimal(q.numerator) / Decimal(q.denominator)).sqrt()
+            lo = edge.quantize(ulp, rounding=ROUND_FLOOR)
+            hi = lo + ulp
+        assert (str(lo), str(hi)) == (lo_text, hi_text), edge_id
+        assert sign_root_sum_minus(p, q, Fraction(lo) - Fraction(ml)) > 0, edge_id
+        assert sign_root_sum_minus(p, q, Fraction(hi) - Fraction(ml)) < 0, edge_id
+        below_out = clf.evaluate_ecosmo_v2_point(entry["ordering"], lo, lightest_eV=ml)
+        above_out = clf.evaluate_ecosmo_v2_point(entry["ordering"], hi, lightest_eV=ml)
+        assert below_out["raw_ecosmo_v2_status"] == below, edge_id
+        assert above_out["raw_ecosmo_v2_status"] == above, edge_id
 
 
 @pytest.mark.xfail(
