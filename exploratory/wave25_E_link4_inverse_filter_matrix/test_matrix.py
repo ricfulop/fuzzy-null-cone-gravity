@@ -1,4 +1,4 @@
-"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-02)."""
+"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-03)."""
 
 from __future__ import annotations
 
@@ -74,6 +74,8 @@ def validate_handoff(
     l3_rows = matrix_doc["link3_model_class_matrix"]
     bhsr_p = matrix_doc["bhsr_7887dd4_parity"]
     ecosmo_p = matrix_doc["ecosmo_v2_parity"]
+    dec_p = matrix_doc["decimal_precision_replay"]
+    trilayer_p = matrix_doc["b2_moritz_trilayer_cascade"]
     grav = matrix_doc["gravity_conformance_replay"]
     stress = matrix_doc["stress_benchmark_10k"]
     f01 = matrix_doc["xe_axion_iso_f01_replay"]
@@ -88,6 +90,10 @@ def validate_handoff(
         "bhsr_7887dd4_fixtures_total": bhsr_p["fixtures_total"],
         "bhsr_684_counterexamples_passed": bhsr_p["counterexamples_684_passed"],
         "bhsr_684_counterexamples_total": bhsr_p["counterexamples_684_total"],
+        "b2_trilayer_marks_evaluated": trilayer_p["marks_evaluated"],
+        "b2_trilayer_pfvs_tracked": trilayer_p["trilayer_pfvs_tracked"],
+        "decimal_precision_passed": dec_p["passed"],
+        "decimal_precision_total": dec_p["total"],
         "ecosmo_v2_derived_passed": ecosmo_p["derived_passed"],
         "ecosmo_v2_derived_total": ecosmo_p["derived_total"],
         "ecosmo_v2_flags_passed": ecosmo_p["flags_passed"],
@@ -149,17 +155,27 @@ def test_lean_certificate_clean_and_mutations_killed() -> None:
     assert lean_doc["has_native_decide"] is False
     assert lean_doc["pure_init_only"] is True
     assert lean_doc["allowed_axioms_only"] is True
-    assert lean_doc["theorem_count"] == 28
+    assert lean_doc["theorem_count"] == 30
     assert lean_doc["mutations_total"] == 10
     assert lean_doc["mutations_killed"] == 10
 
 
 def test_matrix_results_fixtures_parity_and_stress() -> None:
     m = clf.load_strict_json(str(TRACK_DIR / "results" / "survival_matrix.json"))
-    assert len(m["ingested_artifacts"]) == 12
+    assert len(m["ingested_artifacts"]) == 14
     assert "wave25-E-cosmo-numass-2026-12-04/handoff.json" not in {
         v["path"] for v in m["ingested_artifacts"].values()
     }
+
+    dec_p = m["decimal_precision_replay"]
+    assert dec_p["total"] == 9 and dec_p["passed"] == 9
+
+    b2_tri = m["b2_moritz_trilayer_cascade"]
+    assert b2_tri["marks_evaluated"] == 9
+    assert b2_tri["certified_trilayer_marks"] == 2
+    assert b2_tri["trilayer_pfvs_tracked"] == 72
+    assert b2_tri["all_fail_closed"] is True
+    assert b2_tri["zero_gate5_credits"] is True
 
     bhsr_p = m["bhsr_7887dd4_parity"]
     assert bhsr_p["pinned_parameters_exact_match"] is True

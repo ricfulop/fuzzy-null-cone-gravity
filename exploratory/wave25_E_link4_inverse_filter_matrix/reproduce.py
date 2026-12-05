@@ -25,8 +25,8 @@ if str(TRACK_DIR) not in sys.path:
 import classifier as clf  # noqa: E402
 import lean_check  # noqa: E402
 
-EXPECTED_GATE_SHA256 = "ba63ff1e68b0851481106afe163f5c2ab2131b68de8f880286559549fdaad096"
-EXPECTED_CLASSIFIER_SHA256 = "e7221398a87fe396d459804125f3abb50b49eb123f6a20d2f895d80441361521"
+EXPECTED_GATE_SHA256 = "cefc5e95697c171393a84705b809181e226c4698c52902475f99cdcf1fb6c6f3"
+EXPECTED_CLASSIFIER_SHA256 = "c40e954aa320b9d4234e446411d5979b8127105580c5cf54ea6c764703e2fd55"
 
 OUT_MATRIX = TRACK_DIR / "results" / "survival_matrix.json"
 OUT_LEAN = TRACK_DIR / "results" / "lean_status.json"
@@ -34,6 +34,7 @@ OUT_HANDOFF = TRACK_DIR / "matrix_handoff.json"
 
 INGESTED_REL_PATHS: dict[str, str] = {
     "B2_handoff": "wave25-B2-ks-pfv-chirality-2026-12-04/b2_handoff.json",
+    "B2_b1_trilayer_evaluated": "wave25-B2-ks-pfv-chirality-2026-12-04/b1_handoff_evaluated.json",
     "C1_p5_chirality": "wave25-C1-z2-bisection-2026-12-04/p5_chirality_results.json",
     "C2b_link4_handoff": "wave25-C2b-nondiagonal-fibered-iib-2026-12-04/link4_handoff.json",
     "C3_handoff": "wave25-C3-z3-z4-multisection-2026-12-04/handoff.json",
@@ -41,6 +42,7 @@ INGESTED_REL_PATHS: dict[str, str] = {
     "gravity_12_fixtures": "wave25-E-short-range-gravity-box-fixtures-2026-12-04.json",
     "gravity_v4_design_gate": "wave25-E-short-range-gravity-v4-2026-12-04/design_gate.json",
     "gravity_v4_handoff": "wave25-E-short-range-gravity-v4-2026-12-04/handoff.json",
+    "gravity_v4p1_handoff": "wave25-E-short-range-gravity-v4.1-2026-12-04/handoff.json",
     "E_axiverse_fa_design_gate": "wave25-E-axiverse-fa-superradiance-2026-12-04/design_gate.json",
     "E_axiverse_fa_handoff": "wave25-E-axiverse-fa-superradiance-2026-12-04/handoff.json",
     "E_cosmo_v2_design_gate": "wave25-E-cosmo-numass-2026-12-04/design_gate_v2.json",
@@ -204,6 +206,7 @@ def _compute_corridors_50d() -> dict[str, Any]:
 
 def _evaluate_link3_classes(ingested: dict[str, Any]) -> list[dict[str, Any]]:
     b2 = ingested["B2_handoff"]["data"]
+    b2_eval = ingested["B2_b1_trilayer_evaluated"]["data"]
     c1 = ingested["C1_p5_chirality"]["data"]
     c2b = ingested["C2b_link4_handoff"]["data"]
     c3 = ingested["C3_handoff"]["data"]
@@ -211,7 +214,7 @@ def _evaluate_link3_classes(ingested: dict[str, Any]) -> list[dict[str, Any]]:
 
     classes_out: list[dict[str, Any]] = []
 
-    # 1. KS Route b (B1/B2/B5)
+    # 1. KS Route b (B1/B2/B5 + B1-PASS -> B2 Moritz trilayers)
     b2_corr = {
         "proton_dim6_p_epio": clf.classify_proton_dim6(None, None),
         "proton_dim5_p_Knu": clf.classify_proton_dim5(None, None),
@@ -224,13 +227,22 @@ def _evaluate_link3_classes(ingested: dict[str, Any]) -> list[dict[str, Any]]:
         ),
     }
     b2_agg = clf.aggregate_candidate(b2_corr)
+    trilayer_pfvs = sum(
+        int(row["certified_pfv_count"])
+        for row in b2_eval["results"]
+        if row.get("lcs_pfv_scope") == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
+    )
     classes_out.append(
         {
             "class_id": "Route_b_KS_B1_B2_B5",
-            "link3_status": f"{b2['overall_verdict']} ({b2['total_certified_pfv_count']} PFVs; B5 L_true=32 h21+=1 & h11->0 exchange open)",
+            "link3_status": (
+                f"{b2['overall_verdict']} ({b2['total_certified_pfv_count']} B2 PFVs + "
+                f"{b2_eval['certified_h3_minus_lcs_trilayer_with_pfv_count']} certified Moritz trilayers "
+                f"[{trilayer_pfvs} PFVs]; B5 L_true=32 h21+=1 & h11->0 open)"
+            ),
             "physical_corridors": b2_corr,
             "aggregate": b2_agg,
-            "active_day0_blocking_corridors": ["axiverse_fa_and_superradiance (BHSR once tau_a stabilized)", "thermal_axiverse_and_modulus_dneff (once reheating fixed)"],
+            "active_day0_blocking_corridors": ["axiverse_fa_and_superradiance (BHSR once tau_a stabilized)", "thermal_axiverse_and_modulus_dneff (once reheating fixed)", "short_range_gravity_2d_box (unmatched)"],
             "conditional_diagnostics": [],
         }
     )
@@ -562,6 +574,138 @@ def _replay_gravity_fixtures(
     }
 
 
+def _replay_decimal_precision_fixtures() -> dict[str, Any]:
+    """Replay @calcite #916 (4 raw-JSON Decimal fixtures) + #889 E-cosmo v2 & thermal Decimal probes."""
+    calcite_raw_cases = [
+        (
+            "calcite_916_alpha_below_one_disjoint",
+            '{"model": "single_yukawa", "alpha": [0.999999999999999999999, 0.999999999999999999999], "range_um": [50, 50]}',
+            "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        ),
+        (
+            "calcite_916_lambda_above_100_straddle",
+            '{"model": "single_yukawa", "alpha": [1, 1], "range_um": [50, 100.0000000000000000001]}',
+            "UNRESOLVED",
+        ),
+        (
+            "calcite_916_lambda_above_38p6_excluded",
+            '{"model": "single_yukawa", "alpha": [1, 1], "range_um": [38.60000000000000000001, 50]}',
+            "EXCLUDED",
+        ),
+        (
+            "calcite_916_control_interior_excluded",
+            '{"model": "single_yukawa", "alpha": [1, 1], "range_um": [40, 40]}',
+            "EXCLUDED",
+        ),
+    ]
+    cases: list[dict[str, Any]] = []
+    passed = 0
+    for cid, raw_json, expected_slot in calcite_raw_cases:
+        out = clf.classify_short_range_gravity_json(raw_json)
+        ok = out["status"] == expected_slot
+        if ok:
+            passed += 1
+        cases.append({"id": cid, "expected": expected_slot, "actual": out["status"], "match": ok})
+
+    other_decimal_cases = [
+        (
+            "photon_889_no_above_0p101_unresolved_conv",
+            clf.evaluate_ecosmo_v2_point("NO", decimal.Decimal("0.10100000000000000001"))["raw_ecosmo_v2_status"],
+            "UNRESOLVED_CONVENTION",
+        ),
+        (
+            "photon_889_no_above_0p105_killed",
+            clf.evaluate_ecosmo_v2_point("NO", decimal.Decimal("0.10500000000000000001"))["raw_ecosmo_v2_status"],
+            "KILLED_OSC_95",
+        ),
+        (
+            "photon_889_io_above_0p133_unresolved_conv",
+            clf.evaluate_ecosmo_v2_point("IO", decimal.Decimal("0.13300000000000000001"))["raw_ecosmo_v2_status"],
+            "UNRESOLVED_CONVENTION",
+        ),
+        (
+            "thermal_decimal_above_0p17_excluded",
+            clf.classify_thermal_dneff(decimal.Decimal("0.17000000000000000001"), None)["status"],
+            "EXCLUDED",
+        ),
+        (
+            "thermal_decimal_below_0p17_compatible",
+            clf.classify_thermal_dneff(decimal.Decimal("0.05"), decimal.Decimal("0.16999999999999999999"))["status"],
+            "COMPATIBLE",
+        ),
+    ]
+    for cid, actual, expected in other_decimal_cases:
+        ok = actual == expected
+        if ok:
+            passed += 1
+        cases.append({"id": cid, "expected": expected, "actual": actual, "match": ok})
+
+    return {
+        "total": len(cases),
+        "passed": passed,
+        "cases": cases,
+    }
+
+
+def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
+    """Fail-closed intake of B1-PASS -> B2 Moritz trilayers (b1_handoff_evaluated.json 86dc3863)."""
+    marks_out: list[dict[str, Any]] = []
+    trilayer_pfvs_tracked = 0
+    all_fail_closed = True
+    for row in b2_eval["results"]:
+        corr = {
+            "proton_dim6_p_epio": clf.classify_proton_dim6(None, None),
+            "proton_dim5_p_Knu": clf.classify_proton_dim5(None, None),
+            "primordial_r_and_axion_cdi": clf.classify_tensor_and_axion_cdi(None, None, None),
+            "axiverse_fa_and_superradiance": clf.classify_axiverse_bhsr(None, None, None, None, False),
+            "thermal_axiverse_and_modulus_dneff": clf.classify_thermal_dneff(None, None),
+            "cosmological_neutrino_mass_sum": clf.classify_neutrino_sum(None, None, None),
+            "short_range_gravity_2d_box": clf.classify_short_range_gravity(
+                None,
+                None,
+                None,
+                None,
+                False,
+                row["short_range_gravity_intake"]["model"],
+                False,
+            ),
+        }
+        agg = clf.aggregate_candidate(corr)
+        if (
+            agg["aggregate_status"] != "UNRESOLVED_OR_OPEN"
+            or agg["gate_5_open"] is not True
+            or corr["short_range_gravity_2d_box"]["status"] != "TEMPLATE_CHECK_REQUIRED"
+        ):
+            all_fail_closed = False
+        is_trilayer = row.get("lcs_pfv_scope") == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
+        if is_trilayer:
+            trilayer_pfvs_tracked += int(row["certified_pfv_count"])
+        marks_out.append(
+            {
+                "polytope_id": row["polytope_id"],
+                "b2_vertex_hash_id": row["b2_vertex_hash_id"],
+                "lcs_pfv_scope": row["lcs_pfv_scope"],
+                "L_budget": row["L_budget"],
+                "certified_pfv_count": int(row["certified_pfv_count"]),
+                "min_Q_PFV": row["min_Q_PFV"],
+                "gravity_slot": corr["short_range_gravity_2d_box"]["status"],
+                "aggregate_status": agg["aggregate_status"],
+                "gate_5_open": agg["gate_5_open"],
+            }
+        )
+
+    return {
+        "marks_evaluated": len(marks_out),
+        "certified_trilayer_marks": sum(
+            1 for r in marks_out if r["lcs_pfv_scope"] == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
+        ),
+        "trilayer_pfvs_tracked": trilayer_pfvs_tracked,
+        "all_fail_closed": all_fail_closed,
+        "zero_gate5_credits": all(r["gate_5_open"] is True for r in marks_out),
+        "marks": marks_out,
+    }
+
+
 def _replay_ecosmo_v2_parity(ecosmo_gate: dict[str, Any]) -> dict[str, Any]:
     # 1. Exact threshold parity against design_gate_v2.json (3061aed)
     gate_thr = ecosmo_gate["thresholds"]
@@ -813,6 +957,8 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     bhsr_bands = _compute_bhsr_kill_bands(bhsr_union["m_min_eV"], bhsr_union["m_max_eV"])
     bhsr_parity = _replay_bhsr_7887dd4_parity(ingested["E_axiverse_fa_design_gate"]["data"])
     ecosmo_v2_parity = _replay_ecosmo_v2_parity(ingested["E_cosmo_v2_design_gate"]["data"])
+    decimal_replay = _replay_decimal_precision_fixtures()
+    b2_trilayer_cascade = _evaluate_b2_moritz_trilayers(ingested["B2_b1_trilayer_evaluated"]["data"])
     corridors_50d = _compute_corridors_50d()
     link3_matrix = _evaluate_link3_classes(ingested)
     gravity_replay = _replay_gravity_fixtures(
@@ -820,6 +966,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         ingested["gravity_v4_design_gate"]["data"],
         ingested["gravity_v4_handoff"]["data"],
     )
+    gravity_replay["v4p1_gaussian_window_coverage_percent"] = ingested["gravity_v4p1_handoff"]["data"]["single_yukawa"]["gaussian_window_coverage_percent"]
     stress_10k = _stress_benchmark_10k()
 
     # Cross-check against X-E-AxionIso audited counterexample (69f07a4)
@@ -856,6 +1003,8 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         },
         "bhsr_7887dd4_parity": bhsr_parity,
         "ecosmo_v2_parity": ecosmo_v2_parity,
+        "decimal_precision_replay": decimal_replay,
+        "b2_moritz_trilayer_cascade": b2_trilayer_cascade,
         "gravity_conformance_replay": gravity_replay,
         "stress_benchmark_10k": stress_10k,
         "lean_summary": {
@@ -897,6 +1046,10 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "bhsr_7887dd4_fixtures_total": bhsr_parity["fixtures_total"],
             "bhsr_684_counterexamples_passed": bhsr_parity["counterexamples_684_passed"],
             "bhsr_684_counterexamples_total": bhsr_parity["counterexamples_684_total"],
+            "b2_trilayer_marks_evaluated": b2_trilayer_cascade["marks_evaluated"],
+            "b2_trilayer_pfvs_tracked": b2_trilayer_cascade["trilayer_pfvs_tracked"],
+            "decimal_precision_passed": decimal_replay["passed"],
+            "decimal_precision_total": decimal_replay["total"],
             "ecosmo_v2_derived_passed": ecosmo_v2_parity["derived_passed"],
             "ecosmo_v2_derived_total": ecosmo_v2_parity["derived_total"],
             "ecosmo_v2_flags_passed": ecosmo_v2_parity["flags_passed"],

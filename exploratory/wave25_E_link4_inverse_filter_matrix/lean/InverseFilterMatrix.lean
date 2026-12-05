@@ -385,6 +385,17 @@ theorem ecosmo_v2_de_above_floor_never_excluded (ord : NuOrdering) (s : Nat)
     have h2 : ¬ (s < 98922327) := by omega
     simp [classifyNuV2, h1, h2]
 
+-- (29) Calcite #916 exact-Decimal alpha = 0.999999999999999999999 * 10^21 strictly < 1 * 10^21.
+theorem decimal_precision_alpha_below_one_disjoint :
+    (999999999999999999999 : Nat) < 1000000000000000000000 := by
+  omega
+
+-- (30) Calcite #916 exact-Decimal lambda edges scaled by 10^21: 38.60000000000000000001 > 38.6 and 100.0000000000000000001 > 100.
+theorem decimal_precision_lambda_38p6_and_100_exact :
+    (38600000000000000000001 : Nat) > 38600000000000000000000 ∧
+    (100000000000000000000001 : Nat) > 100000000000000000000000 := by
+  omega
+
 #print axioms aggregate_excluded_dominates
 #print axioms aggregate_append_excluded
 #print axioms aggregate_survives_iff_all_compatible
@@ -413,3 +424,5 @@ theorem ecosmo_v2_de_above_floor_never_excluded (ord : NuOrdering) (s : Nat)
 #print axioms ecosmo_v2_io_two_tier_order
 #print axioms ecosmo_v2_buffer_and_marginal_unresolved
 #print axioms ecosmo_v2_de_above_floor_never_excluded
+#print axioms decimal_precision_alpha_below_one_disjoint
+#print axioms decimal_precision_lambda_38p6_and_100_exact
