@@ -463,48 +463,69 @@ def _verify_homogeneous_exact_cone(
     """Pure-Fraction verification of all 730 Farkas duals & 5 exact primal witnesses (zero linprog)."""
     duals = payload["duals_730"]
     primals = payload["primal_witnesses_5"]
-    assert len(duals) == 730 and len(primals) == 5
+    if len(duals) != 730 or len(primals) != 5:
+        raise ValueError("Expected 730 duals and 5 primal witnesses")
     seen_cases: set[tuple[int, int, int]] = set()
     best_by_a: dict[int, Fraction] = {a: Fraction(0) for a in (78, 79, 80, 81, 82)}
     for a_star, ray_b, sgn, mu_s, nz_pos in duals:
-        assert a_star in best_by_a and sgn in (1, -1)
-        assert (a_star, ray_b, sgn) not in seen_cases
+        if type(a_star) is not int or a_star not in best_by_a:
+            raise ValueError(f"Invalid dual denominator ray: {a_star!r}")
+        if type(ray_b) is not int or ray_b not in div74:
+            raise ValueError(f"Invalid dual numerator ray: {ray_b!r}")
+        if type(sgn) is not int or sgn not in (1, -1):
+            raise ValueError(f"Dual sgn must be native int in (-1, 1), got {sgn!r}")
+        if (a_star, ray_b, sgn) in seen_cases:
+            raise ValueError(f"Duplicate dual case: {(a_star, ray_b, sgn)}")
         seen_cases.add((a_star, ray_b, sgn))
         ia = div74.index(a_star)
         ib = div74.index(ray_b)
-        assert ib < 73
+        if not (0 <= ib < 73):
+            raise ValueError(f"Dual numerator ray index must be bulk (<73), got {ib}")
         Nb = Fraction(1 if ib < 58 else 6)
         mu = Fraction(mu_s)
         acc = [Fraction(0)] * 74
         for ri, val_s in nz_pos:
             v = Fraction(val_s)
-            assert v > 0
+            if v <= 0:
+                raise ValueError(f"Dual multiplier must be > 0, got {v}")
             row = W_frac[ri]
             for j in range(74):
                 if row[j]:
                     acc[j] += v * row[j]
         for j in range(74):
             exp = (mu if j == ia else Fraction(0)) - (sgn * Nb if j == ib else Fraction(0))
-            assert acc[j] == exp
+            if acc[j] != exp:
+                raise ValueError(f"Dual linear identity mismatch at col {j}")
         if mu > best_by_a[a_star]:
             best_by_a[a_star] = mu
-    assert len(seen_cases) == 730
+    if len(seen_cases) != 730:
+        raise ValueError(f"Expected 730 unique dual cases, got {len(seen_cases)}")
 
     worst_all = Fraction(0)
     per_a_exact: dict[str, str] = {}
     per_a_float: dict[str, float] = {}
     for a_star in (78, 79, 80, 81, 82):
         pw = primals[str(a_star)]
+        ray_b = pw["ray"]
+        sgn = pw["sgn"]
+        if type(ray_b) is not int or ray_b not in div74:
+            raise ValueError(f"Primal numerator ray must be native int in div74, got {ray_b!r}")
+        if type(sgn) is not int or sgn not in (1, -1):
+            raise ValueError(f"Primal sgn must be native int in (-1, 1), got {sgn!r}")
         ia = div74.index(a_star)
-        ib = div74.index(int(pw["ray"]))
+        ib = div74.index(ray_b)
+        if not (0 <= ib < 73):
+            raise ValueError(f"Primal numerator ray index must be bulk (<73), got {ib}")
         Nb = Fraction(1 if ib < 58 else 6)
-        sgn = int(pw["sgn"])
         t_vec = [Fraction(x) for x in pw["t_74"]]
-        assert len(t_vec) == 74 and t_vec[ia] == Fraction(1)
+        if len(t_vec) != 74 or t_vec[ia] != Fraction(1):
+            raise ValueError(f"Primal t_vec invalid normalization at a*={a_star}")
         for row in W_frac:
-            assert sum((row[j] * t_vec[j] for j in range(74) if row[j]), Fraction(0)) >= 0
+            if sum((row[j] * t_vec[j] for j in range(74) if row[j]), Fraction(0)) < 0:
+                raise ValueError(f"Primal t_vec violates wall inequality at a*={a_star}")
         attained = sgn * Nb * t_vec[ib]
-        assert attained == best_by_a[a_star] == Fraction(pw["val"])
+        if attained != best_by_a[a_star] or attained != Fraction(pw["val"]):
+            raise ValueError(f"Primal attained {attained} != dual bound {best_by_a[a_star]} / val {pw['val']}")
         per_a_exact[str(a_star)] = str(attained)
         per_a_float[str(a_star)] = round(float(attained), 6)
         if attained > worst_all:

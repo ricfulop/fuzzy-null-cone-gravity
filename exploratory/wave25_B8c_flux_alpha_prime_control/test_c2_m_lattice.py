@@ -19,6 +19,7 @@ from task_c2_m_lattice_obstructions import (
     _facet_normals,
     _load_pinned_scratch,
     _Ring,
+    _verify_homogeneous_exact_cone,
 )
 from verdict import loads_strict_json
 
@@ -135,13 +136,15 @@ def test_c2_m_lattice_and_16_farkas_duals_exact() -> None:
         for a_star in (78, 79, 80, 81, 82):
             assert best_a[a_star] == Fraction(exp_per_a[str(a_star)])
             pw = blk["primal_witnesses_5"][str(a_star)]
-            ia, ib = div74.index(a_star), div74.index(int(pw["ray"]))
+            assert type(pw["ray"]) is int and type(pw["sgn"]) is int and pw["sgn"] in (-1, 1)
+            ia, ib = div74.index(a_star), div74.index(pw["ray"])
+            assert 0 <= ib < 73
             Nb = Fraction(1 if ib < 58 else 6)
             t_vec = [Fraction(x) for x in pw["t_74"]]
             assert t_vec[ia] == Fraction(1)
             for row in W_full:
                 assert sum((row[j] * t_vec[j] for j in range(74) if row[j]), Fraction(0)) >= 0
-            assert int(pw["sgn"]) * Nb * t_vec[ib] == Fraction(exp_per_a[str(a_star)])
+            assert pw["sgn"] * Nb * t_vec[ib] == Fraction(exp_per_a[str(a_star)])
         assert r["max_t_ratio_homogeneous"][key]["worst_N_b_abs_tb_over_t_astar_exact"] == exp_worst
 
     # Verify all 11/11 B1b marks & cross-check B8a K2a if present in scratch
@@ -167,3 +170,61 @@ def test_c2_m_lattice_and_16_farkas_duals_exact() -> None:
             assert mine["kklt_6_1_spread_exact"] == theirs["exact_min_kklt_spread"]
             if mine["triangulation_independent_obstructed"]:
                 assert mine["m_star"] == theirs["exact_dual_certificate"]["m"]
+
+
+def test_c2_primal_verifier_rejects_non_unit_sgn_and_nonbulk_ray() -> None:
+    """Live regression for @krypton #4567 & @swift-cobalt #4649: refuse sgn!=+-1 & ib>=73."""
+    import copy
+
+    gate = loads_strict_json((LANE_DIR / "design_gate.json").read_text(encoding="utf-8"))
+    pins = gate["upstream_immutable_pins"]
+    b2c = _load_pinned_scratch(pins["B2_case1_crosswalk_json"]["scratch_relpath"], pins["B2_case1_crosswalk_json"]["sha256"])
+    b1bh = _load_pinned_scratch(B1B_HANDOFF_REL, B1B_HANDOFF_SHA256)
+    inv = b2c["ks_74_4_04_canonical_primal_lattice_and_T_action"]
+    pts = [tuple(int(c) for c in p) for p in inv["primal_points_N"]]
+    active = [int(i) for i in inv["active_primal_ray_indices"]]
+    cand04 = next(c for c in b1bh["candidates"] if c["polytope_id"] == "KS_74_4_04")
+    normals = _facet_normals([tuple(int(c) for c in v) for v in cand04["primal_vertices"]])
+    tight = {i: frozenset(u for u, n in enumerate(normals) if _dot(n, pts[i]) == -1) for i in active}
+    cones, walls = _build_r11_frst_certified(pts, normals, active, tight)
+    ring = _Ring(pts, cones)
+    o7_all = sorted(i for i in active if tuple(c & 1 for c in pts[i]) == (1, 1, 1, 1))
+    so8s = sorted(k for k in o7_all if k not in {11, 99})
+    e3s = sorted(k for k in active if k not in set(o7_all) | {2, 5, 32})
+    div74 = e3s + so8s + [11]
+    wall_list = sorted(walls)
+    W_cx_74 = [
+        [ring.A(x, *w) for x in div74]
+        for w in wall_list
+        if sum((ring.A(rho, *w) for rho in set(w) | ring.link[frozenset(w)]), Fraction(0)) > 0
+    ]
+    c2s = sorted({tuple(sorted((c[i], c[j]))) for c in cones for i in range(4) for j in range(i + 1, 4)})
+    W_eff_74 = [
+        [ring.kappa(a, b, x) for x in div74]
+        for a, b in c2s
+        if any(ring.kappa(a, b, k) != 0 for k in ((set(ring.neighbours(a)) | {a}) & (set(ring.neighbours(b)) | {b})))
+    ]
+    W_ce_74 = W_cx_74 + W_eff_74
+    hom_cy = loads_strict_json((LANE_DIR / "results" / "c2_homogeneous_exact_duals.json").read_text(encoding="utf-8"))["homogeneous_CY"]
+
+    # Construct @krypton #4567's exact mixed feasible CY point for a*=80:
+    # 117/118 * (5/3 * t_81) + 1/118 * t_80 gives t^80 = 1, 6*t^31 = 39!
+    i80 = div74.index(80)
+    t80 = [Fraction(x) for x in hom_cy["primal_witnesses_5"]["80"]["t_74"]]
+    t81 = [Fraction(x) for x in hom_cy["primal_witnesses_5"]["81"]["t_74"]]
+    scale81 = Fraction(1) / t81[i80]  # 5/3
+    t_mix = [Fraction(117, 118) * (scale81 * t81[j]) + Fraction(1, 118) * t80[j] for j in range(74)]
+    assert t_mix[i80] == Fraction(1) and 6 * t_mix[div74.index(31)] == Fraction(39)
+
+    for bad_sgn in (2, True, 1):
+        mut = copy.deepcopy(hom_cy)
+        mut["primal_witnesses_5"]["80"]["sgn"] = bad_sgn
+        mut["primal_witnesses_5"]["80"]["t_74"] = [str(x) for x in t_mix]
+        with pytest.raises(ValueError):
+            _verify_homogeneous_exact_cone(W_ce_74, div74, mut)
+
+    # Also verify non-bulk S ray (ray 11, ib=73) is strictly rejected on primal side
+    mut_s = copy.deepcopy(hom_cy)
+    mut_s["primal_witnesses_5"]["80"]["ray"] = 11
+    with pytest.raises(ValueError):
+        _verify_homogeneous_exact_cone(W_ce_74, div74, mut_s)
