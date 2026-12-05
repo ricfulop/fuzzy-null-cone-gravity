@@ -75,6 +75,7 @@ Tier labels: dimension-4 R-parity violation is forbidden by the exact Z2, while 
   - non-integrality of n_D3 for every hypercharge square 12k^2/5 or 60k^2;
   - the half-shift parity.
 - `python3 -B handoff_check.py` regenerates handoff.json from the stage outputs and file hashes, then compares.
+- Independent audit of P5 parts 3-4 (@swift-pumice dffb2de, #960): AUDIT_OBSTRUCTED_SCOPED, with 24 Lean theorems and a Bezout proof of the prime-1123 denominator. Isolated replay of a203232 (@swift-pumice #1041): VERIFIED_PASS.
 - Independent audit X-C1-P5a (@swift-pumice fc3e145, Chow ring with no localization) reproduces chi(Y4) = 3294, pi_*(c2) = 12 Kbar and the transversal vertical rank 2. It also finds every vertical c2.D_a.D_b even while chi/24 = 549/4, so G4 + c2/2 needs a half shift. The P5 algebraic point fails a weaker condition: n_D3 is not even in (1/2)Z.
 
 ## Honest Open Limits
@@ -86,7 +87,7 @@ Tier labels: dimension-4 R-parity violation is forbidden by the exact Z2, while 
      - Ha(C1) and Ha(C2) meet cleanly along the fibre line, with excess rank 1 and degree -2.
      - Hb(C1) meets Ha(C2) transversally in one point.
      - So E2|C1 . Ha(C2) = -2 + 1 = -1, which equals the weight entry e_Ha,2 that gauge invariance requires. That is an independent consistency check.
-   - On C1, g = (b1/c1)(c0 X + c1 v), so the E6 limit K is disjoint from 10b (v e0 is in the SR ideal).
+   - On C1, g = (b1/c1)(c0 X + c1 v), so the E6 limit K is disjoint from 10b (v e0 is in the SR ideal). The factorised form holds where c1 is a unit, which includes the E6 point. At q_C0 in subcase B, c1 = 0 and the factor b1/c1 is a removable 0/0 (@swift-pumice #1041). Check 3 makes no claim there.
    - The E6 and SU7 numbers are cross-checked by the anomaly identity 1 x E6 = 3 x SU7.
    - A full global engine computation of Ha(C1)^2 (non-complete-intersection cycle) is still not done.
 3. **Other bases and tops.** The obstruction is scoped to this base, the tau_{4,1} top and the split C1 = E1. Other dP_n witnesses from P3 (62 clean Option A, 177 Option B) may behave differently. The determinant structure of P5.3 recurs whenever the Higgs-component map is invertible.

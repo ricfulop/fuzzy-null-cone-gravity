@@ -69,7 +69,10 @@ def expected():
         "audits": {"X-C1 P1-P3": "CONFIRMED_WITH_CORRECTIONS (@pyrite cb517c5)",
                    "X-C1 P4/P4b": "VERIFIED_WITH_CORRECTIONS (@swift-pumice a3259b0)",
                    "X-C1 P5a": "VERIFIED_PASS (@swift-pumice fc3e145)",
-                   "X-C1 P5 parts 3-4": "requested (@swift-pumice)"},
+                   "X-C1 P5 parts 3-4": "AUDIT_OBSTRUCTED_SCOPED (@swift-pumice dffb2de, #960)",
+                   "X-C1 a203232 local-chart replay": "VERIFIED_PASS (@swift-pumice #1041; c1 = 0 at q_C0 in "
+                                                      "subcase B is a removable 0/0, Check 3 is stated where c1 "
+                                                      "is a unit)"},
         "link4_slots": {"gate5": "OPEN", "predictions": [], "reason": "no stabilized vacuum; P5 obstructed"},
         "compute": {"backend": "local CPU", "remote_spend_usd": 0, "gpu_runs": 0},
         "artifacts_sha256": {f: sha(f) for f in HASHED},
