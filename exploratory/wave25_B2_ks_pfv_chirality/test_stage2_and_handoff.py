@@ -1065,3 +1065,241 @@ def test_case1_crosswalk_and_primal_rays_replay() -> None:
     # Verify star barycenter identities v1+v2+v3 == 3*vS for both R11 and R13
     for s_idx, star in [(11, [2, 5, 32]), (13, [2, 7, 36])]:
         assert tuple(sum(pts[a][k] for a in star) for k in range(4)) == tuple(3 * pts[s_idx][k] for k in range(4))
+
+
+def _replay_castelnuovo_surface_from_raw_gram(surf: dict[str, Any], max_steps: int) -> None:
+    """Independently replay every blow-down step from orig_sub_gram and orig_sub_K."""
+    assert surf["braun_h"] == [1, 0, 0]
+    assert surf["rational_certified"] is True
+    assert surf["torsion_free_H2_certified"] is True
+    chain = surf["blowdown_chain"]
+    n_steps = len(chain)
+    assert n_steps == surf["blowdown_steps"] <= max_steps
+    nw = surf["nef_witness"]
+    sub_rays = surf["sub_rays"]
+    assert sub_rays == [st["ray"] for st in chain] + [nw["ray"]]
+
+    m = len(sub_rays)
+    G_orig = surf["orig_sub_gram"]
+    K_orig = surf["orig_sub_K"]
+    assert len(G_orig) == m and all(len(row) == m for row in G_orig)
+    assert len(K_orig) == m
+    for i in range(m):
+        for j in range(m):
+            assert type(G_orig[i][j]) is int
+            assert G_orig[i][j] == G_orig[j][i]
+        assert type(K_orig[i]) is int
+
+    G_cur = [list(row) for row in G_orig]
+    K_cur = list(K_orig)
+    k2_acc = surf["D3"]
+    assert G_orig[-1][-1] == nw["orig_C2"]
+    assert K_orig[-1] == nw["orig_KC"]
+
+    for step_idx, st in enumerate(chain):
+        assert G_orig[step_idx][step_idx] == st["orig_C2"]
+        assert K_orig[step_idx] == st["orig_KC"]
+        assert st["orig_C2"] + st["orig_KC"] == -2
+        assert G_cur[step_idx][step_idx] == -1 == st["pre_C2"]
+        assert K_cur[step_idx] == -1 == st["pre_KC"]
+        assert (
+            (st["dual_face_dim"] == 1 and st["dual_face_lat_len_or_2area"] == 1)
+            or st["dual_face_dim"] == 2
+        )
+        assert G_cur[-1][step_idx] == st["incidence_with_nef_witness"]
+        for j in range(step_idx + 1, m):
+            assert G_cur[j][step_idx] >= 0
+            if j < n_steps:
+                # Smoothness preservation for every subsequent contracted curve
+                assert G_cur[j][step_idx] in (0, 1)
+        edot = [G_cur[j][step_idx] for j in range(m)]
+        for j in range(step_idx + 1, m):
+            K_cur[j] -= edot[j]
+            for k in range(step_idx + 1, m):
+                G_cur[j][k] += edot[j] * edot[k]
+        k2_acc += 1
+
+    assert G_cur[-1][-1] == nw["post_C2"] >= 0
+    assert K_cur[-1] == nw["post_KC"] < 0
+    assert nw["post_2K_dot_Cw"] == 2 * nw["post_KC"] < 0
+    assert k2_acc == nw["post_K2"]
+    assert (
+        (nw["dual_face_dim"] == 1 and nw["dual_face_lat_len_or_2area"] == 1)
+        or nw["dual_face_dim"] == 2
+    )
+
+
+def test_case1_full_h2_fw_and_torsion_witnesses_d26() -> None:
+    """Verify pinned D26 full-H^2 Freed-Witten, Castelnuovo zero-torsion, index-2, and B1c KS_106 witnesses."""
+    import hashlib
+    from reproduce import _strict_json_loads
+
+    wit_path = ROOT / "case1_full_h2_fw_and_torsion_witnesses.json"
+    raw_text = wit_path.read_text(encoding="utf-8")
+    data = _strict_json_loads(raw_text)
+    json.dumps(data, allow_nan=False)
+
+    assert data["schema_version"] == "wave25_b2_case1_full_h2_fw_and_torsion_witnesses_v1"
+    assert data["decision_id"] == "D26"
+    assert data["dual_face_definition"] == (
+        "M_side_dual_face_Theta_circ_in_Delta_circ_cap_M_with_dot_m_v_eq_minus_1"
+    )
+    assert (
+        data["source_case1_marks_sha256"]
+        == "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb"
+    )
+    assert (
+        data["source_b1c_results_sha256"]
+        == "42d51a597122bffcd9f4e98df1a272b3668a267601427c50b2bc5cb40d3a4661"
+    )
+
+    summ = data["summary"]
+    assert summ["case1_marks_count"] == 11
+    assert summ["total_rigid_e3_certified_rational_torsion_free"] == 610
+    assert summ["total_rigid_o7_certified_rational_torsion_free"] == 165
+    assert summ["total_rigid_surfaces_certified_rational_torsion_free"] == 775
+    assert summ["max_castelnuovo_blowdown_steps"] == 5
+    assert summ["b1c_ks106_marks_count"] == 2
+    assert summ["b1c_ks106_rigid_e3_certified_rational_torsion_free"] == 164
+    assert summ["b1c_ks106_rigid_o7_certified_rational_torsion_free"] == 46
+    assert summ["b1c_ks106_total_surfaces_certified_rational_torsion_free"] == 210
+    assert summ["b1c_ks106_max_castelnuovo_blowdown_steps"] == 2
+    assert summ["b1c_ks106_unproved_count"] == 0
+    assert summ["det1_marks_count"] == 7
+    assert summ["det1_total_nonzero_f2_shifts_checked"] == 9
+    assert summ["det1_nonzero_shifts_obstructed_on_nonrigid_o7"] == 9
+
+    # 1. Independently replay all 775 B1b Castelnuovo blow-downs from raw orig_sub_gram & orig_sub_K
+    by_mark = {m["mark_id"]: m for m in data["castelnuovo_zero_torsion_by_mark"]}
+    assert len(by_mark) == 11
+    total_checked = 0
+    for m in by_mark.values():
+        assert m["nonzero_dual_t_parities"] == [1]
+        assert m["certified_rational_count"] == len(m["surfaces"])
+        assert m["certified_rational_count"] == m["rigid_e3_count"] + m["rigid_o7_count"]
+        for surf in m["surfaces"]:
+            _replay_castelnuovo_surface_from_raw_gram(surf, max_steps=5)
+            total_checked += 1
+    assert total_checked == 775
+
+    # Explicit R11 & R13 E_82 check matching @nickel #3477/#3549 & @swift-cobalt #3581
+    for e82_mark in ("KS_74_4_04_CASE1_R11_782c8242", "KS_74_4_04_CASE1_R13_7fc44ead"):
+        e82 = next(s for s in by_mark[e82_mark]["surfaces"] if s["ray"] == 82)
+        assert [st["ray"] for st in e82["blowdown_chain"]] == [65, 69, 73, 77, 95]
+        assert [st["incidence_with_nef_witness"] for st in e82["blowdown_chain"]] == [
+            0,
+            0,
+            0,
+            0,
+            1,
+        ]
+        assert e82["D3"] == -4
+        assert e82["nef_witness"]["ray"] == 99
+        assert (e82["nef_witness"]["orig_C2"], e82["nef_witness"]["orig_KC"]) == (0, 0)
+        assert (
+            e82["nef_witness"]["post_C2"],
+            e82["nef_witness"]["post_KC"],
+            e82["nef_witness"]["post_K2"],
+        ) == (1, -1, 1)
+
+    # 2. Verify all 7 (74,4) det=1 non-rigid O7 FW obstructions + E_82 Wu mod 2 == 1
+    o7_by_mark = {x["mark_id"]: x for x in data["det1_nonrigid_o7_fw_obstructions"]}
+    assert len(o7_by_mark) == 7
+    for rec in o7_by_mark.values():
+        assert rec["all_nonzero_shifts_obstructed_on_nonrigid_o7"] is True
+        for sh in rec["nonzero_shifts"]:
+            assert sh["o7_in_imZ_G"] is False
+            assert sh["o7_full_H2_divisible"] is False
+
+    r69 = o7_by_mark["KS_74_4_28_CASE1_R69_53b6e8b0"]
+    assert r69["base_delta0_fluxless_so8_zero_flux_e3_count"] == 54
+    assert r69["base_delta0_fluxless_so8_neutral_rank"] == 69
+    assert len(r69["nonzero_shifts"]) == 1
+    assert r69["nonzero_shifts"][0]["o7_obstruction_type"] == "REDUCED_K3_KODAIRA_I10_FIBER"
+    assert set(r69["nonzero_shifts"][0]["o7_obstruction_details"]["kodaira_cycle_order"]) == {
+        80, 81, 83, 85, 88, 89, 90, 91, 94, 95
+    }
+
+    for mid in ("KS_74_4_05_CASE1_R18_d1fe1527", "KS_74_4_05_CASE1_R20_0025d17b"):
+        r05 = o7_by_mark[mid]
+        assert r05["base_delta0_fluxless_so8_zero_flux_e3_count"] == 54
+        assert r05["base_delta0_fluxless_so8_neutral_rank"] == 69
+        e80_base = next(x for x in r05["base_delta0_e3_deficit_audit"] if x["ray"] == 80)
+        assert e80_base["in_imZ_G"] is False and e80_base["wu_mod2"] == 1
+        assert len(r05["nonzero_shifts"]) == 1
+        assert r05["nonzero_shifts"][0]["o7_obstruction_type"] == "REDUCED_K3_KODAIRA_I4_FIBER"
+        e80_sh = next(x for x in r05["nonzero_shifts"][0]["e3_deficit_audit"] if x["ray"] == 80)
+        assert e80_sh["in_imZ_G"] is True and e80_sh["wu_mod2"] == 0
+
+    for mid in ("KS_74_4_04_CASE1_R11_782c8242", "KS_74_4_04_CASE1_R13_7fc44ead"):
+        r04 = o7_by_mark[mid]
+        assert r04["base_delta0_fluxless_so8_zero_flux_e3_count"] == 55
+        assert r04["base_delta0_fluxless_so8_neutral_rank"] == 70
+        assert len(r04["nonzero_shifts"]) == 3
+        e82_base = next(x for x in r04["base_delta0_e3_deficit_audit"] if x["ray"] == 82)
+        assert e82_base["in_imZ_G"] is True and e82_base["wu_mod2"] == 0
+        for sh in r04["nonzero_shifts"]:
+            assert sh["o7_obstruction_type"] == "REDUCED_NEGDEF_CHAIN_WITH_NEF_ELLIPTIC_C82"
+            assert all(m > 0 for m in sh["o7_obstruction_details"]["sylvester_minors_neg_Gbar"])
+            c82_face = sh["o7_obstruction_details"]["nef_elliptic_dual_face"]
+            assert c82_face["n_pts"] == 5 and [-2, -1, 0, 0] in c82_face["points"]
+            e82_sh = next(x for x in sh["e3_deficit_audit"] if x["ray"] == 82)
+            assert e82_sh["in_imZ_G"] is False and e82_sh["wu_mod2"] == 1
+
+    # 3. Verify KS_59_3_02 & KS_75_3_08 Delta=0 full-H^2 controls + 3-matrix SNF
+    idx2_by_mark = {x["mark_id"]: x for x in data["index2_delta0_full_H2_controls"]}
+    assert len(idx2_by_mark) == 4
+    for mid in ("KS_59_3_02_CASE1_R7_c6d57df3", "KS_59_3_02_CASE1_R27_71d95d44"):
+        c = idx2_by_mark[mid]
+        assert c["nonrigid_o7_rays"] == []
+        assert c["rigid_o7_count"] == 13 and c["rigid_e3_count"] == 45
+        assert c["unimodular_rigid_e3_count"] == 45
+        assert c["delta0_full_H2_zero_flux_e3_count"] == 45
+        assert c["delta0_full_H2_neutral_rank"] == 58
+        assert c["mirror_dual_vertices_snf"] == [1, 1, 1, 2]
+        assert c["complementary_plus_S_snf"] == [1, 1, 1, 2]
+        assert c["complementary_snf"] == [1, 1, 1, 6]
+        assert c["forced_companion_volumes_tau_so8_6_e3_1_s_0"] == ["3", "3", "3", "120"]
+
+    for mid in ("KS_75_3_08_CASE1_R11_7ca1d8c1", "KS_75_3_08_CASE1_R13_28674cd5"):
+        c = idx2_by_mark[mid]
+        assert c["nonrigid_o7_rays"] == []
+        assert c["rigid_o7_count"] == 17 and c["rigid_e3_count"] == 57
+        assert c["unimodular_rigid_e3_count"] == 57
+        assert c["delta0_full_H2_zero_flux_e3_count"] == 57
+        assert c["delta0_full_H2_neutral_rank"] == 74
+
+    # 4. Independently replay all 210 B1c KS_106_4_17 R19/R30 Castelnuovo surfaces from raw orig_sub_gram & orig_sub_K
+    b1c_by_mark = {x["mark_id"]: x for x in data["b1c_ks106_castelnuovo_zero_torsion"]}
+    assert set(b1c_by_mark.keys()) == {
+        "KS_106_4_17_CASE1_P2_R19_ef94b3dd",
+        "KS_106_4_17_CASE1_P2_R30_5e244fb2",
+    }
+    b1c_checked = 0
+    for m in b1c_by_mark.values():
+        assert m["nonzero_dual_t_parities"] == [1]
+        assert m["nonrigid_o7_rays"] == [140]
+        assert m["rigid_e3_count"] == 82 and m["rigid_o7_count"] == 23
+        assert m["unimodular_rigid_e3_count"] == 82
+        assert m["delta0_full_H2_zero_flux_e3_count"] == 82
+        assert m["delta0_full_H2_neutral_rank"] == 105 == m["delta0_full_rank_target"]
+        assert m["unproved_surfaces"] == []
+        assert m["certified_rational_count"] == len(m["surfaces"]) == 105
+        for surf in m["surfaces"]:
+            _replay_castelnuovo_surface_from_raw_gram(surf, max_steps=2)
+            b1c_checked += 1
+    assert b1c_checked == 210
+
+    # 5. Verify prior B2 pinned artifacts remain byte-identical
+    assert (
+        hashlib.sha256((ROOT / "design_gate.json").read_bytes()).hexdigest()
+        == "0762d0ec6172bf85bcf06faa8c0743e7263ac498914d2aee364a8631b0a984a7"
+    )
+    assert (
+        hashlib.sha256((ROOT / "case1_p2_handoff_evaluated.json").read_bytes()).hexdigest()
+        == "c25d95e505cd5dd50cd0eb8312858c2ff502a00f715b9a9877b557295e249a56"
+    )
+    assert (
+        hashlib.sha256((ROOT / "case1_crosswalk_and_primal_rays.json").read_bytes()).hexdigest()
+        == "a479941ad7f5efcc267900f8fc81d557e5a684c8bd566faa7c979349c7fa67ba"
+    )
