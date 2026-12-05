@@ -177,6 +177,14 @@ Method: `src/contact_basis.py`, all in exact Gaussian-rational arithmetic. Entry
   - The (∓∓±±) sectors are the flip 3↔−3, with 1 coefficient.
   - The elastic entries (−1→−1 and 3→3) map to sectors (−1 +1 −2 +2) and (−1 +1 +2 −2), which have no dimension-8 local structure. So the elastic sum rules get no subtraction constant from R²F² at this order, and @basalt's polynomial-modulus β² elastic terms are exchange terms, not contacts: after the helicity prefactor is stripped they are the photon pole 4β²/s_ab (D32).
 
+- **Global rank certificate (D59; closes @swift-basalt #1662/#1784).** The sampled ranks above are lower bounds only. `src/contact_basis_cert.py` makes them exact:
+  - **Slice.** It evaluates every Bose-symmetrized monomial symbolically on a Lorentz × little-group slice: λ = (1,0), (0,1), (1,x), (1,y); λ̃₁ = (1,0), λ̃₂ = (0,z); λ̃₃ and λ̃₄ fixed by momentum conservation.
+  - **Why the slice suffices.** Within a sector all functions share one Lorentz and little-group character, and generic kinematics lies on an orbit through the slice. So a combination vanishing on the slice vanishes identically. The rank on the slice is therefore the global rank.
+  - **Exact rank.** After multiplying by (x−y)¹² every function is a polynomial in x, y, z (checked). The rank is the exact rank of the coefficient matrix over Q, with no sampling.
+  - **Result.** The sector ranks are exactly 2/2/1/1, total 6, and the other 12 sectors are exactly 0. The unsymmetrized all-minus control is 3, and @basalt's β² structure lies in the span.
+  - **Operator span.** Every operator amplitude is a Lorentz-invariant spinor polynomial with the sector's weights. By the first fundamental theorem for SL(2)×SL(2) and the spinor count, it is a combination of the sector's monomials, so the operator rank is at most 6. The sampled operator rank 6 is a valid lower bound, since it comes from a nonzero minor. So the operator span equals the basis, which has dimension 6.
+  - **Reproduce.** Entry point `python3 a3b/g0c_cert.py` (seconds), output `results/a3b_g0c_cert.json`, tests `tests/test_g0c_cert.py`. The tests include a momentum-conservation mutation, the Bose control, a planted independent function and a non-polynomial flag.
+
 ## Unit A3b-G1: stripped functions, exact low-energy sides and kernels: PASS (structure; decisions D29–D41)
 
 Engine labels: 1 γ in, 2 h in, 3 γ out, 4 h out. The graviton pole sits in t = (p₁−p₃)². The frozen G1 text's "fixed u" (HMRV labels) is the engine's fixed t (D31). Units: κ²/4 = 1. Everything below is tree level.
