@@ -123,3 +123,47 @@ def test_s14_cli():
                                                    "a3b_g0b_beta_photon_pole_s14_dps60_seed17.json")
     with pytest.raises(SystemExit):
         P.parse_args(["60", "1e-4", "17", "x"])
+
+
+S14_RECORDS_SHA256 = {  # D96: elastic s14 control, engine runs (dps, seed) -> sha256
+    (30, 11): "98b6bdeddd53e427ddfeb64dda54c7f0e90b1ae074d849f8f9206e086388b7ca",
+    (60, 11): "500093309f169705e5d1a96d76f251725890ba468e4adc646a83b739af9b932e",
+    (60, 17): "8f66ad7a78ab031a876d78403accb8481234979263adb264132976618728136f",
+    (60, 23): "fcd9d9456845100ce5147bf1d809e5b506e2d517a7422dde9cbfa4f02199c15c"}
+
+
+def _s14_record_name(dps, seed):
+    return P.parse_args([str(dps), "1e-5", str(seed)])[1]
+
+
+def _regrade_s14(d):
+    """Regrade a stored s14 record from its printed fields with the live grade(): the beta-linear and beta^2 cuts are
+    stored only as moduli, so they enter as their absolute values (zero iff the cut vanished). beta0_ratio_real is
+    formatted with mp.nstr(.., 25) and stored as "1.0", which carries no residue, so the stored |ratio - 1| is
+    bounded too (@swift-boron #5706, #5740); only the sha256 pin ties that field to the real part."""
+    mp.mp.dps = max(30, int(d["dps"]))
+    r0 = mp.mpc(mp.mpf(d["beta0_ratio_real"]), mp.mpf(d["beta0_ratio_imag"]))
+    dev = mp.mpf(d["beta0_ratio_minus_1_abs"])
+    return bool(0 <= dev < mp.mpf(10) ** -20) and P.grade(
+        r0, mp.mpf(d["beta_plus1_shift_rel"]), mp.mpf(d["beta_minus1_shift_rel"]),
+        mp.mpf(d["beta_linear_cut_abs"]), mp.mpf(d["beta2_cut_abs"]))["pass_1e-20"]
+
+
+def test_s14_engine_records():
+    """D96: the stored engine runs pass the frozen 1e-20 rule with ratio +1 (signed), no beta residue on s14, and zero
+    beta-linear and beta^2 kit cuts; each is regraded from its printed fields, and a sign or shift mutant fails."""
+    import hashlib
+    import strict_json
+    for (dps, seed), sha in S14_RECORDS_SHA256.items():
+        with open(os.path.join(HERE, "results", _s14_record_name(dps, seed)), "rb") as f:
+            raw = f.read()
+        assert hashlib.sha256(raw).hexdigest() == sha
+        d = strict_json.loads(raw.decode("utf-8"))
+        assert d["dps"] == dps and d["seed"] == seed and d["config_all_out"] == [-1, -2, 1, 2] and d["shift"] == "[3,1>"
+        assert d["beta_linear_cut_abs"] == "0.0" and d["beta2_cut_abs"] == "0.0" and d["pass_1e-20"] is True
+        assert mp.mpf(d["ref_denominator_min_abs"]) > 1  # (k+2)%4 refs: no vanishing polarization denominator
+        assert _regrade_s14(d) is True
+        assert _regrade_s14(dict(d, beta0_ratio_real="-1.0")) is False
+        assert _regrade_s14(dict(d, beta_plus1_shift_rel="1e-19")) is False
+        assert _regrade_s14(dict(d, beta_linear_cut_abs="1e-30")) is False
+        assert _regrade_s14(dict(d, beta0_ratio_minus_1_abs="1e-19")) is False
