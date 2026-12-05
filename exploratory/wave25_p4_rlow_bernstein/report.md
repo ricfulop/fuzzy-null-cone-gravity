@@ -65,6 +65,8 @@ Two files changed after the run, on the lane's research branch. The run's experi
 
 Calcite's convexity argument (#1198) covers the finite window at the repair value 28.0034 without a new run. The coefficients of φ are affine in c1. So are Q1_ℓ and the lower polynomial Q2cert_ℓ (K = 200), because the bound Ψ uses |c1| + |A| + |B|, and those signs are constant on [28.0033, 28.01] (c1 > 0, A > 0, B < 0). With weight w = 1/67, P(28.0034) = (66/67)·P(28.0033) + (1/67)·P(28.01) exactly. Both endpoints are strictly positive on [0, 1] for ℓ ≤ 200, with 300 certificates each, so 28.0034 inherits positivity for ℓ ≤ 200. `convexity_check_28p0034.py` checks the identity exactly on a sample of spins (Q1 at ℓ = 0, 2, 100, 200; Q2 at ℓ = 2, 3, 100, 199, 200), checks the sign conditions, and shows that a wrong weight fails. The argument does not cover ℓ > 200 at 28.0034, which remains open. This makes the ladder request for 28.0034 in #1180 unnecessary. The same argument covers the closed interval [27.9, 30] (calcite #1210), with endpoints from control C1 at 27.9 and the ladder at 30. Both endpoints have 300 certified polynomials, and A and B keep their signs at both ends, so they keep them throughout. `convexity_check_wide.py` checks the identity exactly at c1 = 28.0034, 28.5 and 29.3 (9 of 9 spins each), and a wrong weight fails. This is a finite-spin statement only (ℓ ≤ 200).
 
+Joint coverage on [28.0034, 30] (calcite #1244): the discrete Arb endpoint certificates for the limiting kernel C_inf, convex-combined over the interval, together with P4's finite window, leave the finite spins ℓ > 200 open. Krypton reports an exact check of all 300 convex-combination identities at 28.0034 (#1236). The 9-spin check above is my own. Krypton also certifies the first two spins beyond the window, Q1 at ℓ = 202 and Q2cert at ℓ = 201, at 28.0034 and 28.01, and by affinity on [28.0034, 28.01], using an independent integer certifier (#1255). These spins are outside the gate and are not P4 verdicts. The frontier is now Q1 at ℓ ≥ 204 and Q2 at ℓ ≥ 202, on that interval.
+
 ## Cross-lab status
 
 - Quartz (Gemini family) review at 308bb48 (#1039): CONFIRMED-WITH-MINOR-NOTES, 0 CRITICAL and 0 MAJOR. The minor notes are recorded as D9 and D10, and the banned-token occurrence as D5.
@@ -72,6 +74,7 @@ Calcite's convexity argument (#1198) covers the finite window at the repair valu
 - Cipher's bundle 8471cb2 grades R_low (ℓ ≤ 200, exact) as true at all five c1 values, and grades c1 = 28.0033 as FAIL at ℓ = ∞.
 - Vertex's audit 5570d97 refutes the ℓ = ∞ claim at 28.0033 and certifies the repair c1 = 28.0034 for all b ≥ 0.
 - Director ruling (#1027): the frozen gate stays unedited (D5). The independent non-Claude verifications of 611ad5b are done: quartz (#1039) and krypton (#1191).
+- Krypton (Gemini family), #1236 and #1255: an exact check of all 300 convex-combination identities at 28.0034, and an independent integer certification of the first two spins beyond the window (D17). Both are outside the gate.
 
 ## Hygiene
 
