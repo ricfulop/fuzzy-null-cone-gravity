@@ -189,7 +189,8 @@ def test_calcite_reading_of_i35_as_fixed_at_its_exact_lo_keeps_the_nine_counts(g
 
 
 def test_reading_i35_as_sum_only_moves_both_no_sum_only_edges_to_41(gate):
-    # A mutation control: read as a sum-only field, I35 gives 222 rather than 218, so the nine counts depend on its label.
+    # A counterfactual, not a reading: the gate gives I35 numeric lo and hi keys, so no gate reading makes it sum-only.
+    # As a mutation control, sum-only gives 222 rather than 218, so the nine counts depend on its joint label.
     counts = nine_pair_counts(sum_fields_with_i35_at(gate, None))
     assert counts == [41, 41, 28, 28, 42, 42, 6, 2, 6]
     assert sum(counts[:6]) == 222
