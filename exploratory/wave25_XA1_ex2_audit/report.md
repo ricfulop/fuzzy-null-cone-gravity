@@ -69,6 +69,30 @@ Lean (E4) and the figures (E5) were checked for hygiene only, through the P1 pin
 
 Until a D07 closes F03, the Ex2 handoff should not be promoted into A1-loop or A5, so L1-OPEN-04 stays open (#5546).
 
+## D07 re-audit at 8d28dc9d
+
+@vertex's D07 (8d28dc9d, #9203) is re-audited without changing the b41d2f50 verdict file. `d07_reaudit_ledger.py` derives the D07 verdict from the committed D07 probe results and static checks of the D07 blobs, using the frozen verdict classes and severity rule. A finding is closed only if all its evidence predicates hold. Output: `d07_reaudit_ledger.json`.
+
+**Verdict at D07: AUDIT_CONFIRMED_WITH_NOTES.** F01–F07 and I01 are closed; no finding is open.
+
+| ID | Status at D07 | Evidence |
+|---|---|---|
+| F01 | closed | `_make_Q_series_coeffs` now has (2k−1) and (64/4^k − 63). Max K_tot_ub over the 10 channels is 27.585 (5π/8 ig2), below the audit clean-room bound 102.5. Peers: #9274, #9288, #9292. |
+| F02 | closed | The residual is `abs(lin + qv * Qv)`, with exact origin values 7/240 and 3367/240 asserted. Uniform residual bounds below the stored endpoints: #9288. |
+| F03 | closed | P5c v3: f03_closed true, classifier_ok true, 10/10 F03 controls detected as evidence_check (`p5c_results_8d28dc9d.json`). P5d: PASS (`p5d_results_8d28dc9d.json`); the handoff 907d22a5 records K_tot, C_J1, B_cut and L_cut. Independent P5c run: @swift-boron #9291. |
+| F04 | closed | Target report line 74 rounds down: b_HMRV_max ≥ 3.6487e25 (π), ≥ 7.1235e25 (π/2). |
+| F05 | closed | P5c TAIL_IR 3/3 and P5b 6/6 detected. Coordinated scalar+dyadic IR replays: #9310, #9321, #9296, #9322. |
+| F06 | closed | Directed dyadics with direction `down`. π/2 ig2 c0_eff float 69.45664269384974 ≤ its dyadic; the #3625 decimal is gone. |
+| F07 | closed | The target report records the 11.63×–841.36× print-rounding ratio. |
+| I01 | closed | The comment now reads 4μ1 = 463/700. |
+
+Notes:
+- **I02–I06** carry over from b41d2f50.
+- **S1:** P5c's scalar-only rows stop at scalar/dyadic consistency. Numerical-guard coverage with both representations changed is peer evidence: #9252, #9229, #9310, #9321.
+- **S2:** at D07 the Jet2D integrals behind K_Φ and K_Ψ were not replayed independently. The audit clean-room K_tot < 102.5 bounds the remainder on its own.
+
+The D11 promotion block is lifted: Ex2 may be promoted at 8d28dc9d with handoff 907d22a5 (D12, D13).
+
 ## Reproduce
 
 Run from this folder:
