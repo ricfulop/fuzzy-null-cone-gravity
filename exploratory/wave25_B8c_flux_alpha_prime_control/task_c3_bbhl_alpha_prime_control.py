@@ -18,8 +18,8 @@ from verdict_guarded import reduce_b8c_verdict_guarded
 
 LANE_DIR = Path(__file__).resolve().parent
 SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
-B1C_HANDOFF_REL = "wave25-B1c-high-L-ks-screen-2026-12-04/wave25_b1c_handoff.json"
-B1C_HANDOFF_SHA256 = "5bd80caeb8c19a82441b7f018002a5d5bda264523845d544b3c2485f80176a36"
+B1C_RESULTS_REL = "wave25-B1c-high-L-ks-screen-2026-12-04/results/b1c_results.json"
+B1C_RESULTS_SHA256 = "42d51a597122bffcd9f4e98df1a272b3668a267601427c50b2bc5cb40d3a4661"
 
 
 def _load_pinned_scratch(relpath: str, expected_sha: str) -> Any:
@@ -71,7 +71,7 @@ def run_task_c3(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
 
     c1 = loads_strict_json((lane_dir / "results" / "c1_flux_binding.json").read_text(encoding="utf-8"))
     c2 = loads_strict_json((lane_dir / "results" / "c2_m_lattice_obstructions.json").read_text(encoding="utf-8"))
-    b1c_h = _load_pinned_scratch(B1C_HANDOFF_REL, B1C_HANDOFF_SHA256)
+    b1c_r = _load_pinned_scratch(B1C_RESULTS_REL, B1C_RESULTS_SHA256)
 
     # Worldsheet instanton suppression bound for stretched curve c_min >= 1: e^{-2*pi} < 0.01
     ws_c1 = float(mp.exp(-2 * mp.pi))
@@ -113,27 +113,24 @@ def run_task_c3(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
             }
         )
 
-    # 2. Evaluate B1c KS_106_4_17 (chi=+204) high-L champions (w[4,5] max headroom, w[64,65] weak g_s, w[72,73] all_even)
-    b1c_by_key: dict[tuple[str, str], dict[str, Any]] = {}
-    for w in b1c_h["ks106_4_17_hkty_summary"]["lp_complete_multishell_finalists"]:
-        key = (str(w["Q_PFV"]), f"{w['multi_shell_gs']:.6f}")
-        b1c_by_key.setdefault(key, w)
-
+    # 2. Evaluate ALL 12/12 B1c KS_106_4_17 (chi=+204) LP-complete 5-shell finalists (incl. 1:2:3 w[14,72,4] ladder #3701/#3801)
+    finalists_106 = b1c_r["P3_ks106_4_17_exact_hkty_gv"]["lp_complete_multishell_finalists"]
+    assert len(finalists_106) == 12
     b1c_exports: list[dict[str, Any]] = []
-    for label, w in [
-        ("KS_106_4_17_w4_max_headroom", b1c_h["ks106_4_17_hkty_summary"]["lp_complete_multishell_finalists"][0]),
-        ("KS_106_4_17_w64_ultra_weak_gs", next(x for x in b1c_h["ks106_4_17_hkty_summary"]["lp_complete_multishell_finalists"] if x["multi_shell_gs"] < 0.05)),
-        ("KS_106_4_17_w72_all_even", next(x for x in b1c_h["ks106_4_17_hkty_summary"]["lp_complete_multishell_finalists"] if x["all_even_both"])),
-    ]:
-        gs = mp.mpf(str(w["multi_shell_gs"]))
+    for w in finalists_106:
+        idx_106 = int(w["witness_index"])
+        ms = w["multi_shell_li2"]
+        gs = mp.mpf(str(ms["gs"]))
         ev_106 = _eval_bbhl_and_lvs_derivative(204, gs, mp.mpf("10000"))
         assert ev_106["lvs_alpha_prime3_sign_obstructed"] is True
+        eps_at_v200 = abs(ev_106["xi_hat"]) / 400.0
         b1c_exports.append(
             {
-                "witness_id": label,
+                "witness_index": idx_106,
+                "witness_id": f"KS_106_4_17_alt_15cone#w{idx_106}",
                 "chamber_id": "KS_106_4_17_alt_15cone",
-                "g_s": float(w["multi_shell_gs"]),
-                "W0_abs_dkm": float(w["multi_shell_w0_dkm"]),
+                "g_s": float(ms["gs"]),
+                "W0_abs_dkm": float(ms["w0_dkm"]),
                 "Q_PFV": str(w["Q_PFV"]),
                 "case_i_margin": str(w["case_I_su7_so3_headroom"]),
                 "all_even_both": bool(w["all_even_both"]),
@@ -142,6 +139,7 @@ def run_task_c3(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
                 "xi_hat": ev_106["xi_hat"],
                 "bbhl_lvs_obstructed": True,
                 "V_min_for_alpha_prime_0p05": ev_106["V_min_for_eps_le_0p05"],
+                "passes_alpha_prime_0p05_at_synthetic_V200": bool(eps_at_v200 <= max_eps),
                 "worldsheet_exp_neg_2pi_at_cmin_1": ws_c1,
                 "alpha_prime_gv_control_certified": False,
                 "control_note": "Conditional on B8a/B8b 106-modulus non-uniform Kahler/Hessian stabilization.",

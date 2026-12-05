@@ -21,7 +21,7 @@ def test_c3_matches_disk_and_negative_xi_bbhl() -> None:
     pos_ctrl = _eval_bbhl_and_lvs_derivative(-204, mp.mpf("0.1"), mp.mpf("10000"))
     assert pos_ctrl["xi_bbhl"] > 0 and pos_ctrl["lvs_alpha_prime3_sign_obstructed"] is False
 
-    # Verify B8b expects_from_B8c interface keys across all 5 B6b and 3 B1c witnesses
+    # Verify B8b expects_from_B8c interface keys across all 5 B6b and all 12 B1c witnesses
     req_keys = {
         "witness_id",
         "chamber_id",
@@ -33,10 +33,20 @@ def test_c3_matches_disk_and_negative_xi_bbhl() -> None:
         "xi_bbhl",
         "alpha_prime_gv_control_certified",
     }
+    assert len(out["expects_from_B8c_ks106_17_conditional"]) == 12
     for row in out["expects_from_B8c_ks74_04"] + out["expects_from_B8c_ks106_17_conditional"]:
         assert req_keys <= set(row)
         assert row["fan_binding_verified"] is True
         assert row["alpha_prime_gv_control_certified"] is False
+
+    # Verify krypton #3801 1:2:3 dilaton ladder BBHL V_min thresholds and synthetic V=200 FAIL/PASS/PASS
+    by_idx = {r["witness_index"]: r for r in out["expects_from_B8c_ks106_17_conditional"]}
+    assert abs(by_idx[14]["V_min_for_alpha_prime_0p05"] - 326.3959505683) < 1e-6
+    assert abs(by_idx[72]["V_min_for_alpha_prime_0p05"] - 115.3983949993) < 1e-6
+    assert abs(by_idx[4]["V_min_for_alpha_prime_0p05"] - 62.8149299743) < 1e-6
+    assert by_idx[14]["passes_alpha_prime_0p05_at_synthetic_V200"] is False
+    assert by_idx[72]["passes_alpha_prime_0p05_at_synthetic_V200"] is True
+    assert by_idx[4]["passes_alpha_prime_0p05_at_synthetic_V200"] is True
 
     assert out["chamber_verdicts_preview"]["KS_74_4_04"]["verdict"] == "FLUX_BOUND_AND_ALPHA_PRIME_OBSTRUCTED"
     assert out["chamber_verdicts_preview"]["KS_106_4_17"]["verdict"] == "FLUX_BOUND_AND_CONTROLS_CONDITIONAL"
