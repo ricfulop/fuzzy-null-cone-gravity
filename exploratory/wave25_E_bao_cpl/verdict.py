@@ -8,11 +8,14 @@ G3 (r_d bracket) and G4 (grid closure) stay PENDING until the model and the
 its reachability and its single-grade flips.
 """
 
+import functools
 import hashlib
 import json
 import math
 import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True
 
 import numpy as np
 
@@ -190,37 +193,126 @@ def grade_g1(design):
     }
 
 
-def g2a_checks(fit, design):
-    """Each frozen G2a rule and A06 solver check as a boolean, from the stored fit numbers only.
+def _real(value, name):
+    """A real number that is not a bool. A non-finite number is returned, and then fails every comparison it enters."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(name + " must be a real number, not " + repr(value))
+    return float(value)
 
-    A missing key raises. A non-finite number fails every comparison it enters, so it cannot pass.
+
+def _pair(value, name):
+    if not isinstance(value, (list, tuple)) or len(value) != 2:
+        raise ValueError(name + " must be a list of two real numbers")
+    return (_real(value[0], name), _real(value[1], name))
+
+
+def _matrix2(value, name):
+    if not isinstance(value, (list, tuple)) or len(value) != 2:
+        raise ValueError(name + " must be a 2 x 2 list")
+    return (_pair(value[0], name), _pair(value[1], name))
+
+
+def _close(actual, expected, rel):
+    """Equal to expected within a relative tolerance. A non-finite value is never close."""
+    return math.isfinite(actual) and math.isfinite(expected) and abs(actual - expected) <= rel * abs(expected)
+
+
+@functools.lru_cache(maxsize=None)
+def _bao_model():
+    """bao_model.py from this folder, imported on first use so that verdict.py needs only numpy at load time."""
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import bao_model
+
+    return bao_model
+
+
+def _omega_r_is_frozen(fit, design):
+    """A05: Omega_r is the radiation density at the frozen h_fid. Both fields are read, so each is type-checked."""
+    h_frozen = design["nuisance"]["h_fid_bao_only"]
+    nr = design["neutrino_radiation"]
+    expected = float(_bao_model().omega_r(h_frozen, nr["omega_gamma_h2"], nr["n_eff"], nr["neutrino_energy_factor"]))
+    h_ok = _real(fit["h_fid"], "h_fid") == h_frozen
+    omega_ok = _close(_real(fit["omega_r"], "omega_r"), expected, 1e-9)
+    return h_ok and omega_ok
+
+
+def _cov_matches_sigmas(fit):
+    """Cov is symmetric, its diagonal is the squared sigmas, and the correlation is cov_12 / (sigma_1 sigma_2)."""
+    (c_oo, c_op), (c_po, c_pp) = _matrix2(fit["cov"], "cov")
+    s_om = _real(fit["sigma_omega_m"], "sigma_omega_m")
+    s_p = _real(fit["sigma_p_mpc"], "sigma_p_mpc")
+    rho = _real(fit["correlation"], "correlation")
+    if not (s_om > 0.0 and s_p > 0.0):
+        return False
+    return (
+        _close(c_po, c_op, 1e-9)
+        and _close(c_oo, s_om * s_om, 1e-9)
+        and _close(c_pp, s_p * s_p, 1e-9)
+        and _close(rho, c_op / (s_om * s_p), 1e-9)
+    )
+
+
+def _cov_is_twice_inverse_hessian(fit):
+    """A06 covariance rule: Cov = 2 H^-1, with H the Hessian of chi2 at the MAP."""
+    cov = np.array(_matrix2(fit["cov"], "cov"), dtype=float)
+    hess = np.array(_matrix2(fit["hessian"], "hessian"), dtype=float)
+    if not (np.all(np.isfinite(cov)) and np.all(np.isfinite(hess))):
+        return False
+    try:
+        expected = 2.0 * np.linalg.inv(hess)
+    except np.linalg.LinAlgError:
+        return False
+    scale = float(np.max(np.abs(expected)))
+    return bool(np.allclose(cov, expected, rtol=1e-9, atol=1e-12 * scale))
+
+
+def g2a_checks(fit, design):
+    """Each frozen G2a rule, A06 solver check and record guard as a boolean, from the stored fit numbers only.
+
+    The record guards (audit #1069) tie the record to the frozen starts, Hessian steps and h_fid, and check
+    that Cov agrees with its own sigmas, correlation and Hessian. A missing key raises. A bool, or a value of
+    the wrong shape, raises as a malformed record. A non-finite number fails every comparison it enters.
     """
     spec = design["calibration_targets"]["G2a"]
     pre = spec["numerical_preconditions"]
     (om_target, om_sd), (p_target, p_sd) = spec["targets"]["Omega_m"], spec["targets"]["h_r_d_mpc"]
     lo, hi = spec["sigma_ratio_window"]
     tol = spec["tolerance_sigma"]
-    om, p = fit["omega_m_map"], fit["p_map_mpc"]
-    s_om, s_p = fit["sigma_omega_m"], fit["sigma_p_mpc"]
-    newton_om, newton_p = fit["newton_step"]
-    s2_om, s2_p = fit["sigma_at_double_step"]
-    starts = fit["starts"]
+    om, p = _real(fit["omega_m_map"], "omega_m_map"), _real(fit["p_map_mpc"], "p_map_mpc")
+    s_om, s_p = _real(fit["sigma_omega_m"], "sigma_omega_m"), _real(fit["sigma_p_mpc"], "sigma_p_mpc")
+    newton_om, newton_p = _pair(fit["newton_step"], "newton_step")
+    s2_om, s2_p = _pair(fit["sigma_at_double_step"], "sigma_at_double_step")
+    chi2_min = _real(fit["chi2_min"], "chi2_min")
+    runs = fit["starts"]
+    if not isinstance(runs, list):
+        raise ValueError("starts must be a list of Nelder-Mead runs")
+    run_start = [_pair(run["start"], "start") for run in runs]
+    run_x = [_pair(run["x"], "x") for run in runs]
+    frozen_starts = [_pair(start, "nelder_mead_starts") for start in pre["nelder_mead_starts"]]
+    frozen_steps = _pair(pre["hessian_steps"], "hessian_steps")
     checks = {
         "map_omega_m_within_tolerance": abs(om - om_target) <= tol * om_sd,
         "map_h_r_d_within_tolerance": abs(p - p_target) <= tol * p_sd,
         "sigma_omega_m_ratio_in_window": lo <= s_om / om_sd <= hi,
         "sigma_h_r_d_ratio_in_window": lo <= s_p / p_sd <= hi,
-        "starts_converged_and_agree": bool(starts)
+        "starts_converged_and_agree": bool(runs)
         and all(
-            start["success"] is True
-            and abs(start["x"][0] - om) <= pre["start_agreement_sigma"] * s_om
-            and abs(start["x"][1] - p) <= pre["start_agreement_sigma"] * s_p
-            for start in starts
+            run["success"] is True
+            and abs(x[0] - om) <= pre["start_agreement_sigma"] * s_om
+            and abs(x[1] - p) <= pre["start_agreement_sigma"] * s_p
+            for run, x in zip(runs, run_x)
         ),
         "newton_step_small": abs(newton_om) <= pre["newton_step_sigma"] * s_om
         and abs(newton_p) <= pre["newton_step_sigma"] * s_p,
         "sigma_stable_at_double_step": abs(s2_om - s_om) <= pre["sigma_double_step_relative"] * s_om
         and abs(s2_p - s_p) <= pre["sigma_double_step_relative"] * s_p,
+        "starts_are_the_frozen_starts": run_start == frozen_starts,
+        "hessian_steps_are_the_frozen_steps": _pair(fit["steps"], "steps") == frozen_steps,
+        "omega_r_is_the_frozen_h_fid_value": _omega_r_is_frozen(fit, design),
+        "chi2_min_is_finite_and_non_negative": math.isfinite(chi2_min) and chi2_min >= 0.0,
+        "sigma_and_correlation_match_cov": _cov_matches_sigmas(fit),
+        "cov_is_twice_inverse_hessian": _cov_is_twice_inverse_hessian(fit),
     }
     checks["all"] = all(checks.values())
     return checks

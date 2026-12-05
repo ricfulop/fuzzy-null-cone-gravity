@@ -1,12 +1,18 @@
 {
   "checks": {
     "all": true,
+    "chi2_min_is_finite_and_non_negative": true,
+    "cov_is_twice_inverse_hessian": true,
+    "hessian_steps_are_the_frozen_steps": true,
     "map_h_r_d_within_tolerance": true,
     "map_omega_m_within_tolerance": true,
     "newton_step_small": true,
+    "omega_r_is_the_frozen_h_fid_value": true,
+    "sigma_and_correlation_match_cov": true,
     "sigma_h_r_d_ratio_in_window": true,
     "sigma_omega_m_ratio_in_window": true,
     "sigma_stable_at_double_step": true,
+    "starts_are_the_frozen_starts": true,
     "starts_converged_and_agree": true
   },
   "fit": {

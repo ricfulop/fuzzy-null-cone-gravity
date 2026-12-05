@@ -5,6 +5,7 @@ Checks the data pins, the frozen numbers, the pre-grid grades, the verdict map
 deliverable hygiene contract. No test is skipped.
 """
 
+import copy
 import math
 import sys
 from pathlib import Path
@@ -381,9 +382,17 @@ def test_dv_is_the_geometric_mean_of_dm_and_dh():
     assert dv_model == pytest.approx((z * dm * dm * dh) ** (1.0 / 3.0), rel=1e-13)
 
 
+def _starts_like(pre, om, p):
+    """Nelder-Mead runs at the frozen starts, each reporting convergence to (om, p)."""
+    return [{"start": list(s), "x": [om, p], "chi2": 0.0, "success": True} for s in pre["nelder_mead_starts"]]
+
+
 def _fit_like(om, p, s_om, s_p, starts=None, newton=(0.0, 0.0), double=None):
+    """A fit dict whose record guards all hold: Cov, correlation and Hessian agree with the sigmas."""
+    d = _design()
+    pre = d["calibration_targets"]["G2a"]["numerical_preconditions"]
     if starts is None:
-        starts = [{"start": [om, p], "x": [om, p], "chi2": 0.0, "success": True}]
+        starts = _starts_like(pre, om, p)
     if double is None:
         double = (s_om, s_p)
     return {
@@ -394,12 +403,20 @@ def _fit_like(om, p, s_om, s_p, starts=None, newton=(0.0, 0.0), double=None):
         "starts": starts,
         "newton_step": list(newton),
         "sigma_at_double_step": list(double),
+        "steps": list(pre["hessian_steps"]),
+        "h_fid": d["nuisance"]["h_fid_bao_only"],
+        "omega_r": _fid_orr(),
+        "chi2_min": 0.0,
+        "correlation": 0.0,
+        "cov": [[s_om * s_om, 0.0], [0.0, s_p * s_p]],
+        "hessian": [[2.0 / (s_om * s_om), 0.0], [0.0, 2.0 / (s_p * s_p)]],
     }
 
 
 def test_g2a_judge_applies_the_frozen_rules_at_their_edges():
     d = _design()
     spec = d["calibration_targets"]["G2a"]
+    pre = spec["numerical_preconditions"]
     (om_t, om_sd), (p_t, p_sd) = spec["targets"]["Omega_m"], spec["targets"]["h_r_d_mpc"]
     judge = gate.judge_g2a
     assert judge(_fit_like(om_t + 0.49 * om_sd, p_t - 0.49 * p_sd, om_sd, p_sd), d) == "PASS"
@@ -410,9 +427,10 @@ def test_g2a_judge_applies_the_frozen_rules_at_their_edges():
     assert judge(_fit_like(om_t, p_t, 1.16 * om_sd, p_sd), d) == "FAIL"
     assert judge(_fit_like(om_t, p_t, om_sd, 1.16 * p_sd), d) == "FAIL"
     assert judge(_fit_like(float("nan"), p_t, om_sd, p_sd), d) == "FAIL"
-    off_map = [{"start": [0.0, 0.0], "x": [om_t + 0.5 * om_sd, p_t], "chi2": 0.0, "success": True}]
+    off_map = _starts_like(pre, om_t + 0.5 * om_sd, p_t)
     assert judge(_fit_like(om_t, p_t, om_sd, p_sd, starts=off_map), d) == "FAIL"
-    unconverged = [{"start": [0.0, 0.0], "x": [om_t, p_t], "chi2": 0.0, "success": False}]
+    unconverged = _starts_like(pre, om_t, p_t)
+    unconverged[0]["success"] = False
     assert judge(_fit_like(om_t, p_t, om_sd, p_sd, starts=unconverged), d) == "FAIL"
     assert judge(_fit_like(om_t, p_t, om_sd, p_sd, newton=(0.01 * om_sd, 0.0)), d) == "FAIL"
     assert judge(_fit_like(om_t, p_t, om_sd, p_sd, double=(1.001 * om_sd, p_sd)), d) == "FAIL"
@@ -468,3 +486,163 @@ def test_g2a_record_that_disagrees_with_its_numbers_is_refused(tmp_path, monkeyp
     monkeypatch.setattr(gate, "CALIBRATION_PATH", target)
     with pytest.raises(ValueError):
         gate.grade_g2a(_design())
+
+
+EXPECTED_G2A_CHECKS = {
+    "map_omega_m_within_tolerance",
+    "map_h_r_d_within_tolerance",
+    "sigma_omega_m_ratio_in_window",
+    "sigma_h_r_d_ratio_in_window",
+    "starts_converged_and_agree",
+    "newton_step_small",
+    "sigma_stable_at_double_step",
+    "starts_are_the_frozen_starts",
+    "hessian_steps_are_the_frozen_steps",
+    "omega_r_is_the_frozen_h_fid_value",
+    "chi2_min_is_finite_and_non_negative",
+    "sigma_and_correlation_match_cov",
+    "cov_is_twice_inverse_hessian",
+    "all",
+}
+
+
+def _stored_fit():
+    """A deep copy of the stored G2a fit, so that a test can alter one field without touching the record."""
+    return copy.deepcopy(gate.load_json_strict(gate.CALIBRATION_PATH)["fit"])
+
+
+def _set_path(obj, path, value):
+    for key in path[:-1]:
+        obj = obj[key]
+    obj[path[-1]] = value
+
+
+def _setter(path, value):
+    return lambda fit: _set_path(fit, path, value)
+
+
+def _truncate_starts(fit):
+    fit["starts"] = fit["starts"][:1]
+
+
+def _move_first_start(fit):
+    fit["starts"][0]["start"] = [0.99, 1.0]
+
+
+def _double_hessian(fit):
+    fit["hessian"] = [[2.0 * value for value in row] for row in fit["hessian"]]
+
+
+def _halve_sigma_omega_m(fit):
+    fit["sigma_omega_m"] = 0.5 * fit["sigma_omega_m"]
+
+
+# Each mutation of the stored fit fails exactly the named guard(s), and nothing else.
+MUTATIONS = [
+    ("truncated start list", _truncate_starts, {"starts_are_the_frozen_starts"}),
+    ("first start moved to [0.99, 1.0]", _move_first_start, {"starts_are_the_frozen_starts"}),
+    ("Hessian steps [99, 99]", _setter(("steps",), [99, 99]), {"hessian_steps_are_the_frozen_steps"}),
+    ("Omega_r 0.5", _setter(("omega_r",), 0.5), {"omega_r_is_the_frozen_h_fid_value"}),
+    ("h_fid 0.70", _setter(("h_fid",), 0.70), {"omega_r_is_the_frozen_h_fid_value"}),
+    ("chi2_min -999", _setter(("chi2_min",), -999.0), {"chi2_min_is_finite_and_non_negative"}),
+    (
+        "cov 1e9 diagonal",
+        _setter(("cov",), [[1e9, 0.0], [0.0, 1e9]]),
+        {"sigma_and_correlation_match_cov", "cov_is_twice_inverse_hessian"},
+    ),
+    ("correlation +0.924", _setter(("correlation",), 0.924), {"sigma_and_correlation_match_cov"}),
+    ("Hessian doubled", _double_hessian, {"cov_is_twice_inverse_hessian"}),
+    (
+        "sigma_omega_m halved alone",
+        _halve_sigma_omega_m,
+        {"sigma_omega_m_ratio_in_window", "sigma_stable_at_double_step", "sigma_and_correlation_match_cov"},
+    ),
+    ("first run reports no success", _setter(("starts", 0, "success"), False), {"starts_converged_and_agree"}),
+    ("first run success as integer 1", _setter(("starts", 0, "success"), 1), {"starts_converged_and_agree"}),
+]
+
+
+@pytest.mark.parametrize("label, mutate, expected", MUTATIONS, ids=[m[0] for m in MUTATIONS])
+def test_each_record_mutation_is_caught_by_its_named_check(label, mutate, expected):
+    d = _design()
+    fit = _stored_fit()
+    mutate(fit)
+    checks = gate.g2a_checks(fit, d)
+    failing = {name for name, ok in checks.items() if name != "all" and ok is not True}
+    assert failing == expected, label
+    assert checks["all"] is False
+    assert gate.judge_g2a(fit, d) == "FAIL"
+
+
+BOOL_PATHS = [
+    ("omega_m_map", ("omega_m_map",)),
+    ("p_map_mpc", ("p_map_mpc",)),
+    ("sigma_omega_m", ("sigma_omega_m",)),
+    ("sigma_p_mpc", ("sigma_p_mpc",)),
+    ("correlation", ("correlation",)),
+    ("chi2_min", ("chi2_min",)),
+    ("h_fid", ("h_fid",)),
+    ("omega_r", ("omega_r",)),
+    ("newton_step", ("newton_step", 1)),
+    ("sigma_at_double_step", ("sigma_at_double_step", 0)),
+    ("steps", ("steps", 0)),
+    ("cov", ("cov", 0, 1)),
+    ("hessian", ("hessian", 1, 1)),
+    ("start coordinate", ("starts", 0, "start", 1)),
+    ("run x", ("starts", 2, "x", 0)),
+]
+
+
+@pytest.mark.parametrize("path", [p for _, p in BOOL_PATHS], ids=[i for i, _ in BOOL_PATHS])
+def test_a_bool_where_a_number_belongs_is_refused_as_malformed(path):
+    fit = _stored_fit()
+    _set_path(fit, path, True)
+    with pytest.raises(ValueError):
+        gate.g2a_checks(fit, _design())
+
+
+NON_FINITE = [
+    (("chi2_min",), float("nan")),
+    (("chi2_min",), float("inf")),
+    (("omega_r",), float("nan")),
+    (("cov", 0, 0), float("inf")),
+    (("hessian", 1, 1), float("nan")),
+    (("steps", 1), float("inf")),
+]
+
+
+@pytest.mark.parametrize("path, value", NON_FINITE)
+def test_a_non_finite_record_value_fails_closed(path, value):
+    fit = _stored_fit()
+    _set_path(fit, path, value)
+    assert gate.judge_g2a(fit, _design()) == "FAIL"
+
+
+def test_the_stored_record_passes_every_named_check():
+    checks = gate.g2a_checks(gate.load_json_strict(gate.CALIBRATION_PATH)["fit"], _design())
+    assert set(checks) == EXPECTED_G2A_CHECKS
+    assert all(value is True for value in checks.values())
+
+
+def test_a_truncated_record_is_refused_when_its_stored_checks_are_kept(tmp_path, monkeypatch):
+    record = gate.load_json_strict(gate.CALIBRATION_PATH)
+    record["fit"]["starts"] = record["fit"]["starts"][:1]
+    target = tmp_path / "calibration_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_PATH", target)
+    with pytest.raises(ValueError):
+        gate.grade_g2a(_design())
+
+
+def test_a_tampered_fit_cannot_grade_pass_even_with_matching_stored_checks(tmp_path, monkeypatch):
+    d = _design()
+    record = gate.load_json_strict(gate.CALIBRATION_PATH)
+    record["fit"]["starts"] = record["fit"]["starts"][:1]
+    record["checks"] = gate.g2a_checks(record["fit"], d)
+    record["grade"] = gate.judge_g2a(record["fit"], d)
+    target = tmp_path / "calibration_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_PATH", target)
+    grade, evidence = gate.grade_g2a(d)
+    assert grade == "FAIL"
+    assert evidence["checks"]["starts_are_the_frozen_starts"] is False
