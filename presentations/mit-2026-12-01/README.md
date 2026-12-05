@@ -1,6 +1,6 @@
 # MIT Quantum Gravity Talk Bundle (December 1, 2026)
 
-Visually verified 33-slide presentation bundle summarizing the autonomous & human-guided quantum gravity research campaign (`Paper I`, `Paper II v0.5.2`, `Paper III`, `Paper IV`, `Attacks 1–4`, `Sprint 2 Fronts 1–4`, `Moonshots 1–5`, `Grand ToE Bridges A–F`, and interactive Campaign Explorers through `Waves 1–23`).
+Visually verified 33-slide presentation bundle summarizing the autonomous & human-guided quantum gravity research campaign (`Paper I`, `Paper II v0.5.2`, `Paper III`, `Paper IV`, `Attacks 1–4`, `Sprint 2 Fronts 1–4`, `Moonshots 1–5`, `Grand ToE Bridges A–F`, and interactive Campaign Explorers through `Waves 1–25`).
 
 ## Files
 
@@ -10,7 +10,9 @@ Visually verified 33-slide presentation bundle summarizing the autonomous & huma
 | [`MIT_Quantum_Gravity_Talk_2026-12-01_v2.pdf`](MIT_Quantum_Gravity_Talk_2026-12-01_v2.pdf) | 33-page visually audited PDF deck (`pdffonts` Arial-only) |
 | [`MIT_Quantum_Gravity_Talk_2026-12-01_v2.pptx`](MIT_Quantum_Gravity_Talk_2026-12-01_v2.pptx) | Editable 16:9 PowerPoint deck (33 slides) with full speaker notes |
 | [`mit_presentation_slides_v2.html`](mit_presentation_slides_v2.html) | Self-contained 33-slide interactive HTML viewer with speaker-notes drawer |
-| [`campaign_visual_map_v8.html`](campaign_visual_map_v8.html) | **Interactive 115-node SVG campaign explorer (Waves 1–23)** adding Wave 18 results, Waves 19–23 tracks with their cross-family audits (Z2 parity catalog, G05 and Klein kills, rigid E7, Kerr echo retirement, heterotic/G2/IIB LVS Link 3 sweep, polarized IKKT SU(3) Monte Carlo and SU(4) replica exchange), the user's four-Core-Link reset, the Link 3 decision memo with the user's answers (D1–D6, decisions O101–O106), a Core Links status lane (`$0` GPU across Waves 10–23), and per-wave Lean 4 proof tallies (435 public theorems on `main` + 3,472 in 106 Wave 12–23 files, all recompiled Dec 4 with 0 sorry; mutation fixtures excluded). The Wave 14–23 suites it maps were merged to `main` via PRs #46–#56 |
+| [`campaign_visual_map_v10.html`](campaign_visual_map_v10.html) | **Interactive 139-node SVG campaign explorer (Waves 1–25)** adding audited `23H+X23H`, the full Wave 24 sweep (`24A–24N`, `X24A–X24L`, pending `D7`/`D11`, DGX Spark `spark-0808` verified ready at `$0`, O150/O151 Claude Code 2 continuations), and a new 10-card Wave 25 44-Agent Swarm lane (`A1–A4b`, `B1–B6`, `C1–C3`, `D1–D5`, `E` Day-0 exact-Decimal filter bank); Lean tallies now `435 + 4,782` across `186` Wave 12–25 files (`X23H` + `W24` + `W25` all recompiled Dec 4 with Lean 4.36.0, `0` warnings, `0` sorry); decisions `O1–O151`, errata `1–68` |
+| [`campaign_visual_map_v9.html`](campaign_visual_map_v9.html) | Earlier 120-node SVG campaign explorer (Waves 1–24; preserved unmodified) |
+| [`campaign_visual_map_v8.html`](campaign_visual_map_v8.html) | Earlier 115-node SVG campaign explorer (Waves 1–23; preserved unmodified) |
 | [`campaign_visual_map_v7.html`](campaign_visual_map_v7.html) | Earlier 82-node SVG campaign explorer (Waves 1–18; preserved unmodified) |
 | [`campaign_visual_map_v6.html`](campaign_visual_map_v6.html) | Earlier 53-node SVG campaign explorer (Waves 1–13; preserved unmodified) |
 | [`campaign_visual_map_v5.html`](campaign_visual_map_v5.html) | Earlier 39-node SVG campaign explorer (Waves 1–11; preserved unmodified) |
