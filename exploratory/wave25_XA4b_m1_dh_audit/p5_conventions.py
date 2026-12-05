@@ -10,8 +10,11 @@ quantity evaluated at x = 0 (curvatures need at most two derivatives of g and on
           grad(gamma) = 0
   Lichnerowicz: (1/2) gamma_i gamma_j Omega_ij = -R/4 (so E_spinor = -R/4 + (1/2) gamma gamma Omega_F)
   T_ab  : Lorentz generators with Omega_grav = -(1/2) T_ab R_abij in both representations; the same
-          commutation relations; and E = T_ab Omega_ab reproduces E_grav = -Ric (vector) and -R/4 (spinor).
-          This is the uniform g = 2 rule used for E_F.
+          commutation relations. The uniform rule E = T_ab Omega_ab is the g = 2 rule used for E_F: with
+          Omega_F = F (abelian), it gives (1/2) gamma gamma F (spinor) and 2 F_kl (vector), the g = 2 terms. For
+          gravity it gives -R/4 for spinors but -2 Ric for vectors, not -Ric. The vector E_grav = -Ric therefore
+          comes from the Weitzenboeck derivation of the W operator (decision D05), not from this rule.
+          (Docstring corrected after @basalt #1419.)
 Also checks R = 2 on the unit S^2 as a convention sanity check.
 """
 import json
@@ -165,6 +168,18 @@ def run(seed=250451):
     E_v = sp.expand(sum((T_v[a][b] * Om_vec[a][b] for a in range(N) for b in range(N)), sp.zeros(4)))
     out["uniform_rule_E_grav_spinor_is_minus_R_over_4"] = E_sp == -Rs / 4 * sp.eye(4)
     out["uniform_rule_E_grav_vector_is_minus_Ric"] = E_v == -sp.Matrix(ric)
+    out["uniform_rule_E_grav_vector_is_minus_2_Ric"] = E_v == -2 * sp.Matrix(ric)
+    rng = random.Random(11)
+    F = sp.Matrix(N, N, lambda a, b: 0)
+    for a in range(N):
+        for b in range(a + 1, N):
+            F[a, b] = sp.Rational(rng.randint(-9, 9), rng.randint(1, 7))
+            F[b, a] = -F[a, b]
+    EF_sp = sp.expand(sum((T_sp[a][b] * F[a, b] for a in range(N) for b in range(N)), sp.zeros(4)))
+    EF_v = sp.expand(sum((T_v[a][b] * F[a, b] for a in range(N) for b in range(N)), sp.zeros(4)))
+    half_ggF = sp.expand(sp.Rational(1, 2) * sum((gg[a][b] * F[a, b] for a in range(N) for b in range(N)), sp.zeros(4)))
+    out["uniform_rule_E_F_spinor_is_half_gamma_gamma_F"] = EF_sp == half_ggF
+    out["uniform_rule_E_F_vector_is_2F"] = EF_v == 2 * F
     out["tr_T_ab_zero"] = all(T_sp[a][b].trace() == 0 and T_v[a][b].trace() == 0 for a in range(N) for b in range(N))
     return out
 
