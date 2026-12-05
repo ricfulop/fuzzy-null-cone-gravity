@@ -41,3 +41,29 @@ the frozen gate and print the checked handoff. Run
 Use `python3 -B -m pytest -p no:cacheprovider -W error -v` to verify the
 reconstruction, negative controls, and handoff. The original run and the
 archive are linked in [the report](report.md).
+
+## D5 phase block export
+
+Run `python3 -B export_phase_blocks.py phase_block_fixture.json` to produce
+the example [block export](phase_block_export.json). Each input block has
+an ordered start, chain and block ID. Supply direct phase-quenched draws
+(including Markov-chain repeats at the frozen measurement cadence), the
+principal phase angle of each full Pfaffian weight in its declared basis
+and sign convention, and radial membership for every draw. Use the same
+predeclared bins and convention across blocks. Bins are half-open and retain
+empty slots. Radial exclusions and phases outside the retained bins share a
+single catch-all, so draws excluded by both rules contribute only once.
+
+The output contains counts and additive real and imaginary unit-phase sums.
+A later uncertainty analysis must supply simultaneous strictly positive
+adjacent-bin mass-ratio intervals and bounds on the conditional cosines,
+with a documented coverage argument. If any support is excluded, report
+an upper bound on the catch-all mass in the same scale as the retained
+mass bounds for D5's mass-box certificate. A catch-all count alone supplies
+no such bound. The phase-quenched data must include excluded draws to
+estimate the excluded mass empirically. If the chain was itself
+support-truncated, a separate tail argument is needed.
+
+The supplied fixture has six synthetic angles. The earlier density-of-states
+benchmark retained estimator outputs. Its tilted samples cannot be pooled by
+this exporter or recovered as raw per-bin block records.
