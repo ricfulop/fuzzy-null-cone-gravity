@@ -825,13 +825,6 @@ def _axiverse_assessment_errors(
                 and typed.get("exact_excluding_bhs") != data.get("exact_excluding_bhs")
             ):
                 errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: typed exact witness list does not match candidate parameters")
-        status = data.get("status")
-        if data["applicable"] is False:
-            if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD:
-                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: exact method cannot be used for a non-applicable subcorridor")
-            if status != "NOT_APPLICABLE" or not isinstance(data.get("scope_reason"), str) or not data["scope_reason"].strip():
-                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: non-applicable scope requires NOT_APPLICABLE and a reason")
-            continue
         if evaluation_method is not None and (
             not isinstance(evaluation_method, str)
             or evaluation_method != EXACT_RATIONAL_DIRECT_BHSR_METHOD
@@ -842,6 +835,13 @@ def _axiverse_assessment_errors(
             subcorridor_id != "bhsr" or data.get("route") != "direct"
         ):
             errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: exact rational method is limited to direct BHSR")
+            continue
+        status = data.get("status")
+        if data["applicable"] is False:
+            if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD:
+                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: exact method cannot be used for a non-applicable subcorridor")
+            if status != "NOT_APPLICABLE" or not isinstance(data.get("scope_reason"), str) or not data["scope_reason"].strip():
+                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: non-applicable scope requires NOT_APPLICABLE and a reason")
             continue
         if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD:
             submitted_witnesses = data.get("exact_excluding_bhs")
@@ -877,10 +877,11 @@ def _axiverse_assessment_errors(
                 f"axiverse_fa_and_superradiance/{subcorridor_id}: claimed status {status} "
                 f"does not match {replay_name} {replayed_status}"
             )
-        if status in {"EXCLUDED", "SURVIVES_DAY0"}:
-            if scope_verified is not True or not _axiverse_inputs_complete(subcorridor_id, data, reference):
-                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: decisive status lacks complete candidate-specific stabilized inputs")
-                continue
+        decisive = status in {"EXCLUDED", "SURVIVES_DAY0"}
+        if decisive and (scope_verified is not True or not _axiverse_inputs_complete(subcorridor_id, data, reference)):
+            errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: decisive status lacks complete candidate-specific stabilized inputs")
+            continue
+        if decisive or evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD:
             evidence_id = data.get("evidence_id")
             evidence = source_by_id.get(evidence_id) if isinstance(evidence_id, str) else None
             typed = evidence.get("candidate_axiverse_screen") if isinstance(evidence, dict) else None
@@ -890,7 +891,7 @@ def _axiverse_assessment_errors(
                 **expected_ref,
                 "subcorridor_id": subcorridor_id,
                 "status": status,
-                "scope_verified": True,
+                "scope_verified": True if decisive else scope_verified,
                 "applicable": True,
             }
             if "evaluation_method" in data or (isinstance(typed, dict) and "evaluation_method" in typed):
@@ -913,7 +914,7 @@ def _axiverse_assessment_errors(
                 )
                 or typed.get("evaluation_method") != evaluation_method
             ):
-                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: decisive result lacks candidate-bound evidence for its evaluation method")
+                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: result lacks candidate-bound evidence for its evaluation method")
 
     if not applicable_statuses:
         expected_status = "unresolved"

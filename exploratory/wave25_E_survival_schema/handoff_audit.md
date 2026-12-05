@@ -1,17 +1,17 @@
-# E-Schema v3.3.8 handoff audit
+# E-Schema v3.3.9 handoff audit
 
 Date: 2026-12-04  
-Scope: exact witness metadata binding and validation on both decisive and unresolved direct-BHSR rows. No Link 3 candidate was scored and no compute job was launched.
+Scope: order-independent method/witness validation and candidate-bound typed evidence for exact direct-BHSR `OPEN` rows. No Link 3 candidate was scored and no compute job was launched.
 
-## v3.3.8 change
+## v3.3.9 change
 
-- An `exact_excluding_bhs` field is now invalid unless paired with `exact_rational_direct_bhsr_v1`; the candidate parameter record and typed evidence cannot assert exact witnesses on the legacy owner-replay path.
-- For every tagged direct-BHSR record, including `OPEN`, validation recomputes the complete pinned conservative witness list and reports a validation error on a missing, extra, duplicate, or reordered entry. A correctly replayed empty list remains valid for an open interval.
-- The v3.3.7 helper scope guard remains in force. No tests were run for v3.3.8.
+- Method and witness-field consistency checks now run before the non-applicable early exit, so non-applicable rows cannot carry an exact or unsupported method or an untagged witness list.
+- Tagged direct-BHSR records, including `OPEN`, require typed candidate evidence bound to candidate ID, parameter digest, pinned reference tuple, method, status, scope, and the complete witness list. The list is recomputed from every conservative pinned catalog entry; mismatches are validation errors and a correctly replayed empty list remains valid for an open interval.
+- The v3.3.7 helper scope guard remains in force. No tests were run for v3.3.9.
 
-## Prior v3.3.7 and v3.3.6 changes
+## Prior v3.3.8 and earlier changes
 
-Version 3.3.7 made the exact replay helper require literal `applicable: true` and `scope_verified is True`, preserving `applicable: false` as `NOT_APPLICABLE` and mapping malformed applicability or unverified scope to `OPEN`. Version 3.3.6 introduced the deterministic named witness list in candidate parameters and typed evidence.
+Version 3.3.8 required method-bound exact witness metadata and validated lists even on `OPEN` rows. Version 3.3.7 made the exact replay helper require literal `applicable: true` and `scope_verified is True`, preserving `applicable: false` as `NOT_APPLICABLE` and mapping malformed applicability or unverified scope to `OPEN`. Version 3.3.6 introduced the deterministic named witness list in candidate parameters and typed evidence.
 
 - Exact direct-BHSR replay now evaluates every conservative catalog entry independently and produces a deterministic named witness list.
 - Decisive candidate data and typed evidence must carry the same complete, duplicate-free `exact_excluding_bhs` list under `exact_rational_direct_bhsr_v1`; omission, duplication, a role mismatch, or an unsupported name leaves the result open. The list is covered by the candidate parameter digest.
