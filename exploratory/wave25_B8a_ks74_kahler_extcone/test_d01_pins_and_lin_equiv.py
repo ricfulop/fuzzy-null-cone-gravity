@@ -55,6 +55,24 @@ def test_six_frozen_pins_verified_and_tamper_rejected(tmp_path: Path) -> None:
         pl.verify_and_load_pinned_inputs(copy_dir)
 
 
+def test_quarantine_requires_strict_rc_1_and_rejects_missing_object_rc128() -> None:
+    """Regression for @swift-basalt #3885: quarantine check must require strict rc==1 and fail closed on rc==128."""
+    gate = pl.load_frozen_gate(LANE_DIR)
+    anc = pl.verify_ancestry_and_quarantine(gate, LANE_DIR)
+    if anc["in_git_repo"]:
+        assert all(rc == 1 for rc in anc["quarantine_rc"].values())
+        bad_gate = dict(gate)
+        bad_gate["quarantined_commits_forbidden_ancestors"] = ["deadbeefdeadbeefdeadbeefdeadbeefdeadbeef"]
+        with pytest.raises(ValueError, match="expected rc==1, got rc=128"):
+            pl.verify_ancestry_and_quarantine(bad_gate, LANE_DIR)
+        anc_gate = dict(gate)
+        anc_gate["quarantined_commits_forbidden_ancestors"] = [gate["anchor_commit"]]
+        with pytest.raises(ValueError, match="is an ancestor of HEAD"):
+            pl.verify_ancestry_and_quarantine(anc_gate, LANE_DIR)
+    else:
+        assert anc["anchor_verified"] is None and anc["quarantine_clear"] is None
+
+
 def test_probe_k2a_all11_exact_rational_certificates_and_determinism() -> None:
     out = k2a.run_probe_k2a(LANE_DIR, write_output=False)
     assert out["total_case1_marks_audited"] == 11

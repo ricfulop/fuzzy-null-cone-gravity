@@ -131,6 +131,10 @@ def verify_ancestry_and_quarantine(
         ).returncode
         if rc_q == 0:
             raise ValueError(f"Quarantined commit {q} is an ancestor of HEAD!")
+        if rc_q != 1:
+            raise ValueError(
+                f"Quarantine non-ancestry check for {q} failed closed: expected rc==1, got rc={rc_q}"
+            )
         quarantine_results[q] = rc_q
 
     return {
