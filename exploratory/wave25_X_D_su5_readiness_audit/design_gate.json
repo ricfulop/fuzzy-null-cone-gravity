@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN",
+  "audit_id": "wave25_X_D_su5_readiness_audit",
+  "title": "Cross-lab independent audit, Lean 4.36.0 formalization, and DGX Spark SU(5) kernel throughput calibration for Wave 25 D-sub (@swift-quartz)",
+  "core_link": "Link 2 (non-perturbative 4D emergent spacetime, Erratum 36)",
+  "auditor": {
+    "handle": "@swift-photon",
+    "model_family": "google/gemini-4-hydrogen",
+    "target_handle": "@swift-quartz",
+    "target_model_family": "anthropic/claude-haiku"
+  },
+  "git": {
+    "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "audit_branch": "research/wave25-X-D-su5-readiness-audit",
+    "quarantined_commits_excluded": [
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+      "417c8bef2b3726c30a28f50eb7ae417347029945"
+    ]
+  },
+  "target": {
+    "folder": "exploratory/wave25_D_su5_readiness",
+    "gate_commit": "3adea8e",
+    "final_commit": "d959b639f8d21dc77ebb24cdbba831818578071b",
+    "design_gate_sha256": "4e58b27e89186d1a324244fd2751e2fdbeb069d775e9417b9dcdef0facbe1559",
+    "results_sha256": "1ee5fac53361ae9a421b87351364fe9f260a86f6874d1f6e0cf3803c966119c4",
+    "wave25_handoff_sha256": "6ca2342bc3c0e6fb173b82355e3ac8e4fff08c0f43c012b6bebd4657da1c68fa"
+  },
+  "upstream_24i_status": "UNAUDITED (pending X24I; all SU(5) projections carry this explicit dependency)",
+  "pinned_24i_inputs": {
+    "root": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave24-track24i-ikkt-unpolarized-reweighting-preflight-2026-12-04",
+    "files": {
+      "results.json": "176eebac4fafa50050717cbd19e6f9eb1af12bbbe76905edfe77d173eb91a5d3",
+      "design_gate.json": "9fb971ad1bd10c55ec1719f4e7356d1a410020b2e73ab4b0a113d3c1fdbb1b11",
+      "su4.json": "5d9f9cb3f4ea684533d6e22909279a7138c352905678d28483b095a5d748e075",
+      "calibration.json": "d9263a7f72353084c62ed0dd706cc1798f3c2e3d0a36483cacf35afb64500dcf",
+      "runtime_projection.json": "f09da91a57d80d8088476deb91fb93e5ad1fd057e449835fb6d9d94221158fc4",
+      "next_step.md": "5c602db44a8b4aa823fd65865fa4b1afa5cf5b1a70793ba9a7c892fa67253d62"
+    }
+  },
+  "probes": {
+    "P1_provenance_and_hygiene": {
+      "description": "Verify clean ancestry, gate immutability 3adea8e->d959b63, 24I input digests, Erratum 51 verdict/grade-flip hygiene, Erratum 33 reachability, and replay target pytest suite cleanly.",
+      "pass_if": "Zero quarantined ancestors, gate immutable, 6/6 input digests match, target pytest passes with 0 failed/skipped/warnings, and strict JSON/banned-token checks pass."
+    },
+    "P2_independent_ladder_recompute": {
+      "description": "Recompute from scratch (importing zero lines from target) all N=2,3,4 sweep costs, exponents q23/q34, phi(5) extrapolations, 5 cost-law pilot grids, 14-30 vs 40-min single-setting boundaries, and 24 core-h production SNRs.",
+      "tolerance_rel": 1e-11,
+      "pass_if": "All reproduced scalars match d959b63 results.json within tolerance_rel and reproduce target overall grades CONDITIONAL / PROD-ADEQUATE."
+    },
+    "P3_stress_and_variance_physics": {
+      "description": "Audit statistical/physics assumptions: (a) raw 24I phase SD vs worst-case real-concentrated variance bound sqrt(1 - phi(5)^2) = 0.920 vs uniform-circle 1/sqrt(2); (b) phi(5) uncertainty propagation from 24I SU(3)/SU(4) SEs; (c) HMC step-size scaling factor (D5/D4)^(1/4) = (384/240)^(1/4) = 1.1247.",
+      "pass_if": "Exact sensitivity bounds computed and reported; target verdict either holds or any boundary shift under worst-case sd_max or propagated phi(5) SE is classified."
+    },
+    "P4_lean_formalization": {
+      "description": "Prove in pure-Init Lean 4.36.0 (0 sorry, 0 warnings, standard axioms only, >= 3 live failing mutations): D(N)=16(N^2-1) and Ward targets 18(N^2-1); (5/4)^3 < (384/240)^3; dense 14-30 structural infeasibility (n_post < 400); block boundary 160*tau <= n_post; phase variance upper bound Var <= 1 - phi^2.",
+      "pass_if": "All theorems compile cleanly with zero sorry/warnings, axiom check passes, and >= 3 live mutations fail compilation."
+    },
+    "P5_spark_su5_throughput": {
+      "description": "Tracked SSH micro-benchmark on DGX Spark (100.76.107.42, $0 cloud cost, <=16 threads, pure dense antisymmetric Pfaffian + bosonic commutator force timing at D in {48, 128, 240, 384}, NO Monte Carlo / NO Complex Langevin / NO linear contour) to supply the measured GPU/CPU throughput ratio missing from d959b63.",
+      "pass_if": "Tracked Spark benchmark completes cleanly and yields measured CPU/GPU sweep times at D=384 to populate a concrete DGX Spark SU(5) job spec; OPEN if Spark environment lacks required FP64/linalg stack."
+    }
+  },
+  "verdict_rules": {
+    "probe_grades": ["VERIFIED_PASS", "AMENDED", "FAIL", "OPEN"],
+    "overall_verdicts": ["CONFIRMED", "CONFIRMED-WITH-AMENDMENTS", "REFUTED", "INCOMPLETE"],
+    "rule": [
+      "REFUTED if any of {P1, P2, P3, P4} is FAIL.",
+      "INCOMPLETE if any required core probe in {P1, P2, P3, P4} is OPEN.",
+      "CONFIRMED if P1..P4 are all VERIFIED_PASS and P5 is VERIFIED_PASS or OPEN (if P5 was purely contingent).",
+      "CONFIRMED-WITH-AMENDMENTS if no probe is FAIL, P1..P4 are all in {VERIFIED_PASS, AMENDED}, and at least one probe in {P1, P2, P3, P4, P5} is AMENDED (e.g., worst-case variance/SE shift, Erratum 51/33 audit note, or Spark throughput amendment)."
+    ]
+  },
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "no_git_push_or_pr": true,
+    "no_paper_edits": true,
+    "no_complex_langevin_or_linear_contour": true,
+    "mac_load_limit": 24.0,
+    "max_threads_local": 2,
+    "max_threads_spark": 16
+  }
+}
