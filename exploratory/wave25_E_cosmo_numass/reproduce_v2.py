@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D86).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D87).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -44,7 +44,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): mutants M7 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
+Outside this work (later slices): mutants M8 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
 replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
@@ -124,6 +124,8 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # "linear" (M6, D86) reads the central floors as A + B, with no square roots, for that run only: run_checks sets
 # CENTRAL_LINEAR, and floor_sign, floor_enclosure and floor_truncation read it, so every reader of a central floor sees
 # it. The radicands are unchanged, so check_rule_b, which reads them, does not fire.
+# "flag" (M7, D87) moves the flag_fc_0p053 threshold to the target for check_T14 only. No label reads a flag, so only
+# the flag record of R02 and R28 changes.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -143,6 +145,7 @@ MUTANTS = {
     "M4": ("kill_value", "0.0642"),
     "M5": ("ic19", "central floors from the IC19 best fits: NO b 2.534e-3, IO c 2.510e-3"),
     "M6": ("linear", "central floors without square roots: NO a + b, IO c + (c - a)"),
+    "M7": ("flag", "0.0588"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -154,9 +157,11 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              "M3": ["points", "rows"],
              "M4": ["T17", "T22", "T24", "T32", "T33", "points", "rows"],
              "M5": ["T22", "T24", "T32", "T34", "points", "rule_b"],
-             "M6": ["T22", "T24", "T32", "T34", "points", "rows"]}
-# The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill.
-KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22")
+             "M6": ["T22", "T24", "T32", "T34", "points", "rows"],
+             "M7": ["T14"]}
+# The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
+# with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes.
+KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22", "T14")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
 EXPECTED_CROSSINGS = ("I05", "I11", "I12", "I14", "I19", "I21", "I24", "I27", "I30", "I43")
 
@@ -1097,6 +1102,8 @@ FLAG_BOUNDARY = {"R24": ("0.126", "flag_w0wa_desy5_fc_0p126", False),
 # gate M14: the two named flags with >= in place of >; the gate says that the rows which change are R24 and R26
 M14_FLAGS = ("flag_w0wa_desy5_fc_0p126", "flag_w0wa_fc_0p177")
 M14_GATE_ROWS = ["R24", "R26"]
+# M7 (D87): the Feldman-Cousins 0.053 eV flag. The mutant moves it to its target for T14 only, and no label reads a flag.
+M7_FLAG = "flag_fc_0p053"
 
 
 def flag_thresholds(gate):
@@ -1121,12 +1128,18 @@ def strict_flags(s, th_by_flag):
     return {name: s > th for name, th in th_by_flag.items()}
 
 
-def check_T14(gate):
+def check_T14(gate, override=None):
     """T14 (D76). Returns (failures, record); nothing is written. Every flag of every row follows the strict rule. The
     four boundary rows carry the sums the gate names, and each named flag is off at its threshold and on one step above
     it, both as the gate tabulates them and by the rule itself. The non-strict reading of the two named flags (M14, a
-    control) changes exactly the rows the gate names."""
+    control) changes exactly the rows the gate names. override (M7, D87) replaces named thresholds for this call only;
+    None reads the gate's own thresholds, and an unknown flag name is refused."""
     th = flag_thresholds(gate)
+    if override is not None:
+        unknown = sorted(set(override) - set(th))
+        if unknown:
+            raise KeyError(unknown)
+        th = {name: override.get(name, value) for name, value in th.items()}
     names = sorted(th)
     fails = []
     for r in gate["rows"]:
@@ -1450,6 +1463,7 @@ def _run_checks(gate28, gate29, mutant=None):
     survival_at_kill = False
     lightest_off = False
     kill_value = None
+    flag_override = None
     rendering = "exact"
     if mutant is not None:
         kind, target = MUTANTS[mutant]
@@ -1470,6 +1484,8 @@ def _run_checks(gate28, gate29, mutant=None):
             kill_value = dec_fraction(target)   # M4 (D84): the kill sum of both orderings is the 0.0642 eV bound
         elif kind == "ic19":
             pass                                # M5 (D85): central_edge reads CENTRAL_IC19, which run_checks sets
+        elif kind == "flag":
+            flag_override = {M7_FLAG: dec_fraction(target)}   # M7 (D87): only check_T14 reads the moved threshold
         elif kind == "linear":
             pass                                # M6 (D86): the floor readers read CENTRAL_LINEAR, which run_checks sets
         elif kind == "interval":
@@ -1501,7 +1517,7 @@ def _run_checks(gate28, gate29, mutant=None):
     fails["T28"], joint_outcomes = check_T28(gate29, th)
     fails["T17"], interval_outcomes = check_T17(gate29, th, compare_ends)
     fails["T24"], subregion_outcomes = check_T24(gate29, th, clip)
-    fails["T14"], flag_record = check_T14(gate29)
+    fails["T14"], flag_record = check_T14(gate29, flag_override)
     fails["T21"], sum_only_record = check_T21(gate29)
     fails["T22"], reported_record = check_T22(gate29, rendering, th)
     return fails, {"edges": edge_records, "t34_rows": t34_rows, "points": n_points, "refs": len(refs),
@@ -1552,7 +1568,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D86",
+        "decision": "D87",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1575,7 +1591,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M7-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M13, M14, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M8-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M13, M14, M30, M33, M38, M39 and M42 are "
                             "registered)", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }

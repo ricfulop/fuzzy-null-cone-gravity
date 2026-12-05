@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D86).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D87).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -900,6 +900,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M4", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
     ("M5", ["T22", "T24", "T32", "T34", "points", "rule_b"]),
     ("M6", ["T22", "T24", "T32", "T34", "points", "rows"]),
+    ("M7", ["T14"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1319,6 +1320,42 @@ def test_M6_reports_the_floor_brackets_outside_the_roster_and_the_gate_T1_is_not
     assert "T21" not in rp.KILL_CHECKS
     assert "T1" not in fails
     assert fails["T34_gap_claim"] == base["T34_gap_claim"]   # the printed gap claim is the same as the baseline's
+
+
+# ---------------------------------------------------------------- M7, the Feldman-Cousins 0.053 eV flag at 0.0588 eV (D87)
+
+def test_M7_moves_one_threshold_and_flips_exactly_R02_and_R28(gates):
+    _, gate29 = gates
+    assert rp.flag_thresholds(gate29)[rp.M7_FLAG] == F("0.053")
+    fails, _ = rp.check_T14(gate29, {rp.M7_FLAG: F("0.0588")})
+    assert sorted(item.split(":")[0] for item in fails) == ["R02 flag_fc_0p053", "R28 flag_fc_0p053"]
+    with pytest.raises(KeyError):
+        rp.check_T14(gate29, {"flag_fc_0p0588": F("0.0588")})    # an unknown flag name is refused, not added
+
+
+def test_M7_kills_only_by_T14_and_leaves_the_gate_and_every_label_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M7")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == ["T14"]
+    assert fails["rows"] == [] and fails["points"] == []   # no label reads a flag
+
+
+def test_M7_strict_probes_at_the_moved_threshold_read_off_off_on():
+    eps = F(1, 10 ** 24)
+    probes = (F("0.0588") - eps, F("0.0588"), F("0.0588") + eps)
+    assert [rp.strict_flags(s, {rp.M7_FLAG: F("0.0588")})[rp.M7_FLAG] for s in probes] == [False, False, True]
+
+
+def test_T14_joins_the_roster_at_D87_and_no_other_registered_mutant_moves_a_flag(gates):
+    """#6991 (calcite): on the D85 head T14 fails on none of the registered mutants, and an M7 injection trips only T14.
+    D87 adds T14 to KILL_CHECKS, so the roster grows by one check and no other kill set changes."""
+    gate28, gate29 = gates
+    assert "T14" in rp.KILL_CHECKS
+    for name in rp.MUTANTS:
+        fails, _ = rp.run_checks(gate28, gate29, name)
+        assert (fails["T14"] == []) == (name != "M7"), name
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

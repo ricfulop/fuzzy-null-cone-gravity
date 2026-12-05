@@ -971,3 +971,22 @@ Tests. test_e_cosmo_v2.py collects 159 tests (152 before): six new (the switch, 
 Still open in this slice: M7 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by reference (T31, pending), and the T1 check named by the gate for M5 and M6. For the gate's owner: the M6 scope above, the T21 roster question (now M5 and M6), and the M8 annotation that omits R22 (#6896, #6924).
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (181 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, twenty-seventh commit (E-cosmo D87)
+
+M7 is registered: the Feldman-Cousins 0.053 eV flag moved to 0.0588 eV (gate v2.9, the M7 line). Its kill set is T14 alone, and T14 joins KILL_CHECKS in this commit:
+
+- **M7** (kind "flag", target 0.0588) overrides the flag_fc_0p053 threshold for the one call of check_T14 (override, M7_FLAG). No label reads a flag, so only the flag record moves. Two rows change, R02 and R28, each True on the gate and False under the mutant (test: exactly those two, and an unknown flag name is refused).
+- **Roster.** T14 was a non-roster check since D76. Adding it changes no current record: T14 is clean on the gate and empty under every registered key (test: the roster test runs all 19 keys and checks that T14 is empty for each except M7). This follows calcite's D85 roster audit (#6991).
+- **Strict probes** at the moved threshold: 0.0588 minus 1e-24 and 0.0588 are off, and 0.0588 plus 1e-24 is on (test).
+- **Unchanged:** rows and points (the label checks), every other kill check, the gate (test: the gate equals its deep copy after the run), and the baseline (only T34_gap_claim is FAIL).
+
+Scope for the gate's owner. The gate's M7 line names the flags, not a check. The roster change above is the lane's choice, made because it is measured to change no record; the gate owner may revert it, in which case M7 reports its flag change without a kill. T21 stays outside the roster; it now fails on M5 and on M6 (four bracket messages each), so its roster question covers both.
+
+Results sha256 b0438856d42ced07cdf4992d332e582819a41b4bd29782773d578349aa75e801 (was e1312fcd8d1163978ab654bb5fc41bb02747118cbf8c5bde7561422b89adf078). Against D86 the file differs only in the decision field (D87), the M7 entry (expected T14, kills T14), and the open list (M8 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 are open; M1 to M7, M13, M14, M30, M33, M38, M39 and M42 are registered). All 19 mutants have as_expected true, and the baseline checks are unchanged (only T34_gap_claim is FAIL).
+
+Tests. test_e_cosmo_v2.py collects 164 tests (159 before): four new (the one-threshold flip, the kill and the gate, the strict probes, and the roster test over all 19 keys) and one parametrized kill case (M7). 164 v2 tests and 22 v1 tests pass under -W error with 0 skipped (186 in total). Regenerate the results before the suite.
+
+Still open in this slice: M8 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by reference (T31, pending), and the T1 check named by the gate for M5 and M6. For the gate's owner: the M8 annotation omits R22 (#6896, #6924, #6964, #7037), so M8's record will name R22; and the T1 inventory (#7129): the six live values and the two box roots pass their Rule E brackets now, while the 16 derived values are withdrawn from v2.4 on and would need a pinned historical reference.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (186 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
