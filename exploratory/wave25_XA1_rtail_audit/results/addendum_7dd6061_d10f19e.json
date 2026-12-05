@@ -1,0 +1,159 @@
+{
+  "addendum": "X-A1-Rtail Addendum: Cross-Family Audit of cipher 7dd6061 & d10f19e + All-l >= 200 Large-x Ig1 Theorem",
+  "audited_commits": {
+    "cinf_cert": "7dd606186a69ec99ff2631a9d2c662682e5cf696",
+    "tail_lemma_a": "d10f19e2ceea08bb17b29df223e0e5ec8aea4b43"
+  },
+  "cipher_7dd6061_cinf_audit": {
+    "verdict": "VERIFIED_PASS",
+    "method_checks": {
+      "dlmf_11_5_2_completely_monotone_K0_K1_sound": true,
+      "dlmf_10_18_iii_xM1sq_decreasing_sound": true,
+      "derivative_identity_bCprime_sound": true
+    },
+    "per_c1_comparison": {
+      "30": {
+        "cipher_7dd6061_certified": true,
+        "ours_5570d97_certified": true,
+        "cipher_tail_f_lower_at_1000": 18.729277579460618,
+        "match": true
+      },
+      "29": {
+        "cipher_7dd6061_certified": true,
+        "ours_5570d97_certified": true,
+        "cipher_tail_f_lower_at_1000": 9.353892639702156,
+        "match": true
+      },
+      "28.1": {
+        "cipher_7dd6061_certified": true,
+        "ours_5570d97_certified": true,
+        "cipher_tail_f_lower_at_1000": 0.9160461939195421,
+        "match": true
+      },
+      "28.01": {
+        "cipher_7dd6061_certified": true,
+        "ours_5570d97_certified": true,
+        "cipher_tail_f_lower_at_1000": 0.0722615493412807,
+        "match": true
+      },
+      "28.0033": {
+        "cipher_7dd6061_certified": false,
+        "ours_5570d97_certified": false,
+        "cipher_neg_witness_b": 296.0625,
+        "cipher_neg_witness_val": -2.1829947965972743e-12,
+        "independent_arb_val_at_296p0625": -2.1829947965972743e-12,
+        "witness_confirmed_strictly_negative": true,
+        "match": true
+      }
+    }
+  },
+  "cipher_d10f19e_lemma_a_audit": {
+    "verdict": "VERIFIED_WITH_SCOPE",
+    "universal_closed_form": "mu_j(c1) = 15*(j-1)*((c1-84)*j - 84) / (2*(j+1)*(j+2)*(j+3)*(2j+3)*(2j+5)*(2j+7))",
+    "holds_universally_for_all_j_ge_2_and_c1_le_84": true,
+    "ig2_alternating_scope_note": "d10f19e's A(x) >= |mu_2| x^2 applies ONLY to Ig1 (-int phi y/(1-y)); for Ig2 (+int phi y/(1+y)), |mu_j| is strictly decreasing for all j>=2 and c1<=84, yielding the tighter alternating lower bound A_2(x) >= (|mu_2| - |mu_3| x) x^2 >= (|mu_2| - |mu_3|) x^2 (~30.8% of |mu_2| at x=1).",
+    "per_c1_results": {
+      "28.0033": {
+        "cipher_mu2_exact_match": true,
+        "exact_mu2": "-979967/27720000",
+        "exact_mu3": "-279989/11440000",
+        "ig1_A1_lower_coeff_abs_mu2": 0.03535234487734488,
+        "ig2_A2_strict_alternating_lower_coeff_at_x1": 0.01087778194028194,
+        "ig2_over_ig1_ratio_at_x1": 0.307696,
+        "ig2_requires_separate_bound_from_ig1": true
+      },
+      "28.01": {
+        "cipher_mu2_exact_match": true,
+        "exact_mu2": "-9799/277200",
+        "exact_mu3": "-8399/343200",
+        "ig1_A1_lower_coeff_abs_mu2": 0.03534992784992785,
+        "ig2_A2_strict_alternating_lower_coeff_at_x1": 0.010877317127317127,
+        "ig2_over_ig1_ratio_at_x1": 0.307704,
+        "ig2_requires_separate_bound_from_ig1": true
+      },
+      "28.1": {
+        "cipher_mu2_exact_match": true,
+        "exact_mu2": "-89/2520",
+        "exact_mu3": "-839/34320",
+        "ig1_A1_lower_coeff_abs_mu2": 0.03531746031746032,
+        "ig2_A2_strict_alternating_lower_coeff_at_x1": 0.010871073371073372,
+        "ig2_over_ig1_ratio_at_x1": 0.30781,
+        "ig2_requires_separate_bound_from_ig1": true
+      },
+      "29": {
+        "cipher_mu2_exact_match": true,
+        "exact_mu2": "-97/2772",
+        "exact_mu3": "-83/3432",
+        "ig1_A1_lower_coeff_abs_mu2": 0.03499278499278499,
+        "ig2_A2_strict_alternating_lower_coeff_at_x1": 0.010808635808635808,
+        "ig2_over_ig1_ratio_at_x1": 0.308882,
+        "ig2_requires_separate_bound_from_ig1": true
+      },
+      "30": {
+        "cipher_mu2_exact_match": true,
+        "exact_mu2": "-8/231",
+        "exact_mu3": "-41/1716",
+        "ig1_A1_lower_coeff_abs_mu2": 0.03463203463203463,
+        "ig2_A2_strict_alternating_lower_coeff_at_x1": 0.01073926073926074,
+        "ig2_over_ig1_ratio_at_x1": 0.310096,
+        "ig2_requires_separate_bound_from_ig1": true
+      }
+    }
+  },
+  "all_l_ge_200_large_x_ig1_theorem": {
+    "method": "Exact 1-IBP Legendre-ODE identity (zero boundary terms on [0,1]) + Antonov-Kholshevnikov/Bernstein |P_l(cos th)| <= sqrt(2/(pi nu sin th)) + rigorous Arb x-uniform upper bound on I_F(x) with analytic endpoint integrals + exact Lemma A A_1(x) >= |mu_2| x^2",
+    "per_c1_certified_domains": {
+      "28.0034": {
+        "c1": "140017/5000",
+        "ell_min": 200,
+        "I_F_rigorous_arb_upper_bound": 150.63684217545187,
+        "K_ibp_rigorous_upper_bound": 21.2470664461554,
+        "mu2_abs": 0.0353523088023088,
+        "certified_x_crit_at_ell_min": 0.12139006789383656,
+        "certified_b_crit_at_ell_min": 139.71272063558428,
+        "mass_fraction_of_unit_interval_certified_for_all_l_ge_ell_min": 0.8786
+      },
+      "28.01": {
+        "c1": "2801/100",
+        "ell_min": 200,
+        "I_F_rigorous_arb_upper_bound": 150.65214413761137,
+        "K_ibp_rigorous_upper_bound": 21.249224761492233,
+        "mu2_abs": 0.03534992784992785,
+        "certified_x_crit_at_ell_min": 0.12139637765912416,
+        "certified_b_crit_at_ell_min": 139.7163516699632,
+        "mass_fraction_of_unit_interval_certified_for_all_l_ge_ell_min": 0.8786
+      },
+      "28.1": {
+        "c1": "281/10",
+        "ell_min": 200,
+        "I_F_rigorous_arb_upper_bound": 150.86081808034885,
+        "K_ibp_rigorous_upper_bound": 21.278657860745337,
+        "mu2_abs": 0.03531746031746032,
+        "certified_x_crit_at_ell_min": 0.12148243381272655,
+        "certified_b_crit_at_ell_min": 139.76586435721794,
+        "mass_fraction_of_unit_interval_certified_for_all_l_ge_ell_min": 0.8785
+      },
+      "29": {
+        "c1": "29",
+        "ell_min": 200,
+        "I_F_rigorous_arb_upper_bound": 152.96015106868825,
+        "K_ibp_rigorous_upper_bound": 21.574765153301968,
+        "mu2_abs": 0.03499278499278499,
+        "certified_x_crit_at_ell_min": 0.12234728786082967,
+        "certified_b_crit_at_ell_min": 140.26249047877795,
+        "mass_fraction_of_unit_interval_certified_for_all_l_ge_ell_min": 0.8777
+      },
+      "30": {
+        "c1": "30",
+        "ell_min": 200,
+        "I_F_rigorous_arb_upper_bound": 155.3231390612135,
+        "K_ibp_rigorous_upper_bound": 21.908060528879307,
+        "mu2_abs": 0.03463203463203463,
+        "certified_x_crit_at_ell_min": 0.12331834481550033,
+        "certified_b_crit_at_ell_min": 140.8180143471611,
+        "mass_fraction_of_unit_interval_certified_for_all_l_ge_ell_min": 0.8767
+      }
+    }
+  },
+  "cpu_seconds": 0.1
+}

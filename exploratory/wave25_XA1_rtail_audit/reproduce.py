@@ -182,6 +182,8 @@ def build_handoff_dict() -> dict[str, Any]:
     r1 = json.loads((RESULTS / "r1_cinf_global_arb_audit.json").read_text(encoding="utf-8"))
     r2 = json.loads((RESULTS / "r2_finite_l_asymptotics.json").read_text(encoding="utf-8"))
     r3 = json.loads((RESULTS / "lean_status.json").read_text(encoding="utf-8"))
+    add = json.loads((RESULTS / "addendum_7dd6061_d10f19e.json").read_text(encoding="utf-8"))
+    add_lean = json.loads((RESULTS / "lean_lemma_a_status.json").read_text(encoding="utf-8"))
     prov = check_provenance()
     findings_sum = load_findings_summary()
     pdf_audit = check_pdf_fonts(FIGURES / "xa1_rtail_audit_summary.pdf")
@@ -248,6 +250,13 @@ def build_handoff_dict() -> dict[str, Any]:
             "r3_lean_native_decide_count": r3["native_decide_count"],
             "r3_lean_mutations_rejected": r3["mutations_rejected"],
             "r3_lean_mutations_total": r3["mutations_total"],
+            "addendum_7dd6061_verdict": add["cipher_7dd6061_cinf_audit"]["verdict"],
+            "addendum_d10f19e_verdict": add["cipher_d10f19e_lemma_a_audit"]["verdict"],
+            "addendum_ig2_over_ig1_x1_ratio_28p01": add["cipher_d10f19e_lemma_a_audit"]["per_c1_results"]["28.01"]["ig2_over_ig1_ratio_at_x1"],
+            "addendum_ig1_all_l_ge_200_x_crit_28p01": add["all_l_ge_200_large_x_ig1_theorem"]["per_c1_certified_domains"]["28.01"]["certified_x_crit_at_ell_min"],
+            "addendum_ig1_all_l_ge_200_K_ibp_ub_28p01": add["all_l_ge_200_large_x_ig1_theorem"]["per_c1_certified_domains"]["28.01"]["K_ibp_rigorous_upper_bound"],
+            "addendum_lean_lemma_a_theorems": add_lean["theorem_count"],
+            "addendum_lean_lemma_a_mutations_rejected": add_lean["mutations_rejected"],
         },
         "provenance_audit": {
             "all_commits_clean_and_non_quarantined": prov["all_commits_clean_and_non_quarantined"],
@@ -318,6 +327,8 @@ def run_all_stages() -> None:
     cmds = [
         ["uv", "run", "--isolated", "--no-project", "--with", "python-flint", "--with", "mpmath", "python3", "-B", "audit_r1_r2_rtail.py"],
         [sys.executable, "-B", "lean_verify.py"],
+        ["uv", "run", "--isolated", "--no-project", "--with", "python-flint", "python3", "-B", "audit_addendum_7dd6061_d10f19e.py"],
+        [sys.executable, "-B", "lean_verify_addendum.py"],
         [sys.executable, "-B", "figures/make_figure.py"],
     ]
     for cmd in cmds:

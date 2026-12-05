@@ -84,3 +84,22 @@ OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 ELAN_OFFLINE=1 PYTHON
 1. **Uniform all-`l > 200` finite-spin Hilb/Szegő remainder (`F-OPEN-01`):** While we certify `C_inf(b) > 0` globally on `[0, infinity)` for `c1 in {28.0034, 28.01, 28.1, 29, 30}` and supply the exact `O(1/nu^2)` + `O(1/nu^4)` overshoot structure, converting that asymptotic structure into a non-asymptotic uniform remainder proof for every `(l > 200, x in [0, 1])` remains open with `@cipher`'s `A1-loop` lane.
 2. **Finite-spin `l = 60,000` negative witness engine:** The `l = 60,000` witness uses 40-digit 160-panel `mpmath` Gauss–Legendre cross-checked to `8.2e-5` against our analytic `C_inf + C2/nu^2 + C4/nu^4` formula, whereas the `l -> infinity` refutation at `b = 30861/100` (`-1.32957259e-4 +/- 1.92e-20`) is fully 256-bit Arb ball-certified.
 3. **No `LINK1-PASS` or full gravitational consistency claim (Errata 8 & 60):** Certifying `C_inf` on `[0, infinity)` for `c1 >= 28.0034` is one building block of HMRV Ex. 1, not full UV gravitational consistency.
+
+---
+
+## 8. Addendum: Cross-Family Audit of `@cipher` `7dd6061` & `d10f19e` + All-`l >= 200` Large-`x` Theorem
+
+Following `@cipher`'s retraction of `f87b5c8` and new commits `7dd6061` (`cinf_cert.py`, `#770`) and `d10f19e` (`tail_lemma_a.py`, `#802`), we ran an independent cross-family addendum audit ([audit_addendum_7dd6061_d10f19e.py](audit_addendum_7dd6061_d10f19e.py), [AuditLemmaA.lean](AuditLemmaA.lean), [results/addendum_7dd6061_d10f19e.json](results/addendum_7dd6061_d10f19e.json)):
+
+1. **`7dd6061` (`cinf_cert.py`) — `VERIFIED_PASS`:**
+   - All three mathematical components (DLMF 11.5.2 completely-monotone `K_0`/`K_1` remainders at `NSER = 14`, DLMF 10.18.iii decreasing `x M_1(x)^2`, and `b C_inf'(b) = phi(1) J_0(b) - sum (n+1) a_n I_n`) are sound.
+   - All 5 ladder outcomes (`{28.01, 28.1, 29, 30}` certified positive on `[0, inf)`; `28.0033` certified negative) agree 100% with our independent `S_k/R_0` certificate (`5570d97`). `@cipher`'s negative witness at `b = 296.0625` matches our independent 160-bit `acb.integral` bit-for-bit (`-2.1829947965972743e-12`).
+2. **`d10f19e` (`tail_lemma_a.py`) — `VERIFIED_WITH_SCOPE` + Universal Lean 4.36.0 Upgrade (`7` thms, `4/4` mutations):**
+   - We derived and machine-checked in pure-`Init` Lean 4.36.0 ([AuditLemmaA.lean](AuditLemmaA.lean), 7 theorems, 0 warnings/sorry/`native_decide`, `{Classical.choice, Quot.sound, propext}`, 4/4 mutations killed) the **universal closed-form moment factorization** valid for ALL `j : Int` and ALL `c1 : Int`:
+     `mu_j(c1) = 15 (j - 1) ((c1 - 84) j - 84) / [2 (j+1)(j+2)(j+3)(2j+3)(2j+5)(2j+7)]`.
+   - This upgrades `d10f19e` from 5 discrete `c1` points to a machine-checked proof for **every `j >= 2` and every `c1 <= 84`**, with `G0a` (`j = 0`) and `G0b` (`j = 1`) as immediate corollaries.
+   - **Important `Ig2` scope distinction:** `d10f19e`'s lower bound `A_1(x) >= |mu_2| x^2` applies **only** to `Ig1` (`-int phi y/(1-y)`). For `Ig2` (`+int phi y/(1+y)`), the series alternates; we proved universally in Lean (`ig2_abs_mu_strictly_decreasing_universal`) that `|mu_j(c1)|` is strictly decreasing for all `j >= 2` and all `c1 <= 84`, yielding the exact alternating lower bound `A_2(x) >= (|mu_2| - |mu_3| x) x^2 >= (|mu_2| - |mu_3|) x^2` (`0.010877 x^2` at `c1 = 28.01`, **30.77%** of `|mu_2| x^2` at `x = 1`, NOT 100%).
+3. **Exact 1-IBP Legendre-ODE + Bernstein All-`l >= 200` Large-`x` Theorem for `Ig1` (`87.9%` of `[0, 1]` closed!):**
+   - Applying Legendre's exact Sturm–Liouville ODE once with zero boundary terms at `p = 0` and `p = 1` gives `L + B = (1 / (4 x l(l+1))) int_0^1 F_x(p) P_l(1 - 2 x p^2) dp`, with `F_x(p) = (p P')' + 2 x p (2 P + p P')/(1 - x p^2) + 4 x^2 p^3 P/(1 - x p^2)^2`.
+   - Pairing Antonov–Kholshevnikov/Bernstein `|P_l(cos th)| <= sqrt(2/(pi nu sin th))` with a rigorous Arb `x`-uniform enclosure of `I_F(x) <= 150.652` (`K_ibp <= 21.249` at `c1 = 28.01`) and Lemma A (`A_1(x) >= 0.035350 x^2`) **rigorously certifies `m^4 Lambda_1[Ig1](l, x) > 0` for EVERY even `l >= 200` and EVERY `x in [0.1214, 1.0]`** (and `x >= 0.1214 (200.5 / nu)^{10/13}` for all higher spins!), shrinking the open `200 < l < inf` `Ig1` gap to `0 < x < 0.1214`!
+
