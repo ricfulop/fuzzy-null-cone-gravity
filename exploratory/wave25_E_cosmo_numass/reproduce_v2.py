@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D109).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D110).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -55,7 +55,7 @@ Scope so far:
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
     bracket, and no bracket or long decimal appears in the handoff. It kills M5, the one mutant it measures.
 
-Outside this work (later slices): mutants M24 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M23, M30, M33, M38, M39 and M42 are registered).
+Outside this work (later slices): mutants M25 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M24, M30, M33, M38, M39 and M42 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -167,6 +167,10 @@ _JOINT_HULL_OFF = contextvars.ContextVar("e_cosmo_joint_hull_off", default=False
 # label of its one in-box endpoint, unclipped, where M33 clips it to the box edge. False outside a run; run_checks sets it for
 # the M23 run only.
 _STRADDLE_INBOX = contextvars.ContextVar("e_cosmo_straddle_inbox", default=False)
+# D110: the M24 switch of the run in progress (calcite #10039: M24 alone, in gate order): the two IO box corners are exchanged in
+# box_edge, so S_min takes the upper corner's radicands and S_max the lower corner's. False outside a run; run_checks sets it for
+# the M24 run only.
+_IO_CORNER_SWAP = contextvars.ContextVar("e_cosmo_io_corner_swap", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -270,6 +274,8 @@ MUTANTS = {
                           "equal-bound delegation, which are kept"),
     "M23": ("straddle_inbox", "a straddling interval takes the label of its one in-box endpoint, unclipped; a straddle with no "
                               "in-box endpoint stays UNRESOLVED_INTERVAL"),
+    "M24": ("io_corners", "IO box corners exchanged: S_min takes the upper corner's radicands and S_max the lower corner's, for IO "
+                          "edges only; each edge keeps its corner name"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -306,7 +312,12 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              # M23 (D109): measured under the mutant (calcite #9921, the gate-order ruling of #9789); not a gate name. Its straddle
              # flips are I05, I11, I12, I14, I19, I21 and I27; the gate's M23 line names I05, I11, I12 and I14 as changed at freeze, and
              # the kill set follows the measured flips.
-             "M23": ["T17", "T24"]}
+             "M23": ["T17", "T24"],
+             # M24 (D110): measured under the mutant (calcite #10039, gate order); not a gate name. Its 18 label flips are the nine
+             # freeze fixtures (B06, B13, I10, I11, R16, R17, R19, R22, R29) and B22, B23, B24, B30, I27, I28, I29, I30 and I31. The
+             # measured kill set reads T17, T22, T24, T31_handoff, T32, T33, T34, points, rows and rule_b. T21 also fails and is outside
+             # KILL_CHECKS, as under M5 and M6; I28, I29 and I31 are read by no check (the D77 gap).
+             "M24": ["T17", "T22", "T24", "T31_handoff", "T32", "T33", "T34", "points", "rows", "rule_b"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -318,7 +329,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # binary64 switch is off outside an M20 run, so no other kill set changes. M21 (D107) adds no check either: the roster is
 # unchanged, and the point rule 2 switch is off outside an M21 run. M22 (D108) adds no check either: T17, T23 and T28 already read
 # the joints it moves, and the hull switch is off outside an M22 run. M23 (D109) adds no check either: T17 and T24 already read
-# the straddles it moves, and the straddle switch is off outside an M23 run.
+# the straddles it moves, and the straddle switch is off outside an M23 run. M24 (D110) adds no check either: its measured kill
+# set reads checks that KILL_CHECKS already holds, and the IO corner switch is off outside an M24 run.
 KILL_CHECKS = ("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -497,15 +509,20 @@ def edge_name(ordering, corner, text):
 
 
 def box_edge(ordering, corner, lightest, name=""):
-    """Rule B: S_min and S_max of the closed 3-sigma box at a lightest mass x >= 0."""
+    """Rule B: S_min and S_max of the closed 3-sigma box at a lightest mass x >= 0. _IO_CORNER_SWAP (M24, D110) exchanges the
+    two IO corners for the M24 run only: S_min takes the upper corner's radicands and S_max the lower corner's. The edge keeps
+    its requested corner name, so the records and the reference lookups keep their labels."""
     x2 = lightest * lightest
-    if ordering == "NO" and corner == "min":
+    used = corner
+    if ordering == "IO" and corner in ("min", "max") and _IO_CORNER_SWAP.get():   # M24 (D110): the IO corners exchanged
+        used = "max" if corner == "min" else "min"
+    if ordering == "NO" and used == "min":
         A, B = x2 + A_LO, x2 + B_LO
-    elif ordering == "NO" and corner == "max":
+    elif ordering == "NO" and used == "max":
         A, B = x2 + A_HI, x2 + B_HI
-    elif ordering == "IO" and corner == "min":
+    elif ordering == "IO" and used == "min":
         A, B = x2 + C_LO, x2 + C_LO - A_HI
-    elif ordering == "IO" and corner == "max":
+    elif ordering == "IO" and used == "max":
         A, B = x2 + C_HI, x2 + C_HI - A_LO
     else:
         raise ValueError("no box corner for %s %s" % (ordering, corner))
@@ -2174,9 +2191,11 @@ def run_checks(gate28, gate29, mutant=None):
     rule2_token = _POINT_RULE2_RAISE.set(kind == "point_raise")   # M21 (D107): point rule 2 raises, M21 run only
     hull_token = _JOINT_HULL_OFF.set(kind == "joint_hull")   # M22 (D108): both joint hull exits are off, M22 run only
     straddle_token = _STRADDLE_INBOX.set(kind == "straddle_inbox")   # M23 (D109): a straddle takes its in-box endpoint, M23 run only
+    io_corner_token = _IO_CORNER_SWAP.set(kind == "io_corners")   # M24 (D110): the IO box corners are exchanged, M24 run only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _IO_CORNER_SWAP.reset(io_corner_token)
         _STRADDLE_INBOX.reset(straddle_token)
         _JOINT_HULL_OFF.reset(hull_token)
         _POINT_RULE2_RAISE.reset(rule2_token)
@@ -2296,6 +2315,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M22 (D108): classify_joint reads the hull switch, which run_checks sets
         elif kind == "straddle_inbox":
             pass                                # M23 (D109): classify_interval reads the straddle switch, which run_checks sets
+        elif kind == "io_corners":
+            pass                                # M24 (D110): box_edge reads the IO corner switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2387,7 +2408,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D109",
+        "decision": "D110",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2415,7 +2436,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M24-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M25-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M30, M33, M38, M39 and M42 are "
                             "registered)"],
     }
 

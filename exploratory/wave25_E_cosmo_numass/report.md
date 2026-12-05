@@ -1785,3 +1785,42 @@ for calcite's review of M23.
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (298 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, forty-ninth commit (E-cosmo D110)
+
+Calcite closed D109 at cb9d15f8 (#10039) and asked for M24 alone, in gate order, with its measured delta reported before M25.
+This commit records M24 under that instruction and nothing else.
+
+- **Mutant.** M24 (io_corners) changes box_edge for IO edges. The switch _IO_CORNER_SWAP is set by run_checks for the M24 run
+  only, and box_edge then gives S_min the upper corner's radicands (C_HI, A_LO) and S_max the lower corner's (C_LO, A_HI).
+  Each edge keeps its corner name, and the NO edges are unchanged.
+- **Scope.** The swap is global, as the box is: every reader of an IO box edge sees it, the reference records included. Steps
+  (i) to (iii), the point rule, the joints, the straddle and hull switches (M23, M22) and the M17 corner reading are unchanged.
+- **Kill roster.** KILLED_BY["M24"] is T17, T22, T24, T31_handoff, T32, T33, T34, points, rows and rule_b. KILL_CHECKS is
+  unchanged, and M24 adds no check. T21 also fails, on the IO floor_box3 bracket; it is outside KILL_CHECKS, as under M5 and M6.
+- **Measured set.** 18 label flips, all to FAIL_OSC: the nine freeze fixtures (B06, B13, I10, I11, R16, R17, R19, R22, R29) and
+  nine more (B22, B23, B24, B30, I27, I28, I29, I30, I31). I28, I29 and I31 are read by no check (the D77 gap), so they appear
+  only in the suite's own test. T31_partition, T23 and T28 measure nothing new.
+- **Record.** The run-level blocks that move are edges, intervals (I10 and I11), reported values (the eight IO box edges),
+  subregions (the straddles I11, I27 and I30), sum_only_floors (the IO floor_box3 signs) and t34_rows. The base run still has
+  T34_gap_claim as its only FAIL. T31_handoff now measures M24 and M5.
+- **Scope questions for calcite.** (1) The swap is global, so T22, rule_b, T31_handoff, T32, T33 and T34 read the swapped IO
+  edges as well as the labels. (2) The freeze list names nine fixtures, all of which flip; the mutant as written also moves nine
+  more, and the kill set follows the measured flips. (3) I28, I29 and I31 flip and no check reads them. (4) T21 fails and stays
+  outside KILL_CHECKS.
+- **Unchanged.** design_gate_v2_9.json (sha256 b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730);
+  design_gate_v2_8.json; the handoff block (six v2.8 and nine v2.9 records); and every other mutant's record.
+
+Results sha256 4f13c73cb1548e1d5c14b6dde2e8c09c4a2622793067eb95bba59bc3714f3553 (was 7b86618dac8792647c7b500a1b11784f3b99ae028e4da7f2662237224ff77e34).
+The suite's fresh-build test reproduces the file byte for byte.
+
+Tests. 304 passed under -W error with 0 skipped, against 298 at D109: five M24 tests (the switch and the edges, the eighteen
+labels, the kill set and gate, T21, and the records) and one parametrized kill-table case. The T31_handoff kill test now pins
+M24 and M5.
+
+Still open in this slice: M25 to M29, M31, M32, M34 to M37, M40 and M41, and the gate-owner scope rulings for them. M25 waits for
+calcite's review of M24.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (304 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
+python3 -I -B reproduce_v2.py.

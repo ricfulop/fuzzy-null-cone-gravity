@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D109).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D110).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -917,6 +917,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M21", ["T23", "T24", "T31_partition", "T32", "T33", "points", "rows"]),
     ("M22", ["T17", "T23", "T28"]),
     ("M23", ["T17", "T24"]),
+    ("M24", ["T17", "T22", "T24", "T31_handoff", "T32", "T33", "T34", "points", "rows", "rule_b"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -2648,6 +2649,109 @@ def test_M23_changes_only_the_interval_record_of_I05_I11_I12_I14_and_the_straddl
     assert sorted(moved) == M23_FLIPS
 
 
+# ---------------------------------------------------------------- M24, the IO box corners exchanged (D110)
+
+# calcite #10039 proceeds to M24 alone, in gate order. The gate's M24 line reads "IO box corners exchanged (S_min uses the upper
+# corner and S_max the lower); changed at freeze: fixtures B06, B13, I10, I11; rows R16, R17, R19, R22, R29". The switch
+# _IO_CORNER_SWAP is on for the M24 run only. box_edge then gives an IO edge the other corner's radicands: S_min takes the upper
+# corner (C_HI, A_LO) and S_max the lower corner (C_LO, A_HI). Each edge keeps its corner name, and the NO edges are unchanged.
+# The swap is global, because the box is: every reader of an IO box edge sees it, the reference records included. Measured on
+# 42362007 with the switch added: 18 label flips, all to FAIL_OSC. They are the nine freeze fixtures and B22, B23, B24, B30, I27,
+# I28, I29, I30 and I31. The kill set is T17 (I10, I11), T22 (the IO reported edges and floor), T24 (I11, I27, I30), T31_handoff
+# (the IO box3 floor and the two 0.0225 edges), T32, T33, T34, points (B06, B13, B22, B23, B24, B30), rows (R16, R17, R19, R22,
+# R29) and rule_b. T21 also fails, on the IO floor bracket, and is outside KILL_CHECKS, as under M5 and M6. I28, I29 and I31 are
+# read by no check (the D77 gap). M24 adds no check, and T31_partition and T23 measure nothing new.
+M24_FREEZE = ["B06", "B13", "I10", "I11", "R16", "R17", "R19", "R22", "R29"]
+M24_FLIPS = sorted(M24_FREEZE + ["B22", "B23", "B24", "B30", "I27", "I28", "I29", "I30", "I31"])
+M24_KILLS = ["T17", "T22", "T24", "T31_handoff", "T32", "T33", "T34", "points", "rows", "rule_b"]
+
+
+def _m24_on():
+    return rp._IO_CORNER_SWAP.set(True)
+
+
+def _m24_off(token):
+    rp._IO_CORNER_SWAP.reset(token)
+
+
+def test_M24_the_switch_is_off_outside_a_run_and_swaps_the_IO_corners_only_inside_one(gates):
+    _, gate29 = gates
+    assert rp._IO_CORNER_SWAP.get() is False
+    lightest = F(9, 400)                                             # 0.0225 eV
+    base = {c: rp.box_edge("IO", c, lightest, "") for c in ("min", "max")}
+    no_base = {c: rp.box_edge("NO", c, lightest, "") for c in ("min", "max")}
+    token = _m24_on()
+    try:
+        swapped = {c: rp.box_edge("IO", c, lightest, "") for c in ("min", "max")}
+        no_swapped = {c: rp.box_edge("NO", c, lightest, "") for c in ("min", "max")}
+        assert rp._STRADDLE_INBOX.get() is False and rp._JOINT_HULL_OFF.get() is False   # M24 leaves the other switches alone
+    finally:
+        _m24_off(token)
+    assert (swapped["min"].A, swapped["min"].B) == (base["max"].A, base["max"].B)     # S_min takes the upper corner's radicands
+    assert (swapped["max"].A, swapped["max"].B) == (base["min"].A, base["min"].B)     # S_max takes the lower corner's
+    assert swapped["min"].A == F(9, 400) ** 2 + rp.C_HI and swapped["min"].B == F(9, 400) ** 2 + rp.C_HI - rp.A_LO
+    assert swapped["min"].corner == "min" and swapped["max"].corner == "max"          # each edge keeps its corner name
+    for c in ("min", "max"):
+        assert (no_swapped[c].A, no_swapped[c].B) == (no_base[c].A, no_base[c].B)   # the NO edges are unchanged
+    assert rp._IO_CORNER_SWAP.get() is False
+
+
+def test_M24_changes_exactly_the_eighteen_labels_and_each_moves_to_FAIL_OSC(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m24_on()
+    try:
+        m24 = _all_outcomes(gate29, th)
+    finally:
+        _m24_off(token)
+    assert sorted(i for i in base if base[i] != m24[i]) == M24_FLIPS
+    assert len(M24_FLIPS) == 18
+    assert {m24[i] for i in M24_FLIPS} == {"FAIL_OSC"}
+    assert set(M24_FREEZE) <= set(M24_FLIPS)                        # the gate's freeze fixtures all flip
+
+
+def test_M24_fails_the_measured_kill_set_and_no_other_check_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M24")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M24_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M24_KILLS:
+            assert fails[name] == [], name
+    assert sorted(line.split(":", 1)[0] for line in fails["T17"]) == ["I10", "I11"]
+    assert sorted(line.split(":", 1)[0] for line in fails["T24"]) == ["I11", "I27", "I30"]
+    assert sorted(line.split(":", 1)[0] for line in fails["points"]) == ["B06", "B13", "B22", "B23", "B24", "B30"]
+    assert sorted(line.split(":", 1)[0] for line in fails["rows"]) == ["R16", "R17", "R19", "R22", "R29"]
+    assert sorted(line.split(":", 1)[0] for line in fails["T31_handoff"]) == [
+        "IO box3 floor", "IO box3 floor", "S_max(IO, 0.0225)", "S_min(IO, 0.0225)"]
+    assert rp._IO_CORNER_SWAP.get() is False     # run_checks resets the switch
+
+
+def test_M24_also_fails_T21_on_the_IO_floor_bracket_which_stays_outside_KILL_CHECKS_as_under_M5_and_M6(gates):
+    gate28, gate29 = gates
+    base_fails, _ = rp.run_checks(gate28, gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M24")
+    assert base_fails["T21"] == []
+    assert "T21" not in rp.KILL_CHECKS
+    assert sorted(line.split(":", 1)[0] for line in fails["T21"]) == ["IO floor_box3", "IO floor_box3"]
+
+
+def test_M24_moves_the_interval_straddle_and_reported_records_and_no_other_block(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M24")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == [
+        "edges", "intervals", "reported", "subregions", "sum_only_floors", "t34_rows"]
+    assert sorted(i for i in base["intervals"] if base["intervals"][i] != under["intervals"][i]) == ["I10", "I11"]
+    straddles = base["subregions"]["straddles"]
+    assert sorted(i for i in straddles if straddles[i] != under["subregions"]["straddles"][i]) == ["I11", "I27", "I30"]
+    boxes = base["reported"]["box_edges_41"]
+    moved = [k for k in boxes if boxes[k] != under["reported"]["box_edges_41"][k]]
+    assert len(moved) == 8 and all(k.startswith("IO ") for k in moved)
+
+
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)
 
 # The gate's M18 line is classify_interval with no box-range check, and the endpoints read without the box. calcite #8375
@@ -3124,7 +3228,7 @@ def test_T22_a_tampered_box_edge_string_is_caught(gates):
 
 # ---------------------------------------------------------------- T31_handoff, the handoff by reference (D103)
 
-HANDOFF_MEASURED_FAILS = ["M5"]   # measured on the base gates at D103; a kill check from D105, and M5 is its only kill
+HANDOFF_MEASURED_FAILS = ["M24", "M5"]   # measured at D103 under M5 alone; M24 (D110) also fails it, since the IO edges it rebuilds by reference move
 
 
 def _handoff(gates):
