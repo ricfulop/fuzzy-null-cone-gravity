@@ -43,6 +43,10 @@ and handoff tamper tests. The tracked entry point
 `python3 reproduce.py --benchmark` compares the fast certificate to the
 Cartesian endpoint oracle on the 128 frozen synthetic cases.
 
+The audit follow-up accepts a single bin in the marginal-box control and
+rejects nonfinite JSON tokens and duplicate object keys. The design and
+scientific handoff are byte-identical to the tracked snapshot.
+
 ## Honest Open Limits
 
 Ratios must be certified simultaneously on positive, ordered mass bins with

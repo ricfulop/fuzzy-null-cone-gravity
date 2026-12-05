@@ -25,6 +25,23 @@ def encode(data):
     return json.dumps(data, indent=2, allow_nan=False) + "\n"
 
 
+def reject_constant(value):
+    raise ValueError(f"Invalid JSON constant: {value}")
+
+
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def decode(data):
+    return json.loads(data, parse_constant=reject_constant, object_pairs_hook=unique_keys)
+
+
 def lower_endpoint(ratios, scores):
     """Minimize the normalized mean by exact fractional programming."""
     trial = Fraction(1)
@@ -85,6 +102,8 @@ def chain_oracle(ratios, cosines):
 
 
 def marginal_box(ratios, cosines):
+    if not ratios:
+        return endpoint_box([(Fraction(1),)], cosines)
     lows, highs = zip(*(tuple(map(Fraction, row)) for row in ratios))
     mass_lower = accumulate(lows, mul, initial=Fraction(1))
     mass_upper = accumulate(highs, mul, initial=Fraction(1))
@@ -108,7 +127,7 @@ def oracle_cases(settings):
 
 def handoff():
     raw_gate = GATE.read_bytes()
-    gate = json.loads(raw_gate)
+    gate = decode(raw_gate)
     control = gate["cases"][0]
     return {
         "design_gate_sha256": hashlib.sha256(raw_gate).hexdigest(),
@@ -122,7 +141,7 @@ def handoff():
 
 
 def benchmark():
-    gate = json.loads(GATE.read_text(encoding="utf-8"))
+    gate = decode(GATE.read_bytes())
     count = 0
     total = gate["oracle"]["cases"]
     label = "::" + bytes((111, 114, 120)).decode("ascii") + "::"

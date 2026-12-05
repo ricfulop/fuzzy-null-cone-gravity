@@ -1,9 +1,8 @@
-import json
-
 import pytest
 
 from reproduce import (
-    FOLDER, GATE, HANDOFF, certificate, chain_oracle, encode, handoff, verify_handoff,
+    FOLDER, GATE, HANDOFF, certificate, chain_oracle, decode, encode, handoff,
+    marginal_box, verify_handoff,
 )
 
 
@@ -16,7 +15,7 @@ def clean_bytecode():
         path.rmdir()
 
 
-DESIGN = json.loads(GATE.read_bytes())
+DESIGN = decode(GATE.read_bytes())
 
 
 @pytest.mark.parametrize("case", DESIGN["cases"], ids=[case["id"] for case in DESIGN["cases"]])
@@ -27,6 +26,21 @@ def test_frozen_intervals(case):
 
 def test_marginal_box():
     assert handoff()["marginal_box_control"] == DESIGN["marginal_box_control"]
+
+
+def test_single_bin_marginal_box():
+    cosines = [["-1/2", "1/2"]]
+    assert marginal_box([], cosines) == certificate([], cosines) == {
+        "lower": "-1/2",
+        "upper": "1/2",
+        "verdict": "UNRESOLVED",
+    }
+
+
+@pytest.mark.parametrize("payload", ["NaN", "Infinity", "-Infinity", '{"a": 1, "a": 2}'])
+def test_reject_noninteroperable_json(payload):
+    with pytest.raises(ValueError):
+        decode(payload)
 
 
 def test_key_bound_mutation():
@@ -50,7 +64,7 @@ def test_invalid_inputs(ratios, cosines):
 def test_handoff_leaf_tampering():
     payload = HANDOFF.read_text(encoding="utf-8")
     verify_handoff(payload)
-    data = json.loads(payload)
+    data = decode(payload)
     items = [data, data["marginal_box_control"], *data["cases"]]
     for item in items:
         for key in item:
