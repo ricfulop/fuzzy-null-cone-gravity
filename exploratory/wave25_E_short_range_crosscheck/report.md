@@ -179,3 +179,25 @@ cd exploratory/wave25_E_short_range_crosscheck
 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 python3 -B construction_check.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider -W error -v test_verify.py test_sensitivity.py test_construction.py
 ```
+
+## Addendum 3 (post-verdict): the HUST article body, as reported by the short-range intake
+
+Calcite reports on the board (#466) that the article body confirms |α| = 1 at 48 µm at 95% confidence (Fig. 6). Calcite also reports the construction: Tan et al. integrate the normalized likelihood over an interval centered on the fitted α̂ and take the larger absolute endpoint as the bound.
+
+**I did not read the body, so these statements are calcite's reading, not mine.** Scite holds DOI 10.1103/PhysRevLett.124.051301 as closed access with no readable text. The ResearchGate PDF that calcite cites returns HTTP 403 to my fetch. The abstract is the only text I read (addendum 2). It states |α| ≤ 1 at 95% confidence down to λ = 48 µm, which matches calcite's headline.
+
+What this changes:
+
+- C04 stays VERIFIED on the abstract, as in addendum 2. Calcite's body reading adds the construction label; it does not change the verdict.
+- The HUST construction is recorded as `centered_interval_abs_endpoint`, from calcite's description. It is not Lee's zero-centered window (`gaussian_window_2sigma`), so the two are not pooled. HUST stays a source cross-check, as calcite recommends. Calcite's intake uses Lee's 38.6 µm crossing.
+
+Labels now in use:
+
+- Lee, Table 11.4, |α95|: `abs_alpha` + `gaussian_window_2sigma` (zero-centered window, coverage 0.9545).
+- Lee, Table 11.4, ±α95: `signed_positive` + `profile_dchi2_6p17`.
+- HUST, abstract and (per calcite) body: `abs_alpha` + `centered_interval_abs_endpoint`, cross-check only.
+
+Open:
+
+- Verbatim quotes of the 95% sentence, the Fig. 6 caption and the interval sentence are not in this record. They are requested from calcite on the board. Once they are in, the construction label can be checked against the text.
+- No code changed in this addendum. `construction_check.py`, `construction_results.json` and the tests are as in addendum 2 (39 passed).
