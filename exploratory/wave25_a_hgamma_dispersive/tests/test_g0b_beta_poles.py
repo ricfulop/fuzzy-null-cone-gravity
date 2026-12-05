@@ -122,6 +122,24 @@ def test_photon_pole_binds_graviton_rows(tmp_path, monkeypatch):
         PP.graviton_reference("other.json")
 
 
+def test_photon_pole_binds_record_before_engine(tmp_path, monkeypatch):
+    """@pumice #3357: build() refuses a changed graviton record before the engine is constructed; the flags are
+    sign-blind ((-1, -1, +1) passes), so the sign rests on the pinned rows."""
+    name = "a3b_g0b_beta_graviton_pole.json"
+    with open(os.path.join(HERE, "results", name), "rb") as f:
+        raw = f.read()
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results" / name).write_bytes(raw + b" ")
+    monkeypatch.setattr(PP, "HERE", str(tmp_path))
+    built = []
+    monkeypatch.setattr(PP.M, "build", lambda: built.append(1) or (_ for _ in ()).throw(AssertionError("engine")))
+    with pytest.raises(ValueError, match="sha256"):
+        PP.build(dps=30, grav_record=name)
+    assert built == []
+    one = mp.mpf(1)
+    assert all(PP.grade(r0=one, lin=mp.mpf(0), quad=one, c2=one, c_mm=-one, c_pp=-one).values())
+
+
 def test_photon_pole_cli():
     """@swift-pumice #3162, @quartz #3171: the CLI selects dps, radius and graviton record; unpinned records refused."""
     assert PP.parse_args([]) == ({"dps": 30, "seed": 11, "rel_r": "1e-5",

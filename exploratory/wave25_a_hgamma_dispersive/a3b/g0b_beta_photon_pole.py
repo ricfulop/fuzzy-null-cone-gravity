@@ -54,7 +54,8 @@ def cuts(L, Lt, lP, ltP):
 def grade(r0, lin, quad, c2, c_mm, c_pp, tol=mp.mpf(10) ** -20, tol_c=mp.mpf(10) ** -18):
     """Photon-pole pass flags: beta^0 match, no beta-linear part, Im c2 = 0 and |c2| = 1 (modulus guard, sign-neutral);
     c2 = c_mm c_pp graded at the graviton record's precision; rows equal (parity) and rows conjugate (reality) are
-    separate flags, and only all four together support "c = +1, parity-even"."""
+    separate flags, and only all four together support "c = +1, parity-even". All four are sign-blind: (c_mm, c_pp, c2) =
+    (-1, -1, +1) passes too, so the sign c = +1 comes only from the signed, pinned graviton rows (@pumice #3357)."""
     return {"pass_1e-20": bool(abs(r0 - 1) < tol and abs(lin) < tol * abs(quad) and abs(mp.im(c2)) < tol
                                and abs(abs(c2) - 1) < tol),
             "c2_consistent_with_graviton_1e-18": bool(abs(c2 - c_mm * c_pp) < tol_c),
@@ -98,6 +99,9 @@ def graviton_reference(grav_record, expected_sha256=None):
 
 
 def build(dps=30, seed=11, rel_r="1e-5", grav_record="a3b_g0b_beta_graviton_pole.json"):
+    mp.mp.dps = dps
+    # bind the graviton record before any engine work, so a tampered or unpinned record fails fast (@pumice #3357)
+    gsha, gdps, c_mm, c_pp = graviton_reference(grav_record)
     E, _ = M.build()
     mp.mp.dps = dps
     lam, lt = K.spinors_mp(*CB.kinematics(random.Random(seed)))
@@ -126,7 +130,6 @@ def build(dps=30, seed=11, rel_r="1e-5", grav_record="a3b_g0b_beta_graviton_pole
     quad = (R[1] + R[-1] - 2 * R[0]) / 2
     r0 = R[0] * -8 / (cmin / dsdz)
     c2 = quad * -8 / (cbeta / dsdz)
-    gsha, gdps, c_mm, c_pp = graviton_reference(grav_record)
     # the elastic photon pole joins the all-minus beta vertex (left) to the all-plus one (right), so it measures
     # c_mm * c_pp = beta_e^2 + beta_o^2 (@quartz #3079, @helix #3083/#3095), not either row squared
     dev_prod = abs(c2 - c_mm * c_pp)
