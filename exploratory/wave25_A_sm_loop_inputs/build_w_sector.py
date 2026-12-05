@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+from fractions import Fraction
 from fractions import Fraction as F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,6 +42,8 @@ MANIFEST_FILES = [
     "sources/arxiv_1707_08106/fulltext.txt",
     "sources/arxiv_2408_03439/fulltext.txt",
     "sources/manifest.json",
+    "sources/lumen_a4b_m1/m1_results.json",
+    "w5_handoff_v1.json",
 ]
 
 # Searches run for W5 before the gate was frozen are logged here (see the report).
@@ -67,6 +70,18 @@ W5_SEARCH_LOG = [
 
 MANIFEST_SCHEMA = "wave25-A-file-manifest/1"
 UNIT1_JSON = os.path.join(HERE, "sm_light_spectrum_v1.json")
+# Lane A4b's W DH handoff (board #727, commit 1d3ac89). Archived here; the script is cited only.
+LUMEN_JSON = os.path.join(HERE, "sources", "lumen_a4b_m1", "m1_results.json")
+LUMEN_JSON_SHA = "ef05a7da1990ed505d324e3a717c337b43d43aff8a025fb3248c901c0c612d93"
+LUMEN_SCRIPT_SHA = "02380411be88b0a9a1b87c90a55b04b1392f0d45136209133f623bc038c2ec7e"
+LUMEN_COMMIT = "1d3ac89"
+W5_OUT = os.path.join(HERE, "w5_handoff_v1.json")
+W5_SCHEMA = "wave25-A-w5-handoff/1"
+# The handoff's DH keys for Unit 1's four coefficients, in Unit 1's order.
+LUMEN_DH_KEY = {"RF2": "RF2", "RicciFF": "RicFF", "RiemFF": "RiemFF_equals_CFF", "divF2": "divF2"}
+# W coefficients in BDS08 sign at xi_H = 0, as quoted in the handoff.
+W5_BDS08_XI0 = {"RF2": "3/32", "RicciFF": "-41/120", "RiemFF": "-1/240", "divF2": "-37/240"}
+W5_CRITERION = "a sourced paper gives a spin-1 (charged vector) mixed photon-graviton (R F F) coefficient with a locator and sha256, normalized against the Unit 1 spin-1/2 DH values"
 UNIT1_MPL_NON_REDUCED = "1.22089e19"
 # Unit 1's DH-basis key names and units. Unit 3 must not declare any of them (board #477).
 CURVATURE_KEY = re.compile(r"Ricci|Riem|divF|RF2|pi_over_m2|per_unit_N_c_Q2")
@@ -358,6 +373,138 @@ def write_file_manifest():
         fh.write(dumps_strict({"schema": MANIFEST_SCHEMA, "files": entries}))
 
 
+def w5_handoff_checks(lumen, lumen_sha, unit1, decl):
+    """Consistency and mapping checks on lane A4b's W DH handoff (board #727, commit 1d3ac89).
+
+    A PASS means the handoff is internally consistent and maps onto Unit 1's convention. It does
+    not recompute the spin-1 operator content, so it does not close W5 (see w5_record).
+    """
+    dh = lumen["drummond_hathrell_a6"]["species"]
+    eh = lumen["euler_heisenberg"]["species"]
+    ld = dh["dirac_spinor"]["alpha_over_pi_m2"]
+    lw = dh["w_boson"]["alpha_over_pi_m2"]
+    u1 = unit1["dh_spinor_basis"]["per_unit_N_c_Q2_units_alpha_over_pi_over_m2"]
+    u1e = unit1["eh_spinor"]["per_unit_N_c_Q4_units_alpha2_over_m4"]
+    w_row = decl["species"][0]
+    results = []
+
+    def run(cid, name, fn):
+        try:
+            ok, detail = fn()
+        except (KeyError, ValueError, TypeError, ZeroDivisionError) as exc:
+            ok, detail = False, "error: %s" % exc
+        results.append({"id": cid, "name": name, "status": "PASS" if ok else "FAIL", "detail": detail})
+
+    def v1():
+        return lumen_sha == LUMEN_JSON_SHA, lumen_sha
+
+    def v2():
+        return lumen["schema"] == "wave25-a4b-m1/v1", lumen["schema"]
+
+    def v3():
+        got = {k: str(Fraction(ld[LUMEN_DH_KEY[k]])) for k in LUMEN_DH_KEY}
+        want = {k: str(-Fraction(u1[k])) for k in LUMEN_DH_KEY}
+        return got == want, {"handoff_dirac_lorentzian": got, "unit1_dirac_negated": want}
+
+    def v4():
+        got = {k: str(-Fraction(lw[LUMEN_DH_KEY[k]])) for k in LUMEN_DH_KEY}
+        return all(Fraction(got[k]) == Fraction(W5_BDS08_XI0[k]) for k in LUMEN_DH_KEY), {"w_bds08_xi0": got}
+
+    def v5():
+        xw = Fraction(dh["w_boson"]["xi_dependence_RF2_in_alpha_over_pi_m2"])
+        xs = Fraction(dh["complex_scalar"]["xi_dependence_RF2_in_alpha_over_pi_m2"])
+        return xw == xs == Fraction(-1, 48), {"w_boson": str(xw), "complex_scalar": str(xs)}
+
+    def v6():
+        spins = {"complex_scalar": 0, "dirac_spinor": 1, "w_boson": 2}  # two_s = 2s
+        got = {name: Fraction(dh[name]["beta_Lag_over_alpha_pi_m2"]) for name in spins}
+        ok = all(got[name] == Fraction((-1) ** two_s * (two_s + 1), 720) for name, two_s in spins.items())
+        return ok, {name: str(got[name]) for name in spins}
+
+    def v7():
+        riem = Fraction(lw["RiemFF_equals_CFF"]) / Fraction(ld["RiemFF_equals_CFF"])
+        beta = (Fraction(dh["w_boson"]["beta_Lag_over_alpha_pi_m2"])
+                / Fraction(dh["dirac_spinor"]["beta_Lag_over_alpha_pi_m2"]))
+        divf = Fraction(lw["divF2"]) / Fraction(ld["divF2"])
+        ok = riem == beta == Fraction(-3, 2) and divf == Fraction(-37, 8)
+        return ok, {"riem_ratio": str(riem), "beta_ratio": str(beta), "divF2_ratio": str(divf)}
+
+    def v8():
+        w_lum = (Fraction(eh["w_boson"]["alpha1_over_alpha2_m4"]), Fraction(eh["w_boson"]["alpha2_over_alpha2_m4"]))
+        w_dec = (Fraction(w_row["eh_c1_per_nc_q4_alpha2_over_m4"]), Fraction(w_row["eh_c2_per_nc_q4_alpha2_over_m4"]))
+        d_lum = (Fraction(eh["dirac_spinor"]["alpha1_over_alpha2_m4"]), Fraction(eh["dirac_spinor"]["alpha2_over_alpha2_m4"]))
+        d_u1 = (Fraction(u1e["c1"]), Fraction(u1e["c2"]))
+        return w_lum == w_dec and d_lum == d_u1, {
+            "w_handoff": [str(x) for x in w_lum], "w_declared": [str(x) for x in w_dec],
+            "dirac_handoff": [str(x) for x in d_lum], "dirac_unit1": [str(x) for x in d_u1]}
+
+    def v9():
+        own = lumen.get("checks", {})
+        return bool(own) and all(v is True for v in own.values()), {
+            "producer_checks": len(own), "note": "producer self-report, not independent"}
+
+    for cid, name, fn in [
+        ("V1", "archived bytes match the sha256 cited in the handoff", v1),
+        ("V2", "handoff schema is wave25-a4b-m1/v1", v2),
+        ("V3", "Dirac DH coefficients equal the negated Unit 1 BDS08 values", v3),
+        ("V4", "W DH coefficients at xi_H = 0, BDS08 sign, equal the quoted values", v4),
+        ("V5", "xi_H dependence of RF^2 equals the complex-scalar (Goldstone) value -1/48", v5),
+        ("V6", "universal spin rule beta(s) = (-1)^(2s) (2s+1)/720 for scalar, Dirac, W", v6),
+        ("V7", "W/Dirac ratios: RiemFF and beta -3/2, divF2 -37/8", v7),
+        ("V8", "EH pairs: W equals the declared W row, Dirac equals Unit 1", v8),
+        ("V9", "producer self-reported checks all true (informational)", v9),
+    ]:
+        run(cid, name, fn)
+    return results
+
+
+def w5_record():
+    with open(LUMEN_JSON, "rb") as fh:
+        raw = fh.read()
+    lumen = strict_loads(raw.decode("utf-8"))
+    unit1 = strict_loads(read_text(UNIT1_JSON))
+    checks = w5_handoff_checks(lumen, hashlib.sha256(raw).hexdigest(), unit1, build_declaration())
+    handoff = "PASS" if all(c["status"] == "PASS" for c in checks) else "FAIL"
+    source_class = "derivation"  # a derivation by lane A4b, not a sourced paper
+    criterion_met = source_class == "sourced_paper"
+    status = "PASS" if (handoff == "PASS" and criterion_met) else "OPEN"
+    return {
+        "schema": W5_SCHEMA,
+        "source": {
+            "producer": "lane A4b (lumen)",
+            "commit": LUMEN_COMMIT,
+            "json_path_at_commit": "exploratory/wave25_A4b_sm_matching_enclosure/results/m1_results.json",
+            "json_sha256": LUMEN_JSON_SHA,
+            "archived_as": "sources/lumen_a4b_m1/m1_results.json",
+            "script_path_at_commit": "exploratory/wave25_A4b_sm_matching_enclosure/m1_w_and_dh_derivation.py",
+            "script_sha256": LUMEN_SCRIPT_SHA,
+            "source_class": source_class,
+        },
+        "conventions": {
+            "units": "alpha/(pi m_W^2) per N_c Q^2, with N_c Q^2 = 1 for the W, as quoted in the handoff",
+            "sign": "BDS08 sign, Unit 1's convention; the handoff stores the negation (Lorentzian)",
+            "xi_H": "0, as quoted in the handoff; RF^2 alone depends on xi_H",
+        },
+        "gate": {"task": "W5 and U2-T4", "criterion": W5_CRITERION, "criterion_met": criterion_met},
+        "checks": checks,
+        "handoff_checks": handoff,
+        "W5_status": status,
+        "not_checked_here": [
+            "spin-1 operator content: gauge fixing, the Goldstone with xi_H, the ghosts",
+            "the integration-by-parts reduction of (nabla F)^2 and the spin-curvature cross term",
+            "the a6 formula itself, taken as the producer states it",
+        ],
+    }
+
+
+def write_w5_record():
+    rec = w5_record()
+    with open(W5_OUT, "w", encoding="utf-8") as fh:
+        fh.write(dumps_strict(rec))
+    print("W5 handoff: checks %s | W5 %s | gate criterion met: %s" % (
+        rec["handoff_checks"], rec["W5_status"], rec["gate"]["criterion_met"]))
+
+
 def main():
     decl = build_declaration()
     text = dumps_strict(decl)
@@ -367,6 +514,7 @@ def main():
     rec = {"schema": "wave25-A-sha256/1", "file": "w_sector_v1.json", "bytes": len(text.encode("utf-8")), "sha256": digest}
     with open(OUT_SHA, "w", encoding="utf-8") as fh:
         fh.write(dumps_strict(rec))
+    write_w5_record()
     write_file_manifest()
     print("W1", decl["tasks"]["W1"]["status"], "| W2", decl["tasks"]["W2"]["status"],
           "| W3", decl["tasks"]["W3"]["status"], "| W4", decl["tasks"]["W4"]["status"], "| W5", decl["tasks"]["W5"]["status"])

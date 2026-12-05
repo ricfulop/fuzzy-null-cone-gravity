@@ -137,7 +137,7 @@ def test_numeric_w_value_at_declared_mass():
 
 
 def test_all_new_json_is_strict_rfc8259():
-    for name in ["unit3_w_sector_design_gate.json", "w_sector_v1.json", "w_sector_v1.sha256.json", "unit3_files.sha256.json"]:
+    for name in ["unit3_w_sector_design_gate.json", "w_sector_v1.json", "w_sector_v1.sha256.json", "unit3_files.sha256.json", "w5_handoff_v1.json"]:
         with open(os.path.join(HERE, name), encoding="utf-8") as fh:
             bw.strict_loads(fh.read())
 
@@ -158,6 +158,28 @@ def test_voxel477_convention_tripwires_hold_for_unit1_and_unit3():
     with open(bw.UNIT1_JSON, encoding="utf-8") as fh:
         assert bw.unit1_convention_problems(bw.strict_loads(fh.read())) == []
     assert bw.curvature_key_problems(bw.strict_loads(_declaration_text())) == []
+
+
+def test_W5_handoff_checks_pass_on_the_archived_producer_json():
+    raw, lumen, unit1, decl = _w5_inputs()
+    checks = bw.w5_handoff_checks(lumen, hashlib.sha256(raw).hexdigest(), unit1, decl)
+    assert [c["id"] for c in checks] == ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9"]
+    assert all(c["status"] == "PASS" for c in checks), [c for c in checks if c["status"] != "PASS"]
+
+
+def test_W5_record_on_disk_stays_open_and_binds_the_archive():
+    with open(bw.W5_OUT, encoding="utf-8") as fh:
+        rec = bw.strict_loads(fh.read())
+    assert rec["handoff_checks"] == "PASS"
+    assert rec["W5_status"] == "OPEN" and rec["gate"]["criterion_met"] is False
+    assert rec["source"]["json_sha256"] == bw.LUMEN_JSON_SHA
+    with open(bw.LUMEN_JSON, "rb") as fh:
+        assert hashlib.sha256(fh.read()).hexdigest() == bw.LUMEN_JSON_SHA
+
+
+def test_W5_criterion_text_is_the_frozen_gate_wording():
+    w5 = [t for t in _gate_obj()["tasks"] if t["id"] == "W5"][0]
+    assert bw.W5_CRITERION in json.dumps(w5, ensure_ascii=False)
 
 
 # ---- mutation tests: each must be detected by the named check ---------------------
@@ -285,3 +307,58 @@ def test_M16_curvature_key_in_the_declaration_is_detected_by_the_key_tripwire():
     assert bw.curvature_key_problems(decl) == []
     decl["species"][0]["RiemFF_per_nc_q2"] = "1/360"
     assert bw.curvature_key_problems(decl) != []
+
+
+def _w5_inputs():
+    with open(bw.LUMEN_JSON, "rb") as fh:
+        raw = fh.read()
+    lumen = bw.strict_loads(raw.decode("utf-8"))
+    unit1 = bw.strict_loads(bw.read_text(bw.UNIT1_JSON))
+    return raw, lumen, unit1, bw.build_declaration()
+
+
+def _w5_failed(lumen, raw_sha, unit1, decl):
+    return [c["id"] for c in bw.w5_handoff_checks(lumen, raw_sha, unit1, decl) if c["status"] != "PASS"]
+
+
+def test_M17_changed_w_riem_coefficient_is_detected_by_V4_and_V7():
+    raw, lumen, unit1, decl = _w5_inputs()
+    lumen["drummond_hathrell_a6"]["species"]["w_boson"]["alpha_over_pi_m2"]["RiemFF_equals_CFF"] = "1/241"
+    failed = _w5_failed(lumen, hashlib.sha256(raw).hexdigest(), unit1, decl)
+    assert "V4" in failed and "V7" in failed
+
+
+def test_M18_flipped_dirac_ricci_sign_is_detected_by_V3():
+    raw, lumen, unit1, decl = _w5_inputs()
+    lumen["drummond_hathrell_a6"]["species"]["dirac_spinor"]["alpha_over_pi_m2"]["RicFF"] = "-13/360"
+    assert "V3" in _w5_failed(lumen, hashlib.sha256(raw).hexdigest(), unit1, decl)
+
+
+def test_M19_changed_xi_dependence_is_detected_by_V5():
+    raw, lumen, unit1, decl = _w5_inputs()
+    lumen["drummond_hathrell_a6"]["species"]["w_boson"]["xi_dependence_RF2_in_alpha_over_pi_m2"] = "-1/24"
+    assert "V5" in _w5_failed(lumen, hashlib.sha256(raw).hexdigest(), unit1, decl)
+
+
+def test_M20_changed_handoff_w_eh_is_detected_by_V8():
+    raw, lumen, unit1, decl = _w5_inputs()
+    lumen["euler_heisenberg"]["species"]["w_boson"]["alpha1_over_alpha2_m4"] = "28/160"
+    assert "V8" in _w5_failed(lumen, hashlib.sha256(raw).hexdigest(), unit1, decl)
+
+
+def test_M21_mutated_archive_bytes_are_detected_by_V1():
+    raw, lumen, unit1, decl = _w5_inputs()
+    text = _mutate(raw.decode("utf-8"), r'"RiemFF_equals_CFF"\s*:\s*"1/240"', '"RiemFF_equals_CFF": "1/241"')
+    assert "V1" in _w5_failed(bw.strict_loads(text), hashlib.sha256(text.encode("utf-8")).hexdigest(), unit1, decl)
+
+
+def test_M22_changed_declared_w_eh_is_detected_by_V8():
+    raw, lumen, unit1, decl = _w5_inputs()
+    decl["species"][0]["eh_c2_per_nc_q4_alpha2_over_m4"] = "26/160"
+    assert "V8" in _w5_failed(lumen, hashlib.sha256(raw).hexdigest(), unit1, decl)
+
+
+def test_M23_broken_spin_rule_is_detected_by_V6():
+    raw, lumen, unit1, decl = _w5_inputs()
+    lumen["drummond_hathrell_a6"]["species"]["w_boson"]["beta_Lag_over_alpha_pi_m2"] = "1/241"
+    assert "V6" in _w5_failed(lumen, hashlib.sha256(raw).hexdigest(), unit1, decl)
