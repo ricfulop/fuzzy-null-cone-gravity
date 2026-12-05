@@ -154,6 +154,7 @@ def test_every_leaf_handoff_tamper_caught() -> None:
         "counts": grade["counts"],
         "g0c_exact_global_dimension": p2["exact_global_dimension"],
         "g0c_covariant_6x6_det": p2["covariant_9x6_matrix"]["det_first_6x6"],
+        "g0c_covariant_6x6_det_basis": "e1=<12>^2<34>^4, e2=<13><24><14><23><34>^2, e3=[12]^2[34]^4, e4=[13][24][14][23][34]^2, e5=<12>^2[34]^4, e6=[12]^2<34>^4 (D61 B-basis det=-I/8 via det(T)=4)",
         "g0c_elastic_dim8_contacts": 0,
         "g1_j_max_verified": p4["J_max_verified"],
         "g1_crossing_symbolic_matches": p3["crossing_exact_symbolic_matches"],

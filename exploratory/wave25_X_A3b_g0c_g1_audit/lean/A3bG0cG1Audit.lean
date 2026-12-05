@@ -257,9 +257,12 @@ def matMulEntry6 (i j : Nat) : GInt :=
     (fun acc k => gAdd acc (gMul (r.getD k gZero) ((opRow k).getD j gZero)))
     gZero
 
-/-- Theorem 13: Exact global dimension 2 + 2 + 1 + 1 = 6 AND explicit right/left
-    inverse witness in Z[i] proving (16 * M6^{-1}) * (8 * M6) = 128 * I_6,
-    certifying exact global polynomial rank = 6 for covariant R^2 F^2 operators! -/
+/-- Theorem 13: Exact global dimension 2 + 2 + 1 + 1 = 6 AND explicit left
+    inverse witness in Z[i] proving (16 * M6^{-1}) * (8 * M6) = 128 * I_6 in the
+    column basis (e1, e2, e3, e4, e5, e6) = (<12>^2<34>^4, <13><24><14><23><34>^2,
+    [12]^2[34]^4, [13][24][14][23][34]^2, <12>^2[34]^4, [12]^2<34>^4), where
+    det(M_e) = -i/2 (reconciling with D61/basalt det(M_B) = -i/8 via B2- = e1 + 2*e2,
+    B2+ = e3 + 2*e4, det(T) = 4, (-i/8)*4 = -i/2 per @helix #3135). -/
 theorem thm13_global_dim_6_and_covariant_span_invertible :
     2 + 2 + 1 + 1 = 6 ∧
     (List.range 6).all (fun i =>
