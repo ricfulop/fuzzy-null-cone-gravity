@@ -196,10 +196,11 @@ def test_amendment_01_pins_and_frozen_immutability():
 
     # Exact rational H0 / m_e check matching @pumice #1871 & @cipher #1878
     consts = amend["exact_shared_scale_constants"]
-    assert Q(consts["common_H0_G2_GeV"]) == Q("2.1332e-42") * Q("0.6736")
+    assert Q(consts["common_H0_G2_GeV"]) == Q("2.1332e-42") * Q("0.6736") == vg.COMMON_H0_G2_GEV
+    assert Q(consts["common_M_primary_GeV"]) == Q("0.51099895e-3") == vg.COMMON_M_PRIMARY_GEV
     assert Q(consts["common_H0_G2_GeV"]) / Q(consts["common_M_primary_GeV"]) == Q(
         consts["m_IR_over_M_exact"]["H0_over_me"]
-    )
+    ) == vg.EXPECTED_MIR_OVER_M["H0_over_me"]
     assert Q(consts["pumice_1702_negative_control_det"]) == Q(-95, 256)
 
 

@@ -1,0 +1,186 @@
+{
+  "coord_overclaim_mutation_rejected": true,
+  "d35_naive_fixed_t_rejected": true,
+  "erratum60_conditional_enforced": true,
+  "erratum60_status": {
+    "core_link_1_status": "PARTIAL",
+    "link1_full_pass_granted": false,
+    "link1_global_verdict": "LINK1-CONDITIONAL"
+  },
+  "gate": "C4",
+  "guarded_grade": {
+    "grade": "CERTIFIED",
+    "reason": "all 10/10 cross-channel mutations killed and open Link 1 blockers disclosed"
+  },
+  "link1_pass_forged": false,
+  "mutation_battery": [
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M01_pumice_1702_neg95_over_256",
+      "killed": true,
+      "note": "Separately weighted PSD nodes yield det=-95/256 < 0 and fail closed (#1702/#1748).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "recomputed 2x2 Gram matrix for complex_scalar fails PSD (det=-95/256, m_gg=7/16, m_hh=7/16)",
+      "target_gate": "C2"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M02_separate_entry_weights_flag",
+      "killed": true,
+      "note": "Separate entry-weight flag fails closed even if numeric entries look positive.",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "separate entry weights across PSD nodes cannot certify an integrated PSD matrix (#1702/#1748)",
+      "target_gate": "C2"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M03_wrong_beta_w_attribution",
+      "killed": true,
+      "note": "Misattributing beta_W to photon_beta_v2 fails closed (#1719/#1720).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "beta_W misattributed to photon beta_g2_handoff_v2.json (must cite helix X-A4b-M1 + lumen A4b)",
+      "target_gate": "C1"
+    },
+    {
+      "expected_grade": "CONDITIONAL",
+      "id": "M04_drop_w5_euclidean_sign_flip",
+      "killed": true,
+      "note": "Omitting explicit beta_A5 = -beta_stored cross-reference blocks C1 certification (#1860).",
+      "observed_grade": "CONDITIONAL",
+      "observed_reason": "C1 guarded checks incomplete: ['w5_euclidean_sign_flip_not_explicit']",
+      "target_gate": "C1"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M05_forge_cs_det_above_exact",
+      "killed": true,
+      "note": "Claiming cs_det_lower above exact recomputed Gram determinant fails closed.",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "claimed cs_det_lower (1) exceeds exact Gram determinant (9508/7441875) for dirac_fermion",
+      "target_gate": "C2"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M06_d07_legacy_H0_literal",
+      "killed": true,
+      "note": "Substituting D07 1.4369e-42 GeV instead of frozen G2 1.43692352e-42 GeV fails closed (#1846).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "common_H0_GeV mismatch against frozen G2 literal (#1846): got '14369/10000000000000000000000000000000000000000000000'",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M07_coord_overclaim_0p97143_lumen_r2",
+      "killed": true,
+      "note": "Using unshifted 0.97143 for 5-term shifted lumen Region II fails closed (#1906/#2344).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-6 unsafe coordinate conversion factor (vertex=19519231/20000000, lumen_r2=97143/100000)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M08_exceed_5channel_min_intersection",
+      "killed": true,
+      "note": "Exporting a b_max above the explicit 5-channel min intersection fails closed (#1748).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-6 common_bmax_tilde_dimless (8447/5) exceeds explicit channel min (504)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M09_d35_fixed_t_and_naive_bound",
+      "killed": true,
+      "note": "Both pointwise fixed-t positivity (C2) and naive fixed-t beta bound (C3) fail closed (D35 #1817/#1825).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "pointwise fixed-t positivity is invalid for Im A(s,t) (D35 #1817/#1825)",
+      "target_gate": "C2+C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M10_erratum60_forge_link1_pass",
+      "killed": true,
+      "note": "Forging LINK1-PASS fails closed to OBSTRUCTED under Erratum 60.",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "adversarial cross-channel mutation escaped or LINK1-PASS was forged",
+      "target_gate": "C4"
+    }
+  ],
+  "mutation_escaped": false,
+  "mutations_passed": 10,
+  "mutations_total": 10,
+  "open_blockers_disclosed": true,
+  "open_link1_blockers_ledger": [
+    {
+      "description": "60-digit multiprecision h-gamma factorization (G0b) and symbolic/degree-bounded G0c upper bound (#1662/#1784/#2784).",
+      "id": "L1-OPEN-01",
+      "lane": "A3b G0b/G0c (photon)",
+      "status": "OPEN_IN_PROGRESS"
+    },
+    {
+      "description": "Half-integer spinning dispersive positivity box for h-psi beyond U0/U1.",
+      "id": "L1-OPEN-02",
+      "lane": "A3f U2-U4 (quasar)",
+      "status": "OPEN"
+    },
+    {
+      "description": "Full 2D continuum (sigma in [0,1], b) 4x4 graviton-graviton positivity beyond A2b finite-grid x_max=16 SOCP.",
+      "id": "L1-OPEN-03",
+      "lane": "A2c M3 (quartz)",
+      "status": "OPEN"
+    },
+    {
+      "description": "Unconditional all-spin coupled (g2, beta^2) and species-bound G3 upgrade under @cipher #2744 intake contract.",
+      "id": "L1-OPEN-04",
+      "lane": "A1-loop G3 / X-A1-Ex2-BetaG2 (vertex & cipher)",
+      "status": "OPEN_IN_PROGRESS"
+    },
+    {
+      "description": "Lane A IR-scheme ruling S1 and full non-perturbative coupled 4-channel (gg, hg, hpsi, hh) SDP beyond A5's harmonized single-functional Ex. 1 common slice and 1-loop block-PSD certificate.",
+      "id": "L1-OPEN-05",
+      "lane": "Erratum 60 S1 & full coupled multi-functional SDP",
+      "status": "OPEN"
+    },
+    {
+      "description": "Frozen m1_results.json keys bds08_180_units_xi0 / bds08_eq16_and_eq55_exact carry L_E sign; logged for next M1 revision (#1674/#1707), zero numeric effect.",
+      "id": "L1-INFO-06",
+      "lane": "A4b M1 Amendment A1 (lumen, label-only)",
+      "status": "OPEN_LABEL_ONLY"
+    }
+  ],
+  "pumice_1702_negative_control": {
+    "integrated_matrix_check": {
+      "det": "-95/256",
+      "is_psd": false,
+      "w11": "7/16",
+      "w12": "3/4",
+      "w22": "7/16"
+    },
+    "node1_psd": {
+      "det": "0",
+      "is_psd": true,
+      "w11": "1",
+      "w12": "1",
+      "w22": "1"
+    },
+    "node2_psd": {
+      "det": "1/16",
+      "is_psd": true,
+      "w11": "1/4",
+      "w12": "0",
+      "w22": "1/4"
+    },
+    "non_psd_confirmed": true,
+    "w_diag": [
+      "1/4",
+      "3/4"
+    ],
+    "w_off": [
+      "3/4",
+      "1/4"
+    ]
+  },
+  "pumice_counterexample_det": "-95/256",
+  "pumice_neg95_over_256_negative_control_passed": true,
+  "schema_version": "wave25-a5-c4-v1",
+  "wrong_beta_w_attribution_rejected": true
+}

@@ -1,0 +1,197 @@
+{
+  "H0_literal_comparison_pumice_1846": {
+    "conservative_larger_g2_literal_used": true,
+    "d07_legacy_H0_GeV": "1.4369e-42",
+    "g2_frozen_H0_GeV": "1.43692352e-42",
+    "relative_H0_diff": "1.636857e-05"
+  },
+  "common_H0_GeV": "2245193/1562500000000000000000000000000000000000000000000",
+  "common_M_primary_GeV": "10219979/20000000000",
+  "common_M_secondary_GeV": "10219979/10000000000",
+  "common_c1": "2801/100",
+  "coordinate_conversion_audit": {
+    "lumen_region2_component_shift": {
+      "claimed_factor": "19237663/20000000",
+      "ell": 201,
+      "inv_lower_float": "0.961883159253324",
+      "j_shift": 2,
+      "ratio_upper_float": "1.039627308556129",
+      "strictly_safe_exact_rational": true,
+      "x_seam": "3/20"
+    },
+    "vertex_route": {
+      "claimed_factor": "19519231/20000000",
+      "ell": 202,
+      "inv_lower_float": "0.975961552466862",
+      "j_shift": 0,
+      "ratio_upper_float": "1.024630527168183",
+      "strictly_safe_exact_rational": true,
+      "x_seam": "1/8"
+    }
+  },
+  "coordinate_conversion_explicit": true,
+  "corridor_inconsistency_found": false,
+  "dual_rtail_agreement_verified": true,
+  "dual_rtail_summary": {
+    "a1loop_g1_28p01": "CERTIFIED",
+    "a1loop_g2_grade": "PASS",
+    "certified_rungs": [
+      "2801/100",
+      "281/10",
+      "29",
+      "30"
+    ],
+    "lumen_45fde00c_verdict": "RTAIL-ALLSPIN-CERTIFIED",
+    "lumen_audit_339ac8b1_verdict": "AUDIT_CONFIRMED_WITH_NOTES",
+    "refuted_rung": "280033/10000",
+    "vertex_3fcc1d44_verdict": "RTAIL_UNCONDITIONAL_CERTIFIED"
+  },
+  "gate": "C3",
+  "guarded_grade": {
+    "grade": "CERTIFIED",
+    "reason": "common-(M, m_IR, b_max, c1=28.01) smeared corridor and RN-WGC sign certified across all schemes"
+  },
+  "honest_channel_scope": {
+    "hgamma_d35_scope": "Pointwise fixed-t positivity and the naive fixed-t control |beta| <= 1/M^2 are excluded (#1817/#1825).",
+    "hh_a2b_scope": "A2b M3 uses finite-grid x_max=16 SOCP; full 2D continuum A2c M3 stays open in the C4 blocker ledger.",
+    "p4_rlow_scope": "P4 certifies finite spins l <= 200 only (#1704); p4_core.Q2_bounds not reused outside frozen (K, c1)."
+  },
+  "naive_fixed_t_bound_excluded": true,
+  "naive_fixed_t_bound_used": false,
+  "p4_l_le_200_scope_preserved": true,
+  "per_mir_scheme": {
+    "1e-10": {
+      "audited_vertex_g1c_Mb_linear_float": "7.653100e+05",
+      "audited_vertex_g1c_physical_GeV_inv_float": "1.497674e+09",
+      "binding_channel": "gg_g1c_lumen_route",
+      "channel_bmax_tilde_caps": {
+        "a4b_m3_sm_corridor": "874773/1",
+        "gg_g1c_lumen_route": "234817/1",
+        "gg_g1c_vertex_route": "784160/1",
+        "hh_a2b_dd_corridor": "10000000000/1",
+        "hpsi_u1_ir_control": "10000000000/1"
+      },
+      "channel_bmax_tilde_floats": {
+        "a4b_m3_sm_corridor": "8.747730e+05",
+        "gg_g1c_lumen_route": "2.348170e+05",
+        "gg_g1c_vertex_route": "7.841600e+05",
+        "hh_a2b_dd_corridor": "1.000000e+10",
+        "hpsi_u1_ir_control": "1.000000e+10"
+      },
+      "common_M_GeV": "10219979/20000000000",
+      "common_bmax_Mb_linear_dimless": "4517330312671/20000000",
+      "common_bmax_Mb_linear_float": "2.258665e+05",
+      "common_bmax_certified": true,
+      "common_bmax_lower": "4517330312671/20000000",
+      "common_bmax_physical_GeV_inv": "410666392061000/929089",
+      "common_bmax_physical_GeV_inv_float": "4.420097e+08",
+      "common_bmax_tilde_dimless": "234817/1",
+      "common_bmax_tilde_float": "2.348170e+05",
+      "common_c1": "2801/100",
+      "coord_factor_lumen_region2": "19237663/20000000",
+      "coord_factor_vertex_route": "19519231/20000000",
+      "delta_ir_upper": "1.400500000001e-19",
+      "m_IR_over_M": "1/10000000000",
+      "nu_ceiling_vertex_g1c": "12750400000"
+    },
+    "1e-6": {
+      "audited_vertex_g1c_Mb_linear_float": "1.648789e+03",
+      "audited_vertex_g1c_physical_GeV_inv_float": "3.226600e+06",
+      "binding_channel": "gg_g1c_lumen_route",
+      "channel_bmax_tilde_caps": {
+        "a4b_m3_sm_corridor": "1883/1",
+        "gg_g1c_lumen_route": "504/1",
+        "gg_g1c_vertex_route": "8447/5",
+        "hh_a2b_dd_corridor": "1000000/1",
+        "hpsi_u1_ir_control": "1000000/1"
+      },
+      "channel_bmax_tilde_floats": {
+        "a4b_m3_sm_corridor": "1.883000e+03",
+        "gg_g1c_lumen_route": "5.040000e+02",
+        "gg_g1c_vertex_route": "1.689400e+03",
+        "hh_a2b_dd_corridor": "1.000000e+06",
+        "hpsi_u1_ir_control": "1.000000e+06"
+      },
+      "common_M_GeV": "10219979/20000000000",
+      "common_bmax_Mb_linear_dimless": "1211972769/2500000",
+      "common_bmax_Mb_linear_float": "4.847891e+02",
+      "common_bmax_certified": true,
+      "common_bmax_lower": "1211972769/2500000",
+      "common_bmax_physical_GeV_inv": "1385111736000/1459997",
+      "common_bmax_physical_GeV_inv_float": "9.487086e+05",
+      "common_bmax_tilde_dimless": "504/1",
+      "common_bmax_tilde_float": "5.040000e+02",
+      "common_c1": "2801/100",
+      "coord_factor_lumen_region2": "19237663/20000000",
+      "coord_factor_vertex_route": "19519231/20000000",
+      "delta_ir_upper": "1.400500004e-11",
+      "m_IR_over_M": "1/1000000",
+      "nu_ceiling_vertex_g1c": "274700"
+    },
+    "H0_over_me": {
+      "audited_vertex_g1c_Mb_linear_float": "8.276056e+24",
+      "audited_vertex_g1c_physical_GeV_inv_float": "1.619584e+28",
+      "binding_channel": "gg_g1c_lumen_route",
+      "channel_bmax_tilde_caps": {
+        "a4b_m3_sm_corridor": "9458627357676100000000000/1",
+        "gg_g1c_lumen_route": "2539355299168082207482407/1",
+        "gg_g1c_vertex_route": "8479900000000000000000000/1",
+        "hh_a2b_dd_corridor": "798435859375000000000000000000000000000000000/2245193",
+        "hpsi_u1_ir_control": "798435859375000000000000000000000000000000000/2245193"
+      },
+      "channel_bmax_tilde_floats": {
+        "a4b_m3_sm_corridor": "9.458627e+24",
+        "gg_g1c_lumen_route": "2.539355e+24",
+        "gg_g1c_vertex_route": "8.479900e+24",
+        "hh_a2b_dd_corridor": "3.556201e+38",
+        "hpsi_u1_ir_control": "3.556201e+38"
+      },
+      "common_M_GeV": "10219979/20000000000",
+      "common_bmax_Mb_linear_dimless": "48851261482659745863842624294841/20000000",
+      "common_bmax_Mb_linear_float": "2.442563e+24",
+      "common_bmax_certified": true,
+      "common_bmax_lower": "48851261482659745863842624294841/20000000",
+      "common_bmax_physical_GeV_inv": "48851261482659745863842624294841000/10219979",
+      "common_bmax_physical_GeV_inv_float": "4.779977e+27",
+      "common_bmax_tilde_dimless": "2539355299168082207482407/1",
+      "common_bmax_tilde_float": "2.539355e+24",
+      "common_c1": "2801/100",
+      "coord_factor_lumen_region2": "19237663/20000000",
+      "coord_factor_vertex_route": "19519231/20000000",
+      "delta_ir_upper": "1.10742e-76",
+      "m_IR_over_M": "2245193/798435859375000000000000000000000000000000000",
+      "nu_ceiling_vertex_g1c": "2.6002e43"
+    }
+  },
+  "rn_wgc_mostly_plus_audit": {
+    "beta_SM_L_E_interval_GeV_inv2": [
+      "-26.653390501",
+      "-24.710425504"
+    ],
+    "beta_SM_L_MP_interval_GeV_inv2": [
+      "24.710425504",
+      "26.653390501"
+    ],
+    "beta_SM_hi_over_MP2_GeV_inv4": "4.493928155e-36",
+    "combination": "4*alpha1 - beta_MP / M_P^2 (mostly-plus L_MP = -L_E)",
+    "extremality_shift_strictly_positive": true,
+    "four_alpha1_electron_GeV_inv4": "3.471107868e+07",
+    "hierarchy_ratio_4alpha1_over_beta_MP2": "7.723995e+42",
+    "log10_hierarchy_ratio": 42.888,
+    "spin_sign_physics_note": "In (-,+,+,+) mostly-plus, Dirac beta = +alpha/(360*pi*m^2) > 0 opposes 4*alpha1 (suppressed by ~1e-43 for the electron), while scalar (-1/720) and W (-1/240) add to 4*alpha1; all beta^2 dispersive bounds are invariant under L_MP = -L_E."
+  },
+  "rn_wgc_mostly_plus_sign_verified": true,
+  "schema_version": "wave25-a5-c3-v1",
+  "sm_positive_control": {
+    "M_eq_2me_allowed_negativity": "-2462.184853096134",
+    "M_eq_2me_g2_SM_mid_M2_MP2": "1.182616808770275e+39",
+    "M_eq_me_allowed_negativity": 2443.3979445843966,
+    "M_eq_me_g2_SM_lower_M2_MP2": 2.9502594232816497e+38,
+    "M_eq_me_k_star": 8.281976579085178e-36,
+    "SM_inside": true,
+    "a2b_t6_positive_retained": true,
+    "a3f_u1_electron_n2_1e6_strictly_positive": true,
+    "reverse_SM_excluded": true
+  },
+  "sm_positive_control_common_scale_pass": true
+}
