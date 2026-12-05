@@ -456,3 +456,19 @@ The pinned v2.8 gate has 68 JSON number tokens with a fraction or exponent. A sc
 Each token equals repr(float(token)) in value for all 68, so here the spelled decimal can be recovered from the float repr. The binary64 value, Fraction(float(token)), differs from the spelled decimal for all 68. T32 shows the effect: the decimal reading gives 218 pairs (42 for each NO 0.0225 edge), and the binary64 reading gives 216 (41 each), because R12 at 0.0225 eV drops out of both NO 0.0225 edges.
 
 D55: the reproduce loader parses the gate with parse_float=Decimal, so every number token is the Decimal of its spelling, and no binary64 value enters the gate reader. The loader does not use the repr round trip: it is lossless on these 68 only because every token is short. Calcite's synthetic 0.101 +/- 1e-24 controls (board 2861) show a float round trip collapsing a longer token. Rule 1, T6 and T16 then apply to Decimal values, which they accept, so the gate is unchanged. The lane test that reads this census and asserts that no float reaches the evaluator belongs to the reproduce step.
+
+## Gate v2.9 (E-cosmo D56)
+
+design_gate_v2_9.json is frozen before any v2.9 code (status FROZEN_BEFORE_V2_9_CODE; sha256 b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730; 115617 bytes). v2.8 (sha256 befaacb76bb10dc9447afd39eb4b95f696d9d2ae6241f85c35604986b3556d27) stays pinned and unedited. The change is additive: no fixture, row, expectation or verdict changes.
+
+- Three boundary_references are added. Each radicand carries x squared, and each is computed exactly from the gate's own sources (Fraction radicands).
+  - S_min(IO, 0.0225): radicands 11709/4000000 and 11387/4000000 (c_lo and c_lo - a_hi). Edge 0.12995900992914688563..., used by B05 and B06. In-box verdict SURVIVES_OSC_LCDM.
+  - S_max(NO, 0.022): radicands 1129/2000000 and 1531/500000 (a_hi and b_hi). Edge 0.10109455007006113415..., used by I05. In-box verdict UNRESOLVED_CONVENTION (0.10109 eV is above the NO survival edge 0.101 eV).
+  - S_max(IO, 0.0225): radicands 12213/4000000 and 59681/20000000 (c_hi and c_hi - a_lo). Edge 0.13238268015977133671..., used by I11. In-box verdict SURVIVES_OSC_LCDM, because the edge lies below the IO survival edge 0.133 eV. The NO label does not transfer.
+- Edge checks: B05 sits 2.745483e-25 eV below S_min(IO, 0.0225) (FAIL_OSC) and B06 sits 7.254517e-25 eV above it (SURVIVES_OSC_LCDM). I05 straddles S_max(NO, 0.022). I11 straddles S_max(IO, 0.0225) and lies wholly above S_min(IO, 0.0225).
+- Pair counts under the T32 rule: 6 at IO S_min(0.0225) (B05, B06, I10, I11), 2 at NO S_max(0.022) (I05) and 6 at IO S_max(0.0225). With the 218 of the six v2.8 edges, the nine edges carry 232 pairs. T32 keeps its text and count.
+- Footprint (T34): calcite's footprint_v28.py (json sha256 cff05d1e...) gives 30 edges. Nine need a reference: the six v2.8 references, the two upper edges above, and IO S_min(0.0225), the only near-tie. The other 21 edges have no crossing, and their nearest fixture sum is at least 1.6305e-4 eV away.
+- Planned tests and mutants for the reproduce step: T33 (the T32 method on the three edges), T34 (footprint inclusion), M43 to M45 (omit one reference each; killed by T34) and M46 to M48 (open one edge each; killed by T33). Changed at freeze: none for all six.
+- Decisions list: D15 to D52 carried, and D53 to D56 appended (D53 to D55 are the lane decisions after the v2.8 freeze).
+
+The reproduce step (T1 to T34, M1 to M48, handoff by reference, exact decimal strings) is the next lane step. No tracked launch: Director hold #1323/#1583 stands.
