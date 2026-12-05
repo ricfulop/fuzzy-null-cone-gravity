@@ -1,0 +1,5 @@
+id	stage	decision	rationale	target_refs
+D01	gate_freeze	Freeze B6 design gate on origin/main 70cee3f pinning B1 (066377e) and B2 (03e7864) trilayer exports before any sweep	Screens all 72 CERTIFIED_H3_MINUS_LCS_TRILAYER PFVs for index-2 Z2 torsion, Freed-Witten shifts, and dual-Mori GV racetrack hierarchy	066377e, 03e7864
+D02	mori_basis	Construct exact mirror period geometry directly from B1/B2 SNF Z-basis and enumerate degree<=3 effective Mori curves	Avoids non-unimodular basis denominators on index-2 trilayers while capturing all lightest instanton shells	toric_mirror.py, 03e7864
+D03	racetrack_scope	Evaluate Demirtas-Kim-McAllister-Moritz-Rios Tascon linear coupling M.q and hierarchy s2>s1 over O(1) GV ratio scan [0.1,1,10]	Full HKTY Picard-Fuchs genus-0 GV integers n_q require separate computation; O(1) ratio scan exposes coupling obstructions vs geometric hierarchies cleanly	design_gate.json
+D04	headroom_policy	Enforce Director #668/#850 real-headroom guard (CPU idle>=15%, mem free>=25%, <=2 threads, --backend local)	Supersedes stale macOS raw load_avg<24 block while ensuring zero Spark SSH spend	#668, #850
