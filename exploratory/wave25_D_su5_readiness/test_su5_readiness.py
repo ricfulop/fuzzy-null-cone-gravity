@@ -14,6 +14,7 @@ import shutil
 import pytest
 
 import reproduce as rp
+import verdict as vd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BANNED = chr(111) + chr(114) + chr(120)
@@ -259,3 +260,77 @@ def test_handoff_tamper_is_detected(handoff, results, field):
     else:
         tampered["headline"][field] = value * 1.0001
     assert not _matches(tampered, _expected_from_results(results))
+
+
+# ---- overall grades: flips, refusals and the frozen headline -----------------
+
+LAWS = ("D_law_q34_spread_central", "D_law_dense_cubic")
+SCENARIOS = ("measured_su4_spread", "stress_20", "measured_su3")
+
+
+def _pilot_rows(overrides=None):
+    """Six pilot rows, all QUALIFIES, with the (cost_law, scenario) cells in overrides replaced."""
+    rows = [{"cost_law": law, "tau_scenario": s, "verdict": "QUALIFIES"} for law in LAWS for s in SCENARIOS]
+    for row in rows:
+        key = (row["cost_law"], row["tau_scenario"])
+        if overrides and key in overrides:
+            row["verdict"] = overrides[key]
+    return rows
+
+
+def _prod_rows(bad=None):
+    return [{"tau_scenario": s, "verdict": "MARGINAL" if s == bad else "QUALIFIES"} for s in SCENARIOS]
+
+
+@pytest.mark.parametrize("cell", [(law, s) for law in LAWS for s in SCENARIOS])
+def test_pilot_grade_flips_on_any_one_cell(cell):
+    assert vd.pilot_grade(_pilot_rows(), *LAWS) == "READY"
+    expected = "NOT-READY" if cell[1] == "measured_su4_spread" else "CONDITIONAL"
+    for bad in ("MARGINAL", "BLOCKED-MIXING"):
+        assert vd.pilot_grade(_pilot_rows({cell: bad}), *LAWS) == expected, (cell, bad)
+
+
+def test_frozen_pilot_grade_flips_to_ready_when_stress_and_mixing_qualify(results):
+    rows = results["pilot_rows_7_15"]
+    assert vd.pilot_grade(rows, *LAWS) == results["pilot_overall"] == "CONDITIONAL"
+    lifted = [dict(r, verdict="QUALIFIES") if r["tau_scenario"] in ("stress_20", "measured_su3") else r
+              for r in rows]
+    assert vd.pilot_grade(lifted, *LAWS) == "READY"
+
+
+def test_production_grade_flips_on_any_one_scenario():
+    assert vd.production_grade(_prod_rows()) == "PROD-ADEQUATE"
+    for s in SCENARIOS:
+        assert vd.production_grade(_prod_rows(bad=s)) == "PROD-BINDING", s
+
+
+def test_grades_refuse_incomplete_rows():
+    rows = _pilot_rows()
+    with pytest.raises(ValueError):
+        vd.pilot_grade(rows[1:], *LAWS)
+    with pytest.raises(ValueError):
+        vd.pilot_grade(rows + [dict(rows[0])], *LAWS)
+    with pytest.raises(ValueError):
+        vd.production_grade(_prod_rows()[:2])
+    with pytest.raises(ValueError):
+        vd.production_grade([])
+
+
+def test_frozen_headline_grades_follow_from_the_frozen_rows(results):
+    assert vd.pilot_grade(results["pilot_rows_7_15"], *LAWS) == results["pilot_overall"]
+    assert vd.production_grade(results["production_rows"]) == results["production_overall"]
+
+
+def test_reproduce_regenerates_the_frozen_results_byte_identically(tmp_path, monkeypatch):
+    shutil.copy(os.path.join(HERE, "design_gate.json"), str(tmp_path / "design_gate.json"))
+    monkeypatch.setattr(rp, "HERE", str(tmp_path))
+    rp.main()
+    assert _sha(str(tmp_path / "results.json")) == _sha(os.path.join(HERE, "results.json"))
+
+
+def test_errata_binds_the_gate_and_quotes_the_frozen_rule(gate):
+    errata = _load(os.path.join(HERE, "design_gate_errata.json"))
+    assert errata["errata_for_sha256"] == _sha(os.path.join(HERE, "design_gate.json"))
+    item = next(i for i in errata["items"] if i["id"] == "EG-1")
+    assert item["frozen_text"] == gate["decision_rules"]["pilot_overall"]
+    assert "stress_20" in item["enforced_rule"] and "measured_su3" in item["enforced_rule"]

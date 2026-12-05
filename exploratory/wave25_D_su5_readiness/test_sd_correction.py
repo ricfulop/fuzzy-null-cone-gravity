@@ -112,21 +112,46 @@ def test_mutation_must_use_the_minimum_phi(results, payload):
     assert sc.sd_bound(phi_min) != pytest.approx(sc.sd_bound(phi_max), rel=1e-6)
 
 
-def test_photon_adversarial_figure_is_recorded_not_matched(payload):
-    note = payload["not_reproduced"][0]
+def test_photon_adversarial_check_uses_its_own_bound(payload):
+    note = payload["adversarial_check"][0]
     assert note["photon_quoted"] == 6.04
-    assert round(note["recomputed"], 2) == 6.18
+    assert note["phi"] == 0.3397
+    assert note["sd"] == pytest.approx(sc.sd_bound(0.3397), rel=1e-15)
+    assert round(note["recomputed"], 2) == 6.04
+
+
+def test_adversarial_check_is_not_the_mixed_phi_value(payload, results):
+    # pumice #1519: the earlier build paired phi = 0.3397 with sd_bound(phi5_min) and printed 6.18.
+    note = payload["adversarial_check"][0]
+    n_post = results["alternatives"]["pilot_single_setting_40min"]["D_law_dense_cubic"]["n_post_burn"]
+    tau = results["tau"]["scenarios"]["measured_su4_spread"]
+    mixed = sc.snr(0.3397, n_post, tau, sc.sd_bound(PHI5_MIN))
+    assert round(mixed, 2) == 6.18
+    assert abs(note["recomputed"] - mixed) > 0.1
+    assert note["recomputed"] == pytest.approx(sc.snr(0.3397, n_post, tau, sc.sd_bound(0.3397)), rel=1e-12)
 
 
 def test_committed_output_is_current(payload):
     with open(os.path.join(HERE, "sd_correction.json"), encoding="utf-8") as handle:
-        committed = json.load(handle)
+        committed = json.loads(handle.read(), parse_constant=_refuse)
     assert committed == payload
 
 
 def test_output_is_strict_rfc8259_json():
     with open(os.path.join(HERE, "sd_correction.json"), encoding="utf-8") as handle:
         json.loads(handle.read(), parse_constant=_refuse)
+
+
+def test_load_results_rejects_non_rfc8259_constants(tmp_path):
+    # pumice #1519: load_results must reject NaN and Infinity, not parse them.
+    for token in ("NaN", "Infinity", "-Infinity"):
+        bad = tmp_path / "bad.json"
+        bad.write_text('{"x": %s}' % token, encoding="utf-8")
+        with pytest.raises(ValueError):
+            sc.load_results(str(bad))
+    good = tmp_path / "good.json"
+    good.write_text('{"x": 1.5}', encoding="utf-8")
+    assert sc.load_results(str(good)) == {"x": 1.5}
 
 
 def test_no_platform_token_in_new_files():

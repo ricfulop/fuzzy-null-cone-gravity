@@ -12,6 +12,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)  # verdict.py sits beside this file, so `python3 -I reproduce.py` still finds it
+from verdict import block_size, pilot_grade, pilot_verdict, production_grade, qualifies
 PILOT_CHUNK_S = 1200.0       # 20 core-minutes per chunk (24I next_step.md)
 PRODUCTION_S = 86400.0       # 24 core-hours per start (24I next_step.md)
 BURN = 600                   # warmup sweeps (24I design gate)
@@ -59,28 +61,10 @@ def finite(value):
     return value
 
 
-def block_size(tau_max):
-    return max(50, math.ceil(20.0 * tau_max))
-
-
-def qualifies(n_post, tau_max):
-    return n_post >= 8 * block_size(tau_max)
-
-
 def snr(phi, n_post, tau, sd):
     if n_post <= 0:
         return 0.0
     return phi * math.sqrt(n_post / (2.0 * tau)) / sd
-
-
-def pilot_verdict(n_post, tau_max, snr_value):
-    if not qualifies(n_post, tau_max):
-        return "BLOCKED-MIXING"
-    if snr_value < 2.0:
-        return "NO-GO-SNR"
-    if snr_value < 5.0:
-        return "MARGINAL"
-    return "QUALIFIES"
 
 
 def sweeps_in(seconds, cost):
@@ -183,21 +167,7 @@ def main():
                 "verdict": pilot_verdict(n_post, tau, s_val),
             })
 
-    def row(cname, tname):
-        return next(r for r in pilot_rows if r["cost_law"] == cname and r["tau_scenario"] == tname)
-
-    at_measured_central = row(central, "measured_su4_spread")["verdict"] == "QUALIFIES"
-    at_measured_dense = row(conservative, "measured_su4_spread")["verdict"] == "QUALIFIES"
-    ready_at_measured = at_measured_central and at_measured_dense
-    ready_all = ready_at_measured and all(
-        row(central, t)["verdict"] == "QUALIFIES" and row(conservative, t)["verdict"] == "QUALIFIES"
-        for t in ("stress_20", "measured_su3"))
-    if ready_all:
-        pilot_overall = "READY"
-    elif ready_at_measured:
-        pilot_overall = "CONDITIONAL"
-    else:
-        pilot_overall = "NOT-READY"
+    pilot_overall = pilot_grade(pilot_rows, central, conservative)
 
     # Production (24 core-hours per start) for every mixing scenario under the conservative cost law.
     production_rows = []
@@ -215,8 +185,7 @@ def main():
             "snr_min_phi_sd_conservative": s_val,
             "verdict": pilot_verdict(n_prod, tau, s_val),
         })
-    production_overall = ("PROD-ADEQUATE" if all(r["verdict"] == "QUALIFIES" for r in production_rows)
-                          else "PROD-BINDING")
+    production_overall = production_grade(production_rows)
 
     # Design alternatives at the central and conservative cost laws.
     alternatives = {}

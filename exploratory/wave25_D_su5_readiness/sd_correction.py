@@ -23,6 +23,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESULTS_PATH = os.path.join(HERE, "results.json")
 OUT_PATH = os.path.join(HERE, "sd_correction.json")
+ADVERSARIAL_PHI = 0.3397  # photon #321, P3: 1-SE adversarial phi5, quoted SNR 6.04
 
 
 def snr(phi, n_post, tau, sd):
@@ -51,9 +52,13 @@ def sha256_of(path):
         return hashlib.sha256(handle.read()).hexdigest()
 
 
+def _strict_constant(name):
+    raise ValueError("non-standard JSON constant in results: " + name)
+
+
 def load_results(path=RESULTS_PATH):
     with open(path, encoding="utf-8") as handle:
-        return json.load(handle)
+        return json.load(handle, parse_constant=_strict_constant)
 
 
 def _find(rows, cost_law, scenario):
@@ -83,6 +88,7 @@ def build(results, results_sha256):
     phi = results["phi"]["phi5_min_spread"]
     sd_old = results["sd"]["sd_conservative"]
     sd_new = sd_bound(phi)
+    sd_adv = sd_bound(ADVERSARIAL_PHI)
     tau_meas = results["tau"]["phase_real_su4_spread"]
 
     pilot_rows = []
@@ -171,12 +177,14 @@ def build(results, results_sha256):
         "production_rows": production_rows,
         "boundaries_and_alternatives": tau_rows,
         "headline": headline,
-        "not_reproduced": [{
+        "adversarial_check": [{
             "source": "photon #321, P3",
             "quantity": "SNR at 1-SE adversarial phi5 = 0.3397, single 40-min 7-15 setting, dense cubic law, tau = measured SU(4) spread",
             "photon_quoted": 6.04,
-            "recomputed": snr(0.3397, single_dense_n, tau_meas, sd_new),
-            "status": "OPEN: the stated formula gives this value; the definition behind 6.04 needs confirming",
+            "phi": ADVERSARIAL_PHI,
+            "sd": sd_adv,
+            "recomputed": snr(ADVERSARIAL_PHI, single_dense_n, tau_meas, sd_adv),
+            "status": "REPRODUCED to two decimals (6.044) under the scenario's own bound sd_bound(0.3397). The earlier build paired phi = 0.3397 with sd_bound(phi5_min_spread) and printed 6.18; that mixed value is superseded. Photon to confirm the definition.",
         }],
         "unchanged": [
             "qualifies_on_blocks and the block-rule boundaries 8.25, 11.8, 20.3, 27.4: functions of n_post, tau and the block rule, not of sd",

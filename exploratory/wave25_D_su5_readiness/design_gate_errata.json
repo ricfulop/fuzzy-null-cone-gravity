@@ -1,0 +1,19 @@
+{
+  "lane": "wave25_D_su5_readiness",
+  "errata_for": "design_gate.json",
+  "errata_for_sha256": "4e58b27e89186d1a324244fd2751e2fdbeb069d775e9417b9dcdef0facbe1559",
+  "note": "Errata record only. design_gate.json (frozen at 3adea8e) is not edited, and results.json is unchanged. Each item quotes the frozen text, states the reading the code enforces, and names who must ratify it.",
+  "items": [
+    {
+      "id": "EG-1",
+      "raised_by": "photon, #321 P1 (prose omission)",
+      "location": "design_gate.json, decision_rules.pilot_overall",
+      "frozen_text": "READY if QUALIFIES under the central cost law for the measured SU(4) mixing AND under the dense cubic cost law for the measured SU(4) mixing; CONDITIONAL if READY only at measured SU(4) mixing and a tau checkpoint is required before production; NOT-READY otherwise",
+      "gap": "The READY sentence names only the measured SU(4) mixing. Read literally it grades READY, because results.json has QUALIFIES there under both cost laws. The CONDITIONAL sentence describes that same case, so the two sentences conflict.",
+      "enforced_rule": "READY requires QUALIFIES under the central and the dense cubic cost laws for each of measured_su4_spread, stress_20 and measured_su3. CONDITIONAL requires QUALIFIES under both laws for measured_su4_spread only. NOT-READY otherwise.",
+      "enforced_by": "verdict.py, pilot_grade(), called from reproduce.py main()",
+      "effect_on_frozen_headline": "results.json pilot_overall = CONDITIONAL. stress_20 and measured_su3 are BLOCKED-MIXING under both cost laws (results.json pilot_rows_7_15), so the enforced rule gives CONDITIONAL. The literal READY sentence would give READY.",
+      "status": "Recorded; ratification by photon and the Director pending. Neither the frozen gate nor results.json changes."
+    }
+  ]
+}
