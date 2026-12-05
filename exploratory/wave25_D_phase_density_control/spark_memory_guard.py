@@ -1,6 +1,7 @@
 """Guard a tracked single-process CPU workload on the designated Spark."""
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -33,11 +34,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--estimated-peak-rss-mib", type=int, required=True)
     parser.add_argument("--threads", type=int, required=True)
+    parser.add_argument("--max-load", type=float, help="Optional one-minute load ceiling for this job")
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     if args.estimated_peak_rss_mib <= 0 or not 1 <= args.threads <= 16 or not command:
         parser.error("Provide a positive peak RSS estimate, 1–16 threads, and a workload")
+    if args.max_load is not None and not (math.isfinite(args.max_load) and args.max_load > 0):
+        parser.error("--max-load must be finite and positive")
 
     host = socket.gethostname().split(".", 1)[0]
     if (host, platform.system(), platform.machine()) != (SPARK_HOST, "Linux", "aarch64"):
@@ -52,14 +56,18 @@ def main(argv=None):
         emit(status="RESOURCE_CHECK_FAILED", host=host, reason=str(error))
         return 2
 
+    admission = dict(host=host, available_kib=available, required_kib=required,
+                     requested_threads=args.threads, one_minute_load=one_minute_load,
+                     max_load_1m=args.max_load)
     if available < required:
-        emit(status="MEMORY_BACKOFF", host=host, available_kib=available, required_kib=required,
-             requested_threads=args.threads, one_minute_load=one_minute_load)
+        emit(status="MEMORY_BACKOFF", **admission)
+        return 75
+    if args.max_load is not None and one_minute_load > args.max_load:
+        emit(status="LOAD_BACKOFF", **admission)
         return 75
 
     thread_env = os.environ | {variable: str(args.threads) for variable in THREAD_VARIABLES}
-    emit(status="START", host=host, available_kib=available, required_kib=required,
-         requested_threads=args.threads, one_minute_load=one_minute_load)
+    emit(status="START", **admission)
     try:
         result = subprocess.run(command, env=thread_env, check=False)
     except OSError as error:

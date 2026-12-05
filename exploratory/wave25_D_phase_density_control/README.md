@@ -77,7 +77,10 @@ documented peak estimate in MiB and `T` is at most 16. The wrapper checks for
 `spark-0808` on Linux aarch64, reads Linux `MemAvailable`, and exits 75 before
 starting the workload if less than twice the estimate is available. It
 records the one-minute host load and sets the common thread limits in the
-child environment. The workload must honor its thread setting, and the
+child environment. If the run brief specifies a Spark load ceiling, supply
+`--max-load LIMIT` before `--`. The wrapper records the limit and exits 75
+before starting the workload when the one-minute load exceeds it. The
+workload must honor its thread setting, and the
 tracked scheduler still enforces one heavy job per track.
 
 The wrapper records the peak child RSS in KiB. This metric covers a
