@@ -135,8 +135,6 @@ def test_p2_blowup_synthetic_lifting_and_contraction():
     assert det4_int([[2, 1, 0, 0], [0, 3, 1, 0], [0, 0, 2, 1], [1, 0, 0, 2]]) == 23
     assert is_consistent_gf2([[1, 0], [0, 1]], [1, 0], 2) is True
     assert is_consistent_gf2([[0, 0]], [1], 2) is False
-    g = check_runtime_guards(est_rss_mb=400.0)
-    assert "load_1min" in g and (os.uname().sysname != "Darwin" or (g["mac_mem_free_pct"] >= 25.0 and g["mac_cpu_idle_pct"] >= 15.0))
 
 
 def test_p2_lifting_barycentric_inequality_mutation():
@@ -155,8 +153,8 @@ def test_p2_lifting_barycentric_inequality_mutation():
     assert class_rank(P.active, P.points, []) == 0
 
 
-def test_lean_formalization_and_mutations():
-    """Compile Lean 4.36.0 file locally (0 sorry, 0 warnings, standard axioms) and verify 3 live failing mutations."""
+def test_lean_formalization_and_mutations(tmp_path):
+    """Compile Lean 4.36.0 file locally (0 sorry, 0 warnings, standard axioms) and verify 5 live failing mutations."""
     lean_file = HERE / "OtherChamberP2.lean"
     src = lean_file.read_text(encoding="utf-8")
     assert "sorry" not in src.lower()
@@ -209,19 +207,16 @@ def test_lean_formalization_and_mutations():
     ]
     for name, old, new in mutations:
         assert old in src
-        mut_path = HERE / f"_tmp_mut_{name}.lean"
-        try:
-            mut_path.write_text(src.replace(old, new, 1), encoding="utf-8")
-            mproc = subprocess.run(
-                [str(LEAN_BIN), str(mut_path)],
-                cwd=HERE,
-                capture_output=True,
-                text=True,
-                env={**os.environ, "ELAN_OFFLINE": "1"},
-            )
-            assert mproc.returncode != 0, f"Mutation {name} unexpectedly compiled!"
-        finally:
-            mut_path.unlink(missing_ok=True)
+        mut_path = tmp_path / f"_tmp_mut_{name}.lean"
+        mut_path.write_text(src.replace(old, new, 1), encoding="utf-8")
+        mproc = subprocess.run(
+            [str(LEAN_BIN), str(mut_path)],
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+            env={**os.environ, "ELAN_OFFLINE": "1"},
+        )
+        assert mproc.returncode != 0, f"Mutation {name} unexpectedly compiled!"
 
 
 def test_handoff_if_present():
@@ -383,14 +378,21 @@ def test_check_outputs_and_tamper_mutations(tmp_path):
 
 
 def test_check_runtime_guards_fail_closed(monkeypatch):
-    """Verify #1224 fail-closed guard behavior on Darwin command failure, parse miss, or low headroom."""
-    if os.uname().sysname != "Darwin":
-        return
+    """Verify #1224 fail-closed guard behavior across mocked Darwin & Linux telemetry without host-load flakiness."""
+    from types import SimpleNamespace
 
     class FakeProc:
         def __init__(self, rc, stdout):
             self.returncode = rc
             self.stdout = stdout
+
+    orig_exists = Path.exists
+    orig_read_text = Path.read_text
+
+    # Mock Darwin path cleanly (no /proc/meminfo even on Linux hosts)
+    monkeypatch.setattr(os, "uname", lambda: SimpleNamespace(sysname="Darwin"))
+    monkeypatch.setattr(os, "getloadavg", lambda: (1.5, 1.4, 1.3))
+    monkeypatch.setattr(Path, "exists", lambda self: False if str(self) == "/proc/meminfo" else orig_exists(self))
 
     # 1. memory_pressure nonzero exit -> raises
     monkeypatch.setattr(subprocess, "run", lambda cmd, **kw: FakeProc(1, "") if cmd[0] == "memory_pressure" else FakeProc(0, "CPU usage: 30.0% idle"))
@@ -422,7 +424,22 @@ def test_check_runtime_guards_fail_closed(monkeypatch):
     with pytest.raises(RuntimeError, match="< 15.0%"):
         check_runtime_guards()
 
-    # 7. exact passing threshold -> succeeds
+    # 7. exact passing Darwin threshold -> succeeds
     monkeypatch.setattr(subprocess, "run", lambda cmd, **kw: FakeProc(0, "System-wide memory free percentage: 25%") if cmd[0] == "memory_pressure" else FakeProc(0, "CPU usage: 50.0% user, 35.0% sys, 15.0% idle"))
     res = check_runtime_guards()
     assert res["mac_mem_free_pct"] == 25.0 and res["mac_cpu_idle_pct"] == 15.0
+
+    # 8-10. Linux /proc/meminfo fail-closed checks
+    monkeypatch.setattr(os, "uname", lambda: SimpleNamespace(sysname="Linux"))
+    monkeypatch.setattr(Path, "exists", lambda self: True if str(self) == "/proc/meminfo" else orig_exists(self))
+    monkeypatch.setattr(Path, "read_text", lambda self, *a, **kw: "MemTotal: 1000000 kB\n" if str(self) == "/proc/meminfo" else orig_read_text(self, *a, **kw))
+    with pytest.raises(RuntimeError, match="missing MemAvailable"):
+        check_runtime_guards(est_rss_mb=400.0)
+
+    monkeypatch.setattr(Path, "read_text", lambda self, *a, **kw: "MemAvailable: 524288 kB\n" if str(self) == "/proc/meminfo" else orig_read_text(self, *a, **kw))
+    with pytest.raises(RuntimeError, match="< 2x est RSS"):
+        check_runtime_guards(est_rss_mb=400.0)
+
+    monkeypatch.setattr(Path, "read_text", lambda self, *a, **kw: "MemAvailable: 1048576 kB\n" if str(self) == "/proc/meminfo" else orig_read_text(self, *a, **kw))
+    res_lin = check_runtime_guards(est_rss_mb=400.0)
+    assert res_lin["mem_avail_mb"] == 1024.0 and res_lin["mac_mem_free_pct"] is None
