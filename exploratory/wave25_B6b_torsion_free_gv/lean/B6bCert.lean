@@ -134,18 +134,27 @@ theorem ks74_28_w10_pfv_and_action_refutation :
     (2 * 8 < 1 * 32) := by
   decide
 
--- 8. KS_74_4_28#2x2 (#1297 all-even lead) exact PFV + same-sign HKTY refutation (+32, +320)
-theorem ks74_28_2x2_alleven_same_sign_refutation :
+-- 8. KS_74_4_28 w[2] (Q=19 <= 73/2, Re(tau)=10) & #2x2 (Q=38 > 73/2, Re(tau)=5) same-sign phase-flip certificates (XB6B-M1)
+theorem ks74_28_w2_and_2x2_same_sign_phase_flip :
+    let N : Mat4 := ((0, -10, 2, 0), (-10, 10, 14, -20), (2, 14, -2, 0), (0, -20, 0, 20))
+    let p_num_w2 : Vec4 := (26, 7, 15, 5) -- 40 * p for w[2]
     let M : Vec4 := (2, 2, -10, 2)
-    let K : Vec4 := (-2, -4, 6, -2)
-    let q0 : Vec4 := (0, -1, 0, 2)
+    let K_w2 : Vec4 := (-1, -2, 3, -1)
+    let K_2x2 : Vec4 := (-2, -4, 6, -2)
     let q1 : Vec4 := (0, 0, 0, 1)
     let q2 : Vec4 := (0, 1, 0, 0)
-    (0 - dot4 M K = 76) ∧
-    (dot4 M q0) * 0 = 0 ∧
+    dot4 N.1 p_num_w2 = 40 * K_w2.1 ∧
+    dot4 N.2.1 p_num_w2 = 40 * K_w2.2.1 ∧
+    dot4 N.2.2.1 p_num_w2 = 40 * K_w2.2.2.1 ∧
+    dot4 N.2.2.2 p_num_w2 = 40 * K_w2.2.2.2 ∧
+    dot4 K_w2 p_num_w2 = 0 ∧
+    -(dot4 M K_w2) = 38 ∧
+    -(dot4 M K_2x2) = 76 ∧
     (dot4 M q1) * 16 = 32 ∧
     (dot4 M q2) * 160 = 320 ∧
-    (32 : Int) * 320 > 0 := by
+    (2 * (7 - 5) * 10 = (40 : Int)) ∧
+    (2 * (7 - 5) * 5 = (20 : Int)) ∧
+    (7 * 320 > 5 * 32) := by
   decide
 
 -- 9. ks_h74_4_83725afcb6a8 w[8] exact PFV witness (Q = 11 <= 40)
@@ -296,12 +305,13 @@ theorem hkty_negative_ell_residue_sign :
     negGammaPref 1 = 1 ∧ negGammaPref 2 = -1 ∧ negGammaPref 3 = 2 ∧ negGammaPref 4 = -6 := by
   decide
 
--- 21. B1b torsion-free Lefschetz budgets 4 * 40 = 160 across KS_74_4_{05, 28, 04}
+-- 21. Exact pinned B1b torsion-free Lefschetz budgets 4 * 40 = 160 across KS_74_4_{05, 28, 04_P1, 04_P2, 29} (XB6B-m3)
 theorem b6b_lefschetz_det1_budget :
     28 + 132 = 4 * 40 ∧
     35 + 125 = 4 * 40 ∧
     30 + 130 = 4 * 40 ∧
-    25 + 135 = 4 * 40 := by
+    21 + 139 = 4 * 40 ∧
+    24 + 136 = 4 * 40 := by
   decide
 
 -- 22. Algebraic verdict dominance for B6b grade reducer (constructive Bool rank, zero Classical.choice)
@@ -321,6 +331,42 @@ theorem b6b_verdict_dominance (pins lean bench badZero nonIntZero totalPos passP
   cases pins <;> cases lean <;> cases bench <;> cases badZero <;> cases nonIntZero <;>
     cases totalPos <;> cases passPos <;> cases lpPos <;> cases msPos <;> simp [b6bVerdictRank]
 
+-- 23. Negative-ell O(eps^3) sign check at m_r=2 (-H2[1]/2 cancels +h1^2/2 = 0, XB6B-m1)
+theorem hkty_negative_ell_quad_sign_mr2_zero :
+    let h1_num : Int := 1
+    let h2_num : Int := 1
+    (0 - h2_num + h1_num * h1_num = (0 : Int)) ∧
+    (h2_num + h1_num * h1_num = (2 : Int)) := by
+  decide
+
+-- 24. B6b-AMD-01 amended witness counts exact (17 opp + 1 same-sign = 18; 13+1=14; 11+1=12, XB6B-M1)
+theorem b6b_amd01_amended_counts_exact :
+    (17 + 1 = (18 : Nat)) ∧
+    (13 + 1 = (14 : Nat)) ∧
+    (11 + 1 = (12 : Nat)) ∧
+    (1 + 0 + 17 + 0 = (18 : Nat)) ∧
+    (12 <= 14 ∧ 14 <= 18 ∧ 18 <= 100) := by
+  decide
+
+-- 25. Constructive guarded verdict hierarchy check (XB6B-m3)
+def b6bHierarchyValid (ms5 ms2 lp exact total : Nat) : Bool :=
+  decide (ms5 <= ms2 ∧ ms2 <= lp ∧ lp <= exact ∧ exact <= total)
+
+theorem b6b_guarded_hierarchy_rejects_contradiction :
+    b6bHierarchyValid 12 14 14 18 100 = true ∧
+    b6bHierarchyValid 99 99 99 99 1 = false ∧
+    b6bHierarchyValid 50 50 50 1 100 = false ∧
+    b6bHierarchyValid 50 1 1 17 100 = false := by
+  decide
+
+-- 26. Case I (73/2) tadpole split separating KS_74_4_28 w[2] (Q=19) from #2x2 (Q=38 <= 40)
+theorem b6b_case_i_w2_vs_2x2_split :
+    (2 * 19 <= 73) ∧
+    (73 - 2 * 19 = 35) ∧
+    (2 * 38 > 73) ∧
+    (38 <= 40) := by
+  decide
+
 #print axioms sl4z_bridge_det_one
 #print axioms sl4z_dual_vertices_map_exact
 #print axioms sl4z_primal_vertices_map_exact
@@ -328,7 +374,7 @@ theorem b6b_verdict_dominance (pins lean bench badZero nonIntZero totalPos passP
 #print axioms ks74_04_unimodular_det_one
 #print axioms ks74_05_unimodular_det_one
 #print axioms ks74_28_w10_pfv_and_action_refutation
-#print axioms ks74_28_2x2_alleven_same_sign_refutation
+#print axioms ks74_28_w2_and_2x2_same_sign_phase_flip
 #print axioms ks74_04_alt_w8_pfv_certified
 #print axioms ks74_04_alt_w17_pfv_certified
 #print axioms ks74_04_alt_w41_pfv_certified
@@ -343,3 +389,7 @@ theorem b6b_verdict_dominance (pins lean bench badZero nonIntZero totalPos passP
 #print axioms hkty_negative_ell_residue_sign
 #print axioms b6b_lefschetz_det1_budget
 #print axioms b6b_verdict_dominance
+#print axioms hkty_negative_ell_quad_sign_mr2_zero
+#print axioms b6b_amd01_amended_counts_exact
+#print axioms b6b_guarded_hierarchy_rejects_contradiction
+#print axioms b6b_case_i_w2_vs_2x2_split

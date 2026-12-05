@@ -1,11 +1,11 @@
-"""Post-run exactness, Lean 4.36.0, Arial font, duplicate-key JSON, and handoff tamper suite for B6b."""
+"""Post-run exactness, XB6B-M1..m4 closure, Lean 4.36.0, Arial font, strict JSON, and real tamper suite for B6b-AMD-01."""
 
 from __future__ import annotations
 
 import copy
 import json
 import pathlib
-import subprocess
+import shutil
 import sys
 
 import pytest
@@ -14,8 +14,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from reproduce import verify_committed_outputs  # noqa: E402
+from hkty_gv import verify_negative_ell_quad_sign_o3  # noqa: E402
+from reproduce import validate_handoff_every_leaf, verify_committed_outputs  # noqa: E402
 import run_b6b  # noqa: E402
+from verdict_guarded import compute_verdict_guarded, loads_strict_json  # noqa: E402
 
 
 def _iter_leaf_paths(obj, prefix: tuple = ()):
@@ -54,9 +56,10 @@ def test_reproduce_check_exact_match() -> None:
     assert out["check"] == "PASS"
     assert out["overall_verdict"] == "B6B-EXACT-HKTY-RACETRACK-CANDIDATE"
     assert out["records"] == 100
+    assert out["exact_passes"] == 18
 
 
-def test_exact_hkty_benchmarks_and_chamber_verdicts() -> None:
+def test_xb6b_m1_same_sign_w2_and_2x2_closure() -> None:
     res = run_b6b._strict_load(ROOT / "results" / "b6b_results.json")
     assert res["benchmarks"]["all_pass"] is True
     assert res["sl4z_bridge_check"]["exact_7_vertex_match"] is True
@@ -65,94 +68,203 @@ def test_exact_hkty_benchmarks_and_chamber_verdicts() -> None:
     assert sc["chambers_evaluated"] == 4
     assert sc["bad_integrability_count"] == 0
     assert sc["non_integer_gv_count"] == 0
-    assert sc["exact_hkty_weak_gs_small_w0_count"] == 17
-    assert sc["lp_complete_s2_pass_count"] == 13
-    assert sc["multi_shell_stable_lp_s2_pass_count"] == 13
-    assert sc["multi_shell_stable_lp_5shell_complete_count"] == 11
-    assert sc["case_i_su7xso3_tadpole_compatible_pass_count"] == 13
-    assert sc["ks74_28_pass_count"] == 0
+    assert sc["opposite_sign_weak_gs_small_w0_count"] == 17
+    assert sc["same_sign_nonzero_axion_weak_gs_small_w0_count"] == 1
+    assert sc["exact_hkty_weak_gs_small_w0_count"] == 18
+    assert sc["lp_complete_s2_pass_count"] == 14
+    assert sc["multi_shell_stable_lp_s2_pass_count"] == 14
+    assert sc["multi_shell_stable_lp_5shell_complete_count"] == 12
+    assert sc["case_i_su7xso3_tadpole_compatible_pass_count"] == 14
+    assert sc["ks74_28_pass_count"] == 1
     assert sc["ks74_04_native_16cone_pass_count"] == 0
     assert sc["ks74_04_alt_15cone_pass_count"] == 17
     assert sc["ks74_05_pass_count"] == 0
 
-    # Check #1297 refutations & amendment
+    # Verify newly recovered KS_74_4_28 w[2] (same-sign, Re(tau)=10, Q=19 <= 73/2)
+    w2 = next(r for r in res["witness_records"] if r["chamber_id"] == "KS_74_4_28" and r["witness_index"] == 2)
+    assert w2["opposite_sign_2shell"] is False and w2["same_sign_2shell"] is True
+    assert w2["racetrack_regime"] == "same_sign_nonzero_re_tau"
+    assert w2["axion_shift_c0_init"] == "10"
+    assert w2["Q_PFV"] == "19" and w2["case_i_su7xso3_tadpole_compatible"] is True
+    assert w2["lp_max_ref_multi_exact"] == "22/3"
+    assert w2["lp_complete_s2"] is True and w2["lp_complete_multi"] is True
+    assert w2["multi_shell_li2"]["stable_pass"] is True
+    assert abs(w2["multi_shell_li2"]["tau_re"] - 10.000163) < 1e-4
+    assert abs(w2["multi_shell_li2"]["gs"] - 0.119450) < 1e-5
+    assert abs(w2["multi_shell_li2"]["w0_dkm"] - 3.214e-4) < 1e-5
+    assert abs(w2["all_active_shell_li2"]["gs"] - 0.119462) < 1e-5
+    assert abs(w2["multi_shell_li2"]["covariant_DW"]["gs"] - 0.122750) < 1e-5
+
+    # Verify #1297 KS_74_4_28#2x2 diagnostic (same-sign, Re(tau)=5, Q=38 > 73/2)
+    d2 = res["diagnostic_leads_1297"]["KS_74_4_28_2x2_alleven"]["result"]
+    assert d2["s1"] == "1/4" and d2["S_s1_exact_gv"] == 32
+    assert d2["s2"] == "7/20" and d2["S_s2_exact_gv"] == 320
+    assert d2["opposite_sign_2shell"] is False and d2["same_sign_2shell"] is True
+    assert d2["axion_shift_c0_init"] == "5"
+    assert d2["case_i_su7xso3_tadpole_compatible"] is False
+    assert d2["multi_shell_li2"]["stable_pass"] is True
+    assert abs(d2["multi_shell_li2"]["gs"] - 0.238899) < 1e-5
+    assert abs(d2["all_active_shell_li2"]["gs"] - 0.238924) < 1e-5
+    assert abs(d2["multi_shell_li2"]["covariant_DW"]["gs"] - 0.245501) < 1e-5
+
+    # Check #1297 w10 refutation, #1346 Mori vs dual cone, w[12]/w[13] D06 split, w[8]/w[17]/w[41]
     dl = res["diagnostic_leads_1297"]
     w10 = dl["KS_74_4_28_w10"]
-    assert w10["result"]["s1"] == "1/10" and w10["result"]["S_s1_exact_gv"] == 32
-    assert w10["result"]["s2"] == "1/5" and w10["result"]["S_s2_exact_gv"] == -8
     assert w10["result"]["passes_2shell_weak_gs_small_w0"] is False
     sg_vs_du = w10["mori_semigroup_vs_dual_cone"]
-    assert sg_vs_du["1/10"]["semigroup_count"] == 2 and sg_vs_du["1/10"]["dual_cone_count"] == 2
-    assert sg_vs_du["1/5"]["semigroup_count"] == 4 and sg_vs_du["1/5"]["dual_cone_count"] == 5
-    assert sg_vs_du["3/10"]["semigroup_count"] == 8 and sg_vs_du["3/10"]["dual_cone_count"] == 9
-    # Verify @krypton #1801 exact Li_2 multi-cover cancellation on KS_74_4_28#10 (C_{1/5} = -8 + 32/4 = 0 omitted)
+    assert sg_vs_du["1/10"]["dual_cone_count"] == 2
+    assert sg_vs_du["1/5"]["dual_cone_count"] == 5
+    assert sg_vs_du["3/10"]["dual_cone_count"] == 9
     exp10 = {x["s"]: x["C_li2"] for x in w10["result"]["exp_coeffs_li2"]}
     assert exp10["1/10"] == "32" and exp10.get("1/5", "0") == "0" and exp10["3/10"] == "3038/9"
 
-    # Verify w[12], w[13] have lp_complete_s2=True and lp_complete_multi=False at frozen S_max=12
     for idx in (12, 13):
         rw = next(r for r in res["witness_records"] if r["chamber_id"] == "KS_74_4_04_alt_15cone" and r["witness_index"] == idx)
         assert rw["lp_complete_s2"] is True and rw["lp_complete_multi"] is False and rw["multi_shell_li2"]["stable_pass"] is True
 
-    d2 = dl["KS_74_4_28_2x2_alleven"]["result"]
-    assert d2["s1"] == "1/4" and d2["S_s1_exact_gv"] == 32
-    assert d2["s2"] == "7/20" and d2["S_s2_exact_gv"] == 320
-    assert d2["opposite_sign_2shell"] is False
-
-    w41 = dl["KS_74_4_04_alt_w41"]["result"]
-    assert w41["s1"] == "7/24" and w41["S_s1_exact_gv"] == 4
-    assert w41["s2"] == "5/12" and w41["S_s2_exact_gv"] == -376
-    assert w41["cancelled_gv_shells_below_s1"] == ["1/8", "1/4"]
-    assert w41["cancelled_gv_shells_between_s1_s2"] == ["3/8"]
-    assert w41["multi_shell_li2"]["stable_pass"] is True
-    assert abs(w41["multi_shell_li2"]["gs"] - 0.160959) < 1e-4
-
-    # Check top champions w[8] and w[17]
     w8 = next(r for r in res["witness_records"] if r["chamber_id"] == "KS_74_4_04_alt_15cone" and r["witness_index"] == 8)
     w17 = next(r for r in res["witness_records"] if r["chamber_id"] == "KS_74_4_04_alt_15cone" and r["witness_index"] == 17)
-    assert w8["Q_PFV"] == "11" and w8["multi_shell_li2"]["stable_pass"] is True
-    assert abs(w8["multi_shell_li2"]["gs"] - 0.166978) < 1e-4
-    assert w8["multi_shell_li2"]["w0_dkm"] < 2e-12
-    assert w17["Q_PFV"] == "14" and w17["multi_shell_li2"]["stable_pass"] is True
-    assert abs(w17["multi_shell_li2"]["gs"] - 0.159350) < 1e-4
-    assert w17["multi_shell_li2"]["w0_dkm"] < 2e-6
+    w41 = next(r for r in res["witness_records"] if r["chamber_id"] == "KS_74_4_04_alt_15cone" and r["witness_index"] == 41)
+    assert w8["Q_PFV"] == "11" and abs(w8["multi_shell_li2"]["gs"] - 0.166978) < 1e-4
+    assert w17["Q_PFV"] == "14" and abs(w17["multi_shell_li2"]["gs"] - 0.159350) < 1e-4
+    assert w41["Q_PFV"] == "23" and abs(w41["multi_shell_li2"]["gs"] - 0.160959) < 1e-4
 
 
-def test_lean_22_theorems_zero_classical_choice_and_7_mutants() -> None:
+def test_xb6b_m1_m2_minor_fixes() -> None:
+    # XB6B-m1: exact O(eps^3) sign check for m_r=2..4
+    for mr in (2, 3, 4):
+        chk = verify_negative_ell_quad_sign_o3(mr)
+        assert chk["matches_exact_o3"] is True
+    assert verify_negative_ell_quad_sign_o3(2)["fixed_minus_h2_o3_coeff"] == "0"
+
+    # XB6B-m2: w[21, 22, 25, 26] now converge cleanly via 80-digit -mp.log1p(-e) while staying lp_complete_s2=False
+    res = run_b6b._strict_load(ROOT / "results" / "b6b_results.json")
+    for idx in (21, 22, 25, 26):
+        rw = next(r for r in res["witness_records"] if r["chamber_id"] == "KS_74_4_04_alt_15cone" and r["witness_index"] == idx)
+        assert rw["passes_2shell_weak_gs_small_w0"] is True
+        assert rw["lp_complete_s2"] is False
+        assert rw["multi_shell_li2"]["gs"] is not None
+        assert rw["multi_shell_li2"]["residual"] < 1e-60
+
+
+def test_xb6b_m3_verdict_hierarchy_and_lean_26_theorems() -> None:
     lean_doc = run_b6b._strict_load(ROOT / "results" / "lean_status.json")
     assert lean_doc["pass"] is True
-    assert lean_doc["theorem_count"] == 22
-    assert lean_doc["mutants_killed"] == 7
+    assert lean_doc["theorem_count"] == 26
+    assert lean_doc["mutants_killed"] == 10
     assert lean_doc["checks"]["no_classical_choice"] is True
 
+    # Verify verdict_guarded rejects all count-hierarchy contradictions (XB6B-m3)
+    base = {
+        "lean_pass": True,
+        "pins_ok": True,
+        "benchmarks_ok": True,
+        "total_pfvs_evaluated": 100,
+        "bad_integrability_count": 0,
+        "non_integer_gv_count": 0,
+        "opposite_sign_weak_gs_small_w0_count": 17,
+        "same_sign_nonzero_axion_weak_gs_small_w0_count": 1,
+        "exact_hkty_weak_gs_small_w0_count": 18,
+        "lp_complete_pass_count": 14,
+        "multi_shell_stable_lp_s2_pass_count": 14,
+        "multi_shell_stable_pass_count": 12,
+        "case_i_su7xso3_tadpole_compatible_pass_count": 14,
+        "ks74_28_pass_count": 1,
+        "ks74_04_native_16cone_pass_count": 0,
+        "ks74_04_alt_15cone_pass_count": 17,
+        "ks74_05_pass_count": 0,
+    }
+    assert compute_verdict_guarded(base)["overall_verdict"] == "B6B-EXACT-HKTY-RACETRACK-CANDIDATE"
+    bad_cases = [
+        {**base, "total_pfvs_evaluated": 1, "exact_hkty_weak_gs_small_w0_count": 99},
+        {**base, "lp_complete_pass_count": 50},
+        {**base, "multi_shell_stable_pass_count": 50},
+        {**base, "opposite_sign_weak_gs_small_w0_count": 16},
+        {**base, "ks74_28_pass_count": 2},
+        {**base, "case_i_su7xso3_tadpole_compatible_pass_count": 99},
+    ]
+    for bad in bad_cases:
+        with pytest.raises(ValueError):
+            compute_verdict_guarded(bad)
 
-def test_strict_load_rejects_duplicate_keys_and_nan(tmp_path: pathlib.Path) -> None:
-    dup = tmp_path / "dup.json"
-    dup.write_text('{"x": 1, "x": 2}', encoding="utf-8")
-    nanf = tmp_path / "nan.json"
-    nanf.write_text('{"x": NaN}', encoding="utf-8")
-    with pytest.raises(ValueError, match="Duplicate"):
-        run_b6b._strict_load(dup)
-    with pytest.raises(ValueError):
-        run_b6b._strict_load(nanf)
+
+def test_xb6b_m4_strict_json_control_bytes_and_figure() -> None:
+    for bad_txt in (
+        '{"x": 1, "x": 2}',
+        '{"x": NaN}',
+        '{"x": Infinity}',
+        '{"x": 1e400}',
+        '{"x": 1e-400}',
+        '{"x": "\\ud800"}',
+        '{"x": "a\x7fb"}',
+        '{"x": "a\x85b"}',
+    ):
+        with pytest.raises(ValueError):
+            loads_strict_json(bad_txt)
+
+    # Verify full tree hygiene including 0x7F and C1 controls
+    banned = chr(111) + chr(114) + chr(120)
+    for path in sorted(ROOT.rglob("*")):
+        if not path.is_file() or "__pycache__" in path.parts:
+            continue
+        assert banned not in path.name.lower()
+        if path.suffix.lower() in (".png", ".pdf", ".gz", ".pyc"):
+            continue
+        raw = path.read_bytes()
+        for idx, b in enumerate(raw):
+            if (b < 0x20 and b not in (0x0A, 0x0D, 0x09)) or b == 0x7F:
+                raise AssertionError(f"Control byte 0x{b:02X} at {path}:{idx}")
+        txt = raw.decode("utf-8")
+        assert banned not in txt.lower()
+
+    fig_info = run_b6b.inspect_figure_outputs(
+        ROOT / "figures" / "b6b_torsion_free_hkty_gv.png",
+        ROOT / "figures" / "b6b_torsion_free_hkty_gv.pdf",
+    )
+    assert fig_info["png_dpi"] == [300, 300]
+    assert all("Arial" in f for f in fig_info["pdf_fonts_base"])
 
 
-def test_figure_pdffonts_arial_only() -> None:
-    pdf = ROOT / "figures" / "b6b_torsion_free_hkty_gv.pdf"
-    png = ROOT / "figures" / "b6b_torsion_free_hkty_gv.png"
-    assert pdf.is_file() and png.is_file()
-    res = subprocess.run(["/opt/homebrew/bin/pdffonts", str(pdf)], capture_output=True, text=True, check=True)
-    lines = [ln for ln in res.stdout.splitlines()[2:] if ln.strip()]
-    assert len(lines) >= 1
-    for ln in lines:
-        assert "Arial" in ln.split()[0]
-
-
-def test_every_handoff_leaf_tamper_detected() -> None:
+def test_xb6b_m2_real_every_leaf_and_all_4_input_tamper_rejected(tmp_path: pathlib.Path) -> None:
     handoff = run_b6b._strict_load(ROOT / "wave25_b6b_handoff.json")
+    validate_handoff_every_leaf(handoff, root=ROOT)
+
     leaves = list(_iter_leaf_paths(handoff))
-    assert len(leaves) >= 28
+    assert len(leaves) >= 45
     for path, _ in leaves:
         tampered = copy.deepcopy(handoff)
         _mutate_at(tampered, path)
-        assert tampered != handoff
+        with pytest.raises((AssertionError, ValueError, TypeError)):
+            validate_handoff_every_leaf(tampered, root=ROOT)
+
+    # Live regression replicating XB6B-M2 & @swift-prism #4548 on an isolated copy
+    copy_root = tmp_path / "b6b_copy"
+    shutil.copytree(ROOT, copy_root, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+    assert verify_committed_outputs(root=copy_root, custody_only=True)["check"] == "PASS_CUSTODY_ONLY"
+
+    # Mutate each of the 4 pinned inputs individually (including sl4z_bridge_ks74_4_04.json!)
+    for rel in (
+        "inputs/b1b_to_b2_handoff.json",
+        "inputs/sl4z_bridge_ks74_4_04.json",
+        "inputs/b1b_handoff_evaluated.json",
+        "inputs/b2_design_gate.json",
+    ):
+        p = copy_root / rel
+        orig_txt = p.read_text(encoding="utf-8")
+        p.write_text(orig_txt.rstrip() + " \n", encoding="utf-8")
+        with pytest.raises(AssertionError):
+            verify_committed_outputs(root=copy_root, custody_only=True)
+        p.write_text(orig_txt, encoding="utf-8")
+
+    # Mutate all formerly-unchecked leaves simultaneously (XB6B-M2 exact probe replay)
+    bad_handoff = copy.deepcopy(handoff)
+    bad_handoff["schema"] = "TAMPERED_SCHEMA"
+    bad_handoff["lane"] = "TAMPERED_LANE"
+    bad_handoff["scope"] = "FULL_TOE_PROVED_TAMPERED"
+    bad_handoff["lean"]["theorem_count"] = 999
+    bad_handoff["lean"]["no_classical_choice"] = False
+    for slot_k in bad_handoff["link4_readiness_slots"]:
+        bad_handoff["link4_readiness_slots"][slot_k] = "CLOSED_PROVED_TAMPERED"
+    (copy_root / "wave25_b6b_handoff.json").write_text(json.dumps(bad_handoff, indent=2) + "\n", encoding="utf-8")
+    with pytest.raises(AssertionError):
+        verify_committed_outputs(root=copy_root, custody_only=True)

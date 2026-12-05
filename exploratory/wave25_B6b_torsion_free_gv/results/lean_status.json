@@ -1,7 +1,7 @@
 {
   "lean_version": "4.36.0",
   "pure_init": true,
-  "theorem_count": 22,
+  "theorem_count": 26,
   "theorems": [
     "sl4z_bridge_det_one",
     "sl4z_dual_vertices_map_exact",
@@ -10,7 +10,7 @@
     "ks74_04_unimodular_det_one",
     "ks74_05_unimodular_det_one",
     "ks74_28_w10_pfv_and_action_refutation",
-    "ks74_28_2x2_alleven_same_sign_refutation",
+    "ks74_28_w2_and_2x2_same_sign_phase_flip",
     "ks74_04_alt_w8_pfv_certified",
     "ks74_04_alt_w17_pfv_certified",
     "ks74_04_alt_w41_pfv_certified",
@@ -24,7 +24,11 @@
     "hkty_mobius_invert_exact",
     "hkty_negative_ell_residue_sign",
     "b6b_lefschetz_det1_budget",
-    "b6b_verdict_dominance"
+    "b6b_verdict_dominance",
+    "hkty_negative_ell_quad_sign_mr2_zero",
+    "b6b_amd01_amended_counts_exact",
+    "b6b_guarded_hierarchy_rejects_contradiction",
+    "b6b_case_i_w2_vs_2x2_split"
   ],
   "axioms": {
     "krypton_1483_multicover_cancellation": [
@@ -43,7 +47,7 @@
     "ks74_04_unimodular_det_one": [],
     "ks74_05_unimodular_det_one": [],
     "ks74_28_w10_pfv_and_action_refutation": [],
-    "ks74_28_2x2_alleven_same_sign_refutation": [],
+    "ks74_28_w2_and_2x2_same_sign_phase_flip": [],
     "ks74_04_alt_w8_pfv_certified": [],
     "ks74_04_alt_w17_pfv_certified": [],
     "ks74_04_alt_w41_pfv_certified": [],
@@ -54,7 +58,11 @@
     "glsm_balance_ks74_28": [],
     "glsm_balance_ks74_04_alt": [],
     "hkty_negative_ell_residue_sign": [],
-    "b6b_lefschetz_det1_budget": []
+    "b6b_lefschetz_det1_budget": [],
+    "hkty_negative_ell_quad_sign_mr2_zero": [],
+    "b6b_amd01_amended_counts_exact": [],
+    "b6b_guarded_hierarchy_rejects_contradiction": [],
+    "b6b_case_i_w2_vs_2x2_split": []
   },
   "checks": {
     "compiles": true,
@@ -65,7 +73,7 @@
     "axioms_subset": true,
     "axioms_cover_all_theorems": true,
     "no_classical_choice": true,
-    "theorem_count": 22
+    "theorem_count": 26
   },
   "mutants": [
     {
@@ -95,9 +103,21 @@
     {
       "mutant": "M7_mobius_factor_4",
       "killed": true
+    },
+    {
+      "mutant": "M8_w2_tadpole_19_broken",
+      "killed": true
+    },
+    {
+      "mutant": "M9_amd01_amended_sum_19",
+      "killed": true
+    },
+    {
+      "mutant": "M10_case_i_2x2_false_bound",
+      "killed": true
     }
   ],
-  "mutants_killed": 7,
-  "mutants_total": 7,
+  "mutants_killed": 10,
+  "mutants_total": 10,
   "pass": true
 }

@@ -109,7 +109,8 @@ def solve_hkty_gv_nd(
                     lin[a] -= H1[mr - 1] * Br[a]
                     for b in range(a, d):
                         fac = Fraction(1, 2) if a == b else Fraction(1)
-                        quad[a][b] += fac * H2[mr - 1] * Br[a] * Br[b]
+                        # Exact Gamma(1+eps)/Gamma(1-m_r+eps): ln prod_{j=1}^{m_r-1}(1 - eps/j) = -H1*eps - (H2/2)*eps^2 (XB6B-m1)
+                        quad[a][b] -= fac * H2[mr - 1] * Br[a] * Br[b]
 
         poly = poly_exp(lin, quad)
         for v in lin_facs:
@@ -474,6 +475,188 @@ def audit_mori_semigroup_vs_dual_cone(
     return out_by_action
 
 
+def verify_negative_ell_quad_sign_o3(m_r: int = 2) -> dict[str, Any]:
+    """Verify XB6B-m1: exact O(eps^3) coefficient of Gamma(1+eps)/Gamma(1-m_r+eps) at m_r >= 2."""
+    if m_r < 2:
+        raise ValueError(f"m_r must be >= 2, got {m_r}")
+    h1 = sum((Fraction(1, j) for j in range(1, m_r)), Fraction(0))
+    h2 = sum((Fraction(1, j * j) for j in range(1, m_r)), Fraction(0))
+    # Gamma(1+eps)/Gamma(1-m_r+eps) = (-1)^{m_r-1} (m_r-1)! * eps * prod_{j=1}^{m_r-1}(1 - eps/j)
+    # Exact log derivative: -h1*eps - (h2/2)*eps^2 + O(eps^3), so [eps^3] after eps prefactor is quad + h1^2/2
+    o3_exact = -h2 / 2 + (h1 * h1) / 2
+    o3_buggy_plus_h2 = h2 / 2 + (h1 * h1) / 2
+    # Also compute exact polynomial coefficient of eps^2 in prod_{j=1}^{m_r-1}(1 - eps/j)
+    poly = [Fraction(1), Fraction(0), Fraction(0)]
+    for j in range(1, m_r):
+        inv_j = Fraction(-1, j)
+        poly = [
+            poly[0],
+            poly[1] + inv_j * poly[0],
+            poly[2] + inv_j * poly[1],
+        ]
+    return {
+        "m_r": m_r,
+        "exact_prod_eps2_coeff": str(poly[2]),
+        "fixed_minus_h2_o3_coeff": str(o3_exact),
+        "buggy_plus_h2_o3_coeff": str(o3_buggy_plus_h2),
+        "matches_exact_o3": poly[2] == o3_exact and o3_exact != o3_buggy_plus_h2,
+    }
+
+
+def exact_dual_lp_max_p_ref(
+    mori_gens: list[list[int]] | list[tuple[int, ...]],
+    p_witness: list[Fraction],
+    s_cap: Fraction,
+    p_ref: list[int],
+) -> Fraction:
+    """Exact-Fraction max(q . p_ref) over {q in cone(mori_gens) : q . p_witness <= s_cap}."""
+    best = Fraction(0)
+    for g in mori_gens:
+        gp = sum((Fraction(g[i]) * p_witness[i] for i in range(len(p_ref))), Fraction(0))
+        if gp <= 0:
+            raise ValueError(f"Non-positive Mori pairing {gp} for generator {g}")
+        gr = Fraction(sum(int(g[i]) * int(p_ref[i]) for i in range(len(p_ref))))
+        val = s_cap * gr / gp
+        if val > best:
+            best = val
+    return best
+
+
+def _solve_80digit_li2_saddle(
+    terms: list[tuple[Fraction, int]],
+    c0_init: Fraction,
+    gs_2shell: float,
+    s1_q: Fraction,
+    A1_int: int,
+    weak_gs_max: float,
+    small_w0_thr: float,
+    rel_shift_max: float,
+    *,
+    solve_covariant_dw: bool = False,
+) -> dict[str, Any]:
+    """80-digit multi-shell Li_2 Newton solver using -mp.log1p(-e) (XB6B-M1 & XB6B-m2)."""
+    with mp.workdps(80):
+        two_pi_i = 2j * mp.pi
+        tau = mp.mpc(mp.mpf(c0_init.numerator) / mp.mpf(c0_init.denominator), mp.mpf(1) / mp.mpf(gs_2shell))
+        converged = False
+        for _ in range(50):
+            f_val = mp.mpc(0)
+            fp_val = mp.mpc(0)
+            for sq_frac, coeff_int in terms:
+                sq_mp = mp.mpf(sq_frac.numerator) / mp.mpf(sq_frac.denominator)
+                c_mp = mp.mpf(coeff_int)
+                e = mp.exp(two_pi_i * sq_mp * tau)
+                if abs(e) >= mp.mpf("0.99"):
+                    break
+                f_val += sq_mp * c_mp * (-mp.log1p(-e))
+                fp_val += (two_pi_i * sq_mp * sq_mp * c_mp * e) / (1 - e)
+            else:
+                if abs(fp_val) > mp.mpf("1e-120"):
+                    step = f_val / fp_val
+                    tau -= step
+                    if abs(step) < mp.mpf("1e-65"):
+                        converged = True
+                        break
+        if not converged or tau.imag <= 0:
+            return {
+                "converged": False,
+                "gs": None,
+                "w0_dkm": None,
+                "tau_re": None,
+                "tau_im": None,
+                "residual": None,
+                "hessian_abs": None,
+                "gs_rel_shift_vs_2shell": None,
+                "stable_pass": False,
+            }
+
+        f_chk = mp.mpc(0)
+        fp_chk = mp.mpc(0)
+        w_sum = mp.mpc(0)
+        for sq_frac, coeff_int in terms:
+            sq_mp = mp.mpf(sq_frac.numerator) / mp.mpf(sq_frac.denominator)
+            c_mp = mp.mpf(coeff_int)
+            e = mp.exp(two_pi_i * sq_mp * tau)
+            f_chk += sq_mp * c_mp * (-mp.log1p(-e))
+            fp_chk += (two_pi_i * sq_mp * sq_mp * c_mp * e) / (1 - e)
+            w_sum += c_mp * mp.polylog(2, e)
+        s1_mp = mp.mpf(s1_q.numerator) / mp.mpf(s1_q.denominator)
+        lead_scale = abs(mp.mpf(A1_int) * two_pi_i * s1_mp * s1_mp * mp.exp(two_pi_i * s1_mp * tau))
+        norm_hess = float(abs(fp_chk) / lead_scale) if lead_scale > 0 else 0.0
+        ms_gs = float(1 / tau.imag)
+        ms_w0_dkm = float(abs(w_sum) / ((2 * mp.pi) ** 2))
+        ms_tau_re = float(tau.real)
+        ms_tau_im = float(tau.imag)
+        ms_residual = float(abs(f_chk) / lead_scale) if lead_scale > 0 else float(abs(f_chk))
+        ms_rel_shift = abs(ms_gs - gs_2shell) / gs_2shell
+        ms_stable = (
+            ms_residual < 1e-25
+            and norm_hess > 1e-2
+            and ms_rel_shift <= rel_shift_max
+            and ms_gs <= weak_gs_max
+            and ms_w0_dkm <= small_w0_thr
+        )
+        out: dict[str, Any] = {
+            "converged": True,
+            "gs": ms_gs,
+            "w0_dkm": ms_w0_dkm,
+            "tau_re": ms_tau_re,
+            "tau_im": ms_tau_im,
+            "residual": ms_residual,
+            "hessian_abs": norm_hess,
+            "gs_rel_shift_vs_2shell": ms_rel_shift,
+            "stable_pass": ms_stable,
+        }
+        if solve_covariant_dw:
+            x, y = tau.real, tau.imag
+
+            def _eval_dw(xv: mp.mpf, yv: mp.mpf) -> mp.mpc:
+                t = mp.mpc(xv, yv)
+                dwt = mp.mpc(0)
+                wt = mp.mpc(0)
+                for sq_frac, coeff_int in terms:
+                    sq_mp = mp.mpf(sq_frac.numerator) / mp.mpf(sq_frac.denominator)
+                    c_mp = mp.mpf(coeff_int)
+                    e = mp.exp(two_pi_i * sq_mp * t)
+                    dwt += sq_mp * c_mp * (-mp.log1p(-e))
+                    wt += c_mp * mp.polylog(2, e)
+                return dwt + wt / (mp.pi * yv)
+
+            dw_conv = False
+            h = mp.mpf("1e-30")
+            for _ in range(35):
+                f0 = _eval_dw(x, y)
+                fx = (_eval_dw(x + h, y) - _eval_dw(x - h, y)) / (2 * h)
+                fy = (_eval_dw(x, y + h) - _eval_dw(x, y - h)) / (2 * h)
+                det = fx.real * fy.imag - fx.imag * fy.real
+                if abs(det) < mp.mpf("1e-140"):
+                    break
+                dx = (f0.real * fy.imag - f0.imag * fy.real) / det
+                dy = (fx.real * f0.imag - fx.imag * f0.real) / det
+                x -= dx
+                y -= dy
+                if abs(dx) + abs(dy) < mp.mpf("1e-45"):
+                    dw_conv = True
+                    break
+            if dw_conv and y > 0:
+                t_dw = mp.mpc(x, y)
+                w_dw = sum(
+                    ci * mp.polylog(2, mp.exp(two_pi_i * (mp.mpf(sf.numerator) / mp.mpf(sf.denominator)) * t_dw))
+                    for sf, ci in terms
+                )
+                out["covariant_DW"] = {
+                    "converged": True,
+                    "tau_re": float(x),
+                    "tau_im": float(y),
+                    "gs": float(1 / y),
+                    "w0_dkm": float(abs(w_dw) / ((2 * mp.pi) ** 2)),
+                    "abs_DW": float(abs(_eval_dw(x, y))),
+                }
+            else:
+                out["covariant_DW"] = {"converged": False}
+        return out
+
+
 def evaluate_witness_hkty_racetrack(
     chamber_id: str,
     poly_id: str,
@@ -487,14 +670,20 @@ def evaluate_witness_hkty_racetrack(
     small_w0_thr: float,
     rel_shift_max: float,
     max_shells: int,
+    mori_gens: list[list[int]] | list[tuple[int, ...]] | None = None,
 ) -> dict[str, Any]:
-    """Evaluate exact HKTY GV shells, Li_2 multi-cover coefficients, 2-shell & multi-shell saddles."""
+    """Evaluate exact HKTY GV shells, Li_2 multi-cover coefficients, 2-shell & multi-shell saddles
+    for BOTH opposite-sign (Re(tau)=0) and same-sign (Re(tau)=1/(2*(s2-s1))) DKMMR racetracks (XB6B-M1).
+    """
     M = [int(x) for x in witness["M"]]
     K_pub = [int(x) for x in witness["K_pub"]]
     p = [Fraction(x) for x in witness["p"]]
     q_pfv = Fraction(witness["Q_PFV"])
     L_budget = Fraction(witness["L_budget"])
     all_even_both = bool(witness["all_even_M"]) and bool(witness["all_even_K"])
+    case_i_cap = Fraction(73, 2)
+    case_i_compatible = q_pfv <= case_i_cap
+    case_i_margin = case_i_cap - q_pfv
 
     # Group nonzero GV curve classes by exact rational action s = q . p
     shells: dict[Fraction, list[tuple[tuple[int, ...], int, int]]] = {}
@@ -556,96 +745,91 @@ def evaluate_witness_hkty_racetrack(
     )
 
     opposite_sign_2shell = False
+    same_sign_2shell = False
+    racetrack_regime = "no_2shell_racetrack"
+    c0_init_str: str | None = None
     gs_2shell = None
     w0_dkm_2shell = None
     w0_unit_2shell = None
     lp_max_ref_s2 = None
+    lp_max_ref_s2_exact: str | None = None
     lp_complete_s2 = False
     lp_max_ref_multi = None
+    lp_max_ref_multi_exact: str | None = None
     lp_complete_multi = False
 
-    ms_gs = None
-    ms_w0_dkm = None
-    ms_tau_re = None
-    ms_tau_im = None
-    ms_residual = None
-    ms_hessian_abs = None
-    ms_rel_shift = None
-    ms_stable = False
+    ms_li2: dict[str, Any] = {
+        "gs": None,
+        "w0_dkm": None,
+        "tau_re": None,
+        "tau_im": None,
+        "residual": None,
+        "hessian_abs": None,
+        "gs_rel_shift_vs_2shell": None,
+        "stable_pass": False,
+    }
+    all_shell_li2: dict[str, Any] | None = None
 
     if s1_e is not None and s2_e is not None:
         s1_q, A1 = s1_e["s"], int(s1_e["S_exact"])
         s2_q, A2 = s2_e["s"], int(s2_e["S_exact"])
         opposite_sign_2shell = (A1 * A2) < 0
+        same_sign_2shell = (A1 * A2) > 0
         s1, s2 = float(s1_q), float(s2_q)
 
-        # LP completeness at s2 and at multi-shell cutoff max_active_s
+        # LP completeness at s2 and at multi-shell cutoff max_active_s (both exact Fraction & linprog)
         lp_max_ref_s2 = lp_max_p_ref_for_action(erays, p, s2 + 1e-9, p_ref)
-        lp_complete_s2 = lp_max_ref_s2 <= float(S_max) + 1e-6
         lp_max_ref_multi = lp_max_p_ref_for_action(erays, p, float(max_active_s) + 1e-9, p_ref)
-        lp_complete_multi = lp_max_ref_multi <= float(S_max) + 1e-6
+        if mori_gens is not None:
+            ex_s2 = exact_dual_lp_max_p_ref(mori_gens, p, s2_q, p_ref)
+            ex_multi = exact_dual_lp_max_p_ref(mori_gens, p, max_active_s, p_ref)
+            lp_max_ref_s2_exact = str(ex_s2)
+            lp_max_ref_multi_exact = str(ex_multi)
+            lp_complete_s2 = ex_s2 <= Fraction(S_max)
+            lp_complete_multi = ex_multi <= Fraction(S_max)
+        else:
+            lp_complete_s2 = lp_max_ref_s2 <= float(S_max) + 1e-6
+            lp_complete_multi = lp_max_ref_multi <= float(S_max) + 1e-6
 
-        if opposite_sign_2shell:
-            eff_ratio = (s2 * abs(A2)) / (s1 * abs(A1))
-            if eff_ratio > 1.0 and s2 > s1:
-                gs_2shell = (2.0 * math.pi * (s2 - s1)) / math.log(eff_ratio)
-                expo = -2.0 * math.pi * s1 / gs_2shell
-                w0_unit_2shell = abs(A1 * (1.0 - s1 / s2)) * math.exp(expo) if expo > -700.0 else 0.0
-                w0_dkm_2shell = w0_unit_2shell / ((2.0 * math.pi) ** 2)
+        eff_ratio = (s2 * abs(A2)) / (s1 * abs(A1))
+        if (opposite_sign_2shell or same_sign_2shell) and eff_ratio > 1.0 and s2 > s1:
+            racetrack_regime = "opposite_sign_re_tau_0" if opposite_sign_2shell else "same_sign_nonzero_re_tau"
+            c0_init = Fraction(0) if opposite_sign_2shell else Fraction(1, 2) / (s2_q - s1_q)
+            c0_init_str = str(c0_init)
+            gs_2shell = (2.0 * math.pi * (s2 - s1)) / math.log(eff_ratio)
+            expo = -2.0 * math.pi * s1 / gs_2shell
+            w0_unit_2shell = abs(A1 * (1.0 - s1 / s2)) * math.exp(expo) if expo > -700.0 else 0.0
+            w0_dkm_2shell = w0_unit_2shell / ((2.0 * math.pi) ** 2)
 
-                # Multi-shell Li_2 Newton-Raphson solver in 50-digit mpmath using exact cancelled shell sums S_s
-                ms_terms = [(e["s"], e["S_exact"]) for e in active_shells[:max_shells]]
-                with mp.workdps(50):
-                    tau = mp.mpc(0, mp.mpf(1) / mp.mpf(gs_2shell))
-                    two_pi_i = 2j * mp.pi
-                    converged = False
-                    for _ in range(30):
-                        f_val = mp.mpc(0)
-                        fp_val = mp.mpc(0)
-                        for sq_frac, coeff_int in ms_terms:
-                            sq_mp = mp.mpf(sq_frac.numerator) / mp.mpf(sq_frac.denominator)
-                            c_mp = mp.mpf(coeff_int)
-                            e = mp.exp(two_pi_i * sq_mp * tau)
-                            if abs(e) >= mp.mpf("0.99"):
-                                break
-                            f_val += sq_mp * c_mp * (-mp.log(1 - e))
-                            fp_val += (two_pi_i * sq_mp * sq_mp * c_mp * e) / (1 - e)
-                        else:
-                            if abs(fp_val) > mp.mpf("1e-80"):
-                                step = f_val / fp_val
-                                tau -= step
-                                if abs(step) < mp.mpf("1e-25"):
-                                    converged = True
-                                    break
-                    if converged and tau.imag > 0:
-                        f_chk = mp.mpc(0)
-                        fp_chk = mp.mpc(0)
-                        w_sum = mp.mpc(0)
-                        for sq_frac, coeff_int in ms_terms:
-                            sq_mp = mp.mpf(sq_frac.numerator) / mp.mpf(sq_frac.denominator)
-                            c_mp = mp.mpf(coeff_int)
-                            e = mp.exp(two_pi_i * sq_mp * tau)
-                            f_chk += sq_mp * c_mp * (-mp.log(1 - e))
-                            fp_chk += (two_pi_i * sq_mp * sq_mp * c_mp * e) / (1 - e)
-                            li2 = mp.polylog(2, e)
-                            w_sum += c_mp * li2
-                        s1_mp = mp.mpf(s1_q.numerator) / mp.mpf(s1_q.denominator)
-                        lead_scale = abs(mp.mpf(A1) * two_pi_i * s1_mp * s1_mp * mp.exp(two_pi_i * s1_mp * tau))
-                        norm_hess = float(abs(fp_chk) / lead_scale) if lead_scale > 0 else 0.0
-                        ms_gs = float(1 / tau.imag)
-                        ms_w0_dkm = float(abs(w_sum) / ((2 * mp.pi) ** 2))
-                        ms_tau_re = float(tau.real)
-                        ms_tau_im = float(tau.imag)
-                        ms_residual = float(abs(f_chk) / lead_scale) if lead_scale > 0 else float(abs(f_chk))
-                        ms_hessian_abs = norm_hess
-                        ms_rel_shift = abs(ms_gs - gs_2shell) / gs_2shell
-                        ms_stable = (
-                            ms_residual < 1e-25
-                            and norm_hess > 1e-2
-                            and ms_rel_shift <= rel_shift_max
-                            and ms_gs <= weak_gs_max
-                            and ms_w0_dkm <= small_w0_thr
-                        )
+            # 80-digit multi-shell Li_2 Newton-Raphson solver using -mp.log1p(-e) (XB6B-M1 & XB6B-m2)
+            ms_terms = [(e["s"], int(e["S_exact"])) for e in active_shells[:max_shells]]
+            want_extra = gs_2shell <= weak_gs_max and w0_dkm_2shell <= small_w0_thr
+            ms_sol = _solve_80digit_li2_saddle(
+                ms_terms,
+                c0_init,
+                gs_2shell,
+                s1_q,
+                A1,
+                weak_gs_max,
+                small_w0_thr,
+                rel_shift_max,
+                solve_covariant_dw=want_extra,
+            )
+            ms_li2 = ms_sol
+            if want_extra:
+                all_terms = [(e["s"], int(e["S_exact"])) for e in active_shells]
+                all_shell_li2 = _solve_80digit_li2_saddle(
+                    all_terms,
+                    c0_init,
+                    gs_2shell,
+                    s1_q,
+                    A1,
+                    weak_gs_max,
+                    small_w0_thr,
+                    rel_shift_max,
+                    solve_covariant_dw=True,
+                )
+                all_shell_li2["active_shells_count"] = len(all_terms)
 
     passes_2shell = bool(
         gs_2shell is not None
@@ -662,6 +846,8 @@ def evaluate_witness_hkty_racetrack(
         "Q_PFV_float": float(q_pfv),
         "L_budget": str(L_budget),
         "margin": str(L_budget - q_pfv),
+        "case_i_su7xso3_tadpole_compatible": case_i_compatible,
+        "case_i_margin": str(case_i_margin),
         "all_even_both": all_even_both,
         "p": [str(x) for x in p],
         "M": M,
@@ -673,6 +859,9 @@ def evaluate_witness_hkty_racetrack(
         "s2_float": s2_e["s_float"] if s2_e else None,
         "S_s2_exact_gv": s2_e["S_exact"] if s2_e else None,
         "opposite_sign_2shell": opposite_sign_2shell,
+        "same_sign_2shell": same_sign_2shell,
+        "racetrack_regime": racetrack_regime,
+        "axion_shift_c0_init": c0_init_str,
         "cancelled_gv_shells_below_s1": cancelled_before_s1,
         "cancelled_gv_shells_between_s1_s2": cancelled_between_s1_s2,
         "active_gv_shells_top": [
@@ -685,17 +874,11 @@ def evaluate_witness_hkty_racetrack(
         "two_shell_w0_unit": w0_unit_2shell,
         "passes_2shell_weak_gs_small_w0": passes_2shell,
         "lp_max_ref_s2": lp_max_ref_s2,
+        "lp_max_ref_s2_exact": lp_max_ref_s2_exact,
         "lp_complete_s2": lp_complete_s2,
         "lp_max_ref_multi": lp_max_ref_multi,
+        "lp_max_ref_multi_exact": lp_max_ref_multi_exact,
         "lp_complete_multi": lp_complete_multi,
-        "multi_shell_li2": {
-            "gs": ms_gs,
-            "w0_dkm": ms_w0_dkm,
-            "tau_re": ms_tau_re,
-            "tau_im": ms_tau_im,
-            "residual": ms_residual,
-            "hessian_abs": ms_hessian_abs,
-            "gs_rel_shift_vs_2shell": ms_rel_shift,
-            "stable_pass": ms_stable,
-        },
+        "multi_shell_li2": ms_li2,
+        "all_active_shell_li2": all_shell_li2,
     }

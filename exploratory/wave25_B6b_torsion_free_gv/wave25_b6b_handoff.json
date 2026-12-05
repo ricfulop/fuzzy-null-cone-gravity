@@ -1,31 +1,61 @@
 {
-  "schema": "wave25_b6b_handoff/1",
+  "schema": "wave25_b6b_handoff/2",
+  "amendment_id": "B6b-AMD-01",
   "lane": "wave25_B6b_torsion_free_gv",
   "overall_verdict": "B6B-EXACT-HKTY-RACETRACK-CANDIDATE",
-  "scope": "Exact genus-0 HKTY Picard-Fuchs GV racetrack stabilization of tau and torsion-free Br(X)=0 only; Kahler modulus stabilization, uplift, Case-I/flavor-D7 C2 SM quiver, and Link 4 Gate 5 remain OPEN.",
+  "scope": "Exact genus-0 HKTY Picard-Fuchs GV racetrack stabilization of tau (both opposite-sign Re(tau)=0 and same-sign Re(tau)=1/(2*(s2-s1)) nonzero-axion regimes) and torsion-free Br(X)=0 only; Kahler modulus stabilization, uplift, Case-I/flavor-D7 C2 SM quiver, and Link 4 Gate 5 remain OPEN.",
   "design_gate_sha256": "ce68d6470b0b6a6c2afbb28156d454c48cb329744674308aeda0d03767832ae8",
   "verdict_py_sha256": "5011e191d341dc4397a269da2833bb22d671fd7e32a8271c114d3cd7bb1fcb5a",
+  "amendment_01_sha256": "9cff7945eb5cf9192f36473da50016675119641a2ad4094587220f5693aea947",
+  "verdict_guarded_py_sha256": "066995ba4c601e9e74d3e7557b8df04972a628c114daf7f041ad089e5d308c59",
+  "pinned_inputs_sha256": {
+    "b1b_handoff_evaluated_json": "b72cf93d0bcaef67a7077be952fa8c427f3faca8fa7f4730902777b03f4a9f0b",
+    "b1b_to_b2_handoff_json": "bbb78f428d014a9a4d165ef5c48e52717ee0a07c2ded032a8f68343068faf1c8",
+    "b2_design_gate_json": "0762d0ec6172bf85bcf06faa8c0743e7263ac498914d2aee364a8631b0a984a7",
+    "sl4z_bridge_ks74_4_04_json": "d6fcedc1a3d5d58a98e2e02cc1c60b0feef1c2e7e69bb12b5b8087b9b04b0a2e"
+  },
   "headline": {
     "total_pfvs_evaluated": 100,
     "chambers_evaluated": 4,
     "bad_integrability_count": 0,
     "non_integer_gv_count": 0,
-    "exact_hkty_weak_gs_small_w0_count": 17,
-    "lp_complete_s2_pass_count": 13,
-    "multi_shell_stable_lp_s2_pass_count": 13,
-    "multi_shell_stable_lp_5shell_complete_count": 11,
-    "case_i_su7xso3_tadpole_compatible_pass_count": 13,
-    "ks74_28_pass_count": 0,
+    "opposite_sign_weak_gs_small_w0_count": 17,
+    "same_sign_nonzero_axion_weak_gs_small_w0_count": 1,
+    "exact_hkty_weak_gs_small_w0_count": 18,
+    "lp_complete_s2_pass_count": 14,
+    "multi_shell_stable_lp_s2_pass_count": 14,
+    "multi_shell_stable_lp_5shell_complete_count": 12,
+    "case_i_su7xso3_tadpole_compatible_pass_count": 14,
+    "ks74_28_pass_count": 1,
     "ks74_04_native_16cone_pass_count": 0,
     "ks74_04_alt_15cone_pass_count": 17,
     "ks74_05_pass_count": 0,
     "all_even_exact_pass_count": 0
   },
+  "diagnostic_2x2_summary": {
+    "Q_PFV": "38",
+    "case_i_su7xso3_tadpole_compatible": false,
+    "racetrack_regime": "same_sign_nonzero_re_tau",
+    "axion_shift_c0_init": "5",
+    "gs_5shell_80dps": 0.23889920555920482,
+    "w0_dkm_5shell_80dps": 0.00032139204063079434,
+    "covariant_DW_gs": 0.24550058647540865
+  },
   "lean": {
     "lean_version": "4.36.0",
-    "theorem_count": 22,
-    "mutants_killed": 7,
+    "theorem_count": 26,
+    "mutants_killed": 10,
     "no_classical_choice": true
+  },
+  "figure_checks": {
+    "png_dpi": [
+      300,
+      300
+    ],
+    "pdf_fonts_base": [
+      "Arial-BoldMT",
+      "ArialMT"
+    ]
   },
   "link4_readiness_slots": {
     "thermal_axiverse_delta_neff": "OPEN_no_reheating_or_light_mode_census",
@@ -34,9 +64,9 @@
     "short_range_gravity": "OPEN_no_stabilized_KK_scale"
   },
   "pinned_outputs_sha256": {
-    "b6b_results_json": "9bff0b5affbcb4b0fcd2897957d186177d1e73613032385870fa8cc045df4673",
-    "lean_status_json": "56d3e28dba27c3eaae5ea57fa2c0d9287c19a1274bd3223069e89c07dcf9e5cd",
-    "figure_png": "7db13f7a323d55a48130e4412209fa2f8e9f6099af897c4b3194055289656dfd",
-    "figure_pdf": "b6a3a129e351e5725f2f404798d69111b0758c32524a0abddd0c5f3f6b9440c7"
+    "b6b_results_json": "13edc822ea1c9aed88a1e67240d46cb4d6cdf949fede2ed593da10d88b40f5de",
+    "lean_status_json": "9f00c0b569ab70eeae5aec33f735cf72a18d9d0f3790a9b3db3ce038e22031c1",
+    "figure_png": "5b1ab3ac5b2a1a6bb9100a6414f813ae6ee7306b7ec39243974e729230112b10",
+    "figure_pdf": "5b92109791ef03616810b9d9869e4ef02f8d3fb3a6cabebbd439fcbf9afc08ea"
   }
 }
