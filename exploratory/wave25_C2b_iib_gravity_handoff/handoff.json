@@ -28,13 +28,30 @@
     "matched_single_attractive_inside_window": {
       "actual": {
         "lambda_um": [
-          "41.10978758333333333333333333",
+          "41.109787583333333333333333333333333333333333333333",
           "49.3317451"
         ],
+        "lambda_um_exact_ratio": [
+          "493317451/12000000",
+          "493317451/10000000"
+        ],
+        "lambda_window_checks": {
+          "lower_strict_pass": true,
+          "upper_inclusive_pass": true
+        },
         "reason": "entire matched attractive spin-2 box lies inside the published single-term exclusion window",
         "verdict": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
       },
       "expected_verdict": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION",
+      "matches_expected": true
+    },
+    "sign_indefinite_coupling": {
+      "actual": {
+        "lambda_um": null,
+        "reason": "signed coupling interval is repulsive or sign-uncertain for the attractive-only rule",
+        "verdict": "TEMPLATE_CHECK_REQUIRED"
+      },
+      "expected_verdict": "TEMPLATE_CHECK_REQUIRED",
       "matches_expected": true
     },
     "unresolved_tower": {
@@ -46,12 +63,20 @@
       "expected_verdict": "TEMPLATE_CHECK_REQUIRED",
       "matches_expected": true
     },
-    "weak_or_repulsive_coupling": {
+    "weak_positive_coupling": {
       "actual": {
         "lambda_um": [
-          "41.10978758333333333333333333",
+          "41.109787583333333333333333333333333333333333333333",
           "49.3317451"
         ],
+        "lambda_um_exact_ratio": [
+          "493317451/12000000",
+          "493317451/10000000"
+        ],
+        "lambda_window_checks": {
+          "lower_strict_pass": true,
+          "upper_inclusive_pass": true
+        },
         "reason": "the entire parameter box does not satisfy the published single-term exclusion conditions",
         "verdict": "NO_EXCLUSION_FROM_THIS_RULE"
       },
@@ -59,14 +84,15 @@
       "matches_expected": true
     }
   },
-  "design_gate_sha256": "3fe013c2df568d0aa9247f4ee4ef5cd3b14a989332eb1606334988c92a26c95c",
+  "design_gate_sha256": "857cd895b252c73189de997384cc5d9a27f2180ac9d18f42dda77ddeb79529f3",
   "likelihood_convention": "abs_alpha",
   "new_prospective_tests": 0,
   "reference_filter_sha256": "1045e127023f3096c732d9b4552e9c7a341b3630ceb72c92e558643b02f935f0",
-  "schema_version": 1,
+  "schema_version": 2,
   "single_yukawa_limit": {
     "comparison_quantity": "abs_alpha",
     "confidence_percent": 95,
+    "construction": "gaussian_window_2sigma",
     "lambda_max_inclusive_um": "100",
     "lambda_min_strict_um": "38.6",
     "mode_sign_subset": "attractive_only",

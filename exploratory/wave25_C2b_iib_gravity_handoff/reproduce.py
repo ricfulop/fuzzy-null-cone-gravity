@@ -3,7 +3,8 @@
 import argparse
 import hashlib
 import json
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, localcontext
+from fractions import Fraction
 from pathlib import Path
 
 
@@ -29,6 +30,7 @@ def read_json(path):
     return json.loads(
         Path(path).read_text(encoding="utf-8"),
         parse_constant=_reject_constant,
+        parse_float=Decimal,
         object_pairs_hook=_unique_keys,
     )
 
@@ -38,7 +40,7 @@ def json_bytes(payload):
 
 
 def _decimal(value, field):
-    if type(value) not in (int, float, str):
+    if type(value) not in (int, float, str, Decimal):
         raise ValueError(f"{field} must be a finite JSON number")
     try:
         result = Decimal(str(value))
@@ -47,6 +49,16 @@ def _decimal(value, field):
     if not result.is_finite():
         raise ValueError(f"{field} must be a finite JSON number")
     return result
+
+
+def _fraction(value, field):
+    return Fraction(_decimal(value, field))
+
+
+def _fraction_decimal(value):
+    with localcontext() as context:
+        context.prec = 50
+        return str(Decimal(value.numerator) / Decimal(value.denominator))
 
 
 def interval(row, key, *, positive=False):
@@ -85,8 +97,8 @@ def classify(candidate, gate=None):
     gate = gate or read_json(GATE_PATH)
     if not isinstance(candidate, dict):
         raise ValueError("candidate must be a JSON object")
-    if type(candidate.get("schema_version")) is not int or candidate["schema_version"] != 1:
-        return _invalid("schema_version must be integer 1")
+    if type(candidate.get("schema_version")) is not int or candidate["schema_version"] != 2:
+        return _invalid("schema_version must be integer 2")
     if not _nonempty_text(candidate, "candidate_id"):
         return _invalid("candidate_id must be a nonempty string")
 
@@ -95,7 +107,7 @@ def classify(candidate, gate=None):
     if missing:
         return _template("missing required fields: " + ", ".join(missing))
     if set(candidate) != required:
-        raise ValueError("candidate contains fields outside frozen schema version 1")
+        raise ValueError("candidate contains fields outside frozen schema version 2")
 
     frame = candidate["frame_provenance"]
     frame_fields = {
@@ -176,15 +188,16 @@ def classify(candidate, gate=None):
     response = candidate["matched_response"]
     if (
         not isinstance(response, dict)
-        or set(response) != {"status", "kind", "evidence_id", "likelihood_convention", "response_fit_id", "torque_channels"}
+        or set(response) != {"status", "kind", "evidence_id", "likelihood_convention", "construction", "response_fit_id", "torque_channels"}
         or response.get("status") != "verified"
         or response.get("kind") != "single_yukawa"
         or response.get("likelihood_convention") != gate["reference_filter"]["likelihood_convention"]
+        or response.get("construction") != gate["reference_filter"]["construction"]
         or not _nonempty_text(response, "evidence_id")
         or not _nonempty_text(response, "response_fit_id")
         or not _matches_channel_set(response.get("torque_channels"), gate["constants"]["apparatus_torque_channels"])
     ):
-        return _template("apparatus response is not matched to the pinned single-Yukawa likelihood convention")
+        return _template("apparatus response is not matched to the pinned single-Yukawa likelihood construction")
     if (
         coverage["response_fit_id"] != response["response_fit_id"]
         or set(coverage["torque_channels"]) != set(response["torque_channels"])
@@ -200,15 +213,22 @@ def classify(candidate, gate=None):
     mass_min, mass_max = interval(mode, "mass_mev", positive=True)
     alpha_min, _ = interval(mode, "alpha_gn_signed")
     constants = gate["constants"]
-    hbar_c = Decimal(constants["hbar_c_mev_um"])
-    lambda_min = hbar_c / mass_max
-    lambda_max = hbar_c / mass_min
-    lambda_min_cut = Decimal(constants["single_yukawa_lambda_min_strict_um"])
-    lambda_max_cut = Decimal(constants["single_yukawa_lambda_max_inclusive_um"])
-    alpha_min_cut = Decimal(constants["single_yukawa_alpha_min_inclusive"])
+    if alpha_min <= 0:
+        return _template("signed coupling interval is repulsive or sign-uncertain for the attractive-only rule")
+
+    hbar_c = _fraction(constants["hbar_c_mev_um"], "hbar_c_mev_um")
+    mass_min_exact = _fraction(mass_min, "mass_mev")
+    mass_max_exact = _fraction(mass_max, "mass_mev")
+    lambda_min = hbar_c / mass_max_exact
+    lambda_max = hbar_c / mass_min_exact
+    lambda_min_cut = _fraction(constants["single_yukawa_lambda_min_strict_um"], "lambda_min")
+    lambda_max_cut = _fraction(constants["single_yukawa_lambda_max_inclusive_um"], "lambda_max")
+    alpha_min_cut = _decimal(constants["single_yukawa_alpha_min_inclusive"], "alpha_min")
+    lambda_min_pass = lambda_min > lambda_min_cut
+    lambda_max_pass = lambda_max <= lambda_max_cut
     if (
-        lambda_min > lambda_min_cut
-        and lambda_max <= lambda_max_cut
+        lambda_min_pass
+        and lambda_max_pass
         and alpha_min >= alpha_min_cut
     ):
         verdict = "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
@@ -219,7 +239,15 @@ def classify(candidate, gate=None):
     return {
         "verdict": verdict,
         "reason": reason,
-        "lambda_um": [str(lambda_min), str(lambda_max)],
+        "lambda_um": [_fraction_decimal(lambda_min), _fraction_decimal(lambda_max)],
+        "lambda_um_exact_ratio": [
+            f"{lambda_min.numerator}/{lambda_min.denominator}",
+            f"{lambda_max.numerator}/{lambda_max.denominator}",
+        ],
+        "lambda_window_checks": {
+            "lower_strict_pass": lambda_min_pass,
+            "upper_inclusive_pass": lambda_max_pass,
+        },
     }
 
 
@@ -234,7 +262,7 @@ def build_handoff():
             "matches_expected": actual["verdict"] == row["expected_verdict"],
         }
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "design_gate_sha256": hashlib.sha256(GATE_PATH.read_bytes()).hexdigest(),
         "reference_filter_sha256": gate["reference_filter"]["sha256"],
         "likelihood_convention": gate["reference_filter"]["likelihood_convention"],
@@ -244,6 +272,7 @@ def build_handoff():
             "mode_sign_subset": "attractive_only",
             "signed_alpha_min_inclusive": gate["constants"]["single_yukawa_alpha_min_inclusive"],
             "comparison_quantity": "abs_alpha",
+            "construction": gate["reference_filter"]["construction"],
             "lambda_min_strict_um": gate["constants"]["single_yukawa_lambda_min_strict_um"],
             "lambda_max_inclusive_um": gate["constants"]["single_yukawa_lambda_max_inclusive_um"],
         },

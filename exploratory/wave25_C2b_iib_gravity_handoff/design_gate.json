@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "lane": "C2b non-diagonal fibered IIB short-range observable handoff",
   "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
   "scope": "A conservative adapter from a stabilized Link 3 candidate to the published short-range-gravity single-Yukawa screen. It does not infer a lab spectrum from geometry, perform an apparatus likelihood fit, or award vacuum-level survival credit.",
@@ -7,6 +7,7 @@
     "artifact": "wave25-E-short-range-gravity-2026-12-04/design_gate.json",
     "sha256": "1045e127023f3096c732d9b4552e9c7a341b3630ceb72c92e558643b02f935f0",
     "likelihood_convention": "abs_alpha",
+    "construction": "gaussian_window_2sigma",
     "likelihood_source": "Lee et al. Fig. 5, 95% absolute-strength single-Yukawa crossing",
     "sources": [
       "https://arxiv.org/abs/2002.11761",
@@ -38,8 +39,25 @@
     "other_light_forces_complete",
     "omitted_mode_bound"
   ],
-  "single_yukawa_rule": "Use only Lee et al. Fig. 5's 95% abs_alpha likelihood construction, not the distinct signed-positive alpha95 table. The adapter's supported model subset is wholly attractive: signed alpha >= 1 then implies |alpha| >= 1 under that abs_alpha boundary. Apply the limit only when the entire lab-frame wavelength interval lies strictly above 38.6 um and at or below 100 um, the mode has spin 2, and the single-term response is explicitly matched with likelihood_convention=abs_alpha. Wavelength is [hbar_c/E_max, hbar_c/E_min] for a positive lab-frame mass-energy interval [E_min,E_max]. Both the matched response and omitted-mode evidence must identify the same fit ID and all measured torque harmonics {18ω,54ω,120ω}, with full fitted separation interval [52,3000] um and full fitted Yukawa range [5,9000] um.",
-  "template_rule": "Geometry-only or KK-scale-only inputs, an unresolved or multi-mode tower, missing frame conversion or matter overlap provenance, omission evidence scoped only to the 38.6-100 um decision window, a channel set other than {18ω,54ω,120ω}, a response-fit ID mismatch, another light force, or an unmatched apparatus response return TEMPLATE_CHECK_REQUIRED. The flat-circle first-shell result is not applied by this adapter; it remains a separate leading-mode-only template and does not exclude a full tower.",
+  "single_yukawa_rule": "Use only Lee et al. Fig. 5's 95% abs_alpha likelihood construction gaussian_window_2sigma, not the distinct signed-positive alpha95 table or other abs_alpha constructions. The adapter's supported model subset is wholly attractive: the signed coupling interval must have alpha_min > 0, and exclusion requires alpha_min >= 1. Apply the limit only when the entire lab-frame wavelength interval lies strictly above 38.6 um and at or below 100 um, the mode has spin 2, and the single-term response explicitly matches both likelihood_convention=abs_alpha and construction=gaussian_window_2sigma. Compare decimal JSON inputs as exact rationals, with lambda=[hbar_c/E_max,hbar_c/E_min] for positive lab-frame mass-energy interval [E_min,E_max]. Both the matched response and omitted-mode evidence must identify the same fit ID and all measured torque harmonics {18ω,54ω,120ω}, with full fitted separation interval [52,3000] um and full fitted Yukawa range [5,9000] um.",
+  "template_rule": "Geometry-only or KK-scale-only inputs, an unresolved or multi-mode tower, a signed coupling interval with alpha_min <= 0, missing frame conversion or matter overlap provenance, omission evidence scoped only to the 38.6-100 um decision window, a channel set other than {18ω,54ω,120ω}, a response-fit ID mismatch, another light force, or a response that does not match the pinned likelihood construction return TEMPLATE_CHECK_REQUIRED. The flat-circle first-shell result is not applied by this adapter; it remains a separate leading-mode-only template and does not exclude a full tower.",
+  "amendments": [
+    {
+      "decision_id": "G10",
+      "source": "X-E-Schema-C2bBridge #634 XB-M1",
+      "change": "Non-positive or sign-uncertain signed-coupling intervals fail closed as TEMPLATE_CHECK_REQUIRED."
+    },
+    {
+      "decision_id": "G11",
+      "source": "X-E-Schema-C2bBridge #634 XB-M2",
+      "change": "Parse JSON decimal tokens as Decimal and compare wavelength bounds with exact rational arithmetic; candidate and handoff schema versions are 2."
+    },
+    {
+      "decision_id": "G12",
+      "source": "X-E-Schema-C2bBridge #634 XAB-M1",
+      "change": "Pin and require Lee Fig. 5 construction gaussian_window_2sigma on both the reference filter and matched response."
+    }
+  ],
   "verdicts": [
     "PUBLISHED_SINGLE_YUKAWA_EXCLUSION",
     "NO_EXCLUSION_FROM_THIS_RULE",
@@ -49,7 +67,7 @@
   "controls": {
     "matched_single_attractive_inside_window": {
       "candidate": {
-        "schema_version": 1,
+        "schema_version": 2,
         "candidate_id": "synthetic-control-single-yukawa",
         "stabilized_background_id": "synthetic-vacuum-1",
         "frame_provenance": {
@@ -79,6 +97,7 @@
           "kind": "single_yukawa",
           "evidence_id": "synthetic-response-match",
           "likelihood_convention": "abs_alpha",
+          "construction": "gaussian_window_2sigma",
           "response_fit_id": "synthetic-full-response-fit",
           "torque_channels": ["18ω", "54ω", "120ω"]
         },
@@ -100,7 +119,7 @@
     },
     "geometry_only": {
       "candidate": {
-        "schema_version": 1,
+        "schema_version": 2,
         "candidate_id": "geometry-only-control",
         "stabilized_background_id": "synthetic-vacuum-2"
       },
@@ -108,24 +127,24 @@
     },
     "unresolved_tower": {
       "candidate": {
-        "schema_version": 1,
+        "schema_version": 2,
         "candidate_id": "tower-control",
         "stabilized_background_id": "synthetic-vacuum-3",
         "modes": [
           {"mode_id": "n1", "spin": 2, "mass_mev": [4.0, 4.8], "alpha_gn_signed": [1.0, 2.0], "visible_matter_overlap": {"attractor": [0.5, 1.0], "test_mass": [0.5, 1.0], "profile_provenance": "synthetic-control-only"}},
           {"mode_id": "n2", "spin": 2, "mass_mev": [8.0, 9.0], "alpha_gn_signed": [1.0, 2.0], "visible_matter_overlap": {"attractor": [0.5, 1.0], "test_mass": [0.5, 1.0], "profile_provenance": "synthetic-control-only"}}
         ],
-        "matched_response": {"status": "unresolved", "kind": "full_tower", "evidence_id": "", "likelihood_convention": "abs_alpha", "response_fit_id": "", "torque_channels": []},
+        "matched_response": {"status": "unresolved", "kind": "full_tower", "evidence_id": "", "likelihood_convention": "abs_alpha", "construction": "gaussian_window_2sigma", "response_fit_id": "", "torque_channels": []},
         "other_light_forces": [],
         "other_light_forces_complete": true,
         "omitted_mode_bound": {"status": "unresolved", "max_abs_alpha": 2.0, "evidence_id": "", "coverage": {"torque_channels": [], "fitted_separations_um": [52, 3000], "fitted_yukawa_range_um": [38.6, 100], "response_fit_id": ""}}
       },
       "expected_verdict": "TEMPLATE_CHECK_REQUIRED"
     },
-    "weak_or_repulsive_coupling": {
+    "sign_indefinite_coupling": {
       "candidate": {
-        "schema_version": 1,
-        "candidate_id": "weak-control",
+        "schema_version": 2,
+        "candidate_id": "synthetic-sign-indefinite-control",
         "stabilized_background_id": "synthetic-vacuum-4",
         "frame_provenance": {
           "status": "verified",
@@ -145,7 +164,37 @@
             "visible_matter_overlap": {"attractor": [0.9, 1.0], "test_mass": [0.9, 1.0], "profile_provenance": "synthetic-control-only"}
           }
         ],
-        "matched_response": {"status": "verified", "kind": "single_yukawa", "evidence_id": "synthetic-response-match", "likelihood_convention": "abs_alpha", "response_fit_id": "synthetic-full-response-fit", "torque_channels": ["18ω", "54ω", "120ω"]},
+        "matched_response": {"status": "verified", "kind": "single_yukawa", "evidence_id": "synthetic-response-match", "likelihood_convention": "abs_alpha", "construction": "gaussian_window_2sigma", "response_fit_id": "synthetic-full-response-fit", "torque_channels": ["18ω", "54ω", "120ω"]},
+        "other_light_forces": [],
+        "other_light_forces_complete": true,
+        "omitted_mode_bound": {"status": "none_in_measured_response", "max_abs_alpha": 0.0, "evidence_id": "synthetic-omitted-mode-bound", "coverage": {"torque_channels": ["18ω", "54ω", "120ω"], "fitted_separations_um": [52, 3000], "fitted_yukawa_range_um": [5, 9000], "response_fit_id": "synthetic-full-response-fit"}}
+      },
+      "expected_verdict": "TEMPLATE_CHECK_REQUIRED"
+    },
+    "weak_positive_coupling": {
+      "candidate": {
+        "schema_version": 2,
+        "candidate_id": "synthetic-weak-positive-control",
+        "stabilized_background_id": "synthetic-vacuum-5",
+        "frame_provenance": {
+          "status": "verified",
+          "metric_frame": "laboratory",
+          "mass_energy_frame": "laboratory",
+          "stabilized_background_id": "synthetic-vacuum-5",
+          "conversion_derivation": "synthetic-control-only",
+          "measured_G_N_reference": "synthetic-control-only",
+          "evidence_id": "synthetic-frame-evidence"
+        },
+        "modes": [
+          {
+            "mode_id": "grav-1",
+            "spin": 2,
+            "mass_mev": [4.0, 4.8],
+            "alpha_gn_signed": [0.5, 0.9],
+            "visible_matter_overlap": {"attractor": [0.9, 1.0], "test_mass": [0.9, 1.0], "profile_provenance": "synthetic-control-only"}
+          }
+        ],
+        "matched_response": {"status": "verified", "kind": "single_yukawa", "evidence_id": "synthetic-response-match", "likelihood_convention": "abs_alpha", "construction": "gaussian_window_2sigma", "response_fit_id": "synthetic-full-response-fit", "torque_channels": ["18ω", "54ω", "120ω"]},
         "other_light_forces": [],
         "other_light_forces_complete": true,
         "omitted_mode_bound": {"status": "none_in_measured_response", "max_abs_alpha": 0.0, "evidence_id": "synthetic-omitted-mode-bound", "coverage": {"torque_channels": ["18ω", "54ω", "120ω"], "fitted_separations_um": [52, 3000], "fitted_yukawa_range_um": [5, 9000], "response_fit_id": "synthetic-full-response-fit"}}
