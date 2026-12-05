@@ -1,0 +1,644 @@
+{
+  "backward_day0_corridors_50d": {
+    "e3_unquenched_bhsr_tau_kill_bands": [
+      {
+        "lambda_uv_gev": 100000000000000.0,
+        "lambda_uv_label": "1e14",
+        "tau_a_kill_hi": 24.7108,
+        "tau_a_kill_lo": 23.8494
+      },
+      {
+        "lambda_uv_gev": 1000000000000000.0,
+        "lambda_uv_label": "1e15",
+        "tau_a_kill_hi": 26.1952,
+        "tau_a_kill_lo": 25.3345
+      },
+      {
+        "lambda_uv_gev": 1e+16,
+        "lambda_uv_label": "1e16",
+        "tau_a_kill_hi": 27.6786,
+        "tau_a_kill_lo": 26.8185
+      },
+      {
+        "lambda_uv_gev": 1e+17,
+        "lambda_uv_label": "1e17",
+        "tau_a_kill_hi": 29.1611,
+        "tau_a_kill_lo": 28.3015
+      },
+      {
+        "lambda_uv_gev": 2.43536e+18,
+        "lambda_uv_label": "M_Pl_red",
+        "tau_a_kill_hi": 31.2153,
+        "tau_a_kill_lo": 30.3563
+      }
+    ],
+    "tensor_cdi_neutrino_ceilings": {
+      "h_ceil_pr4_fI1e12_Fa1_D2_gev": 22815444.031437635,
+      "h_inf_bk18_r0036_gev": 47039093224352.68,
+      "h_inf_cmbs4_r0002_gev": 11087220599935.32,
+      "neutrino_io_ceil_desi_dr2_ev": 0.133,
+      "neutrino_io_floor_ev": 0.09892232664659655,
+      "neutrino_io_m3_max_at_0133_ev": 0.02348899,
+      "neutrino_io_width_ev": 0.03407767,
+      "neutrino_no_ceil_desi_dr2_ev": 0.101,
+      "neutrino_no_floor_ev": 0.05878431004734465,
+      "neutrino_no_m1_max_at_0101_ev": 0.02226296,
+      "neutrino_no_width_ev": 0.04221569
+    }
+  },
+  "classifier_sha256": "18fd39b696076b8e05a4d59dcaa1fc75e543e09e90d0b8f64464f8344c78aede",
+  "gate_sha256": "8511df1da6bc2abe7726e2994dd851dca8539a5e6833ed23b763957f1f2df664",
+  "gravity_conformance_replay": {
+    "boron_520_construction_diagnostics": [
+      {
+        "gaussian_2sigma_box": "EXCLUDED",
+        "note": "Gaussian 38.63 um excludes [39, 50] while profile 40.66 um does not (#520)",
+        "profile_40p66_um_threshold": "UNRESOLVED",
+        "window_um": [
+          39.0,
+          50.0
+        ]
+      },
+      {
+        "gaussian_2sigma_box": "EXCLUDED",
+        "hust_48_um_threshold": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "note": "Gaussian 38.63 um excludes [40, 47] while HUST 48 um abstract threshold is disjoint (#520)",
+        "window_um": [
+          40.0,
+          47.0
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "actual_slot": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "expected_relation": "disjoint",
+        "expected_slot": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "id": "large_alpha_short_range",
+        "match": true
+      },
+      {
+        "actual_slot": "EXCLUDED",
+        "expected_relation": "contained",
+        "expected_slot": "EXCLUDED",
+        "id": "large_alpha_in_window",
+        "match": true
+      },
+      {
+        "actual_slot": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "expected_relation": "disjoint",
+        "expected_slot": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "id": "open_boundary_touch_only",
+        "match": true
+      },
+      {
+        "actual_slot": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "expected_relation": "disjoint",
+        "expected_slot": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "id": "open_boundary_point",
+        "match": true
+      },
+      {
+        "actual_slot": "UNRESOLVED",
+        "expected_relation": "partial_overlap",
+        "expected_slot": "UNRESOLVED",
+        "id": "open_boundary_straddle",
+        "match": true
+      },
+      {
+        "actual_slot": "EXCLUDED",
+        "expected_relation": "contained",
+        "expected_slot": "EXCLUDED",
+        "id": "closed_upper_point",
+        "match": true
+      },
+      {
+        "actual_slot": "UNRESOLVED",
+        "expected_relation": "partial_overlap",
+        "expected_slot": "UNRESOLVED",
+        "id": "closed_upper_touch_and_straddle",
+        "match": true
+      },
+      {
+        "actual_slot": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "expected_relation": "disjoint",
+        "expected_slot": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "id": "above_use_window",
+        "match": true
+      },
+      {
+        "actual_slot": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "expected_relation": "disjoint",
+        "expected_slot": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "id": "weak_inside_wavelength_window",
+        "match": true
+      },
+      {
+        "actual_slot": "UNRESOLVED",
+        "expected_relation": "partial_overlap",
+        "expected_slot": "UNRESOLVED",
+        "id": "weak_box_alpha_touch",
+        "match": true
+      },
+      {
+        "actual_slot": "EXCLUDED",
+        "expected_relation": "contained",
+        "expected_slot": "EXCLUDED",
+        "id": "closed_alpha_lower_box",
+        "match": true
+      },
+      {
+        "actual_slot": "UNRESOLVED",
+        "expected_relation": "partial_overlap",
+        "expected_slot": "UNRESOLVED",
+        "id": "both_axes_straddle",
+        "match": true
+      }
+    ],
+    "cases_passed": 12,
+    "cases_total": 12,
+    "preconditions": [
+      {
+        "actual": "TEMPLATE_CHECK_REQUIRED",
+        "expected": "TEMPLATE_CHECK_REQUIRED",
+        "id": "missing_apparatus_match",
+        "match": true
+      },
+      {
+        "actual": "TEMPLATE_CHECK_REQUIRED",
+        "expected": "TEMPLATE_CHECK_REQUIRED",
+        "id": "signed_positive_convention",
+        "match": true
+      },
+      {
+        "actual": "TEMPLATE_CHECK_REQUIRED",
+        "expected": "TEMPLATE_CHECK_REQUIRED",
+        "id": "unresolved_tower",
+        "match": true
+      }
+    ],
+    "preconditions_passed": 3,
+    "preconditions_total": 3
+  },
+  "ingested_artifacts": {
+    "B2_handoff": {
+      "bytes": 4804,
+      "path": "wave25-B2-ks-pfv-chirality-2026-12-04/b2_handoff.json",
+      "sha256": "e58fc6e1efa046fa8dbbcf9798df67867ba2d9ff210dc59e6cca5d57deec5b03"
+    },
+    "C1_p5_chirality": {
+      "bytes": 1748,
+      "path": "wave25-C1-z2-bisection-2026-12-04/p5_chirality_results.json",
+      "sha256": "b9a19da818db932d76d1661715065d79859b90197ce25f92a09a817a204fc9ee"
+    },
+    "C2a_design_gate": {
+      "bytes": 10142,
+      "path": "wave25-C2a-kt-z6-2026-12-04/design_gate.json",
+      "sha256": "146adcac152454cc2b1d57c52342b124bcf612e7f6d97c6b739ca4f8e609f1be"
+    },
+    "C2b_link4_handoff": {
+      "bytes": 5116,
+      "path": "wave25-C2b-nondiagonal-fibered-iib-2026-12-04/link4_handoff.json",
+      "sha256": "dff1aaa33318ffd407ebed6c49bc987bb72740d05e7396812b030c41990896db"
+    },
+    "C3_handoff": {
+      "bytes": 3174,
+      "path": "wave25-C3-z3-z4-multisection-2026-12-04/handoff.json",
+      "sha256": "31a48a79492b5f7587b191d8c54a9f83712bb1936a4059588fd0f948193a5413"
+    },
+    "E_axiverse_fa_handoff": {
+      "bytes": 10156,
+      "path": "wave25-E-axiverse-fa-superradiance-2026-12-04/handoff.json",
+      "sha256": "f3be9bd859d784f557876a0b5fa814845603b04fede93d9dd328bf0b8015feb5"
+    },
+    "XE_axion_iso_handoff": {
+      "bytes": 1446,
+      "path": "wave25-XE-axion-isocurvature-audit-2026-12-04/audit_handoff.json",
+      "sha256": "5f16c5733b5de6f0befd60478a0509f8f83c4b4269dcabf5594ddfd7fdbdf63b"
+    },
+    "gravity_12_fixtures": {
+      "bytes": 2352,
+      "path": "wave25-E-short-range-gravity-box-fixtures-2026-12-04.json",
+      "sha256": "7b17cade729cc999c50d8652cc5d0bb07ee877a44a76a756611eb0dd68f210db"
+    }
+  },
+  "lean_summary": {
+    "exit_code": 0,
+    "mutations_killed": 6,
+    "mutations_total": 6,
+    "theorem_count": 20,
+    "unique_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "warning_count": 0
+  },
+  "link3_model_class_matrix": [
+    {
+      "active_day0_blocking_corridors": [
+        "axiverse_fa_and_superradiance (BHSR once tau_a stabilized)",
+        "thermal_axiverse_and_modulus_dneff (once reheating fixed)"
+      ],
+      "aggregate": {
+        "aggregate_status": "UNRESOLVED_OR_OPEN",
+        "corridor_statuses": {
+          "axiverse_fa_and_superradiance": "OPEN",
+          "cosmological_neutrino_mass_sum": "UNRESOLVED",
+          "primordial_r_and_axion_cdi": "UNRESOLVED",
+          "proton_dim5_p_Knu": "UNRESOLVED",
+          "proton_dim6_p_epio": "UNRESOLVED",
+          "short_range_gravity_2d_box": "TEMPLATE_CHECK_REQUIRED",
+          "thermal_axiverse_and_modulus_dneff": "UNRESOLVED"
+        },
+        "gate_5_open": true,
+        "status_counts": {
+          "COMPATIBLE": 0,
+          "EXCLUDED": 0,
+          "OPEN": 1,
+          "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW": 0,
+          "TEMPLATE_CHECK_REQUIRED": 1,
+          "UNRESOLVED": 5
+        }
+      },
+      "class_id": "Route_b_KS_B1_B2_B5",
+      "conditional_diagnostics": [],
+      "link3_status": "B2-PFV-CHIRAL-CANDIDATE (409 PFVs; B5 L_true=32 h21+=1 & h11->0 exchange open)",
+      "physical_corridors": {
+        "axiverse_fa_and_superradiance": {
+          "reason": "scope_verified_not_true",
+          "status": "OPEN"
+        },
+        "cosmological_neutrino_mass_sum": {
+          "reason": "missing_ordering_or_mass_interval",
+          "status": "UNRESOLVED"
+        },
+        "primordial_r_and_axion_cdi": {
+          "axion_status": "NOT_APPLIED_NO_PREINFLATIONARY_PQ",
+          "beta_iso_exact": null,
+          "beta_iso_linear": null,
+          "reason": "missing_tensor_prediction",
+          "status": "UNRESOLVED",
+          "tensor_status": "UNRESOLVED"
+        },
+        "proton_dim5_p_Knu": {
+          "current_bound_yr": 5.9e+33,
+          "dune_400ktyr_1p3e34_forecast": {
+            "threshold_yr": 1.3e+34,
+            "within_forecast_reach": null
+          },
+          "reason": "missing_prediction",
+          "status": "UNRESOLVED"
+        },
+        "proton_dim6_p_epio": {
+          "current_bound_yr": 2.4e+34,
+          "hk_10yr_7p8e34_within_reach": null,
+          "hk_20yr_1e35_cl_unstated_within_reach": null,
+          "reason": "missing_prediction",
+          "status": "UNRESOLVED"
+        },
+        "short_range_gravity_2d_box": {
+          "reason": "unmatched_template_or_incomplete_harmonics_or_missing_box",
+          "status": "TEMPLATE_CHECK_REQUIRED"
+        },
+        "thermal_axiverse_and_modulus_dneff": {
+          "reason": "missing_dneff_prediction",
+          "status": "UNRESOLVED",
+          "threshold": 0.17
+        }
+      }
+    },
+    {
+      "active_day0_blocking_corridors": [
+        "proton_dim5_p_Knu (Z2 allows dim-5 QQQL/udue)",
+        "proton_dim6_p_epio (M_GUT / alpha_GUT once stabilized)"
+      ],
+      "aggregate": {
+        "aggregate_status": "UNRESOLVED_OR_OPEN",
+        "corridor_statuses": {
+          "axiverse_fa_and_superradiance": "OPEN",
+          "cosmological_neutrino_mass_sum": "UNRESOLVED",
+          "primordial_r_and_axion_cdi": "UNRESOLVED",
+          "proton_dim5_p_Knu": "UNRESOLVED",
+          "proton_dim6_p_epio": "UNRESOLVED",
+          "short_range_gravity_2d_box": "TEMPLATE_CHECK_REQUIRED",
+          "thermal_axiverse_and_modulus_dneff": "UNRESOLVED"
+        },
+        "gate_5_open": true,
+        "status_counts": {
+          "COMPATIBLE": 0,
+          "EXCLUDED": 0,
+          "OPEN": 1,
+          "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW": 0,
+          "TEMPLATE_CHECK_REQUIRED": 1,
+          "UNRESOLVED": 5
+        }
+      },
+      "class_id": "C1_Ftheory_Z2_Bisection",
+      "conditional_diagnostics": [],
+      "link3_status": "VERTICAL-OBSTRUCTED (-78/25; non-vertical C1 remainder flux open)",
+      "physical_corridors": {
+        "axiverse_fa_and_superradiance": {
+          "reason": "scope_verified_not_true",
+          "status": "OPEN"
+        },
+        "cosmological_neutrino_mass_sum": {
+          "reason": "missing_ordering_or_mass_interval",
+          "status": "UNRESOLVED"
+        },
+        "primordial_r_and_axion_cdi": {
+          "axion_status": "NOT_APPLIED_NO_PREINFLATIONARY_PQ",
+          "beta_iso_exact": null,
+          "beta_iso_linear": null,
+          "reason": "missing_tensor_prediction",
+          "status": "UNRESOLVED",
+          "tensor_status": "UNRESOLVED"
+        },
+        "proton_dim5_p_Knu": {
+          "current_bound_yr": 5.9e+33,
+          "dune_400ktyr_1p3e34_forecast": {
+            "threshold_yr": 1.3e+34,
+            "within_forecast_reach": null
+          },
+          "reason": "missing_prediction",
+          "status": "UNRESOLVED"
+        },
+        "proton_dim6_p_epio": {
+          "current_bound_yr": 2.4e+34,
+          "hk_10yr_7p8e34_within_reach": null,
+          "hk_20yr_1e35_cl_unstated_within_reach": null,
+          "reason": "missing_prediction",
+          "status": "UNRESOLVED"
+        },
+        "short_range_gravity_2d_box": {
+          "reason": "unmatched_template_or_incomplete_harmonics_or_missing_box",
+          "status": "TEMPLATE_CHECK_REQUIRED"
+        },
+        "thermal_axiverse_and_modulus_dneff": {
+          "reason": "missing_dneff_prediction",
+          "status": "UNRESOLVED",
+          "threshold": 0.17
+        }
+      }
+    },
+    {
+      "active_day0_blocking_corridors": [
+        "thermal_axiverse_and_modulus_dneff (pure pLVS guarantees >=1 massless axion; KKLT needs T_rh)",
+        "primordial_r_and_axion_cdi (BCLS24 Fibre Inflation violates tau_str >= 2 & pLVS loop control)"
+      ],
+      "aggregate": {
+        "aggregate_status": "UNRESOLVED_OR_OPEN",
+        "corridor_statuses": {
+          "axiverse_fa_and_superradiance": "OPEN",
+          "cosmological_neutrino_mass_sum": "UNRESOLVED",
+          "primordial_r_and_axion_cdi": "UNRESOLVED",
+          "proton_dim5_p_Knu": "UNRESOLVED",
+          "proton_dim6_p_epio": "UNRESOLVED",
+          "short_range_gravity_2d_box": "TEMPLATE_CHECK_REQUIRED",
+          "thermal_axiverse_and_modulus_dneff": "UNRESOLVED"
+        },
+        "gate_5_open": true,
+        "status_counts": {
+          "COMPATIBLE": 0,
+          "EXCLUDED": 0,
+          "OPEN": 1,
+          "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW": 0,
+          "TEMPLATE_CHECK_REQUIRED": 1,
+          "UNRESOLVED": 5
+        }
+      },
+      "class_id": "C2b_NonDiag_Fibered_IIB",
+      "conditional_diagnostics": [
+        {
+          "id": "poly249_nondiag_kklt_Nc8_bhsr_synthetic_scope_true",
+          "note": "Heavy KKLT axion ~2.173e23 eV sits 34 decades above stellar BHSR when conditional mass-eigenbasis is supplied",
+          "result": {
+            "reason": "disjoint_from_bhsr_window_or_low_fa",
+            "status": "COMPATIBLE"
+          }
+        },
+        {
+          "id": "BCLS24_fibre_inflation_r_interval_uv_uncontrolled",
+          "note": "Tensor r=[0.006, 0.0086] clears BK18 numerics but fails UV stretch (0.0072 < 2) and pLVS 1-loop control",
+          "result": {
+            "axion_status": "NOT_APPLIED_NO_PREINFLATIONARY_PQ",
+            "beta_iso_exact": null,
+            "beta_iso_linear": null,
+            "reason": "r_hi_below_bk18_0p036",
+            "status": "COMPATIBLE",
+            "tensor_status": "COMPATIBLE"
+          },
+          "uv_audit_verdict": "FAIL_STRETCH_AND_LOOP_CONTROL"
+        }
+      ],
+      "link3_status": "CONDITIONAL_C1_C2_OPEN (K3 rigidification, uplift, & chirality open)",
+      "physical_corridors": {
+        "axiverse_fa_and_superradiance": {
+          "reason": "scope_verified_not_true",
+          "status": "OPEN"
+        },
+        "cosmological_neutrino_mass_sum": {
+          "reason": "missing_ordering_or_mass_interval",
+          "status": "UNRESOLVED"
+        },
+        "primordial_r_and_axion_cdi": {
+          "axion_status": "NOT_APPLIED_NO_PREINFLATIONARY_PQ",
+          "beta_iso_exact": null,
+          "beta_iso_linear": null,
+          "reason": "missing_tensor_prediction",
+          "status": "UNRESOLVED",
+          "tensor_status": "UNRESOLVED"
+        },
+        "proton_dim5_p_Knu": {
+          "current_bound_yr": 5.9e+33,
+          "dune_400ktyr_1p3e34_forecast": {
+            "threshold_yr": 1.3e+34,
+            "within_forecast_reach": null
+          },
+          "reason": "missing_prediction",
+          "status": "UNRESOLVED"
+        },
+        "proton_dim6_p_epio": {
+          "current_bound_yr": 2.4e+34,
+          "hk_10yr_7p8e34_within_reach": null,
+          "hk_20yr_1e35_cl_unstated_within_reach": null,
+          "reason": "missing_prediction",
+          "status": "UNRESOLVED"
+        },
+        "short_range_gravity_2d_box": {
+          "reason": "unmatched_template_or_incomplete_harmonics_or_missing_box",
+          "status": "TEMPLATE_CHECK_REQUIRED"
+        },
+        "thermal_axiverse_and_modulus_dneff": {
+          "reason": "missing_dneff_prediction",
+          "status": "UNRESOLVED",
+          "threshold": 0.17
+        }
+      }
+    },
+    {
+      "active_day0_blocking_corridors": [
+        "proton_dim5_p_Knu (Z4 & SU(5)xZ3 allow dim-5 QQQL; only SM-level B3 forbids it)",
+        "proton_dim6_p_epio"
+      ],
+      "aggregate": {
+        "aggregate_status": "UNRESOLVED_OR_OPEN",
+        "corridor_statuses": {
+          "axiverse_fa_and_superradiance": "OPEN",
+          "cosmological_neutrino_mass_sum": "UNRESOLVED",
+          "primordial_r_and_axion_cdi": "UNRESOLVED",
+          "proton_dim5_p_Knu": "UNRESOLVED",
+          "proton_dim6_p_epio": "UNRESOLVED",
+          "short_range_gravity_2d_box": "TEMPLATE_CHECK_REQUIRED",
+          "thermal_axiverse_and_modulus_dneff": "UNRESOLVED"
+        },
+        "gate_5_open": true,
+        "status_counts": {
+          "COMPATIBLE": 0,
+          "EXCLUDED": 0,
+          "OPEN": 1,
+          "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW": 0,
+          "TEMPLATE_CHECK_REQUIRED": 1,
+          "UNRESOLVED": 5
+        }
+      },
+      "class_id": "C3_Kimura_V5_Z3_Z4",
+      "conditional_diagnostics": [],
+      "link3_status": "HOLD_Z3_TIER_A_CHARGE_CLASS; HOLD_Z4_GEOMETRY (2 SU(5)xZ3 witnesses)",
+      "physical_corridors": {
+        "axiverse_fa_and_superradiance": {
+          "reason": "scope_verified_not_true",
+          "status": "OPEN"
+        },
+        "cosmological_neutrino_mass_sum": {
+          "reason": "missing_ordering_or_mass_interval",
+          "status": "UNRESOLVED"
+        },
+        "primordial_r_and_axion_cdi": {
+          "axion_status": "NOT_APPLIED_NO_PREINFLATIONARY_PQ",
+          "beta_iso_exact": null,
+          "beta_iso_linear": null,
+          "reason": "missing_tensor_prediction",
+          "status": "UNRESOLVED",
+          "tensor_status": "UNRESOLVED"
+        },
+        "proton_dim5_p_Knu": {
+          "current_bound_yr": 5.9e+33,
+          "dune_400ktyr_1p3e34_forecast": {
+            "threshold_yr": 1.3e+34,
+            "within_forecast_reach": null
+          },
+          "reason": "missing_prediction",
+          "status": "UNRESOLVED"
+        },
+        "proton_dim6_p_epio": {
+          "current_bound_yr": 2.4e+34,
+          "hk_10yr_7p8e34_within_reach": null,
+          "hk_20yr_1e35_cl_unstated_within_reach": null,
+          "reason": "missing_prediction",
+          "status": "UNRESOLVED"
+        },
+        "short_range_gravity_2d_box": {
+          "reason": "unmatched_template_or_incomplete_harmonics_or_missing_box",
+          "status": "TEMPLATE_CHECK_REQUIRED"
+        },
+        "thermal_axiverse_and_modulus_dneff": {
+          "reason": "missing_dneff_prediction",
+          "status": "UNRESOLVED",
+          "threshold": 0.17
+        }
+      }
+    },
+    {
+      "active_day0_blocking_corridors": [
+        "proton_dim6_p_epio & proton_dim5_p_Knu (pending G1/G2 parity & moduli)"
+      ],
+      "aggregate": {
+        "aggregate_status": "UNRESOLVED_OR_OPEN",
+        "corridor_statuses": {
+          "axiverse_fa_and_superradiance": "OPEN",
+          "cosmological_neutrino_mass_sum": "UNRESOLVED",
+          "primordial_r_and_axion_cdi": "UNRESOLVED",
+          "proton_dim5_p_Knu": "UNRESOLVED",
+          "proton_dim6_p_epio": "UNRESOLVED",
+          "short_range_gravity_2d_box": "TEMPLATE_CHECK_REQUIRED",
+          "thermal_axiverse_and_modulus_dneff": "UNRESOLVED"
+        },
+        "gate_5_open": true,
+        "status_counts": {
+          "COMPATIBLE": 0,
+          "EXCLUDED": 0,
+          "OPEN": 1,
+          "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW": 0,
+          "TEMPLATE_CHECK_REQUIRED": 1,
+          "UNRESOLVED": 5
+        }
+      },
+      "class_id": "C2a_KT_Z6_Asymmetric_Orbifold",
+      "conditional_diagnostics": [],
+      "link3_status": "G0_TABLE_V_PARTIAL_AUDIT_FROZEN_REVISION_3",
+      "physical_corridors": {
+        "axiverse_fa_and_superradiance": {
+          "reason": "scope_verified_not_true",
+          "status": "OPEN"
+        },
+        "cosmological_neutrino_mass_sum": {
+          "reason": "missing_ordering_or_mass_interval",
+          "status": "UNRESOLVED"
+        },
+        "primordial_r_and_axion_cdi": {
+          "axion_status": "NOT_APPLIED_NO_PREINFLATIONARY_PQ",
+          "beta_iso_exact": null,
+          "beta_iso_linear": null,
+          "reason": "missing_tensor_prediction",
+          "status": "UNRESOLVED",
+          "tensor_status": "UNRESOLVED"
+        },
+        "proton_dim5_p_Knu": {
+          "current_bound_yr": 5.9e+33,
+          "dune_400ktyr_1p3e34_forecast": {
+            "threshold_yr": 1.3e+34,
+            "within_forecast_reach": null
+          },
+          "reason": "missing_prediction",
+          "status": "UNRESOLVED"
+        },
+        "proton_dim6_p_epio": {
+          "current_bound_yr": 2.4e+34,
+          "hk_10yr_7p8e34_within_reach": null,
+          "hk_20yr_1e35_cl_unstated_within_reach": null,
+          "reason": "missing_prediction",
+          "status": "UNRESOLVED"
+        },
+        "short_range_gravity_2d_box": {
+          "reason": "unmatched_template_or_incomplete_harmonics_or_missing_box",
+          "status": "TEMPLATE_CHECK_REQUIRED"
+        },
+        "thermal_axiverse_and_modulus_dneff": {
+          "reason": "missing_dneff_prediction",
+          "status": "UNRESOLVED",
+          "threshold": 0.17
+        }
+      }
+    }
+  ],
+  "owner": "@swift-voxel",
+  "schema": "wave25-E-link4-inverse-filter-matrix-results/1",
+  "stress_benchmark_10k": {
+    "aggregate_counts": {
+      "EXCLUDED_DAY0": 7474,
+      "SURVIVES_DAY0": 0,
+      "UNRESOLVED_OR_OPEN": 2526
+    },
+    "candidates": 10000,
+    "slots_evaluated": 70000,
+    "violations": 0
+  },
+  "xe_axion_iso_f01_replay": {
+    "audit_handoff_exact": 0.0009514747859180248,
+    "beta_iso_exact": 0.0009514747859180248,
+    "beta_iso_linear": 0.9997927812560847,
+    "rel_diff": 0.0,
+    "status": "COMPATIBLE"
+  }
+}

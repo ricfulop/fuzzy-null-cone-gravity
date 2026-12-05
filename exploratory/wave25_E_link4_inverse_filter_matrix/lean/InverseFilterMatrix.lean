@@ -1,0 +1,308 @@
+/-!
+Wave 25 E-Matrix: Core-Library Lean 4.36.0 Certification of the Link 4 -> Link 3
+Active Inverse Filter and Multi-Corridor Survival Matrix.
+
+Self-contained proofs using standard core axioms only.
+-/
+
+inductive SlotStatus where
+  | compatible
+  | excluded
+  | unresolved
+  | openBounded
+  | openSlot
+  | templateRequired
+  deriving DecidableEq, Repr
+
+inductive AggStatus where
+  | survivesDay0
+  | excludedDay0
+  | unresolvedOrOpen
+  deriving DecidableEq, Repr
+
+def hasExcluded : List SlotStatus → Bool
+  | [] => false
+  | x :: xs => if x = SlotStatus.excluded then true else hasExcluded xs
+
+def allCompatible : List SlotStatus → Bool
+  | [] => true
+  | x :: xs => if x = SlotStatus.compatible then allCompatible xs else false
+
+def aggregateList (xs : List SlotStatus) : AggStatus :=
+  match xs with
+  | [] => AggStatus.unresolvedOrOpen
+  | _ :: _ =>
+    if hasExcluded xs then AggStatus.excludedDay0
+    else if allCompatible xs then AggStatus.survivesDay0
+    else AggStatus.unresolvedOrOpen
+
+theorem hasExcluded_iff_mem (xs : List SlotStatus) :
+    hasExcluded xs = true ↔ SlotStatus.excluded ∈ xs := by
+  induction xs with
+  | nil => simp [hasExcluded]
+  | cons x rest ih =>
+    simp only [hasExcluded, List.mem_cons]
+    by_cases hx : x = SlotStatus.excluded
+    · subst hx; simp
+    · simp only [hx, ite_false]
+      exact ⟨fun h => Or.inr (ih.mp h), fun h => by
+        rcases h with heq | hr
+        · exact absurd heq.symm hx
+        · exact ih.mpr hr⟩
+
+theorem allCompatible_iff_forall (xs : List SlotStatus) :
+    allCompatible xs = true ↔ ∀ s ∈ xs, s = SlotStatus.compatible := by
+  induction xs with
+  | nil => simp [allCompatible]
+  | cons x rest ih =>
+    simp only [allCompatible, List.mem_cons]
+    by_cases hx : x = SlotStatus.compatible
+    · subst hx
+      constructor
+      · intro h s hs
+        rcases hs with rfl | hrest
+        · rfl
+        · exact (ih.mp (by simpa using h)) s hrest
+      · intro h
+        have hr : ∀ s ∈ rest, s = SlotStatus.compatible := fun s hs => h s (Or.inr hs)
+        simpa using ih.mpr hr
+    · simp [hx]
+
+-- (1) Any single EXCLUDED corridor dominates the Day-0 aggregate verdict.
+theorem aggregate_excluded_dominates (xs : List SlotStatus)
+    (hx : SlotStatus.excluded ∈ xs) :
+    aggregateList xs = AggStatus.excludedDay0 := by
+  cases xs with
+  | nil => simp at hx
+  | cons hd tl =>
+    have hexc : hasExcluded (hd :: tl) = true := (hasExcluded_iff_mem (hd :: tl)).mpr hx
+    simp [aggregateList, hexc]
+
+-- (2) Appending EXCLUDED always yields EXCLUDED_DAY0 regardless of prior entries.
+theorem aggregate_append_excluded (xs : List SlotStatus) :
+    aggregateList (xs ++ [SlotStatus.excluded]) = AggStatus.excludedDay0 := by
+  apply aggregate_excluded_dominates
+  simp
+
+-- (3) Non-empty candidate survives Day-0 iff EVERY corridor is strictly COMPATIBLE.
+theorem aggregate_survives_iff_all_compatible (xs : List SlotStatus) (hne : xs ≠ []) :
+    aggregateList xs = AggStatus.survivesDay0 ↔ ∀ s ∈ xs, s = SlotStatus.compatible := by
+  cases xs with
+  | nil => exact absurd rfl hne
+  | cons hd tl =>
+    constructor
+    · intro h
+      have hnot : ¬ (hasExcluded (hd :: tl) = true) := by
+        intro hexc
+        simp [aggregateList, hexc] at h
+      have hac : allCompatible (hd :: tl) = true := by
+        by_cases h1 : allCompatible (hd :: tl) = true
+        · exact h1
+        · simp [aggregateList, hnot, h1] at h
+      exact (allCompatible_iff_forall (hd :: tl)).mp hac
+    · intro hall
+      have hnot : hasExcluded (hd :: tl) = false := by
+        by_cases hexc : hasExcluded (hd :: tl) = true
+        · have hmem := (hasExcluded_iff_mem (hd :: tl)).mp hexc
+          have hc := hall SlotStatus.excluded hmem
+          cases hc
+        · cases hb : hasExcluded (hd :: tl)
+          · rfl
+          · exact absurd hb hexc
+      have hac : allCompatible (hd :: tl) = true := (allCompatible_iff_forall (hd :: tl)).mpr hall
+      simp [aggregateList, hnot, hac]
+
+-- (4) Any non-COMPATIBLE status (OPEN, UNRESOLVED, OPEN_BOUNDED, TEMPLATE) blocks SURVIVES_DAY0.
+theorem aggregate_noncompatible_blocks_survival (xs : List SlotStatus) (s : SlotStatus)
+    (hs : s ∈ xs) (hnc : s ≠ SlotStatus.compatible) :
+    aggregateList xs ≠ AggStatus.survivesDay0 := by
+  cases xs with
+  | nil => simp at hs
+  | cons hd tl =>
+    intro hsurv
+    have hall := (aggregate_survives_iff_all_compatible (hd :: tl) (by simp)).mp hsurv
+    exact hnc (hall s hs)
+
+-- Lee et al. (2020) exact 2D box predicate scaled by 10 (alpha >= 10, 386 < lam <= 1000).
+def boxContained (aLo lLo lHi : Int) : Prop :=
+  aLo ≥ 10 ∧ lLo > 386 ∧ lHi ≤ 1000
+
+def boxIntersects (aHi lLo lHi : Int) : Prop :=
+  aHi ≥ 10 ∧ lHi > 386 ∧ lLo ≤ 1000
+
+def classifyBox2D (matched : Bool) (aLo aHi lLo lHi : Int) : SlotStatus :=
+  if !matched then SlotStatus.templateRequired
+  else if aLo ≥ 10 ∧ lLo > 386 ∧ lHi ≤ 1000 then SlotStatus.excluded
+  else if aHi ≥ 10 ∧ lHi > 386 ∧ lLo ≤ 1000 then SlotStatus.unresolved
+  else SlotStatus.openBounded
+
+-- (5) Valid box containment strictly implies box intersection.
+theorem box_contained_implies_intersects (aLo aHi lLo lHi : Int)
+    (ha : aLo ≤ aHi) (hl : lLo ≤ lHi)
+    (hc : boxContained aLo lLo lHi) :
+    boxIntersects aHi lLo lHi := by
+  rcases hc with ⟨h1, h2, h3⟩
+  exact ⟨by omega, by omega, by omega⟩
+
+-- (6) Matched 2D box disjoint from [1, inf) x (38.6, 100] emits OPEN_BOUNDED (never COMPATIBLE).
+theorem box_disjoint_is_open_bounded (aLo aHi lLo lHi : Int)
+    (hnc : ¬ boxContained aLo lLo lHi)
+    (hni : ¬ boxIntersects aHi lLo lHi) :
+    classifyBox2D true aLo aHi lLo lHi = SlotStatus.openBounded := by
+  have hc' : ¬ (aLo ≥ 10 ∧ lLo > 386 ∧ lHi ≤ 1000) := hnc
+  have hi' : ¬ (aHi ≥ 10 ∧ lHi > 386 ∧ lLo ≤ 1000) := hni
+  simp [classifyBox2D, hc', hi']
+
+-- (7) Exact half-open lower point lambda = 38.6 um is disjoint (OPEN_BOUNDED), not EXCLUDED.
+theorem box_open_lower_386_disjoint :
+    classifyBox2D true 10 10 386 386 = SlotStatus.openBounded := by
+  decide
+
+-- (8) Exact closed upper point (alpha=1, lambda=100 um) is contained (EXCLUDED).
+theorem box_closed_upper_1000_contained :
+    classifyBox2D true 10 10 1000 1000 = SlotStatus.excluded := by
+  decide
+
+-- (9) Boundary straddle [38.6, 50] um at alpha=5 is UNRESOLVED.
+theorem box_straddle_386_500_unresolved :
+    classifyBox2D true 50 50 386 500 = SlotStatus.unresolved := by
+  decide
+
+-- (10) Unmatched template always returns TEMPLATE_CHECK_REQUIRED regardless of box values.
+theorem box_unmatched_always_template (aLo aHi lLo lHi : Int) :
+    classifyBox2D false aLo aHi lLo lHi = SlotStatus.templateRequired := by
+  simp [classifyBox2D]
+
+-- Thermal Delta N_eff classifier scaled by 100 (threshold = 17), Option Int upper bound.
+def classifyThermal (lo : Int) (hiOpt : Option Int) : SlotStatus :=
+  if lo > 17 then SlotStatus.excluded
+  else
+    match hiOpt with
+    | none => SlotStatus.unresolved
+    | some hi =>
+      if hi < 17 then SlotStatus.compatible else SlotStatus.unresolved
+
+-- (11) All 4 exact contact cases [0.17, 0.17], [0.17, 0.25], [0.17, none], [0.10, 0.17] stay UNRESOLVED.
+theorem thermal_exact_contacts_unresolved :
+    classifyThermal 17 (some 17) = SlotStatus.unresolved ∧
+    classifyThermal 17 (some 25) = SlotStatus.unresolved ∧
+    classifyThermal 17 none = SlotStatus.unresolved ∧
+    classifyThermal 10 (some 17) = SlotStatus.unresolved := by
+  decide
+
+-- (12) Lower bound strictly above 0.17 with open upper [lo, none] is still EXCLUDED.
+theorem thermal_open_upper_above_17_excluded (lo : Int) (hgt : lo > 17) :
+    classifyThermal lo none = SlotStatus.excluded := by
+  simp [classifyThermal, hgt]
+
+-- (13) Interval strictly below 0.17 is COMPATIBLE.
+theorem thermal_below_17_compatible (lo hi : Int) (hle : lo ≤ hi) (hlt : hi < 17) :
+    classifyThermal lo (some hi) = SlotStatus.compatible := by
+  have hnot : ¬ (lo > 17) := by omega
+  simp [classifyThermal, hnot, hlt]
+
+-- Proton decay boundaries scaled by 10^33 yr (E1a: 240, E1b: 59, DUNE forecast: 130).
+def classifyE1a (lo hi : Int) : SlotStatus :=
+  if hi < 240 then SlotStatus.excluded
+  else if lo ≥ 240 then SlotStatus.compatible
+  else SlotStatus.unresolved
+
+def classifyE1b (lo hi : Int) : SlotStatus :=
+  if hi < 59 then SlotStatus.excluded
+  else if lo > 59 then SlotStatus.compatible
+  else SlotStatus.unresolved
+
+-- (14) E1a exact singleton equality [2.4e34, 2.4e34] is non-excluded (COMPATIBLE).
+theorem e1a_equality_non_excluded :
+    classifyE1a 240 240 = SlotStatus.compatible := by
+  decide
+
+-- (15) E1b DUNE 1.3e34 yr forecast strictly exceeds SK 5.9e33 yr, and SK contact stays UNRESOLVED.
+theorem e1b_dune_strictly_extends_sk :
+    (130 : Nat) > 59 ∧ classifyE1b 59 59 = SlotStatus.unresolved := by
+  decide
+
+-- (16) DESI DR2 oscillation-prior NO window (scaled by 10^9 eV) is strictly non-empty.
+theorem desi_dr2_no_window_nonempty :
+    (58784311 : Nat) < 101000000 := by
+  omega
+
+-- (17) DESI DR2 oscillation-prior IO window is strictly non-empty and sits above the degenerate 0.0642 eV bound.
+theorem desi_dr2_io_window_nonempty :
+    (98922327 : Nat) < 133000000 ∧ (64200000 : Nat) < 98922327 := by
+  omega
+
+-- Helper lemma for strict positivity of nonzero integer squares.
+theorem int_sq_pos (t : Int) (ht : t ≠ 0) : t * t > 0 := by
+  rcases Int.lt_trichotomy t 0 with hneg | hzero | hpos
+  · exact Int.mul_pos_of_neg_of_neg hneg hneg
+  · exact absurd hzero ht
+  · exact Int.mul_pos hpos hpos
+
+-- (18) Exact non-Gaussian harmonic variance strictly below universal saturation ceiling 2 for t != 0.
+theorem harmonic_exact_saturation_lt_two (s t : Int) (_hs : s > 0) (ht : t ≠ 0) :
+    2 * s * s * (2 * t * t + s * s) < 2 * (t * t + s * s) * (t * t + s * s) := by
+  have htsq : t * t > 0 := int_sq_pos t ht
+  have hpow4 : t * t * (t * t) > 0 := Int.mul_pos htsq htsq
+  have hl : (2 : Int) * s * s * (2 * t * t + s * s) = 4 * (s * s * (t * t)) + 2 * (s * s * (s * s)) := by
+    calc (2 : Int) * s * s * (2 * t * t + s * s)
+      _ = 2 * (s * s) * (2 * (t * t) + s * s) := by simp [Int.mul_assoc]
+      _ = 2 * (s * s) * (2 * (t * t)) + 2 * (s * s) * (s * s) := by rw [Int.mul_add]
+      _ = 4 * (s * s * (t * t)) + 2 * (s * s * (s * s)) := by
+          have ha : (2 : Int) * (s * s) * (2 * (t * t)) = 4 * (s * s * (t * t)) := by
+            simp [Int.mul_assoc, Int.mul_left_comm, Int.mul_comm]
+          have hb : (2 : Int) * (s * s) * (s * s) = 2 * (s * s * (s * s)) := by
+            simp [Int.mul_assoc]
+          rw [ha, hb]
+  have hsq : (t * t + s * s) * (t * t + s * s) =
+      t * t * (t * t) + (s * s * (t * t) + s * s * (t * t)) + s * s * (s * s) := by
+    rw [Int.add_mul, Int.mul_add, Int.mul_add]
+    have hc : t * t * (s * s) = s * s * (t * t) := Int.mul_comm _ _
+    rw [hc]
+    omega
+  have hr : (2 : Int) * (t * t + s * s) * (t * t + s * s) =
+      2 * (t * t * (t * t)) + 4 * (s * s * (t * t)) + 2 * (s * s * (s * s)) := by
+    rw [Int.mul_assoc, hsq]
+    have h4mul : (2 : Int) * (s * s * (t * t) + s * s * (t * t)) = 4 * (s * s * (t * t)) := by
+      rw [Int.mul_add]
+      have hfour : (4 : Int) * (s * s * (t * t)) = 2 * (s * s * (t * t)) + 2 * (s * s * (t * t)) := by
+        omega
+      exact hfour.symm
+    rw [Int.mul_add, Int.mul_add, h4mul]
+  omega
+
+-- (19) Linearized variance 4*s^2 exceeds harmonic ceiling 2*t^2 whenever 2*s^2 > t^2 (s > theta / sqrt(2)).
+theorem linear_exceeds_exact_ceiling (s t : Int) (hovershoot : 2 * s * s > t * t) :
+    4 * s * s > 2 * t * t := by
+  rw [Int.mul_assoc 4 s s, Int.mul_assoc 2 t t]
+  rw [Int.mul_assoc 2 s s] at hovershoot
+  omega
+
+-- (20) Unverified BHSR scope always maps fail-closed to OPEN.
+def classifyBhsr (scopeVerified : Bool) : SlotStatus :=
+  if scopeVerified then SlotStatus.excluded else SlotStatus.openSlot
+
+theorem bhsr_unverified_always_open :
+    classifyBhsr false = SlotStatus.openSlot := by
+  rfl
+
+#print axioms aggregate_excluded_dominates
+#print axioms aggregate_append_excluded
+#print axioms aggregate_survives_iff_all_compatible
+#print axioms aggregate_noncompatible_blocks_survival
+#print axioms box_contained_implies_intersects
+#print axioms box_disjoint_is_open_bounded
+#print axioms box_open_lower_386_disjoint
+#print axioms box_closed_upper_1000_contained
+#print axioms box_straddle_386_500_unresolved
+#print axioms box_unmatched_always_template
+#print axioms thermal_exact_contacts_unresolved
+#print axioms thermal_open_upper_above_17_excluded
+#print axioms thermal_below_17_compatible
+#print axioms e1a_equality_non_excluded
+#print axioms e1b_dune_strictly_extends_sk
+#print axioms desi_dr2_no_window_nonempty
+#print axioms desi_dr2_io_window_nonempty
+#print axioms harmonic_exact_saturation_lt_two
+#print axioms linear_exceeds_exact_ceiling
+#print axioms bhsr_unverified_always_open

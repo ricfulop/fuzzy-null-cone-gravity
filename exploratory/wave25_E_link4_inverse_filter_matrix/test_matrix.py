@@ -1,0 +1,245 @@
+"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix."""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import math
+import os
+import pathlib
+import shutil
+import subprocess
+import sys
+
+import pytest
+
+TRACK_DIR = pathlib.Path(__file__).resolve().parent
+if str(TRACK_DIR) not in sys.path:
+    sys.path.insert(0, str(TRACK_DIR))
+
+import classifier as clf  # noqa: E402
+import reproduce as rep  # noqa: E402
+
+PDF_FONTS_BIN = "/opt/homebrew/bin/pdffonts"
+
+
+@pytest.fixture(scope="session", autouse=True)
+def cleanup_pycache() -> None:
+    yield
+    for pycache in TRACK_DIR.rglob("__pycache__"):
+        shutil.rmtree(pycache, ignore_errors=True)
+    for pyc in TRACK_DIR.rglob("*.pyc"):
+        pyc.unlink(missing_ok=True)
+
+
+def validate_handoff(
+    handoff: dict[str, object],
+    matrix_doc: dict[str, object],
+    lean_doc: dict[str, object],
+) -> None:
+    """Strictly verify every leaf of matrix_handoff.json against disk artifacts (abs_tol=0.0)."""
+    if handoff.get("schema") != "wave25-E-link4-inverse-filter-matrix-handoff/1":
+        raise ValueError("Invalid handoff schema")
+    if handoff.get("owner") != "@swift-voxel":
+        raise ValueError("Invalid owner")
+    if handoff.get("model_family") != "Gemini":
+        raise ValueError("Invalid model_family")
+    if handoff.get("gate_5_status") != "OPEN":
+        raise ValueError("Gate 5 must stay OPEN")
+    if handoff.get("push_or_pr") != "none":
+        raise ValueError("push_or_pr must be 'none'")
+    if isinstance(handoff.get("remote_spend_usd"), bool) or handoff.get("remote_spend_usd") != 0:
+        raise ValueError("remote_spend_usd must be integer 0")
+
+    pinned = handoff["pinned_sha256"]
+    assert isinstance(pinned, dict)
+    expected_shas = {
+        "design_gate.json": rep.EXPECTED_GATE_SHA256,
+        "classifier.py": rep.EXPECTED_CLASSIFIER_SHA256,
+        "results/survival_matrix.json": hashlib.sha256(
+            (TRACK_DIR / "results" / "survival_matrix.json").read_bytes()
+        ).hexdigest(),
+        "results/lean_status.json": hashlib.sha256(
+            (TRACK_DIR / "results" / "lean_status.json").read_bytes()
+        ).hexdigest(),
+    }
+    if set(pinned.keys()) != set(expected_shas.keys()):
+        raise ValueError("pinned_sha256 keys mismatch")
+    for name, exp_sha in expected_shas.items():
+        if pinned[name] != exp_sha:
+            raise ValueError(f"SHA-256 mismatch for {name}: {pinned[name]} != {exp_sha}")
+
+    hl = handoff["headline"]
+    assert isinstance(hl, dict)
+    l3_rows = matrix_doc["link3_model_class_matrix"]
+    grav = matrix_doc["gravity_conformance_replay"]
+    stress = matrix_doc["stress_benchmark_10k"]
+    f01 = matrix_doc["xe_axion_iso_f01_replay"]
+    expected_hl = {
+        "corridors_reconciled": len(clf.CORRIDOR_IDS),
+        "link3_classes_evaluated": len(l3_rows),
+        "link3_classes_unresolved_or_open": sum(
+            1 for r in l3_rows if r["aggregate"]["aggregate_status"] == "UNRESOLVED_OR_OPEN"
+        ),
+        "link3_classes_gate5_open": sum(1 for r in l3_rows if r["aggregate"]["gate_5_open"] is True),
+        "gravity_fixtures_passed": grav["cases_passed"],
+        "gravity_fixtures_total": grav["cases_total"],
+        "gravity_precond_passed": grav["preconditions_passed"],
+        "gravity_precond_total": grav["preconditions_total"],
+        "stress_candidates": stress["candidates"],
+        "stress_slots_evaluated": stress["slots_evaluated"],
+        "stress_violations": stress["violations"],
+        "f01_exact_beta_iso_rel_diff": f01["rel_diff"],
+        "lean_theorem_count": lean_doc["theorem_count"],
+        "lean_mutations_killed": lean_doc["mutations_killed"],
+        "lean_warning_count": lean_doc["warning_count"],
+    }
+    if set(hl.keys()) != set(expected_hl.keys()):
+        raise ValueError("headline keys mismatch")
+    for k, exp_v in expected_hl.items():
+        got_v = hl[k]
+        if type(got_v) is not type(exp_v):
+            raise ValueError(f"headline.{k} type mismatch")
+        if isinstance(exp_v, float):
+            if not math.isclose(got_v, exp_v, rel_tol=0.0, abs_tol=0.0):
+                raise ValueError(f"headline.{k} float mismatch: {got_v} != {exp_v}")
+        elif got_v != exp_v:
+            raise ValueError(f"headline.{k} mismatch: {got_v} != {exp_v}")
+
+
+def _iter_leaf_paths(obj: object, prefix: tuple[str | int, ...] = ()) -> list[tuple[tuple[str | int, ...], object]]:
+    leaves: list[tuple[tuple[str | int, ...], object]] = []
+    if isinstance(obj, dict):
+        for k, val in obj.items():
+            leaves.extend(_iter_leaf_paths(val, prefix + (k,)))
+    elif isinstance(obj, list):
+        for idx, val in enumerate(obj):
+            leaves.extend(_iter_leaf_paths(val, prefix + (idx,)))
+    else:
+        leaves.append((prefix, obj))
+    return leaves
+
+
+def test_frozen_gate_and_classifier_immutable() -> None:
+    gate_sha = hashlib.sha256((TRACK_DIR / "design_gate.json").read_bytes()).hexdigest()
+    clf_sha = hashlib.sha256((TRACK_DIR / "classifier.py").read_bytes()).hexdigest()
+    assert gate_sha == rep.EXPECTED_GATE_SHA256
+    assert clf_sha == rep.EXPECTED_CLASSIFIER_SHA256
+
+
+def test_lean_certificate_clean_and_mutations_killed() -> None:
+    lean_doc = clf.load_strict_json(str(TRACK_DIR / "results" / "lean_status.json"))
+    assert lean_doc["exit_code"] == 0
+    assert lean_doc["warning_count"] == 0
+    assert lean_doc["has_sorry"] is False
+    assert lean_doc["has_native_decide"] is False
+    assert lean_doc["pure_init_only"] is True
+    assert lean_doc["allowed_axioms_only"] is True
+    assert lean_doc["theorem_count"] >= 16
+    assert lean_doc["mutations_total"] >= 6
+    assert lean_doc["mutations_killed"] == lean_doc["mutations_total"]
+
+
+def test_matrix_results_fixtures_and_stress() -> None:
+    m = clf.load_strict_json(str(TRACK_DIR / "results" / "survival_matrix.json"))
+    grav = m["gravity_conformance_replay"]
+    assert grav["cases_total"] == 12
+    assert grav["cases_passed"] == 12
+    assert grav["preconditions_total"] == 3
+    assert grav["preconditions_passed"] == 3
+
+    l3 = m["link3_model_class_matrix"]
+    assert len(l3) == 5
+    for row in l3:
+        assert row["aggregate"]["aggregate_status"] == "UNRESOLVED_OR_OPEN"
+        assert row["aggregate"]["gate_5_open"] is True
+
+    stress = m["stress_benchmark_10k"]
+    assert stress["candidates"] == 10000
+    assert stress["slots_evaluated"] == 70000
+    assert stress["violations"] == 0
+
+    bhsr_bands = m["backward_day0_corridors_50d"]["e3_unquenched_bhsr_tau_kill_bands"]
+    expected_approx = [(23.85, 24.71), (25.33, 26.20), (26.82, 27.68), (28.30, 29.16), (30.36, 31.22)]
+    assert len(bhsr_bands) == 5
+    for band, (elo, ehi) in zip(bhsr_bands, expected_approx):
+        assert abs(band["tau_a_kill_lo"] - elo) < 0.02
+        assert abs(band["tau_a_kill_hi"] - ehi) < 0.02
+
+    assert m["xe_axion_iso_f01_replay"]["status"] == "COMPATIBLE"
+    assert m["xe_axion_iso_f01_replay"]["rel_diff"] < 1e-15
+
+
+def test_figure_300dpi_and_arial_only_pdf() -> None:
+    from PIL import Image
+
+    png_path = TRACK_DIR / "figures" / "link4_inverse_filter_matrix.png"
+    pdf_path = TRACK_DIR / "figures" / "link4_inverse_filter_matrix.pdf"
+    assert png_path.exists() and png_path.stat().st_size > 10000
+    assert pdf_path.exists() and pdf_path.stat().st_size > 10000
+
+    with Image.open(png_path) as img:
+        dpi_x, dpi_y = img.info["dpi"]
+        assert abs(dpi_x - 300.0) < 0.5 and abs(dpi_y - 300.0) < 0.5
+
+    proc = subprocess.run(
+        [PDF_FONTS_BIN, str(pdf_path)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    lines = [ln for ln in proc.stdout.splitlines()[2:] if ln.strip()]
+    assert len(lines) >= 1
+    for ln in lines:
+        font_name = ln.split()[0]
+        assert "Arial" in font_name, f"Non-Arial font in PDF: {ln}"
+
+
+def test_reproduce_check_mode_byte_identical() -> None:
+    env = dict(os.environ)
+    env.update(
+        {
+            "OMP_NUM_THREADS": "2",
+            "OPENBLAS_NUM_THREADS": "2",
+            "MKL_NUM_THREADS": "2",
+            "ELAN_OFFLINE": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+        }
+    )
+    proc = subprocess.run(
+        [sys.executable, "-B", "reproduce.py", "--check"],
+        cwd=str(TRACK_DIR),
+        capture_output=True,
+        text=True,
+        env=env,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "REPRODUCE_CHECK_BYTE_IDENTICAL" in proc.stdout
+
+
+def test_exhaustive_handoff_leaf_tamper_detected() -> None:
+    handoff = clf.load_strict_json(str(TRACK_DIR / "matrix_handoff.json"))
+    matrix_doc = clf.load_strict_json(str(TRACK_DIR / "results" / "survival_matrix.json"))
+    lean_doc = clf.load_strict_json(str(TRACK_DIR / "results" / "lean_status.json"))
+
+    validate_handoff(handoff, matrix_doc, lean_doc)
+
+    leaves = _iter_leaf_paths(handoff)
+    assert len(leaves) >= 24
+    for path_keys, orig_val in leaves:
+        tampered = copy.deepcopy(handoff)
+        cursor: object = tampered
+        for key in path_keys[:-1]:
+            cursor = cursor[key]  # type: ignore[index]
+        last = path_keys[-1]
+        if isinstance(orig_val, bool):
+            cursor[last] = not orig_val  # type: ignore[index]
+        elif isinstance(orig_val, int):
+            cursor[last] = orig_val + 1  # type: ignore[index]
+        elif isinstance(orig_val, float):
+            cursor[last] = orig_val + 1.0 if orig_val == 0.0 else orig_val * 1.0001  # type: ignore[index]
+        else:
+            cursor[last] = str(orig_val) + "_TAMPER"  # type: ignore[index]
+        with pytest.raises((ValueError, AssertionError, KeyError)):
+            validate_handoff(tampered, matrix_doc, lean_doc)

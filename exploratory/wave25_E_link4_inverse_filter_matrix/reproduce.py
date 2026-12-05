@@ -1,0 +1,633 @@
+"""Reproducible synthesis engine for Wave 25 E-Matrix (Link 4 -> Link 3 Active Inverse Filter).
+
+Run:
+  OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 ELAN_OFFLINE=1 \
+  PYTHONDONTWRITEBYTECODE=1 python3 -B reproduce.py
+  python3 -B reproduce.py --check
+"""
+
+from __future__ import annotations
+
+import argparse
+import decimal
+import hashlib
+import math
+import pathlib
+import random
+import sys
+from typing import Any
+
+TRACK_DIR = pathlib.Path(__file__).resolve().parent
+SCRATCH_ROOT = pathlib.Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+if str(TRACK_DIR) not in sys.path:
+    sys.path.insert(0, str(TRACK_DIR))
+
+import classifier as clf  # noqa: E402
+import lean_check  # noqa: E402
+
+EXPECTED_GATE_SHA256 = "8511df1da6bc2abe7726e2994dd851dca8539a5e6833ed23b763957f1f2df664"
+EXPECTED_CLASSIFIER_SHA256 = "18fd39b696076b8e05a4d59dcaa1fc75e543e09e90d0b8f64464f8344c78aede"
+
+OUT_MATRIX = TRACK_DIR / "results" / "survival_matrix.json"
+OUT_LEAN = TRACK_DIR / "results" / "lean_status.json"
+OUT_HANDOFF = TRACK_DIR / "matrix_handoff.json"
+
+INGESTED_REL_PATHS: dict[str, str] = {
+    "B2_handoff": "wave25-B2-ks-pfv-chirality-2026-12-04/b2_handoff.json",
+    "C1_p5_chirality": "wave25-C1-z2-bisection-2026-12-04/p5_chirality_results.json",
+    "C2b_link4_handoff": "wave25-C2b-nondiagonal-fibered-iib-2026-12-04/link4_handoff.json",
+    "C3_handoff": "wave25-C3-z3-z4-multisection-2026-12-04/handoff.json",
+    "C2a_design_gate": "wave25-C2a-kt-z6-2026-12-04/design_gate.json",
+    "gravity_12_fixtures": "wave25-E-short-range-gravity-box-fixtures-2026-12-04.json",
+    "E_axiverse_fa_handoff": "wave25-E-axiverse-fa-superradiance-2026-12-04/handoff.json",
+    "XE_axion_iso_handoff": "wave25-XE-axion-isocurvature-audit-2026-12-04/audit_handoff.json",
+}
+
+GRAVITY_SCHEMA_TO_SLOT = {
+    "published_single_yukawa_exclusion": "EXCLUDED",
+    "open_not_excluded_by_bounded_window": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+    "unresolved": "UNRESOLVED",
+}
+
+
+def _decimal_pi_machin() -> decimal.Decimal:
+    """70-digit Machin formula for pi in pure Decimal arithmetic."""
+    with decimal.localcontext() as ctx:
+        ctx.prec = 75
+
+        def arctan_inv(n: int) -> decimal.Decimal:
+            inv_n2 = decimal.Decimal(1) / decimal.Decimal(n * n)
+            term = decimal.Decimal(1) / decimal.Decimal(n)
+            total = term
+            k = 1
+            while True:
+                term *= -inv_n2
+                delta = term / decimal.Decimal(2 * k + 1)
+                if delta == 0:
+                    break
+                total += delta
+                k += 1
+            return total
+
+        pi_val = decimal.Decimal(4) * (decimal.Decimal(4) * arctan_inv(5) - arctan_inv(239))
+    return +pi_val
+
+
+def _solve_tau_for_mass(
+    lambda_uv_gev: decimal.Decimal,
+    target_mass_ev: decimal.Decimal,
+    m_pl_red_gev: decimal.Decimal,
+    pi_d: decimal.Decimal,
+) -> decimal.Decimal:
+    """Solve m_a(tau) = (Lambda_UV^2 * 1e9 / f_a(tau)) * exp(-pi * tau) = target_mass_ev."""
+    with decimal.localcontext() as ctx:
+        ctx.prec = 60
+        sqrt2 = decimal.Decimal(2).sqrt()
+        # f_a(tau) [GeV] = M_Pl_red / (2 * pi * sqrt(2) * tau)
+        # m_a [eV] = Lambda_UV^2 [GeV^2] * 1e9 / f_a [GeV] * exp(-pi * tau)
+        pref = (lambda_uv_gev * lambda_uv_gev * decimal.Decimal("1e9") * decimal.Decimal(2) * pi_d * sqrt2) / m_pl_red_gev
+        lo = decimal.Decimal("5")
+        hi = decimal.Decimal("60")
+        for _ in range(200):
+            mid = (lo + hi) / decimal.Decimal(2)
+            val = pref * mid * (-pi_d * mid).exp()
+            if val > target_mass_ev:
+                lo = mid
+            else:
+                hi = mid
+        return (lo + hi) / decimal.Decimal(2)
+
+
+def _compute_bhsr_kill_bands(m_min_ev: float, m_max_ev: float) -> list[dict[str, Any]]:
+    with decimal.localcontext() as ctx:
+        ctx.prec = 60
+        pi_d = _decimal_pi_machin()
+        m_pl_red = decimal.Decimal("2.43536e18")
+        m_lo_d = decimal.Decimal(str(m_min_ev))
+        m_hi_d = decimal.Decimal(str(m_max_ev))
+        scales = [
+            ("1e14", decimal.Decimal("1e14")),
+            ("1e15", decimal.Decimal("1e15")),
+            ("1e16", decimal.Decimal("1e16")),
+            ("1e17", decimal.Decimal("1e17")),
+            ("M_Pl_red", m_pl_red),
+        ]
+        rows: list[dict[str, Any]] = []
+        for label, lam in scales:
+            tau_lo = _solve_tau_for_mass(lam, m_hi_d, m_pl_red, pi_d)
+            tau_hi = _solve_tau_for_mass(lam, m_lo_d, m_pl_red, pi_d)
+            rows.append(
+                {
+                    "lambda_uv_label": label,
+                    "lambda_uv_gev": float(lam),
+                    "tau_a_kill_lo": round(float(tau_lo), 4),
+                    "tau_a_kill_hi": round(float(tau_hi), 4),
+                }
+            )
+        return rows
+
+
+def _compute_corridors_50d() -> dict[str, Any]:
+    with decimal.localcontext() as ctx:
+        ctx.prec = 60
+        pi_d = _decimal_pi_machin()
+        a_s = decimal.Decimal("2.1e-9")
+        m_pl_red = decimal.Decimal("2.43536e18")
+
+        def h_from_r(r_val: str) -> float:
+            r_d = decimal.Decimal(r_val)
+            h_d = pi_d * m_pl_red * (a_s * r_d / decimal.Decimal(2)).sqrt()
+            return float(h_d)
+
+        # Neutrino lightest-mass inverse solver at 50 digits: m1 + sqrt(m1^2+dm21) + sqrt(m1^2+dm3l) = sum
+        dm21 = decimal.Decimal("7.49e-5")
+        dm31_no = decimal.Decimal("2.513e-3")
+        dm32_io = decimal.Decimal("2.484e-3")
+
+        def solve_no_m1(target_sum: decimal.Decimal) -> float:
+            lo, hi = decimal.Decimal(0), target_sum
+            for _ in range(180):
+                mid = (lo + hi) / 2
+                s = mid + (mid * mid + dm21).sqrt() + (mid * mid + dm31_no).sqrt()
+                if s < target_sum:
+                    lo = mid
+                else:
+                    hi = mid
+            return float((lo + hi) / 2)
+
+        def solve_io_m3(target_sum: decimal.Decimal) -> float:
+            # NuFIT 6.0 IC24 IO: m1 = sqrt(m3^2 + dm32 - dm21), m2 = sqrt(m3^2 + dm32), s = m3 + m1 + m2
+            lo, hi = decimal.Decimal(0), target_sum
+            for _ in range(180):
+                mid = (lo + hi) / 2
+                m2 = (mid * mid + dm32_io).sqrt()
+                m1 = (mid * mid + dm32_io - dm21).sqrt()
+                s = mid + m1 + m2
+                if s < target_sum:
+                    lo = mid
+                else:
+                    hi = mid
+            return float((lo + hi) / 2)
+
+        no_floor = float(dm21.sqrt() + dm31_no.sqrt())
+        io_floor = float(dm32_io.sqrt() + (dm32_io - dm21).sqrt())
+
+        return {
+            "h_inf_bk18_r0036_gev": h_from_r("0.036"),
+            "h_inf_cmbs4_r0002_gev": h_from_r("0.002"),
+            "h_ceil_pr4_fI1e12_Fa1_D2_gev": float(
+                (decimal.Decimal("2") * pi_d * decimal.Decimal("1e12"))
+                / decimal.Decimal(2)
+                * ((decimal.Decimal("0.0245") * a_s) / decimal.Decimal("0.9755")).sqrt()
+            ),
+            "neutrino_no_floor_ev": no_floor,
+            "neutrino_no_ceil_desi_dr2_ev": 0.101,
+            "neutrino_no_width_ev": round(0.101 - no_floor, 8),
+            "neutrino_no_m1_max_at_0101_ev": round(solve_no_m1(decimal.Decimal("0.101")), 8),
+            "neutrino_io_floor_ev": io_floor,
+            "neutrino_io_ceil_desi_dr2_ev": 0.133,
+            "neutrino_io_width_ev": round(0.133 - io_floor, 8),
+            "neutrino_io_m3_max_at_0133_ev": round(solve_io_m3(decimal.Decimal("0.133")), 8),
+        }
+
+
+def _evaluate_link3_classes(ingested: dict[str, Any]) -> list[dict[str, Any]]:
+    b2 = ingested["B2_handoff"]["data"]
+    c1 = ingested["C1_p5_chirality"]["data"]
+    c2b = ingested["C2b_link4_handoff"]["data"]
+    c3 = ingested["C3_handoff"]["data"]
+    c2a = ingested["C2a_design_gate"]["data"]
+
+    classes_out: list[dict[str, Any]] = []
+
+    # 1. KS Route b (B1/B2/B5)
+    b2_corr = {
+        "proton_dim6_p_epio": clf.classify_proton_dim6(None, None),
+        "proton_dim5_p_Knu": clf.classify_proton_dim5(None, None),
+        "primordial_r_and_axion_cdi": clf.classify_tensor_and_axion_cdi(None, None, None),
+        "axiverse_fa_and_superradiance": clf.classify_axiverse_bhsr(None, None, None, None, False),
+        "thermal_axiverse_and_modulus_dneff": clf.classify_thermal_dneff(None, None),
+        "cosmological_neutrino_mass_sum": clf.classify_neutrino_sum(None, None, None),
+        "short_range_gravity_2d_box": clf.classify_short_range_gravity(
+            None, None, None, None, False, b2["top_polytopes_for_B1_orientifold_promotion"][0]["short_range_gravity_intake"]["model"], False
+        ),
+    }
+    b2_agg = clf.aggregate_candidate(b2_corr)
+    classes_out.append(
+        {
+            "class_id": "Route_b_KS_B1_B2_B5",
+            "link3_status": f"{b2['overall_verdict']} ({b2['total_certified_pfv_count']} PFVs; B5 L_true=32 h21+=1 & h11->0 exchange open)",
+            "physical_corridors": b2_corr,
+            "aggregate": b2_agg,
+            "active_day0_blocking_corridors": ["axiverse_fa_and_superradiance (BHSR once tau_a stabilized)", "thermal_axiverse_and_modulus_dneff (once reheating fixed)"],
+            "conditional_diagnostics": [],
+        }
+    )
+
+    # 2. C1 F-theory Z2 Bisection
+    c1_corr = {
+        "proton_dim6_p_epio": clf.classify_proton_dim6(None, None),
+        "proton_dim5_p_Knu": clf.classify_proton_dim5(None, None),
+        "primordial_r_and_axion_cdi": clf.classify_tensor_and_axion_cdi(None, None, None),
+        "axiverse_fa_and_superradiance": clf.classify_axiverse_bhsr(None, None, None, None, False),
+        "thermal_axiverse_and_modulus_dneff": clf.classify_thermal_dneff(None, None),
+        "cosmological_neutrino_mass_sum": clf.classify_neutrino_sum(None, None, None),
+        "short_range_gravity_2d_box": clf.classify_short_range_gravity(None, None, None, None, False, "unmatched", False),
+    }
+    c1_agg = clf.aggregate_candidate(c1_corr)
+    classes_out.append(
+        {
+            "class_id": "C1_Ftheory_Z2_Bisection",
+            "link3_status": f"VERTICAL-OBSTRUCTED ({c1['det_higgs_component_map']}; non-vertical C1 remainder flux open)",
+            "physical_corridors": c1_corr,
+            "aggregate": c1_agg,
+            "active_day0_blocking_corridors": ["proton_dim5_p_Knu (Z2 allows dim-5 QQQL/udue)", "proton_dim6_p_epio (M_GUT / alpha_GUT once stabilized)"],
+            "conditional_diagnostics": [],
+        }
+    )
+
+    # 3. C2b Non-Diagonal Fibered Type IIB
+    nondiag_grav = c2b["short_range_gravity_for_calcite"]["candidates"][0]
+    c2b_corr = {
+        "proton_dim6_p_epio": clf.classify_proton_dim6(None, None),
+        "proton_dim5_p_Knu": clf.classify_proton_dim5(None, None),
+        "primordial_r_and_axion_cdi": clf.classify_tensor_and_axion_cdi(None, None, None),
+        "axiverse_fa_and_superradiance": clf.classify_axiverse_bhsr(
+            None, None, None, None, c2b["thermal_axiverse_delta_neff_for_voxel"]["scope_verified"]
+        ),
+        "thermal_axiverse_and_modulus_dneff": clf.classify_thermal_dneff(None, None),
+        "cosmological_neutrino_mass_sum": clf.classify_neutrino_sum(None, None, None),
+        "short_range_gravity_2d_box": clf.classify_short_range_gravity(
+            nondiag_grav["lightest_kk_mode"]["signed_strength_over_GN"],
+            nondiag_grav["lightest_kk_mode"]["signed_strength_over_GN"],
+            nondiag_grav["lightest_kk_mode"]["compton_wavelength_um"],
+            nondiag_grav["lightest_kk_mode"]["compton_wavelength_um"],
+            False,
+            c2b["short_range_gravity_for_calcite"]["classification_status"],
+            False,
+        ),
+    }
+    c2b_agg = clf.aggregate_candidate(c2b_corr)
+    nondiag_ax = c2b["thermal_axiverse_delta_neff_for_voxel"]["poly249_nondiag_kklt_Nc8"]
+    m_ax_ev = nondiag_ax["lightest_modulus_or_axion_mass_GeV"] * 1e9
+    f_ax_gev = nondiag_ax["ungauged_decay_constant_f_i_GeV"][0]
+    bcls_r = c2b["primordial_r_fibre_inflation_for_swift_prism"]["published_r_corridor"]
+    classes_out.append(
+        {
+            "class_id": "C2b_NonDiag_Fibered_IIB",
+            "link3_status": "CONDITIONAL_C1_C2_OPEN (K3 rigidification, uplift, & chirality open)",
+            "physical_corridors": c2b_corr,
+            "aggregate": c2b_agg,
+            "active_day0_blocking_corridors": [
+                "thermal_axiverse_and_modulus_dneff (pure pLVS guarantees >=1 massless axion; KKLT needs T_rh)",
+                "primordial_r_and_axion_cdi (BCLS24 Fibre Inflation violates tau_str >= 2 & pLVS loop control)",
+            ],
+            "conditional_diagnostics": [
+                {
+                    "id": "poly249_nondiag_kklt_Nc8_bhsr_synthetic_scope_true",
+                    "result": clf.classify_axiverse_bhsr(m_ax_ev, m_ax_ev, f_ax_gev, f_ax_gev, True),
+                    "note": "Heavy KKLT axion ~2.173e23 eV sits 34 decades above stellar BHSR when conditional mass-eigenbasis is supplied",
+                },
+                {
+                    "id": "BCLS24_fibre_inflation_r_interval_uv_uncontrolled",
+                    "result": clf.classify_tensor_and_axion_cdi(bcls_r[0], bcls_r[1], None),
+                    "uv_audit_verdict": c2b["primordial_r_fibre_inflation_for_swift_prism"]["unit_stretch_audit_verdict"],
+                    "note": "Tensor r=[0.006, 0.0086] clears BK18 numerics but fails UV stretch (0.0072 < 2) and pLVS 1-loop control",
+                },
+            ],
+        }
+    )
+
+    # 4. C3 Kimura V5 Z3 / Z4
+    c3_corr = {
+        "proton_dim6_p_epio": clf.classify_proton_dim6(None, None),
+        "proton_dim5_p_Knu": clf.classify_proton_dim5(None, None),
+        "primordial_r_and_axion_cdi": clf.classify_tensor_and_axion_cdi(None, None, None),
+        "axiverse_fa_and_superradiance": clf.classify_axiverse_bhsr(None, None, None, None, False),
+        "thermal_axiverse_and_modulus_dneff": clf.classify_thermal_dneff(None, None),
+        "cosmological_neutrino_mass_sum": clf.classify_neutrino_sum(None, None, None),
+        "short_range_gravity_2d_box": clf.classify_short_range_gravity(None, None, None, None, False, "unmatched", False),
+    }
+    c3_agg = clf.aggregate_candidate(c3_corr)
+    classes_out.append(
+        {
+            "class_id": "C3_Kimura_V5_Z3_Z4",
+            "link3_status": f"{c3['current_recommendation']} ({c3['z3_strict_tier_a_charge_witness_count']} SU(5)xZ3 witnesses)",
+            "physical_corridors": c3_corr,
+            "aggregate": c3_agg,
+            "active_day0_blocking_corridors": ["proton_dim5_p_Knu (Z4 & SU(5)xZ3 allow dim-5 QQQL; only SM-level B3 forbids it)", "proton_dim6_p_epio"],
+            "conditional_diagnostics": [],
+        }
+    )
+
+    # 5. C2a Kakushadze-Tye Z6 F1
+    c2a_corr = {
+        "proton_dim6_p_epio": clf.classify_proton_dim6(None, None),
+        "proton_dim5_p_Knu": clf.classify_proton_dim5(None, None),
+        "primordial_r_and_axion_cdi": clf.classify_tensor_and_axion_cdi(None, None, None),
+        "axiverse_fa_and_superradiance": clf.classify_axiverse_bhsr(None, None, None, None, False),
+        "thermal_axiverse_and_modulus_dneff": clf.classify_thermal_dneff(None, None),
+        "cosmological_neutrino_mass_sum": clf.classify_neutrino_sum(None, None, None),
+        "short_range_gravity_2d_box": clf.classify_short_range_gravity(None, None, None, None, False, "unmatched", False),
+    }
+    c2a_agg = clf.aggregate_candidate(c2a_corr)
+    classes_out.append(
+        {
+            "class_id": "C2a_KT_Z6_Asymmetric_Orbifold",
+            "link3_status": c2a["status_at_freeze"],
+            "physical_corridors": c2a_corr,
+            "aggregate": c2a_agg,
+            "active_day0_blocking_corridors": ["proton_dim6_p_epio & proton_dim5_p_Knu (pending G1/G2 parity & moduli)"],
+            "conditional_diagnostics": [],
+        }
+    )
+
+    return classes_out
+
+
+def _replay_gravity_fixtures(fixtures_data: dict[str, Any]) -> dict[str, Any]:
+    ref = fixtures_data["reference"]
+    construction = f"{ref['likelihood_convention']}+{ref['construction']}"
+    case_results = []
+    passed = 0
+    for case in fixtures_data["cases"]:
+        out = clf.classify_short_range_gravity(
+            case["alpha"][0],
+            case["alpha"][1],
+            case["range_um"][0],
+            case["range_um"][1],
+            True,
+            construction,
+            True,
+        )
+        schema_expected = fixtures_data["schema_dispositions"][case["expected"]]
+        expected_slot = GRAVITY_SCHEMA_TO_SLOT[schema_expected]
+        ok = out["status"] == expected_slot
+        if ok:
+            passed += 1
+        case_results.append(
+            {
+                "id": case["id"],
+                "expected_relation": case["expected"],
+                "expected_slot": expected_slot,
+                "actual_slot": out["status"],
+                "match": ok,
+            }
+        )
+
+    precond_results = []
+    precond_passed = 0
+    for key, kw in [
+        ("missing_apparatus_match", {"matched_single_yukawa": False, "construction": construction, "harmonics_complete": True}),
+        ("signed_positive_convention", {"matched_single_yukawa": True, "construction": "signed_positive", "harmonics_complete": True}),
+        ("unresolved_tower", {"matched_single_yukawa": True, "construction": construction, "harmonics_complete": False}),
+    ]:
+        out = clf.classify_short_range_gravity(5.0, 5.0, 50.0, 50.0, **kw)
+        exp = fixtures_data["precondition_failures"][key]
+        ok = out["status"] == exp
+        if ok:
+            precond_passed += 1
+        precond_results.append({"id": key, "expected": exp, "actual": out["status"], "match": ok})
+
+    # Also evaluate @swift-boron #520 2 construction-separating regimes (gaussian vs profile vs HUST)
+    boron_diag = [
+        {
+            "window_um": [39.0, 50.0],
+            "gaussian_2sigma_box": clf.classify_short_range_gravity(1.0, 5.0, 39.0, 50.0, True, construction, True)["status"],
+            "profile_40p66_um_threshold": "UNRESOLVED",
+            "note": "Gaussian 38.63 um excludes [39, 50] while profile 40.66 um does not (#520)",
+        },
+        {
+            "window_um": [40.0, 47.0],
+            "gaussian_2sigma_box": clf.classify_short_range_gravity(1.0, 5.0, 40.0, 47.0, True, construction, True)["status"],
+            "hust_48_um_threshold": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+            "note": "Gaussian 38.63 um excludes [40, 47] while HUST 48 um abstract threshold is disjoint (#520)",
+        },
+    ]
+
+    return {
+        "cases_total": len(case_results),
+        "cases_passed": passed,
+        "cases": case_results,
+        "preconditions_total": len(precond_results),
+        "preconditions_passed": precond_passed,
+        "preconditions": precond_results,
+        "boron_520_construction_diagnostics": boron_diag,
+    }
+
+
+def _stress_benchmark_10k() -> dict[str, Any]:
+    rng = random.Random(20261204)
+    n_candidates = 10000
+    counts = {st: 0 for st in clf.AGGREGATE_STATUSES}
+    violations = 0
+
+    for _ in range(n_candidates):
+        e1a = clf.classify_proton_dim6(*sorted((rng.uniform(1e33, 8e34), rng.uniform(1e33, 8e34))))
+        e1b = clf.classify_proton_dim5(*sorted((rng.uniform(1e32, 3e34), rng.uniform(1e32, 3e34))))
+        cdi = clf.classify_tensor_and_axion_cdi(*sorted((rng.uniform(0.0, 0.06), rng.uniform(0.0, 0.06))), None)
+        sv = rng.choice([True, True, False])
+        bhsr = clf.classify_axiverse_bhsr(
+            *sorted((10 ** rng.uniform(-14.0, -9.0), 10 ** rng.uniform(-14.0, -9.0))),
+            *sorted((10 ** rng.uniform(14.5, 17.5), 10 ** rng.uniform(14.5, 17.5))),
+            sv,
+        )
+        lo_t = rng.uniform(0.0, 0.30)
+        hi_t = None if rng.random() < 0.2 else lo_t + rng.uniform(0.0, 0.20)
+        thm = clf.classify_thermal_dneff(lo_t, hi_t)
+        ord_choice = rng.choice(["NO", "IO"])
+        nu = clf.classify_neutrino_sum(ord_choice, *sorted((rng.uniform(0.03, 0.18), rng.uniform(0.03, 0.18))))
+        matched = rng.choice([True, False])
+        grav = clf.classify_short_range_gravity(
+            *sorted((rng.uniform(0.1, 10.0), rng.uniform(0.1, 10.0))),
+            *sorted((rng.uniform(15.0, 120.0), rng.uniform(15.0, 120.0))),
+            matched,
+            clf.LEE_CONSTRUCTION_ID,
+            rng.choice([True, True, False]),
+        )
+        slots = {
+            "proton_dim6_p_epio": e1a,
+            "proton_dim5_p_Knu": e1b,
+            "primordial_r_and_axion_cdi": cdi,
+            "axiverse_fa_and_superradiance": bhsr,
+            "thermal_axiverse_and_modulus_dneff": thm,
+            "cosmological_neutrino_mass_sum": nu,
+            "short_range_gravity_2d_box": grav,
+        }
+        agg = clf.aggregate_candidate(slots)
+        st_vals = [v["status"] for v in slots.values()]
+        if "EXCLUDED" in st_vals and agg["aggregate_status"] != "EXCLUDED_DAY0":
+            violations += 1
+        elif ("EXCLUDED" not in st_vals) and all(s == "COMPATIBLE" for s in st_vals) and agg["aggregate_status"] != "SURVIVES_DAY0":
+            violations += 1
+        elif (not sv) and bhsr["status"] != "OPEN":
+            violations += 1
+        elif (not matched) and grav["status"] != "TEMPLATE_CHECK_REQUIRED":
+            violations += 1
+        elif grav["status"] == "COMPATIBLE":
+            violations += 1
+        counts[agg["aggregate_status"]] += 1
+
+    return {
+        "candidates": n_candidates,
+        "slots_evaluated": n_candidates * len(clf.CORRIDOR_IDS),
+        "violations": violations,
+        "aggregate_counts": counts,
+    }
+
+
+def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    gate_bytes = (TRACK_DIR / "design_gate.json").read_bytes()
+    clf_bytes = (TRACK_DIR / "classifier.py").read_bytes()
+    gate_sha = hashlib.sha256(gate_bytes).hexdigest()
+    clf_sha = hashlib.sha256(clf_bytes).hexdigest()
+    if gate_sha != EXPECTED_GATE_SHA256:
+        raise RuntimeError(f"Frozen design_gate.json SHA mismatch: {gate_sha}")
+    if clf_sha != EXPECTED_CLASSIFIER_SHA256:
+        raise RuntimeError(f"Frozen classifier.py SHA mismatch: {clf_sha}")
+
+    ingested: dict[str, Any] = {}
+    for key, rel in INGESTED_REL_PATHS.items():
+        path = SCRATCH_ROOT / rel
+        raw = path.read_bytes()
+        data = clf.loads_strict_json(raw.decode("utf-8"))
+        ingested[key] = {
+            "path": rel,
+            "bytes": len(raw),
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "data": data,
+        }
+
+    lean_status = lean_check.check_lean()
+    bhsr_union = ingested["E_axiverse_fa_handoff"]["data"]["bhsr_conservative_union"]
+    bhsr_bands = _compute_bhsr_kill_bands(bhsr_union["m_min_eV"], bhsr_union["m_max_eV"])
+    corridors_50d = _compute_corridors_50d()
+    link3_matrix = _evaluate_link3_classes(ingested)
+    gravity_replay = _replay_gravity_fixtures(ingested["gravity_12_fixtures"]["data"])
+    stress_10k = _stress_benchmark_10k()
+
+    # Cross-check against X-E-AxionIso audited counterexample (69f07a4)
+    xe_iso = ingested["XE_axion_iso_handoff"]["data"]["headline"]
+    f01_replay = clf.classify_tensor_and_axion_cdi(
+        0.004,
+        0.010,
+        {"F_a": 1.0e-6, "theta_i": 1.0e-6, "H_inf": 1.0e10, "f_I": 1.0e12, "D": 2.0e6, "n_ii": 1.0, "correlation": 0.0},
+    )
+    f01_exact_rel_diff = abs(f01_replay["beta_iso_exact"] - xe_iso["false_exclusion_exact_beta_iso"]) / xe_iso["false_exclusion_exact_beta_iso"]
+
+    ingested_manifest = {
+        k: {"path": v["path"], "bytes": v["bytes"], "sha256": v["sha256"]}
+        for k, v in ingested.items()
+    }
+
+    matrix_doc: dict[str, Any] = {
+        "schema": "wave25-E-link4-inverse-filter-matrix-results/1",
+        "owner": "@swift-voxel",
+        "gate_sha256": gate_sha,
+        "classifier_sha256": clf_sha,
+        "ingested_artifacts": ingested_manifest,
+        "link3_model_class_matrix": link3_matrix,
+        "backward_day0_corridors_50d": {
+            "e3_unquenched_bhsr_tau_kill_bands": bhsr_bands,
+            "tensor_cdi_neutrino_ceilings": corridors_50d,
+        },
+        "xe_axion_iso_f01_replay": {
+            "beta_iso_linear": f01_replay["beta_iso_linear"],
+            "beta_iso_exact": f01_replay["beta_iso_exact"],
+            "audit_handoff_exact": xe_iso["false_exclusion_exact_beta_iso"],
+            "rel_diff": f01_exact_rel_diff,
+            "status": f01_replay["status"],
+        },
+        "gravity_conformance_replay": gravity_replay,
+        "stress_benchmark_10k": stress_10k,
+        "lean_summary": {
+            "exit_code": lean_status["exit_code"],
+            "warning_count": lean_status["warning_count"],
+            "theorem_count": lean_status["theorem_count"],
+            "mutations_killed": lean_status["mutations_killed"],
+            "mutations_total": lean_status["mutations_total"],
+            "unique_axioms": lean_status["unique_axioms"],
+        },
+    }
+
+    matrix_text = clf.dumps_strict_json(matrix_doc)
+    lean_text = clf.dumps_strict_json(lean_status)
+
+    handoff_doc: dict[str, Any] = {
+        "schema": "wave25-E-link4-inverse-filter-matrix-handoff/1",
+        "owner": "@swift-voxel",
+        "model_family": "Gemini",
+        "gate_5_status": "OPEN",
+        "push_or_pr": "none",
+        "remote_spend_usd": 0,
+        "pinned_sha256": {
+            "design_gate.json": gate_sha,
+            "classifier.py": clf_sha,
+            "results/survival_matrix.json": hashlib.sha256(matrix_text.encode("utf-8")).hexdigest(),
+            "results/lean_status.json": hashlib.sha256(lean_text.encode("utf-8")).hexdigest(),
+        },
+        "headline": {
+            "corridors_reconciled": len(clf.CORRIDOR_IDS),
+            "link3_classes_evaluated": len(link3_matrix),
+            "link3_classes_unresolved_or_open": sum(
+                1 for row in link3_matrix if row["aggregate"]["aggregate_status"] == "UNRESOLVED_OR_OPEN"
+            ),
+            "link3_classes_gate5_open": sum(
+                1 for row in link3_matrix if row["aggregate"]["gate_5_open"] is True
+            ),
+            "gravity_fixtures_passed": gravity_replay["cases_passed"],
+            "gravity_fixtures_total": gravity_replay["cases_total"],
+            "gravity_precond_passed": gravity_replay["preconditions_passed"],
+            "gravity_precond_total": gravity_replay["preconditions_total"],
+            "stress_candidates": stress_10k["candidates"],
+            "stress_slots_evaluated": stress_10k["slots_evaluated"],
+            "stress_violations": stress_10k["violations"],
+            "f01_exact_beta_iso_rel_diff": f01_exact_rel_diff,
+            "lean_theorem_count": lean_status["theorem_count"],
+            "lean_mutations_killed": lean_status["mutations_killed"],
+            "lean_warning_count": lean_status["warning_count"],
+        },
+    }
+
+    return matrix_doc, lean_status, handoff_doc
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="Verify byte-identical regeneration against committed files")
+    args = parser.parse_args()
+
+    matrix_doc, lean_status, handoff_doc = build_all()
+    matrix_text = clf.dumps_strict_json(matrix_doc)
+    lean_text = clf.dumps_strict_json(lean_status)
+    handoff_text = clf.dumps_strict_json(handoff_doc)
+
+    if args.check:
+        diffs = []
+        for path, text in [
+            (OUT_MATRIX, matrix_text),
+            (OUT_LEAN, lean_text),
+            (OUT_HANDOFF, handoff_text),
+        ]:
+            if not path.exists() or path.read_text(encoding="utf-8") != text:
+                diffs.append(str(path.relative_to(TRACK_DIR)))
+        if diffs:
+            print(f"CHECK_FAILED diffs={diffs}")
+            raise SystemExit(1)
+        print("REPRODUCE_CHECK_BYTE_IDENTICAL")
+        return
+
+    OUT_MATRIX.parent.mkdir(parents=True, exist_ok=True)
+    OUT_MATRIX.write_text(matrix_text, encoding="utf-8")
+    OUT_LEAN.write_text(lean_text, encoding="utf-8")
+    OUT_HANDOFF.write_text(handoff_text, encoding="utf-8")
+    print(
+        f"E-Matrix generated: classes={handoff_doc['headline']['link3_classes_evaluated']} "
+        f"grav={handoff_doc['headline']['gravity_fixtures_passed']}/{handoff_doc['headline']['gravity_fixtures_total']} "
+        f"stress={handoff_doc['headline']['stress_slots_evaluated']} (viol={handoff_doc['headline']['stress_violations']}) "
+        f"lean={handoff_doc['headline']['lean_theorem_count']} ({handoff_doc['headline']['lean_mutations_killed']}/{lean_status['mutations_total']} mut)"
+    )
+
+
+if __name__ == "__main__":
+    main()
