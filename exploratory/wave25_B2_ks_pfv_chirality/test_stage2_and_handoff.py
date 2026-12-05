@@ -49,6 +49,12 @@ def _validate_handoff_consistency(handoff: dict[str, Any], s1: dict[str, Any], s
     assert handoff["stage2_open_row_count"] == s2["summary_counts"]["open_rows"]
     assert handoff["stage2_fail_row_count"] == s2["summary_counts"]["fail_rows"]
     assert handoff["cohort_complete"] is True
+    assert handoff["stage2_evaluation_scope"] == s2["stage2_evaluation_scope"]
+    assert handoff["stored_unique_pfv_witnesses_checked"] == s2["summary_counts"]["stored_unique_pfv_witnesses_checked"] == 80
+    assert (
+        handoff["stored_unique_pfv_witnesses_passing_SU7xSO3_margin"]
+        == s2["summary_counts"]["stored_unique_pfv_witnesses_passing_SU7xSO3_margin"]
+    )
     assert handoff["all_even_su7xso3_survivor_polytopes"] == s2["summary_counts"]["all_even_su7xso3_survivor_polytopes"] == 2
     assert handoff["link4_readiness_slots"] == {
         "axiverse_thermal_dNeff": "OPEN_no_reheating_or_light_mode_census",
@@ -182,9 +188,9 @@ def test_lean_status_clean_and_all_mutations_rejected() -> None:
     assert status["warnings"] == 0
     assert status["sorry_count"] == 0
     assert status["native_decide_count"] == 0
-    assert status["theorem_count"] == 13
+    assert status["theorem_count"] == 15
     assert status["axioms_within_allowed"] is True
-    assert status["mutations_tested"] >= 5
+    assert status["mutations_tested"] >= 6
     assert status["mutations_rejected"] == status["mutations_tested"]
 
 

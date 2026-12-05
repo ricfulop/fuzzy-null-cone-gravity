@@ -8,7 +8,13 @@ from itertools import product
 from pathlib import Path
 
 from pfv_engine import run_published_controls, search_pfv_bounded, verify_pfv_exact
-from toric_mirror import ReflexivePair, build_mirror_period_geometry, verify_lcs_monodromies
+from toric_mirror import (
+    ReflexivePair,
+    build_mirror_period_geometry,
+    certified_smooth_mirror_frst,
+    verify_frst_exact_rational,
+    verify_lcs_monodromies,
+)
 from verdict import pfv_row_grade, stage1_verdict
 
 ROOT = Path(__file__).resolve().parent
@@ -170,6 +176,20 @@ def test_fast_quadratic_solver_matches_bruteforce_exactly() -> None:
     assert len(brute_set) >= 1
     assert fast["certified_pfv_count"] == len(brute_set)
     assert fast_set == brute_set
+
+
+def test_all_9_polytope_frsts_pass_exact_rational_certification_without_qhull() -> None:
+    """Audit closure (@swift-pulsar): verify all 9 mirror FRSTs in pure exact Q arithmetic."""
+    res = json.loads((ROOT / "stage1_pfv_results.json").read_text(encoding="utf-8"))
+    for poly in res["polytopes"]:
+        pair = ReflexivePair([tuple(v) for v in poly["vertices_M"]])
+        frst = certified_smooth_mirror_frst(pair)
+        assert frst is not None
+        heights_q = {int(k): Fraction(v) for k, v in frst["heights"].items()}
+        cert = verify_frst_exact_rational(pair, frst["cones"], heights_q)
+        assert cert["certified"] is True, f"{poly['id']} failed exact FRST cert: {cert}"
+        assert cert["exact_volume"] == poly["mirror_geometry"]["frst_total_volume"]
+        assert cert["num_cones"] == poly["mirror_geometry"]["frst_num_cones"]
 
 
 def test_top_polytope_geometry_replays_from_vertices() -> None:

@@ -1,13 +1,13 @@
 {
   "lean_version": "4.36.0",
   "file": "B2Certify.lean",
-  "sha256": "7d4c41f901931b77fcd8f1888587817d877191f0153c3491499d61a1e188acf8",
+  "sha256": "2b5e9e2c4aa26e3911974b5206e4e27565d6737d1570ff28609a01b8eedcf229",
   "pure_init_only": true,
   "returncode": 0,
   "warnings": 0,
   "sorry_count": 0,
   "native_decide_count": 0,
-  "theorem_count": 13,
+  "theorem_count": 15,
   "theorems": [
     "Wave25B2.dP0_exch_trinification_and_LR",
     "Wave25B2.dP0_mukai_cyclic_three",
@@ -17,7 +17,9 @@
     "Wave25B2.dP0_regular_d3_sum",
     "Wave25B2.dP1_fi_full_rank_and_anomaly",
     "Wave25B2.dP1_involution_reverses_all_arrows",
+    "Wave25B2.ks_h60_4_all_even_champion_certificate",
     "Wave25B2.ks_h60_4_pfv_and_quiver_certificate",
+    "Wave25B2.ks_h61_4_all_even_champion_certificate",
     "Wave25B2.ks_h61_4_pfv_and_quiver_certificate",
     "Wave25B2.mukai_fi_admissible_iff_le_one",
     "Wave25B2.mukai_fi_dP2_obstructed",
@@ -29,8 +31,8 @@
     "propext"
   ],
   "axioms_within_allowed": true,
-  "mutations_tested": 5,
-  "mutations_rejected": 5,
+  "mutations_tested": 6,
+  "mutations_rejected": 6,
   "mutation_details": [
     {
       "mutation_id": "mut1_mukai_fi_allow_dP2",
@@ -54,6 +56,11 @@
     },
     {
       "mutation_id": "mut5_ks_h60_4_wrong_Q",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "mut6_ks_h60_4_all_even_wrong_margin",
       "returncode": 1,
       "rejected": true
     }

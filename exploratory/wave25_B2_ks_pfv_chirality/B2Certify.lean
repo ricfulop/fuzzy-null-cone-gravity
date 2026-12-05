@@ -157,6 +157,47 @@ theorem ks_h61_4_pfv_and_quiver_certificate :
     (4 * 4 + 11 ≤ 2 * 67) := by
   decide
 
+-- 7. All-even (M, K_pub) in (2Z)^4 x (2Z)^4 safe-sublattice champion certificates
+--    (a) ks_h60_4_a4c5f7b3b568: M=[2,-2,2,-2], K_pub=[-2,2,-6,2], 4*p=[1,1,1,3], Q=12, L=33, net=+73/4
+
+theorem ks_h60_4_all_even_champion_certificate :
+    let m0 : Int := 2;  let m1 : Int := -2; let m2 : Int := 2;  let m3 : Int := -2
+    let k0 : Int := -2; let k1 : Int := 2;  let k2 : Int := -6; let k3 : Int := 2
+    let p0 : Int := 1;  let p1 : Int := 1;  let p2 : Int := 1;  let p3 : Int := 3
+    -- All-even parity check
+    (m0 % 2 = 0) ∧ (m1 % 2 = 0) ∧ (m2 % 2 = 0) ∧ (m3 % 2 = 0) ∧
+    (k0 % 2 = 0) ∧ (k1 % 2 = 0) ∧ (k2 % 2 = 0) ∧ (k3 % 2 = 0) ∧
+    -- N * (4p) = 4 * K_pub
+    (0*p0 + 0*p1 + (-8)*p2 + 0*p3 = 4*k0) ∧
+    (0*p0 + (-8)*p1 + (-8)*p2 + 8*p3 = 4*k1) ∧
+    ((-8)*p0 + (-8)*p1 + (-8)*p2 + 0*p3 = 4*k2) ∧
+    (0*p0 + 8*p1 + 0*p2 + 0*p3 = 4*k3) ∧
+    -- K_pub . (4p) = 0, 2*Q = 24 => Q = 12, net margin after 11/4 is 73/4 >= 0
+    (k0*p0 + k1*p1 + k2*p2 + k3*p3 = 0) ∧
+    (-(m0*k0 + m1*k1 + m2*k2 + m3*k3) = 24) ∧
+    (4 * 33 - (4 * 12 + 11) = 73) := by
+  decide
+
+--    (b) ks_h61_4_2f7f7313ad51: M=[2,-2,0,0], K_pub=[-2,6,2,-4], 4*p=[2,1,3,2], Q=8, L=67/2, net=+91/4
+
+theorem ks_h61_4_all_even_champion_certificate :
+    let m0 : Int := 2;  let m1 : Int := -2; let m2 : Int := 0; let m3 : Int := 0
+    let k0 : Int := -2; let k1 : Int := 6;  let k2 : Int := 2; let k3 : Int := -4
+    let p0 : Int := 2;  let p1 : Int := 1;  let p2 : Int := 3; let p3 : Int := 2
+    -- All-even parity check
+    (m0 % 2 = 0) ∧ (m1 % 2 = 0) ∧ (m2 % 2 = 0) ∧ (m3 % 2 = 0) ∧
+    (k0 % 2 = 0) ∧ (k1 % 2 = 0) ∧ (k2 % 2 = 0) ∧ (k3 % 2 = 0) ∧
+    -- N * (4p) = 4 * K_pub
+    ((-2)*p0 + 4*p1 + 0*p2 + (-4)*p3 = 4*k0) ∧
+    (4*p0 + 10*p1 + 6*p2 + (-6)*p3 = 4*k1) ∧
+    (0*p0 + 6*p1 + 2*p2 + (-2)*p3 = 4*k2) ∧
+    ((-4)*p0 + (-6)*p1 + (-2)*p2 + 2*p3 = 4*k3) ∧
+    -- K_pub . (4p) = 0, 2*Q = 16 => Q = 8, net margin after 11/4 is 91/4 >= 0
+    (k0*p0 + k1*p1 + k2*p2 + k3*p3 = 0) ∧
+    (-(m0*k0 + m1*k1 + m2*k2 + m3*k3) = 16) ∧
+    (2 * 67 - (4 * 8 + 11) = 91) := by
+  decide
+
 #print axioms mukai_fi_admissible_iff_le_one
 #print axioms mukai_fi_dP2_obstructed
 #print axioms mukai_fi_dP3_obstructed
@@ -170,5 +211,7 @@ theorem ks_h61_4_pfv_and_quiver_certificate :
 #print axioms dP1_fi_full_rank_and_anomaly
 #print axioms ks_h60_4_pfv_and_quiver_certificate
 #print axioms ks_h61_4_pfv_and_quiver_certificate
+#print axioms ks_h60_4_all_even_champion_certificate
+#print axioms ks_h61_4_all_even_champion_certificate
 
 end Wave25B2

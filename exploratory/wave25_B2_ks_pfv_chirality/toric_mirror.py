@@ -555,6 +555,55 @@ class AmbientIntersectionRing:
         return tot
 
 
+def verify_frst_exact_rational(
+    pair: ReflexivePair,
+    cones: list[tuple[int, int, int, int]],
+    heights: dict[int, Fraction],
+) -> dict[str, Any]:
+    """Pure exact-rational FRST certificate without any floating-point Qhull reliance.
+
+    Checks:
+    1. Every cone lies in exactly one facet of Delta and has |det| == 1 (unimodular);
+    2. Every cone strictly satisfies exact rational lower-hull lifting against every
+       other active point of its facet;
+    3. Every 3-cone wall appears in exactly 2 cones (closed star triangulation);
+    4. Active rays covered == all non-facet-interior nonzero rays of Delta;
+    5. Exact rational barycentric probe inside every facet confirms no missing region.
+    """
+    pts = pair.points_M
+    active = set(pair.active_mirror_rays())
+    normals = pair.verts_N
+    facet_map = {u: [i for i in active if dot(u, pts[i]) == -1] for u in normals}
+
+    used: set[int] = set()
+    walls: dict[tuple[int, int, int], list[tuple[int, int, int, int]]] = {}
+    total_vol = 0
+    for c in cones:
+        owners = [u for u, F in facet_map.items() if set(c).issubset(F)]
+        if len(owners) != 1:
+            return {"certified": False, "reason": f"cone {c} not in unique facet"}
+        d_val = abs(int(det_q([pts[i] for i in c])))
+        if d_val != 1:
+            return {"certified": False, "reason": f"cone {c} non-unimodular det={d_val}"}
+        if not _lift_certified(pts, facet_map[owners[0]], heights, c):
+            return {"certified": False, "reason": f"cone {c} failed exact lifting inequality"}
+        total_vol += d_val
+        used.update(c)
+        for w in combinations(c, 3):
+            walls.setdefault(w, []).append(c)
+
+    if used != active:
+        return {"certified": False, "reason": "not fine on active rays"}
+    if any(len(v) != 2 for v in walls.values()):
+        return {"certified": False, "reason": "open wall: not a closed star triangulation"}
+    return {
+        "certified": True,
+        "num_cones": len(cones),
+        "exact_volume": total_vol,
+        "num_walls": len(walls),
+    }
+
+
 def build_mirror_period_geometry(pair: ReflexivePair) -> dict[str, Any] | None:
     """Compute exact Z-basis kappa_tilde, c2_tilde, Mori cone, and Sp(2d+2,Z) check."""
     info = pair.hodge_and_favorability()

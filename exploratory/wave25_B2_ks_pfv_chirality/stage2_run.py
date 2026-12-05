@@ -94,9 +94,28 @@ def run_stage2() -> dict[str, Any]:
                 "passes_SU7xSO3_all_even": False,
             }
 
+    # Evaluate ALL unique stored ranked PFV witnesses (80 unique rows across the 6 polytopes)
+    # against SU(7)xSO(3) (11/4 quotient) so stored-witness coverage is explicit alongside the 6x10=60 representative table
+    stored_unique_checked = 0
+    stored_unique_su7xso3_pass = 0
+    for poly in s1["polytopes"]:
+        if poly["certified_pfv_count"] <= 0:
+            continue
+        l_bud = Fraction(poly["L_budget"])
+        seen_mk: set[tuple[tuple[int, ...], tuple[int, ...]]] = set()
+        for row in poly["top_pfv_by_lowest_Q"] + poly["top_pfv_by_cone_margin"]:
+            key = (tuple(row["M"]), tuple(row["K_pub"]))
+            if key in seen_mk:
+                continue
+            seen_mk.add(key)
+            stored_unique_checked += 1
+            if l_bud - Fraction(row["Q_PFV"]) - Fraction(11, 4) >= 0:
+                stored_unique_su7xso3_pass += 1
+
     out = {
         "stage1_results_sha256": s1_sha,
         "cohort_complete": True,
+        "stage2_evaluation_scope": "representative_lowest_Q_witness_per_polytope_6x10=60_rows_plus_80_stored_witness_SU7xSO3_margin_check",
         "mukai_fi_sign_flip_table_dP0_to_dP8": mukai_fi_table,
         "dp0_mukai_verification": {
             "adjacency": dp0_sys["adjacency"],
@@ -113,10 +132,14 @@ def run_stage2() -> dict[str, Any]:
         "quiver_catalog": quiver_catalog,
         "all_even_sublattice_sensitivity": all_even_sensitivity,
         "summary_counts": {
+            "representative_polytopes_evaluated": sum(1 for p in s1["polytopes"] if p["certified_pfv_count"] > 0),
+            "quiver_models_per_polytope": len(quiver_catalog),
             "total_evaluated_rows": len(quiver_rows),
             "pass_rows": len(pass_rows),
             "open_rows": len(open_rows),
             "fail_rows": len(fail_rows),
+            "stored_unique_pfv_witnesses_checked": stored_unique_checked,
+            "stored_unique_pfv_witnesses_passing_SU7xSO3_margin": stored_unique_su7xso3_pass,
             "all_even_su7xso3_survivor_polytopes": sum(
                 1 for v in all_even_sensitivity.values() if v["passes_SU7xSO3_all_even"]
             ),
@@ -124,14 +147,14 @@ def run_stage2() -> dict[str, Any]:
         "passing_candidates": pass_rows,
         "verdicts": verdicts,
         "honest_scope_disclaimer": (
-            "Stage 2 PASS rows certify exact local fractional-brane anomaly cancellation, "
-            "Mukai-FI rank saturation, ADS runaway absence, and Q_PFV + deltaQ_local <= L "
-            "under the COVERING_BENCHMARK_CONDITIONAL Lefschetz budget L = (2+h11+h21)/2. "
-            "They are local GUT candidates (SU(7)xSO(3) requiring Higgsing to SM), NOT "
-            "compact C1/C2/C3/C4 vacua. Explicit X-side orientifold involution sigma (H^3_- "
-            "quantization, N_O3, sum chi(O7), neutral condenser rank), GV small-W0/g_s "
-            "stabilization, global Freed-Witten/K-theory completion, and positive Hessian "
-            "remain OPEN."
+            "Stage 2 evaluates 6 representative lowest-Q PFV witnesses x 10 local quiver models = 60 rows "
+            "(plus an explicit margin check on all 80 unique stored Stage-1 witnesses, not all 409 aggregate PFVs). "
+            "PASS rows certify exact local fractional-brane anomaly cancellation, Mukai-FI rank saturation, "
+            "ADS runaway absence, and Q_PFV + deltaQ_local <= L under the COVERING_BENCHMARK_CONDITIONAL "
+            "Lefschetz budget L = (2+h11+h21)/2. They are local GUT candidates (SU(7)xSO(3) requiring Higgsing "
+            "to SM), NOT compact C1/C2/C3/C4 vacua. Explicit X-side orientifold involution sigma (H^3_- "
+            "quantization, N_O3, sum chi(O7), neutral condenser rank), GV small-W0/g_s stabilization, "
+            "global Freed-Witten/K-theory completion, and positive Hessian remain OPEN."
         ),
         "elapsed_sec": round(time.perf_counter() - t0, 4),
         "evaluated_rows": quiver_rows,
@@ -146,6 +169,7 @@ def run_stage2() -> dict[str, Any]:
         "stage1_results_sha256": s1_sha,
         "stage2_results_sha256": sha256((ROOT / "stage2_chiral_results.json").read_bytes()).hexdigest(),
         "cohort_complete": True,
+        "stage2_evaluation_scope": out["stage2_evaluation_scope"],
         "controls_grade": verdicts["controls_grade"],
         "stage1_verdict": verdicts["stage1_verdict"],
         "stage2_verdict": verdicts["stage2_verdict"],
@@ -154,6 +178,8 @@ def run_stage2() -> dict[str, Any]:
         "polytopes_scanned_count": s1["polytopes_scanned_count"],
         "polytopes_with_pfv_count": s1["polytopes_with_pfv_count"],
         "total_certified_pfv_count": s1["total_certified_pfv_count"],
+        "stored_unique_pfv_witnesses_checked": stored_unique_checked,
+        "stored_unique_pfv_witnesses_passing_SU7xSO3_margin": stored_unique_su7xso3_pass,
         "stage2_pass_row_count": len(pass_rows),
         "stage2_open_row_count": len(open_rows),
         "stage2_fail_row_count": len(fail_rows),
