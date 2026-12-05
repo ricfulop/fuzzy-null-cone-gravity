@@ -51,6 +51,13 @@ def evidence():
     key = "d_over_half_angle_polynomial_in_cos_J_le_%d" % ker["J_max_checked"]
     offdiag_t0 = all(sp.sin(0) ** r["half_angle_powers_sin_cos"][0] == 0
                      for r in ker["classes"].values() if r["lambda_in_out"][0] != r["lambda_in_out"][1])
+    # @xenon #3122 G1-m1: "regular" is for fixed t < 0 on the cuts. A class whose |P_JW| is not sin^|l-l'| cos^|l+l'|
+    # times a power of s keeps a t-pole in d^J / P_JW at t -> 0 (flip_-1_+1: |P_JW| / sin^2 = s t^2, so the kernel is
+    # ~ 1/(s t^2)); "forward off-diagonal vanish" refers to the Wigner factors d^J, not to d^J / P_JW. The zero-transfer
+    # combination K_a = s + a uses elastic kernels only, so those must strip exactly (gated below).
+    t_pole = sorted(k for k, r in ker["classes"].items() if r["P_strips_exactly_half_angle_times_power_of_s"] is not True)
+    elastic_t0 = [r["P_strips_exactly_half_angle_times_power_of_s"] is True
+                  for r in ker["classes"].values() if r["lambda_in_out"][0] == r["lambda_in_out"][1]]
     return {
         "low_side_exact": bool(sp.simplify(L0 - 4 * beta ** 2) == 0 and sp.simplify(L1 - 1 / t) == 0
                                and all(cut["toy_cut_formula_checks"].values())),
@@ -63,12 +70,16 @@ def evidence():
         "zero_transfer_beta_part_nonzero": beta_part_t0 != 0,
         "cut_weights_positive_inside_window": bool(window_ok),
         "forward_offdiagonal_kernels_vanish": offdiag_t0,
+        "kernels_regular_scope": "fixed t < 0 on the cuts s >= M^2 > |t|; forward vanishing refers to the Wigner factors",
+        "kernel_t_pole_classes_at_t0": t_pole,
+        "elastic_kernels_strip_exactly": bool(elastic_t0) and all(elastic_t0),
     }
 
 
 def grade_from(ev):
     need = ("low_side_exact", "kernels_regular_all_classes", "prefactors_verified", "psd_by_construction_control",
-            "zero_transfer_beta_part_nonzero", "cut_weights_positive_inside_window", "forward_offdiagonal_kernels_vanish")
+            "zero_transfer_beta_part_nonzero", "cut_weights_positive_inside_window", "forward_offdiagonal_kernels_vanish",
+            "elastic_kernels_strip_exactly")  # D72 tightening (@xenon #3122 G1-m1)
     return "PASS" if all(ev.get(k) is True for k in need) else "FAIL"
 
 

@@ -15,12 +15,15 @@ def test_serialized_equals_live_and_pass():
     ev = G.evidence()
     assert stored["evidence"] == ev and stored["G1_grade"] == G.grade_from(ev) == "PASS"
     assert ev["zero_transfer_beta_part_at_t0"] == "4*a*beta**2"
+    # @xenon #3122 G1-m1: only the off-diagonal flip_-1_+1 kernel keeps a t-pole at t -> 0; elastic kernels strip exactly
+    assert ev["kernel_t_pole_classes_at_t0"] == ["flip_-1_+1"] and ev["elastic_kernels_strip_exactly"] is True
 
 
 def test_every_key_tamper_fails():
     ev = G.evidence()
     for k in ("low_side_exact", "kernels_regular_all_classes", "prefactors_verified", "psd_by_construction_control",
-              "zero_transfer_beta_part_nonzero", "cut_weights_positive_inside_window", "forward_offdiagonal_kernels_vanish"):
+              "zero_transfer_beta_part_nonzero", "cut_weights_positive_inside_window", "forward_offdiagonal_kernels_vanish",
+              "elastic_kernels_strip_exactly"):
         for bad in (False, "true", 1, None):
             e = copy.deepcopy(ev)
             e[k] = bad

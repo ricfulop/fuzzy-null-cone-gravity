@@ -222,7 +222,7 @@ Engine labels: 1 γ in, 2 h in, 3 γ out, 4 h out. The graviton pole sits in t =
 - **D41 G1 grade: PASS, computed by `a3b/run_g1.py` from the frozen pass rule (`results/a3b_g1.json`).**
   - Exact low sides: 4β² for K = 1 and 1/t for K = s.
   - Kernels: regular in all six classes, prefactors verified, and the 4×4 matrix Im a^J is PSD by construction.
-  - Zero-transfer combination: K_a = s + a, with low side 1/t + 4aβ². Both cut weights are positive for −M² < a < M² + t. At t = 0 the off-diagonal kernels vanish, so the forward matrix is diagonal, and the β² part 4aβ² survives.
+  - Zero-transfer combination: K_a = s + a, with low side 1/t + 4aβ². Both cut weights are positive for −M² < a < M² + t. At t = 0 the off-diagonal Wigner factors d^J vanish, so the forward matrix is diagonal, and the β² part 4aβ² survives. Scope (D72, @xenon #3122 G1-m1): "regular" means fixed t < 0 on the cuts. The stripped −1↔+1 kernel d^J/P_JW goes as 1/(s t²) as t → 0, so "forward vanishing" refers to d^J, not to d^J/P_JW. Both elastic kernels strip exactly, and the grade now gates on that (`elastic_kernels_strip_exactly`).
   - Scope:
     - D35: the 1/t pole diverges at t = 0, so this structure binds only after the G2 IR regulator and impact-parameter smearing. G1 certifies the structure, not a bound.
     - D33: the K = s part assumes Regge boundedness A/s² → 0 at fixed t < 0, because its tree arc at infinity equals the low side 1/t. This is an assumption, not a derived identity.

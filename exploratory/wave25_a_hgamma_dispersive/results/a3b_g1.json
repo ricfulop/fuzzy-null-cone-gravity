@@ -2,8 +2,13 @@
   "G1_grade": "PASS",
   "evidence": {
     "cut_weights_positive_inside_window": true,
+    "elastic_kernels_strip_exactly": true,
     "forward_offdiagonal_kernels_vanish": true,
+    "kernel_t_pole_classes_at_t0": [
+      "flip_-1_+1"
+    ],
     "kernels_regular_all_classes": true,
+    "kernels_regular_scope": "fixed t < 0 on the cuts s >= M^2 > |t|; forward vanishing refers to the Wigner factors",
     "low_side_exact": true,
     "prefactors_verified": true,
     "psd_by_construction_control": true,
