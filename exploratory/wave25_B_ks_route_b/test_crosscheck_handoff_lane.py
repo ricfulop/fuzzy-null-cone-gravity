@@ -17,13 +17,13 @@ import pytest
 import census_stage0 as cs
 import crosscheck_external as xc
 import handoff as hf
+import strict_json as sj
 
 HERE = Path(cs.HERE)
 
 
 def _load(path) -> dict:
-    with open(path, "r", encoding="utf-8") as handle:
-        return json.load(handle)
+    return sj.load(path)
 
 
 def _committed_table() -> np.ndarray:

@@ -350,6 +350,34 @@ def test_b1b_inputs_match_their_pins():
     assert inputs["b1b_sl4z_bridge"]["pin_matches"] is True
 
 
+def test_prism_seed_index_and_fans_are_recorded_as_reported_and_not_pinned():
+    seed = _committed()["b1b"]["seed_index_as_reported"]
+    assert seed["pinned"] is False
+    assert (seed["one_based_index"], seed["rows_in_list"], seed["zero_based_index"]) == (39, 39, 38)
+    assert seed["zero_based_index"] < seed["census_rows_at_pair"] == seed["rows_in_list"]
+    assert (seed["name_as_reported"], seed["zero_based_name"]) == ("KS_58_4_39", "KS_58_4_38")
+    assert seed["fans_match_pinned_handoff"] is True
+    assert seed["lM_dual_points_match_pinned"] is True
+    assert seed["verts_M_match_pinned"] is True
+
+
+def test_prism_seed_fans_are_the_pinned_handoff_fans_at_the_stated_rays():
+    handoff = rb._strict_load(rc.B1B_HANDOFF)
+    seed = next(c for c in handoff["candidates"] if c["polytope_id"] == rc.B1B_SEED)
+    assert (seed["target_ray"], seed["primal_fan_sha256"]) == (
+        4, "17007c5288af7e61cb614c2c79d3f7ec94f1be5c9c069e311c01235fd3081930")
+    f0 = seed["f0_o7_disjoint_mark"]
+    assert (f0["target_ray"], f0["primal_fan_sha256"]) == (
+        6, "5356200e6ab95215a7131d9bf5f6d29e223459752f554016e510e092239a81a5")
+
+
+def test_mutation_a_changed_seed_fan_is_reported_as_a_mismatch():
+    handoff = rb._strict_load(rc.B1B_HANDOFF)
+    seed = copy.deepcopy(next(c for c in handoff["candidates"] if c["polytope_id"] == rc.B1B_SEED))
+    seed["primal_fan_sha256"] = "0" * 64
+    assert rc._seed_index_block(39, seed)["fans_match_pinned_handoff"] is False
+
+
 def test_b1b_handoff_counts_verdict_and_candidates():
     block = rc.build()["b1b"]
     assert block["schema_version"] == "wave25-b1b-to-b2-handoff-v1"

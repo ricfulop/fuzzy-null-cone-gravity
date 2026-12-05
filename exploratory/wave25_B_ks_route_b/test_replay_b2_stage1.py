@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 import replay_b2_stage1 as rb
+import strict_json as sj
 
 HERE = Path(rb.HERE)
 INPUT = Path(rb.INPUT)
@@ -21,8 +22,7 @@ EXPECTED_NOT_REPLAYED = 22
 
 
 def _load(path: Path) -> dict:
-    with open(path, "r", encoding="utf-8") as handle:
-        return json.load(handle)
+    return sj.load(path)
 
 
 def _write(path: Path, data: dict) -> Path:
@@ -112,11 +112,7 @@ def test_committed_replay_output_matches_a_fresh_replay():
 
 
 def test_committed_replay_output_is_strict_json():
-    def refuse(constant):
-        raise ValueError("non-RFC-8259 constant %s" % constant)
-
-    with open(HERE / "b2_stage1_replay.json", "r", encoding="utf-8") as handle:
-        json.load(handle, parse_constant=refuse)
+    sj.load(HERE / "b2_stage1_replay.json")
 
 
 def test_fraction_parser_rejects_booleans_and_floats():

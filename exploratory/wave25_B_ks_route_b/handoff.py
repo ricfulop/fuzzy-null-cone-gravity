@@ -20,6 +20,7 @@ if HERE not in sys.path:
 import census_stage0 as cs  # noqa: E402
 import crosscheck_external as xc  # noqa: E402
 import replay_b2_stage1 as rb  # noqa: E402
+import strict_json as sj  # noqa: E402
 
 HANDOFF = os.path.join(HERE, "wave25_B_handoff.json")
 PINNED_FILES = [
@@ -53,11 +54,7 @@ def sha256_file(path: str) -> str:
 
 
 def _strict(path: str):
-    def refuse(constant):
-        raise ValueError("non-RFC-8259 constant %s in %s" % (constant, path))
-
-    with open(path, "r", encoding="utf-8") as handle:
-        return json.load(handle, parse_constant=refuse)
+    return sj.load(path)
 
 
 def headline(census: dict, crosscheck: dict, replay: dict, lean: dict) -> dict:

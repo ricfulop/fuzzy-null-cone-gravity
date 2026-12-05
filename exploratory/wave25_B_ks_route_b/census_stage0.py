@@ -17,6 +17,7 @@ import argparse
 import io
 import json
 import os
+import sys
 import time
 import urllib.request
 
@@ -27,6 +28,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 INPUTS = os.path.join(HERE, "inputs")
 TREE_PATH = os.path.join(INPUTS, "hf_tree_polytopes4d.json")
 BASE_URL = "https://huggingface.co/datasets/calabi-yau-data/polytopes-4d/resolve/main/"
+
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import strict_json as sj  # noqa: E402
 
 KS_TOTAL_ROWS = 473800776
 SIDE = 1024  # the catalogue has h11, h12 <= 491; SIDE guards against silent overflow
@@ -92,8 +98,7 @@ class RangeReader(io.RawIOBase):
 
 
 def load_tree(path: str = TREE_PATH) -> list[dict]:
-    with open(path, "r", encoding="utf-8") as handle:
-        tree = json.load(handle)
+    tree = sj.load(path)
     entries = []
     for item in tree:
         if item.get("type") != "file" or not item["path"].endswith(".parquet"):

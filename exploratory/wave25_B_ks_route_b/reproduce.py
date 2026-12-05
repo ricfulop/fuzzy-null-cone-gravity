@@ -18,7 +18,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import sys
 
@@ -31,14 +30,11 @@ import crosscheck_external as xc  # noqa: E402
 import handoff as hf  # noqa: E402
 import reconcile_scans as rc  # noqa: E402
 import replay_b2_stage1 as rb  # noqa: E402
+import strict_json as sj  # noqa: E402
 
 
 def _strict(path: str):
-    def refuse(constant):
-        raise ValueError("non-RFC-8259 constant %s in %s" % (constant, path))
-
-    with open(path, "r", encoding="utf-8") as handle:
-        return json.load(handle, parse_constant=refuse)
+    return sj.load(path)
 
 
 def check_gate() -> dict:

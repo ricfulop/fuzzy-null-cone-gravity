@@ -31,6 +31,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import census_stage0 as cs  # noqa: E402
+import strict_json as sj  # noqa: E402
 
 INPUTS = os.path.join(HERE, "inputs")
 ALLTORIC = os.path.join(INPUTS, "alltoric.spec.gz")
@@ -74,11 +75,7 @@ def sha256_file(path: str) -> str:
 
 
 def _strict_load(path: str):
-    def refuse(constant):
-        raise ValueError("non-RFC-8259 constant %s in %s" % (constant, path))
-
-    with open(path, "r", encoding="utf-8") as handle:
-        return json.load(handle, parse_constant=refuse)
+    return sj.load(path)
 
 
 def read_alltoric(path: str):

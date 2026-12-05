@@ -8,7 +8,6 @@ synthetic Parquet files, and the handoff is checked for tampering.
 from __future__ import annotations
 
 import copy
-import json
 import os
 import re
 from pathlib import Path
@@ -19,17 +18,14 @@ import pyarrow.parquet as pq
 import pytest
 
 import census_stage0 as cs
+import strict_json as sj
 
 HERE = Path(cs.HERE)
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
 
 def _strict_load(path: Path):
-    def refuse(constant):
-        raise ValueError("non-RFC-8259 constant %s" % constant)
-
-    with open(path, "r", encoding="utf-8") as handle:
-        return json.load(handle, parse_constant=refuse)
+    return sj.load(path)
 
 
 def _write_parquet(path: Path, pairs, with_h12: bool = True) -> None:

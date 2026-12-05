@@ -46,6 +46,11 @@ import sys
 from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import strict_json as sj  # noqa: E402
+
 INPUT = os.path.join(HERE, "inputs", "pulsar_e0375d0_stage1_pfv_results.json")
 HANDOFF = os.path.join(HERE, "inputs", "pulsar_79f0d31_b2_handoff.json")
 OUTPUT = os.path.join(HERE, "b2_stage1_replay.json")
@@ -111,11 +116,7 @@ def sha256_file(path: str) -> str:
 
 
 def _strict_load(path: str):
-    def refuse(constant):
-        raise ValueError("non-RFC-8259 constant %s" % constant)
-
-    with open(path, "r", encoding="utf-8") as handle:
-        return json.load(handle, parse_constant=refuse)
+    return sj.load(path)
 
 
 class Report:

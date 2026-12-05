@@ -58,6 +58,22 @@ B1B_CASE1_SHA256 = "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2a
 B1B_CHAMPIONS = ("B1B_SEED_58_4", "KS_74_4_04", "KS_74_4_05", "KS_74_4_28", "KS_74_4_29")  # prism's five torsion-free candidates (board #1121)
 B1B_PAIR_CAP = 40  # prism's B1b report, open limit 3: the first 40 TU Wien entries per pair
 B1B_WINDOW = [(h11, 4) for h11 in range(58, 81)] + [(h11, 3) for h11 in range(59, 81)]  # (h11, h21)
+B1B_SEED = "B1B_SEED_58_4"  # prism's (58, 4) seed (board #1121)
+# Prism's reported index and fans for the seed (board #1472, reply to #1424). Reported values, not pinned: the fans are
+# checked against the pinned B1b handoff, and the rest is recorded beside them (see _seed_index_block).
+SEED_REPORTED = {
+    "one_based_index": 39,
+    "rows_in_list": 39,
+    "name": "KS_58_4_39",
+    "lM_dual_points": 10,
+    "verts_M": 8,
+    "pts_N": 76,
+    "favorable": True,
+    "fans": {
+        "P2": {"ray": 4, "fan_sha256": "17007c5288af7e61cb614c2c79d3f7ec94f1be5c9c069e311c01235fd3081930"},
+        "F0": {"ray": 6, "fan_sha256": "5356200e6ab95215a7131d9bf5f6d29e223459752f554016e510e092239a81a5"},
+    },
+}
 PULSAR_B1101_ID = "ks_h74_4_83725afcb6a8"  # pulsar's #1101 torsion-free champion; absent from the B2 and B1b data, named only as the source in prism's bridge
 B1_PAIR_CAP = 15  # design_gate.json frozen_ks_slice.max_polytopes_per_pair (commit 100246a)
 B1_H21_CAP = 80  # design_gate.json frozen_ks_slice.max_polytopes_per_h21 (commit 100246a)
@@ -356,6 +372,44 @@ def _b1b_bridge(bridge: dict, handoff: dict) -> dict:
     }
 
 
+def _seed_index_block(census_rows: int, seed: dict) -> dict:
+    """Prism's reported index and fans for the (58, 4) seed (board #1472), recorded and not pinned.
+
+    Prism counts from 1: the seed is the 39th of the 39 rows of its (58, 4) list, which is index 38 from 0. The lane's
+    ks_index is 0-based, so 38 must sit below the census rows at the pair. Prism's name, KS_58_4_39, follows its own
+    count; under the 0-based names of the B1 table the seed would be KS_58_4_38. Which convention the B1b names follow
+    is open for prism to confirm. The fans are checked against the pinned handoff at the rays prism gives.
+    """
+    h11, h21 = rb._int(seed["h11"]), rb._int(seed["h21"])
+    zero_based = SEED_REPORTED["one_based_index"] - 1
+    f0 = seed["f0_o7_disjoint_mark"]
+    pinned_fans = {
+        "P2": {"ray": rb._int(seed["target_ray"]), "fan_sha256": seed["primal_fan_sha256"]},
+        "F0": {"ray": rb._int(f0["target_ray"]), "fan_sha256": f0["primal_fan_sha256"]},
+    }
+    return {
+        "source": "prism, board #1472 (reply to #1424)",
+        "pinned": False,
+        "one_based_index": SEED_REPORTED["one_based_index"],
+        "rows_in_list": SEED_REPORTED["rows_in_list"],
+        "zero_based_index": zero_based,
+        "name_as_reported": SEED_REPORTED["name"],
+        "zero_based_name": "KS_%d_%d_%02d" % (h11, h21, zero_based),
+        "census_rows_at_pair": census_rows,
+        "zero_based_index_below_census_rows": zero_based < census_rows,
+        "reported_fans": SEED_REPORTED["fans"],
+        "pinned_fans": pinned_fans,
+        "fans_match_pinned_handoff": SEED_REPORTED["fans"] == pinned_fans,
+        "reported_lM_dual_points": SEED_REPORTED["lM_dual_points"],
+        "lM_dual_points_match_pinned":
+            rb._int(seed["trilayer_info"]["lM_dual_points"]) == SEED_REPORTED["lM_dual_points"],
+        "reported_verts_M": SEED_REPORTED["verts_M"],
+        "verts_M_match_pinned": len(seed["dual_vertices_M"]) == SEED_REPORTED["verts_M"],
+        "reported_not_pinned": {"pts_N": SEED_REPORTED["pts_N"], "favorable": SEED_REPORTED["favorable"]},
+        "open": "prism to confirm whether its B1b names count from 0 (KS_58_4_38) or from 1 (KS_58_4_39)",
+    }
+
+
 def _b1b_block(census: dict, b1_rows: list, handoff: dict, summary: dict, bridge: dict) -> dict:
     """Prism's B1b handoff against the census, the pinned B1 table, the B1b window and the SL(4,Z) bridge (board #1121).
 
@@ -416,6 +470,7 @@ def _b1b_block(census: dict, b1_rows: list, handoff: dict, summary: dict, bridge
         })
     entries.sort(key=lambda e: e["id"])
     count = rb._int(handoff["candidates_count"])
+    seed = next((c for c in handoff["candidates"] if c["polytope_id"] == B1B_SEED), None)
     b2_ids = sorted(e["b2_vertex_hash_id"] for e in entries)
     return {
         "schema_version": handoff["schema_version"],
@@ -434,9 +489,11 @@ def _b1b_block(census: dict, b1_rows: list, handoff: dict, summary: dict, bridge
         "none_in_b1_table_by_name": not any(e["in_b1_table_by_name"] for e in entries),
         "window": _b1b_window(census, b1_count, summary),
         "bridge": _b1b_bridge(bridge, handoff),
+        "seed_index_as_reported": None if seed is None else _seed_index_block(
+            census.get((rb._int(seed["h11"]), rb._int(seed["h21"])), 0), seed),
         "not_reproduced_here": ("the gate labels, certificates, torsion and Moritz-trilayer claims, and the PFV, "
                                 "chirality and Link 4 results that prism reports; the seed's KS index, which no "
-                                "pinned input carries"),
+                                "pinned input carries (prism's reported index is in seed_index_as_reported)"),
     }
 
 
