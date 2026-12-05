@@ -19,9 +19,14 @@ that contain each wall give 3 and 7 exceptional strata, and each stratum has the
 (1, -1, -1, -1), which is -1 on all five circuit rays. That unique monomial is the input to the standard toric statement
 that a generic anticanonical hypersurface misses those orbits. The statement is cited, not re-derived here.
 
+Exchange (boards #2029 and #2045; D31): the involution T of board #2029, transcribed as EXCHANGE, has T^2 = I and
+det T = -1, and maps the 16 target cones and the 15 mapped source cones (U T U^-1) onto themselves. It permutes the ten
+exceptional strata and fixes the unique monomial, as its dual action on the anticanonical lattice requires.
+
 Not replayed: voxel's chamber-level claims (board #1953: Mori chambers), photon's GV continuation across the wall
-(board #1975), and period and flux transport (boards #1991, #1996 and #2009). Those rest on B6b's toric and GLSM code,
-which this lane does not pin, so they stay peer-reported.
+(board #1975), period and flux transport (boards #1991, #1996 and #2009), and the flux-box and primal R11 and R13 claims
+of board #2029. Those rest on B6b's toric and GLSM code and on the primal fan, which this lane does not pin, so they
+stay peer-reported.
 """
 
 from __future__ import annotations
@@ -55,6 +60,8 @@ CIRCUIT_RAYS = ((-2, -1, 0, 0), (-1, -1, 2, -1), (0, 0, 0, 1), (0, 0, 1, 0), (0,
 WEIGHTS = (1, -2, -2, 4, -1)
 STRATUM_MONOMIAL = (1, -1, -1, -1)
 ANTICANONICAL_POINTS = 100  # the origin and the 99 non-origin boundary points of the primal side
+EXCHANGE = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-1, -1, 2, -1))  # board #2029, transcribed; checked here
+IDENTITY4 = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
 
 
 def _det(rows):
@@ -98,6 +105,10 @@ def _pseudomanifold(cones):
     vertices = {v for cone in cones for v in cone}
     chi = len(vertices) - len(edges) + len(triangles) - len(cones)
     return set(triangles.values()) == {2} and chi == 0 and len(vertices) == 8
+
+
+def _matmul(a, b):
+    return tuple(tuple(sum(a[i][k] * b[k][j] for k in range(len(b))) for j in range(len(b[0]))) for i in range(len(a)))
 
 
 def _solve(rows, rhs):
@@ -263,6 +274,20 @@ def replay_objects(export, bridge, handoff):
           bool(exceptional) and hits == len(exceptional), f"{hits}/{len(exceptional)}")
     check("(1, -1, -1, -1) is -1 on each of the five circuit rays",
           all(_dot(STRATUM_MONOMIAL, v) == -1 for v in CIRCUIT_RAYS))
+
+    T = _ints(EXCHANGE)
+    # With d = -1 in the last row, T^2 = I for any first three entries of that row, and det T = d. The cone check
+    # below is what pins those three entries to the exchange voxel reports.
+    check("the exchange T is an involution with det -1 (T^2 = I, det T = -1)",
+          _matmul(T, T) == IDENTITY4 and _det(T) == -1, _det(T))
+    moved_tgt = sum(1 for c in target if frozenset(_vecmat(r, T) for r in c) in target)
+    moved_src = sum(1 for c in mapped if frozenset(_vecmat(r, T) for r in c) in mapped)
+    check("the exchange maps the 16 target cones and the 15 mapped source cones (U T U^-1) onto themselves: 31 of 31",
+          (moved_tgt, moved_src) == (16, 15) and len(target) == 16 and len(mapped) == 15, (moved_tgt, moved_src))
+    permuted = all(frozenset(_vecmat(r, T) for r in s) in exceptional for s in exceptional)
+    dual_w0 = tuple(sum(T[i][j] * STRATUM_MONOMIAL[j] for j in range(4)) for i in range(4))
+    check("the exchange permutes the 10 exceptional strata and fixes the stratum monomial (dual action T w)",
+          permuted and len(exceptional) == 10 and dual_w0 == STRATUM_MONOMIAL, dual_w0)
     return results
 
 

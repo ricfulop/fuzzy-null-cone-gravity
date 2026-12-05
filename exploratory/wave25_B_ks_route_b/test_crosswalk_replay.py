@@ -39,12 +39,12 @@ def test_export_bytes_are_the_pinned_bytes():
 def test_replay_passes_every_check_on_the_pinned_inputs():
     results = cw.replay()
     assert _failed(results) == []
-    assert len(results) == 30
+    assert len(results) == 33
 
 
 def test_main_reports_pass_and_returns_zero(capsys):
     assert cw.main() == 0
-    assert "crosswalk replay: PASS | checks 30/30" in capsys.readouterr().out
+    assert "crosswalk replay: PASS | checks 33/33" in capsys.readouterr().out
 
 
 def test_mutation_dropping_a_target_cone_breaks_the_count_and_the_pseudomanifold():
@@ -185,3 +185,37 @@ def test_vertices_and_lattice_points_of_the_cube_are_its_corners_and_81_points()
     corners = {tuple(Fraction(s) for s in signs) for signs in itertools.product((-1, 1), repeat=4)}
     assert cw._vertices(cube) == corners
     assert len(cw._lattice_points(cube, [-1] * 4, [1] * 4)) == 81
+
+
+def test_identity_and_a_mutated_diagonal_entry_are_refused_as_exchanges(monkeypatch):
+    for candidate in (
+        ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)),
+        ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-1, -1, 2, 1)),
+    ):
+        monkeypatch.setattr(cw, "EXCHANGE", candidate)
+        failed = _failed(cw.replay_objects(*_objects()))
+        assert any("is an involution with det -1" in name for name in failed), candidate
+
+
+def test_another_involution_of_det_minus_one_is_refused_by_the_cone_check(monkeypatch):
+    # With d = -1 the involution condition holds for any a, b, c, so (-2, -1, 2, -1) passes the involution check.
+    # It moves the circuit ray (-1, -1, 2, -1), so only the cone check refuses it.
+    monkeypatch.setattr(cw, "EXCHANGE", ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-2, -1, 2, -1)))
+    failed = _failed(cw.replay_objects(*_objects()))
+    assert not any("is an involution" in name for name in failed)
+    assert any("maps the 16 target cones" in name for name in failed)
+
+
+def test_dropping_a_target_cone_breaks_the_exchange_invariance():
+    failed = _mutated(lambda export: export["target_mirror_fan"]["maximal_cones_by_ray_coordinates_M"].pop(0))
+    assert any("maps the 16 target cones" in name for name in failed)
+
+
+def test_the_three_exchange_checks_pass_on_the_pinned_inputs_by_name():
+    passed = {name: ok for name, ok, _ in cw.replay()}
+    for name in (
+        "the exchange T is an involution with det -1 (T^2 = I, det T = -1)",
+        "the exchange maps the 16 target cones and the 15 mapped source cones (U T U^-1) onto themselves: 31 of 31",
+        "the exchange permutes the 10 exceptional strata and fixes the stratum monomial (dual action T w)",
+    ):
+        assert passed[name] is True, name
