@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.join(HERE, "src"))
 
 import checks  # noqa: E402
 import eh_map  # noqa: E402
+import stress_check  # noqa: E402
 
 
 def build():
@@ -23,6 +24,10 @@ def build():
             "forward_limit_ratio_phased": checks.fermion_forward_sweep(),
         },
         "a1b_eh_control": eh_map.build(),
+        "a3a2_stress_tensor_check": {
+            "summary": stress_check.sweep()[0],
+            "forward_energy_densities_Tf00_Tg00": stress_check.forward_energy_densities(),
+        },
     }
 
 

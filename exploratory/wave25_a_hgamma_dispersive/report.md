@@ -30,8 +30,15 @@ New amplitudes (fermion f, all outgoing; s = s₁₂, t = s₁₃, u = s₁₄):
 | M(1f⁻,2g⁻,3f⁺,4g⁺) (neutral fermion, graviton exchange) | ⟨12⟩²[14][34] / t |
 
 - **VERIFIED_PASS: factorization.** 896 two-fermion assignments × 12 = 10,752 channel checks, max relative error 1.75×10⁻²⁷. 288 residues are nonzero and 48 amplitudes are nonzero (24 ffhh, 24 ffgg). The conventions are in D07.
-- **VERIFIED_PASS (modulus) / convention (phase): forward limit.** All 16 elastic helicity-preserving configurations (fh, hf, fg, gf) have |M·(−t)/s²| = 1. One in-state phase i^{2h_in} makes all 16 equal to +1 (D08). The spin-½ coupling is therefore universal. The attraction sign for fermions rests on that stated state-phase convention, not on an independent derivation.
+- **VERIFIED_PASS: forward limit (phase derived in A3a-2).** All 16 elastic helicity-preserving configurations (fh, hf, fg, gf) have |M·(−t)/s²| = 1. One in-state phase i^{2h_in} makes all 16 equal to +1 (D08). The spin-½ coupling is therefore universal. Unit A3a-2 derives that phase from Dirac and Maxwell stress tensors.
 - **Mutations.** Flipping the anti-MHV ffh sign breaks factorization. Flipping the Compton sign breaks the forward test.
+
+## Unit A3a-2: fermion attraction sign derived from Dirac and Maxwell stress tensors: VERIFIED_PASS
+
+- **Setup.** The neutral massless Dirac fermion plus photon amplitude via single graviton exchange is built from physical (uncrossed) wavefunctions: M = (κ/2)² T_f·T_γ/(−t). Here T_f = ½(J Q + Q J) with J = ½ūγu, and T_γ is the Maxwell tensor (T⁰⁰ = (E²+B²)/2 > 0).
+- **Result.** In all 4 helicity-preserving configurations, at 4 angles and 3 azimuths (48 points), the kit amplitude times i^{2h_in} equals this Feynman amplitude, with max |ratio − 1| = 1.4×10⁻⁴⁰. Both forward energy densities are +2E².
+- **Consequence.** D08 is now a derivation (D13), not only a forward-limit convention. Gravitational attraction of spin-½ matter follows from positive stress-energy, uniformly in angle.
+- **Mutation.** Flipping the Maxwell-tensor sign gives a ratio of −1 and negative T⁰⁰.
 
 ## Unit A1b-1: Euler–Heisenberg positive control in HMRV normalisation: VERIFIED_PASS (certified exact)
 
