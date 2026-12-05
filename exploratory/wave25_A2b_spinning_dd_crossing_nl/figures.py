@@ -208,15 +208,15 @@ def make_fig3_link1_channel_separated_map(results: dict[str, Any]) -> None:
     ax.axhline(2.4041, color="#111827", ls=":", lw=1.4, label="reverse_T6 target (2.404)")
     ax.axvline(2.5, color="#6b7280", ls="-.", lw=1.1)
     ax.text(1.0, 440.0, "4-Graviton MHV B4 g0\n(finite-grid SOCP)", ha="center", fontsize=8.4, fontweight="bold", color="#92400e")
-    ax.text(4.5, 440.0, "AdS-Glued DD-Strip B2 Channels\n(lambda- & ln(M/mu)-independent)", ha="center", fontsize=8.4, fontweight="bold", color="#1e3a8a")
+    ax.text(4.5, 440.0, "AdS-Glued DD-Strip B2 Channels\n(candidate moments; 4x4 continuum OPEN)", ha="center", fontsize=8.1, fontweight="bold", color="#1e3a8a")
 
     for bar, v in zip(bars, vals):
         ax.text(bar.get_x() + bar.get_width() / 2.0, v * 1.12, f"{v:.1f}", ha="center", va="bottom", fontsize=8.3, fontweight="bold")
 
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=8.2)
-    ax.set_ylabel("Certified bound magnitude (8pi G units)", fontsize=10, fontweight="bold")
-    ax.set_title("Wave 25 A2b: Channel-Separated Link 1 Bound Landscape (Zero Conflation)", fontsize=11.0, fontweight="bold")
+    ax.set_ylabel("Bound / candidate moment (8pi G units)", fontsize=10, fontweight="bold")
+    ax.set_title("Wave 25 A2b (PARTIAL): Channel-Separated Link 1 Landscape (Zero Conflation)", fontsize=10.6, fontweight="bold")
     ax.set_ylim(1.5, 950.0)
     ax.grid(True, axis="y", which="major", alpha=0.25)
     ax.legend(loc="center", bbox_to_anchor=(0.35, 0.59), fontsize=8.0, frameon=True, framealpha=0.95)

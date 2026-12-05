@@ -107,12 +107,12 @@ def test_headline_quantitative_invariants_and_zero_conflation() -> None:
     results = _load_strict_json(ROOT / "results.json")
     handoff = _load_strict_json(ROOT / "handoff.json")
 
-    assert handoff["overall_verdict"] == "A2B_STRONG_ADVANCE"
+    assert handoff["overall_verdict"] == "A2B_PARTIAL_ADVANCE"
     assert handoff["c5_sign_upgrade_ready"] is False
     assert handoff["remote_usd"] == 0.0
     assert handoff["task_grades"] == {
         "M1_LEAN_STRUCTURAL": "PASS",
-        "M2_SPINNING_DD_STRIP": "PASS",
+        "M2_SPINNING_DD_STRIP": "PARTIAL",
         "M3_CROSSING_NONLINEAR_MHV": "PARTIAL",
         "M4_CHANNEL_SYNTHESIS": "PASS",
     }
@@ -125,21 +125,29 @@ def test_headline_quantitative_invariants_and_zero_conflation() -> None:
     assert m1["mutations_killed"] == 4
     assert set(m1["axioms_used"]) <= {"propext", "Classical.choice", "Quot.sound"}
 
-    # M2 invariants: 50-digit boost identity + 3 certified spinning channels + zero B2/B4 conflation
+    # M2 invariants: 50-digit boost identity + outward-interval 1D Blaschke certs + honest open 4x4 continuum bridge
     m2 = results["M2_SPINNING_DD_STRIP"]
     assert m2["analytic_boost_identity_verification"]["mp50_max_abs_err"] < 1e-45
     assert m2["smooth_bump_obstruction"]["all_smooth_cases_violate_positivity"] is True
     for ch_key in ("gamma_gamma_F4", "h_gamma_WF2", "h_h_B2_R3"):
         ch = m2["certified_channels"][ch_key]
-        assert ch["certified_both_cuts_psd_and_leakage"] is True
+        assert ch["large_s_1d_blaschke_continuum_certified"] is True
+        assert ch["finite_s_4x4_grid_psd_and_leakage_checked"] is True
+        assert ch["continuum_finite_s_4x4_matrix_certified"] is False
         assert ch["eq_5_37_valid"] is True
         assert ch["g2_wall_layer_fraction"] < 1e-5
         assert ch["g3_wall_layer_fraction"] < 1e-5
         assert ch["min_eig_pp_both_cuts"] > 0.0
         assert ch["min_eig_pm_both_cuts"] > 0.0
-        assert ch["large_b_cusp_tail_certificate"]["certified_all_b_positive"] is True
+        cert1d = ch["large_b_cusp_tail_certificate"]
+        assert cert1d["rigorous_interval"] is True
+        assert cert1d["certified_all_real_b"] is True
+        assert cert1d["certified_compact_lower_bound"] > 0.004
+        assert cert1d["simpson_peano_err_upper"] < 1e-5
         assert ch["independent_2d_quad_rel_diff"] < 1e-10
-    # Zero B2/B4 operator conflation: h_h B_2 R^3 must NOT populate MHV B_4 R^4 g0 slot
+    # Zero continuum inflation and zero B2/B4 operator conflation
+    assert results["metrics"]["m2_gg_dd_strip_certified"] is False
+    assert results["metrics"]["m2_hg_dd_strip_certified"] is False
     assert results["metrics"]["m2_hh_dd_strip_certified"] is False
     assert results["metrics"]["m2_hh_dd_strip_abs_g0"] is None
 
@@ -160,7 +168,7 @@ def test_headline_quantitative_invariants_and_zero_conflation() -> None:
 
 
 def test_live_physics_mutations_m2_and_m3() -> None:
-    # M2 Mutation 1: changing Y0 measurably changes eff_log and bound
+    # M2 Mutation 1: changing Y0 measurably changes eff_log and candidate moment
     k_min_85 = 3.0 * math.pi / 85.0
     k_min_100 = 3.0 * math.pi / 100.0
     base_gg = evaluate_spinning_dd_strip_point(
@@ -173,6 +181,7 @@ def test_live_physics_mutations_m2_and_m3() -> None:
         s_grid=(1.0, 10.0),
         m_max=20,
         check_2d_quad=False,
+        certify_1d_interval=False,
     )
     shifted_gg = evaluate_spinning_dd_strip_point(
         Y0=100.0,
@@ -184,10 +193,11 @@ def test_live_physics_mutations_m2_and_m3() -> None:
         s_grid=(1.0, 10.0),
         m_max=20,
         check_2d_quad=False,
+        certify_1d_interval=False,
     )
     assert shifted_gg["abs_g2_over_8pi_GN"] > base_gg["abs_g2_over_8pi_GN"] + 20.0
 
-    # M2 Mutation 2: pushing h_gamma above spin-stability threshold flips PSD to negative
+    # M2 Mutation 2: pushing h_gamma above spin-stability threshold flips finite-grid PSD to negative
     k_min_95 = 3.0 * math.pi / 95.0
     unsafe_hg = evaluate_spinning_dd_strip_point(
         Y0=95.0,
@@ -199,9 +209,10 @@ def test_live_physics_mutations_m2_and_m3() -> None:
         s_grid=(1.0, 10.0, 100.0),
         m_max=40,
         check_2d_quad=False,
+        certify_1d_interval=False,
     )
     assert unsafe_hg["min_eig_pp_both_cuts"] < -1e-3
-    assert unsafe_hg["certified_both_cuts_psd_and_leakage"] is False
+    assert unsafe_hg["finite_s_4x4_grid_psd_and_leakage_checked"] is False
 
     # M3 Mutation 3: J_max coupling, cutoff x_max, and lambda changes shift the nonlinear SOCP interval
     data_j4 = build_crossing_data(J_max=4, N_x=16, x_max=8.0)
@@ -261,7 +272,7 @@ def test_figures_300dpi_and_arial_only_pdfs() -> None:
 def test_report_sections_and_strict_hygiene() -> None:
     report = (ROOT / "report.md").read_text(encoding="utf-8")
     for required in (
-        "A2B_STRONG_ADVANCE",
+        "A2B_PARTIAL_ADVANCE",
         "## Honest Open Limits",
         "VERIFIED_PASS",
         "OPEN",

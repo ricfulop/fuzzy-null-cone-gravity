@@ -183,16 +183,18 @@ def assemble_results_and_handoff(
         "M4_CHANNEL_SYNTHESIS": m4["grade"],
     }
 
-    # Note: hh_b2 bounds B_2 R^3 (NOT B_4 R^4 g0), so m2_hh_dd_strip_certified for B_4 g0 stays False!
-    # Zero operator conflation!
+    # Per cross-family audit (@pumice #1023/#1048/#1055): M2 continuum finite-s 4x4 matrix bridge
+    # remains OPEN across continuous s_parallel >= 1 and all m in Z, so continuum certificate flags
+    # stay False (yielding A2B_PARTIAL_ADVANCE honestly) while candidate moments and rigorous 1D
+    # large-s Blaschke interval certificates are preserved for downstream synthesis!
     metrics = {
         "m3_crossing_mhv_abs_g0": m3_pri["abs_g0_min"],
         "m3_mhv_interval_1_800": m3_interval,
         "m3_jmax_invariance_broken": m3["jmax_invariance_broken"],
         "m3_winning_grid": m3["primary_winning_grid"],
-        "m2_gg_dd_strip_certified": gg["certified_both_cuts_psd_and_leakage"],
+        "m2_gg_dd_strip_certified": gg["continuum_finite_s_4x4_matrix_certified"],
         "m2_gg_dd_strip_bound": gg["abs_g2_over_8pi_GN"],
-        "m2_hg_dd_strip_certified": hg["certified_both_cuts_psd_and_leakage"],
+        "m2_hg_dd_strip_certified": hg["continuum_finite_s_4x4_matrix_certified"],
         "m2_hg_dd_strip_bound": hg["abs_g2_over_8pi_GN"],
         "m2_hh_dd_strip_certified": False,  # Strictly B_4 g0 channel; B_2 R^3 reported separately!
         "m2_hh_dd_strip_abs_g0": None,
@@ -256,14 +258,22 @@ def assemble_results_and_handoff(
             "m2_gamma_gamma_eff_log": gg["effective_log_replacement_vs_80pi"],
             "m2_gamma_gamma_abs_g2_over_8pi_GN": gg["abs_g2_over_8pi_GN"],
             "m2_gamma_gamma_2d_quad_rel_diff": gg["independent_2d_quad_rel_diff"],
+            "m2_gamma_gamma_1d_blaschke_compact_lower": gg["large_b_cusp_tail_certificate"]["certified_compact_lower_bound"],
             "m2_h_gamma_eff_log": hg["effective_log_replacement_vs_80pi"],
             "m2_h_gamma_abs_g2_over_8pi_GN": hg["abs_g2_over_8pi_GN"],
             "m2_h_gamma_2d_quad_rel_diff": hg["independent_2d_quad_rel_diff"],
+            "m2_h_gamma_1d_blaschke_compact_lower": hg["large_b_cusp_tail_certificate"]["certified_compact_lower_bound"],
             "m2_h_h_B2_R3_eff_log": hh_b2["effective_log_replacement_vs_80pi"],
             "m2_h_h_B2_R3_abs_over_8pi_GN": hh_b2["abs_g2_over_8pi_GN"],
             "m2_h_h_B2_R3_2d_quad_rel_diff": hh_b2["independent_2d_quad_rel_diff"],
+            "m2_h_h_B2_R3_1d_blaschke_compact_lower": hh_b2["large_b_cusp_tail_certificate"]["certified_compact_lower_bound"],
             "m3_jmax4_4row_abs_g0_min": m3["J_max_scan"][0]["multirow_crossing"]["abs_g0_min"],
-            "m3_jmax12_converged_abs_g0_min": m3_pri["abs_g0_min"],
+            "m3_jmax12_converged_neg_allowance": m3_pri["abs_g0_min"],
+            "m3_jmax12_converged_upper_ceiling": m3_pri["g0_max"],
+            "m3_same_grid_nx32_diag_neg_allowance": m3["primary_diagonal_a2"]["abs_g0_min"],
+            "m3_same_grid_nx32_crossing_over_diag_ratio": (
+                m3["primary_diagonal_a2"]["abs_g0_min"] / m3_pri["abs_g0_min"]
+            ),
             "m3_crossing_jmax_g0max_spread": m3["crossing_only_jmax_g0max_spread"],
             "m3_max_dual_residual": m3["max_dual_certificate_residual"],
             "best_mhv_abs_g0": verdict["best_mhv_abs_g0"],

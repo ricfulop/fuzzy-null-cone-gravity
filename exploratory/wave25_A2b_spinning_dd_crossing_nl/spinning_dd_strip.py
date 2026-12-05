@@ -204,94 +204,157 @@ def smooth_bump_obstruction_benchmark() -> dict[str, Any]:
     }
 
 
-def analytic_cusp_large_b_certificate(q_max: float, k_min: float, S: int) -> dict[str, Any]:
-    """Certify all-|b| positivity of the 1D cubic cusp Blaschke Fourier transform
+def analytic_cusp_large_b_certificate(
+    q_max: float,
+    k_min: float,
+    S: int,
+    rigorous_interval: bool = True,
+) -> dict[str, Any]:
+    """Certify all-|b| positivity of the 1D large-s_parallel cubic-cusp Blaschke kernel
         h_S(b) = 2 Re int_0^{q_max} e^{i b q} W(q) ((2k + iq)/(2k - iq))^S dq
     for W(q) = (2/q_max)*(1 - q/q_max)^3 (normalized so int_{-q_max}^{q_max} W(q) dq = 1).
 
-    Exact integration by parts (W(q_max) = W'(q_max) = W''(q_max) = 0):
-      h_S(b) = lead_b2 / b^2 + c3_signed / b^3 + R_4(b),
-      lead_b2 = -2 W'(0+) = +12 / q_max^2 > 0,
-      |c3_signed| = 2 |Im F_S''(0+)| = 4 S |W'(0+)| / k = 24 S / (k * q_max^2),
-      |R_4(b)| <= C4 / b^4, with C4 = 2*(|F_S'''(0+)| + |F_S'''(q_max)| + int_0^{q_max} |F_S^{(4)}(q)| dq).
+    When rigorous_interval=True (default for all primary candidates):
+      1. Computes an outward-rounded mpmath.iv interval upper bound on
+           C4 = 2*(|F_S'''(0+)| + |F_S'''(q_max)| + int_0^{q_max} |F_S^{(4)}(q)| dq)
+         over 64 subintervals of [0, q_max], yielding a rigorous threshold b_cert above which
+         h_S(b) >= (lead_b2 - |c3|/b - C4_upper/b^2) / b^2 > 0 for all |b| >= b_cert.
+      2. Certifies the entire compact interval [-b_cert, +b_cert] using:
+         - exact global derivative bound |h_S'(b)| <= 2 int_0^{q_max} q W(q) dq = q_max / 5,
+         - grid step db chosen so half-gap Lipschitz allowance <= 5e-4,
+         - composite Simpson quadrature with N_simp chosen from outward mpmath.iv bounds on
+           max |F_S^{(0..4)}(q)| so Peano truncation error <= 1e-6, plus conservative fp margin.
     """
-    # Exact numerical 4th-derivative integral using exact analytical product-rule derivatives!
-    # F_S(q) = W(q) * B(q), W(q) = (2/q_max)*(1 - q/q_max)^3, B(q) = ((2k+iq)/(2k-iq))^S
-    # Note: B(q) = exp(2 i S arctan(q/(2k))) => use exact symbolic recurrence for B^{(r)}(q) via
-    # (4k^2 + q^2) B'(q) = 4 i S k B(q)!
-    # Differentiate n times by Leibniz rule:
-    # (4k^2 + q^2) B^{(n+1)} + 2 n q B^{(n)} + n(n-1) B^{(n-1)} = 4 i S k B^{(n)}
-    # => B^{(n+1)} = ((4 i S k - 2 n q) B^{(n)} - n(n-1) B^{(n-1)}) / (4k^2 + q^2) !
-    def derivs_F(q_arr: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-        u = 1.0 - q_arr / q_max
-        W0 = (2.0 / q_max) * (u**3)
-        W1 = -(6.0 / (q_max**2)) * (u**2)
-        W2 = (12.0 / (q_max**3)) * u
-        W3 = np.full_like(q_arr, -12.0 / (q_max**4))
-        W4 = np.zeros_like(q_arr)
+    if not rigorous_interval:
+        return {
+            "q_max": float(q_max),
+            "k_min": float(k_min),
+            "S": int(S),
+            "rigorous_interval": False,
+            "certified_all_real_b": False,
+        }
 
-        den = 4.0 * k_min * k_min + q_arr * q_arr
-        B0 = ((2.0 * k_min + 1j * q_arr) / (2.0 * k_min - 1j * q_arr)) ** S
-        B1 = (4j * S * k_min * B0) / den
-        B2 = ((4j * S * k_min - 2.0 * q_arr) * B1) / den
-        B3 = ((4j * S * k_min - 4.0 * q_arr) * B2 - 2.0 * B1) / den
-        B4 = ((4j * S * k_min - 6.0 * q_arr) * B3 - 6.0 * B2) / den
+    import mpmath as mp
 
-        F0 = W0 * B0
-        F1 = W1 * B0 + W0 * B1
-        F2 = W2 * B0 + 2.0 * W1 * B1 + W0 * B2
-        F3 = W3 * B0 + 3.0 * W2 * B1 + 3.0 * W1 * B2 + W0 * B3
-        F4 = W4 * B0 + 4.0 * W3 * B1 + 6.0 * W2 * B2 + 4.0 * W1 * B3 + W0 * B4
-        return F0, F1, F2, F3, F4
+    old_iv_dps = mp.iv.dps
+    mp.iv.dps = 30
+    try:
+        q_iv = mp.iv.mpf(repr(float(q_max)))
+        k_iv = mp.iv.mpf(repr(float(k_min)))
+        n_sub = 64
+        dq = q_iv / n_sub
 
-    gx, gw = np.polynomial.legendre.leggauss(200)
-    q_pts = 0.5 * q_max * (gx + 1.0)
-    w_pts = 0.5 * q_max * gw
-    _, F1_0, F2_0, F3_0, _ = derivs_F(np.array([0.0]))
-    _, _, _, F3_Q, _ = derivs_F(np.array([q_max]))
-    _, _, _, _, F4_pts = derivs_F(q_pts)
+        def _f_derivs_iv(q_box: Any) -> list[Any]:
+            u = mp.iv.mpf(1) - q_box / q_iv
+            W = [
+                (mp.iv.mpf(2) / q_iv) * (u**3),
+                (mp.iv.mpf(-6) / (q_iv**2)) * (u**2),
+                (mp.iv.mpf(12) / (q_iv**3)) * u,
+                mp.iv.mpf(-12) / (q_iv**4),
+                mp.iv.mpf(0),
+            ]
+            den = mp.iv.mpf(4) * k_iv * k_iv + q_box * q_box
+            num = mp.iv.mpc(mp.iv.mpf(2) * k_iv, q_box)
+            denom_c = mp.iv.mpc(mp.iv.mpf(2) * k_iv, -q_box)
+            B0 = (num / denom_c) ** S
+            c4i = mp.iv.mpc(0, mp.iv.mpf(4 * S) * k_iv)
+            B1 = (c4i * B0) / den
+            B2 = ((c4i - mp.iv.mpf(2) * q_box) * B1) / den
+            B3 = ((c4i - mp.iv.mpf(4) * q_box) * B2 - mp.iv.mpf(2) * B1) / den
+            B4 = ((c4i - mp.iv.mpf(6) * q_box) * B3 - mp.iv.mpf(6) * B2) / den
+            Bs = [B0, B1, B2, B3, B4]
+            Fs = []
+            for r in range(5):
+                Fr = mp.iv.mpc(0)
+                for i in range(r + 1):
+                    Fr += mp.iv.mpf(math.comb(r, i)) * W[i] * Bs[r - i]
+                Fs.append(Fr)
+            return Fs
 
-    lead_b2 = float(-2.0 * np.real(F1_0[0]))
-    c3_abs = float(2.0 * abs(np.imag(F2_0[0])))
-    int_abs_F4 = float(np.sum(np.abs(F4_pts) * w_pts))
-    c4_abs = float(2.0 * (abs(F3_0[0]) + abs(F3_Q[0]) + int_abs_F4))
+        int_F4_upper = mp.iv.mpf(0)
+        M_hi = [0.0] * 5
+        for j in range(n_sub):
+            a = j * dq
+            b = (j + 1) * dq
+            q_box = mp.iv.mpf([a.a, b.b])
+            Fs = _f_derivs_iv(q_box)
+            int_F4_upper += abs(Fs[4]) * dq
+            for r in range(5):
+                val_hi = float(abs(Fs[r]).b)
+                if val_hi > M_hi[r]:
+                    M_hi[r] = val_hi
 
-    # Solve lead_b2 * b^2 > c3_abs * b + c4_abs
-    disc = c3_abs * c3_abs + 4.0 * lead_b2 * c4_abs
-    b_cert = float((c3_abs + math.sqrt(disc)) / (2.0 * lead_b2))
+        F3_0 = _f_derivs_iv(mp.iv.mpf(0))[3]
+        F3_q = _f_derivs_iv(q_iv)[3]
+        C4_iv = mp.iv.mpf(2) * (abs(F3_0) + abs(F3_q) + int_F4_upper)
+        lead_iv = mp.iv.mpf(12) / (q_iv**2)
+        c3_iv = mp.iv.mpf(24 * S) / (k_iv * q_iv**2)
 
-    # Dense Nyquist-safe verification on [-1.05 * b_cert, +1.05 * b_cert]
-    b_check_max = min(max(1.05 * b_cert, 50.0), 4000.0)
-    n_pan = max(12, int(math.ceil(b_check_max * q_max / 10.0)))
-    edges = np.linspace(0.0, q_max, n_pan + 1)
-    gx64, gw64 = np.polynomial.legendre.leggauss(64)
-    q_fine = np.concatenate([0.5 * (b - a) * gx64 + 0.5 * (b + a) for a, b in zip(edges[:-1], edges[1:])])
-    w_fine = np.concatenate([0.5 * (b - a) * gw64 for a, b in zip(edges[:-1], edges[1:])])
-    W_fine = (2.0 / q_max) * ((1.0 - q_fine / q_max) ** 3)
-    B_fine = ((2.0 * k_min + 1j * q_fine) / (2.0 * k_min - 1j * q_fine)) ** S
+        lead_lo = float(lead_iv.a)
+        c3_hi = float(c3_iv.b)
+        c4_hi = float(C4_iv.b)
+        disc_hi = float((c3_iv**2 + mp.iv.mpf(4) * lead_iv * C4_iv).b)
+        b_cert = float((c3_hi + math.sqrt(disc_hi)) / (2.0 * lead_lo)) * 1.001
+        lip_upper = float((q_iv / mp.iv.mpf(5)).b)
+    finally:
+        mp.iv.dps = old_iv_dps
 
-    b_dense = np.concatenate([
-        np.linspace(-b_check_max, -20.0, 200),
-        np.linspace(-20.0, 20.0, 401),
-        np.linspace(20.0, b_check_max, 200),
-    ])
-    h_dense = 2.0 * np.real(np.exp(1j * np.outer(b_dense, q_fine)) @ (W_fine * B_fine * w_fine))
-    idx_min = int(np.argmin(h_dense))
-    min_h = float(h_dense[idx_min])
-    b_at_min = float(b_dense[idx_min])
-    certified = bool(lead_b2 > 0.0 and b_check_max >= b_cert and min_h > 0.0)
+    # Outward Peano error bound for composite Simpson on [0, q_max] for |b| <= b_cert
+    m4_tot = sum(math.comb(4, r) * (b_cert**r) * M_hi[4 - r] for r in range(5))
+    h_req = (1e-6 * 90.0 / max(q_max * m4_tot, 1e-30)) ** 0.25
+    n_simp = max(64, int(math.ceil(q_max / h_req)))
+    if n_simp % 2 == 1:
+        n_simp += 1
+    simp_peano_err = float(2.0 * q_max * ((q_max / n_simp) ** 4) / 180.0 * m4_tot)
+
+    q_s = np.linspace(0.0, q_max, n_simp + 1)
+    w_s = np.ones(n_simp + 1)
+    w_s[1:-1:2] = 4.0
+    w_s[2:-1:2] = 2.0
+    w_s *= (q_max / n_simp) / 3.0
+    W_s = (2.0 / q_max) * ((1.0 - q_s / q_max) ** 3)
+    B_s = ((2.0 * k_min + 1j * q_s) / (2.0 * k_min - 1j * q_s)) ** S
+    FW_s = W_s * B_s * w_s
+
+    db_target = 2.0 * 0.0005 / lip_upper
+    n_b = int(math.ceil(2.0 * b_cert / db_target)) + 1
+    b_grid = np.linspace(-b_cert, b_cert, n_b)
+    db_actual = float(b_grid[1] - b_grid[0])
+    half_gap_lip = 0.5 * db_actual * lip_upper
+    fp_margin = 1e-11 * float(np.sum(np.abs(FW_s)))
+
+    min_sampled = float("inf")
+    b_at_min = 0.0
+    for i0 in range(0, n_b, 512):
+        bc = b_grid[i0 : i0 + 512]
+        hc = 2.0 * np.real(np.exp(1j * np.outer(bc, q_s)) @ FW_s)
+        idx = int(np.argmin(hc))
+        if float(hc[idx]) < min_sampled:
+            min_sampled = float(hc[idx])
+            b_at_min = float(bc[idx])
+
+    certified_compact_lower = float(min_sampled - half_gap_lip - simp_peano_err - fp_margin)
+    certified_all = bool(lead_lo > 0.0 and certified_compact_lower > 0.0)
     return {
         "q_max": float(q_max),
         "k_min": float(k_min),
         "S": int(S),
-        "lead_b2": lead_b2,
-        "c3_abs_bound": c3_abs,
-        "c4_abs_bound": c4_abs,
+        "rigorous_interval": True,
+        "lead_b2_lower": lead_lo,
+        "c3_abs_upper": c3_hi,
+        "c4_abs_outward_upper": c4_hi,
         "b_cert_threshold": b_cert,
-        "b_checked_max": b_check_max,
-        "min_h_dense": min_h,
+        "lip_global_upper_qmax_over_5": lip_upper,
+        "compact_n_b": n_b,
+        "compact_db": db_actual,
+        "compact_half_gap_lip": half_gap_lip,
+        "simpson_n_panels": n_simp,
+        "simpson_peano_err_upper": simp_peano_err,
+        "fp_rounding_margin": fp_margin,
+        "min_sampled_h": min_sampled,
         "b_at_min_h": b_at_min,
-        "certified_all_b_positive": certified,
+        "certified_compact_lower_bound": certified_compact_lower,
+        "certified_all_real_b": certified_all,
     }
 
 
@@ -305,6 +368,7 @@ def evaluate_spinning_dd_strip_point(
     s_grid: tuple[float, ...] = (1.0, 2.0, 10.0, 100.0),
     m_max: int = 100,
     check_2d_quad: bool = False,
+    certify_1d_interval: bool = True,
 ) -> dict[str, Any]:
     """Evaluate Dong Eq. (5.27)-(5.44) spinning DD-strip functional on mode set `modes`
     for wall-spin pair (spin1, spin2), returning:
@@ -499,9 +563,12 @@ def evaluate_spinning_dd_strip_point(
                 min_eig_pm = epm
                 worst_detail_pm = {"s_par": float(s_par), "m": int(mv)}
 
-    tail_cert = analytic_cusp_large_b_certificate(q_max, k_min, spin1 + spin2)
-    passes_psd = bool(min_eig_pp >= -1e-12 and min_eig_pm >= -1e-12 and tail_cert["certified_all_b_positive"])
+    tail_cert = analytic_cusp_large_b_certificate(
+        q_max, k_min, spin1 + spin2, rigorous_interval=certify_1d_interval
+    )
+    finite_grid_psd_ok = bool(min_eig_pp >= -1e-12 and min_eig_pm >= -1e-12)
     passes_leakage = bool(leak_g2 < 1e-5 and leak_g3 < 1e-5)
+    large_s_1d_ok = bool(tail_cert.get("certified_all_real_b", False))
 
     return {
         "Y0_Lambda": float(Y0),
@@ -520,18 +587,22 @@ def evaluate_spinning_dd_strip_point(
         "g2_wall_layer_fraction": float(leak_g2),
         "g3_wall_layer_fraction": float(leak_g3),
         "passes_wall_leakage": passes_leakage,
+        "finite_s_grid_checked": [float(sv) for sv in s_grid],
+        "finite_m_max_checked": int(m_max),
         "min_eig_pp_both_cuts": float(min_eig_pp),
         "min_eig_pm_both_cuts": float(min_eig_pm),
         "worst_pp_point": worst_detail_pp,
         "worst_pm_point": worst_detail_pm,
         "large_b_cusp_tail_certificate": tail_cert,
         "independent_2d_quad_rel_diff": quad_rel_diff,
-        "certified_both_cuts_psd_and_leakage": bool(eq_537_ok and passes_psd and passes_leakage),
+        "large_s_1d_blaschke_continuum_certified": large_s_1d_ok,
+        "finite_s_4x4_grid_psd_and_leakage_checked": bool(eq_537_ok and finite_grid_psd_ok and passes_leakage),
+        "continuum_finite_s_4x4_matrix_certified": False,
     }
 
 
 def run_task_m2(gate: dict[str, Any]) -> dict[str, Any]:
-    """Execute Task M2: Spinning AdS-glued DD-strip certification across gamma_gamma, h_gamma, and h_h (B_2)."""
+    """Execute Task M2: Spinning AdS-glued DD-strip evaluation across gamma_gamma, h_gamma, and h_h (B_2)."""
     boost_id = verify_analytic_unequal_k_boost_identity()
     blaschke = verify_large_s_blaschke_limit()
     smooth_obs = smooth_bump_obstruction_benchmark()
@@ -551,6 +622,7 @@ def run_task_m2(gate: dict[str, Any]) -> dict[str, Any]:
                 s_grid=(1.0, 10.0, 100.0),
                 m_max=80,
                 check_2d_quad=False,
+                certify_1d_interval=False,
             )
             phase_scan.append({
                 "channel": ch_name,
@@ -561,11 +633,13 @@ def run_task_m2(gate: dict[str, Any]) -> dict[str, Any]:
                 "min_eig": min(pt["min_eig_pp_both_cuts"], pt["min_eig_pm_both_cuts"]),
                 "leak_g2": pt["g2_wall_layer_fraction"],
                 "leak_g3": pt["g3_wall_layer_fraction"],
-                "certified": pt["certified_both_cuts_psd_and_leakage"],
+                "finite_grid_checked": pt["finite_s_4x4_grid_psd_and_leakage_checked"],
             })
 
-    # Primary certified champions (with independent kink-split 2D quadrature cross-check & |m| <= 100!)
-    # 1. 4-photon gamma_gamma (1,1): Y0=85 [3,5], q/(2k_3)=1.60 -> q_max=0.3548
+    # Primary candidate functionals (expanded finite s-grid including {1, 1.25, 2, 4, 10, 100, 200}, |m| <= 120,
+    # independent 2D quadrature cross-check, and rigorous outward-interval 1D large-s Blaschke certification).
+    # Continuum finite-s 4x4 matrix bridge across continuous s_parallel >= 1 and all m in Z remains OPEN!
+    s_grid_ext = (1.0, 1.25, 2.0, 4.0, 10.0, 100.0, 200.0)
     gg_champ = evaluate_spinning_dd_strip_point(
         Y0=85.0,
         modes=[3, 5],
@@ -573,11 +647,11 @@ def run_task_m2(gate: dict[str, Any]) -> dict[str, Any]:
         q_max=1.60 * 2.0 * (3.0 * math.pi / 85.0),
         spin1=1,
         spin2=1,
-        s_grid=(1.0, 2.0, 10.0, 100.0),
-        m_max=100,
+        s_grid=s_grid_ext,
+        m_max=120,
         check_2d_quad=True,
+        certify_1d_interval=True,
     )
-    # 2. Mixed graviton-photon h_gamma (2,1): Y0=110 [3,5], q/(2k_3)=1.00 -> q_max=0.1714 (both leak2, leak3 < 1e-5!)
     hg_champ = evaluate_spinning_dd_strip_point(
         Y0=110.0,
         modes=[3, 5],
@@ -585,12 +659,11 @@ def run_task_m2(gate: dict[str, Any]) -> dict[str, Any]:
         q_max=1.00 * 2.0 * (3.0 * math.pi / 110.0),
         spin1=2,
         spin2=1,
-        s_grid=(1.0, 2.0, 10.0, 100.0),
-        m_max=100,
+        s_grid=s_grid_ext,
+        m_max=120,
         check_2d_quad=True,
+        certify_1d_interval=True,
     )
-    # 3. 4-graviton B_2 R^3 h_h (2,2): Y0=110 [3,5], q/(2k_3)=1.00 -> q_max=0.1714
-    #    EXPLICIT OPERATOR PROVENANCE: B_2 twice-subtracted sum rule bounds R^3 coupling (NOT B_4 R^4 g0!)
     hh_b2_champ = evaluate_spinning_dd_strip_point(
         Y0=110.0,
         modes=[3, 5],
@@ -598,12 +671,12 @@ def run_task_m2(gate: dict[str, Any]) -> dict[str, Any]:
         q_max=1.00 * 2.0 * (3.0 * math.pi / 110.0),
         spin1=2,
         spin2=2,
-        s_grid=(1.0, 2.0, 10.0, 100.0),
-        m_max=100,
+        s_grid=s_grid_ext,
+        m_max=120,
         check_2d_quad=True,
+        certify_1d_interval=True,
     )
 
-    # Scalar control on Y0=95 [3,5] to confirm baseline PSD
     scalar_ctrl = evaluate_spinning_dd_strip_point(
         Y0=95.0,
         modes=[3, 5],
@@ -614,19 +687,24 @@ def run_task_m2(gate: dict[str, Any]) -> dict[str, Any]:
         s_grid=(1.0, 10.0, 100.0),
         m_max=80,
         check_2d_quad=False,
+        certify_1d_interval=True,
     )
 
-    all_three_cert = (
-        gg_champ["certified_both_cuts_psd_and_leakage"]
-        and hg_champ["certified_both_cuts_psd_and_leakage"]
-        and hh_b2_champ["certified_both_cuts_psd_and_leakage"]
+    all_continuum_4x4 = (
+        gg_champ["continuum_finite_s_4x4_matrix_certified"]
+        and hg_champ["continuum_finite_s_4x4_matrix_certified"]
+        and hh_b2_champ["continuum_finite_s_4x4_matrix_certified"]
     )
-    any_cert = (
-        gg_champ["certified_both_cuts_psd_and_leakage"]
-        or hg_champ["certified_both_cuts_psd_and_leakage"]
-        or hh_b2_champ["certified_both_cuts_psd_and_leakage"]
+    all_1d_and_grid_ok = (
+        gg_champ["large_s_1d_blaschke_continuum_certified"]
+        and hg_champ["large_s_1d_blaschke_continuum_certified"]
+        and hh_b2_champ["large_s_1d_blaschke_continuum_certified"]
+        and gg_champ["finite_s_4x4_grid_psd_and_leakage_checked"]
+        and hg_champ["finite_s_4x4_grid_psd_and_leakage_checked"]
+        and hh_b2_champ["finite_s_4x4_grid_psd_and_leakage_checked"]
     )
-    grade = "PASS" if all_three_cert else ("PARTIAL" if any_cert else "FAIL")
+    # Honest PARTIAL grade while finite-s 4x4 continuum matrix bridge across all s_parallel >= 1, m in Z stays open
+    grade = "PASS" if all_continuum_4x4 else ("PARTIAL" if all_1d_and_grid_ok else "FAIL")
 
     return {
         "grade": grade,
@@ -641,16 +719,16 @@ def run_task_m2(gate: dict[str, Any]) -> dict[str, Any]:
             "h_h_B2_R3": hh_b2_champ,
         },
         "operator_separation_note": (
-            "All three certified spinning DD-strip bounds apply to the twice-subtracted B_2 sum rule: "
-            "gamma_gamma bounds F^4 (g2), h_gamma bounds mixed g_{h gamma} / W F^2 (beta^2), and "
-            "h_h bounds B_2 R^3 (alpha_{R^3}^2). None is conflated with the four-times-subtracted B_4 R^4 coupling g0."
+            "All three spinning DD-strip candidate functionals target the twice-subtracted B_2 sum rule: "
+            "gamma_gamma (F^4 g2), h_gamma (mixed W F^2 g_{h gamma}), and h_h (B_2 R^3, strictly distinct "
+            "from B_4 R^4 g0). Outward-interval 1D large-s Blaschke positivity is certified for all real b, "
+            "and finite-(s_parallel, m) 4x4 PSD is checked across s in {1, 1.25, 2, 4, 10, 100, 200}, |m| <= 120; "
+            "a uniform continuum 4x4 matrix bridge across all continuous s_parallel >= 1 and m in Z remains OPEN."
         ),
     }
 
 
 if __name__ == "__main__":
-    import json
-    # Quick check of the 3 certified champions!
     for lbl, Y0, r, s1, s2 in [
         ("gg Y0=85 r=1.60", 85.0, 1.60, 1, 1),
         ("hg Y0=110 r=1.00", 110.0, 1.00, 2, 1),
@@ -663,5 +741,6 @@ if __name__ == "__main__":
             f"l2={res['g2_wall_layer_fraction']:.2e} l3={res['g3_wall_layer_fraction']:.2e} "
             f"2D_diff={res['independent_2d_quad_rel_diff']:.2e} "
             f"min_pp={res['min_eig_pp_both_cuts']:+.2e} min_pm={res['min_eig_pm_both_cuts']:+.2e} "
-            f"b_cert={res['large_b_cusp_tail_certificate']['b_cert_threshold']:.1f} CERT={res['certified_both_cuts_psd_and_leakage']}"
+            f"1D_CERT={res['large_s_1d_blaschke_continuum_certified']} "
+            f"4x4_CONT={res['continuum_finite_s_4x4_matrix_certified']}"
         )
