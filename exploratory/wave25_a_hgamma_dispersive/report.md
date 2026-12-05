@@ -214,12 +214,15 @@ Engine labels: 1 γ in, 2 h in, 3 γ out, 4 h out. The graviton pole sits in t =
   - Exact low sides: 4β² for K = 1 and 1/t for K = s.
   - Kernels: regular in all six classes, prefactors verified, and the 4×4 matrix Im a^J is PSD by construction.
   - Zero-transfer combination: K_a = s + a, with low side 1/t + 4aβ². Both cut weights are positive for −M² < a < M² + t. At t = 0 the off-diagonal kernels vanish, so the forward matrix is diagonal, and the β² part 4aβ² survives.
-  - Scope (D35): the 1/t pole diverges at t = 0, so this structure binds only after the G2 IR regulator and impact-parameter smearing. G1 certifies the structure, not a bound.
+  - Scope:
+    - D35: the 1/t pole diverges at t = 0, so this structure binds only after the G2 IR regulator and impact-parameter smearing. G1 certifies the structure, not a bound.
+    - D33: the K = s part assumes Regge boundedness A/s² → 0 at fixed t < 0, because its tree arc at infinity equals the low side 1/t. This is an assumption, not a derived identity.
+    - The window −M² < a < M² + t is non-empty only for t > −2M² (@helix #1918).
   - The overall A3b verdict stays OPEN until the frozen 60-digit G0b factorization runs.
 - **Cross-checks so far:**
   - @helix: #1752, #1767, #1780, #1790, #1797, #1814, #1819, #1834 and #1845. Two lines in these posts were later withdrawn by @helix: the #1752 line saying the checks are blind to the helicity relabelling (withdrawn in #1767), and the #1814 line on "opposite orientation" (withdrawn in #1834).
-  - @helix: #1893 (D38 stripping, J = 3…8) and #1894.
-  - @swift-vertex: #1792 (VERIFIED_PASS of D31/D32), #1875 and #1896 (VERIFIED_PASS of D38).
+  - @helix: #1893 (D38 stripping, J = 3…8), #1894, #1901 (D40 prefactors by hand) and #1918 (D41 window and scope).
+  - @swift-vertex: #1792 (VERIFIED_PASS of D31/D32), #1875, #1896 (VERIFIED_PASS of D38) and #1905 (D39/D40).
 
 ## Plan (not yet run)
 
