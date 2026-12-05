@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Handoff replay for the Lane E1a cross-check, revision 3.
+"""Handoff replay for the Lane E1a cross-check, revision 4.
 
 check_directory replays a folder's handoff from the frozen design_gate.json:
 verification.json field by field, decisions.tsv and report.md line by line. It
@@ -20,7 +20,18 @@ import verify_dim6_corridor as v
 
 HERE = Path(__file__).resolve().parent
 
-TOP_KEYS = ("design_gate_sha256", "inputs", "scaling_audit", "anchors", "corridor", "summary", "scale_gain")
+TOP_KEYS = (
+    "design_gate_sha256",
+    "inputs",
+    "gate_pins",
+    "reachability_controls",
+    "scaling_audit",
+    "anchors",
+    "corridor",
+    "summary",
+    "scale_gain",
+)
+CONTROL_KEYS = ("all_ok", "points", "intervals")
 INPUT_ECHO = {
     "tau_superK_yr": v.TAU_SK,
     "tau_hyperK_10yr_candidate_yr": v.TAU_HK10,
@@ -64,6 +75,20 @@ def _record(label, got, want):
     ]
 
 
+def _controls_mismatches(got, want):
+    """Replay the reachability controls: extra keys, the all_ok flag, then each point and interval."""
+    problems = ["reachability_controls.unexpected." + key for key in sorted(set(got) - set(CONTROL_KEYS))]
+    if not _same(got.get("all_ok"), want["all_ok"]):
+        problems.append("reachability_controls.all_ok")
+    for key in ("points", "intervals"):
+        rows = _section(got, key)
+        if len(rows) != len(want[key]):
+            problems.append("reachability_controls.%s.count" % key)
+        for index, (row, expected) in enumerate(zip(rows, want[key])):
+            problems += _record("reachability_controls.%s[%d]" % (key, index), row, expected)
+    return problems
+
+
 def _text_mismatches(label, text, expected):
     """Exact comparison of a text file with its replay, reported line by line."""
     if text == expected:
@@ -92,6 +117,14 @@ def validate_handoff(payload):
         problems += _record("inputs", payload["inputs"], INPUT_ECHO)
     else:
         problems.append("inputs not an object")
+    if isinstance(payload.get("gate_pins"), dict):
+        problems += _record("gate_pins", payload["gate_pins"], v.gate_pins())
+    else:
+        problems.append("gate_pins not an object")
+    if isinstance(payload.get("reachability_controls"), dict):
+        problems += _controls_mismatches(payload["reachability_controls"], v.reachability_controls())
+    else:
+        problems.append("reachability_controls not an object")
 
     anchors = v.build_anchors()
     got_anchors = _section(payload, "anchors")

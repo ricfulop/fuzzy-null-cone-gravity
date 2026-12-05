@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Independent cross-check of the Lane E1a dimension-6 p -> e+ pi0 corridor, revision 3.
+"""Independent cross-check of the Lane E1a dimension-6 p -> e+ pi0 corridor, revision 4.
 
-Reads design_gate.json (revision 3, committed before any revision-3 output) and writes
+Reads design_gate.json (revision 4, committed before any revision-4 output) and writes
 verification.json, decisions.tsv and report.md to --out (default: this folder).
 Standard library only. Every number traces to design_gate.json.
 
 Normalization-free outputs: one-loop pairwise anchors and their mismatches, the scaling
 exponents, and the scale gain. Conditional outputs: absolute partial lifetimes, classes,
 normalization windows, the scaling audit and the corridor. All of these depend on tau_ref.
+The reachability controls replay the builder gate's boundary and interval rules, as pinned
+in the gate. The process exits 1 when any control is not reproduced.
 """
 import argparse
 import hashlib
 import json
 import math
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -44,7 +47,13 @@ BAND = float(IN["normalization_band_factor"]["value"])
 TRIPLE_TOL = float(RULES["triple_tolerance_alpha_inv"])
 
 PAIRS = (((0, 1), 2, "alpha1=alpha2"), ((0, 2), 1, "alpha1=alpha3"), ((1, 2), 0, "alpha2=alpha3"))
-CLASSES = ("EXCLUDED_NOW", "HYPERK_10YR_FALSIFIABLE", "BEYOND_HYPERK_10YR")
+POINT_CLASSES = ("EXCLUDED_NOW", "AT_THRESHOLD_NOT_EXCLUDED", "HYPERK_10YR_FALSIFIABLE", "BEYOND_HYPERK_10YR")
+INTERVAL_CLASSES = (
+    "AT_THRESHOLD_NOT_EXCLUDED",
+    "ALREADY_EXCLUDED",
+    "THRESHOLD_STRADDLING_UNRESOLVED",
+    "NOT_EXCLUDED_BY_CURRENT_LIMIT",
+)
 WITHIN = "WITHIN_TOLERANCE"
 OUTSIDE = "OUTSIDE_TOLERANCE"
 
@@ -69,17 +78,94 @@ def mass_at_bound(tau_bound, alpha_inv, form):
     raise ValueError("unknown scaling form: " + form)
 
 
+def _check_positive(value):
+    """Reject bool, non-numeric, non-finite and non-positive lifetimes before any classification."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise TypeError("partial lifetime must be a real number, got %r" % (value,))
+    if not math.isfinite(value) or value <= 0.0:
+        raise ValueError("partial lifetime must be finite and positive, got %r" % (value,))
+
+
 def survival_class(tau):
-    """Class of a partial lifetime tau/B in years. Non-numeric, bool, non-finite and non-positive inputs are rejected."""
-    if isinstance(tau, bool) or not isinstance(tau, (int, float)):
-        raise TypeError("partial lifetime must be a real number, got %r" % (tau,))
-    if not math.isfinite(tau) or tau <= 0.0:
-        raise ValueError("partial lifetime must be finite and positive, got %r" % (tau,))
+    """Point class of a partial lifetime tau/B in years, gate revision 4.
+
+    tau below the Super-Kamiokande limit: EXCLUDED_NOW. tau equal to the limit: AT_THRESHOLD_NOT_EXCLUDED.
+    Above the limit and at or below the 10-year Hyper-K sensitivity: HYPERK_10YR_FALSIFIABLE, which is
+    forecast-testable and never a guaranteed exclusion. Above the sensitivity: BEYOND_HYPERK_10YR.
+    Non-numeric, bool, non-finite and non-positive inputs are rejected, not classified.
+    """
+    _check_positive(tau)
     if tau < TAU_SK:
         return "EXCLUDED_NOW"
-    if tau < TAU_HK10:
+    if tau == TAU_SK:
+        return "AT_THRESHOLD_NOT_EXCLUDED"
+    if tau <= TAU_HK10:
         return "HYPERK_10YR_FALSIFIABLE"
     return "BEYOND_HYPERK_10YR"
+
+
+def interval_class(tau_min, tau_max):
+    """Class of a closed prediction interval [tau_min, tau_max] against the Super-Kamiokande limit.
+
+    Checked in this order: the singleton at the limit, then the whole interval below the limit,
+    then an interval that straddles the limit (unresolved), then an interval at or above the limit.
+    No Hyper-K reach label is assigned to an interval: the builder gate defines none.
+    """
+    _check_positive(tau_min)
+    _check_positive(tau_max)
+    if tau_min > tau_max:
+        raise ValueError("interval lower end exceeds upper end: %r > %r" % (tau_min, tau_max))
+    if tau_min == TAU_SK and tau_max == TAU_SK:
+        return "AT_THRESHOLD_NOT_EXCLUDED"
+    if tau_max < TAU_SK:
+        return "ALREADY_EXCLUDED"
+    if tau_min < TAU_SK <= tau_max:
+        return "THRESHOLD_STRADDLING_UNRESOLVED"
+    return "NOT_EXCLUDED_BY_CURRENT_LIMIT"
+
+
+def reachability_controls():
+    """Replay the builder gate's reachability controls, as pinned in this gate (revision 4)."""
+    spec = GATE["reachability_controls"]
+    points = []
+    for row in spec["points"]:
+        tau = float(row["tau_years"])
+        got = survival_class(tau)
+        points.append({
+            "tau_years": tau,
+            "expected": row["expected"],
+            "got": got,
+            "provenance": row["provenance"],
+            "ok": got == row["expected"],
+        })
+    intervals = []
+    for row in spec["intervals"]:
+        lo, hi = (float(x) for x in row["interval_years"])
+        got = interval_class(lo, hi)
+        intervals.append({
+            "interval_years": [lo, hi],
+            "expected": row["expected"],
+            "got": got,
+            "provenance": row["provenance"],
+            "ok": got == row["expected"],
+        })
+    return {
+        "points": points,
+        "intervals": intervals,
+        "all_ok": all(r["ok"] for r in points + intervals),
+    }
+
+
+def gate_pins():
+    """Builder and corridor gate pins as recorded in this gate. The replay compares recorded values only."""
+    builder = GATE["builder_gate_pin"]
+    corridor = GATE["corridor_gate_pin"]
+    return {
+        "builder_commit": builder["commit"],
+        "builder_blob_sha256": builder["blob_sha256"],
+        "corridor_commit": corridor["commit"],
+        "corridor_blob_sha256": corridor["blob_sha256"],
+    }
 
 
 def scale_gain():
@@ -199,6 +285,7 @@ def summarize(anchors):
 
 
 def decision_rows(anchors):
+    controls = reachability_controls()
     rows = [
         ("D01", "scaling", "physical", "tau ~ M^4 alpha_G^-2 adopted",
          "dimension-6 gauge exchange: Gamma ~ alpha_G^2 / M^4"),
@@ -211,13 +298,19 @@ def decision_rows(anchors):
         ("D05", "bound", "hyperK_20yr_snowmass", "%.6e yr" % TAU_HK20,
          "arXiv:2203.02029v2 abstract: 3.8 Mton-years over 20 years; no confidence level is stated in the text, so not like-for-like with the 90% CL bounds"),
         ("D06", "normalization", "tau_ref", "%.6e yr at M=%.1e GeV, alpha^-1=%g" % (TAU_REF, M_REF, A_REF),
-         "inherited from Pillar 4; not derived; sensitivity reference only (gate revision 3)"),
+         "inherited from Pillar 4; not derived; sensitivity reference only (gate revision 4)"),
         ("D07", "assumption", "normalization_band", "%g" % BAND,
          "sensitivity parameter only"),
         ("D08", "assumption", "M_SUSY", "%g GeV" % M_SUSY,
          "threshold for MSSM-like anchors"),
         ("D09", "assumption", "triple_tolerance", "%g" % TRIPLE_TOL,
          "alpha_inv units; WITHIN_TOLERANCE is a pairwise condition, not a triple meeting"),
+        ("D10", "boundary", "point_at_superK_limit", survival_class(TAU_SK),
+         "builder gate d6f2f64 at_threshold_not_excluded (singleton interval at the limit); rev-4 gate point_classes"),
+        ("D11", "boundary", "point_at_hyperK10_sensitivity", survival_class(TAU_HK10),
+         "builder gate d6f2f64 within_forecast_corridor, at or below the 10-year sensitivity; forecast-testable, not a guaranteed exclusion"),
+        ("D12", "interval", "closed_interval_rule", "four interval classes; no Hyper-K reach label",
+         "builder gate d6f2f64 lifetime_interval_policy; the builder defines no interval reach class"),
     ]
     for n, a in enumerate(anchors, 1):
         decision_id = "A%02d" % n
@@ -228,6 +321,13 @@ def decision_rows(anchors):
             a["class_physical"], a["class_inverted"], a["robust_physical"], a["triple_status"])
         rows.append((decision_id, "anchor", a["anchor"], value,
                      "scale %.4e GeV, alpha_G^-1 %.3f" % (a["scale_GeV"], a["alpha_G_inv"])))
+    for n, c in enumerate(controls["points"] + controls["intervals"], 1):
+        if "interval_years" in c:
+            name = "interval [%.4e, %.4e] yr" % tuple(c["interval_years"])
+        else:
+            name = "point %.4e yr" % c["tau_years"]
+        value = "got=%s|expected=%s|reproduced=%s" % (c["got"], c["expected"], "yes" if c["ok"] else "no")
+        rows.append(("C%02d" % n, "control", name, value, c["provenance"]))
     return rows
 
 
@@ -275,7 +375,7 @@ def window_table(anchors):
         if "class_physical" not in a:
             out.append("| %s | - | - |" % a["anchor"])
             continue
-        out.append("| %s | %.4e | [%.4e, %.4e) |" % (
+        out.append("| %s | %.4e | (%.4e, %.4e] |" % (
             a["anchor"], a["tau_physical_yr"], a["hyperk10_window_factor_lo"], a["hyperk10_window_factor_hi"]))
     return "\n".join(out)
 
@@ -283,7 +383,7 @@ def window_table(anchors):
 def scale_gain_table():
     rec = scale_gain()
     ref = GATE["scale_gain_reference"]
-    head = "| quantity | recomputed | builder v1.1 | absolute difference |"
+    head = "| quantity | recomputed | builder v1.1 reference (3a04690) | absolute difference |"
     rule = "|---|---|---|---|"
     out = [head, rule]
     labels = (("hyperk_10yr_over_superK", "Hyper-K 10 yr over Super-K"),
@@ -307,7 +407,23 @@ def corridor_table(rows):
     return "\n".join(out)
 
 
+def controls_table(controls):
+    head = "| control | input [yr] | expected | got | provenance | reproduced |"
+    rule = "|---|---|---|---|---|---|"
+    out = [head, rule]
+    for r in controls["points"]:
+        out.append("| point | %.4e | %s | %s | %s | %s |" % (
+            r["tau_years"], r["expected"], r["got"], r["provenance"], "yes" if r["ok"] else "no"))
+    for r in controls["intervals"]:
+        out.append("| interval | [%.4e, %.4e] | %s | %s | %s | %s |" % (
+            r["interval_years"][0], r["interval_years"][1], r["expected"], r["got"], r["provenance"],
+            "yes" if r["ok"] else "no"))
+    return "\n".join(out)
+
+
 def render_report(anchors, audit, summary, corridor):
+    controls = reachability_controls()
+    pins = gate_pins()
     scale_rows = ["| alpha_G^-1 | tau physical [yr] | tau inverted [yr] | inverted/physical | (38/alpha^-1)^4 |",
                   "|---|---|---|---|---|"]
     for r in audit:
@@ -315,15 +431,28 @@ def render_report(anchors, audit, summary, corridor):
             r["alpha_G_inv"], r["tau_physical_yr"], r["tau_inverted_yr"],
             r["ratio_inverted_over_physical"], r["expected_ratio"]))
     text = [
-        "# E1a cross-check, revision 3: dimension-6 p -> e+ pi0 corridor",
+        "# E1a cross-check, revision 4: dimension-6 p -> e+ pi0 corridor",
         "",
-        "Independent recomputation from the frozen `design_gate.json` (revision 3, sha256 `%s`). "
+        "Independent recomputation from the frozen `design_gate.json` (revision 4, sha256 `%s`). "
         "Stdlib only. Outputs: `verification.json`, `decisions.tsv`, `report.md`. It checks derivations only; "
         "the sourced numbers are checked separately." % GATE_SHA256,
         "",
+        "Builder gate pins: commit %s, blob `%s`. Corridor gate pins: commit %s, blob `%s`." % (
+            pins["builder_commit"], pins["builder_blob_sha256"],
+            pins["corridor_commit"], pins["corridor_blob_sha256"]),
+        "",
         "Absolute partial lifetimes below are conditional on the inherited normalization `tau_ref`, which is not "
-        "derived here. They are not benchmark predictions: the builder's gate v1.1 (commit 3a04690) forbids a "
-        "universal normalization.",
+        "derived here. They are not benchmark predictions: the builder gate v1.4 (commit d6f2f64) forbids a universal "
+        "normalization.",
+        "",
+        "## Reachability controls (builder gate d6f2f64)",
+        "",
+        "Each control is classified by this verifier and compared with the builder's expected class, given here in the revision-4 labels (class_vocabulary_map in the gate). The builder's controls are classifier fixtures, not physical predictions. "
+        "Two of the point rows are boundary cases implied by the builder's rules; their provenance says so.",
+        "",
+        controls_table(controls),
+        "",
+        "All controls reproduced: %s." % ("yes" if controls["all_ok"] else "no"),
         "",
         "## Normalization-free results",
         "",
@@ -349,7 +478,9 @@ def render_report(anchors, audit, summary, corridor):
         "- SM non-SUSY within-tolerance anchors: %s." % (", ".join(summary["sm_nonsusy_within_tolerance"]) or "none"),
         "",
         "Each class holds only at the stated normalization. The window table gives, for each physical anchor, the "
-        "range of tau_ref factors over which it stays HYPERK_10YR_FALSIFIABLE.",
+        "range of tau_ref factors over which it stays HYPERK_10YR_FALSIFIABLE. The lower end is open, because tau "
+        "equal to the Super-Kamiokande limit is AT_THRESHOLD_NOT_EXCLUDED; the upper end is closed, because the within "
+        "band includes the 10-year sensitivity.",
         "",
         "## Anchor table (conditional on tau_ref)",
         "",
@@ -390,7 +521,14 @@ def render_report(anchors, audit, summary, corridor):
         "8. Dimension-5 triplet exchange and RPV p -> nubar K+ are outside this check (Lane E1b).",
         "9. This is a verifier. It does not validate the builder's corridor; it recomputes the same quantities from the frozen inputs.",
         "10. Revision 1 was committed with its outputs in 47b5574, so its pre-generation freeze cannot be shown from history. "
-        "Revision 2 was committed alone in 22e07c1, before any revision-2 output. Revision 3 changes labels and scope only; it was committed alone in d974326, before any revision-3 output.",
+        "Revision 2 was committed alone in 22e07c1, before any revision-2 output. Revision 3 changes labels and scope only; "
+        "it was committed alone in d974326, before any revision-3 output. Revision 4 changes the boundary labels and adds "
+        "the closed-interval classes; it was committed alone in d39c50d, before any revision-4 output. The revision-3 "
+        "statement that its upper edge matched the corridor gate was wrong and is withdrawn.",
+        "11. Closed intervals carry no Hyper-K reach label. The builder gate defines none, so an interval is not classified "
+        "against the 10-year sensitivity here.",
+        "12. The corridor gate e23c9f2 gives no class for a lifetime equal to the Super-Kamiokande limit. This lane follows "
+        "the builder gate there (AT_THRESHOLD_NOT_EXCLUDED).",
         "",
     ]
     return "\n".join(text)
@@ -411,6 +549,7 @@ def main(argv=None):
     audit = scaling_audit()
     corridor = corridor_rows()
     summary = summarize(anchors)
+    controls = reachability_controls()
     payload = {
         "design_gate_sha256": GATE_SHA256,
         "inputs": {
@@ -424,6 +563,8 @@ def main(argv=None):
             "M_SUSY_GeV": M_SUSY,
             "triple_tolerance_alpha_inv": TRIPLE_TOL,
         },
+        "gate_pins": gate_pins(),
+        "reachability_controls": controls,
         "scaling_audit": audit,
         "anchors": anchors,
         "corridor": corridor,
@@ -438,8 +579,10 @@ def main(argv=None):
     print(anchor_table(anchors))
     print("flipped_by_scaling:", summary["flipped_by_scaling"])
     print("not_robust_to_band:", summary["not_robust_to_band"])
+    print("reachability controls reproduced:", "yes" if controls["all_ok"] else "no")
     print("wrote verification.json, decisions.tsv, report.md to", out)
+    return 0 if controls["all_ok"] else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -1,4 +1,4 @@
-"""Handoff tamper and replay tests for the Lane E1a cross-check, revision 3. Run through reproduce.py with -W error.
+"""Handoff tamper and replay tests for the Lane E1a cross-check, revision 4. Run through reproduce.py with -W error.
 
 Each tamper test edits an in-memory copy of a committed output, or a string copy of a committed
 text file, and checks that the replay reports the change. Nothing committed is written. The replay
@@ -56,7 +56,7 @@ def test_committed_directory_replays_clean():
 
 def test_regenerated_outputs_replay_clean(tmp_path):
     # Regenerate into a scratch folder and replay that handoff: the writer and the replay must agree.
-    v.main(["--out", str(tmp_path)])
+    assert v.main(["--out", str(tmp_path)]) == 0
     assert hc.check_directory(tmp_path) == []
 
 
@@ -200,3 +200,63 @@ def test_nonfinite_constants_are_rejected_by_the_loader():
     for token in ('{"x": NaN}', '{"x": Infinity}', '{"x": -Infinity}'):
         with pytest.raises(ValueError):
             json.loads(token, parse_constant=hc._reject)
+
+
+def test_dropped_reachability_control_is_detected():
+    assert "reachability_controls.intervals.count" in _tampered(
+        lambda d: d["reachability_controls"]["intervals"].pop())
+
+
+def test_dropped_reachability_point_is_detected():
+    assert "reachability_controls.points.count" in _tampered(
+        lambda d: d["reachability_controls"]["points"].pop())
+
+
+def test_tampered_reachability_outcome_is_detected():
+    problems = _tampered(lambda d: d["reachability_controls"]["points"][3].__setitem__(
+        "got", "HYPERK_10YR_FALSIFIABLE"))
+    assert "reachability_controls.points[3].got" in problems
+
+
+def test_tampered_reachability_flag_is_detected():
+    assert "reachability_controls.all_ok" in _tampered(
+        lambda d: d["reachability_controls"].__setitem__("all_ok", False))
+
+
+def test_extra_reachability_key_is_detected():
+    assert "reachability_controls.unexpected.notes" in _tampered(
+        lambda d: d["reachability_controls"].__setitem__("notes", "added"))
+
+
+def test_missing_reachability_controls_is_detected():
+    assert "reachability_controls not an object" in _tampered(lambda d: d.pop("reachability_controls"))
+
+
+def test_tampered_gate_pin_is_detected():
+    assert "gate_pins.builder_commit" in _tampered(
+        lambda d: d["gate_pins"].__setitem__("builder_commit", "0000000"))
+
+
+def test_missing_gate_pins_is_detected():
+    assert "gate_pins not an object" in _tampered(lambda d: d.pop("gate_pins"))
+
+
+def test_tampered_decisions_control_row_is_detected():
+    text = _read("decisions.tsv")
+    tampered = text.replace("reproduced=yes", "reproduced=no", 1)
+    assert tampered != text
+    assert hc.validate_decisions(tampered)
+
+
+def test_tampered_window_bracket_in_report_is_detected():
+    text = _read("report.md")
+    tampered = text.replace("(1.7051e+11, 5.5416e+11]", "[1.7051e+11, 5.5416e+11)")
+    assert tampered != text
+    assert hc.validate_report(tampered)
+
+
+def test_tampered_controls_table_in_report_is_detected():
+    text = _read("report.md")
+    tampered = text.replace("| yes |", "| no |", 1)
+    assert tampered != text
+    assert hc.validate_report(tampered)

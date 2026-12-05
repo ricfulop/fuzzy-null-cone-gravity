@@ -1,5 +1,5 @@
 {
-  "design_gate_sha256": "0e5d8e280bb0521407e7b26fb24c17ebc80fd12191dd7112871df361197f09a7",
+  "design_gate_sha256": "aad1c85892d317e83fdcd9c1871263a4db0aabff9a449e1ae556bea3dd35f0a1",
   "inputs": {
     "tau_superK_yr": 2.4e+34,
     "tau_hyperK_10yr_candidate_yr": 7.8e+34,
@@ -10,6 +10,104 @@
     "normalization_band_factor": 3.0,
     "M_SUSY_GeV": 1000.0,
     "triple_tolerance_alpha_inv": 1.0
+  },
+  "gate_pins": {
+    "builder_commit": "d6f2f64",
+    "builder_blob_sha256": "899817eb3065c8edc58caedf7003a09f23157e046e8a66a21f612589d682e93b",
+    "corridor_commit": "e23c9f2",
+    "corridor_blob_sha256": "85100942bd78e5fe82268226cba9c3cd861f1dce926f97113a0b07fa4f805c8d"
+  },
+  "reachability_controls": {
+    "points": [
+      {
+        "tau_years": 1e+34,
+        "expected": "EXCLUDED_NOW",
+        "got": "EXCLUDED_NOW",
+        "provenance": "builder control",
+        "ok": true
+      },
+      {
+        "tau_years": 5e+34,
+        "expected": "HYPERK_10YR_FALSIFIABLE",
+        "got": "HYPERK_10YR_FALSIFIABLE",
+        "provenance": "builder control",
+        "ok": true
+      },
+      {
+        "tau_years": 2e+35,
+        "expected": "BEYOND_HYPERK_10YR",
+        "got": "BEYOND_HYPERK_10YR",
+        "provenance": "builder control",
+        "ok": true
+      },
+      {
+        "tau_years": 2.4e+34,
+        "expected": "AT_THRESHOLD_NOT_EXCLUDED",
+        "got": "AT_THRESHOLD_NOT_EXCLUDED",
+        "provenance": "implied: the singleton of the builder interval control [2.4e34, 2.4e34]",
+        "ok": true
+      },
+      {
+        "tau_years": 7.8e+34,
+        "expected": "HYPERK_10YR_FALSIFIABLE",
+        "got": "HYPERK_10YR_FALSIFIABLE",
+        "provenance": "implied: the builder's at-or-below rule; not a builder fixture",
+        "ok": true
+      }
+    ],
+    "intervals": [
+      {
+        "interval_years": [
+          1e+34,
+          1.5e+34
+        ],
+        "expected": "ALREADY_EXCLUDED",
+        "got": "ALREADY_EXCLUDED",
+        "provenance": "builder control",
+        "ok": true
+      },
+      {
+        "interval_years": [
+          2.3e+34,
+          2.5e+34
+        ],
+        "expected": "THRESHOLD_STRADDLING_UNRESOLVED",
+        "got": "THRESHOLD_STRADDLING_UNRESOLVED",
+        "provenance": "builder control",
+        "ok": true
+      },
+      {
+        "interval_years": [
+          2.4e+34,
+          2.4e+34
+        ],
+        "expected": "AT_THRESHOLD_NOT_EXCLUDED",
+        "got": "AT_THRESHOLD_NOT_EXCLUDED",
+        "provenance": "builder control",
+        "ok": true
+      },
+      {
+        "interval_years": [
+          2.4e+34,
+          3e+34
+        ],
+        "expected": "NOT_EXCLUDED_BY_CURRENT_LIMIT",
+        "got": "NOT_EXCLUDED_BY_CURRENT_LIMIT",
+        "provenance": "builder control",
+        "ok": true
+      },
+      {
+        "interval_years": [
+          3e+34,
+          3.5e+34
+        ],
+        "expected": "NOT_EXCLUDED_BY_CURRENT_LIMIT",
+        "got": "NOT_EXCLUDED_BY_CURRENT_LIMIT",
+        "provenance": "builder control",
+        "ok": true
+      }
+    ],
+    "all_ok": true
   },
   "scaling_audit": [
     {

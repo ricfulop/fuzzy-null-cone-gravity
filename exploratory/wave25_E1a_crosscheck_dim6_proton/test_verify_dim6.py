@@ -1,7 +1,8 @@
-"""Tests for the Lane E1a cross-check. Run by run.sh with -W error and 0 skips."""
+"""Tests for the Lane E1a cross-check, revision 4. Run by reproduce.py with -W error and 0 skips."""
 import hashlib
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -18,6 +19,13 @@ BANNED = "".join(chr(c) for c in (111, 114, 120))
 ORACLE_POINTS = ((1.0e16, 26.0), (2.0e16, 50.0), (5.0e15, 42.0))
 REV1_SHA256 = "1246a587e38ffa0f84c0dea467e27e9e70be427fa1046153ede7f83bfadac28a"
 REV2_SHA256 = "01f113d92d3436898146e0eda7f19cecbf59e6f7a2d9a41afc4bb023b670dcf5"
+REV3_SHA256 = "0e5d8e280bb0521407e7b26fb24c17ebc80fd12191dd7112871df361197f09a7"
+BUILDER_BLOB_SHA256 = "899817eb3065c8edc58caedf7003a09f23157e046e8a66a21f612589d682e93b"
+CORRIDOR_BLOB_SHA256 = "85100942bd78e5fe82268226cba9c3cd861f1dce926f97113a0b07fa4f805c8d"
+WINDOW_HEADING = "## Normalization windows for HYPERK_10YR_FALSIFIABLE"
+WINDOW_CELL = re.compile(r"\((\d\.\d{4}e[+-]\d{2}), (\d\.\d{4}e[+-]\d{2})\] \|$")
+POINT_ORDER = {"EXCLUDED_NOW": 0, "AT_THRESHOLD_NOT_EXCLUDED": 1,
+               "HYPERK_10YR_FALSIFIABLE": 2, "BEYOND_HYPERK_10YR": 3}
 
 
 def _reject(token):
@@ -38,6 +46,15 @@ def _mutant(m, a):
     return 1.0e35 * (m / 1.0e16) ** 4 * (38.0 / a) ** 2
 
 
+def _rev3_point_class(tau):
+    """Revision-3 labels kept as a live mutant: the limit itself reads HYPERK, the sensitivity itself reads BEYOND."""
+    if tau < v.TAU_SK:
+        return "EXCLUDED_NOW"
+    if tau < v.TAU_HK10:
+        return "HYPERK_10YR_FALSIFIABLE"
+    return "BEYOND_HYPERK_10YR"
+
+
 def _agrees(impl):
     return all(math.isclose(impl(m, a), _oracle(m, a), rel_tol=1e-12) for m, a in ORACLE_POINTS)
 
@@ -51,6 +68,12 @@ def test_gate_hash_recorded_in_outputs():
 def test_outputs_are_strict_json():
     data = _load_strict(HERE / "verification.json")
     json.dumps(data, allow_nan=False)
+
+
+def test_report_header_names_revision_four_and_gate_sha():
+    text = (HERE / "report.md").read_text(encoding="utf-8")
+    assert text.startswith("# E1a cross-check, revision 4:")
+    assert hashlib.sha256((HERE / "design_gate.json").read_bytes()).hexdigest() in text
 
 
 def test_physical_closed_form_reference():
@@ -145,9 +168,8 @@ def test_corridor_monotone_in_alpha():
 
 
 def test_classification_monotone_in_mass():
-    order = {"EXCLUDED_NOW": 0, "HYPERK_10YR_FALSIFIABLE": 1, "BEYOND_HYPERK_10YR": 2}
     masses = [10.0 ** (14.0 + 0.05 * n) for n in range(60)]
-    indices = [order[v.survival_class(v.tau_physical(m, 26.0))] for m in masses]
+    indices = [POINT_ORDER[v.survival_class(v.tau_physical(m, 26.0))] for m in masses]
     assert indices == sorted(indices)
 
 
@@ -159,6 +181,13 @@ def test_decisions_table_unique_and_well_formed():
     ids = [line.split("\t")[0] for line in body]
     assert len(ids) == len(set(ids))
     assert len(body) == len(set(body))
+
+
+def test_decisions_record_every_control_as_reproduced():
+    lines = (HERE / "decisions.tsv").read_text(encoding="utf-8").splitlines()
+    controls = [line for line in lines[1:] if line.split("\t")[1] == "control"]
+    assert len(controls) == 10
+    assert all("reproduced=yes" in line for line in controls)
 
 
 def test_gate_inputs_carry_status_or_source():
@@ -175,6 +204,7 @@ def test_scale_gain_matches_builder_reference():
 
 
 def test_normalization_window_brackets_class():
+    # Window (lo, hi]: open at the lower end (the limit itself is AT_THRESHOLD), closed at the upper end.
     for a in _load_strict(HERE / "verification.json")["anchors"]:
         if "class_physical" not in a:
             continue
@@ -187,17 +217,37 @@ def test_normalization_window_brackets_class():
         assert v.survival_class(tau * hi * (1 + 1e-6)) == "BEYOND_HYPERK_10YR"
 
 
+def test_window_rows_are_open_below_and_closed_above():
+    lines = (HERE / "report.md").read_text(encoding="utf-8").splitlines()
+    start = lines.index(WINDOW_HEADING)
+    table = []
+    for line in lines[start + 2:]:
+        if not line.startswith("|"):
+            break
+        table.append(line)
+    body = table[2:]  # header and rule line are skipped
+    assert len(body) == 6
+    for line in body:
+        assert WINDOW_CELL.search(line), line
+
+
 def test_class_vocabulary_covers_every_class():
     mapping = v.GATE["class_vocabulary_map"]
-    assert set(mapping) == {"EXCLUDED_NOW", "HYPERK_10YR_FALSIFIABLE", "BEYOND_HYPERK_10YR", "incomplete"}
+    assert set(mapping) == {
+        "EXCLUDED_NOW", "AT_THRESHOLD_NOT_EXCLUDED", "HYPERK_10YR_FALSIFIABLE", "BEYOND_HYPERK_10YR",
+        "ALREADY_EXCLUDED", "THRESHOLD_STRADDLING_UNRESOLVED", "NOT_EXCLUDED_BY_CURRENT_LIMIT", "incomplete",
+    }
+    assert set(v.POINT_CLASSES) | set(v.INTERVAL_CLASSES) <= set(mapping)
 
 
-def test_gate_revision_three_supersedes_revision_two():
+def test_gate_revision_four_supersedes_revision_three():
     gate = _load_strict(HERE / "design_gate.json")
-    assert gate["revision"] == 3
-    assert gate["supersedes"]["revision"] == 2
-    assert gate["supersedes"]["sha256"] == REV2_SHA256
-    assert gate["earlier_revisions"][0]["sha256"] == REV1_SHA256
+    assert gate["revision"] == 4
+    assert gate["status"] == "FROZEN_BEFORE_REVISION_4_OUTPUTS"
+    assert gate["supersedes"]["revision"] == 3
+    assert gate["supersedes"]["sha256"] == REV3_SHA256
+    earlier = {row["revision"]: row["sha256"] for row in gate["earlier_revisions"]}
+    assert earlier == {2: REV2_SHA256, 1: REV1_SHA256}
 
 
 def test_no_banned_token_in_folder_names_or_contents():
@@ -217,7 +267,7 @@ def test_no_bytecode_or_pytest_cache_left_behind():
 
 
 def test_numeric_inputs_match_frozen_values():
-    # Revision 3 changed labels and scope only (board #471); these are the frozen numbers.
+    # Revision 4 changed boundary labels and scope only; these are the frozen numbers, unchanged since revision 3.
     assert (v.TAU_SK, v.TAU_HK10, v.TAU_HK20) == (2.4e34, 7.8e34, 1.0e35)
     assert (v.TAU_REF, v.M_REF, v.A_REF) == (1.0e35, 1.0e16, 38.0)
     assert v.A_MZ == [59.020, 29.585, 8.475]
@@ -231,12 +281,86 @@ def test_hyperk20_is_labelled_without_confidence_level():
     assert gate["inputs"]["tau_hyperK_20yr_snowmass_yr"]["confidence_level"].startswith("not stated")
     assert "not like-for-like" in gate["scale_gain_reference"]["comparability"]
     assert "excluded from this statement" in gate["scope"]["channel_convention"]
-    assert gate["scope"]["classification_scope"].startswith("point predictions only")
+    assert gate["scope"]["classification_scope"].startswith("point predictions against")
+    assert "The 20-year reach is a reference only." in gate["scope"]["classification_scope"]
 
 
 def test_report_carries_the_confidence_level_caveat():
     text = (HERE / "report.md").read_text(encoding="utf-8")
     assert text.count("confidence level not stated") >= 2
+
+
+def test_gate_pins_recorded_and_pinned():
+    assert _load_strict(HERE / "verification.json")["gate_pins"] == v.gate_pins()
+    pins = v.gate_pins()
+    assert pins["builder_commit"] == "d6f2f64"
+    assert pins["builder_blob_sha256"] == BUILDER_BLOB_SHA256
+    assert pins["corridor_commit"] == "e23c9f2"
+    assert pins["corridor_blob_sha256"] == CORRIDOR_BLOB_SHA256
+
+
+def test_reachability_controls_are_reproduced_exactly():
+    controls = v.reachability_controls()
+    assert controls["all_ok"] is True
+    assert len(controls["points"]) == 5
+    assert len(controls["intervals"]) == 5
+    provenance = [row["provenance"] for row in controls["points"]]
+    assert provenance.count("builder control") == 3
+    assert sum(1 for p in provenance if p.startswith("implied")) == 2
+    assert all(row["provenance"] == "builder control" for row in controls["intervals"])
+
+
+def test_reachability_controls_recorded_in_outputs():
+    recorded = _load_strict(HERE / "verification.json")["reachability_controls"]
+    assert recorded == v.reachability_controls()
+
+
+@pytest.mark.parametrize("lo, hi, expected", [
+    (1.0e34, 1.5e34, "ALREADY_EXCLUDED"),
+    (1.0e34, 2.4e34, "THRESHOLD_STRADDLING_UNRESOLVED"),
+    (2.3e34, 2.4e34, "THRESHOLD_STRADDLING_UNRESOLVED"),
+    (2.3e34, 2.5e34, "THRESHOLD_STRADDLING_UNRESOLVED"),
+    (2.4e34, 2.4e34, "AT_THRESHOLD_NOT_EXCLUDED"),
+    (2.4e34, 3.0e34, "NOT_EXCLUDED_BY_CURRENT_LIMIT"),
+    (3.0e34, 3.5e34, "NOT_EXCLUDED_BY_CURRENT_LIMIT"),
+])
+def test_interval_classes_follow_the_closed_rules(lo, hi, expected):
+    assert v.interval_class(lo, hi) == expected
+
+
+def test_interval_vocabulary_has_no_hyperk_reach_label():
+    grid = [1.0e34, 2.3e34, 2.4e34, 2.5e34, 3.0e34, 7.8e34, 2.0e35]
+    seen = {v.interval_class(lo, hi) for lo in grid for hi in grid if lo <= hi}
+    assert seen <= set(v.INTERVAL_CLASSES)
+    assert not any("HYPERK" in label or "BEYOND" in label for label in seen)
+
+
+@pytest.mark.parametrize("lo, hi, error", [
+    (3.0e34, 2.0e34, ValueError),
+    (math.nan, 2.0e34, ValueError),
+    (1.0e34, math.inf, ValueError),
+    (0.0, 2.0e34, ValueError),
+    (True, 2.0e34, TypeError),
+    ("1e34", 2.0e34, TypeError),
+])
+def test_interval_rejects_invalid_input(lo, hi, error):
+    with pytest.raises(error):
+        v.interval_class(lo, hi)
+
+
+def test_point_boundaries_are_exact_float_comparisons():
+    assert v.survival_class(v.TAU_SK) == "AT_THRESHOLD_NOT_EXCLUDED"
+    assert v.survival_class(math.nextafter(v.TAU_SK, 0.0)) == "EXCLUDED_NOW"
+    assert v.survival_class(math.nextafter(v.TAU_SK, math.inf)) == "HYPERK_10YR_FALSIFIABLE"
+    assert v.survival_class(v.TAU_HK10) == "HYPERK_10YR_FALSIFIABLE"
+    assert v.survival_class(math.nextafter(v.TAU_HK10, math.inf)) == "BEYOND_HYPERK_10YR"
+
+
+def test_live_mutation_of_boundary_labels_is_detected():
+    assert v.survival_class(v.TAU_SK) != _rev3_point_class(v.TAU_SK)
+    assert v.survival_class(v.TAU_HK10) != _rev3_point_class(v.TAU_HK10)
+    above = math.nextafter(v.TAU_HK10, math.inf)
+    assert v.survival_class(above) == _rev3_point_class(above)
 
 
 @pytest.mark.parametrize("bad", [math.nan, math.inf, -math.inf, 0.0, -1.0])

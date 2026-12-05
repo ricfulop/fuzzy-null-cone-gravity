@@ -1,15 +1,36 @@
-# E1a cross-check, revision 3: dimension-6 p -> e+ pi0 corridor
+# E1a cross-check, revision 4: dimension-6 p -> e+ pi0 corridor
 
-Independent recomputation from the frozen `design_gate.json` (revision 3, sha256 `0e5d8e280bb0521407e7b26fb24c17ebc80fd12191dd7112871df361197f09a7`). Stdlib only. Outputs: `verification.json`, `decisions.tsv`, `report.md`. It checks derivations only; the sourced numbers are checked separately.
+Independent recomputation from the frozen `design_gate.json` (revision 4, sha256 `aad1c85892d317e83fdcd9c1871263a4db0aabff9a449e1ae556bea3dd35f0a1`). Stdlib only. Outputs: `verification.json`, `decisions.tsv`, `report.md`. It checks derivations only; the sourced numbers are checked separately.
 
-Absolute partial lifetimes below are conditional on the inherited normalization `tau_ref`, which is not derived here. They are not benchmark predictions: the builder's gate v1.1 (commit 3a04690) forbids a universal normalization.
+Builder gate pins: commit d6f2f64, blob `899817eb3065c8edc58caedf7003a09f23157e046e8a66a21f612589d682e93b`. Corridor gate pins: commit e23c9f2, blob `85100942bd78e5fe82268226cba9c3cd861f1dce926f97113a0b07fa4f805c8d`.
+
+Absolute partial lifetimes below are conditional on the inherited normalization `tau_ref`, which is not derived here. They are not benchmark predictions: the builder gate v1.4 (commit d6f2f64) forbids a universal normalization.
+
+## Reachability controls (builder gate d6f2f64)
+
+Each control is classified by this verifier and compared with the builder's expected class, given here in the revision-4 labels (class_vocabulary_map in the gate). The builder's controls are classifier fixtures, not physical predictions. Two of the point rows are boundary cases implied by the builder's rules; their provenance says so.
+
+| control | input [yr] | expected | got | provenance | reproduced |
+|---|---|---|---|---|---|
+| point | 1.0000e+34 | EXCLUDED_NOW | EXCLUDED_NOW | builder control | yes |
+| point | 5.0000e+34 | HYPERK_10YR_FALSIFIABLE | HYPERK_10YR_FALSIFIABLE | builder control | yes |
+| point | 2.0000e+35 | BEYOND_HYPERK_10YR | BEYOND_HYPERK_10YR | builder control | yes |
+| point | 2.4000e+34 | AT_THRESHOLD_NOT_EXCLUDED | AT_THRESHOLD_NOT_EXCLUDED | implied: the singleton of the builder interval control [2.4e34, 2.4e34] | yes |
+| point | 7.8000e+34 | HYPERK_10YR_FALSIFIABLE | HYPERK_10YR_FALSIFIABLE | implied: the builder's at-or-below rule; not a builder fixture | yes |
+| interval | [1.0000e+34, 1.5000e+34] | ALREADY_EXCLUDED | ALREADY_EXCLUDED | builder control | yes |
+| interval | [2.3000e+34, 2.5000e+34] | THRESHOLD_STRADDLING_UNRESOLVED | THRESHOLD_STRADDLING_UNRESOLVED | builder control | yes |
+| interval | [2.4000e+34, 2.4000e+34] | AT_THRESHOLD_NOT_EXCLUDED | AT_THRESHOLD_NOT_EXCLUDED | builder control | yes |
+| interval | [2.4000e+34, 3.0000e+34] | NOT_EXCLUDED_BY_CURRENT_LIMIT | NOT_EXCLUDED_BY_CURRENT_LIMIT | builder control | yes |
+| interval | [3.0000e+34, 3.5000e+34] | NOT_EXCLUDED_BY_CURRENT_LIMIT | NOT_EXCLUDED_BY_CURRENT_LIMIT | builder control | yes |
+
+All controls reproduced: yes.
 
 ## Normalization-free results
 
 - Scaling. The physical dimension-6 form has tau/B proportional to M_X^4 (alpha_G^-1)^2, that is alpha_G^-2. The Pillar 4 form is proportional to alpha_G^+2. The sign of the alpha_G exponent is the only scaling difference, and it does not depend on tau_ref.
 - Scale gain at fixed alpha_G^-1, (tau_HK / tau_SK)^(1/4), against the builder's conditional values:
 
-| quantity | recomputed | builder v1.1 | absolute difference |
+| quantity | recomputed | builder v1.1 reference (3a04690) | absolute difference |
 |---|---|---|---|
 | Hyper-K 10 yr over Super-K | 1.342674807141 | 1.342674807141 | 0.0e+00 |
 | Hyper-K 20 yr over Super-K (confidence level not stated; reference only) | 1.428720214849 | 1.428720214849 | 0.0e+00 |
@@ -32,7 +53,7 @@ Absolute partial lifetimes below are conditional on the inherited normalization 
 - Within-tolerance pairwise anchors (not triple meetings): MSSM_1TeV:alpha1=alpha2, MSSM_1TeV:alpha1=alpha3, MSSM_1TeV:alpha2=alpha3.
 - SM non-SUSY within-tolerance anchors: none.
 
-Each class holds only at the stated normalization. The window table gives, for each physical anchor, the range of tau_ref factors over which it stays HYPERK_10YR_FALSIFIABLE.
+Each class holds only at the stated normalization. The window table gives, for each physical anchor, the range of tau_ref factors over which it stays HYPERK_10YR_FALSIFIABLE. The lower end is open, because tau equal to the Super-Kamiokande limit is AT_THRESHOLD_NOT_EXCLUDED; the upper end is closed, because the within band includes the 10-year sensitivity.
 
 ## Anchor table (conditional on tau_ref)
 
@@ -49,12 +70,12 @@ Each class holds only at the stated normalization. The window table gives, for e
 
 | anchor | tau physical at tau_ref [yr] | tau_ref factors giving HYPERK_10YR_FALSIFIABLE |
 |---|---|---|
-| SM_nonSUSY:alpha1=alpha2 | 1.4075e+23 | [1.7051e+11, 5.5416e+11) |
-| SM_nonSUSY:alpha1=alpha3 | 3.9310e+28 | [6.1054e+05, 1.9842e+06) |
-| SM_nonSUSY:alpha2=alpha3 | 1.3593e+39 | [1.7657e-05, 5.7385e-05) |
-| MSSM_1TeV:alpha1=alpha2 | 4.4156e+34 | [5.4353e-01, 1.7665e+00) |
-| MSSM_1TeV:alpha1=alpha3 | 2.0694e+35 | [1.1598e-01, 3.7693e-01) |
-| MSSM_1TeV:alpha2=alpha3 | 1.9205e+36 | [1.2497e-02, 4.0615e-02) |
+| SM_nonSUSY:alpha1=alpha2 | 1.4075e+23 | (1.7051e+11, 5.5416e+11] |
+| SM_nonSUSY:alpha1=alpha3 | 3.9310e+28 | (6.1054e+05, 1.9842e+06] |
+| SM_nonSUSY:alpha2=alpha3 | 1.3593e+39 | (1.7657e-05, 5.7385e-05] |
+| MSSM_1TeV:alpha1=alpha2 | 4.4156e+34 | (5.4353e-01, 1.7665e+00] |
+| MSSM_1TeV:alpha1=alpha3 | 2.0694e+35 | (1.1598e-01, 3.7693e-01] |
+| MSSM_1TeV:alpha2=alpha3 | 1.9205e+36 | (1.2497e-02, 4.0615e-02] |
 
 ## Scaling audit at M_X = 1e16 GeV (conditional on tau_ref)
 
@@ -91,4 +112,6 @@ Mass thresholds at which each bound is reached, for each scaling form. Every alp
 7. Gauge-boson mass matching and the M_X/M_U threshold relation are not derived. The one-loop meeting scale is used as M_X, so anchor lifetimes are conditional on that identification.
 8. Dimension-5 triplet exchange and RPV p -> nubar K+ are outside this check (Lane E1b).
 9. This is a verifier. It does not validate the builder's corridor; it recomputes the same quantities from the frozen inputs.
-10. Revision 1 was committed with its outputs in 47b5574, so its pre-generation freeze cannot be shown from history. Revision 2 was committed alone in 22e07c1, before any revision-2 output. Revision 3 changes labels and scope only; it was committed alone in d974326, before any revision-3 output.
+10. Revision 1 was committed with its outputs in 47b5574, so its pre-generation freeze cannot be shown from history. Revision 2 was committed alone in 22e07c1, before any revision-2 output. Revision 3 changes labels and scope only; it was committed alone in d974326, before any revision-3 output. Revision 4 changes the boundary labels and adds the closed-interval classes; it was committed alone in d39c50d, before any revision-4 output. The revision-3 statement that its upper edge matched the corridor gate was wrong and is withdrawn.
+11. Closed intervals carry no Hyper-K reach label. The builder gate defines none, so an interval is not classified against the 10-year sensitivity here.
+12. The corridor gate e23c9f2 gives no class for a lifetime equal to the Super-Kamiokande limit. This lane follows the builder gate there (AT_THRESHOLD_NOT_EXCLUDED).
