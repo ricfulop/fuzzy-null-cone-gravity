@@ -66,3 +66,21 @@ def test_photon_pole_pins_graviton_record(tmp_path, monkeypatch):
     (tmp_path / "results" / name).write_bytes(raw.replace(b"0.99999999999999999979981", b"0.99999999999999999979982"))
     monkeypatch.setattr(PP, "HERE", str(tmp_path))
     assert PP.graviton_reference(name)[0] != sha
+
+
+def test_photon_pole_grade_semantics():
+    """@quartz #3079/#3088, @helix #3083/#3095, @basalt #3075: c2 is compared with c_mm c_pp (= beta_e^2 + beta_o^2),
+    sign-neutral, with a unit-modulus guard; the photon pole is blind to rotations on the unit circle."""
+    one, z = mp.mpf(1), mp.mpf(0)
+    ok = dict(r0=one, lin=z, quad=one)
+    for be, bo in ((1, 0), (-1, 0), (0, 1), (mp.mpf("0.6"), mp.mpf("0.8"))):  # parity-even, odd, mixed rotation
+        c_pp, c_mm = mp.mpc(be, bo), mp.mpc(be, -bo)
+        g = PP.grade(c2=c_mm * c_pp, c_mm=c_mm, c_pp=c_pp, **ok)
+        assert g["pass_1e-20"] and g["c2_consistent_with_graviton_1e-18"]
+    for bad in (mp.mpf(0), mp.mpf(17), mp.mpc(0, 1)):  # wrong modulus or imaginary c2 fail pass_1e-20
+        assert not PP.grade(c2=bad, c_mm=one, c_pp=one, **ok)["pass_1e-20"]
+    # a common phase c_mm = c_pp = i gives c_mm c_pp = -1: c2 = -1 is consistent, c2 = +1 is not
+    i = mp.mpc(0, 1)
+    assert PP.grade(c2=-one, c_mm=i, c_pp=i, **ok)["c2_consistent_with_graviton_1e-18"]
+    assert not PP.grade(c2=one, c_mm=i, c_pp=i, **ok)["c2_consistent_with_graviton_1e-18"]
+    assert not PP.grade(r0=one, lin=mp.mpf("1e-10"), quad=one, c2=one, c_mm=one, c_pp=one)["pass_1e-20"]

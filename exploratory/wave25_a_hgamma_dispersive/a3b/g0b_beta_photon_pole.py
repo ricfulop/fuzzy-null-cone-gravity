@@ -8,9 +8,10 @@ Helicity selection, internal photon P (left outgoing -P, right outgoing +P):
   left beta    (g1-, P-, h2-) x right beta    (g3+, -P+, h4+)  -> beta^2
   mixed terms need a minimal gamma gamma h vertex with equal photon helicities -> 0, so no beta-linear part.
 Checks: (R(1) - R(-1))/2 = 0; R(0) * (-8) = minimal cut / (ds12/dz); (R(1) + R(-1) - 2 R(0))/2 * (-8) = c2 * beta-cut
-/ (ds12/dz) with c2 reported and compared with both rows' c^2 and with c_mm c_pp from a pinned graviton record, not with a hard-coded +1: c = +-1
-real is the expected outcome, not a premise (a phase convention could give +-i, c^2 = -1). This pole fixes c^2 only;
-the sign of c comes from the graviton-pole beta-linear residue (@helix #3005, #3029). The beta 3-point in kit normalization is the
+/ (ds12/dz) with c2 compared with c_mm c_pp from a pinned graviton record (left vertex all-minus, right all-plus), not
+with a hard-coded +1. For beta_e R F F + beta_o R F F~, c_pp = beta_e + i beta_o and c_mm = beta_e - i beta_o, so this
+pole measures beta_e^2 + beta_o^2 only; the sign and parity (beta_o = 0) come from the graviton rows (@helix #3005,
+#3029, #3083, #3095; @quartz #3079, #3088; @basalt #3075). The beta 3-point in kit normalization is the
 D50 form. Writes results/a3b_g0b_beta_photon_pole.json. Untracked, single thread; run only under the #668 load guard.
 """
 from __future__ import annotations
@@ -48,6 +49,14 @@ def cuts(L, Lt, lP, ltP):
         rb = m3_beta_kit((HELS[2], -h, HELS[3]), [L[2], lP, L[3]], [Lt[2], ltP, Lt[3]])
         cbeta += lb * rb
     return cmin, cbeta
+
+
+def grade(r0, lin, quad, c2, c_mm, c_pp, tol=mp.mpf(10) ** -20, tol_c=mp.mpf(10) ** -18):
+    """Photon-pole pass flags: beta^0 match, no beta-linear part, Im c2 = 0 and |c2| = 1 (modulus guard, sign-neutral);
+    c2 = c_mm c_pp graded at the graviton record's precision."""
+    return {"pass_1e-20": bool(abs(r0 - 1) < tol and abs(lin) < tol * abs(quad) and abs(mp.im(c2)) < tol
+                               and abs(abs(c2) - 1) < tol),
+            "c2_consistent_with_graviton_1e-18": bool(abs(c2 - c_mm * c_pp) < tol_c)}
 
 
 def graviton_reference(grav_record):
@@ -90,20 +99,22 @@ def build(dps=30, seed=11, rel_r="1e-5", grav_record="a3b_g0b_beta_graviton_pole
     c2 = quad * -8 / (cbeta / dsdz)
     tol = mp.mpf(10) ** -20
     gsha, gdps, c_mm, c_pp = graviton_reference(grav_record)
-    dev_sq = max(abs(c2 - c_mm ** 2), abs(c2 - c_pp ** 2))  # both rows (@helix #3071)
-    dev_prod = abs(c2 - c_mm * c_pp)  # c_mm c_pp = |c|^2 = +1 for a phase map while c^2 = -1: separates c = +-i
+    # the elastic photon pole joins the all-minus beta vertex (left) to the all-plus one (right), so it measures
+    # c_mm * c_pp = beta_e^2 + beta_o^2 (@quartz #3079, @helix #3083/#3095), not either row squared
+    dev_prod = abs(c2 - c_mm * c_pp)
     return {"unit": "A3b G0b: beta-split photon-pole residue (elastic) vs kit cuts", "dps": dps, "seed": seed,
             "config_all_out": list(HELS), "shift": "[1,3>", "pole": "s12 = 0 ([12] = 0)",
             "circle_radius_rel": rel_r, "pole_bracket_abs": mp.nstr(abs(B.ang(Lt[0], Lt[1])), 5),
             "beta0_ratio_minus_1_abs": mp.nstr(abs(r0 - 1), 5),
             "beta_linear_rel": mp.nstr(abs(lin) / abs(quad), 5),
             "c2_real": mp.nstr(mp.re(c2), 25), "c2_imag": mp.nstr(mp.im(c2), 5),
-            "graviton_record": grav_record, "graviton_record_sha256": gsha, "graviton_record_dps": gdps, "c2_minus_c_row_sq_max_abs": mp.nstr(dev_sq, 5),
+            "graviton_record": grav_record, "graviton_record_sha256": gsha, "graviton_record_dps": gdps,
             "c2_minus_c_mm_c_pp_abs": mp.nstr(dev_prod, 5),
-            # three separately falsifiable statements (@helix #3029): beta^0 match, no beta-linear part, c2 = c_grav^2 with
-            # Im c2 = 0 (c real); the graviton record's own precision (D64: 2e-19) bounds the c2 comparison
-            "pass_1e-20": bool(abs(r0 - 1) < tol and abs(lin) < tol * abs(quad) and abs(mp.im(c2)) < tol),
-            "c2_consistent_with_graviton_1e-18": bool(dev_sq < mp.mpf(10) ** -18 and dev_prod < mp.mpf(10) ** -18)}
+            "scope": "photon pole certifies only |c|^2 = c_mm c_pp (blind to rotations on the unit circle); "
+                     "c = +1 and parity-evenness rest on the graviton rows (c_mm = c_pp, Im c = 0)",
+            # beta^0 match, no beta-linear part, Im c2 = 0 and |c2| = 1 (modulus guard, sign-neutral, @basalt #3075);
+            # c2 = c_mm c_pp graded at 1e-18, the graviton record's own precision (D64: 2e-19)
+            **grade(r0, lin, quad, c2, c_mm, c_pp)}
 
 
 if __name__ == "__main__":
