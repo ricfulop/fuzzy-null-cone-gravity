@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D81).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D82).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -44,7 +44,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): mutants M2 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
+Outside this work (later slices): mutants M3 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1, M2, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
 replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
@@ -108,6 +108,7 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # "interval" (M13, D80) skips the endpoint comparison of step (iii) in classify_interval; "clip" (M33, D80) clips
 # each fixed-lightest straddle to its closed box edge before T24 classifies it.
 # "kill" (M1, D81) sets the kill sum equal to the survival edge, with no buffer; every reader of th sees it.
+# "survival" (M2, D82) sets the survival edge equal to the kill sum, with no buffer; every reader of th sees it.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -122,13 +123,15 @@ MUTANTS = {
     "M13": ("interval", "compare_ends=False"),
     "M33": ("clip", "straddles clipped to the closed box"),
     "M1": ("kill", "kill_sum set equal to the survival edge, no buffer"),
+    "M2": ("survival", "survival edge set equal to the kill sum, no buffer"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
              "M30": ["T22"],
              "M38": ["T32"], "M39": ["T32"], "M42": ["T32"],
              "M13": ["T17"], "M33": ["T24"],
-             "M1": ["T17", "T22", "T24", "T32", "T33", "points", "rows"]}
+             "M1": ["T17", "T22", "T24", "T32", "T33", "points", "rows"],
+             "M2": ["T17", "T22", "T24", "T32", "T33", "points", "rows"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill.
 KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -1365,6 +1368,7 @@ def run_checks(gate28, gate29, mutant=None):
     compare_ends = True
     clip = False
     kill_sum_at_survival = False
+    survival_at_kill = False
     rendering = "exact"
     if mutant is not None:
         kind, target = MUTANTS[mutant]
@@ -1377,6 +1381,8 @@ def run_checks(gate28, gate29, mutant=None):
             central_closed = True    # M42: a sum equal to a central floor is MARGINAL_OSC
         elif kind == "kill":
             kill_sum_at_survival = True   # M1 (D81): the kill sum is the survival edge, with no buffer
+        elif kind == "survival":
+            survival_at_kill = True       # M2 (D82): the survival edge is the kill sum, with no buffer
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -1386,6 +1392,8 @@ def run_checks(gate28, gate29, mutant=None):
     th = thresholds(gate29)
     if kill_sum_at_survival:
         th = {o: dict(t, kill_sum=t["survival"]) for o, t in th.items()}
+    if survival_at_kill:
+        th = {o: dict(t, survival=t["kill_sum"]) for o, t in th.items()}
     refs_by_id = {r["id"]: r for r in refs}
     fails = {}
     fails["constants"] = check_constants_in_gate(gate29)
@@ -1451,7 +1459,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D81",
+        "decision": "D82",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1474,7 +1482,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M2-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M13, M14, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M3-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M13, M14, M30, M33, M38, M39 and M42 are "
                             "registered)", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }

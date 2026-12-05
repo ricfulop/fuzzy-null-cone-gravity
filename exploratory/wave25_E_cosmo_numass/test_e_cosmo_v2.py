@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D81).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D82).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -895,6 +895,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M38", ["T32"]), ("M39", ["T32"]), ("M42", ["T32"]),
     ("M13", ["T17"]), ("M33", ["T24"]),
     ("M1", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
+    ("M2", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -956,6 +957,68 @@ def test_M1_also_moves_five_points_one_interval_and_two_edges_the_row_list_does_
     assert _names(fails["T24"]) == ["I43.p6", "I43.p7", "I43.p8"]
     assert _names(fails["T32"] + fails["T33"]) == ["S_max(NO, 0.022)", "S_max(NO, 0.0225)"]
     assert _names(fails["T22"]) == ["IO kill_sum", "NO kill_sum"]
+
+
+# ---------------------------------------------------------------- M2, the survival edge at the kill sum (D82)
+
+def _m2_thresholds(gate):
+    return {o: dict(t, survival=t["kill_sum"]) for o, t in rp.thresholds(gate).items()}
+
+
+def test_M2_moves_exactly_the_six_rows_the_gate_names_to_the_labels_it_names(gates):
+    _, gate29 = gates
+    th, th2 = rp.thresholds(gate29), _m2_thresholds(gate29)
+    moved = [(r["id"], rp.point_outcome(r, th)[0], rp.point_outcome(r, th2)[0]) for r in gate29["rows"]
+             if rp.point_outcome(r, th)[0] != rp.point_outcome(r, th2)[0]]
+    assert moved == [("R06", "UNRESOLVED_CONTACT", "SURVIVES_OSC_LCDM"),
+                     ("R07", "UNRESOLVED_CONVENTION", "SURVIVES_OSC_LCDM"),
+                     ("R08", "UNRESOLVED_CONVENTION", "UNRESOLVED_CONTACT"),
+                     ("R12", "UNRESOLVED_CONVENTION", "SURVIVES_OSC_LCDM"),
+                     ("R18", "UNRESOLVED_CONTACT", "SURVIVES_OSC_LCDM"),
+                     ("R20", "UNRESOLVED_CONVENTION", "SURVIVES_OSC_LCDM")]
+
+
+def test_M2_strict_edge_probes_at_the_kill_sums_move_only_below_and_at_them(gates):
+    _, gate29 = gates
+    th, th2 = rp.thresholds(gate29), _m2_thresholds(gate29)
+    eps = F(1, 10 ** 24)
+    for o in ("NO", "IO"):
+        k0 = th[o]["kill_sum"]
+        probes = (k0 - eps, k0, k0 + eps)
+        assert [rp.label(s, o, None, th) for s in probes] == [
+            "UNRESOLVED_CONVENTION", "UNRESOLVED_CONVENTION", "KILLED_OSC_95"]
+        assert [rp.label(s, o, None, th2) for s in probes] == [
+            "SURVIVES_OSC_LCDM", "UNRESOLVED_CONTACT", "KILLED_OSC_95"]
+
+
+def test_M2_also_moves_the_named_points_intervals_edges_and_reported_survival_edges(gates):
+    """The gate's M2 line names the six rows. The survival edge is a threshold that every check reads, so M2 also moves
+    B03 and I43.p5 to I43.p8 (points, and T24 for the probes), I17 with I02 and I13 (T17), the edges S_max(NO, 0.0225)
+    and S_max(NO, 0.022) (T32 and T33) and the reported survival edges (T22). This control names each one (D82).
+    T34_gap_claim fails at baseline with the same message, so it is not a kill."""
+    gate28, gate29 = gates
+    fails, _ = rp.run_checks(gate28, gate29, "M2")
+    base, _ = rp.run_checks(gate28, gate29)
+    assert _names(fails["rows"]) == ["R06", "R07", "R08", "R12", "R18", "R20"]
+    assert _names(fails["points"]) == ["B03", "I43.p5", "I43.p6", "I43.p7", "I43.p8"]
+    assert _names(fails["T17"]) == ["I02", "I13", "I17"]
+    assert _names(fails["T24"]) == ["I43.p5", "I43.p6", "I43.p7", "I43.p8"]
+    assert _names(fails["T32"] + fails["T33"]) == ["S_max(NO, 0.022)", "S_max(NO, 0.0225)"]
+    assert _names(fails["T22"]) == ["IO survival_edge", "NO survival_edge"]
+    assert fails["T34_gap_claim"] == base["T34_gap_claim"] != []
+
+
+def test_M2_moves_I41_and_no_run_check_reads_its_label(gates):
+    """I41 is UNRESOLVED_INTERVAL on the gate and SURVIVES_OSC_LCDM under M2, but no run_checks check reads its label:
+    T17 covers I01 to I18, T24 the ten straddles, and T28 the joints and I38. Its label is pinned only by the T25 test
+    under M15. This control records that gap and leaves T17, a verified check, as it is (D82)."""
+    gate28, gate29 = gates
+    th, th2 = rp.thresholds(gate29), _m2_thresholds(gate29)
+    i41 = next(fx for fx in gate29["interval_fixtures"] if fx["id"] == "I41")
+    assert rp.interval_outcome(i41, th)[0] == "UNRESOLVED_INTERVAL"
+    assert rp.interval_outcome(i41, th2)[0] == "SURVIVES_OSC_LCDM"
+    fails, _ = rp.run_checks(gate28, gate29, "M2")
+    assert "I41" not in {item.split(":")[0] for items in fails.values() for item in items}
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)
