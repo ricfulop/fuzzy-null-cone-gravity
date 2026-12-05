@@ -6,16 +6,19 @@ from fractions import Fraction as Fr
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 import pytest
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
 
 import b5_pfv_and_orientifold as PFV
 import b5_solver as B5
 import lean_check as LC
 import reproduce as REP
 import verdict as V
-
-HERE = Path(__file__).resolve().parent
 
 
 def test_b5_dual_polytopes_and_gl4z_involutions():
@@ -87,9 +90,9 @@ def test_ksh60_inv_mutation_detection():
 
 def test_lean_pure_init_and_mutations():
     st = LC.check_lean(write_status=False)
-    assert st["theorem_count"] >= 20
+    assert st["theorem_count"] >= 26
     assert st["warnings"] == 0 and st["sorry"] == 0 and st["native_decide"] == 0
-    assert st["mutations_rejected"] == st["mutations_total"] == 5
+    assert st["mutations_rejected"] == st["mutations_total"] == 6
 
 
 def test_handoff_validator_and_tamper_mutations():
@@ -100,11 +103,15 @@ def test_handoff_validator_and_tamper_mutations():
     rpath = HERE / "b5_results.json"
     if hpath.exists() and rpath.exists():
         res_bytes = rpath.read_bytes()
-        handoff = json.loads(hpath.read_text(encoding="utf-8"), parse_constant=V._reject_nan)
+        handoff = json.loads(
+            hpath.read_text(encoding="utf-8"),
+            parse_constant=V._reject_nan,
+            object_pairs_hook=V._no_dup_pairs,
+        )
     else:
         res_obj = {
             "stage4": {
-                "lean_status": {"theorem_count": 24},
+                "lean_status": {"theorem_count": 26},
                 "verdict": {
                     "stage_grades": {k: "PASS" for k in stages},
                 },
@@ -117,7 +124,7 @@ def test_handoff_validator_and_tamper_mutations():
             "stage_grades": {k: "PASS" for k in stages},
             "mechanism_flags": {"exchange_hit_found": False, "h3_minus_lcs_hit_found": False},
             "overall_verdict": "OBSTRUCTED_BOTH_MECHANISMS",
-            "lean_theorems": 24,
+            "lean_theorems": 26,
         }
 
     REP.validate_handoff(handoff, gate_bytes, res_bytes)
@@ -158,5 +165,52 @@ def test_b2_snapshot_byte_pin_mutations(tmp_path: Path):
     p2.write_text(json.dumps(m2, indent=2), encoding="utf-8")
     with pytest.raises(ValueError):
         B5.load_b2_stage1(p2)
+
+
+def test_b5_3_grade_driven_and_constructive_exchanged_p2():
+    # Regression guard for #1595: failed targeted FRSTs or OPEN within-tadpole rows must grade B5_3 OPEN -> INCOMPLETE
+    assert V.grade_b5_stage3([{"frst_found": False}], [], 35) == "OPEN"
+    cert_ok = [{
+        "frst_found": True,
+        "is_P2": True,
+        "sym_contraction_certified": True,
+        "o7_hits_S": False,
+        "o3_on_S": False,
+        "s_hits_sp": False,
+        "sym_condenser_rank_h11p": 34,
+    }]
+    open_quiv = [{"passes_tadpole": True, "hypercharge_status": "OPEN_requires_global_flavor_D7"}]
+    assert V.grade_b5_stage3(cert_ok, open_quiv, 35) == "OPEN"
+    closed_quiv = [{"passes_tadpole": False, "completion_status": "CLOSED_OBSTRUCTED"}]
+    assert V.grade_b5_stage3(cert_ok, closed_quiv, 35) == "PASS"
+
+    # Live constructive check of s=31 <-> 33, tri=(1, 39, 56) simultaneous pi-invariant P2 contraction
+    b2 = B5.load_b2_stage1()
+    c60 = next(x for x in b2["polytopes"] if x["id"] == "ks_h60_4_a4c5f7b3b568")
+    pd60 = B5.build_polytope_data(c60["vertices_M"])
+    iv0 = B5.enumerate_gl4z_involutions(c60["vertices_M"])[0]
+    pos60 = {pd60["n_pts"][i]: i for i in pd60["active"]}
+    perm0 = {i: pos60[B5._mv4(iv0["matrix_T"], pd60["n_pts"][i])] for i in pd60["active"]}
+
+    frst = B5.find_symmetric_frst(pd60, perm0, target_s=31, target_tri=(1, 39, 56), max_restarts=2, seed_base=5119)
+    assert frst is not None
+    ring = B5.IntersectionRing(pd60["n_pts"], frst["cones"])
+    cert = B5.certify_symmetric_exchanged_p2_contraction(ring, pd60, perm0, frst["cones"], 31)
+    assert cert["status"] == "CERTIFIED" and cert["zero_walls_off_S_on_X"] == 0
+    assert cert["cy3_meet_s"] == [1, 39, 56]
+    avoid = {31, 33, 1, 39, 56, perm0[1], perm0[39], perm0[56]}
+    _, sym_rk = REP._compute_sym_condenser_rank_h11p(pd60, perm0, avoid)
+    assert sym_rk == 34
+
+
+def test_strict_json_rejects_duplicate_keys_and_nan(tmp_path: Path):
+    dup_p = tmp_path / "dup.json"
+    dup_p.write_text('{"a": 1, "a": 2}', encoding="utf-8")
+    with pytest.raises(ValueError, match="Duplicate JSON key"):
+        REP._load_strict_json(dup_p)
+    nan_p = tmp_path / "nan.json"
+    nan_p.write_text('{"a": NaN}', encoding="utf-8")
+    with pytest.raises(ValueError):
+        REP._load_strict_json(nan_p)
 
 

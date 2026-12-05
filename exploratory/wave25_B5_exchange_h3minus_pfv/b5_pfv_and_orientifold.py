@@ -8,7 +8,13 @@ from __future__ import annotations
 from fractions import Fraction as Fr
 import itertools
 from math import gcd, isqrt
+from pathlib import Path
+import sys
 from typing import Any
+
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
 
 import b5_solver as B5
 

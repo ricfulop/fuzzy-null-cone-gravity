@@ -6,20 +6,25 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 import pytest
 
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
 import b5_solver as B5
 import verdict as V
-
-HERE = Path(__file__).resolve().parent
 BANNED = "".join(map(chr, (111, 114, 120)))
 
 
 def _strict_load(path: Path):
-    def bad(x):
-        raise ValueError(f"Non-RFC-8259 constant: {x}")
-    return json.loads(path.read_text(encoding="utf-8"), parse_constant=bad)
+    return json.loads(
+        path.read_text(encoding="utf-8"),
+        parse_constant=V._reject_nan,
+        object_pairs_hook=V._no_dup_pairs,
+    )
 
 
 def test_gate_frozen_and_strict_json():

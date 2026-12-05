@@ -140,6 +140,9 @@ theorem ksh60_inv0_mixedM_Q3_exact :
 theorem ksh60_inv0_mixedM_trinification_fits_L :
     (4 : Int) * 3 + 12 ≤ 32 := by decide
 
+theorem ksh60_inv0_mixedM_LR232_fits_L :
+    (4 : Int) * 3 + 6 ≤ 32 := by decide
+
 /-! ## 5. Grade-Driven Four-Class Verdict Reducer Soundness & Reachability -/
 
 inductive StageGrade where
@@ -169,6 +172,10 @@ def reduceVerdict
 
 theorem verdict_open_forces_incomplete (g1 g2 g4 : StageGrade) (e h : Bool) :
     reduceVerdict g1 .open_ g2 g4 e h = .incomplete := by
+  cases g1 <;> cases g2 <;> cases g4 <;> rfl
+
+theorem verdict_b5_3_open_forces_incomplete (g1 g2 g4 : StageGrade) (e h : Bool) :
+    reduceVerdict g1 g2 .open_ g4 e h = .incomplete := by
   cases g1 <;> cases g2 <;> cases g4 <;> rfl
 
 theorem verdict_lean_fail_forces_incomplete (g1 g2 g3 : StageGrade) (e h : Bool) :
@@ -204,7 +211,9 @@ theorem verdict_all_four_reachable :
 #print axioms ksh60_inv0_evenM_LR232_fits_L
 #print axioms ksh60_inv0_mixedM_Q3_exact
 #print axioms ksh60_inv0_mixedM_trinification_fits_L
+#print axioms ksh60_inv0_mixedM_LR232_fits_L
 #print axioms verdict_open_forces_incomplete
+#print axioms verdict_b5_3_open_forces_incomplete
 #print axioms verdict_lean_fail_forces_incomplete
 #print axioms verdict_all_four_reachable
 

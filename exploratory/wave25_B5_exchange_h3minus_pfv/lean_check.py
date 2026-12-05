@@ -36,6 +36,10 @@ MUTATIONS = {
         "reduceVerdict .pass .pass .open_ .pass true true = .incomplete",
         "reduceVerdict .pass .pass .open_ .pass true true = .exchangePfvChiralHit",
     ),
+    "M6_b5_3_open_bypass": (
+        "theorem verdict_b5_3_open_forces_incomplete (g1 g2 g4 : StageGrade) (e h : Bool) :\n    reduceVerdict g1 g2 .open_ g4 e h = .incomplete",
+        "theorem verdict_b5_3_open_forces_incomplete (g1 g2 g4 : StageGrade) (e h : Bool) :\n    reduceVerdict g1 g2 .open_ g4 e h = .obstructedBothMechanisms",
+    ),
 }
 
 

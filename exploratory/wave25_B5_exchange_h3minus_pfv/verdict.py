@@ -18,9 +18,66 @@ def _reject_nan(val: str):
     raise ValueError(f"Non-RFC-8259 JSON constant rejected: {val}")
 
 
+def _no_dup_pairs(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    out: dict[str, object] = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"Duplicate JSON key rejected: {k!r}")
+        out[k] = v
+    return out
+
+
 def load_gate(path: Path | None = None) -> dict:
     p = path or (HERE / "design_gate.json")
-    return json.loads(p.read_text(encoding="utf-8"), parse_constant=_reject_nan)
+    return json.loads(
+        p.read_text(encoding="utf-8"),
+        parse_constant=_reject_nan,
+        object_pairs_hook=_no_dup_pairs,
+    )
+
+
+def grade_b5_stage3(
+    targeted_p2_attempts: list[dict],
+    quiver_evaluations: list[dict],
+    h11_plus: int,
+) -> str:
+    """Grade B5_3 dynamically without hard-coding PASS (addresses #1595).
+
+    Returns:
+    - "PASS" iff (a) at least one targeted exchanged-P2 FRST has a certified
+      pi-invariant Kähler contraction with full neutral condenser rank (>= h11_+ - 1)
+      and O-plane disjointness, AND every within-L_true quiver regime is decisively
+      resolved (no OPEN flavor-D7 or unverified odd-M quantization inside L_true),
+      OR (b) all within-L_true quiver regimes are strictly obstructed (passes_tadpole=False)
+      with no unclosed OPEN/conditional branch.
+    - "OPEN" otherwise (e.g., if targeted P2 FRSTs fail to converge, OR if any
+      within-L_true quiver regime remains OPEN/conditional).
+    """
+    if not targeted_p2_attempts:
+        return "OPEN"
+
+    has_certified_p2 = any(
+        bool(t.get("frst_found"))
+        and bool(t.get("is_P2"))
+        and bool(t.get("sym_contraction_certified"))
+        and t.get("o7_hits_S") is False
+        and t.get("o3_on_S") is False
+        and t.get("s_hits_sp") is False
+        and int(t.get("sym_condenser_rank_h11p", -1)) >= h11_plus - 1
+        for t in targeted_p2_attempts
+    )
+    if not has_certified_p2:
+        return "OPEN"
+
+    for q in quiver_evaluations:
+        if q.get("passes_tadpole") is True:
+            # A within-tadpole candidate with an explicit OPEN or CONDITIONAL completion keeps B5_3 OPEN
+            if q.get("hypercharge_status") or q.get("flux_quantization_scope"):
+                return "OPEN"
+            if q.get("completion_status", "PASS") != "PASS":
+                return "OPEN"
+
+    return "PASS"
 
 
 def compute_verdict(

@@ -4,12 +4,12 @@
   "core_link": "Link 3 (C1 + C2, Erratum 36)",
   "base_commit": "70cee3f",
   "design_gate_sha256": "31f977d6ea521aee6bae31b0962ee4df345f1bdc7ef3b364ffaffcc81daef05f",
-  "results_sha256": "3f8b37769a672cfeddfb10c5e746fdf7a4257faad953237c9bb5f1382b4986bf",
-  "overall_verdict": "OBSTRUCTED_BOTH_MECHANISMS",
+  "results_sha256": "6dfec2904666700d80564e353f0174cd496bf90b541d0b64070c458f7498faaf",
+  "overall_verdict": "INCOMPLETE",
   "stage_grades": {
     "B5_1_dual_and_gl4z_involutions": "PASS",
     "B5_2_h3_minus_and_lcs_compatibility": "PASS",
-    "B5_3_quiver_condenser_and_mukai": "PASS",
+    "B5_3_quiver_condenser_and_mukai": "OPEN",
     "B5_4_lean": "PASS"
   },
   "mechanism_flags": {
@@ -24,14 +24,15 @@
   "ks_h60_4_inv0_min_Q_even_M": "6",
   "ks_h60_4_inv0_min_Q_mixed_M": "3",
   "ks_h61_4_det_neg1_combinatorially_obstructed": true,
-  "lean_theorems": 24,
-  "lean_mutations_killed": "5/5",
+  "lean_theorems": 26,
+  "lean_mutations_killed": "6/6",
+  "tracked_run_id": "8dd43dca-73ed-43d3-9720-bbb0c4cf2287",
+  "tracked_run_commit": "c10ca7e4691ecf6cd3d71be6cfc085b7213be5ed",
+  "certified_targeted_p2_34_of_34_count": 2,
   "figures": {
     "png": "figures/b5_exchange_h3minus_summary.png",
     "pdf": "figures/b5_exchange_h3minus_summary.pdf"
   },
-  "run_id": "8dd43dca-73ed-43d3-9720-bbb0c4cf2287",
-  "run_commit": "c10ca7e4691ecf6cd3d71be6cfc085b7213be5ed",
   "link4_readiness_slots": {
     "axiverse_fa_and_superradiance": "OPEN_no_stabilized_tau_a_or_Lambda_UV",
     "thermal_axiverse_delta_neff": "OPEN_no_reheating_or_light_mode_census",

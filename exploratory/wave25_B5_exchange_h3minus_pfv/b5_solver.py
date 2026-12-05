@@ -16,6 +16,7 @@ import subprocess
 from typing import Any
 
 import numpy as np
+from scipy.optimize import linprog
 from scipy.spatial import ConvexHull
 
 HERE = Path(__file__).resolve().parent
@@ -23,6 +24,19 @@ HERE = Path(__file__).resolve().parent
 
 B2_SUBSET_SHA256 = "14869e494fea1f42f8788e9fae10ae4a92dfb3662355a42160b02b4f05a2d88b"
 B2_SOURCE_SHA256 = "de5a7a8efadb7baf43b19c8c50b7ccf378a2f5c89cc83175661355896b8fd4df"
+
+
+def _no_dup_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"Duplicate JSON key: {k!r}")
+        out[k] = v
+    return out
+
+
+def _reject_nonfinite(val: str) -> None:
+    raise ValueError(f"Non-RFC-8259 constant rejected: {val}")
 
 
 def load_b2_stage1(path: Path | None = None) -> dict[str, Any]:
@@ -34,7 +48,11 @@ def load_b2_stage1(path: Path | None = None) -> dict[str, Any]:
     actual_sha = hashlib.sha256(raw_bytes).hexdigest()
     if actual_sha != B2_SUBSET_SHA256:
         raise ValueError(f"Subset SHA-256 mismatch: {actual_sha} != {B2_SUBSET_SHA256}")
-    data = json.loads(raw_bytes.decode("utf-8"))
+    data = json.loads(
+        raw_bytes.decode("utf-8"),
+        parse_constant=_reject_nonfinite,
+        object_pairs_hook=_no_dup_pairs,
+    )
     if data.get("source_sha256") != B2_SOURCE_SHA256:
         raise ValueError(f"source_sha256 mismatch: {data.get('source_sha256')} != {B2_SOURCE_SHA256}")
     if (HERE.parent.parent / ".git").exists():
@@ -702,3 +720,159 @@ def find_symmetric_frst(
                         "restart": r,
                     }
     return None
+
+
+def _lp_max_pos(N: np.ndarray, rows: list[list[Fr]], lower: list[int], cap_rows: list[int] = ()):
+    k = N.shape[1]
+    B = np.array([[float(x) for x in r] for r in rows]) @ N if rows else np.zeros((0, k))
+    m = len(cap_rows)
+    A_ub, b_ub = [], []
+    for i, r in enumerate(B):
+        A_ub.append(list(-r) + [0.0] * m)
+        b_ub.append(-float(lower[i]))
+    for j, idx in enumerate(cap_rows):
+        A_ub.append(list(-B[idx]) + [1.0 if q == j else 0.0 for q in range(m)])
+        b_ub.append(0.0)
+    return linprog(
+        [0.0] * k + [-1.0] * m,
+        A_ub=np.array(A_ub) if A_ub else None,
+        b_ub=np.array(b_ub) if b_ub else None,
+        bounds=[(None, None)] * k + [(0, 1)] * m,
+        method="highs",
+    )
+
+
+def certify_symmetric_exchanged_p2_contraction(
+    ring: IntersectionRing,
+    pdata: dict[str, Any],
+    perm: dict[int, int],
+    cones: list[tuple[int, int, int, int]],
+    s: int,
+) -> dict[str, Any]:
+    """Exact Fraction certificate of simultaneous pi-invariant Kähler contraction of (D_s, D_{perm[s]})."""
+    active = pdata["active"]
+    n_pts = pdata["n_pts"]
+    pos = {r: k for k, r in enumerate(active)}
+    n = len(active)
+    sp = perm[s]
+
+    nbrs_s = sorted(ring.link.get(frozenset([s]), set()))
+    idx_s = [s] + nbrs_s
+    G_s = [[ring.kappa(i, j, s) for j in idx_s] for i in idx_s]
+    keep_s = [a for a in range(len(idx_s)) if any(G_s[a][b] != 0 for b in range(len(idx_s)))]
+    cy3_meet_s = {idx_s[a] for a in keep_s} - {s}
+    gram_s = [idx_s[a] for a in keep_s]
+
+    if s == sp:
+        return {"status": "FAIL_NOT_EXCHANGED"}
+    if sp in cy3_meet_s:
+        return {"status": "FAIL_S_HITS_S_PRIME", "cy3_meet_s": sorted(cy3_meet_s)}
+    if ring.kappa(s, s, s) != 9 or ring.c2_dot(s) != -6 or rank_q([[G_s[a][b] for b in keep_s] for a in keep_s]) != 1:
+        return {"status": "FAIL_SURFACE_NOT_P2", "cy3_meet_s": sorted(cy3_meet_s)}
+
+    walls: dict[tuple[int, int, int], list[tuple[int, int, int, int]]] = {}
+    for cn in cones:
+        for w in itertools.combinations(cn, 3):
+            walls.setdefault(w, []).append(cn)
+    if not all(len(v) == 2 for v in walls.values()):
+        return {"status": "FAIL_INCOMPLETE_FAN"}
+
+    # Equality rows: (1) S and S' curve intersections vanish; (2) pi-invariance psi_r == psi_{perm[r]}
+    eq_rows: list[list[Fr]] = []
+    for target, g_rays in ((s, gram_s), (sp, [perm[x] for x in gram_s])):
+        for j in g_rays:
+            row = [Fr(0)] * n
+            for rho in active:
+                kv = ring.kappa(rho, j, target)
+                if kv:
+                    row[pos[rho]] += kv
+            eq_rows.append(row)
+    for r in active:
+        if r < perm[r]:
+            row = [Fr(0)] * n
+            row[pos[r]] = Fr(1)
+            row[pos[perm[r]]] = Fr(-1)
+            eq_rows.append(row)
+
+    wall_list = sorted(walls)
+    wrows: list[list[Fr]] = []
+    for w in wall_list:
+        row = [Fr(0)] * n
+        for rho in set(w) | ring.link[frozenset(w)]:
+            row[pos[rho]] += ring._A(tuple(sorted((rho,) + w)))
+        wrows.append(row)
+
+    basis = nullspace_q(eq_rows, n)
+    if not basis:
+        return {"status": "INFEASIBLE_NULLSPACE"}
+    N = np.array([[float(x) for x in b] for b in basis]).T
+    res = _lp_max_pos(N, wrows, [0] * len(wrows), list(range(len(wrows))))
+    if res.status != 0:
+        return {"status": f"LP_PHASE1_STATUS_{res.status}"}
+
+    vals = (np.array([[float(x) for x in r] for r in wrows]) @ N) @ res.x[: N.shape[1]]
+    zero_idx = [i for i, v in enumerate(vals) if v <= 1e-7]
+    basis2 = nullspace_q(eq_rows + [wrows[i] for i in zero_idx], n)
+    if not basis2:
+        return {"status": "NOT_BIG", "zero_walls": len(zero_idx)}
+
+    N2 = np.array([[float(x) for x in b] for b in basis2]).T
+    keep_idx = [i for i in range(len(wrows)) if i not in set(zero_idx)]
+    res2 = _lp_max_pos(N2, [wrows[i] for i in keep_idx], [1] * len(keep_idx))
+    if res2.status != 0:
+        return {"status": f"LP_PHASE2_STATUS_{res2.status}"}
+
+    c = [Fr(float(x)).limit_denominator(10**6) for x in res2.x[: N2.shape[1]]]
+    psi = [sum(b[k] * c[j] for j, b in enumerate(basis2)) for k in range(n)]
+
+    # Exact Fraction verification of every condition
+    if any(sum(a * q for a, q in zip(row, psi) if a) != 0 for row in eq_rows):
+        return {"status": "ROUNDING_FAILED_EQ"}
+    wvals = [sum(a * q for a, q in zip(row, psi) if a) for row in wrows]
+    if min(wvals) < 0 or min(wvals[i] for i in keep_idx) <= 0:
+        return {"status": "ROUNDING_FAILED_NEF"}
+
+    psi_of = {r: psi[pos[r]] for r in active}
+    zero_walls_off_s_on_x = [
+        list(wall_list[i])
+        for i in zero_idx
+        if s not in wall_list[i] and sp not in wall_list[i] and ring.kappa(*wall_list[i]) != 0
+    ]
+    if zero_walls_off_s_on_x:
+        return {"status": "NOT_ISOLATED_OFF_S_CURVE_FLOPS", "off_s_walls": zero_walls_off_s_on_x}
+
+    div_vols: dict[int, Fr] = {}
+    for rho in active:
+        nbrs_r = [rho] + sorted(ring.link.get(frozenset([rho]), set()))
+        dv = Fr(0)
+        for i in nbrs_r:
+            if not psi_of[i]:
+                continue
+            for j in nbrs_r:
+                if not psi_of[j]:
+                    continue
+                kv = ring.kappa(rho, i, j)
+                if kv:
+                    dv += kv * psi_of[i] * psi_of[j]
+        div_vols[rho] = dv / 2
+    vol_x = sum(psi_of[rho] * div_vols[rho] for rho in active) / 3
+    zero_or_neg_divs = sorted(r for r, dv in div_vols.items() if dv <= 0)
+    if vol_x <= 0 or zero_or_neg_divs != sorted((s, sp)):
+        return {
+            "status": "FAIL_DIVISOR_POSITIVITY",
+            "vol_X": str(vol_x),
+            "zero_or_neg_divs": zero_or_neg_divs,
+        }
+
+    return {
+        "status": "CERTIFIED",
+        "s": s,
+        "sp": sp,
+        "cy3_meet_s": sorted(cy3_meet_s),
+        "total_walls": len(wall_list),
+        "zero_walls": len(zero_idx),
+        "zero_walls_off_S_on_X": 0,
+        "min_positive_wall": str(min(wvals[i] for i in keep_idx)),
+        "vol_X": str(vol_x),
+        "min_non_S_divisor_vol": str(min(dv for r, dv in div_vols.items() if r not in (s, sp))),
+    }
