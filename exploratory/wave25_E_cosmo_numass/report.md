@@ -1291,3 +1291,47 @@ annotation names no check, and the record shows that the probe I43.p5 also fails
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (225 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, thirty-sixth commit (E-cosmo D97)
+
+M17 is registered (gate v2.9, the M17 line, kind "corner_joint") at the full measured scope that calcite recommended on
+the board (#8092). It combines the two parts that the board measured separately (#8096, #8106): the point rule without
+the lightest-mass box check, for every reader of label, and an unequal-bounds joint read from its four raw corners, with
+the corners below 3 x their lightest mass skipped and no hull check.
+
+- **M17** (kind "corner_joint") sets _BOXFREE_POINTS and _CORNER_CONSENSUS for its run only. label skips the
+  lightest-mass box step when _BOXFREE_POINTS is set; the 3x guard, the sum-only floor and the central floor are
+  unchanged. classify_joint, after its input checks and its equal-bounds branch, returns corner_consensus when
+  _CORNER_CONSENSUS is set: each corner is read by label, a corner with sum below 3 x its lightest mass is skipped, and the
+  joint is their common label or UNRESOLVED_INTERVAL. The hull checks do not run under M17.
+- **Change set: 19 labels.** Fourteen point and probe labels change (B01, B04, B05, B07, B08, B10, B14, B26, I19.p1,
+  I19.p2, I43.p1, I43.p2, I43.p9, I43.p10), and five joints change: I06, I08 and I42 to SURVIVES_OSC_LCDM, I16 to
+  UNRESOLVED_CONVENTION, and I37 to UNRESOLVED_INTERVAL. No interval verdict changes; I35 stays FAIL_OSC.
+- **Malformed joints still raise** before the corner step: I18 and I34 (3x guard on lightest_lo), I39 (lightest_lo above
+  lightest_hi), and I40 (missing lightest bound). The off-gate controls (sum 0.067 to 0.069 and 0.067 to 0.072, lightest
+  0.022 to 0.025) survive under the skip (#8080).
+
+The kill set is the six checks measured on the live run_checks replay: points 14, T17 3, T24 6, T28 5, T32 2 and T33 3.
+Rows are clean, and every other KILL_CHECKS entry passes under M17. The gate is unchanged, and the test compares it with
+its pinned copy. The gate's M17 line names ten fixtures; the measured change set is 19, so the freeze list is kept as
+provenance, not as the kill set (#8092). The gate's M19 line names seven fixtures against 14 measured: B01, B04, B05, B07,
+B08, B10, B14 and the seven added point and probe labels, which M19 will register with its own set.
+
+Results sha256 356dab5004797c42ab665d341563fa3e03893bcdc3b2110d0d2fe3abec53e0c5 (was
+f5d213d199b94aa313a6c8c5fe75bd94e1a2516ad3b632badf8d842a1b832dcb). The regenerated record differs from D96 only in the
+decision, the M17 entry and the open list. All 27 mutants are as expected.
+
+Tests. test_e_cosmo_v2.py collects 209 tests (203 before): one parametrized kill case (M17) and five new tests. The
+switches are off outside a run and, inside one, the point rule has no box check and keeps the 3x guard; I06, I08, I16, I37
+and I42 move and the malformed joints still raise; exactly the 19 measured labels change; the off-gate controls survive
+under the skip; M17 fails the six measured checks with these counts, and leaves the gate and the switches unchanged. 209 v2
+and 22 v1 tests pass under -W error with 0 skipped (231 in total).
+
+Still open in this slice: M18 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by reference
+(T31, pending), and the T1 check named by the gate for M5 and M6. For the gate owner: the M16 reading (D95) needs
+confirming; the M17 freeze list (ten fixtures) and the M19 list (seven) differ from the measured sets above; the M8
+annotation omits R22; the M15 annotation names no check, and the record shows that the probe I43.p5 also fails T24.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (231 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.
