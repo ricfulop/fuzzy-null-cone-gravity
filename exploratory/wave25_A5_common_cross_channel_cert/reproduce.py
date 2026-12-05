@@ -713,8 +713,22 @@ def build_handoff(
         "artifact_sha256": artifact_hashes,
     }
     if write:
-        (HERE / "wave25_handoff.json").write_text(vg.dumps_json_strict(handoff, indent=2, sort_keys=True), encoding="utf-8")
+        prewrite_errors = verify_handoff_payload(handoff, fresh=handoff)
+        if prewrite_errors:
+            raise ValueError(
+                f"Refusing to overwrite wave25_handoff.json ({len(prewrite_errors)} verification error(s)): "
+                + "; ".join(prewrite_errors[:5])
+            )
+        _write_handoff_atomic(handoff)
     return handoff
+
+
+def _write_handoff_atomic(handoff: dict) -> None:
+    """Atomically write wave25_handoff.json via a sibling temp file (#9751/#9765/#9770)."""
+    payload_text = vg.dumps_json_strict(handoff, indent=2, sort_keys=True)
+    tmp_path = HERE / "wave25_handoff.json.tmp"
+    tmp_path.write_text(payload_text, encoding="utf-8")
+    tmp_path.replace(HERE / "wave25_handoff.json")
 
 
 def verify_handoff_payload(stored: dict, *, fresh: dict | None = None) -> list[str]:
@@ -811,11 +825,21 @@ def main() -> int:
     if args.all or args.build_results:
         run_build_results()
     if args.all or args.build_handoff:
-        h = build_handoff(write=True)
+        candidate = build_handoff(write=False)
+        prewrite_errors = verify_handoff_payload(candidate, fresh=candidate)
+        if prewrite_errors:
+            print(
+                f"BUILD REFUSED ({len(prewrite_errors)} verification errors; "
+                f"existing wave25_handoff.json preserved unchanged):"
+            )
+            for err in prewrite_errors[:20]:
+                print("  -", err)
+            return 1
+        _write_handoff_atomic(candidate)
         print(
-            f"Built wave25_handoff.json | a5_verdict={h['a5_verdict']} | "
-            f"slot={h['common_certificate_slot_status']} | link1={h['link1_global_verdict']} | "
-            f"full_pass={h['link1_full_pass_granted']}"
+            f"Built wave25_handoff.json | a5_verdict={candidate['a5_verdict']} | "
+            f"slot={candidate['common_certificate_slot_status']} | link1={candidate['link1_global_verdict']} | "
+            f"full_pass={candidate['link1_full_pass_granted']}"
         )
     if args.all or args.check:
         stored = vg.load_json_strict(HERE / "wave25_handoff.json")

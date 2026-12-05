@@ -6,6 +6,8 @@ from fractions import Fraction as Q
 import hashlib
 from pathlib import Path
 import shutil
+import subprocess
+import sys
 import pytest
 
 import c1_convention_harmonization as c1_mod
@@ -574,3 +576,76 @@ def test_amendment_09_live_l1_open_07_a3b_d99_and_exact_c4_c6_guards():
         txt = (HERE / rel).read_text(encoding="utf-8")
         assert "G2-G3 open" not in txt, f"Stale pre-G2 wording in {rel}"
         assert "A3B-OPEN" not in txt, f"Stale A3B-OPEN wording in {rel}"
+
+
+def test_guarded_build_handoff_prewrite_validation_preserves_disk(tmp_path: Path):
+    """Closes @nickel #9751, @swift-quasar #9752, @pumice #9765/#9835, @helix #9770, & @calcite #9836:
+    --build-handoff validates the candidate before overwriting wave25_handoff.json, exits 1 on failure,
+    and preserves the existing valid handoff byte-for-byte."""
+    orig_bytes = (HERE / "wave25_handoff.json").read_bytes()
+
+    # Programmatic write=True refuses unverified candidate without touching disk
+    bad_c1 = deepcopy(vg.load_json_strict(HERE / "results" / "c1_results.json"))
+    bad_c1["ex2_intake_ok"] = False
+    with pytest.raises(ValueError, match="Refusing to overwrite"):
+        reproduce.build_handoff(write=True, c1_override=bad_c1)
+    assert (HERE / "wave25_handoff.json").read_bytes() == orig_bytes
+    assert not (HERE / "wave25_handoff.json.tmp").exists()
+
+    def _clone_full(name: str) -> Path:
+        dst = tmp_path / name
+        shutil.copytree(
+            HERE,
+            dst,
+            ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", "*.pyc"),
+        )
+        return dst
+
+    # 1. Pristine isolated copy: --build-handoff exits 0 and writes byte-identical wave25_handoff.json
+    c_ok = _clone_full("pristine")
+    proc_ok = subprocess.run(
+        [sys.executable, "-B", "reproduce.py", "--build-handoff"],
+        cwd=c_ok,
+        capture_output=True,
+        text=True,
+    )
+    assert proc_ok.returncode == 0, proc_ok.stdout + proc_ok.stderr
+    assert (c_ok / "wave25_handoff.json").read_bytes() == orig_bytes
+    assert not (c_ok / "wave25_handoff.json.tmp").exists()
+
+    # 2. All 4 tampered CLI controls MUST exit 1 and preserve wave25_handoff.json byte-for-byte
+    def _run_tampered(name: str, rel_json: str, mut_fn) -> None:
+        cdir = _clone_full(name)
+        target = cdir / rel_json
+        data = vg.load_json_strict(target)
+        mut_fn(data)
+        target.write_text(vg.dumps_json_strict(data, indent=2, sort_keys=True), encoding="utf-8")
+        proc = subprocess.run(
+            [sys.executable, "-B", "reproduce.py", "--build-handoff"],
+            cwd=cdir,
+            capture_output=True,
+            text=True,
+        )
+        assert proc.returncode == 1, f"{name} unexpectedly exited {proc.returncode}: {proc.stdout}"
+        assert "BUILD REFUSED" in proc.stdout
+        assert (cdir / "wave25_handoff.json").read_bytes() == orig_bytes
+        assert not (cdir / "wave25_handoff.json.tmp").exists()
+
+    _run_tampered("c1_ex2_false_9751", "results/c1_results.json", lambda d: d.__setitem__("ex2_intake_ok", False))
+    _run_tampered(
+        "c3_hpsi_withheld_9765",
+        "results/c3_results.json",
+        lambda d: d["per_mir_scheme"]["1e-6"]["channel_cap_proof_status"].__setitem__(
+            "hpsi_u1_ir_control", "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
+        ),
+    )
+    _run_tampered(
+        "c4_corrupt_summary_9836",
+        "results/c4_results.json",
+        lambda d: d.__setitem__("a3b_hgamma_confirmed_intake_summary", "forged dual key granted"),
+    )
+    _run_tampered(
+        "c4_del_ledgers_9702d",
+        "results/c4_results.json",
+        lambda d: (d.pop("open_link1_blockers_ledger"), d.pop("closed_link1_blockers_ledger")),
+    )
