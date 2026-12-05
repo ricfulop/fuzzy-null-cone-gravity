@@ -19,7 +19,7 @@ from pathlib import Path
 from chiral_quiver import build_local_quiver_catalog, evaluate_polytope_pfv_against_quivers
 from lean_verify import verify_lean
 from make_figures import make_pfv_and_mukai_figure
-from pfv_engine import run_published_controls, search_pfv_bounded
+from pfv_engine import contract_cubic, run_published_controls, search_pfv_bounded
 from stage1_run import run_stage1
 from stage2_run import run_stage2
 from toric_mirror import ReflexivePair, build_mirror_period_geometry, check_moritz_trilayer
@@ -85,6 +85,10 @@ def run_b1_handoff(handoff_path: Path) -> Path:
         q_rows = evaluate_polytope_pfv_against_quivers(poly_rec, quiver_catalog)
         for qr in q_rows:
             qr["grade"] = quiver_row_grade(qr["checks"])
+        top_with_n = [
+            {**row, "N_matrix": contract_cubic(geom["cubic"], row["M"])}
+            for row in pfv["top_by_lowest_Q"][:10]
+        ]
         results.append(
             {
                 "id": cand["id"],
@@ -99,9 +103,12 @@ def run_b1_handoff(handoff_path: Path) -> Path:
                 "short_range_gravity_intake": gravity_intake,
                 "moritz_trilayer_hits": trilayer_hits,
                 "mirror_smooth_unimodular": geom["smooth_unimodular"],
+                "mirror_basis_method": geom["basis_method"],
+                "mirror_lattice_index": geom["mirror_lattice_index"],
+                "mirror_torsion_free": geom["mirror_torsion_free"],
                 "certified_pfv_count": pfv["certified_pfv_count"],
                 "min_Q_PFV": pfv["min_Q_PFV"],
-                "top_pfv_by_lowest_Q": pfv["top_by_lowest_Q"][:10],
+                "top_pfv_by_lowest_Q": top_with_n,
                 "quiver_rows": q_rows,
             }
         )

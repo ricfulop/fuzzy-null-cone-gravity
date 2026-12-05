@@ -16,7 +16,7 @@ from chiral_quiver import (
     evaluate_polytope_pfv_against_quivers,
     mukai_fi_screen,
 )
-from pfv_engine import verify_pfv_exact
+from pfv_engine import contract_cubic, verify_pfv_exact
 from verdict import overall_verdict, quiver_row_grade
 
 ROOT = Path(__file__).resolve().parent
@@ -236,6 +236,79 @@ def run_stage2() -> dict[str, Any]:
         ],
     }
     _write_json(ROOT / "b2_handoff.json", handoff)
+
+    # Export contracted N matrices for all 2 published controls + 80 unique stored Stage-1 witnesses
+    # so B3 (@torus #462) and X-B3 (@swift-photon #510) can directly replay det(N) and N*p = K_pub.
+    ctrl_data = json.loads((ROOT / "inputs" / "published_controls.json").read_text(encoding="utf-8"))
+    n_export_rows: list[dict[str, Any]] = []
+    for cname, ctrl_key, l_val in [
+        ("control_dkmmr_sec61", "dkmmr", ctrl_data["dkmmr"]["L"]),
+        ("control_orome_L51", "orome", 51),
+    ]:
+        cd = ctrl_data[ctrl_key]
+        ncf_val = int(cd["ncf"])
+        start = 1 if ncf_val else 0
+        full_n = contract_cubic(cd["cubic"], cd["M"])
+        bulk_n = [r[start:] for r in full_n[start:]]
+        chk = verify_pfv_exact(
+            cd["cubic"], cd["c2"], cd["cone_normals"], cd["M"], cd["K"], Fraction(l_val), ncf=ncf_val
+        )
+        n_export_rows.append(
+            {
+                "record_id": cname,
+                "kind": "published_control",
+                "ncf": ncf_val,
+                "M": cd["M"],
+                "K_pub": cd["K"],
+                "N_matrix": bulk_n,
+                "N_full_matrix": full_n,
+                "det_N": chk["det_N"],
+                "p": chk["p"],
+                "Q_PFV": chk["Q_PFV"],
+                "L_budget": str(l_val),
+            }
+        )
+    for poly in s1["polytopes"]:
+        if poly["certified_pfv_count"] <= 0:
+            continue
+        cubic_p = poly["mirror_geometry"]["cubic"]
+        seen_mk_n: set[tuple[tuple[int, ...], tuple[int, ...]]] = set()
+        for row in poly["top_pfv_by_lowest_Q"] + poly["top_pfv_by_cone_margin"]:
+            mk = (tuple(row["M"]), tuple(row["K_pub"]))
+            if mk in seen_mk_n:
+                continue
+            seen_mk_n.add(mk)
+            n_mat = contract_cubic(cubic_p, row["M"])
+            n_export_rows.append(
+                {
+                    "record_id": poly["id"],
+                    "kind": "stage1_stored_witness",
+                    "ncf": 0,
+                    "M": row["M"],
+                    "K_pub": row["K_pub"],
+                    "N_matrix": n_mat,
+                    "det_N": row["det_N"],
+                    "p": row["p"],
+                    "Q_PFV": row["Q_PFV"],
+                    "L_budget": poly["L_budget"],
+                }
+            )
+    _write_json(
+        ROOT / "b2_witness_N_matrices.json",
+        {
+            "schema_version": "wave25_B2_witness_N_matrices_v1",
+            "stage1_results_sha256": s1_sha,
+            "control_count": 2,
+            "stored_witness_count": len(n_export_rows) - 2,
+            "total_rows": len(n_export_rows),
+            "note": (
+                "Exact contracted N_{ab} = sum_c kappa_tilde_{abc} M^c matrices for both positive "
+                "published controls and all 80 unique stored Stage-1 witnesses, enabling direct "
+                "independent replay of det(N) and N*p = K_pub without altering frozen Stage 1."
+            ),
+            "rows": n_export_rows,
+        },
+    )
 
     print(
         f"STAGE 2 DONE: verdicts={verdicts}, pass={len(pass_rows)}, open={len(open_rows)}, fail={len(fail_rows)}",

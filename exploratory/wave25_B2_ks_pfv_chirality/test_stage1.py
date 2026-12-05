@@ -243,6 +243,50 @@ def test_moritz_trilayer_lcs_check_and_ks_h58_4_simplicial_mirror() -> None:
     assert cert58["certified"] is True
     assert cert58["facet_barycentric_probes_passed"] == len(pair58.verts_N)
     assert cert58["cone_interior_disjointness_passed"] == cert58["num_cones"]
+    assert geom58["basis_method"] == "unimodular_cone"
+    assert geom58["mirror_lattice_index"] == 1
+    assert geom58["mirror_torsion_free"] is True
+
+
+def test_snf_z_basis_unlocks_index2_moritz_trilayer_ks_h59_3() -> None:
+    """Verify exact SNF Z-basis unlocks index-2 pi1(X_tilde)=Z2 trilayer ks_h59_3_167d46278021."""
+    verts_59_3 = [
+        (1, 0, 0, 0),
+        (0, 1, 0, 0),
+        (0, 0, 1, 0),
+        (-2, 0, -1, 0),
+        (-2, -1, 0, 0),
+        (1, 1, 1, 2),
+        (-3, -1, -1, -2),
+    ]
+    pair59 = ReflexivePair(verts_59_3)
+    info59 = pair59.hodge_and_favorability()
+    assert info59["h11_X"] == 59 and info59["h21_X"] == 3
+    assert info59["favorable_X"] is True and info59["favorable_mirror"] is True
+    assert len(pair59.p2_two_face_triangles_on_X()) == 30
+    assert len(check_moritz_trilayer(pair59)) == 1
+
+    geom59 = build_mirror_period_geometry(pair59, allow_simplicial_trilayer=True)
+    assert geom59 is not None
+    assert geom59["basis_method"] == "snf_z_basis"
+    assert geom59["mirror_lattice_index"] == 2
+    assert geom59["mirror_torsion_free"] is False
+    assert geom59["c2"] == [12, 24, 12]
+    assert geom59["monodromy_Sp_Z_all_pass"] is True
+
+    # Exact HRR integrality across {-2..2}^3 and interior Kahler volume/inertia check
+    C, c2 = geom59["cubic"], geom59["c2"]
+    for d_vec in product(range(-2, 3), repeat=3):
+        d3 = sum(C[i][j][k] * d_vec[i] * d_vec[j] * d_vec[k] for i in range(3) for j in range(3) for k in range(3))
+        c2d = sum(c2[i] * d_vec[i] for i in range(3))
+        hrr = Fraction(d3, 6) + Fraction(c2d, 12)
+        assert hrr.denominator == 1
+    t = [Fraction(1), Fraction(1), Fraction(2)]
+    assert all(sum(q[a] * t[a] for a in range(3)) > 0 for q in geom59["mori_generators"])
+    vol = sum(C[i][j][k] * t[i] * t[j] * t[k] for i in range(3) for j in range(3) for k in range(3)) / 6
+    assert vol == Fraction(4)
+    G = [[sum(C[i][j][k] * t[k] for k in range(3)) for j in range(3)] for i in range(3)]
+    assert _exact_inertia(G) == (1, 2, 0)
 
 
 def test_top_polytope_geometry_replays_from_vertices() -> None:

@@ -256,3 +256,34 @@ def test_figure_arial_only_and_300_dpi() -> None:
     assert unit == 1
     assert abs(x_ppm * 0.0254 - 300.0) < 1.0
     assert abs(y_ppm * 0.0254 - 300.0) < 1.0
+
+
+def test_witness_N_matrices_export_replays_det_and_linear_system() -> None:
+    """Close @torus #462 N-matrix replay gap: verify det(N) and N*p = K_pub on all 82 rows."""
+    from hashlib import sha256
+    from toric_mirror import det_q
+
+    n_path = ROOT / "b2_witness_N_matrices.json"
+    data = json.loads(n_path.read_text(encoding="utf-8"))
+    json.dumps(data, allow_nan=False)
+    actual_s1_sha = sha256((ROOT / "stage1_pfv_results.json").read_bytes()).hexdigest()
+    assert data["stage1_results_sha256"] == actual_s1_sha
+    assert data["control_count"] == 2
+    assert data["stored_witness_count"] == 80
+    assert len(data["rows"]) == data["total_rows"] == 82
+
+    for row in data["rows"]:
+        N = row["N_matrix"]
+        M = row["M"]
+        K = row["K_pub"]
+        p = [Fraction(x) for x in row["p"]]
+        start = 1 if row["ncf"] else 0
+        p_bulk = p[start:]
+        k_bulk = [Fraction(k) for k in K[start:]]
+        assert int(det_q(N)) == int(row["det_N"])
+        np_vec = [sum(Fraction(N[i][j]) * p_bulk[j] for j in range(len(p_bulk))) for i in range(len(p_bulk))]
+        assert np_vec == k_bulk
+        if start:
+            assert p[0] == 0
+        assert sum(Fraction(k) * pv for k, pv in zip(K, p)) == 0
+        assert Fraction(-sum(m * k for m, k in zip(M, K)), 2) == Fraction(row["Q_PFV"])

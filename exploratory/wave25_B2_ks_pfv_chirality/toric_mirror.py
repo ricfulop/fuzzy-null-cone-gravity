@@ -727,35 +727,46 @@ def build_mirror_period_geometry(
 
     # Pick a unimodular 4-cone sigma0 (|det| == 1); if none among cones, pick any
     # unimodular 4-subset of active rays so eliminating it yields an EXACT Z-basis of H^2(X_tilde, Z).
+    # For index > 1 Moritz trilayer polytopes (pi_1(X_tilde) torsion), fall back to an exact
+    # integer Smith Normal Form Z-basis of H^2(X_tilde, Z)/torsion and record mirror_lattice_index.
     sigma0 = next((c for c, dv in zip(cones, frst["cone_dets"]) if dv == 1), None)
     if sigma0 is None:
         sigma0 = next(
             (sub for sub in combinations(active, 4) if abs(int(det_q([pts[r] for r in sub]))) == 1),
             None,
         )
-    if sigma0 is None:
+
+    active_pos = {r: idx_r for idx_r, r in enumerate(active)}
+    if sigma0 is not None:
+        basis_method = "unimodular_cone"
+        mirror_lattice_index = 1
+        basis_rays = [r for r in active if r not in sigma0]
+        assert len(basis_rays) == d
+        basis_matrix = [[int(active[row] == basis_rays[col]) for col in range(d)] for row in range(len(active))]
+        eliminated_out: list[int] | None = list(sigma0)
+    elif allow_simplicial_trilayer:
+        import sympy as sp
+        from sympy.matrices.normalforms import smith_normal_decomp
+
+        V = sp.Matrix([[pts[r][row] for r in active] for row in range(4)])
+        S, U, _ = smith_normal_decomp(V.T)
+        mirror_lattice_index = 1
+        for k in range(4):
+            mirror_lattice_index *= abs(int(S[k, k]))
+        if mirror_lattice_index <= 0:
+            return None
+        Q = U[4:, :]
+        if Q * V.T != sp.zeros(d, 4):
+            raise ValueError("SNF kernel relation failed")
+        B_sp = U.inv()[:, 4:]
+        if Q * B_sp != sp.eye(d):
+            raise ValueError("SNF dual Z-basis orthogonality failed")
+        basis_method = "snf_z_basis"
+        basis_rays = []
+        basis_matrix = [[int(B_sp[row, col]) for col in range(d)] for row in range(len(active))]
+        eliminated_out = None
+    else:
         return None
-    basis_rays = [r for r in active if r not in sigma0]
-    assert len(basis_rays) == d
-
-    # Express every active divisor D_rho as an integer linear combination of basis_rays:
-    # sum_{s in sigma0} v_s D_s = -sum_{b in basis_rays} v_b D_b
-    # => D_s = -sum_{b} (V_sigma0^{-1} v_b)_s D_b
-    V_sig = [[pts[s][row] for s in sigma0] for row in range(4)]
-    div_in_basis: dict[int, list[int]] = {}
-    for idx_b, b in enumerate(basis_rays):
-        div_in_basis[b] = [int(j == idx_b) for j in range(d)]
-
-    # Solve V_sig * coeff = -v_b for each basis ray b
-    cols_elim = [solve_q(V_sig, [-pts[b][row] for row in range(4)]) for b in basis_rays]
-    for s_pos, s in enumerate(sigma0):
-        coeffs = []
-        for idx_b in range(d):
-            val = cols_elim[idx_b][s_pos]
-            if val.denominator != 1:
-                raise ValueError("eliminated cone not unimodular over Z")
-            coeffs.append(int(val))
-        div_in_basis[s] = coeffs
 
     # Exact ambient Mori cone generators from every interior 3-cone wall W = c1 cap c2
     mori_set: set[tuple[int, ...]] = set()
@@ -774,12 +785,11 @@ def build_mirror_period_geometry(
             rel = tuple(-x for x in rel)
         if rel[0] <= 0 or rel[1] <= 0:
             raise ValueError(f"invalid wall relation signs: {rel}")
-        # Pairing of wall curve C_w with basis divisor J_alpha = D_{basis_rays[alpha]}:
-        # C_w . D_r = rel[pos] if r in wall_rays else 0
-        q_vec = [0] * d
-        for pos, r in enumerate(wall_rays):
-            if r in basis_rays:
-                q_vec[basis_rays.index(r)] += rel[pos]
+        # Pairing of wall curve C_w with Z-basis divisor J_alpha = sum_r B[r, alpha] D_r
+        q_vec = [
+            sum(rel[pos] * basis_matrix[active_pos[r]][alpha] for pos, r in enumerate(wall_rays))
+            for alpha in range(d)
+        ]
         # Reduce by gcd
         g = 0
         for v in q_vec:
@@ -794,24 +804,50 @@ def build_mirror_period_geometry(
     # Exact triple intersections kappa_tilde_{abc} and c2_tilde_a in the Z-basis
     ring = AmbientIntersectionRing(pts, cones)
     cubic = [[[0 for _ in range(d)] for _ in range(d)] for _ in range(d)]
-    for i in range(d):
-        for j in range(i, d):
-            for k in range(j, d):
-                val = ring.kappa_toric(basis_rays[i], basis_rays[j], basis_rays[k])
-                if val.denominator != 1:
-                    raise ValueError(f"non-integer mirror triple intersection {val}")
-                iv = int(val)
-                for p1, p2, p3 in {
-                    (i, j, k), (i, k, j), (j, i, k), (j, k, i), (k, i, j), (k, j, i)
-                }:
-                    cubic[p1][p2][p3] = iv
-
-    c2: list[int] = []
-    for i in range(d):
-        val = ring.c2_dot_toric(basis_rays[i])
-        if val.denominator != 1:
-            raise ValueError(f"non-integer mirror c2 dot D: {val}")
-        c2.append(int(val))
+    if basis_method == "unimodular_cone":
+        for i in range(d):
+            for j in range(i, d):
+                for k in range(j, d):
+                    val = ring.kappa_toric(basis_rays[i], basis_rays[j], basis_rays[k])
+                    if val.denominator != 1:
+                        raise ValueError(f"non-integer mirror triple intersection {val}")
+                    iv = int(val)
+                    for p1, p2, p3 in {
+                        (i, j, k), (i, k, j), (j, i, k), (j, k, i), (k, i, j), (k, j, i)
+                    }:
+                        cubic[p1][p2][p3] = iv
+        c2: list[int] = []
+        for i in range(d):
+            val = ring.c2_dot_toric(basis_rays[i])
+            if val.denominator != 1:
+                raise ValueError(f"non-integer mirror c2 dot D: {val}")
+            c2.append(int(val))
+    else:
+        nz_cols = [
+            [(active[row], basis_matrix[row][col]) for row in range(len(active)) if basis_matrix[row][col] != 0]
+            for col in range(d)
+        ]
+        for i in range(d):
+            for j in range(i, d):
+                for k in range(j, d):
+                    val = Fraction(0)
+                    for ra, ba in nz_cols[i]:
+                        for rb, bb in nz_cols[j]:
+                            for rc, bc in nz_cols[k]:
+                                val += ba * bb * bc * ring.kappa_toric(ra, rb, rc)
+                    if val.denominator != 1:
+                        raise ValueError(f"non-integer mirror triple intersection {val}")
+                    iv = int(val)
+                    for p1, p2, p3 in {
+                        (i, j, k), (i, k, j), (j, i, k), (j, k, i), (k, i, j), (k, j, i)
+                    }:
+                        cubic[p1][p2][p3] = iv
+        c2 = []
+        for i in range(d):
+            val = sum((ba * ring.c2_dot_toric(ra) for ra, ba in nz_cols[i]), Fraction(0))
+            if val.denominator != 1:
+                raise ValueError(f"non-integer mirror c2 dot D: {val}")
+            c2.append(int(val))
 
     # Verify Sp(2d+2, Z) integral LCS monodromy matrices
     mono_ok = verify_lcs_monodromies(cubic, c2)
@@ -823,8 +859,11 @@ def build_mirror_period_geometry(
         "d_mirror": d,
         "L_budget_h11minus0": Fraction(2 + info["h11_X"] + info["h21_X"], 2),
         "active_rays_M": active,
+        "basis_method": basis_method,
+        "mirror_lattice_index": mirror_lattice_index,
+        "mirror_torsion_free": (mirror_lattice_index == 1),
         "basis_rays_M": basis_rays,
-        "eliminated_cone_M": list(sigma0),
+        "eliminated_cone_M": eliminated_out,
         "frst_num_cones": len(cones),
         "frst_total_volume": frst["total_volume"],
         "frst_height_trial": frst["height_trial"],
