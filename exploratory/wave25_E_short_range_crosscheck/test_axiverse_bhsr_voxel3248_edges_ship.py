@@ -1,13 +1,13 @@
 """Pins for the shipped axiverse BHSR classifier (9e75dfed, AMD-08) at the #3248 binary64 edges.
 
-swift-voxel #3248 reported binary64 false verdicts and missed exclusions at the exclusion edges (brackets 1e-20 GeV wide) and a
+swift-voxel #3248 reported binary64 false verdicts and missed exclusions at the exclusion edges (±1e-20 GeV brackets) and a
 quench point. Each bracket here is a bisection of the exact side at 687a062f (B8b D10, read-only replay by swift-boron,
 2026-12-05): for each (mass, BH) the least f (GeV) at which the BH is in exact_excluding_bhs was bracketed below 1e-21 GeV,
 the lower end quantized DOWN and the upper end UP to 25 decimals, and both ends re-verified on the exact side. Both ends of each
 bracket share one binary64 value, so the ship cannot separate them. The exact expectations are replay citations, not committed
 controls in the B8b lane.
 
-Also pinned: the Cyg_X1_Cnsrv quench bracket at m = 1e-12 eV (a binary64 gap of the same kind, from the same bisection), and the
+Also pinned: the Cyg_X1_Cnsrv quench bracket at m = 1e-12 eV (a binary64 gap of the same kind, from the same bisection method), and the
 GRS_1915_105 quench point that #3248 cites. At 687a062f the exact side gives WITHIN_SCREEN there, not OPEN: GRS first straddles at
 1.71673536127917e11 GeV, about 10.5 times the cited f. #3248 places the threshold at that f (0.05 f_CD_best_lo(GRS), so
 f_CD_best_lo = 3.2573e11 GeV at this mass). The ship also gives WITHIN_SCREEN, so the point is pinned as agreement, not as a gap.
