@@ -19,6 +19,7 @@ E3_COVER_KEYS = {"N_cons", "N_tight", "kstar", "neg"}
 E3_REL_KEYS = E3_COVER_KEYS | {"ratio"}
 P5B_CONTROLS = {"baseline", "3552_1_nsm_zero", "3552_2_string_false", "5404_double_pi_bhmrv", "tail_c0_eff_x10_pi",
                 "finite_T3_margin_negative", "certified_C_J1_ub_0p1"}
+P5B_PASS = "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS"
 EXPECTED_UNDETECTED = ["5404_double_pi_bhmrv", "certified_C_J1_ub_0p1", "tail_c0_eff_x10_pi"]
 
 
@@ -51,6 +52,30 @@ def is_true(v):
     return v is True
 
 
+def _rc(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def p5b_raw_consistent(row):
+    """Re-derive P5b's `detected` from the recorded exit codes and verdict with the producer's own predicate
+    (p5b_binding_tamper_controls.py: detected = write_rc != 0 or check_rc != 0 or verdict != PASS; --check runs only
+    after a successful --write-handoff, and the verdict is read only then)."""
+    w, c, v = row.get("write_rc"), row.get("check_rc"), row.get("verdict")
+    if not _rc(w):
+        return False
+    if w == 0:
+        if not (_rc(c) and isinstance(v, str)):
+            return False
+    elif not (c is None and v is None):
+        return False
+    return row["detected"] is (w != 0 or (c is not None and c != 0) or v != P5B_PASS)
+
+
+def p5b_baseline_ok(row):
+    return row.get("write_rc") == 0 and row.get("check_rc") == 0 and row.get("verdict") == P5B_PASS \
+        and row["detected"] is False
+
+
 def evidence(R):
     """Each entry: (probe, check name, bool). R maps results file stem -> parsed dict."""
     e = [("P1", "provenance", is_true(R["p1_results"].get("P1_pass"))),
@@ -75,8 +100,10 @@ def evidence(R):
     ctl = p5b.get("controls")
     flags_native = (isinstance(ctl, dict) and set(ctl) == P5B_CONTROLS
                     and all(isinstance(v, dict) and isinstance(v.get("detected"), bool) for v in ctl.values()))
-    derived = sorted(k for k, v in ctl.items() if k != "baseline" and v["detected"] is False) if flags_native else None
-    e.append(("P5", "binding_controls", is_true(p5b.get("baseline_ok")) and flags_native
+    raw_ok = flags_native and all(p5b_raw_consistent(v) for v in ctl.values())
+    derived = sorted(k for k, v in ctl.items() if k != "baseline" and v["detected"] is False) if raw_ok else None
+    base_ok = raw_ok and p5b_baseline_ok(ctl["baseline"])
+    e.append(("P5", "binding_controls", is_true(p5b.get("baseline_ok")) and base_ok
               and derived == p5b.get("undetected") == EXPECTED_UNDETECTED))
     return e
 
