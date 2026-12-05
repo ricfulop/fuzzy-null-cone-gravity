@@ -13,11 +13,13 @@ import json
 import os
 import random
 
+import sys
+
 import sympy as sp
 
-import p5_a6_engine as eng
-
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import p5_a6_engine as eng  # noqa: E402
 N = eng.N
 KEYS = ("RF2", "RicFF", "RiemFF_std")
 
