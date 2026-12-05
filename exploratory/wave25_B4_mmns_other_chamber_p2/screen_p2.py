@@ -19,6 +19,7 @@ from toric_frst import (
     contraction_and_isolation_cert,
     dot_int,
     enumerate_p2_triangles,
+    exact_surface_screen,
     p2_lifting_heights,
     star_triangulation_int,
     verify_p2_star_in_frst,
@@ -222,27 +223,28 @@ def run_stage1_and_stage2(stage0: dict, report=None) -> dict:
                 h = p2_lifting_heights(P, s, tri, variant=var, op_set=op_set)
                 cones, walls = star_triangulation_int(P, h)
                 ok_star, nbrs = verify_p2_star_in_frst(cones, s, tri)
-                # Also verify no extra F2 point shares a 2-cone with s
                 f2_nbrs = set(nbrs) & f2_set
                 ok_p2_2face = ok_star and (f2_nbrs == set(tri))
-                nbr_set = set(nbrs)
-                cond_nbrs = sorted(nbr_set & op_set)
-                disj_op_2skel = sorted(op_set - nbr_set - {s})
-                dp_2skel = class_rank(P.active, P.points, disj_op_2skel)
-                o7_nbrs = sorted((nbr_set | {s}) & o7_set)
+                surf = exact_surface_screen(P, cones, s, op, o7s)
+                ok_p2_full = ok_p2_2face and (surf["S3"] == 9 and surf["c2S"] == -6 and surf["rank_G"] == 1)
 
                 variant_summaries[var] = {
                     "ok_p2_2face": ok_p2_2face,
-                    "n_nbrs": len(nbrs),
-                    "n_cond_nbrs": len(cond_nbrs),
-                    "cond_nbrs": cond_nbrs,
-                    "dp_2skel": dp_2skel,
-                    "o7_2skel_hits": o7_nbrs,
+                    "ok_p2_full": ok_p2_full,
+                    "S3": surf["S3"],
+                    "c2S": surf["c2S"],
+                    "rank_G": surf["rank_G"],
+                    "n_nbrs": surf["n_nbrs"],
+                    "n_meet": surf["n_meet"],
+                    "n_cond_meet": len(surf["cond_meet"]),
+                    "cond_meet": surf["cond_meet"],
+                    "dp_exact": surf["d_pub"],
+                    "o7_hits": surf["o7_meet"],
                     "cones": cones,
                     "walls": walls,
                 }
-                if dp_2skel > best_dp:
-                    best_dp = dp_2skel
+                if surf["d_pub"] > best_dp:
+                    best_dp = surf["d_pub"]
                     best_variant = var
 
             v0 = variant_summaries[0]
@@ -250,18 +252,18 @@ def run_stage1_and_stage2(stage0: dict, report=None) -> dict:
             vbest = variant_summaries[best_variant]
 
             stats["frst_certified"] += 1
-            if v0["ok_p2_2face"] and v1["ok_p2_2face"]:
+            if v0["ok_p2_full"] and v1["ok_p2_full"]:
                 stats["p2_star_verified"] += 1
-            if v0["dp_2skel"] == h11 - 1:
+            if v0["dp_exact"] == h11 - 1:
                 stats["condenser_rank_full_v0"] += 1
-            if v1["dp_2skel"] == h11 - 1:
+            if v1["dp_exact"] == h11 - 1:
                 stats["condenser_rank_full_v1"] += 1
-            if not vbest["o7_2skel_hits"]:
+            if not vbest["o7_hits"]:
                 stats["o7_2skel_disjoint_any"] += 1
             if s in o7_set:
                 stats["s_in_o7s_count"] += 1
             stats["max_d_pub_2skel"] = max(stats["max_d_pub_2skel"], best_dp)
-            stats["min_condenser_nbrs"] = min(stats["min_condenser_nbrs"], vbest["n_cond_nbrs"])
+            stats["min_condenser_nbrs"] = min(stats["min_condenser_nbrs"], vbest["n_cond_meet"])
 
             row_summary = {
                 "polytope": name,
@@ -270,16 +272,20 @@ def run_stage1_and_stage2(stage0: dict, report=None) -> dict:
                 "triangle": tri,
                 "barycentre": t["barycentre"],
                 "s_in_o7s": s in o7_set,
-                "v0_ok_p2": v0["ok_p2_2face"],
-                "v0_dp_2skel": v0["dp_2skel"],
-                "v0_n_cond_nbrs": v0["n_cond_nbrs"],
-                "v0_o7_hits": v0["o7_2skel_hits"],
-                "v1_ok_p2": v1["ok_p2_2face"],
-                "v1_dp_2skel": v1["dp_2skel"],
-                "v1_n_cond_nbrs": v1["n_cond_nbrs"],
-                "v1_o7_hits": v1["o7_2skel_hits"],
+                "v0_ok_p2": v0["ok_p2_full"],
+                "v0_S3": v0["S3"],
+                "v0_rank_G": v0["rank_G"],
+                "v0_dp_exact": v0["dp_exact"],
+                "v0_n_cond_meet": v0["n_cond_meet"],
+                "v0_o7_hits": v0["o7_hits"],
+                "v1_ok_p2": v1["ok_p2_full"],
+                "v1_S3": v1["S3"],
+                "v1_rank_G": v1["rank_G"],
+                "v1_dp_exact": v1["dp_exact"],
+                "v1_n_cond_meet": v1["n_cond_meet"],
+                "v1_o7_hits": v1["o7_hits"],
                 "best_variant": best_variant,
-                "best_dp_2skel": best_dp,
+                "best_dp_exact": best_dp,
             }
             s1_rows.append(row_summary)
 

@@ -15,8 +15,10 @@ from toric_frst import (
     contraction_and_isolation_cert,
     det4_int,
     enumerate_p2_triangles,
+    exact_surface_screen,
     is_consistent_gf2,
     p2_lifting_heights,
+    solve_4x4_int,
     star_triangulation_int,
     verify_p2_star_in_frst,
 )
@@ -54,17 +56,59 @@ def test_p4_weighted_synthetic_reflexive_and_ring():
 
 
 def test_p2_blowup_synthetic_lifting_and_contraction():
-    """Synthetic 4D reflexive polytope containing a 2-face P2 triangle (dP0 over F1-like base)."""
-    # Reflexive polytope of P^1 x P^1 x P^1? No, blowup of P^4_11169 / F_2 / toric with 2-face P2:
-    # Use P(1,1,1,3,6)[12] -> rays (1,0,0,0), (0,1,0,0), (0,0,1,0), (0,0,0,1), (-1,-1,-3,-6)?
-    # Even simpler: P(1,1,1,1,2)[6] has a 2-face interior? No, take P(1,1,1,6,9)[18]:
-    # vertices of Delta*: (1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1),(-1,-1,-6,-9) + 2-face interior!
-    # Wait: check (-1,-1,-6,-9) has duals? Let's use weighted P(1,1,1,3,3)[9]:
-    # (1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1),(-1,-1,-3,-3) has (-1/3...) not reflexive;
-    # Use P(1,1,1,6,9)[18] with rays (0,0,1,0),(0,0,0,1),(-1,-1,-6,-9)... wait: let's test det4_int + GF(2) directly!
-    assert det4_int([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) == 1
+    """Exact 4D reflexive polytope P(1,1,1,6,9)[18] with 2-face P2 triangle and P(1,1,1,3,6)[12] split control."""
+    import numpy as np
+    from scipy.spatial import ConvexHull
+
+    def build_weighted(w):
+        v = [(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1), (-w[1], -w[2], -w[3], -w[4])]
+        arr = np.array(v, dtype=float)
+        hull2 = ConvexHull(arr)
+        norms = set()
+        for eq in hull2.equations:
+            on = [i for i, p in enumerate(arr) if abs(float(np.dot(eq[:4], p)) + eq[4]) < 1e-7]
+            d, num = solve_4x4_int([v[i] for i in on[:4]], [-1, -1, -1, -1])
+            norms.add(tuple(x // d for x in num))
+        lo, hi = np.min(arr, axis=0), np.max(arr, axis=0)
+        grids = np.meshgrid(*[np.arange(a, b + 1) for a, b in zip(lo, hi)], indexing="ij")
+        cand = np.stack([g.ravel() for g in grids], axis=1)
+        pts = [tuple(int(x) for x in r) for r in cand[np.all(cand @ np.array(list(norms)).T >= -1, axis=1)]]
+        return ReflexivePolytope([(0, 0, 0, 0)] + [p for p in pts if p != (0, 0, 0, 0)])
+
+    P_irr = build_weighted((1, 1, 1, 6, 9))
+    assert P_irr.hodge() == (2, 272)
+    tris = enumerate_p2_triangles(P_irr, P_irr.active, 2)
+    assert len(tris) == 1
+    t = tris[0]
+    assert t["strict_ready"] is True and t["components"] == 1
+    s = t["ray"]
+    h = p2_lifting_heights(P_irr, s, t["triangle"], variant=0, op_set=set(P_irr.active))
+    cones, walls = star_triangulation_int(P_irr, h)
+    ok_star, _nbrs = verify_p2_star_in_frst(cones, s, t["triangle"])
+    assert ok_star
+
+    # Verify star(s)-restricted exact_surface_screen matches full global Ring identically
+    surf = exact_surface_screen(P_irr, cones, s, P_irr.active, [])
+    ring_full = Ring(P_irr.points, cones)
+    assert surf["S3"] == 9 and surf["c2S"] == -6 and surf["chi_O"] == "1"
+    assert surf["rank_G"] == 1 and surf["d_pub"] == 1
+    assert surf["n_nbrs"] == 5 and surf["n_meet"] == 3  # ambient nbrs includes 2 rays with D.S=0 on X!
+    for j in ring_full.neighbours(s):
+        assert ring_full.kappa(s, j, s) == Ring(P_irr.points, [c for c in cones if s in c]).kappa(s, j, s)
+
+    cert = contraction_and_isolation_cert(P_irr, cones, walls, ring_full, s, P_irr.active, [])
+    assert cert["isolated"] is True and cert["contraction_status"] == "CERTIFIED"
+
+    # Split 2-component control P(1,1,1,3,6)[12]
+    P_split = build_weighted((1, 1, 1, 3, 6))
+    t2 = enumerate_p2_triangles(P_split, P_split.active, 3)[0]
+    assert t2["components"] == 2
+    h2 = p2_lifting_heights(P_split, t2["ray"], t2["triangle"], variant=1, op_set=set(P_split.active))
+    cones2, _ = star_triangulation_int(P_split, h2)
+    surf2 = exact_surface_screen(P_split, cones2, t2["ray"], P_split.active, [])
+    assert surf2["S3"] == 18 and surf2["c2S"] == -12 and surf2["chi_O"] == "2"
+
     assert det4_int([[2, 1, 0, 0], [0, 3, 1, 0], [0, 0, 2, 1], [1, 0, 0, 2]]) == 23
-    # Non-spin GF(2) consistency: 1*x = 1 (mod 2) solvable, while 0*x = 1 (mod 2) unsolvable
     assert is_consistent_gf2([[1, 0], [0, 1]], [1, 0], 2) is True
     assert is_consistent_gf2([[0, 0]], [1], 2) is False
 

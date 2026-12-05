@@ -587,6 +587,43 @@ def verify_p2_star_in_frst(cones, s: int, tri: list[int]) -> tuple[bool, list[in
     return ok_star, sorted(nbrs)
 
 
+def exact_surface_screen(P: ReflexivePolytope, cones, s: int, op: list[int], o7s: list[int]) -> dict:
+    """Exact CY3 hypersurface intersection screen restricted to star(s) cones.
+
+    Since every recursion path in Ring.kappa(i, j, s) keeps s in support, cones not
+    containing s never enter Ring.A(..., s, ...). This computes exact S^3, c2.S, rank_G,
+    true CY3 meeting set `meet`, exact d_pub, and exact O7 intersections on X in ~1 ms.
+    """
+    s_cones = [c for c in cones if s in c]
+    s_ring = Ring(P.points, s_cones)
+    nb = s_ring.neighbours(s)
+    idx = [s] + nb
+    G = [[s_ring.kappa(i, j, s) for j in idx] for i in idx]
+    meet = {idx[a] for a in range(len(idx)) if any(G[a][b] for b in range(len(idx)))}
+    meet.discard(s)
+    keep = [a for a in range(len(idx)) if any(G[a][b] for b in range(len(idx)))]
+    Gk = [[G[a][b] for b in keep] for a in keep]
+    r_rank = rank_q(Gk) if Gk else 0
+    S3 = s_ring.kappa(s, s, s)
+    c2S = s_ring.c2_dot(s)
+    chi_O = (2 * S3 + c2S) / 12
+    disjoint_pub = sorted(set(op) - meet - {s})
+    d_pub = class_rank(P.active, P.points, disjoint_pub)
+    o7_meet = sorted(set(o7s) & (meet | {s}))
+    return {
+        "S3": int(S3),
+        "c2S": int(c2S),
+        "chi_O": str(chi_O),
+        "rank_G": r_rank,
+        "n_nbrs": len(nb),
+        "n_meet": len(meet),
+        "meet": sorted(meet),
+        "cond_meet": sorted(meet & set(op)),
+        "d_pub": d_pub,
+        "o7_meet": o7_meet,
+    }
+
+
 class Ring:
     """Exact CY triple intersections via ambient linear-relation recursion."""
 
