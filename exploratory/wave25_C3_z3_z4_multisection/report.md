@@ -19,7 +19,7 @@
 
 - **C3A01 — corrected:** Z3 has no order-two subgroup, but that fact does not rule out a different strict Tier A operator-safe Z3 symmetry. The audit certified two anomaly-free SU(5)×Z3 charge witnesses; this report now records them as charge-class results only.
 - **C3A02 — corrected in commit `bf61186`:** the V5 four-section source is Kimura arXiv:1608.07219, not 1607.02978.
-- **C3A03 — open:** the complete verdict reducer still needs evidence-driven reachability and a preserved amendment trail.
+- **C3A03 — partially amended:** `verdict.py` now derives HOLD/GO grades and C1/C2/C4 witness flags from explicit G1–G4 evidence inputs; `GO_LOCAL_CANDIDATE` and `GO_GLOBAL_CANDIDATE` have reducer branches. Branch reachability/mutation tests and the remaining amendment audit are still pending, so no GO grade is claimed.
 - **C3A04 — open:** generic V5 Chern data must be checked and recomputed after SU(5) tuning/resolution; the restricted-curve hypercharge-splitting obstruction needs a candidate-specific route. The audit's stronger Z4 assignment `(1,3,2,0)` with a charge-2 singlet is also not yet wired into the gate; the current `(1,1,2,2)` comparison allows bare `QQQL`.
 - **Physical scope remains open:** no exact Tate–Shafarevich order, matter-surface realization, fluxed chiral spectrum, stabilization, or proton-lifetime prediction has been established. <file path="artifacts/wave25-X-C3-z3-z4-multisection-audit-2026-12-04/report.md" />
 

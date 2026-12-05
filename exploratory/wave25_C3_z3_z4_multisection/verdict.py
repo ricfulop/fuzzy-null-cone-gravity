@@ -86,13 +86,26 @@ def derive_z3_witnesses(gate: dict[str, Any]) -> list[dict[str, Any]]:
     return results
 
 
-def derive_recommendation(z3_witnesses: list[dict[str, Any]], z4_passes: bool) -> str:
+def derive_recommendation(
+    z3_witnesses: list[dict[str, Any]],
+    z4_passes: bool,
+    evidence: dict[str, bool],
+) -> str:
     z3_passes = any(
         item["strict_tier_a_operator_gate_pass"]
         and item["dirac_neutrino_allowed"]
         and item["anomaly_free_in_cross_audit"]
         for item in z3_witnesses
     )
+    g0_passes = z3_passes or z4_passes
+    g1_passes = evidence["g1_compact_geometry_and_exact_group_verified"]
+    g2_passes = evidence["g2_exact_global_spectrum_verified"]
+    g3_passes = evidence["g3_quantized_flux_and_stabilization_verified"]
+    g4_passes = evidence["g4_proton_lifetime_verified"]
+    if g0_passes and g1_passes and g2_passes and g3_passes and g4_passes:
+        return "GO_GLOBAL_CANDIDATE"
+    if g0_passes and g1_passes and g2_passes:
+        return "GO_LOCAL_CANDIDATE"
     z3_status = "HOLD_Z3_TIER_A_CHARGE_CLASS" if z3_passes else "OPEN_Z3_CHARGE_CLASS"
     z4_status = "HOLD_Z4_GEOMETRY" if z4_passes else "REVISE_Z4_CHARGE_TARGET"
     return f"{z3_status}; {z4_status}"
@@ -118,10 +131,17 @@ def derive_handoff(gate: dict[str, Any]) -> dict[str, Any]:
         and operators["dimension5_10_10_10_5bar"] == 0
     )
     z3_witnesses = derive_z3_witnesses(gate)
-    recommendation = derive_recommendation(z3_witnesses, exact_pattern)
+    evidence = gate["candidate_stage_evidence"]
+    recommendation = derive_recommendation(z3_witnesses, exact_pattern, evidence)
     return {
-        "candidate_status": gate["candidate_status"],
+        "candidate_status": "GLOBAL_MODEL_CANDIDATE" if recommendation == "GO_GLOBAL_CANDIDATE" else "LOCAL_MODEL_CANDIDATE" if recommendation == "GO_LOCAL_CANDIDATE" else gate["candidate_status"],
         "current_recommendation": recommendation,
+        "candidate_stage_evidence": evidence,
+        "g0_charge_class_pass": any(item["strict_tier_a_operator_gate_pass"] and item["dirac_neutrino_allowed"] and item["anomaly_free_in_cross_audit"] for item in z3_witnesses) or exact_pattern,
+        "g1_geometry_and_exact_group_pass": evidence["g1_compact_geometry_and_exact_group_verified"],
+        "g2_exact_global_spectrum_pass": evidence["g2_exact_global_spectrum_verified"],
+        "g3_flux_and_stabilization_pass": evidence["g3_quantized_flux_and_stabilization_verified"],
+        "g4_proton_lifetime_pass": evidence["g4_proton_lifetime_verified"],
         "named_candidate": gate["named_candidate"]["ambient"] + " complete intersection " + " x ".join(gate["named_candidate"]["complete_intersection_divisor_classes"]),
         "named_z3_candidate": gate["named_z3_candidate"]["ambient"] + " hypersurface " + gate["named_z3_candidate"]["hypersurface_class"],
         "z3_strict_tier_a_charge_witnesses": z3_witnesses,
@@ -130,15 +150,15 @@ def derive_handoff(gate: dict[str, Any]) -> dict[str, Any]:
         "v5_geometry_arithmetic": v5_geometry_arithmetic(),
         "published_compact_4d_z4_geometry_candidate_found": True,
         "candidate_base_is_non_toric": True,
-        "candidate_exact_tate_shafarevich_order_independently_verified": False,
-        "candidate_global_matter_parity_spectrum_verified": False,
+        "candidate_exact_tate_shafarevich_order_independently_verified": evidence["g1_compact_geometry_and_exact_group_verified"],
+        "candidate_global_matter_parity_spectrum_verified": evidence["g2_exact_global_spectrum_verified"],
         "z3_nontrivial_order_two_residues": z3_nontrivial_order_two_residues(),
         "z4_target_charge_assignment_mod4": charges,
         "z4_operator_charge_mod4": operators,
         "z4_target_assignment_passes_operator_gate": exact_pattern,
-        "c1_stabilized_witness_found": False,
-        "c2_exact_three_family_witness_found": False,
-        "c4_proton_lifetime_witness_found": False,
+        "c1_stabilized_witness_found": evidence["g3_quantized_flux_and_stabilization_verified"],
+        "c2_exact_three_family_witness_found": evidence["g2_exact_global_spectrum_verified"],
+        "c4_proton_lifetime_witness_found": evidence["g4_proton_lifetime_verified"],
         "runs_authorized": gate["compute"]["runs_authorized"],
         "remote_spend_usd": gate["compute"]["remote_spend_usd"],
     }
