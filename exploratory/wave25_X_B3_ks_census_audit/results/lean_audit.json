@@ -1,0 +1,103 @@
+{
+  "probe": "P4_f0_open_limit_and_lean_formalization",
+  "grade": "VERIFIED_PASS",
+  "lean_version": "4.36.0",
+  "pure_init": true,
+  "theorem_count": 18,
+  "theorems": [
+    "dp_fi_cap_iff_constructive",
+    "dp0_p2_admissible",
+    "dp1_admissible",
+    "dp2_inadmissible",
+    "dp3_inadmissible",
+    "f0_canonical_cube_and_noether",
+    "f0_intersection_always_even",
+    "dp1_exceptional_self_int_odd",
+    "rational_surface_fi_cap_iff",
+    "f0_h11minus0_inherits_dp1_cap",
+    "f0_swap_involution_bound",
+    "lefschetz_ltrue_le_benchmark",
+    "ks_h60_4_lefschetz_shift",
+    "ks_h60_4_margin_shift",
+    "ks_h61_4_h21p_bound",
+    "all_even_pfv_twice_q_div4",
+    "ks_mirror_total_conservation",
+    "b3_windows_and_parity"
+  ],
+  "axioms": {
+    "dp_fi_cap_iff_constructive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "f0_intersection_always_even": [
+      "propext"
+    ],
+    "rational_surface_fi_cap_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "lefschetz_ltrue_le_benchmark": [
+      "Quot.sound",
+      "propext"
+    ],
+    "all_even_pfv_twice_q_div4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ks_mirror_total_conservation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "dp0_p2_admissible": [],
+    "dp1_admissible": [],
+    "dp2_inadmissible": [],
+    "dp3_inadmissible": [],
+    "f0_canonical_cube_and_noether": [],
+    "dp1_exceptional_self_int_odd": [],
+    "f0_h11minus0_inherits_dp1_cap": [],
+    "f0_swap_involution_bound": [],
+    "ks_h60_4_lefschetz_shift": [],
+    "ks_h60_4_margin_shift": [],
+    "ks_h61_4_h21p_bound": [],
+    "b3_windows_and_parity": []
+  },
+  "checks": {
+    "compiles": true,
+    "no_error_text": true,
+    "no_warning_text": true,
+    "no_sorry": true,
+    "no_native_decide": true,
+    "axioms_subset": true,
+    "axioms_cover_all_theorems": true,
+    "theorem_count": 18
+  },
+  "mutants": [
+    {
+      "mutant": "M1_dp_cap_too_loose",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "mutant": "M2_f0_picard_rank_inflated",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "mutant": "M3_f0_even_intersection_corrupted",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "mutant": "M4_lefschetz_wrong_sign",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "mutant": "M5_all_even_pfv_factor_wrong",
+      "killed": true,
+      "returncode": 1
+    }
+  ],
+  "mutants_killed": 5,
+  "mutants_total": 5
+}

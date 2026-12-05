@@ -98,6 +98,9 @@ def test_zero_banned_tokens_or_control_bytes() -> None:
     for path in sorted(AUDIT_DIR.rglob("*")):
         if not path.is_file():
             continue
+        assert banned not in path.name.lower(), f"Banned token in filename {path}"
+        if path.suffix.lower() in (".png", ".pdf", ".gz"):
+            continue
         raw = path.read_bytes()
         text = raw.decode("utf-8")
         assert banned not in text.lower(), f"Banned token in {path}"

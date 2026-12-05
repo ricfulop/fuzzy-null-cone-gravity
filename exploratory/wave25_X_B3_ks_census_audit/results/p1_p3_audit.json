@@ -1,0 +1,293 @@
+{
+  "P1": {
+    "probe": "P1_provenance_freeze_and_replay",
+    "grade": "AMENDED",
+    "ancestry": {
+      "head_from_origin_main": true,
+      "target_from_origin_main": true,
+      "target_from_freeze": true,
+      "followup_from_target": true,
+      "head_excludes_c3c4dca": true,
+      "target_excludes_c3c4dca": true,
+      "followup_excludes_c3c4dca": true,
+      "head_excludes_a0a5f68": true,
+      "target_excludes_a0a5f68": true,
+      "followup_excludes_a0a5f68": true,
+      "head_excludes_417c8be": true,
+      "target_excludes_417c8be": true,
+      "followup_excludes_417c8be": true
+    },
+    "sha256_checks": {
+      "e2dd2eb_design_gate_json": {
+        "expected": "19bf678005856e0f958a434f6a8c12f9e34df9031128e4bc57e928ee7b748f87",
+        "actual": "19bf678005856e0f958a434f6a8c12f9e34df9031128e4bc57e928ee7b748f87",
+        "match": true
+      },
+      "a0af55f_design_gate_json": {
+        "expected": "304441d6f3586fad7a723333c61de0c565c63cd6dac6cf44c2dc57638f83c5a8",
+        "actual": "304441d6f3586fad7a723333c61de0c565c63cd6dac6cf44c2dc57638f83c5a8",
+        "match": true
+      },
+      "wave25_B_handoff_json": {
+        "expected": "2471ac173d781bdbec51585a8622eb0e4b1951a9d1cb96153b29e0cbd567e6e9",
+        "actual": "2471ac173d781bdbec51585a8622eb0e4b1951a9d1cb96153b29e0cbd567e6e9",
+        "match": true
+      },
+      "census_stage0_json": {
+        "expected": "7238ae6b20ad6980e98dcc8ee0ffe05404e5746326eb57f87e7f09845a7fdcf0",
+        "actual": "7238ae6b20ad6980e98dcc8ee0ffe05404e5746326eb57f87e7f09845a7fdcf0",
+        "match": true
+      },
+      "census_hodge_pairs_json": {
+        "expected": "899bc3635c07327f1aa345ea04db8292c3330b8d8f94ede36bbe05b0b59e8c56",
+        "actual": "899bc3635c07327f1aa345ea04db8292c3330b8d8f94ede36bbe05b0b59e8c56",
+        "match": true
+      },
+      "crosscheck_external_json": {
+        "expected": "c8b225e5559efad491e28d3d9b0329dc3ae4b0b4d1bd7fcfc8011ebdbada7a54",
+        "actual": "c8b225e5559efad491e28d3d9b0329dc3ae4b0b4d1bd7fcfc8011ebdbada7a54",
+        "match": true
+      },
+      "b2_stage1_replay_json": {
+        "expected": "2fc684e3bb58ce72fb91f2ddb10096a73d2c7abf5fef4596cb05478217b9200a",
+        "actual": "2fc684e3bb58ce72fb91f2ddb10096a73d2c7abf5fef4596cb05478217b9200a",
+        "match": true
+      },
+      "lean_status_json": {
+        "expected": "e1a88205d22eb2d37993cb6cbbe6ad503178d5298c2962b7c472b26efc5e9a7d",
+        "actual": "e1a88205d22eb2d37993cb6cbbe6ad503178d5298c2962b7c472b26efc5e9a7d",
+        "match": true
+      },
+      "hf_tree_polytopes4d_json": {
+        "expected": "c835ae68e4a0869c896810ab33b19314353ea5df081fbe74f6df1ed3f365983b",
+        "actual": "c835ae68e4a0869c896810ab33b19314353ea5df081fbe74f6df1ed3f365983b",
+        "match": true
+      },
+      "alltoric_spec_gz": {
+        "expected": "5101f5a8f98b664c70424b2aaf9846c15121207bea4d57e389adf98984fd0038",
+        "actual": "5101f5a8f98b664c70424b2aaf9846c15121207bea4d57e389adf98984fd0038",
+        "match": true
+      },
+      "x23g_ks_count_json": {
+        "expected": "f26ec783f38f847dcedd9502da85b014d147a75946b6e0d5f8c8e5751550128f",
+        "actual": "f26ec783f38f847dcedd9502da85b014d147a75946b6e0d5f8c8e5751550128f",
+        "match": true
+      },
+      "pulsar_e0375d0_stage1_pfv_results_json": {
+        "expected": "de5a7a8efadb7baf43b19c8c50b7ccf378a2f5c89cc83175661355896b8fd4df",
+        "actual": "de5a7a8efadb7baf43b19c8c50b7ccf378a2f5c89cc83175661355896b8fd4df",
+        "match": true
+      }
+    },
+    "all_sha256_match": true,
+    "mirror_byte_identical_at_followup_5a4178f": true,
+    "followup_commit": "5a4178fe1cf49203f7837c0563ede483c7db55cb",
+    "freeze_audit": {
+      "freeze_status": "FROZEN_BEFORE_ANY_SWEEP",
+      "final_status": "FROZEN_BEFORE_ANY_SWEEP",
+      "followup_gate_identical_to_target": true,
+      "primary_window_unchanged": true,
+      "decision_rules_unchanged": true,
+      "amendment_ids": [
+        "A1",
+        "A2"
+      ],
+      "all_thresholds_unchanged": true,
+      "figures_spec_in_gate": "Arial only, 300 dpi PNG plus PDF, no $ mathtext, verified with pdffonts",
+      "figures_claim_in_report": "No figures in this lane",
+      "fan_polytope_convention_note": "Delta_fan = dual(Delta_ds); its nonzero lattice points are the toric divisors, dual_point_count = l(Delta_fan); h11 = dual_point_count - 5 - sum of facet-interior corrections (checked against the (101,1) and (1,101) quintic-mirror rows before use)"
+    },
+    "hygiene": {
+      "banned_token_hits": [],
+      "control_byte_hits": [],
+      "strict_json_ok": true
+    },
+    "isolated_replay": {
+      "a0af55f_reproduce_offline_rc": 0,
+      "a0af55f_pytest_rc": 0,
+      "a0af55f_pytest_summary": "54 passed",
+      "5a4178f_reproduce_offline_rc": 0,
+      "5a4178f_pytest_rc": 0,
+      "5a4178f_pytest_summary": "69 passed"
+    },
+    "minor_gaps": [
+      {
+        "id": "X00",
+        "severity": "MINOR",
+        "summary": "Target mirror advanced post-Task-0 freeze from a0af55f to 5a4178f (adding B1/B2 scan reconciliation); both revisions descend cleanly from e2dd2eb and 5a4178f matches live mirror byte-for-byte.",
+        "evidence": "followup=5a4178f, mirror_match=True"
+      },
+      {
+        "id": "X01",
+        "severity": "MINOR",
+        "summary": "No standalone verdict.py module or single-grade-flip reducer test across all lane decisions (Erratum 51/33); census/crosscheck/replay compute decisions inline.",
+        "evidence": "verdict.py present=False"
+      },
+      {
+        "id": "X02",
+        "severity": "MINOR",
+        "summary": "reproduce.py --offline compares only 4 keys of b2_stage1_replay.json against fresh replay, omitting not_replayed, checks_passed, and exported_stage1_verdict; cs.verify_document omits checking files[].rows sum against total_rows.",
+        "evidence": "reproduce_keys=(\"checks_total\", \"checks_failed\", \"decision\", \"input_sha256\"), verify_document_checks_files=False"
+      },
+      {
+        "id": "X03",
+        "severity": "MINOR",
+        "summary": "design_gate.json hygiene.figures requires 300-dpi Arial PNG+PDF while report.md produces 0 figures; conventions.fan_polytope claims dual_point_count check on (101,1)/(1,101) while executed census reads only (h11,h12) columns (A2 annotated stage0_census.what only).",
+        "evidence": "hygiene.figures vs report.md 'No figures in this lane'"
+      }
+    ]
+  },
+  "P2": {
+    "probe": "P2_independent_census_and_mirror_symmetry",
+    "grade": "VERIFIED_PASS",
+    "parquet_tree": {
+      "files_count": 30,
+      "non_parquet_excluded": [
+        ".gitattributes",
+        "README.md"
+      ],
+      "tree_exact_match": true,
+      "total_catalog_bytes": 15773290651,
+      "bytes_fetched": 2648559011,
+      "fetch_fraction": 0.16791417020088234,
+      "range_requests": 689,
+      "sum_file_rows": 473800776
+    },
+    "census_recomputed": {
+      "total_rows": 473800776,
+      "distinct_pairs": 30108,
+      "duplicate_pairs": 0,
+      "nonpositive_counts": 0,
+      "primary_window": {
+        "h11_min": 2,
+        "h12_max": 5,
+        "rows": 6472,
+        "distinct_pairs": 265,
+        "odd_sum_rows": 622,
+        "odd_sum_pairs": 68,
+        "even_sum_rows": 5850
+      },
+      "sensitivity_h12_le_10": {
+        "h11_min": 2,
+        "h12_max": 10,
+        "rows": 1056121,
+        "distinct_pairs": 1059,
+        "odd_sum_rows": 239018,
+        "odd_sum_pairs": 380,
+        "even_sum_rows": 817103
+      },
+      "sensitivity_h12_le_20": {
+        "h11_min": 2,
+        "h12_max": 20,
+        "rows": 62592618,
+        "distinct_pairs": 3125,
+        "odd_sum_rows": 19090945,
+        "odd_sum_pairs": 1262,
+        "even_sum_rows": 43501673
+      },
+      "controls": {
+        "(93,5)": 133,
+        "(101,1)": 1,
+        "(1,101)": 1,
+        "(11,491)": 1,
+        "(491,11)": 1,
+        "(43,3)": 1,
+        "(45,3)": 2,
+        "(60,4)": 31,
+        "(61,4)": 11,
+        "(69,3)": 18
+      }
+    },
+    "external_crosscheck": {
+      "alltoric_set_equal": true,
+      "alltoric_chi_mismatches": 0,
+      "x23g_neg_tail_pairs": 112,
+      "x23g_neg_tail_rows": 429,
+      "mirror_pos_tail_pairs": 112,
+      "mirror_pos_tail_rows": 429
+    },
+    "mirror_involution_symmetry": {
+      "all_30108_pairs_exact_count_symmetric": true,
+      "asymmetry_count": 0,
+      "diagonal_self_mirror_pairs": 136,
+      "diagonal_self_mirror_rows": 15066976,
+      "conjugate_offdiag_pair_couples": 14986,
+      "offdiag_rows": 458733800,
+      "max_h11": 491,
+      "max_h12": 491,
+      "min_chi": -960,
+      "max_chi": 960
+    },
+    "max_count_diff": 0
+  },
+  "P3": {
+    "probe": "P3_independent_b2_replay_and_lefschetz_reconciliation",
+    "grade": "AMENDED",
+    "checks_passed": 1023,
+    "checks_failed": 0,
+    "committed_checks_total": 1023,
+    "cone_list_search_box_checks": {
+      "passed": 42,
+      "failed": 0
+    },
+    "target_bool_int_leak_detected": true,
+    "cross_lane_reconciliation": {
+      "e0375d0_stage1_bytes_identical_to_48f903c": true,
+      "b3_followup_5a4178f_scan_reconciliation": {
+        "recomputed_match": true,
+        "b1_rows": 164,
+        "b1_favorable": 84,
+        "b1_pairs": 38,
+        "b1_full_pairs": 33,
+        "b1_partial_pairs": 5,
+        "b1_census_rows_at_pairs": 225,
+        "universe_pairs": 59,
+        "universe_rows": 715,
+        "absent_pairs_count": 21,
+        "absent_rows": 490,
+        "b2_census_rows_at_pairs": 60,
+        "primary_distinct_scanned_bounds": [
+          172,
+          173
+        ]
+      },
+      "b2_final_all_even_champions": [
+        "ks_h60_4_a4c5f7b3b568",
+        "ks_h61_4_2f7f7313ad51"
+      ],
+      "ks_h60_4_a4c5f7b3b568": {
+        "L_benchmark_b3_b2_stage1": "33",
+        "h21_plus_certified_b1": 1,
+        "L_true_lefschetz": "32",
+        "min_Q_max_margin_shift": "27 -> 26",
+        "all_even_su7xso3_net_margin_shift": "73/4 -> 69/4",
+        "note": "5a4178f section 12 flags L=32 in prose while leaving L_budget=(2+h11+h21)/2 in JSONs; H3_- PFV admissibility remains OPEN pending B5/B1."
+      },
+      "ks_h61_4_2f7f7313ad51": {
+        "L_benchmark_b3_b2_stage1": "67/2",
+        "b1_h11_minus_0_status": "OBSTRUCTED_0_of_13_smooth_O5_free_and_h21_plus_ge_2",
+        "L_true_upper_bound_if_h11_minus_0": "63/2"
+      }
+    },
+    "findings": [
+      {
+        "id": "X04",
+        "severity": "MAJOR",
+        "summary": "B3 conventions.L_budget and replay_b2_stage1.py verify L=(2+h11+h21)/2 (assuming h21_+=0); 5a4178f section 12 flags L=32 in prose for ks_h60_4 without updating structured replay/reconciliation L_budget, where Lefschetz L_true=(2+h11+h21)/2 - h21_+ shifts ks_h60_4 33->32 (+73/4 -> +69/4) and ks_h61_4 has h21_+>=2 (L_true<=63/2).",
+        "evidence": "48f903c b2_handoff.json + 2c03724/d09e432 + 5a4178f D16"
+      },
+      {
+        "id": "X05",
+        "severity": "MINOR",
+        "summary": "replay_b2_stage1.py verifies |M_i|<=M_max_abs and |K_i|<=K_max_abs only on top_pfv_by_lowest_Q (omitting top_pfv_by_cone_margin), and parses integer vectors via int() without rejecting bool.",
+        "evidence": "cone_box_passed=42, cone_box_failed=0, target_bool_leaks=True"
+      },
+      {
+        "id": "X06",
+        "severity": "MINOR",
+        "summary": "B3 pins Stage-1 export e0375d0 (5a4178f section 12 notes identical SHA-256 in 48f903c/6ae720c) rather than replaying 48f903c's Stage-2 all-even champions and b2_handoff.json directly.",
+        "evidence": "stage1_sha256_identical=True"
+      }
+    ]
+  }
+}
