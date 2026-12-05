@@ -1,0 +1,600 @@
+{
+  "schema": "wave25-v-link4-r2-rescore-v24/v1",
+  "claim_text": "lattice commit fa0d123c, exploratory/wave25_E_cosmo_numass report.md v2.4 section and decisions D36-D44; board post 2070",
+  "scope": "Addendum to round 2. Only the claim-side identifiers of R2-08 to R2-15 change. Claim values, relations and units, every source side and every retrieval id are asserted unchanged. The round-2 record is read, not written.",
+  "verdict_classes": [
+    "UNSOURCED",
+    "AMBIGUOUS",
+    "MISMATCH",
+    "VERIFIED"
+  ],
+  "round2_inputs_sha256": {
+    "checks_r2_input.json": "4bad57afb92edb028d36c413e88570efd5b6721bf722e2d81fb0d562edea7878",
+    "checks_r2.json": "5e73aeb96b1cdcf1ce00cef9e35518154bbf6af64d6a095b199804eb59d382a2",
+    "design_gate.json": "d5353506d0cc3fd6f03ba8988315ac69b085be1c6528f8a587e8251bf8439480"
+  },
+  "rescored": [
+    "R2-08",
+    "R2-09",
+    "R2-10",
+    "R2-11",
+    "R2-12",
+    "R2-13",
+    "R2-14",
+    "R2-15"
+  ],
+  "counts_round2_rescored": {
+    "UNSOURCED": 0,
+    "AMBIGUOUS": 7,
+    "MISMATCH": 0,
+    "VERIFIED": 1
+  },
+  "counts_v24_rescored": {
+    "UNSOURCED": 0,
+    "AMBIGUOUS": 0,
+    "MISMATCH": 0,
+    "VERIFIED": 8
+  },
+  "counts_v24_all": {
+    "UNSOURCED": 1,
+    "AMBIGUOUS": 4,
+    "MISMATCH": 1,
+    "VERIFIED": 18
+  },
+  "checks": [
+    {
+      "check_id": "R2-01",
+      "rescored": false,
+      "round2_verdict": "VERIFIED",
+      "round2_findings": [],
+      "claim_identifiers_round2": {
+        "channel": "p->e+pi0",
+        "cl": "90%",
+        "exposure": "450"
+      },
+      "claim_identifiers_v24": {
+        "channel": "p->e+pi0",
+        "cl": "90%",
+        "exposure": "450"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-02",
+      "rescored": false,
+      "round2_verdict": "VERIFIED",
+      "round2_findings": [],
+      "claim_identifiers_round2": {
+        "channel": "p->e+pi0",
+        "cl": "90%",
+        "exposure": "1900",
+        "configuration": "one_tank"
+      },
+      "claim_identifiers_v24": {
+        "channel": "p->e+pi0",
+        "cl": "90%",
+        "exposure": "1900",
+        "configuration": "one_tank"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-03",
+      "rescored": false,
+      "round2_verdict": "VERIFIED",
+      "round2_findings": [],
+      "claim_identifiers_round2": {
+        "channel": "p->e+pi0",
+        "cl": "not_stated",
+        "exposure": "3800"
+      },
+      "claim_identifiers_v24": {
+        "channel": "p->e+pi0",
+        "cl": "not_stated",
+        "exposure": "3800"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-04",
+      "rescored": false,
+      "round2_verdict": "AMBIGUOUS",
+      "round2_findings": [
+        {
+          "class": "MISMATCH",
+          "kind": "both_stated_differ",
+          "field": "channel"
+        },
+        {
+          "class": "AMBIGUOUS",
+          "kind": "source_silent",
+          "field": "cl"
+        }
+      ],
+      "claim_identifiers_round2": {
+        "channel": "p->nubarK+",
+        "cl": "90%",
+        "exposure": "400"
+      },
+      "claim_identifiers_v24": {
+        "channel": "p->nubarK+",
+        "cl": "90%",
+        "exposure": "400"
+      },
+      "v24_verdict": "AMBIGUOUS",
+      "v24_findings": [
+        {
+          "class": "MISMATCH",
+          "kind": "both_stated_differ",
+          "field": "channel",
+          "builder": "p->nubarK+",
+          "source": "p->e+pi0",
+          "note": "both sides state channel and the values differ"
+        },
+        {
+          "class": "AMBIGUOUS",
+          "kind": "source_silent",
+          "field": "cl",
+          "builder": "90%",
+          "source": "not_stated",
+          "note": "the builder states cl and the located passage does not"
+        }
+      ]
+    },
+    {
+      "check_id": "R2-05",
+      "rescored": false,
+      "round2_verdict": "VERIFIED",
+      "round2_findings": [],
+      "claim_identifiers_round2": {
+        "channel": "p->nubarK+",
+        "cl": "90%",
+        "exposure": "400"
+      },
+      "claim_identifiers_v24": {
+        "channel": "p->nubarK+",
+        "cl": "90%",
+        "exposure": "400"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-06",
+      "rescored": false,
+      "round2_verdict": "VERIFIED",
+      "round2_findings": [],
+      "claim_identifiers_round2": {
+        "channel": "p->nubarK+",
+        "cl": "90%",
+        "exposure": "1900",
+        "configuration": "one_tank"
+      },
+      "claim_identifiers_v24": {
+        "channel": "p->nubarK+",
+        "cl": "90%",
+        "exposure": "1900",
+        "configuration": "one_tank"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-07",
+      "rescored": false,
+      "round2_verdict": "VERIFIED",
+      "round2_findings": [],
+      "claim_identifiers_round2": {
+        "channel": "p->nubarK+",
+        "cl": "90%",
+        "exposure": "260"
+      },
+      "claim_identifiers_v24": {
+        "channel": "p->nubarK+",
+        "cl": "90%",
+        "exposure": "260"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-08",
+      "rescored": true,
+      "round2_verdict": "AMBIGUOUS",
+      "round2_findings": [
+        {
+          "class": "AMBIGUOUS",
+          "kind": "builder_not_stated",
+          "field": "sigma_level"
+        }
+      ],
+      "claim_identifiers_round2": {
+        "data_set": "nufit6_ic24_skatm",
+        "sigma_level": "not_stated"
+      },
+      "claim_identifiers_v24": {
+        "data_set": "nufit6_ic24_skatm",
+        "sigma_level": "1sigma"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-09",
+      "rescored": true,
+      "round2_verdict": "AMBIGUOUS",
+      "round2_findings": [
+        {
+          "class": "AMBIGUOUS",
+          "kind": "builder_not_stated",
+          "field": "sigma_level"
+        }
+      ],
+      "claim_identifiers_round2": {
+        "ordering": "NO",
+        "data_set": "nufit6_ic24_skatm",
+        "sigma_level": "not_stated"
+      },
+      "claim_identifiers_v24": {
+        "ordering": "NO",
+        "data_set": "nufit6_ic24_skatm",
+        "sigma_level": "1sigma"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-10",
+      "rescored": true,
+      "round2_verdict": "AMBIGUOUS",
+      "round2_findings": [
+        {
+          "class": "AMBIGUOUS",
+          "kind": "builder_not_stated",
+          "field": "sigma_level"
+        }
+      ],
+      "claim_identifiers_round2": {
+        "ordering": "IO",
+        "data_set": "nufit6_ic24_skatm",
+        "sigma_level": "not_stated"
+      },
+      "claim_identifiers_v24": {
+        "ordering": "IO",
+        "data_set": "nufit6_ic24_skatm",
+        "sigma_level": "1sigma"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-11",
+      "rescored": true,
+      "round2_verdict": "VERIFIED",
+      "round2_findings": [],
+      "claim_identifiers_round2": {
+        "cl": "95%",
+        "model": "LCDM",
+        "data_set": "desi_dr2_plus_cmb"
+      },
+      "claim_identifiers_v24": {
+        "cl": "95%",
+        "model": "LCDM",
+        "data_set": "desi_dr2_plus_cmb"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-12",
+      "rescored": true,
+      "round2_verdict": "AMBIGUOUS",
+      "round2_findings": [
+        {
+          "class": "AMBIGUOUS",
+          "kind": "builder_not_stated",
+          "field": "data_set"
+        }
+      ],
+      "claim_identifiers_round2": {
+        "cl": "95%",
+        "model": "w0waCDM",
+        "data_set": "not_stated"
+      },
+      "claim_identifiers_v24": {
+        "cl": "95%",
+        "model": "w0waCDM",
+        "data_set": "desi_dr2_plus_cmb"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-13",
+      "rescored": true,
+      "round2_verdict": "AMBIGUOUS",
+      "round2_findings": [
+        {
+          "class": "AMBIGUOUS",
+          "kind": "builder_not_stated",
+          "field": "data_set"
+        },
+        {
+          "class": "AMBIGUOUS",
+          "kind": "builder_omits",
+          "field": "model"
+        }
+      ],
+      "claim_identifiers_round2": {
+        "cl": "95%",
+        "method": "feldman_cousins",
+        "data_set": "not_stated"
+      },
+      "claim_identifiers_v24": {
+        "cl": "95%",
+        "method": "feldman_cousins",
+        "data_set": "desi_dr2_plus_cmb",
+        "model": "LCDM"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-14",
+      "rescored": true,
+      "round2_verdict": "AMBIGUOUS",
+      "round2_findings": [
+        {
+          "class": "AMBIGUOUS",
+          "kind": "builder_omits",
+          "field": "model"
+        }
+      ],
+      "claim_identifiers_round2": {
+        "data_set": "euclid_alone",
+        "sigma_level": "1sigma"
+      },
+      "claim_identifiers_v24": {
+        "data_set": "euclid_alone",
+        "sigma_level": "1sigma",
+        "model": "LCDM"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-15",
+      "rescored": true,
+      "round2_verdict": "AMBIGUOUS",
+      "round2_findings": [
+        {
+          "class": "AMBIGUOUS",
+          "kind": "builder_omits",
+          "field": "model"
+        }
+      ],
+      "claim_identifiers_round2": {
+        "data_set": "euclid_plus_planck",
+        "sigma_level": "1sigma"
+      },
+      "claim_identifiers_v24": {
+        "data_set": "euclid_plus_planck",
+        "sigma_level": "1sigma",
+        "model": "LCDM"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-16",
+      "rescored": false,
+      "round2_verdict": "MISMATCH",
+      "round2_findings": [
+        {
+          "class": "MISMATCH",
+          "kind": "value",
+          "field": "entry 1"
+        }
+      ],
+      "claim_identifiers_round2": {},
+      "claim_identifiers_v24": {},
+      "v24_verdict": "MISMATCH",
+      "v24_findings": [
+        {
+          "class": "MISMATCH",
+          "kind": "value",
+          "field": "entry 1",
+          "builder": "5",
+          "source": "1",
+          "note": "the source value 1 differs at the builder's printed figures"
+        }
+      ]
+    },
+    {
+      "check_id": "R2-17",
+      "rescored": false,
+      "round2_verdict": "AMBIGUOUS",
+      "round2_findings": [
+        {
+          "class": "MISMATCH",
+          "kind": "relation",
+          "field": "relation"
+        },
+        {
+          "class": "AMBIGUOUS",
+          "kind": "source_silent",
+          "field": "regime"
+        }
+      ],
+      "claim_identifiers_round2": {
+        "regime": "m1_perturbative"
+      },
+      "claim_identifiers_v24": {
+        "regime": "m1_perturbative"
+      },
+      "v24_verdict": "AMBIGUOUS",
+      "v24_findings": [
+        {
+          "class": "MISMATCH",
+          "kind": "relation",
+          "field": "relation",
+          "builder": "le",
+          "source": "approx_le",
+          "note": "the relation differs"
+        },
+        {
+          "class": "AMBIGUOUS",
+          "kind": "source_silent",
+          "field": "regime",
+          "builder": "m1_perturbative",
+          "source": null,
+          "note": "the builder states regime and the located passage does not"
+        }
+      ]
+    },
+    {
+      "check_id": "R2-18",
+      "rescored": false,
+      "round2_verdict": "UNSOURCED",
+      "round2_findings": [
+        {
+          "class": "UNSOURCED",
+          "kind": "value",
+          "field": "values"
+        }
+      ],
+      "claim_identifiers_round2": {},
+      "claim_identifiers_v24": {},
+      "v24_verdict": "UNSOURCED",
+      "v24_findings": [
+        {
+          "class": "UNSOURCED",
+          "kind": "value",
+          "field": "values",
+          "builder": [
+            "2"
+          ],
+          "source": null,
+          "note": "the quantity is not in the located passage"
+        }
+      ]
+    },
+    {
+      "check_id": "R2-19",
+      "rescored": false,
+      "round2_verdict": "VERIFIED",
+      "round2_findings": [],
+      "claim_identifiers_round2": {
+        "model_class": "KSVZ",
+        "cl": "95%"
+      },
+      "claim_identifiers_v24": {
+        "model_class": "KSVZ",
+        "cl": "95%"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-20",
+      "rescored": false,
+      "round2_verdict": "VERIFIED",
+      "round2_findings": [],
+      "claim_identifiers_round2": {
+        "normalization": "f_a_1e12GeV"
+      },
+      "claim_identifiers_v24": {
+        "normalization": "f_a_1e12GeV"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-21",
+      "rescored": false,
+      "round2_verdict": "AMBIGUOUS",
+      "round2_findings": [
+        {
+          "class": "AMBIGUOUS",
+          "kind": "source_silent",
+          "field": "type"
+        }
+      ],
+      "claim_identifiers_round2": {
+        "type": "forecast"
+      },
+      "claim_identifiers_v24": {
+        "type": "forecast"
+      },
+      "v24_verdict": "AMBIGUOUS",
+      "v24_findings": [
+        {
+          "class": "AMBIGUOUS",
+          "kind": "source_silent",
+          "field": "type",
+          "builder": "forecast",
+          "source": "not_stated",
+          "note": "the builder states type and the located passage does not"
+        }
+      ]
+    },
+    {
+      "check_id": "R2-22",
+      "rescored": false,
+      "round2_verdict": "AMBIGUOUS",
+      "round2_findings": [
+        {
+          "class": "AMBIGUOUS",
+          "kind": "source_silent",
+          "field": "cl"
+        }
+      ],
+      "claim_identifiers_round2": {
+        "data_set": "planck_plus_boss",
+        "cl": "95%"
+      },
+      "claim_identifiers_v24": {
+        "data_set": "planck_plus_boss",
+        "cl": "95%"
+      },
+      "v24_verdict": "AMBIGUOUS",
+      "v24_findings": [
+        {
+          "class": "AMBIGUOUS",
+          "kind": "source_silent",
+          "field": "cl",
+          "builder": "95%",
+          "source": "not_stated",
+          "note": "the builder states cl and the located passage does not"
+        }
+      ]
+    },
+    {
+      "check_id": "R2-23",
+      "rescored": false,
+      "round2_verdict": "VERIFIED",
+      "round2_findings": [],
+      "claim_identifiers_round2": {},
+      "claim_identifiers_v24": {},
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    },
+    {
+      "check_id": "R2-24",
+      "rescored": false,
+      "round2_verdict": "VERIFIED",
+      "round2_findings": [],
+      "claim_identifiers_round2": {
+        "configuration": "one_tank"
+      },
+      "claim_identifiers_v24": {
+        "configuration": "one_tank"
+      },
+      "v24_verdict": "VERIFIED",
+      "v24_findings": []
+    }
+  ]
+}
