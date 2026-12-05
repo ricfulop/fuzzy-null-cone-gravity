@@ -9,7 +9,7 @@ Pinned inputs, all in this folder:
 Writes scan_reconciliation.json (strict RFC-8259). Every count is exact. Favourability is not
 computed: B1's favorable flag is read as recorded and B2's selection as exported. Coverage is
 stated against catalogue rows only. Each B2 polytope carries its benchmark L beside the split
-L_true that the handoff or a cited board post fixes; the benchmark remains the L_budget field.
+L_true that the handoff or a cited board post fixes; the benchmark remains the L_budget field. Each B2 entry also carries its scope: the L_budget label, the handoff's LCS status for the sign flip, and the all-even net margins at the benchmark and at L_true (board #818).
 
   python3 -I reconcile_scans.py           write scan_reconciliation.json
   python3 -I reconcile_scans.py --check   exit 1 when the committed file is not a fresh build
@@ -50,6 +50,28 @@ def _in_window(h11: int, h12: int) -> bool:
 def _benchmark(h11: int, h21: int) -> Fraction:
     """The Lefschetz benchmark (2 + h11 + h21) / 2 that B1 and B2 both print as L."""
     return Fraction(2 + h11 + h21, 2)
+
+
+def _l_scope(split: dict) -> str:
+    """The scope of a polytope's L in words: the benchmark, and the split if one is sourced."""
+    base = "L_budget is the h21_plus = 0 benchmark"
+    if split["h21_plus_exact"] is not None:
+        return "%s; L_true = %s at h21_plus = %d (source: %s)." % (
+            base, split["L_true_exact"], split["h21_plus_exact"], split["source"])
+    if split["h21_plus_lower_bound"]:
+        return "%s; L_true <= %s from h21_plus >= %d (source: %s)." % (
+            base, split["L_true_upper_bound"], split["h21_plus_lower_bound"], split["source"])
+    return "%s; no split established." % base
+
+
+def _margin_scope(margin_at_l_true, l_true, lcs_status) -> str | None:
+    """An all-even net margin at L_true is benchmark arithmetic unless B2 marks it LCS (board #818)."""
+    if margin_at_l_true is None:
+        return None
+    status = lcs_status if lcs_status is not None else "not recorded in the pinned handoff"
+    return ("%s at L_true = %s is benchmark arithmetic, not an LCS-admissible PFV result: the sign flip is %s "
+            "in B2, and the restriction to the rank-8 H^3_- lattice is open (board #818)."
+            % (margin_at_l_true, l_true, status))
 
 
 def predict_b1_counts(census: dict, pair_cap: int = B1_PAIR_CAP, h21_cap: int = B1_H21_CAP) -> dict:
@@ -120,13 +142,19 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
     absent_from_b1 = sorted(k for k in universe if k not in b1_count)
     b1_outside = sorted(k for k in b1_count if k not in universe)
 
-    # B2: the exported Stage 1 polytopes, each beside its Lefschetz split
+    # B2: the exported Stage 1 polytopes, each beside its Lefschetz split and its scope
+    blocks = handoff.get("b1_orientifold_updates", {})
+    promotion = {row["id"]: row for row in handoff.get("top_polytopes_for_B1_orientifold_promotion", [])}
     b2_count: dict = {}
     b2_entries = []
     for p in b2_polys:
         key = (rb._int(p["h11"]), rb._int(p["h21"]))
         b2_count[key] = b2_count.get(key, 0) + 1
         s = split[p["id"]]
+        block = blocks.get(p["id"], {})
+        row = promotion.get(p["id"])
+        lcs_status = block.get("moritz_eq465_lcs_status")
+        margin_l_true = block.get("adjusted_all_even_net_margin_at_L32")
         b2_entries.append({
             "id": p["id"],
             "h11": key[0],
@@ -140,6 +168,14 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
             "L_true_exact": s["L_true_exact"],
             "L_true_upper_bound": s["L_true_upper_bound"],
             "L_split_source": s["source"],
+            "L_scope": _l_scope(s),
+            "handoff_row_L_benchmark_equals_L_budget": (
+                rb._frac(row["L_benchmark"]) == rb._frac(p["L_budget"]) if row is not None else None),
+            "all_even_net_margin_at_benchmark": row.get("net_margin_all_even_after_SU7xSO3") if row is not None else None,
+            "all_even_net_margin_at_L_true": margin_l_true,
+            "handoff_lcs_status": lcs_status,
+            "handoff_sign_flip_status": block.get("h11_minus_0_sign_flip_status"),
+            "net_margin_scope": _margin_scope(margin_l_true, s["L_true_exact"], lcs_status),
         })
     b2_entries.sort(key=lambda e: e["id"])
     ids = {e["id"] for e in b2_entries}
@@ -169,7 +205,8 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
         "scope": ("Coverage of the B1 and B2 scans against census catalogue rows. Exact counts only. "
                   "Favourability is not computed: B1's favorable flag is read as recorded and B2's "
                   "selection as exported. Each B2 polytope carries the benchmark L_budget beside its "
-                  "sourced Lefschetz split L_true."),
+                  "sourced Lefschetz split L_true, and its scope (the handoff's LCS status and the net margins "
+                  "at both L values)."),
         "inputs": {
             "census": {"file": "census_hodge_pairs.json", "pairs": len(census), "rows": sum(census.values())},
             "b1_catalog": {

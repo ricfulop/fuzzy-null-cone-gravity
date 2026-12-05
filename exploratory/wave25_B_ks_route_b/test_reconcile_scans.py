@@ -11,6 +11,8 @@ import copy
 import json
 from pathlib import Path
 
+import pytest
+
 import census_stage0 as cs
 import reconcile_scans as rc
 import replay_b2_stage1 as rb
@@ -214,3 +216,47 @@ def test_the_split_follows_the_handoff():
 
 def test_the_handoff_pin_is_recorded_and_matches():
     assert rc.build()["inputs"]["b2_handoff"]["pin_matches"] is True
+
+
+# ---- scope beside the split (board #818) and strict input readers (board #765) ----------
+
+
+def test_b2_entries_carry_the_scope_beside_the_split():
+    doc = rc.build()
+    champion = _b2_entry(doc, "ks_h60_4_a4c5f7b3b568")
+    assert "h21_plus = 0 benchmark" in champion["L_scope"]
+    assert "L_true = 32 at h21_plus = 1" in champion["L_scope"]
+    assert champion["all_even_net_margin_at_benchmark"] == "73/4"
+    assert champion["all_even_net_margin_at_L_true"] == "69/4"
+    assert champion["handoff_lcs_status"] == "NON_LCS_psi0_projected_out"
+    assert "not an LCS-admissible PFV result" in champion["net_margin_scope"]
+    second = _b2_entry(doc, "ks_h61_4_2f7f7313ad51")
+    assert "L_true <= 63/2 from h21_plus >= 2" in second["L_scope"]
+    assert second["handoff_lcs_status"] is None
+    assert second["handoff_sign_flip_status"] == "OBSTRUCTED_all_13_hit_O5_curves"
+    assert second["all_even_net_margin_at_benchmark"] == "91/4"
+    assert second["all_even_net_margin_at_L_true"] is None
+    assert second["net_margin_scope"] is None
+
+
+def test_the_scope_follows_the_handoff_status():
+    handoff = copy.deepcopy(rb._strict_load(rb.HANDOFF))
+    handoff["b1_orientifold_updates"]["ks_h60_4_a4c5f7b3b568"]["moritz_eq465_lcs_status"] = "LCS_CERTIFIED_MUTANT"
+    entry = _b2_entry(rc.build(handoff=handoff), "ks_h60_4_a4c5f7b3b568")
+    assert entry["handoff_lcs_status"] == "LCS_CERTIFIED_MUTANT"
+    assert "the sign flip is LCS_CERTIFIED_MUTANT" in entry["net_margin_scope"]
+
+
+def test_handoff_promotion_rows_agree_with_the_export_benchmark():
+    rows = [e["handoff_row_L_benchmark_equals_L_budget"] for e in rc.build()["b2"]["polytopes"]]
+    assert sum(1 for r in rows if r is not None) == 6
+    assert all(r is True for r in rows if r is not None)
+
+
+def test_input_readers_refuse_non_rfc8259_constants(tmp_path):
+    path = tmp_path / "nan_constant.json"
+    path.write_text('{"pairs": [], "polytopes": [], "x": NaN}', encoding="utf-8")
+    with pytest.raises(ValueError):
+        rc.read_census_table(str(path))
+    with pytest.raises(ValueError):
+        rc.read_b2_polytopes(str(path))
