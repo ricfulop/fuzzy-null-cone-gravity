@@ -1,4 +1,5 @@
-"""Pre-ship probe of the AMD-07 B2 intakes against decision D29 (matrix e8927e35).
+"""Post-ship probe of the AMD-07 B2 intakes against decision D29 (matrix 2b51d60f, the AMD-07 ship).
+The pre-ship pins at e8927e35 are in git history (commits ead4867d and 12910676).
 
 D29 (decisions.tsv row 30) asks _evaluate_b2_moritz_trilayers to enforce:
   R1  O7 boolean consistency across the top-level row, b1_mark_key and b1_mark_provenance;
@@ -12,7 +13,8 @@ Groups outside D29's explicit list, reported separately:
   R2b the geometry key (parity, target ray, primal-fan digest, S_type) must be shape-checked, and must agree
       between key and provenance, before dedup (calcite #2148). D29's 5-tuple is the closest explicit item;
   R2c torsion metadata must be native (index int, flag bool) and satisfy flag == (index == 1), on both the
-      B2 trilayer path and the raw B1b torsion-free path (_evaluate_b1b_torsion_free_handoff) (calcite #2156).
+      B2 trilayer path and the raw B1b torsion-free path (_evaluate_b1b_torsion_free_handoff) (calcite #2156);
+  R6 every row of a same-key duplicate must pass its gravity intake, whichever row comes first (calcite #2665).
 
 Templates are live rows, each copied and mutated once per case, with input shas pinned:
   A  the first CERTIFIED_H3_MINUS_LCS_TRILAYER row of the B1 handoff (KS_75_3_08: index 2, torsion_free false,
@@ -21,7 +23,7 @@ Templates are live rows, each copied and mutated once per case, with input shas 
      Used for the R2b/R2c B2 mutations.
   C  the raw B1b candidate KS_74_4_05 (parent only): the R2b/R2c B1b-path mutations.
 
-A case is a GAP when its requirement needs a rejection or a merge and the frozen function instead returns
+A case is a GAP when its requirement needs a rejection or a merge and the matrix function instead returns
 normally with the defect. Any exception other than TypeError or ValueError is a probe defect (status
 probe_error), never a verdict.
 
@@ -49,7 +51,7 @@ from pathlib import Path
 from typing import Any
 
 LANE = Path(__file__).resolve().parent
-MATRIX_COMMIT = "e8927e35"
+MATRIX_COMMIT = "2b51d60f"
 MATRIX_DIR = "exploratory/wave25_E_link4_inverse_filter_matrix"
 SCRATCH = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
 B2_DIR = SCRATCH / "wave25-B2-ks-pfv-chirality-2026-12-04"
@@ -65,7 +67,7 @@ TEMPLATE_B_ID = "KS_74_4_05"
 # Synthetic companion alias (calcite #2530): same five-field key and witness payload, distinct ID and path.
 # The ID sorts before TEMPLATE_B_ID and the path after its path, so sorting the two lists separately mispairs them.
 ALIAS_CONTROL_ID = "KS_74_3_99_ALIAS"
-ALIAS_CONTROL_PATH = "candidates[1]"
+ALIAS_CONTROL_PATH = "candidates[5]"  # first raw index past the five upstream candidates; candidates[1] is KS_74_4_28 (calcite #2613)
 FAIL_CLOSED = (TypeError, ValueError)
 FAN_SHA = re.compile(r"[0-9a-f]{64}")
 
@@ -488,7 +490,7 @@ def mutate_witness(row: dict[str, Any], widx: int, name: str) -> dict[str, Any]:
 
 
 def evaluate_json(rep: types.ModuleType, rows: list[dict[str, Any]]) -> str:
-    # The frozen evaluated output as canonical JSON, tagged with its status; a probe defect is never a verdict.
+    # The matrix's evaluated output as canonical JSON, tagged with its status; a probe defect is never a verdict.
     try:
         return "accepted:" + json.dumps(rep._evaluate_b2_moritz_trilayers({"results": rows}), sort_keys=True, default=str)
     except FAIL_CLOSED as exc:
@@ -498,7 +500,7 @@ def evaluate_json(rep: types.ModuleType, rows: list[dict[str, Any]]) -> str:
 
 
 def witness_blindness_census(rep: types.ModuleType, row: dict[str, Any]) -> dict[str, Any]:
-    # Calcite #2599: can the frozen output tell a one-field certificate change from the clean row, alone or beside it?
+    # Calcite #2599: can the matrix output tell a one-field certificate change from the clean row, alone or beside it?
     # Only the duplicate context exposes K_std, through the (vertex, M, K_std) flux set.
     widx = passing_index(row)
     single_clean = evaluate_json(rep, [copy.deepcopy(row)])
@@ -516,7 +518,7 @@ def witness_blindness_census(rep: types.ModuleType, row: dict[str, Any]) -> dict
 
 
 def f0_path_swap_census(rep: types.ModuleType, rows: list[dict[str, Any]]) -> dict[str, Any]:
-    # Calcite #2560: swapping the two F0 alias paths of KS_74_4_04 leaves the frozen evaluated output unchanged.
+    # Calcite #2560: swapping the two F0 alias paths of KS_74_4_04 leaves the matrix's evaluated output unchanged.
     swapped = copy.deepcopy(rows)
     row = next(r for r in swapped if r["polytope_id"] == "KS_74_4_04")
     if len(row["source_provenance_paths"]) != 2:
@@ -524,6 +526,28 @@ def f0_path_swap_census(rep: types.ModuleType, rows: list[dict[str, Any]]) -> di
     row["source_provenance_paths"] = list(reversed(row["source_provenance_paths"]))
     clean, swap = evaluate_json(rep, copy.deepcopy(rows)), evaluate_json(rep, swapped)
     return {"status": swap.split(":", 1)[0], "identical_to_clean": swap == clean}
+
+
+def gravity_order_cases(row: dict[str, Any]) -> list[dict[str, Any]]:
+    # Calcite #2665: a merged duplicate's gravity intake is never validated, so the order of the two rows decides.
+    malformed = copy.deepcopy(row)
+    malformed["short_range_gravity_intake"]["unsupported_field"] = 1
+    return [
+        {
+            "name": "R6_gravity_unsupported_field_second_row_rejected",
+            "fn": "b2",
+            "requirement": "R6",
+            "expect": "reject",
+            "payload": {"results": [copy.deepcopy(row), copy.deepcopy(malformed)]},
+        },
+        {
+            "name": "R6_gravity_unsupported_field_first_row_rejected",
+            "fn": "b2",
+            "requirement": "R6",
+            "expect": "reject",
+            "payload": {"results": [copy.deepcopy(malformed), copy.deepcopy(row)]},
+        },
+    ]
 
 
 def build_report() -> dict[str, Any]:
@@ -590,6 +614,7 @@ def build_report() -> dict[str, Any]:
                 }
                 for name in WITNESS_MUTATIONS
             ],
+            *gravity_order_cases(template_b),
         ]
     )
 
