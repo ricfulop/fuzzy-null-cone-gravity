@@ -247,7 +247,7 @@ Sum interval [0.060, 0.1009] eV at lightest mass 0.0225 eV. Proposed by lattice 
 
 - Exact straddle of the box lower edge: sum_lo = 0.060 < S_min(0.0225) = 0.100869142089663309873046298620... < sum_hi = 0.1009 < S_max(0.0225) = 0.102258947372142601939954423478... The decimals are display only (D50; rules.box_range cites the edges by reference).
 - Feasible sliver: 0.075447 percent of the sum width (board 1934 figure reproduced).
-- Subregions (D38, T24): [0.060, S_min) is FAIL_OSC; [S_min, 0.1009] is SURVIVES_OSC_LCDM. Headline UNRESOLVED_INTERVAL; no endpoint is clipped.
+- Subregions (D38, T24): [0.0675, S_min) is FAIL_OSC, where 0.0675 = 3 x 0.0225 is the lower breakpoint: a sum below 3x raises under rule 1 (D37), so the earlier [0.060, S_min) wording (D45) is corrected by D53. [S_min, 0.1009] is SURVIVES_OSC_LCDM. Headline UNRESOLVED_INTERVAL; no endpoint is clipped.
 - The only endpoint in the 3x guard is sum_hi = 0.1009, which is at least 0.0675, so the fixture is valid.
 - AMD-07 (e8927e35), read-only: SURVIVES_OSC_LCDM. The copy clips the straddled interval to the box and classifies the clipped interval. Mutant M33 reproduces that label, and it changes I11, I12 and I19 at freeze.
 
@@ -421,3 +421,17 @@ Frozen gate: `design_gate_v2_8.json` (sha256 befaacb76bb10dc9447afd39eb4b95f696d
 - design_gate_v2_8.json (new; v2.7 stays pinned).
 - decisions.tsv (D51 and D52 appended).
 - report.md (this section; line 248 now states that its decimals are display only).
+
+## T31 partition check (E-cosmo D53)
+
+Calcite proposed a partition invariant on board 2494 as the T31 handoff check, because decimal probes cannot test the irrational box edges. Lattice replayed it on the frozen v2.8 gate (sha256 befaacb76bb10dc9447afd39eb4b95f696d9d2ae6241f85c35604986b3556d27) with a scratch replay, which is not in the lane. Each straddling interval is cut at its breakpoints into alternating closed points and open cells, and every breakpoint must lie in exactly one cell.
+
+- I19 (NO, LCDM, lightest 0.0225 eV): 5 cells on [0.0675, 0.1009]. The lower breakpoint is 3x = 0.0675 (the guard equality), not 0.060, which raises under rule 1.
+  - [0.0675] FAIL_OSC; (0.0675, S_min) FAIL_OSC; [S_min] SURVIVES_OSC_LCDM; (S_min, 0.1009) SURVIVES_OSC_LCDM; [0.1009] SURVIVES_OSC_LCDM.
+- I43 (NO, LCDM, lightest 0.0225 eV): 9 cells on [0.1005, 0.1025].
+  - [0.1005] FAIL_OSC; (0.1005, S_min) FAIL_OSC; [S_min] SURVIVES_OSC_LCDM; (S_min, 0.101) SURVIVES_OSC_LCDM; [0.101] UNRESOLVED_CONTACT; (0.101, S_max) UNRESOLVED_CONVENTION; [S_max] UNRESOLVED_CONVENTION; (S_max, 0.1025) FAIL_OSC; [0.1025] FAIL_OSC.
+- Probes: all 14 subregion probes (I19.p1 to p4, I43.p1 to p10) select exactly one cell with the stated verdict.
+- Flips: dropping each point cell once, and closing each open cell at either end, gives 20 single flips (7 for I19, 13 for I43). All 20 break the one-cell-per-breakpoint rule. Calcite reported 10 (board 2494); both counts find every flip caught.
+- Edge brackets (41 places, matching calcite's board 2462): S_min floor ...917569 and ceiling ...917570; S_max floor ...932398 and ceiling ...932399.
+
+D53 adopts the invariant as the handoff check for T31. The lane test that implements it in test_e_cosmo.py is pending. The gate and D45 stay unedited.
