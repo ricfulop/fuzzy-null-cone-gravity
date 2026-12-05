@@ -69,6 +69,14 @@ def validate_gate(gate: dict) -> None:
         raise ValueError("transverse or momentum axes changed")
     if momentum["sidecar_layout"]["complex128_values_per_sample"] != 37:
         raise ValueError("sidecar row width changed")
+    pairing = momentum["sidecar_layout"]["phase_tensor_pairing"]
+    if (
+        "same sample_id" not in pairing
+        or "phase-only marginals or histograms are insufficient" not in pairing
+        or "C=+1/32" not in pairing
+        or "C=-3/32" not in pairing
+    ):
+        raise ValueError("joint phase-tensor pairing control changed")
     block_rule = momentum["sidecar_layout"]["block_id"]
     if "max(50, ceil(20*tau_max))" not in block_rule or "never assign during sampling" not in block_rule.lower():
         raise ValueError("post-burn block assignment rule changed")
