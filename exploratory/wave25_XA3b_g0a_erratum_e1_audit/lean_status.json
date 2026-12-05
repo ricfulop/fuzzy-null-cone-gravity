@@ -1,0 +1,126 @@
+{
+  "schema": "wave25_XA3b_g0a_erratum_e1_lean_status_v1",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_file": "AuditA3bG0aE1.lean",
+  "lean_file_sha256": "088229e73dddadf230019a83187f07f95e919e6fc541132ced179aa5b4fad254",
+  "pure_init_zero_imports": true,
+  "compile_returncode": 0,
+  "warning_count": 0,
+  "theorem_count": 20,
+  "axiom_records_count": 20,
+  "axiom_free_theorem_count": 9,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "disallowed_axioms": {},
+  "axioms_by_theorem": {
+    "AuditA3bG0aE1.thm07_jacob_wick_forward_backward_exponents_exact": [],
+    "AuditA3bG0aE1.thm08_einstein_maxwell_helicity_count_16_4_12": [],
+    "AuditA3bG0aE1.thm10_erratum_e1_wick_sign_rule_exact": [],
+    "AuditA3bG0aE1.thm11_erratum_e1_hmrv_M2m_scaling_exact": [],
+    "AuditA3bG0aE1.thm13_erratum_e1_g2_f2_eh_map_invariance": [],
+    "AuditA3bG0aE1.thm15_g0a_run1_hook_defect_detection": [],
+    "AuditA3bG0aE1.thm16_a3b_verdict_all_7_classes_reachable": [],
+    "AuditA3bG0aE1.thm17_a3b_verdict_domain_leak_witness": [],
+    "AuditA3bG0aE1.thm20_audit_verdict_instance": [],
+    "AuditA3bG0aE1.thm01_massless_mandelstam_sum_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA3bG0aE1.thm02_mandelstam_physical_region_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AuditA3bG0aE1.thm03_klt_forward_universal_equivalence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA3bG0aE1.thm04_klt_ratio_opposite_over_same_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AuditA3bG0aE1.thm05_klt_crossed_channel_t_plus_u_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA3bG0aE1.thm06_klt_pi_over_2_exact_ratios": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA3bG0aE1.thm09_eh_overall_sign_cancellation_universal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA3bG0aE1.thm12_erratum_e1_beta_squared_invariance_universal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA3bG0aE1.thm14_erratum_e1_sm_hadronic_box_sign_flip": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditA3bG0aE1.thm18_a3b_verdict_strict_domain_soundness": [
+      "propext"
+    ],
+    "AuditA3bG0aE1.thm19_audit_five_class_verdict_precedence": [
+      "propext"
+    ]
+  },
+  "mutations_total": 8,
+  "mutations_failed_as_expected": 8,
+  "mutations": [
+    {
+      "id": "M1_mandelstam_sum_nonzero",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M1_mandelstam_sum_nonzero.lean:51:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M2_klt_ordering_reversed",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M2_klt_ordering_reversed.lean:86:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M3_jacob_wick_wrong_bwd_power",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M3_jacob_wick_wrong_bwd_power.lean:163:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M4_helicity_count_wrong",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M4_helicity_count_wrong.lean:195:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M5_erratum_e1_wrong_wick_sign",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M5_erratum_e1_wrong_wick_sign.lean:236:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M6_eh_map_wrong_g2",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M6_eh_map_wrong_g2.lean:273:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M7_g0a_run1_false_pass",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M7_g0a_run1_false_pass.lean:307:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M8_verdict_wrong_class",
+      "failed_as_expected": true,
+      "returncode": 1,
+      "first_error_line": "M8_verdict_wrong_class.lean:411:2: error: Tactic `decide` proved that the proposition"
+    }
+  ],
+  "all_pass": true
+}
