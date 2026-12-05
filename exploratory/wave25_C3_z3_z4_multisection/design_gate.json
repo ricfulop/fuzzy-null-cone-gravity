@@ -4,10 +4,21 @@
   "core_link": "Link 3",
   "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
   "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD exited 1",
-  "candidate_status": "UNSELECTED_NO_GEOMETRY",
+  "candidate_status": "PUBLISHED_Z4_GEOMETRY_CANDIDATE; PHYSICS_UNVERIFIED",
   "current_recommendation": "KILL_Z3_ONLY_AS_MATTER_PARITY; HOLD_Z4_GEOMETRY",
-  "goal": "Test whether a smooth non-toric genus-one Calabi-Yau fourfold with exact Z4 Tate-Shafarevich order can realize an order-two subgroup with MSSM matter-parity charges while supporting a globally consistent chiral spectrum and stabilized moduli.",
-  "mechanism_to_pass": "Use a genus-one fibration with minimal four-section and exact order-four Tate-Shafarevich class. The square of the Z4 generator must act as matter parity on the complete GUT spectrum; the full Z4 charges must allow the required Yukawa and mu terms and forbid dimension-four baryon/lepton violating terms. A Z3-only factor is not a matter-parity candidate.",
+  "goal": "Audit the published P3 x V5 four-section Calabi-Yau fourfold as a non-toric-base Z4 candidate, then determine whether its exact discrete group can support MSSM matter parity, a global chiral spectrum, quantized flux and stabilized moduli.",
+  "mechanism_to_pass": "Candidate family: Y = D1 intersect D2 in P3 x V5, with each Di in O(2,1), fibred over the smooth quintic del Pezzo threefold V5. The P3 hyperplane restricts to a degree-four multisection and the cited paper assigns Z4 to generic members. Independently verify smoothness, flatness, absence of lower-degree sections and exact Tate-Shafarevich order. The square of the Z4 generator must act as matter parity on the complete GUT spectrum; the full Z4 charges must allow required Yukawa and mu terms and forbid dimension-four baryon/lepton violating terms. A Z3-only factor is not a matter-parity candidate.",
+  "named_candidate": {
+    "paper": "1607.02978",
+    "base": "V5 smooth quintic del Pezzo threefold",
+    "ambient": "P3 x V5",
+    "complete_intersection_divisor_classes": ["O(2,1)", "O(2,1)"],
+    "fiber": "complete intersection of two quadrics in P3",
+    "published_multisection_degree": 4,
+    "published_generic_discrete_group": "Z4",
+    "base_non_toric_argument": "Pic(V5)=Z with -K=2H and H^3=5; a smooth toric projective threefold of Picard number one is P3, so V5 is not toric",
+    "audit_status": "published geometric candidate; independently verified smoothness, flatness, minimal section degree, exact torsor order, total-space toricity and physical matter data remain open"
+  },
   "disjoint_from": [
     "Wave 25 C1: P112 tau_{4,1} Z2 bisection and split-Higgs route",
     "Wave 25 C2a: Kakushadze-Tye Z6 asymmetric heterotic route",
@@ -21,9 +32,14 @@
       "parity_consequence": "a Z3-only factor has no subgroup of order two"
     },
     "z4": {
+      "paper": "1607.02978",
+      "construction_scope": "compact genus-one Calabi-Yau fourfold complete intersections of two O(2,1) divisors in P3 x V_E; for E=5 the base V5 is non-toric; generic members have a four-section and are assigned Z4",
+      "parity_consequence": "a concrete 4D geometric candidate is identified, but its exact GUT matter charges, flux vacuum and parity operators are not established"
+    },
+    "z4_transition_control": {
       "paper": "1908.06621",
       "construction_scope": "four-section complete intersection of two quadrics in P3 fibers; Z4 obtained by Higgsing in examples focused on six-dimensional F-theory; flux effects for four-dimensional models are not analyzed",
-      "parity_consequence": "geometry is a candidate control, not a four-dimensional chiral matter-parity result"
+      "parity_consequence": "useful independent group-transition control, not the V5 candidate's spectrum or flux evidence"
     },
     "four_dimensional_parity_control": {
       "paper": "1807.01320",
@@ -56,7 +72,7 @@
     {
       "id": "G1",
       "name": "Compact non-toric Calabi-Yau fourfold",
-      "task": "Name the compact threefold base and explicit genus-one fibration; verify the Calabi-Yau condition, smooth/crepant-resolvable total space, flatness, absence of a section and bisection, and minimal four-section degree.",
+      "task": "Instantiate the published Y = D1 intersect D2 in P3 x V5 family with Di in O(2,1). Independently check adjunction, generic smoothness, flatness, no section or bisection, that the P3 hyperplane is a four-section, and exact order-four Tate-Shafarevich class; determine whether the total fourfold/fibration is non-toric, not only its base.",
       "pass": "explicit compact non-toric fourfold with exact order-four torsor and flat resolved fibration",
       "kill": "candidate is toric duplicate, has smaller multisection order, or is non-flat/non-crepant in every allowed phase"
     },
@@ -84,15 +100,15 @@
   ],
   "verdict_rules": {
     "KILL_Z3_ONLY_AS_MATTER_PARITY": "the discrete gauge group is Z3 with no independent Z2 factor",
-    "HOLD_Z4_GEOMETRY": "Z4 charge arithmetic is consistent but no explicit compact four-dimensional geometry, flux vacuum or complete spectrum has passed G1-G4",
-    "GO_LOCAL_CANDIDATE": "G0-G2 pass for one explicit compact fourfold; this is not C1/C2/C4 PASS",
+    "HOLD_Z4_GEOMETRY": "published P3 x V5 four-section family is a candidate and target charge arithmetic is consistent, but independent exact-group, spectrum, flux and stabilization gates remain open",
+    "GO_LOCAL_CANDIDATE": "G0-G2 pass for the V5-based compact fourfold; this is not C1/C2/C4 PASS",
     "GO_GLOBAL_CANDIDATE": "G0-G4 pass with exact geometric, flux, spectrum, stabilization and operator evidence",
     "scope": "A formal discrete selection rule, a six-dimensional example, or a local model does not establish a four-dimensional compact vacuum."
   },
   "compute": {
     "runs_authorized": 0,
     "remote_spend_usd": 0,
-    "next_action": "source and specify one compact non-toric fourfold before any candidate computation"
+    "next_action": "reproduce the P3 x V5 adjunction and fiber-intersection data, then audit exact multisection/Tate-Shafarevich order before any spectrum or flux computation"
   },
   "hygiene": {
     "json": "RFC-8259 strict",

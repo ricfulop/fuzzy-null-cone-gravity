@@ -21,6 +21,12 @@ theorem dimension_four_rpv_is_forbidden : chargeSumMod4 [1, 1, 1] = 3 := by deci
 theorem dimension_four_lhu_is_forbidden : chargeSumMod4 [1, 2] = 3 := by decide
 theorem dimension_five_qqql_is_allowed : chargeSumMod4 [1, 1, 1, 1] = 0 := by decide
 
+theorem v5_candidate_dimension_is_four : 3 + 3 - 2 = 4 := by decide
+theorem v5_candidate_p3_adjunction_is_trivial : (-4 : Int) + 2 + 2 = 0 := by decide
+theorem v5_candidate_base_adjunction_is_trivial : (-2 : Int) + 1 + 1 = 0 := by decide
+theorem v5_candidate_fiber_adjunction_is_trivial : (-4 : Int) + 2 + 2 = 0 := by decide
+theorem v5_candidate_quartic_fiber_degree : 2 * 2 = 4 := by decide
+
 #print axioms z3_residue_one_not_order_two
 #print axioms z3_residue_two_not_order_two
 #print axioms z4_matter_charge_is_odd
@@ -31,5 +37,10 @@ theorem dimension_five_qqql_is_allowed : chargeSumMod4 [1, 1, 1, 1] = 0 := by de
 #print axioms dimension_four_rpv_is_forbidden
 #print axioms dimension_four_lhu_is_forbidden
 #print axioms dimension_five_qqql_is_allowed
+#print axioms v5_candidate_dimension_is_four
+#print axioms v5_candidate_p3_adjunction_is_trivial
+#print axioms v5_candidate_base_adjunction_is_trivial
+#print axioms v5_candidate_fiber_adjunction_is_trivial
+#print axioms v5_candidate_quartic_fiber_degree
 
 end Wave25C3

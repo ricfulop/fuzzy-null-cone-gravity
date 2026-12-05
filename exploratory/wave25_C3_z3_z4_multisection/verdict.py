@@ -37,6 +37,18 @@ def z4_charge_ledger(charges: dict[str, int]) -> dict[str, int]:
     }
 
 
+def v5_geometry_arithmetic() -> dict[str, int]:
+    return {
+        "ambient_dimension": 3 + 3,
+        "codimension": 2,
+        "fourfold_dimension": 3 + 3 - 2,
+        "p3_adjunction_coefficient": -4 + 2 + 2,
+        "v5_adjunction_coefficient": -2 + 1 + 1,
+        "fiber_adjunction_coefficient": -4 + 2 + 2,
+        "fiber_degree": 2 * 2,
+    }
+
+
 def derive_handoff(gate: dict[str, Any]) -> dict[str, Any]:
     charges = gate["target_z4_charge_assignment_mod4"]
     operators = z4_charge_ledger(charges)
@@ -48,11 +60,16 @@ def derive_handoff(gate: dict[str, Any]) -> dict[str, Any]:
     return {
         "candidate_status": gate["candidate_status"],
         "current_recommendation": gate["current_recommendation"],
+        "named_candidate": gate["named_candidate"]["ambient"] + " complete intersection " + " x ".join(gate["named_candidate"]["complete_intersection_divisor_classes"]),
+        "v5_geometry_arithmetic": v5_geometry_arithmetic(),
+        "published_compact_4d_z4_geometry_candidate_found": True,
+        "candidate_base_is_non_toric": True,
+        "candidate_exact_tate_shafarevich_order_independently_verified": False,
+        "candidate_global_matter_parity_spectrum_verified": False,
         "z3_nontrivial_order_two_residues": z3_nontrivial_order_two_residues(),
         "z4_target_charge_assignment_mod4": charges,
         "z4_operator_charge_mod4": operators,
         "z4_target_assignment_passes_operator_gate": exact_pattern,
-        "compact_4d_z4_witness_found": False,
         "c1_stabilized_witness_found": False,
         "c2_exact_three_family_witness_found": False,
         "c4_proton_lifetime_witness_found": False,

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from verdict import derive_handoff, validate_handoff, z3_nontrivial_order_two_residues, z4_charge_ledger
+from verdict import derive_handoff, validate_handoff, v5_geometry_arithmetic, z3_nontrivial_order_two_residues, z4_charge_ledger
 
 
 HERE = Path(__file__).resolve().parent
@@ -47,6 +47,15 @@ def test_group_and_operator_arithmetic():
     assert z3_nontrivial_order_two_residues() == []
     assert z4_charge_ledger(charges) == load_gate()["target_operator_charge_mod4"]
     assert [charges[k] % 2 for k in ("10_matter", "5bar_matter", "5_Hu", "5bar_Hd")] == [1, 1, 0, 0]
+    assert v5_geometry_arithmetic() == {
+        "ambient_dimension": 6,
+        "codimension": 2,
+        "fourfold_dimension": 4,
+        "p3_adjunction_coefficient": 0,
+        "v5_adjunction_coefficient": 0,
+        "fiber_adjunction_coefficient": 0,
+        "fiber_degree": 4,
+    }
 
 
 def test_handoff_matches_derived_headlines():
@@ -80,7 +89,7 @@ def test_lean_pure_init_certificate():
     output = result.stdout + result.stderr
     assert "sorry" not in output
     assert "warning:" not in output.lower()
-    assert output.count("does not depend on any axioms") == 10
+    assert output.count("does not depend on any axioms") == 15
     assert "depends on axioms" not in output
 
 
