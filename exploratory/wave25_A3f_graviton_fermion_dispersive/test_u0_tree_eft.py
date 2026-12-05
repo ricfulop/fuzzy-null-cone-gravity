@@ -30,7 +30,10 @@ def test_u0_serialized_and_live_exact_qi_and_selection_rules():
 
     eft = ser["eft_selection_rules"]
     assert eft["selection_rules_proved"] is True
-    assert eft["theorem_u0_1a_zero_local_3pt_h_psi_psibar"] is True
+    assert eft["theorem_u0_1a_zero_nonminimal_weyl_3pt_h_psi_psibar"] is True
+    assert eft["theorem_u0_1a_minimal_einstein_dirac_3pt_count"] == 4
+    assert eft["theorem_u0_1a_photon_wff_control_exponents"] == [2, 2, 0]
+    assert eft["theorem_u0_1a_photon_wff_control_is_local_weyl"] is True
     assert eft["theorem_u0_1b_weyl_sigma_sigma_identically_zero_all_10_basis"] is True
     assert eft["theorem_u0_2_4pt_minimal_local_degrees"]["elastic_Jz_3_2"]["min_spinor_degree"] == 8
     assert eft["theorem_u0_2_4pt_minimal_local_degrees"]["elastic_Jz_5_2"]["min_spinor_degree"] == 8

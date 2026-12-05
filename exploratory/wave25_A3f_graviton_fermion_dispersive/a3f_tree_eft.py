@@ -758,31 +758,51 @@ def run_mpmath_60digit_and_a3a_crosscheck() -> dict[str, object]:
 def prove_eft_selection_rules() -> dict[str, object]:
     """Exact symbolic / integer-algebraic classification of on-shell 3-pt h-psi-psibar
     and 4-pt h-h-psi-psibar local EFT operators."""
-    # 1. Theorem U0.1a: 3-point on-shell h(1^{+2}) psi(2^{h2}) bar_psi(3^{h3})
+    # 1. Theorem U0.1a: 3-point on-shell h(1^{+/-2}) psi(2^{h2}) bar_psi(3^{h3})
     # For H = h1 + h2 + h3 > 0, unique 3-pt structure is [12]^a [13]^b [23]^c with:
     #   a + b = 2 h1,  a + c = 2 h2,  b + c = 2 h3
     # => a = h1 + h2 - h3, b = h1 + h3 - h2, c = h2 + h3 - h1.
-    # Local polynomial requires a >= 0, b >= 0, c >= 0.
+    # Crucial distinction (incorporating @swift-argon #1924 review):
+    #   - Opposite-helicity (h2 = -h3) gives exponents {3, 1, -2} (mass dimension a+b+c = 2, i.e. 1/M_P):
+    #     this IS the unique local minimal Einstein-Dirac coupling (V_hff_qi), where the negative power
+    #     c = -2 comes from the graviton polarization reference-spinor denominator, NOT a nonlocal pole.
+    #   - Higher-derivative non-minimal gauge-invariant Weyl-curvature operators (W_{mnrs} ~ [1]^4 or <1>^4,
+    #     carrying ZERO reference-spinor denominators) require a manifest polynomial with a, b, c >= 0.
+    #     For spin-1/2 fermions, c = |h2 + h3| - 2 <= 1/2 + 1/2 - 2 = -1 < 0 for ALL 8 helicities ->
+    #     ZERO non-minimal Weyl-curvature 3-pt deformations exist (in sharp contrast with photons,
+    #     where (+2, +1, +1) gives [2, 2, 0] >= 0, i.e. dim-6 beta W F^2!).
     three_pt_cases = []
-    any_local_3pt = False
+    any_nonminimal_weyl_3pt = False
+    minimal_ed_count = 0
     for h1 in (Fr(2), Fr(-2)):
         for h2 in (Fr(1, 2), Fr(-1, 2)):
             for h3 in (Fr(1, 2), Fr(-1, 2)):
                 H = h1 + h2 + h3
-                # If H > 0 use [ij] with (h1,h2,h3); if H < 0 use <ij> with (-h1,-h2,-h3)
                 s = 1 if H > 0 else -1
                 a = int(s * (h1 + h2 - h3))
                 b = int(s * (h1 + h3 - h2))
                 c = int(s * (h2 + h3 - h1))
-                is_local = (a >= 0 and b >= 0 and c >= 0)
-                if is_local:
-                    any_local_3pt = True
+                is_minimal_ed = (h2 == -h3 and sorted([a, b, c]) == [-2, 1, 3] and a + b + c == 2)
+                is_nonminimal_weyl_poly = (a >= 0 and b >= 0 and c >= 0)
+                if is_minimal_ed:
+                    minimal_ed_count += 1
+                if is_nonminimal_weyl_poly:
+                    any_nonminimal_weyl_3pt = True
                 three_pt_cases.append({
                     "helicities": [str(h1), str(h2), str(h3)],
                     "bracket_type": "square" if H > 0 else "angle",
                     "exponents_a_b_c": [a, b, c],
-                    "is_local_polynomial": is_local,
+                    "mass_dimension": a + b + c,
+                    "classification": (
+                        "minimal_einstein_dirac_unique"
+                        if is_minimal_ed
+                        else "forbidden_nonminimal_negative_c"
+                    ),
+                    "is_nonminimal_weyl_polynomial": is_nonminimal_weyl_poly,
                 })
+    # Positive control: photon (+2, +1, +1) DOES admit a local non-minimal Weyl polynomial [2, 2, 0] (beta W F^2)!
+    photon_wff_exponents = [2 + 1 - 1, 2 + 1 - 1, 1 + 1 - 2]
+    photon_wff_is_local_weyl = all(e >= 0 for e in photon_wff_exponents)
 
     # 2. Theorem U0.1b: Massive 4D Weyl-Dirac bilinear W_{mnrs} gamma^{mn} gamma^{rs} == 0 identically!
     # Generate generic 4D Weyl tensor from random algebraic-Bianchi + traceless Riemann tensor in exact Fr
@@ -941,7 +961,9 @@ def prove_eft_selection_rules() -> dict[str, object]:
     }
 
     proved = (
-        (not any_local_3pt)
+        (not any_nonminimal_weyl_3pt)
+        and minimal_ed_count == 4
+        and photon_wff_is_local_weyl
         and weyl_dirac_vanishes_all_10
         and four_pt_sectors["elastic_Jz_3_2"]["min_spinor_degree"] == 8
         and four_pt_sectors["elastic_Jz_5_2"]["min_spinor_degree"] == 8
@@ -949,7 +971,10 @@ def prove_eft_selection_rules() -> dict[str, object]:
         and four_pt_sectors["double_chirality_flip"]["min_spinor_degree"] == 5
     )
     return {
-        "theorem_u0_1a_zero_local_3pt_h_psi_psibar": (not any_local_3pt),
+        "theorem_u0_1a_zero_nonminimal_weyl_3pt_h_psi_psibar": (not any_nonminimal_weyl_3pt),
+        "theorem_u0_1a_minimal_einstein_dirac_3pt_count": minimal_ed_count,
+        "theorem_u0_1a_photon_wff_control_exponents": photon_wff_exponents,
+        "theorem_u0_1a_photon_wff_control_is_local_weyl": photon_wff_is_local_weyl,
         "three_pt_enumeration": three_pt_cases,
         "theorem_u0_1b_weyl_sigma_sigma_identically_zero_all_10_basis": weyl_dirac_vanishes_all_10,
         "theorem_u0_2_4pt_minimal_local_degrees": four_pt_sectors,

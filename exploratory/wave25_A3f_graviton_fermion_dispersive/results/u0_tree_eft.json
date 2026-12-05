@@ -1,7 +1,14 @@
 {
   "eft_selection_rules": {
     "selection_rules_proved": true,
-    "theorem_u0_1a_zero_local_3pt_h_psi_psibar": true,
+    "theorem_u0_1a_minimal_einstein_dirac_3pt_count": 4,
+    "theorem_u0_1a_photon_wff_control_exponents": [
+      2,
+      2,
+      0
+    ],
+    "theorem_u0_1a_photon_wff_control_is_local_weyl": true,
+    "theorem_u0_1a_zero_nonminimal_weyl_3pt_h_psi_psibar": true,
     "theorem_u0_1b_weyl_sigma_sigma_identically_zero_all_10_basis": true,
     "theorem_u0_2_4pt_minimal_local_degrees": {
       "double_chirality_flip": {
@@ -316,6 +323,7 @@
     "three_pt_enumeration": [
       {
         "bracket_type": "square",
+        "classification": "forbidden_nonminimal_negative_c",
         "exponents_a_b_c": [
           2,
           2,
@@ -326,10 +334,12 @@
           "1/2",
           "1/2"
         ],
-        "is_local_polynomial": false
+        "is_nonminimal_weyl_polynomial": false,
+        "mass_dimension": 3
       },
       {
         "bracket_type": "square",
+        "classification": "minimal_einstein_dirac_unique",
         "exponents_a_b_c": [
           3,
           1,
@@ -340,10 +350,12 @@
           "1/2",
           "-1/2"
         ],
-        "is_local_polynomial": false
+        "is_nonminimal_weyl_polynomial": false,
+        "mass_dimension": 2
       },
       {
         "bracket_type": "square",
+        "classification": "minimal_einstein_dirac_unique",
         "exponents_a_b_c": [
           1,
           3,
@@ -354,10 +366,12 @@
           "-1/2",
           "1/2"
         ],
-        "is_local_polynomial": false
+        "is_nonminimal_weyl_polynomial": false,
+        "mass_dimension": 2
       },
       {
         "bracket_type": "square",
+        "classification": "forbidden_nonminimal_negative_c",
         "exponents_a_b_c": [
           2,
           2,
@@ -368,10 +382,12 @@
           "-1/2",
           "-1/2"
         ],
-        "is_local_polynomial": false
+        "is_nonminimal_weyl_polynomial": false,
+        "mass_dimension": 1
       },
       {
         "bracket_type": "angle",
+        "classification": "forbidden_nonminimal_negative_c",
         "exponents_a_b_c": [
           2,
           2,
@@ -382,10 +398,12 @@
           "1/2",
           "1/2"
         ],
-        "is_local_polynomial": false
+        "is_nonminimal_weyl_polynomial": false,
+        "mass_dimension": 1
       },
       {
         "bracket_type": "angle",
+        "classification": "minimal_einstein_dirac_unique",
         "exponents_a_b_c": [
           1,
           3,
@@ -396,10 +414,12 @@
           "1/2",
           "-1/2"
         ],
-        "is_local_polynomial": false
+        "is_nonminimal_weyl_polynomial": false,
+        "mass_dimension": 2
       },
       {
         "bracket_type": "angle",
+        "classification": "minimal_einstein_dirac_unique",
         "exponents_a_b_c": [
           3,
           1,
@@ -410,10 +430,12 @@
           "-1/2",
           "1/2"
         ],
-        "is_local_polynomial": false
+        "is_nonminimal_weyl_polynomial": false,
+        "mass_dimension": 2
       },
       {
         "bracket_type": "angle",
+        "classification": "forbidden_nonminimal_negative_c",
         "exponents_a_b_c": [
           2,
           2,
@@ -424,12 +446,13 @@
           "-1/2",
           "-1/2"
         ],
-        "is_local_polynomial": false
+        "is_nonminimal_weyl_polynomial": false,
+        "mass_dimension": 3
       }
     ],
     "zero_local_order_s2_counterterm_in_elastic_hpsi": true
   },
-  "elapsed_seconds": 25.702,
+  "elapsed_seconds": 14.366,
   "exact_qi_feynman_checks": {
     "all_exact_qi": true,
     "crossed_annihilation": {
