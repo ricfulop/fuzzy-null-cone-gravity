@@ -8,7 +8,7 @@ imports of task_c1..task_c4, numpy, scipy, or mpmath. Independently verifies:
      across all 16/16 exported Fraction Farkas duals, and strict separation of exact-Fraction
      theorems vs numerical homogeneous max_t_ratio_homogeneous LP diagnostic #3797).
   3. C3 (80-digit-verified BBHL xi_BBHL via pure-Python rational series pi & zeta(3) to 1e-18,
-     confirming xi_04 = -0.3392215715..., xi_106 = -0.4943000042..., negative-xi sign, and
+     confirming xi_04 = -0.3392215715..., xi_106 = -0.4942942899..., negative-xi sign, and
      worldsheet e^{-2*pi} < 0.002).
   4. C4 (KS_106_4_17 R19/R30 110 active rays, m*=(4,2,1,1) -> 23/6, #3732/#3780 complement 4x4
      minors [6,0,-2,2,-2] & [-6,0,2,-2,2] gcd=2 via m=(1,-1,0,0), and #3701 1:2:3 g_s ladder).

@@ -39,7 +39,12 @@ def _outward_upper_float(x: mp.mpf, decimals: int = 9) -> float:
     return v
 
 
-def _eval_bbhl_and_lvs_derivative(chi: int, g_s: mp.mpf, V_probe: mp.mpf) -> dict[str, Any]:
+def _eval_bbhl_and_lvs_derivative(
+    chi: int,
+    g_s: mp.mpf,
+    V_probe: mp.mpf,
+    v_probe_frame: str = "einstein_frame_V_E",
+) -> dict[str, Any]:
     """Evaluate exact 80-digit BBHL xi, xi_hat, LVS potential sign, and minimum controlled volume."""
     mp.mp.dps = 80
     xi = -mp.mpf(chi) * mp.zeta(3) / (2 * (2 * mp.pi) ** 3)
@@ -55,8 +60,11 @@ def _eval_bbhl_and_lvs_derivative(chi: int, g_s: mp.mpf, V_probe: mp.mpf) -> dic
     # so the positive +beta*xi_hat/V^3 barrier balances the negative nonperturbative -alpha*(ln V)^(3/2)/V^3 term.
     # For xi_hat < 0 (chi > 0), both terms are negative, ruling out standard positive-xi BBHL LVS (non-BBHL
     # mechanisms such as string-loop or F^4/R^4 corrections are outside this scope).
-    eps_alpha_prime = abs(xi_hat) / (2 * V_probe)
-    V_min_for_5pct = abs(xi_hat) / mp.mpf("0.1")  # |xi_hat|/(2V) <= 0.05 <=> V >= 10*|xi_hat|
+    eps_alpha_prime = (
+        abs(xi) / (2 * V_probe) if v_probe_frame == "string_frame_V_s" else abs(xi_hat) / (2 * V_probe)
+    )
+    V_min_for_5pct = abs(xi_hat) / mp.mpf("0.1")  # Einstein-frame |xi_hat|/(2 V_E) <= 0.05 <=> V_E >= 10*|xi_hat|
+    V_s_min_for_5pct = abs(xi) / mp.mpf("0.1")   # String-frame |xi|/(2 V_s) <= 0.05 <=> V_s >= 10*|xi|
     V_min_for_1pct = abs(xi_hat) / mp.mpf("0.02")
     return {
         "chi": chi,
@@ -66,6 +74,8 @@ def _eval_bbhl_and_lvs_derivative(chi: int, g_s: mp.mpf, V_probe: mp.mpf) -> dic
         "xi_hat": float(xi_hat),
         "xi_hat_40d": mp.nstr(xi_hat, 40),
         "V_probe": float(V_probe),
+        "V_probe_frame": v_probe_frame,
+        "V_min_frame": "einstein_frame_V_E",
         "bbhl_nsb_at_V_probe": float(lvs_nsb),
         "lvs_alpha_prime3_sign_obstructed": bool(xi_hat < 0 and lvs_nsb < 0),
         "lvs_obstruction_scope": "Applies strictly to standard positive-xi BBHL LVS (hep-th/0502058); non-BBHL stabilization (g_s-loop, F^4/R^4) is outside this scope.",
@@ -73,10 +83,13 @@ def _eval_bbhl_and_lvs_derivative(chi: int, g_s: mp.mpf, V_probe: mp.mpf) -> dic
         "V_min_for_eps_le_0p05": float(V_min_for_5pct),
         "V_min_for_eps_le_0p05_outward_upper": _outward_upper_float(V_min_for_5pct),
         "V_min_for_eps_le_0p05_40d": mp.nstr(V_min_for_5pct, 40),
+        "V_s_min_for_eps_le_0p05": float(V_s_min_for_5pct),
+        "V_s_min_for_eps_le_0p05_outward_upper": _outward_upper_float(V_s_min_for_5pct),
         "V_min_for_eps_le_0p01": float(V_min_for_1pct),
         "V_min_for_eps_le_0p01_outward_upper": _outward_upper_float(V_min_for_1pct),
         "singular_pole_V_crit": float(abs(xi_hat) / 2),
         "_v_min_5pct_mp": V_min_for_5pct,
+        "_xi_mp": xi,
     }
 
 
@@ -104,8 +117,10 @@ def run_task_c3(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
     for idx in (8, 9, 12, 13, 17):
         bw = b6b_map[idx]
         gs = mp.mpf(str(bw["g_s"]))
-        eval_cy = _eval_bbhl_and_lvs_derivative(140, gs, V_cy_min)
-        eval_kv = _eval_bbhl_and_lvs_derivative(140, gs, V_kv_min)
+        eval_cy = _eval_bbhl_and_lvs_derivative(140, gs, V_cy_min, v_probe_frame="einstein_frame_V_E")
+        eval_cy_str = _eval_bbhl_and_lvs_derivative(140, gs, V_cy_min, v_probe_frame="string_frame_V_s")
+        eval_kv = _eval_bbhl_and_lvs_derivative(140, gs, V_kv_min, v_probe_frame="einstein_frame_V_E")
+        eval_kv_str = _eval_bbhl_and_lvs_derivative(140, gs, V_kv_min, v_probe_frame="string_frame_V_s")
         assert eval_cy["lvs_alpha_prime3_sign_obstructed"] is True
         assert mp.mpf(str(eval_cy["eps_alpha_prime_at_V_probe"])) < max_eps
         t_e_cut = ln_100 / (2 * mp.pi * mp.sqrt(gs))
@@ -127,11 +142,18 @@ def run_task_c3(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
                 "xi_hat": eval_cy["xi_hat"],
                 "bbhl_lvs_obstructed": True,
                 "kklt_alignment_obstructed_by_c2": True,
+                "V_min_alpha_prime_frame": "einstein_frame_V_E",
                 "eps_alpha_prime_if_V_cy_min": eval_cy["eps_alpha_prime_at_V_probe"],
+                "eps_alpha_prime_if_V_cy_min_einstein_frame": eval_cy["eps_alpha_prime_at_V_probe"],
+                "eps_alpha_prime_if_V_cy_min_string_frame": eval_cy_str["eps_alpha_prime_at_V_probe"],
                 "eps_alpha_prime_if_V_kv_min": eval_kv["eps_alpha_prime_at_V_probe"],
+                "eps_alpha_prime_if_V_kv_min_einstein_frame": eval_kv["eps_alpha_prime_at_V_probe"],
+                "eps_alpha_prime_if_V_kv_min_string_frame": eval_kv_str["eps_alpha_prime_at_V_probe"],
                 "V_min_for_alpha_prime_0p05": eval_cy["V_min_for_eps_le_0p05"],
                 "V_min_for_alpha_prime_0p05_outward_upper": eval_cy["V_min_for_eps_le_0p05_outward_upper"],
                 "V_min_for_alpha_prime_0p05_40d": eval_cy["V_min_for_eps_le_0p05_40d"],
+                "V_s_min_for_alpha_prime_0p05": eval_cy["V_s_min_for_eps_le_0p05"],
+                "V_s_min_for_alpha_prime_0p05_outward_upper": eval_cy["V_s_min_for_eps_le_0p05_outward_upper"],
                 "worldsheet_volume_frame_assumption": "string_frame_t_s",
                 "worldsheet_exp_neg_2pi_at_cmin_1": ws_c1,
                 "worldsheet_einstein_t_E_cutoff_for_0p01": float(t_e_cut),
@@ -152,8 +174,9 @@ def run_task_c3(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
         gs = mp.mpf(str(ms["gs"]))
         ev_106 = _eval_bbhl_and_lvs_derivative(204, gs, mp.mpf("10000"))
         assert ev_106["lvs_alpha_prime3_sign_obstructed"] is True
-        # Exact 80-digit check at synthetic V=200: V >= V_min_5pct (<=> |xi_hat|/400 <= 0.05)
+        # Exact 80-digit check at synthetic V_E=200 (V_E >= V_min_5pct) vs V_s=200 (|xi|/400 <= 0.05)
         passes_v200 = bool(mp.mpf("200") >= ev_106["_v_min_5pct_mp"])
+        eps_at_vs200 = abs(ev_106["_xi_mp"]) / mp.mpf("400")
         t_e_cut = ln_100 / (2 * mp.pi * mp.sqrt(gs))
         ws_te1 = mp.exp(-2 * mp.pi * mp.sqrt(gs))
         b1c_exports.append(
@@ -173,10 +196,16 @@ def run_task_c3(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
                 "xi_bbhl": ev_106["xi_bbhl"],
                 "xi_hat": ev_106["xi_hat"],
                 "bbhl_lvs_obstructed": True,
+                "V_min_alpha_prime_frame": "einstein_frame_V_E",
+                "synthetic_V200_frame": "einstein_frame_V_E",
                 "V_min_for_alpha_prime_0p05": ev_106["V_min_for_eps_le_0p05"],
                 "V_min_for_alpha_prime_0p05_outward_upper": ev_106["V_min_for_eps_le_0p05_outward_upper"],
                 "V_min_for_alpha_prime_0p05_40d": ev_106["V_min_for_eps_le_0p05_40d"],
+                "V_s_min_for_alpha_prime_0p05": ev_106["V_s_min_for_eps_le_0p05"],
+                "V_s_min_for_alpha_prime_0p05_outward_upper": ev_106["V_s_min_for_eps_le_0p05_outward_upper"],
                 "passes_alpha_prime_0p05_at_synthetic_V200": passes_v200,
+                "eps_alpha_prime_at_synthetic_V_s_200": float(eps_at_vs200),
+                "passes_alpha_prime_0p05_at_synthetic_V_s_200": bool(eps_at_vs200 <= max_eps),
                 "worldsheet_volume_frame_assumption": "string_frame_t_s",
                 "worldsheet_exp_neg_2pi_at_cmin_1": ws_c1,
                 "worldsheet_einstein_t_E_cutoff_for_0p01": float(t_e_cut),

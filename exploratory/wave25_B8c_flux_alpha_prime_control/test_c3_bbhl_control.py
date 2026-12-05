@@ -43,12 +43,20 @@ def test_c3_matches_disk_and_negative_xi_bbhl() -> None:
         assert row["fan_binding_verified"] is True
         assert row["primal_r11_r13_binding_verified"] is True
         assert row["alpha_prime_gv_control_certified"] is False
+        assert row["V_min_alpha_prime_frame"] == "einstein_frame_V_E"
+    w8_out = out["expects_from_B8c_ks74_04"][0]
+    assert abs(w8_out["eps_alpha_prime_if_V_cy_min_einstein_frame"] - 1.2389549e-7) < 1e-12
+    assert abs(w8_out["eps_alpha_prime_if_V_cy_min_string_frame"] - 8.45367e-9) < 1e-13
     for row in out["expects_from_B8c_ks106_17_conditional"]:
         assert req_keys <= set(row)
         assert row["fan_binding_verified"] is True
         assert row["mirror_chamber_binding_verified"] is True
         assert row["primal_r19_r30_binding_verified"] is False
         assert row["alpha_prime_gv_control_certified"] is False
+        assert row["V_min_alpha_prime_frame"] == "einstein_frame_V_E"
+        assert row["synthetic_V200_frame"] == "einstein_frame_V_E"
+        assert abs(row["eps_alpha_prime_at_synthetic_V_s_200"] - 0.001235735725) < 1e-11
+        assert row["passes_alpha_prime_0p05_at_synthetic_V_s_200"] is True
 
     # Verify @nickel #3973 outward-upper guarantee (binary64 AND JSON decimal >= exact 80-digit floor)
     mp.mp.dps = 80

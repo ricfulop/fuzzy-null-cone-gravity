@@ -103,7 +103,7 @@ def build_figures(lane_dir: Path = LANE_DIR) -> tuple[Path, Path]:
     xi_106_abs = abs(c3["bbhl_reference_champions"]["KS_106_4_17_chi_204_w4"]["xi_bbhl"])
     ax.plot(gs_grid, 10.0 * xi_04_abs / (gs_grid ** 1.5), color="#b2182b", linewidth=1.6, label="KS_74_4_04 (chi=+140)")
     ax.plot(gs_grid, 10.0 * xi_106_abs / (gs_grid ** 1.5), color="#2166ac", linewidth=1.6, label="KS_106_4_17 (chi=+204)")
-    ax.axhline(200.0, color="#666666", linestyle=":", linewidth=1.1, label="Synthetic V = 200 line")
+    ax.axhline(200.0, color="#666666", linestyle=":", linewidth=1.1, label="Synthetic V_E = 200 line")
 
     b6_pts = c3["expects_from_B8c_ks74_04"]
     b1c_pts = c3["expects_from_B8c_ks106_17_conditional"]
@@ -133,7 +133,7 @@ def build_figures(lane_dir: Path = LANE_DIR) -> tuple[Path, Path]:
     ax.set_xlim(0.035, 0.215)
     ax.set_ylim(30.0, 900.0)
     ax.set_xlabel("String Coupling g_s", fontsize=9.5, fontweight="bold")
-    ax.set_ylabel("Min Controlled Volume V_min (|xi_hat|/(2V) <= 0.05)", fontsize=9.5, fontweight="bold")
+    ax.set_ylabel("Min Einstein Vol V_E,min (|xi_hat|/(2V_E) <= 0.05)", fontsize=9.5, fontweight="bold")
     ax.set_title("C. Negative-xi BBHL alpha'^3 Thresholds", fontsize=10.5, fontweight="bold", pad=10)
     ax.legend(loc="upper right", frameon=True, fontsize=7.5)
 
