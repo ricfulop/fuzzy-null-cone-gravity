@@ -1,0 +1,163 @@
+{
+  "schema": "wave25_XA3b_g0bpre_lean_status_v1",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_file": "AuditA3bG0bPre.lean",
+  "lean_file_sha256": "94145dc9108899c9e85e1e0d70305223185de9d72d568a65d94ffa5439e04969",
+  "zero_imports": true,
+  "forbidden_tokens_count": 0,
+  "compile_returncode": 0,
+  "warning_count": 0,
+  "error_count": 0,
+  "theorem_count": 22,
+  "axiom_free_count": 2,
+  "axiom_free_theorems": [
+    "AuditA3bG0bPre.concrete_xa3b_g0bpre_verdict",
+    "AuditA3bG0bPre.jw_six_orbit_partition_exact"
+  ],
+  "axioms_used_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "classical_choice_used": true,
+  "all_axioms_allowed": true,
+  "theorem_axioms": {
+    "AuditA3bG0bPre.amendment01_omits_four_linear_beta_entries": [
+      "propext"
+    ],
+    "AuditA3bG0bPre.cemz_s3_cancellation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditA3bG0bPre.cemz_s3_cancellation_pos": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditA3bG0bPre.concrete_xa3b_g0bpre_verdict": [],
+    "AuditA3bG0bPre.elastic_m1_a2_pos": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditA3bG0bPre.elastic_m1_ratio_neg": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditA3bG0bPre.elastic_p3_a2_pos": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditA3bG0bPre.elastic_p3_ratio_pos": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditA3bG0bPre.flip_m1p1_ratio_neg": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditA3bG0bPre.gghh_00_ratio_pos": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditA3bG0bPre.gghh_zero_zero_four_state_degeneracy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditA3bG0bPre.jw_six_orbit_partition_exact": [],
+    "AuditA3bG0bPre.mandelstam_sum_elim": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditA3bG0bPre.metric_signature_parity_wff": [
+      "propext"
+    ],
+    "AuditA3bG0bPre.sixth_channel_a1_pos_and_forward": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditA3bG0bPre.vandermonde_cubic_detector_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditA3bG0bPre.vandermonde_five_point_cubic_iso": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditA3bG0bPre.vandermonde_quadratic_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditA3bG0bPre.verdict_critical_precedence": [
+      "propext"
+    ],
+    "AuditA3bG0bPre.verdict_incomplete_precedence": [
+      "propext"
+    ],
+    "AuditA3bG0bPre.verdict_major_precedence": [
+      "propext"
+    ],
+    "AuditA3bG0bPre.verdict_minor_and_confirmed": [
+      "propext"
+    ]
+  },
+  "mutations_tested": 8,
+  "mutations_failed_as_expected": 8,
+  "mutations": [
+    {
+      "id": "M1_cemz_wrong_sign",
+      "description": "Flip +4 s t u to -4 s t u in CEMZ s^3 cancellation",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M1_cemz_wrong_sign.lean:49:2: error: Type mismatch"
+    },
+    {
+      "id": "M2_elastic_m1_ratio_sign",
+      "description": "Flip elastic lambda=-1 A2/A0 sign from < 0 to > 0",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M2_elastic_m1_ratio_sign.lean:83:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M3_flip_m1p1_ratio_sign",
+      "description": "Flip gh->gh (-1<->+1) A2/A1 ratio sign from < 0 to > 0",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M3_flip_m1p1_ratio_sign.lean:121:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M4_cubic_detector_coeff",
+      "description": "Corrupt 4-point cubic detector coefficient -12 * a3 to -6 * a3",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M4_cubic_detector_coeff.lean:157:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M5_signature_parity_wrong_beta_sign",
+      "description": "Use +beta instead of -beta under g^- = -g^+ in amendment_02 B2",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M5_signature_parity_wrong_beta_sign.lean:179:89: error: unsolved goals"
+    },
+    {
+      "id": "M6_amendment01_false_full_coverage",
+      "description": "Claim amendment_01's 5-channel list covers all 16 entries instead of 12",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M6_amendment01_false_full_coverage.lean:268:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M7_gghh_00_false_nondegenerate",
+      "description": "Claim only 2 gghh states map to lambda_in_out = (0, 0) instead of 4",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M7_gghh_00_false_nondegenerate.lean:299:15: error: Application type mismatch: The argument"
+    },
+    {
+      "id": "M8_concrete_verdict_downgrade",
+      "description": "Claim concrete 0C/1M/4m/6P tally reduces to AUDIT_CONFIRMED instead of AUDIT_AMENDED_MAJOR",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M8_concrete_verdict_downgrade.lean:350:2: error: Tactic `rfl` failed: The left-hand side"
+    }
+  ]
+}
