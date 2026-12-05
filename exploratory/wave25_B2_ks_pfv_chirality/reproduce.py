@@ -99,6 +99,17 @@ def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
             "proton_decay_C4": "OPEN_local_GUT_unbroken",
             "short_range_gravity": "OPEN_no_stabilized_KK_scale",
         }
+        rec_orient = cand.get("recommended_orientifold") or {}
+        b1_mark_provenance = {
+            "primal_fan_sha256": cand.get("primal_fan_sha256"),
+            "target_ray": cand.get("target_ray"),
+            "parity_t": rec_orient.get("parity_t"),
+            "o3_count": int(cand["o3_count"]),
+            "sum_chi_o7": int(cand["sum_chi_o7"]),
+            "e3_condenser_count": cand.get("e3_condenser_count"),
+            "so8_condenser_count": cand.get("so8_condenser_count"),
+            "all_g3_orientifolds_count": cand.get("all_g3_orientifolds_count"),
+        }
         geom = build_mirror_period_geometry(pair, allow_simplicial_trilayer=True)
         if geom is None or not geom["monodromy_Sp_Z_all_pass"]:
             results.append(
@@ -111,6 +122,7 @@ def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
                     "h11_minus": h11_minus,
                     "h21_plus": h21_plus,
                     "h21_minus": h21_minus,
+                    "b1_mark_provenance": b1_mark_provenance,
                     "short_range_gravity_intake": gravity_intake,
                     "link4_readiness_slots": link4_slots,
                     "moritz_trilayer_hits": trilayer_hits,
@@ -147,6 +159,17 @@ def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
             {**row, "N_matrix": contract_cubic(geom["cubic"], row["M"])}
             for row in pfv["top_by_lowest_Q"][:10]
         ]
+        all_stored = pfv.get("all_stored_by_lowest_Q", pfv["top_by_lowest_Q"])
+        all_with_n = (
+            [{**row, "N_matrix": contract_cubic(geom["cubic"], row["M"])} for row in all_stored]
+            if lcs_scope == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
+            else []
+        )
+        all_even_rows = [
+            row
+            for row in all_stored
+            if all(x % 2 == 0 for x in row["M"]) and all(x % 2 == 0 for x in row["K_pub"])
+        ]
         results.append(
             {
                 "id": cand["id"],
@@ -164,6 +187,7 @@ def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
                 "S_type": cand["S_type"],
                 "o7_hits_S": cand["o7_hits_S"],
                 "neutral_condenser_rank": cand["neutral_condenser_rank"],
+                "b1_mark_provenance": b1_mark_provenance,
                 "short_range_gravity_intake": gravity_intake,
                 "link4_readiness_slots": link4_slots,
                 "moritz_trilayer_hits": trilayer_hits,
@@ -173,7 +197,10 @@ def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
                 "mirror_torsion_free": geom["mirror_torsion_free"],
                 "certified_pfv_count": pfv["certified_pfv_count"],
                 "min_Q_PFV": pfv["min_Q_PFV"],
+                "all_even_pfv_count": len(all_even_rows),
+                "all_even_min_Q_PFV": all_even_rows[0]["Q_PFV"] if all_even_rows else None,
                 "top_pfv_by_lowest_Q": top_with_n,
+                "all_certified_pfv_witnesses": all_with_n,
                 "quiver_rows": q_rows,
             }
         )

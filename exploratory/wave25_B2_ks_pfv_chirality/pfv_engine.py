@@ -339,6 +339,7 @@ def search_pfv_bounded(
         "max_cone_margin": str(max_cone_margin) if max_cone_margin is not None else None,
         "top_by_lowest_Q": best_by_q[:25],
         "top_by_cone_margin": best_by_margin[:10],
+        "all_stored_by_lowest_Q": best_by_q,
     }
 
 

@@ -83,7 +83,7 @@ OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 TORCH_NUM_THREADS=4 E
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 TORCH_NUM_THREADS=4 ELAN_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 \
   python3 -B -m pytest -p no:cacheprovider -W error -v
 ```
-To evaluate certified B1 geometries once `b1_to_b2_handoff.json` lands: `python3 -B reproduce.py --b1-handoff <path>` (supports both `mirror_lattice_index = 1` unimodular bases and `mirror_lattice_index > 1` exact SNF $\mathbb{Z}$-bases with explicit `mirror_torsion_free` tagging, e.g., index-2 Moritz trilayers `ks_h59_3_167d46278021` & `ks_h75_3_10e89deb4185`, and exports contracted `N_matrix` on every witness row).
+To evaluate certified B1 geometries once `b1_to_b2_handoff.json` lands: `python3 -B reproduce.py --b1-handoff <path>` (supports both `mirror_lattice_index = 1` unimodular bases and `mirror_lattice_index > 1` exact SNF $\mathbb{Z}$-bases with explicit `mirror_torsion_free` tagging, preserves dual B1/B2 IDs + `b1_mark_provenance` [`primal_fan_sha256`, `target_ray`, `parity_t`, segregated `e3_condenser_count` / `so8_condenser_count`] per `@voxel` `#831` & `@swift-krypton` `#785`, and exports all `70 + 2 = 72` untruncated `CERTIFIED_H3_MINUS_LCS_TRILAYER` witnesses with contracted `N_matrix` in `b1_handoff_evaluated.json`).
 Machine-readable handoff: `b2_handoff.json` and exact contracted `N`-matrix replay sidecar `b2_witness_N_matrices.json` (`82` rows: `2` published controls + `80` unique stored Stage-1 witnesses, closing `@torus` `#462` `N`-matrix replay items; mirrored to `artifacts/wave25-B2-ks-pfv-chirality-2026-12-04/`).
 
 ## Honest Open Limits

@@ -362,34 +362,53 @@ def test_b1_v2_evaluated_certified_h3_minus_trilayers_replay() -> None:
             assert rec["lcs_pfv_scope"] == "NON_LCS_SIGN_FLIP_BENCHMARK_ONLY"
             assert rec["h21_plus"] >= 1
 
-    # KS_59_3_02 = ks_h59_3_167d46278021: 70 PFVs, Q=6 (+93/4), all-even Q=12 (+69/4)
+    # KS_59_3_02 = ks_h59_3_167d46278021: ALL 70 PFVs exported + B1 mark provenance (@voxel #831, @swift-krypton #785)
     r59 = by_id["KS_59_3_02"]
     assert r59["b2_vertex_hash_id"] == "ks_h59_3_167d46278021"
     assert r59["L_budget"] == "32"
     assert r59["neutral_condenser_rank"] == 58
+    prov59 = r59["b1_mark_provenance"]
+    assert isinstance(prov59["primal_fan_sha256"], str) and len(prov59["primal_fan_sha256"]) == 64
+    assert prov59["target_ray"] == 5
+    assert prov59["parity_t"] == [1, 1, 1, 0]
+    assert prov59["o3_count"] == 13 and prov59["sum_chi_o7"] == 115
+    assert prov59["e3_condenser_count"] == 47 and prov59["so8_condenser_count"] == 11
     assert r59["mirror_lattice_index"] == 2
     assert r59["mirror_torsion_free"] is False
-    assert r59["certified_pfv_count"] == 70
+    assert r59["certified_pfv_count"] == len(r59["all_certified_pfv_witnesses"]) == 70
     assert r59["min_Q_PFV"] == "6"
-    top59 = r59["top_pfv_by_lowest_Q"][0]
-    assert int(det_q(top59["N_matrix"])) == top59["det_N"] == -16
-    ev59 = [w for w in r59["top_pfv_by_lowest_Q"] if all(x % 2 == 0 for x in w["M"]) and all(x % 2 == 0 for x in w["K_pub"])]
-    assert len(ev59) >= 1 and ev59[0]["Q_PFV"] == "12"
+    for w in r59["all_certified_pfv_witnesses"]:
+        N = w["N_matrix"]
+        p_w = [Fraction(x) for x in w["p"]]
+        assert int(det_q(N)) == w["det_N"]
+        assert [sum(Fraction(N[i][j]) * p_w[j] for j in range(3)) for i in range(3)] == [Fraction(k) for k in w["K_pub"]]
+        assert sum(Fraction(k) * pv for k, pv in zip(w["K_pub"], p_w)) == 0
+        assert Fraction(-sum(m * k for m, k in zip(w["M"], w["K_pub"])), 2) == Fraction(w["Q_PFV"])
+    assert r59["all_even_pfv_count"] >= 1 and r59["all_even_min_Q_PFV"] == "12"
     qpass59 = [q for q in r59["quiver_rows"] if q["grade"] == "PASS"]
     assert len(qpass59) == 1 and qpass59[0]["quiver_model_id"] == "dP0_orient_SO3_SU7"
     assert qpass59[0]["net_margin_after_local_quiver"] == "93/4"
 
-    # KS_75_3_08 = ks_h75_3_10e89deb4185: 2 PFVs, Q=36 (+5/4)
+    # KS_75_3_08 = ks_h75_3_10e89deb4185: ALL 2 PFVs exported + B1 mark provenance
     r75 = by_id["KS_75_3_08"]
     assert r75["b2_vertex_hash_id"] == "ks_h75_3_10e89deb4185"
     assert r75["L_budget"] == "40"
     assert r75["neutral_condenser_rank"] == 74
+    prov75 = r75["b1_mark_provenance"]
+    assert isinstance(prov75["primal_fan_sha256"], str) and len(prov75["primal_fan_sha256"]) == 64
+    assert prov75["target_ray"] == 8
+    assert prov75["parity_t"] == [1, 1, 1, 0]
+    assert prov75["o3_count"] == 17 and prov75["sum_chi_o7"] == 143
+    assert prov75["e3_condenser_count"] == 59 and prov75["so8_condenser_count"] == 15
     assert r75["mirror_lattice_index"] == 2
     assert r75["mirror_torsion_free"] is False
-    assert r75["certified_pfv_count"] == 2
+    assert r75["certified_pfv_count"] == len(r75["all_certified_pfv_witnesses"]) == 2
     assert r75["min_Q_PFV"] == "36"
-    top75 = r75["top_pfv_by_lowest_Q"][0]
-    assert int(det_q(top75["N_matrix"])) == top75["det_N"] == -144
+    for w in r75["all_certified_pfv_witnesses"]:
+        N = w["N_matrix"]
+        p_w = [Fraction(x) for x in w["p"]]
+        assert int(det_q(N)) == w["det_N"]
+        assert [sum(Fraction(N[i][j]) * p_w[j] for j in range(3)) for i in range(3)] == [Fraction(k) for k in w["K_pub"]]
     qpass75 = [q for q in r75["quiver_rows"] if q["grade"] == "PASS"]
     assert len(qpass75) == 1 and qpass75[0]["quiver_model_id"] == "dP0_orient_SO3_SU7"
     assert qpass75[0]["net_margin_after_local_quiver"] == "5/4"
