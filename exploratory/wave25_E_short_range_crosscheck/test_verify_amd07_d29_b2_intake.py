@@ -90,7 +90,7 @@ def test_every_unmet_case_is_a_real_acceptance_not_a_probe_artefact(report):
     # A gap only means something if the defective input came back accepted, not rejected or errored.
     assert report["probe_errors"] == []
     assert {c["status"] for c in report["cases"] if not c["met"]} == {"accepted"}
-    assert len(report["unmet"]) == 54
+    assert len(report["unmet"]) == 59
 
 
 def test_live_census_b1(report):
@@ -298,6 +298,32 @@ def test_pair_checker_passes_pair_preserving_merges_and_fails_separate_sorting()
     assert not probe.met(case, merged([a, k], [p0, p1]), base)
     assert not probe.met(case, merged([k], [p0]), base)
     assert not probe.met(case, merged([k, a], None), base)
+
+
+def test_frozen_matrix_output_cannot_tell_a_single_certificate_change_from_the_clean_row(report):
+    # Calcite #2599, replicated at e8927e35: K_pub, p, N_matrix, Q_PFV and an all_pass contradiction leave the full
+    # evaluated output unchanged, alone or beside the clean row. The K_std control changes the duplicate output only.
+    census = report["witness_blindness_census"]
+    for name in probe.WITNESS_MUTATIONS:
+        assert census[name] == {
+            "single_row": {"status": "accepted", "identical": True},
+            "duplicate": {"status": "accepted", "identical": True},
+        }, name
+    assert census[probe.CONTROL_MUTATION] == {
+        "single_row": {"status": "accepted", "identical": True},
+        "duplicate": {"status": "accepted", "identical": False},
+    }
+
+
+@pytest.mark.xfail(strict=True, reason=GAP)
+def test_d29_r2_conflicting_witness_duplicates_rejected(report):
+    # Calcite #2599: a same-key duplicate that differs in any certificate field is a conflicting duplicate.
+    assert unmet(report, "R2_conflict_witness_") == []
+
+
+def test_frozen_b2_output_is_blind_to_the_f0_provenance_path_swap(report):
+    # Calcite #2560: the Matrix never reads provenance paths, so a swap passes it; only upstream ID/path binding can reject it.
+    assert report["f0_path_swap_census"] == {"status": "accepted", "identical_to_clean": True}
 
 
 @pytest.mark.xfail(strict=True, reason=GAP)

@@ -462,6 +462,70 @@ def source_pairs_census(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+WITNESS_MUTATIONS = ("K_pub", "p", "N_matrix", "Q_PFV", "all_pass_contradiction")
+CONTROL_MUTATION = "K_std_control"
+
+
+def mutate_witness(row: dict[str, Any], widx: int, name: str) -> dict[str, Any]:
+    # Single certificate-field mutations that leave the five-field key and (M, K_std) unchanged (calcite #2599).
+    r = copy.deepcopy(row)
+    w = r["all_certified_pfv_witnesses"][widx]
+    if name == "K_pub":
+        w["K_pub"][0] = int(w["K_pub"][0]) + 1
+    elif name == "p":
+        w["p"][0] = "1/3"
+    elif name == "N_matrix":
+        w["N_matrix"][0][0] = int(w["N_matrix"][0][0]) + 1
+    elif name == "Q_PFV":
+        w["Q_PFV"] = "8"
+    elif name == "all_pass_contradiction":
+        w["checks"]["cone_interior"] = False  # all_pass stays True
+    elif name == CONTROL_MUTATION:
+        w["K_std"][0] = int(w["K_std"][0]) + 1000  # moves the (vertex, M, K_std) flux tuple; visible beside the clean row
+    else:
+        raise ValueError(name)
+    return r
+
+
+def evaluate_json(rep: types.ModuleType, rows: list[dict[str, Any]]) -> str:
+    # The frozen evaluated output as canonical JSON, tagged with its status; a probe defect is never a verdict.
+    try:
+        return "accepted:" + json.dumps(rep._evaluate_b2_moritz_trilayers({"results": rows}), sort_keys=True, default=str)
+    except FAIL_CLOSED as exc:
+        return "rejected:" + type(exc).__name__
+    except Exception as exc:
+        return "probe_error:" + type(exc).__name__
+
+
+def witness_blindness_census(rep: types.ModuleType, row: dict[str, Any]) -> dict[str, Any]:
+    # Calcite #2599: can the frozen output tell a one-field certificate change from the clean row, alone or beside it?
+    # Only the duplicate context exposes K_std, through the (vertex, M, K_std) flux set.
+    widx = passing_index(row)
+    single_clean = evaluate_json(rep, [copy.deepcopy(row)])
+    dup_clean = evaluate_json(rep, [copy.deepcopy(row), copy.deepcopy(row)])
+    census: dict[str, Any] = {}
+    for name in (*WITNESS_MUTATIONS, CONTROL_MUTATION):
+        mutated = mutate_witness(row, widx, name)
+        single = evaluate_json(rep, [copy.deepcopy(mutated)])
+        dup = evaluate_json(rep, [copy.deepcopy(row), mutated])
+        census[name] = {
+            "single_row": {"status": single.split(":", 1)[0], "identical": single == single_clean},
+            "duplicate": {"status": dup.split(":", 1)[0], "identical": dup == dup_clean},
+        }
+    return census
+
+
+def f0_path_swap_census(rep: types.ModuleType, rows: list[dict[str, Any]]) -> dict[str, Any]:
+    # Calcite #2560: swapping the two F0 alias paths of KS_74_4_04 leaves the frozen evaluated output unchanged.
+    swapped = copy.deepcopy(rows)
+    row = next(r for r in swapped if r["polytope_id"] == "KS_74_4_04")
+    if len(row["source_provenance_paths"]) != 2:
+        raise ValueError("KS_74_4_04 must carry exactly two provenance paths")
+    row["source_provenance_paths"] = list(reversed(row["source_provenance_paths"]))
+    clean, swap = evaluate_json(rep, copy.deepcopy(rows)), evaluate_json(rep, swapped)
+    return {"status": swap.split(":", 1)[0], "identical_to_clean": swap == clean}
+
+
 def build_report() -> dict[str, Any]:
     require_matrix_commit()
     gate_bytes = git_show("design_gate.json")
@@ -514,6 +578,18 @@ def build_report() -> dict[str, Any]:
                 "expected_pairs": list(zip(template_b["source_record_ids"], template_b["source_provenance_paths"]))
                 + [(ALIAS_CONTROL_ID, ALIAS_CONTROL_PATH)],
             },
+            *[
+                {
+                    "name": f"R2_conflict_witness_{name}_duplicate_rejected",
+                    "fn": "b2",
+                    "requirement": "R2",
+                    "expect": "reject",
+                    "payload": {
+                        "results": [copy.deepcopy(template_b), mutate_witness(template_b, passing_index(template_b), name)]
+                    },
+                }
+                for name in WITNESS_MUTATIONS
+            ],
         ]
     )
 
@@ -601,6 +677,8 @@ def build_report() -> dict[str, Any]:
         },
         "full_b1b_baseline": full_b1b,
         "source_pairs_census": source_pairs_census(b1b_rows),
+        "witness_blindness_census": witness_blindness_census(rep, template_b),
+        "f0_path_swap_census": f0_path_swap_census(rep, b1b_rows),
         "raw_direct_b1b": raw_direct_census(rep, b1b_raw),
         "by_requirement": by_requirement,
         "cases": results,
