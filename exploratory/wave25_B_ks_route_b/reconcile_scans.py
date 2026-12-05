@@ -6,11 +6,14 @@ Pinned inputs, all in this folder:
   inputs/pulsar_e0375d0_stage1_pfv_results.json    B2 Stage 1 export (git blob 5ee79d6d)
   inputs/pulsar_79f0d31_b2_handoff.json            B2 handoff v2 (git blob 04ea14e8), the Lefschetz split
   inputs/prism_b1v2_b1_to_b2_handoff.json          B1 v2 handoff (sha256 142e3ff7), nine candidates
+  inputs/prism_b1b_to_b2_handoff.json              B1b handoff (sha256 bbb78f42), five torsion-free candidates
+  inputs/prism_b1b_handoff_summary.json            B1b lane summary (sha256 f115e2ba), the window scan count
+  inputs/prism_b1b_sl4z_bridge_ks74_4_04.json      B1b SL(4,Z) bridge to pulsar's #1101 champion (sha256 d6fcedc1)
 
 Writes scan_reconciliation.json (strict RFC-8259). Every count is exact. Favourability is not
 computed: B1's favorable flag is read as recorded and B2's selection as exported. Coverage is
 stated against catalogue rows only. Each B2 polytope carries its benchmark L beside the split
-L_true that the handoff or a cited board post fixes; the benchmark remains the L_budget field. Each B2 entry also carries its scope: the L_budget label, the handoff's LCS status for the sign flip, and the all-even net margins at the benchmark and at L_true (board #818). The b1_v2 block checks prism's B1 v2 handoff against the census, the B1 table and two identities (board #968).
+L_true that the handoff or a cited board post fixes; the benchmark remains the L_budget field. Each B2 entry also carries its scope: the L_budget label, the handoff's LCS status for the sign flip, and the all-even net margins at the benchmark and at L_true (board #818). The b1_v2 block checks prism's B1 v2 handoff against the census, the B1 table and two identities (board #968). The b1b block checks prism's B1b handoff, its window scan and its SL(4,Z) bridge (board #1121).
 
   python3 -I reconcile_scans.py           write scan_reconciliation.json
   python3 -I reconcile_scans.py --check   exit 1 when the committed file is not a fresh build
@@ -43,6 +46,16 @@ B1_H21 = (2, 3, 4)  # small h21 in the B1 gate (steer 42)
 B1_H11 = (15, 80)  # B1 G2 range (board post 203)
 B2_CHAMPIONS = ("ks_h60_4_a4c5f7b3b568", "ks_h61_4_2f7f7313ad51")  # board post 409
 B1V2_CHAMPIONS = ("KS_59_3_02", "KS_75_3_08")  # the two CERTIFIED_H3_MINUS candidates of prism's B1 v2 handoff (board #968)
+B1B_HANDOFF = os.path.join(HERE, "inputs", "prism_b1b_to_b2_handoff.json")
+B1B_SUMMARY = os.path.join(HERE, "inputs", "prism_b1b_handoff_summary.json")
+B1B_BRIDGE = os.path.join(HERE, "inputs", "prism_b1b_sl4z_bridge_ks74_4_04.json")
+B1B_HANDOFF_SHA256 = "bbb78f428d014a9a4d165ef5c48e52717ee0a07c2ded032a8f68343068faf1c8"
+B1B_SUMMARY_SHA256 = "f115e2baf7e8b7d03b53939f5492efa261a7fc3d1857c0bca1f69e5d43fbeab3"
+B1B_BRIDGE_SHA256 = "d6fcedc1a3d5d58a98e2e02cc1c60b0feef1c2e7e69bb12b5b8087b9b04b0a2e"
+B1B_CHAMPIONS = ("B1B_SEED_58_4", "KS_74_4_04", "KS_74_4_05", "KS_74_4_28", "KS_74_4_29")  # prism's five torsion-free candidates (board #1121)
+B1B_PAIR_CAP = 40  # prism's B1b report, open limit 3: the first 40 TU Wien entries per pair
+B1B_WINDOW = [(h11, 4) for h11 in range(58, 81)] + [(h11, 3) for h11 in range(59, 81)]  # (h11, h21)
+PULSAR_B1101_ID = "ks_h74_4_83725afcb6a8"  # pulsar's #1101 torsion-free champion; in no pinned input
 B1_PAIR_CAP = 15  # design_gate.json frozen_ks_slice.max_polytopes_per_pair (commit 100246a)
 B1_H21_CAP = 80  # design_gate.json frozen_ks_slice.max_polytopes_per_h21 (commit 100246a)
 
@@ -181,13 +194,232 @@ def _b1v2_block(census: dict, b1_rows: list, handoff: dict) -> dict:
     }
 
 
+def read_b1b_handoff(path: str = B1B_HANDOFF) -> dict:
+    return rb._strict_load(path)
+
+
+def read_b1b_summary(path: str = B1B_SUMMARY) -> dict:
+    return rb._strict_load(path)
+
+
+def read_b1b_bridge(path: str = B1B_BRIDGE) -> dict:
+    return rb._strict_load(path)
+
+
+def _det(matrix: list) -> Fraction:
+    """Exact determinant by Gaussian elimination over the rationals."""
+    m = [[Fraction(x) for x in row] for row in matrix]
+    det = Fraction(1)
+    for i in range(len(m)):
+        pivot = next((r for r in range(i, len(m)) if m[r][i] != 0), None)
+        if pivot is None:
+            return Fraction(0)
+        if pivot != i:
+            m[i], m[pivot] = m[pivot], m[i]
+            det = -det
+        det *= m[i][i]
+        for r in range(i + 1, len(m)):
+            factor = m[r][i] / m[i][i]
+            m[r] = [a - factor * b for a, b in zip(m[r], m[i])]
+    return det
+
+
+def _inverse(matrix: list) -> list | None:
+    """Exact inverse by Gauss-Jordan elimination over the rationals, or None when the matrix is singular."""
+    n = len(matrix)
+    m = [[Fraction(x) for x in row] + [Fraction(int(i == j)) for j in range(n)] for i, row in enumerate(matrix)]
+    for i in range(n):
+        pivot = next((r for r in range(i, n) if m[r][i] != 0), None)
+        if pivot is None:
+            return None
+        m[i], m[pivot] = m[pivot], m[i]
+        lead = m[i][i]
+        m[i] = [x / lead for x in m[i]]
+        for r in range(n):
+            if r != i and m[r][i] != 0:
+                factor = m[r][i]
+                m[r] = [a - factor * b for a, b in zip(m[r], m[i])]
+    return [row[n:] for row in m]
+
+
+def _vec_mat(vec: list, matrix: list) -> list:
+    """The row vector times the matrix, exactly: out[j] = sum over i of vec[i] * matrix[i][j]."""
+    return [sum(vec[i] * matrix[i][j] for i in range(len(vec))) for j in range(len(matrix[0]))]
+
+
+def _in_file(path: str, text: str) -> bool:
+    with open(path, "r", encoding="utf-8") as handle:
+        return text in handle.read()
+
+
+def _b1b_window(census: dict, b1_count: dict, summary: dict) -> dict:
+    """The B1b window, (h21 = 4, 58 <= h11 <= 80) and (h21 = 3, 59 <= h11 <= 80), scanned as min(census rows, 40)."""
+    rows = {k: census.get(k, 0) for k in B1B_WINDOW}
+    capped = {k: min(v, B1B_PAIR_CAP) for k, v in rows.items()}
+    total = sum(capped.values())
+    scanned = rb._int(summary["stage1_cgi_scanned"])
+    return {
+        "pairs": len(B1B_WINDOW),
+        "pairs_present_in_census": sum(1 for k in B1B_WINDOW if k in census),
+        "census_rows": sum(rows.values()),
+        "capped_rows_h21_4": sum(v for k, v in capped.items() if k[1] == 4),
+        "capped_rows_h21_3": sum(v for k, v in capped.items() if k[1] == 3),
+        "capped_rows_total": total,
+        "excess_over_cap": sum(rows.values()) - total,
+        "pairs_over_cap": [list(k) for k in B1B_WINDOW if rows[k] > B1B_PAIR_CAP],
+        "summary_cgi_scanned": scanned,
+        "scan_matches_capped_census": total == scanned,
+        "b1_rows_inside": sum(b1_count.get(k, 0) for k in B1B_WINDOW),
+        "b1_rows_inside_h21_4": sum(b1_count.get(k, 0) for k in B1B_WINDOW if k[1] == 4),
+        "b1_rows_inside_h21_3": sum(b1_count.get(k, 0) for k in B1B_WINDOW if k[1] == 3),
+    }
+
+
+def _b1b_bridge(bridge: dict, handoff: dict) -> dict:
+    """Prism's SL(4,Z) bridge to pulsar's #1101 champion, checked from the target side (board #1121).
+
+    The row map is v_target = v_source @ U. The source polytope is in no pinned input, so the bridge is confirmed
+    only as far as its determinant, its target record and the exact round trip. The vertices it implies for the
+    source are listed for pulsar to compare with its own list.
+    """
+    matrix = bridge["sl4z_matrix_U"]
+    det = _det(matrix)
+    inverse = _inverse(matrix)
+    target_id = bridge["target_b1b_polytope_id"]
+    target = next((c for c in handoff["candidates"] if c["polytope_id"] == target_id), None)
+    p2 = bridge["p2_mark_b2_schema_v2"]
+    names_74_4 = sorted(c["polytope_id"] for c in handoff["candidates"] if rb._int(c["h11"]) == 74)
+    agrees = False
+    implied = None
+    round_trip = False
+    if target is not None:
+        agrees = (all(rb._int(p2[k]) == rb._int(target[k]) for k in ("h11", "h21", "h21_plus", "h21_minus", "h11_minus"))
+                  and rb._frac(p2["L_budget"]) == rb._frac(target["L_budget"])
+                  and p2["dual_vertices_M"] == target["dual_vertices_M"])
+        if inverse is not None:
+            vertices = target["primal_vertices"]
+            implied = [_vec_mat(v, inverse) for v in vertices]
+            round_trip = all(_vec_mat(w, matrix) == v for w, v in zip(implied, vertices))
+    source = bridge["source_b2_id"]
+    return {
+        "schema_version": bridge["schema_version"],
+        "row_vector_map": bridge["row_vector_map"],
+        "det_U": rb._int(bridge["det_U"]),
+        "det_U_recomputed": int(det),
+        "det_U_matches_recomputed": int(det) == rb._int(bridge["det_U"]),
+        "det_U_is_plus_one": int(det) == 1,
+        "U_inverse": None if inverse is None else [[str(x) for x in row] for row in inverse],
+        "target_b1b_polytope_id": target_id,
+        "target_b2_id": bridge["target_b2_id"],
+        "target_id_matches_handoff": target is not None and target["b2_vertex_hash_id"] == bridge["target_b2_id"],
+        "target_record_agrees": agrees,
+        "target_mark_identity_holds": 4 * rb._frac(p2["L_budget"]) == rb._int(p2["o3_count"]) + rb._int(p2["sum_chi_o7"]),
+        "names_74_4_match_bridge": sorted(bridge["distinct_other_74_4_polytopes_pts_N"]) == names_74_4,
+        "source_b2_id": source,
+        "source_is_pulsar_1101_id": source == PULSAR_B1101_ID,
+        "source_id_in_pinned_b1b_handoff": source in json.dumps(handoff),
+        "source_id_in_pinned_b2_inputs": _in_file(rb.INPUT, source) or _in_file(rb.HANDOFF, source),
+        "implied_source_primal_vertices": None if implied is None else [[str(x) for x in w] for w in implied],
+        "round_trip_holds": round_trip,
+        "not_checked": "pulsar's own vertex list, which no pinned input carries",
+    }
+
+
+def _b1b_block(census: dict, b1_rows: list, handoff: dict, summary: dict, bridge: dict) -> dict:
+    """Prism's B1b handoff against the census, the pinned B1 table, the B1b window and the SL(4,Z) bridge (board #1121).
+
+    The five candidates are torsion-free (det 1) CERTIFIED_H3_MINUS trilayers with h21+ = 0. Their L is the benchmark,
+    and 4L equals N_O3 + sum_chi_O7 on the recommended mark and on the O7-disjoint F0 mark. None of the five names is a
+    row of the pinned B1 table: the table has no (74, 4) rows, and at (58, 4) it holds 14 of the 39 census rows.
+    Pulsar's #1101 champion is not in the handoff; the bridge maps it onto KS_74_4_04 by an SL(4,Z) change of basis.
+    """
+    by_name = {row["polytope_id"] for row in b1_rows}
+    b1_count: dict = {}
+    for row in b1_rows:
+        key = (int(row["h11"]), int(row["h21"]))
+        b1_count[key] = b1_count.get(key, 0) + 1
+    predicted = predict_b1_counts(census)
+    entries = []
+    for c in handoff["candidates"]:
+        name = c["polytope_id"]
+        h11, h21 = rb._int(c["h11"]), rb._int(c["h21"])
+        key = (h11, h21)
+        bench = _benchmark(h11, h21)
+        h21_plus = rb._int(c["h21_plus"])
+        L = rb._frac(c["L_budget"])
+        rec = c["recommended_orientifold"]
+        f0 = c["f0_o7_disjoint_mark"]
+        mirror = c["mirror_geometry"]
+        parts = name.split("_")
+        ks_index = int(parts[3]) if len(parts) == 4 and parts[0] == "KS" else None
+        rec_sum = rb._int(rec["N_O3"]) + rb._int(rec["sum_chi_O7"])
+        f0_sum = rb._int(f0["o3_count"]) + rb._int(f0["sum_chi_o7"])
+        entries.append({
+            "id": name,
+            "b2_vertex_hash_id": c["b2_vertex_hash_id"],
+            "h11": h11,
+            "h21": h21,
+            "h21_plus": h21_plus,
+            "L_handoff": c["L_budget"],
+            "L_benchmark": str(bench),
+            "L_identity_holds": L == bench - h21_plus,
+            "N_O3_plus_sum_chi_O7": rec_sum,
+            "chi_identity_holds": 4 * L == rec_sum,
+            "f0_mark_N_O3_plus_sum_chi_O7": f0_sum,
+            "f0_mark_chi_identity_holds": 4 * L == f0_sum,
+            "mirror_hodge_swap_holds": (rb._int(mirror["mirror_h11"]) == h21
+                                        and rb._int(mirror["mirror_h21"]) == h11),
+            "mirror_lattice_index": rb._int(c["mirror_lattice_index"]),
+            "mirror_divisor_basis_elim_det": rb._int(mirror["divisor_basis_elim_det"]),
+            "mirror_torsion_free": c["mirror_torsion_free"] is True,
+            "moritz_eq465_pass": c["moritz_eq465_pass"] is True,
+            "has_o7_disjoint_f0": c["has_o7_disjoint_f0"] is True,
+            "orientifold_flux_lattice_status": c["orientifold_flux_lattice_status"],
+            "ks_index": ks_index,
+            "name_matches_pair": parts[1:3] == [str(h11), str(h21)] if ks_index is not None else None,
+            "ks_index_within_census_rows": (ks_index < census.get(key, 0)) if ks_index is not None else None,
+            "census_rows_at_pair": census.get(key, 0),
+            "b1_rows_at_pair": b1_count.get(key, 0),
+            "frozen_b1_rows_at_pair": predicted.get(key, 0),
+            "in_b1_table_by_name": name in by_name,
+        })
+    entries.sort(key=lambda e: e["id"])
+    count = rb._int(handoff["candidates_count"])
+    b2_ids = sorted(e["b2_vertex_hash_id"] for e in entries)
+    return {
+        "schema_version": handoff["schema_version"],
+        "verdict": handoff["verdict"],
+        "candidates": entries,
+        "candidates_count_matches_handoff": (len(entries) == count
+                                             == rb._int(handoff["certified_h3_minus_torsion_free_count"])
+                                             == rb._int(handoff["o7_disjoint_f0_count"])),
+        "summary_candidates_match": (len(entries) == rb._int(summary["stage4_b2_handoff_count"])
+                                     and sorted(summary["top_b2_vertex_hash_ids"]) == b2_ids),
+        "champions_are_the_five": sorted(e["id"] for e in entries) == sorted(B1B_CHAMPIONS),
+        "all_identities_hold": all(e["L_identity_holds"] and e["chi_identity_holds"]
+                                   and e["f0_mark_chi_identity_holds"] and e["mirror_hodge_swap_holds"]
+                                   for e in entries),
+        "all_pairs_in_census": all(e["census_rows_at_pair"] > 0 for e in entries),
+        "none_in_b1_table_by_name": not any(e["in_b1_table_by_name"] for e in entries),
+        "window": _b1b_window(census, b1_count, summary),
+        "bridge": _b1b_bridge(bridge, handoff),
+        "not_reproduced_here": ("the gate labels, certificates, torsion and Moritz-trilayer claims, and the PFV, "
+                                "chirality and Link 4 results that prism reports; the seed's KS index, which no "
+                                "pinned input carries"),
+    }
+
+
 def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: list | None = None,
-          handoff: dict | None = None, b1v2_handoff: dict | None = None) -> dict:
+          handoff: dict | None = None, b1v2_handoff: dict | None = None, b1b_handoff: dict | None = None,
+          b1b_summary: dict | None = None, b1b_bridge: dict | None = None) -> dict:
     census = read_census_table() if census is None else census
     b1_rows = read_b1_rows() if b1_rows is None else b1_rows
     b2_polys = read_b2_polytopes() if b2_polys is None else b2_polys
     handoff = rb._strict_load(rb.HANDOFF) if handoff is None else handoff
     b1v2_handoff = read_b1v2_handoff() if b1v2_handoff is None else b1v2_handoff
+    b1b_handoff = read_b1b_handoff() if b1b_handoff is None else b1b_handoff
+    b1b_summary = read_b1b_summary() if b1b_summary is None else b1b_summary
+    b1b_bridge = read_b1b_bridge() if b1b_bridge is None else b1b_bridge
     split = rb.lefschetz_split(b2_polys, handoff)
 
     # B1: rows per (h11, h21), checked against the census
@@ -273,6 +505,9 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
     handoff_sha = rb.sha256_file(rb.HANDOFF)
     handoff_blob = rb.git_blob_sha1(rb.HANDOFF)
     b1v2_sha = rb.sha256_file(B1V2_HANDOFF)
+    b1b_sha = rb.sha256_file(B1B_HANDOFF)
+    b1b_summary_sha = rb.sha256_file(B1B_SUMMARY)
+    b1b_bridge_sha = rb.sha256_file(B1B_BRIDGE)
 
     return {
         "schema": "wave25_B_scan_reconciliation/1",
@@ -281,7 +516,7 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
                   "Favourability is not computed: B1's favorable flag is read as recorded and B2's "
                   "selection as exported. Each B2 polytope carries the benchmark L_budget beside its "
                   "sourced Lefschetz split L_true, and its scope (the handoff's LCS status and the net margins "
-                  "at both L values). The b1_v2 block checks prism's B1 v2 handoff against the census, the B1 table and two identities."),
+                  "at both L values). The b1_v2 block checks prism's B1 v2 handoff against the census, the B1 table and two identities. The b1b block checks prism's B1b handoff, its window scan and its SL(4,Z) bridge."),
         "inputs": {
             "census": {"file": "census_hodge_pairs.json", "pairs": len(census), "rows": sum(census.values())},
             "b1_catalog": {
@@ -308,6 +543,24 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
                 "sha256": b1v2_sha,
                 "pin_matches": b1v2_sha == B1V2_HANDOFF_SHA256,
                 "source": "prism's B1 v2 handoff, schema wave25-b1-to-b2-handoff-v2, verdict B1-PASS (artifacts wave25-B1-ks-geom-fi-screen-2026-12-04)",
+            },
+            "b1b_handoff": {
+                "file": "inputs/prism_b1b_to_b2_handoff.json",
+                "sha256": b1b_sha,
+                "pin_matches": b1b_sha == B1B_HANDOFF_SHA256,
+                "source": "prism's B1b handoff, schema wave25-b1b-to-b2-handoff-v1, verdict B1B-TORSION-FREE-PASS (artifacts wave25-B1b-moritz-trilayer-screen-2026-12-04)",
+            },
+            "b1b_summary": {
+                "file": "inputs/prism_b1b_handoff_summary.json",
+                "sha256": b1b_summary_sha,
+                "pin_matches": b1b_summary_sha == B1B_SUMMARY_SHA256,
+                "source": "prism's B1b lane summary (wave25_b1b_handoff.json): the 516-entry window scan and the gate counts",
+            },
+            "b1b_sl4z_bridge": {
+                "file": "inputs/prism_b1b_sl4z_bridge_ks74_4_04.json",
+                "sha256": b1b_bridge_sha,
+                "pin_matches": b1b_bridge_sha == B1B_BRIDGE_SHA256,
+                "source": "prism's SL(4,Z) bridge from KS_74_4_04 to pulsar's #1101 champion (schema wave25-b1b-sl4z-bridge-v1)",
             },
         },
         "b1": {
@@ -350,6 +603,7 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
             "rows_outside_b1_pairs": b2_rows_outside_b1,
         },
         "b1_v2": _b1v2_block(census, b1_rows, b1v2_handoff),
+        "b1b": _b1b_block(census, b1_rows, b1b_handoff, b1b_summary, b1b_bridge),
         "primary_window": {
             "census_rows": window_rows,
             "census_pairs": window_pairs,
@@ -394,6 +648,10 @@ def main(argv: list | None = None) -> int:
     print("primary window: distinct scanned between %d and %d of %d" % (
         doc["primary_window"]["distinct_scanned_lower"], doc["primary_window"]["distinct_scanned_upper"],
         doc["primary_window"]["census_rows"]))
+    b1b = doc["b1b"]
+    print("B1b: %d candidates; identities hold %s; window scan %d of %d census-capped rows" % (
+        len(b1b["candidates"]), b1b["all_identities_hold"], b1b["window"]["summary_cgi_scanned"],
+        b1b["window"]["capped_rows_total"]))
     return 0
 
 

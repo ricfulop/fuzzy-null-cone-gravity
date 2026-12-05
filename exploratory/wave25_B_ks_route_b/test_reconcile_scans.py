@@ -331,3 +331,116 @@ def test_b1_v2_champions_carry_the_index_2_mirror_flag_from_the_handoff():
     assert _b1v2(doc, "KS_75_3_08")["mirror_divisor_basis_elim_det"] == 2
     others = [e for e in doc["b1_v2"]["candidates"] if e["id"] not in ("KS_59_3_02", "KS_75_3_08")]
     assert len(others) == 7 and all(e["mirror_divisor_basis_elim_det"] == 1 for e in others)
+
+
+# ---- prism's B1b handoff: five torsion-free candidates, the window scan, the SL(4,Z) bridge (board #1121) ----
+
+
+def _b1b(doc: dict, pid: str) -> dict:
+    return next(e for e in doc["b1b"]["candidates"] if e["id"] == pid)
+
+
+def test_b1b_inputs_match_their_pins():
+    assert rb.sha256_file(rc.B1B_HANDOFF) == rc.B1B_HANDOFF_SHA256
+    assert rb.sha256_file(rc.B1B_SUMMARY) == rc.B1B_SUMMARY_SHA256
+    assert rb.sha256_file(rc.B1B_BRIDGE) == rc.B1B_BRIDGE_SHA256
+    inputs = rc.build()["inputs"]
+    assert inputs["b1b_handoff"]["pin_matches"] is True
+    assert inputs["b1b_summary"]["pin_matches"] is True
+    assert inputs["b1b_sl4z_bridge"]["pin_matches"] is True
+
+
+def test_b1b_handoff_counts_verdict_and_candidates():
+    block = rc.build()["b1b"]
+    assert block["schema_version"] == "wave25-b1b-to-b2-handoff-v1"
+    assert block["verdict"] == "B1B-TORSION-FREE-PASS"
+    assert block["candidates_count_matches_handoff"] is True
+    assert block["summary_candidates_match"] is True
+    assert block["champions_are_the_five"] is True
+    assert [e["id"] for e in block["candidates"]] == sorted(rc.B1B_CHAMPIONS)
+
+
+def test_b1b_candidates_pass_the_identities_and_the_mirror_checks():
+    doc = rc.build()
+    assert doc["b1b"]["all_identities_hold"] is True
+    for e in doc["b1b"]["candidates"]:
+        assert (e["L_identity_holds"], e["chi_identity_holds"], e["f0_mark_chi_identity_holds"]) == (True, True, True)
+        assert e["mirror_hodge_swap_holds"] is True
+        assert (e["mirror_lattice_index"], e["mirror_divisor_basis_elim_det"]) == (1, 1)
+        assert e["mirror_torsion_free"] is True and e["moritz_eq465_pass"] is True and e["has_o7_disjoint_f0"] is True
+        assert e["orientifold_flux_lattice_status"] == "CERTIFIED_H3_MINUS"
+        assert (e["h21_plus"], e["L_handoff"]) == (0, e["L_benchmark"])
+    assert _b1b(doc, "KS_74_4_04")["N_O3_plus_sum_chi_O7"] == 160
+    assert _b1b(doc, "B1B_SEED_58_4")["N_O3_plus_sum_chi_O7"] == 128
+
+
+def test_b1b_candidates_reconcile_with_the_census_and_the_b1_table():
+    doc = rc.build()
+    four = ("KS_74_4_04", "KS_74_4_05", "KS_74_4_28", "KS_74_4_29")
+    for pid in four:
+        e = _b1b(doc, pid)
+        assert (e["census_rows_at_pair"], e["b1_rows_at_pair"], e["frozen_b1_rows_at_pair"]) == (30, 0, 0)
+        assert (e["name_matches_pair"], e["ks_index_within_census_rows"], e["in_b1_table_by_name"]) == (True, True, False)
+    assert [_b1b(doc, pid)["ks_index"] for pid in four] == [4, 5, 28, 29]
+    seed = _b1b(doc, "B1B_SEED_58_4")
+    assert (seed["census_rows_at_pair"], seed["b1_rows_at_pair"], seed["frozen_b1_rows_at_pair"]) == (39, 14, 14)
+    assert (seed["ks_index"], seed["name_matches_pair"], seed["in_b1_table_by_name"]) == (None, None, False)
+    assert doc["b1b"]["all_pairs_in_census"] is True and doc["b1b"]["none_in_b1_table_by_name"] is True
+
+
+def test_b1b_window_scan_is_the_capped_census_window():
+    w = rc.build()["b1b"]["window"]
+    assert (w["pairs"], w["pairs_present_in_census"]) == (45, 36)
+    assert (w["census_rows"], w["capped_rows_total"], w["excess_over_cap"]) == (615, 516, 99)
+    assert (w["capped_rows_h21_4"], w["capped_rows_h21_3"]) == (430, 86)
+    assert w["pairs_over_cap"] == [[64, 4], [68, 4], [70, 4], [76, 4]]
+    assert (w["summary_cgi_scanned"], w["scan_matches_capped_census"]) == (516, True)
+    assert (w["b1_rows_inside"], w["b1_rows_inside_h21_4"], w["b1_rows_inside_h21_3"]) == (86, 14, 72)
+
+
+def test_b1b_sl4z_bridge_is_unimodular_and_lands_on_ks_74_4_04():
+    bridge = rc.build()["b1b"]["bridge"]
+    assert (bridge["det_U"], bridge["det_U_recomputed"]) == (1, 1)
+    assert bridge["det_U_matches_recomputed"] is True and bridge["det_U_is_plus_one"] is True
+    assert bridge["target_b1b_polytope_id"] == "KS_74_4_04"
+    assert bridge["target_b2_id"] == "ks_h74_4_ab37185cc002" and bridge["target_id_matches_handoff"] is True
+    assert bridge["target_record_agrees"] is True and bridge["target_mark_identity_holds"] is True
+    assert bridge["names_74_4_match_bridge"] is True
+    assert bridge["U_inverse"] == [["1", "0", "0", "0"], ["0", "1", "0", "0"], ["1", "1", "1", "1"], ["1", "1", "1", "2"]]
+    assert bridge["round_trip_holds"] is True
+    assert bridge["implied_source_primal_vertices"][0] == ["-3", "-3", "-2", "-3"]
+    assert bridge["source_is_pulsar_1101_id"] is True
+    assert bridge["source_id_in_pinned_b1b_handoff"] is False and bridge["source_id_in_pinned_b2_inputs"] is False
+
+
+def test_mutation_a_b1b_L_breaks_the_identity():
+    handoff = copy.deepcopy(rc.read_b1b_handoff())
+    next(c for c in handoff["candidates"] if c["polytope_id"] == "KS_74_4_04")["L_budget"] = "41"
+    doc = rc.build(b1b_handoff=handoff)
+    assert (_b1b(doc, "KS_74_4_04")["L_identity_holds"], _b1b(doc, "KS_74_4_04")["chi_identity_holds"]) == (False, False)
+    assert doc["b1b"]["all_identities_hold"] is False
+
+
+def test_mutation_a_b1b_bridge_that_is_not_unimodular_is_refused():
+    bridge = copy.deepcopy(rc.read_b1b_bridge())
+    bridge["sl4z_matrix_U"][3][3] = 2  # det U becomes 3, while the file still claims 1
+    block = rc.build(b1b_bridge=bridge)["b1b"]["bridge"]
+    assert block["det_U_recomputed"] == 3
+    assert (block["det_U_matches_recomputed"], block["det_U_is_plus_one"]) == (False, False)
+    assert block["round_trip_holds"] is True  # exact over the rationals, though U^-1 is no longer integral
+
+
+def test_mutation_dropping_a_b1b_candidate_is_flagged():
+    handoff = copy.deepcopy(rc.read_b1b_handoff())
+    handoff["candidates"] = handoff["candidates"][:4]
+    block = rc.build(b1b_handoff=handoff)["b1b"]
+    assert (block["candidates_count_matches_handoff"], block["summary_candidates_match"],
+            block["champions_are_the_five"]) == (False, False, False)
+
+
+def test_mutation_a_census_count_at_74_4_moves_the_window_scan():
+    census = dict(rc.read_census_table())
+    census[(74, 4)] = 41
+    window = rc.build(census=census)["b1b"]["window"]
+    assert window["capped_rows_total"] == 526  # (74, 4) now contributes 40 rows instead of 30
+    assert window["scan_matches_capped_census"] is False
