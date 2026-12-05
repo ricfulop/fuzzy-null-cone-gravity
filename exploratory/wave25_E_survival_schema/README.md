@@ -5,7 +5,7 @@ This lane defines the integration envelope for Link 4 observational corridors as
 ## Files
 
 - `design_gate.json` freezes the scope and acceptance rules before implementation.
-- `schema.json` is the RFC-8259 JSON Schema Draft 2020-12 contract. Version 3 uses an integer `schema_version`, retains the sixth axion-decay/superradiance slot, and applies rule version 3.3.7 for exact numeric comparisons, typed single-term records, conservative replay through the pinned axiverse evaluator, rational QCD threshold decisions, and method-bound exact rational direct-route BHSR exclusions with named witnesses and strict applicability/scope guards.
+- `schema.json` is the RFC-8259 JSON Schema Draft 2020-12 contract. Version 3 uses an integer `schema_version`, retains the sixth axion-decay/superradiance slot, and applies rule version 3.3.8 for exact numeric comparisons, typed single-term records, conservative replay through the pinned axiverse evaluator, rational QCD threshold decisions, and method-bound exact rational direct-route BHSR exclusions with named witnesses and strict applicability/scope guards.
 - `template.json` is deliberately unresolved; its zero hash and placeholder identifiers must be replaced before use.
 - `validate.py` checks syntax, evidence references, labeled comparisons, interval outcomes, the short-range exclusion box, and aggregate decision consistency.
 - `test_schema.py` contains synthetic fixtures and mutation tests. Synthetic thresholds are test-only and are not observational limits.

@@ -1,15 +1,17 @@
-# E-Schema v3.3.7 handoff audit
+# E-Schema v3.3.8 handoff audit
 
 Date: 2026-12-04  
-Scope: strict helper-level applicability and scope guards for exact-rational direct BHSR exclusions. No Link 3 candidate was scored and no compute job was launched.
+Scope: exact witness metadata binding and validation on both decisive and unresolved direct-BHSR rows. No Link 3 candidate was scored and no compute job was launched.
 
-## v3.3.7 change
+## v3.3.8 change
 
-- The exact direct-BHSR replay helper now requires the literal boolean `applicable: true` and `scope_verified is True` before evaluating witnesses.
-- The explicit `applicable: false` case still returns `NOT_APPLICABLE`; missing or malformed applicability and every unverified scope value return `OPEN`.
-- This aligns direct helper calls with the full-document fail-closed contract. No tests were run for v3.3.7.
+- An `exact_excluding_bhs` field is now invalid unless paired with `exact_rational_direct_bhsr_v1`; the candidate parameter record and typed evidence cannot assert exact witnesses on the legacy owner-replay path.
+- For every tagged direct-BHSR record, including `OPEN`, validation recomputes the complete pinned conservative witness list and reports a validation error on a missing, extra, duplicate, or reordered entry. A correctly replayed empty list remains valid for an open interval.
+- The v3.3.7 helper scope guard remains in force. No tests were run for v3.3.8.
 
-## Prior v3.3.6 change
+## Prior v3.3.7 and v3.3.6 changes
+
+Version 3.3.7 made the exact replay helper require literal `applicable: true` and `scope_verified is True`, preserving `applicable: false` as `NOT_APPLICABLE` and mapping malformed applicability or unverified scope to `OPEN`. Version 3.3.6 introduced the deterministic named witness list in candidate parameters and typed evidence.
 
 - Exact direct-BHSR replay now evaluates every conservative catalog entry independently and produces a deterministic named witness list.
 - Decisive candidate data and typed evidence must carry the same complete, duplicate-free `exact_excluding_bhs` list under `exact_rational_direct_bhsr_v1`; omission, duplication, a role mismatch, or an unsupported name leaves the result open. The list is covered by the candidate parameter digest.

@@ -808,12 +808,30 @@ def _axiverse_assessment_errors(
         if not isinstance(data, dict) or type(data.get("applicable")) is not bool:
             errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: applicability must be a strict boolean")
             continue
+        evaluation_method = data.get("evaluation_method")
+        evidence_id = data.get("evidence_id")
+        evidence = source_by_id.get(evidence_id) if isinstance(evidence_id, str) else None
+        typed = evidence.get("candidate_axiverse_screen") if isinstance(evidence, dict) else None
+        if "exact_excluding_bhs" in data and evaluation_method != EXACT_RATIONAL_DIRECT_BHSR_METHOD:
+            errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: exact witness list requires the exact rational method")
+        if isinstance(typed, dict):
+            if "exact_excluding_bhs" in typed and evaluation_method != EXACT_RATIONAL_DIRECT_BHSR_METHOD:
+                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: typed exact witness list requires the exact rational method")
+            if "evaluation_method" in typed and typed.get("evaluation_method") != evaluation_method:
+                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: typed evidence method does not match candidate parameters")
+            if (
+                evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD
+                and "exact_excluding_bhs" in typed
+                and typed.get("exact_excluding_bhs") != data.get("exact_excluding_bhs")
+            ):
+                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: typed exact witness list does not match candidate parameters")
         status = data.get("status")
         if data["applicable"] is False:
+            if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD:
+                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: exact method cannot be used for a non-applicable subcorridor")
             if status != "NOT_APPLICABLE" or not isinstance(data.get("scope_reason"), str) or not data["scope_reason"].strip():
                 errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: non-applicable scope requires NOT_APPLICABLE and a reason")
             continue
-        evaluation_method = data.get("evaluation_method")
         if evaluation_method is not None and (
             not isinstance(evaluation_method, str)
             or evaluation_method != EXACT_RATIONAL_DIRECT_BHSR_METHOD
@@ -825,6 +843,25 @@ def _axiverse_assessment_errors(
         ):
             errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: exact rational method is limited to direct BHSR")
             continue
+        if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD:
+            submitted_witnesses = data.get("exact_excluding_bhs")
+            if (
+                not isinstance(submitted_witnesses, list)
+                or any(not isinstance(name, str) for name in submitted_witnesses)
+                or len(set(submitted_witnesses)) != len(submitted_witnesses)
+            ):
+                errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: exact witness list must be a duplicate-free string list")
+            else:
+                _, gate = _load_pinned_axiverse_owner()
+                catalog = gate["primary_sources"]["bhsr_stellar_catalog"]
+                candidate_bhs = [
+                    name
+                    for name, binary in catalog.items()
+                    if isinstance(binary, dict) and binary.get("role") == "conservative_day0_screen"
+                ]
+                expected_witnesses = _direct_bhsr_exclusion_witnesses(data, candidate_bhs, gate)
+                if submitted_witnesses != expected_witnesses:
+                    errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: exact witness list does not match the pinned catalog replay")
         if not isinstance(status, str) or status not in {"EXCLUDED", "SURVIVES_DAY0", "OPEN", "FLAGGED_FOR_FOLLOWUP"}:
             errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: invalid owner subcorridor status")
             continue
