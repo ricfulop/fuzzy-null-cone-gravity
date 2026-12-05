@@ -1,0 +1,48 @@
+{
+  "evidence": {
+    "G0": {
+      "cov_sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+      "cov_shape": [
+        13,
+        13
+      ],
+      "mean_rows": 13,
+      "mean_sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+      "problems": []
+    },
+    "G1": {
+      "planck_r_drag_mpc": 147.09,
+      "rd_eq2_mpc": 147.2091468798678,
+      "relative_difference": 0.0008100270573648706,
+      "tolerance_fraction": 0.01
+    }
+  },
+  "frozen_derived": {
+    "G2c_delta_chi2_window": [
+      4.6264239967849425,
+      5.048501630480656
+    ],
+    "delta_chi2_threshold": 5.991
+  },
+  "grades": {
+    "G0": "PASS",
+    "G1": "PASS",
+    "G2a": "PENDING",
+    "G2b": "PENDING",
+    "G2c": "PENDING",
+    "G3": "PENDING",
+    "G4": "PENDING"
+  },
+  "grid_run": false,
+  "lane": "E-BAO",
+  "pending": {
+    "G2a": "LCDM BAO-only calibration fit not yet run",
+    "G2b": "LCDM BBN-calibrated calibration fit not yet run",
+    "G2c": "w0waCDM BAO-only calibration fit not yet run",
+    "G3": "region not computed, so the r_d bracket is not evaluated",
+    "G4": "(w0, wa) grid not computed, so closure is not checked"
+  },
+  "schema": "wave25-E-bao-cpl/gate-status/v1",
+  "stage": "pre_grid_freeze",
+  "verdict": "OPEN_GATE_PENDING"
+}

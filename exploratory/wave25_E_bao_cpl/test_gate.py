@@ -1,0 +1,264 @@
+"""Pytest contract for the frozen E-BAO gate (wave 25, lane E-BAO).
+
+Checks the data pins, the frozen numbers, the pre-grid grades, the verdict map
+(reachability and single-grade flips), strict JSON, the records and the
+deliverable hygiene contract. No test is skipped.
+"""
+
+import math
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+import pytest  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+
+import verdict as gate  # noqa: E402
+
+BANNED = chr(111) + chr(114) + chr(120)
+
+FROZEN = {
+    "bbn_mean": 0.02218,
+    "bbn_sd": 0.00055,
+    "n_eff": 3.044,
+    "sigma_m_nu_ev": 0.06,
+    "omega_gamma_h2": 2.4728e-5,
+    "rd_norm_mpc": 147.05,
+    "delta_chi2": 5.991,
+    "planck_rd_mpc": 147.09,
+    "planck_rd_sd_mpc": 0.26,
+    "planck_tol": 0.01,
+    "c_over_100": 2997.92458,
+    "brackets": [0.99, 1.0, 1.01],
+    "sigma_window": [1.65, 1.75],
+    "g2a_omega_m": [0.2975, 0.0086],
+    "g2a_h_rd": [101.54, 0.73],
+    "g2b_omega_m": [0.2977, 0.0086],
+    "g2b_h0": [68.51, 0.58],
+}
+
+DECISION_COLUMNS = ["id", "key", "decision", "source_or_reason", "status"]
+TOP_LEVEL_FILES = {
+    "design_gate.json",
+    "verdict.py",
+    "test_gate.py",
+    "decisions.tsv",
+    "report.md",
+    "gate_status.json",
+}
+DATA_FILES = {"desi_gaussian_bao_ALL_GCcomb_mean.txt", "desi_gaussian_bao_ALL_GCcomb_cov.txt"}
+
+PRE_PASS = {name: "PASS" for name in gate.PRE_GRID_GATES}
+BASE = dict(PRE_PASS, G3="PENDING", G4="PENDING")
+OPEN_BASE = dict(PRE_PASS, G3="PASS", G4="PASS")
+
+SINGLE_FLIP_EXPECTED = {
+    ("G0", "FAIL"): "STOP_DATA_PIN",
+    ("G0", "PENDING"): "OPEN_GATE_PENDING",
+    ("G1", "FAIL"): "STOP_CALIBRATION",
+    ("G1", "PENDING"): "OPEN_GATE_PENDING",
+    ("G2a", "FAIL"): "STOP_CALIBRATION",
+    ("G2a", "PENDING"): "OPEN_GATE_PENDING",
+    ("G2b", "FAIL"): "STOP_CALIBRATION",
+    ("G2b", "PENDING"): "OPEN_GATE_PENDING",
+    ("G2c", "FAIL"): "STOP_CALIBRATION",
+    ("G2c", "PENDING"): "OPEN_GATE_PENDING",
+    ("G3", "FAIL"): "GRID_UNRESOLVED",
+    ("G3", "PENDING"): "GRID_PERMITTED",
+    ("G4", "FAIL"): "GRID_UNRESOLVED",
+    ("G4", "PENDING"): "GRID_PERMITTED",
+}
+
+
+def _design():
+    return gate.load_json_strict(gate.DESIGN_PATH)
+
+
+def _region(inside, touches=False):
+    return {
+        "lcdm_inside_by_bracket": dict(zip(gate.BRACKET_KEYS, inside)),
+        "touches_prior_box": touches,
+    }
+
+
+def test_frozen_numbers_match_design_file():
+    d = _design()
+    assert d["prior_bbn"]["omega_b_mean"] == FROZEN["bbn_mean"]
+    assert d["prior_bbn"]["omega_b_sd"] == FROZEN["bbn_sd"]
+    assert d["neutrino_radiation"]["n_eff"] == FROZEN["n_eff"]
+    assert d["neutrino_radiation"]["sigma_m_nu_ev"] == FROZEN["sigma_m_nu_ev"]
+    assert d["neutrino_radiation"]["omega_gamma_h2"] == FROZEN["omega_gamma_h2"]
+    fit = d["rd_fit"]
+    assert fit["norm_mpc"] == FROZEN["rd_norm_mpc"]
+    assert (fit["pivot_omega_b"], fit["exponent_omega_b"]) == (0.02236, -0.13)
+    assert (fit["pivot_omega_bc"], fit["exponent_omega_bc"]) == (0.1432, -0.23)
+    assert (fit["pivot_n_eff"], fit["exponent_n_eff"]) == (3.04, -0.1)
+    anchor = d["planck_anchor"]
+    assert anchor["r_drag_mpc"] == FROZEN["planck_rd_mpc"]
+    assert anchor["r_drag_sd_mpc"] == FROZEN["planck_rd_sd_mpc"]
+    assert anchor["tolerance_fraction"] == FROZEN["planck_tol"]
+    assert d["region_rule"]["delta_chi2_threshold"] == FROZEN["delta_chi2"]
+    assert d["observables"]["c_over_100_mpc"] == FROZEN["c_over_100"]
+    assert d["r_d_bracket"]["factors"] == FROZEN["brackets"]
+    assert d["model"]["prior_box"] == {"w0": [-3.0, 1.0], "wa": [-3.0, 2.0]}
+    assert d["grid"]["coarse_step"] == 0.05
+    targets = d["calibration_targets"]
+    assert targets["G2a"]["targets"] == {"Omega_m": FROZEN["g2a_omega_m"], "h_r_d_mpc": FROZEN["g2a_h_rd"]}
+    assert targets["G2b"]["targets"] == {"Omega_m": FROZEN["g2b_omega_m"], "H0": FROZEN["g2b_h0"]}
+    assert targets["G2c"]["sigma_window"] == FROZEN["sigma_window"]
+
+
+def test_gate_and_class_names_match_code():
+    d = _design()
+    assert set(d["gates"]) == set(gate.ALL_GATES)
+    assert set(d["verdict_classes"]) == set(gate.VERDICT_CLASSES)
+
+
+def test_status_at_freeze_matches_computed_grades():
+    d = _design()
+    grades, _ = gate.compute_grades(d)
+    for name in gate.ALL_GATES:
+        assert d["gates"][name]["status_at_freeze"] == grades[name], name
+
+
+def test_g0_data_pins_and_layout_pass():
+    grade, evidence = gate.grade_g0(_design())
+    assert grade == "PASS", evidence["problems"]
+    assert evidence["mean_rows"] == 13
+    assert evidence["cov_shape"] == [13, 13]
+
+
+def test_data_folder_holds_only_the_two_pinned_files():
+    names = {p.name for p in (HERE / "data").iterdir()}
+    assert names == DATA_FILES
+
+
+def test_g1_planck_anchor_passes_within_tolerance():
+    grade, evidence = gate.grade_g1(_design())
+    assert grade == "PASS"
+    assert 147.0 < evidence["rd_eq2_mpc"] < 147.5
+    assert evidence["relative_difference"] <= FROZEN["planck_tol"]
+
+
+def test_eq2_reproduces_its_fiducial_normalisation():
+    fit = _design()["rd_fit"]
+    assert abs(gate.rd_fit_mpc(0.02236, 0.1432, 3.04, fit) - 147.05) < 1e-9
+
+
+def test_threshold_is_wilks_95_percent_two_dof():
+    assert round(-2.0 * math.log(0.05), 3) == FROZEN["delta_chi2"]
+    assert _design()["region_rule"]["dof"] == 2
+
+
+def test_sigma_window_matches_scipy_chi2_two_dof():
+    from scipy.stats import chi2
+
+    for n_sigma in FROZEN["sigma_window"]:
+        coverage = math.erf(n_sigma / math.sqrt(2.0))
+        assert abs(gate.delta_chi2_from_sigma(n_sigma) - chi2.ppf(coverage, 2)) < 1e-9
+
+
+def test_g2c_window_is_the_paper_preference_band():
+    lo, hi = gate.g2c_window(_design())
+    assert 4.6 < lo < 4.7
+    assert 5.0 < hi < 5.1
+
+
+def test_every_verdict_class_is_reachable():
+    reached = {
+        gate.verdict(dict(BASE, G0="FAIL")),
+        gate.verdict(dict(BASE, G2b="FAIL")),
+        gate.verdict(dict(BASE, G2a="PENDING")),
+        gate.verdict(BASE),
+        gate.verdict(dict(OPEN_BASE, G4="FAIL"), _region((True, True, True))),
+        gate.verdict(OPEN_BASE, _region((True, True, False))),
+        gate.verdict(OPEN_BASE, _region((True, True, True), touches=True)),
+        gate.verdict(OPEN_BASE, _region((True, True, True))),
+        gate.verdict(OPEN_BASE, _region((False, False, False))),
+    }
+    assert reached == set(gate.VERDICT_CLASSES)
+
+
+def test_single_grade_flips_follow_the_designed_map():
+    assert gate.verdict(BASE) == "GRID_PERMITTED"
+    for (name, grade), expected in SINGLE_FLIP_EXPECTED.items():
+        assert gate.verdict(dict(BASE, **{name: grade})) == expected, (name, grade)
+
+
+def test_region_flags_drive_the_post_grid_verdict():
+    assert gate.verdict(OPEN_BASE, _region((True, True, True))) == "LCDM_INSIDE_95"
+    assert gate.verdict(OPEN_BASE, _region((False, False, False))) == "LCDM_OUTSIDE_95"
+    assert gate.verdict(OPEN_BASE, _region((True, True, True), touches=True)) == "REGION_TOUCHES_PRIOR_BOX"
+    assert gate.verdict(OPEN_BASE, _region((True, True, False))) == "RD_SENSITIVE"
+    assert gate.verdict(dict(OPEN_BASE, G3="PENDING"), _region((True, True, True))) == "OPEN_GATE_PENDING"
+    assert gate.verdict(dict(OPEN_BASE, G4="PENDING"), _region((True, True, True))) == "OPEN_GATE_PENDING"
+    assert gate.verdict(dict(OPEN_BASE, G3="FAIL"), _region((True, True, True))) == "GRID_UNRESOLVED"
+
+
+def test_verdict_fails_closed_on_bad_input():
+    with pytest.raises(ValueError):
+        gate.verdict({"G0": "PASS"})
+    with pytest.raises(ValueError):
+        gate.verdict(dict(BASE, G0="MAYBE"))
+    with pytest.raises(ValueError):
+        gate.verdict(OPEN_BASE, {"lcdm_inside_by_bracket": {"1.00": True}, "touches_prior_box": False})
+
+
+def test_status_file_is_strict_json_and_reproducible():
+    stored = gate.load_json_strict(gate.STATUS_PATH)
+    assert stored == gate.compute_status()
+    assert stored["verdict"] == "OPEN_GATE_PENDING"
+    assert stored["grid_run"] is False
+    assert stored["grades"]["G0"] == "PASS"
+    assert stored["grades"]["G1"] == "PASS"
+
+
+def test_dump_refuses_non_finite_numbers(tmp_path):
+    target = tmp_path / "bad.json"
+    with pytest.raises(ValueError):
+        gate.dump_json_strict({"x": float("nan")}, target)
+    assert not target.exists()
+
+
+def test_decisions_tsv_is_well_formed_without_duplicates():
+    with open(HERE / "decisions.tsv", "r", encoding="utf-8") as handle:
+        lines = [line.rstrip("\n") for line in handle if line.strip()]
+    assert lines[0].split("\t") == DECISION_COLUMNS
+    rows = [line.split("\t") for line in lines[1:]]
+    assert rows and all(len(row) == len(DECISION_COLUMNS) for row in rows)
+    assert len({row[0] for row in rows}) == len(rows)
+    assert len({row[1] for row in rows}) == len(rows)
+    assert len({tuple(row) for row in rows}) == len(rows)
+    assert all(row[4] == "FROZEN" for row in rows)
+
+
+def test_report_carries_the_verdict_and_honest_open_limits():
+    with open(HERE / "report.md", "r", encoding="utf-8") as handle:
+        text = handle.read()
+    assert "OPEN_GATE_PENDING" in text
+    assert "## Honest Open Limits" in text
+
+
+def test_folder_holds_only_the_expected_files():
+    files = {p.name for p in HERE.iterdir() if p.is_file()}
+    dirs = {p.name for p in HERE.iterdir() if p.is_dir()}
+    assert files == TOP_LEVEL_FILES
+    assert dirs == {"data"}
+
+
+def test_banned_token_absent_from_every_path_and_file():
+    for path in HERE.rglob("*"):
+        rel = path.relative_to(REPO_ROOT).as_posix().lower()
+        assert BANNED not in rel, rel
+        if path.is_file():
+            with open(path, "rb") as handle:
+                assert BANNED.encode("ascii") not in handle.read().lower(), path.name
+
+
+def test_no_bytecode_or_cache_directories_are_left_behind():
+    assert not list(HERE.rglob("__pycache__"))
+    assert not list(HERE.rglob("*.pyc"))

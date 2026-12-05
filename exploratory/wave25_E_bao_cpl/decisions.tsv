@@ -1,0 +1,18 @@
+id	key	decision	source_or_reason	status
+D01	region_statistic	Profile chi2 over (Omega_m, h, omega_b) with the BBN Gaussian term; delta chi2 measured from the minimum over the prior box	Wilks, 2 dof, 95 percent; design_gate.json region_rule	FROZEN
+D02	threshold	delta chi2 <= 5.991	round(-2 ln 0.05, 3)	FROZEN
+D03	bbn_prior	omega_b ~ N(0.02218, 0.00055)	arXiv:2503.14738 eq. (14)	FROZEN
+D04	rd_fit	r_d = 147.05 Mpc times the eq. (2) power laws	arXiv:2503.14738 eq. (2); the paper uses it for the DESI+BBN result	FROZEN
+D05	n_eff	N_eff = 3.044 fixed	DESI BBN prior is quoted at fixed N_eff; free N_eff is outside this gate	FROZEN
+D06	sigma_m_nu	Sigma = 0.06 eV as primary; NuFIT floors 0.058784 and 0.098922 eV as sensitivities only	DESI default when Sigma is not varied; the floors shift omega_nu by 1.3e-5 and 4.2e-4	FROZEN
+D07	prior_box	w0 in [-3, 1], wa in [-3, 2], w0 + wa < 0	arXiv:2503.14738 Sec. VII	FROZEN
+D08	nuisance_box	Omega_m in [0.05, 0.95], h in [0.4, 1.0]; omega_b unbounded with the D03 prior	This gate; flatness at the edges is checked in G2	FROZEN
+D09	data	13-point DR2 BAO Gaussian, mean and covariance pinned by sha256, including BGS DV/rs and Lya at z = 2.33	CobayaSampler bao_data at b7b8a36e; same hashes as the 17F and 19F manifests	FROZEN
+D10	observables	DM/rs = c I_c/(h r_d), DH/rs = c/(h r_d E), DV/rs = c/(h r_d) (z I_c^2/E)^(1/3), with c/100 = 2997.92458 Mpc	Standard BAO definitions with h explicit	FROZEN
+D11	calibration_targets	G2a: LCDM BAO-only (Omega_m, h r_d); G2b: LCDM with BBN (Omega_m, H0); G2c: w0waCDM BAO-only delta chi2 in the 1.7-sigma band	arXiv:2503.14738 eq. (17), Table V, Sec. VII A	FROZEN
+D12	r_d_bracket	Region recomputed at r_d x 0.99, 1.00, 1.01	A constant r_d bias rescales all BAO predictions and h cannot absorb it	FROZEN
+D13	touch_rule	Region touches the prior when within 0.02 of w0 = -3, w0 = 1, wa = -3, wa = 2 or w0 + wa = 0	This gate; the paper notes BAO-only posteriors are cut off by the prior	FROZEN
+D14	grid	Coarse map at step 0.05 over the box with w0 + wa < 0; boundary by 72-ray bisection to 0.005	This gate; closure is G4	FROZEN
+D15	planck_anchor	G1: eq. (2) at the Planck base within 1 percent of 147.09 Mpc	arXiv:1807.06209, base LCDM TT,TE,EE+lowE+lensing	FROZEN
+D16	h0_text	H0 = 68.51 (eq. 19, Table V) and 68.50 (Sec. VI text); G2b uses 68.51 with a 0.5-sigma tolerance that covers both	arXiv:2503.14738 internal inconsistency	FROZEN
+D17	sigma_scope	No Sigma bound is produced or changed; the w0wa row of the Sigma table is not altered	Lane scope	FROZEN

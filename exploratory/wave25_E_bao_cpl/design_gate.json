@@ -1,0 +1,214 @@
+{
+  "schema": "wave25-E-bao-cpl/design-gate/v1",
+  "lane": "E-BAO",
+  "stage": "frozen_pre_grid",
+  "question": "Which (w0, wa) of flat CPL dark energy are allowed by DESI DR2 BAO alone with a BBN prior on omega_b, at delta chi2 <= 5.991 (2 dof)? Is flat LCDM, (w0, wa) = (-1, 0), inside that region?",
+  "out_of_scope": [
+    "supernovae",
+    "CMB anisotropies and the Planck likelihood",
+    "any Sigma-m_nu bound",
+    "DESI DR3",
+    "GPU or remote compute",
+    "git push, pull requests, paper edits"
+  ],
+  "data": {
+    "dr2_bao_mean": {
+      "path": "data/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+      "source_url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/b7b8a36e/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "rows": [
+        [0.295, "DV_over_rs"],
+        [0.51, "DM_over_rs"],
+        [0.51, "DH_over_rs"],
+        [0.706, "DM_over_rs"],
+        [0.706, "DH_over_rs"],
+        [0.934, "DM_over_rs"],
+        [0.934, "DH_over_rs"],
+        [1.321, "DM_over_rs"],
+        [1.321, "DH_over_rs"],
+        [1.484, "DM_over_rs"],
+        [1.484, "DH_over_rs"],
+        [2.33, "DH_over_rs"],
+        [2.33, "DM_over_rs"]
+      ]
+    },
+    "dr2_bao_cov": {
+      "path": "data/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+      "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+      "shape": [13, 13],
+      "source_url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/b7b8a36e/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt"
+    },
+    "cross_check": "Both sha256 values are the ones recorded in the wave17 (17F) and wave19 (19F) data manifests."
+  },
+  "prior_bbn": {
+    "quantity": "omega_b = Omega_b h^2",
+    "omega_b_mean": 0.02218,
+    "omega_b_sd": 0.00055,
+    "source": "arXiv:2503.14738 eq. (14), BBN prior with N_eff fixed",
+    "use": "Gaussian term added to chi2; omega_b is a profiled nuisance"
+  },
+  "neutrino_radiation": {
+    "n_eff": 3.044,
+    "sigma_m_nu_ev": 0.06,
+    "omega_gamma_h2": 2.4728e-5,
+    "neutrino_energy_factor": 0.2271,
+    "omega_nu_per_ev": 93.14,
+    "omega_nu_formula": "omega_nu = sigma_m_nu_ev / 93.14",
+    "sensitivity_only_sigma_ev": [0.058784, 0.098922],
+    "source": "arXiv:2503.14738 Sec. V: sum of neutrino masses fixed to 0.06 eV for one massive eigenstate when not varied. NuFIT floors (normal 0.058784 eV, inverted 0.098922 eV) from the lattice board posts; arithmetic checked in board post 210."
+  },
+  "rd_fit": {
+    "source": "arXiv:2503.14738 eq. (2)",
+    "formula": "r_d = norm * (omega_b / pivot_omega_b)^exponent_omega_b * (omega_bc / pivot_omega_bc)^exponent_omega_bc * (N_eff / pivot_n_eff)^exponent_n_eff, with omega_bc = omega_b + omega_cdm = omega_m - omega_nu",
+    "norm_mpc": 147.05,
+    "pivot_omega_b": 0.02236,
+    "exponent_omega_b": -0.13,
+    "pivot_omega_bc": 0.1432,
+    "exponent_omega_bc": -0.23,
+    "pivot_n_eff": 3.04,
+    "exponent_n_eff": -0.1
+  },
+  "planck_anchor": {
+    "source": "arXiv:1807.06209 (Planck 2018 VI), base LCDM, TT,TE,EE+lowE+lensing: r_drag",
+    "r_drag_mpc": 147.09,
+    "r_drag_sd_mpc": 0.26,
+    "omega_b": 0.02237,
+    "omega_cdm": 0.1200,
+    "n_eff": 3.046,
+    "tolerance_fraction": 0.01
+  },
+  "model": {
+    "family": "flat CPL, w(a) = w0 + wa (1 - a)",
+    "E_of_a_squared": "omega_m a^-3 + omega_r a^-4 + omega_de a^(-3 (1 + w0 + wa)) exp(-3 wa (1 - a))",
+    "omega_de": "1 - Omega_m - Omega_r",
+    "omega_r": "omega_gamma_h2 (1 + 0.2271 N_eff) / h^2",
+    "omega_m_total": "omega_m = omega_b + omega_cdm + omega_nu and Omega_m = omega_m / h^2; neutrinos counted as matter, as in the DESI convention",
+    "prior_box": {"w0": [-3.0, 1.0], "wa": [-3.0, 2.0]},
+    "constraint": "w0 + wa < 0 (early matter domination); BAO-only posteriors are cut off by the box, per the paper",
+    "source": "arXiv:2503.14738 Sec. VII (priors and constraint)"
+  },
+  "nuisance": {
+    "omega_m_box": [0.05, 0.95],
+    "h_box": [0.4, 1.0],
+    "omega_b": "Gaussian prior of prior_bbn, unbounded",
+    "bbn_variant": "BAO plus BBN: profile over (Omega_m, h, omega_b), with r_d from rd_fit",
+    "bao_only_variant": "no BBN term; h * r_d is sampled directly; used only for G2a and G2c"
+  },
+  "observables": {
+    "c_over_100_mpc": 2997.92458,
+    "i_c": "integral from 0 to z of dz' / E(z')",
+    "dm_over_rs": "c_over_100_mpc * I_c(z) / (h * r_d)",
+    "dh_over_rs": "c_over_100_mpc / (h * r_d * E(z))",
+    "dv_over_rs": "c_over_100_mpc / (h * r_d) * (z * I_c(z)^2 / E(z))^(1/3)",
+    "h_rd_bbn": "h * r_d = h * rd_fit(omega_b, omega_m - omega_nu, N_eff) * bracket"
+  },
+  "region_rule": {
+    "statistic": "profile chi2 over (Omega_m, h, omega_b), including the BBN term, on the 13 DR2 BAO points",
+    "reference": "minimum of the same profile over the (w0, wa) box with w0 + wa < 0",
+    "delta_chi2_threshold": 5.991,
+    "dof": 2,
+    "coverage": 0.95,
+    "lcdm_point": [-1.0, 0.0],
+    "lcdm_member_rule": "(-1, 0) is inside iff its delta chi2 <= 5.991",
+    "touch_tolerance": 0.02,
+    "touch_edges": ["w0 = -3", "w0 = 1", "wa = -3", "wa = 2", "w0 + wa = 0"],
+    "rounding_check": "5.991 equals round(-2 ln 0.05, 3)"
+  },
+  "calibration_targets": {
+    "G2a": {
+      "model": "flat LCDM, BAO-only, with (Omega_m, h * r_d) free",
+      "targets": {"Omega_m": [0.2975, 0.0086], "h_r_d_mpc": [101.54, 0.73]},
+      "correlation": -0.92,
+      "tolerance_sigma": 0.5,
+      "sigma_ratio_window": [0.85, 1.15],
+      "source": "arXiv:2503.14738 eq. (17)"
+    },
+    "G2b": {
+      "model": "flat LCDM with the BBN prior",
+      "targets": {"Omega_m": [0.2977, 0.0086], "H0": [68.51, 0.58]},
+      "tolerance_sigma": 0.5,
+      "source": "arXiv:2503.14738 Table V (DESI+BBN row) and eq. (19)"
+    },
+    "G2c": {
+      "model": "flat w0waCDM, BAO-only, same prior box",
+      "sigma_preference": 1.7,
+      "sigma_window": [1.65, 1.75],
+      "window_rule": "delta chi2 = -2 ln(1 - erf(N / sqrt(2))), chi2 with 2 dof (paper eq. 22)",
+      "source": "arXiv:2503.14738 Sec. VII A: BAO-only preference of 1.7 sigma over LCDM, prior-dependent"
+    }
+  },
+  "informational_targets": {
+    "gated": false,
+    "w0waCDM_BAO_only_w0": {"median": -0.48, "plus": 0.35, "minus": 0.17},
+    "w0waCDM_BAO_only_wa_68pct_upper": -1.34,
+    "H0_text_value_sec_VI": 68.50,
+    "note": "Posterior values from the paper. The BAO-only w0wa posterior is prior-dependent. Reported for comparison only."
+  },
+  "r_d_bracket": {
+    "factors": [0.99, 1.0, 1.01],
+    "purpose": "A constant fractional bias eps in r_d rescales every BAO prediction by 1/(1+eps). h cannot absorb it."
+  },
+  "grid": {
+    "coarse_step": 0.05,
+    "w0_nodes": [-3.0, 1.0],
+    "wa_nodes": [-3.0, 2.0],
+    "keep": "w0 + wa < 0",
+    "boundary": "ray bisection from the continuous MLE, 72 rays, bracket tolerance 0.005 in (w0, wa)",
+    "mle_starts": 4,
+    "mle_agreement": 0.01
+  },
+  "gates": {
+    "G0": {
+      "name": "data pins",
+      "pass": "both sha256 values match; 13 rows in the frozen layout; all values finite; covariance 13x13, symmetric, Cholesky succeeds",
+      "status_at_freeze": "PASS"
+    },
+    "G1": {
+      "name": "Planck sound-horizon anchor",
+      "pass": "|rd_fit(Planck base) - 147.09| / 147.09 <= 0.01",
+      "status_at_freeze": "PASS"
+    },
+    "G2a": {
+      "name": "LCDM BAO-only calibration",
+      "pass": "MAP within 0.5 sigma of both Omega_m and h * r_d targets; Hessian sigma ratios inside sigma_ratio_window",
+      "status_at_freeze": "PENDING"
+    },
+    "G2b": {
+      "name": "LCDM BBN calibration",
+      "pass": "MAP within 0.5 sigma of both Omega_m and H0 targets",
+      "status_at_freeze": "PENDING"
+    },
+    "G2c": {
+      "name": "w0waCDM BAO-only calibration",
+      "pass": "delta chi2_MAP versus LCDM inside the derived sigma_window band",
+      "status_at_freeze": "PENDING"
+    },
+    "G3": {
+      "name": "r_d normalisation bracket",
+      "pass": "region computed at each r_d factor. A FAIL means a bracket was not evaluated. Membership changes are verdict RD_SENSITIVE, not a gate failure.",
+      "status_at_freeze": "PENDING"
+    },
+    "G4": {
+      "name": "grid and boundary closure",
+      "pass": "MLE agreement across starts and all 72 boundary rays resolved to tolerance",
+      "status_at_freeze": "PENDING"
+    }
+  },
+  "verdict_classes": {
+    "STOP_DATA_PIN": "G0 fails. No physics output.",
+    "STOP_CALIBRATION": "G1 or a G2 calibration fails. No region claim.",
+    "OPEN_GATE_PENDING": "A pre-grid gate is not yet evaluated, or a post-grid gate is pending when a region exists.",
+    "GRID_UNRESOLVED": "G3 or G4 fails. No region claim.",
+    "GRID_PERMITTED": "Pre-grid gates pass and no region has been computed yet.",
+    "RD_SENSITIVE": "LCDM membership differs across the r_d bracket.",
+    "REGION_TOUCHES_PRIOR_BOX": "The region reaches a box edge or the w0 + wa = 0 line. Reported as truncated and prior-dependent.",
+    "LCDM_INSIDE_95": "Region closed inside the box, with LCDM inside.",
+    "LCDM_OUTSIDE_95": "Region closed inside the box, with LCDM outside."
+  },
+  "sigma_table_link": {
+    "row": "w0wa row of the Sigma table",
+    "sigma_bound_produced": false,
+    "note": "This gate produces a (w0, wa) corridor only. It does not produce or change any Sigma-m_nu value."
+  },
+  "freeze_note": "Frozen before any (w0, wa) grid or calibration fit. Any change to these values after a grid run needs a new design file and a new record."
+}
