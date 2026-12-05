@@ -29,6 +29,7 @@ def test_hmrv_table3_and_eq360_agree_with_M_equal_2m():
 
 
 def test_feynman_forward_map_independent():
+    mp.mp.dps = 40  # D86: the 1e-30 tolerance needs >= 35 digits; previously inherited from an earlier test's dps
     for name, (a1, a2) in eh_map.eh_alpha12().items():
         g_pp, g_pm, f2 = eh_map.hmrv_map(mp.mpf(a1.numerator) / a1.denominator, mp.mpf(a2.numerator) / a2.denominator)
         gx = mp.mpf(8 * (a1 + a2).numerator) / (a1 + a2).denominator

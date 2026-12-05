@@ -294,9 +294,12 @@ def _graviton_record_strict_pass(d):
 
 
 def test_graviton_rows_pass_is_signed_and_phase_checked():
-    """D84 (@argon #4250 G0B-F01): (-1, -1) and (i, i) share a unit modulus but fail; only (+1, +1) passes."""
+    """D84 (@argon #4250 G0B-F01): (-1, -1) and (i, i) share a unit modulus but fail; only (+1, +1) passes. D86 (@helix
+    #4305): the 1e-19 cases need dps >= 20 (at the default 15 digits 1 + 1e-19 == 1), so the precision is set here."""
+    mp.mp.dps = 30
     one, z, i, tol = mp.mpf(1), mp.mpf(0), mp.mpc(0, 1), mp.mpf(10) ** -20
-    assert GP.rows_pass([one, one], z, tol)
+    assert one + mp.mpf("1e-19") != one
+    assert GP.rows_pass([one, one], z, tol) and not GP.rows_pass([], z, tol)
     for cs in ([-one, -one], [i, i], [-i, -i], [one, -one], [one, one + mp.mpf("1e-19")]):
         assert not GP.rows_pass(cs, z, tol), cs
     assert not GP.rows_pass([one, one], mp.mpf("1e-19"), tol)
@@ -304,3 +307,26 @@ def test_graviton_rows_pass_is_signed_and_phase_checked():
         with open(os.path.join(HERE, "results", name)) as f:
             d = strict_json.load(f)
         assert _graviton_record_strict_pass(d) is expect and d["pass_1e-20"] is expect  # D64 miss, D73 pass unchanged
+
+
+GRAVITON_DPS60_SHA256 = {11: "d145d557a389a02e5b8a3478f65b0d8c666ff648e0d25184573f660e2c2a0dd8"}  # D87
+
+
+def test_graviton_pole_records_dps60():
+    """D87: frozen G0b rule (1e-20 at 60 digits) per seed. The seed-11 run loaded the pre-D84 modulus-only rule, so each
+    record is also regraded here with the signed D84 rule from its printed rows; printed 25-digit c_real and 5-digit
+    c_imag resolve far below the 1e-20 tolerance."""
+    import hashlib
+    for seed, sha in GRAVITON_DPS60_SHA256.items():
+        name = GP.record_name("a3b_g0b_beta_graviton_pole", 60, seed)
+        with open(os.path.join(HERE, "results", name), "rb") as f:
+            raw = f.read()
+        assert hashlib.sha256(raw).hexdigest() == sha
+        d = strict_json.loads(raw.decode("utf-8"))
+        assert d["dps"] == 60 and d["seed"] == seed and d["circle_radius_rel"] == "1e-4" and d["pass_1e-20"] is True
+        assert [r["config_all_out"] for r in d["rows"]] == [[-1, 2, -1, -2], [1, -2, 1, 2]]
+        mp.mp.dps = 60
+        for r in d["rows"]:
+            assert abs(mp.mpf(r["c_real"]) - 1) < mp.mpf("1e-24") and abs(mp.mpf(r["c_imag"])) < mp.mpf("1e-50")
+            assert mp.mpf(r["beta0_residue_rel"]) < mp.mpf("1e-50") and mp.mpf(r["beta2_residue_rel"]) < mp.mpf("1e-50")
+        assert _graviton_record_strict_pass(d) is True

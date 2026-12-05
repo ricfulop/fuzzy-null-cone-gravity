@@ -95,7 +95,7 @@ def one(E, lam, lt, name, hels, rel_r):
 def rows_pass(cs, worst, tol):
     """D84 (@argon #4250 G0B-F01): every row must give c = +1 itself (signed, phase-checked), not only a common unit
     modulus, so (-1, -1) and (i, i) fail; and the beta^0 / beta^2 residues must match to tol."""
-    return bool(all(abs(c - 1) < tol for c in cs) and worst < tol)
+    return bool(cs) and bool(all(abs(c - 1) < tol for c in cs) and worst < tol)  # empty rows fail (D86)
 
 
 def build(dps=30, seed=11, rel_r="1e-5"):
