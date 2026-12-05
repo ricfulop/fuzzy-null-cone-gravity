@@ -126,10 +126,13 @@ def rebuild_outputs() -> dict:
             all_records.append(run_b6.evaluate_pfv_racetrack(pid, idx, w, geom, eff, ratio_scan, weak_gs, small_w0))
 
     active_cnt = sum(1 for r in all_records if r["has_active_racetrack_hierarchy"])
+    opp_sign_cnt = sum(1 for r in all_records if r["unweighted_opposite_sign_M_dot_q"])
+    same_sign_cnt = active_cnt - opp_sign_cnt
     all_even_cnt = sum(1 for r in all_records if r["all_even_both"])
     all_even_race = sum(1 for r in all_records if r["all_even_both"] and r["has_active_racetrack_hierarchy"])
     weak_all_even = sum(1 for r in all_records if r["all_even_both"] and r["passes_weak_gs_and_small_w0"])
     weak_any = sum(1 for r in all_records if r["passes_weak_gs_and_small_w0"])
+    weak_opp_sign = sum(1 for r in all_records if r["passes_weak_gs_and_small_w0"] and r["unweighted_opposite_sign_M_dot_q"])
     max_ds = max(r["delta_s"] for r in all_records)
     best_all_even_w0 = min(
         (r["best_w0_in_rho_scan"] for r in all_records if r["all_even_both"] and r["best_w0_in_rho_scan"] is not None),
@@ -159,10 +162,13 @@ def rebuild_outputs() -> dict:
             "total_pfvs_evaluated": len(all_records),
             "all_even_pfvs": all_even_cnt,
             "mixed_parity_pfvs": len(all_records) - all_even_cnt,
-            "active_racetrack_count": active_cnt,
+            "geometric_two_shell_hierarchies": active_cnt,
+            "opposite_sign_unweighted_hierarchies": opp_sign_cnt,
+            "same_sign_unweighted_hierarchies": same_sign_cnt,
             "all_even_active_racetrack_count": all_even_race,
             "weak_gs_all_even_racetrack_count": weak_all_even,
             "weak_gs_any_parity_racetrack_count": weak_any,
+            "weak_gs_opposite_sign_unweighted_count": weak_opp_sign,
             "max_delta_s": max_ds,
             "best_all_even_w0_est": best_all_even_w0,
         },

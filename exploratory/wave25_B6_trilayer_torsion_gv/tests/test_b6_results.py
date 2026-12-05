@@ -65,18 +65,24 @@ def test_b6_results_and_separation_witnesses() -> None:
     assert sc["total_pfvs_evaluated"] == 72
     assert sc["all_even_pfvs"] == 6
     assert sc["mixed_parity_pfvs"] == 66
-    assert sc["active_racetrack_count"] == 72
+    assert sc["geometric_two_shell_hierarchies"] == 72
+    assert sc["opposite_sign_unweighted_hierarchies"] == 10
+    assert sc["same_sign_unweighted_hierarchies"] == 62
     assert sc["weak_gs_all_even_racetrack_count"] == 0
     assert sc["weak_gs_any_parity_racetrack_count"] == 2
+    assert sc["weak_gs_opposite_sign_unweighted_count"] == 2
 
     recs = res["witness_records"]
     assert recs[1]["all_even_both"] is True and recs[1]["Q_PFV"] == "12"
     assert recs[29]["all_even_both"] is True and recs[29]["passes_weak_gs_and_small_w0"] is False
+    assert recs[29]["unweighted_opposite_sign_M_dot_q"] is False
     assert abs(recs[29]["best_w0_in_rho_scan"] - 1.0 / 30.0) < 1e-12
     for idx in (8, 34, 35, 36, 63):
         assert recs[idx]["passes_weak_gs_and_small_w0"] is False
+        assert recs[idx]["unweighted_opposite_sign_M_dot_q"] is False
     for idx in (68, 69):
         assert recs[idx]["all_even_both"] is False and recs[idx]["passes_weak_gs_and_small_w0"] is True
+        assert recs[idx]["unweighted_opposite_sign_M_dot_q"] is True
         assert recs[idx]["gs_by_rho"]["rho_10"] < 0.25
         assert abs(recs[idx]["w0_est_by_rho"]["rho_10"] - 8.230452674897119e-5) < 1e-12
 

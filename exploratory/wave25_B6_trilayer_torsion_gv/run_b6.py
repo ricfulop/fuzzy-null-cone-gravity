@@ -181,9 +181,14 @@ def evaluate_pfv_racetrack(
     else:
         delta_s = 0.0
 
-    # Check whether opposite-sign hierarchy exists directly at rho=1
+    # Check whether opposite-sign hierarchy exists directly at rho=1 and whether unweighted M.q1, M.q2 have opposite signs
     rho1_gs = gs_by_rho.get("rho_1")
     rho1_w0 = w0_by_rho.get("rho_1")
+    unweighted_opp_sign = (
+        s1_info is not None
+        and s2_info is not None
+        and (int(s1_info["net_M_dot_q"]) * int(s2_info["net_M_dot_q"]) < 0)
+    )
 
     return {
         "polytope_id": poly_id,
@@ -208,6 +213,7 @@ def evaluate_pfv_racetrack(
         "s2": s2_info["s_str"] if s2_info else None,
         "s2_float": s2_info["s_float"] if s2_info else None,
         "s2_net_M_dot_q": s2_info["net_M_dot_q"] if s2_info else None,
+        "unweighted_opposite_sign_M_dot_q": unweighted_opp_sign,
         "delta_s": delta_s,
         "has_active_racetrack_hierarchy": has_racetrack,
         "gs_by_rho": gs_by_rho,
