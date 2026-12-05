@@ -380,3 +380,47 @@ def test_superk_echo_one_year_in_committed_text_is_detected(tmp_path):
     (tmp_path / "decisions.tsv").write_text(_read("decisions.tsv"), encoding="utf-8")
     (tmp_path / "report.md").write_text(_read("report.md"), encoding="utf-8")
     assert "inputs.tau_superK_yr" in hc.check_directory(tmp_path)
+
+
+# Revision 5.2 (argon #2055): the fixed grid keys of the scaling audit and the corridor compare exactly.
+# A key moved by one part in 1e13, or by one binary64 ulp, is a change. Anchor alphas are computed and
+# keep the relative tolerance, so they are not tested here.
+
+def test_scaling_key_one_part_in_1e13_is_detected():
+    def mutate(d):
+        row = d["scaling_audit"][1]   # alpha_G^-1 = 38
+        assert row["alpha_G_inv"] == Decimal("38.0")
+        row["alpha_G_inv"] = Decimal("38.0000000000038")
+    assert "scaling_audit[38].alpha_G_inv" in _tampered_exact(mutate)
+
+
+def test_scaling_key_one_ulp_away_is_detected():
+    def mutate(d):
+        d["scaling_audit"][1]["alpha_G_inv"] = Decimal(repr(math.nextafter(38.0, math.inf)))
+    assert "scaling_audit[38].alpha_G_inv" in _tampered_exact(mutate)
+
+
+def test_corridor_key_one_part_in_1e13_is_detected():
+    def mutate(d):
+        row = d["corridor"][36]   # alpha_G^-1 = 20 + 0.5 * 36 = 38
+        assert row["alpha_G_inv"] == Decimal("38.0")
+        row["alpha_G_inv"] = Decimal("38.0000000000038")
+    assert "corridor[38].alpha_G_inv" in _tampered_exact(mutate)
+
+
+def test_corridor_key_one_ulp_away_is_detected():
+    def mutate(d):
+        d["corridor"][36]["alpha_G_inv"] = Decimal(repr(math.nextafter(38.0, math.inf)))
+    assert "corridor[38].alpha_G_inv" in _tampered_exact(mutate)
+
+
+def test_scaling_key_one_part_in_1e13_in_committed_text_is_detected(tmp_path):
+    # The file-level path: check_directory must read the committed grid keys as exact decimals.
+    text = _read("verification.json")
+    old = '"alpha_G_inv": 38.0,'
+    at = text.index(old, text.index('"scaling_audit"'))
+    shifted = text[:at] + '"alpha_G_inv": 38.0000000000038,' + text[at + len(old):]
+    (tmp_path / "verification.json").write_text(shifted, encoding="utf-8")
+    (tmp_path / "decisions.tsv").write_text(_read("decisions.tsv"), encoding="utf-8")
+    (tmp_path / "report.md").write_text(_read("report.md"), encoding="utf-8")
+    assert "scaling_audit[38].alpha_G_inv" in hc.check_directory(tmp_path)

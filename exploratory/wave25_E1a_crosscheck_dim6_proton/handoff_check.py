@@ -4,10 +4,11 @@
 check_directory replays a folder's handoff from the frozen design_gate.json:
 verification.json field by field, decisions.tsv and report.md line by line. It
 returns the mismatches, an empty list when clean. Inputs, reachability controls,
-class labels, booleans, pins and the gate hash compare exactly. Derived floats
-(one-loop anchors, scaling audit, corridor, scale gain) compare at relative
-tolerance 1e-12, so last-digit libm differences across platforms do not count
-as tampering. Keys, list contents and text files compare exactly. Committed numbers
+class labels, booleans, pins, the gate hash and the fixed grid keys (alpha_G^-1 in the
+scaling audit and the corridor) compare exactly. Derived floats (one-loop anchors, the
+other scaling-audit and corridor fields, scale gain) compare at relative tolerance 1e-12,
+so last-digit libm differences across platforms do not count as tampering. Keys, list
+contents and text files compare exactly. Committed numbers
 are read as exact decimals, so a change below one binary64 ulp is also caught. A duplicate
 JSON key or a non-finite constant is a mismatch. The replay reuses
 verify_dim6_corridor, so it catches tampering and drift in the committed outputs,
@@ -48,6 +49,10 @@ INPUT_ECHO = {
     "triple_tolerance_alpha_inv": v.RULES["triple_tolerance_alpha_inv"],
 }
 DECISIONS_HEADER = "decision_id\tkind\tname\tvalue\tbasis"
+# Fixed grid keys: literal half-steps of the scaling audit (26, 38, 50) and the corridor (20 + 0.5 n).
+# They are exact binary64 values, so an exact comparison does not depend on libm. Computed
+# observables, including the one-loop anchor alphas, keep the relative tolerance.
+GRID_KEY_FIELDS = ("alpha_G_inv",)
 
 
 def _same(got, want, exact=False):
@@ -77,14 +82,16 @@ def _section(payload, key):
     return value if isinstance(value, list) else []
 
 
-def _record(label, got, want, exact=False):
-    """Compare one record field by field; a missing or extra field is a mismatch."""
+def _record(label, got, want, exact=False, exact_fields=()):
+    """Compare one record field by field; a missing or extra field is a mismatch. The fields named
+    in exact_fields compare exactly even when the rest of the record uses the derived tolerance."""
     if not isinstance(got, dict):
         return [label + " not an object"]
     return [
         "%s.%s" % (label, field)
         for field in sorted(set(got) | set(want))
-        if field not in got or field not in want or not _same(got[field], want[field], exact)
+        if field not in got or field not in want
+        or not _same(got[field], want[field], exact or field in exact_fields)
     ]
 
 
@@ -162,14 +169,14 @@ def validate_handoff(payload):
     if len(got_audit) != len(audit):
         problems.append("scaling_audit.count")
     for got, want in zip(got_audit, audit):
-        problems += _record("scaling_audit[%g]" % want["alpha_G_inv"], got, want)
+        problems += _record("scaling_audit[%g]" % want["alpha_G_inv"], got, want, exact_fields=GRID_KEY_FIELDS)
 
     corridor = v.corridor_rows()
     got_corridor = _section(payload, "corridor")
     if len(got_corridor) != len(corridor):
         problems.append("corridor.count")
     for got, want in zip(got_corridor, corridor):
-        problems += _record("corridor[%g]" % want["alpha_G_inv"], got, want)
+        problems += _record("corridor[%g]" % want["alpha_G_inv"], got, want, exact_fields=GRID_KEY_FIELDS)
 
     summary = payload.get("summary")
     if isinstance(summary, dict):
