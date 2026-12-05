@@ -1,0 +1,109 @@
+{
+  "schema_version": "wave25-b1-gate-v1",
+  "track": "wave25_B1_ks_geom_fi_screen",
+  "lane": "B1",
+  "owner": "prism",
+  "core_link": "Link 3 (C1-first moduli stabilization, Route b: Kreuzer-Skarke favorable P2/dP1 point-contraction and orientifold FI screen)",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantine_ancestor_forbidden": "c3c4dca",
+  "disjoint_from": [
+    "Wave 24 active tracks (24I/X24I, X24K, X24M, 24N)",
+    "DKMMR/MMNS seeds (h21 in {5, 7, 8} or h11 = 214) used as calibration controls only",
+    "Wave 23 23G/X23G large-h21 LVS tail (h21 - h11 >= 275)",
+    "Wave 25 Lane B2 (pulsar: Q <= L PFV enumeration and chirality/anomaly filter)",
+    "Wave 25 Lane B3 (torus: 23G/24K replay harness and independent verification)"
+  ],
+  "calibration_controls": {
+    "orome_AdS": {
+      "source_key": "mmns",
+      "h11": 93,
+      "h21": 5,
+      "p2_triangles": 312,
+      "p2_strict_ready": 312,
+      "L_budget": 50,
+      "sum_chi_O7": 166,
+      "N_O3": 34,
+      "mukai_fi_expected": {
+        "dP0": true,
+        "dP1": true,
+        "dP2": false,
+        "dP3": false
+      }
+    },
+    "aule_AdS": {
+      "source_key": "mmns",
+      "h11": 93,
+      "h21": 5,
+      "p2_triangles": 300,
+      "p2_strict_ready": 300,
+      "L_budget": 50,
+      "sum_chi_O7": 160,
+      "N_O3": 40
+    },
+    "D1_main": {
+      "source_key": "dkmmr",
+      "record": "5-113-4627-main",
+      "h11": 113,
+      "h21": 5,
+      "p2_triangles": 739,
+      "p2_strict_ready": 0,
+      "L_budget": 60
+    },
+    "D3": {
+      "source_key": "dkmmr",
+      "record": "5-81-3213",
+      "h11": 81,
+      "h21": 5,
+      "p2_triangles": 168,
+      "p2_strict_ready": 0,
+      "L_budget": 44
+    }
+  },
+  "frozen_ks_slice": {
+    "hodge_list_url": "https://hep.itp.tuwien.ac.at/~kreuzer/pub/misc/alltoric.spec.gz",
+    "hodge_list_sha256": "5101f5a8f98b664c70424b2aaf9846c15121207bea4d57e389adf98984fd0038",
+    "cgi_url_template": "https://quark.itp.tuwien.ac.at/cgi-bin/cy/cydata.cgi?h11={h11}&h12={h21}&L={limit}",
+    "h21_values": [2, 3, 4],
+    "h11_min": 15,
+    "h11_max": 80,
+    "max_polytopes_per_pair": 15,
+    "max_polytopes_per_h21": 80,
+    "max_polytopes_stage1_total": 200,
+    "max_frst_candidates": 25,
+    "max_b2_handoff_candidates": 15,
+    "selection_order": "canonical ascending (h21, h11), TU Wien database order within each Hodge pair",
+    "cache_dir": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-B1-ks-cache"
+  },
+  "gates": {
+    "G0_lean_mukai_fi": {
+      "description": "Lean 4.36.0 pure-Init formalization compiles with 0 warnings, 0 sorry, permitted axioms only, and >= 4 live mutations fail compilation.",
+      "min_theorems": 10,
+      "min_mutations_rejected": 4
+    },
+    "G1_controls": {
+      "description": "Independent exact toric/P2/orientifold engine reproduces all 4 audited X24G controls (orome_AdS, aule_AdS, D1_main, D3) with 0 mismatches."
+    },
+    "G2_stage1_stage2_geom": {
+      "description": "At least 1 favorable non-seed KS polytope in the frozen small-h21 slice passes exact FRST realization of a smooth P2 (S^3=9, c2.S=3, r=1) or dP1 (S^3=8, c2.S=4, r=2) divisor with CERTIFIED ambient-nef point-contraction and zero rigid-condenser deficit (d_rig = h11 - r)."
+    },
+    "G3_orientifold_fi": {
+      "description": "At least 1 G2-certified geometry admits a smooth single-parity h11_- = 0 toric orientifold passing O5-avoidance, exact Lefschetz tadpole N_O3 + sum chi(O7) = 2(2+h11+h21), S not in O7, and Mukai-parity FI admissibility (O-plane-disjoint or Lean-certified dP0/dP1 invariant heart)."
+    },
+    "G4_b2_handoff": {
+      "description": "Every G3-certified survivor exports an exact certified mirror-dual triangulation with integral triple intersections kappa_tilde, c2_tilde, mirror Mori cone generators, and tadpole budget L to b1_to_b2_handoff.json."
+    }
+  },
+  "verdict_classes": [
+    "B1-PASS",
+    "B1-HOLD",
+    "B1-STOP"
+  ],
+  "compute_budget": {
+    "max_local_core_hours": 2.0,
+    "max_threads_per_job": 2,
+    "max_load_1min": 24.0,
+    "remote_spend_usd": 0.0
+  },
+  "mirror_slug": "wave25-B1-ks-geom-fi-screen-2026-12-04",
+  "conditional_falsifiers_frozen": 0
+}
