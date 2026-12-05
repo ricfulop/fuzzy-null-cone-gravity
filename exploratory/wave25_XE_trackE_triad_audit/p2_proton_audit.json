@@ -1,0 +1,216 @@
+{
+  "adversarial_and_interface": {
+    "bool_classify_interval_accepted": true,
+    "bool_classify_interval_output": {
+      "current_limit": "FAIL_CURRENT_LIMIT",
+      "dune_400_kton_year_full_simulation": "BELOW_DUNE_FULL_SIMULATION_RANGE",
+      "full_m02_c4": "NOT_ASSESSED_BY_THIS_SUBGATE",
+      "hyper_k_10y_reference": "BELOW_HYPER_K_REFERENCE"
+    },
+    "boundary_trichotomy_comparison": {
+      "e1a_lower_at_SK_2p4e34_upper_3e34": "not_excluded_by_current_limit",
+      "e1a_singleton_at_SK_2p4e34": "at_threshold_not_excluded",
+      "e1b_v2_internal_inconsistency_singleton_at_HK_3p2e34": "AT_OR_ABOVE_HYPER_K_REFERENCE",
+      "e1b_v2_lower_at_SK_5p9e33_upper_1e34": "HOLD_CURRENT_LIMIT",
+      "e1b_v2_singleton_at_SK_5p9e33": "FAIL_CURRENT_LIMIT",
+      "e1b_v2_uses_le_for_current_but_lt_for_future": true
+    },
+    "partial_width_bool_accepted": true,
+    "partial_width_bool_output": [
+      2.0857478290491037e-32,
+      2.0857478290491037e-32
+    ],
+    "partial_width_inf_accepted": true,
+    "partial_width_inf_output": [
+      0.0,
+      2.0857478290491037e-32
+    ],
+    "partial_width_nan_accepted": true,
+    "partial_width_nan_output_repr": [
+      "1.0428739145245518e-32",
+      "nan"
+    ]
+  },
+  "arithmetic_verification": {
+    "e1a_interface_checks": {
+      "finite_me_interference_suppression_me_over_Ee": 0.0011122515051976293,
+      "gain_10y_exact": 1.342674807141325,
+      "gain_10y_rel_err": 1.2266190732505142e-16,
+      "gain_10y_saved": 1.3426748071413253,
+      "gain_20y_exact": 1.4287202148493998,
+      "gain_20y_rel_err": 1.051946214133297e-17,
+      "gain_20y_saved": 1.4287202148493998,
+      "positron_energy_GeV": 0.4594275194163065,
+      "yoo_eq12_15_helicity_control_incoherent": 2,
+      "yoo_eq12_15_wrong_coherent_sum": 0
+    },
+    "max_multiplier_abs_err": 0.0,
+    "max_width_rel_err": 1.9699247125603227e-16,
+    "multipliers": {
+      "dune_swapped_hi": {
+        "abs_err": 0.0,
+        "exact_round12": 1.864406779661,
+        "saved": 1.864406779661
+      },
+      "dune_swapped_lo": {
+        "abs_err": 0.0,
+        "exact_round12": 1.474576271186,
+        "saved": 1.474576271186
+      },
+      "dune_true_knu": {
+        "abs_err": 0.0,
+        "exact_round12": 2.203389830508,
+        "saved": 2.203389830508
+      },
+      "hyper_k": {
+        "abs_err": 0.0,
+        "exact_round12": 5.423728813559,
+        "saved": 5.423728813559
+      }
+    },
+    "widths": {
+      "dune_swapped_hi_to_lo_width": {
+        "exact_50digit_GeV": "1.896134390044639874e-66",
+        "rel_err": 1.9699247125603227e-16,
+        "saved_GeV": 1.8961343900446395e-66
+      },
+      "dune_swapped_lo_to_hi_width": {
+        "exact_50digit_GeV": "2.397411297757590645e-66",
+        "rel_err": 6.035083316791689e-17,
+        "saved_GeV": 2.3974112977575905e-66
+      },
+      "dune_true_knu_1p3e34": {
+        "exact_50digit_GeV": "1.604421406960849124e-66",
+        "rel_err": 7.71313852138258e-17,
+        "saved_GeV": 1.604421406960849e-66
+      },
+      "hk_10y": {
+        "exact_50digit_GeV": "6.517961965778449565e-67",
+        "rel_err": 6.670191803682198e-17,
+        "saved_GeV": 6.51796196577845e-67
+      },
+      "sk_current": {
+        "exact_50digit_GeV": "3.535165811947633663e-66",
+        "rel_err": 1.768028653689138e-17,
+        "saved_GeV": 3.5351658119476336e-66
+      }
+    }
+  },
+  "dune_channel_swap_audit": {
+    "credit_note": "Independently verified verbatim from arXiv:2002.03005v2 PDF pp. 222-224; corroborates @swift-krypton #375 and @calcite #386.",
+    "live_handoff_control_misclassified": {
+      "classification_flipped": true,
+      "control_name": "current_pass_and_future_priority_control",
+      "interval_years": [
+        6.1e+33,
+        1e+34
+      ],
+      "saved_classification_against_wrong_channel": "CROSSES_OR_LIES_WITHIN_DUNE_FULL_SIMULATION_RANGE",
+      "true_classification_against_1p3e34_p_to_K_nu": "BELOW_DUNE_90CL_REFERENCE"
+    },
+    "primary_source": "arXiv:2002.03005v2 (DUNE TDR Vol. II, Ch. 6, pp. 6-203 to 6-205 / PDF pp. 222-224)",
+    "sec_6_1_2_p_to_K_plus_nu": {
+      "confidence_level_pct": 90,
+      "e1b_mislabeling": "Demoted to 'simplified background-free estimate' in v2 (0a3e70a) instead of primary p -> nu_bar K+ reference.",
+      "exposure_kton_years": 400,
+      "lifetime_years": 1.3e+34,
+      "method": "full simulation and reconstruction (30% eff with tracking upgrades, 1 bg/Mt*yr, 2% eff / 20% bg syst, 0 obs)"
+    },
+    "sec_6_1_3_para1_n_to_e_minus_K_plus": {
+      "confidence_level_pct": null,
+      "exposure_kton_years": 400,
+      "lifetime_years": 1.1e+34,
+      "method": "BDT + image classification, 0.47 eff, 15 bg/Mt*yr (neutron decay, NOT proton decay)"
+    },
+    "sec_6_1_3_para2_p_to_e_plus_pi0": {
+      "confidence_level_pct": null,
+      "e1b_mislabeling": "Wrongly wired into v2 (0a3e70a) E1b p -> nu_bar K+ classifier as 'future_90cl_reference_sensitivities_years / dune_400_kton_year_full_simulation_range'.",
+      "exposure_kton_years": 400,
+      "lifetime_years_range": [
+        8.7e+33,
+        1.1e+34
+      ],
+      "method": "truth-level BDT with NO reconstruction (5-30% energy smearing)"
+    }
+  },
+  "findings": [
+    {
+      "id": "P2-C01",
+      "severity": "CRITICAL",
+      "summary": "DUNE primary-source channel swap in frozen E1b v2 (0a3e70a; arXiv:2002.03005v2 Sec. 6.1.2-6.1.3): [8.7e33, 1.1e34] yr (truth-level p -> e+ pi0, no reconstruction, CL unstated) was wired into the p -> nu_bar K+ classifier as 'future_90cl_reference_sensitivities / dune_400_kton_year_full_simulation_range', while the true full-simulation 90% CL p -> K+ nu sensitivity (1.3e34 yr, 30% eff, 1 bg/Mt*yr) was demoted to 'simplified background-free'. This actively flipped live v2 handoff.json control [6.1e33, 1.0e34] from BELOW_DUNE_90CL_REFERENCE to CROSSES_OR_LIES_WITHIN_DUNE_FULL_SIMULATION_RANGE (corroborating @swift-krypton #375 and @calcite #386). Post-fix status: CLOSED in @swift-xenon v3 (b56a079)."
+    },
+    {
+      "id": "P2-M01",
+      "severity": "MAJOR",
+      "summary": "Input validation bypasses in frozen E1b v2 (0a3e70a) proton_corridor.py: classify_interval(True, True, gate) accepted Python bool and returned FAIL_CURRENT_LIMIT; partial_width_interval_GeV lacked bool and math.isfinite guards, accepting True, inf (returning 0.0), and NaN (returning non-RFC-8259 NaN). Post-fix status: CLOSED in @swift-xenon v3 (b56a079)."
+    },
+    {
+      "id": "P2-M02",
+      "severity": "MAJOR",
+      "summary": "E1a-vs-E1b boundary semantic contradiction in frozen E1b v2 (0a3e70a): v2 classified exact boundary singleton [5.9e33, 5.9e33] as FAIL_CURRENT_LIMIT (upper <= current) and [5.9e33, 1e34] as HOLD_CURRENT_LIMIT, while E1a (62dece7, #343) defines [2.4e34, 2.4e34] as at_threshold_not_excluded (strict upper < limit) and [2.4e34, 3.0e34] as not_excluded_by_current_limit. Post-fix status: v3 (b56a079) resolves the false-exclusion clash by switching to strict upper < current (singleton -> HOLD_CURRENT_LIMIT), while keeping [limit, >limit] as conservative HOLD (vs E1a not_excluded)."
+    },
+    {
+      "id": "P2-V01",
+      "severity": "VERIFIED_PASS",
+      "summary": "Provenance, quarantine exclusion, SHA-256 verification of pinned v2 (0a3e70a) and E1a (62dece7), target replay/pytest (-W error), and primary PDF checks of Super-K p -> nu_bar K+ (5.9e33 yr, 90% CL, 260 kt*yr, 1408.1195), Hyper-K (3.2e34 yr, 90% CL, 1.9 Mt*yr, 1805.04163 Table I/XLVIII, confirming Table XLVIII's erroneous printed 0.7e34 current limit), and E1a Super-K/Hyper-K/Yoo et al. (2111.01608 Eqs. 12-15) pass cleanly."
+    },
+    {
+      "id": "P2-V02",
+      "severity": "VERIFIED_PASS",
+      "summary": "Independent 50-digit Decimal arithmetic matches all 5 E1b partial-width conversions (max rel err 1.970e-16), all 4 multipliers (max abs err 0.0), and E1a fourth-root mass-threshold gains (1.342674807141 and 1.428720214849, max rel err < 2e-16), with positron finite-mass interference m_e/E_e = 1.112e-03 confirmed negligible in E1a."
+    },
+    {
+      "id": "P2-m01",
+      "severity": "MINOR",
+      "summary": "Original E1b deliverable (both v2 and v3) omits figures and Lean formalizations (upgraded in our P4/P5)."
+    }
+  ],
+  "paired_commit_e1a": "62dece7c6fd2d0d02ba80a411f43ecf48d97556f",
+  "probe": "P2_proton_e1b_interface",
+  "probe_grade": "FAIL",
+  "provenance": {
+    "baseline_ancestor_ok": {
+      "e1a": true,
+      "e1b_v2": true,
+      "e1b_v3": true
+    },
+    "e1a_live_mirror_unchanged_since_freeze": false,
+    "e1b_v2_pytest_rc": 0,
+    "e1b_v2_pytest_summary": "14 passed",
+    "e1b_v2_replay_rc": 0,
+    "hygiene_issues": [],
+    "quarantine_exit_codes": {
+      "e1a": {
+        "417c8be": 1,
+        "a0a5f68": 1,
+        "c3c4dca": 1
+      },
+      "e1b_v2": {
+        "417c8be": 1,
+        "a0a5f68": 1,
+        "c3c4dca": 1
+      },
+      "e1b_v3": {
+        "417c8be": 1,
+        "a0a5f68": 1,
+        "c3c4dca": 1
+      }
+    },
+    "sha256_all_match": true
+  },
+  "target_commit_e1b": "0a3e70ac14901041f178efe4b7dd17b079fa2159",
+  "v3_postfix_verification": {
+    "p2_c01_dune_swap_closed": true,
+    "p2_m01_type_and_nonfinite_guards_closed": true,
+    "p2_m02_remaining_e1a_vs_e1b_boundary_note": "v3 sets [5.9e33, 5.9e33] -> HOLD_CURRENT_LIMIT (non-excluded, resolving false exclusion) and [5.9e33, 1.0e34] -> HOLD_CURRENT_LIMIT (conservative HOLD vs E1a 62dece7 not_excluded_by_current_limit).",
+    "p2_m02_singleton_equality_now_hold": true,
+    "v2_archived_gate_sha_preserved": true,
+    "v2_archived_handoff_sha_preserved": true,
+    "v3_commit": "b56a079308aa41accd0490c2e52eac1070568535",
+    "v3_mirror_all_match": true,
+    "v3_post_fix_verdict": "V3_FIX_VERIFIED_PASS",
+    "v3_pytest_rc": 0,
+    "v3_pytest_summary": "15 passed",
+    "v3_replay_rc": 0
+  }
+}

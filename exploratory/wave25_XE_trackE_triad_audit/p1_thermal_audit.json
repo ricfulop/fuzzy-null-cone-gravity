@@ -1,0 +1,345 @@
+{
+  "act_combinations": {
+    "P_ACT_0p14": {
+      "above_cube_strictly_greater": true,
+      "above_exact_delta_neff": 0.1606327061015243,
+      "below_cube_strictly_less": true,
+      "below_exact_delta_neff": 0.1338605884179369,
+      "exact_first_count_above": 6,
+      "threshold": 0.14
+    },
+    "P_ACT_LB_0p17": {
+      "above_cube_strictly_greater": true,
+      "above_exact_delta_neff": 0.18740482378511167,
+      "below_cube_strictly_less": true,
+      "below_exact_delta_neff": 0.1606327061015243,
+      "exact_first_count_above": 7,
+      "threshold": 0.17
+    },
+    "Planck_LB_0p36": {
+      "above_cube_strictly_greater": true,
+      "above_exact_delta_neff": 0.37480964757022334,
+      "below_cube_strictly_less": true,
+      "below_exact_delta_neff": 0.34803752988663594,
+      "exact_first_count_above": 14,
+      "threshold": 0.36
+    }
+  },
+  "adversarial_fuzzing": {
+    "bool_count_rejected": true,
+    "bool_gs_rejected": true,
+    "empty_groups_zero_remainder": {
+      "decision": "WITHIN_95_SCREEN",
+      "delta_neff_lower": "0.000000000000",
+      "delta_neff_upper": "0.000000000000",
+      "note": "Empty groups=[] returns WITHIN_95_SCREEN (0.0) when remainder=0."
+    },
+    "exact_boundary_0p17_via_remainder": {
+      "decision": "OPEN",
+      "expected": "OPEN",
+      "pass": true
+    },
+    "int_scope_verified_rejected": true,
+    "missing_groups_exception": "KeyError",
+    "negative_remainder_rejected": true
+  },
+  "exact_yields": {
+    "bracket_strictly_valid": true,
+    "per_sm_plateau_scalar_50digit": "0.026772117683587382",
+    "seven_diluted_2x_exact_below_0p17": true,
+    "seven_scalars_diluted_2x_exact": "0.074371653605100",
+    "seven_scalars_exact": "0.187404823785112",
+    "six_scalars_exact": "0.160632706101524",
+    "target_lower": "0.026772117683",
+    "target_upper": "0.026772117684"
+  },
+  "findings": [
+    {
+      "id": "P1-V01",
+      "severity": "VERIFIED_PASS",
+      "summary": "All 8 mirror files match git commit be44c59 and frozen SHA-256 pins byte-for-byte; quarantine check exits 1; reproduce.py --check, target pytest (-W error), and ActCutoff.lean replay cleanly."
+    },
+    {
+      "id": "P1-V02",
+      "severity": "VERIFIED_PASS",
+      "summary": "All primary PDF numbers (ACT DR6 2503.14454v2 Eq. 32: 0.17/0.14/0.36; SO 1808.07445v2 Table 9: 0.07/0.05; CMB-S4 1907.04473v1 p. 41: 0.03), 50-digit per-scalar yield (0.026772117683587), all 9 synthetic controls, all 3 ACT cutoffs (6/7, 5/6, 13/14), all 9 forecast cuts (5/14/18, 4/10/13, 2/6/8), and the 74.75% supremum power bound at sigma=0.03 match independently."
+    },
+    {
+      "id": "P1-m01",
+      "severity": "MINOR",
+      "summary": "Truncated z_95 = 1.644854 differs from exact Phi^(-1)(0.95) = 1.64485362695147197 by 3.730e-07 (shifting CMB-S4 95%-power-at-5sigma threshold from 0.1993456088 to 0.19934562); zero integer plateau counts flip."
+    },
+    {
+      "id": "P1-m02",
+      "severity": "MINOR",
+      "summary": "Realistic finite-T SM entropy sensitivity: while non-instantaneous N_eff,SM = 3.044 (+0.96% shift to 0.027028/scalar) preserves the 6-vs-7 ACT cutoff, decoupling near the EW crossover (g_*s < g_crit = 102.3073, e.g. g_*s(160 GeV) = 101.5) raises 6 scalars to 0.17181 > 0.17, flipping 6 scalars to TENSION_95. Target report notes gradual decoupling qualitatively but omits this sharp g_crit = 102.3073 threshold."
+    },
+    {
+      "id": "P1-m03",
+      "severity": "MINOR",
+      "summary": "Target ActCutoff.lean contains only 3 concrete 'by decide' inequalities (zero universal monotonicity or corridor theorems) and deliverable omits figures; also evaluate() raises raw KeyError on missing 'groups' key and permits vacuous empty groups=[] -> WITHIN_95_SCREEN when remainder=0. Upgraded by our P4/P5."
+    }
+  ],
+  "finite_t_sensitivity": {
+    "cutoff_6_vs_7_preserved_under_NeffSM_3p044": true,
+    "d1_with_NeffSM_3p044_at_106p75": 0.027028106535130377,
+    "g_nu_effective_for_NeffSM_3p044": 10.827,
+    "g_s_critical_for_6_scalars_at_0p17": 102.30731205503437,
+    "n6_at_g101p5_EW_crossover": 0.17180525009014183,
+    "n6_at_g105p9_500GeV": 0.16235408007144428,
+    "n6_at_ideal_106p75": 0.1606327061015243,
+    "n6_flips_above_0p17_at_g101p5": true,
+    "n6_with_NeffSM_3p044_at_106p75": 0.16216863921078226,
+    "n7_with_NeffSM_3p044_at_106p75": 0.18919674574591264
+  },
+  "forecasts": {
+    "all_counts_match_exact_cube": true,
+    "cmbs4_exact_95power_5sigma_threshold": 0.19934560880854413,
+    "cmbs4_supremum_power_under_0p17": 0.7475074624530772,
+    "exact_z95_changes_any_count": false,
+    "scenarios": {
+      "CMB_S4_HISTORICAL_DESIGN": {
+        "null_95_power_at_5sigma": {
+          "exact_count_exact_z": 8,
+          "exact_cube_count_frozen_z": 8,
+          "exact_z95_threshold": "0.199345608809",
+          "matches_exact_cube": true,
+          "matches_exact_z": true,
+          "recomputed_frozen_threshold": "0.19934562",
+          "target_count": 8,
+          "target_threshold": "0.19934562",
+          "threshold_abs_diff_exact_z": 1.11914558409e-08
+        },
+        "null_median_5sigma": {
+          "exact_count_exact_z": 6,
+          "exact_cube_count_frozen_z": 6,
+          "exact_z95_threshold": "0.150000000000",
+          "matches_exact_cube": true,
+          "matches_exact_z": true,
+          "recomputed_frozen_threshold": "0.15",
+          "target_count": 6,
+          "target_threshold": "0.15",
+          "threshold_abs_diff_exact_z": 0.0
+        },
+        "null_median_one_sided_95": {
+          "exact_count_exact_z": 2,
+          "exact_cube_count_frozen_z": 2,
+          "exact_z95_threshold": "0.049345608809",
+          "matches_exact_cube": true,
+          "matches_exact_z": true,
+          "recomputed_frozen_threshold": "0.04934562",
+          "target_count": 2,
+          "target_threshold": "0.04934562",
+          "threshold_abs_diff_exact_z": 1.11914558409e-08
+        }
+      },
+      "SO_PLANCK_GOAL": {
+        "null_95_power_at_5sigma": {
+          "exact_count_exact_z": 13,
+          "exact_cube_count_frozen_z": 13,
+          "exact_z95_threshold": "0.332242681348",
+          "matches_exact_cube": true,
+          "matches_exact_z": true,
+          "recomputed_frozen_threshold": "0.33224270",
+          "target_count": 13,
+          "target_threshold": "0.33224270",
+          "threshold_abs_diff_exact_z": 1.86524264015e-08
+        },
+        "null_median_5sigma": {
+          "exact_count_exact_z": 10,
+          "exact_cube_count_frozen_z": 10,
+          "exact_z95_threshold": "0.250000000000",
+          "matches_exact_cube": true,
+          "matches_exact_z": true,
+          "recomputed_frozen_threshold": "0.25",
+          "target_count": 10,
+          "target_threshold": "0.25",
+          "threshold_abs_diff_exact_z": 0.0
+        },
+        "null_median_one_sided_95": {
+          "exact_count_exact_z": 4,
+          "exact_cube_count_frozen_z": 4,
+          "exact_z95_threshold": "0.082242681348",
+          "matches_exact_cube": true,
+          "matches_exact_z": true,
+          "recomputed_frozen_threshold": "0.08224270",
+          "target_count": 4,
+          "target_threshold": "0.08224270",
+          "threshold_abs_diff_exact_z": 1.86524264015e-08
+        }
+      },
+      "SO_PLANCK_NOMINAL": {
+        "null_95_power_at_5sigma": {
+          "exact_count_exact_z": 18,
+          "exact_cube_count_frozen_z": 18,
+          "exact_z95_threshold": "0.465139753887",
+          "matches_exact_cube": true,
+          "matches_exact_z": true,
+          "recomputed_frozen_threshold": "0.46513978",
+          "target_count": 18,
+          "target_threshold": "0.46513978",
+          "threshold_abs_diff_exact_z": 2.61133969621e-08
+        },
+        "null_median_5sigma": {
+          "exact_count_exact_z": 14,
+          "exact_cube_count_frozen_z": 14,
+          "exact_z95_threshold": "0.350000000000",
+          "matches_exact_cube": true,
+          "matches_exact_z": true,
+          "recomputed_frozen_threshold": "0.35",
+          "target_count": 14,
+          "target_threshold": "0.35",
+          "threshold_abs_diff_exact_z": 0.0
+        },
+        "null_median_one_sided_95": {
+          "exact_count_exact_z": 5,
+          "exact_cube_count_frozen_z": 5,
+          "exact_z95_threshold": "0.115139753887",
+          "matches_exact_cube": true,
+          "matches_exact_z": true,
+          "recomputed_frozen_threshold": "0.11513978",
+          "target_count": 5,
+          "target_threshold": "0.11513978",
+          "threshold_abs_diff_exact_z": 2.61133969621e-08
+        }
+      }
+    },
+    "z95_abs_diff": 3.7304852803e-07,
+    "z95_exact": "1.64485362695147197",
+    "z95_frozen": "1.644854"
+  },
+  "primary_sources": {
+    "ACT_DR6_2503_14454v2_Eq32": {
+      "N_eff_SM_baseline": 3.044,
+      "P_ACT_95": 0.14,
+      "P_ACT_LB_95": 0.17,
+      "Planck_LB_95": 0.36,
+      "verified": true
+    },
+    "Badziak_Laletin_2410_18186v2": {
+      "verified": true
+    },
+    "CMBS4_1907_04473v1_p41": {
+      "asymptote_real_scalar": 0.027,
+      "eq_1p20_verified": true,
+      "sigma_Neff": 0.03,
+      "verified": true
+    },
+    "Dessert_Kumar_Ruderman_2511_09631v2": {
+      "T_d_QCD_benchmark_GeV": "1e11 * (f_a / 1e12 GeV)^2",
+      "verified": true
+    },
+    "SO_1808_07445v2_Table9": {
+      "SO_Baseline_no_syst_sigma": 0.055,
+      "SO_Baseline_nominal_with_syst_sigma": 0.07,
+      "SO_Goal_sigma": 0.05,
+      "combined_with_Planck": true,
+      "verified": true
+    }
+  },
+  "probe": "P1_thermal_axiverse",
+  "probe_grade": "PASS_WITH_MINOR_NOTES",
+  "provenance": {
+    "baseline_ancestor_ok": true,
+    "git_mirror_all_match": true,
+    "hygiene_issues": [],
+    "quarantine_exit_codes": {
+      "417c8be": 1,
+      "a0a5f68": 1,
+      "c3c4dca": 1
+    },
+    "sha256_all_match": true,
+    "target_lean_rc": 0,
+    "target_lean_stdout": "'ThermalAxiverse.sixBelow' does not depend on any axioms\n'ThermalAxiverse.sevenAbove' does not depend on any axioms\n'ThermalAxiverse.sevenDilutedBelow' does not depend on any axioms",
+    "target_pytest_rc": 0,
+    "target_pytest_summary": "21 passed",
+    "target_replay_rc": 0
+  },
+  "synthetic_controls": {
+    "all_9_enclosures_and_decisions_match": true,
+    "details": {
+      "interval_crosses_limit": {
+        "enclosure_sound": true,
+        "independent_decision": "OPEN",
+        "independent_lower_exact": "0.146962242639909",
+        "independent_upper_exact": "0.187404823785112",
+        "target_decision": "OPEN",
+        "target_lower": "0.146962242637",
+        "target_upper": "0.187404823788"
+      },
+      "missing_thermal_history": {
+        "enclosure_sound": true,
+        "independent_decision": "OPEN",
+        "independent_lower_exact": null,
+        "independent_upper_exact": null,
+        "target_decision": "OPEN",
+        "target_lower": null,
+        "target_upper": null
+      },
+      "mixed_6_plateau_plus_1_g60": {
+        "enclosure_sound": true,
+        "independent_decision": "TENSION_95",
+        "independent_lower_exact": "0.218349859437281",
+        "independent_upper_exact": "0.218349859437281",
+        "target_decision": "TENSION_95",
+        "target_lower": "0.218349859433",
+        "target_upper": "0.218349859440"
+      },
+      "sm_plateau_1": {
+        "enclosure_sound": true,
+        "independent_decision": "WITHIN_95_SCREEN",
+        "independent_lower_exact": "0.026772117683587",
+        "independent_upper_exact": "0.026772117683587",
+        "target_decision": "WITHIN_95_SCREEN",
+        "target_lower": "0.026772117683",
+        "target_upper": "0.026772117684"
+      },
+      "sm_plateau_6": {
+        "enclosure_sound": true,
+        "independent_decision": "WITHIN_95_SCREEN",
+        "independent_lower_exact": "0.160632706101524",
+        "independent_upper_exact": "0.160632706101524",
+        "target_decision": "WITHIN_95_SCREEN",
+        "target_lower": "0.160632706098",
+        "target_upper": "0.160632706104"
+      },
+      "sm_plateau_7": {
+        "enclosure_sound": true,
+        "independent_decision": "TENSION_95",
+        "independent_lower_exact": "0.187404823785112",
+        "independent_upper_exact": "0.187404823785112",
+        "target_decision": "TENSION_95",
+        "target_lower": "0.187404823781",
+        "target_upper": "0.187404823788"
+      },
+      "sm_plateau_7_diluted_twice": {
+        "enclosure_sound": true,
+        "independent_decision": "WITHIN_95_SCREEN",
+        "independent_lower_exact": "0.074371653605100",
+        "independent_upper_exact": "0.074371653605100",
+        "target_decision": "WITHIN_95_SCREEN",
+        "target_lower": "0.074371653601",
+        "target_upper": "0.074371653608"
+      },
+      "unknown_remainder_blows_no_exclusion": {
+        "enclosure_sound": true,
+        "independent_decision": "OPEN",
+        "independent_lower_exact": "0.026772117683587",
+        "independent_upper_exact": null,
+        "target_decision": "OPEN",
+        "target_lower": "0.026772117683",
+        "target_upper": null
+      },
+      "unknown_remainder_preserves_excluding_lower": {
+        "enclosure_sound": true,
+        "independent_decision": "TENSION_95",
+        "independent_lower_exact": "0.187404823785112",
+        "independent_upper_exact": null,
+        "target_decision": "TENSION_95",
+        "target_lower": "0.187404823781",
+        "target_upper": null
+      }
+    }
+  },
+  "target_commit": "be44c59ac59b3ae4c3d1d92d9b93343f31cd1dcb"
+}
