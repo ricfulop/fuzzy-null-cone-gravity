@@ -69,7 +69,7 @@
   },
   "frozen_relations": {
     "tensor_to_hubble": "H_inf = pi * M_Pl * sqrt(A_s * r / 2); assumes standard Einstein-gravity vacuum tensors and the declared tensor pivot.",
-    "general_axion_cdi_power": "A_I = (F_a * H_inf / (2*pi*f_I) * dlnOmega_a_dtheta_i)^2; F_a = Omega_a/Omega_DM. Assumes a light pre-inflationary axion with uncorrelated Gaussian field fluctuation delta_theta = H_inf/(2*pi*f_I).",
+    "general_axion_cdi_power": "A_I = (F_a * H_inf / (2*pi*f_I) * dlnOmega_a_dtheta_i)^2; F_a = Omega_a/Omega_DM. The candidate must separately supply f_a, theta_i, and an abundance calculation that justifies F_a and the response derivative. Assumes a light pre-inflationary axion with uncorrelated Gaussian field fluctuation delta_theta = H_inf/(2*pi*f_I).",
     "harmonic_misalignment_limit": "For rho_a proportional to theta_i^2, dlnOmega_a_dtheta_i = 2/theta_i, hence A_I = (F_a * H_inf/(pi*f_I*theta_i))^2.",
     "isocurvature_fraction": "beta_iso = A_I/(A_s + A_I).",
     "derived_hubble_ceiling": "H_inf < (2*pi*f_I/(F_a*abs(dlnOmega_a_dtheta_i))) * sqrt(A_s*beta_max/(1-beta_max)); harmonic form replaces abs(dlnOmega/dtheta) by 2/abs(theta_i)."
@@ -108,6 +108,7 @@
       "id": "axion_pass_control",
       "H_inf_GeV": 1e7,
       "f_I_GeV": 1e12,
+      "f_a_GeV": 1e12,
       "theta_i": 1.0,
       "axion_fraction": 1.0,
       "dlnOmega_dtheta": 2.0,
@@ -120,6 +121,7 @@
       "id": "axion_fail_control",
       "H_inf_GeV": 1e8,
       "f_I_GeV": 1e12,
+      "f_a_GeV": 1e12,
       "theta_i": 1.0,
       "axion_fraction": 1.0,
       "dlnOmega_dtheta": 2.0,
@@ -132,6 +134,7 @@
       "id": "axion_missing_inflation_scale_control",
       "H_inf_GeV": 1e8,
       "f_I_GeV": null,
+      "f_a_GeV": 1e12,
       "theta_i": 1.0,
       "axion_fraction": 1.0,
       "dlnOmega_dtheta": 2.0,
