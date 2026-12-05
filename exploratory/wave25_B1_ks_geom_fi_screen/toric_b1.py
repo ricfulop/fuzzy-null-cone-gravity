@@ -150,16 +150,48 @@ def inertia_q(matrix) -> tuple[int, int, int]:
     return plus, minus, n - plus - minus
 
 
+def rank_q_int(rows: list[list[int]]) -> int:
+    """Exact rank over Q using fraction-free integer Gaussian elimination (zero overflow in Python int)."""
+    if not rows:
+        return 0
+    m = [list(r) for r in rows]
+    nrows = len(m)
+    ncols = len(m[0])
+    rank = 0
+    for col in range(ncols):
+        piv = next((r for r in range(rank, nrows) if m[r][col] != 0), None)
+        if piv is None:
+            continue
+        if piv != rank:
+            m[rank], m[piv] = m[piv], m[rank]
+        pv = m[rank][col]
+        pr = m[rank]
+        for r in range(rank + 1, nrows):
+            rv = m[r][col]
+            if rv != 0:
+                g = math.gcd(abs(pv), abs(rv))
+                a = pv // g
+                b = rv // g
+                row_r = m[r]
+                for c in range(col, ncols):
+                    row_r[c] = a * row_r[c] - b * pr[c]
+        rank += 1
+        if rank == nrows:
+            break
+    return rank
+
+
 def class_rank(active: list[int], points: list[tuple[int, ...]], subset) -> int:
     pos = {r: k for k, r in enumerate(active)}
-    rows = []
+    n = len(active)
+    rows: list[list[int]] = []
+    for a in range(4):
+        rows.append([int(points[r][a]) for r in active])
     for j in sorted(set(subset)):
-        row = [0] * len(active)
+        row = [0] * n
         row[pos[j]] = 1
         rows.append(row)
-    for a in range(4):
-        rows.append([points[r][a] for r in active])
-    return rank_q(rows) - 4
+    return rank_q_int(rows) - 4
 
 
 def _mat_mul_int(A, B):
@@ -628,10 +660,10 @@ def screen_2face_p2_and_dp1(
 # ---------------------------------------------------------------- certified regular star FRST
 
 _HULL_STRATEGIES = (
+    ("norm_QbbQcQ12", False, "Qbb Qc Q12"),
     ("plain", False, None),
+    ("affine_reduced_Q12", True, "Qbb Qc Q12"),
     ("affine_reduced", True, None),
-    ("affine_reduced_Q12", True, "Qt Qbb Qc Qz Q12"),
-    ("affine_reduced_QJ", True, "QJ Qbb Qc Qz"),
 )
 
 
@@ -671,17 +703,21 @@ def _facet_lower_cells(points, F, h, axes, strategy):
         scale = max(abs(x) for x in red) or Fraction(1)
         hcol = [float(x / scale) for x in red]
     else:
-        hcol = [float(h[i]) for i in F]
-    lifted = np.column_stack([coords, np.array(hcol)])
+        hv_f = np.array([float(h[i]) for i in F], dtype=float)
+        span = float(hv_f.max() - hv_f.min())
+        hcol = ((hv_f - hv_f.min()) / (span if span > 0.0 else 1.0)).tolist()
+    lifted = np.column_stack([coords, np.array(hcol, dtype=float)])
     try:
         hull = ConvexHull(lifted, qhull_options=options) if options else ConvexHull(lifted)
     except Exception:
         return None
     cells = set()
     for eq, simplex in zip(hull.equations, hull.simplices):
-        if eq[3] >= -1e-12:
+        if eq[3] >= -1e-11:
             continue
-        cells.add(tuple(sorted(F[k] for k in simplex)))
+        c = tuple(sorted(F[k] for k in simplex))
+        if det_q([points[i] for i in c]) != 0:
+            cells.add(c)
     return cells
 
 
@@ -750,15 +786,21 @@ def build_targeted_frst(
     tight_facets: list[int] | None = None,
     max_seeds: int = 6,
 ):
-    """Build deterministic rational heights realizing (target_ray, star_verts) and certify FRST."""
+    """Build strictly-convex rational heights realizing (target_ray, star_verts) and certify FRST.
+
+    Uses a strictly convex non-axis quartic + quadratic sum over R^4 plus the exact
+    piecewise-linear convex edge functional max(0, l_1, ..., l_k) for the target 2-face
+    polygon. Strict convexity on R^4 guarantees fineness (every active point is an extreme
+    point of the lower hull) while generic non-axis quartic terms break all parallelepiped
+    coplanarities.
+    """
     tight_set = frozenset(tight_facets) if tight_facets is not None else frozenset()
     face_members = (
         {i for i in P.active if tight_set <= P.tight[i]} if tight_set else set()
     )
 
-    # Precompute 2D edge functionals if targeting a 2-face star polygon
     edge_funcs = []
-    xy = {}
+    pair = (0, 1)
     if target_ray is not None and star_verts is not None:
         members = sorted(face_members)
         base = P.points[members[0]]
@@ -768,57 +810,86 @@ def build_targeted_frst(
             for a, b in combinations(range(4), 2)
             if rank_q([[d[a], d[b]] for d in diffs]) == 2
         )
-        xy = {i: (P.points[i][pair[0]], P.points[i][pair[1]]) for i in members}
-        S = xy[target_ray]
-        # Order star_verts counterclockwise around S
+
+        def _proj(pt):
+            return (pt[pair[0]], pt[pair[1]])
+
+        S = _proj(P.points[target_ray])
         cyc = list(star_verts)
-        if len(cyc) == 3 and _orient2d(xy[cyc[0]], xy[cyc[1]], xy[cyc[2]]) < 0:
+        if len(cyc) == 3 and _orient2d(_proj(P.points[cyc[0]]), _proj(P.points[cyc[1]]), _proj(P.points[cyc[2]])) < 0:
             cyc = [cyc[0], cyc[2], cyc[1]]
         for idx_e in range(len(cyc)):
-            p0 = xy[cyc[idx_e]]
-            p1 = xy[cyc[(idx_e + 1) % len(cyc)]]
-            # Edge equation: orient(p0, p1, X) > 0 inside, = 0 on edge, < 0 outside
+            p0 = _proj(P.points[cyc[idx_e]])
+            p1 = _proj(P.points[cyc[(idx_e + 1) % len(cyc)]])
             val_s = _orient2d(p0, p1, S)
             if val_s <= 0:
                 raise ValueError("Target ray not strictly inside oriented star polygon")
             edge_funcs.append((p0, p1, Fraction(val_s)))
 
-    primes = (10007, 10009, 10037, 10039, 10061, 10067)
+    base_dirs = [
+        (1, 0, 0, 0),
+        (0, 1, 0, 0),
+        (0, 0, 1, 0),
+        (0, 0, 0, 1),
+        (1, 2, -1, 3),
+        (2, -1, 3, 1),
+        (-1, 3, 2, -2),
+    ]
+    base_shifts = [
+        Fraction(1, 7),
+        Fraction(2, 11),
+        Fraction(3, 13),
+        Fraction(5, 17),
+        Fraction(7, 19),
+        Fraction(11, 23),
+        Fraction(13, 29),
+    ]
+    base_weights = [
+        Fraction(11, 10),
+        Fraction(13, 10),
+        Fraction(17, 10),
+        Fraction(19, 10),
+        Fraction(1, 50),
+        Fraction(1, 70),
+        Fraction(1, 90),
+    ]
+    pl_scales = (Fraction(500), Fraction(2000), Fraction(100), Fraction(10000), Fraction(250), Fraction(5000))
+
     for seed in range(max_seeds):
         h: dict[int, Fraction] = {}
-        p_mod = primes[seed % len(primes)]
+        shifts = [sh + Fraction(seed, 31 + 2 * idx) for idx, sh in enumerate(base_shifts)]
+        pl_w = pl_scales[seed % len(pl_scales)]
         for i in P.active:
             pt = P.points[i]
-            # Deterministic rational perturbation (small, generic)
-            q_val = sum((k + 1 + seed) * pt[k] * pt[k] for k in range(4))
-            jitter = Fraction(((i * (seed + 3) + 17) * (i + 11) + q_val) % p_mod, 10**6)
-            if target_ray is None:
-                h[i] = Fraction(q_val) + jitter
-            elif i == target_ray:
-                h[i] = Fraction(0)
-            elif i in star_verts:
-                h[i] = Fraction(1) + jitter / 100
-            elif i in face_members:
-                # Strictly positive outside the polygon: max_e (-orient(p0,p1,X)/val_s) > 0
-                out_dist = max(
-                    Fraction(-_orient2d(p0, p1, xy[i]), val_s)
-                    for p0, p1, val_s in edge_funcs
+            sc = sum(
+                w
+                * (
+                    (Fraction(dot(v, pt)) - sh) ** 2
+                    + Fraction(1, 20) * (Fraction(dot(v, pt)) - sh) ** 4
                 )
-                h[i] = Fraction(1) + Fraction(20) * max(Fraction(1, 10), out_dist) + jitter
+                for v, sh, w in zip(base_dirs, shifts, base_weights)
+            )
+            if target_ray is None:
+                h[i] = sc
             else:
-                h[i] = Fraction(5000) + Fraction(q_val, 10) + jitter
+                pr = (pt[pair[0]], pt[pair[1]])
+                pl_tri = max(
+                    [Fraction(0)]
+                    + [Fraction(-_orient2d(p0, p1, pr), val_s) for p0, p1, val_s in edge_funcs]
+                )
+                h[i] = pl_w * pl_tri + sc / Fraction(100)
         try:
             cones, walls, vol = star_triangulation_certified(P.points, h, P.active, P.normals)
         except ValueError:
             continue
         if target_ray is not None and star_verts is not None:
-            # Verify star_verts are EXACTLY the neighbors of target_ray inside the 2-face
-            nbrs_in_face = set()
-            for c in cones:
-                if target_ray in c:
-                    for x in c:
-                        if x != target_ray and x in face_members:
-                            nbrs_in_face.add(x)
+            nbrs_in_face = {
+                x
+                for c in cones
+                if target_ray in c
+                for x in c
+                if x != target_ray and x in face_members
+            }
             if nbrs_in_face != set(star_verts):
                 continue
         return cones, walls, vol, h, seed

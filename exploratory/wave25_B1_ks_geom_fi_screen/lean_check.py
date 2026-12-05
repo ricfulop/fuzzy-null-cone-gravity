@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 LEAN_BIN = Path("/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean")
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
-# Four live mutations that must fail compilation.
+# Six live mutations that must fail compilation.
 MUTATIONS = [
     (
         "m1_false_dp2_admissible",
@@ -35,6 +35,16 @@ MUTATIONS = [
         "34 + 166 = 2 * (2 + 93 + 5)",
         "34 + 165 = 2 * (2 + 93 + 5)",
     ),
+    (
+        "m5_false_c2_p2_adjunction",
+        "cy3C2DotDp 0 = -6",
+        "cy3C2DotDp 0 = 3",
+    ),
+    (
+        "m6_false_minimal_dual_h21_plus_zero",
+        "h21 + 6 ≤ l_M",
+        "h21 + 7 ≤ l_M",
+    ),
 ]
 
 
@@ -54,7 +64,6 @@ def verify_lean(write_status: bool = False) -> dict[str, object]:
     lean_file = HERE / "Certify.lean"
     source = lean_file.read_text(encoding="utf-8")
 
-    # Static bans
     if re.search(r"\bsorry\b", source):
         raise RuntimeError("Certify.lean contains 'sorry'")
     if "native_decide" in source:
