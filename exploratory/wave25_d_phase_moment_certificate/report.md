@@ -73,6 +73,12 @@ test suite independently enumerates endpoints, mutates an input to make the
 positive assertion fail, and checks tampering of every serialized headline
 field. No simulation or formalization was run.
 
+The audit follow-up pins the original design digest in the tests and scans
+artifact bytes for C0 and DEL control characters. Those checks explicitly
+exercise a semantically identical edit to the frozen JSON and four control
+byte injections. The original audited design and scientific handoff reproduce
+byte for byte on this branch.
+
 ## Honest Open Limits
 
 The optimization is sharp for the rectangular uncertainty set. Normalization

@@ -1,4 +1,5 @@
 from fractions import Fraction
+from hashlib import sha256
 from itertools import product
 from pathlib import Path
 from random import Random
@@ -26,6 +27,24 @@ def clean_bytecode():
 
 
 GATE_CASES = decode_json(GATE.read_bytes())["frozen_cases"]
+FROZEN_GATE_SHA256 = "0a9f4efde13539442e7f9eeb4df7b3b0967def707b5b275ee04bd25df961a40e"
+
+
+def assert_frozen_gate_bytes(data):
+    assert sha256(data).hexdigest() == FROZEN_GATE_SHA256, "Frozen design bytes changed"
+
+
+def test_frozen_design_digest():
+    assert_frozen_gate_bytes(GATE.read_bytes())
+    assert decode_json(HANDOFF.read_bytes())["design_gate_sha256"] == FROZEN_GATE_SHA256
+
+
+def test_frozen_design_detects_semantically_equal_mutation():
+    original = GATE.read_bytes()
+    changed = original + b"\n"
+    assert decode_json(changed) == decode_json(original)
+    with pytest.raises(AssertionError, match="Frozen design bytes changed"):
+        assert_frozen_gate_bytes(changed)
 
 
 @pytest.mark.parametrize("case", GATE_CASES, ids=[case["id"] for case in GATE_CASES])
@@ -129,13 +148,29 @@ def test_committed_handoff_and_every_headline():
             check_tamper(case, key)
 
 
+def assert_no_control_bytes(data, name):
+    assert not any(value not in (9, 10) and (value < 32 or value == 127) for value in data), (
+        f"Forbidden control byte in {name}"
+    )
+
+
+@pytest.mark.parametrize("value", [0, 13, 31, 127])
+def test_control_byte_mutation(value):
+    original = b"field\tvalue\n"
+    assert_no_control_bytes(original, "fixture")
+    with pytest.raises(AssertionError, match="Forbidden control byte"):
+        assert_no_control_bytes(original + bytes([value]), "fixture")
+
+
 def test_artifact_hygiene():
     banned = "".join(map(chr, [111, 114, 120]))
     for file in FOLDER.iterdir():
         if file.is_file():
-            assert banned not in file.read_text(encoding="utf-8").casefold(), file
+            payload = file.read_bytes()
+            assert_no_control_bytes(payload, file.name)
+            assert banned not in payload.decode("utf-8").casefold(), file
             if file.suffix == ".json":
-                decode_json(file.read_bytes())
+                decode_json(payload)
     decisions = Path(FOLDER / "decisions.tsv").read_text(encoding="utf-8").splitlines()
     assert len(decisions) == len(set(decisions))
     assert all(line.count("\t") == 1 for line in decisions)
