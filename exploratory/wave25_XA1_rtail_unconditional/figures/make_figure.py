@@ -170,11 +170,10 @@ def main() -> None:
 
     # Summary box of all 4 certified preregistered ladder rungs
     summary_txt = (
-        "Preregistered Ladder (All l, All m >= M):\n"
+        "All-l, All-m >= M Certification:\n"
         "  c1 = 28.0033 : REFUTED (b = 308.61)\n"
-        "  c1 = 28.01   : CERTIFIED (Ig1 & Ig2)\n"
-        "  c1 = 28.1    : CERTIFIED (Ig1 & Ig2)\n"
-        "  c1 = 29, 30  : CERTIFIED (Ig1 & Ig2)\n"
+        "  c1 in [28.0034, 30] : CERTIFIED\n"
+        "  (28.0034, 28.01, 28.1, 29, 30; Ig1 & Ig2)\n"
         "Zero uncertified gaps anywhere"
     )
     ax2.text(

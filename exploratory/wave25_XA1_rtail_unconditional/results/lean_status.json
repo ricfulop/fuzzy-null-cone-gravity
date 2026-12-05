@@ -8,7 +8,7 @@
   "warnings": 0,
   "sorry_count": 0,
   "native_decide_count": 0,
-  "theorem_count": 20,
+  "theorem_count": 23,
   "theorems": [
     "phi_boundary_zeros_universal",
     "P_deriv_at_0_equals_lead_cinf",
@@ -29,7 +29,10 @@
     "t1_ig2_leibniz_contraction_universal",
     "linear_in_inv_nu2_convexity",
     "bstar_remainder_cancellation_universal",
-    "t2_ig2_D_l_monotonicity_universal"
+    "t2_ig2_D_l_monotonicity_universal",
+    "quadratic_discriminant_positivity_universal",
+    "phi_affine_in_c1_universal",
+    "affine_convex_positivity_universal"
   ],
   "used_axioms": [
     "Classical.choice",
@@ -37,8 +40,8 @@
     "propext"
   ],
   "axioms_subset_allowed": true,
-  "mutations_total": 8,
-  "mutations_rejected": 8,
+  "mutations_total": 10,
+  "mutations_rejected": 10,
   "mutations": [
     {
       "id": "M1_wrong_mu_factorization_coeff",
@@ -77,6 +80,16 @@
     },
     {
       "id": "M8_relax_t2_ig2_l_floor",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M9_relax_quadratic_discriminant_to_3AD",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M10_relax_convex_sum_zero",
       "rejected": true,
       "returncode": 1
     }

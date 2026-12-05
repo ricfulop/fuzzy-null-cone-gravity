@@ -108,6 +108,16 @@ def main() -> None:
             "theorem t2_ig2_D_l_monotonicity_universal (l : Int) (hl : l ≥ 201) :",
             "theorem t2_ig2_D_l_monotonicity_universal (l : Int) (hl : l ≥ 200) :",
         ),
+        (
+            "M9_relax_quadratic_discriminant_to_3AD",
+            "(hA : A > 0) (hdisc : 4 * A * D > B * B) :",
+            "(hA : A > 0) (hdisc : 3 * A * D > B * B) :",
+        ),
+        (
+            "M10_relax_convex_sum_zero",
+            "(hwa : wa ≥ 0) (hwb : wb ≥ 0) (hsum : wa + wb > 0) :",
+            "(hwa : wa ≥ 0) (hwb : wb ≥ 0) (hsum : wa + wb ≥ 0) :",
+        ),
     ]
 
     mut_results = []

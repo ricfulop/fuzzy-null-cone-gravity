@@ -63,19 +63,35 @@ def test_t4_direct_finite_l_spotchecks_and_wigner_unitarity() -> None:
         assert row["exact_quadrature"] > row["certified_analytic_lb"] > 0.0
 
 
-def test_t5_lean_20_theorems_and_8_live_mutations() -> None:
+def test_t5_lean_23_theorems_and_10_live_mutations() -> None:
     lean = _load(RESULTS / "lean_status.json")
     assert lean["returncode"] == 0
     assert lean["imports"] == ["Init"]
     assert lean["warnings"] == 0
     assert lean["sorry_count"] == 0
     assert lean["native_decide_count"] == 0
-    assert lean["theorem_count"] >= 20
+    assert lean["theorem_count"] >= 23
     assert lean["axioms_subset_allowed"] is True
-    assert lean["mutations_total"] >= 8
+    assert lean["mutations_total"] >= 10
     assert lean["mutations_rejected"] == lean["mutations_total"]
     for m in lean["mutations"]:
         assert m["rejected"] is True and m["returncode"] != 0
+
+
+def test_continuum_28p0034_to_30_quadratic_discriminant_certified() -> None:
+    c = _load(RESULTS / "continuum_28p0034_to_30.json")
+    assert c["endpoint_28p0034_unconditional_certified"] is True
+    assert c["endpoint_30_unconditional_certified"] is True
+    assert c["continuum_28p0034_to_30_certified_all_l_all_m"] is True
+    assert c["gap_above_c1_crit"] < 1e-4
+    t3 = c["endpoint_28p0034_details"]["T3"]
+    assert t3["ig1"]["certified"] is True
+    assert t3["ig2"]["certified"] is True
+    assert t3["ig2"]["finite_18_Bcut"]["min_disc_ratio_4AD_over_B2"] > 1e5
+    assert t3["ig2"]["tail_quadratic_ge_Bcut"]["discriminant_ratio_4AD_over_B2"] > 1e9
+    spots = c["direct_quadrature_spotchecks_28p0034"]
+    assert len(spots) == 6
+    assert all(s["strictly_positive"] and s["exact_quadrature"] > 0.0 for s in spots)
 
 
 def test_figure_arial_only_and_reproduce_check() -> None:

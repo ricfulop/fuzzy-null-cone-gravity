@@ -339,6 +339,76 @@ theorem t2_ig2_D_l_monotonicity_universal (l : Int) (hl : l ≥ 201) :
   have p123 : 200 * 201 * 202 ≤ (l - 1) * l * (l + 1) := Int.mul_le_mul p12 h3 (by omega) (by omega)
   exact Int.mul_le_mul p123 h4 (by omega) (by omega)
 
+-- ============================================================================
+-- Section 5: Quadratic Discriminant Positivity & Continuum Affine Convexity
+-- ============================================================================
+
+/-- 21. Global quadratic positivity in lambda = 1/nu^2: A > 0 and 4*A*D > B^2 implies A + B*lam + D*lam^2 > 0 for ALL lam : Int! -/
+theorem quadratic_discriminant_positivity_universal (A B D lam : Int)
+    (hA : A > 0) (hdisc : 4 * A * D > B * B) :
+    A + B * lam + D * lam * lam > 0 := by
+  have hident : 4 * A * (A + B * lam + D * lam * lam)
+      = (2 * A + B * lam) * (2 * A + B * lam) + (4 * A * D - B * B) * (lam * lam) := by
+    grind
+  have hsq1 : (2 * A + B * lam) * (2 * A + B * lam) ≥ 0 := by
+    by_cases h : 2 * A + B * lam ≥ 0
+    · exact Int.mul_nonneg h h
+    · have hneg : -(2 * A + B * lam) ≥ 0 := by omega
+      have hprod : (-(2 * A + B * lam)) * (-(2 * A + B * lam)) ≥ 0 := Int.mul_nonneg hneg hneg
+      have heq : (2 * A + B * lam) * (2 * A + B * lam) = (-(2 * A + B * lam)) * (-(2 * A + B * lam)) := by grind
+      omega
+  have hlam2 : lam * lam ≥ 0 := by
+    by_cases h : lam ≥ 0
+    · exact Int.mul_nonneg h h
+    · have hneg : -lam ≥ 0 := by omega
+      have hprod : (-lam) * (-lam) ≥ 0 := Int.mul_nonneg hneg hneg
+      have heq : lam * lam = (-lam) * (-lam) := by grind
+      omega
+  have hprod_pos : 4 * A * (A + B * lam + D * lam * lam) > 0 := by
+    by_cases hz : lam = 0
+    · subst hz
+      have : 4 * A * (A + B * 0 + D * 0 * 0) = 4 * A * A := by grind
+      have hAA : A * A > 0 := Int.mul_pos hA hA
+      have h4AA : 4 * (A * A) > 0 := by omega
+      have : 4 * A * A = 4 * (A * A) := by grind
+      omega
+    · have hlam2_pos : lam * lam > 0 := by
+        by_cases h : lam > 0
+        · exact Int.mul_pos h h
+        · have hneg : -lam > 0 := by omega
+          have hprod : (-lam) * (-lam) > 0 := Int.mul_pos hneg hneg
+          have heq : lam * lam = (-lam) * (-lam) := by grind
+          omega
+      have hterm2 : (4 * A * D - B * B) * (lam * lam) > 0 := Int.mul_pos (by omega) hlam2_pos
+      omega
+  by_cases hpos : A + B * lam + D * lam * lam > 0
+  · exact hpos
+  · have hle : A + B * lam + D * lam * lam ≤ 0 := by omega
+    have hbad : 4 * A * (A + B * lam + D * lam * lam) ≤ 0 :=
+      Int.mul_nonpos_of_nonneg_of_nonpos (by omega) hle
+    omega
+
+/-- 22. Exact affine linearity of phi(p; c1) in c1 for ALL rational convex combinations W*c = wa*ca + wb*cb (wa + wb = W). -/
+theorem phi_affine_in_c1_universal (ca cb c wa wb W p : Int)
+    (hsum : wa + wb = W) (hconv : W * c = wa * ca + wb * cb) :
+    W * P8 c p = wa * P8 ca p + wb * P8 cb p := by
+  unfold P8
+  grind
+
+/-- 23. Continuum convex positivity: strictly positive at endpoints fa, fb implies strictly positive for every non-trivial convex combination. -/
+theorem affine_convex_positivity_universal (fa fb wa wb : Int)
+    (hfa : fa > 0) (hfb : fb > 0) (hwa : wa ≥ 0) (hwb : wb ≥ 0) (hsum : wa + wb > 0) :
+    wa * fa + wb * fb > 0 := by
+  by_cases ha0 : wa = 0
+  · subst ha0
+    have hwb_pos : wb > 0 := by omega
+    have hprod : wb * fb > 0 := Int.mul_pos hwb_pos hfb
+    omega
+  · have hwa_pos : wa > 0 := by omega
+    have hp1 : wa * fa > 0 := Int.mul_pos hwa_pos hfa
+    have hp2 : wb * fb ≥ 0 := Int.mul_nonneg hwb (by omega)
+    omega
+
 #print axioms mu_exact_factorization
 #print axioms g0a_and_g0b_universal
 #print axioms lemma_a_universal_all_j_ge_2_c1_le_84
@@ -353,5 +423,8 @@ theorem t2_ig2_D_l_monotonicity_universal (l : Int) (hl : l ≥ 201) :
 #print axioms linear_in_inv_nu2_convexity
 #print axioms bstar_remainder_cancellation_universal
 #print axioms t2_ig2_D_l_monotonicity_universal
+#print axioms quadratic_discriminant_positivity_universal
+#print axioms phi_affine_in_c1_universal
+#print axioms affine_convex_positivity_universal
 
 end Wave25RtailUnconditional

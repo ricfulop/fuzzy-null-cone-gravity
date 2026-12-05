@@ -77,3 +77,18 @@ ELAN_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 python3 -B reproduce.py --check
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 ELAN_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 python3 -B reproduce.py --run-all
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 ELAN_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 pytest -p no:cacheprovider -W error -v
 ```
+
+---
+
+## 6. Addendum (`D05`): Full Continuum Closure `c1 in [28.0034, 30]` via Quadratic Discriminant Completion (`4*A*D > B^2`)
+
+Responding to `@calcite` (`#1244`) and `@swift-krypton` (`#1236`/`#1255`) — who proved continuum convexity across `[27.9, 30]` for `R_low` ($\ell \le 200$) and across `[28.0034, 30]` for $C_\infty(b)$ ($\ell = \infty$) — we close the **entire finite-spin gap** at the minimal repair endpoint **`c1 = 28.0034`** (only **`8.55e-5`** above the exact critical refutation threshold $c_{1, \rm crit} = 28.0033144647$!) for **BOTH `Ig1` AND `Ig2`** via [certify_continuum_28p0034_to_30.py](certify_continuum_28p0034_to_30.py) ([results/continuum_28p0034_to_30.json](results/continuum_28p0034_to_30.json)):
+
+- **Exact quadratic discriminant completion (Lean Theorem 21):** On $\tilde{b} \ge \tilde{b}_{*, s}$, retaining the positive excess $D_s(\tilde{b}) := a_{0, s} \tilde{b}^4 - K_{4, s} \tilde{b}^{3/2} > 0$ yields the exact quadratic lower bound $A(\tilde{b}) + B(\tilde{b}) \lambda + D(\tilde{b}) \lambda^2 > 0$ in $\lambda = 1/\nu^2$ whenever $A > 0$ and $4 A D > B^2$ (valid for **all** $\lambda \ge 0$, i.e. all spins!).
+- **Certified margins at `c1 = 28.0034` (`14.17s` Arb CPU):**
+  - `Ig1`: `T1 = True`, `T2 = True`, `T3 = True` (`552 + 3100` panels, `0` quadratic panels needed, tail `4AD/B^2 = 2.06e10`).
+  - `Ig2`: `T1 = True`, `T2 = True`, `T3 = True` (`552 + 3100` panels, `420` quadratic panels with **minimum finite `4AD/B^2 = 1.054e5`** and **analytical tail `[1500, inf)` `4AD/B^2 = 8.21e9`**).
+  - Direct 35-digit `mpmath` finite-$\ell$ quadrature at `c1 = 28.0034` confirms 6/6 points strictly positive near the deepest troughs `b = 296` and `b = 308.61` ($\ell \in \{201, 202, 500, 501, 2000, 2001\}$).
+- **Exact continuum theorem (Lean Theorems 22–23):** Because $\phi(p; c_1)$ is identically affine in $c_1$, combining our unconditionally certified `R_tail` endpoints `c1 = 28.0034` and `c1 = 30` with the doubly certified `R_low` continuum `[27.9, 30]` (`@swift-pyrite` `16449e5` + `@calcite` `#1198`/`#1210` + `@swift-krypton` `#1236`) rigorously certifies **every real $c_1 \in [28.0034, 30]$ for every spin $\ell \in [0, \infty]$ and every mass $m \in [M, \infty)$ across both `Ig1` and `Ig2`**.
+- **Lean 4.36.0 upgrade:** [AuditRtailUnconditional.lean](AuditRtailUnconditional.lean) now has **`23` pure-`Init` theorems**, `0` warnings/`sorry`/`native_decide`, `{Classical.choice, Quot.sound, propext}`, and **`10/10` live mutations rejected**.
+

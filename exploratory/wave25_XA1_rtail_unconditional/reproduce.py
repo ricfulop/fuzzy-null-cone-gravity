@@ -63,6 +63,7 @@ def _check_clean_ancestry() -> bool:
 def build_handoff_dict() -> dict[str, Any]:
     gate = _strict_json_load(HERE / "design_gate.json")
     rtail = _strict_json_load(RESULTS / "rtail_unconditional_results.json")
+    cont = _strict_json_load(RESULTS / "continuum_28p0034_to_30.json")
     lean = _strict_json_load(RESULTS / "lean_status.json")
     fig_audit = _strict_json_load(RESULTS / "figure_font_audit.json")
 
@@ -119,6 +120,11 @@ def build_handoff_dict() -> dict[str, Any]:
                 and r280034["T3"]["t3_ig1_certified"]
             ),
             "c1_28p0034_exploratory_ig2_linear_t3_certified": r280034["T3"]["t3_ig2_certified"],
+            "c1_28p0034_quadratic_unconditional_certified": cont["endpoint_28p0034_unconditional_certified"],
+            "continuum_28p0034_to_30_certified_all_l_all_m": cont["continuum_28p0034_to_30_certified_all_l_all_m"],
+            "c1_28p0034_gap_above_c1_crit": cont["gap_above_c1_crit"],
+            "c1_28p0034_ig2_min_4AD_over_B2": cont["endpoint_28p0034_details"]["T3"]["ig2"]["finite_18_Bcut"]["min_disc_ratio_4AD_over_B2"],
+            "c1_28p0034_ig2_tail_4AD_over_B2": cont["endpoint_28p0034_details"]["T3"]["ig2"]["tail_quadratic_ge_Bcut"]["discriminant_ratio_4AD_over_B2"],
             "t4_spotcheck_count": rtail["t4_crosscheck"]["spotcheck_count"],
             "t4_all_spotchecks_pass": rtail["t4_crosscheck"]["all_direct_spotchecks_above_lower_bound"],
             "t4_max_wigner_d_2_minus2_sampled": rtail["t4_crosscheck"]["max_wigner_d_2_minus2_sampled"],
@@ -197,6 +203,11 @@ def run_all_stages() -> None:
             "uv", "run", "--isolated", "--no-project",
             "--with", "python-flint", "--with", "mpmath",
             "python3", "-B", "certify_rtail_unconditional.py",
+        ],
+        [
+            "uv", "run", "--isolated", "--no-project",
+            "--with", "python-flint", "--with", "mpmath",
+            "python3", "-B", "certify_continuum_28p0034_to_30.py",
         ],
         [sys.executable, "-B", "lean_verify.py"],
         [sys.executable, "-B", "figures/make_figure.py"],
