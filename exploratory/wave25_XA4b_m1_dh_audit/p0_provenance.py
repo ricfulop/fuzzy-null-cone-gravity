@@ -14,14 +14,16 @@ import tarfile
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+import sys  # noqa: E402
+sys.path.insert(0, HERE)
+import strict_json  # noqa: E402
 REPO = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=HERE, capture_output=True, text=True,
                       check=True).stdout.strip()
 LANE = "exploratory/wave25_A4b_sm_matching_enclosure"
 
 
 def gate():
-    with open(os.path.join(HERE, "design_gate.json")) as fh:
-        return json.load(fh)
+    return strict_json.load_path(HERE, "design_gate.json")
 
 
 def git(*a, check=True):

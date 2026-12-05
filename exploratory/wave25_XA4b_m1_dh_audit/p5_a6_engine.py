@@ -27,13 +27,15 @@ from fractions import Fraction as Fr
 import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+import sys  # noqa: E402
+sys.path.insert(0, HERE)
+import strict_json  # noqa: E402
 N = 4
 d = sp.KroneckerDelta
 
 
 def conventions():
-    with open(os.path.join(HERE, "p5_conventions_results.json")) as fh:
-        c = json.load(fh)
+    c = strict_json.load_path(HERE, "p5_conventions_results.json")
     assert c["sphere_S2_R"] == "2" and c["lichnerowicz_half_gg_Omega_equals_minus_R_over_4"]
     return sp.Integer(c["vector_Omega_equals_s_R_s"]), sp.Rational(c["spinor_Omega_equals_c_gamma_gamma_R_c"])
 

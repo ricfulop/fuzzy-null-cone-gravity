@@ -45,3 +45,11 @@ def test_fail_closed_inputs():
         V.verdict({**ALL, "P1": "PASS"}, True)
     with pytest.raises(TypeError):
         V.verdict(ALL, 1)
+
+
+def test_strict_json_rejects_nan_and_duplicate_keys():
+    import strict_json
+    assert strict_json.loads('{"a": 1}') == {"a": 1}
+    for bad in ('{"a": NaN}', '{"a": Infinity}', '{"a": 1, "a": 2}', '{"x": {"b": 1, "b": 1}}'):
+        with pytest.raises(ValueError):
+            strict_json.loads(bad)

@@ -20,10 +20,8 @@ def no_bytecode():
 
 
 def load(name):
-    def bad(x):
-        raise ValueError(x)
-    with open(os.path.join(HERE, name)) as fh:
-        return json.loads(fh.read(), parse_constant=bad)
+    import strict_json
+    return strict_json.load_path(HERE, name)
 
 
 def test_p2_recompute_matches_committed():

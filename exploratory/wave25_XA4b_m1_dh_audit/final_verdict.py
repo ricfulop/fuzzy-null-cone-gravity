@@ -10,6 +10,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import strict_json  # noqa: E402
 import verdict as V  # noqa: E402
 
 RESULTS = {"P0": "p0_results.json", "P1": "p1_results.json", "P2": "p2_results.json", "P3": "p3_results.json",
@@ -28,10 +29,7 @@ AMENDMENTS = [
 
 
 def load(name):
-    def bad(x):
-        raise ValueError(x)
-    with open(os.path.join(HERE, name)) as fh:
-        return json.loads(fh.read(), parse_constant=bad)
+    return strict_json.load_path(HERE, name)
 
 
 def sha(name):

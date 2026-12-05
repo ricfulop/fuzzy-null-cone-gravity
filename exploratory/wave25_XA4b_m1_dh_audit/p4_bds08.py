@@ -17,6 +17,9 @@ import os
 import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+import sys  # noqa: E402
+sys.path.insert(0, HERE)
+import strict_json  # noqa: E402
 KEYS = ("RF2", "RicFF", "RiemFF", "divF2")
 
 
@@ -31,10 +34,7 @@ def bds08_alpha_over_pi_m2():
 
 
 def run(spin_override=None):
-    def bad(x):
-        raise ValueError(x)
-    with open(os.path.join(HERE, "p5_a6_results.json")) as fh:
-        p5 = json.loads(fh.read(), parse_constant=bad)["L_alpha_over_pi_m2"]
+    p5 = strict_json.load_path(HERE, "p5_a6_results.json")["L_alpha_over_pi_m2"]
     spin, scal = bds08_alpha_over_pi_m2()
     if spin_override:
         spin.update(spin_override)
