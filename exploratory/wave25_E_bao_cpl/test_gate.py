@@ -1639,3 +1639,29 @@ def test_a14_the_covariance_symmetry_guard_of_g2a_is_two_way_as_in_a11_and_a12(p
 
     assert gate._cov_matches_sigmas(record(c_op)) is True
     assert gate._cov_matches_sigmas(record(c_po)) is False
+
+
+def test_a14_the_portable_one_ulp_g2a_fixture_of_board_2336_passes_and_is_not_exactly_symmetric():
+    # Board #2336 (krypton): the archived G2a Hessian with H[1][1] set from a hex literal, and a Cov pair one ulp apart,
+    # stored as hex literals so the replay does not depend on the rounding of a linked LAPACK inverse. A12 and A14 grade it
+    # PASS; A13 failed it on cov_is_twice_inverse_hessian alone.
+    d = _design()
+    fit = copy.deepcopy(gate.load_json_strict(gate.CALIBRATION_PATH)["fit"])
+    fit["hessian"][1][1] = float.fromhex("0x1.9470251769901p+4")
+    c00 = float.fromhex("0x1.375556d7ad117p-14")
+    c01 = float.fromhex("-0x1.7ff2b00fa0e22p-8")
+    c10 = float.fromhex("-0x1.7ff2b00fa0e23p-8")
+    c11 = float.fromhex("0x1.154294bc464f8p-1")
+    fit["cov"] = [[c00, c01], [c10, c11]]
+    s_om, s_p = float(np.sqrt(c00)), float(np.sqrt(c11))
+    fit["sigma_omega_m"], fit["sigma_p_mpc"] = s_om, s_p
+    fit["correlation"] = c01 / (s_om * s_p)
+    assert c01 != c10
+    assert gate._cov_is_exactly_symmetric(fit["cov"]) is False
+    checks = gate.g2a_checks(fit, d)
+    assert checks["sigma_and_correlation_match_cov"] is True
+    assert checks["cov_is_twice_inverse_hessian"] is True
+    assert checks["hessian_exactly_symmetric"] is True
+    assert checks["hessian_positive_definite"] is True
+    assert checks["all"] is True
+    assert gate.judge_g2a(fit, d) == "PASS"
