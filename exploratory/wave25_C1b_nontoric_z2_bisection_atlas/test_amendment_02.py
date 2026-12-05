@@ -223,6 +223,46 @@ def test_helix_9385_n2_evaluate_from_result_files_and_raw_file_tampers() -> None
             vg2.load_json_strict(unf_p)
 
 
+def test_cipher_9802_arbitrary_and_negative_hypercharge_forgeries_rejected() -> None:
+    """Proactively verify that @cipher #9802-class hypercharge forgeries (arbitrary positive h=5427/2246
+    or negative h=-3557/2246 on B1, even after re-pinning SHA-256 and flipping zero_forced_fixed_components)
+    are ALWAYS rejected to C1B_INCOMPLETE_OR_FAILED by evaluate_from_result_files()."""
+    with tempfile.TemporaryDirectory(prefix="c1b_9802_forgery_") as tmp:
+        tmp_lane = Path(tmp) / "lane"
+        shutil.copytree(LANE_DIR, tmp_lane, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        atlas_p = tmp_lane / "results" / "f2_f3_atlas_615.json"
+        amend2_p = tmp_lane / "design_gate_amendment_02.json"
+        orig_atlas = json.loads(atlas_p.read_text(encoding="utf-8"))
+        orig_amend2 = json.loads(amend2_p.read_text(encoding="utf-8"))
+
+        # Forgery A (positive arbitrary h = 5427/4492 => n_D3 = 611847/4492 - 5427/4492 = 135)
+        # Forgery B (negative h = -3557/4492 => n_D3 = 611847/4492 + 3557/4492 = 137)
+        for label, y_norm_str, target_nd3 in (
+            ("positive_arbitrary_h", "5427/4492", "135"),
+            ("negative_h", "-3557/4492", "137"),
+        ):
+            atlas_obj = copy.deepcopy(orig_atlas)
+            b1_row = next(c for c in atlas_obj["atlas_candidates"] if c["candidate_id"] == "A_m2_d3_g0_a1")
+            b1_row["zero_forced_fixed_components"] = True
+            b1_row["n_d3_best_algebraic"] = target_nd3
+            b1_row["obstruction_codes"] = []
+            b1_row["diagnostics"]["best_integral_Y_found"] = True
+            b1_row["diagnostics"]["best_Y_shift_info"] = {
+                "k_num": 1,
+                "y_norm": y_norm_str,
+                "n_d3": target_nd3,
+            }
+            atlas_p.write_text(json.dumps(atlas_obj, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            amend2_obj = copy.deepcopy(orig_amend2)
+            amend2_obj["raw_result_files_sha256"]["results/f2_f3_atlas_615.json"] = _sha256(atlas_p)
+            amend2_p.write_text(json.dumps(amend2_obj, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+            res = vg2.evaluate_from_result_files(tmp_lane)
+            assert res["verdict"] == "C1B_INCOMPLETE_OR_FAILED", f"{label} bypass succeeded: {res}"
+            assert any("disallowed hypercharge y_norm" in r for r in res["reasons"])
+            assert any("zero_forced_fixed_components" in r for r in res["reasons"])
+
+
 def test_amendment_02_all_five_verdicts_reachable() -> None:
     ev, gate, amend1 = _make_full_evidence()
     assert vg2.evaluate_verdict_guarded_v2(ev, gate, amend1)["verdict"] == "C1B_OBSTRUCTED_SCOPED"

@@ -237,6 +237,7 @@ def _cross_verify_candidate_diagnostics(cand: dict[str, Any]) -> list[str]:
         errs.append(f"{cid}: ker_iota_star_minus2_exists={cand['ker_iota_star_minus2_exists']} != derived {derived_hyper}")
 
     # 5. Exact D3 tadpole algebraic identity: n_D3 = chi(Y4)/24 - (1/2)*G_alg^2
+    # plus strict quantized hypercharge shift validation (blocking @cipher #9802 arbitrary/negative h forgeries!)
     chi_y4 = vg1._strict_int(dg["chi_y4"], f"{cid}.diagnostics.chi_y4")
     chi24 = Fraction(chi_y4, 24)
     if vg1._strict_frac(dg["chi_y4_over_24"], f"{cid}.diagnostics.chi_y4_over_24") != chi24:
@@ -247,9 +248,53 @@ def _cross_verify_candidate_diagnostics(cand: dict[str, Any]) -> list[str]:
         errs.append(f"{cid}: n_d3_no_Y={dg['n_d3_no_Y']} != chi/24 - G4^2/2 = {derived_nd3_no_y}")
     if vg1._strict_int(dg["n_d3_denom"], f"{cid}.diagnostics.n_d3_denom") != derived_nd3_no_y.denominator:
         errs.append(f"{cid}: n_d3_denom mismatch")
-    if not vg1._strict_bool(dg["best_integral_Y_found"], f"{cid}.diagnostics.best_integral_Y_found"):
+
+    best_y_found = vg1._strict_bool(dg["best_integral_Y_found"], f"{cid}.diagnostics.best_integral_Y_found")
+    best_y_info = dg.get("best_Y_shift_info")
+    allowed_y_norms = frozenset({Fraction(1, 1), Fraction(1, 5), Fraction(6, 5), Fraction(3, 5)})
+    if not best_y_found:
+        if best_y_info is not None:
+            errs.append(f"{cid}: best_integral_Y_found=False requires best_Y_shift_info=None")
         if vg1._strict_frac(cand["n_d3_best_algebraic"], f"{cid}.n_d3_best_algebraic") != derived_nd3_no_y:
             errs.append(f"{cid}: n_d3_best_algebraic={cand['n_d3_best_algebraic']} != {derived_nd3_no_y}")
+    else:
+        if not isinstance(best_y_info, dict) or set(best_y_info.keys()) != {"k_num", "y_norm", "n_d3"}:
+            errs.append(f"{cid}: best_integral_Y_found=True requires exact best_Y_shift_info keys {{k_num, y_norm, n_d3}}")
+        else:
+            k_num = vg1._strict_int(best_y_info["k_num"], f"{cid}.best_Y_shift_info.k_num")
+            y_norm = vg1._strict_frac(best_y_info["y_norm"], f"{cid}.best_Y_shift_info.y_norm")
+            y_nd3 = vg1._strict_frac(best_y_info["n_d3"], f"{cid}.best_Y_shift_info.n_d3")
+            if k_num < 0:
+                errs.append(f"{cid}: negative hypercharge integer k_num={k_num}")
+            if y_norm <= 0 or y_norm not in allowed_y_norms:
+                errs.append(f"{cid}: disallowed hypercharge y_norm={y_norm} not in frozen family {sorted(str(x) for x in allowed_y_norms)}")
+            derived_with_y = derived_nd3_no_y - Fraction(k_num * k_num, 1) * y_norm
+            if derived_with_y.denominator != 1 or derived_with_y < 0:
+                errs.append(f"{cid}: derived hypercharge-shifted n_D3={derived_with_y} is not a non-negative integer")
+            if y_nd3 != derived_with_y or vg1._strict_frac(cand["n_d3_best_algebraic"], f"{cid}.n_d3_best_algebraic") != derived_with_y:
+                errs.append(f"{cid}: n_d3_best_algebraic mismatch against derived hypercharge-shifted {derived_with_y}")
+
+    # 6. Cross-verify zero_forced_fixed_components & Prime-Bezout G_alg^2 directly from base_params!
+    fam = cand["family"]
+    if fam == "family_A":
+        expected_zero_fixed = not (bp["d"] > bp["m"])
+    elif fam == "family_B":
+        expected_zero_fixed = False
+    elif fam == "family_C":
+        expected_zero_fixed = False
+    elif fam == "family_D" and bp.get("subfamily") == "D1":
+        expected_zero_fixed = not (bp["a2"] >= 1 or (bp["a1"] == 1 and bp["a2"] == 0))
+    elif fam == "family_D" and bp.get("subfamily") == "D2":
+        expected_zero_fixed = not (bp["d1"] > bp["m1"] or bp["d2"] > bp["m2"])
+    else:
+        expected_zero_fixed = None
+    if expected_zero_fixed is not None and cand["zero_forced_fixed_components"] != expected_zero_fixed:
+        errs.append(f"{cid}: zero_forced_fixed_components={cand['zero_forced_fixed_components']} contradicts geometric ruling bound {expected_zero_fixed}")
+
+    if m_tot in (2, 3, 4):
+        exp_g4_sq = Fraction(2340, 1747 - 312 * m_tot)
+        if g4_sq != exp_g4_sq:
+            errs.append(f"{cid}: g4_sq_alg_min={g4_sq} != universal tower {exp_g4_sq}")
     return errs
 
 
