@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D102).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D103).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -2543,6 +2543,122 @@ def test_T22_a_tampered_box_edge_string_is_caught(gates):
     corners["S_min"] = text[:-1] + ("0" if text[-1] != "0" else "1")
     fails, _ = rp.check_T22(tampered)
     assert any(f.startswith("IO 0 S_min: shown") for f in fails)
+
+
+# ---------------------------------------------------------------- T31_handoff, the handoff by reference (D103)
+
+HANDOFF_MEASURED_FAILS = ["M5"]   # measured on the base gates at D103; not a kill check
+
+
+def _handoff(gates):
+    return rp.handoff_object(gates[0], gates[1])
+
+
+def _rec(handoff, gate_name, name):
+    return next(r for r in handoff[gate_name] if r["name"] == name)
+
+
+def test_T31_handoff_passes_on_the_base_run_and_is_not_a_kill_check(gates):
+    fails, record = rp.run_checks(gates[0], gates[1])
+    assert fails["T31_handoff"] == []
+    assert "T31_handoff" not in rp.KILL_CHECKS
+    assert record["handoff"] == _handoff(gates)
+
+
+def test_T31_handoff_carries_each_gate_boundary_by_reference_and_nothing_else(gates):
+    gate28, gate29 = gates
+    handoff = _handoff(gates)
+    assert [r["name"] for r in handoff["design_gate_v2_8.json"]] == [r["id"] for r in gate28["boundary_references"]]
+    assert len(handoff["design_gate_v2_8.json"]) == 6 and len(handoff["design_gate_v2_9.json"]) == 9
+    for rec in handoff["design_gate_v2_9.json"]:
+        ref = next(r for r in gate29["boundary_references"] if r["id"] == rec["name"])
+        if rec["rule"] == "rules.box_range":
+            assert set(rec) == set(rp.HANDOFF_BOX_KEYS) and rec["inclusion"] == "closed"
+            assert ref["in_box_side"].startswith("closed:") and ref["FAIL_side"].startswith("open:")
+        else:
+            assert set(rec) == set(rp.HANDOFF_FLOOR_KEYS) and rec["kind"] == ref["kind"]
+        assert (rec["ordering"], rec["lightest_eV"], rec["corner"]) == (ref["ordering"], ref["lightest_eV"], ref["corner"])
+
+
+def test_T31_handoff_names_the_two_T31_edges_by_ordering_lightest_corner_and_inclusion(gates):
+    named = {r["name"]: r for r in _handoff(gates)["design_gate_v2_8.json"]}
+    assert named["S_min(NO, 0.0225)"] == {"name": "S_min(NO, 0.0225)", "rule": "rules.box_range", "ordering": "NO",
+                                          "lightest_eV": "0.0225", "corner": "min", "inclusion": "closed"}
+    assert named["S_max(NO, 0.0225)"] == {"name": "S_max(NO, 0.0225)", "rule": "rules.box_range", "ordering": "NO",
+                                          "lightest_eV": "0.0225", "corner": "max", "inclusion": "closed"}
+
+
+def test_T31_handoff_record_alone_rebuilds_the_gate_radicands_and_a_certified_bracket(gates):
+    gate29 = gates[1]
+    for rec in _handoff(gates)["design_gate_v2_9.json"]:
+        ref = next(r for r in gate29["boundary_references"] if r["id"] == rec["name"])
+        e = rp.edge_from_ref({"id": rec["name"], "corner": rec["corner"], "ordering": rec["ordering"],
+                              "lightest_eV": rec["lightest_eV"]})
+        texts = ref["radicands_with_x2"] if rp._is_box(ref) else ref["splittings"]
+        assert [e.A, e.B] == [F(t) for t in texts]
+        assert e.lightest == F(rec["lightest_eV"])
+        lo, hi = rp.enclosure(e.lightest, e.A, e.B)
+        assert hi - lo == F(1, 10 ** rp.PLACES)
+        assert rp.rule_e(lo, e.lightest, e.A, e.B) == -1 and rp.rule_e(hi, e.lightest, e.A, e.B) == 1
+
+
+def test_T31_handoff_rejects_a_decimal_endpoint_and_a_long_decimal(gates):
+    gate28, gate29 = gates
+    handoff = copy.deepcopy(_handoff(gates))
+    rec = _rec(handoff, "design_gate_v2_9.json", "S_min(NO, 0.0225)")
+    e = rp.edge_from_ref(next(r for r in gate29["boundary_references"] if r["id"] == rec["name"]))
+    lo, _ = rp.enclosure(e.lightest, e.A, e.B)
+    rec["sum_eV"] = rp.fixed_decimal(lo, rp.PLACES)
+    fails = rp.check_T31_handoff(handoff, gate28, gate29)
+    assert any("not its gate boundary by reference" in f for f in fails)
+    assert any("41-place bracket" in f for f in fails)
+    handoff = copy.deepcopy(_handoff(gates))
+    _rec(handoff, "design_gate_v2_9.json", "S_min(NO, 0.0225)")["lightest_eV"] = "0.10086914208966"
+    assert any("13 or more places" in f for f in rp.check_T31_handoff(handoff, gate28, gate29))
+
+
+def test_T31_handoff_rejects_a_changed_field_and_a_missing_key(gates):
+    gate28, gate29 = gates
+    base = _handoff(gates)
+    for key, value in (("corner", "max"), ("ordering", "IO"), ("lightest_eV", "0.022"), ("inclusion", "open"),
+                       ("rule", "rules.interval")):
+        handoff = copy.deepcopy(base)
+        _rec(handoff, "design_gate_v2_9.json", "S_min(NO, 0.0225)")[key] = value
+        assert rp.check_T31_handoff(handoff, gate28, gate29) != [], key
+    handoff = copy.deepcopy(base)
+    del _rec(handoff, "design_gate_v2_9.json", "S_min(NO, 0.0225)")["inclusion"]
+    assert rp.check_T31_handoff(handoff, gate28, gate29) != []
+
+
+def test_T31_handoff_carries_exactly_the_gate_boundaries(gates):
+    gate28, gate29 = gates
+    base = _handoff(gates)
+    handoff = copy.deepcopy(base)
+    handoff["design_gate_v2_9.json"] = [r for r in handoff["design_gate_v2_9.json"] if r["name"] != "S_max(IO, 0.0225)"]
+    assert any("exactly its boundaries" in f for f in rp.check_T31_handoff(handoff, gate28, gate29))
+    handoff = copy.deepcopy(base)
+    handoff["design_gate_v2_8.json"].append(dict(handoff["design_gate_v2_8.json"][0], name="S_min(NO, 0.0226)"))
+    assert any("exactly its boundaries" in f for f in rp.check_T31_handoff(handoff, gate28, gate29))
+    handoff = copy.deepcopy(base)
+    del handoff["design_gate_v2_8.json"]
+    assert any("exactly the two gates" in f for f in rp.check_T31_handoff(handoff, gate28, gate29))
+
+
+def test_T31_handoff_gives_a_shared_boundary_one_record_in_both_gates(gates):
+    gate28, gate29 = gates
+    changed = copy.deepcopy(gate29)
+    next(r for r in changed["boundary_references"] if r["id"] == "S_min(NO, 0.0225)")["rule"] = "rules.box_range (amended)"
+    handoff = rp.handoff_object(gate28, changed)
+    assert any("two gates give different records" in f for f in rp.check_T31_handoff(handoff, gate28, changed))
+
+
+def test_T31_handoff_is_measured_per_mutant_and_no_kill_set_changes(gates):
+    gate28, gate29 = gates
+    measured = sorted(m for m in rp.MUTANTS if rp.run_checks(gate28, gate29, m)[0]["T31_handoff"])
+    assert measured == HANDOFF_MEASURED_FAILS
+    mutants = rp.build_report()["mutants"]
+    assert sorted(m for m in mutants if mutants[m]["T31_handoff_fails"]) == HANDOFF_MEASURED_FAILS
+    assert all("T31_handoff" not in mutants[m]["kills"] for m in mutants)
 
 
 # ---------------------------------------------------------------- hygiene

@@ -1526,3 +1526,41 @@ gate-owner items from D99 stand; whether T31_partition joins KILL_CHECKS is for 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (256 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, forty-second commit (E-cosmo D103)
+
+D50 fixed the handoff encoding, and T31 asks that a handoff carry each boundary by reference and never as a decimal. This
+commit implements that check as check_T31_handoff, reported as T31_handoff.
+
+- **Records.** handoff_object builds one record per boundary_references entry of each gate: six for v2.8 and nine for v2.9,
+  in the gate's order. A box edge (rules.box_range) carries name, rule, ordering, lightest mass, corner and inclusion; a
+  sum-only floor (rules.sum_only_floors) carries name, rule, ordering, lightest mass, corner and kind. The inclusion is
+  closed when the gate's in-box side reads closed and its fail side reads open, which holds for all five box edges. The
+  handoff object is written into the results as the handoff block.
+- **Check.** Each record must equal handoff_record of its gate entry, so no field beyond these can appear and no value can
+  be an endpoint. The record alone rebuilds its edge (edge_from_ref reads only the name, ordering, lightest mass and corner);
+  the rebuilt radicands equal the gate's radicands_with_x2 or splittings; and the 41-place bracket is certified by Rule E.
+  The serialized handoff holds no decimal with 13 or more places after the point and none of the brackets. A boundary named
+  by both gates has one record in both.
+- **No file.** No handoff file is written. The gate's outputs_planned names handoff_v2_4.json (COMPUTED_PENDING_AUDIT), a
+  v2.4 name, and a file another lane could consume needs calcite's ruling on its name and status. The check runs on the
+  object the reproduce step builds, and the results carry that object.
+- **Per mutant.** T31_handoff fails only under M5, where central_edge reads the IC19 switch and moves the central radicands.
+  M5 is already killed by T22, T24, T32, T34, points and rule_b, and all 29 mutants still match their expected kills. The
+  check is not in KILL_CHECKS.
+
+Results sha256 bf7b82d83f27bfdde3d25f1592b876dcd8acd6c2ded79047e6bb3be6df3a0e43 (was 7db724469bc1c02290dab931fe2f079df0e171f195f7422bc409a40950548e2e). The record differs from D102 in the decision, the checks entry, the handoff block, the
+per-mutant T31_handoff_fails field and open_in_slice_1, and nothing else. T34_gap_claim is still the only baseline FAIL.
+
+Tests. test_e_cosmo_v2.py gains nine T31_handoff tests: the base run and the kill roster; the records of each gate boundary;
+the two T31 edges named by ordering, lightest mass, corner and inclusion; the record alone rebuilding the radicands and a
+certified bracket; a decimal endpoint and a long decimal rejected; a changed field and a missing key rejected; an exact
+boundary set; one record for a shared boundary; and the measured mutants. 265 tests pass under -W error with 0 skipped (256
+at D102).
+
+Still open in this slice: M20 to M29, M31, M32, M34 to M37, M40 and M41; calcite's kill-roster rulings for T31_partition and
+T31_handoff; and whether a handoff file is written, under which name (calcite).
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (265 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.

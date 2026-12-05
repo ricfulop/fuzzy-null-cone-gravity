@@ -50,8 +50,11 @@ Scope so far:
     the check that the gate names for it.
   - T31_partition (D102): calcite's partition invariant (board 2494, D53) for the straddles I19 and I43 on the v2.8 gate,
     measured per mutant and not a kill check: the cells, the 14 subregion probes and the 20 single inclusion flips.
+  - T31_handoff (D103): the handoff carries each boundary of the v2.8 and v2.9 gates by reference (D50), never as a
+    decimal: each record equals its gate entry, rebuilds its radicands and certified bracket, and no bracket or long
+    decimal appears in the handoff. Measured per mutant and not a kill check.
 
-Outside this work (later slices): mutants M20 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M19, M30, M33, M38, M39 and M42 are registered), and the handoff of boundaries by reference (T31, pending).
+Outside this work (later slices): mutants M20 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M19, M30, M33, M38, M39 and M42 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -267,7 +270,7 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
 # changes a numerics input, so no kill set before D95 changes. T23 joined at D101 with the guard on the eight
 # fixtures B25, B26 and I32 to I37: M17, M18 and M19 move some of them and no other mutant does, so only their
-# kill sets change. T31_partition (D102) is measured per mutant and is not a kill check until calcite rules on it.
+# kill sets change. T31_partition (D102) and T31_handoff (D103) are measured per mutant and are not kill checks until calcite rules on them.
 KILL_CHECKS = ("constants", "rule_b", "T6", "T16", "T31", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22",
                "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -1480,6 +1483,93 @@ def check_T31_partition(gate, th):
                    "flips": {"total": flips_total, "caught": flips_caught}}
 
 
+# ---------------------------------------------------------------- T31_handoff, the handoff by reference (D103)
+
+HANDOFF_BOX_KEYS = ("name", "rule", "ordering", "lightest_eV", "corner", "inclusion")
+HANDOFF_FLOOR_KEYS = ("name", "rule", "ordering", "lightest_eV", "corner", "kind")
+HANDOFF_GATES = ("design_gate_v2_8.json", "design_gate_v2_9.json")
+DECIMAL_TAIL = re.compile(r"[0-9]\.[0-9]{13,}")
+
+
+def _is_box(ref):
+    """A rules.box_range edge names its radicands in radicands_with_x2; a sum-only floor lists them as splittings."""
+    return isinstance(ref["splittings"], dict)
+
+
+def _gate_radicands(ref):
+    texts = ref["radicands_with_x2"] if _is_box(ref) else ref["splittings"]
+    return [dec_fraction(text) for text in texts]
+
+
+def handoff_record(ref):
+    """The record a handoff carries for one boundary (D50, T31): its name, rule, ordering, lightest mass and corner, and
+    for a rules.box_range edge its inclusion, which is closed when the gate's in-box side is closed and its fail side is
+    open, or for a sum-only floor its kind. The record holds no endpoint and no bracket."""
+    rec = {"name": ref["id"], "rule": ref["rule"], "ordering": ref["ordering"],
+           "lightest_eV": ref["lightest_eV"], "corner": ref["corner"]}
+    if _is_box(ref):
+        closed = ref["in_box_side"].startswith("closed:") and ref["FAIL_side"].startswith("open:")
+        rec["inclusion"] = "closed" if closed else "unstated"
+    else:
+        rec["kind"] = ref["kind"]
+    return rec
+
+
+def handoff_object(gate28, gate29):
+    """The handoff the reproduce step builds: the records of each gate, in the gate's own order. Nothing is written."""
+    return {HANDOFF_GATES[0]: [handoff_record(r) for r in gate28["boundary_references"]],
+            HANDOFF_GATES[1]: [handoff_record(r) for r in gate29["boundary_references"]]}
+
+
+def check_T31_handoff(handoff, gate28, gate29):
+    """T31_handoff (D103): a handoff carries each boundary of the v2.8 and v2.9 gates by reference and never as a decimal
+    (D50, T31). Each gate's records are exactly that gate's boundaries, and each record equals the record its entry gives:
+    the same keys with the same values, so no endpoint field can ride along. The record alone is sufficient: edge_from_ref
+    rebuilds the edge from the record's name, ordering, lightest mass and corner, the rebuilt radicands are the gate's, and
+    the 41-place bracket of the edge is certified by Rule E. The serialized handoff holds no decimal with 13 or more places
+    after the point and none of the brackets. A boundary named by both gates has one record in both. Returns the failures;
+    nothing is written."""
+    fails = []
+    gates = {HANDOFF_GATES[0]: gate28, HANDOFF_GATES[1]: gate29}
+    if sorted(handoff) != sorted(HANDOFF_GATES):
+        fails.append("the handoff does not carry exactly the two gates")
+    text = json.dumps(handoff, sort_keys=True, ensure_ascii=True, allow_nan=False)
+    if DECIMAL_TAIL.search(text):
+        fails.append("the handoff carries a decimal with 13 or more places after the point")
+    brackets, by_name = set(), {}
+    for gate_name, gate in gates.items():
+        refs = {r["id"]: r for r in gate["boundary_references"]}
+        records = handoff.get(gate_name, [])
+        if sorted(str(rec.get("name")) for rec in records) != sorted(refs):
+            fails.append("%s: the handoff does not carry exactly its boundaries" % gate_name)
+        for rec in records:
+            name = rec.get("name")
+            ref = refs.get(name)
+            if ref is None:
+                continue
+            if rec != handoff_record(ref):
+                fails.append("%s: %s is not its gate boundary by reference" % (gate_name, name))
+                continue
+            if by_name.setdefault(name, rec) != rec:
+                fails.append("%s: the two gates give different records" % name)
+                continue
+            e = edge_from_ref({"id": name, "corner": rec["corner"], "ordering": rec["ordering"],
+                               "lightest_eV": rec["lightest_eV"]})
+            if [e.A, e.B] != _gate_radicands(ref):
+                fails.append("%s: the record does not rebuild the gate's radicands" % name)
+                continue
+            try:
+                lo, hi = enclosure(e.lightest, e.A, e.B)
+            except ArithmeticError:
+                fails.append("%s: no certified 41-place bracket" % name)
+                continue
+            brackets.update((fixed_decimal(lo, PLACES), fixed_decimal(hi, PLACES)))
+    for b in sorted(brackets):
+        if b in text:
+            fails.append("the handoff carries the 41-place bracket %s" % b)
+    return fails
+
+
 # ---------------------------------------------------------------- T25, the M15 flip set (D75)
 
 def fixture_outcome(fx, th, contact="gate"):
@@ -2107,6 +2197,8 @@ def _run_checks(gate28, gate29, mutant=None):
     fails["rule_b"] = check_rule_b(refs)
     fails["T31"] = check_T31(refs_by_id, gate29)
     fails["T31_partition"], partition_record = check_T31_partition(gate28, th)
+    handoff = handoff_object(gate28, gate29)
+    fails["T31_handoff"] = check_T31_handoff(handoff, gate28, gate29)
     edge_fails, edge_records = check_edges(gate28, gate29, refs, th, closed_for, central_closed)
     fails["T32"], fails["T33"] = edge_fails["T32"], edge_fails["T33"]
     fails["points"], n_points = check_points(gate29, th)
@@ -2124,7 +2216,7 @@ def _run_checks(gate28, gate29, mutant=None):
     fails["T22"], reported_record = check_T22(gate29, rendering, th)
     return fails, {"edges": edge_records, "t34_rows": t34_rows, "points": n_points, "refs": len(refs),
                    "joints": joint_outcomes, "intervals": interval_outcomes, "subregions": subregion_outcomes,
-                   "t23": t23_record, "partition": partition_record, "flags": flag_record, "sum_only_floors": sum_only_record,
+                   "t23": t23_record, "partition": partition_record, "handoff": handoff, "flags": flag_record, "sum_only_floors": sum_only_record,
                    "reported": reported_record}
 
 
@@ -2134,10 +2226,12 @@ def build_report():
     base, rec = run_checks(gate28, gate29)
     mutant_results = {}
     partition_results = {}
+    handoff_results = {}
     for name in MUTANTS:
         res, _ = run_checks(gate28, gate29, name)
         mutant_results[name] = sorted(k for k in KILL_CHECKS if res[k])
         partition_results[name] = bool(res["T31_partition"])
+        handoff_results[name] = bool(res["T31_handoff"])
     by_id = {r["id"]: r for r in rec["edges"]}
     reached = reached_keys(gate29)
     six_ids = [r["id"] for r in gate28["boundary_references"]]
@@ -2173,7 +2267,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D102",
+        "decision": "D103",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2192,16 +2286,17 @@ def build_report():
         "joints": rec["joints"],
         "t23": rec["t23"],
         "partition": rec["partition"],
+        "handoff": rec["handoff"],
         "mutants": {m: {"kills": mutant_results[m], "expected": KILLED_BY[m],
                         "as_expected": mutant_results[m] == KILLED_BY[m],
-                        "T31_partition_fails": partition_results[m]} for m in MUTANTS},
+                        "T31_partition_fails": partition_results[m],
+                        "T31_handoff_fails": handoff_results[m]} for m in MUTANTS},
         "claims": claims,
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
         "open_in_slice_1": ["M20-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M30, M33, M38, M39 and M42 are "
-                            "registered)",
-                            "handoff by reference (T31, pending)"],
+                            "registered)"],
     }
 
 

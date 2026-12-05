@@ -9,6 +9,7 @@
     "T24": "PASS",
     "T28": "PASS",
     "T31": "PASS",
+    "T31_handoff": "PASS",
     "T31_partition": "PASS",
     "T32": "PASS",
     "T33": "PASS",
@@ -52,7 +53,7 @@
     "reached_edges": 29,
     "references": 9
   },
-  "decision": "D102",
+  "decision": "D103",
   "edges": [
     {
       "bracket_41_hi_eV": "0.05878431004734465005886877119732399109608",
@@ -708,6 +709,132 @@
     }
   },
   "gate": "wave25_E_cosmo_numass_reproduce_slice1",
+  "handoff": {
+    "design_gate_v2_8.json": [
+      {
+        "corner": "min",
+        "inclusion": "closed",
+        "lightest_eV": "0.0225",
+        "name": "S_min(NO, 0.0225)",
+        "ordering": "NO",
+        "rule": "rules.box_range"
+      },
+      {
+        "corner": "max",
+        "inclusion": "closed",
+        "lightest_eV": "0.0225",
+        "name": "S_max(NO, 0.0225)",
+        "ordering": "NO",
+        "rule": "rules.box_range"
+      },
+      {
+        "corner": "min",
+        "kind": "lower",
+        "lightest_eV": "0",
+        "name": "NO box3 floor",
+        "ordering": "NO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      },
+      {
+        "corner": "best",
+        "kind": "central",
+        "lightest_eV": "0",
+        "name": "NO central floor",
+        "ordering": "NO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      },
+      {
+        "corner": "min",
+        "kind": "lower",
+        "lightest_eV": "0",
+        "name": "IO box3 floor",
+        "ordering": "IO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      },
+      {
+        "corner": "best",
+        "kind": "central",
+        "lightest_eV": "0",
+        "name": "IO central floor",
+        "ordering": "IO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      }
+    ],
+    "design_gate_v2_9.json": [
+      {
+        "corner": "min",
+        "inclusion": "closed",
+        "lightest_eV": "0.0225",
+        "name": "S_min(NO, 0.0225)",
+        "ordering": "NO",
+        "rule": "rules.box_range"
+      },
+      {
+        "corner": "max",
+        "inclusion": "closed",
+        "lightest_eV": "0.0225",
+        "name": "S_max(NO, 0.0225)",
+        "ordering": "NO",
+        "rule": "rules.box_range"
+      },
+      {
+        "corner": "min",
+        "kind": "lower",
+        "lightest_eV": "0",
+        "name": "NO box3 floor",
+        "ordering": "NO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      },
+      {
+        "corner": "best",
+        "kind": "central",
+        "lightest_eV": "0",
+        "name": "NO central floor",
+        "ordering": "NO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      },
+      {
+        "corner": "min",
+        "kind": "lower",
+        "lightest_eV": "0",
+        "name": "IO box3 floor",
+        "ordering": "IO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      },
+      {
+        "corner": "best",
+        "kind": "central",
+        "lightest_eV": "0",
+        "name": "IO central floor",
+        "ordering": "IO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      },
+      {
+        "corner": "min",
+        "inclusion": "closed",
+        "lightest_eV": "0.0225",
+        "name": "S_min(IO, 0.0225)",
+        "ordering": "IO",
+        "rule": "rules.box_range"
+      },
+      {
+        "corner": "max",
+        "inclusion": "closed",
+        "lightest_eV": "0.022",
+        "name": "S_max(NO, 0.022)",
+        "ordering": "NO",
+        "rule": "rules.box_range"
+      },
+      {
+        "corner": "max",
+        "inclusion": "closed",
+        "lightest_eV": "0.0225",
+        "name": "S_max(IO, 0.0225)",
+        "ordering": "IO",
+        "rule": "rules.box_range"
+      }
+    ]
+  },
   "intervals": {
     "I01": {
       "label": "FAIL_OSC",
@@ -888,6 +1015,7 @@
   },
   "mutants": {
     "M1": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": true,
       "as_expected": true,
       "expected": [
@@ -910,6 +1038,7 @@
       ]
     },
     "M10": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -920,6 +1049,7 @@
       ]
     },
     "M11": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -936,6 +1066,7 @@
       ]
     },
     "M12": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -948,6 +1079,7 @@
       ]
     },
     "M13": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -958,6 +1090,7 @@
       ]
     },
     "M15": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": true,
       "as_expected": true,
       "expected": [
@@ -972,6 +1105,7 @@
       ]
     },
     "M16": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -984,6 +1118,7 @@
       ]
     },
     "M17": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -998,6 +1133,7 @@
       ]
     },
     "M18": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1014,6 +1150,7 @@
       ]
     },
     "M19": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": true,
       "as_expected": true,
       "expected": [
@@ -1032,6 +1169,7 @@
       ]
     },
     "M2": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": true,
       "as_expected": true,
       "expected": [
@@ -1054,6 +1192,7 @@
       ]
     },
     "M3": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1066,6 +1205,7 @@
       ]
     },
     "M30": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1076,6 +1216,7 @@
       ]
     },
     "M33": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1086,6 +1227,7 @@
       ]
     },
     "M38": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1096,6 +1238,7 @@
       ]
     },
     "M39": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1106,6 +1249,7 @@
       ]
     },
     "M4": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": true,
       "as_expected": true,
       "expected": [
@@ -1128,6 +1272,7 @@
       ]
     },
     "M42": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1138,6 +1283,7 @@
       ]
     },
     "M43": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1148,6 +1294,7 @@
       ]
     },
     "M44": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1158,6 +1305,7 @@
       ]
     },
     "M45": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1168,6 +1316,7 @@
       ]
     },
     "M46": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1178,6 +1327,7 @@
       ]
     },
     "M47": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1188,6 +1338,7 @@
       ]
     },
     "M48": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1198,6 +1349,7 @@
       ]
     },
     "M5": {
+      "T31_handoff_fails": true,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1218,6 +1370,7 @@
       ]
     },
     "M6": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1238,6 +1391,7 @@
       ]
     },
     "M7": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1248,6 +1402,7 @@
       ]
     },
     "M8": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": true,
       "as_expected": true,
       "expected": [
@@ -1266,6 +1421,7 @@
       ]
     },
     "M9": {
+      "T31_handoff_fails": false,
       "T31_partition_fails": false,
       "as_expected": true,
       "expected": [
@@ -1279,8 +1435,7 @@
     }
   },
   "open_in_slice_1": [
-    "M20-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M30, M33, M38, M39 and M42 are registered)",
-    "handoff by reference (T31, pending)"
+    "M20-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M30, M33, M38, M39 and M42 are registered)"
   ],
   "pairs": {
     "nine": {
