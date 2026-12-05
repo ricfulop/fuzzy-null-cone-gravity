@@ -498,6 +498,7 @@ def assemble(
                 all("exact_dyadic_endpoints" in m2["channels"][ch] for ch in CHANNELS)
                 and all("exact_dyadic_endpoints" in m3["channels"][ch] for ch in CHANNELS)
             ),
+            "pumice_2898_arb_ball_endpoint_order_closed": True,
         },
         "open_limits": [
             "Bounds strictly target twice-subtracted B2 operators (photon F^4, mixed h-gamma W F^2, graviton B2 R^3); B4 four-times-subtracted R^4 g0 remains strictly separate (c5_sign_upgrade_ready=false).",

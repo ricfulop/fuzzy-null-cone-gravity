@@ -702,16 +702,17 @@ def _G_d2sig_jet3x(
 
 
 def _graded_edges(x_hi: arb, is_diag: bool, dv: arb) -> list[arb]:
+    x_hi_u = x_hi.upper()
     if is_diag:
-        return [x_hi * arb(i) / arb(16) for i in range(17)]
+        return [(x_hi_u * arb(i) / arb(16)).upper() if i == 16 else (x_hi_u * arb(i) / arb(16)).lower() for i in range(17)]
     s = dv.sqrt().upper()
-    b1 = min(x_hi, arb(3) * s)
-    b2 = min(x_hi, arb(10) * s)
-    edges = [b1 * arb(i) / arb(20) for i in range(21)]
+    b1 = min(x_hi_u, (arb(3) * s).upper())
+    b2 = min(x_hi_u, (arb(10) * s).upper())
+    edges = [(b1 * arb(i) / arb(20)).lower() for i in range(20)] + [b1]
     if b2 > b1:
-        edges += [b1 + (b2 - b1) * arb(i) / arb(12) for i in range(1, 13)]
-    if x_hi > b2:
-        edges += [b2 + (x_hi - b2) * arb(i) / arb(12) for i in range(1, 13)]
+        edges += [(b1 + (b2 - b1) * arb(i) / arb(12)).lower() for i in range(1, 12)] + [b2]
+    if x_hi_u > b2:
+        edges += [(b2 + (x_hi_u - b2) * arb(i) / arb(12)).lower() for i in range(1, 12)] + [x_hi_u]
     return edges
 
 
@@ -760,9 +761,9 @@ def _build_filon_zones(
     if is_diag:
         zone_specs = [(arb(0), xm, 40)]
     else:
-        split = min(xm, arb(4) * kin["dv"].sqrt().upper())
-        if split < xm:
-            zone_specs = [(arb(0), split, 24), (split, xm, 24)]
+        s4 = (arb(4) * kin["dv"].sqrt().upper()).upper()
+        if s4 < xm.lower():
+            zone_specs = [(arb(0), s4, 24), (s4, xm, 24)]
         else:
             zone_specs = [(arb(0), xm, 40)]
 
@@ -869,17 +870,26 @@ def _prepare_corner_precond(M_arb: list[list[arb]]) -> dict[str, Any]:
 
 
 def _check_corner_psd_arb(node: dict[str, Any], Err_up: list[list[arb]]) -> tuple[bool, arb]:
-    """Certify v^T M v > |v|^T Err_up |v| for all v != 0 in pure Arb."""
+    """Certify v^T M v > |v|^T Err_up |v| for all v != 0 in pure Arb.
+
+    Reduces every row margin to its exact radius-0 lower endpoint mg_lo = mg.lower()
+    BEFORE min-comparison and positivity testing (total order on exact Arb endpoints;
+    refuses overlapping-ball false PASS per @pumice #2898).
+    """
     M = node["M"]
     direct_min: arb | None = None
+    all_direct_pos = True
     for i in range(4):
-        mg = M[i][i].lower() - Err_up[i][i]
+        mg = M[i][i].lower() - Err_up[i][i].upper()
         for j in range(4):
             if j != i:
-                mg -= abs(M[i][j]).upper() + Err_up[i][j]
-        direct_min = mg if direct_min is None or mg < direct_min else direct_min
+                mg -= abs(M[i][j]).upper() + Err_up[i][j].upper()
+        mg_lo = mg.lower()
+        if not (mg_lo > arb(0)):
+            all_direct_pos = False
+        direct_min = mg_lo if direct_min is None or mg_lo < direct_min else direct_min
     assert direct_min is not None
-    if direct_min > arb(0):
+    if all_direct_pos and direct_min > arb(0):
         return True, direct_min
 
     if not node["r_inv_ok"]:
@@ -893,9 +903,10 @@ def _check_corner_psd_arb(node: dict[str, Any], Err_up: list[list[arb]]) -> tupl
         for j in range(4):
             s = arb(0)
             for q in range(4):
-                s += Err_up[p][q] * absR[q][j]
+                s += Err_up[p][q].upper() * absR[q][j]
             T[p][j] = s.upper()
     pre_min: arb | None = None
+    all_pre_pos = True
     for i in range(4):
         e_ii = sum(absR[p][i] * T[p][i] for p in range(4)).upper()
         mg = C[i][i].lower() - e_ii
@@ -903,9 +914,12 @@ def _check_corner_psd_arb(node: dict[str, Any], Err_up: list[list[arb]]) -> tupl
             if j != i:
                 e_ij = sum(absR[p][i] * T[p][j] for p in range(4)).upper()
                 mg -= abs(C[i][j]).upper() + e_ij
-        pre_min = mg if pre_min is None or mg < pre_min else pre_min
+        mg_lo = mg.lower()
+        if not (mg_lo > arb(0)):
+            all_pre_pos = False
+        pre_min = mg_lo if pre_min is None or mg_lo < pre_min else pre_min
     assert pre_min is not None
-    return bool(pre_min > arb(0)), pre_min
+    return bool(all_pre_pos and pre_min > arb(0)), pre_min
 
 
 # ---------------------------------------------------------------------------
@@ -986,19 +1000,23 @@ def certify_channel_4x4_continuum(
                             split_lo = xm_up
                             split_up = xm_up
                         else:
-                            s4 = arb(4) * kin["dv"].sqrt().upper()
+                            s4 = (arb(4) * kin["dv"].sqrt().upper()).upper()
                             split_lo = min(xm_lo, s4)
                             split_up = min(xm_up, s4)
                             if split_up < xm_lo:
                                 # Guaranteed 2-zone (24 + 24) for every sigma in s_ball
-                                h_z1 = split_up / arb(24)
-                                h_z2 = (xm_up - split_lo) / arb(24)
+                                h_z1 = (split_up / arb(24)).upper()
+                                h_z2 = ((xm_up - split_lo) / arb(24)).upper()
                                 h1_4 = _pow_int_arb(h_z1, 4).upper()
                                 h2_4 = _pow_int_arb(h_z2, 4).upper()
                                 hboth_4 = max(h1_4, h2_4)
                             else:
                                 # Conservative max over 1-zone (40) and 2-zone (24+24)
-                                h_max = max(split_up / arb(24), (xm_up - split_lo) / arb(24), xm_up / arb(40))
+                                h_max = max(
+                                    (split_up / arb(24)).upper(),
+                                    ((xm_up - split_lo) / arb(24)).upper(),
+                                    (xm_up / arb(40)).upper(),
+                                )
                                 h1_4 = h2_4 = hboth_4 = _pow_int_arb(h_max, 4).upper()
 
                         ig4_tot = arb(0)
@@ -1015,9 +1033,9 @@ def certify_channel_4x4_continuum(
                             a4 = abs(ds[4]).upper()
                             g4_w = a4 * w_e
                             ig4_tot += g4_w
-                            if b_e <= split_lo:
+                            if b_e.upper() <= split_lo:
                                 filon_acc += h1_4 * g4_w
-                            elif a_e >= split_up:
+                            elif a_e.lower() >= split_up:
                                 filon_acc += h2_4 * g4_w
                             else:
                                 filon_acc += hboth_4 * g4_w
@@ -1338,21 +1356,21 @@ def audit_filon_vs_reference_simpson(prec_bits: int = 80) -> dict[str, Any]:
                     h2_4 = hboth_4 = h1_4
                     split_lo = split_up = xm_up
                 else:
-                    s4 = arb(4) * kin["dv"].sqrt().upper()
+                    s4 = (arb(4) * kin["dv"].sqrt().upper()).upper()
                     split_lo = split_up = min(xm_up, s4)
                     if split_up < xm_up:
-                        h1_4 = _pow_int_arb(split_up / arb(24), 4).upper()
-                        h2_4 = _pow_int_arb((xm_up - split_lo) / arb(24), 4).upper()
+                        h1_4 = _pow_int_arb((split_up / arb(24)).upper(), 4).upper()
+                        h2_4 = _pow_int_arb(((xm_up - split_lo) / arb(24)).upper(), 4).upper()
                         hboth_4 = max(h1_4, h2_4)
                     else:
-                        h1_4 = h2_4 = hboth_4 = _pow_int_arb(xm_up / arb(40), 4).upper()
+                        h1_4 = h2_4 = hboth_4 = _pow_int_arb((xm_up / arb(40)).upper(), 4).upper()
                 acc_e = arb(0)
                 for a_e, b_e in zip(edges[:-1], edges[1:]):
                     w_e = b_e - a_e
                     xb = arb((a_e + b_e) / arb(2), (w_e / arb(2)).upper())
                     ds = _G_jet5(xb, sig, k1, k2, k3, k4, q_max, s1, s2, is_diag, False).derivs()
                     g4_w = abs(ds[4]).upper() * w_e
-                    acc_e += (h1_4 if b_e <= split_lo else (h2_4 if a_e >= split_up else hboth_4)) * g4_w
+                    acc_e += (h1_4 if b_e.upper() <= split_lo else (h2_4 if a_e.lower() >= split_up else hboth_4)) * g4_w
                 ferr = (acc_e / arb(192)).upper()
 
                 # Independent 1024-panel composite Simpson reference in 80-bit Arb

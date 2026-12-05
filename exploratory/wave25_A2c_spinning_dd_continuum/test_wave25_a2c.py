@@ -250,6 +250,39 @@ def test_live_arb_physics_mutations_and_right_endpoint_audit() -> None:
     assert data["ov"]["witnesses"]["h_h_B2_R3"]["certified_Hhat_pp_00_upper"] < 0.0
 
 
+def test_pumice_2898_overlapping_arb_ball_witness_refused() -> None:
+    """Regression test for @pumice #2898: M = diag(1, [[h, h], [h, h]], 1) at h = 2^100
+    with unit error on (1,2)/(2,1) (v=(0,1,-1,0) gives v^T M v = 0, |v|^T E |v| = 2) MUST
+    be refused in 80-bit Arb, while identity control with 0.1 error MUST pass."""
+    code = (
+        "import json, sys; "
+        f"sys.path.insert(0, {str(ROOT)!r}); "
+        "from flint import arb, ctx; "
+        "import m3_continuum_4x4_arb as m3; "
+        "ctx.prec = 80; "
+        "h = arb(1 << 100); "
+        "M_bad = [[arb(1),arb(0),arb(0),arb(0)],[arb(0),h,h,arb(0)],[arb(0),h,h,arb(0)],[arb(0),arb(0),arb(0),arb(1)]]; "
+        "E_bad = [[arb(0)]*4 for _ in range(4)]; E_bad[1][2] = E_bad[2][1] = arb(1); "
+        "ok_bad, mg_bad = m3._check_corner_psd_arb(m3._prepare_corner_precond(M_bad), E_bad); "
+        "M_id = [[arb(1 if i==j else 0) for j in range(4)] for i in range(4)]; "
+        "E_id = [[arb(1)/arb(10) if i==j else arb(0) for j in range(4)] for i in range(4)]; "
+        "ok_id, mg_id = m3._check_corner_psd_arb(m3._prepare_corner_precond(M_id), E_id); "
+        "print(json.dumps({'ok_bad': ok_bad, 'mg_bad_lt_0': bool(mg_bad < arb(0)), 'ok_id': ok_id, 'mg_id_gt_0': bool(mg_id > arb(0))}))"
+    )
+    proc = subprocess.run(
+        [str(UV_BIN), "run", "--offline", "--isolated", "--no-project", "--with", "python-flint", "python3", "-B", "-c", code],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr
+    res = json.loads(proc.stdout)
+    assert res["ok_bad"] is False
+    assert res["mg_bad_lt_0"] is True
+    assert res["ok_id"] is True
+    assert res["mg_id_gt_0"] is True
+
+
 def test_figures_exist_300dpi_and_arial_only_pdfs() -> None:
     fig_dir = ROOT / "figures"
     stems = [
